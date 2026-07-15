@@ -1,0 +1,261 @@
+/-
+Proxigap: the Krachun–Kazanin–Haböck attack template (Appendix C of [ABF26]).
+
+Lemma C.1 of [ABF26] is a fully finite, self-contained lower bound on the
+correlated agreement error of smooth-domain Reed–Solomon codes at distance
+`1 − r/s`, driven by sums of `r` distinct elements of the image subgroup.
+It is the engine behind the near-capacity refutations [KKH26, CGHLL26,
+Kam26] listed in Table 1 of [ABF26].
+
+We state it with the two properties of the map `ψ(x) = x^m` that the proof
+actually uses (`ψ` maps the domain `m`-to-1 onto a set `G` of size `s`),
+rather than with subgroup machinery; concrete instances then discharge the
+hypotheses by `native_decide` (see `Proxigap.Instances.F97`).
+
+Proof (following page 47 of [ABF26], with signs adapted to the line
+`f₁ + γ·f₂`):
+* the bad line is `f₁(x) = (x^m)^r`, `f₂(x) = −(x^m)^{r−1}`;
+* `(f₁, f₂)` is far from `C^{≡2}`: any codeword `h` has `deg h < k ≤ (r−1)m`,
+  so `X^{(r−1)m} + h` is nonzero of degree `(r−1)m` and vanishes at no more
+  than `(r−1)m` points of the domain;
+* for `γ = Σ_{α ∈ S} α` with `S` an `r`-subset of `G`, the vanishing
+  polynomial `V_S(Y) = ∏_{α ∈ S}(Y − α) = Y^r − γ·Y^{r−1} + w(Y)` with
+  `deg w ≤ r − 2` gives the codeword `u(x) = −w(x^m)` (degree
+  `≤ (r−2)m < k`), and `f₁ + γ·f₂` agrees with `u` on all of `ψ^{-1}(S)`,
+  which has `r·m` of the `m·s` points — distance `≤ 1 − r/s`.
+-/
+import Proxigap.Agreement
+
+namespace Proxigap
+
+open Finset Polynomial
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+/-- Filtering the ambient `Finset` or its coercion to a subtype gives the
+same count. -/
+theorem subtype_filter_card (L : Finset F) (P : F → Prop) [DecidablePred P] :
+    (univ.filter fun x : ↥L => P (x : F)).card = (L.filter P).card := by
+  apply Finset.card_bij (fun (x : ↥L) _ => (x : F))
+  · intro x hx
+    exact Finset.mem_filter.mpr ⟨x.2, (Finset.mem_filter.mp hx).2⟩
+  · intro x _ y _ hxy
+    exact Subtype.ext hxy
+  · intro y hy
+    obtain ⟨hyL, hyP⟩ := Finset.mem_filter.mp hy
+    exact ⟨⟨y, hyL⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyP⟩, rfl⟩
+
+/-- Lemma C.1 of [ABF26]: with `L` a smooth domain of size `n = m·s` mapped
+`m`-to-1 by `x ↦ x^m` onto `G` of size `s`, any family `Fam` of `r`-subsets
+of `G` yields `ε_ca(C, 1 − r/s) ≥ |Λ_Fam| / |F|` for `C = RS[F, L, k]`
+whenever `(r−2)·m < k ≤ (r−1)·m`, where `Λ_Fam` is the set of subset sums
+`{Σ_{α ∈ S} α : S ∈ Fam}`. -/
+theorem kkh_ca_lower_bound
+    (L G : Finset F) (m s r k : ℕ)
+    (hm : 0 < m) (hs : 0 < s) (hr2 : 2 ≤ r) (hrs : r ≤ s)
+    (hn : L.card = m * s) (hG : G.card = s)
+    (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
+    (Fam : Finset (Finset F))
+    (hFam : ∀ S ∈ Fam, S ⊆ G ∧ S.card = r)
+    (hk₁ : (r - 2) * m < k) (hk₂ : k ≤ (r - 1) * m) :
+    CAErrorGE (RSCode F L k) (1 - (r : ℚ) / s) (1 - (r : ℚ) / s)
+      (((Fam.image fun S => S.sum id).card : ℚ) / (Fintype.card F : ℚ)) := by
+  classical
+  have hcardL : Fintype.card ↥L = m * s := by rw [Fintype.card_coe, hn]
+  have hcardL_pos : 0 < Fintype.card ↥L := by rw [hcardL]; exact Nat.mul_pos hm hs
+  have hm' : (0 : ℚ) < (m : ℚ) := by exact_mod_cast hm
+  have hs' : (0 : ℚ) < (s : ℚ) := by exact_mod_cast hs
+  have hk₂' : k ≤ m * (r - 1) := by rw [mul_comm]; exact hk₂
+  -- the bad line
+  set f₁ : ↥L → F := fun x => ((x : F) ^ m) ^ r with hf₁
+  set f₂ : ↥L → F := fun x => -(((x : F) ^ m) ^ (r - 1)) with hf₂
+  -- ============ the pair (f₁, f₂) is far from C^{≡2} ============
+  have hfar : ¬ PairCloseTo (RSCode F L k) (1 - (r : ℚ) / s) f₁ f₂ := by
+    rintro ⟨c₁, hc₁, c₂, hc₂, hd⟩
+    have hd₂ : relDist f₂ c₂ ≤ 1 - (r : ℚ) / s :=
+      (relDist_snd_le_pair f₁ f₂ c₁ c₂).trans hd
+    obtain ⟨p, hpdeg, hpev⟩ := hc₂
+    have hpm : p.degree < ((m * (r - 1) : ℕ) : WithBot ℕ) :=
+      lt_of_lt_of_le hpdeg (by exact_mod_cast hk₂')
+    -- the disagreement locus is controlled by a nonzero polynomial
+    set qp : Polynomial F := X ^ (m * (r - 1)) + p with hqp
+    have hcoeff : qp.coeff (m * (r - 1)) = 1 := by
+      rw [hqp, coeff_add, coeff_X_pow, if_pos rfl,
+        coeff_eq_zero_of_degree_lt hpm, add_zero]
+    have hq0 : qp ≠ 0 := fun h0 => by simp [h0] at hcoeff
+    have hqdeg : qp.natDegree ≤ m * (r - 1) := by
+      rw [hqp]
+      refine le_trans (natDegree_add_le _ _) ?_
+      rw [natDegree_X_pow]
+      exact max_le le_rfl (natDegree_le_iff_degree_le.mpr hpm.le)
+    have hroot : ∀ x : ↥L, f₂ x = c₂ x → qp.eval (x : F) = 0 := by
+      intro x hx
+      have hc := hpev x
+      simp only [hf₂] at hx
+      have heval : qp.eval (x : F) = (x : F) ^ (m * (r - 1)) + p.eval (x : F) := by
+        rw [hqp]; simp
+      rw [heval, pow_mul, ← hc, ← hx]
+      ring
+    have hagree_le : (univ.filter fun x : ↥L => f₂ x = c₂ x).card ≤ m * (r - 1) := by
+      refine le_trans
+        (Finset.card_le_card_of_injOn (fun x => (x : F))
+          (fun x hx => Multiset.mem_toFinset.mpr (mem_roots'.mpr
+            ⟨hq0, hroot x (Finset.mem_filter.mp hx).2⟩))
+          (fun x _ y _ hxy => Subtype.ext hxy))
+        (le_trans (Multiset.toFinset_card_le _) (le_trans (card_roots' qp) hqdeg))
+    have hge := le_relDist_of_agree_le hcardL_pos hagree_le
+    rw [hcardL] at hge
+    -- rational arithmetic: 1 − r/s < 1 − (r−1)/s = 1 − m(r−1)/(ms)
+    have hr1 : ((r - 1 : ℕ) : ℚ) = (r : ℚ) - 1 := by
+      push_cast [Nat.cast_sub (by omega : 1 ≤ r)]; ring
+    have harith2 : (1 : ℚ) - (r : ℚ) / (s : ℚ)
+        < 1 - ((m * (r - 1) : ℕ) : ℚ) / ((m * s : ℕ) : ℚ) := by
+      push_cast [hr1]
+      have key : (m : ℚ) * ((r : ℚ) - 1) / ((m : ℚ) * (s : ℚ))
+          = ((r : ℚ) - 1) / (s : ℚ) := by
+        field_simp
+      rw [key]
+      have hstep : (r : ℚ) / (s : ℚ) - ((r : ℚ) - 1) / (s : ℚ) = 1 / (s : ℚ) := by
+        ring
+      have h1s : (0 : ℚ) < 1 / (s : ℚ) := by positivity
+      linarith
+    linarith
+  -- ============ each subset sum is a close challenge ============
+  have hclose : ∀ γ ∈ Fam.image fun S => S.sum id,
+      CloseTo (RSCode F L k) (1 - (r : ℚ) / s) (f₁ + γ • f₂) := by
+    intro γ hγ
+    obtain ⟨S, hSFam, rfl⟩ := Finset.mem_image.mp hγ
+    obtain ⟨hSG, hScard⟩ := hFam S hSFam
+    -- the vanishing polynomial of S and its low-degree tail
+    set V : Polynomial F := ∏ α ∈ S, (X - C α) with hV
+    have hVmonic : V.Monic := monic_prod_of_monic _ _ fun α _ => monic_X_sub_C α
+    have hVdeg : V.natDegree = r := by
+      rw [hV, natDegree_prod _ _ fun α _ => X_sub_C_ne_zero α]
+      simp [hScard]
+    have hVnext : V.coeff (r - 1) = -(S.sum id) := by
+      have h1 : V.nextCoeff = -(∑ α ∈ S, α) := by
+        rw [hV]
+        simpa using prod_X_sub_C_nextCoeff (s := S) id
+      have h2 : V.nextCoeff = V.coeff (V.natDegree - 1) :=
+        nextCoeff_of_natDegree_pos (by rw [hVdeg]; omega)
+      rw [hVdeg] at h2
+      rw [← h2, h1]
+      rfl
+    have hVr : V.coeff r = 1 := by
+      rw [← hVdeg]; exact hVmonic.coeff_natDegree
+    set w : Polynomial F := V - X ^ r + C (S.sum id) * X ^ (r - 1) with hw
+    have hwdeg : w.natDegree ≤ r - 2 := by
+      rw [natDegree_le_iff_coeff_eq_zero]
+      intro N hN
+      rw [hw]
+      simp only [coeff_add, coeff_sub, coeff_C_mul, coeff_X_pow]
+      rcases Nat.lt_or_ge N r with hNr | hNr
+      · have hNeq : N = r - 1 := by omega
+        subst hNeq
+        rw [if_neg (by omega), if_pos rfl, hVnext]
+        ring
+      · rcases Nat.eq_or_lt_of_le hNr with hNeq | hNr'
+        · subst hNeq
+          rw [if_pos rfl, if_neg (by omega), hVr]
+          ring
+        · rw [if_neg (by omega), if_neg (by omega),
+            coeff_eq_zero_of_natDegree_lt (by rw [hVdeg]; exact hNr')]
+          ring
+    -- the explaining codeword u(x) = −w(x^m)
+    set u : Polynomial F := -(w.comp (X ^ m)) with hu
+    have hudeg : u.degree < (k : WithBot ℕ) := by
+      have h1 : (w.comp (X ^ m)).natDegree ≤ (r - 2) * m :=
+        le_trans natDegree_comp_le
+          (by rw [natDegree_X_pow]; exact Nat.mul_le_mul_right _ hwdeg)
+      have h2 : u.natDegree ≤ (r - 2) * m := by rw [hu, natDegree_neg]; exact h1
+      calc u.degree ≤ (u.natDegree : WithBot ℕ) := degree_le_natDegree
+        _ < (k : WithBot ℕ) := by exact_mod_cast lt_of_le_of_lt h2 hk₁
+    -- the key evaluation identity on ψ^{-1}(S)
+    have hkey : ∀ x : ↥L, ((x : F)) ^ m ∈ S →
+        (f₁ + (S.sum id) • f₂) x = u.eval (x : F) := by
+      intro x hx
+      have hVeval : V.eval ((x : F) ^ m) = 0 := by
+        rw [hV, eval_prod]
+        exact Finset.prod_eq_zero hx (by simp)
+      have hVid : V = X ^ r - C (S.sum id) * X ^ (r - 1) + w := by
+        rw [hw]; ring
+      have hev := congrArg (Polynomial.eval ((x : F) ^ m)) hVid
+      rw [hVeval] at hev
+      simp only [eval_add, eval_sub, eval_mul, eval_pow, eval_X, eval_C] at hev
+      have hueval : u.eval (x : F) = -(w.eval ((x : F) ^ m)) := by
+        rw [hu, eval_neg, eval_comp, eval_pow, eval_X]
+      simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hf₁, hf₂, hueval]
+      linear_combination -hev
+    -- the agreement set ψ^{-1}(S) has r·m points
+    have hfilter_card :
+        (univ.filter fun x : ↥L => ((x : F)) ^ m ∈ S).card = r * m := by
+      rw [subtype_filter_card L fun y => y ^ m ∈ S]
+      have hsplit : L.filter (fun y => y ^ m ∈ S)
+          = S.biUnion fun g => L.filter fun y => y ^ m = g := by
+        ext y
+        simp only [Finset.mem_filter, Finset.mem_biUnion]
+        constructor
+        · rintro ⟨hy, hyS⟩
+          exact ⟨y ^ m, hyS, hy, rfl⟩
+        · rintro ⟨g, hg, hyL, hyg⟩
+          exact ⟨hyL, hyg ▸ hg⟩
+      have hdisj : ∀ g₁ ∈ S, ∀ g₂ ∈ S, g₁ ≠ g₂ →
+          Disjoint (L.filter fun y => y ^ m = g₁)
+            (L.filter fun y => y ^ m = g₂) := by
+        intro g₁ _ g₂ _ hne
+        rw [Finset.disjoint_left]
+        intro y hy₁ hy₂
+        exact hne (((Finset.mem_filter.mp hy₁).2).symm.trans
+          ((Finset.mem_filter.mp hy₂).2))
+      rw [hsplit, Finset.card_biUnion hdisj]
+      calc ∑ g ∈ S, (L.filter fun y => y ^ m = g).card
+          = ∑ _g ∈ S, m := Finset.sum_congr rfl fun g hg => hfib g (hSG hg)
+        _ = r * m := by rw [Finset.sum_const, hScard, smul_eq_mul]
+    have hsubfilter : (univ.filter fun x : ↥L => ((x : F)) ^ m ∈ S)
+        ⊆ univ.filter fun x : ↥L => (f₁ + (S.sum id) • f₂) x = u.eval (x : F) :=
+      fun x hx => Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, hkey x (Finset.mem_filter.mp hx).2⟩
+    have hagree_ge : r * m ≤ (univ.filter fun x : ↥L =>
+        (f₁ + (S.sum id) • f₂) x = u.eval (x : F)).card :=
+      hfilter_card ▸ Finset.card_le_card hsubfilter
+    have hle := relDist_le_of_agree hagree_ge
+    rw [hcardL] at hle
+    have harith : (1 : ℚ) - ((r * m : ℕ) : ℚ) / ((m * s : ℕ) : ℚ)
+        = 1 - (r : ℚ) / (s : ℚ) := by
+      push_cast
+      congr 1
+      field_simp
+    rw [harith] at hle
+    exact ⟨fun x : ↥L => u.eval (x : F), ⟨u, hudeg, fun x => rfl⟩, hle⟩
+  exact ⟨f₁, f₂, le_caBadFrac _ _ _ f₁ f₂ _ hclose hfar⟩
+
+/-- Corollary C.6 of [ABF26]: the same construction read as a list-decoding
+lower bound.  Taking `Fam` = all `r`-subsets of `G` (vacuously a
+`(G, r, 0)`-useful family), there is a *single word* `f` with at least
+`(s choose r)` codewords at distance `1 − r/s`, provided
+`(r−1)·m < k ≤ r·m`. -/
+proof_wanted kkh_list_lower_bound
+    (L G : Finset F) (m s r k : ℕ)
+    (hm : 0 < m) (hs : 0 < s) (hr : 1 ≤ r) (hrs : r < s)
+    (hn : L.card = m * s) (hG : G.card = s)
+    (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
+    (hk₁ : (r - 1) * m < k) (hk₂ : k ≤ r * m) :
+    ∃ f : ↥L → F, Nat.choose s r ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f
+
+/-- Corollary C.7 of [ABF26] (even case): if `G` is closed under negation,
+the `(s/2 choose r/2)` unions of `t = r/2` antipodal pairs `{α, −α}` all
+have subset sum `0`, forming a `(G, r, 1)`-useful family; this pushes the
+list-decoding lower bound into the wider dimension range
+`(r−2)·m < k ≤ r·m`. -/
+proof_wanted kkh_list_lower_bound_antipodal
+    (L G : Finset F) (m s r k : ℕ)
+    (hm : 0 < m) (hs : 0 < s) (hr : 2 ≤ r) (hrs : r < s)
+    (hreven : r % 2 = 0) (hseven : s % 2 = 0)
+    (hneg : ∀ g ∈ G, -g ∈ G)
+    (hn : L.card = m * s) (hG : G.card = s)
+    (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
+    (hk₁ : (r - 2) * m < k) (hk₂ : k ≤ r * m) :
+    ∃ f : ↥L → F,
+      Nat.choose (s / 2) (r / 2) ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f
+
+end Proxigap
