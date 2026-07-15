@@ -32,6 +32,75 @@ open Finset Polynomial
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
+/-! ### Vanishing-polynomial toolkit
+
+Facts about `V_S(X) = ∏_{α ∈ S} (X − α)` shared by the CA and list-decoding
+lower bounds. -/
+
+theorem vanishing_monic (S : Finset F) : (∏ α ∈ S, (X - C α)).Monic :=
+  monic_prod_of_monic _ _ fun α _ => monic_X_sub_C α
+
+theorem vanishing_natDegree (S : Finset F) :
+    (∏ α ∈ S, (X - C α)).natDegree = S.card := by
+  rw [natDegree_prod _ _ fun α _ => X_sub_C_ne_zero α]
+  simp
+
+theorem vanishing_coeff_card (S : Finset F) :
+    (∏ α ∈ S, (X - C α)).coeff S.card = 1 := by
+  have h := (vanishing_monic S).coeff_natDegree
+  rwa [vanishing_natDegree] at h
+
+theorem vanishing_coeff_pred (S : Finset F) (hS : 1 ≤ S.card) :
+    (∏ α ∈ S, (X - C α)).coeff (S.card - 1) = -(S.sum id) := by
+  have h1 : (∏ α ∈ S, (X - C α)).nextCoeff = -(∑ α ∈ S, α) := by
+    simpa using prod_X_sub_C_nextCoeff (s := S) id
+  have h2 := nextCoeff_of_natDegree_pos (p := ∏ α ∈ S, (X - C α))
+    (by rw [vanishing_natDegree]; omega)
+  rw [vanishing_natDegree] at h2
+  rw [← h2, h1]
+  rfl
+
+theorem vanishing_eval_eq_zero_iff (S : Finset F) (y : F) :
+    (∏ α ∈ S, (X - C α)).eval y = 0 ↔ y ∈ S := by
+  rw [eval_prod, Finset.prod_eq_zero_iff]
+  simp [sub_eq_zero, eq_comm]
+
+/-- Chopping the leading term `X^{|S|}` leaves degree `≤ |S| − 1`. -/
+theorem vanishing_sub_head1_natDegree_le (S : Finset F) :
+    ((∏ α ∈ S, (X - C α)) - X ^ S.card).natDegree ≤ S.card - 1 := by
+  rw [natDegree_le_iff_coeff_eq_zero]
+  intro N hN
+  simp only [coeff_sub, coeff_X_pow]
+  rcases Nat.lt_or_ge N S.card with h | h
+  · exact ((by omega : False)).elim
+  · rcases Nat.eq_or_lt_of_le h with heq | hlt
+    · rw [← heq, if_pos rfl, vanishing_coeff_card]
+      ring
+    · rw [if_neg (by omega),
+        coeff_eq_zero_of_natDegree_lt (by rw [vanishing_natDegree]; exact hlt)]
+      ring
+
+/-- Chopping the two leading terms `X^{|S|} − (Σ S)·X^{|S|−1}` leaves degree
+`≤ |S| − 2`. -/
+theorem vanishing_sub_head2_natDegree_le (S : Finset F) (hS2 : 2 ≤ S.card) :
+    ((∏ α ∈ S, (X - C α))
+      - (X ^ S.card - C (S.sum id) * X ^ (S.card - 1))).natDegree
+      ≤ S.card - 2 := by
+  rw [natDegree_le_iff_coeff_eq_zero]
+  intro N hN
+  simp only [coeff_sub, coeff_C_mul, coeff_X_pow]
+  rcases Nat.lt_or_ge N S.card with h | h
+  · have hNeq : N = S.card - 1 := by omega
+    subst hNeq
+    rw [if_neg (by omega), if_pos rfl, vanishing_coeff_pred S (by omega)]
+    ring
+  · rcases Nat.eq_or_lt_of_le h with heq | hlt
+    · rw [← heq, if_pos rfl, if_neg (by omega), vanishing_coeff_card]
+      ring
+    · rw [if_neg (by omega), if_neg (by omega),
+        coeff_eq_zero_of_natDegree_lt (by rw [vanishing_natDegree]; exact hlt)]
+      ring
+
 /-- Filtering the ambient `Finset` or its coercion to a subtype gives the
 same count. -/
 theorem subtype_filter_card (L : Finset F) (P : F → Prop) [DecidablePred P] :
@@ -44,6 +113,36 @@ theorem subtype_filter_card (L : Finset F) (P : F → Prop) [DecidablePred P] :
   · intro y hy
     obtain ⟨hyL, hyP⟩ := Finset.mem_filter.mp hy
     exact ⟨⟨y, hyL⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyP⟩, rfl⟩
+
+/-- The preimage of `S ⊆ G` under the `m`-to-1 map `ψ(x) = x^m` has exactly
+`|S|·m` points of the domain. -/
+theorem psi_preimage_card (L G : Finset F) (m : ℕ) (S : Finset F)
+    (hSG : S ⊆ G)
+    (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m) :
+    (univ.filter fun x : ↥L => ((x : F)) ^ m ∈ S).card = S.card * m := by
+  classical
+  rw [subtype_filter_card L fun y => y ^ m ∈ S]
+  have hsplit : L.filter (fun y => y ^ m ∈ S)
+      = S.biUnion fun g => L.filter fun y => y ^ m = g := by
+    ext y
+    simp only [Finset.mem_filter, Finset.mem_biUnion]
+    constructor
+    · rintro ⟨hy, hyS⟩
+      exact ⟨y ^ m, hyS, hy, rfl⟩
+    · rintro ⟨g, hg, hyL, hyg⟩
+      exact ⟨hyL, hyg ▸ hg⟩
+  have hdisj : ∀ g₁ ∈ S, ∀ g₂ ∈ S, g₁ ≠ g₂ →
+      Disjoint (L.filter fun y => y ^ m = g₁)
+        (L.filter fun y => y ^ m = g₂) := by
+    intro g₁ _ g₂ _ hne
+    rw [Finset.disjoint_left]
+    intro y hy₁ hy₂
+    exact hne (((Finset.mem_filter.mp hy₁).2).symm.trans
+      ((Finset.mem_filter.mp hy₂).2))
+  rw [hsplit, Finset.card_biUnion hdisj]
+  calc ∑ g ∈ S, (L.filter fun y => y ^ m = g).card
+      = ∑ _g ∈ S, m := Finset.sum_congr rfl fun g hg => hfib g (hSG hg)
+    _ = S.card * m := by rw [Finset.sum_const, smul_eq_mul]
 
 /-- Lemma C.1 of [ABF26]: with `L` a smooth domain of size `n = m·s` mapped
 `m`-to-1 by `x ↦ x^m` onto `G` of size `s`, any family `Fam` of `r`-subsets
@@ -229,32 +328,177 @@ theorem kkh_ca_lower_bound
     exact ⟨fun x : ↥L => u.eval (x : F), ⟨u, hudeg, fun x => rfl⟩, hle⟩
   exact ⟨f₁, f₂, le_caBadFrac _ _ _ f₁ f₂ _ hclose hfar⟩
 
-/-- Corollary C.6 of [ABF26]: the same construction read as a list-decoding
-lower bound.  Taking `Fam` = all `r`-subsets of `G` (vacuously a
-`(G, r, 0)`-useful family), there is a *single word* `f` with at least
-`(s choose r)` codewords at distance `1 − r/s`, provided
-`(r−1)·m < k ≤ r·m`. -/
-proof_wanted kkh_list_lower_bound
-    (L G : Finset F) (m s r k : ℕ)
-    (hm : 0 < m) (hs : 0 < s) (hr : 1 ≤ r) (hrs : r < s)
+/-! ### List-decoding lower bounds (Lemma C.5 / Corollaries C.6–C.7)
+
+The engine below is Lemma C.5 of [ABF26] in a head-polynomial formulation:
+if all vanishing polynomials `V_S` of the family share a common *head*
+`h(Y)` up to tails of degree `≤ d`, then `f(x) = h(x^m)` has a codeword
+`u_S(x) = (h − V_S)(x^m)` at distance exactly `1 − r/s` for every
+`S ∈ Fam`, provided `d·m < k`.
+
+Distinctness of the `u_S` is purely combinatorial here (simpler than in the
+paper): the agreement set of `u_S` with `f` is *exactly* `ψ^{-1}(S)`, so
+`S` is recoverable from `u_S` by sampling one fiber point per subgroup
+element. -/
+
+theorem kkh_list_lower_bound_of_head
+    (L G : Finset F) (m s r k d : ℕ)
+    (hm : 0 < m) (hs : 0 < s)
     (hn : L.card = m * s) (hG : G.card = s)
     (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
-    (hk₁ : (r - 1) * m < k) (hk₂ : k ≤ r * m) :
-    ∃ f : ↥L → F, Nat.choose s r ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f
+    (Fam : Finset (Finset F))
+    (hFam : ∀ S ∈ Fam, S ⊆ G ∧ S.card = r)
+    (head : Polynomial F)
+    (htail : ∀ S ∈ Fam, ((∏ α ∈ S, (X - C α)) - head).natDegree ≤ d)
+    (hdk : d * m < k) :
+    ∃ f : ↥L → F, Fam.card ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f := by
+  classical
+  have hcardL : Fintype.card ↥L = m * s := by rw [Fintype.card_coe, hn]
+  set f : ↥L → F := fun x => head.eval ((x : F) ^ m) with hf
+  refine ⟨f, ?_⟩
+  set Ψ : Finset F → (↥L → F) :=
+    fun S => fun x => (head - ∏ α ∈ S, (X - C α)).eval ((x : F) ^ m) with hΨ
+  -- the agreement set of `Ψ S` with `f` is exactly `ψ^{-1}(S)`
+  have hiff : ∀ (S : Finset F) (x : ↥L),
+      f x = Ψ S x ↔ ((x : F)) ^ m ∈ S := by
+    intro S x
+    rw [hf, hΨ]
+    simp only [eval_sub]
+    rw [← vanishing_eval_eq_zero_iff S ((x : F) ^ m)]
+    constructor
+    · intro he
+      linear_combination he
+    · intro h0
+      rw [h0, sub_zero]
+  -- each `Ψ S` is a codeword
+  have hmem : ∀ S ∈ Fam, Ψ S ∈ RSCode F L k := by
+    intro S hS
+    have hd1 : (head - ∏ α ∈ S, (X - C α)).natDegree ≤ d := by
+      rw [show head - ∏ α ∈ S, (X - C α)
+          = -((∏ α ∈ S, (X - C α)) - head) by ring, natDegree_neg]
+      exact htail S hS
+    have hdeg : ((head - ∏ α ∈ S, (X - C α)).comp (X ^ m)).degree
+        < (k : WithBot ℕ) := by
+      have h1 : ((head - ∏ α ∈ S, (X - C α)).comp (X ^ m)).natDegree ≤ d * m :=
+        le_trans natDegree_comp_le
+          (by rw [natDegree_X_pow]; exact Nat.mul_le_mul_right _ hd1)
+      calc ((head - ∏ α ∈ S, (X - C α)).comp (X ^ m)).degree
+          ≤ (((head - ∏ α ∈ S, (X - C α)).comp (X ^ m)).natDegree : WithBot ℕ) :=
+            degree_le_natDegree
+        _ < (k : WithBot ℕ) := by exact_mod_cast lt_of_le_of_lt h1 hdk
+    exact ⟨(head - ∏ α ∈ S, (X - C α)).comp (X ^ m), hdeg,
+      fun x => by simp [hΨ, eval_comp]⟩
+  -- each `Ψ S` is `(1 − r/s)`-close to `f`
+  have hclose : ∀ S ∈ Fam, relDist f (Ψ S) ≤ 1 - (r : ℚ) / s := by
+    intro S hS
+    obtain ⟨hSG, hScard⟩ := hFam S hS
+    have hcount : (univ.filter fun x : ↥L => ((x : F)) ^ m ∈ S).card = r * m := by
+      rw [psi_preimage_card L G m S hSG hfib, hScard]
+    have hsub : (univ.filter fun x : ↥L => ((x : F)) ^ m ∈ S)
+        ⊆ univ.filter fun x : ↥L => f x = Ψ S x :=
+      fun x hx => Finset.mem_filter.mpr
+        ⟨Finset.mem_univ _, (hiff S x).mpr (Finset.mem_filter.mp hx).2⟩
+    have hagree : r * m ≤ (univ.filter fun x : ↥L => f x = Ψ S x).card :=
+      hcount ▸ Finset.card_le_card hsub
+    have hle := relDist_le_of_agree hagree
+    rw [hcardL] at hle
+    have harith : (1 : ℚ) - ((r * m : ℕ) : ℚ) / ((m * s : ℕ) : ℚ)
+        = 1 - (r : ℚ) / (s : ℚ) := by
+      have hm' : ((m : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hm.ne'
+      have hs' : ((s : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hs.ne'
+      push_cast
+      congr 1
+      field_simp
+    rw [harith] at hle
+    exact hle
+  -- `S` is recoverable from `Ψ S`, so `Ψ` is injective on the family
+  have hinj : Set.InjOn Ψ ↑Fam := by
+    have key : ∀ A B : Finset F, A ⊆ G → B ⊆ G → Ψ A = Ψ B → A ⊆ B := by
+      intro A B hAG hBG hAB g hgA
+      have hfibg : 0 < (L.filter fun x => x ^ m = g).card := by
+        rw [hfib g (hAG hgA)]
+        exact hm
+      obtain ⟨x, hx⟩ := Finset.card_pos.mp hfibg
+      obtain ⟨hxL, hxg⟩ := Finset.mem_filter.mp hx
+      have h1 : f ⟨x, hxL⟩ = Ψ A ⟨x, hxL⟩ :=
+        (hiff A _).mpr (by rw [show ((⟨x, hxL⟩ : ↥L) : F) = x from rfl, hxg]; exact hgA)
+      have h2 : f ⟨x, hxL⟩ = Ψ B ⟨x, hxL⟩ := by rw [h1, hAB]
+      have h3 := (hiff B _).mp h2
+      rwa [show ((⟨x, hxL⟩ : ↥L) : F) = x from rfl, hxg] at h3
+    intro S hS S' hS' hEq
+    obtain ⟨hSG, -⟩ := hFam S (Finset.mem_coe.mp hS)
+    obtain ⟨hS'G, -⟩ := hFam S' (Finset.mem_coe.mp hS')
+    exact Finset.Subset.antisymm (key S S' hSG hS'G hEq) (key S' S hS'G hSG hEq.symm)
+  -- count
+  have hsubset : (↑(Fam.image Ψ) : Set (↥L → F))
+      ⊆ {c ∈ RSCode F L k | relDist f c ≤ 1 - (r : ℚ) / s} := by
+    intro c hc
+    obtain ⟨S, hS, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hc)
+    exact ⟨hmem S hS, hclose S hS⟩
+  calc Fam.card = (Fam.image Ψ).card := (Finset.card_image_of_injOn hinj).symm
+    _ = (↑(Fam.image Ψ) : Set (↥L → F)).ncard := (Set.ncard_coe_finset _).symm
+    _ ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f :=
+        Set.ncard_le_ncard hsubset (Set.toFinite _)
 
-/-- Corollary C.7 of [ABF26] (even case): if `G` is closed under negation,
-the `(s/2 choose r/2)` unions of `t = r/2` antipodal pairs `{α, −α}` all
-have subset sum `0`, forming a `(G, r, 1)`-useful family; this pushes the
-list-decoding lower bound into the wider dimension range
-`(r−2)·m < k ≤ r·m`. -/
+/-- Corollary C.6 of [ABF26]: with `Fam` = all `r`-subsets of `G` (vacuously
+a `(G, r, 0)`-useful family, head `X^r`), a single word has at least
+`(s choose r)` codewords at distance `1 − r/s`, provided `(r−1)·m < k`. -/
+theorem kkh_list_lower_bound
+    (L G : Finset F) (m s r k : ℕ)
+    (hm : 0 < m) (hs : 0 < s)
+    (hn : L.card = m * s) (hG : G.card = s)
+    (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
+    (hk₁ : (r - 1) * m < k) :
+    ∃ f : ↥L → F, Nat.choose s r ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f := by
+  classical
+  obtain ⟨f, hf⟩ := kkh_list_lower_bound_of_head L G m s r k (r - 1) hm hs hn hG hfib
+    (G.powersetCard r) (fun S hS => Finset.mem_powersetCard.mp hS) (X ^ r)
+    (fun S hS => by
+      obtain ⟨-, hScard⟩ := Finset.mem_powersetCard.mp hS
+      have h := vanishing_sub_head1_natDegree_le S
+      rwa [hScard] at h)
+    hk₁
+  refine ⟨f, ?_⟩
+  rwa [Finset.card_powersetCard, hG] at hf
+
+/-- The `(G, r, 1)`-useful case of Lemma C.5 of [ABF26]: a family of
+`r`-subsets with a *common sum* `λ` (head `X^r − λ·X^{r−1}`) gives a list
+lower bound already for `(r−2)·m < k`.  Corollary C.7's antipodal families
+are the special case `λ = 0`. -/
+theorem kkh_list_lower_bound_common_sum
+    (L G : Finset F) (m s r k : ℕ) (lam : F)
+    (hm : 0 < m) (hs : 0 < s) (hr2 : 2 ≤ r)
+    (hn : L.card = m * s) (hG : G.card = s)
+    (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
+    (Fam : Finset (Finset F))
+    (hFam : ∀ S ∈ Fam, S ⊆ G ∧ S.card = r)
+    (hsum : ∀ S ∈ Fam, S.sum id = lam)
+    (hk₁ : (r - 2) * m < k) :
+    ∃ f : ↥L → F, Fam.card ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f := by
+  classical
+  exact kkh_list_lower_bound_of_head L G m s r k (r - 2) hm hs hn hG hfib Fam hFam
+    (X ^ r - C lam * X ^ (r - 1))
+    (fun S hS => by
+      obtain ⟨-, hScard⟩ := hFam S hS
+      have h := vanishing_sub_head2_natDegree_le S (by omega)
+      rwa [hScard, hsum S hS] at h)
+    hk₁
+
+/-- Corollary C.7 of [ABF26] (even case): over a field of odd
+characteristic, if `G` is closed under negation then the
+`(s/2 choose r/2)` unions of `r/2` antipodal pairs `{α, −α}` form a family
+with common sum `0`; combining the combinatorial construction with
+`kkh_list_lower_bound_common_sum` gives the stated bound.  The remaining
+work is purely the pair-partition combinatorics. -/
 proof_wanted kkh_list_lower_bound_antipodal
     (L G : Finset F) (m s r k : ℕ)
+    (hchar : (2 : F) ≠ 0)
     (hm : 0 < m) (hs : 0 < s) (hr : 2 ≤ r) (hrs : r < s)
     (hreven : r % 2 = 0) (hseven : s % 2 = 0)
     (hneg : ∀ g ∈ G, -g ∈ G)
     (hn : L.card = m * s) (hG : G.card = s)
     (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
-    (hk₁ : (r - 2) * m < k) (hk₂ : k ≤ r * m) :
+    (hk₁ : (r - 2) * m < k) :
     ∃ f : ↥L → F,
       Nat.choose (s / 2) (r / 2) ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f
 

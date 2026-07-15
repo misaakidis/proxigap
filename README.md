@@ -36,7 +36,7 @@ lake build
 | `Proxigap.Code` | interleaved code C^{≡m}, list size Λ(C,δ,f), `RSCode`, smooth domains (Def. 2.8–2.12) | ✅ proved |
 | `Proxigap.Agreement` | ε_pg / ε_ca (Def. 4.1, with proximity loss) / ε_mca (Def. 4.3) + attack interfaces; **Fact 4.5** (both halves) and **Lemma 4.16** (unconditional MCA lower bound) | ✅ proved |
 | `Proxigap.Challenges` | ε* = 2⁻¹²⁸, `MCABoundHolds`, `ListBoundHolds`, and the two grand-challenge answer predicates | ✅ builds |
-| `Proxigap.KKH` | **Lemma C.1** of [ABF26] (the Krachun–Kazanin–Haböck attack template), fully proved; Corollaries C.6/C.7 as `proof_wanted` | ✅ proved |
+| `Proxigap.KKH` | **Lemma C.1** (KKH attack template), vanishing-polynomial toolkit, **Lemma C.5 engine** (`kkh_list_lower_bound_of_head`), **Corollary C.6** and the common-sum (q = 1) case, all proved; C.7's antipodal pair-partition combinatorics as `proof_wanted` | ✅ proved |
 | `Proxigap.Instances.F97` | fully concrete attack over 𝔽₉₇, certificates by `native_decide`; headline theorem sorry-free | ✅ proved |
 
 **Axiom audit** (`#print axioms`): `kkh_ca_lower_bound`, `mcaError_ge_of_linear`,
@@ -51,6 +51,13 @@ Notes recorded while formalizing:
 - Kambiré (arXiv:2604.09724) has a benign slip in the CA-failure step
   ("at most k roots" should be "(r−1)m roots"); the formal proof uses the
   correct bound, which still beats the `r·m` agreement.
+- In Lemma C.5's list bound, distinctness of the codewords `u_S` does not
+  need distinctness of vanishing polynomials: the agreement set of `u_S`
+  with `f` is exactly `ψ^{-1}(S)`, so `S` is recoverable by sampling one
+  fiber point per subgroup element. C.7's `k ≤ r·m` upper constraint is
+  also unnecessary for the pure list-size claim.
+- Corollary C.7 implicitly needs odd characteristic (its antipodal pairs
+  `{α, −α}` must have size 2); the `proof_wanted` statement records this.
 
 ## The 𝔽₉₇ pilot instance
 
@@ -63,8 +70,9 @@ Notes recorded while formalizing:
   ε_ca(C, 5/8) = 1;
 - δ = 5/8 is strictly **above the Johnson radius** ≈ 0.470
   (`johnson_lt_delta`, a real-arithmetic proof, no `sorry`);
-- 136 subsets share sum 0 (`zeroSum_count`), giving ≥ 136 > |𝔽| codewords
-  at radius 5/8 around a single word (Corollary C.7 route).
+- 136 subsets share sum 0 (`zeroSum_count`), and `listSize_ge_136` **proves**
+  ≥ 136 > 97 = |𝔽| codewords at radius 5/8 around a single word — a
+  machine-checked instance of "list size exceeds field size above Johnson".
 
 Toy field, so no "sufficiently large field" conjecture is touched — but the
 certificate skeleton is parameter-generic.
@@ -73,9 +81,11 @@ certificate skeleton is parameter-generic.
 
 1. ~~Prove `kkh_ca_lower_bound` (Lemma C.1)~~ — **done**.
 2. ~~Prove Lemma 4.16 (`mcaError_ge_of_linear`)~~ — **done**.
-3. **Corollaries C.6/C.7** (`kkh_list_lower_bound*`): the list-decoding
-   reading of the construction; needs injectivity of `S ↦ u_S` via
-   distinctness of vanishing polynomials.
+3. ~~Corollary C.6 + list-decoding engine~~ — **done** (the engine
+   `kkh_list_lower_bound_of_head` proves Lemma C.5's essence; injectivity of
+   `S ↦ u_S` turned out to be purely combinatorial — the agreement set is
+   exactly `ψ^{-1}(S)` — no polynomial-uniqueness machinery needed). Open:
+   C.7's antipodal pair-partition count (`proof_wanted`, needs char ≠ 2).
 4. **Production-field certificates.** Port the 𝔽₉₇ instance to
    M31 = 2³¹ − 1, QM31 ≈ 2¹²⁴, BabyBear, Goldilocks: certified admissibility
    of (q, a, b) tuples / subset-sum counts mapping which deployed FRI fields

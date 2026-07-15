@@ -72,6 +72,25 @@ Corollary C.7 promises only `(8 choose 3) = 56`. -/
 theorem zeroSum_count : (Fam.filter fun S => S.sum id = 0).card = 136 := by
   native_decide
 
+/-- The zero-sum attack family: the `136` six-subsets of `G` with sum `0`. -/
+def zeroSumFam : Finset (Finset F) := Fam.filter fun S => S.sum id = 0
+
+theorem zeroSumFam_card : zeroSumFam.card = 136 := zeroSum_count
+
+/-- Certified list-decoding lower bound: some word has at least
+`136 > 97 = |𝔽|` codewords of `RS[𝔽₉₇, L, 10]` within distance `5/8` —
+i.e. above the Johnson radius the list size can exceed the field size.
+Fully proved via `kkh_list_lower_bound_common_sum` (`λ = 0`). -/
+theorem listSize_ge_136 :
+    ∃ f : ↥L → F, 136 ≤ listSize (RSCode F L 10) (1 - (6 : ℚ) / 16) f := by
+  obtain ⟨f, hf⟩ := kkh_list_lower_bound_common_sum L G 2 16 6 10 0
+    (by norm_num) (by norm_num) (by norm_num)
+    L_card G_card fiber_two_to_one zeroSumFam
+    (fun S hS => Fam_spec S (Finset.mem_filter.mp hS).1)
+    (fun S hS => (Finset.mem_filter.mp hS).2)
+    (by norm_num)
+  exact ⟨f, by rwa [zeroSumFam_card] at hf⟩
+
 /-- The distance `δ = 5/8` of the attack is strictly above the Johnson
 radius `J(δ_min) = 1 − √(1 − δ_min)` of `RS[𝔽₉₇, L, 10]`, whose minimum
 distance is `δ_min = (n − k + 1)/n = 23/32`. -/
