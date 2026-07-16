@@ -79,3 +79,18 @@ instance, finite facts by `native_decide`):
 reach `2⁻¹²⁸·|𝔽|` and `|𝔽|` is polynomial in `n`, the certified upper
 envelope is `δ*(ρ) ≤ capacity − Θ(1/log|𝔽|)`. Construction side only; the
 matching lower envelope (worst-case Johnson bound) is the open problem.
+
+## Symbolic verification
+
+`notes/verify_plan.py` (SymPy, exact CAS) independently re-checks the
+load-bearing algebra — all pass:
+- the agreement-set Johnson bound equals the published Cassuto–Bruck form,
+  with threshold exactly at the Johnson radius `n(1−√(1−d/n))`;
+- `J(δ_min)=1−√ρ` and capacity `1−ρ` per rate;
+- the lower-envelope denominator `(1−δ)²−(1−δ_min)` and the uniform Johnson
+  constant `K ≤ 1/((1−δ)²−ρ)`;
+- the tower `gap = capacity − radius = 1/s`;
+- `3^(s/2)` and `(s/2 choose s/4)` giving `log₂(list)=Θ(s)=Θ(1/gap)`.
+
+(The claude.ai Wolfram MCP server is unreachable from a headless/background
+session; SymPy is the reachable exact substitute.)

@@ -155,35 +155,31 @@ theorem exists_large_image
     have hoff : (X.offDiag.card : ℚ) ≤ lam * (lam - 1) := by
       have hle : X.card ≤ X.card * X.card :=
         Nat.le_mul_of_pos_left _ (Finset.card_pos.mpr hX)
-      rw [Finset.offDiag_card, Nat.cast_sub hle]
+      rw [Finset.offDiag_card, Nat.cast_sub hle, hlam]
       push_cast
-      rw [hlam]
-      ring_nf
-      exact le_refl _
+      nlinarith [sq_nonneg ((X.card : ℚ))]
     have hsum : ∑ v : V,
         (q * ((X.offDiag.filter fun p => φ v p.1 = φ v p.2).card : ℚ))
         ≤ ∑ _v : V, lam * (lam - 1) := by
-      have h1 : ∑ v : V,
-          (q * ((X.offDiag.filter fun p => φ v p.1 = φ v p.2).card : ℚ))
+      calc ∑ v : V,
+            (q * ((X.offDiag.filter fun p => φ v p.1 = φ v p.2).card : ℚ))
           = ∑ p ∈ X.offDiag,
-              q * (((univ : Finset V).filter fun v => φ v p.1 = φ v p.2).card : ℚ) := by
-        rw [← Finset.mul_sum, ← Finset.mul_sum]
-        congr 1
-        exact_mod_cast congrArg (fun n : ℕ => (n : ℚ)) hswapN
-      have h2 : ∑ p ∈ X.offDiag,
-          q * (((univ : Finset V).filter fun v => φ v p.1 = φ v p.2).card : ℚ)
-          ≤ ∑ _p ∈ X.offDiag, (Fintype.card V : ℚ) :=
-        Finset.sum_le_sum fun p hp => by
-          obtain ⟨hp1, hp2, hpne⟩ := Finset.mem_offDiag.mp hp
-          exact hcol _ hp1 _ hp2 hpne
-      have h3 : ∑ _p ∈ X.offDiag, (Fintype.card V : ℚ)
-          ≤ ∑ _v : V, lam * (lam - 1) := by
-        rw [Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul,
-          Finset.card_univ]
-        rw [mul_comm ((Fintype.card V : ℚ))]
-        gcongr
-        · positivity
-      exact (h1.le.trans h2).trans h3
+              q * (((univ : Finset V).filter
+                fun v => φ v p.1 = φ v p.2).card : ℚ) := by
+            rw [← Finset.mul_sum, ← Finset.mul_sum]
+            congr 1
+            exact_mod_cast congrArg (fun n : ℕ => (n : ℚ)) hswapN
+        _ ≤ ∑ _p ∈ X.offDiag, (Fintype.card V : ℚ) :=
+            Finset.sum_le_sum fun p hp => by
+              obtain ⟨hp1, hp2, hpne⟩ := Finset.mem_offDiag.mp hp
+              exact hcol _ hp1 _ hp2 hpne
+        _ = (X.offDiag.card : ℚ) * (Fintype.card V : ℚ) := by
+            rw [Finset.sum_const, nsmul_eq_mul]
+        _ ≤ (lam * (lam - 1)) * (Fintype.card V : ℚ) :=
+            mul_le_mul_of_nonneg_right hoff (by positivity)
+        _ = ∑ _v : V, lam * (lam - 1) := by
+            rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
+            ring
     obtain ⟨v, -, hv⟩ := Finset.exists_le_of_sum_le Finset.univ_nonempty hsum
     exact ⟨v, hv⟩
   obtain ⟨v, hvcoll⟩ := havg
@@ -234,18 +230,21 @@ theorem exists_large_image
     rw [← hEsq]
     omega
   -- discrete Cauchy–Schwarz over the fibers
-  have hCS := sq_sum_le_card_mul_sum_sq (s := img) (f := fun b => (fib b : ℚ))
-  rw [show ∑ b ∈ img, (fib b : ℚ) = lam by
-        rw [hlam]; exact_mod_cast congrArg (fun n : ℕ => (n : ℚ)) hsum1] at hCS
-  have hsumsq : ∑ b ∈ img, ((fib b : ℚ)) ^ 2
-      = (((X.offDiag.filter fun p => φ v p.1 = φ v p.2).card : ℚ)) + lam := by
-    rw [hlam]
-    push_cast [← hsum2]
-    exact Finset.sum_congr rfl fun b _ => by push_cast; ring
-  rw [hsumsq] at hCS
-  -- combine: q·λ² ≤ |img|·(q·coll + q·λ) ≤ |img|·λ·(q + λ − 1)
   set collQ : ℚ := ((X.offDiag.filter fun p => φ v p.1 = φ v p.2).card : ℚ)
     with hcollQ
+  have hCS := sq_sum_le_card_mul_sum_sq (s := img) (f := fun b => (fib b : ℚ))
+  rw [show ∑ b ∈ img, (fib b : ℚ) = lam by
+        rw [hlam]; exact_mod_cast hsum1.symm] at hCS
+  have hsumsq : ∑ b ∈ img, ((fib b : ℚ)) ^ 2 = collQ + lam := by
+    have hnat : ∑ b ∈ img, ((fib b : ℚ)) ^ 2
+        = ((∑ b ∈ img, fib b * fib b : ℕ) : ℚ) := by
+      push_cast
+      exact Finset.sum_congr rfl fun b _ => by ring
+    rw [hnat, hsum2, hcollQ, hlam]
+    push_cast
+    ring
+  rw [hsumsq] at hCS
+  -- combine: q·λ² ≤ |img|·(q·coll + q·λ) ≤ |img|·λ·(q + λ − 1)
   have hcoll0 : 0 ≤ collQ := by rw [hcollQ]; positivity
   have himg0 : (0 : ℚ) ≤ ((img.card : ℕ) : ℚ) := by positivity
   have hkey : lam * (q * lam) ≤ lam * ((q + lam - 1) * (img.card : ℚ)) := by
@@ -392,11 +391,11 @@ theorem winning_set_lower_bound
       · -- same second coordinate forces `a.1 = b.1`, contradicting `a ≠ b`
         exfalso
         apply hab
-        refine Prod.ext ?_ hab2
-        have := hμ2
-        rw [hab2] at this
-        have hcancel := mul_right_cancel₀ hb2 this
-        linarith [sub_left_injective.eq_iff.mp rfl]
+        have h' := hμ2
+        rw [hab2] at h'
+        have hcancel := mul_right_cancel₀ hb2 h'
+        have h1 : a.1 = b.1 := by linear_combination -hcancel
+        exact Prod.ext h1 hab2
       · have hzero : (μ - μ') * (b.2 - a.2) = 0 := by
           linear_combination hμ2 - hμ'2
         rcases mul_eq_zero.mp hzero with h | h
