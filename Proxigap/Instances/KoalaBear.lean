@@ -48,7 +48,7 @@ theorem q_eq : q = 2 ^ 31 - 2 ^ 24 + 1 := by norm_num
 
 abbrev F : Type := ZMod q
 
-instance : Fact (Nat.Prime q) := ⟨by norm_num⟩
+instance : Fact (Nat.Prime q) := ⟨by native_decide⟩
 
 /-- `ω = 3^((q−1)/2048)` has multiplicative order `2048 = 2¹¹`
 (`q − 1 = 2²⁴·127`, so the power-of-two subgroups go up to `2²⁴`). -/
