@@ -1,0 +1,562 @@
+<title>The Proximity Gap — a phase diagram</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --ground:#EEF1F6; --surface:#FFFFFF; --surface-2:#F6F8FB;
+    --ink:#121722; --ink-soft:#59617440; --ink-mid:#5A6273; --line:#D3D9E4;
+    --cold:#1E62C4; --cold-soft:#1E62C41f;
+    --hot:#D2451E; --hot-soft:#D2451E1f;
+    --accent:#7B3FF2; --accent-soft:#7B3FF21f;
+    --good:#1f8a5b;
+    --font-display: ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;
+    --font-body: system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --maxw: 74rem; --readw: 40rem;
+    --s-1:.79rem; --s0:1rem; --s1:1.26rem; --s2:1.6rem; --s3:2.05rem; --s4:2.7rem; --s5:3.9rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground:#090C13; --surface:#111725; --surface-2:#0D1220;
+      --ink:#E7EAF1; --ink-soft:#9aa3b430; --ink-mid:#96A0B3; --line:#232B3B;
+      --cold:#4F97FF; --cold-soft:#4F97FF24;
+      --hot:#FF6A3C; --hot-soft:#FF6A3C24;
+      --accent:#A585FF; --accent-soft:#A585FF24;
+      --good:#3fca8f;
+    }
+  }
+  :root[data-theme="light"] {
+    --ground:#EEF1F6; --surface:#FFFFFF; --surface-2:#F6F8FB;
+    --ink:#121722; --ink-mid:#5A6273; --line:#D3D9E4;
+    --cold:#1E62C4; --cold-soft:#1E62C41f; --hot:#D2451E; --hot-soft:#D2451E1f;
+    --accent:#7B3FF2; --accent-soft:#7B3FF21f; --good:#1f8a5b;
+    --surface-2b:#F6F8FB;
+  }
+  :root[data-theme="dark"] {
+    --ground:#090C13; --surface:#111725; --surface-2:#0D1220;
+    --ink:#E7EAF1; --ink-mid:#96A0B3; --line:#232B3B;
+    --cold:#4F97FF; --cold-soft:#4F97FF24; --hot:#FF6A3C; --hot-soft:#FF6A3C24;
+    --accent:#A585FF; --accent-soft:#A585FF24; --good:#3fca8f;
+  }
+
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:var(--font-body); font-size:var(--s0); line-height:1.62;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  .wrap { max-width:var(--maxw); margin:0 auto; padding:0 clamp(1.1rem,4vw,2.5rem); }
+  .read { max-width:var(--readw); }
+  h1,h2,h3 { font-family:var(--font-display); font-weight:600; text-wrap:balance; letter-spacing:-.02em; line-height:1.1; margin:0; }
+  p { margin:0 0 1rem; }
+  a { color:var(--cold); text-underline-offset:3px; }
+  .eyebrow {
+    font-family:var(--font-display); font-size:var(--s-1); letter-spacing:.22em;
+    text-transform:uppercase; color:var(--ink-mid); margin:0 0 .8rem;
+  }
+  .mono { font-family:var(--font-display); font-variant-numeric:tabular-nums; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* ---- hero ---- */
+  header { position:relative; padding:clamp(3rem,9vw,6rem) 0 2.4rem; border-bottom:1px solid var(--line); }
+  .hero-grid { display:grid; gap:2.2rem; grid-template-columns:1fr; }
+  @media (min-width:860px){ .hero-grid { grid-template-columns:1.05fr .95fr; align-items:center; } }
+  h1 { font-size:clamp(2.3rem,6.4vw,var(--s5)); }
+  h1 .frac { color:var(--accent); }
+  .lede { font-size:var(--s1); color:var(--ink); max-width:34rem; margin-top:1.3rem; }
+  .lede b { font-weight:600; }
+  .spine {
+    height:14px; border-radius:20px; margin-top:1.6rem;
+    background:linear-gradient(90deg,var(--cold) 0%, #7f8aa0 46%, var(--hot) 100%);
+  }
+  .spine-labels { display:flex; justify-content:space-between; font-family:var(--font-display);
+    font-size:var(--s-1); color:var(--ink-mid); margin-top:.5rem; }
+
+  .theme-toggle {
+    position:absolute; top:1.2rem; right:0; font-family:var(--font-display); font-size:var(--s-1);
+    background:var(--surface); color:var(--ink-mid); border:1px solid var(--line);
+    border-radius:999px; padding:.4rem .8rem; cursor:pointer; letter-spacing:.05em;
+  }
+  .theme-toggle:hover { color:var(--ink); border-color:var(--ink-mid); }
+
+  /* ---- sections ---- */
+  section { padding:clamp(2.8rem,7vw,4.6rem) 0; border-bottom:1px solid var(--line); }
+  .kicker { display:flex; align-items:baseline; gap:.8rem; margin-bottom:1.4rem; }
+  .kicker .tag { font-family:var(--font-display); font-size:var(--s-1); color:var(--accent);
+    letter-spacing:.12em; border:1px solid var(--accent); border-radius:5px; padding:.12rem .5rem; }
+  h2 { font-size:clamp(1.6rem,4.2vw,var(--s3)); margin-bottom:.2rem; }
+  .sub { color:var(--ink-mid); font-size:var(--s1); margin-bottom:1.8rem; max-width:42rem; }
+
+  .fig { background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    padding:clamp(1.1rem,3vw,1.9rem); margin:1.4rem 0; }
+  .fig-cap { font-size:var(--s-1); color:var(--ink-mid); margin-top:1rem; font-family:var(--font-display); }
+  .controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:1.2rem; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; background:var(--surface-2); }
+  .seg button { font-family:var(--font-display); font-size:var(--s-1); border:0; background:transparent;
+    color:var(--ink-mid); padding:.45rem .75rem; cursor:pointer; }
+  .seg button[aria-pressed="true"] { background:var(--accent); color:#fff; }
+  .seg button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  label.rng { font-family:var(--font-display); font-size:var(--s-1); color:var(--ink-mid); display:flex; align-items:center; gap:.7rem; }
+  input[type=range]{ accent-color:var(--accent); width:min(260px,50vw); }
+  button.act { font-family:var(--font-display); font-size:var(--s-1); background:var(--surface-2);
+    border:1px solid var(--line); color:var(--ink); padding:.45rem .85rem; border-radius:9px; cursor:pointer; }
+  button.act:hover { border-color:var(--accent); }
+  button.act:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+
+  .grid2 { display:grid; gap:1.2rem; grid-template-columns:1fr; }
+  @media (min-width:760px){ .grid2 { grid-template-columns:1fr 1fr; } }
+
+  .readout { display:flex; flex-wrap:wrap; gap:1.4rem; margin-top:1rem; font-family:var(--font-display); }
+  .readout .r { display:flex; flex-direction:column; }
+  .readout .r .v { font-size:var(--s2); font-variant-numeric:tabular-nums; line-height:1; }
+  .readout .r .k { font-size:var(--s-1); color:var(--ink-mid); letter-spacing:.05em; margin-top:.35rem; }
+
+  .swatch { display:inline-block; width:.7em; height:.7em; border-radius:2px; vertical-align:middle; margin-right:.35em; }
+
+  svg { display:block; width:100%; height:auto; }
+  .scrollx { overflow-x:auto; }
+
+  /* phase diagram */
+  .phase-track { position:relative; height:76px; border-radius:10px; margin:1.5rem 0 2.8rem;
+    background:linear-gradient(90deg,var(--cold) 0%, var(--cold) 14%, #808aa0 50%, var(--hot) 92%, var(--hot) 100%); }
+  .phase-track .region { position:absolute; top:0; bottom:0; }
+  .win { background:repeating-linear-gradient(45deg, #ffffff22 0 7px, #ffffff05 7px 14px); border-left:2px dashed #fff9; border-right:2px dashed #fff9; }
+  .mark { position:absolute; top:-6px; bottom:-6px; width:2px; background:var(--ink); }
+  .mark.dstar { width:0; border-left:2.5px dotted var(--accent); background:transparent; }
+  .mark .lab { position:absolute; top:-2.55rem; left:50%; transform:translateX(-50%);
+    font-family:var(--font-display); font-size:var(--s-1); white-space:nowrap; color:var(--ink);
+    background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:.12rem .45rem; }
+  .mark .val { position:absolute; bottom:-1.7rem; left:50%; transform:translateX(-50%);
+    font-family:var(--font-display); font-size:var(--s-1); color:var(--ink-mid); font-variant-numeric:tabular-nums; }
+  .mark.dstar .lab { color:var(--accent); border-color:var(--accent); }
+
+  .legend { display:flex; flex-wrap:wrap; gap:1rem 1.6rem; font-family:var(--font-display); font-size:var(--s-1); color:var(--ink-mid); }
+
+  /* conjecture cards */
+  .cards { display:grid; gap:1rem; grid-template-columns:1fr; margin-top:.5rem; }
+  @media (min-width:720px){ .cards { grid-template-columns:1fr 1fr; } }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.2rem 1.3rem; position:relative; }
+  .card h3 { font-size:var(--s1); margin-bottom:.5rem; }
+  .card p { font-size:var(--s-1); color:var(--ink-mid); margin:0; line-height:1.55; }
+  .status { font-family:var(--font-display); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+    padding:.16rem .5rem; border-radius:5px; display:inline-block; margin-bottom:.7rem; }
+  .st-dead { background:var(--hot-soft); color:var(--hot); }
+  .st-open { background:var(--accent-soft); color:var(--accent); }
+  .st-bet  { background:var(--cold-soft); color:var(--cold); }
+  .st-proved { background:color-mix(in srgb, var(--good) 15%, transparent); color:var(--good); }
+
+  .tightlist { padding-left:1.1rem; margin:.4rem 0 0; }
+  .tightlist li { margin-bottom:.35rem; }
+
+  footer { padding:3rem 0 4rem; color:var(--ink-mid); font-size:var(--s-1); font-family:var(--font-display); }
+  footer .wrap > div { max-width:var(--readw); }
+  .proved-line { display:flex; gap:.6rem; align-items:baseline; margin-bottom:.4rem; }
+  .proved-line .ok { color:var(--good); }
+
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+
+<button class="theme-toggle" id="themeBtn" aria-label="Toggle colour theme">◑ theme</button>
+
+<header>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Reed–Solomon proximity gaps · the $1M question</p>
+        <h1>How tightly can the ground&nbsp;states of a <span class="frac">symmetric crystal</span> cluster?</h1>
+        <p class="lede">A Reed–Solomon code is a flat lattice of special points in a huge discrete space.
+        Inflate a tube around it and shoot a line through two words: the line is either <b>immersed</b>
+        in the tube or barely <b>grazes</b> it — never half-in. That dichotomy is the <b>proximity gap</b>,
+        and how fat the tube can get before it breaks is a phase transition worth a million dollars.</p>
+      </div>
+      <div class="fig" aria-hidden="false" style="margin:0">
+        <svg id="hero-svg" viewBox="0 0 420 300" role="img" aria-label="A code drawn as a line with a proximity tube; one received line is immersed, another grazes."></svg>
+        <p class="fig-cap">The code <span class="mono">C</span> (—), its radius-δ tube (▓), an <span style="color:var(--cold)">immersed</span> line and a <span style="color:var(--hot)">grazing</span> line.</p>
+      </div>
+    </div>
+    <div class="spine" aria-hidden="true"></div>
+    <div class="spine-labels"><span>δ = 0 · exact</span><span>the decoding-radius axis</span><span>δ = 1 · everything</span></div>
+  </div>
+</header>
+
+<section id="object">
+  <div class="wrap">
+    <div class="kicker"><span class="tag">01</span><p class="eyebrow" style="margin:0">The mathematical object</p></div>
+    <h2>A k-flat in Hamming space</h2>
+    <p class="sub">Strip away the cryptography and one object remains.</p>
+    <div class="read">
+      <p>Fix a finite field <span class="mono">𝔽</span> and <span class="mono">n</span> evaluation points. A Reed–Solomon
+      codeword is the vector of values of a degree&#8209;<span class="mono">&lt;k</span> polynomial. The evaluation map turns
+      <span class="mono">k</span> coefficients into <span class="mono">n</span> values, so <b>the code <span class="mono">C</span> is a
+      <span class="mono">k</span>-dimensional linear subspace — a flat — sitting inside <span class="mono">𝔽ⁿ</span>.</b></p>
+      <p>The only geometry is the <b>Hamming metric</b>: the distance between two points is the fraction of coordinates
+      where they differ. A received word is just a point <span class="mono">f ∈ 𝔽ⁿ</span>. Everything that follows is the
+      geometry of one flat crystal of codewords and the balls we draw around it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gap">
+  <div class="wrap">
+    <div class="kicker"><span class="tag">02</span><p class="eyebrow" style="margin:0">The core phenomenon</p></div>
+    <h2>The dichotomy — no line is half-in</h2>
+    <p class="sub">Inflate the tube. Watch what any single line through two words can do.</p>
+    <div class="fig">
+      <div class="controls">
+        <label class="rng">tube radius δ
+          <input type="range" id="tube" min="0" max="100" value="30">
+          <span class="mono" id="tubeval" style="color:var(--accent)">0.30</span>
+        </label>
+      </div>
+      <div class="scrollx"><svg id="dich-svg" viewBox="0 0 760 300" role="img" aria-label="Two lines of points at varying distance from the code; a growing tube band shows the fraction inside jumping from near zero to one."></svg></div>
+      <div class="readout">
+        <div class="r"><span class="v" id="immFrac" style="color:var(--cold)">—</span><span class="k">immersed line · fraction close</span></div>
+        <div class="r"><span class="v" id="grazFrac" style="color:var(--hot)">—</span><span class="k">grazing line · fraction close</span></div>
+      </div>
+      <p class="fig-cap">Each dot is one of the <span class="mono">|𝔽|</span> points on a line, plotted by its distance to <span class="mono">C</span>.
+      As δ grows, the <span style="color:var(--cold)">correlated</span> line’s fraction jumps 0→1 at its agreement threshold;
+      the <span style="color:var(--hot)">generic</span> line stays out until the tube swallows the whole space. The forbidden middle — a steady, polynomial fraction — is what would break a STARK.</p>
+    </div>
+    <div class="read">
+      <p><b>Correlated agreement</b> adds coherence: when a line <em>is</em> mostly close, the closeness must be for one
+      consistent reason — a single pair of codewords agreeing on one common coordinate-set <span class="mono">S</span>.
+      <b>Mutual correlated agreement (MCA)</b> demands the <em>same</em> <span class="mono">S</span> along the whole line.
+      MCA holding is long-range order; MCA failing is a patchwork of incompatible supports.</p>
+    </div>
+  </div>
+</section>
+
+<section id="phase">
+  <div class="wrap">
+    <div class="kicker"><span class="tag">03</span><p class="eyebrow" style="margin:0">The phase diagram</p></div>
+    <h2>Where does δ* live?</h2>
+    <p class="sub">The radius axis is a temperature axis. Cold and safe on the left, hot and broken on the right — and a wide open window between the two things we can prove.</p>
+    <div class="fig">
+      <div class="controls">
+        <span class="mono" style="font-size:var(--s-1);color:var(--ink-mid)">code rate ρ = k/n:</span>
+        <div class="seg" id="rateSeg" role="group" aria-label="Select code rate">
+          <button data-r="0.5" aria-pressed="true">1/2</button>
+          <button data-r="0.25" aria-pressed="false">1/4</button>
+          <button data-r="0.125" aria-pressed="false">1/8</button>
+          <button data-r="0.0625" aria-pressed="false">1/16</button>
+        </div>
+      </div>
+      <div class="phase-track" id="track">
+        <div class="region win" id="winRegion"></div>
+        <div class="mark" id="mUdr"><span class="lab">unique decoding</span><span class="val"></span></div>
+        <div class="mark" id="mJohn"><span class="lab">Johnson · proven ✓</span><span class="val"></span></div>
+        <div class="mark dstar" id="mDstar"><span class="lab">δ* conjectured</span><span class="val"></span></div>
+        <div class="mark" id="mCap"><span class="lab">capacity · broken ✗</span><span class="val"></span></div>
+      </div>
+      <div class="legend">
+        <span><span class="swatch" style="background:var(--cold)"></span>ordered phase — MCA provable, soundness holds</span>
+        <span><span class="swatch" style="background:repeating-linear-gradient(45deg,var(--ink-mid) 0 3px,transparent 3px 6px)"></span>the open window (Johnson → capacity)</span>
+        <span><span class="swatch" style="background:var(--hot)"></span>frustrated phase — proximity gap refuted</span>
+      </div>
+      <p class="fig-cap">Johnson radius <span class="mono">J(ρ)=1−√ρ</span> · capacity <span class="mono">1−ρ</span>.
+      Everything <em>proven</em> stops at Johnson; everything <em>refuted</em> starts a sliver below capacity. The prize is to pin <span class="mono">δ*</span> inside the gap.</p>
+    </div>
+    <div class="read">
+      <p><b>The working conjecture from this project’s data:</b> <span class="mono" style="color:var(--accent)">δ* ≈ capacity − Θ(1/log n)</span>.
+      The barrier is <em>not</em> Johnson — typical words decode almost to capacity — it is a frustration that switches on in the last sliver. Which brings us to the physics.</p>
+    </div>
+  </div>
+</section>
+
+<section id="physics">
+  <div class="wrap">
+    <div class="kicker"><span class="tag">04</span><p class="eyebrow" style="margin:0">The physics — an exact analogy</p></div>
+    <h2>Antipodal spins &amp; ground-state degeneracy</h2>
+    <p class="sub">The dangerous configurations come from the evaluation domain’s symmetry. For a power-of-two smooth domain that symmetry is literally a frustrated ±spin system — and its degeneracy is exact.</p>
+    <div class="grid2">
+      <div class="fig" style="margin:0">
+        <div class="controls">
+          <span class="mono" style="font-size:var(--s-1);color:var(--ink-mid)">subgroup size s:</span>
+          <div class="seg" id="spinSeg" role="group" aria-label="Select subgroup size">
+            <button data-s="4" aria-pressed="false">4</button>
+            <button data-s="8" aria-pressed="true">8</button>
+            <button data-s="16" aria-pressed="false">16</button>
+          </div>
+          <button class="act" id="spinRand">randomise spins</button>
+        </div>
+        <svg id="spin-svg" viewBox="0 0 320 320" role="img" aria-label="Roots of unity on a circle, paired antipodally; each pair set to minus, zero, or plus."></svg>
+      </div>
+      <div>
+        <p>A power-of-two subgroup <span class="mono">G ⊂ 𝔽ˣ</span> contains <span class="mono">−1</span>, so it splits into
+        <span class="mono">s/2</span> <b>antipodal pairs</b> <span class="mono">{α, −α}</span>. Each pair is a three-state spin:
+        contribute <span class="mono">−α</span>, <span class="mono">0</span>, or <span class="mono">+α</span> to a running total.</p>
+        <p>The “bad challenges” that break the proximity gap are the reachable <b>total magnetizations</b> — and there are
+        exactly:</p>
+        <div class="readout" style="margin:.4rem 0 1rem">
+          <div class="r"><span class="v mono" id="degen" style="color:var(--accent)">81</span><span class="k">distinct reachable sums = 3^(s/2)</span></div>
+          <div class="r"><span class="v mono" id="magNow" style="color:var(--cold)">0</span><span class="k">current magnetization (schematic)</span></div>
+        </div>
+        <p style="font-size:var(--s-1);color:var(--ink-mid)">This <span class="mono">3^(s/2)</span> is an <b>extensive ground-state degeneracy</b> —
+        residual entropy at zero temperature, exactly like a geometrically frustrated antiferromagnet or Pauling ice.
+        Proximity gaps fail near capacity precisely because this degeneracy is exponentially large.
+        The sums cover all of <span class="mono">𝔽</span> once <span class="mono" id="coverS">s ≳ 1.26·log₂|𝔽|</span> — verified exactly in Lean for s = 4, 8, 16 → 9, 81, 6561.</p>
+      </div>
+    </div>
+    <div class="fig">
+      <p class="eyebrow" style="margin:0 0 1rem">Cartography — list size vs. radius · RS[𝔽₁₉₃, n=16, k=3]</p>
+      <div class="scrollx"><svg id="carto-svg" viewBox="0 0 720 300" role="img" aria-label="List size versus radius for a smooth domain versus a random domain; both stay flat through the gap and spike near capacity."></svg></div>
+      <p class="fig-cap">Exact list sizes (all degree&#8209;<span class="mono">&lt;k</span> codewords in the ball). Even the structured worst-case words keep
+      <b>small lists all through the Johnson→capacity gap</b> and blow up only in the last sliver near capacity — the empirical signature of <span class="mono">δ* ≈ capacity − Θ(1/log n)</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="conjectures">
+  <div class="wrap">
+    <div class="kicker"><span class="tag">05</span><p class="eyebrow" style="margin:0">The conjectures</p></div>
+    <h2>What is dead, what is open</h2>
+    <div class="cards">
+      <div class="card"><span class="status st-dead">refuted</span><h3>Capacity conjecture</h3>
+        <p>δ* = capacity (1−ρ). Refuted: proximity gaps fail Θ(1/log n) <em>below</em> capacity. The tube can’t quite reach the crystal’s minimum distance — frustration switches on just before.</p></div>
+      <div class="card"><span class="status st-dead">refuted</span><h3>Polynomially-bounded gaps</h3>
+        <p>Only poly(n) exceptional lines up to δ−η, for some fixed polynomial degree. Refuted for <em>every</em> fixed degree — the antipodal degeneracy 3^(s/2) overwhelms any polynomial bound.</p></div>
+      <div class="card"><span class="status st-open">open · the prize</span><h3>Characterise δ*</h3>
+        <p>The largest δ with mutual-correlated-agreement error ≤ 2⁻¹²⁸ for smooth-domain RS at constant rate. Bracketed in [1−√ρ, 1−ρ) — a wide open window. This is the million-dollar question.</p></div>
+      <div class="card"><span class="status st-bet">working bet</span><h3>δ* ≈ capacity − Θ(1/log n)</h3>
+        <p>“Morally true, literally false.” Typical words decode almost to capacity (near-Sidon energy); the exact 3^(s/2) construction bites only in the last 1/log n sliver — matching the Mersenne-field loss.</p></div>
+      <div class="card"><span class="status st-open">open</span><h3>List ⇒ MCA without the √-loss</h3>
+        <p>Does good list-decoding imply MCA for RS without the square-root proximity loss? Proving it would collapse the two grand challenges into one.</p></div>
+      <div class="card"><span class="status st-proved">proved in Lean</span><h3>The failure engine</h3>
+        <p>Lemma C.1, the C.5 list engine, Corollaries C.6/C.7 (antipodal), and Lemma 4.16 — machine-checked, plus a certified 𝔽₉₇ instance with ε_ca = 1 above Johnson.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p style="color:var(--ink);font-size:var(--s0)">One sentence: <b>it is a phase-transition problem for how densely the ground states of a symmetric crystal can cluster, and the prize asks for the exact critical radius where a frustrated ±spin degeneracy destroys coherence.</b></p>
+      <div class="proved-line"><span class="ok">✓</span><span>Proxigap Lean project — definitions, Grand Challenges, Lemma C.1, C.5 engine, Cor. C.6 &amp; C.7, Lemma 4.16, 𝔽₉₇ instances. Zero sorries.</span></div>
+      <div class="proved-line"><span style="color:var(--ink-mid)">§</span><span>Companion paper: Arnon–Boneh–Fenzi, <em>Open Problems in List Decoding and Correlated Agreement</em>, ePrint 2026/680.</span></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const css = (v) => getComputedStyle(root).getPropertyValue(v).trim();
+  // ---- theme toggle ----
+  const btn = document.getElementById('themeBtn');
+  const sysDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+  let theme = null;
+  btn.addEventListener('click', () => {
+    theme = (theme === 'dark') ? 'light' : (theme === 'light' ? 'dark' : (sysDark() ? 'light' : 'dark'));
+    root.setAttribute('data-theme', theme);
+    redrawAll();
+  });
+
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const el = (n, a) => { const e = document.createElementNS(SVGNS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+  // ================= HERO =================
+  function drawHero() {
+    const s = document.getElementById('hero-svg'); s.textContent = '';
+    const cold = css('--cold'), hot = css('--hot'), ink = css('--ink'), soft = css('--ink-mid'), acc = css('--accent');
+    const codeY = 150;
+    // tube
+    s.appendChild(el('rect', {x:20, y:codeY-46, width:380, height:92, rx:8, fill:acc, 'fill-opacity':.10}));
+    s.appendChild(el('rect', {x:20, y:codeY-46, width:380, height:92, rx:8, fill:'none', stroke:acc, 'stroke-opacity':.4, 'stroke-dasharray':'4 4'}));
+    // code line
+    s.appendChild(el('line', {x1:20, y1:codeY, x2:400, y2:codeY, stroke:ink, 'stroke-width':2}));
+    // codeword dots
+    for (let i=0;i<7;i++){ s.appendChild(el('circle',{cx:40+i*54, cy:codeY, r:3.4, fill:ink})); }
+    // immersed line (stays within band) - wavy but inside
+    let d1="M28 "+(codeY-8); for(let x=28;x<=396;x+=8){ const y=codeY-8+Math.sin(x/22)*22; d1+=" L"+x+" "+y.toFixed(1);}
+    s.appendChild(el('path',{d:d1, fill:'none', stroke:cold, 'stroke-width':2.4}));
+    for(let x=40;x<=392;x+=44){ const y=codeY-8+Math.sin(x/22)*22; s.appendChild(el('circle',{cx:x, cy:y.toFixed(1), r:3, fill:cold})); }
+    // grazing line (mostly far outside band, dips in once)
+    let d2="M28 "+(codeY-118); for(let x=28;x<=396;x+=8){ let y=codeY-108 + (Math.exp(-Math.pow((x-210)/40,2))* -70) + Math.sin(x/60)*6; d2+=" L"+x+" "+y.toFixed(1);}
+    s.appendChild(el('path',{d:d2, fill:'none', stroke:hot, 'stroke-width':2.4}));
+    for(let x=40;x<=392;x+=44){ let y=codeY-108 + (Math.exp(-Math.pow((x-210)/40,2))*-70) + Math.sin(x/60)*6; s.appendChild(el('circle',{cx:x, cy:y.toFixed(1), r:3, fill:hot})); }
+    // labels
+    const t1=el('text',{x:406, y:codeY+4, fill:soft, 'font-family':css('--font-display'), 'font-size':12, 'text-anchor':'end'}); t1.textContent='C';
+    s.appendChild(el('text',Object.assign({x:26,y:codeY-92,fill:hot,'font-family':css('--font-display'),'font-size':11}, {})) ).textContent='grazing';
+    const gl=s.lastChild;
+    const im=el('text',{x:300,y:codeY+42,fill:cold,'font-family':css('--font-display'),'font-size':11}); im.textContent='immersed'; s.appendChild(im);
+  }
+
+  // ================= DICHOTOMY =================
+  const tube = document.getElementById('tube'), tubeval = document.getElementById('tubeval');
+  // fixed pseudo-random distances for two lines (0..1), immersed clusters low w/ a threshold, grazing high
+  const N = 26;
+  const rng = (seed => () => (seed = (seed*1103515245+12345) & 0x7fffffff) / 0x7fffffff)(7);
+  const immD = Array.from({length:N}, () => 0.10 + rng()*0.16);      // all fairly close, below ~0.30
+  const grazD = Array.from({length:N}, () => 0.55 + rng()*0.4);       // all far
+  function drawDich() {
+    const s = document.getElementById('dich-svg'); s.textContent='';
+    const cold=css('--cold'), hot=css('--hot'), ink=css('--ink'), soft=css('--ink-mid'), acc=css('--accent'), line=css('--line');
+    const W=760,H=300, padL=54, padR=20, top=24, bot=250;
+    const delta = +tube.value/100;
+    const y = d => bot - d*(bot-top);         // distance 0 at bottom? invert: distance up
+    // axis
+    s.appendChild(el('line',{x1:padL,y1:top,x2:padL,y2:bot,stroke:line,'stroke-width':1}));
+    s.appendChild(el('line',{x1:padL,y1:bot,x2:W-padR,y2:bot,stroke:line,'stroke-width':1}));
+    const yl=el('text',{x:padL-8,y:top+4,fill:soft,'font-family':css('--font-display'),'font-size':11,'text-anchor':'end'}); yl.textContent='far'; s.appendChild(yl);
+    const yl2=el('text',{x:padL-8,y:bot,fill:soft,'font-family':css('--font-display'),'font-size':11,'text-anchor':'end'}); yl2.textContent='close'; s.appendChild(yl2);
+    // tube band (distance <= delta) near bottom
+    const bandTop = bot - delta*(bot-top);
+    s.appendChild(el('rect',{x:padL,y:bandTop,width:W-padR-padL,height:bot-bandTop,fill:acc,'fill-opacity':.12}));
+    s.appendChild(el('line',{x1:padL,y1:bandTop,x2:W-padR,y2:bandTop,stroke:acc,'stroke-width':1.5,'stroke-dasharray':'5 4'}));
+    const dl=el('text',{x:W-padR,y:bandTop-6,fill:acc,'font-family':css('--font-display'),'font-size':11,'text-anchor':'end'}); dl.textContent='δ = '+delta.toFixed(2); s.appendChild(dl);
+    // two clouds of points across x
+    const colW = (W-padR-padL);
+    let immClose=0, grazClose=0;
+    for(let i=0;i<N;i++){
+      const x = padL + 14 + (i/(N-1))*(colW-28);
+      const yi = y(immD[i]); const inI = immD[i] <= delta; if(inI) immClose++;
+      s.appendChild(el('circle',{cx:x.toFixed(1),cy:yi.toFixed(1),r:3.6, fill: inI?cold:'none', stroke:cold,'stroke-width':1.4,'fill-opacity':inI?1:0}));
+      const yg = y(grazD[i]); const inG = grazD[i] <= delta; if(inG) grazClose++;
+      s.appendChild(el('circle',{cx:x.toFixed(1),cy:yg.toFixed(1),r:3.6, fill: inG?hot:'none', stroke:hot,'stroke-width':1.4,'fill-opacity':inG?1:0}));
+    }
+    document.getElementById('immFrac').textContent = (immClose/N).toFixed(2);
+    document.getElementById('grazFrac').textContent = (grazClose/N).toFixed(2);
+    tubeval.textContent = delta.toFixed(2);
+  }
+  tube.addEventListener('input', drawDich);
+
+  // ================= PHASE DIAGRAM =================
+  let rate = 0.5;
+  const track = document.getElementById('track');
+  function setPhase() {
+    const udr=(1-rate)/2, john=1-Math.sqrt(rate), cap=1-rate;
+    const pct = v => (v*100).toFixed(1)+'%';
+    const place = (id, v, txt) => { const m=document.getElementById(id); m.style.left=pct(v); m.querySelector('.val').textContent=v.toFixed(3); };
+    place('mUdr', udr); place('mJohn', john); place('mCap', cap);
+    const dstar = cap - (cap-john)*0.16; // conjectured: a sliver below capacity
+    document.getElementById('mDstar').style.left = pct(dstar);
+    document.getElementById('mDstar').querySelector('.val').textContent='≈'+dstar.toFixed(3);
+    const win = document.getElementById('winRegion');
+    win.style.left = pct(john); win.style.width = ((cap-john)*100).toFixed(1)+'%';
+    // stagger labels vertically to avoid overlap when close
+    const labs = [['mUdr',-2.55],['mJohn',-2.55],['mCap',-2.55]];
+    document.getElementById('mJohn').querySelector('.lab').style.top = (Math.abs(john-udr)<0.09? '-4.0rem':'-2.55rem');
+  }
+  document.getElementById('rateSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if(!b) return;
+    [...e.currentTarget.children].forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false'));
+    rate = +b.dataset.r; setPhase();
+  });
+
+  // ================= SPIN DEGENERACY =================
+  let sSize = 8; let spinState = [];
+  const spinSeg = document.getElementById('spinSeg');
+  function initSpins(){ spinState = Array.from({length:sSize/2}, ()=>0); }
+  function drawSpins(){
+    const svg=document.getElementById('spin-svg'); svg.textContent='';
+    const cold=css('--cold'), hot=css('--hot'), ink=css('--ink'), soft=css('--ink-mid'), acc=css('--accent'), line=css('--line'), surf=css('--surface');
+    const cx=160, cy=160, R=120;
+    // circle
+    svg.appendChild(el('circle',{cx,cy,r:R,fill:'none',stroke:line,'stroke-width':1.4}));
+    const half=sSize/2;
+    // diameters (pairs)
+    for(let i=0;i<half;i++){
+      const a=(i/sSize)*2*Math.PI - Math.PI/2;
+      const x1=cx+R*Math.cos(a), y1=cy+R*Math.sin(a), x2=cx-R*Math.cos(a), y2=cy-R*Math.sin(a);
+      svg.appendChild(el('line',{x1,y1,x2,y2,stroke:soft,'stroke-opacity':.18,'stroke-width':1}));
+    }
+    // magnetization vector (schematic): sum of state*unit(alpha)
+    let mx=0,my=0;
+    for(let i=0;i<half;i++){
+      const a=(i/sSize)*2*Math.PI - Math.PI/2;
+      const st=spinState[i];
+      mx+=st*Math.cos(a); my+=st*Math.sin(a);
+    }
+    if(Math.hypot(mx,my)>0.01){
+      const k=R*0.62/Math.max(1,half*0.6);
+      svg.appendChild(el('line',{x1:cx,y1:cy,x2:cx+mx*k,y2:cy+my*k,stroke:acc,'stroke-width':3,'stroke-linecap':'round'}));
+      svg.appendChild(el('circle',{cx:cx+mx*k,cy:cy+my*k,r:4,fill:acc}));
+    }
+    // dots: pair i -> +alpha at angle a, -alpha at angle a+pi
+    for(let i=0;i<half;i++){
+      const a=(i/sSize)*2*Math.PI - Math.PI/2;
+      const st=spinState[i];
+      const pos=[cx+R*Math.cos(a), cy+R*Math.sin(a)];
+      const neg=[cx-R*Math.cos(a), cy-R*Math.sin(a)];
+      const on = c => c;
+      // +alpha dot active if st=+1, -alpha active if st=-1
+      svg.appendChild(el('circle',{cx:pos[0],cy:pos[1],r:7, fill: st===1?cold:surf, stroke: st===1?cold:line,'stroke-width':2}));
+      svg.appendChild(el('circle',{cx:neg[0],cy:neg[1],r:7, fill: st===-1?hot:surf, stroke: st===-1?hot:line,'stroke-width':2}));
+    }
+    // center label
+    const c0=el('text',{x:cx,y:cy+R+34,fill:soft,'font-family':css('--font-display'),'font-size':12,'text-anchor':'middle'});
+    c0.textContent = half+' antipodal pairs · click a pair';
+    svg.appendChild(c0);
+    // update readouts
+    const degen = Math.pow(3, half);
+    document.getElementById('degen').textContent = degen.toLocaleString('en-US');
+    let magCount = spinState.filter(v=>v!==0).length;
+    document.getElementById('magNow').textContent = spinState.map(v=>v===1?'+':v===-1?'−':'0').join('');
+    // clickable overlay for pairs
+    for(let i=0;i<half;i++){
+      const a=(i/sSize)*2*Math.PI - Math.PI/2;
+      const hit=el('circle',{cx:cx+R*Math.cos(a),cy:cy+R*Math.sin(a),r:13,fill:'transparent',style:'cursor:pointer'});
+      hit.onclick=()=>{ spinState[i]= spinState[i]===0?1:spinState[i]===1?-1:0; drawSpins(); };
+      svg.appendChild(hit);
+    }
+  }
+  spinSeg.addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    [...spinSeg.children].forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    sSize=+b.dataset.s; initSpins(); drawSpins();
+  });
+  document.getElementById('spinRand').addEventListener('click', ()=>{
+    spinState = spinState.map(()=> [-1,0,1][Math.floor(Math.random()*3)]); drawSpins();
+  });
+
+  // ================= CARTOGRAPHY =================
+  const carto = {
+    x:[0.517,0.567,0.627,0.690,0.792],
+    smooth:[2,2,2,2,44],
+    random:[0,0,0,1,12],
+    John:0.567, cap:0.8125
+  };
+  function drawCarto(){
+    const s=document.getElementById('carto-svg'); s.textContent='';
+    const cold=css('--cold'), hot=css('--hot'), ink=css('--ink'), soft=css('--ink-mid'), acc=css('--accent'), line=css('--line');
+    const W=720,H=300,padL=48,padR=24,top=26,bot=250;
+    const xmin=0.48,xmax=0.84,ymax=48;
+    const X=v=>padL+((v-xmin)/(xmax-xmin))*(W-padL-padR);
+    const Y=v=>bot-(v/ymax)*(bot-top);
+    // grid
+    for(let g=0; g<=40; g+=10){ s.appendChild(el('line',{x1:padL,y1:Y(g),x2:W-padR,y2:Y(g),stroke:line,'stroke-opacity':.5,'stroke-width':1}));
+      const t=el('text',{x:padL-8,y:Y(g)+4,fill:soft,'font-family':css('--font-display'),'font-size':11,'text-anchor':'end'});t.textContent=g;s.appendChild(t);}
+    // johnson & capacity verticals
+    const vJ=X(carto.John), vC=X(carto.cap);
+    s.appendChild(el('line',{x1:vJ,y1:top,x2:vJ,y2:bot,stroke:ink,'stroke-width':1.4,'stroke-dasharray':'4 4'}));
+    s.appendChild(el('line',{x1:vC,y1:top,x2:vC,y2:bot,stroke:hot,'stroke-width':1.4,'stroke-dasharray':'4 4'}));
+    // window shading
+    s.appendChild(el('rect',{x:vJ,y:top,width:vC-vJ,height:bot-top,fill:acc,'fill-opacity':.06}));
+    const jl=el('text',{x:vJ+4,y:top+12,fill:ink,'font-family':css('--font-display'),'font-size':11});jl.textContent='Johnson';s.appendChild(jl);
+    const cl=el('text',{x:vC-4,y:top+12,fill:hot,'font-family':css('--font-display'),'font-size':11,'text-anchor':'end'});cl.textContent='capacity';s.appendChild(cl);
+    // series
+    const series=(vals,color,label,dashed)=>{
+      let d=''; carto.x.forEach((xv,i)=>{ d+=(i?' L':'M')+X(xv).toFixed(1)+' '+Y(vals[i]).toFixed(1); });
+      s.appendChild(el('path',{d,fill:'none',stroke:color,'stroke-width':2.6, 'stroke-dasharray':dashed?'6 4':'none'}));
+      carto.x.forEach((xv,i)=> s.appendChild(el('circle',{cx:X(xv),cy:Y(vals[i]),r:4,fill:color})) );
+    };
+    series(carto.random, soft, 'random', true);
+    series(carto.smooth, cold, 'smooth', false);
+    // x labels
+    carto.x.forEach(xv=>{ const t=el('text',{x:X(xv),y:bot+18,fill:soft,'font-family':css('--font-display'),'font-size':11,'text-anchor':'middle'});t.textContent=xv.toFixed(2);s.appendChild(t);});
+    const xl=el('text',{x:(padL+W-padR)/2,y:H-6,fill:soft,'font-family':css('--font-display'),'font-size':11,'text-anchor':'middle'});xl.textContent='decoding radius δ';s.appendChild(xl);
+    // legend
+    const lg=(x,yy,c,txt,dash)=>{ s.appendChild(el('line',{x1:x,y1:yy,x2:x+22,y2:yy,stroke:c,'stroke-width':2.6,'stroke-dasharray':dash?'6 4':'none'}));
+      const t=el('text',{x:x+28,y:yy+4,fill:soft,'font-family':css('--font-display'),'font-size':11});t.textContent=txt;s.appendChild(t);};
+    lg(W-250,top+2,cold,'smooth (subgroup) domain',false);
+    lg(W-250,top+20,soft,'random domain',true);
+  }
+
+  // ================= redraw all (theme change / resize) =================
+  function redrawAll(){ drawHero(); drawDich(); setPhase(); drawSpins(); drawCarto(); }
+  initSpins();
+  redrawAll();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ if(!theme) redrawAll(); });
+  let rt; addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(redrawAll,150); });
+})();
+</script>
