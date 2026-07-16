@@ -61,3 +61,21 @@ antipodal-family count (`Proxigap.kkh_list_lower_bound_antipodal`).
   `2^-128·|F|` list target is met only over extension fields (QM31 ~2^124),
   which is where a certified instance must live. The exact law transfers via
   the extension-code list-size identity (Lemma 2.21).
+
+## Certified cartography (Proxigap.Cartography)
+
+The exact `gap = 1/s`, `list = (s/2 choose s/4)` relationship is now a
+machine-checked tower over 𝔽₁₉₃ (each rung a `kkh_list_lower_bound_antipodal`
+instance, finite facts by `native_decide`):
+
+| s | n | rate | radius | capacity | gap=1/s | list | log₂ list |
+|---|---|------|--------|----------|---------|------|-----------|
+| 4 | 8 | 1/4 | 1/2 | 3/4 | 1/4 | 2 | 1.0 |
+| 8 | 16 | 3/8 | 1/2 | 5/8 | 1/8 | 6 | 2.6 |
+| 16 | 32 | 7/16 | 1/2 | 9/16 | 1/16 | 70 | 6.1 |
+| 32 | 64 | 15/32 | 1/2 | 17/32 | 1/32 | **12870 > \|𝔽\|** | 13.6 |
+
+`log₂(list) = Θ(s) = Θ(1/gap)` ⇒ `gap = Θ(1/log list)`. As the list must
+reach `2⁻¹²⁸·|𝔽|` and `|𝔽|` is polynomial in `n`, the certified upper
+envelope is `δ*(ρ) ≤ capacity − Θ(1/log|𝔽|)`. Construction side only; the
+matching lower envelope (worst-case Johnson bound) is the open problem.

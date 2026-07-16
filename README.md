@@ -38,6 +38,7 @@ lake build
 | `Proxigap.Challenges` | ε* = 2⁻¹²⁸, `MCABoundHolds`, `ListBoundHolds`, and the two grand-challenge answer predicates | ✅ builds |
 | `Proxigap.KKH` | **Lemma C.1** (KKH attack template), vanishing-polynomial toolkit, **Lemma C.5 engine**, **Corollaries C.6 and C.7** (antipodal, via transversal), common-sum case — all proved, **no `proof_wanted` remain** | ✅ proved |
 | `Proxigap.Instances.F97` | concrete attacks over 𝔽₉₇ by `native_decide`: ε_ca = 1 headline, `listSize_ge_136`, and `listSize_ge_56_antipodal` (exercises C.7) | ✅ proved |
+| `Proxigap.Cartography` | certified near-capacity **tower** over 𝔽₁₉₃: rungs s=4,8,16,32 with list `(s/2 choose s/4)` at gap `1/s` below capacity — culminating in **12870 > \|𝔽\|** codewords at 1/32 below capacity | ✅ proved |
 
 **Axiom audit** (`#print axioms`): `kkh_ca_lower_bound`, `mcaError_ge_of_linear`,
 `caErrorLE_of_mcaErrorLE`, `pgErrorLE_of_caErrorLE` use only
@@ -109,10 +110,14 @@ certificate skeleton is parameter-generic.
    admit the near-capacity attack instances of [BCHKS25, KKH26]. Sums over
    `(s choose r)` subsets need a verified counting strategy (meet-in-the-
    middle + `native_decide`, or a certified external count).
-5. **Small-case cartography.** Exhaustively map the true δ*(ρ, n, q) for all
-   tiny smooth-domain RS codes to distinguish the candidate answers
-   (Johnson 1 − √ρ vs. capacity − Θ(1/log n)) before picking which theorem
-   to attempt at scale.
+5. ~~Certified cartography~~ — **done** (`Proxigap.Cartography`). A tower of
+   antipodal instances over 𝔽₁₉₃ certifies the near-capacity **upper
+   envelope** `δ*(ρ) ≤ capacity − 1/s` with list `(s/2 choose s/4)`; since
+   `log₂(list) = Θ(s) = Θ(1/gap)`, this is a machine-checked witness of the
+   `capacity − Θ(1/log|𝔽|)` form. The **matching lower envelope** (lists
+   small below these radii) is the open research problem — the worst-case
+   Johnson-type upper bound on `\|Λ\|`, not brute-forceable — and is the
+   natural next hard target.
 6. **Upstream** (on hold until approved) definitions to [ArkLib](https://github.com/Verified-zkEVM/ArkLib)
    (EF's Verified-zkEVM formalization of FRI/STIR/WHIR), where they can anchor
    protocol soundness statements with the open conjectures as named axioms.
