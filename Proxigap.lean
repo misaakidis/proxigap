@@ -6,6 +6,7 @@ import Proxigap.KKH
 import Proxigap.Cartography
 import Proxigap.Johnson
 import Proxigap.Bracket
+import Proxigap.CurveDecoding
 import Proxigap.Moments
 import Proxigap.Attack
 import Proxigap.Protocol

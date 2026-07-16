@@ -20,10 +20,14 @@ The upper edge `capacity − Θ(1/log|𝔽|)` is the **list-decoding capacity**
 the corrected conjecture ([Crites–Stewart, ePrint 2025/2046]) is
 `δ* = δ_LDC`, and `(1−ρ) − δ_LDC = Θ(1/log q)` (→ `ln 2 / log q` at `ρ=1/2`;
 see `notes/verify_plan.py`).  The lower edge `J(δ_min)` is the classical
-Johnson floor formalized here; the current best *proven* lower bound is
-higher — [Goyal–Guruswami–Sun–Wootters, "Locality of Curve-Decoding and
-Improved Proximity Gaps", arXiv:2607.08516] raise it via curve-decoding
-locality (a harder future formalization target).
+Johnson floor formalized here, and it remains the best proven lower bound
+**for the smooth-domain plain Reed–Solomon codes of the prize**.  Curve-
+decoding ([GG25], [Goyal–Guruswami–Sun–Wootters, arXiv:2607.08516]) raises
+the floor above Johnson only for *subspace-design* codes (folded RS,
+multiplicity codes) and *random* ensembles (random-evaluation RS, random
+linear/LDPC) — **not** for smooth-domain plain RS, whose sub-capacity
+behaviour is exactly the open problem.  See `Proxigap.CurveDecoding` for the
+curve-decoding definitions and the ℓ=1-recovers-lines sanity check.
 -/
 import Proxigap.Johnson
 import Proxigap.Code
