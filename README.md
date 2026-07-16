@@ -40,6 +40,7 @@ lake build
 | `Proxigap.Instances.F97` | concrete attacks over 𝔽₉₇ by `native_decide`: ε_ca = 1 headline, `listSize_ge_136`, and `listSize_ge_56_antipodal` (exercises C.7) | ✅ proved |
 | `Proxigap.Cartography` | certified near-capacity **tower** over 𝔽₁₉₃: rungs s=4,8,16,32 with list `(s/2 choose s/4)` at gap `1/s` below capacity — culminating in **12870 > \|𝔽\|** codewords at 1/32 below capacity | ✅ proved |
 | `Proxigap.Johnson` | **worst-case combinatorial Johnson bound** (Cassuto–Bruck Thm 1): `johnson_card_bound` (agreement-matrix double count + Cauchy–Schwarz, sqrt-free) and `johnson_listBound` — `\|Λ\| ≤ (δ_min−δ)/((1−δ)²−(1−δ_min))`, a constant, for `δ < J(δ_min)`. The rigorous **lower envelope** for δ* | ✅ proved |
+| `Proxigap.Moments` | list size as a **partition function**: first-moment (`sum_listCount`) and second-moment (`sum_listCount_sq`) double-count identities + annealed union bound. The annealed scaffold; the quenched/`Q(G)` bridge to δ* is the open part | ✅ proved |
 
 **Axiom audit** (`#print axioms`): `kkh_ca_lower_bound`, `mcaError_ge_of_linear`,
 `caErrorLE_of_mcaErrorLE`, `pgErrorLE_of_caErrorLE` use only

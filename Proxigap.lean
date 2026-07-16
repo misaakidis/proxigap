@@ -5,4 +5,5 @@ import Proxigap.Challenges
 import Proxigap.KKH
 import Proxigap.Cartography
 import Proxigap.Johnson
+import Proxigap.Moments
 import Proxigap.Instances.F97
