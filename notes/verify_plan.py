@@ -62,5 +62,30 @@ for S in [4, 8, 16]:
           f"log2(list)={math.log2(lst):.2f}, 1/gap=s={S}")
 print("  log2((s/2 choose s/4)) ~ s/2 = Theta(s) = Theta(1/gap)  => gap = Theta(1/log list)")
 
+print("\nCHECK 6 - the Theta(1/log|F|) envelope IS the list-decoding-capacity gap")
+# q-ary entropy H_q; list-decoding capacity radius delta_LDC solves H_q(delta)=1-rho.
+def Hq(x, q):
+    if x <= 0: return 0.0
+    if x >= 1: return 1.0
+    return x*math.log(q-1, q) - x*math.log(x, q) - (1-x)*math.log(1-x, q)
+def ldc_radius(rho, q):
+    target = 1-rho; lo, hi = 0.0, (q-1)/q
+    for _ in range(200):
+        mid = (lo+hi)/2
+        lo, hi = (mid, hi) if Hq(mid, q) < target else (lo, mid)
+    return lo
+print(f"  {'rho':>4} {'q':>7} {'Johnson':>8} {'delta_LDC':>10} {'capacity':>9} {'(cap-LDC)*ln q':>15}")
+for rho in [0.5, 0.25]:
+    J = 1-math.sqrt(rho); cap = 1-rho
+    for q in [2**31, 2**124, 2**256]:
+        d = ldc_radius(rho, q); g = cap-d
+        print(f"  {rho:>4} 2^{q.bit_length()-1:<5} {J:>8.4f} {d:>10.4f} {cap:>9.4f} {g*math.log(q):>15.4f}")
+        # delta_LDC lies strictly inside the proven bracket [Johnson, capacity]
+        ok.append(J < d < cap)
+    # gap (cap - delta_LDC) -> 0 like 1/log q, and for rho=1/2 constant -> ln2
+    g31 = cap-ldc_radius(rho, 2**31); g256 = cap-ldc_radius(rho, 2**256)
+    ok.append(g31/g256 > 3)  # halving log q ~8x roughly halves the gap => Theta(1/log q)
+print("  => cap - delta_LDC = Theta(1/log q) (ln2 at rho=1/2); envelope Theta(1/log|F|) = LDC gap")
+
 print("\nALL SYMBOLIC CHECKS PASSED:", all(ok))
 assert all(ok), "a symbolic check failed"

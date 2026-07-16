@@ -14,6 +14,16 @@ Ties the two proved envelopes to actual Reed–Solomon codes:
 
 Together with `Proxigap.Cartography`'s certified upper envelope this brackets
 the open `δ*`:  `J(δ_min) ≤ δ*(ρ) ≤ capacity(ρ) − Θ(1/log|𝔽|)`.
+
+The upper edge `capacity − Θ(1/log|𝔽|)` is the **list-decoding capacity**
+`δ_LDC = H_q⁻¹(1−ρ)` (the radius where the q-ary entropy `H_q(δ) = 1−ρ`):
+the corrected conjecture ([Crites–Stewart, ePrint 2025/2046]) is
+`δ* = δ_LDC`, and `(1−ρ) − δ_LDC = Θ(1/log q)` (→ `ln 2 / log q` at `ρ=1/2`;
+see `notes/verify_plan.py`).  The lower edge `J(δ_min)` is the classical
+Johnson floor formalized here; the current best *proven* lower bound is
+higher — [Goyal–Guruswami–Sun–Wootters, "Locality of Curve-Decoding and
+Improved Proximity Gaps", arXiv:2607.08516] raise it via curve-decoding
+locality (a harder future formalization target).
 -/
 import Proxigap.Johnson
 import Proxigap.Code

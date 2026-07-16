@@ -94,3 +94,32 @@ load-bearing algebra — all pass:
 
 (The claude.ai Wolfram MCP server is unreachable from a headless/background
 session; SymPy is the reachable exact substitute.)
+
+## The `Θ(1/log|𝔽|)` term is the list-decoding-capacity gap (2026 literature)
+
+The corrected conjecture in the current literature replaces **Shannon
+capacity** `1−ρ` with **list-decoding capacity**
+`δ_LDC = H_q⁻¹(1−ρ)` — the radius where the q-ary entropy `H_q(δ) = 1−ρ`
+(Crites–Stewart, ePrint 2025/2046; the entropy correction). The
+Shannon-to-list-decoding gap is exactly what our cartography tower measures:
+
+      (1 − ρ) − δ_LDC = Θ(1/log q),   with constant → ln 2 at ρ = 1/2.
+
+Numeric check (`notes/verify_plan.py`, CHECK 6), δ_LDC = H_q⁻¹(1−ρ):
+
+| ρ | q | Johnson 1−√ρ | δ_LDC | capacity 1−ρ | (cap−δ_LDC)·ln q |
+|---|---|---|---|---|---|
+| 1/2 | 2³¹ | 0.293 | 0.468 | 0.500 | 0.691 |
+| 1/2 | 2¹²⁴ | 0.293 | 0.492 | 0.500 | 0.693 (→ ln 2) |
+| 1/4 | 2³¹ | 0.500 | 0.723 | 0.750 | 0.591 |
+
+So the certified tower's upper envelope `capacity − Θ(1/log|𝔽|)` **is** the
+list-decoding-capacity ceiling `δ_LDC`, and `δ_LDC` sits strictly inside the
+Lean-proven bracket `[J(δ_min), capacity − Θ(1/log|𝔽|)]`. The native_decide
+tower independently reproduces the literature's corrected conjecture.
+
+**Lower envelope, current best.** Our formalized floor is the classical
+Johnson radius (`Proxigap.Johnson`/`Bracket`). Goyal–Guruswami–Sun–Wootters,
+*Locality of Curve-Decoding and Improved Proximity Gaps* (arXiv:2607.08516,
+2026), raise the proven lower bound above Johnson via curve-decoding
+locality — a harder future formalization target than the Johnson floor.
