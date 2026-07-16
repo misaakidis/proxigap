@@ -23,6 +23,7 @@ skeleton applies verbatim to production parameters (M31, QM31, BabyBear,
 Goldilocks), which is Step 2 of the project roadmap (see README).
 -/
 import Proxigap.KKH
+import Proxigap.Protocol
 
 namespace Proxigap.F97
 
@@ -138,5 +139,35 @@ theorem ca_error_one_above_johnson :
     norm_num
   rw [hcard, hF] at h
   simpa using h
+
+/-- **A fully certified protocol break.**  For the batching protocol of
+Construction 6.9 [ABF26] over `RS[𝔽₉₇, L, 10]` at distance `δ = 5/8`
+(strictly above the Johnson radius, see `johnson_lt_delta`), the soundness
+error is `1`: there is an *invalid* instance — the committed pair is
+`5/8`-far from every constrained codeword pair — that the verifier
+accepts on **every** challenge `γ ∈ 𝔽₉₇`.
+
+The chain: the `native_decide` subset-sum certificates give `ε_ca = 1`
+(`ca_error_one_above_johnson`), Lemma 6.13 (`batchSoundnessGE_of_line`)
+converts the bad line into a winning set with the trivial instance
+`v = 0, μ₁ = μ₂ = 0`, and `RSEnc`/`exists_RSEnc_eq` transfer between the
+code and the encoder language of the protocol. -/
+theorem batch_soundness_one :
+    BatchSoundnessGE (RSEnc L 10) (1 - (6 : ℚ) / 16) 1 := by
+  obtain ⟨f₁, f₂, hbad⟩ := ca_error_one_above_johnson
+  have hall := caBadFrac_ge_one_forall hbad
+  have h := batchSoundnessGE_of_line (RSEnc L 10) (1 - (6 : ℚ) / 16) f₁ f₂
+    Finset.univ
+    (fun γ _ => by
+      obtain ⟨c, hcC, hdist⟩ := (hall γ).1
+      obtain ⟨m, hm⟩ := exists_RSEnc_eq L 10 (by norm_num) hcC
+      exact ⟨m, by rwa [hm]⟩)
+    (fun m₁ m₂ hd =>
+      (hall 0).2 ⟨RSEnc L 10 m₁, RSEnc_mem_code L 10 m₁,
+        RSEnc L 10 m₂, RSEnc_mem_code L 10 m₂, hd⟩)
+  have hone : ((Finset.univ : Finset F).card : ℚ) / (Fintype.card F : ℚ) = 1 := by
+    rw [Finset.card_univ, div_self]
+    exact Nat.cast_ne_zero.mpr Fintype.card_pos.ne'
+  rwa [hone] at h
 
 end Proxigap.F97

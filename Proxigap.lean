@@ -8,5 +8,6 @@ import Proxigap.Johnson
 import Proxigap.Bracket
 import Proxigap.Moments
 import Proxigap.Attack
+import Proxigap.Protocol
 import Proxigap.Instances.F97
 import Proxigap.Instances.KoalaBear
