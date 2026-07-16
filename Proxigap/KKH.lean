@@ -484,22 +484,89 @@ theorem kkh_list_lower_bound_common_sum
       rwa [hScard, hsum S hS] at h)
     hk₁
 
-/-- Corollary C.7 of [ABF26] (even case): over a field of odd
-characteristic, if `G` is closed under negation then the
-`(s/2 choose r/2)` unions of `r/2` antipodal pairs `{α, −α}` form a family
-with common sum `0`; combining the combinatorial construction with
-`kkh_list_lower_bound_common_sum` gives the stated bound.  The remaining
-work is purely the pair-partition combinatorics. -/
-proof_wanted kkh_list_lower_bound_antipodal
-    (L G : Finset F) (m s r k : ℕ)
-    (hchar : (2 : F) ≠ 0)
-    (hm : 0 < m) (hs : 0 < s) (hr : 2 ≤ r) (hrs : r < s)
-    (hreven : r % 2 = 0) (hseven : s % 2 = 0)
-    (hneg : ∀ g ∈ G, -g ∈ G)
+/-- Corollary C.7 of [ABF26] (even case), proved.
+
+Over a field of odd characteristic, suppose the size-`s` set `G` is a
+disjoint union `P ⊔ (−P)` of a transversal `P` and its negation (this is
+exactly the antipodal-pair structure of a power-of-two multiplicative
+subgroup: `−1` lies in it, and the "first half" `P = {h^0, …, h^{s/2−1}}`
+of the cyclic subgroup is a transversal of `x ↦ −x`).  Then the `(|P|
+choose r/2)` unions of `r/2` antipodal pairs are `r`-subsets of `G` with
+common sum `0`, so `kkh_list_lower_bound_common_sum` gives a word with that
+many codewords at distance `1 − r/s`, already for `(r−2)·m < k`.
+
+The sum is `0` for a purely structural reason: a negation-closed set `S`
+satisfies `Σ S = Σ (−S) = −Σ S`, hence `2·Σ S = 0`, hence `Σ S = 0`.  The
+count is combinatorial: `S` is recovered from `T` as `S ∩ P`.  Since
+`|G| = 2|P|`, `|P| = s/2`. -/
+theorem kkh_list_lower_bound_antipodal
+    (L G P : Finset F) (m s r k : ℕ)
+    (hm : 0 < m) (hs : 0 < s) (hr2 : 2 ≤ r) (hreven : r % 2 = 0)
     (hn : L.card = m * s) (hG : G.card = s)
     (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
+    (hPdisj : Disjoint P (P.image fun x => -x))
+    (hPG : P ∪ P.image (fun x => -x) = G)
     (hk₁ : (r - 2) * m < k) :
     ∃ f : ↥L → F,
-      Nat.choose (s / 2) (r / 2) ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f
+      Nat.choose (s / 2) (r / 2) ≤ listSize (RSCode F L k) (1 - (r : ℚ) / s) f := by
+  classical
+  have hneg_inj : Function.Injective (fun x : F => -x) := neg_injective
+  -- |P| = s/2
+  have hPcard : P.card = s / 2 := by
+    have himg : (P.image fun x => -x).card = P.card :=
+      Finset.card_image_of_injective _ hneg_inj
+    have : P.card + P.card = s := by
+      have := Finset.card_union_of_disjoint hPdisj
+      rw [hPG, hG, himg] at this
+      omega
+    omega
+  -- the doubling map T ↦ T ∪ (−T)
+  set dbl : Finset F → Finset F := fun T => T ∪ T.image (fun x => -x) with hdbl
+  set Fam : Finset (Finset F) := (P.powersetCard (r / 2)).image dbl with hFamdef
+  -- each member is an r-subset of G with sum 0
+  have hmem : ∀ S ∈ Fam, S ⊆ G ∧ S.card = r := by
+    intro S hS
+    obtain ⟨T, hT, rfl⟩ := Finset.mem_image.mp hS
+    obtain ⟨hTP, hTcard⟩ := Finset.mem_powersetCard.mp hT
+    have hTdisj : Disjoint T (T.image fun x => -x) :=
+      Finset.disjoint_of_subset_left hTP
+        (Finset.disjoint_of_subset_right (Finset.image_subset_image hTP) hPdisj)
+    refine ⟨?_, ?_⟩
+    · rw [hdbl, ← hPG]
+      exact Finset.union_subset_union hTP (Finset.image_subset_image hTP)
+    · rw [hdbl, Finset.card_union_of_disjoint hTdisj,
+        Finset.card_image_of_injective _ hneg_inj, hTcard]
+      omega
+  have hsum : ∀ S ∈ Fam, S.sum id = 0 := by
+    intro S hS
+    obtain ⟨T, hT, rfl⟩ := Finset.mem_image.mp hS
+    obtain ⟨hTP, -⟩ := Finset.mem_powersetCard.mp hT
+    have hTdisj : Disjoint T (T.image fun x => -x) :=
+      Finset.disjoint_of_subset_left hTP
+        (Finset.disjoint_of_subset_right (Finset.image_subset_image hTP) hPdisj)
+    rw [hdbl, Finset.sum_union hTdisj,
+      Finset.sum_image fun x _ y _ h => hneg_inj h, ← Finset.sum_add_distrib]
+    simp
+  -- the doubling map is injective on subsets of P (recover T = S ∩ P)
+  have hinj : Set.InjOn dbl ↑(P.powersetCard (r / 2)) := by
+    intro T hT T' hT' hEq
+    obtain ⟨hTP, -⟩ := Finset.mem_powersetCard.mp (Finset.mem_coe.mp hT)
+    obtain ⟨hT'P, -⟩ := Finset.mem_powersetCard.mp (Finset.mem_coe.mp hT')
+    have recover : ∀ U : Finset F, U ⊆ P → dbl U ∩ P = U := by
+      intro U hUP
+      rw [hdbl, Finset.union_inter_distrib_right,
+        Finset.inter_eq_left.mpr hUP]
+      have : (U.image fun x => -x) ∩ P = ∅ := by
+        rw [← Finset.disjoint_iff_inter_eq_empty]
+        exact Finset.disjoint_of_subset_left
+          (Finset.image_subset_image hUP) hPdisj.symm
+      rw [this, Finset.union_empty]
+    rw [← recover T hTP, ← recover T' hT'P, hEq]
+  have hFamcard : Fam.card = Nat.choose (s / 2) (r / 2) := by
+    rw [hFamdef, Finset.card_image_of_injOn hinj, Finset.card_powersetCard, hPcard]
+  -- feed the common-sum engine (λ = 0)
+  obtain ⟨f, hf⟩ := kkh_list_lower_bound_common_sum L G m s r k 0
+    hm hs hr2 hn hG hfib Fam hmem hsum hk₁
+  exact ⟨f, hFamcard ▸ hf⟩
 
 end Proxigap

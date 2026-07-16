@@ -91,6 +91,25 @@ theorem listSize_ge_136 :
     (by norm_num)
   exact ⟨f, by rwa [zeroSumFam_card] at hf⟩
 
+/-- An explicit antipodal transversal of `G = ⟨8⟩` (order 16): the first
+eight powers `{8^0, …, 8^7}`.  Since `8^8 = -1`, the remaining powers are
+its negation, so `P ⊔ (−P) = G`. -/
+def P : Finset F := (Finset.range 8).image fun i => ξ ^ i
+
+theorem P_disjoint : Disjoint P (P.image fun x => -x) := by native_decide
+
+theorem P_union : P ∪ P.image (fun x => -x) = G := by native_decide
+
+/-- Corollary C.7 in action over 𝔽₉₇: the antipodal construction yields
+`(8 choose 3) = 56` codewords at distance `5/8`, via the proved
+`kkh_list_lower_bound_antipodal` with the explicit transversal `P`. -/
+theorem listSize_ge_56_antipodal :
+    ∃ f : ↥L → F, 56 ≤ listSize (RSCode F L 10) (1 - (6 : ℚ) / 16) f := by
+  obtain ⟨f, hf⟩ := kkh_list_lower_bound_antipodal L G P 2 16 6 10
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    L_card G_card fiber_two_to_one P_disjoint P_union (by norm_num)
+  exact ⟨f, by norm_num at hf ⊢; exact hf⟩
+
 /-- The distance `δ = 5/8` of the attack is strictly above the Johnson
 radius `J(δ_min) = 1 − √(1 − δ_min)` of `RS[𝔽₉₇, L, 10]`, whose minimum
 distance is `δ_min = (n − k + 1)/n = 23/32`. -/

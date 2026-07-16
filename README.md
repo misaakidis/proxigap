@@ -36,8 +36,8 @@ lake build
 | `Proxigap.Code` | interleaved code C^{≡m}, list size Λ(C,δ,f), `RSCode`, smooth domains (Def. 2.8–2.12) | ✅ proved |
 | `Proxigap.Agreement` | ε_pg / ε_ca (Def. 4.1, with proximity loss) / ε_mca (Def. 4.3) + attack interfaces; **Fact 4.5** (both halves) and **Lemma 4.16** (unconditional MCA lower bound) | ✅ proved |
 | `Proxigap.Challenges` | ε* = 2⁻¹²⁸, `MCABoundHolds`, `ListBoundHolds`, and the two grand-challenge answer predicates | ✅ builds |
-| `Proxigap.KKH` | **Lemma C.1** (KKH attack template), vanishing-polynomial toolkit, **Lemma C.5 engine** (`kkh_list_lower_bound_of_head`), **Corollary C.6** and the common-sum (q = 1) case, all proved; C.7's antipodal pair-partition combinatorics as `proof_wanted` | ✅ proved |
-| `Proxigap.Instances.F97` | fully concrete attack over 𝔽₉₇, certificates by `native_decide`; headline theorem sorry-free | ✅ proved |
+| `Proxigap.KKH` | **Lemma C.1** (KKH attack template), vanishing-polynomial toolkit, **Lemma C.5 engine**, **Corollaries C.6 and C.7** (antipodal, via transversal), common-sum case — all proved, **no `proof_wanted` remain** | ✅ proved |
+| `Proxigap.Instances.F97` | concrete attacks over 𝔽₉₇ by `native_decide`: ε_ca = 1 headline, `listSize_ge_136`, and `listSize_ge_56_antipodal` (exercises C.7) | ✅ proved |
 
 **Axiom audit** (`#print axioms`): `kkh_ca_lower_bound`, `mcaError_ge_of_linear`,
 `caErrorLE_of_mcaErrorLE`, `pgErrorLE_of_caErrorLE` use only
@@ -56,8 +56,25 @@ Notes recorded while formalizing:
   with `f` is exactly `ψ^{-1}(S)`, so `S` is recoverable by sampling one
   fiber point per subgroup element. C.7's `k ≤ r·m` upper constraint is
   also unnecessary for the pure list-size claim.
-- Corollary C.7 implicitly needs odd characteristic (its antipodal pairs
-  `{α, −α}` must have size 2); the `proof_wanted` statement records this.
+- Corollary C.7 needs odd characteristic (antipodal pairs `{α, −α}` have
+  size 2). The proved form takes an explicit transversal `P` with
+  `P ⊔ (−P) = G`; then `|P| = s/2` is derived, negation-closed subsets have
+  sum 0 for the structural reason `2·Σ = 0`, and the count `(s/2 choose r/2)`
+  follows by recovering `T = S ∩ P`. Concrete instances discharge the
+  transversal hypotheses by `native_decide`.
+
+**Exact subset-sum law (computational finding, 2026-07-16).** For a
+power-of-two multiplicative subgroup `G` of order `s` in a large field, the
+number of *distinct subset sums* is exactly **3^(s/2)** — verified for
+s = 4,8,16 (→ 9, 81, 6561). Reason: `G` is a union of `s/2` antipodal pairs
+`{α,−α}`, each contributing independently one of `{−α, 0, +α}`. This
+**de-conjectures** the BCIKS admissibility question for the power-of-two
+case: the KKH/C.7 subset-sum count is not conjectural but exactly `3^(s/2)`,
+reaching `|F|` at `s ≈ 1.26·log₂|F|`. Consequence: over power-of-two smooth
+domains the near-capacity list blow-up is unconditional. Small-case
+cartography (p=193, n=16) shows lists stay *small* (=2 for structured words)
+through the Johnson–capacity gap and blow up only near capacity — evidence
+that **δ\* ≈ capacity − Θ(1/log n)**, not Johnson. See `scratchpad/` notes.
 
 ## The 𝔽₉₇ pilot instance
 

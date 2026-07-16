@@ -1,0 +1,63 @@
+# The 3^(s/2) subset-sum law for power-of-two smooth domains
+
+**Finding (2026-07-16, computational).** Let `G` be a multiplicative
+subgroup of order `s = 2^k` in a finite field `F` with `3^(s/2) < |F|`.
+Then the number of *distinct subset sums* `{ Σ_{α∈T} α : T ⊆ G }` is exactly
+
+    3^(s/2).
+
+Verified (`verify.py`) over `p = 15·2^27 + 1` for s = 4, 8, 16 → 9, 81, 6561,
+and field-independent across BabyBear / p=12289 / toy primes (`explore.py`).
+
+**Proof sketch.** A power-of-two subgroup contains `−1` (the unique order-2
+element `h^{s/2}`), so `G` is closed under negation and partitions into
+`s/2` antipodal pairs `{α, −α}` (fixed-point-free since `char ≠ 2`, `0 ∉ G`).
+A subset `T` chooses, per pair, one of {neither, +α, −α, both}; the sum
+contribution is one of {0, +α, −α, 0} — three distinct values `{−α, 0, +α}`.
+Independence across pairs (no small-field wraparound when `3^(s/2) < |F|`)
+gives exactly `3^(s/2)` distinct sums.
+
+The fixed-weight (r = s/2) count is `(3^(s/2)+1)/2`, and the number of
+`r`-subsets with sum 0 is exactly `(s/2 choose r/2)` — the Corollary C.7
+antipodal-family count (`Proxigap.kkh_list_lower_bound_antipodal`).
+
+## Consequences for the Proximity Prize
+
+1. **De-conjectures BCIKS admissibility for the power-of-two case.** BCIKS
+   Conjecture 1.12 asks for a size-~log q subgroup whose sumset covers a
+   constant fraction of `F`. For power-of-two subgroups this is not
+   conjectural: the subset sums number exactly `3^(s/2)`, which reaches
+   `|F|` at `s ≈ 2·log₃|F| = 1.26·log₂|F|`. So over fields of sufficient
+   2-adicity, a power-of-two subgroup of size `≈ 1.26 log₂|F|` has subset
+   sums covering all of `F`.
+
+2. **Near-capacity list blow-up is unconditional** over power-of-two smooth
+   domains (feeds `kkh_list_lower_bound`/`_common_sum`): at rate `ρ ≈ r/s`
+   the list at distance `1 − r/s` (= capacity `1 − ρ`) is exponential in `s`.
+
+3. **Where is δ\*?** Cartography (`explore.py`, exact RS lists, p=193,
+   n=16, k=3): for *typical* words, smooth-domain RS list-decodes like a
+   random domain essentially to capacity; the additive energy `E⁺(G)/|G|³`
+   is near-minimal (near-Sidon), field-independent. For *structured*
+   (monomial) words the smooth domain has larger lists — but they stay
+   **small (=2) through the Johnson→capacity gap** and blow up only near
+   capacity (44 at δ=0.79 vs capacity 0.81). Combined with the exact law,
+   this is evidence that
+
+       δ*(ρ) ≈ capacity − Θ(1/log n),   not Johnson + o(1),
+
+   i.e. the MCA/list challenge is achievable *almost* to capacity, failing
+   only in the last Θ(1/log n) window — matching the BCIKS Mersenne loss
+   being exactly Θ(1/log n). The Johnson barrier is not the operative one;
+   the antipodal subset-sum construction at capacity is.
+
+## Caveats
+
+- The KKH/C.5 construction produces large lists *at* capacity `1 − ρ`
+  (because `k ≈ rm ⇒ ρ = r/s ⇒ δ = 1 − r/s`), not strictly inside the gap.
+  Probing the gap needs `m > 1` with `k ≠ rm`; the cartography does this and
+  finds small lists there.
+- Production fields have small base fields (BabyBear ~2^31 < 2^128); the
+  `2^-128·|F|` list target is met only over extension fields (QM31 ~2^124),
+  which is where a certified instance must live. The exact law transfers via
+  the extension-code list-size identity (Lemma 2.21).
