@@ -106,4 +106,37 @@ theorem card_nonemptyList_le (C : Finset (ι → α)) (δ : ℚ) :
           by_cases h : 1 ≤ listCount C δ f <;> simp [h]
     _ = ∑ c ∈ C, ballVol δ c := sum_listCount C δ
 
+/-- **The second-moment method (Paley–Zygmund), sum form.**  The number of
+received words with a nonempty list is at least the first moment squared
+over the second moment:
+
+    `#{f : Λ(f) ≥ 1} · ∑_f Λ(f)²  ≥  (∑_f Λ(f))²`,
+
+i.e. `Pr[Λ > 0] ≥ E[Λ]²/E[Λ²]`.  This is the physics/probabilist lever that
+turns the moment identities (`sum_listCount`, `sum_listCount_sq`) into a
+statement about *typical* behavior; the proof is Cauchy–Schwarz on the
+support of `Λ`.  Together with `card_nonemptyList_le` it sandwiches the
+covered-word count between the two moments — the annealed location of the
+list-decoding transition. -/
+theorem paley_zygmund (C : Finset (ι → α)) (δ : ℚ) :
+    (∑ f : ι → α, listCount C δ f) ^ 2
+      ≤ (univ.filter fun f => 1 ≤ listCount C δ f).card
+          * ∑ f : ι → α, (listCount C δ f) ^ 2 := by
+  classical
+  set A : Finset (ι → α) := univ.filter fun f => 1 ≤ listCount C δ f with hA
+  -- Λ vanishes off the support A, so the full sums restrict to A
+  have hzero : ∀ f ∈ (univ : Finset (ι → α)), f ∉ A → listCount C δ f = 0 := by
+    intro f _ hf
+    rw [hA, Finset.mem_filter] at hf
+    push_neg at hf
+    exact Nat.lt_one_iff.mp (hf (Finset.mem_univ f))
+  have hsum1 : ∑ f : ι → α, listCount C δ f = ∑ f ∈ A, listCount C δ f :=
+    (Finset.sum_subset (Finset.filter_subset _ _) hzero).symm
+  have hsum2 : ∑ f : ι → α, (listCount C δ f) ^ 2 = ∑ f ∈ A, (listCount C δ f) ^ 2 :=
+    (Finset.sum_subset (Finset.filter_subset _ _)
+      (fun f hf hfA => by rw [hzero f hf hfA]; ring)).symm
+  rw [hsum1, hsum2, ← Nat.cast_le (α := ℚ)]
+  push_cast
+  exact sq_sum_le_card_mul_sum_sq (s := A) (f := fun f => (listCount C δ f : ℚ))
+
 end Proxigap
