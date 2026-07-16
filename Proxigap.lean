@@ -5,5 +5,8 @@ import Proxigap.Challenges
 import Proxigap.KKH
 import Proxigap.Cartography
 import Proxigap.Johnson
+import Proxigap.Bracket
 import Proxigap.Moments
+import Proxigap.Attack
 import Proxigap.Instances.F97
+import Proxigap.Instances.KoalaBear

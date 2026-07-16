@@ -109,8 +109,7 @@ theorem card_double_kernel_mul_le (d₁ d₂ : κ → F) (hd : ¬(d₁ = 0 ∧ d
         ≤ ((univ : Finset (κ → F)).filter fun v => dotProduct v d₁ = 0).card
             * Fintype.card F := by
           gcongr
-          · exact Finset.card_le_card
-              (Finset.filter_subset_filter _ fun v hv => hv.1)
+          exact fun hv => hv.1
       _ = Fintype.card (κ → F) := card_dotProduct_eq_mul d₁ h 0
   · calc ((univ : Finset (κ → F)).filter
             fun v => dotProduct v d₁ = 0 ∧ dotProduct v d₂ = 0).card
@@ -118,8 +117,7 @@ theorem card_double_kernel_mul_le (d₁ d₂ : κ → F) (hd : ¬(d₁ = 0 ∧ d
         ≤ ((univ : Finset (κ → F)).filter fun v => dotProduct v d₂ = 0).card
             * Fintype.card F := by
           gcongr
-          · exact Finset.card_le_card
-              (Finset.filter_subset_filter _ fun v hv => hv.2)
+          exact fun hv => hv.2
       _ = Fintype.card (κ → F) := card_dotProduct_eq_mul d₂ h 0
 
 end Kernel

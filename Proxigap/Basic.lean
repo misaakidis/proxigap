@@ -8,7 +8,22 @@ Ethereum Foundation Proximity Prize (https://proximityprize.org/).
 Throughout, `ι` is the (finite) index set of coordinates and words are
 functions `ι → α`.  Distances are rational numbers in `[0, 1]`.
 -/
-import Mathlib
+-- Targeted imports instead of the monolithic `import Mathlib`: the full
+-- library costs ~7.6 GB of import memory per `lean` process (OOM-killed on
+-- 16 GB machines under load) while this union — everything any Proxigap
+-- module uses — costs ~3 GB and imports in a third of the time.  Add here
+-- if a new module needs more of mathlib.
+import Mathlib.Tactic
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Algebra.Order.Chebyshev
+import Mathlib.Data.Nat.Choose.Central
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Set.Card
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Group.Subgroup.Basic
+import Mathlib.SetTheory.Cardinal.Finite
 
 namespace Proxigap
 

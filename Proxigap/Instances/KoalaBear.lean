@@ -77,18 +77,44 @@ theorem L_card : L.card = 128 := by native_decide
 
 theorem G_card : G.card = 64 := by native_decide
 
+/-! `native_decide` certificates are stated as *filter-count* equalities
+rather than bounded quantifiers: compiling `Finset.decidableBAll` at a
+`ZMod` modulus of this size costs ~5 GB in the native compiler (a
+specialization pathology; harmless at `ZMod 97` scale), while `filter`/
+`card`/set-equality props compile at baseline cost.  The `∀`-forms the
+KKH engine consumes are recovered by `all_of_card_filter`. -/
+
+private theorem all_of_card_filter {p : F → Prop} [DecidablePred p]
+    {s : Finset F} {n : ℕ} (hs : s.card = n) (hf : (s.filter p).card = n) :
+    ∀ x ∈ s, p x :=
+  Finset.filter_eq_self.mp
+    (Finset.eq_of_subset_of_card_le (Finset.filter_subset p s)
+      ((hs.trans hf.symm).le))
+
+theorem L_roots_count : (L.filter fun x => x ^ 128 = 1).card = 128 := by
+  native_decide
+
 /-- `L` is (the) power-of-two multiplicative subgroup of order `128`:
 every element is a `128`-th root of unity, and by `L_card` there are
 `128` of them — so `L` is smooth in the sense of Definition 2.12. -/
-theorem L_roots_of_unity : ∀ x ∈ L, x ^ 128 = 1 := by native_decide
+theorem L_roots_of_unity : ∀ x ∈ L, x ^ 128 = 1 :=
+  all_of_card_filter L_card L_roots_count
+
+theorem fiber_one_count :
+    (L.filter fun g => (L.filter fun x => x ^ 1 = g).card = 1).card = 128 := by
+  native_decide
 
 /-- Trivial fibering (`m = 1`): the identity map is one-to-one on `L`. -/
-theorem fiber_one_to_one : ∀ g ∈ L, (L.filter fun x => x ^ 1 = g).card = 1 := by
+theorem fiber_one_to_one : ∀ g ∈ L, (L.filter fun x => x ^ 1 = g).card = 1 :=
+  all_of_card_filter L_card fiber_one_count
+
+theorem fiber_two_count :
+    (G.filter fun g => (L.filter fun x => x ^ 2 = g).card = 2).card = 64 := by
   native_decide
 
 /-- `ψ(x) = x²` is exactly two-to-one from `L` onto `G`. -/
-theorem fiber_two_to_one : ∀ g ∈ G, (L.filter fun x => x ^ 2 = g).card = 2 := by
-  native_decide
+theorem fiber_two_to_one : ∀ g ∈ G, (L.filter fun x => x ^ 2 = g).card = 2 :=
+  all_of_card_filter G_card fiber_two_count
 
 /-- **Headline certificate** (Corollary C.6, `m = 1`, `s = n = 128`,
 `r = k = 64`): some word has at least `(128 choose 64) ≈ 2¹²⁴·²`
@@ -125,7 +151,10 @@ powers `{ξ⁰, …, ξ³¹}`.  Since `ξ³² = −1`, the remaining powers are 
 negation, so `P ⊔ (−P) = G`. -/
 def P : Finset F := (Finset.range 32).image fun i => ξ ^ i
 
-theorem P_disjoint : Disjoint P (P.image fun x => -x) := by native_decide
+theorem P_inter_card : (P ∩ P.image fun x => -x).card = 0 := by native_decide
+
+theorem P_disjoint : Disjoint P (P.image fun x => -x) :=
+  Finset.disjoint_iff_inter_eq_empty.mpr (Finset.card_eq_zero.mp P_inter_card)
 
 theorem P_union : P ∪ P.image (fun x => -x) = G := by native_decide
 
