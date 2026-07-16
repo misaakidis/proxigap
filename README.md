@@ -6,7 +6,7 @@ challenges — the Ethereum Foundation's $1M open problems on list decoding and
 paper [ePrint 2026/680](https://eprint.iacr.org/2026/680) (Arnon–Boneh–Fenzi,
 `[ABF26]`; a copy lives at `2026-680.pdf`).
 
-The project has two thrusts:
+The project has three thrusts:
 
 1. **Reference formalization.** Machine-checked statements of the definitions
    (Δ, Λ, ε_pg ≤ ε_ca ≤ ε_mca) and of the two boxed *grand challenges*, so
@@ -18,7 +18,12 @@ The project has two thrusts:
 2. **Certified attack instances.** The known limitations (Table 1 of [ABF26])
    are, at concrete parameters, *finite decidable statements*. We verify them
    with `native_decide` certificates — starting with a toy field and scaling
-   to the production fields (M31, QM31, BabyBear, Goldilocks).
+   to the production fields (M31, QM31, BabyBear, Goldilocks, Koala Bear).
+3. **Certified protocol attacks.** The code-level certificates compose upward:
+   the batching IOR of [ABF26] Construction 6.9 (the BaseFold/WHIR core) is
+   formalized, and a certified list/CA instance is turned into a machine-
+   checked soundness break — an invalid instance the verifier accepts. Over
+   𝔽₉₇ the certified soundness error is **1**.
 
 ## Build
 
@@ -37,15 +42,22 @@ lake build
 | `Proxigap.Agreement` | ε_pg / ε_ca (Def. 4.1, with proximity loss) / ε_mca (Def. 4.3) + attack interfaces; **Fact 4.5** (both halves) and **Lemma 4.16** (unconditional MCA lower bound) | ✅ proved |
 | `Proxigap.Challenges` | ε* = 2⁻¹²⁸, `MCABoundHolds`, `ListBoundHolds`, and the two grand-challenge answer predicates | ✅ builds |
 | `Proxigap.KKH` | **Lemma C.1** (KKH attack template), vanishing-polynomial toolkit, **Lemma C.5 engine**, **Corollaries C.6 and C.7** (antipodal, via transversal), common-sum case — all proved, **no `proof_wanted` remain** | ✅ proved |
-| `Proxigap.Instances.F97` | concrete attacks over 𝔽₉₇ by `native_decide`: ε_ca = 1 headline, `listSize_ge_136`, and `listSize_ge_56_antipodal` (exercises C.7) | ✅ proved |
+| `Proxigap.Instances.F97` | concrete attacks over 𝔽₉₇ by `native_decide`: ε_ca = 1 headline, `listSize_ge_136`, `listSize_ge_56_antipodal` (exercises C.7), and **`batch_soundness_one`** — the certified Construction 6.9 protocol break (soundness error 1) | ✅ proved |
 | `Proxigap.Cartography` | certified near-capacity **tower** over 𝔽₁₉₃: rungs s=4,8,16,32 with list `(s/2 choose s/4)` at gap `1/s` below capacity — culminating in **12870 > \|𝔽\|** codewords at 1/32 below capacity | ✅ proved |
 | `Proxigap.Johnson` | **worst-case combinatorial Johnson bound** (Cassuto–Bruck Thm 1): `johnson_card_bound` (agreement-matrix double count + Cauchy–Schwarz, sqrt-free) and `johnson_listBound` — `\|Λ\| ≤ (δ_min−δ)/((1−δ)²−(1−δ_min))`, a constant, for `δ < J(δ_min)`. The rigorous **lower envelope** for δ* | ✅ proved |
+| `Proxigap.Bracket` | ties both envelopes to `RSCode`: MDS min-distance (`RSCode_relDist_ge`) fed into the Johnson bound gives `johnson_RS_listBound`, the lower envelope `δ* ≥ J(δ_min)` as a theorem about Reed–Solomon codes; docstrings identify the upper edge `capacity − Θ(1/log\|𝔽\|)` with list-decoding capacity `δ_LDC = H_q⁻¹(1−ρ)` | ✅ proved |
 | `Proxigap.Moments` | list size as a **partition function**: first/second-moment identities, annealed union bound, and the **second-moment method** (`paley_zygmund`: `#{Λ≥1}·∑Λ² ≥ (∑Λ)²`). The annealed scaffold + its lever; the quenched/`Q(G)` bridge to δ* is the open part | ✅ proved |
+| `Proxigap.Attack` | **Lemma 6.12** (`winning_set_lower_bound`): a full pair list `Λ` with `0 < \|Λ\| < \|𝔽\|` yields an invalid instance won on `≥ \|𝔽\|·\|Λ\|/(\|𝔽\|+2\|Λ\|)` challenges; built from linear-functional kernel counting + **Claim B.1** (averaging + Cauchy–Schwarz) applied twice | ✅ proved |
+| `Proxigap.Protocol` | **Construction 6.9** batching IOR: relations `Rel1Mem`/`PairValid`, `winningFrac`, `BatchSoundnessGE`; **Lemma 6.13** (`batchSoundnessGE_of_line`) and **Lemma 6.12** in soundness-error form (`batchSoundnessGE_of_pairList`); the RS encoder `RSEnc` as a linear map with image `= RSCode` | ✅ proved |
+| `Proxigap.Instances.KoalaBear` | certified list blow-up over the Koala Bear prime `q = 2³¹−2²⁴+1` (the [ABF26] §6.4 base field), rate exactly 1/2: `(128 choose 64) ≈ 2¹²⁴` codewords at `δ = 1/2` (C.6), folded/antipodal rungs, and `exceeds_challenge_budget` (`q⁶ < 2¹²⁸·(128 choose 64)` via the central-binomial bound) | ✅ proved |
 
 **Axiom audit** (`#print axioms`): `kkh_ca_lower_bound`, `mcaError_ge_of_linear`,
-`caErrorLE_of_mcaErrorLE`, `pgErrorLE_of_caErrorLE` use only
-`propext`, `Classical.choice`, `Quot.sound`.  The 𝔽₉₇ headline additionally
-trusts the compiler for its four `native_decide` certificates.
+`caErrorLE_of_mcaErrorLE`, `pgErrorLE_of_caErrorLE`, `winning_set_lower_bound`
+(Lemma 6.12), and the whole `Protocol` layer use only `propext`,
+`Classical.choice`, `Quot.sound`.  The 𝔽₉₇ headline and the protocol break
+`batch_soundness_one` additionally trust the compiler for their four
+`native_decide` certificates; the Koala Bear instance for its own.  No
+`sorry` anywhere in the project.
 
 Notes recorded while formalizing:
 - Lemma 4.16's information-set/Singleton-bound argument can be replaced by a
@@ -97,6 +109,31 @@ that **δ\* ≈ capacity − Θ(1/log n)**, not Johnson. See `scratchpad/` notes
 Toy field, so no "sufficiently large field" conjecture is touched — but the
 certificate skeleton is parameter-generic.
 
+## From certificate to certified protocol break
+
+The code-level facts above compose into an attack on an actual proof system.
+`Proxigap.Protocol` formalizes [ABF26] Construction 6.9 — the linear-batching
+IOR underlying BaseFold/WHIR: a prover committed to `f₁, f₂` claiming linear
+values `μ₁, μ₂` of their messages, a verifier that samples `γ ← 𝔽` and checks
+`f₁ + γ·f₂` against `μ₁ + γ·μ₂`. `BatchSoundnessGE` is the attack predicate —
+an *invalid* instance accepted on an ε-fraction of challenges — and two lemmas
+supply ε:
+
+- **Lemma 6.13** (`batchSoundnessGE_of_line`): a line far from `C^{≡2}` whose
+  every combination is close to `C` breaks soundness with the trivial instance
+  `v = 0, μ₁ = μ₂ = 0`. No list-size cap.
+- **Lemma 6.12** (`batchSoundnessGE_of_pairList`, via `Attack`): a full pair
+  list `Λ` with `0 < |Λ| < |𝔽|` gives an invalid instance won with probability
+  `≥ |Λ|/(|𝔽| + 2|Λ|)`.
+
+The RS encoder `RSEnc` (a genuine `LinearMap`, image `= RSCode`) transfers the
+`native_decide` code certificates into the encoder language. The payoff,
+`F97.batch_soundness_one`: for Construction 6.9 over `RS[𝔽₉₇, L, 10]` at
+δ = 5/8 (above Johnson), the **soundness error is 1** — an invalid committed
+pair the verifier accepts on *every* challenge. This lifts "list size exceeds
+field size above Johnson" to "the batching protocol is unsound at these
+parameters", machine-checked end to end.
+
 ## Roadmap
 
 1. ~~Prove `kkh_ca_lower_bound` (Lemma C.1)~~ — **done**.
@@ -106,12 +143,14 @@ certificate skeleton is parameter-generic.
    `S ↦ u_S` turned out to be purely combinatorial — the agreement set is
    exactly `ψ^{-1}(S)` — no polynomial-uniqueness machinery needed). Open:
    C.7's antipodal pair-partition count (`proof_wanted`, needs char ≠ 2).
-4. **Production-field certificates.** Port the 𝔽₉₇ instance to
-   M31 = 2³¹ − 1, QM31 ≈ 2¹²⁴, BabyBear, Goldilocks: certified admissibility
-   of (q, a, b) tuples / subset-sum counts mapping which deployed FRI fields
-   admit the near-capacity attack instances of [BCHKS25, KKH26]. Sums over
-   `(s choose r)` subsets need a verified counting strategy (meet-in-the-
-   middle + `native_decide`, or a certified external count).
+4. **Production-field certificates.** Started (`Proxigap.Instances.KoalaBear`):
+   the [ABF26] §6.4 base field `q = 2³¹−2²⁴+1` is certified at rate 1/2 —
+   `(128 choose 64)` codewords at δ = 1/2, exceeding the grand-challenge budget
+   `2⁻¹²⁸·q⁶`. The list-decoding route (C.6/C.7) needs no subset-sum
+   enumeration and avoids the `(s choose r)` counting problem. Remaining:
+   M31 = 2³¹ − 1, QM31 ≈ 2¹²⁴, BabyBear, Goldilocks, and the ε_ca side over
+   these fields (blocked as in [ABF26] §6.4 — no large family ℱ with large Λ_ℱ
+   is known there).
 5. ~~Certified cartography~~ — **done** (`Proxigap.Cartography`): the
    near-capacity **upper envelope** `δ*(ρ) ≤ capacity − Θ(1/log|𝔽|)`.
 6. ~~Worst-case Johnson bound~~ — **done** (`Proxigap.Johnson`): the
@@ -126,7 +165,13 @@ certificate skeleton is parameter-generic.
 Pinning δ* inside this bracket remains the open research problem — its
 resolution does not yet exist to formalize (see the second-moment / `E[Λ²]
 = Q(G)` reduction in `notes/`).
-7. **Upstream** (on hold until approved) definitions to [ArkLib](https://github.com/Verified-zkEVM/ArkLib)
+7. ~~Certified protocol attack~~ — **done** (`Proxigap.Protocol`,
+   `F97.batch_soundness_one`): [ABF26] Construction 6.9 formalized, Lemmas 6.12
+   and 6.13 proved, and a code-level certificate lifted to a machine-checked
+   soundness break (error 1 over 𝔽₉₇). Next: lift the attack to the interleaved
+   codeword-pair language, and compose the Koala Bear list certificate through
+   Lemma 6.12 once an ε_ca instance for it exists.
+8. **Upstream** (on hold until approved) definitions to [ArkLib](https://github.com/Verified-zkEVM/ArkLib)
    (EF's Verified-zkEVM formalization of FRI/STIR/WHIR), where they can anchor
    protocol soundness statements with the open conjectures as named axioms.
 
