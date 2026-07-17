@@ -79,6 +79,7 @@ def BatchSoundnessGE (enc : (κ → F) →ₗ[F] (ι → F)) (δ ε : ℚ) : Pro
     ¬ PairValid enc δ v μ₁ μ₂ f₁ f₂ ∧
     ε ≤ winningFrac enc δ f₁ f₂ v μ₁ μ₂
 
+omit [DecidableEq ι] [DecidableEq κ] in
 /-- Interface lemma: a set `T` of winning challenges lower-bounds the
 winning fraction. -/
 theorem le_winningFrac (enc : (κ → F) →ₗ[F] (ι → F)) (δ : ℚ)
@@ -96,6 +97,7 @@ theorem le_winningFrac (enc : (κ → F) →ₗ[F] (ι → F)) (δ : ℚ)
 
 /-! ### Lemma 6.13: a CA attack is a soundness attack -/
 
+omit [DecidableEq ι] [DecidableEq κ] in
 /-- **Lemma 6.13 of [ABF26]** (attack form).  If the pair `(f₁, f₂)` is
 far from every encoded pair, while for every `γ ∈ T` the folded word
 `f₁ + γ·f₂` is close to some encoding, then the trivial instance `v = 0`,
@@ -114,6 +116,7 @@ theorem batchSoundnessGE_of_line (enc : (κ → F) →ₗ[F] (ι → F)) (δ : �
     obtain ⟨m, hm⟩ := hclose γ hγ
     exact ⟨m, hm, by simp [zero_dotProduct]⟩
 
+omit [DecidableEq ι] in
 /-- Extract per-challenge badness from a saturated CA bad fraction: if
 `caBadFrac ≥ 1` then *every* challenge is bad. -/
 theorem caBadFrac_ge_one_forall {C : Set (ι → F)} {δfld δint : ℚ}
@@ -136,6 +139,7 @@ theorem caBadFrac_ge_one_forall {C : Set (ι → F)} {δfld δint : ℚ}
 
 /-! ### Lemma 6.12 in fraction form -/
 
+omit [DecidableEq ι] in
 /-- **Lemma 6.12 of [ABF26]**, soundness-error form: a full pair list `Λ`
 with `0 < |Λ| < |F|` yields an invalid instance accepted with probability
 at least `|Λ|/(|F| + 2·|Λ|)`. -/
@@ -186,6 +190,7 @@ def RSEnc : (Fin k → F) →ₗ[F] (↥L → F) where
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ => by ring
 
+omit [Fintype F] [DecidableEq F] in
 /-- Every encoding is a Reed–Solomon codeword. -/
 theorem RSEnc_mem_code (m : Fin k → F) : RSEnc L k m ∈ RSCode F L k := by
   classical
@@ -195,8 +200,9 @@ theorem RSEnc_mem_code (m : Fin k → F) : RSEnc L k m ∈ RSCode F L k := by
     intro j _
     exact lt_of_le_of_lt (Polynomial.degree_C_mul_X_pow_le _ _)
       (by exact_mod_cast j.2)
-  · simp [RSEnc, Polynomial.eval_finset_sum]
+  · simp [RSEnc, Polynomial.eval_finsetSum]
 
+omit [Fintype F] [DecidableEq F] in
 /-- Every Reed–Solomon codeword is an encoding (for `k > 0`): take the
 coefficient vector of its polynomial. -/
 theorem exists_RSEnc_eq (hk : 0 < k) {f : ↥L → F} (hf : f ∈ RSCode F L k) :

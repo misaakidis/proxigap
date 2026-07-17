@@ -66,6 +66,7 @@ def CurveDecodable (C : Set (ι → F)) (ℓ : ℕ) (δ : ℚ) (a b : ℕ) : Pro
 
 /-! ### ℓ = 1 recovers lines -/
 
+omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
 /-- A degree-`1` curve is exactly a line: `u(α) = u₀ + α · u₁`. -/
 theorem curveEval_one (u : Fin 2 → (ι → F)) (α : F) :
     curveEval u α = u 0 + α • u 1 := by
@@ -75,6 +76,7 @@ theorem curveEval_one (u : Fin 2 → (ι → F)) (α : F) :
   simp only [Fin.val_zero, Fin.val_one, pow_zero, pow_one, mul_one]
   ring
 
+omit [DecidableEq ι] in
 /-- The degree-`1` curve close-fraction is the line close-fraction of its two
 coefficient words. -/
 theorem curveCloseFrac_one (C : Set (ι → F)) (δ : ℚ) (u : Fin 2 → (ι → F)) :
@@ -86,6 +88,7 @@ theorem curveCloseFrac_one (C : Set (ι → F)) (δ : ℚ) (u : Fin 2 → (ι �
     Finset.filter_congr fun α _ => by rw [curveEval_one]
   rw [hfilter]
 
+omit [DecidableEq ι] in
 /-- **Sanity check: curve-decoding at ℓ = 1 is our line proximity gap.**
 `CurvePGErrorLE C 1 δ ε` (Def 1.1 for degree-1 curves) is exactly
 `PGErrorLE C δ ε` (the line proximity-gap dichotomy of `Proxigap.Agreement`). -/

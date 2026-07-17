@@ -71,23 +71,27 @@ def PairAgreesOn (C : Set (ι → α)) (S : Finset ι) (f₁ f₂ : ι → α) :
 
 /-! ### Counting lemmas for `relDist` -/
 
+omit [DecidableEq ι] in
 theorem relDist_eq_div (f g : ι → α) :
     relDist f g =
       ((univ.filter fun i => f i ≠ g i).card : ℚ) / (Fintype.card ι : ℚ) := by
   rw [relDist, relDistOn, Finset.card_univ]
 
+omit [DecidableEq ι] in
 theorem relDist_nonneg (f g : ι → α) : 0 ≤ relDist f g := by
   rw [relDist_eq_div]; positivity
 
+omit [DecidableEq ι] in
 /-- The number of disagreements plus the number of agreements is `n`. -/
 theorem card_ne_add_card_eq (f g : ι → α) :
     (univ.filter fun i => f i ≠ g i).card +
       (univ.filter fun i => f i = g i).card = Fintype.card ι := by
   classical
   simpa [ne_eq] using
-    Finset.filter_card_add_filter_neg_card_eq_card
+    Finset.card_filter_add_card_filter_not
       (s := (univ : Finset ι)) (p := fun i => ¬ f i = g i)
 
+omit [DecidableEq ι] in
 /-- If `f` and `g` agree on at least `a` coordinates then
 `Δ(f, g) ≤ 1 − a/n`. -/
 theorem relDist_le_of_agree {f g : ι → α} {a : ℕ}
@@ -111,6 +115,7 @@ theorem relDist_le_of_agree {f g : ι → α} {a : ℕ}
       exact_mod_cast h
     linarith
 
+omit [DecidableEq ι] in
 /-- If `f` and `g` agree on at most `a` coordinates then
 `Δ(f, g) ≥ 1 − a/n` (for nonempty `ι`). -/
 theorem le_relDist_of_agree_le {f g : ι → α} {a : ℕ}
@@ -132,6 +137,7 @@ theorem le_relDist_of_agree_le {f g : ι → α} {a : ℕ}
           / (Fintype.card ι : ℚ) := by gcongr
     _ = _ := by ring
 
+omit [DecidableEq ι] in
 /-- Agreement on a set of size `≥ (1 − δ)·n` bounds the distance by `δ`. -/
 theorem relDist_le_of_eqOn {f g : ι → α} {S : Finset ι} {δ : ℚ}
     (hδ0 : 0 ≤ δ)
@@ -150,6 +156,7 @@ theorem relDist_le_of_eqOn {f g : ι → α} {S : Finset ι} {δ : ℚ}
       rw [le_div_iff₀ hn']; exact hcard
     linarith
 
+omit [DecidableEq ι] in
 /-- The agreement set of a `δ`-close codeword has size `≥ (1 − δ)·n`. -/
 theorem exists_agreeSet_of_relDist_le {f g : ι → α} {δ : ℚ}
     (h : relDist f g ≤ δ) :
@@ -167,6 +174,7 @@ theorem exists_agreeSet_of_relDist_le {f g : ι → α} {δ : ℚ}
       exact_mod_cast hsum
     nlinarith [h, hcast]
 
+omit [DecidableEq ι] in
 /-- Disagreement in the second component forces disagreement of the pair,
 hence the pair distance dominates each component distance. -/
 theorem relDist_snd_le_pair (f₁ f₂ c₁ c₂ : ι → α) :
@@ -181,6 +189,7 @@ theorem relDist_snd_le_pair (f₁ f₂ c₁ c₂ : ι → α) :
   rw [div_eq_mul_inv, div_eq_mul_inv]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (by positivity)
 
+omit [DecidableEq ι] in
 /-- Bridge lemma: `f` is `δ`-close to `C` iff it is `(S, δ)`-close for some
 `S`.  This is the glue between the "distance" phrasing (Def. 4.1) and the
 "agreement set" phrasing (Def. 4.3) of [ABF26], underlying Fact 4.5
@@ -194,6 +203,7 @@ theorem closeTo_iff_exists_sClose (C : Set (ι → α)) (δ : ℚ) (hδ0 : 0 ≤
   · rintro ⟨S, hcard, c, hc, hagree⟩
     exact ⟨c, hc, relDist_le_of_eqOn hδ0 hcard hagree⟩
 
+omit [DecidableEq ι] in
 /-- Pair version of one direction of the bridge lemma. -/
 theorem pairCloseTo_of_pairAgreesOn {C : Set (ι → α)} {S : Finset ι}
     {δ : ℚ} {f₁ f₂ : ι → α} (hδ0 : 0 ≤ δ)

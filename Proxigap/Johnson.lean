@@ -30,11 +30,13 @@ def agreeQ (r c : ι → α) : ℚ := ((univ.filter fun i => c i = r i).card : �
 def interQ (r c c' : ι → α) : ℚ :=
   ((univ.filter fun i => c i = r i ∧ c' i = r i).card : ℚ)
 
+omit [DecidableEq ι] in
 /-- `agreeQ` as a sum of `0/1` indicators. -/
 theorem agreeQ_eq_sum (r c : ι → α) :
     agreeQ r c = ∑ i, (if c i = r i then (1 : ℚ) else 0) := by
   rw [agreeQ, Finset.sum_boole]
 
+omit [DecidableEq ι] in
 /-- `interQ` as a sum of products of indicators. -/
 theorem interQ_eq_sum (r c c' : ι → α) :
     interQ r c c'
@@ -43,6 +45,7 @@ theorem interQ_eq_sum (r c c' : ι → α) :
   refine Finset.sum_congr rfl fun i _ => ?_
   by_cases h1 : c i = r i <;> by_cases h2 : c' i = r i <;> simp [h1, h2]
 
+omit [DecidableEq ι] in
 /-- **Combinatorial Johnson bound** (Cassuto–Bruck, Thm 1).  A finset `S` of
 words that all agree with `r` in `≥ a` positions and pairwise co-agree with
 `r` in `≤ b` positions has size bounded by `n(a−b)/(a²−nb)`, stated in the
@@ -147,6 +150,7 @@ theorem johnson_card_bound (r : ι → α) (S : Finset (ι → α)) (a b : ℚ)
         nlinarith [hmaster, hfmono, hLpos, hb]
       exact le_of_mul_le_mul_left key hLpos
 
+omit [DecidableEq ι] in
 /-- The list-size form of the Johnson bound for a code of minimum relative
 distance `δ_min`: a finset `S` of codewords all within relative distance `δ`
 of a received word, pairwise `≥ δ_min` apart, has
@@ -159,7 +163,7 @@ This is the worst-case Johnson list-decoding bound; it applies to
 Reed–Solomon codes with `δ_min = (n−k+1)/n`. -/
 theorem johnson_listBound (rr : ι → α) (S : Finset (ι → α)) (δ δmin : ℚ)
     (hn : 0 < Fintype.card ι)
-    (hδ0 : 0 ≤ δ) (hδδ : δ ≤ δmin) (hδmin1 : δmin ≤ 1)
+    (_hδ0 : 0 ≤ δ) (hδδ : δ ≤ δmin) (hδmin1 : δmin ≤ 1)
     (h1 : ∀ c ∈ S, relDist rr c ≤ δ)
     (h2 : ∀ c ∈ S, ∀ c' ∈ S, c ≠ c' → δmin ≤ relDist c c')
     (hJ : 1 - δmin < (1 - δ) ^ 2) :

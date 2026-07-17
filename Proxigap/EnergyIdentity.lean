@@ -159,6 +159,7 @@ private theorem one_add_ne_zero_of_ne_neg_one {u : F} (hu : u ≠ (-1 : F)) :
   have : u + 1 = 0 := by rw [add_comm]; exact h
   exact add_eq_zero_iff_eq_neg.mp this
 
+omit [DecidableEq F] in
 /-- `(1+u)/(1+u⁻¹) = u` for `u ≠ 0` and `u ≠ -1`. -/
 theorem div_one_add_inv_eq {u : F} (hu0 : u ≠ 0) (hu1 : u ≠ (-1 : F)) :
     (1 + u) / (1 + u⁻¹) = u := by

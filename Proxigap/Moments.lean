@@ -128,7 +128,7 @@ theorem paley_zygmund (C : Finset (ι → α)) (δ : ℚ) :
   have hzero : ∀ f ∈ (univ : Finset (ι → α)), f ∉ A → listCount C δ f = 0 := by
     intro f _ hf
     rw [hA, Finset.mem_filter] at hf
-    push_neg at hf
+    push Not at hf
     exact Nat.lt_one_iff.mp (hf (Finset.mem_univ f))
   have hsum1 : ∑ f : ι → α, listCount C δ f = ∑ f ∈ A, listCount C δ f :=
     (Finset.sum_subset (Finset.filter_subset _ _) hzero).symm

@@ -37,19 +37,23 @@ variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 Facts about `V_S(X) = ∏_{α ∈ S} (X − α)` shared by the CA and list-decoding
 lower bounds. -/
 
+omit [Fintype F] [DecidableEq F] in
 theorem vanishing_monic (S : Finset F) : (∏ α ∈ S, (X - C α)).Monic :=
   monic_prod_of_monic _ _ fun α _ => monic_X_sub_C α
 
+omit [Fintype F] [DecidableEq F] in
 theorem vanishing_natDegree (S : Finset F) :
     (∏ α ∈ S, (X - C α)).natDegree = S.card := by
   rw [natDegree_prod _ _ fun α _ => X_sub_C_ne_zero α]
   simp
 
+omit [Fintype F] [DecidableEq F] in
 theorem vanishing_coeff_card (S : Finset F) :
     (∏ α ∈ S, (X - C α)).coeff S.card = 1 := by
   have h := (vanishing_monic S).coeff_natDegree
   rwa [vanishing_natDegree] at h
 
+omit [Fintype F] [DecidableEq F] in
 theorem vanishing_coeff_pred (S : Finset F) (hS : 1 ≤ S.card) :
     (∏ α ∈ S, (X - C α)).coeff (S.card - 1) = -(S.sum id) := by
   have h1 : (∏ α ∈ S, (X - C α)).nextCoeff = -(∑ α ∈ S, α) := by
@@ -60,11 +64,13 @@ theorem vanishing_coeff_pred (S : Finset F) (hS : 1 ≤ S.card) :
   rw [← h2, h1]
   rfl
 
+omit [Fintype F] [DecidableEq F] in
 theorem vanishing_eval_eq_zero_iff (S : Finset F) (y : F) :
     (∏ α ∈ S, (X - C α)).eval y = 0 ↔ y ∈ S := by
   rw [eval_prod, Finset.prod_eq_zero_iff]
-  simp [sub_eq_zero, eq_comm]
+  simp [sub_eq_zero]
 
+omit [Fintype F] [DecidableEq F] in
 /-- Chopping the leading term `X^{|S|}` leaves degree `≤ |S| − 1`. -/
 theorem vanishing_sub_head1_natDegree_le (S : Finset F) :
     ((∏ α ∈ S, (X - C α)) - X ^ S.card).natDegree ≤ S.card - 1 := by
@@ -80,6 +86,7 @@ theorem vanishing_sub_head1_natDegree_le (S : Finset F) :
         coeff_eq_zero_of_natDegree_lt (by rw [vanishing_natDegree]; exact hlt)]
       ring
 
+omit [Fintype F] [DecidableEq F] in
 /-- Chopping the two leading terms `X^{|S|} − (Σ S)·X^{|S|−1}` leaves degree
 `≤ |S| − 2`. -/
 theorem vanishing_sub_head2_natDegree_le (S : Finset F) (hS2 : 2 ≤ S.card) :
@@ -101,6 +108,7 @@ theorem vanishing_sub_head2_natDegree_le (S : Finset F) (hS2 : 2 ≤ S.card) :
         coeff_eq_zero_of_natDegree_lt (by rw [vanishing_natDegree]; exact hlt)]
       ring
 
+omit [Field F] [Fintype F] [DecidableEq F] in
 /-- Filtering the ambient `Finset` or its coercion to a subtype gives the
 same count. -/
 theorem subtype_filter_card (L : Finset F) (P : F → Prop) [DecidablePred P] :
@@ -114,6 +122,7 @@ theorem subtype_filter_card (L : Finset F) (P : F → Prop) [DecidablePred P] :
     obtain ⟨hyL, hyP⟩ := Finset.mem_filter.mp hy
     exact ⟨⟨y, hyL⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hyP⟩, rfl⟩
 
+omit [Fintype F] in
 /-- The preimage of `S ⊆ G` under the `m`-to-1 map `ψ(x) = x^m` has exactly
 `|S|·m` points of the domain. -/
 theorem psi_preimage_card (L G : Finset F) (m : ℕ) (S : Finset F)
@@ -151,8 +160,8 @@ whenever `(r−2)·m < k ≤ (r−1)·m`, where `Λ_Fam` is the set of subset su
 `{Σ_{α ∈ S} α : S ∈ Fam}`. -/
 theorem kkh_ca_lower_bound
     (L G : Finset F) (m s r k : ℕ)
-    (hm : 0 < m) (hs : 0 < s) (hr2 : 2 ≤ r) (hrs : r ≤ s)
-    (hn : L.card = m * s) (hG : G.card = s)
+    (hm : 0 < m) (hs : 0 < s) (hr2 : 2 ≤ r) (_hrs : r ≤ s)
+    (hn : L.card = m * s) (_hG : G.card = s)
     (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
     (Fam : Finset (Finset F))
     (hFam : ∀ S ∈ Fam, S ⊆ G ∧ S.card = r)
@@ -344,7 +353,7 @@ element. -/
 theorem kkh_list_lower_bound_of_head
     (L G : Finset F) (m s r k d : ℕ)
     (hm : 0 < m) (hs : 0 < s)
-    (hn : L.card = m * s) (hG : G.card = s)
+    (hn : L.card = m * s) (_hG : G.card = s)
     (hfib : ∀ g ∈ G, (L.filter fun x => x ^ m = g).card = m)
     (Fam : Finset (Finset F))
     (hFam : ∀ S ∈ Fam, S ⊆ G ∧ S.card = r)

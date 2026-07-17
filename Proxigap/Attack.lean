@@ -63,7 +63,7 @@ theorem card_dotProduct_eq_mul (d : κ → F) (hd : d ≠ 0) (c : F) :
   classical
   obtain ⟨j₀, hj₀⟩ : ∃ j, d j ≠ 0 := by
     by_contra h
-    push_neg at h
+    push Not at h
     exact hd (funext fun j => h j)
   -- every fiber is a translate of the kernel
   have hfib : ∀ c' : F,
@@ -222,7 +222,7 @@ theorem exists_large_image
       simp only [hE, Finset.mem_filter, Finset.mem_product, Finset.mem_offDiag,
         ne_eq]
       tauto
-    have hsplit := Finset.filter_card_add_filter_neg_card_eq_card
+    have hsplit := Finset.card_filter_add_card_filter_not
       (s := E) (p := fun p => p.1 = p.2)
     rw [hdiagE, hoffE, Finset.diag_card] at hsplit
     rw [← hEsq]
@@ -261,6 +261,7 @@ section Combo
 
 variable {F : Type*} [CommRing F] [DecidableEq F]
 
+omit [DecidableEq ι] in
 /-- If the pair `(f₁, f₂)` agrees with `(c₁, c₂)` at a coordinate, so does
 any affine combination; hence the combined distance is dominated by the
 pair (interleaved) distance. -/
@@ -288,6 +289,7 @@ section Main
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
+omit [DecidableEq ι] in
 /-- **Lemma 6.12 of [ABF26]**, combinatorial core.  Let `enc` be a linear
 encoder and `Λ` the *full* pair list of `(f₁, f₂)` at distance `δ` in
 message space, with `0 < |Λ| < |F|`.  Then there is an instance
@@ -359,7 +361,7 @@ theorem winning_set_lower_bound
   -- ### Choose `μ₂` outside the second coordinates of `Sv`
   have hμ₂ex : ∃ μ₂ : F, μ₂ ∉ Sv.image Prod.snd := by
     by_contra h
-    push_neg at h
+    push Not at h
     have hsub : (univ : Finset F) ⊆ Sv.image Prod.snd := fun x _ => h x
     have h1 := Finset.card_le_card hsub
     rw [Finset.card_univ] at h1
@@ -450,7 +452,6 @@ theorem winning_set_lower_bound
     have hlamq : lam ≤ q - 1 := by
       rw [hlamdef, hqdef]
       have : Λ.card + 1 ≤ Fintype.card F := hsize
-      push_cast
       linarith [(by exact_mod_cast this : (Λ.card : ℚ) + 1 ≤ (Fintype.card F : ℚ))]
     have hz1 : (1 : ℚ) ≤ z := by
       rw [hzdef]; exact_mod_cast Finset.card_pos.mpr hSvne

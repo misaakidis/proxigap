@@ -80,6 +80,7 @@ To exhibit a lower bound on `ε_ca` / `ε_mca` it suffices to produce a set
 `T` of bad challenges for a single line; these lemmas hide the classical
 `Finset.filter` bookkeeping of the definitions. -/
 
+omit [DecidableEq ι] in
 theorem le_caBadFrac (C : Set (ι → F)) (δfld δint : ℚ) (f₁ f₂ : ι → F)
     (T : Finset F)
     (hclose : ∀ γ ∈ T, CloseTo C δfld (f₁ + γ • f₂))
@@ -94,6 +95,7 @@ theorem le_caBadFrac (C : Set (ι → F)) (δfld δint : ℚ) (f₁ f₂ : ι �
   exact mul_le_mul_of_nonneg_right
     (by exact_mod_cast Finset.card_le_card hsub) (by positivity)
 
+omit [DecidableEq ι] [DecidableEq F] in
 theorem le_mcaBadFrac (C : Set (ι → F)) (δ : ℚ) (f₁ f₂ : ι → F)
     (T : Finset F)
     (hbad : ∀ γ ∈ T, ∃ S : Finset ι,
@@ -112,6 +114,7 @@ theorem le_mcaBadFrac (C : Set (ι → F)) (δ : ℚ) (f₁ f₂ : ι → F)
 
 /-! ### Basic relations (Fact 4.5 of [ABF26]) -/
 
+omit [DecidableEq ι] in
 /-- Half of Fact 4.5: `ε_ca ≤ ε_mca` in predicate form — an MCA upper bound
 yields a (zero-loss) CA upper bound. -/
 theorem caErrorLE_of_mcaErrorLE (C : Set (ι → F)) (δ ε : ℚ) (hδ0 : 0 ≤ δ)
@@ -134,6 +137,7 @@ theorem caErrorLE_of_mcaErrorLE (C : Set (ι → F)) (δ ε : ℚ) (hδ0 : 0 ≤
       fun hpa => hfar (pairCloseTo_of_pairAgreesOn hδ0 hcard hpa)⟩
   exact_mod_cast Finset.card_le_card hsub
 
+omit [DecidableEq ι] in
 /-- Other half of Fact 4.5: `ε_pg ≤ ε_ca`, for *linear* codes (linearity is
 what makes the proximity-gap dichotomy hold: a correlated pair of codewords
 explains every point of the line). -/
