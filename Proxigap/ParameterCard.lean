@@ -319,9 +319,7 @@ omit [DecidableEq ι] [DecidableEq κ] in
 /-- The honest protocol bridge: the winning fraction of *any* instance is at
 most `lineCloseFrac` — the fraction of the line `{f₁ + γ·f₂}` that is
 `δ`-close to the code `range enc` at all (a winning challenge is in
-particular a close one).  A soundness *number* below Johnson would follow by
-bounding `lineCloseFrac` via a proximity gap — the open term for
-smooth-domain RS, so we stop at this unconditional inequality. -/
+particular a close one). -/
 theorem winningFrac_le_lineCloseFrac (enc : (κ → F) →ₗ[F] (ι → F)) (δ : ℚ)
     (f₁ f₂ : ι → F) (v : κ → F) (μ₁ μ₂ : F) :
     winningFrac enc δ f₁ f₂ v μ₁ μ₂
@@ -335,6 +333,124 @@ theorem winningFrac_le_lineCloseFrac (enc : (κ → F) →ₗ[F] (ι → F)) (δ
   rw [Finset.mem_filter] at hγ ⊢
   obtain ⟨m, hm, -⟩ := hγ.2
   exact ⟨Finset.mem_univ _, enc m, Set.mem_range_self m, hm⟩
+
+omit [DecidableEq ι] [DecidableEq κ] in
+/-- **Composition: CA + unique decoding ⇒ protocol soundness number.**
+Given injective `enc`, `ε_ca(range enc, δ) ≤ ε`, and list size `≤ 1` at
+radius `δ`, Construction 6.9 has soundness error at most `ε + 1/|F|`.
+
+* far (`¬PairCloseTo`): winning challenges are CA-bad ⇒ `winningFrac ≤ ε`;
+* close: unique nearby `(m₁, m₂)`; fold decoded as `enc(m₁+γ·m₂)`; claim is
+  linear in `γ` with ≤1 root under `¬PairValid`. -/
+theorem batchSoundnessLE_of_ca_unique
+    (enc : (κ → F) →ₗ[F] (ι → F)) (δ ε : ℚ) (hδ0 : 0 ≤ δ)
+    (hinj : Function.Injective enc)
+    (hca : CAErrorLE (Set.range enc) δ δ ε)
+    (huniq : ∀ f : ι → F, listSize (Set.range enc) δ f ≤ 1) :
+    BatchSoundnessLE enc δ (ε + 1 / (Fintype.card F : ℚ)) := by
+  classical
+  intro f₁ f₂ v μ₁ μ₂ hinv
+  have hFpos : (0 : ℚ) < (Fintype.card F : ℚ) := by exact_mod_cast Fintype.card_pos
+  have hε0 : (0 : ℚ) ≤ ε :=
+    le_trans (by unfold caBadFrac; positivity) (hca f₁ f₂)
+  have h1F : (0 : ℚ) ≤ 1 / (Fintype.card F : ℚ) := by positivity
+  by_cases hp : PairCloseTo (Set.range enc) δ f₁ f₂
+  · obtain ⟨c₁, hc₁, c₂, hc₂, hd⟩ := hp
+    obtain ⟨m₁, rfl⟩ := Set.mem_range.mp hc₁
+    obtain ⟨m₂, rfl⟩ := Set.mem_range.mp hc₂
+    have hfold : ∀ γ : F,
+        relDist (f₁ + γ • f₂) (enc (m₁ + γ • m₂)) ≤ δ := by
+      intro γ
+      obtain ⟨S, hScard, hSag⟩ := exists_agreeSet_of_relDist_le hd
+      refine relDist_le_of_eqOn hδ0 hScard fun i hi => ?_
+      have h12 := hSag i hi
+      have h1 : f₁ i = enc m₁ i := congrArg Prod.fst h12
+      have h2 : f₂ i = enc m₂ i := congrArg Prod.snd h12
+      simp [h1, h2, map_add, map_smul]
+    have hclaim : ¬(dotProduct v m₁ = μ₁ ∧ dotProduct v m₂ = μ₂) := fun h =>
+      hinv ⟨m₁, m₂, hd, h.1, h.2⟩
+    have hwin_msg : ∀ γ : F, ∀ m : κ → F,
+        relDist (f₁ + γ • f₂) (enc m) ≤ δ → m = m₁ + γ • m₂ := by
+      intro γ m hm
+      refine hinj ?_
+      by_contra hne
+      set Lset : Set (ι → F) :=
+        {c ∈ Set.range enc | relDist (f₁ + γ • f₂) c ≤ δ}
+      have hcard : Lset.ncard ≤ 1 := huniq _
+      have h2 : ({enc m, enc (m₁ + γ • m₂)} : Set (ι → F)).ncard = 2 :=
+        Set.ncard_pair hne
+      have hsub : ({enc m, enc (m₁ + γ • m₂)} : Set (ι → F)) ⊆ Lset := by
+        intro c hc
+        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hc
+        rcases hc with rfl | rfl
+        · exact ⟨Set.mem_range_self m, hm⟩
+        · exact ⟨Set.mem_range_self _, hfold γ⟩
+      have : (2 : ℕ) ≤ 1 :=
+        le_trans (le_of_eq h2.symm)
+          (le_trans (Set.ncard_le_ncard hsub (Set.toFinite _)) hcard)
+      exact (by omega : False)
+    have hlin : ∀ γ : F,
+        Rel1Mem enc δ v (μ₁ + γ * μ₂) (f₁ + γ • f₂) →
+          (dotProduct v m₂ - μ₂) * γ = μ₁ - dotProduct v m₁ := by
+      intro γ ⟨m, hm, hdot⟩
+      have hm' : m = m₁ + γ • m₂ := hwin_msg γ m hm
+      subst hm'
+      have hexp : dotProduct v m₁ + γ * dotProduct v m₂ = μ₁ + γ * μ₂ := by
+        rw [← hdot]
+        simp only [dotProduct, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+        rw [Finset.mul_sum, ← Finset.sum_add_distrib]
+        exact Finset.sum_congr rfl fun i _ => by ring
+      calc (dotProduct v m₂ - μ₂) * γ
+          = γ * dotProduct v m₂ - μ₂ * γ := by ring
+        _ = (μ₁ + γ * μ₂ - dotProduct v m₁) - μ₂ * γ := by rw [← hexp]; ring
+        _ = μ₁ - dotProduct v m₁ := by ring
+    by_cases hμ2 : dotProduct v m₂ = μ₂
+    · by_cases hμ1 : dotProduct v m₁ = μ₁
+      · exact absurd ⟨hμ1, hμ2⟩ hclaim
+      · have hempty : (univ.filter fun γ : F =>
+            Rel1Mem enc δ v (μ₁ + γ * μ₂) (f₁ + γ • f₂)) = ∅ := by
+          refine Finset.filter_eq_empty_iff.mpr fun γ _ hw => ?_
+          have hEq := hlin γ hw
+          simp only [hμ2, sub_self, zero_mul] at hEq
+          have hμ : μ₁ = dotProduct v m₁ := sub_eq_zero.mp hEq.symm
+          exact hμ1 hμ.symm
+        have hz : winningFrac enc δ f₁ f₂ v μ₁ μ₂ = 0 := by
+          unfold winningFrac; simp [hempty]
+        linarith [hz, hε0, h1F]
+    · set a := dotProduct v m₂ - μ₂
+      set b := μ₁ - dotProduct v m₁
+      have ha0 : a ≠ 0 := sub_ne_zero.mpr hμ2
+      have hsub : (univ.filter fun γ : F =>
+          Rel1Mem enc δ v (μ₁ + γ * μ₂) (f₁ + γ • f₂))
+          ⊆ ({b / a} : Finset F) := by
+        intro γ hγ
+        have hEq : a * γ = b := hlin γ (Finset.mem_filter.mp hγ).2
+        have hγeq : γ = b / a := by
+          refine Eq.symm ((div_eq_iff ha0).mpr ?_)
+          rw [mul_comm]
+          exact hEq.symm
+        rw [hγeq]
+        exact Finset.mem_singleton_self _
+      have hcard : ((univ.filter fun γ : F =>
+          Rel1Mem enc δ v (μ₁ + γ * μ₂) (f₁ + γ • f₂)).card : ℚ) ≤ 1 :=
+        by exact_mod_cast le_trans (Finset.card_le_card hsub) (by simp)
+      have hle : winningFrac enc δ f₁ f₂ v μ₁ μ₂ ≤ 1 / (Fintype.card F : ℚ) := by
+        unfold winningFrac
+        rw [div_le_div_iff_of_pos_right hFpos]
+        simpa using hcard
+      exact le_trans hle (le_add_of_nonneg_left hε0)
+  · have hwin_le : winningFrac enc δ f₁ f₂ v μ₁ μ₂
+        ≤ caBadFrac (Set.range enc) δ δ f₁ f₂ := by
+      unfold winningFrac caBadFrac
+      rw [div_eq_mul_inv, div_eq_mul_inv]
+      refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+      refine Nat.cast_le.mpr (Finset.card_le_card ?_)
+      intro γ hγ
+      rw [Finset.mem_filter] at hγ ⊢
+      obtain ⟨m, hm, -⟩ := hγ.2
+      exact ⟨hγ.1, ⟨enc m, Set.mem_range_self m, hm⟩, hp⟩
+    exact le_trans hwin_le
+      (le_trans (hca f₁ f₂) (le_add_of_nonneg_right (by positivity)))
 
 /-! ### A concrete two-sided card on 𝔽₉₇ -/
 
