@@ -581,13 +581,13 @@ in the full TZ range (the MRSS hybrid is the smaller term only for tiny \(s\)). 
 
 Exact norms \(\mathrm{Res}(\Phi_s,P_\tau)\); \(\Gamma\)-orbit representatives; gcd of norms on primes \(p\equiv1\pmod s\):
 
-| \(s\) | orbits | orbit-pairs | pairs with \(p\equiv1(s)\mid\gcd\) | avg \(\log D\) (all pairs) | such primes (sample) |
-|---:|---:|---:|---:|---:|---|
-| \(8\) | \(18\) | \(153\) | \(0\) | \(0\) | — |
-| \(16\) | \(50\) | \(1225\) | \(56\) | \(0.145\) | \(\{17,113\}\) |
-| \(32\) | \(150\) | \(11175\) | \(134\) | \(0.0625\) | \(\{97,\ldots,2113,32993\}\) (max \(D=66049\)) |
+| \(s\) | orbits | orbit-pairs | pairs with \(p\equiv1(s)\mid\gcd\) | avg \(\log D\) (all pairs) | \(\sum\log D\,/\,s^8\) | such primes (sample) |
+|---:|---:|---:|---:|---:|---:|---|
+| \(8\) | \(18\) | \(153\) | \(0\) | \(0\) | \(0\) | — |
+| \(16\) | \(50\) | \(1225\) | \(56\) | \(0.145\) | \(4.1\cdot10^{-8}\) | \(\{17,113\}\) |
+| \(32\) | \(150\) | \(11175\) | \(134\) | \(0.0625\) | \(6.4\cdot10^{-10}\) | \(\{97,\ldots,2113,32993\}\) (max \(D=66049\)) |
 
-At \(s=8\) the off-diagonal sum in Lemma A.5.2\* is identically zero for all \(p\equiv1\pmod8\). As \(s\) grows, the **fraction** of orbit-pairs sharing a good prime stays small (\(\approx1.2\%\) at \(s=32\)) and the **all-pairs** average \(\log D_{\mathrm{good}}\) *decreases* (\(0.14\to0.06\)). Total \(\sum\log D\approx 0.0625\cdot11175\approx 700\) at \(s=32\), versus the trivial \(s^8\) budget — empirically far stronger than the \(\kappa<0.6\) threshold in the avg-gcd route below. Caveat: one shared prime \(32993\approx s^3\) appears, so “all shared primes \(O(s^2)\)” is false; the useful statement is about *average* height, not a uniform \(s^{O(1)}\) bound. Stop further \(s\) (Sage twin: `verify_offdiag_sage.sage`).
+At \(s=8\) the off-diagonal sum in Lemma A.5.2\* is identically zero for all \(p\equiv1\pmod8\). As \(s\) grows, the **fraction** of orbit-pairs sharing a good prime stays small (\(\approx1.2\%\) at \(s=32\)) and the **all-pairs** average \(\log D_{\mathrm{good}}\) *decreases* (\(0.14\to0.06\)). The ratio \(\sum\log D/s^8\) collapses by orders of magnitude (\(4\cdot10^{-8}\to6\cdot10^{-10}\)) — empirically far stronger than the \(\kappa<0.6\) threshold in Conjecture A.5.3\* below. Caveat: one shared prime \(32993\approx s^3\) appears, so “all shared primes \(O(s^2)\)” is false; the useful statement is about *average* height, not a uniform \(s^{O(1)}\) bound. Stop further \(s\) (Sage twin: `verify_offdiag_sage.sage`).
 
 ##### What would finish \(\theta<2\) [OPEN]
 
