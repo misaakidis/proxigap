@@ -40,7 +40,7 @@ This is a **partial** prize contribution: evidence and mechanism for BCHKS Conje
 | Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,s^{49/20}L^{1/5})\) | **Claimed** [THEOREM A.5.2−]; saves \(s^{3/20}\) at TZ edge (MRSS) — not sharp |
 | Missing bilinear: \(\sum_p\rho(p)^2\ll s^{2m+1+\theta}/(X\log X)\) for some \(\theta<2\) | **[OPEN] Lemma A.5.2\***; any such \(\theta\) upgrades average to \(O(s^{m+\theta/2}/p)\) via CS |
 | Off-diagonal pair-vanishing structure (\(m=4\)) | **Partial** [THEOREM A.5.3−]: per-pair bound + Lam–Leung + resultant; averaged \(\mathrm{Off}\ll s^9/\log X\). **Warning (tool-validated):** at TZ edge this is only effective \(\theta=12/5=2.4>2\) — **Off alone cannot unlock Lemma A.5.2\*** (missing factor \(1/X\); §A.2 tool validation) |
-| Conditional: avg \(\log\gcd_{1(s)}(N_\tau,N_{\tau'})=O(s^{\kappa})\), \(\kappa<0.6\) | **[CONJ]** ⇒ some \(\theta<2\) via §A.5.3 avg-gcd route; empirics at \(s\le16\) supportive, unproved |
+| Conditional: avg \(\log\gcd_{1(s)}(N_\tau,N_{\tau'})=O(s^{\kappa})\), \(\kappa<0.6\) | **[CONJ]** ⇒ some \(\theta<2\) via §A.5.3; empirics \(s\le32\): all-pairs avg \(\log D\) falls (\(0.14\to0.06\)), \(\sum\log D\approx700\) at \(s=32\) — far below \(s^{8+\kappa}\); unproved |
 | Condensate-truncated \(\ell^\infty\) fiber bounds | **Open** — stated program |
 | Determining \(\delta^*\) (MCA / \(\mathcal{C}^{\equiv m}\)) | **Open** — out of scope for this note |
 
@@ -581,22 +581,21 @@ in the full TZ range (the MRSS hybrid is the smaller term only for tiny \(s\)). 
 
 Exact norms \(\mathrm{Res}(\Phi_s,P_\tau)\); \(\Gamma\)-orbit representatives; gcd of norms on primes \(p\equiv1\pmod s\):
 
-| \(s\) | orbits | orbit-pairs | pairs with some \(p\equiv1(s)\mid\gcd\) | such primes |
-|---:|---:|---:|---:|---|
-| \(8\) | \(18\) | \(153\) | \(0\) | — |
-| \(16\) | \(50\) | \(1225\) | \(56\) | \(\{17,113\}\) |
+| \(s\) | orbits | orbit-pairs | pairs with \(p\equiv1(s)\mid\gcd\) | avg \(\log D\) (all pairs) | such primes (sample) |
+|---:|---:|---:|---:|---:|---|
+| \(8\) | \(18\) | \(153\) | \(0\) | \(0\) | — |
+| \(16\) | \(50\) | \(1225\) | \(56\) | \(0.145\) | \(\{17,113\}\) |
+| \(32\) | \(150\) | \(11175\) | \(134\) | \(0.0625\) | \(\{97,\ldots,2113,32993\}\) (max \(D=66049\)) |
 
-At \(s=8\) the off-diagonal sum in Lemma A.5.2\* is identically zero for all \(p\equiv1\pmod8\) (strongest possible pair-vanishing). At \(s=16\) off-diagonal sharing occurs, but only at two primes (both \(O(s^2)\)); average \(\log D_{\mathrm{good}}\) over all orbit-pairs is \(\approx0.14\). Consistent with “typical pairs are good-coprime; shared primes are small,” **not** a proof that shared primes are \(s^{O(1)}\)-bounded for all \(s\). Stop at \(s=16\) (no \(s\ge32\)).
+At \(s=8\) the off-diagonal sum in Lemma A.5.2\* is identically zero for all \(p\equiv1\pmod8\). As \(s\) grows, the **fraction** of orbit-pairs sharing a good prime stays small (\(\approx1.2\%\) at \(s=32\)) and the **all-pairs** average \(\log D_{\mathrm{good}}\) *decreases* (\(0.14\to0.06\)). Total \(\sum\log D\approx 0.0625\cdot11175\approx 700\) at \(s=32\), versus the trivial \(s^8\) budget — empirically far stronger than the \(\kappa<0.6\) threshold in the avg-gcd route below. Caveat: one shared prime \(32993\approx s^3\) appears, so “all shared primes \(O(s^2)\)” is false; the useful statement is about *average* height, not a uniform \(s^{O(1)}\) bound. Stop further \(s\) (Sage twin: `verify_offdiag_sage.sage`).
 
 ##### What would finish \(\theta<2\) [OPEN]
 
-1. **Average gcd height:** prove \(\sum_{\tau\not\sim\tau'}\log\gcd_{1(s)}(N_\tau,N_{\tau'})\ll s^{8+\kappa}\) for some \(\kappa<0.6\) (ideally \(\kappa=0\)), *or* that every prime \(p\equiv1(s)\) dividing an off-diagonal gcd satisfies \(p\le s^{C}\). At the TZ edge \(X\asymp s^{12/5}\), Off \(=O(s^{8+\kappa}/\log X)\) matches the A.5.2\* shape \(s^{9+\theta}/(X\log X)\) with \(\theta=1.4+\kappa\); need \(\kappa<0.6\) for \(\theta<2\). Empirics at \(s\le16\) support a strong form; no proof.
-
+1. **Average gcd height:** prove \(\sum_{\tau\not\sim\tau'}\log\gcd_{1(s)}(N_\tau,N_{\tau'})\ll s^{8+\kappa}\) for some \(\kappa<0.6\) (ideally \(\kappa=0\)), *or* a usable substitute controlling the \(\ell^1\) mass of large shared primes. At the TZ edge \(X\asymp s^{12/5}\), Off \(=O(s^{8+\kappa}/\log X)\) matches the A.5.2\* shape \(s^{9+\theta}/(X\log X)\) with \(\theta=1.4+\kappa\); need \(\kappa<0.6\) for \(\theta<2\). Empirics through \(s=32\) support a **much** stronger form (\(\sum\log D = o(s^{3})\) on orbit representatives); no proof.
 2. **Sparse eliminant below \(2^{O(s)}\):** when \(\gcd(P_\tau,P_{v\tau'})=d>1\), bound \(|\mathrm{Res}(\Phi_s,d)|\) by \(s^{O(s/\log s)}\) (or better) using that \(d\) divides a \(4\)-nomial — currently stuck at Hadamard \(2^{O(s)}\).
-
 3. **Fourier double energy over \(p\equiv1(s)\):** estimate \(\sum_{p\in\mathcal{P}_X}p^{-2}\sum_{a,b\neq0}|S_p(a)|^4|S_p(b)|^4\) after condensate removal; no cancellation theorem available at \(X=s^{O(1)}\).
 
-**Status.** Lemma A.5.2\* remains **[OPEN]** for every \(\theta<2\). Section A.5.3 records the correct per-pair and resultant skeleton, the Lam–Leung obstruction, the trivial averaged Off bound, and \(s\le16\) evidence — not a fake \(\theta\).
+**Status.** Lemma A.5.2\* remains **[OPEN]** for every \(\theta<2\). Section A.5.3 records the correct per-pair and resultant skeleton, the Lam–Leung obstruction, the trivial averaged Off bound, and \(s\le32\) evidence — not a fake \(\theta\).
 
 ### A.6 Why this is the right first theorem
 
@@ -652,7 +651,7 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 - [ ] Prove Conjecture A.5 (or the weaker \(O(s^m/\log X)\) upper bound of §A.5.2) → sharp \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^m/p)\) [CONJ → theorem]
 - [x] Rigorous A.5.2 attack: \(S_\Omega/S_1\), orbit lemma, detection, CS bridge, BMS non-applicability; hybrid Thm A.5.2− via MRSS \(E^+\ll s^{49/20}L^{1/5}\) (saves \(s^{3/20}\) at TZ); isolated [OPEN] Lemma A.5.2\* on \(\sum\rho^2\)
 - [ ] Prove Lemma A.5.2\* for some \(\theta<2\) (ideally \(\theta=0\), even \(m=4\) only) [OPEN]
-- [x] Off-diagonal pair-vanishing attack \(m=4\): Lemmas A.5.3.1–5 (gcd support, Lam–Leung obstruction, resultant form); Thm A.5.3− Off \(O(s^9/\log X)\); sanity `verify_pair_vanishing.py` (\(s=8,16\)) — **no** \(\theta<2\) yet (§A.5.3)
+- [x] Off-diagonal pair-vanishing attack \(m=4\): Lemmas A.5.3.1–5; Thm A.5.3− Off \(O(s^9/\log X)\); sanity `verify_pair_vanishing.py` (\(s=8,16,32\); avg \(\log D\) decreasing) — **no** \(\theta<2\) yet (§A.5.3)
 - [ ] Full Poisson: higher factorial moments; breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\) [OPEN]
 - [x] Align notation with ABF26 Def 4.3 (MCA) and interleaved \(\mathcal{C}^{\equiv m}\) (§1.1); Lean: `Agreement.lean` / `Code.lean`
 - [x] Lean: exact energy identity in `Proxigap/EnergyIdentity.lean` — defs `E⁺`/`forcedFloor`/`T`/`T_acc`/`V₄`/`GenericStabilizer`; proved `T=T_triv+T_acc`, `|T_triv|=2s−3`, scaling `E⁺=s²+s·T`, forced floor, and boxed form under generic stabilizer (**0 `sorry`**)

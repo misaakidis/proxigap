@@ -26,13 +26,19 @@
             inherit system;
             config.allowUnfree = false;
           };
+          # pkgs.sage is the sage-tests wrapper; its installCheck runs the full
+          # doctest suite (--long --all), which can take many hours on cache miss.
+          # For a CAS shell we only need the sage binary (sage-with-env).
+          sageNoTests = pkgs.sage.overrideAttrs (_: {
+            doInstallCheck = false;
+          });
         in
         {
           default = pkgs.mkShell {
-            packages = with pkgs; [
-              sage
-              pari
-              python3
+            packages = [
+              sageNoTests
+              pkgs.pari
+              pkgs.python3
             ];
           };
         }
