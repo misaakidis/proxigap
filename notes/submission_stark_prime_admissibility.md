@@ -525,7 +525,15 @@ Fix \(s=2^v\ge4\), \(m=4\), \(\mathcal{P}_X=\{p\in(X,2X]:p\equiv1\pmod s\}\) wit
 \]
 In particular the left-hand side vanishes whenever \(X>\gcd(N_\tau,N_{\tau'})\). (Proof: the indicators force \(p\mid D:=\gcd(N_\tau,N_{\tau'})\); a prime power \(p^v\|D\) contributes at most \(v\le\log D/\log X\) to the count of primes in a dyadic window of ratio \(2\), and \(D\le N_\tau\le4^{\varphi(s)}=2^s\).)
 
-**Lemma A.5.3.2 (\(X\)-smooth gcds are invisible in \(\mathcal{P}_X\)) [THEOREM].** If every prime factor of \(\gcd(N_\tau,N_{\tau'})\) is \(\le X\), then the pair contributes \(0\) to the off-diagonal in \(\mathcal{P}_X\). Hence only pairs whose gcd has a prime factor \(>X\) can feed Lemma A.5.2\*.
+**Lemma A.5.3.2′ (only large good primes feed Off) [THEOREM].** Write \(\gcd_{1(s)}^{>X}\) for the product of prime-power factors \(p^v\| \gcd(N_\tau,N_{\tau'})\) with \(p\equiv1\pmod s\) and \(p>X\). Then
+\[
+\sum_{p\in\mathcal{P}_X}\mathbf{1}_{p\mid N_\tau}\mathbf{1}_{p\mid N_{\tau'}}
+\;\le\;
+\frac{\log\gcd_{1(s)}^{>X}(N_\tau,N_{\tau'})}{\log X}.
+\]
+In particular, pairs whose good common primes are all \(\le X\) contribute \(0\) to \(\mathrm{Off}\) in \(\mathcal{P}_X\). At the Thorner–Zaman edge \(X=s^{12/5}\), only the **large** part of the gcd matters for Lemma A.5.2\*.
+
+*Proof.* Immediate from Lemmas A.5.3.1–2. ∎
 
 **Lemma A.5.3.3 (simultaneous vanishing = relative Galois twist) [DERIV].** For \(p\equiv1\pmod s\) with primitive \(s\)-th root \(\omega\in\mathbb{F}_p\),
 \[
@@ -579,40 +587,34 @@ in the full TZ range (the MRSS hybrid is the smaller term only for tiny \(s\)). 
 
 ##### Tiny sanity check [FACT-C, `verify_pair_vanishing.py`]
 
-Exact norms \(\mathrm{Res}(\Phi_s,P_\tau)\); \(\Gamma\)-orbit representatives; gcd of norms on primes \(p\equiv1\pmod s\):
+Exact norms \(\mathrm{Res}(\Phi_s,P_\tau)\); \(\Gamma\)-orbit representatives; gcd of norms on primes \(p\equiv1\pmod s\). TZ edge \(X=s^{12/5}\). By Lemma A.5.3.2′, only pairs with a good prime \(>X\) can feed \(\mathrm{Off}\) in \(\mathcal{P}_X\).
 
-| \(s\) | orbits | orbit-pairs | pairs with \(p\equiv1(s)\mid\gcd\) | avg \(\log D\) (all pairs) | \(\sum\log D\,/\,s^8\) | such primes (sample) |
-|---:|---:|---:|---:|---:|---:|---|
-| \(8\) | \(18\) | \(153\) | \(0\) | \(0\) | \(0\) | — |
-| \(16\) | \(50\) | \(1225\) | \(56\) | \(0.145\) | \(4.1\cdot10^{-8}\) | \(\{17,113\}\) |
-| \(32\) | \(150\) | \(11175\) | \(134\) | \(0.0625\) | \(6.4\cdot10^{-10}\) | \(\{97,\ldots,2113,32993\}\) (max \(D=66049\)) |
+| \(s\) | \(X_{\mathrm{TZ}}\) | share | share \(>X\) | \(\sum\log D\) | \(\sum\log D_{>X}\) | \(\sum\log D_{>X}/s^8\) | large primes |
+|---:|---:|---:|---:|---:|---:|---:|---|
+| \(8\) | \(147\) | \(0\) | \(0\) | \(0\) | \(0\) | \(0\) | — |
+| \(16\) | \(776\) | \(56\) | \(0\) | \(178\) | \(0\) | \(0\) | — (all shared \(p\le113<X\)) |
+| \(32\) | \(4096\) | \(134\) | \(1\) | \(699\) | \(10.4\) | \(9.5\cdot10^{-12}\) | \(\{32993\}\) |
 
-At \(s=8\) the off-diagonal sum in Lemma A.5.2\* is identically zero for all \(p\equiv1\pmod8\). As \(s\) grows, the **fraction** of orbit-pairs sharing a good prime stays small (\(\approx1.2\%\) at \(s=32\)) and the **all-pairs** average \(\log D_{\mathrm{good}}\) *decreases* (\(0.14\to0.06\)). The ratio \(\sum\log D/s^8\) collapses by orders of magnitude (\(4\cdot10^{-8}\to6\cdot10^{-10}\)) — empirically far stronger than the \(\kappa<0.6\) threshold in Conjecture A.5.3\* below. Caveat: one shared prime \(32993\approx s^3\) appears, so “all shared primes \(O(s^2)\)” is false; the useful statement is about *average* height, not a uniform \(s^{O(1)}\) bound. Stop further \(s\) (Sage twin: `verify_offdiag_sage.sage`).
+**Punchline.** At \(s=16\), the TZ-window off-diagonal on orbit representatives is **identically zero** (every shared good prime lies below \(X_{\mathrm{TZ}}\)). At \(s=32\), a single orbit-pair carries the entire large mass (\(\sum\log D_{>X}\approx10\)). This is vastly stronger than Conjecture A.5.3\*’s \(\kappa<0.6\) budget — but still not a proof for all \(s\). Caveat: \(32993\approx s^3\) shows large primes can appear; the useful object is the **\(>X\)** mass, not a uniform \(s^{O(1)}\) bound on all shared primes. Stop further \(s\) (Sage twin: `verify_offdiag_sage.sage`).
 
 ##### What would finish \(\theta<2\) [OPEN]
 
-1. **Average gcd height (Conjecture A.5.3\*).** Prove
-\[
-\sum_{\tau\not\sim_\Gamma\tau'}\log\gcd_{1(s)}\!\bigl(N(\alpha_\tau),N(\alpha_{\tau'})\bigr)
-\;\ll\;
-s^{8+\kappa}
-\]
-for some fixed \(\kappa<0.6\) (ideally \(\kappa\le0\)), *or* a usable substitute controlling the \(\ell^1\) mass of large shared primes. At the TZ edge \(X\asymp s^{12/5}\), this yields \(\mathrm{Off}=O(s^{8+\kappa}/\log X)\), matching Lemma A.5.2\* with \(\theta=1.4+\kappa\); need \(\kappa<0.6\) for \(\theta<2\). Empirics through \(s=32\) support a **much** stronger form (\(\sum\log D = o(s^{3})\) on orbit representatives); no proof.
+1. **Large-gcd height (refined Conjecture A.5.3\*).** Prove that the \(\Omega\)-mass of good gcds on primes \(>X\) (equivalently \(\sum\log\gcd_{1(s)}^{>X}\)) is \(O(s^{8+\kappa})\) for some \(\kappa<0.6\), uniformly for \(X\ge s^{12/5}\). Empirics: this mass is \(0\) at \(s=16\) and \(\approx10\) at \(s=32\).
 
-**Conjecture A.5.3\* (average good-gcd height) [CONJ, ensemble-anchored].** There exist absolute \(C,\kappa\) with \(\kappa<0.6\) such that for all \(s=2^v\ge8\) and \(m=4\),
+**Conjecture A.5.3\* (average good-gcd height) [CONJ, ensemble-anchored].** There exist absolute \(C,\kappa\) with \(\kappa<0.6\) such that for all \(s=2^v\ge8\), \(m=4\), and \(X\ge s^{12/5}\),
 \[
-\sum_{\substack{\tau,\tau'\in\mathcal{T}_{\mathrm{nf}}\\\tau\not\sim_\Gamma\tau'}}\Omega_{(1,\infty)}^{(s)}\!\bigl(\gcd(N(\alpha_\tau),N(\alpha_{\tau'}))\bigr)
+\sum_{\substack{\tau,\tau'\in\mathcal{T}_{\mathrm{nf}}\\\tau\not\sim_\Gamma\tau'}}
+\Omega_{(X,\infty)}^{(s)}\!\bigl(\gcd(N(\alpha_\tau),N(\alpha_{\tau'}))\bigr)
 \;\le\;
 C\,s^{8+\kappa}.
 \]
-(Equivalent up to \(\log X\) factors: the same bound with \(\log\gcd_{1(s)}\) in place of \(\Omega\).) **Corollary [CONJ].** Conjecture A.5.3\* \(\Rightarrow\) Lemma A.5.2\* with \(\theta=1.4+\kappa<2\) at the TZ edge \(\Rightarrow\) \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^{4+\theta/2}/p)=O(s^{4.7+\kappa/2}/p)\), improving Theorem A.4. If \(\kappa\le0\), one obtains \(O(s^{4.7}/p)\) unconditionally on the conjecture (still short of sharp \(s^4/p\), but a uniform power saving).
+**Corollary [CONJ].** Conjecture A.5.3\* \(\Rightarrow\) Lemma A.5.2\* with \(\theta=1.4+\kappa<2\) at the TZ edge \(\Rightarrow\) \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^{4+\theta/2}/p)\). If \(\kappa\le0\), one obtains \(O(s^{4.7}/p)\) (uniform power saving short of sharp \(s^4/p\)).
 
 2. **Sparse eliminant below \(2^{O(s)}\):** when \(\gcd(P_\tau,P_{v\tau'})=d>1\), bound \(|\mathrm{Res}(\Phi_s,d)|\) by \(s^{O(s/\log s)}\) (or better) using that \(d\) divides a \(4\)-nomial — currently stuck at Hadamard \(2^{O(s)}\).
 
 3. **Fourier double energy over \(p\equiv1(s)\):** estimate \(\sum_{p\in\mathcal{P}_X}p^{-2}\sum_{a,b\neq0}|S_p(a)|^4|S_p(b)|^4\) after condensate removal; no cancellation theorem available at \(X=s^{O(1)}\).
 
-**Status.** Lemma A.5.2\* remains **[OPEN]** for every \(\theta<2\). Section A.5.3 records the correct per-pair and resultant skeleton, the Lam–Leung obstruction, the trivial averaged Off bound, Conjecture A.5.3\*, and \(s\le32\) evidence — not a fake \(\theta\).
-
+**Status.** Lemma A.5.2\* remains **[OPEN]** for every \(\theta<2\). Section A.5.3 records the correct per-pair and resultant skeleton, Lemma A.5.3.2′, Conjecture A.5.3\* (large-prime form), and \(s\le32\) evidence that the TZ off-diagonal is nearly empty — not a fake \(\theta\).
 ### A.6 Why this is the right first theorem
 
 (i) The physics skeleton transfers intact (factorial moments + Fourier → character/divisor sums); (ii) the unconditional half needs only *standard* analytic number theory (cyclotomic norms + Thorner–Zaman), avoiding open equidistribution at \(s=p^{o(1)}\); (iii) the sharp half isolates a single, clean, ensemble-anchored arithmetic conjecture (Conjecture A.5). It does **not** pin \(\delta^*\); it makes rigorous (on average, up to the exponent) the condensate/gas mechanism on which the §5 fiber conjecture rests. Higher factorial moments (full Poisson, breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\)) remain open, mirroring BCMN Part II.
