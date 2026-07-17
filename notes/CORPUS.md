@@ -24,6 +24,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 |---|---|
 | [proximity_prize_report.md](proximity_prize_report.md) | **Corrected claims only** — current state, two-fluid law, open problems, file map |
 | [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | **Submission draft** — empirical admissibility, §A theorems + A.5 / A.5.2 / Lemma A.5.2\* / §A.5.3 pair-vanishing |
+| [lit_verify_A536_deep_research.md](lit_verify_A536_deep_research.md) | Lit verify Q1–Q7 for Thm A.5.3.6 (MRSS range, TZ 12/5, averaged energy absence, gcd/torsion citations) |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
 | [rs-list-decoding-smooth-domains-notes.md](rs-list-decoding-smooth-domains-notes.md) | Broader RS / smooth-domain list-decoding notes |
@@ -119,4 +120,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: A.5.3\* recalibration — old \(\kappa<0.6\) budget proved unconditionally (Thm A.5.3.6, tail max·sum, = MRSS+CS \(\theta=1.85\)); conjecture rescoped to \(\kappa<9/20\), edge-useful bar \(\kappa<3/10\); \(s=32\) tail coincidence is a pure modular accident (\(\mathbb{Q}[x]\)-coprime).*
+*Last updated: lit verify A.5.3.6 deep research note added (`lit_verify_A536_deep_research.md`); MRSS \(\sqrt{p}\) + TZ \(12/5\) confirmed; Q2 averaging `[NOT FOUND]`.*
