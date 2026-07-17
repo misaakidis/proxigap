@@ -102,5 +102,22 @@ in the v12 Hankel packet grammar with replayable scripts.
 Prediction (recorded before running, 2026-07-17): the even-sector
 identity holds exactly; the mixed/curve sector is larger at
 \(v_2(p-1)\ge6\) primes (\(\mu_{64}\subset\mathbb F_p\), e.g. 193) than
-at \(v_2(p-1)=5\) (e.g. 97), by level-64 gating. Results: see below /
-`verify_rung32.py`.
+at \(v_2(p-1)=5\) (e.g. 97), by level-64 gating.
+
+**Results (`verify_rung32.py`, 2026-07-17) [FACT-C].**
+**Identity: verified exactly, 6/6 words, both primes** — claim (a)
+even-sector bijection PASS everywhere (e.g. \(7436=436+7000\) at
+\(p{=}97\); \(4448=464+3984\) at \(p{=}193\)); claim (b) per-member
+norm-form accounting PASS for every mixed member. The rung theorem's
+identity layer is real. **Prediction: FAILED in direction** — the curve
+sector is *smaller* at \(p=193\) (\(\approx4000\) vs \(\approx7000\)),
+scaling \(\sim1/p\): at \((32,5,a{=}6)\) the curve sector is
+**annealed/gas-dominated**, not condensate-dominated; the gating
+prediction was made for the wrong regime. Lesson (feeds Step 3): the
+per-rung Curve certificates only matter — and are only small — in the
+**subcritical regime** where the annealed count is \(\ll1\); that is
+exactly the prize regime (safe side must sit below the tiny budget
+\(B^*\)). Next instance: rerun the rung at \((32,5,a{=}10)\)
+(\(a'=5\) at level 16; annealed \(\approx C(32,10)/p^5\ll1\)), where the
+curve census should collapse to its condensate families and the
+\(v_2(p-1)\) gating becomes testable in the regime that matters.
