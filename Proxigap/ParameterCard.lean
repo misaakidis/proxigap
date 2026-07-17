@@ -186,7 +186,7 @@ Johnson bound applies to it directly and yields the **same constant** — the
 list bound is independent of the interleaving factor `m`.  This lifts the
 safe verdict to the grand challenge's actual `C^{≡m}` form for every `m`. -/
 
-omit [Fintype F] in
+omit [Field F] [Fintype F] in
 /-- A single row of an interleaved word is at most as far apart as the whole:
 `Δ(u_j, u'_j) ≤ Δ(u, u')`. -/
 theorem relDist_row_le {m : ℕ} (L : Finset F) (u u' : ↥L → Fin m → F) (j : Fin m) :
@@ -201,6 +201,7 @@ theorem relDist_row_le {m : ℕ} (L : Finset F) (u u' : ↥L → Fin m → F) (j
   rw [div_eq_mul_inv, div_eq_mul_inv]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (by positivity)
 
+omit [Fintype F] in
 /-- **MDS distance of the interleaved code.**  Distinct codewords of
 `(RS[F, L, k])^{≡m}` are at relative distance `≥ 1 − (k−1)/n`: they differ in
 some row, and that row is a pair of distinct Reed–Solomon codewords. -/
