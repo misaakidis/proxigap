@@ -109,8 +109,30 @@ alignment, not symmetry per se. **P-B: weak signal only** at \(g=1,m=3\)
 (split fractions 0.34 vs 0.27): the difference polynomials have degree
 \(\le2\), so the split statistic is blunt here — a sharper P-B test needs
 larger \(m\) (differences of higher degree) or conditioning on
-high-co-agreement pairs. P-C comparison vs the accident count of p=193:
-see below once computed.
+high-co-agreement pairs.
+
+### p=193 and the two-fluid signature at the list level [FACT-C]
+
+p=193 (annealed \(E[\Lambda]\approx9.4\)): random 9.0/16 (mean/max),
+fiber-\(x^4\) **33.3/48**, even **33.1/44**, odd 8.7/21, fiber-\(x^8\)
+18.0/18. Comparing the two primes:
+
+| level | p=97 | p=193 | behavior |
+|---|---:|---:|---|
+| random mean (≈ annealed) | 17.0 | 9.0 | \(\propto1/p\) — **gas** |
+| condensate-class mean | 36.9 | 33.3 | nearly \(p\)-independent — **condensate** |
+
+**The two-fluid law is visible directly at the list level:** the
+structured-word list plateau is set by \(n\)-combinatorics and barely moves
+with \(p\), while the random-word level scales as \(1/p\). This is the
+first direct (non-energy-proxy) observation of the decomposition that T3
+posits. Caveat for P-C proper: both 97 and 193 turn out to hit **exactly
+one** \(\Gamma\)-orbit of non-forced weight-4 relations (128 tuples
+\(=s^2/2\) each; the weight-4 census over \(p\equiv1\ (16)\):
+17 hits 10 orbits, 113 two, 97/193/257/337 one each, and
+**241, 353, 401, 433, 449 are accident-free**). The clean gas-sensitivity
+comparison is therefore one-accident (193) vs zero-accident (241) at
+matched size — run pending.
 
 ## 4. Relation to the Lean corpus
 
