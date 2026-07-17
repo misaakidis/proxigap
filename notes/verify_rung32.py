@@ -1,4 +1,5 @@
-"""Rung (32->16) exact verification (descent_certificate_roadmap.md S2/S6).
+"""[even-word instance of the Rung Theorem -- statement+proof in rung_theorem.md]
+Rung (32->16) exact verification (descent_certificate_roadmap.md S2/S6).
 
 For even words r on mu_32 (fiber words r = f(x^4)), m=5, a=6:
   claim (a): even-sector members  <->  Lambda_3(16, m'=3; r~)   [bijection]
@@ -99,7 +100,7 @@ def run(p, nwords=3, seed=7):
         L32 = lam_set(r32, D32, p, M, A)
         even = {c for c in L32 if c[1] == 0 and c[3] == 0}
         mixed = L32 - even
-        L16 = lam_set(rt, D16, p, 3, 3)
+        L16 = lam_set(rt, D16, p, 3, A // 2)
         # claim (a): bijection even <-> L16 via q0 = (c0, c2, c4)
         proj = {(c[0], c[2], c[4]) for c in even}
         ok_a = proj == L16

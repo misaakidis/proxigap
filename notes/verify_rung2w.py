@@ -1,4 +1,5 @@
-"""Two-word (general-word) rung verification (roadmap S4.5 repair (a)).
+"""[two-word instance of the Rung Theorem -- statement+proof in rung_theorem.md]
+Two-word (general-word) rung verification (roadmap S4.5 repair (a)).
 
 For ARBITRARY r on mu_n:  r(x) = r_e(y) + x r_o(y), y = x^2, and with
 A = q0 - r_e, B = q1 - r_o the pair {+-x} contributes

@@ -50,7 +50,13 @@ rung per slope \(z\) to the pencil \(u+zv\) (evenness of the pair
 required — fiber words qualify); CA/MCA/line variants of the lemma are
 the remaining Step-1 writing [OPEN, mechanical].
 
-## 2. Step 2 — the rung theorem [the crux]
+## 2. Step 2 — the rung theorem [THEOREM — see `rung_theorem.md`]
+
+**Status 2026-07-18: written and proved at submission rigor in
+[`rung_theorem.md`](rung_theorem.md)** (general words, all thresholds,
+odd-\(a\) handling, E-type lemma with the \(m\le5\) enumerator scope
+and the generalized \(a\ge m+2E_{\max}\) form, Lean statement sketch).
+The subsections below are retained as the original derivation record.
 
 **Setting.** Level \(n\) (power of two), even received word \(r\)
 (\(r(-x)=r(x)\); all fiber words through \(x^t\), \(t\ge2\) even,

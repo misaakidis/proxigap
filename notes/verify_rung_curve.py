@@ -1,4 +1,5 @@
-"""Curve-census enumerator + descent-computed census (roadmap S2/S3).
+"""[enumerator instance of the Rung Theorem -- statement+proof in rung_theorem.md]
+Curve-census enumerator + descent-computed census (roadmap S2/S3).
 
 The mixed sector at level n equals the norm-form curve census at level
 n/2:  q0(y) + x q1(y) = r~(y)  at points y = x^2, x in mu_n.  Since
