@@ -55,6 +55,131 @@ scalar coefficients. Claim: unless the triple is condensate-structured
 of weight \(\le 3(m-1)\). *Kill criterion:* a split triple over a prime
 with empty non-forced spectrum at weight \(\le3(m-1)\).
 
+### T1 at submission rigor [CONJ — precise statement]
+
+**Setup.** Fix \(n=2^v\ge8\), prime \(p\equiv1\pmod n\), domain
+\(D=\mu_n\subset\mathbb{F}_p^\times\), RS evaluation code of dimension
+\(m\) (polynomials of degree \(<m\)), agreement threshold \(a=m+g\) with
+excess \(g\ge1\). Write \(\Lambda_a(r)\) for the list of codewords
+agreeing with a received word \(r:D\to\mathbb{F}_p\) on at least \(a\)
+points. Identify codewords with coefficient tuples
+\(c=(c_0,\ldots,c_{m-1})\in\mathbb{F}_p^m\).
+
+**Hypotheses.** Let \(c_1,c_2,c_3\in\Lambda_a(r)\) be pairwise distinct.
+Set \(q_{ij}:=c_i-c_j\in\mathbb{F}_p[x]_{\deg<m}\) (as polynomials) and
+write \(d_{ij}:=\deg q_{ij}\) (so \(1\le d_{ij}\le m-1\)). Assume each
+\(q_{ij}\) is **split over** \(\mu_n\): it has \(d_{ij}\) distinct roots
+in \(\mu_n\). Write \(R_{ij}\subset\mu_n\) for the root set
+(\(|R_{ij}|=d_{ij}\)). (Split is automatic whenever the co-agreement
+\(|\{x\in\mu_n:c_i(x)=c_j(x)\}|\) equals \(d_{ij}\), since those
+co-agreement points are exactly the roots.)
+
+**Identity.** Coefficient-wise,
+\[
+q_{12}+q_{23}+q_{31}=0\quad\text{in }\mathbb{F}_p[x].
+\]
+Expanding each \(q_{ij}\) via Vieta in terms of elementary symmetric
+functions of its roots: if
+\(q_{ij}(x)=\lambda_{ij}\prod_{\rho\in R_{ij}}(x-\rho)\) with leading
+coefficient \(\lambda_{ij}\neq0\), then for each index
+\(t=0,\ldots,m-1\) the degree-\(t\) coefficient of the identity gives
+\[
+\sum_{\{i,j\}\in\{\{1,2\},\{2,3\},\{3,1\}\}}
+\lambda_{ij}\,(-1)^{d_{ij}-t}\,e_{d_{ij}-t}(R_{ij})\;=\;0,
+\]
+where \(e_k(R)=0\) for \(k\notin\{0,\ldots,|R|\}\) and \(e_0\equiv1\).
+In particular, for each \(t\) one obtains a **weighted vanishing sum**
+of \(\mu_n\)-elements (the \(e_k(R_{ij})\) expand as sums of products of
+\(k\) roots) with at most three nonzero scalar weights \(\lambda_{ij}\).
+
+**Conclusion.** Unless the triple \(\{c_1,c_2,c_3\}\) is
+**condensate-structured** — meaning the root sets \(R_{ij}\) are
+compatible with an antipodal or quarter pairing on \(\mu_n\)-cosets in
+the sense of the fiber census (T-A: profiles built from \(\{x,-x\}\) and
+\(\{x,ix\}\) pairs; equality cases matching the maximizing lists of
+§3) — at least one of the coefficient identities is a **non-forced**
+relation of weight \(w\le 3(m-1)\). Here “non-forced” means not in the
+Lam–Leung / trivial vanishing-sum class of the §A energy program
+(equivalently: the corresponding cyclotomic norm is not a forced
+\(\Gamma\)-orbit).
+
+**Kill criterion.** If \(p\equiv1\pmod n\) has empty non-forced spectrum
+at all weights \(w\le 3(m-1)\) (i.e.
+\(T^{(w)}_{\mathrm{acc}}(\mu_n,p)=0\) for those \(w\)), then no
+non-condensate split triple can exist in any \(\Lambda_a(r)\). Combined
+with a condensate-structure classification (T-A/T-C), this kills all
+split triples outside the Cond equality cases.
+
+**Equality / census tie-in [FACT-C].** At \((n,m,g)=(16,5,1)\),
+maximizing fiber and even words have elevated split-fractions
+(\(\approx0.20\) vs \(\approx0.10\) random; §3 P-B), and their list-pair
+differences are organized by the antipodal/quarter pair catalogue of
+T-A — the condensate-structured equality case of the statement above.
+
+#### Lean sketch (notes-only; no `Proxigap/*.lean` edits) [OPEN]
+
+Comment-block sketch in the flavor of `EnergyIdentity.lean`
+(Finset root-sets, Vieta / `esymm`, coefficient-wise sum):
+
+```lean
+/-
+  T1 sketch (NOT a compiled module — do not place under Proxigap/).
+
+  import Mathlib.Data.Finset.Basic
+  import Mathlib.RingTheory.Polynomial.Basic
+  import Mathlib.Data.Polynomial.Coeff
+
+  variable {F : Type*} [Field F] [DecidableEq F]
+  variable (μ : Finset F)  -- μ_n ⊂ Fˣ
+  variable (m : ℕ)
+
+  /-- Coefficient tuple of a deg < m polynomial. -/
+  abbrev Codeword := Fin m → F
+
+  /-- Difference polynomial as a function Fin m → F (coeff vector). -/
+  def diff (c₁ c₂ : Codeword m) : Fin m → F := fun t => c₁ t - c₂ t
+
+  /-- Root set of a coeff-vector q inside μ, assuming split of degree d. -/
+  def rootSet (q : Fin m → F) (d : ℕ) (μ : Finset F) : Finset F :=
+    μ.filter fun x =>
+      -- eval (∑ q_t x^t) = 0; degree bookkeeping omitted
+      True  -- placeholder: Polynomial.eval
+
+  /-- Elementary symmetric e_k of a Finset. -/
+  def esymm (k : ℕ) (R : Finset F) : F :=
+    ∑ s ∈ R.powersetCard k, s.prod id
+
+  /-- Coefficient identity from q₁₂ + q₂₃ + q₃₁ = 0 at index t. -/
+  def vietaIdentity
+      (λ₁₂ λ₂₃ λ₃₁ : F)
+      (R₁₂ R₂₃ R₃₁ : Finset F) (t : ℕ) : Prop :=
+    λ₁₂ * esymm t R₁₂ + λ₂₃ * esymm t R₂₃ + λ₃₁ * esymm t R₃₁ = 0
+
+  /-- Condensate-structured triple: root sets arise from antipodal /
+      quarter pairings on μ-cosets (T-A catalogue). -/
+  def CondensateStructured
+      (R₁₂ R₂₃ R₃₁ : Finset F) (μ : Finset F) : Prop :=
+    True  -- placeholder: pair-type predicate
+
+  /-- T1 claim: split triple ⇒ non-forced Vieta relation of weight
+      ≤ 3(m-1), unless condensate-structured. -/
+  theorem T1_split_triple_relation
+      {c₁ c₂ c₃ : Codeword m}
+      (hdist : c₁ ≠ c₂ ∧ c₂ ≠ c₃ ∧ c₃ ≠ c₁)
+      (hsplit : True /- each diff splits over μ -/)
+      (R₁₂ R₂₃ R₃₁ : Finset F) (λ₁₂ λ₂₃ λ₃₁ : F)
+      (hV : ∀ t, vietaIdentity λ₁₂ λ₂₃ λ₃₁ R₁₂ R₂₃ R₃₁ t)
+      (hNotCond : ¬ CondensateStructured R₁₂ R₂₃ R₃₁ μ) :
+      ∃ t w : ℕ, w ≤ 3 * (m - 1) ∧
+        True /- the t-identity is a non-forced weight-w relation -/ := by
+    sorry
+-/
+```
+
+Status: statement at submission rigor [CONJ]; Lean sketch only — no proof,
+no file under `Proxigap/`. Natural mechanization path: reuse Finset /
+Polynomial patterns from `EnergyIdentity.lean`.
+
 **T2 (syndrome ceiling) [CONJ].** The number of solutions \(S\) of the
 syndrome system is at most the condensate count (explicit subset-sum
 combinatorics; \(3^{s/2}\)-law scale) plus a gas term controlled by the
@@ -473,7 +598,9 @@ The ≥ direction of T3's equality cases is already certified
 (`KKH.lean`, `Cartography.lean`, `Protocol.lean`). `Johnson.lean` is the
 spectrum-free case of T3. The natural first Lean target is T1's algebra:
 the coefficient identities for split triples are Finset/Vieta
-manipulations of the same flavor as `EnergyIdentity.lean`.
+manipulations of the same flavor as `EnergyIdentity.lean`. Precise T1
+statement + Lean sketch: §2 above (notes-only comment block; no
+`Proxigap/*.lean` edits in this program).
 
 ## 5. What would falsify the whole frame
 

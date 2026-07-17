@@ -30,7 +30,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [multiplace_obstruction.md](multiplace_obstruction.md) | S1/S2/S3 obstruction report for Lemma A.5.3.9 (\(\|\lambda\|_2\) / Bass \(\|c\|_\infty\)) |
 | [archimedean_cancellation.md](archimedean_cancellation.md) | Archimedean \(\|\lambda(u)\|_2\) mid-flight: polylog target **obstructed** (Bass columns \(\Theta(\sqrt{s})\)) |
 | [lit_verify_A536_deep_research.md](lit_verify_A536_deep_research.md) | Lit verify Q1–Q7 for Thm A.5.3.6 (MRSS range, TZ 12/5, averaged energy absence, gcd/torsion citations) |
-| [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer; Mixed/Quarter LA; stratification; Cond recursion; p=353 FAIL |
+| [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer; Mixed/Quarter LA; stratification; Cond recursion; T1 precise + Lean sketch |
 | [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6: Bass/Ennola, house≤4 gap, Weber \(h^+\), BCZ privacy mirror, 2-param Zsigmondy absence |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
@@ -69,7 +69,6 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_linkA_pairLA.py](verify_linkA_pairLA.py) | Link A T-A: pair linear algebra deriving Mixed=32 and Quarter_cap=64 (\(v_2\ge5\) gate); nearby \((m,g)\) predictions |
 | [verify_linkA_strat.py](verify_linkA_strat.py) | Link A T-B: stratification \(E+M+Q+O\); predict-then-run at \(p=353\) — **FAIL** (floor-like despite \(v_2=5\)) |
 | [verify_linkA_recursion.py](verify_linkA_recursion.py) | Link A T-C: Cond tower recursion — (16,5,1) PASS 122/70; (16,3,1) gas FAIL; (32,m) Even-slot counterexample |
-| [verify_linkA_recursion.py](verify_linkA_recursion.py) | Link A T-C: Cond sector formula at (16,5,1); m=3 gas gap; n=32 Even-slot ≪ fiber max; log `data_s128/linkA_recursion.log` |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -146,4 +145,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: Link A T-C — (16,5,1) Cond 122/70 PASS; (16,3,1) gas gap 24; (32,m=5..7) Even-slot underestimates fiber max 14–48× (`verify_linkA_recursion.py`). M1 general Cond still OPEN. T-B stratum-class FAIL stands.*
+*Last updated: Link A T-D — T1 at submission rigor + notes-only Lean sketch (`linkA_quenched_transfer.md` §2). T-A Mixed=32/Quarter=64; T-B p=353 FAIL; T-C Cond 122/70 PASS, m=3 gas FAIL.*
