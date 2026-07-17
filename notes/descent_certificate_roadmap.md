@@ -143,3 +143,16 @@ exactly the prize regime (safe side must sit below the tiny budget
 (\(a'=5\) at level 16; annealed \(\approx C(32,10)/p^5\ll1\)), where the
 curve census should collapse to its condensate families and the
 \(v_2(p-1)\) gating becomes testable in the regime that matters.
+
+**Subcritical verdict (\(a=10\), 2026-07-17) [FACT-C]: GO.**
+\(p=193\): \(\Lambda=0\) (identity \(0=0+0\)); \(p=97\): \(\Lambda=1\),
+the lone survivor **even-sector** (\(1=1+0\)) — a condensate object
+descending to a level-16 deep-agreement member. **The curve sector is
+empty subcritically at both primes.** In the regime that decides the
+staircase (safe ledger below tiny \(B^*\)), the rung reduces the census
+entirely to the level-down problem plus an *empty* curve certificate.
+Caveats: one word per prime; \(a=10\) sits well below the annealed
+crossover (\(\approx9\)) — the transition edge \(a\in\{8,9\}\) and the
+\((64\to32)\) rung are the next probes before declaring per-rung Curve
+certificates generically near-empty. Kill criterion 1 (curve growth
+across rungs) is so far unchallenged in the regime that matters.
