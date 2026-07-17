@@ -260,3 +260,35 @@ Predictions (record before `verify_rung_transition.py`):
    certificate obligation collapses within one step of
    \(a_{\mathrm{crit}}\approx9\).
 3. Direct and descent agree digit-exactly on every word.
+
+**Transition-edge RESULTS (`verify_rung_transition.py`, 2026-07-17) [FACT-C]: GO.**
+Identity **12/12 PASS** (direct \(C(32,a)\) = descent, both primes, 3 fiber
+words each, \(a\in\{8,9\}\)). Curve-sector histogram (exact counts):
+
+| \(a\) | \(a-a_{\mathrm{crit}}\) | curve \(p{=}97\) (3 words) | curve \(p{=}193\) | even-sector (typical) |
+|---|---:|---|---|---|
+| 6 | \(-3\) | \(\sim7000\) | \(\sim4000\) | \(\sim400\)–\(500\) |
+| 8 | \(-1\) | \(12,12,8\) | \(0,8,0\) | \(\sim30\)–\(42\) |
+| 9 | \(0\) | \(0,0,0\) | \(0,0,0\) | \(1,0,0\) / \(0,0,0\) |
+| 10 | \(+1\) | \(0\) | \(0\) | \(1\) / \(0\) |
+
+**Predictions: all three HOLD** (no failed-prediction headline). The
+curve-sector obligation at the crossover is \(O(10)\) one step above
+\(a_{\mathrm{crit}}\) and **empty at and below** — against KoalaBear's
+22-bit slack this is negligible (kill criterion 1 unchallenged at the
+staircase step where the deployed comparison lives). Odd-\(a{=}9\) used
+the \(\lceil a/2\rceil\) even-sector lift now in `rung_theorem.md`
+Corollary 1; that clause is empirically exact here.
+
+**T1 verdict.** Certificate shape near a real staircase step: collapse
+from annealed thousands \(\to O(10)\to 0\) within one agreement of
+\(a_{\mathrm{crit}}\). Per-rung Curve packets in the prize regime are
+empty or tiny.
+
+**T2 verdict.** Landed in parallel (`rung_theorem.md`, commit
+`5cd59c1`): two-word identity for arbitrary words; even-word Corollary
+with \(\lceil a/2\rceil\); E-type / enumerator scope. No further T2 work
+here.
+
+**T3–T5.** Pending (third rung 128→64; CA/line merge lemmas; experimental
+per-rung packet draft).

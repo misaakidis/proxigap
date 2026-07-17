@@ -74,6 +74,10 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_linkA_recursion.py](verify_linkA_recursion.py) | Link A T-C: Cond tower recursion — (16,5,1) PASS 122/70; (16,3,1) gas FAIL; (32,m) Even-slot counterexample |
 | [verify_linkA_n32_sectors.py](verify_linkA_n32_sectors.py) | n=32 sector dissection; blind p=193 **FAIL** (fiber max ≈ annealed) |
 | [verify_linkA_gas_cond.py](verify_linkA_gas_cond.py) | Gas-aware Cond: blind p=353 mild FAIL \(\theta=1.14\) vs \(\le1.08\); qualitative gas law OK |
+| [verify_rung32.py](verify_rung32.py) | Rung (32→16) even-word identity: even/mixed sectors vs level-16 RS + norm-form accounting |
+| [verify_rung_curve.py](verify_rung_curve.py) | Curve enumerator (5-subsets-with-signs) + descent \(\Lambda_{12}(64,5)=1+0\) |
+| [verify_rung_transition.py](verify_rung_transition.py) | Transition edge \(a\in\{8,9\}\) at (32,5): direct vs descent; curve \(O(10)\to0\) [FACT-C] |
+| [verify_rung2w.py](verify_rung2w.py) | Two-word rung identity for arbitrary words (interleaved + S-sector accounting) |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -150,4 +154,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: gas-aware Cond @ p=353 — mild FAIL θ=1.14 vs ≤1.08 band; qualitative annealed law PASSES (not p=97 elevation). Jo 2026/1432 + KKH 2026/782 cited.*
+*Last updated: T1 transition edge GO — curve sector \(O(10)\) at \(a{=}8\), empty at \(a{=}9\); 12/12 identity PASS (`verify_rung_transition.py`).*
