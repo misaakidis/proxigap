@@ -633,14 +633,21 @@ Exact norms \(\mathrm{Res}(\Phi_s,P_\tau)\); \(\Gamma\)-orbit representatives; g
 
 **Punchline.** At \(s=16\), the TZ-window off-diagonal on orbit representatives is **identically zero** (every shared good prime lies below \(X_{\mathrm{TZ}}\)). At \(s=32\), a single orbit-pair carries the entire large mass (\(\sum\log D_{>X}\approx10\)). This is vastly stronger than Conjecture A.5.3\*’s \(\kappa<0.6\) budget — but still not a proof for all \(s\). Caveat: \(32993\approx s^3\) shows large primes can appear; the useful object is the **\(>X\)** mass, not a uniform \(s^{O(1)}\) bound on all shared primes. Stop further \(s\) (Sage twin: `verify_offdiag_sage.sage`).
 
-**Level-set / resonance anatomy [FACT-C, `verify_resonance.py`, 2026-07-17].** Write \(d(p):=\#\{\Gamma\text{-orbits}:p\mid N_{\mathrm{orb}}\}\) (so \(\rho(p)\approx\tfrac{s^2}{2}d(p)\) on free orbits). Tail profile over primes \(p\equiv1\pmod s\), \(p>X_{\mathrm{TZ}}\):
+**Level-set / resonance anatomy [FACT-C, `verify_resonance.py` + `verify_levelset.py` + `verify_unit_resonance.py`, 2026-07-17].** Write \(d(p):=\#\{\Gamma\text{-orbits}:p\mid N_{\mathrm{orb}}\}\) (so \(\rho(p)\approx\tfrac{s^2}{2}d(p)\) on free orbits) and \(V(X):=\sum_{p>X}(d(p)-1)_+\) (Lemma A.5.3.7). Tail profile over primes \(p\equiv1\pmod s\), \(p>X_{\mathrm{TZ}}\):
 
-| \(s\) | tail primes with \(d\ge1\) | \(d\ge2\) | \(\sum d\) | \(\sum d^2\) | Chebyshev \(d_{\max}\cdot\sum d\) |
-|---:|---:|---:|---:|---:|---:|
-| \(16\) | \(0\) | \(0\) | \(0\) | \(0\) | — (tail incidence **identically empty**: no good prime \(>X\) divides *any* orbit norm) |
-| \(32\) | \(16\) | \(1\) | \(17\) | \(19\) | \(34\) |
+| \(s\) | orbits | tail \(p\), \(d\ge1\) | \(d\ge2\) | \(\sum d\) | \(\sum d^2\) | \(d_{\max}\) | \(V\) | trivial \(V\)-bound \(2\ln2\,s^3/\ln X\) | \(\sum\log D_{>X}\) |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| \(16\) | \(50\) | \(0\) | \(0\) | \(0\) | \(0\) | \(0\) | \(0\) | \(853\) | \(0\) |
+| \(32\) | \(150\) | \(16\) | \(1\) | \(17\) | \(19\) | \(2\) | \(1\) | \(5461\) | \(10.4\) |
+| \(64\) | \(498\) | \(133\) | \(26\) | \(176\) | \(316\) | \(6\) | \(43\) | \(36409\) | \(836\) |
 
-The tail level sets collapse at \(d\ge2\) (one coincidence vs. sixteen singletons), exactly the Poisson shape; even below \(X\) the max·sum (Chebyshev) product overshoots \(\sum d^2\) by \(1.4\)–\(2.3\times\) (\(s=16\): \(129\) vs \(187\); \(s=32\): \(324\) vs \(754\)). **Anatomy of the unique tail coincidence (\(s=32\), \(p=32993\)):** the two orbits are \((0,0,1,2)\) and \((0,0,1,3)\) — i.e. \(2+\zeta+\zeta^2\) vs \(2+\zeta+\zeta^3\), the two *lowest-height* non-forced orbits, with \(N_1=2p\), \(N_2=4p\) (norms essentially a single large prime). The polynomials \(P_\tau,P_{v\tau'}\) are **coprime in \(\mathbb{Q}[x]\) for all \(16\) units \(v\)** — a pure modular accident, not an algebraic resonance (the common-factor branch of Lemma A.5.3.5 is empty here); the simultaneous vanishing aligns at a common \(\omega\) after the relative twist \(v=17\), as Lemma A.5.3.3 requires.
+Tail level sets collapse fast (\(s=64\): \(N(D)=133,26,10,5,1,1\) for \(D=1..6\)); \(V/\)trivial \(=1.2\times10^{-3}\) at \(s=64\), i.e. empirically \(V\approx s^{0.9}\) — but the jump \(V: 0,1,43\) across \(s=16,32,64\) warns against naive exponent fits (threshold effects: at small \(s\) most shared primes sit below \(X_{\mathrm{TZ}}\)).
+
+**Anatomy — the coincidences are unit resonances, not accidents [FACT-C].** At \(s=64\), *every* one of the \(26\) tail coincidence clusters has all pairwise norm ratios equal to a power of \(2\) (times occasional additional good primes): e.g. \(N=2p,4p\); \(2p^2,4p^2\) (at the Fermat prime \(p=65537\), \(d=6\), all norms \(\{2,p\}\)-smooth); \(2\cdot193\cdot p,\,4\cdot193\cdot p\). Exact verification (`verify_unit_resonance.py`, five pairs including the extremes): writing \(\pi=1-\zeta\) (the ramified prime above \(2\), \((2)=(\pi)^{s/2}\)), each tested coincidence pair satisfies
+\[
+\alpha_{\tau'}=u\cdot\pi^{k}\cdot\sigma_t(\alpha_\tau),\qquad u\in\mathbb{Z}[\zeta_s]^\times,\ \sigma_t:\zeta\mapsto\zeta^t,
+\]
+with \(k=v_2(N')-v_2(N)\) — i.e. **the two orbits generate the same odd ideal up to Galois**, so they share *every* good prime, deterministically. Verified instances: the \(s=32\) pair \((0,0,1,2)/(0,0,1,3)\) has \(\alpha'=u\,\pi\,\sigma_{17}(\alpha)\) — this **corrects** the earlier reading of that pair as a "pure modular accident": the polynomials are \(\mathbb{Q}[x]\)-coprime for all twists (common-factor branch of Lemma A.5.3.5 genuinely empty), but the *values* are associates up to \(\pi\)-powers and twist, an algebraic channel invisible to polynomial gcds. At \(s=64\) even a \(k=15\) resonance occurs (\((0,1,2,16)\) vs \((0,0,1,17)\)) whose unit has coefficients \(\sim10^{13}\) — resonances are *not* confined to bounded-length binomial-ratio identities. **No non-resonant (Poisson-accidental) tail coincidence has been observed at any \(s\le64\).**
 
 ##### What would finish \(\theta<2\) — and what is already finished [THEOREM + OPEN]
 
@@ -678,11 +685,31 @@ The two-fluid/Poisson model predicts far more: the tail coincidence count (disti
 | \(0\) | \(1.4\) | \(O(s^{4.7}/p)\) (uniform power saving short of sharp \(s^4/p\)) |
 | \(\approx-3.4\) | — | Poisson/gas truth [CONJ] |
 
+**Lemma A.5.3.7 (level-set reduction) [THEOREM].** For \(X\ge s^{12/5}\) write \(d(p):=\#\{\Gamma\text{-orbits }O:p\mid N_O\}\) and
+\[
+V(X):=\sum_{\substack{p>X\\p\equiv1\ (s)}}\bigl(d(p)-1\bigr)_+
+\qquad\text{(coincidence-restricted first moment).}
+\]
+Then the off-diagonal \(\omega\)-mass satisfies
+\[
+\mathrm{Off}^{\omega}_{(X,\infty)}
+\;\le\;\tfrac{s^4}{4}\sum_{p>X}d(p)\bigl(d(p)-1\bigr)
+\;\le\;\tfrac{s^4}{4}\Bigl(\max_{p>X}d(p)\Bigr)\,V(X)
+\;\ll\;s^{4+29/20}L^{1/5}\,V(X),
+\]
+using \(d(p)\le\tfrac{2}{s^2}\rho(p)\le E^+(\mu_s,p)/s\ll s^{29/20}L^{1/5}\) pointwise on the whole tail (MRSS, \(s\le\sqrt p\) as in Thm A.5.3.6); the \(\Omega\)-multiplicity excess is bounded by the A.5.3.6 argument unchanged. *Losslessness:* \(V(X)\le\sum_{p>X}d(p)\le\sum_O\log N_O/\log X\le 2\log2\,s^3/\log X\) recovers Theorem A.5.3.6 exactly, so the reduction costs nothing.
+
+**Corollary (transfer) [THEOREM].** If \(V(X)\ll s^{3-\delta}\) uniformly for \(X\ge s^{12/5}\), then Conjecture A.5.3\* holds with \(\kappa=9/20-\delta+\varepsilon\). In particular \(\delta>0.15\) beats the edge bar \(\kappa<3/10\), and \(\delta>2.4-\varepsilon\) would be Poisson-sharp.
+
+**Conjecture A.5.3\*\* (coincidence first moment) [CONJ, ensemble-anchored].** \(V(X)\ll s^{3-\delta}\) for some absolute \(\delta>0\). In level-set language \(V(X)=\sum_{D\ge2}N(D)\) with \(N(D):=\#\{p>X:d(p)\ge D\}\); the trivial bound is first-moment Chebyshev \(N(D)\le\sum d/D\), and *any* power-saving level-set estimate at *any* scale \(D\) gives \(\delta>0\). This is the sharpest known isolation of the wall: heights and per-prime energy are both fully spent in Lemma A.5.3.7, and what remains is purely that large good primes of the \(\sim2s^2\) orbit norms should rarely be *shared* — no averaged-over-\(p\) input for it exists in the literature (second-pass verification, Q2/Q3 above).
+
+**Resonance decomposition (2026-07-17 empirics, \(s\le64\)) [FACT-C + CONJ].** Split \(V=V_{\mathrm{res}}+V_{\mathrm{acc}}\): \(V_{\mathrm{res}}\) from *unit-resonant* pairs \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) (same odd ideal up to Galois — these share their good primes deterministically, so they are **not** governed by any Poisson model), \(V_{\mathrm{acc}}\) from genuine modular accidents. Empirically \(V_{\mathrm{acc}}=0\) at all \(s\le64\) — every observed coincidence is resonant — while \(V_{\mathrm{res}}(64)=43\approx s^{0.9}\). The naive Poisson coincidence prediction \(s^{3/5}/\log s\) applies only to \(V_{\mathrm{acc}}\); the earlier claim that the two-fluid model anchors the *whole* coincidence count is hereby corrected. Revised route to \(\delta>0\): (i) **count resonances** — \(R(s):=\#\{\text{unit-resonant orbit-pairs}\}\); since each resonant pair contributes \(\le\log N/\log X\ll s/\log s\) to the pair mass, \(R(s)\ll s^{2+c}\) with \(c<1\) bounds \(V_{\mathrm{res}}\)-mass acceptably (observed \(R(64)\lesssim70\), consistent with \(R\ll s^{1+\varepsilon}\): the resonant pairs visibly organize into one-parameter families such as \((0,1,2,k)\mapsto\text{partner}(k)\)); counting solutions of the unit equation \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) in weight-4 \(\mu_s\)-sums is a *structured* problem (for bounded \(k\) and binomial-ratio units it reduces to Lam–Leung on \(\le16\)-term vanishing sums [DERIV]; the observed \(k=15\) resonance shows the general case needs more — [OPEN]); plus (ii) **exclude accidents** — \(V_{\mathrm{acc}}\ll s^{3-\delta}\), which is the Poisson-anchored part with \(4\) orders of magnitude of empirical headroom. Neither half is proved; but the wall now has *two named, independent components*, one of which (resonance counting) is a solvable-looking algebraic problem rather than an analytic averaging problem.
+
 2. **Sparse eliminant below \(2^{O(s)}\) — closed negatively [DERIV].** Sparse-resultant / Sombra height bounds for univariate \(4\)-nomial pairs stay in the Hadamard class \(\log|R_v|=O(s)\) (calibration above); they do **not** reach \(s^{O(s/\log s)}\) or any \(o(s)\) log-height that would unlock \(\theta<2\) by itself.
 
 3. **Fourier double energy over \(p\equiv1(s)\):** estimate \(\sum_{p\in\mathcal{P}_X}p^{-2}\sum_{a,b\neq0}|S_p(a)|^4|S_p(b)|^4\) after condensate removal; no cancellation theorem available at \(X=s^{O(1)}\).
 
-**Status.** Lemma A.5.2\* with \(\theta=0\) (sharp) remains **[OPEN]**. Edge \(\theta=1.85\) is **proved** two equivalent ways (MRSS+CS per window; Thm A.5.3.6 on the tail) and equals A.5.3\* at \(\kappa=9/20\); it is dominated by Theorem A.5.2− in the edge sliver \(X\in[s^{12/5},s^{2.475}]\) and dominates above it. The recalibrated Conjecture A.5.3\* (\(\kappa<9/20\); edge-useful at \(\kappa<3/10\)) is the live route; any proof must beat max·sum, i.e. show primes with \(\rho\) near the MRSS ceiling are rarer than Chebyshev allows (level-set repulsion) — heights alone (sparse resultants) and pointwise energy alone are both spent.
+**Status.** Lemma A.5.2\* with \(\theta=0\) (sharp) remains **[OPEN]**. Edge \(\theta=1.85\) is **proved** two equivalent ways (MRSS+CS per window; Thm A.5.3.6 on the tail) and equals A.5.3\* at \(\kappa=9/20\); it is dominated by Theorem A.5.2− in the edge sliver \(X\in[s^{12/5},s^{2.475}]\) and dominates above it. The recalibrated Conjecture A.5.3\* (\(\kappa<9/20\); edge-useful at \(\kappa<3/10\)) is the live route; by Lemma A.5.3.7 it reduces losslessly to the coincidence first moment \(V(X)\ll s^{3-\delta}\) (Conjecture A.5.3\*\*), which the \(s=64\) empirics split into two named components: counting unit resonances \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) (an algebraic problem; all observed coincidences are of this type) and excluding Poisson accidents (empirically absent through \(s=64\)). Heights alone (sparse resultants) and pointwise energy alone are both spent.
 
 ### A.6 Why this is the right first theorem
 
