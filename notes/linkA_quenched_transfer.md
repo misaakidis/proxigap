@@ -1,0 +1,129 @@
+# Link A: the quenched transfer (spectrum → worst-case list)
+
+*Working note, 2026-07-17. Status tags as in CORPUS. This is the missing
+link between the μ_s relation-spectrum program (§A of the submission) and
+the prize object: a worst-case-over-received-words list bound that takes
+the relation spectrum as input.*
+
+## 1. The object, reformulated
+
+RS code: evaluations of deg \(<m\) polynomials on the smooth domain
+\(D=\mu_n\subset\mathbb{F}_p^\times\), agreement threshold \(a=(1-\delta)n\).
+Near capacity write \(a=m+g\) with **excess** \(g\ge1\) (the prize regime is
+\(g\asymp n/\log n\)).
+
+**[DERIV] Interpolation bijection.** For \(a\ge m\), every \(c\in\Lambda_a(r)\)
+is determined by any \(m\) points of its agreement set, so
+
+\[
+\Lambda_a(r)\;\longleftrightarrow\;
+\{(m{+}g)\text{-subsets }S\subseteq\mu_n:\ r|_S\text{ lies on a deg}<m\text{ curve}\}
+\]
+
+(up to the standard subset/codeword multiplicity). The list problem **is**
+an excess-collinearity count. Johnson is the pairwise shadow of this
+statement; KKH/antipodal constructions are its equality cases.
+
+**[DERIV] Syndrome form.** \(r|_S\) lies on a deg \(<m\) curve iff the \(g\)
+divided differences of order \(\ge m\) vanish:
+\[
+\mathrm{Syn}_j(S):=\sum_{x\in S}\frac{r(x)\,x^{j}}{\prod_{y\in S\setminus\{x\}}(x-y)}=0,
+\qquad j=0,\dots,g-1 .
+\]
+On the **full** smooth domain the Lagrange weight is a monomial:
+\(\prod_{y\in\mu_n\setminus\{x\}}(x-y)=n\,x^{n-1}\) (derivative of
+\(x^n-1\)); for proper subsets the weight is that monomial divided by the
+complementary chord product \(\prod_{y\notin S}(x-y)\) — **cyclotomic chord
+products**, i.e. exactly the multiplicative objects of the §A.5.3
+resonance/census program. This is where the smooth-domain arithmetic
+enters the list count, and only here.
+
+## 2. Candidate statements
+
+**T1 (rigid-tuple relation extraction) [CONJ, proof target].**
+Let \(c_1,c_2,c_3\in\Lambda_a(r)\) be distinct and suppose the pairwise
+differences \(q_{ij}=c_i-c_j\) are *split over* \(\mu_n\) (all roots in
+\(\mu_n\); automatic when co-agreement \(=\deg q_{ij}\)). From
+\(q_{12}+q_{23}+q_{31}=0\), each coefficient index \(t\) yields
+\[
+\lambda_{12}e_t(R_{12})+\lambda_{23}e_t(R_{23})+\lambda_{31}e_t(R_{31})=0,
+\]
+\(R_{ij}\subset\mu_n\) the root sets, \(e_t\) elementary symmetric
+functions: bounded-weight vanishing sums of \(\mu_n\)-elements with three
+scalar coefficients. Claim: unless the triple is condensate-structured
+(antipodal-compatible), at least one of these is a **non-forced** relation
+of weight \(\le 3(m-1)\). *Kill criterion:* a split triple over a prime
+with empty non-forced spectrum at weight \(\le3(m-1)\).
+
+**T2 (syndrome ceiling) [CONJ].** The number of solutions \(S\) of the
+syndrome system is at most the condensate count (explicit subset-sum
+combinatorics; \(3^{s/2}\)-law scale) plus a gas term controlled by the
+accidental spectrum \(\{T^{(w)}_{\mathrm{acc}}(\mu_n,p)\}_{w\le M(g)}\).
+
+**T3 (quenched ceiling — the target theorem) [CONJ].** There are explicit
+\(M(\delta), G(\cdot)\) such that for **every** received word \(r\):
+\[
+\Lambda_a(r)\;\le\;\mathrm{Cond}(n,m,a)\;+\;
+G\Bigl(\textstyle\sum_{4\le w\le M}T^{(w)}_{\mathrm{acc}}(\mu_n,p)\Bigr),
+\]
+with equality cases exactly the KKH/antipodal words. Johnson = the
+spectrum-free degeneration; the §A program supplies
+\(T^{(w)}_{\mathrm{acc}}\approx0\) for certified primes; together they
+would give the prize formula \(\delta^*=1-\rho-c/\log n\) with \(c\) from
+condensate entropy.
+
+## 3. Smallest checkable predictions
+
+P-A (**landscape**): at small \((n,m,g)\), the maximum of \(\Lambda_{m+g}(r)\)
+over structured word classes (fiber words \(r=f\circ x^t\), antipodal-
+symmetric words) exceeds random words by an exponential factor, and the
+maximizers are condensate-structured. P-B (**mechanism**): for maximizing
+words, list-pair differences are (nearly) split over \(\mu_n\) — the T1
+hypothesis is *typical* at the extremes, not an idealization.
+P-C (**gas sensitivity**): comparing two primes \(p\equiv1\ (n)\) — one with
+non-forced weight-4 relations in \(\mu_n\) (e.g. a divisor of a weight-4
+norm) and one without — the small-excess list landscape shifts only at
+the gas scale, not the condensate scale.
+
+First experiment: `verify_linkA.py` (n=16, m=3, g=1; p=97 vs p=193;
+exhaustive codeword enumeration \(p^3\), sampled word classes).
+
+### First results (2026-07-17, p=97) [FACT-C]
+
+p=97 (accident-rich at s=16: divides 128 non-forced weight-4 norms);
+annealed baseline \(E[\Lambda]\approx18.8\); 300 words/class:
+
+| class | mean \(\Lambda\) | max \(\Lambda\) | split-frac (top word) |
+|---|---:|---:|---:|
+| random | 17.0 | 27 | 0.276 |
+| fiber \(x^4\) | **36.9** | **56** | 0.349 |
+| fiber \(x^8\) | 17.9 | 18 | 0.523 |
+| even \(r(-x)=r(x)\) | **37.5** | **56** | 0.339 |
+| odd \(r(-x)=-r(x)\) | 17.1 | 30 | 0.271 |
+
+**P-A: confirmed at this scale.** The condensate word classes (\(x^4\)-fiber,
+antipodal-even) double the mean list and triple the max over random; the
+enhancement channels are exactly the antipodal/subgroup ones, and the
+*odd*-symmetric class shows no enhancement — the mechanism is condensate
+alignment, not symmetry per se. **P-B: weak signal only** at \(g=1,m=3\)
+(split fractions 0.34 vs 0.27): the difference polynomials have degree
+\(\le2\), so the split statistic is blunt here — a sharper P-B test needs
+larger \(m\) (differences of higher degree) or conditioning on
+high-co-agreement pairs. P-C comparison vs the accident count of p=193:
+see below once computed.
+
+## 4. Relation to the Lean corpus
+
+The ≥ direction of T3's equality cases is already certified
+(`KKH.lean`, `Cartography.lean`, `Protocol.lean`). `Johnson.lean` is the
+spectrum-free case of T3. The natural first Lean target is T1's algebra:
+the coefficient identities for split triples are Finset/Vieta
+manipulations of the same flavor as `EnergyIdentity.lean`.
+
+## 5. What would falsify the whole frame
+
+A word \(r\) at small parameters with \(\Lambda\) strictly above the
+condensate count over a prime whose non-forced spectrum is empty at all
+weights \(\le M\) — that would break T2/T3 and demote the two-fluid fiber
+picture from [CONJ] to wrong. The experiment in §3 searches for exactly
+this at the smallest scale.

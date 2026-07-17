@@ -23,10 +23,15 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 
 | File | Role |
 |---|---|
+| [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | **Prize-face briefing** — formal \(\lvert\Lambda\rvert\) / MCA statement, reduction tree to μ_s / A.5.3\*\*, missing links, attack lemmas PF.1–PF.6 |
 | [proximity_prize_report.md](proximity_prize_report.md) | **Corrected claims only** — current state, two-fluid law, open problems, file map |
-| [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | **Submission draft** — empirical admissibility, §A theorems + A.5 / A.5.2 / Lemma A.5.2\* / §A.5.3 pair-vanishing |
+| [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | **Submission draft** — empirical admissibility, §A theorems + A.5 / A.5.2 / Lemma A.5.2\* / §A.5.3 pair-vanishing / Bass-box gap + S1 obstruction |
+| [multiplace_obstruction.md](multiplace_obstruction.md) | S1/S2/S3 obstruction report for Lemma A.5.3.9 (\(\|\lambda\|_2\) / Bass \(\|c\|_\infty\)) |
+| [archimedean_cancellation.md](archimedean_cancellation.md) | Archimedean \(\|\lambda(u)\|_2\) mid-flight: polylog target **obstructed** (Bass columns \(\Theta(\sqrt{s})\)) |
 | [lit_verify_A536_deep_research.md](lit_verify_A536_deep_research.md) | Lit verify Q1–Q7 for Thm A.5.3.6 (MRSS range, TZ 12/5, averaged energy absence, gcd/torsion citations) |
+| [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer target: excess-collinearity reformulation, syndrome form, T1–T3 candidate statements, first empirics |
 | [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6 for resonances/privacy (Bass–Ennola, house ≤ 4 absent, Weber \(h^+\), BCZ template, 2-param Zsygmondy absent) |
+| [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer target: excess-collinearity reformulation, syndrome form, T1–T3 candidate statements, first empirics |
 | [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6: Bass/Ennola, house≤4 gap, Weber \(h^+\), BCZ privacy mirror, 2-param Zsigmondy absence |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
@@ -60,7 +65,14 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_unit_resonance.py](verify_unit_resonance.py) | Verifies \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) unit resonances for coincidence pairs (associate test via mutual integrality in \(\mathbb{Z}[\zeta_s]\)) |
 | [verify_resonance_census.py](verify_resonance_census.py) | Exhaustive resonance census \(R(s)\) via odd-norm-part classes + associate tests; three-channel tail anatomy (\(s\le64\)) |
 | [verify_bass_coords.py](verify_bass_coords.py) | Bass coordinates of resonance units (log-lattice solve + iterative refinement + exact verification); \(\|c\|_\infty\le2\) for all 253 units |
-| [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: \(\sigma_{\min}\) of Bass lattice (~const) and weight-4 Myerson minimum \(=4\pi^2/s^2(1+o(1))\) (\(s\le256\)) |
+| [verify_linkA.py](verify_linkA.py) | Link A smallest experiment: excess-collinearity list census over word classes (n=16, m=3, g=1; p=97/193) |
+| [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
+| [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
+| [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
+| [verify_archimedean_cancel.py](verify_archimedean_cancel.py) | Resonance \(\|\lambda(u)\|_2\) vs triangle / \(|k|\) / \(s\); Bass column norms; cancel-ratio census |
+| [multiplace_obstruction.md](multiplace_obstruction.md) | Obstruction report: S1 shortcut fails; S2/S3 status; controlling quantity = bulk log-profile / cancellation |
+| [archimedean_cancellation.md](archimedean_cancellation.md) | \(\|\lambda(u)\|_2=\Theta(\sqrt{s})\) obstruction to A.5.3.9 polylog upgrade |
+| [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | Hamming-agreement / \(\Lambda\) prize-face reduction and bibliography |
 | [verify.py](verify.py) / [verify_plan.py](verify_plan.py) | Smaller verification / planning scripts |
 | [explore.py](explore.py) | Exploratory scans |
 | [proximity-visual.html](proximity-visual.html) | Visual explainer |
@@ -128,4 +140,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: Lemma A.5.3.8 conditional rigidity — (M4) weight-4 Myerson stability \(\min|\alpha|_w=4\pi^2/s^2(1+o(1))\) [sharp constant, new micro-conjecture] + (\(\Lambda\)) Bass-lattice \(\sigma_{\min}\approx0.89\) constant (no Siegel zeros at 2-power conductor) \(\Rightarrow\) resonance units confined to a polynomial box; remaining [OPEN]: close \(\sqrt{s}\) gap to the empirical \(\|c\|_\infty\le2\).*
+*Last updated: prize-face briefing (`prize_face_hamming_agreements.md`) — \(\lvert\Lambda(\mathcal{C}^{\equiv m},\delta)\rvert\) formalised; sharpest missing link = condensate-truncated \(\ell^\infty\) fibers → list size. Archimedean side: polylog \(\|\lambda(u)\|_2\) **obstructed** (`archimedean_cancellation.md`).*
