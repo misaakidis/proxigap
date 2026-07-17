@@ -40,7 +40,7 @@ This is a **partial** prize contribution: evidence and mechanism for BCHKS Conje
 | Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,s^{49/20}L^{1/5})\) | **Claimed** [THEOREM A.5.2−]; saves \(s^{3/20}\) at TZ edge (MRSS) — not sharp |
 | Missing bilinear: \(\sum_p\rho(p)^2\ll s^{2m+1+\theta}/(X\log X)\) for some \(\theta<2\) | **[OPEN] Lemma A.5.2\***; any such \(\theta\) upgrades average to \(O(s^{m+\theta/2}/p)\) via CS |
 | Off-diagonal pair-vanishing structure (\(m=4\)) | **Partial** [THEOREM A.5.3−]: per-pair bound + Lam–Leung + resultant; averaged \(\mathrm{Off}\ll s^9/\log X\). **Warning (tool-validated):** at TZ edge this is only effective \(\theta=12/5=2.4>2\) — **Off alone cannot unlock Lemma A.5.2\*** (missing factor \(1/X\); §A.2 tool validation) |
-| Conditional: avg \(\log\gcd_{1(s)}=O(s^{\kappa})\), \(\kappa<0.6\) | **[CONJ A.5.3\*]** ⇒ Lemma A.5.2\* with \(\theta=1.4+\kappa<2\); empirics \(s\le32\) far stronger; unproved |
+| Conditional: avg \(\Omega_{(X,\infty)}^{(s)}(\gcd)=O(s^{\kappa})\), \(\kappa<0.6\) | **[CONJ A.5.3\*]** (large primes only); empirics: TZ Off mass \(=0\) at \(s=16\), one pair at \(s=32\); unproved |
 | Condensate-truncated \(\ell^\infty\) fiber bounds | **Open** — stated program |
 | Determining \(\delta^*\) (MCA / \(\mathcal{C}^{\equiv m}\)) | **Open** — out of scope for this note |
 
