@@ -318,6 +318,91 @@ Remaining micro-targets [OPEN]: the stratification law for intermediate
 list values (quanta of \(4\) — sub-block toggling of the mixed/quarter
 families); statistics of the diagonal coincidence count \(X(f)\).
 
+### Stratification law [DERIV + CONJ]
+
+Profile classification of every list member yields a disjoint sector
+decomposition [FACT-C]
+\[
+\Lambda(f)=\underbrace{(56-3X(f))}_{\mathrm{Even}}+\mathrm{Mixed}(f)
++\mathrm{Quarter}(f)+\mathrm{Other}(f),
+\]
+where \(X(f)=\#\{\text{four-point coincidences among even codewords}\}\)
+(so \(\mathrm{Even}=56-3X\) whenever the slot identity is pure;
+\(X\in\{6,10\}\) for almost all fiber words — \(X=6\) forced fiber lines
+only, \(X=10\) adds the \(4\) diagonals), \(\mathrm{Mixed}=32\) at mode
+(T-A), and \(\mathrm{Quarter}\) is a sum of z2-channel blocks of sizes in
+\(\{0,4,8,16,32\}\) on the six fiber-pairs, with the **cap channel pair**
+\(\{(v,-iv),(iv,-v)\}\) (indices \((0,2)\) and \((1,3)\) in the ordered
+\(\mu_4\)-labeling) able to contribute \(32+32=64\) precisely when
+\(v_2(p-1)\ge5\). \(\mathrm{Other}\) collects residual profiles
+\((1,1,2,2)\) with types \((A,Q)\), \((1,1,1,3)\), and
+\((1,2,2,2)\) — present at \(v_2=5\), often vanishing at \(v_2=4\).
+Quanta of \(4\): every sector count above is a multiple of \(4\), so
+\(\Lambda\in 70+4\mathbb{Z}\) except on the rare collision class
+(\(\mathrm{Mixed}<32\), \(X\notin\mathbb{Z}\)) that produces the
+anomalous bin \(84\).
+
+**Floor / cap as boundary values of the same formula.**
+\[
+\Lambda_{\mathrm{floor}}=38+32+0+0=70\ (X=6),\qquad
+\Lambda_{\mathrm{cap}}=26+32+64+0=122\ (X=10).
+\]
+
+**[CONJ — FALSIFIED at \(p=353\)] Stratum class.** At
+\((n,m,g)=(16,5,1)\) the within-class histogram of \(\Lambda\) on
+fiber-\(x^4\) words was conjectured to depend on \(p\) only through
+\(v_2(p-1)\). Prediction below tests this at \(p=353\)
+(\(v_2=5\), accident-free) against the \(p=97\) law.
+
+#### Prediction for \(p=353\), \(NW=300\) [CONJ — written before the run]
+
+Copied from the \(p=97\) empirical histogram (same \(v_2=5\) class;
+`verify_linkA_strat.py` seed \(7\)):
+
+| \(\Lambda\) | 70 | 84 | 86 | 94 | 98 | 102 | 106 | 110 | 114 | 118 | 122 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| pred count | 8 | 14 | 24 | 46 | 22 | 58 | 26 | 27 | 41 | 20 | 14 |
+
+Summary predictions:
+- support \(\subseteq\{70,74,\ldots,122\}\cup\{84\}\);
+- mode \(102\); mean \(\approx102.2\);
+- \(P(\Lambda=122)\approx14/300\approx4.7\%\) (non-negligible cap mass);
+- \(P(\Lambda\le78)\approx2.7\%\) (not floor-like; contrast \(p=241\): mode \(78\), \(P(\le78)\approx58\%\)).
+
+Pass criterion: total variation distance from the predicted multinomial
+\(<\ 0.12\) at \(NW=300\), and qualitative checks (mode in
+\(\{94,98,102,106,110,114\}\), cap mass \(\ge8\), floor-mass
+\(P(\le78)<0.15\)). Fail: headline the contradicting bins.
+
+#### \(p=353\) measurement [FACT-C — `verify_linkA_strat.py`]
+
+**VERDICT: FAIL.** Observed histogram at \(NW=300\), seed \(7\):
+
+| \(\Lambda\) | 70 | 74 | 78 | 82 | 84 | 86 | 102 | 122 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| count | 107 | 23 | 80 | 6 | 3 | 42 | 34 | 5 |
+
+- mean \(=79.55\), mode \(=70\), \(P(122)=5/300\approx1.7\%\),
+  \(P(\Lambda\le78)=0.700\);
+- TV vs prediction \(=0.753\gg0.12\);
+- Quarter distribution \(\{0{:}205,\ 4{:}29,\ 8{:}32,\ 16{:}29,\ 64{:}5\}\)
+  — mode \(0\), like \(p=241\), **not** like \(p=97\) (mode \(16\)).
+
+**HEADLINE contradiction.** Same \(v_2=5\) as \(p=97\), yet the
+within-class law is floor-like (mode at the floor \(70\),
+\(70\%\) mass at \(\le78\)). The stratum-class conjecture above is
+**false** as stated: \(v_2(p-1)\ge5\) enables the cap value
+\(\mathrm{Quarter}=64\) (attained on \(5/300\) words) but does **not**
+determine the histogram. Retrospectively consistent with the \(m=5\)
+means already on record — fiber mean \(103.4\) at \(p=97\) vs
+\(85.7/84.1\) at \(p=193\) (\(v_2=6\)) / \(241\) (\(v_2=4\)) — which
+already marked \(p=97\) as the outlier, not the \(v_2\ge5\) archetype.
+Live [OPEN]: what arithmetic of \(p\) (beyond \(v_2\)) elevates the
+quarter-channel duty cycle at \(p=97\)?
+
+The sector formula \(\Lambda=E+M+Q+O\) itself is confirmed at \(p=353\)
+(\(300/300\)); Mixed mode \(32\) confirmed (\(291/300\)).
+
 ## 4. Relation to the Lean corpus
 
 The ≥ direction of T3's equality cases is already certified

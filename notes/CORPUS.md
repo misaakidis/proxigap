@@ -30,7 +30,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [multiplace_obstruction.md](multiplace_obstruction.md) | S1/S2/S3 obstruction report for Lemma A.5.3.9 (\(\|\lambda\|_2\) / Bass \(\|c\|_\infty\)) |
 | [archimedean_cancellation.md](archimedean_cancellation.md) | Archimedean \(\|\lambda(u)\|_2\) mid-flight: polylog target **obstructed** (Bass columns \(\Theta(\sqrt{s})\)) |
 | [lit_verify_A536_deep_research.md](lit_verify_A536_deep_research.md) | Lit verify Q1–Q7 for Thm A.5.3.6 (MRSS range, TZ 12/5, averaged energy absence, gcd/torsion citations) |
-| [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer: T1–T3, condensate renormalization, mixed 32 / quarter 64 from pair LA |
+| [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer; Mixed/Quarter LA; stratification; p=353 stratum FAIL |
 | [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6: Bass/Ennola, house≤4 gap, Weber \(h^+\), BCZ privacy mirror, 2-param Zsigmondy absence |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
@@ -67,6 +67,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_linkA.py](verify_linkA.py) | Link A smallest experiment: excess-collinearity list census over word classes (n=16, m=3, g=1; p=97/193) |
 | [verify_linkA2.py](verify_linkA2.py) | Link A v2: subset/interpolation algorithm (\(p\)-independent cost), m=5 split test, P-C accident comparison (97/193/241), condensate max 122 |
 | [verify_linkA_pairLA.py](verify_linkA_pairLA.py) | Link A T-A: pair linear algebra deriving Mixed=32 and Quarter_cap=64 (\(v_2\ge5\) gate); nearby \((m,g)\) predictions |
+| [verify_linkA_strat.py](verify_linkA_strat.py) | Link A T-B: stratification \(E+M+Q+O\); predict-then-run at \(p=353\) — **FAIL** (floor-like despite \(v_2=5\)) |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -143,4 +144,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: Link A T-A — Mixed=32 and Quarter_cap=64 derived from pair LA (`verify_linkA_pairLA.py`); \(v_2\ge5\) gates full quarter family. CORPUS §2 deduped doubled linkA rows.*
+*Last updated: Link A T-B FAIL — p=353 floor-like despite v2=5 (`verify_linkA_strat.py`); v2 alone does not fix the within-class histogram. T-A Mixed=32 / Quarter_cap=64 stand.*
