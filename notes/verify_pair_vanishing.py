@@ -86,12 +86,16 @@ def analyze(s: int) -> dict:
         "pairs_sharing_p_1mod_s": n_share,
         "shared_primes": sorted(shared_primes),
         "max_good_gcd": max_D,
+        "sum_log_good_gcd": sum_log_D,
         "avg_log_good_gcd": sum_log_D / max(n_pairs, 1),
     }
+    # Empirics vs Conjecture A.5.3* budget s^{8+κ} (orbit-pair proxy)
+    budget0 = float(s) ** 8
     print(
         f"s={s}: orbits={n_orb} pairs={n_pairs} "
         f"share_p≡1(s)={n_share} primes={out['shared_primes']} "
-        f"max_D={max_D} avg_logD={out['avg_log_good_gcd']:.4f}"
+        f"max_D={max_D} sum_logD={sum_log_D:.2f} avg_logD={out['avg_log_good_gcd']:.4f} "
+        f"sum/s^8={sum_log_D / budget0:.3e}"
     )
     return out
 
