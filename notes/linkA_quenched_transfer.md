@@ -249,11 +249,74 @@ level-\(16\) problem *is* the level-\(8\) problem; the quarter sector is
 gated by the level-\(32\) arithmetic of \(p\); antipodal pairing (the
 Lam–Leung condensate of the energy program) is the first rung of the same
 recursion. T3's condensate term should therefore be computed by tower
-recursion, not direct counting. Remaining micro-targets [OPEN]: derive
-the mixed \(32\) and quarter \(64\) from first principles; the
-stratification law for intermediate list values (quanta of \(4\) —
-sub-block toggling of the mixed/quarter families); statistics of the
-diagonal coincidence count \(X(f)\).
+recursion, not direct counting.
+
+### Derivation of mixed 32 and quarter 64 [DERIV]
+
+Codeword space at \(m=5\): polynomials of degree \(<5\) (affine \(5\)-space
+over \(\mathbb{F}_p\)). Fibers of \(x^4:\mu_{16}\to\mu_4\) are four
+\(\mu_4\)-cosets. On a fiber, a \(Z_v=2\) agreement is either an
+**antipodal** pair \(\{x,-x\}\) or a **quarter** pair \(\{x,ix\}\)
+(equivalently any of the four non-antipodal edges of the coset square).
+Constraining \(c\) to match \(r=f\circ x^4\) on a prescribed collection
+of pairs is an affine linear system in the five coefficients
+(`notes/verify_linkA_pairLA.py`).
+
+**(ii′) Mixed = 32, for every \(f\), every \(p\equiv1\pmod{16}\).**
+Profile \((2,2,2,0)\), pair types \((A,Q,Q)\). Combinatorial placements:
+choose the empty fiber \(e\) (\(4\) ways); the antipodal fiber is then
+forced to be the fiber of \(-v_e\) (necessary for the difference system
+to reach nullspace dimension \(3\)); the remaining two fibers carry
+quarter pairs. Of the \(2\cdot4\cdot4=32\) candidate \((A,Q,Q)\) edge
+choices on that fiber triple, exactly \(8\) are matching-compatible
+(quarter edges in the two M0/M1 perfect matchings of the coset square,
+coupled to the antipodal edge). Total structural placements:
+\(4\cdot8=32\). Each cuts the coefficient space to a single point (affine
+rank \(5\); the three value equations are independent on the
+\(3\)-dimensional difference-nullspace), and the \(32\) solutions are
+distinct for generic \(f\). Hence
+\[
+\mathrm{Mixed}(16,5,1)=32.
+\]
+Rare \(f\)-dependent collisions can drop the unique count (observed once
+in \(80\) trials at \(p=241\): \(25\)); the mode is \(32\) and the
+structural placement count is always \(32\). [FACT-C]
+
+**(iii′) Quarter = 64 at the cap, gated by \(v_2(p-1)\ge5\).**
+Profile \((2,2,1,1)\), two quarter pairs + two singletons. At
+all-strata-favorable \(f\) (the cap words with \(\Lambda=122\)) the LA
+yields exactly \(64\) consistent placements, each a unique codeword; the
+\(Z_v=2\) fibers are restricted to the two fiber-pairs complementary to
+the antipodal pairing \(\{v,-v\}\) (namely the pairing that becomes
+available when \(\mu_{32}\subset\mathbb{F}_p\)). Closed form at the cap:
+\[
+\mathrm{Quarter}_{\mathrm{cap}}(16,5,1)=64\qquad\text{when }v_2(p-1)\ge5.
+\]
+Gating [FACT-C]: at \(p=97\) (\(v_2=5\)) the quarter count over random
+\(f\) has support in \(\{0,4,\ldots,64\}\) with mass at \(64\); at
+\(p=241\) (\(v_2=4\)) the same LA has support in \(\{0,4,\ldots,32\}\)
+— **never \(64\)**. So the quarter *family at full size* requires the
+level-\(32\) tower depth; partial quarter counts \(\le32\) can still
+appear at \(v_2=4\).
+
+**Nearby \((m,g)\) predictions, then checks [DERIV + FACT-C].**
+| \((m,g)\) | pattern-LA Mixed | list Mixed (via `lam_set`) | pattern-LA Quarter (cap \(f\)) |
+|---|---:|---:|---:|
+| \((4,1)\) | \(0\) (mode; rare \(f\): few) | \(0\) (mode) | \(0\) |
+| \((5,1)\) | \(32\) | \(32\) (mode) | \(64\) |
+| \((6,1)\) | \(128\) | \(O(\mathrm{gas})\) only | \(\gg64\) |
+
+Reason: the mixed pattern specifies \(6\) agreement points; at \(g=1\) one
+needs \(a=m+1\), so \(m=4\Rightarrow a=5\) (system generically
+overdetermined on \(4\) coeffs \(\Rightarrow0\); rare \(f\) admit a
+handful), \(m=5\Rightarrow a=6\) (exact fit \(\Rightarrow32\)),
+\(m=6\Rightarrow a=7>6\) (pattern solutions exist in LA but meet the
+list threshold only via an accidental 7th agreement — gas, not
+condensate). Confirmed by `verify_linkA_pairLA.py` against `lam_set`.
+
+Remaining micro-targets [OPEN]: the stratification law for intermediate
+list values (quanta of \(4\) — sub-block toggling of the mixed/quarter
+families); statistics of the diagonal coincidence count \(X(f)\).
 
 ## 4. Relation to the Lean corpus
 
