@@ -3,7 +3,8 @@
 Index of notes, primers, verification code, and Lean modules for understanding the Proximity Prize arithmetic program (smooth-domain RS, \(\mu_s\), two-fluid / REM transfer, STARK-prime admissibility).
 
 **Start here if new:** [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) → [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) → [minimal_reading_list.md](minimal_reading_list.md) → [proximity_prize_report.md](proximity_prize_report.md).  
-**First-principles derivation (energy identity → gas averages):** [first_principles_accidental_energy.md](first_principles_accidental_energy.md).
+**First-principles derivation (energy identity → gas averages):** [first_principles_accidental_energy.md](first_principles_accidental_energy.md).  
+**Face of the contribution:** condensate/gas split → resonance census + ideal privacy; exponent ladders are scaffolding (§A of the submission).
 
 ---
 
@@ -58,6 +59,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_levelset.py](verify_levelset.py) | Level-set attack (Lemma A.5.3.7): fast orbit generation to \(s=64\), \(d(p)\) profiles, \(V(X)\), Off\(_{\mathrm{orb}}\), coincidence anatomy |
 | [verify_unit_resonance.py](verify_unit_resonance.py) | Verifies \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) unit resonances for coincidence pairs (associate test via mutual integrality in \(\mathbb{Z}[\zeta_s]\)) |
 | [verify_resonance_census.py](verify_resonance_census.py) | Exhaustive resonance census \(R(s)\) via odd-norm-part classes + associate tests; three-channel tail anatomy (\(s\le64\)) |
+| [verify_bass_coords.py](verify_bass_coords.py) | Bass coordinates of resonance units (log-lattice solve + iterative refinement + exact verification); \(\|c\|_\infty\le2\) for all 253 units |
 | [verify.py](verify.py) / [verify_plan.py](verify_plan.py) | Smaller verification / planning scripts |
 | [explore.py](explore.py) | Exploratory scans |
 | [proximity-visual.html](proximity-visual.html) | Visual explainer |
@@ -125,4 +127,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: third-pass lit verification folded in — census is apparently the first weight-4 enumeration (no house-\(\le4\) classification exists); Ennola relations expected inactive at 2-power conductor (Bass relations only); Weber \(h^+=1\) safe through conductor 256; privacy remains an axiom (BCZ template, mismatches recorded).*
+*Last updated: Bass-coordinate structure — all 253 resonance units (\(s\le64\)) verify exactly as \(\pm\zeta^j\prod\eta_a^{c_a}\) with \(\|c\|_\infty\le2\) (163/166 with \(\le1\) at \(s=64\)); census scaling reduced to counting coefficient-bounded Bass-word solutions of the weight-4 equation.*

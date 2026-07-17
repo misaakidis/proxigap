@@ -8,11 +8,17 @@ Last calibrated against Arnon–Boneh–Fenzi ePrint 2026/680 (July 6, 2026 upda
 
 ## Abstract
 
-BCHKS (ePrint 2025/2055) reduce near-capacity proximity-gap failures over prime fields to an additive-combinatorial *admissibility* conjecture on multiplicative subgroups, and explicitly propose checking deployed primes by birthday collision of random ℓ-tuples. KKH (ePrint 2026/782) prove the needed sumset lower bound only for primes with \(p > s^{s/2}\) — a window that excludes every STARK FFT prime at the operative scales \(s \approx 64\text{–}256\).
+BCHKS reduce near-capacity proximity-gap failures over prime fields to an *admissibility* conjecture on multiplicative subgroups \(\mu_s\subset\mathbb{F}_p^\times\). KKH prove the needed sumset bound only for \(p>s^{s/2}\) — excluding every STARK FFT prime at the operative scales \(s\approx\log p\).
 
-We execute the BCHKS experiment on BabyBear and Goldilocks, prove an exact energy identity relating additive energy of \(\mu_s\) to projective vanishing 4-sums, and document a two-fluid law: cyclotomically forced (Lam–Leung) relations plus a Poisson gas of generic accidents with onset \(s_m(p) = \Theta\bigl((m!\,p)^{1/(m-1)}\bigr)\). Via an incidence identity between additive energy and prime divisors of cyclotomic norms, we **prove** an unconditional average-case bound \(\mathbb{E}_p[T_{\mathrm{acc}}(\mu_s)] = O(s^5/p)\) over primes \(p\equiv 1\pmod s\) (§A.4), and the same for every even weight \(m\): \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^{m+1}/p)\) (§A.7) — certifying on average that only the condensate can reach the \(2^{-128}\) budget; the sharp \(O(s^m/p)\) (ensemble-observed at \(m=4,6\)) is isolated as Conjecture A.5 — dyadic-window equidistribution of the prime divisors of the cyclotomic norms \(N(\alpha_\tau)\). The data support empirical admissibility of \((\mathrm{BabyBear},\,{\sim}q,\,128)\) and Lam–Leung faithfulness through \(s = 2048\), with first weight-4 failure at BabyBear \(s = 4096\) matching the predicted onset. We state falsifiable forecasts for Goldilocks and a truncated-second-moment program for \(\ell^\infty\) fiber bounds.
+**Conceptual core.** The additive relations of \(\mu_s\) form a two-fluid system: a \(p\)-independent **condensate** (Lam–Leung antipodal structure) plus a dilute **gas** of modular accidents. An exact energy identity isolates the gas:
+\[
+E^+(\mu_s)=(3s^2-3s)+T_{\mathrm{acc}},\qquad T_{\mathrm{acc}}=24s\cdot V_4
+\]
+(generically). Heuristically \(\mathbb{E}_p[T_{\mathrm{acc}}]\sim s^4/p\); we prove the slightly weaker average \(O(s^5/p)\) (and \(O(s^{m+1}/p)\) at every even weight), so on average only the condensate can threaten the \(2^{-128}\) list budget. Empirically, shared large prime factors of cyclotomic norms are almost never Poisson accidents — they are **unit resonances** \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) (same odd ideal up to Galois). The remaining unlock therefore splits cleanly: **count resonances** (algebraic census \(R(s)\sim s^{1.2}\) through \(s=64\)), then assume **ideal privacy** (distinct odd ideals rarely share primes of norm \(>s^{12/5}\)).
 
-This is a **partial** prize contribution: evidence and mechanism for BCHKS Conjecture 1.12 at cryptographic scales. It does **not** determine \(\delta^*\) for MCA or \(\Lambda(\mathcal{C}^{\equiv m})\); those remain open. KKH budget ceilings are already packaged in ABF26 Appendix C / §6.4 and are not claimed as new.
+We execute the BCHKS birthday check on BabyBear (empirical admissibility at \(b\in\{64,128,256\}\)), record Lam–Leung faithfulness through \(s=2048\) with first weight-4 failure at BabyBear \(s=4096\) matching the predicted onset, and isolate the sharp gas law as Conjecture A.5. Technical distance-to-sharpness (MRSS hybrids, Thorner–Zaman windows, \(\kappa\)/\(\theta\) packaging) is deferred to §A — scaffolding, not the face of the contribution.
+
+**Partial** prize note: mechanism and evidence for BCHKS Conjecture 1.12 at cryptographic scales. Does **not** determine \(\delta^*\) for MCA or \(\Lambda(\mathcal{C}^{\equiv m})\). KKH ceilings are already in ABF26 App. C / §6.4.
 
 ---
 
@@ -27,23 +33,27 @@ This is a **partial** prize contribution: evidence and mechanism for BCHKS Conje
 
 **Known window** (ABF26 Table 1; KKH26; DG25; CS25): Johnson \(\le \delta^* \le 1-\rho-\Theta(1/\log n)\). ABF26’s July update already tabulates concrete KKH / antipodal list lower bounds crossing \(2^{-128}\) near \(\delta^*\approx 0.492\) at \(\rho=1/2\).
 
+**Face of the contribution (conceptual core).**
+
 | Claim | Status |
 |---|---|
-| Coset-cluster / KKH list ceiling packaging | **Not claimed** — ABF26 App. C / §6.4 |
-| Coset template (Lemma A) | Rediscovery of BCHKS/KKH; confirms canonicity only |
-| Empirical admissibility of BabyBear at \(b\in\{64,128,256\}\) | **Claimed** [FACT-C]; 95% \(S_{\mathrm{lo}}/p\ge 0.90\) |
-| Exact identity \(E^+(\mu_s)=3s^2-3s+24s\cdot V_4\) | **Claimed** [FACT-C] |
-| Poisson hierarchy \(V_m\sim\mathrm{Poisson}(s^{m-1}/(m!\,p))\) | **Claimed empirically** [FACT-C]; [CONJ] as a law |
-| Unconditional average bound \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^5/p)\) | **Claimed** [THEOREM, §A.4] |
-| Weight-\(m\) bound \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^{m+1}/p)\) | **Claimed** [THEOREM, §A.7] |
-| Sharp average \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=(1{+}o(1))s^m/p\) | [CONJ A.5, ensemble-anchored]; reduces to dyadic equidistribution of prime divisors of \(N(\alpha_\tau)\) |
-| Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,s^{49/20}L^{1/5})\) | **Claimed** [THEOREM A.5.2−]; best TZ average (MRSS) |
-| MRSS+CS packaging: \(\sum\rho^2\ll s^{8.45}L^{1/5}/\log X\) (eff. \(\theta=1.85\)) | **Claimed** [THEOREM]; beats A.4 by \(s^{0.075}\); **dominated by A.5.2−** at TZ |
-| Missing bilinear: \(\sum_p\rho(p)^2\ll s^{2m+1+\theta}/(X\log X)\) for some \(\theta<2\) | **[OPEN] Lemma A.5.2\***; any such \(\theta\) upgrades average to \(O(s^{m+\theta/2}/p)\) via CS |
-| Off-diagonal pair-vanishing structure (\(m=4\)) | **Partial** [THEOREM A.5.3−]: per-pair bound + Lam–Leung + resultant; averaged \(\mathrm{Off}\ll s^9/\log X\). **Warning (tool-validated):** at TZ edge this is only effective \(\theta=12/5=2.4>2\) — **Off alone cannot unlock Lemma A.5.2\*** (missing factor \(1/X\); §A.2 tool validation) |
-| Tail gcd mass \(\ll s^{8+9/20}\), i.e. avg \(\Omega_{(X,\infty)}^{(s)}(\gcd)=O(s^{\kappa})\) at \(\kappa=9/20<0.6\) | **Proved** [THEOREM A.5.3.6, tail max·sum]: the previously stated Conjecture A.5.3\* budget \(\kappa<0.6\) was already closed by MRSS \(\ell^\infty\) × height \(\ell^1\); reproduces \(\theta=1.85\) exactly. **Open** [CONJ A.5.3\*, recalibrated]: \(\kappa<9/20\); edge-useful bar \(\kappa<3/10\) (\(\theta<1.7\) beats A.5.2− at TZ). Empirics: tail incidence identically empty at \(s=16\); single pure-accident pair at \(s=32\) (\(\mathbb{Q}[x]\)-coprime for all twists) |
+| Exact identity \(E^+=\) Lam–Leung floor \(+\,T_{\mathrm{acc}}\) (\(=24s\cdot V_4\) generically) | **Claimed** [FACT-C / Lean] |
+| Two-fluid law: condensate + Poisson gas \(\sim s^{m-1}/(m!\,p)\) | **Claimed empirically** [FACT-C]; [CONJ] as a law |
+| Proved average \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^{m+1}/p)\) — only condensate threatens \(\varepsilon^*\) on average | **Claimed** [THEOREM §§A.4, A.7] |
+| Sharp gas law \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]\sim s^m/p\) | [CONJ A.5] |
+| Tail coincidences are unit resonances, not Poisson accidents (\(s\le64\)); census \(R(s)\sim s^{1.2}\) | **Claimed** [FACT-C]; algebraic half of unlock |
+| Ideal privacy (distinct odd ideals rarely share primes \(>X\)) | [CONJ A.5.3\*\* analytic half] |
+| Empirical BabyBear admissibility at \(b\in\{64,128,256\}\) | **Claimed** [FACT-C] |
+
+**Scaffolding (how close current tools get; details in §A).** Not the conceptual content — the exponent ladder measuring distance to A.5.
+
+| Claim | Status |
+|---|---|
+| Hybrid average via MRSS \(E^+\ll s^{49/20}L^{1/5}\) at TZ edge \(X=s^{12/5}\) | [THEOREM A.5.2−] |
+| Weak Off / max·sum forms (\(\kappa=9/20\), eff. \(\theta=1.85\)) | [THEOREM A.5.3.6]; open improvement \(\kappa<9/20\) |
+| Lemma A.5.2\* (bilinear \(\sum\rho^2\) with \(\theta<2\)) | **[OPEN]** |
 | Condensate-truncated \(\ell^\infty\) fiber bounds | **Open** — stated program |
-| Determining \(\delta^*\) (MCA / \(\mathcal{C}^{\equiv m}\)) | **Open** — out of scope for this note |
+| Coset / KKH ceiling packaging; \(\delta^*\) for MCA / \(\mathcal{C}^{\equiv m}\) | **Not claimed** — ABF26 / out of scope |
 
 ### 1.1 Notation aligned with ABF26 [FACT-L]
 
@@ -152,6 +162,8 @@ Extracted accidents are structureless (no torsion/subfield pattern), including t
 - **Gas:** Poisson accidents — rate \(s^{m-1}/(m!\,p)\); dominate \(\ell^2\) (energy, birthday).
 
 At admissibility scale \(s\approx\log p\), relations of weight \(m\lesssim\log p/\log\log p\) should be exactly forced. Gas fibers are \(O(1)\); **only the condensate threatens the \(\varepsilon^*\) budget**.
+
+**Unlock in one sentence [DERIV / FACT-C].** Shared large prime factors of the cyclotomic norms \(N(\alpha_\tau)\) are, through \(s=64\), **unit resonances** (same odd ideal up to Galois), not independent accidents — so the sharp average reduces to an algebraic census of resonances plus an analytic **ideal-privacy** axiom (§A.5.3). The MRSS / Thorner–Zaman / \(\kappa\)-\(\theta\) material in §A measures how far standard tools already reach; it is scaffolding around this split.
 
 ### 4.4 Falsifiable predictions
 
@@ -717,17 +729,29 @@ Findings. (a) **Growth**: \(R_{\mathrm{strict}}=18,69,166\), i.e. \(\log_s R\app
 
 (d) **Literature status (third-pass verification, `lit_verify_resonance_privacy.md`, 2026-07-17) [FACT-L].** No classification of cyclotomic integers of house \(\le4\) exists — the completed range is house \(<2\) (Robinson's Conjecture 1, resolved by Bajpai–Das–Kedlaya–Le–Lee–Leudière–Mello, [2510.20435](https://arxiv.org/abs/2510.20435), completing Cassels *J. Reine Angew. Math.* **238** (1969) up to \(\sqrt5\)) and Frobenius–Perron dimension \(\le76/33\approx2.30\) (Calegari–Morrison–Snyder, *Comm. Math. Phys.* **303** (2011), Thm 1.0.1) — so **this census appears to be the first enumeration of weight-4 sums up to unit/Galois equivalence in the \(\mathbb{Z}_2\)-tower**. The resonance units live in the circular-unit group, whose relation module is generated by conjugation + distribution relations (Bass, *Nagoya Math. J.* **27** (1966), Thm 1 — *not* Crelle/Annals) up to the Ennola 2-torsion (Ennola, *J. Number Theory* **4** (1972)); the known exotic Ennola relations require \(\ge3\) distinct odd primes in the conductor, so at pure 2-power conductor they are expected inactive [PLAUSIBLE] — the classification target is Bass-relations combinatorics only. Background \(h^+\) (Weber): \(=1\) unconditionally through conductor \(256\) (Miller, *Acta Arith.* **164** (2014), Thm 2.1; GRH through \(512\), Thm 2.2), and no prime \(<10^9\) divides any \(h_n\) (Fukuda–Komatsu, *Int. J. Number Theory* **7** (2011)) — identifying odd ideals with elements-up-to-units is safe at all computational scales used here. The privacy axiom's closest literature template remains BCZ \(\gcd(a^n-1,b^n-1)<e^{\varepsilon n}\) (*Math. Z.* **243** (2003)), with the mismatch (uniformity over the sparse family; prime ideals rather than rational gcds) recorded there; 2-parameter Zsygmondy-type theorems: confirmed absent.
 
+(e) **Bass-coordinate structure of the resonance units [FACT-C, `verify_bass_coords.py`, 2026-07-17].** Let \(\eta_a=(1-\zeta^a)/(1-\zeta)\), \(a\) odd, \(3\le a\le s/2-1\), be the Bass basis of circular units (\(=\) the full unit lattice at these conductors: Kummer index \(=h^+=1\), so *membership* is vacuous and the informative datum is coordinates). Every one of the \(18+69+166\) resonance units at \(s=16,32,64\) verifies **exactly** as
+\[
+u=\pm\zeta^j\prod_a\eta_a^{c_a},\qquad \|c\|_\infty\le2,
+\]
+and all but \(3\) have \(\|c\|_\infty\le1\) — including the \(k=15\) resonance whose power-basis coefficients are \(\sim10^{13}\): a *short Bass word with large expansion*. The \(\ell^1\)-length is **not** bounded (up to \(15=\mathrm{rank}\) at \(s=64\); median \(\approx3\)), so resonances are *coefficient-bounded*, not *length-bounded*, Bass words. Consequence: the census-scaling target is now fully explicit — count solutions of
+\[
+\alpha'=\pm\zeta^j\Bigl(\textstyle\prod_a\eta_a^{c_a}\Bigr)\pi^k\,\sigma_t(\alpha),\qquad c\in\{-2,\dots,2\}^{s/4-1},
+\]
+with \(\alpha,\alpha'\) non-forced weight-4 sums; [OPEN] to prove \(\|c\|_\infty=O(1)\) a priori (a house-≤4 rigidity statement: both sides have house \(\le4\), which should force near-cancellation of the log-vector \(\sum c_a\log|\eta_a|\) at every embedding) and to count.
+
 **Gauge-fixed restatement [DERIV].** The divisibility observable depends on \(\alpha_\tau\) only through its odd ideal \(\mathfrak{a}_\tau\); the full gauge group is \(\Gamma\) extended by unit multiplication and \(\pi\)-powers, so the natural state space is the multiset of odd ideals \(\{\mathfrak{a}\}\) with multiplicities \(w(\mathfrak{a})=\) resonance-class size. Then \(V=V_{\mathrm{res}}+V_{\mathrm{acc}}\) becomes: \(V_{\mathrm{res}}\) is algebraically determined by the weights \(w\) (bounded by the census scaling), and \(V_{\mathrm{acc}}\) is **ideal privacy** — distinct odd ideals rarely share good primes \(>X\) — the Zsygmondy-mirror statement, with classified-exception architecture exactly parallel to Bang–Zsygmondy/BHV for Lucas–Lehmer sequences. Conjecture A.5.3\*\* thus splits into a provable-looking algebraic half (census scaling \(R\ll s^{2+c}\), \(c<1\)) and a single analytic axiom (ideal privacy) that carries all the remaining risk.
 
 2. **Sparse eliminant below \(2^{O(s)}\) — closed negatively [DERIV].** Sparse-resultant / Sombra height bounds for univariate \(4\)-nomial pairs stay in the Hadamard class \(\log|R_v|=O(s)\) (calibration above); they do **not** reach \(s^{O(s/\log s)}\) or any \(o(s)\) log-height that would unlock \(\theta<2\) by itself.
 
 3. **Fourier double energy over \(p\equiv1(s)\):** estimate \(\sum_{p\in\mathcal{P}_X}p^{-2}\sum_{a,b\neq0}|S_p(a)|^4|S_p(b)|^4\) after condensate removal; no cancellation theorem available at \(X=s^{O(1)}\).
 
-**Status.** Lemma A.5.2\* with \(\theta=0\) (sharp) remains **[OPEN]**. Edge \(\theta=1.85\) is **proved** two equivalent ways (MRSS+CS per window; Thm A.5.3.6 on the tail) and equals A.5.3\* at \(\kappa=9/20\); it is dominated by Theorem A.5.2− in the edge sliver \(X\in[s^{12/5},s^{2.475}]\) and dominates above it. The recalibrated Conjecture A.5.3\* (\(\kappa<9/20\); edge-useful at \(\kappa<3/10\)) is the live route; by Lemma A.5.3.7 it reduces losslessly to the coincidence first moment \(V(X)\ll s^{3-\delta}\) (Conjecture A.5.3\*\*), which the \(s=64\) empirics split into two named components: counting unit resonances \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) (an algebraic problem; all observed coincidences are of this type) and excluding Poisson accidents (empirically absent through \(s=64\)). Heights alone (sparse resultants) and pointwise energy alone are both spent.
+**Status (conceptual first).** The live unlock is Conjecture A.5.3\*\*: coincidence mass \(V(X)=V_{\mathrm{res}}+V_{\mathrm{acc}}\) with \(V_{\mathrm{res}}\) from unit resonances (algebraic census; empirically \(R(s)\sim s^{1.2}\), \(V_{\mathrm{acc}}=0\) through \(s=64\)) and \(V_{\mathrm{acc}}\) from ideal privacy. Lemma A.5.2\* with \(\theta=0\) remains **[OPEN]**; that is the sharp gas law in bilinear clothing.
+
+**Status (scaffolding).** Edge \(\theta=1.85\) / \(\kappa=9/20\) is **proved** (MRSS+CS; Thm A.5.3.6) and does not beat A.5.2− at the TZ edge; open improvement needs \(\kappa<9/20\) (edge-useful \(\kappa<3/10\)). Heights and pointwise energy are spent. Exponent arithmetic belongs here, not in the abstract.
 
 ### A.6 Why this is the right first theorem
 
-(i) The physics skeleton transfers intact (factorial moments + Fourier → character/divisor sums); (ii) the unconditional half needs only *standard* analytic number theory (cyclotomic norms + Thorner–Zaman), avoiding open equidistribution at \(s=p^{o(1)}\); (iii) the sharp half isolates a single, clean, ensemble-anchored arithmetic conjecture (Conjecture A.5). It does **not** pin \(\delta^*\); it makes rigorous (on average, up to the exponent) the condensate/gas mechanism on which the §5 fiber conjecture rests. Higher factorial moments (full Poisson, breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\)) remain open, mirroring BCMN Part II.
+(i) An exact condensate/gas split (Lean identity) makes the mechanism rigorous without pinning \(\delta^*\); (ii) the proved average \(O(s^{m+1}/p)\) already says only the condensate threatens \(\varepsilon^*\) on average, using only cyclotomic norms + Thorner–Zaman; (iii) the sharp half isolates a *named* pair of problems — resonance census + ideal privacy — rather than a vague equidistribution wish. The exponent ladder in §A.5 is the yardstick of progress toward (iii), not the contribution itself. Higher factorial moments (full Poisson) remain open, mirroring BCMN Part II.
 
 ### A.7 Weight-\(m\) generalization [THEOREM]
 
