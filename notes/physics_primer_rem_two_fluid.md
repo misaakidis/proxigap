@@ -305,6 +305,8 @@ So accidents \(\Leftrightarrow\) \(p\) divides \(N(\alpha_\tau)\) (up to multipl
 
 Splitting of \(p\) in cyclotomic fields is the model case (reduces to \(p\bmod s\)). Effective versions control error terms; uniformity in families of extensions with large discriminant is the bottleneck for proving sharp equidistribution of prime factors of all \(N(\alpha_\tau)\) at once.
 
+**A.5.2 calibration (not Chebotarev).** The sharp-average gap is really a finite-integer problem: bound the collective \(\Omega\)-mass of \(\le s^m\) fixed norms among \(p\equiv1\pmod s\) in \((X,2X]\). Pointwise Chebotarev is out of range at \(X=s^{O(1)}\); the live attack is a bilinear count \(\sum_p\rho(p)\) (or \(\sum\rho^2\)) after orbit removal, with BMS-shaped sparse large sieves as the nearest toolshape. Konyagin’s pointwise \(E^+(\mu_s)\ll s^{5/2}\) only yields a hybrid \(\min(s^5/X,s^{5/2})\) — not the factor-\(s\) saving.
+
 ---
 
 # Part VI — The domain transfer, step by step
@@ -328,7 +330,7 @@ Us: random prime \(p\equiv1\pmod s\). Deterministic \(\alpha_\tau\), random divi
 ## Step 4 — First moment (done unconditionally, sharp conjecturally)
 
 Expand \(T_{\mathrm{acc}}\) via incidence with norms; bound \(\sum v_p(N(\alpha_\tau))\) using \(|N|\le m^{s/2}\) and count primes with Thorner–Zaman \(\Rightarrow\) \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^{m+1}/p)\).  
-Conjecture A.5 removes one factor \(s\).
+Conjecture A.5 / target A.5.2 removes one factor \(s\); hybrid Thm A.5.2− (MRSS \(E^+\ll s^{49/20}\)) saves \(s^{3/20}\) near the TZ edge — still not sharp. Missing input: Lemma A.5.2\* on \(\sum\rho(p)^2\).
 
 ## Step 5 — Higher moments (open)
 

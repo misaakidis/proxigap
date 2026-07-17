@@ -65,10 +65,7 @@ Executing the experiment BCHKS explicitly propose (§1.4.3): birthday tests at \
 ## 7. Open problems (final ranking) and proof strategies
 
 1. **[OPEN] Condensate-truncated ℓ∞ fiber bounds.** Fibers of (e₁,…,e_J) over C(μ_s, t) ≤ forced term + C(s,t)/q^J·2^{O(log q)}. Strategy: truncated second moment (subtract the forced fiber, prove decorrelation of the remainder); the single missing analytic input, isolated via the Borgs–Chayes–Pittel Fourier proof of local-REM universality, is Weyl-sum equidistribution of dilates t·μ_s *on average over t* — strictly weaker than the pointwise Bourgain-regime statements.
-2. **[CONJ A.5, precisely stated] Dyadic equidistribution of prime divisors of cyclotomic norms → sharp first moment.** Work with the always-integer T_acc = E⁺ − (3s²−3s) = 24s·V₄ (generically), not V₄ itself. **Ensemble-verified [FACT-C, `verify_avg_v4.py`]: E_p[T_acc] = s⁴/p·(1+o(1))** (and E_p[T_acc^{(6)}] = s⁶/p·(1+o(1))) over primes p ≡ 1 mod s. Via the incidence identity + Thorner–Zaman: **unconditional E_p[T_acc^{(m)}] = O(s^{m+1}/p) proved [THEOREM, §§A.4–A.7]**. The remaining gap is exactly the log-spreading factor s. **Conjecture A.5** (submission §A.5): for s=2^v, X ≥ s^{12/5+ε}, and non-forced τ,
-   Σ_{τ∈𝒯_nf} Ω_{(X,2X]}^{(s)}(N(α_τ)) = (1+o(1)) · (s/2) · Σ_{p≡1(s), X<p≤2X} s^m/p
-   (∼ (log 2) s^m / log X by Mertens),
-   where Ω_I^{(s)}(n) = Σ_{p∈I, p≡1(s)} v_p(n) and N(α_τ) = N_{ℚ(ζ_s)/ℚ}(Σ_k ζ^{i_k}). Corollary (assuming average sharpness of the incidence inequality): E_p[T_acc^{(m)}] = (1+o(1)) s^m / p. Attack routes (large sieve on the sparse family {N(α_τ)}; effective Chebotarev in degree-O(s) extensions of disc exp(O(s)); prime factors of short cyclotomic linear forms) are sketched in §A.5.1 — none currently reach the threshold. Full Poisson fluctuations remain open; breakdown at s_m(p)=(m!p)^{1/(m−1)}.
+2. **[CONJ A.5 / OPEN Lemma A.5.2\*] Dyadic equidistribution → sharp first moment.** Work with T_acc = E⁺ − (3s²−3s). **Ensemble-verified [FACT-C]:** E_p[T_acc] = s⁴/p·(1+o(1)) (and weight-6 likewise). **Unconditional E_p[T_acc^{(m)}] = O(s^{m+1}/p) [THEOREM, §§A.4–A.7].** Gap = log-spreading factor s. **Conjecture A.5** / weaker A.5.2 as in submission §A.5–A.5.2. **Status:** CS bridge [DERIV]; **Thm A.5.2− upgraded:** E_p[T_acc] ≪ min(s⁵/X, s^{49/20} log^{1/5}s) via Murphy–Rudnev–Shkredov–Shteinikov (s≤√p) — saves s^{3/20} at TZ edge (was s^{1/10} with Konyagin). **[OPEN] Lemma A.5.2\*:** ∑_{p∈P_X} ρ(p)² ≪ s^{2m+1+θ}/(X log X) for some θ<2 (ρ=#{τ: p|N(α_τ)}); any such θ ⇒ E_p[T_acc^{(m)}] = O(s^{m+θ/2}/p); θ=0 ⇒ sharp A.5.2. BMS / Baier–Zhao do **not** specialize to this display (roles-reversed), even though E⁺(P_X) is small. Pierce mismatch stands. Norm-factor probe `verify_A5_norms.py` through s=32 (spreading + small-p overweight); stop further empirics. Full Poisson still open. STARK-lane formula sweep: energy identity / Poisson \(V_m\) / \(\mathbb{E}[T_{\mathrm{acc}}]\sim s^4/p\) absent from surveyed ePrints (see §9).
 3. **[OPEN] Reduction completeness.** Extremal δ-clusters coset-structured, or direct quenched moments Σ_f Λ^t at t ~ n/log q.
 4. **[OPEN] Exact δ* within [Johnson, min(δ_LDC, §3 ceiling)]**; and the MCA/C^{≡m} lift (Crites–Stewart Thm 2 barrier).
 5. **[OPEN] Admissibility of deployed primes as a theorem** — the empirical program of §6 gives the data; the two-fluid law gives the mechanism; no technique yet bridges p^{o(1)} scales.
@@ -82,9 +79,10 @@ Executing the experiment BCHKS explicitly propose (§1.4.3): birthday tests at \
 ## 9. Reading queue / calibration (2026-07-17 web review)
 
 - [x] Arnon–Boneh–Fenzi 2026/680 (July 6 update): quantized KKH ceiling **already in App. C / §6.4** (antipodal table δ*≈0.492 at ρ=1/2); exact Λ(C^{≡m}) and MCA Def 4.3; do **not** claim ceiling packaging as new.
-- [ ] S-two whitepaper 2026/532 App. A.5 (formalized prime-field conjecture).
-- [ ] Fenzi–Sanso 2025/2197.
-- Concurrent prize work to cite, not duplicate: DeltaStar/ArkLib (Lean MCA decoupling); ePrint 2026/1432 (tiny positive MCA past Johnson).
+- [ ] S-two whitepaper 2026/532 App. A.5 (formalized prime-field conjecture: list/line-decodability to Elias radius; cites KK/KKH; no energy law).
+- [ ] Fenzi–Sanso 2025/2197 (extension-code list-size ⇒ ~10-bit cut for BabyBear/Goldilocks/KoalaBear).
+- Concurrent prize / FRI work to cite, not duplicate: DeltaStar/ArkLib (Lean MCA + **Lam–Leung antipodal census** for attack systems — closest condensate twin); ePrint 2026/1432 (tiny positive MCA past Johnson); ePrint 2026/858 (half-threshold CA; Poisson moments of *list size*, not \(V_m\)); ePrint 2026/861 (action–orbit on cyclic FRI domains).
+- **Formula sweep (honest absence).** No STARK/proximity ePrint found states \(E^+=3s^2-3s+24s\cdot V_4\), \(V_m\sim\mathrm{Poisson}(s^{m-1}/(m!\,p))\), or \(\mathbb{E}_p[T_{\mathrm{acc}}]\sim s^4/p\). Analogues: BCHKS Def 1.11 + §1.4.3 birthday *proposal* (we execute); KKH Lemma 1 cyclotomic-norm/resultant *injectivity* when \(p>s^{s/2}\) (wrong scale for STARK \(s\sim\log p\)); MRSS/Konyagin \(E^+(\mu_s)\) *upper bounds*; 858’s Poisson language on list size \(M\).
 
 **Submission path:** `submission_stark_prime_admissibility.md` — partial prize note on deployed-prime admissibility + two-fluid law (the live novelty after retiring KKH rediscoveries).
 
@@ -99,4 +97,5 @@ Executing the experiment BCHKS explicitly propose (§1.4.3): birthday tests at \
 - `proximity_prize_session_archive.md` — full lab notebook: derivations, diffs (§14), two-fluid development (§15), chronology including retracted claims.
 - `proximity_prize_note.md` — earlier compact note (partially superseded; see §8 here).
 - `reproduce.py` — all computations: entropy tables, energies, relation counts, birthday tests, V₄/V₆ enumerations, Poisson-law scans across 12 primes. Pure Python/NumPy/mpmath, no network.
+- `verify_avg_v4.py`, `verify_birthday.py`, `verify_A5_norms.py` — ensemble \(T_{\mathrm{acc}}\), birthday CIs, A.5 dyadic \(\Omega\)-mass probe.
 - `Proxigap/EnergyIdentity.lean` — mechanized energy identity \(E^+=3s^2-3s+24s\cdot V_4\) (builds; 0 `sorry`).

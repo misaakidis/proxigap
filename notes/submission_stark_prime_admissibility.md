@@ -37,8 +37,28 @@ This is a **partial** prize contribution: evidence and mechanism for BCHKS Conje
 | Unconditional average bound \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^5/p)\) | **Claimed** [THEOREM, §A.4] |
 | Weight-\(m\) bound \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^{m+1}/p)\) | **Claimed** [THEOREM, §A.7] |
 | Sharp average \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=(1{+}o(1))s^m/p\) | [CONJ A.5, ensemble-anchored]; reduces to dyadic equidistribution of prime divisors of \(N(\alpha_\tau)\) |
+| Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,s^{49/20}L^{1/5})\) | **Claimed** [THEOREM A.5.2−]; saves \(s^{3/20}\) at TZ edge (MRSS) — not sharp |
+| Missing bilinear: \(\sum_p\rho(p)^2\ll s^{2m+1+\theta}/(X\log X)\) for some \(\theta<2\) | **[OPEN] Lemma A.5.2\***; any such \(\theta\) upgrades average to \(O(s^{m+\theta/2}/p)\) via CS |
 | Condensate-truncated \(\ell^\infty\) fiber bounds | **Open** — stated program |
 | Determining \(\delta^*\) (MCA / \(\mathcal{C}^{\equiv m}\)) | **Open** — out of scope for this note |
+
+### 1.1 Notation aligned with ABF26 [FACT-L]
+
+We use the prize paper’s symbols so that the grand challenges above are unambiguous. All MCA/CA notions are with respect to the family of **affine lines** \(L=\{f_1+\gamma f_2\}_{\gamma\in\mathbb{F}}\) in \(\mathbb{F}^n\) (ABF26 §4.1). Lean spellings: `Proxigap/Code.lean`, `Proxigap/Agreement.lean`.
+
+| Symbol | ABF26 | Meaning (one line) |
+|---|---|---|
+| \(\mathrm{RS}[\mathbb{F},\mathcal{L},k]\) | Def 2.11 | Reed–Solomon: evaluations of \(\deg<k\) polynomials on domain \(\mathcal{L}\) |
+| \(\mathcal{C}^{\equiv m}\) | Def 2.9 | \(m\)-**interleaved** code: words \(\iota\to\mathbb{F}^m\) whose \(m\) rows each lie in \(\mathcal{C}\) |
+| \(\lvert\Lambda(\mathcal{C},\delta,f)\rvert\) | Def 2.8 | number of codewords of \(\mathcal{C}\) within relative distance \(\delta\) of \(f\) |
+| \(\lvert\Lambda(\mathcal{C},\delta)\rvert\) | Def 2.8 | \(\max_f\lvert\Lambda(\mathcal{C},\delta,f)\rvert\) (list-size bound) |
+| \(\varepsilon_{\mathrm{ca}}(\mathcal{C},\delta_{\mathrm{fld}},\delta_{\mathrm{int}})\) | Def 4.1 | correlated-agreement error (fraction of \(\gamma\) close at \(\delta_{\mathrm{fld}}\) while the pair is far at \(\delta_{\mathrm{int}}\) on \(\mathcal{C}^{\equiv 2}\)) |
+| \(\varepsilon_{\mathrm{mca}}(\mathcal{C},\delta)\) | **Def 4.3** | **mutual** correlated-agreement error: fraction of \(\gamma\) for which some agreement set \(S\) with \(\lvert S\rvert\ge(1-\delta)n\) makes \(f_1+\gamma f_2\) agree with \(\mathcal{C}\) on \(S\), but the pair \((f_1,f_2)\) does **not** agree with \(\mathcal{C}^{\equiv 2}\) on \(S\) |
+| \(\varepsilon^*\) | prize | soundness budget; we take \(\varepsilon^*=2^{-128}\) |
+
+**Relations (ABF26):** \(\varepsilon_{\mathrm{pg}}\le\varepsilon_{\mathrm{ca}}\le\varepsilon_{\mathrm{mca}}\). The grand MCA challenge asks for the largest \(\delta^*_{\mathcal{C}}\) with \(\varepsilon_{\mathrm{mca}}(\mathcal{C},\delta^*_{\mathcal{C}})\le\varepsilon^*\); the grand list challenge asks the same for \(\lvert\Lambda(\mathcal{C}^{\equiv m},\delta^*)\rvert\le\varepsilon^*\cdot\lvert\mathbb{F}\rvert\).
+
+**Notational firewall.** BCHKS **admissibility** \((q,a,b)\) (Def 1.11; our §2–§3) is an additive-combinatorial property of a multiplicative subgroup of \(\mathbb{F}_q^*\). It is an *input* to proximity-gap / CA analyses, **not** a synonym for \(\varepsilon_{\mathrm{mca}}\) or \(\Lambda\). This note bounds and measures admissibility / the relation spectrum of \(\mu_s\); it does **not** claim a value of \(\delta^*\) for Def 4.3 or for \(\mathcal{C}^{\equiv m}\).
 
 ---
 
@@ -272,17 +292,162 @@ By Mertens in the progression \(p\equiv1\pmod s\) (under Thorner–Zaman), the r
 \]
 equivalently \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=(1+o(1))s^m/p\). In particular \(\mathbb{E}_p[T_{\mathrm{acc}}]=(1+o(1))s^4/p\) and \(\mathbb{E}_p[V_4]=(1+o(1))s^3/(24p)\). This is the deterministic analogue of BCMN's first-moment step \(\mathbb{E}[N(t)]\to t\), and is the sole missing input for the sharp average law.
 
-#### A.5.1 Attack sketch (not a proof)
+#### A.5.1 Attack sketch and literature calibration (corrected; not a proof)
 
-What would suffice, and where standard tools stop:
+**Finite-integer formulation (honest shape of A.5).** For each fixed \(s=2^v\), the family \(\{N(\alpha_\tau):\tau\in\mathcal{T}_{\mathrm{nf}}\}\) is a **finite multiset of ordinary integers** (at most \(s^m\) many, each of height \(\le m^{s/2}\)) living in the **single** cyclotomic field \(\mathbb{Q}(\zeta_s)\). Conjecture A.5 is equidistribution of the \(\Omega\)-mass of that fixed multiset among primes \(p\equiv1\pmod s\) across the \(\asymp s\) dyadic windows in \([2,m^{s/2}]\). It is **not** a statement about a tower of number fields with \(\mathrm{disc}\to\infty\).
 
-1. **Large-sieve / bilinear forms.** Conjecture A.5 is an averaged statement \(\sum_{\tau}\sum_{X<p\le2X,\,p\equiv1(s)}v_p(N(\alpha_\tau))\). After removing the \(v_p\ge 2\) contribution (negligible: \(\sum_p(\log N)/p^2\ll s^m/X\)), it reduces to counting pairs \((\tau,p)\) with \(p\parallel N(\alpha_\tau)\). A large-sieve inequality for the sparse sequence of integers \(\{N(\alpha_\tau)\}\) in residue classes mod \(q\le Q\), or a bilinear estimate for \(\sum_\tau\sum_p\mathbf{1}_{p\mid N(\alpha_\tau)}\), would give the dyadic restriction. The obstruction is sparsity: only \(\le s^m\) integers, each of size up to \(m^{s/2}\), with massive algebraic dependence (many \(\tau\) yield associate or Galois-conjugate norms).
+**Pierce mismatch [FACT-L].** Pierce–Turnage-Butterbaugh–Wood (*Inventiones*; arXiv 1709.09637) prove effective Chebotarev for *almost all* fields in families with **varying** discriminant, fixed degree, and controlled Galois group. That hypothesis does **not** match A.5: here the field is fixed and only a finite list of integers varies. Earlier drafts wrongly ranked Pierce as the preferred route because A.5 is \(\ell^1\) in \(\tau\); the \(\ell^1\) average is over tuples/norms, not over fields. Pierce remains thematically adjacent but is **not** an on-diagonal tool for A.5.
 
-2. **Effective Chebotarev.** For fixed \(\tau\), \(p\mid N(\alpha_\tau)\) with \(p\equiv1\pmod s\) means some degree-one prime of \(\mathbb{Z}[\zeta_s]\) above \(p\) divides \(\alpha_\tau\), i.e. a Chebotarev condition in a ray class field (or in \(\mathbb{Q}(\zeta_s)(\sqrt[d]{\alpha_\tau})\) after clearing content). An effective Chebotarev error of size \(o\bigl(X/(\varphi(s)\log X)\bigr)\) uniformly for the \(\le s^m\) extensions of degree \(O(s)\) and discriminant \(\exp(O(s\log m))\) would sum to the main term. Lagarias–Odlyzko / Serre-type bounds require a zero-free region whose width depends on \(\log|\mathrm{disc}|\asymp s\log m\); at the theorem's threshold \(X\ge s^{12/5+\varepsilon}\) this is far past the unconditional range. GRH restores square-root cancellation per field but still leaves a union bound of size \(s^m\cdot\sqrt{X}\log(|\mathrm{disc}|X)\), which overwhelms \(\#\{p\equiv1(s)\}X\) unless \(m\) is tiny.
+What would suffice, where standard tools stop:
 
-3. **Prime factors of sparse cyclotomic integers.** The family \(\{\alpha_\tau\}\) is a short linear form in roots of unity — close in spirit to results on prime factors of \(\Phi_n(a)\), aurifeuillian factorizations, and norm-form values. Existing theorems control either fixed degree and large height, or height \(X^{o(1)}\) with degree growing slowly; here degree \(\varphi(s)=s/2\) and height \(m^{O(1)}\) grow together with \(s=\Theta(\log X)\) in the cryptographic regime. No off-the-shelf theorem covers this diagonal.
+0. **Preferred intermediate: large sieve / Turán–Kubilius on the finite sequence \(\{N(\alpha_\tau)\}\).** After discarding \(v_p\ge 2\) (negligible), A.5 is a count of pairs \((\tau,p)\) with \(p\parallel N(\alpha_\tau)\) and \(p\equiv1\pmod s\). Kowalski’s large-sieve / “sieve for Frobenius” framework, Turán–Kubilius for additive functions on sparse sets, and Bombieri–Vinogradov-type theorems for *sparse moduli* (Baier–Zhao; multivariate / norm-form moduli, e.g. arXiv 2110.13257) are the classical tools for spreading prime factors of a fixed finite (or slowly growing) integer sequence. Obstruction: sparsity + Galois dependence (many associate / orbit-duplicate norms). A bilinear upper bound \(\sum_\tau\sum_p\mathbf{1}_{p\mid N(\alpha_\tau)}=O(s^m/\log X)\) already upgrades Theorems A.4–A.7 to the sharp \(O(s^m/p)\) without the full main-term constant of A.5 — **this is the highest-leverage near-term theorem**.
 
-4. **What is not needed.** Pointwise equidistribution for every \(\tau\) is stronger than necessary: the conjecture asks only for the \(\ell^1\) average over \(\tau\). Squarefree sieving and the contribution of \(p\le s^{O(1)}\) are routine. The ensemble (§A.2) already calibrates the main-term constant.
+1. **Pointwise effective Chebotarev — quantitatively out of range.** For fixed \(\tau\), \(p\mid N(\alpha_\tau)\) with \(p\equiv1\pmod s\) is a Chebotarev condition in an extension of degree \(O(s)\) and \(\log|\mathrm{disc}|\asymp s\log m\). Thorner–Zaman (*Algebra Number Theory* 2019) improve Lagarias–Odlyzko uniformly, but still require \(x\) larger than a power of the discriminant (roughly \(\exp(\Omega(s))\) here). At the gas-theorem threshold \(X\ge s^{12/5+\varepsilon}\) this is far too large. GRH + union bound over \(s^m\) fields still swamps \(\#\{p\equiv1(s)\text{ in }[X,2X]\}\) unless \(m\) is tiny. **Conclusion:** do not attempt A.5 one \(\tau\) at a time.
+
+2. **Norm forms / \(\Phi_n(a)\) prime factors — nearby but not on-diagonal.** Results on greatest prime factors of \(n^2+1\), incomplete norm forms, and \(\Phi_n(a)\) control either fixed degree and large height, or slowly growing degree. Our diagonal — degree \(\varphi(s)=s/2\) and height \(m^{O(1)}\) with \(s=\Theta(\log X)\) at crypto scales — is not covered off the shelf.
+
+3. **What the 2024–2026 additive-combinatorics wave does *not* give.** Recent work on additive decompositions of multiplicative subgroups, shifted subgroups, and energy distribution in \(\mathbb{F}_p\) (Sárközy-type; arXiv 2602.01781, etc.) and on degrees of fields generated by short cyclotomic integers (arXiv 2508.16732) is thematically adjacent but does **not** prove dyadic equidistribution of \(N(\alpha_\tau)\) among \(p\equiv1\pmod s\). No ePrint in the prize lane (ABF/KKH/BCHKS/MCA) addresses A.5. **No paper currently proves A.5.**
+
+4. **What is not needed.** Pointwise equidistribution for every \(\tau\); full Poisson (higher factorial moments). Squarefree sieving and \(p\le s^{O(1)}\) are routine. The ensemble (§A.2) already calibrates the main-term constant.
+
+**Empirical probe [FACT-C, `verify_A5_norms.py`].** Factor every non-forced weight-4 norm; histogram \(\Omega\)-mass on \(p\equiv1\pmod s\) by dyadic bucket. Compare fractions to the Mertens shape \(\propto\sum_{p\equiv1(s),\,p\in I}1/p\) on occupied windows (not flat-in-\(\log\)).
+
+| \(s\) | non-forced | \(\Omega\)-mass | occupied windows (obs; obs/Mertens) | notes |
+|---:|---:|---:|---|---|
+| 8 | 3928 | 512 | \([16,32)\colon0.75\) (\(1.06\times\)); \([32,64)\colon0.25\) (\(0.85\times\)) | close to Mertens; \(<0.01\)s |
+| 16 | 64816 | 36352 | \([16,32)\colon0.73\) (\(1.30\times\)); \([64,128)\colon0.17\) (\(0.92\times\)); \([128,256)\colon0.014\) (\(0.16\times\)); \([256,512)\colon0.085\) (\(0.53\times\)) | no \(p\equiv1(16)\) in \([32,64)\); excess at \(p=17\); \(0.09\)s |
+| 32 | 1045600 | 753664 | \([64,128)\colon0.18\) (\(1.22\times\)); \([128,256)\colon0.076\) (\(1.03\times\)); \([256,512)\colon0.19\) (\(1.47\times\)); \([512,1024)\colon0.18\) (\(1.76\times\)); \([1024,2048)\colon0.090\) (\(1.16\times\)); \([2048,4096)\colon0.12\) (\(1.63\times\)); \([4096,8192)\colon0.065\) (\(0.97\times\)); then underweight through \(2^{18}\); sparse tail \([2^{24},2^{25})\colon0.0027\) (\(0.07\times\)) | 13 occupied windows; max obs/Mertens \(1.76\times\); small-\(p\) overweight persists; \(\approx 52\)s |
+
+Mass is **not** collapsed into a single window of width \(\log|N|\sim s\) (crude bound defeated). Spreading improves with \(s\), but the histogram is not flat-Mertens: small primes carry excess \(\Omega\)-mass (obs/Mertens up to \(1.3\times\) at \(s=16\), \(1.76\times\) at \(s=32\)). Treat as weak positive evidence for spreading; further empirics are lower leverage than proving the §A.5.2 large-sieve upper bound.
+
+#### A.5.2 Weaker target: large-sieve upper bound [OPEN; rigorous sketch + partial results]
+
+**Goal.** Prove
+\[
+\sum_{\tau\in\mathcal{T}_{\mathrm{nf}}}\Omega_{(X,2X]}^{(s)}\!\bigl(N(\alpha_\tau)\bigr)
+\;=\;
+O\!\Bigl(\frac{s^m}{\log X}\Bigr)
+\]
+uniformly for \(s=2^v\), even \(m\ge4\), \(X\ge s^{12/5+\varepsilon}\). Combined with the incidence identity this upgrades Theorems A.4–A.7 from \(O(s^{m+1}/p)\) to the sharp \(O(s^m/p)\) (losing only the main-term constant of Conjecture A.5).
+
+##### Quantities [DERIV]
+
+Fix even \(m\ge4\), \(s=2^v\), and a dyadic window \((X,2X]\) with \(X\ge s^{12/5+\varepsilon}\). Write \(\mathcal{P}_X:=\{p\in(X,2X]:p\equiv1\pmod s\}\) and
+\[
+\begin{aligned}
+S_\Omega&:=\sum_{\tau\in\mathcal{T}_{\mathrm{nf}}}\Omega_{(X,2X]}^{(s)}\!\bigl(N(\alpha_\tau)\bigr)
+=\sum_{p\in\mathcal{P}_X}\sum_{\tau\in\mathcal{T}_{\mathrm{nf}}}v_p\!\bigl(N(\alpha_\tau)\bigr),\\
+S_1&:=\sum_{p\in\mathcal{P}_X}\rho(p),\qquad
+\rho(p):=\#\{\tau\in\mathcal{T}_{\mathrm{nf}}:p\mid N(\alpha_\tau)\}.
+\end{aligned}
+\]
+Always \(S_1\le S_\Omega\). The crude bound of Theorems A.4–A.7 is \(S_\Omega\le s^m\cdot\tfrac{s\log m}{2\log X}=O(s^{m+1}/\log X)\). Target: \(S_\Omega=O(s^m/\log X)\).
+
+**Lemma (incidence comparison) [DERIV].** For each \(p\in\mathcal{P}_X\), writing \(\#\{\mathfrak{p}\mid p:\alpha_\tau\in\mathfrak{p}\}\) for the count of degree-one primes above \(p\),
+\[
+\tfrac{s}{2}\,T_{\mathrm{acc}}^{(m)}(\mu_s,p)
+=\sum_{\tau\in\mathcal{T}_{\mathrm{nf}}}\#\{\mathfrak{p}\mid p:\alpha_\tau\in\mathfrak{p}\}.
+\]
+Hence \(\tfrac{2}{s}\rho(p)\le T_{\mathrm{acc}}^{(m)}(p)\le\rho(p)\) whenever every contributing zero is simple at every \(\mathfrak{p}\mid p\) (so \(\#\{\mathfrak{p}:\alpha_\tau\in\mathfrak{p}\}\in\{0,1\}\) for \(\tau\in\mathcal{T}_{\mathrm{nf}}\)); in general
+\[
+T_{\mathrm{acc}}^{(m)}(p)\le\tfrac{2}{s}\sum_{\tau\in\mathcal{T}_{\mathrm{nf}}}v_p\!\bigl(N(\alpha_\tau)\bigr),
+\]
+and summing over \(\mathcal{P}_X\) yields \(\sum_{p\in\mathcal{P}_X}T_{\mathrm{acc}}^{(m)}\le\tfrac{2}{s}\,S_\Omega\). Thus \(S_\Omega=O(s^m/\log X)\) upgrades the theorems to \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^m/p)\). Conversely, under average simplicity of zeros one has \(S_\Omega\asymp\sum_p T_{\mathrm{acc}}^{(m)}\) up to the factor \(s/2\), so A.5.2 is essentially equivalent to the sharp \(O()\) first moment (not merely a convenient reformulation).
+
+**Lemma (orbit / associate removal) [DERIV].** The map \(\tau\mapsto|N(\alpha_\tau)|\) is invariant under the action of
+\[
+\Gamma:=(\mathbb{Z}/s\mathbb{Z})\rtimes(\mathbb{Z}/s\mathbb{Z})^\times
+\]
+by translations \(\tau\mapsto\tau+(a,\ldots,a)\) and Galois scalings \(\tau\mapsto u\tau\) (\(|\Gamma|=s\cdot\varphi(s)=s^2/2\)). Let \(\mathcal{R}\) be a set of orbit representatives in \(\mathcal{T}_{\mathrm{nf}}\). Then \(|\mathcal{R}|\ge|\mathcal{T}_{\mathrm{nf}}|/|\Gamma|\) on free orbits and
+\[
+S_\Omega=\sum_{\rho\in\mathcal{R}}|\Gamma\cdot\rho|\,\Omega_{(X,2X]}^{(s)}\!\bigl(N(\alpha_\rho)\bigr)\le\tfrac{s^2}{2}\sum_{\rho\in\mathcal{R}}\Omega_{(X,2X]}^{(s)}\!\bigl(N(\alpha_\rho)\bigr).
+\]
+Orbit collapse removes multiplicity but does **not** by itself save the log-spreading factor \(s\): applying the crude bound on \(\mathcal{R}\) recovers the same \(O(s^{m+1}/\log X)\).
+
+**Lemma (squarefree reduction; honest range) [DERIV].** For each \(\tau\), \(\sum_{p\in\mathcal{P}_X}(v_p(N(\alpha_\tau))-1)_+\le\log|N(\alpha_\tau)|/\log X\). Summing over \(\tau\) therefore bounds the excess \(S_\Omega-S_1\) by the same crude \(O(s^{m+1}/\log X)\) as Theorems A.4–A.7 — **not** negligible relative to the target \(O(s^m/\log X)\). In the much larger range \(X\ge m^{s/4}\) one has \(p^2\nmid N(\alpha_\tau)\) automatically for all \(p>X\), hence \(S_\Omega=S_1\); that range is far beyond Thorner–Zaman. Conclusion: either bound \(S_\Omega\) directly, or prove \(S_1=O(s^m/\log X)\) *and* a matching excess bound of the same strength.
+
+**Lemma (negative: maximal \(\Omega^{(s)}\) does not help) [DERIV].** For \(n\le Y:=m^{s/2}\), the maximal order of \(\Omega^{(s)}(n)=\sum_{p\equiv1(s)}v_p(n)\) is \(\asymp(\log Y)/\log(s\log Y)\asymp s/\log s\), obtained by taking the product of the smallest primes \(\equiv1\pmod s\) (AP prime theorem: \(\sum_{p\le z,\,p\equiv1(s)}\log p\sim z/\varphi(s)\)). At the theorem threshold \(\log X\asymp\log s\) one has \(\log Y/\log X\asymp s/\log s\) as well, so replacing \(\log|N|/\log X\) by \(\omega^{(s)}(N)\) does **not** improve the exponent in Theorems A.4–A.7.
+
+##### Detection [DERIV]
+
+For \(p\in\mathcal{P}_X\), \(p\) splits completely in \(\mathbb{Q}(\zeta_s)\) and \(\mathbb{Z}[\zeta_s]/(p)\cong\prod_{\mathfrak{p}\mid p}\mathbb{F}_p\). Fix a primitive \(s\)-th root \(\omega\in\mathbb{F}_p\). Then
+\[
+p\mid N(\alpha_\tau)\iff\exists\,u\in(\mathbb{Z}/s\mathbb{Z})^\times:\ \sum_{k=1}^m\omega^{u i_k}=0.
+\]
+Detecting a single vanishing by additive characters,
+\[
+\mathbf{1}_{\sum_k x_k=0}=\frac1p\sum_{a\in\mathbb{F}_p}e_p\!\Bigl(a\sum_k x_k\Bigr),
+\]
+and summing over embeddings / Galois scalings recovers the standard Fourier formula
+\[
+R_m(\mu_s,p)=\frac1p\sum_{a\in\mathbb{F}_p}\Bigl|\sum_{j=0}^{s-1}e_p(a\omega^j)\Bigr|^m=\frac{s^m}p+\frac1p\sum_{a\neq0}|S_p(a)|^m.
+\]
+The gas \(T_{\mathrm{acc}}^{(m)}\) is *not* the \(a=0\) term (that is \(s^m/p\)); the Lam–Leung condensate is carried by the nontrivial sums \(S_p(a)\). Equivalently, A.5.2 asks for control of \(\sum_{p\in\mathcal{P}_X}T_{\mathrm{acc}}^{(m)}(p)\) after the condensate has been subtracted from \(R_m\). Detecting \(p\mid N(\alpha_\tau)\) as a rational integer via \(p^{-1}\sum_k e_p(k N(\alpha_\tau))\) misses the splitting multiplicity \(\varphi(s)=s/2\) and is the wrong expansion for the main term.
+
+##### Where Cauchy–Schwarz / BMS enter [DERIV, not a theorem]
+
+**Second-moment identity.** \(\sum_{p\in\mathcal{P}_X}\rho(p)^2=\sum_{\tau,\tau'\in\mathcal{T}_{\mathrm{nf}}}\Omega_{(X,2X]}^{(s)}\bigl(\gcd(N(\alpha_\tau),N(\alpha_{\tau'}))\bigr)\). Cauchy–Schwarz gives
+\[
+S_1^2\le\#\mathcal{P}_X\cdot\sum_{p\in\mathcal{P}_X}\rho(p)^2.
+\]
+Under Thorner–Zaman, \(\#\mathcal{P}_X\sim 2X/(s\log X)\). From \(T_{\mathrm{acc}}\le\rho\le\tfrac{s}{2}T_{\mathrm{acc}}\) (union bound over the \(\varphi(s)\) embeddings) and the sharp size \(T_{\mathrm{acc}}\asymp s^m/p\), one has \(\rho(p)\asymp s^{m+1}/(2p)\), hence
+\[
+\sum_{p\in\mathcal{P}_X}\rho(p)^2\asymp\frac{s^{2m+1}}{X\log X},
+\]
+and CS recovers \(S_1\asymp s^m/\log X\). Off-diagonal pairs \((\tau,\tau')\) not in the same \(\Gamma\)-orbit contribute through large common prime factors of two distinct norm values — the arithmetic content of Lemma A.5.2\* below.
+
+**Proposition (CS bridge) [DERIV].** Assume \(S_\Omega=S_1+O(s^{m+\theta/2}/\log X)\) (e.g. squarefree in range \(X\ge m^{s/4}\), or a matching excess bound). If
+\[
+\sum_{p\in\mathcal{P}_X}\rho(p)^2\ll\frac{s^{2m+1+\theta}}{X\log X}
+\]
+for some fixed \(\theta<2\), then \(S_1\ll s^{m+\theta/2}/\log X\) and therefore
+\[
+\mathbb{E}_{p\in\mathcal{P}_X}\bigl[T_{\mathrm{acc}}^{(m)}\bigr]=O\!\Bigl(\frac{s^{m+\theta/2}}{X}\Bigr).
+\]
+In particular \(\theta=0\) yields the sharp \(O(s^m/p)\) (losing only A.5’s main-term constant). The trivial estimate \(\sum\rho^2\le\max\rho\cdot S_1\) with \(\rho\ll s\cdot E^+(\mu_s)\ll s^{69/20}L^{1/5}\) (MRSS below) only recovers a \(s^{o(1)}\) improvement near the TZ edge — the same quality as Theorem A.5.2−, not a uniform factor-\(s\) saving.
+
+**Baker–Munsch–Shparlinski (roles-reversed; no special case).** BMS (*Mathematika* 2022; arXiv:2103.12659) bound large-sieve constants for *sparse moduli* by the additive energy of the modulus sequence. The set \(\mathcal{P}_X\subset\{p\equiv1(s)\}\) does have small additive energy (primes in a short interval / AP), so BMS applies on that side — but it sieves a coefficient sequence \((a_n)_{n\le N}\) against moduli in \(\mathcal{P}_X\), i.e. an interval (or dense set) of integers. Our object is the dual sparse list \(\{N(\alpha_\tau)\}\) of size \(\le s^m\). **No theorem in BMS (nor Baier–Zhao / Halupczok–Munsch) specializes to Lemma A.5.2\*:** low \(E^+(\mathcal{P}_X)\) is necessary for their shape of inequality but does not bound \(\sum_p\rho(p)^2\) for a fixed cyclotomic-norm multiset. The dual Fourier picture lands back on \(\sum_p p^{-1}\sum_{a\neq0}|S_p(a)|^m\).
+
+**Baier–Zhao / Halupczok–Munsch.** Sparse-moduli BV / incomplete-norm-form large sieves control primes in APs to polynomial moduli — roles reversed vs. A.5.2.
+
+##### What is unconditional vs what needs a new lemma
+
+| Claim | Status |
+|---|---|
+| Incidence comparison \(T_{\mathrm{acc}}\leftrightarrow S_\Omega\); orbit lemma; squarefree honesty; max-\(\Omega^{(s)}\) negative; CS bridge | **Proved** [DERIV] above |
+| Crude \(S_\Omega=O(s^{m+1}/\log X)\) | **Proved** [THEOREM A.4–A.7] |
+| Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,\,s^{49/20}L^{1/5})\) via MRSS \(E^+(\mu_s)\ll s^{49/20}\log^{1/5}s\) for \(s\le\sqrt{p}\) | **Proved** [THEOREM A.5.2−] below — saves \(s^{3/20}\) at TZ edge; does **not** reach \(O(s^4/p)\) |
+| Lemma A.5.2\* (display below): \(\sum\rho^2\ll s^{2m+1+\theta}/(X\log X)\), some \(\theta<2\) | **[OPEN]** — single missing input; \(\theta=0\) \(\Rightarrow\) sharp A.5.2 |
+| \(S_\Omega=O(s^m/\log X)\) | **Open** — equivalent to A.5.2; follows from Lemma A.5.2\* with \(\theta=0\) |
+
+**Theorem A.5.2− (hybrid first moment, \(m=4\)) [THEOREM].** Fix \(s=2^v\), \(\varepsilon>0\), and \(X\ge s^{12/5+\varepsilon}\). Then \(s\le\sqrt{X}\) (in fact \(s=o(\sqrt{X})\)), so Murphy–Rudnev–Shkredov–Shteinikov (arXiv:1712.00410, Thm 3 / Cor. for subgroups) gives
+\[
+E^+(\mu_s,p)\ll s^{49/20}\log^{1/5}s\qquad(s\le\sqrt{p}),
+\]
+hence \(T_{\mathrm{acc}}(\mu_s,p)\le E^+(\mu_s,p)\ll s^{49/20}L^{1/5}\) with \(L=\log s\). (The older Konyagin / Heath–Brown–Konyagin bound \(E^+\ll s^{5/2}\) for \(s\le p^{2/3}\) is weaker in this range.) Averaging over \(\mathcal{P}_X\) and combining with Theorem A.4,
+\[
+\mathbb{E}_{p\in\mathcal{P}_X}\bigl[T_{\mathrm{acc}}(\mu_s,p)\bigr]
+\ll\min\Bigl(\frac{s^5}{X},\,s^{49/20}\log^{1/5}s\Bigr).
+\]
+The two bounds cross at \(X\asymp s^{51/20}/L^{1/5}\). At the Thorner–Zaman edge \(X=s^{12/5}=s^{48/20}\) this is \(O(s^{49/20}L^{1/5})\) vs crude \(O(s^{13/5})=O(s^{52/20})\), a factor \(s^{3/20}/L^{1/5}\) — strictly better than the previous Konyagin hybrid’s \(s^{1/10}\), but still far from the sharp \(O(s^4/X)=O(s^{8/5})\). For \(X\ge s^{51/20}\) the divisor bound of §A.4 dominates. No analogous hybrid closes the factor-\(s\) gap uniformly in \(X\).
+
+**Lemma A.5.2\* (bilinear divisor energy; missing) [OPEN].** Fix even \(m\ge 4\), \(s=2^v\ge 4\), \(\varepsilon>0\), and \(X\ge s^{12/5+\varepsilon}\). With \(\mathcal{P}_X\) and \(\rho(p)\) as above, there exists a fixed \(\theta<2\) such that
+\[
+\boxed{\sum_{p\in\mathcal{P}_X}\rho(p)^2\ll\frac{s^{2m+1+\theta}}{X\log X}.}
+\]
+*Target strength:* \(\theta=0\) matches the conjectural size and, by the CS bridge, yields A.5.2 (\(S_1=O(s^m/\log X)\), hence \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^m/p)\)). *Any* \(\theta<2\) already improves Theorems A.4–A.7 to \(O(s^{m+\theta/2}/p)\). *Hypotheses:* only \(s=2^v\), \(p\equiv1\pmod s\) in a TZ-admissible dyadic window; no GRH. *Equivalent forms:* the same bound for \(\sum_p T_{\mathrm{acc}}^{(m)}(p)^2\) (since \(T_{\mathrm{acc}}\asymp_{s}\rho\)); or a matching off-diagonal estimate \(\sum_{\tau\not\sim_\Gamma\tau'}\Omega_{(X,2X]}^{(s)}(\gcd(N(\alpha_\tau),N(\alpha_{\tau'})))\ll s^{2m+1+\theta}/(X\log X)\).
+
+*Literature check.* BMS / Baier–Zhao / Halupczok–Munsch do **not** imply the display for \(\rho\) built from \(\{N(\alpha_\tau)\}\), even though \(E^+(\mathcal{P}_X)\) is small. Pointwise Chebotarev and classical Turán–Kubilius likewise fail at \(X=s^{O(1)}\) (cf. §A.5.1). No special case is currently citable.
+
+**Tiny \(\rho\)-sanity check [FACT-C].** Ordered non-forced weight-4 tuples, \(\rho(p)=\#\{\tau:p\mid N(\alpha_\tau)\}\) over \(p\equiv1\pmod s\): \(s=8\) gives \(\sum\rho=512\), \(\sum\rho^2=163840\) on \(\{17,41\}\); \(s=16\) gives \(\sum\rho=31744\), \(\sum\rho^2=5.09\times10^8\) on 6 primes (max at \(p=17\)). Mass sits on few small primes — consistent with the §A.5.1 small-\(p\) overweight, not a probe of the large-\(X\) lemma. Stop further empirics.
+
+##### Obstruction (one sentence)
+
+The missing input is Lemma A.5.2\* — a bilinear upper bound on \(\sum_{p\in\mathcal{P}_X}\rho(p)^2\) for the fixed finite multiset \(\{N(\alpha_\tau)\}\) among primes \(p\equiv1\pmod s\) — and no off-the-shelf large sieve, Turán–Kubilius, BMS special case, or pointwise Chebotarev theorem provides it at \(X=s^{O(1)}\).
+
+**Research next step.** Prove Lemma A.5.2\* for any \(\theta<2\) (even \(m=4\) only). Empirics through \(s=32\) already show spreading with persistent small-\(p\) overweight — stop further probes. Do **not** invest in Pierce’s varying-field hypotheses.
+
+**2026-07-17+ web addendum [FACT-L calibration].** No on-diagonal theorem for A.5 / A.5.2. Highest-leverage adjacent tools: Baker–Munsch–Shparlinski ([2103.12659](https://arxiv.org/abs/2103.12659)) energy-controlled sparse large sieve (best *shape*, wrong side of the duality — does **not** give Lemma A.5.2\* for \(p\equiv1(s)\)); Baier–Zhao ([math/0602116](https://arxiv.org/abs/math/0602116)) and Halupczok–Munsch ([2110.13257](https://arxiv.org/abs/2110.13257)) — roles-reversed sparse-*moduli* sieves; Murphy–Rudnev–Shkredov–Shteinikov ([1712.00410](https://arxiv.org/abs/1712.00410)) \(E^+(\mu_s)\ll s^{49/20}\log^{1/5}s\) for \(s\le\sqrt{p}\) — upgrades Theorem A.5.2− to a \(s^{3/20}\) TZ-edge saving. Kowalski’s elliptic sieve and Stewart’s \(\Phi_n(\alpha,\beta)\) results do not transfer to a fixed finite multiset in \(\mathbb{Q}(\zeta_s)\). Classical TK needs dense \(n\le x\).
 
 ### A.6 Why this is the right first theorem
 
@@ -335,9 +500,11 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 - [x] Prove unconditional first-moment bound \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^5/p)\) via incidence identity + cyclotomic norms + Thorner–Zaman (§A.4) [THEOREM]
 - [x] Weight-\(m\) incidence lemma + unconditional \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^{m+1}/p)\) (§A.7) [THEOREM]
 - [x] State precise dyadic-equidistribution conjecture for prime divisors of \(N(\alpha_\tau)\) (Conjecture A.5) with sharp-moment corollary + attack sketch (§A.5)
-- [ ] Prove Conjecture A.5 (or the weaker \(O(s^m/\log X)\) upper bound) → sharp \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^m/p)\) [CONJ → theorem]
+- [ ] Prove Conjecture A.5 (or the weaker \(O(s^m/\log X)\) upper bound of §A.5.2) → sharp \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^m/p)\) [CONJ → theorem]
+- [x] Rigorous A.5.2 attack: \(S_\Omega/S_1\), orbit lemma, detection, CS bridge, BMS non-applicability; hybrid Thm A.5.2− via MRSS \(E^+\ll s^{49/20}L^{1/5}\) (saves \(s^{3/20}\) at TZ); isolated [OPEN] Lemma A.5.2\* on \(\sum\rho^2\)
+- [ ] Prove Lemma A.5.2\* for some \(\theta<2\) (ideally \(\theta=0\), even \(m=4\) only) [OPEN]
 - [ ] Full Poisson: higher factorial moments; breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\) [OPEN]
-- [ ] Align notation with ABF26 Def 4.3 (MCA) and interleaved \(\mathcal{C}^{\equiv m}\)
+- [x] Align notation with ABF26 Def 4.3 (MCA) and interleaved \(\mathcal{C}^{\equiv m}\) (§1.1); Lean: `Agreement.lean` / `Code.lean`
 - [x] Lean: exact energy identity in `Proxigap/EnergyIdentity.lean` — defs `E⁺`/`forcedFloor`/`T`/`T_acc`/`V₄`/`GenericStabilizer`; proved `T=T_triv+T_acc`, `|T_triv|=2s−3`, scaling `E⁺=s²+s·T`, forced floor, and boxed form under generic stabilizer (**0 `sorry`**)
 - [ ] Peer-review venue (coding theory / crypto foundations) → ePrint timestamp → email proximityprize@ethereum.org
 
@@ -345,7 +512,7 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 
 ## 8. Reproducibility
 
-All computations: `notes/reproduce.py` (entropy tables, energies, relation counts, birthday tests, V₄/V₆ enumerations; pure Python / NumPy / mpmath, no network; \(\approx 3\) min), `notes/verify_avg_v4.py` (the §A ensemble average-case rate; \(\approx 2\) min), and `notes/verify_birthday.py` (§3 birthday CIs + exact small-\(s\) coverage; \(\approx 6\) min). Lab notebook: `proximity_prize_session_archive.md`. Corrected claims only: `proximity_prize_report.md`.
+All computations: `notes/reproduce.py` (entropy tables, energies, relation counts, birthday tests, V₄/V₆ enumerations; pure Python / NumPy / mpmath, no network; \(\approx 3\) min), `notes/verify_avg_v4.py` (the §A ensemble average-case rate; \(\approx 2\) min), and `notes/verify_birthday.py` (§3 birthday CIs + exact small-\(s\) coverage; \(\approx 6\) min). ABF26 notation (§1.1) matches `Proxigap/Code.lean` (Defs 2.8–2.9, 2.11) and `Proxigap/Agreement.lean` (Defs 4.1, 4.3). Energy identity: `Proxigap/EnergyIdentity.lean`. Lab notebook: `proximity_prize_session_archive.md`. Corrected claims only: `proximity_prize_report.md`. Corpus index: `CORPUS.md`.
 
 Lean: `Proxigap/EnergyIdentity.lean` formalizes the §4.1 identity (`E⁺`, forced floor, `T`/`T_acc`, projective `V₄`, boxed form under `GenericStabilizer`) with **0 `sorry`**; see checklist.
 

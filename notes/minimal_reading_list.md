@@ -179,6 +179,25 @@ First moment ↔ Theorems A.4–A.7 + Conjecture A.5; higher moments still open.
 
 ---
 
+### C6. STARK-lane adjacency (new / underexploited) ★★
+
+Items already on the queue that were unchecked, plus concurrent FRI papers and one concurrent Lean census that touches Lam–Leung.
+
+| Item | Why read | Overlap vs us |
+|---|---|---|
+| S-two whitepaper [2026/532](https://eprint.iacr.org/2026/532) **App. A.5** | Formal Conjectures 1–2: prime-field list/line-decodability up to Elias radius; cites KK/KKH | Same *hope* about prime fields; **no** energy identity / \(V_m\) / BabyBear birthday |
+| Fenzi–Sanso [2025/2197](https://eprint.iacr.org/2025/2197) | Extension-code list-size ⇒ ~10-bit soundness cut for BabyBear/Goldilocks/KoalaBear | Practical stakes for small fields; **not** admissibility arithmetic |
+| Chai–Fan [2026/858](https://eprint.iacr.org/2026/858) | Half-threshold CA above Johnson; **Poisson/sub-Poisson** moments of *list size* \(M\) | Formula-adjacent Poisson language on a **different** random variable (not \(V_m\)) |
+| Action–Orbit FRI [2026/861](https://eprint.iacr.org/2026/861) | Cyclic-domain orbit symmetry ⇒ \(O(1)/\|F\|\) FRI commit soundness; mentions BabyBear/Goldilocks deployment | Uses \(\mu_n\) structure for *bad-challenge orbits*, not additive energy of \(\mu_s\) |
+| Haböck–Levit–Papini Circle STARKs [2024/278](https://eprint.iacr.org/2024/278) | M31 circle FFT / FRI; (M31⁴, …, 248) admissibility instance already in BCHKS | Domain change; BCHKS already records Mersenne admissibility |
+| ArkLib / DeltaStar research map (Lean census) | Explicit 2-power Lam–Leung + antipodal decomposition for *vanishing-sum census* attacks | **Closest narrative twin** to our condensate bookkeeping; no Poisson gas / \(E^+=3s^2-3s+24s\cdot V_4\) |
+
+**Formula absence (STARK lane).** No ePrint surveyed states \(E^+(\mu_s)=3s^2-3s+24s\cdot V_4\), \(V_m\sim\mathrm{Poisson}(s^{m-1}/(m!\,p))\), or \(\mathbb{E}_p[T_{\mathrm{acc}}]\sim s^4/p\). Closest formula cousins live in additive combinatorics (Konyagin/MRSS upper bounds on \(E^+(\Gamma)\); KKH resultant/norm for *injectivity* of \(r\)-sums when \(p>s^{s/2}\)), not as average accidental-energy laws.
+
+**Map.** Import orbit-counting (861) and half-threshold CA (858) for protocol context; treat DeltaStar Lam–Leung as concurrent Lean priority (cite, align condensate language); keep our novelty claim on two-fluid + empirical BabyBear admissibility.
+
+---
+
 ## D. Analytic number theory (inputs to §A)
 
 ### D1. Prime number theorem in arithmetic progressions / Thorner–Zaman ★★
@@ -191,13 +210,24 @@ First moment ↔ Theorems A.4–A.7 + Conjecture A.5; higher moments still open.
 
 ---
 
-### D2. Effective Chebotarev / large sieve (for Conjecture A.5) ★★★
+### D2. Large sieve / sparse factorizations (for Conjecture A.5) ★★★
 
-**Learn.** Error terms in Chebotarev; large-sieve inequalities for sparse sequences.
+**Learn.** Large-sieve inequalities for sparse sequences; Turán–Kubilius; why pointwise Chebotarev fails at \(X=s^{O(1)}\); **why family Chebotarev (Pierce) is a mismatch** for fixed-\(s\) finite norm lists.
 
-**Map.** Attack sketch in submission §A.5.1 — why sharp \(s^m/p\) is still open.
+**Map.** Attack sketch in submission §A.5.1–A.5.2 (finite-integer formulation; large-sieve weaker target).
 
-**Prereq.** Physics primer §V.5; submission §A.5.
+**Priority reading**
+- Kowalski — large sieve / sieve for Frobenius (sparse integer sequences) — **preferred near-term route for Lemma A.5.2\*** / \(O(s^m/\log X)\).
+- Murphy–Rudnev–Shkredov–Shteinikov ([1712.00410](https://arxiv.org/abs/1712.00410)) — \(E^+(\mu_s)\ll s^{49/20}\log^{1/5}s\) for \(s\le\sqrt{p}\); upgrades hybrid Thm A.5.2− (saves \(s^{3/20}\) at TZ). Older Konyagin \(E^+\ll s^{5/2}\) is weaker in this range.
+- Baker–Munsch–Shparlinski, *Mathematika* 2022 ([2103.12659](https://arxiv.org/abs/2103.12659)) — sparse large sieve controlled by \(E^+\) of moduli; best nearby *shape*, but **does not** imply Lemma A.5.2\* (roles-reversed; low \(E^+(\mathcal{P}_X)\) insufficient for our \(\rho\)).
+- Optional / roles-reversed: Baier–Zhao (*Acta Arith.* 2006; [math/0602116](https://arxiv.org/abs/math/0602116)); Halupczok–Munsch ([2110.13257](https://arxiv.org/abs/2110.13257)) — large sieve / BV for sparse *moduli*, not for factoring a fixed norm list.
+- Thorner–Zaman, *Algebra Number Theory* **2019** ([1803.02823](https://arxiv.org/abs/1803.02823)) — unified/improved pointwise Chebotarev (explains why single-\(\tau\) bounds fail at \(X=s^{O(1)}\)).
+- Pierce–Turnage-Butterbaugh–Wood, *Inventiones* ([1709.09637](https://arxiv.org/abs/1709.09637)) — effective Chebotarev for almost all fields in a **varying-disc** family; **not on-diagonal for A.5** (fixed cyclotomic field, finite \(\{N(\alpha_\tau)\}\)).
+- Stewart, *Acta Math.* 2013 — large prime factors of \(\Phi_n(\alpha,\beta)\) with congruence \(\equiv\pm1\pmod n\); nearby cyclotomic factorization, wrong parameters (growing \(n\)).
+
+**Prereq.** Physics primer §V.5; submission §A.5–A.5.2; probe [`verify_A5_norms.py`](verify_A5_norms.py).
+
+**Negative calibration.** Sparse-moduli BV / norm-form sieves are **roles-reversed** vs A.5. Max-order \(\Omega^{(s)}\) and squarefree excess do not save a factor \(s\) at \(X=s^{O(1)}\). Classical TK needs dense \(n\le x\). No paper currently proves A.5 / A.5.2.
 
 ---
 

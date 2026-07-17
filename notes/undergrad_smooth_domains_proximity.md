@@ -101,7 +101,8 @@ For BabyBear, weight-4 accidents begin near \(s=4096\), matching the formula.
 | Exact energy identity \(E^+=3s^2-3s+24s\cdot V_4\) (finite combinatorial half) | Mechanized in Lean (`EnergyIdentity.lean`; 0 `sorry`) |
 | Near-capacity list / proximity failures from condensate structure | Published (KKH); not new |
 | Average accidental energy \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^5/p)\) | Proved (incidence + cyclotomic norms + primes in APs) |
-| Sharp average \(\sim s^4/p\) | Conjecture (equidistribution of prime factors of norms) |
+| Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/p,\,s^{49/20}\mathrm{polylog})\) | Proved (MRSS subgroup energy + average bound) |
+| Sharp average \(\sim s^4/p\) | Open — needs bilinear bound on \(\sum_p\rho(p)^2\) |
 | BabyBear admissibility at protocol scales | Strong empirical evidence |
 | Exact prize \(\delta^*\) for MCA / interleaved codes | Open |
 
@@ -110,6 +111,8 @@ For BabyBear, weight-4 accidents begin near \(s=4096\), matching the formula.
 ## 8. Takeaway
 
 **STARKs evaluate polynomials on FFT subgroups; those subgroups are small multiplicative circles whose additive sums are mostly well-spread, except for a rigid cyclotomic condensate (and a thin Poisson gas), and the Proximity Prize is about how close you can push decoding before that structure breaks cryptographic soundness.**
+
+**Gas-law utility.** The Poisson / \(s^m/p\) law separates the always-on cyclotomic tax (condensate; drives KKH lists) from the prime-dependent tax (gas). At deployed scales \(s\sim\log p\), the gas is negligible on average, so FRI proximity for BabyBear-type primes is not ruined by accidental collisions — only the condensate can hit a \(2^{-128}\) budget. It does **not** pin prize \(\delta^*\).
 
 ---
 
