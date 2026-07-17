@@ -156,3 +156,16 @@ crossover (\(\approx9\)) — the transition edge \(a\in\{8,9\}\) and the
 \((64\to32)\) rung are the next probes before declaring per-rung Curve
 certificates generically near-empty. Kill criterion 1 (curve growth
 across rungs) is so far unchallenged in the regime that matters.
+
+**Rung (64→32) and the enumerator (2026-07-17) [FACT-C, `verify_rung_curve.py`].**
+P1 — the curve-census enumerator (5-subsets-with-signs; exhaustive since
+\(\deg q_1\le1\) forces \(\ge a{-}2\) S-type points) reproduces every
+known direct mixed count **digit-exactly**, 6/6 words
+(\(7000/7196/6948\) at \(p{=}97\); \(3984/4068/4056\) at \(p{=}193\)),
+in 15s. P2 — **first descent-computed census beyond direct reach**:
+\(\Lambda_{12}(64,5)=1+0=1\) at \(p=193\) in 260s (even sector = level-32
+census at \(a'=6\) gives \(1\); curve sector **empty**), where direct
+enumeration needs \(C(64,12)\approx3.3\times10^{12}\) subsets. The
+subcritical-curve-emptiness pattern now holds **two rungs deep** with a
+validated enumerator; the assembly mechanism of Step 3 is demonstrated
+end-to-end at toy scale.
