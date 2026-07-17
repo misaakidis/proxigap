@@ -57,6 +57,7 @@ nix develop -c gp
 
 ## Notes
 
-- First `nix develop` may download or build a large Sage closure; prefer a binary-cache hit from `nixos-unstable`.
+- First `nix develop` may download a large Sage closure from `cache.nixos.org` (prefer a hit on `nixos-unstable`).
+- The flake uses `pkgs.sage.override { requireSageTests = false; }` so Nix does **not** pull in the multi-hour `sage-tests` doctest suite just to enter the shell.
 - Lean / Mathlib stays outside this flake: use `elan` / `lake` as documented in the repo README.
 - Optional: if you use [direnv](https://direnv.net/), an `.envrc` with `use flake` can auto-enter the shell (not committed unless `direnv` is available on the authoring machine).
