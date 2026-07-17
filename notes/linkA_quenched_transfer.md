@@ -132,7 +132,49 @@ one** \(\Gamma\)-orbit of non-forced weight-4 relations (128 tuples
 17 hits 10 orbits, 113 two, 97/193/257/337 one each, and
 **241, 353, 401, 433, 449 are accident-free**). The clean gas-sensitivity
 comparison is therefore one-accident (193) vs zero-accident (241) at
-matched size — run pending.
+matched size — completed below.
+
+### v2 algorithm, m=5, and the P-C verdict [FACT-C, `verify_linkA2.py`]
+
+The interpolation bijection *is* the better algorithm: enumerate
+\((m{+}g)\)-subsets, interpolate on \(m\) points, check the \(g\) excess
+points — cost \(C(n,a)\,\mathrm{poly}(m)\) per word, independent of \(p\)
+(validated against the codeword-enumeration method at \(m=3\)). Results at
+\(m=5\), \(g=1\) (\(a=6\); annealed \(=C(16,6)/p\)):
+
+| \(p\) (w4 accidents) | random mean/max | fiber-\(x^4\) mean/max | even mean/max | split-frac fiber vs random |
+|---|---:|---:|---:|---:|
+| \(97\) (1 orbit) | \(75.9/96\) | \(103.4/122\) | \(114.9/142\) | \(0.219\) vs \(0.113\) |
+| \(193\) (1 orbit) | \(39.8/54\) | \(85.7/\mathbf{122}\) | \(85.7/110\) | \(0.195\) vs \(0.103\) |
+| \(241\) (**0 orbits**) | \(31.7/46\) | \(84.1/\mathbf{122}\) | \(81.0/100\) | \(0.210\) vs \(0.100\) |
+
+**P-B (sharpened): confirmed.** At \(m=5\) the fully-split condition
+demands \(4\) roots in \(\mu_{16}\), yet condensate-word list pairs split
+at twice the random rate (\(\approx0.20\) vs \(\approx0.10\)) — the T1
+mechanism (list mass rides on \(\mu_n\)-split differences) is visible.
+
+**P-C: the weight-4 accident does *not* couple to lists at \(g=1\).**
+One-accident \(193\) and zero-accident \(241\) are statistically
+indistinguishable after the \(1/p\) annealed rescaling (fiber means
+\(85.7\) vs \(84.1\); identical maxima). Consistent with T2/T3's gas term
+entering as a perturbation, not a plateau shift — and a constraint on any
+future formula: the weight-4 gas coefficient at \(g=1\), \(n=16\), \(m=5\)
+is below the noise floor of \(300\)-word sampling.
+
+**A pure condensate number.** The fiber-\(x^4\) maximum is exactly
+\(\mathbf{122}\) at all three primes at \(m=5\) — a \(p\)-independent
+quenched maximum, i.e. a value the condensate term \(\mathrm{Cond}(16,5,6)\)
+of T3 must reproduce combinatorially. Deriving \(122\) from subset-sum /
+fiber counting is the smallest concrete instance of the T3 condensate
+formula [OPEN, micro-target]. (At \(m=3\) the class maxima drift with
+\(p\) — \(56,48,44\) — gas fluctuation atop a smaller condensate, as
+expected.)
+
+Caveat: class means are class-conditional annealed values (fiber words
+have \(4\)-fold repeated values, inflating their own baseline), so the
+additive condensate/gas split of the *means* needs class-conditional
+baselines before quantitative use; the \(p\)-independent *maximum* is the
+robust quenched observable.
 
 ## 4. Relation to the Lean corpus
 

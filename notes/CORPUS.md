@@ -66,13 +66,15 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_resonance_census.py](verify_resonance_census.py) | Exhaustive resonance census \(R(s)\) via odd-norm-part classes + associate tests; three-channel tail anatomy (\(s\le64\)) |
 | [verify_bass_coords.py](verify_bass_coords.py) | Bass coordinates of resonance units (log-lattice solve + iterative refinement + exact verification); \(\|c\|_\infty\le2\) for all 253 units |
 | [verify_linkA.py](verify_linkA.py) | Link A smallest experiment: excess-collinearity list census over word classes (n=16, m=3, g=1; p=97/193) |
+| [verify_linkA2.py](verify_linkA2.py) | Link A v2: subset/interpolation algorithm (\(p\)-independent cost), m=5 split test, P-C accident comparison (97/193/241), condensate max 122 |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
 | [verify_archimedean_cancel.py](verify_archimedean_cancel.py) | Resonance \(\|\lambda(u)\|_2\) vs triangle / \(|k|\) / \(s\); Bass column norms; cancel-ratio census |
+| [verify_pf4_fibers.py](verify_pf4_fibers.py) | PF.4₀ tiny-\(s\) \(e_1\)-fibers vs Tower/GasComb; injectivity capped at \(s\le16\); log `data_s128/pf4_full.log` |
 | [multiplace_obstruction.md](multiplace_obstruction.md) | Obstruction report: S1 shortcut fails; S2/S3 status; controlling quantity = bulk log-profile / cancellation |
 | [archimedean_cancellation.md](archimedean_cancellation.md) | \(\|\lambda(u)\|_2=\Theta(\sqrt{s})\) obstruction to A.5.3.9 polylog upgrade |
-| [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | Hamming-agreement / \(\Lambda\) prize-face reduction and bibliography |
+| [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | Hamming-agreement / \(\Lambda\) prize-face reduction and bibliography (§5.4 PF.4₀ results) |
 | [verify.py](verify.py) / [verify_plan.py](verify_plan.py) | Smaller verification / planning scripts |
 | [explore.py](explore.py) | Exploratory scans |
 | [proximity-visual.html](proximity-visual.html) | Visual explainer |
@@ -140,4 +142,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: prize-face briefing (`prize_face_hamming_agreements.md`) — \(\lvert\Lambda(\mathcal{C}^{\equiv m},\delta)\rvert\) formalised; sharpest missing link = condensate-truncated \(\ell^\infty\) fibers → list size. Archimedean side: polylog \(\|\lambda(u)\|_2\) **obstructed** (`archimedean_cancellation.md`).*
+*Last updated: PF.4₀ tiny-\(s\) fiber attack (`verify_pf4_fibers.py`) — fibers=\(=\mathrm{Tower}\) on checked range; injectivity fails at \(s=32\); full \(\lvert\Lambda\rvert\) PF.4 still open. Archimedean side: polylog \(\|\lambda(u)\|_2\) **obstructed**.*
