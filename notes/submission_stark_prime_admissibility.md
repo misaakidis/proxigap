@@ -39,6 +39,8 @@ This is a **partial** prize contribution: evidence and mechanism for BCHKS Conje
 | Sharp average \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=(1{+}o(1))s^m/p\) | [CONJ A.5, ensemble-anchored]; reduces to dyadic equidistribution of prime divisors of \(N(\alpha_\tau)\) |
 | Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,s^{49/20}L^{1/5})\) | **Claimed** [THEOREM A.5.2−]; saves \(s^{3/20}\) at TZ edge (MRSS) — not sharp |
 | Missing bilinear: \(\sum_p\rho(p)^2\ll s^{2m+1+\theta}/(X\log X)\) for some \(\theta<2\) | **[OPEN] Lemma A.5.2\***; any such \(\theta\) upgrades average to \(O(s^{m+\theta/2}/p)\) via CS |
+| Off-diagonal pair-vanishing structure (\(m=4\)) | **Partial** [THEOREM A.5.3−]: per-pair bound + Lam–Leung + resultant; averaged \(\mathrm{Off}\ll s^9/\log X\). **Warning (tool-validated):** at TZ edge this is only effective \(\theta=12/5=2.4>2\) — **Off alone cannot unlock Lemma A.5.2\*** (missing factor \(1/X\); §A.2 tool validation) |
+| Conditional: avg \(\log\gcd_{1(s)}(N_\tau,N_{\tau'})=O(s^{\kappa})\), \(\kappa<0.6\) | **[CONJ]** ⇒ some \(\theta<2\) via §A.5.3 avg-gcd route; empirics at \(s\le16\) supportive, unproved |
 | Condensate-truncated \(\ell^\infty\) fiber bounds | **Open** — stated program |
 | Determining \(\delta^*\) (MCA / \(\mathcal{C}^{\equiv m}\)) | **Open** — out of scope for this note |
 
@@ -156,8 +158,11 @@ At admissibility scale \(s\approx\log p\), relations of weight \(m\lesssim\log p
 2. \(s_6(\mathrm{Goldilocks})\approx(720\cdot 2^{64})^{1/5}\approx 2^{14.7}\).
 3. For any new FFT prime, onset table from \((m!\,p)^{1/(m-1)}\) in advance.
 
----
+### 4.5 Tool validation pointer
 
+Bookkeeping identities, onsets, Mertens obs/pred, MRSS hybrid saving, and CS/Off \(\theta\)-implication are validated in **§A.2 (Tool validation of the calculus)** [FACT-C]. Python orbit-gcd sanity remains in `verify_pair_vanishing.py` (\(s=8\): zero; \(s=16\): only \(\{17,113\}\)).
+
+---
 ## 5. Consequences for the prize funnel
 
 1. **BCHKS Conj 1.12 at STARK primes** is empirically supported at the exact scales protocols use — the hole KKH Lemma 1 leaves open.
@@ -220,6 +225,29 @@ The \(s^4/p\) column is \(O(1)\) and consistent with constant \(1\); the \(s^3/p
 | 128 | \([10^6,1.8\cdot10^6]\) | 901 | 2 858 615 040 | 0.98 | 125.4 |
 
 Again \(s^6/p\) sits at constant \(\sim 1\), while \(s^5/p\) diverges — the average form of \(V_6\sim\mathrm{Poisson}(s^5/(720p))\), matching §A.7's sharp conjecture \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]\sim s^m/p\).
+
+#### Tool validation of the calculus [FACT-C]
+
+Independent recomputation of the bookkeeping identities, rates, and onsets via Wolfram Language / Wolfram|Alpha MCP (`WolframLanguageEvaluator`, `WolframAlpha`), cross-checked against `verify_avg_v4.py` / `verify_pair_vanishing.py` where noted. **Consistency of the calculus only — does not prove Conjecture A.5 or Lemma A.5.2\*.**
+
+**Confirmed.**
+
+| Check | Result |
+|---|---|
+| Condensate floor \(E^+(\mu_s)=3s^2-3s\) over \(\mathbb{C}\) (\(V_4=0\)) | Exact high-precision root-of-unity energy for \(s=8,16,32\) (excess \(0\)) |
+| \(\lambda_4=s^3/(24p)\); \(T_{\mathrm{acc}}=24s\cdot V_4\Rightarrow\mathbb{E}[T_{\mathrm{acc}}]=s^4/p\) when \(\mathbb{E}[V_4]=\lambda_4\) | Algebraic identity, all tested \(s\in\{8,\ldots,256\}\), BabyBear / Goldilocks |
+| Crude \(O(s^5/p)\) vs sharp \(s^4/p\) | Ratio exactly \(s\); hybrid A.5.2− / MRSS at \(X=s^{12/5}\): numerical saving \(s^{3/20}\) (= \(1.87,\,2.07,\,2.30\) at \(s=64,128,256\); \(s^{3/20}/L^{1/5}=1.40,\,1.51,\,1.63\)) |
+| Onset \(s_4=(24p)^{1/3}\), \(s_6=(720p)^{1/5}\) | BabyBear: \(3642.26\) (\(\approx2^{11.83}\)), \(270.55\) (\(\approx2^{8.08}\)). Goldilocks: \(7.622\cdot10^6\) (\(\approx2^{22.86}\)), \(2.659\cdot10^4\) (\(\approx2^{14.70}\)) |
+| Protocol \(s\) vs onset | BabyBear FRI \(s\le2048\): \(0.56\times s_4\) (pre-onset); \(s=4096\): \(1.12\times s_4\) (near onset; obs \(V_4=3\), \(\lambda_4\approx1.42\)). Goldilocks: \(2^{20}\) at \(0.14\times s_4\); near onset only \(\sim2^{22}\)–\(2^{23}\). Weight-6 onset much earlier (BB \(\lambda_6(s=512)\approx24.3\); GL \(s_6\sim2^{14.7}\)) |
+| §A.2 Mertens \(\sum s^4/p\) | Wolfram recompute on the four \(m=4\) windows: obs/pred \(0.531,\,0.929,\,1.315,\,0.981\) (matches table). \(m=6\): \(0.811,\,0.980\) |
+| Off-diagonal per-pair bound \(\log\gcd/\log X\le s\log2/\log X\) | At \(s=16\), \(X=s^{12/5}\approx776\): bound \(=5s\log2/(12\log s)=5/3\approx1.667\) |
+
+**Stressed.**
+
+- **CS bridge / Off vs A.5.2\*.** Averaged Off \(\ll s^9/\log X\) (Thm A.5.3−) is missing a factor \(1/X\) relative to the Lemma A.5.2\* shape \(s^{9+\theta}/(X\log X)\). At the TZ edge \(X=s^{12/5}\) this forces effective \(\theta=\log_s X=12/5=2.4>2\), so Off alone **cannot** unlock any \(\theta<2\). Against a trial \(\theta=1.9\), the Off/target ratio is \(\sqrt{s}\) (\(=8,\,11.3,\,16\) at \(s=64,128,256\)).
+- Poisson rare-event layer (not multi-prime histogrammed here): at BabyBear \(s=4096\), \(\lambda_4\approx1.42\), \(P(V=3)\approx0.116\) (obs \(V_4=3\) unsurprising). Ensemble reports \(\sum T_{\mathrm{acc}}\), not \(\mathrm{Var}(V_m)\).
+
+**Not proved** (untouched by these tools): Lemma A.5.2\* (\(\theta<2\)); sharp Conjecture A.5; Goldilocks \(V_4\) at \(s\sim2^{23}\) (infeasible by direct search).
 
 ### A.3 Cyclotomic reformulation [DERIV]
 
@@ -418,6 +446,7 @@ In particular \(\theta=0\) yields the sharp \(O(s^m/p)\) (losing only A.5’s ma
 | Crude \(S_\Omega=O(s^{m+1}/\log X)\) | **Proved** [THEOREM A.4–A.7] |
 | Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,\,s^{49/20}L^{1/5})\) via MRSS \(E^+(\mu_s)\ll s^{49/20}\log^{1/5}s\) for \(s\le\sqrt{p}\) | **Proved** [THEOREM A.5.2−] below — saves \(s^{3/20}\) at TZ edge; does **not** reach \(O(s^4/p)\) |
 | Lemma A.5.2\* (display below): \(\sum\rho^2\ll s^{2m+1+\theta}/(X\log X)\), some \(\theta<2\) | **[OPEN]** — single missing input; \(\theta=0\) \(\Rightarrow\) sharp A.5.2 |
+| Pair-vanishing skeleton \(m=4\): Lemmas A.5.3.1–5; averaged Off \(O(s^9/\log X)\) | **Partial** [THEOREM A.5.3− / §A.5.3] — loses factor \(X\) vs target; no \(\theta<2\) |
 | \(S_\Omega=O(s^m/\log X)\) | **Open** — equivalent to A.5.2; follows from Lemma A.5.2\* with \(\theta=0\) |
 
 **Theorem A.5.2− (hybrid first moment, \(m=4\)) [THEOREM].** Fix \(s=2^v\), \(\varepsilon>0\), and \(X\ge s^{12/5+\varepsilon}\). Then \(s\le\sqrt{X}\) (in fact \(s=o(\sqrt{X})\)), so Murphy–Rudnev–Shkredov–Shteinikov (arXiv:1712.00410, Thm 3 / Cor. for subgroups) gives
@@ -447,7 +476,127 @@ The missing input is Lemma A.5.2\* — a bilinear upper bound on \(\sum_{p\in\ma
 
 **Research next step.** Prove Lemma A.5.2\* for any \(\theta<2\) (even \(m=4\) only). Empirics through \(s=32\) already show spreading with persistent small-\(p\) overweight — stop further probes. Do **not** invest in Pierce’s varying-field hypotheses.
 
-**2026-07-17+ web addendum [FACT-L calibration].** No on-diagonal theorem for A.5 / A.5.2. Highest-leverage adjacent tools: Baker–Munsch–Shparlinski ([2103.12659](https://arxiv.org/abs/2103.12659)) energy-controlled sparse large sieve (best *shape*, wrong side of the duality — does **not** give Lemma A.5.2\* for \(p\equiv1(s)\)); Baier–Zhao ([math/0602116](https://arxiv.org/abs/math/0602116)) and Halupczok–Munsch ([2110.13257](https://arxiv.org/abs/2110.13257)) — roles-reversed sparse-*moduli* sieves; Murphy–Rudnev–Shkredov–Shteinikov ([1712.00410](https://arxiv.org/abs/1712.00410)) \(E^+(\mu_s)\ll s^{49/20}\log^{1/5}s\) for \(s\le\sqrt{p}\) — upgrades Theorem A.5.2− to a \(s^{3/20}\) TZ-edge saving. Kowalski’s elliptic sieve and Stewart’s \(\Phi_n(\alpha,\beta)\) results do not transfer to a fixed finite multiset in \(\mathbb{Q}(\zeta_s)\). Classical TK needs dense \(n\le x\).
+**2026-07-17 web calibration [FACT-L].** No on-diagonal theorem for A.5 / A.5.2. Highest-leverage adjacent tools: Baker–Munsch–Shparlinski ([2103.12659](https://arxiv.org/abs/2103.12659)) energy-controlled sparse large sieve (best *shape*, wrong side of the duality — does **not** give Lemma A.5.2\* for \(p\equiv1(s)\)); Baier–Zhao ([math/0602116](https://arxiv.org/abs/math/0602116)) and Halupczok–Munsch ([2110.13257](https://arxiv.org/abs/2110.13257)) — roles-reversed sparse-*moduli* sieves; Murphy–Rudnev–Shkredov–Shteinikov ([1712.00410](https://arxiv.org/abs/1712.00410)) \(E^+(\mu_s)\ll s^{49/20}\log^{1/5}s\) for \(s\le\sqrt{p}\) — upgrades Theorem A.5.2− to a \(s^{3/20}\) TZ-edge saving. Kowalski’s elliptic sieve and Stewart’s \(\Phi_n(\alpha,\beta)\) results do not transfer to a fixed finite multiset in \(\mathbb{Q}(\zeta_s)\). Classical TK needs dense \(n\le x\).
+
+##### Routes to sharp \(s^4/p\) (literature sweep, 2026-07-17) [FACT-L]
+
+**Verdict.** No paper proves \(\mathbb{E}_p[T_{\mathrm{acc}}]\sim s^4/p\), nor Lemma A.5.2\*. STARK/proximity ePrints (ABF/BCHKS/KKH/MCA/S-two) contain no such average-energy law. The only published *savings* toward the factor-\(s\) gap are pointwise energy bounds (MRSS → Thm A.5.2−, save \(s^{3/20}\) at the TZ edge) — not dyadic \(\Omega\)-equidistribution.
+
+**Ranked by leverage for Lemma A.5.2\* / sharp \(O(s^4/p)\).**
+
+| Rank | Tool / paper | Proves | Why it might apply | Obstruction at our \((s^m,\,m^{s/2},\,X=s^{O(1)})\) |
+|---|---|---|---|---|
+| 1 | Off-diagonal gcd / pair-vanishing count (Frenkel–Pelikán arXiv:1608.07936; Heath-Brown binary-form gcd tradition) | \(\gcd(f(n),g(n))\mid\mathrm{Res}(f,g)\); common primes of form-values controlled by resultants | \(\sum_p\rho(p)^2=\sum_{\tau,\tau'}\Omega(\gcd(N_\tau,N_{\tau'}))\); diagonal \(\Gamma\)-orbits give the conjectural main term; off-diagonal is a *pair* of vanishing \(m\)-sums mod \(p\) | Norms are degree-\(\varphi(s)=s/2\) cyclotomic, not fixed-degree binary forms; naive resultant has height \(\asymp m^{O(s)}\) (no automatic factor-\(s\) saving). Must exploit additive structure of \(\alpha_\tau=\sum\zeta^{i_k}\), not generic polynomials |
+| 2 | Fourier form of \(\sum_p T_{\mathrm{acc}}(p)^2\) | — (reformulation) | \(\sum_p\rho^2\) expands as averaged double energy of \(\mu_s\); condensate subtraction is explicit | Needs cancellation in \(\sum_{p\equiv1(s)}p^{-2}\sum_{a,b}|S_p(a)|^m|S_p(b)|^m\). Pointwise Weil/\(E^+\) bounds already used; *averaging over \(p\)* of these moments is not in the literature |
+| 3 | Glibichuk arXiv:1107.4679; Shkredov–Rudnev–Roche-Newton–Solymosi / MRSS | Average \(E^+(A,bA)\) over *multiplicative shifts* \(b\); pointwise \(E^+(\mu_s)\ll s^{49/20}L^{1/5}\) | Energy technology for subgroups | Wrong averaging variable (\(b\), not \(p\equiv1(s)\)). No paper does \(\mathbb{E}_{p}[E^+(\mu_s)-E^+_{\mathrm{forced}}]\). Already harvested as Thm A.5.2− |
+| 4 | BMS / Baier–Zhao / Halupczok–Munsch | Large sieve / BV for *sparse moduli* | Shape matches \(\sum\rho^2\) if roles were reversed | Sieves dense \((a_n)\) against sparse moduli; our sparse object is \(\{N(\alpha_\tau)\}\) |
+| 5 | Kowalski large sieve / “sieve for Frobenius”; elliptic divisibility TK | \(\Omega\)-statistics for *sequences* with monodromy | Spreading of prime factors | Needs growing family / random walk / EDS; we have one fixed finite multiset in fixed \(\mathbb{Q}(\zeta_s)\) |
+| 6 | Classical Turán–Kubilius / Erdős–Kac for polynomial values (Granville–Soundararajan; multi-variable EK) | \(\omega(f(n))\) normal for dense \(n\le x\) or fixed-degree \(f\) | Dyadic \(\Omega\)-mass heuristics | Requires sieve hypotheses on a dense set. Finite list of size \(s^m\), degree \(\asymp s\), height \(m^{s/2}\): off-shelf TK does not apply |
+| 7 | Pierce–TTBW effective Chebotarev for almost-all fields | Almost-all Chebotarev in varying-disc families | Thematic adjacency to prime divisors of norms | Field fixed, only \(\tau\) varies (Pierce mismatch; §A.5.1) |
+| 8 | Pointwise Lagarias–Odlyzko / Thorner–Zaman Chebotarev | Effective primes in conjugacy classes | \(p\mid N(\alpha_\tau)\) is Chebotarev in an \(O(s)\)-degree extension | Needs \(x\gg\mathrm{disc}^{O(1)}\asymp\exp(\Omega(s))\); far beyond \(X=s^{O(1)}\). GRH + union over \(s^m\) tuples still swamps \(\#\mathcal{P}_X\) |
+
+**Weaker savings in analogous problems.** Fractional-power savings for largest prime factors of fixed polynomials (e.g. \(P^+(n^2+1)\gg n^{1.3}\)) and almost-all Bateman–Horn after averaging over coefficients (Kravitz–Woo–Xu) show that *extra averaging* unlocks sharp laws — consistent with our ensemble evidence, but not a theorem for the fixed cyclotomic list. No published “save \(\log\log\)” or “save \(s^\varepsilon\)” for dyadic \(\Omega\)-mass of a fixed sparse multiset of size \(s^{O(1)}\) and height \(\exp(\Theta(s))\) was found. The only concrete saving on our problem remains Thm A.5.2− (\(s^{3/20}\) at TZ).
+
+**Conditional routes (honest).**
+
+- **GRH alone (Artin \(L\)-functions for the fields cut out by each \(\alpha_\tau\)):** pointwise dyadic counts become usable at \(X=s^{O(1)}\), but a union bound over \(\le s^m\) tuples re-introduces at least a factor \(s^{O(1)}\) loss unless one has cancellation in \(\sum_\tau\). **Not sufficient for sharp \(O(s^m/p)\) by itself.**
+- **GRH + bilinear / large-sieve cancellation over \(\tau\):** plausible route to \(\theta=0\) or small \(\theta\); still requires a new estimate of the same shape as Lemma A.5.2\*.
+- **Elliott–Halberstam / level of distribution \(>1/2\):** strengthens sparse-*moduli* BV (roles still reversed); helps only after reformulating A.5.2 as a sieve *on* \(\{N(\alpha_\tau)\}\).
+- **Squarefree range \(X\ge m^{s/4}\):** kills \(S_\Omega-S_1\) excess automatically, but lies far past Thorner–Zaman; useful only in a hybrid with pointwise energy.
+- **Almost-all \(\tau\) (Pierce-style):** even if \(1-o(1)\) of tuples equidistribute, the exceptional \(o(1)\)-fraction charged at the crude rate \(s/\log X\) must be \(\ll 1/s\) to upgrade the \(\ell^1\) sum — much stronger than usual almost-all theorems.
+
+**Concrete next lemma.** The pair-vanishing skeleton is now in §A.5.3 (Lemmas A.5.3.1–5, Thm A.5.3−). Remaining: save a factor \(X\) (or \(s^{c}\) with \(c>2/5\) on average \(\log\gcd\)) to reach some \(\theta<2\) in Lemma A.5.2\*.
+
+#### A.5.3 Off-diagonal pair-vanishing for \(m=4\) [THEOREM partial + OPEN]
+
+Fix \(s=2^v\ge4\), \(m=4\), \(\mathcal{P}_X=\{p\in(X,2X]:p\equiv1\pmod s\}\) with \(X\ge s^{12/5+\varepsilon}\), and non-forced \(\tau,\tau'\in(\mathbb{Z}/s\mathbb{Z})^4\). Write \(N_\tau:=|N_{\mathbb{Q}(\zeta_s)/\mathbb{Q}}(\alpha_\tau)|\) with \(\alpha_\tau=\sum_{k=1}^4\zeta^{\tau_k}\), and \(\Gamma=(\mathbb{Z}/s)\rtimes(\mathbb{Z}/s)^\times\) as in the orbit lemma. Let \(P_\tau(x):=\sum_{k=1}^4 x^{\tau_k}\in\mathbb{Z}[x]\), so \(N_\tau=|\mathrm{Res}(\Phi_s,P_\tau)|\) (up to the usual unit sign).
+
+##### Structural lemmas [THEOREM]
+
+**Lemma A.5.3.1 (pair sum = fixed-gcd support) [THEOREM].** For any non-forced \(\tau,\tau'\),
+\[
+\sum_{p\in\mathcal{P}_X}\mathbf{1}_{p\mid N_\tau}\,\mathbf{1}_{p\mid N_{\tau'}}
+\;=\;
+\#\{p\in\mathcal{P}_X:p\mid\gcd(N_\tau,N_{\tau'})\}
+\;\le\;
+\frac{\log\gcd(N_\tau,N_{\tau'})}{\log X}
+\;\le\;
+\frac{s\log2}{\log X}.
+\]
+In particular the left-hand side vanishes whenever \(X>\gcd(N_\tau,N_{\tau'})\). (Proof: the indicators force \(p\mid D:=\gcd(N_\tau,N_{\tau'})\); a prime power \(p^v\|D\) contributes at most \(v\le\log D/\log X\) to the count of primes in a dyadic window of ratio \(2\), and \(D\le N_\tau\le4^{\varphi(s)}=2^s\).)
+
+**Lemma A.5.3.2 (\(X\)-smooth gcds are invisible in \(\mathcal{P}_X\)) [THEOREM].** If every prime factor of \(\gcd(N_\tau,N_{\tau'})\) is \(\le X\), then the pair contributes \(0\) to the off-diagonal in \(\mathcal{P}_X\). Hence only pairs whose gcd has a prime factor \(>X\) can feed Lemma A.5.2\*.
+
+**Lemma A.5.3.3 (simultaneous vanishing = relative Galois twist) [DERIV].** For \(p\equiv1\pmod s\) with primitive \(s\)-th root \(\omega\in\mathbb{F}_p\),
+\[
+p\mid N_\tau\text{ and }p\mid N_{\tau'}
+\iff
+\exists\,v\in(\mathbb{Z}/s\mathbb{Z})^\times:\ \sum_{k}\omega^{\tau_k}=\sum_{k}\omega^{v\tau'_k}=0.
+\]
+(Proof: \(N_\tau=\prod_{u\in(\mathbb{Z}/s)^\times}\bigl(\sum_k\omega^{u\tau_k}\bigr)\) under the identification \(\zeta\mapsto\omega\), so \(p\mid N_\tau\) iff some twist of \(\tau\) vanishes; same for \(\tau'\); replacing \(\omega\) by \(\omega^{u}\) absorbs the first twist into a relative \(v\).)
+
+**Lemma A.5.3.4 (Lam–Leung obstruction over \(\mathbb{C}\)) [THEOREM].** If \(\tau\) and \(\tau'\) are both non-forced, then for every \(v\in(\mathbb{Z}/s)^\times\) the system
+\[
+\sum_{k}\zeta^{\tau_k}=\sum_{k}\zeta^{v\tau'_k}=0
+\]
+has **no** solution in primitive \(s\)-th roots \(\zeta\in\mathbb{C}\). (Proof: each equation separately would be a weight-4 vanishing sum of \(2\)-power roots of unity, hence antipodal by Lam–Leung, contradicting non-forced.) Therefore every common prime \(p\equiv1\pmod s\) is a pure reduction / modular accident — it does not lift to characteristic \(0\).
+
+**Lemma A.5.3.5 (resultant form when coprime) [THEOREM].** Fix \(v\in(\mathbb{Z}/s)^\times\). If \(\gcd(P_\tau,P_{v\cdot\tau'})=1\) in \(\mathbb{Q}[x]\), then \(R_v:=\mathrm{Res}(P_\tau,P_{v\cdot\tau'})\neq0\) in \(\mathbb{Z}\), and every prime \(p\) at which \(\tau\) and \(v\cdot\tau'\) vanish at the same \(\omega\in\mathbb{F}_p\) divides \(R_v\). Hadamard on the Sylvester matrix (each row has at most four \(\pm1\) entries) gives \(|R_v|\le2^{O(s)}\), so Lemma A.5.3.1 applied to \(R_v\) recovers the same strength as the norm-gcd bound — **no automatic factor-\(s\) saving**. When \(\gcd(P_\tau,P_{v\cdot\tau'})=d\) is nontrivial, \(\Phi_s\nmid d\) (else both forced over \(\mathbb{C}\)), and common modular roots of \(\Phi_s\) and \(d\) are controlled by \(\mathrm{Res}(\Phi_s,d)\neq0\); exploiting that \(d\mid P_\tau\) is a factor of a \(4\)-nomial to beat height \(2^{O(s)}\) remains [OPEN].
+
+##### Averaged consequences [THEOREM + honesty]
+
+Expand \(\sum_{p\in\mathcal{P}_X}\rho(p)^2=\mathrm{Diag}+\mathrm{Off}\) with
+\[
+\mathrm{Off}
+:=\sum_{\tau\not\sim_\Gamma\tau'}\sum_{p\in\mathcal{P}_X}\mathbf{1}_{p\mid\gcd(N_\tau,N_{\tau'})},\qquad
+\mathrm{Diag}
+:=\sum_{\tau\sim_\Gamma\tau'}\sum_{p\in\mathcal{P}_X}\mathbf{1}_{p\mid N_\tau}.
+\]
+For free orbits one has \(\mathrm{Diag}=(s^2/2)\,S_1\) up to stabilizer \(O(1)\) losses, so the CS bridge is informative in the regime where \(\mathrm{Off}\) dominates \(\sum\rho^2\) (heuristically \(X\ll s^3\), including the Thorner–Zaman edge \(X\asymp s^{12/5}\)).
+
+**Theorem A.5.3− (averaged off-diagonal, trivial) [THEOREM].**
+\[
+\mathrm{Off}
+\;\le\;
+\frac{s^{8}\cdot s\log2}{\log X}
+\;=\;
+O\!\Bigl(\frac{s^{9}}{\log X}\Bigr).
+\]
+*Proof.* At most \(s^8\) ordered pairs and Lemma A.5.3.1. ∎
+
+Compare to Lemma A.5.2\*'s off-diagonal target \(O\bigl(s^{9+\theta}/(X\log X)\bigr)\): **Theorem A.5.3− loses a factor \(X\)**. Feeding A.5.3− into Cauchy–Schwarz does **not** improve Theorem A.4 (the resulting \(S_1\) bound is weaker than the crude first-moment estimate at the TZ edge). The same obstruction blocks packaging A.5.3.1 alone as a uniform \(\theta<2\).
+
+**Strongest rigorous bilinear inequality currently available (packaging only).** Combining A.5.3− with the pointwise MRSS bound \(\rho(p)\ll s\cdot E^+(\mu_s)\ll s^{69/20}L^{1/5}\) and \(S_1=O(s^5/\log X)\),
+\[
+\sum_{p\in\mathcal{P}_X}\rho(p)^2
+\;\ll\;
+\min\Bigl(\frac{s^{9}}{\log X},\;
+s^{69/20}L^{1/5}\cdot\frac{s^{5}}{\log X}\Bigr)
+\;=\;
+O\!\Bigl(\frac{s^{9}}{\log X}\Bigr)
+\]
+in the full TZ range (the MRSS hybrid is the smaller term only for tiny \(s\)). This is **not** of the shape \(s^{9+\theta}/(X\log X)\) for any fixed \(\theta\), and does **not** unlock a uniform factor-\(s^{\delta}\) saving on \(\mathbb{E}_p[T_{\mathrm{acc}}]\) beyond Theorems A.4 and A.5.2−.
+
+##### Tiny sanity check [FACT-C, `verify_pair_vanishing.py`]
+
+Exact norms \(\mathrm{Res}(\Phi_s,P_\tau)\); \(\Gamma\)-orbit representatives; gcd of norms on primes \(p\equiv1\pmod s\):
+
+| \(s\) | orbits | orbit-pairs | pairs with some \(p\equiv1(s)\mid\gcd\) | such primes |
+|---:|---:|---:|---:|---|
+| \(8\) | \(18\) | \(153\) | \(0\) | — |
+| \(16\) | \(50\) | \(1225\) | \(56\) | \(\{17,113\}\) |
+
+At \(s=8\) the off-diagonal sum in Lemma A.5.2\* is identically zero for all \(p\equiv1\pmod8\) (strongest possible pair-vanishing). At \(s=16\) off-diagonal sharing occurs, but only at two primes (both \(O(s^2)\)); average \(\log D_{\mathrm{good}}\) over all orbit-pairs is \(\approx0.14\). Consistent with “typical pairs are good-coprime; shared primes are small,” **not** a proof that shared primes are \(s^{O(1)}\)-bounded for all \(s\). Stop at \(s=16\) (no \(s\ge32\)).
+
+##### What would finish \(\theta<2\) [OPEN]
+
+1. **Average gcd height:** prove \(\sum_{\tau\not\sim\tau'}\log\gcd_{1(s)}(N_\tau,N_{\tau'})\ll s^{8+\kappa}\) for some \(\kappa<0.6\) (ideally \(\kappa=0\)), *or* that every prime \(p\equiv1(s)\) dividing an off-diagonal gcd satisfies \(p\le s^{C}\). At the TZ edge \(X\asymp s^{12/5}\), Off \(=O(s^{8+\kappa}/\log X)\) matches the A.5.2\* shape \(s^{9+\theta}/(X\log X)\) with \(\theta=1.4+\kappa\); need \(\kappa<0.6\) for \(\theta<2\). Empirics at \(s\le16\) support a strong form; no proof.
+
+2. **Sparse eliminant below \(2^{O(s)}\):** when \(\gcd(P_\tau,P_{v\tau'})=d>1\), bound \(|\mathrm{Res}(\Phi_s,d)|\) by \(s^{O(s/\log s)}\) (or better) using that \(d\) divides a \(4\)-nomial — currently stuck at Hadamard \(2^{O(s)}\).
+
+3. **Fourier double energy over \(p\equiv1(s)\):** estimate \(\sum_{p\in\mathcal{P}_X}p^{-2}\sum_{a,b\neq0}|S_p(a)|^4|S_p(b)|^4\) after condensate removal; no cancellation theorem available at \(X=s^{O(1)}\).
+
+**Status.** Lemma A.5.2\* remains **[OPEN]** for every \(\theta<2\). Section A.5.3 records the correct per-pair and resultant skeleton, the Lam–Leung obstruction, the trivial averaged Off bound, and \(s\le16\) evidence — not a fake \(\theta\).
 
 ### A.6 Why this is the right first theorem
 
@@ -503,6 +652,7 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 - [ ] Prove Conjecture A.5 (or the weaker \(O(s^m/\log X)\) upper bound of §A.5.2) → sharp \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^m/p)\) [CONJ → theorem]
 - [x] Rigorous A.5.2 attack: \(S_\Omega/S_1\), orbit lemma, detection, CS bridge, BMS non-applicability; hybrid Thm A.5.2− via MRSS \(E^+\ll s^{49/20}L^{1/5}\) (saves \(s^{3/20}\) at TZ); isolated [OPEN] Lemma A.5.2\* on \(\sum\rho^2\)
 - [ ] Prove Lemma A.5.2\* for some \(\theta<2\) (ideally \(\theta=0\), even \(m=4\) only) [OPEN]
+- [x] Off-diagonal pair-vanishing attack \(m=4\): Lemmas A.5.3.1–5 (gcd support, Lam–Leung obstruction, resultant form); Thm A.5.3− Off \(O(s^9/\log X)\); sanity `verify_pair_vanishing.py` (\(s=8,16\)) — **no** \(\theta<2\) yet (§A.5.3)
 - [ ] Full Poisson: higher factorial moments; breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\) [OPEN]
 - [x] Align notation with ABF26 Def 4.3 (MCA) and interleaved \(\mathcal{C}^{\equiv m}\) (§1.1); Lean: `Agreement.lean` / `Code.lean`
 - [x] Lean: exact energy identity in `Proxigap/EnergyIdentity.lean` — defs `E⁺`/`forcedFloor`/`T`/`T_acc`/`V₄`/`GenericStabilizer`; proved `T=T_triv+T_acc`, `|T_triv|=2s−3`, scaling `E⁺=s²+s·T`, forced floor, and boxed form under generic stabilizer (**0 `sorry`**)
@@ -512,7 +662,7 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 
 ## 8. Reproducibility
 
-All computations: `notes/reproduce.py` (entropy tables, energies, relation counts, birthday tests, V₄/V₆ enumerations; pure Python / NumPy / mpmath, no network; \(\approx 3\) min), `notes/verify_avg_v4.py` (the §A ensemble average-case rate; \(\approx 2\) min), and `notes/verify_birthday.py` (§3 birthday CIs + exact small-\(s\) coverage; \(\approx 6\) min). ABF26 notation (§1.1) matches `Proxigap/Code.lean` (Defs 2.8–2.9, 2.11) and `Proxigap/Agreement.lean` (Defs 4.1, 4.3). Energy identity: `Proxigap/EnergyIdentity.lean`. Lab notebook: `proximity_prize_session_archive.md`. Corrected claims only: `proximity_prize_report.md`. Corpus index: `CORPUS.md`.
+All computations: `notes/reproduce.py` (entropy tables, energies, relation counts, birthday tests, V₄/V₆ enumerations; pure Python / NumPy / mpmath, no network; \(\approx 3\) min), `notes/verify_avg_v4.py` (the §A ensemble average-case rate; \(\approx 2\) min), `notes/verify_birthday.py` (§3 birthday CIs + exact small-\(s\) coverage; \(\approx 6\) min), `notes/verify_A5_norms.py` (A.5 dyadic \(\Omega\)-mass; \(s\le32\)), and `notes/verify_pair_vanishing.py` (§A.5.3 off-diagonal gcd sanity; \(s=8,16\) only). ABF26 notation (§1.1) matches `Proxigap/Code.lean` (Defs 2.8–2.9, 2.11) and `Proxigap/Agreement.lean` (Defs 4.1, 4.3). Energy identity: `Proxigap/EnergyIdentity.lean`. Lab notebook: `proximity_prize_session_archive.md`. Corrected claims only: `proximity_prize_report.md`. Corpus index: `CORPUS.md`.
 
 Lean: `Proxigap/EnergyIdentity.lean` formalizes the §4.1 identity (`E⁺`, forced floor, `T`/`T_acc`, projective `V₄`, boxed form under `GenericStabilizer`) with **0 `sorry`**; see checklist.
 

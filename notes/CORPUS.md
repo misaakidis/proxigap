@@ -21,11 +21,21 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | File | Role |
 |---|---|
 | [proximity_prize_report.md](proximity_prize_report.md) | **Corrected claims only** — current state, two-fluid law, open problems, file map |
-| [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | **Submission draft** — empirical admissibility, §A theorems + A.5 / A.5.2 / Lemma A.5.2\* |
+| [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | **Submission draft** — empirical admissibility, §A theorems + A.5 / A.5.2 / Lemma A.5.2\* / §A.5.3 pair-vanishing |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
 | [rs-list-decoding-smooth-domains-notes.md](rs-list-decoding-smooth-domains-notes.md) | Broader RS / smooth-domain list-decoding notes |
 | [subset-sum-law.md](subset-sum-law.md) | Subset-sum / onset heuristics |
+
+---
+
+## Tools (CAS / formalization)
+
+| Tooling | Role |
+|---|---|
+| [NIX.md](NIX.md) — `nix develop` | Sage + PARI/GP (`gp`) + Python empiric shell |
+| Wolfram MCP | Interactive symbolic checks (Cursor MCP `user-wolfram`) |
+| Lean / `elan` + `lake` | Mechanized claims under `../Proxigap/` (see §4) |
 
 ---
 
@@ -37,6 +47,8 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_avg_v4.py](verify_avg_v4.py) | Ensemble \(\mathbb{E}_p[T_{\mathrm{acc}}]\) vs \(s^4/p\); weight-6 excess vs \(s^6/p\) |
 | [verify_birthday.py](verify_birthday.py) | Birthday + Garwood CIs; Goldilocks barrier; exact small-\(s\) coverage |
 | [verify_A5_norms.py](verify_A5_norms.py) | Dyadic \(\Omega\)-mass of cyclotomic norms among \(p\equiv1\pmod s\) (A.5 probe; s=8,16,32) |
+| [verify_pair_vanishing.py](verify_pair_vanishing.py) | Off-diagonal \(\gcd(N_\tau,N_{\tau'})\) on \(p\equiv1\pmod s\) (§A.5.3; s=8,16 only) |
+| [verify_offdiag_sage.sage](verify_offdiag_sage.sage) | Same probe via Sage `CyclotomicField` (`nix develop -c sage …`) |
 | [verify.py](verify.py) / [verify_plan.py](verify_plan.py) | Smaller verification / planning scripts |
 | [explore.py](explore.py) | Exploratory scans |
 | [proximity-visual.html](proximity-visual.html) | Visual explainer |
@@ -86,8 +98,8 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 **Path C — research depth (ongoing)**  
 1. [minimal_reading_list.md](minimal_reading_list.md) in order  
 2. [proximity_prize_session_archive.md](proximity_prize_session_archive.md) §§14–15  
-3. Conjecture A.5 attack sketch in submission §A.5.1–A.5.2 (finite-integer formulation; Pierce mismatch; large-sieve weaker target)  
-4. [`verify_A5_norms.py`](verify_A5_norms.py) — small-\(s\) dyadic \(\Omega\)-mass probe (s=8,16,32; obs/Mertens)
+3. Conjecture A.5 attack sketch in submission §A.5.1–A.5.3 (finite-integer formulation; Pierce mismatch; pair-vanishing / Lemma A.5.2\*)  
+4. [`verify_A5_norms.py`](verify_A5_norms.py) + [`verify_pair_vanishing.py`](verify_pair_vanishing.py) — dyadic \(\Omega\)-mass and off-diagonal gcd sanity (s≤16 for pairs)
 
 ---
 
@@ -104,4 +116,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: corpus index for primers + research notes + verification + Lean.*
+*Last updated: corpus index + §A.5.3 pair-vanishing / `verify_pair_vanishing.py`.*

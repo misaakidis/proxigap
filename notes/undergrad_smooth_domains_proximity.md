@@ -102,7 +102,7 @@ For BabyBear, weight-4 accidents begin near \(s=4096\), matching the formula.
 | Near-capacity list / proximity failures from condensate structure | Published (KKH); not new |
 | Average accidental energy \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^5/p)\) | Proved (incidence + cyclotomic norms + primes in APs) |
 | Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/p,\,s^{49/20}\mathrm{polylog})\) | Proved (MRSS subgroup energy + average bound) |
-| Sharp average \(\sim s^4/p\) | Open — needs bilinear bound on \(\sum_p\rho(p)^2\) |
+| Sharp average \(\sim s^4/p\) | Open — needs Lemma A.5.2\* (\(\theta<2\)); partial pair-vanishing in §A.5.3 (no \(\theta\) yet) |
 | BabyBear admissibility at protocol scales | Strong empirical evidence |
 | Exact prize \(\delta^*\) for MCA / interleaved codes | Open |
 
