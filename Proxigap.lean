@@ -8,6 +8,7 @@ import Proxigap.Johnson
 import Proxigap.Bracket
 import Proxigap.CurveDecoding
 import Proxigap.Moments
+import Proxigap.EnergyIdentity
 import Proxigap.Attack
 import Proxigap.Protocol
 import Proxigap.Instances.F97
