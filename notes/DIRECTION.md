@@ -16,13 +16,13 @@ and (iii) composes with the Lean track's pre-wired seam
 
 ## Priority stack
 
-1. **Primary — T-C tower recursion** (continuation prompt in the Link A
-   note's orbit; targets T-A..T-D). Milestone M1: a recursive formula
-   Cond(n,m,a) that reproduces every measured cap (122, 70, and the
-   m=3 values 56/48/44 including *why* m=3 caps are p-dependent) and
-   **predicts one fresh configuration before it is measured**
-   (predict-then-run is mandatory). Milestone M2: mixed-32 and
-   quarter-64 derived as the recursion's cross terms [DERIV].
+1. **Primary — T-C tower recursion** (Link A note; targets T-A..T-D).
+   Status 2026-07-17: (16,5,1) sector Cond = 122/70 **PASS**; (16,3,1)
+   purity **FAIL** with quantified gas gap 24; (32,m=5..7) Even-slot
+   alone underestimates max by 14–48× (**HEADLINE** — Mixed/Quarter
+   dominate). Milestone M1 still **OPEN**: need general Cond(n,m,a)
+   with Mixed/Quarter cross terms + one blind prediction. M2 (mixed-32 /
+   quarter-64 as cross terms) partially landed in T-A.
 2. **Background agents (do not block on them):** (b) the ‖c‖_∞ √s-gap
    attack (Lemma A.5.3.8 → census scaling); (c) the s=128 census
    (P1–P5 predictions recorded in the prompt). They feed the κ-ladder;

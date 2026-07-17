@@ -403,6 +403,70 @@ quarter-channel duty cycle at \(p=97\)?
 The sector formula \(\Lambda=E+M+Q+O\) itself is confirmed at \(p=353\)
 (\(300/300\)); Mixed mode \(32\) confirmed (\(291/300\)).
 
+### T-C: Cond tower recursion [DERIV + FACT-C — `verify_linkA_recursion.py`]
+
+**Candidate formula (sector form at \((n,m,g)=(16,5,1)\)).**
+\[
+\mathrm{Cond}(16,5,6)
+=\underbrace{(56-3X)}_{\mathrm{Even}=\mathrm{Cond}_8\text{ pullback}}
++\mathrm{Mixed}+\mathbf{1}_{v_2(p-1)\ge5}\cdot\mathrm{Quarter}_{\mathrm{cap}},
+\]
+with \(\mathrm{Mixed}=32\), \(\mathrm{Quarter}_{\mathrm{cap}}=64\), \(X\in\{6,10\}\)
+⇒ cap \(122\) / floor \(70\). This is the **only** closed Cond presently
+known; it is a sector taxonomy, not yet a recursive definition of
+\(\mathrm{Cond}(n,m,a)\) for general \(n\).
+
+#### (16,5,1) — PASS [FACT-C]
+
+Formula recovers \(122/70\). Fiber census \(NW=120\), seed \(7\):
+
+| \(p\) | max | min | mean |
+|---:|---:|---:|---:|
+| \(97\) | \(122\) | \(70\) | \(101.3\) |
+| \(241\) | \(122\) | \(70\) | \(82.4\) |
+
+(Note: \(p=241\) can still hit the numerical cap \(122\) on rare words even
+when the quarter *mode* is floor-like — consistent with T-B's \(v_2\)-gate
+≠ histogram law.)
+
+#### (16,3,1) — FAIL purity / gas quantified [FACT-C]
+
+**Prediction (written before the run):** maxima must drift with \(p\);
+recursion must **not** claim a single \(p\)-independent cap. Even slot
+\(C(8,2)=28\).
+
+| \(p\) | max | mean | mode | annealed \(C(16,4)/p\) |
+|---:|---:|---:|---:|---:|
+| \(97\) | \(52\) | \(36.9\) | \(36\) | \(18.8\) |
+| \(193\) | \(52\) | \(33.0\) | \(32\) | \(9.4\) |
+| \(241\) | \(48\) | \(31.6\) | \(32\) | \(7.6\) |
+| \(353\) | \(44\) | \(30.7\) | \(28\) | \(5.2\) |
+
+Gas contamination proxy: \(\max(97)-\mathrm{mode}(353)=52-28=24\).
+Annealed scale \(1/p\) tracks the means. **Kill-criterion check:** the
+m=3 failure is *explained by gas at the scale of the annealed term*
+(gap \(24\) vs annealed \(18.8\) at \(p=97\)); do **not** pivot away from
+tower recursion — instead refuse a pure \(p\)-independent Cond at small
+condensate size. Live Cond must carry an explicit gas remainder when
+\(\mathrm{Cond}\lesssim\mathrm{annealed}\).
+
+#### (32, m=5..7, g=1) — Even-slot is not Cond [FACT-C]
+
+At \(p=97\), fiber words \(r=f\circ x^{8}\). Even-slot lower bound
+\(C(16,m')\) alone **underestimates** the fiber max by \(14\)–\(48\times\):
+
+| \(m\) | even-slot | fiber max (NW) | max/slot |
+|---:|---:|---:|---:|
+| \(5\) | \(560\) | \(7732\) (\(5\)) | \(13.8\) |
+| \(6\) | \(1820\) | \(27484\) (\(2\)) | \(15.1\) |
+| \(7\) | \(1820\) | \(87868\) (\(1\)) | \(48.3\) |
+
+**HEADLINE.** Recursion that stops at “even sector = half-level Cond”
+is incomplete at \(n=32\): Mixed/Quarter (and possibly deeper tower
+strata) dominate the max. Milestone M1 (general recursive Cond + one
+blind prediction) remains **[OPEN]**; the \((16,5,1)\) sector formula is
+a special case, not the general law.
+
 ## 4. Relation to the Lean corpus
 
 The ≥ direction of T3's equality cases is already certified

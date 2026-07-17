@@ -1,0 +1,39 @@
+=== T-C Cond tower recursion ===
+
+--- Test (16,5,1): recover 122/70 ---
+  [DERIV] (56-3*10)+32+64=122
+  [DERIV] (56-3*6)+32+0=70
+  [FACT-C] p=97: max=122 min=70 mean=101.3 (14s)
+  [FACT-C] p=241: max=122 min=70 mean=82.4 (17s)
+  PASS: (16,5,1) recursion formula = 122/70; empirics in range.
+
+--- Test (16,3,1): non-p-independent maxima / gas ---
+  [DERIV] even slot C(8,2)=28
+  PREDICTION: maxima DRIFT with p (gas); mode approaches ~28..32 at large p; recursion must NOT claim a single p-independent cap.
+  [FACT-C] p=97: max=52 mean=36.9 mode=36 annealed=18.8 top=[(36, 33), (32, 33), (40, 30), (44, 20)]
+  [FACT-C] p=193: max=52 mean=33.0 mode=32 annealed=9.4 top=[(32, 57), (36, 33), (28, 31), (40, 14)]
+  [FACT-C] p=241: max=48 mean=31.6 mode=32 annealed=7.6 top=[(32, 52), (28, 46), (36, 32), (23, 7)]
+  [FACT-C] p=353: max=44 mean=30.7 mode=28 annealed=5.2 top=[(28, 76), (32, 42), (36, 18), (40, 5)]
+  maxima across p: [52, 52, 48, 44]
+  [FACT-C] gas contamination proxy: max(97)-mode(353) = 52-28 = 24
+  [FACT-C] annealed C(16,4)/p: 97:18.8, 193:9.4, 241:7.6, 353:5.2
+  PASS as stress-test: recursion purity FAILS at m=3 (maxima [52, 52, 48, 44] not constant); gas gap=24.
+
+--- Test (32, m=5..9, g=1): fiber maxima vs Even slot ---
+  m=5: m'=3 a'~3 even-slot~560 C(32,6)=906192 NW=5
+    [FACT-C] fiber max=7732 min=7488 mean=7604 vals=[7584, 7636, 7488, 7580, 7732] (127s) max/slot=13.8
+    [FACT-C] counterexample to 'cap≈Even-slot': max=7732 >> slot=560
+  m=6: m'=3 a'~4 even-slot~1820 C(32,7)=3365856 NW=2
+    [FACT-C] fiber max=27484 min=26672 mean=27078 vals=[26672, 27484] (183s) max/slot=15.1
+    [FACT-C] counterexample to 'cap≈Even-slot': max=27484 >> slot=1820
+  m=7: m'=4 a'~4 even-slot~1820 C(32,8)=10518300 NW=1
+    [FACT-C] fiber max=87868 min=87868 mean=87868 vals=[87868] (396s) max/slot=48.3
+    [FACT-C] counterexample to 'cap≈Even-slot': max=87868 >> slot=1820
+  m=8: SKIPPED full fiber census (C(32,9)=28048800 too costly); even-slot lower bound ~1820 [OPEN]
+  m=9: SKIPPED full fiber census (C(32,10)=64512240 too costly); even-slot lower bound ~4368 [OPEN]
+
+=== VERDICT ===
+  (16,5,1): PASS — Cond_cap/floor = 122/70 via Even+Mixed+Quarter.
+  (16,3,1): FAIL purity — maxima [52, 52, 48, 44] drift with p; gas gap max97-mode353=24; annealed scales 1/p.
+  (32,m=5..9): Even-slot alone does NOT predict the fiber max (Mixed/Quarter dominate); measurements recorded as [FACT-C].
+
