@@ -107,6 +107,34 @@ The rung theorem is Finset/Vieta algebra (Lean target, EnergyIdentity
 style; candidate for the UlamAI-Prover pipeline). Curve certificates ship
 in the v12 Hankel packet grammar with replayable scripts.
 
+## 4.5 Scope caveats and novelty audit (added after skeptical review)
+
+**(i) Even-word restriction — the main gap.** The verified rung identity
+requires \(r(-x)=r(x)\). The prize ledger \(U(a_0{+}1)\) quantifies over
+**all** words. Known worst cases (KKH, quotient-core) are
+quotient-symmetric and our landscape data shows even/fiber words
+maximize, but "even words are worst-case" is **unproved**. Two repair
+routes, now above T1 in priority: (a) the **two-word rung** — for general
+\(r\), the \(\{\pm x\}\) pair-conditions split against the even/odd
+parts \((r_e,r_o)\), giving an interleaved descent [DERIV to write];
+(b) an even-maximizer reduction. Until one lands, the Descent
+Certificate computes a class ledger, not the worst case.
+
+**(ii) Novelty is narrower than first stated.** The even/odd split is
+the FRI fold; the tower/fiber machinery appears in rs-mca Paper B
+(inverse-quotient rigidity uses \(x\mapsto x^{2^i}\); `thm:descent` is
+an unsafe-side dyadic descent). What appears new here is the *safe-side
+exact census identity* with the curve sector accounted and its
+subcritical emptiness — but the FRI/BCIKS folding-soundness literature
+must be checked for a deterministic census analogue before any priority
+claim. [OPEN: targeted literature audit.]
+
+**(iii) rs-mca dependence.** The staircase targets and budgets are from
+AI-assisted drafts that self-describe as needing revision (and have a
+removed-false-theorem history). Treat \(a_0\), \(B^*\) as
+[FACT-L pending audit]; the descent machinery is independent of the
+specific integers.
+
 ## 5. Kill criteria
 
 1. **Curve growth:** measure the rung exactly at 32→16 and 64→32. If the
@@ -169,3 +197,31 @@ enumeration needs \(C(64,12)\approx3.3\times10^{12}\) subsets. The
 subcritical-curve-emptiness pattern now holds **two rungs deep** with a
 validated enumerator; the assembly mechanism of Step 3 is demonstrated
 end-to-end at toy scale.
+
+**Transition edge (\(a\in\{8,9\}\), 2026-07-17) — PREDICTIONS (before run).**
+Target: curve-sector size as a function of \(a-a_{\mathrm{crit}}\) at
+\((32,5)\), \(p\in\{97,193\}\), via both direct \(C(32,a)\) and descent
+(level-16 RS + curve enumerator). Annealed proxy
+\(C(32,a)/p^{a-5}\):
+
+| \(a\) | annealed \(p{=}97\) | annealed \(p{=}193\) | regime (vs \(a{=}6\) gas / \(a{=}10\) empty) |
+|---|---:|---:|---|
+| 6 | \(\approx9340\) | \(\approx4700\) | annealed-dominated (measured) |
+| 8 | \(\approx11.5\) | \(\approx1.46\) | crossover: annealed \(\sim1\) |
+| 9 | \(\approx0.32\) | \(\approx0.020\) | just subcritical |
+| 10 | \(\approx0.0075\) | \(\approx2\cdot10^{-4}\) | empty (measured) |
+
+Predictions (record before `verify_rung_transition.py`):
+1. **Identity exact at every \(a\)** (even words): for even \(a=8\),
+   \(\Lambda_8=\Lambda_4(16)+\mathrm{Curve}_8\); for odd \(a=9\), even-sector
+   agreements are always even so the threshold lifts,
+   \(\Lambda_9^{\mathrm{even}}(32)=\Lambda_{\lceil9/2\rceil}(16,3)=\Lambda_5(16)\)
+   and \(\Lambda_9=\Lambda_5(16)+\mathrm{Curve}_9\) (odd-\(a\) clause; full
+   statement in T2).
+2. **Curve sector interpolates** between annealed-dominated (\(a{=}6\)) and
+   empty (\(a{=}10\)): at \(a{=}8\) expect \(O(1)\)–\(O(10)\) survivors
+   (order of the annealed proxy, \(\sim1/p\) across the two primes); at
+   \(a{=}9\) expect \(0\) or a handful (annealed \(\ll1\)), i.e. the
+   certificate obligation collapses within one step of
+   \(a_{\mathrm{crit}}\approx9\).
+3. Direct and descent agree digit-exactly on every word.
