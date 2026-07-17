@@ -49,9 +49,13 @@ lake build
 | `Proxigap.CurveDecoding` | degree-`ℓ` curves generalizing lines (`ℓ = 1`); the [GGSW26] curve-decodability framework — `curveEval`, `curveCloseFrac`, and the proved `ℓ = 1` sanity check that curves recover the line-based proximity gap. Definitional scaffold: the GGSW improved lower bounds are for subspace-design/random codes, **not** smooth-domain plain RS, so this does not raise the bracket | ✅ scaffold (ℓ=1 proved) |
 | `Proxigap.Moments` | list size as a **partition function**: first/second-moment identities, annealed union bound, and the **second-moment method** (`paley_zygmund`: `#{Λ≥1}·∑Λ² ≥ (∑Λ)²`). The annealed scaffold + its lever; the quenched/`Q(G)` bridge to δ* is the open part | ✅ proved |
 | `Proxigap.EnergyIdentity` | exact identity `E⁺(μ_s) = 3s²−3s + 24s·V₄`: defs + `T=T_triv+T_acc` + `|T_triv|=2s−3` + scaling `E⁺=s²+s·T` + boxed form under `GenericStabilizer` (**0 `sorry`**) | ✅ proved |
+| `Proxigap.EnergySumset` | annealed energy→sumset bridge: `additiveEnergy = Finset.addEnergy` + Cauchy–Schwarz `|G|⁴ ≤ \|G+G|·E⁺(G)` (pairwise distinct-sums lower bound). **Honest scope:** `r=2` only; `r`-fold coverage for full KKH/admissibility is not proved here | ✅ proved |
 | `Proxigap.Attack` | **Lemma 6.12** (`winning_set_lower_bound`): a full pair list `Λ` with `0 < \|Λ\| < \|𝔽\|` yields an invalid instance won on `≥ \|𝔽\|·\|Λ\|/(\|𝔽\|+2\|Λ\|)` challenges; built from linear-functional kernel counting + **Claim B.1** (averaging + Cauchy–Schwarz) applied twice | ✅ proved |
 | `Proxigap.Protocol` | **Construction 6.9** batching IOR: relations `Rel1Mem`/`PairValid`, `winningFrac`, `BatchSoundnessGE`; **Lemma 6.13** (`batchSoundnessGE_of_line`) and **Lemma 6.12** in soundness-error form (`batchSoundnessGE_of_pairList`); the RS encoder `RSEnc` as a linear map with image `= RSCode` | ✅ proved |
 | `Proxigap.Instances.KoalaBear` | certified list blow-up over the Koala Bear prime `q = 2³¹−2²⁴+1` (the [ABF26] §6.4 base field), rate exactly 1/2: `(128 choose 64) ≈ 2¹²⁴` codewords at `δ = 1/2` (C.6), folded/antipodal rungs, and `exceeds_challenge_budget` (`q⁶ < 2¹²⁸·(128 choose 64)` via the central-binomial bound) | ✅ proved |
+| `Proxigap.ParameterCard` | **two-sided parameter cards** (safe dual of the attack ladder): below Johnson, `\|Λ\|` is a field-independent constant and `ListBoundHolds ρ m δ ε*` for **every** interleaving `m` (`listChallenge_holds_interleaved`); protocol dual is the honest bridge `winningFrac ≤ lineCloseFrac` (not a fabricated soundness number); concrete F97 card `≤12` at `δ=2/5` vs `≥136` at `δ=5/8`. **Honest scope:** list side below J only — unconditional protocol number and production CA break are out of scope here | ✅ proved |
+| `Proxigap.Interleaving` | elementary transfer `Λ(C^{≡m},δ) ≤ Λ(C,δ)^m` (row-domination + product injection). **Honest scope:** easy exponent-`m` bound; the load-bearing safe verdict (same Johnson constant, independent of `m`) lives in `ParameterCard`; GGR11 / Lemma 2.10 covering argument not claimed | ✅ proved |
+| `Proxigap.Interface` | seam to the admissibility track: `batchSoundnessGE_one_of_caError` (any `ε_ca=1` ⇒ Construction 6.9 soundness error 1) and **conditional** `KoalaBear.batch_soundness_one_of_ca`. **Honest scope:** zero-glue landing pad — does *not* discharge the production CA certificate | ✅ proved |
 
 **Axiom audit** (`#print axioms`): `kkh_ca_lower_bound`, `mcaError_ge_of_linear`,
 `caErrorLE_of_mcaErrorLE`, `pgErrorLE_of_caErrorLE`, `winning_set_lower_bound`
@@ -174,7 +178,13 @@ resolution does not yet exist to formalize (see the second-moment / `E[Λ²]
    soundness break (error 1 over 𝔽₉₇). Next: lift the attack to the interleaved
    codeword-pair language, and compose the Koala Bear list certificate through
    Lemma 6.12 once an ε_ca instance for it exists.
-8. **Upstream** (on hold until approved) definitions to [ArkLib](https://github.com/Verified-zkEVM/ArkLib)
+8. ~~Parameter cards (safe side)~~ — **done** (`Proxigap.ParameterCard`):
+   below Johnson the list-decoding grand challenge *holds*
+   (`ListBoundHolds ρ m δ ε*` for every `m`); F97 two-sided card
+   (`≤12` below J / `≥136` above J). The protocol dual stops at the honest
+   `winningFrac ≤ lineCloseFrac` bridge (a number needs the open proximity
+   gap). Seam to production breaks: `Proxigap.Interface` (conditional on CA).
+9. **Upstream** (on hold until approved) definitions to [ArkLib](https://github.com/Verified-zkEVM/ArkLib)
    (EF's Verified-zkEVM formalization of FRI/STIR/WHIR), where they can anchor
    protocol soundness statements with the open conjectures as named axioms.
 
@@ -194,13 +204,25 @@ external result is missing); **open** = doable, just not done.
   remove — it needs a mathematical advance first.
 - **Production-field CA / protocol break (Koala Bear, M31, …).** We have the
   *list-decoding* certificate over Koala Bear (`Instances.KoalaBear`:
-  list > budget at δ = 1/2), but **not** a correlated-agreement certificate,
-  so the `F97.batch_soundness_one`-style protocol break does not yet transfer
-  to a production field. Root cause is external: [ABF26] §6.4 notes Lemma C.1
-  needs a large family ℱ with large `Λ_ℱ`, and none is known for these
-  smooth-domain prime fields (this is exactly BCHKS admissibility, Conjecture
-  1.12 — the subject of the additive-energy notes in `notes/`). Blocked until
-  either an admissibility instance is proven or a large ℱ is exhibited.
+  list > budget at δ = 1/2), the *safe* list verdict below Johnson for every
+  `m` (`ParameterCard.listChallenge_holds_interleaved`), and the
+  zero-glue seam (`Interface.batchSoundnessGE_one_of_caError` /
+  `KoalaBear.batch_soundness_one_of_ca`). What is still missing is the
+  correlated-agreement certificate itself, so the `F97.batch_soundness_one`-style
+  protocol break does not yet transfer to a production field. Root cause is
+  external: [ABF26] §6.4 notes Lemma C.1 needs a large family ℱ with large
+  `Λ_ℱ`, and none is known for these smooth-domain prime fields (BCHKS
+  admissibility, Conjecture 1.12 — the subject of the additive-energy notes in
+  `notes/`). `EnergySumset` supplies only the pairwise (`r=2`) Cauchy–Schwarz
+  end of that bridge. Blocked until either an admissibility instance is proven
+  or a large ℱ is exhibited — then `Interface` completes the break with no
+  extra glue.
+- **Unconditional protocol soundness *number* below Johnson.** 
+  `ParameterCard.winningFrac_le_lineCloseFrac` is the honest dual of
+  `BatchSoundnessGE`: winning fraction ≤ `lineCloseFrac`. Turning that into
+  a concrete ε needs a proximity-gap bound on `lineCloseFrac` for
+  smooth-domain RS — still open near capacity. We deliberately do not
+  fabricate a constant.
 - **`native_decide` at deployed scale.** Certificates over a realistic domain
   (`n = 2¹⁸`, full field) exceed memory: `Finset.decidableBAll` at large
   `ZMod` moduli costs ~5 GB to native-compile (see
@@ -210,21 +232,29 @@ external result is missing); **open** = doable, just not done.
 
 ### Open (doable, not yet done)
 
-- **Interleaved lift of the attack.** `Attack`/`Protocol` state the winning-set
-  bound for a codeword *pair* `(f₁, f₂)`; generalize to `m`-way `C^{≡m}` and
-  the interleaved metric, matching the paper's general Construction 6.9.
+- **Interleaved lift of the *attack*.** List-side interleaving is done
+  (`ParameterCard` same-constant Johnson; `Interleaving` elementary `L^m`).
+  `Attack`/`Protocol` still state the winning-set bound for a codeword *pair*
+  `(f₁, f₂)`; generalize to `m`-way `C^{≡m}` and the interleaved metric,
+  matching the paper's general Construction 6.9.
 - **Koala Bear through Lemma 6.12.** `batchSoundnessGE_of_pairList` needs
   `0 < |Λ| < |𝔽|`; the Koala Bear list is `≫ |𝔽|`, so it cannot feed 6.12
   directly (F97 used the size-uncapped Lemma 6.13 route). A protocol break
-  there needs either a CA certificate (see blocked, above) or a size-`(|𝔽|−1)`
-  sublist argument that preserves invalidity — an open design question.
+  there needs either a CA certificate (see blocked, above — `Interface` is
+  ready) or a size-`(|𝔽|−1)` sublist argument that preserves invalidity — an
+  open design question.
 - **Multi-round soundness.** Only the single-round Construction 6.9 is
   formalized. Composing rounds (the full FRI/WHIR folding, Construction 6.2)
   to an end-to-end soundness error is a larger open target.
 - **The `E[Λ²] = Q(G)` bridge.** `Moments` (annealed second moment) and
-  `EnergyIdentity` (`E⁺(μ_s) = 3s²−3s+24s·V₄`) are the two ends of the
-  quenched-vs-annealed reduction; connecting them into a worst-case list bound
-  is the analytic core the research notes are circling (`notes/`).
+  `EnergyIdentity` (`E⁺(μ_s) = 3s²−3s+24s·V₄`) / `EnergySumset` (pairwise
+  `|G+G|`) are ends of the quenched-vs-annealed reduction; connecting them
+  into a worst-case list bound — and lifting pairwise sums to `r`-fold
+  coverage — is the analytic core the research notes are circling (`notes/`).
+- **GGR11 / Lemma 2.10 for general codes.** The covering-argument form of
+  interleaving (exponent independent of `m` without using MDS distance) is
+  flagged open in [ABF26] §7; our RS-specific same-constant bound does not
+  settle it.
 - **Quantum.** No formal quantum model in the repo; the Grover-grinding
   security analysis is prose only. Formalizing a QROM grinding bound is
   out-of-scope but noted.

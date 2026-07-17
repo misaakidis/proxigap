@@ -14,11 +14,12 @@ challenges of the KKH attack (`Proxigap.KKH`); via the two-fluid law
 (`sq_sum_le_card_mul_sum_sq`) behind the Johnson bound and Paley–Zygmund —
 the annealed second moment, here on the sum-representation function.
 
-To *use* this as a distinct-sums lower bound one needs an *upper* bound on
-`E⁺` (small energy ⇒ many sums); the condensate `3s²` is that upper bound in
-the generic regime, which is where the parallel session's two-fluid law
-enters.  The `r`-fold subset-sum coverage the full attack needs is the
-higher-moment analogue and remains open (§7 of `proximity_prize_report.md`).
+**Scope (honest).**  This is the *pairwise* (`r = 2`) Cauchy–Schwarz end of
+the bridge only: energy ↔ `|G+G|`.  To *use* it as a distinct-sums lower
+bound one still needs an *upper* bound on `E⁺` (the condensate `3s²` in the
+generic regime — from `EnergyIdentity`).  The `r`-fold subset-sum coverage
+the full KKH / admissibility attack needs is the higher-moment analogue and
+is **not** proved here (§7 of `proximity_prize_report.md`).
 -/
 import Proxigap.EnergyIdentity
 import Mathlib.Combinatorics.Additive.Energy
@@ -42,13 +43,11 @@ theorem additiveEnergy_eq_addEnergy (G : Finset F) :
     (fun p => ((p.1.1, p.2.1), (p.1.2, p.2.2)))
     (fun p => ((p.1.1, p.2.1), (p.1.2, p.2.2))) ?_ ?_ ?_ ?_
   · intro p hp
-    simp only [Finset.coe_filter, Finset.mem_product, Set.mem_setOf_eq,
-      Finset.mem_coe] at hp ⊢
+    simp only [Finset.coe_filter, Finset.mem_product, Set.mem_setOf_eq] at hp ⊢
     obtain ⟨⟨⟨ha, hb⟩, hc, hd⟩, hcond⟩ := hp
     exact ⟨⟨⟨ha, hc⟩, hb, hd⟩, hcond⟩
   · intro p hp
-    simp only [Finset.coe_filter, Finset.mem_product, Set.mem_setOf_eq,
-      Finset.mem_coe] at hp ⊢
+    simp only [Finset.coe_filter, Finset.mem_product, Set.mem_setOf_eq] at hp ⊢
     obtain ⟨⟨⟨ha, hb⟩, hc, hd⟩, hcond⟩ := hp
     exact ⟨⟨⟨ha, hc⟩, hb, hd⟩, hcond⟩
   · intro p _; simp

@@ -11,15 +11,20 @@ additive-combinatorics (admissibility) track.
 the subject of the `notes/` energy/resonance work.
 
 This file pre-wires the composition so that admissibility, once proven for a
-field, drops straight into a certified protocol break with no extra glue:
+field, drops straight into a certified protocol break with no extra glue —
+the missing rung between "we believe these parameters are broken" and
+"we proved a production STARK unsound."
 
-* `batchSoundnessGE_one_of_caError` — the general lemma behind the 𝔽₉₇
-  break: *any* correlated-agreement certificate `ε_ca(RS[F,L,k], δ) = 1`
-  yields soundness error `1` for Construction 6.9 over that code.
-* `KoalaBear.batch_soundness_one_of_ca` — the Koala Bear break stated
-  **conditionally** on its CA certificate.  Supplying that hypothesis (e.g.
-  from `kkh_ca_lower_bound` once the order-`64` subgroup's subset sums are
-  shown to cover 𝔽_q) completes a production-field protocol break.
+**Scope (honest).**  Nothing here discharges the production CA certificate;
+no admissibility axiom is assumed.  The theorems are pure composition:
+*given* `ε_ca = 1`, Construction 6.9 has soundness error 1.  The Koala Bear
+statement is therefore *conditional* — a zero-glue landing pad for the
+parallel admissibility track, not a completed production break.
+
+* `batchSoundnessGE_one_of_caError` — field-generic engine behind the 𝔽₉₇
+  break: any `CAErrorGE (RS[F,L,k], δ) = 1` yields `BatchSoundnessGE … 1`.
+* `KoalaBear.batch_soundness_one_of_ca` — same, specialized, still
+  conditional on the CA hypothesis.
 -/
 import Proxigap.Protocol
 import Proxigap.Instances.KoalaBear

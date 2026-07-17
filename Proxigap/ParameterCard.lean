@@ -1,6 +1,11 @@
 /-
-Proxigap: two-sided parameter verdicts — the *safe* companion to the
+Proxigap: two-sided **parameter cards** — the *safe* companion to the
 certified attacks.
+
+Endgame shape: a machine-checked sound-or-broken verdict, with a concrete
+soundness number, for every deployed STARK field — something a consensus
+spec could cite the way it cites a hash function's security level.  This
+module is the affirmative half of that card.
 
 Same compositional style as the attack ladder (`Proxigap.Attack`,
 `Proxigap.Protocol`), opposite sign.  Below the Johnson radius the
@@ -12,23 +17,24 @@ words) this gives a machine-checked verdict per `(field, domain, rate, δ)`
 tuple: **safe** below Johnson, **broken** above for smooth-domain
 structured centers.
 
-* `listSize_below_johnson_le` — below Johnson (`ρ = k/n < (1−δ)²`) the list
-  obeys `|Λ(δ, f)| · ((1−δ)² − ρ) ≤ 1 − δ`, i.e.
-  `|Λ| ≤ (1 − δ)/((1−δ)² − ρ)`, a constant independent of `|F|`.
-* `listChallenge_safe_below_johnson` — hence for `|F|` large enough,
-  `|Λ| ≤ ε*·|F|`: the list-decoding grand challenge is *satisfied* at
-  `δ < J`.  This is a positive answer in the sub-Johnson regime, the exact
-  dual of `F97.listSize_ge_136` (a failure above Johnson).
-* `BatchSoundnessLE` / `winningFrac_le_lineCloseFrac` — the protocol-level
-  dual of `BatchSoundnessGE`.  The winning fraction of *any* instance is at
-  most the fraction of the line that is `δ`-close to the code.  Turning this
-  into an unconditional soundness *number* additionally needs a
-  proximity-gap bound on `lineCloseFrac` (the open term for smooth-domain RS
-  near capacity), so the protocol-soundness verdict is stated as this honest
-  bridge rather than a fabricated constant.
-* `F97.card_two_sided` — a concrete two-sided card on one field: at `δ = 2/5`
-  (below Johnson) every list of `RS[𝔽₉₇, L, 10]` has `≤ 12` codewords, while
-  at `δ = 5/8` (above Johnson) some list has `≥ 136` (`F97.listSize_ge_136`).
+**Scope (honest).**  What is proved here is the *list-decoding* side of
+the card below Johnson — including the challenge's actual `C^{≡m}` form,
+for every interleaving factor `m`, with the *same* constant (min-distance
+of `C^{≡m}` equals that of `C`, so `johnson_listBound` applies directly).
+What is *not* proved: an unconditional protocol soundness *number* below
+Johnson (needs a proximity-gap bound on `lineCloseFrac`, still open for
+smooth-domain RS near capacity); the CA / production-field break (see
+`Proxigap.Interface`, blocked on BCHKS admissibility); and pinning δ*
+inside the Johnson–capacity bracket (open research).
+
+* `listSize_below_johnson_le` / `listChallenge_safe_below_johnson` —
+  base-code (`m = 1`) safe bound and grand-challenge satisfaction below J.
+* `listChallenge_holds_below_johnson` / `listChallenge_holds_interleaved` —
+  the paper's own `ListBoundHolds` predicate, for `m = 1` and every `m`.
+* `BatchSoundnessLE` / `winningFrac_le_lineCloseFrac` — protocol dual of
+  `BatchSoundnessGE`; honest bridge, not a fabricated constant.
+* `F97.listSize_le_12_below_johnson` — concrete two-sided card on one
+  field: ≤12 at `δ = 2/5` (below J) vs ≥136 at `δ = 5/8` (above J).
 -/
 import Proxigap.Bracket
 import Proxigap.Protocol

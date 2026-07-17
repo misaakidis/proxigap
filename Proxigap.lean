@@ -15,4 +15,5 @@ import Proxigap.Protocol
 import Proxigap.Instances.F97
 import Proxigap.Instances.KoalaBear
 import Proxigap.ParameterCard
+import Proxigap.Interleaving
 import Proxigap.Interface
