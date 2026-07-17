@@ -36,20 +36,34 @@ document itself declares; every sign correct; the nonvacuousness window
 \(w\le21\) and the \(w=22\) failure crossover confirmed independently.
 **The collision-pricing layer of the unsafe certificates is sound.**
 
-## What was NOT audited (layers 2–3) — still [FACT-L pending]
+## Layer 2 — list-row minting inequalities: [FACT-C: PASS, exact]
 
-1. **The identity-prefix floor lemma** (pigeonhole from priced prefix
-   fibers to a large list at one word) — statement-level plausible,
-   pigeonhole arithmetic not replayed.
-2. **The deep-point conversion** (list mass → MCA/list unsafe edge; the
-   comparison \(\binom nm>|B|^w\lfloor\varepsilon^*Q\rfloor\)) — the
-   per-row \(|B|^w\) and \(Q=q_{\mathrm{line}}\) accounting (sextic
-   extension for KoalaBear) is exactly the field-ledger discipline Paper
-   C warns about; not yet replayed. This is where a₀ itself is minted.
-3. **Scanner replay** of the four printed rows and the Mersenne-31
-   circle-transport variants (margins there are only 3.3/3.1 bits — the
-   thinnest claims in the package and the highest-priority remaining
-   check).
+The floor (`lem:capff1-identity-prefix-floor`, proof read: pigeonhole
+over \(p^w\) prefix tuples of elementary symmetric functions;
+injectivity via monic-locator equality; \(B\)-valuedness of \(U_{z^*}\)
+fine since \(D\subset\mathbb F_p\)) mints unsafe at agreement \(m\) iff
+\(\binom nm\,2^{\varepsilon}>p^{\,w+\mathrm{ext}}\), \(w=m-k\).
+Independent replay (\(n=2^{21},k=2^{20}\)):
+
+| row | \(m\) | \(w\) | recomputed | printed |
+|---|---:|---:|---:|---:|
+| KoalaBear list (\(p^6,2^{-128}\)) | 1116046 | 67470 | **+9.16** | +9.2 |
+| — at \(m{+}1\) | 1116047 | 67471 | **−22.01** | −22.0 |
+| Mersenne-31 list (\(p'^4,2^{-100}\)) | 1116022 | 67446 | **+28.11** | +28.1 |
+| — at \(m{+}1\) | 1116023 | 67447 | **−3.07** | −3.1 |
+
+All four to printed precision; the \(\approx31.2\)-bit per-step drop
+(\(\log_2p+\log_2\tfrac m{n-m}\)) is structural. **The list-row
+\(a_0\) integers (1116046, 1116022) are audit-confirmed and may be
+hard-coded in assembly plans.**
+
+## Still NOT audited — [FACT-L pending]
+
+1. **MCA rows** (KoalaBear a₀ = 1116047, Mersenne 1116023): floor at
+   \(K=k+1\) + deep-point conversion + the *flexible-budget*
+   certificate (`prop:capg-moved-frontier`) — one further layer; the
+   thinnest remaining claims.
+2. **Scanner replay** of the full four-row output and circle transports.
 
 ## Implication for the Descent Certificate roadmap
 
