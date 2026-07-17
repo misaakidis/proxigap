@@ -37,7 +37,8 @@ This is a **partial** prize contribution: evidence and mechanism for BCHKS Conje
 | Unconditional average bound \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^5/p)\) | **Claimed** [THEOREM, §A.4] |
 | Weight-\(m\) bound \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^{m+1}/p)\) | **Claimed** [THEOREM, §A.7] |
 | Sharp average \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=(1{+}o(1))s^m/p\) | [CONJ A.5, ensemble-anchored]; reduces to dyadic equidistribution of prime divisors of \(N(\alpha_\tau)\) |
-| Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,s^{49/20}L^{1/5})\) | **Claimed** [THEOREM A.5.2−]; saves \(s^{3/20}\) at TZ edge (MRSS) — not sharp |
+| Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,s^{49/20}L^{1/5})\) | **Claimed** [THEOREM A.5.2−]; best TZ average (MRSS) |
+| MRSS+CS packaging: \(\sum\rho^2\ll s^{8.45}L^{1/5}/\log X\) (eff. \(\theta=1.85\)) | **Claimed** [THEOREM]; beats A.4 by \(s^{0.075}\); **dominated by A.5.2−** at TZ |
 | Missing bilinear: \(\sum_p\rho(p)^2\ll s^{2m+1+\theta}/(X\log X)\) for some \(\theta<2\) | **[OPEN] Lemma A.5.2\***; any such \(\theta\) upgrades average to \(O(s^{m+\theta/2}/p)\) via CS |
 | Off-diagonal pair-vanishing structure (\(m=4\)) | **Partial** [THEOREM A.5.3−]: per-pair bound + Lam–Leung + resultant; averaged \(\mathrm{Off}\ll s^9/\log X\). **Warning (tool-validated):** at TZ edge this is only effective \(\theta=12/5=2.4>2\) — **Off alone cannot unlock Lemma A.5.2\*** (missing factor \(1/X\); §A.2 tool validation) |
 | Conditional: avg \(\Omega_{(X,\infty)}^{(s)}(\gcd)=O(s^{\kappa})\), \(\kappa<0.6\) | **[CONJ A.5.3\*]** (large primes only); empirics: TZ Off mass \(=0\) at \(s=16\), one pair at \(s=32\); unproved |
@@ -432,7 +433,23 @@ for some fixed \(\theta<2\), then \(S_1\ll s^{m+\theta/2}/\log X\) and therefore
 \[
 \mathbb{E}_{p\in\mathcal{P}_X}\bigl[T_{\mathrm{acc}}^{(m)}\bigr]=O\!\Bigl(\frac{s^{m+\theta/2}}{X}\Bigr).
 \]
-In particular \(\theta=0\) yields the sharp \(O(s^m/p)\) (losing only A.5’s main-term constant). The trivial estimate \(\sum\rho^2\le\max\rho\cdot S_1\) with \(\rho\ll s\cdot E^+(\mu_s)\ll s^{69/20}L^{1/5}\) (MRSS below) only recovers a \(s^{o(1)}\) improvement near the TZ edge — the same quality as Theorem A.5.2−, not a uniform factor-\(s\) saving.
+In particular \(\theta=0\) yields the sharp \(O(s^m/p)\) (losing only A.5’s main-term constant).
+
+**Proposition (MRSS bilinear packaging) [THEOREM].** For \(m=4\), \(X\ge s^{12/5+\varepsilon}\), MRSS gives \(\rho(p)\le\tfrac{s}{2}E^+(\mu_s)\ll s^{69/20}L^{1/5}\) (\(L=\log s\)) on \(\mathcal{P}_X\), while \(S_1\le S_\Omega=O(s^5/\log X)\) by Theorems A.4–A.7. Hence
+\[
+\sum_{p\in\mathcal{P}_X}\rho(p)^2
+\;\le\;
+\max\rho\cdot S_1
+\;\ll\;
+\frac{s^{169/20}L^{1/5}}{\log X}
+\;=\;
+\frac{s^{8.45}L^{1/5}}{\log X}.
+\]
+At the TZ edge \(X=s^{12/5}\) this equals \(s^{10.85}L^{1/5}/(X\log X)\), i.e. Lemma A.5.2\* shape with effective \(\theta=1.85<2\). The CS bridge then yields
+\[
+\mathbb{E}_p[T_{\mathrm{acc}}]\ll\frac{s^{4.925}L^{O(1)}}{X},
+\]
+a power saving \(s^{0.075}\) over crude Theorem A.4. **However**, Theorem A.5.2− already gives \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll s^{49/20}L^{1/5}=s^{2.45}L^{1/5}\) at the same edge (since \(s^5/X=s^{2.6}\)), which is stronger than \(s^{4.925}/X=s^{2.525}\). Conclusion: MRSS+CS unlocks formal \(\theta=1.85<2\) against the crude first moment, but **does not improve** the hybrid Theorem A.5.2−. Earlier drafts that packaged \(\sum\rho^2=O(s^9/\log X)\) were wrong: the MRSS term \(s^{8.45}L^{1/5}/\log X\) is strictly smaller than \(s^9/\log X\).
 
 **Baker–Munsch–Shparlinski (roles-reversed; no special case).** BMS (*Mathematika* 2022; arXiv:2103.12659) bound large-sieve constants for *sparse moduli* by the additive energy of the modulus sequence. The set \(\mathcal{P}_X\subset\{p\equiv1(s)\}\) does have small additive energy (primes in a short interval / AP), so BMS applies on that side — but it sieves a coefficient sequence \((a_n)_{n\le N}\) against moduli in \(\mathcal{P}_X\), i.e. an interval (or dense set) of integers. Our object is the dual sparse list \(\{N(\alpha_\tau)\}\) of size \(\le s^m\). **No theorem in BMS (nor Baier–Zhao / Halupczok–Munsch) specializes to Lemma A.5.2\*:** low \(E^+(\mathcal{P}_X)\) is necessary for their shape of inequality but does not bound \(\sum_p\rho(p)^2\) for a fixed cyclotomic-norm multiset. The dual Fourier picture lands back on \(\sum_p p^{-1}\sum_{a\neq0}|S_p(a)|^m\).
 
@@ -444,10 +461,11 @@ In particular \(\theta=0\) yields the sharp \(O(s^m/p)\) (losing only A.5’s ma
 |---|---|
 | Incidence comparison \(T_{\mathrm{acc}}\leftrightarrow S_\Omega\); orbit lemma; squarefree honesty; max-\(\Omega^{(s)}\) negative; CS bridge | **Proved** [DERIV] above |
 | Crude \(S_\Omega=O(s^{m+1}/\log X)\) | **Proved** [THEOREM A.4–A.7] |
-| Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,\,s^{49/20}L^{1/5})\) via MRSS \(E^+(\mu_s)\ll s^{49/20}\log^{1/5}s\) for \(s\le\sqrt{p}\) | **Proved** [THEOREM A.5.2−] below — saves \(s^{3/20}\) at TZ edge; does **not** reach \(O(s^4/p)\) |
-| Lemma A.5.2\* (display below): \(\sum\rho^2\ll s^{2m+1+\theta}/(X\log X)\), some \(\theta<2\) | **[OPEN]** — single missing input; \(\theta=0\) \(\Rightarrow\) sharp A.5.2 |
-| Pair-vanishing skeleton \(m=4\): Lemmas A.5.3.1–5; averaged Off \(O(s^9/\log X)\) | **Partial** [THEOREM A.5.3− / §A.5.3] — loses factor \(X\) vs target; no \(\theta<2\) |
-| \(S_\Omega=O(s^m/\log X)\) | **Open** — equivalent to A.5.2; follows from Lemma A.5.2\* with \(\theta=0\) |
+| Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,\,s^{49/20}L^{1/5})\) via MRSS | **Proved** [THEOREM A.5.2−] — best current average at TZ |
+| MRSS+CS: \(\sum\rho^2\ll s^{169/20}L^{1/5}/\log X\) (eff. \(\theta=1.85\)); \(\mathbb{E}[T_{\mathrm{acc}}]\ll s^{4.925}L^{O(1)}/X\) | **Proved** [THEOREM] — beats A.4 slightly; **dominated by A.5.2−** at TZ |
+| Lemma A.5.2\* with \(\theta=0\) (sharp) | **[OPEN]** |
+| Pair-vanishing / Conjecture A.5.3\* (large primes \(>X\)) | **Partial + CONJ** [§A.5.3] |
+| \(S_\Omega=O(s^m/\log X)\) | **Open** — sharp A.5.2 |
 
 **Theorem A.5.2− (hybrid first moment, \(m=4\)) [THEOREM].** Fix \(s=2^v\), \(\varepsilon>0\), and \(X\ge s^{12/5+\varepsilon}\). Then \(s\le\sqrt{X}\) (in fact \(s=o(\sqrt{X})\)), so Murphy–Rudnev–Shkredov–Shteinikov (arXiv:1712.00410, Thm 3 / Cor. for subgroups) gives
 \[
@@ -574,16 +592,15 @@ O\!\Bigl(\frac{s^{9}}{\log X}\Bigr).
 
 Compare to Lemma A.5.2\*'s off-diagonal target \(O\bigl(s^{9+\theta}/(X\log X)\bigr)\): **Theorem A.5.3− loses a factor \(X\)**. Feeding A.5.3− into Cauchy–Schwarz does **not** improve Theorem A.4 (the resulting \(S_1\) bound is weaker than the crude first-moment estimate at the TZ edge). The same obstruction blocks packaging A.5.3.1 alone as a uniform \(\theta<2\).
 
-**Strongest rigorous bilinear inequality currently available (packaging only).** Combining A.5.3− with the pointwise MRSS bound \(\rho(p)\ll s\cdot E^+(\mu_s)\ll s^{69/20}L^{1/5}\) and \(S_1=O(s^5/\log X)\),
+**Strongest rigorous bilinear inequality currently available.** Combining the per-pair Off bound with MRSS as in the packaging proposition above,
 \[
 \sum_{p\in\mathcal{P}_X}\rho(p)^2
 \;\ll\;
-\min\Bigl(\frac{s^{9}}{\log X},\;
-s^{69/20}L^{1/5}\cdot\frac{s^{5}}{\log X}\Bigr)
+\frac{s^{169/20}L^{1/5}}{\log X}
 \;=\;
-O\!\Bigl(\frac{s^{9}}{\log X}\Bigr)
+O\!\Bigl(\frac{s^{8.45}L^{1/5}}{\log X}\Bigr)
 \]
-in the full TZ range (the MRSS hybrid is the smaller term only for tiny \(s\)). This is **not** of the shape \(s^{9+\theta}/(X\log X)\) for any fixed \(\theta\), and does **not** unlock a uniform factor-\(s^{\delta}\) saving on \(\mathbb{E}_p[T_{\mathrm{acc}}]\) beyond Theorems A.4 and A.5.2−.
+(not \(O(s^9/\log X)\)). This is Lemma A.5.2\* shape with \(\theta=1.85\) at TZ, but the resulting moment is **dominated by Theorem A.5.2−**. The averaged Off-only bound \(O(s^9/\log X)\) remains too weak to beat either.
 
 ##### Tiny sanity check [FACT-C, `verify_pair_vanishing.py`]
 
@@ -614,7 +631,8 @@ C\,s^{8+\kappa}.
 
 3. **Fourier double energy over \(p\equiv1(s)\):** estimate \(\sum_{p\in\mathcal{P}_X}p^{-2}\sum_{a,b\neq0}|S_p(a)|^4|S_p(b)|^4\) after condensate removal; no cancellation theorem available at \(X=s^{O(1)}\).
 
-**Status.** Lemma A.5.2\* remains **[OPEN]** for every \(\theta<2\). Section A.5.3 records the correct per-pair and resultant skeleton, Lemma A.5.3.2′, Conjecture A.5.3\* (large-prime form), and \(s\le32\) evidence that the TZ off-diagonal is nearly empty — not a fake \(\theta\).
+**Status.** Lemma A.5.2\* with \(\theta=0\) (sharp) remains **[OPEN]**. Formal \(\theta=1.85\) via MRSS+CS is proved but dominated by Theorem A.5.2− at TZ. Conjecture A.5.3\* (large primes \(>X\)) is the live route to beating A.5.2−.
+
 ### A.6 Why this is the right first theorem
 
 (i) The physics skeleton transfers intact (factorial moments + Fourier → character/divisor sums); (ii) the unconditional half needs only *standard* analytic number theory (cyclotomic norms + Thorner–Zaman), avoiding open equidistribution at \(s=p^{o(1)}\); (iii) the sharp half isolates a single, clean, ensemble-anchored arithmetic conjecture (Conjecture A.5). It does **not** pin \(\delta^*\); it makes rigorous (on average, up to the exponent) the condensate/gas mechanism on which the §5 fiber conjecture rests. Higher factorial moments (full Poisson, breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\)) remain open, mirroring BCMN Part II.
@@ -668,8 +686,9 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 - [x] State precise dyadic-equidistribution conjecture for prime divisors of \(N(\alpha_\tau)\) (Conjecture A.5) with sharp-moment corollary + attack sketch (§A.5)
 - [ ] Prove Conjecture A.5 (or the weaker \(O(s^m/\log X)\) upper bound of §A.5.2) → sharp \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^m/p)\) [CONJ → theorem]
 - [x] Rigorous A.5.2 attack: \(S_\Omega/S_1\), orbit lemma, detection, CS bridge, BMS non-applicability; hybrid Thm A.5.2− via MRSS \(E^+\ll s^{49/20}L^{1/5}\) (saves \(s^{3/20}\) at TZ); isolated [OPEN] Lemma A.5.2\* on \(\sum\rho^2\)
-- [ ] Prove Conjecture A.5.3\* (avg good-gcd height \(\kappa<0.6\)) → some \(\theta<2\) [CONJ → theorem]
-- [ ] Prove Lemma A.5.2\* for some \(\theta<2\) (ideally \(\theta=0\), even \(m=4\) only) [OPEN]
+- [x] MRSS+CS packaging: \(\sum\rho^2\ll s^{8.45}L^{1/5}/\log X\) (eff. \(\theta=1.85\)); moment beats A.4, dominated by A.5.2− at TZ
+- [ ] Prove Conjecture A.5.3\* (large-prime avg gcd height) → beat A.5.2− [CONJ → theorem]
+- [ ] Prove Lemma A.5.2\* with \(\theta=0\) (sharp) [OPEN]
 - [x] Off-diagonal pair-vanishing attack \(m=4\): Lemmas A.5.3.1–5; Thm A.5.3− Off \(O(s^9/\log X)\); sanity `verify_pair_vanishing.py` (\(s=8,16,32\); avg \(\log D\) decreasing) — **no** \(\theta<2\) yet (§A.5.3)
 - [ ] Full Poisson: higher factorial moments; breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\) [OPEN]
 - [x] Align notation with ABF26 Def 4.3 (MCA) and interleaved \(\mathcal{C}^{\equiv m}\) (§1.1); Lean: `Agreement.lean` / `Code.lean`
