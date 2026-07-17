@@ -178,6 +178,64 @@ resolution does not yet exist to formalize (see the second-moment / `E[Λ²]
    (EF's Verified-zkEVM formalization of FRI/STIR/WHIR), where they can anchor
    protocol soundness statements with the open conjectures as named axioms.
 
+## Blocked and open topics
+
+An honest account of what stands between the current state and a full
+resolution. **Blocked** = cannot be formalized now (no proof exists, or an
+external result is missing); **open** = doable, just not done.
+
+### Blocked (no proof to check yet)
+
+- **The prize itself — worst-case δ\* inside the bracket.** Pinning δ* in
+  `[J(δ_min), capacity − Θ(1/log|𝔽|)]` is the open *research* problem; Lean
+  checks proofs, and this one does not exist. The likely answer is
+  δ\* = δ_LDC = H_q⁻¹(1−ρ), but the matching worst-case *upper* bound on the
+  list in the gap is unproved. This is the one blocker that is not ours to
+  remove — it needs a mathematical advance first.
+- **Production-field CA / protocol break (Koala Bear, M31, …).** We have the
+  *list-decoding* certificate over Koala Bear (`Instances.KoalaBear`:
+  list > budget at δ = 1/2), but **not** a correlated-agreement certificate,
+  so the `F97.batch_soundness_one`-style protocol break does not yet transfer
+  to a production field. Root cause is external: [ABF26] §6.4 notes Lemma C.1
+  needs a large family ℱ with large `Λ_ℱ`, and none is known for these
+  smooth-domain prime fields (this is exactly BCHKS admissibility, Conjecture
+  1.12 — the subject of the additive-energy notes in `notes/`). Blocked until
+  either an admissibility instance is proven or a large ℱ is exhibited.
+- **`native_decide` at deployed scale.** Certificates over a realistic domain
+  (`n = 2¹⁸`, full field) exceed memory: `Finset.decidableBAll` at large
+  `ZMod` moduli costs ~5 GB to native-compile (see
+  `memory/proxigap-build-environment`). Worked around with small `n` +
+  filter-count statements, but a *full-scale* certificate needs kernel-level
+  `decide` or a verified external counter — not feasible in this environment.
+
+### Open (doable, not yet done)
+
+- **Interleaved lift of the attack.** `Attack`/`Protocol` state the winning-set
+  bound for a codeword *pair* `(f₁, f₂)`; generalize to `m`-way `C^{≡m}` and
+  the interleaved metric, matching the paper's general Construction 6.9.
+- **Koala Bear through Lemma 6.12.** `batchSoundnessGE_of_pairList` needs
+  `0 < |Λ| < |𝔽|`; the Koala Bear list is `≫ |𝔽|`, so it cannot feed 6.12
+  directly (F97 used the size-uncapped Lemma 6.13 route). A protocol break
+  there needs either a CA certificate (see blocked, above) or a size-`(|𝔽|−1)`
+  sublist argument that preserves invalidity — an open design question.
+- **Multi-round soundness.** Only the single-round Construction 6.9 is
+  formalized. Composing rounds (the full FRI/WHIR folding, Construction 6.2)
+  to an end-to-end soundness error is a larger open target.
+- **The `E[Λ²] = Q(G)` bridge.** `Moments` (annealed second moment) and
+  `EnergyIdentity` (`E⁺(μ_s) = 3s²−3s+24s·V₄`) are the two ends of the
+  quenched-vs-annealed reduction; connecting them into a worst-case list bound
+  is the analytic core the research notes are circling (`notes/`).
+- **Quantum.** No formal quantum model in the repo; the Grover-grinding
+  security analysis is prose only. Formalizing a QROM grinding bound is
+  out-of-scope but noted.
+
+### Coordination
+
+The repo is developed by parallel sessions in one worktree; commit only your
+own files (`git add <file>`) to avoid entangling an in-flight lint/research
+pass. See `memory/proxigap-build-environment` for the OOM limits and the
+targeted-import baseline.
+
 ## Trust notes
 
 - `native_decide` certificates trust the Lean compiler (not just the kernel).
