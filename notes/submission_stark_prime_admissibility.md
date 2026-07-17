@@ -739,6 +739,25 @@ and all but \(3\) have \(\|c\|_\infty\le1\) — including the \(k=15\) resonance
 \]
 with \(\alpha,\alpha'\) non-forced weight-4 sums; [OPEN] to prove \(\|c\|_\infty=O(1)\) a priori (a house-≤4 rigidity statement: both sides have house \(\le4\), which should force near-cancellation of the log-vector \(\sum c_a\log|\eta_a|\) at every embedding) and to count.
 
+(f) **Conditional rigidity (calibrated 2026-07-17) [DERIV + FACT-C, `verify_rigidity.py`].** Two ingredients, both numerically calibrated at \(s\le256\):
+
+**(M4) Weight-4 Myerson stability.** Empirically, over *all* non-forced weight-4 tuples and *all* embeddings,
+\[
+\min_{\alpha,w}|\alpha|_w=\frac{4\pi^2}{s^2}\bigl(1+o(1)\bigr)
+\qquad(\min\cdot s^2=38.97,\,39.35,\,39.45,\,39.47,\,39.476\text{ at }s=16..256\to4\pi^2\approx39.478),
+\]
+with extremal configurations = equal-length near-antipodal chord pairs at minimal twist. Statement \(|\alpha|_w\ge c_0/s^2\) is a quantitative stability form of Lam–Leung for weight 4 and looks elementarily provable (pair the four roots into two chords; either the chord lengths differ — quantized cosine gap \(\gg1/s^2\) — or they agree and the phase twist is a nonzero multiple of \(2\pi/s\)); [DERIV, proof to be completed]. Sharp constant \(4\pi^2\) is a new micro-conjecture [CONJ].
+
+**(Λ) Bass-lattice conditioning.** The log-matrix \(M=(\log|\eta_a|_w)\) has smallest singular value \(\sigma_{\min}=0.984,\,0.932,\,0.907,\,0.894,\,0.888\) at \(s=16..256\) — essentially constant, plausibly bounded below absolutely. Structurally, \(\sigma_{\min}\) is controlled by \(|L(1,\chi)|\) over even characters \(\chi\) of conductor dividing \(s\); since real characters of \(2\)-power modulus have conductor \(\le8\), **there are no Siegel zeros in this family**, and effective lower bounds are classical — the same powerful-modulus arithmetic that sets the TZ edge. [DERIV; make explicit — OPEN]
+
+**Lemma A.5.3.8 (conditional rigidity) [DERIV].** Assume (M4) with constant \(c_0\) and (Λ) with \(\sigma_{\min}\ge c_1>0\). For any resonance \(\alpha'=\pm\zeta^j(\prod\eta_a^{c_a})\pi^k\sigma_t(\alpha)\) between non-forced weight-4 sums,
+\[
+\|\lambda(u)\|_\infty\le\log4+|k|\log\tfrac{s}{\pi}+2\log s+\log c_0^{-1}\ll(|k|+3)\log s,
+\qquad
+\|c\|_\infty\le\|c\|_2\le\frac{\sqrt{s}\,(|k|+3)\log s}{2c_1}.
+\]
+So resonance units are confined to an explicit box of polynomial side — per-pair finiteness with effective constants. **Gap to empirics:** the observed \(\|c\|_\infty\le2\) is far stronger; the \(\sqrt{s}(|k|+1)\log s\) loss comes from using only the \(\ell^\infty\) constraint at the worst place, whereas the truth uses the weight-4 constraint at *every* place simultaneously — closing this to \(\|c\|_\infty=O(1)\) is the remaining [OPEN] step before the census count \(R(s)\ll s^{1.2+\varepsilon}\) becomes a theorem.
+
 **Gauge-fixed restatement [DERIV].** The divisibility observable depends on \(\alpha_\tau\) only through its odd ideal \(\mathfrak{a}_\tau\); the full gauge group is \(\Gamma\) extended by unit multiplication and \(\pi\)-powers, so the natural state space is the multiset of odd ideals \(\{\mathfrak{a}\}\) with multiplicities \(w(\mathfrak{a})=\) resonance-class size. Then \(V=V_{\mathrm{res}}+V_{\mathrm{acc}}\) becomes: \(V_{\mathrm{res}}\) is algebraically determined by the weights \(w\) (bounded by the census scaling), and \(V_{\mathrm{acc}}\) is **ideal privacy** — distinct odd ideals rarely share good primes \(>X\) — the Zsygmondy-mirror statement, with classified-exception architecture exactly parallel to Bang–Zsygmondy/BHV for Lucas–Lehmer sequences. Conjecture A.5.3\*\* thus splits into a provable-looking algebraic half (census scaling \(R\ll s^{2+c}\), \(c<1\)) and a single analytic axiom (ideal privacy) that carries all the remaining risk.
 
 2. **Sparse eliminant below \(2^{O(s)}\) — closed negatively [DERIV].** Sparse-resultant / Sombra height bounds for univariate \(4\)-nomial pairs stay in the Hadamard class \(\log|R_v|=O(s)\) (calibration above); they do **not** reach \(s^{O(s/\log s)}\) or any \(o(s)\) log-height that would unlock \(\theta<2\) by itself.

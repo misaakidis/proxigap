@@ -60,6 +60,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_unit_resonance.py](verify_unit_resonance.py) | Verifies \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) unit resonances for coincidence pairs (associate test via mutual integrality in \(\mathbb{Z}[\zeta_s]\)) |
 | [verify_resonance_census.py](verify_resonance_census.py) | Exhaustive resonance census \(R(s)\) via odd-norm-part classes + associate tests; three-channel tail anatomy (\(s\le64\)) |
 | [verify_bass_coords.py](verify_bass_coords.py) | Bass coordinates of resonance units (log-lattice solve + iterative refinement + exact verification); \(\|c\|_\infty\le2\) for all 253 units |
+| [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: \(\sigma_{\min}\) of Bass lattice (~const) and weight-4 Myerson minimum \(=4\pi^2/s^2(1+o(1))\) (\(s\le256\)) |
 | [verify.py](verify.py) / [verify_plan.py](verify_plan.py) | Smaller verification / planning scripts |
 | [explore.py](explore.py) | Exploratory scans |
 | [proximity-visual.html](proximity-visual.html) | Visual explainer |
@@ -127,4 +128,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: Bass-coordinate structure — all 253 resonance units (\(s\le64\)) verify exactly as \(\pm\zeta^j\prod\eta_a^{c_a}\) with \(\|c\|_\infty\le2\) (163/166 with \(\le1\) at \(s=64\)); census scaling reduced to counting coefficient-bounded Bass-word solutions of the weight-4 equation.*
+*Last updated: Lemma A.5.3.8 conditional rigidity — (M4) weight-4 Myerson stability \(\min|\alpha|_w=4\pi^2/s^2(1+o(1))\) [sharp constant, new micro-conjecture] + (\(\Lambda\)) Bass-lattice \(\sigma_{\min}\approx0.89\) constant (no Siegel zeros at 2-power conductor) \(\Rightarrow\) resonance units confined to a polynomial box; remaining [OPEN]: close \(\sqrt{s}\) gap to the empirical \(\|c\|_\infty\le2\).*
