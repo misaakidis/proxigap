@@ -2,7 +2,8 @@
 
 Index of notes, primers, verification code, and Lean modules for understanding the Proximity Prize arithmetic program (smooth-domain RS, \(\mu_s\), two-fluid / REM transfer, STARK-prime admissibility).
 
-**Start here if new:** [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) → [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) → [minimal_reading_list.md](minimal_reading_list.md) → [proximity_prize_report.md](proximity_prize_report.md).
+**Start here if new:** [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) → [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) → [minimal_reading_list.md](minimal_reading_list.md) → [proximity_prize_report.md](proximity_prize_report.md).  
+**First-principles derivation (energy identity → gas averages):** [first_principles_accidental_energy.md](first_principles_accidental_energy.md).
 
 ---
 
@@ -11,6 +12,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | File | Role |
 |---|---|
 | [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) | Coding side from scratch: RS, smooth domains, \(\mu_s\), condensate/gas, energy identity, prize status |
+| [first_principles_accidental_energy.md](first_principles_accidental_energy.md) | Step-by-step derivation: \(E^+\) identity (Lean spine) → two-fluid → average \(O(s^{m+1}/p)\) vs sharp \(s^m/p\) |
 | [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) | Physics/math toolkit from first principles: probability → REM → two-fluid → cyclotomic bridge |
 | [minimal_reading_list.md](minimal_reading_list.md) | Annotated external bibliography (Derrida, BCMN, Bovier–Kurkova, Lam–Leung, ABF/BCHKS/KKH, …) |
 
@@ -49,6 +51,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_A5_norms.py](verify_A5_norms.py) | Dyadic \(\Omega\)-mass of cyclotomic norms among \(p\equiv1\pmod s\) (A.5 probe; s=8,16,32) |
 | [verify_pair_vanishing.py](verify_pair_vanishing.py) | Off-diagonal \(\gcd(N_\tau,N_{\tau'})\) on \(p\equiv1\pmod s\) (§A.5.3; s=8,16 only) |
 | [verify_offdiag_sage.sage](verify_offdiag_sage.sage) | Same probe via Sage `CyclotomicField` (`nix develop -c sage …`) |
+| [verify_resonance.py](verify_resonance.py) | Tail level-set profile \(d(p)\) split at \(X_{\mathrm{TZ}}\); \(s=32\) resonant-pair \(\mathbb{Q}[x]\)-gcd scan + mod-\(p\) alignment (§A.5.3, Thm A.5.3.6 empirics) |
 | [verify.py](verify.py) / [verify_plan.py](verify_plan.py) | Smaller verification / planning scripts |
 | [explore.py](explore.py) | Exploratory scans |
 | [proximity-visual.html](proximity-visual.html) | Visual explainer |
@@ -98,7 +101,7 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 **Path C — research depth (ongoing)**  
 1. [minimal_reading_list.md](minimal_reading_list.md) in order  
 2. [proximity_prize_session_archive.md](proximity_prize_session_archive.md) §§14–15  
-3. Conjecture A.5 attack sketch in submission §A.5.1–A.5.3 (finite-integer formulation; Pierce mismatch; pair-vanishing / Lemma A.5.2\*)  
+3. Conjecture A.5 attack sketch in submission §A.5.1–A.5.3 (finite-integer formulation; Pierce mismatch; pair-vanishing / Lemma A.5.2\*; sparse-resultant height lead closed negatively)  
 4. [`verify_A5_norms.py`](verify_A5_norms.py) + [`verify_pair_vanishing.py`](verify_pair_vanishing.py) — dyadic \(\Omega\)-mass and off-diagonal gcd sanity (s≤16 for pairs)
 
 ---
@@ -116,4 +119,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: corpus index + §A.5.3 pair-vanishing / `verify_pair_vanishing.py`.*
+*Last updated: A.5.3\* recalibration — old \(\kappa<0.6\) budget proved unconditionally (Thm A.5.3.6, tail max·sum, = MRSS+CS \(\theta=1.85\)); conjecture rescoped to \(\kappa<9/20\), edge-useful bar \(\kappa<3/10\); \(s=32\) tail coincidence is a pure modular accident (\(\mathbb{Q}[x]\)-coprime).*

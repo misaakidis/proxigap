@@ -41,7 +41,7 @@ This is a **partial** prize contribution: evidence and mechanism for BCHKS Conje
 | MRSS+CS packaging: \(\sum\rho^2\ll s^{8.45}L^{1/5}/\log X\) (eff. \(\theta=1.85\)) | **Claimed** [THEOREM]; beats A.4 by \(s^{0.075}\); **dominated by A.5.2−** at TZ |
 | Missing bilinear: \(\sum_p\rho(p)^2\ll s^{2m+1+\theta}/(X\log X)\) for some \(\theta<2\) | **[OPEN] Lemma A.5.2\***; any such \(\theta\) upgrades average to \(O(s^{m+\theta/2}/p)\) via CS |
 | Off-diagonal pair-vanishing structure (\(m=4\)) | **Partial** [THEOREM A.5.3−]: per-pair bound + Lam–Leung + resultant; averaged \(\mathrm{Off}\ll s^9/\log X\). **Warning (tool-validated):** at TZ edge this is only effective \(\theta=12/5=2.4>2\) — **Off alone cannot unlock Lemma A.5.2\*** (missing factor \(1/X\); §A.2 tool validation) |
-| Conditional: avg \(\Omega_{(X,\infty)}^{(s)}(\gcd)=O(s^{\kappa})\), \(\kappa<0.6\) | **[CONJ A.5.3\*]** (large primes only); empirics: TZ Off mass \(=0\) at \(s=16\), one pair at \(s=32\); unproved |
+| Tail gcd mass \(\ll s^{8+9/20}\), i.e. avg \(\Omega_{(X,\infty)}^{(s)}(\gcd)=O(s^{\kappa})\) at \(\kappa=9/20<0.6\) | **Proved** [THEOREM A.5.3.6, tail max·sum]: the previously stated Conjecture A.5.3\* budget \(\kappa<0.6\) was already closed by MRSS \(\ell^\infty\) × height \(\ell^1\); reproduces \(\theta=1.85\) exactly. **Open** [CONJ A.5.3\*, recalibrated]: \(\kappa<9/20\); edge-useful bar \(\kappa<3/10\) (\(\theta<1.7\) beats A.5.2− at TZ). Empirics: tail incidence identically empty at \(s=16\); single pure-accident pair at \(s=32\) (\(\mathbb{Q}[x]\)-coprime for all twists) |
 | Condensate-truncated \(\ell^\infty\) fiber bounds | **Open** — stated program |
 | Determining \(\delta^*\) (MCA / \(\mathcal{C}^{\equiv m}\)) | **Open** — out of scope for this note |
 
@@ -464,7 +464,7 @@ a power saving \(s^{0.075}\) over crude Theorem A.4. **However**, Theorem A.5.2�
 | Hybrid \(m=4\): \(\mathbb{E}_p[T_{\mathrm{acc}}]\ll\min(s^5/X,\,s^{49/20}L^{1/5})\) via MRSS | **Proved** [THEOREM A.5.2−] — best current average at TZ |
 | MRSS+CS: \(\sum\rho^2\ll s^{169/20}L^{1/5}/\log X\) (eff. \(\theta=1.85\)); \(\mathbb{E}[T_{\mathrm{acc}}]\ll s^{4.925}L^{O(1)}/X\) | **Proved** [THEOREM] — beats A.4 slightly; **dominated by A.5.2−** at TZ |
 | Lemma A.5.2\* with \(\theta=0\) (sharp) | **[OPEN]** |
-| Pair-vanishing / Conjecture A.5.3\* (large primes \(>X\)) | **Partial + CONJ** [§A.5.3] |
+| Pair-vanishing tail mass at \(\kappa=9/20\) (Thm A.5.3.6); Conjecture A.5.3\* below \(9/20\) | **Proved + CONJ** [§A.5.3] |
 | \(S_\Omega=O(s^m/\log X)\) | **Open** — sharp A.5.2 |
 
 **Theorem A.5.2− (hybrid first moment, \(m=4\)) [THEOREM].** Fix \(s=2^v\), \(\varepsilon>0\), and \(X\ge s^{12/5+\varepsilon}\). Then \(s\le\sqrt{X}\) (in fact \(s=o(\sqrt{X})\)), so Murphy–Rudnev–Shkredov–Shteinikov (arXiv:1712.00410, Thm 3 / Cor. for subgroups) gives
@@ -504,7 +504,7 @@ The missing input is Lemma A.5.2\* — a bilinear upper bound on \(\sum_{p\in\ma
 
 | Rank | Tool / paper | Proves | Why it might apply | Obstruction at our \((s^m,\,m^{s/2},\,X=s^{O(1)})\) |
 |---|---|---|---|---|
-| 1 | Off-diagonal gcd / pair-vanishing count (Frenkel–Pelikán arXiv:1608.07936; Heath-Brown binary-form gcd tradition) | \(\gcd(f(n),g(n))\mid\mathrm{Res}(f,g)\); common primes of form-values controlled by resultants | \(\sum_p\rho(p)^2=\sum_{\tau,\tau'}\Omega(\gcd(N_\tau,N_{\tau'}))\); diagonal \(\Gamma\)-orbits give the conjectural main term; off-diagonal is a *pair* of vanishing \(m\)-sums mod \(p\) | Norms are degree-\(\varphi(s)=s/2\) cyclotomic, not fixed-degree binary forms; naive resultant has height \(\asymp m^{O(s)}\) (no automatic factor-\(s\) saving). Must exploit additive structure of \(\alpha_\tau=\sum\zeta^{i_k}\), not generic polynomials |
+| 1 | Off-diagonal gcd / pair-vanishing count (Frenkel–Pelikán arXiv:1608.07936; Heath-Brown binary-form gcd tradition; sparse-resultant survey arXiv:2602.13039) | \(\gcd(f(n),g(n))\mid\mathrm{Res}(f,g)\); common primes of form-values controlled by resultants | \(\sum_p\rho(p)^2=\sum_{\tau,\tau'}\Omega(\gcd(N_\tau,N_{\tau'}))\); diagonal \(\Gamma\)-orbits give the conjectural main term; off-diagonal is a *pair* of vanishing \(m\)-sums mod \(p\) | Norms are degree-\(\varphi(s)=s/2\) cyclotomic, not fixed-degree binary forms; univariate \(4\)-nomial Res stays at Hadamard height \(2^{O(s)}\) even after sparse/Newton-polytope bounds (§A.5.3 calibration) — **no** factor-\(X\) or \(o(s)\) log-height win. Must exploit *large-prime* distribution of gcds (Conjecture A.5.3\*), not generic eliminant size |
 | 2 | Fourier form of \(\sum_p T_{\mathrm{acc}}(p)^2\) | — (reformulation) | \(\sum_p\rho^2\) expands as averaged double energy of \(\mu_s\); condensate subtraction is explicit | Needs cancellation in \(\sum_{p\equiv1(s)}p^{-2}\sum_{a,b}|S_p(a)|^m|S_p(b)|^m\). Pointwise Weil/\(E^+\) bounds already used; *averaging over \(p\)* of these moments is not in the literature |
 | 3 | Glibichuk arXiv:1107.4679; Shkredov–Rudnev–Roche-Newton–Solymosi / MRSS | Average \(E^+(A,bA)\) over *multiplicative shifts* \(b\); pointwise \(E^+(\mu_s)\ll s^{49/20}L^{1/5}\) | Energy technology for subgroups | Wrong averaging variable (\(b\), not \(p\equiv1(s)\)). No paper does \(\mathbb{E}_{p}[E^+(\mu_s)-E^+_{\mathrm{forced}}]\). Already harvested as Thm A.5.2− |
 | 4 | BMS / Baier–Zhao / Halupczok–Munsch | Large sieve / BV for *sparse moduli* | Shape matches \(\sum\rho^2\) if roles were reversed | Sieves dense \((a_n)\) against sparse moduli; our sparse object is \(\{N(\alpha_\tau)\}\) |
@@ -523,7 +523,7 @@ The missing input is Lemma A.5.2\* — a bilinear upper bound on \(\sum_{p\in\ma
 - **Squarefree range \(X\ge m^{s/4}\):** kills \(S_\Omega-S_1\) excess automatically, but lies far past Thorner–Zaman; useful only in a hybrid with pointwise energy.
 - **Almost-all \(\tau\) (Pierce-style):** even if \(1-o(1)\) of tuples equidistribute, the exceptional \(o(1)\)-fraction charged at the crude rate \(s/\log X\) must be \(\ll 1/s\) to upgrade the \(\ell^1\) sum — much stronger than usual almost-all theorems.
 
-**Concrete next lemma.** The pair-vanishing skeleton is now in §A.5.3 (Lemmas A.5.3.1–5, Thm A.5.3−). Remaining: save a factor \(X\) (or \(s^{c}\) with \(c>2/5\) on average \(\log\gcd\)) to reach some \(\theta<2\) in Lemma A.5.2\*.
+**Concrete next lemma.** The pair-vanishing skeleton is now in §A.5.3 (Lemmas A.5.3.1–5, Thm A.5.3−, Thm A.5.3.6). Sparse-resultant heights do not beat Hadamard for our univariate \(4\)-nomials (calibration in §A.5.3). Edge \(\theta=1.85<2\) is closed by the tail max·sum (Thm A.5.3.6 = A.5.3\* at \(\kappa=9/20\)); remaining: any \(\kappa<9/20\) is new, and \(\kappa<3/10\) is the bar that beats Theorem A.5.2− at the TZ edge itself.
 
 #### A.5.3 Off-diagonal pair-vanishing for \(m=4\) [THEOREM partial + OPEN]
 
@@ -567,7 +567,24 @@ p\mid N_\tau\text{ and }p\mid N_{\tau'}
 \]
 has **no** solution in primitive \(s\)-th roots \(\zeta\in\mathbb{C}\). (Proof: each equation separately would be a weight-4 vanishing sum of \(2\)-power roots of unity, hence antipodal by Lam–Leung, contradicting non-forced.) Therefore every common prime \(p\equiv1\pmod s\) is a pure reduction / modular accident — it does not lift to characteristic \(0\).
 
-**Lemma A.5.3.5 (resultant form when coprime) [THEOREM].** Fix \(v\in(\mathbb{Z}/s)^\times\). If \(\gcd(P_\tau,P_{v\cdot\tau'})=1\) in \(\mathbb{Q}[x]\), then \(R_v:=\mathrm{Res}(P_\tau,P_{v\cdot\tau'})\neq0\) in \(\mathbb{Z}\), and every prime \(p\) at which \(\tau\) and \(v\cdot\tau'\) vanish at the same \(\omega\in\mathbb{F}_p\) divides \(R_v\). Hadamard on the Sylvester matrix (each row has at most four \(\pm1\) entries) gives \(|R_v|\le2^{O(s)}\), so Lemma A.5.3.1 applied to \(R_v\) recovers the same strength as the norm-gcd bound — **no automatic factor-\(s\) saving**. When \(\gcd(P_\tau,P_{v\cdot\tau'})=d\) is nontrivial, \(\Phi_s\nmid d\) (else both forced over \(\mathbb{C}\)), and common modular roots of \(\Phi_s\) and \(d\) are controlled by \(\mathrm{Res}(\Phi_s,d)\neq0\); exploiting that \(d\mid P_\tau\) is a factor of a \(4\)-nomial to beat height \(2^{O(s)}\) remains [OPEN].
+**Lemma A.5.3.5 (resultant form when coprime) [THEOREM].** Fix \(v\in(\mathbb{Z}/s)^\times\). If \(\gcd(P_\tau,P_{v\cdot\tau'})=1\) in \(\mathbb{Q}[x]\), then \(R_v:=\mathrm{Res}(P_\tau,P_{v\cdot\tau'})\neq0\) in \(\mathbb{Z}\), and every prime \(p\) at which \(\tau\) and \(v\cdot\tau'\) vanish at the same \(\omega\in\mathbb{F}_p\) divides \(R_v\). Hadamard on the Sylvester matrix (each row has at most four \(\pm1\) entries) gives \(|R_v|\le2^{O(s)}\), so Lemma A.5.3.1 applied to \(R_v\) recovers the same strength as the norm-gcd bound — **no automatic factor-\(s\) saving**. When \(\gcd(P_\tau,P_{v\cdot\tau'})=d\) is nontrivial, \(\Phi_s\nmid d\) (else both forced over \(\mathbb{C}\)), and common modular roots of \(\Phi_s\) and \(d\) are controlled by \(\mathrm{Res}(\Phi_s,d)\neq0\); exploiting that \(d\mid P_\tau\) is a factor of a \(4\)-nomial to beat height \(2^{O(s)}\) remains [OPEN] (negative sparse-resultant calibration below).
+
+**Multiplicity bookkeeping [FACT-L].** Gómez-Pérez–Gutiérrez–Ibeas–Sevilla (*Bull. Aust. Math. Soc.* **79** (2009); [doi:10.1017/s0004972708001275](https://doi.org/10.1017/s0004972708001275)) prove \(v_p(\mathrm{Res}(F,G))\ge\deg\gcd(F,G\bmod p)\). Applied to \(R_v\) (or \(\mathrm{Res}(\Phi_s,d)\)), this upgrades the crude “\(p\mid R_v\Rightarrow\) common root” implication to a lower bound on \(p\)-adic multiplicity by modular gcd degree — useful if one tracks \(\Omega\) rather than \(\omega\), but it does **not** shrink \(\log|R_v|\) and therefore does **not** improve the \(\ell^1\) large-prime Off bound of Lemma A.5.3.1.
+
+##### Sparse-resultant height lead [FACT-L + DERIV + OPEN closed negatively]
+
+**Lit pointer [FACT-L].** Checa–Emiris–Konaxis, *A sparse overview on sparse resultants* ([arXiv:2602.13039](https://arxiv.org/abs/2602.13039)), surveys Canny–Emiris matrices, Koszul/toric formulas, and Newton polytopes of sparse resultants. Sombra (*Amer. J. Math.* **126** (2004); [math/0211449](https://arxiv.org/abs/math/0211449)) bounds the *coefficient* height of the mixed sparse resultant polynomial by
+\[
+h(\mathrm{Res}_{\mathcal{A}})\;\le\;\sum_i\mathrm{MV}_{-i}(\Delta)\,\log(\#\mathcal{A}_i).
+\]
+
+**Assessment for our \(4\)-nomials [DERIV].** The objects in Lemma A.5.3.5 are *univariate* \(4\)-nomials \(P_\tau,P_{v\tau'}\in\mathbb{Z}[x]\) (supports of size \(4\), diameter \(\le s\)). In one variable the sparse resultant coincides with the classical Sylvester resultant (up to lattice index); the relevant mixed volumes equal support diameters \(\le s\), **not** \(O(1)\) from the term count. Sombra’s bound therefore gives \(h(\mathrm{Res}_{\mathcal{A}})=O(s)\) for the resultant *as a polynomial in the eight coefficient variables*. Specializing to \(\pm1\) coefficients, the specialized integer still satisfies \(\log|R_v|=O(s)\) — the same order as the draft’s row-sparse Hadamard / \(\ell^2\) bound \(|R_v|\le2^{O(s)}\) already used above. (Dense Sylvester *polynomial* height is \(O(s\log s)\); sparsity saves a \(\log s\) on coefficient size of \(\mathrm{Res}_{\mathcal{A}}\), but the specialized \(\pm1\) Hadamard bound already encodes row sparsity and does not improve further.)
+
+For \(s=2^v\), \(\Phi_s(x)=x^{s/2}+1\) is itself a binomial, so \(N_\tau=|\mathrm{Res}(\Phi_s,P_\tau)|\) is already a sparse-vs-\(4\)-nomial resultant; the crude \(N_\tau\le4^{\varphi(s)}=2^s\) of Lemma A.5.3.1 is the same \(\Theta(s)\) log-height class.
+
+**Tiny symbolic check [FACT-C, nix/sage].** Random \(4\)-nomial pairs at \(s\in\{8,16,32\}\): \(\max\log_2|R_v|\approx 8,\,14,\,29\) against Hadamard \(\log_2\)-bounds \(14,\,30,\,61\) (ratio \(\approx1/2\)); explicit diameter-\(\sim s\) pairs give \(\log_2|\mathrm{Res}|\approx6,\,25,\,45\) at \(s=16,32,64\). For \(\mathrm{Res}(\Phi_s,P_\tau)\): \(\max\log_2|N|\approx3,\,8,\,15,\,26\) at \(s=8,16,32,64\) (still \(\Theta(s)\), below the crude \(2^s\)). **No asymptotic exponent saving** — constant-factor room only.
+
+**Verdict for Conjecture A.5.3\* [OPEN closed on this path].** Sparse-resultant / Newton-polytope technology does **not** shrink \(\log|R_v|\) below \(O(s)\), hence cannot supply the missing factor \(X\) (or an average \(\log\gcd_{1(s)}^{>X}\) saving of size \(s^{c}\) with \(c>2/5\)) needed to upgrade Theorem A.5.3− toward Lemma A.5.2\*. Conjecture A.5.3\* remains the live unlock; its content is *distribution of large good prime factors*, not universal eliminant height. Item 2 below is demoted from “possible height win” to a dead end at the Hadamard order.
 
 ##### Averaged consequences [THEOREM + honesty]
 
@@ -614,24 +631,56 @@ Exact norms \(\mathrm{Res}(\Phi_s,P_\tau)\); \(\Gamma\)-orbit representatives; g
 
 **Punchline.** At \(s=16\), the TZ-window off-diagonal on orbit representatives is **identically zero** (every shared good prime lies below \(X_{\mathrm{TZ}}\)). At \(s=32\), a single orbit-pair carries the entire large mass (\(\sum\log D_{>X}\approx10\)). This is vastly stronger than Conjecture A.5.3\*’s \(\kappa<0.6\) budget — but still not a proof for all \(s\). Caveat: \(32993\approx s^3\) shows large primes can appear; the useful object is the **\(>X\)** mass, not a uniform \(s^{O(1)}\) bound on all shared primes. Stop further \(s\) (Sage twin: `verify_offdiag_sage.sage`).
 
-##### What would finish \(\theta<2\) [OPEN]
+**Level-set / resonance anatomy [FACT-C, `verify_resonance.py`, 2026-07-17].** Write \(d(p):=\#\{\Gamma\text{-orbits}:p\mid N_{\mathrm{orb}}\}\) (so \(\rho(p)\approx\tfrac{s^2}{2}d(p)\) on free orbits). Tail profile over primes \(p\equiv1\pmod s\), \(p>X_{\mathrm{TZ}}\):
 
-1. **Large-gcd height (refined Conjecture A.5.3\*).** Prove that the \(\Omega\)-mass of good gcds on primes \(>X\) (equivalently \(\sum\log\gcd_{1(s)}^{>X}\)) is \(O(s^{8+\kappa})\) for some \(\kappa<0.6\), uniformly for \(X\ge s^{12/5}\). Empirics: this mass is \(0\) at \(s=16\) and \(\approx10\) at \(s=32\).
+| \(s\) | tail primes with \(d\ge1\) | \(d\ge2\) | \(\sum d\) | \(\sum d^2\) | Chebyshev \(d_{\max}\cdot\sum d\) |
+|---:|---:|---:|---:|---:|---:|
+| \(16\) | \(0\) | \(0\) | \(0\) | \(0\) | — (tail incidence **identically empty**: no good prime \(>X\) divides *any* orbit norm) |
+| \(32\) | \(16\) | \(1\) | \(17\) | \(19\) | \(34\) |
 
-**Conjecture A.5.3\* (average good-gcd height) [CONJ, ensemble-anchored].** There exist absolute \(C,\kappa\) with \(\kappa<0.6\) such that for all \(s=2^v\ge8\), \(m=4\), and \(X\ge s^{12/5}\),
+The tail level sets collapse at \(d\ge2\) (one coincidence vs. sixteen singletons), exactly the Poisson shape; even below \(X\) the max·sum (Chebyshev) product overshoots \(\sum d^2\) by \(1.4\)–\(2.3\times\) (\(s=16\): \(129\) vs \(187\); \(s=32\): \(324\) vs \(754\)). **Anatomy of the unique tail coincidence (\(s=32\), \(p=32993\)):** the two orbits are \((0,0,1,2)\) and \((0,0,1,3)\) — i.e. \(2+\zeta+\zeta^2\) vs \(2+\zeta+\zeta^3\), the two *lowest-height* non-forced orbits, with \(N_1=2p\), \(N_2=4p\) (norms essentially a single large prime). The polynomials \(P_\tau,P_{v\tau'}\) are **coprime in \(\mathbb{Q}[x]\) for all \(16\) units \(v\)** — a pure modular accident, not an algebraic resonance (the common-factor branch of Lemma A.5.3.5 is empty here); the simultaneous vanishing aligns at a common \(\omega\) after the relative twist \(v=17\), as Lemma A.5.3.3 requires.
+
+##### What would finish \(\theta<2\) — and what is already finished [THEOREM + OPEN]
+
+1. **Large-gcd height.** The target here was: prove that the \(\Omega\)-mass of good gcds on primes \(>X\) (equivalently \(\sum\log\gcd_{1(s)}^{>X}\)) is \(O(s^{8+\kappa})\) for some \(\kappa<0.6\), uniformly for \(X\ge s^{12/5}\). Empirics: this mass is \(0\) at \(s=16\) and \(\approx10\) at \(s=32\). **This budget is in fact already a theorem** (2026-07-17 recalibration):
+
+**Theorem A.5.3.6 (tail max·sum; the \(\kappa<0.6\) budget is unconditional) [THEOREM].** For all \(s=2^v\ge8\), \(m=4\), and \(X\ge s^{12/5}\),
+\[
+\sum_{\tau,\tau'\in\mathcal{T}_{\mathrm{nf}}}
+\Omega_{(X,\infty)}^{(s)}\!\bigl(\gcd(N(\alpha_\tau),N(\alpha_{\tau'}))\bigr)
+\;\ll\;
+\frac{s^{169/20}L^{1/5}}{\log X}
+\;\le\;
+C\,s^{8+9/20}.
+\]
+*Proof.* Every \(p>X\ge s^{12/5}\) satisfies \(s\le p^{5/12}<\sqrt p\), so MRSS applies pointwise on the **whole tail**, not only the dyadic window: \(\rho(p)\le\tfrac{s}{2}T_{\mathrm{acc}}(p)\le\tfrac{s}{2}E^+(\mu_s,p)\ll s^{69/20}L^{1/5}\). The tail first moment is trivial: \(\sum_{p>X}\rho(p)\le\sum_\tau\#\{p>X:p\mid N_\tau\}\le\sum_\tau\log N_\tau/\log X\le s^5\log2/\log X\). Max·sum gives \(\sum_{p>X}\rho(p)^2\le\max_{p>X}\rho\cdot\sum_{p>X}\rho\ll s^{169/20}L^{1/5}/\log X\), which covers the \(\omega\)-part \(\sum_{\tau,\tau'}\mathbf{1}_{p\mid N_\tau}\mathbf{1}_{p\mid N_{\tau'}}\). The multiplicity excess is bounded by the same product via \(\min(v_p,v'_p)\le\mathbf{1}_{p\mid N_\tau}\mathbf{1}_{p\mid N_{\tau'}}+(v_p(N_\tau)-1)_+\mathbf{1}_{p\mid N_{\tau'}}\) and \(\sum_\tau\sum_{p>X}(v_p(N_\tau)-1)_+\le\sum_\tau\log N_\tau/\log X\). Since \(\log X\ge\tfrac{12}{5}L\), the total is \(\le C s^{8.45}L^{-4/5}\le Cs^{8+9/20}\). ∎
+
+*Consistency check:* feeding \(\kappa=9/20\) into the Corollary below reproduces \(\theta=1.4+0.45=1.85\) — exactly the MRSS+CS packaging. Theorem A.5.3.6 is the \((X,\infty)\)-globalization of that proposition; it adds no strength at the TZ edge, and that is precisely the point: **the previously conjectured budget \(\kappa<0.6\) carried no information beyond what was already proved.**
+
+**Conjecture A.5.3\* (average good-gcd height; recalibrated) [CONJ, ensemble-anchored].** There exist absolute \(C,\kappa\) with \(\kappa<9/20\) such that for all \(s=2^v\ge8\), \(m=4\), and \(X\ge s^{12/5}\),
 \[
 \sum_{\substack{\tau,\tau'\in\mathcal{T}_{\mathrm{nf}}\\\tau\not\sim_\Gamma\tau'}}
 \Omega_{(X,\infty)}^{(s)}\!\bigl(\gcd(N(\alpha_\tau),N(\alpha_{\tau'}))\bigr)
 \;\le\;
 C\,s^{8+\kappa}.
 \]
-**Corollary [CONJ].** Conjecture A.5.3\* \(\Rightarrow\) Lemma A.5.2\* with \(\theta=1.4+\kappa<2\) at the TZ edge \(\Rightarrow\) \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^{4+\theta/2}/p)\). If \(\kappa\le0\), one obtains \(O(s^{4.7}/p)\) (uniform power saving short of sharp \(s^4/p\)).
+The two-fluid/Poisson model predicts far more: the tail coincidence count (distinct orbit-pairs sharing any good prime \(>X\)) should be \(\asymp s^{3}/(X\log X)=s^{3/5}/\log s\) at the edge (observed: \(0\) at \(s=16\), \(1\) at \(s=32\)), i.e. tuple-level mass \(\approx s^{4.6}\), \(\kappa_{\mathrm{model}}\approx-3.4\) [DERIV, model].
 
-2. **Sparse eliminant below \(2^{O(s)}\):** when \(\gcd(P_\tau,P_{v\tau'})=d>1\), bound \(|\mathrm{Res}(\Phi_s,d)|\) by \(s^{O(s/\log s)}\) (or better) using that \(d\) divides a \(4\)-nomial — currently stuck at Hadamard \(2^{O(s)}\).
+**Corollary.** A.5.3\* budget \(s^{8+\kappa}\) \(\Rightarrow\) Lemma A.5.2\* shape with \(\theta=1.4+\kappa\) at the TZ edge \(\Rightarrow\) \(\mathbb{E}_p[T_{\mathrm{acc}}]=O(s^{4+\theta/2}/p)\). Calibration ladder at \(X=s^{12/5}\):
+
+| \(\kappa\) | \(\theta=1.4+\kappa\) | status / meaning |
+|---:|---:|---|
+| \(9/20\) | \(1.85\) | **[THEOREM]** (Thm A.5.3.6 = MRSS+CS); beats A.5.2− only for \(X\ge s^{2.475}\) |
+| \(<9/20\) | \(<1.85\) | **[OPEN]** — first genuinely new information |
+| \(3/10\) | \(1.7\) | ties Theorem A.5.2− at the edge: \(s^{4+\theta/2}/X<s^{49/20}\iff\theta<1.7\iff\kappa<3/10\) |
+| \(0\) | \(1.4\) | \(O(s^{4.7}/p)\) (uniform power saving short of sharp \(s^4/p\)) |
+| \(\approx-3.4\) | — | Poisson/gas truth [CONJ] |
+
+2. **Sparse eliminant below \(2^{O(s)}\) — closed negatively [DERIV].** Sparse-resultant / Sombra height bounds for univariate \(4\)-nomial pairs stay in the Hadamard class \(\log|R_v|=O(s)\) (calibration above); they do **not** reach \(s^{O(s/\log s)}\) or any \(o(s)\) log-height that would unlock \(\theta<2\) by itself.
 
 3. **Fourier double energy over \(p\equiv1(s)\):** estimate \(\sum_{p\in\mathcal{P}_X}p^{-2}\sum_{a,b\neq0}|S_p(a)|^4|S_p(b)|^4\) after condensate removal; no cancellation theorem available at \(X=s^{O(1)}\).
 
-**Status.** Lemma A.5.2\* with \(\theta=0\) (sharp) remains **[OPEN]**. Formal \(\theta=1.85\) via MRSS+CS is proved but dominated by Theorem A.5.2− at TZ. Conjecture A.5.3\* (large primes \(>X\)) is the live route to beating A.5.2−.
+**Status.** Lemma A.5.2\* with \(\theta=0\) (sharp) remains **[OPEN]**. Edge \(\theta=1.85\) is **proved** two equivalent ways (MRSS+CS per window; Thm A.5.3.6 on the tail) and equals A.5.3\* at \(\kappa=9/20\); it is dominated by Theorem A.5.2− in the edge sliver \(X\in[s^{12/5},s^{2.475}]\) and dominates above it. The recalibrated Conjecture A.5.3\* (\(\kappa<9/20\); edge-useful at \(\kappa<3/10\)) is the live route; any proof must beat max·sum, i.e. show primes with \(\rho\) near the MRSS ceiling are rarer than Chebyshev allows (level-set repulsion) — heights alone (sparse resultants) and pointwise energy alone are both spent.
 
 ### A.6 Why this is the right first theorem
 
@@ -690,6 +739,7 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 - [ ] Prove Conjecture A.5.3\* (large-prime avg gcd height) → beat A.5.2− [CONJ → theorem]
 - [ ] Prove Lemma A.5.2\* with \(\theta=0\) (sharp) [OPEN]
 - [x] Off-diagonal pair-vanishing attack \(m=4\): Lemmas A.5.3.1–5; Thm A.5.3− Off \(O(s^9/\log X)\); sanity `verify_pair_vanishing.py` (\(s=8,16,32\); avg \(\log D\) decreasing) — **no** \(\theta<2\) yet (§A.5.3)
+- [x] Sparse-resultant / Sombra height lead for \(4\)-nomial pairs: stays Hadamard-order \(\log|R_v|=O(s)\) — does **not** unlock A.5.3\* (§A.5.3 calibration; Gómez-Pérez–Gutiérrez–Ibeas–Sevilla multiplicity cited for bookkeeping only)
 - [ ] Full Poisson: higher factorial moments; breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\) [OPEN]
 - [x] Align notation with ABF26 Def 4.3 (MCA) and interleaved \(\mathcal{C}^{\equiv m}\) (§1.1); Lean: `Agreement.lean` / `Code.lean`
 - [x] Lean: exact energy identity in `Proxigap/EnergyIdentity.lean` — defs `E⁺`/`forcedFloor`/`T`/`T_acc`/`V₄`/`GenericStabilizer`; proved `T=T_triv+T_acc`, `|T_triv|=2s−3`, scaling `E⁺=s²+s·T`, forced floor, and boxed form under generic stabilizer (**0 `sorry`**)

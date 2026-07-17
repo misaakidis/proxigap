@@ -1,2 +1,3 @@
 /.lake
 *.sage.py
+__pycache__/
