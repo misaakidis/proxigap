@@ -592,6 +592,46 @@ strata) dominate the max. Milestone M1 (general recursive Cond + one
 blind prediction) remains **[OPEN]**; the \((16,5,1)\) sector formula is
 a special case, not the general law.
 
+#### n=32 sector dissection + blind fail [FACT-C — `verify_linkA_n32_sectors.py`]
+
+Fibers of \(x^8:\mu_{32}\to\mu_4\): four fibers of size \(8\). Even codewords
+(\(c_1=c_3=0\)) vs rest.
+
+**Discovery \(p=97\), \(NW=4\), seed \(7\) (predictions P1–P3 stated in script
+before the run):**
+
+| word | \(\Lambda\) | Even | non-even | top non-even \(Z\)-profiles |
+|---:|---:|---:|---:|---|
+| 0 | 7584 | 440 | 7144 | \((1,1,2,2)\), \((0,1,2,3)\) |
+| 1 | 7636 | 452 | 7184 | same |
+| 2 | 7488 | 464 | 7024 | same |
+| 3 | 7580 | 404 | 7176 | same |
+
+- Even \(\in[404,464]\ll C(16,3)=560\) (DistinctEven corrections); **94%** of
+  \(\Lambda\) is non-even.
+- Dominant non-even profiles: \((1,1,2,2)\) and \((0,1,2,3)\) — **not** the
+  \(n=16\) mixed \((2,2,2,0)\) / quarter \((2,2,1,1)\) shapes (8-pt fibers).
+
+**Blind prediction P4 (written before run):** at \(p=193\) (\(v_2=6\)),
+fiber max on \(NW=3\) lies in \([7000,8500]\) (condensate-like, near \(p=97\)).
+
+**Measurement:** \(\Lambda\in\{4568,4616,4372\}\), \(\max=4616\) —
+**P4 FAIL.**
+
+| \(p\) | fiber max | annealed \(C(32,6)/p\) | max / annealed |
+|---:|---:|---:|---:|
+| \(97\) | \(7636\) | \(9342\) | \(0.82\) |
+| \(193\) | \(4616\) | \(4695\) | \(0.98\) |
+
+**HEADLINE.** At \((n,m,g)=(32,5,1)\) the fiber maximum tracks the
+**annealed** \(1/p\) scale, not a \(p\)-independent Cond. The \(p=97\)
+elevation is the outlier (same pattern as T-B / m=3 gas). Tower recursion
+cannot treat \(n=32\) fiber maxima as pure condensate; Cond must carry an
+explicit gas term of size \(\asymp C(n,m+g)/p\) here. Live M1 target shifts
+to: closed-form count of the dominant 8-pt-fiber profiles **plus** a gas
+remainder, with blind tests at accident-free primes (e.g. \(p=241\) if
+\(32\mid p-1\), or \(p=353\) if available).
+
 ## 4. Relation to the Lean corpus
 
 The ≥ direction of T3's equality cases is already certified

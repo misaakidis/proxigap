@@ -69,6 +69,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_linkA_pairLA.py](verify_linkA_pairLA.py) | Link A T-A: pair linear algebra deriving Mixed=32 and Quarter_cap=64 (\(v_2\ge5\) gate); nearby \((m,g)\) predictions |
 | [verify_linkA_strat.py](verify_linkA_strat.py) | Link A T-B: stratification \(E+M+Q+O\); predict-then-run at \(p=353\) — **FAIL** (floor-like despite \(v_2=5\)) |
 | [verify_linkA_recursion.py](verify_linkA_recursion.py) | Link A T-C: Cond tower recursion — (16,5,1) PASS 122/70; (16,3,1) gas FAIL; (32,m) Even-slot counterexample |
+| [verify_linkA_n32_sectors.py](verify_linkA_n32_sectors.py) | n=32 sector dissection; blind p=193 **FAIL** (fiber max ≈ annealed) |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -145,4 +146,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: Link A T-D — T1 at submission rigor + notes-only Lean sketch (`linkA_quenched_transfer.md` §2). T-A Mixed=32/Quarter=64; T-B p=353 FAIL; T-C Cond 122/70 PASS, m=3 gas FAIL.*
+*Last updated: n=32 blind FAIL (`verify_linkA_n32_sectors.py`) — fiber max tracks annealed \(C(32,6)/p\) (97: 7636/9342; 193: 4616/4695). T-D T1 sketch landed; (16,5,1) 122/70 stands.*

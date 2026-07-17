@@ -17,12 +17,12 @@ and (iii) composes with the Lean track's pre-wired seam
 ## Priority stack
 
 1. **Primary — T-C tower recursion** (Link A note; targets T-A..T-D).
-   Status 2026-07-17: (16,5,1) sector Cond = 122/70 **PASS**; (16,3,1)
-   purity **FAIL** with quantified gas gap 24; (32,m=5..7) Even-slot
-   alone underestimates max by 14–48× (**HEADLINE** — Mixed/Quarter
-   dominate). Milestone M1 still **OPEN**: need general Cond(n,m,a)
-   with Mixed/Quarter cross terms + one blind prediction. M2 (mixed-32 /
-   quarter-64 as cross terms) partially landed in T-A.
+   Status 2026-07-17 evening: (16,5,1) sector Cond = 122/70 **PASS**;
+   (16,3,1) gas gap 24; (32,m=5) Even ≪ Λ (94% non-even) but **blind
+   p=193 FAIL** — fiber max tracks annealed \(C(32,6)/p\), not
+   p-independent Cond. M1 reframed: closed-form 8-pt-fiber profiles
+   **+ gas remainder**; blind at accident-free primes. M2 (mixed-32 /
+   quarter-64 as cross terms) landed in T-A for n=16 only.
 2. **Background agents (do not block on them):** (b) the ‖c‖_∞ √s-gap
    attack (Lemma A.5.3.8 → census scaling); (c) the s=128 census
    (P1–P5 predictions recorded in the prompt). They feed the κ-ladder;
