@@ -90,8 +90,13 @@ Executing the experiment BCHKS explicitly propose (§1.4.3): birthday tests at \
 
 ## 10. Files
 
+- `CORPUS.md` — **corpus index** (primers, research notes, verification, Lean, reading paths).
+- `minimal_reading_list.md` — annotated external bibliography (REM, BCMN, Lam–Leung, ABF/BCHKS/KKH, …).
+- `undergrad_smooth_domains_proximity.md` — undergraduate-style sketch of the problem (RS, smooth domains, μ_s, two-fluid).
+- `physics_primer_rem_two_fluid.md` — undergraduate-style primer on the physics domain transfer (REM, annealed/quenched, BCMN, condensate/gas).
 - `submission_stark_prime_admissibility.md` — **submission draft** (partial contribution; calibrated claims only).
 - `proximity_prize_report.md` — this document (current state, corrected claims only).
 - `proximity_prize_session_archive.md` — full lab notebook: derivations, diffs (§14), two-fluid development (§15), chronology including retracted claims.
 - `proximity_prize_note.md` — earlier compact note (partially superseded; see §8 here).
 - `reproduce.py` — all computations: entropy tables, energies, relation counts, birthday tests, V₄/V₆ enumerations, Poisson-law scans across 12 primes. Pure Python/NumPy/mpmath, no network.
+- `Proxigap/EnergyIdentity.lean` — mechanized energy identity \(E^+=3s^2-3s+24s\cdot V_4\) (builds; 0 `sorry`).

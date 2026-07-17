@@ -47,6 +47,7 @@ lake build
 | `Proxigap.Johnson` | **worst-case combinatorial Johnson bound** (Cassuto–Bruck Thm 1): `johnson_card_bound` (agreement-matrix double count + Cauchy–Schwarz, sqrt-free) and `johnson_listBound` — `\|Λ\| ≤ (δ_min−δ)/((1−δ)²−(1−δ_min))`, a constant, for `δ < J(δ_min)`. The rigorous **lower envelope** for δ* | ✅ proved |
 | `Proxigap.Bracket` | ties both envelopes to `RSCode`: MDS min-distance (`RSCode_relDist_ge`) fed into the Johnson bound gives `johnson_RS_listBound`, the lower envelope `δ* ≥ J(δ_min)` as a theorem about Reed–Solomon codes; docstrings identify the upper edge `capacity − Θ(1/log\|𝔽\|)` with list-decoding capacity `δ_LDC = H_q⁻¹(1−ρ)` | ✅ proved |
 | `Proxigap.Moments` | list size as a **partition function**: first/second-moment identities, annealed union bound, and the **second-moment method** (`paley_zygmund`: `#{Λ≥1}·∑Λ² ≥ (∑Λ)²`). The annealed scaffold + its lever; the quenched/`Q(G)` bridge to δ* is the open part | ✅ proved |
+| `Proxigap.EnergyIdentity` | exact identity `E⁺(μ_s) = 3s²−3s + 24s·V₄`: defs + `T=T_triv+T_acc` + `|T_triv|=2s−3` + scaling `E⁺=s²+s·T` + boxed form under `GenericStabilizer` (**0 `sorry`**) | ✅ proved |
 | `Proxigap.Attack` | **Lemma 6.12** (`winning_set_lower_bound`): a full pair list `Λ` with `0 < \|Λ\| < \|𝔽\|` yields an invalid instance won on `≥ \|𝔽\|·\|Λ\|/(\|𝔽\|+2\|Λ\|)` challenges; built from linear-functional kernel counting + **Claim B.1** (averaging + Cauchy–Schwarz) applied twice | ✅ proved |
 | `Proxigap.Protocol` | **Construction 6.9** batching IOR: relations `Rel1Mem`/`PairValid`, `winningFrac`, `BatchSoundnessGE`; **Lemma 6.13** (`batchSoundnessGE_of_line`) and **Lemma 6.12** in soundness-error form (`batchSoundnessGE_of_pairList`); the RS encoder `RSEnc` as a linear map with image `= RSCode` | ✅ proved |
 | `Proxigap.Instances.KoalaBear` | certified list blow-up over the Koala Bear prime `q = 2³¹−2²⁴+1` (the [ABF26] §6.4 base field), rate exactly 1/2: `(128 choose 64) ≈ 2¹²⁴` codewords at `δ = 1/2` (C.6), folded/antipodal rungs, and `exceeds_challenge_budget` (`q⁶ < 2¹²⁸·(128 choose 64)` via the central-binomial bound) | ✅ proved |
@@ -56,8 +57,9 @@ lake build
 (Lemma 6.12), and the whole `Protocol` layer use only `propext`,
 `Classical.choice`, `Quot.sound`.  The 𝔽₉₇ headline and the protocol break
 `batch_soundness_one` additionally trust the compiler for their four
-`native_decide` certificates; the Koala Bear instance for its own.  No
-`sorry` anywhere in the project.
+`native_decide` certificates; the Koala Bear instance for its own.
+`Proxigap.EnergyIdentity` has **zero** `sorry`s (trivial-count and scaling
+bijections discharged); the rest of the library likewise has none.
 
 Notes recorded while formalizing:
 - Lemma 4.16's information-set/Singleton-bound argument can be replaced by a

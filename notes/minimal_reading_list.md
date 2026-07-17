@@ -1,0 +1,246 @@
+# Minimal reading list — annotated bibliography
+*(external sources for the corpus; read after the two primers)*
+
+Parent index: [CORPUS.md](CORPUS.md).  
+Internal prerequisites: [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md), [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md).
+
+This file expands the “minimal reading list” into a usable research bibliography: **what each item is, what to learn, what to skip, and how it plugs into our program.**
+
+---
+
+## How to use this list
+
+1. Do **not** start here cold — finish Parts I–V of the physics primer and the undergrad coding primer first.  
+2. For each item below: read the **Learn** bullets; use **Map to our work** when returning to the submission.  
+3. Depth tiers: ★ skim / ★★ read carefully / ★★★ study proofs.
+
+---
+
+## A. Physics / disordered systems (our proof skeleton)
+
+### A1. Derrida — Random Energy Model ★★
+
+**What it is.** The solvable mean-field spin glass with i.i.d. Gaussian energies and no geometry.
+
+**Learn**
+- Configuration space as a pure list of random energies.
+- Freezing / condensation onto low states at low temperature.
+- Extreme energies organize as a Poisson point process after scaling.
+
+**Skip (first pass).** Full replica calculations; historical spin-glass controversy.
+
+**Map to our work.** Accidental relations ↔ rare low “energies”; Poisson gas intuition for \(V_m\).
+
+**Entry points.** Derrida’s original REM papers (1980–81); any modern lecture notes titled “Random Energy Model” or chapters in Bovier’s *Statistical Mechanics of Disordered Systems*.
+
+**Prereq in corpus.** Physics primer §§II–III.1–III.2.
+
+---
+
+### A2. Borgs–Chayes–Mertens–Nair — local REM / number partitioning ★★★
+
+**What it is.** Proof that a *window* of the number-partitioning spectrum has Poisson statistics, via factorial moments + Fourier analysis.
+
+**Citation (common).** Borgs, Chayes, Mertens, Nair — *Random Energy Model and number partitioning* / related local-REM notes (cond-mat era; e.g. arXiv cond-mat/0501760 lineage).
+
+**Learn**
+- Difference between global extremes and a **local window** count \(N(t)\).
+- Factorial-moment method: \(\mathbb{E}[N^{\underline{k}}]\to\lambda^k\Rightarrow\mathrm{Poisson}(\lambda)\).
+- How correlations are killed (characteristic functions / Fourier).
+
+**Skip (first pass).** Optimal algorithmic consequences of partitioning; constant polishing.
+
+**Map to our work.** Submission §A is the arithmetic remix:  
+disorder = prime \(p\equiv1\pmod s\),  
+energy = cyclotomic norm,  
+\(N(t)\) = accidental energy / \(V_m\).  
+First moment ↔ Theorems A.4–A.7 + Conjecture A.5; higher moments still open.
+
+**Prereq in corpus.** Physics primer §I.3, §III.3; submission §A.1–A.6.
+
+---
+
+### A3. Bovier–Kurkova — local REM for spin glasses ★★
+
+**What it is.** Local Poisson statistics for (some) spin-glass Hamiltonians — same window phenomenology beyond number partitioning.
+
+**Entry.** Bovier–Kurkova local REM papers / HAL reports (e.g. hal-00004581 lineage); Bovier’s book chapters on REM and p-spin.
+
+**Learn**
+- Universality of local Poisson level statistics in disordered spectra.
+- Language of point processes in the extreme regime.
+
+**Map to our work.** Justifies treating “local REM” as a *method class*, not a one-off partitioning trick.
+
+**Prereq.** Physics primer §II.3, §III.2–III.4.
+
+---
+
+### A4. (Optional) Two-fluid / BEC notes ★
+
+**What it is.** Landau two-fluid model; ideal Bose gas condensation.
+
+**Learn.** Macroscopic coherent component vs thermal excitations — *bookkeeping*, not microscopic dynamics.
+
+**Map.** Condensate ↔ Lam–Leung; gas ↔ accidents. Physics primer Part IV is enough for our purposes; a standard statistical-mechanics chapter on BEC is optional color.
+
+---
+
+## B. Arithmetic condensate (forced relations)
+
+### B1. Lam–Leung — vanishing sums of roots of unity ★★★
+
+**What it is.** Classification of when \(\sum_{i=1}^n\zeta_i=0\) for \(m\)-th roots of unity over \(\mathbb{C}\).
+
+**Citation.** T.Y. Lam, K.H. Leung — *On vanishing sums of roots of unity* (J. Algebra / arXiv math/9511209).
+
+**Learn**
+- Possible weights = non-negative integer combinations of prime factors of \(m\).
+- For \(m=2^v\): only antipodal-pair constructions — our condensate.
+
+**Map.** Forced floor \(3s^2-3s\) in \(E^+\); faithfulness = “no gas yet.”
+
+**Prereq.** Physics primer §V.1–V.2; undergrad primer §§3–4.
+
+---
+
+### B2. (Optional) Washington — *Introduction to Cyclotomic Fields* ★★
+
+**Learn.** \(\mathbb{Q}(\zeta_s)\), Galois action, ring of integers, norms — enough to read the incidence identity.
+
+**Map.** \(N(\alpha_\tau)\) and splitting of \(p\equiv1\pmod s\).
+
+**Prereq.** Physics primer §V.3.
+
+---
+
+## C. Prize / coding theory (the target)
+
+### C1. Arnon–Boneh–Fenzi — Open Problems… ★★★
+
+**Citation.** ePrint [2026/680](https://eprint.iacr.org/2026/680) (July 2026 update). Local copy if present: `../2026-680.pdf`.
+
+**Learn**
+- Grand MCA and grand list-decoding challenges; \(\varepsilon^*=2^{-128}\).
+- Notation: \(\varepsilon_{\mathrm{mca}}\), \(\Lambda(\mathcal{C}^{\equiv m})\), smooth domains.
+- Known window (Johnson to near-capacity ceilings); what ABF already tabulates (KKH packaging).
+
+**Map.** Our note is a **partial** contribution: admissibility / relation spectrum at STARK scales — not a full \(\delta^*\).
+
+**Also:** [proximityprize.org](https://proximityprize.org/) for rules (peer review, ePrint timestamp, Lean encouraged).
+
+---
+
+### C2. Ben-Sasson–Carmon–Haböck–Kopparty–Saraf (BCHKS) ★★★
+
+**Citation.** ePrint [2025/2055](https://eprint.iacr.org/2025/2055) — *On Proximity Gaps for Reed–Solomon Codes* (and lineage from BCIKS).
+
+**Learn**
+- Definition of **admissibility** (Def 1.11) and Conjecture 1.12.
+- §1.4.3 proposal: check deployed primes by birthday collisions of random \(\ell\)-tuples.
+- Funnel from proximity gaps to additive combinatorics of subgroups.
+
+**Map.** Our BabyBear birthday + CIs execute their experiment; Goldilocks hits the sampling barrier.
+
+---
+
+### C3. Krachun–Kazanin–Haböck (KKH) ★★★
+
+**Citation.** ePrint [2026/782](https://eprint.iacr.org/2026/782) — *Failure of proximity gaps close to capacity*.
+
+**Learn**
+- Lemma 1: sumset lower bounds for \(\mu_s\) when \(p>s^{s/2}\) (norm / resultant method).
+- Remark 5: list-size lower bounds from combinatorial vanishing polynomials — **unconditional** near-capacity lists.
+- Where their theorem **stops**: STARK scales \(s\sim\log p\) lie outside \(p>s^{s/2}\).
+
+**Map.** Ceiling packaging ∈ ABF; our novelty is the hole they leave (deployed primes + gas law), not rediscovering Remark 5.
+
+---
+
+### C4. Crites–Stewart ★★
+
+**Citation.** ePrint [2025/2046](https://eprint.iacr.org/2025/2046).
+
+**Learn.** Capacity-style conjectures fail; barriers for lifting CA/MCA; corrected formulations toward list-decoding capacity.
+
+**Map.** Why “prove admissibility” ≠ “prize \(\delta^*\) solved.”
+
+---
+
+### C5. Concurrent MCA progress (skim) ★
+
+| Item | Why skim |
+|---|---|
+| ePrint [2026/1432](https://eprint.iacr.org/2026/1432) | Tiny MCA past Johnson (\(O(1/n)\) in radius) |
+| ePrint [2026/891](https://eprint.iacr.org/2026/891) | Interleaving stability for MCA |
+| ePrint [2025/2051](https://eprint.iacr.org/2025/2051) | Polynomial generators preserve MCA to Johnson |
+
+**Map.** Orthogonal positive-MCA track; cite, don’t duplicate.
+
+---
+
+## D. Analytic number theory (inputs to §A)
+
+### D1. Prime number theorem in arithmetic progressions / Thorner–Zaman ★★
+
+**Learn.** Quantitative counts of primes \(p\equiv a\pmod q\) for smooth \(q\); ranges of uniformity.
+
+**Map.** Ensemble of disorder \(p\equiv1\pmod s\) in Theorems A.4–A.7 (\(X\ge s^{12/5+\varepsilon}\)).
+
+**Entry.** Thorner–Zaman papers on PNT in APs / Chebotarev refinements; Iwaniec–Kowalski chapters for classical background.
+
+---
+
+### D2. Effective Chebotarev / large sieve (for Conjecture A.5) ★★★
+
+**Learn.** Error terms in Chebotarev; large-sieve inequalities for sparse sequences.
+
+**Map.** Attack sketch in submission §A.5.1 — why sharp \(s^m/p\) is still open.
+
+**Prereq.** Physics primer §V.5; submission §A.5.
+
+---
+
+## E. Internal corpus (re-read as “papers”)
+
+Treat these as first-class documents in the research corpus:
+
+| Doc | Read as |
+|---|---|
+| [proximity_prize_report.md](proximity_prize_report.md) | Survey of *our* corrected claims |
+| [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | Partial prize note |
+| [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Lab notebook / history of dead ends |
+| [EnergyIdentity.lean](../Proxigap/EnergyIdentity.lean) | Formal artifact for §4.1 |
+
+---
+
+## Suggested study schedule
+
+| Day | Task |
+|---|---|
+| 1 | Primers (coding + physics Parts I–IV) |
+| 2 | Lam–Leung + undergrad §§4–6 + report §§5–6 |
+| 3 | Derrida skim + BCMN first-moment section |
+| 4 | BCHKS Def 1.11–1.12 + our §3 birthday writeup |
+| 5 | KKH Lemma 1 + Remark 5; compare to report §3, §8 retractions |
+| 6 | Submission §A end-to-end; Conjecture A.5 |
+| 7+ | ABF 2026/680 selectively; analytic NT as needed for A.5 |
+
+---
+
+## Checklist (reading progress)
+
+- [ ] Derrida / REM intuition  
+- [ ] BCMN factorial moments  
+- [ ] Bovier–Kurkova local REM (skim)  
+- [ ] Lam–Leung  
+- [ ] BCHKS admissibility  
+- [ ] KKH Lemma 1 + Remark 5  
+- [ ] ABF 2026/680 grand challenges  
+- [ ] Crites–Stewart barriers (skim)  
+- [ ] Thorner–Zaman role in §A  
+- [ ] Our submission §A + Conjecture A.5  
+
+---
+
+*This file is the external + annotated half of the corpus; [CORPUS.md](CORPUS.md) links everything else.*

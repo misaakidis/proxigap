@@ -338,7 +338,7 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 - [ ] Prove Conjecture A.5 (or the weaker \(O(s^m/\log X)\) upper bound) → sharp \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^m/p)\) [CONJ → theorem]
 - [ ] Full Poisson: higher factorial moments; breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\) [OPEN]
 - [ ] Align notation with ABF26 Def 4.3 (MCA) and interleaved \(\mathcal{C}^{\equiv m}\)
-- [ ] Lean: formalize the exact identity \(E^+=3s^2-3s+24s\cdot V_4\) (finite, mechanizable)
+- [x] Lean: exact energy identity in `Proxigap/EnergyIdentity.lean` — defs `E⁺`/`forcedFloor`/`T`/`T_acc`/`V₄`/`GenericStabilizer`; proved `T=T_triv+T_acc`, `|T_triv|=2s−3`, scaling `E⁺=s²+s·T`, forced floor, and boxed form under generic stabilizer (**0 `sorry`**)
 - [ ] Peer-review venue (coding theory / crypto foundations) → ePrint timestamp → email proximityprize@ethereum.org
 
 ---
@@ -346,6 +346,8 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 ## 8. Reproducibility
 
 All computations: `notes/reproduce.py` (entropy tables, energies, relation counts, birthday tests, V₄/V₆ enumerations; pure Python / NumPy / mpmath, no network; \(\approx 3\) min), `notes/verify_avg_v4.py` (the §A ensemble average-case rate; \(\approx 2\) min), and `notes/verify_birthday.py` (§3 birthday CIs + exact small-\(s\) coverage; \(\approx 6\) min). Lab notebook: `proximity_prize_session_archive.md`. Corrected claims only: `proximity_prize_report.md`.
+
+Lean: `Proxigap/EnergyIdentity.lean` formalizes the §4.1 identity (`E⁺`, forced floor, `T`/`T_acc`, projective `V₄`, boxed form under `GenericStabilizer`) with **0 `sorry`**; see checklist.
 
 ---
 
