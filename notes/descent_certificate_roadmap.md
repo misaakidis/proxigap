@@ -18,15 +18,37 @@ survives the margins; no averaged-over-\(p\) analytic input exists
 (three literature passes). Therefore: structural theorem + finitely many
 exact certificates at the deployed prime.
 
-## 1. Step 1 — coordinate merge [bookkeeping, days]
+## 1. Step 1 — coordinate merge [DERIV; list ledger done, others to write]
 
-Per ledger (list / CA / MCA / line, never mixed): identify the
-divisibility-passing kernel count of the v12/M5 underdetermined Hankel
-system at agreement \(a\) with the excess-collinearity count
-\(\Lambda_a\) of `linkA_quenched_transfer.md` §1 (interpolation
-bijection + `X^n−1` filter are the same object in two coordinates).
-Deliverable: a lemma per ledger, making proxigap censuses consumable by
-the v12 Hankel packet grammar.
+**Merge Lemma (list ledger).** For a word \(r\) on \(\mu_n\), degree
+\(<k\), agreement \(A\ge k\): codewords with agreement set
+\(S\), \(|S|\ge A\), are in bijection (Prony/Berlekamp–Massey duality,
+via the \(\mu_n\)-DFT) with kernel vectors of the Hankel system
+\(H_{t,j}(\hat s(r))\) built from the fixed syndromes
+\(\hat r_k,\dots,\hat r_{n-1}\), that pass the validity filters
+(locator \(\Lambda\mid X^n-1\) with distinct roots; value consistency).
+The exact dictionary:
+
+| Link A (`linkA_quenched_transfer.md`) | v12 Hankel (`rs-mca/towards-prize.md` §4) |
+|---|---|
+| excess \(g\) | \(t=A-k\) (row count) — **equal**: the \(g\) divided-difference syndromes *are* the \(t\) Hankel rows |
+| co-agreement \(n-a\) | \(j=n-A\) (column count \(-1\)) |
+| \((m{+}g)\)-subsets \(S\) | complements of locator root sets |
+| interpolation bijection | Prony/BM duality |
+| syndrome vanishing \(\mathrm{Syn}_{0..g-1}(S)=0\) | \(\lambda\in\ker H_{t,j}\) |
+| "\(r|_S\) on a curve" filter | \(\Lambda\mid X^n-1\) + Cramer validity |
+| curve sector of the rung | degree-2 power-curve ledger (Paper B v4) |
+
+**Regime preservation under descent [DERIV].** The rung halves
+\(n\to n/2\), \(A\to A/2\), \(k\to\lceil k/2\rceil\), hence
+\(t\to\approx t/2\), \(j\to j/2\): **both Hankel dimensions halve and the
+underdetermined ratio \(t/j\) is preserved.** The descent therefore never
+leaves the prize band; it transports the underdetermined census from
+deployed \(n\) (intractable) to \(n\le64\) (exhaustible), which is
+exactly what the assembly in Step 3 needs. MCA/line version: apply the
+rung per slope \(z\) to the pencil \(u+zv\) (evenness of the pair
+required — fiber words qualify); CA/MCA/line variants of the lemma are
+the remaining Step-1 writing [OPEN, mechanical].
 
 ## 2. Step 2 — the rung theorem [the crux]
 
