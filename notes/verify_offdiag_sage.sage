@@ -41,7 +41,7 @@ def analyze(s):
     for (_o1, N1), (_o2, N2) in combinations(by_orb.items(), 2):
         g = gcd(N1, N2)
         D = Integer(1)
-        for p, v in Integer(g).factor_list():
+        for p, v in list(factor(Integer(g))):
             if Integer(p) % s == 1:
                 D *= Integer(p)**v
                 shared.add(Integer(p))
@@ -51,7 +51,7 @@ def analyze(s):
     n_pairs = n_orb * (n_orb - 1) // 2
     print(f"=== s={s} ===")
     print(f"orbits={n_orb} pairs={n_pairs} share={len(logs)} "
-          f"frac={len(logs)/n_pairs if n_pairs else 0:.6f}")
+          f"frac={float(len(logs)/n_pairs) if n_pairs else 0.0:.6f}")
     if logs:
         logs.sort()
         mean = sum(logs) / len(logs)
