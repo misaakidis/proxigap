@@ -53,18 +53,20 @@ lake build
 | `Proxigap.Attack` | **Lemma 6.12** (`winning_set_lower_bound`): a full pair list `Λ` with `0 < \|Λ\| < \|𝔽\|` yields an invalid instance won on `≥ \|𝔽\|·\|Λ\|/(\|𝔽\|+2\|Λ\|)` challenges; built from linear-functional kernel counting + **Claim B.1** (averaging + Cauchy–Schwarz) applied twice | ✅ proved |
 | `Proxigap.Protocol` | **Construction 6.9** batching IOR: relations `Rel1Mem`/`PairValid`, `winningFrac`, `BatchSoundnessGE`; **Lemma 6.13** (`batchSoundnessGE_of_line`) and **Lemma 6.12** in soundness-error form (`batchSoundnessGE_of_pairList`); the RS encoder `RSEnc` as a linear map with image `= RSCode` | ✅ proved |
 | `Proxigap.Instances.KoalaBear` | certified list blow-up over the Koala Bear prime `q = 2³¹−2²⁴+1` (the [ABF26] §6.4 base field), rate exactly 1/2: `(128 choose 64) ≈ 2¹²⁴` codewords at `δ = 1/2` (C.6), folded/antipodal rungs, and `exceeds_challenge_budget` (`q⁶ < 2¹²⁸·(128 choose 64)` via the central-binomial bound) | ✅ proved |
-| `Proxigap.ParameterCard` | **two-sided parameter cards** (safe dual of the attack ladder): below Johnson, `\|Λ\|` is a field-independent constant and `ListBoundHolds ρ m δ ε*` for **every** interleaving `m` (`listChallenge_holds_interleaved`); protocol dual is the honest bridge `winningFrac ≤ lineCloseFrac` (not a fabricated soundness number); concrete F97 card `≤12` at `δ=2/5` vs `≥136` at `δ=5/8`. **Honest scope:** list side below J only — unconditional protocol number and production CA break are out of scope here | ✅ proved |
+| `Proxigap.ParameterCard` | **two-sided parameter cards** (safe dual of the attack ladder): below Johnson, `\|Λ\|` is a field-independent constant and `ListBoundHolds ρ m δ ε*` for **every** interleaving `m` (`listChallenge_holds_interleaved`); protocol dual includes `winningFrac ≤ lineCloseFrac` and `batchSoundnessLE_of_ca_unique` (equal-threshold CA + list-uniqueness → `ε + 1/\|F\|`); concrete F97 list card `≤12` at `δ=2/5` vs `≥136` at `δ=5/8` | ✅ proved |
+| `Proxigap.ProximityGap` | **protocol soundness number** below unique decoding: RVW half-threshold CA `ε_ca(C,δ,2δ)≤1/\|F\|`, composition to `BatchSoundnessLE` with `ε=(n+1)/\|F\|` at `δ<δ_min/3`, and `F97.batch_soundness_uniqueDecode` at `δ=1/5`. **Honest scope:** not full BCIKS at `δ_min/2`, not Johnson−η / near-capacity PG | ✅ proved |
 | `Proxigap.Interleaving` | elementary transfer `Λ(C^{≡m},δ) ≤ Λ(C,δ)^m` (row-domination + product injection). **Honest scope:** easy exponent-`m` bound; the load-bearing safe verdict (same Johnson constant, independent of `m`) lives in `ParameterCard`; GGR11 / Lemma 2.10 covering argument not claimed | ✅ proved |
 | `Proxigap.Interface` | seam to the admissibility track: `batchSoundnessGE_one_of_caError` (any `ε_ca=1` ⇒ Construction 6.9 soundness error 1) and **conditional** `KoalaBear.batch_soundness_one_of_ca`. **Honest scope:** zero-glue landing pad — does *not* discharge the production CA certificate | ✅ proved |
 
 **Axiom audit** (`#print axioms`): `kkh_ca_lower_bound`, `mcaError_ge_of_linear`,
 `caErrorLE_of_mcaErrorLE`, `pgErrorLE_of_caErrorLE`, `winning_set_lower_bound`
-(Lemma 6.12), and the whole `Protocol` layer use only `propext`,
-`Classical.choice`, `Quot.sound`.  The 𝔽₉₇ headline and the protocol break
-`batch_soundness_one` additionally trust the compiler for their four
-`native_decide` certificates; the Koala Bear instance for its own.
-`Proxigap.EnergyIdentity` has **zero** `sorry`s (trivial-count and scaling
-bijections discharged); the rest of the library likewise has none.
+(Lemma 6.12), the `Protocol` layer, and `ProximityGap` (RVW / UD protocol card)
+use only `propext`, `Classical.choice`, `Quot.sound`.  The 𝔽₉₇ headline, the
+protocol break `batch_soundness_one`, and `F97.batch_soundness_uniqueDecode`
+additionally trust the compiler for their `native_decide` certificates; the
+Koala Bear instance for its own. `Proxigap.EnergyIdentity` has **zero**
+`sorry`s (trivial-count and scaling bijections discharged); the rest of the
+library likewise has none.
 
 Notes recorded while formalizing:
 - Lemma 4.16's information-set/Singleton-bound argument can be replaced by a
@@ -178,12 +180,14 @@ resolution does not yet exist to formalize (see the second-moment / `E[Λ²]
    soundness break (error 1 over 𝔽₉₇). Next: lift the attack to the interleaved
    codeword-pair language, and compose the Koala Bear list certificate through
    Lemma 6.12 once an ε_ca instance for it exists.
-8. ~~Parameter cards (safe side)~~ — **done** (`Proxigap.ParameterCard`):
-   below Johnson the list-decoding grand challenge *holds*
-   (`ListBoundHolds ρ m δ ε*` for every `m`); F97 two-sided card
-   (`≤12` below J / `≥136` above J). The protocol dual stops at the honest
-   `winningFrac ≤ lineCloseFrac` bridge (a number needs the open proximity
-   gap). Seam to production breaks: `Proxigap.Interface` (conditional on CA).
+8. ~~Parameter cards (safe side)~~ — **done** (`Proxigap.ParameterCard` +
+   `Proxigap.ProximityGap`): below Johnson the list-decoding grand challenge
+   *holds* (`ListBoundHolds ρ m δ ε*` for every `m`); F97 two-sided list card
+   (`≤12` below J / `≥136` above J). Protocol dual: `winningFrac ≤ lineCloseFrac`
+   bridge plus a concrete **unique-decoding** soundness number
+   `BatchSoundnessLE … ε=(n+1)/|F|` at `δ < δ_min/3` (RVW; F97 card at `δ=1/5`).
+   Johnson−η / near-capacity PG remain open. Seam to production breaks:
+   `Proxigap.Interface` (conditional on CA).
 9. **Upstream** (on hold until approved) definitions to [ArkLib](https://github.com/Verified-zkEVM/ArkLib)
    (EF's Verified-zkEVM formalization of FRI/STIR/WHIR), where they can anchor
    protocol soundness statements with the open conjectures as named axioms.
@@ -217,12 +221,12 @@ external result is missing); **open** = doable, just not done.
   end of that bridge. Blocked until either an admissibility instance is proven
   or a large ℱ is exhibited — then `Interface` completes the break with no
   extra glue.
-- **Unconditional protocol soundness *number* below Johnson.** 
-  `ParameterCard.winningFrac_le_lineCloseFrac` is the honest dual of
-  `BatchSoundnessGE`: winning fraction ≤ `lineCloseFrac`. Turning that into
-  a concrete ε needs a proximity-gap bound on `lineCloseFrac` for
-  smooth-domain RS — still open near capacity. We deliberately do not
-  fabricate a constant.
+- **Near-capacity / Johnson−η protocol soundness number.**
+  Unique-decoding RVW card (`ProximityGap`: `ε = (n+1)/|F|` at `δ < δ_min/3`)
+  is in. Turning `winningFrac ≤ lineCloseFrac` into a concrete ε up to
+  Johnson−η or near capacity still needs a proximity-gap bound for
+  smooth-domain RS in that window — open; we deliberately do not fabricate
+  a constant there.
 - **`native_decide` at deployed scale.** Certificates over a realistic domain
   (`n = 2¹⁸`, full field) exceed memory: `Finset.decidableBAll` at large
   `ZMod` moduli costs ~5 GB to native-compile (see
@@ -232,6 +236,9 @@ external result is missing); **open** = doable, just not done.
 
 ### Open (doable, not yet done)
 
+- **BCIKS/BCHKS proximity gap up to Johnson−η.** Equal-threshold CA with
+  `|S| ≤ n` (or Cor 1.4 with slack BW + Polishchuk–Spielman) at
+  `δ < J−η` — next rung after the RVW unique-decoding card.
 - **Interleaved lift of the *attack*.** List-side interleaving is done
   (`ParameterCard` same-constant Johnson; `Interleaving` elementary `L^m`).
   `Attack`/`Protocol` still state the winning-set bound for a codeword *pair*
