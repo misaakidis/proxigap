@@ -224,6 +224,7 @@ Items already on the queue that were unchecked, plus concurrent FRI papers and o
 - Thorner–Zaman, *Algebra Number Theory* **2019** ([1803.02823](https://arxiv.org/abs/1803.02823)) — unified/improved pointwise Chebotarev (explains why single-\(\tau\) bounds fail at \(X=s^{O(1)}\)).
 - Pierce–Turnage-Butterbaugh–Wood, *Inventiones* ([1709.09637](https://arxiv.org/abs/1709.09637)) — effective Chebotarev for almost all fields in a **varying-disc** family; **not on-diagonal for A.5** (fixed cyclotomic field, finite \(\{N(\alpha_\tau)\}\)).
 - Stewart, *Acta Math.* 2013 — large prime factors of \(\Phi_n(\alpha,\beta)\) with congruence \(\equiv\pm1\pmod n\); nearby cyclotomic factorization, wrong parameters (growing \(n\)).
+- **Negative calibration (eliminant height):** Checa–Emiris–Konaxis ([2602.13039](https://arxiv.org/abs/2602.13039)) + Sombra ([math/0211449](https://arxiv.org/abs/math/0211449)) — sparse-resultant Newton-polytope heights; for univariate \(4\)-nomial pairs stay Hadamard-order \(\log|R_v|=O(s)\) (submission §A.5.3). Gómez-Pérez–Gutiérrez–Ibeas–Sevilla (*Bull. Aust. Math. Soc.* 2009; [doi:10.1017/s0004972708001275](https://doi.org/10.1017/s0004972708001275)) — \(v_p(\mathrm{Res})\ge\deg\gcd\bmod p\) (multiplicity bookkeeping only).
 
 **Prereq.** Physics primer §V.5; submission §A.5–A.5.2; probe [`verify_A5_norms.py`](verify_A5_norms.py).
 
