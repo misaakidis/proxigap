@@ -70,6 +70,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_linkA_strat.py](verify_linkA_strat.py) | Link A T-B: stratification \(E+M+Q+O\); predict-then-run at \(p=353\) — **FAIL** (floor-like despite \(v_2=5\)) |
 | [verify_linkA_recursion.py](verify_linkA_recursion.py) | Link A T-C: Cond tower recursion — (16,5,1) PASS 122/70; (16,3,1) gas FAIL; (32,m) Even-slot counterexample |
 | [verify_linkA_n32_sectors.py](verify_linkA_n32_sectors.py) | n=32 sector dissection; blind p=193 **FAIL** (fiber max ≈ annealed) |
+| [verify_linkA_gas_cond.py](verify_linkA_gas_cond.py) | Gas-aware Cond: blind p=353 mild FAIL \(\theta=1.14\) vs \(\le1.08\); qualitative gas law OK |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -146,4 +147,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: n=32 blind FAIL (`verify_linkA_n32_sectors.py`) — fiber max tracks annealed \(C(32,6)/p\) (97: 7636/9342; 193: 4616/4695). T-D T1 sketch landed; (16,5,1) 122/70 stands.*
+*Last updated: gas-aware Cond @ p=353 — mild FAIL θ=1.14 vs ≤1.08 band; qualitative annealed law PASSES (not p=97 elevation). Jo 2026/1432 + KKH 2026/782 cited.*

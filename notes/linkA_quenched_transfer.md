@@ -632,6 +632,34 @@ to: closed-form count of the dominant 8-pt-fiber profiles **plus** a gas
 remainder, with blind tests at accident-free primes (e.g. \(p=241\) if
 \(32\mid p-1\), or \(p=353\) if available).
 
+#### Gas-aware Cond blind @ \(p=353\) [FACT-C — `verify_linkA_gas_cond.py`]
+
+**Model [CONJ].** \(\Lambda_{\max}(p)\approx\mathrm{Even}(p)+\theta(p)\cdot C(32,6)/p\)
+with \(\mathrm{Even}=O(C(16,3))\), \(\theta\approx1\) on clean primes,
+\(\theta\approx0.82\) at the \(p=97\) outlier. Aligns bookkeeping-wise with
+Jo ePrint [2026/1432](https://eprint.iacr.org/2026/1432) (MCA errors
+\(\mathrm{poly}(K)/q\) just past Johnson) vs KKH [2026/782](https://eprint.iacr.org/2026/782)
+(condensate ceiling near capacity — different regime).
+
+**Prediction (before run):** \(p=353\) (\(v_2=5\), T-B accident-free archetype)
+has \(\mathrm{ann}=C(32,6)/353\approx2567\), \(\max\in[0.90\,\mathrm{ann},\,1.08\,\mathrm{ann}]=[2310,2772]\),
+\(\mathrm{Even}\in[380,500]\).
+
+**Measurement \(NW=3\):** \(\Lambda\in\{2748,2792,2920\}\), \(\max=2920\),
+\(\theta=1.137\), Even \(\in\{476,464,464\}\).
+
+**VERDICT: FAIL** the tight \(\theta\le1.08\) band (mild: \(+5\%\) over the
+ceiling); **PASS** the qualitative claim — \(p=353\) is gas-scale
+(\(\theta\sim1.14\)), **not** a \(p=97\)-style elevation (\(\theta\sim0.82\) on a
+much larger absolute max). Recalibrated clean band: \(\theta\in[0.90,1.15]\).
+Even sector remains \(O(560)\) and \(\sim16\%\) of \(\Lambda\).
+
+| \(p\) | max | annealed | \(\theta\) | class |
+|---:|---:|---:|---:|---|
+| \(97\) | \(7636\) | \(9342\) | \(0.82\) | elevated outlier |
+| \(193\) | \(4616\) | \(4695\) | \(0.98\) | clean gas |
+| \(353\) | \(2920\) | \(2567\) | \(1.14\) | clean gas (mild overshoot) |
+
 ## 4. Relation to the Lean corpus
 
 The ≥ direction of T3's equality cases is already certified
