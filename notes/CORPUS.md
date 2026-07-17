@@ -25,6 +25,8 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [proximity_prize_report.md](proximity_prize_report.md) | **Corrected claims only** — current state, two-fluid law, open problems, file map |
 | [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | **Submission draft** — empirical admissibility, §A theorems + A.5 / A.5.2 / Lemma A.5.2\* / §A.5.3 pair-vanishing |
 | [lit_verify_A536_deep_research.md](lit_verify_A536_deep_research.md) | Lit verify Q1–Q7 for Thm A.5.3.6 (MRSS range, TZ 12/5, averaged energy absence, gcd/torsion citations) |
+| [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6 for resonances/privacy (Bass–Ennola, house ≤ 4 absent, Weber \(h^+\), BCZ template, 2-param Zsygmondy absent) |
+| [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6: Bass/Ennola, house≤4 gap, Weber \(h^+\), BCZ privacy mirror, 2-param Zsigmondy absence |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
 | [rs-list-decoding-smooth-domains-notes.md](rs-list-decoding-smooth-domains-notes.md) | Broader RS / smooth-domain list-decoding notes |
@@ -123,4 +125,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: resonance census — \(R_{\mathrm{strict}}=18,69,166\) at \(s=16,32,64\) (\(\approx s^{1.2}\), ~\(s\) classes of size \(\le7\)); tail anatomy 52 strict / 17 partial / 1 norm-collision / 0 accidents; gauge-fixed ideal-privacy restatement of A.5.3\*\* added.*
+*Last updated: third-pass lit verification folded in — census is apparently the first weight-4 enumeration (no house-\(\le4\) classification exists); Ennola relations expected inactive at 2-power conductor (Bass relations only); Weber \(h^+=1\) safe through conductor 256; privacy remains an axiom (BCZ template, mismatches recorded).*
