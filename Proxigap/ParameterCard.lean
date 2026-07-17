@@ -87,6 +87,97 @@ theorem listChallenge_safe_below_johnson (L : Finset F) (k : ℕ)
     le_trans h1 hF
   exact le_of_mul_le_mul_right h2 hD
 
+/-! ### Connecting the safe side to the grand-challenge predicate -/
+
+omit [Field F] in
+/-- A single-fold interleaving carries the same list: mapping `u ↦ (·, 0)`
+injects the `δ`-list of `interleave C 1` into the `δ`-list of `C`. -/
+theorem listSize_interleave_one_le (L : Finset F) (C : Set (↥L → F)) (δ : ℚ)
+    (f : ↥L → Fin 1 → F) :
+    listSize (interleave C 1) δ f ≤ listSize C δ (fun i => f i 0) := by
+  classical
+  set f0 : ↥L → F := fun i => f i 0 with hf0
+  set Φ : (↥L → Fin 1 → F) → (↥L → F) := fun u i => u i 0 with hΦ
+  have hpres : ∀ u : ↥L → Fin 1 → F, relDist f u = relDist f0 (Φ u) := by
+    intro u
+    have hfilt : (Finset.univ.filter fun i => f i ≠ u i)
+        = (Finset.univ.filter fun i => f0 i ≠ Φ u i) := by
+      refine Finset.filter_congr (fun i _ => ?_)
+      simp only [hf0, hΦ, ne_eq]
+      constructor
+      · intro h heq0; exact h (funext fun j => by fin_cases j; exact heq0)
+      · intro h heq; exact h (congrFun heq 0)
+    unfold relDist relDistOn
+    rw [hfilt]
+  have hinj : Function.Injective Φ := by
+    intro u v huv
+    funext i j
+    fin_cases j
+    exact congrFun huv i
+  have hsub : Φ '' {c | c ∈ interleave C 1 ∧ relDist f c ≤ δ}
+      ⊆ {c | c ∈ C ∧ relDist f0 c ≤ δ} := by
+    rintro g ⟨u, ⟨humem, huD⟩, rfl⟩
+    refine ⟨by simpa [hΦ] using humem 0, ?_⟩
+    rw [← hpres u]; exact huD
+  calc listSize (interleave C 1) δ f
+      = ({c | c ∈ interleave C 1 ∧ relDist f c ≤ δ}).ncard := rfl
+    _ = (Φ '' {c | c ∈ interleave C 1 ∧ relDist f c ≤ δ}).ncard :=
+        hinj.injOn.ncard_image.symm
+    _ ≤ ({c | c ∈ C ∧ relDist f0 c ≤ δ}).ncard :=
+        Set.ncard_le_ncard hsub (Set.toFinite _)
+    _ = listSize C δ f0 := rfl
+
+omit [Fintype F] [DecidableEq F] in
+/-- A smooth evaluation domain is nonempty (it is a coset of a subgroup, which
+contains the identity). -/
+theorem IsSmoothDomain.card_pos {L : Finset F} (h : IsSmoothDomain F L) :
+    0 < L.card := by
+  obtain ⟨H, a, t, -, hL⟩ := h
+  rw [Finset.card_pos]
+  refine ⟨((a * 1 : Fˣ) : F), Finset.mem_coe.mp ?_⟩
+  rw [hL]
+  exact ⟨1, H.one_mem, rfl⟩
+
+/-- **The list-decoding grand challenge is answered below Johnson.**  For the
+base Reed–Solomon code (`m = 1`) at rate `ρ` and any `δ` below the Johnson
+radius (`ρ < (1−δ)²`, i.e. `δ < 1 − √ρ`), the grand list-decoding bound holds:
+over every sufficiently large field, smooth domain, and dimension realizing
+rate `ρ`, `|Λ(C^{≡1}, δ)| ≤ ε*·|F|`.  A machine-checked positive answer, in
+the paper's own predicate (`ListBoundHolds`), on the whole sub-Johnson regime
+— the exact affirmative counterpart of the certified above-Johnson attacks. -/
+theorem listChallenge_holds_below_johnson (ρ δ : ℚ)
+    (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1)
+    (hδJ : ρ < (1 - δ) ^ 2) :
+    ListBoundHolds ρ 1 δ εstar := by
+  have hεpos : (0 : ℚ) < εstar := by unfold εstar; positivity
+  have hD : (0 : ℚ) < (1 - δ) ^ 2 - ρ := by linarith
+  have hεD : (0 : ℚ) < εstar * ((1 - δ) ^ 2 - ρ) := mul_pos hεpos hD
+  refine ⟨Nat.ceil ((1 - δ) / (εstar * ((1 - δ) ^ 2 - ρ))), ?_⟩
+  intro F _ _ _ hQ L hsmooth k hk f
+  have hLpos : 0 < L.card := hsmooth.card_pos
+  have hLQ : (0 : ℚ) < (L.card : ℚ) := by exact_mod_cast hLpos
+  have hkρ : (k : ℚ) / (L.card : ℚ) = ρ := by
+    rw [hk, mul_div_assoc, div_self hLQ.ne', mul_one]
+  have hkpos : 0 < k := by
+    have : (0 : ℚ) < (k : ℚ) := by rw [hk]; exact mul_pos hρ0 hLQ
+    exact_mod_cast this
+  have hkL : k ≤ L.card := by
+    have : (k : ℚ) ≤ (L.card : ℚ) := by rw [hk]; nlinarith [hLQ, hρ1]
+    exact_mod_cast this
+  -- the large-field hypothesis feeds the safe bound
+  have hle : (1 - δ) / (εstar * ((1 - δ) ^ 2 - ρ)) ≤ (Fintype.card F : ℚ) :=
+    le_trans (Nat.le_ceil _) (by exact_mod_cast hQ)
+  rw [div_le_iff₀ hεD] at hle
+  have hF : 1 - δ
+      ≤ εstar * (Fintype.card F : ℚ) * ((1 - δ) ^ 2 - (k : ℚ) / (L.card : ℚ)) := by
+    rw [hkρ]; nlinarith [hle]
+  calc (listSize (interleave (RSCode F L k) 1) δ f : ℚ)
+      ≤ (listSize (RSCode F L k) δ (fun i => f i 0) : ℚ) := by
+        exact_mod_cast listSize_interleave_one_le L (RSCode F L k) δ f
+    _ ≤ εstar * (Fintype.card F : ℚ) :=
+        listChallenge_safe_below_johnson L k hkpos hkL (fun i => f i 0) δ hδ0 hδ1
+          (by rw [hkρ]; exact hδJ) hF
+
 /-! ### The protocol-level dual of `BatchSoundnessGE` -/
 
 /-- Dual of `BatchSoundnessGE`: the batching protocol of Construction 6.9 has
@@ -97,7 +188,7 @@ def BatchSoundnessLE (enc : (κ → F) →ₗ[F] (ι → F)) (δ ε : ℚ) : Pro
     ¬ PairValid enc δ v μ₁ μ₂ f₁ f₂ →
     winningFrac enc δ f₁ f₂ v μ₁ μ₂ ≤ ε
 
-omit [DecidableEq κ] in
+omit [DecidableEq ι] [DecidableEq κ] in
 /-- The honest protocol bridge: the winning fraction of *any* instance is at
 most `lineCloseFrac` — the fraction of the line `{f₁ + γ·f₂}` that is
 `δ`-close to the code `range enc` at all (a winning challenge is in
@@ -137,7 +228,7 @@ theorem listSize_le_12_below_johnson (f : ↥L → F97.F) :
   norm_num at hc
   -- hc : (listSize … : ℚ) * (19/400) ≤ 3/5, so listSize ≤ 240/19 < 13
   by_contra h
-  push_neg at h
+  push Not at h
   have h13 : (13 : ℚ) ≤ (listSize (RSCode F97.F L 10) (2 / 5) f : ℚ) := by
     have h13n : 13 ≤ listSize (RSCode F97.F L 10) (2 / 5) f := by omega
     exact_mod_cast h13n
