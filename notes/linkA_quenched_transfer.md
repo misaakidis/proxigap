@@ -205,10 +205,55 @@ stratified count whose stratum weights are governed by the
 \(\mathbb{Z}_2\)-tower depth of \(p\)** — the same tower arithmetic as the
 resonance/rigidity arc (§A.5.3), now appearing on the list side. The cap
 \(122\) is the all-strata-favorable value; the floor \(70\) the
-all-unfavorable. Deriving the family counts and stratum rules
-(\(64,48,4\); quanta of \(4\); floor/cap) from \(\mu_4\)-coset quadratic
-solvability is the concrete next step, and would be the first exact,
-\(p\)-stratified evaluation of a quenched condensate term.
+all-unfavorable.
+
+### Derivation of cap and floor: the condensate renormalizes [FACT-C + DERIV]
+
+Fine dissection (spectral pattern of each list member + pair type of each
+\(Z_v=2\) fiber: antipodal \(\{x,-x\}\) vs quarter \(\{x,ix\}\)) resolves
+the families into three sectors:
+
+**(i) Even sector — tower descent.** Even codewords \(c=q(x^2)\)
+(\(\deg q\le2\)) agreeing with \(r=f\circ x^4\) on \(\ge6\) points of
+\(\mu_{16}\) are *exactly* the \(\deg<3\) polynomials agreeing with the
+pulled-back word \(F=f\circ\mathrm{sq}\) on \(\ge3\) points of
+\(\mu_8\) — the same problem **one tower level down**, at its trivial
+threshold \(a'=m'\). Slot identity (verified exactly at both words):
+\[
+\sum_{q}\binom{\mathrm{agr}_8(q)}{3}=\binom83=56 ,
+\]
+so distinct even members \(=56-3\cdot\#\{\text{four-point coincidences}\}\),
+and the \(6\) fiber lines are always among the coincidences.
+Cap word: \(10\) coincidences (\(6\) forced \(+\) \(4\) "diagonal")
+\(\Rightarrow26\) evens; floor word: \(6\Rightarrow38\) evens.
+
+**(ii) Mixed family** (one antipodal + two quarter pairs, profile
+\((2,2,2,0)\)): **\(32\) at both words** — \(p\)-independent at both
+strata (internal spectral split varies: \(32\) full-spectrum at cap;
+\(28+4\) at floor).
+
+**(iii) Quarter family** (two \(\{x,ix\}\) pairs, profile \((2,2,1,1)\),
+full spectrum): **\(64\) at \(p=97\), absent at \(p=241\)** — gated by the
+tower depth \(v_2(p-1)\ge5\) (existence of \(\mu_{32}\subset\mathbb{F}_p\)),
+the \(i\)-rotation analogue of the antipodal mechanism.
+
+**Exact accounting:**
+\[
+\Lambda_{\mathrm{cap}}=(56-3\cdot10)+32+64=122,\qquad
+\Lambda_{\mathrm{floor}}=(56-3\cdot6)+32+0=70 .
+\]
+
+**Conceptual upshot: the quenched condensate has a renormalization
+structure down the \(\mathbb{Z}_2\)-tower.** The even sector of the
+level-\(16\) problem *is* the level-\(8\) problem; the quarter sector is
+gated by the level-\(32\) arithmetic of \(p\); antipodal pairing (the
+Lam–Leung condensate of the energy program) is the first rung of the same
+recursion. T3's condensate term should therefore be computed by tower
+recursion, not direct counting. Remaining micro-targets [OPEN]: derive
+the mixed \(32\) and quarter \(64\) from first principles; the
+stratification law for intermediate list values (quanta of \(4\) —
+sub-block toggling of the mixed/quarter families); statistics of the
+diagonal coincidence count \(X(f)\).
 
 ## 4. Relation to the Lean corpus
 
