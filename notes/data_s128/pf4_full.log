@@ -1,0 +1,163 @@
+=== PF.4: injectivity criterion + exact fibers vs Tower ===
+
+[mem] exact signed-sum |S| only for s≤16 (n≤8); s≥32 = halves + sample≤200000 or skip; no 3^{16} arrays
+
+--- (1) signed-sum injectivity  |S| =? 3^{s/2} ---
+     field    s      3^{s/2}          |S|   excess  inj?       mode
+     P_BIG    8           81           81        0   YES      exact  (0.00s)
+  BabyBear    8           81           81        0   YES      exact  (0.00s)
+Goldilocks    8           81           81        0   YES      exact  (0.00s)
+      F_97    8           81           81        0   YES      exact  (0.00s)
+     P_BIG   16         6561         6561        0   YES      exact  (0.03s)
+  BabyBear   16         6561         6561        0   YES      exact  (0.02s)
+Goldilocks   16         6561         6561        0   YES      exact  (0.02s)
+      F_97   16         6561           97     6464    NO     pigeon  (0.00s)
+     P_BIG   32     43046721      <target       >0    NO  sample_no  (0.43s)
+  BabyBear   32     43046721      <target       >0    NO  sample_no  (0.35s)
+Goldilocks   32     43046721       (skip)        —     —    skipped  [Goldilocks s≥32 skipped by policy; see P_BIG/BB for s=32]
+      F_97   32     43046721           97 43046624    NO     pigeon  (0.00s)
+     P_BIG   64 1853020188851841           ≤p   ≥tgt-p    NO     pigeon  [pigeonhole 3^32=1853020188851841 > p=2013265921]
+  BabyBear   64 1853020188851841           ≤p   ≥tgt-p    NO     pigeon  [pigeonhole 3^32=1853020188851841 > p=2013265921]
+Goldilocks   64 1853020188851841       (skip)        —     —    skipped  [Goldilocks s≥32 skipped by policy; see P_BIG/BB for s=32]
+
+--- (2) exact ℓ∞ fiber tables (cheap t) ---
+     field   s   t    Tower     maxF     F(0)    maxNZ     GasC  exMax  ok?
+     P_BIG   8   1        1        1        0        1        0      0  YES  (0.00s)
+     P_BIG   8   2        4        4        4        1        1      0  YES  (0.00s)
+     P_BIG   8   3        3        3        0        3        1      0  YES  (0.00s)
+     P_BIG   8   4        6        6        6        2        2      0  YES  (0.00s)
+  BabyBear   8   1        1        1        0        1        0      0  YES  (0.00s)
+  BabyBear   8   2        4        4        4        1        1      0  YES  (0.00s)
+  BabyBear   8   3        3        3        0        3        1      0  YES  (0.00s)
+  BabyBear   8   4        6        6        6        2        2      0  YES  (0.00s)
+Goldilocks   8   1        1        1        0        1        0      0  YES  (0.00s)
+Goldilocks   8   2        4        4        4        1        1      0  YES  (0.00s)
+Goldilocks   8   3        3        3        0        3        1      0  YES  (0.00s)
+Goldilocks   8   4        6        6        6        2        2      0  YES  (0.00s)
+      F_97   8   1        1        1        0        1        0      0  YES  (0.00s)
+      F_97   8   2        4        4        4        1        1      0  YES  (0.00s)
+      F_97   8   3        3        3        0        3        1      0  YES  (0.00s)
+      F_97   8   4        6        6        6        2        2      0  YES  (0.00s)
+     P_BIG  16   1        1        1        0        1        0      0  YES  (0.00s)
+     P_BIG  16   2        8        8        8        1        1      0  YES  (0.00s)
+     P_BIG  16   3        7        7        0        7        1      0  YES  (0.00s)
+     P_BIG  16   4       28       28       28        6        6      0  YES  (0.00s)
+     P_BIG  16   5       21       21        0       21        5      0  YES  (0.01s)
+     P_BIG  16   6       56       56       56       15       15      0  YES  (0.02s)
+     P_BIG  16   7       35       35        0       35       10      0  YES  (0.02s)
+     P_BIG  16   8       70       70       70       20       20      0  YES  (0.02s)
+  BabyBear  16   1        1        1        0        1        0      0  YES  (0.00s)
+  BabyBear  16   2        8        8        8        1        1      0  YES  (0.00s)
+  BabyBear  16   3        7        7        0        7        1      0  YES  (0.00s)
+  BabyBear  16   4       28       28       28        6        6      0  YES  (0.00s)
+  BabyBear  16   5       21       21        0       21        5      0  YES  (0.01s)
+  BabyBear  16   6       56       56       56       15       15      0  YES  (0.02s)
+  BabyBear  16   7       35       35        0       35       10      0  YES  (0.02s)
+  BabyBear  16   8       70       70       70       20       20      0  YES  (0.03s)
+Goldilocks  16   1        1        1        0        1        0      0  YES  (0.00s)
+Goldilocks  16   2        8        8        8        1        1      0  YES  (0.00s)
+Goldilocks  16   3        7        7        0        7        1      0  YES  (0.00s)
+Goldilocks  16   4       28       28       28        6        6      0  YES  (0.00s)
+Goldilocks  16   5       21       21        0       21        5      0  YES  (0.01s)
+Goldilocks  16   6       56       56       56       15       15      0  YES  (0.02s)
+Goldilocks  16   7       35       35        0       35       10      0  YES  (0.04s)
+Goldilocks  16   8       70       70       70       20       20      0  YES  (0.03s)
+      F_97  16   1        1        1        0        1        0      0  YES  (0.00s)
+      F_97  16   2        8        8        8        2        1      0  NZ!  (0.00s)
+      F_97  16   3        7       11        0       11        1      4  ACC  (0.00s)
+      F_97  16   4       28       44       44       23        6     16  ACC  (0.00s)
+      F_97  16   5       21       61       16       61        5     40  ACC  (0.00s)
+      F_97  16   6       56      136      136       92       15     80  ACC  (0.01s)
+      F_97  16   7       35      144       64      144       10    109  ACC  (0.01s)
+      F_97  16   8       70      198      198      146       20    128  ACC  (0.01s)
+     P_BIG  32   1        1        1        0        1        0      0  YES  (0.00s)
+     P_BIG  32   2       16       16       16        1        1      0  YES  (0.00s)
+     P_BIG  32   3       15       15        0       15        1      0  YES  (0.01s)
+     P_BIG  32   4      120      120      120       14       14      0  YES  (0.08s)
+     P_BIG  32   5      105      105        0      105       13      0  YES  (0.51s)
+     P_BIG  32   6      560      560      560       91       91      0  YES  (2.56s)
+  BabyBear  32   1        1        1        0        1        0      0  YES  (0.04s)
+  BabyBear  32   2       16       16       16        1        1      0  YES  (0.00s)
+  BabyBear  32   3       15       15        0       15        1      0  YES  (0.02s)
+  BabyBear  32   4      120      120      120       14       14      0  YES  (0.08s)
+  BabyBear  32   5      105      105        0      105       13      0  YES  (0.45s)
+  BabyBear  32   6      560      560      560       91       91      0  YES  (2.57s)
+      F_97  32   1        1        1        0        1        0      0  YES  (0.04s)
+      F_97  32   2       16       16       16        6        1      0  NZ!  (0.00s)
+      F_97  32   3       15       64       64       55        1     49  ACC  (0.01s)
+      F_97  32   4      120      408      408      376       14    288  ACC  (0.04s)
+      F_97  32   5      105     2112     2112     2087       13   2007  ACC  (0.22s)
+      F_97  32   6      560     9424     9424     9352       91   8864  ACC  (1.03s)
+     P_BIG  64   1        1        1        0        1        0      0  YES  (0.00s)
+     P_BIG  64   2       32       32       32        1        1      0  YES  (0.01s)
+     P_BIG  64   3       31       31        0       31        1      0  YES  (0.13s)
+     P_BIG  64   4      496      496      496       30       30      0  YES  (1.61s)
+  BabyBear  64   1        1        1        0        1        0      0  YES  (0.04s)
+  BabyBear  64   2       32       32       32        1        1      0  YES  (0.00s)
+  BabyBear  64   3       31       31        0       31        1      0  YES  (0.09s)
+  BabyBear  64   4      496      496      496       30       30      0  YES  (1.61s)
+
+--- (3) F_t(0) vs Tower (MITM, even t) ---
+     field   s   t      Tower       F(0)   excess  ok?
+     P_BIG   8   2          4          4        0  YES  (0.00s)
+     P_BIG   8   4          6          6        0  YES  (0.00s)
+  BabyBear   8   2          4          4        0  YES  (0.00s)
+  BabyBear   8   4          6          6        0  YES  (0.00s)
+Goldilocks   8   2          4          4        0  YES  (0.00s)
+Goldilocks   8   4          6          6        0  YES  (0.00s)
+      F_97   8   2          4          4        0  YES  (0.00s)
+      F_97   8   4          6          6        0  YES  (0.00s)
+     P_BIG  16   2          8          8        0  YES  (0.00s)
+     P_BIG  16   4         28         28        0  YES  (0.00s)
+     P_BIG  16   6         56         56        0  YES  (0.00s)
+     P_BIG  16   8         70         70        0  YES  (0.00s)
+  BabyBear  16   2          8          8        0  YES  (0.00s)
+  BabyBear  16   4         28         28        0  YES  (0.00s)
+  BabyBear  16   6         56         56        0  YES  (0.00s)
+  BabyBear  16   8         70         70        0  YES  (0.00s)
+Goldilocks  16   2          8          8        0  YES  (0.00s)
+Goldilocks  16   4         28         28        0  YES  (0.00s)
+Goldilocks  16   6         56         56        0  YES  (0.00s)
+Goldilocks  16   8         70         70        0  YES  (0.00s)
+      F_97  16   2          8          8        0  YES  (0.00s)
+      F_97  16   4         28         44       16  ACC  (0.00s)
+      F_97  16   6         56        136       80  ACC  (0.00s)
+      F_97  16   8         70        198      128  ACC  (0.00s)
+     P_BIG  32   2         16         16        0  YES  (0.15s)
+     P_BIG  32   4        120        120        0  YES  (0.12s)
+     P_BIG  32   6        560        560        0  YES  (0.15s)
+     P_BIG  32   8       1820       1820        0  YES  (0.14s)
+     P_BIG  32  16      12870      12870        0  YES  (0.20s)
+  BabyBear  32   2         16         16        0  YES  (0.16s)
+  BabyBear  32   4        120        120        0  YES  (0.13s)
+  BabyBear  32   6        560        560        0  YES  (0.17s)
+  BabyBear  32   8       1820       1820        0  YES  (0.19s)
+  BabyBear  32  16      12870      12870        0  YES  (0.22s)
+      F_97  32   2         16         16        0  YES  (0.01s)
+      F_97  32   4        120        408      288  ACC  (0.01s)
+      F_97  32   6        560       9424     8864  ACC  (0.01s)
+      F_97  32   8       1820     108508   106688  ACC  (0.01s)
+      F_97  32  16      12870    6196582  6183712  ACC  (0.01s)
+
+=== summary [FACT-C] ===
+exact injectivity STARK/large, s≤16: 6/6  all=True
+s=32 injectivity (sample/skip, not exact |S|): yes=0 no=2 reasons=['sample_collision', 'sample_collision', 'skipped']
+exact fiber match Tower+GasComb (STARK/large): 56/56  all=True
+F(0)==Tower even-t MITM (STARK/large): 28/28  all=True
+F_97 wraparound: 10/18 rows with maxF>Tower; worst excess=8864 at s=32 t=6 (maxF=9424, Tower=560)
+
+=== tiny-s theorem verdict ===
+[FACT-C] Lemma PF.4₀ fiber bound — HOLDS on checked (s,t); injectivity path PARTIAL:
+  Exact |S|=3^{s/2} on STARK/large for s∈{8,16} [FACT-C] ⇒ antipodal [DERIV] there.
+  s=32 signed-sum injectivity: FAIL on 2/2 checked fields (['P_BIG', 'BabyBear']) [FACT-C];
+    halves still injective; full 3^{16} law fails by explicit collision (streaming; no full array).
+  Despite inj failure, exact histograms (cheap t) + F(0)-MITM still match
+    Tower/GasComb for s∈{8,16,32} (+ s=64 t≤4) on large fields [FACT-C].
+  Best empirical fiber bound: max_α F_t(α) = Tower(s,t) on all checked rows;
+    even-t max_{α≠0} F_t = GasComb(s,t).
+  Pigeonhole obstruction: 3^{s/2}>p at s=64 on BabyBear/P_BIG [FACT-C].
+  Wraparound toy F_97: large excess over Tower once 3^{s/2}>p [FACT-C].
+  Full prize-face PF.4 (Λ list-size) remains [CONJ/OPEN].
+
+wall time 14.0s
+elapsed=14.27 maxrss_kb=80960

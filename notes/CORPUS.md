@@ -72,9 +72,10 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
 | [verify_archimedean_cancel.py](verify_archimedean_cancel.py) | Resonance \(\|\lambda(u)\|_2\) vs triangle / \(|k|\) / \(s\); Bass column norms; cancel-ratio census |
 | [verify_pf4_fibers.py](verify_pf4_fibers.py) | PF.4₀ tiny-\(s\) \(e_1\)-fibers vs Tower/GasComb; injectivity capped at \(s\le16\); log `data_s128/pf4_full.log` |
+| [verify_pf4_half_collisions.py](verify_pf4_half_collisions.py) | PF.4½: \(s=32\) restricted injectivity \(k\le8\), collision sample, layer-formula check; log `data_s128/pf4_half_collisions.log` |
 | [multiplace_obstruction.md](multiplace_obstruction.md) | Obstruction report: S1 shortcut fails; S2/S3 status; controlling quantity = bulk log-profile / cancellation |
 | [archimedean_cancellation.md](archimedean_cancellation.md) | \(\|\lambda(u)\|_2=\Theta(\sqrt{s})\) obstruction to A.5.3.9 polylog upgrade |
-| [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | Hamming-agreement / \(\Lambda\) prize-face reduction and bibliography (§5.4 PF.4₀ results) |
+| [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | Hamming-agreement / \(\Lambda\) prize-face reduction (§5.4 PF.4₀; §5.4½ PF.4½) |
 | [verify.py](verify.py) / [verify_plan.py](verify_plan.py) | Smaller verification / planning scripts |
 | [explore.py](explore.py) | Exploratory scans |
 | [proximity-visual.html](proximity-visual.html) | Visual explainer |
@@ -142,4 +143,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: PF.4₀ tiny-\(s\) fiber attack (`verify_pf4_fibers.py`) — fibers=\(=\mathrm{Tower}\) on checked range; injectivity fails at \(s=32\); full \(\lvert\Lambda\rvert\) PF.4 still open. Archimedean side: polylog \(\|\lambda(u)\|_2\) **obstructed**.*
+*Last updated: PF.4½ layer formula + \(s=32\) restricted injectivity (`verify_pf4_half_collisions.py`) — Tower for \(t\le8\) without full injectivity; full \(\lvert\Lambda\rvert\) PF.4 still open. Archimedean side: polylog \(\|\lambda(u)\|_2\) **obstructed**.*

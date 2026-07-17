@@ -104,6 +104,21 @@ First moment ↔ Theorems A.4–A.7 + Conjecture A.5; higher moments still open.
 
 ---
 
+### B1b. Myerson / Barber — how small can a weight-4 sum be? ★★
+
+**What it is.** \(f(k,n)=\) smallest nonzero \(|\sum\) of \(k\) complex \(n\)th roots of unity|.
+
+**Citations.** G. Myerson, *Amer. Math. Monthly* **93** (1986), 457–459; S. Barber, arXiv:[2104.15057](https://arxiv.org/abs/2104.15057) (Prop. 3(c); *Bull. Lond. Math. Soc.*) — exact
+\[
+f(4,n)=4\sin^2(\pi/n)\quad(n\text{ even, large})=4\pi^2/n^2\,(1+O(1/n^2)).
+\]
+
+**Map.** Unconditional input (M4) to Lemma A.5.3.8: \(\min_w|\alpha|_w=f(4,s)\) for non-forced weight-4 \(\alpha\) in the \(\mathbb{Z}_2\)-tower. **Not** our discovery — cite, do not re-conjecture.
+
+**Prereq.** Lam–Leung (B1); submission §A.5.3(f).
+
+---
+
 ### B2. (Optional) Washington — *Introduction to Cyclotomic Fields* ★★
 
 **Learn.** \(\mathbb{Q}(\zeta_s)\), Galois action, ring of integers, norms — enough to read the incidence identity.
@@ -265,6 +280,7 @@ Treat these as first-class documents in the research corpus:
 - [ ] BCMN factorial moments  
 - [ ] Bovier–Kurkova local REM (skim)  
 - [ ] Lam–Leung  
+- [ ] Myerson / Barber \(f(4,n)\) (input to A.5.3.8)  
 - [ ] BCHKS admissibility  
 - [ ] KKH Lemma 1 + Remark 5  
 - [ ] ABF 2026/680 grand challenges  

@@ -12,18 +12,27 @@ eta_a^{c_a} in Z[zeta].  Report ||c||_inf distribution.
 """
 from __future__ import annotations
 
+import importlib.util
+import os
 import sys
 import time
-import numpy as np
-import sympy as sp
-from sympy import QQ, Poly, gcdex
 from collections import defaultdict
 from itertools import combinations
 
+import numpy as np
+import sympy as sp
+from sympy import QQ, Poly, gcdex
+
 x = sp.symbols("x")
 
-sys.path.insert(0, '/tmp/claude-1000/-home-marios-source-proxigap/32fe48f3-9392-4b43-b37a-927eb6f9f6e8/scratchpad')
-from resonance_census import orbits, Ring
+# Reuse orbit/Ring helpers from the resonance census script.
+_spec = importlib.util.spec_from_file_location(
+    "verify_resonance_census",
+    os.path.join(os.path.dirname(__file__), "verify_resonance_census.py"),
+)
+_mod = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_mod)
+orbits, Ring = _mod.orbits, _mod.Ring
 
 
 def log_embed(coeffs, s):

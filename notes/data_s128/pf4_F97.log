@@ -1,0 +1,56 @@
+=== PF.4: injectivity criterion + exact fibers vs Tower ===
+
+[mem] exact signed-sum |S| only for s≤16 (n≤8); s≥32 = halves + sample≤200000 or skip; no 3^{16} arrays
+
+--- (1) signed-sum injectivity  |S| =? 3^{s/2} ---
+     field    s      3^{s/2}          |S|   excess  inj?       mode
+      F_97    8           81           81        0   YES      exact  (0.00s)
+      F_97   16         6561           97     6464    NO     pigeon  (0.00s)
+      F_97   32     43046721           97 43046624    NO     pigeon  (0.00s)
+
+--- (2) exact ℓ∞ fiber tables (cheap t) ---
+     field   s   t    Tower     maxF     F(0)    maxNZ     GasC  exMax  ok?
+      F_97   8   1        1        1        0        1        0      0  YES  (0.00s)
+      F_97   8   2        4        4        4        1        1      0  YES  (0.00s)
+      F_97   8   3        3        3        0        3        1      0  YES  (0.00s)
+      F_97   8   4        6        6        6        2        2      0  YES  (0.00s)
+      F_97  16   1        1        1        0        1        0      0  YES  (0.00s)
+      F_97  16   2        8        8        8        2        1      0  NZ!  (0.00s)
+      F_97  16   3        7       11        0       11        1      4  ACC  (0.00s)
+      F_97  16   4       28       44       44       23        6     16  ACC  (0.00s)
+      F_97  16   5       21       61       16       61        5     40  ACC  (0.00s)
+      F_97  16   6       56      136      136       92       15     80  ACC  (0.01s)
+      F_97  16   7       35      144       64      144       10    109  ACC  (0.02s)
+      F_97  16   8       70      198      198      146       20    128  ACC  (0.01s)
+      F_97  32   1        1        1        0        1        0      0  YES  (0.00s)
+      F_97  32   2       16       16       16        6        1      0  NZ!  (0.00s)
+      F_97  32   3       15       64       64       55        1     49  ACC  (0.00s)
+      F_97  32   4      120      408      408      376       14    288  ACC  (0.03s)
+      F_97  32   5      105     2112     2112     2087       13   2007  ACC  (0.28s)
+      F_97  32   6      560     9424     9424     9352       91   8864  ACC  (1.04s)
+
+--- (3) F_t(0) vs Tower (MITM, even t) ---
+     field   s   t      Tower       F(0)   excess  ok?
+      F_97   8   2          4          4        0  YES  (0.00s)
+      F_97   8   4          6          6        0  YES  (0.00s)
+      F_97  16   2          8          8        0  YES  (0.00s)
+      F_97  16   4         28         44       16  ACC  (0.00s)
+      F_97  16   6         56        136       80  ACC  (0.00s)
+      F_97  16   8         70        198      128  ACC  (0.00s)
+      F_97  32   2         16         16        0  YES  (0.01s)
+      F_97  32   4        120        408      288  ACC  (0.01s)
+      F_97  32   6        560       9424     8864  ACC  (0.01s)
+      F_97  32   8       1820     108508   106688  ACC  (0.01s)
+      F_97  32  16      12870    6196582  6183712  ACC  (0.01s)
+
+=== summary [FACT-C] ===
+exact injectivity STARK/large, s≤16: 0/0  all=False
+s=32 injectivity (sample/inherit, not exact |S|): 0/0  reasons=[]
+exact fiber match Tower+GasComb (STARK/large): 0/0  all=False
+F(0)==Tower even-t MITM (STARK/large): 0/0  all=False
+F_97 wraparound: 10/18 rows with maxF>Tower; worst excess=8864 at s=32 t=6 (maxF=9424, Tower=560)
+
+=== tiny-s theorem verdict ===
+[FACT-C] PARTIAL / OBSTRUCTED — see tables above.
+
+wall time 1.4s

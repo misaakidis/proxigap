@@ -1,10 +1,12 @@
-"""Calibrate the two rigidity ingredients of Lemma A.5.3.8.
+"""Calibrate rigidity inputs of Lemma A.5.3.8.
 
 (1) sigma_min of the Bass log-lattice M = (log|eta_a|_w) vs s
     -- empirically ~0.89-0.98, essentially constant (no Siegel zeros for
     2-power conductors: real characters have conductor <= 8).
-(2) Weight-4 Myerson stability: min over non-forced weight-4 tuples and
-    embeddings of |alpha|_w -- empirically = 4 pi^2 / s^2 (1+o(1)).
+(2) Weight-4 Myerson/Barber check: min |alpha|_w over non-forced weight-4
+    tuples and embeddings should equal f(4,s) = 4 sin^2(pi/s)
+    = 4 pi^2 / s^2 (1+O(1/s^2))  [FACT-L: Myerson Monthly 1986;
+    Barber arXiv:2104.15057 Prop. 3(c)] — calibration, not a conjecture.
 
 Usage: python3 verify_rigidity.py  (defaults s = 16..256)
 """

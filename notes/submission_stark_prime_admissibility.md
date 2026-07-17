@@ -20,6 +20,8 @@ We execute the BCHKS birthday check on BabyBear (empirical admissibility at \(b\
 
 **Partial** prize note: mechanism and evidence for BCHKS Conjecture 1.12 at cryptographic scales. Does **not** determine \(\delta^*\) for MCA or \(\Lambda(\mathcal{C}^{\equiv m})\). KKH ceilings are already in ABF26 App. C / §6.4.
 
+**Prize-face pointer.** The Hamming-agreement / list-size face of the prize, the reduction tree (Λ ← PG/CA ← admissibility ← two-fluid / A.5.3\*\*), and the exact missing link (condensate-truncated \(\ell^\infty\) fibers → \(\lvert\Lambda\rvert\)) are isolated in `notes/prize_face_hamming_agreements.md`. Archimedean Bass cancellation mid-flight: `notes/archimedean_cancellation.md` (polylog \(\|\lambda(u)\|_2\) obstructed).
+
 ---
 
 ## 1. Prize context and what we do / do not claim
@@ -42,6 +44,7 @@ We execute the BCHKS birthday check on BabyBear (empirical admissibility at \(b\
 | Proved average \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]=O(s^{m+1}/p)\) — only condensate threatens \(\varepsilon^*\) on average | **Claimed** [THEOREM §§A.4, A.7] |
 | Sharp gas law \(\mathbb{E}_p[T_{\mathrm{acc}}^{(m)}]\sim s^m/p\) | [CONJ A.5] |
 | Tail coincidences are unit resonances, not Poisson accidents (\(s\le64\)); census \(R(s)\sim s^{1.2}\) | **Claimed** [FACT-C]; algebraic half of unlock |
+| (M4) Myerson/Barber \(f(4,s)\); Lemmas A.5.3.8–9 Bass box / \(\ell^2\) gap | **(M4) cited** [FACT-L]; S1 shortcut **obstructed** [§A.5.3(h)]; polylog-\(\|\lambda(u)\|_2\) **obstructed** [`archimedean_cancellation.md`]; live [OPEN]: direct \(\|c\|_\infty=O(1)\) |
 | Ideal privacy (distinct odd ideals rarely share primes \(>X\)) | [CONJ A.5.3\*\* analytic half] |
 | Empirical BabyBear admissibility at \(b\in\{64,128,256\}\) | **Claimed** [FACT-C] |
 
@@ -739,24 +742,66 @@ and all but \(3\) have \(\|c\|_\infty\le1\) — including the \(k=15\) resonance
 \]
 with \(\alpha,\alpha'\) non-forced weight-4 sums; [OPEN] to prove \(\|c\|_\infty=O(1)\) a priori (a house-≤4 rigidity statement: both sides have house \(\le4\), which should force near-cancellation of the log-vector \(\sum c_a\log|\eta_a|\) at every embedding) and to count.
 
-(f) **Conditional rigidity (calibrated 2026-07-17) [DERIV + FACT-C, `verify_rigidity.py`].** Two ingredients, both numerically calibrated at \(s\le256\):
+(f) **Conditional rigidity (calibrated 2026-07-17; lit-corrected) [FACT-L + DERIV + FACT-C, `verify_rigidity.py`].** Two ingredients:
 
-**(M4) Weight-4 Myerson stability.** Empirically, over *all* non-forced weight-4 tuples and *all* embeddings,
+**(M4) Weight-4 Myerson minimum — proved [FACT-L].** Let \(f(k,n)\) be the smallest nonzero modulus of a sum of \(k\) complex \(n\)th roots of unity (Myerson, *Amer. Math. Monthly* **93** (1986), 457–459). For \(k=4\) and \(n\) even (large), the exact value is (Barber, arXiv:[2104.15057](https://arxiv.org/abs/2104.15057), Prop. 3(c); *Bull. Lond. Math. Soc.*):
 \[
-\min_{\alpha,w}|\alpha|_w=\frac{4\pi^2}{s^2}\bigl(1+o(1)\bigr)
-\qquad(\min\cdot s^2=38.97,\,39.35,\,39.45,\,39.47,\,39.476\text{ at }s=16..256\to4\pi^2\approx39.478),
+f(4,n)=4\sin^2(\pi/n)=4\pi^2/n^2\cdot\bigl(1+O(1/n^2)\bigr).
 \]
-with extremal configurations = equal-length near-antipodal chord pairs at minimal twist. Statement \(|\alpha|_w\ge c_0/s^2\) is a quantitative stability form of Lam–Leung for weight 4 and looks elementarily provable (pair the four roots into two chords; either the chord lengths differ — quantized cosine gap \(\gg1/s^2\) — or they agree and the phase twist is a nonzero multiple of \(2\pi/s\)); [DERIV, proof to be completed]. Sharp constant \(4\pi^2\) is a new micro-conjecture [CONJ].
+Since \(s=2^v\) is even, signed weight-4 sums are ordinary 4-sums of roots of unity, and Galois conjugates stay in that class, so for non-forced \(\alpha\)
+\[
+\min_w|\alpha|_w=f(4,s)=\frac{4\pi^2}{s^2}\bigl(1+O(1/s^2)\bigr).
+\]
+Our calibration at \(s\le256\) (\(\min\cdot s^2\to39.476\) vs \(4\pi^2\approx39.478\)) is a numerical check of this theorem, **not** a new micro-conjecture. The chord-pairing argument in Barber/Myerson is exactly the “pair into two chords” sketch previously marked [DERIV] here. **Demotion:** (M4) is an unconditional input to Lemma A.5.3.8 with explicit \(c_0=2\pi^2\) for large \(s\) (or \(c_0=2\sin^2(\pi/s)\cdot s^2\) exactly).
 
-**(Λ) Bass-lattice conditioning.** The log-matrix \(M=(\log|\eta_a|_w)\) has smallest singular value \(\sigma_{\min}=0.984,\,0.932,\,0.907,\,0.894,\,0.888\) at \(s=16..256\) — essentially constant, plausibly bounded below absolutely. Structurally, \(\sigma_{\min}\) is controlled by \(|L(1,\chi)|\) over even characters \(\chi\) of conductor dividing \(s\); since real characters of \(2\)-power modulus have conductor \(\le8\), **there are no Siegel zeros in this family**, and effective lower bounds are classical — the same powerful-modulus arithmetic that sets the TZ edge. [DERIV; make explicit — OPEN]
+**(Λ) Bass-lattice conditioning [DERIV + FACT-C; OPEN to make effective].** The log-matrix \(M=(\log|\eta_a|_w)\) has smallest singular value \(\sigma_{\min}=0.984,\,0.932,\,0.907,\,0.894,\,0.888\) at \(s=16..256\) — essentially constant. Structurally \(\sigma_{\min}\) is controlled by \(|L(1,\chi)|\) over even characters of conductor dividing \(s\); real characters of \(2\)-power modulus have conductor \(\le8\), so **there are no Siegel zeros in this family**, and effective lower bounds are classical. Closest literature geometry: Cramer–Ducas–Peikert–Regev on the log-embedding of circular units for prime-power conductors (well-conditioned canonical generators; index \(h^+\)). Exact absolute lower bound \(\sigma_{\min}\ge c_1>0\) remains [OPEN] to write out, but is not the conceptual bottleneck.
 
-**Lemma A.5.3.8 (conditional rigidity) [DERIV].** Assume (M4) with constant \(c_0\) and (Λ) with \(\sigma_{\min}\ge c_1>0\). For any resonance \(\alpha'=\pm\zeta^j(\prod\eta_a^{c_a})\pi^k\sigma_t(\alpha)\) between non-forced weight-4 sums,
+**Lemma A.5.3.8 (conditional rigidity) [DERIV].** Assume (Λ) with \(\sigma_{\min}\ge c_1>0\) (and use proved (M4) with \(c_0=2\pi^2\)). For any resonance \(\alpha'=\pm\zeta^j(\prod\eta_a^{c_a})\pi^k\sigma_t(\alpha)\) between non-forced weight-4 sums,
 \[
 \|\lambda(u)\|_\infty\le\log4+|k|\log\tfrac{s}{\pi}+2\log s+\log c_0^{-1}\ll(|k|+3)\log s,
 \qquad
 \|c\|_\infty\le\|c\|_2\le\frac{\sqrt{s}\,(|k|+3)\log s}{2c_1}.
 \]
-So resonance units are confined to an explicit box of polynomial side — per-pair finiteness with effective constants. **Gap to empirics:** the observed \(\|c\|_\infty\le2\) is far stronger; the \(\sqrt{s}(|k|+1)\log s\) loss comes from using only the \(\ell^\infty\) constraint at the worst place, whereas the truth uses the weight-4 constraint at *every* place simultaneously — closing this to \(\|c\|_\infty=O(1)\) is the remaining [OPEN] step before the census count \(R(s)\ll s^{1.2+\varepsilon}\) becomes a theorem.
+So resonance units are confined to an explicit **polynomial** box — per-pair finiteness with effective constants. **Live gap (the novel step):** empirics give \(\|c\|_\infty\le2\); the \(\sqrt{s}\) loss comes from using only the \(\ell^\infty\) constraint at the *worst* place, whereas the truth uses the weight-4 / Myerson constraint at *every* place simultaneously. No literature found that closes this multi-embedding Bass-coordinate bound for weight-4 ratios. Closing \(\|c\|_\infty=O(1)\) is the remaining [OPEN] step before \(R(s)\ll s^{1.2+\varepsilon}\) becomes a theorem.
+
+(g) **Multi-place \(\ell^2\) refinement [DERIV + OPEN].** The \(\sqrt{s}\) in Lemma A.5.3.8 is an \(\ell^\infty\to\ell^2\) conversion on the place set (\(\| \lambda\|_2\le\sqrt{r}\,\|\lambda\|_\infty\), \(r=\mathrm{rank}=s/4-1\)). Replacing it:
+\[
+\|c\|_2\le\frac{\|\lambda(u)\|_2}{c_1}
+\qquad\bigl(\sigma_{\min}\ge c_1\bigr).
+\]
+**Lemma A.5.3.9 (\(\ell^2\) form) [DERIV].** Under (Λ), any resonance unit satisfies \(\|c\|_\infty\le\|\lambda(u)\|_2/c_1\). In particular, a bound \(\|\lambda(u)\|_2\ll(|k|+1)(\log s)^A\) upgrades A.5.3.8 from polynomial-in-\(s\) to polylog Bass boxes; \(\|\lambda(u)\|_2=O(|k|+1)\) would match the empirical \(\|c\|_\infty=O(1)\).
+
+**Why \(\|\lambda\|_2\) should be small [DERIV / heuristic].** Write \(\lambda_w=\log|\alpha'|_w-\log|\sigma_t\alpha|_w-k\log|\pi|_w\). For a generic weight-4 sum, \(\log|\alpha|_w=O(1)\) at all but \(O(1)\) near-Myerson places (where \(|\alpha|_w\asymp 1/s^2\)); the large \(k\log|\pi|_w\) term (which alone would contribute \(\asymp|k|\sqrt{s}\) to \(\|\cdot\|_2\)) must cancel against the \(\alpha'/\sigma_t\alpha\) logs because \(u\) is a unit — the three terms are not independent. Empirics (§e): \(\|c\|_\infty\le2\) for all \(253\) resonance units through \(s=64\), which under (Λ) forces \(\|\lambda\|_2\ll 1\) on those samples. **[OPEN]** Prove \(\|\lambda(u)\|_2=O((|k|+1)\mathrm{polylog}\,s)\) for units of the form \(\alpha'/(\pi^k\sigma_t\alpha)\) with weight-4 non-forced \(\alpha,\alpha'\) — this is the precise remaining algebraic step (multi-place cancellation), not a new analytic conjecture.
+
+**(h) Obstruction to the S1 multi-place shortcut [FACT-C + DERIV; `verify_small_places.py`, `multiplace_obstruction.md`, 2026-07-17].** Strategy: if only \(O(1)\) places have \(|\alpha|_w<s^{-\delta}\), conclude \(\|\lambda(\alpha)\|_2=O(\log s)\) and kill the \(\sqrt{s}\) in A.5.3.8–9.
+
+**Lemma A.5.3.9− (S1 implication fails) [DERIV].** The constant sum \(\alpha=4=(0,0,0,0)\) is non-forced, satisfies \(\#\{w:|\alpha|_w<s^{-\delta}\}=0\) for every \(\delta>0\), and
+\[
+\|\lambda(\alpha)\|_2=\sqrt{s/4}\,\log4=\Theta(\sqrt{s}).
+\]
+Hence \(O(1)\) (even zero) near-Myerson places do **not** imply \(\|\lambda(\alpha)\|_2=O(\log s)\). The \(\ell^2\) mass is carried by the bulk of places with \(|\alpha|_w=\Theta(1)\).
+
+**Small-place census [FACT-C].** Exhaustive non-forced orbits at \(s=16,32,64\) and samples at \(s=128,256\):
+
+| \(s\) | \(\max\#\{|\alpha|<s^{-1}\}\) | \(\max\#\{|\alpha|<1\}\) | mean \(\|\lambda(\alpha)\|_2\) | mean\(/\!\sqrt{r}\) |
+|---:|---:|---:|---:|---:|
+| \(16\) | \(0\) | \(2=s/8\) | \(1.53\) | \(0.76\) |
+| \(32\) | \(0\) | \(4=s/8\) | \(2.18\) | \(0.77\) |
+| \(64\) | \(1\) | \(8=s/8\) | \(3.09\) | \(0.77\) |
+| \(128\)† | \(1\) | \(16\) | \(4.35\) | \(\sim0.77\) |
+| \(256\)† | \(1\) | \(32\) | \(6.17\) | \(\sim0.77\) |
+
+(† random non-forced samples.) So the S1 *count* at scale \(s^{-1}\) is indeed \(O(1)\), while fixed-threshold counts \(\#\{|\alpha|<c\}\) for \(c\in(0,1]\) grow as \(\Theta(s)\), and \(\|\lambda(\alpha)\|_2\sim\Theta(\sqrt{s})\) with stable mean\(/\!\sqrt{r}\). Norm bookkeeping alone yields only \(\#\{|\alpha|<s^{-1}\}\le O(s/\log s)\) — too weak to matter, and unnecessary given Lemma A.5.3.9−.
+
+**Fourier does not bypass the obstruction [DERIV].** Diagonalizing \(M\) over even characters replaces \(c\)-recovery by \(\hat c(\chi)=\widehat{\lambda(u)}(\chi)/\mu(\chi)\) with \(\mu(\chi)\) of Gauss-sum/\(L(1,\chi)\) type, but triangle inequality on \(\lambda(u)=\lambda(\alpha')-k\lambda(\pi)-\lambda(\sigma_t\alpha)\) still gives only \(\|\lambda(u)\|_2=O((|k|+1)\sqrt{s}\log s)\): each of \(\lambda(\alpha)\), \(\lambda(\pi)\) has bulk \(\Theta(\sqrt{s})\) profile. Character-side bounds from \(\|\lambda\|_\infty\) alone lose further factors of \(s\). Cancellation among the three archimedean profiles **is** the A.5.3.9 gap; Fourier rephrases it.
+
+**S2 (\(\pi\)-adic) / S3 (interpolation) [OPEN, no win].** Reducing the resonance identity modulo \(\pi^m\) could in principle trap Bass coordinates via the 2-adic logarithm of circular units; the power-basis expansion of \(u\) is *not* sparse (coeffs \(\sim10^{13}\) at the \(k=15\) resonance), so any such argument must run natively in Bass/Coleman coordinates — not carried out here. S3 (combine A.5.3.8 with sparsity) is blocked until S1 or S2 supplies a polylog/sparsity constraint. Full writeup: `notes/multiplace_obstruction.md`.
+
+**Status of the Bass-box gap after S1.** Polylog-\(\|\lambda(u)\|_2\) upgrade **obstructed** [FACT-C]: Bass columns have \(\|\mathrm{col}\|_2=\Theta(\sqrt{s})\), so nontrivial units already violate the A.5.3.9 polylog hypothesis (`archimedean_cancellation.md`, `verify_archimedean_cancel.py`). Live [OPEN]: prove \(\|c\|_\infty=O(1)\) by a route that does not require \(\|\lambda\|_2=O(\mathrm{polylog}\,s)\) (e.g. effective 2-adic Bass / S2). S1 “few Myerson dips” remains closed negatively (§h).
+
+**Prize-face lift.** Admissibility / A.5.3\*\* feed BCHKS-style PG/CA (Gap A); converting fiber control into \(\lvert\Lambda\rvert\) upper bounds is a separate Gap B — see `prize_face_hamming_agreements.md`.
+
+**Counting corollary [DERIV].** If Lemma A.5.3.9 holds with \(\|c\|_\infty\le C_0\) absolute, then the census is finite enumeration of Bass words in \(\{-C_0,\ldots,C_0\}^{s/4-1}\) solving a weight-4 identity; with \(C_0=2\) as in the data, and given the observed \(\sim s\) resonance classes of bounded size, one expects \(R(s)\ll s^{1+o(1)}\) (or \(s^{1.2+\varepsilon}\) with room).
 
 **Gauge-fixed restatement [DERIV].** The divisibility observable depends on \(\alpha_\tau\) only through its odd ideal \(\mathfrak{a}_\tau\); the full gauge group is \(\Gamma\) extended by unit multiplication and \(\pi\)-powers, so the natural state space is the multiset of odd ideals \(\{\mathfrak{a}\}\) with multiplicities \(w(\mathfrak{a})=\) resonance-class size. Then \(V=V_{\mathrm{res}}+V_{\mathrm{acc}}\) becomes: \(V_{\mathrm{res}}\) is algebraically determined by the weights \(w\) (bounded by the census scaling), and \(V_{\mathrm{acc}}\) is **ideal privacy** — distinct odd ideals rarely share good primes \(>X\) — the Zsygmondy-mirror statement, with classified-exception architecture exactly parallel to Bang–Zsygmondy/BHV for Lucas–Lehmer sequences. Conjecture A.5.3\*\* thus splits into a provable-looking algebraic half (census scaling \(R\ll s^{2+c}\), \(c<1\)) and a single analytic axiom (ideal privacy) that carries all the remaining risk.
 
@@ -764,7 +809,7 @@ So resonance units are confined to an explicit box of polynomial side — per-pa
 
 3. **Fourier double energy over \(p\equiv1(s)\):** estimate \(\sum_{p\in\mathcal{P}_X}p^{-2}\sum_{a,b\neq0}|S_p(a)|^4|S_p(b)|^4\) after condensate removal; no cancellation theorem available at \(X=s^{O(1)}\).
 
-**Status (conceptual first).** The live unlock is Conjecture A.5.3\*\*: coincidence mass \(V(X)=V_{\mathrm{res}}+V_{\mathrm{acc}}\) with \(V_{\mathrm{res}}\) from unit resonances (algebraic census; empirically \(R(s)\sim s^{1.2}\), \(V_{\mathrm{acc}}=0\) through \(s=64\)) and \(V_{\mathrm{acc}}\) from ideal privacy. Lemma A.5.2\* with \(\theta=0\) remains **[OPEN]**; that is the sharp gas law in bilinear clothing.
+**Status (conceptual first).** The live unlock is Conjecture A.5.3\*\*: \(V=V_{\mathrm{res}}+V_{\mathrm{acc}}\). Algebraic half: (M4) Myerson/Barber **proved**; A.5.3.8 polynomial Bass box under (Λ); A.5.3.9 reduces the novel gap to proving \(\|\lambda(u)\|_2=O((|k|+1)\mathrm{polylog}\,s)\) for weight-4 resonance units (empirically \(\|c\|_\infty\le2\)); S1 “few Myerson dips \(\Rightarrow\) small \(\ell^2\)” **obstructed** (Lemma A.5.3.9− / §A.5.3(h)). Analytic half: ideal privacy. Lemma A.5.2\* \(\theta=0\) remains **[OPEN]**.
 
 **Status (scaffolding).** Edge \(\theta=1.85\) / \(\kappa=9/20\) is **proved** (MRSS+CS; Thm A.5.3.6) and does not beat A.5.2− at the TZ edge; open improvement needs \(\kappa<9/20\) (edge-useful \(\kappa<3/10\)). Heights and pointwise energy are spent. Exponent arithmetic belongs here, not in the abstract.
 
@@ -826,6 +871,10 @@ Thorner–Zaman gives \(\#\{p\equiv1(s):X<p\le2X\}\sim\tfrac{2X}{s\log X}\); div
 - [ ] Prove Lemma A.5.2\* with \(\theta=0\) (sharp) [OPEN]
 - [x] Off-diagonal pair-vanishing attack \(m=4\): Lemmas A.5.3.1–5; Thm A.5.3− Off \(O(s^9/\log X)\); sanity `verify_pair_vanishing.py` (\(s=8,16,32\); avg \(\log D\) decreasing) — **no** \(\theta<2\) yet (§A.5.3)
 - [x] Sparse-resultant / Sombra height lead for \(4\)-nomial pairs: stays Hadamard-order \(\log|R_v|=O(s)\) — does **not** unlock A.5.3\* (§A.5.3 calibration; Gómez-Pérez–Gutiérrez–Ibeas–Sevilla multiplicity cited for bookkeeping only)
+- [x] Lemma A.5.3.8: (M4) = Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) [FACT-L demotion of micro-conjecture]; (Λ) Bass \(\sigma_{\min}\) calibrated; polynomial Bass box; live [OPEN] multi-place \(\|c\|_\infty=O(1)\)
+- [x] Lemma A.5.3.9: \(\ell^2\) form — novel gap isolated as \(\|\lambda(u)\|_2=O((|k|+1)\mathrm{polylog}\,s)\) for weight-4 resonance units
+- [x] S1 multi-place shortcut obstructed: Lemma A.5.3.9− + `verify_small_places.py` / `multiplace_obstruction.md` (bulk \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) even with \(O(1)\) Myerson dips)
+- [ ] Prove \(\|\lambda(u)\|_2\) cancellation \(\Rightarrow\|c\|_\infty=O(1)\) \(\Rightarrow R(s)\ll s^{1.2+\varepsilon}\) [OPEN]
 - [ ] Full Poisson: higher factorial moments; breakdown at \(s_m(p)=(m!\,p)^{1/(m-1)}\) [OPEN]
 - [x] Align notation with ABF26 Def 4.3 (MCA) and interleaved \(\mathcal{C}^{\equiv m}\) (§1.1); Lean: `Agreement.lean` / `Code.lean`
 - [x] Lean: exact energy identity in `Proxigap/EnergyIdentity.lean` — defs `E⁺`/`forcedFloor`/`T`/`T_acc`/`V₄`/`GenericStabilizer`; proved `T=T_triv+T_acc`, `|T_triv|=2s−3`, scaling `E⁺=s²+s·T`, forced floor, and boxed form under generic stabilizer (**0 `sorry`**)

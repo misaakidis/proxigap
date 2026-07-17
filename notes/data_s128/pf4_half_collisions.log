@@ -1,0 +1,61 @@
+=== PF.4½: s=32 collision structure (BabyBear = P_BIG) ===
+
+[mem] start rss=11.0MB  p=2013265921
+
+--- (1) antipodal layer formula [DERIV] ---
+  F_t(α) = Σ_{k≡t (2)} C(n−k,(t−k)/2) · N_k(α)
+  ⇒ max F_t = Tower whenever Σ_{k≡t (2), k≤t} N_k(α) ≤ 1 ∀α.
+
+--- (2) per-weight injectivity k≤8 [FACT-C] ---
+  k       vecs       sums   multi  maxN  N(0)
+  0          1          1       0     1     1  (0.0s, rss=11.2MB)
+  1         32         32       0     1     0  (0.0s, rss=11.2MB)
+  2        480        480       0     1     0  (0.0s, rss=11.2MB)
+  3       4480       4480       0     1     0  (0.0s, rss=11.4MB)
+  4      29120      29120       0     1     0  (0.1s, rss=12.6MB)
+  5     139776     139776       0     1     0  (0.3s, rss=18.5MB)
+  6     512512     512512       0     1     0  (1.2s, rss=39.1MB)
+  7    1464320    1464320       0     1     0  (3.8s, rss=92.0MB)
+  8    3294720    3294720       0     1     0  (9.6s, rss=197.6MB)
+
+--- (3) cross-weight among k≤8 [FACT-C] ---
+  none — restricted injectivity on all weights ≤8.
+
+--- (4) explicit collision sample (MITM) [FACT-C] ---
+  found 5 collisions in 0.3s, rss=197.6MB
+  sum=1194599012  wt=(8,13)  parity_same=False
+    ε =(-1, 1, 0, 0, 0, 0, 0, -1, 1, 0, 1, 0, 0, 1, -1, 1)
+    ε'=(1, 0, 1, 0, 1, 1, 1, 0, 1, 1, -1, -1, 1, -1, 1, -1)
+  sum=1404344236  wt=(9,14)  parity_same=False
+    ε =(0, -1, 0, 0, -1, 1, -1, -1, 0, -1, -1, 0, 0, 0, -1, 1)
+    ε'=(-1, 1, 1, -1, 1, -1, 1, 1, -1, 0, -1, 1, 1, 1, 0, 1)
+  sum=516582876  wt=(11,13)  parity_same=True
+    ε =(1, 1, 0, 1, -1, 0, -1, 0, 0, 1, 1, 1, 1, 1, 0, 1)
+    ε'=(-1, -1, -1, 1, -1, -1, 0, 0, 1, -1, -1, 0, -1, -1, 1, 1)
+  sum=91390584  wt=(5,14)  parity_same=False
+    ε =(0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 0, -1, 1, -1, -1, 0)
+    ε'=(-1, 0, -1, -1, -1, -1, 0, -1, 1, 1, -1, 1, -1, 1, 1, -1)
+  sum=84109195  wt=(9,11)  parity_same=True
+    ε =(0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 1, -1, -1, -1)
+    ε'=(0, 0, -1, 1, 0, 1, -1, -1, 0, -1, -1, 1, 1, 1, 1, 0)
+  min weight involved in sample: 5
+  (full census: first same-wt multi at k=9; cross (8,10)=480 — prior run)
+
+--- (5) Tower survival [DERIV + FACT-C] ---
+  t≤8: restricted injectivity ⇒ max F_t = Tower.
+  High-k illus. contributions (maxN≤2 at k=9,10) vs Tower:
+    t=8: Tower=1820; k≥9×2=0; stack8+10=0
+    t=9: Tower=1365; k≥9×2=2; stack8+10=0
+    t=10: Tower=4368; k≥9×2=2; stack8+10=9
+    t=12: Tower=8008; k≥9×2=12; stack8+10=34
+    t=16: Tower=12870; k≥9×2=40; stack8+10=90
+
+--- (6) field note [FACT-C] ---
+  P_BIG = 15·2^27+1 = BabyBear; one field.
+  Goldilocks: 5^{16}/p ≪ 1 ⇒ δ-kernel empty expected.
+
+=== summary ===
+  [FACT-C] s=32 BabyBear: injective on wt≤8 (incl. cross); collisions exist with weights ≥9 in sample.
+  [DERIV] Layer formula + restricted injectivity ⇒ Tower for all t≤8.
+  [OPEN] Uniform N_k bound / Fourier decay at operative s∼log p.
+  elapsed=19.3s  peak_rss≈197.6MB

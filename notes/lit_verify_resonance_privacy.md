@@ -222,3 +222,15 @@ or for “primitive prime ideals appearing in several fixed forms simultaneously
 - Miller, arXiv:1405.1094 / Acta Arith. 164 (2014)  
 - Fukuda–Komatsu Exp. Math. 18 (2009); JTNB 22 (2010); IJNT 7 (2011) via arXiv:2211.15201  
 - Bugeaud–Corvaja–Zannier, Math. Z. 243 (2003) — via Math. Z. reviews + later precise restatements (Levin; arXiv:2606.07959 Thm 2.2)
+
+---
+
+## Addendum (2026-07-17): Myerson/Barber closes (M4)
+
+**[VERIFIED]** G. Myerson, *Amer. Math. Monthly* **93** (1986); S. Barber, arXiv:[2104.15057](https://arxiv.org/abs/2104.15057) Prop. 3(c): for \(n\) even (large),
+\[
+f(4,n)=4\sin^2(\pi/n)=\tfrac{4\pi^2}{n^2}\bigl(1+O(n^{-2})\bigr).
+\]
+For non-forced weight-4 \(\alpha\) in \(\mathbb{Q}(\zeta_s)\) with \(s=2^v\), \(\min_w|\alpha|_w=f(4,s)\). The “sharp constant \(4\pi^2\) micro-conjecture” in early A.5.3.8 drafts is **retracted** — cite Myerson/Barber.
+
+**Still [NOT FOUND]:** multi-place Bass-coordinate bound \(\|c\|_\infty=O(1)\) / \(\|\lambda(u)\|_2=O((|k|+1)\mathrm{polylog}\,s)\) for units \(\alpha'/(\pi^k\sigma_t\alpha)\) with weight-4 \(\alpha,\alpha'\) (Lemma A.5.3.9). This remains the novel algebraic gap.

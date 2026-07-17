@@ -1,0 +1,70 @@
+=== PF.4: injectivity criterion + exact fibers vs Tower ===
+
+[mem] exact signed-sum |S| only for s≤16 (n≤8); s≥32 = halves + sample≤200000 or skip; no 3^{16} arrays
+
+--- (1) signed-sum injectivity  |S| =? 3^{s/2} ---
+     field    s      3^{s/2}          |S|   excess  inj?       mode
+  BabyBear    8           81           81        0   YES      exact  (0.00s)
+  BabyBear   16         6561         6561        0   YES      exact  (0.01s)
+  BabyBear   32     43046721      <target       >0    NO  sample_no  (0.42s)
+  BabyBear   64 1853020188851841           ≤p   ≥tgt-p    NO     pigeon  [pigeonhole 3^32=1853020188851841 > p=2013265921]
+
+--- (2) exact ℓ∞ fiber tables (cheap t) ---
+     field   s   t    Tower     maxF     F(0)    maxNZ     GasC  exMax  ok?
+  BabyBear   8   1        1        1        0        1        0      0  YES  (0.00s)
+  BabyBear   8   2        4        4        4        1        1      0  YES  (0.00s)
+  BabyBear   8   3        3        3        0        3        1      0  YES  (0.00s)
+  BabyBear   8   4        6        6        6        2        2      0  YES  (0.00s)
+  BabyBear  16   1        1        1        0        1        0      0  YES  (0.00s)
+  BabyBear  16   2        8        8        8        1        1      0  YES  (0.01s)
+  BabyBear  16   3        7        7        0        7        1      0  YES  (0.01s)
+  BabyBear  16   4       28       28       28        6        6      0  YES  (0.01s)
+  BabyBear  16   5       21       21        0       21        5      0  YES  (0.08s)
+  BabyBear  16   6       56       56       56       15       15      0  YES  (0.01s)
+  BabyBear  16   7       35       35        0       35       10      0  YES  (0.02s)
+  BabyBear  16   8       70       70       70       20       20      0  YES  (0.03s)
+  BabyBear  32   1        1        1        0        1        0      0  YES  (0.00s)
+  BabyBear  32   2       16       16       16        1        1      0  YES  (0.00s)
+  BabyBear  32   3       15       15        0       15        1      0  YES  (0.01s)
+  BabyBear  32   4      120      120      120       14       14      0  YES  (0.08s)
+  BabyBear  32   5      105      105        0      105       13      0  YES  (0.49s)
+  BabyBear  32   6      560      560      560       91       91      0  YES  (4.16s)
+  BabyBear  64   1        1        1        0        1        0      0  YES  (0.04s)
+  BabyBear  64   2       32       32       32        1        1      0  YES  (0.00s)
+  BabyBear  64   3       31       31        0       31        1      0  YES  (0.17s)
+  BabyBear  64   4      496      496      496       30       30      0  YES  (2.24s)
+
+--- (3) F_t(0) vs Tower (MITM, even t) ---
+     field   s   t      Tower       F(0)   excess  ok?
+  BabyBear   8   2          4          4        0  YES  (0.00s)
+  BabyBear   8   4          6          6        0  YES  (0.00s)
+  BabyBear  16   2          8          8        0  YES  (0.00s)
+  BabyBear  16   4         28         28        0  YES  (0.00s)
+  BabyBear  16   6         56         56        0  YES  (0.00s)
+  BabyBear  16   8         70         70        0  YES  (0.00s)
+  BabyBear  32   2         16         16        0  YES  (0.18s)
+  BabyBear  32   4        120        120        0  YES  (0.21s)
+  BabyBear  32   6        560        560        0  YES  (0.15s)
+  BabyBear  32   8       1820       1820        0  YES  (0.18s)
+  BabyBear  32  16      12870      12870        0  YES  (0.17s)
+
+=== summary [FACT-C] ===
+exact injectivity STARK/large, s≤16: 2/2  all=True
+s=32 injectivity (sample/inherit, not exact |S|): 0/1  reasons=['sample_collision']
+exact fiber match Tower+GasComb (STARK/large): 22/22  all=True
+F(0)==Tower even-t MITM (STARK/large): 11/11  all=True
+
+=== tiny-s theorem verdict ===
+[FACT-C] Lemma PF.4₀ fiber bound — HOLDS on checked (s,t); injectivity path PARTIAL:
+  Exact |S|=3^{s/2} on STARK/large for s∈{8,16} [FACT-C] ⇒ antipodal [DERIV] there.
+  s=32 signed-sum injectivity: FAIL on 1/1 checked fields (['BabyBear']) [FACT-C];
+    halves still injective; full 3^{16} law fails by explicit collision (streaming; no full array).
+  Despite inj failure, exact histograms (cheap t) + F(0)-MITM still match
+    Tower/GasComb for s∈{8,16,32} (+ s=64 t≤4) on large fields [FACT-C].
+  Best empirical fiber bound: max_α F_t(α) = Tower(s,t) on all checked rows;
+    even-t max_{α≠0} F_t = GasComb(s,t).
+  Pigeonhole obstruction: 3^{s/2}>p at s=64 on BabyBear/P_BIG [FACT-C].
+  Wraparound toy F_97: large excess over Tower once 3^{s/2}>p [FACT-C].
+  Full prize-face PF.4 (Λ list-size) remains [CONJ/OPEN].
+
+wall time 8.7s

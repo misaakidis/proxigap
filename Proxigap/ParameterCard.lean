@@ -178,6 +178,126 @@ theorem listChallenge_holds_below_johnson (ρ δ : ℚ)
         listChallenge_safe_below_johnson L k hkpos hkL (fun i => f i 0) δ hδ0 hδ1
           (by rw [hkρ]; exact hδJ) hF
 
+/-! ### The `m`-way interleaved lift
+
+The interleaved code `C^{≡m}` has the *same* minimum distance as `C` (two
+interleaved codewords can differ in a single row), so the alphabet-agnostic
+Johnson bound applies to it directly and yields the **same constant** — the
+list bound is independent of the interleaving factor `m`.  This lifts the
+safe verdict to the grand challenge's actual `C^{≡m}` form for every `m`. -/
+
+omit [Fintype F] in
+/-- A single row of an interleaved word is at most as far apart as the whole:
+`Δ(u_j, u'_j) ≤ Δ(u, u')`. -/
+theorem relDist_row_le {m : ℕ} (L : Finset F) (u u' : ↥L → Fin m → F) (j : Fin m) :
+    relDist (fun i => u i j) (fun i => u' i j) ≤ relDist u u' := by
+  classical
+  rw [relDist_eq_div, relDist_eq_div]
+  have hcard : (univ.filter fun i => u i j ≠ u' i j).card
+      ≤ (univ.filter fun i => u i ≠ u' i).card := by
+    refine Finset.card_le_card fun i hi => ?_
+    rw [Finset.mem_filter] at hi ⊢
+    exact ⟨hi.1, fun h => hi.2 (by rw [h])⟩
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (by positivity)
+
+/-- **MDS distance of the interleaved code.**  Distinct codewords of
+`(RS[F, L, k])^{≡m}` are at relative distance `≥ 1 − (k−1)/n`: they differ in
+some row, and that row is a pair of distinct Reed–Solomon codewords. -/
+theorem interleave_RSCode_relDist_ge (L : Finset F) (k m : ℕ) (hL : 0 < L.card)
+    (u u' : ↥L → Fin m → F)
+    (hu : u ∈ interleave (RSCode F L k) m) (hu' : u' ∈ interleave (RSCode F L k) m)
+    (hne : u ≠ u') :
+    1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ) ≤ relDist u u' := by
+  obtain ⟨j, hj⟩ : ∃ j : Fin m, (fun i => u i j) ≠ (fun i => u' i j) := by
+    by_contra h
+    push Not at h
+    exact hne (funext fun i => funext fun j => congrFun (h j) i)
+  exact le_trans
+    (RSCode_relDist_ge L k hL (fun i => u i j) (fun i => u' i j) (hu j) (hu' j) hj)
+    (relDist_row_le L u u' j)
+
+/-- The Johnson bound for the interleaved Reed–Solomon code, in the clean rate
+`ρ = k/n`: below Johnson the list of `(RS[F,L,k])^{≡m}` around any word is a
+constant, the *same* `(1−δ)/((1−δ)²−ρ)` as the base code. -/
+theorem listSize_interleave_below_johnson_le (L : Finset F) (k m : ℕ)
+    (hk1 : 1 ≤ k) (hkL : k ≤ L.card)
+    (f : ↥L → Fin m → F) (δ : ℚ) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1)
+    (hJ : (k : ℚ) / (L.card : ℚ) < (1 - δ) ^ 2) :
+    (listSize (interleave (RSCode F L k) m) δ f : ℚ)
+        * ((1 - δ) ^ 2 - (k : ℚ) / (L.card : ℚ)) ≤ 1 - δ := by
+  classical
+  have hL : 0 < L.card := lt_of_lt_of_le hk1 hkL
+  have hLQ : (0 : ℚ) < (L.card : ℚ) := by exact_mod_cast hL
+  have hcardι : Fintype.card ↥L = L.card := Fintype.card_coe L
+  have hn : 0 < Fintype.card ↥L := by rw [hcardι]; exact hL
+  set dm : ℚ := 1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ) with hdm
+  set Sset : Set (↥L → Fin m → F) :=
+    {c | c ∈ interleave (RSCode F L k) m ∧ relDist f c ≤ δ} with hSset
+  have hfin : Sset.Finite := Set.toFinite _
+  set S : Finset (↥L → Fin m → F) := hfin.toFinset with hSdef
+  have hmemS : ∀ c, c ∈ S ↔ c ∈ interleave (RSCode F L k) m ∧ relDist f c ≤ δ := by
+    intro c; rw [hSdef, hfin.mem_toFinset, hSset, Set.mem_setOf_eq]
+  have hkk : ((k - 1 : ℕ) : ℚ) ≤ (k : ℚ) := by exact_mod_cast Nat.sub_le k 1
+  have hb0 : (0 : ℚ) ≤ ((k - 1 : ℕ) : ℚ) / (L.card : ℚ) := by positivity
+  have hbρ : ((k - 1 : ℕ) : ℚ) / (L.card : ℚ) ≤ (k : ℚ) / (L.card : ℚ) := by
+    rw [div_le_div_iff_of_pos_right hLQ]; exact hkk
+  have hJfin : ((k - 1 : ℕ) : ℚ) / (L.card : ℚ) < (1 - δ) ^ 2 :=
+    lt_of_le_of_lt hbρ hJ
+  have hsq_le : (1 - δ) ^ 2 ≤ 1 - δ := by
+    nlinarith [mul_nonneg hδ0 (by linarith : (0 : ℚ) ≤ 1 - δ)]
+  have hδdm : δ ≤ dm := by
+    rw [hdm]; linarith [lt_of_lt_of_le hJfin hsq_le]
+  have hdm1 : dm ≤ 1 := by rw [hdm]; linarith [hb0]
+  have hJ' : 1 - dm < (1 - δ) ^ 2 := by rw [hdm]; simpa using hJfin
+  have hcore := johnson_listBound f S δ dm hn hδ0 hδdm hdm1
+    (fun c hc => ((hmemS c).mp hc).2)
+    (fun c hc c' hc' hne =>
+      interleave_RSCode_relDist_ge L k m hL c c' ((hmemS c).mp hc).1
+        ((hmemS c').mp hc').1 hne)
+    hJ'
+  have hlistcard : (listSize (interleave (RSCode F L k) m) δ f : ℚ) = (S.card : ℚ) := by
+    rw [listSize, hSdef]; norm_cast; exact Set.ncard_eq_toFinset_card _ hfin
+  rw [hlistcard]
+  have hlist0 : (0 : ℚ) ≤ (S.card : ℚ) := by positivity
+  rw [hdm] at hcore
+  nlinarith [hcore, mul_nonneg hlist0 (sub_nonneg.mpr hbρ), hb0, hlist0]
+
+/-- **The list-decoding grand challenge is answered below Johnson, for every
+interleaving `m`.**  `ListBoundHolds ρ m δ ε*` for all `δ` below the Johnson
+radius — the affirmative sub-Johnson answer now in the challenge's actual
+`C^{≡m}` form, with the *same* field threshold for every `m` (the interleaved
+list bound is independent of `m`). -/
+theorem listChallenge_holds_interleaved (m : ℕ) (ρ δ : ℚ)
+    (hρ0 : 0 < ρ) (hρ1 : ρ ≤ 1) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1)
+    (hδJ : ρ < (1 - δ) ^ 2) :
+    ListBoundHolds ρ m δ εstar := by
+  have hεpos : (0 : ℚ) < εstar := by unfold εstar; positivity
+  have hD : (0 : ℚ) < (1 - δ) ^ 2 - ρ := by linarith
+  have hεD : (0 : ℚ) < εstar * ((1 - δ) ^ 2 - ρ) := mul_pos hεpos hD
+  refine ⟨Nat.ceil ((1 - δ) / (εstar * ((1 - δ) ^ 2 - ρ))), ?_⟩
+  intro F _ _ _ hQ L hsmooth k hk f
+  have hLpos : 0 < L.card := hsmooth.card_pos
+  have hLQ : (0 : ℚ) < (L.card : ℚ) := by exact_mod_cast hLpos
+  have hkρ : (k : ℚ) / (L.card : ℚ) = ρ := by
+    rw [hk, mul_div_assoc, div_self hLQ.ne', mul_one]
+  have hkpos : 0 < k := by
+    have : (0 : ℚ) < (k : ℚ) := by rw [hk]; exact mul_pos hρ0 hLQ
+    exact_mod_cast this
+  have hkL : k ≤ L.card := by
+    have : (k : ℚ) ≤ (L.card : ℚ) := by rw [hk]; nlinarith [hLQ, hρ1]
+    exact_mod_cast this
+  have hle : (1 - δ) / (εstar * ((1 - δ) ^ 2 - ρ)) ≤ (Fintype.card F : ℚ) :=
+    le_trans (Nat.le_ceil _) (by exact_mod_cast hQ)
+  rw [div_le_iff₀ hεD] at hle
+  have hDk : (0 : ℚ) < (1 - δ) ^ 2 - (k : ℚ) / (L.card : ℚ) := by rw [hkρ]; linarith
+  have hF : 1 - δ
+      ≤ εstar * (Fintype.card F : ℚ) * ((1 - δ) ^ 2 - (k : ℚ) / (L.card : ℚ)) := by
+    rw [hkρ]; nlinarith [hle]
+  have hbound := listSize_interleave_below_johnson_le L k m hkpos hkL f δ hδ0 hδ1
+    (by rw [hkρ]; exact hδJ)
+  exact le_of_mul_le_mul_right (le_trans hbound hF) hDk
+
 /-! ### The protocol-level dual of `BatchSoundnessGE` -/
 
 /-- Dual of `BatchSoundnessGE`: the batching protocol of Construction 6.9 has

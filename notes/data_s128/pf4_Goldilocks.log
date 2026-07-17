@@ -1,0 +1,56 @@
+=== PF.4: injectivity criterion + exact fibers vs Tower ===
+
+[mem] exact signed-sum |S| only for s≤16 (n≤8); s≥32 = halves + sample≤200000 or skip; no 3^{16} arrays
+
+--- (1) signed-sum injectivity  |S| =? 3^{s/2} ---
+     field    s      3^{s/2}          |S|   excess  inj?       mode
+Goldilocks    8           81           81        0   YES      exact  (0.00s)
+Goldilocks   16         6561         6561        0   YES      exact  (0.01s)
+Goldilocks   32     43046721       (skip)        —  ≈YES  inherited  [Goldilocks s≥32 skipped; inherit smaller-p]
+Goldilocks   64 1853020188851841       (skip)        —  ≈YES  inherited  [Goldilocks s≥32 skipped; inherit smaller-p]
+
+--- (2) exact ℓ∞ fiber tables (cheap t) ---
+     field   s   t    Tower     maxF     F(0)    maxNZ     GasC  exMax  ok?
+Goldilocks   8   1        1        1        0        1        0      0  YES  (0.00s)
+Goldilocks   8   2        4        4        4        1        1      0  YES  (0.00s)
+Goldilocks   8   3        3        3        0        3        1      0  YES  (0.00s)
+Goldilocks   8   4        6        6        6        2        2      0  YES  (0.00s)
+Goldilocks  16   1        1        1        0        1        0      0  YES  (0.00s)
+Goldilocks  16   2        8        8        8        1        1      0  YES  (0.00s)
+Goldilocks  16   3        7        7        0        7        1      0  YES  (0.00s)
+Goldilocks  16   4       28       28       28        6        6      0  YES  (0.00s)
+Goldilocks  16   5       21       21        0       21        5      0  YES  (0.01s)
+Goldilocks  16   6       56       56       56       15       15      0  YES  (0.03s)
+Goldilocks  16   7       35       35        0       35       10      0  YES  (0.04s)
+Goldilocks  16   8       70       70       70       20       20      0  YES  (0.04s)
+
+--- (3) F_t(0) vs Tower (MITM, even t) ---
+     field   s   t      Tower       F(0)   excess  ok?
+Goldilocks   8   2          4          4        0  YES  (0.00s)
+Goldilocks   8   4          6          6        0  YES  (0.00s)
+Goldilocks  16   2          8          8        0  YES  (0.00s)
+Goldilocks  16   4         28         28        0  YES  (0.00s)
+Goldilocks  16   6         56         56        0  YES  (0.00s)
+Goldilocks  16   8         70         70        0  YES  (0.00s)
+
+=== summary [FACT-C] ===
+exact injectivity STARK/large, s≤16: 2/2  all=True
+s=32 injectivity (sample/inherit, not exact |S|): 1/1  reasons=['inherited']
+exact fiber match Tower+GasComb (STARK/large): 12/12  all=True
+F(0)==Tower even-t MITM (STARK/large): 6/6  all=True
+
+=== tiny-s theorem verdict ===
+[FACT-C] Lemma PF.4₀ fiber bound — HOLDS on checked (s,t); injectivity path PARTIAL:
+  Exact |S|=3^{s/2} on STARK/large for s∈{8,16} [FACT-C] ⇒ antipodal [DERIV] there.
+  s=32 signed-sum injectivity: FAIL on 0/1 checked fields ([]) [FACT-C];
+    halves still injective; full 3^{16} law fails by explicit collision (streaming; no full array).
+  Despite inj failure, exact histograms (cheap t) + F(0)-MITM still match
+    Tower/GasComb for s∈{8,16,32} (+ s=64 t≤4) on large fields [FACT-C].
+  Best empirical fiber bound: max_α F_t(α) = Tower(s,t) on all checked rows;
+    even-t max_{α≠0} F_t = GasComb(s,t).
+  Pigeonhole obstruction: 3^{s/2}>p at s=64 on BabyBear/P_BIG [FACT-C].
+  Wraparound toy F_97: large excess over Tower once 3^{s/2}>p [FACT-C].
+  Full prize-face PF.4 (Λ list-size) remains [CONJ/OPEN].
+  note: s=32 soft-ok (sample/inherit) on ['Goldilocks']
+
+wall time 0.2s

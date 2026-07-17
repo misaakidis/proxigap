@@ -6,6 +6,8 @@
 
 For C = RS[F_q, L, k] on a smooth domain (|L| = n a 2-power, ρ = k/n ∈ {1/2, 1/4, 1/8, 1/16}), the Ethereum Proximity Prize (Arnon–Boneh–Fenzi, ePrint 2026/680; proximityprize.org) asks for the largest δ* with Λ(C^{≡m}, δ*) ≤ 2⁻¹²⁸·|F|. Since Λ ≥ 1, this needs q > 2¹²⁸; reference point q ≈ 2¹⁹² (Goldilocks cubic), i.e. **budget Λ < 2⁶⁴**. [FACT-L]
 
+**Prize-face reduction briefing.** Informal “how many large Hamming agreements with deg-<k polynomials on a smooth domain?” is exactly \(\lvert\Lambda\rvert\) (and MCA twin). Attack tree, missing links from μ_s / A.5.3\*\* to an agreement-count formula, and lemmas PF.1–PF.6: [`prize_face_hamming_agreements.md`](prize_face_hamming_agreements.md).
+
 ## 2. State of the art (post-November-2025)
 
 Rigorous window: **1−√ρ − o(1) ≤ δ* ≤ min(δ_LDC, budget ceiling of §5) + o(1)**.
@@ -37,6 +39,8 @@ Everything on the lower-bound side funnels through BCHKS **Definition 1.11 / Con
 
 ## 5. Main original result: the two-fluid law for μ_s
 
+**Face of the contribution (one paragraph).** Subtract the Lam–Leung condensate floor from additive energy; the remainder \(T_{\mathrm{acc}}\) is a dilute gas with heuristic average \(\sim s^4/p\). Proved: \(O(s^5/p)\) on average — only the condensate threatens the \(2^{-128}\) budget. Empirically, large shared prime factors of the cyclotomic norms are **unit resonances** (same odd ideal up to Galois), not Poisson accidents; the sharp unlock is therefore an algebraic resonance census plus an **ideal-privacy** axiom. Exponent ladders (MRSS \(49/20\), TZ \(12/5\), \(\kappa\)/\(\theta\)) measure distance to sharpness — scaffolding in submission §A, not the conceptual core.
+
 **Exact identity [FACT-C].** Quotienting the scaling symmetry of x+y = z+w on μ_s⁴:
 
   E⁺(μ_s) = 3s² − 3s + 24s·V₄(μ_s, p),
@@ -66,11 +70,11 @@ Executing the experiment BCHKS explicitly propose (§1.4.3): birthday tests at \
 
 ## 7. Open problems (final ranking) and proof strategies
 
-1. **[OPEN] Condensate-truncated ℓ∞ fiber bounds.** Fibers of (e₁,…,e_J) over C(μ_s, t) ≤ forced term + C(s,t)/q^J·2^{O(log q)}. Strategy: truncated second moment (subtract the forced fiber, prove decorrelation of the remainder); the single missing analytic input, isolated via the Borgs–Chayes–Pittel Fourier proof of local-REM universality, is Weyl-sum equidistribution of dilates t·μ_s *on average over t* — strictly weaker than the pointwise Bourgain-regime statements.
-2. **[CONJ A.5 / OPEN sharp Lemma A.5.2\*]** Ensemble \(s^4/p\); unconditional \(O(s^5/p)\); **best TZ average = A.5.2−** (\(s^{49/20}\)). MRSS+CS gives formal \(\theta=1.85\) / \(O(s^{4.925}/p)\) but loses to A.5.2−. **Conjecture A.5.3\*:** Ω-mass of good gcds on primes \(>s^{12/5}\) is \(\ll s^{8+\kappa}\). Empirics: that mass is **0** at \(s=16\), one pair at \(s=32\).
-3. **[OPEN] Reduction completeness.** Extremal δ-clusters coset-structured, or direct quenched moments Σ_f Λ^t at t ~ n/log q.
-4. **[OPEN] Exact δ* within [Johnson, min(δ_LDC, §3 ceiling)]**; and the MCA/C^{≡m} lift (Crites–Stewart Thm 2 barrier).
-5. **[OPEN] Admissibility of deployed primes as a theorem** — the empirical program of §6 gives the data; the two-fluid law gives the mechanism; no technique yet bridges p^{o(1)} scales.
+1. **[CONJ] Resonance census + ideal privacy (A.5.3\*\*).** Algebraic: Myerson/Barber (M4) proved; A.5.3.9’s polylog-\(\|\lambda(u)\|_2\) upgrade is **obstructed** (Bass columns \(\Theta(\sqrt{s})\); `archimedean_cancellation.md`) — reframe to direct \(\|c\|_\infty=O(1)\). Analytic: ideal privacy. Prize-face lift beyond admissibility: `prize_face_hamming_agreements.md`.
+2. **[OPEN] Condensate-truncated ℓ∞ fiber bounds.** Fibers ≤ forced term + gas; truncated second moment after subtracting condensate; missing input is average Weyl equidistribution of dilates \(t\cdot\mu_s\).
+3. **[CONJ A.5]** Sharp \(\mathbb{E}[T_{\mathrm{acc}}]\sim s^4/p\) (dyadic equidistribution of norm divisors) — equivalent packaging of (1) at first moment.
+4. **[OPEN] Reduction completeness / exact δ\***; MCA/C^{≡m} lift.
+5. **[OPEN] Admissibility of deployed primes as a theorem** — empirics + two-fluid mechanism; no bridge yet at \(p^{o(1)}\).
 
 ## 8. Retractions and dead ends (kept for honesty)
 

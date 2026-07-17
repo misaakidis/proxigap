@@ -1,0 +1,6 @@
+warning: Git tree '/home/marios/source/proxigap' is dirty
+  ***   Warning: new stack size = 256000000 (244.141 Mbytes).
+Mat([170141183460469231731687303715884105727, 1])
+alarm_flag=0
+bits=126
+factored in -8455ms: [4611686018427388039, 1; 9223372036854775837, 1]
