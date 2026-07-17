@@ -132,11 +132,16 @@ member-by-member accounting**, including pure-random words; the
 pure-interleaved (\(S{=}0\)) sector shrinks gracefully with odd-noise
 distance from evenness (\(349\to170\to\sim4\) members at \(1/4/16\)
 perturbed pairs) — the condensate lives in the interleaved sector, as
-the structure predicts. Remaining for the worst case: per-rung
-\(S\)-sector control for interleaved words (subcritical check running)
-and the interleaved-code curve enumerator (the \(\deg q_1\le1\)
-exhaustiveness argument generalizes per component). The gap is no
-longer a scope restriction but a bounded work item.
+the structure predicts. Remaining for the worst case: the interleaved-code curve
+enumerator (the \(\deg q_1\le1\) exhaustiveness argument generalizes
+per component — note it **breaks for \(m\ge7\)** and needs rescoping
+there). **Subcritical check for general words [FACT-C]: at
+\((32,5,a{=}10)\) both the pure-random and the odd-perturbed word give
+\(\Lambda=0\) — empty list, empty \(S\)-sector.** Combined with the
+even-word runs, the complete subcritical picture at this instance:
+survivors exist only for even words and only in the interleaved
+(condensate) sector; general words have nothing. The gap is no longer a
+scope restriction but a bounded work item.
 
 **(ii) Novelty is narrower than first stated.** The even/odd split is
 the FRI fold; the tower/fiber machinery appears in rs-mca Paper B
