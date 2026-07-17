@@ -24,6 +24,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | File | Role |
 |---|---|
 | [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | **Prize-face briefing** — formal \(\lvert\Lambda\rvert\) / MCA statement, reduction tree to μ_s / A.5.3\*\*, missing links, attack lemmas PF.1–PF.6 |
+| [audit_rsmca_unsafe.md](audit_rsmca_unsafe.md) | Partial audit of rs-mca unsafe staircase: collision-pricing layer PASS (margins reproduced ±5 bits); conversion layer still pending |
 | [rung_theorem.md](rung_theorem.md) | **Rung Theorem** [THEOREM] — two-word descent identity, proof, E-type lemma, enumerator scope (\(m\le5\)), Lean sketch |
 | [descent_certificate_roadmap.md](descent_certificate_roadmap.md) | **Operative roadmap** — Descent Certificate path to the adjacent staircase; rung theorem RS_n → RS_{n/2} ⊕ Curve_{n/2} |
 | [DIRECTION.md](DIRECTION.md) | **Session direction** — north star (tower recursion → T3-weak), priority stack, kill criteria (2026-07-17) |
