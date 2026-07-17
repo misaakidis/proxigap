@@ -31,6 +31,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [multiplace_obstruction.md](multiplace_obstruction.md) | S1/S2/S3 obstruction report for Lemma A.5.3.9 (\(\|\lambda\|_2\) / Bass \(\|c\|_\infty\)) |
 | [archimedean_cancellation.md](archimedean_cancellation.md) | Archimedean \(\|\lambda(u)\|_2\) mid-flight: polylog target **obstructed** (Bass columns \(\Theta(\sqrt{s})\)) |
 | [lit_verify_A536_deep_research.md](lit_verify_A536_deep_research.md) | Lit verify Q1–Q7 for Thm A.5.3.6 (MRSS range, TZ 12/5, averaged energy absence, gcd/torsion citations) |
+| [lit_verify_dyadic_object.md](lit_verify_dyadic_object.md) | Lit verify Q1–Q6 + R1–R4 for dyadic-tree census / two-word rung: no FRI census identity; MZ Pell does not transfer; FACT-C reruns |
 | [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer; Mixed/Quarter LA; stratification; Cond recursion; T1 precise + Lean sketch |
 | [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6: Bass/Ennola, house≤4 gap, Weber \(h^+\), BCZ privacy mirror, 2-param Zsigmondy absence |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
