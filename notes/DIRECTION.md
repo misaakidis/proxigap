@@ -1,4 +1,12 @@
-# Session direction (set 2026-07-17, evening)
+# Session direction (updated 2026-07-17, late — descent pivot)
+
+**OPERATIVE ROADMAP: [descent_certificate_roadmap.md](descent_certificate_roadmap.md).**
+The north star is upgraded from "tower recursion → T3-weak" to the joint
+proxigap × rs-mca **Descent Certificate** path: close one adjacent
+staircase `U(a0+1) <= B* < L(a0)` for a deployed row via the rung theorem
+`RS_n -> RS_{n/2} (+) Curve_{n/2}` (exact identity for even words) plus
+per-rung curve certificates at the deployed prime. The stack below is
+retained for the sub-tracks it still governs.
 
 *One page. Read by all tracks working in this worktree. Supersedes ad-hoc
 priorities in older notes; falsifiable milestones only.*

@@ -24,6 +24,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | File | Role |
 |---|---|
 | [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | **Prize-face briefing** — formal \(\lvert\Lambda\rvert\) / MCA statement, reduction tree to μ_s / A.5.3\*\*, missing links, attack lemmas PF.1–PF.6 |
+| [descent_certificate_roadmap.md](descent_certificate_roadmap.md) | **Operative roadmap** — Descent Certificate path to the adjacent staircase; rung theorem RS_n → RS_{n/2} ⊕ Curve_{n/2} |
 | [DIRECTION.md](DIRECTION.md) | **Session direction** — north star (tower recursion → T3-weak), priority stack, kill criteria (2026-07-17) |
 | [proximity_prize_report.md](proximity_prize_report.md) | **Corrected claims only** — current state, two-fluid law, open problems, file map |
 | [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | **Submission draft** — empirical admissibility, §A theorems + A.5 / A.5.2 / Lemma A.5.2\* / §A.5.3 pair-vanishing / Bass-box gap + S1 obstruction |
