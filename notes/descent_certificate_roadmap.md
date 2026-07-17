@@ -134,8 +134,7 @@ distance from evenness (\(349\to170\to\sim4\) members at \(1/4/16\)
 perturbed pairs) — the condensate lives in the interleaved sector, as
 the structure predicts. Remaining for the worst case: the interleaved-code curve
 enumerator (the \(\deg q_1\le1\) exhaustiveness argument generalizes
-per component — note it **breaks for \(m\ge7\)** and needs rescoping
-there). **Subcritical check for general words [FACT-C]: at
+per component — note it **breaks for \(m\ge6\)** — audit-corrected from the earlier \(m\ge7\) claim, `lit_verify_dyadic_object.md` R1 — and needs the generalized \(C(n/2,a-2E_{\max})\cdot2^{a-2E_{\max}}\) form there). **Subcritical check for general words [FACT-C]: at
 \((32,5,a{=}10)\) both the pure-random and the odd-perturbed word give
 \(\Lambda=0\) — empty list, empty \(S\)-sector.** Combined with the
 even-word runs, the complete subcritical picture at this instance:
@@ -143,14 +142,21 @@ survivors exist only for even words and only in the interleaved
 (condensate) sector; general words have nothing. The gap is no longer a
 scope restriction but a bounded work item.
 
-**(ii) Novelty is narrower than first stated.** The even/odd split is
-the FRI fold; the tower/fiber machinery appears in rs-mca Paper B
-(inverse-quotient rigidity uses \(x\mapsto x^{2^i}\); `thm:descent` is
-an unsafe-side dyadic descent). What appears new here is the *safe-side
-exact census identity* with the curve sector accounted and its
-subcritical emptiness — but the FRI/BCIKS folding-soundness literature
-must be checked for a deterministic census analogue before any priority
-claim. [OPEN: targeted literature audit.]
+**(ii) Novelty — audited (`lit_verify_dyadic_object.md`, c2373f6)
+[FACT-L].** The even/odd split is the FRI fold and rs-mca Paper B has the
+unsafe-side dyadic descent — but the citation-verified audit found **no
+prior art** for the deterministic per-word census identity with the
+\(S\)-sector accounted (FRI/BCIKS/Haböck/STIR/WHIR all bound agreement
+*in probability over folding challenges*). The safe-side exact rung
+identity stands as new relative to the folding-soundness literature.
+Also from the audit: Masser–Zannier/Barroero–Capuano Pell-at-torsion
+finiteness is real but **does not transfer** to subcritical
+\(S\)-emptiness (wrong field, wrong variable, wrong output) — the
+kernel remains this program's own; no worst-case interleaved-RS list
+bound above Johnson exists to import (Q2); Vasiga–Shallit's squaring-map
+trees of height \(v_2(p-1)\) support the gating language; the GREM face
+is **demoted to decorative analogy** (R3) — cite the tree census and the
+Kummer/\(S\)-sector structure as load-bearing, never GREM.
 
 **(iii) rs-mca dependence.** The staircase targets and budgets are from
 AI-assisted drafts that self-describe as needing revision (and have a
