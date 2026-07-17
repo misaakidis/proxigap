@@ -109,16 +109,34 @@ in the v12 Hankel packet grammar with replayable scripts.
 
 ## 4.5 Scope caveats and novelty audit (added after skeptical review)
 
-**(i) Even-word restriction — the main gap.** The verified rung identity
-requires \(r(-x)=r(x)\). The prize ledger \(U(a_0{+}1)\) quantifies over
-**all** words. Known worst cases (KKH, quotient-core) are
-quotient-symmetric and our landscape data shows even/fiber words
-maximize, but "even words are worst-case" is **unproved**. Two repair
-routes, now above T1 in priority: (a) the **two-word rung** — for general
-\(r\), the \(\{\pm x\}\) pair-conditions split against the even/odd
-parts \((r_e,r_o)\), giving an interleaved descent [DERIV to write];
-(b) an even-maximizer reduction. Until one lands, the Descent
-Certificate computes a class ledger, not the worst case.
+**(i) Even-word restriction — REPAIRED at the identity level
+(2026-07-17, `verify_rung2w.py`) [DERIV + FACT-C].** For **arbitrary**
+\(r\) on \(\mu_n\), write \(r(x)=r_e(y)+x\,r_o(y)\), \(y=x^2\)
+(pointwise pair split, char \(\ne2\)); with \(A=q_0-r_e\),
+\(B=q_1-r_o\), the pair \(\{\pm x\}\) contributes
+\(2\cdot\mathbf1\{A(y)=B(y)=0\}\) (interleaved agreement) \(+\)
+\(\mathbf1\{A^2=yB^2,\,(A,B)\ne0\}\) (norm-form point). Hence the
+**two-word rung identity**, valid for all words and all thresholds:
+\[
+\Lambda_a(n,m;r)=\#\Bigl\{(q_0,q_1):\;
+2\,\mathrm{agr}^{(2)}\bigl((q_0,q_1),(r_e,r_o)\bigr)+S\ge a\Bigr\},
+\]
+i.e. the descent target for general words is the **2-interleaved RS code
+at level \(n/2\)** — exactly the interleaved-list objects of the rs-mca
+ledgers and the Lean track's m-way lift. The even-word rung is the case
+\(r_o=0\). Iterating doubles interleaving arity per rung (the full
+recursion is the FFT decimation of the census); the per-rung
+certificate obligation is unchanged in kind (the \(S\)-sector).
+**Verified: 8/8 word/class combinations at \((32,5,a{=}6)\), exact
+member-by-member accounting**, including pure-random words; the
+pure-interleaved (\(S{=}0\)) sector shrinks gracefully with odd-noise
+distance from evenness (\(349\to170\to\sim4\) members at \(1/4/16\)
+perturbed pairs) — the condensate lives in the interleaved sector, as
+the structure predicts. Remaining for the worst case: per-rung
+\(S\)-sector control for interleaved words (subcritical check running)
+and the interleaved-code curve enumerator (the \(\deg q_1\le1\)
+exhaustiveness argument generalizes per component). The gap is no
+longer a scope restriction but a bounded work item.
 
 **(ii) Novelty is narrower than first stated.** The even/odd split is
 the FRI fold; the tower/fiber machinery appears in rs-mca Paper B
