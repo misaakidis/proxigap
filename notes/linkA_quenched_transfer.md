@@ -176,6 +176,40 @@ additive condensate/gas split of the *means* needs class-conditional
 baselines before quantitative use; the \(p\)-independent *maximum* is the
 robust quenched observable.
 
+### Anatomy of 122: stratified condensate [FACT-C]
+
+Dissecting the maximizing lists at \(p=97\) and \(p=241\) gives **identical**
+decompositions:
+\[
+122\;=\;64+48+4+6:
+\]
+\(6\) fiber-type words \(c_0+c_4x^4\) (lines through \(2\) of the \(4\)
+points \((v,f(v))\): \(\binom42=6\) — derived); \(4\) "diagonal" words with
+\(|A|=8\), profile \((2,2,2,2)\) (two agreements in *every* fiber); \(48\)
+with profile \((2,2,2,0)\); \(64\) with profile \((2,2,1,1)\). Counts
+\(64/48/4\) are exact and \(p\)-independent — combinatorial derivation
+[OPEN, next micro-target].
+
+**The condensate is stratified.** The within-class list-size distribution
+is *quantized*: values only in \(\{70,74,78,\dots,118,122\}\) (steps of
+\(4\), floor \(70\), cap \(122\)) — discrete families toggling on/off per
+word \(f\). The toggles are square-root solvability conditions:
+"two agreement points inside a fiber" is a quadratic over a
+\(\mu_4\)-coset, and its discriminant condition resolves according to the
+\(2\)-adic depth of \(p\): at \(p=97\) (\(v_2(p-1)=5\), \(\mu_{32}\subset
+\mathbb{F}_p\)) the distribution concentrates near the cap
+(\(15/300\) words at \(122\); mode \(114\)), while at \(p=241\)
+(\(v_2(p-1)=4\)) it concentrates near the floor (mode \(78\); \(4/300\)
+at \(122\)). **T3's condensate term is therefore not a single number but a
+stratified count whose stratum weights are governed by the
+\(\mathbb{Z}_2\)-tower depth of \(p\)** — the same tower arithmetic as the
+resonance/rigidity arc (§A.5.3), now appearing on the list side. The cap
+\(122\) is the all-strata-favorable value; the floor \(70\) the
+all-unfavorable. Deriving the family counts and stratum rules
+(\(64,48,4\); quanta of \(4\); floor/cap) from \(\mu_4\)-coset quadratic
+solvability is the concrete next step, and would be the first exact,
+\(p\)-stratified evaluation of a quenched condensate term.
+
 ## 4. Relation to the Lean corpus
 
 The ≥ direction of T3's equality cases is already certified
