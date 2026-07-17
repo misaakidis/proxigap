@@ -55,6 +55,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_resonance.py](verify_resonance.py) | Tail level-set profile \(d(p)\) split at \(X_{\mathrm{TZ}}\); \(s=32\) resonant-pair \(\mathbb{Q}[x]\)-gcd scan + mod-\(p\) alignment (§A.5.3, Thm A.5.3.6 empirics) |
 | [verify_levelset.py](verify_levelset.py) | Level-set attack (Lemma A.5.3.7): fast orbit generation to \(s=64\), \(d(p)\) profiles, \(V(X)\), Off\(_{\mathrm{orb}}\), coincidence anatomy |
 | [verify_unit_resonance.py](verify_unit_resonance.py) | Verifies \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) unit resonances for coincidence pairs (associate test via mutual integrality in \(\mathbb{Z}[\zeta_s]\)) |
+| [verify_resonance_census.py](verify_resonance_census.py) | Exhaustive resonance census \(R(s)\) via odd-norm-part classes + associate tests; three-channel tail anatomy (\(s\le64\)) |
 | [verify.py](verify.py) / [verify_plan.py](verify_plan.py) | Smaller verification / planning scripts |
 | [explore.py](explore.py) | Exploratory scans |
 | [proximity-visual.html](proximity-visual.html) | Visual explainer |
@@ -122,4 +123,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: level-set attack — Lemma A.5.3.7 (Off \(\ll s^{5.45}V(X)\), lossless vs A.5.3.6) reduces \(\kappa<9/20\) to the coincidence first moment \(V\ll s^{3-\delta}\) (Conj A.5.3\*\*); \(s=64\) run: \(V=43\approx s^{0.9}\), and **all** tail coincidences are unit resonances \(\alpha'=u\,\pi^k\sigma_t(\alpha)\) (verified in \(\mathbb{Z}[\zeta]\)) — zero Poisson accidents at \(s\le64\); the \(s=32\) "pure accident" reading is corrected.*
+*Last updated: resonance census — \(R_{\mathrm{strict}}=18,69,166\) at \(s=16,32,64\) (\(\approx s^{1.2}\), ~\(s\) classes of size \(\le7\)); tail anatomy 52 strict / 17 partial / 1 norm-collision / 0 accidents; gauge-fixed ideal-privacy restatement of A.5.3\*\* added.*
