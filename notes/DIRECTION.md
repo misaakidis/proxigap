@@ -1,0 +1,63 @@
+# Session direction (set 2026-07-17, evening)
+
+*One page. Read by all tracks working in this worktree. Supersedes ad-hoc
+priorities in older notes; falsifiable milestones only.*
+
+## North star
+
+**Turn the tower recursion into a proven quenched ceiling for fiber words
+(T3-weak).** Rationale: it is the only live thread that (i) touches the
+prize object (worst-case list sizes) directly, (ii) has a proof-shaped
+structure already discovered (condensate renormalizes down the
+Z₂-tower: even sector of level n = full problem at level n/2; quarter
+sector gated by level-2n arithmetic; cap 122 / floor 70 derived exactly),
+and (iii) composes with the Lean track's pre-wired seam
+(`batchSoundnessGE_of_line`, below-Johnson duals, m-way lift).
+
+## Priority stack
+
+1. **Primary — T-C tower recursion** (continuation prompt in the Link A
+   note's orbit; targets T-A..T-D). Milestone M1: a recursive formula
+   Cond(n,m,a) that reproduces every measured cap (122, 70, and the
+   m=3 values 56/48/44 including *why* m=3 caps are p-dependent) and
+   **predicts one fresh configuration before it is measured**
+   (predict-then-run is mandatory). Milestone M2: mixed-32 and
+   quarter-64 derived as the recursion's cross terms [DERIV].
+2. **Background agents (do not block on them):** (b) the ‖c‖_∞ √s-gap
+   attack (Lemma A.5.3.8 → census scaling); (c) the s=128 census
+   (P1–P5 predictions recorded in the prompt). They feed the κ-ladder;
+   the ladder does not gate the north star.
+3. **Lean track:** formalize the T1 statement (split-tuple relation
+   extraction, Finset/Vieta style) once T-A stabilizes the algebra;
+   do not start proving before the paper-level statement freezes.
+4. **Submission draft:** §A.5.3 is frozen except verified additions.
+   Link A stays in its working note until M1 lands; then it becomes a
+   top-level section with the two-fluid-at-list-level evidence.
+
+## Standing discipline
+
+- Predict-then-run for every new configuration; contradictions are
+  headlines, not footnotes.
+- Every claim tagged; every computation a `notes/verify_*.py`;
+  one commit per completed step, verdict-first messages.
+- Parallel sessions: `git status`/`log` before editing; `git add` own
+  files only; number-theory sections (§A.5.3.x) and Link A sections are
+  separate ownership until M1.
+
+## Kill / pivot criteria
+
+- If the recursion fails at m=3 beyond what gas contamination
+  quantitatively explains → pivot primary to T-B (stratification law)
+  and record the failure as the finding.
+- If agent (b) hits a wall equivalent to the known Q2/Q3 absences →
+  park it; do not grind. κ = 9/20 stands on its own.
+- If s=128 falsifies P2 (a genuine Poisson accident appears) → that
+  outranks everything; re-open the accident channel immediately.
+
+## What "done" looks like for this session arc
+
+A statement of the form *"for all fiber words over p ≡ 1 (mod 2n),
+Λ_{m+g} ≤ Cond(n,m,g) computed by tower recursion, with strata weights
+determined by v₂(p−1), plus a gas term vanishing for certified primes"* —
+proved at the level of rigor of the submission's §A theorems, verified
+at every measured configuration, and consumable by the Lean seam.
