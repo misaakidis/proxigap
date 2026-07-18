@@ -719,6 +719,24 @@ count as a prize-facing open problem.  The two named open counts —
 cluster (sporadic, on leader lines) and persistent-sector list — are the
 kernel's complete post-B10 decomposition.
 
+*First probe (`experiments/persistent_sector_probe.py`, predictions
+pre-registered).* μ₃₂ ⊂ 𝔽₉₇, k = 4, |Z| = 16, exact list enumeration,
+300-word pools.  Random Z: every pool — including structured pullback
+words — sits at the annealed benchmark (max list 1 at θ = 7 vs A = 1.22;
+zero at θ = 8).  Fiber-aligned Z (the subgroup μ₁₆, or a union of four
+μ₄-cosets) with ALIGNED word pools: max list 4 at θ = 7 (≈ 3–4× annealed)
+and nonzero at θ = 8 where A ≈ 0.014 — while misaligned pools on the same
+Z stay flat.  Direction: **structure survives coset-aligned puncturing**;
+the elevation requires the joint alignment of domain and word, exactly
+the smooth-domain mechanism in restricted form.  Small scale, no C.6-head
+optimization of the words — a floor on the effect, not a ceiling.
+
+*Realizability caveat (probe P3).* At |Z| = n/2 the complement weight
+exceeds d/2, so unique coset-leadership of the generator is not automatic
+at this ratio; the adversarial-Z problem statement carries a translate
+quantifier (the supplier picks the translate, so the adversary needs all
+translates bad) that the eventual formal statement must make explicit.
+
 ## What this does and does not establish
 
 It establishes: the chain
