@@ -731,6 +731,31 @@ the elevation requires the joint alignment of domain and word, exactly
 the smooth-domain mechanism in restricted form.  Small scale, no C.6-head
 optimization of the words — a floor on the effect, not a ceiling.
 
+*Proposition (restriction; C.6 survives fiber-aligned puncturing)
+[THEOREM, proof = C.6 verbatim].* Let ψ(x) = x^m map μ_n onto G = μ_s, let
+Q ⊆ G carry a family of r-subsets with common sum σ, and let
+Z ⊇ ψ^{-1}(Q).  Then the restricted word u|_Z, u(x) = x^{mr} − σ·x^{m(r−1)},
+agrees with the codeword c_S = u − ∏_{α∈S}(x^m − α) on all of ψ^{-1}(S) ⊆ Z
+for every S in the family: the KKH mechanism survives restriction with its
+agreement sets intact.  Verified exactly
+(`experiments/persistent_sector_c6.py`, p = 7681, μ₃₂, k = 5, |Z| = 16,
+antipodal Q): the 6 predicted C.7 members are the entire exact list at
+agreement 8 on aligned Z — 2.75·10⁴ × the annealed benchmark — while the
+same word lists ZERO codewords at that agreement on a random 16-subset.
+So the persistent-sector problem's dichotomy is settled on one side
+constructively: **fiber-aligned zero sets are bad**; puncturing does not
+restore generic behavior on them.
+
+*The sharpened form: a realizability game.*  Since a translate's zero set
+is an agreement set — Z_v = Agr(f₂, v) — the supplier is free to choose
+ANY codeword v of the coset, not only the leader: the persistent-sector
+problem is really  sup over v ∈ 𝒞  of the list-genericity of Agr(f₂, v).
+The open question becomes: *does every coset of RS[𝔽,μ_n,k] contain a
+representative whose agreement set with the coset's words avoids
+fiber-aligned badness at window agreements?*  The adversary must make
+every translate's zero set bad simultaneously; the constructive
+proposition shows single translates can certainly be bad.
+
 *Realizability caveat (probe P3).* At |Z| = n/2 the complement weight
 exceeds d/2, so unique coset-leadership of the generator is not automatic
 at this ratio; the adversarial-Z problem statement carries a translate
