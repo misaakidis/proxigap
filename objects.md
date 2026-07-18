@@ -21,6 +21,7 @@ definitions), PROTOCOL (soundness statements).*
 | rung identity, S-sector | fold identity | RUNG | base | `notes/rung_theorem.md` | [THEOREM] |
 | windowed S-census T(s₀) | kernel form B | RUNG | base | `notes/rung_theorem.md` kernel-equivalence | open kernel (rung form) |
 | line {f₁+γf₂}; Z; P(c); spor_γ(c) | pencil (retired) | LINE | 𝒞's field; γ from same field — extension use needs 𝒞_𝔽 via Def. 2.20 | `dichotomy_lemma.md` | [THEOREM] |
+| power curve {∑ⱼ γʲfⱼ}; ℱ_curves | — | CURVE | 𝒞's field | `Proxigap/CurveDichotomy.lean` | pointwise dichotomy [Lean]; cluster/count open |
 | persistent sector; L_pers(θ) | part of "Inv" | LINE | as line | `bridging_lemma.md` | [proved]: supported on Z; = symmetry locus on FRI lines (Thm 2) |
 | degenerate class; collinear γ-families | q-families | WITNESS | as line | `dichotomy_lemma.md`; census | [proved]: = Def. 4.21's collinear witnesses; Poisson-priced empirically |
 | cluster count N_t | — | LINE | as line; **benchmark must be subfield-aware** (B7) | `bridging_lemma.md` | **THE open object** (line form): mid-\(W\in[2,d-2]\) past annealed cutoff (A2). Closed B11–B19 slices ≠ prize progress |
@@ -79,9 +80,7 @@ definitions), PROTOCOL (soundness statements).*
    conjecture is not yet stratified by e₂, and the near-generator regime
    (large e₂; descent-shaped) is the exceptional set B8 isolates — the
    kernel's current address. (Two-tier lines: now PROVED in general, B9.)
-5. **Curve arity ℓ > 2 absent.** Pointwise dichotomy becomes degree-ℓ in γ;
-   relation theorem needs dn+1 (680 Q&A / GG25); no curve-cluster object
-   is defined yet. [NOT FOUND] in literature (second sweep).
+5. **Curve arity ℓ > 2: pointwise dichotomy now proved (`Proxigap/CurveDichotomy.lean`, `curve_dichotomy`, standard axioms).** Agreement with a degree-ℓ curve at ℓ+1 distinct challenges ⟹ higher generators vanish, value = f₀ — the Vandermonde/degree-ℓ-with-ℓ+1-roots argument, generalizing `eq_and_zero_of_two_challenges`. Still open: the curve-cluster COUNT and the dn+1 relation-theorem side (680 Q&A / GG25); [NOT FOUND] in literature (sweeps #1–3). The line-level B1–B10 have not yet been lifted to curves.
 6. **Certification ≠ object.** True \(\varepsilon_{\mathrm{mca}}\) is translation-invariant
    (B10). Choosing a certify-friendly translate is a *proof strategy* for
    Lean supply; do not elevate the certification game to a third open
