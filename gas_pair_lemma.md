@@ -104,12 +104,47 @@ Net: the level-set gas bound (the one open step) is empirically solid and
 improving with scale; the condensate is a per-A-anomalous but interior-sub-
 dominant structured class, exactly matching the two-fluid conjecture.
 
+## Deeper reduction: the proof splits [derived + verified]
+
+Reframe G_{w+1} = Σ over degree-(w+1) polynomials P = ∏_A splitting over μ_n
+of #{c ≠ 0 : P − c also splits over μ_n} — the **value-distribution second
+moment of P restricted to μ_n** (a good c is a value hit exactly w+1 times
+by P on μ_n). Two consequences:
+
+- **Per-fiber root-counting bound [THEOREM]:** for any A, #good-c ≤ n/(w+1)
+  (the fibers of P|_{μ_n} sum to n, each has ≤ w+1 elements). The condensate
+  SATURATES it: antipodal A hit Y = 3, 7, 15 at n = 16, 32, 64 vs the bound
+  4, 8, 16 (`Gj_stress.py`) — structured A push the value distribution to the
+  root-counting extreme, generic A stay annealed.
+- **The proof splits:**
+
+    G_{w+1} = Σ_A Y_A = Σ_{condensate A} Y_A + Σ_{gas A} Y_A
+            ≤ (#condensate A)·(n/(w+1)) + Σ_{gas A} Y_A.
+
+  The **first term is provably poly**: the condensate (structured A whose
+  ∏_A has compositional/antipodal symmetry over μ_n — antipodal count
+  C(n/2, (w+1)/2), and the finitely-many compositional families) is
+  poly-count, times the root-counting bound n/(w+1) — measured
+  ≤ C(n/2,2)·n/4 = poly (112, 960, 7936 at n = 16,32,64). Only the **second
+  term, Σ_{gas A} Y_A ≤ poly·annealed², is open** — the anti-concentration of
+  the value distribution of a *generic* degree-(w+1) polynomial on μ_n
+  (stress-verified: generic G_{w+1}/annealed → 1.00 to n=64).
+
+So the list-challenge kernel is now a SINGLE open statement — gas
+anti-concentration — with the condensate term reduced to provable poly by
+root-counting × enumeration. The trivial per-fiber bound alone does NOT
+close the gas term (it gives ratio (q/n)^w, super-poly for q ≫ n), so the
+anti-concentration is genuine content — precisely the Q4 second-moment /
+small-subgraph-conditioning target (sweep #6), now on a fully explicit
+object: the value distribution of one low-degree polynomial on μ_{2^v}.
+
 ## Status
 
 Factorization theorem and collision separation lemma: [THEOREM, elementary,
 exact-verified]. G_{w+1} level-set reduction: [derived]. The gas bound
-(level-set full-splitting annealed for generic A): [open], but reduced from
-"max fiber of E_w on μ_n" to "value distribution of one degree-(w+1)
-polynomial on μ_n" — a strictly smaller, √q-free object. Independent of the
+splits (above) into a PROVABLE-poly condensate term (enumeration ×
+root-counting) plus ONE open term: anti-concentration of the value
+distribution of a generic degree-(w+1) polynomial on μ_n — a strictly
+smaller, √q-free object, stress-verified annealed to n=64. Independent of the
 MCA middle-band track; feeds the LIST grand challenge only
 (`objects.md` "two grand challenges are independent").
