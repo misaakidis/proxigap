@@ -846,6 +846,59 @@ part is *almost decodable one level down*.  That is precisely the
 recursion the descent program anticipates, now pinned to a constructible
 target and a 1%-tail measure statement for the generic case.
 
+## B11 (near-codeword generator stability) — the right tool for B8's exceptional set [THEOREM, elementary; verified]
+
+Engaging with lit sweep #4's attack plan revealed that the class-bound
+kernel is the WRONG tool on its own hardest case.  Sweep #4 organizes the
+residue as "near-codeword generator, agreement set unavoidably
+fiber-aligned"; there the persistent class L_pers is genuinely large
+(KKH-scale), so the class-bound machinery is vacuous.  But the actual MCA
+bad fraction there is *zero* at a small proximity loss, by a direct
+stability argument that never touches the class bounds.
+
+**Statement.** Let the line's generator satisfy f₂ = v + e with v ∈ 𝒞 and
+wt(e) = w (support E).  Then every challenge γ is MCA-good at proximity
+loss w/n: if f₁+γ·f₂ agrees with a codeword c on a set S with
+|S| ≥ (1−δ)n, then (f₁, f₂) agrees with the codeword pair (c − γ·v, v) on
+S∖E, and |S∖E| ≥ (1−δ)n − w = (1 − (δ + w/n))n.  Hence
+
+  ε_mca(𝒞, δ_fld = δ, δ_int = δ + w/n) = 0  on any line whose generator is
+  within Hamming weight w of the code.
+
+*Proof.* On S∖E, e = 0, so f₂ = v (a codeword) there — f₂ agrees with v on
+S∖E.  And f₁ = c − γ·f₂ = c − γ·v − γ·e; on S∖E the last term vanishes, so
+f₁ = c − γ·v (a codeword) on S∖E.  The pair thus agrees with (c−γ·v, v) on
+S∖E of size ≥ (1−(δ+w/n))n.  Distance-to-code is invariant under adding the
+codeword γ·v, which is why the shift costs nothing beyond the w error
+coordinates. ∎  (w = 0, f₂ a codeword: ε_mca = 0 at zero loss.)
+
+*Verified* (`experiments/near_codeword_generator.py`, RS[𝔽₁₇,μ₈,3]):
+f₂ = codeword gives an empty bad set (0/20 trials); f₂ = codeword + wt-w
+error gives an empty bad set at proximity loss w (w = 1,2,3), while at zero
+loss it is 4–6 (≈ the generic baseline 3) — confirming the badness is
+confined to the w error coordinates and vanishes once they are dropped.
+
+**Why this reorganizes the kernel.** B8's exceptional set is exactly the
+near-codeword generators (large e₂ ⟺ small w = n − e₂).  B11 handles them
+directly, at proximity loss (n−e₂)/n — SMALL precisely when e₂ is large.
+So the two tools attack opposite ends:
+
+  - **far generators** (small e₂): B8 — cluster count annealed, safe to the
+    reserve;
+  - **near generators** (large e₂, small w): B11 — ε_mca = 0 at proximity
+    loss w/n.
+
+The class-bound kernel (cluster + persistent counts) is needed only in the
+MIDDLE band — generators at moderate distance from the code that are also
+structured.  B11 removes the near end that the certification probe had
+flagged as class-bound-hard, and shows that hardness was an artifact of the
+tool, not of the MCA question.  Honest open question: whether the far
+(B8) and near (B11) regimes meet, or leave a genuine moderate-distance
+structured middle band — that band, not "all leader lines," is the true
+residual kernel.  B11 is elementary and Lean-able (a proximity-loss
+companion to B2); the proximity-loss MCA scaffold is the only new
+definition it needs.
+
 ## The persistent-sector list problem (named after lit sweep #3) [OPEN]
 
 **Focus.** Primary open half = **leader genericity**: lists on non-aligned
