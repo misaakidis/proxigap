@@ -1011,8 +1011,51 @@ theorem mca_pairAgree_of_near_codeword (C : Submodule F (ι → F))
     linarith
   linarith
 
-end Proxigap
+/-- Two-radius (proximity-loss) MCA bad fraction: the fraction of challenges
+`γ` at which the line point `f₁+γ·f₂` is `δ_fld`-close-to-code (witnessed by
+some `S`) yet the pair `(f₁,f₂)` is NOT `δ_int`-correlated (no witness `S'`).
+The single-radius `mcaBadFrac` (Agreement.lean) is the `δ_int = δ_fld` case;
+this mirrors the two-threshold `caBadFrac`/`CAErrorLE`. -/
+noncomputable def mcaBadFracProx (C : Set (ι → F)) (δfld δint : ℚ)
+    (f₁ f₂ : ι → F) : ℚ := by
+  classical exact
+    ((univ.filter fun γ : F =>
+        (∃ S : Finset ι, (1 - δfld) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ)
+            ∧ AgreesOn C S (f₁ + γ • f₂)) ∧
+        ¬ ∃ S' : Finset ι, (1 - δint) * (Fintype.card ι : ℚ) ≤ (S'.card : ℚ)
+            ∧ PairAgreesOn C S' f₁ f₂).card : ℚ) / (Fintype.card F : ℚ)
 
+/-- **B2⁺, headline form.**  A line whose generator agrees with a codeword off
+a set `E` of size `w` has ZERO proximity-loss MCA bad fraction at any loss
+`≥ w/n`: `mcaBadFracProx C δ_fld δ_int f₁ f₂ = 0` whenever
+`(1−δ_int)·n ≤ (1−δ_fld)·n − w`.  Instantiating `δ_int = δ_fld + w/n` gives
+`ε_mca(𝒞, δ, δ + w/n) = 0` — B8's exceptional set (near-codeword generators,
+`w = n − e₂` small) is MCA-safe at proximity loss `w/n`, a proximity-loss
+companion to `mcaBadFrac_le_of_scalar` (B2). -/
+omit [DecidableEq F] in
+theorem mcaBadFracProx_eq_zero_of_near_codeword (C : Submodule F (ι → F))
+    {f₁ v f₂ : ι → F} {E : Finset ι} (hv : v ∈ C)
+    (he : ∀ i, i ∉ E → f₂ i = v i) (δfld δint : ℚ)
+    (hloss : (1 - δint) * (Fintype.card ι : ℚ)
+        ≤ (1 - δfld) * (Fintype.card ι : ℚ) - (E.card : ℚ)) :
+    mcaBadFracProx (C : Set (ι → F)) δfld δint f₁ f₂ = 0 := by
+  classical
+  have hempty : (univ.filter fun γ : F =>
+      (∃ S : Finset ι, (1 - δfld) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ)
+          ∧ AgreesOn (C : Set (ι → F)) S (f₁ + γ • f₂)) ∧
+      ¬ ∃ S' : Finset ι, (1 - δint) * (Fintype.card ι : ℚ) ≤ (S'.card : ℚ)
+          ∧ PairAgreesOn (C : Set (ι → F)) S' f₁ f₂) = ∅ := by
+    rw [Finset.filter_eq_empty_iff]
+    intro γ _
+    rintro ⟨⟨S, hS, hagr⟩, hnp⟩
+    obtain ⟨S', hS'card, hS'pair⟩ :=
+      mca_pairAgree_of_near_codeword C hv he δfld hS hagr
+    exact hnp ⟨S', le_trans hloss hS'card, hS'pair⟩
+  unfold mcaBadFracProx
+  rw [hempty]
+  simp
+
+end Proxigap
 
 
 
