@@ -31,11 +31,11 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — sharpen \(n{=}64\) \(N_1\) / prove \(a(p)=0\) for \(p>641\).**
-   §32: lift64 has rank-full designs and cd\(\in\{1,2\}\);
-   raw \(\widehat N_1\sim10^{9}\) (toy almost-all FAIL; crypto scale OK).
-   Next: omit-mate/cover dictionary at \(n{=}64\); or prove \(n{=}32\)
-   vanishing for \(p>641\); or submission one-pager on the \(n{=}32\) atom.
+1. **Primary — \(n{=}64\) occupancy cover / \(n{=}32\) vanishing.**
+   §33: omit-mate seed cuts \(\widehat N_1\) to \(\sim10^{7}\); N1 types
+   are \((2^5,1^5)/(2^6,1^3)/(2^7,1)\) with \(\Sigma\in\{(1^4),(2,1^2),(2,2)\}\).
+   Next: bound that cover; or prove \(a(p)=0\) for \(p>641\); or
+   submission one-pager on the \(n{=}32\) atom.
 
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);

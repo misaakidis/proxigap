@@ -4,6 +4,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 
 **Start here if new:** [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) → [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) → [minimal_reading_list.md](minimal_reading_list.md) → [proximity_prize_report.md](proximity_prize_report.md).  
 **MCA→\(N_t\) approach (680 language):** [primer_approach_680.md](primer_approach_680.md).  
+**Coset / MDS / geometry primer + Track B:** [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md).  
 **\(N_t\) attack plan (coset + FRI tracks):** [Nt_attack.md](Nt_attack.md).  
 **First-principles derivation (energy identity → gas averages):** [first_principles_accidental_energy.md](first_principles_accidental_energy.md).  
 **Face of the contribution:** condensate/gas split → resonance census + ideal privacy; exponent ladders are scaffolding (§A of the submission).
@@ -14,7 +15,9 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 
 | File | Role |
 |---|---|
-| [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) | Coding side from scratch: RS, smooth domains, \(\mu_s\), condensate/gas, energy identity, prize status |
+| [primer_approach_680.md](primer_approach_680.md) | MCA → \(N_t\) in ABF 680 language; conjecture packaging |
+| [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md) | Coset/MDS geometry of \(N_t\), open kernel, Track B FRI weakening |
+| [Nt_attack.md](Nt_attack.md) | Operative Track A/B attack plan after the primers |
 | [first_principles_accidental_energy.md](first_principles_accidental_energy.md) | Step-by-step derivation: \(E^+\) identity (Lean spine) → two-fluid → average \(O(s^{m+1}/p)\) vs sharp \(s^m/p\) |
 | [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) | Physics/math toolkit from first principles: probability → REM → two-fluid → cyclotomic bridge |
 | [minimal_reading_list.md](minimal_reading_list.md) | Annotated external bibliography (Derrida, BCMN, Bovier–Kurkova, Lam–Leung, ABF/BCHKS/KKH, …) |
@@ -46,8 +49,10 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [ethereum_fri_pcs.md](ethereum_fri_pcs.md) | **Ethereum ↔ Proxigap** — FRI/RS prover PCS only; design knobs |
 | [cluster_count_Nt.md](cluster_count_Nt.md) | Lit sweep Q1–Q5: cluster count \(N_t\) / RS+one-row coset weights; [BREAKS]/[NOT FOUND] |
 | [lit_sweep3_mixed_coset_subset.md](lit_sweep3_mixed_coset_subset.md) | Lit sweep #3: mixed ensembles (B8), coset-leader normalization (B10), subset-restricted RS (persistent sector); Q3 synthesis = new open problem |
+| [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md) | Lit sweep #4: adversarial \(Z\subset\mu_n\) restricted lists beyond Johnson; Q1–Q4 + attack plan (fiber-free genericity) |
 | [inspiration_cross_domain.md](inspiration_cross_domain.md) | Cross-domain analogues for \(N_t\) + persistent sector (sparse zeros, Levenshtein, spiked models) |
 | [primer_approach_680.md](primer_approach_680.md) | **Textbook primer** — 680 language from RS/MCA to \(N_t\) reduction (self-contained) |
+| [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md) | Coset/MDS geometry of \(N_t\), B21–B22, open kernel, Track B |
 | [Nt_attack.md](Nt_attack.md) | **Operative attack** — Track A coset lemmas A1–A3; Track B FRI B1–B3; kill/success criteria |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
@@ -110,6 +115,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_live_pair_Alive2_dict.py](verify_live_pair_Alive2_dict.py) | One-mid feature mine; signs complementary; no cheap exact Boolean [FACT-C] |
 | [verify_live_pair_Alive2_mod.py](verify_live_pair_Alive2_mod.py) | Death-law hunt: bq/xor/and/odd-part FAIL; \(a(p)=0\) all tested \(p>641\) [FACT-C] |
 | [verify_live_pair_lift64.py](verify_live_pair_lift64.py) | n=64 lift probe: rank=17; cd∈{1,2}; \(\widehat N_1\sim10^9\) [FACT-C] |
+| [verify_live_pair_lift64_seed.py](verify_live_pair_lift64_seed.py) | n=64 omit-mate seed: \(\widehat N_1\sim10^7\); E-occ cover types [FACT-C] |
 | [verify_almost_all_f_lift32.py](verify_almost_all_f_lift32.py) | Lift almost-all: \(\mathbb E[T]\sim6528/p\); frac0 FAIL at toys; \(T\in4\mathbb Z\) [FACT-C] |
 | [verify_live_pair_lift32_blocks.py](verify_live_pair_lift32_blocks.py) | Lift blocks: 1632 atoms; normals merge to size-8; all-or-nothing fire [FACT-C] |
 | [verify_live_pair_lift32_rate_exact.py](verify_live_pair_lift32_rate_exact.py) | Exact lift rate: all 6528 N1₄ configs linear \(H,\lambda\); \(\mathbb E[T]=6528(p-1)/p^{2}\) [FACT-C] |
@@ -189,4 +195,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: §32 n=64 lift probe \(\widehat N_1\sim10^9\); crypto scale OK, toys FAIL. Next: cover cut.*
+*Last updated: §33 n=64 omit-mate seed \(\widehat N_1\sim10^7\); occupancy cover types. Next: bound the cover.*

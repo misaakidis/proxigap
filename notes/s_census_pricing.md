@@ -1279,7 +1279,7 @@ or submission one-pager.
 
 Same rate-half atom, one doubling past §21:
 \(m{=}32\), \(\mathrm{agr}^{(2)}{=}15\), \(s_0{=}4\), unknowns \(17\),
-excess \(2\), fiber cells \(16\), \(N_{\mathrm{cfg}}\sim1.14\cdot10^{13}\).
+excess \(2\), fiber cells \(16\), \(N_{\mathrm{cfg}}\sim2.15\cdot10^{13}\).
 Requires \(64\mid p-1\).
 
 1. **P1.** Design rank \(=17\) a.s. on samples.
@@ -1314,6 +1314,57 @@ still — the lift does not break the asymptotic story.
 as §22–§24 did for \(n{=}32\)) to replace the \(10^{9}\) estimate by
 an exact or sharply bounded \(N_1\); or return to prove \(a(p)=0\) for
 \(p>641\) at \(n{=}32\).
+
+## 33. n=64 omit-mate seed — PREDICTIONS
+(before `verify_live_pair_lift64_seed.py`)
+
+Mirror §22 at one more doubling. Raw frac\(\sim5\cdot10^{-5}\) is too
+thin to enumerate; hunt N1 and test the n=32 seed laws.
+
+1. **P1.** Every hunted N1 has omit-mate exactly 1.
+2. **P2.** E always has \(\ge1\) doubleton cell.
+3. **P3.** Among omit-mate\(=1\) configs, \(\mathrm{frac}_{cd1}\)
+   \(\gg5\cdot10^{-5}\) (precision boost).
+4. **P4.** N1 occupancy types \((E_{\mathrm{occ}},\Sigma_{\mathrm{occ}})\)
+   concentrate (cover seed for a later ABC-style cut).
+
+**RESULTS (`verify_live_pair_lift64_seed.py`, 2026-07-18) [FACT-C]:
+P2–P4 HOLD; P1 holds on all observed N1 (omit1-filtered); raw hunt
+too thin to stress-test P1 independently.**
+
+Raw hunt \(150\mathrm{k}\) configs at \(\{193,769\}\): **0** N1 hits
+(compatible with revised raw rate \(\sim10^{-6}\), not the lucky
+§32 \(5\cdot10^{-5}\)).
+
+Omit-mate\(=1\) conditioned samples (\(15\mathrm{k}\) each):
+
+| \(p\) | omit1 rate | frac cd1 \| omit1 | \(n_1\) hits | \(\widehat N_1\) |
+|---|---:|---:|---:|---:|
+| 193 | \(2.06\cdot10^{-3}\) | \(8.0\cdot10^{-4}\) | 12 | \(\sim3.5\cdot10^{7}\) |
+| 769 | \(2.09\cdot10^{-3}\) | \(3.3\cdot10^{-4}\) | 5 | \(\sim1.5\cdot10^{7}\) |
+
+\(\widehat N_1=N_{\mathrm{cfg}}\cdot(\mathrm{omit1\ rate})\cdot(\mathrm{frac}|{\mathrm{omit1}})\)
+cuts the §32 raw \(\sim10^{9}\) by \(\sim30\)–\(70\times\).
+
+**Occupancy of the 17 N1 hits [FACT-C].** All have \(\ge5\) E-doubletons
+(P2). Types seen:
+
+| \(E_{\mathrm{occ}}\) | \(\Sigma_{\mathrm{occ}}\) | count (193+769) |
+|---|---|---:|
+| \((2^{5},1^{5})\) | \((1^{4})\) or \((2,1^{2})\) | 10 |
+| \((2^{6},1^{3})\) | \((1^{4})\) or \((2,1^{2})\) | 6 |
+| \((2^{7},1)\) | \((2,2)\) | 1 |
+
+Cover seed = omit-mate\(1\) + \(\ge5\) E-doubletons + \(\Sigma\) in
+\(\{(1^{4}),(2,1^{2}),(2,2)\}\) — the \(n{=}64\) analogue of A∪B∪C,
+with higher doubleton weight (\(\mathrm{agr}^{(2)}=15\)).
+
+**Verdict.** GO — omit-mate is the right seed; \(\widehat N_1\sim10^{7}\)
+order; dictionary cut still OPEN.
+
+**Next.** Enumerate/bound the three occupancy strata (exact geo counts
+or Monte-Carlo with signs) for a theorem-shaped \(N_1\le\ldots\) at
+\(n{=}64\); or return to \(n{=}32\) \(a(p)=0\) proof / submission one-pager.
 
 
 
