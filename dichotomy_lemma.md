@@ -135,8 +135,10 @@ placed at one challenge never elevates any other, 8/8 lines) are consistent
 with N_t = O(1) off the degenerate cases.
 
 Relations: this is a line-local member of 680's §5 family (list ⇄ agreement
-transfers, Thms 5.1–5.3) and is implied by — but strictly weaker than — any
-for-all-words list bound at radius 1 − t/n; the nearest named relative is
+transfers, Thms 5.1–5.3). [Updated after B7:] it is NOT weaker than list
+decoding — the domination lemma (`bridging_lemma.md` B7) shows a uniform
+cluster bound implies the single-word list challenge at radius 1 − t/n;
+its added value is MCA-sufficiency. The nearest named relative is
 line-decoding (680 Def. 4.21), which controls a different event (proximity
 of line points, not list mass above the persistent sector).
 

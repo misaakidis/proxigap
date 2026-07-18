@@ -92,18 +92,23 @@ Let t ∈ [1, a₀−1], and suppose uniformly over lines: N_{t+1} ≤ N̄ on li
 with f₂ ∉ 𝔽·f₁, and let L̄ := |Λ(𝒞, δ+t/n)| (which dominates every
 L_pers(a₀−t)) and L := |Λ(𝒞,δ)|. Then by Lemmas B1–B2 and 680 Thm. 4.22:
 
-  ε_mca(𝒞, δ) ≤ ( max{ N̄·⌊n/(t+1)⌋ + n·L̄ , L·(n+1) + 1 } + 1 ) / q
-              ≤ (n+1)·( N̄ + L̄ + L + 1 ) / q.
+  ε_mca(𝒞, δ) ≤ ( N̄·⌊n/(t+1)⌋ + n·L̄ + 1 ) / q.
+
+*(Sharpened 2026-07-18, by the Lean form of B2: scalar lines cost 1/q
+unconditionally — `mcaBadFrac_le_of_scalar` — so the L·(n+1) branch of the
+earlier display is gone, and the L = |Λ(𝒞,δ)| input disappears from the
+composite entirely.  The earlier bound was true but weaker.)*
 
 *Remarks.* (i) Nothing here is conditioned on δ < Johnson: the inputs are
 counting facts and Thm. 4.22, which holds for all δ (confirmed in the prize
 lecture's Q&A; curves need dn+1 in place of n+1). (ii) The bound consumes
-exactly the two grand-challenge quantities plus one new one: the list sizes
-L, L̄ at radius δ and δ + t/n — the *list* grand challenge — and the cluster
-count N̄ — the strictly line-local object this program isolated. In the
-prize regime (ε* = 2⁻¹²⁸, q the line field), the conditional conclusion
-ε_mca ≤ (n+1)(N̄ + L̄ + L + 1)/q is negligible precisely when the list
-challenge holds at δ + t/n and N̄ is at most comparable to L̄. The census
+exactly TWO inputs: the list size L̄ at radius δ + t/n — the *list* grand
+challenge — and the cluster count N̄ — the line-local object this program
+isolated (by B7, itself at least as strong as the list challenge at
+radius 1 − t/n). In the prize regime (ε* = 2⁻¹²⁸, q the line field), the
+conditional conclusion ε_mca ≤ (N̄·⌊n/(t+1)⌋ + n·L̄ + 1)/q is negligible
+precisely when the list challenge holds at δ + t/n and N̄ is at most
+comparable to L̄. The census
 evidence (annealed N_t, all structure in the degenerate class) is evidence
 for the stronger statement N̄ ≪ L̄. (iii) The lemma is code-agnostic; RS
 enters only through the census evidence and through where the window
@@ -260,6 +265,69 @@ align with T_u; recorded); a joint plant produces a structured family at
 joint size 10 where A_𝔽(10) ≈ 1.4·10⁻¹¹ — the correction-#3 phenomenon in
 vitro: eleven orders above the top-field benchmark, within poly of the
 subfield-aware one.
+
+## Lemma B8 (half-quenched moment: B7 is tight for almost all generators) [THEOREM, elementary]
+
+Fix ANY f₁ ∈ 𝔽ⁿ and t ≥ 1.  Then, summing over all generators,
+
+  Σ_{f₂} #{c ∈ 𝒞 : ∃γ ≠ 0, spor_γ(c) ≥ t+1} ≤ qⁿ · C(n, t+1)·q^{k−t},
+
+i.e. E_{f₂}[off-zero cluster count] ≤ A(t+1), the annealed benchmark.
+Moreover the γ = 0 cluster class is contained in Λ(𝒞, 1−(t+1)/n, f₁) for
+every f₂, and Pr_{f₂}[Z(f₂) ≠ ∅] ≤ n/q.  Hence for every f₁, every s ≥ 0,
+and all but a (q^{−s} + n/q)-fraction of generators f₂:
+
+  cluster class(t+1) ≤ |Λ(𝒞, 1−(t+1)/n, f₁)| + A(t+1)·q^s,
+  and L_pers(θ) = 0 for every θ ≥ 1.
+
+*Proof.* A pair (c, γ ≠ 0) with a (t+1)-cluster forces f₂ to agree with
+the fixed word (c−f₁)/γ on some (t+1)-set: at most C(n,t+1)·q^{n−t−1}
+generators per pair; sum over q^k·(q−1) pairs and apply Markov.  At γ = 0
+sporadic agreement is agreement with f₁ itself, off Z.  Z ≠ ∅ is a union
+bound over coordinates. ∎
+
+*Reading.* The domination lemma B7 is an **equality up to annealed slack
+for almost every generator**: all quenched difficulty of the cluster count
+beyond the base word's own list is confined to a q^{−s}-sparse exceptional
+set of generators.  Fed into the per-line theorem (Lean:
+`mcaBadFrac_le_of_line_classBounds`), for every f₁ and almost all f₂ the
+line's MCA bad fraction is at most ((L₁ + A(t+1)·q^s)·⌊n/(t+1)⌋ + 1)/q
+with L₁ := |Λ(𝒞, 1−(t+1)/n, f₁)| — the single-word list challenge.  For
+FRI: an adversary must plant an *exceptional* odd part; characterizing the
+exceptional set (large e₂ is the known entry point) is what remains of the
+kernel on this slice.  This is annealed-in-f₂ — it relocates the kernel,
+it does not close it: the kernel is now exactly the exceptional set's
+census.  Numerics: `experiments/verify_halfquenched.py` — E ≈ 53.5 vs
+A = 70 at p = 17 for both adversarial and random f₁; the γ = 0 class
+equals f₁'s list exactly, every trial.
+
+## Proposition B9 (two-tier decomposition, any extension degree) [THEOREM, elementary]
+
+Let 𝔽/𝔹 be a field extension with basis θ₀ = 1, θ₁, …, θ_{e−1}, let
+f₁, f₂ : ℒ → 𝔹 be base-valued with f₂ ∉ 𝔹·f₁ arbitrary, and let t ≥ k.
+Write a codeword of RS[𝔽,ℒ,k] in components, c = Σ_j θ_j·c_j with
+c_j ∈ RS[𝔹,ℒ,k], and a challenge γ = Σ_j γ_j·θ_j.  If c carries a
+(t+1)-cluster at γ on agreement set S, then componentwise on S (valid
+because f₁(x), f₂(x) ∈ 𝔹 makes γ·f₂(x) have components γ_j·f₂(x)):
+
+  c₀ = f₁ + γ₀·f₂ on S    (a base-line cluster at challenge γ₀), and
+  c_j = γ_j·f₂ on S for every j ≥ 1.
+
+Since |S| ≥ t+1 > k: every c_j with γ_j = 0 vanishes identically, and all
+v_j := c_j/γ_j with γ_j ≠ 0 agree pairwise on S, hence equal one codeword
+v ∈ Λ(𝒞_𝔹, 1−(t+1)/n, f₂).  Therefore, unless γ ∈ 𝔹 (a base challenge),
+
+  c = c₀ + (γ − γ₀)·v :
+
+**every extension-challenge cluster lies on an affine family whose slope
+is a member of the generator's own base-field list.** ∎
+
+*Consequence.* The extension-field cluster problem for base-valued words
+reduces to base-field data — base-line clusters and Λ(𝒞_𝔹,·,f₂) — which
+*proves* the stratification behind the subfield-aware benchmark
+(correction #3) instead of conjecturing it; the two-tier census
+(`experiments/two_tier_census.py`) is its exhaustive quadratic-case check,
+including the 𝔽₂₈₉ arithmetic spot-verification.
 
 ## What this does and does not establish
 

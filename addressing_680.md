@@ -1,5 +1,14 @@
 # Smooth domains do not reach capacity for free: notes for STARK parameter design
 
+> **Superseded (2026-07-18, same day, later):** this note predates the line
+> dichotomy, the bridge (B1–B9), the three recorded corrections, and the
+> Lean module `Proxigap/LineDecoding.lean`.  The current consolidated
+> account is `lines_above_johnson.md`; the object system is `objects.md`.
+> In particular §6's ε_ll is now a *secondary* object (see the declared
+> fork in `objects.md`), and its "strictly weaker" positioning is
+> corrected by the domination lemma (`bridging_lemma.md` B7).  Kept for
+> the record; do not cite from here.
+
 *Audience: readers of "Open Problems in List Decoding and Correlated Agreement"
 (ABF, ePrint 2026/680) and STARK protocol designers. Notation follows 680
 throughout: Λ(𝒞,δ,f) and Λ(𝒞,δ) (Def. 2.8), 𝒞 = RS[𝔽,ℒ,k] over a smooth

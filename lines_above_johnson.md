@@ -28,8 +28,9 @@ all structure confined to a Poisson-priced degenerate class [exhaustive
 small-scale computation]; (iii) a counting lemma converts a bound on the
 sporadic *cluster count* N_t, together with a list bound at radius δ + t/n,
 into (δ, α, (n+1)/q)-line decodability, hence into
-ε_mca(𝒞,δ) ≤ (n+1)·(N̄ + L̄ + L + 1)/q at any δ, via the relation theorem
-as a black box [proved]. The MCA grand challenge is thereby re-expressed as
+ε_mca(𝒞,δ) ≤ (N̄·⌊n/(t+1)⌋ + n·L̄ + 1)/q at any δ, with the relation
+mechanism proved rather than assumed, and scalar lines costing only 1/q
+unconditionally [proved, machine-checked]. The MCA grand challenge is thereby re-expressed as
 the list grand challenge plus one new counting problem about lines — one
 that dominates the list challenge at reduced radius rather than bypassing
 it — which we pose precisely, in subfield-aware form. On smooth domains the persistent (all-γ)
@@ -172,7 +173,12 @@ the family (c₀, s·c₀) directly.
 non-degenerate lines, and write L̄ := |Λ(𝒞, δ+t/n)| ≥ every L_pers(a₀−t),
 L := |Λ(𝒞,δ)|. Then by B1–B2 and 680 Thm. 4.22, for every δ:
 
-  ε_mca(𝒞, δ) ≤ (n+1)·(N̄ + L̄ + L + 1)/q.
+  ε_mca(𝒞, δ) ≤ (N̄·⌊n/(t+1)⌋ + n·L̄ + 1)/q.
+
+(The L = |Λ(𝒞,δ)| input of an earlier display is gone: the machine-checked
+form of B2 gives scalar lines a 1/q cost with no hypothesis, so the
+composite consumes exactly two inputs — the list challenge at δ + t/n and
+the cluster count.)
 
 (Proofs and the exact per-line constants: `bridging_lemma.md`. Verified:
 exhaustive over all 17³ codewords at p = 17; non-trivial branch fired at
@@ -269,6 +275,17 @@ the two-fluid conjecture the Ω(1/log n) necessity is also sufficient with
 constant ≈ 0.68 calibrated at the audited point [conj].
 
 ## 7. The open problem
+
+Two theorems now bracket it (`bridging_lemma.md` B8–B9) [proved]. The
+half-quenched moment (B8): for every base word and all but a
+q^{−s}-sparse fraction of generators, the cluster count equals the base
+word's own list (B7's unavoidable part) plus annealed slack — so the open
+problem is confined to an exceptional set of generators, and its census is
+the kernel on this slice. The two-tier decomposition (B9): for base-valued
+words over any extension, every extension-challenge cluster is (base-line
+cluster) × (member of the generator's list), proving the subfield
+stratification behind correction #3 in general rather than at one census
+point.
 
 **Cluster count for smooth-domain RS lines (subfield-aware form).** Let
 𝒞 = RS[𝔽,ℒ,k], ℒ smooth, δ ∈ (J(δ_min(𝒞)), δ_min(𝒞) − Ω(1/log n)),

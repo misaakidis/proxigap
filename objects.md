@@ -39,6 +39,9 @@ definitions), PROTOCOL (soundness statements).*
 - B4: distinct-challenge clusters share ≤ m₂ points; concentration regime δ < (1−ρ)/2 only (m₂ ≥ k — the interpolation floor explains the classical half-distance barrier).
 - B5: k-subset at 3 distinct challenges ⟹ one collinear family; ≤ 2 sporadic clusters per k-subset.
 - B7 (domination): N_t ≥ \|Λ(𝒞, 1−t/n, f)\| for every word — cluster bound ⟹ list challenge at reduced radius. Forces the subfield-aware benchmark.
+- B8 (half-quenched moment): for every f₁, E_{f₂}[off-zero cluster count] ≤ A(t+1); B7 tight up to annealed slack for all but q^{−s} of generators; kernel = census of the exceptional generator set.
+- B9 (two-tier decomposition, any extension degree): extension-challenge clusters of base-valued lines = (base cluster) × (generator-list member), affine families; proves the subfield stratification of correction #3.
+- B3 sharpened (via Lean B2): ε_mca ≤ (N̄⌊n/(t+1)⌋ + nL̄ + 1)/q — the L input is deleted; two inputs only.
 - Kernel-equivalence (rung track): E_w-form ⟺ windowed S-form, the useful direction by rung induction (`notes/rung_theorem.md`).
 
 ## Declared forks and non-edges (read before extending)
@@ -64,8 +67,8 @@ definitions), PROTOCOL (soundness statements).*
    but populations stratify by subfield).
 4. **e₂-stratification unstated.** The census tested e₂ ≈ 0 only; the
    conjecture is not yet stratified by e₂, and the near-generator regime
-   (large e₂; descent-shaped) is untested. Next census target along with
-   two-tier lines.
+   (large e₂; descent-shaped) is the exceptional set B8 isolates — the
+   kernel's current address. (Two-tier lines: now PROVED in general, B9.)
 5. **Curve arity ℓ > 2 absent.** Pointwise dichotomy becomes degree-ℓ in γ;
    relation theorem needs dn+1 (680 Q&A / GG25); no curve-cluster object
    is defined yet. [NOT FOUND] in literature (second sweep).
