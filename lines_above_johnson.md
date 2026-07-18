@@ -286,8 +286,14 @@ populations of extension-field lines. The subfield max absorbs them (the
 floor count is exactly A_p(t)/p at the audited point), and it is the
 two-fluid correction applied to our own object: structured populations =
 subfield-annealed populations. The single-field census supports the
-𝔹 = 𝔽 term; two-tier lines (base-field words, extension challenges) are
-the next census target.
+𝔹 = 𝔽 term; a two-tier census (base-field words, extension challenges;
+`experiments/two_tier_census.py`) confirms the second tier in vitro: over
+𝔽₂₈₉/𝔽₁₇, extension-challenge clusters decompose exactly into (base-line
+cluster) × (member of the generator's own list) — affine families whose
+slopes lie in Λ(𝒞_𝔹,·,f₂) — absent for random generators, activated by
+large e₂, and, under a joint plant, realizing a structured family eleven
+orders of magnitude above the top-field benchmark while remaining within
+poly of the subfield-aware one.
 
 The concentration lemma (B4) proves this below δ = (1−ρ)/2 — the
 classical half-distance regime, whose barrier it identifies as the

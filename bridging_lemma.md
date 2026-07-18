@@ -238,11 +238,23 @@ populations of extension-field lines. The benchmark must therefore be
 
 Consistency: at the audited point the floor's pigeonhole count is exactly
 A_p(t)/p, below the 𝔹 = 𝔽_p term; the KKH near-capacity counts sit far
-below A_p at their radius (checked in magnitude at s = 128). The census
-supports the 𝔹 = 𝔽 term only (single-field experiments); two-tier lines —
-base-field words, extension-field challenges — are the next census target.
-This is the condensate reappearing as subfield populations: the two-fluid
+below A_p at their radius (checked in magnitude at s = 128). This is the condensate reappearing as subfield populations: the two-fluid
 correction applied to our own object.
+
+*Two-tier census (executed same day; `experiments/two_tier_census.py`).*
+Over 𝔽₂₈₉ = 𝔽₁₇[θ] with base-field words, an exact decomposition makes the
+second tier computable without extension enumeration: a cluster at
+challenge γ₀+θγ₁ (γ₁ ≠ 0) is precisely a pair (base-line cluster at γ₀) ×
+(member v of Λ(𝒞_𝔹,·,f₂)) on the shared set, and forms the affine family
+u₀ + γ·v — the B4 slopes made visible, spot-verified with genuine 𝔽₂₈₉
+arithmetic. Findings: random generators produce zero extension-challenge
+families above the extension cutoff (P1 ✓); planted-e₂ generators elevate
+them (5–6× at t = 4–5), though below the pre-registered magnitude at t = 6
+(0–1 vs ~10 predicted — the estimate wrongly assumed random base clusters
+align with T_u; recorded); a joint plant produces a structured family at
+joint size 10 where A_𝔽(10) ≈ 1.4·10⁻¹¹ — the correction-#3 phenomenon in
+vitro: eleven orders above the top-field benchmark, within poly of the
+subfield-aware one.
 
 ## What this does and does not establish
 
