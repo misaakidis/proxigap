@@ -133,6 +133,21 @@ super-poly only PAST it. So the condensate itself obeys the reserve law:
 supporting Λ_max ≤ poly·A there, with any blowup confined to the excluded
 boundary (matches sweep #5's "boundary only" [conj + exact small-scale]).
 
+*Collision separation lemma (L1 foundation) [THEOREM, elementary; verified
+exactly].* From engaging sweep #6's Q4 second-moment route: two DISTINCT
+m-sets M ≠ M' with E_w(M) = E_w(M') must disagree in MORE than w positions,
+|M∖M'| ≥ w+1. Proof: with T = M∩M', A = M∖M', B = M'∖M (|A|=|B|=j), the
+collision means ∏_T·(∏_A − ∏_B) has vanishing coefficients in degrees
+[m−w, m−1]; since deg(∏_A − ∏_B) ≤ j−1, if j ≤ w these w conditions force
+e_1..e_j(A) = e_1..e_j(B) ⇒ ∏_A = ∏_B ⇒ M = M'. Verified exactly
+(`experiments/collision_taxonomy.py`, μ₁₆): min j = w+1 across all 108k
+colliding pairs, no exceptions; j concentrates at w+1, w+2; residual pair-
+correlation ratio to annealed ≤ 1. This is what makes the L1 √q-dodge work:
+colliding pairs are FAR apart, so the per-pair match is a q^{−w} coefficient
+constraint counted by polynomial identities (degree ≤ w root-counting), NEVER
+a character sum. The remaining L1 step: bound the gas pairs (condensate
+subtracted) by poly·A² via this constraint count.
+
 Practical split: LIST via second-moment on E_w fibers
 (`notes/lit_sweep5_list_interior_maxfiber.md`, Lemma L1); MCA on the middle
 band directly (B2⁺/B8 remove the near/far ends). TWO separate theorems — do
