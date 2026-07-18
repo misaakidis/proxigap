@@ -111,25 +111,44 @@ rung, a \(g\)-scale \(S\)-collision bound on fiber words), which no
 peer-reviewed result currently supplies in the prize regime.
 
 
-## Lit status footer (2026-07-18, verified pass)
+## Lit status footer (2026-07-18, deep-read R1–R4)
 
-- [VERIFIED] Sivek Thm 2 (PDF read); BGM 2206.05256, GPP 2401.06964,
-  Zhu–Wan 1101.0289 at abstract level; DSH venue by review consensus.
-- [PLAUSIBLE, pending PDF] Zhu–Wan Thm 1.1 exact error term; GPP
-  large-\(D\) regime detail.
-- [NOT FOUND] Any peer-reviewed max-fiber theorem for \(E_w\) on
-  \(\mu_{2^v}\) in the prize regime (huge index, joint \(w\),
-  cryptographic \(\varepsilon^*\)).
-- [CORRECTED 2026-07-18] ePrint 2026/858 (Chai–Fan, "FRI Soundness
-  Above the Johnson Bound via Threshold Halving") **exists and was
-  previously audited in-corpus** (`minimal_reading_list.md`,
-  `proximity_prize_report.md` §9): half-threshold CA via RVW +
-  Poisson/sub-Poisson moments of the *list size* \(M\) — a different
-  random variable from our \(V_m\); **no folding census identity**, so
-  the Rung Theorem's novelty is untouched. My earlier "[EXCLUDED — no
-  such audit]" was wrong (searched proxigap notes only after the fact).
-  Watch-item for the next deep-read: whether their sub-Poisson
-  concentration claims on \(M\) are word-uniform (quenched-adjacent)
-  or ensemble-level only.
-- Cheng–Wan (SIAM JC 2007, DLP-hardness) noted as wrong-kind, not a
-  polarity neighbor.
+- [VERIFIED] Zhu–Wan arXiv:1101.0289 Thm 1.1 (HTML/PDF): \(M_H(k,b)\) counts
+  \(k\)-subset **sums** of multiplicative \(H\) of index \(m\); for \(b\neq0\),
+  \[
+  \bigl|M_H(k,b)-\tfrac1q\binom{(q-1)/m}{k}\bigr|
+  \le\tfrac2{\sqrt q}\binom{\sqrt q+k+q/(mp)}{k}.
+  \]
+  Nonvacuous only for \(m\lesssim\sqrt q\) (\(|H|\gtrsim\sqrt q\), Cor 1.2).
+  At prize \(|H|=2^{21}\), \(q=2^{186}\) (index \(\sim2^{165}\)): bound **true
+  but vacuous** (gap \(\le-238\) bits at \(k=2\); worsens in \(k\)). Li–Wan
+  sieve + Jacobi sums do not fail — error scale stays \(\sqrt q\) after
+  \(m\)-cancellation. **[BREAKS]** as transferable safe-side theorem; \(w=1\) only.
+- [VERIFIED] Gottig–Pérez–Privitelli arXiv:2401.06964: joint-\(m\) moment SSP
+  (Thms 3.7, 4.2–4.3, 4.10) for \(D=\mathbb F_q\); §5 image-of-polynomial needs
+  \(\deg\cdot m\) small ⇒ large \(D\). Small \(\mu_{2^v}\): CI/singularity package
+  or \(d_m\)-error **[BREAKS]**. No prize-regime corollary. Extra joint-\(w\) bib:
+  Nguyen PhD 2019; Lai–Marino–Robinson–Wan FFTA 2020 / arXiv:1910.05894.
+- [VERIFIED] R4 — Lai–Wan arXiv:1910.05894 Thm 1: deterministic poly-time
+  decision \(N_k(D,\boldsymbol b,m)>0\) for \(D=\mathrm{im}(x^n)\) or Dickson,
+  fixed \(m\). Large-\(k\) positivity (Thm 10) needs \((mn+1)\sqrt q\le0.013|D|\).
+  Prize \(D=\mu_{2^{21}}\), \(n\sim q/|D|\): LHS \(\sim2^{258}\) vs RHS \(\sim2^{15}\)
+  **[BREAKS]**. Algorithmic existence, not max-fiber upper bounds.
+- [VERIFIED] R4 — Nguyen PhD (UCI 2019, Wan): exact formula for \(N_2(k,(0,0))\)
+  when \(D=\mathbb F_q\) (Thm 2.11); subgroup case cites Zhu–Wan only.
+  **[BREAKS]** for huge-index \(\mu_{2^v}\).
+- [VERIFIED] Chai–Fan ePrint 2026/858: Thm 23 / Cor 28 / Thm 39 sub-Poisson on
+  list size \(M\) are **annealed** (uniform syndrome / high-prob over \((s_1,s_2)\));
+  not word-uniform quenched max-fiber. Phase diagram (Conj 41) is RS-\(M\), not
+  \(V_m\) two-fluid — cite as different RV only. (Prior watch-item closed.)
+- [CONCURRENT / not peer-reviewed prize theorem] rs-mca `slackMCA`: list size
+  reduces to locator fibers (\(=E_\sigma\) shape); char-0 prefix fibers
+  quotient-periodic; for \(p>\exp(Cn\log n/\sigma)\) monomial-prefix FF collisions
+  are quotient-periodic ⇒ polynomial lists at \(\sigma\ge Cn/\log n\) in a
+  quasi-poly \(p\) window. Closest positive neighbor; threshold still far from
+  STARK \((n,p)\). Does **not** close the peer-reviewed [NOT FOUND] below.
+- [NOT FOUND] Any peer-reviewed max-fiber theorem for \(E_w\) on \(\mu_{2^v}\)
+  in the prize regime (huge index, joint \(w\), cryptographic \(\varepsilon^*\)).
+- [VERIFIED] Sivek Thm 2; BGM 2206.05256; DSH venue (prior pass).
+- Cheng–Wan (SIAM JC 2007, DLP-hardness) noted as wrong-kind, not a polarity
+  neighbor.

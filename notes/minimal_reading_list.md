@@ -189,8 +189,9 @@ f(4,n)=4\sin^2(\pi/n)\quad(n\text{ even, large})=4\pi^2/n^2\,(1+O(1/n^2)).
 | ePrint [2026/1432](https://eprint.iacr.org/2026/1432) | Tiny MCA past Johnson (\(O(1/n)\) in radius) |
 | ePrint [2026/891](https://eprint.iacr.org/2026/891) | Interleaving stability for MCA |
 | ePrint [2025/2051](https://eprint.iacr.org/2025/2051) | Polynomial generators preserve MCA to Johnson |
+| arXiv [2607.10572](https://arxiv.org/abs/2607.10572) (GYXK26) | List counterexample ⇒ MCA lower bound (Lean: `ListToMCA`) |
 
-**Map.** Orthogonal positive-MCA track; cite, don’t duplicate.
+**Map.** Orthogonal positive-MCA track; cite, don’t duplicate. GYXK is the *negative* dual of GCXK.
 
 ---
 
@@ -202,14 +203,19 @@ Items already on the queue that were unchecked, plus concurrent FRI papers and o
 |---|---|---|
 | S-two whitepaper [2026/532](https://eprint.iacr.org/2026/532) **App. A.5** | Formal Conjectures 1–2: prime-field list/line-decodability up to Elias radius; cites KK/KKH | Same *hope* about prime fields; **no** energy identity / \(V_m\) / BabyBear birthday |
 | Fenzi–Sanso [2025/2197](https://eprint.iacr.org/2025/2197) | Extension-code list-size ⇒ ~10-bit soundness cut for BabyBear/Goldilocks/KoalaBear | Practical stakes for small fields; **not** admissibility arithmetic |
-| Chai–Fan [2026/858](https://eprint.iacr.org/2026/858) | Half-threshold CA above Johnson; **Poisson/sub-Poisson** moments of *list size* \(M\) | Formula-adjacent Poisson language on a **different** random variable (not \(V_m\)) |
+| Chai–Fan [2026/858](https://eprint.iacr.org/2026/858) | Half-threshold CA above Johnson; **Poisson/sub-Poisson** moments of *list size* \(M\) | **Annealed** \(M\) (Thm 23/39), not quenched \(E_w\) max-fiber; different RV from \(V_m\) |
 | Action–Orbit FRI [2026/861](https://eprint.iacr.org/2026/861) | Cyclic-domain orbit symmetry ⇒ \(O(1)/\|F\|\) FRI commit soundness; mentions BabyBear/Goldilocks deployment | Uses \(\mu_n\) structure for *bad-challenge orbits*, not additive energy of \(\mu_s\) |
+| Zhu–Wan [arXiv:1101.0289](https://arxiv.org/abs/1101.0289) | \(e_1\)-fiber asymptotics for multiplicative \(H\); Thm 1.1 | Nonvacuous only \(\|H\|\gtrsim\sqrt q\); **vacuous** at prize huge index |
+| Gottig–Pérez–Privitelli [arXiv:2401.06964](https://arxiv.org/abs/2401.06964) | Joint-\(m\) moment SSP via diagonal varieties | \(D=\mathbb F_q\) (or large image); small \(\mu_{2^v}\) **breaks** |
+| Lai–Wan [arXiv:1910.05894](https://arxiv.org/abs/1910.05894) / FFTA 2020 | Poly-time decision \(N>0\) for monomial/Dickson images, fixed \(m\) | Thm 10 needs \(\|D\|\gtrsim n\sqrt q\); prize \(D\) **breaks**; not max-fiber |
+| Nguyen PhD 2019 (UCI) | Exact \(N_2\) for \(D=\mathbb F_q\); Li–Wan sieve | Full-field only; subgroup cites Zhu–Wan |
+| rs-mca `slackMCA` (concurrent draft) | Locator fibers \(=\) list size; Galois-amplified monomial-prefix poly lists for huge \(p\) | Same object shape; threshold \(\exp(Cn\log n/\sigma)\) ≠ STARK; not a peer-reviewed close |
 | Haböck–Levit–Papini Circle STARKs [2024/278](https://eprint.iacr.org/2024/278) | M31 circle FFT / FRI; (M31⁴, …, 248) admissibility instance already in BCHKS | Domain change; BCHKS already records Mersenne admissibility |
 | ArkLib / DeltaStar research map (Lean census) | Explicit 2-power Lam–Leung + antipodal decomposition for *vanishing-sum census* attacks | **Closest narrative twin** to our condensate bookkeeping; no Poisson gas / \(E^+=3s^2-3s+24s\cdot V_4\) |
 
 **Formula absence (STARK lane).** No ePrint surveyed states \(E^+(\mu_s)=3s^2-3s+24s\cdot V_4\), \(V_m\sim\mathrm{Poisson}(s^{m-1}/(m!\,p))\), or \(\mathbb{E}_p[T_{\mathrm{acc}}]\sim s^4/p\). Closest formula cousins live in additive combinatorics (Konyagin/MRSS upper bounds on \(E^+(\Gamma)\); KKH resultant/norm for *injectivity* of \(r\)-sums when \(p>s^{s/2}\)), not as average accidental-energy laws.
 
-**Map.** Import orbit-counting (861) and half-threshold CA (858) for protocol context; treat DeltaStar Lam–Leung as concurrent Lean priority (cite, align condensate language); keep our novelty claim on two-fluid + empirical BabyBear admissibility.
+**Map.** Import orbit-counting (861) and half-threshold CA (858) for protocol context; treat DeltaStar Lam–Leung as concurrent Lean priority (cite, align condensate language); keep our novelty claim on two-fluid + empirical BabyBear admissibility. Zhu–Wan / GPP / Lai–Wan / Nguyen are polarity neighbors that **break or vacate** at huge-index \(\mu_{2^v}\); rs-mca locator-fiber draft is the closest concurrent positive shape (watch, not a close).
 
 ---
 
