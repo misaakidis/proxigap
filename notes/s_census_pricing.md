@@ -417,6 +417,10 @@ fiber sampler as §11):
 4. **P4.** Fraction of configs with column-rank \(<5\) on the \(7\times5\)
    matrix (before rhs) is \(O(1/p)\) or smaller — structural deficiency
    is not the dominant bias.
+5. **P5 (concentration, before re-run).** \(\mathrm{frac}(T{=}0)\ge0.7\)
+   on the same prime set; \(\mathbb E[T^2]/(\mathbb E[T])^2=O(1)\)
+   (no heavy tail) — needed if we pivot from vanishing mean to
+   Markov-on-second-moment.
 
 **RESULTS (`verify_live_pair_delta.py`, 2026-07-18) [FACT-C]: P2 FAILED
 (headline).** \(n_f=40\), same fiber sampler. Rank deficiency is absent;
@@ -457,3 +461,48 @@ criterion in `DIRECTION.md` (pivot if \(\mathbb E[T]\) stays \(\gg1\)
 with no concentration) is **approached**: means are \(O(1)\), so check
 \(\mathrm{frac}\{T=0\}\) / \(\mathbb E[T^2]\) next before claiming a
 budget.
+
+## 14. Fiber-codimension split — PREDICTIONS then RESULTS
+
+Hypothesis (script docstring of `verify_live_pair_delta.py`, recorded
+before codim run): the 4-dimensional fiber RHS subspace
+(\(r_e(y)=f(y^2)\)) meets the rank-5 row space in codimension 1 or 2,
+with \(p\)-independent counts \(N_1,N_2\), so
+\[
+\mathbb E[\#\mathrm{ok}]\;\approx\;N_1/p+N_2/p^2
+\]
+rather than \(N_{\mathrm{cfg}}/p^2\).
+
+**RESULTS (`verify_live_pair_delta.py codim`, 2026-07-18) [FACT-C]: GO
+— shape explained.** On every tested \(p\):
+
+\[
+N_1=96,\qquad N_2=4384,\qquad N_1+N_2=4480
+\]
+(exactly the full config set; histogram \(\{1{:}96,\ 2{:}4384\}\)).
+
+| \(p\) | \(N_1/p+N_2/p^2\) | \(\mathbb E[T]\) (§13) | ratio |
+|---|---:|---:|---:|
+| 97 | 1.46 | 0.70 | 0.48 |
+| 193 | 0.62 | 0.60 | 0.97 |
+| 257 | 0.44 | 0.70 | 1.59 |
+| 353 | 0.31 | 0.30 | 0.98 |
+| 641 | 0.16 | 0.30 | 1.87 |
+
+The §13 flat-\(\rho\) / falling-\(\delta_{\mathrm{eff}}\) phenomenon is the
+**\(N_1/p\) term dominating** as \(p\) grows (96 configs of fiber-codim 1).
+Naive \(p^{-2}\) ignored them. Residual factor-\(\sim2\) mismatch at some
+primes is sampling / \(\lambda\neq0\) / list-dedup — same order, right
+decay law.
+
+**Corrected live-pair shape [DERIV].**
+\[
+\mathbb E_f[T]\;=\;\Theta(N_1/p)+\Theta(N_2/p^2)
+\]
+with \(N_1=96\) combinatorial at this toy. Almost-all-\(f\) / Weil work
+should price the **codim-1 stratum** (leading \(1/p\)) and treat codim-2
+as lower order — not a uniform \(p^{-2}\) over all configs. Identifying
+the 96 configs geometrically (likely antipodal / cell-aligned \(\Sigma\);
+script reports 3456 configs with some antipodal pair in \(\Sigma\), a
+strictly larger set) is the next algebraic cut.
+

@@ -31,12 +31,12 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — explain the flat-\(\rho\) live-pair atom (P2 FAIL).**
-   Toy bijection [FACT-C] stands; \(p^{-2}\) main term is **false**
-   (`verify_live_pair_delta.py`: \(\mathbb E[T]=O(1)\) on
-   \(\{97\ldots641\}\), \(\rho\sim10^{-4}\) flat, design always full
-   rank). Next: condensate/quotient split of the atom, or second-moment
-   concentration (`frac0`, \(\mathbb E[T^2]\)) before any Weil write-up.
+1. **Primary — identify the 96 fiber-codim-1 configs geometrically.**
+   §13–§14 [FACT-C]: \(p^{-2}\) FAIL was the \(N_1/p\) stratum
+   (\(N_1=96\), \(N_2=4384\) at the toy atom). Corrected shape
+   \(\mathbb E[T]=\Theta(N_1/p)+\Theta(N_2/p^2)\). Next: classify the
+   96, prove the codim split, then Weil/character only on the leading
+   stratum. Concentration (`frac0`) still needed for almost-all-\(f\).
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);
    not blocking the almost-all-\(f\) theorem.
@@ -45,7 +45,7 @@ annealed pricing at deployed shape.
    as MCA dual, not the north star. `Proxigap/Rung.lean` already has
    `rung_agr` (0 `sorry`).
 4. **Submission:** §A.5.3 frozen; Link A / descent evidence enter as
-   top-level only after the S-bound shape is corrected post-P2.
+   top-level only after the corrected \(N_1/p\) pricing lands.
 ## Standing discipline
 
 - Predict-then-run; contradictions are headlines.

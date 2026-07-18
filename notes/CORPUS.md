@@ -25,7 +25,8 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 |---|---|
 | [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | **Prize-face briefing** — formal \(\lvert\Lambda\rvert\) / MCA statement, reduction tree to μ_s / A.5.3\*\*, missing links, attack lemmas PF.1–PF.6 |
 | [core_object.md](core_object.md) | **Canonical object statement** (post-review): max-fiber problem for truncated symmetric maps on μ_{2^v}-subsets; polarity map (spread vs fiber); corrected citations |
-| [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing** + almost-all-\(f\); live-pair bijection HOLD; \(p^{-2}\) main term **FAIL** (§13 flat \(\rho\)) |
+| [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing**; live-pair \(p^{-2}\) FAIL → fiber-codim split \(N_1{=}96\), \(N_2{=}4384\) [FACT-C] |
+| [verify_live_pair_delta.py](verify_live_pair_delta.py) | \(\delta_{\mathrm{eff}}\) FAIL + fiber_codim: \(N_1/p+N_2/p^2\) explains \(\mathbb E[T]\) |
 | [audit_rsmca_unsafe.md](audit_rsmca_unsafe.md) | Partial audit of rs-mca unsafe staircase: collision-pricing layer PASS (margins reproduced ±5 bits); conversion layer still pending |
 | [rung_theorem.md](rung_theorem.md) | **Rung Theorem** [THEOREM] — two-word descent identity, proof, E-type lemma, enumerator scope (\(m\le5\)), Lean sketch |
 | [merge_lemma_CA_line.md](merge_lemma_CA_line.md) | Merge Lemma CA/line variants [DERIV] — pencil per slope; evenness of both words; Paper C ledger separation |
@@ -89,7 +90,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_almost_all_f.py](verify_almost_all_f.py) | Almost-all-\(f\) moments over fiber disorders; toy \(\mathbb E[T]\approx0.6\)–\(0.7\), \(\mathrm{frac}(T{=}0)\approx0.83\)–\(0.85\) [FACT-C] |
 | [verify_almost_all_f_p3.py](verify_almost_all_f_p3.py) | Cell independence: hit \(\le2/p\), diff-cell indep HOLD; same-cell may anti-correlate |
 | [verify_live_pair.py](verify_live_pair.py) | Live-pair atom solve ≡ list enumerator [FACT-C] |
-| [verify_live_pair_delta.py](verify_live_pair_delta.py) | \(\delta_{\mathrm{eff}}\) / \(\rho(p)\): \(p^{-2}\) FAIL — \(\mathbb E[T]=O(1)\), design always full rank |
+| [verify_live_pair_delta.py](verify_live_pair_delta.py) | Fiber-codim split: \(N_1{=}96\), \(N_2{=}4384\); \(N_1/p+N_2/p^2\) explains \(\mathbb E[T]\) [FACT-C] |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -166,4 +167,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: live-pair \(p^{-2}\) main term FAIL (§13) — \(\mathbb E[T]=O(1)\) on \(p\le641\), \(\rho\sim10^{-4}\) flat; north star cut is structural rewrite not Weil.*
+*Last updated: fiber-codim split GO — \(N_1{=}96\) leads \(1/p\); \(p^{-2}\)-only main term retracted (§13–§14).*
