@@ -83,8 +83,10 @@ Johnson is the hinge:
       in total, so any witness U exceeding that coverage must draw the
       rest from γ-families, and a family present at (1−δ)n persistent
       agreement is collinear at every challenge — q ≥ n+1 members
-      [bridging lemma: short, pending — the accounting of partial
-      families topped up by sporadic points needs one careful page]
+      [bridging lemma: PROVED — `bridging_lemma.md` B1/B2; the persistent
+      class is a list of the generator restricted to Z, the sporadic class
+      is challenge-capped by the dichotomy, and scalar lines are handled
+      by the scaling automorphism at the price of one |Λ(𝒞,δ)| factor]
    ⟹ ε_mca ≤ a/|𝔽| above Johnson, by the relation theorem as-is
       (680 Thm. 4.22; the talk's Q&A confirms it holds for all δ, and for
       degree-d curves with dn+1 in place of n+1).
