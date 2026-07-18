@@ -179,6 +179,24 @@ open — the general-order E_w equidistribution (the moment method's uniform
 bound), which is the genuine list kernel. Not closed, but reduced to a
 single well-posed equidistribution statement with its base case proved.
 
+## Next target: Lemma M1 [the concrete attack, lit sweep #7]
+
+The all-order equidistribution is attackable in the PRIZE-SCALE large-subgroup
+regime (n > √p) by CHARACTER SUMS — the √q wall is quantity-dependent: it kills
+the tiny fiber counts X_z ≪ 1 but is negligible on the large moments
+P = C(n,m)²/q^w ≫ √p. Concrete first step:
+
+**Lemma M1 (large regime, r=1, w=2).** On μ_n ⊂ 𝔽_p, n > √p:
+  Σ_z X_z(X_z−1) = C(n,m)(C(n,m)−1)/p² + O(C(n,m)²·n^{O(1)}·p^{−1/2}),
+condensate (fold-invariant) removed, via additive orthogonality on (p_1,p_2)
++ Weil/Gauss on the resulting power-sum exponential sums over μ_n. √q negligible
+(main term ≫ √p). Then: push w up (same expansion), push r → all moments →
+Λ_max via the moment method; small s (reserve boundary) via Mudgal quadratic
+Vinogradov in 𝔽_p (arXiv:2310.02950) + unordered-set conversion + rung
+induction. **Proving M1 closes the large-regime half of BOTH grand challenges
+(the kernels converged).** Owner: list track. See sweep #7
+(`notes/lit_sweep7_energy_powersum_kernel.md`).
+
 ## Status
 
 Factorization theorem and collision separation lemma: [THEOREM, elementary,
