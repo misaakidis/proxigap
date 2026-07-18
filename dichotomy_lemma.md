@@ -143,3 +143,37 @@ of line points, not list mass above the persistent sector).
 Lean targets, in order: Lemma 1 (trivial), Lemma 3 via the existing rung
 trichotomy (`Proxigap/Rung.lean` in progress on the parallel track), Lemma 2
 and Theorem 4 (Finset counting; no new mathematics).
+
+## 7. Exact cluster census at n = 32 (2026-07-18)
+
+`experiments/cluster_census.py` enumerates **every** cluster of size ≥ 6 at
+**every** challenge simultaneously (a 6-subset lies on a degree-<5 curve iff
+an annihilator functional vanishes — affine in γ by Lemma 1 — so the
+C(32,6) = 906192 subsets sweep the whole line exactly). RS[𝔽_p, μ₃₂, 5],
+p ∈ {97, 193}; 12 random/planted lines and 4 structured lines total.
+
+Findings, against the annealed prediction E[N_t] ≈ C(n−|Z|, t)·p^{6−t}:
+
+1. **Random lines sit exactly on the annealed curve** over four orders of
+   magnitude (p = 193: N₈ = 247–269 vs 280 predicted; N₉ = 4–8 vs 3.9;
+   N₁₀₊ = 0 vs 0.046), for both primes. No beyond-annealed cluster appeared
+   in six random lines; across six planted lines the plant reappeared at its
+   challenge with its exact size (spor = 12 at γ* = 17, 6/6) and elevated no
+   other challenge; one background spor-11 cluster appeared once at p = 97
+   (a ~1.5%-per-line event under the annealed law — consistent, noted for
+   honesty).
+2. **The degenerate (all-γ) subset class is itself Poisson-predictable**: a
+   random line needs two vanishing conditions, giving ≈ C(32,6)/p² such
+   subsets (observed 91–108 vs 96 at p = 97; 28–31 vs 24 at p = 193); a
+   scalar line needs one, giving ≈ C(32,6)/p + C(12,6) (observed 10143 vs
+   ≈ 10266 at p = 97; 5480 vs ≈ 5619 at p = 193) — the q-family of
+   Proposition 5(iii) shows up in the enumerator exactly as the structural
+   C(12,6) term plus one-condition Poisson background, all confined to the
+   degenerate class that Inv absorbs. The zero-rich line (|Z| = 8) drops to
+   the C(24,t) background as predicted; the persistent sector creates no
+   sporadic clusters.
+
+This sharpens the open problem to a quantitative form: **N_t ≤ poly ·
+max(1, C(n−|Z|,t)·q^{k+1−t}) off the degenerate class** — i.e. the cluster
+count of a smooth-domain RS line is (conjecturally) the annealed count, with
+all structure quarantined in the exactly-priced degenerate/Inv class.
