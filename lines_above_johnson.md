@@ -332,7 +332,7 @@ lines, an exact census method, a two-lemma bridge whose only inputs are
 the prize's own list challenge and the cluster count, and the precise
 statement of that count.
 
-## Appendix: provenance of the ideas
+## Appendix A: provenance of the ideas
 
 This appendix records where the note's objects came from. It is severable:
 no statement above rests on it, and every result stands as elementary
@@ -389,6 +389,74 @@ identity is the claim). The division of labor was strict: the physics chose
 the ensemble, the decomposition, the observable, and the functional to
 price; the mathematics then had to supply — and in each surviving case did
 supply — an elementary proof or an exact census for the object so chosen.
+
+## Appendix B: why folded and random RS reach capacity while smooth RS is the open case
+
+The lecture notes that the grand challenges are *solved* for folded RS and
+for random evaluation domains, and open precisely for the codes deployed
+systems use. The contrast is not bad luck; it has a one-sentence
+mechanism, and our results are essentially a theory of it: **what decides
+the capacity question is the fate of the evaluation domain's symmetry.**
+
+*What smoothness is.* ℒ is smooth (680 Def. 2.12) if it is a
+multiplicative coset of a subgroup of order 2^v — e.g. μ_{2²¹} inside
+KoalaBear's 𝔽*_p, available because v₂(p−1) = 24. The point of the choice:
+squaring maps μ_{2^v} onto μ_{2^{v−1}} two-to-one with fibers {x,−x},
+giving a tower of halving domains — which is simultaneously the radix-2
+FFT butterfly (O(n log n) encoding) and FRI's folding structure. Smoothness
+is not a convenience; it is the efficiency of the entire RS-based stack.
+
+*Why the same structure obstructs.* A smooth domain is maximally
+algebraically coherent: −1 ∈ ℒ, every element is a 2-power root of unity,
+and roots of unity satisfy characteristic-zero vanishing-sum relations
+(Rédei–de Bruijn–Schoenberg; Lam–Leung; for 2-power order, all such
+relations are antipodal pairings — Sivek). Those relations are the raw
+material of the [KKH26] / Appendix-C constructions: large codeword
+families with symmetric agreement sets, which is why Table 1 row 4 fails
+at δ_min − Θ(1/log n) on smooth domains specifically. In this note's
+terms it is sharper: the persistent sector of a FRI line is supported
+exactly on the antipodal-symmetry locus (Theorem 2), and nothing inside
+the smooth-domain category removes it — coset shifts, monomial twists,
+and the fold itself all commute with x ↦ −x. The symmetry that gives the
+prover the butterfly gives the adversary the structured sublist, and it
+is folding-invariant by construction.
+
+*The three cases as one ledger.*
+
+| Code | Fate of the symmetry | Result | Price |
+|---|---|---|---|
+| Random RS [BGM23, GZ23, AGL24; GG25] | absent — generic points satisfy no relations | list + MCA to capacity, w.h.p. | no FFT; existential (w.h.p.), not certifiable per domain |
+| Folded RS / subspace-design [GR08; CZ25; GG25] | consumed — internalized into the alphabet | list + MCA to capacity, provably | alphabet 𝔽^s, s ≳ 16/η² (680 Thm 4.14): symbol size negates the SNARK gains |
+| Plain RS on smooth ℒ | present and **free** | Johnson provable; capacity − Θ(1/log n) provably broken; between = the prize | the reserve — conjecturally exactly c/log n, the price of per-symbol FFT addressability |
+
+Folding is the instructive case: it does not remove the subgroup
+structure, it *welds* each geometric orbit (x, ωx, …, ω^{s−1}x) into one
+symbol, so that a single agreement imposes s simultaneous constraints
+along exactly the orbit an attack would use to scatter half-agreements.
+Technically this is the subspace-design property (680 Def. 2.16,
+Thm 2.18): the linear-algebraic decoder confines the whole list to an
+affine subspace of dimension O(1/η) — which is also *why* these codes get
+line decodability specifically: a decoder whose output is a subspace
+produces Def. 4.21's collinear witnesses natively, while plain-RS
+arguments below Johnson are Guruswami–Sudan-combinatorial and stop at the
+Johnson radius. And "just fold the smooth code" is legal — it is FRS over
+smooth ℒ — but reaching within η = 1/log n of capacity costs symbols of
+log²n field elements, and the lecture reports the calculation: the
+alphabet blow-up cancels the distance gain, with recent evidence it is
+inherent to folding.
+
+So the answer to "why them and not us": capacity needs the domain
+symmetry either absent or consumed, and plain smooth RS is the unique
+configuration where it is present and free — because the protocol needs
+it free: FRI reads individual symbols and folds along the very fibers the
+symmetry defines. The audited floor and cliff (§6) are that statement
+priced; whether the price is *exactly* the structured sublist's entropy —
+i.e. whether everything between Johnson and the floor is safe — is the
+open kernel. One nuance worth keeping: random RS shows the obstruction is
+not the polynomial structure of RS but solely the arithmetic of the
+evaluation set, which is why the prize is well-posed as a question about
+the one maximally structured ℒ that every deployed system actually
+chooses — for reasons the adversary gets to share.
 
 ## References (compact)
 
