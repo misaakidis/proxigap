@@ -789,6 +789,105 @@ theorem mcaErrorLE_of_lineKernel_main (C : Submodule F (ι → F))
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
     exact_mod_cast Nat.le_succ _
 
+/-! ### The annealed benchmark (`bridging_lemma.md` B8 core) -/
+
+omit [Field F] in
+/-- Words agreeing with a fixed `u` on a fixed set `T` form the box that
+pins the `T`-coordinates and frees the rest; there are exactly
+`q^{n − |T|}` of them. -/
+theorem card_agreeOn_eq (u : ι → F) (T : Finset ι) :
+    (univ.filter fun g : ι → F => ∀ i ∈ T, g i = u i).card
+      = Fintype.card F ^ (Fintype.card ι - T.card) := by
+  classical
+  have hset : (univ.filter fun g : ι → F => ∀ i ∈ T, g i = u i)
+      = Fintype.piFinset (fun i => if i ∈ T then {u i} else univ) := by
+    ext g
+    simp only [mem_filter, mem_univ, true_and, Fintype.mem_piFinset]
+    constructor
+    · intro h i
+      by_cases hi : i ∈ T
+      · simp [hi, h i hi]
+      · simp [hi]
+    · intro h i hi
+      have hgi := h i
+      simp only [hi, if_true, mem_singleton] at hgi
+      exact hgi
+  rw [hset, Fintype.card_piFinset]
+  have hcard : ∀ i : ι, #(if i ∈ T then ({u i} : Finset F) else univ)
+      = Fintype.card F ^ (if i ∈ T then 0 else 1) := by
+    intro i; split <;> simp
+  rw [Finset.prod_congr rfl (fun i _ => hcard i), Finset.prod_pow_eq_pow_sum]
+  congr 1
+  rw [Finset.sum_ite, Finset.sum_const_zero, zero_add, Finset.sum_const,
+    smul_eq_mul, mul_one]
+  have h := (univ : Finset ι).card_filter_add_card_filter_not (fun i => i ∈ T)
+  have hT : (univ.filter fun i => i ∈ T) = T := by ext i; simp
+  rw [hT, Finset.card_univ] at h
+  omega
+
+omit [Field F] in
+/-- **The annealed benchmark** (`bridging_lemma.md` B8, core count): the
+number of words agreeing with a fixed `u` on at least `m` coordinates is at
+most `C(n, m)·q^{n−m}` — every such word contains an `m`-subset of its
+agreement set, and the box on any such subset has `q^{n−m}` words. -/
+theorem card_agree_ge_le (u : ι → F) (m : ℕ) :
+    (univ.filter fun g : ι → F =>
+        m ≤ (univ.filter fun i => g i = u i).card).card
+      ≤ (Fintype.card ι).choose m * Fintype.card F ^ (Fintype.card ι - m) := by
+  classical
+  set big := univ.filter fun g : ι → F =>
+      m ≤ (univ.filter fun i => g i = u i).card with hbig
+  set fam := (univ : Finset ι).powersetCard m with hfam
+  have hcover : big ⊆ fam.biUnion
+      fun T => univ.filter fun g : ι → F => ∀ i ∈ T, g i = u i := by
+    intro g hg
+    have hge : m ≤ (univ.filter fun i => g i = u i).card :=
+      (mem_filter.mp hg).2
+    obtain ⟨T, hTsub, hTcard⟩ :=
+      exists_subset_card_eq hge
+    refine mem_biUnion.mpr ⟨T, ?_, ?_⟩
+    · exact mem_powersetCard.mpr ⟨subset_univ _, hTcard⟩
+    · exact mem_filter.mpr ⟨mem_univ _, fun i hi =>
+        (mem_filter.mp (hTsub hi)).2⟩
+  calc big.card
+      ≤ (fam.biUnion fun T =>
+          univ.filter fun g : ι → F => ∀ i ∈ T, g i = u i).card :=
+        card_le_card hcover
+    _ ≤ ∑ T ∈ fam, (univ.filter fun g : ι → F => ∀ i ∈ T, g i = u i).card :=
+        card_biUnion_le
+    _ = ∑ T ∈ fam, Fintype.card F ^ (Fintype.card ι - m) := by
+        refine Finset.sum_congr rfl fun T hT => ?_
+        rw [card_agreeOn_eq, (mem_powersetCard.mp hT).2]
+    _ = fam.card * Fintype.card F ^ (Fintype.card ι - m) := by
+        rw [Finset.sum_const, smul_eq_mul]
+    _ = (Fintype.card ι).choose m * Fintype.card F ^ (Fintype.card ι - m) := by
+        rw [hfam, card_powersetCard, card_univ]
+
+/-- **B8 connector**: for a FIXED codeword `c` and FIXED nonzero challenge
+`γ`, the generators `f₂` making `c` a `(t+1)`-cluster at `γ` are exactly
+the words agreeing with `(c − f₁)·γ⁻¹` on `≥ t+1` coordinates.  So their
+count is at most the annealed benchmark `C(n, t+1)·q^{n−t−1}`
+(`card_agree_ge_le`).  Summed over `c ∈ 𝒞` and `γ ≠ 0` and divided by the
+`q^n` generators, this is the half-quenched moment: for every base word,
+the expected off-`γ=0` cluster count is `≤ C(n,t+1)·q^{k−t}`. -/
+theorem card_generators_cluster_le (f₁ c : ι → F) (γ : F) (hγ : γ ≠ 0)
+    (t : ℕ) :
+    (univ.filter fun f₂ : ι → F => t + 1 ≤ sporAgr f₁ f₂ γ c).card
+      ≤ (Fintype.card ι).choose (t + 1)
+          * Fintype.card F ^ (Fintype.card ι - (t + 1)) := by
+  classical
+  refine le_trans (card_le_card ?_)
+    (card_agree_ge_le (fun i => (c i - f₁ i) * γ⁻¹) (t + 1))
+  intro f₂ hf₂
+  have hspor : t + 1 ≤ sporAgr f₁ f₂ γ c := (mem_filter.mp hf₂).2
+  refine mem_filter.mpr ⟨mem_univ _, le_trans hspor (card_le_card ?_)⟩
+  intro i hi
+  have hgi : c i = f₁ i + γ * f₂ i := (mem_filter.mp hi).2
+  refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+  -- f₂ i = (c i − f₁ i)·γ⁻¹
+  have : c i - f₁ i = γ * f₂ i := by rw [hgi]; ring
+  rw [this, mul_comm γ, mul_assoc, mul_inv_cancel₀ hγ, mul_one]
+
 omit [Fintype F] in
 /-- Domination (`bridging_lemma.md` B7), Lean form: on a line whose
 generator has empty zero set, every codeword `(1 − (t+1)/n)`-close to the
@@ -810,6 +909,8 @@ theorem cluster_of_close_zeroFree {C : Set (ι → F)} {t : ℕ}
   exact le_trans hagr this
 
 end Proxigap
+
+
 
 
 

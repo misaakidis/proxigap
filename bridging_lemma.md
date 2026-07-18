@@ -13,8 +13,10 @@ only — B1 with sharp constants, B3's composite, B2 in a strengthened
 MCA-endpoint form (scalar lines ≤ 1/|𝔽|, no list hypothesis), B4
 (slope extraction, intersection cap, concentration), B5 (same-challenge
 cap, triple rigidity — RS instance via `RSCode_agreement_le`), B7, B10
-(translation invariance; up-to-translation kernel).  Prose-only: B6
-(narrative), B8 (half-quenched moment), B9 (two-tier decomposition).*
+(translation invariance; up-to-translation kernel), and the B8 core (the
+annealed benchmark `card_agree_ge_le : #{g : agr(g,u) ≥ m} ≤ C(n,m)q^{n−m}`
+and the per-(c,γ) generator count `card_generators_cluster_le`).
+Prose-only: B6 (narrative), B8's outer Fubini sum, B9 (two-tier).*
 
 ## Setting
 
