@@ -1,4 +1,4 @@
-# Lines above the Johnson bound: a dichotomy, a census, and a reduction of mutual correlated agreement to a cluster count
+# Lines above the Johnson bound: a dichotomy, a census, and a reduction of mutual correlated agreement to a line-decodability count
 
 *Draft note, 2026-07-18. Prepared for the audience of "Open Problems in List
 Decoding and Correlated Agreement" (Arnon–Boneh–Fenzi, ePrint 2026/680) and
@@ -26,7 +26,8 @@ challenges simultaneously) finds, at small scale, that the sporadic
 population matches the annealed count over four orders of magnitude, with
 all structure confined to a Poisson-priced degenerate class [exhaustive
 small-scale computation]; (iii) a counting lemma converts a bound on the
-sporadic *cluster count* N_t, together with a list bound at radius δ + t/n,
+count of non-collinear proximate codewords (the *cluster count* N_t),
+together with a list bound at radius δ + t/n,
 into (δ, α, (n+1)/q)-line decodability, hence into
 ε_mca(𝒞,δ) ≤ (N̄·⌊n/(t+1)⌋ + n·L̄ + 1)/q at any δ, with the relation
 mechanism proved rather than assumed, and scalar lines costing only 1/q
@@ -88,6 +89,27 @@ Contributions, each elementary once stated:
   the MCA grand challenge, given the list grand challenge as the other
   input.
 
+## Terminology (680 / GG25 / Haböck alignment)
+
+Per the repository policy (`map_680.md`) the academic defaults govern the
+framing; this note keeps a few working shorthands, mapped here. External prose
+should use the left column.
+
+| 680 / GG25 / Haböck default | Working shorthand below |
+|---|---|
+| **line-decodable** (δ, α, β) (680 Def. 4.21 = GG25 Def. 3.1); the count α of **non-collinear proximate codewords** under U | *cluster count* N_t; *sporadic* codewords |
+| **agreement set S** ((S, δ)-close, 680 Def. 4.3); zeros Z of f₂ when literal | *persistent sector*; *adversarial Z* |
+| ε_mca, ε_ca, ε_pg (Defs. 4.1/4.3) | — (ε_ll retired; not used here) |
+| **average** / first–second moment (Eli57 Lem. 3.7–3.8; DG25 Lem. 4.20) | *annealed* (kept — tied to the first moment) |
+| **worst-case** / for every fixed word or subset | *quenched* (Appendix A only, as provenance) |
+| **structured sublist** vs **generic remainder** | *two-fluid* / condensate / gas (Appendix A/B, as provenance) |
+| **reserve** ≈ H₂(ρ)/log₂ q (the gap capacity − δ\*) | *floor* / *cliff* = the audited unsafe radius and its sharp transition — distinct objects, kept |
+| **interleaving / fold / IRS** (680 Def. 2.13) | *fold*, *rung* |
+| excess agreement e₂ := m₂ − k of f₂ with 𝒞 | e₂ (kept) |
+
+N_t, S/Z, and *fold* are used as defined symbols below; the left column is the
+framing a 680 reader should carry.
+
 ## 2. Preliminaries
 
 𝒞 = RS[𝔽,ℒ,k] ⊆ 𝔽ⁿ, q = |𝔽|, n = |ℒ|, rate ρ = k/n; ℒ smooth (680
@@ -143,9 +165,11 @@ challenges only. And a word with no antipodal symmetry has no persistent
 sector at all: whatever danger it poses must cluster, and clustering is
 what §5 measures and §7 poses.
 
-## 4. The bridge: from cluster counts to MCA [proved]
+## 4. The bridge: from the line-decodability count to MCA [proved]
 
-Define the **cluster count** and the **persistent list** of a line:
+Define the **line-decodability count** (the non-collinear proximate codewords
+under U; local shorthand: *cluster count*) and the **agreement-set list**
+(local: *persistent list*) of a line:
 
   N_t := #{c ∈ 𝒞 : ∃γ, spor_γ(c) ≥ t},
   L_pers(θ) := #{c : P(c) ≥ θ}  (= 0 if |Z| < θ; ≤ |Λ(𝒞, 1−θ/n, f₁)|).
@@ -271,8 +295,21 @@ capacity — and the failure margin moves ≈ 31.2 bits per single agreement
 step, so the transition completes within ~1.5 steps of 1/n. Design
 reading: past that floor, no affordable spot-check, sample, or alphabet
 budget converts into radius; budget buys security margin at fixed δ. On
-the two-fluid conjecture the Ω(1/log n) necessity is also sufficient with
+the structured-plus-generic conjecture the Ω(1/log n) necessity is also sufficient with
 constant ≈ 0.68 calibrated at the audited point [conj].
+
+## 6½. Two independent challenges (list ≠ MCA)
+
+680 poses two independent grand challenges (Boneh).  The bridge above reduces
+the MCA challenge to the LIST challenge at radius δ+t/n plus the cluster count
+N̄ — one-way and sufficient, not an equivalence.  The list object Λ_max (max
+fiber of E_w, a single-word list) and the line object N_t are related by B7
+(N_t ≥ single-word list at reduced radius), NOT equal; and B2/B2⁺/B8/B10 make
+the N_t→ε_mca reduction loose (near-code generators carry N_t ≈ q yet are
+MCA-harmless).  So MCA can be attacked on the moderate-distance structured
+middle band alone, without resolving the list challenge — which stays open on
+its own terms in the interior band (`objects.md` "two grand challenges are
+independent"; `notes/lit_sweep5_list_interior_maxfiber.md`).
 
 ## 7. The open problem
 
@@ -317,7 +354,7 @@ floor, whose base-field structured words carry lists ≥ 2⁵⁸ at agreements
 where A_𝔽 ≪ 1 — and by the domination lemma those lists are cluster
 populations of extension-field lines. The subfield max absorbs them (the
 floor count is exactly A_p(t)/p at the audited point), and it is the
-two-fluid correction applied to our own object: structured populations =
+structured-vs-generic correction applied to our own object: structured populations =
 subfield-annealed populations. The single-field census supports the
 𝔹 = 𝔽 term; a two-tier census (base-field words, extension challenges;
 `experiments/two_tier_census.py`) confirms the second tier in vitro: over
@@ -414,7 +451,7 @@ The "log" is just the base-conversion between base-2 entropy and base-q
 resolution; the reserve is Θ(1/log q), which is Θ(1/log n) precisely because
 the KKH/prize regime uses fields polynomial in n.  Numerically for KoalaBear
 (ρ = ½, q = 2³¹): H₂(½)/log₂ q = 1/31 = 0.03227, versus the audited reserve
-0.03217 — three-digit agreement.  So the two-fluid constant is a closed form,
+0.03217 — three-digit agreement.  So the structured-plus-generic constant is a closed form,
 not a calibration:
 
   **c = H₂(ρ)·log₂ n / log₂ q = 0.6777** (KoalaBear), vs 0.6756 audited.
@@ -457,6 +494,38 @@ perfectly, and the shortfall is precisely the Θ(1/η) the design bound pays.
 Our formula gives the optimistic floor on the alphabet cost; the distance to
 Thm 4.14 measures the inherent inefficiency.
 
+## 7.6. A sharper kernel map: the residual is a structured middle band [B2⁺ proposed]
+
+Post-B10 the kernel lives on coset-leader lines. Partitioning those by the
+generator f₂'s distance to the code splits them by *complementary tools*, and
+the genuine residual is smaller than "all coset-leader lines":
+
+- **Scalar generators** (f₂ ∈ 𝔽·f₁): Lemma B2 — ε_mca ≤ 1/q unconditionally
+  (scaling automorphism). [proved]
+- **Near-code generators** (large excess agreement e₂ = m₂ − k, i.e. small
+  w := n − m₂ = dist(f₂,𝒞)·n): **Lemma B2⁺** [proposed, elementary] —
+  ε_mca = 0 at proximity loss w/n. *Sketch:* translate f₂ by its near codeword
+  v (B10 invariance) to f₂ − v = e, wt(e) = w; if a line point is (S,δ)-close
+  to c then on S′ := S ∖ supp(e) (|S′| ≥ (1 − δ − w/n)n) both f₁ = c and
+  f₂ = v exactly, so the generators are (S′, δ + w/n)-close with the *same*
+  set — no exceptional challenge. B11 is the proximity-loss companion to B2;
+  it needs a two-radius mcaBadFrac (the repo's is single-δ; the (δ, δ+w/n)
+  shape already exists for CA in `Proxigap/ProximityGap.lean`).
+- **Far / generic generators** (small e₂ = O(log_q n)): Lemma B8 — for all but
+  a q^{−s} fraction, the line-decodability count is the base word's list plus
+  average slack, i.e. annealed to the reserve. [proved]
+
+B2 and B2⁺ discharge the two ends (scalar, near-code) by structure; B8
+annealizes the generic end; so the **line-decodability count kernel is needed
+only for generators of *moderate* excess agreement whose agreement set is
+subgroup-structured** — B8's exceptional slice minus its near-maximal-e₂ end —
+not all coset-leader lines. This also dissolves the hardness the certification
+probe (sweep #4) attached to near-code generators: it was an artifact of the
+single-δ tool, which cannot express the proximity-loss escape, not of the MCA
+question. The residual is the worst-case-subset restricted list of §7.5,
+confined to that structured middle band — smaller and better located, still
+open.
+
 ## 8. Epistemic status
 
 Per the lecture's closing request, the discipline is stated explicitly.
@@ -465,7 +534,10 @@ elementary, all machine-verified by exhaustive small-scale computation;
 the underlying folding identity and the below-Johnson list bounds are
 Lean-checked (zero sorry; axioms propext, Classical.choice, Quot.sound;
 `Proxigap/`). [audited]: the §6 floor and cliff. [conj]: the annealed
-cluster bound (§7) and the two-fluid constant. Experiments pre-register
+cluster bound (§7) and the structured-plus-generic constant.
+[proposed]: the near-code companion B2⁺ (§7.6) — elementary, proof sketched,
+not yet formalized (needs a two-radius `mcaBadFrac`; the repo's is single-δ).
+Experiments pre-register
 predictions in file headers; three corrections are on record: the Poisson
 rate of the degenerate class (`dichotomy_lemma.md` §7); the regime of the
 concentration lemma, first misread as closing an above-Johnson case and

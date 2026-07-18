@@ -46,7 +46,7 @@ definitions), PROTOCOL (soundness statements).*
 - B8 (half-quenched moment) [Lean core: `card_agree_ge_le` (annealed benchmark C(n,m)q^{n−m} as a theorem), `card_agreeOn_eq`, `card_generators_cluster_le` (per-(c,γ) generator count ≤ benchmark)]: for every f₁, E_{f₂}[off-zero cluster count] ≤ A(t+1); B7 tight up to annealed slack for all but q^{−s} of generators; kernel = census of the exceptional generator set. (FULLY Lean now: `sum_generators_cluster_le` — Σ over all generators of the off-γ=0 cluster class ≤ |Cs|·(q−1)·A(t+1), the complete half-quenched moment; per-(c,γ) count and benchmark also machine-checked.)
 - B9 (two-tier decomposition, any extension degree) [Lean core: `twotier_components` in `Proxigap/TwoTier.lean` — the componentwise split c₀ = β₁+g₀β₂, cⱼ = gⱼβ₂ over a systematic 𝔹-basis, pure linear-independence]: extension-challenge clusters of base-valued lines = (base cluster) × (generator-list member), affine families; proves the subfield stratification of correction #3. RS collapse (>k ⟹ one slope) is now Lean too: `twotier_collapse` (`Proxigap/TwoTierCollapse.lean`) — two base RS codewords agreeing with the same word on ≥k points are equal, via `RSCode_agreement_le`. B9 fully machine-checked (components + collapse).
 - B3 sharpened (via Lean B2): ε_mca ≤ (N̄⌊n/(t+1)⌋ + nL̄ + 1)/q — the L input is deleted; two inputs only.
-- B11 (near-codeword generator stability) [THEOREM elementary; verified `near_codeword_generator.py`]: f₂ = v+e, v∈𝒞, wt(e)=w ⟹ ε_mca = 0 at proximity loss w/n (pair agrees with (c−γv, v) on S∖supp(e)). Directly handles B8's exceptional set (near-code = large e₂ = small w) — the RIGHT tool there; class-bound kernel needed only in the moderate-distance structured MIDDLE band. [LEAN: `mca_pairAgree_of_near_codeword`, `pairAgreesOn_sdiff_of_near_codeword` in LineDecoding.lean, std axioms].
+- B2⁺ (near-codeword generator stability) [THEOREM elementary; Lean; verified `near_codeword_generator.py`]: f₂ = v+e, v∈𝒞, wt(e)=w ⟹ ε_mca = 0 at proximity loss w/n (pair agrees with (c−γv, v) on S∖supp(e)). Directly handles B8's exceptional set (near-code = large e₂ = small w) — the RIGHT tool there; class-bound kernel needed only in the moderate-distance structured MIDDLE band. [LEAN: `mca_pairAgree_of_near_codeword`, `pairAgreesOn_sdiff_of_near_codeword` in LineDecoding.lean, std axioms].
 - B10 (translation invariance) [Lean]: mcaBadFrac invariant under codeword translation of either word; LineKernel-over-all-lines is UNSUPPLYABLE (near-codeword generators carry a harmless q-family). Translation and the B2 scaling automorphism are INDEPENDENT repairs (neither covers the other's regime); the supply-ready capstone is `mcaErrorLE_of_lineKernel_main`: scalar lines 1/q unconditionally + class bounds at some translate of every non-scalar line — the exact supply target of the conjecture.
 - B11–B13, B14.a–b, B14.i [THEOREM]: weak/seed cluster bounds; relative seeds; line-meets-code ⇒ \(N_t=1\).
 - B15–B22 [THEOREM]: MDS coset spectrum for \(W\le\tau\) (B21); **B22** \(W=2\Rightarrow N_{k+2}\le 1+\binom{n-2}{k-1}\) (poly if \(k=O(1)\)). Open: constant-rate high-band + \(W>\tau\).
@@ -87,6 +87,42 @@ definitions), PROTOCOL (soundness statements).*
    (B10). Choosing a certify-friendly translate is a *proof strategy* for
    Lean supply; do not elevate the certification game to a third open
    problem co-equal with \(N_t\) or persistent lists.
+
+## The two grand challenges are INDEPENDENT (do not conflate)
+
+680 poses two grand challenges (Boneh lecture); they are independent, and this
+program's bridge relates them in ONE direction only, loosely.
+
+- **LIST challenge** [WORD level]: Λ_max(m) = max_w |Λ(𝒞, 1−m/n, w)| = max fiber
+  of E_w (`notes/core_object.md`) ≤ ε*·q. A property of single words.
+- **MCA challenge** [LINE level]: ε_mca(𝒞, δ) ≤ ε* (680 Def. 4.3). A property of
+  lines {f₁+γf₂}.
+
+Relation is one-way and sufficient-not-necessary: the bridge B1–B3 gives
+ε_mca ≤ (N̄·⌊n/(t+1)⌋ + n·L̄ + 1)/q, consuming the list challenge at radius
+δ+t/n (L̄) AND the cluster count N̄ — so a list bound FEEDS an MCA bound. But:
+
+1. **Λ_max ≠ N_t.** N_t is the LINE cluster count (non-collinear proximates on
+   {f₁+γf₂}); Λ_max is a SINGLE-word list. B7 gives N_t ≥ single-word list at
+   reduced radius (domination), NOT equality. Large N_t ⇎ large Λ_max.
+2. **The N_t→ε_mca reduction is LOOSE (B2/B2⁺/B8/B10 are MCA-only).** A large
+   N_t (or large fiber) need not give a large ε_mca: near-code GENERATORS carry
+   N_t ≈ q yet are MCA-harmless (B2⁺/B10). So MCA can be attacked on a SMALLER
+   target (the moderate-distance structured MIDDLE band), and closing MCA
+   neither resolves nor refutes the list challenge.
+3. **Near-code WORD vs near-code GENERATOR — different objects.** A word within
+   ε of a codeword has list EXACTLY 1 (RS min distance (1−ρ)n+1 > δn in the
+   band) — never a Λ_max counterexample. A near-code GENERATOR f₂ = v+e has huge
+   N_t but B2⁺ makes its line MCA-safe at proximity loss w/n. Do not conflate.
+4. **Both challenges are OPEN in the INTERIOR band** J < δ < capacity −
+   Ω(1/log n), independently. KKH only refutes worst≈average at the BOUNDARY
+   (δ = capacity − Θ(1/log n)), for both. The interior is unproven, not false
+   (lit sweeps #4, #5).
+
+Practical split: LIST via second-moment on E_w fibers
+(`notes/lit_sweep5_list_interior_maxfiber.md`, Lemma L1); MCA on the middle
+band directly (B2⁺/B8 remove the near/far ends). TWO separate theorems — do
+not merge into one statement.
 
 ## Prize focus (direction review 2026-07-18)
 

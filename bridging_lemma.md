@@ -387,6 +387,61 @@ unconditionally, and every non-scalar line needs the class bounds only at
 some codeword translate.  **That hypothesis is the exact supply target of
 the subfield-aware conjecture.**
 
+## Lemma B2⁺ (near-code generators: proximity-loss companion to B2) [PROPOSED, elementary]
+
+*(Naming: the MCA ladder is B1–B10; the numeral "B11" is taken by the
+MDS-coset block below, so this companion to B2 is **B2⁺**. It resolves the
+near-generator branch left open in B6, at the cost of a proximity loss.)*
+
+**Definitional prerequisite — a two-radius MCA error.** Say 𝒞 has
+ε_mca(𝒞, δ_in → δ_out) ≤ ε if for every line and every U: whenever a line
+point f₁+γf₂ is (S, δ_in)-close to the code, the generators f₁, f₂ are both
+(S′, δ_out)-close on a common S′ ⊆ S — for all but an ε-fraction of γ. The
+repo's `mcaBadFrac` / `MCAErrorLE` is the single-radius case δ_out = δ_in;
+B2⁺ is intrinsically two-radius (the (δ, 2δ)-CA shape already present in
+`Proxigap/ProximityGap.lean`).
+
+**Lemma.** Let f₂ have distance w/n to the code: w := n − m₂ = wt(e), where
+e is a minimal coset leader and v ∈ 𝒞 with f₂ = v + e. Then on every line
+with this generator,
+
+  ε_mca(𝒞, δ → δ + w/n) = 0.
+
+*Proof.* Translate f₂ by its near codeword v (B10 invariance,
+(f₁, f₂) ↦ (f₁, e)); the MCA bad set is unchanged. Fix γ and suppose the
+point f₁ + γe is (S, δ)-close to some c ∈ 𝒞, |S| ≥ (1−δ)n. On
+S′ := S ∖ supp(e), of size |S′| ≥ (1 − δ − w/n)n, we have e = 0, so
+f₁ = f₁ + γe = c there, and e = 0 (the zero codeword) there. Thus both
+generators agree with codewords (c and 0) on the *same* set S′ of size
+≥ (1 − (δ + w/n))n — they are (S′, δ + w/n)-close. This holds for every γ,
+so no challenge is exceptional. ∎
+
+*Reading.* B2⁺ is to near-code generators what B2 is to scalar generators:
+a structural reduction supplying the MCA conclusion directly, here by paying
+dist(f₂, 𝒞) in radius. With the ladder it gives a three-way split of the
+non-degenerate lines by the generator's excess agreement e₂ := m₂ − k:
+
+- **scalar** (f₂ ∈ 𝔽·f₁): B2 — ε_mca ≤ 1/q, no loss;
+- **near-code** (small w, i.e. large e₂): B2⁺ — ε_mca = 0 at loss w/n;
+- **far / generic** (small e₂ = O(log_q n)): B8 — annealed for all but a
+  q^{−s} fraction.
+
+So the class-bound kernel (B1/B3) is needed only for generators of
+*moderate* excess agreement whose agreement set is subgroup-structured — the
+residual middle band, smaller than "all coset-leader lines" (B10). This
+resolves the near-generator branch B6 left open: it was "open" only because
+the single-radius tool cannot express the proximity-loss escape. The
+near-code hardness the certification probe (sweep #4) flagged is a tool
+artifact, not MCA hardness. The loss w/n is small exactly when the generator
+is near the code (the regime where near-code lines matter); for far
+generators w/n ≈ 1−ρ is large and B2⁺ is vacuous — precisely where B8 takes
+over.
+
+*Status.* [PROPOSED] — elementary, proof above; NOT yet formalized. Lean
+needs the two-radius `mcaBadFrac` / `MCAErrorLE` (single-δ at present); the
+(δ, δ+loss) shape mirrors the RVW (δ, 2δ)-CA in
+`Proxigap/ProximityGap.lean`. Cross-ref: `lines_above_johnson.md` §7.6.
+
 ## MDS-coset / seed slices B11–B22
 
 *Namespace:* distinct from MCA ladder B1–B10. **Open:** constant-rate high-band
@@ -846,7 +901,7 @@ part is *almost decodable one level down*.  That is precisely the
 recursion the descent program anticipates, now pinned to a constructible
 target and a 1%-tail measure statement for the generic case.
 
-## B11 (near-codeword generator stability) — the right tool for B8's exceptional set [THEOREM, elementary; verified]
+## B2⁺ (near-codeword generator stability) — the right tool for B8's exceptional set [THEOREM, elementary; verified]
 
 Engaging with lit sweep #4's attack plan revealed that the class-bound
 kernel is the WRONG tool on its own hardest case.  Sweep #4 organizes the
@@ -879,23 +934,23 @@ loss it is 4–6 (≈ the generic baseline 3) — confirming the badness is
 confined to the w error coordinates and vanishes once they are dropped.
 
 **Why this reorganizes the kernel.** B8's exceptional set is exactly the
-near-codeword generators (large e₂ ⟺ small w = n − e₂).  B11 handles them
+near-codeword generators (large e₂ ⟺ small w = n − e₂).  B2⁺ handles them
 directly, at proximity loss (n−e₂)/n — SMALL precisely when e₂ is large.
 So the two tools attack opposite ends:
 
   - **far generators** (small e₂): B8 — cluster count annealed, safe to the
     reserve;
-  - **near generators** (large e₂, small w): B11 — ε_mca = 0 at proximity
+  - **near generators** (large e₂, small w): B2⁺ — ε_mca = 0 at proximity
     loss w/n.
 
 The class-bound kernel (cluster + persistent counts) is needed only in the
 MIDDLE band — generators at moderate distance from the code that are also
-structured.  B11 removes the near end that the certification probe had
+structured.  B2⁺ removes the near end that the certification probe had
 flagged as class-bound-hard, and shows that hardness was an artifact of the
 tool, not of the MCA question.  Honest open question: whether the far
 (B8) and near (B11) regimes meet, or leave a genuine moderate-distance
 structured middle band — that band, not "all leader lines," is the true
-residual kernel.  B11 is elementary and Lean-able (a proximity-loss
+residual kernel.  B2⁺ is elementary and Lean-able (a proximity-loss
 companion to B2); the proximity-loss MCA scaffold is the only new
 definition it needs.
 

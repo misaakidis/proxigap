@@ -956,10 +956,10 @@ theorem cluster_of_close_zeroFree {C : Set (ι → F)} {t : ℕ}
     simp
   exact le_trans hagr this
 
-/-! ### B11: near-codeword generator stability (proximity-loss form) -/
+/-! ### B2⁺: near-codeword generator stability (proximity-loss form) -/
 
 omit [Fintype ι] [Fintype F] [DecidableEq F] in
-/-- Core of B11: where the generator agrees with a codeword `v` — i.e.
+/-- Core of B2⁺: where the generator agrees with a codeword `v` — i.e.
 `f₂ = v` off a set `E` — a codeword agreement of the line point
 `f₁ + γ·f₂` on `S` upgrades to a PAIR agreement of `(f₁, f₂)` with the
 codeword pair `(c − γ·v, v)` on `S ∖ E`.  Distance-to-code is invariant
@@ -983,7 +983,7 @@ theorem pairAgreesOn_sdiff_of_near_codeword (C : Submodule F (ι → F))
   simpa [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] using h1
 
 omit [Fintype F] [DecidableEq F] in
-/-- **B11 (near-codeword generator stability).**  If the generator agrees
+/-- **B2⁺ (near-codeword generator stability).**  If the generator agrees
 with a codeword off a set `E` of size `w`, then at proximity loss `w/n`
 no challenge is MCA-bad: every codeword agreement of `f₁ + γ·f₂` on a set
 `S` with `(1−δ)·n ≤ |S|` yields a pair agreement of `(f₁, f₂)` on a set of
