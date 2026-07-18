@@ -981,6 +981,56 @@ live fraction \(1-O(1/p)\) as in §22.)
 **Next.** Prove \(a(p)=0\) for all large \(p\), or accept empirical freeze
 and move to almost-all-\(f\) Markov at the lift.
 
+## 26. Almost-all-\(f\) at the lift — PREDICTIONS
+(before `verify_almost_all_f_lift32.py`)
+
+At \(p\ge673\), \(N_1=N_{1,4}=6528\). Sample fiber disorders \(r=f(x^4)\);
+\(T=\#\) live atom hits on the N1₄ dictionary.
+
+1. **P1.** \(\mathbb E[T]\approx 6528/p\) (leading); refine
+   \(6528(p-1)/p^{2}\) if λ-cut matches the toy.
+2. **P2.** \(\mathrm{frac}(T{=}0)\) rises with \(p\) and is
+   \(\ge 1-O(\mathbb E[T])\) (Markov-compatible).
+3. **P3.** \(\mathbb E[T^{2}]/\mathbb E[T]=O(1)\) (block/cofire structure,
+   not Poisson of 6528 independent indicators).
+4. **P4.** Same shape at \(p\in\{673,769\}\); at \(p{=}641\) use
+   \(N_1{=}6912\) (includes A-live2).
+
+**RESULTS (`verify_almost_all_f_lift32.py`, 2026-07-18) [FACT-C]:
+P1 HOLD; P2 FAIL (headline); P3 HOLD.**
+
+| \(p\) | \(n_f\) | \(\mathbb E[T]\) | \(6528/p\) | \(\mathrm{frac0}\) | \(\mathbb E[T^2]/\mathbb E[T]\) | \(T\) support |
+|---|---:|---:|---:|---:|---:|---|
+| 673 | 60 | 9.27 | 9.70 | 0.083 | 13.4 | \(4\mathbb Z\cap[0,24]\) |
+| 769 | 60 | 9.73 | 8.49 | 0.067 | 12.9 | \(4\mathbb Z\cap[0,28]\) |
+
+**P2 FAIL.** At these primes \(\mathbb E[T]\sim10\), so typical fibers are
+*unsafe*; \(\mathrm{frac0}\) is small and does not rise from 673→769.
+Markov \(P(T\ge1)\le\mathbb E[T]\) is vacuous here. Useful almost-all
+needs \(\mathbb E[T]\ll1\), i.e. cryptographic \(p\gg6528\) (or at least
+\(p\gtrsim 6528/4\) for a block-4 Markov).
+
+**P3 HOLD.** \(T\in4\mathbb Z\) always in the sample; the ratio
+\(\mathbb E[T^2]/\mathbb E[T]\approx13\) matches \(\sim12\) independent
+size-4 blocks (toy had 12 antipodal orbits), not 6528 free Bernoullis
+(\(T\) would then have ratio \(\sim\mathbb E[T]\) with
+\(\mathbb E[T^2]/\mathbb E[T]^2\approx1+1/\mu\), but the lattice-4
+constraint is the structural win).
+
+**Corrected almost-all statement [DERIV].** Conditional on the §25
+freeze \(N_1=6528\) for \(p\ge673\),
+\[
+\mathbb E_f[T]\;\sim\;\frac{6528}{p},\qquad
+\mathbb P(T\ge1)\;\le\;\frac{\mathbb E[T]}{4}\;\sim\;\frac{1632}{p}
+\]
+(using \(T\in4\mathbb Z_{\ge0}\)). This is \(o(1)\) as soon as
+\(p\to\infty\) — the theorem is asymptotic, not a claim at 10-bit primes.
+
+**Next.** (i) Prove block size 4 / orbit count at the lift (close P3);
+(ii) all-\(p\) \(a(p)=0\); (iii) write the almost-all-\(f\) theorem with
+explicit exceptional fraction \(O(1/p)\).
+
+
 
 
 

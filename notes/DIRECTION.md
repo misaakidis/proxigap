@@ -31,11 +31,11 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — prove \(a(p)=0\) for all large \(p\), or ship almost-all-\(f\).**
-   §25 [FACT-C]: A-live2 vanishes at \(p\in\{673,769\}\); then
-   \(N_1(32)=6528=N_{1,4}\) exactly and \(\mathbb E[T]\sim6528/p\to0\).
-   Residual Boolean for one-mid A-live2 still OPEN. Next: all-\(p\)
-   vanishing proof, or Markov almost-all at the lift with the freeze.
+1. **Primary — close lift blocks + write almost-all-\(f\) theorem.**
+   §25 freeze \(N_1=6528\) for \(p\ge673\) [FACT-C]. §26: \(\mathbb E[T]\sim6528/p\)
+   HOLD; \(\mathrm{frac0}\) FAIL at 10-bit \(p\) (mean \(\sim10\)); \(T\in4\mathbb Z\)
+   HOLD. Almost-all is asymptotic: \(P(T\ge1)\le\mathbb E[T]/4\sim1632/p\).
+   Next: prove block-4 at lift; optional all-\(p\) \(a(p)=0\).
 
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);
