@@ -147,3 +147,40 @@ staircase's one remaining theorem is therefore precisely:
 a \(g\)-scale collision count of exactly the prefix-floor shape the
 audited v13 entropy calculus handles — with the threshold now *derived*
 from the E-lemma rather than assumed. [OPEN: prove the priced bound.]
+
+
+## 7. No-go for annealed pricing; the almost-all-f reformulation
+*(2026-07-18, from the attempted proof of the §6 priced bound)*
+
+**No-go lemma [DERIV].** At deployed shape (\(h=m=2^{20}\),
+\(s_0=g+2=67473\)), every word-independent (union/anchor/annealed)
+bound on \(T(s_0)=\#\{(q_0,q_1):S\ge s_0\}\) is vacuous:
+\(s_0<m\) makes the \(S\)-system underdetermined, giving
+\(T\le\binom h{s_0}2^{s_0}p^{m-s_0}\approx2^{3.1\times10^7}\) against
+a \(2^{58}\) budget; adding the E-point conditions
+(\(2e+s\ge a\Rightarrow\) overdetermined by \(g{+}1\)) still leaves a
+pattern count \(\approx2^{1.3\times10^6}\). This is structural: the
+fiber class contains the near-unsafe witnesses, so no word-independent
+argument can separate \(a_0\) from \(a_0{+}1\). **The class-staircase
+theorem is the kernel restricted to the class** — "one theorem away"
+must be read with that weight.
+
+**The tractable weakening [OPEN, next]: almost-all fiber words.**
+Average over the class disorder \(f\) (uniform on
+\(\mathbb F_p^{h/\tau}\)): for a fixed pair, S-conditions at points in
+*distinct* \(f\)-cells are independent over \(f\) (probability
+\(\le2/p\) each), while conditions inside one cell share the value
+\(f(\mathrm{cell})\) and their consistency becomes a *pair-only
+polynomial condition on the coset* — the quotient-locator mechanism of
+rs-mca Paper A, now appearing inside the safe-side S-census, and exactly
+where Weil/coset pricing bites. The moments
+\(\mathbb E_f[T],\ \mathbb E_f[T^2]\) are therefore computable
+exponential-sum counts (the §A.5.3 coincidence machinery is the
+\(T^2\) tool), and concentration would give an
+**almost-all-fiber-words staircase**: all but an explicit \(o(1)\)
+fraction of the class is safe at \(a_0+1\), with the exceptional set
+containing (and hopefully characterized by) the unsafe witnesses.
+Weaker than worst-case-class, but a real theorem plausibly within the
+verified toolkit — and the natural meeting point of the two programs:
+rs-mca's quotient locators price the intra-cell couplings, proxigap's
+resonance calculus prices the pair coincidences in \(\mathbb E_f[T^2]\).
