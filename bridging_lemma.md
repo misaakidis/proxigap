@@ -7,7 +7,9 @@ at p = 17 (data-structure and inequality checks across 33 lines); part B
 non-trivial firing at p = 97, n = 8, where a scalar line forces
 G_max = 97 > bound = 1 and the lemma's prescribed witness (the family
 interpolated from a degenerate subset) covers all 97 challenges. Completes
-the [pending] step of `line_decoding_lens.md` §3. Notation: 680 / GG25.*
+the [pending] step of `line_decoding_lens.md` §3. Notation: 680 / GG25.
+Lean: the coarse composite (kernel → MCA, relation mechanism inline) is
+machine-checked in `Proxigap/LineDecoding.lean`, standard axioms only.*
 
 ## Setting
 
