@@ -31,11 +31,12 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — prove the N1 weight-matching lemma, then price \(1/p\).**
-   §16 [FACT-C]: exact Boolean dictionary for all 96 (AP3+mid-omit+weight
-   rules / opposite-cell+weight pairing). Next: why these force
-   fiber-codim 1; then \(\mathbb E[T]\sim N_1/p\) with error from \(N_2/p^2\).
-   Concentration already improves with \(p\) (`frac0`→0.95 at 641).
+1. **Primary — price \(\mathbb E[T]\sim 96/p+4384/p^{2}\).**
+   §16 dictionary + §17 weight-matching lemma CLOSED: fiber-codim\(=1\)
+   iff \(\langle v_{\mathrm{om}}|_\Sigma,W\rangle=0\) with
+   \(v_{\mathrm{om}}=y\wedge y^{3}\) on the three full cells. Next: stratified
+   rates \(1/p\) and \(1/p^{2}\) with Weil error; concentration already
+   improves with \(p\) (`frac0`→0.95 at 641).
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);
    not blocking the almost-all-\(f\) theorem.

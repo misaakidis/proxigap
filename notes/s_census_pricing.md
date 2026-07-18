@@ -650,3 +650,67 @@ resolves to **AP only** (intersection 16/16).
 **Next.** Promote the predicate to a lemma (why these weight matchings
 force fiber-codim 1); then price \(\mathbb E[T]\sim 96/p\) leading term.
 
+## 17. Why weight matchings force fiber-codim 1 — PREDICTIONS / RESULTS
+
+**Setup.** Rank-5 config \(A\) (\(7\times5\)) has left nullity 2. Fiber-codim
+equals the rank of the \(2\times4\) matrix of **cell-sums** of a left-null
+basis (equivalently \(\mathrm{rank}([A|B])-\mathrm{rank}(A)\)).
+
+**P1.** Every dictionary config (pred A/B) has proportional cell-sums
+\(\Rightarrow\) fiber-codim \(=1\).
+
+**P2.** Continuous weight pairing on the \(\lambda\)-column is *not*
+enough: on the pairing variety \(\sim\) half the points have cd\(=1\) and
+half cd\(=2\). The discrete ray \(w=\varepsilon W\) with
+\(W_y=\sqrt{y}\,\pi_E(y)\) hits exactly 4 cd\(=1\) points — the dictionary
+signs.
+
+**P3.** On each of the 8 pair+sing geometries and each of the 16 AP3
+\(E\)'s, exactly 4 of 16 signs have cd\(=1\), coinciding with pred A/B.
+
+**RESULTS (`verify_live_pair_codim.py`, 2026-07-18) [FACT-C]: P1–P3 HOLD
+at \(p\in\{97,193,641\}\).** Supporting probes only; closed form below.
+
+### Weight-matching lemma [DERIV]
+
+Every atom config omits one point \(\mathrm{om}\in\mu_8\). Write
+\(\mathrm{Orth}=\{v:\sum v(y)\,p(y)=0\ \forall\deg\le3\,p\}\) on the
+seven points (\(\dim=3\)) and
+\(\rho(v)_c=\sum_{y\in\mathrm{cell}\,c}v(y)\). Then
+\(\mathrm{rank}\,\rho=2\) always, so \(\dim\ker\rho=1\).
+
+**Closed form of \(\ker\rho\).** Let \(m=-\mathrm{om}\) (singleton cell).
+On the three full cells with pair representatives \(y_0,y_1,y_2\),
+\[
+v(m)=0,\qquad v(-y_i)=-v(y_i),\qquad
+\alpha:=(v(y_i))_{i}=y\wedge y^{3}
+\]
+(i.e. \(\alpha_i=y_j y_k(y_k^{2}-y_j^{2})\)). Even polynomials give no
+constraint on odd \(v\); the two odd conditions \(\langle\alpha,y\rangle=
+\langle\alpha,y^{3}\rangle=0\) cut the three pair amplitudes to a line.
+
+**Main equivalence.** With \(W_s=\varepsilon_s\sqrt{s}\,\pi_E(s)\),
+\[
+\text{fiber-codim}=1
+\iff
+\sum_{s\in\Sigma}v_{\mathrm{om}}(s)\,W_s=0.
+\]
+*Proof.* Left nullspace of the atom matrix is
+\(\mathrm{Ker}_W=\{v\in\mathrm{Orth}:\langle v|_\Sigma,W\rangle=0\}\).
+Fiber-codim \(=\dim\rho(\mathrm{Ker}_W)\). Since \(\dim\ker\rho=1\),
+this equals \(1\) iff \(\ker\rho\subset\mathrm{Ker}_W\) iff the displayed
+orthogonality. \(\square\)
+
+**RESULTS (`verify_live_pair_lemma.py`, 2026-07-18) [DERIV+FACT-C].**
+Closed form matches numeric \(\ker\rho\) on all 8 omits at
+\(p\in\{97,641\}\). Orthogonality \(\Leftrightarrow\) fiber-codim\(=1\)
+\(\Leftrightarrow\) §16 Boolean dictionary on all 4480 configs (0
+mismatches; \(N_1=96\)).
+
+The Boolean weight rules are the discrete cut of this one linear
+condition on the ray \(W=\varepsilon\odot(\sqrt{\,\cdot\,}\,\pi_E)\); they
+are no longer an independent mystery.
+
+**Next.** Price \(\mathbb E[T]=96/p+4384/p^{2}\) with explicit Weil error
+on the leading (codim-1) stratum.
+
