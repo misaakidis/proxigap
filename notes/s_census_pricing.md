@@ -711,6 +711,49 @@ The Boolean weight rules are the discrete cut of this one linear
 condition on the ray \(W=\varepsilon\odot(\sqrt{\,\cdot\,}\,\pi_E)\); they
 are no longer an independent mystery.
 
-**Next.** Price \(\mathbb E[T]=96/p+4384/p^{2}\) with explicit Weil error
-on the leading (codim-1) stratum.
+**Next.** Price live pairs; see §18 for the N2 correction.
+
+## 18. Live-pair pricing — N2 does not pay \(p^{-2}\)
+
+**PREDICTIONS (before `verify_live_pair_price.py`).**
+Main term was conjectured \(M(p)=96/p+4384/p^{2}\) from *linear*
+fiber-codim. For live pairs (`solve_atom_config`, λ≠0):
+
+1. **P1.** N1 solve rate ≈ \(1/p\).
+2. **P2.** N2 solve rate ≈ \(1/p^{2}\).
+3. **P3.** \(\mathbb E[\#\mathrm{sol}]\approx M(p)\).
+
+**RESULTS (`verify_live_pair_price.py` / census, 2026-07-18) [FACT-C]:
+P1 HOLD; P2–P3 FAIL (headline).**
+
+Linear fiber-codim \(2\) means \(\dim(V\cap\mathrm{col}(A))=2\), but on
+that entire intersection \(\lambda\equiv0\) — **no live pairs**. Exact
+enum of \(\ker(UB)\) (\(|\ker|=p^{2}\)) on \(12\) N2 configs at \(p{=}97\):
+\(0\) live atoms. Empiric fiber census: \(0\) N2 atom-hits at
+\(p\in\{97,193,641\}\).
+
+| \(p\) | \(n_f\) | \(\mathbb E[T]\) | \(96/p\) | old \(M\) | N2 hits |
+|---|---:|---:|---:|---:|---:|
+| 97 | 100 | 0.64 | 0.99 | 1.46 | 0 |
+| 193 | 80 | 0.25 | 0.50 | 0.62 | 0 |
+| 641 | 80 | 0.20 | 0.15 | 0.16 | 0 |
+
+(Sampling noise \(O(n_f^{-1/2})\) on \(\mathbb E[T]\); N2 emptiness is
+exact on the tested ker enums.)
+
+**Mechanism.** Fiber-codim counts \(Ax=Bf\) conditions. On N2 the
+surviving flat lies in \(\{\lambda=0\}\), discarded by
+`solve_atom_config`. On N1, \(\dim(V\cap\mathrm{col}(A))=3\) with a
+\(1-O(1/p)\) live fraction, so fiber rate \(=p^{3}/p^{4}=1/p\).
+
+**Corrected main term [DERIV].**
+\[
+\mathbb E_f[T]\;\sim\;\frac{N_1}{p}=\frac{96}{p}.
+\]
+The §14 shape \(N_1/p+N_2/p^{2}\) priced \(\lambda{=}0\) solutions and is
+obsolete for live pairs.
+
+**Next.** Weil / character-sum error on the N1 dictionary only; lift
+\(N_1(n,m,s_0)\) beyond the toy.
+
 

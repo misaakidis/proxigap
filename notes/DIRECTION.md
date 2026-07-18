@@ -31,12 +31,12 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — price \(\mathbb E[T]\sim 96/p+4384/p^{2}\).**
-   §16 dictionary + §17 weight-matching lemma CLOSED: fiber-codim\(=1\)
-   iff \(\langle v_{\mathrm{om}}|_\Sigma,W\rangle=0\) with
-   \(v_{\mathrm{om}}=y\wedge y^{3}\) on the three full cells. Next: stratified
-   rates \(1/p\) and \(1/p^{2}\) with Weil error; concentration already
-   improves with \(p\) (`frac0`→0.95 at 641).
+1. **Primary — price \(\mathbb E[T]\sim 96/p\), then Weil on N1.**
+   §16–§17 CLOSED (dictionary + weight-matching lemma). §18
+   **correction** [FACT-C]: N2 does **not** pay live pairs at \(p^{-2}\)
+   (λ=0 discard); operative main term is \(N_1/p\) only. Next:
+   character-sum error on the 96; lift \(N_1\) beyond the toy.
+
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);
    not blocking the almost-all-\(f\) theorem.

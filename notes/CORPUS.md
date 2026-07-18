@@ -89,11 +89,12 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_almost_all_f.py](verify_almost_all_f.py) | Almost-all-\(f\) moments over fiber disorders; toy \(\mathbb E[T]\approx0.6\)–\(0.7\), \(\mathrm{frac}(T{=}0)\approx0.83\)–\(0.85\) [FACT-C] |
 | [verify_almost_all_f_p3.py](verify_almost_all_f_p3.py) | Cell independence: hit \(\le2/p\), diff-cell indep HOLD; same-cell may anti-correlate |
 | [verify_live_pair.py](verify_live_pair.py) | Live-pair atom solve ≡ list enumerator [FACT-C] |
-| [verify_live_pair_delta.py](verify_live_pair_delta.py) | Fiber-codim split: \(N_1{=}96\), \(N_2{=}4384\); \(N_1/p+N_2/p^2\) explains \(\mathbb E[T]\) [FACT-C] |
+| [verify_live_pair_delta.py](verify_live_pair_delta.py) | Fiber-codim split: \(N_1{=}96\), \(N_2{=}4384\) (linear); live-pair price is \(N_1/p\) only [FACT-C] |
 | [verify_live_pair_N1.py](verify_live_pair_N1.py) | Geometric ID of the 96: pair+sing \(c_{\mathrm{sing}}=-c_{\mathrm{full}}\) + 3-sing split [FACT-C] |
 | [verify_live_pair_signs.py](verify_live_pair_signs.py) | Exact N1 Boolean dictionary (AP3+weights / opposite-cell+pairings) = codim-1 [FACT-C] |
 | [verify_live_pair_codim.py](verify_live_pair_codim.py) | Cell-sum probes: continuous pairing ↛ cd=1; finite cut = pred [FACT-C] |
 | [verify_live_pair_lemma.py](verify_live_pair_lemma.py) | Weight-matching lemma: \(\ker\rho=y\wedge y^3\); cd=1 iff \(\langle v,W\rangle=0\) [DERIV] |
+| [verify_live_pair_price.py](verify_live_pair_price.py) | Live price: N2 \(\lambda\equiv0\) on \(V\cap\mathrm{col}(A)\); \(\mathbb E[T]\sim96/p\) [FACT-C] |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -170,4 +171,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: §17 weight-matching lemma CLOSED — \(\ker\rho=y\wedge y^{3}\); fiber-codim=1 iff \(\langle v,W\rangle=0\). Next: price \(96/p+4384/p^{2}\).*
+*Last updated: §18 pricing correction — live pairs ~ \(96/p\); N2 is λ=0 junk [FACT-C].*
