@@ -1299,7 +1299,7 @@ Requires \(64\mid p-1\).
 | 257 | 20000/20000 | \(\{2{:}20000\}\) | \(0\) | \(0\) (noisy) | \(0\) |
 | 769 | 20000/20000 | \(\{1{:}1,\,2{:}19999\}\) | \(5\cdot10^{-5}\) | \(\sim1.1\cdot10^{9}\) | \(\sim1.4\cdot10^{6}\) |
 
-\(N_{\mathrm{cfg}}=C(32,15)\,C(17,4)\,16\approx1.14\cdot10^{13}\).
+\(N_{\mathrm{cfg}}=C(32,15)\,C(17,4)\,16\approx2.15\cdot10^{13}\).
 Design always full rank. cd\(\in\{1,2\}\) only. Raw cd-1 rate
 \(\sim5\cdot10^{-5}\) (1 hit / 20k at two primes; zero at 257 is
 compatible with \(\lambda\approx1\)).
