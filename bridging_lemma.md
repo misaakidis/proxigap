@@ -15,8 +15,9 @@ MCA-endpoint form (scalar lines ≤ 1/|𝔽|, no list hypothesis), B4
 cap, triple rigidity — RS instance via `RSCode_agreement_le`), B7, B10
 (translation invariance; up-to-translation kernel), and the B8 core (the
 annealed benchmark `card_agree_ge_le : #{g : agr(g,u) ≥ m} ≤ C(n,m)q^{n−m}`
-and the per-(c,γ) generator count `card_generators_cluster_le`).
-Prose-only: B6 (narrative), B8's outer Fubini sum, B9 (two-tier).*
+the per-(c,γ) generator count `card_generators_cluster_le`, and the full
+half-quenched moment `sum_generators_cluster_le` — B8 is now entirely
+machine-checked).  Prose-only: B6 (narrative), B9 (two-tier decomposition).*
 
 ## Setting
 

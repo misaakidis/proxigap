@@ -888,6 +888,54 @@ theorem card_generators_cluster_le (f₁ c : ι → F) (γ : F) (hγ : γ ≠ 0)
   have : c i - f₁ i = γ * f₂ i := by rw [hgi]; ring
   rw [this, mul_comm γ, mul_assoc, mul_inv_cancel₀ hγ, mul_one]
 
+/-- **B8, full half-quenched moment** (outer Fubini sum over the code and
+nonzero challenges).  For any base word `f₁`, code `Cs`, and `t`, summing
+the off-`γ=0` cluster class over ALL generators is at most
+`|Cs|·(q−1)·A(t+1)` with `A(t+1) = C(n,t+1)·q^{n−t−1}` the annealed
+benchmark.  Dividing by the `q^n` generators gives
+`E_{f₂}[…] ≤ |Cs|·(q−1)/q · C(n,t+1)·q^{−t}`, i.e. `≈ C(n,t+1)·q^{k−t}` for
+`|Cs| = q^k`: B7 is tight up to annealed slack in expectation. -/
+theorem sum_generators_cluster_le (Cs : Finset (ι → F)) (f₁ : ι → F)
+    (t : ℕ) :
+    ∑ f₂ : ι → F,
+        (Cs.filter fun c => ∃ γ : F, γ ≠ 0
+          ∧ t + 1 ≤ sporAgr f₁ f₂ γ c).card
+      ≤ Cs.card * ((Fintype.card F - 1)
+          * ((Fintype.card ι).choose (t + 1)
+             * Fintype.card F ^ (Fintype.card ι - (t + 1)))) := by
+  classical
+  set A := (Fintype.card ι).choose (t + 1)
+      * Fintype.card F ^ (Fintype.card ι - (t + 1)) with hA
+  set nz := univ.filter fun γ : F => γ ≠ 0 with hnz
+  calc ∑ f₂ : ι → F,
+        (Cs.filter fun c => ∃ γ : F, γ ≠ 0 ∧ t + 1 ≤ sporAgr f₁ f₂ γ c).card
+      ≤ ∑ f₂ : ι → F, ∑ c ∈ Cs,
+          (nz.filter fun γ => t + 1 ≤ sporAgr f₁ f₂ γ c).card := by
+        refine Finset.sum_le_sum fun f₂ _ => ?_
+        rw [Finset.card_filter]
+        refine Finset.sum_le_sum fun c _ => ?_
+        by_cases hp : ∃ γ : F, γ ≠ 0 ∧ t + 1 ≤ sporAgr f₁ f₂ γ c
+        · rw [if_pos hp]
+          obtain ⟨γ, hγ0, hγ⟩ := hp
+          exact Finset.card_pos.mpr ⟨γ, mem_filter.mpr
+            ⟨mem_filter.mpr ⟨mem_univ _, hγ0⟩, hγ⟩⟩
+        · rw [if_neg hp]; exact Nat.zero_le _
+    _ = ∑ c ∈ Cs, ∑ γ ∈ nz,
+          (univ.filter fun f₂ : ι → F => t + 1 ≤ sporAgr f₁ f₂ γ c).card := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun c _ => ?_
+        simp_rw [Finset.card_filter]
+        rw [Finset.sum_comm]
+    _ ≤ ∑ c ∈ Cs, ∑ _γ ∈ nz, A := by
+        refine Finset.sum_le_sum fun c _ => Finset.sum_le_sum fun γ hγ => ?_
+        exact card_generators_cluster_le f₁ c γ (mem_filter.mp hγ).2 t
+    _ = Cs.card * ((Fintype.card F - 1) * A) := by
+        rw [Finset.sum_const, Finset.sum_const, smul_eq_mul, smul_eq_mul]
+        have hnzc : nz.card = Fintype.card F - 1 := by
+          rw [hnz, Finset.filter_ne', Finset.card_erase_of_mem (mem_univ _),
+            Finset.card_univ]
+        rw [hnzc, mul_comm Cs.card]
+
 omit [Fintype F] in
 /-- Domination (`bridging_lemma.md` B7), Lean form: on a line whose
 generator has empty zero set, every codeword `(1 − (t+1)/n)`-close to the
