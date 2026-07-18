@@ -88,6 +88,23 @@ definitions), PROTOCOL (soundness statements).*
    Lean supply; do not elevate the certification game to a third open
    problem co-equal with \(N_t\) or persistent lists.
 
+## The fold is the axis: both challenges share ONE folding-invariant core
+
+(See `fold_axis_synthesis.md`.) Though the two grand challenges are
+independent as quantities (below), their two-fluid *condensates coincide*:
+the LIST condensate (A with ∏_A = f(x²), verified: μ_{2^j}-cosets saturate
+the value-dist bound, hierarchy tracks fold depth generic<μ₂<μ₄) and the MCA
+condensate (persistent sector = antipodal-symmetry locus, Lean) are the SAME
+folding-invariant sublist (x↦−x = kernel of the fold x↦x²). So the whole
+prize reduces, along the fold axis, to: (1) the folding-invariant condensate
+— exactly countable (Sivek/antipodal tower), boundary-confined by the reserve
+law; (2) ONE folding-generic gas anti-concentration, shared by both
+challenges (LIST: generic poly value-dist annealed; MCA: B8). FRI's fold
+randomness attacks the gas; the condensate is what survives folding, and it
+descends the tower — so the FRI kernel is the descent of one countable
+object, not an amorphous band. [synthesis; condensate coincidence
+verified/Lean, shared gas conj].
+
 ## The two grand challenges are INDEPENDENT (do not conflate)
 
 680 poses two grand challenges (Boneh lecture); they are independent, and this
