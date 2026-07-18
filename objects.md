@@ -1,0 +1,78 @@
+# Objects and relations: canonical glossary
+
+*2026-07-18. Purpose: one page fixing the program's object system — canonical
+names, deprecated aliases, the field each object lives over, and the proved
+edges between them. Written after a self-audit found that unclear field
+bookkeeping had produced a wrong conjecture statement (correction #3). This
+file is also the synchronization artifact for the parallel track: any new
+object or edge should land here first. Levels: WORD (one received word),
+RUNG (one fold step), LINE (one challenge line), NOTION (agreement
+definitions), PROTOCOL (soundness statements).*
+
+## Objects
+
+| Canonical name | Deprecated aliases | Level | Lives over | Defined in | Status |
+|---|---|---|---|---|---|
+| Λ(𝒞,δ,f), Λ(𝒞,δ) | list | WORD | any | 680 Def. 2.8 | external |
+| grand list / MCA challenges | "faces" | NOTION | ε*·\|𝔽\| — state which 𝔽; Lemma 2.21 converts | 680 p. 5 | external |
+| E_w max-fiber Λ_max | core object | WORD | base | `notes/core_object.md` | reparameterization of the list face [exact] |
+| structured sublist Λ_struct | condensate | WORD | char-0 relations; realized over base/subfields | KKH26 / 680 App. C; `notes/` | exactly countable [proved instances] |
+| generic remainder | gas | WORD | field-specific | `notes/` two-fluid | average-controlled; quenched = kernel |
+| rung identity, S-sector | fold identity | RUNG | base | `notes/rung_theorem.md` | [THEOREM] |
+| windowed S-census T(s₀) | kernel form B | RUNG | base | `notes/rung_theorem.md` kernel-equivalence | open kernel (rung form) |
+| line {f₁+γf₂}; Z; P(c); spor_γ(c) | pencil (retired) | LINE | 𝒞's field; γ from same field — extension use needs 𝒞_𝔽 via Def. 2.20 | `dichotomy_lemma.md` | [THEOREM] |
+| persistent sector; L_pers(θ) | part of "Inv" | LINE | as line | `bridging_lemma.md` | [proved]: supported on Z; = symmetry locus on FRI lines (Thm 2) |
+| degenerate class; collinear γ-families | q-families | WITNESS | as line | `dichotomy_lemma.md`; census | [proved]: = Def. 4.21's collinear witnesses; Poisson-priced empirically |
+| cluster count N_t | — | LINE | as line; **benchmark must be subfield-aware** (B7) | `bridging_lemma.md` | THE open object (line form) |
+| excess coset agreement e₂ = m₂ − k | — | LINE | as line | B4 regime caveat | the above-Johnson line invariant; conjecture not yet e₂-stratified |
+| ε_ll (line-annealed list error) | pencil-annealed | LINE | as line | `addressing_680.md` §6 | secondary object — see fork below |
+| line decodability (δ,α,β); relation theorem | — | NOTION | witness U: 𝔽→𝒞 | GG25 Def. 3.1 / 680 Def. 4.21, Thm 4.22 | external; valid at all δ; curves need dn+1 |
+| floor, cliff, minting inequality | reserve | WORD/PROTOCOL | base field & 𝒞^{≡e} form via Lemma 2.21 | `notes/audit_rsmca_unsafe.md`; `linter/` | [audited] |
+
+## Proved edges
+
+- Pointwise dichotomy → agreement profile → challenge caps (`dichotomy_lemma.md` Thm 1, Lem 2).
+- Fold factorization: rung S-condition = product of two pointwise line conditions; persistent S ⟺ antipodal-symmetry locus (Thm 2) — the WORD↔RUNG↔LINE weld.
+- B1/B2: N_{t+1} + L_pers (+ scalar-line automorphism) → collinear witness → (δ,α,(n+1)/q)-line decodability.
+- B3: + 680 Thm 4.22 → ε_mca ≤ (n+1)(N̄+L̄+L+1)/q at any δ.
+- B4: distinct-challenge clusters share ≤ m₂ points; concentration regime δ < (1−ρ)/2 only (m₂ ≥ k — the interpolation floor explains the classical half-distance barrier).
+- B5: k-subset at 3 distinct challenges ⟹ one collinear family; ≤ 2 sporadic clusters per k-subset.
+- B7 (domination): N_t ≥ \|Λ(𝒞, 1−t/n, f)\| for every word — cluster bound ⟹ list challenge at reduced radius. Forces the subfield-aware benchmark.
+- Kernel-equivalence (rung track): E_w-form ⟺ windowed S-form, the useful direction by rung induction (`notes/rung_theorem.md`).
+
+## Declared forks and non-edges (read before extending)
+
+1. **ε_ll vs N_t — two consumers, one dichotomy.** N_t feeds the MCA route
+   (collinearity via B1–B3). ε_ll feeds round-by-round FRI error terms
+   (candidate replacement for \|Λ(𝒞^{≡2},δ)\|/\|𝔽\| in 680 Lemma 6.6-style
+   bounds). ε_ll is bounded via the same dichotomy (dichotomy_lemma Thm 4)
+   but is NOT needed for the MCA pipeline. Canonical: N_t primary, ε_ll
+   secondary. Do not merge them in prose.
+2. **Two windows, not yet one kernel.** The rung window
+   [g+2, g+2+2(m₁−1)] (windowed S-census; parallel track) and the cluster
+   window (k, a₀−|Z|−1] (this track) play the same role at different
+   levels and are NOT formally related. Until a lemma maps fold-line
+   clusters to S-census members (or declares them independent), "the
+   kernel" is TWO objects. Coordinate with the parallel track before
+   claiming either implies the other.
+3. **Field bookkeeping is load-bearing.** Every object's field must be
+   named. Known traps: budgets ε*·\|𝔽\| (which 𝔽; Lemma 2.21 converts);
+   annealed benchmarks (subfield-aware max, per B7/correction #3);
+   protocols with base-field words and extension-field challenges (lines
+   live in 𝒞_𝔽; the B-lemmas apply to 𝒞_𝔽 verbatim since it is 𝔽-linear,
+   but populations stratify by subfield).
+4. **e₂-stratification unstated.** The census tested e₂ ≈ 0 only; the
+   conjecture is not yet stratified by e₂, and the near-generator regime
+   (large e₂; descent-shaped) is untested. Next census target along with
+   two-tier lines.
+5. **Curve arity ℓ > 2 absent.** Pointwise dichotomy becomes degree-ℓ in γ;
+   relation theorem needs dn+1 (680 Q&A / GG25); no curve-cluster object
+   is defined yet. [NOT FOUND] in literature (second sweep).
+
+## Corrections ledger
+
+1. Poisson rate of the degenerate class (`dichotomy_lemma.md` §7).
+2. B4 concentration regime: below (1−ρ)/2, not above Johnson
+   (`bridging_lemma.md` B4 caveat, B6 correction).
+3. §7 benchmark: top-field-only form refuted by B7 + audited floor;
+   subfield-aware form adopted (`bridging_lemma.md` B7).

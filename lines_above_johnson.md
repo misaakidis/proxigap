@@ -30,8 +30,9 @@ sporadic *cluster count* N_t, together with a list bound at radius δ + t/n,
 into (δ, α, (n+1)/q)-line decodability, hence into
 ε_mca(𝒞,δ) ≤ (n+1)·(N̄ + L̄ + L + 1)/q at any δ, via the relation theorem
 as a black box [proved]. The MCA grand challenge is thereby re-expressed as
-the list grand challenge plus one new, strictly line-local counting
-problem, which we pose precisely. On smooth domains the persistent (all-γ)
+the list grand challenge plus one new counting problem about lines — one
+that dominates the list challenge at reduced radius rather than bypassing
+it — which we pose precisely, in subfield-aware form. On smooth domains the persistent (all-γ)
 sector is supported exactly on the antipodal-symmetry locus of the folded
 word — the same structured sector known to force the failure of the
 challenges near capacity, whose location is a finite, audited computation.
@@ -206,8 +207,11 @@ Theorem B3 is the note's pivot, so we spell out what it says in the
 lecture's terms. The relation theorem was the last step of the ladder; B3
 supplies the missing penultimate step at any δ. Its inputs are exactly:
 the **list grand challenge** at radius δ (and δ + t/n) — quantities the
-prize already asks for — and **one new object**, N̄, which is strictly
-line-local and did not previously have a name. Both grand challenges
+prize already asks for — and **one new object**, N̄, line-local and
+previously unnamed, but not weaker than list decoding: by the domination
+lemma (B7), a uniform cluster bound implies the list challenge at radius
+1−t/n, so this route *contains* list decoding and adds to it exactly what
+MCA needs — the collinearity of witnesses. Both grand challenges
 appear on the right-hand side of a single inequality, which also makes
 precise the lecture's remark that resolving one challenge "probably has
 implications" for the other: on this route, the list challenge is
@@ -266,12 +270,24 @@ constant ≈ 0.68 calibrated at the audited point [conj].
 
 ## 7. The open problem
 
-**Cluster count for near-generator smooth-domain RS lines.** Let
+**Cluster count for smooth-domain RS lines (subfield-aware form).** Let
 𝒞 = RS[𝔽,ℒ,k], ℒ smooth, δ ∈ (J(δ_min(𝒞)), δ_min(𝒞) − Ω(1/log n)),
-a₀ = ⌈(1−δ)n⌉. For lines with f₂ ∉ 𝔽·f₁ and t in the window
-(k, a₀−|Z|−1], show
+a₀ = ⌈(1−δ)n⌉. For intermediate fields ℒ ⊆ 𝔹 ⊆ 𝔽 write
+A_𝔹(t) := C(n−|Z|, t)·|𝔹|^{k+1−t}. For lines with f₂ ∉ 𝔽·f₁ and t in the
+window (k, a₀−|Z|−1], show
 
-  N_t ≤ poly(n) · max(1, C(n−|Z|, t)·q^{k+1−t}).
+  N_t ≤ poly(n) · max(1, max_𝔹 A_𝔹(t)).
+
+The inner maximum is forced, not decorative (correction #3, `bridging_
+lemma.md` B7): a top-field-only benchmark is refuted by our own audited
+floor, whose base-field structured words carry lists ≥ 2⁵⁸ at agreements
+where A_𝔽 ≪ 1 — and by the domination lemma those lists are cluster
+populations of extension-field lines. The subfield max absorbs them (the
+floor count is exactly A_p(t)/p at the audited point), and it is the
+two-fluid correction applied to our own object: structured populations =
+subfield-annealed populations. The single-field census supports the
+𝔹 = 𝔽 term; two-tier lines (base-field words, extension challenges) are
+the next census target.
 
 The concentration lemma (B4) proves this below δ = (1−ρ)/2 — the
 classical half-distance regime, whose barrier it identifies as the
@@ -322,11 +338,13 @@ the underlying folding identity and the below-Johnson list bounds are
 Lean-checked (zero sorry; axioms propext, Classical.choice, Quot.sound;
 `Proxigap/`). [audited]: the §6 floor and cliff. [conj]: the annealed
 cluster bound (§7) and the two-fluid constant. Experiments pre-register
-predictions in file headers; two corrections are on record: the Poisson
-rate of the degenerate class (`dichotomy_lemma.md` §7) and the regime of
-the concentration lemma, first misread as closing an above-Johnson case
-and corrected the same day to δ < (1−ρ)/2 (`bridging_lemma.md`, B4
-caveat and B6 correction). Neither
+predictions in file headers; three corrections are on record: the Poisson
+rate of the degenerate class (`dichotomy_lemma.md` §7); the regime of the
+concentration lemma, first misread as closing an above-Johnson case and
+corrected the same day to δ < (1−ρ)/2 (`bridging_lemma.md`, B4 caveat and
+B6 correction); and the §7 benchmark, first stated top-field-only and
+corrected to the subfield-aware form after the domination lemma exposed a
+conflict with the audited floor (`bridging_lemma.md` B7). Neither
 grand challenge is claimed; what is claimed is a structure theorem for
 lines, an exact census method, a two-lemma bridge whose only inputs are
 the prize's own list challenge and the cluster count, and the precise

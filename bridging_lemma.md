@@ -213,6 +213,37 @@ p = 17: slope/cap on ~12000 distinct-challenge pairs, concentration
 wherever applicable, tightness construction, and triple rigidity fired on
 hundreds of k-subsets at ≥ 3 challenges, all collinear as predicted.
 
+## Lemma B7 (domination: cluster counts contain single-word lists) [THEOREM, one line]
+
+For every f ∈ 𝔽^ℒ, every t, and any f₂ with Z(f₂) = ∅ and f₂ ∉ 𝔽·f: on the
+line (f, f₂), every codeword of Λ(𝒞, 1−t/n, f) is a γ = 0 cluster with all
+agreement sporadic, so N_t ≥ |Λ(𝒞, 1−t/n, f)|. Hence a uniform cluster
+bound implies the list grand challenge at radius 1−t/n: **the cluster
+problem dominates list decoding at reduced radius; it does not evade it.**
+Its added value over a list bound is what B1–B3 extract from it —
+sufficiency for MCA, which a list bound alone is not known to supply
+(680 §5).
+
+**Correction #3 (recorded 2026-07-18, found by self-audit via B7).** The
+draft note's §7 benchmark was stated top-field-only:
+N_t ≤ poly·max(1, C(n−|Z|,t)·q^{k+1−t}) with q the line field. B7 refutes
+this form when 𝔽 is an extension: base-field structured words — the
+audited floor's words — carry lists ≥ 2⁵⁸ at agreement t = 1116046, where
+the p⁶-annealed term is astronomically below 1; since RS[𝔹,ℒ,k] ⊆
+RS[𝔽,ℒ,k] for intermediate fields ℒ ⊆ 𝔹 ⊆ 𝔽, these lists are cluster
+populations of extension-field lines. The benchmark must therefore be
+**subfield-aware**: with A_𝔹(t) := C(n−|Z|,t)·|𝔹|^{k+1−t},
+
+  N_t ≤ poly(n) · max(1, max over intermediate fields 𝔹 of A_𝔹(t)).
+
+Consistency: at the audited point the floor's pigeonhole count is exactly
+A_p(t)/p, below the 𝔹 = 𝔽_p term; the KKH near-capacity counts sit far
+below A_p at their radius (checked in magnitude at s = 128). The census
+supports the 𝔹 = 𝔽 term only (single-field experiments); two-tier lines —
+base-field words, extension-field challenges — are the next census target.
+This is the condensate reappearing as subfield populations: the two-fluid
+correction applied to our own object.
+
 ## What this does and does not establish
 
 It establishes: the chain
