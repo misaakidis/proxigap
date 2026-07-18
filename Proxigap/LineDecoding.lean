@@ -956,6 +956,61 @@ theorem cluster_of_close_zeroFree {C : Set (ι → F)} {t : ℕ}
     simp
   exact le_trans hagr this
 
+/-! ### B11: near-codeword generator stability (proximity-loss form) -/
+
+omit [Fintype ι] [Fintype F] [DecidableEq F] in
+/-- Core of B11: where the generator agrees with a codeword `v` — i.e.
+`f₂ = v` off a set `E` — a codeword agreement of the line point
+`f₁ + γ·f₂` on `S` upgrades to a PAIR agreement of `(f₁, f₂)` with the
+codeword pair `(c − γ·v, v)` on `S ∖ E`.  Distance-to-code is invariant
+under adding the codeword `γ·v`, so the shift costs nothing off `E`. -/
+theorem pairAgreesOn_sdiff_of_near_codeword (C : Submodule F (ι → F))
+    {f₁ v f₂ : ι → F} {E : Finset ι} (hv : v ∈ C)
+    (he : ∀ i, i ∉ E → f₂ i = v i) {γ : F} {S : Finset ι}
+    (hagr : AgreesOn (C : Set (ι → F)) S (f₁ + γ • f₂)) :
+    PairAgreesOn (C : Set (ι → F)) (S \ E) f₁ f₂ := by
+  classical
+  obtain ⟨c, hcC, hc⟩ := hagr
+  refine ⟨c - γ • v, C.sub_mem hcC (C.smul_mem γ hv), v, hv, fun i hi => ?_⟩
+  rcases mem_sdiff.mp hi with ⟨hiS, hiE⟩
+  have hf₂ : f₂ i = v i := he i hiE
+  have hline : f₁ i + γ * f₂ i = c i := by
+    have := hc i hiS
+    simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using this
+  refine ⟨?_, hf₂⟩
+  have h1 : f₁ i = c i - γ * f₂ i := eq_sub_of_add_eq hline
+  rw [hf₂] at h1
+  simpa [Pi.sub_apply, Pi.smul_apply, smul_eq_mul] using h1
+
+omit [Fintype F] [DecidableEq F] in
+/-- **B11 (near-codeword generator stability).**  If the generator agrees
+with a codeword off a set `E` of size `w`, then at proximity loss `w/n`
+no challenge is MCA-bad: every codeword agreement of `f₁ + γ·f₂` on a set
+`S` with `(1−δ)·n ≤ |S|` yields a pair agreement of `(f₁, f₂)` on a set of
+size `≥ (1−δ)·n − w = (1 − (δ + w/n))·n`.  So the exceptional set of B8
+(near-codeword generators, `w = n − e₂` small) is handled directly, with
+proximity loss `w/n` small precisely when the generator is close to the
+code — a proximity-loss companion to `mcaBadFrac_le_of_scalar` (B2). -/
+theorem mca_pairAgree_of_near_codeword (C : Submodule F (ι → F))
+    {f₁ v f₂ : ι → F} {E : Finset ι} (hv : v ∈ C)
+    (he : ∀ i, i ∉ E → f₂ i = v i) (δ : ℚ) {γ : F} {S : Finset ι}
+    (hS : (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ))
+    (hagr : AgreesOn (C : Set (ι → F)) S (f₁ + γ • f₂)) :
+    ∃ S' : Finset ι,
+      (1 - δ) * (Fintype.card ι : ℚ) - (E.card : ℚ) ≤ (S'.card : ℚ) ∧
+      PairAgreesOn (C : Set (ι → F)) S' f₁ f₂ := by
+  classical
+  refine ⟨S \ E, ?_, pairAgreesOn_sdiff_of_near_codeword C hv he hagr⟩
+  have h1 : (S ∩ E).card + (S \ E).card = S.card :=
+    card_inter_add_card_sdiff S E
+  have h2 : (S ∩ E).card ≤ E.card := card_le_card inter_subset_right
+  have hsdiff : (S.card : ℚ) - (E.card : ℚ) ≤ ((S \ E).card : ℚ) := by
+    have h1' : ((S ∩ E).card : ℚ) + ((S \ E).card : ℚ) = (S.card : ℚ) := by
+      exact_mod_cast h1
+    have h2' : ((S ∩ E).card : ℚ) ≤ (E.card : ℚ) := by exact_mod_cast h2
+    linarith
+  linarith
+
 end Proxigap
 
 
