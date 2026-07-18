@@ -491,9 +491,16 @@ N_1=96,\qquad N_2=4384,\qquad N_1+N_2=4480
 
 The §13 flat-\(\rho\) / falling-\(\delta_{\mathrm{eff}}\) phenomenon is the
 **\(N_1/p\) term dominating** as \(p\) grows (96 configs of fiber-codim 1).
-Naive \(p^{-2}\) ignored them. Residual factor-\(\sim2\) mismatch at some
-primes is sampling / \(\lambda\neq0\) / list-dedup — same order, right
-decay law.
+Naive \(p^{-2}\) ignored them. Residual factor-\(\sim2\) mismatch at
+\(n_f{=}40\) shrinks at \(n_f{=}200\) (table below) — sampling noise, not
+a second leading term.
+
+| \(p\) | \(N_1/p+N_2/p^2\) | \(\mathbb E[T]\) (\(n_f{=}200\)) | \(\mathrm{frac0}\) |
+|---|---:|---:|---:|
+| 97 | 1.46 | 0.92 | 0.770 |
+| 193 | 0.62 | 0.52 | 0.870 |
+| 353 | 0.31 | 0.34 | 0.915 |
+| 641 | 0.16 | 0.22 | 0.945 |
 
 **Corrected live-pair shape [DERIV].**
 \[
@@ -502,7 +509,85 @@ decay law.
 with \(N_1=96\) combinatorial at this toy. Almost-all-\(f\) / Weil work
 should price the **codim-1 stratum** (leading \(1/p\)) and treat codim-2
 as lower order — not a uniform \(p^{-2}\) over all configs. Identifying
-the 96 configs geometrically (likely antipodal / cell-aligned \(\Sigma\);
-script reports 3456 configs with some antipodal pair in \(\Sigma\), a
-strictly larger set) is the next algebraic cut.
+the 96 configs geometrically is §15.
+
+## 15. Geometric ID of the 96 — PREDICTIONS (before `verify_live_pair_N1.py`)
+
+Cells of \(\mu_8\): the 4 antipodal pairs \(\{y,-y\}\) (equivalently
+fibers of \(y\mapsto y^2\) onto \(\mu_4\)). Fiber \(r_e\) is constant on
+each cell. \(E\) has 3 points; types:
+- **pair+sing:** one full cell + one singleton — \(\binom41\binom31\cdot2=24\);
+- **3-sing:** three singletons from three cells — \(\binom43\cdot2^3=32\).
+
+Predictions:
+1. **P1.** All 96 are a single \(E\)-type (not mixed); candidate
+   \(24\times4\) (pair+sing) or \(32\times3\) (3-sing).
+2. **P2.** Within that type, the codim-1 condition is a sign/cell
+   alignment rule on \(\Sigma\) (e.g. \(\Sigma\) omits the mate of the
+   singleton, or contains a prescribed antipodal pair) — a
+   \(p\)-independent Boolean predicate with exact count 96.
+3. **P3.** The same 96 combinatorial types appear at \(p=97\) and
+   \(p=641\) (cell combinatorics, not arithmetic of \(p\)).
+4. **P4.** Among the 96, \(\Sigma\) always contains at least one full
+   antipodal cell (stronger than the weak 3456 count for all configs).
+
+**RESULTS (`verify_live_pair_N1.py`, 2026-07-18) [FACT-C].**
+Identical at \(p{=}97\) and \(p{=}641\). Cells of \(\mu_8\) are \(\mu_4\)
+via \(y\mapsto y^2\).
+
+| stratum | \# of the 96 | \(E\)-geometry | omit | \(\Sigma\) |
+|---|---:|---|---|---|
+| **pair+sing** | 32 | full cell \(c\) + singleton in cell \(-c\) (8 such \(E\); all of them) | mate of the singleton (forced) | the other two cells, complete (forced) |
+| **3-sing** | 64 | 16 of 32 one-per-cell \(E\)'s (4 per cell-triple) | mate of some \(E\)-point | two mates + one fresh full cell |
+
+- **P1 FAILED** (as a single type): split \(32+64\), not one \(E\)-type.
+- **P2 PARTIAL:** universal necessary rule — **omitted point is always
+  an antipodal mate of an \(E\)-point**. For pair+sing, \(E\)-sets are
+  completely classified by \(c_{\mathrm{sing}}=-c_{\mathrm{full}}\) in
+  \(\mu_4\) [FACT-C, exact]. Sign patterns: exactly 4 of 16 per such
+  \(E\) land in \(N_1\) (which 4 still [OPEN]). For 3-sing, the 16
+  special \(E\) among 32 are [OPEN] in canonical form (not Z-order
+  halves).
+- **P3 HOLD.**
+- **P4 HOLD** (pair+sing: 2 full cells; 3-sing: 1 full cell).
+
+**Counting check.** Pair+sing: \(4\) choices of \(c\in\mu_4\), \(2\)
+singletons in \(-c\), \(4\) good sign patterns \(\Rightarrow 4\cdot2\cdot4=32\).
+Three-sing: \(16\) special \(E\times 4\) patterns \(\Rightarrow 64\).
+Total \(96\).
+
+**Next.** (i) Name the 4 good sign patterns and the 16 three-sing \(E\)
+without chart dependence; (ii) prove fiber-codim\(=1\) on this set and
+\(=2\) off it; (iii) price \(\mathbb E[T]\) as
+\(32\cdot\rho_{\mathrm{ps}}+64\cdot\rho_{3\mathrm{s}}\) with leading \(1/p\).
+
+**RESULTS (`verify_live_pair_N1.py`, 2026-07-18) [FACT-C]: P1 FAIL;
+P3–P4 HOLD; geometry of \((E,\Sigma)\) identified; signs still open.**
+
+Identical at \(p\in\{97,641\}\):
+
+| stratum | \(N\) | \(E\)-type | omitted point | \(\Sigma\) cells |
+|---|---:|---|---|---|
+| A | 64 | 3-sing (3 cells × 1 pt) | mate of one \(E\)-point | 1 fresh full cell + 2 mates of the other \(E\)-pts |
+| B | 32 | pair+sing (1 full + 1 sing) | mate of the \(E\)-singleton | the other 2 cells, both full |
+
+- **P1 FAILED.** Two \(E\)-types, not one (\(64+32=96\)).
+- **P2 PARTIAL.** The *support* \((E,\Sigma)\) is a \(p\)-independent
+  Boolean rule as in the table (verified: every N1 member matches; the
+  raw “omit-mate ∧ \(\Sigma\) has a full cell” predicate is necessary but
+  over-counts — 1920 configs, precision \(96/1920=1/20\)). Sign patterns
+  further thin to exactly 96; no one-line sign rule isolated yet
+  (histogram in `verify_live_pair_N1.py`).
+- **P3 HOLD.** Same type counts and rule histogram at \(p=97\) and \(641\).
+- **P4 HOLD.** Every N1 config has \(\ge1\) full antipodal cell in
+  \(\Sigma\) (stratum A: exactly 1; stratum B: exactly 2).
+
+**Confirmation with \(n_f{=}200\)** (same sampler; corrects §13/§14
+undersampling): \(\mathbb E[T]\in\{0.92,0.52,0.34,0.22\}\) at
+\(p\in\{97,193,353,641\}\), tracking \(N_1/p+N_2/p^2\) and rising
+\(\mathrm{frac0}\in\{0.77,0.87,0.92,0.95\}\).
+
+**Next algebraic cut.** Closed-form sign predicate on strata A/B (so
+\(N_1=96\) becomes a theorem, not a count), then Weil on the leading
+codim-1 stratum only.
 
