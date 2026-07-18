@@ -97,7 +97,7 @@ Systems whose prover PCS is FRI/RS (not pure KZG): see [ethereum_fri_pcs.md](eth
 
 Cluster-count / coset-weight kernel (\(N_t\)): see [cluster_count_Nt.md](cluster_count_Nt.md).  
 Mixed ensembles / coset normalization / persistent-sector RS: see [lit_sweep3_mixed_coset_subset.md](lit_sweep3_mixed_coset_subset.md).  
-Restricted lists on adversarial \(Z\subset\mu_n\): see [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md).
+Restricted lists on agreement sets \(S\subset\mu_n\): see [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md).
 
 ---
 

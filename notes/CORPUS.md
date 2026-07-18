@@ -49,7 +49,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [ethereum_fri_pcs.md](ethereum_fri_pcs.md) | **Ethereum ↔ Proxigap** — FRI/RS prover PCS only; design knobs |
 | [cluster_count_Nt.md](cluster_count_Nt.md) | Lit sweep Q1–Q5: cluster count \(N_t\) / RS+one-row coset weights; [BREAKS]/[NOT FOUND] |
 | [lit_sweep3_mixed_coset_subset.md](lit_sweep3_mixed_coset_subset.md) | Lit sweep #3: mixed ensembles (B8), coset-leader normalization (B10), subset-restricted RS (persistent sector); Q3 synthesis = new open problem |
-| [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md) | Lit sweep #4: adversarial \(Z\subset\mu_n\) restricted lists beyond Johnson; Q1–Q4 + attack plan (fiber-free genericity) |
+| [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md) | Lit sweep #4: lists on agreement set \(S\subset\mu_n\) beyond Johnson; Q1–Q4 + fiber-free attack (680 vocab; worst-case residue vs B8/reserve) |
 | [inspiration_cross_domain.md](inspiration_cross_domain.md) | Cross-domain analogues for \(N_t\) + persistent sector (sparse zeros, Levenshtein, spiked models) |
 | [primer_approach_680.md](primer_approach_680.md) | **Textbook primer** — 680 language from RS/MCA to \(N_t\) reduction (self-contained) |
 | [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md) | Coset/MDS geometry of \(N_t\), B21–B22, open kernel, Track B |
