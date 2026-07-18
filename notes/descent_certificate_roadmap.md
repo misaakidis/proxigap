@@ -47,8 +47,11 @@ leaves the prize band; it transports the underdetermined census from
 deployed \(n\) (intractable) to \(n\le64\) (exhaustible), which is
 exactly what the assembly in Step 3 needs. MCA/line version: apply the
 rung per slope \(z\) to the pencil \(u+zv\) (evenness of the pair
-required — fiber words qualify); CA/MCA/line variants of the lemma are
-the remaining Step-1 writing [OPEN, mechanical].
+required — fiber words qualify). **CA and line Merge Lemma variants:
+written in `merge_lemma_CA_line.md` [DERIV]** — ledgers kept separate;
+evenness of *both* pencil words needed for slope-uniform even-word Cor. 1;
+two-word identity applies without evenness but with \(z\)-dependent odd
+parts.
 
 ## 2. Step 2 — the rung theorem [THEOREM — see `rung_theorem.md`]
 
@@ -341,5 +344,11 @@ raw \(C(n/2,5)\) replay. Kill criterion 1 still unchallenged on the
 empty; scaling claim of flat per-rung cost is **false** for the current
 enumerator.
 
-**T4–T5.** Pending (CA/line merge lemmas drafted in
-`merge_lemma_CA_line.md`; experimental packet next).
+**T4 verdict.** CA and line Merge Lemma variants landed in
+`merge_lemma_CA_line.md` [DERIV]: same Prony/BM dictionary per pencil
+slope; evenness of both \(u,v\) required for slope-uniform even-word
+descent; otherwise two-word identity with \(z\)-dependent odd parts.
+Ledgers remain separate (Paper C). Empirical CA/line descent instances
+still [OPEN] — not blocking list-side assembly.
+
+**T5.** Pending (experimental per-rung Hankel packet extension).

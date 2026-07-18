@@ -29,6 +29,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing** [THEOREM]: valuation-parity lemma → deterministic S-ceiling for polynomial words → class quenched ceiling; kernel conserved for arbitrary words |
 | [audit_rsmca_unsafe.md](audit_rsmca_unsafe.md) | Partial audit of rs-mca unsafe staircase: collision-pricing layer PASS (margins reproduced ±5 bits); conversion layer still pending |
 | [rung_theorem.md](rung_theorem.md) | **Rung Theorem** [THEOREM] — two-word descent identity, proof, E-type lemma, enumerator scope (\(m\le5\)), Lean sketch |
+| [merge_lemma_CA_line.md](merge_lemma_CA_line.md) | Merge Lemma CA/line variants [DERIV] — pencil per slope; evenness of both words; Paper C ledger separation |
 | [descent_certificate_roadmap.md](descent_certificate_roadmap.md) | **Operative roadmap** — Descent Certificate path to the adjacent staircase; rung theorem RS_n → RS_{n/2} ⊕ Curve_{n/2} |
 | [DIRECTION.md](DIRECTION.md) | **Session direction** — north star (tower recursion → T3-weak), priority stack, kill criteria (2026-07-17) |
 | [proximity_prize_report.md](proximity_prize_report.md) | **Corrected claims only** — current state, two-fluid law, open problems, file map |
@@ -159,4 +160,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: T3 double descent \(\Lambda_{14}(128,5)=0+0\) exhaustive at \(p{=}257\); wall-clock prediction FAILED (9.4h vs 30–60 min) — per-rung cost not flat.*
+*Last updated: T4 CA/line Merge Lemma variants in `merge_lemma_CA_line.md` [DERIV]; T3 emptiness HOLD, wall-clock scaling FAIL.*
