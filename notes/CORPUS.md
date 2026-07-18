@@ -185,4 +185,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: §27–§28 lift blocks + almost-all theorem \(P(T\\ge1)\\le1632/p\). Next: exact \(\\mathbb E[I_b]\).*
+*Last updated: §27–§28 lift blocks + almost-all theorem \(P(T\ge1)\le1632/p\). Next: exact \(\mathbb E[I_b]\).*
