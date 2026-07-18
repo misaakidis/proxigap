@@ -1,0 +1,294 @@
+# Lines above the Johnson bound: a dichotomy, a census, and a reduction of mutual correlated agreement to a cluster count
+
+*Draft note, 2026-07-18. Prepared for the audience of "Open Problems in List
+Decoding and Correlated Agreement" (Arnon–Boneh–Fenzi, ePrint 2026/680) and
+the Ethereum proximity-prize community. Notation follows 680 throughout.
+Every claim is tagged [proved] (machine-verified elementary proof, or Lean
+with axiom footprint stated), [audited] (computation replayed independently
+of its source), or [conj] (conjecture, evidence stated). This note claims a
+solution to neither grand challenge.*
+
+## Abstract
+
+In the proximity-prize lecture accompanying 680, the field's five agreement
+notions are collapsed to two: line decoding — the strongest, and the one
+coding theorists actually prove — and mutual correlated agreement (MCA), the
+one SNARK analyses consume; a short pigeonhole (the relation theorem, 680
+Thm. 4.22) converts the former into the latter and remains valid at every
+distance. The million-dollar question is then: what do the codewords close
+to a line look like above the Johnson bound? We give a structure theorem
+for exactly that population. For 𝒞 = RS[𝔽,ℒ,k] and an arbitrary line
+γ ↦ f₁ + γ·f₂ in 𝔽ⁿ: (i) each codeword's agreement with the moving word is
+affine in γ pointwise, so every close codeword is either a member of an
+explicitly parameterized collinear family or *sporadic*, δ-close at no more
+than ⌊(n−|Z|)/t⌋ challenges [proved]; (ii) an exact enumerator (all
+challenges simultaneously) finds, at small scale, that the sporadic
+population matches the annealed count over four orders of magnitude, with
+all structure confined to a Poisson-priced degenerate class [exhaustive
+small-scale computation]; (iii) a counting lemma converts a bound on the
+sporadic *cluster count* N_t, together with a list bound at radius δ + t/n,
+into (δ, α, (n+1)/q)-line decodability, hence into
+ε_mca(𝒞,δ) ≤ (n+1)·(N̄ + L̄ + L + 1)/q at any δ, via the relation theorem
+as a black box [proved]. The MCA grand challenge is thereby re-expressed as
+the list grand challenge plus one new, strictly line-local counting
+problem, which we pose precisely. On smooth domains the persistent (all-γ)
+sector is supported exactly on the antipodal-symmetry locus of the folded
+word — the same structured sector known to force the failure of the
+challenges near capacity, whose location is a finite, audited computation.
+
+## 1. Introduction
+
+The prize lecture organizes proximity notions as a ladder — proximity gap,
+correlated agreement, CA with linear constraints, MCA, line decoding — and
+makes two points that organize this note. First, line decoding (GG25
+Def. 3.1; 680 Def. 4.21) is the notion that positive results actually
+establish, and it implies the rest. Second, the relation theorem (680
+Thm. 4.22): if 𝒞 is (δ, α, (n+1)/q)-line-decodable then ε_mca(𝒞,δ) ≤ α —
+by an n+1-subsets-of-[n] pigeonhole that does not care whether δ is below
+the Johnson bound (confirmed explicitly in the lecture's Q&A; for degree-d
+curves, dn+1 replaces n+1). Consequently the MCA grand challenge reduces
+to a question the lecture states in one sentence: *what happens to the
+codewords close to a line when δ exceeds J(δ_min(𝒞))?*
+
+Below Johnson the answer is classical: few close codewords, well-behaved
+lists, line decodability with a ∝ n (BCIKS20, BCHKS25, restated as line
+decoding by recent work). Near capacity the answer is also known: the
+challenges fail, on smooth domains, by explicit constructions (KKH26; 680
+Thm. 4.17 and Appendix C). This note is about the band in between. We do
+not close it. We prove what the close-codeword population of a line looks
+like structurally, measure it exhaustively at small scale, and prove that
+one number — a cluster count — is all that separates these facts from an
+above-Johnson MCA bound.
+
+Contributions, each elementary once stated:
+
+- **C1 (dichotomy) [proved].** Pointwise, agreement along a line is affine
+  in the challenge: a codeword agrees with f₁+γf₂ at a point x at exactly
+  one γ (if f₂(x) ≠ 0), at every γ (iff f₂(x) = 0 and c(x) = f₁(x)), or
+  never. Everything below is bookkeeping over this trichotomy.
+- **C2 (fold factorization) [proved].** On the lines FRI actually draws —
+  f₁ = r_e, f₂ = r_o for a committed word r on a smooth domain — the
+  next level's S-sector condition factors, identically in γ, into two
+  pointwise conditions, one per squaring-fiber root; the all-γ (persistent)
+  case holds exactly where r is antipodally symmetric and the codeword
+  agrees with it there. The structured/generic split of the near-capacity
+  counterexamples is thus *derived* from the line geometry, not assumed.
+- **C3 (bridge) [proved].** Counting lemmas B1–B2 convert (cluster count +
+  generator-list bound) into (δ, α, (n+1)/q)-line decodability on every
+  line — degenerate lines handled by the scaling automorphism — and hence,
+  by 680 Thm. 4.22, into an MCA bound at any δ.
+- **C4 (census) [exhaustive small-scale].** An exact enumerator over entire
+  lines finds the sporadic population annealed and the collinear class
+  Poisson-priced, with adversarial plants recovered exactly and isolated.
+- **Open problem (§7).** The cluster count N_t for smooth-domain RS lines
+  in the window t ∈ (k, a₀−|Z|−1]: show it is the annealed count up to
+  polynomial factors. This is the single object standing between C1–C3 and
+  the MCA grand challenge, given the list grand challenge as the other
+  input.
+
+## 2. Preliminaries
+
+𝒞 = RS[𝔽,ℒ,k] ⊆ 𝔽ⁿ, q = |𝔽|, n = |ℒ|, rate ρ = k/n; ℒ smooth (680
+Def. 2.12) where relevant. Λ(𝒞,δ,f) and Λ(𝒞,δ) as in 680 Def. 2.8;
+a₀ := ⌈(1−δ)n⌉. Line decodability and the relation theorem as in 680
+Def. 4.21 / Thm. 4.22: the witness is a function U: 𝔽 → 𝒞, the event is
+Pr_γ[Δ(f₁+γf₂, U(γ)) ≤ δ] ≥ α, the conclusion is u₁,u₂ ∈ 𝒞 with
+U(γ) = u₁+γu₂ on a β-fraction; β = (n+1)/q suffices for ε_mca ≤ α.
+
+Anatomy of a line. For a line γ ↦ f₁ + γ·f₂ define
+
+  Z := {x : f₂(x) = 0},   P(c) := #{x ∈ Z : c(x) = f₁(x)},
+  spor_γ(c) := #{x ∉ Z : c(x) = f₁(x) + γ·f₂(x)},
+
+so agreement of c with the γ-th point is P(c) + spor_γ(c). The names are
+justified by Theorem 1.
+
+## 3. The dichotomy [proved]
+
+**Theorem 1 (pointwise dichotomy).** For c ∈ 𝒞 and x ∈ ℒ, the challenge
+set {γ : c(x) = f₁(x)+γf₂(x)} is a single γ if f₂(x) ≠ 0; all of 𝔽 if
+x ∈ Z and c(x) = f₁(x); empty otherwise. Hence Σ_γ spor_γ(c) = n − |Z|
+exactly, P(c) ≤ |Z|, and for every t ≥ 1,
+#{γ : spor_γ(c) ≥ t} ≤ ⌊(n−|Z|)/t⌋.
+
+*Proof.* c(x) − f₁(x) − γf₂(x) is affine in γ; the counts are Markov over
+a mass of n − |Z| pointwise incidences, one per off-Z point. ∎
+
+**Theorem 2 (fold factorization).** Let ℒ be smooth of even order, r a
+word on ℒ with pair split (r_e, r_o) over ℒ⁽²⁾ = {x² : x ∈ ℒ}, and take
+the FRI line f₁ = r_e, f₂ = r_o. For a codeword c one level down with
+coefficient split (q₀,q₁), A := q₀ − (f₁+γf₂)_e-part bookkeeping as in the
+folding identity, the S-sector condition A² = yB², (A,B) ≠ (0,0) at a
+fiber {x,−x} satisfies, identically in γ,
+
+  A(y)² − y·B(y)² = Φ₊(γ)·Φ₋(γ),  Φ_ε(γ) = c(εx) − r(εx) − γ·(fold shift),
+
+i.e. it factors into the two pointwise conditions of Theorem 1 at the two
+fiber roots; the S-condition holds iff exactly one factor vanishes. The
+persistent case (all but ≤ 1 challenge) holds iff exactly one fiber root x̃
+has r antipodally symmetric there and c agreeing with the symmetric part.
+Hence: **persistent mass along a FRI line is supported exactly on the
+antipodal-symmetry locus Z(r_o) of the committed word.** (Full statement
+and proof: `dichotomy_lemma.md`, Lemma 3; machine-verified exhaustively —
+every member × fiber × challenge at p = 17 — in
+`experiments/verify_dichotomy.py`.)
+
+Two consequences worth stating in the lecture's own imagery. The green
+squares near a line are of two kinds: members of γ-families c_γ = c⁰+γc¹ —
+lines *inside the code*, exactly the collinear witnesses the b-side of line
+decodability asks for — and sporadic squares, each visible at O(n/t)
+challenges only. And a word with no antipodal symmetry has no persistent
+sector at all: whatever danger it poses must cluster, and clustering is
+what §5 measures and §7 poses.
+
+## 4. The bridge: from cluster counts to MCA [proved]
+
+Define the **cluster count** and the **persistent list** of a line:
+
+  N_t := #{c ∈ 𝒞 : ∃γ, spor_γ(c) ≥ t},
+  L_pers(θ) := #{c : P(c) ≥ θ}  (= 0 if |Z| < θ; ≤ |Λ(𝒞, 1−θ/n, f₁)|).
+
+**Lemma B1 (non-degenerate lines).** For t ∈ [1, a₀−1] and any witness U
+with close-set G: if |G| > N_{t+1}·⌊(n−|Z|)/(t+1)⌋ + n·L_pers(a₀−t), then
+some u₁,u₂ ∈ 𝒞 (u₂ = 0 allowed) satisfy U(γ) = u₁+γu₂ on ≥ n+1 challenges.
+
+*Proof sketch.* Partition the codewords U uses by persistent mass. A
+codeword with P(c) < a₀−t must bring spor ≥ t+1 to any challenge it
+serves, so it is N_{t+1}-counted and serves ≤ ⌊(n−|Z|)/(t+1)⌋ challenges
+(Theorem 1). A codeword with P(c) ≥ a₀−t is L_pers-counted. If no pair
+(u₁,u₂) matches U on n+1 challenges then in particular no *constant*
+family does — every codeword appears ≤ n times — and summing the two
+classes bounds |G|, a contradiction. Constant families are legitimate
+witnesses since 0 ∈ 𝒞. ∎
+
+**Lemma B2 (degenerate lines, f₂ = s·f₁ including s = 0).** 𝒞 is
+(δ, α, (n+1)/q)-line-decodable on such lines for
+α = (|Λ(𝒞,δ,f₁)|·(n+1)+2)/q: multiplying by the unit (1+γs) preserves
+agreement sets pointwise, so U(γ)/(1+γs) ∈ Λ(𝒞,δ,f₁) and pigeonhole hands
+the family (c₀, s·c₀) directly.
+
+**Theorem B3 (composition).** Suppose N_{t+1} ≤ N̄ uniformly over
+non-degenerate lines, and write L̄ := |Λ(𝒞, δ+t/n)| ≥ every L_pers(a₀−t),
+L := |Λ(𝒞,δ)|. Then by B1–B2 and 680 Thm. 4.22, for every δ:
+
+  ε_mca(𝒞, δ) ≤ (n+1)·(N̄ + L̄ + L + 1)/q.
+
+(Proofs and the exact per-line constants: `bridging_lemma.md`. Verified:
+exhaustive over all 17³ codewords at p = 17; non-trivial branch fired at
+p = 97, where a scalar line forces G_max = 97 > bound = 1 and the witness
+interpolated from a degenerate subset covers 97/97 challenges —
+`experiments/verify_bridging.py`.)
+
+Theorem B3 is the note's pivot, so we spell out what it says in the
+lecture's terms. The relation theorem was the last step of the ladder; B3
+supplies the missing penultimate step at any δ. Its inputs are exactly:
+the **list grand challenge** at radius δ (and δ + t/n) — quantities the
+prize already asks for — and **one new object**, N̄, which is strictly
+line-local and did not previously have a name. Both grand challenges
+appear on the right-hand side of a single inequality, which also makes
+precise the lecture's remark that resolving one challenge "probably has
+implications" for the other: on this route, the list challenge is
+literally an input to the MCA challenge.
+
+## 5. The census: what lines actually look like [exhaustive small-scale]
+
+A dividend of Theorem 1: since a cluster of size ≥ k+3 contains a
+(k+3)-subset, and "these k+3 values lie on a degree-<k curve" is a system
+of affine-in-γ conditions, sweeping all subsets enumerates **every close
+codeword at every challenge simultaneously** — no sampling, no per-γ
+decoding. We ran RS[𝔽_p, μ₃₂, 5], p ∈ {97, 193}, C(32,6) = 906192 subsets
+per line, sixteen lines (random, planted, scalar, zero-rich)
+(`experiments/cluster_census.py`; predictions pre-registered in the file
+header before the first run).
+
+Findings, against the annealed benchmark E[N_t] ≈ C(n−|Z|, t)·p^{k+1−t}:
+
+- **F1.** Random lines sit on the annealed curve over four orders of
+  magnitude (p = 193: N₈ = 247–269 vs 280 predicted; N₉ = 4–8 vs 3.9;
+  N₁₀₊ = 0 vs 0.046), both primes. Adversarial plants (a corrupted
+  codeword placed at challenge γ*) were recovered at γ* with their exact
+  cluster size, 6/6, and elevated no other challenge. One background
+  spor-11 cluster appeared once at p = 97 — a ~1.5%-per-line event under
+  the annealed law; recorded, not explained away.
+- **F2.** The collinear (all-γ) class is itself Poisson-priced: a generic
+  line needs two vanishing conditions per subset (observed 91–108 vs
+  ≈ 96 = m/p² at p = 97; 28–31 vs ≈ 24 at p = 193), a scalar line one
+  (observed 10143 vs ≈ 10266 = m/p + C(12,6); 5480 vs ≈ 5619) — the
+  q-family of Lemma B2 appearing in the enumerator as an exactly priced,
+  structurally separated class.
+- **F3.** Zero-rich lines (|Z| = 8) drop to the C(24,t) background; the
+  persistent sector creates no sporadic clusters.
+
+In the lecture's picture: at these scales, above-Johnson lines are
+collinear families plus an annealed-rare sporadic remainder — line
+decodability holding with the collinear b-side carrying essentially all of
+the excess. The open problem is that this is not an artifact of small n.
+
+## 6. The far end of the band, for context [audited]
+
+The same structured sector that carries the persistent mass is what breaks
+the challenges near capacity (KKH26; 680 Thm. 4.17: distance capacity −
+Ω(1/log n) is necessary). Two quantitative facts sharpen the band's far
+end for production parameters (replayed independently in
+`notes/audit_rsmca_unsafe.md`; recomputed by bisection with a self-test in
+`linter/stark_lint.py`): for KoalaBear p = 2³¹−2²⁴+1, n = 2²¹, ρ = 1/2,
+budget 2⁻¹²⁸·p⁶ (by 680 Lemma 2.21 this is the list challenge for 𝒞^{≡6}),
+the list predicate fails for every δ ≥ 0.467828 — a reserve ≈ 2⁻⁵ below
+capacity — and the failure margin moves ≈ 31.2 bits per single agreement
+step, so the transition completes within ~1.5 steps of 1/n. Design
+reading: past that floor, no affordable spot-check, sample, or alphabet
+budget converts into radius; budget buys security margin at fixed δ. On
+the two-fluid conjecture the Ω(1/log n) necessity is also sufficient with
+constant ≈ 0.68 calibrated at the audited point [conj].
+
+## 7. The open problem
+
+**Cluster count for smooth-domain RS lines.** Let 𝒞 = RS[𝔽,ℒ,k], ℒ smooth,
+δ ∈ (J(δ_min(𝒞)), δ_min(𝒞) − Ω(1/log n)), a₀ = ⌈(1−δ)n⌉. For lines with
+f₂ ∉ 𝔽·f₁ and t in the window (k, a₀−|Z|−1], show
+
+  N_t ≤ poly(n) · max(1, C(n−|Z|, t)·q^{k+1−t}).
+
+The window's ends are provably necessary: for t ≤ k interpolation gives
+N_t ≥ q^{k−t}; for t above the Johnson agreement the per-challenge lists
+are O(1) but the union over challenges reinstates a q-factor, and for
+θ > |Z| the persistent class is empty (Theorem 1), fixing the upper limit.
+Degenerate lines are excluded because Lemma B2 handles them (their
+q-scaling cluster count is real, and harmless). By Theorem B3, this bound
+with the list grand challenge at δ + t/n yields the MCA grand challenge's
+conclusion at δ, up to the (n+1)/q factors displayed there.
+
+Status against the literature: an adversarial sweep (line-restricted
+moment/energy averaging; fold-randomness quantifiers in FRI/STIR/WHIR
+soundness proofs; invariance testing; joint-moment subset-sum counting;
+2026 concurrents) found no statement of this object or a transferable
+bound for it; the nearest relatives are 680's §5 transfers (global, both
+directions) and GG25's line decoding (the notion our lemmas target, not a
+bound on N_t). We therefore pose it as new, with the census as its
+evidence base and the window arithmetic as its sanity frame.
+
+## 8. Epistemic status
+
+Per the lecture's closing request, the discipline is stated explicitly.
+[proved]: Theorems 1–2, Lemmas B1–B2, Theorem B3's counting content — all
+elementary, all machine-verified by exhaustive small-scale computation;
+the underlying folding identity and the below-Johnson list bounds are
+Lean-checked (zero sorry; axioms propext, Classical.choice, Quot.sound;
+`Proxigap/`). [audited]: the §6 floor and cliff. [conj]: the annealed
+cluster bound (§7) and the two-fluid constant. Experiments pre-register
+predictions in file headers; one misprediction (the Poisson rate of the
+degenerate class) is recorded as such in `dichotomy_lemma.md` §7. Neither
+grand challenge is claimed; what is claimed is a structure theorem for
+lines, an exact census method, a two-lemma bridge whose only inputs are
+the prize's own list challenge and the cluster count, and the precise
+statement of that count.
+
+## References (compact)
+
+ABF 2026/680 and the works it surveys, cited here by its numbering:
+Defs. 2.8–2.13, 4.21; Thms. 4.8, 4.17, 4.22; Lemma 2.21; §5; Appendix C.
+GG25 (line decoding; relation theorem). BCIKS20, BCHKS25 (CA to Johnson).
+KKH26 (capacity failure). GCXK25 (global list→MCA transfer). Repository
+artifacts: `dichotomy_lemma.md`, `bridging_lemma.md`,
+`experiments/{verify_dichotomy,cluster_census,verify_bridging}.py`,
+`notes/audit_rsmca_unsafe.md`, `linter/stark_lint.py`, `Proxigap/` (Lean).
