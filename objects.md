@@ -24,8 +24,8 @@ definitions), PROTOCOL (soundness statements).*
 | power curve {∑ⱼ γʲfⱼ}; ℱ_curves | — | CURVE | 𝒞's field | `Proxigap/CurveDichotomy.lean` | pointwise dichotomy + challenge cap (≤ℓ) [Lean]; B1–B10 lift + cluster count open |
 | persistent sector; L_pers(θ) | part of "Inv" | LINE | as line | `bridging_lemma.md` | [proved]: supported on Z; = symmetry locus on FRI lines (Thm 2) |
 | degenerate class; collinear γ-families | q-families | WITNESS | as line | `dichotomy_lemma.md`; census | [proved]: = Def. 4.21's collinear witnesses; Poisson-priced empirically |
-| cluster count N_t | — | LINE | as line; **benchmark must be subfield-aware** (B7) | `bridging_lemma.md` | **THE open object** (line form): mid-\(W\in[2,d-2]\) past annealed cutoff (A2). Closed B11–B19 slices ≠ prize progress |
-| MDS-coset slices B11–B19 | — | LINE | \(D=\mathrm{RS}_k+\langle f_2\rangle\); e₂=0 ⇒ MDS | `bridging_lemma.md` B11–B19; `experiments/verify_B16_B17.py` | B11–B13, B14.i, B15–B19 **[THEOREM]** (scaffolding); open band \(W\in[2,d-2]\) only |
+| cluster count N_t | — | LINE | as line; **benchmark must be subfield-aware** (B7) | `bridging_lemma.md` | **THE open object**: constant-rate high-band \(B_*\) + \(W>\tau\). B21–B22 close mid-band / bounded-\(k\) \(W=2\) |
+| MDS-coset slices B11–B22 | — | LINE | \(D=\mathrm{RS}_k+\langle f_2\rangle\); e₂=0 ⇒ MDS | `bridging_lemma.md` B11–B22; `experiments/verify_B22.py` | B11–B22 **[THEOREM]**; \(W=2\) annealed edge poly for \(k=O(1)\) (B22). Open: constant-rate high-band + \(W>\tau\) |
 | excess coset agreement e₂ = m₂ − k | — | LINE | as line | B4 regime caveat | the above-Johnson line invariant; conjecture not yet e₂-stratified |
 | ε_ll (line-annealed list error) | pencil-annealed | LINE | as line | `addressing_680.md` §6 | secondary object — see fork below |
 | line decodability (δ,α,β); relation theorem | — | NOTION | witness U: 𝔽→𝒞 | GG25 Def. 3.1 / 680 Def. 4.21, Thm 4.22 | external; valid at all δ; curves need dn+1 |
@@ -44,15 +44,15 @@ definitions), PROTOCOL (soundness statements).*
 - B7 (domination): N_t ≥ \|Λ(𝒞, 1−t/n, f)\| for every word — cluster bound ⟹ list challenge at reduced radius. Forces the subfield-aware benchmark.
 - **Unification (§7½)**: cluster count + persistent-sector list = ONE subset-restricted RS list problem (the two translate-spectrum ends). c ≈ 0.68 = the derivable annealed-cutoff constant (base-field cutoff t≈1,116,050 = floor a₀±4), NOT a calibration.
 - B8 (half-quenched moment) [Lean core: `card_agree_ge_le` (annealed benchmark C(n,m)q^{n−m} as a theorem), `card_agreeOn_eq`, `card_generators_cluster_le` (per-(c,γ) generator count ≤ benchmark)]: for every f₁, E_{f₂}[off-zero cluster count] ≤ A(t+1); B7 tight up to annealed slack for all but q^{−s} of generators; kernel = census of the exceptional generator set. (FULLY Lean now: `sum_generators_cluster_le` — Σ over all generators of the off-γ=0 cluster class ≤ |Cs|·(q−1)·A(t+1), the complete half-quenched moment; per-(c,γ) count and benchmark also machine-checked.)
-- B9 (two-tier decomposition, any extension degree): extension-challenge clusters of base-valued lines = (base cluster) × (generator-list member), affine families; proves the subfield stratification of correction #3.
+- B9 (two-tier decomposition, any extension degree) [Lean core: `twotier_components` in `Proxigap/TwoTier.lean` — the componentwise split c₀ = β₁+g₀β₂, cⱼ = gⱼβ₂ over a systematic 𝔹-basis, pure linear-independence]: extension-challenge clusters of base-valued lines = (base cluster) × (generator-list member), affine families; proves the subfield stratification of correction #3. RS collapse (>k ⟹ one slope) follows from `RSCode_agreement_le` (remark, not reproved).
 - B3 sharpened (via Lean B2): ε_mca ≤ (N̄⌊n/(t+1)⌋ + nL̄ + 1)/q — the L input is deleted; two inputs only.
 - B10 (translation invariance) [Lean]: mcaBadFrac invariant under codeword translation of either word; LineKernel-over-all-lines is UNSUPPLYABLE (near-codeword generators carry a harmless q-family). Translation and the B2 scaling automorphism are INDEPENDENT repairs (neither covers the other's regime); the supply-ready capstone is `mcaErrorLE_of_lineKernel_main`: scalar lines 1/q unconditionally + class bounds at some translate of every non-scalar line — the exact supply target of the conjecture.
 - B11–B13, B14.a–b, B14.i [THEOREM]: weak/seed cluster bounds; relative seeds; line-meets-code ⇒ \(N_t=1\).
-- B15–B19 [THEOREM]: \(e_2=0\Rightarrow D\) MDS; \(W=1\Rightarrow N_t\le1\) for \(t\ge k+2\); \(W\ge d-1\Rightarrow N_t=0\) for \(t\ge k+2\); unique-decoding strip; \(W=d-2\Rightarrow N_t=0\) for \(t\ge k+3\). Open band: intermediate coset weights \(2\le W\le d-2\).
+- B15–B22 [THEOREM]: MDS coset spectrum for \(W\le\tau\) (B21); **B22** \(W=2\Rightarrow N_{k+2}\le 1+\binom{n-2}{k-1}\) (poly if \(k=O(1)\)). Open: constant-rate high-band + \(W>\tau\).
 - Restriction proposition (persistent sector, commit `5d170f6`) [THEOREM]: C.6 / KKH mechanism survives fiber-aligned \(Z\supseteq\psi^{-1}(Q)\); structured branch of persistent-sector dichotomy settled constructively. Open half = game-form genericity over coset representatives \(Z_v=\mathrm{Agr}(f_2,v)\).
 - Kernel-equivalence (rung track): E_w-form ⟺ windowed S-form, the useful direction by rung induction (`notes/rung_theorem.md`).
 
-**Namespace note.** MCA ladder = **B1–B10** (line→MCA). MDS-coset / seed slices = **B11–B19** (`bridging_lemma.md`). Do not collide these series in prose.
+**Namespace note.** MCA ladder = **B1–B10** (line→MCA). MDS-coset / seed slices = **B11–B22** (`bridging_lemma.md`). Do not collide these series in prose.
 
 ## Declared forks and non-edges (read before extending)
 
@@ -90,17 +90,19 @@ definitions), PROTOCOL (soundness statements).*
 ## Prize focus (direction review 2026-07-18)
 
 **Must prove (prize face):**
-1. Mid-\(W\) \(N_t\) past annealed cutoff (Lemma A2 / intermediate MDS-coset weights).
+1. Constant-rate high-band \(B_*\) at \(t=k+2\) (B22 is poly only for \(k=O(1)\)), and cosets \(W>\tau\).
 2. Persistent lists on **non-aligned** leader \(Z_v\) vs annealed (genericity census).
 
 **Scaffolding — demote (not the challenge):**
-closed B11–B19 edge cases; aligned-\(Z\) settled branch; further Bonneau slices;
-rung↔line weld (unless FRI submission); \(\varepsilon_{ll}\); metaphor mining without a
-mid-\(W\) or generic-\(Z\) lemma.
+closed B11–B22 edge/spectrum / bounded-\(k\) cases; aligned-\(Z\) settled branch;
+rung↔line weld (unless FRI submission); \(\varepsilon_{ll}\). BCHKS TR25-169 = classical
+Johnson floor + Thm 1.9 polarity — not an A2 ingredient.
 
 **Risk reminder.** Cleaning isolates two leftovers; it does **not** reduce their
 classical hardness. Track B (FRI-only \(N_t\)) is a valid weaker submission if
 worst-case A2 stalls — say so explicitly.
+
+**Primers:** [`notes/primer_approach_680.md`](notes/primer_approach_680.md) (MCA→\(N_t\)) → [`notes/coset_Nt_geometry_primer.md`](notes/coset_Nt_geometry_primer.md) (coset/MDS/geometry + Track B) → [`notes/Nt_attack.md`](notes/Nt_attack.md).
 
 ## Corrections ledger
 

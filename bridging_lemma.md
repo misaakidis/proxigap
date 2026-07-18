@@ -17,7 +17,7 @@ cap, triple rigidity — RS instance via `RSCode_agreement_le`), B7, B10
 annealed benchmark `card_agree_ge_le : #{g : agr(g,u) ≥ m} ≤ C(n,m)q^{n−m}`
 the per-(c,γ) generator count `card_generators_cluster_le`, and the full
 half-quenched moment `sum_generators_cluster_le` — B8 is now entirely
-machine-checked).  Prose-only: B6 (narrative), B9 (two-tier decomposition).*
+machine-checked).  Prose-only: B6 (narrative); B9's RS-collapse step (its algebraic core `twotier_components` is Lean, `Proxigap/TwoTier.lean`).*
 
 ## Setting
 
@@ -387,11 +387,10 @@ unconditionally, and every non-scalar line needs the class bounds only at
 some codeword translate.  **That hypothesis is the exact supply target of
 the subfield-aware conjecture.**
 
-## MDS-coset / seed slices B11–B19
+## MDS-coset / seed slices B11–B22
 
-*Namespace:* distinct from MCA ladder B1–B10. Closed edge cases below are
-**scaffolding** — not the prize face. **Open band only:** intermediate coset
-weights \(2\le W\le d-2\) past annealed cutoff (feeds Lemma A2). Focus:
+*Namespace:* distinct from MCA ladder B1–B10. **Open:** constant-rate high-band
+and \(W>\tau\). B22 closes bounded-\(k\) \(W=2\) at \(t=k+2\). Focus:
 [`notes/Nt_attack.md`](notes/Nt_attack.md), [`objects.md`](objects.md) § Prize focus.
 
 ## Lemma B11 (weak cluster bound for \(t>m_2\)) [THEOREM, elementary]
@@ -675,31 +674,145 @@ N_{k+2}\;\le\;B_{d-2}(f_1+D).
 \(N_5=0\) and \(N_4\le5\); among \(W=d-2\) cosets of a fixed \(D\),
 \(B_{d-2}\in[1,7]\).
 
+## Lemma B20 (weight-2 cosets: spectrum collapse) [THEOREM, elementary]
+
+*Special case of B21 with \(W=2\).* Assume \(e_2=0\), \(d\ge 5\), coset weight \(W=2\).
+Then \(B_2=1\), \(B_w=0\) for \(3\le w\le d-3\), \(N_t\le 1\) for \(t\ge k+3\), and
+\(N_{k+2}=1+B_{d-2}\).
+
+*Verified:* 300 planted \(W=2\) at \((17,8,2)\); see also `experiments/verify_B20.py`.
+
+## Lemma B21 (weight-\(W\) spectrum collapse for \(W\le\tau\)) [THEOREM, elementary]
+
+Assume \(e_2=0\) so \(D\) is MDS \([n,k+1,d]\) (B15). Let
+\(\tau:=\lfloor(d-1)/2\rfloor\) and suppose the coset \(f_1+D\) has weight
+\(W\) with \(1\le W\le\tau\). Let \(e\) be a weight-\(W\) representative
+(unique by MDS unique decoding) and \(S:=\mathrm{supp}(e)\).
+
+Then every nonzero \(c\in D\) satisfies
+\[
+\mathrm{wt}(e+c)\;\ge\;d-W,
+\]
+with equality iff \(\mathrm{wt}(c)=d\) and \(c|_S=-e|_S\). Consequently
+\[
+B_W=1,\qquad
+B_w=0\text{ for all }W+1\le w\le d-W-1,
+\]
+and
+\[
+\begin{aligned}
+N_t&\;\le\;1&&\text{for all }t\ge k+W+1,\\
+N_{k+W}&\;=\;1+B_{d-W}.
+\end{aligned}
+\]
+In particular B16 (\(W=1\)) and B20 (\(W=2\)) are the cases \(W=1,2\).
+
+*Proof.* Write \(S=\mathrm{supp}(e)\). The zero set of \(e+c\) is
+\[
+\bigl(\mathrm{zeros}(c)\setminus S\bigr)
+\;\cup\;
+\{p\in S:c_p=-e_p\}.
+\]
+Let \(m:=\#\{p\in S:c_p=-e_p\}\) and \(z_S:=\#\{p\in S:c_p=0\}\).
+For \(c=0\) one has \(\mathrm{wt}(e)=W\). For \(c\neq 0\), \(\mathrm{wt}(c)\ge d\) so
+\(\lvert\mathrm{zeros}(c)\rvert\le k\), and each match forces \(c_p=-e_p\neq 0\), hence
+\[
+\lvert\mathrm{zeros}(e+c)\rvert
+\;=\;
+\lvert\mathrm{zeros}(c)\rvert-z_S+m
+\;\le\;
+k-z_S+m
+\;\le\;k+W,
+\]
+i.e. \(\mathrm{wt}(e+c)\ge d-W\). Equality needs \(m=W\), \(z_S=0\),
+\(\mathrm{wt}(c)=d\). Since \(W\le\tau\), the weight-\(W\) vector is unique, so
+\(B_W=1\). No mass in \(\{W+1,\ldots,d-W-1\}\). Agreement \(\mathrm{spor}\ge k+W+1\)
+means residual weight \(\le d-W-1\), hence only the \(B_W\) term. ∎
+
+*Verified:* `experiments/verify_B21.py` — \(W\le\tau\) including \(W=3\) at
+\((13,8,1)\) and \((19,9,2)\) (100/100 each); \(W\le 2\) at \((17,8,2)\).
+
+*Reading.* For every unique-decoding coset weight, the annealed-edge count
+\(N_{k+2}\) reduces to \(1+\sum_{j=0}^{W-2}B_{d-W+j}\) (high band only).
+Open at \(t=k+2\): poly-bound those high coefficients, and treat
+\(W>\tau\) (non-unique leaders; mid-band may be live).
+
+## Lemma B22 (\(W=2\) high band: MDS fiber bound) [THEOREM, elementary]
+
+Assume \(e_2=0\), coset weight \(W=2\), \(\mathrm{supp}(e)=\{i,j\}\). Then
+\[
+B_{d-2}
+\;\le\;
+\binom{n-2}{k-1},
+\]
+hence
+\[
+N_{k+2}\;=\;1+B_{d-2}\;\le\;1+\binom{n-2}{k-1}.
+\]
+In particular: if \(k=O(1)\) then \(N_{k+2}=\mathrm{poly}(n)\) on every weight-2
+coset — closing the \(W=2\) slice at the annealed edge for bounded dimension
+(e.g. FRI toy rates / short codes). At constant rate \(\rho=k/n\) the binomial
+is exponential, so the prize-rate case remains open.
+
+*Proof.* By B20, \(B_{d-2}\) counts weight-\(d\) codewords \(c\in D\) with
+\(c_i=-e_i\) and \(c_j=-e_j\). Any such \(c\) has exactly \(k\) zeros, all in
+\([n]\setminus\{i,j\}\).
+
+For each \(Z'\subset[n]\setminus\{i,j\}\) with \(\lvert Z'\rvert=k-1\), MDS
+projection on the \(k+1\) coordinates \(Z'\cup\{i,j\}\) yields a **unique**
+\(c^*=c^*_{Z'}\in D\) with \(c^*|_{Z'}=0\), \(c^*(i)=-e_i\), \(c^*(j)=-e_j\).
+This \(c^*\) is nonzero, so \(\lvert\mathrm{zeros}(c^*)\rvert\le k\). Those zeros
+already include \(Z'\) and exclude \(\{i,j\}\), hence \(c^*\) has **at most one**
+additional zero \(z\) in the complement. If that zero exists and
+\(\mathrm{wt}(c^*)=d\), then \(c^*\) contributes to \(B_{d-2}\).
+
+Every contributor arises this way: its zero set \(Z_*\) has size \(k\); pick any
+\(Z'\subset Z_*\) of size \(k-1\). Uniqueness forces \(c^*=c\). Therefore
+\[
+B_{d-2}
+\;\le\;
+\#\{Z'\}
+\;=\;
+\binom{n-2}{k-1}.
+\]
+(Each contributor is associated to \(k\) different \(Z'\), so the bound is loose
+by a factor \(k\), but of the same order.) ∎
+
+*Verified:* `experiments/verify_B22.py` — \(B_{d-2}\le\binom{n-2}{k-1}\) on planted
+\(W=2\) cosets; identity \(B_{d-2}=\) ratio-hit count for \(k\le 2\). Empirics:
+\(B_{d-2}\le 3\) at tested scales (far below the binomial).
+
+*Reading.* First nontrivial **poly(\(n\))** quenched bound on a mid-window
+high-band coefficient — but only when \(k\) is bounded. Prize constant-rate
+needs a \(k\)-independent (or \(n^{O(1)}\) at \(\rho=\Theta(1)\)) upgrade, or a
+separate argument for \(W>\tau\).
+
 ## Corollary (annealed-edge support)
 
 For \(t\ge k+2\), only cosets with \(W\le d-2\) can contribute to \(N_t\).
 For \(t\ge k+3\), only \(W\le d-3\). Combined with B16: the \(W=1\) slice is
 already \(\le1\) for all \(t\ge k+2\). Combined with B18 for
 \(W\le\tau\): those slices are \(\le1\) once \(t\ge n-\tau\).
+**Combined with B21:** for each \(W\le\tau\), the slice is \(\le1\) for all
+\(t\ge k+W+1\). At the typical large-\(q\) annealed edge \(t=k+2\), this
+fully clears \(W=1\) and reduces \(W=2,\ldots,\tau\) to high-band \(B_*\) bounds.
 
-## Open: intermediate band \(2\le W\le d-2\) at the annealed edge
+## Open: high-band at constant rate, and \(W>\tau\)
+*(B22 closes \(W=2\) at \(t=k+2\) for \(k=O(1)\); prize \(\rho=\Theta(1)\) open)*
 
-Bonneau needs the low-weight inputs \(B_v\) (\(v\le d-2\)) precisely in this
-band; they are **not** parameter-only (except \(W=1\) and \(W=d-1\), both
-already closed for \(t\ge k+2\) by B16–B17). Empirics at toy scale
-(miss-code, \(e_2=0\)): \(W\) concentrates in \(\{3,4\}\) for \(d=6\);
-\(N_{k+2}\) stays \(O(1)\)–\(O(n)\) while \(N_{k+1}\) tracks \(\Theta(A)\).
+After B21–B22 the remaining counting targets are:
+1. High-band \(\sum_{w=d-W}^{d-2}B_w\) for \(2\le W\le\tau\) with **\(k=\Theta(n)\)**
+   (B22’s \(\binom{n-2}{k-1}\) is exponential at constant rate).
+2. Cosets with \(W>\tau\) (non-unique leaders; mid-band may be live).
 
 **Corrected open kernel.** \(e_2=0\), nontrivial coset, \(t\) past annealed
-cutoff \(A_{\mathbb F}(t)\ll1\) (so typically \(t\ge k+2\) and \(q\gtrsim\binom{M}{t}^{1/(t-k-1)}\)):
+cutoff \(A_{\mathbb F}(t)\ll1\) (typically \(t\ge k+2\)), **constant rate**:
 prove
 \[
-\sum_{w\le n-t}B_w(f_1+D)\;\le\;\mathrm{poly}(n),
+\sum_{w\le n-t}B_w(f_1+D)\;\le\;\mathrm{poly}(n).
 \]
-with the sum supported only on \(W\le n-t\le d-2\). Equivalent: bound the
-number of weight-\(\le d-2\) vectors in an intermediate-weight MDS coset.
-(Average \(B_{d-2}\) is \(\binom{n}{d-2}(q-1)^{d-2}/q^{d-1}\), large before
-cutoff and \(\ll1\) after — need a *quenched* poly envelope.)
+BCHKS TR25-169 / Thm 1.9 reinforces that beyond-Johnson PG needs list
+control, but its hardness examples use additive domains — not an A2 tool.
 
 ## The FRI-escape probe: where committed words put the generator [conj + evidence]
 
