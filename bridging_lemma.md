@@ -701,6 +701,38 @@ number of weight-\(\le d-2\) vectors in an intermediate-weight MDS coset.
 (Average \(B_{d-2}\) is \(\binom{n}{d-2}(q-1)^{d-2}/q^{d-1}\), large before
 cutoff and \(\ll1\) after — need a *quenched* poly envelope.)
 
+## The FRI-escape probe: where committed words put the generator [conj + evidence]
+
+For FRI the generator is f₂ = r_o, the odd part of the committed word, and
+B8's exceptional set is near-codeword generators.  A probe
+(`experiments/fri_escape_probe.py`; μ₁₆⊂𝔽₉₇, k=4, folded to RS[μ₈,2],
+"far" = max agreement with RS[μ₁₆,4] below 8) measured where the odd part
+of a far-from-code word lands:
+
+- **Generic far words escape.** Of 400 far-from-code words, 99% have
+  odd-part agreement e₂ ∈ {2,3} — the annealed value (k′=2); only 1% reach
+  e₂ = 4 (the band edge), none reach e₂ ≥ 5.  So random far words have
+  annealed generators: B8 applies, no kernel.
+- **The exceptional set is adversarially reachable but splits.** The
+  planted construction r = (random even) + x·(codeword odd) is far
+  (measured max-agr 6) with e₂(r_o) = 8 exactly — but an exact-codeword
+  odd part makes f₂ − v = 0, a degenerate line, handled by B2 (1/q, no
+  kernel).  An adversary can also plant a *near*-codeword odd part
+  (v + few errors, e₂ in the middle band 5–7) inside a far word; generic
+  sampling never hits this, but it is constructible.
+
+Honest reading: the FRI escape is a **measure statement, not a worst-case
+one**.  Generic committed words never populate the dangerous band, and the
+exact-codeword corner is B2-safe; but a worst-case adversary controlling
+the committed word can construct far words whose odd part sits in the
+middle band, and those reduce exactly to the persistent-sector problem.
+The value is localization: the FRI-relevant kernel is not "all leader
+lines" but a specific, low-dimensional, descent-structured family —
+far even part plus near-but-not-codeword odd part — i.e. words whose odd
+part is *almost decodable one level down*.  That is precisely the
+recursion the descent program anticipates, now pinned to a constructible
+target and a 1%-tail measure statement for the generic case.
+
 ## The persistent-sector list problem (named after lit sweep #3) [OPEN]
 
 **Focus.** Primary open half = **leader genericity**: lists on non-aligned
