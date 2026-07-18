@@ -31,11 +31,10 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — modular \(a(p)\) law / lift past \(n{=}32\).**
-   §29 exact rate; §30: \(a(p)\) non-monotone (\(a(577)=0\),
-   \(a(641)=4\)); signs complementary on A-live2; \(p\)-independent
-   Boolean OPEN. Next: character/resultant death law; or lift atom
-   past \(n{=}32\) under empirical freeze; or submission one-pager.
+1. **Primary — prove \(a(p)=0\) for \(p>641\) / lift past \(n{=}32\).**
+   §31: character laws FAIL; finite freeze HOLD on tested primes —
+   only \(\{353,449,641\}\) have \(a>0\) for \(p\ge353\). Next: prove
+   vanishing for \(p>641\); or lift atom; or submission one-pager.
 
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);

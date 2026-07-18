@@ -1211,6 +1211,69 @@ law for \(a(p)\).
 \(n{=}32\) under the empirical freeze; or submission one-pager with
 explicit “\(a(p)=0\) at tested \(p\ge673\)” hypothesis.
 
+## 31. Biquadratic / odd-part death law for \(a(p)\) — PREDICTIONS
+(before `verify_live_pair_Alive2_mod.py`)
+
+### Round 1 (biquadratic-11)
+Among tested \(p\ge353\): \(a>0\) at \(\{353,449,641\}\), else \(0\).
+Candidate: \(11^{(p-1)/4}\equiv1\).
+
+1. **P1.** \(a(p)>0\iff 11\) biquadratic, for \(p\ge353\).
+2. **P2.** \(a(p)\in\{0,4\}\).
+3. **P3.** \(a(1153)=0\).
+4. **P4.** \(a(1697)=4\).
+
+### Round 2 (after P4 FAIL)
+Survivors: \(\mathrm{bq}(11)\land\mathrm{bq}(35)\), or \(\mathrm{bq}(11)\oplus\mathrm{bq}(15)\).
+
+5. **Q3.** \(a(1217)\) discriminates xor vs and.
+6. **Q4.** \(a(3617)=4\) if and/xor survive.
+
+### Round 3 (odd part of \(p-1\))
+Positives \(\{353,449,641\}\) are exactly \(p=2^k q+1\) with
+\(q\in\{5,7,11\}\). Unique further such prime \(<20\mathrm{k}\): \(1409=2^7\cdot11+1\).
+
+7. **R1.** For \(p\ge353\), \(a(p)=4\iff (p-1)/2^{v_2(p-1)}\in\{5,7,11\}\);
+   else \(a(p)=0\). Predict \(a(1409)=4\).
+8. **R2.** (alt) \(a(p)=0\) for all \(p>641\); then \(a(1409)=0\).
+
+**RESULTS (`verify_live_pair_Alive2_mod.py`, 2026-07-18) [FACT-C].**
+
+| claim | verdict | evidence |
+|---|---|---|
+| P2 \(a\in\{0,4\}\) for \(p\ge353\) | **HOLD** | all tested |
+| P1 / P4 bq(11) | **FAIL** | \(a(1697)=0\) with \(11\) biquadratic |
+| Q xor(11,15) | **FAIL** | \(a(1217)=0\) |
+| Q and(11,35) | **FAIL** | \(a(3617)=0\) |
+| R1 odd part \(\in\{5,7,11\}\) | **FAIL** | \(a(1409)=0\) (odd part \(11\)) |
+| R2 \(a(p)=0\) for all \(p>641\) | **HOLD** so far | zeros at \(673,769,929,1153,1217,1409,1697,3617\) |
+
+Extended table (\(32\mid p-1\)):
+
+| \(p\) | \(a(p)\) | odd\((p-1)\) |
+|---|---:|---:|
+| 353 | 4 | 11 |
+| 449 | 4 | 7 |
+| 577 | 0 | 9 |
+| 641 | 4 | 5 |
+| \(>641\) tested | 0 | (incl. 1409 with odd \(11\)) |
+
+**Freeze [CONJ→ empirically FACT-C on tested].** The only
+\(p\ge353\) with \(a(p)>0\) among all tested are
+\(\{353,449,641\}\). In particular \(N_1=N_{1,4}=6528\) for every
+tested \(p>641\). Character laws overfit the three positives.
+
+**Verdict.** GO on finite-exception freeze; death-law Boolean /
+character form still OPEN (no closed modular rule survived 1409/3617).
+
+**Still OPEN.** Prove \(a(p)=0\) for all \(p>641\) (or find a
+counterexample); \(p\)-independent geo Boolean for the three
+exceptional primes.
+
+**Next.** Prove the \(p>641\) vanishing (or hunt a counterexample
+at larger sparse shapes); or lift past \(n{=}32\) under the freeze;
+or submission one-pager.
+
 
 
 
