@@ -23,12 +23,13 @@ definitions), PROTOCOL (soundness statements).*
 | line {f₁+γf₂}; Z; P(c); spor_γ(c) | pencil (retired) | LINE | 𝒞's field; γ from same field — extension use needs 𝒞_𝔽 via Def. 2.20 | `dichotomy_lemma.md` | [THEOREM] |
 | persistent sector; L_pers(θ) | part of "Inv" | LINE | as line | `bridging_lemma.md` | [proved]: supported on Z; = symmetry locus on FRI lines (Thm 2) |
 | degenerate class; collinear γ-families | q-families | WITNESS | as line | `dichotomy_lemma.md`; census | [proved]: = Def. 4.21's collinear witnesses; Poisson-priced empirically |
-| cluster count N_t | — | LINE | as line; **benchmark must be subfield-aware** (B7) | `bridging_lemma.md` | THE open object (line form) |
+| cluster count N_t | — | LINE | as line; **benchmark must be subfield-aware** (B7) | `bridging_lemma.md` | **THE open object** (line form): mid-\(W\in[2,d-2]\) past annealed cutoff (A2). Closed B11–B19 slices ≠ prize progress |
+| MDS-coset slices B11–B19 | — | LINE | \(D=\mathrm{RS}_k+\langle f_2\rangle\); e₂=0 ⇒ MDS | `bridging_lemma.md` B11–B19; `experiments/verify_B16_B17.py` | B11–B13, B14.i, B15–B19 **[THEOREM]** (scaffolding); open band \(W\in[2,d-2]\) only |
 | excess coset agreement e₂ = m₂ − k | — | LINE | as line | B4 regime caveat | the above-Johnson line invariant; conjecture not yet e₂-stratified |
 | ε_ll (line-annealed list error) | pencil-annealed | LINE | as line | `addressing_680.md` §6 | secondary object — see fork below |
 | line decodability (δ,α,β); relation theorem | — | NOTION | witness U: 𝔽→𝒞 | GG25 Def. 3.1 / 680 Def. 4.21, Thm 4.22 | external; valid at all δ; curves need dn+1 |
 | floor, cliff, minting inequality | reserve | WORD/PROTOCOL | base field & 𝒞^{≡e} form via Lemma 2.21 | `notes/audit_rsmca_unsafe.md`; `linter/` | [audited] |
-| persistent-sector list problem | — | WORD (restricted domain) | RS on adversarial Z ⊊ μ_n (leader zero sets) | `bridging_lemma.md` (post-B10); sweep #3 | OPEN — the kernel's second named count |
+| persistent-sector list problem | — | WORD (restricted domain) | RS on adversarial \(Z_v=\mathrm{Agr}(f_2,v)\) (certification game) | `bridging_lemma.md` (post-B10); sweep #3; commit `5d170f6`; `experiments/persistent_sector_game.py` | **half-settled**: fiber-aligned \(Z\) **[THEOREM]** bad. **Primary open** = leader genericity (lists on non-aligned \(Z_v\) vs annealed). ∩-exceptionals secondary. Certification = proof strategy, not a third equal open object |
 
 ## Proved edges
 
@@ -44,7 +45,12 @@ definitions), PROTOCOL (soundness statements).*
 - B9 (two-tier decomposition, any extension degree): extension-challenge clusters of base-valued lines = (base cluster) × (generator-list member), affine families; proves the subfield stratification of correction #3.
 - B3 sharpened (via Lean B2): ε_mca ≤ (N̄⌊n/(t+1)⌋ + nL̄ + 1)/q — the L input is deleted; two inputs only.
 - B10 (translation invariance) [Lean]: mcaBadFrac invariant under codeword translation of either word; LineKernel-over-all-lines is UNSUPPLYABLE (near-codeword generators carry a harmless q-family). Translation and the B2 scaling automorphism are INDEPENDENT repairs (neither covers the other's regime); the supply-ready capstone is `mcaErrorLE_of_lineKernel_main`: scalar lines 1/q unconditionally + class bounds at some translate of every non-scalar line — the exact supply target of the conjecture.
+- B11–B13, B14.a–b, B14.i [THEOREM]: weak/seed cluster bounds; relative seeds; line-meets-code ⇒ \(N_t=1\).
+- B15–B19 [THEOREM]: \(e_2=0\Rightarrow D\) MDS; \(W=1\Rightarrow N_t\le1\) for \(t\ge k+2\); \(W\ge d-1\Rightarrow N_t=0\) for \(t\ge k+2\); unique-decoding strip; \(W=d-2\Rightarrow N_t=0\) for \(t\ge k+3\). Open band: intermediate coset weights \(2\le W\le d-2\).
+- Restriction proposition (persistent sector, commit `5d170f6`) [THEOREM]: C.6 / KKH mechanism survives fiber-aligned \(Z\supseteq\psi^{-1}(Q)\); structured branch of persistent-sector dichotomy settled constructively. Open half = game-form genericity over coset representatives \(Z_v=\mathrm{Agr}(f_2,v)\).
 - Kernel-equivalence (rung track): E_w-form ⟺ windowed S-form, the useful direction by rung induction (`notes/rung_theorem.md`).
+
+**Namespace note.** MCA ladder = **B1–B10** (line→MCA). MDS-coset / seed slices = **B11–B19** (`bridging_lemma.md`). Do not collide these series in prose.
 
 ## Declared forks and non-edges (read before extending)
 
@@ -61,6 +67,8 @@ definitions), PROTOCOL (soundness statements).*
    clusters to S-census members (or declares them independent), "the
    kernel" is TWO objects. Coordinate with the parallel track before
    claiming either implies the other.
+   *Input needed:* candidate map fold-line \(N_t\) ↔ S-census members, or
+   independent kill criteria until FRI specialization forces a weld?
 3. **Field bookkeeping is load-bearing.** Every object's field must be
    named. Known traps: budgets ε*·\|𝔽\| (which 𝔽; Lemma 2.21 converts);
    annealed benchmarks (subfield-aware max, per B7/correction #3);
@@ -74,6 +82,25 @@ definitions), PROTOCOL (soundness statements).*
 5. **Curve arity ℓ > 2 absent.** Pointwise dichotomy becomes degree-ℓ in γ;
    relation theorem needs dn+1 (680 Q&A / GG25); no curve-cluster object
    is defined yet. [NOT FOUND] in literature (second sweep).
+6. **Certification ≠ object.** True \(\varepsilon_{\mathrm{mca}}\) is translation-invariant
+   (B10). Choosing a certify-friendly translate is a *proof strategy* for
+   Lean supply; do not elevate the certification game to a third open
+   problem co-equal with \(N_t\) or persistent lists.
+
+## Prize focus (direction review 2026-07-18)
+
+**Must prove (prize face):**
+1. Mid-\(W\) \(N_t\) past annealed cutoff (Lemma A2 / intermediate MDS-coset weights).
+2. Persistent lists on **non-aligned** leader \(Z_v\) vs annealed (genericity census).
+
+**Scaffolding — demote (not the challenge):**
+closed B11–B19 edge cases; aligned-\(Z\) settled branch; further Bonneau slices;
+rung↔line weld (unless FRI submission); \(\varepsilon_{ll}\); metaphor mining without a
+mid-\(W\) or generic-\(Z\) lemma.
+
+**Risk reminder.** Cleaning isolates two leftovers; it does **not** reduce their
+classical hardness. Track B (FRI-only \(N_t\)) is a valid weaker submission if
+worst-case A2 stalls — say so explicitly.
 
 ## Corrections ledger
 
@@ -82,6 +109,14 @@ definitions), PROTOCOL (soundness statements).*
    (`bridging_lemma.md` B4 caveat, B6 correction).
 3. §7 benchmark: top-field-only form refuted by B7 + audited floor;
    subfield-aware form adopted (`bridging_lemma.md` B7).
+4. Persistent-sector “leader zero set” → **game form**: \(Z_v=\mathrm{Agr}(f_2,v)\),
+   supplier optimizes over the coset (`bridging_lemma.md` post-B10 probe).
+   Hamming-sparsity of a leader does **not** constrain \(Z\) structure;
+   sparse-root/fewnomial transfers on leaders **[BREAKS]** (type mismatch).
+5. Structured branch of persistent-sector dichotomy settled (`5d170f6`);
+   open = generic-representative half only.
+6. Direction review: subdivision/cleaning ≠ hardness reduction on mid-window
+   \(N_t\) or generic-\(Z\) lists; certification game demoted (fork #6).
 
 ## Attribution ledger (external claims scoped by lit sweeps)
 
@@ -90,6 +125,9 @@ definitions), PROTOCOL (soundness statements).*
 - B10 novelty = two-word line invariance + coset-leader supply package +
   Lean capstone ([NOT FOUND] in BCIKS/BCHKS/Hab/GG25, sweep #3).
 - B8 quantifier shape ∀f₁/almost-all-f₂ on line statistics: [NOT FOUND]
-  (sweep #3, Q1).
+  (sweep #3, Q1). Smoothed analysis also **[BREAKS]** for this quantifier —
+  do not reopen from that side.
+- Restriction / C.6-on-aligned-Z: internal theorem (`5d170f6`); F-slogan
+  “rigidity fails on coset structure” is now a measured fact on that branch.
 - 680 received a July 2026 update (KKH comparison, MCA lower bound) —
   re-check section numbering against it before any citation freeze.

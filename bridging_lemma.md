@@ -384,6 +384,13 @@ unconditionally, and every non-scalar line needs the class bounds only at
 some codeword translate.  **That hypothesis is the exact supply target of
 the subfield-aware conjecture.**
 
+## MDS-coset / seed slices B11–B19
+
+*Namespace:* distinct from MCA ladder B1–B10. Closed edge cases below are
+**scaffolding** — not the prize face. **Open band only:** intermediate coset
+weights \(2\le W\le d-2\) past annealed cutoff (feeds Lemma A2). Focus:
+[`notes/Nt_attack.md`](notes/Nt_attack.md), [`objects.md`](objects.md) § Prize focus.
+
 ## Lemma B11 (weak cluster bound for \(t>m_2\)) [THEOREM, elementary]
 
 Let \(m_2:=\max_{u\in\mathcal C}\mathrm{agr}(f_2,u)\) and \(M:=n-|Z|\). For every
@@ -692,6 +699,14 @@ number of weight-\(\le d-2\) vectors in an intermediate-weight MDS coset.
 cutoff and \(\ll1\) after — need a *quenched* poly envelope.)
 
 ## The persistent-sector list problem (named after lit sweep #3) [OPEN]
+
+**Focus.** Primary open half = **leader genericity**: lists on non-aligned
+\(Z_v=\mathrm{Agr}(f_2,v)\) vs annealed. ∩-exceptionals secondary. The
+certification game is a *proof strategy* (which translate supplies class
+bounds), not a third open object — true \(\varepsilon_{\mathrm{mca}}\) is
+translation-invariant (B10). Aligned-\(Z\) branch settled; do not expand
+further examples unless they yield a genericity lemma. Canonical:
+[`objects.md`](objects.md) § Prize focus / fork #6.
 
 After B10, the surviving difficulty on a coset-leader line splits along
 the dichotomy: the sporadic side is the cluster count on leader lines
