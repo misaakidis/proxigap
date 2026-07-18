@@ -107,3 +107,29 @@ ceilings (max \(S=7\)) *below* the degree bound at toys — suggesting a
 quotient-graded S-ceiling (per-fiber restriction of \(P\)) as the next
 theorem target. The arbitrary-word extension remains gated on the
 kernel (§4), whose statement is unaffected by this correction.
+
+
+## 6. Rate-1/2 prize-shape toy [FACT-C, `verify_rate_half.py`, 2026-07-18]
+
+First experiment at the deployed *shape* (rate 1/2: \(n{=}16,m{=}8\),
+excess small; annealed crossover at \(a\approx10\)); 60 words/class,
+\(p\in\{97,193\}\), rung identity asserted per member (all PASS):
+
+- **Subcritical (\(a=11,12\)): S-sector empty** in all classes at both
+  primes — the fifth and sixth thresholds at which subcritical
+  S-emptiness holds, now including the prize shape. Fiber words keep a
+  small \(p\)-persistent condensate residue (max \(|L|=1\)).
+- **Near-critical (\(a=10\)): fiber-class S is quantized** — every
+  S\(>0\) fiber-word member has \(S=4\) exactly (92/92, both primes),
+  vs random words spreading over \(\{2,4,6\}\) with ceiling 6. The
+  coset-constant class has a *lower* S-ceiling than generic words, and
+  its S-points arrive in whole coset blocks; counts scale \(\sim1/p\)
+  (64 vs 28) — quantized gas.
+
+**Consequence for the class staircase.** The per-rung S-census for the
+quotient-symmetric class should be formulated over *coset patterns*
+(all-or-nothing per fiber), which is exactly the symmetric-function
+collision shape the audited v13 calculus prices. Target theorem
+[OPEN, next]: for coset-constant words, S-points of any mixed pair fill
+whole cosets up to a bounded defect, and the coset-pattern census obeys
+a Weil/entropy bound below the per-rung budget.
