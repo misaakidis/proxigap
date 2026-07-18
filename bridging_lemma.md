@@ -361,6 +361,17 @@ survives translation is a coset-leader generator of small support, whose
 zero set is large: the pressure moves to the persistent/restricted-domain
 sector, the descent shape, now with the reduction formalized.
 
+*Complementarity (review finding, same day).* Translation does NOT repair
+scalar lines: on (f₁, s·f₁) with a listy base word the family
+(1+γs)·Λ(δ,f₁) survives every translate (c ↦ c + w + γ·v carries the
+translated line's clusters back to scaled list members).  Conversely the
+scaling automorphism (B2) does not repair near-codeword generators.  The
+two carve-outs are independent, and the capstone Lean theorem
+`mcaErrorLE_of_lineKernel_main` includes both: scalar lines cost 1/q
+unconditionally, and every non-scalar line needs the class bounds only at
+some codeword translate.  **That hypothesis is the exact supply target of
+the subfield-aware conjecture.**
+
 ## Lemma B11 (weak cluster bound for \(t>m_2\)) [THEOREM, elementary]
 
 Let \(m_2:=\max_{u\in\mathcal C}\mathrm{agr}(f_2,u)\) and \(M:=n-|Z|\). For every
@@ -466,26 +477,111 @@ window starts only at \(t>m_2=k+e_2\), past more of the annealed cutoff.
 Verified on mixed random/planted lines: inline check in session (0 fails /
 200 trials at \(p=17,n=8,k=2\)).
 
-## Attempt B14 (\(q\)-factor via per-point extension) [OPEN]
+## Attempt B14 (\(q\)-factor via per-point extension) [PARTIAL]
 
-*Setup (\(e_2=0\)).* Each seed \(D\) (\(\lvert D\rvert=k+1\)) defines
-\((c,\gamma)\). For \(x\notin D\), write \(N_x\) for the number of seeds
-not containing \(x\) that extend (agree at \(x\)). Annealed:
-\(\mathbb E[N_x]=\binom{M-1}{k+1}/q\). Empirically (\(p=17,n=8,k=2\),
-66 draws with \(e_2=0\)): mean \(N_x\approx 1.59\) vs pred \(1.69\); max
-\(\approx 2.5\). Ratio \(N_t/A_{\mathbb F}(t)\) has mean \(\le 1\) near
-\(t=k+1\) but max \(\gg 1\) at larger \(t\) (A tiny) — consistent with
-needing \(\mathrm{poly}(n)\), not with gap factor \(1\).
+### B14.0 Setup (\(e_2=0\))
 
-*Exact rewrite.* \(N_x=\sum_{(c,\gamma):\,x\in\mathrm{Agr}}\binom{\lvert\mathrm{Agr}\rvert-1}{k+1}\).
-Combined with \(\sum\binom{\mathrm{spor}}{k+1}=\binom{M}{k+1}\), a uniform
-bound \(N_x\le\binom{M-1}{k+1}/q\cdot\mathrm{poly}\) would restore the
-annealed \(q\)-factor by double counting extras
-\(\sum_x N_x=\sum\binom{\mathrm{spor}}{k+1}(\mathrm{spor}-k-1)\).  
-**Obstruction so far:** no elementary reason \(N_x\) cannot reach
-\(\Theta(\binom{M-1}{k+1})\) for adversarial \((f_1,f_2)\) with \(e_2=0\);
-need an algebraic identity (determinant / locator degree) or FRI
-restriction. Status: formula recorded; bound [OPEN].
+Each seed \(D\) (\(\lvert D\rvert=k+1\)) defines \((c,\gamma)\). For \(x\notin D\),
+\(N_x:=\#\{\text{seeds not containing }x\text{ that agree at }x\}\).
+Annealed \(\mathbb E[N_x]=\binom{M-1}{k+1}/q\). Empirics: mean tracks; max
+mildly larger. Closing \(N_x\le O^*\bigl(\binom{M-1}{k+1}/q\bigr)\) restores
+\(A_{\mathbb F}\) via \(\sum_x N_x=\sum\binom{\mathrm{spor}}{k+1}(\mathrm{spor}-k-1)\).
+
+### B14.a Relative seed identity **[THEOREM, elementary]**
+
+For \(e_2=0\) and any fixed \(x\in\mathcal L\setminus Z\), every \(k\)-subset
+\(D_0\subseteq(\mathcal L\setminus Z)\setminus\{x\}\) determines a unique
+\((c,\gamma)\) by interpolation on \(D_0\cup\{x\}\), and
+\[
+\sum_{\substack{(c,\gamma)\\ x\in\mathrm{Agr}(c,g_\gamma)}}
+\binom{\lvert\mathrm{Agr}\rvert-1}{k}
+\;=\;
+\binom{M-1}{k}.
+\]
+Moreover
+\[
+N_x
+\;=\;
+\sum_{\substack{(c,\gamma)\\ x\in\mathrm{Agr}}}
+\binom{\lvert\mathrm{Agr}\rvert-1}{k+1}
+\;=\;
+\frac1{k+1}
+\sum_{\substack{(c,\gamma)\\ x\in\mathrm{Agr}}}
+\binom{\lvert\mathrm{Agr}\rvert-1}{k}
+\,\bigl(\lvert\mathrm{Agr}\rvert-k-1\bigr).
+\]
+*Proof.* Same partition as B12, restricted to seeds containing \(x\) (equivalently:
+\(k\)-subsets of the complement of \(\{x\}\)). The second display is
+\(\binom{s-1}{k+1}=\binom{s-1}{k}(s-k-1)/(k+1)\). ∎  
+*Verified:* 51 \(e_2=0\) samples at \(p=17,n=8,k=2\), all \(x\).
+
+### B14.b Extension of a fixed \(D_0\) **[THEOREM, elementary]**
+
+For \(e_2=0\), \(x\), and \(D_0\) of size \(k\) in the complement: let
+\((c,\gamma)\) be the interpolant on \(D_0\cup\{x\}\). Then
+\[
+n_{\mathrm{ext}}(D_0)
+\;=\;
+\max\bigl(0,\,\mathrm{spor}_\gamma(c)-(k+1)\bigr),
+\]
+and every extending \(z\) shares this same \((c,\gamma)\). (So
+\(\sum_{D_0}n_{\mathrm{ext}}=(k+1)N_x\).)  
+*Verified:* 590 checks, 0 failures.
+
+### B14.c Cofactor form (equivalent)
+
+Expanding \(\det[\mathrm{Vand}\mid f_2\mid f_1]_{D_0\cup\{z,x\}}=0\) along \(z\) gives
+\(\phi(z)=A(z)+B\,f_2(z)+C\,f_1(z)\) with \(A\) of degree \(\le k-1\) and
+\(B,C\) independent of \(z\). When \(C\neq0\), \(\phi(z)=0\) iff
+\(f_1+\gamma_0 f_2\) agrees with \(P_0=-A/C\) at \(z\) for \(\gamma_0=B/C\) —
+the same \((P_0,\gamma_0)\) as B14.b.
+
+### B14.d Why combinatorics alone cannot restore \(q\) **[OBSTRUCTION]**
+
+Even \(n_{\mathrm{ext}}\le1\Rightarrow N_x\le\binom{M}{k+1}/M\Rightarrow\sum_x N_x\le\binom{M}{k+1}\)
+(average excess \(\le1\)) — **no \(q\)**. From B14.a, maximizing \(N_x\) given the
+relative identity puts mass on large \(\lvert\mathrm{Agr}\rvert\); the extreme
+\(N_x=\binom{M-1}{k+1}\) is one full-agreement pair through \(x\). Empirics at
+toy scale: \(\#\{\gamma:x\in\mathrm{Agr}\}\) mean \(\approx 12/17\), \(\max\mathrm{spor}\approx5\),
+\(N_x\) max \(8\) vs annealed \(\approx2\) — excess exists but not full saturation.
+
+### B14.e Lit (2026-07-18)
+
+Bonneau consumes low coset weights; GS/generic-RS first moments wrong ensemble;
+**[NOT FOUND]** for quenched \(N_x\le O^*(\binom{M-1}{k+1}/q)\).
+
+### B14.f Remaining kernel — **corrected** (2026-07-18)
+
+**Extremal that kills naive \(N_x\le O^*(C/q)\).** If \(e_2=0\) and \(g_{\gamma^*}=c^*\in\mathcal C\)
+for some \(\gamma^*\) (line meets the code), then every seed maps to
+\((c^*,\gamma^*)\), so \(N_t=1\) for all \(t\in[k+1,M]\) while
+\(N_x=\binom{M-1}{k+1}\) saturates the trivial bound. Compatible with \(e_2=0\)
+(verified). So B14 cannot target annealed \(N_x\) uniformly.
+
+**Theorem B14.i (line meets code).** **[THEOREM, elementary]**  
+Assume \(e_2=0\) and \(f_2\) nowhere zero on the free set. If \(g_{\gamma^*}\in\mathcal C\)
+for some \(\gamma^*\), then this \(\gamma^*\) is unique (two such force \(f_2\in\mathcal C\),
+hence \(e_2=n-k\)), every \((k+1)\)-seed maps to the single pair
+\((g_{\gamma^*},\gamma^*)\), and \(N_t=1\) for all \(t\in[k+1,M]\).  
+*Proof.* Uniqueness of \(\gamma^*\): if \(g_{\gamma_i}=c_i\in\mathcal C\) for
+\(\gamma_1\neq\gamma_2\), then \(f_2=(c_1-c_2)/(\gamma_1-\gamma_2)\in\mathcal C\).
+Partition: \((g_{\gamma^*},\gamma^*)\) realizes every seed; uniqueness of the
+\([V\mid f_2]\) solve on each seed forces all seeds into this one pair. ∎  
+*Verified:* 3/3 constructed examples — \(N_t=1\), \(N_x=\binom{n-1}{k+1}\), \(\mathrm{npairs}=1\).
+
+**MCA reading.** Meeting the code is the *easy* MCA case (perfect witness at
+\(\gamma^*\)). The count \(N_t=1\) is absorbed by \(\max(1,A_B)\) in the
+north-star conjecture. No problem for ε_mca.
+
+**Corrected open kernel (misses the code).** Assume \(e_2=0\) and
+\(\Delta(g_\gamma,\mathcal C)>0\) for all \(\gamma\) (so \(\mathrm{spor}\le M-1\)
+always). Prove
+\[
+N_t\;\le\;\mathrm{poly}(n)
+\qquad\text{for }t\text{ past the annealed cutoff }A_{\mathbb F}(t)\ll 1,
+\]
+or the stronger \(N_t\le\mathrm{poly}(n)\cdot A_{\mathbb F}(t)\). Equivalently:
+bound \(N_x\) *away from the meet-the-code locus*. FRI: same under \(f_2=r_o\).
 
 ## What this does and does not establish
 

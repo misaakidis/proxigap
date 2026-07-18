@@ -499,7 +499,9 @@ theorem mcaBadFrac_le_of_scalar (C : Submodule F (ι → F)) (δ : ℚ)
 /-- The B3-faithful composite: the kernel is required only on
 NON-degenerate lines (`f₂ ∉ 𝔽·f₁`); scalar lines are handled
 unconditionally by `mcaBadFrac_le_of_scalar`.  Sharp constants, `+1` for
-the scalar challenge. -/
+the scalar challenge.  CAVEAT: the hypothesis here is still unsupplyable
+on near-codeword generators (B10); the supply-ready form is
+`mcaErrorLE_of_lineKernel_main`. -/
 theorem mcaErrorLE_of_lineKernel_nonscalar (C : Submodule F (ι → F))
     (δ : ℚ) (t Nb Lb : ℕ)
     (hK : ∀ f₁ f₂ : ι → F, (∀ s : F, f₂ ≠ s • f₁) →
@@ -734,7 +736,10 @@ theorem mcaBadFrac_translate (C : Submodule F (ι → F)) (δ : ℚ)
 translation-invariant, it suffices that SOME codeword translate of each
 line satisfies the class bounds — e.g. the coset-leader representative,
 where near-codeword generators lose their harmless `c₀ + γ·v` family.
-This is the form the subfield-aware conjecture actually needs to supply. -/
+CAVEAT: scalar lines with a listy base word remain unsupplyable even
+after translation (the family (1+γs)·Λ survives every translate); the
+supply-ready form adding the B2 carve-out is
+`mcaErrorLE_of_lineKernel_main`. -/
 theorem mcaErrorLE_of_lineKernel_upToTranslation (C : Submodule F (ι → F))
     (δ : ℚ) (t Nb Lb : ℕ)
     (hK : ∀ f₁ f₂ : ι → F, ∃ w ∈ C, ∃ v ∈ C,
@@ -749,6 +754,40 @@ theorem mcaErrorLE_of_lineKernel_upToTranslation (C : Submodule F (ι → F))
   obtain ⟨w, hw, v, hv, hN, hL⟩ := hK f₁ f₂
   rw [← mcaBadFrac_translate C δ f₁ f₂ w v hw hv]
   exact mcaBadFrac_le_of_line_classBounds _ C.zero_mem δ t Nb Lb _ _ hN hL
+
+/-- **The capstone composite** (B1 sharp + B2 + B10): scalar lines cost
+`1/|F|` unconditionally, and every non-scalar line needs the class bounds
+only at SOME codeword translate.  The two unsupplyable regimes of the
+naive kernel — near-codeword generators (fixed by translation, B10) and
+scalar lines with listy base words (fixed by the scaling automorphism,
+B2) — are exactly the two carve-outs, and they are independent: neither
+repair covers the other's regime.  This is the exact supply target of the
+subfield-aware cluster conjecture. -/
+theorem mcaErrorLE_of_lineKernel_main (C : Submodule F (ι → F))
+    (δ : ℚ) (t Nb Lb : ℕ)
+    (hK : ∀ f₁ f₂ : ι → F, (∀ s : F, f₂ ≠ s • f₁) → ∃ w ∈ C, ∃ v ∈ C,
+      {c | c ∈ (C : Set (ι → F)) ∧
+        ∃ γ : F, t + 1 ≤ sporAgr (f₁ - w) (f₂ - v) γ c}.ncard ≤ Nb ∧
+      {c | c ∈ (C : Set (ι → F)) ∧ (1 - δ) * (Fintype.card ι : ℚ) - t
+        ≤ (persAgr (f₁ - w) (f₂ - v) c : ℚ)}.ncard ≤ Lb) :
+    MCAErrorLE (C : Set (ι → F)) δ
+      (((Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb + 1 : ℕ) : ℚ) /
+        (Fintype.card F : ℚ)) := by
+  intro f₁ f₂
+  by_cases hsc : ∃ s : F, f₂ = s • f₁
+  · obtain ⟨s, rfl⟩ := hsc
+    refine le_trans (mcaBadFrac_le_of_scalar C δ f₁ s) ?_
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    exact_mod_cast Nat.le_add_left 1 _
+  · push Not at hsc
+    obtain ⟨w, hw, v, hv, hN, hL⟩ := hK f₁ f₂ hsc
+    rw [← mcaBadFrac_translate C δ f₁ f₂ w v hw hv]
+    refine le_trans (mcaBadFrac_le_of_line_classBounds _ C.zero_mem
+      δ t Nb Lb _ _ hN hL) ?_
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    exact_mod_cast Nat.le_succ _
 
 omit [Fintype F] in
 /-- Domination (`bridging_lemma.md` B7), Lean form: on a line whose
@@ -771,6 +810,7 @@ theorem cluster_of_close_zeroFree {C : Set (ι → F)} {t : ℕ}
   exact le_trans hagr this
 
 end Proxigap
+
 
 
 
