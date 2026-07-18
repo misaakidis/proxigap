@@ -1066,7 +1066,8 @@ block indicators \(I_b\). Hence
 \mathbb P(T\ge1)=\mathbb P(\exists I_b{=}1)\;\le\;\sum\mathbb E[I_b]
 =\frac{\mathbb E[T]}{4}.
 \]
-With \(\mathbb E[T]\sim6528/p\), the Markov bound is \(1632/p\).
+With \(\mathbb E[T]=6528(p-1)/p^{2}\) (§29), the Markov bound is
+\(1632(p-1)/p^{2}\).
 
 ## 28. Almost-all-\(f\) theorem (lift atom) [DERIV]
 
@@ -1074,7 +1075,8 @@ With \(\mathbb E[T]\sim6528/p\), the Markov bound is \(1632/p\).
 \(32\mid p-1\)).
 
 1. \(N_1(32)=N_{1,4}=6528\) (§25 freeze; \(a(p)=0\)).
-2. Live rate per N1 config \(\sim1/p\) (§22), so \(\mathbb E[T]\sim6528/p\).
+2. Live rate per N1 config \(=(p-1)/p^{2}\) (§29), so
+   \(\mathbb E[T]=6528(p-1)/p^{2}\).
 3. \(T=4\sum_{b=1}^{1632}I_b\) (§27).
 
 **Theorem (almost-all fiber words, lift atom).** Under (1)–(3), for a
@@ -1083,13 +1085,14 @@ uniform random quotient disorder \(f\),
 \mathbb P_f\bigl(T(f)\ge1\bigr)
 \;\le\;
 \frac{\mathbb E_f[T]}{4}
-\;\sim\;
-\frac{1632}{p}.
+\;=\;
+1632\frac{p-1}{p^{2}}.
 \]
 In particular, as \(p\to\infty\), all but an \(O(1/p)\) fraction of fiber
 words \(r=f(x^4)\) have **no** live E-lemma atoms at
 \((n,m,a,s_0)=(32,16,10?,4)\) (rate-half window). Explicitly: the
-exceptional set has measure \(\le C/p\) with \(C=1632+o(1)\).
+exceptional set has measure \(\le1632(p-1)/p^{2}\).
+
 
 **Scope.** This is the **atom** almost-all statement (first-moment cut on
 the live-pair dictionary), not yet a full S-census bound at every rung.
@@ -1097,11 +1100,52 @@ It is the contentful almost-all-\(f\) product of the pricing track after
 the annealed no-go (§7).
 
 **Still OPEN.** (i) Prove \(a(p)=0\) for all large \(p\) (not just
-\(\{673,769\}\)); (ii) exact \(\mathbb E[I_b]=(p-1)/p^{2}\) per block;
-(iii) lift the same argument past \(n{=}32\).
+\(\{673,769\}\)); (ii) lift the same argument past \(n{=}32\).
+(Exact \(\mathbb E[I_b]\) closed in §29.)
 
-**Next.** Optional: exact per-block rate; write submission-facing
-one-pager; or attack all-\(p\) \(a(p)=0\).
+**Next.** All-\(p\) \(a(p)=0\); submission one-pager; or lift past \(n{=}32\).
+
+## 29. Exact per-block rate at the lift — PREDICTIONS
+(before `verify_live_pair_lift32_rate_exact.py`)
+
+Toy (§19): each N1 config has fiber hyperplane \(H=\{\langle a,f\rangle=0\}\)
+in \(\mathbb F_p^4\) and \(\lambda=\langle\ell,f\rangle\) nontrivial on \(H\),
+so live rate \(=(p-1)/p^{2}\).
+
+Lift (§27): 8 cells; atomic blocks share a normal. Predict:
+
+1. **P1.** Every N1₄ config has \(\mathrm{rank}(C)=1\) (\(C=UB\)), so
+   consistency is a linear hyperplane in \(\mathbb F_p^{8}\).
+2. **P2.** On \(H\), solved \(\lambda\) is homogeneous linear
+   \(\langle\ell,f\rangle\) with \(\ell\nparallel a\).
+3. **P3.** Per-config live rate \(=(p-1)/p^{2}\) exactly; hence
+   \(\mathbb E[T]=6528(p-1)/p^{2}\) and \(\mathbb E[I_b]=(p-1)/p^{2}\).
+4. **P4.** Holds at \(p\in\{673,769\}\) (exhaust all 6528 configs).
+
+**RESULTS (`verify_live_pair_lift32_rate_exact.py`, 2026-07-18)
+[FACT-C]: P1–P4 HOLD.**
+
+| \(p\) | configs | ok | fail | \(\mathbb E[T]_{\mathrm{exact}}\) |
+|---|---:|---:|---:|---:|
+| 673 | 6528 | **6528** | 0 | \(6528\cdot672/673^{2}=9.6854\) |
+| 769 | 6528 | **6528** | 0 | \(6528\cdot768/769^{2}=8.4779\) |
+
+Every N1₄ config: \(\mathrm{rank}(C)=1\); \(\lambda=\langle\ell,f\rangle\)
+homogeneous with \(\ell\nparallel a\) on \(H\). Live rate
+\((p-1)/p^{2}\) per config [DERIV from linear structure]. Hence
+\[
+\mathbb E[T]=6528\frac{p-1}{p^{2}},\qquad
+\mathbb E[I_b]=\frac{p-1}{p^{2}},\qquad
+\mathbb P(T\ge1)\le1632\frac{p-1}{p^{2}}.
+\]
+Refines §28 asymptotics \(\sim6528/p\) → exact \(6528(p-1)/p^{2}\).
+
+**Verdict.** GO — exact per-block rate closed at the lift atom
+(tested \(p\ge673\)).
+
+**Next.** Prove \(a(p)=0\) for all large \(p\); submission one-pager;
+lift past \(n{=}32\).
+
 
 
 
