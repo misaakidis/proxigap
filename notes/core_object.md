@@ -23,37 +23,56 @@ character sums" in the analytic sense.
 
 ## Polarity map (who studies what)
 
-- **Spread (image) lower bounds** — Dias da Silva–Hamidoune
-  [FACT-L: Bull. LMS 26 (1994), venue to verify], Alon–Nathanson–Ruzsa,
-  Károlyi: \(|e_1\text{-image}|\ge\min(p,m(|A|-m)+1)\). By pigeonhole,
-  spread bounds the **average** fiber — this is the mechanism of the
-  unsafe side's prefix floors (mint \(a_0\)). They say nothing about the
-  **max** fiber, which is the safe side. Dual spirit, opposite
-  inequality; "joint DSH" is *not* a posed problem — the joint max-fiber
-  question at small 2-power domains appears unposed.
-- **Fiber counting on multiplicative subgroups** — Zhu–Wan / Li–Wan
-  sieve [FACT-L: arXiv:1101.0289, exact statement pending verification]:
-  near-uniform \(e_1\)-fibers for subgroups of **small index**
-  (\(\mathrm{index}<c\sqrt q\)). Regime-opposite to the prize (tiny
-  \(\mu_{2^v}\), huge index); same question shape at \(w=1\), no
-  transferable theorem.
+- **Spread (image) lower bounds** — Dias da Silva–Hamidoune, *Bull.
+  London Math. Soc.* **26** (1994) 140–146 [VERIFIED: venue by two
+  independent reviews; statement classical:
+  \(|h^{\wedge}A|\ge\min(p,\,h(|A|-h)+1)\)], Alon–Nathanson–Ruzsa,
+  Károlyi. Spread lower-bounds the image; by pigeonhole it controls the
+  **average** fiber. The unsafe side's prefix floors use
+  symmetric-function prefixes in the *same spirit* (pigeonhole over the
+  image) — not a literal DSH application. Spread says nothing about the
+  **max** fiber, which is the safe side; "joint DSH" is not a posed
+  problem in the literature.
+- **\(e_1\)-fiber counting on multiplicative subgroups** — Zhu–Wan,
+  *An asymptotic formula for counting subset sums over subgroups of
+  finite fields*, arXiv:1101.0289 [VERIFIED: paper + object (k-subsets
+  of multiplicative \(H\) with prescribed sum, Li–Wan sieve); the
+  precise Thm 1.1 error term and small-index hypothesis remain
+  [PLAUSIBLE, PDF check pending]]. Regime-opposite to the prize (their
+  asymptotics need large \(H\)/small index; \(\mu_{2^v}\) has huge
+  index). Same question shape at \(w=1\); no transferable theorem.
+- **Joint-\(w\) neighbor** — Gottig–Pérez–Privitelli, *An approach to
+  the moments subset sum problem through systems of diagonal equations
+  over finite fields*, arXiv:2401.06964 [VERIFIED: abstract — counts
+  \(k\)-subsets \(S\subset D\subseteq\mathbb F_q\) with prescribed
+  power sums \(\sum_{a\in S}a^i=b_i\), \(i\le m\); algebraic-geometry
+  point counts on diagonal varieties]. Newton-equivalent to fibers of
+  \(E_w\). Regime: their estimates live where \(D\) is large in
+  \(\mathbb F_q\) [PLAUSIBLE, pending paper]; the small-\(\mu_{2^v}\)
+  joint-\(w\) case remains untouched. **[NOT FOUND as a transferable
+  prize theorem; VERIFIED as the nearest joint-\(w\) relative.]**
 - **Bracket (published):** Guruswami–Sudan (poly lists to Johnson, any
   domain); Ben-Sasson–Kopparty–Radhakrishnan (subspace domains blow up
-  above Johnson); generic/random RS reaches capacity
-  (Brakensiek–Gopi–Makam lineage). Smooth multiplicative domains are
-  the open middle case.
+  above Johnson); Brakensiek–Gopi–Makam, arXiv:2206.05256 [VERIFIED:
+  abstract — generic/random RS over exponentially large fields achieve
+  list-decoding capacity, resolving Shangguan–Tamo]. Smooth
+  multiplicative domains are the open middle case.
 
 ## Two-fluid formula [CONJ as a law; identity at the energy layer]
 
 \[
 \Lambda_{\max}(m)\;=\;\mathrm{Cond}(n,m,w)\;+\;\mathrm{Gas},
 \]
-- **Cond**: characteristic-zero relations. Structure input: vanishing
-  sums of \(2^v\)-th roots decompose into antipodal pairs — classical
-  Rédei–de Bruijn–Schoenberg/Mann lineage; Lam–Leung (J. Algebra 2000)
-  supplies the prime-power weight/structure results [FACT-L: exact
-  theorem attribution to verify — cite as "Lam–Leung + 2-power
-  structure", not LL alone]. \(p\)-independent tower combinatorics;
+- **Cond**: characteristic-zero relations. Attribution now verified:
+  **Lam–Leung** (J. Algebra 224 (2000)) — which *weights* admit
+  vanishing sums *with repetitions*; **Sivek**, *On vanishing sums of
+  distinct roots of unity*, INTEGERS **10** (2010) #A31, 365–368
+  [VERIFIED: PDF read — Thm 2: \(n\) is \(k\)-balancing iff both
+  \(k\) and \(n-k\in\mathbb Np_1+\dots+\mathbb Np_r\)] — the
+  **distinct**-roots case, which is what our subsets are; structural
+  decomposition lineage: Mann (Mathematika 1965), Conway–Jones (Acta
+  Arith. 30 (1976)), Rédei–de Bruijn–Schoenberg. For \(2\)-powers the
+  condensate is antipodal. \(p\)-independent tower combinatorics;
   predicts \(\delta^*=1-\rho-c/\log n\) — **predicted closed form, not
   delivered by the proved rungs**.
 - **Gas**: \(p\)-specific excess. Floor: Barber (\(f(4,n)=4\sin^2\pi/n\))
@@ -90,3 +109,18 @@ energy-controlled gas, and the remaining theorem is a uniform
 quantitative bound on that max fiber (equivalently, after the dyadic
 rung, a \(g\)-scale \(S\)-collision bound on fiber words), which no
 peer-reviewed result currently supplies in the prize regime.
+
+
+## Lit status footer (2026-07-18, verified pass)
+
+- [VERIFIED] Sivek Thm 2 (PDF read); BGM 2206.05256, GPP 2401.06964,
+  Zhu–Wan 1101.0289 at abstract level; DSH venue by review consensus.
+- [PLAUSIBLE, pending PDF] Zhu–Wan Thm 1.1 exact error term; GPP
+  large-\(D\) regime detail.
+- [NOT FOUND] Any peer-reviewed max-fiber theorem for \(E_w\) on
+  \(\mu_{2^v}\) in the prize regime (huge index, joint \(w\),
+  cryptographic \(\varepsilon^*\)).
+- [EXCLUDED] A patch-claimed "FRI 2026/858 census identity, already
+  audited" — no such audit exists in this repo; not accepted.
+- Cheng–Wan (SIAM JC 2007, DLP-hardness) noted as wrong-kind, not a
+  polarity neighbor.
