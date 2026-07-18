@@ -119,17 +119,31 @@ excess small; annealed crossover at \(a\approx10\)); 60 words/class,
   primes — the fifth and sixth thresholds at which subcritical
   S-emptiness holds, now including the prize shape. Fiber words keep a
   small \(p\)-persistent condensate residue (max \(|L|=1\)).
-- **Near-critical (\(a=10\)): fiber-class S is quantized** — every
-  S\(>0\) fiber-word member has \(S=4\) exactly (92/92, both primes),
-  vs random words spreading over \(\{2,4,6\}\) with ceiling 6. The
-  coset-constant class has a *lower* S-ceiling than generic words, and
-  its S-points arrive in whole coset blocks; counts scale \(\sim1/p\)
-  (64 vs 28) — quantized gas.
+- **Near-critical (\(a=10\)): the fiber-class \(S=4\) atom — CORRECTED
+  READING (2026-07-18).** Direct interrogation refuted the first
+  interpretation: the even-\(S\) pattern is a *threshold-parity
+  artifact* (every \(S>0\) member has total agreement exactly \(10\)),
+  and S-points do **not** fill cosets (majority pattern: one full
+  \(\{\pm y\}\) coset + two scattered points, \(48{:}16\) at
+  \(p{=}97\)). The atom's true mechanism is the **E-lemma in
+  disguise**: for even pair-words (\(r_o=0\)), interleaved agreement at
+  \(y\) requires \(q_1(y)=0\), so mixed members have
+  \(\mathrm{agr}^{(2)}\le\deg q_1\le m_1-1\), forcing
+  \[
+  S\;\ge\;a-2(m_1-1)
+  \]
+  — at the toy, \(S\ge10-6=4\), the observed atom, exactly.
 
-**Consequence for the class staircase.** The per-rung S-census for the
-quotient-symmetric class should be formulated over *coset patterns*
-(all-or-nothing per fiber), which is exactly the symmetric-function
-collision shape the audited v13 calculus prices. Target theorem
-[OPEN, next]: for coset-constant words, S-points of any mixed pair fill
-whole cosets up to a bounded defect, and the coset-pattern census obeys
-a Weil/entropy bound below the per-rung budget.
+**Consequence for the class staircase (sharpened target).** The
+coset-pattern shortcut is dead, but the E-lemma bound derives the
+correct pricing threshold at deployed scale: at the KoalaBear-list first
+rung (\(m_1=2^{19}\), \(a=a_0{+}1=1116047\)), **every mixed member
+needs \(S\ge a-2(m_1-1)=67473=g+2\)** twisted hits. The class
+staircase's one remaining theorem is therefore precisely:
+\[
+\#\{(q_0,q_1):\ S\ge g+2\ \text{against a fiber word}\}\;\le\;
+\text{per-rung budget},
+\]
+a \(g\)-scale collision count of exactly the prefix-floor shape the
+audited v13 entropy calculus handles — with the threshold now *derived*
+from the E-lemma rather than assumed. [OPEN: prove the priced bound.]
