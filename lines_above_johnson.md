@@ -376,6 +376,37 @@ descent — is the mechanism of B4–B5, already in place. We therefore pose
 the problem as new, with the census as its evidence base and the window
 arithmetic as its sanity frame.
 
+## 7.5. The kernel is one puncturing question (unification)
+
+The two named open counts are the two ends of a single object.  After B10
+the certification game is a tradeoff along the translate spectrum: the
+leader translate makes Z large (the persistent sector is the whole game,
+the sporadic set tiny and controlled), the generic translate makes Z empty
+(the persistent class vanishes, the sporadic set is the whole domain —
+annealed by B8 except on the exceptional generators).  Both ends, and the
+cluster and persistent counts themselves, are instances of one classical
+question:
+
+> **List decoding of RS[𝔽, ℒ, k] restricted to an arbitrary subset of ℒ,
+> beyond the Johnson radius.**
+
+Random subset → capacity (BGM/AGL); the full smooth domain → can be large
+(KKH); the prize is the worst-case subset in between.  A coding theorist
+could have posed this in 1965, with no reference to proximity, MCA, or FRI;
+the machine-checked bridge (B1–B10) is precisely the reduction of the
+smooth-domain MCA challenge to it.
+
+A second consequence sharpens the reserve.  The base-field annealed cutoff
+of the benchmark A(t) = C(n,t)·q^{k+1−t} (B8, `card_agree_ge_le`) sits at
+t ≈ 1,116,050 for KoalaBear — within 4 of the audited floor a₀ = 1,116,046.
+So the floor *is* the annealed crossing: B8's benchmark and the §6 floor
+are the same object, and the two-fluid constant c ≈ 0.68 is not a
+one-point calibration but the **derivable annealed-cutoff constant**.  The
+tightness statement δ* = δ_min − Θ(1/log n) is thereby proved for almost
+all generators (B8 + the cutoff arithmetic); the prize is exactly the
+exceptional-generator (equivalently, worst-case subset) question, with its
+constant already in hand.
+
 ## 8. Epistemic status
 
 Per the lecture's closing request, the discipline is stated explicitly.
