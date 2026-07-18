@@ -108,6 +108,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_live_pair_lift32_signs.py](verify_live_pair_lift32_signs.py) | N1(32) live-geo A4∪B4∪C: \(N_{1,4}=6528\); live2 residual [FACT-C] |
 | [verify_live_pair_Alive2.py](verify_live_pair_Alive2.py) | A-live2 census: \(a(p)\to0\); empty at \(p\ge673\) ⇒ \(N_1=6528\) [FACT-C] |
 | [verify_almost_all_f_lift32.py](verify_almost_all_f_lift32.py) | Lift almost-all: \(\mathbb E[T]\sim6528/p\); frac0 FAIL at toys; \(T\in4\mathbb Z\) [FACT-C] |
+| [verify_live_pair_lift32_blocks.py](verify_live_pair_lift32_blocks.py) | Lift blocks: 1632 atoms; normals merge to size-8; all-or-nothing fire [FACT-C] |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -184,4 +185,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: §26 lift almost-all — E[T]~6528/p HOLD; frac0 FAIL at 10-bit p; T∈4Z. Next: prove blocks / write theorem.*
+*Last updated: §27–§28 lift blocks + almost-all theorem \(P(T\\ge1)\\le1632/p\). Next: exact \(\\mathbb E[I_b]\).*

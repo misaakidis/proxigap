@@ -31,11 +31,10 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — close lift blocks + write almost-all-\(f\) theorem.**
-   §25 freeze \(N_1=6528\) for \(p\ge673\) [FACT-C]. §26: \(\mathbb E[T]\sim6528/p\)
-   HOLD; \(\mathrm{frac0}\) FAIL at 10-bit \(p\) (mean \(\sim10\)); \(T\in4\mathbb Z\)
-   HOLD. Almost-all is asymptotic: \(P(T\ge1)\le\mathbb E[T]/4\sim1632/p\).
-   Next: prove block-4 at lift; optional all-\(p\) \(a(p)=0\).
+1. **Primary — exact per-block rate / all-\(p\) \(a(p)=0\).**
+   §27–§28 [FACT-C/DERIV]: 1632 atomic blocks; \(T=4\sum I_b\);
+   almost-all theorem \(P(T\ge1)\le\mathbb E[T]/4\sim1632/p\). Next: prove
+   \(\mathbb E[I_b]=(p-1)/p^{2}\); optional all-\(p\) vanishing of A-live2.
 
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);

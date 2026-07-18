@@ -1030,6 +1030,80 @@ freeze \(N_1=6528\) for \(p\ge673\),
 (ii) all-\(p\) \(a(p)=0\); (iii) write the almost-all-\(f\) theorem with
 explicit exceptional fraction \(O(1/p)\).
 
+## 27. Lift block-4 structure — PREDICTIONS
+(before `verify_live_pair_lift32_blocks.py`)
+
+Toy (§20–§21): 96 N1 → 24 blocks of 4 via shared fiber normal;
+block \(=\{E,-E\}\times\{\sigma,-\sigma\}\); \(T\in\{0,4\}\).
+
+Lift (\(N_{1,4}=6528\), \(p\ge673\)):
+
+1. **P1.** Configs partition into \(1632=6528/4\) **atomic** antipodal
+   blocks of 4. Fiber normals may merge pairs of atoms into size-8
+   classes (count \(p\)-dependent).
+2. **P2.** Size-4 normal class \(=\) one atom; size-8 class \(=\) two atoms
+   sharing a normal.
+3. **P3.** Atoms fire all-or-nothing; size-8 classes fire in
+   \(\{0,4,8\}\) (with \(4=\) exactly one atom). Hence \(T\in4\mathbb Z\).
+4. **P4.** Atom count \(1632\) identical at \(p\in\{673,769\}\).
+
+**RESULTS (`verify_live_pair_lift32_blocks.py`, 2026-07-18) [FACT-C]:
+P1–P4 HOLD.**
+
+| \(p\) | normals | size‑4 | size‑8 | atoms | illegal fires |
+|---|---:|---:|---:|---:|---:|
+| 673 | 1592 | 1552 | 40 | **1632** | 0 |
+| 769 | 1576 | 1520 | 56 | **1632** | 0 |
+
+(Check: \(4\cdot1552+8\cdot40=6528\).) Atomic block \(=\{E,-E\}\) with
+complementary signs on each side. Merged size‑8 classes are
+\(p\)-dependent coincidences of shared normals — not extra configs.
+
+**Second-moment consequence [DERIV].** \(T=4\sum_{b=1}^{1632}I_b\) with
+block indicators \(I_b\). Hence
+\[
+\mathbb E[T]=4\sum\mathbb E[I_b],\qquad
+\mathbb P(T\ge1)=\mathbb P(\exists I_b{=}1)\;\le\;\sum\mathbb E[I_b]
+=\frac{\mathbb E[T]}{4}.
+\]
+With \(\mathbb E[T]\sim6528/p\), the Markov bound is \(1632/p\).
+
+## 28. Almost-all-\(f\) theorem (lift atom) [DERIV]
+
+**Assumptions** (all [FACT-C] at tested primes; lift range \(p\ge673\),
+\(32\mid p-1\)).
+
+1. \(N_1(32)=N_{1,4}=6528\) (§25 freeze; \(a(p)=0\)).
+2. Live rate per N1 config \(\sim1/p\) (§22), so \(\mathbb E[T]\sim6528/p\).
+3. \(T=4\sum_{b=1}^{1632}I_b\) (§27).
+
+**Theorem (almost-all fiber words, lift atom).** Under (1)–(3), for a
+uniform random quotient disorder \(f\),
+\[
+\mathbb P_f\bigl(T(f)\ge1\bigr)
+\;\le\;
+\frac{\mathbb E_f[T]}{4}
+\;\sim\;
+\frac{1632}{p}.
+\]
+In particular, as \(p\to\infty\), all but an \(O(1/p)\) fraction of fiber
+words \(r=f(x^4)\) have **no** live E-lemma atoms at
+\((n,m,a,s_0)=(32,16,10?,4)\) (rate-half window). Explicitly: the
+exceptional set has measure \(\le C/p\) with \(C=1632+o(1)\).
+
+**Scope.** This is the **atom** almost-all statement (first-moment cut on
+the live-pair dictionary), not yet a full S-census bound at every rung.
+It is the contentful almost-all-\(f\) product of the pricing track after
+the annealed no-go (§7).
+
+**Still OPEN.** (i) Prove \(a(p)=0\) for all large \(p\) (not just
+\(\{673,769\}\)); (ii) exact \(\mathbb E[I_b]=(p-1)/p^{2}\) per block;
+(iii) lift the same argument past \(n{=}32\).
+
+**Next.** Optional: exact per-block rate; write submission-facing
+one-pager; or attack all-\(p\) \(a(p)=0\).
+
+
 
 
 
