@@ -58,10 +58,17 @@ and iterating \(j\) rungs, the total threshold slack is
 \(\sum_{i\le j}\Sigma_i\le 4\max(D,m)+2j\): **for degree-\(\le D\)
 polynomial words the census obeys the interleaved tower recursion
 exactly, up to an additive slack \(O(D+\log n)\) in the agreement
-threshold and \(+1\) per rung for the exact-match pair.** At deployed
-scale (\(a\sim10^6\), \(D,\log n\) small) the slack is negligible: this
-is a deployed-scale-valid, word-class-uniform quenched ceiling — the
-descent's first theorem-backed product beyond toy scale.
+threshold and \(+1\) per rung for the exact-match pair.** **CORRECTION (2026-07-18, caught during assembly attempt) [REFUTED as
+useful]:** this ceiling is *dominated by the trivial degree argument*.
+For a polynomial word of degree \(\le D\), \(c-r\) is a polynomial of
+degree \(\le\max(m-1,D)\), so \(\Lambda_a(r)\le1\) outright for
+\(a>\max(m-1,D)\) — one line, no descent; and for \(a\le\max(m,D)\)
+the slack \(\Sigma_P\approx\max(m,D)\) makes the recursion vacuous
+(at the deployed row \(m=k=2^{20}\), so \(\Sigma_P\approx m\gg g\)).
+The polynomial stratum is the *trivial* stratum of the list problem.
+What survives of this section: the Lemma (§1) and the S-ceiling (§2)
+are true and explain the toy-scale observations; the deployed-scale
+"product" claim is retracted.
 
 ## 4. The obstruction for arbitrary words [DERIV — kernel conserved]
 
@@ -89,7 +96,14 @@ mechanism (valuation parity + rung identity vs tangent/interleaved
 uniqueness), and valid at *all* agreements for the class rather than
 only the high-agreement range — the two should be compared and
 cross-cited before any packet claims [OPEN, mechanical]. Deployed
-assembly strategy update: run the KoalaBear-list assembly **for the
-polynomial word class first** (fully theorem-backed by §3 + the audited
-\(a_0=1116046\)); the arbitrary-word extension is gated on the kernel,
-now stated in its minimal S-form in §4.
+assembly strategy update (post-correction): the polynomial class gives
+only the trivial one-line ledger \(\Lambda_{a_0+1}\le1\le B^*\) for
+degrees \(\le a_0\) — record it, do not oversell it. The contentful
+class for deployed assembly is the **quotient-symmetric (fiber) class**
+\(r=f(x^t)\): it is closed under descent (fiber words descend to fiber
+words with \(r_o=0\)), its even-sector recursion is exact at every
+rung with no degree hypotheses, and its per-rung S-census showed
+ceilings (max \(S=7\)) *below* the degree bound at toys — suggesting a
+quotient-graded S-ceiling (per-fiber restriction of \(P\)) as the next
+theorem target. The arbitrary-word extension remains gated on the
+kernel (§4), whose statement is unaffected by this correction.
