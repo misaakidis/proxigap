@@ -18,3 +18,6 @@ import Proxigap.ParameterCard
 import Proxigap.ProximityGap
 import Proxigap.Interleaving
 import Proxigap.Interface
+import Proxigap.LineDecoding
+import Proxigap.CurveDichotomy
+import Proxigap.TwoTier

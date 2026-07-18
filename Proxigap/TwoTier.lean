@@ -19,8 +19,8 @@ via `> k` agreement) then follows from `RSCode_agreement_le`
 
 Standard axioms only.
 -/
-import Mathlib.Tactic
-import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.Tactic.Ring
+import Mathlib.LinearAlgebra.Basis.Basic
 import Mathlib.LinearAlgebra.LinearIndependent.Basic
 import Mathlib.Algebra.Algebra.Basic
 
