@@ -168,12 +168,17 @@ amplifies).
 **Conjecture.** For RS over smooth ℒ in the band between Johnson and the
 floor, ε_ll(𝒞,δ,T) = O(1)/|𝔽| for modest T.
 
-Why it is plausible: along a line, the agreement condition of a fixed
-codeword at a fixed point is a quadratic in γ — active at ≤ 2 challenges —
-unless identically satisfied, and identical satisfaction forces exactly the
-structured or scalar-degenerate cases absorbed into Inv. What remains open
-is a root-clustering count: bounding codewords whose many quadratic roots
-coincide at one shared γ. Small-scale evidence (p = 97, one fold level,
+The dichotomy behind this is now a theorem (`dichotomy_lemma.md`, machine-
+verified exhaustively at small scale): along a line, each codeword-point
+agreement condition is affine in γ — active at one challenge, or at all of
+them, and the persistent case holds exactly at zeros of f₂ where the
+codeword agrees with f₁. On fold lines the S-condition factors through the
+folding identity into two such affine conditions, one per fiber root, so
+persistent S-mass is supported exactly on the antipodal-symmetry locus of
+the committed word — the structured/generic split is derived, not assumed.
+The reduction is also a theorem: ε_ll ≤ N_t·n/(t·T·q), leaving exactly one
+open object, the cluster count N_t (codewords whose sporadic agreements
+pile up at a single shared challenge). Small-scale evidence (p = 97, one fold level,
 exhaustive over all p³ census members): random lines match the all-words
 average; a bad word planted at one challenge γ* never elevated any other
 challenge in eight of eight trials; the two exceptional line types behave
