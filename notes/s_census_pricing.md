@@ -381,13 +381,79 @@ E-lemma floor \(s_0=a-2(m_1-1)\). At the atom
    \mathbb E_f[T]\;=\;N_{\mathrm{cfg}}\cdot p^{-\delta}\cdot\bigl(1+O(p^{-1/2})\bigr)
    \]
    under a Weil/character estimate on the resultant of the excess
-   equations (the missing analytic step). Empirically \(\delta_{\mathrm{eff}}<2\)
-   at small \(p\) (bias in P2).
-4. **Lift.** At prize \(s_0=g+2\) the same shape gives
-   \(\delta=s_0+(m_1-1)-(m_0+1)\). Closing the almost-all-\(f\) bound is
-   \(\mathbb E_f[T]=O(N_{\mathrm{cfg}}/p^{\delta})\) with
-   \(N_{\mathrm{cfg}}=\binom{n/2}{m_1-1}\binom{n/2-m_1+1}{s_0}2^{s_0}\)
-   below the per-rung budget after Markov / second-moment.
+   equations. **EMPIRICALLY FALSE at toy (§13): \(\mathbb E[T]\) stays
+   \(O(1)\) while \(p^{-2}\) drops; design matrices are always full rank,
+   so the failure is fiber-structured dependence among the excess
+   equations, not combinatorial rank drop.** Do not cite the displayed
+   main term as a theorem.
+4. **Lift.** At prize \(s_0=g+2\) the same *enumeration* shape still
+   applies; the pricing must use whatever corrected \(\rho(p)\) replaces
+   \(p^{-\delta}\). Closing almost-all-\(f\) may go through concentration
+   even if \(\mathbb E[T]\not\to0\).
 
-**Status.** Toy bijection [FACT-C]. Analytic \(p^{-\delta}\) with error
-term is the remaining cut — not more \(n{=}16\) enumerators.
+**Status.** Toy bijection [FACT-C]. Analytic \(p^{-\delta}\) main term
+**retracted** pending a structural rewrite (§13).
+
+## 13. Effective excess \(\delta_{\mathrm{eff}}\) — PREDICTIONS (before `verify_live_pair_delta.py`)
+
+Define the per-config success rate
+\[
+\rho(p)=\mathbb E_f\bigl[\#\{\text{ok configs}\}\bigr]/N_{\mathrm{cfg}}
+\]
+and \(\delta_{\mathrm{eff}}(p)=-\log\rho(p)/\log p\). Under generic
+full-rank excess-2, \(\rho\sim p^{-2}\) so \(\delta_{\mathrm{eff}}\to2\).
+P2 bias at small \(p\) says \(\delta_{\mathrm{eff}}<2\).
+
+Predictions (toy atom, \(N_{\mathrm{cfg}}=4480\), \(n_f\ge40\), same
+fiber sampler as §11):
+1. **P1.** \(\delta_{\mathrm{eff}}(97)\in[1.6,1.9]\) (matches
+   \(\mathbb E[T]\approx0.70\Rightarrow\rho\approx0.70/4480\),
+   \(\delta_{\mathrm{eff}}\approx1.82\) if one-ok-config-per-pair).
+2. **P2.** \(\delta_{\mathrm{eff}}(p)\) **increases** toward 2 on
+   \(\{97,193,257,353,641\}\) (Weil main term emerges).
+3. **P3.** Mean ok-configs per \(f\) equals \(\mathbb E[T]\) (no multi-
+   config collisions on the same pair) — already suggested by free\(=0\)
+   and solve≡list; re-check while measuring \(\rho\).
+4. **P4.** Fraction of configs with column-rank \(<5\) on the \(7\times5\)
+   matrix (before rhs) is \(O(1/p)\) or smaller — structural deficiency
+   is not the dominant bias.
+
+**RESULTS (`verify_live_pair_delta.py`, 2026-07-18) [FACT-C]: P2 FAILED
+(headline).** \(n_f=40\), same fiber sampler. Rank deficiency is absent;
+ok-count equals \(T\) on every sample; the \(p^{-2}\) main term is
+**false** at this toy.
+
+| \(p\) | \(\mathbb E[T]\) | \(\rho\) | \(\delta_{\mathrm{eff}}\) | \(p^{-2}\) | \(\rho/p^{-2}\) | rank\(<5\) |
+|---|---:|---:|---:|---:|---:|---:|
+| 97 | 0.70 | \(1.56\cdot10^{-4}\) | 1.92 | \(1.06\cdot10^{-4}\) | 1.5 | 0 |
+| 193 | 0.60 | \(1.34\cdot10^{-4}\) | 1.69 | \(2.68\cdot10^{-5}\) | 5.0 | 0 |
+| 257 | 0.70 | \(1.56\cdot10^{-4}\) | 1.58 | \(1.51\cdot10^{-5}\) | 10 | 0 |
+| 353 | 0.30 | \(6.70\cdot10^{-5}\) | 1.64 | \(8.03\cdot10^{-6}\) | 8.3 | 0 |
+| 641 | 0.30 | \(6.70\cdot10^{-5}\) | 1.49 | \(2.43\cdot10^{-6}\) | 28 | 0 |
+
+- **P1** mild miss / edge: \(\delta_{\mathrm{eff}}(97)=1.92\) (band was
+  \([1.6,1.9]\)); the derived \(\rho\) from \(\mathbb E[T]/N_{\mathrm{cfg}}\)
+  is fine — the band was just tight.
+- **P2 FAILED in direction.** \(\delta_{\mathrm{eff}}\) *falls* with \(p\)
+  because \(\mathbb E[T]\) stays \(O(1)\) (0.3–0.7) instead of decaying
+  like \(N_{\mathrm{cfg}}/p^2\). Equivalently \(\rho\) is roughly flat at
+  \(\sim10^{-4}\), while \(p^{-2}\) drops by \(\sim40\times\) from 97 to
+  641. The Weil-style main term of §12.3 is **empirically false** on this
+  atom; bias is not a small \(O(p^{-1/2})\) correction.
+- **P3 HOLD.** \(\#\{\text{ok configs}\}=T\) on every \(f\) (no
+  multi-config collisions).
+- **P4 HOLD, stronger.** \(0/4480\) configs have column-rank \(<5\) at
+  every tested \(p\) — the \(7\times5\) design is always full rank 5.
+  Bias is entirely in the *rhs / fiber-structured* excess equations, not
+  in combinatorial rank drop.
+
+**Consequence for the north star.** Closing almost-all-\(f\) via
+\(\mathbb E[T]=N_{\mathrm{cfg}}p^{-\delta}(1+O(p^{-1/2}))\) is the wrong
+shape at toy. Need either (i) a structural (condensate / quotient)
+decomposition of the live atom whose main term is \(p\)-independent at
+this scale, with gas \(p^{-\delta}\) on top, or (ii) a second-moment /
+concentration argument that does not require \(\mathbb E[T]\to0\). Kill
+criterion in `DIRECTION.md` (pivot if \(\mathbb E[T]\) stays \(\gg1\)
+with no concentration) is **approached**: means are \(O(1)\), so check
+\(\mathrm{frac}\{T=0\}\) / \(\mathbb E[T^2]\) next before claiming a
+budget.

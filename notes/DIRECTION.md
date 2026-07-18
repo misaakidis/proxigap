@@ -31,21 +31,21 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — prove the live-pair \(p^{-\delta}\) estimate.**
-   Toy bijection [FACT-C, §11–§12]: atom configs \((E,\Sigma,\varepsilon)\)
-   reproduce \(\mathbb E_f[T]\) exactly; excess \(\delta=2\) at
-   \(n{=}16\). Remaining cut = Weil/resultant bound
-   \(\mathbb E[T]=N_{\mathrm{cfg}}p^{-\delta}(1+O(p^{-1/2}))\), then lift
-   \(\delta\) to prize \(s_0=g+2\). Cell-hit lemmas (§9) and toy moments
-   (§8) already GO.
+1. **Primary — explain the flat-\(\rho\) live-pair atom (P2 FAIL).**
+   Toy bijection [FACT-C] stands; \(p^{-2}\) main term is **false**
+   (`verify_live_pair_delta.py`: \(\mathbb E[T]=O(1)\) on
+   \(\{97\ldots641\}\), \(\rho\sim10^{-4}\) flat, design always full
+   rank). Next: condensate/quotient split of the atom, or second-moment
+   concentration (`frac0`, \(\mathbb E[T^2]\)) before any Weil write-up.
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);
    not blocking the almost-all-\(f\) theorem.
 3. **Lean:** formalize Rung Theorem / kernel-equivalence only after the
    paper-level almost-all-\(f\) statement freezes. ListToMCA builds; keep
-   as MCA dual, not the north star.
+   as MCA dual, not the north star. `Proxigap/Rung.lean` already has
+   `rung_agr` (0 `sorry`).
 4. **Submission:** §A.5.3 frozen; Link A / descent evidence enter as
-   top-level only after the \(p^{-\delta}\) bound lands.
+   top-level only after the S-bound shape is corrected post-P2.
 ## Standing discipline
 
 - Predict-then-run; contradictions are headlines.
