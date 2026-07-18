@@ -119,6 +119,20 @@ Relation is one-way and sufficient-not-necessary: the bridge B1–B3 gives
    (δ = capacity − Θ(1/log n)), for both. The interior is unproven, not false
    (lit sweeps #4, #5).
 
+*Interior-band evidence (thread 1, `experiments/interior_condensate_gas.py`
++ `interior_condensate_reserve` output).* Full exact enumeration of E_w fibers
+on μ₁₆ (n=16, k=8) across the whole interior band m ∈ {9,10,11}: Λ_max is
+within a small constant of the average (1.0×, 1.2×, 3.4× A — the last being a
+size-3 fiber vs mean 0.89, pure Poisson), and the gas (non-antipodal) max
+equals Λ_max, so the tiny excess is NOT condensate-driven. The condensate is
+present (56 antipodal subsets at m=10) but produces no anomalous fiber —
+because its own list C(s/2,s/4) ≈ 2^{s/2} at gap-to-capacity 1/s is O(1) at
+constant (interior) gap, reaching only n^c at the Θ(1/log n) boundary and
+super-poly only PAST it. So the condensate itself obeys the reserve law:
+**both the condensate and the gas are poly throughout the interior**,
+supporting Λ_max ≤ poly·A there, with any blowup confined to the excluded
+boundary (matches sweep #5's "boundary only" [conj + exact small-scale]).
+
 Practical split: LIST via second-moment on E_w fibers
 (`notes/lit_sweep5_list_interior_maxfiber.md`, Lemma L1); MCA on the middle
 band directly (B2⁺/B8 remove the near/far ends). TWO separate theorems — do
