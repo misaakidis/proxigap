@@ -25,7 +25,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 |---|---|
 | [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | **Prize-face briefing** — formal \(\lvert\Lambda\rvert\) / MCA statement, reduction tree to μ_s / A.5.3\*\*, missing links, attack lemmas PF.1–PF.6 |
 | [core_object.md](core_object.md) | **Canonical object statement** (post-review): max-fiber problem for truncated symmetric maps on μ_{2^v}-subsets; polarity map (spread vs fiber); corrected citations |
-| [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing** + almost-all-\(f\) toy moments GO (§8); kernel conserved for arbitrary words |
+| [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing** + almost-all-\(f\) GO (§8–§12); live-pair atom bijection [FACT-C]; \(p^{-\delta}\) cut open |
 | [audit_rsmca_unsafe.md](audit_rsmca_unsafe.md) | Partial audit of rs-mca unsafe staircase: collision-pricing layer PASS (margins reproduced ±5 bits); conversion layer still pending |
 | [rung_theorem.md](rung_theorem.md) | **Rung Theorem** [THEOREM] — two-word descent identity, proof, E-type lemma, enumerator scope (\(m\le5\)), Lean sketch |
 | [merge_lemma_CA_line.md](merge_lemma_CA_line.md) | Merge Lemma CA/line variants [DERIV] — pencil per slope; evenness of both words; Paper C ledger separation |
@@ -40,6 +40,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [lit_verify_dyadic_object.md](lit_verify_dyadic_object.md) | Lit verify Q1–Q6 + R1–R4 for dyadic-tree census / two-word rung: no FRI census identity; MZ Pell does not transfer; FACT-C reruns |
 | [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer; Mixed/Quarter LA; stratification; Cond recursion; T1 precise + Lean sketch |
 | [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6: Bass/Ennola, house≤4 gap, Weber \(h^+\), BCZ privacy mirror, 2-param Zsigmondy absence |
+| [literature.md](literature.md) | **Citation neighborhood** — reverse-cite map of BCIKS/CS/KKH/ABF hubs; ranked by Proxigap interest; graph gap [NOT FOUND] |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
 | [rs-list-decoding-smooth-domains-notes.md](rs-list-decoding-smooth-domains-notes.md) | Broader RS / smooth-domain list-decoding notes |
@@ -118,7 +119,7 @@ Root import: [Proxigap.lean](../Proxigap.lean).
 
 ## 5. External primary sources (prize / coding)
 
-Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Short list:
+Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); reverse-cite map in [literature.md](literature.md). Short list:
 
 - ABF — ePrint [2026/680](https://eprint.iacr.org/2026/680) (prize open problems)
 - [proximityprize.org](https://proximityprize.org/)
@@ -163,4 +164,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: P3 cell independence HOLD (≤2/p, diff-cell indep); first-moment sketch — live-pair count is the remaining cut.*
+*Last updated: live-pair atom bijection HOLD (solve≡list); analytic \(p^{-\delta}\) is the remaining cut.*

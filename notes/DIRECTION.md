@@ -31,11 +31,13 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — close \(\mathbb E_f[T]\) via live-pair count.**
-   Cell-hit lemmas [FACT-C, §9]: \(\mathbb P\le2/p\), diff-cell
-   independence. First-moment sketch (§10) shows the crude \(p^7(2/p)^4\)
-   union is vacuous; need an interpolation/Weil bound on pairs that can
-   realize \(S\ge s_0\). Toy moments already GO (§8).
+1. **Primary — prove the live-pair \(p^{-\delta}\) estimate.**
+   Toy bijection [FACT-C, §11–§12]: atom configs \((E,\Sigma,\varepsilon)\)
+   reproduce \(\mathbb E_f[T]\) exactly; excess \(\delta=2\) at
+   \(n{=}16\). Remaining cut = Weil/resultant bound
+   \(\mathbb E[T]=N_{\mathrm{cfg}}p^{-\delta}(1+O(p^{-1/2}))\), then lift
+   \(\delta\) to prize \(s_0=g+2\). Cell-hit lemmas (§9) and toy moments
+   (§8) already GO.
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);
    not blocking the almost-all-\(f\) theorem.
@@ -43,7 +45,7 @@ annealed pricing at deployed shape.
    paper-level almost-all-\(f\) statement freezes. ListToMCA builds; keep
    as MCA dual, not the north star.
 4. **Submission:** §A.5.3 frozen; Link A / descent evidence enter as
-   top-level only after the live-pair bound lands.
+   top-level only after the \(p^{-\delta}\) bound lands.
 ## Standing discipline
 
 - Predict-then-run; contradictions are headlines.

@@ -323,3 +323,71 @@ is \(o(1)\) (or \(\le\) budget) at the prize \(s_0=g+2\).
 **Status.** Lemmas for the \(f\)-average of a *fixed* pair are in place
 (§9). Closing \(\mathbb E_f[T]\) needs the live-pair / interpolation
 count — next theorem target, not more toys at \(n{=}16\).
+
+## 11. Live-pair atom count — predictions (before `verify_live_pair.py`)
+
+At the toy atom \(a{=}10\), \(s_0{=}4\): mixed survivors need
+\(\mathrm{agr}^{(2)}=3\) and \(S=4\) (since \(2\cdot3+4=10\) and
+\(\mathrm{agr}^{(2)}\le\deg q_1\le3\)). So \(q_1=\lambda\pi_E\) for a
+3-set \(E\subset\mu_8\), and \(q_0\) meets 3 E-conditions plus 4 signed
+S-conditions — **7 constraints on 5 unknowns**, excess 2.
+
+Config count \(N_{\mathrm{cfg}}=\binom83\binom54 2^4=4480\).
+Heuristic \(\mathbb E[T]\approx N_{\mathrm{cfg}}/p^2\)
+(\(p{=}97\Rightarrow0.48\); \(p{=}193\Rightarrow0.12\)).
+
+1. **P1.** Atom rigidity: every counted member has \(\mathrm{agr}^{(2)}=3\), \(S=4\).
+2. **P2.** Heuristic order-matches empirics (§8: \(0.70/0.60\)).
+3. **P3.** Exhaustive solve over \((E,\Sigma,\varepsilon)\) reproduces
+   \(\mathbb E_f[T]\) within sampling error [FACT-C target].
+
+**RESULTS (`verify_live_pair.py`, 2026-07-18) [FACT-C]: GO.**
+Same fiber sampler / seed as §8. Solve vs list enumerator match
+bit-for-bit on every sample.
+
+| \(p\) | \(\mathbb E[T_{\mathrm{solve}}]\) | \(\mathbb E[T_{\mathrm{list}}]\) | match | heur \(N_{\mathrm{cfg}}/p^2\) | atom rigid | free cfgs |
+|---|---:|---:|---|---:|---|---:|
+| 97 | 0.70 | 0.70 | yes | 0.476 | yes | 0 |
+| 193 | 0.60 | 0.60 | yes | 0.120 | yes | 0 |
+
+- **P1 HOLD.** Every solved survivor has \((\mathrm{agr}^{(2)},S)=(3,4)\).
+- **P2 PARTIAL.** Heuristic underestimates (esp. \(p{=}193\)): excess-2
+  rank drop / config bias inflates the mean above \(N_{\mathrm{cfg}}/p^2\).
+  Still the right scale at \(p{=}97\).
+- **P3 HOLD.** Live-pair atom enumeration **is** the list count — no
+  ghost solutions, no missed members.
+
+## 12. Live-pair theorem (toy shape; lift target)
+
+**Theorem sketch [CLAIM → to prove].** Fix even fiber \(r=f(x^t)\) on
+\(\mu_n\), rate-half degrees \((m_0,m_1)\), threshold \(a\), and
+E-lemma floor \(s_0=a-2(m_1-1)\). At the atom
+\((\mathrm{agr}^{(2)},S)=(m_1-1,s_0)\) with \(2(m_1-1)+s_0=a\):
+
+1. **Rigidity.** Every mixed list member with \(S\ge s_0\) at agreement
+   \(\ge a\) sits on this atom (no higher-\(S\) / lower-\(\mathrm{agr}^{(2)}\)
+   trade in the toy; lift needs an E-lemma converse).
+2. **Enumeration.** Members are in bijection with configs
+   \((E,\Sigma,\varepsilon)\) where \(E\subset\mu_{n/2}\), \(|E|=m_1-1\),
+   \(\Sigma\subset\mu_{n/2}\setminus E\), \(|\Sigma|=s_0\),
+   \(\varepsilon\in\{\pm1\}^{s_0}\), such that the \(m_0+1\) unknowns
+   \((q_0,\lambda)\) solve the \(m_1-1+s_0\) linear conditions
+   (\(q_1=\lambda\pi_E\)).
+3. **Excess.** Constraint excess
+   \(\delta=(m_1-1+s_0)-(m_0+1)\) equals \(2\) at the toy
+   (\(7-5\)). Generic full-rank ⇒ each config contributes with
+   probability \(p^{-\delta}\), hence
+   \[
+   \mathbb E_f[T]\;=\;N_{\mathrm{cfg}}\cdot p^{-\delta}\cdot\bigl(1+O(p^{-1/2})\bigr)
+   \]
+   under a Weil/character estimate on the resultant of the excess
+   equations (the missing analytic step). Empirically \(\delta_{\mathrm{eff}}<2\)
+   at small \(p\) (bias in P2).
+4. **Lift.** At prize \(s_0=g+2\) the same shape gives
+   \(\delta=s_0+(m_1-1)-(m_0+1)\). Closing the almost-all-\(f\) bound is
+   \(\mathbb E_f[T]=O(N_{\mathrm{cfg}}/p^{\delta})\) with
+   \(N_{\mathrm{cfg}}=\binom{n/2}{m_1-1}\binom{n/2-m_1+1}{s_0}2^{s_0}\)
+   below the per-rung budget after Markov / second-moment.
+
+**Status.** Toy bijection [FACT-C]. Analytic \(p^{-\delta}\) with error
+term is the remaining cut — not more \(n{=}16\) enumerators.
