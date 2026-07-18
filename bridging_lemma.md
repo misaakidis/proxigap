@@ -361,6 +361,18 @@ survives translation is a coset-leader generator of small support, whose
 zero set is large: the pressure moves to the persistent/restricted-domain
 sector, the descent shape, now with the reduction formalized.
 
+*Attribution (lit sweep #3, `notes/lit_sweep3_mixed_coset_subset.md`).*
+The single-word fact — translating a received word by a codeword preserves
+its distance to a linear code — is classical folklore (standard-array /
+coset-leader decoding); we claim no novelty there.  B10's claim is scoped
+to: the invariance of the LINE's MCA bad set under translating either
+word, the re-reading of B8's exceptional set as translation-removable,
+and the Lean supply theorem `mcaErrorLE_of_lineKernel_main`.  The sweep
+verified (full-text grep of BCIKS20; BCHKS25/Hab lemma inspection; GG25
+and 2025–26 concurrents) that no CA/MCA/FRI soundness proof performs the
+two-word translation reduction or restricts hypothesis supply to
+coset-leader representatives — [NOT FOUND] as a package.
+
 *Complementarity (review finding, same day).* Translation does NOT repair
 scalar lines: on (f₁, s·f₁) with a listy base word the family
 (1+γs)·Λ(δ,f₁) survives every translate (c ↦ c + w + γ·v carries the
@@ -573,15 +585,139 @@ Partition: \((g_{\gamma^*},\gamma^*)\) realizes every seed; uniqueness of the
 \(\gamma^*\)). The count \(N_t=1\) is absorbed by \(\max(1,A_B)\) in the
 north-star conjecture. No problem for ε_mca.
 
-**Corrected open kernel (misses the code).** Assume \(e_2=0\) and
-\(\Delta(g_\gamma,\mathcal C)>0\) for all \(\gamma\) (so \(\mathrm{spor}\le M-1\)
-always). Prove
+## Lemma B15 (\(e_2=0\Rightarrow\) MDS) [THEOREM, elementary]
+
+Let \(D:=\mathrm{RS}[\mathbb F,\mathcal L,k]+\langle f_2\rangle\) with \(e_2=0\) (equivalently
+\(m_2=k\), so \(f_2\notin\mathcal C\)). Then \(\dim D=k+1\) and
 \[
-N_t\;\le\;\mathrm{poly}(n)
-\qquad\text{for }t\text{ past the annealed cutoff }A_{\mathbb F}(t)\ll 1,
+d(D)=n-k,
 \]
-or the stronger \(N_t\le\mathrm{poly}(n)\cdot A_{\mathbb F}(t)\). Equivalently:
-bound \(N_x\) *away from the meet-the-code locus*. FRI: same under \(f_2=r_o\).
+i.e. \(D\) is MDS of type \([n,k+1,n-k]_q\).
+
+*Proof.* Nonzero \(c\in\mathcal C\) have weight \(\ge n-k+1\). For \(\alpha\neq0\),
+\(\mathrm{wt}(c+\alpha f_2)=n-\mathrm{agr}(-c/\alpha,f_2)\ge n-m_2=n-k\). Singleton
+gives \(d\le n-(k+1)+1=n-k\). ∎  
+*Verified:* 10/10 random \(e_2=0\) generators at \(p=17,n=8,k=2\).
+
+*Dictionary.* Pairs \((c,\gamma)\) with \(\mathrm{spor}=s\) ↔ vectors of weight
+\(n-s\) in the coset \(f_1+D\). Line meets \(\mathcal C\) ↔ \(0\in f_1+D\) (the
+zero coset). Line misses ↔ nontrivial coset, weight \(W\ge1\), and
+\(\max\mathrm{spor}=n-W\).
+
+## Lemma B16 (weight-1 cosets: poly-sharp past \(k+1\)) [THEOREM]
+
+Assume \(e_2=0\) and the coset \(f_1+D\) has weight \(W=1\) (equivalently
+\(\max\mathrm{spor}=n-1\)). Then by Bonneau / Davydov–Marcugini–Pambianco
+(arXiv:2101.12722, Thm 4.1), writing \(d=n-k\),
+\[
+B_1=1,\quad B_w=0\text{ for }w\in\{2,\ldots,d-2\},\quad B_{d-1}=\binom{n-1}{d-1},
+\]
+and therefore, counting pairs via residual weight \(\le n-t\):
+\[
+\begin{aligned}
+N_{k+1}&\;\le\;1+\binom{n-1}{k},\\
+N_t&\;\le\;1\qquad\text{for all }t\in[k+2,\,n-1],\\
+N_n&\;=\;0.
+\end{aligned}
+\]
+In particular, past the annealed cutoff at large \(q\) (where already
+\(t=k+2\) often has \(A_{\mathbb F}(t)\ll1\)), one has \(N_t\le1=\mathrm{poly}(n)^0\).
+
+*Proof.* Apply Thm 4.1 of [2101.12722] to the MDS code \(D\) (B15) with
+parameters \((n,k_D=k+1,d=n-k)\). Agreement \(\mathrm{spor}\ge t\) iff residual
+weight \(\le n-t\). For \(t\ge k+2\) one has \(n-t\le n-k-2=d-2\), so only
+the \(B_1=1\) term can contribute. ∎
+
+## Lemma B17 (no mass past \(k+1\) if \(\max\mathrm{spor}\le k+1\)) [THEOREM, elementary]
+
+Assume \(e_2=0\) and \(d=n-k\). If \(\max\mathrm{spor}\le k+1\) (equivalently
+coset weight \(W\ge d-1\)), then
+\[
+N_t=0\qquad\text{for all }t\ge k+2.
+\]
+In particular this covers all deep-hole cosets \(W=d-1\) (Bonneau Thm 4.2:
+\(B_w=0\) for \(w\le d-2\), \(B_{d-1}=\binom{n}{d-1}\)) and every heavier
+coset. No Bonneau input needed — only \(W=n-\max\mathrm{spor}\).
+
+*Proof.* \(\mathrm{spor}\ge k+2\) forces residual weight \(\le n-k-2=d-2<W\),
+impossible. ∎
+
+## Lemma B18 (unique-decoding strip) [THEOREM, elementary]
+
+Let \(D\) be MDS \([n,k+1,d]\) (B15) and \(\tau:=\lfloor(d-1)/2\rfloor\). Every
+coset contains at most one vector of weight \(\le\tau\). Hence
+\[
+N_t\;\le\;1\qquad\text{for all }t\;\ge\;n-\tau\;=\;n-\bigl\lfloor\tfrac{n-k-1}{2}\bigr\rfloor.
+\]
+*Proof.* MDS unique decoding up to \(\tau\). ∎  
+Useful only far above the annealed edge (large \(t\)); records the
+classical half-distance ceiling.
+
+## Lemma B19 (\(W=d-2\) near-deep-holes) [THEOREM]
+
+Assume \(e_2=0\) and the coset has weight \(W=d-2\). Then
+\(B_w=0\) for \(w\le d-3\) (definition of \(W\), or Bonneau Thm 4.5), so
+\[
+N_t=0\quad(t\ge k+3),\qquad
+N_{k+2}\;\le\;B_{d-2}(f_1+D).
+\]
+*Verified (toy):* \(p=17,n=8,k=2\) (\(d=6\)): miss-code \(W=4\) samples have
+\(N_5=0\) and \(N_4\le5\); among \(W=d-2\) cosets of a fixed \(D\),
+\(B_{d-2}\in[1,7]\).
+
+## Corollary (annealed-edge support)
+
+For \(t\ge k+2\), only cosets with \(W\le d-2\) can contribute to \(N_t\).
+For \(t\ge k+3\), only \(W\le d-3\). Combined with B16: the \(W=1\) slice is
+already \(\le1\) for all \(t\ge k+2\). Combined with B18 for
+\(W\le\tau\): those slices are \(\le1\) once \(t\ge n-\tau\).
+
+## Open: intermediate band \(2\le W\le d-2\) at the annealed edge
+
+Bonneau needs the low-weight inputs \(B_v\) (\(v\le d-2\)) precisely in this
+band; they are **not** parameter-only (except \(W=1\) and \(W=d-1\), both
+already closed for \(t\ge k+2\) by B16–B17). Empirics at toy scale
+(miss-code, \(e_2=0\)): \(W\) concentrates in \(\{3,4\}\) for \(d=6\);
+\(N_{k+2}\) stays \(O(1)\)–\(O(n)\) while \(N_{k+1}\) tracks \(\Theta(A)\).
+
+**Corrected open kernel.** \(e_2=0\), nontrivial coset, \(t\) past annealed
+cutoff \(A_{\mathbb F}(t)\ll1\) (so typically \(t\ge k+2\) and \(q\gtrsim\binom{M}{t}^{1/(t-k-1)}\)):
+prove
+\[
+\sum_{w\le n-t}B_w(f_1+D)\;\le\;\mathrm{poly}(n),
+\]
+with the sum supported only on \(W\le n-t\le d-2\). Equivalent: bound the
+number of weight-\(\le d-2\) vectors in an intermediate-weight MDS coset.
+(Average \(B_{d-2}\) is \(\binom{n}{d-2}(q-1)^{d-2}/q^{d-1}\), large before
+cutoff and \(\ll1\) after — need a *quenched* poly envelope.)
+
+## The persistent-sector list problem (named after lit sweep #3) [OPEN]
+
+After B10, the surviving difficulty on a coset-leader line splits along
+the dichotomy: the sporadic side is the cluster count on leader lines
+(annealed for almost all generators, B8); the persistent side is
+agreement with the base word on the adversarial zero set Z of a
+small-support leader — i.e. list decoding of RS *restricted to an
+adversarial subset of the smooth domain*, which is no longer smooth.
+Sweep #3 established that this lands in genuinely open territory:
+
+> **Persistent-sector list problem.** Bound the agreement list of
+> RS[𝔽, μ_n, k] on adversarial Z ⊊ μ_n of size ≥ (1 − O(e₂/n))·n arising
+> as zero sets of coset-leader generators, at window agreements
+> t ∈ (k, √(kn)).
+
+Known: Johnson holds on every Z (domain-agnostic); capacity holds for
+*random* Z (BGM23/GZ23/AGL24 — random puncturing); structured/full
+domains can be bad (BSKR, KKH).  [NOT FOUND]: any beyond-Johnson bound
+for adversarial subsets of μ_n, any transfer of GM-MDS/higher-order-MDS
+genericity proofs to worst-case subsets of a structured domain, and any
+theorem that adversarial constant-fraction puncturing restores generic
+behavior.  Both resolutions are valuable: "every leader zero set behaves
+like a random puncturing" closes the sector into BGM-style territory;
+a structured counterexample on some leader zero set joins the cluster
+count as a prize-facing open problem.  The two named open counts —
+cluster (sporadic, on leader lines) and persistent-sector list — are the
+kernel's complete post-B10 decomposition.
 
 ## What this does and does not establish
 

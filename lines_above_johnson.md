@@ -287,6 +287,13 @@ cluster) × (member of the generator's list), proving the subfield
 stratification behind correction #3 in general rather than at one census
 point.
 
+Sweep #3 (`notes/lit_sweep3_mixed_coset_subset.md`) certified the B8
+quantifier shape ("for every base word, almost all generators") as
+[NOT FOUND] in smoothed-analysis, code-smoothing, oblivious-channel, and
+random-domain literatures, and scoped B10's novelty honestly: the
+single-word translate-by-codeword fact is classical folklore; what is new
+is the two-word line invariance plus the coset-leader supply package.
+
 One further repair sharpens where the conjecture must hold
 (`bridging_lemma.md` B10) [proved, Lean]: the per-line bounds are
 unsupplyable verbatim on lines whose generator is near a codeword (a
@@ -334,6 +341,14 @@ induction, not a closed case. The window's
 ends are provably necessary: for t ≤ k interpolation gives N_t ≥ q^{k−t};
 for t above the Johnson agreement the union over challenges reinstates a
 q-factor; and for θ > |Z| the persistent class is empty (Theorem 1).
+After B10 the kernel decomposes into exactly two named open counts: this
+cluster bound on coset-leader lines (sporadic side), and the
+**persistent-sector list problem** — beyond-Johnson agreement lists of RS
+on adversarial subsets Z ⊊ μ_n arising as leader zero sets — which sweep
+#3 places in open territory between random-puncturing capacity (BGM-line,
+random Z only) and structured-domain badness (BSKR/KKH), with all three
+transfer routes [NOT FOUND] (`bridging_lemma.md`, persistent-sector
+section).
 Degenerate lines are excluded because Lemma B2 handles them (their
 q-scaling cluster count is real, and harmless). Triple rigidity (B5)
 constrains whatever survives: sporadic clusters at three distinct

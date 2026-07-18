@@ -28,6 +28,7 @@ definitions), PROTOCOL (soundness statements).*
 | ε_ll (line-annealed list error) | pencil-annealed | LINE | as line | `addressing_680.md` §6 | secondary object — see fork below |
 | line decodability (δ,α,β); relation theorem | — | NOTION | witness U: 𝔽→𝒞 | GG25 Def. 3.1 / 680 Def. 4.21, Thm 4.22 | external; valid at all δ; curves need dn+1 |
 | floor, cliff, minting inequality | reserve | WORD/PROTOCOL | base field & 𝒞^{≡e} form via Lemma 2.21 | `notes/audit_rsmca_unsafe.md`; `linter/` | [audited] |
+| persistent-sector list problem | — | WORD (restricted domain) | RS on adversarial Z ⊊ μ_n (leader zero sets) | `bridging_lemma.md` (post-B10); sweep #3 | OPEN — the kernel's second named count |
 
 ## Proved edges
 
@@ -81,3 +82,14 @@ definitions), PROTOCOL (soundness statements).*
    (`bridging_lemma.md` B4 caveat, B6 correction).
 3. §7 benchmark: top-field-only form refuted by B7 + audited floor;
    subfield-aware form adopted (`bridging_lemma.md` B7).
+
+## Attribution ledger (external claims scoped by lit sweeps)
+
+- Single-word translate-by-codeword distance invariance: classical
+  folklore (standard-array/coset-leader decoding) — never claim.
+- B10 novelty = two-word line invariance + coset-leader supply package +
+  Lean capstone ([NOT FOUND] in BCIKS/BCHKS/Hab/GG25, sweep #3).
+- B8 quantifier shape ∀f₁/almost-all-f₂ on line statistics: [NOT FOUND]
+  (sweep #3, Q1).
+- 680 received a July 2026 update (KKH comparison, MCA lower bound) —
+  re-check section numbering against it before any citation freeze.
