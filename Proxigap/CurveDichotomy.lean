@@ -95,4 +95,45 @@ theorem curve_dichotomy (ℓ : ℕ) (f : Fin (ℓ + 1) → F) (v : F)
     simp only [coeff_C, Fin.val_zero, if_pos] at h0
     exact h0.symm
 
+/-- **Curve challenge cap** (the complement of `curve_dichotomy`): if some
+higher generator does NOT vanish at a coordinate, then a fixed value `v`
+equals the curve value for at most `ℓ` challenges — the value equation is a
+nonzero polynomial of degree `≤ ℓ` in the challenge.  Together with
+`curve_dichotomy` this is the full curve trichotomy: at each coordinate the
+value is hit at `≤ ℓ` challenges, or (fully persistent) at all of them.
+Summed over the non-persistent coordinates it yields the curve analogue of
+the sporadic challenge cap `Σ_γ spor_γ(c) ≤ ℓ·(n − |Z|)` — the sharp
+constant behind a curve version of `bridging_lemma.md` B1. -/
+theorem card_agree_challenges_le (ℓ : ℕ) (a : Fin (ℓ + 1) → F) (v : F)
+    (j₀ : Fin (ℓ + 1)) (hj₀ : j₀ ≠ 0) (haj₀ : a j₀ ≠ 0)
+    (s : Finset F) (hs : ∀ γ ∈ s, v = ∑ j : Fin (ℓ + 1), γ ^ (j : ℕ) * a j) :
+    s.card ≤ ℓ := by
+  classical
+  set P : F[X] := (∑ j : Fin (ℓ + 1), C (a j) * X ^ (j : ℕ)) - C v with hP
+  -- P is nonzero: its coefficient at (j₀ : ℕ) ≠ 0 is a j₀ ≠ 0
+  have hj₀pos : (j₀ : ℕ) ≠ 0 := fun h => hj₀ (Fin.val_injective (by simpa using h))
+  have hcoeffP : P.coeff (j₀ : ℕ) = a j₀ := by
+    rw [hP, coeff_sub, coeff_C, if_neg hj₀pos, sub_zero]
+    rw [finsetSum_coeff, Finset.sum_eq_single j₀]
+    · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
+    · intro i _ hij
+      rw [coeff_C_mul, coeff_X_pow, if_neg, mul_zero]
+      exact fun h => hij (Fin.val_injective h.symm)
+    · intro hj; exact absurd (mem_univ j₀) hj
+  have hP0 : P ≠ 0 := fun h => haj₀ (by rw [← hcoeffP, h, coeff_zero])
+  have hPdeg : P.natDegree ≤ ℓ := by
+    refine le_trans (natDegree_sub_le _ _) ?_
+    simp only [natDegree_C, max_le_iff]
+    exact ⟨curvePoly_natDegree_le ℓ a, Nat.zero_le _⟩
+  -- every challenge in s is a root of P
+  have hsub : s ⊆ P.roots.toFinset := by
+    intro γ hγ
+    have heval : P.eval γ = 0 := by
+      rw [hP, eval_sub, eval_C, ← curveVal_eq_eval, ← hs γ hγ, sub_self]
+    exact Multiset.mem_toFinset.mpr (mem_roots'.mpr ⟨hP0, heval⟩)
+  calc s.card ≤ P.roots.toFinset.card := Finset.card_le_card hsub
+    _ ≤ Multiset.card P.roots := Multiset.toFinset_card_le _
+    _ ≤ P.natDegree := Polynomial.card_roots' P
+    _ ≤ ℓ := hPdeg
+
 end Proxigap
