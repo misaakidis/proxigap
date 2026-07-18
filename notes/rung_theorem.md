@@ -135,3 +135,40 @@ bound on the \(S\)-sector by itself — that is the per-rung certificate
 obligation, and its subcritical emptiness in general is the program's
 isolated kernel (quantitative torsion/Kummer rigidity), for which no
 external theorem exists (audit Q2/Q3).
+
+
+## Kernel-equivalence lemma (added 2026-07-18) [DERIV]
+
+Two kernel formulations are in use: **(A)** the joint-\(E_w\) max-fiber
+bound at level \(n\), threshold \(a\); **(B)** the word-uniform
+per-rung \(S\)-bound \(T(s_0):=\#\{(q_0,q_1):S\ge s_0\}\).
+
+**(a) B \(\Rightarrow\) A (rung induction).** By the rung identity,
+\(\Lambda_a(n)\le\Lambda^{\mathrm{int}}_{\lceil(a-s_0)/2\rceil}(n/2)
++T(s_0)\); iterating \(j\) rungs with thresholds
+\(a_{i+1}=\lceil(a_i-s_0^{(i)})/2\rceil\),
+\[
+\Lambda_a(n)\;\le\;\Lambda_{\mathrm{base}}\;+\;\sum_{i\le j}T_i(s_0^{(i)}).
+\]
+Word-uniform per-rung S-bounds plus an exhaustible base give the
+max-fiber bound. *This is the direction the prize needs.*
+
+**(b) A \(\Rightarrow\) B (one line, plus the window).** Since
+\(\mathrm{agr}_n=2\,\mathrm{agr}^{(2)}+S\ge S\), we have
+\(\{S\ge s_0\}\subseteq\{\mathrm{agr}_n\ge s_0\}\), i.e.
+\(T(s_0)\le\Lambda_{s_0}(n)\). Moreover, by the E-type bound
+(\(\mathrm{agr}^{(2)}\le m_1-1\) for mixed members against even
+words), such pairs have total agreement in the **low window**
+\([s_0,\ s_0+2(m_1-1)]\).
+
+**(c) The asymmetry (important).** At prize parameters the S-threshold
+\(s_0=g+2\ll k\), so \(\Lambda_{s_0}(n)\) in (b) is in the vacuous
+(below-dimension) regime: **at matched single thresholds only direction
+(a) is useful**. The full equivalence holds quantified over all
+thresholds and rungs — Kernel-A (all \(a\)) \(\Leftrightarrow\)
+Kernel-B (all rungs, all \(s_0\)) — but the kernel's *minimal usable
+form is the S-form*: a census of level-\(n\) list members confined to
+the low-agreement window \([g{+}2,\ g{+}2{+}2(m_1{-}1)]\) with mixed
+(lone-agreement) structure, precisely where no degree or dimension
+argument applies. Any attack on the kernel must operate in that window.
+\(\square\)

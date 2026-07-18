@@ -93,8 +93,12 @@ character sums" in the analytic sense.
 5. **Kernel [OPEN]**: uniform quantitative max-fiber control beyond the
    condensate. Two formulations in use — (i) joint-\(E_w\) fiber bound;
    (ii) word-uniform subcritical \(S\)-bound (\(g\)-scale twisted
-   collisions on fiber words) — **their equivalence is to be proved as a
-   lemma via rung induction, not asserted** [OPEN, small].
+   collisions on fiber words) — equivalence now **proved as a lemma**
+   (`rung_theorem.md`, kernel-equivalence lemma [DERIV]): B\(\Rightarrow\)A
+   by rung induction (the direction the prize needs); A\(\Rightarrow\)B
+   only up to a low-agreement window, so the kernel's minimal usable form
+   is the S-form, confined to the window \([g{+}2, g{+}2{+}2(m_1{-}1)]\)
+   where no degree/dimension argument applies.
 
 ## One-sentence closer (corrected)
 
