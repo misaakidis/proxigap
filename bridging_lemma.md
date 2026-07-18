@@ -746,15 +746,25 @@ So the persistent-sector problem's dichotomy is settled on one side
 constructively: **fiber-aligned zero sets are bad**; puncturing does not
 restore generic behavior on them.
 
-*The sharpened form: a realizability game.*  Since a translate's zero set
-is an agreement set — Z_v = Agr(f₂, v) — the supplier is free to choose
-ANY codeword v of the coset, not only the leader: the persistent-sector
-problem is really  sup over v ∈ 𝒞  of the list-genericity of Agr(f₂, v).
-The open question becomes: *does every coset of RS[𝔽,μ_n,k] contain a
-representative whose agreement set with the coset's words avoids
-fiber-aligned badness at window agreements?*  The adversary must make
-every translate's zero set bad simultaneously; the constructive
-proposition shows single translates can certainly be bad.
+*The sharpened form: a certification game (clarified).*  Two readings
+must not be conflated.  The ATTACK surface does not vary with the
+translate at all: mcaBadFrac is translation-invariant (B10), so whether a
+line is actually dangerous is a property of the coset pair alone.  What
+varies is CERTIFICATION: our bound machinery (cluster + persistent class
+bounds) may succeed at one translate and fail at another — a translate's
+zero set is an agreement set, Z_v = Agr(f₂, v), and the supplier may pick
+any v in the coset.  The restriction proposition shows certification via
+a fiber-aligned Z_v can be hopeless (the class bounds are genuinely large
+there) even when other translates may certify the same, invariant, bad
+fraction.  The open question is therefore: *does every coset pair admit
+SOME translate at which the class bounds are small enough to certify the
+true bad fraction?*  Structurally: translates with large Z_v risk aligned
+persistent blowup; translates with small Z_v shift all weight to the
+sporadic side, where B8 says almost all generators are annealed — and a
+whole coset is near-code iff its leader is, so the adversary's room to
+keep every translate uncertifiable is exactly the intersection of the
+exceptional sets across the coset, a strong simultaneous condition that
+the next probe should target.
 
 *Realizability caveat (probe P3).* At |Z| = n/2 the complement weight
 exceeds d/2, so unique coset-leadership of the generator is not automatic
