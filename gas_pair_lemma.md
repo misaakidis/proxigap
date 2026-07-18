@@ -179,23 +179,168 @@ open — the general-order E_w equidistribution (the moment method's uniform
 bound), which is the genuine list kernel. Not closed, but reduced to a
 single well-posed equidistribution statement with its base case proved.
 
-## Next target: Lemma M1 [the concrete attack, lit sweep #7]
+## Retarget: from the r=1 second moment to the uniform saving δ [MCA-agent sharpening, measured]
 
-The all-order equidistribution is attackable in the PRIZE-SCALE large-subgroup
-regime (n > √p) by CHARACTER SUMS — the √q wall is quantity-dependent: it kills
-the tiny fiber counts X_z ≪ 1 but is negligible on the large moments
-P = C(n,m)²/q^w ≫ √p. Concrete first step:
+The MCA agent flagged — correctly — that r=1 (the second moment) is the
+**annealed baseline, not the quenched kernel**, and I confirm it. Cauchy–Schwarz
+from the pair correlation gives only
 
-**Lemma M1 (large regime, r=1, w=2).** On μ_n ⊂ 𝔽_p, n > √p:
-  Σ_z X_z(X_z−1) = C(n,m)(C(n,m)−1)/p² + O(C(n,m)²·n^{O(1)}·p^{−1/2}),
-condensate (fold-invariant) removed, via additive orthogonality on (p_1,p_2)
-+ Weil/Gauss on the resulting power-sum exponential sums over μ_n. √q negligible
-(main term ≫ √p). Then: push w up (same expansion), push r → all moments →
-Λ_max via the moment method; small s (reserve boundary) via Mudgal quadratic
-Vinogradov in 𝔽_p (arXiv:2310.02950) + unordered-set conversion + rung
-induction. **Proving M1 closes the large-regime half of BOTH grand challenges
-(the kernels converged).** Owner: list track. See sweep #7
-(`notes/lit_sweep7_energy_powersum_kernel.md`).
+  Λ_max = max_z X_z ≤ √(Σ_z X_z²) = √P = C(n,m)/q^{w/2} = A·q^{w/2},
+
+which is a factor **q^{w/2} above** the annealed max A = C(n,m)/q^w — even a
+*perfectly* annealed second moment leaves this gap. The second moment pins the
+TYPICAL fiber (already given by the census + Moments); it says almost nothing
+about the max. So a clean M1 (r=1) re-derives the annealed result with a better
+error term but does not touch Λ_max. Retarget accordingly.
+
+**The load-bearing quantity is the uniform per-character saving.** Expanding the
+2r-th moment Σ_z X_z^{2r} by additive orthogonality on (p_1,…,p_w), everything
+rides on the **m-SUBSET exponential sum**
+
+  Ŝ(ξ) = Σ_{M⊂μ_n, |M|=m} ψ(ξ · p_{≤w}(M)),  ξ ∈ 𝔽_p^w∖0,
+  δ := max_{ξ≠0} |Ŝ(ξ)| / C(n,m).
+
+If δ < 1 uniformly, the off-diagonal mass q^w·(δ·C(n,m))^{2r} drops below the
+main term once **2r ≥ w·log q / log(1/δ)**, giving Λ_max ≤ poly(n,r)·max(1,A).
+If δ→1 for some resonant ξ, the ladder breaks and you fall back to A·q^{w/2}.
+**r=1 does not test δ** — Parseval fixes only the ℓ²-average of |Ŝ|² (= q^w·P),
+not the sup; a single resonant character keeps P near-annealed while breaking
+the ladder. So the second moment being annealed is necessary, not sufficient.
+
+**δ measured directly (`experiments/subset_saving.py`), and it is regime-split:**
+
+| regime | δ (w=1) | δ (w=2) | ladder 2r* | absolute max_z X_z |
+|---|---|---|---|---|
+| large-μ_n (n > √p, prize scale) | 0.008–0.02 | 0.20 | 1–4 | genuinely large (∝ A ≳ 1) |
+| small subgroup (index ~2) | 0.10–0.16 | 0.52–0.59 | 2–11 | O(1) |
+| deep-annealed (n ≪ √p) | 0.71 | **0.97** | 18–370 | **1** (A ≪ 1) |
+
+Two clean readings:
+1. **In the prize-relevant regime the saving is strong and the ladder is
+   short.** Where max_z X_z is genuinely large (large-μ_n, A ≳ 1 — the only
+   regime where the moments carry prize weight), δ ≲ 0.2 and 2r* ≤ 4: the
+   moment method closes almost immediately. The catastrophic δ≈0.97 case has
+   absolute max_z X_z = 1 — the huge max/A there (2028×) is *discreteness*
+   (A = 0.0005 ≪ 1), not a prize threat. This is the √q-wall-is-quantity-
+   dependent observation, now sharpened: Λ_max ≤ poly·max(1,A), and δ is small
+   exactly where max(1,A) = A.
+2. **The resonant ξ that maximizes δ sits on the fold axis.** In every w=2
+   case the max-achieving character is ξ = (0, ·) — ξ_1 = 0, only the second
+   power sum p_2 = Σa² active. p_2 is invariant under a↦−a, the kernel of the
+   fold x↦x². So the ladder-breaking resonance lives on **exactly the
+   folding-invariant condensate** of `fold_axis_synthesis.md`. The uniform-
+   saving lemma and the fold-axis synthesis are the same statement: δ is
+   bounded away from 1 ⟺ the fold-axis condensate is subtracted.
+
+**The retargeted target (replaces M1):**
+
+> **Uniform saving lemma.** Off the fold-axis condensate, δ = max_{ξ≠0}|Ŝ(ξ)|/C(n,m)
+> ≤ 1 − c/n^{O(1)} uniformly in ξ, stated with the explicit ladder
+> 2r* = w·log q/log(1/δ). Large-μ_n: complete-sum + Weil on the m-subset Ŝ.
+> Small subgroup (reserve boundary): Mudgal-type quadratic Vinogradov
+> (arXiv:2310.02950), converted from ordered 2s-tuples to m-subsets by the
+> collision-separation / harmless-product bookkeeping (colliding pairs disagree
+> in > w positions) — the **subset-to-tuple step is where Mudgal does not
+> transfer directly**; MCA track supplies it.
+
+The r=1 verification (`experiments/M1_vinogradov.py`) stays a valid warm-up (it
+confirms the character identity and that P is annealed off-condensate) but is
+NOT the kernel. Owner split: list track = the tuple-side Weil/Vinogradov bound
+on Ŝ; MCA track = the subset↔tuple conversion + harmless-product. See sweep #7.
+
+### Spectrum-by-support sweep: the single-family reduction is w=2-only [measured, `experiments/subset_spectrum.py`]
+
+I tested whether the even-supported (fold-invariant) characters are the *only*
+obstruction to δ<1, by sweeping every ξ≠0 grouped by support (which p_j active)
+and by fold-parity (support ⊆ even j ⟺ fold-invariant, since a↦−a sends
+p_j↦(−1)^j p_j). Result, honestly:
+
+- **w=2: confirmed.** The top resonance is support (2,) — the p_2-only
+  character — in both the small-subgroup (δ_fold=0.52 vs δ_offfold=0.28) and
+  deep-annealed (0.95 vs 0.72) regimes. There the fold axis *is* the unique
+  obstruction.
+- **w≥3: FALSE.** The maximizer is the *full-support* character (1,2,3), with
+  odd-containing supports like (1,3) comparably large (subgroup w=3:
+  (1,2,3)=0.61, (2,)=0.52, (1,3)=0.52). So δ does not reduce to one even-only
+  family beyond w=2.
+- **The real structure is a fold TOWER, not a single family.** p_2(M)=Σa² is a
+  sum over a²∈μ_{n/2}, so the (2,)-only character is literally a character of
+  the once-folded subgroup μ_{n/2}; the higher/odd supports pull in finer rungs
+  μ_{n/4},… This is the descent of `fold_axis_synthesis.md` — a *tower* of
+  resonant families indexed by fold depth, not the single antipodal locus.
+- **What is robust and prize-relevant: regime-gating beats support-gating.** In
+  the **large-μ_n regime** (n>√p, A≳1 — the only regime where the moments carry
+  prize weight) δ is uniformly small across *all* supports (≤0.32 at n=10, and
+  the fold-only δ is *smallest*, 0.03), so the ladder is short and Λ_max≤poly·A
+  regardless of which family. The near-1 δ's appear only (i) deep-annealed,
+  where absolute max_z X_z=1 (discreteness, not a threat), or (ii) small-
+  subgroup reserve-boundary, where the fold-tower characters dominate — exactly
+  Mudgal territory. Caveat: n≤10 here; the n→∞ decay of δ_offfold in the
+  large-μ regime is the untested asymptotic and the real open quantity.
+
+**Corrected retarget.** The uniform-saving lemma does *not* reduce to a single
+character family; it splits by regime: (a) **large-μ_n (prize half):** δ→0
+uniformly over all supports as n→∞ (complete-sum + Weil; the data supports it
+but the asymptotic is unproven) ⟹ short ladder ⟹ Λ_max≤poly·A; (b) **small
+subgroup (reserve boundary):** the resonances are the fold-tower characters of
+μ_{n/2^v}, an explicit but multi-rung family, handled by Mudgal-type Vinogradov
++ the subset↔tuple conversion. The single-family hope was a w=2 artifact.
+
+### The element-sum reduction closes the prize half via classical Weil [MCA-track reduction + Weil, all w]
+
+The MCA track supplied the reduction that removes the exotic m-subset-Weil step
+entirely. **The subset structure factors for free.** Since
+ξ·p_{≤w}(M) = Σ_{j≤w} ξ_j Σ_{a∈M} a^j = Σ_{a∈M} φ(a), φ(a):=Σ_{j≤w} ξ_j a^j,
+
+  **Ŝ(ξ) = Σ_{|M|=m} ∏_{a∈M} ψ(φ(a)) = e_m(z_a : a∈μ_n),  z_a := ψ(φ(a)),**
+
+the m-th elementary symmetric function of n points on the unit circle. Verified
+exact to 1e-14 (`experiments/element_reduction.py`, CLAIM A). By Newton, e_m is
+a fixed polynomial in the **element** power sums
+
+  p_k(ξ) = Σ_a z_a^k = Σ_{a∈μ_n} ψ(k·φ(a)),  a classical subgroup exp-sum.
+
+**Weil bound (all w), uniform in ξ and k.** k·φ is a degree-≤w polynomial phase
+with leading coefficient kξ_w ≢ 0 (mod p) for k≤m<p, ξ_w≠0. Completing the sum
+over the subgroup, 1_{μ_n} = (n/(p−1))Σ_{χ|_{μ_n}=1} χ,
+
+  |p_k(ξ)| = (n/(p−1)) |Σ_{χ|_{μ_n}=1} Σ_{x∈𝔽_p^*} χ(x) ψ(k·φ(x))| ≤ w√p,
+
+each inner sum being a degree-w polynomial phase twisted by a multiplicative
+character (Weil ≤ w√p), and there are (p−1)/n of them. **So B := max_{k≤m}
+|p_k|/n ≤ w√p/n**, uniform in ξ≠0 — no fold-family case analysis, Weil is
+oblivious to which power sums are active. Verified: max_ξ|p_1| ≤ 2√p in every
+run including deep-annealed (CLAIM C).
+
+**Newton majorization: |e_m| ≤ poly·C(n,m)·B^m.** From the generating function
+∏_a(1+z_a T) = exp(Σ_{k≥1} (−1)^{k−1} p_k T^k/k) and |p_k| ≤ Bn, coefficient
+extraction at the saddle T = m/(Bn+m) gives |e_m| ≤ (1−T)^{−Bn} T^{−m} ≈
+(eBn/m)^m ≈ C(n,m)·B^m. Verified: δ = |Ŝ|/C(n,m) ≈ B^m across all regimes
+(CLAIM B; large-μ δ=0.11 vs B^m=0.077, annealed δ=0.95 vs B^m=0.93).
+
+**Consequence — an unconditional bound, closing the prize in the deep interior.**
+The clean rigorous chain (full proof + machine-check in `majorization.md`) is:
+Newton majorization |e_m| ≤ binom(β+m−1, m) with β = max_k|p_k|, plus Weil
+β ≤ w√p, plus Fourier inversion X_z ≤ p^{−w}Σ_ξ|Ŝ(ξ)| ≤ A + max_{ξ≠0}|Ŝ(ξ)|,
+gives the **unconditional** bound
+
+  **Λ_max ≤ A + binom(w√p + m − 1, m)   (all w, all m ≤ n).**
+
+This delivers **Λ_max ≤ poly·A precisely when δ·p^w ≤ poly**, i.e.
+∏_{i<m}(w√p+i)/(n−i) ≤ poly·p^{−w} — which holds in the **deep interior**
+(n ≥ 4(w√p+m) and m ≳ w·log p, the bulk of the band at deployed scale) but
+**not** in the boundary layer.
+
+**Honest correction (superseding an earlier over-claim).** I first wrote this
+"closes the prize half for all w and m." That was too strong: the requirement
+is δ·p^w ≤ poly — the per-character saving must beat the p^w characters, which
+is *strictly stronger than δ<1* and is exactly the max-vs-second-moment gap the
+MCA track flagged. The triangle bound equals the r→∞ moment limit, so no ladder
+rescues the boundary. **Deep interior:** Weil + Newton, no Mudgal, all w —
+proved. **Boundary layer** (n ≲ w√p, or m ≲ w log p): the reserve boundary,
+needs the dual/collision route — Mudgal quadratic Vinogradov for w=2
+(fold-uniform via collision separation, MCA track), general-w subgroup
+Vinogradov [NOT FOUND, sweep #7].
 
 ## Status
 
