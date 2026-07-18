@@ -8,8 +8,11 @@ non-trivial firing at p = 97, n = 8, where a scalar line forces
 G_max = 97 > bound = 1 and the lemma's prescribed witness (the family
 interpolated from a degenerate subset) covers all 97 challenges. Completes
 the [pending] step of `line_decoding_lens.md` §3. Notation: 680 / GG25.
-Lean: the coarse composite (kernel → MCA, relation mechanism inline) is
-machine-checked in `Proxigap/LineDecoding.lean`, standard axioms only.*
+Lean: machine-checked in `Proxigap/LineDecoding.lean`, standard axioms
+only — B1 with sharp constants, B3's composite, and B2 in a strengthened
+MCA-endpoint form (scalar lines: bad fraction ≤ 1/|𝔽|, no list hypothesis;
+see `mcaBadFrac_le_of_scalar`), kernel-only-on-nondegenerate-lines
+composite included.*
 
 ## Setting
 

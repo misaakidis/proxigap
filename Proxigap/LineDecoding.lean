@@ -8,18 +8,27 @@ the bridge of `bridging_lemma.md` / `lines_above_johnson.md`:
 * anatomy of a line `{f₁ + γ·f₂}`: the zero set `Z(f₂)`, persistent
   agreement `P(c)`, sporadic agreement `spor_γ(c)`, and the pointwise
   dichotomy (agreement at two distinct challenges forces `f₂ i = 0`);
-* the two codeword classes of a line: the *cluster class* (`N_t`) and the
-  *persistent class* (`L_pers`);
-* `LineKernel` — THE single unproved hypothesis: per-line bounds on those
-  two classes.  The subfield-aware cluster-count conjecture (draft note
-  §7, `bridging_lemma.md` B7) is exactly a numerical supply of it;
-* `mcaErrorLE_of_lineKernel` — proved end-to-end from the kernel to
-  [ABF26] Definition 4.3: `ε_mca(C, δ) ≤ n·(N̄ + L̄)/|F|` at EVERY
-  distance `δ`, in particular above the Johnson radius.  The relation
-  mechanism of Thm 4.22 (n+1 witness sets in an n-set, one covered by the
-  rest; agreement at two challenges kills the generator pointwise) is
-  proved inline; constant collinear witnesses `(c, 0)` suffice, so the
-  linearity of `C` enters only through `0 ∈ C`.
+* the sporadic challenge cap (dichotomy Lemma 2): each off-`Z` coordinate
+  serves exactly one challenge, so `Σ_γ spor_γ(c) ≤ n − |Z|` and a
+  codeword carries a `(t+1)`-cluster at at most `⌊(n−|Z|)/(t+1)⌋`
+  challenges — the sharp constants of `bridging_lemma.md` B1;
+* `LineKernel` — THE single unproved hypothesis: per-line bounds on the
+  cluster class (`N_t`) and the persistent class (`L_pers`).  The
+  subfield-aware cluster-count conjecture (draft note §7,
+  `bridging_lemma.md` B7) is exactly a numerical supply of it;
+* `mcaBadFrac_le_of_line_classBounds` (per line, sharp constants),
+  `mcaErrorLE_of_lineKernel_sharp`, and the coarse corollary
+  `mcaErrorLE_of_lineKernel`: the kernel implies
+  `ε_mca(C, δ) ≤ (N̄·⌊n/(t+1)⌋ + n·L̄)/|F|` at EVERY distance `δ`.  The
+  relation mechanism of Thm 4.22 (n+1 witness sets in an n-set, one
+  covered by the rest; two challenges kill the generator pointwise) is
+  proved inline; constant collinear witnesses `(c, 0)` suffice;
+* `mcaBadFrac_le_of_scalar` — B2 in MCA-endpoint form, strictly stronger
+  than the prose version: on a degenerate line `f₂ = s • f₁` the scaling
+  automorphism transports any combination witness to a pair witness, so
+  the bad fraction is at most `1/|F|` with NO list hypothesis;
+* `mcaErrorLE_of_lineKernel_nonscalar` — the B3-faithful composite: the
+  kernel is required only on non-degenerate lines.
 
 The narrative is top-down: the conclusion is the already-formalized
 Definition 4.3 (`MCAErrorLE`); the proof runs backwards until exactly one
@@ -106,6 +115,57 @@ theorem persistent_or_cluster {δ : ℚ} {t : ℕ}
     have h3 : t < (S \ zeroSet f₂).card := by exact_mod_cast h2
     exact le_trans h3 hspor
 
+/-! ### The sporadic challenge cap (dichotomy Lemma 2, sharp constants) -/
+
+/-- Each off-`Z` coordinate serves exactly one challenge, so the total
+sporadic agreement of a codeword across all challenges is at most
+`n − |Z|`. -/
+theorem sum_sporAgr_le (f₁ f₂ c : ι → F) :
+    ∑ γ : F, sporAgr f₁ f₂ γ c ≤ Fintype.card ι - (zeroSet f₂).card := by
+  classical
+  have key : ∀ i ∈ univ \ zeroSet f₂,
+      (univ.filter fun γ : F => c i = f₁ i + γ * f₂ i).card ≤ 1 := by
+    intro i hi
+    have hz : f₂ i ≠ 0 := by
+      have := (mem_sdiff.mp hi).2
+      simpa [zeroSet, mem_filter] using this
+    refine card_le_one.mpr fun γ hγ γ' hγ' => ?_
+    have e1 := (mem_filter.mp hγ).2
+    have e2 := (mem_filter.mp hγ').2
+    have h3 : γ * f₂ i = γ' * f₂ i := add_left_cancel (e1.symm.trans e2)
+    exact mul_right_cancel₀ hz h3
+  calc ∑ γ : F, sporAgr f₁ f₂ γ c
+      = ∑ γ : F, ∑ i ∈ univ \ zeroSet f₂,
+          (if c i = f₁ i + γ * f₂ i then 1 else 0) := by
+        simp only [sporAgr, card_filter]
+    _ = ∑ i ∈ univ \ zeroSet f₂, ∑ γ : F,
+          (if c i = f₁ i + γ * f₂ i then 1 else 0) := sum_comm
+    _ = ∑ i ∈ univ \ zeroSet f₂,
+          (univ.filter fun γ : F => c i = f₁ i + γ * f₂ i).card := by
+        simp only [← card_filter]
+    _ ≤ ∑ _i ∈ univ \ zeroSet f₂, 1 := sum_le_sum key
+    _ = (univ \ zeroSet f₂).card := by simp
+    _ = Fintype.card ι - (zeroSet f₂).card := by
+        rw [card_sdiff, inter_univ, card_univ]
+
+/-- Markov over the challenge axis: a codeword carries a `(t+1)`-cluster at
+at most `⌊(n − |Z|)/(t+1)⌋` challenges — the sharp per-codeword fiber cap
+of `bridging_lemma.md` B1. -/
+theorem card_sporChallenges_le (f₁ f₂ c : ι → F) (t : ℕ) :
+    (univ.filter fun γ : F => t + 1 ≤ sporAgr f₁ f₂ γ c).card
+      ≤ (Fintype.card ι - (zeroSet f₂).card) / (t + 1) := by
+  classical
+  rw [Nat.le_div_iff_mul_le (Nat.succ_pos t)]
+  calc (univ.filter fun γ : F => t + 1 ≤ sporAgr f₁ f₂ γ c).card * (t + 1)
+      = (univ.filter fun γ : F => t + 1 ≤ sporAgr f₁ f₂ γ c).card • (t + 1) :=
+        (smul_eq_mul _ _).symm
+    _ ≤ ∑ γ ∈ univ.filter fun γ : F => t + 1 ≤ sporAgr f₁ f₂ γ c,
+          sporAgr f₁ f₂ γ c :=
+        card_nsmul_le_sum _ _ _ fun γ hγ => (mem_filter.mp hγ).2
+    _ ≤ ∑ γ : F, sporAgr f₁ f₂ γ c :=
+        sum_le_sum_of_subset (filter_subset _ _)
+    _ ≤ Fintype.card ι - (zeroSet f₂).card := sum_sporAgr_le f₁ f₂ c
+
 omit [Field F] [Fintype F] in
 /-- The n+1-subsets pigeonhole of [ABF26] Theorem 4.22 / [GG25] Thm 3.5:
 among more than `card ι` challenges, each carrying a witness set of
@@ -133,7 +193,40 @@ theorem exists_covered_witness (T : Finset F) (S : F → Finset ι)
   rw [Fintype.card_coe] at hcard
   omega
 
-/-! ### The kernel and the composite theorem -/
+omit [Fintype F] in
+/-- No codeword can be the chosen MCA-bad witness at more than `card ι`
+challenges: the relation mechanism of [ABF26] Thm 4.22, constant-family
+case.  n+1 witness sets pigeonhole into a covered one; agreement with the
+same codeword at two distinct challenges kills the generator pointwise;
+the pair `(c₀, 0)` then witnesses pair-agreement, contradicting badness. -/
+theorem heavy_fiber_false {C : Set (ι → F)} (h0 : (0 : ι → F) ∈ C)
+    {δ : ℚ} {f₁ f₂ c₀ : ι → F} (hc₀ : c₀ ∈ C) {T : Finset F}
+    (hwit : ∀ γ ∈ T, ∃ S : Finset ι,
+        (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ) ∧
+        (∀ i ∈ S, (f₁ + γ • f₂) i = c₀ i) ∧ ¬ PairAgreesOn C S f₁ f₂)
+    (hT : Fintype.card ι < T.card) : False := by
+  classical
+  choose Sw _hSw hagr hnp using hwit
+  set Ws : F → Finset ι := fun γ => if h : γ ∈ T then Sw γ h else ∅
+    with hWsdef
+  obtain ⟨γs, hγsT, hcover⟩ := exists_covered_witness T Ws hT
+  have hWseqs : Ws γs = Sw γs hγsT := by rw [hWsdef]; exact dif_pos hγsT
+  have hpair : PairAgreesOn C (Sw γs hγsT) f₁ f₂ := by
+    refine ⟨c₀, hc₀, 0, h0, fun i hi => ?_⟩
+    have hstar : c₀ i = f₁ i + γs * f₂ i := by
+      have h := hagr γs hγsT i hi
+      simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using h.symm
+    obtain ⟨γ', hγ'T, hne, hi'⟩ := hcover i (by rw [hWseqs]; exact hi)
+    have hWseq' : Ws γ' = Sw γ' hγ'T := by rw [hWsdef]; exact dif_pos hγ'T
+    have hprime : c₀ i = f₁ i + γ' * f₂ i := by
+      have h := hagr γ' hγ'T i (by rw [← hWseq']; exact hi')
+      simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using h.symm
+    have h2 := eq_and_zero_of_two_challenges
+      (γ := γs) (γ' := γ') (fun h => hne h.symm) hstar hprime
+    exact ⟨h2.2.symm, by simp [h2.1]⟩
+  exact hnp γs hγsT hpair
+
+/-! ### The kernel and the composite theorems -/
 
 /-- **The kernel** — the single unproved hypothesis of this module: uniform
 per-line bounds on the two codeword classes of a line, the *cluster class*
@@ -148,25 +241,25 @@ def LineKernel (C : Set (ι → F)) (δ : ℚ) (t Nb Lb : ℕ) : Prop :=
     {c | c ∈ C ∧
       (1 - δ) * (Fintype.card ι : ℚ) - t ≤ (persAgr f₁ f₂ c : ℚ)}.ncard ≤ Lb
 
-/-- The bridge, proved end-to-end (coarse form of `bridging_lemma.md`
-B1 + B3): the kernel implies `ε_mca(C, δ) ≤ n·(N̄ + L̄)/|F|` at every
-distance `δ` — in particular above the Johnson radius, where no
-unconditional bound is known.  The collinear witness of line decodability
-is produced with slope `u₂ = 0` (constant family), so linearity enters
-only through `0 ∈ C`. -/
-theorem mcaErrorLE_of_lineKernel (C : Set (ι → F)) (h0 : (0 : ι → F) ∈ C)
-    (δ : ℚ) (t Nb Lb : ℕ) (hK : LineKernel C δ t Nb Lb) :
-    MCAErrorLE C δ
-      (((Fintype.card ι * (Nb + Lb) : ℕ) : ℚ) / (Fintype.card F : ℚ)) := by
+/-- Per-line sharp bound (`bridging_lemma.md` B1 with its true constants):
+class bounds for ONE line imply
+`mcaBadFrac ≤ (N̄·⌊n/(t+1)⌋ + n·L̄)/|F|`.  Cluster-class codewords are
+challenge-capped by `card_sporChallenges_le`; persistent-class codewords
+are capped at `n` by `heavy_fiber_false` (the constant-family escape). -/
+theorem mcaBadFrac_le_of_line_classBounds (C : Set (ι → F))
+    (h0 : (0 : ι → F) ∈ C) (δ : ℚ) (t Nb Lb : ℕ) (f₁ f₂ : ι → F)
+    (hN : {c | c ∈ C ∧ ∃ γ : F, t + 1 ≤ sporAgr f₁ f₂ γ c}.ncard ≤ Nb)
+    (hL : {c | c ∈ C ∧ (1 - δ) * (Fintype.card ι : ℚ) - t
+          ≤ (persAgr f₁ f₂ c : ℚ)}.ncard ≤ Lb) :
+    mcaBadFrac C δ f₁ f₂ ≤
+      ((Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb : ℕ) : ℚ) /
+        (Fintype.card F : ℚ) := by
   classical
-  intro f₁ f₂
   unfold mcaBadFrac
   have key : (univ.filter fun γ : F => ∃ S : Finset ι,
       (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ) ∧
       AgreesOn C S (f₁ + γ • f₂) ∧ ¬ PairAgreesOn C S f₁ f₂).card
-      ≤ Fintype.card ι * (Nb + Lb) := by
-    by_contra hbig
-    push Not at hbig
+      ≤ Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb := by
     set bad := univ.filter fun γ : F => ∃ S : Finset ι,
       (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ) ∧
       AgreesOn C S (f₁ + γ • f₂) ∧ ¬ PairAgreesOn C S f₁ f₂ with hbaddef
@@ -180,90 +273,247 @@ theorem mcaErrorLE_of_lineKernel (C : Set (ι → F)) (h0 : (0 : ι → F) ∈ C
     choose W hWC hWS hWagr hWnp using hwit
     set Wc : F → (ι → F) := fun γ => if h : γ ∈ bad then (W γ h).1 else 0
       with hWcdef
-    set Ws : F → Finset ι := fun γ => if h : γ ∈ bad then (W γ h).2 else ∅
-      with hWsdef
-    obtain ⟨hNb, hLb⟩ := hK f₁ f₂
-    -- the image of the witness map lies in the union of the two classes
-    have himg : ∀ γ ∈ bad, Wc γ ∈
-        ({c | c ∈ C ∧ ∃ γ' : F, t + 1 ≤ sporAgr f₁ f₂ γ' c} ∪
-         {c | c ∈ C ∧ (1 - δ) * (Fintype.card ι : ℚ) - t
-              ≤ (persAgr f₁ f₂ c : ℚ)} : Set (ι → F)) := by
-      intro γ hγ
-      have hWceq : Wc γ = (W γ hγ).1 := by rw [hWcdef]; exact dif_pos hγ
-      have hC := hWC γ hγ
-      have hS := hWS γ hγ
-      have hagr := hWagr γ hγ
-      rw [hWceq]
-      rcases persistent_or_cluster hS hagr with hp | hs
-      · exact Or.inr ⟨hC, hp⟩
-      · exact Or.inl ⟨hC, γ, hs⟩
-    -- hence the image has at most N̄ + L̄ elements
-    have hKcard : (bad.image Wc).card ≤ Nb + Lb := by
-      have hsub : (↑(bad.image Wc) : Set (ι → F)) ⊆
-          ({c | c ∈ C ∧ ∃ γ' : F, t + 1 ≤ sporAgr f₁ f₂ γ' c} ∪
-           {c | c ∈ C ∧ (1 - δ) * (Fintype.card ι : ℚ) - t
-                ≤ (persAgr f₁ f₂ c : ℚ)}) := by
-        intro c hc
-        simp only [coe_image, Set.mem_image, mem_coe] at hc
-        obtain ⟨γ, hγ, rfl⟩ := hc
-        exact himg γ hγ
-      calc (bad.image Wc).card
-          = (↑(bad.image Wc) : Set (ι → F)).ncard :=
-            (Set.ncard_coe_finset _).symm
-        _ ≤ _ := Set.ncard_le_ncard hsub (Set.toFinite _)
-        _ ≤ _ := Set.ncard_union_le _ _
-        _ ≤ Nb + Lb := add_le_add hNb hLb
-    -- fiberwise counting: some codeword serves more than n challenges
+    have hWceq : ∀ γ (h : γ ∈ bad), Wc γ = (W γ h).1 := fun γ h => by
+      rw [hWcdef]; exact dif_pos h
+    set pcond : (ι → F) → Prop := fun c =>
+      (1 - δ) * (Fintype.card ι : ℚ) - t ≤ (persAgr f₁ f₂ c : ℚ) with hpcond
+    -- every fiber is at most n (constant-family escape, Thm 4.22 mechanism)
+    have hfib : ∀ c₀ ∈ bad.image Wc,
+        (bad.filter fun γ => Wc γ = c₀).card ≤ Fintype.card ι := by
+      intro c₀ hc₀mem
+      by_contra hgt
+      push Not at hgt
+      obtain ⟨γ₀, hγ₀, hγ₀eq⟩ := mem_image.mp hc₀mem
+      have hc₀C : c₀ ∈ C := by
+        rw [← hγ₀eq, hWceq γ₀ hγ₀]; exact hWC γ₀ hγ₀
+      refine heavy_fiber_false (δ := δ) (f₁ := f₁) (f₂ := f₂) h0 hc₀C
+        (T := bad.filter fun γ => Wc γ = c₀) ?_ hgt
+      intro γ hγT
+      have hγbad := (mem_filter.mp hγT).1
+      have hWcγ : Wc γ = c₀ := (mem_filter.mp hγT).2
+      refine ⟨(W γ hγbad).2, hWS γ hγbad, fun i hi => ?_, hWnp γ hγbad⟩
+      have h := hWagr γ hγbad i hi
+      rw [← hWceq γ hγbad, hWcγ] at h
+      exact h
     have hsum : bad.card
         = ∑ c ∈ bad.image Wc, (bad.filter fun γ => Wc γ = c).card :=
       card_eq_sum_card_fiberwise fun γ hγ => mem_image_of_mem _ hγ
-    by_cases hfib : ∀ c ∈ bad.image Wc,
-        (bad.filter fun γ => Wc γ = c).card ≤ Fintype.card ι
-    · have hle : bad.card ≤ (bad.image Wc).card * Fintype.card ι := by
-        rw [hsum]
-        calc ∑ c ∈ bad.image Wc, (bad.filter fun γ => Wc γ = c).card
-            ≤ (bad.image Wc).card • Fintype.card ι :=
-              sum_le_card_nsmul _ _ _ hfib
-          _ = (bad.image Wc).card * Fintype.card ι := smul_eq_mul _ _
-      have hle2 : bad.card ≤ (Nb + Lb) * Fintype.card ι :=
-        le_trans hle (Nat.mul_le_mul_right _ hKcard)
-      exact absurd (hle2.trans_eq (Nat.mul_comm _ _)) (not_le.mpr hbig)
-    · push Not at hfib
-      obtain ⟨c₀, hc₀K, hbigfib⟩ := hfib
-      set T := bad.filter (fun γ => Wc γ = c₀) with hTdef
-      obtain ⟨γs, hγsT, hcover⟩ := exists_covered_witness T Ws hbigfib
-      have hγsbad : γs ∈ bad := (mem_filter.mp hγsT).1
-      have hWcγs : Wc γs = c₀ := (mem_filter.mp hγsT).2
-      have hWceqs : Wc γs = (W γs hγsbad).1 := by
-        rw [hWcdef]; exact dif_pos hγsbad
-      have hWseqs : Ws γs = (W γs hγsbad).2 := by
-        rw [hWsdef]; exact dif_pos hγsbad
-      -- the pair (f₁, f₂) agrees with (c₀, 0) on the witness set at γs
-      have hpair : PairAgreesOn C (Ws γs) f₁ f₂ := by
-        refine ⟨c₀, ?_, 0, h0, ?_⟩
-        · rw [← hWcγs, hWceqs]; exact hWC γs hγsbad
-        · intro i hi
-          have hstar : c₀ i = f₁ i + γs * f₂ i := by
-            have h := hWagr γs hγsbad i (by rw [← hWseqs]; exact hi)
-            rw [← hWceqs, hWcγs] at h
-            simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using h.symm
-          obtain ⟨γ', hγ'T, hne, hi'⟩ := hcover i hi
-          have hγ'bad : γ' ∈ bad := (mem_filter.mp hγ'T).1
-          have hWcγ' : Wc γ' = c₀ := (mem_filter.mp hγ'T).2
-          have hWceq' : Wc γ' = (W γ' hγ'bad).1 := by
-            rw [hWcdef]; exact dif_pos hγ'bad
-          have hWseq' : Ws γ' = (W γ' hγ'bad).2 := by
-            rw [hWsdef]; exact dif_pos hγ'bad
-          have hprime : c₀ i = f₁ i + γ' * f₂ i := by
-            have h := hWagr γ' hγ'bad i (by rw [← hWseq']; exact hi')
-            rw [← hWceq', hWcγ'] at h
-            simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using h.symm
-          have h2 := eq_and_zero_of_two_challenges
-            (γ := γs) (γ' := γ') (fun h => hne h.symm) hstar hprime
-          exact ⟨h2.2.symm, by simp [h2.1]⟩
-      exact (hWnp γs hγsbad) (by rw [← hWseqs]; exact hpair)
+    have hsplit :
+        ∑ c ∈ (bad.image Wc).filter pcond,
+            (bad.filter fun γ => Wc γ = c).card
+          + ∑ c ∈ (bad.image Wc).filter (fun c => ¬ pcond c),
+              (bad.filter fun γ => Wc γ = c).card
+        = ∑ c ∈ bad.image Wc, (bad.filter fun γ => Wc γ = c).card :=
+      sum_filter_add_sum_filter_not _ _ _
+    -- persistent part: at most L̄ codewords, at most n challenges each
+    have hLcard : ((bad.image Wc).filter pcond).card ≤ Lb := by
+      have hsub : (↑((bad.image Wc).filter pcond) : Set (ι → F)) ⊆
+          {c | c ∈ C ∧ (1 - δ) * (Fintype.card ι : ℚ) - t
+            ≤ (persAgr f₁ f₂ c : ℚ)} := by
+        intro c hc
+        rw [mem_coe, mem_filter] at hc
+        obtain ⟨hcK, hcp⟩ := hc
+        obtain ⟨γ, hγ, rfl⟩ := mem_image.mp hcK
+        exact ⟨by rw [hWceq γ hγ]; exact hWC γ hγ, hcp⟩
+      calc ((bad.image Wc).filter pcond).card
+          = (↑((bad.image Wc).filter pcond) : Set (ι → F)).ncard :=
+            (Set.ncard_coe_finset _).symm
+        _ ≤ _ := Set.ncard_le_ncard hsub (Set.toFinite _)
+        _ ≤ Lb := hL
+    have hLsum : ∑ c ∈ (bad.image Wc).filter pcond,
+        (bad.filter fun γ => Wc γ = c).card
+        ≤ Fintype.card ι * Lb := by
+      calc ∑ c ∈ (bad.image Wc).filter pcond,
+            (bad.filter fun γ => Wc γ = c).card
+          ≤ ((bad.image Wc).filter pcond).card • Fintype.card ι :=
+            sum_le_card_nsmul _ _ _ fun c hc =>
+              hfib c (mem_of_mem_filter c hc)
+        _ = ((bad.image Wc).filter pcond).card * Fintype.card ι :=
+            smul_eq_mul _ _
+        _ ≤ Lb * Fintype.card ι := Nat.mul_le_mul_right _ hLcard
+        _ = Fintype.card ι * Lb := Nat.mul_comm _ _
+    -- sporadic part: at most N̄ codewords, at most ⌊n/(t+1)⌋ challenges each
+    have hNcard : ((bad.image Wc).filter (fun c => ¬ pcond c)).card ≤ Nb := by
+      have hsub : (↑((bad.image Wc).filter (fun c => ¬ pcond c)) :
+          Set (ι → F)) ⊆
+          {c | c ∈ C ∧ ∃ γ : F, t + 1 ≤ sporAgr f₁ f₂ γ c} := by
+        intro c hc
+        rw [mem_coe, mem_filter] at hc
+        obtain ⟨hcK, hcnp⟩ := hc
+        obtain ⟨γ, hγ, rfl⟩ := mem_image.mp hcK
+        have hC := hWC γ hγ
+        rw [hWceq γ hγ] at hcnp ⊢
+        rcases persistent_or_cluster (hWS γ hγ) (hWagr γ hγ) with hp | hs
+        · exact absurd hp hcnp
+        · exact ⟨hC, γ, hs⟩
+      calc ((bad.image Wc).filter (fun c => ¬ pcond c)).card
+          = (↑((bad.image Wc).filter (fun c => ¬ pcond c)) :
+              Set (ι → F)).ncard := (Set.ncard_coe_finset _).symm
+        _ ≤ _ := Set.ncard_le_ncard hsub (Set.toFinite _)
+        _ ≤ Nb := hN
+    have hNfib : ∀ c ∈ (bad.image Wc).filter (fun c => ¬ pcond c),
+        (bad.filter fun γ => Wc γ = c).card
+          ≤ Fintype.card ι / (t + 1) := by
+      intro c hc
+      have hcnp := (mem_filter.mp hc).2
+      have hsub2 : bad.filter (fun γ => Wc γ = c)
+          ⊆ univ.filter fun γ : F => t + 1 ≤ sporAgr f₁ f₂ γ c := by
+        intro γ hγT
+        have hγbad := (mem_filter.mp hγT).1
+        have hWcγ : Wc γ = c := (mem_filter.mp hγT).2
+        refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+        rcases persistent_or_cluster (hWS γ hγbad) (hWagr γ hγbad)
+          with hp | hs
+        · rw [← hWceq γ hγbad, hWcγ] at hp
+          exact absurd hp hcnp
+        · rw [← hWceq γ hγbad, hWcγ] at hs
+          exact hs
+      calc (bad.filter fun γ => Wc γ = c).card
+          ≤ _ := card_le_card hsub2
+        _ ≤ (Fintype.card ι - (zeroSet f₂).card) / (t + 1) :=
+            card_sporChallenges_le f₁ f₂ c t
+        _ ≤ Fintype.card ι / (t + 1) :=
+            Nat.div_le_div_right (Nat.sub_le _ _)
+    have hNsum : ∑ c ∈ (bad.image Wc).filter (fun c => ¬ pcond c),
+        (bad.filter fun γ => Wc γ = c).card
+        ≤ Nb * (Fintype.card ι / (t + 1)) := by
+      calc ∑ c ∈ (bad.image Wc).filter (fun c => ¬ pcond c),
+            (bad.filter fun γ => Wc γ = c).card
+          ≤ ((bad.image Wc).filter (fun c => ¬ pcond c)).card
+              • (Fintype.card ι / (t + 1)) :=
+            sum_le_card_nsmul _ _ _ hNfib
+        _ = ((bad.image Wc).filter (fun c => ¬ pcond c)).card
+              * (Fintype.card ι / (t + 1)) := smul_eq_mul _ _
+        _ ≤ Nb * (Fintype.card ι / (t + 1)) :=
+            Nat.mul_le_mul_right _ hNcard
+    calc bad.card
+        = ∑ c ∈ bad.image Wc, (bad.filter fun γ => Wc γ = c).card := hsum
+      _ = ∑ c ∈ (bad.image Wc).filter pcond,
+            (bad.filter fun γ => Wc γ = c).card
+          + ∑ c ∈ (bad.image Wc).filter (fun c => ¬ pcond c),
+              (bad.filter fun γ => Wc γ = c).card := hsplit.symm
+      _ ≤ Fintype.card ι * Lb + Nb * (Fintype.card ι / (t + 1)) :=
+          Nat.add_le_add hLsum hNsum
+      _ = Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb :=
+          Nat.add_comm _ _
   rw [div_eq_mul_inv, div_eq_mul_inv]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast key) (by positivity)
+
+/-- The bridge with sharp constants (`bridging_lemma.md` B1 + B3): the
+kernel implies `ε_mca(C, δ) ≤ (N̄·⌊n/(t+1)⌋ + n·L̄)/|F|` at every `δ`. -/
+theorem mcaErrorLE_of_lineKernel_sharp (C : Set (ι → F))
+    (h0 : (0 : ι → F) ∈ C) (δ : ℚ) (t Nb Lb : ℕ)
+    (hK : LineKernel C δ t Nb Lb) :
+    MCAErrorLE C δ
+      (((Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb : ℕ) : ℚ) /
+        (Fintype.card F : ℚ)) :=
+  fun f₁ f₂ => mcaBadFrac_le_of_line_classBounds C h0 δ t Nb Lb f₁ f₂
+    (hK f₁ f₂).1 (hK f₁ f₂).2
+
+/-- Coarse corollary (the original form): `ε_mca ≤ n·(N̄+L̄)/|F|`. -/
+theorem mcaErrorLE_of_lineKernel (C : Set (ι → F)) (h0 : (0 : ι → F) ∈ C)
+    (δ : ℚ) (t Nb Lb : ℕ) (hK : LineKernel C δ t Nb Lb) :
+    MCAErrorLE C δ
+      (((Fintype.card ι * (Nb + Lb) : ℕ) : ℚ) / (Fintype.card F : ℚ)) := by
+  intro f₁ f₂
+  refine le_trans (mcaBadFrac_le_of_line_classBounds C h0 δ t Nb Lb f₁ f₂
+    (hK f₁ f₂).1 (hK f₁ f₂).2) ?_
+  have hnat : Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb
+      ≤ Fintype.card ι * (Nb + Lb) := by
+    have h1 : Nb * (Fintype.card ι / (t + 1)) ≤ Nb * Fintype.card ι :=
+      Nat.mul_le_mul_left _ (Nat.div_le_self _ _)
+    calc Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb
+        ≤ Nb * Fintype.card ι + Fintype.card ι * Lb :=
+          Nat.add_le_add_right h1 _
+      _ = Fintype.card ι * Nb + Fintype.card ι * Lb := by
+          rw [Nat.mul_comm Nb]
+      _ = Fintype.card ι * (Nb + Lb) := (Nat.mul_add _ _ _).symm
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hnat) (by positivity)
+
+/-! ### Degenerate lines (`bridging_lemma.md` B2, MCA-endpoint form) -/
+
+omit [DecidableEq ι] in
+/-- B2, strengthened at the MCA endpoint: on a scalar line `f₂ = s • f₁`
+(including `s = 0`), mutual correlated agreement can fail at no challenge
+except the single `γ` with `1 + γ·s = 0` — the scaling automorphism
+transports any combination witness `c` to the pair witness
+`((1+γs)⁻¹ • c, s • (1+γs)⁻¹ • c)`.  So the bad fraction is at most
+`1/|F|`, with no cluster or list hypothesis at all.  (Stronger than the
+prose B2, which bounded the harder notion of line decodability and paid a
+`|Λ(C,δ)|` factor.) -/
+theorem mcaBadFrac_le_of_scalar (C : Submodule F (ι → F)) (δ : ℚ)
+    (f₁ : ι → F) (s : F) :
+    mcaBadFrac (C : Set (ι → F)) δ f₁ (s • f₁)
+      ≤ 1 / (Fintype.card F : ℚ) := by
+  classical
+  unfold mcaBadFrac
+  have hsub : (univ.filter fun γ : F => ∃ S : Finset ι,
+      (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ) ∧
+      AgreesOn (C : Set (ι → F)) S (f₁ + γ • s • f₁) ∧
+      ¬ PairAgreesOn (C : Set (ι → F)) S f₁ (s • f₁))
+      ⊆ univ.filter fun γ : F => 1 + γ * s = 0 := by
+    intro γ hγ
+    obtain ⟨S, _hS, ⟨c, hcC, hagr⟩, hnp⟩ := (mem_filter.mp hγ).2
+    refine mem_filter.mpr ⟨mem_univ _, ?_⟩
+    by_contra hunit
+    apply hnp
+    refine ⟨(1 + γ * s)⁻¹ • c, C.smul_mem _ hcC,
+      s • (1 + γ * s)⁻¹ • c, C.smul_mem _ (C.smul_mem _ hcC),
+      fun i hi => ?_⟩
+    have h := hagr i hi
+    have h' : f₁ i + γ * (s * f₁ i) = c i := by
+      simpa [Pi.add_apply, Pi.smul_apply, smul_eq_mul] using h
+    have h'' : (1 + γ * s) * f₁ i = c i := by
+      rw [add_mul, one_mul, mul_assoc]; exact h'
+    have hf : f₁ i = (1 + γ * s)⁻¹ * c i := by
+      rw [← h'', inv_mul_cancel_left₀ hunit]
+    constructor
+    · simpa [Pi.smul_apply, smul_eq_mul] using hf
+    · have hsf : s * f₁ i = s * ((1 + γ * s)⁻¹ * c i) := by rw [← hf]
+      simpa [Pi.smul_apply, smul_eq_mul] using hsf
+  have hone : (univ.filter fun γ : F => 1 + γ * s = 0).card ≤ 1 := by
+    refine card_le_one.mpr fun γ hγ γ' hγ' => ?_
+    have e1 := (mem_filter.mp hγ).2
+    have e2 := (mem_filter.mp hγ').2
+    have hs : s ≠ 0 := by
+      intro h
+      rw [h, mul_zero, add_zero] at e1
+      exact one_ne_zero e1
+    have h3 : γ * s = γ' * s := add_left_cancel (e1.trans e2.symm)
+    exact mul_right_cancel₀ hs h3
+  have hcard := le_trans (card_le_card hsub) hone
+  rw [div_eq_mul_inv, div_eq_mul_inv]
+  exact mul_le_mul_of_nonneg_right (by exact_mod_cast hcard) (by positivity)
+
+/-- The B3-faithful composite: the kernel is required only on
+NON-degenerate lines (`f₂ ∉ 𝔽·f₁`); scalar lines are handled
+unconditionally by `mcaBadFrac_le_of_scalar`.  Sharp constants, `+1` for
+the scalar challenge. -/
+theorem mcaErrorLE_of_lineKernel_nonscalar (C : Submodule F (ι → F))
+    (δ : ℚ) (t Nb Lb : ℕ)
+    (hK : ∀ f₁ f₂ : ι → F, (∀ s : F, f₂ ≠ s • f₁) →
+      {c | c ∈ (C : Set (ι → F)) ∧
+        ∃ γ : F, t + 1 ≤ sporAgr f₁ f₂ γ c}.ncard ≤ Nb ∧
+      {c | c ∈ (C : Set (ι → F)) ∧ (1 - δ) * (Fintype.card ι : ℚ) - t
+        ≤ (persAgr f₁ f₂ c : ℚ)}.ncard ≤ Lb) :
+    MCAErrorLE (C : Set (ι → F)) δ
+      (((Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb + 1 : ℕ) : ℚ) /
+        (Fintype.card F : ℚ)) := by
+  intro f₁ f₂
+  by_cases hsc : ∃ s : F, f₂ = s • f₁
+  · obtain ⟨s, rfl⟩ := hsc
+    refine le_trans (mcaBadFrac_le_of_scalar C δ f₁ s) ?_
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    exact_mod_cast Nat.le_add_left 1 _
+  · push Not at hsc
+    obtain ⟨hN, hL⟩ := hK f₁ f₂ hsc
+    refine le_trans (mcaBadFrac_le_of_line_classBounds
+      (C : Set (ι → F)) C.zero_mem δ t Nb Lb f₁ f₂ hN hL) ?_
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    refine mul_le_mul_of_nonneg_right ?_ (by positivity)
+    exact_mod_cast Nat.le_succ _
 
 omit [Fintype F] in
 /-- Domination (`bridging_lemma.md` B7), Lean form: on a line whose

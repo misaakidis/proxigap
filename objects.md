@@ -35,7 +35,7 @@ definitions), PROTOCOL (soundness statements).*
 - Fold factorization: rung S-condition = product of two pointwise line conditions; persistent S ⟺ antipodal-symmetry locus (Thm 2) — the WORD↔RUNG↔LINE weld.
 - B1/B2: N_{t+1} + L_pers (+ scalar-line automorphism) → collinear witness → (δ,α,(n+1)/q)-line decodability.
 - B3: + 680 Thm 4.22 → ε_mca ≤ (n+1)(N̄+L̄+L+1)/q at any δ.
-- Lean composite [proved, standard axioms]: `Proxigap/LineDecoding.lean` — `LineKernel` (the kernel as a named Prop) → `MCAErrorLE` in coarse constants; dichotomy, class split, and the Thm-4.22 pigeonhole formalized inline; constant families suffice (0 ∈ C).
+- Lean composite [proved, standard axioms]: `Proxigap/LineDecoding.lean` — `LineKernel` (the kernel as a named Prop) → `MCAErrorLE` with sharp B1 constants (`mcaErrorLE_of_lineKernel_sharp`; coarse form as corollary); sporadic challenge cap `card_sporChallenges_le` = dichotomy Lemma 2; B2 strengthened (`mcaBadFrac_le_of_scalar`: scalar lines ≤ 1/q unconditionally); B3-faithful `mcaErrorLE_of_lineKernel_nonscalar` (kernel only on non-degenerate lines); constant families suffice (0 ∈ C).
 - B4: distinct-challenge clusters share ≤ m₂ points; concentration regime δ < (1−ρ)/2 only (m₂ ≥ k — the interpolation floor explains the classical half-distance barrier).
 - B5: k-subset at 3 distinct challenges ⟹ one collinear family; ≤ 2 sporadic clusters per k-subset.
 - B7 (domination): N_t ≥ \|Λ(𝒞, 1−t/n, f)\| for every word — cluster bound ⟹ list challenge at reduced radius. Forces the subfield-aware benchmark.
