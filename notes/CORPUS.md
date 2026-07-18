@@ -80,6 +80,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_rung32.py](verify_rung32.py) | Rung (32→16) even-word identity: even/mixed sectors vs level-16 RS + norm-form accounting |
 | [verify_rung_curve.py](verify_rung_curve.py) | Curve enumerator (5-subsets-with-signs) + descent \(\Lambda_{12}(64,5)=1+0\) |
 | [verify_rung_transition.py](verify_rung_transition.py) | Transition edge \(a\in\{8,9\}\) at (32,5): direct vs descent; curve \(O(10)\to0\) [FACT-C] |
+| [verify_rung128.py](verify_rung128.py) | Double descent \(\Lambda_{14}(128,5)=0+0\) at \(p{=}257\); exhaustive Curve\(_{14}(64)\); wall-clock FAIL vs flat scaling |
 | [verify_rung2w.py](verify_rung2w.py) | Two-word rung identity for arbitrary words (interleaved + S-sector accounting) |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
@@ -157,4 +158,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: T1 transition edge GO — curve sector \(O(10)\) at \(a{=}8\), empty at \(a{=}9\); 12/12 identity PASS (`verify_rung_transition.py`).*
+*Last updated: T3 double descent \(\Lambda_{14}(128,5)=0+0\) exhaustive at \(p{=}257\); wall-clock prediction FAILED (9.4h vs 30–60 min) — per-rung cost not flat.*

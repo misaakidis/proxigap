@@ -290,5 +290,56 @@ empty or tiny.
 with \(\lceil a/2\rceil\); E-type / enumerator scope. No further T2 work
 here.
 
-**T3–T5.** Pending (third rung 128→64; CA/line merge lemmas; experimental
-per-rung packet draft).
+**T3 — third rung (128→64) PREDICTIONS (before `verify_rung128.py`).**
+Prime gate: need \(128\mid p-1\). Candidates: \(p{=}257\) (\(v_2{=}8\);
+one weight-4 accident orbit at \(s{=}16\) per Link A census), \(p{=}641\)
+(\(v_2{=}7\)), \(p{=}769\) (\(v_2{=}8\)). Primary run: \(p{=}257\),
+fiber word, \(a{=}14\) (annealed \(C(128,14)/p^9\approx3.6\cdot10^{-4}\ll1\);
+subcritical). Double descent:
+\[
+\Lambda_{14}(128,5)=\Lambda_7(64,3)+\mathrm{Curve}_{14}(64),
+\quad
+\Lambda_7(64,3)=\Lambda_4(32,2)+\mathrm{Curve}_7(32).
+\]
+Predictions:
+1. Identity exact under even-word Cor. 1 at both rungs.
+2. Both curve sectors empty (subcritical; same pattern as \(a{=}10\) at
+   32 and \(a{=}12\) at 64).
+3. Even sector \(0\) or a handful of condensate objects.
+4. **Scaling:** enumerator cost \(C(n/2,5)\cdot2^5\) grows
+   \(\sim(n/2)^5\) (ratio \(C(64,5)/C(32,5)\approx38\)), so per-rung
+   wall-clock is **not** flat under the current \(m{=}5\) exhaustive
+   5-subset enumerator — predict \(\sim30\)–\(60\) min (8-core) for the
+   level-64 curve census vs \(\sim4\) min single-thread at level 32.
+   If the run is exhaustive, claim [FACT-C]; if subsampled, downgrade
+   explicitly.
+
+**T3 RESULTS (`verify_rung128.py`, 2026-07-18) [FACT-C, exhaustive]: GO
+on emptiness; FAIL on wall-clock prediction.**
+\(p{=}257\) (\(v_2{=}8\), \(128\mid p-1\); one w4 accident at \(s{=}16\)),
+fiber word, \(a{=}14\):
+\[
+\Lambda_{14}(128,5)\;=\;0+0\;=\;0
+\]
+(middle rung \(\Lambda_7(64,3)=\Lambda_4(32,2)+\mathrm{Curve}_7(32)=0+0\)
+in 0.9s; top \(\mathrm{Curve}_{14}(64)=\emptyset\) over all
+\(C(64,5)\cdot2^5=243984384\) sign-subsets, 8 workers, **33882s ≈ 9.4h**).
+No subsample — claim stays exhaustive [FACT-C].
+
+Predictions 2–3 **HOLD** (both curve sectors empty; even sector 0).
+Prediction 4 **FAILED in magnitude**: direction (not flat) correct, but
+wall-clock was \(\sim10\times\) the 30–60 min forecast (\(\sim140\times\)
+the level-32 single-thread baseline, vs the combinatorial \(\approx38\times\)
+subset-count ratio — overhead from 64-point agreement checks + process
+shipping). Assembly lesson: per-rung exhaustive \(m{=}5\) enumeration is
+**polynomial in \(n\)**, not flat; deployed-scale rungs need a cheaper
+Curve certificate (analytic emptiness / condensate classification), not
+raw \(C(n/2,5)\) replay. Kill criterion 1 still unchallenged on the
+*size* of the curve sector (empty three rungs deep subcritically).
+
+**T3 verdict.** Double descent works; \(\Lambda_{14}(128,5)=0\); curve
+empty; scaling claim of flat per-rung cost is **false** for the current
+enumerator.
+
+**T4–T5.** Pending (CA/line merge lemmas drafted in
+`merge_lemma_CA_line.md`; experimental packet next).
