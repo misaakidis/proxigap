@@ -766,11 +766,49 @@ keep every translate uncertifiable is exactly the intersection of the
 exceptional sets across the coset, a strong simultaneous condition that
 the next probe should target.
 
+*Game-form probe (`experiments/persistent_sector_game.py`, 2026-07-18).*
+Lit (deep-hole trees / Cheng–Murray / GV coNP) classifies leader **weights**,
+not fiber-alignment of zero sets — **[NOT FOUND]** for the alignment question.
+
+1. **Average escape is real.** \(\mathbb E_v[\mathrm{agr}(f_2,v)]=n/q\), so some
+   translates have tiny \(Z_v\) and push all mass to the sporadic side
+   (certification route = B8). Confirmed: planted and random \(f_2\) both
+   admit agr\(=0\) translates in sampling.
+2. **Planted aligned near-codeword** (\(f_2=v^*\) on a fiber-aligned 16-set,
+   random off it; \(p=97,n=32,k=4\)): among 20k random \(v\), the **only**
+   codeword with agr\(\ge8\) is \(v^*\) itself, and its \(Z\) is fiber-aligned.
+   Large-agr escapes: **0**. So an adversary **can** make every
+   *large-agr* translate certification-hopeless via the restriction prop,
+   while small-agr translates remain the B8 route. Matches the
+   certification-game reading: uncertifiable-at-leader ≠ uncertifiable-at-all-translates.
+3. **Random \(f_2\)** (40× nearest-approx): best agr \(\in\{6,7,8\}\);
+   **0/40** fiber-aligned. Generic leaders look unstructured — the live
+   half is whether those non-aligned leader \(Z_v\) have annealed
+   persistent lists (leader genericity), and how large the exceptional
+   set is on which **every** large-agr translate is aligned-bad
+   (intersection-of-exceptional-sets probe target above).
+
+*Certification probe (`experiments/certification_game.py`; predictions
+pre-registered).* RS[𝔽₁₇, μ₈, 3], a₀ = 5, t = 3; eight lines (near-code
+and random generators); for each, the class-bound cost Nₜ + L_pers is
+minimized over ~40 codeword translates and compared to the annealed
+benchmark A(t+1) at the achieved zero-set size.  Finding: the
+minimum-over-translates cost sits AT the annealed scale (measured 20–38,
+achieved at generic small-|Z| translates; A(4) = C(7,4) = 35 at |Z| = 1),
+consistently below the identity/leader translates (33–81) where the
+aligned persistent sector inflates the count.  No sampled coset pair
+required a super-annealed certificate — every one admitted a certifying
+translate at annealed quality, exactly the certification-game conjecture
+in the affirmative at toy scale.  Honest limits: n = 8 is near-saturated
+(window barely opens), and the sample cannot exhibit the intersection-of-
+exceptional-sets obstruction if it is rare; a genuine test needs the
+larger scale where A(t+1) ≪ q.
+
 *Realizability caveat (probe P3).* At |Z| = n/2 the complement weight
 exceeds d/2, so unique coset-leadership of the generator is not automatic
-at this ratio; the adversarial-Z problem statement carries a translate
-quantifier (the supplier picks the translate, so the adversary needs all
-translates bad) that the eventual formal statement must make explicit.
+at this ratio; the right adversarial quantifier is “all **large-agr** /
+certification-relevant translates bad,” not “all translates bad.”
+
 
 ## What this does and does not establish
 
