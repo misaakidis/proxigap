@@ -138,6 +138,47 @@ anti-concentration is genuine content — precisely the Q4 second-moment /
 small-subgraph-conditioning target (sweep #6), now on a fully explicit
 object: the value distribution of one low-degree polynomial on μ_{2^v}.
 
+## The anti-concentration: what is provable, and the true kernel [honest]
+
+Attempting to *prove* the gas anti-concentration clarified its exact status.
+
+**It is an equidistribution of E_w on μ_n.** "Generic A gives annealed count"
+= the map E_w: (subsets of μ_n) → 𝔽^w has near-uniform fibers off the
+condensate. Equidistribution of a polynomial map is normally a Weil/√q
+statement; the √q-free version is the content.
+
+**The base case w=1 holds and is provable.** For w=1, G_2 = the additive
+energy E_+(μ_n) = #{a+b=c+d}. Measured E_+/annealed = O(1) in BOTH regimes
+(`experiments`, corrected fields): small subgroup n ≪ √p → near-Sidon
+(~annealed n², provable by Heath-Brown–Konyagin sum-product); large subgroup
+n > √p (the prize scale, index (p−1)/n ≈ 2¹⁰) → ~annealed n⁴/p by
+equidistribution (Gauss sums). So the base case is a known theorem.
+
+**The √q "wall" is quantity-dependent — a correction to sweeps #3–5.** The
+√q-vacuity objection applies to the tiny mid-band FIBER counts X_z (≪ 1 past
+cutoff). It does NOT apply to the PAIR-CORRELATION P = C(n,m)²/q^w or the
+energy — these are astronomically large, so Gauss-sum/√q errors on them are
+utterly negligible. So the SECOND MOMENT is plausibly provable by character
+sums (the sweeps over-ruled this for P specifically).
+
+**But the second moment is necessary-not-sufficient, and that is the true
+kernel.** Λ_max = max_z X_z is NOT controlled by the second moment (max ≤
+√(Σ X_z²) is hopelessly weak with q^w cells). Bounding Λ_max needs ALL
+moments Σ_z X_z^{2r}: each factors through r-fold disagreement collisions by
+the same collision-separation mechanism, is √q-tolerant (large), and reduces
+to E_w equidistribution at order r; the moment method then gives
+Λ_max ≤ poly·max(1, annealed) — poly in the interior. So the list challenge
+= **all-order equidistribution of E_w on μ_n, condensate subtracted** — the
+pair (r=1) case is the provable base, the general order is the open kernel,
+now precisely formulated and free of the √q-vacuity objection.
+
+*Net (honest):* proved — the exact factorization, the collision separation,
+the per-fiber bound, the provable-poly condensate term, and the w=1 base
+case; clarified — the √q wall is quantity-dependent (moments tolerate it);
+open — the general-order E_w equidistribution (the moment method's uniform
+bound), which is the genuine list kernel. Not closed, but reduced to a
+single well-posed equidistribution statement with its base case proved.
+
 ## Status
 
 Factorization theorem and collision separation lemma: [THEOREM, elementary,
