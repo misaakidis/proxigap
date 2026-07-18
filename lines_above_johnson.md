@@ -283,6 +283,64 @@ lines, an exact census method, a two-lemma bridge whose only inputs are
 the prize's own list challenge and the cluster count, and the precise
 statement of that count.
 
+## Appendix: provenance of the ideas
+
+This appendix records where the note's objects came from. It is severable:
+no statement above rests on it, and every result stands as elementary
+combinatorics. We include it because the route matters for anyone trying
+to extend the results — the definitions were not guessed, they were
+translated.
+
+The organizing identification is that a list is a partition function:
+Λ(𝒞,δ,f) counts configurations (codewords) meeting an agreement constraint
+against a disorder sample (the word f). Statistical mechanics then supplies
+a bookkeeping discipline with four transfers into this note.
+
+**Annealed versus quenched, and the protocol's true ensemble.** Averaging
+the count over words is the annealed computation — 680's Lemma 4.20 and the
+classical first/second moments are exactly this — while the grand
+challenges are quenched: worst fixed word. The gap between the two is where
+all the difficulty lives. The transfer that produced §4 and §7 is the
+observation that an IOPP does not operate in the quenched ensemble: the
+verifier re-randomizes between rounds, so the word entering a round is
+quenched in the commitment but annealed along the verifier's line. Asking
+"who gets to average, over what?" — an ensemble question — is what isolates
+N_t: quenched in (f₁,f₂), annealed over γ. Our literature sweep indicates
+no prior soundness analysis works in this mixed ensemble; all quantify over
+every word at every round.
+
+**The two-fluid decomposition, promoted from metaphor to theorem.** From
+superfluidity: a symmetry-locked condensate immune to dissipation, plus a
+statistical normal component. Translated: a structured sublist forced by
+the smooth domain's symmetry (vanishing sums of roots of unity; the
+antipodal pairing of μ_{2^v}), field-independent and invariant under every
+in-category randomization, plus field-specific accidents that averaging
+kills. In this note the split is no longer an ansatz: Theorems 1–2 derive
+it for lines (persistent mass supported exactly on the symmetry locus;
+sporadic mass root-counted), and the census confirmed its statistical half
+quantitatively — the degenerate class is Poisson at the predicted rates
+(F2), which is the "gas" behaving as the picture requires.
+
+**Entropy against energy.** The audited floor of §6 is a free-energy
+crossing: the minting margin log₂C(n,m) + b − (w+e)·log₂p is configurational
+entropy against a per-constraint cost, and the cliff (≈ log₂|𝔽| bits per
+1/n of radius) is the finite-size signature of the sharp transition this
+framing predicts. The physics prior "δ*_𝒞 is a point, not a smear" was
+confirmed by audit arithmetic alone.
+
+**Renormalization as folding.** The FRI fold is decimation on the dyadic
+tower; the folding identity is the exact recursion, the S-sector its
+per-scale remainder, and fresh challenges between rounds are annealing
+between decimation steps — which is why the residual obligation shrinks to
+one windowed object per scale.
+
+Retired on the way: replica and cavity heuristics (never load-bearing) and
+"renormalization fixed point" language (dropped after external review; the
+identity is the claim). The division of labor was strict: the physics chose
+the ensemble, the decomposition, the observable, and the functional to
+price; the mathematics then had to supply — and in each surviving case did
+supply — an elementary proof or an exact census for the object so chosen.
+
 ## References (compact)
 
 ABF 2026/680 and the works it surveys, cited here by its numbering:
