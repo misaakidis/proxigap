@@ -427,7 +427,7 @@ is folding-invariant by construction.
 |---|---|---|---|
 | Random RS [BGM23, GZ23, AGL24; GG25] | absent — generic points satisfy no relations | list + MCA to capacity, w.h.p. | no FFT; existential (w.h.p.), not certifiable per domain |
 | Folded RS / subspace-design [GR08; CZ25; GG25] | consumed — internalized into the alphabet | list + MCA to capacity, provably | alphabet 𝔽^s, s ≳ 16/η² (680 Thm 4.14): symbol size negates the SNARK gains |
-| Plain RS on smooth ℒ | present and **free** | Johnson provable; capacity − Θ(1/log n) provably broken; between = the prize | the reserve — conjecturally exactly c/log n, the price of per-symbol FFT addressability |
+| Plain RS on smooth ℒ | present and **free** | Johnson provable; capacity − Θ(1/log n) provably broken; between = the prize | the reserve: Ω(1/log n) is a theorem [KKH26]; its exact value being c/log n is *this note's* tightness conjecture — see the disaggregation below |
 
 Folding is the instructive case: it does not remove the subgroup
 structure, it *welds* each geometric orbit (x, ωx, …, ω^{s−1}x) into one
@@ -450,9 +450,27 @@ symmetry either absent or consumed, and plain smooth RS is the unique
 configuration where it is present and free — because the protocol needs
 it free: FRI reads individual symbols and folds along the very fibers the
 symmetry defines. The audited floor and cliff (§6) are that statement
-priced; whether the price is *exactly* the structured sublist's entropy —
-i.e. whether everything between Johnson and the floor is safe — is the
-open kernel. One nuance worth keeping: random RS shows the obstruction is
+priced.
+
+*Disaggregation of the "c/log n" claim (attribution matters here).* The
+statement "the reserve is exactly c/log n" compresses four ingredients of
+four different epistemic kinds, and only one of them is ours to
+conjecture: (1) **necessity** — at least Ω(1/log n) of reserve is
+mandatory — is a published theorem [KKH26; 680 Thm 4.17]; (2) the
+**location** of the floor at production parameters is the audited
+computation of §6 (concurrent work, independently replayed; one parameter
+point); (3) **sufficiency** — everything between Johnson and the floor is
+safe — is *this program's* two-fluid tightness conjecture, equivalent to
+the open kernel: the generic part of the list is negligible for every
+word, not merely on average; (4) the **constant** c ≈ 0.68 is a one-point
+calibration to (2), not a derived value — the weakest ingredient. No one
+else conjectures (3): 680 deliberately conjectures nothing in the band,
+the lecture voices only a hope, and the community's previous conjecture
+here — δ* = capacity exactly [BCIKS 8.4; DEEP-FRI 2.3; WHIR 4.12] — was
+refuted, which is why the prize exists. Given the kernel, the location
+follows from counting the structured sublist (characteristic-zero
+vanishing-sum combinatorics — computable, though we have not derived c in
+closed form); the unsafe half needs no kernel at all. One nuance worth keeping: random RS shows the obstruction is
 not the polynomial structure of RS but solely the arithmetic of the
 evaluation set, which is why the prize is well-posed as a question about
 the one maximally structured ℒ that every deployed system actually
