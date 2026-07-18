@@ -351,4 +351,11 @@ descent; otherwise two-word identity with \(z\)-dependent odd parts.
 Ledgers remain separate (Paper C). Empirical CA/line descent instances
 still [OPEN] — not blocking list-side assembly.
 
-**T5.** Pending (experimental per-rung Hankel packet extension).
+**T5 verdict.** Experimental per-rung Curve packet draft in
+`descent_rung_packet_experimental.md` (`schema_version =
+descent-rung-curve-v0`): rung level, word class, threshold, curve-census
+result, replay script hash; worked example at (64→32, \(p{=}193\),
+\(a{=}12\)) with \(\mathrm{Curve}=0\). **Not** rs-mca / Paper D authority
+— proposed for maintainers to promote into the v12 Hankel grammar.
+
+**Targets T1–T5.** Complete for this session stack.
