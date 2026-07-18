@@ -120,7 +120,16 @@ peer-reviewed result currently supplies in the prize regime.
 - [NOT FOUND] Any peer-reviewed max-fiber theorem for \(E_w\) on
   \(\mu_{2^v}\) in the prize regime (huge index, joint \(w\),
   cryptographic \(\varepsilon^*\)).
-- [EXCLUDED] A patch-claimed "FRI 2026/858 census identity, already
-  audited" — no such audit exists in this repo; not accepted.
+- [CORRECTED 2026-07-18] ePrint 2026/858 (Chai–Fan, "FRI Soundness
+  Above the Johnson Bound via Threshold Halving") **exists and was
+  previously audited in-corpus** (`minimal_reading_list.md`,
+  `proximity_prize_report.md` §9): half-threshold CA via RVW +
+  Poisson/sub-Poisson moments of the *list size* \(M\) — a different
+  random variable from our \(V_m\); **no folding census identity**, so
+  the Rung Theorem's novelty is untouched. My earlier "[EXCLUDED — no
+  such audit]" was wrong (searched proxigap notes only after the fact).
+  Watch-item for the next deep-read: whether their sub-Poisson
+  concentration claims on \(M\) are word-uniform (quenched-adjacent)
+  or ensemble-level only.
 - Cheng–Wan (SIAM JC 2007, DLP-hardness) noted as wrong-kind, not a
   polarity neighbor.
