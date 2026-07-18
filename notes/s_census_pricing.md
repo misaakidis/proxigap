@@ -184,3 +184,38 @@ Weaker than worst-case-class, but a real theorem plausibly within the
 verified toolkit — and the natural meeting point of the two programs:
 rs-mca's quotient locators price the intra-cell couplings, proxigap's
 resonance calculus prices the pair coincidences in \(\mathbb E_f[T^2]\).
+
+## 8. Toy moment probe — predictions (before `verify_almost_all_f.py`)
+
+Primary DIRECTION item after T1–T5. Toy: \(n{=}16\), \(m{=}8\), fiber
+\(r=f(x^4)\), \(a{=}10\), \(s_0=a-2(m_1-1)=4\) (E-lemma), \(p\in\{97,193\}\),
+\(N_f=40\) disorders.
+
+1. \(\mathbb E_f[T(s_0)]=O(1)\) or \(\ll1\) at \(a{=}10\); at \(a{=}11\)
+   expect \(\approx0\) (subcritical S-empty already [FACT-C]).
+2. Mild concentration: \(T\) mostly \(0/1\) or \(\mathrm{Var}/\mathrm{mean}^2\)
+   not \(\gg1\).
+3. (Deferred) distinct-cell S-hit averages \(\le2/p\) over \(f\).
+
+**RESULTS (`verify_almost_all_f.py`, 2026-07-18) [FACT-C]: GO.**
+
+| \(p\) | \(a\) | \(s_0\) | \(N_f\) | \(\mathbb E[T]\) | \(\mathbb E[T^2]\) | \(\mathrm{frac}(T{=}0)\) | \(\max T\) | S-hist |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| 97 | 10 | 4 | 40 | 0.70 | 2.80 | 0.825 | 4 | \(\{4{:}28\}\) |
+| 193 | 10 | 4 | 40 | 0.60 | 2.40 | 0.850 | 4 | \(\{4{:}24\}\) |
+| 97 | 11 | 5 | 20 | 0 | 0 | 1.000 | 0 | empty |
+
+Predictions 1–2 **HOLD** (\(\mathbb E[T]=O(1)\); \(\approx83\)–\(85\%\) of
+fiber words have \(T=0\); at \(a{=}11\) identically zero). All observed
+mixed survivors sit exactly on the E-lemma atom \(S=4\) — no higher-S
+tail in this sample. Second-moment ratio \(\mathbb E[T^2]/\mathbb E[T]^2
+\approx5.7\)–\(6.7\) (heavier than Poisson) comes from a thin
+\(\max T=4\) tail on an otherwise near-zero base — still concentration
+in the almost-all sense (explicit exceptional fraction \(\approx15\%\)
+at near-critical \(a{=}10\); \(0\%\) one step subcritical).
+
+**Verdict.** Toy evidence supports the almost-all-\(f\) program: most
+fiber disorders are already safe at the E-lemma threshold; the
+exceptional set is small and atom-structured. Next: prove
+\(\mathbb E_f[T]\) / concentration at this shape (cell independence +
+pair coincidences), then lift \(n\).

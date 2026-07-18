@@ -24,15 +24,14 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | File | Role |
 |---|---|
 | [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | **Prize-face briefing** — formal \(\lvert\Lambda\rvert\) / MCA statement, reduction tree to μ_s / A.5.3\*\*, missing links, attack lemmas PF.1–PF.6 |
-| [verify_rate_half.py](verify_rate_half.py) | Rate-1/2 prize-shape toy: subcritical S empty; fiber-class S quantized (S=4 only) with sub-generic ceiling |
 | [core_object.md](core_object.md) | **Canonical object statement** (post-review): max-fiber problem for truncated symmetric maps on μ_{2^v}-subsets; polarity map (spread vs fiber); corrected citations |
-| [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing** [THEOREM]: valuation-parity lemma → deterministic S-ceiling for polynomial words → class quenched ceiling; kernel conserved for arbitrary words |
+| [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing** + almost-all-\(f\) toy moments GO (§8); kernel conserved for arbitrary words |
 | [audit_rsmca_unsafe.md](audit_rsmca_unsafe.md) | Partial audit of rs-mca unsafe staircase: collision-pricing layer PASS (margins reproduced ±5 bits); conversion layer still pending |
 | [rung_theorem.md](rung_theorem.md) | **Rung Theorem** [THEOREM] — two-word descent identity, proof, E-type lemma, enumerator scope (\(m\le5\)), Lean sketch |
 | [merge_lemma_CA_line.md](merge_lemma_CA_line.md) | Merge Lemma CA/line variants [DERIV] — pencil per slope; evenness of both words; Paper C ledger separation |
 | [descent_rung_packet_experimental.md](descent_rung_packet_experimental.md) | Experimental descent-rung Curve packet (`descent-rung-curve-v0`); worked (64→32); not rs-mca authority |
 | [descent_certificate_roadmap.md](descent_certificate_roadmap.md) | **Operative roadmap** — Descent Certificate path to the adjacent staircase; rung theorem RS_n → RS_{n/2} ⊕ Curve_{n/2} |
-| [DIRECTION.md](DIRECTION.md) | **Session direction** — north star (tower recursion → T3-weak), priority stack, kill criteria (2026-07-17) |
+| [DIRECTION.md](DIRECTION.md) | **Session direction** — almost-all-\(f\) north star (post T1–T5); kill criteria (2026-07-18) |
 | [proximity_prize_report.md](proximity_prize_report.md) | **Corrected claims only** — current state, two-fluid law, open problems, file map |
 | [submission_stark_prime_admissibility.md](submission_stark_prime_admissibility.md) | **Submission draft** — empirical admissibility, §A theorems + A.5 / A.5.2 / Lemma A.5.2\* / §A.5.3 pair-vanishing / Bass-box gap + S1 obstruction |
 | [multiplace_obstruction.md](multiplace_obstruction.md) | S1/S2/S3 obstruction report for Lemma A.5.3.9 (\(\|\lambda\|_2\) / Bass \(\|c\|_\infty\)) |
@@ -85,6 +84,8 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_rung_transition.py](verify_rung_transition.py) | Transition edge \(a\in\{8,9\}\) at (32,5): direct vs descent; curve \(O(10)\to0\) [FACT-C] |
 | [verify_rung128.py](verify_rung128.py) | Double descent \(\Lambda_{14}(128,5)=0+0\) at \(p{=}257\); exhaustive Curve\(_{14}(64)\); wall-clock FAIL vs flat scaling |
 | [verify_rung2w.py](verify_rung2w.py) | Two-word rung identity for arbitrary words (interleaved + S-sector accounting) |
+| [verify_rate_half.py](verify_rate_half.py) | Rate-1/2 prize-shape toy: subcritical S empty; fiber S=4 E-lemma atom |
+| [verify_almost_all_f.py](verify_almost_all_f.py) | Almost-all-\(f\) moments over fiber disorders; toy \(\mathbb E[T]\approx0.6\)–\(0.7\), \(\mathrm{frac}(T{=}0)\approx0.83\)–\(0.85\) [FACT-C] |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -161,4 +162,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: T5 experimental descent-rung packet draft; T1–T5 session stack complete (emptiness HOLD; flat scaling FAIL).*
+*Last updated: almost-all-\(f\) toy moments GO (E[T]≈0.6–0.7, frac0≈85%; a=11 empty); DIRECTION north star updated.*
