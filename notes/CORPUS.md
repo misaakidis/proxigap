@@ -25,6 +25,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 |---|---|
 | [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | **Prize-face briefing** — formal \(\lvert\Lambda\rvert\) / MCA statement, reduction tree to μ_s / A.5.3\*\*, missing links, attack lemmas PF.1–PF.6 |
 | [verify_rate_half.py](verify_rate_half.py) | Rate-1/2 prize-shape toy: subcritical S empty; fiber-class S quantized (S=4 only) with sub-generic ceiling |
+| [core_object.md](core_object.md) | **Canonical object statement** (post-review): max-fiber problem for truncated symmetric maps on μ_{2^v}-subsets; polarity map (spread vs fiber); corrected citations |
 | [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing** [THEOREM]: valuation-parity lemma → deterministic S-ceiling for polynomial words → class quenched ceiling; kernel conserved for arbitrary words |
 | [audit_rsmca_unsafe.md](audit_rsmca_unsafe.md) | Partial audit of rs-mca unsafe staircase: collision-pricing layer PASS (margins reproduced ±5 bits); conversion layer still pending |
 | [rung_theorem.md](rung_theorem.md) | **Rung Theorem** [THEOREM] — two-word descent identity, proof, E-type lemma, enumerator scope (\(m\le5\)), Lean sketch |
