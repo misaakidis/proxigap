@@ -31,10 +31,11 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — prove \(a(p)=0\) for \(p>641\) / lift past \(n{=}32\).**
-   §31: character laws FAIL; finite freeze HOLD on tested primes —
-   only \(\{353,449,641\}\) have \(a>0\) for \(p\ge353\). Next: prove
-   vanishing for \(p>641\); or lift atom; or submission one-pager.
+1. **Primary — sharpen \(n{=}64\) \(N_1\) / prove \(a(p)=0\) for \(p>641\).**
+   §32: lift64 has rank-full designs and cd\(\in\{1,2\}\);
+   raw \(\widehat N_1\sim10^{9}\) (toy almost-all FAIL; crypto scale OK).
+   Next: omit-mate/cover dictionary at \(n{=}64\); or prove \(n{=}32\)
+   vanishing for \(p>641\); or submission one-pager on the \(n{=}32\) atom.
 
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);

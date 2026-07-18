@@ -109,6 +109,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_live_pair_Alive2.py](verify_live_pair_Alive2.py) | A-live2 census: \(a(p)\) non-monotone; empty at tested \(p\ge673\) [FACT-C] |
 | [verify_live_pair_Alive2_dict.py](verify_live_pair_Alive2_dict.py) | One-mid feature mine; signs complementary; no cheap exact Boolean [FACT-C] |
 | [verify_live_pair_Alive2_mod.py](verify_live_pair_Alive2_mod.py) | Death-law hunt: bq/xor/and/odd-part FAIL; \(a(p)=0\) all tested \(p>641\) [FACT-C] |
+| [verify_live_pair_lift64.py](verify_live_pair_lift64.py) | n=64 lift probe: rank=17; cd∈{1,2}; \(\widehat N_1\sim10^9\) [FACT-C] |
 | [verify_almost_all_f_lift32.py](verify_almost_all_f_lift32.py) | Lift almost-all: \(\mathbb E[T]\sim6528/p\); frac0 FAIL at toys; \(T\in4\mathbb Z\) [FACT-C] |
 | [verify_live_pair_lift32_blocks.py](verify_live_pair_lift32_blocks.py) | Lift blocks: 1632 atoms; normals merge to size-8; all-or-nothing fire [FACT-C] |
 | [verify_live_pair_lift32_rate_exact.py](verify_live_pair_lift32_rate_exact.py) | Exact lift rate: all 6528 N1₄ configs linear \(H,\lambda\); \(\mathbb E[T]=6528(p-1)/p^{2}\) [FACT-C] |
@@ -188,4 +189,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: §30 \(a(p)\) non-monotone (\(a(577)=0<a(641)=4\)); Boolean OPEN. Next: modular death law.*
+*Last updated: §32 n=64 lift probe \(\widehat N_1\sim10^9\); crypto scale OK, toys FAIL. Next: cover cut.*

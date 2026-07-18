@@ -1098,11 +1098,11 @@ the live-pair dictionary), not yet a full S-census bound at every rung.
 It is the contentful almost-all-\(f\) product of the pricing track after
 the annealed no-go (§7).
 
-**Still OPEN.** (i) Modular / all-\(p\) law for \(a(p)\) (§30:
-non-monotone); (ii) lift the same argument past \(n{=}32\).
+**Still OPEN.** (i) Prove \(a(p)=0\) for all \(p>641\) (§31 finite
+freeze); (ii) lift past \(n{=}32\).
 (Exact \(\mathbb E[I_b]\) closed in §29.)
 
-**Next.** Character law for \(a(p)\); submission one-pager; or lift
+**Next.** Prove \(p>641\) vanishing; submission one-pager; or lift
 past \(n{=}32\).
 
 ## 29. Exact per-block rate at the lift — PREDICTIONS
@@ -1273,6 +1273,47 @@ exceptional primes.
 **Next.** Prove the \(p>641\) vanishing (or hunt a counterexample
 at larger sparse shapes); or lift past \(n{=}32\) under the freeze;
 or submission one-pager.
+
+## 32. Lift to \(n{=}64\) — PREDICTIONS
+(before `verify_live_pair_lift64.py`)
+
+Same rate-half atom, one doubling past §21:
+\(m{=}32\), \(\mathrm{agr}^{(2)}{=}15\), \(s_0{=}4\), unknowns \(17\),
+excess \(2\), fiber cells \(16\), \(N_{\mathrm{cfg}}\sim1.14\cdot10^{13}\).
+Requires \(64\mid p-1\).
+
+1. **P1.** Design rank \(=17\) a.s. on samples.
+2. **P2.** Fiber-codim \(\in\{1,2\}\) with positive cd-1 mass.
+3. **P3.** \(\mathrm{frac}_{cd1}\) same order at \(p\in\{193,257,769\}\).
+4. **P4.** If \(\widehat N_1=O(10^{c})\) with \(c\ll\log p_{\mathrm{crypto}}\),
+   then \(\widehat{\mathbb E}[T]\sim\widehat N_1/p\to0\) — almost-all
+   scale survives another lift.
+
+**RESULTS (`verify_live_pair_lift64.py`, \(n_{\mathrm{samp}}=20000\),
+2026-07-18) [FACT-C]: P1 HOLD; P2 HOLD; P3 order-of-magnitude HOLD
+(Poisson-noisy); P4 HOLD at crypto scale, FAIL at toy \(p\).**
+
+| \(p\) | rank\(=17\) | cd hist | frac cd1 | \(\widehat N_1\) | \(\widehat{\mathbb E}[T]\) |
+|---|---|---|---:|---:|---:|
+| 193 | 20000/20000 | \(\{1{:}1,\,2{:}19999\}\) | \(5\cdot10^{-5}\) | \(\sim1.1\cdot10^{9}\) | \(\sim5.6\cdot10^{6}\) |
+| 257 | 20000/20000 | \(\{2{:}20000\}\) | \(0\) | \(0\) (noisy) | \(0\) |
+| 769 | 20000/20000 | \(\{1{:}1,\,2{:}19999\}\) | \(5\cdot10^{-5}\) | \(\sim1.1\cdot10^{9}\) | \(\sim1.4\cdot10^{6}\) |
+
+\(N_{\mathrm{cfg}}=C(32,15)\,C(17,4)\,16\approx1.14\cdot10^{13}\).
+Design always full rank. cd\(\in\{1,2\}\) only. Raw cd-1 rate
+\(\sim5\cdot10^{-5}\) (1 hit / 20k at two primes; zero at 257 is
+compatible with \(\lambda\approx1\)).
+
+**Scale reading [DERIV].** \(\widehat N_1\sim10^{9}\) is huge vs toy
+\(p\), so almost-all **fails at 10-bit probes** (same regime as early
+§21 \(n{=}32\) before the dictionary cut \(N_1\) to 6528). At
+cryptographic \(p\gg10^{9}\), \(\widehat{\mathbb E}[T]\sim N_1/p\to0\)
+still — the lift does not break the asymptotic story.
+
+**Next.** Seed/cover cut for \(n{=}64\) (omit-mate / cell patterns,
+as §22–§24 did for \(n{=}32\)) to replace the \(10^{9}\) estimate by
+an exact or sharply bounded \(N_1\); or return to prove \(a(p)=0\) for
+\(p>641\) at \(n{=}32\).
 
 
 
