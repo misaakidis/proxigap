@@ -9,10 +9,12 @@ G_max = 97 > bound = 1 and the lemma's prescribed witness (the family
 interpolated from a degenerate subset) covers all 97 challenges. Completes
 the [pending] step of `line_decoding_lens.md` §3. Notation: 680 / GG25.
 Lean: machine-checked in `Proxigap/LineDecoding.lean`, standard axioms
-only — B1 with sharp constants, B3's composite, and B2 in a strengthened
-MCA-endpoint form (scalar lines: bad fraction ≤ 1/|𝔽|, no list hypothesis;
-see `mcaBadFrac_le_of_scalar`), kernel-only-on-nondegenerate-lines
-composite included.*
+only — B1 with sharp constants, B3's composite, B2 in a strengthened
+MCA-endpoint form (scalar lines ≤ 1/|𝔽|, no list hypothesis), B4
+(slope extraction, intersection cap, concentration), B5 (same-challenge
+cap, triple rigidity — RS instance via `RSCode_agreement_le`), B7, B10
+(translation invariance; up-to-translation kernel).  Prose-only: B6
+(narrative), B8 (half-quenched moment), B9 (two-tier decomposition).*
 
 ## Setting
 
@@ -358,6 +360,132 @@ large-e₂ entry point — are exactly the translation-removable part.  What
 survives translation is a coset-leader generator of small support, whose
 zero set is large: the pressure moves to the persistent/restricted-domain
 sector, the descent shape, now with the reduction formalized.
+
+## Lemma B11 (weak cluster bound for \(t>m_2\)) [THEOREM, elementary]
+
+Let \(m_2:=\max_{u\in\mathcal C}\mathrm{agr}(f_2,u)\) and \(M:=n-|Z|\). For every
+integer \(t>m_2\),
+\[
+N_t\;\le\;\binom{M}{t}.
+\]
+
+*Proof.* If two pairs \((c_i,\gamma_i)\) with \(\gamma_1\neq\gamma_2\) both agree
+with the line on the same \(T\subseteq\mathcal L\setminus Z\),
+\(\lvert T\rvert=t\), then \((\gamma_1-\gamma_2)^{-1}(c_1-c_2)\) agrees with
+\(f_2\) on \(T\), so \(t\le m_2\) — contradiction. Thus each \(T\) of size \(t\)
+lies in at most one pair's agreement set. Therefore
+\[
+\sum_{c,\gamma}\binom{\mathrm{spor}_\gamma(c)}{t}
+\;\le\;\binom{M}{t}.
+\]
+Whenever \(\mathrm{spor}_\gamma(c)\ge t\) one has \(\binom{\mathrm{spor}}{t}\ge 1\),
+so the left side is at least \(\#\{(c,\gamma):\mathrm{spor}_\gamma\ge t\}\ge N_t\). ∎
+
+*Reading.* Compare \(A_{\mathbb F}(t)=\binom{M}{t}q^{k+1-t}\): B11 is
+\(N_t\le A_{\mathbb F}(t)\cdot q^{t-k-1}\). Sharp (gap 1) at \(t=k+1\) when
+\(e_2=0\) (so \(m_2=k\)); loses a large \(q\)-power past the annealed cutoff
+in the prize band. Does **not** close the open kernel; upgrades B4–B5 from
+design constraints to a concrete \(N_t\) upper bound in the \(t>m_2\)
+window. Verified: `experiments/verify_A2_partial.py`. Attack plan:
+`notes/Nt_attack.md` §A.2 (seed-extension to kill the \(q\)-gap = A2.c).
+
+## Lemma B12 (seed bound, \(e_2=0\)) [THEOREM, elementary]
+
+Assume \(m_2=k\) (i.e. \(e_2=0\): no codeword agrees with \(f_2\) on \(k+1\)
+points) and \(Z=\mathrm{supp}\) zeros of \(f_2\), \(M=n-|Z|\). Then every
+\((k+1)\)-subset \(D\subseteq\mathcal L\setminus Z\) determines a **unique**
+pair \((P,\gamma)\in\mathcal C\times\mathbb F\) with \(P=f_1+\gamma f_2\) on
+\(D\) (full-rank \([\mathrm{Vandermonde}\mid f_2]\) by \(e_2=0\)). These seeds
+partition by their extended sporadic agreement:
+\[
+\sum_{c\in\mathcal C}\sum_{\gamma\in\mathbb F}
+\binom{\mathrm{spor}_\gamma(c)}{k+1}
+\;=\;
+\binom{M}{k+1}.
+\]
+Consequently, for every \(t\ge k+1\),
+\[
+N_t
+\;\le\;
+\#\{(c,\gamma):\mathrm{spor}_\gamma(c)\ge t\}
+\;\le\;
+\frac{\binom{M}{k+1}}{\binom{t}{k+1}}
+\;=\;
+\frac{\binom{M}{t}}{\binom{M-k-1}{t-k-1}}.
+\]
+
+*Proof.* First display: each of the \(\binom{M}{k+1}\) seeds maps to a unique
+\((c,\gamma)\), and every \((k+1)\)-subset of a sporadic agreement set arises.
+Second: \(\binom{s}{k+1}\ge\binom{t}{k+1}\) for \(s\ge t\), so the sum
+restricted to \(\mathrm{spor}\ge t\) is \(\ge\binom{t}{k+1}\) times the number
+of such pairs; rearrange. The binomial identity
+\(\binom{M}{k+1}/\binom{t}{k+1}=\binom{M}{t}/\binom{M-k-1}{t-k-1}\) is
+standard. ∎
+
+*Reading.* Strictly stronger than B11: improves by
+\(\binom{M-k-1}{t-k-1}\). Versus annealed
+\(A_{\mathbb F}(t)=\binom{M}{t}q^{k+1-t}\), the remaining gap factor is
+\[
+\frac{N_t^{\mathrm{(bound)}}}{A_{\mathbb F}(t)}
+\;\le\;
+\frac{q^{t-k-1}}{\binom{M-k-1}{t-k-1}}.
+\]
+Equals \(1\) at \(t=k+1\); for \(t=k+2\) and \(q>M-k-1\) (usual RS) still
+\(\gg 1\) — **does not close the prize cutoff**. At large \(t\) near
+half-distance the binomial wins and the bound beats annealed (vacuous for
+MCA above Johnson).  
+
+*Coset rephrase.* As \((c,\gamma)\) varies, \(f_1+\gamma f_2-c\) runs through
+the coset \(f_1+(\mathrm{RS}_k+\langle f_2\rangle)\). Hence
+\(\#\{(c,\gamma):\mathrm{spor}\ge t\}\) equals the number of weight
+\(\le M-t\) vectors in that coset (on \(\mathcal L\setminus Z\)). B12 is a
+purely combinatorial Markov on the seed partition of that coset; the open
+kernel is still the low-weight coset enumerator with the \(q^{k+1-t}\)
+factor restored. Verified: `experiments/verify_A2_seed.py` (identity +
+bound, \(e_2=0\) samples).
+
+## Lemma B13 (seed bound, general \(e_2\)) [THEOREM, elementary]
+
+Let \(m_2=\max_u\mathrm{agr}(f_2,u)\), \(M=n-|Z|\), and \(t>m_2\). Set
+\(s_0:=m_2+1\). Then each \(s_0\)-subset of \(\mathcal L\setminus Z\) lies in
+at most one pair \((c,\gamma)\)'s sporadic agreement set (A2.a / B11), so
+\[
+\sum_{c,\gamma}\binom{\mathrm{spor}_\gamma(c)}{s_0}\;\le\;\binom{M}{s_0}.
+\]
+Hence for all \(t\ge s_0\),
+\[
+N_t\;\le\;\#\{(c,\gamma):\mathrm{spor}_\gamma\ge t\}
+\;\le\;
+\frac{\binom{M}{s_0}}{\binom{t}{s_0}}
+\;=\;
+\frac{\binom{M}{t}}{\binom{M-s_0}{t-s_0}}.
+\]
+When \(e_2=0\) one has \(s_0=k+1\) and B13 = B12. For \(e_2>0\) the bound
+is often *tighter* than B12's formula with \(k\) (larger \(s_0\)), but the
+window starts only at \(t>m_2=k+e_2\), past more of the annealed cutoff.
+Verified on mixed random/planted lines: inline check in session (0 fails /
+200 trials at \(p=17,n=8,k=2\)).
+
+## Attempt B14 (\(q\)-factor via per-point extension) [OPEN]
+
+*Setup (\(e_2=0\)).* Each seed \(D\) (\(\lvert D\rvert=k+1\)) defines
+\((c,\gamma)\). For \(x\notin D\), write \(N_x\) for the number of seeds
+not containing \(x\) that extend (agree at \(x\)). Annealed:
+\(\mathbb E[N_x]=\binom{M-1}{k+1}/q\). Empirically (\(p=17,n=8,k=2\),
+66 draws with \(e_2=0\)): mean \(N_x\approx 1.59\) vs pred \(1.69\); max
+\(\approx 2.5\). Ratio \(N_t/A_{\mathbb F}(t)\) has mean \(\le 1\) near
+\(t=k+1\) but max \(\gg 1\) at larger \(t\) (A tiny) — consistent with
+needing \(\mathrm{poly}(n)\), not with gap factor \(1\).
+
+*Exact rewrite.* \(N_x=\sum_{(c,\gamma):\,x\in\mathrm{Agr}}\binom{\lvert\mathrm{Agr}\rvert-1}{k+1}\).
+Combined with \(\sum\binom{\mathrm{spor}}{k+1}=\binom{M}{k+1}\), a uniform
+bound \(N_x\le\binom{M-1}{k+1}/q\cdot\mathrm{poly}\) would restore the
+annealed \(q\)-factor by double counting extras
+\(\sum_x N_x=\sum\binom{\mathrm{spor}}{k+1}(\mathrm{spor}-k-1)\).  
+**Obstruction so far:** no elementary reason \(N_x\) cannot reach
+\(\Theta(\binom{M-1}{k+1})\) for adversarial \((f_1,f_2)\) with \(e_2=0\);
+need an algebraic identity (determinant / locator degree) or FRI
+restriction. Status: formula recorded; bound [OPEN].
 
 ## What this does and does not establish
 

@@ -525,6 +525,138 @@ theorem mcaErrorLE_of_lineKernel_nonscalar (C : Submodule F (ι → F))
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
     exact_mod_cast Nat.le_succ _
 
+/-! ### Concentration and rigidity (`bridging_lemma.md` B4–B5) -/
+
+omit [Fintype ι] [Fintype F] [DecidableEq F] in
+/-- B4(i), slope extraction (pointwise form): two clusters at distinct
+challenges force the slope word `(γ₁−γ₂)⁻¹·(c₁−c₂)` to agree with the
+generator on the overlap of their agreement sets. -/
+theorem slope_agrees_on_inter {f₁ f₂ c₁ c₂ : ι → F} {γ₁ γ₂ : F}
+    {S₁ S₂ : Finset ι} (hne : γ₁ ≠ γ₂)
+    (h₁ : ∀ i ∈ S₁, c₁ i = f₁ i + γ₁ * f₂ i)
+    (h₂ : ∀ i ∈ S₂, c₂ i = f₁ i + γ₂ * f₂ i) :
+    ∀ i ∈ S₁ ∩ S₂, ((γ₁ - γ₂)⁻¹ • (c₁ - c₂)) i = f₂ i := by
+  intro i hi
+  rcases mem_inter.mp hi with ⟨hi₁, hi₂⟩
+  have e : c₁ i - c₂ i = (γ₁ - γ₂) * f₂ i := by
+    rw [h₁ i hi₁, h₂ i hi₂]; ring
+  have hγ : γ₁ - γ₂ ≠ 0 := sub_ne_zero.mpr hne
+  simp only [Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
+  rw [e, inv_mul_cancel_left₀ hγ]
+
+omit [Fintype F] in
+/-- B4(i), counting form: with `m₂` an upper bound on any codeword's
+agreement with the generator (for RS: the coset agreement, ≥ k by
+interpolation), distinct-challenge clusters overlap in at most `m₂`
+coordinates. -/
+theorem card_inter_le_of_distinct_challenges (C : Submodule F (ι → F))
+    {f₁ f₂ c₁ c₂ : ι → F} {γ₁ γ₂ : F} {S₁ S₂ : Finset ι} {m₂ : ℕ}
+    (hm : ∀ u ∈ C, ((univ.filter fun i => u i = f₂ i).card) ≤ m₂)
+    (hc₁ : c₁ ∈ C) (hc₂ : c₂ ∈ C) (hne : γ₁ ≠ γ₂)
+    (h₁ : ∀ i ∈ S₁, c₁ i = f₁ i + γ₁ * f₂ i)
+    (h₂ : ∀ i ∈ S₂, c₂ i = f₁ i + γ₂ * f₂ i) :
+    (S₁ ∩ S₂).card ≤ m₂ := by
+  have huC : (γ₁ - γ₂)⁻¹ • (c₁ - c₂) ∈ C :=
+    C.smul_mem _ (C.sub_mem hc₁ hc₂)
+  refine le_trans (card_le_card fun i hi => ?_) (hm _ huC)
+  exact mem_filter.mpr ⟨mem_univ _, slope_agrees_on_inter hne h₁ h₂ i hi⟩
+
+omit [Fintype F] in
+/-- B4(ii), concentration: if `2t` exceeds `(n − |Z|) + m₂`, all
+`t`-clusters lie at a single challenge.  (By `m₂ ≥ k` — interpolation —
+the top-of-window instance forces δ < (1−ρ)/2: this lemma *recovers* the
+classical half-distance mechanism and locates its barrier; see the B4
+regime caveat in `bridging_lemma.md`.) -/
+theorem challenge_eq_of_two_clusters (C : Submodule F (ι → F))
+    {f₁ f₂ c₁ c₂ : ι → F} {γ₁ γ₂ : F} {m₂ t : ℕ}
+    (hm : ∀ u ∈ C, ((univ.filter fun i => u i = f₂ i).card) ≤ m₂)
+    (hcond : Fintype.card ι - (zeroSet f₂).card + m₂ < 2 * t)
+    (hc₁ : c₁ ∈ C) (hc₂ : c₂ ∈ C)
+    (hs₁ : t ≤ sporAgr f₁ f₂ γ₁ c₁) (hs₂ : t ≤ sporAgr f₁ f₂ γ₂ c₂) :
+    γ₁ = γ₂ := by
+  classical
+  by_contra hne
+  set S₁ := (univ \ zeroSet f₂).filter fun i => c₁ i = f₁ i + γ₁ * f₂ i
+    with hS₁
+  set S₂ := (univ \ zeroSet f₂).filter fun i => c₂ i = f₁ i + γ₂ * f₂ i
+    with hS₂
+  have hie := card_union_add_card_inter S₁ S₂
+  have hunion : (S₁ ∪ S₂).card ≤ Fintype.card ι - (zeroSet f₂).card := by
+    have hsub : S₁ ∪ S₂ ⊆ univ \ zeroSet f₂ :=
+      union_subset (filter_subset _ _) (filter_subset _ _)
+    calc (S₁ ∪ S₂).card ≤ (univ \ zeroSet f₂).card := card_le_card hsub
+      _ = Fintype.card ι - (zeroSet f₂).card := by
+          rw [card_sdiff, inter_univ, card_univ]
+  have hcap : (S₁ ∩ S₂).card ≤ m₂ :=
+    card_inter_le_of_distinct_challenges C hm hc₁ hc₂ hne
+      (fun i hi => (mem_filter.mp hi).2) (fun i hi => (mem_filter.mp hi).2)
+  have hs₁' : t ≤ S₁.card := hs₁
+  have hs₂' : t ≤ S₂.card := hs₂
+  omega
+
+omit [Fintype F] in
+/-- B5(i): two distinct clusters at the SAME challenge agree with the same
+word, hence with each other, on the overlap — at most `k−1` points when
+distinct codewords agree on at most `k−1` points (for RS:
+`RSCode_agreement_le` in `Proxigap/Bracket.lean`). -/
+theorem same_challenge_inter_le {C : Set (ι → F)} {k : ℕ}
+    (hdist : ∀ u₁ ∈ C, ∀ u₂ ∈ C, u₁ ≠ u₂ →
+      ((univ.filter fun i => u₁ i = u₂ i).card) ≤ k - 1)
+    {f₁ f₂ c₁ c₂ : ι → F} {γ : F} {S₁ S₂ : Finset ι}
+    (hc₁ : c₁ ∈ C) (hc₂ : c₂ ∈ C) (hne : c₁ ≠ c₂)
+    (h₁ : ∀ i ∈ S₁, c₁ i = f₁ i + γ * f₂ i)
+    (h₂ : ∀ i ∈ S₂, c₂ i = f₁ i + γ * f₂ i) :
+    (S₁ ∩ S₂).card ≤ k - 1 := by
+  refine le_trans (card_le_card fun i hi => ?_) (hdist c₁ hc₁ c₂ hc₂ hne)
+  rcases mem_inter.mp hi with ⟨hi₁, hi₂⟩
+  exact mem_filter.mpr ⟨mem_univ _, (h₁ i hi₁).trans (h₂ i hi₂).symm⟩
+
+omit [Fintype F] in
+/-- B5(ii), triple rigidity: a `k`-subset lying in cluster sets at three
+pairwise-distinct challenges forces the three codewords onto ONE affine
+family — the two slopes agree with the generator on `k` points, hence
+coincide.  The degenerate class is thus the only home of multi-challenge
+shared structure. -/
+theorem collinear_of_triple (C : Submodule F (ι → F)) {k : ℕ}
+    (hdist : ∀ u₁ ∈ (C : Set (ι → F)), ∀ u₂ ∈ (C : Set (ι → F)), u₁ ≠ u₂ →
+      ((univ.filter fun i => u₁ i = u₂ i).card) ≤ k - 1)
+    {f₁ f₂ ca cb cc : ι → F} {γa γb γc : F} {T : Finset ι}
+    (hk : k ≤ T.card) (hkpos : 0 < k)
+    (hca : ca ∈ C) (hcb : cb ∈ C) (hcc : cc ∈ C)
+    (hab : γa ≠ γb) (hac : γa ≠ γc)
+    (ha : ∀ i ∈ T, ca i = f₁ i + γa * f₂ i)
+    (hb : ∀ i ∈ T, cb i = f₁ i + γb * f₂ i)
+    (hc : ∀ i ∈ T, cc i = f₁ i + γc * f₂ i) :
+    cc = ca + (γc - γa) • ((γb - γa)⁻¹ • (cb - ca)) := by
+  classical
+  set u := (γb - γa)⁻¹ • (cb - ca) with hu
+  set u' := (γc - γa)⁻¹ • (cc - ca) with hu'
+  have hagru : ∀ i ∈ T, u i = f₂ i := by
+    intro i hi
+    have := slope_agrees_on_inter (fun h => hab h.symm) hb ha i
+      (mem_inter.mpr ⟨hi, hi⟩)
+    simpa [hu] using this
+  have hagru' : ∀ i ∈ T, u' i = f₂ i := by
+    intro i hi
+    have := slope_agrees_on_inter (fun h => hac h.symm) hc ha i
+      (mem_inter.mpr ⟨hi, hi⟩)
+    simpa [hu'] using this
+  have huC : u ∈ C := C.smul_mem _ (C.sub_mem hcb hca)
+  have hu'C : u' ∈ C := C.smul_mem _ (C.sub_mem hcc hca)
+  have hequ : u' = u := by
+    by_contra hneq
+    have hbound := hdist u' hu'C u huC hneq
+    have hagree : k ≤ (univ.filter fun i => u' i = u i).card := by
+      refine le_trans hk (card_le_card fun i hi => ?_)
+      exact mem_filter.mpr ⟨mem_univ _,
+        (hagru' i hi).trans (hagru i hi).symm⟩
+    omega
+  have hcc' : (γc - γa) • u' = cc - ca := by
+    rw [hu', smul_smul, mul_inv_cancel₀ (sub_ne_zero.mpr (Ne.symm hac)),
+      one_smul]
+  rw [← hequ, hcc']
+  abel
+
 /-! ### Translation invariance (`bridging_lemma.md` B10) -/
 
 omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
@@ -639,5 +771,6 @@ theorem cluster_of_close_zeroFree {C : Set (ι → F)} {t : ℕ}
   exact le_trans hagr this
 
 end Proxigap
+
 
 

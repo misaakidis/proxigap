@@ -36,8 +36,8 @@ definitions), PROTOCOL (soundness statements).*
 - B1/B2: N_{t+1} + L_pers (+ scalar-line automorphism) → collinear witness → (δ,α,(n+1)/q)-line decodability.
 - B3: + 680 Thm 4.22 → ε_mca ≤ (n+1)(N̄+L̄+L+1)/q at any δ.
 - Lean composite [proved, standard axioms]: `Proxigap/LineDecoding.lean` — `LineKernel` (the kernel as a named Prop) → `MCAErrorLE` with sharp B1 constants (`mcaErrorLE_of_lineKernel_sharp`; coarse form as corollary); sporadic challenge cap `card_sporChallenges_le` = dichotomy Lemma 2; B2 strengthened (`mcaBadFrac_le_of_scalar`: scalar lines ≤ 1/q unconditionally); B3-faithful `mcaErrorLE_of_lineKernel_nonscalar` (kernel only on non-degenerate lines); constant families suffice (0 ∈ C).
-- B4: distinct-challenge clusters share ≤ m₂ points; concentration regime δ < (1−ρ)/2 only (m₂ ≥ k — the interpolation floor explains the classical half-distance barrier).
-- B5: k-subset at 3 distinct challenges ⟹ one collinear family; ≤ 2 sporadic clusters per k-subset.
+- B4 [Lean: `slope_agrees_on_inter`, `card_inter_le_of_distinct_challenges`, `challenge_eq_of_two_clusters`]: distinct-challenge clusters share ≤ m₂ points; concentration regime δ < (1−ρ)/2 only (m₂ ≥ k — the interpolation floor explains the classical half-distance barrier).
+- B5 [Lean: `same_challenge_inter_le`, `collinear_of_triple`; RS instantiation via Bracket's `RSCode_agreement_le`]: k-subset at 3 distinct challenges ⟹ one collinear family; ≤ 2 sporadic clusters per k-subset.
 - B7 (domination): N_t ≥ \|Λ(𝒞, 1−t/n, f)\| for every word — cluster bound ⟹ list challenge at reduced radius. Forces the subfield-aware benchmark.
 - B8 (half-quenched moment): for every f₁, E_{f₂}[off-zero cluster count] ≤ A(t+1); B7 tight up to annealed slack for all but q^{−s} of generators; kernel = census of the exceptional generator set.
 - B9 (two-tier decomposition, any extension degree): extension-challenge clusters of base-valued lines = (base cluster) × (generator-list member), affine families; proves the subfield stratification of correction #3.
