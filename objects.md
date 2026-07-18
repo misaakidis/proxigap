@@ -92,6 +92,7 @@ definitions), PROTOCOL (soundness statements).*
 **Must prove (prize face):**
 1. Constant-rate high-band \(B_*\) at \(t=k+2\) (B22 is poly only for \(k=O(1)\)), and cosets \(W>\tau\).
 2. Persistent lists on **non-aligned** leader \(Z_v\) vs annealed (genericity census).
+   Attack plan: [notes/lit_sweep4_restricted_list_Z.md](notes/lit_sweep4_restricted_list_Z.md) (Lemmas P1–P2).
 
 **Scaffolding — demote (not the challenge):**
 closed B11–B22 edge/spectrum / bounded-\(k\) cases; aligned-\(Z\) settled branch;

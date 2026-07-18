@@ -275,4 +275,4 @@ N_t
 
 This primer does not solve the grand challenges. It isolates the single counting statement that, together with list bounds, would unlock MCA above Johnson for the codes STARKs actually use. A prize **submission** would be a peer-reviewed theorem establishing §11.3 (or another route to line decoding / \(\varepsilon_{\mathrm{mca}}\) above Johnson) — not this note alone.
 
-**How to proceed:** [Nt_attack.md](Nt_attack.md) — primary = Lemma A2 (mid-\(W\) \(N_t\)); Track B = FRI weakening if A stalls. Prize focus / demotions: [`../objects.md`](../objects.md) § Prize focus.
+**How to proceed:** [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md) (coset/MDS geometry + Track B) → [Nt_attack.md](Nt_attack.md) — primary = constant-rate high-band / \(W>\tau\); Track B = FRI weakening if A stalls. Prize focus: [`../objects.md`](../objects.md) § Prize focus.

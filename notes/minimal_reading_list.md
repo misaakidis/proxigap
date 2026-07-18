@@ -2,7 +2,8 @@
 *(external sources for the corpus; read after the two primers)*
 
 Parent index: [CORPUS.md](CORPUS.md).  
-Internal prerequisites: [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md), [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md).
+Internal prerequisites: [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md), [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md).  
+Citation neighborhood (who cites the hubs): [literature.md](literature.md).
 
 This file expands the “minimal reading list” into a usable research bibliography: **what each item is, what to learn, what to skip, and how it plugs into our program.**
 
@@ -154,8 +155,10 @@ f(4,n)=4\sin^2(\pi/n)\quad(n\text{ even, large})=4\pi^2/n^2\,(1+O(1/n^2)).
 - Definition of **admissibility** (Def 1.11) and Conjecture 1.12.
 - §1.4.3 proposal: check deployed primes by birthday collisions of random \(\ell\)-tuples.
 - Funnel from proximity gaps to additive combinatorics of subgroups.
+- **Thm 1.9:** proximity gaps past the list-decoding radius with \(o(1)\) loss need \(a\ge q/(2n)\) — PG above Johnson requires list above Johnson (same polarity as Crites–Stewart / `ListToMCA`).
+- Beyond-Johnson hardness (Thm 1.6) uses **char-2 additive subspace** domains — does **not** kill smooth \(\mu_{2^v}\) MCA; not an A2/\(N_t\) tool.
 
-**Map.** Our BabyBear birthday + CIs execute their experiment; Goldilocks hits the sampling barrier.
+**Map.** BabyBear birthday + CIs execute their admissibility experiment. Thm 1.9 supports the line-decoding reduction; do not import additive-domain hardness into the smooth-domain kernel.
 
 ---
 

@@ -6,7 +6,7 @@
 (restriction prop, commit `5d170f6`); open half is the game-form generic
 representative. Sparse-root transfer **[BREAKS]** as written (type mismatch).
 Lee–Yang upgraded to **[LITERAL]**. Levenshtein: take methods, not template.
-Namespace: MDS-coset slices live in `bridging_lemma.md` as B11–B19 — registered
+Namespace: MDS-coset slices live in `bridging_lemma.md` as B11–B21 — registered
 in `objects.md` (distinct from MCA ladder B1–B10).
 
 Problems:
@@ -133,10 +133,10 @@ second-moment and cross-channel dependence only.
    the certification-game adversary from `bridging_lemma.md`.
 3. **\(\prod\Phi\) generating function** for `mcaBadFrac` (dichotomy Lemma 3).
 4. **Levenshtein second moments** for \(N_t\) cluster-clustering.
-5. **MDS intermediate \(W\)** (B15–B19 open band).
+5. **MDS high-band \(B_*\)** (B21; open for \(W\le\tau\) at \(t=k+2\) and \(W>\tau\)).
 
 *Lit.* Deep-hole classification **[NOT FOUND]** for fiber-alignment of
-leader zero sets on \(\mu_n\).
+leader zero sets on \(\mu_n\). Full recon: [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md).
 
 *Non-edge.* Rung window vs cluster window — still two kernels (`objects.md`).
 *680.* July update — recheck section numbers before citation freeze.

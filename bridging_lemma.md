@@ -862,7 +862,8 @@ the dichotomy: the sporadic side is the cluster count on leader lines
 agreement with the base word on the adversarial zero set Z of a
 small-support leader — i.e. list decoding of RS *restricted to an
 adversarial subset of the smooth domain*, which is no longer smooth.
-Sweep #3 established that this lands in genuinely open territory:
+Sweep #3 named the open territory; sweep #4 ([`notes/lit_sweep4_restricted_list_Z.md`](notes/lit_sweep4_restricted_list_Z.md))
+regime-checks relatives and proposes the fiber-free genericity attack:
 
 > **Persistent-sector list problem.** Bound the agreement list of
 > RS[𝔽, μ_n, k] on adversarial Z ⊊ μ_n of size ≥ (1 − O(e₂/n))·n arising

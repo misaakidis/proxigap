@@ -1,7 +1,7 @@
 # Attack note: \(N_t\) — coset form + FRI weakening
 
 *2026-07-18. Operative plan after primer §11. Not a theorem.  
-Parents: [primer_approach_680.md](primer_approach_680.md), [`../bridging_lemma.md`](../bridging_lemma.md), [`../lines_above_johnson.md`](../lines_above_johnson.md), [cluster_count_Nt.md](cluster_count_Nt.md).*
+Parents: [primer_approach_680.md](primer_approach_680.md), [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md), [`../bridging_lemma.md`](../bridging_lemma.md), [`../lines_above_johnson.md`](../lines_above_johnson.md), [cluster_count_Nt.md](cluster_count_Nt.md).*
 
 **North star.** Prove (or FRI-weaken) the subfield-aware cluster bound:
 
@@ -16,9 +16,8 @@ A_B(t)=\binom{n-|Z|}{t}\,|B|^{k+1-t}.
 Band: \(\delta\in\bigl(J(\delta_{\min}),\,\delta_{\min}-\Omega(1/\log n)\bigr)\), \(t\in(k,a_0-|Z|-1]\), non-degenerate lines.  
 **Do not use** Weil / Li–Wan / deep-hole as main lemmas (\(\sqrt{q}\) vacuous past annealed cutoff at \(q=p^6\)).
 
-**Primary this week = A2 mid-\(W\).** Closed B11–B19 edge cases are demoted scaffolding.
-Canonical focus: [`../objects.md`](../objects.md) § Prize focus. Track B = explicit FRI
-weakening if A2 stalls (weaker than full MCA — say so in any draft).
+**Primary this week = A2 constant-rate high-band / \(W>\tau\).** B11–B22 scaffolding demoted
+(B22 closes bounded-\(k\) \(W=2\) only). Canonical: [`../objects.md`](../objects.md) § Prize focus.
 
 ---
 
@@ -26,7 +25,7 @@ weakening if A2 stalls (weaker than full MCA — say so in any draft).
 
 | Track | Hypothesis class | Payoff if closed | Priority this week |
 |---|---|---|---|
-| **A** — worst-case coset | All non-deg. \(f_2\) on smooth \(\mathcal L\) | MCA via B3 + 680 Thm 4.22 | **A2 mid-\(W\)** (A1+ obstructed; B11–B19 closed ≠ progress) |
+| **A** — worst-case coset | All non-deg. \(f_2\) on smooth \(\mathcal L\) | MCA via B3 + 680 Thm 4.22 | **A2** constant-rate high-band + \(W>\tau\) |
 | **B** — FRI fold lines | \(f_1=r_e\), \(f_2=r_o\) only | Line-annealed / round soundness | Parallel if A2 stalls; \(e_2\) dial done |
 
 Pivot rule: A1+ failed as B4–B5 corollary → do **not** wait on few-\(\gamma\); attack coset count (A2). Run B only as FRI fallback / fold specialize.
@@ -145,21 +144,30 @@ for \(t\ge k+3\) (B19). MDS: B15.
 
 | Item | Status |
 |---|---|
-| B11–B13, B14.a–b, B14.i, B15–B19 | **[THEOREM]** |
-| Intermediate \(W\in[2,d-2]\) low weights past cutoff | **[OPEN]** — true remaining kernel |
+| B11–B22 | **[THEOREM]** (B22: \(W=2\Rightarrow N_{k+2}\le 1+\binom{n-2}{k-1}\)) |
+| Constant-rate high-band; \(W>\tau\) | **[OPEN]** — true remaining kernel |
 | A3 / B1 | open |
 
-**Next:** bound \(B_{\le d-2}\) on intermediate MDS cosets (or FRI-specialize); Lean optional.
+**Next:** upgrade B22 to \(n^{O(1)}\) at \(\rho=\Theta(1)\), or attack \(W>\tau\); FRI-specialize uses B22 as-is for small \(k\).
+
+### A.2.4 Census / B22 log (2026-07-18)
+
+Scripts: `midW_coset_census.py`, `leader_genericity_census.py`, `verify_B21.py`, `verify_B22.py`.
+
+**B22:** proved \(B_{d-2}\le\binom{n-2}{k-1}\) for \(W=2\); verified on \((13,8,1)\),(17,8,2),(19,9,2).
+Empiric \(B_{d-2}\le 3\) ≪ binomial. Closes annealed-edge \(W=2\) for **bounded \(k\)** only.
 
 ### This week (A)
 
-1. ~~B11–B19 structure~~ **done** (\(W=1\) and \(W\ge d-1\) closed at \(t\ge k+2\)).
-2. **Next:** intermediate \(W\) quenched poly bound.
-3. Lean: B11–B13, B14.i, B15, B17.
+1. ~~B21–B22~~ **done** (spectrum + bounded-\(k\) high band).
+2. **Next:** constant-rate high-band or \(W>\tau\).
+3. Track B may cite B22 directly for fold lines with small \(k\).
 
 ---
 
 ## Track B — FRI / crypto weakening
+
+*Pedagogy / why this is legitimate:* [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md) §7.
 
 ### B.0 Restriction
 
@@ -234,7 +242,7 @@ parent (r_e, r_o) --γ--> clusters
 |---|---|
 | A1+ via new ingredient | Pivot effort to list-at-\(1-t/n\) on those words; MCA package via B3 |
 | A1+ obstructed (done: B4–B5 alone) | Documented §A.1; primary → A2 mid-\(W\) |
-| A2.a / B11–B19 edge slices proved (done) | **Demoted scaffolding**; do not chase more edges |
+| A2.a / B11–B21 spectrum slices proved (done) | **Demoted scaffolding**; open = high-band \(B_*\) + \(W>\tau\) |
 | Mid-\(W\) \(N_t\) / A2 closed | Draft MCA package via B3 + 680 Thm 4.22 |
 | A2 stalls; B1 fold-line closed | Draft **FRI-weakened** note (say so explicitly) |
 | Leader-genericity census: non-aligned \(Z_v\) annealed | Closes primary persistent half |
@@ -263,6 +271,7 @@ parent (r_e, r_o) --γ--> clusters
 | Definitions / dichotomy | `../dichotomy_lemma.md` |
 | B1–B7 bridge, \(e_2\), domination | `../bridging_lemma.md` |
 | Conjecture statement | `primer_approach_680.md` §11.3 |
+| Coset / MDS / Track B primer | `coset_Nt_geometry_primer.md` |
 | Lit dead ends | `cluster_count_Nt.md` |
 | Experiments | `../experiments/cluster_census.py`, `../experiments/two_tier_census.py` |
 | Descent scaffolding | `descent_certificate_roadmap.md` |

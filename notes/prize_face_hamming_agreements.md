@@ -138,6 +138,7 @@ satisfies \(\lvert S_{f,c}\rvert\ge(1-\delta)n\). Counting such \(c\) is \(\lver
    - **admissibility** Def 1.11 + Conj 1.12 as the combinatorial unlock past their unconditional range;  
    - Thm 1.9: tiny CA error forces \(\lvert\Lambda\rvert<\lvert\mathbb{F}\rvert\).  
 5. **GCXK25** (cited ABF Thm 5.1): \(\lvert\Lambda(\mathcal{C},\delta)\rvert\le L\) ⇒ MCA at radius \(1-\sqrt{1-\delta}+\eta\) with error \(O(L^2 n/(\eta\lvert\mathbb{F}\rvert))\) — **square-root proximity loss**.  
+5b. **GYXK26** (arXiv [2607.10572](https://arxiv.org/abs/2607.10572)): converse direction — list-decoding *counterexamples* ⇒ \(\varepsilon_{\mathrm{MCA}}\) lower bounds on a related code (≤1 evaluation point changed for RS/AG). Lean: `Proxigap.ListToMCA` (`mcaErrorGE_of_rs_append_spread`, `exists_mcaErrorGE_of_rs_puncture_append`). Does **not** by itself pin prize \(\varepsilon_{\mathrm{mca}}\) for a fixed smooth \(\mathcal{L}\).  
 6. **Random evaluation domains** list-decode to capacity [AGL24] — **not** smooth FFT domains.
 
 ### 3.2 Negative (lower bounds on \(\lvert\Lambda\rvert\) / force δ\* down)
