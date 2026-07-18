@@ -179,6 +179,24 @@ p = 97, where a scalar line forces G_max = 97 > bound = 1 and the witness
 interpolated from a degenerate subset covers 97/97 challenges —
 `experiments/verify_bridging.py`.)
 
+Two further lemmas shrink the domain on which the cluster hypothesis is
+needed at all (`bridging_lemma.md` B4–B6) [proved]. **Slope extraction:**
+two clusters at distinct challenges γ₁ ≠ γ₂ force the codeword
+(c₁−c₂)/(γ₁−γ₂) to agree with f₂ on S₁∩S₂; writing m₂ for the maximal
+codeword agreement of f₂ (a coset invariant), it follows that if
+2t − (n−|Z|) > m₂ then **all t-clusters lie at a single challenge** — and
+the line is (δ, α, (n+1)/q)-line-decodable with α = (n·L_pers + 2)/q, no
+cluster hypothesis, the sharp threshold witnessed by an explicit
+construction. **Triple rigidity:** a k-subset lying in cluster sets at
+three distinct challenges forces those clusters onto one affine family
+(the slopes agree with f₂ on k points, hence coincide); so sporadic
+clusters are provably anti-structured, each k-subset touching at most two
+of them. Since cluster structure is invariant under codeword translation
+of either generator, a line's difficulty depends only on the two cosets,
+and every non-degenerate line is either **far-generator**
+(m₂ + |Z| ≲ n(1−2δ): fully handled, cluster count dissolved into list
+quantities) or **near-generator** (the remaining open case, §7).
+
 Theorem B3 is the note's pivot, so we spell out what it says in the
 lecture's terms. The relation theorem was the last step of the ladder; B3
 supplies the missing penultimate step at any δ. Its inputs are exactly:
@@ -243,18 +261,30 @@ constant ≈ 0.68 calibrated at the audited point [conj].
 
 ## 7. The open problem
 
-**Cluster count for smooth-domain RS lines.** Let 𝒞 = RS[𝔽,ℒ,k], ℒ smooth,
-δ ∈ (J(δ_min(𝒞)), δ_min(𝒞) − Ω(1/log n)), a₀ = ⌈(1−δ)n⌉. For lines with
-f₂ ∉ 𝔽·f₁ and t in the window (k, a₀−|Z|−1], show
+**Cluster count for near-generator smooth-domain RS lines.** Let
+𝒞 = RS[𝔽,ℒ,k], ℒ smooth, δ ∈ (J(δ_min(𝒞)), δ_min(𝒞) − Ω(1/log n)),
+a₀ = ⌈(1−δ)n⌉. For lines with f₂ ∉ 𝔽·f₁ and t in the window
+(k, a₀−|Z|−1], show
 
   N_t ≤ poly(n) · max(1, C(n−|Z|, t)·q^{k+1−t}).
 
-The window's ends are provably necessary: for t ≤ k interpolation gives
-N_t ≥ q^{k−t}; for t above the Johnson agreement the per-challenge lists
-are O(1) but the union over challenges reinstates a q-factor, and for
-θ > |Z| the persistent class is empty (Theorem 1), fixing the upper limit.
+By the concentration lemma (B4) this is **already proved whenever the
+generator is far from the code** — m₂ + |Z| ≲ n(1−2δ), where m₂ is f₂'s
+maximal codeword agreement — since then all clusters share one challenge
+and the count is a list quantity. After coset normalization, the open case
+is exactly: **lines whose generator is a low-weight coset representative**,
+wt(f₂ + 𝒞) ≲ 2δn — for FRI, committed words whose odd part is nearly a
+codeword, i.e. the same proximity question one fold down, inviting an
+induction along the tower with B4 as the per-level engine. The window's
+ends are provably necessary: for t ≤ k interpolation gives N_t ≥ q^{k−t};
+for t above the Johnson agreement the union over challenges reinstates a
+q-factor; and for θ > |Z| the persistent class is empty (Theorem 1).
 Degenerate lines are excluded because Lemma B2 handles them (their
-q-scaling cluster count is real, and harmless). By Theorem B3, this bound
+q-scaling cluster count is real, and harmless). Triple rigidity (B5)
+constrains whatever survives: sporadic clusters at three distinct
+challenges sharing k points collapse into the collinear class, so any
+counterexample population must be an almost-design of pairwise-scattered
+sets — the census found none. By Theorem B3, this bound
 with the list grand challenge at δ + t/n yields the MCA grand challenge's
 conclusion at δ, up to the (n+1)/q factors displayed there.
 

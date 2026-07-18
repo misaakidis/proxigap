@@ -104,6 +104,90 @@ for the stronger statement N̄ ≪ L̄. (iii) The lemma is code-agnostic; RS
 enters only through the census evidence and through where the window
 t ∈ (k, a₀−|Z|−1] is non-empty.
 
+## Lemma B4 (slope extraction; cluster concentration) [THEOREM, elementary]
+
+Let m₂ := max_{u∈𝒞} agr(f₂, u) — an invariant of f₂'s coset, since the
+maximizer shifts with any codeword translation.
+
+(i) *(Slope extraction.)* If (c₁, γ₁, S₁) and (c₂, γ₂, S₂) are clusters at
+distinct challenges (S_i ⊆ ℒ∖Z the sporadic agreement sets, |S_i| ≥ t),
+then u := (γ₁−γ₂)⁻¹(c₁−c₂) ∈ 𝒞 agrees with f₂ on all of S₁∩S₂; hence
+|S₁∩S₂| ≤ m₂, and since |S₁∩S₂| ≥ 2t − (n−|Z|), two distinct-challenge
+t-clusters force m₂ ≥ 2t − (n−|Z|).
+
+(ii) *(Concentration.)* If 2t − (n−|Z|) > m₂, every cluster of size ≥ t
+lies at a single challenge γ*, and N_t ≤ |Λ(𝒞, 1−t/n, f₁+γ*·f₂)| — a list
+quantity.
+
+(iii) *(Line decodability with no cluster hypothesis.)* If t ≤ a₀−1 and
+2(t+1) − (n−|Z|) > m₂, the line is (δ, α, (n+1)/q)-line-decodable with
+α = (n·L_pers(a₀−t) + 2)/q. At the top of the window (t = a₀−|Z|−1) the
+condition reads m₂ + |Z| < 2a₀ − n − O(1) ≈ n(1−2δ).
+
+*Proof.* (i) On S₁∩S₂: c₁ = f₁+γ₁f₂ and c₂ = f₁+γ₂f₂, so c₁−c₂ =
+(γ₁−γ₂)f₂ there; u is a codeword by linearity. (ii) is (i) applied
+pairwise. (iii) rerun B1's proof: a non-persistent codeword serves a
+challenge only via a (t+1)-cluster, and by (ii) all such clusters share one
+γ*; so G∖{γ*} is served by the persistent class, and if no codeword serves
+n+1 challenges (constant family — a legitimate witness), |G| ≤
+n·L_pers(a₀−t) + 1. ∎
+
+*Sharpness.* The threshold constant cannot be improved: whenever
+m₂ ≥ 2t − (n−|Z|), take f₂ agreeing with a codeword u on a set of that
+size and plant c₁, c₂ = c₁ − (γ₁−γ₂)u; the verification script's
+construction realizes this and — instructively — the planted pair
+spontaneously extends to a full collinear family covering every challenge,
+i.e. above the threshold the only way to populate many challenges is the
+Inv class, as B5 predicts.
+
+## Lemma B5 (triple rigidity) [THEOREM, elementary]
+
+(i) Two distinct clusters at the same challenge share at most k−1 points
+(degree-<k polynomials agreeing on k points are equal).
+
+(ii) If a k-subset T ⊆ ℒ∖Z lies in cluster sets at three (or more)
+pairwise-distinct challenges, then all clusters containing T at distinct
+challenges belong to one affine family c = u₀ + γ·u, where u agrees with
+f₂ on T: the slopes u₁ⱼ all agree with f₂ on T, hence with each other on
+k points, hence are equal as codewords.
+
+(iii) Consequently each k-subset of ℒ∖Z lies in at most one cluster per
+challenge, and in clusters at more than two distinct challenges only
+within a single family. Double counting gives the unconditional (but
+exponentially lossy in the mid-window) family-free bound
+N_t ≤ 2·C(n−|Z|, k)/C(t, k).
+
+## Corollary B6 (the line dichotomy; the open problem narrowed)
+
+The cluster structure of a line is invariant under codeword translation
+(f₁, f₂) ↦ (f₁−w, f₂−v), c ↦ c−w−γv, which preserves all agreement sets
+pointwise; so a line's difficulty is a function of the two cosets only.
+Every line with f₂ ∉ 𝔽·f₁ then falls into one of two cases:
+
+- **Far generator** (m₂ + |Z| < n(1−2δ) − O(1)): Lemma B4(iii) applies —
+  line decodability with α = (n·L_pers + 2)/q, and the cluster count
+  dissolves into list quantities. No open input beyond the list challenge.
+- **Near generator** (m₂ + |Z| ≥ n(1−2δ) − O(1)): translating f₂ to a
+  minimal-weight coset leader e (wt(e) = n − m₂) gives an equivalent line
+  whose zero set has size m₂ and whose sporadic domain has size n − m₂ ≲
+  2δn + |Z|. The cluster problem for such lines — generator coset-close to
+  the code, pressure concentrated in the persistent/restricted-domain
+  sector — is the remaining open case.
+
+The open problem of `dichotomy_lemma.md` §6 / the draft note §7 therefore
+narrows: **the cluster bound is needed only for lines whose generator's
+coset weight is below ≈ 2δn**, i.e. whose generator is (≈2δ)-close to the
+code. For FRI lines (f₂ = r_o), the hard case is exactly a committed word
+whose odd part is itself nearly a codeword — a proximity statement one
+fold down, which is the recursive shape the descent program anticipates:
+the natural attack is induction along the tower with B4 as the per-level
+engine, the base exhaustible.
+
+Verification: `experiments/verify_concentration.py` — all 17³ codewords at
+p = 17: slope/cap on ~12000 distinct-challenge pairs, concentration
+wherever applicable, tightness construction, and triple rigidity fired on
+hundreds of k-subsets at ≥ 3 challenges, all collinear as predicted.
+
 ## What this does and does not establish
 
 It establishes: the chain
