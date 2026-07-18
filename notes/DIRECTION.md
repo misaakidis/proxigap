@@ -31,11 +31,11 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — price \(\mathbb E[T]\sim 96/p\), then Weil on N1.**
-   §16–§17 CLOSED (dictionary + weight-matching lemma). §18
-   **correction** [FACT-C]: N2 does **not** pay live pairs at \(p^{-2}\)
-   (λ=0 discard); operative main term is \(N_1/p\) only. Next:
-   character-sum error on the 96; lift \(N_1\) beyond the toy.
+1. **Primary — prove \(a(p)=0\) for all large \(p\), or ship almost-all-\(f\).**
+   §25 [FACT-C]: A-live2 vanishes at \(p\in\{673,769\}\); then
+   \(N_1(32)=6528=N_{1,4}\) exactly and \(\mathbb E[T]\sim6528/p\to0\).
+   Residual Boolean for one-mid A-live2 still OPEN. Next: all-\(p\)
+   vanishing proof, or Markov almost-all at the lift with the freeze.
 
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);

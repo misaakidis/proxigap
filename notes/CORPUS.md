@@ -3,6 +3,8 @@
 Index of notes, primers, verification code, and Lean modules for understanding the Proximity Prize arithmetic program (smooth-domain RS, \(\mu_s\), two-fluid / REM transfer, STARK-prime admissibility).
 
 **Start here if new:** [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) → [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) → [minimal_reading_list.md](minimal_reading_list.md) → [proximity_prize_report.md](proximity_prize_report.md).  
+**MCA→\(N_t\) approach (680 language):** [primer_approach_680.md](primer_approach_680.md).  
+**\(N_t\) attack plan (coset + FRI tracks):** [Nt_attack.md](Nt_attack.md).  
 **First-principles derivation (energy identity → gas averages):** [first_principles_accidental_energy.md](first_principles_accidental_energy.md).  
 **Face of the contribution:** condensate/gas split → resonance census + ideal privacy; exponent ladders are scaffolding (§A of the submission).
 
@@ -41,6 +43,12 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [linkA_quenched_transfer.md](linkA_quenched_transfer.md) | **Link A working note** — quenched transfer; Mixed/Quarter LA; stratification; Cond recursion; T1 precise + Lean sketch |
 | [lit_verify_resonance_privacy.md](lit_verify_resonance_privacy.md) | Lit verify Q1–Q6: Bass/Ennola, house≤4 gap, Weber \(h^+\), BCZ privacy mirror, 2-param Zsigmondy absence |
 | [literature.md](literature.md) | **Citation neighborhood** — reverse-cite map of BCIKS/CS/KKH/ABF hubs; ranked by Proxigap interest; graph gap [NOT FOUND] |
+| [ethereum_fri_pcs.md](ethereum_fri_pcs.md) | **Ethereum ↔ Proxigap** — FRI/RS prover PCS only; design knobs |
+| [cluster_count_Nt.md](cluster_count_Nt.md) | Lit sweep Q1–Q5: cluster count \(N_t\) / RS+one-row coset weights; [BREAKS]/[NOT FOUND] |
+| [lit_sweep3_mixed_coset_subset.md](lit_sweep3_mixed_coset_subset.md) | Lit sweep #3: mixed ensembles (B8), coset-leader normalization (B10), subset-restricted RS (persistent sector); Q3 synthesis = new open problem |
+| [inspiration_cross_domain.md](inspiration_cross_domain.md) | Cross-domain analogues for \(N_t\) + persistent sector (sparse zeros, Levenshtein, spiked models) |
+| [primer_approach_680.md](primer_approach_680.md) | **Textbook primer** — 680 language from RS/MCA to \(N_t\) reduction (self-contained) |
+| [Nt_attack.md](Nt_attack.md) | **Operative attack** — Track A coset lemmas A1–A3; Track B FRI B1–B3; kill/success criteria |
 | [proximity_prize_session_archive.md](proximity_prize_session_archive.md) | Append-only lab notebook (derivations, retractions, chronology) |
 | [proximity_prize_note.md](proximity_prize_note.md) | Earlier compact note (partially superseded by report) |
 | [rs-list-decoding-smooth-domains-notes.md](rs-list-decoding-smooth-domains-notes.md) | Broader RS / smooth-domain list-decoding notes |
@@ -94,7 +102,11 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_live_pair_signs.py](verify_live_pair_signs.py) | Exact N1 Boolean dictionary (AP3+weights / opposite-cell+pairings) = codim-1 [FACT-C] |
 | [verify_live_pair_codim.py](verify_live_pair_codim.py) | Cell-sum probes: continuous pairing ↛ cd=1; finite cut = pred [FACT-C] |
 | [verify_live_pair_lemma.py](verify_live_pair_lemma.py) | Weight-matching lemma: \(\ker\rho=y\wedge y^3\); cd=1 iff \(\langle v,W\rangle=0\) [DERIV] |
-| [verify_live_pair_price.py](verify_live_pair_price.py) | Live price: N2 \(\lambda\equiv0\) on \(V\cap\mathrm{col}(A)\); \(\mathbb E[T]\sim96/p\) [FACT-C] |
+| [verify_live_pair_weil.py](verify_live_pair_weil.py) | Exact N1 live rate \((p-1)/p^2\); λ linear on fiber plane; no Weil at toy [FACT-C] |
+| [verify_live_pair_blocks.py](verify_live_pair_blocks.py) | 24 N1 blocks share fiber normals; \(\{E,-E\}\times\{\sigma,-\sigma\}\) [FACT-C] |
+| [verify_live_pair_lift32_cover.py](verify_live_pair_lift32_cover.py) | N1(32) cover A∪B∪C: 70560 geos, recall 1, bound \(N_1\le1.13\cdot10^6\) [FACT-C] |
+| [verify_live_pair_lift32_signs.py](verify_live_pair_lift32_signs.py) | N1(32) live-geo A4∪B4∪C: \(N_{1,4}=6528\); live2 residual [FACT-C] |
+| [verify_live_pair_Alive2.py](verify_live_pair_Alive2.py) | A-live2 census: \(a(p)\to0\); empty at \(p\ge673\) ⇒ \(N_1=6528\) [FACT-C] |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -171,4 +183,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: §18 pricing correction — live pairs ~ \(96/p\); N2 is λ=0 junk [FACT-C].*
+*Last updated: §25 A-live2 vanishes at \(p\ge673\); \(N_1(32)=6528\) freeze. Next: all-\(p\) vanishing or almost-all Markov.*

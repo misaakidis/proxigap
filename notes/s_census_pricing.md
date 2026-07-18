@@ -746,14 +746,241 @@ surviving flat lies in \(\{\lambda=0\}\), discarded by
 `solve_atom_config`. On N1, \(\dim(V\cap\mathrm{col}(A))=3\) with a
 \(1-O(1/p)\) live fraction, so fiber rate \(=p^{3}/p^{4}=1/p\).
 
-**Corrected main term [DERIV].**
-\[
-\mathbb E_f[T]\;\sim\;\frac{N_1}{p}=\frac{96}{p}.
-\]
-The §14 shape \(N_1/p+N_2/p^{2}\) priced \(\lambda{=}0\) solutions and is
-obsolete for live pairs.
+**Corrected main term [DERIV].** Leading order \(96/p\); exact toy
+formula in §19: \(96(p-1)/p^2\).
 
-**Next.** Weil / character-sum error on the N1 dictionary only; lift
-\(N_1(n,m,s_0)\) beyond the toy.
+**Next.** See §19 (exact rate; no Weil at toy).
+
+## 19. Exact N1 rate — no Weil error at the toy
+
+**PREDICTIONS (before `verify_live_pair_weil.py`).**
+1. **P1.** Each N1 config has fiber consistency \(H=\{f:\langle a,f\rangle=0\}\)
+   (linear hyperplane from \(\mathrm{rank}(UB)=1\)).
+2. **P2.** On \(H\), the solved \(\lambda\) is a homogeneous linear form
+   \(\langle\ell,f\rangle\) nontrivial on \(H\).
+3. **P3.** Live set \(=H\setminus\{\lambda=0\}\) has size \(p^3-p^2\), rate
+   \((p-1)/p^2\). Total
+   \(\mathbb E[\#\mathrm{atom\text{-}hits}]=96(p-1)/p^2=96/p-96/p^2\).
+4. **P4.** Holds at \(p\in\{97,193,641\}\).
+
+**RESULTS [FACT-C]: P1–P4 HOLD** (`verify_live_pair_weil.py`).
+All 96 configs admit a linear \(\lambda\) fit with \(c_0=0\) and
+\((\ell\bmod a)\ne0\).
+
+**Consequence.** At this toy there is **no** character-sum / Weil error
+in the first moment of atom hits: the indicator is the difference of two
+linear conditions. The \(O(p^{-3/2})\) placeholder was unnecessary.
+
+**Corrected exact main term [DERIV].**
+\[
+\mathbb E_f[\#\mathrm{atom\text{-}hits}]
+=96\cdot\frac{p-1}{p^2}
+=\frac{96}{p}-\frac{96}{p^2}.
+\]
+
+**Next.** (i) atom-hits vs distinct \((q_0,q_1)\) pairs (collision);
+(ii) second moment \(\mathbb E[T^2]\); (iii) lift \(N_1(n,m,s_0)\) beyond
+the toy \((16,8,4)\).
+
+## 20. Second moment — antipodal blocks of 4
+
+**PREDICTIONS (before `verify_live_pair_T2.py`).**
+1. **P1.** \(T\in\{0,4\}\) always.
+2. **P2.** Hits = antipodal \(\{E,-E\}\), each with complementary signs
+   \(\{\sigma,-\sigma\}\) (2+2).
+3. **P3.** \(\mathbb E[T^2]=4\,\mathbb E[T]=384(p-1)/p^2\).
+4. **P4.** 12 antipodal cofire orbits (\(=96/8\)).
+
+**RESULTS [FACT-C]** (`verify_live_pair_T2.py`, \(p\in\{97,193,641\}\)).
+P1–P2 HOLD; \(T\in\{0,4\}\); active count \(\in\{0,2\}\); geometry hit
+size always 2; cofiring \(E\)-pairs are antipodal. Hence P3 holds
+conditionally on the §19 mean. Atom hits coincide with distinct pairs
+at this density (no collision in §19 spot-check).
+
+**Almost-all consequence.** Markov:
+\(\mathbb P(T\ge 1)=\mathbb E[T]/4=24(p-1)/p^2\to0\).
+Concentration is better than independent Bernoulli: the 96 indicators
+collapse to 12 binary block indicators.
+
+**Next.** See §21 (antipodal normals + n=32 lift).
+
+## 21. Antipodals share normals; n=32 lift probe
+
+### A. Block normals — PREDICTIONS / RESULTS (`verify_live_pair_blocks.py`)
+
+1. **P1.** 96 N1 configs → 24 blocks of 4, one shared fiber normal each.
+2. **P2.** Block \(=\{E,-E\}\times\{\sigma,-\sigma\}\).
+3. **P3.** Same at \(p\in\{97,193,641\}\).
+
+**RESULTS [FACT-C]: P1–P3 HOLD.** Sign transport \(E\to-E\) is not
+global keep/flip [OPEN as closed form]; the block partition is enough
+for \(\mathbb E[T^2]=4\mathbb E[T]\).
+
+### B. Lift to \(n{=}32\) — PREDICTIONS / RESULTS (`verify_live_pair_lift32.py`)
+
+Atom: \(m{=}16\), \(\mathrm{agr}^{(2)}{=}7\), \(s_0{=}4\), unknowns \(9\),
+excess \(2\), fiber cells \(8\), \(N_{\mathrm{cfg}}\approx2.31\cdot10^7\).
+
+1. **P1.** Design rank \(=9\) a.s.
+2. **P2.** Fiber-codim \(\in\{1,2\}\) with positive cd-1 mass.
+3. **P3.** cd-1 fraction \(p\)-independent.
+4. **P4.** Record \(\widehat N_1\) and \(\widehat{\mathbb E}[T]\sim\widehat N_1(p-1)/p^2\).
+
+**RESULTS [FACT-C]:**
+
+| \(p\) | \(n_{\mathrm{samp}}\) | frac cd1 | \(\widehat N_1\) | \(\widehat{\mathbb E}[T]\) |
+|---|---:|---:|---:|---:|
+| 97 | 20000 | \(4.5\cdot10^{-4}\) | \(1.04\cdot10^4\) | \(\sim106\) |
+| 193 | 15000 | \(4.0\cdot10^{-4}\) | \(9.2\cdot10^3\) | \(\sim48\) |
+| 641 | 10000 | \(2.0\cdot10^{-4}\) | \(4.6\cdot10^3\) | \(\sim7\) |
+
+P1 HOLD. P2 HOLD. P3 **PARTIAL** (same order, mild \(p\)-drift).
+If \(\widehat N_1=O(10^4)\) stays \(p\)-bounded, then
+\(\mathbb E[T]\sim N_1/p\to0\) at cryptographic \(p\) — almost-all
+survives the lift *in scale*. Full N1 dictionary at \(n{=}32\) OPEN.
+
+**Next.** See §22 (live rate + omit-mate).
+
+## 22. n=32 N1 are live at rate \(1/p\); omit-mate necessary
+
+**PREDICTIONS (before `verify_live_pair_lift32_rate.py`).**
+1. **P1.** Sampled cd-1 configs have ambient live rate \(\approx 1/p\).
+2. **P2.** No λ≡0-dead among cd-1 (unlike toy N2).
+3. **P3.** Every N1 omits **exactly one** antipode of an \(E\)-point.
+4. **P4.** \(E\) always has a cell doubleton (occupancy starts with 2).
+
+**RESULTS [FACT-C]** (\(p\in\{97,193,641\}\)):
+- On the consistency flat, \(\lambda\neq0\) fraction \(\approx1-1/p\) (all
+  tested cd-1 are live-capable).
+- Ambient live mean \(\approx1/p\).
+- omit-mate count \(=1\) on every sample.
+- \(E\)-occupancy types: \((2,1^5)\), \((2,2,1^3)\), \((2^3,1)\) only.
+
+**Pricing correction at lift.** §21 \(\widehat N_1\) counted all cd-1;
+all of them appear live, so
+\[
+\mathbb E[T]\;\sim\;\widehat N_1/p\;\approx\;10^{3\text{–}4}/p
+\]
+still \(\to0\) at cryptographic \(p\). The omit-mate=1 constraint is a
+dictionary seed for bounding \(N_1(32)\).
+
+**Next.** Enumerate/bound configs with omit-mate=1 and a cell doubleton
+in \(E\); prove they are exactly the cd-1 set (or an \(O(1)\) cover);
+close antipodal sign transport on the toy.
+
+## 23. Geometric cover \(A\cup B\cup C\) for \(N_1(32)\)
+
+**Raw seed** (omit-mate\(=1\)): \(267680\) geos \(\times16=4.28\cdot10^6\)
+configs; precision \(\sim0.3\%\).
+
+**Refined cover** (cell-occupancy; sign-free; \(p\)-independent):
+
+| pat | \(E\)-occ | \(\#\)dbl | \(\Sigma\) fill | \(\lvert\mathrm{geo}\rvert\) |
+|---|---|---:|---|---:|
+| A | \((2,1^5)\) | 1 | 4 singletons | 26880 |
+| B | \((2,2,1^3)\) | 2 | 1 full + 2 sing | 40320 |
+| C | \((2^3,1)\) | 3 | 2 full | 3360 |
+
+Total \(70560\) geos, \(\le1\,128\,960\) configs.
+
+**PREDICTIONS / RESULTS** (`verify_live_pair_lift32_cover.py`) [FACT-C]:
+1. Geo counts identical at \(p=97,193\).
+2. Recall of \(A\cup B\cup C\) on sampled N1 is \(1\) at
+   \(p\in\{97,193,641\}\).
+3. Pattern precisions \(\sim1\text{–}2.5\%\); stratified
+   \(\widehat N_1\sim1.5\cdot10^4\) (matches §21).
+
+**Theorem-shaped bound [DERIV from cover].**
+\[
+N_1(32,16,4)\;\le\;16\cdot70560=1128960.
+\]
+Hence \(\mathbb E[T]\le 1128960\cdot O(1/p)\). At cryptographic \(p\) this
+is already \(o(1)\); sharpening needs the sign cut (toy had \(4/16\)).
+
+**Next.** §24 (live-geo A4∪B4∪C; \(N_{1,4}=6528\)).
+
+## 24. Live-geo dictionary on \(A\cup B\cup C\); exact \(N_{1,4}\)
+
+Omit point \(\mathrm{om}\) (unique mate of an \(E\)-point). Cell
+\(\mathrm{omit}_c=\mathrm{om}^2\). A **mid-pair** of \(\Sigma\)-points
+\(\{y_a,y_b\}\) means \(y_a\cdot y_b=\mathrm{om}^2\) (hence
+\(\mathrm{omit}_c^2=y_a^2\cdot y_b^2\)).
+
+### Closed \(n_{\mathrm{good}}=4\) strata [FACT-C]
+(`verify_live_pair_lift32_signs.py`)
+
+| stratum | live-geo predicate | \(\lvert\mathrm{geo}\rvert\) | \(N_1\) |
+|---|---|---:|---:|
+| C | \(\mathrm{omit}_c^2=s_0 s_1\) and \((s_0/s_1)^4=1\) | 480 | 1920 |
+| A4 | \(\Sigma\) partitions into **two** mid-pairs | 576 | 2304 |
+| B4 | full cell \(=-\mathrm{omit}_c\); sings form one mid-pair | 576 | 2304 |
+
+\[
+N_{1,4}\;=\;6528\qquad(p\text{-independent at }p\in\{97,193,641\}).
+\]
+On every such geo, exactly \(4\) of \(16\) signs have fiber-codim \(1\).
+
+### Residual \(n_{\mathrm{good}}=2\) [FACT-C counts; Boolean OPEN]
+
+| \(p\) | A live2 | B live2 | \(N_1\) total | \(N_1-N_{1,4}\) |
+|---:|---:|---:|---:|---:|
+| 97 | 1632 | 1920 | 13632 | 7104 |
+| 193 | 672 | 768 | 9408 | 2880 |
+| 641 | 192 | 0 | 6912 | 384 |
+
+Live2 collapses with \(p\) (B residual already \(0\) at \(641\));
+asymptotic candidate \(N_1\to N_{1,4}=6528\). Pricing
+\(\mathbb E[T]\sim N_1/p\) is then \(\le O(10^4)/p\to0\).
+
+**Next.** Bound/close the remaining A-live2 (or prove \(o(p)\));
+optional sign-flat description inside A4/B4/C.
+
+## 25. A-live2 collapse — PREDICTIONS
+(before `verify_live_pair_Alive2.py`)
+
+§24 “A live2” column is **geo** count (each geo contributes 2
+configs). So A-live2 configs \(=2\cdot(\textrm{table})\) and
+\(a(p):=(\#\textrm{A-live2 configs})/96\) gives
+\(a(97)=34\), \(a(193)=14\), \(a(641)=4\).
+
+1. **P1.** A-live2 configs \(=96\cdot a(p)\) with \(a(p)\in\mathbb Z_{\ge0}\)
+   at every tested \(p\) (\(32\mid p-1\)).
+2. **P2.** At \(p{=}257\), \(4<a(p)<14\) (strict decay between 193 and 641).
+3. **P3.** At \(p{=}673\), \(a(p)=0\) (6e5 random hunt found no A-live2).
+4. **P4.** \(A4{=}576\) unchanged.
+5. **P5.** A-live2 geos split by mid-edge count; the zero-mid subtype
+   shrinks faster than the one-mid subtype.
+
+**RESULTS (`verify_live_pair_Alive2.py`, 2026-07-18) [FACT-C]: P1–P5
+HOLD; P3 is the headline — residual vanishes.**
+
+| \(p\) | \(a(p)\) | A-live2 configs | A2 mid-edge geos \(\{0{:}1\}\) | \(A4\) |
+|---|---:|---:|---|---:|
+| 97 | 34 | 3264 | \(1152{:}480\) | 576 |
+| 193 | 14 | 1344 | \(576{:}96\) | 576 |
+| 257 | 10 | 960 | \(192{:}288\) | 576 |
+| 641 | 4 | 384 | \(0{:}192\) | 576 |
+| 673 | **0** | **0** | — | 576 |
+| 769 | **0** | **0** | — | 576 |
+
+At \(p\ge673\) (tested), \(N_1(32)=N_{1,4}=6528\) exactly.
+Zero-mid A-live2 is already dead by \(p{=}641\); one-mid dies by \(673\).
+
+**Pricing freeze [DERIV].** For cryptographic \(p\) with \(32\mid p-1\) and
+\(p\ge673\),
+\[
+\mathbb E[T]\;\sim\;\frac{6528}{p}\;\to\;0.
+\]
+(Toy exact form was \(96(p-1)/p^{2}\); lift uses the leading \(N_1/p\) with
+live fraction \(1-O(1/p)\) as in §22.)
+
+**Still OPEN.** Closed Boolean for the one-mid A-live2 stratum (why
+\(a(p)\in\{34,14,10,4,0,\ldots\}\)); proof that \(a(p)=0\) for all
+\(p\ge673\), not just the two tested primes.
+
+**Next.** Prove \(a(p)=0\) for all large \(p\), or accept empirical freeze
+and move to almost-all-\(f\) Markov at the lift.
+
+
 
 
