@@ -26,7 +26,6 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [prize_face_hamming_agreements.md](prize_face_hamming_agreements.md) | **Prize-face briefing** — formal \(\lvert\Lambda\rvert\) / MCA statement, reduction tree to μ_s / A.5.3\*\*, missing links, attack lemmas PF.1–PF.6 |
 | [core_object.md](core_object.md) | **Canonical object statement** (post-review): max-fiber problem for truncated symmetric maps on μ_{2^v}-subsets; polarity map (spread vs fiber); corrected citations |
 | [s_census_pricing.md](s_census_pricing.md) | **S-sector pricing**; live-pair \(p^{-2}\) FAIL → fiber-codim split \(N_1{=}96\), \(N_2{=}4384\) [FACT-C] |
-| [verify_live_pair_delta.py](verify_live_pair_delta.py) | \(\delta_{\mathrm{eff}}\) FAIL + fiber_codim: \(N_1/p+N_2/p^2\) explains \(\mathbb E[T]\) |
 | [audit_rsmca_unsafe.md](audit_rsmca_unsafe.md) | Partial audit of rs-mca unsafe staircase: collision-pricing layer PASS (margins reproduced ±5 bits); conversion layer still pending |
 | [rung_theorem.md](rung_theorem.md) | **Rung Theorem** [THEOREM] — two-word descent identity, proof, E-type lemma, enumerator scope (\(m\le5\)), Lean sketch |
 | [merge_lemma_CA_line.md](merge_lemma_CA_line.md) | Merge Lemma CA/line variants [DERIV] — pencil per slope; evenness of both words; Paper C ledger separation |
