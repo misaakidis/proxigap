@@ -1,0 +1,91 @@
+# The gas-pair count lemma: factoring the E_w second moment (list challenge)
+
+*2026-07-19. The pair-correlation of E_w fibers on μ_n, worked out toward
+lit sweep #5's Lemma L1 (the list grand challenge; independent of MCA).
+Tags: [THEOREM, verified] = elementary proof + exact enumeration; [open] =
+remaining step, now in clean form. Notation: 𝒞 = RS[𝔽_q, μ_n, k],
+w = m−k, E_w(M) = (e_1(M),…,e_w(M)) the first w elementary symmetric
+functions of an m-subset M ⊂ μ_n; ∏_M(x) = ∏_{a∈M}(x−a).*
+
+## The object
+
+The list challenge asks whether Λ_max(m) = max_z |E_w^{-1}(z)| ≤ poly·A,
+A = C(n,m)/q^w, in the interior band. The L1 route bounds it via the second
+moment; the load-bearing quantity is the **pair-correlation**
+
+  P := #{ (M, M') ordered, distinct, |M|=|M'|=m : E_w(M) = E_w(M') }
+     = Σ_z |X_z|(|X_z|−1),   X_z = E_w^{-1}(z).
+
+Annealed value: P ≈ A²·q^w = C(n,m)²/q^w. Goal (L1): P^gas ≤ poly·A²q^w
+after subtracting the condensate.
+
+## Collision separation lemma [THEOREM, verified]
+
+Distinct colliding M ≠ M' disagree in more than w positions:
+|M∖M'| ≥ w+1. *Proof:* with T = M∩M', A = M∖M', B = M'∖M (|A|=|B|=j),
+E_w(M)=E_w(M') means ∏_T·(∏_A−∏_B) has vanishing coefficients in degrees
+[m−w, m−1]; deg(∏_A−∏_B) ≤ j−1, so if j ≤ w the top-w conditions force
+e_1..e_j(A)=e_1..e_j(B) ⇒ ∏_A=∏_B ⇒ M=M'. ∎ (Verified exactly, μ_16:
+min j = w+1, 108k pairs, 0 exceptions — `experiments/collision_taxonomy.py`.)
+
+## Factorization theorem [THEOREM, verified]
+
+**The collision factors through the disagreement, independent of T.** Since
+∏_T is a nonzero polynomial with no cancellation in the product,
+∏_T·(∏_A−∏_B) has degree ≤ k−1 ⟺ deg(∏_A−∏_B) ≤ j−w−1 ⟺ E_w(A)=E_w(B).
+The intersection T drops out entirely. Hence the exact factorization
+
+  **P = Σ_{j=w+1}^{m} C(n−2j, m−j) · G_j**,
+  **G_j := #{ (A,B) ordered : |A|=|B|=j, A∩B=∅, A≠B, E_w(A)=E_w(B) }.**
+
+(Choose A, B disjoint j-sets with matching E_w; T is any (m−j)-subset of
+the remaining n−2j points, contributing the C(n−2j,m−j) factor.) Verified
+exactly (μ_16, m=10 and 11: P = Σ_j C·G_j to the integer —
+`experiments/gas_pair_factorization.py`). This reduces the pair-correlation
+to the **T-free object G_j**, whose annealed value is
+C(n,j)C(n−j,j)/q^w (measured O(1)×annealed at n=16, ratios 0.55–2.29).
+
+## G_{w+1} is a level-set count [derived]
+
+The smallest and dominant term. For j = w+1, A and B are (w+1)-sets with
+E_w(A)=E_w(B): ∏_A and ∏_B agree in all coefficients except the constant
+term, so ∏_B(x) = ∏_A(x) − c for a constant c ≠ 0. Thus **B is the root
+set of ∏_A(x) = c**, and
+
+  G_{w+1} = Σ_A #{ c ≠ 0 : ∏_A(x) − c splits into w+1 distinct roots, all in
+  μ_n, disjoint from A }.
+
+So G_{w+1} counts **full level-set splittings of degree-(w+1) polynomials
+∏_A over μ_n**. The condensate is the structured A (∏_A with extra symmetry
+— antipodal, ∏_A(x)=f(x²)-type — for which many c fully split); the gas is
+generic A.
+
+## What this buys, and the remaining step
+
+- The √q wall is gone by construction: every step is polynomial identity /
+  root-counting of degree ≤ w+1 over μ_n (factors n^{O(1)}), never a
+  character sum. The collision separation lemma is exactly what forces the
+  match to be a q^{−w} coefficient constraint rather than a Weil estimate.
+- **Remaining [open, clean form]: G_{w+1}^gas ≤ poly·C(n,w+1)C(n−w−1,w+1)/q^w**,
+  i.e. **level-set full-splitting of ∏_A over μ_n is annealed for generic A**
+  (super-poly only for the exactly-enumerable structured/condensate A). The
+  trivial bound (#good c ≤ n/(w+1) per A) is far too weak — annealed says
+  most A have ZERO good c; the content is that FEW A have even one, and those
+  are the condensate. This is the isolated kernel of the list challenge, now
+  a value-distribution statement about a fixed low-degree polynomial on a
+  2-power subgroup — the natural home for the Q4 second-moment / small-
+  subgraph-conditioning method (sweep #6) or a Peluse-style inverse theorem.
+- Higher G_j (j > w+1) generalize: ∏_A, ∏_B share their top w coefficients,
+  a codimension-w condition; the same annealed-vs-structured split, one
+  algebraic layer up. The dominant contribution is the smallest admissible j
+  (measured: j = w+1 dominates via the C(n−2j,m−j) weight).
+
+## Status
+
+Factorization theorem and collision separation lemma: [THEOREM, elementary,
+exact-verified]. G_{w+1} level-set reduction: [derived]. The gas bound
+(level-set full-splitting annealed for generic A): [open], but reduced from
+"max fiber of E_w on μ_n" to "value distribution of one degree-(w+1)
+polynomial on μ_n" — a strictly smaller, √q-free object. Independent of the
+MCA middle-band track; feeds the LIST grand challenge only
+(`objects.md` "two grand challenges are independent").
