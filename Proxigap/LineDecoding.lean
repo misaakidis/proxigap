@@ -234,7 +234,17 @@ per-line bounds on the two codeword classes of a line, the *cluster class*
 *persistent class* (`L_pers((1−δ)·n − t)`).  The subfield-aware
 cluster-count conjecture (draft note §7 / `bridging_lemma.md` B7) is
 exactly a numerical supply of this hypothesis; `experiments/` contains the
-census evidence. -/
+census evidence.
+
+CAVEAT (B10): as stated — quantified over ALL lines — this hypothesis is
+provably unsupplyable with useful constants: a generator near a codeword
+(f₂ = v + small) carries the harmless family c₀ + γ·v of ≈ |𝔽| cluster
+codewords (`experiments/verify_translation.py`).  Since `mcaBadFrac` is
+invariant under translating either word by a codeword
+(`mcaBadFrac_translate`), it suffices to supply the bounds for ONE
+representative of each translation class — see
+`mcaErrorLE_of_lineKernel_upToTranslation`, the form the conjecture
+actually feeds. -/
 def LineKernel (C : Set (ι → F)) (δ : ℚ) (t Nb Lb : ℕ) : Prop :=
   ∀ f₁ f₂ : ι → F,
     {c | c ∈ C ∧ ∃ γ : F, t + 1 ≤ sporAgr f₁ f₂ γ c}.ncard ≤ Nb ∧
@@ -515,6 +525,99 @@ theorem mcaErrorLE_of_lineKernel_nonscalar (C : Submodule F (ι → F))
     refine mul_le_mul_of_nonneg_right ?_ (by positivity)
     exact_mod_cast Nat.le_succ _
 
+/-! ### Translation invariance (`bridging_lemma.md` B10) -/
+
+omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
+/-- Agreement with a shifted word: subtracting a codeword from the target
+does not change `Δ_S(·, C) = 0`, by shifting the witness. -/
+theorem agreesOn_sub_mem_iff (C : Submodule F (ι → F)) (S : Finset ι)
+    (g u : ι → F) (hu : u ∈ C) :
+    AgreesOn (C : Set (ι → F)) S (g - u) ↔
+      AgreesOn (C : Set (ι → F)) S g := by
+  constructor
+  · rintro ⟨c, hc, h⟩
+    exact ⟨c + u, C.add_mem hc hu, fun i hi => by
+      have := h i hi
+      simpa [Pi.sub_apply, Pi.add_apply, sub_eq_iff_eq_add] using this⟩
+  · rintro ⟨c, hc, h⟩
+    exact ⟨c - u, C.sub_mem hc hu, fun i hi => by
+      have := h i hi
+      simp [Pi.sub_apply, this]⟩
+
+omit [Fintype ι] [DecidableEq ι] [Fintype F] [DecidableEq F] in
+/-- Pair agreement is invariant under componentwise codeword translation. -/
+theorem pairAgreesOn_translate_iff (C : Submodule F (ι → F)) (S : Finset ι)
+    (f₁ f₂ w v : ι → F) (hw : w ∈ C) (hv : v ∈ C) :
+    PairAgreesOn (C : Set (ι → F)) S (f₁ - w) (f₂ - v) ↔
+      PairAgreesOn (C : Set (ι → F)) S f₁ f₂ := by
+  constructor
+  · rintro ⟨c₁, h₁, c₂, h₂, h⟩
+    refine ⟨c₁ + w, C.add_mem h₁ hw, c₂ + v, C.add_mem h₂ hv,
+      fun i hi => ?_⟩
+    obtain ⟨e₁, e₂⟩ := h i hi
+    constructor
+    · have := e₁; simpa [Pi.sub_apply, Pi.add_apply, sub_eq_iff_eq_add]
+        using this
+    · have := e₂; simpa [Pi.sub_apply, Pi.add_apply, sub_eq_iff_eq_add]
+        using this
+  · rintro ⟨c₁, h₁, c₂, h₂, h⟩
+    refine ⟨c₁ - w, C.sub_mem h₁ hw, c₂ - v, C.sub_mem h₂ hv,
+      fun i hi => ?_⟩
+    obtain ⟨e₁, e₂⟩ := h i hi
+    exact ⟨by simp [Pi.sub_apply, e₁], by simp [Pi.sub_apply, e₂]⟩
+
+omit [DecidableEq ι] [DecidableEq F] in
+/-- **B10 (translation invariance).**  `mcaBadFrac` is invariant under
+translating either word of the line by a codeword: the combination shifts
+by the codeword `w + γ·v` and every witness shifts with it.  Hence the
+kernel need only be supplied on one representative per translation class
+— coset-leader lines — where the near-codeword blowup provably vanishes. -/
+theorem mcaBadFrac_translate (C : Submodule F (ι → F)) (δ : ℚ)
+    (f₁ f₂ w v : ι → F) (hw : w ∈ C) (hv : v ∈ C) :
+    mcaBadFrac (C : Set (ι → F)) δ (f₁ - w) (f₂ - v)
+      = mcaBadFrac (C : Set (ι → F)) δ f₁ f₂ := by
+  classical
+  unfold mcaBadFrac
+  have hline : ∀ γ : F, (f₁ - w) + γ • (f₂ - v)
+      = (f₁ + γ • f₂) - (w + γ • v) := by
+    intro γ; funext i
+    simp [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hfilt : (univ.filter fun γ : F => ∃ S : Finset ι,
+        (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ) ∧
+        AgreesOn (C : Set (ι → F)) S ((f₁ - w) + γ • (f₂ - v)) ∧
+        ¬ PairAgreesOn (C : Set (ι → F)) S (f₁ - w) (f₂ - v))
+      = univ.filter fun γ : F => ∃ S : Finset ι,
+        (1 - δ) * (Fintype.card ι : ℚ) ≤ (S.card : ℚ) ∧
+        AgreesOn (C : Set (ι → F)) S (f₁ + γ • f₂) ∧
+        ¬ PairAgreesOn (C : Set (ι → F)) S f₁ f₂ := by
+    refine filter_congr fun γ _ => exists_congr fun S => ?_
+    rw [hline γ]
+    exact and_congr_right fun _ => and_congr
+      (agreesOn_sub_mem_iff C S _ _ (C.add_mem hw (C.smul_mem γ hv)))
+      (not_congr (pairAgreesOn_translate_iff C S f₁ f₂ w v hw hv))
+  rw [hfilt]
+
+/-- The kernel up to translation: since `mcaBadFrac` is
+translation-invariant, it suffices that SOME codeword translate of each
+line satisfies the class bounds — e.g. the coset-leader representative,
+where near-codeword generators lose their harmless `c₀ + γ·v` family.
+This is the form the subfield-aware conjecture actually needs to supply. -/
+theorem mcaErrorLE_of_lineKernel_upToTranslation (C : Submodule F (ι → F))
+    (δ : ℚ) (t Nb Lb : ℕ)
+    (hK : ∀ f₁ f₂ : ι → F, ∃ w ∈ C, ∃ v ∈ C,
+      {c | c ∈ (C : Set (ι → F)) ∧
+        ∃ γ : F, t + 1 ≤ sporAgr (f₁ - w) (f₂ - v) γ c}.ncard ≤ Nb ∧
+      {c | c ∈ (C : Set (ι → F)) ∧ (1 - δ) * (Fintype.card ι : ℚ) - t
+        ≤ (persAgr (f₁ - w) (f₂ - v) c : ℚ)}.ncard ≤ Lb) :
+    MCAErrorLE (C : Set (ι → F)) δ
+      (((Nb * (Fintype.card ι / (t + 1)) + Fintype.card ι * Lb : ℕ) : ℚ) /
+        (Fintype.card F : ℚ)) := by
+  intro f₁ f₂
+  obtain ⟨w, hw, v, hv, hN, hL⟩ := hK f₁ f₂
+  rw [← mcaBadFrac_translate C δ f₁ f₂ w v hw hv]
+  exact mcaBadFrac_le_of_line_classBounds _ C.zero_mem δ t Nb Lb _ _ hN hL
+
 omit [Fintype F] in
 /-- Domination (`bridging_lemma.md` B7), Lean form: on a line whose
 generator has empty zero set, every codeword `(1 − (t+1)/n)`-close to the
@@ -536,4 +639,5 @@ theorem cluster_of_close_zeroFree {C : Set (ι → F)} {t : ℕ}
   exact le_trans hagr this
 
 end Proxigap
+
 

@@ -287,7 +287,16 @@ cluster) × (member of the generator's list), proving the subfield
 stratification behind correction #3 in general rather than at one census
 point.
 
-**Cluster count for smooth-domain RS lines (subfield-aware form).** Let
+One further repair sharpens where the conjecture must hold
+(`bridging_lemma.md` B10) [proved, Lean]: the per-line bounds are
+unsupplyable verbatim on lines whose generator is near a codeword (a
+harmless, pair-witnessed family of ≈ q clusters lives there), but
+`mcaBadFrac` is translation-invariant, so the kernel need only hold on
+**coset-leader representatives** — where the family provably vanishes and
+the remaining pressure sits in the persistent/restricted-domain sector.
+
+**Cluster count for smooth-domain RS lines (subfield-aware form; on
+coset-leader lines).** Let
 𝒞 = RS[𝔽,ℒ,k], ℒ smooth, δ ∈ (J(δ_min(𝒞)), δ_min(𝒞) − Ω(1/log n)),
 a₀ = ⌈(1−δ)n⌉. For intermediate fields ℒ ⊆ 𝔹 ⊆ 𝔽 write
 A_𝔹(t) := C(n−|Z|, t)·|𝔹|^{k+1−t}. For lines with f₂ ∉ 𝔽·f₁ and t in the

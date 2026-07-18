@@ -329,6 +329,36 @@ reduces to base-field data — base-line clusters and Λ(𝒞_𝔹,·,f₂) — 
 (`experiments/two_tier_census.py`) is its exhaustive quadratic-case check,
 including the 𝔽₂₈₉ arithmetic spot-verification.
 
+## Lemma B10 (translation invariance; the kernel lives on coset-leader lines) [THEOREM; Lean]
+
+`mcaBadFrac` is invariant under translating either word of a line by a
+codeword: (f₁, f₂) ↦ (f₁ − w, f₂ − v) shifts the combination by the
+codeword w + γ·v and every witness shifts with it (Lean:
+`mcaBadFrac_translate`, `agreesOn_sub_mem_iff`,
+`pairAgreesOn_translate_iff`; exact bad-SET equality confirmed on random
+and adversarial lines, `experiments/verify_translation.py`).
+
+Why this is necessary and not cosmetic: **the kernel as previously stated
+— quantified over all lines — is provably unsupplyable.**  A generator
+near a codeword (f₂ = v + small) carries the family c₀ + γ·v: ≈ |𝔽|
+cluster codewords at any threshold up to the generator's own agreement
+with v (measured: 16 = q−1 clusters vs annealed 0.097 at p = 17).  Those
+clusters are MCA-harmless — each comes with the pair witness (c₀, v), and
+the measured bad set of such a line is a single challenge (the γ = 0 /
+S = univ artifact; prediction amended from "empty" after the first run,
+misprediction recorded in the script header).  Translation to coset
+leaders removes the family entirely (measured: 0 clusters after
+translating).  So the corrected supply target is:
+
+  **LineKernel on one representative per translation class** — Lean:
+  `mcaErrorLE_of_lineKernel_upToTranslation`, same sharp ε.
+
+This also re-reads B8's exceptional set: near-codeword generators — the
+large-e₂ entry point — are exactly the translation-removable part.  What
+survives translation is a coset-leader generator of small support, whose
+zero set is large: the pressure moves to the persistent/restricted-domain
+sector, the descent shape, now with the reduction formalized.
+
 ## What this does and does not establish
 
 It establishes: the chain

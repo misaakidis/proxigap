@@ -42,6 +42,7 @@ definitions), PROTOCOL (soundness statements).*
 - B8 (half-quenched moment): for every f₁, E_{f₂}[off-zero cluster count] ≤ A(t+1); B7 tight up to annealed slack for all but q^{−s} of generators; kernel = census of the exceptional generator set.
 - B9 (two-tier decomposition, any extension degree): extension-challenge clusters of base-valued lines = (base cluster) × (generator-list member), affine families; proves the subfield stratification of correction #3.
 - B3 sharpened (via Lean B2): ε_mca ≤ (N̄⌊n/(t+1)⌋ + nL̄ + 1)/q — the L input is deleted; two inputs only.
+- B10 (translation invariance) [Lean]: mcaBadFrac invariant under codeword translation of either word; LineKernel-over-all-lines is UNSUPPLYABLE (near-codeword generators carry a harmless q-family) — the kernel's correct form is `mcaErrorLE_of_lineKernel_upToTranslation`: bounds on one representative per translation class (coset leaders).
 - Kernel-equivalence (rung track): E_w-form ⟺ windowed S-form, the useful direction by rung induction (`notes/rung_theorem.md`).
 
 ## Declared forks and non-edges (read before extending)
