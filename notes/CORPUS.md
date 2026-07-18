@@ -106,7 +106,9 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_live_pair_blocks.py](verify_live_pair_blocks.py) | 24 N1 blocks share fiber normals; \(\{E,-E\}\times\{\sigma,-\sigma\}\) [FACT-C] |
 | [verify_live_pair_lift32_cover.py](verify_live_pair_lift32_cover.py) | N1(32) cover A∪B∪C: 70560 geos, recall 1, bound \(N_1\le1.13\cdot10^6\) [FACT-C] |
 | [verify_live_pair_lift32_signs.py](verify_live_pair_lift32_signs.py) | N1(32) live-geo A4∪B4∪C: \(N_{1,4}=6528\); live2 residual [FACT-C] |
-| [verify_live_pair_Alive2.py](verify_live_pair_Alive2.py) | A-live2 census: \(a(p)\to0\); empty at \(p\ge673\) ⇒ \(N_1=6528\) [FACT-C] |
+| [verify_live_pair_Alive2.py](verify_live_pair_Alive2.py) | A-live2 census: \(a(p)\) non-monotone; empty at tested \(p\ge673\) [FACT-C] |
+| [verify_live_pair_Alive2_dict.py](verify_live_pair_Alive2_dict.py) | One-mid feature mine; signs complementary; no cheap exact Boolean [FACT-C] |
+| [verify_live_pair_Alive2_mu16.py](verify_live_pair_Alive2_mu16.py) | Fixed-\(\zeta\) \(\mathrm{S\_rel}\) exact at 641; fails to transfer [FACT-C] |
 | [verify_almost_all_f_lift32.py](verify_almost_all_f_lift32.py) | Lift almost-all: \(\mathbb E[T]\sim6528/p\); frac0 FAIL at toys; \(T\in4\mathbb Z\) [FACT-C] |
 | [verify_live_pair_lift32_blocks.py](verify_live_pair_lift32_blocks.py) | Lift blocks: 1632 atoms; normals merge to size-8; all-or-nothing fire [FACT-C] |
 | [verify_live_pair_lift32_rate_exact.py](verify_live_pair_lift32_rate_exact.py) | Exact lift rate: all 6528 N1₄ configs linear \(H,\lambda\); \(\mathbb E[T]=6528(p-1)/p^{2}\) [FACT-C] |
@@ -186,4 +188,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: §29 exact \(\mathbb E[I_b]=(p-1)/p^{2}\); \(P(T\ge1)\le1632(p-1)/p^{2}\). Next: all-\(p\) \(a(p)=0\).*
+*Last updated: §30 \(a(p)\) non-monotone (\(a(577)=0<a(641)=4\)); Boolean OPEN. Next: modular death law.*

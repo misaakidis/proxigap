@@ -31,11 +31,11 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — all-\(p\) \(a(p)=0\) / lift past \(n{=}32\).**
-   §29 [FACT-C]: every N1₄ config has exact live rate \((p-1)/p^{2}\);
-   \(\mathbb E[I_b]=(p-1)/p^{2}\); almost-all
-   \(P(T\ge1)\le1632(p-1)/p^{2}\). Next: prove A-live2 empty for all
-   large \(p\); or lift the atom past \(n{=}32\); or submission one-pager.
+1. **Primary — modular \(a(p)\) law / lift past \(n{=}32\).**
+   §29 exact rate; §30: \(a(p)\) non-monotone (\(a(577)=0\),
+   \(a(641)=4\)); signs complementary on A-live2; \(p\)-independent
+   Boolean OPEN. Next: character/resultant death law; or lift atom
+   past \(n{=}32\) under empirical freeze; or submission one-pager.
 
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);

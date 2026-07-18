@@ -974,9 +974,8 @@ Zero-mid A-live2 is already dead by \(p{=}641\); one-mid dies by \(673\).
 (Toy exact form was \(96(p-1)/p^{2}\); lift uses the leading \(N_1/p\) with
 live fraction \(1-O(1/p)\) as in §22.)
 
-**Still OPEN.** Closed Boolean for the one-mid A-live2 stratum (why
-\(a(p)\in\{34,14,10,4,0,\ldots\}\)); proof that \(a(p)=0\) for all
-\(p\ge673\), not just the two tested primes.
+**Still OPEN.** Closed Boolean for the one-mid A-live2 stratum;
+modular law for \(a(p)\) (non-monotone: \(a(577)=0<a(641)=4\), §30).
 
 **Next.** Prove \(a(p)=0\) for all large \(p\), or accept empirical freeze
 and move to almost-all-\(f\) Markov at the lift.
@@ -1099,11 +1098,12 @@ the live-pair dictionary), not yet a full S-census bound at every rung.
 It is the contentful almost-all-\(f\) product of the pricing track after
 the annealed no-go (§7).
 
-**Still OPEN.** (i) Prove \(a(p)=0\) for all large \(p\) (not just
-\(\{673,769\}\)); (ii) lift the same argument past \(n{=}32\).
+**Still OPEN.** (i) Modular / all-\(p\) law for \(a(p)\) (§30:
+non-monotone); (ii) lift the same argument past \(n{=}32\).
 (Exact \(\mathbb E[I_b]\) closed in §29.)
 
-**Next.** All-\(p\) \(a(p)=0\); submission one-pager; or lift past \(n{=}32\).
+**Next.** Character law for \(a(p)\); submission one-pager; or lift
+past \(n{=}32\).
 
 ## 29. Exact per-block rate at the lift — PREDICTIONS
 (before `verify_live_pair_lift32_rate_exact.py`)
@@ -1145,6 +1145,71 @@ Refines §28 asymptotics \(\sim6528/p\) → exact \(6528(p-1)/p^{2}\).
 
 **Next.** Prove \(a(p)=0\) for all large \(p\); submission one-pager;
 lift past \(n{=}32\).
+
+## 30. One-mid A-live2 Boolean — PREDICTIONS
+(before `verify_live_pair_Alive2_dict.py` / holdouts)
+
+A-live2 is incomplete A4: zero-mid (often dead by mid-\(p\)) or exactly
+one mid-edge. At \(p{=}641\) the residual is pure one-mid (192 geos).
+Mine orphan-pair / \(\mu_{16}\) cuts vs one-mid dead contrast.
+
+1. **P1.** Some orphan-pair Boolean (ratio\(^k{=}1\), product \(=\pm\mathrm{om}^{2}\),
+   or \(\mu_{16}\) midpoint) separates live from one-mid dead at \(641\)
+   with 0 FP/FN.
+2. **P2.** Locked `pred_A2` matches one-mid A-live2 counts at
+   \(\{97,193,257,641\}\).
+3. **P3.** `pred_A2` empty at \(\{673,769\}\).
+4. **P4.** The 2 good signs are always complementary \(\{\sigma,-\sigma\}\).
+
+**RESULTS (2026-07-18) [FACT-C]: P4 HOLD; P1–P3 FAIL as stated.
+Headline: \(a(p)\) is non-monotone.**
+
+### Holdout census (`verify_live_pair_Alive2.py`)
+
+| \(p\) | \(a(p)\) | mid \(\{0{:}1\}\) | notes |
+|---|---:|---|---|
+| 97 | 34 | \(1152{:}480\) | §25 |
+| 193 | 14 | \(576{:}96\) | |
+| 257 | 10 | \(192{:}288\) | |
+| **353** | **4** | \(192{:}0\) | zero-mid residual |
+| **449** | **4** | \(0{:}192\) | pure one-mid |
+| **577** | **0** | — | empty |
+| 641 | **4** | \(0{:}192\) | nonempty after empty |
+| 673 | 0 | — | |
+| 769 | 0 | — | |
+| **929** | **0** | — | |
+
+So \(a(577)=0\) but \(a(641)=4\): residual is **not** a size cutoff.
+Empirical freeze \(a(p)=0\) at tested \(p\in\{673,769,929\}\) stands;
+all-\(p\) vanishing needs a modular / character law, not \(p\ge673\).
+
+### Dictionary mining (`verify_live_pair_Alive2_dict.py`,
+`verify_live_pair_Alive2_mu16.py`)
+
+At \(p{=}641\): 192 live / 10176 one-mid dead; signs complementary
+\(192/192\).
+
+- Cheap ratio / omit-cell cuts: **no** exact separator (P1 FAIL).
+- Necessary: \(\mathrm{orp\_span}=7\) on \(\mu_{16}\) (equiv.
+  orphan log-diff \(\in\{7,9\}\)); still 1344 FP.
+- Fixed-\(\zeta\) raw \(\mathrm{S\_rel}\) / \(\mathrm{E\_rel}\) sets cut
+  **exactly** at \(641\) (0 FP/FN), but labels are
+  \(\mathrm{Aut}(\mu_{16})\)-gauge dependent and **do not transfer**
+  to \(\{97,257,449\}\) (P2 FAIL).
+- \(\mathrm{Aut}\)-canonical \((\mathrm{E},\mathrm{S})\) still leaks
+  \(576=3\cdot192\) FP at \(641\); live canon types differ by \(p\).
+
+**Verdict.** GO on structure (P4 + non-monotone census); Boolean
+CLOSED deferred. Pricing freeze remains empirical at tested
+\(p\ge673\).
+
+**Still OPEN.** \(p\)-independent `pred_A2` (likely needs the
+weight-matching / fiber-linear lemma, not pure geo); modular death
+law for \(a(p)\).
+
+**Next.** Character / resultant law for \(a(p)>0\); or lift past
+\(n{=}32\) under the empirical freeze; or submission one-pager with
+explicit “\(a(p)=0\) at tested \(p\ge673\)” hypothesis.
 
 
 
