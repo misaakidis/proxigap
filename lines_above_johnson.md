@@ -179,23 +179,28 @@ p = 97, where a scalar line forces G_max = 97 > bound = 1 and the witness
 interpolated from a degenerate subset covers 97/97 challenges —
 `experiments/verify_bridging.py`.)
 
-Two further lemmas shrink the domain on which the cluster hypothesis is
-needed at all (`bridging_lemma.md` B4–B6) [proved]. **Slope extraction:**
-two clusters at distinct challenges γ₁ ≠ γ₂ force the codeword
-(c₁−c₂)/(γ₁−γ₂) to agree with f₂ on S₁∩S₂; writing m₂ for the maximal
-codeword agreement of f₂ (a coset invariant), it follows that if
-2t − (n−|Z|) > m₂ then **all t-clusters lie at a single challenge** — and
-the line is (δ, α, (n+1)/q)-line-decodable with α = (n·L_pers + 2)/q, no
-cluster hypothesis, the sharp threshold witnessed by an explicit
-construction. **Triple rigidity:** a k-subset lying in cluster sets at
+Two further lemmas constrain the cluster population (`bridging_lemma.md`
+B4–B6) [proved], with one regime limit we record plainly. **Slope
+extraction:** two clusters at distinct challenges γ₁ ≠ γ₂ force the
+codeword (c₁−c₂)/(γ₁−γ₂) to agree with f₂ on S₁∩S₂; writing m₂ for the
+maximal codeword agreement of f₂ (a coset invariant), distinct-challenge
+clusters therefore share at most m₂ points, and if 2t − (n−|Z|) > m₂ all
+t-clusters lie at a single challenge, giving line decodability with
+α = (n·L_pers + 2)/q and no cluster hypothesis — threshold sharp by
+explicit construction. Since m₂ ≥ k always (interpolation), that
+concentration regime is δ < (1−ρ)/2, strictly below Johnson: the lemma
+*recovers* the classical half-distance mechanism and locates its barrier
+at the interpolation floor, rather than closing any above-Johnson case —
+a correction of our own first reading, recorded per the discipline of §8.
+Above Johnson its surviving content is the pairwise separation
+≥ (t−k) − e₂, where e₂ := m₂ − k is the generator's *excess* coset
+agreement (the invariant that matters; random generators have
+e₂ = O(log_q n)). **Triple rigidity:** a k-subset lying in cluster sets at
 three distinct challenges forces those clusters onto one affine family
-(the slopes agree with f₂ on k points, hence coincide); so sporadic
-clusters are provably anti-structured, each k-subset touching at most two
-of them. Since cluster structure is invariant under codeword translation
-of either generator, a line's difficulty depends only on the two cosets,
-and every non-degenerate line is either **far-generator**
-(m₂ + |Z| ≲ n(1−2δ): fully handled, cluster count dissolved into list
-quantities) or **near-generator** (the remaining open case, §7).
+(the slopes agree with f₂ on k points, hence coincide); each k-subset
+touches at most two genuinely sporadic clusters, so any counterexample
+population must be an almost-design of pairwise-scattered sets carrying
+parallel syndromes.
 
 Theorem B3 is the note's pivot, so we spell out what it says in the
 lecture's terms. The relation theorem was the last step of the ladder; B3
@@ -268,14 +273,16 @@ a₀ = ⌈(1−δ)n⌉. For lines with f₂ ∉ 𝔽·f₁ and t in the window
 
   N_t ≤ poly(n) · max(1, C(n−|Z|, t)·q^{k+1−t}).
 
-By the concentration lemma (B4) this is **already proved whenever the
-generator is far from the code** — m₂ + |Z| ≲ n(1−2δ), where m₂ is f₂'s
-maximal codeword agreement — since then all clusters share one challenge
-and the count is a list quantity. After coset normalization, the open case
-is exactly: **lines whose generator is a low-weight coset representative**,
-wt(f₂ + 𝒞) ≲ 2δn — for FRI, committed words whose odd part is nearly a
-codeword, i.e. the same proximity question one fold down, inviting an
-induction along the tower with B4 as the per-level engine. The window's
+The concentration lemma (B4) proves this below δ = (1−ρ)/2 — the
+classical half-distance regime, whose barrier it identifies as the
+interpolation floor m₂ ≥ k — but closes no above-Johnson case: there,
+every line is "near-generator" and the problem stands whole. The
+structural constraints that do survive above Johnson: distinct-challenge
+clusters share ≤ m₂ = k + e₂ points (separation (t−k) − e₂, with e₂ the
+generator's excess coset agreement, O(log_q n) for random generators),
+and triple rigidity (B5). For FRI lines large e₂ is a proximity statement
+about the committed word's odd part one fold down — a dial for a descent
+induction, not a closed case. The window's
 ends are provably necessary: for t ≤ k interpolation gives N_t ≥ q^{k−t};
 for t above the Johnson agreement the union over challenges reinstates a
 q-factor; and for θ > |Z| the persistent class is empty (Theorem 1).
@@ -288,14 +295,23 @@ sets — the census found none. By Theorem B3, this bound
 with the list grand challenge at δ + t/n yields the MCA grand challenge's
 conclusion at δ, up to the (n+1)/q factors displayed there.
 
-Status against the literature: an adversarial sweep (line-restricted
-moment/energy averaging; fold-randomness quantifiers in FRI/STIR/WHIR
-soundness proofs; invariance testing; joint-moment subset-sum counting;
-2026 concurrents) found no statement of this object or a transferable
-bound for it; the nearest relatives are 680's §5 transfers (global, both
-directions) and GG25's line decoding (the notion our lemmas target, not a
-bound on N_t). We therefore pose it as new, with the census as its
-evidence base and the window arithmetic as its sanity frame.
+Status against the literature: two adversarial sweeps. The first
+(line-restricted moment/energy averaging; fold-randomness quantifiers in
+FRI/STIR/WHIR soundness proofs; invariance testing; joint-moment
+subset-sum counting) found no statement of this object. The second,
+targeted at the coset reformulation (N_t ≤ low-weight coset enumerator of
+RS_k + ⟨f₂⟩), found the named literatures all inapplicable: deep-hole and
+Li–Wan-type distance-distribution results need full-field domains,
+polynomial received words, and carry √q error terms that are vacuous past
+the annealed cutoff (at q = p⁶ the cutoff sits at t ≈ 1.011·k, Johnson
+agreement at ≈ 1.41·k — a wide window in which the annealed term is ≪ 1);
+coset-concentration results (Bazzi) are binary and dual-distance based;
+structured-input list recovery and the curve-cluster analogue are
+[NOT FOUND]. Notably, the sweep's independently synthesized "most
+promising route" — agreement-set collision/rigidity lemmas plus fold
+descent — is the mechanism of B4–B5, already in place. We therefore pose
+the problem as new, with the census as its evidence base and the window
+arithmetic as its sanity frame.
 
 ## 8. Epistemic status
 
@@ -306,8 +322,11 @@ the underlying folding identity and the below-Johnson list bounds are
 Lean-checked (zero sorry; axioms propext, Classical.choice, Quot.sound;
 `Proxigap/`). [audited]: the §6 floor and cliff. [conj]: the annealed
 cluster bound (§7) and the two-fluid constant. Experiments pre-register
-predictions in file headers; one misprediction (the Poisson rate of the
-degenerate class) is recorded as such in `dichotomy_lemma.md` §7. Neither
+predictions in file headers; two corrections are on record: the Poisson
+rate of the degenerate class (`dichotomy_lemma.md` §7) and the regime of
+the concentration lemma, first misread as closing an above-Johnson case
+and corrected the same day to δ < (1−ρ)/2 (`bridging_lemma.md`, B4
+caveat and B6 correction). Neither
 grand challenge is claimed; what is claimed is a structure theorem for
 lines, an exact census method, a two-lemma bridge whose only inputs are
 the prize's own list challenge and the cluster count, and the precise

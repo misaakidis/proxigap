@@ -140,6 +140,22 @@ spontaneously extends to a full collinear family covering every challenge,
 i.e. above the threshold the only way to populate many challenges is the
 Inv class, as B5 predicts.
 
+*Regime caveat (correction, recorded 2026-07-18 after the second lit
+sweep's regime numbers prompted a re-check).* m₂ ≥ k unconditionally: any
+k points of f₂ interpolate to a codeword. So the top-of-window condition
+m₂ + |Z| < n(1−2δ) forces δ < (1−ρ)/2, and (1−ρ)/2 < 1−√ρ for every rate
+((1−√ρ)²/2 > 0). **The concentration regime of (ii)/(iii) lies strictly
+below the Johnson radius.** B4 therefore does not close any case of the
+above-Johnson problem; what it does is (a) recover the classical
+half-distance concentration mechanism (RVW/BCIKS-style "≤ 1 bad
+challenge") inside this framework, and (b) *explain* the (1−ρ)/2 barrier:
+it is exactly the trivial interpolation floor of coset agreement. Above
+Johnson the surviving content of B4 is part (i) alone — distinct-challenge
+clusters share at most m₂ points, i.e. are separated by ≥ (t−k) − e₂
+points where e₂ := m₂ − k ≥ 0 is the generator's *excess* coset agreement
+— together with B5's rigidity. The line invariant that matters above
+Johnson is e₂, not m₂.
+
 ## Lemma B5 (triple rigidity) [THEOREM, elementary]
 
 (i) Two distinct clusters at the same challenge share at most k−1 points
@@ -174,14 +190,23 @@ Every line with f₂ ∉ 𝔽·f₁ then falls into one of two cases:
   the code, pressure concentrated in the persistent/restricted-domain
   sector — is the remaining open case.
 
-The open problem of `dichotomy_lemma.md` §6 / the draft note §7 therefore
-narrows: **the cluster bound is needed only for lines whose generator's
-coset weight is below ≈ 2δn**, i.e. whose generator is (≈2δ)-close to the
-code. For FRI lines (f₂ = r_o), the hard case is exactly a committed word
-whose odd part is itself nearly a codeword — a proximity statement one
-fold down, which is the recursive shape the descent program anticipates:
-the natural attack is induction along the tower with B4 as the per-level
-engine, the base exhaustible.
+**Correction to the paragraph above (same day):** by the regime caveat in
+B4, the far-generator case is *empty* above the Johnson radius (m₂ ≥ k
+makes m₂ + |Z| < n(1−2δ) unsatisfiable there), and "coset weight ≲ 2δn"
+holds for *every* word when δ ≥ (1−ρ)/2 — so the dichotomy narrows the
+above-Johnson problem not at all. What the coset viewpoint does deliver
+above Johnson: (a) the correct line invariant is the excess
+e₂ = m₂ − k ∈ [0, n−k], with random generators having e₂ = O(log_q n) and
+the census's annealed behavior; (b) distinct-challenge clusters are
+pairwise separated by ≥ (t−k) − e₂ points (B4(i)) and triple-rigid (B5) —
+any counterexample population is an almost-design of pairwise-scattered
+sets carrying parallel syndromes; (c) the recursion narrative stands in
+weakened form: large e₂ means the generator has unusually high agreement
+with the code, and for FRI lines (f₂ = r_o) that is a proximity statement
+about the odd part one fold down — a dial for the descent induction, not
+a closed case. The half-distance mechanism recovering exactly δ < (1−ρ)/2
+is a sanity anchor: the framework reproduces the classical regime and
+locates the barrier at the interpolation floor.
 
 Verification: `experiments/verify_concentration.py` — all 17³ codewords at
 p = 17: slope/cap on ~12000 distinct-challenge pairs, concentration
