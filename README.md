@@ -25,6 +25,68 @@ The project has three thrusts:
    checked soundness break — an invalid instance the verifier accepts. Over
    𝔽₉₇ the certified soundness error is **1**.
 
+## Notes navigation (for agents)
+
+Research prose lives under `notes/` plus a few root markdown files. **Do not
+treat every note as current.** Prefer 680 vocabulary; invent names only with
+an explicit go-ahead. Authoritative glossary: [`map_680.md`](map_680.md)
+§ Terminology policy.
+
+### Start here (MCA / line-decoding program)
+
+| Order | File | Role |
+|---|---|---|
+| 1 | [`map_680.md`](map_680.md) | 680 ↔ repo map + **terminology policy** (use this first) |
+| 2 | [`objects.md`](objects.md) | Canonical objects, prize focus, ledgers (may still use legacy names) |
+| 3 | [`lines_above_johnson.md`](lines_above_johnson.md) | Consolidated research note: dichotomy → line-decoding → \(\varepsilon_{\mathrm{mca}}\); reserve law §7.5 |
+| 4 | [`bridging_lemma.md`](bridging_lemma.md) | Lemmas B1–B22 (line bridge + MDS-coset slices) |
+| 5 | [`notes/CORPUS.md`](notes/CORPUS.md) | Full index of primers, lit sweeps, experiments |
+
+**680 defaults (retired locals in parentheses):** line-decodable / collinearity of
+proximates (\(N_t\) / “cluster” / “sporadic”); agreement set \(S\) (“adversarial
+\(Z\)” / “persistent sector”); \(\varepsilon_{\mathrm{mca}}\) (\(\varepsilon_{\mathrm{ll}}\));
+worst-case / average (“quenched” / “annealed” as primary jargon); structured vs
+generic (“two-fluid” / condensate / gas); **reserve** \(H_2(\rho)/\log_2 q\)
+(“floor” / “cliff”).
+
+### Open kernels (prize-facing)
+
+1. **Line-decoding numerator above Johnson** — bound non-collinear proximates /
+   MDS-coset low weights of \(D=\mathrm{RS}+\langle f_2\rangle\) at constant rate
+   (legacy \(N_t\); B21–B22 close mid-band / bounded-\(k\) \(W=2\) only).
+   Attack: [`notes/Nt_attack.md`](notes/Nt_attack.md);
+   pedagogy: [`notes/coset_Nt_geometry_primer.md`](notes/coset_Nt_geometry_primer.md).
+2. **Lists on a fixed agreement set \(S\subset\mu_n\)** — beyond Johnson, worst-case
+   \(S\) (fiber-aligned branch settled bad; open = non-aligned / good translate).
+   Lit: [`notes/lit_sweep4_restricted_list_Z.md`](notes/lit_sweep4_restricted_list_Z.md).
+
+Almost-all generators already track the reserve via B8 + §7.5; the prize residue
+is **worst-case** lines / sets \(S\). Target quantity is always
+\(\varepsilon_{\mathrm{mca}}\) via Def. 4.21 → Thm. 4.22 — not a separate
+line-annealed error.
+
+### Other note clusters (secondary)
+
+| Cluster | Entry | When to open |
+|---|---|---|
+| Primers (680 language) | [`notes/primer_approach_680.md`](notes/primer_approach_680.md) | Teaching MCA → counting |
+| Citation graph | [`notes/literature.md`](notes/literature.md) | Who cites whom; gaps |
+| Lit sweeps | `notes/cluster_count_Nt.md`, `lit_sweep3_*`, `lit_sweep4_*` | What is [NOT FOUND] externally |
+| Fold / IRS identity | [`notes/rung_theorem.md`](notes/rung_theorem.md) + `Proxigap/Rung.lean` | Descent / even-odd split |
+| Energy / admissibility | `notes/first_principles_*`, `physics_primer_*`, submission drafts | Additive-energy / STARK-prime track (parallel; not the MCA line kernel) |
+| Experiments | `experiments/verify_B*.py`, `midW_coset_census.py`, `leader_genericity_census.py` | Small-field checks for B-lemmas |
+
+### Lean hooks for the note program
+
+| Module | Ties to |
+|---|---|
+| `Proxigap/LineDecoding.lean` | LineKernel → `MCAErrorLE` (B1–B10 bridge) |
+| `Proxigap/ListToMCA.lean` | List counterexamples ⇒ MCA lower bounds (GYXK; not prize \(\varepsilon_{\mathrm{mca}}\) on fixed smooth \(\mathcal L\)) |
+| `Proxigap/Rung.lean` | Fold identity `agr = 2·agr⁽²⁾ + S` |
+| `Proxigap/Moments.lean` | Average list moments (Eli57 / 680 Lem. 3.7–3.8) |
+
+Full module table below. Index of all notes: [`notes/CORPUS.md`](notes/CORPUS.md).
+
 ## Build
 
 ```sh
@@ -47,9 +109,12 @@ lake build
 | `Proxigap.Johnson` | **worst-case combinatorial Johnson bound** (Cassuto–Bruck Thm 1): `johnson_card_bound` (agreement-matrix double count + Cauchy–Schwarz, sqrt-free) and `johnson_listBound` — `\|Λ\| ≤ (δ_min−δ)/((1−δ)²−(1−δ_min))`, a constant, for `δ < J(δ_min)`. The rigorous **lower envelope** for δ* | ✅ proved |
 | `Proxigap.Bracket` | ties both envelopes to `RSCode`: MDS min-distance (`RSCode_relDist_ge`) fed into the Johnson bound gives `johnson_RS_listBound`, the lower envelope `δ* ≥ J(δ_min)` as a theorem about Reed–Solomon codes; docstrings identify the upper edge `capacity − Θ(1/log\|𝔽\|)` with list-decoding capacity `δ_LDC = H_q⁻¹(1−ρ)` | ✅ proved |
 | `Proxigap.CurveDecoding` | degree-`ℓ` curves generalizing lines (`ℓ = 1`); the [GGSW26] curve-decodability framework — `curveEval`, `curveCloseFrac`, and the proved `ℓ = 1` sanity check that curves recover the line-based proximity gap. Definitional scaffold: the GGSW improved lower bounds are for subspace-design/random codes, **not** smooth-domain plain RS, so this does not raise the bracket | ✅ scaffold (ℓ=1 proved) |
-| `Proxigap.Moments` | list size as a **partition function**: first/second-moment identities, annealed union bound, and the **second-moment method** (`paley_zygmund`: `#{Λ≥1}·∑Λ² ≥ (∑Λ)²`). The annealed scaffold + its lever; the quenched/`Q(G)` bridge to δ* is the open part | ✅ proved |
+| `Proxigap.ListToMCA` | [GYXK26](https://arxiv.org/abs/2607.10572) list near `y` ⇒ `MCAErrorGE`. Proved: append + spike, collision averaging `exists_eval_spread`, `mcaErrorGE_of_rs_append_spread`, same-length puncture-and-append `exists_mcaErrorGE_of_rs_puncture_append`. Does **not** pin prize `ε_mca` on a fixed smooth domain | ✅ append + puncture |
+| `Proxigap.Moments` | list size as a **partition function**: first/second-moment identities, average-case union bound, and the **second-moment method** (`paley_zygmund`). Average scaffold; worst-case bridge to δ* is open | ✅ proved |
+| `Proxigap.LineDecoding` | dichotomy bookkeeping → `LineKernel` → `MCAErrorLE` (680 Def. 4.21 / Thm. 4.22 packaging); sharp constants; scalar lines \(1/q\) | ✅ proved |
 | `Proxigap.EnergyIdentity` | exact identity `E⁺(μ_s) = 3s²−3s + 24s·V₄`: defs + `T=T_triv+T_acc` + `|T_triv|=2s−3` + scaling `E⁺=s²+s·T` + boxed form under `GenericStabilizer` (**0 `sorry`**) | ✅ proved |
-| `Proxigap.EnergySumset` | annealed energy→sumset bridge: `additiveEnergy = Finset.addEnergy` + Cauchy–Schwarz `|G|⁴ ≤ \|G+G|·E⁺(G)` (pairwise distinct-sums lower bound). **Honest scope:** `r=2` only; `r`-fold coverage for full KKH/admissibility is not proved here | ✅ proved |
+| `Proxigap.Rung` | fold / two-word descent identity (`notes/rung_theorem.md`): pair split + coefficient split `c(x)=q₀(x²)+x·q₁(x²)`, fiber trichotomy `fiberAgr_trichotomy`, square-domain census, and the main **`rung_agr`** `agr(c,r) = 2·agr⁽²⁾ + S` on an `EnergyDomain` (char ≠ 2), plus even-word corollary `rung_agr_evenWord_evenSector` (**0 `sorry`**). **Out of scope:** per-rung `S`-sector bounds; FFT-decimation iteration | ✅ proved |
+| `Proxigap.EnergySumset` | energy→sumset bridge: `additiveEnergy = Finset.addEnergy` + Cauchy–Schwarz `|G|⁴ ≤ \|G+G|·E⁺(G)` (pairwise distinct-sums lower bound). **Honest scope:** `r=2` only; `r`-fold coverage for full KKH/admissibility is not proved here | ✅ proved |
 | `Proxigap.Attack` | **Lemma 6.12** (`winning_set_lower_bound`): a full pair list `Λ` with `0 < \|Λ\| < \|𝔽\|` yields an invalid instance won on `≥ \|𝔽\|·\|Λ\|/(\|𝔽\|+2\|Λ\|)` challenges; built from linear-functional kernel counting + **Claim B.1** (averaging + Cauchy–Schwarz) applied twice | ✅ proved |
 | `Proxigap.Protocol` | **Construction 6.9** batching IOR: relations `Rel1Mem`/`PairValid`, `winningFrac`, `BatchSoundnessGE`; **Lemma 6.13** (`batchSoundnessGE_of_line`) and **Lemma 6.12** in soundness-error form (`batchSoundnessGE_of_pairList`); the RS encoder `RSEnc` as a linear map with image `= RSCode` | ✅ proved |
 | `Proxigap.Instances.KoalaBear` | certified list blow-up over the Koala Bear prime `q = 2³¹−2²⁴+1` (the [ABF26] §6.4 base field), rate exactly 1/2: `(128 choose 64) ≈ 2¹²⁴` codewords at `δ = 1/2` (C.6), folded/antipodal rungs, and `exceeds_challenge_budget` (`q⁶ < 2¹²⁸·(128 choose 64)` via the central-binomial bound) | ✅ proved |
@@ -253,11 +318,11 @@ external result is missing); **open** = doable, just not done.
 - **Multi-round soundness.** Only the single-round Construction 6.9 is
   formalized. Composing rounds (the full FRI/WHIR folding, Construction 6.2)
   to an end-to-end soundness error is a larger open target.
-- **The `E[Λ²] = Q(G)` bridge.** `Moments` (annealed second moment) and
+- **The average→worst-case list bridge.** `Moments` (average second moment) and
   `EnergyIdentity` (`E⁺(μ_s) = 3s²−3s+24s·V₄`) / `EnergySumset` (pairwise
-  `|G+G|`) are ends of the quenched-vs-annealed reduction; connecting them
-  into a worst-case list bound — and lifting pairwise sums to `r`-fold
-  coverage — is the analytic core the research notes are circling (`notes/`).
+  `|G+G|`) are ends of that reduction; connecting them into a worst-case list
+  bound — and lifting pairwise sums to `r`-fold coverage — is the analytic
+  core the research notes are circling (`notes/`).
 - **GGR11 / Lemma 2.10 for general codes.** The covering-argument form of
   interleaving (exponent independent of `m` without using MDS distance) is
   flagged open in [ABF26] §7; our RS-specific same-constant bound does not
