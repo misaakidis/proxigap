@@ -86,6 +86,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_rung2w.py](verify_rung2w.py) | Two-word rung identity for arbitrary words (interleaved + S-sector accounting) |
 | [verify_rate_half.py](verify_rate_half.py) | Rate-1/2 prize-shape toy: subcritical S empty; fiber S=4 E-lemma atom |
 | [verify_almost_all_f.py](verify_almost_all_f.py) | Almost-all-\(f\) moments over fiber disorders; toy \(\mathbb E[T]\approx0.6\)–\(0.7\), \(\mathrm{frac}(T{=}0)\approx0.83\)–\(0.85\) [FACT-C] |
+| [verify_almost_all_f_p3.py](verify_almost_all_f_p3.py) | Cell independence: hit \(\le2/p\), diff-cell indep HOLD; same-cell may anti-correlate |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -162,4 +163,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md). Sh
 
 ---
 
-*Last updated: almost-all-\(f\) toy moments GO (E[T]≈0.6–0.7, frac0≈85%; a=11 empty); DIRECTION north star updated.*
+*Last updated: P3 cell independence HOLD (≤2/p, diff-cell indep); first-moment sketch — live-pair count is the remaining cut.*

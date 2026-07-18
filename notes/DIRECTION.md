@@ -31,11 +31,11 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — almost-all-\(f\) moments at toy, then proof sketch.**
-   Script: `verify_almost_all_f.py`. Record predictions before run.
-   Target: measure \(\mathbb E[T],\,\mathbb E[T^2]\) / fraction \(T=0\)
-   for fiber class at rate-1/2 toys; check independence-over-\(f\) of
-   distinct-cell S-hits (\(\le 2/p\)).
+1. **Primary — close \(\mathbb E_f[T]\) via live-pair count.**
+   Cell-hit lemmas [FACT-C, §9]: \(\mathbb P\le2/p\), diff-cell
+   independence. First-moment sketch (§10) shows the crude \(p^7(2/p)^4\)
+   union is vacuous; need an interpolation/Weil bound on pairs that can
+   realize \(S\ge s_0\). Toy moments already GO (§8).
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);
    not blocking the almost-all-\(f\) theorem.
@@ -43,8 +43,7 @@ annealed pricing at deployed shape.
    paper-level almost-all-\(f\) statement freezes. ListToMCA builds; keep
    as MCA dual, not the north star.
 4. **Submission:** §A.5.3 frozen; Link A / descent evidence enter as
-   top-level only after M1-style almost-all-\(f\) toy evidence lands.
-
+   top-level only after the live-pair bound lands.
 ## Standing discipline
 
 - Predict-then-run; contradictions are headlines.

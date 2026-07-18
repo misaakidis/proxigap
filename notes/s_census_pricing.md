@@ -219,3 +219,107 @@ fiber disorders are already safe at the E-lemma threshold; the
 exceptional set is small and atom-structured. Next: prove
 \(\mathbb E_f[T]\) / concentration at this shape (cell independence +
 pair coincidences), then lift \(n\).
+
+## 9. Cell independence — predictions (before `verify_almost_all_f_p3.py`)
+
+Deferred P3 from §8. Fiber \(r(x)=f(x^4)\) gives \(r_e(y)=f(y^2)\);
+cell of \(y\in\mu_{n/2}\) is \(y^2\in\mu_{n/4}\). For fixed
+\((q_0,q_1)\) with \(q_1(y)\ne0\):
+\[
+\mathbf 1_{\mathrm{hit}}(y)\iff f(y^2)\in\{q_0(y)\pm s(y)q_1(y)\}
+\quad\Rightarrow\quad
+\mathbb P_f[\mathrm{hit}(y)]\le 2/p.
+\]
+Distinct cells \(\Rightarrow\) independent over \(f\).
+
+Toy: \(n{=}16\), \(m{=}8\), \(p\in\{97,193\}\), \(N_f{=}2000\),
+\(N_{\mathrm{pairs}}{=}30\) random pairs.
+
+1. **P3a.** Empirical mean hit rate \(\le 2/p\) (5% sampling slack).
+2. **P3b.** Diff-cell: \(\mathbb E[I_y I_{y'}]\approx\mathbb E[I_y]\mathbb E[I_{y'}]\).
+3. **P3c.** Same-cell joints visibly larger than diff-cell (dependence).
+
+**RESULTS (`verify_almost_all_f_p3.py`, 2026-07-18) [FACT-C].**
+
+| \(p\) | \(2/p\) | mean hit | \(\mathbb E[I_y I_{y'}]\) diff / prod | same / prod |
+|---|---:|---:|---|---|
+| 97 | 0.02062 | 0.02032 | \(4.04\cdot10^{-4}\) / \(4.12\cdot10^{-4}\) | \(2.95\cdot10^{-4}\) / \(4.15\cdot10^{-4}\) |
+| 193 | 0.01036 | 0.01034 | \(1.20\cdot10^{-4}\) / \(1.07\cdot10^{-4}\) | \(1.81\cdot10^{-4}\) / \(1.07\cdot10^{-4}\) |
+
+- **P3a HOLD** (mean hit \(\le 2/p\) both primes).
+- **P3b HOLD** (diff-cell joint \(\approx\) product).
+- **P3c FAIL in predicted direction at \(p{=}97\)** — same-cell joint can be
+  *smaller* than the product (anti-correlation when the two target
+  2-sets for \(f(\mathrm{cell})\) are disjoint). At \(p{=}193\) same-cell
+  joint exceeds the product. Dependence is real; the sign is not
+  uniformly positive. **Better for moments:** intra-cell coupling can
+  suppress multi-hits inside a cell.
+
+## 10. First-moment sketch for \(\mathbb E_f[T]\) [DERIV]
+
+Notation at a fixed rung half-domain of size \(h=n/2\). Fiber disorder
+\(f\) uniform on \(\mathbb F_p^{h/\tau}\) (\(\tau=t/2\) after even
+push-down; toy \(\tau=2\), \(h/\tau=4\) cells). For a pair
+\((q_0,q_1)\) with \(q_1\not\equiv0\),
+\[
+S=\sum_{y\in\mu_h}\mathbf 1_{\mathrm{hit}}(y),\qquad
+T=\#\{(q_0,q_1):\ S\ge s_0\}.
+\]
+Write \(\mu_h=\bigsqcup_{c}\mathrm{Cell}(c)\) by \(c=y^2\).
+
+**Lemma (per-point hit).** If \(q_1(y)\ne0\) then
+\(\mathbb P_f[\mathrm{hit}(y)]\le 2/p\). If \(q_1(y)=0\) the point is
+not an S-contributor (E-lemma regime). [FACT-C: §9.]
+
+**Lemma (diff-cell independence).** For \(y,y'\) in distinct cells,
+\(\mathbf 1_{\mathrm{hit}}(y)\) and \(\mathbf 1_{\mathrm{hit}}(y')\) are
+independent over \(f\). [FACT-C: §9.]
+
+**Intra-cell.** Conditions in one cell share \(f(c)\); the event
+"\(\ge k\) hits in \(\mathrm{Cell}(c)\)" is a Boolean condition on a
+single field element against \(\le 2|\mathrm{Cell}|\) targets determined
+by \((q_0,q_1)\) — a pair-only predicate (rs-mca quotient-locator shape).
+
+**First-moment bound (toy shape).** Let \(\mathcal P\) be the set of
+mixed pairs of the correct degree. Then
+\[
+\mathbb E_f[T]
+=\sum_{(q_0,q_1)\in\mathcal P}
+\mathbb P_f[S\ge s_0].
+\]
+Partition \(S=\sum_c S_c\) by cells. On the event that each cell
+contributes at most \(1\) hit (the typical regime when targets disagree —
+§9 anti-correlation), \(S\) is a sum of independent Bernoulli(\(\le2/p\))
+across cells, so
+\[
+\mathbb P_f[S\ge s_0]
+\le\binom{C}{s_0}\Bigl(\frac2p\Bigr)^{s_0},
+\]
+\(C=\#\)cells. At the toy (\(C=4\), \(s_0=4\), \(p=97\)):
+\(\binom44(2/97)^4\approx1.8\cdot10^{-7}\). Multiplying by
+\(|\mathcal P|\le p^{m_0+m_1}-p^{m_0}\) (\(m_0{=}4,m_1{=}3\Rightarrow
+\sim p^7\)) gives a crude union
+\[
+\mathbb E_f[T]\;\lesssim\;p^7\cdot(2/p)^4\;=\;16\,p^3,
+\]
+which is **vacuous** at toy (\(16\cdot97^3\sim10^7\)) — the same
+structural underdetermination as the no-go lemma, now at the averaged
+level unless one restricts \(\mathcal P\) to the E-lemma window
+(pairs that can reach agreement \(a\) at all).
+
+**Sharpening (the live cut).** Only pairs that already meet the
+list-decoding interpolation constraints for some fiber \(r\) can enter
+\(T\). Equivalently, enumerate by choosing \(s_0\) hit cells and solving
+for \((q_0,q_1)\) — the §6 rate-half atom count. Empirically
+\(|\{(q_0,q_1):S=4\}|\) per \(f\) has mean \(0.6\)–\(0.7\) (§8), so the
+effective \(|\mathcal P_{\mathrm{live}}|\) after interpolation is
+\(O(p^{O(1)})\) with a small constant, not \(p^7\). **Open:** replace
+the empirical live-pair count by a Weil/interpolation bound so that
+\[
+\mathbb E_f[T]\;\le\;O\bigl(C^{s_0}(2/p)^{s_0}\cdot\#\{\text{pairs fixed by }s_0\text{ hits}\}\bigr)
+\]
+is \(o(1)\) (or \(\le\) budget) at the prize \(s_0=g+2\).
+
+**Status.** Lemmas for the \(f\)-average of a *fixed* pair are in place
+(§9). Closing \(\mathbb E_f[T]\) needs the live-pair / interpolation
+count — next theorem target, not more toys at \(n{=}16\).
