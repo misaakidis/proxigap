@@ -575,6 +575,17 @@ is folding-invariant by construction.
 | Folded RS / subspace-design [GR08; CZ25; GG25] | consumed — internalized into the alphabet | list + MCA to capacity, provably | alphabet 𝔽^s, s ≳ 16/η² (680 Thm 4.14): symbol size negates the SNARK gains |
 | Plain RS on smooth ℒ | present and **free** | Johnson provable; capacity − Θ(1/log n) provably broken; between = the prize | the reserve: Ω(1/log n) is a theorem [KKH26]; its exact value being c/log n is *this note's* tightness conjecture — see the disaggregation below |
 
+The three columns are one formula.  By §7.5, the reserve of any of these is
+capacity − δ* ≈ H₂(ρ)/**resolution**, where resolution is the number of bits
+one excess agreement buys, and the three rows differ only in what raises it:
+random RS takes the field to q ≈ 2ⁿ so resolution → n and the reserve
+collapses to the Singleton 1/n (i.e. capacity); folding packs s coordinates
+per symbol so resolution → s·log q and the reserve shrinks by s; plain smooth
+RS leaves resolution at log q, so the reserve stays H₂(ρ)/log q = Θ(1/log n).
+"Symmetry absent / consumed / free" and "resolution n / s·log q / log q" are
+the same three cases named two ways — structure is the second-order
+correction, field-and-alphabet resolution is the leading term.
+
 Folding is the instructive case: it does not remove the subgroup
 structure, it *welds* each geometric orbit (x, ωx, …, ω^{s−1}x) into one
 symbol, so that a single agreement imposes s simultaneous constraints
