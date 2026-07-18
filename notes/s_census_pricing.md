@@ -591,3 +591,62 @@ undersampling): \(\mathbb E[T]\in\{0.92,0.52,0.34,0.22\}\) at
 \(N_1=96\) becomes a theorem, not a count), then Weil on the leading
 codim-1 stratum only.
 
+## 16. Sign / 3-sing dictionary — PREDICTIONS (before `verify_live_pair_signs.py`)
+
+Working in \(\mu_8=\langle g\rangle\), cells \(\mu_4=\{y^2\}\cong\{1,i,-1,-i\}\).
+Tonelli on antipodes satisfies \(\sqrt{-y}/\sqrt y=\sqrt{-1}=:i\) (fixed branch).
+
+1. **P1 (pair+sing signs).** For geometric \(E\) (\(c_{\mathrm{sing}}=-c_{\mathrm{full}}\)),
+   the 4 good sign patterns are exactly those making the two full
+   \(\Sigma\)-cells have **matching** \(\lambda\)-weights up to the
+   \(i\)-twist:
+   \(\varepsilon_y\sqrt y\,\pi_E(y)=\varepsilon_{-y}\sqrt{-y}\,\pi_E(-y)\)
+   on neither cell, but a cross-cell ratio condition — or equivalently
+   a fixed 4-element subgroup of \(\{\pm1\}^4\). Predict: the good set
+   is a coset of a rank-2 subgroup (size 4).
+2. **P2 (3-sing \(E\)).** The 16 special \(E\) are the 3-point sets whose
+   discrete logs form a 3-term AP in \(\mathbb Z/8\mathbb Z\) **or** the
+   complement of that class among one-per-cell triples (exactly one of
+   these two size-16 classes).
+3. **P3 (3-sing signs).** Given special \(E\) and omit-mate, exactly 4
+   of 16 signs work; same “size-4 coset” shape as P1.
+4. **P4.** Predicates are identical at \(p=97\) and \(p=641\).
+
+**RESULTS (`verify_live_pair_signs.py`, 2026-07-18) [FACT-C]: dictionary
+CLOSED — exact Boolean predicate, \(p\in\{97,641\}\).**
+
+Write \(w(y)=\varepsilon_y\sqrt{y}\,\pi_E(y)\) (Tonelli branch as in the
+solver). Cells \(=\mu_4\) via \(y\mapsto y^2\); \(\mu_8=\langle g\rangle\).
+
+**Stratum A (3-sing) — 64 configs.**
+1. \(E=\{g^a,g^{a+d},g^{a+2d}\}\) with \(d\not\equiv0\pmod8\) and three
+   distinct cells (equivalently: one-per-cell and discrete logs form a
+   3-term AP in \(\mathbb Z/8\mathbb Z\)) — exactly 16 such \(E\).
+2. Omit the antipode of the AP **midpoint** \(g^{a+d}\).
+3. \(\Sigma=\) mates of the two endpoints \(+\) the fresh full cell.
+4. Signs: \(w=w\) on the fresh antipodal pair, and \(w=-w\) on the two
+   endpoint-mates.
+
+**Stratum B (pair+sing) — 32 configs.**
+1. \(E=\) full cell \(c\) + singleton in cell \(-c\) (8 such \(E\)).
+2. Omit the antipode of the singleton; \(\Sigma=\) the other two cells.
+3. Signs: if \((a_1,b_1)\), \((a_2,b_2)\) are the weight pairs
+   \((w(y),w(-y))\) on the two \(\Sigma\)-cells (points ordered by
+   Tonelli/sort), then
+   \[
+   (a_1,b_1)=-(a_2,b_2)
+   \quad\text{or}\quad
+   (a_1,b_1)=-(b_2,a_2).
+   \]
+
+**Verification.** The predicate selects exactly the 96 codim-1 configs
+at both primes (no false positives/negatives). P1: signs are size-4
+cosets **HOLD** (consequence of the weight rules). P2: 3-sing \(E=\)AP3
+**HOLD**. P3 **HOLD**. P4 **HOLD**.
+
+**P2 prediction refinement.** The earlier “AP or complement” fork
+resolves to **AP only** (intersection 16/16).
+
+**Next.** Promote the predicate to a lemma (why these weight matchings
+force fiber-codim 1); then price \(\mathbb E[T]\sim 96/p\) leading term.
+

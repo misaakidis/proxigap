@@ -91,6 +91,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [verify_live_pair.py](verify_live_pair.py) | Live-pair atom solve ≡ list enumerator [FACT-C] |
 | [verify_live_pair_delta.py](verify_live_pair_delta.py) | Fiber-codim split: \(N_1{=}96\), \(N_2{=}4384\); \(N_1/p+N_2/p^2\) explains \(\mathbb E[T]\) [FACT-C] |
 | [verify_live_pair_N1.py](verify_live_pair_N1.py) | Geometric ID of the 96: pair+sing \(c_{\mathrm{sing}}=-c_{\mathrm{full}}\) + 3-sing split [FACT-C] |
+| [verify_live_pair_signs.py](verify_live_pair_signs.py) | Exact N1 Boolean dictionary (AP3+weights / opposite-cell+pairings) = codim-1 [FACT-C] |
 | [verify_rigidity.py](verify_rigidity.py) | Rigidity calibration: Bass \(\sigma_{\min}\) (~const) + check of Myerson/Barber \(f(4,s)=4\sin^2(\pi/s)\) (\(s\le256\)) |
 | [verify_multiplace.py](verify_multiplace.py) | Experimental \(\|\lambda\|_2/\|\lambda\|_\infty\) probe toward Lemma A.5.3.9 (float path; exact census remains `verify_bass_coords.py`) |
 | [verify_small_places.py](verify_small_places.py) | S1 falsification: small-place counts vs \(\|\lambda(\alpha)\|_2=\Theta(\sqrt{s})\) bulk; constant-sum kill example |
@@ -167,4 +168,4 @@ Linked with commentary in [minimal_reading_list.md](minimal_reading_list.md); re
 
 ---
 
-*Last updated: N1 geometry — 32 pair+sing (\(c_{\mathrm{sing}}=-c_{\mathrm{full}}\) in \(\mu_4\)) + 64 three-sing; omit always \(E\)-mate (§15).*
+*Last updated: N1 dictionary CLOSED — exact Boolean predicate (AP3+weight rules / opposite-cell pairings) equals the 96 [FACT-C].*

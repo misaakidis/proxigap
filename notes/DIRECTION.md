@@ -31,12 +31,11 @@ annealed pricing at deployed shape.
 
 ## Priority stack
 
-1. **Primary — close the sign predicate on the two N1 strata.**
-   §15 [FACT-C]: \(N_1=96=64+32\) splits as 3-sing / pair+sing with
-   explicit \((E,\Sigma)\) geometry (omit-mate + cell fill); signs still
-   thin 1920→96. Then Weil on the leading \(1/p\) stratum; lift \(N_1\)
-   to prize \(s_0=g+2\). Concentration already improves with \(p\)
-   (`frac0`→0.95 at 641, \(n_f{=}200\)).
+1. **Primary — prove the N1 weight-matching lemma, then price \(1/p\).**
+   §16 [FACT-C]: exact Boolean dictionary for all 96 (AP3+mid-omit+weight
+   rules / opposite-cell+weight pairing). Next: why these force
+   fiber-codim 1; then \(\mathbb E[T]\sim N_1/p\) with error from \(N_2/p^2\).
+   Concentration already improves with \(p\) (`frac0`→0.95 at 641).
 2. **Background:** cheaper Curve certificates (analytic emptiness) —
    exhaustive \(C(n/2,5)\) is polynomial in \(n\) (T3 wall-clock FAIL);
    not blocking the almost-all-\(f\) theorem.
