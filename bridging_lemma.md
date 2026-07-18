@@ -17,7 +17,7 @@ cap, triple rigidity — RS instance via `RSCode_agreement_le`), B7, B10
 annealed benchmark `card_agree_ge_le : #{g : agr(g,u) ≥ m} ≤ C(n,m)q^{n−m}`
 the per-(c,γ) generator count `card_generators_cluster_le`, and the full
 half-quenched moment `sum_generators_cluster_le` — B8 is now entirely
-machine-checked).  Prose-only: B6 (narrative); B9's RS-collapse step (its algebraic core `twotier_components` is Lean, `Proxigap/TwoTier.lean`).*
+machine-checked).  Prose-only: B6 (narrative). B9 fully Lean: `twotier_components` (`Proxigap/TwoTier.lean`) + `twotier_collapse` (`Proxigap/TwoTierCollapse.lean`).*
 
 ## Setting
 

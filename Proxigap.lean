@@ -21,3 +21,4 @@ import Proxigap.Interface
 import Proxigap.LineDecoding
 import Proxigap.CurveDichotomy
 import Proxigap.TwoTier
+import Proxigap.TwoTierCollapse
