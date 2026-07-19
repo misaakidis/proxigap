@@ -347,3 +347,80 @@ this session's standing pattern. **A reader should weight my structural
 observations above my inferences from them**, and the observations here (§1's
 `FT([2]_*)` identification, §2's GOS rank proof, §5's exact involution identity)
 are the parts worth keeping.
+
+---
+
+## 6.7 §6.4.2's determinant-twist caveat is UNNECESSARY — fourth self-correction
+
+§6.4.2 said the reduction to the self-dual branch *"needs a twist by a square
+root of `det 𝓕_j`"* and called that a routine-but-uncarried-out obligation. **On
+inspection it is not needed at all.** I reached for the wrong FKM theorem.
+
+### 6.7.1 Thm 2.10 is the non-self-dual case
+
+Cor. 1.6(1) is the **self-dual** clause — hence my square-root requirement. But
+FKM state **Thm 2.10 "separately as a more general version of Theorem 2.7 which
+is useful when some sheaves are not self-dual"**, and it handles
+
+    𝓕_{m,n} = ⊗_i (𝓕_i^{⊗m_i} ⊗ D(𝓕_i)^{⊗n_i})
+
+**directly, with no self-duality hypothesis.** Its criterion is that `Λ_i` be an
+irreducible **representation of `G_i^0`** which is a subrepresentation of
+`Std_i^{⊗m_i} ⊗ D(Std_i)^{⊗n_i}`.
+
+> **The self-duality that matters is `Std ≅ Std^∨` as an `SL₂`-representation —
+> which is automatic and group-theoretic — not `𝓕 ≅ 𝓕^∨` as sheaves, which is
+> what would have required a trivial determinant.**
+
+So `Std^{⊗m_i} ⊗ D(Std)^{⊗n_i} ≅ Std^{⊗(m_i+n_i)}`, containing the trivial rep
+iff `m_i + n_i` is even — the parity criterion, with **no twist**.
+
+### 6.7.2 The one thing that does need checking: `G_geom^0 = SL₂`
+
+Def. 2.1(2) requires `G_i^0` to have **simple Lie algebra**, so `G^0 = SL₂` (not
+`GL₂`, whose `𝔤𝔩₂ = 𝔰𝔩₂ ⊕ centre` is not simple). Our `det 𝓕_j` is non-trivial,
+so `G_geom ⊄ SL₂`. But:
+
+- `det 𝓕_j = c_j·L_{χ_(j)}(t) ⊗ L_{ψ(−1/4t)}`;
+- a **Kummer** sheaf `L_χ` has geometric monodromy image `μ_d` — **finite**;
+- an **Artin–Schreier** sheaf `L_{ψ(f)}` has image inside `ℤ/p` — **finite**.
+
+So `det`'s geometric monodromy image is **finite**, hence
+`G_geom^0 ⊆ ker(det) = SL₂`. Combined with A0(2)'s `G_geom ⊇ SL₂`:
+
+> **`G_geom^0 = SL₂` exactly.** Def. 2.1(2) is satisfied (`𝔰𝔩₂` simple), and
+> `Std_i` is the standard 2-dimensional representation as Thm 2.10 requires.
+
+### 6.7.3 Consequence
+
+**M1's original argument was right on this point too.** `M1_goursat_2kappa.md`
+Lemma 3.1 absorbs duals via the *sheaf* identity `𝓕^∨ ≅ 𝓕 ⊗ δ^{−1}` (valid for
+any rank-2 sheaf, trivial determinant or not) and then works with `∏SL₂`
+representations — exactly Thm 2.10's setting. **No determinant twist is required
+anywhere.**
+
+| §6.4.2 claim | status |
+|---|---|
+| reduction needs a `det` square-root twist | **WITHDRAWN** — wrong theorem invoked |
+| `G_geom^0 = SL₂` | **CONFIRMED** — `det` has finite geometric monodromy |
+| parity criterion applies without twisting | **CONFIRMED** — Thm 2.10 |
+
+## 6.8 Sign-off, final
+
+Of my **four** specialist findings, **three were wrong** — the determinant
+factor-of-2, §5's `ξ`-clause consequence, and now §6.4.2's twist requirement.
+All three were interpretive; every underlying computation held.
+
+**Remaining obligations for "Layer 1 is a theorem":**
+
+1. **Write E4.** Its stated form is confirmed (§6.1); the `FT([2]_*)`
+   identification (§1) suggests Katz/Laumon determinant-of-FT formulas as a
+   route.
+2. **Def. 2.1(3) "Goursat-adapted"** — needs Katz *ESDE* p. 24, which I could
+   not obtain. FKM treat it as routine for same-type `SL_r` factors
+   (Example 2.3(3): *"all conditions … are clearly met"*).
+
+**That is the entire list.** Both are literature/write-up tasks, not open
+mathematics. The reviewers' "single point of failure" has been reduced to one
+unwritten derivation whose answer is already confirmed numerically, and one
+definition I could not source.
