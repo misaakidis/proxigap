@@ -16,7 +16,7 @@ hypothesis refinement, and one is a flagged question I could not settle.*
 | `G_geom ⊇ SL₂` for **all** `j ≢ 0` | **CONFIRMED** — my dihedral attack failed (§4) |
 | the family is FKM-"generous" | **PLAUSIBLE**, and the corpus's A0 checks are the right ones |
 | `j = d/2` is unexceptional | **REFUTED** — it carries FKM's *special involution* (§5) |
-| `det 𝓕_j` wild part `= ψ(−1/4t)` | **FLAGGED** — my computation suggests `ψ(−1/2t)` (§6) |
+| `det 𝓕_j` wild part `= ψ(−1/4t)` | **CONFIRMED (§6.1)** — my factor-of-2 concern is REFUTED |
 
 **Net: the edifice stands, but one hypothesis is finer than recorded, and one
 determinant claim needs re-checking.** Neither is fatal; both are the sort of
@@ -133,7 +133,7 @@ index separately by the Salié-type closed form, or (ii) carry FKM's `ξ`-relati
 normality through the bookkeeping. (i) is cleaner and matches how the corpus
 already treats `d = 2`.
 
-## 6. FLAGGED: the determinant may be off by a factor of 2
+## 6. ~~FLAGGED: the determinant may be off by a factor of 2~~ — REFUTED, see §6.1
 
 A0(3) records `det 𝓕_j = c_j · L_{χ_(j)}(t) ⊗ L_{ψ(−1/4t)}`, and the corpus's
 **selection rule is derived from this**.
@@ -186,3 +186,72 @@ on "Layer 1 is a theorem" until both are done.
 - Whether `j = d/2` even occurs in "selection-allowed" tuples. **If the corpus's
   selection rule already excludes it, §5 is moot** — worth checking first, and
   it would be the cheapest possible resolution.
+
+---
+
+## 6.1 The determinant question — SETTLED, and my concern was WRONG
+
+*Script: `../experiments/determinant_check.py` plus the corrected constancy test.*
+
+I flagged (§6) that `det 𝓕_j`'s wild part might be `ψ(−1/2t)` rather than
+A0(3)'s `ψ(−1/4t)`, on the grounds that `ψ(−1/4t)` is a rank-1 factor of the
+*whole* rank-2 sheaf and `det(𝓛⊗𝓗) = 𝓛^{⊗2}⊗det𝓗`. I explicitly left open the
+escape: *"unless `det FT([2]_*L)` supplies a compensating `ψ(+1/4t)`, which is
+possible and which I have not computed."*
+
+**Computed. The escape is what happens. A0(3) is correct.**
+
+**Method** (the corpus's own Lefschetz route): `det = (T² + T⁽²⁾)/2` with
+`T⁽²⁾` the analogous sum over `𝔽_{p²}` (`Norm`/`Trace` via
+`𝔽_p[x]/(x²−r)`).
+
+- **Purity check passes**: `‖det| − p‖ ≤ 8·10⁻¹³` at every `t`. (The repo notes
+  this check once caught a sign error; it passes here, so the computation and
+  the `+` sign convention are both sound.)
+- **Wild-part test**: if `det = c·χ(t)·ψ(α/t)` then
+  `f(t₁)f(t₂)/f(t₁t₂) = c` is **constant** — not 1. *(My first attempt tested
+  equality to 1 and was therefore wrong; both candidates "failed". Corrected to
+  a constancy test.)*
+
+| `p, d` | `α = −1/4t` | `−1/2t` | `+1/4t` | no wild |
+|---|---|---|---|---|
+| 41, 8 | **0.0000** | 1.3380 | 1.1887 | 1.3380 |
+| 73, 8 | **0.0000** | 1.3416 | 1.3667 | 1.3416 |
+| 97, 8 | **0.0000** | 1.4148 | 1.3324 | 1.4148 |
+| 97, 16 | **0.0000** | 1.4148 | 1.3324 | 1.4148 |
+
+> **`α = −1/4t` gives spread exactly `0`; every alternative fails by ~1.3–1.4.
+> A0(3) is CONFIRMED, my §6 concern is REFUTED, and the selection rule derived
+> from the determinant STANDS.**
+
+Mechanism: `det FT([2]_*L_{ρ^j(x−1)})` does supply a compensating `ψ(+1/4t)`,
+cancelling one of the two `ψ(−1/4t)` factors — the possibility I named but did
+not compute. Fourier transform of a tame sheaf being wild at `∞` is exactly the
+expected behaviour.
+
+## 6.2 Also checked: the selection rule does **not** exclude `j = d/2`
+
+§8's cheapest-resolution suggestion. Grepping `a0_monodromy_family.md`,
+`a0_closures.md`, `layer1_all_k_680.md`: the selection rule excludes **`0`-slots
+only**. **`j = d/2` is not excluded**, so **§5 stands** and the special-involution
+bookkeeping is genuinely required.
+
+## 6.3 Net specialist verdict, revised
+
+| my finding | outcome |
+|---|---|
+| §4 `G_geom ⊇ SL₂` — attacked via the `[2]_*` structure | **attack failed; corpus survives** |
+| §5 `j = d/2` carries FKM's special involution | **stands**, and is not excluded by the selection rule |
+| §6 determinant off by a factor 2 | **REFUTED — corpus correct** |
+
+**One real finding out of three probes.** The Layer-1 edifice is in better shape
+than my §0 summary implied: two of my three attacks confirmed the corpus, and the
+surviving issue (§5) is a *localised, repairable* hypothesis refinement at one
+index out of `d`, not a structural failure.
+
+**Revised sign-off position**: I would sign off on the reduction's shape and on
+A0(1)–(3). The one change required before "Layer 1 is a theorem" is stating the
+`j = d/2` treatment — either exclude that index and handle it by the Salié closed
+form, or carry FKM's `ξ`-relative normality (Def. 1.3(3)) through the
+bookkeeping. E4's derivation should still be *written*, but §6.1 is evidence its
+stated form is **right**.
