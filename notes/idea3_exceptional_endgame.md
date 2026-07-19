@@ -179,3 +179,81 @@ attempted here.
 | small-norm signature is universal | **refuted** — large-`s` only (§6.2) |
 | forward test / explicit enumerability | **`[BLOCKED]`** — §6.3 |
 | asymptotic separation grows | **`[PLAUSIBLE]`** — `s²` vs `6^{s/4}` (§6.4) |
+
+---
+
+## 8. The `s = 32` probe: §6.4's prediction is **REFUTED**
+
+*`experiments/targetE_s32_probe.py`. `s = 32` is the largest level where the full
+family is enumerable, and §6.4 predicted separation would "just be appearing"
+there. It is not.*
+
+### 8.1 The family, exactly
+
+Reducing `ζ^{L+16} = −ζ^L`, each of the six terms of `x = Σ₃ζ^a − Σ₃ζ^b`
+contributes `±e_j` **independently** (the `a`/`b` choice and the `L ≥ 16` choice
+each flip a sign, both free). So the family is *exactly*
+
+    { c ∈ ℤ¹⁶ : |c|₁ ≤ 6, |c|₁ even }  —  **1,594,368 elements**,
+
+with no realizability check needed. All `1,594,368` norms computed exactly
+(negacyclic determinants, batched).
+
+### 8.2 The observed "resonance" is the **median**
+
+| quantile | q1 | q10 | q25 | **q50** | q75 | q90 | q99 |
+|---|---|---|---|---|---|---|---|
+| `\|N(x)\|` | `1.9·10²` | `5.5·10³` | `5.0·10⁴` | **`3.06·10⁵`** | `2.3·10⁶` | `1.9·10⁷` | `8.3·10⁸` |
+
+The invariant at the `s = 32` worst prime (`p = 577`) has `|N| = 295424`.
+
+> **Fraction of the family with `|N| ≤ 295424`: 0.4889.** The observed invariant
+> sits at the **49th percentile** — it is a *completely typical* element.
+> **There is no small-norm anomaly at `s = 32` whatsoever.**
+
+### 8.3 My `6^{φ(s)/2}` heuristic was also wrong
+
+§6.2 estimated typical `|N| ≈ 6^{φ(s)/2} = 1.68·10⁶` at `s = 32`. The measured
+median is `3.06·10⁵` — **5× smaller**, and `71.8%` of the family lies below the
+heuristic value. The heuristic is a poor baseline; **empirical medians are the
+right one**, and I should have measured before extrapolating.
+
+### 8.4 Recomputed against empirical medians
+
+Fitting `median ≈ C^{φ(s)}` from the two measured levels (`1.8·10³` at `s=16`,
+`3.06·10⁵` at `s=32`) gives `C ≈ 1.90`, hence an *extrapolated* median
+`≈ 8.9·10⁹` at `s = 64`:
+
+| `s` | median | observed | **obs / median** |
+|---|---|---|---|
+| 16 | `1.8·10³` | `1.08·10⁴` | **6.0** — above |
+| 32 | `3.06·10⁵` *(measured)* | `2.95·10⁵` | **0.96** — *at* the median |
+| 64 | `8.9·10⁹` *(extrapolated)* | `3.17·10⁴` | **3.6·10⁻⁶** |
+
+> **The separation appears between `s = 32` and `s = 64`, not at `s = 32`.** At
+> `s = 16` and `s = 32` the worst prime's invariant is typical; only at `s = 64`
+> is it anomalous, by ~5–6 orders of magnitude.
+
+### 8.5 What survives, and a new caveat
+
+- **`targetEprime.md` §8.1's `s = 64` anomaly survives** — it is robust to the
+  baseline correction (`10⁻⁸` of the heuristic, `10⁻⁶` of the extrapolated
+  median). The *conclusion* has now been checked against three different
+  baselines and holds each time.
+- **§6.4's "s = 32 is where separation begins" is refuted**, and with it the
+  hope that `s = 32` offers a cheap window onto the phenomenon.
+- **New caveat**: the `s = 64` comparison now rests on an **extrapolated** median
+  (`C ≈ 1.90` fitted from two points), not a measured one. The anomaly is `10⁻⁶`,
+  so it survives even a large extrapolation error — but it is no longer a purely
+  measured statement, and the fit has two points.
+
+### 8.6 Consequence for idea 3
+
+The enumerable-list premise needs a norm cut that is *both* sparse and contains
+the bad primes' invariants. §8.2 shows that at every enumerable level the
+invariants are typical, so **no such cut exists where we can compute**, and at
+`s = 64` where the cut would exist, the family is `~10¹⁰`.
+
+> **§6.3's obstruction is confirmed and sharpened**: it is not that `s = 32` was
+> merely too small — `s = 32` shows *zero* separation, so the crossover is
+> abrupt and lies above the computable range entirely.
