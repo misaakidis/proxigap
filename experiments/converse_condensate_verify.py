@@ -23,6 +23,9 @@ def invariant(M, d, s):
     S = set(M)
     return all(((a + step) % s) in S for a in S)
 
+informative = 0
+vacuous = 0
+by_w = {}
 print(f"{'s':>4}{'w':>3}{'j':>3}{'d':>4} {'#(p_1..p_w=0)':>14} {'#mu_d-inv':>10}  verdict")
 bad = []
 for s in (8, 16, 32):
@@ -35,6 +38,18 @@ for s in (8, 16, 32):
             if not ok:
                 bad.append((s, w, j, d, sorted(set(A) - set(B))[:3], sorted(set(B) - set(A))[:3]))
             if A or B:
+                informative += 1
+                by_w[w] = by_w.get(w, 0) + 1
                 print(f"{s:>4}{w:>3}{j:>3}{d:>4} {len(A):>14} {len(B):>10}  {'OK' if ok else 'MISMATCH'}")
+            else:
+                vacuous += 1
+                by_w.setdefault(w, 0)
 print()
-print("MISMATCHES:", bad if bad else "none -- converse holds on all tested (s,w,j)")
+print(f"informative rows: {informative}   vacuous (both sides empty, not shown): {vacuous}")
+for w in sorted(by_w):
+    if by_w[w] == 0:
+        print(f"  *** w={w}: 0 informative rows -- this entire slice tests NOTHING ***")
+print("MISMATCHES:", bad if bad else
+      ("none -- but see the vacuous count above; 'none' over 0 informative rows "
+       "is not evidence" if informative == 0 or any(v == 0 for v in by_w.values())
+       else "none -- converse holds on all tested (s,w,j)"))

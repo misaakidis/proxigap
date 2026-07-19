@@ -39,6 +39,8 @@ def T(s,j,w,p):
     if j>s: return 0
     return fiber_by_stab(s,j,w,p).get(1,0)
 
+informative = 0
+vacuous = 0
 print("checking  #{stab = mu_e}  ==  T(s/e, j/e, floor(w/e))\n")
 print(f"{'s':>4}{'j':>3}{'w':>3}{'p':>6}{'e':>3}{'observed':>10}{'predicted':>11}  ok")
 bad=[]
@@ -52,6 +54,12 @@ for (s,j,w,p) in [(16,8,2,17),(16,8,1,97),(16,6,1,97),(16,10,1,193),(16,4,2,17),
         ok = (o==pr)
         if not ok: bad.append((s,j,w,p,e,o,pr))
         if o or pr:
+            informative += 1
             print(f"{s:>4}{j:>3}{w:>3}{p:>6}{e:>3}{o:>10}{pr:>11}  {'OK' if ok else '*** MISMATCH ***'}")
+        else:
+            vacuous += 1
 print()
-print("mismatches:", bad if bad else "none -- the recursion is exact")
+print(f"informative strata: {informative}   vacuous (both 0, not shown): {vacuous}")
+print("mismatches:", bad if bad else
+      ("none, but on 0 informative strata -- NOT evidence" if informative == 0
+       else "none -- the recursion is exact"))

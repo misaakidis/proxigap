@@ -259,5 +259,8 @@ def main():
                           f"slack_2={r[2]:.4f}")
 
 
+    else:
+        print("  VERDICT: VACUOUS -- 0 rows. The T2 check produced no")
+        print("  data, so it could not have failed; nothing is confirmed here.")
 if __name__ == "__main__":
     main()

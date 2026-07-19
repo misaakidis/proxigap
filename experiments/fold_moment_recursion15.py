@@ -226,5 +226,8 @@ def main():
                  else "SUBGROUP STRUCTURE"))
 
 
+    else:
+        print("  VERDICT: VACUOUS -- 0 rows. The L1 check produced no")
+        print("  data, so it could not have failed; nothing is confirmed here.")
 if __name__ == "__main__":
     main()

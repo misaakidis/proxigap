@@ -234,7 +234,10 @@ def main():
           f"{'REFUTED' if bad_lit else 'CONFIRMED'} "
           f"-- mis-stated, rho tracks the DIAGONAL RATIO, which grows with kappa.")
     print(f"B2 substantive (slack = rho/envelope <= 1.05): "
-          f"{'REFUTED' if bad_sub else 'CONFIRMED'} ({len(rows)} points).")
+          f"{'REFUTED' if bad_sub else ('VACUOUS' if not rows else 'CONFIRMED')} "
+          f"({len(rows)} points)."
+          + ("  <-- 0 points: CONFIRMED would be vacuous, so it is not claimed."
+             if not rows else ""))
     if rows:
         print(f"    max rho at boundary = {max(r[3] for r in rows):.4f}, "
               f"max slack = {max(r[4] for r in rows):.4f}")

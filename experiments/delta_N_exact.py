@@ -159,5 +159,8 @@ def main():
             print(f"     round 16 (correct) reported {r[4]:+.4f}")
 
 
+    else:
+        print("  VERDICT: VACUOUS -- 0 rows. The E1 check produced no")
+        print("  data, so it could not have failed; nothing is confirmed here.")
 if __name__ == "__main__":
     main()
