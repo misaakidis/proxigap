@@ -61,6 +61,13 @@ the closed form to `~1%` at `p = 2¹²⁸`:
 | 0.250 | 0.602 | 0.597 |
 | 0.125 | 0.391 | 0.385 |
 
+> ⚠️ **SUPERSEDED BY §7.** The constant `c(ρ) = ρ(1−ln ρ)` is a **Stirling
+> artifact** of counting *tuples* (`n^κ/κ!`) instead of *subsets* (`C(n,m)`).
+> With the exact binomial the crossover is the fixed point
+> `capacity − δ_× = H₂(1−δ_×)/log₂ q`, and it coincides **exactly** — not
+> approximately — with the linter's audited floor. §4's "within 2%" understates
+> the result. Keep §3–4 only as the record of how it was found.
+
 ## 4. The corroboration: this reproduces the **reserve**
 
 `map_680.md` records the repo's conjectured band location as
@@ -124,3 +131,74 @@ above-Johnson challenge is answerable on smooth domains **up to
 4. **Outreach**: any draft may now quote the window split and the
    `capacity − Θ(1/log q)` prediction. It must **not** claim the crossover *is*
    the reserve — only that the two loci coincide in form (§4 caveat).
+
+---
+
+## 7. CORRECTION: the crossover **is** the audited floor, exactly
+
+*Script: `../experiments/crossover_is_the_reserve.py`. This supersedes §3–4.*
+
+### 7.1 Where §3's constant came from
+
+§3 computed `N/D` with the **tuple** count `n^κ/κ!`. The prize counts
+**`m`-subsets**: the average fiber of `E_w` is `A = C(n,m)/p^w`, and gas ⟺ `A > 1`.
+For `m` a constant *fraction* of `n` — which is the prize regime,
+`m = (1−δ)n` — those differ by exactly
+
+    log₂C(n,m) = n·H₂(α)   vs   log₂(n^m/m!) = n[α log₂(1/α) + α log₂e],   α = m/n,
+
+i.e. by `n[(1−α)log₂(1/(1−α)) − 1.4427α]` — **precisely** the `H₂(ρ)` vs
+`ρ(1−ln ρ)/ln2` gap §4 observed, vanishing as `α → 0`. It was my approximation,
+not a real gap.
+
+### 7.2 The exact statement
+
+    gas ⟺ C(n,m) > p^w ⟺ H₂(1−δ) > (capacity − δ)·log₂ q
+
+> **`capacity − δ_× = H₂(1 − δ_×)/log₂ q`** — a fixed point, since
+> `1 − δ_× = ρ + (capacity − δ_×)`.
+
+The reserve `H₂(ρ)/log₂ q` is its **first-order form** (`gap → 0`). Measured
+ratio `gap / (H₂(ρ)/log₂q)`: `0.997` (ρ=1/2), `1.050` (1/4), `1.095` (1/8) —
+stable in `n` to 4 digits, and exactly `H₂(ρ+gap)/H₂(ρ)` (at ρ=1/8:
+`H₂(0.144)/H₂(0.125) = 1.094` vs measured `1.0949`). At ρ=1/2 the correction
+vanishes because `H₂` is flat at its maximum.
+
+### 7.3 It is the **same inequality** as the shipping linter
+
+`linter/stark_lint.py::mint_margin` is
+
+    log2binom(n,m) + budget_bits − (m − k + ext)·log2(p)
+
+so `unsafe_floor_agreement` at `budget_bits = 0, ext = 0` **is** the gas/diagonal
+crossover. Verified against the shipping code:
+
+> **R2 CONFIRMED — `diff = 0` at 8/8 points** (`n = 2¹⁶,2²⁰`; `ρ = 1/2,1/4`;
+> KoalaBear and Mersenne-31). Not "the same locus to within a step" — *the same
+> integer*.
+
+**So the (V)/moment side and the audited list-budget side are not merely
+corroborating: at budget 0 they are one inequality.** The audited floor is that
+same inequality with the list-budget and extension-degree terms restored.
+
+### 7.4 The budget terms are negligible at deployed scale
+
+R3, KoalaBear `n = 2²¹`: restoring `(ext, budget) = (1,0), (4,100), (5,128)`
+moves `δ_floor` by `≤ 10⁻⁶`. Reason: those terms are `O(100)` bits against a
+binomial term of `~n·H₂ ≈ 10⁶` bits. **The reserve/crossover identification is
+robust to budget details at deployed parameters.**
+
+### 7.5 What this changes
+
+1. **Upgrade the claim.** §4 said "corroboration of the reserve's *form*". The
+   truth is stronger: **identity at budget 0**, verified against shipping code.
+   Two derivations — moments of `E_w` on `μ_n`, and the pigeonhole list-budget
+   floor — are the same counting inequality read two ways.
+2. **Use the fixed point, not `H₂(ρ)/log₂q`**, when quoting numbers: the
+   first-order form is 9% off at ρ = 1/8.
+3. **The window-split numbers stand** (§5) with minor revision: at ρ=1/8,
+   `δ_× = 0.8558` (was 0.8552), sliver `0.0192` (was 0.0198).
+4. **P3 is now trivial**: the linter *already computes the band edge*. The
+   `w`-band readout the handoff asks for is a presentation change — report
+   `w/n = capacity − δ` and which side of `unsafe_floor_agreement(…,0,0)` the
+   parameters sit on — **not new math**.
