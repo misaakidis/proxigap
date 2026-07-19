@@ -26,3 +26,5 @@ import Proxigap.Majorization
 import Proxigap.NewtonBridge
 import Proxigap.Rigidity
 import Proxigap.InteriorBound
+
+import Proxigap.DiagonalEnergy

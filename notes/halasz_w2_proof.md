@@ -88,6 +88,11 @@ Dividing by `p²` gives `ρ_± ≤ 32/s² + e^{−s/8}`. ∎
 - **The load-bearing input** is exactly `R_2 = 2s²−s` (no additive structure
   beyond the diagonal), a `char ≠ 2` fact — *two power sums determine two points*.
   Nothing else arithmetic is used; no Weil bound, no `√p`.
+  **This input is now machine-checked in Lean** (`Proxigap/DiagonalEnergy.lean`):
+  `moment_pair_iff` (`a+b=c+d ∧ a²+b²=c²+d² ↔ (c,d)∈{(a,b),(b,a)}`, char ≠ 2) and
+  `card_momentPairs` (`#{(a,b,c,d)∈G⁴ : a+b=c+d, a²+b²=c²+d²} = 2|G|²−|G|`),
+  standard axioms, 0 sorry. The analytic layer-cake around it (Steps 1–4) stays
+  on paper.
 - **Honest scope / remaining steps to the prize claim.**
   1. **Signed model, not constant weight.** This bounds `ρ_±` for the ±1-cube
      (`P_d` family), the residual isolated by `coding_reframe.md`. The list kernel
