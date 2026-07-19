@@ -158,3 +158,83 @@ favourable one:
   (`mean_p excess ≍ N_3 = s^6/p²`, `targetE_excess.md` §2) — so §2 explains why
   the *mean* is right, and leaves the *tail* as the open part, which is exactly
   where `targetE_tail_law.md` located the difficulty.
+
+---
+
+## 6. The correlation, attacked: reformulation [THM] + a refuted hypothesis
+
+### 6.1 What the fold does to the two conditions [THM]
+
+With `φ: μ_s → μ_{s/2}`, `a ↦ a²` — the FRI fold, 2-to-1 with kernel `{±1}`:
+
+> `x ≡ 0` is a **first-moment match for `(A,B)` at level `v`**;
+> `y ≡ 0` is a **first-moment match for `(A², B²)` at level `v−1`**.
+
+So, exactly:
+
+> ### `R_3` counts pairs that match in first moment at one tower level **and whose folds match in first moment at the next**.
+
+Both conditions are the *same* condition, applied at consecutive levels. This is
+a cleaner statement of `R_3` than the `(p_1, p_2)` form and it is manifestly a
+statement about the fold.
+
+### 6.2 The fibre picture, and why the naive count gives exactly birthday
+
+Fix a folded pair `(C,D)` with `ΣC ≡ ΣD`. Its preimages are the `8` sign choices
+`A = (±u_1, ±u_2, ±u_3)`, `u_i² = c_i`, likewise `8` for `D`. The level-`v`
+condition then reads
+
+    ±u_1 ± u_2 ± u_3  ≡  ±v_1 ± v_2 ± v_3   (mod p),
+
+a **signed-sum matching condition** — the same object as `S(c,c')` in
+`fold_moment_recursion.md`, i.e. a **Littlewood–Offord** count. Counting naively:
+`≈ (s/2)^6/p` folded pairs `×` 64 sign combinations `×` rate `1/p` gives
+`s^6/p²` — **the birthday rate exactly**. So no correlation comes from the fibre
+count itself, and any anomaly must be a *deviation* in this Littlewood–Offord
+count.
+
+### 6.3 Hypothesis: the spike is Littlewood–Offord degeneracy — **REFUTED**
+
+The natural mechanism: when the `u_i, v_j` carry additive structure mod `p`, many
+sign patterns satisfy the matching simultaneously, so one folded pair spawns a
+cluster of collisions. Predicted signature: at a spike prime, collisions
+concentrate on few folded pairs with large multiplicity.
+
+`experiments/targetEprime_lo.py`, `s = 64`:
+
+| prime | `r₂` | free orbits | distinct folded pairs | orbits per folded pair | max cluster |
+|---|---|---|---|---|---|
+| **7937** | **22.25** | 34 | 20 | `{1:6, 2:14}` | **2** |
+| 2113 | 0.95 | 6 | 6 | `{1:6}` | 1 |
+| 3329 | 2.31 | 6 | 6 | `{1:6}` | 1 |
+| 9473 | 6.42 | 2 | 2 | `{1:2}` | 1 |
+
+> **The effect is real but far too small.** Mean orbits per folded pair is `1.70`
+> at the spike against `1.00` at all three controls — so Littlewood–Offord
+> degeneracy *is* present and *is* absent at controls. But **the max cluster is
+> 2**, so it can account for at most a factor `≈1.7`, against a spike of `22×`.
+
+### 6.4 What the anomaly actually is
+
+The collisions sit on **20 distinct folded pairs**, not on a few. So the excess is
+not in the multiplicity per folded pair — it is in **how many level-`(v−1)`
+matches admit a lift at all**. Order of magnitude: the pool of level-`(v−1)`
+first-moment matches is `≈ (s/2)^6/p` tuples, i.e. `≈ 10²` orbits, of which the
+naive rate `64/p` would lift `≈ 1`; **20 lift.**
+
+> **Corrected form of the correlation.** It is not that a lifting folded pair
+> lifts *many times*. It is that **too many folded pairs lift at all** — the
+> *lifting rate*, not the *lifting multiplicity*, is anomalous.
+
+That is a sharper and different target from §6.3's, and it is the one to attack
+next.
+
+### 6.5 Scope
+
+- §6.1 is a theorem and is the durable content of this section.
+- §6.3's hypothesis was mine, stated in the script before the run, and the data
+  refutes it as the *explanation* while confirming it as a *present but minor*
+  effect. Recording both.
+- §6.4's counting is order-of-magnitude (one prime, `s = 64`); it locates the
+  anomaly but does not quantify it. The controls have too few orbits (2–6) for
+  their cluster statistics to be strong evidence on their own.
