@@ -172,6 +172,35 @@ and `monodromy_exponent_*.py`; `experiments/subgroup_vinogradov.py`,
     of estimates. The `d = 2`/Salié degeneracy (property 9) matching the known
     sheaf classification is end-to-end evidence that this dictionary is correct.
 
+## Addendum (same day, post-A0): three properties that finished Layer 1
+
+19. **[PROVED] Per-class near-orthogonality is a THEOREM, uniform in `d`.**
+    Every non-paired class obeys `|F(J;J')| ≤ C·p^{5/2}` with `C` absolute:
+    FKM Prop 1.1 (constants depend only on conductors, never on character
+    order — verified verbatim from source) + the monodromy package for the
+    twist family: each `𝓕_j` geometrically irreducible (exact 2nd-moment
+    identity), `G_geom ⊇ SL₂` (M₄ = 2 by Larsen; dihedral excluded;
+    finite branch killed by the order-`p` wild inertia element), pairwise
+    twist-distinct (exact cross-moment + the sharp `2√p` Jacobi bound —
+    constant saturated at exactly 2.000), `det 𝓕_j = Kummer(j) ⊗
+    L_{ψ(−1/4t)}` with the wild factor j-independent — whence the torus
+    selection rule (P4) is *derived sheaf-side*. (`a0_monodromy_family.md`,
+    `a0_closures.md`; `p ≥ 7` hypothesis vacuous in practice.)
+
+20. **[MEASURED] Layer 2 is genuine mixing.** The class phases
+    equidistribute (all low circular harmonics at the `1/√N` level, `d` up
+    to 62) and are NOT Gauss-monomial-shaped (registered two-sided test
+    refuted the natural candidate law). No reduction to classical
+    Gauss-angle equidistribution: the open statement is honest joint
+    mixing over the coset.
+
+21. **[ARGUED] The polarity flip.** In the two-layer form the geometry is
+    `d`-free and `d` appears only as the size of the averaging set — the
+    growing parameter of the original problem sits on the *favorable* side
+    of a C&E-type asymptotic, unlike every earlier formulation (where it
+    drove rank/Swan growth). (V)'s seed is now: per-class [PROVED] ×
+    coset-mixing [OPEN].
+
 ## One-line characterization
 
 (V) asserts the **structured** subgroup moment-curve exponential-sum family has as
@@ -211,3 +240,6 @@ field-uniform security audit. Not an amorphous conjecture. Operative plan:
 | 16 | falsifiable & located; audit-dual | [ARGUED] / by construction |
 | 17 | protocol face strictly weaker than (V) | [ARGUED], wings [PROVED] |
 | 18 | Larsen leverage: jointness is the only gap | [ARGUED] |
+| 19 | Layer 1: per-class bound, absolute constant, d-uniform | **[PROVED]** (FKM + A0 package) |
+| 20 | Layer 2 = genuine mixing (not Gauss-shaped) | [MEASURED] |
+| 21 | polarity flip: growing d helps in the two-layer form | [ARGUED] |

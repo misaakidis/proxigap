@@ -69,7 +69,32 @@ A typical FRI soundness term is of the form \(|\Lambda|/|\mathbb F|\) (or an MCA
 
 ---
 
-## 6. Pointers in-repo
+## 6. State of the barrier (updated 2026-07-19)
+
+The open kernel behind the AMBER band has been reduced, over this research
+round, to **one elementary counting statement** (`../open_problem.md`, "current
+sharpest form"): *solutions of `Σaᵢ = Σbᵢ, Σaᵢ² = Σbᵢ²` with six variables in
+a subgroup of size ≈ √p number `(6+o(1))s³` — diagonal only.* What this means
+for FRI:
+
+- **Nothing changed about deployed soundness** — Johnson-band operation stays
+  unconditionally proven; the barrier concerns rate *above* Johnson.
+- **The barrier is no longer "amorphous rigidity".** Its per-class half is now
+  a theorem with an absolute constant, uniform in the domain parameter (FKM +
+  monodromy of the twist family, `notes/a0_closures.md`); what remains is one
+  mixing/equidistribution statement whose growing parameter (`d ∼ √p`, i.e.
+  the *co-index* of the FFT domain) sits on the favorable side of the known
+  theory. Practically: the two-fluid AMBER estimate now rests on "everything
+  proved except one named cancellation, measured to hold in the strongest
+  form" — materially stronger evidence than a bare conjecture.
+- **Detector-side (condensate-certified FRI, `direction_condensate_certified_fri.md`)**:
+  the per-round case analysis (gas wing / near-even wing / detector-visible
+  middle band) is unchanged and now sits on the same proven monodromy
+  foundations; the depth-collapse detector core is machine-checked
+  (`Proxigap/DepthCollapse.lean`), with deployment thresholding tracked as
+  plan item B3.
+
+## 7. Pointers in-repo
 
 | Artifact | Use |
 |---|---|

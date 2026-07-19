@@ -80,25 +80,45 @@ Let `ζ` be a primitive `s`-th root of unity in `𝔽_p`. The following count th
   García–Voloch, Corvaja–Zannier, Makarychev–Vyugin `≪ D^3|H|^{2/3}` — give the
   bounded-`w` case independently, via face (3).)
 
-### Track A progress in this repository (2026-07-19)
+### The current sharpest form (2026-07-19, end of Track A round)
 
-Analytic engine aimed at the Vinogradov face of the same conjecture, at the
-seed `w=2`, then upward. Status:
+Stepping all the way back, the open object at the seed is one elementary
+counting statement:
+
+> **Open (seed, simplest form).** For `s ≈ √p`, show
+> `\#\{(a_1,a_2,a_3,b_1,b_2,b_3) ∈ μ_s^6 :\ a_1+a_2+a_3 = b_1+b_2+b_3,\ \
+> a_1^2+a_2^2+a_3^2 = b_1^2+b_2^2+b_3^2\}\ =\ (6+o(1))\,s^3` —
+> i.e. the quadratic Vinogradov count `R_3` on a subgroup of square-root
+> size is **diagonal-only**. Best published: `R_3 ≪ s^{4−1/9}`
+> (Mansfield–Mudgal). Truth (measured extensively): `6s^3`.
+
+Everything else at the seed is now proved. The two-layer decomposition
+(`notes/brainstorm3_two_layers.md`) writes `R_3` as an average of `∼d^5`
+twisted class sums `F(J;J')`, and:
 
 | claim | status |
 |---|---|
-| Twist Gram **(G)**: non-paired triple products \(T_J=\prod f_{j_i}\) are near-orthogonal on \(\mathbb F_p^\times\), uniformly in twist order \(d\le p^{1/2+\varepsilon}\) | **[THM]** `notes/theorem_G_tame.md` (selection rule → Katz on the smooth quadric) |
-| **B2_weak**: (G) ⇒ \(R_3=(1+o(1))(D_3+N_3)\) for \(d\le p^{1/4-\varepsilon}\) | **[THM]** triangle inequality on Gram entries |
-| **B2_MM**: \(R_3\ll s^{4-1/9}\) for \(s\ll\sqrt p\) | **[THM]** Mansfield–Mudgal (QJM 2024) — power saving, not sharp |
-| **B2_assemble**: \(R_3=(1+o(1))(D_3+N_3)\) at prize \(d\sim\sqrt p\) | **[OPEN]** = seed subgroup Vinogradov |
-| A3 / all \(k\); B4 packaging; B5 ⇒ list / \(N_t\) | **[OPEN]** after seed |
+| **Layer 1** (every non-paired class): `\|F(J;J')\| ≤ C\,p^{5/2}`, `C` absolute, **uniform in the twist order `d`** | **[THM]** — FKM Prop 1.1 (conductor-only constants) + the monodromy package: each twist sheaf `𝓕_j` irreducible with `G_{\mathrm{geom}} ⊇ SL_2`, pairwise twist-distinct, `\det = \mathrm{Kummer}(j)⊗L_{ψ(−1/4t)}` (`notes/a0_monodromy_family.md`, `a0_closures.md`; base cases `first_class_theorem.md`, `rank2_p1mod8_closure.md`) |
+| Twist Gram **(G)**, B2_weak (`d ≤ p^{1/4−ε}`), B2_MM | **[THM]** (`notes/theorem_G_tame.md`; Mansfield–Mudgal) |
+| **Layer 2**: square-root cancellation of the class values *across* the twist coset (equivalently `R_3 = (1+o(1))(D_3+N_3)` at `d ∼ √p`) | **[OPEN]** — *the* open object. Measured: class phases equidistribute (all low harmonics at `1/\sqrt N`), and are **not** Gauss-monomial-shaped — genuine mixing (`experiments/class_phase_equidistribution.py`) |
+| A3 (all `k`), then `w = Θ(s)` | **[OPEN]** after seed — the full-prize layers above the seed |
 
-**Important correction.** (G) does **not** automatically give prize-scale \(R_3\).
-Summing the twist Gram over non-paired classes collapses, by a Fourier identity,
-onto the matching variety **inside the cosets of \(\ker\rho\cong\mu_s\)** — i.e.
-onto the Vinogradov count itself (`notes/prove_B2_assemble.md` §3). So the
-remaining seed gap is ordinary (untwisted) quadratic Vinogradov on \(\mu_s\), not
-a further Deligne corollary of (G).
+*(A technical footnote so it doesn't distract: the Layer-1 theorem carries a
+hypothesis `p ≥ 7` — an artifact of excluding the exceptional finite
+monodromy groups `A_4, S_4, A_5`, whose orders `12/24/60` have no prime
+factor `≥ 7`. All parameters of interest have `p ≥ 2^{31}`; the hypothesis
+is vacuous in practice.)*
+
+**What a Layer-2 proof must look like.** Per-class bounds summed blindly
+over the coset are exactly `√p` short. The class values must cancel like
+random unit vectors — which they measurably do — and the statement is a
+quantitative equidistribution over a coset of size `∼ √p` of the character
+group, **jointly** in six twist slots: a Convolution-and-Equidistribution-
+type question (Katz AM-180 shape) in the asymptotic `d → ∞`, where the
+growing parameter *helps*. See the boxed "Layer-2 problem" in
+`monodromy_w2_problem.md`; lit sweeps #16 confirm no packaged theorem
+exists ([NOT FOUND] in all strands: effective C&E on cosets, FKM twist
+averages, order-`d` large sieve, Mellin mixing).
 
 ## Where the difficulty actually lives
 
