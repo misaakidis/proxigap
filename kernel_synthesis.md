@@ -92,11 +92,19 @@ gas side (accidental vanishing sums annealed) is the irreducible core.
 - (K) is the **above-Johnson-toward-capacity** efficiency frontier; and MCA
   plausibly needs only the average-over-challenges bound (already in hand), so
   (K) may be a pure list-grand-challenge question, not a deployed-soundness gap.
-- **The single most promising open attack:** bound the **bounded-height RS
-  codewords** `|C ∩ {−1,0,1}^s|` *by weight* via a Stepanov / character-sum
-  argument on the ±1 cube that uses `s = 2^v` (Sivek) — the one framing whose
-  open step is "a subgroup equidistribution estimate," not "a missing theorem,"
-  and which is factorization-aware by construction (sweep #12).
+- **The Stepanov / fold route is now bounded.** Via the level-set reduction it
+  closes **bounded excess `w`** (Makarychev–Vyugin, `D³|H|^{2/3}`). For the
+  deployed `w = Θ(s)` it needs a fold-tower degree reduction of subgroup-curve
+  counts, which is **[NOT FOUND] *and* structurally blocked**: squaring reduces
+  the curve's degree only when the curve is fold-invariant, i.e. exactly on the
+  condensate (`∏_A = f(x²)`) — the part already counted — and gives no leverage
+  on the gas (`stepanov_cube.md`). The fold is the axis of the structure, not a
+  tool against the noise.
+- **So the gas kernel is genuinely new mathematics.** No known route (energy,
+  Vinogradov, Dickson, Littlewood–Offord, MacWilliams, Stepanov-on-the-cube, fold
+  descent) reaches the max at `w = Θ(s)`; each delivers the second moment or the
+  condensate, never the gas ℓ∞. Closing it requires a rigidity/ℓ∞ argument of a
+  shape not present in the literature.
 
 ## Status
 

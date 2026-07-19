@@ -123,6 +123,32 @@ The recon confirms the obstacle map exactly:
 - The level-set reduction `Y_A ≤ E(A)/(w(w+1))` and the interior/2-power/dual-cube
   inputs were independently **validated** (sweep #12 Part II).
 
+## The fold-tower reduction is not just missing — it is structurally blocked for the gas [decisive]
+
+A dedicated recon (Weil descent/GHS, trace-zero/Frobenius towers, Garcia–
+Stichtenoth Kummer towers, Corvaja–Zannier, Igusa/motivic, Kummer surfaces)
+confirms: **no precedent** reduces a subgroup-restricted plane-curve count under
+`x ↦ x²`. The nearby "descent/tower/Frobenius" literatures optimize a *different*
+morphism (constant-field Frobenius `x↦x^q`, or places of a function-field tower),
+not the multiplicative squaring on `μ_s ⊂ 𝔽_p^×`. Corvaja–Zannier bounds exactly
+`X ∩ μ_m²` but is **static in `m`** (`m↦2m` *worsens* it); there is no
+degree-reducing recursion.
+
+And there is an **algebraic obstruction**, not merely an absence: under the cover
+`μ_s → μ_{s/2}`, `x ↦ x²`, a general `G(x,y) = Σ a_{ij}x^i y^j` pulls back to an
+equation in `(u,v)=(x²,y²)` only after clearing radicals / taking a resultant in
+the Kummer extension — which typically **raises** the bidegree. Degree *reduction*
+requires `G` to already be a polynomial in `x², y²` — i.e. `G` **fold-invariant**.
+
+**This is the punchline.** Fold-invariance is exactly what defines the
+**condensate** (`∏_A = f(x²)`, the μ_{2^j}-coset locus). So the fold-tower degree
+reduction works *precisely* on the condensate configurations — which we already
+count in closed form (Sivek, poly) — and gives **no leverage on the gas** (the
+generic, non-even `∏_A`), which is the entire open part. The fold route is
+**structurally blocked for the gas by the same fold-invariance that defines the
+condensate.** The fold is the axis of the *structure*, not a tool against the
+*noise*.
+
 ## Verdict and first sub-goal
 
 This framing is the most promising because its open step is an *equidistribution /
