@@ -46,7 +46,11 @@ Because `S` is Sidon, an elementary bound is immediate. With `1_S * 1_S * 1_S`,
 | monodromy triangle (per-class + `d^5` tuples) | `d^5 p^{7/2}` → `d^4` after coherence | **one factor `d`** (`KEY=O(1)`) |
 | additive energy / Sidon + Young | `2s^4` | **one factor `s = d`** |
 
-— all land at the **same one-factor-of-`d` boundary**. The Sidon/Young route is
+— all land at the **same one-factor-of-`d` boundary**. *(Correction, see
+`targetE_proofs.md` Thm 3 remark: the Weil and Young rows are **the same
+inequality** `M_3 ≤ \max|P|²·M_2` in Fourier and additive guise, not independent.
+There are **two** genuinely distinct methods — the elementary energy bound and the
+monodromy per-class+coherence — both stopping at `d`, not three.)* The Sidon/Young route is
 the cleanest proof that the wall is `d`, not `d^2`: Young already extracts one
 factor over Weil. That the boundary is identical across three unrelated methods is
 strong evidence it is a **genuine feature of the truth at `s≈\sqrt p`**, not an
