@@ -6,10 +6,12 @@ one-parameter (curve) problems at every `w`, and flagged that this is a
 
     𝓕^{(i,k)}_j :  t ↦ ∑_{a∈𝔽_p^×} ρ^j(a)·ψ(a^i + t·a^k).
 
-*This note reports what I could establish. **The package is not done.** Rank is
-derived and confirmed at `k = 2, 3`; `Swan_∞` is **not determined at all**, and
-without it there is no `C₀` for these sheaves, so the `r = 2` reduction stands
-exactly where it did.*
+*The local invariants are now **derived** — rank `k`, tame at `∞`, `Swan_0 = i`,
+max break `i/(k−i)` — from Katz, *Travaux de Laumon* (§2b), which also **corrected
+an error** in `layer1_explicit_C0.md`. But the package is **still not done**: the
+resulting `C₀ = k²` is **not absolute**, and `H²_c = 0` needs the irreducibility /
+`G_geom` / distinctness / determinant inputs, none of which is established. The
+`r = 2` reduction remains a reduction.*
 
 ---
 
@@ -57,16 +59,26 @@ equidistributed `SU(r)`, `E|K|² = 1`, `E|K|⁴ = 2` (any `r ≥ 2`), and
 | (3,4) | 1009 | 0.966 | 1.92 | 5.51 | 19.5 | ≥3, unresolved |
 | (2,5) | 1009 | 0.999 | 1.98 | 5.85 | 22.3 | ≥3, unresolved |
 
-**Reading, conservatively.** The calibration row lands on `5 / 14` exactly, so the
-estimator works. `(1,3)` converges to `6 / 23` in `p`, confirming `rank = k = 3`.
-Everything else is **not resolved**: at `k ≥ 4` the 6th and 8th moments need far
-more than `p ≈ 10³` samples, and `(1,4)` gives contradictory read-offs at two
-primes — which is the estimator failing, not the sheaf changing.
+**Reading — REVISED after §2b.** Rank is now a *theorem* (Thm 2(3): `rank = k`),
+so these moments are **not** measuring the rank. They measure the **monodromy**:
+the `SU(r)` values apply only if `G_geom` is the full `SL_r`. Re-read that way:
+
+- `(1,2)`: `m₆ → 5`, `m₄ → 2` — consistent with rank 2 and `G_geom = SL₂`. ✓ (known)
+- `(1,3)`: `m₆ → 5.96`, `m₈ → 22.5` — consistent with rank 3 and `G_geom = SL₃`. ✓
+- **`(2,3)`: rank is 3, but `m₆ = 4.98 / 4.79` — the `SU(2)` value, *below* the
+  `SU(3)` value 6, and *decreasing* in `p`.** This is not a rank read-off; it is
+  evidence that **`G_geom ⊊ SL₃` for `(i,k) = (2,3)`** — i.e. the A2-analogue
+  (big monodromy) may genuinely FAIL off `i = 1`. Not established, but it is the
+  natural reading and it is the opposite of what the `r = 2` programme needs.
+- `(1,4)`, `(1,5)`, `(3,4)`, `(2,5)`: unresolved at these sample sizes;
+  `(1,4)` gives contradictory values at two primes.
 
 The `m₂ < 1` entries for `i > 1` are **not** evidence of reducibility: the deficit
-tracks `1 − 2/√p` (`0.066` vs `0.063` at `p=1009`; `0.046` vs `0.045` at
-`p=2017`), i.e. the expected finite-field correction. Irreducibility is
-*consistent*, not established.
+
+The `m₂ < 1` entries for `i > 1` are **not** evidence of reducibility: the deficit
+tracks `2/√p` (`0.066` vs `0.063` at `p=1009`; `0.046` vs `0.045` at `p=2017`),
+i.e. the expected finite-field correction. Irreducibility is *consistent*, not
+established.
 
 ## 2b. `Swan_∞` and `Swan_0` — NOW DERIVED (Katz, *Travaux de Laumon*)
 
@@ -129,7 +141,7 @@ difficulty.
 | tameness / singular locus of `𝓕^{(i,k)}` | **not determined** |
 | `Swan_∞`, `Swan_0`, max break | **derived** §2b (Laumon/Katz): `Swan_∞ = 0`, `Swan_0 = i`, break `i/(k−i)` |
 | geometric irreducibility (A0(1) analogue) | consistent, not proved |
-| `G_geom ⊇ SL_r` (A2 analogue) | not attempted |
+| `G_geom ⊇ SL_r` (A2 analogue) | not attempted — and `(2,3)`'s `m₆ ≈ 5` is *evidence against* it off `i = 1` (§2) |
 | no rank-1 twist isomorphism (A0(5) analogue) | not attempted |
 | determinant / selection rule (A0(4) analogue) | not attempted |
 
