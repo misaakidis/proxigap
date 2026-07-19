@@ -1,0 +1,123 @@
+# A problem in ℓ-adic monodromy: Gaussian equidistribution of a quadratic subgroup exponential sum
+
+*A focused, self-contained problem for an arithmetic geometer (Katz-school
+ℓ-adic monodromy / exponential sums). It is the `w=2` case of a family whose
+large geometric monodromy would settle a list-decoding question; here it also
+serves as a falsifiable template, since the low moments are known elementarily.
+2026-07-19.*
+
+## The sums
+
+Let `p` be an odd prime, `s ∣ p−1`, `d = (p−1)/s`, and `μ_s ⊂ 𝔽_p^×` the subgroup
+of order `s`. Fix a nontrivial additive character `ψ` of `𝔽_p`. For
+`ξ = (ξ_1, ξ_2) ∈ 𝔽_p^2` set
+
+  `P(ξ) = \sum_{a∈μ_s} ψ(ξ_1 a + ξ_2 a^2)`.
+
+We are interested in the distribution of `P(ξ)` as `ξ` ranges over `𝔽_p^2`, in the
+regime `s → ∞` with `s ≈ p^{1/2}` (more generally `p^δ`, any fixed `0 < δ < 1`).
+
+## What is known elementarily (the target law)
+
+Parseval and the fact that `a ↦ (a, a^2)` is injective give the exact moments
+
+  `\frac1{p^2}\sum_{ξ∈𝔽_p^2} |P(ξ)|^2 = s,`
+  `\frac1{p^2}\sum_{ξ∈𝔽_p^2} |P(ξ)|^4 = 2s^2 − s`
+
+(the second because `Σa = Σb` **and** `Σa^2 = Σb^2` force `\{a\}=\{b\}` as
+multisets, so the only 4-point coincidences are the `2s^2−s` diagonal ones). Hence
+the normalized **fourth moment** is
+
+  `M_4 = \dfrac{\frac1{p^2}\sum|P|^4}{\big(\frac1{p^2}\sum|P|^2\big)^2} = 2 − \tfrac1s \;\longrightarrow\; 2.`
+
+`M_4 = 2` is exactly the fourth moment of a standard **complex Gaussian**. This is
+the signature that, conjecturally, `P(ξ)/\sqrt{s}` equidistributes as a standard
+complex Gaussian as `p → ∞`, equivalently that the associated geometric monodromy
+is **large of `GL`-type** (unitary, not self-dual). We have verified the higher
+moments numerically: writing `R_k = p^{-2}\sum_ξ|P(ξ)|^{2k}`, one finds
+`R_k = D_k + N_k` to within a factor `≤ 1` for all `k` tested, where
+`D_k ∼ k!\,s^k` is the multiset-diagonal count and `N_k = s^{2k}/p^2` the annealed
+main term — the moments of the conjectural Gaussian, with the `N_k` correction that
+takes over once `k > 2` at this `s`.
+
+> **Problem.** Prove `P(ξ)/\sqrt{s}` equidistributes as a standard complex
+> Gaussian; equivalently `R_k = (1+o(1))(D_k + N_k)` as `p → ∞`. Do it through the
+> geometric monodromy of the family, and identify the monodromy group.
+
+## The sheaf-theoretic structure
+
+Detect the subgroup by the `d` characters trivial on `μ_s` (the `ρ^j`,
+`ρ = χ^s` of order `d`, `χ` a generator of `\widehat{𝔽_p^×}`):
+
+  `P(ξ) = \frac1d \sum_{j=0}^{d-1} T_j(ξ), \qquad T_j(ξ) = \sum_{a∈𝔾_m(𝔽_p)} ρ^j(a)\,ψ(ξ_1 a + ξ_2 a^2).`
+
+Each `T_j(ξ)` is a trace function of an explicit object. Viewing `T_j` as the
+`ξ_1`-Fourier transform of `a ↦ ρ^j(a)ψ(ξ_2 a^2)`, and completing the square for
+`ξ_2 ≠ 0` (`c = ξ_1/2ξ_2`):
+
+  `T_j(ξ) = ψ\!\big(-\tfrac{ξ_1^2}{4ξ_2}\big)\sum_{b∈𝔽_p^×} ρ^j(b - c)\,ψ(ξ_2 b^2),`
+
+a **quadratic Gauss sum twisted by a shifted Kummer character** — a Salié sum when
+`ρ^j` is quadratic, and a Gauss-sum × character in general. The sheaves `𝓕_j` on
+`𝔸^2_ξ` carrying `T_j` are (twists of) the Gauss/Salié/Kloosterman sheaves whose
+geometric monodromy Katz computed (GKM, ESDE). Each `𝓕_j` is mixed, pure of weight
+`2` on a dense open, of small rank; `|T_j(ξ)| ≤ C\,p` there.
+
+## The two genuine subtleties (why it is not immediate)
+
+1. **The subgroup sum is 0-dimensional.** `P(ξ) = \sum_{a∈μ_s}ψ(ξ·(a,a^2))` sums
+   over `s` points, not a positive-dimensional variety; Deligne/Weil-II act only
+   after the completion into the `T_j` over `𝔾_m`. The monodromy that governs `P`
+   is therefore not the monodromy of a single geometric sum but of the completed
+   family.
+2. **The `Σ_j` is where the cancellation lives.** Each `T_j` has size `∼ p = p^{w/2}`,
+   yet `P = \frac1d\sum_j T_j` has typical size `\sqrt s = p^{1/4} ≪ p`. So the `d`
+   twists must destructively interfere down to `\sqrt s`; the Gaussian law for `P`
+   is a statement about the **joint distribution of `(T_0,\dots,T_{d-1})`** across
+   `ξ`, not about any single `T_j`. The natural home is a single sheaf on
+   `𝔾_m × 𝔸^2` (the parameter of the `d`-th-power/coset structure together with
+   `ξ`), whose monodromy controls all `j` simultaneously; or, dually, the family of
+   moment varieties in the next paragraph.
+
+## Equivalent cohomological form (perhaps the cleanest to attack)
+
+`R_k = p^{-2}\sum_ξ|P(ξ)|^{2k} = \#\{(a,b)∈μ_s^{2k} : \sum a_i = \sum b_i,\ \sum a_i^2 = \sum b_i^2\}`
+is the number of `𝔽_p`-points of the subgroup-restricted variety
+`V_k = \{(a,b)∈𝔾_m^{2k} : a_i^s = b_i^s = 1,\ p_1(a)=p_1(b),\ p_2(a)=p_2(b)\}`.
+The claim `R_k = D_k + N_k + o(\cdot)` is a main-term-plus-square-root statement
+for `\#V_k(𝔽_p)`; the diagonal `D_k` is the "expected" component and the question
+is that the remaining components contribute only the annealed `N_k` (no extra
+top-dimensional or accidental component). For `w=2` and each fixed `k` this is a
+finite cohomological computation.
+
+## Why `w=2` is the template (and where the real difficulty is)
+
+For `w=2` the fourth moment `R_2 = 2s^2−s` is *elementary*, so the Gaussian/large-
+monodromy conclusion is a **check**: the monodromy computation must reproduce the
+known `R_1, R_2` (and the numerically-observed higher `R_k`) through Deligne
+equidistribution. Establishing it validates the mechanism end-to-end in the one
+case where every ingredient (Gauss/Salié sheaves, their monodromy) is classical.
+
+The genuine open frontier is `w ≥ 3` **uniformly in `w` up to `w = Θ(s)`**: the
+phase is `\sum_{j≤w} ξ_j a^j`, the sheaves `𝓕_j` become higher (Airy /
+higher-Kloosterman-type) local systems of rank and Swan conductor growing with
+`w`, and a `w`-uniform large-monodromy statement for this family — which would
+close the list-decoding problem in its full (constant-rate, above-Johnson) regime
+— is not in the literature. `w=2` is the toehold.
+
+## Pointers
+
+- N. Katz, *Gauss Sums, Kloosterman Sums, and Monodromy Groups* (Ann. Math.
+  Studies 116); *Exponential Sums and Differential Equations* (AMS 124);
+  *Twisted L-Functions and Monodromy*; *Convolution and Equidistribution*.
+- Deligne, *La conjecture de Weil II*; the equidistribution theorem.
+- Fouvry–Kowalski–Michel, *Algebraic trace functions over the primes* /
+  *A study in sums of products* — modern framework for sums/averages of trace
+  functions and their moments (relevant to the `Σ_j` average).
+- Salié sums and their sheaves; the Weil representation / theta viewpoint on
+  quadratic Gauss sums.
+
+*Context: `P` is the fiber-counting exponential sum for Reed–Solomon list
+decoding on a smooth (FFT) domain; large monodromy ⇒ a subgroup Vinogradov main
+conjecture ⇒ the list bound above the Johnson radius. The self-contained problem,
+however, is the equidistribution statement above.*
