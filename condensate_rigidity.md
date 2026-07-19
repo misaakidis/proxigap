@@ -126,8 +126,10 @@ proof.
 - Reformulation (fibers = divisors of x^s − 1 with fixed top coefficients):
   **[THEOREM, elementary]**.
 - Condensate = coset-invariant divisors at symmetric blocks: **[THEOREM]**.
-- μ_s-symmetry X_z = X_{ζ⋆z}; average generic fiber = A: **[THEOREM]**.
-- (C) coset count K ≤ d(s)·√C(s,m) ≤ poly(s)·max(1,A): **[THEOREM]** (boundary).
+- μ_s-symmetry X_z = X_{ζ⋆z}; average generic fiber = A: **[THEOREM, Lean'd]**
+  (`Proxigap/Rigidity.lean`: `Ew_image_smul`, `fiber_card_twist`, std axioms).
+- (C) coset count K ≤ d(s)·√C(s,m) ≤ poly(s)·max(1,A): **[THEOREM]** (boundary);
+  Vandermonde core `C(a,b)² ≤ C(2a,2b)` Lean'd (`Rigidity.choose_sq_le`).
 - Max dichotomy; symmetric half poly: **[THEOREM]**.
 - (R′) generic-gas max ≤ poly·max(1,A): **[open]** — the residual, = the same
   √q / second-moment wall, isolated but not closed; measured to hold to s = 42.
