@@ -114,6 +114,34 @@ def parse_frac(s: str) -> Fraction:
     return Fraction(s)
 
 
+def excess_readout(n: int, k: int, p: int, delta: Fraction):
+    """The excess-dictionary (w-band) readout.
+
+    notes/ethereum_fri_pcs.md §6 organises the whole proven/open frontier by the
+    EXCESS w = m - k, where m = (1-delta)n is the agreement.  Equivalently
+    w/n = (1-rho) - delta, the gap to capacity.
+
+    The band edge is where the AVERAGE fiber of E_w crosses 1:
+        log2 A = log2 C(n,m) - w*log2(p),
+    i.e. exactly mint_margin at budget_bits = 0, ext = 0.  Below the edge
+    (log2 A < 0) the count is diagonal-dominated -- no accidental power-sum
+    coincidences are forced, and the list challenge is open-but-expected-true.
+    Above it the average fiber already exceeds 1 and the pigeonhole floor mints
+    a certificate (notes/dictionary_m_w_delta_rho.md §7).
+
+    Returns (m, w, log2A).
+    """
+    m = int((1 - delta) * n)
+    w = m - k
+    return m, w, log2binom(n, m) - w * log2(p)
+
+
+def band_edge_delta(n: int, k: int, p: int):
+    """delta at which log2 A crosses 0 (the budget-0 unsafe floor), or None."""
+    m0 = unsafe_floor_agreement(n, k, p, ext=0, budget_bits=0)
+    return None if m0 is None else Fraction(n - m0, n)
+
+
 def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
          budget_bits: int, field_name: str = "custom") -> int:
     n = 2 ** log2n
@@ -153,6 +181,25 @@ def lint(p: int, log2n: int, rho: Fraction, delta: Fraction, ext: int,
     else:
         print("unsafe floor: no certificate mints at these parameters"
               " (n too small for this budget)")
+
+    # ---- excess-dictionary (w-band) readout ---------------------------------
+    m_agree, w_exc, log2A = excess_readout(n, k, p, delta)
+    edge = band_edge_delta(n, k, p)
+    print(f"excess dictionary: agreement m = {m_agree}, excess w = m - k "
+          f"= {w_exc}  (w/n = capacity - delta = {float(cap_delta - delta):.6f})")
+    if edge is not None:
+        print(f"  band edge (average fiber = 1, i.e. budget-0 floor): "
+              f"delta_x = {float(edge):.6f}"
+              f"   reserve = capacity - delta_x = {float(cap_delta - edge):.6f}"
+              f" ~ H2(1-delta_x)/log2(q)")
+    print(f"  log2(average fiber) = log2 C(n,m) - w*log2 p = {log2A:+.1f}"
+          f"  ->  {'GAS side (avg fiber > 1)' if log2A > 0 else 'DIAGONAL side (avg fiber < 1)'}")
+    if log2A <= 0:
+        print("  diagonal side: no accidental power-sum coincidences are forced;")
+        print("  this is where (V) predicts the list challenge holds [OPEN].")
+    else:
+        print("  gas side: the average fiber already exceeds 1 — the pigeonhole")
+        print("  floor mints a certificate here [audited].")
 
     c = calibrated_c()
     tf = 1 - float(rho) - c / log2n
@@ -240,6 +287,37 @@ def selftest() -> int:
     ok &= good
     print(f"  [{'ok' if good else 'FAIL'}] bisection recovers audited "
           f"M31 a0: {a0m} (want 1116022)")
+
+    print("excess-dictionary readout (notes/dictionary_m_w_delta_rho.md §7):")
+    # w = m - k identically, and w/n = capacity - delta
+    for d in (Fraction(1, 4), Fraction(2, 5), Fraction(46, 100)):
+        m_a, w_e, _ = excess_readout(n, k, pkb, d)
+        good = (w_e == m_a - k) and abs(w_e / n - float(1 - Fraction(1, 2) - d)) < 1e-6
+        ok &= good
+        print(f"  [{'ok' if good else 'FAIL'}] delta={d}: w={w_e}, "
+              f"w/n={w_e/n:.6f} vs capacity-delta="
+              f"{float(1 - Fraction(1,2) - d):.6f}")
+    # the band edge IS the budget-0 floor, and log2A changes sign across it
+    edge = band_edge_delta(n, k, pkb)
+    good = edge is not None
+    ok &= good
+    if edge is not None:
+        # larger delta => smaller m => smaller w => GAS side (log2A > 0),
+        # matching the floor's semantics (delta >= floor is unsafe).
+        _, _, above = excess_readout(n, k, pkb, edge + Fraction(1, n))
+        _, _, below = excess_readout(n, k, pkb, edge - Fraction(1, n))
+        good = below < 0 < above
+        ok &= good
+        print(f"  [{'ok' if good else 'FAIL'}] log2A changes sign at the band "
+              f"edge delta_x={float(edge):.6f}: "
+              f"{above:+.1f} (delta above edge = gas) / "
+              f"{below:+.1f} (below = diagonal)")
+        # and it agrees with mint_margin at budget 0, ext 0
+        m0 = unsafe_floor_agreement(n, k, pkb, 0, 0)
+        good = (1 - Fraction(m0, n)) == edge
+        ok &= good
+        print(f"  [{'ok' if good else 'FAIL'}] band edge == "
+              f"unsafe_floor_agreement(budget=0, ext=0)")
 
     print("Lean-anchored sanity (F97 card, Proxigap/Instances):")
     rho, delta = Fraction(10, 32), Fraction(2, 5)

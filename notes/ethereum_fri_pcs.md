@@ -85,6 +85,21 @@ the dimension `k`. Then the entire proven/open frontier reads off `w`
 | `w = Θ(n)` | `δ = 1−ρ−Θ(1)`, the above-Johnson bulk — **where the rate gains live** | open; the two-layer architecture + measured flat constants are the transfer evidence; also the new record `R₃ = 6s³ + O(s^{18/5})` on the seed |
 | `δ ≥` audited floor | — | **provably broken** [audited, replayed] |
 
+**Band readout, now in the linter (P3 done).** `stark_lint.py` prints the
+excess `w = m − k`, the ratio `w/n = capacity − δ`, and `log2` of the **average
+fiber** `A = C(n,m)/p^w`. The sign of `log2 A` is the band edge:
+
+- `log2 A < 0` — **diagonal side**: no accidental power-sum coincidences are
+  forced; this is where (V) predicts the list challenge holds `[OPEN]`.
+- `log2 A > 0` — **gas side**: the average fiber already exceeds 1 and the
+  pigeonhole floor mints a certificate `[audited]`.
+
+The edge sits at `capacity − δ_× = H₂(1−δ_×)/log₂ q` (a fixed point; the
+familiar `H₂(ρ)/log₂ q` reserve is its first-order form, ~9% off at ρ = 1/8).
+**That edge is exactly `unsafe_floor_agreement(budget_bits=0, ext=0)`** — the
+moment side and the list-budget side are one inequality, verified `diff = 0`
+against the shipping code (`../notes/dictionary_m_w_delta_rho.md` §7).
+
 **What Ethereum can consume today (no conjectures):**
 
 1. **Parameter certification** — `linter/stark_lint.py` GREEN/AMBER/RED with
