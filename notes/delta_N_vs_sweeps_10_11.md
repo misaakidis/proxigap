@@ -81,7 +81,7 @@ square-sum constraint inflates it** — and round 16 measured that it does not
 | sweep #11 B `[NOT FOUND]` blocks `δ_N` | **NO** — harder problem (two *signed* forms) |
 | sweep #10's target implies `δ_N` | **YES**, and it is strictly stronger than needed |
 | unconditioned subgroup atoms have near-random `R_k` | **[FACT-L]** MRSS, HBK |
-| conditioned atoms likewise | **[MEASURED]** rounds 15–16; **[OPEN]** as a theorem |
+| conditioned atoms likewise | **[MEASURED]** rounds 15–16; **[OPEN]** as a theorem — lit: [lit_sweep18_conditioned_R_k.md](lit_sweep18_conditioned_R_k.md) (**[NOT FOUND]** published lemma; closest = KSSZ modular-root energy for *intervals*; route = Fourier + subgroup exp sums) |
 
 **Net**: `δ_N` reduces to one conditioned additive-energy estimate, with the
 Halász machinery already packaged and the unconditioned case already published.
