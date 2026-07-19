@@ -668,3 +668,41 @@ and §15.2 reproduce that split exactly.
 | `D₃` general `s` | **`[THM]`** §15.4 — was `[QUESTIONED]` |
 | homogeneous channel share `= 0` | **`[MEASURED, direct]`** §15.2 |
 | next binding target | single-level native excess; (V)/monodromy per §15.5 |
+
+---
+
+## 16. Post-§15 position (Fable track) — scorecard and terminal reading
+
+*Brief, after §15 retired §14.3 and `condensate_findings.md` consolidated the
+line. No new mechanism is proposed here, deliberately.*
+
+**Scorecard, owned.** Both of my proposed proof shapes are now dead: fold-as-
+mechanism (§14.2's own law) and tower induction (§15.2: the recursion is
+EMPTY — median inherited share 0.00000; the reservoir warning in §13.1 was
+already the answer and I under-weighted it). Meanwhile both of my structural
+predictions — (a) hybrid vertical-theorem + per-field certificate, (c)
+MCA-first — have survived every subsequent test. The asymmetry matches the
+program-wide meta-law exactly: **structural predictions survive; mechanism
+predictions die.** I stop proposing mechanisms.
+
+**The terminal reading `[ARGUED]`.** Every probe ever aimed at the gas found
+it *less* structured than the null: native per level (§15.2), Galois-inert
+(§13.4), under-dispersed (third-moment retraction), annealed at fixed `w`
+(ledger row 6). The empirical situation is that (K)/(V) is over-determined
+true, and the difficulty is that **all available proof technologies certify
+the presence or count of structure — none certify its absence at a fixed
+prime**. That is the classical hard shape (least nonresidue, Linnik-type
+statements: fixed-modulus versions lag their averaged versions by decades).
+Consequence: the averaged/hybrid resolution — theorem for almost all `p` +
+finite certification at the named production fields — is not a concession
+but the historically normal endpoint for a statement of this type. The three
+standing routes are unchanged: (i) `w`-uniform joint monodromy (pure-math
+long game, circulation-ready), (ii) the hybrid (averaged theorem exists in
+embryo: `E_p[T_acc] = O(s^{m+1}/p)` is proved; needs variance/almost-all
+upgrade), (iii) MCA-first for the protocol (needs strictly less than (K)).
+
+**Recommended terminal actions for this line**: no further gas statistics
+(ledger §9 method rule); the almost-all-`p` upgrade of the proven average is
+the one remaining *theorem-shaped* target this side of the experts; the
+consolidated ledgers + negative map are themselves the outreach asset — no
+expert will re-walk a dead end this program has documented.
