@@ -27,9 +27,10 @@ part varies with `(u,v)`. The conic is smooth and absolutely irreducible for
 - **Density heuristic.** `C_{u,v}` has `p ± O(\sqrt p)` points over `𝔽_p`; a random
   set of that many points would meet `μ_s×μ_s` in `≈ p\cdot(s/p)^2 = s^2/p ≍ 1`
   points at `s≍\sqrt p`. So `O(1)` is the expected truth. **Measured:**
-  `\max_{u,v}N(u,v) ≤ 6` (i.e. `≤ 3` "triple" fibres) for every FFT size
-  `s = 2^v`, `v = 4,\dots,8`, over the whole prize window `p∈[\tfrac12 s^2, 4s^2]`
-  — no growth.
+  `\max_{u,v}N(u,v) ≤ 18` (i.e. `≤ 3` "triple" fibres) for every FFT size
+  `s = 2^v`, `v = 4,\dots,9` (`s = 16` through `512`), over the whole prize window
+  `p∈[\tfrac12 s^2, 4s^2]` — a `32\times` range in `s` with **no growth**, tracking
+  the density `\approx 6 s^2/p`.
 - **Never adapted.** A conic can carry `∼ s` subgroup points only if it is a
   multiplicative translate of a subtorus, i.e. (in degree `2`) the hyperbola
   `rr' = c`. Since `C_{u,v}` always has the `r^2, r'^2` terms, it is **never** of
