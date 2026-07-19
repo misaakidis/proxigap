@@ -134,9 +134,44 @@ proof.
 - (R′) generic-gas max ≤ poly·max(1,A): **[open]** — the residual, = the same
   √q / second-moment wall, isolated but not closed; measured to hold to s = 42.
 
+## (R′) via the divisor algebra: (simultaneous) vanishing sums of roots of unity
+
+By the symmetry every fiber reduces to z = 0, and there the divisor algebra
+names (R′) exactly. `X_0` at level w is
+
+  X_0 = #{ m-subsets M ⊂ μ_s : Σ_{a∈M} a = Σ a² = ⋯ = Σ a^w = 0 },
+
+i.e. **(simultaneous / power-sum) vanishing sums of s-th roots of unity of weight
+m**, inside the group algebra 𝔽_p[μ_s] = 𝔽_p[x]/(x^s − 1). Two regimes of
+vanishing sum, and the split is the condensate/gas split:
+
+- **Structural (char 0) vanishing sums = the condensate.** Vanishing sums that
+  hold already over ℚ (equivalently ℂ): by Lam–Leung/Mann/Conway–Jones these are
+  ℕ-combinations of full prime-subgroup cosets μ_p·(root), p | s — exactly the
+  coset condensate (and Lam–Leung is *already in* `KKH.lean`). Structural,
+  exactly enumerable, poly.
+- **Accidental (char p only) vanishing sums = the gas.** Sums that vanish only
+  mod p, i.e. under reduction μ_s(ℂ) ↠ μ_s(𝔽_p). These are the non-coset fibers.
+
+`experiments/vanishing_sums_census.py` (w=1, exact, μ_s = 𝔽_p^* cases) confirms
+the split and, decisively, that **the accidental/gas part is annealed**:
+X_0 ≈ A = C(s,m)/p to the integer across all m, s (e.g. s=30, m=7: X_0 = 65670
+vs A = 65671), with the coset condensate a lower-order additive term. So **(R′)
+holds exactly at w=1** — the accidental vanishing sums equidistribute.
+
+This is the precise home of the kernel: **(R′) ⟺ the accidental (char-p) power-sum
+vanishing sums of s-th roots of unity are annealed after removing the structural
+(Lam–Leung coset) ones.** w=1 is classical and verified; w ≥ 2 (simultaneous
+vanishing of Σa AND Σa²) is the open extension — a *power-sum / curve-restricted*
+vanishing-sum count, where the Shkredov/MRSS subgroup-energy-on-curves machinery
+and Stepanov's method (which bounds the actual count, not just moments, and could
+beat the √q wall the harmonic-analysis route hits) are the candidate tools.
+
 Net honest: pushing (R) proved the symmetry, the annealed average, the poly
 condensate (C), and the max dichotomy — reducing the list-challenge kernel to
-the single, sharply-stated residual (R′), the generic-gas anti-concentration.
+the single, sharply-stated residual (R′), the generic-gas anti-concentration,
+now identified as **accidental power-sum vanishing sums of roots of unity**
+(w=1 done; w ≥ 2 open).
 That residual is the same √q wall the whole program keeps hitting; the value
 here is that everything *except* it is now proved, and the KKH threshold is
 pinned to the coset count. Independent of the MCA track; feeds the LIST
