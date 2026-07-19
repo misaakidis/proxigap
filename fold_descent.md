@@ -113,21 +113,39 @@ case. So the only-large-fibers-are-annealed-plus-condensate picture stands.
   reducible to the proved w=1 case.
 - Decorrelation lemma (gas is Poisson-scale off the condensate): **[conj,
   verified true to μ_32]** — the target holds empirically, Λ_max ≈ poly·max(1,A).
-- The closing lemma **[open]**: reduce X_{(z1,z2)} = Σ_T N(T,z1)·M(T,z2) to
-  annealed. Named ingredients: (a) the profile w=1 fiber (proved-class);
-  (b) the signed-sum sign layer N(T,z1) — an **Erdős–Littlewood–Offord
-  anticoncentration over 𝔽_p** for the roots {r_j}, empirically annealed
-  (Λ_sign ≈ 2^{|T|}/p, no bad support found); (c) their **decorrelation over
-  supports T**, which the gas test confirms but no argument yet proves.
+- **Sign layer N(T,z): essentially CLOSED for generic support** (lit sweep #10,
+  `notes/lit_sweep10_Littlewood_Offord_signlayer.md`). The Fourier identity
+  N(T,z)/2^{|T|} = (1/p)Σ_ξ e_p(−ξz)∏_{j∈T}cos(2πξr_j/p) + Halász over 𝔽_p
+  (Ferber–Jain–Luh–Samotij, *J. LMS* 2021, Thm 1.4) bound ρ(T) ≤ 1/p +
+  C·R_k/(2^{2k}|T|^{2k}√M) + e^{−M}, where R_k is the 2k-fold **signed additive
+  energy of the coefficients** {r_j}. Since {±r_j} = μ_s bijectively, R_k is the
+  2k-fold additive energy of the subgroup — a published quantity: MRSS give
+  E⁺(μ_s) ≪ s^{49/20}. For k=2, |T| ≍ s, M ≍ s this yields
+  R_2/(2⁴|T|⁴√M) ≍ s^{2.45}/(s^{4.5}) = s^{−2.05} = o(1/p), so
+  **ρ(T) ≤ (1+o(1))/p** — the sign fiber is annealed for full/generic support
+  (matches the measured Λ_sign ≈ 2^{|T|}/p). Modulo write-up + the subset-energy
+  input, the sign layer is in hand.
+- **Profile layer M(T,z): the proved-class w=1 fiber** (annealed, per the census).
+- **Remaining [open]:** (a) the **worst-case / condensate supports T** — inverse
+  Littlewood–Offord (Tao–Vu, Nguyen–Vu, Nguyen–Wood) names them (roots in a
+  small GAP/Bohr set) but there is **no poly-count** of such T ⊆ μ_s [NOT FOUND];
+  (b) the **joint decorrelation** of the sign form and the folded profile form
+  sharing a support — no bilinear-LO-over-𝔽_p result exists [NOT FOUND].
 
-**Net, fully honest.** The fold-descent (i) confirms the kernel target is *true*
-for 2-power domains (Λ_max ≈ poly·max(1,A)), and (ii) names its ingredients
-(ELO-over-𝔽_p + w=1 + decorrelation). It does **not** prove it, and two hopes
-were corrected by experiment: the decomposition is analytically the *same*
-object (no character-sum shortcut — any proof must be combinatorial/inductive),
-and the z=0 condensate is a coherent symmetry effect, not a clean recursive
-tower, so induction down the tower is not structurally free. Progress: the
-kernel is confirmed true and reduced to a degree-1 (ELO) target on the fold axis
-for the FRI-relevant domains — a better-posed problem than the degree-2
-multivariate Vinogradov [NOT FOUND], but still open. General (non-2-power) s
-lacks the tower. Independent of the MCA track; feeds the LIST challenge only.
+**Net, fully honest.** The fold-descent confirms the kernel is *true* for 2-power
+domains (Λ_max ≈ poly·max(1,A)) and reduces it to two ingredients — and one of
+them, **the sign layer, is now essentially closed** by published tools
+(Halász-over-𝔽_p + MRSS subgroup energy give annealed sign fibers for generic
+support). What remains open is genuinely narrower than the original kernel:
+1. the **count of condensate supports** T ⊆ μ_s (inverse-LO names them as roots
+   in a small GAP/Bohr set; no enumeration exists) — plausibly the same coset
+   condensate we already count, but the LO→coset identification is unproven;
+2. the **joint (bilinear) decorrelation** of the sign form and the folded profile
+   form on a shared support — [NOT FOUND] over 𝔽_p.
+
+So the state advanced this session: the FRI-relevant kernel went from "degree-2
+multivariate Vinogradov [NOT FOUND]" to "sign layer (in hand) + condensate count
++ a bilinear-LO decorrelation" — a strictly smaller open surface, with the
+analytic half of it discharged by existing anticoncentration theory. Still not a
+proof; two named [NOT FOUND] pieces remain. General (non-2-power) s lacks the
+tower. Independent of the MCA track; feeds the LIST challenge only.
