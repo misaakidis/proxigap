@@ -192,4 +192,43 @@ theorem tower_excess_affine_log {E : ℕ → ℝ} {C B A : ℝ}
         linarith
     _ = B + A * v := by ring
 
+/-- **The `C > 1` case: the affine tower is STILL polynomial.**  `tower_excess_affine_log`
+covers `C ≤ 1` only, and its own note concedes that "the obstruction is the
+*maximum*, not the typical value" — i.e. the primes where the rate exceeds `1` are
+exactly the ones left uncovered, and they are the ones that killed the
+multiplicative `hstep`.  This closes that gap: for any rate bounded by a *fixed*
+`2^d`,
+
+  `E v ≤ (2^v)^d · (B + A·v) = s^d · (B + A·log₂ s)`,
+
+still comfortably `poly(s)`.  So the conjecture does **not** hinge on `C ≤ 1`
+holding uniformly — only on the rate being bounded by an absolute constant, which
+is the same (weaker, and still open) requirement `tower_excess_poly` isolates.
+The `C ≤ 1` regime buys the sharper `log` accumulation; `C > 1` merely costs a
+polynomial factor, it does not break the shape. -/
+theorem tower_excess_affine_poly {E : ℕ → ℝ} {C B A : ℝ} {d : ℕ}
+    (hC1 : 1 ≤ C) (hCd : C ≤ 2 ^ d) (hA : 0 ≤ A) (hB : 0 ≤ B)
+    (hbase : E 0 ≤ B) (hstep : ∀ v, E (v + 1) ≤ C * E v + A) (v : ℕ) :
+    E v ≤ ((2 : ℝ) ^ v) ^ d * (B + A * v) := by
+  have hC0 : (0 : ℝ) ≤ C := le_trans zero_le_one hC1
+  have h := tower_excess_affine hC0 hA hbase hstep v
+  have hsum : ∑ i ∈ range v, C ^ i ≤ (v : ℝ) * C ^ v := by
+    calc ∑ i ∈ range v, C ^ i ≤ ∑ _i ∈ range v, C ^ v :=
+          Finset.sum_le_sum (fun i hi =>
+            pow_le_pow_right₀ hC1 (le_of_lt (Finset.mem_range.mp hi)))
+      _ = (v : ℝ) * C ^ v := by
+          simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
+  have hCv : C ^ v ≤ ((2 : ℝ) ^ v) ^ d := by
+    have h2 : C ^ v ≤ ((2 : ℝ) ^ d) ^ v := pow_le_pow_left₀ hC0 hCd v
+    have h3 : ((2 : ℝ) ^ d) ^ v = ((2 : ℝ) ^ v) ^ d := by
+      rw [← pow_mul, ← pow_mul, Nat.mul_comm]
+    rw [h3] at h2; exact h2
+  have hBA : (0 : ℝ) ≤ B + A * v :=
+    add_nonneg hB (mul_nonneg hA (Nat.cast_nonneg v))
+  calc E v ≤ C ^ v * B + A * ∑ i ∈ range v, C ^ i := h
+    _ ≤ C ^ v * B + A * ((v : ℝ) * C ^ v) := by
+        have := mul_le_mul_of_nonneg_left hsum hA; linarith
+    _ = C ^ v * (B + A * v) := by ring
+    _ ≤ ((2 : ℝ) ^ v) ^ d * (B + A * v) := mul_le_mul_of_nonneg_right hCv hBA
+
 end Proxigap
