@@ -238,3 +238,98 @@ next.
 - §6.4's counting is order-of-magnitude (one prime, `s = 64`); it locates the
   anomaly but does not quantify it. The controls have too few orbits (2–6) for
   their cluster statistics to be strong evidence on their own.
+
+---
+
+## 7. Target E′, second attempt: one approach ruled out, one recursion supported
+
+### 7.1 Divisor counting cannot work [negative result]
+
+The natural attack on E′ is: each excess orbit needs `p | N(x)`, `N(x)` is a
+nonzero integer, so bound the number of orbits whose norm `p` can divide. **This
+is vacuous, and the reason is worth recording so it is not retried.**
+
+Every conjugate of `x` is a sum of six roots of unity, so `|σ(x)| ≤ 6` and
+
+    0 < |N(x)| ≤ 6^{φ(s)}.
+
+The norms are **exponentially large in `s`**. Hence the trivial divisor bound
+gives, per orbit,
+
+    #{p ∈ [P, 2P] : p | N(x)}  ≤  log|N(x)| / log P  ≤  φ(s)·log 6 / log P.
+
+Summing over the `≈ s^5` orbits and taking `P ≈ s²` (so `log P = 2 log s`,
+`φ(s) = s/2`):
+
+    Σ_{p ∈ [P,2P]} #bad(p)  ≤  s^5 · (s/2)(1.79)/(2 log s)  ≈  0.45 s^6 / log s,
+
+while the number of primes `≡ 1 (mod s)` in the band is `≈ P/(φ(s) log P) =
+s/(2 log s)`. The **average** bound per prime is therefore
+
+    0.45 s^6/log s  ÷  s/(2 log s)  =  0.9 s^5  —  the trivial bound.
+
+> **Crude norm-divisor counting gives nothing.** The exponential size of `N(x)`
+> exactly cancels the sparsity of primes in the band. Any proof of Target E′ must
+> use the **distribution** of the prime factors of these norms, not merely their
+> size. (Typical `ω(N(x)) ≈ log log|N(x)| ≈ log s` rather than the worst-case
+> `O(s)`, which is where an averaged argument would have to start.)
+
+### 7.2 The anomaly recurses down the tower [measured]
+
+§6.4 located the anomaly in the lifting rate between levels `v` and `v−1`. Two
+readings were possible: the anomaly is a property of **the prime** (bad for
+first-moment matching among roots of unity at *every* level), or of **the pairing
+of two consecutive levels** only. The first would make the FRI recursion the
+right proof structure; the second would not.
+
+`experiments/targetEprime_recursion.py`, same primes as §6.3, measuring the
+first-moment excess ratio `r₁` at three levels:
+
+| `p` | tag | `r₁(s=64)` | `r₁(s=32)` | `r₁(s=16)` |
+|---|---|---|---|---|
+| **7937** | **SPIKE** `r₂=22.25` | **3.04** | **3.29** | 0.00 |
+| 2113 | control `r₂=0.95` | 0.94 | 1.28 | 0.24 |
+| 3329 | mild `r₂=2.31` | 0.97 | 0.64 | 0.38 |
+| 9473 | mild `r₂=6.42` | 0.94 | 0.56 | 0.00 |
+| 5953 | mild `r₂=5.33` | 0.89 | 0.61 | 0.00 |
+| 2689 | mild `r₂=1.99` | 0.98 | 1.29 | 0.46 |
+
+> **The spike prime is anomalous at *both* level 6 and level 5** (`3.04` and
+> `3.29`), while every control sits at `≈1` or below at both. **The anomaly is a
+> property of the prime relative to the tower, and it recurses at least one
+> level.**
+
+It does **not** reach level 4 (`r₁(s=16) = 0.00`), but level 4 carries almost no
+excess for any prime here (`0.00–0.46` across the board), so that is most likely
+`s = 16` being too small rather than the recursion terminating.
+
+### 7.3 What this makes Target E′
+
+Combining §6.1 with §7.2, the recursion is the natural structure:
+
+    R_3^{(v)}  =  Σ_{(C,D) : first-moment match at level v−1}  S(C,D),
+
+`S(C,D) = #{sign lifts with a first-moment match at level v}` — the
+Littlewood–Offord count, `= S(c,c')` of `fold_moment_recursion.md`. §7.2 says the
+outer sum and the inner count are **not independent**: a prime inflating the
+level-`(v−1)` match count also inflates the lifting rate.
+
+> **Target E′, recursive form.** Bound `Σ S(C,D)` over level-`(v−1)` matches,
+> given that the two factors are positively correlated at bad primes. Equivalently:
+> control how the first-moment excess propagates *up* the FRI tower under lifting.
+
+This is a statement purely about the fold, it connects directly to the corpus's
+existing direction-(b) machinery, and by §7.1 it must be attacked through the
+distribution of prime factors rather than through norm sizes.
+
+### 7.4 Scope
+
+- §7.1 is a proof and rules out an approach. It does not rule out averaged
+  divisor arguments that use `ω(N) ≈ log log N` typical behaviour — it rules out
+  the worst-case bound.
+- §7.2 rests on **one spike prime** against five controls at `s = 64`. The
+  separation is clean (3.04/3.29 versus ≤1.29) but a single spike is thin
+  evidence for "recurses". **This wants more spike primes before it is leaned
+  on.**
+- Target E′ remains `[OPEN]`. §7 sharpens its form and eliminates one route; it
+  proves no bound.
