@@ -62,6 +62,34 @@ signed sum is annealed for *every* T, not just generic ones. Piece A of the
 fold-descent decorrelation — the count of bad supports — is therefore vacuous;
 only the **joint** decorrelation (Piece B) remains open.
 
+## Working the Pless/MacWilliams moments (`experiments/macwilliams_moment.py`)
+
+The second moment, derived in coding language and verified exact:
+
+  **Σ_z X_z² = C(s,m) + Σ_{d≥w+1} C(s−2d, m−d)·P_d,   P_d = #{balanced ±1
+  codewords of C of weight 2d}** (= our G_d).
+
+This *is* the gas-pair factorization, and collision-separation becomes a distance
+fact: the ±1 codewords avoid every weight below 2(w+1) (strictly stronger than
+the general min distance w+1). Direct second moment = the factorization to the
+integer in every case (5406, 1106, 222712 — verified).
+
+**But MacWilliams/MDS does not bound P_d.** The MDS weight enumerator gives the
+*full* 𝔽_p-valued count A_{2d} = C(s,2d)Σ_j(−1)^j C(2d,j)(p^{2d−w−j}−1) in closed
+form — but
+
+  **A_{2d}/P_d ≍ p^{2d−w−1}/2^{2d}** (measured 10⁵–10¹¹, growing with d),
+
+because A_{2d} counts all 𝔽_p codewords of that weight while P_d counts only the
+±1 ones. The alphabet-uniform machinery is **exponentially lossy** for the binary
+restriction. So Pless/MacWilliams reproduces the factorization and the annealed
+backbone elegantly, and gives the collision skeleton for free — but it does
+**not** break the wall. The residual is exactly `P_d = |C ∩ {−1,0,1}^s|` by
+weight (RS codewords in the ±1 cube), whose *annealed* value C(s,2d)C(2d,d)/p^w
+being achieved is the same open equidistribution, now for bounded-height RS
+codewords. That object — not the full weight enumerator — is where a Stepanov /
+bounded-height-codeword argument would have to bite (sweep #12).
+
 ## Status
 
 - Reformulation Λ_max = RS coset weight-m distribution: **[THEOREM, elementary]**.
