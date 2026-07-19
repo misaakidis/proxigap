@@ -257,3 +257,87 @@ invariants are typical, so **no such cut exists where we can compute**, and at
 > **§6.3's obstruction is confirmed and sharpened**: it is not that `s = 32` was
 > merely too small — `s = 32` shows *zero* separation, so the crossover is
 > abrupt and lies above the computable range entirely.
+
+---
+
+## 9. Measured medians at `s = 48, 64, 96` — and a measure ambiguity I had missed
+
+*`experiments/targetE_median_sampled.py`. `|N(x)| = ∏_{k coprime to s} |x(ζ^k)|`
+computed straight from the **exponents**, so no cyclotomic reduction is needed and
+any `s` works — including `s = 48`, where `Φ_48 = t¹⁶ − t⁸ + 1` and the
+coefficient-vector description of §8.1 fails outright.*
+
+### 9.1 The validation failed, and that is the finding
+
+The run was designed to reproduce §8.2's exact `s = 32` median of `3.06·10⁵`.
+**It gave `3.58·10⁴` — a factor 8.5 off.** Neither is wrong; they measure
+different things:
+
+| measure | `s=32` median | what it weights |
+|---|---|---|
+| §8.2, exact enumeration | `3.06·10⁵` | uniform over **distinct** `x` |
+| §9, sampling | `3.58·10⁴` | uniform over **`(A,B)` pairs** |
+
+Small-support `x` arise from more `(A,B)` pairs *and* have smaller norms, so
+multiplicity-weighting pulls the median down. **The `(A,B)` measure is the correct
+one here**: `excess` counts pairs, and the observed invariants came from actual
+collision pairs. §8.2 used the other one.
+
+> §8.2's *conclusion* survives — under the `(A,B)` measure the `s=32` observed
+> invariant sits at `8.2×` the median, i.e. just above `q75 = 2.74·10⁵`. Still
+> typical, still no anomaly. **But "the 49th percentile" was computed against the
+> wrong reference distribution** and should read "roughly the 76th".
+
+### 9.2 The answer at `s = 48`: the median is governed by `φ(s)`, not `s`
+
+| `s` | `φ(s)` | **median `\|N\|`** | q25 | q75 |
+|---|---|---|---|---|
+| 16 | 8 | `1.96·10²` | `3.4·10¹` | `8.7·10²` |
+| **32** | **16** | **`3.58·10⁴`** | `2.69·10³` | `2.74·10⁵` |
+| **48** | **16** | **`3.27·10⁴`** | `2.69·10³` | `2.64·10⁵` |
+| **64** | **32** | **`8.70·10⁸`** | `2.17·10⁷` | `1.35·10¹⁰` |
+| **96** | **32** | **`7.76·10⁸`** | `2.58·10⁷` | `1.51·10¹⁰` |
+
+> **`s = 32` vs `s = 48` (both `φ = 16`): `3.58·10⁴` vs `3.27·10⁴` — within 10%,
+> with matching quartiles. `s = 64` vs `s = 96` (both `φ = 32`): `8.70·10⁸` vs
+> `7.76·10⁸` — within 12%.**
+>
+> **The norm distribution depends only on the degree `φ(s)`, not on `s`.**
+
+Hence a clean law — `ln(median)/φ` is `0.660, 0.655, 0.643` across `φ = 8,16,32`:
+
+    median |N(x)| ≈ 1.92^{φ(s)}.
+
+**Note for the record**: `s = 48` therefore does *not* interpolate the gap to
+`s = 64`, since `φ(48) = φ(32) = 16`. The degree gap `16 → 32` is untouched by it.
+What it does buy is §9.2's structural fact, which is arguably more useful.
+
+### 9.3 The `s = 64` extrapolation is replaced by measurement — and it was 10× off
+
+§8.4 extrapolated `median(64) ≈ 8.9·10⁹` from two points. **Measured: `8.70·10⁸`
+— an order of magnitude lower.** The caveat flagged in §8.5 was justified.
+
+Recomputing the anomaly against measured baselines under the correct measure:
+
+| `s` | median (measured) | observed | **obs / median** |
+|---|---|---|---|
+| 16 | `1.96·10²` | `1.08·10⁴` | **55** — far above |
+| 32 | `3.58·10⁴` | `2.95·10⁵` | **8.2** — above |
+| 64 | `8.70·10⁸` | `3.17·10⁴` | **3.7·10⁻⁵** |
+
+> **The `s = 64` anomaly survives on a fully measured baseline** — `3.7·10⁻⁵`,
+> about four and a half orders below the median. It has now been checked against
+> four independent baselines (max `6^{φ}`, the `6^{φ/2}` heuristic, an
+> extrapolated median, and a measured `(A,B)`-weighted median) and holds in every
+> one. **And `s = 16, 32` remain non-anomalous — indeed *above* median.**
+
+### 9.4 Status
+
+| claim | status |
+|---|---|
+| median depends on `φ(s)` only | **`[MEASURED]`** — 2 independent pairs, ≤12% |
+| `median ≈ 1.92^{φ(s)}` | **`[MEASURED]`** — `ln/φ` flat to 3% over `φ = 8→32` |
+| `s = 64` anomaly | **robust** — four baselines, now including a measured one |
+| §8.2's "49th percentile" | **corrected to ~76th** (wrong reference measure) |
+| §8.4's extrapolated median | **superseded** — was 10× high |
+| the abrupt `φ=16 → φ=32` crossover | **`[OPEN]`** — unexplained, and now sharper: it is a *degree* crossover, not an `s` crossover |
