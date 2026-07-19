@@ -199,7 +199,9 @@ vs sharp — the same slack as \(R_3/D_3\).
 | Route 1 (b) = **Target E**: excess \(=o(s^3)\) at \(p\approx s^2\) | **[MEASURED, split]** `targetE_excess.md` — TRUE on average (mean excess \(\asymp N_3\)); NOT supported in the worst case (\(\max_p\) excess \(=\Theta(s^3)\), no decay) |
 | B2_assemble as uniform \((1+o(1))(D_k+N_k)\), **prize regime** (\(s=2^v\)) | **[PLAUSIBLE]** `prize_quantifiers_over_p_s.md` — \(\max_p\) excess \(\asymp 4.5s^2=o(s^3)\), \(s=16..256\) |
 | B2_assemble for **general** \(s\) | **[QUESTIONED]** `targetE_excess.md` §4 — worst case unexplained off powers of two |
-| why \(s=2^v\) is better behaved than general \(s\) | **[OPEN]** — likely fewer subgroup-structured collision families |
+| why \(s=2^v\) is better behaved than general \(s\) | **[IN DOUBT]** `targetE_spikes_are_a_tail.md` §4.2 — may be an undersampling artifact |
+| Target E tail law | **[MEASURED]** `targetE_tail_law.md` — two components: birthday Poisson(\(s^5/36p^2\)) + an algebraic term flat per dyadic band |
+| **Target E′** (the sharpened form): # orbits with \(p \mid N(\Sigma a-\Sigma b,\ \Sigma a^2-\Sigma b^2)\) | **[OPEN]** — norm-divisibility for cyclotomic integers; replaces "which primes are bad" |
 | Target JL | **[OPEN]** Route 2 |
 | Growing-\(w\) poly-slack convergence | **[OPEN]** Route 3 schema |
 | Door A from G_tame | **[REFUTED]** |
