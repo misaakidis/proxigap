@@ -1,0 +1,188 @@
+# Specialist review: the `{𝓕_j}` family, the FKM fit, and Layer 1
+
+*2026-07-20. Written in the role both external reviewers asked for — the
+arithmetic-geometry specialist checking the Layer-1 edifice. I have tried to
+break it. Two things survive that I attacked, one thing I found is a genuine
+hypothesis refinement, and one is a flagged question I could not settle.*
+
+---
+
+## 0. Summary verdict
+
+| item | verdict |
+|---|---|
+| `𝓕_j` has rank 2 | **CONFIRMED**, with a clean derivation (§2) |
+| `𝓕_j` geometrically irreducible, `j ≢ 0` | **CONFIRMED**, structurally (§3) |
+| `G_geom ⊇ SL₂` for **all** `j ≢ 0` | **CONFIRMED** — my dihedral attack failed (§4) |
+| the family is FKM-"generous" | **PLAUSIBLE**, and the corpus's A0 checks are the right ones |
+| `j = d/2` is unexceptional | **REFUTED** — it carries FKM's *special involution* (§5) |
+| `det 𝓕_j` wild part `= ψ(−1/4t)` | **FLAGGED** — my computation suggests `ψ(−1/2t)` (§6) |
+
+**Net: the edifice stands, but one hypothesis is finer than recorded, and one
+determinant claim needs re-checking.** Neither is fatal; both are the sort of
+thing that must be right before circulation.
+
+---
+
+## 1. A cleaner identification of the sheaf
+
+Completing the square in `T_j(t) = Σ_{a∈𝔽_p^×} ρ^j(a)ψ(a + ta²)`:
+`a + ta² = t(a + 1/2t)² − 1/4t`, so with `b = a + 1/2t` and then `b = u/2t`,
+
+> **`T_j(t) = ψ(−1/4t) · ρ^{−j}(2t) · M_j(1/4t)`,
+> where `M_j(v) = Σ_u ρ^j(u−1) ψ(v u²)`.**
+
+And `M_j = FT_ψ(N_j)` with `N_j(w) = Σ_{u² = w} ρ^j(u−1)`, i.e.
+
+> **`𝓕_j ≅ (rank-1 twist) ⊗ FT_ψ([2]_* L_{ρ^j(x−1)})`** — up to the inversion
+> `t ↦ 1/4t`.
+
+This is more transparent than the corpus's presentation and makes every local
+question mechanical. **Recommend adopting it in the write-up.**
+
+## 2. Rank 2 — confirmed, and now derived rather than asserted
+
+For fixed `t ≠ 0` the summand sheaf `𝓖 = L_{ρ^j} ⊗ L_{ψ(a+ta²)}` on `𝔾_m` is
+rank 1, tame at `0`, wild at `∞` with `Swan_∞ = 2` (degree-2 polynomial).
+Grothendieck–Ogg–Shafarevich:
+
+    χ_c(𝔾_m, 𝓖) = rank·χ_c(𝔾_m) − Swan_0 − Swan_∞ = 0 − 0 − 2 = −2,
+
+and `H⁰_c = H²_c = 0` since `𝓖` is non-trivial of rank 1. Hence
+`dim H¹_c = 2`. **A0(1)'s rank claim is correct and has a two-line proof.**
+
+## 3. Geometric irreducibility — confirmed structurally
+
+By §1, `𝓕_j` is (a twist of) `FT_ψ([2]_*L_{ρ^j(x−1)})`.
+
+- `[2]_*L_{ρ^j(x−1)}` is irreducible iff `L_{ρ^j(x−1)}` is not isomorphic to its
+  pullback under the deck transformation `u ↦ −u`, which is
+  `L_{ρ^j(−u−1)}`. These have **different ramification loci** (`u = 1` vs
+  `u = −1`), distinct for `p > 2`. So irreducible.
+- Fourier transform takes irreducible middle extensions (not Artin–Schreier) to
+  irreducible ones (Laumon/Katz).
+
+**A0(1)'s irreducibility is correct**, and this argument is cleaner than the
+exact-second-moment route (which remains valid as corroboration).
+
+## 4. `G_geom ⊇ SL₂` — I attacked this and failed
+
+**My attack.** §1 exhibits `𝓕_j` as a Fourier transform of a *direct image under
+squaring* — precisely the construction that manufactures Salié/dihedral sheaves.
+The quadratic character is structurally present. The corpus already knows `d = 2`
+is degenerate ("any general argument must break at `d=2`"). I conjectured the
+correct statement is sharper: **the index `j = d/2` is degenerate for every even
+`d`** (there `ρ^j = χ₂`), which would put a hole in the middle of every family,
+not just at `d = 2`.
+
+**Test.** Larsen's alternative: for a weight-0 rank-2 sheaf, the fourth moment
+`M₄ = ⟨|T_j/√p|⁴⟩` is `2` for `SL₂` and `3` for the normalizer of a torus
+(dihedral).
+
+| `p, d` | `j=1` | … | `j = d/2` | … |
+|---|---|---|---|---|
+| 193, 8 | 1.958 | | **1.963** | |
+| 241, 16 | 1.992 | | **1.959** | |
+| 577, 16 | 1.984 | | **1.990** | |
+| 1153, 32 | — | | ~2 | |
+
+**`M₄ ≈ 2` uniformly, including at `j = d/2`. My conjecture is REFUTED.**
+`G_geom ⊇ SL₂` holds across the family; **A0(2) survives a targeted attack**,
+which is worth more than an unchallenged assertion.
+
+## 5. THE REAL FINDING: `j = d/2` carries FKM's *special involution*
+
+`j = d/2` *is* special — but in `Aut₀`, not in monodromy. Since `ρ^{d/2} = χ₂`
+is **real**, substituting `a ↦ −a`:
+
+> **`T_{d/2}(−t) = χ₂(−1) · conj(T_{d/2}(t))`** — exact, one line.
+
+Verified to `≤ 3·10⁻¹⁴` at `(p,d) = (97,8), (193,8), (241,16), (577,16),
+(1153,32)`; the same test at `j = 1` fails by `32–78`. Sheaf-theoretically:
+
+    [−1]^* 𝓕_{d/2} ≅ D(𝓕_{d/2}) ⊗ (geometrically constant),
+
+i.e. **`[−1] ∈ Aut₀^d(𝓕_{d/2})`**: `𝓕_{d/2}` has FKM's **special involution**
+(Def. 1.2), the same `x ↦ −x` as their odd-`r` hyper-Kloosterman example.
+
+### 5.1 This corrects my own M1 §9
+
+`M1_goursat_2kappa.md` §9 said `𝓕_j` is not `[−1]`-invariant "except `j = d/2`,
+**where the question is vacuous**", and concluded `Aut₀^d(𝓕_j)` is empty so we sit
+in FKM Thm 1.5(2)'s *first* clause. **That is wrong at `j = d/2`.** It is not
+vacuous — it is precisely the special-involution case, which triggers the
+**second** clause:
+
+> *"`𝓕` has a special involution `ξ`, `p > r`, and `(γ,σ)` is `r`-normal **with
+> respect to `ξ`**"*
+
+### 5.2 Consequence for Layer 1 — a genuine hypothesis refinement
+
+> **Any tuple `(J;J')` containing the index `d/2` must be checked for
+> `r`-normality *with respect to `ξ`* (FKM Def. 1.3(3), Eq. 1.4), not plain
+> normality — and carries the extra hypothesis `p > r`.**
+
+The corpus's parity/selection-rule criterion is therefore **correct for
+`j ≠ 0, d/2` and incomplete at `j = d/2`**. Since `d/2` is one index out of `d`,
+this affects an `O(1/d)` fraction of slots — small, but it is a hypothesis
+failure of exactly the kind the reviewers warned about, and it must be handled
+before the fit is claimed uniform in `d`.
+
+**Fix**: either (i) restrict the class decomposition to `j ≠ d/2` and treat that
+index separately by the Salié-type closed form, or (ii) carry FKM's `ξ`-relative
+normality through the bookkeeping. (i) is cleaner and matches how the corpus
+already treats `d = 2`.
+
+## 6. FLAGGED: the determinant may be off by a factor of 2
+
+A0(3) records `det 𝓕_j = c_j · L_{χ_(j)}(t) ⊗ L_{ψ(−1/4t)}`, and the corpus's
+**selection rule is derived from this**.
+
+From §1, `ψ(−1/4t)` is a rank-1 factor of the **whole rank-2 sheaf**, not of its
+determinant. For rank 2, `det(𝓛 ⊗ 𝓗) = 𝓛^{⊗2} ⊗ det 𝓗`, so the wild part of
+`det 𝓕_j` should be `ψ(−1/4t)² = ψ(−1/2t)` — **unless `det FT([2]_*L)` supplies a
+compensating `ψ(+1/4t)`**, which is possible (Fourier transform of a tame sheaf
+can be wild at `∞`) and which I have **not** computed.
+
+> **I could not settle this and am flagging it rather than asserting it.**
+> Two outcomes: (a) a convention/normalisation difference — harmless; (b) a
+> genuine factor-of-2 slip — in which case the *selection rule* changes, and
+> that rule is load-bearing for the paired/non-paired dichotomy.
+>
+> **This should be checked before circulation.** The cheap check is the
+> corpus's own: compute `det = (T² + T^{(2)})/2` over `𝔽_{p²}` and test whether
+> `det(t)·ψ(1/4t)` or `det(t)·ψ(1/2t)` is the tame one.
+
+## 7. On the two external concerns
+
+**"Layer 1 is a theorem modulo write-up" leans on unwritten E4.** Agreed, and
+§6 sharpens it: E4 is the determinant model, and I have an independent reason to
+think its stated form needs re-checking. **E4 should be written *and* re-derived,
+not just written.**
+
+**"The FKM fit is the single point of failure."** Materially de-risked, and now
+precisely localized:
+- the fit itself is **correct in form** — Prop. 1.1 is general in the `𝓕_i`, and
+  §2's Def. 2.1 + Thm 2.10 cover the multi-sheaf tensor
+  (`M1_gap62_fkm_source_read.md`);
+- the corpus's A0 cross-moments are **exactly** FKM's Remark 2.2 checks;
+- **the one hypothesis that actually fails as recorded is `j = d/2`** (§5), and
+  it is repairable by excluding that index;
+- "bountiful" is **not** required — only "generous".
+
+**A specialist would sign off on the reduction's shape, ask for §6 to be
+re-derived, and require §5's `d/2` exclusion to be stated.** I would not sign off
+on "Layer 1 is a theorem" until both are done.
+
+## 8. What I did not check
+
+- Def. 2.1(2)/(3) formally (normalizer; Goursat-adapted) — FKM treat these as
+  routine for same-type `SL₂` factors, and I have no reason to doubt it, but I
+  did not verify.
+- The conductor/Betti accounting giving an explicit `C₀` (handoff M1's second
+  item) — untouched.
+- Uniformity in `d` of everything above. The `M₄` and involution checks were run
+  at `d ≤ 32`; the corpus's `d`-uniformity claims rest on separate measurements.
+- Whether `j = d/2` even occurs in "selection-allowed" tuples. **If the corpus's
+  selection rule already excludes it, §5 is moot** — worth checking first, and
+  it would be the cheapest possible resolution.

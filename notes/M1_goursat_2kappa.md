@@ -222,8 +222,15 @@ is `|T_j(t)| = |T_j(−t)|` pointwise (a rank-1 twist has modulus 1).
 | 97, 16 | 15.68 | 15.34 | 13.87 | 15.28 | 15.99 |
 
 `𝓕_j` is **not** `[−1]`-invariant for any `j` except `j = d/2` — which is
-precisely the involution's **fixed point** (`−d/2 ≡ d/2 mod d`), where the
-question is vacuous. Consistent at both `d = 8` cases; at `d = 16` no `j ≤ 5`
+precisely the involution's **fixed point** (`−d/2 ≡ d/2 mod d`), ~~where the
+question is vacuous~~.
+
+> ⚠️ **CORRECTED (`specialist_review_layer1.md` §5).** Calling `j = d/2`
+> "vacuous" was **wrong**. Since `ρ^{d/2} = χ₂` is real,
+> `T_{d/2}(−t) = χ₂(−1)·conj(T_{d/2}(t))` exactly (verified to `3·10⁻¹⁴`), i.e.
+> `[−1] ∈ Aut₀^d(𝓕_{d/2})`: that sheaf **has FKM's special involution**. Tuples
+> containing the index `d/2` need `r`-normality **with respect to `ξ`**
+> (FKM Def. 1.3(3)) plus `p > r`, **not** the plain-normality clause I claimed. Consistent at both `d = 8` cases; at `d = 16` no `j ≤ 5`
 is invariant (`d/2 = 8` not in range).
 
 ### 9.3 Confirmed directly by the pairing correlations
