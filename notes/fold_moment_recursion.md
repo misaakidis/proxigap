@@ -1039,6 +1039,84 @@ kills the max bound is irrelevant to the average.
 2. **Check `κ > w` first** (§11.1, Newton). A rung with `κ ≤ w` is a theorem
    about permutations, not about arithmetic.
 3. **Reach for the average before the max.** Three for three (§16.3).
-4. The live route is §16.3 + §15.4: bound `Σ_{u≠0}Σ_z G_u(z)²` using
-   *averaged* `w=1` subgroup energy, not pointwise Gauss-period bounds. The
-   remaining genuine gap is the `Sol`-correlation, not the suppression.
+4. ~~The live route is §16.3 + §15.4: bound `Σ_{u≠0}Σ_z G_u(z)²`…~~
+   **WITHDRAWN — circular. See §17.**
+
+---
+
+## 17. Round 14: the character route is circular — a negative result
+
+*Script: `../experiments/fold_moment_recursion14.py`. Proceeding on §16.5's
+"live route" killed it within one derivation.*
+
+### 17.1 The collapse
+
+`g_u` factorises over the κ slots, so introducing characters for the even
+constraint gives `Σ_z G_u(z)² = p^{−w/2} Σ_t |h_{u,t}|^{2κ}`, hence
+`R_κ(w,μ_n) = p^{−(ω+w/2)} Σ_{(u,t)}|h_{u,t}|^{2κ}`. But
+`ω + w/2 = ⌈w/2⌉ + ⌊w/2⌋ = w`. And in fact
+
+> **`h_{u,t} = P(t)` exactly** — where `t` is the frequency vector whose
+> **odd**-exponent coordinates are `u` and **even**-exponent coordinates are the
+> even block. Verified to `≤ 8·10⁻¹⁵`, 4 parameter sets × 300 random `t` (Z1).
+> And `p^{−w}Σ_t|P(t)|^{2κ} = R_κ` to `0.00e+00` (Z2).
+
+> **The fold split, on the character side, is nothing but a re-coordinatisation
+> of the frequency vector by PARITY OF EXPONENT. It carries no information.**
+> `Σ_{u,t}|h_{u,t}|^{2κ} = Σ_t|P(t)|^{2κ} = p^w R_κ(w,μ_n)` — bounding it *is*
+> the original problem.
+
+### 17.2 What this costs — three corrections to §15/§16
+
+1. **§15.5 / §16.5's "live route" is withdrawn**: bounding `Σ_{u≠0}Σ_z G_u(z)²`
+   with the Layer-1 twist machinery is circular.
+2. **§15.3's `2^κ` suppression is real but inert.** It describes the *shape* of
+   `|P(t)|` — largest when the odd-frequency block vanishes. A fact about `P`,
+   not a reduction. (So §16.2's retraction was, if anything, not deep enough:
+   the quantity was never going to close the argument even had the Gauss-period
+   bound been free.)
+3. **§16.3's redirect is weaker than stated.** The closed `w=1` energy applies
+   to the `u`-**marginal**; the quantity needed is the **joint** `(u,t)` sum,
+   i.e. the full `w`-dimensional object. It rescues the first-moment
+   *heuristic*, not the bound.
+
+### 17.3 What it confirms — and this is the real content
+
+`fold_descent.md` concluded, for the **ℓ∞** object `Λ_max`:
+
+> *"At the character level the fold is not new … the decomposition gives no
+> analytic (character-sum) advantage … Any gain must be **combinatorial /
+> inductive**, not analytic."*
+
+This round establishes the **same statement for the moment object `R_κ`** — the
+object direction (b) is actually about, and the one the handoff explicitly
+distinguished from `fold_descent`'s failure ("a different object").
+
+> **THE FOLD IS ANALYTICALLY TRIVIAL AND COMBINATORIALLY NONTRIVIAL — at the
+> moment level as well as the ℓ∞ level.**
+
+This is the sharpest structural fact now known about the fold recursion, and it
+partially deflates §10(b)'s framing: the moment object is *not* analytically
+fresh territory. What *is* fresh is the combinatorial content, which survives
+intact.
+
+### 17.4 Where (b) actually stands
+
+Everything character-based is closed off. What remains is **exact and
+character-free** — §14.2's decomposition
+
+    ρ = θ(1+δ_D) + (1−θ)(2^κ/p^ω)(1+δ_N)
+
+with `δ_D` = the diagonal ratio (§14.3). So:
+
+> **(b) must be attacked through `δ_N` as a pure COUNTING statement**: an upper
+> bound on the number of sign completions of *non-diagonal* solutions of the
+> even system. No characters — they merely restate `R`.
+
+That is a Littlewood–Offord / anticoncentration-shaped question about signed
+sums `Σε_i r_i` over an explicit solution set — and the corpus already has the
+relevant sweep (`lit_sweep10_Littlewood_Offord_signlayer.md`, which treated the
+sign layer for the ℓ∞ object and found the full-support case conditionally
+annealed). **That sweep, re-aimed at the moment object and at non-diagonal
+support, is the next concrete step** — and it is combinatorial, which §17.3 says
+is the only direction left.
