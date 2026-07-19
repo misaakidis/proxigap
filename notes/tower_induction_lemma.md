@@ -287,3 +287,97 @@ is *characteristic-free*. Consequence:
 | this is the corpus's rung shape | **`[CONFIRMED]`** §9.3 |
 | Newton half is char-free and proved | **`[THM, Lean]`** `PowerSumRigidity` |
 | self-inversive step is the sole gap | **`[ARGUED]`** §9.4 |
+
+---
+
+## 10. `C ≤ 1` is REFUTED — and §8.1's favourable reading was a lumping artifact
+
+*Wide, matched-band re-measurement (`experiments/tower_C_bound.py`). Strided
+across the full band rather than truncated, so windows stay matched; running max
+reported in seeded random order so it measures sampling depth, not drift in
+`p/s²`. Reproduces §8.1's numbers exactly as a sanity check.*
+
+### 10.1 Uniform `C ≤ 1` is false by direct counterexample
+
+Prize band `p ∈ [0.5, 2]s²`, every prime:
+
+| `s` | #p | `exc=0` | **`ENH2 ≤ 1`** | med | q75 | q90 | mean | max |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 8 | 0.75 | 1.00 | 0.000 | 0.028 | 0.257 | 0.088 | 0.592 |
+| 32 | 13 | 0.62 | 0.92 | 0.000 | 0.640 | 0.817 | 0.324 | 1.640 |
+| 64 | 22 | 0.27 | 0.73 | 0.508 | 1.001 | 1.266 | 0.989 | 10.249 |
+| 128 | 40 | 0.17 | 0.75 | 0.795 | 1.002 | 1.633 | 0.822 | 3.829 |
+| 256 | 68 | 0.15 | 0.70 | 0.718 | 1.020 | 1.333 | 0.754 | 2.940 |
+
+**25–30% of prize-band primes exceed 1** at every `s ≥ 32`. So
+`tower_excess_affine_log`'s hypothesis — which is per-level and deterministic —
+**cannot be discharged as stated.** The mean/median form survives (mean `0.75–0.99`,
+`q75` pinned at `1.000 / 1.002 / 1.020`), but the Lean lemma does not consume a mean.
+
+### 10.2 The load-bearing correction: `ENH2` lumps two channels
+
+`ENH2 ≤ 1` charges coefficient `1` to *both* channels. But in
+`E(v+1) ≤ C·E(v) + A` the characteristic-zero channel belongs in `A`. Separating
+
+    Cexc := excess_v·p / (64·excess_1)      -- the actual homogeneous C
+    K    := excess_v·p / (64·E_ℂ)           -- the inhomogeneous coefficient
+
+| `s` | worst `p` | `ENH2` | **`Cexc`** | `K` |
+|---|---|---|---|---|
+| 32 | 1217 | 1.64 | **30.43** | 1.73 |
+| 64 | 7937 | 10.25 | **20.53** | 20.47 |
+| 128 | 31873 | 3.83 | **13.51** | 5.34 |
+| 256 | 65537 | 2.94 | **3.71** | 14.22 |
+
+> **`Cexc` is 3–30 across the board — the homogeneous coefficient alone is nowhere
+> near 1.** `ENH2` only looks close to 1 because `E_ℂ` sits in its denominator and
+> is large. **§8.1's "mean and q90 stabilise near 1, the distributional form is
+> supported" was therefore reporting an artifact of lumping**, and my summary of it
+> to that effect is withdrawn.
+
+The one encouraging trend: `Cexc` declines with `s` (`30 → 20 → 13.5 → 3.7`).
+On four points.
+
+### 10.3 The plateau trap fired a third time
+
+Wide band, running max in random order:
+
+    s= 64: n=20:0.58 → n=40:10.74 → n=160:24.58     (still climbing)
+    s=128: n=1:0.47  → n=10:29.13
+    s=256: n=20:2.59 → n=40:7.15
+
+**`s=64`'s max went `10.25` (22 primes, §8.1) → `24.58` (199 primes).** Every
+plateau recorded in §8 was later broken.
+
+A second sampling artifact, self-caught: striding `s=256` to 60 of 68 primes gave
+max `2.343`; the full 68 gave **`2.94`**, because striding skipped `p = 65537`.
+**An 88%-complete matched sample understated the max by 25%.**
+
+### 10.4 One thing that got *better*
+
+**0 primes** have `excess_v > 0` with `excess_1 = 0` in the prize band at
+`s = 64, 128, 256` (1 of 5 at `s=32`). So §9.1's `hstep`-refuting configurations
+are a **small-`s` / wide-band phenomenon, not a prize-band one** — the `ℂ`-channel
+gap is real but does not bite where the prize lives.
+
+### 10.5 Where this leaves the shape
+
+The defensible statement is **not** `C ≤ 1` but an affine bound with an enlarged
+inhomogeneous term:
+
+> `excess_v ≤ (64/p)·excess_1 + K·(64/p)·E_ℂ`
+
+with `K ≈ 20` at `s=64` and `≈14` at `s=256`. **`K` is not established as bounded
+either** — measuring its distribution is the next experiment, since it is exactly
+what `tower_excess_affine_log` would consume at `C = 1`.
+
+### 10.6 Not established
+
+- No finite uniform `C` at any level; the running max was still rising at `n=160`.
+- `mean ≤ 1` is not established — `0.989` at `s=64` is one prime from exceeding it.
+- Cross-band mean comparisons are invalid (wide-band means diluted by 80–97% zeros).
+- Nothing about `s > 256`, or `p` outside `[0.5, 16]s²`. **The biggest maxima
+  (`24.6`, `29.1`) both come from `p/s² ∈ [8,16)`** — the tail lives *away* from the
+  prize point, which matters because `p` is fixed while `s` halves down the tower,
+  so the induction descends into exactly that regime.
+- `E_ℂ(s)` is a `min` over 6 large primes — a heuristic, and every `ENH2` depends on it.
