@@ -209,10 +209,11 @@ which is the prize regime's character) rather than by asserting `n ≈ √p`,
 (the `w=4` side has more equations, so relatively less excess).
 
 *Caveat on shape*: these points have `p < n²`, so `μ_n` sits **above** the
-seed's `s ≈ √p` boundary. The `κ ≤ w` obstruction of §3 and the `p^w` cost of
-the character table squeeze the accessible window from both sides; no tested
-point is simultaneously at boundary shape *and* in gas. That window is the
-main measurement gap left open here.
+seed's `s ≈ √p` boundary. No tested point here is simultaneously at boundary
+shape *and* in gas. **→ §10 supersedes this caveat**: round 6 measures the
+genuine-boundary corner (slack ≤ 1.000), and shows the boundary+gas corner is
+real but sits at `κ ≈ n ≈ √p`, where every computational route dies. It is
+not a gap to be closed.
 
 ### 6.2 What the tower then costs [DERIV, hedged]
 
@@ -285,10 +286,120 @@ corpus already controls.
   `w = 8 → 4` — check the prediction that *more* odd conditions makes the
   sign layer *smaller* (round 1 saw `6→3` identical to `4→2`, but both were
   in the empty regime).
-- **Round 6 (closes the §6.1 caveat)**: reach a point that is at boundary
-  shape *and* in gas. `p^w` blocks the character route beyond `p ≈ 100` at
-  `w=4`; the way in is to sum over `t` on the **fold axis only** (the split
-  says the `w=4` table factors through the even/odd decomposition), reducing
-  the cost from `p^4` to `p² · p²` with the odd block reusable across `n`.
+- ~~**Round 6**: close the §6.1 caveat via a fold-axis factorisation of the
+  character table (`p⁴ → p²·p²`).~~ **Both halves of this proposal are
+  retracted — see §10, which supersedes §6.1.**
 - Then M4 (`w=3` recon) as the handoff ordered — but note (b) has now
   earned priority over it, exactly as §10(b) predicted it would.
+
+---
+
+## 10. Round 6: two retractions, and the boundary corner measured
+
+*Script: `../experiments/fold_moment_recursion6.py`. This section supersedes
+the §6.1 caveat and the round-6 proposal above.*
+
+### 10.1 Retraction 1 — the character table does NOT factor
+
+I proposed reducing the `w=4` table from `p⁴` to `p²·p²` "because the split
+says it factors through the even/odd decomposition". Writing `a = εr`,
+`c = r²`:
+
+    P(t) = 2 · Σ_{c ∈ μ_{n/2}} e_p(t₂c + t₄c²) · cos(2π(t₁r + t₃r³)/p)
+
+This is a **sum over `c` of a product**, not a product of sums: the even
+factor and the odd factor are coupled through the *same* `c`. Cost stays
+`p⁴·n/2`. **No saving.**
+
+> **The lesson worth keeping**: the parity split is exact **on solutions**,
+> not **on characters**. The moment identity of §1 is a statement about the
+> solution set; it does not descend to a separable structure on the dual
+> side. This is the same wall §4.1 hit from the other direction, and it is
+> why the corpus's `Σ`-over-twists kept coming out circular.
+
+### 10.2 Retraction 2 — "the corner is empty" is false; the crossover is `κ = 2w`
+
+I claimed at boundary the object is "always diagonal-dominated". Measured
+phase diagram at boundary `p ≈ n²`, `w=4` (max over κ of `N/D`):
+
+| n | p | argmax κ | max N/D | gas? |
+|---|---|---|---|---|
+| 8 | 73 | 8 | 1.5·10⁻⁵ | no |
+| 16 | 257 | 15 | 2.0·10⁻⁴ | no |
+| 32 | 1153 | 31 | **3.14** | **YES** |
+| 64 | 4289 | 63 | 9.2·10¹¹ | YES |
+| 256 | 65537 | 255 | 2.0·10⁹⁰ | YES |
+
+**Gas at boundary exists from `n = 32`.** The correct derivation: at
+`p ≈ n²`,
+
+    N/D = n^κ/(κ! p^w) = n^{κ − 2w} / κ! ,
+
+so the **diagonal/gas crossover sits at `κ = 2w`**, with finite-`n` threshold
+`n > (κ!)^{1/(κ−2w)}`:
+
+| w=4, κ | need n > |
+|---|---|
+| 9 | 3.6·10⁵ |
+| 12 | 148 |
+| 16 | 46 |
+| 31 | 30 |
+
+Two honest consequences, replacing my false one:
+
+- **(a) Computationally** the threshold is astronomical unless `κ ≈ n` —
+  which is exactly why the accessible gas points sit at `κ ≈ n`, and there
+  both routes die (`n^κ = 32³²`, `p⁴ = 1153⁴`). **Round 3's gap cannot be
+  closed by cleverness** — the conclusion I wanted, but for a different and
+  correct reason.
+- **(b) Conceptually**, for `κ ≤ 2w` the boundary is diagonal-dominated for
+  *all* `n`. **The seed is such a point** (`κ=3, w=2`: `3 < 4`) — consistent
+  with `R₃ = 6s³ + O(s^{18/5})`, diagonal main term. So the prize's own
+  parameters sit on the diagonal-dominated side of a crossover we can now
+  name.
+
+### 10.3 The measurement: `ρ` at genuine boundary shape
+
+Round 3's points all had `p < n²` (`μ_n` *above* boundary). These are the
+first at true boundary: `n=8, p=73` (`n/√p = 0.936`), `n=16, p=257`
+(`n/√p = 0.998`), exact enumeration.
+
+| n=16, p=257 | κ=2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| ρ | 1.033 | 1.104 | 1.201 | 1.324 | 1.489 |
+| D-ratio | 1.033 | 1.104 | 1.222 | 1.399 | 1.658 |
+| **slack** | 1.000 | 1.000 | **0.983** | **0.947** | **0.898** |
+
+- **B3 CONFIRMED**: the annealed term (`6·10⁻⁵ … 10⁻³`) is negligible against
+  the D-ratio, so **at boundary the envelope simply *is* the exact
+  permutation-diagonal ratio**.
+- **B2 substantive CONFIRMED**: slack ≤ **1.0000** at all 12 boundary points.
+  At `n=8` slack is `1.0000` exactly for every κ (the object is *exactly*
+  diagonal there — `N/D ≈ 10⁻⁵`). At `n=16` slack **drops below 1 and keeps
+  dropping with κ** (0.983 → 0.947 → 0.898): the `w=4` side carries *less*
+  relative excess than the `w=2` side, which is the F2 mechanism confirmed
+  directly.
+- **B2 as literally written is REFUTED** — I predicted "`ρ ≤ 1.05` at
+  boundary", but `ρ` tracks the *diagonal ratio*, which grows with κ
+  (6.37 at `n=8, κ=8`). My threshold silently assumed `κ²/n ≪ 1`, false at
+  `κ=8, n=8`. The envelope claim was right; my scalar restatement of it was
+  not.
+
+### 10.4 Net effect on (b)
+
+The recursion now has its **cleanest possible reading in the prize corner**:
+at genuine boundary shape with `κ ≤ 2w`, the rung is *diagonal-bookkeeping
+exact* (slack = 1.000) and becomes *strictly favourable* as `n` grows
+(slack < 1, decreasing in κ). The per-rung constant is **1**, not merely
+bounded. Nothing in round 6 threatens (b); it removes a spurious caveat and
+names the `κ = 2w` crossover that organises the whole phase plane.
+
+**Corrected next actions** (superseding §9's round 6):
+
+- The aggregate bound §8.1 remains the sole proof obligation — untouched by
+  round 6.
+- **Round 7**: test the rung at `κ > 2w` (gas side of the crossover) at
+  *non*-boundary shape, where it is reachable, to confirm the envelope's
+  annealed branch is the only other behaviour. Round 3's `(16,17)` data
+  already suggests yes; a clean `κ = 2w ± 2` scan would settle it.
+- Do **not** attempt boundary+gas again. §10.2(a) is the reason.
