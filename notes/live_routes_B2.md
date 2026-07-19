@@ -195,7 +195,7 @@ vs sharp — the same slack as \(R_3/D_3\).
 | B2_MM / B2_weak | **[THM]** |
 | Target MM\(_{\mu}\) | **[OPEN]** Route 1 checklist item 1 — not attempted |
 | Route 1 character-sum branch (priority 1) | **[DONE]** `route1_character_attack.md` — exact reduction; no new exponent |
-| Route 1 (a): \(R_3(\mathbb C)=(1+o(1))D_3\) | **[OPEN, tractable]** vanishing sums; Lam–Leung in `refs/` |
+| Route 1 (a): \(R_3(\mathbb C)=(1+o(1))D_3\) | **[THM]** `route1a_char0_theorem.md` — exact: \(R_3(\mathbb C)=D_3+[3\mid s](4s^2-12s)\) |
 | Route 1 (b) = **Target E**: excess \(=o(s^3)\) at \(p\approx s^2\) | **[OPEN]** — the residue of B2_assemble |
 | Target JL | **[OPEN]** Route 2 |
 | Growing-\(w\) poly-slack convergence | **[OPEN]** Route 3 schema |

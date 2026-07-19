@@ -65,7 +65,7 @@ splits cleanly into two independent questions:
 
 | | statement | status |
 |---|---|---|
-| **(a)** | `R_3(ℂ)(s) = (1+o(1))·D_3(s)` — a pure roots-of-unity count | **looks true**: measured `R_3(ℂ)/D_3 ∈ [1.000, 1.047]`, `s = 8…56` |
+| **(a)** | `R_3(ℂ)(s) = (1+o(1))·D_3(s)` — a pure roots-of-unity count | **[THM]** `route1a_char0_theorem.md`: exactly `D_3 + [3\|s](4s²−12s)` |
 | **(b)** | `excess(p,s) = o(s³)` for `p ≈ s²` | **the whole difficulty** — see §4 |
 
 `(a)` is a vanishing-sums-of-roots-of-unity problem, exactly the Conway–Jones /
