@@ -706,3 +706,103 @@ upgrade), (iii) MCA-first for the protocol (needs strictly less than (K)).
 the one remaining *theorem-shaped* target this side of the experts; the
 consolidated ledgers + negative map are themselves the outreach asset — no
 expert will re-walk a dead end this program has documented.
+
+---
+
+## 17. The Lean line: both cubics closed, and the condensate machine-checked
+
+*Added after §16. Where §15 was retractions, this is the part that survived —
+and it is the part that came from direct counts rather than fitted nulls, which
+is §15.5's lesson landing again.*
+
+Full detail: `notes/char0_E_exact.md`. Full build clean throughout — 3054 jobs,
+**no declaration uses `sorry`**.
+
+### 17.1 `D₃` and `E_ℂ` are now theorems `[THM]`
+
+| | closed form | module | previously |
+|---|---|---|---|
+| `D₃(s)` | `6s³ − 9s² + 4s` | `Proxigap/D3Assembly.lean` | `decide` for `s ≤ 4` only |
+| `E_ℂ(s)` | `15s³ − 45s² + 40s` | `Proxigap/Char0Assembly.lean` | a numerical fit + one pre-registration |
+
+Both count on the *same* triples — `D₃` multiset equality, `E_ℂ` antipodal-profile
+equality — which is why they share the `Inj3 / Two3 / Const3` partition, and why
+the second went much faster than the first once the first was done.
+
+`E_ℂ(s) = 5s(3s² − 9s + 8)` for `s = 2^v`. This closes the thread opened when the
+parallel line's `p`-independence test killed the `min`-over-6-primes estimator
+(§15.3): the quantity every `ENH`/`Cexc`/`K` number divides by is no longer a
+heuristic.
+
+### 17.2 How the `E_ℂ` proof went, since none of it was obvious in advance
+
+* **Deriving the formula was a by-product of stating it.** A 6-tuple is balanced
+  iff its multiset is three antipodal pairs; grouping by pair-type multiset and
+  counting orderings gives `720·C(h,3) + 180·h(h−1) + 20h`, which *is*
+  `15s³ − 45s² + 40s`. So the formula stopped being fitted before any Lean ran.
+* **The `180` and `20` are multinomial, not factorial**, and Mathlib has
+  `Nat.multinomial` but no "orderings of a multiset" theorem. Proving that
+  theorem was avoidable: the fibre size depends only on the **multiplicity
+  profile**, so `card_fibreOver_map` (invariance under an embedding of the value
+  type) lets both counts be `decide`d once on the smallest type carrying the
+  profile — `Bool` (`2⁶ = 64`) and `Bool × Bool` (`4⁶ = 4096`) — and transported
+  to every `h`. Feasibility of both `decide`s was checked before committing to
+  the approach.
+* **The `y`-side needed no new fibre argument.** `pairMultiset y` depends on `y`
+  only through `triN y` (`pairMultiset_eq_map`; `recover_pairMultiset` is the
+  retraction giving the converse), so those fibres *are* `FibreCount`'s, already
+  `6 / 3 / 1`.
+* **No `ℕ`-division anywhere.** The assembly must divide out the `6 / 3 / 1`
+  many `y` naming the same multiset — this is why `720 / 180 / 20` enter as
+  `120 / 60 / 20`. The double count `∑_{y∈T}|F y| = ∑_x |{y ∈ T : x ∈ F y}|`
+  turns each overcount into a cancellation instead.
+* **Disjointness came free** once the type of `y` is invariant along its
+  multiset (`injective_iff_nodup_triN`, `mem_Const3_congr`).
+
+### 17.3 The condensate formula is machine-checked on both halves `[THM]`
+
+`condensate_measurement.md` §7.2 named a Lean target with two halves. The two
+sessions took one each, without coordinating:
+
+| half | module | content |
+|---|---|---|
+| vanishing | `Proxigap/CosetVanishing.lean` | `μ_d`-coset unions have `p_i = 0` for `1 ≤ i ≤ w < d` |
+| counting | `Proxigap/CondensateCount.lean` (parallel) | exactly `C(#G/d, j/d)` invariant `j`-subsets |
+
+The vanishing half is one geometric-series identity per coset — `∑_{j<d}
+(c·ζ^j)^i = c^i·∑(ζ^i)^j = 0` since `ζ^i ≠ 1` while `(ζ^i)^d = 1` — with the
+`d > w` hypothesis doing its work through `i ≤ w < d ⟹ d ∤ i`. With
+Newton–Girard (`PowerSumRigidity`) this is the Lam–Leung/Sivek structural
+vanishing that fixes the condensate count with no free parameter.
+
+### 17.4 Reusable infrastructure added
+
+`FibreCount` gained the arity-general form of the fibre argument —
+`triN / fibreN / exists_perm_of_triN_eq / card_fibreN_injective : Injective a →
+(fibreN a).card = n!`. Nothing in the `Fin 3` proof used `n = 3`; phrased via
+`Multiset.map` over `univ`, membership is `Multiset.mem_map` and it generalises
+verbatim. `TowerInduction` also gained `tower_excess_affine_var`,
+`geom_sum_le_inv_one_sub`, `sum_le_of_geom_decay`, `tower_excess_top_dominated`,
+`sum_le_of_linear_growth` — correct and general, but **currently inapplicable**
+(§15.2), and labelled as such in the file.
+
+### 17.5 Status board delta
+
+| item | status |
+|---|---|
+| `E_ℂ(s) = 15s³−45s²+40s` | **`[THM]`** §17.1 — was `[VERIFIED + PRE-REGISTERED]` (§15.6) |
+| `D₃` general `s` | **`[THM]`** §17.1 |
+| condensate formula `X(0) = C(s/d₀, j/d₀)` | **`[THM, both halves]`** §17.3 |
+| arity-general fibre count | **`[THM]`** §17.4 |
+| tower affine theorems | `[THM, INAPPLICABLE]` §17.4 |
+
+### 17.6 Not established
+
+- Nothing here revives the tower (§15.2) or bears on (K)/(V). These are exact
+  counts of char-0 objects; the open problem is char-`p` behaviour at a fixed
+  prime, and §16's reading of that is unchanged.
+- `E_ℂ`'s closed form is proved **for `s = 2^v` only** — the antipodal criterion
+  is specific to powers of two. For general `s`, Lam–Leung admits longer
+  vanishing sums and the count differs.
+- `E_first` is the *first-moment* count (`Σa = Σb` only). The two-moment object
+  `R₃` is larger and is not touched by this.
