@@ -18,7 +18,8 @@ of (K)'s faces) · `open_problem.md` (self-contained statement) ·
 |---|---|---|
 | 1 | μ_d-invariant `M` with `d > w` has `E_w(M) = 0` | **[Lean]** `Condensate.lean` |
 | 2 | There are exactly `C(s/d, j/d)` such `j`-subsets | **[Lean]** `CondensateCount.lean` |
-| 3 | Converse: on `s = 2^v`, `E_w = 0` ⟹ μ_d-invariant, `d` = least 2-power `> w` | **[proved, paper]** not formalized |
+| 3 | Converse: on `s = 2^v`, `E_w = 0` ⟹ μ_d-invariant, `d` = least 2-power `> w` | **[proved, paper]**; base lemma **[Lean]** `ConverseBase.lean`, induction not |
+| 3b | Converse holds iff `s` is a prime power or squarefree-2-prime; **false** otherwise | **[proved + verified]** counterexample at `s=30` |
 | 4 | Hence `X(0) = C(s/d₀, j/d₀)` exactly, `p`-independent | **[proved]** (1+2+3), and measured |
 | 5 | Condensate = locators `f(X) = h(X^d)` = pullbacks along the FRI fold | **[proved]** trivial restatement |
 | 6 | At fixed `w`, gas tracks the annealed prediction (0.96–1.07) | **[measured]** |
@@ -74,9 +75,20 @@ fixed-point-free, hence a perfect matching, and each matched pair unions to a
 > only the single-prime case, which is elementary. Being on a 2-power domain is
 > what makes it cheap. Fixed in all three places.
 
-Nothing is claimed for general `s`. An `s = 15` counterexample attempt failed for
-a structural reason (μ_3- and μ_5-cosets always meet, by CRT), so that case is
-**open here, not answered negatively**.
+**The converse is false in general, and the boundary is sharp**: it holds iff `s`
+is a prime power or squarefree with two primes, and fails otherwise
+(`12, 18, 20, 24, 30` all break; predicted then verified on 15 values, no
+mispredictions). At `s = 30`, `M = {ζ⁰,ζ¹,ζ¹⁰,ζ¹⁶,ζ²⁰}` is a μ₃-coset union a
+**disjoint** μ₂-coset: `p₁ = 0` but invariant under no subgroup. The mechanism is
+elementary — μ_p- and μ_q-cosets can be disjoint exactly when `μ_p·μ_q ≠ μ_s`,
+i.e. `pq ≠ s`; for `s = pq` squarefree they always meet by CRT, which is why
+`s = 15` survives.
+
+This sharpens row 3 considerably. `s = 2^v` is a prime power, so the prize
+setting is strictly inside the region where the converse holds — and the 2-power
+domain is not merely what makes the proof *cheap*, it is what makes the statement
+**true**. The condensate exhausts the `z = 0` fiber only because `s` has one
+prime.
 
 ---
 

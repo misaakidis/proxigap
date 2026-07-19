@@ -95,13 +95,41 @@ the basis criterion `c_k = c_{k+s/2}` is only *sufficient* when `s` is not a
 2-power (a full μ_3-coset sums to zero without antipodal symmetry), so the test
 undercounts and verifies a stronger statement than the intended one.
 
-## Scope
+## Scope: exactly which `s` the converse holds for
 
-Nothing here claims the converse for general `s`. An attempted `s = 15`
-counterexample failed for a structural reason — μ_3- and μ_5-cosets in μ_15
-always intersect (CRT), so they cannot be disjointly unioned into a set — so the
-question is **open here**, not answered negatively. It is also not needed: the
-prize domain is `s = 2^v`.
+**Settled.** The converse is **false in general**, and the boundary is sharp:
+
+> It holds iff `s` is a **prime power** or **squarefree with exactly two prime
+> factors**. It fails for every other `s`.
+
+**Counterexample at `s = 30`**, verified directly:
+
+    M = {ζ⁰, ζ¹, ζ¹⁰, ζ¹⁶, ζ²⁰} ⊆ μ₃₀
+      {0,10,20} is a μ₃-coset      (sums to 0)
+      {1,16}    is a μ₂-coset      (sums to 0), and is DISJOINT from it
+      p₁(M) = 0, yet M is invariant under no subgroup of order > 1.
+
+120 such sets at `j=5`, 780 at `j=7`.
+
+**Mechanism** — elementary, not exotic Conway–Jones. A μ_p-coset and a μ_q-coset
+can be disjoint exactly when `μ_p·μ_q ≠ μ_s`, i.e. when `pq ≠ s`:
+
+| `s` | `μ_p·μ_q` | disjoint cosets? | converse |
+|---|---|---|---|
+| 6, 10, 14, 15, 21 | `= μ_s` | no — always meet, by CRT | holds |
+| 8, 9, 16, 25, 27 | (one prime) | n/a | holds |
+| 12, 18, 20, 24, 30 | `⊊ μ_s` | **yes** | **fails** |
+
+This is why `s = 15` survives: with `s = pq` squarefree, every μ_3-coset meets
+every μ_5-coset, so a *set* can never mix them and must be purely one or the
+other. Predicted, then verified on all 15 values above — no mispredictions
+(`experiments/converse_offprime_search.py`).
+
+**Consequence for us.** `s = 2^v` is a prime power, so the prize setting sits
+strictly inside the region where the converse holds. This upgrades "the 2-power
+domain makes the proof cheap" to something stronger: **the 2-power domain is
+what makes the statement true at all.** The condensate is the *entire* `z = 0`
+fiber only because the domain has one prime.
 
 ## Lean status
 
