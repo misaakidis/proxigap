@@ -19,8 +19,15 @@ Given *only* that recursion inequality (plus `M 0 ≤ 1`, `0 ≤ β`), we prove
 binomial `binom(β+m-1, m)`.  This abstract majorant core needs no complex
 numbers and no Newton's identity — it is a real-sequence induction — so it
 Leans with light imports.  The Newton-identity step and the Weil bound
-`β ≤ w√p` are documented in `majorization.md`; formalizing Newton's identity
-for `e_m` of specific unit-modulus complex numbers is left as future work.
+`β ≤ w√p` are documented in `majorization.md`.
+
+Discharging `hrec` from mathlib (future work, deliberately not imported here to
+keep this module light): `MvPolynomial.mul_esymm_eq_sum`
+(`Mathlib.RingTheory.MvPolynomial.NewtonIdentities`) is Newton's identity
+`k·eₖ = (-1)^{k+1}·∑_{a.1<k} (-1)^{a.1}·e_{a.1}·p_{a.2}` verbatim.  Specialize to
+concrete points with `Multiset.esymm`, take `Complex.abs`, and apply the triangle
+inequality on the antidiagonal sum with `|p_i| ≤ β` to obtain exactly this
+`hrec`.  So the reduction is a named, heavier-import Lean task — not open math.
 
 Standard axioms only.  Kept import-light (`Proxigap.Basic`), no
 `LinearAlgebra.Basis`, per the project's targeted-import build discipline.

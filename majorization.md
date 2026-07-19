@@ -67,6 +67,14 @@ The lemma is **sharp**: in the large-μ_n runs the ratio |e_m|/binom(β+m−1,m)
 saturates at 1.0000 (M1 in `majorization_check.py`) — some ξ aligns all p_k in
 phase, meeting the bound exactly.
 
+*Independent cross-check (Wolfram, 2026-07-19).* Computing e_m exactly via the
+generating function ∏_a(1+z_a t) for w=40 random points |z_a| ≤ B and comparing
+to both bounds confirms |e_m| ≤ binom(w·B+m−1, m) holds for every m=1…8, and
+that this closed form is the *same leading order* as the raw Weil bound
+binom(w,m)·B^m — the ratio binom(wB+m−1,m)/(binom(w,m)B^m) drifts only 1.0 → 2.3
+across m=1…8 (both → (wB)^m/m!). So the binom(β+m−1,m) form is a legitimate, only
+mildly looser, upper bound — not an artifact of the majorant algebra.
+
 ## The Weil input: β ≤ w√p, uniform in ξ and k
 
 For ξ ≠ 0 and 1 ≤ k ≤ m < p, the phase k·φ is a nonconstant polynomial of
@@ -142,18 +150,24 @@ route.
 ## Status
 
 - Newton majorization Lemma: **[THEOREM, elementary]**, machine-checked and
-  sharp. **Formalized in Lean** (`Proxigap/NewtonMajorization.lean`, theorem
-  `Proxigap.NewtonMajorization.majorize`, committed c47d7ed): given `0 ≤ β`,
-  `a 0 ≤ 1`, and the Newton recursion inequality `m·a m ≤ β·∑_{i<m} a i`
-  (m ≥ 1), then `a m ≤ T β m` where `T β m = (∏_{i<m}(β+i))/m! = binom(β+m-1, m)`.
-  Proof = real-sequence strong induction against the tight majorant
-  (`T_recursion`: the recursion holds with equality for `T`). Standard axioms
-  only, 0 sorry, warning-clean. (Two sessions independently converged on this
-  identical formalization; the committed file is canonical.) The Newton-identity
-  reduction `a m = |e_m|`, `m·|e_m| ≤ β·∑_{i<m}|e_i|`, and the Weil bound
-  `β ≤ w√p` are documented but not yet in Lean (would need Newton's identity for
-  `e_m` of complex unit-modulus numbers). Root-wiring is sync-gated (shared
-  `Proxigap.lean` has parallel-track edits).
+  sharp. **Formalized in Lean** (`Proxigap/Majorization.lean`, theorem
+  `Proxigap.newton_majorization`): given `0 ≤ β`, `M 0 ≤ 1`, and the Newton
+  recursion inequality `m·M m ≤ β·∑_{j<m} M j` (m ≥ 1), then `M m ≤ major β m`
+  where `major β m = (∏_{i<m}(β+i))/m! = binom(β+m-1, m)`. Proof = real-sequence
+  strong induction against the tight majorant (`major_sum`: the recursion holds
+  with equality for `major`). Standard axioms only, 0 sorry, warning-clean.
+  (The earlier `NewtonMajorization.lean`/`majorize` c47d7ed was deduped into this
+  canonical file when two sessions converged on the identical formalization.)
+  The Newton-identity reduction `M m = |e_m|`, `m·|e_m| ≤ β·∑_{j<m}|e_j|`, and
+  the Weil bound `β ≤ w√p` are documented but not yet in Lean. **The reduction is
+  now scoped to a named mathlib lemma:** `MvPolynomial.mul_esymm_eq_sum`
+  (`Mathlib.RingTheory.MvPolynomial.NewtonIdentities`) gives Newton's identity
+  `k·eₖ = (−1)^{k+1}∑_{a.1<k}(−1)^{a.1}·e_{a.1}·p_{a.2}` verbatim; specializing to
+  the concrete points via `Multiset.esymm` and taking `Complex.abs` +
+  triangle-inequality on the antidiagonal sum discharges `hrec`. This closes the
+  "would need Newton's identity for `e_m` of complex unit-modulus numbers" gap to
+  a concrete (heavier-import) Lean task, not open mathematics. Root-wiring is
+  sync-gated (shared `Proxigap.lean` has parallel-track edits).
 - β ≤ w√p: **[THEOREM]** (Weil, completing the subgroup sum), machine-checked.
 - Λ_max ≤ A + binom(w√p+m−1, m): **[THEOREM, unconditional]**, machine-checked.
 - Λ_max ≤ poly·A: **[THEOREM in the deep interior** n ≥ 4(w√p+m), m ≳ w log p**]**;

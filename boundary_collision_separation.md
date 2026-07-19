@@ -46,6 +46,20 @@ difference: at least `w+1` insertions and `w+1` deletions. This is the pure
 Newton/Vandermonde fact that removes all "near-diagonal" (small `d`) collisions —
 exactly the degenerate configurations a raw tuple count would over-count.
 
+**Mathlib backbone (formalizable, 2026-07-19 loogle sweep).** Every step of this
+proof maps onto named mathlib lemmas — it is not a fresh formalization:
+- *Power sums determine `e_1..e_d` when `p > d`:* `MvPolynomial.mul_esymm_eq_sum`
+  / `MvPolynomial.psum_eq_mul_esymm_sub_sum`
+  (`Mathlib.RingTheory.MvPolynomial.NewtonIdentities`) — Newton's identities,
+  invertible since `1..d` are units mod `p`.
+- *Equal `e_1..e_d` ⟹ equal monic `∏(x−a)`:* `Polynomial.coeff_eq_esymm_roots_of_splits`
+  (Vieta, `Mathlib.RingTheory.Polynomial.Vieta`) — the coefficients *are* `±esymm`
+  of the roots.
+- *Equal polynomial ⟹ equal root-set `D=D'`:* root-multiset uniqueness; the
+  distinctness/injectivity backbone is `Matrix.det_vandermonde`
+  (`= ∏_{j>i}(vⱼ−vᵢ)`, nonzero iff points distinct).
+So §1 is a concrete Lean target with all four ingredients already in mathlib.
+
 ## 2. The exact conversion identity [THEOREM, elementary]
 
 Stratify `Σ_z X_z²` by `d = |M∖M'|`. By §1 only `d = 0` (diagonal) and `d > w`
