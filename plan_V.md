@@ -22,6 +22,19 @@ certifies FRI without (V), consuming only proven pieces. A property number
 
 ## Track A — prove (V)
 
+**A0 (NEW HEAD after sweep #16 validation, `notes/lit_sweep16_validation_fkm_fit.md`):
+the H²-vanishing / monodromy computation.** FKM Prop 1.1 (verbatim fit,
+conductor-only constants, verified from source) reduces **Layer 1 for all
+classes, d-uniformly** to one statement: for non-paired tuples,
+`H²_c(𝔸¹, 𝓕_{j₁}⊗𝓕_{j₂}⊗𝓕_{j₃}⊗D(𝓕_{j'₁})⊗D(𝓕_{j'₂})⊗D(𝓕_{j'₃})) = 0` —
+a GKR computation for the family `{𝓕_j}` (rank-2 Kummer-twisted
+quadratic-phase FT sheaves; identify geometric monodromy, expect SL₂/GL₂-big
+generically; peel abelian slots via the proven closed forms; the conjugation
+relation is a special involution in FKM's own bookkeeping). Thms 1/2/D/D′ =
+verified base cases. **Layer 2** (coset sum, `∼d^5` tuples) remains the open
+equidistribution ask (sweep #16: [NOT FOUND] all strands; best precedent
+Katz Witt II) — the outreach centerpiece.
+
 **A1. Formulate and circulate the joint Larsen problem.** [formulation DONE
 2026-07-19 — `monodromy_w2_problem.md` now carries the sharpened two-part
 Problem box (equidistribution + joint Larsen alternative with the selection
