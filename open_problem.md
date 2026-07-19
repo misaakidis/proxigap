@@ -67,30 +67,48 @@ Let `ζ` be a primitive `s`-th root of unity in `𝔽_p`. The following count th
 - **Second moment.** `\sum_z X_z^2` is `poly·A^2 p^w` (annealed), provable via a
   `w`-dimensional dual character sum whose main-dominance uses that
   `\int \log|1+2\cosθ|\,dθ = 0` (Mahler measure of `1+z+z^2` is 1) and Weil.
-- **Bounded `w`.** For fixed degree `w+1`, `E(A) ≤ \mathrm{poly}(w)` follows from
-  subgroup-points-on-a-curve bounds (García–Voloch; Corvaja–Zannier;
-  Makarychev–Vyugin, `≪ D^3|H|^{2/3}`), settling the conjecture for bounded excess.
+- **Fixed `w` (any bounded number of constraints), all `m` — settled.** The joint
+  energies `R_k = \#\{a∈μ_s^{2k} : \sum a_i^j = \sum b_i^j,\ j≤w\}` are
+  *diagonal-exact* for `k ≤ w` (trivially: `w` power sums determine `w` points).
+  Feeding the diagonal-exact 4th moment into a **tilted Littlewood–Offord / Halász
+  large-deviation** bound (tilt `ε_a` to Bernoulli(`m/s`), a layer-cake on the
+  resonances, then decouple `X_z·q^m(1−q)^{s−m} ≤ ρ_{\mathrm{tilt}}`) gives
+  `\max_z X_z ≤ C_{w,ρ}·(p^w/s)·\max(1,A)` — hence `\mathrm{poly}(s)·\max(1,A)`
+  whenever `p = \mathrm{poly}(s)`, for **every fixed `w` and code dimension
+  `k = Θ(s)`**, with *no* Weil bound and *no* `√p`. So the conjecture holds up to
+  `δ` within `O(1/s)` of capacity. (Also, subgroup-points-on-a-curve bounds —
+  García–Voloch, Corvaja–Zannier, Makarychev–Vyugin `≪ D^3|H|^{2/3}` — give the
+  bounded-`w` case independently, via face (3).)
 
-## Why it is hard
+## Where the difficulty actually lives
 
-The difficulty is entirely the passage from the **second moment to the maximum**.
-Cauchy–Schwarz gives only `\max_z X_z ≤ (\sum_z X_z^2)^{1/2}`, which loses a factor
-`p^{w/2}`; and the higher moments `\sum_z X_z^{2r}` grow with `r` at the boundary
-(the maximum is driven by the structured condensate, invisible to the second
-moment). So the conjecture is a **rigidity / ℓ∞ statement** — "a large fiber forces
-coset structure" — not an `L^2` estimate.
+The recurring `p^{w/2}` "`√q` wall" is an artifact of the **assembler**, not of the
+arithmetic. Cauchy–Schwarz (energy `→` ℓ∞) loses `p^{w/2}`; but the energies are
+diagonal-exact at low order (above), and the large-deviation assembler (Halász)
+does not pay that loss — which is why fixed `w` closes. What remains open is the
+regime where the *number of constraints grows*, `w = ηs` with `η = Θ(1)` (a
+constant gap `η` below capacity — the bulk of the above-Johnson zone). There the
+tilted-Halász prefactor `p^w` is super-polynomial, and the layer-cake needs the
+**higher joint energies `R_k` for `k > w`**, where diagonal-exactness fails and the
+*accidental* (characteristic-`p`, non-coset) coincidences first appear.
 
-Every structural lever tried reduces to the multiplicative **fold** `x ↦ x^2`
-(which underlies both the subgroup tower and FRI). But the fold is provably blind
-to the open part: under `x ↦ x^2` a plane curve's degree *drops* only if it is
-already a polynomial in `x^2, y^2`, i.e. **fold-invariant** — which is exactly the
-condensate locus (`\prod_A = f(x^2)`). The fold reduces the degree precisely on the
-configurations that are already counted, and gives no leverage on the generic
-("gas") configurations that carry the conjecture. A degree-reducing descent of
-subgroup-restricted curve counts under squaring — the one tool that would close the
-`w = Θ(s)` case — is absent from the literature (Weil descent, Frobenius/trace-zero
-towers, Garcia–Stichtenoth Kummer towers, and Corvaja–Zannier all optimize a
-different morphism), and faces this algebraic obstruction.
+> **The crux is therefore a subgroup higher-energy estimate:** bound
+> `R_k = \#\{a∈μ_s^{2k} : \sum a_i^j=\sum b_i^j\ (j≤w)\}` for `k > w` — after
+> removing the structural (Lam–Leung/Sivek coset) family — closely enough that the
+> Halász layer-cake still returns `\mathrm{poly}·\max(1,A)` at `w = Θ(s)`.
+
+This is Vinogradov / Bourgain–Chang / Wooley territory (mean values and additive
+energies of subgroups), not a rigidity barrier. It is genuinely open at
+`w = Θ(s)` — the higher subgroup energies at this scale are [NOT FOUND] in the
+literature — but it is a *specific, studied kind* of question, and the "second
+moment is not enough" difficulty is now understood as the price of the wrong
+assembler rather than an intrinsic ℓ∞ obstruction.
+
+*(Aside: the multiplicative fold `x ↦ x²` — which underlies the subgroup tower and
+FRI — reduces a curve's degree only when the curve is already fold-invariant, i.e.
+exactly on the condensate `\prod_A = f(x²)`; so the fold-based Stepanov route is
+blind to the generic "gas". This is why the correct assembler is Halász, which uses
+the diagonal-exact energy directly and never forms the fold-sensitive curve.)*
 
 ## Entry points
 

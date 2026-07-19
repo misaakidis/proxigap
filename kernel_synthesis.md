@@ -70,21 +70,49 @@ energy, additive dissociation — depend only on `|μ_s|` and would certify the
 false general-`s` statement, so they cannot be the whole proof; the 2-power input
 enters through the Sivek antipodal structure of char-0 vanishing sums.
 
-## The wall, precisely
+## The wall was the assembler — and fixed w is now closed [major correction]
 
-Every route delivers the **second moment** (annealed) but not the **max**:
+Every route delivered the **second moment** but not the **max**, and I earlier
+read this as a rigidity wall requiring new mathematics. **That was wrong in an
+important way, corrected by the assembler thesis** (`notes/lens_ag_combinatorial.md`,
+`notes/halasz_w2_proof.md`; parallel-track commits `5d098d4`, `071bed9`;
+independently validated here, `experiments/verify_halasz_w2_bound.py`,
+`verify_decoupling_w2.py`):
 
-- The moment ladder `M_r/flat` grows with `r` at the boundary (2.55, 30, 576 for
-  r=2,4,6 when `A ≲ 1`) — the max is condensate-driven and the second moment is
-  blind to it (`moment_ladder.py`).
-- The MacWilliams/MDS enumerator is exponentially lossy for the ±1-restricted
-  count (`A_{2d}/P_d ≍ p^{2d−w−1}/2^{2d}`).
-- Cauchy–Schwarz / Littlewood–Offord lose `p^{w/2}` (primal); the dual cube is
-  main-dominated only *globally* (z-summed), not at a fixed z.
+- **The `√q`/`p^{w/2}` wall is a wall of the *assembler*, not the arithmetic.**
+  The joint moment-curve energies `R_k = #{a∈μ_s^{2k} : Σa_i^j=Σb_i^j, j≤w}` are
+  **diagonal-exact for `k ≤ w`** (measured; and trivially — `w` power sums pin `w`
+  points). Cauchy–Schwarz (energy → ℓ∞) throws away `p^{w/2}`; the correct
+  assembler, **tilted Halász / large-deviation**, keeps it.
+- **Theorem (fixed `w`, constant rate `ρ`).** With `ε_a` tilted to
+  Bernoulli(`q=m/s`) and the layer-cake bound from the diagonal-exact 4th moment
+  `Σ_ξ|P(ξ)|⁴ = p^w R_2`, `R_2 = 2s²−s`,
+  `ρ_tilt = max_z Pr[Σε_a v_a=z] ≤ 32/s² + e^{−q(1−q)s/2}`, and decoupling
+  (`X_z·q^m(1−q)^{s−m} ≤ ρ_tilt`) gives
+  **`Λ_max ≤ C_{w,ρ}·(p^w/s)·max(1,A)`**, i.e. `poly(s)·max(1,A)` whenever
+  `p = poly(s)`. **This closes the fixed-`w`, `k = Θ(s)` max fiber** — the exact
+  [NOT FOUND] of sweeps #8–#11 — with **no Weil, no `√p`**, from a single
+  trivial energy identity. The proof is `w`-uniform.
+- Corollary for `list_challenge_680.md`: the "needs all moments / Stepanov / fold
+  descent" difficulty was **assembler-specific** (Cauchy–Schwarz / the fold). The
+  fold-blind terminus (`stepanov_cube.md`) is correct *about the Stepanov route*;
+  the Halász route sidesteps it entirely.
 
-So (K) is not an estimate we are missing — it is a **rigidity / ℓ∞** statement:
-"a large fiber forces coset structure." The condensate side is proved poly; the
-gas side (accidental vanishing sums annealed) is the irreducible core.
+## The genuinely open part, now precisely located
+
+The theorem's prefactor is `p^w`. It is `poly` exactly when `w` is bounded — i.e.
+`δ` within `O(1/s)` of capacity (the top sliver just below KKH). For a **constant
+gap to capacity** (`η = Θ(1)`, so `w = ηs = Θ(s)`, the bulk of the hard zone),
+`p^w` is super-poly and the bound is vacuous. The open obstruction is now sharp
+and *studied*, not amorphous:
+
+> **Control the higher energies `R_k` for `k > w`** — where diagonal-exactness
+> fails and the accidental (char-`p`) resonances first appear — well enough that
+> the tilted-Halász layer-cake still returns `poly·max(1,A)` at `w = Θ(s)`.
+
+This is a subgroup higher-additive-energy question (Vinogradov/Bourgain–Chang
+territory), not a rigidity wall. It replaces "(K) is an ℓ∞ statement no tool
+reaches" with "control `R_k`, `k>w`, on `μ_s`."
 
 ## Honest scope and priorities
 
@@ -100,11 +128,12 @@ gas side (accidental vanishing sums annealed) is the irreducible core.
   condensate (`∏_A = f(x²)`) — the part already counted — and gives no leverage
   on the gas (`stepanov_cube.md`). The fold is the axis of the structure, not a
   tool against the noise.
-- **So the gas kernel is genuinely new mathematics.** No known route (energy,
-  Vinogradov, Dickson, Littlewood–Offord, MacWilliams, Stepanov-on-the-cube, fold
-  descent) reaches the max at `w = Θ(s)`; each delivers the second moment or the
-  condensate, never the gas ℓ∞. Closing it requires a rigidity/ℓ∞ argument of a
-  shape not present in the literature.
+- **Superseded (see "the wall was the assembler", below).** The Stepanov/fold
+  route is blocked, but the *Halász* route is not: swapping Cauchy–Schwarz for the
+  tilted-Halász large-deviation assembler closes fixed `w` outright. So the "no
+  known route reaches the max" reading was assembler-specific and is corrected —
+  the open part is not "new ℓ∞ mathematics" but the higher energies `R_k`, `k>w`,
+  at `w = Θ(s)`.
 
 ## Status
 
