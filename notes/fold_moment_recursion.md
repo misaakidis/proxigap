@@ -835,10 +835,115 @@ plus small-`p` accidental coincidences. The genuinely arithmetic quantity,
 > equidistribution statement about signed sums over non-diagonal solutions —
 > and that statement is measured favourable everywhere tested.
 
-**Next**: attack `δ_N = o(1)` directly. It is a `±1`-weighted character sum
-over an explicit variety; the natural tool is the same twist-family/Weil
-machinery that closed Layer 1. Two honest caveats before anyone starts: all 13
-points have `κ ≤ 5` and `w = 2`, and §12.3's barrier means the prize regime
+**Next**: attack `δ_N` directly — see §15. Two honest caveats: all 13 points
+have `κ ≤ 5` and `w = 2`, and §12.3's barrier means the prize regime
 (`w = Θ(n)`) is still not directly observable — so `δ_N`'s favourable sign is
 evidence, not proof, and specifically not evidence *at* the parameters that
 matter.
+
+---
+
+## 15. Round 12: the completion identity, and the `√p` wall inside the fold
+
+*Script: `../experiments/fold_moment_recursion12.py`.*
+
+### 15.1 A correction to §14's statement of the open problem
+
+§14.4 posed it as *equidistribution*, `δ_N = o(1)`. The `p`-trend refutes that
+reading: at `n=16, κ=5`, `δ_N = −0.026 → −0.432 → −0.508` for
+`p = 97, 257, 1201`. `δ_N` drifts toward **−1**, not 0 — the sign layer
+increasingly *under*-performs annealed as `p` grows.
+
+Harmless, because §14.4's reduction is **one-sided**. Corrected:
+
+> **OPEN (the whole of (b)): `E[S | non-diagonal] ≤ (1+o(1))·4^κ/p^ω`** — an
+> *upper* bound on the mean sign-completion count. **Not** an equidistribution
+> claim.
+
+Weaker, and better posed.
+
+### 15.2 The character reduction, and a piece of genuine luck
+
+`S(c,c') = p^{−ω} Σ_u g_u(c)g_u(c')` with
+`g_u(c) = ∏_i 2cos(2πφ_u(r_i)/p)`, so
+
+    R_κ(w, μ_n) = p^{−ω} [ 4^κ R_bot + Σ_{u≠0} Σ_z G_u(z)² ],
+    G_u(z) = Σ_{c: E(c)=z} g_u(c).
+
+**The `u=0` term is exactly the annealed branch**, so all content is in the
+`u≠0` suppression. The natural first moment is
+
+    Σ_{c ∈ μ_h^κ} g_u(c)² = [ Σ_{j<h} 4cos²(2πφ_u(r_j)/p) ]^κ .
+
+> **Completion identity [THEOREM, one line].** `4cos² = 2 + 2cos(2x)` is
+> **even**, and `{r_j, −r_j} = μ_n`, so the half-sum over representatives
+> completes to a *full* subgroup sum for free:
+>
+> `Σ_{j<h} 4cos²(2πφ_u(r_j)/p) = n + Re Σ_{a∈μ_n} e_p(2φ_u(a)) =: n + W_u`
+>
+> **This dodges the coset-completion circularity that blocked the corpus three
+> times** (handoff §10(a): "Σ over twists = the subgroup indicator"). Evenness
+> does the completion; no incomplete-sum loss.
+
+Verified to machine precision (`≤ 7·10⁻¹⁵`), as is the factorisation
+`Σ_c g_u(c)² = (n + W_u)^κ` with `W_0 = n` (**W1, W2 CONFIRMED**).
+
+### 15.3 The wall — and it is cleared
+
+`Σ_c g_0(c)² = (2n)^κ`, so `u≠0` is suppressed by
+`((n+W_u)/(2n))^κ ≤ ((1 + c√p/n)/2)^κ` where `c = max_{u≠0}|W_u|/√p`.
+
+**That factor is `≪1` only when `n ≫ √p`; at boundary shape `n ≈ √p` it is
+`((1+c)/2)^κ` — marginal, beating 1 only if `c < 1`.** So the fold recursion
+meets the same `√p` wall as everything else in this corpus, at exactly the
+prize's shape. One measurable constant decides it.
+
+| n (boundary) | 8 | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| `c = max\|W_u\|/√p` | 0.561 | 0.576 | 0.410 | 0.293 | **0.259** |
+| suppression/slot | 0.799 | 0.788 | 0.718 | 0.650 | **0.636** |
+
+**W3 CONFIRMED — `c < 1` at every point, and `c` is *decreasing* in `n`.**
+
+The trend has a clean explanation: `max|W_u|` measured `4.8, 9.2, 13.9, 19.2,
+34.7` tracks `√(n log p)` (at `n=128`: `√(128·9.8) = 35.4` vs `34.7`) — the
+extreme value of `~p` sums of `n` roots of unity. So at boundary
+`c ≈ √(n log p / p) ≈ √(log p / n) → 0`, and the suppression factor tends to
+**1/2**, recovering the full clean `2^{−κ}`.
+
+> **The `√p` wall is cleared, with margin that *improves* with `n`.** This is
+> the first place in the corpus where boundary shape is not marginal — and the
+> reason is structural (evenness), not a lucky constant.
+
+### 15.4 The gap — stated plainly
+
+What is bounded above is `Σ_c g_u(c)²`, the first moment **ignoring the `Sol`
+constraint**. What (b) needs is `Σ_z G_u(z)² = Σ_{(c,c')∈Sol} g_u(c)g_u(c')`.
+That is a *correlation across the even-layer solution set*, and nothing here
+controls it:
+
+- `Σ_c g_u(c)²` is the `c'=c` term only;
+- the `Sol` constraint couples `c` and `c'` through `E_{w/2}(c) = E_{w/2}(c')`;
+- the diagonal part of that correlation is what reproduces `D-ratio` (§14.3),
+  so the two effects must be separated before the suppression can be cashed in.
+
+**So §15.3 is a verified mechanism, not a proof.** It shows the `2^κ`
+suppression is real and survives boundary shape; it does not yet bound `δ_N`.
+
+### 15.5 Status
+
+| claim | status |
+|---|---|
+| completion identity (evenness ⟹ free completion) | **[THEOREM]**, exact |
+| `Σ_c g_u(c)² = (n+W_u)^κ` | **[THEOREM]**, exact |
+| `c = max\|W_u\|/√p < 1`, decreasing in `n` | **[MEASURED]**, 10 points |
+| `max\|W_u\| ≈ √(n log p)` ⟹ `c → 0` at boundary | **[MEASURED + heuristic]** |
+| `2^κ` suppression survives boundary shape | **[MECHANISM]**, verified |
+| `Σ_z G_u(z)²` over `Sol` (the correlation) | **[OPEN]** — §15.4 |
+| `δ_N ≤ o(1)`, hence (b) | **[OPEN]** |
+
+**Next**: bound `Σ_{u≠0} Σ_z G_u(z)²`. The Layer-1 twist machinery applies —
+`G_u(z)` is a character sum over the even-layer fiber, and the `u`-family is a
+twist family of exactly the type `a0_monodromy_family.md` handles. This is now
+a well-posed question in the Katz school's own language and is a **better M2
+outreach ask** than the one currently in `monodromy_w2_problem.md`.
