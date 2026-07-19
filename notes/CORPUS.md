@@ -81,6 +81,7 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [lit_sweep13_growing_w_monodromy_V.md](lit_sweep13_growing_w_monodromy_V.md) | Lit sweep #13: proving (V) — growing-\(w\) monodromy / subgroup Vinogradov / CLT; 2025–2026 pass |
 | [lit_sweep14_diagonal_lacunary_Jacobi.md](lit_sweep14_diagonal_lacunary_Jacobi.md) | Lit sweep #14: diagonal / lacunary / Jacobi faces of \(M_k\) (AP exponents; Stickelberger; HD; char-0 Vinogradov; conditional FRI) |
 | [lit_sweep15_assembly_hypergeometric_Mellin.md](lit_sweep15_assembly_hypergeometric_Mellin.md) | Lit sweep #15: assembly near-orthogonality — FF hypergeometric / Katz Mellin / Gauss angles / Salié / Weil II / 2026 ePrints |
+| [fold_moment_recursion.md](fold_moment_recursion.md) | **Direction (b), 13 rounds** — moment-level fold recursion for \(w\)-growth. Split exact; \(S_{\max}=\binom{2\kappa}{\kappa}\) ⇒ no pointwise proof; Newton triviality (\(w\ge\kappa\Rightarrow R=D\)); reduction of (b) to one one-sided bound on \(\delta_N\); completion + moment identities. Retractions logged in §16 |
 | [rank2_cone_vanishing.md](rank2_cone_vanishing.md) | Evans–Greene linearization REFUTED; cone vanishing \(\Rightarrow\) exact \(R_\circ=-g(\rho)^2 g(\eta)\) for \(p\equiv5\pmod8\) |
 | [a2_door_digit_weights.md](a2_door_digit_weights.md) | A2 door: digit-sum shortcut **REFUTED**; residual = geometry of \(\mathcal G_J\) |
 | [jacobi_kernel_w2.md](jacobi_kernel_w2.md) | Mellin kernel \(M_j=g(\rho^j\chi^2)g(\overline\chi)\) — kernel layer of A2′ |
