@@ -87,12 +87,25 @@ Uniform quantitative max-fiber control beyond the condensate, in the hard regime
 - **Not single-sum** (plan P3): Weil/Stepanov/character single-sum routes closed.
   The elementary/Halász route (§C) is capped at fixed `w` by `p^w`. Neither is Lean's
   to close.
-- **Current attack** (`plan_V.md`, Track A): reframe (V) as monodromy/equidistribution.
-  Layer 1 reduced (via FKM Prop 1.1 fit) to one `H²_c`-vanishing statement —
-  **[PAPER, and load-bearing E4 derivation still unwritten; FKM fit expert-review-
-  pending]**. Fixed-`d` base classes proven at Deligne scale (`first_class_theorem.md`,
-  `d=4`, `s=Θ(p)` — **not** the boundary) — [PAPER]. Layer 2 (the `~d^5` coset
-  equidistribution) — **[OPEN]**, `[NOT FOUND]` across sweeps, the outreach centerpiece.
+- **Current attack** (`SESSION_2026-07-19_FINDINGS.md`, superseding the earlier
+  geometric framing): the monodromy Layer 1 is now **closed by citation** (Katz
+  *ESDE*, Prop 1.8.2 / Cor 8.5.3.1) `[CITED]`; `R_3(ℂ)` is in exact closed form,
+  reducing (V) to an **excess** term that is a correlation between two consecutive
+  FRI-tower levels. The operative proof shape is **tower induction on `v` (`s=2^v`)**.
+  The multiplicative step `E(v+1) ≤ C·E v` is **[REFUTED]** (12/24 primes — an
+  inhomogeneous char-0 lifting channel); the honest **affine** form and its
+  logarithmic corollary are `[THM, Lean]` (`TowerInduction.tower_excess_affine`,
+  `tower_excess_affine_log`). **Sole open input:** `TowerStepInterface.LiftingStep`
+  — the per-level lifting is affine with absolute rate `C ≤ 1`, **uniform in the
+  prime** (a *relative-quadratic* splitting/inertia bound in `ℚ(ζ_s)/ℚ(ζ_{s/2})`,
+  local not global). **[OPEN]**, empirically favourable but thinly sampled with one
+  missing channel (`tower_induction_lemma.md §9`).
+  - **Conditional interface `[LEAN]`:** `TowerStepInterface.excess_le_{,log_,poly_}of_liftingStep`
+    — `LiftingStep ⟹ E v ≤ B + A·log₂ s ≤ B + A·s`, i.e. the step lemma alone puts
+    the excess inside the conjecture's `poly(s)` slack. Everything downstream is
+    machine-checked; only `LiftingStep` is open. (Governing discipline, `FINDINGS
+    §14.1`: **identities survive, mechanisms die** — build from the surviving exact
+    structure, of which this Lean layer is the record.)
 - **Track B** (certify FRI without the kernel): depth-collapse detector `[LEAN]`
   + conditional soundness `[PAPER/planned]` — sidesteps (V) for deployment.
 
