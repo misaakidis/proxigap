@@ -21,6 +21,13 @@ The analytic layer-cake / tilted-Halász assembler around this identity is genui
 real analysis (cos, exp, Markov) and is left in the note, not Lean; this is the
 load-bearing arithmetic fact it rests on.
 
+The **general-`w`** version — "`w` power sums determine `w` points", i.e. the
+qualitative diagonal-exactness of `R_w` at every fixed `w` that makes the
+tilted-Halász bound `w`-uniform — is machine-checked separately in
+`Proxigap/PowerSumRigidity.lean` (`psum_determines_multiset`, char `0` or `> w`,
+via mathlib's Newton identities + Vieta).  `card_momentPairs` here is the sharper
+*count* in the `w = 2` case.
+
 Standard axioms only.  Import-light (`Proxigap.Basic`); not wired into the root.
 -/
 import Proxigap.Basic

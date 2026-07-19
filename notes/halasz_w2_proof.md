@@ -111,7 +111,16 @@ The argument is `w`-uniform. With `v_a = (a,…,a^w)`, `P(η)=Σ_{a}e_p(η·v_a)
 first `w` power sums}`. By §4.2 of `lens_ag_combinatorial.md`, `R_w` is
 **diagonal-exact** (`k=w`): `w` power sums determine `w` points, so
 `R_w = \binom{s}{w}(w!)² + \text{lower} = Θ(s^w)` with no anomalous additive
-structure. Repeating Steps 2–4 with the `2w`-th moment and Markov `1/τ^{2w}` gives
+structure. **This general-`w` heart is now machine-checked in Lean**
+(`Proxigap/PowerSumRigidity.lean`, `psum_determines_multiset`, standard axioms,
+0 sorry): over a field where `1,…,w` are invertible (char `0` or `> w`), two
+`w`-point families with equal power sums `∑ᵢ (fa i)ᵏ = ∑ᵢ (fb i)ᵏ` for all
+`1 ≤ k ≤ w` are equal as multisets — so the `2w`-tuples matching in the first
+`w` power sums are exactly the permutation (diagonal) ones, i.e. `R_w` has no
+accidental additive excess, `w`-uniformly (the `w=2` count `R₂ = 2s²−s` is the
+sharper `DiagonalEnergy.lean` statement; this is the qualitative diagonal-exactness
+at every `w`, via mathlib's Newton identities + Vieta).
+Repeating Steps 2–4 with the `2w`-th moment and Markov `1/τ^{2w}` gives
 ```
 S = O(p^w / s^w),      ρ_± = O(1/s^w) = poly · annealed,
 ```
