@@ -16,16 +16,22 @@ for `j ≠ 0` and `c₀ = f₁ + g₀·f₂`.  Pick any `j₀ ≠ 0` with `g_{j�
 `c₀ − g₀·v` is a base codeword equal to `f₁` on all of `S`.  The pair witness
 `(c₀ − g₀·v, v)` is exactly the `(c₀ − γ₀v, v)` of the harmless-product lemma.
 
-The hypothesis `hagr` is the componentwise form of `AgreesOn` on the line; the
+The hypothesis `hagr` is the componentwise form of `AgreesOn` on the line.  The
 codeword-level `RS[𝔽,ℒ,k] = ⊕ⱼ basⱼ·RS[𝔹,ℒ,k]` decomposition that produces the
-components `cⱼ ∈ RS[𝔹]` from an `𝔽`-codeword is the standard base-extension
-splitting (B9 remark), not reproved here.
+components `cⱼ ∈ RS[𝔹]` from an `𝔽`-codeword is **now proved** (no longer a
+remark): `twotier_pairAgrees_RS` takes a genuine `RS[𝔽,LB,k]`-codeword — the
+evaluation of a degree-`<k` extension polynomial on the base-valued domain `LB` —
+and produces the `RS[𝔹,LB,k]`-components via `poly_basis_decomp` before applying
+the algebraic core, so the whole B9⁺ regime is self-contained on the real RS code.
 
 Standard axioms only.  Isolated module (imports `TwoTier` + `Basic`), not wired
 into the root.
 -/
 import Proxigap.Basic
 import Proxigap.TwoTier
+import Proxigap.Code
+import Mathlib.RingTheory.Polynomial.Basic
+import Mathlib.Algebra.Polynomial.Eval.SMul
 
 namespace Proxigap
 
@@ -110,5 +116,52 @@ theorem twotier_pairAgrees {n : ℕ} (bas : Basis (Fin (n + 1)) B F) (hb0 : bas 
       rw [hu_def]; simp [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
     rw [hux, h2, ← hf₂]; ring
   exact ⟨hf₁, hf₂⟩
+
+/-- **Evaluation of base polynomials on a base-valued domain**, as a `𝔹`-linear
+map `𝔹[X] →ₗ[𝔹] (LB → 𝔹)`.  The image of `Polynomial.degreeLT B k` under it is
+exactly the base Reed–Solomon code `RS[𝔹, LB, k]` — the object that supplies the
+`RS[𝔹]`-components of an `RS[𝔽]`-codeword (see `poly_basis_decomp`). -/
+noncomputable def evalOnDomain (LB : Finset B) : Polynomial B →ₗ[B] (↥LB → B) where
+  toFun p i := p.eval (i : B)
+  map_add' p q := by funext i; simp [Polynomial.eval_add]
+  map_smul' a p := by funext i; simp [Polynomial.eval_smul]
+
+/-- **B9⁺, fully self-contained on the actual RS code.**  No pre-given
+components: a genuine `RS[𝔽, LB, k]`-codeword — the evaluation of a degree-`<k`
+extension polynomial `p` on the *base-valued* smooth domain `LB ⊆ 𝔹` — that
+agrees with the line `f₁ + γ·f₂` on `S` yields a PAIR agreement of `(f₁, f₂)`
+with base codewords of `RS[𝔹, LB, k]` on the SAME `S`.  The `RS[𝔹]`-components
+are produced from `p` by `poly_basis_decomp` (each `q j` has degree `≤ deg p < k`,
+hence lands in `RS[𝔹, LB, k]`); the split then feeds `twotier_pairAgrees`.  This
+discharges the "`RS[𝔽] = ⊕ⱼ basⱼ·RS[𝔹]` splitting taken as hypothesis" remark:
+value-structured lines are MCA-harmless on the real code, machine-checked. -/
+theorem twotier_pairAgrees_RS [DecidableEq B] {n k : ℕ}
+    (bas : Basis (Fin (n + 1)) B F) (hb0 : bas 0 = 1) (LB : Finset B)
+    {f₁ f₂ : ↥LB → B} {γ : Fin (n + 1) → B}
+    {j₀ : Fin (n + 1)} (hj₀ : j₀ ≠ 0) (hγ : γ j₀ ≠ 0)
+    {p : Polynomial F} (hp : p.degree < (k : WithBot ℕ)) {S : Finset ↥LB}
+    (hagr : ∀ x ∈ S, p.eval (algebraMap B F (x : B))
+        = algebraMap B F (f₁ x) + (∑ j, γ j • bas j) * algebraMap B F (f₂ x)) :
+    PairAgreesOn (RSCode B LB k) S f₁ f₂ := by
+  classical
+  obtain ⟨q, hqdeg, hqeval⟩ := poly_basis_decomp bas p
+  set C : Submodule B (↥LB → B) := Submodule.map (evalOnDomain LB) (Polynomial.degreeLT B k)
+    with hC
+  set c : Fin (n + 1) → (↥LB → B) := fun j i => (q j).eval (i : B) with hc
+  have hcmem : ∀ j, c j ∈ C := fun j => by
+    rw [hC, Submodule.mem_map]
+    exact ⟨q j, Polynomial.mem_degreeLT.mpr (lt_of_le_of_lt (hqdeg j) hp), rfl⟩
+  have hcarrier : (↑C : Set (↥LB → B)) = RSCode B LB k := by
+    ext f
+    simp only [hC, SetLike.mem_coe, Submodule.mem_map, Polynomial.mem_degreeLT]
+    constructor
+    · rintro ⟨g, hgdeg, rfl⟩; exact ⟨g, hgdeg, fun _ => rfl⟩
+    · rintro ⟨g, hgdeg, hgeval⟩
+      exact ⟨g, hgdeg, by funext i; exact (hgeval i).symm⟩
+  rw [← hcarrier]
+  refine twotier_pairAgrees bas hb0 C hcmem hj₀ hγ (fun x hx => ?_)
+  calc ∑ j, c j x • bas j
+      = p.eval (algebraMap B F (x : B)) := (hqeval (x : B)).symm
+    _ = algebraMap B F (f₁ x) + (∑ j, γ j • bas j) * algebraMap B F (f₂ x) := hagr x hx
 
 end Proxigap
