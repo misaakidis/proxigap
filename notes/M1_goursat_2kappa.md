@@ -71,9 +71,11 @@ Let `S` be the set of *projective* isomorphism classes among the `2κ` indices
 exception means `j` and `−j` lie in the same projective class after the
 pullback `[−1]^*`.**
 
-> **Involution bookkeeping.** Classes are **orbits of `ι: j ↦ −j`**, not
-> individual indices. Write `m_c` for the number of the `2κ` slots lying in
-> orbit `c ∈ S`, counted with the `ι`-identification.
+> ~~**Involution bookkeeping.** Classes are **orbits of `ι: j ↦ −j`**~~
+> **REFUTED — see §9.** Classes are **individual indices `j`**. The involution
+> does *not* merge them, because it carries a `[−1]^*` pullback that is
+> unavailable in the invariant count. Write `m_j` for the number of the `2κ`
+> slots with index `j`.
 
 **(GKR).** Given (A1)–(A2) and pairwise projective distinctness across `S`, the
 Goursat–Kolchin–Ribet theorem gives that the joint geometric monodromy of
@@ -187,3 +189,83 @@ dichotomy supports it.
 `[−1]`-equivariance of `𝓣`), then §6.2 by checking A0(5)'s twist-distinctness
 against a stated GKR form (Katz, *ESDE* 8.11.5 / *GKM*, or Kowalski–Sawin's
 formulations) rather than the measurement.
+
+---
+
+## 9. §6.1 CLOSED — the involution does **not** merge classes
+
+*The gap M1 specifically named. Settled empirically in the corpus's own
+Diophantine-monodromy style (test isomorphism by exact moment identities).*
+
+### 9.1 The question, reduced
+
+Projectively `D(𝓕_j) ≅ 𝓕_j` (rank-2 self-duality, (3.1)), and A0(5) gives
+`𝓕_{−j} ≅ [−1]^*D(𝓕_j)`. Hence
+
+    j and −j are one projective class  ⟺  𝓕_j ≅_proj [−1]^*𝓕_j,
+
+i.e. **is `𝓕_j` isomorphic to its own `t ↦ −t` pullback?** A necessary condition
+is `|T_j(t)| = |T_j(−t)|` pointwise (a rank-1 twist has modulus 1).
+
+### 9.2 Measured: no
+
+| p, d | j=1 | j=2 | j=3 | j=4 | j=5 |
+|---|---|---|---|---|---|
+| 41, 8 — `max_t ‖T_j(t)|−|T_j(−t)‖` | 10.63 | 9.26 | 10.69 | **0.00** | 10.69 |
+| 73, 8 | 14.23 | 13.07 | 13.91 | **0.00** | 13.91 |
+| 97, 16 | 15.68 | 15.34 | 13.87 | 15.28 | 15.99 |
+
+`𝓕_j` is **not** `[−1]`-invariant for any `j` except `j = d/2` — which is
+precisely the involution's **fixed point** (`−d/2 ≡ d/2 mod d`), where the
+question is vacuous. Consistent at both `d = 8` cases; at `d = 16` no `j ≤ 5`
+is invariant (`d/2 = 8` not in range).
+
+### 9.3 Confirmed directly by the pairing correlations
+
+The quantity that actually governs invariants is whether two **unprimed** slots
+can contract, i.e. whether `𝓕_{j'} ≅ D(𝓕_j)` *as sheaves on `𝔸¹`*. Test:
+`M₂[j,j'] = |Σ_t T_j T_{j'}| / √(‖T_j‖²‖T_{j'}‖²)`.
+
+- **Max entry `= 0.312` at `p=41` and `0.234` at `p=73` — exactly `2/√p`.**
+  Square-root scale; *no* pair correlates at rank scale. This independently
+  reproduces A0(2)'s sharp `2√p` Jacobi bound with constant saturated at 2.
+- **`M₂[1, 7] = 0.000` exactly** at `p=41, d=8` — that is `j = 1` against
+  `j = −1`. The conjugate index does **not** pair.
+- Bonus structure: `M₂[j,j'] = 0` exactly when `j' − j ≡ ±2 (mod d)` — a clean
+  selection rule falling out of the same computation.
+
+> **Conclusion (§6.1 closed).** `𝓕_{−j}` is **not** the dual of `𝓕_j` on `𝔸¹`;
+> the identification holds only after the `[−1]` pullback, which is unavailable
+> in the invariant count. **`j` and `−j` are distinct projective classes.**
+
+### 9.4 The correction, and it simplifies M1
+
+§4's "classes are `ι`-orbits" is **REFUTED**. The bookkeeping is *simpler* than
+M1 anticipated:
+
+- **Classes are individual indices `j`.** Lemma 5.1's parity count runs on
+  `m_j` = total number of slots (primed + unprimed, by self-duality) with
+  index `j`.
+- **Paired** = (i) every `m_j` even, **and** (ii) the Kummer selection rule
+  `Σ_i j_i ≡ Σ_i j'_i (mod d)`.
+
+Both conditions are needed and neither implies the other: e.g.
+`J=(1,1,2), J'=(2,3,3)` has all `m_j = 2` (even) yet `Σj = 4 ≢ 8 = Σj'` mod 8,
+so it is **non-paired** and (H²) holds — the selection rule is doing real work.
+
+### 9.5 Updated status
+
+| claim | status |
+|---|---|
+| Lemma 3.1 (duals absorbed) | **[THEOREM]** |
+| Lemma 5.1 (odd multiplicity ⟹ no invariants) | **[THEOREM]** given GKR |
+| `dim(std^{⊗m})^{SL₂}` = Catalan/0 | **[THEOREM]**, verified numerically |
+| wild part cancels `κ`-vs-`κ` | **[THEOREM]** from (A3) |
+| **classes = individual `j`** (§6.1) | **[CLOSED]** — §9, was a gap |
+| GKR hypotheses for this family | **[GAP]** — §6.2, still open |
+| M1 complete to referee grade | **NO** — one gap left, down from two |
+
+**Net**: M1's named gap is closed, and the answer *simplifies* the criterion
+(indices, not orbits). One gap remains — §6.2, checking A0(5)'s twist-distinctness
+against a stated GKR form rather than a measurement. That one needs a source
+read (Katz *ESDE* 8.11.5 / *GKM*, or Kowalski–Sawin), not a computation.
