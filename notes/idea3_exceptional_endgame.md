@@ -341,3 +341,76 @@ Recomputing the anomaly against measured baselines under the correct measure:
 | §8.2's "49th percentile" | **corrected to ~76th** (wrong reference measure) |
 | §8.4's extrapolated median | **superseded** — was 10× high |
 | the abrupt `φ=16 → φ=32` crossover | **`[OPEN]`** — unexplained, and now sharper: it is a *degree* crossover, not an `s` crossover |
+
+---
+
+## 10. Probing `φ = 64` (`s = 128, 192`): the crossover is **not** an artifact
+
+*`experiments/targetE_s128_probe.py`. §9.4 flagged the `φ=16 → φ=32` crossover as
+unexplained, and I noted the risk that "the anomaly" was really a property of the
+single point `(s=64, p=7937)` this session leaned on throughout. This tests that.*
+
+### 10.1 The median law at `φ = 64` — holds, but the exponent drifts
+
+| `s` | `φ` | median | `ln(median)/φ` |
+|---|---|---|---|
+| 16 | 8 | `1.96·10²` | 0.660 |
+| 32 | 16 | `3.58·10⁴` | 0.655 |
+| 64 | 32 | `8.70·10⁸` | 0.643 |
+| **128** | **64** | **`5.06·10¹⁷`** | **0.637** |
+| **192** | **64** | **`4.03·10¹⁷`** | **0.633** |
+
+- **`φ`-only law**: `s=128` vs `s=192` agree to **20%** — supportive but looser
+  than the ≤12% at `φ ≤ 32`. On 60k samples rather than 200k, so partly noise.
+- **The exponent is not constant.** `ln(median)/φ` drifts `0.660 → 0.633`, i.e.
+  `median ≈ C^{φ}` with `C` decreasing `1.934 → 1.884`. **§9.2's `1.92^{φ}` fit
+  over-predicts `φ=64` by 2.7×** (`1.35·10¹⁸` vs `5.06·10¹⁷`). The law is a good
+  description, not an extrapolation tool — the third time this session that a
+  fitted extrapolation in this line has been off by a factor.
+
+### 10.2 The anomaly persists — and that settles the artifact worry
+
+Worst prime at `s = 128`: `p = 9473`, excess `69120`, **16** free collision
+orbits. Their invariant norms against the measured median `5.06·10¹⁷`:
+
+    6.0e-06, 6.0e-06, 1.18e-01, 5.21e-01, 7.07e-01, 7.07e-01, 4.01e+00, 3.28e+02
+
+| `φ` | `s` | **min obs / median** |
+|---|---|---|
+| 8 | 16 | **55** — above median |
+| 16 | 32 | **8.2** — above median |
+| 32 | 64 | **1.8·10⁻⁵** |
+| **64** | **128** | **6.0·10⁻⁶** |
+
+> **The crossover is confirmed at an independent level.** `φ = 64` shows the same
+> signature as `φ = 32` — indeed a smaller minimum — while `φ = 8, 16` show none.
+> **The anomaly is not an artifact of `(s=64, p=7937)`**, which was the specific
+> worry. The `φ=16 → φ=32` crossover is a real feature.
+
+### 10.3 But the *fraction* of anomalous invariants falls sharply
+
+| `s` | orbits at worst prime | anomalously small (`≪` median) | fraction |
+|---|---|---|---|
+| 64 | 34 | 18 (the three `2^k·p` classes) | **53%** |
+| 128 | 16 | 2 | **12.5%** |
+
+At `s = 128` most invariants at the worst prime are *typical* (ratios `0.12` to
+`328`); only two are anomalous. **So the resonance structure is present at
+`φ = 64` but no longer dominant** — the `s = 64` picture (§11.5 of
+`targetEprime.md`: one class of 10 covering 29% of the spike) does not repeat in
+that form.
+
+### 10.4 Net
+
+| claim | status |
+|---|---|
+| median depends on `φ(s)` only | **holds at `φ=64`**, 20% (looser) |
+| `median ≈ 1.92^{φ}` | **drifts** — `C: 1.934 → 1.884`; over-predicts `φ=64` by 2.7× |
+| the `φ=16 → φ=32` crossover is real | **`[CONFIRMED]`** at `φ=64` — *not* an artifact of one point |
+| resonance structure dominates at the worst prime | **`[WEAKENED]`** — 53% at `s=64`, 12.5% at `s=128` |
+| why the crossover happens | **`[OPEN]`** — unchanged |
+
+**The load-bearing worry is resolved in the favourable direction, and a secondary
+claim weakened in the unfavourable one.** That combination — the structural fact
+survives, the quantitative dominance does not — is the same shape as most of this
+session's results.
