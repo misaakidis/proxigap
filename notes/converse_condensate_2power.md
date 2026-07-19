@@ -131,9 +131,34 @@ domain makes the proof cheap" to something stronger: **the 2-power domain is
 what makes the statement true at all.** The condensate is the *entire* `z = 0`
 fiber only because the domain has one prime.
 
-## Lean status
+## Lean status: **formalized**
 
-Not formalized. The realistic decomposition:
+`Proxigap/ConverseBase.lean` + `Proxigap/Converse.lean`, standard 3 axioms, 0
+`sorry`, non-vacuity checked by instantiation at `s = 4`, `M = {1,−1}`, `ζ = i`.
+
+    converse : IsPrimitiveRoot ζ (2^(T+u)) → (∀ a ∈ M, a^(2^(T+u)) = 1) →
+               2^T ≤ 2*w → (∀ i, 1 ≤ i → i ≤ w → ∑ a ∈ M, a^i = 0) →
+               ∀ a ∈ M, ζ^(2^u) * a ∈ M
+
+`2^T ≤ 2w` is the minimality condition `2^(T−1) ≤ w`, so this subsumes the
+statement above; the conclusion is `μ_{2^T}`-invariance (`ζ^(2^u) = ζ^(s/2^T)`).
+Note the tower consumes only the *dyadic* power sums `p_1, p_2, p_4, …` among the
+`p_1 … p_w` supplied.
+
+Structure as built:
+
+1. `ConverseBase.vanishing_iff` / `neg_mem_of_sum_eq_zero` — the base lemma.
+   Mathlib has no Lam–Leung and no vanishing-sums theory, so this was built from
+   `cyclotomic_eq_minpoly_rat`, `degree_cyclotomic`, `minpoly.dvd`.
+2. `Converse.fiber_card` — fibers of `x ↦ x^(2^t)` on a `μ_{2^t}`-invariant set
+   are full cosets, so have `2^t` elements.
+3. `Converse.step` — one induction step.
+4. `Converse.tower` / `Converse.converse` — the iteration.
+
+The original scope estimate below was written before the build; kept for
+calibration.
+
+The decomposition as estimated:
 
 1. **Base lemma.** mathlib has the pieces — `cyclotomic_prime_pow_eq_geom_sum`
    (gives `Φ_{2^v} = X^{s/2} + 1`), `cyclotomic.irreducible_rat`,

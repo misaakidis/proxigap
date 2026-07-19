@@ -133,7 +133,9 @@ it can.
    Correcting an earlier claim of mine here: this needs only the *single-prime*
    case of Lam–Leung (`Φ_{2^v} = X^{s/2}+1`), which is elementary — **not** the
    full Lam–Leung/Sivek classification. Being on a 2-power domain is what makes
-   it cheap. Not yet formalized; scope estimate in that note.
+   it cheap. **Now formalized**: `Proxigap/Converse.lean`, standard 3 axioms,
+   0 `sorry`. So §1's equality is machine-checked end to end on 2-power domains.
+   It is *false* for general `s` (counterexample at `s = 30`); see the note.
 3. **The sharp open statement**, in the form this line leaves it:
    > For w = Θ(s) on the open side, does max over generic z of X_z stay
    > ≤ poly(s)? Equivalently: are the accidental (char-p) power-sum vanishing

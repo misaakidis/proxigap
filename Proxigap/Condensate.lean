@@ -23,13 +23,13 @@ Taking `g` of order `d > w` kills every `i ≤ w` simultaneously, which is exact
 the condensate count uses — a union of `μ_d`-cosets is `μ_d`-invariant, so the
 theorem applies to it directly.
 
-**(b) is not proved here.**  It is a counting bijection ("`μ_d`-invariant
-`j`-subsets ↔ `(j/d)`-subsets of the `s/d` cosets") rather than an arithmetic
-fact, and needs coset-space bookkeeping; it is left as the remaining piece.
+**(b) is proved in `CondensateCount.lean`** — a counting bijection
+("`μ_d`-invariant `j`-subsets ↔ `(j/d)`-subsets of the `s/d` cosets").
 Note also that the *converse* of (a) — that these are the **only** subsets with
 `E_w = 0` in characteristic zero — is **not** claimed here.  It is proved on
 paper in `notes/converse_condensate_2power.md` for `s = 2^v`, using only the
-single-prime case of Lam–Leung (`Φ_{2^v} = X^{s/2}+1`); it is not yet formalized.
+single-prime case of Lam–Leung (`Φ_{2^v} = X^{s/2}+1`), and is now **formalized**
+in `Proxigap/Converse.lean` (`converse`).
 
 Standard axioms only.  Imports `Proxigap.Rigidity` for `Ew`; not root-wired.
 -/
