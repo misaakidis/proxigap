@@ -147,3 +147,55 @@ curve designs — compute the generic-incidence floor there), or drive the word
 constructions directly from the `E_w` fiber object at boundary shape
 (`condensate_rigidity.md`: `Λ_max = X_0` coset-union count, exact to s=42),
 where beyond-incidence lists provably exist and their `D_fold` can be measured.
+
+## RESULTS, iteration 3 (2026-07-19, `fiber_word_visibility.py`, fiber-driven words)
+
+Locator correspondence implemented: `f = −S_z` on μ_n makes every fiber member
+`M ∈ E_w^{-1}(z)` a codeword of `RS[k=m−2]` agreeing on exactly `M` — fiber
+mass becomes list mass. Configs at the prize shape `s/√p = 1.00`:
+(p,n,m) = (257,16,8) and (577,24,8), k=6, t=8. Predictions X1–X5 / Y1–Y5 in
+the script docstring.
+
+**The correspondence is exact, and it populated the beyond-incidence regime:**
+`L = X_z` on the nose in all three fiber words (6=6, 15=15, 22=22) — the first
+machine-verified word-level lists beyond generic incidence in this program.
+
+**Condensate-dominated shape (n=16/𝔽₂₅₇, A = 0.19): visibility is maximal.**
+X1–X3, X5 PASS: argmax fiber = (0,0), 100% coset-structural, zero gas; the
+fiber word is EVEN (`f_o ≡ 0`), `D_fold = 0.500`, γ-variance exactly 0 — and
+the adversarial climb's best beyond-floor word (L=5) was itself even
+(var = 0.0000). Everything with a beyond-incidence list is fold-degenerate.
+
+**Gas-dominated shape (n=24/𝔽₅₇₇, A = 2.21): naive M3 is DEAD there — and
+that is the two-fluid law, not a failure of the program.** t=8 sits deep past
+Johnson at n=24, where the annealed fiber A > 1: random words reach L=11,
+pencils L=12, and the climb found **L=21 with fold statistics
+indistinguishable from generic** (D_fold 0.708, var 0.0417 vs baseline 0.039–
+0.049); contamination of the fiber word *grew* its list (max 23). Depth-1 fold
+distance separates nothing (folded baseline ≈ 0.667 for structured and generic
+alike — the level-down object at this p is itself gas-dominated). The fiber
+word's excess over the empirical gas reach was < 2×. **Refined M3 (the correct
+statement):** visibility is claimed only for lists exceeding the gas reach
+`poly·max(1, A)` — i.e. exactly where the annealed bound fails and the
+condensate is the only possible carrier. In the A > 1 regime lists are
+gas-priced and harmless; no detector is needed and none works. Deployed
+relevance: the AMBER band at real parameters is the `A ≲ 1` side — the regime
+where iteration 3 found visibility clean and maximal.
+
+**Y1 PARTIAL / Y5 recorded (finding for `condensate_rigidity.md`):** at
+s=24/𝔽₅₇₇ (v₂(p−1)=6) the argmax fiber is 22 at z=(294,0) ≠ (0,0) > X₀=15:
+11/22 quarter-pair unions ({a, ζ⁶a}, killing p₂ pairwise) + 11 mixed-sector —
+matching the corpus's 122-anatomy sector split and its v₂ ≥ 5 gating. The
+"Λ_max = X_(0,0)" conjecture needs the refinement: argmax = largest structured
+sector, which at v₂-rich primes sits at quarter/mixed z ≠ 0 — still
+condensate, but fold-TOWER-structured (quarter pairs fold to antipodal pairs
+one level down), so the M2 statistic must be the recursive tower statistic,
+not depth-1 alone.
+
+**Program status after three iterations.** (i) fiber↔list machinery exact;
+(ii) detector validated with zero overlap in the condensate regime; (iii) M3
+correctly scoped: `L ≫ poly·max(1,A) ⟹ fold-tower-visible` — unfalsified in
+its regime, refuted outside it (as the two-fluid law demands); (iv) two
+protocol lessons: the statistic must be tower-recursive, and regime-awareness
+(A ≲ 1) is part of the claim. Next: M1 write-up (assembly), and a
+tower-depth-2 detector re-run at a v₂-rich condensate-dominated shape.
