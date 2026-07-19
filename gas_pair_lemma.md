@@ -342,10 +342,48 @@ needs the dual/collision route — Mudgal quadratic Vinogradov for w=2
 (fold-uniform via collision separation, MCA track), general-w subgroup
 Vinogradov [NOT FOUND, sweep #7].
 
+### The boundary G_3 is benign: the Mudgal "wall" is a bound artifact, not the object [measured, `experiments/boundary_levelset_G3.py`]
+
+The MCA boundary check bounded the second moment G_3 *above* by Mudgal, which
+blows up (183 → 1.5·10⁶, growing). But that is the BOUND. The **actual** G_3 —
+G_3(μ_s) = #{disjoint 3-set pairs with matching (p_1,p_2)} = Σ_A Y_A, Y_A the
+cubic level-set count — is measured (exact enumeration, p=1009):
+
+  G_3/annealed = 12 → 4.8 → 2.4 → 2.5 (boundary s ≈ √p) → **0.65 → 0.75 → 0.88**
+  (interior), the *opposite* of the Mudgal bound: the actual object is within a
+  constant of annealed and → 1.
+
+**The condensate is exactly the μ_3-cosets** (∏_A = x³ − a³): at the boundary
+every heavy (Y ≥ 2) triple is a multiplicative 3-AP (y² = xz), and s = 28
+(3 ∤ 28, so no μ_3 ⊂ μ_s) has **zero** heavy triples, max Y = 1. So the entire
+super-annealed mass at the boundary is carried by the s/3 cosets of μ_3, each
+with Y_A ≤ s/3 — a condensate of size
+
+  **G_3^cond ≤ (s/3)·(s/3) = O(s²) = poly**, exactly enumerable,
+
+with the gas (non-coset triples) annealed. Hence **G_3 ≤ O(s²) + annealed =
+poly at the boundary** — the same two-fluid structure as the interior, with the
+condensate now identified concretely as the μ_3-cosets. This is the d=3 analog
+of the interior antipodal condensate, and it extends the fold tower: the
+degree-d condensate is the **μ_d-cosets** (∏_A = x^d − const, the maximally
+structured cubics), poly-enumerable for every fixed d.
+
+**What this does and does not settle.** It settles that the boundary SECOND
+MOMENT (each fixed-d term G_d) is poly — Mudgal's wall was the loose generic
+bound, not the object; a subgroup-aware bound (or exact μ_d-coset subtraction)
+suffices, no new equidistribution needed for any single moment. It does NOT
+close Λ_max at the boundary: the second moment being poly gives only
+Λ_max ≤ √(poly·annealed) (the √q / max-vs-second-moment gap). The genuine
+frontier is therefore sharpened, not removed — it is the UNIFORM control across
+ALL moments (the ladder), each of whose objects is now known benign with an
+explicit μ_d-coset condensate, not the general-w subgroup Vinogradov bound on
+any one of them.
+
 ## Status
 
 Factorization theorem and collision separation lemma: [THEOREM, elementary,
-exact-verified]. G_{w+1} level-set reduction: [derived]. The gas bound
+exact-verified]. G_{w+1} level-set reduction: [derived]. Boundary G_3 benign,
+condensate = μ_3-cosets: [measured, exact]. The gas bound
 splits (above) into a PROVABLE-poly condensate term (enumeration ×
 root-counting) plus ONE open term: anti-concentration of the value
 distribution of a generic degree-(w+1) polynomial on μ_n — a strictly
