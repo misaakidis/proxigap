@@ -215,3 +215,10 @@ The `d = 2` row is the end-to-end test of the sheaf dictionary: quadratic twist
 decoding on a smooth (FFT) domain; large monodromy ⇒ a subgroup Vinogradov main
 conjecture ⇒ the list bound above the Johnson radius. The self-contained problem,
 however, is the equidistribution statement above.*
+
+*A worked instance now exists: `notes/first_class_theorem.md` proves the
+`k=3` near-orthogonality for the rank-one twist sector at `d = 4`
+(Hasse–Davenport duplication ⟹ exact rank-one convolution collapse ⟹
+spectral Cauchy–Schwarz + a fixed-dimension Weil II moment), with the rank-2
+sector measured at the same generic Deligne scale. The open mathematics is
+uniformity in `d` up to `d ∼ √p`.*

@@ -102,3 +102,36 @@ the proven constant.
 - For the circulation doc: this gives the expert reader a fully worked
   non-trivial instance — statement, mechanism (rank-one collapse), and the
   measured constants it must generalize.
+
+## Extensions (same day, `experiments/second_class_and_rank2.py`)
+
+**Theorem 2 — the other `j ∈ \{0,2\}` class.** `J = (0,0,2)` vs
+`J′ = (2,2,2)` (the only remaining non-paired class over `\{0,2\}` at
+`d = 4`): the exact `T_0^2 = g_η^2ψ(−\tfrac1{2t}) − 2η(t)g_ηψ(−\tfrac1{4t})
++ 1` reduces `S` to three signed sixth-moment sums
+`R_w = Σ_t w(t)\,T_2\overline{T_2}^3`; each is `p·`(mixed character sum on
+the **fixed** 3-dim quadric `\{a^2 = b^2+c^2+d^2\}`) plus Kloosterman
+corrections, whose constant-weight subvarieties (`a = ±b`, `c = ±\sqrt{-1}d`)
+carry nonconstant `ψ`-phases — generic Deligne scale `O(p^{3/2})` applies,
+giving `|R_w| ≤ Cp^{5/2}` and the class bound. Measured: `|R_w|/p^{5/2} ≤
+2.9`, reconstruction exact 1e−13, class constant `≤ 0.37`. **The rank-one
+sector of `d = 4` is now fully proved** (same classical inputs as Theorem 1).
+
+**The rank-2 probe softens the obstruction.** For `J = (0,1,1)` vs
+`J′ = (0,0,2)` — one genuinely rank-2 kernel pair `T_1^2` — the
+`T_0\overline{T_0}^2` expansion (six explicit terms) reduces `S` to sums
+`Σ_t w(t)\,T_1^2\overline{T_2}`. The dominant one needs `≤ Cp^2` and
+**measures `≤ 0.19\,p^2`, decreasing in `p`**; all others `≤ 0.4\,p^{5/2}`;
+reconstruction exact; class constant `≤ 0.21`. So the reduced moment sums of
+rank-2 kernels also sit at generic Deligne scale — the per-class obstacle is
+the finite classification of constant-weight subvarieties, not a new
+cancellation phenomenon.
+
+**Consequence (the fixed-`d` program).** Summing over `t` first turns *any*
+class at fixed `d` into `p·`(mixed character sum on a fixed quadric
+(2k−1)-fold) — so "(V) at `k = 3`, fixed `d`" is plausibly a
+**theorem-schema**: finitely many classes, each a fixed-dimension Weil II
+application plus a finite constant-weight-subvariety check (which is exactly
+where the paired/resonant content lives). The genuinely open mathematics is
+**uniformity in `d`** — the prize shape `d ∼ √p` — matching the problem
+docs' original assessment, but with the fixed-`d` floor now constructive.
