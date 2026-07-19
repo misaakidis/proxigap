@@ -99,4 +99,25 @@ theorem esymm_norm_le_major (f : σ → ℂ) {β : ℝ} (hβ : 0 ≤ β)
           rw [← Finset.sum_mul, mul_comm]
       _ = β * ∑ j ∈ range k, ‖(aeval f) (esymm σ ℂ j)‖ := by rw [reindex]
 
+/-- Evaluating the `MvPolynomial` power sum at concrete points is the concrete
+power sum `∑_a (f a)^i`. -/
+theorem aeval_psum (f : σ → ℂ) (i : ℕ) :
+    (aeval f) (psum σ ℂ i) = ∑ a, (f a) ^ i := by
+  simp only [MvPolynomial.psum, map_sum, map_pow, aeval_X]
+
+/-- **Newton majorization for a point family** (the `majorization.md` form).
+For `z_a = f a`, `a ∈ σ`, the elementary symmetric function
+`e_m(z) = (Multiset.map f univ.val).esymm m` obeys `‖e_m(z)‖ ≤ binom(β+m-1, m)`
+whenever the concrete power sums `p_i(z) = ∑_a z_a^i` satisfy `‖p_i(z)‖ ≤ β` for
+every `i ≥ 1`.  This is `esymm_norm_le_major` with both sides read as honest
+symmetric functions of the points `z_a` — the statement of `majorization.md`'s
+Lemma, now machine-checked (Weil bound `β ≤ w√p` still the documented input). -/
+theorem esymm_norm_le_major_family (f : σ → ℂ) {β : ℝ} (hβ : 0 ≤ β)
+    (hP : ∀ i : ℕ, 1 ≤ i → ‖∑ a, (f a) ^ i‖ ≤ β) (m : ℕ) :
+    ‖(Multiset.map f univ.val).esymm m‖ ≤ major β m := by
+  rw [← aeval_esymm_eq_multiset_esymm σ ℂ m f]
+  refine esymm_norm_le_major f hβ (fun i hi => ?_) m
+  rw [aeval_psum]
+  exact hP i hi
+
 end Proxigap
