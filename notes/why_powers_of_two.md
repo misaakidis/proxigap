@@ -169,13 +169,29 @@ it is the reason §4 was written down before the sweep ran.
 > **Why `s = 2^v` gives a stable mod-`p` excess is `[OPEN]`, and the obvious
 > mechanism has been eliminated.**
 
-## 6. Why this matters beyond the explanation
+## 6. Where this leaves things
 
-If §4's prediction holds, then the corpus's `[QUESTIONED]` tag on B2_assemble for
-general `s` is not a defect to be repaired but a **correct** observation about a
-regime the prize excludes — and excludes *for the same reason* that makes the
-arithmetic work. That is a much more satisfying position than "powers of two
-happen to behave better."
+**Half the question is answered, and it is the half the user's framing predicted.**
+FRI's power-of-two requirement is not incidental to the arithmetic: it *is* the
+hypothesis "`μ_s` has no odd-order subgroup", which via Lam–Leung removes every
+exotic vanishing sum and makes the characteristic-zero count exactly the diagonal.
+The `[3|s]` correction term in `route1a_char0_theorem.md` is literally the `μ_3`
+relation that FRI's smoothness excludes. That is a genuine structural explanation
+and it is proved.
 
-It also identifies the right generalisation: any result here should be stated for
-`s` a prime power (or with an explicit `odd(s)` dependence), not for general `s`.
+**The other half is not answered.** The mod-`p` excess — the thing Target E is
+actually about — is not governed by this mechanism, and `odd(s)` is not the
+operative variable. What distinguishes powers of two empirically is the *stability*
+of `max/s²`, not its size.
+
+**Consequences for how results should be stated.** The `[QUESTIONED]` tag on
+B2_assemble for general `s` should stay, but it should no longer be framed as
+"non-powers-of-two are worse" — the `odd(s)=7` family disproves that. The right
+framing is that the excess is erratic in `s` for reasons not yet identified, and
+that the prize's `s = 2^v` happens to sit in a stable family.
+
+**Next probe, if this is pursued.** The rotation-orbit count
+(`targetE_excess.md` §3: `excess ≈ 72s × #orbits`) is the quantity to explain;
+the question is why `#orbits` is stable at `≈ s/16` for `s = 2^v` and erratic
+otherwise. That is a cleaner target than the excess itself, and it is not
+addressed by anything above.
