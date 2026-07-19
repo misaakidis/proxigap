@@ -86,11 +86,15 @@ rank/Swan grow. Do not start here.
 
 ## Track B — certify FRI without (V)
 
-**B1. M1: the gas-half per-round theorem.** [assembly; write-up task]
-`bad-γ fraction ≤ L_J·(n/2)/((t−θn/2)·q)` for words with persistent sector
-≤ θn/2, from the Lean'd pointwise trichotomy + summing + the Lean'd Johnson
-list; near-even wing = benign domain-halving (one short [DERIV] transfer
-lemma to write). Skeleton in `notes/direction_condensate_certified_fri.md`.
+**B1. M1: the gas-half per-round theorem.** [DONE 2026-07-19 —
+`notes/m1_gas_half_theorem.md` + `verify_m1_gas_half.py`.] Gas half proved
+(bad-γ ≤ N_t·n_live/((t−θn/2)q), hypothesis only on cluster codewords, N_t
+an explicit consumed input); near-even wing proved with transfer constant
+`4w/n` verified EXACTLY sharp; M1a 0/720 violations, bound nearly tight
+(1.3–2.7×). Bonus finding: natural error models NEVER populate the sandwich
+(0/200) — the middle band requires deliberate construction, which is
+depth-collapse-visible. Follow-on: Lean the two theorems (short; the
+dichotomy is `curve_dichotomy`-shaped).
 
 **B2. Lean the depth-collapse theorem.** [DONE 2026-07-19]
 `Proxigap/DepthCollapse.lean` (root-wired, full build 3049 jobs, std axioms,
