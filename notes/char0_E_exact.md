@@ -86,6 +86,42 @@ these models at all**; the ordering is decided by the last digit of a heuristic.
 §13.1 is retracted. (§14 had already retired the line for a different and more
 basic reason — the recursion it measures carries no information.)
 
+## 4b. The formula is DERIVED, not fitted
+
+Stating it for Lean produced the derivation. A 6-tuple is balanced iff its
+multiset is a union of three antipodal pairs `{y, y+h}`. Grouping by the
+multiset of the three pair-types (drawn from `h` of them) and counting orderings
+of the resulting 6-multiset:
+
+| type of the pair-type multiset | orderings | # multisets |
+|---|---|---|
+| three distinct | `6! = 720` | `C(h,3)` |
+| one doubled | `6!/(2!2!) = 180` | `h(h-1)` |
+| one tripled | `6!/(3!3!) = 20` | `h` |
+
+    E_ℂ = 720·C(h,3) + 180·h(h−1) + 20h
+        = 120h(h−1)(h−2) + 180h(h−1) + 20h
+        = 15s³ − 45s² + 40s        (h = s/2)
+
+matching every computed value at `s = 4 … 256`. So §3's status improves from
+"verified + pre-registered" to **derived on paper**; what remains for Lean is
+the fibre count `720 / 180 / 20`.
+
+The three types are **the same three-way partition** `Proxigap/D3Assembly.lean`
+uses for `D₃` — equivalently
+
+    E_ℂ = 120·|Inj3| + 60·|Two3| + 20·|Const3|     over `Fin h`,
+
+so `card_Inj3`, `card_Const3`, `card_Two3_add` and `descFactorial_three` all
+apply unchanged. `Proxigap/Char0Count.lean` carries the assembly
+(`E_closed_form_of_split`), proved, with the fibre count as its one explicit
+hypothesis — exactly the position `D₃` was in this morning before
+`D3Assembly` discharged it.
+
+`Proxigap/FibreCount.lean` now also carries the arity-general fibre lemma
+`card_fibreN_injective : Injective a → (fibreN a).card = n!`, which supplies the
+`720` at `n = 6`. The `180` and `20` (repeated-element multisets) remain.
+
 ## 5. Not established
 
 - That `15s³ − 45s² + 40s` holds for `s` not a power of two. The antipodal

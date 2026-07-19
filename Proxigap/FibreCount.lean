@@ -239,4 +239,69 @@ theorem card_fibre_two_eq {x y : α} (hxy : x ≠ y) :
   rw [Finset.card_insert_of_notMem (by simp [h₁, h₂]),
       Finset.card_insert_of_notMem (by simp [h₃]), Finset.card_singleton]
 
+/-! ### General arity
+
+`Char0Count` needs the same fibre argument at arity `6`, not `3`.  Nothing in
+`exists_perm_of_tri3_eq` used `n = 3`: phrased with `Multiset.map` over `univ`,
+membership is `Multiset.mem_map` and the proof generalises verbatim.  The
+concrete `tri3` lemmas above are kept because `DiagonalCount` is stated with
+them. -/
+
+/-- The multiset of an `n`-tuple. -/
+def triN {n : ℕ} (a : Fin n → α) : Multiset α := Multiset.map a (univ : Finset (Fin n)).val
+
+/-- The fibre of `triN` over `triN a`. -/
+def fibreN {n : ℕ} (a : Fin n → α) : Finset (Fin n → α) :=
+  univ.filter (fun b => triN b = triN a)
+
+theorem mem_triN_iff {n : ℕ} {c : Fin n → α} {x : α} : x ∈ triN c ↔ ∃ i, c i = x := by
+  simp [triN, Multiset.mem_map]
+
+theorem entry_mem_triN {n : ℕ} (c : Fin n → α) (i : Fin n) : c i ∈ triN c :=
+  mem_triN_iff.mpr ⟨i, rfl⟩
+
+theorem triN_comp_perm {n : ℕ} (a : Fin n → α) (σ : Equiv.Perm (Fin n)) :
+    triN (a ∘ σ) = triN a := by
+  rw [triN, triN, ← Multiset.map_map]
+  congr 1
+  exact Multiset.map_univ_val_equiv σ
+
+theorem comp_perm_injectiveN {n : ℕ} {a : Fin n → α} (ha : Function.Injective a) :
+    Function.Injective (fun σ : Equiv.Perm (Fin n) => a ∘ σ) := by
+  intro σ τ h
+  exact Equiv.ext fun i => ha (congrFun h i)
+
+/-- **The reverse inclusion, general arity.** -/
+theorem exists_perm_of_triN_eq {n : ℕ} {a b : Fin n → α} (ha : Function.Injective a)
+    (h : triN b = triN a) : ∃ σ : Equiv.Perm (Fin n), b = a ∘ σ := by
+  classical
+  have hex : ∀ i, ∃ j, a j = b i := fun i =>
+    mem_triN_iff.mp (h ▸ entry_mem_triN b i)
+  choose σ hσ using hex
+  have hsurj : Function.Surjective σ := by
+    intro j
+    obtain ⟨i, hi⟩ : ∃ i, b i = a j := mem_triN_iff.mp (h.symm ▸ entry_mem_triN a j)
+    exact ⟨i, ha (by rw [hσ i, hi])⟩
+  refine ⟨Equiv.ofBijective σ (Finite.surjective_iff_bijective.mp hsurj), ?_⟩
+  funext i
+  exact (hσ i).symm
+
+/-- **The fibre of an injective `n`-tuple has exactly `n!` elements.**  At `n = 6`
+this is the `720` that `Char0Count`'s three-distinct-pair-types case needs. -/
+theorem card_fibreN_injective {n : ℕ} {a : Fin n → α} (ha : Function.Injective a) :
+    (fibreN a).card = Nat.factorial n := by
+  classical
+  have hEq : fibreN a = univ.image (fun σ : Equiv.Perm (Fin n) => a ∘ σ) := by
+    apply Finset.Subset.antisymm
+    · intro b hb
+      simp only [fibreN, mem_filter, mem_univ, true_and] at hb
+      obtain ⟨σ, rfl⟩ := exists_perm_of_triN_eq ha hb
+      exact mem_image.mpr ⟨σ, mem_univ _, rfl⟩
+    · intro b hb
+      simp only [mem_image, mem_univ, true_and] at hb
+      obtain ⟨σ, rfl⟩ := hb
+      simp [fibreN, triN_comp_perm]
+  rw [hEq, Finset.card_image_of_injective _ (comp_perm_injectiveN ha), Finset.card_univ,
+      Fintype.card_perm, Fintype.card_fin]
+
 end Proxigap
