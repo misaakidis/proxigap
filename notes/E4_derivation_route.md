@@ -414,3 +414,65 @@ of Kummer sheaves with named characters. Given that three of four of my prior
 specialist inferences were wrong, **I am recording this as a lead to check, not a
 claim.** It does not affect Addendum 4's derivation, which stands on Laumon
 independently.
+
+---
+
+## Addendum 6: the lead CONFIRMED — `𝓜_j`'s Mellin transform in closed form
+
+*Addendum 5 flagged "is `𝓜_j` hypergeometric of type (2,1)?" as an unverified
+lead. It is settled affirmatively, by an elementary computation.*
+
+### The Mellin transform, derived and exact
+
+    Σ_{v≠0} χ(v)·M_j(v) = Σ_u ρ^j(u−1)·Σ_{v≠0} χ(v)ψ(vu²)
+                        = g(χ) · Σ_u ρ^j(u−1)·χ̄²(u)
+
+using `Σ_v χ(v)ψ(va) = χ̄(a)g(χ)`. The second factor is a **Jacobi sum**: writing
+`ρ^j(u−1) = ρ^j(−1)ρ^j(1−u)`,
+
+> **`Mellin(𝓜_j)(χ) = ρ^j(−1) · g(χ) · g(χ̄²)·g(ρ^j) / g(χ̄²ρ^j)`.**
+
+**Verified**: `max|Mellin − g(χ)·J| ≤ 1.1·10⁻¹³` over **all** `χ`, at
+`(p,d) = (41,8), (73,8), (97,16)`. Moduli: `|Mellin| = p` generically, dropping
+to `√p` exactly at the degenerate characters.
+
+### What this settles
+
+**A ratio of Gauss sums in `χ` is precisely the Mellin signature of a
+hypergeometric sheaf.** So the Addendum-5 lead is **confirmed**: `𝓜_j` is of
+hypergeometric type. The appearance of `χ̄²` rather than `χ̄` is the `[2]`-Kummer
+structure — i.e. `𝓜_j` is a **Kummer pullback/pushforward of a hypergeometric
+sheaf**, exactly the operation Katz–Tiep's abstract describes (*"Suitable Kummer
+pullbacks of these sheaves yield local systems on `𝔸¹`"*).
+
+### A third route to E4
+
+Determinants of hypergeometric sheaves are determined by their Gauss-sum data
+(`[Ka-ESDE, 8.8.1-2]`; Hasse–Davenport). So E4 now has **three independent
+routes**:
+
+1. **Laumon local FT** — Addendum 4, derived;
+2. **Direct computation** — §6.1, `det = (T²+T⁽²⁾)/2` over `𝔽_{p²}`, verified;
+3. **Mellin/Jacobi** — this addendum: read the determinant off the Gauss-sum
+   product, entirely elementarily.
+
+**Route 3 is the most elementary** and needs no local-FT machinery at all. It is
+also the one that connects to the corpus's existing Jacobi layer
+(`jacobi_kernel_w2.md`, "Mellin kernel `M_j = g(ρ^jχ²)g(χ̄)`"). **Those two
+formulas should be reconciled** — mine is the Mellin of `𝓜_j`, the corpus's is
+stated for its own kernel, and they differ by the `ψ(−1/4t)·ρ^{−j}(2t)` twist and
+the inversion `t ↦ 1/4t` of (a). *I have not done that reconciliation.*
+
+### Status
+
+| claim | status |
+|---|---|
+| `Mellin(𝓜_j)(χ) = ρ^j(−1)g(χ)g(χ̄²)g(ρ^j)/g(χ̄²ρ^j)` | **[THEOREM]**, elementary; verified `1.1·10⁻¹³` |
+| `𝓜_j` is of hypergeometric type (Kummer-pulled-back) | **[DERIVED]** — was an unverified lead |
+| E4 via Gauss-sum determinant bookkeeping | **[ROUTE]**, not carried out |
+| reconciliation with `jacobi_kernel_w2.md` | **[OPEN]**, and cheap |
+
+> **This is the cleanest thing to hand to whoever writes E4**: a one-line
+> elementary derivation of the Mellin transform, from which the determinant
+> follows by Gauss-sum bookkeeping — no Laumon, no vanishing cycles, no local
+> Fourier transforms.
