@@ -137,16 +137,13 @@ the diagonal-exact energy directly and never forms the fold-sensitive curve.)*
 
 ## Entry points
 
-- **Sharpen Mudgal–Mansfield at \(r=3\)** from \(s^{4-1/9}\) to \(D_3+N_3\sim s^3\)
-  (or \(s^{3+\varepsilon}\)) for \(A=\mu_s\), \(s\sim\sqrt p\). That is B2_assemble
-  and the first Halász input past fixed \(w\).
-- **Joint monodromy / Larsen for the twist family** \(\{T_j\}\) of the subgroup
-  exponential sum \(P=\sum_{a\in\mu_s}\psi(\xi_1 a+\xi_2 a^2)\): one big-monodromy
-  theorem would give all moments \(R_k\) at once (A3-mono), bypassing per-\(k\)
-  Vinogradov.
-- **Poly-slack Halász:** feed \(R_3\ll s^{4-1/9}\) (or B2_weak for medium \(d\))
-  into a tilted assembler that tolerates polynomial slack — weaker constants,
-  possibly still enough for a nontrivial list radius above Johnson.
+- **Sharpen \(J_3(\mu_s)\)** past Mudgal \(s^{4-1/9}\) toward \(s^{3+\varepsilon}\)
+  (character sums / additive structure — not naive MM incidence: \(E_\times(\mu_s)\)
+  is maximal). Packaged: `notes/live_routes_B2.md`.
+- **Joint monodromy / Larsen for the twist family** \(\{T_j\}\): one theorem
+  gives all \(R_k\) (A3-mono). See `monodromy_w2_problem.md`.
+- **Poly-slack:** fixed-\(w\) Halász already needs only \(R_2\); growing \(w\)
+  needs near-sharp \(R_k\). Schema in `live_routes_B2.md`.
 - **Prove `E(A) ≤ C(w)` for a *fixed generic* `A` at `s ≈ √p`** by a two-variable
   Stepanov argument, identifying precisely the degenerate locus (`\prod_A = x^{w+1}
   − c`) that must be excluded. This settles bounded `w` cleanly and isolates the
@@ -159,8 +156,9 @@ the diagonal-exact energy directly and never forms the fold-sensitive curve.)*
   unweighted count `|C ∩ \{−1,0,1\}^s| ∼ 3^s/p^w` is provable by the dual character
   sum; the weight-resolved maximum is the open piece.
 
-Pointers in this repo: `notes/program_frame_680_G.md`, `notes/theorem_G_tame.md`,
-`notes/prove_B2_assemble.md`, `notes/boneh_to_gram.md`, `notes/CORPUS.md`.
+Pointers in this repo: `notes/live_routes_B2.md`, `notes/program_frame_680_G.md`,
+`notes/theorem_G_tame.md`, `notes/prove_B2_assemble.md`, `notes/boneh_to_gram.md`,
+`notes/CORPUS.md`.
 
 ## Scope
 

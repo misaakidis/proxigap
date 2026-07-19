@@ -148,11 +148,11 @@ Often already near threshold (NP frequently negative); not uniform. Matches
 1. **Do not pursue Door A from G_tame.** Coset support makes it circular (§3).
 2. **Target threshold is \(d^{4-\delta}\), not \(d^{3.5}\).** One factor past
    triangle suffices for prize; random-phase is stronger than needed.
-3. **Best live routes to B2_assemble:**
-   - upgrade Mudgal \(1/9\to\) full \(D_3+N_3\) (combinatorial / incidence);
-   - A3-mono / joint Larsen for \(\{T_j\}\) (closes seed and all \(k\));
-   - accept B2_MM slack and run a poly-slack A3-pert / Halász (weaker list
-     constants, possibly still prize-relevant).
+3. **Best live routes** — see `live_routes_B2.md`:
+   - character-sum / additive attack on \(J_3(\mu_s)\) (MM incidence hostile to
+     subgroups: \(E_\times(\mu_s)=s^3\) maximal);
+   - A3-mono / joint Larsen;
+   - poly-slack only matters for growing \(w\) (fixed \(w\) Halász is \(R_2\)-only).
 4. **B2_weak stays.** It is the correct, non-circular corollary of (G).
 5. **Program-frame fix.** Chain is
    \(\mathrm{(G)}\Rightarrow\mathrm{B2\_weak}\); prize seed needs a separate
@@ -170,4 +170,4 @@ Often already near threshold (NP frequently negative); not uniform. Matches
 | B2_MM | **[THM]** Mansfield–Mudgal |
 | Door A ⇒ B2_assemble from G_tame | **[REFUTED]** as a route (§3) |
 | B2_assemble sharp at \(d\sim\sqrt p\) | **[OPEN]** = seed Vinogradov |
-| Upgrade MM / A3-mono / poly-slack pert | **[OPEN]** live doors |
+| Upgrade MM / A3-mono / poly-slack pert | **[OPEN]** — packaged in `live_routes_B2.md` |

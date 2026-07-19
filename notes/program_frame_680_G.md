@@ -36,7 +36,7 @@ B2_assemble → A3 → B4 → B5 → MCA (`boneh_to_gram.md`).
 | B2_weak (\(d\le p^{1/4-\varepsilon}\)) | **[THM]** |
 | B2_MM (\(R_3\ll s^{4-1/9}\)) | **[THM]** Mudgal |
 | Door A (G_tame ⇒ prize \(R_3\)) | **[REFUTED]** coset support |
-| B2_assemble (sharp prize \(R_3\)) | **[OPEN]** = Vinogradov |
+| B2_assemble (sharp prize \(R_3\)) | **[OPEN]** = Vinogradov — `live_routes_B2.md` |
 | A3 / B4 / B5 | **[OPEN]** |
 
 ## Physics domain transfer — honesty check

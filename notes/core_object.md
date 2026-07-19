@@ -106,10 +106,10 @@ character sums" in the analytic sense.
    \(d\le p^{1/4-\varepsilon}\) (B2_weak); Mudgal–Mansfield give
    \(R_3\ll s^{4-1/9}\) (B2_MM). Prize-scale \(R_3=(1+o(1))(D_3+N_3)\) at
    \(s\sim\sqrt p\) remains **[OPEN]** and is ordinary subgroup Vinogradov
-   (not a Deligne corollary of (G); `prove_B2_assemble.md`). Fixed-\(w\)
-   Halász list bound is already settled (`open_problem.md`); the kernel
-   for \(w=\Theta(s)\) still needs higher \(R_k\). Frame:
-   `program_frame_680_G.md`; prize-face statement: `open_problem.md`.
+   (not a Deligne corollary of (G); `prove_B2_assemble.md`). Live routes:
+   `live_routes_B2.md`. Fixed-\(w\) Halász list bound is already settled
+   (`open_problem.md`; needs only \(R_2\)); the kernel for \(w=\Theta(s)\)
+   still needs higher \(R_k\). Frame: `program_frame_680_G.md`.
 
 ## One-sentence closer (corrected)
 

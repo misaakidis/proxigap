@@ -120,11 +120,9 @@ I3 probe: non-paired spectra have relative `ℓ²` gap `≳1` and cosine at
 (lemmas B0–B6). Targets filed: A3, B4 (+ empirics), B5, mini-B5.
 
 **(G) PROVED uniform in `d` (2026-07-19):** `notes/theorem_G_tame.md`.
-**B2 honesty (same day):** triangle+(G) ⇒ B2_weak only. Door A (coherent Gram
-from G_tame ⇒ prize \(R_3\)) **REFUTED**: twist sum is coset-supported, so NP
-*is* the Vinogradov error (`notes/prove_B2_assemble.md` §3). Live doors:
-Mudgal upgrade, A3-mono, or poly-slack Halász. B2_MM [THM] gives
-`R_3 ≪ s^{4−1/9}`.
+**B2 honesty:** Door A refuted. Live routes packaged in `notes/live_routes_B2.md`
+(character-sum \(J_3(\mu_s)\), joint Larsen, poly-slack schema; fixed-\(w\) Halász
+is \(R_2\)-only). B2_MM / B2_weak [THM].
 Frame: `notes/program_frame_680_G.md`; core: `notes/core_problem_gram.md`.
 
 **GATE (sweep #15 + follow-up):** Evans–Greene **REFUTED** as rank-1

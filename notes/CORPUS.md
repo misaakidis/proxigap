@@ -7,8 +7,8 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 **MCA→\(N_t\) approach (680 language):** [primer_approach_680.md](primer_approach_680.md).  
 **(V) / Track A vocabulary:** [primer_monodromy_mellin_V.md](primer_monodromy_mellin_V.md).  
 **(G) [THM]:** [core_problem_gram.md](core_problem_gram.md) · [theorem_G_tame.md](theorem_G_tame.md).  
-**B2 / A3 attack:** [prove_A3_pert.md](prove_A3_pert.md) · [prove_B2_assemble.md](prove_B2_assemble.md) — B2_weak + B2_MM [THM]; B2_assemble [OPEN].  
-**Next after (G):** [prove_B2_assemble.md](prove_B2_assemble.md) · [target_A3_propagation.md](target_A3_propagation.md) · [target_B4_vinogradov_w2.md](target_B4_vinogradov_w2.md).  
+**B2 / A3 attack:** [live_routes_B2.md](live_routes_B2.md) · [prove_B2_assemble.md](prove_B2_assemble.md) · [prove_A3_pert.md](prove_A3_pert.md).  
+**Next after (G):** [live_routes_B2.md](live_routes_B2.md) — character-sum \(J_3(\mu_s)\), joint Larsen, poly-slack schema.  
 **Coset / MDS / geometry primer + Track B:** [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md).  
 **\(N_t\) attack plan:** [Nt_attack.md](Nt_attack.md).  
 **Physics transfer (honesty):** [lit_crypto_physics_transfer.md](lit_crypto_physics_transfer.md) — solid for \(\mu_s\) bookkeeping; not a proof of (G) or MCA.
@@ -32,7 +32,8 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [program_frame_680_G.md](program_frame_680_G.md) | **One-page frame** — 680/FRI goal, (G) status, physics-transfer honesty |
 | [theorem_G_tame.md](theorem_G_tame.md) | **Theorem (G)** — uniform in \(d\); selection rule → Katz on smooth quadric |
 | [prove_A3_pert.md](prove_A3_pert.md) | **B2/A3** — B2_weak [THM]; A3-pert reduction |
-| [prove_B2_assemble.md](prove_B2_assemble.md) | **B2_assemble** — NP identity; Mudgal B2_MM [THM]; coherent Gram gap |
+| [prove_B2_assemble.md](prove_B2_assemble.md) | **B2_assemble** — NP identity; coset support; Door A refuted |
+| [live_routes_B2.md](live_routes_B2.md) | **Live routes** — regime map; MM/JL/poly-slack; \(E_\times\) honesty |
 | [prove_G_matching_variety.md](prove_G_matching_variety.md) | Matching expansion [THM]; reduction apparatus |
 | [prove_G_purity.md](prove_G_purity.md) | Transversality / tame Euler scaffolding for G_tame |
 | [M4_betti_stability.md](M4_betti_stability.md) | Stratification; \(p^3\) iff paired; empirics |
