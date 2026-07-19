@@ -24,8 +24,9 @@ actually has:
 **Scope.**  Together with `Condensate.lean` this gives `X(0) ≥ C(s/d₀, j/d₀)`.
 The measurement in `condensate_measurement.md` §1 reports **equality**; upgrading
 `≥` to `=` needs the *converse* of half (a) — that μ_d-invariance is the only way
-to kill the first `w` power sums — which is the full Lam–Leung/Sivek
-classification and is **not** proved here.
+to kill the first `w` power sums.  That converse is proved on paper for `s = 2^v`
+in `notes/converse_condensate_2power.md` (single-prime Lam–Leung only, not the
+full classification), but is **not** formalized, so `=` is not claimed here.
 
 Standard axioms only.  Not root-wired.
 -/

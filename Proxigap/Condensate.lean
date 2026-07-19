@@ -27,8 +27,9 @@ theorem applies to it directly.
 `j`-subsets ↔ `(j/d)`-subsets of the `s/d` cosets") rather than an arithmetic
 fact, and needs coset-space bookkeeping; it is left as the remaining piece.
 Note also that the *converse* of (a) — that these are the **only** subsets with
-`E_w = 0` in characteristic zero — is the full Lam–Leung/Sivek classification and
-is deliberately **not** claimed.
+`E_w = 0` in characteristic zero — is **not** claimed here.  It is proved on
+paper in `notes/converse_condensate_2power.md` for `s = 2^v`, using only the
+single-prime case of Lam–Leung (`Φ_{2^v} = X^{s/2}+1`); it is not yet formalized.
 
 Standard axioms only.  Imports `Proxigap.Rigidity` for `Ew`; not root-wired.
 -/

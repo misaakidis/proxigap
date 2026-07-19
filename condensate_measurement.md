@@ -125,10 +125,15 @@ it can.
    of the base, via `S ↦ π⁻¹(S)`. The instantiation takes `π : G → G ⧸ ⟨g⟩`,
    fibers = cosets, base size `#G/d` by Lagrange. Brute-forced against the
    formula for all `(s,d,j)`, `s ≤ 16`.
-   So `X(0) ≥ C(s/d₀, j/d₀)` is machine-checked. **§1 claims equality**, and the
-   gap is the *converse* of (a) — that μ_d-invariance is the only way to kill the
-   first `w` power sums, i.e. the full Lam–Leung/Sivek classification. That is
-   what would upgrade "⊆ the fiber" to "= the fiber", and it is not proved.
+   So `X(0) ≥ C(s/d₀, j/d₀)` is machine-checked.
+   **The converse is now proved on paper** — `notes/converse_condensate_2power.md`:
+   for `s = 2^v`, `p_1 = … = p_w = 0` forces μ_d-invariance with `d` the least
+   power of 2 exceeding `w`. So §1's **equality** is established, not just
+   measured. Verified exhaustively through the second induction step (`d = 8`).
+   Correcting an earlier claim of mine here: this needs only the *single-prime*
+   case of Lam–Leung (`Φ_{2^v} = X^{s/2}+1`), which is elementary — **not** the
+   full Lam–Leung/Sivek classification. Being on a 2-power domain is what makes
+   it cheap. Not yet formalized; scope estimate in that note.
 3. **The sharp open statement**, in the form this line leaves it:
    > For w = Θ(s) on the open side, does max over generic z of X_z stay
    > ≤ poly(s)? Equivalently: are the accidental (char-p) power-sum vanishing
