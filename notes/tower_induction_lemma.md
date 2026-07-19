@@ -504,3 +504,71 @@ one is the live question. Candidates, in order of suspicion:
 - That `K` is unbounded. Growth over `16 ≤ s ≤ 128` is not an asymptotic claim,
   and (3) above is a live alternative. `s = 256` is the discriminating run.
 - Any of §11.3's caveats are lifted by this — they all still apply.
+
+## 13. `s = 256` — the growth is LOGARITHMIC, not a power
+
+§12 measured `K ≍ s^0.7` over `s = 16..128` and named `s = 256` the
+discriminating run. It came back:
+
+| `s` | `#p` | `#pos` | med(all) | **med(`K>0`)** | q75(`K>0`) | max |
+|---|---|---|---|---|---|---|
+| 256 | 73 | 63 | 2.08 | **2.21** | 3.55 | 14.22 |
+
+The full conditional-median series, prize band `p ∈ [0.5, 2]s²`:
+
+| `s` | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|
+| med(`K>0`) | 0.35 | 0.82 | 1.07 | 1.75 | 2.21 |
+| `#pos` | 2 | 5 | 16 | 33 | 63 |
+
+### 13.1 The two models
+
+Weighted by `√#pos`:
+
+| model | fit | weighted `R²` |
+|---|---|---|
+| `K ≍ s^a` | `a = 0.53` | 0.9757 |
+| `K ≍ a·log₂ s + b` | `a = 0.503`, `b = −1.81` | **0.9862** |
+
+**The logarithmic model wins**, and the stepwise power-law exponents decide it
+more clearly than the `R²` does: `1.23, 0.38, 0.71, 0.34` across the four steps.
+A genuine power law holds them constant at `0.53`. Logarithmic growth predicts
+them decaying like `a/(K·ln2)` — `0.23` at `s=256` against the observed `0.34`.
+They are decaying.
+
+So §12's headline `s^0.7` was **an artifact of stopping at `s = 128`**, and §12.2
+alternative (3) — pre-asymptotic drift — is the one that survived. Alternatives
+(1) and (2) are not thereby refuted; they were never separated from (3) and are
+now simply not needed.
+
+### 13.2 What that changes
+
+The clean statement is
+
+    K(s)  ≈  ½·log₂ s  −  1.8      (conditional bulk, prize band)
+
+`K` is **unbounded, but only logarithmically**. This is a materially different
+situation from §12.1:
+
+- No constant `K` exists — §12.1's conclusion stands, and `tower_excess_affine_log`
+  with a *constant* `K` still does not close the tower.
+- But the tower has `log₂ s` levels, so a per-level `K ≍ log₂ s` costs a factor
+  `log² s` overall, not a power of `s`. That is a **polylog loss**, and (V) has
+  poly slack (per the `k`-scan strategy correction, commit `b880aa8`). It fits.
+- The right lemma shape is therefore not `K` constant but `K ≤ c·log₂ s`, with
+  `c ≈ 1/2` measured and `c = 1` a comfortable margin.
+
+The max behaves consistently: `0.6, 1.7, 20.5, 5.3, 14.2` — no trend, spikes at
+`s=64` and `s=256`, all under `32`.
+
+### 13.3 Not established
+
+- `c = 1/2`. Five points, `#pos` from `2` to `63`; the `s=16` point (2 primes)
+  carries no weight and dropping it barely moves the fit.
+- That the log model is *right* rather than merely better-fitting than one
+  alternative over `16 ≤ s ≤ 512`. `s = 512` is the next discriminator, and a
+  power with `a ≈ 0.3` is not excluded by this data.
+- Anything about the **max**, which is what a worst-case lemma would consume.
+  `K ≤ 32` is still only unfalsified (§11.2), and the max shows no growth model
+  at all — a spike-driven statistic on ≤ 73 primes per level.
+- All of §11.3 and §12.3 still apply, including the `E_ℂ(s)` heuristic.
