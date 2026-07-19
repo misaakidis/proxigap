@@ -221,3 +221,81 @@ object Layer 1's machinery was built for.
 non-isomorphic for the `η≠0` family. If yes, FKM Prop. 1.1 applies and the
 conditioned-`R_k` lemma follows with conductor-only constants. If no, identify
 the coincidences — they are a finite, explicit list.
+
+---
+
+## 8. The sheaf isomorphism question — CLOSED, positively
+
+*Script: `../experiments/sheaf_isomorphisms.py`. This resolves §7.4's `[OPEN]`.*
+
+### 8.1 The cross-correlation is computable in closed form
+
+    Σ_ν W(η,j₁ν)·conj(W(η,j₂ν))
+      = Σ_ν Σ_{r,r'} e_p(η(r²−r'²))·e_p(ν(j₁r − j₂r'))
+      = p · Σ_{(r,r') : j₁r = j₂r'} e_p(η(r²−r'²)).
+
+With `λ := j₁/j₂` the constraint is `r' = λr`. **Since `μ_n` is a group,
+`λr ∈ μ_n` for some `r ∈ μ_n` ⟺ `λ ∈ μ_n` — all or nothing.** Hence exactly
+three tiers (normalisation `Σ_ν|W(η,ν)|² = p·n`, **S1 confirmed exactly**):
+
+| tier | condition | cross-correlation |
+|---|---|---|
+| 1 | `λ = ±1` | `p·n` — the full norm, **same sheaf** |
+| 2 | `λ ∈ μ_n`, `λ ≠ ±1` | `p·G(η(1−λ²))`, `G(a) = Σ_{r∈μ_n}e_p(ar²)` |
+| 3 | `λ ∉ μ_n` | **exactly `0`** |
+
+**S3 CONFIRMED**: tier 3 is *exactly* zero, not merely small. **S4 CONFIRMED**:
+every tier-2 hit matches the closed form `p·G` to machine precision.
+
+### 8.2 `W` is even in `ν` — a forced, harmless coincidence
+
+`n` is even so `−1 ∈ μ_n`, and `r → −r` gives `W(η,−ν) = W(η,ν)` (**S2
+confirmed**). So `j` and `−j` label the *same* sheaf: the distinct labels are
+`|j|`, not `j`. FKM handles this as a repeated factor.
+
+### 8.3 The verdict — pairwise non-isomorphism holds **unconditionally**
+
+Tier 2 looked like the danger, and it does occur readily (e.g. `p=257, n=16`,
+`(j₁,j₂)=(1,2)`: `ord_{257}(2) = 16`, so `2 ∈ μ_16`). **But tier 2 does not make
+the sheaves isomorphic.** Writing `a = η(1−λ²) ≠ 0` (as `η ≠ 0`, `λ² ≠ 1`), and
+noting `r²` traverses `μ_{n/2}` twice as `r` traverses `μ_n`:
+
+    G(a) = 2·Σ_{s∈μ_{n/2}} e_p(as),   so |G(a)| = n  ⟺  as = 0 ∀s ∈ μ_{n/2},
+
+impossible for `a ≠ 0`. Hence **`|G(a)| < n` strictly**, so
+
+> **For every pair with `|j₁| ≠ |j₂|`, the correlation is strictly below the
+> full norm `p·n`. Isomorphic sheaves would have equal trace functions and
+> correlation exactly `p·n` — including up to a constant twist. So the factors
+> are PAIRWISE NON-ISOMORPHIC, unconditionally in `p`.**
+
+**FKM Prop. 1.1's distinctness hypothesis holds.** This is a proof, not a
+measurement: `|G(a)| < n` for `a ≠ 0` is immediate.
+
+### 8.4 Correction to my own framing
+
+§7.4 and the round-8 script's `S5` framed the risk as *"an explicit finite list
+of exceptional primes where `j₁^n ≡ j₂^n`."* **That was the wrong worry.** Those
+primes exist and are common (any `p` with `ord_p(j₁/j₂) | n`), but they land in
+tier 2, which is *correlated but still non-isomorphic*. The exceptional-prime
+concern is **dissolved**, not resolved by exclusion.
+
+Corrected observed maxima of `|cross|/(p·n)` in tier 2: `0.581` (`p=257`),
+`0.487` (`p=41`) — substantial correlation, uniformly `< 1`.
+
+### 8.5 Status
+
+| step | status |
+|---|---|
+| `Σ_ν|W(η,ν)|² = p·n` | **[THEOREM]**, verified exactly |
+| `W` even in `ν` ⟹ `j ≡ −j` | **[THEOREM]**, verified |
+| three-tier classification, tier 3 exactly `0` | **[THEOREM]**, verified |
+| `|G(a)| < n` for `a ≠ 0` | **[THEOREM]**, immediate |
+| **factors pairwise non-isomorphic** | **[THEOREM]** — §8.3, unconditional |
+| FKM Prop. 1.1 applies to this family | **[DERIV]** — hypothesis now met |
+| conditioned-`R_k` lemma | **[OPEN]** — needs FKM's conclusion assembled |
+
+**What remains** is no longer a hypothesis check but an assembly: run FKM
+Prop. 1.1 on the family `{K(j x)}_{1≤|j|≤2k}` with the conductor bookkeeping,
+and confirm the resulting bound is strong enough for `θ < 1` (§3–4). That is
+the same "write-up, no new math" character as handoff M1.
