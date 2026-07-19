@@ -735,3 +735,110 @@ than §12.4 advertised.
 should now be posed against the mechanism of §13.3 — *prove the excess-transfer
 statement* (the unmodelled excess is preserved across a fold rung to within
 `1+o(1)`) rather than trying to model `R` by `D+N`, which is refuted.
+
+---
+
+## 14. Round 11: the analytic reduction — (b) collapses to ONE quantity
+
+*Script: `../experiments/fold_moment_recursion11.py`. Measurement is over; this
+derives, then verifies.*
+
+### 14.1 The identity
+
+Since `R_κ(w,μ_n) = Σ_{Sol} S(c,c')` and `|Sol| = R_κ(w/2, μ_{n/2})`:
+
+> **`ρ = E_{Sol}[S] / 2^κ`**  — verified exactly, **13/13** (P1).
+
+**The entire recursion is one statement: the mean sign-layer count over the
+even-layer solution set is `≤ (1+o(1))·2^κ`.**
+
+### 14.2 The convex decomposition
+
+Split `Sol` into diagonal (`c'` a rearrangement of `c`) and the rest; let
+`θ = |diag|/|Sol|` and `ω = ⌈w/2⌉`. **Key structural fact**: if `c'` is a
+rearrangement of `c` the representative *multiset* is unchanged, so `D_c` is
+unchanged and `S(c,c') = Σ_v D_c[v]²` — **independent of which rearrangement**.
+Hence
+
+    ρ = θ·(1 + δ_D)  +  (1 − θ)·(2^κ/p^ω)·(1 + δ_N).
+
+**This is a convex combination of exactly the two envelope branches**, and it
+derives in one line everything the ten measurement rounds found:
+
+- `θ → 1` (deep diagonal) ⟹ `ρ → 1` — round 1's tautology;
+- `θ → 0` (deep gas) ⟹ `ρ → 2^κ/p^ω` — round 8's tautology;
+- in between `ρ` lies *between* the branches, so `slack ≤ 1` up to the `δ`s;
+- and it explains why round 10's smooth `D+N` envelope did **worse**: the
+  correct interpolation parameter is `θ`, **the diagonal fraction of `Sol`** —
+  not the relative sizes of `D` and `N`.
+
+### 14.3 The surprise: `δ_D` *is* the diagonal ratio
+
+`δ_D` looked like a new correction. It is not. Measured `E[S|diag]/2^κ` against
+the exact `D-ratio = D(κ,n)/(2^κ D(κ,n/2))`:
+
+| n=16, p=1201 | κ=3 | κ=4 | κ=5 |
+|---|---|---|---|
+| `E[S\|diag]/2^κ` | 1.1044 | 1.2217 | 1.3999 |
+| `D-ratio` | 1.1044 | 1.2217 | 1.3990 |
+
+**Essentially exact.** The diagonal branch of the sign layer reproduces the
+permutation-diagonal ratio — which is *already in the envelope*. At smaller `p`
+there is a small positive residual (`n=32`: `+1.2%` at `p=97`, `+0.6%` at
+`p=353`) from **accidental sign coincidences**, decreasing with `p`.
+
+So `δ_D` is not a new risk; it is the envelope's own diagonal branch, plus an
+`O(1/p)` accident term.
+
+### 14.4 The reduction
+
+Substituting `δ_D = D-ratio − 1 + O(1/p)` and dividing by
+`envelope = max(D-ratio, 2^κ/p^ω)`:
+
+> **`slack ≤ 1 + max(0, δ_N) + O(1/p)`.**
+
+**Everything in (b) now rests on `δ_N` alone** — and `δ_N` is exactly §8.1's
+aggregate bound, in sharp form:
+
+> **OPEN (the whole of (b)): the sign layer equidistributes over the
+> NON-DIAGONAL solutions of the even system —
+> `E[S | non-diagonal] = (1+o(1))·4^κ/p^ω`, i.e. `δ_N = o(1)`.**
+
+This is a Weil-type equidistribution statement about a **degree-1 signed
+object** over an explicit solution set — the shape the corpus's Layer-1
+machinery is built for, and far better posed than "`R ≈ D+N`" (refuted, §13.2).
+
+### 14.5 And `δ_N` is measured favourable
+
+| n,p,κ | δ_N |
+|---|---|
+| 16, 257, 3 | **−1.000** |
+| 16, 1201, 4 | −0.738 |
+| 16, 97, 5 | −0.026 |
+| 32, 97, 4 | −0.057 |
+| 32, 353, 4 | **+0.095** |
+
+**`δ_N ≤ +0.095` across all 13 points, and is negative in 12 of 13.** The sign
+layer *under*-performs annealed on non-diagonal solutions — favourable for (b).
+(`δ_N = −1` means literally *no* off-diagonal even-solution admits a sign
+completion.)
+
+### 14.6 What this changes
+
+The overshoot the whole program chased (`η ≤ 0.13`, §12.4/§13.1) is **not
+mysterious arithmetic**. It is `δ_D` — the diagonal ratio, already accounted —
+plus small-`p` accidental coincidences. The genuinely arithmetic quantity,
+`δ_N`, is empirically ≤ 0.
+
+> **(b)'s risk is not where rounds 3–10 located it.** It is not in the envelope,
+> not in the crossover bookkeeping, and not in `κ/n` drift. It is one
+> equidistribution statement about signed sums over non-diagonal solutions —
+> and that statement is measured favourable everywhere tested.
+
+**Next**: attack `δ_N = o(1)` directly. It is a `±1`-weighted character sum
+over an explicit variety; the natural tool is the same twist-family/Weil
+machinery that closed Layer 1. Two honest caveats before anyone starts: all 13
+points have `κ ≤ 5` and `w = 2`, and §12.3's barrier means the prize regime
+(`w = Θ(n)`) is still not directly observable — so `δ_N`'s favourable sign is
+evidence, not proof, and specifically not evidence *at* the parameters that
+matter.
