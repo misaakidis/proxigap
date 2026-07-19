@@ -63,39 +63,79 @@ Scaling: the coset count is poly — s/3 (m=3), s/4 (m=4), and coset-pair counts
 (m=6: 28, 45, 66 at s=24, 30, 36) — so **Λ_max is poly(s) = poly(n)**, growing
 exactly as the condensate.
 
-## The reduction
+## Pushing (R): the μ_s-symmetry, and what it does and does not give
 
-Combining, the list challenge follows from two statements:
+**Symmetry lemma [THEOREM].** For ζ ∈ μ_s, M ↦ ζM is a bijection on m-subsets of
+μ_s (since ζμ_s = μ_s), and e_j(ζM) = ζ^j e_j(M). Hence E_w(ζM) = ζ⋆z with
+(ζ⋆z)_j := ζ^j z_j, and
 
-> **(R) Rigidity.** For every coefficient block z, X_z ≤ X_0 + O(annealed) — the
-> coset-symmetric block z = 0 (up to a gas fluctuation) maximizes the divisor
-> count. Equivalently: no non-symmetric block is over-represented beyond the
-> annealed gas.
->
-> **(C) Coset count.** X_0 = the number of degree-m unions of μ_d-cosets is
-> exactly enumerable (the Sivek/Lam–Leung coset tower, already in `KKH.lean`),
-> and is poly(n) throughout the interior, reaching n^c only at the boundary.
+  **X_z = X_{ζ⋆z}:  the fiber function is constant on μ_s-orbits of the twisted
+  action ζ⋆z = (ζ^j z_j)_j on 𝔽_p^w.**
 
-(R) is a rigidity/extremal statement about divisors of x^s − 1; (C) is exact
-algebra. Together: **Λ_max = X_0 + O(annealed) = coset count + poly = poly**,
-resolving the list challenge, and — because X_0 is the coset count — the KKH
-threshold is reproduced exactly as the δ where the coset count crosses n^c. The
-KKH counterexamples ARE the coset condensate; this identifies them.
+The block z = 0 is a fixed point; any z with z_1 ≠ 0 has trivial stabilizer
+(ζ·z_1 = z_1 ⟹ ζ = 1), so a generic orbit has size s.
+
+**Average generic fiber = annealed [THEOREM].** Σ_z X_z = C(s,m). The generic
+blocks carry ≈ all of it over ≈ p^w/s orbits of size s, so the average generic
+fiber is C(s,m)/p^w = **A** (annealed). The symmetry pins the *average*, exactly.
+
+**(C) is now a THEOREM, not just "exact algebra."** Coset-invariant divisors of
+degree m = ⋃_{d|gcd(m,s), d>1} {unions of μ_d-cosets} = size-(m/d) subsets of the
+s/d cosets, so by inclusion–exclusion the coset count K obeys
+
+  **K ≤ Σ_{d|gcd(m,s), d>1} C(s/d, m/d) ≤ d(s)·√C(s,m),**
+
+using Vandermonde C(s,m) ≥ C(s/2,m/2)² (so every term ≤ √C(s,m)) — verified
+across arities incl. middle m = s/2 (`experiments/condensate_conjecture.py` +
+direct check). At the boundary p = Θ(s²): √C(s,m) ≤ poly(s)·max(1,A), so
+**K ≤ poly(s)·max(1,A)** — the condensate is provably poly. Its exact value
+(Sivek/Lam–Leung tower, `KKH.lean`) crosses n^c precisely at the KKH threshold.
+
+**The max dichotomy [THEOREM].** Split z by orbit type:
+
+  Λ_max = max( max over symmetric z of X_z,  max over generic z of X_z ).
+
+Symmetric-z fibers are ≤ (coset-invariant divisors) + gas ≤ K + O(annealed) ≤
+poly by (C). So **the symmetric half is proved poly.** What remains is the
+generic half.
+
+## The honest residual: (R) is the generic-gas max, and it is the same √q wall
+
+The one open piece is:
+
+> **(R′) Generic-gas anti-concentration.** max over generic z of X_z ≤
+> poly(s)·max(1,A).
+
+Symmetry helps but does not close it: an X_z = L at a generic z appears on all s
+points of its orbit, contributing s·L² to Σ_z X_z². With the (benign, condensate-
+subtracted) second moment Σ X_z² ≤ poly·A²·p^w, this gives only
+
+  L ≤ √(poly·A²·p^w / s) = A·p^{w/2}/√s · √poly,
+
+the √q wall, improved only by the orbit factor √s — not enough (p^{w/2} ≫ √s).
+So **(R′) is the same second-moment/√q wall as the general kernel**; the rigidity
+reduction *isolates* it (condensate proved poly, average proved annealed, KKH
+threshold pinned) but does **not** dissolve it. Closing (R′) still needs either
+the all-moment ladder (general-w subgroup Vinogradov, [NOT FOUND]) or a genuinely
+new algebraic input on divisors of x^s − 1. Empirically (R′) holds — the generic
+gas max stays poly (Λ_max/max(1,A) ≤ 57 to s = 42) — but that is measurement, not
+proof.
 
 ## Status
 
 - Reformulation (fibers = divisors of x^s − 1 with fixed top coefficients):
-  **[THEOREM, elementary]** (x^s − 1 splits over 𝔽_p since s | p − 1).
-- Condensate = coset-invariant divisors at z = 0: **[THEOREM]** (coset sums
-  vanish; ∏ of a μ_d-coset is x^d − c).
-- Λ_max = X_0 = coset count, zero gas: **[measured EXACT to s = 42, conj in
-  general]** — this is (R)+(C) verified, not yet proved.
-- (R) rigidity: **[open]** — the load-bearing step, now a clean extremal
-  problem: the coefficient-block distribution of divisors of x^s − 1 is
-  maximized (up to annealed) at the coset-symmetric block. (C) coset count:
-  **[exact algebra, in hand]**.
+  **[THEOREM, elementary]**.
+- Condensate = coset-invariant divisors at symmetric blocks: **[THEOREM]**.
+- μ_s-symmetry X_z = X_{ζ⋆z}; average generic fiber = A: **[THEOREM]**.
+- (C) coset count K ≤ d(s)·√C(s,m) ≤ poly(s)·max(1,A): **[THEOREM]** (boundary).
+- Max dichotomy; symmetric half poly: **[THEOREM]**.
+- (R′) generic-gas max ≤ poly·max(1,A): **[open]** — the residual, = the same
+  √q / second-moment wall, isolated but not closed; measured to hold to s = 42.
 
-The list-challenge kernel is thus reduced from "all-moment equidistribution" to
-a single rigidity statement about divisors of x^s − 1, with the extremal
-configuration identified (coset-unions), the gas shown non-concentrating, and
-the count exact. Independent of the MCA track; feeds the LIST challenge only.
+Net honest: pushing (R) proved the symmetry, the annealed average, the poly
+condensate (C), and the max dichotomy — reducing the list-challenge kernel to
+the single, sharply-stated residual (R′), the generic-gas anti-concentration.
+That residual is the same √q wall the whole program keeps hitting; the value
+here is that everything *except* it is now proved, and the KKH threshold is
+pinned to the coset count. Independent of the MCA track; feeds the LIST
+challenge only.
