@@ -43,6 +43,17 @@ scales (P4); the `d = 2` specialization must degenerate to the Salié law
 report as a smooth-domain attack construction, field-uniform (P16). Either
 outcome is a publishable result.*
 
+**A2′. The diagonal-system / Jacobi route (brainstorm round 2).** [may make A2
+executable] `μ_s = (𝔽_p^×)^d` turns (V) into a mean-value statement for
+systems of diagonal equations with exponents `d·{1,…,w}` (identity VERIFIED to
+the integer; `notes/brainstorm_diagonal_jacobi.md` I). Weil's Jacobi-sum
+evaluation then gives `R_k` a closed form, and the twist-isotypic weights
+become Stickelberger/Gross–Koblitz/Adolphson–Sperber **digit computations** —
+potentially reducing A2 to a Sage script (`jacobi_weights_w2.py`) with the
+measured `p^{5/2}` and the Salié `d=2` anomaly as integer-exact checks.
+Gate: lit sweep #14 (strands 1–4) to see what the diagonal-systems and
+Newton-polygon literature already has — NO prior sweep searched this face.
+
 **A3. Propagation `k = w+1 → all k`.** [conditional on A1 or A2]
 Via the identified monodromy group (Deligne equidistribution gives all moments
 at once — P18's leverage), or, failing identification, via the perturbation
@@ -86,6 +97,14 @@ certificates. Independent of A-track progress except A2's audit bit.
 680 authors / MathOverflow / direct mail; `notes/stark_playbook.md` +
 `cover_note.md` STARK reading order are the practitioner-facing surface.
 
+**B6. OOD + rigidity conditional soundness.** [new; brainstorm round 2, III]
+State and prove: *if lists beyond gas reach are deg-≤m-coset-carried
+(rigidity), then STIR/WHIR-style OOD sampling gives full soundness with the
+union bound over the proven-poly condensate only.* Upgrades the detector
+program from passive flagging to a soundness proof conditioned on one named
+conjecture — the cleanest protocol consumption of the rigidity work. Toy-scale
+first (extends B1's framework).
+
 ## Sequencing and dependencies
 
 ```
@@ -98,9 +117,11 @@ B3 (robustness) ── after B2
 B5 ── after A1
 ```
 
-Recommended order of actual work: **B2 → A1 → B1 → B3/A2 in parallel → B4 →
-A3 → A4.** B2 and A1 are days; B1 is a week-scale write-up; A2 is the real
-mathematics and may need the circulated experts.
+Recommended order of actual work: **sweep #14 (gates A2′) → B2 → A1 → B1 →
+A2′/B3 in parallel → B6 → B4 → A3 → A4.** B2 and A1 are days; B1 is a
+week-scale write-up; A2′ (if the sweep confirms the Jacobi/Newton-polygon
+shape) turns A2 from expert-gated mathematics into a script; A2 proper remains
+the fallback if A2′'s decomposition is blocked.
 
 ## Kill / pivot criteria
 
