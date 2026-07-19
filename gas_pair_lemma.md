@@ -368,12 +368,26 @@ of the interior antipodal condensate, and it extends the fold tower: the
 degree-d condensate is the **μ_d-cosets** (∏_A = x^d − const, the maximally
 structured cubics), poly-enumerable for every fixed d.
 
+**And the MAX itself is condensate-driven** (`experiments/boundary_lambdamax.py`,
+exact enumeration at s/√p = 1.00, w=2, all arities m). `Λ_max/max(1,A)` stays
+O(1) across every m (1–28, no blowup), and the extremal fiber is **100%
+μ_d-coset-structured** (e.g. 28/28, 24/24), with the argmax value repeatedly
+`z* = (0,0)` — the maximally-symmetric coset-union value (Σa = Σa² = 0). So the
+max fiber is achieved by the μ_d-coset condensate, not the gas. This upgrades
+the picture from "second moment benign" to the concrete conjecture
+
+  **Λ_max = (μ_d-coset condensate count) + O(annealed gas),**
+
+condensate exactly enumerable (Sivek/Lam–Leung coset tower), which — if proved
+— resolves the list challenge *and* reproduces the KKH threshold as the point
+where the coset count crosses n^c.
+
 **What this does and does not settle.** It settles that the boundary SECOND
-MOMENT (each fixed-d term G_d) is poly — Mudgal's wall was the loose generic
-bound, not the object; a subgroup-aware bound (or exact μ_d-coset subtraction)
-suffices, no new equidistribution needed for any single moment. It does NOT
-close Λ_max at the boundary: the second moment being poly gives only
-Λ_max ≤ √(poly·annealed) (the √q / max-vs-second-moment gap). The genuine
+MOMENT (each fixed-d term G_d) is poly, and that the max is condensate-achieved
+at measured params — Mudgal's wall was the loose generic bound, not the object.
+It does NOT yet PROVE Λ_max ≤ poly at the boundary: proving the max is *always*
+coset-achieved (not just at small s) is the open step, and the second moment
+alone gives only Λ_max ≤ √(poly·annealed) (the √q / max-vs-second-moment gap). The genuine
 frontier is therefore sharpened, not removed — it is the UNIFORM control across
 ALL moments (the ladder), each of whose objects is now known benign with an
 explicit μ_d-coset condensate, not the general-w subgroup Vinogradov bound on
