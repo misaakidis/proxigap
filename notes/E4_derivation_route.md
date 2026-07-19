@@ -214,3 +214,61 @@ not sourced by me.**
 unwritten derivation. It is a three-step chain with two steps exact, the third
 verified numerically and reduced to a single named local computation with a
 located reference — and one cheap route ruled out so nobody retries it.
+
+---
+
+## Addendum 3: step (b) is now SOURCED — Laumon Prop. 2.3.3.1(iii)
+
+*References downloaded to `../refs/`: `laumon_1987_transformation_de_fourier.pdf`
+(Publ. IHÉS 65, via Numdam), `fu_local_fourier_transformations.pdf`
+(arXiv:math/0702436), `FKM_study_in_sums_of_products.pdf`.*
+
+### The stationary-phase decomposition, located
+
+**Laumon, Publ. IHÉS 65 (1987), Proposition 2.3.3.1(iii)** (article p. 161):
+
+> `F'_{η̄_{∞'}} ≃ ⊕_{s∈S} Ind^{G_{∞'}}_{G_{s×_k∞'}}( R^{−1}Φ_{η̄_{∞'}}(pr̄^*(α_1K) ⊗ 𝓛(x.x')[1])_{(s̄,∞̄')} )`
+> `⊕ R^{−1}Φ_{η̄_{∞'}}(pr̄^*(α_1K) ⊗ 𝓛(x.x')[1])_{(∞̄,∞̄')}`
+
+**This is the statement E4(b) needs.** The local monodromy of `FT_ψ(K)` at `∞'`
+decomposes as a direct sum **indexed by `S`, the finite singular points of `K`**,
+plus one term from `x = ∞`.
+
+**Where the `ψ(sx')` twist comes from**: the factor `𝓛(x.x') = L_{ψ(xx')}` in each
+summand, localised at `x = s`. Near `x = s`, `xx' = sx' + (x−s)x'`, so the
+`s`-summand carries `L_{ψ(sx')}` — the Artin–Schreier twist by the **location**
+of the singularity.
+
+**§2.4** (article p. 162) then defines the local Fourier transformations
+`𝔉^{(0,∞')}`, `𝔉^{(∞,0')}`, `𝔉^{(∞,∞')}` used to evaluate each summand, and
+**Fu (arXiv:math/0702436)** computes them explicitly for the relevant class of
+sheaves.
+
+### Applied to our case
+
+`𝓝_j = [2]_*L_{ρ^j(x−1)}` is **tame** with `S = {0, 1}` (finite singularities).
+By 2.3.3.1(iii):
+
+- the `s = 1` summand carries `L_{ψ(1·v)} = L_{ψ(v)}` — **wild, Swan 1**;
+- the `s = 0` summand carries `L_{ψ(0·v)} = 𝟙` — **no wild part**.
+
+So `𝓜_j = FT_ψ(𝓝_j)` has breaks `(1, 0)` at `∞`, and
+**`det 𝓜_j` has wild part `ψ(v)`** — matching the measurement (spread `0.0000`
+at `α = +1`, versus 0.93–1.63 for every alternative).
+
+### Honest scope of this upgrade
+
+| | before | now |
+|---|---|---|
+| tool | guessed ("Laumon §2 or Katz *ESDE* §7") | **located: Laumon Prop. 2.3.3.1(iii), §2.4; Fu for explicit local FTs** |
+| statement | "stated by me, not sourced by me" | **the decomposition over finite singularities is quoted** |
+| the `ψ(sx')` twist | asserted | **derived** from the `𝓛(x.x')` factor localised at `s` — standard, but *my* derivation, not a quotation |
+| rank/multiplicity at `s=1` | asserted | **still to be evaluated** via §2.4 / Fu |
+
+> **Net**: step (b)'s *structural* claim is now sourced to a specific proposition
+> in a downloaded paper. What remains is evaluating the `s = 1` summand's rank
+> (should be 1) via the local FT — a bounded computation with both the framework
+> (Laumon §2.4) and the explicit formulas (Fu) now in `refs/`.
+
+**This removes "the reference is unobtainable" as an obstacle.** E4 is a
+write-up task with all sources in hand.
