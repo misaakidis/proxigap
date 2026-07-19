@@ -170,7 +170,7 @@ inputs are *unproved*, not because there is evidence against any of them.
 | tameness / singular locus of `𝓕^{(i,k)}` | **not determined** |
 | `Swan_∞`, `Swan_0`, max break | **derived** §2b (Laumon/Katz): `Swan_∞ = 0`, `Swan_0 = i`, break `i/(k−i)` |
 | geometric irreducibility (A0(1) analogue) | consistent, not proved |
-| `G_geom ⊇ SL_r` (A2 analogue) | not attempted — ~~and `(2,3)`'s `m₆ ≈ 5` is *evidence against* it off `i = 1`~~; that evidence is **refuted** (`layer1_ik_moments_recheck.md`), `(2,3)` is consistent with big monodromy |
+| `G_geom ⊇ SL_r` (A2 analogue) | not proved — ~~`(2,3)`'s `m₆ ≈ 5` is *evidence against* it~~ **refuted** (`layer1_ik_moments_recheck.md` §5, §8); at `p ≥ 16193` `(2,3)`'s raw moments are `SU(3)` to three digits |
 | no rank-1 twist isomorphism (A0(5) analogue) | not attempted |
 | determinant / selection rule (A0(4) analogue) | not attempted |
 

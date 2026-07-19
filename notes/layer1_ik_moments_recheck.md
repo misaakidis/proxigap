@@ -105,3 +105,49 @@ the sole remaining blocker. The four inputs stay unproved — that is unchanged 
 but nothing now points against them. Corrected in place at four locations in
 `layer1_ik_sheaf_invariants.md` (§2 reading, §2b closing line, ledger row,
 final conclusion).
+
+---
+
+## 8. Independent confirmation at larger primes, and the mechanism `[other track, 2026-07-20]`
+
+*Added from the parallel session, which reached §5's conclusion independently and
+by a different route. Recorded here rather than in a fourth note — this is the
+fourth duplication between the two tracks today.*
+
+**The mechanism, predicted before testing.** The exact second moment gives
+
+    ∑_t |T|² = p[(p−1) + O(g√p)],   g = gcd(k, p−1),   so   m₂ = 1 + O(g/√p),
+
+a ≈ 9% deficit at `p = 1009, g = 3`. If the whole deficit is a uniform rescaling
+`|K| → c|K|` with `c = √m₂`, then `m_{2m}` is depressed by `c^{2m}` — which
+reproduces the observed 7% / 12% / 17% deficits at `m₂ / m₄ / m₆` and predicts
+the `c`-corrected moments sit on `SU(3)` at *every* `p`. This is §3's
+normalisation argument with a derivation attached rather than a ratio.
+
+**Raw moments at larger primes** (`experiments/ik_monodromy_23.py`; targets
+`SU(2) = (1,2,5,14)`, `SU(3) = (1,2,6,23)`):
+
+| `(i,k)` | `p` | `m₂` | `m₄` | `m₆` | `m₈` |
+|---|---|---|---|---|---|
+| (1,2) *calibration* | 32377 | 0.9999 | 2.0000 | 4.997 | 13.97 |
+| (1,3) | 65537 | 1.0000 | 2.0000 | 5.997 | 22.92 |
+| **(2,3)** | **16193** | 0.9999 | 1.999 | **6.004** | **23.13** |
+| **(2,3)** | **65537** | 1.0000 | 1.993 | **5.943** | **22.57** |
+
+At `p ≥ 16193` the `(2,3)` moments land on `SU(3)` **raw** — no normalisation,
+no ratios, no correction. And at `p = 1009` the `c`-correction alone moves the
+row from the `SU(2)` fingerprint to `(2.016, 6.113, 23.17)`, confirming the
+mechanism at the prime where the scare originated.
+
+**Scope — unchanged from §6.** This is stronger *evidence* than the ratio route,
+but it is still moment-matching: it does not prove `G_geom = SL₃`. Frobenius
+moments agreeing with `SU(3)` to three digits is consistent with, and expected
+from, `G_geom = SL₃`; it is not a derivation of it. §6's list of unproved inputs
+stands.
+
+**Process note.** The run carried a mandatory calibration row, and it earned its
+keep immediately: `p = 64753 = 13·17·293` is composite, slipped past the
+`(p−1) % 4 == 0` filter, and produced garbage (calibration `m₆ = 1.07`). The
+`(1,2)` row failed its known values and the run declared itself INVALID — the
+first time that day a harness caught an error rather than the author catching it
+afterwards. A primality assertion is now in the script.
