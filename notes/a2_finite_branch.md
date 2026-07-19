@@ -91,7 +91,14 @@ branch) `G_geom ⊇ SL₂`. ∎
 | A3 `det = L_{ρ^{2j}} ⊗` (`j`-indep. wild) | theorem (A0 E4) |
 | **A0(5) pairwise distinct up to rank-1 twist** | **theorem** (`a0_distinctness_theorem.md`) |
 
-All four are `d`-uniform. What remains for **Layer 1 / (H²)** is only the
+All four are `d`-uniform. **Cross-ref added 2026-07-20 (third track):** the assembly is *already*
+discharged — `M1_gap62_fkm_source_read.md` §10.3/§11 matches every hypothesis of
+FKM Prop. 1.1 and ESDE Prop. 1.8.2 and concludes *"nothing on this list is now
+unobtainable."* The remaining constant `C₀` is now also explicit
+(`notes/layer1_explicit_C0.md`, `C₀ = 4`). What is left of Layer 1 is write-up
+plus the axis terms at general `κ`; Layer 2 is untouched.
+
+What remains for **Layer 1 / (H²)** is only the
 **multi-sheaf FKM Prop 1.1 assembly** — turning the per-sheaf `H²_c`-vanishing
 criterion into the `2κ`-tensor statement via Goursat–Kolchin–Ribet
 (`M1_goursat_2kappa.md §6.2`, `M1_gap62_fkm_source_read.md`), which is a

@@ -88,9 +88,11 @@ to a coset of `∼ d^{2κ−1}` non-paired tuples.
    `d = 28, 62` — far inside the assembler's `16^κ`.
 
 *Remaining write-ups (bounded, none conceptual): the Goursat paragraph for
-`2κ` factors with the involution bookkeeping; the FKM conductor/Betti
-accounting giving an explicit `C_0`; the axis terms at general `κ` (as done
-for `κ = 3`).*
+`2κ` factors with the involution bookkeeping; ~~the FKM conductor/Betti
+accounting giving an explicit `C_0`~~ **— done, `notes/layer1_explicit_C0.md`:
+`C(κ) ≤ 2^{2κ−1}`, so `C₀ = 4`, by Euler–Poincaré on `𝔾_m` (`rank = 4^κ`,
+`Swan_∞ ≤ ½·rank`, `Swan_0 = 0`); `p`-, `j`- and `d`-uniform, and inside the
+`16^κ` budget**; the axis terms at general `κ` (as done for `κ = 3`).*
 
 ## 4. The one remaining statement (the `κ`-uniform mixing ask)
 
