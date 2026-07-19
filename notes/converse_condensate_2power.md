@@ -1,8 +1,8 @@
 # The converse of (a): E_w = 0 forces μ_d-invariance, on 2-power domains
 
-*2026-07-20. Closes the direction that `condensate_measurement.md` §1 asserted
-from measurement: `X(0) = C(s/d₀, j/d₀)` holds as an **equality**, not just a
-lower bound, when `s = 2^v`. Companion to `Proxigap/Condensate.lean` (half (a))
+*2026-07-20. Pins the **condensate** — the characteristic-zero fiber over
+`z = 0` — exactly, when `s = 2^v`. This is *not* the same as
+`condensate_measurement.md` §1's 𝔽_p statement; see the Corollary. Companion to `Proxigap/Condensate.lean` (half (a))
 and `Proxigap/CondensateCount.lean` (half (b)).*
 
 ## Correction to the earlier framing
@@ -72,7 +72,15 @@ So `M` is a disjoint union of `μ_{2e}`-cosets, i.e. `μ_{2^{t+1}}`-invariant. �
 For general `w`: minimality of `d = 2^t` gives `2^{t−1} ≤ w`, so the hypothesis
 `p_1 = … = p_w = 0` contains Claim(t)'s hypothesis. ∎
 
-**Corollary.** For `s = 2^v`, `X(0) = C(s/d₀, j/d₀)` exactly, in both directions.
+**Corollary (char 0).** For `s = 2^v`, the char-0 fiber over `0` — the
+condensate — is exactly `C(s/d₀, j/d₀)`, in both directions.
+
+**Not a corollary: the 𝔽_p statement.** `X(0)` over 𝔽_p counts condensate *plus*
+gas-at-zero. (a)+(b) give `X(0) ≥ C(s/d₀, j/d₀)` in any characteristic; the
+converse is char-0 and does **not** upgrade that to equality. At `(s,j,w) =
+(32,6,2)` the condensate is `0` while `X(0) = 64` (`p=193`) and `32` (`p=449`) —
+p-dependent, pure gas. `condensate_measurement.md` §1's equality is a **measured
+small-λ** statement, not a theorem.
 
 ## Verification
 

@@ -20,7 +20,9 @@ of (K)'s faces) · `open_problem.md` (self-contained statement) ·
 | 2 | There are exactly `C(s/d, j/d)` such `j`-subsets | **[Lean]** `CondensateCount.lean` |
 | 3 | Converse: on `s = 2^v`, `E_w = 0` ⟹ μ_d-invariant, `d` = least 2-power `> w` | **[Lean]** `ConverseBase.lean` + `Converse.lean` |
 | 3b | Converse holds iff `s` is a prime power or squarefree-2-prime; **false** otherwise | **[proved + verified]** counterexample at `s=30` |
-| 4 | Hence `X(0) = C(s/d₀, j/d₀)` exactly, `p`-independent | **[Lean]** (1+2+3), and measured |
+| 4 | Char-0 fiber over `0` is exactly `C(s/d₀, j/d₀)` | **[Lean]** (1+2+3) |
+| 4b | 𝔽_p fiber `X(0) ≥ C(s/d₀, j/d₀)` | **[Lean]** (1+2) |
+| 4c | 𝔽_p fiber `X(0) = C(s/d₀, j/d₀)` (`p`-independent) | **[measured]** at small λ; *false* in general — see `(32,6,2)` |
 | 5 | Condensate = locators `f(X) = h(X^d)` = pullbacks along the FRI fold | **[proved]** trivial restatement |
 | 6 | At fixed `w`, gas tracks the annealed prediction (0.96–1.07) | **[measured]** |
 | 7 | At fixed `j`, gas max stays below the condensate, gap widens | **[measured]**, pre-registered |

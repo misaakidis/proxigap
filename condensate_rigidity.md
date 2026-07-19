@@ -34,11 +34,14 @@ is a union of μ_d-cosets. Two facts:
    fold-tower condensate of `fold_axis_synthesis.md`, one algebraic layer per d.
    **[LEAN] (2026-07-20)** `Proxigap/Condensate.lean`, `Ew_eq_zero_of_lt_orderOf`.
    The count is `Proxigap/CondensateCount.lean`, and on 2-power domains the
-   *converse* holds too (`Proxigap/Converse.lean`) — so the `z = 0` fiber is
-   **exactly** `C(s/d₀, j/d₀)`, not merely at least. See
+   *converse* holds too (`Proxigap/Converse.lean`, **characteristic 0**) — so the
+   *condensate* is exactly `C(s/d₀, j/d₀)`. Over 𝔽_p this yields only
+   `X_0 ≥ C(s/d₀, j/d₀)`; equality needs "no gas at `z = 0`", which is measured at
+   small λ and **false in general** (at `(32,6,2)` the condensate is `0` but
+   `X_0` is `64`/`32` depending on `p`). See
    `notes/converse_condensate_2power.md`; the converse is **false** for general
    `s` (counterexample at `s = 30`), which is why the 2-power domain matters.
-   *This settles the `z = 0` fiber only — `Λ_max = X_0` remains [conj] below.*
+   *This bounds the `z = 0` fiber only — `Λ_max = X_0` remains [conj] below.*
 2. **∏ of a μ_d-coset is x^d − c** (since ∏_{a∈ζμ_d}(x−a) = x^d − ζ^d): the
    maximally structured, level-set-saturating cubics/polynomials.
 

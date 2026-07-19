@@ -134,8 +134,12 @@ it can.
    case of Lam–Leung (`Φ_{2^v} = X^{s/2}+1`), which is elementary — **not** the
    full Lam–Leung/Sivek classification. Being on a 2-power domain is what makes
    it cheap. **Now formalized**: `Proxigap/Converse.lean`, standard 3 axioms,
-   0 `sorry`. So §1's equality is machine-checked end to end on 2-power domains.
-   It is *false* for general `s` (counterexample at `s = 30`); see the note.
+   0 `sorry`. It is *false* for general `s` (counterexample at `s = 30`).
+   **But note the characteristic.** The converse is char-0, so what is now exact
+   is the **condensate** — the char-0 fiber. Over 𝔽_p, (a)+(b) give only
+   `X(0) ≥ C(s/d₀, j/d₀)`; §1's *equality* additionally needs "no gas at `z = 0`",
+   which is measured at small λ and **false in general** — see the `(32,6,2)` rows,
+   where the condensate is `0` but `X(0)` is `64`/`32` depending on `p`.
 3. **The sharp open statement**, in the form this line leaves it:
    > For w = Θ(s) on the open side, does max over generic z of X_z stay
    > ≤ poly(s)? Equivalently: are the accidental (char-p) power-sum vanishing

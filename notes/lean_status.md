@@ -114,9 +114,17 @@ Uniform quantitative max-fiber control beyond the condensate, in the hard regime
 
 The structural half of the two-fluid split. On `μ_s` the fiber of `E_w` over
 `z = 0` is the set of `μ_{d₀}`-invariant subsets, `d₀` = least divisor of
-`gcd(j,s)` exceeding `w`, and `X(0) = C(s/d₀, j/d₀)`, independent of `p`.
-`condensate_measurement.md` §1 established this by measurement; it is now a
-theorem in all three parts. Equivalently (locator form) the condensate is
+`gcd(j,s)` exceeding `w`, of size `C(s/d₀, j/d₀)`.
+
+> **Read the characteristic carefully.** The converse is a **characteristic-zero**
+> theorem (`[CharZero K]`). It pins the fiber of the char-0 vanishing condition —
+> i.e. the *condensate* — exactly. The **𝔽_p** fiber count `X(0)` is
+> condensate + gas-at-zero, so (a)+(b) give only `X(0) ≥ C(s/d₀, j/d₀)` over 𝔽_p.
+> Equality needs "no accidental subset lands at `z = 0`", which is **not proved**
+> and is **false in general**: at `(s,j,w) = (32,6,2)` the condensate is `0` while
+> `X(0)` is `64` at `p=193` and `32` at `p=449` — p-dependent, pure gas.
+> `condensate_measurement.md` §1's `X(0) = C(s/d₀,j/d₀)` remains a **measured**
+> small-λ statement, not a theorem. Equivalently (locator form) the condensate is
 `{f | f(X) = h(X^d)}` — the **pullbacks along the `t`-fold FRI fold**.
 
 | Object | Lean (`Proxigap/…`) | Status |
@@ -126,7 +134,9 @@ theorem in all three parts. Equivalently (locator form) the condensate is
 | (b) general form: fibers of size `d` ⟹ saturated `j`-sets ↔ `(j/d)`-sets of base | `CondCount.card_saturated` | [LEAN] isolated |
 | base lemma: Lam–Leung at the prime 2 | `Converse.vanishing_iff`, `…neg_mem_of_sum_eq_zero` | [LEAN] `ConverseBase.lean` |
 | converse: `p_1..p_w = 0` ⟹ `μ_{2^T}`-invariant (`s = 2^v`) | `Converse.converse` | [LEAN] isolated |
-| **hence `X(0) = C(s/d₀, j/d₀)` exactly, on 2-power domains** | (a)+(b)+converse | **[LEAN]** |
+| **char-0 fiber over `0` is exactly `C(s/d₀, j/d₀)`, on 2-power domains** | (a)+(b)+converse | **[LEAN]** |
+| 𝔽_p fiber: `X(0) ≥ C(s/d₀, j/d₀)` | (a)+(b), any characteristic | **[LEAN]** |
+| 𝔽_p fiber: `X(0) = C(s/d₀, j/d₀)` | needs "no gas at `z=0`" | **[OPEN]**, and *false* in general |
 
 Notes that matter for reading these:
 

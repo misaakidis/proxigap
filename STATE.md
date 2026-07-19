@@ -8,9 +8,11 @@ what to do next" note. 2026-07-19.*
 
 1. **Reduction + interior: proved, machine-checked** (Lean, std axioms): MCA ⇒ list
    kernel (audited to 680); interior bound `Λ_max ≤ A + C(w√p+m−1,m)` (Weil+Newton).
-   *(2026-07-20)* **The condensate is now exact and machine-checked too**:
-   `X(0) = C(s/d₀, j/d₀)` on 2-power domains — halves (a), (b) and the converse all
-   in Lean (`lean_status.md` §E, `condensate_findings.md`). It does **not** narrow
+   *(2026-07-20)* **The condensate is now exact and machine-checked** (char 0):
+   `C(s/d₀, j/d₀)` on 2-power domains — halves (a), (b) and the converse all in
+   Lean (`lean_status.md` §E, `condensate_findings.md`). Over 𝔽_p this gives
+   `X(0) ≥ C(s/d₀,j/d₀)`; the *equality* of `condensate_measurement.md` §1 stays
+   measured, not proved. It does **not** narrow
    the open problem: at `w = Θ(s)` the condensate is `O(1)` and `Λ_max` is set
    entirely by the gas.
 2. **The `√q` wall was the *assembler*, not the arithmetic.** Cauchy–Schwarz loses

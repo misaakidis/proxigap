@@ -41,8 +41,9 @@ honest verdict (below).
 - **Condensate is poly:** the coset tower has `≤ d(s)·√C(s,m) = poly·max(1,A)`
   members; for `s = 2^v` it is *exactly* the Sivek antipodal tower. Vandermonde
   core Lean: `Rigidity.choose_sq_le`. **(2026-07-20)** The condensate is now
-  pinned exactly: `X(0) = C(s/d₀, j/d₀)`, machine-checked in both directions on
-  2-power domains — `Proxigap/{Condensate, CondensateCount, ConverseBase,
+  pinned exactly (in **characteristic 0**): the condensate is `C(s/d₀, j/d₀)`,
+  machine-checked in both directions on 2-power domains; over 𝔽_p this yields
+  `X(0) ≥ C(s/d₀, j/d₀)`, with equality measured but unproved — `Proxigap/{Condensate, CondensateCount, ConverseBase,
   Converse}.lean`; see `condensate_findings.md`. Note this does **not** move (K):
   at `w = Θ(s)` the condensate is `O(1)` and `Λ_max` is set entirely by the gas.
 - **Collision-separation = min distance:** two colliding m-subsets differ in
