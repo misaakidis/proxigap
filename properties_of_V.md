@@ -54,55 +54,123 @@ that (V) is the right object, not a method artifact.
    sum — which is *why* it is a monodromy statement and not an estimate, and why no
    single-sum bound of any flavor (power-sum, energy, Weil–Deligne) can reach it.
 
+4. **Torus selection rule; the diagonal is twist-pairing resonance.** Simultaneous
+   scaling acts on the matching variety, so the joint twist correlations vanish
+   unless `Σj ≡ Σj′ (mod d)` — an exact symmetry cutting the tuple space by `d`.
+   Within it, the diagonal `D_k` is *exactly* the pairing resonances: at `k ≤ w`
+   the fourth-order formula (pairings − sum-resonance) assembles `R₂ = 2s²−s` on
+   the nose (`monodromy_w2_execution.md §2–3`, verified to 1e−12). The condensate
+   has an exact representation in the twist calculus, not just an asymptotic one.
+
+5. **The resonant family is depth-collapse-degenerate.** Every word in a deg-≤m
+   polynomial coset — by the locator correspondence, every extremal fiber word of
+   every sector — has depth-`⌈log₂(w+1)⌉` fold variance **exactly zero**: after
+   that many folds the surviving cross-terms drop below the level code degree and
+   are absorbed (`direction_condensate_certified_fri.md`, iteration 4; verified
+   exact for even/quarter/mixed words at two primes, generic words strictly
+   positive). The carriers of (V)'s resonant part are *exactly* fold-tower-visible
+   — the dual, detection-side face of the fold-invariance of the condensate.
+
+6. **The ℓ∞ face transfers to RS lists losslessly.** The locator correspondence
+   `f = −S_z` maps each fiber member to a codeword agreeing on exactly that
+   subset: `L = X_z` with equality, measured on the nose (6=6, 15=15, 22=22 at
+   `s/√p = 1.00`, `fiber_word_visibility.py`). (V)'s ℓ∞ consequences hit the list
+   grand challenge with no slack in either direction.
+
 ## Quantitative properties [MEASURED]
 
 *(All corroborated independently in `experiments/verify_monodromy_w2_crosscheck.py`
 and `monodromy_exponent_*.py`; `experiments/subgroup_vinogradov.py`,
 `gaussian_law.py`.)*
 
-4. **Tight, with the right constant.** `R_k = D_k + N_k` to ~1% across `k`; `P/√s`
+7. **Tight, with the right constant.** `R_k = D_k + N_k` to ~1% across `k`; `P/√s`
    is a standard complex Gaussian (excess kurtosis ≈ 0, `R_k/s^k → k!`). (V) holds
    *tightly* — the "structured code = random code" (Katz) signature. It is not a
    slack inequality with room to spare; the poly is `O(1)`.
 
-5. **One √ below Weil at the first stratum.** The generic (`d ≥ 3`) `k = w+1 = 3`
+8. **One √ below Weil at the first stratum.** The generic (`d ≥ 3`) `k = w+1 = 3`
    cohomological weight sits at `~p^{5/2}` — strictly between naive `p²` and
    pointwise-Weil `p³`. One genuine square root of cancellation, real and
    measurable. (Log-log regression: `d=3` rms slope `2.34 → 2.52` toward `5/2` as
    `p` grows; paired class `4.05 ≈ 4`, validating the method.)
 
-6. **Twist-order-sensitive; the quadratic twist is degenerate.** `d = 2` (Legendre
+9. **Twist-order-sensitive; the quadratic twist is degenerate.** `d = 2` (Legendre
    → **Salié** sums) has *smaller* monodromy and *extra* cancellation
    (`~p^{1.7}`, erratic), not the generic `p^{5/2}`. So (V)'s generic law needs
    `d ≥ 3`; the quadratic case must be excluded from any generic fit. (V) is **not
    uniform in the twist order.**
 
-7. **Dense-supported.** At the prize shape `s ≈ √p`, ~93–97% of `R_k − N_k` lives on
-   the dense stratum (all `ξ_j ≠ 0`), flat in `k ≤ 6`; sparse/fold strata are
-   cheaply priceable (OSV). So (V) cannot be reduced to the fold/sparse structure —
-   the hard part is the generic dense sum.
+10. **Dense-supported.** At the prize shape `s ≈ √p`, ~93–97% of `R_k − N_k` lives
+    on the dense stratum (all `ξ_j ≠ 0`), flat in `k ≤ 6`; sparse/fold strata are
+    cheaply priceable (OSV). So (V) cannot be reduced to the fold/sparse structure —
+    the hard part is the generic dense sum.
+
+11. **The deviation from joint independence is a perturbation, not a bulk effect.**
+    The non-paired sum-resonant twist tuples — the first objects orthogonality
+    cannot compute — contribute only 2–5% of `R₃` at toys. (V) is quantitatively
+    the statement that this perturbation never grows.
+
+12. **Sector anatomy of the diagonal's ℓ∞ shadow.** The argmax fiber is NOT
+    always `X_{(0,0)}`: at `v₂(p−1)`-rich primes the quarter (`{a, ia}`, killing
+    `p₂` pairwise) and mixed sectors out-count the even sector (22 vs `X₀ = 15`
+    at n=24, in both the `A>1` and `A<1` regimes; `tower_detector.py`). "Argmax =
+    largest structured sector," `v₂`-gated — the condensate that (V) must
+    subtract has anatomy beyond the even/Lam–Leung part, but ALL sectors share
+    the deg-≤m coset form (hence property 5 catches them uniformly).
+
+13. **Regime dichotomy for the ℓ∞ consequence.** Fibers threaten lists only in
+    the condensate regime `A ≲ 1`. At `A > 1` the gas dominates: adversarial
+    search reaches within 2× of the extremal fiber word with fully generic fold
+    statistics, and annealed pricing covers everything
+    (`fiber_word_visibility.py`, n=24/𝔽₅₇₇). (V)'s ℓ∞ bite — and the need for
+    any detector — is exactly the `A ≲ 1` side, which is where the deployed
+    AMBER band sits.
 
 ## Meta properties [ARGUED]
 
-8. **Factorization-blind energy, factorization-sensitive condensate.** The energies
+14. **Factorization-blind energy, factorization-sensitive condensate.** The energies
    and the Halász assembler depend only on `|μ_s|` (blind to how `s` factors), but
    the diagonal/condensate `D_k` it must subtract is factorization-dependent
    (odd-prime `μ_q` cosets give cheap joint vanishing). Consequence: factorization-
    blind tools alone cannot be the whole proof — the 2-power / Lam–Leung–Sivek
    structure must enter through `D_k`, not through the analytic assembler.
 
-9. **Universal wall.** (V) is not only the prize (`w = Θ(s)`) residual — it is also
-   the floor on sharpening the fixed-`w` bound. The `~s²` gap between the proved
-   fixed-`w` bound and the annealed truth (`fixed_w_constants.md`) is the *same*
-   object: the near-maximal-`ξ` count = low-height dual codewords = `μ_d`-coset
-   condensate = higher `R_k` (`k > w`). So (V) obstructs *every* improvement at
-   *every* `w` — one wall, not a family of separate hard cases.
+15. **Universal wall.** (V) is not only the prize (`w = Θ(s)`) residual — it is
+    also the floor on sharpening the fixed-`w` bound. The `~s²` gap between the
+    proved fixed-`w` bound and the annealed truth (`fixed_w_constants.md`) is the
+    *same* object: the near-maximal-`ξ` count = low-height dual codewords =
+    `μ_d`-coset condensate = higher `R_k` (`k > w`). So (V) obstructs *every*
+    improvement at *every* `w` — one wall, not a family of separate hard cases.
 
-10. **Falsifiable and located.** (V) is no longer "[NOT FOUND] accidental count." It
-    is a specific finite observable — the `k = w+1` twist-isotypic `H_c` weights —
-    with a sharp criterion: **if any component sits at `p³` (not `p^{5/2}`), (V)
-    fails and there is an accidental family.** A decidable computation, which is the
-    content of "located."
+16. **Falsifiable and located.** (V) is no longer "[NOT FOUND] accidental count."
+    It is a specific finite observable — the `k = w+1` twist-isotypic `H_c`
+    weights — with a sharp criterion: **if any component sits at `p³` (not
+    `p^{5/2}`), (V) fails and there is an accidental family.** A decidable
+    computation, which is the content of "located." Because monodromy is a
+    property of the family (not of one `p`), this doubles as a **field-uniform
+    security audit**: either outcome — certificate or exhibited accidental
+    family — is protocol-relevant.
+
+17. **The protocol face is strictly weaker than (V).** Per-round FRI consumes
+    the *average-over-challenge* face — proven (B8 + rung identity) — plus the
+    condensate, which is enumerable (Sivek tower) AND depth-collapse-visible
+    (property 5, at zero query cost since the verifier can fold opened antipodal
+    pairs at self-chosen challenges). (V) proper — the worst-case ℓ∞ face — is
+    needed for the list grand challenge; deployed soundness can be *engineered
+    around it* (`notes/direction_condensate_certified_fri.md`). The residual for
+    the protocol route is the moderate-persistence middle band, sandwiched
+    between two proven wings.
+
+18. **Larsen leverage: jointness is the only gap.** The moment inputs a
+    big-monodromy classification needs are already in hand — `M₄ → 2` measured
+    tightly, `R₂` machine-checked. If `P` were the trace of a single local
+    system, Larsen's alternative would convert that one moment into big
+    monodromy, hence ALL moments, closing (V) without per-`k` work. The entire
+    remaining difficulty is that the monodromy is *distributed* across the twist
+    family `{T_j}` (property 2): what is missing is a **joint Larsen
+    alternative** for an interference family — one theorem-shape, not a ladder
+    of estimates. The `d = 2`/Salié degeneracy (property 9) matching the known
+    sheaf classification is end-to-end evidence that this dictionary is correct.
 
 ## One-line characterization
 
@@ -112,8 +180,14 @@ cancellation-deficit** beyond the diagonal at any order. The research shows it i
 *elementary below `k=w+1`*, *tight and one-√-below-Weil at the first stratum*,
 *interference-driven*, *dense-supported*, *degenerate for quadratic twists*, and the
 **single wall** behind both the prize and every constant that cannot be sharpened.
-What remains is a posed Katz-monodromy computation with a numerical falsification
-test — not an amorphous conjecture.
+Its resonant carriers are *exactly enumerable and exactly fold-tower-detectable*
+(depth collapse), its ℓ∞ face transfers to RS lists *losslessly*, its bite is
+confined to the *condensate regime `A ≲ 1`* — and the protocol face deployed FRI
+consumes is *strictly weaker* and largely proven. What remains is a posed
+Katz-monodromy computation — sharpest form: a **joint Larsen alternative for the
+twist family** — with a numerical falsification test that doubles as a
+field-uniform security audit. Not an amorphous conjecture. Operative plan:
+[`plan_V.md`](plan_V.md).
 
 ## Status of the properties
 
@@ -122,10 +196,18 @@ test — not an amorphous conjecture.
 | 1 | localized to `k=w+1` (diagonal-exact `k≤w`) | **[PROVED]**, Lean at `k=2` |
 | 2 | twist interference, `T_0` rank 1 | **[PROVED]** (orthogonality) |
 | 3 | `√q` wall = RH exponent | **[PROVED]** (dimension count) |
-| 4 | tight, `O(1)` constant, Gaussian law | [MEASURED] |
-| 5 | first stratum `~p^{5/2}` (generic) | [MEASURED], cross-checked |
-| 6 | quadratic twist (`d=2`) degenerate | [MEASURED], cross-checked |
-| 7 | dense-supported | [MEASURED] |
-| 8 | blind energy / sensitive condensate | [ARGUED] |
-| 9 | universal wall (prize = fixed-`w` floor) | [ARGUED] |
-| 10 | falsifiable & located | [ARGUED] / by construction |
+| 4 | torus selection rule; diagonal = pairing resonance | **[PROVED]**, verified 1e−12 |
+| 5 | resonant family depth-collapse-degenerate | **[PROVED]** (elementary), verified exact |
+| 6 | ℓ∞ ⇄ RS-list transfer lossless (`L = X_z`) | **[PROVED]** + [MEASURED] exact |
+| 7 | tight, `O(1)` constant, Gaussian law | [MEASURED] |
+| 8 | first stratum `~p^{5/2}` (generic) | [MEASURED], cross-checked |
+| 9 | quadratic twist (`d=2`) degenerate | [MEASURED], cross-checked |
+| 10 | dense-supported | [MEASURED] |
+| 11 | joint-independence deviation ≤ 5% of `R₃` | [MEASURED] |
+| 12 | sector anatomy: argmax = largest structured sector, `v₂`-gated | [MEASURED] |
+| 13 | ℓ∞ bite confined to `A ≲ 1` (two-fluid scoping) | [MEASURED] |
+| 14 | blind energy / sensitive condensate | [ARGUED] |
+| 15 | universal wall (prize = fixed-`w` floor) | [ARGUED] |
+| 16 | falsifiable & located; audit-dual | [ARGUED] / by construction |
+| 17 | protocol face strictly weaker than (V) | [ARGUED], wings [PROVED] |
+| 18 | Larsen leverage: jointness is the only gap | [ARGUED] |
