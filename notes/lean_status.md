@@ -10,9 +10,16 @@ never a proof — they do not upgrade a tag.*
 
 ## Legend and scope
 
-- **[LEAN]** machine-checked, standard axioms, builds. Axiom profile spot-checked
-  this session via `#print axioms` for every module in the "fixed-`w` / rigidity"
-  block below.
+- **[LEAN]** machine-checked, builds. The **abstract** reduction/list/fixed-`w`
+  theorems carry only the standard three axioms (`propext, Classical.choice,
+  Quot.sound`) — `#print axioms`-verified this session for every module in the
+  fixed-`w`/rigidity block, and spot-checked on the spine (`depth_collapse`,
+  `sum_listCount`, `EnergyDomain.ne_zero`). **Exception (honest):** the *concrete
+  per-field certificates* (`Cartography.rung4/8/16`, `Instances.F97`,
+  `Instances.KoalaBear`) discharge finite checks by `native_decide`, which adds
+  compiler-trust axioms (`…_native.native_decide.ax_*`, i.e. `Lean.ofReduceBool`-
+  style) beyond the three. The abstract theorems do **not** depend on these — see
+  the integrity audit below.
 - **[PAPER]** proved on paper (in the notes), not in Lean — usually because it is
   real analysis (cos/exp/Markov, character sums) or a cited external theorem
   (Weil, Deligne) out of scope for the current mathlib surface.
@@ -104,3 +111,22 @@ above Johnson on the smooth domain, is settled.
   checked import closure — no orphan files. (Newton + Vieta + ℂ are the marginal
   imports; they fit.)
 - `lean_definitions_audit.md` records the def-level faithfulness check vs the PDF.
+
+## Integrity audit (2026-07-19, library-wide)
+
+Grep over all `Proxigap/*.lean`:
+
+- **`sorry` / `admit` / `axiom` declarations: none** (the one `sorry` hit is the
+  string "zero `sorry`" in an `EnergyIdentity` docstring).
+- **`native_decide`: used only in the concrete finite-field certificates** —
+  `Cartography` (generator-tower `rung4/8/16`) and `Instances.F97 / KoalaBear`
+  (`L_card`, `G_card`, `fiber_two_to_one`, …). `#print axioms Cartography.rung4`
+  confirms it carries `native_decide.ax_*` (compiler trust); these are legitimate
+  decidable finite checks, but they are **not** the standard three axioms and are
+  the repo's only trust surface beyond the kernel.
+- **The abstract results do not touch it.** The reduction spine (`depth_collapse`,
+  `mcaErrorLE_of_lineKernel_sharp`, the B-regimes), the list identities
+  (`sum_listCount`, `EnergyDomain.*`), and the entire fixed-`w`/rigidity block are
+  standard-three-axiom (`#print axioms`-verified). So "machine-checked on the
+  standard axioms" is true for every mathematical claim in §§A–C; only the
+  per-field *instantiation* certificates add `native_decide`.
