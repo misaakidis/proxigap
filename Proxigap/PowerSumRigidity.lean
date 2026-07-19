@@ -36,8 +36,13 @@ open Finset MvPolynomial
 variable {F : Type*} [Field F]
 
 /-- Evaluating the power-sum `MvPolynomial` at concrete points is the concrete
-power sum `∑ᵢ (f i)ᵏ`. -/
-theorem aeval_psum {σ : Type*} [Fintype σ] (f : σ → F) (i : ℕ) :
+power sum `∑ᵢ (f i)ᵏ`.
+
+Named `aeval_psum_field` (not `aeval_psum`) because `Proxigap.aeval_psum` is
+already taken by the ℂ-specific helper in `Proxigap.NewtonBridge` (the interior
+bound's Newton chain); sharing the name makes the two modules mutually
+un-importable, which silently blocks wiring this module into the root. -/
+theorem aeval_psum_field {σ : Type*} [Fintype σ] (f : σ → F) (i : ℕ) :
     (aeval f) (psum σ F i) = ∑ a, (f a) ^ i := by
   simp only [MvPolynomial.psum, map_sum, map_pow, aeval_X]
 
@@ -50,7 +55,7 @@ theorem newton_multiset {σ : Type*} [Fintype σ] (f : σ → F) (k : ℕ) :
           (-1) ^ a.1 * (Multiset.map f univ.val).esymm a.1 * (∑ i, (f i) ^ a.2) := by
   have h := congrArg (fun p => (aeval f) p) (MvPolynomial.mul_esymm_eq_sum σ F k)
   simpa only [map_mul, map_natCast, map_pow, map_neg, map_one, map_sum,
-    MvPolynomial.aeval_esymm_eq_multiset_esymm, aeval_psum] using h
+    MvPolynomial.aeval_esymm_eq_multiset_esymm, aeval_psum_field] using h
 
 /-- **`w` power sums determine the elementary symmetric functions.**  If `1,…,w`
 are invertible in `F` and two `w`-point families have equal power sums up to order
