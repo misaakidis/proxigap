@@ -132,7 +132,18 @@ travel: protocol papers consume `|Λ(C,δ)|` and `ε_mca` as **black-box inputs*
 Any above-Johnson list bound we prove **feeds their parameter slots**; we are
 upstream, and there is no conflict.
 
-## 5. One dictionary question the next session should settle
+## 5. [SETTLED — see `dictionary_m_w_delta_rho.md`] The dictionary question
+
+**Resolved, and my guess was wrong.** `core_object.md` gives `w = m − k`, not
+`w = n − k`. Hence `κ ≤ w ⟺ k ≤ 0`: **Newton triviality never bites**, and the
+"high rate `δ < ρ`" speculation below is **WITHDRAWN**. The correct dictionary is
+`m = κ = (1−δ)n` and `w/n = capacity − δ` (the gap to capacity). Bonus: the
+diagonal/gas crossover sits at `capacity − δ_× = ρ(1−ln ρ)/ln q`, which
+reproduces the conjectured reserve `H₂(ρ)/log₂ q` to within 2% at ρ = 1/8.
+
+*Original (wrong) text retained below for the record:*
+
+## 5-bis. One dictionary question the next session should settle
 
 Newton triviality bites at `κ ≤ w`. If `κ = m` (agreement size) and `w = n−k`,
 then `κ ≤ w ⟺ δ ≥ ρ` — which would place all of (V)'s content at **`δ < ρ`,
