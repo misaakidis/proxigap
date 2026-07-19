@@ -231,4 +231,121 @@ theorem tower_excess_affine_poly {E : ℕ → ℝ} {C B A : ℝ} {d : ℕ}
     _ = C ^ v * (B + A * v) := by ring
     _ ≤ ((2 : ℝ) ^ v) ^ d * (B + A * v) := mul_le_mul_of_nonneg_right hCv hBA
 
+/-! ### The inhomogeneous term is LEVEL-DEPENDENT, and that changes the answer
+
+`tower_excess_affine_log` takes a single constant `A`.  In the application
+`A` is `K·(64/p)·E_ℂ(s/2)`, and **neither factor is level-independent**:
+
+* `K` grows, measured as `≈ ½·log₂ s` (`notes/tower_induction_lemma.md` §13);
+* `E_ℂ(s)` grows *geometrically*, by a factor `8.6-9.3` per level
+  (`E_ℂ(2^i)` for `i = 2..8`: `400, 5120, 50560, 446720, 3865600, 34019840,
+  314798080`), i.e. `≍ s^3.1`.
+
+§13.2 of that note asserted "a per-level `K ≍ log₂ s` over `log₂ s` levels costs
+a factor `log² s`".  **That is wrong**, and writing the sum down is what shows
+it: the `log²` arithmetic silently treats `A` as level-independent, so that
+`v` levels each contribute `≍ v`.  They do not.  With `E_ℂ` growing by `≍ 9` per
+level, `∑_{i<v} A i` is dominated by its **top term**, and the geometric tail
+contributes only a constant factor.  The `log` enters exactly once — through `K`
+at the top level — not once per level.
+
+The three theorems below make that precise.
+
+**But see the caveat on `tower_excess_top_dominated`.**  Top-domination is not
+the good news it looks like: `K` is calibrated as `excess_v·p/(64·E_ℂ)`, i.e.
+with the *whole* left-hand side in its numerator, so `A v` is `excess` at level
+`v` itself.  The accumulated bound then reproduces the top-level excess and
+asserts nothing new.  `notes/tower_induction_lemma.md` §14 measures why this is
+not a calibration artifact that a redefinition could fix: the homogeneous
+channel carries a median share of **exactly `0`** of the excess (max `0.6%`), so
+the recursion transports essentially nothing between levels.  The theorems below
+are correct; what they are applied to is, as currently set up, empty. -/
+
+/-- **Affine tower bound with a level-dependent inhomogeneous term.**  The
+honest generalisation of `tower_excess_affine_log`: with rate `C ≤ 1`, the
+accumulated cost is exactly `∑_{i<v} A i`, whatever `A` does. -/
+theorem tower_excess_affine_var {E A : ℕ → ℝ} {C B : ℝ}
+    (hC0 : 0 ≤ C) (hC1 : C ≤ 1) (hA : ∀ i, 0 ≤ A i) (hB : 0 ≤ B)
+    (hbase : E 0 ≤ B) (hstep : ∀ v, E (v + 1) ≤ C * E v + A v) (v : ℕ) :
+    E v ≤ B + ∑ i ∈ range v, A i := by
+  induction v with
+  | zero => simpa using hbase
+  | succ n ih =>
+    have hnn : 0 ≤ B + ∑ i ∈ range n, A i :=
+      add_nonneg hB (Finset.sum_nonneg fun i _ => hA i)
+    have hCle : C * E n ≤ B + ∑ i ∈ range n, A i := by
+      calc C * E n ≤ C * (B + ∑ i ∈ range n, A i) := mul_le_mul_of_nonneg_left ih hC0
+        _ ≤ 1 * (B + ∑ i ∈ range n, A i) := mul_le_mul_of_nonneg_right hC1 hnn
+        _ = B + ∑ i ∈ range n, A i := one_mul _
+    calc E (n + 1) ≤ C * E n + A n := hstep n
+      _ ≤ (B + ∑ i ∈ range n, A i) + A n := by linarith
+      _ = B + ∑ i ∈ range (n + 1), A i := by rw [Finset.sum_range_succ]; ring
+
+/-- A geometric series in `[0,1)` is bounded by `1/(1-r)`. -/
+theorem geom_sum_le_inv_one_sub {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (n : ℕ) :
+    ∑ i ∈ range n, r ^ i ≤ 1 / (1 - r) := by
+  have hne : r ≠ 1 := ne_of_lt hr1
+  have hpos : 0 < 1 - r := by linarith
+  have h1 : r - 1 ≠ 0 := sub_ne_zero.mpr hne
+  have h2 : (1 : ℝ) - r ≠ 0 := ne_of_gt hpos
+  have hrn : 0 ≤ r ^ n := pow_nonneg hr0 n
+  have key : (r ^ n - 1) / (r - 1) = (1 - r ^ n) / (1 - r) := by
+    field_simp; ring
+  rw [geom_sum_eq hne, key]
+  gcongr
+  linarith
+
+/-- **Top-term domination.**  If `A` decays geometrically *backwards* from the
+top level — `A i ≤ M · r^(v-1-i)` with `r < 1` — then the whole accumulation is
+at most `M/(1-r)`.  This is the situation here, with `M` the top-level term and
+`r ≈ 1/8` (the reciprocal of `E_ℂ`'s per-level growth). -/
+theorem sum_le_of_geom_decay {A : ℕ → ℝ} {M r : ℝ} (hM : 0 ≤ M)
+    (hr0 : 0 ≤ r) (hr1 : r < 1) (v : ℕ)
+    (h : ∀ i ∈ range v, A i ≤ M * r ^ (v - 1 - i)) :
+    ∑ i ∈ range v, A i ≤ M / (1 - r) := by
+  calc ∑ i ∈ range v, A i ≤ ∑ i ∈ range v, M * r ^ (v - 1 - i) :=
+        Finset.sum_le_sum h
+    _ = M * ∑ i ∈ range v, r ^ (v - 1 - i) := by rw [Finset.mul_sum]
+    _ = M * ∑ i ∈ range v, r ^ i := by
+        rw [Finset.sum_range_reflect (fun j => r ^ j) v]
+    _ ≤ M * (1 / (1 - r)) := by
+        exact mul_le_mul_of_nonneg_left (geom_sum_le_inv_one_sub hr0 hr1 v) hM
+    _ = M / (1 - r) := by rw [mul_one_div]
+
+/-- **The corrected conclusion: the tower costs a CONSTANT factor, not `log²`.**
+
+With rate `C ≤ 1` and a top-dominated inhomogeneous term, the accumulated bound
+is `B + M/(1-r)` — the top-level term `M` times a constant.  At `r = 1/8` that
+constant is `8/7`.
+
+So the `log` factor from `K` is paid **once**, at the top level, and
+`notes/tower_induction_lemma.md` §13.2's `log² s` was an over-estimate produced
+by treating `A` as level-independent. -/
+theorem tower_excess_top_dominated {E A : ℕ → ℝ} {C B M r : ℝ}
+    (hC0 : 0 ≤ C) (hC1 : C ≤ 1) (hA : ∀ i, 0 ≤ A i) (hB : 0 ≤ B) (hM : 0 ≤ M)
+    (hr0 : 0 ≤ r) (hr1 : r < 1) (hbase : E 0 ≤ B)
+    (hstep : ∀ v, E (v + 1) ≤ C * E v + A v) (v : ℕ)
+    (hdecay : ∀ i ∈ range v, A i ≤ M * r ^ (v - 1 - i)) :
+    E v ≤ B + M / (1 - r) := by
+  have h1 := tower_excess_affine_var hC0 hC1 hA hB hbase hstep v
+  have h2 := sum_le_of_geom_decay hM hr0 hr1 v hdecay
+  linarith
+
+/-- **What the `log²` reading would have required.**  For contrast: if the
+inhomogeneous term really were level-independent up to the `K` factor, i.e.
+`A i ≤ a·(i+1)`, the accumulation *would* be quadratic in `v = log₂ s`.  This is
+the theorem §13.2 implicitly invoked; it is true, but its hypothesis is false
+here, since `A` carries `E_ℂ(2^i) ≍ 9^i`. -/
+theorem sum_le_of_linear_growth {A : ℕ → ℝ} {a : ℝ} (ha : 0 ≤ a) (v : ℕ)
+    (h : ∀ i ∈ range v, A i ≤ a * (i + 1)) :
+    ∑ i ∈ range v, A i ≤ a * (v * (v + 1) / 2) := by
+  calc ∑ i ∈ range v, A i ≤ ∑ i ∈ range v, a * ((i : ℝ) + 1) := Finset.sum_le_sum h
+    _ = a * ∑ i ∈ range v, ((i : ℝ) + 1) := by rw [Finset.mul_sum]
+    _ = a * (v * (v + 1) / 2) := by
+        congr 1
+        clear h
+        induction v with
+        | zero => simp
+        | succ n ih => rw [Finset.sum_range_succ, ih]; push_cast; ring
+
 end Proxigap

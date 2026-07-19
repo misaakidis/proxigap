@@ -572,3 +572,92 @@ The max behaves consistently: `0.6, 1.7, 20.5, 5.3, 14.2` — no trend, spikes a
   `K ≤ 32` is still only unfalsified (§11.2), and the max shows no growth model
   at all — a spike-driven statistic on ≤ 73 primes per level.
 - All of §11.3 and §12.3 still apply, including the `E_ℂ(s)` heuristic.
+
+## 14. Writing the sum down: §13.2's `log²` is wrong, and the tower is EMPTY
+
+§13.2 asserted "a per-level `K ≍ log₂ s` over `log₂ s` levels costs a factor
+`log² s`". Idea 4 was to stop asserting it and prove it against
+`tower_excess_affine_log`. Doing so produced two corrections, the second serious.
+
+### 14.1 `A` is not level-independent, so the accumulation is not `log²`
+
+`tower_excess_affine_log` takes a *constant* `A`. Here `A = K·(64/p)·E_ℂ(s/2)`,
+and `E_ℂ` grows geometrically:
+
+| `s` | 4 | 8 | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|---|
+| `E_ℂ(s)` | 400 | 5120 | 50560 | 446720 | 3865600 | 34019840 | 314798080 |
+| ratio | — | 12.80 | 9.88 | 8.84 | 8.65 | 8.80 | 9.25 |
+
+`≍ s^3.1`, i.e. `≈ 9×` per level. The `log²` arithmetic assumed `v` levels each
+contributing `≍ v`; they do not. New Lean, in `Proxigap/TowerInduction.lean`:
+
+    tower_excess_affine_var    C ≤ 1 → E v ≤ B + ∑_{i<v} A i      (level-dependent A)
+    geom_sum_le_inv_one_sub    ∑_{i<n} r^i ≤ 1/(1-r)
+    sum_le_of_geom_decay       A i ≤ M·r^(v-1-i) → ∑ A i ≤ M/(1-r)
+    tower_excess_top_dominated the two combined
+    sum_le_of_linear_growth    A i ≤ a(i+1) → ∑ ≤ a·v(v+1)/2      (the log² shape,
+                                                                   for contrast)
+
+The decay hypothesis holds on the measured data with margin — backward ratios
+`A_i/A_{i+1}` of `0.043, 0.087, 0.071, 0.090`, all under `1/8`:
+
+    ∑ A_i / A_top  =  1.097        (theorem's bound at r = 1/8:  8/7 = 1.143)
+
+So the accumulation costs a **constant factor ≈ 1.1**, not `log² s`. The `log`
+from `K` is paid once, at the top level. `sum_le_of_linear_growth` is the
+theorem §13.2 implicitly invoked — true, but its hypothesis is false here.
+
+### 14.2 Top-domination is not good news — the bound is vacuous
+
+`K` is defined (§10.2) as `excess_v·p/(64·E_ℂ)`, with the **whole** left-hand
+side in the numerator; `Cexc` is calibrated the same way. So
+
+    A v  =  K·(64/p)·E_ℂ(s/2)  =  excess_v(s)  =  the LHS itself.
+
+The affine step `E(v+1) ≤ C·E(v) + A(v)` therefore holds with `C = 0`, and
+`tower_excess_top_dominated` returns `E v ≤ B + (8/7)·excess_v` — a restatement
+of the top-level excess, not a bound on it. **The tower accumulation asserts
+nothing.**
+
+### 14.3 It is not a calibration artifact
+
+The obvious repair is to recalibrate `K` on the *residual* after the homogeneous
+channel. Measuring the homogeneous channel's share `(64/p)·excess_v(s/2) /
+excess_v(s)` over the prize band, on primes with `excess_v > 0`:
+
+| `s` | `#p (ev>0)` | median share | q90 | max |
+|---|---|---|---|---|
+| 32 | 5 | 0.00000 | 0.00000 | 0.00000 |
+| 64 | 16 | 0.00000 | 0.00507 | 0.00641 |
+| 128 | 33 | 0.00000 | 0.00057 | 0.00139 |
+
+**The homogeneous channel is a median of exactly zero, and never above 0.6%.**
+Recalibration changes `K` by under a percent. The level-`v` excess is essentially
+**native, not inherited** — which §9 already suspected (*"the lower level's
+excess is native, not inherited"*) but did not measure.
+
+So the tower recursion transports nothing between levels. It reduces "bound the
+excess at level `v`" to "bound the native excess at level `v`" — to itself.
+
+### 14.4 What this costs, and what survives
+
+- **The whole `C`/`Cexc`/`ENH2`/`K` line of measurement (§8-13) is measuring
+  coefficients of a recursion that carries no information.** The numbers are
+  correct; the recursion is empty. This subsumes the §10 and §12 retractions —
+  the issue was never the value of the constant.
+- The Lean theorems (§14.1, plus `tower_excess_affine*`) are correct and general.
+  They are simply not applicable to anything yet.
+- **What survives is `E_ℂ`.** With the homogeneous channel at zero, the excess is
+  the inhomogeneous term outright, so the live problem is a direct bound on
+  native excess at a single level — i.e. on `E_ℂ` and the algebraic channel. The
+  tower was scaffolding around that question and can be dropped.
+
+### 14.5 Not established
+
+- That no *other* recursion transports information. This measures one specific
+  homogeneous channel, `(64/p)·excess_v(s/2)`, in the prize band for `s ≤ 128`.
+- The `E_ℂ` heuristic is now *more* load-bearing, not less, and is still a `min`
+  over 6 large primes. Idea 1 (validating `E_ℂ`'s exponent) is now the priority.
+- `#p (ev>0)` is `5, 16, 33` — small. The medians of exactly `0` are robust, but
+  the `max` column rests on few primes.
