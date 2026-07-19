@@ -68,30 +68,82 @@ tracks `1 − 2/√p` (`0.066` vs `0.063` at `p=1009`; `0.046` vs `0.045` at
 `p=2017`), i.e. the expected finite-field correction. Irreducibility is
 *consistent*, not established.
 
+## 2b. `Swan_∞` and `Swan_0` — NOW DERIVED (Katz, *Travaux de Laumon*)
+
+The blocker is resolved, from the source rather than from memory. Sém. Bourbaki
+691 gives, for `𝓕 = FT_ψ(M)` with `M` = our `[k]_*(L_{ρ^j} ⊗ L_{ψ(x^i)})`,
+`i < k` (so all `∞`-breaks of `M` are `i/k < 1`):
+
+- **Thm 3 (stationary phase):**
+  `NFT_ψ(M)(∞) = FTloc(0,∞)(M(0)) ⊕ FTloc(∞,∞)(M(∞))`.
+- **Cor. 7:** `FTloc(∞,∞)(N) = 0` iff `N` has all breaks `≤ 1`. Our `M(∞)` has
+  breaks `i/k < 1`, so this term **vanishes**.
+- **Prop. 6(1),(2) + Thm 13:** `FTloc(0,∞)(M(0))` has rank `Sw_0(M) + dim M = k`
+  and all breaks `< 1`; `M(0)` tame (break `0`) maps to break `0`.
+
+> **`𝓕^{(i,k)}` is TAME at `∞`: `Swan_∞ = 0`.**
+
+The wildness moves to `0`. **Thm 13**'s slope rule — `FTloc(0,∞)` sends break
+`a/b` with multiplicity `b` to break `a/(a+b)` with multiplicity `a+b`, with
+quasi-inverse `FTloc(∞,0)` — inverted on `M(∞)` (break `i/k`, multiplicity `k`,
+so `a = i`, `b = k−i`) gives break `i/(k−i)` with multiplicity `k−i`:
+
+> **`Swan_0(𝓕^{(i,k)}) = i`, max break `i/(k−i)`, wild part of rank `k−i`.**
+
+At `(i,k) = (1,2)`: `Swan_∞ = 0`, `Swan_0 = 1`, max break `1`. Cross-check:
+`−χ_c(𝔾_m, 𝓕_j) = Swan_0 + Swan_∞ = 1`, so `dim H¹_c = 1`; and directly
+`∑_{t≠0}T_j(t) = −g(ρ^j) ≠ 0`. ✓
+
+**This corrected an error in `notes/layer1_explicit_C0.md`**, which had used
+"tame at 0, `Swan_∞ = 1`, breaks ½" for `𝓕_j`. Those are `N_j`'s invariants —
+the parenthetical in `a0_monodromy_family.md:12` attaches to `N_j`, and I read it
+as attaching to `𝓕_j`. The true structure is the mirror image. `C₀ = 4` survives
+(bound `4^κ`, not `4^κ/2`); the note is corrected in place.
+
+### `C₀` for the `r = 2` strata — and it is **not absolute**
+
+Repeating the Euler–Poincaré count with the corrected data, for
+`𝓣 = ⊗^{2κ}` of `𝓕^{(i,k)}`/duals: `rank(𝓣) = k^{2κ}`, `Swan_∞(𝓣) = 0`, and
+breaks at `0` are `≤ i/(k−i)`, so
+
+    dim H¹_c ≤ Swan_0(𝓣) ≤ (i/(k−i))·k^{2κ},   i.e.   C(κ) ≤ (i/(k−i))·k^{2κ}.
+
+> **`C₀ = k²`.**
+
+At `(i,k) = (1,2)` this is `C₀ = 4` with prefactor `1`, reproducing the `w = 2`
+value. ✓
+
+**But `k` is not bounded.** On an `r = 2` stratum of support `{i,k}` we have
+`k ≤ w`, and in the prize band `w = Θ(n)`. So `C₀ = k²` can be `Θ(n²)`, and
+`C(κ) ≤ n^{4κ}` is **not** of the form `C^κ·poly(n)` with `C` absolute — which is
+what (V) requires. The `r = 2` strata are curve problems, but their constants
+degrade with the support height. **This is a genuine obstruction to the `w > 2`
+programme that was not visible before**, and it is separate from the `r ≥ 3`
+difficulty.
+
 ## 3. What is NOT established — the honest ledger
 
 | needed for the `r = 2` package | status |
 |---|---|
 | rank | derived `= k` (`i<k`); confirmed `k=2,3`; **open for `k ≥ 4`** |
 | tameness / singular locus of `𝓕^{(i,k)}` | **not determined** |
-| **`Swan_∞(𝓕^{(i,k)})`, max break `β`** | **not determined at all** |
+| `Swan_∞`, `Swan_0`, max break | **derived** §2b (Laumon/Katz): `Swan_∞ = 0`, `Swan_0 = i`, break `i/(k−i)` |
 | geometric irreducibility (A0(1) analogue) | consistent, not proved |
 | `G_geom ⊇ SL_r` (A2 analogue) | not attempted |
 | no rank-1 twist isomorphism (A0(5) analogue) | not attempted |
 | determinant / selection rule (A0(4) analogue) | not attempted |
 
-**`Swan_∞` is the blocking item.** I can compute `Swan_∞(M) = i` solidly, but
-transferring it through the Fourier transform requires Laumon's local FT
-(`FT(x,∞)` for the finite singularity, `FT(∞,·)` for the breaks `i/k`), and I
-could not reconstruct those correctly — my first attempt produced `Swan_∞(𝓕) = 2`
-at `(i,k) = (1,2)` where the true value is `1`. Rather than pick whichever
-candidate formula reproduces the one known case, I am recording it as **unknown**.
+**Resolved in §2b** by reading Katz's *Travaux de Laumon* rather than
+reconstructing the local FT from memory — my from-memory attempts gave
+`Swan_∞(𝓕) = 2` and then `0`-at-`∞`-with-wild-`0`, and only the source settled
+it. The lesson is narrow and worth keeping: *local Fourier transform slope rules
+are not reconstructible from one calibration point; cite them.*
 
-**Consequence.** `notes/layer1_explicit_C0.md`'s `C₀ = 4` came from
-`rank = 2, β = ½` via `Swan_∞(𝓣) ≤ β·rank(𝓣)`. For `𝓕^{(i,k)}` we have neither
-`β` nor a confirmed rank beyond `k = 3`, so **there is no `C₀` for the `r = 2`
-strata**, and the reduction of `layer1_axis_and_sparsity.md` §2 remains a
-reduction. Nothing in Layer 1 has moved.
+**What remains blocking.** `C₀ = k²` is now derived, but it is **not absolute**
+(§2b), and the whole count is conditional on `H²_c = 0`, which needs the
+irreducibility / `G_geom` / distinctness / determinant package — none of which is
+established for `(i,k) ≠ (1,2)`. So the reduction of
+`layer1_axis_and_sparsity.md` §2 remains a reduction.
 
 ## 4. Method note — the same failure, fourth time
 
