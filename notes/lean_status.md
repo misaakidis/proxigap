@@ -33,7 +33,7 @@ on the kernel** (`MCAErrorLE ← LineKernel`), not an unconditional MCA bound.
 | Relation theorem: `LineKernel ⟹ MCAErrorLE` (all `δ`) | `LineDecoding.mcaErrorLE_of_lineKernel_sharp` | [LEAN] root-wired |
 | B2 scalar regime | `LineDecoding.mcaBadFrac_le_of_scalar` | [LEAN] |
 | B2⁺ near-codeword, two-radius `mcaBadFracProx = 0` | `LineDecoding.mcaBadFracProx_eq_zero_of_near_codeword` | [LEAN] (compile bug fixed `47752e0`) |
-| B9⁺ value-structured, **self-contained on the real RS code** | `TwoTierMCA.twotier_pairAgrees_RS` (+ `twotier_components`, `poly_basis_decomp`) | [LEAN] isolated; `RS[𝔽]=⊕RS[𝔹]` split now proved, not assumed |
+| B9⁺ value-structured, **self-contained on the real RS code** | `TwoTierMCA.twotier_pairAgrees_RS` (+ `twotier_components`, `poly_basis_decomp`) | [LEAN] root-wired; `RS[𝔽]=⊕RS[𝔹]` split now proved, not assumed |
 | FRI fold depth-collapse detector | `DepthCollapse.depth_collapse` | [LEAN] root-wired |
 | — instantiate `LineKernel` for smooth-domain RS | — | **[OPEN]** (this is the kernel, §D) |
 
@@ -62,9 +62,9 @@ layer-cake and the `p^w` prefactor keep it from the prize.
 | Newton majorant core (`M m ≤ binom(β+m−1,m)`) | `Majorization.newton_majorization` | [LEAN] root-wired |
 | Newton identity at points; `\|e_m\| ≤ binom(β+m−1,m)` | `NewtonBridge.esymm_norm_le_major`, `esymm_norm_le_major_family`, `powersetCard_prod_norm_le_major` | [LEAN] root-wired |
 | `R₂ = 2s²−s` diagonal-exact (w=2 count) | `DiagonalEnergy.card_momentPairs`, `card_momentPairs_zmod` | [LEAN] root-wired |
-| **general-`w` diagonal-exactness** (`w` power sums determine `w` points) | `PowerSumRigidity.psum_determines_multiset` (two index types) | [LEAN] isolated |
-| the decoupling `X_z·q^m(1−q)^{s−m} ≤ ρ_tilt` | `TiltedDecoupling.fiberCount_le_of_tiltFiber_le` | [LEAN] isolated |
-| `m ≤ w ⟹ Λ_max = 1` (MDS/injective corner) | `FiberInjective.card_fiber_le_one` | [LEAN] isolated |
+| **general-`w` diagonal-exactness** (`w` power sums determine `w` points) | `PowerSumRigidity.psum_determines_multiset` (two index types) | [LEAN] root-wired |
+| the decoupling `X_z·q^m(1−q)^{s−m} ≤ ρ_tilt` | `TiltedDecoupling.fiberCount_le_of_tiltFiber_le` | [LEAN] root-wired |
+| `m ≤ w ⟹ Λ_max = 1` (MDS/injective corner) | `FiberInjective.card_fiber_le_one` | [LEAN] root-wired |
 | Weil bound `β ≤ w√p` (element-level subgroup sums) | — | **[PAPER]** (mathlib has only `gaussSum`, `\|gaussSum\|=√p`; general Weil–Carlitz–Uchiyama absent) |
 | Halász layer-cake `ρ_tilt ≤ 32/s²` (cos/exp/Markov) | — | **[PAPER]** |
 | the `p^w` prefactor ⟹ **poly only for fixed `w`** | — | scope fact: closes `δ` within `O(1/s)` of capacity only |
@@ -98,8 +98,9 @@ above Johnson on the smooth domain, is settled.
 
 ## Build hygiene notes
 
-- Isolated modules (`PowerSumRigidity`, `TiltedDecoupling`, `FiberInjective`,
-  `TwoTierMCA`) build standalone with standard axioms; they are candidates to
-  root-wire once a full build is confirmed within the RAM budget (Newton + Vieta
-  + ℂ imports are the cost — `NewtonBridge` already carries them in root).
+- `PowerSumRigidity`, `TiltedDecoupling`, `FiberInjective`, `TwoTierMCA` are now
+  **root-wired** (`Proxigap.lean`): the full build completes at **3053 jobs**
+  within the RAM budget (thread-limited), so every module in this ledger is in the
+  checked import closure — no orphan files. (Newton + Vieta + ℂ are the marginal
+  imports; they fit.)
 - `lean_definitions_audit.md` records the def-level faithfulness check vs the PDF.

@@ -29,3 +29,7 @@ import Proxigap.InteriorBound
 
 import Proxigap.DiagonalEnergy
 import Proxigap.DepthCollapse
+import Proxigap.PowerSumRigidity
+import Proxigap.TiltedDecoupling
+import Proxigap.FiberInjective
+import Proxigap.TwoTierMCA
