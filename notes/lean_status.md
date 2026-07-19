@@ -52,7 +52,8 @@ kernel to hold for the smooth domain.** `MCAErrorLE ← LineKernel` is machine-c
 
 | core_object rung | Lean | Status |
 |---|---|---|
-| **1.** lists = fibers of `E_w` | `Moments.listCount`; `Rigidity.Ew`, `Rigidity.fiber` | [LEAN] objects present; the Prony/interpolation bijection itself is [PAPER] |
+| **1.** lists = fibers of `E_w` | `Locator.locator_agreement_card` + `agreement_card_le` (`X_z = \|L(f_z,δ)\|` both ways); `Moments.listCount`; `Rigidity.Ew`, `Rigidity.fiber` | **[LEAN]** — the fiber↔list bijection is now machine-checked (`Proxigap/Locator.lean`), not just the objects |
+| **1′.** collision separation (L1 foundation): distinct colliding `m`-sets differ in `> w` positions (`\|M∖M'\| ≥ w+1`) | `FiberInjective.collision_separation` | [LEAN] — why the interior second-moment route dodges `√q`: collisions are root-counting constraints, not character sums |
 | **2.** energy-layer two-fluid identity | `EnergyIdentity.*` | [LEAN] root-wired |
 | **3.** gas *average* theorems (annealed) | `Moments.sum_listCount`, `paley_zygmund`; `DiagonalEnergy` | [LEAN] — but **average ≠ quenched** (hedge explicit) |
 | **4.** dyadic self-similarity / rung identity | `DepthCollapse`, `TwoTierCollapse`, `Rigidity.fiber_card_twist` | [LEAN] |

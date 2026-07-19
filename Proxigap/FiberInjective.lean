@@ -163,4 +163,60 @@ theorem Esym_eq_of_Ew_eq {w : ℕ} (hchar : ∀ k : ℕ, 1 ≤ k → k ≤ w →
   rw [map_coe_univ_val M, map_coe_univ_val M'] at hval
   simpa only [Esym] using hval
 
+/-- **Collision separation (the L1 foundation of the interior-band route).**  Two
+*distinct* `m`-subsets with equal `E_w` feature are **far apart**: they differ in
+more than `w` positions, `|M ∖ M'| ≥ w + 1` (so `|M △ M'| ≥ 2(w+1) > 2w`).  Because
+if `|M∖M'| = |M'∖M| = j ≤ w`, the `j`-sets `A = M∖M'`, `B = M'∖M` share their first
+`j ≤ w` power sums (the common part `M∩M'` cancels), so `j` power sums pin `j`
+points (`psum_determines_multiset`) forcing `A = B`; but `A, B` are disjoint, so
+`A = ∅` and `M = M'`.  This is what makes the interior second-moment route dodge
+`√q`: colliding pairs are separated, so each collision is a polynomial
+root-counting constraint, never a character sum (`objects.md` L1). -/
+theorem collision_separation {m w : ℕ}
+    (hchar : ∀ k : ℕ, 1 ≤ k → k ≤ w → (k : F) ≠ 0)
+    {M M' : Finset F} (hMcard : M.card = m) (hM'card : M'.card = m)
+    (hne : M ≠ M') (h : Rigidity.Ew w M = Rigidity.Ew w M') :
+    w + 1 ≤ (M \ M').card := by
+  classical
+  by_contra hlt
+  have hjw : (M \ M').card ≤ w := by omega
+  have hcardeq : M.card = M'.card := by rw [hMcard, hM'card]
+  have hBj : (M' \ M).card = (M \ M').card := (Finset.card_sdiff_comm hcardeq).symm
+  -- disjointness of the two difference sets
+  have hdisj : Disjoint (M \ M') (M' \ M) := by
+    rw [Finset.disjoint_left]
+    intro a ha hb
+    rw [Finset.mem_sdiff] at ha hb
+    exact ha.2 hb.1
+  -- shared power sums up to order j = |M∖M'|
+  have hpow : ∀ i : ℕ, 1 ≤ i → i ≤ (M \ M').card →
+      (∑ x : ↥(M \ M'), ((x : F)) ^ i) = ∑ x : ↥(M' \ M), ((x : F)) ^ i := by
+    intro i hi1 hij
+    have hiw : i - 1 < w := by omega
+    have hMi : (∑ a ∈ M, a ^ i) = ∑ a ∈ M', a ^ i := by
+      have hval := congrFun h ⟨i - 1, hiw⟩
+      simp only [Rigidity.Ew] at hval
+      rwa [show i - 1 + 1 = i from by omega] at hval
+    have hsM : (∑ a ∈ M, a ^ i) = (∑ a ∈ M \ M', a ^ i) + ∑ a ∈ M ∩ M', a ^ i := by
+      rw [← Finset.sum_union (Finset.disjoint_sdiff_inter M M'), Finset.sdiff_union_inter]
+    have hsM' : (∑ a ∈ M', a ^ i) = (∑ a ∈ M' \ M, a ^ i) + ∑ a ∈ M ∩ M', a ^ i := by
+      rw [Finset.inter_comm M M', ← Finset.sum_union (Finset.disjoint_sdiff_inter M' M),
+        Finset.sdiff_union_inter]
+    rw [Finset.sum_coe_sort (M \ M') (fun a => a ^ i),
+      Finset.sum_coe_sort (M' \ M) (fun a => a ^ i)]
+    rw [hsM, hsM'] at hMi
+    exact add_right_cancel hMi
+  -- rigidity forces the two difference sets equal
+  have key := psum_determines_multiset (σa := ↥(M \ M')) (σb := ↥(M' \ M))
+    (w := (M \ M').card) (by rw [Fintype.card_coe]) (by rw [Fintype.card_coe]; exact hBj)
+    (fun x => (x : F)) (fun x => (x : F))
+    (fun k hk1 hkj => hchar k hk1 (hkj.trans hjw)) hpow
+  rw [map_coe_univ_val (M \ M'), map_coe_univ_val (M' \ M)] at key
+  have hAB : M \ M' = M' \ M := Finset.val_injective key
+  -- disjoint + equal ⟹ empty ⟹ M ⊆ M' ⟹ M = M', contradiction
+  have hself : Disjoint (M \ M') (M \ M') := hAB.symm ▸ hdisj
+  have hAempty : M \ M' = ∅ := by simpa using disjoint_self.mp hself
+  exact hne (Finset.eq_of_subset_of_card_le (Finset.sdiff_eq_empty_iff_subset.mp hAempty)
+    (by rw [hMcard, hM'card]))
+
 end Proxigap
