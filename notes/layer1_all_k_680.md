@@ -92,7 +92,9 @@ to a coset of `∼ d^{2κ−1}` non-paired tuples.
 accounting giving an explicit `C_0`~~ **— done, `notes/layer1_explicit_C0.md`:
 `C(κ) ≤ 2^{2κ−1}`, so `C₀ = 4`, by Euler–Poincaré on `𝔾_m` (`rank = 4^κ`,
 `Swan_∞ ≤ ½·rank`, `Swan_0 = 0`); `p`-, `j`- and `d`-uniform, and inside the
-`16^κ` budget**; the axis terms at general `κ` (as done for `κ = 3`).*
+`16^κ` budget**; ~~the axis terms at general `κ`~~ **— done,
+`notes/layer1_axis_and_sparsity.md` §1: closed form at every `w` and every `κ`,
+reducing to `w = 1` moments at `μ_{n/gcd(j,n)}`; origin `= N_κ` exactly.***
 
 ## 4. The one remaining statement (the `κ`-uniform mixing ask)
 
@@ -117,6 +119,14 @@ slice, and the same two-layer architecture is the template for
 `w = Θ(n)` — where the honest new difficulty is that the quasi-homogeneous
 collapse to one `t`-line is `w = 2`-specific (general `w` needs the
 `(w−1)`-dimensional analogue of §2).
+
+> **Re-attributed 2026-07-20** (`notes/layer1_axis_and_sparsity.md` §2): the
+> collapse is governed by the **sparsity** `r = |supp ξ|`, not by `w`. The
+> substitution `a ↦ a/c` leaves `r − 1` free parameters at any `w`, so `r ≤ 2`
+> strata are one-parameter (curve) problems for every `w` — verified to machine
+> precision, including supports `{2,5}`, `{3,4}`. The genuinely new difficulty
+> starts at `r ≥ 3`, not at `w ≥ 3`. This restates the obstacle; it does not
+> reduce it, since at `w = Θ(n)` almost all `ξ` are dense.
 
 ## 5. Scope, in 680's own accounting
 
