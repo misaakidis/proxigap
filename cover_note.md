@@ -65,6 +65,16 @@ All Lean theorems use only the standard axioms (`propext`, `Classical.choice`,
 `TwoTierMCA.lean` (build with `lake build`; check axioms with `#print axioms`),
 and the interior write-up `majorization.md`.
 
+**For a STARK designer / practitioner.**
+1. `notes/stark_playbook.md` — 15 actionable items, each tagged with its backing
+   (Lean / audited / theorem / conjecture). *Start here.*
+2. `linter/` — the parameter linter: GREEN/AMBER/RED verdict for any
+   (field, n, ρ, δ), every claim traceable to a Lean theorem or audited row.
+3. `notes/ethereum_fri_pcs.md` — which deployed systems are in scope and which
+   design knobs this research moves.
+4. `notes/audit_rsmca_unsafe.md` — the independently replayed unsafe floor
+   (KoalaBear/M31 at `n = 2²¹`), i.e. where parameters are provably broken.
+
 ## The arc, in one line each
 
 - `gas_pair_lemma.md` — the second-moment factorization and the level-set object.
