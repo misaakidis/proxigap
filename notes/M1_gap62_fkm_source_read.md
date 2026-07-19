@@ -209,3 +209,76 @@ without that source.
 **This also retroactively justifies the corpus's `A0` programme**: the exact
 cross-moment identities computed there are not ad hoc — they are precisely the
 checks Remark 2.2 prescribes.
+
+---
+
+## 8. The last residual, settled by FKM's own worked example
+
+I tried to obtain Katz *ESDE* p. 24's definition of **Goursat-adapted**
+(Def. 2.1(3)) directly. It is not freely available — *ESDE* (AM-124, Princeton
+1990) is borrow-only on archive.org, and the recent literature that uses the
+criterion (e.g. arXiv:2511.09459, "Bilinear forms with trace functions") cites it
+without restating it.
+
+**But FKM answer the question themselves, in Example 2.3(3)** (p. 9):
+
+> *"Indeed, all conditions of the definition are **clearly met**, except maybe
+> for the non-existence of isomorphisms `D(ϱ_i) ≃ ϱ_j ⊗ χ` for `i ≠ j`. But such
+> an isomorphism would imply that there exists a rank 1 lisse sheaf `𝓛` on `𝐆_m`
+> and a geometric isomorphism `[×a_i]^*D(𝓕_0) ≃ [×a_j]^*𝓕_0 ⊗ 𝓛`, and this
+> implies that `((a_i a_j^{−1})², 0; 0, 1) ∈ Aut₀(𝓕_0) = 1`, so that
+> `a_i = ±a_j`, contradicting our assumption on the tuple `a`."*
+
+That example is stated for `𝓕_0` with `G_0` **containing** `SL_r`. So:
+
+> **In FKM's own practice, conditions (1)–(3) of Definition 2.1 — including
+> Goursat-adaptedness — are treated as automatic for a tuple whose factors are of
+> the same `SL_r` type, and the *entire* content is condition (4).**
+
+And note once more that their obstruction reduces to `a_i = ±a_j` — the **`±1`
+identification**, matching §9's involution finding for the third time.
+
+### 8.1 Honest scope of this closure
+
+Example 2.3(3) is about **translates `[×a_i]^*𝓕_0` of a single sheaf**, whereas
+our `𝓕_j` are **different twists**, not translates. So this is an *inference from
+FKM's practice*, not a verification of our case:
+
+- what transfers cleanly: `(G_i^0, Std_i) = (SL₂, std)` for **every** `i`, so all
+  the pairs in Def. 2.1(3) are pairs of *identical* `(group, representation)`
+  data — the case Goursat's lemma is built for, and the one FKM call "clearly
+  met";
+- what does not transfer automatically: the reduction of condition (4) to
+  `a_i = ±a_j` used their translate structure. **We do not have that shortcut** —
+  which is exactly why the corpus computes A0's cross-moments and why §9's
+  measurements were needed.
+
+> **Status: [PLAUSIBLE, on FKM's own practice] rather than [OPEN].** Not a
+> verification. But the residual is now "condition (3) for identical
+> `(SL₂, std)` pairs", which FKM twice declare clearly met, rather than an
+> unexamined hypothesis.
+
+## 9. M1 final status
+
+| obligation | status |
+|---|---|
+| Prop. 1.1 statement | **CONFIRMED verbatim**; corpus quote exact |
+| assembler applies to different sheaves | **CONFIRMED** — Prop. 1.1 is general |
+| multi-sheaf `H²` criterion exists | **CONFIRMED** — Def. 2.1 + Lemma 2.4 + Thm 2.10 |
+| our tensor is FKM's `𝓕_{m,n}` | **CONFIRMED** — Thm 2.10 verbatim shape |
+| parity criterion (Lemma 5.1) | **CITABLE** — derived from Thm 2.10 |
+| "paired" = FKM non-normal | **CONFIRMED** — Def. 1.3 / Ex. 1.4(1) |
+| involution = FKM special involution | **CONFIRMED** — Def. 1.2, example `x ↦ −x` |
+| Def. 2.1(4) for our family | **MEASURED** — A0(4)/(5) + §9, in Remark 2.2's form |
+| Def. 2.1(2) normalizer/simple Lie algebra | **[PLAUSIBLE]** — `SL₂ ⊂ GL₂`, `𝔰𝔩₂` simple |
+| Def. 2.1(3) Goursat-adapted | **[PLAUSIBLE]** — §8, on FKM's own practice |
+| "bountiful" needed | **NO** — §2 needs only "generous" |
+| my "ESDE 8.11.5" citation | **WRONG** — §1.8 |
+
+**M1 verdict.** The Goursat argument no longer needs to be *written*; it needs to
+be **cited**. Every structural step has a published home (Def. 2.1, Lemma 2.4,
+Thm 2.10), the corpus's A0 cross-moments are exactly the checks Remark 2.2
+prescribes, and the two residuals are hypotheses FKM themselves treat as routine
+for same-type `SL₂` factors. What remains genuinely unproved is not the Goursat
+step at all — it is A0(5)'s twist-distinctness being **measured rather than
+proved**, which was already known.
