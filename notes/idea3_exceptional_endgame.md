@@ -100,3 +100,82 @@ covers 10 of 34 collision orbits.
 right definition, with the caveat that the evidence is thin and one data point is
 doing a lot of work. The enumerability half — the part that would actually make it
 a *decidable* dichotomy — remains unexamined.
+
+---
+
+## 6. The forward test, attempted — and a correction to my own §8.1
+
+*`experiments/targetE_forward_test.py`, `s = 16` (degree 8, the only feasible
+level).*
+
+### 6.1 What the enumeration showed
+
+All weight-6 invariants at `s = 16` were enumerated exactly: `29953` distinct
+coefficient vectors (as multiset pairs `A, B ∈ μ_16³`, deduplicated after reducing
+`ζ^{j+8} = −ζ^j`). Then:
+
+| norm bound `H` | invariants with `\|N(x)\| ≲ H` |
+|---|---|
+| `10⁵` | 29904 / 29953 — **99.8%** |
+| `2000` | 17408 / 29953 — **58%** |
+
+> **Small norms are the rule, not the exception.** The forward test as posed
+> degenerates: a norm cut that keeps most of the family cannot produce a sparse
+> prime list.
+
+### 6.2 Why — and where my §8.1 argument was sloppy
+
+`targetEprime.md` §8.1 argued the spike invariants are exceptional because
+`|N(x)| ≤ 6^{φ(s)}` while the observed norms were tiny. **That compares against
+the maximum, which is the wrong baseline.** Each conjugate `σ_k(x)` is itself a
+sum of six roots of unity, of *typical* modulus `√6`, so
+
+    typical |N(x)| ≈ 6^{φ(s)/2},   not  6^{φ(s)}.
+
+Re-running the comparison against the right baseline:
+
+| `s` | max `6^{φ(s)}` | **typical `6^{φ(s)/2}`** | observed | **obs / typical** |
+|---|---|---|---|---|
+| 16 | `1.7·10⁶` | `1.3·10³` | `1.08·10⁴` | **8.3 — ABOVE typical** |
+| 32 | `2.8·10¹²` | `1.7·10⁶` | `2.95·10⁵` | 0.18 |
+| 64 | `8.0·10²⁴` | `2.8·10¹²` | `3.17·10⁴` | **1.1·10⁻⁸** |
+
+> **§8.1's conclusion survives at `s = 64`** — the resonance norms are eight
+> orders of magnitude below *typical*, which is a genuine anomaly and does not
+> depend on the sloppy baseline. **But the same reasoning applied at `s = 16`
+> gives the wrong answer**: there the bad prime's invariant has norm *above*
+> typical. The "exceptionally small norm" signature is a **large-`s`
+> phenomenon**, not a universal one, and §8.1 should have said so.
+
+### 6.3 Consequence: the forward test is feasible only where it is uninformative
+
+- At `s = 16` there is **no norm separation** to exploit (§6.1–6.2), so the
+  enumerable-list premise has nothing to bite on.
+- At `s = 64`, where the separation is real (`10⁻⁸` of typical), enumeration means
+  `~10¹⁰` weight-6 invariants of degree 32 — **out of reach here**.
+
+> **The forward test is uninformative where it is feasible and infeasible where it
+> is informative.** That is a genuine methodological obstruction, not a scheduling
+> problem, and it is the honest outcome of attempting idea 3's decisive check.
+
+### 6.4 The asymptotic reading is favourable, though
+
+Resonance norms scale like `2^k·p ≈ s²`, while typical norms scale like
+`6^{φ(s)/2} = 6^{s/4}`. **The gap grows super-exponentially in `s`.** So the
+small-norm family really should become vanishingly sparse for large `s` — which is
+what idea 3 needs — while being invisible at the small `s` that are computable.
+
+**This is testable in principle at `s = 32`** (degree 16, `obs/typical = 0.18` —
+separation beginning to appear), which is the natural next step and was not
+attempted here.
+
+## 7. Revised verdict on idea 3
+
+| component | status |
+|---|---|
+| thin under `excess > 0` | **refuted** (§2.1) |
+| thin under `excess ≫ N_3` | **supported, weakly** (§2.2) |
+| off-list theorem must be `O(N_3)` | **new constraint** (§2.3) |
+| small-norm signature is universal | **refuted** — large-`s` only (§6.2) |
+| forward test / explicit enumerability | **`[BLOCKED]`** — §6.3 |
+| asymptotic separation grows | **`[PLAUSIBLE]`** — `s²` vs `6^{s/4}` (§6.4) |
