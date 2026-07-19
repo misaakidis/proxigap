@@ -41,8 +41,23 @@ main term — the moments of the conjectural Gaussian, with the `N_k` correction
 takes over once `k > 2` at this `s`.
 
 > **Problem.** Prove `P(ξ)/\sqrt{s}` equidistributes as a standard complex
-> Gaussian; equivalently `R_k = (1+o(1))(D_k + N_k)` as `p → ∞`. Do it through the
-> geometric monodromy of the family, and identify the monodromy group.
+> Gaussian; equivalently `R_k = (1+o(1))(D_k + N_k)` as `p → ∞`.
+
+Numerically (`experiments/gaussian_law.py`, full enumeration over `𝔽_p^2`) this is
+sharp: at `μ_{18}/𝔽_{163}` and `μ_{24}/𝔽_{577}` (`s ≈ √p`) the real part
+`\mathrm{Re}\,P/\sqrt{s/2}` has mean `0`, variance `1`, and **excess kurtosis
+`≈ 0`** (`−0.08`, `+0.06`), and `R_k/s^k → k!` (the complex-Gaussian moments:
+`1, 1.95, 5.7, 24.2, …`), with `R_k/(k!\,s^k + N_k) ∈ [0.84, 1.02]` across `k`.
+
+**On the mechanism (and what "monodromy" buys).** `P(ξ) = \sum_{a∈μ_s}ψ(φ_ξ(a))`
+is a sum of `s` phase functions of `ξ`; the Gaussian law is a **central-limit
+theorem over these `s` terms**, and its precise content is that the phases
+*jointly decorrelate* as `ξ` varies — which is exactly the diagonal-exactness of
+the `R_k` (no unexpected coincidences among products of the `ψ(φ_ξ(a))`). Large
+geometric monodromy is the algebraic-geometry *tool* for proving that joint
+decorrelation; equivalently one wants **joint independence of the family of trace
+functions** `\{T_j\}` (Fouvry–Kowalski–Michel), not merely largeness of a single
+sheaf's monodromy. Either lens leads to the sheaf-theoretic setup below.
 
 ## The sheaf-theoretic structure
 
