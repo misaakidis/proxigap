@@ -881,9 +881,15 @@ Weaker, and better posed.
 >
 > `Σ_{j<h} 4cos²(2πφ_u(r_j)/p) = n + Re Σ_{a∈μ_n} e_p(2φ_u(a)) =: n + W_u`
 >
-> **This dodges the coset-completion circularity that blocked the corpus three
-> times** (handoff §10(a): "Σ over twists = the subgroup indicator"). Evenness
-> does the completion; no incomplete-sum loss.
+> Evenness does the completion; no incomplete-sum loss.
+>
+> ⚠️ **CORRECTED (§16.1)**: I originally wrote that this "dodges the
+> coset-completion circularity that blocked the corpus three times". That was a
+> **conflation**. The corpus's wall (handoff §10(a)) is a sum over the *twist
+> family* — a **multiplicative**-character sum. This completes a half-sum over
+> *representatives* in the **additive** variable. Different objects. The
+> identity is a real but **minor technical convenience**, not a breach of the
+> known wall.
 
 Verified to machine precision (`≤ 7·10⁻¹⁵`), as is the factorisation
 `Σ_c g_u(c)² = (n + W_u)^κ` with `W_0 = n` (**W1, W2 CONFIRMED**).
@@ -911,9 +917,21 @@ extreme value of `~p` sums of `n` roots of unity. So at boundary
 `c ≈ √(n log p / p) ≈ √(log p / n) → 0`, and the suppression factor tends to
 **1/2**, recovering the full clean `2^{−κ}`.
 
-> **The `√p` wall is cleared, with margin that *improves* with `n`.** This is
-> the first place in the corpus where boundary shape is not marginal — and the
-> reason is structural (evenness), not a lucky constant.
+> ⚠️ **RETRACTED (§16.2).** I wrote "the `√p` wall is cleared, with margin that
+> improves with `n` — the first place in the corpus where boundary shape is not
+> marginal." **Both halves are wrong.**
+>
+> The table above is **measured**, not proved. The *proved* bound on `|W_u|` is
+> `≈√p` (Weil / Gauss-period) and the *trivial* bound is `n` — **at boundary
+> shape these coincide**, so the proved suppression factor is `(n+n)/(2n) = 1`:
+> **no proved suppression at all.** Beating `√p` for subgroup sums with
+> `n ≈ √p` is exactly the classical open problem (`lit_sweep7`: HBK/Konyagin
+> "`w=1` only"; `lit_sweep11`: HBK, *Q. J. Math.* **51** (2000)).
+>
+> So round 12's headline rested on a **known-hard conjecture** — precisely the
+> circularity the handoff warns about — and I stated it as settled. The
+> measured `c` values remain interesting evidence; they are not a proof.
+> **§16.3 gives the redirect that actually rescues the mechanism.**
 
 ### 15.4 The gap — stated plainly
 
@@ -942,8 +960,85 @@ suppression is real and survives boundary shape; it does not yet bound `δ_N`.
 | `Σ_z G_u(z)²` over `Sol` (the correlation) | **[OPEN]** — §15.4 |
 | `δ_N ≤ o(1)`, hence (b) | **[OPEN]** |
 
-**Next**: bound `Σ_{u≠0} Σ_z G_u(z)²`. The Layer-1 twist machinery applies —
-`G_u(z)` is a character sum over the even-layer fiber, and the `u`-family is a
-twist family of exactly the type `a0_monodromy_family.md` handles. This is now
-a well-posed question in the Katz school's own language and is a **better M2
-outreach ask** than the one currently in `monodromy_w2_problem.md`.
+**Next**: see §16.
+
+---
+
+## 16. Round 13: self-review — three overclaims, and the redirect
+
+*Script: `../experiments/fold_moment_review13.py`. A deliberate adversarial
+pass over my own §15.*
+
+### 16.1 Overclaim A — conflation (corrected in place)
+
+"Dodges the coset-completion circularity that blocked the corpus three times."
+**False.** The corpus wall is a **multiplicative** sum over the twist family;
+mine is an **additive** half-sum over representatives. Different objects. The
+completion identity stands as a theorem but is a minor convenience.
+
+### 16.2 Overclaim B/C — the serious one (retracted in place)
+
+"The `√p` wall is cleared." **Retracted.** At boundary shape the proved bound
+(`√p`) and the trivial bound (`n`) coincide, giving suppression factor exactly
+`1`. My `c ∈ [0.26, 0.71]` is *measured*; making it a theorem is the classical
+open subgroup-sum problem. **I presented a conjecture-contingent result as
+settled** — the exact failure mode the handoff's §7 warns about, and one I had
+already flagged twice in this same note (§12.2, §13.1) before repeating it.
+
+### 16.3 The redirect — and it is the program's own lesson, a third time
+
+**The suppression never needed `max_u |W_u|`.** It needs
+`avg_u[(n+W_u)^κ]`. And the moments of `W` are *exactly* `w=1` subgroup
+Vinogradov counts, which are **closed**:
+
+> **`Σ_{v∈𝔽_p} |Σ_{a∈μ_n} e_p(va)|^{2k} = p · R_k(w=1, μ_n)`**
+> — exact (additive orthogonality, including `v=0`). **V1 CONFIRMED**, relative
+> error `≤ 4·10⁻¹⁶`.
+
+So an average-based bound needs only `w=1` subgroup energy — technology the
+corpus already has (`lit_sweep7`: HBK/Konyagin transferable at `w=1`) — whereas
+the max-based bound needs an open Gauss-period estimate.
+
+**Measured (V2), boundary shape**, `avg_u[((n+W_u)/2n)^κ]` relative to the clean
+`2^{−κ}`:
+
+| n | 8 | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| κ=3 | 1.28 | 1.17 | 1.09 | 1.05 | **1.02** |
+| κ=5 | 2.05 | 1.70 | 1.30 | 1.15 | **1.08** |
+| κ=8 | 5.05 | 4.03 | 1.98 | 1.46 | **1.23** |
+
+**The average suppression converges to the clean `2^{−κ}` as `n` grows, at
+every κ** — with no dependence on any unproved Gauss-period bound. And **V3**:
+the top 1% of `|W_u|` contributes `≤7%` of the average — the heavy tail that
+kills the max bound is irrelevant to the average.
+
+> **This is the third appearance of the same lesson**: §4.1 (the `binom(2κ,κ)`
+> extremal kills pointwise bounds), §12.2 (corner tautologies are max-type
+> artefacts), and now §16.3 (the max-based Gauss-period bound is open; the
+> average-based one is closed). **In this problem, aggregate survives where
+> pointwise fails — every single time.**
+
+### 16.4 Corrected status
+
+| claim | status |
+|---|---|
+| completion identity (evenness ⟹ free completion) | **[THEOREM]** — but minor; §16.1 |
+| `Σ_c g_u(c)² = (n+W_u)^κ` | **[THEOREM]**, exact |
+| moment identity `Σ_v \|·\|^{2k} = p·R_k(1,μ_n)` | **[THEOREM]**, exact |
+| max-based suppression at boundary | **[CONTINGENT on open problem]** — §16.2 |
+| average-based suppression `→ 2^{−κ}` | **[MEASURED]**, converging in `n` |
+| average-based route needs only `w=1` energy | **[DERIV]** — the live route |
+| `Σ_z G_u(z)²` over `Sol` (the correlation) | **[OPEN]** — §15.4, unchanged |
+| `δ_N ≤ o(1)`, hence (b) | **[OPEN]** |
+
+### 16.5 What I'd tell the next session
+
+1. **Do not trust any `slack ≈ 1` without checking the regime** (§12.2). Two
+   of my twelve rounds were tautologies I nearly reported as results.
+2. **Check `κ > w` first** (§11.1, Newton). A rung with `κ ≤ w` is a theorem
+   about permutations, not about arithmetic.
+3. **Reach for the average before the max.** Three for three (§16.3).
+4. The live route is §16.3 + §15.4: bound `Σ_{u≠0}Σ_z G_u(z)²` using
+   *averaged* `w=1` subgroup energy, not pointwise Gauss-period bounds. The
+   remaining genuine gap is the `Sol`-correlation, not the suppression.
