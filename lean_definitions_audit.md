@@ -5,9 +5,10 @@ Lean proofs — not the proof steps (Lean's type-checker verifies those once a
 module compiles), but whether each defined object actually **equals** the object
 ePrint 2026/680 / FRI means, and whether any constraint was silently dropped.
 Worked against the note's transcription of 680 + the prize-talk transcript
-(`notes/boneh_transcript.md`); the 680 PDF 403s from this machine, so items
-needing the PDF are flagged in §6. Tags: ✓ faithful; ⚠ verify against PDF;
-[scope] acknowledged limitation.*
+(`notes/boneh_transcript.md`), then the two flagged items were checked against
+the actual **`2026-680.pdf`** (pp. 4–9, 19–24) — both confirmed faithful (§6).
+Tags: ✓ faithful; ✓pdf verified against the source PDF; [scope] acknowledged
+limitation.*
 
 ## 0. Build / axiom finding (prerequisite to any "machine-checked" claim)
 
@@ -96,18 +97,28 @@ way that breaks correctness. The same-`S` MCA constraint (§2) — the most
 load-bearing and easiest to lose — is present; the interleaved code, list, CA,
 and RS objects match their 680 definitions.
 
-## 6. Items to verify against the actual 680 PDF (worked from the transcription)
+## 6. Items verified against the actual 680 PDF (`2026-680.pdf`)
 
-1. **Def 4.3's exact quantifier on `S`.** We use "`∃ S` per `γ`" (matching the
-   extractor's per-challenge error set and the note's transcription). This is the
-   *conservative* reading (a larger bad set ⇒ a stronger guarantee), so proving
-   `MCAErrorLE` this way cannot over-claim safety. If 680 instead fixes `S` to the
-   nearest-codeword agreement set, confirm ours is not subtly different. ⚠
-2. **The list-challenge budget field.** We use `ε·|F|` with `F` = the RS field
-   (as 680 states the challenge). The protocol's actual charge is
-   `|Λ|/|challenge field|` (Lemma 2.21), which may be an *extension*; ensure
-   downstream instances do not silently swap `|F|` for the wrong field — exactly
-   the ledger-mixing the rs-mca Paper C warns about. ⚠
+1. **Def 4.3's exact quantifier on `S`.** ✓pdf **RESOLVED — faithful, and not
+   merely conservative.** The PDF (Def 4.3, p. 8) defines the *good* event by a
+   universal quantifier: "a point `g ∈ L` is *good* if **for every `S`** such that
+   `g` is `(S,δ)`-close to `C`, it holds that `L` is `(S,δ)`-close to `C`." Its
+   negation — the *bad* event — is therefore `∃ S : g is (S,δ)-close ∧ L is not`,
+   which is **exactly** our `mcaBadFrac`'s `∃ S` per-`γ` quantifier. So ours does
+   not fix `S` to the nearest-codeword agreement set and is not subtly different;
+   it matches the source on the nose (not just the conservative reading). ✓pdf
+2. **The list-challenge budget field.** ✓pdf **RESOLVED — faithful.** The PDF
+   states the grand list challenge as `|Λ(C^{≡m}, δ*)| ≤ ε*·|F|` with `F` the
+   **code's own field** (the same `F` of `RS[F,L,k]`), matching our
+   `ListBoundHolds` (`|Λ(C^{≡m},δ)| ≤ ε·|F|`, `F` = the RS field). The field is
+   the code field, not a separate challenge/extension field, so there is no
+   ledger-mixing at the *challenge* statement; the extension-field caution
+   (Lemma 2.21) applies only to how a *protocol instance* charges its own randomness
+   and is downstream of the definition — which is faithful as written. ✓pdf
+   Also confirmed against the PDF while there: Def 2.3/2.8/2.9/2.11/2.12/2.13,
+   Def 4.21 (line-decodable `(δ,α,(n+1)/|F|)`), Thm 4.22 (line-decoding ⟹ MCA,
+   `ε_mca ≤ α`) — the relation theorem our `mcaErrorLE_of_lineKernel_*` targets —
+   and §4.1's two-radius formal definition, which matches our `mcaBadFracProx`.
 3. **`C^{≡2}` distance convention** used by `PairAgreesOn` vs Def 2.9's column
    metric (a column differs if any row differs). Our `PairAgreesOn` is exact
    agreement on `S`, so `Δ_S = 0` is unambiguous; the ⚠ is only for the
@@ -120,6 +131,7 @@ and RS objects match their 680 definitions.
 The math objects are the right ones and defined faithfully to 680; the
 load-bearing MCA constraint (same-`S`) is present; FRI is the arity-2 line case,
 correctly the general reduction instantiated. The only real scope limit is
-`>2`-batching (curves). Two conventions (§6.1, §6.2) are worth a final check
-against the PDF. The reduction is proved as a conditional on the kernel; the
-smooth-domain kernel it instantiates against remains open.
+`>2`-batching (curves). The two flagged conventions (§6.1 Def 4.3 `∃S`
+quantifier, §6.2 list budget `ε·|F|`) have now been checked against
+`2026-680.pdf` and are both faithful. The reduction is proved as a conditional on
+the kernel; the smooth-domain kernel it instantiates against remains open.
