@@ -119,3 +119,76 @@ solely by the diagonal-exact top energy `R_w`. (The layer-cake threshold becomes
 `experiments/verify_halasz_w2_bound.py`: confirms `R_2 = 2s²−s`, the identity
 `Σ_η|P(η)|⁴ = p²R_2`, and `S ≤ 32p²/s² + p²e^{−s/8}` for
 `(p,s) ∈ {(37,6),(163,18),(577,24)}`.
+
+---
+
+## 6. Signed → constant weight: closing fixed `w` (the `[NOT FOUND]` `w=2, k=Θ(s)` kernel)
+
+The theorem above bounds the *signed* concentration `ρ_±`. The list kernel is the
+*constant-weight-`m`* count `Λ_max = max_z X_z`, `X_z = #{M⊆μ_s : |M|=m, Σ_{a∈M}v_a=z}`.
+Passing from one to the other through the *unrestricted* ±1 sum loses `2^{s(1−H₂(ρ))}`
+(exponential off rate `1/2`). The fix is **exponential tilting**.
+
+### 6.1 The tilted model
+
+Let `η_a ∈ {0,1}` iid Bernoulli(`q`) with `q = m/s`, so the typical weight is `m`.
+Its characteristic factor is
+```
+|𝔼[e_p(η_a ξ·v_a)]| = |1−q+q e_p(ξ·v_a)| = √(1 − 4q(1−q) sin²(π ξ·v_a/p)) =: f_q(ξ,a).
+```
+Since `√(1−x) ≤ e^{−x/2}`, `f_q ≤ exp(−2q(1−q) sin²(π ξ·v_a/p))`, and the **identical
+layer-cake proof** (Steps 2–4, now with `Σ_a sin²(π ξ·v_a/p) = s/2 − ½ Re P(ξ)`)
+gives, using the *same* diagonal-exact 4th moment `Σ_ξ|P(ξ)|⁴ = p^w R_2`, `R_2 = 2s²−s`:
+```
+ρ_tilt := max_z Pr_η[Σ_a η_a v_a = z]  ≤  32/s² + e^{−q(1−q)s/2}.
+```
+(`R_2 = 2s²−s` is diagonal-exact for **every** `w ≥ 2`: `a+b=c+d, a²+b²=c²+d² ⇒
+{a,b}={c,d}`, and the higher power sums then match automatically.)
+
+### 6.2 The decoupling (a tautology) and the bound
+
+`X_z · q^m(1−q)^{s−m} = Pr_η[Σ η_a v_a = z, \text{wt}=m] ≤ Pr_η[Σ η_a v_a = z] ≤ ρ_tilt`, so
+```
+Λ_max ≤ ρ_tilt / (q^m(1−q)^{s−m}) = ρ_tilt · C(s,m)/Pr[Bin(s,q)=m] ≤ ρ_tilt · C(s,m)(s+1).
+```
+For rate `ρ = m/s` bounded away from `0,1` (so `q(1−q)=Θ(1)`, the `e^{−q(1−q)s/2}` term
+is `o(1/s²)`),
+```
+Λ_max ≤ 33 · C(s,m)/s  ≤  33 · (p^w/s) · max(1, A),   A = C(s,m)/p^w.
+```
+
+### Theorem (constant-rate, fixed `w`)
+
+> For fixed `w ≥ 2` and rate `ρ ∈ (0,1)` constant, `Λ_max ≤ C_{w,ρ}·(p^w/s)·max(1,A)`.
+> Hence **`Λ_max ≤ poly(s)·max(1,A)` whenever `p = poly(s)`** — in particular for
+> every deployed smooth-domain field (`p` a fixed power of `s`). Load-bearing input:
+> `ρ_tilt ≤ 32/s²`, i.e. only the diagonal-exact `R_2` (two power sums determine two
+> points). No Weil bound, no `√p`, no all-order energy.
+
+Verified: `experiments/verify_decoupling_w2.py` (`core_ok`, `final_ok` = True for all
+`m`, `μ_18⊂𝔽_163`); `ρ_tilt·s² ≤ 1.5` for `w∈{2,3}`, `s∈{12,18,24}`.
+
+### 6.3 What this closes — and what it does NOT (honest scope)
+
+- **Closes:** the `w = 2` (and every fixed `w`) list kernel at `k = Θ(s)` — exactly
+  the `w≥2, k=Θ(s)` max-fiber that lit sweeps #8–#11 recorded as `[NOT FOUND]`. The
+  program's pessimism ("needs all moments / Stepanov-for-systems") was **assembler-
+  specific**: it assumed Cauchy–Schwarz (energy → `ℓ∞`, loses `p^{w/2}`, hence needs
+  all orders). Tilted **Halász** extracts `ℓ∞` from the *single* diagonal-exact 4th
+  moment — the "swap the assembler" thesis, realized end to end.
+- **Does NOT close the prize.** The prefactor is `p^w`. At proximity `δ = capacity − η`
+  the arity is `m = k + w` with `w = ηs`, so **fixed `w` is `δ` within `O(w/s)` of
+  capacity** (the top sliver, just below the KKH counterexamples at `δ = capacity`).
+  For a **constant gap** `η = Θ(1)` (the bulk of the hard zone `(Johnson, capacity)`,
+  where `w = Θ(s)`), `p^w` is super-polynomial and the bound is vacuous. So this
+  resolves list-decoding *within `O(1/s)` of capacity*, not to within a constant of it.
+- **Also honest:** (i) `poly(s)` requires `p = poly(s)` (true for deployed fields,
+  where `p` is a fixed power of `s`; false for adversarially huge `p`); (ii) constants
+  are loose — `ρ_tilt ≤ 32/s²` overshoots the true `≈ 1/p²` by `~s²`, so the poly
+  degree (`p^w/s`) is far from optimal; the *rate*, not the degree, is the content;
+  (iii) `w` fixed and `ρ` constant are used in the `e^{−q(1−q)s/2}` absorption.
+
+The net: the near-capacity (fixed-`w`) fiber is now provably `poly·annealed`, driven
+solely by the diagonal-exact energy — the first unconditional max-fiber bound in the
+hard zone. Reaching `w = Θ(s)` needs the `p^w` prefactor removed, i.e. the higher
+energies `R_k` (`k > w`, no longer diagonal-exact) controlled — the genuine residual.
