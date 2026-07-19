@@ -181,6 +181,15 @@ route.
   has parallel-track edits).
 - β ≤ w√p: **[THEOREM]** (Weil, completing the subgroup sum), machine-checked.
 - Λ_max ≤ A + binom(w√p+m−1, m): **[THEOREM, unconditional]**, machine-checked.
+  **The Fourier-inversion step `X_z ≤ A + max_{ξ≠0}|Ŝ(ξ)|` and the pointwise
+  factorization `ψ(ξ·E_w M) = ∏_{a∈M} z_a` are now ALSO in Lean**
+  (`Proxigap/InteriorBound.lean`, `interior_fiber_bound` / `_choose`,
+  `XPt_le_of_Shat_bound`, `addChar_orthog`; standard axioms, 0 sorry,
+  wired into the root). The end-to-end interior bound
+  `X_z ≤ C(s,m)/pʷ + binom(β+m−1, m)` is machine-checked with the Weil bound
+  `β ≤ w√p` as the single named hypothesis `hWeil` (Weil–Carlitz–Uchiyama, the
+  one classical input mathlib lacks). Only the Weil bound itself remains
+  documented-not-Leaned.
 - Λ_max ≤ poly·A: **[THEOREM in the deep interior** n ≥ 4(w√p+m), m ≳ w log p**]**;
   **[open in the boundary layer]** = reserve boundary = the Vinogradov/Mudgal
   target. Independent of the MCA middle-band track; feeds the LIST grand

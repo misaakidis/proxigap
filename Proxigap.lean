@@ -22,3 +22,7 @@ import Proxigap.LineDecoding
 import Proxigap.CurveDichotomy
 import Proxigap.TwoTier
 import Proxigap.TwoTierCollapse
+import Proxigap.Majorization
+import Proxigap.NewtonBridge
+import Proxigap.Rigidity
+import Proxigap.InteriorBound
