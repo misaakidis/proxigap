@@ -255,3 +255,95 @@ A0(1)–(3). The one change required before "Layer 1 is a theorem" is stating th
 form, or carry FKM's `ξ`-relative normality (Def. 1.3(3)) through the
 bookkeeping. E4's derivation should still be *written*, but §6.1 is evidence its
 stated form is **right**.
+
+---
+
+## 6.4 §5 SUBSTANTIALLY WEAKENED — the involution clause needs `r ≥ 3`, and we are rank 2
+
+*A third self-correction, found by re-reading FKM's definitions rather than
+reasoning from the structure.*
+
+§5.2 asserted: *"any tuple containing the index `d/2` must be checked for
+`r`-normality with respect to `ξ` … not plain normality."* **I invoked that
+clause without checking it applies at our rank.** FKM restrict it explicitly:
+
+- **Def. 1.3(2)**: *"**If `r ⩾ 3` is an integer**, we say that `(γ,σ)` is
+  `r`-normal…"*
+- **Def. 1.3(3)**: *"**If `r ⩾ 3` is an integer**, and `ξ ∈ PGL₂(𝔽̄_p)` is a
+  given involution…"*
+- **Cor. 1.6(2)**: *"If `𝓕` is of `SL_r`-type **with `r ⩾ 3`**, and `p > r`…"*
+
+**Every `r`-normality notion, and the entire special-involution clause, is
+defined only for `r ≥ 3`.** Our sheaves are **rank 2**.
+
+### 6.4.1 Why rank 2 is the easy branch
+
+At `r = 2`, `SL₂ = Sp₂` (it preserves `∧²`), and `Std ≅ Std^∨`. Duals therefore
+carry **no extra information**, which is exactly why FKM need the `σ_i` and the
+involution only from `r ≥ 3` on. The applicable clause is the self-dual one:
+
+> **Cor. 1.6(1) / Thm 1.5(1)**: for `Sp_r`-type, `H²_c = 0` provided *"either
+> `γ` is **normal**, or `h ≠ 0`"* — **plain normality (Def. 1.3(1)), with no
+> involution clause at all.**
+
+Plain normality is precisely `M1_goursat_2kappa.md` **Lemma 5.1's parity
+criterion**. So M1's original conclusion was right, and my §5 "correction" of it
+introduced a requirement that does not exist at rank 2.
+
+### 6.4.2 The one caveat — the determinant twist
+
+Cor. 1.6(1) says *"self-dual, so that `K` is real-valued"*. Our `T_j(t)` is **not**
+real-valued, because `det 𝓕_j` is non-trivial. For rank 2, `𝓕^∨ ≅ 𝓕 ⊗ det^{-1}`,
+so self-duality needs a twist by a **square root of `det 𝓕_j`**:
+
+    𝓛² ≅ det 𝓕_j = c_j·L_{χ_(j)}(t) ⊗ L_{ψ(−1/4t)}.
+
+`ψ(−1/4t)` has the square root `ψ(−1/8t)`; the Kummer part has one when the
+character order permits (else after a quadratic extension). **This twist is
+routine but has not been carried out**, and it is what the reduction to the
+`Sp₂`/self-dual branch formally requires.
+
+### 6.4.3 Revised status of §5
+
+| claim | status |
+|---|---|
+| `T_{d/2}(−t) = χ₂(−1)conj(T_{d/2}(t))`, exact | **STANDS** (verified `3·10⁻¹⁴`) |
+| `[−1] ∈ Aut₀^d(𝓕_{d/2})`, i.e. a special involution exists | **STANDS** |
+| *therefore* Layer 1 needs `ξ`-relative normality | **WITHDRAWN** — that clause is `r ≥ 3` only |
+| Layer 1's criterion at `j = d/2` is plain normality | **[PLAUSIBLE]** — modulo the `det` square-root twist (§6.4.2) |
+
+**The observation survives; the consequence I drew from it does not.** At rank 2
+the special involution is real but *inert* for the `H²` criterion.
+
+## 6.5 Final specialist verdict
+
+**Three probes, and after this correction, zero surviving problems:**
+
+| probe | outcome |
+|---|---|
+| §4 `G_geom ⊇ SL₂` (attacked via `[2]_*`) | attack failed — **corpus survives** |
+| §5 `j = d/2` needs `ξ`-relative normality | **withdrawn** — `r ≥ 3` clause, we are `r = 2` |
+| §6 determinant off by a factor 2 | **refuted** — corpus correct |
+
+> **I would sign off on Layer 1's reduction**, subject to two routine items that
+> are neither of them the thing anyone was worried about:
+> 1. carry out the determinant square-root twist to land formally in the
+>    self-dual (`Sp₂`) branch (§6.4.2);
+> 2. write E4 — whose *stated form* §6.1 now independently confirms.
+
+**On the reviewers' "single point of failure".** The FKM fit is in materially
+better shape than when they raised it: the statement is verbatim correct, the
+multi-sheaf case is covered by §2, "bountiful" is not required, A0's
+cross-moments are FKM's own prescribed checks, and my three attempts to break
+the hypotheses all failed. **What remains is bookkeeping, not a gap.**
+
+### 6.6 A note on my own reliability in this review
+
+Of my three specialist findings, **two were wrong** (§6 determinant, §5's
+consequence), and both errors were *interpretive* — a factor-of-2 inference and
+an unchecked hypothesis range — while every underlying computation (purity,
+`M₄`, the involution identity) held. That is the sixth and seventh instance of
+this session's standing pattern. **A reader should weight my structural
+observations above my inferences from them**, and the observations here (§1's
+`FT([2]_*)` identification, §2's GOS rank proof, §5's exact involution identity)
+are the parts worth keeping.
