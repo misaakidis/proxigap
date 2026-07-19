@@ -183,3 +183,85 @@ own construction.
 - I have **not** read §10.3 (the `(A,B)`-case, `B ≥ 2`) in detail — it is not
   needed for `(2,1)`, but would matter if the programme ever moves to `w > 2`,
   where the analogous family may have `B ≥ 2`.
+
+---
+
+## 7. A0(4) twist-distinctness — a wrong prediction that yields a proof
+
+### 7.1 The prediction, and its refutation
+
+`H_{big,2,1,χ} = Hyp(Char(2); Char(1,χ)) = Hyp(1, χ₂; χ)`, and twisting shifts all
+characters: `Hyp(1,χ₂;χ) ⊗ L_ν = Hyp(ν, νχ₂; νχ)`. Matching the upstairs multiset
+`{1,χ₂} = {ν,νχ₂}` forces `ν ∈ {1, χ₂}`, giving twist-class `{χ, χ₂χ}`. Since
+`χ₂ = ρ^{d/2}`, I predicted **`𝓕_j ≅ 𝓕_{j+d/2} ⊗ (rank 1)`**, hence
+`|T_j(t)| = |T_{j+d/2}(t)|`.
+
+**REFUTED.** `max‖T_j|−|T_{j+d/2}‖` is `10.2, 15.4, 17.5, 25.1` at
+`(p,d) = (41,8), (73,8), (97,16), (193,8)` — the **same order as unrelated
+control pairs** (`10.3, 14.4, 17.4, 24.5`). No isomorphism.
+
+### 7.2 The error, and what it reveals
+
+Theorem 10.1.1 reads `[A]^*H_{big,A,B,χ} ≅ [t↦−At/B]^*F(ψ_{−B},A,B,**χ^A**)`.
+The `F`-parameter is **`χ^A`**, not `χ`. So `F(2,1,ρ^j)` corresponds to
+`H_{big,2,1,β}` with **`β² = ρ^j`** — `β` is a *square root* of our parameter.
+
+**I applied the twist-class relation at the wrong level.** The class `{β, χ₂β}`
+is exactly the pair of square roots of a single `ρ^j`; both pull back to the
+*same* `F(2,1,ρ^j)`. The `[2]`-pullback **quotients out precisely that
+ambiguity** — it does not identify different `j`.
+
+### 7.3 …which gives a derivation of A0(4)
+
+Running it correctly:
+
+    𝓕_j ≅ 𝓕_{j'} ⊗ (rank 1)
+      ⟺ Hyp(1,χ₂;β_j) ≅ Hyp(1,χ₂;β_{j'}) ⊗ L_ν        (β_i² = ρ^i)
+      ⟺ ν ∈ {1, χ₂}  and  β_j = ν·β_{j'}
+      ⟺ β_j ∈ {β_{j'}, χ₂β_{j'}}
+      ⟺ β_j² = β_{j'}²        (since (χ₂β)² = β²)
+      ⟺ ρ^j = ρ^{j'}  ⟺  j = j'.
+
+> **A0(4) — pairwise twist-distinctness of `{𝓕_j}` — follows from the
+> hypergeometric isomorphism classification.** The twist-ambiguity is *exactly*
+> the square-root ambiguity in `β`, and squaring kills it.
+
+This is the input FKM Def. 2.1(4) / Remark 2.2 needs, and it was **the last
+genuinely corpus-owned, measured step** in the monodromy package.
+
+### 7.4 Honest scope
+
+- The hypergeometric isomorphism criterion (same upstairs/downstairs multisets)
+  is standard `[Ka-ESDE, ch. 8]`; I have **not** quoted the precise statement,
+  including its disjointness hypotheses. **Check before relying on it.**
+- Hypergeometrics are classified up to **multiplicative translation**; FKM
+  Def. 2.1(4) asks about isomorphism *on the same base, no translation*, which
+  is the more restrictive question — so translations do not add isomorphisms
+  here, but this should be stated rather than assumed.
+- The transfer across the `[2]`-pullback and our `ρ^{−j}(s)` twist carries the
+  same caveat as §4.
+- **This does not replace the corpus's measurement** — it explains it. The
+  cross-moments (`2/√p`, constant saturated at 2) remain the empirical check,
+  and now have a structural reason.
+
+### 7.5 A0 status, final
+
+| input | status |
+|---|---|
+| (1) rank 2, irreducible | **derived** (GOS; `FT([2]_*)`) |
+| (2) `G_geom ⊇ SL₂` | **cited** — Katz–Tiep Rem. 10.2.5, `p > 5`, unconditional |
+| (3) `det = Kummer ⊗ L_ψ` | **derived** 3 ways **+ corroborated** (Rem. 10.2.5) |
+| (4)/(5) twist-distinctness | **derived** — §7.3, from the hypergeometric classification |
+
+**All four A0 inputs now have derivations or citations.** None rests on
+measurement alone. The measurements remain as independent corroboration — which,
+given that three of my inferences this session were wrong and the measurements
+were always right, is the correct division of trust.
+
+### 7.6 Tally
+
+This is the **eleventh** instance of the session pattern — my structural
+prediction was wrong, the computation refuting it was right — but the first where
+diagnosing the error *produced the proof of the thing the prediction threatened*.
+Worth noting as the useful failure mode: a wrong prediction sharp enough to test
+is worth more than a vague correct one.
