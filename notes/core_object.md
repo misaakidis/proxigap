@@ -17,9 +17,17 @@ M\mapsto(e_1(M),\dots,e_w(M)),\qquad w=m-k,
 \Lambda_{\max}(m)=\max_{z}\bigl|E_w^{-1}(z)\bigr|,\qquad
 \delta^*(\varepsilon^*)=\sup\{1-m/n:\ \Lambda_{\max}(m)\le\varepsilon^*q\}.
 \]
-By Newton–Girard, \((e_1,\dots,e_w)\leftrightarrow(p_1,\dots,p_w)\):
-truncated power sums (Weyl-type sums over \(m\)-sets), *not* "incomplete
+By Newton–Girard, \((e_1,\dots,e_w)\leftrightarrow(p_1,\dots,p_w)\) **whenever
+\(1,\dots,w\) are invertible** (char \(0\) or char \(>w\); here \(p>w\), so it
+holds): truncated power sums (Weyl-type sums over \(m\)-sets), *not* "incomplete
 character sums" in the analytic sense.
+
+*(Characteristic hypothesis added 2026-07-19. It was previously omitted here,
+uniquely in the corpus — everywhere else the condition is stated. The
+\(p\Rightarrow e\) direction genuinely needs it and is machine-checked with
+exactly this hypothesis as `Proxigap.esymm_eq_of_psum_eq_le`
+(`Proxigap/PowerSumRigidity.lean`); the \(e\Rightarrow p\) direction is
+unconditional.)*
 
 ## Polarity map (who studies what)
 
