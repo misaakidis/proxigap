@@ -328,3 +328,75 @@ carry weight. (2) Bound the lifting rate at consecutive tower levels — §7.4's
 corrected target, the live form of Target E′. (3) Finish the Lean general theorem
 along the documented route. (4) Everything else in `live_routes_B2.md` is
 unchanged.
+
+---
+
+## 12. Cross-track synthesis (Fable track, post-review): the spiral has closed
+
+*Added after reviewing §§1–11 against the full corpus. Three observations and
+a proof-shape proposal; statuses honest.*
+
+### 12.1 The spiral observation `[ARGUED, with receipts]`
+
+§6.4's algebraic component — orbits with `(x,y) ≠ 0` in `ℤ[ζ_s]×ℤ[ζ_{s/2}]`,
+bad exactly at the finitely many `𝔭 ⊇ (x,y)`, flat band profile — **is the
+unit-resonance / ideal-privacy object of the earliest admissibility work**
+(`submission_stark_prime_admissibility.md` §A.5.3: tail coincidences are unit
+resonances `α′ = u·π^kσ(α)` [verified at s=64, every cluster]; census
+`R(s) ∼ s^{1.2}` [measured]; the residual axiom = ideal privacy, with the
+Bang–Zsygmondy/BHV classified-exception architecture named). The program went
+around the whole perimeter — coding, monodromy, LO, geometry — proving
+everything on the way, and returned to its starting conjecture with: char-0
+solved exactly (§3), the tower-level structure identified (§7.1), the mean
+proven right (§6.3), Layer 1 empty (§1), and divisor-size arguments ruled out
+(§7.5). **The final lemma of the whole program is ideal privacy on the
+FRI tower.** Everything else is proved around it.
+
+### 12.2 What died with the fold (updating my own prior) `[REFUTED-mechanism]`
+
+My previous top-ranked direction (moment-level fold recursion as *mechanism*)
+is dead — `h_{u,t} = P(t)` makes the fold analytically trivial at the moment
+level, its third independent blindness (Stepanov, ℓ∞, now moments). Pattern
+across the corpus, now with enough data to state: **every "use the fold as an
+analytic engine" route dies; every "count an enumerable algebraic family"
+route survives** (condensate, sectors, resonances, chains). The fold is the
+problem's coordinate system, never its mechanism.
+
+### 12.3 Proof-shape proposal for the final lemma `[PROPOSED]`
+
+1. **Norm-chain collapse (test first).** `y` lives one tower level below `x`
+   (§7.1); check at the spike primes whether lifting pairs satisfy
+   `𝔭 ∩ ℤ[ζ_{s/2}] ⊇ (N_{v→v−1}(x))` — i.e. level-(v−1) divisibility is
+   *implied* by level-v via the norm. If yes [predicted], the two-level
+   correlation §7.3 collapses to single-level divisibility + chain counting,
+   and §7.6's recursion is explained rather than anomalous.
+2. **Per-prime privacy via the resonance census.** The needed statement:
+   a single degree-one `𝔭` contains at most `poly(s)` of the height-≤6
+   invariants — equivalently, the primitive resonance classes meeting `𝔭`
+   number `poly(s)`. The census (measured `s^{1.2}`) is the count of classes;
+   what needs proof is that classes don't concentrate in one `𝔭`. Candidate
+   tools: the gauge-fixed odd-ideal state space (already in §A.5.3 of the
+   admissibility note), height/valuation budgets per orbit, and the
+   Bang–Zsygmondy exception-classification pattern. NOT candidate tools:
+   divisor-size bounds (§7.5), naive S-unit counting (Beukers–Schlickewei
+   constants are `2^{Θ(φ(s))}` — checked, useless).
+3. **The Serre-exceptional endgame.** §8's own correction points here: expect
+   the final theorem to have an **explicitly enumerable exceptional-prime
+   set** (primes dividing a listed poly-size family of resonance invariants),
+   with `δ*` computed by census on the exceptions — a *decidable dichotomy*
+   answering the prize's universal quantifier over `(𝔽, ℒ, k)` completely:
+   asymptotic theorem off the list + finite certification on it. The corpus
+   already runs this architecture for admissibility and gas-emptiness.
+4. **Discovery engine: spike-prime forensics.** Factor the actual invariants
+   of the excess orbits at `p = 7937` (`s = 64`) in `ℤ[ζ_{64}]`: predict all
+   spike orbits share one `𝔭` and are unit/Galois translates of ≤ 3
+   primitives. Confirmation makes step 2's statement concrete; refutation
+   (many unrelated primitives in one `𝔭`) would be the first genuine evidence
+   *against* ideal privacy — equally decisive.
+
+### 12.4 Next actions (revised order)
+
+(1) §12.3.4 spike forensics [one script, decisive either way];
+(2) §12.3.1 norm-chain test [cheap];
+(3) more spike primes for §7.6 [as previously listed];
+(4) then the privacy lemma attempt with the gauge-fixed ideal state space.
