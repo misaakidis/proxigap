@@ -55,16 +55,17 @@ theorem newton_multiset {σ : Type*} [Fintype σ] (f : σ → F) (k : ℕ) :
 /-- **`w` power sums determine the elementary symmetric functions.**  If `1,…,w`
 are invertible in `F` and two `w`-point families have equal power sums up to order
 `w`, then all their `Multiset.esymm` agree. -/
-theorem psum_determines_esymm {σ : Type*} [Fintype σ] {w : ℕ}
-    (hw : Fintype.card σ = w) (fa fb : σ → F)
+theorem psum_determines_esymm {σa σb : Type*} [Fintype σa] [Fintype σb] {w : ℕ}
+    (hwa : Fintype.card σa = w) (hwb : Fintype.card σb = w)
+    (fa : σa → F) (fb : σb → F)
     (hchar : ∀ k : ℕ, 1 ≤ k → k ≤ w → (k : F) ≠ 0)
     (hpsum : ∀ k : ℕ, 1 ≤ k → k ≤ w → (∑ i, (fa i) ^ k) = ∑ i, (fb i) ^ k) :
     ∀ k, (Multiset.map fa univ.val).esymm k = (Multiset.map fb univ.val).esymm k := by
   classical
-  have hcard : Multiset.card (Multiset.map fa (univ : Finset σ).val) = w := by
-    rw [Multiset.card_map]; exact hw
-  have hcardb : Multiset.card (Multiset.map fb (univ : Finset σ).val) = w := by
-    rw [Multiset.card_map]; exact hw
+  have hcard : Multiset.card (Multiset.map fa (univ : Finset σa).val) = w := by
+    rw [Multiset.card_map]; exact hwa
+  have hcardb : Multiset.card (Multiset.map fb (univ : Finset σb).val) = w := by
+    rw [Multiset.card_map]; exact hwb
   intro k
   induction k using Nat.strong_induction_on with
   | _ k ih =>
@@ -102,17 +103,18 @@ multisets.  So the `2w`-tuples of any `w`-set matching in the first `w` power su
 are exactly the permutation (diagonal) ones — the diagonal-exact energy `R_w` with
 no accidental additive excess, the `w`-uniform arithmetic input of the fixed-`w`
 tilted-Halász list bound (`notes/halasz_w2_proof.md §"General w"`). -/
-theorem psum_determines_multiset {σ : Type*} [Fintype σ] {w : ℕ}
-    (hw : Fintype.card σ = w) (fa fb : σ → F)
+theorem psum_determines_multiset {σa σb : Type*} [Fintype σa] [Fintype σb] {w : ℕ}
+    (hwa : Fintype.card σa = w) (hwb : Fintype.card σb = w)
+    (fa : σa → F) (fb : σb → F)
     (hchar : ∀ k : ℕ, 1 ≤ k → k ≤ w → (k : F) ≠ 0)
     (hpsum : ∀ k : ℕ, 1 ≤ k → k ≤ w → (∑ i, (fa i) ^ k) = ∑ i, (fb i) ^ k) :
     Multiset.map fa univ.val = Multiset.map fb univ.val := by
   classical
-  have hesymm := psum_determines_esymm hw fa fb hchar hpsum
-  have hcard : Multiset.card (Multiset.map fa (univ : Finset σ).val) = w := by
-    rw [Multiset.card_map]; exact hw
-  have hcardb : Multiset.card (Multiset.map fb (univ : Finset σ).val) = w := by
-    rw [Multiset.card_map]; exact hw
+  have hesymm := psum_determines_esymm hwa hwb fa fb hchar hpsum
+  have hcard : Multiset.card (Multiset.map fa (univ : Finset σa).val) = w := by
+    rw [Multiset.card_map]; exact hwa
+  have hcardb : Multiset.card (Multiset.map fb (univ : Finset σb).val) = w := by
+    rw [Multiset.card_map]; exact hwb
   -- the two monic products of linear factors are equal, coefficient by coefficient
   have hPeq : (Multiset.map (fun a => Polynomial.X - Polynomial.C a) (Multiset.map fa univ.val)).prod
       = (Multiset.map (fun a => Polynomial.X - Polynomial.C a) (Multiset.map fb univ.val)).prod := by
