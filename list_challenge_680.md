@@ -212,9 +212,18 @@ The reduction (MCA → list kernel via the pointwise dichotomy and the four
 generator regimes), the interior list bound (Weil + Newton majorization), and
 the boundary symmetry and Vandermonde inequality are formalized in Lean 4
 (mathlib), each with the standard axioms propext / Classical.choice / Quot.sound
-and no `sorry`. The intent is that the *provable* parts of these challenges carry
-a checkable certificate, and that the open core is stated precisely enough to be
-attacked or refuted without ambiguity.
+and no `sorry`. The defined objects (relative distance, the RS code, list size,
+correlated agreement CA and mutual correlated agreement MCA, pairwise agreement)
+were independently audited against ePrint 2026/680 and found faithful — in
+particular the load-bearing MCA quantifier (the *same* agreement set `S` for the
+point and for the pair, distinguishing MCA from CA) is present, so the reduction
+is non-vacuous rather than a proof about the weaker CA. The one input to the
+interior bound not yet mechanized — Newton's identity turning `m|e_m| ≤ β Σ|e_i|`
+into the hypothesis of the majorization lemma — is the named mathlib lemma
+`MvPolynomial.mul_esymm_eq_sum`, so the interior theorem is a fully scoped
+formalization target. The intent is that the *provable* parts of these
+challenges carry a checkable certificate, and that the open core is stated
+precisely enough to be attacked or refuted without ambiguity.
 
 ## 8. Why this matters for FRI/STARK provers
 
