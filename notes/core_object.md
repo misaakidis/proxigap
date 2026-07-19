@@ -156,3 +156,24 @@ peer-reviewed result currently supplies in the prize regime.
 - [VERIFIED] Sivek Thm 2; BGM 2206.05256; DSH venue (prior pass).
 - Cheng–Wan (SIAM JC 2007, DLP-hardness) noted as wrong-kind, not a polarity
   neighbor.
+
+**Lit sweep #5 (2026-07-19).** Interior-band concentration
+\(\Lambda_{\max}(m)\le\mathrm{poly}(n)\cdot A(m)\) vs boundary-only KKH blowup:
+[`lit_sweep5_list_interior_maxfiber.md`](lit_sweep5_list_interior_maxfiber.md).
+Independent of MCA.
+
+**Lit sweep #6 (2026-07-19).** Methodology for the gas term: √q-free
+structure-plus-remainder decompositions (truncated second moment first):
+[`lit_sweep6_structure_remainder_methods.md`](lit_sweep6_structure_remainder_methods.md).
+
+**Lit sweep #7 (2026-07-19).** Converged kernel method: higher-order energies
+and joint power-sum equidistribution on \(\mu_s\) (quantity-dependent √q
+reopens character sums for **large** moments):
+[`lit_sweep7_energy_powersum_kernel.md`](lit_sweep7_energy_powersum_kernel.md).
+
+**Lit sweeps #8–#10 (2026-07-19).** \(X_0\) joint vanishing
+([`lit_sweep8_X0_joint_vanishing.md`](lit_sweep8_X0_joint_vanishing.md));
+Dickson fibers on \(\mu_s\)
+([`lit_sweep9_Dickson_fibers_subgroup.md`](lit_sweep9_Dickson_fibers_subgroup.md));
+sign-layer Littlewood–Offord / fold decorrelation
+([`lit_sweep10_Littlewood_Offord_signlayer.md`](lit_sweep10_Littlewood_Offord_signlayer.md)).

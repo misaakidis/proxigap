@@ -50,6 +50,12 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [cluster_count_Nt.md](cluster_count_Nt.md) | Lit sweep Q1–Q5: cluster count \(N_t\) / RS+one-row coset weights; [BREAKS]/[NOT FOUND] |
 | [lit_sweep3_mixed_coset_subset.md](lit_sweep3_mixed_coset_subset.md) | Lit sweep #3: mixed ensembles (B8), coset-leader normalization (B10), subset-restricted RS (persistent sector); Q3 synthesis = new open problem |
 | [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md) | Lit sweep #4: lists on agreement set \(S\subset\mu_n\) beyond Johnson; Q1–Q4 + fiber-free attack (680 vocab; worst-case residue vs B8/reserve) |
+| [lit_sweep5_list_interior_maxfiber.md](lit_sweep5_list_interior_maxfiber.md) | Lit sweep #5: **list** grand challenge — \(\Lambda_{\max}\le\mathrm{poly}\cdot A\) in open interior reserve band (\(E_w\) form); independent of MCA |
+| [lit_sweep6_structure_remainder_methods.md](lit_sweep6_structure_remainder_methods.md) | Lit sweep #6: **methods** — √q-free structure-plus-remainder techniques for gas/residual fiber bounds (not the RS object) |
+| [lit_sweep7_energy_powersum_kernel.md](lit_sweep7_energy_powersum_kernel.md) | Lit sweep #7: **converged kernel** — higher-order energies & joint power-sum equidistribution on \(\mu_s\); quantity-dependent √q |
+| [lit_sweep8_X0_joint_vanishing.md](lit_sweep8_X0_joint_vanishing.md) | Lit sweep #8: \(X_0\) / max fiber of joint power sums on \(\mu_s\), \(s\sim\sqrt{p}\), \(w\ge 2\) — ranked theorems |
+| [lit_sweep9_Dickson_fibers_subgroup.md](lit_sweep9_Dickson_fibers_subgroup.md) | Lit sweep #9: Dickson value sets / fibers on \(\mu_s\), \(s\sim\sqrt{p}\); multivariate target [NOT FOUND] |
+| [lit_sweep10_Littlewood_Offord_signlayer.md](lit_sweep10_Littlewood_Offord_signlayer.md) | Lit sweep #10: Erdős–LO anticoncentration over \(\mathbb F_p\) for signed sums on \(\mu_s\); sign condensate; joint fold decorrelation [NOT FOUND]s |
 | [inspiration_cross_domain.md](inspiration_cross_domain.md) | Cross-domain analogues for \(N_t\) + persistent sector (sparse zeros, Levenshtein, spiked models) |
 | [primer_approach_680.md](primer_approach_680.md) | **Textbook primer** — 680 language from RS/MCA to \(N_t\) reduction (self-contained) |
 | [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md) | Coset/MDS geometry of \(N_t\), B21–B22, open kernel, Track B |

@@ -59,6 +59,13 @@ generic (“two-fluid” / condensate / gas); **reserve** \(H_2(\rho)/\log_2 q\)
 2. **Lists on a fixed agreement set \(S\subset\mu_n\)** — beyond Johnson, worst-case
    \(S\) (fiber-aligned branch settled bad; open = non-aligned / good translate).
    Lit: [`notes/lit_sweep4_restricted_list_Z.md`](notes/lit_sweep4_restricted_list_Z.md).
+3. **List grand challenge (independent)** — \(\Lambda_{\max}\le\mathrm{poly}\cdot A\) in the
+   **open interior** of the reserve band (\(E_w\) max-fiber form). Boundary blowup = KKH;
+   interior concentration **[NOT FOUND]**.
+   Lit: [`notes/lit_sweep5_list_interior_maxfiber.md`](notes/lit_sweep5_list_interior_maxfiber.md).
+   Gas-bound **methods** (√q-free structure+remainder): [`notes/lit_sweep6_structure_remainder_methods.md`](notes/lit_sweep6_structure_remainder_methods.md).
+   Converged **energy / joint power-sum** kernel: [`notes/lit_sweep7_energy_powersum_kernel.md`](notes/lit_sweep7_energy_powersum_kernel.md).
+   Sign-layer LO / fold decorrelation: [`notes/lit_sweep10_Littlewood_Offord_signlayer.md`](notes/lit_sweep10_Littlewood_Offord_signlayer.md).
 
 Almost-all generators already track the reserve via B8 + §7.5; the prize residue
 is **worst-case** lines / sets \(S\). Target quantity is always
@@ -71,7 +78,7 @@ line-annealed error.
 |---|---|---|
 | Primers (680 language) | [`notes/primer_approach_680.md`](notes/primer_approach_680.md) | Teaching MCA → counting |
 | Citation graph | [`notes/literature.md`](notes/literature.md) | Who cites whom; gaps |
-| Lit sweeps | `notes/cluster_count_Nt.md`, `lit_sweep3_*`, `lit_sweep4_*` | What is [NOT FOUND] externally |
+| Lit sweeps | `notes/cluster_count_Nt.md`, `lit_sweep3_*`–`lit_sweep7_*` | [NOT FOUND]s; #7 = energy / joint power-sum kernel |
 | Fold / IRS identity | [`notes/rung_theorem.md`](notes/rung_theorem.md) + `Proxigap/Rung.lean` | Descent / even-odd split |
 | Energy / admissibility | `notes/first_principles_*`, `physics_primer_*`, submission drafts | Additive-energy / STARK-prime track (parallel; not the MCA line kernel) |
 | Experiments | `experiments/verify_B*.py`, `midW_coset_census.py`, `leader_genericity_census.py` | Small-field checks for B-lemmas |

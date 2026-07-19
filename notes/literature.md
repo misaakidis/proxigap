@@ -97,7 +97,11 @@ Systems whose prover PCS is FRI/RS (not pure KZG): see [ethereum_fri_pcs.md](eth
 
 Cluster-count / coset-weight kernel (\(N_t\)): see [cluster_count_Nt.md](cluster_count_Nt.md).  
 Mixed ensembles / coset normalization / persistent-sector RS: see [lit_sweep3_mixed_coset_subset.md](lit_sweep3_mixed_coset_subset.md).  
-Restricted lists on agreement sets \(S\subset\mu_n\): see [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md).
+Restricted lists on agreement sets \(S\subset\mu_n\): see [lit_sweep4_restricted_list_Z.md](lit_sweep4_restricted_list_Z.md).  
+List interior \(\Lambda_{\max}\) vs average: see [lit_sweep5_list_interior_maxfiber.md](lit_sweep5_list_interior_maxfiber.md).  
+Structure-plus-remainder **methods** (√q-free gas bound): see [lit_sweep6_structure_remainder_methods.md](lit_sweep6_structure_remainder_methods.md).  
+Converged-kernel **energies / joint power sums** on \(\mu_s\): see [lit_sweep7_energy_powersum_kernel.md](lit_sweep7_energy_powersum_kernel.md).
+Signed-sum / Littlewood–Offord sign layer on \(\mu_s\): see [lit_sweep10_Littlewood_Offord_signlayer.md](lit_sweep10_Littlewood_Offord_signlayer.md).
 
 ---
 
