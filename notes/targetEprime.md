@@ -333,3 +333,99 @@ distribution of prime factors rather than through norm sizes.
   on.**
 - Target E′ remains `[OPEN]`. §7 sharpens its form and eliminates one route; it
   proves no bound.
+
+---
+
+## 8. Factoring the invariants: idea 4 confirmed, and §7.2 REFUTED
+
+*Executes the handoff's idea 4 (`experiments/targetE_factor_invariants.py`).
+Exact norms `N(x) = Res(t^{s/2}+1, x(t))` in `ℤ[ζ_s]`, `s = 2^v`.*
+
+### 8.1 The spike invariants are `π`-power translates of a single degree-one prime
+
+`p = 7937`, `s = 64`, 34 free orbits. `p | N(x)` for **34/34** (sanity), and:
+
+| `\|N(x)\|` | count | factorisation |
+|---|---|---|
+| **31748** | **10** | `2² · 7937` |
+| **15874** | **4** | `2 · 7937` |
+| **63496** | **4** | `2³ · 7937` |
+| 1040334338 | 8 | `2 · 7937 · 65537` |
+| 2336051429384 | 2 | `2³ · 7873 · 4673 · 7937` |
+| 1597067266 | 2 | `2 · 7937 · 100609` |
+| 34089155428352 | 2 | `2³² · 7937` |
+| 521191042 | 2 | `2 · 7937 · 32833` |
+
+**Control** `p = 2113`, 6 orbits: norms `992023038992 = 2⁴·2113·29342849`,
+`285745216 = 2⁶·2113²`, `337054400512 = 2¹⁷·1217·2113` — **large, with big odd
+prime factors**.
+
+> **The contrast is the finding.** A weight-6 sum in `ℤ[ζ_64]` (degree 32) has
+> `|N(x)| ≤ 6³² ≈ 7·10²⁴`. At the spike, **18 of 34 orbits have
+> `N(x) = ±2^k·p` exactly** — no other prime factor at all. Since `2` is totally
+> ramified with `(2) = (π)^{32}`, `N(π) = 2`, this says
+>
+>     (x) = (π)^k · 𝔭,   k ∈ {1,2,3},
+>
+> i.e. the invariant is **`u · π^k · (element of norm p)`** — *verbatim* the
+> resonance form `α′ = u·π^k·σ_t(α)` of `lit_verify_resonance_privacy.md`.
+
+**Idea 4 is confirmed in substance**, with a quantitative correction: there are
+**8** distinct norm classes, not `≤ 3`, but the three of the form `2^k·p` cover
+**18/34 = 53%** of the orbits. The control's invariants are *not* of this shape.
+
+> **This is ideal privacy failing at `p = 7937`**, exhibited concretely: many
+> distinct small-norm invariants sharing one degree-one `𝔭`.
+
+### 8.2 §7.2 is **REFUTED** — there *is* a characteristic-zero degenerate family
+
+The same computation gives `p | N(y)` for only **32/34**. The two exceptions have
+`N(y) = 0`, i.e. **`y = 0` identically** — contradicting §7.2's claim that every
+excess orbit has `y ≠ 0` in characteristic zero.
+
+Inspecting them:
+
+- `p = 7937`: `A² = B²` as multisets (logs `[0,19,23]` both sides) — so `B` is a
+  **signed permutation** of `A`, `bᵢ = ±a_{σ(i)}`, and the level-`(v−1)`
+  condition holds *identically*.
+- `p = 2113`: logs `A² = [0,12,16]`, `B² = [1,12,17]` — different multisets, yet
+  `y = 0` because `ω⁰ + ω¹⁶ = 1 + (−1) = 0` and `ω¹ + ω¹⁷ = ω(1 + ω¹⁶) = 0`.
+  Both sides vanish separately: the `{w, −w}` pair at level `v−1`.
+
+**Where the proof failed.** §7.2's `y = 0` direction concluded "`A²` and `B²`
+agree as multisets or `A² = {w,−w,u}`, `B² = {w′,−w′,u}`; the first case makes the
+pair diagonal after the `x` condition, the second forces `x ≡ 0 (mod 𝔭)` on
+`ℂ`-distinct values. Either way not excess." **Both branches are wrong**:
+`A² = B²` gives `B` a *signed* permutation of `A`, not `B = A`; and the `{w,−w}`
+branch does not force anything about `x`. I had flagged that half as "written more
+briefly than the first; a referee would want it expanded" — this is exactly where
+it breaks.
+
+**§7.2's `x ≠ 0` direction is unaffected** and stands; that half was written
+carefully and its Lam–Leung case analysis is sound.
+
+### 8.3 What the refutation costs, and what it buys
+
+**Costs.** The claim "no `ℂ`-degenerate family supplies a free condition, so the
+`1/p²` birthday rate is not undercut" is **withdrawn**. There *is* such a family:
+pairs with `y = 0` identically, needing only `x ≡ 0 (mod 𝔭)` — **rate `1/p`, not
+`1/p²`**.
+
+**Buys.** That family is a candidate mechanism for the enhanced counts, and it is
+*enumerable*: `B` a signed permutation of `A` gives `x = 2·Σ_{i : εᵢ = −1} a_{σ(i)}`,
+so the condition is a **subset-sum congruence** on ≤ 3 roots of unity. This is
+concrete and countable — precisely the kind of "enumerable algebraic family" the
+handoff's law says survives.
+
+**But it is not the whole spike**: only 2 of 34 orbits at `p = 7937` are of this
+type, against `r₂ = 22`. So the family exists and the rate argument was wrong, yet
+something else still carries most of the anomaly.
+
+### 8.4 Scope
+
+- §8.1's norms are exact (integer resultants), not floating point.
+- **A bug was found and fixed mid-run**: the level-`(v−1)` invariant uses
+  `ω = ζ²`, so `a² = ω^L` — exponent `L`, not `2L`. The first run passed `2L` and
+  its `p | N(y)` column was meaningless. §8.2 rests on the corrected run.
+- Two primes only (one spike, one control). §8.1's contrast is sharp but wants
+  more spike primes.

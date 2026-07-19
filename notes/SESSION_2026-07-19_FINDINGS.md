@@ -201,7 +201,7 @@ the null decays like `1/p²`:
 > first moment at level `v−1`.** Both conditions are the *same* condition at
 > consecutive levels.
 
-### 7.2 No characteristic-zero degeneracy `[THM]`
+### 7.2 No characteristic-zero degeneracy ~~`[THM]`~~ **`[REFUTED]`** — see `targetEprime.md` §8.2
 
 For `s = 2^v`, every excess orbit has `x ≠ 0` **and** `y ≠ 0` in char 0 (Lam–Leung
 again). **So the `1/p²` birthday rate is not undercut by any degenerate family** —
