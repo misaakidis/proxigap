@@ -1,5 +1,17 @@
 # Target E: the excess — mean, distribution, and a problem for B2_assemble
 
+> ## ⚠ §4's challenge to B2_assemble is WITHDRAWN for the prize regime
+>
+> `prize_quantifiers_over_p_s.md` reads the prize statement directly and finds:
+> `s = |L|` is **universally quantified** (so the "choose a good `s`" escape in
+> §4 is closed) **but is restricted to powers of two** (Def. 2.12). §4's
+> non-decaying `max/s³` was driven by `s ∉ 2^ℕ`. Restricted to `s = 2^v`,
+> `max_p excess ≍ 4.5 s² = Θ(s²) = o(s³)` across `s = 16…256` — **Target E
+> holds and B2_assemble is fine in the prize's parameter set.**
+>
+> §4 stands **only** as a statement about general `s`, where the worst-case
+> behaviour remains unexplained.
+
 *2026-07-19. Attacks Target E from `route1a_char0_theorem.md`: for `p ≈ s²`,
 `s | p−1`, is `excess(p,s) := R_3(𝔽_p) − R_3(ℂ)(s) = o(s³)`? With (a) closed in
 closed form, `excess` is now directly computable from an `s³` collision count.*

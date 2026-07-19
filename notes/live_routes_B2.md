@@ -197,7 +197,9 @@ vs sharp — the same slack as \(R_3/D_3\).
 | Route 1 character-sum branch (priority 1) | **[DONE]** `route1_character_attack.md` — exact reduction; no new exponent |
 | Route 1 (a): \(R_3(\mathbb C)=(1+o(1))D_3\) | **[THM]** `route1a_char0_theorem.md` — exact: \(R_3(\mathbb C)=D_3+[3\mid s](4s^2-12s)\) |
 | Route 1 (b) = **Target E**: excess \(=o(s^3)\) at \(p\approx s^2\) | **[MEASURED, split]** `targetE_excess.md` — TRUE on average (mean excess \(\asymp N_3\)); NOT supported in the worst case (\(\max_p\) excess \(=\Theta(s^3)\), no decay) |
-| B2_assemble as uniform \((1+o(1))(D_k+N_k)\) | **[QUESTIONED]** `targetE_excess.md` §4 — needs an exceptional set, an \(O(1)\) constant, or a bad-prime characterisation |
+| B2_assemble as uniform \((1+o(1))(D_k+N_k)\), **prize regime** (\(s=2^v\)) | **[PLAUSIBLE]** `prize_quantifiers_over_p_s.md` — \(\max_p\) excess \(\asymp 4.5s^2=o(s^3)\), \(s=16..256\) |
+| B2_assemble for **general** \(s\) | **[QUESTIONED]** `targetE_excess.md` §4 — worst case unexplained off powers of two |
+| why \(s=2^v\) is better behaved than general \(s\) | **[OPEN]** — likely fewer subgroup-structured collision families |
 | Target JL | **[OPEN]** Route 2 |
 | Growing-\(w\) poly-slack convergence | **[OPEN]** Route 3 schema |
 | Door A from G_tame | **[REFUTED]** |
