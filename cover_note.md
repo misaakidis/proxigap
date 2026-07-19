@@ -27,8 +27,9 @@ clean problem for an arithmetic geometer, with a fully classical `w = 2` toehold
 | Interior list bound `Λ_max ≤ A + C(w√p+m−1,m)` | **proved, machine-checked** | `majorization.md`; `Proxigap/Majorization.lean` |
 | μ_s-symmetry, poly condensate (Sivek tower) | **proved, machine-checked** | `condensate_rigidity.md`; `Proxigap/Rigidity.lean` |
 | Fixed `w`, `k = Θ(s)`: `Λ_max ≤ poly·max(1,A)` | **theorem** (tilted Halász) | `notes/halasz_w2_proof.md`, `kernel_synthesis.md` |
-| Subgroup Vinogradov main conjecture (V) `R_k ≤ poly(D_k+N_k)` | **open; empirically tight** (`w=2,3`) | `higher_energy.md` |
-| Prize (`w = Θ(s)`) ⇔ big monodromy of `P(ξ)=Σ_{a∈μ_s}ψ(ξ·(a,…,a^w))` | **open; 4th-moment-confirmed** | `monodromy_setup.md`, `monodromy_w2_problem.md` |
+| Diagonal-exact moment-curve energy `R_2 = 2s²−s` (Halász input) | **proved, machine-checked** | `Proxigap/*` (commit `a4743ea`); `higher_energy.md` |
+| Subgroup Vinogradov main conjecture (V) `R_k ≤ poly(D_k+N_k)` | **open; empirically tight** (`w=2,3`); burden localizes to dense `ξ` | `higher_energy.md`; `notes/lit_sweep13_growing_w_monodromy_V.md` |
+| Prize (`w = Θ(s)`) ⇔ joint independence / large monodromy of `P(ξ)=Σ_{a∈μ_s}ψ(ξ·(a,…,a^w))` | **open; Gaussian-law-confirmed**; step 1 done (`T_0` rank 1, `k≤w` exact); sharp target = `k=3` twist spectrum `∼p^{5/2}` | `monodromy_w2_problem.md`, `monodromy_w2_execution.md`, `monodromy_setup.md` |
 
 All Lean theorems use only the standard axioms (`propext`, `Classical.choice`,
 `Quot.sound`), no `sorry`. Every quantitative claim has a reproducible script under

@@ -59,6 +59,31 @@ decorrelation; equivalently one wants **joint independence of the family of trac
 functions** `\{T_j\}` (Fouvry–Kowalski–Michel), not merely largeness of a single
 sheaf's monodromy. Either lens leads to the sheaf-theoretic setup below.
 
+## Progress: step 1 executed (`monodromy_w2_execution.md`)
+
+The first stratum has been worked out explicitly, and it confirms the mechanism:
+
+- **`T_0` is rank 1 (abelian).** `T_0(ξ) = χ_2(ξ_2)\,g_ψ\,ψ(−ξ_1^2/4ξ_2) − 1` — a
+  Gauss-sum sheaf. So *no single twist has large monodromy*; the Gaussian law comes
+  entirely from **twist interference** — the joint-independence reading above,
+  confirmed, not the largeness of any one `𝓕_j`.
+- **`k ≤ w` is exact twist-pairing combinatorics** (no cohomology): the
+  orthogonality `p^{-2}\sum_ξ T_j\overline{T_{j'}} = (p−1)δ_{jj'}` gives `R_1 = s`,
+  and a fourth-order pairing identity gives `R_2 = 2s^2 − s` for every twist tuple
+  (`R_2` now Lean-formalized, commit `a4743ea`). The subgroup diagonal `D_k` **is**
+  twist-pairing resonance; genuine geometry begins only at `k = w+1`.
+- **The first cohomological stratum is `k = 3`,** and it is the sharp target:
+  the non-paired sum-resonant sums are measured at `∼ p^{5/2}` — one full
+  square-root of cancellation below the pointwise Weil budget, but above the naive
+  `p^{\dim/2}=p^2`. The step-2 obligation is that the `H^\bullet_c` weights of the
+  twist-isotypic components reproduce `p^{5/2}`. **The falsifiable check is now the
+  `k=3` twist spectrum — sharper than `R_2` or the kurtosis.**
+- **Where the burden lives (`s ≈ √p`):** the `(V)` mass concentrates on the
+  **dense** `ξ` (all `ξ_j ≠ 0`); sparse strata are Ostafe–Shparlinski–Voloch–
+  priceable and negligible there (lit sweep #13, `experiments/sparsity_strata.py`).
+  So the open equidistribution is specifically for dense `ξ`. Note the fold axis is
+  explicit: `P(0, ξ_2) = 2\sum_{b∈μ_{s/2}} ψ(ξ_2 b)`, the once-folded subgroup sum.
+
 ## The sheaf-theoretic structure
 
 Detect the subgroup by the `d` characters trivial on `μ_s` (the `ρ^j`,

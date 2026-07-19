@@ -67,6 +67,19 @@ character split there matches the diagonal/annealed split here exactly:
 resonant `ξ` = coset condensate = the `D_k` diagonal; generic `ξ` = the gas =
 √-cancelled into `N_k`.
 
+## Where the burden localizes (lit sweep #13)
+
+At the prize shape `s ≈ √p`, the excess `R_k − N_k` concentrates on the **dense**
+frequencies `ξ` (all `ξ_j ≠ 0`): they carry 93–97% of it, flat in `k ≤ 6`, and
+hold the global `max|P|` (`experiments/sparsity_strata.py`). The **sparse** strata
+(some `ξ_j = 0`) are Ostafe–Shparlinski–Voloch-priceable and negligible exactly
+where the prize lives — and the sparsest, the fold axis, is explicit:
+`P(0,ξ_2) = 2\sum_{b∈μ_{s/2}}ψ(ξ_2 b)`, the once-folded subgroup sum. So (V)'s open
+content is equidistribution of the **dense** stratum, and the OSV
+sparsity-stratified layer-cake handles everything else. `R_2 = 2s²−s` is now
+Lean-formalized (commit `a4743ea`); the first genuinely cohomological order is
+`k = w+1`, where `w=2` measurements give `∼ p^{5/2}` (`monodromy_w2_execution.md`).
+
 ## Status
 
 - (V), the subgroup Vinogradov main conjecture: **empirically tight** (`R_k ≤
