@@ -55,6 +55,50 @@ definitions), PROTOCOL (soundness statements).*
 
 **Namespace note.** MCA ladder = **B1–B10** (line→MCA). MDS-coset / seed slices = **B11–B22** (`bridging_lemma.md`). Do not collide these series in prose.
 
+## List-track objects and edges (added 2026-07-19)
+
+*The sections above are the MCA/line-track object system (2026-07-18). The LIST
+track has since acquired its own objects; registered here per this file's rule
+that new objects and edges land here first. Synthesis: `kernel_synthesis.md`,
+`properties_of_V.md`; operative plan: `plan_V.md`.*
+
+| Canonical name | Level | Lives over | Defined in | Status |
+|---|---|---|---|---|
+| moment-curve energies `R_k`; diagonal `D_k`; annealed `N_k` | WORD | base | `higher_energy.md`, `properties_of_V.md` | diagonal-exact for `k ≤ w` **[THEOREM, Lean at k=2]**; `k > w` = (V) |
+| **(V)** subgroup Vinogradov ⟺ big monodromy of `{P(ξ)}` | WORD | base | `higher_energy.md`, `plan_V.md` | **THE list-track residual [OPEN]**; Layer 1 [THM], Layer 2 (coset mixing) open |
+| twist family `{T_j}`; twist-isotypic `F(J;J')` | WORD | base | `monodromy_w2_execution.md`, `notes/a0_monodromy_family.md` | interference mechanism (`T_0` rank 1) [THM]; per-class `≤ C p^{5/2}` [THM] |
+| locator prefix `T_z`; received word `f_z = −T_z` | WORD | any domain | `locator_correspondence.md`, `Proxigap/Locator.lean` | the fiber↔list bridge **[THEOREM, Lean]** |
+| tilted-Halász assembler `ρ_tilt` | WORD | base | `notes/halasz_w2_proof.md`, `fixed_w_constants.md` | fixed-`w` closure [proved on paper]; constants at the `R₂` floor |
+| condensate sectors (even / quarter / mixed) | WORD | base | `properties_of_V.md` P12; `experiments/tower_detector.py` | argmax = largest structured sector, `v₂`-gated [MEASURED] |
+
+**Proved edges (list track).**
+
+- **Locator correspondence** [THEOREM; Lean `Proxigap/Locator.lean`]: with
+  `k = m−w`, `f_z = −T_z`, the map `M ↦ σ_M − T_z` is a bijection from the fiber
+  `{M : |M|=m, E_w(M)=z}` onto `{R ∈ P_{<k} : agr(R,f_z) ≥ m}`, every such `R` at
+  agreement exactly `m`. Hence **`X_z = |L(f_z, δ)|` with equality both ways** —
+  the max-fiber object and the RS list are the *same count*. This upgrades the
+  core-object row's "reparameterization of the list face [exact]" to a
+  machine-checked edge. Domain-agnostic (needs only `|D| = s` distinct points).
+- **`R₂ = 2s² − s` diagonal-exactness** [THEOREM; Lean `Proxigap/DiagonalEnergy.lean`;
+  general `w` in `Proxigap/PowerSumRigidity.lean`]: `w` power sums pin `w` points,
+  so `R_k = D_k` exactly for `k ≤ w`. The sole arithmetic input of the fixed-`w` bound.
+- **Fixed-`w` closure** [proved on paper, `notes/halasz_w2_proof.md`]:
+  `Λ_max ≤ C_{w,ρ}·(p^w/s^{3/2})·max(1,A)` at fixed `w` and constant rate, via tilted
+  Halász against the diagonal-exact 4th moment. Closes the sweeps-#8–11 [NOT FOUND]
+  at fixed `w`; does **not** reach `w = Θ(s)` (the `p^w` prefactor).
+- **Assembler thesis** [ARGUED, `notes/lens_ag_combinatorial.md`]: the `√q`/`p^{w/2}`
+  wall is a wall of the **assembler** (Cauchy–Schwarz, MacWilliams), not of the
+  arithmetic; the Halász large-deviation route keeps what CS discards. The same
+  `~s²` gap is the floor on sharpening the fixed-`w` constants (`fixed_w_constants.md`).
+- **Admissibility ≡ non-tautology** [verified, `admissibility_sweep.md`]:
+  `k = κ − w ≥ 1 ⟺ κ > w ⟺` the rung carries content; `κ ≤ w` rows are Newton
+  identities, not measurements.
+
+**Non-edge.** (V) is *not* an MCA object: the protocol face deployed FRI consumes
+is strictly weaker (`properties_of_V.md` P17). Do not quote (V) as gating deployed
+soundness.
+
 ## Declared forks and non-edges (read before extending)
 
 1. **ε_ll vs N_t — two consumers, one dichotomy.** N_t feeds the MCA route
@@ -171,6 +215,13 @@ band directly (B2⁺/B8 remove the near/far ends). TWO separate theorems — do
 not merge into one statement.
 
 ## Prize focus (direction review 2026-07-18)
+
+> **Scope note (2026-07-19).** This block is the **MCA/line-track** direction
+> review and is current *for that track*. The **list track**'s frontier has since
+> moved: its residual is **(V)** (see the list-track section above,
+> `kernel_synthesis.md`, `properties_of_V.md`, `plan_V.md`), with the fixed-`w`
+> case closed and the fiber↔list bridge machine-checked. Do not read the two
+> must-proves below as the list track's open items.
 
 **Must prove (prize face):**
 1. Constant-rate high-band \(B_*\) at \(t=k+2\) (B22 is poly only for \(k=O(1)\)), and cosets \(W>\tau\).

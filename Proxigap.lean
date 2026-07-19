@@ -32,4 +32,5 @@ import Proxigap.DepthCollapse
 import Proxigap.PowerSumRigidity
 import Proxigap.TiltedDecoupling
 import Proxigap.FiberInjective
+import Proxigap.Locator
 import Proxigap.TwoTierMCA

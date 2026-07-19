@@ -148,14 +148,19 @@ and `monodromy_exponent_*.py`; `experiments/subgroup_vinogradov.py`,
     `μ_d`-coset condensate = higher `R_k` (`k > w`). So (V) obstructs *every*
     improvement at *every* `w` — one wall, not a family of separate hard cases.
 
-16. **Falsifiable and located.** (V) is no longer "[NOT FOUND] accidental count."
-    It is a specific finite observable — the `k = w+1` twist-isotypic `H_c`
-    weights — with a sharp criterion: **if any component sits at `p³` (not
-    `p^{5/2}`), (V) fails and there is an accidental family.** A decidable
-    computation, which is the content of "located." Because monodromy is a
-    property of the family (not of one `p`), this doubles as a **field-uniform
-    security audit**: either outcome — certificate or exhibited accidental
-    family — is protocol-relevant.
+16. **Falsifiable and located — and the Layer-1 criterion is now DISCHARGED.**
+    (V) stopped being "[NOT FOUND] accidental count" when it became a specific
+    finite observable: the `k = w+1` twist-isotypic `H_c` weights, with the sharp
+    criterion *"if any component sits at `p³` rather than `p^{5/2}`, (V) fails and
+    there is an accidental family."* **That test has now been passed, not left
+    open:** property 19 bounds every non-paired class by `C·p^{5/2}` with `C`
+    absolute, so no component can sit at `p³` — modulo the residual write-up /
+    citation tasks recorded there, of which E4's derivation has since been sourced
+    to Laumon 2.3.3.1(iii) (`c64c04a`) and the determinant square-root twist was
+    retracted as unnecessary (`88eb08b`). So "located" now buys a *discharged*
+    Layer-1 obligation plus a sharply posed Layer-2 one (properties 20–21), **not**
+    a pending numerical test. Because monodromy is a property of the family (not of
+    one `p`), the same package still doubles as a **field-uniform security audit**.
 
 17. **The protocol face is strictly weaker than (V).** Per-round FRI consumes
     the *average-over-challenge* face — proven (B8 + rung identity) — plus the
@@ -190,8 +195,8 @@ and `monodromy_exponent_*.py`; `experiments/subgroup_vinogradov.py`,
     twist-distinct (exact cross-moment + the sharp `2√p` Jacobi bound —
     constant saturated at exactly 2.000), `det 𝓕_j = Kummer(j) ⊗
     L_{ψ(−1/4t)}` with the wild factor j-independent — whence the torus
-    selection rule (P4) is *derived sheaf-side*. (`a0_monodromy_family.md`,
-    `a0_closures.md`; `p ≥ 7` hypothesis vacuous in practice.)
+    selection rule (P4) is *derived sheaf-side*. (`notes/a0_monodromy_family.md`,
+    `notes/a0_closures.md`; `p ≥ 7` hypothesis vacuous in practice.)
 
 20. **[MEASURED] Layer 2 is genuine mixing.** The class phases
     equidistribute (all low circular harmonics at the `1/√N` level, `d` up
@@ -218,10 +223,12 @@ cancellation-deficit** beyond the diagonal at any order. The research shows it i
 Its resonant carriers are *exactly enumerable and exactly fold-tower-detectable*
 (depth collapse), its ℓ∞ face transfers to RS lists *losslessly*, its bite is
 confined to the *condensate regime `A ≲ 1`* — and the protocol face deployed FRI
-consumes is *strictly weaker* and largely proven. What remains is a posed
-Katz-monodromy computation — sharpest form: a **joint Larsen alternative for the
-twist family** — with a numerical falsification test that doubles as a
-field-uniform security audit. Not an amorphous conjecture. Operative plan:
+consumes is *strictly weaker* and largely proven. With Layer 1's per-class bound
+now a theorem (property 19), the `p³` falsification criterion is **discharged**;
+what remains is **Layer 2: joint mixing of the class phases over the coset** —
+sharpest form, a **joint Larsen alternative for the twist family**. Not an
+amorphous conjecture, and no longer a pending numerical test. The package still
+doubles as a field-uniform security audit. Operative plan:
 [`plan_V.md`](plan_V.md).
 
 ## Status of the properties
@@ -243,7 +250,7 @@ field-uniform security audit. Not an amorphous conjecture. Operative plan:
 | 13 | ℓ∞ bite confined to `A ≲ 1` (two-fluid scoping) | [MEASURED] |
 | 14 | blind energy / sensitive condensate | [ARGUED] |
 | 15 | universal wall (prize = fixed-`w` floor) | [ARGUED] |
-| 16 | falsifiable & located; audit-dual | [ARGUED] / by construction |
+| 16 | falsifiable & located; Layer-1 `p³` criterion **DISCHARGED** by 19; audit-dual | [ARGUED] / by construction |
 | 17 | protocol face strictly weaker than (V) | [ARGUED], wings [PROVED] |
 | 18 | Larsen leverage: jointness is the only gap | [ARGUED] |
 | 19 | Layer 1: per-class bound, absolute constant, d-uniform | **[PROVED]** (FKM + A0 package) |
