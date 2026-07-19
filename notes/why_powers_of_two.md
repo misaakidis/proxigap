@@ -190,8 +190,13 @@ B2_assemble for general `s` should stay, but it should no longer be framed as
 framing is that the excess is erratic in `s` for reasons not yet identified, and
 that the prize's `s = 2^v` happens to sit in a stable family.
 
-**Next probe, if this is pursued.** The rotation-orbit count
-(`targetE_excess.md` §3: `excess ≈ 72s × #orbits`) is the quantity to explain;
-the question is why `#orbits` is stable at `≈ s/16` for `s = 2^v` and erratic
-otherwise. That is a cleaner target than the excess itself, and it is not
-addressed by anything above.
+**Next probe — DONE, see `targetE_orbit_count.md`.** The orbit count was
+computed. Outcome: the `3 | s` mechanism of §§1–3 **does** appear at the orbit
+level and is now a theorem there (the stabiliser of a 3-element multiset is
+trivial or of order 3, so `μ_3` is the *only* possible structured orbit — which
+is why `odd(s) = 7, 17, 19` showed nothing in §5's sweep). But those orbits are
+characteristic-zero cube-root triples, already subtracted, so **they are not the
+excess**. The excess lives in the *free* orbits, which track the birthday
+baseline on average (ratio 1.06) yet spike to 17× at `s=96, p=5857` — real
+structure, unexplained. So §4's refutation stands and the open question is
+narrowed to: **why are the free-orbit spikes milder for `s = 2^v`?**
