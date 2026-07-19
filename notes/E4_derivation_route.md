@@ -109,3 +109,45 @@ result that should supply it. Given this session's record — three of four of m
 specialist inferences were wrong while every computation held — **treat (b)'s
 attribution to Laumon stationary phase as a pointer to check, not a citation to
 trust.**
+
+---
+
+## Addendum: the elementary shortcut for (b) FAILS — the local-FT route is genuinely needed
+
+I attempted to make step (b) elementary rather than citable, by writing the two
+Frobenius eigenvalues explicitly from stationary phase:
+
+- `u = 0` (stationary point of `g(u) = u²`) → `A(v) = ρ^j(−1)·χ₂(v)·G`, tame;
+- `u = 1` (singularity of `f(u) = ρ^j(u−1)`) → `B(v) := M_j(v) − A(v)`, predicted
+  to satisfy `|B| = √p` with `B(v)ψ(−v)` tame.
+
+**Refuted at every parameter set:**
+
+| `p,d` | `|B|/√p` range | multiplicativity spread of `B·ψ(−v)` |
+|---|---|---|
+| 41,8 | 0.66 – 2.62 | 6.66 |
+| 97,8 | 0.21 – 2.61 | 2.33 |
+| 193,8 | 0.16 – 2.69 | 13.77 |
+
+Neither `|B| = √p` nor tameness holds.
+
+**Why it fails, and what it teaches.** Stationary phase describes the **local
+monodromy structure at `v = ∞`** — how the rank-2 sheaf decomposes as a
+representation of the inertia group there. It does **not** hand you a pointwise
+splitting of the trace `M_j(v) = α(v) + β(v)` into two explicit closed forms at
+finite `v`. My `A(v)` is a leading-order *approximation* to one contribution, not
+an eigenvalue.
+
+> **Consequence: step (b) cannot be shortcut this way.** The wild part of
+> `det 𝓜_j` is a statement about local monodromy at `∞`, and extracting it
+> requires the local Fourier transform machinery (Laumon) — precisely the
+> "stationary phase" the corpus's E4 entry names. **The citation is load-bearing,
+> not a convenience.**
+
+This is a **useful negative**: it rules out the cheap route and confirms E4(b)
+needs the real tool. The decomposition (a)+(b)+(c) above stands; only my hope of
+avoiding the local-FT citation is withdrawn.
+
+**Tenth instance of the session pattern**: the computation was fine (`|B|` and
+the spreads are correct numbers), the *interpretation* — that stationary phase
+yields a pointwise eigenvalue splitting — was wrong.
