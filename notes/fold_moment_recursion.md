@@ -170,6 +170,13 @@ its correct form on the `n`-trend.
 
 ## 6. Round 3: the envelope holds with `C = 1.007`, flat in `n`
 
+> ⚠️ **ADMISSIBILITY WARNING (added 2026-07-20, on external review).** This
+> table runs the `w=4` rung. The dictionary (`dictionary_m_w_delta_rho.md`)
+> gives `k = κ − w`, so **`κ ≥ 5` is required for the parameters to describe a
+> code at all**. The `κ = 2,3,4` rows are `k ≤ 0` — *not a code* — and must be
+> struck before the table is quoted. See §19.
+
+
 Exact permutation-diagonal (partition DP), gas points `(8,17), (16,17),
 (32,97)`, `κ ≤ min(n,14)`. Slack `:= ρ / envelope`.
 
@@ -295,6 +302,13 @@ corpus already controls.
 ---
 
 ## 10. Round 6: two retractions, and the boundary corner measured
+
+> ⚠️ **ADMISSIBILITY WARNING (added 2026-07-20, on external review).** This
+> table runs the `w=4` rung. The dictionary (`dictionary_m_w_delta_rho.md`)
+> gives `k = κ − w`, so **`κ ≥ 5` is required for the parameters to describe a
+> code at all**. The `κ = 2,3,4` rows are `k ≤ 0` — *not a code* — and must be
+> struck before the table is quoted. See §19.
+
 
 *Script: `../experiments/fold_moment_recursion6.py`. This section supersedes
 the §6.1 caveat and the round-6 proposal above.*
@@ -463,6 +477,13 @@ is **poly(n)** — and (V) explicitly allows `poly(s)` loss. **The endgame
 survives.**
 
 ### 11.4 The two-rung tower, measured
+
+> ⚠️ **ADMISSIBILITY WARNING (added 2026-07-20, on external review).** This
+> table runs the `w=4` rung. The dictionary (`dictionary_m_w_delta_rho.md`)
+> gives `k = κ − w`, so **`κ ≥ 5` is required for the parameters to describe a
+> code at all**. The `κ = 2,3,4` rows are `k ≤ 0` — *not a code* — and must be
+> struck before the table is quoted. See §19.
+
 
 `(w=4, μ_32) → (w=2, μ_16) → (w=1, μ_8)` at `p=97`, `κ = 2..24` (w=1 is the
 additive-energy level, which is *closed* — a genuine miniature of (b)'s
@@ -1192,3 +1213,75 @@ still blocks the `w = Θ(n)` regime.
 Halász/Ferber–Jain–Luh–Samotij machinery over `𝔽_p` is the right tool, now aimed
 at a *conditioned* atom set. This is a **Shkredov/Konyagin-school** question
 (§17), not a Katz-school one.
+
+---
+
+## 19. Admissibility marking, and a commit-language ledger
+
+*2026-07-20, added on external review. Two reviewers independently flagged the
+same two hygiene problems. Both are addressed here.*
+
+### 19.1 The `κ ≤ w` rows are marked, not yet swept
+
+The dictionary gives `k = κ − w`, so `κ ≥ w+1` is required for the parameters to
+describe a code. Rounds 3, 6, 7 all ran the `w=4` rung including `κ = 2,3,4`
+(i.e. `k ≤ 0`):
+
+| round | rung | inadmissible | share |
+|---|---|---|---|
+| 3 | `w=4` | `κ = 2,3,4` | 3 of 13 per `(n,p)` |
+| 6 | `w=4` | `κ = 2,3,4` | 3 of 7 and 3 of 5 |
+| 7 | `w=4` rung | `κ = 2,3,4` | 3 of 23 |
+| **11, 15, 16** | `w=2` | **none** | — |
+
+**Those three tables now carry an inline warning banner.** The `δ_N` results
+(rounds 11, 15, 16) — the ones (b) actually rests on — are entirely admissible.
+
+**Still not done**: verifying whether striking those rows changes any structural
+conclusion. My belief is no (the corner-tautology finding and the convex
+decomposition are *derivations*, not fits to those tables), **but belief is not
+verification** and it is under independent review. Until that returns, the three
+tables should be read with the low-`κ` rows struck and not quoted as-is.
+
+### 19.2 Commit subjects that ran ahead of their ledgers
+
+An external reviewer's fair criticism: *"headlines and commit subjects run ahead
+of the ledgers underneath them … an outside reader skimming commits could easily
+overweight it."* Git history cannot be rewritten, so here is the correction table.
+**Read this before trusting any commit subject from this session.**
+
+| commit subject (as written) | corrected status |
+|---|---|
+| `cac7042` "the sqrt(p) wall is CLEARED" | **RETRACTED** (§16.2) — contingent on an open subgroup-sum bound |
+| `5ae1552` "FKM's hypothesis holds" | **RETRACTED** (§9.4 of `conditioned_Rk_route`) — hypothesis is `H²_c`, fails in tier 2 |
+| `3d04f67` "(b) collapses to ONE equidistribution statement" | **weakened** — it is a one-sided *upper bound*, not equidistribution (§15.1) |
+| `c8e7747` "pointwise route killed" | stands |
+| `16bf87a` "the fold's character reduction is a re-coordinatisation" | stands |
+| `c4dc671` "slack = 1 is a TAUTOLOGY in both corners" | stands — the session's most useful finding |
+| `ac2d5ce` "the crossover IS the linter's audited floor" | stands (`diff = 0`, 8/8) |
+| rounds 1/3/6/7/8 `slack ≈ 1` headlines | **deflated** — corner tautologies (§12.2) |
+
+The pattern the reviewers identified is the one my own §2 self-review found:
+**the computations held; the interpretations did not.** The mitigation is
+procedural, not mathematical — verify before writing the headline.
+
+### 19.3 Where this session *did* de-risk an external concern
+
+One reviewer named the FKM fit as *"the single point of failure for the whole
+Layer-1 edifice … until an expert signs off, Layer 1 is 'plausible, unverified'."*
+
+That remains true, but `M1_gap62_fkm_source_read.md` narrows it materially by
+reading the source rather than the paraphrase:
+
+- Prop. 1.1's statement in the corpus is **verbatim correct**;
+- the multi-sheaf case *is* covered (**Def. 2.1 + Lemma 2.4 + Thm 2.10**), which
+  the corpus had not established;
+- **"bountiful" is not required** — §2 needs only "generous", which permits our
+  non-trivial determinant;
+- and **A0's cross-moment computations are exactly the checks FKM's Remark 2.2
+  prescribes** — so that programme was well-aimed, not ad hoc.
+
+This does **not** replace expert review. It moves the residual from "does FKM
+even apply to a tuple of different sheaves?" to two hypotheses FKM themselves
+call routine for same-type `SL₂` factors — a much smaller target for a specialist
+to check.
