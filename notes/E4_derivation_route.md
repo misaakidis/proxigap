@@ -151,3 +151,66 @@ avoiding the local-FT citation is withdrawn.
 **Tenth instance of the session pattern**: the computation was fine (`|B|` and
 the spreads are correct numbers), the *interpretation* — that stationary phase
 yields a pointwise eigenvalue splitting — was wrong.
+
+---
+
+## Addendum 2: the correct citation chain for step (b), located but not extracted
+
+Following the failed shortcut, I went after the literature for step (b). What I
+established:
+
+**The right tool is Laumon's stationary phase**, and the modern computational
+reference is:
+
+> **Lei Fu, "Calculation of `ℓ`-adic Local Fourier Transformations",
+> *manuscripta mathematica* (2010); arXiv:math/0702436.**
+> Abstract: *"We calculate the local Fourier transformations for a class of
+> `Q̄_ℓ`-sheaves. In particular, we verify a conjecture of Laumon and Malgrange
+> ([18] 2.6.3)."* Introduction: *"To study the local behavior of the global
+> Fourier transformation, Laumon [18] discovered the **stationary phase
+> principle** and introduced local Fourier transformations. All these
+> transformations are defined by cohomological functors and are **rarely
+> computable**. However, in [18] 2.6.3, Laumon and Malgrange give conjectural
+> formulas … In this paper we calculate local Fourier transformations for a more
+> general class … we prove the conjecture of Laumon and Malgrange. It turns out
+> that to get the correct result, the conjectural formulas of Laumon and
+> Malgrange have to be **slightly modified**."*
+
+**Citation chain for E4(b), corrected:**
+
+1. **Laumon**, *Transformation de Fourier, constantes d'équations fonctionnelles
+   et conjecture de Weil*, Publ. IHÉS 65 (1987) — the **stationary phase
+   principle** and the local FTs `𝔉^{(0,∞′)}`, `𝔉^{(∞,0)}`, `𝔉^{(∞,∞′)}`;
+2. **Fu**, arXiv:math/0702436 — **explicit computation** of those local FTs,
+   which is what a write-up would actually cite for the `w = 1` term.
+
+This **supersedes my earlier guess** ("Laumon §2; or Katz *ESDE* §7"), which was
+a plausible-sounding pointer I had not checked. *(Note also Fu's warning that the
+Laumon–Malgrange formulas needed modification — a reason not to quote a
+conjectural form from memory.)*
+
+**What I did NOT do**: extract the verbatim statement. Fu's introduction and
+notation pages do not carry the stationary-phase decomposition; it is in the body,
+and the useful form for us — *"a tame sheaf with a finite singularity at `w = a`
+acquires, in `FT_ψ`, a wild part `L_{ψ(av)}` at `∞`"* — remains **stated by me,
+not sourced by me.**
+
+> **Honest terminus.** E4 step (b) needs one local computation whose tool is now
+> correctly identified and whose reference is a real, located paper — but the
+> statement itself must be read from that paper (or from Laumon) by whoever
+> writes E4. I have taken it as far as identification.
+
+## Final status of E4
+
+| step | status |
+|---|---|
+| (a) square-completion | **[THEOREM]**, exact, verified `2.5·10⁻¹⁴` |
+| (b) `det 𝓜_j` wild part `= ψ(+v)` | **[MEASURED exact]** at 4 `(p,d)`; tool identified (Laumon SP / Fu); **statement not sourced** |
+| (b′) elementary shortcut for (b) | **REFUTED** (Addendum 1) |
+| (c) bookkeeping ⟹ A0(3) | **[THEOREM]** given (a),(b); independently confirmed |
+| `j`-independence | **[DERIV]**, structural |
+
+**Net for the reviewers who named E4 the linchpin**: it is no longer one opaque
+unwritten derivation. It is a three-step chain with two steps exact, the third
+verified numerically and reduced to a single named local computation with a
+located reference — and one cheap route ruled out so nobody retries it.
