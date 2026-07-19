@@ -200,6 +200,28 @@ protocol lessons: the statistic must be tower-recursive, and regime-awareness
 (A ≲ 1) is part of the claim. Next: M1 write-up (assembly), and a
 tower-depth-2 detector re-run at a v₂-rich condensate-dominated shape.
 
+## B3 RESULT (2026-07-19, `experiments/b3_detector_threshold.py` + n=48 rerun): kill criterion TRIGGERED at toy scale
+
+Thresholding verdict, honest: (i) structured (deg-≤m coset) words show
+variance **exactly 0** — no false negatives at c = 0, at both n = 24 and
+n = 48; (ii) but a nonzero fraction of *generic* words also sample zero
+variance (small-domain discreteness: the twice-folded distance takes few
+values, so constant path-profiles occur by chance — at n = 24 the statistic
+saturates entirely; at n = 48 the generic median is positive, 0.0013, but
+the minimum is still 0); (iii) contamination breaks exact-zero immediately
+(c = 1 already gives max var 0.0017) and no threshold window opens against
+the generic minimum. Also caught: near-codeword words are *legitimately*
+zero-variance (their base polynomial is in the coset family) — they are
+structured, not false positives. **Per the plan's kill criterion: the
+binary variance test is not deployable on toy evidence.** The mechanism
+(Lean'd depth collapse) is untouched; the deployment path is either (a) a
+large-n concentration analysis (at deployed `n = 2^{21}` the probability of
+a generic word showing a constant profile across paths is astronomically
+small, but the toy cannot demonstrate it), or (b) the **enumerative
+fallback**: the certified side-check against the explicitly enumerable
+condensate list, which needs no threshold. B3 closed with this negative-
+leaning record; deployment design defers to (b) unless (a) is done.
+
 ## RESULTS, iteration 4 (2026-07-19, `tower_detector.py`) — the depth-collapse theorem
 
 Predictions Z1–Z4 in-file; run at n=24, m=8, k=6, p ∈ {577 (A=2.2), 1249

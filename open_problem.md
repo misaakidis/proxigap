@@ -90,7 +90,14 @@ counting statement:
 > a_1^2+a_2^2+a_3^2 = b_1^2+b_2^2+b_3^2\}\ =\ (6+o(1))\,s^3` —
 > i.e. the quadratic Vinogradov count `R_3` on a subgroup of square-root
 > size is **diagonal-only**. Best published: `R_3 ≪ s^{4−1/9}`
-> (Mansfield–Mudgal). Truth (measured extensively): `6s^3`.
+> (Mansfield–Mudgal). Best provable from this corpus: `R_3 ≪ s^{11/3}`
+> (the conic route, `notes/layer2_conic_route.md`: ordered fibers are
+> `μ_s^2`-points on an explicit conic pencil; degree-2 toric-point bound).
+> Truth (measured extensively): `6s^3` — and the measured gas-fiber max is
+> **O(1)** (6–12, flat across all domains), so the seed reduces to one
+> concrete toric statement: *nondegenerate conics of the pencil meet the
+> `μ_s×μ_s` grid in `O(1)` points* (degenerate locus fully classified:
+> `σ = q = 0` only).
 
 Everything else at the seed is now proved. The two-layer decomposition
 (`notes/brainstorm3_two_layers.md`) writes `R_3` as an average of `∼d^5`
