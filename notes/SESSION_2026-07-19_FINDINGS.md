@@ -509,3 +509,67 @@ mismatch noted). **§9.1 removes it**: at the 2nd percentile with `p | N`, the
 > session did not supply evidence for it. What it did supply — Layer 1 closed,
 > `R_3(ℂ)` exact, the FRI⟺Lam–Leung identification, the tower-level structure,
 > and divisor counting ruled out — is in §§1–7 and is unaffected.
+
+---
+
+## 14. Post-retraction reassessment (Fable track) `[PROPOSED, thin-data caveats marked]`
+
+*Response to §§9/13. First: §12.3.4's "predict ≤3 primitives" was built on the
+resonance reading and fell with it — I supplied the prediction that failure
+mode (ii) then caught. Owned.*
+
+### 14.1 The meta-law is now the strongest empirical fact of the program
+
+Four waves of "mechanism found" have deflated (fold-engine, LO-degeneracy,
+mixing-shape, resonance-signature), while **no exact identity, closed form,
+citation, or reduction has ever fallen** (~30 of them). At accessible scales
+the numerics are dominated by order statistics and small samples — the
+informative regime costs `p^{Θ(n)}`. Consequence for method: **stop proposing
+mechanisms from measured anomalies; build only from structure.** The
+discovery engine has hit its wall ("uninformative where feasible, infeasible
+where informative" — §13.3); the next progress must come from proof attempts
+on structural ground.
+
+### 14.2 What §13 actually bought (structure, not mechanism)
+
+1. **The spike is a product of per-level constants**: `3.29 × 6.4 ≈ 21.1`,
+   with the `3.29` reproducing `r₁(s=32)` independently. The enhancements are
+   **O(1) constants, not powers of `s`** *(caveat: one spike prime)*.
+2. **The reservoir structure**: level-`(v−1)` excess is ~91% native, not
+   inherited — each level is its own instance of the same problem, coupled by
+   a lifting rate.
+3. **Galois inertness at weight 6** (0 twisted matches): the acting group is
+   units × π-powers only — *simpler* than the weight-4 family.
+4. **The off-list theorem must be `excess = O(N_3)`, not `0`** (§13.3) — a
+   sharpened, better-calibrated form of the dichotomy endgame.
+
+### 14.3 The revised proof shape: tower induction with O(1) per-level lifting
+
+Combining §7.1 (same condition at consecutive levels), the reservoir
+structure, and the constancy of the measured enhancements:
+
+> **Shape.** Formulate privacy per level; induct on `v` (`s = 2^v`). The
+> inductive step needs ONE lemma: *the lifting rate of excess pairs from
+> level `v−1` to level `v` exceeds its expected value by at most an absolute
+> constant `C`, for every prime.* Then the total excess is
+> `≤ C^{log_2 s} · (\text{base}) = \mathrm{poly}(s)` — spikes compound
+> multiplicatively down the tower but only polynomially in total, which is
+> **exactly what the conjecture's poly slack permits**. The spikes never
+> threatened `poly·max(1,A)`; they only ever threatened sharp constants.
+
+Why the step lemma looks attackable: it is a **relative degree-2 question**
+(`ℚ(ζ_s)/ℚ(ζ_{s/2})` is quadratic; lifting = splitting/inertia bookkeeping of
+`𝔭` in one quadratic extension, with the relative norm a binary form) — not a
+global cyclotomic statement. The base case is a finite check at small `s`.
+This is *not* the dead fold-as-engine: the fold supplies the induction
+scaffold and exact bookkeeping (its proven role), while the analytic content
+sits in one bounded relative lemma.
+
+### 14.4 Falsifiable next test (before any proof attempt)
+
+Measure the lifting enhancement across many primes and several levels (not
+just 7937/level 6): if it is uniformly `O(1)` — including at every spike —
+the induction shape is supported and the step lemma is the program's new
+sharpest target. If enhancements grow with `s` at fixed prime-band, the shape
+dies and §14.1 says so cheaply. *(Order-statistics discipline: report full
+distributions, not maxima; nulls from order statistics.)*
