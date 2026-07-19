@@ -360,3 +360,57 @@ inferences were wrong. The parts to check hardest: that unramified summands
 contribute no vanishing cycles (used twice), and the `𝔉^{(0,∞')}` rank-1 claim.
 The *conclusion* is independently confirmed numerically, which is why I state it
 as derived rather than conjectural.
+
+---
+
+## Addendum 5: Katz–Tiep (`refs/10325400.pdf`) — what it does and does not give us
+
+**Katz & Tiep, *Hypergeometric sheaves and finite symplectic and unitary
+groups*.** Constructs hypergeometric sheaves whose geometric monodromy groups are
+the **finite** groups `Sp_{2n}(q)`, `SU_n(q)`, `GU_n(q)`.
+
+### It does NOT resolve the Goursat dependency
+
+Checked directly: **the string "Goursat" does not occur.** Its `[Ka-ESDE]`
+citations are all §§8–9 (hypergeometric sheaves: 8.2.1, 8.2.7, 8.4.7, 8.4.13,
+8.8.1-2, 9.3.1) — **not** ESDE §1.8 / p. 24 where "Goursat-adapted" is defined.
+That dependency remains unobtainable here.
+
+### Where it *is* relevant: the finite-monodromy branch of A0(2)
+
+A0(2) must exclude `G_geom` finite. Katz–Tiep is the state of the art on when
+finite monodromy **does** occur for this kind of sheaf, so it is the right place
+to check that exclusion against — and it **supports** it: their finite groups
+occur in **high rank** (`q^n`, or `MAB − A − B`). At **rank 2** the finite
+possibilities are only the classical projective list (cyclic, dihedral, `A₄`,
+`S₄`, `A₅`), which is exactly what the corpus's argument handles — an order-`p`
+element with `p ≥ 7` forces cyclic or dihedral, and both are excluded
+(irreducibility; the dihedral test).
+
+> **Note for the ledger**: "wild ⟹ not finite" would be **false** (`L_ψ` is wild
+> with monodromy `ℤ/p`). The corpus's argument does not use that — it uses the
+> order-`p` element against the finite projective classification. Worth stating
+> explicitly in the write-up, because the wrong version is tempting.
+
+### A lead worth checking: is `𝓜_j` a hypergeometric sheaf of type (2,1)?
+
+Addendum 4 derived that `𝓜_j = FT_ψ([2]_*L_{ρ^j(x−1)})` has, at `∞`, breaks
+`(0, 1)` — one tame rank-1 piece and one wild rank-1 piece of Swan 1 — and is
+singular at `v = 0` (indeed `M_j(0) = Σ_u ρ^j(u−1) = 0`).
+
+**A Katz hypergeometric of type `(n,m) = (2,1)` has exactly that profile**: rank
+2, lisse on `𝔾_m`, tame at `0`, and at `∞` slope `1/(n−m) = 1` with multiplicity
+`n−m = 1` plus a tame part of rank `m = 1`.
+
+> **If `𝓜_j` is hypergeometric of type (2,1)**, then ESDE ch. 8 supplies its
+> determinant, purity and local monodromy **directly** — an alternative and
+> probably cleaner route to E4 than Laumon's local FT. The relevant citations
+> would be `[Ka-ESDE, 8.8.1-2]` (autoduality/determinant) and `[8.4.13]`
+> (purity), both of which Katz–Tiep uses in exactly this way.
+
+**Status: UNVERIFIED LEAD.** The profile match is suggestive, not a proof of
+identification — one would need to exhibit `𝓜_j` as a multiplicative convolution
+of Kummer sheaves with named characters. Given that three of four of my prior
+specialist inferences were wrong, **I am recording this as a lead to check, not a
+claim.** It does not affect Addendum 4's derivation, which stands on Laumon
+independently.
