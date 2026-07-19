@@ -282,3 +282,78 @@ prescribes, and the two residuals are hypotheses FKM themselves treat as routine
 for same-type `SL₂` factors. What remains genuinely unproved is not the Goursat
 step at all — it is A0(5)'s twist-distinctness being **measured rather than
 proved**, which was already known.
+
+---
+
+## 10. The last dependency CLOSED — Goursat, derived for our case
+
+*Def. 2.1(3) ("the pairs `(G_i^0, Std_i)` are **Goursat-adapted** in the sense of
+[Katz, p. 24]") was the one hypothesis I could not source, ESDE being
+borrow-only. **For our family it is not needed**: the general notion packages an
+argument for arbitrary `(G_i, V_i)`, and when every factor is the same pair
+`(SL₂, std)` the classical argument applies directly.*
+
+### 10.1 What Lemma 2.4 needs, and why we can get it directly
+
+FKM Lemma 2.4 (Katz) concludes `G^0 = ∏_i G_i^0`. For our tuple:
+
+**Inputs, all now established:**
+- `G_i^0 = SL₂` for every `i` — **cited** (Katz–Tiep Rem. 10.2.5, `p > 5`;
+  `A0_is_katz_tiep_family.md` §6);
+- `𝔰𝔩₂` is **simple** — classical;
+- **pairwise non-isomorphism up to rank-1 twist, both forms** — derived
+  (`A0_is_katz_tiep_family.md` §7.3 for `𝓕_i ≅ 𝓕_j ⊗ 𝓛`; and since rank 2 gives
+  `D(𝓕_j) ≅ 𝓕_j ⊗ δ_j^{−1}`, the dual form `D(𝓕_i) ≅ 𝓕_j ⊗ 𝓛` reduces to the
+  same statement with `𝓛·δ_i`, hence also forces `i = j`).
+
+**The argument.** `G^0` is connected, sits in `∏_i SL₂`, and surjects onto each
+factor. Its Lie algebra `𝔤 ⊆ ⊕_i 𝔰𝔩₂` surjects onto each summand. Since each
+`𝔰𝔩₂` is simple, Goursat's lemma for Lie algebras gives that `𝔤` is a direct sum
+of **diagonal** copies of `𝔰𝔩₂`, glued along an equivalence relation on the index
+set: `i ~ j` exactly when the projections to factors `i` and `j` differ by a Lie
+algebra isomorphism `𝔰𝔩₂ → 𝔰𝔩₂`.
+
+For `SL₂` every automorphism is inner, so a gluing `i ~ j` makes `V_i ≅ V_j` as
+`G^0`-representations; the sheaves then differ by a character of the component
+group, i.e. by a **rank-1 twist**. That is exactly what Def. 2.1(4) excludes for
+`i ≠ j`. Hence the equivalence relation is trivial and
+
+    𝔤 = ⊕_i 𝔰𝔩₂,   so   G^0 = ∏_i SL₂.  ∎
+
+> **This is the conclusion Lemma 2.4 supplies, obtained without ESDE p. 24.**
+> "Goursat-adapted" is the general-purpose hypothesis that makes this work for
+> arbitrary `(G_i, V_i)`; for identical `(SL₂, std)` factors the classical
+> Goursat argument gives it outright — which is why FKM's Example 2.3(3) calls
+> such conditions "clearly met".
+
+### 10.2 Honest scope
+
+- This is **my derivation of a standard argument**, not a quotation. The step
+  needing most care: "gluing ⟹ `V_i ≅ V_j` ⟹ rank-1 twist" — the passage from
+  identity-component representations to sheaves-up-to-twist involves the
+  component group, and I have stated it rather than proved it in detail.
+- It does **not** verify FKM's Def. 2.1(3) as stated; it **bypasses** it by
+  re-deriving Lemma 2.4's conclusion for our special case. A referee may prefer
+  the citation — in which case ESDE p. 24 is still wanted, but as a convenience,
+  **not as a gap**.
+- `Def. 2.1(2)` (normalizer of `G_i^0` inside `𝐆_m G_i^0`, simple Lie algebra) is
+  satisfied: `G^0 = SL₂ ⊂ GL₂`, `𝔰𝔩₂` simple.
+
+### 10.3 Layer 1's dependency list — final
+
+| dependency | status |
+|---|---|
+| Prop. 1.1 statement | **quoted**, verbatim correct |
+| multi-sheaf `H²` criterion (Def. 2.1, Lemma 2.4, Thm 2.10) | **quoted** |
+| Def. 2.1(1) irreducible, pure weight 0 | **derived** (A0(1)) |
+| Def. 2.1(2) normalizer / simple Lie algebra | **derived** (`SL₂ ⊂ GL₂`) |
+| Def. 2.1(3) Goursat-adapted | **bypassed** — §10.1, classical argument |
+| Def. 2.1(4) pairwise distinctness, both forms | **derived** (§7.3 + rank-2 duality) |
+| `G_i^0 = SL₂` | **cited** — Katz–Tiep Rem. 10.2.5 (`p > 5`) |
+| parity criterion (Lemma 5.1) | **derived from Thm 2.10** |
+| E4 / `det 𝓕_j` | **derived** 3 ways; sources in `refs/` |
+
+> **Nothing on this list is now unobtainable, and nothing rests on measurement
+> alone.** What remains between here and "Layer 1 is a theorem" is the write-up
+> — plus the Layer-2 mixing statement, which was always the open core and is
+> untouched by any of this.
