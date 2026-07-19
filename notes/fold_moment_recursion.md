@@ -1119,4 +1119,76 @@ relevant sweep (`lit_sweep10_Littlewood_Offord_signlayer.md`, which treated the
 sign layer for the ℓ∞ object and found the full-support case conditionally
 annealed). **That sweep, re-aimed at the moment object and at non-diagonal
 support, is the next concrete step** — and it is combinatorial, which §17.3 says
-is the only direction left.
+is the only direction left. **→ done in §18.**
+
+---
+
+## 18. Rounds 15–16: `δ_N` is Littlewood–Offord, and it splits in two
+
+*Scripts: `../experiments/fold_moment_recursion{15,16}.py`.*
+
+### 18.1 The reformulation (exact)
+
+Set `δ = (ε, −ε')` and `ρ = (r_1..r_κ, r'_1..r'_κ)`. The map `(ε,ε') ↦ δ` is a
+bijection onto `{±1}^{2κ}`, and `Σε_i r_i = Σε'_i r'_i` becomes `Σ_j δ_j ρ_j = 0`:
+
+> **`S(c,c') = #{δ ∈ {±1}^{2κ} : Σ_j δ_j ρ_j = 0 in 𝔽_p}`** — exactly a
+> **Littlewood–Offord concentration count** at 0, annealed value `4^κ/p`.
+
+So the open problem reads, in classical language: *the average LO concentration
+probability at 0, over non-diagonal solutions of the even system, is `≤ (1+o(1))/p`.*
+
+That splits `δ_N` into two independently measurable effects — the atoms are from
+a **multiplicative subgroup** (structure), and they are **conditioned** to solve
+the even system:
+
+    δ_N^struct = E[S | free μ_h pairs] / E[S | uniform 𝔽_p^*] − 1
+    δ_N^cond   = E[S | Sol, non-diag]  / E[S | free μ_h pairs] − 1
+
+### 18.2 Round 15 had a sampling bias — and it produced a false verdict
+
+Round 15 reported `δ_N^cond = +0.0708` at `(n=32,p=193,κ=4)` and concluded
+**"REFUTED — conditioning increases concentration."** That was **my own bug**: a
+uniform average over `Sol` weights each bucket by `|b|(|b|−1)`, but I picked a
+bucket *uniformly* and then two elements — over-weighting **small** buckets.
+Bucket size correlates with local structure of the even system, so the bias
+moved the estimate by exactly the few percent that drove the verdict. Round 15
+also issued a binary verdict on a ~3-SE point with no uncertainty quantification.
+
+**Fixed** (pair-uniform weighting, 5× samples, bootstrap CIs), that point becomes
+
+    δ_N^cond = −0.0351,  95% CI [−0.0641, −0.0033]   — significantly NEGATIVE.
+
+The sign flipped. **Round 15's L3 verdict is withdrawn.**
+
+### 18.3 Round 16: both effects are non-positive
+
+10 points, `n ∈ {16,32,64}`, `p ∈ {97,193,257}`, `κ ∈ {4,5}`, 20 000 samples each.
+
+- **`δ_N^cond` significantly positive at 0 of 10 points.** Six significantly
+  negative, four consistent with 0.
+- **`δ_N^struct ∈ [−0.019, +0.014]`** — the multiplicative subgroup does **not**
+  create additive concentration (M4 confirmed). Sanity control (uniform `𝔽_p^*`)
+  matches annealed to ±1.7%.
+- **The large negatives are a small-domain artefact**, as predicted (M3). At
+  `p=193, κ=4`: `h=8: −0.757 → h=16: −0.035 → h=32: −0.020` — converging to `0`
+  **from below**.
+
+> **Both components of `δ_N` are `≤ 0`, converging to `0⁻` as `h` grows.** The
+> upper bound (b) needs — `δ_N ≤ o(1)` — holds at every point measured, and the
+> mechanism is decoupling: the even system constrains a sum of **squares**
+> (`Σ r_i²`), the sign layer a signed sum of the `r_i` **themselves** — different
+> characters, so conditioning on one does not concentrate the other.
+
+### 18.4 Status
+
+This is the strongest evidence for (b) the program has produced, and unlike
+§15.3 it is **not contingent on an open conjecture** — it is a direct measurement
+of the exact quantity the reduction requires, with correct sampling and error
+bars. It remains *evidence*: `κ ≤ 5`, `w = 2`, `h ≤ 32`, and §12.3's barrier
+still blocks the `w = Θ(n)` regime.
+
+**Next**: prove `δ_N^cond ≤ 0` via the squares-vs-linear decoupling. Sweep #10's
+Halász/Ferber–Jain–Luh–Samotij machinery over `𝔽_p` is the right tool, now aimed
+at a *conditioned* atom set. This is a **Shkredov/Konyagin-school** question
+(§17), not a Katz-school one.
