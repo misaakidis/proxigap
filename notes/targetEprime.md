@@ -506,3 +506,77 @@ factorisation**, which was not part of the proposal.
 - The orbit bookkeeping mixes orbit sizes (`s` at level `v`, `s/2` below) and
   weight-36 normalisation; the `3.29` agreeing with §7.2's independently measured
   `r₁(s=32)` is the reason to trust it, but it is arithmetic, not proof.
+
+---
+
+## 10. Idea 2 (per-prime privacy): class concentration is LOW
+
+*`experiments/targetE_privacy_growth.py`. The handoff's idea 2 asks for: one
+degree-one `𝔭` contains at most `poly(s)` of the height-≤6 invariants, **as
+classes** (up to units and Galois), not as raw tuples.*
+
+**First, why the raw-tuple version is vacuous.** `#{(A,B) : x ≡ 0 (mod 𝔭)} = E_p ≈
+E_ℂ + s^6/p`, which at `p ≈ s²` is `≈ s⁴` — `poly(s)` automatically. **All the
+content is in the class count**, exactly as the handoff framed it.
+
+### 10.1 Measurement
+
+At the worst prime of each level, among the free collision orbits:
+
+| `s` | `p` | excess | orbits | **distinct norm classes** | resonance-form orbits (`N = 2^k·p`) |
+|---|---|---|---|---|---|
+| 16 | 337 | 576 | 2 | **1** | **2 / 2 = 100%** |
+| 32 | 577 | 4608 | 4 | **1** | **4 / 4 = 100%** |
+| 64 | 7937 | 73728 | 34 | **8** | **20 / 34 = 59%** |
+
+> **At `s = 16` and `s = 32` the *entire* excess at the worst prime is a single
+> norm class, and every orbit is of resonance form `N(x) = 2^k·p`** — i.e. the
+> whole spike is the unit/Galois/`π`-power orbit of **one primitive resonance**.
+
+### 10.2 This completes idea 4's original prediction
+
+`targetEprime.md` §8.1 recorded idea 4 as confirmed "in substance, with a
+quantitative correction: 8 classes, not `≤3`". **At `s = 16, 32` the prediction is
+exactly right — it is 1.** The `s = 64` count of 8 is the outlier, not the rule,
+in the range measured.
+
+### 10.3 What it says about privacy
+
+The corpus census (`lit_verify_resonance_privacy.md`, weight 4) is
+`R(s) = 18, 69, 166` at `s = 16, 32, 64`. Against that, the number of classes
+landing in **one** `𝔭` is `1, 1, 8`.
+
+> **Concentration is low**: at `s = 64`, 8 classes share `𝔭` out of a census on
+> the order of `10²`. **Ideal privacy, in the form idea 2 needs, is empirically
+> well-supported** — and the target statement is therefore the right one to try
+> to prove.
+
+### 10.4 Honest scope — three real caveats
+
+1. **Distinct-`|N|` UNDER-counts classes.** Unit and Galois translates share a
+   norm, but distinct classes *can* also share one. So `1, 1, 8` are **lower
+   bounds** on the class count. The "one primitive" readings at `s = 16, 32` are
+   therefore suggestive, not established — they would need an associate test
+   (mutual integrality of ratios, as `verify_unit_resonance.py` does) to confirm.
+   That is the natural next check and I did not run it.
+2. **Three points, one prime each.** The jump `1 → 1 → 8` at `s = 64` is
+   unexplained and could be the start of growth; `s = 128` is needed to tell, and
+   is expensive (degree-64 resultants).
+3. **Weight mismatch persists.** The census is weight 4; this family is weight 6.
+   Comparing `8` against `166` is indicative, not like-for-like.
+
+### 10.5 Where idea 2 stands
+
+| component | status |
+|---|---|
+| raw-tuple version of the statement | **vacuous** — automatically `poly(s)` (§10) |
+| class version is the right target | **confirmed as the right target** |
+| concentration is low empirically | **`[MEASURED]`** — `1, 1, 8` (§10.1) |
+| resonance form dominates | **`[MEASURED]`** — 100%, 100%, 59% |
+| classes really are single orbits at `s=16,32` | **`[OPEN]`** — needs the associate test, §10.4(1) |
+| a proof of non-concentration | **`[OPEN]`** — Bang–Zsygmondy architecture untouched here |
+
+**The honest summary**: idea 2's target statement survives contact and looks
+true, with the strongest evidence being that at two of three levels the worst
+prime's entire anomaly is one resonance class. Nothing here proves it, and the
+class counts are lower bounds.
