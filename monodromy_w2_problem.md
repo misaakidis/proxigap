@@ -231,3 +231,39 @@ convolution `C3_J`. Near-orthogonality of non-paired `C3_J` is Tannakian
 orthogonality for distinct `G_J`. Digit-sum shortcuts to the weight do not work
 (`notes/a2_door_digit_weights.md`); the remaining obligations are irreducibility,
 non-isomorphism, and the sharp rate, uniform in `d`.*
+
+## The sharpest current form: two layers, one equidistribution ask
+
+*(`notes/brainstorm3_two_layers.md`; `notes/rank2_p1mod8_closure.md`;
+measurements: `experiments/brainstorm3_duniform.py`,
+`class_phase_equidistribution.py`.)*
+
+The `k=3` case factors into two layers:
+
+- **Layer 1 (per-class; d-uniform; partially proved).** For a fixed twist
+  tuple, `F_3(J;J′)` is a character sum on a **fixed** variety with
+  characters of order `d`; Weil II bounds it by `C\,p^{5/2}` with `C`
+  independent of `d` (measured: the same `O(1)` constants at `d = 4, 28,
+  62`). The rank-one sector and one rank-2 class are **proved
+  unconditionally over `p ≡ 1 (mod 4)`** by four classical tools; the
+  conjugation relation `T_{d−j}(t) = ρ^j(−1)\overline{T_j(−t)}` brings
+  every class type within the kit's reach.
+- **Layer 2 (across classes; the open ask).** Per-class bounds summed over
+  the `∼ d^5` selection-allowed tuples are `√p` short of the truth; what is
+  needed is **square-root cancellation of the class values across the twist
+  coset**. Measured: the phases of `F_3(J;J′)` equidistribute (all low
+  circular harmonics at the `1/\sqrt N` level at `d = 28, 62`), and they are
+  **not** Gauss-monomial-shaped (registered two-sided test: residual
+  concentration ≤ 0.11 against the natural Gauss-product law; shift
+  covariance absent). Layer 2 is genuine mixing, not a classical angle
+  pattern.
+
+> **The Layer-2 problem (the current sharpest ask).** Prove quantitative
+> equidistribution — square-root cancellation in the coset size — of the
+> normalized class values `F_3(J;J′)/p^{5/2}` as `(J;J′)` ranges over the
+> selection-rule coset, jointly in the six twist slots. This is a
+> Convolution-and-Equidistribution-type statement about a **fixed** object
+> in the asymptotic `d → ∞`: the growing parameter of the original problem
+> appears only as the **size of the averaging set** — on the *favorable*
+> side of the theory, unlike every previous formulation (where growing `d`
+> meant growing rank and Swan conductor).
