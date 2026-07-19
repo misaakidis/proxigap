@@ -114,4 +114,65 @@ theorem triple_dichotomy (a b : Fin 3 → ℂ)
       (hane 0) (hane 1) (hane 2) (hbne 0) (hbne 1) (hbne 2) h1 h2 h3
       (conj_e₁ a ha) (conj_e₁ b hb) (conj_e₂ a ha) (conj_e₂ b hb)
 
+/-! ### Toward the count: the `e₁ = e₂ = 0` branch is exactly the cube-root triples
+
+`triple_dichotomy` splits matching triples into the diagonal branch and the
+`e₁ = e₂ = 0` branch.  To turn that into `route1a_char0_theorem.md` §3's closed
+form one must know *what the second branch contains*.  It contains exactly the
+cube-root triples, and the following make that precise. -/
+
+/-- **`e₁ = e₂ = 0` forces every entry to cube to `e₃`.**  Pure algebra in any
+field: from `(X−a₀)(X−a₁)(X−a₂) = X³ − e₁X² + e₂X − e₃`, evaluating at `aᵢ` gives
+`aᵢ³ − e₁aᵢ² + e₂aᵢ − e₃ = 0`, so `e₁ = e₂ = 0` leaves `aᵢ³ = e₃`.  Concretely
+`aᵢ³ − e₃ = aᵢ²·e₁ − aᵢ·e₂`, which is what `linear_combination` verifies. -/
+theorem cube_zero_eq {F : Type*} [Field F] {a : Fin 3 → F}
+    (h1 : e₁ a = 0) (h2 : e₂ a = 0) : (a 0) ^ 3 = e₃ a := by
+  unfold e₁ at h1; unfold e₂ at h2; unfold e₃
+  linear_combination (a 0) ^ 2 * h1 - (a 0) * h2
+
+theorem cube_one_eq {F : Type*} [Field F] {a : Fin 3 → F}
+    (h1 : e₁ a = 0) (h2 : e₂ a = 0) : (a 1) ^ 3 = e₃ a := by
+  unfold e₁ at h1; unfold e₂ at h2; unfold e₃
+  linear_combination (a 1) ^ 2 * h1 - (a 1) * h2
+
+theorem cube_two_eq {F : Type*} [Field F] {a : Fin 3 → F}
+    (h1 : e₁ a = 0) (h2 : e₂ a = 0) : (a 2) ^ 3 = e₃ a := by
+  unfold e₁ at h1; unfold e₂ at h2; unfold e₃
+  linear_combination (a 2) ^ 2 * h1 - (a 2) * h2
+
+/-- **Hence the ratios are cube roots of unity.**  With `a 0 ≠ 0`, each
+`(a i / a 0)³ = 1`, so the triple is `c, cω, cω′` with `ω, ω′` cube roots of
+unity — a *cube-root triple*. -/
+theorem ratio_cube_eq_one {F : Type*} [Field F] {a : Fin 3 → F}
+    (h1 : e₁ a = 0) (h2 : e₂ a = 0) (h0 : a 0 ≠ 0) :
+    (a 1 / a 0) ^ 3 = 1 ∧ (a 2 / a 0) ^ 3 = 1 := by
+  have h00 := cube_zero_eq h1 h2
+  constructor
+  · rw [div_pow, cube_one_eq h1 h2, ← h00]; exact div_self (pow_ne_zero 3 h0)
+  · rw [div_pow, cube_two_eq h1 h2, ← h00]; exact div_self (pow_ne_zero 3 h0)
+
+/-- **Where `3 ∣ s` comes from.**  If two entries of an `e₁ = e₂ = 0` triple
+coincide then `3 = 0` in `F`.  So in characteristic `0` the three entries are
+*distinct* cube roots of a common value — the triple needs a primitive cube root
+of unity to exist at all, and inside `μ_s` that happens exactly when `3 ∣ s`.
+This is the source of the `[3 ∣ s]` indicator in the closed form. -/
+theorem three_eq_zero_of_entries_eq {F : Type*} [Field F] {a : Fin 3 → F}
+    (h1 : e₁ a = 0) (h2 : e₂ a = 0) (h0 : a 0 ≠ 0) (heq : a 1 = a 0) :
+    (3 : F) = 0 := by
+  unfold e₁ at h1; unfold e₂ at h2
+  rw [heq] at h1 h2
+  have h3 : (3 : F) * (a 0) ^ 2 = 0 := by linear_combination -h2 + 2 * a 0 * h1
+  rcases mul_eq_zero.mp h3 with h | h
+  · exact h
+  · exact absurd (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h) h0
+
+/-- **Corollary over `ℂ`: the second branch really is cube-root triples with
+distinct entries.**  In characteristic `0`, `3 ≠ 0`, so an `e₁ = e₂ = 0` triple
+with `a 0 ≠ 0` has `a 1 ≠ a 0`. -/
+theorem entries_ne_of_charZero {a : Fin 3 → ℂ}
+    (h1 : e₁ a = 0) (h2 : e₂ a = 0) (h0 : a 0 ≠ 0) : a 1 ≠ a 0 := by
+  intro heq
+  have := three_eq_zero_of_entries_eq h1 h2 h0 heq
+  norm_num at this
+
 end Proxigap
