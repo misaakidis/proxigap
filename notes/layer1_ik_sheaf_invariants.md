@@ -166,7 +166,7 @@ inputs are *unproved*, not because there is evidence against any of them.
 
 | needed for the `r = 2` package | status |
 |---|---|
-| rank | derived `= k` (`i<k`); confirmed `k=2,3`; **open for `k ≥ 4`** |
+| rank | derived `= k` (`i<k`); confirmed `k=2,3`; ~~**open for `k ≥ 4`**~~ **`k=4` confirmed** 2026-07-20 (`layer1_rank_k4_settled.md`: rank 3 excluded at `p = 65537, 250013, 700001`); `k ≥ 5` **not confirmable by moments** — the rank-`N`-vs-`N+1` gap collapses `20%→4.35%→0.84%→0.14%` |
 | tameness / singular locus of `𝓕^{(i,k)}` | **not determined** |
 | `Swan_∞`, `Swan_0`, max break | **derived** §2b (Laumon/Katz): `Swan_∞ = 0`, `Swan_0 = i`, break `i/(k−i)` |
 | geometric irreducibility (A0(1) analogue) | consistent, not proved |

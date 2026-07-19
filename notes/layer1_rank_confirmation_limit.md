@@ -59,7 +59,13 @@ it was undersampling, and the values settle to `≈ 22–24` — but settling is
 resolving: `22.4` at `p = 16381` sits between the two targets `23` and `24`,
 whose separation is `4.35 %` against a CI half-width of `≈ 13 %`.
 
-## 4. What would be needed
+## 4. What would be needed — **SUPERSEDED, see `layer1_rank_k4_settled.md`**
+
+> The remedy named below is **wrong**. Binning `w(a)` by `a^k` makes the `t`-sum
+> a DFT, so the whole trace vector costs `O(p log p)`, not `O(p²)` — and
+> `experiments/ik_monodromy_23.py` (parallel track) already did this. With the
+> FFT kernel `(1,4)` is settled at `p = 65537 … 700001`; see the new note. The
+> `k ≥ 5` limit in §2 stands.
 
 For `(1,4)`, the useful comparison is `m₁₀`: `103` (rank 3) vs `119` (rank 4), a
 `15.5 %` gap against the current `±13.7 %`. Roughly `3×` tighter, so `≈ 9×` the
@@ -71,9 +77,10 @@ only the much weaker rank-5-vs-3 question could be posed.
 
 ## 5. Consequence for the ledger
 
-> The ledger row "rank … confirmed `k=2,3`; open for `k ≥ 4`" should read: `k=4`
-> is confirmable but needs `p ≈ 10⁵` and a faster kernel; **`k ≥ 5` is not
-> confirmable by moments at any feasible `p`.**
+> ~~The ledger row … should read: `k=4` is confirmable but needs `p ≈ 10⁵` and a
+> faster kernel; **`k ≥ 5` is not confirmable by moments at any feasible `p`.**~~
+> **Updated:** `k = 4` is now **confirmed** (`layer1_rank_k4_settled.md`). The
+> `k ≥ 5` half stands.
 
 This matters because rank `= k` *is* already a theorem (Thm 2(3), Laumon/Katz).
 The empirical row was only ever a check on the theorem, and the right conclusion
