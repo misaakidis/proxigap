@@ -26,10 +26,12 @@ all apply unchanged.  The arithmetic then closes to
 Verified numerically at `s = 4, 8, 16, 32, 64, 128` and **pre-registered and
 confirmed at `s = 256`** (`248719360`) — `experiments/char0_E_exact.py`.
 
-**Status.**  The assembly (`E_closed_form_of_split`) is proved.  Its hypothesis
-`hsplit` — the fibre count `720 / 180 / 20` — is the one open input, exactly as
-`D₃_closed_form_of_split`'s was before `D3Assembly` discharged it.  Nothing here
-is `sorry`; the open part is an explicit hypothesis, not an admitted proof.
+**Status.**  DONE.  `E_closed_form_of_split`'s hypothesis is discharged in
+`Proxigap/Char0Assembly.lean`, so `Char0Assembly.E_closed_form` is
+unconditional.  The route was: `Char0Fibre` for the fibre values
+`720 / 180 / 20`, then the assembly — which, unlike `D3Assembly`'s, has to
+divide out the `6 / 3 / 1` many `y` naming the same multiset (done by
+cancellation, never `ℕ`-division).
 -/
 import Proxigap.D3Assembly
 

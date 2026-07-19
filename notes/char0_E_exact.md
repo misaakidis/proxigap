@@ -140,12 +140,27 @@ lies in `M.map f`), the two counts are `decide`d once on the smallest type
 carrying the profile — `Bool` (`2⁶ = 64` tuples) and `Bool × Bool` (`4⁶ = 4096`)
 — and transported to `Elt h` for every `h`.
 
-What is still open is therefore no longer a fibre value but the **assembly**,
-the same step `D3Assembly` performs for `D₃`: summing over `Balanced h` and
-splitting by the type of `y`. The wrinkle relative to `D₃` is that the sum runs
-over `y` rather than `x`, so the `6 / 3 / 1` overcount of `y`'s naming the same
-multiset has to be divided out explicitly — which is exactly why the fibre
-values `720 / 180 / 20` enter the hypothesis as `120 / 60 / 20`.
+**The assembly is now done too, so `E_ℂ` is a theorem** — `Char0Assembly.E_closed_form`:
+
+    (Balanced h).card + 45·s²  =  15·s³ + 40·s,    s = 2h,
+
+for every `h`, no `sorry`, no bound. What was a numerical fit at §3 is now
+proved.
+
+The assembly differs from `D3Assembly`'s in one way: the natural sum runs over
+`y : Fin 3 → Fin h` while `E_ℂ` counts `x : Fin 6 → Elt h`, so the `6 / 3 / 1`
+many `y` naming the same multiset must be divided out — which is why the fibre
+values `720 / 180 / 20` enter as `120 / 60 / 20`. Two observations carry it:
+
+* `pairMultiset y` depends on `y` only through `triN y` (`pairMultiset_eq_map`,
+  with `recover_pairMultiset` as the retraction giving the converse), so the
+  `y`-side fibres are exactly `FibreCount`'s and are already `6 / 3 / 1`;
+* the double count `∑_{y ∈ T} |F y| = ∑_x |{y ∈ T : x ∈ F y}|` turns each
+  overcount into a cancellation (`6·|BalPart Inj3| = 720·|Inj3|`, etc.), so no
+  `ℕ`-division ever appears.
+
+Disjointness of the three parts is free once the type of `y` is known to be
+invariant along its multiset (`injective_iff_nodup_triN`, `mem_Const3_congr`).
 
 ## 5. Not established
 
