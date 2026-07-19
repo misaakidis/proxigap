@@ -112,3 +112,82 @@ it found the gap cheaply rather than after a proof attempt.**
   a fit.
 - `ENH` conditions on `excess_1 > 0`; the `zero` column (8/13 at `s=32`) is large,
   so the `s=32` row rests on 4 primes.
+
+---
+
+## 8. Wide + matched-band sampling: the mean holds, the **max does not**
+
+*Follow-up to §7's own scope warning. `experiments/tower_lifting_wide.py` plus a
+matched-band run. Statistic: `ENH2 := excess_v·p / (64·[excess_1(s/2) + E_ℂ(s/2)])`
+— the two-channel form of §4, which has no infinities since `E_ℂ > 0`.*
+
+### 8.1 Matched band `[0.5s², 2s²]` — the prize band, same width at every level
+
+| `s` | primes | zero | mean | q90 | **max** | running max |
+|---|---|---|---|---|---|---|
+| 16 | 8 | 6 | 0.088 | 0.257 | 0.592 | flat `0.59` |
+| 32 | 13 | 8 | 0.324 | 0.817 | 1.640 | `0.64 → 1.64` at `n=10` |
+| 64 | 22 | 6 | **0.989** | 1.266 | **10.249** | `1.54` at `n=20` → **`10.25` at `n=22`** |
+| 128 | 30 | 4 | 0.675 | 1.038 | 1.642 | `1.64` at `n=10`, flat to `n=30` |
+
+> **Mean and `q90` stabilise near 1** (`mean`: `0.09, 0.32, 0.99, 0.68`; `q90`:
+> `0.26, 0.82, 1.27, 1.04`). **The distributional form of the lemma is
+> supported.**
+
+### 8.2 The plateau trap fired inside this very measurement
+
+At `s = 64` the running max was `1.54` through `n = 20` and jumped to **`10.25`
+on the last two primes**. Had I stopped at 20 — a perfectly normal sample size
+for this session — I would have reported `max ≈ 1.5` uniformly across all levels.
+
+> **`s=128`'s flat `1.64` over 30 primes therefore proves nothing.** It is exactly
+> the pattern `s=64` displayed (`1.10` from `n=5` to `n=10`, `1.54` through
+> `n=20`) immediately before jumping 6.7×. **The maximum is not established as
+> bounded at any level.**
+
+**I also introduced a confound in the first wide run** (§8's predecessor): window
+widths `24, 16, 8, 3 × s²` differing per level, which made the cross-`s`
+comparison meaningless. §8.1 is the matched-band correction.
+
+### 8.3 The threshold that matters — and why the max is not a detail
+
+A uniform bound `ENH2 ≤ C` compounding over `log₂ s` levels contributes
+`C^{log₂ s} = s^{log₂ C}`. For the induction to stay inside the `o(s³)` budget,
+**`C` must be well below 8**; and if the per-level base scale is `Θ(s²)` the
+requirement tightens toward `C < 2`.
+
+> **The observed max at `s = 64` is already `10.25`.** A uniform-`C` induction
+> with that constant yields `s^{3.36}` — *worse* than the `s³` it is meant to
+> beat. So the max is not a cosmetic caveat: **the uniform form of the lemma is
+> in trouble at the observed constants**, while the mean form is fine.
+
+### 8.4 A structural reason the uniform form may be the wrong shape
+
+Two findings already in hand suggest the compounding should not be worst-case:
+
+1. **Levels are largely independent** — §13.1 of the findings doc: 91% of the
+   lower level's excess is native, not inherited. So `ENH2` at different levels
+   for the same `p` are close to independent draws, and a *product* of
+   near-independent factors with mean `≈1` is controlled by large deviations, not
+   by `C^{log₂ s}`.
+2. **The levels are not even in the same regime.** `p` is fixed while `s` halves
+   down the tower, so the ratio `p/s_v²` *grows* as one descends. By the
+   two-component law (`targetE_tail_law.md`), lower levels sit in the `p ≫ s²`
+   regime where the **algebraic** component dominates, while the top level sits
+   where the **birthday** component does. **A single constant `C` is being asked
+   to cover two different mechanisms.**
+
+> **Revised ask**: not `ENH2 ≤ C` uniformly, but a bound on the *product* down
+> the tower — a multiplicative/large-deviation statement across levels, with the
+> regime change at `p ≈ s_v²` made explicit. That is a different lemma, and the
+> data supports it where it does not support the uniform one.
+
+### 8.5 Status
+
+| claim | status |
+|---|---|
+| `ENH2` mean and `q90` `≈ 1`, stable across levels | **`[MEASURED]`** — 4 levels, matched band |
+| `ENH2 ≤ C` uniformly | **`[NOT SUPPORTED]`** — max `10.25` at `s=64`, and no max is established |
+| uniform `C` would suffice for `o(s³)` | **`[NO]`** at observed constants — needs `C ≪ 8`, observed `10.25` |
+| product-over-levels form | **`[PROPOSED]`** §8.4 — fits the independence and regime findings |
+| the first wide run's cross-`s` comparison | **`[WITHDRAWN]`** — unmatched windows |
