@@ -759,7 +759,13 @@ heuristic.
 * **Disjointness came free** once the type of `y` is invariant along its
   multiset (`injective_iff_nodup_triN`, `mem_Const3_congr`).
 
-### 17.3 The condensate formula is machine-checked on both halves `[THM]`
+### 17.3 The condensate: what is machine-checked, and what is *not* `[THM / OPEN]`
+
+> **Corrected 2026-07-20.** This subsection and §17.5 originally read
+> "condensate formula `X(0) = C(s/d₀,j/d₀)` — `[THM, both halves]`". That is an
+> **overclaim**; see `condensate_measurement.md` §8 #8. The two halves give the
+> **lower bound**. The reverse inclusion is a *characteristic-zero* theorem, and
+> the 𝔽_p equality is open and false in general.
 
 `condensate_measurement.md` §7.2 named a Lean target with two halves. The two
 sessions took one each, without coordinating:
@@ -767,7 +773,29 @@ sessions took one each, without coordinating:
 | half | module | content |
 |---|---|---|
 | vanishing | `Proxigap/CosetVanishing.lean` | `μ_d`-coset unions have `p_i = 0` for `1 ≤ i ≤ w < d` |
-| counting | `Proxigap/CondensateCount.lean` (parallel) | exactly `C(#G/d, j/d)` invariant `j`-subsets |
+| vanishing (dup.) | `Proxigap/Condensate.lean` | same fact via rescaling-invariance: `S = gⁱS ⟹ S = 0` |
+| counting | `Proxigap/CondensateCount.lean` | exactly `C(#G/d, j/d)` invariant `j`-subsets |
+| converse | `Proxigap/{ConverseBase,Converse}.lean` | **char 0**, `s = 2^v`: `p_1..p_w = 0 ⟹ μ_d`-invariant |
+
+**Duplication, recorded so it does not happen a third time.** `CosetVanishing`
+and `Condensate` prove the same fact by different routes — per-coset geometric
+series vs. rescaling-invariance (the latter needs no roots-of-unity machinery).
+Both are sound; neither is wrong to keep, but a third session should reuse rather
+than re-derive.
+
+**What the stack actually gives:**
+
+| statement | status |
+|---|---|
+| `X(0) ≥ C(s/d₀,j/d₀)` over 𝔽_p | `[THM]` — vanishing + counting, any characteristic |
+| condensate `= C(s/d₀,j/d₀)` in char 0, `s = 2^v` | `[THM]` — + converse |
+| `X(0) = C(s/d₀,j/d₀)` over 𝔽_p | **`[OPEN]`**, and *false in general* |
+
+The last row fails at `(s,j,w) = (32,6,2)`: condensate `0`, but `X(0) = 64` at
+`p = 193` and `32` at `p = 449` — p-dependent gas sitting at `z = 0`. The
+equality is a **measured small-λ** statement (expected strays `≈ λ/s`), not a
+theorem. The converse is also 2-power-specific: it holds iff `s` is a prime power
+or squarefree-2-prime, and fails at `s = 30`.
 
 The vanishing half is one geometric-series identity per coset — `∑_{j<d}
 (c·ζ^j)^i = c^i·∑(ζ^i)^j = 0` since `ζ^i ≠ 1` while `(ζ^i)^d = 1` — with the
@@ -792,7 +820,9 @@ verbatim. `TowerInduction` also gained `tower_excess_affine_var`,
 |---|---|
 | `E_ℂ(s) = 15s³−45s²+40s` | **`[THM]`** §17.1 — was `[VERIFIED + PRE-REGISTERED]` (§15.6) |
 | `D₃` general `s` | **`[THM]`** §17.1 |
-| condensate formula `X(0) = C(s/d₀, j/d₀)` | **`[THM, both halves]`** §17.3 |
+| condensate lower bound `X(0) ≥ C(s/d₀, j/d₀)` (𝔽_p) | **`[THM]`** §17.3 |
+| condensate `= C(s/d₀, j/d₀)` (char 0, `s=2^v`) | **`[THM]`** §17.3 |
+| `X(0) = C(s/d₀, j/d₀)` over 𝔽_p | **`[OPEN]`**, false in general — §17.3 (was wrongly `[THM]`) |
 | arity-general fibre count | **`[THM]`** §17.4 |
 | tower affine theorems | `[THM, INAPPLICABLE]` §17.4 |
 
