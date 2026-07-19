@@ -114,11 +114,17 @@ Mudgal application, fold-uniform, no Weil.**
   finite-field Vinogradov mean value of degree `≥ 3` specialized to `μ_s`. The
   deployed reserve kernel lives at `w = Θ(n/log n) ~ 10⁵` (KoalaBear floor
   `w = 67470`), so `w = 2` is a slice, not the kernel.
-- *Numeric comparison is parameter-dependent.* Whether the §4 sum stays
-  `≤ poly·C(s, m)` (the "boundary safe" verdict) at the actual boundary
-  parameters `(s, m, p)`, and whether Mudgal's `1/9` saving suffices or a
-  stronger exponent is needed, is the remaining quantitative check — not settled
-  here.
+- *Mudgal's `1/9` does NOT suffice — checked* (`experiments/boundary_mudgal_check.py`,
+  exact enumeration, `p=1009`, `w=2`, `m=s/2`). The bound value
+  `MUD = C(s,m) + Σ_{d≥3} C(s−2d,m−d)·s^{2d−2−1/9}/(d!)²` over-counts the annealed
+  second moment by `MUD/ANNEAL = 183 → 1.5·10⁶` across `s = 12…24`, **growing
+  rapidly** in `s`. So the collision-separation + Mudgal route does not certify
+  concentration at real boundary parameters; a substantially stronger
+  finite-field Vinogradov exponent (or a different argument) is required.
+  Independently, the true `Λ_max` grows with `s` (`6 → 88`, i.e. `≈ 33·A` at
+  `s=24`), so the boundary carries genuine structured (condensate) excess — it is
+  the hard kernel, not a closeable slice. [empirical; a `[NOT FOUND]`
+  strengthening of Mudgal is the gap.]
 
 ## Status
 
