@@ -56,11 +56,15 @@ Separately, scanning **all** supports T ⊆ μ_s (2-power domains) for the sign
 layer `N(T,z) = #{ε∈{±1}^T : Σ ε_j r_j = z}` in the annealed regime
 (`2^{|T|} ≥ p`): `max_z N(T,z) / (2^{|T|}/p)` stays **O(1)** (1.6–6.0, worst at
 the smallest annealed |T|, shrinking with |T|) for **every** support — μ_16/𝔽_17,
-μ_16/𝔽_97, μ_32/𝔽_97, μ_32/𝔽_193. So there is **no sign condensate**: roots of
-unity are additively dissociated enough (near-annealed subgroup energy) that the
-signed sum is annealed for *every* T, not just generic ones. Piece A of the
-fold-descent decorrelation — the count of bad supports — is therefore vacuous;
-only the **joint** decorrelation (Piece B) remains open.
+μ_16/𝔽_97, μ_32/𝔽_97, μ_32/𝔽_193 (and to s=128, MCA-track cross-check). So for
+**2-power s** there is no sign condensate. **Caveat (2-power-specific):** this is
+*not* a general subgroup fact — non-2-power orders have z=0 sign condensates
+(μ_24 → 16×, μ_48 → 256×). The dissociation uses the absence of odd-prime cosets
+in μ_{2^v}, so any proof of it must invoke `s = 2^v`; the Halász + subgroup-energy
+argument is factorization-blind and would wrongly "close" the non-2-power cases
+too. Piece A vanishes only in the (correct) 2-power scope, and its proof carries
+a 2-power-ness obligation. Only the **joint** decorrelation (Piece B) remains
+open regardless.
 
 ## Working the Pless/MacWilliams moments (`experiments/macwilliams_moment.py`)
 

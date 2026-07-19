@@ -123,8 +123,20 @@ case. So the only-large-fibers-are-annealed-plus-condensate picture stands.
   E⁺(μ_s) ≪ s^{49/20}. For k=2, |T| ≍ s, M ≍ s this yields
   R_2/(2⁴|T|⁴√M) ≍ s^{2.45}/(s^{4.5}) = s^{−2.05} = o(1/p), so
   **ρ(T) ≤ (1+o(1))/p** — the sign fiber is annealed for full/generic support
-  (matches the measured Λ_sign ≈ 2^{|T|}/p). Modulo write-up + the subset-energy
-  input, the sign layer is in hand.
+  (matches the measured Λ_sign ≈ 2^{|T|}/p).
+  **Hedge (do not read "closed" as unconditional).** The margin is *thin*:
+  s^{−2.05} beats the annealed 1/p ≍ s^{−2} only by s^{−0.05}, and it leans
+  entirely on the MRSS energy bound E⁺(μ_s) ≪ s^{49/20} (a slightly-super-annealed
+  input, not the annealed s²). Any weakening of that energy exponent past 2.10
+  would close the margin. So "in hand" means "reduces to MRSS + a careful
+  write-up", with a 5% exponent cushion, **not** a self-contained bound.
+  **Obligation — 2-power-ness must enter the proof.** The condensate-freeness
+  below is *2-power-specific*: the MCA-track cross-check finds z=0 sign
+  condensates at non-2-power orders (μ_24 → 16×, μ_48 → 256×). The Halász +
+  energy argument is factorization-blind — it would (wrongly) "close" those too —
+  so the proof must somewhere use `s = 2^v` (the fold tower / the absence of odd
+  prime cosets), or it is unsound. This is a required ingredient, presently
+  supplied only by the empirics.
 - **Profile layer M(T,z): the proved-class w=1 fiber** (annealed, per the census).
 - **Remaining [open]:** (a) the **worst-case / condensate supports T** — inverse
   Littlewood–Offord (Tao–Vu, Nguyen–Vu, Nguyen–Wood) names them (roots in a
@@ -137,11 +149,15 @@ domains (Λ_max ≈ poly·max(1,A)) and reduces it to two ingredients — and on
 them, **the sign layer, is now essentially closed** by published tools
 (Halász-over-𝔽_p + MRSS subgroup energy give annealed sign fibers for generic
 support). What remains open is genuinely narrower than the original kernel:
-1. ~~the count of condensate supports~~ — **resolved (empirically vacuous):**
+1. ~~the count of condensate supports~~ — **empirically vacuous *for 2-power s*:**
    scanning all supports T (`experiments/coding_reframe.py`), the sign fiber is
-   annealed (`max_z N / (2^{|T|}/p) = O(1)`, 1.6–6.0) for *every* T, not just
-   generic — roots of unity are additively dissociated enough that **no sign
-   condensate exists**. Piece A vanishes.
+   annealed (`max_z N / (2^{|T|}/p) = O(1)`, 1.6–6.0) for *every* T when s = 2^v
+   — verified to s=128 (MCA-track cross-check). **But this is 2-power-specific:**
+   non-2-power orders *do* have sign condensates (μ_24 → 16×, μ_48 → 256×), so
+   the dissociation is not a general subgroup fact — it uses the absence of odd
+   prime cosets in μ_{2^v}. Piece A vanishes only in the (correct) 2-power scope,
+   and the proof of it must invoke 2-power-ness (see obligation above), not just
+   Halász + energy.
 2. the **joint (bilinear) decorrelation** of the sign form and the folded profile
    form on a shared support — [NOT FOUND] over 𝔽_p (sweep #11) — the sole
    remaining open piece of the fold-descent.
