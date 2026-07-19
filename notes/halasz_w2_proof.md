@@ -162,6 +162,10 @@ gives, using the *same* diagonal-exact 4th moment `Σ_ξ|P(ξ)|⁴ = p^w R_2`, `
 ### 6.2 The decoupling (a tautology) and the bound
 
 `X_z · q^m(1−q)^{s−m} = Pr_η[Σ η_a v_a = z, \text{wt}=m] ≤ Pr_η[Σ η_a v_a = z] ≤ ρ_tilt`, so
+(**machine-checked in Lean** as a pure `Finset`/real inequality — no measure
+theory — in `Proxigap/TiltedDecoupling.lean`: `fiberCount_mul_le_tiltFiber` and
+`fiberCount_le_of_tiltFiber_le`, taking the anti-concentration bound `ρ_tilt ≤ B`
+as input; standard axioms, 0 sorry)
 ```
 Λ_max ≤ ρ_tilt / (q^m(1−q)^{s−m}) = ρ_tilt · C(s,m)/Pr[Bin(s,q)=m] ≤ ρ_tilt · C(s,m)(s+1).
 ```
