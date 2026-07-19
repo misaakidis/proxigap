@@ -126,4 +126,70 @@ theorem tower_growing_rate_superpoly (d v : ℕ) (hv : 2 * d + 1 < v) :
     Nat.pow_lt_pow_right (by norm_num) hlt
   exact_mod_cast hnat
 
+/-! ### The affine form — forced by measurement
+
+`experiments/tower_product.py` searched 24 primes with `s = 64` and found **12**
+with `E(s=32) = 0` but `E(s=64) > 0` (e.g. `p = 7937`, `E = 73728`).  So
+
+    hstep : ∀ v, E (v+1) ≤ C * E v
+
+is **false for every finite `C`**: the left side is positive where the right side
+is zero.  `notes/tower_induction_lemma.md` §3 identifies the mechanism — level-`v`
+excess can be produced by lifting a *characteristic-zero* level-`(v−1)` match,
+which needs only one condition to degenerate mod `p`.  That channel is
+inhomogeneous: it does not scale with `E v`.
+
+The corrected recursion is therefore **affine**, `E (v+1) ≤ C · E v + A`, and the
+theorems below are the honest replacements for `tower_excess_le` /
+`tower_excess_poly` above.  The multiplicative ones remain true as stated; they
+are simply vacuous for this `E`, since their hypothesis never holds. -/
+
+/-- **Affine tower bound.**  With an inhomogeneous term `A` at each level,
+`E v ≤ C^v · B + A · ∑_{i<v} C^i`. -/
+theorem tower_excess_affine {E : ℕ → ℝ} {C B A : ℝ}
+    (hC : 0 ≤ C) (hA : 0 ≤ A) (hbase : E 0 ≤ B)
+    (hstep : ∀ v, E (v + 1) ≤ C * E v + A) (v : ℕ) :
+    E v ≤ C ^ v * B + A * ∑ i ∈ range v, C ^ i := by
+  induction v with
+  | zero => simpa using hbase
+  | succ n ih =>
+    have h1 : E (n + 1) ≤ C * E n + A := hstep n
+    have h2 : C * E n ≤ C * (C ^ n * B + A * ∑ i ∈ range n, C ^ i) :=
+      mul_le_mul_of_nonneg_left ih hC
+    have hgeom : C * (A * ∑ i ∈ range n, C ^ i) + A
+        = A * ∑ i ∈ range (n + 1), C ^ i := by
+      rw [geom_sum_succ]
+      ring
+    calc E (n + 1) ≤ C * E n + A := h1
+      _ ≤ C * (C ^ n * B + A * ∑ i ∈ range n, C ^ i) + A := by linarith
+      _ = C ^ (n + 1) * B + (C * (A * ∑ i ∈ range n, C ^ i) + A) := by ring
+      _ = C ^ (n + 1) * B + A * ∑ i ∈ range (n + 1), C ^ i := by rw [hgeom]
+
+/-- **The favourable regime: a per-level rate `≤ 1` gives only LOGARITHMIC
+accumulation.**  If `C ≤ 1` then `∑_{i<v} C^i ≤ v`, so `E v ≤ B + A·v`.  Since
+`v = log₂ s`, this is `E ≤ B + A·log₂ s` — far inside the `poly(s)` budget, and
+qualitatively better than the `s^d` of `tower_excess_poly`.
+
+This is the regime the measurement actually supports: `notes/tower_induction_lemma.md`
+§8.1 finds the per-level rate has mean and `q90` stabilising near `1` across four
+levels.  The obstruction there is the *maximum*, not the typical value — so this
+corollary is the one worth trying to establish, and it needs `C ≤ 1` only on
+average if the accumulation is handled multiplicatively-in-expectation. -/
+theorem tower_excess_affine_log {E : ℕ → ℝ} {C B A : ℝ}
+    (hC0 : 0 ≤ C) (hC1 : C ≤ 1) (hA : 0 ≤ A) (hbase : E 0 ≤ B) (hB : 0 ≤ B)
+    (hstep : ∀ v, E (v + 1) ≤ C * E v + A) (v : ℕ) :
+    E v ≤ B + A * v := by
+  have h := tower_excess_affine hC0 hA hbase hstep v
+  have hpow : C ^ v ≤ 1 := pow_le_one₀ hC0 hC1
+  have hsum : ∑ i ∈ range v, C ^ i ≤ v := by
+    calc ∑ i ∈ range v, C ^ i ≤ ∑ _i ∈ range v, (1 : ℝ) :=
+          Finset.sum_le_sum (fun i _ => pow_le_one₀ hC0 hC1)
+      _ = v := by simp
+  calc E v ≤ C ^ v * B + A * ∑ i ∈ range v, C ^ i := h
+    _ ≤ 1 * B + A * v := by
+        have := mul_le_mul_of_nonneg_right hpow hB
+        have := mul_le_mul_of_nonneg_left hsum hA
+        linarith
+    _ = B + A * v := by ring
+
 end Proxigap

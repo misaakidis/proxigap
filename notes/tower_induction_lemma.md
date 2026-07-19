@@ -191,3 +191,99 @@ Two findings already in hand suggest the compounding should not be worst-case:
 | uniform `C` would suffice for `o(s³)` | **`[NO]`** at observed constants — needs `C ≪ 8`, observed `10.25` |
 | product-over-levels form | **`[PROPOSED]`** §8.4 — fits the independence and regime findings |
 | the first wide run's cross-`s` comparison | **`[WITHDRAWN]`** — unmatched windows |
+
+
+---
+
+## 9. `hstep` is REFUTED outright — and the corpus already has the right shape
+
+*Prompted by the appearance of `Proxigap/TowerInduction.lean` (a Lean scaffold for
+§14.3's induction) and a pointer to `Proxigap/PowerSumRigidity.lean`. Corpus sweep
+plus one decisive measurement.*
+
+### 9.1 The multiplicative step lemma is false for every finite `C`
+
+`TowerInduction.lean` carries the §14.3 step as `hstep : ∀ v, E (v+1) ≤ C * E v`.
+Searching 24 primes with `s = 64`:
+
+> **12 of 24 have `E(s=32) = 0` while `E(s=64) > 0`** — e.g. `p = 7937` with
+> `E = 73728`, and `p = 3329, 3457, 4481, 4673, 4801, 5441, 5953, 6337, 6977,
+> 7489, 7873`. Every one has `E(s=16) = 0` too.
+
+A hypothesis whose right side is `0` where its left side is positive **cannot hold
+for any `C`**. So `tower_excess_le`, `tower_excess_poly` and
+`tower_growing_rate_superpoly` are all true theorems with a **vacuous hypothesis**
+for this `E`. This is §3's `ℂ`-match channel, which does not scale with `E v`.
+
+### 9.2 The affine replacement, machine-checked
+
+Added to `TowerInduction.lean` (builds, **zero `sorry`**):
+
+- `tower_excess_affine` — `E (v+1) ≤ C·E v + A` gives
+  `E v ≤ C^v·B + A·∑_{i<v} C^i`.
+- `tower_excess_affine_log` — **if `C ≤ 1` then `E v ≤ B + A·v`**, i.e.
+  `E ≤ B + A·log₂ s`: *logarithmic*, not polynomial, accumulation.
+
+Also fixed two build errors in the scaffold as it stood (an `ℝ` instance failure
+in `tower_growing_rate_superpoly`, and `Finset.geom_sum_succ` → `geom_sum_succ`);
+**the file did not compile before**.
+
+> §8.1 measured the per-level rate as having mean and `q90` near **1**. So
+> `tower_excess_affine_log` — not `tower_excess_poly` — is the corollary the data
+> points at, and it is a far stronger conclusion.
+
+### 9.3 The corpus already runs this induction, with `C = 1`
+
+`rung_theorem.md` §"(a) B ⟹ A (rung induction)":
+
+    Λ_a(n) ≤ Λ^int_{⌈(a−s₀)/2⌉}(n/2) + T(s₀),
+    iterating:  Λ_a(n) ≤ Λ_base + Σ_{i≤j} T_i(s₀^{(i)}).
+
+**That is exactly `tower_excess_affine_log`**: level-halving, homogeneous
+coefficient `1`, inhomogeneous per-level term, accumulation a plain sum. The
+descent ledger (`descent_certificate_roadmap.md`) runs the same base +
+per-rung-certificate structure over ~16 rungs, and `Proxigap/Rung.lean:328`
+(`rung_agr`) already formalises a two-channel rung identity.
+
+> **The tower induction should be modelled on the rung induction, which the
+> program has already validated, rather than on a fresh multiplicative scaffold.**
+> The multiplicative form was never the corpus's shape; it was imported with the
+> §14.3 phrasing "`C^{log₂ s}`".
+
+### 9.4 What `PowerSumRigidity` supplies — and the gap it localises
+
+`psum_determines_esymm` / `esymm_eq_of_psum_eq_le` prove the Newton correspondence
+`(p_1,…,p_w) ↔ (e_1,…,e_w)` under the hypothesis
+`∀ k, 1 ≤ k ≤ w → (k : F) ≠ 0` — **only `1..w` invertible, so it holds in
+characteristic `p` for `p > w`, not just over `ℂ`.**
+
+That is precisely the first half of `route1a_char0_theorem.md` §3's proof, and it
+is *characteristic-free*. Consequence:
+
+> **The `p₁,p₂ ↔ e₁,e₂` reduction holds identically mod `p`.** So the entire
+> excess is attributable to the *second* step — the self-inversive relations
+> `conj(e_1) = e_2/e_3`, which need `|aᵢ| = 1` as a complex condition and have no
+> mod-`p` analogue. The gap is now localised to one step, and the other step is
+> already machine-checked.
+
+**Two housekeeping findings from the sweep** (worth acting on separately):
+
+1. `PowerSumRigidity` is an isolated leaf — used only by `FiberInjective`. And
+   `NewtonBridge.lean` is a **second, disjoint** Newton development (ℂ-valued,
+   for the interior bound) that never meets it. **Two Newton tracks that do not
+   talk**, which is a duplication risk.
+2. `core_object.md:20` asserts the `(e_1,…,e_w) ↔ (p_1,…,p_w)` bijection with
+   **no characteristic hypothesis**. Everywhere else the corpus says "char `0` or
+   `> w`". That line should be tightened.
+
+### 9.5 Status
+
+| claim | status |
+|---|---|
+| multiplicative `hstep` | **`[REFUTED]`** — 12/24 counterexamples (§9.1) |
+| `tower_excess_le/_poly/_superpoly` | true but **vacuous** for this `E` |
+| affine recursion | **`[THM, Lean]`** `tower_excess_affine` |
+| `C ≤ 1 ⟹ logarithmic` accumulation | **`[THM, Lean]`** `tower_excess_affine_log` |
+| this is the corpus's rung shape | **`[CONFIRMED]`** §9.3 |
+| Newton half is char-free and proved | **`[THM, Lean]`** `PowerSumRigidity` |
+| self-inversive step is the sole gap | **`[ARGUED]`** §9.4 |
