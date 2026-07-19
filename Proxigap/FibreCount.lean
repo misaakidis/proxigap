@@ -15,13 +15,14 @@ fibre.
 enumerations up to `s = 4` that re-run on every rebuild (~35 s), which makes
 iterating inside it expensive.  Nothing here needs them.
 
-**Status.**  Builds; zero `sorry`.  Proved: permutation-invariance of `tri`, the
-`S₃`-image is contained in the fibre, its cardinality is `6` for injective `a`
-(hence `fibre ≥ 6`), and the constant case `fibre = 1` exactly.  **Open**: the
-reverse inclusion for injective `a` — that every `b` with `tri b = tri a` *is*
-`a ∘ σ`.  The route is validated: `b 0 ∈ tri a` gives a three-way split, then
-`Multiset.cons_inj_right` cancels and the remaining two entries split again, for
-six leaves.  It is mechanical, not deep.
+**Status.**  Builds; zero `sorry`.
+
+* **injective case: DONE** — `card_fibre_injective : (fibre a).card = 6`.
+* **constant case: DONE** — `card_fibre_const : (fibre (const x)).card = 1`.
+* **exactly-two-equal case: OPEN** — the remaining `3`.
+
+With the `6` and the `1` in hand, the only gap between here and
+`DiagonalCount.D₃_closed_form_of_split` is the middle type.
 -/
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Perm
@@ -104,5 +105,75 @@ theorem card_fibre_const (x : α) :
     · rintro rfl
       rfl
   rw [this, Finset.card_singleton]
+
+/-! ### The injective case, completed
+
+The reverse inclusion.  Rather than case-splitting into six leaves and writing
+down six explicit permutations, extract `σ` directly by `choose`: every `b i`
+lies in `tri3 a`, hence equals `a j` for some `j`.
+
+The pleasant part is that `σ` is **surjective for free**: given `j`, the element
+`a j` lies in `tri3 a = tri3 b`, so `a j = b i` for some `i`, and then
+`a (σ i) = b i = a j` with `a` injective forces `σ i = j`.  So no separate proof
+that `b` is injective is needed — `Finite.surjective_iff_bijective` finishes. -/
+
+/-- Membership in `tri3` unpacks to being one of the three entries. -/
+theorem mem_tri3_iff {c : Fin 3 → α} {x : α} :
+    x ∈ tri3 c ↔ x = c 0 ∨ x = c 1 ∨ x = c 2 := by
+  simp [tri3, Multiset.mem_cons, Multiset.mem_singleton]
+
+/-- Each entry lies in the multiset. -/
+theorem entry_mem_tri3 (c : Fin 3 → α) (i : Fin 3) : c i ∈ tri3 c := by
+  rw [mem_tri3_iff]
+  fin_cases i
+  · exact Or.inl rfl
+  · exact Or.inr (Or.inl rfl)
+  · exact Or.inr (Or.inr rfl)
+
+/-- **The reverse inclusion.**  Every `b` in the fibre of an injective `a` is
+`a ∘ σ` for some permutation `σ`. -/
+theorem exists_perm_of_tri3_eq {a b : Fin 3 → α} (ha : Function.Injective a)
+    (h : tri3 b = tri3 a) : ∃ σ : Equiv.Perm (Fin 3), b = a ∘ σ := by
+  classical
+  -- every entry of `b` is an entry of `a`
+  have hex : ∀ i, ∃ j, a j = b i := by
+    intro i
+    have hmem : b i ∈ tri3 a := h ▸ entry_mem_tri3 b i
+    rw [mem_tri3_iff] at hmem
+    rcases hmem with h' | h' | h'
+    · exact ⟨0, h'.symm⟩
+    · exact ⟨1, h'.symm⟩
+    · exact ⟨2, h'.symm⟩
+  choose σ hσ using hex
+  -- `σ` is surjective, using only injectivity of `a`
+  have hsurj : Function.Surjective σ := by
+    intro j
+    have hmem : a j ∈ tri3 b := h.symm ▸ entry_mem_tri3 a j
+    rw [mem_tri3_iff] at hmem
+    obtain ⟨i, hi⟩ : ∃ i, b i = a j := by
+      rcases hmem with h' | h' | h'
+      · exact ⟨0, h'.symm⟩
+      · exact ⟨1, h'.symm⟩
+      · exact ⟨2, h'.symm⟩
+    exact ⟨i, ha (by rw [hσ i, hi])⟩
+  refine ⟨Equiv.ofBijective σ (Finite.surjective_iff_bijective.mp hsurj), ?_⟩
+  funext i
+  exact (hσ i).symm
+
+/-- **The fibre of an injective triple has exactly `6` elements.** -/
+theorem card_fibre_injective {a : Fin 3 → α} (ha : Function.Injective a) :
+    (fibre a).card = 6 := by
+  classical
+  have hEq : fibre a = univ.image (fun σ : Equiv.Perm (Fin 3) => a ∘ σ) := by
+    apply Finset.Subset.antisymm
+    · intro b hb
+      simp only [fibre, mem_filter, mem_univ, true_and] at hb
+      obtain ⟨σ, rfl⟩ := exists_perm_of_tri3_eq ha hb
+      simp only [mem_image, mem_univ, true_and]
+      exact ⟨σ, rfl⟩
+    · exact image_perm_subset_fibre a
+  rw [hEq, Finset.card_image_of_injective _ (comp_perm_injective ha), Finset.card_univ,
+      Fintype.card_perm]
+  simp [Nat.factorial]
 
 end Proxigap
