@@ -500,7 +500,7 @@ endgame).
    `(1+η)^{log₂ n} = n^{0.027}`. Still poly, so (b) is unharmed — but the
    elegant "monotone excess" formulation does not survive contact.
 
-### 11.6 Net
+### 11.6 Net (round 7)
 
 (b) survives the composition test, which was its real untested claim. The
 per-rung constant does not grow along the tower, the `κ ≫ n_t` corner is tame
@@ -508,3 +508,75 @@ once the diagonal is exact, and the endgame's terminal loss is poly. The proof
 obligation (§8.1) is unchanged, but it is now better targeted: prove
 `slack ≤ 1 + O(1/n)` per rung — equivalently, near-monotonicity of `R/D` along
 the fold — rather than any absolute bound on `ρ`.
+
+---
+
+## 12. Round 8–9: slack = 1 is a tautology in **both** corners
+
+*Scripts: `../experiments/fold_moment_recursion{8,9}.py`. This section
+reframes the entire measurement program and supersedes how rounds 3, 6, 7 and
+8 should be read.*
+
+### 12.1 The correction to §10.2 that opened the door
+
+§10.2 concluded "boundary+gas is computationally out of reach". **That was
+computed for `w=4` only.** The crossover is `κ = 2w` with finite-`n` threshold
+`n > (κ!)^{1/(κ−2w)}`; at `w=2` the crossover is `κ=4`, and at `κ=8` the
+threshold is `8!^{1/4} = 14.2`. So `n=16` already sits **in gas at boundary
+shape** — and the `w=2→1` rung costs only `p²` to tabulate.
+
+Round 8 confirmed this directly (**U1 CONFIRMED**): at boundary shape, `N/D`
+reaches `3.98` (n=16), `1.3·10¹⁰` (n=32), `6.2·10¹⁹` (n=64). The corner is not
+merely reachable, it is unavoidable once `κ = Θ(n)`.
+
+### 12.2 The finding that reframes everything
+
+> **`slack = 1` automatically in both extreme regimes.**
+>
+> - **Deep diagonal** (`w ≥ κ`, or a domain too small to host excess):
+>   `R_top = D_top`, `R_bot = D_bot` ⟹ `ρ = D-ratio = envelope` ⟹ `slack = 1`.
+> - **Deep gas** (`w` fixed, `κ = Θ(n)`):
+>   `R_top = N_top`, `R_bot = N_bot` ⟹
+>   `ρ = N_top/(2^κ N_bot) = 2^κ/p^{w/2} = envelope` ⟹ `slack = 1`.
+
+Both are identities, not evidence. **Round 1 fell into the first; round 8 fell
+into the second**, and I nearly reported round 8's `slack = 1.0000` at `n=32,64`
+as confirmation of prize scaling. It confirms nothing — it says both sides of
+the rung are annealed, which is automatic.
+
+This retroactively deflates most of the program's headline numbers:
+
+| round | reported | actually |
+|---|---|---|
+| 1 | `ρ → 1`, 48/48 | deep diagonal — tautology |
+| 3 | slack `1.007`, flat in n | mixed; the `2^κ/p²`-tracking rows are deep gas |
+| 6 | slack `1.0000` at boundary | deep diagonal (`N/D ≈ 10⁻⁵`) — tautology |
+| 7 | slack `1.0000` at `κ/n ∈ [1,3]` | deep gas — tautology |
+| 8 | slack `1.0000` at `n=32,64` | deep gas — tautology |
+
+**The one genuinely informative number the whole program has produced** is
+round 7's `slack₂ = 1.0187` at `(n=16→8, p=97, κ=8)`, where the two envelope
+branches were `2.574` (diagonal) vs `2.639` (annealed) — i.e. *at the
+crossover*. Everything else is corner-trivial.
+
+### 12.3 Why the prize regime is exactly the crossover
+
+At **fixed `w`**, `κ = Θ(n)` is always deep gas, while the crossover `κ ≈ 2w`
+is a *fixed small number* — the two are incompatible. They become compatible
+precisely when `w = Θ(n)`, i.e. **the prize regime**, where `κ = m = Θ(n)` and
+`2w = Θ(n)` can coincide.
+
+> **This is the structural reason rounds 1–8 kept landing in trivial corners**,
+> and it is a statement about the measurement program, not about (b): the
+> informative band requires `w = Θ(n)`, where tabulation costs `p^{Θ(n)}` and
+> enumeration costs `n^{Θ(n)}`. Both are unreachable.
+
+So the honest position is: **the fold recursion's per-rung constant is a
+crossover quantity, the prize needs it at `w = Θ(n)`, and no accessible
+computation samples that band.** Round 9 does the next best thing — measure the
+crossover constant where it *is* reachable (`w=2`, varying `n` and `p`) and ask
+whether it drifts.
+
+### 12.4 Round 9: the crossover constant
+
+*(pending — see §12.5)*
