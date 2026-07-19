@@ -526,6 +526,68 @@ question. The residual is the worst-case-subset restricted list of §7.5,
 confined to that structured middle band — smaller and better located, still
 open.
 
+## 7.7. Convergence of the two challenges, and the two-regime attack on the kernel
+
+Two independent reduction tracks — this note's MCA-via-line-decoding, and a
+parallel second-moment reduction of the list challenge — reached **the same
+object** from opposite directions. Recording the convergence and what is now
+proved around it.
+
+**`list ⟹ MCA` off the kernel [proved; verified].** The bridge (§4) needs
+`N̄ ≤ poly·L̄`. B9's two-tier decomposition writes an extension cluster as a
+product `(base-line cluster) × (subfield-list member) = c₀ + (γ−γ₀)v`, and the
+**harmless-product lemma** — a two-line extension of `twotier_collapse` — shows
+each such cluster agrees with the line *exactly* on `S ∩ S_v`, where the pair
+`(c₀−γ₀v, v)` (both codewords) witnesses `(f₁,f₂)` at the cluster's own radius,
+**no proximity loss**. So the `L̄²` product does not inflate `ε_mca`:
+value-structured (base-valued) lines have `mcaBadFrac = 0` at fixed δ
+(`notes/verify_harmless_product.py`, `F₁₇[θ]/F₁₇`). Hence MCA reduces to the
+list challenge **plus** the residual kernel — a partial answer to the lecture's
+open list⇄MCA connection. The residual is the **domain-structured** (subgroup)
+family, which does *not* reduce (`mcaBadFrac > 0` at fixed δ over `F₁₇`,
+verified): its pair witness `(c,0)` sits only on `S ∖ supp(e)`, costing
+proximity loss.
+
+**The convergence.** That domain-structured residual *is* the list kernel: the
+restricted RS list on a subgroup `μ_s ⊂ 𝔽_p^×` beyond Johnson `=` the `E_w`
+max-fiber `Λ_max(m) = max_z |E_w⁻¹(z)|` (§7.5, `core_object.md`) `=` the
+fold-invariant condensate (fixed point under `x↦x²`, excess ratio `s/m`
+preserved — `notes/verify_e2_polarization.py`). One object, three faces
+(MCA / list / additive-combinatorics), all self-similar.
+
+**Two-regime attack on the kernel.** After the exact factorization
+`Ŝ(ξ) = e_m({z_a})`, `z_a = ψ(ξ·powersums(a))`, the kernel is all-order
+equidistribution of `E_w`-fibers, condensate subtracted, controlled by the
+uniform saving `δ = max_{ξ≠0}|Ŝ(ξ)|/C(n,m)`:
+
+- **Prize half — `s > w√p` (Weil-usable) [proved; Lean].** Newton's identity
+  + the **Newton majorization lemma** (`Proxigap/Majorization.lean`,
+  `newton_majorization`, standard axioms) give `|e_m| ≤ C(β+m−1, m)` with
+  `β = max_k|p_k|`; the Weil bound `|p_k| = |Σ_{a∈μ_n}ψ(k·φ(a))| ≤ w√p` (subgroup
+  completion, uniform in `ξ`, all `w`) gives `δ ≲ (w√p/n)^m → 0`. Then
+  `Λ_max ≤ poly·A`. **Scope [audited caveat]:** this needs `n > w√p`. At the
+  *deployed reserve floor* (KoalaBear `w = m₀−k = 67470`, `n = 2²¹`) one has
+  `w√p/n ≈ 1485 ≫ 1` — Weil-vacuous. So the prize half closes only the
+  near-capacity sliver (`w < n/√p`, where `A` is already astronomically large =
+  the broken side), **not** the reserve kernel.
+- **Reserve boundary — `s ≲ √p` (Weil-vacuous) [partial].** Here the
+  `m`-subset second moment reduces, via **collision-separation**
+  (`boundary_collision_separation.md`: distinct `m`-subsets with matching
+  first-`w` power sums differ in `> 2w` positions, Newton/Vandermonde) and the
+  exact conversion `Σ_z X_z² = C(s,m) + Σ_{d>w} C(s−2d,m−d)·P_d`,
+  `P_d ≤ J_d^{(w)}(μ_s)/(d!)²`, to a finite-field Vinogradov mean value —
+  **fold-uniformly** (one bound covers all rungs). For `w = 2` this is one
+  Mudgal application (`|A|≪√p`); the numeric sufficiency of Mudgal's `1/9`
+  saving, and `w ≥ 3` on a subgroup (`[NOT FOUND]`), stay open, as does the
+  passage from the second moment to `Λ_max` (the all-moment ladder).
+
+**Net.** The deployed reserve kernel `w = Θ(n/log n) ~ 10⁵` sits on the
+*Weil-vacuous* side: the prize-half Weil argument does not reach it, and it is
+exactly the general-`w`, subgroup-Vinogradov / all-moment-equidistribution
+problem for which no external theorem exists. The reduction machinery is
+essentially complete; the `$1M` core is that single, sharply-located open
+object.
+
 ## 8. Epistemic status
 
 Per the lecture's closing request, the discipline is stated explicitly.
