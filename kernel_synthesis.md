@@ -47,8 +47,11 @@ honest verdict (below).
   standard axioms.
 - **Second moment / global ±1 count:** annealed, via the dual cube (Mahler
   measure 1 + subgroup Weil). Clean, but see the wall below.
-- **Sign layer (`w=1` half, `s=2^v`):** annealed via Halász-𝔽_p + MRSS energy —
-  a *thin* `s^{−0.05}` margin, leaning on `E⁺(μ_s) ≪ s^{49/20}`.
+- **Sign layer (`w=1` half, `s=2^v`, FULL support):** conditionally annealed via
+  Halász-𝔽_p + MRSS energy — but the `s^{−0.05}` margin is *exactly* the
+  MRSS-over-HBK gap (zero margin under HBK's `s^{5/2}`), it is full-support only,
+  and it is an unpublished assembly. **Not "closed"** (sweep #12 flagged my earlier
+  wording as overstated).
 
 ## What is 2-power-forced (both fold-descent halves)
 

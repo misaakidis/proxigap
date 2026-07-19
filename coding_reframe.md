@@ -82,10 +82,12 @@ integer in every case (5406, 1106, 222712 — verified).
 *full* 𝔽_p-valued count A_{2d} = C(s,2d)Σ_j(−1)^j C(2d,j)(p^{2d−w−j}−1) in closed
 form — but
 
-  **A_{2d}/P_d ≍ p^{2d−w−1}/2^{2d}** (measured 10⁵–10¹¹, growing with d),
+  **A_{2d}/P_d ≍ p^{2d−w}/2^{2d}** (measured 10⁵–10¹¹, growing with d),
 
 because A_{2d} counts all 𝔽_p codewords of that weight while P_d counts only the
-±1 ones. The alphabet-uniform machinery is **exponentially lossy** for the binary
+±1 ones. (Exponent corrected per lit-sweep-#12 validation: the MDS leading term
+is `A_{2d} ≍ C(s,2d)·p^{2d−w}`, not `p^{2d−w−1}` — off by a factor p; the
+exponential-lossiness conclusion is unchanged.) The alphabet-uniform machinery is **exponentially lossy** for the binary
 restriction. So Pless/MacWilliams reproduces the factorization and the annealed
 backbone elegantly, and gives the collision skeleton for free — but it does
 **not** break the wall. The residual is exactly `P_d = |C ∩ {−1,0,1}^s|` by

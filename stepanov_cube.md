@@ -105,6 +105,24 @@ Two places the 2-power structure is forced (and useful):
   naïve subgroup-curve bound; only the **fold-tower degree reduction** (Step 4.2)
   could rescue it, and that reduction is unproven. **[the real wall]**
 
+## Lit-sweep-#12 validation of this plan
+
+The recon confirms the obstacle map exactly:
+- **Bounded `w`:** Makarychev–Vyugin / Corvaja–Zannier give
+  `#{(x,y)∈μ_s² on curve} ≪ D³·|H|^{2/3}` (or `|H|²/p`) — so `E(A) ≤ poly(w)` at
+  fixed degree `D = w+1`. **Closes bounded excess `w`**, as anticipated.
+- **`w = Θ(s)`:** the same bound gives `D³·s^{2/3} ≍ s³·s^{2/3} = s^{11/3} ≫ s²`
+  — *worse than trivial*. **[NOT FOUND]** — no subgroup-curve bound survives
+  degree `Θ(|H|)`.
+- **Fold-tower degree reduction (Step 4.2):** **[NOT FOUND]** — no precedent for
+  relating a curve count on `μ_{2^v}` to a lower-degree one on `μ_{2^{v-1}}`; FRI
+  fold identities are for codeword *evaluations*, not plane-curve point counts.
+  This is confirmed as the single load-bearing gap.
+- **Uniform-over-family Stepanov:** **[NOT FOUND]** (MV handles only scaling
+  orbits of a fixed curve, not all `∏_A`).
+- The level-set reduction `Y_A ≤ E(A)/(w(w+1))` and the interior/2-power/dual-cube
+  inputs were independently **validated** (sweep #12 Part II).
+
 ## Verdict and first sub-goal
 
 This framing is the most promising because its open step is an *equidistribution /

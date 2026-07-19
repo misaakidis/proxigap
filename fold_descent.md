@@ -113,7 +113,8 @@ case. So the only-large-fibers-are-annealed-plus-condensate picture stands.
   reducible to the proved w=1 case.
 - Decorrelation lemma (gas is Poisson-scale off the condensate): **[conj,
   verified true to μ_32]** — the target holds empirically, Λ_max ≈ poly·max(1,A).
-- **Sign layer N(T,z): essentially CLOSED for generic support** (lit sweep #10,
+- **Sign layer N(T,z): conditionally annealed for FULL support** (lit sweep #10,
+  margin corrected by sweep #12 — see hedge below; NOT unconditionally closed)
   `notes/lit_sweep10_Littlewood_Offord_signlayer.md`). The Fourier identity
   N(T,z)/2^{|T|} = (1/p)Σ_ξ e_p(−ξz)∏_{j∈T}cos(2πξr_j/p) + Halász over 𝔽_p
   (Ferber–Jain–Luh–Samotij, *J. LMS* 2021, Thm 1.4) bound ρ(T) ≤ 1/p +
@@ -124,12 +125,18 @@ case. So the only-large-fibers-are-annealed-plus-condensate picture stands.
   R_2/(2⁴|T|⁴√M) ≍ s^{2.45}/(s^{4.5}) = s^{−2.05} = o(1/p), so
   **ρ(T) ≤ (1+o(1))/p** — the sign fiber is annealed for full/generic support
   (matches the measured Λ_sign ≈ 2^{|T|}/p).
-  **Hedge (do not read "closed" as unconditional).** The margin is *thin*:
-  s^{−2.05} beats the annealed 1/p ≍ s^{−2} only by s^{−0.05}, and it leans
-  entirely on the MRSS energy bound E⁺(μ_s) ≪ s^{49/20} (a slightly-super-annealed
-  input, not the annealed s²). Any weakening of that energy exponent past 2.10
-  would close the margin. So "in hand" means "reduces to MRSS + a careful
-  write-up", with a 5% exponent cushion, **not** a self-contained bound.
+  **Hedge — OVERSTATED, corrected (lit sweep #12 validation).** Do not read this
+  as "closed". Three caveats: (i) The `s^{−0.05}` margin is *exactly* the
+  MRSS-over-Heath-Brown-Konyagin improvement (E⁺: MRSS s^{2.45} vs HBK s^{5/2},
+  and 2.5 − 2.45 = 0.05); with HBK's s^{5/2} alone the Halász error is `≍ 1/p`
+  and the margin is **zero** (borderline, no leading-order annealed). So the whole
+  closure hangs on MRSS, and any energy exponent ≥ 2.5 breaks it. (ii) It is
+  **full-support only**: `R_2` is the additive energy E⁺, and MRSS bounds it for
+  `μ_s` itself, *not* for an arbitrary support `T` (a structured `T` can have
+  higher relative energy) — so "generic T" was wrong; only full or
+  energy-controlled `T`. (iii) It is my assembly of FJLS Halász + MRSS, **not a
+  published corollary**. Net: not "in hand" — a thin, MRSS-contingent,
+  full-support, unpublished bound.
   **Obligation — 2-power-ness must enter the proof.** The condensate-freeness
   below is *2-power-specific*: the MCA-track cross-check finds z=0 sign
   condensates at non-2-power orders (μ_24 → 16×, μ_48 → 256×). The Halász +
