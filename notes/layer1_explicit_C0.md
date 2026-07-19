@@ -147,8 +147,10 @@ about. Its only role is a consistency floor: had any measured value exceeded
 3. **`w > 2`.** Re-attributed in `notes/layer1_axis_and_sparsity.md` §2: the
    binding parameter is the sparsity `r = |supp ξ|`, not `w`. `r ≤ 2` strata are
    curve problems at every `w`; `r ≥ 3` is the real obstruction. For the `r = 2`
-   sheaves the analogue of this note's count gives `C₀ = k²` — **not absolute**,
-   see `notes/layer1_ik_sheaf_invariants.md`.
+   sheaves the analogue of this note's count gives `C₀ = k²`, which is **absorbed
+   by the assembler's `16^κ(2κ)!`** since `k ≤ w < κ` wherever (V) has content
+   (Newton triviality). Their blocker is `H²_c = 0`, not the constant —
+   `notes/layer1_ik_sheaf_invariants.md`.
 4. The formal retirement of `M1_goursat_2kappa.md` §6 gap 1 given §9 + A0(5).
 
 **A required sanity check on any general argument:** `d = 2` (Salié) degenerates —

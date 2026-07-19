@@ -9,9 +9,10 @@ one-parameter (curve) problems at every `w`, and flagged that this is a
 *The local invariants are now **derived** — rank `k`, tame at `∞`, `Swan_0 = i`,
 max break `i/(k−i)` — from Katz, *Travaux de Laumon* (§2b), which also **corrected
 an error** in `layer1_explicit_C0.md`. But the package is **still not done**: the
-resulting `C₀ = k²` is **not absolute**, and `H²_c = 0` needs the irreducibility /
-`G_geom` / distinctness / determinant inputs, none of which is established. The
-`r = 2` reduction remains a reduction.*
+resulting `C₀ = k²` is **harmless** — the assembler's `16^κ(2κ)!` absorbs `k^{2κ}`
+throughout the regime where (V) has content — but `H²_c = 0` needs the
+irreducibility / `G_geom` / distinctness / determinant inputs, none of which is
+established. The `r = 2` reduction remains a reduction, on that account alone.*
 
 ---
 
@@ -112,7 +113,7 @@ the parenthetical in `a0_monodromy_family.md:12` attaches to `N_j`, and I read i
 as attaching to `𝓕_j`. The true structure is the mirror image. `C₀ = 4` survives
 (bound `4^κ`, not `4^κ/2`); the note is corrected in place.
 
-### `C₀` for the `r = 2` strata — and it is **not absolute**
+### `C₀` for the `r = 2` strata — `k²`, and it is **absorbed by the budget**
 
 Repeating the Euler–Poincaré count with the corrected data, for
 `𝓣 = ⊗^{2κ}` of `𝓕^{(i,k)}`/duals: `rank(𝓣) = k^{2κ}`, `Swan_∞(𝓣) = 0`, and
