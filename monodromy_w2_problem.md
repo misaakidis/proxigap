@@ -40,8 +40,23 @@ moments numerically: writing `R_k = p^{-2}\sum_ξ|P(ξ)|^{2k}`, one finds
 main term — the moments of the conjectural Gaussian, with the `N_k` correction that
 takes over once `k > 2` at this `s`.
 
-> **Problem.** Prove `P(ξ)/\sqrt{s}` equidistributes as a standard complex
-> Gaussian; equivalently `R_k = (1+o(1))(D_k + N_k)` as `p → ∞`.
+> **Problem (equidistribution form).** Prove `P(ξ)/\sqrt{s}` equidistributes as a
+> standard complex Gaussian; equivalently `R_k = (1+o(1))(D_k + N_k)` as `p → ∞`.
+>
+> **Problem (sharpened: a joint Larsen alternative).** The needed moment inputs
+> are already in hand — `M_4 → 2` exactly, and `R_2 = 2s^2−s` is elementary
+> (machine-checked). If `P` were the trace of a *single* local system, Larsen's
+> alternative would convert the fourth moment into large monodromy, hence all
+> moments at once. It is not: `P = \frac1d\sum_j T_j` and the trivial twist `T_0`
+> is rank 1 (abelian), so the Gaussian law lives in the **interference** of the
+> twist family. The sharpened problem is therefore: **formulate and prove a
+> Larsen-alternative for the family `{T_j}` jointly** — deduce, from the exact
+> low-order joint moments of `(T_0,…,T_{d−1})` (given below), that the family is
+> jointly independent in the Fouvry–Kowalski–Michel sense, up to the two exact
+> resonances (pairing, and the `Σj`-selection rule), and conclude the Gaussian law
+> for the average. The answer must respect two known exact constraints: the
+> **torus selection rule** (joint moments vanish unless `Σj ≡ Σj' \bmod d`) and
+> the **Hasse–Davenport product relation** on the coset `\{χρ^j\}_{j<d}`.
 
 Numerically (`experiments/gaussian_law.py`, full enumeration over `𝔽_p^2`) this is
 sharp: at `μ_{18}/𝔽_{163}` and `μ_{24}/𝔽_{577}` (`s ≈ √p`) the real part
@@ -130,6 +145,20 @@ is that the remaining components contribute only the annealed `N_k` (no extra
 top-dimensional or accidental component). For `w=2` and each fixed `k` this is a
 finite cohomological computation.
 
+**A third face: diagonal systems and Jacobi sums.** Since `μ_s = (𝔽_p^×)^d`,
+substituting `a = x^d` gives `d^{2k} R_k = \#\{x,y ∈ (𝔽_p^×)^{2k} : \sum x_i^{jd}
+= \sum y_i^{jd},\ j = 1,2\}` — a **system of diagonal equations** with exponents
+`d, 2d` (identity verified exactly). By Weil's classical evaluation, this count is
+expressible in **Jacobi sums**, so `R_k` has a closed form: main term + a finite
+sum over character tuples of Jacobi-sum products. (V) then reads: *the Jacobi
+products never conspire beyond the resonant tuples.* The `p`-adic valuations of
+such products are exact combinatorics (Stickelberger / Gross–Koblitz), and the
+composed phase `P(x^d)` is precisely the family whose generic Newton polygons
+Blache–Férard–Zhu computed (Hodge–Stickelberger, MRL 15) — for the single sum,
+fixed `w`. **The `k = w+1` moment-level weight computation in this calculus is
+absent from the literature** (lit sweep #14) and may be the shortest route: the
+measured `p^{5/2}` below becomes a digit-sum prediction.
+
 ## Why `w=2` is the template (and where the real difficulty is)
 
 For `w=2` the fourth moment `R_2 = 2s^2−s` is *elementary*, so the Gaussian/large-
@@ -145,6 +174,24 @@ higher-Kloosterman-type) local systems of rank and Swan conductor growing with
 close the list-decoding problem in its full (constant-rate, above-Johnson) regime
 — is not in the literature. `w=2` is the toehold.
 
+## Verification data (what any proposed solution must reproduce)
+
+All items measured/proved in this repository; scripts under `experiments/`.
+
+| datum | value | status |
+|---|---|---|
+| `R_1`, `R_2` | `s`, `2s^2−s` exactly | elementary; Lean-checked |
+| joint twist moments, `k ≤ w` | pairing − sum-resonance formula, exact | verified 1e−12 |
+| selection rule | joint moments `= 0` unless `Σj ≡ Σj' (d)` | proved (torus action) |
+| Gaussian law | excess kurtosis `≈ 0`; `R_k/s^k → k!` | measured, two domains |
+| first cohomological stratum `k=3` | non-paired twisted sums `∼ p^{5/2}` (generic `d ≥ 3`) | measured, cross-checked |
+| quadratic twist `d = 2` | **degenerate**: Salié, extra cancellation (`∼ p^{1.7}`) | measured — the control case: any general argument must break here |
+| support | ~95% of `R_k − N_k` on dense `ξ` at `s ≈ √p` | measured |
+
+The `d = 2` row is the end-to-end test of the sheaf dictionary: quadratic twist
+⟹ Salié ⟹ small/self-dual monodromy ⟹ extra cancellation — found by measurement
+*before* the classification was consulted.
+
 ## Pointers
 
 - N. Katz, *Gauss Sums, Kloosterman Sums, and Monodromy Groups* (Ann. Math.
@@ -156,6 +203,12 @@ close the list-decoding problem in its full (constant-rate, above-Johnson) regim
   functions and their moments (relevant to the `Σ_j` average).
 - Salié sums and their sheaves; the Weil representation / theta viewpoint on
   quadratic Gauss sums.
+- Blache–Férard–Zhu, *Hodge–Stickelberger polygons for L-functions of exponential
+  sums of `P(x^s)`* (MRL 15, arXiv:0706.2340) — generic `p`-adic slopes for
+  exactly the composed phase here (single sum, fixed degree).
+- Gross–Koblitz (Ann. Math. 109) — `p`-adic Γ; exact valuations for the Jacobi
+  face. Cochrane–Pinner (PAMS 133) — the full-field AP-exponent moment at
+  `k = w` (their Example 3.1).
 
 *Context: `P` is the fiber-counting exponential sum for Reed–Solomon list
 decoding on a smooth (FFT) domain; large monodromy ⇒ a subgroup Vinogradov main

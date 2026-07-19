@@ -22,7 +22,12 @@ certifies FRI without (V), consuming only proven pieces. A property number
 
 ## Track A — prove (V)
 
-**A1. Formulate and circulate the joint Larsen problem.** [next; writing task]
+**A1. Formulate and circulate the joint Larsen problem.** [formulation DONE
+2026-07-19 — `monodromy_w2_problem.md` now carries the sharpened two-part
+Problem box (equidistribution + joint Larsen alternative with the selection
+rule and HD product as exact constraints), the Jacobi/diagonal-system third
+face, and a verification-data table incl. the `d = 2` Salié control row.
+REMAINING: the outreach itself (user-gated — email/MO post drafts on request).]
 Sharpest known form of the gap (P2 + P18): a Larsen-alternative for the
 *interference family* `{T_j}` — moments of `P = (1/d)Σ_j T_j` in terms of the
 joint monodromy of the twist family, with the elementary inputs (`R₂ = 2s²−s`
