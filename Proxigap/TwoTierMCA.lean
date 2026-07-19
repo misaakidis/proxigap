@@ -33,6 +33,52 @@ open Finset Module
 
 variable {ι B F : Type*} [Field B] [CommRing F] [Algebra B F]
 
+/-- **Base-extension split of a polynomial** (the core of `RS[𝔽]=⊕ⱼ basⱼ·RS[𝔹]`).
+Any `p : 𝔽[X]` decomposes, in a `𝔹`-basis `bas` of `𝔽`, into base polynomials
+`q j : 𝔹[X]` — `(q j).coeff i = (bas.repr (p.coeff i)) j` — with each
+`deg (q j) ≤ deg p` and, at every base point `y ∈ 𝔹`,
+`p.eval (algebraMap 𝔹 𝔽 y) = ∑ⱼ (q j).eval y • basⱼ`.  This produces the
+`RS[𝔹]`-components of an `RS[𝔽]`-codeword whose domain lies in `𝔹` (the smooth
+domain is base-valued), the standard splitting taken as a hypothesis in
+`twotier_pairAgrees`. -/
+theorem poly_basis_decomp {n : ℕ} (bas : Basis (Fin (n + 1)) B F)
+    (p : Polynomial F) :
+    ∃ q : Fin (n + 1) → Polynomial B,
+      (∀ j, (q j).degree ≤ p.degree) ∧
+      ∀ y : B, p.eval (algebraMap B F y)
+        = ∑ j, ((q j).eval y) • bas j := by
+  classical
+  refine ⟨fun j => ∑ i ∈ p.support, Polynomial.monomial i ((bas.repr (p.coeff i)) j),
+    fun j => ?_, fun y => ?_⟩
+  · -- degree bound: support of q j ⊆ support of p
+    refine (Polynomial.degree_sum_le _ _).trans ?_
+    refine Finset.sup_le fun i hi => ?_
+    exact (Polynomial.degree_monomial_le i _).trans (Polynomial.le_degree_of_mem_supp i hi)
+  · -- evaluation identity
+    have hpeval : p.eval (algebraMap B F y)
+        = ∑ i ∈ p.support, p.coeff i * (algebraMap B F y) ^ i := by
+      rw [Polynomial.eval_eq_sum, Polynomial.sum_def]
+    have hqeval : ∀ j, ((∑ i ∈ p.support,
+        Polynomial.monomial i ((bas.repr (p.coeff i)) j)).eval y)
+        = ∑ i ∈ p.support, (bas.repr (p.coeff i)) j * y ^ i := by
+      intro j
+      rw [Polynomial.eval_finsetSum]
+      exact Finset.sum_congr rfl fun i _ => by rw [Polynomial.eval_monomial]
+    rw [hpeval]
+    simp_rw [hqeval, Finset.sum_smul]
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    have hcollect : (∑ j, ((bas.repr (p.coeff i)) j * y ^ i) • bas j)
+        = y ^ i • p.coeff i := by
+      have hstep : (∑ j, ((bas.repr (p.coeff i)) j * y ^ i) • bas j)
+          = y ^ i • ∑ j, (bas.repr (p.coeff i)) j • bas j := by
+        rw [Finset.smul_sum]
+        refine Finset.sum_congr rfl fun j _ => ?_
+        rw [mul_comm, mul_smul]
+      rw [hstep, bas.sum_repr]
+    rw [hcollect, Algebra.smul_def, ← map_pow]
+    ring
+
 /-- **B9⁺ (harmless product, value-structured).**  A base-valued line at an
 extension challenge: a codeword agreement of `f₁ + γ·f₂` on `S`, split
 componentwise (`cⱼ ∈ C` a `𝔹`-submodule, `c = ∑ⱼ cⱼ·basⱼ`), yields a pair
