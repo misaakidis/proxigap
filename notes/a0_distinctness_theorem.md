@@ -1,10 +1,19 @@
 # A0(5) upgraded to a theorem: the family {𝓕_j} is pairwise distinct up to rank-1 twist
 
-*2026-07-20. Monodromy thread. Closes the one input of the Goursat–Kolchin–Ribet
-package (`a0_monodromy_family.md` §5, `M1_goursat_2kappa.md` §6.2) that was
-**measured, not proved**: no geometric isomorphism `𝓕_j ≅ 𝓕_{j'} ⊗ L` for a
-rank-1 `L`, beyond the known conjugation involution. Script:
-`experiments/a0_distinctness_theorem.py` (all identities verified to `1e−10`).*
+*2026-07-20. Monodromy thread. Script: `experiments/a0_distinctness_theorem.py`
+(all identities verified to `1e−10`).*
+
+> **Relation to prior work (added after the fact, honest cross-reference).**
+> Twist-distinctness (FKM Def. 2.1(4) / A0(4)/(5)) was **already derived** by the
+> parallel track hours earlier in `A0_is_katz_tiep_family.md §7.3`, via the
+> hypergeometric isomorphism classification (`𝓕_j ≅ 𝓕_{j'}⊗L ⟺ β_j²=β_{j'}² ⟺
+> j=j'`, ESDE Cor. 8.5.3.1). I did not read that note before proving this, so the
+> commit message's "was measured" framing is **wrong** — it was already derived.
+> What this note adds is an **independent, elementary** proof (nested Gauss/Jacobi
+> collapse + one classical Weil bound, no hypergeometric machinery) that works
+> **directly on the `t`-line sheaf `𝓕_j`** — so it **avoids the `[2]`-pullback
+> `G_geom`-transfer caveat** that §7.3/§4 explicitly carries. That caveat-removal
+> is the genuine (modest) contribution; the result itself is not new.
 
 ## Statement
 

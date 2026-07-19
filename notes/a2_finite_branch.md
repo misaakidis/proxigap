@@ -1,10 +1,17 @@
 # A2 completed: the finite branch of Larsen is excluded — `G_geom(𝓕_j) ⊇ SL₂`
 
-*2026-07-20. Monodromy thread. Closes the "exclude the finite branch of Larsen"
-write-up flagged at `a0_monodromy_family.md §5(2)` as the last piece of (A2).
-Together with `a0_distinctness_theorem.md` (A0(5)) this makes all four monodromy
-inputs A1/A2/A3/A0(5) unconditional theorems. Corroboration:
-`experiments/a2_finite_branch.py`.*
+*2026-07-20. Monodromy thread. Corroboration: `experiments/a2_finite_branch.py`.*
+
+> **Relation to prior work (added after the fact, honest cross-reference).** The
+> finite branch was **already closed by citation** hours earlier by the parallel
+> track: `A0_is_katz_tiep_family.md §6` (Katz–Tiep Rem. 10.2.5) gives
+> `G_geom(F(2,1,ρ^j)) = {γ∈GL₂ : det γ^p = 1}`, **infinite for `p>5`,
+> unconditionally** — so "the dihedral/imprimitive exclusion is unnecessary". I
+> did not read that note first, so the commit's "completes A2" framing overstates:
+> A2 was already citation-closed. What this note adds is an **independent,
+> elementary, self-contained** exclusion (`M₄=2` + Larsen + wild-inertia element
+> order) that needs only `p≥7` and A0's structural facts — no Katz–Tiep
+> identification. Corroborative, not gap-closing.
 
 ## What was open
 
