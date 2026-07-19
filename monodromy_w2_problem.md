@@ -185,7 +185,8 @@ All items measured/proved in this repository; scripts under `experiments/`.
 | selection rule | joint moments `= 0` unless `Σj ≡ Σj' (d)` | proved (torus action) |
 | Gaussian law | excess kurtosis `≈ 0`; `R_k/s^k → k!` | measured, two domains |
 | first cohomological stratum `k=3` | non-paired twisted sums `∼ p^{5/2}` (generic `d ≥ 3`) | measured, cross-checked |
-| quadratic twist `d = 2` | **degenerate**: Salié, extra cancellation (`∼ p^{1.7}`) | measured — the control case: any general argument must break here |
+| **Frobenius `r=2` test** (`frobenius_weight_test.py`) | non-paired `exponent_2 ≤ 2.58` in every class (d=5, d=9); paired classes **quantized** at exactly `3.00`/`4.00`; two classes with deep `r=1` cancellation revealed at `2.18` | measured — cancellation-proof: no weight-6 twist-isotypic component in any tested class |
+| quadratic twist `d = 2` | **degenerate**: Salié, extra cancellation (`r=2` max `2.15` vs generic `2.58`) | measured — the control case: any general argument must break here |
 | support | ~95% of `R_k − N_k` on dense `ξ` at `s ≈ √p` | measured |
 
 The `d = 2` row is the end-to-end test of the sheaf dictionary: quadratic twist

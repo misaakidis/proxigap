@@ -58,6 +58,17 @@ potentially reducing A2 to a Sage script (`jacobi_weights_w2.py`) with the
 measured `p^{5/2}` and the Salié `d=2` anomaly as integer-exact checks.
 Gate: lit sweep #14 (strands 1–4) to see what the diagonal-systems and
 Newton-polygon literature already has — NO prior sweep searched this face.
+**FIRST A2′ STEP EXECUTED (2026-07-19, `experiments/frobenius_weight_test.py`):
+the Frobenius `r=2` eigenvalue test** — same twisted object, traces over
+`𝔽_{p²}` (weights separate exactly; hidden weight-6 components amplify at
+`r=2`). AUDIT OUTCOME = CERTIFICATE: max non-paired `exponent_2 = 2.58` at
+both generic domains (d=5, d=9), every class `< 2.9`; paired classes
+quantized at exactly `3.00`/`4.00` (integer weights); Salié control separates
+(2.15); two classes with deep `r=1` phase cancellation revealed at `2.18` —
+proving the r=1 regression alone was insufficient and is now corroborated by
+a cancellation-proof method. Remaining A2′: the symbolic Jacobi/Stickelberger
+decomposition (digit-sum form of these measured weights).
+
 **GATE RESULT (sweep #14, audited, 2026-07-19): partially built.** The
 single-sum p-adic layer exists — Blache–Férard–Zhu (MRL 15, arXiv:0706.2340)
 give Hodge–Stickelberger slopes for exactly our composed phase `P(x^d)`
