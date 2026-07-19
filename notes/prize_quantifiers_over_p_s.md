@@ -79,8 +79,16 @@ Restricting to `s = 2^v` (`experiments/targetE_growth.py`, prize window
 | **`max(excess)/s²`** | 2.25 | **4.50** | **4.50** | **4.22** | **5.20** |
 | `mean(excess)/s²` | 0.35 | 1.13 | 1.51 | 1.46 | 2.38 |
 
-> **`max_p excess ≍ 4.5·s²` at power-of-two `s`** — stable across an 8× range,
-> hence `max_p excess = Θ(s²) = o(s³)`. **Target E holds.**
+> ## ⚠ RETRACTED — see `targetE_spikes_are_a_tail.md` §4.1
+>
+> ~~`max_p excess ≍ 4.5·s²` at power-of-two `s` — stable across an 8× range,
+> hence `Θ(s²) = o(s³)`. Target E holds.~~
+>
+> **Undersampling artifact.** At `s = 64` this reads `4.50` over 16 primes and
+> **`18.00` over 55**. The "sampling check" below varied `n` inside a fixed
+> window and read a *plateau* as saturation; heavy-tailed maxima plateau for long
+> stretches between jumps. `mean_p excess ≍ N_3 ≍ s²` is unaffected. Target E's
+> status is open.
 
 ~~Contrast the non-power-of-two `s`, where `max/s²` is both larger and
 *growing*: `s=36`: 13.3, `s=44`: 15.8, `s=52`: 14.7, `s=60`: 8.0.~~
