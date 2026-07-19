@@ -138,7 +138,13 @@ sheaf-side** (handoff §2.1).
    or by working on the quotient of the `t`-line by `t ↦ −t`. **I have not done
    this check**, and it is exactly the kind of bookkeeping that decides whether
    the parity count in Lemma 5.1 is on orbits or on indices.
-2. **GKR's precise hypotheses.** I invoked Goursat–Kolchin–Ribet in the form
+2. **GKR's precise hypotheses.** *(Partly closed — see
+   `M1_gap62_fkm_source_read.md`. The parity criterion of Lemma 5.1 turns out to
+   be FKM's own **Definition 1.3 "normal"**, and the involution is their **special
+   involution** (Def. 1.2), so this can be cited rather than reconstructed. Two
+   hypotheses remain unchecked: FKM's `H²`-criteria are stated for ONE sheaf, and
+   our `𝓕_j` are not yet normalised to be "bountiful". Also: my "ESDE 8.11.5"
+   below is **wrong** — GKR is ESDE §1.8.)* I invoked Goursat–Kolchin–Ribet in the form
    "pairwise projectively distinct + each `⊇ SL₂` ⟹ joint surjection onto the
    product". The standard statements carry additional conditions (no common
    twist by a rank-1 sheaf; behaviour of the `Sym²`/`ad` representations). A0(5)
