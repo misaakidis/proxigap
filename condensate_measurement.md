@@ -116,10 +116,19 @@ it can.
    under multiplication by an element of order `> w` has `E_w(M) = 0`, so the
    condensate does sit in the fiber over `0` (standard 3 axioms, 0 `sorry`). The
    proof needs no roots of unity — rescaling permutes `M`, so `S = gⁱ·S` and
-   `(1 − gⁱ)S = 0`. What remains is the **counting** half, "there are exactly
-   `C(s/d, j/d)` such subsets", a coset-space bijection; and the *converse*
-   (these are the only ones — the full Lam–Leung/Sivek classification), which is
-   what would upgrade "⊆ the fiber" to "= the fiber".
+   `(1 − gⁱ)S = 0`.
+   The **counting** half is now Lean too — `Proxigap/CondensateCount.lean`,
+   `card_invariant_subsets`: in a finite abelian `G`, the `g`-invariant
+   `j`-subsets number exactly `C(#G/d, j/d)`, `d = orderOf g` (and `0` when
+   `d ∤ j`). The content is `card_saturated`, stated in the generality it has:
+   for any `π` with all fibers of size `d`, saturated `j`-subsets ↔ `(j/d)`-subsets
+   of the base, via `S ↦ π⁻¹(S)`. The instantiation takes `π : G → G ⧸ ⟨g⟩`,
+   fibers = cosets, base size `#G/d` by Lagrange. Brute-forced against the
+   formula for all `(s,d,j)`, `s ≤ 16`.
+   So `X(0) ≥ C(s/d₀, j/d₀)` is machine-checked. **§1 claims equality**, and the
+   gap is the *converse* of (a) — that μ_d-invariance is the only way to kill the
+   first `w` power sums, i.e. the full Lam–Leung/Sivek classification. That is
+   what would upgrade "⊆ the fiber" to "= the fiber", and it is not proved.
 3. **The sharp open statement**, in the form this line leaves it:
    > For w = Θ(s) on the open side, does max over generic z of X_z stay
    > ≤ poly(s)? Equivalently: are the accidental (char-p) power-sum vanishing
