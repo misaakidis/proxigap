@@ -33,6 +33,8 @@ multiplicities `6/3/1` are `6/|Stab a|` for the `S₃`-action by precomposition,
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Multiset.Basic
+import Mathlib.Data.Nat.Factorial.Basic
+import Mathlib.Data.Fintype.CardEmbedding
 import Mathlib.Tactic.Ring
 
 namespace Proxigap
@@ -107,5 +109,86 @@ The multiplicities `6/3/1` are `6/|Stab a|` for the `S₃`-action on `Fin 3 → 
 precomposition, `|Stab a|` being `1/2/6` on the three types.  The fiddly step is
 `#{b : tri b = tri a} = 6/|Stab a|`, i.e. orbit–stabiliser for this action.
 -/
+
+/-! ### Reducing `D₃` to a single combinatorial input
+
+The general-`s` closed form is not proved here (see the section above), but it can
+be *reduced* to one clearly-stated lemma, in the pattern the programme already
+uses for the interior bound (Weil carried as a named hypothesis, all surrounding
+structure proved).
+
+Split triples by how many distinct entries they have.  The fibre
+`#{b : tri b = tri a}` depends only on that type — `6`, `3`, `1` — and **that is
+the one fact left open**.  Everything else is proved below. -/
+
+/-- Triples with pairwise distinct entries. -/
+def Inj3 (α : Type*) [Fintype α] [DecidableEq α] : Finset (Fin 3 → α) :=
+  univ.filter (fun a => Function.Injective a)
+
+/-- Constant triples. -/
+def Const3 (α : Type*) [Fintype α] [DecidableEq α] : Finset (Fin 3 → α) :=
+  univ.filter (fun a => a 0 = a 1 ∧ a 1 = a 2)
+
+/-- **`|Inj3| = s·(s−1)·(s−2)`**, via `Equiv.subtypeInjectiveEquivEmbedding` and
+`Fintype.card_embedding_eq`. -/
+theorem card_Inj3 (α : Type*) [Fintype α] [DecidableEq α] :
+    (Inj3 α).card = (Fintype.card α).descFactorial 3 := by
+  classical
+  have h : (Inj3 α).card = Fintype.card {f : Fin 3 → α // Function.Injective f} := by
+    rw [Fintype.card_subtype]; rfl
+  rw [h, Fintype.card_congr (Equiv.subtypeInjectiveEquivEmbedding (Fin 3) α),
+      Fintype.card_embedding_eq]
+  simp
+
+/-- **`|Const3| = s`.**  Constant triples are the image of `α` under `x ↦ const x`. -/
+theorem card_Const3 (α : Type*) [Fintype α] [DecidableEq α] :
+    (Const3 α).card = Fintype.card α := by
+  classical
+  have himg : Const3 α = univ.image (fun x : α => (fun _ => x : Fin 3 → α)) := by
+    ext a
+    simp only [Const3, mem_filter, mem_univ, true_and, mem_image]
+    constructor
+    · rintro ⟨h01, h12⟩
+      refine ⟨a 0, ?_⟩
+      funext i
+      match i with
+      | 0 => rfl
+      | 1 => exact h01
+      | 2 => exact h01.trans h12
+    · rintro ⟨x, rfl⟩
+      exact ⟨rfl, rfl⟩
+  rw [himg, Finset.card_image_of_injective _ (fun x y hxy => congrFun hxy 0),
+      Finset.card_univ]
+
+/-- **The `descFactorial` identity, subtraction-free.**
+`s·(s−1)·(s−2) + 3s² = s³ + 2s`, stated so that truncated `ℕ`-subtraction never
+appears (it is honest at `s = 0, 1, 2`, where `descFactorial` is `0`). -/
+theorem descFactorial_three (s : ℕ) :
+    s.descFactorial 3 + 3 * s ^ 2 = s ^ 3 + 2 * s := by
+  match s with
+  | 0 => rfl
+  | 1 => rfl
+  | 2 => rfl
+  | (n + 3) => simp [Nat.descFactorial]; ring
+
+/-- **`D₃` in closed form, conditional on the fibre count.**
+
+`hsplit` is the partition identity — stated additively, so no `ℕ`-subtraction
+appears — and is what the fibre count `6 / 3 / 1` delivers:
+
+    D₃ + 3·(|Inj3| + |Const3|)  =  6·|Inj3| + 3·s³ + |Const3|.
+
+Given it, the closed form follows.  The only open input is the fibre count
+itself; `card_Inj3` and `card_Const3` are proved above, and the arithmetic is
+`descFactorial_three`. -/
+theorem D₃_closed_form_of_split (α : Type*) [Fintype α] [DecidableEq α]
+    (hsplit : D₃ α + 3 * ((Inj3 α).card + (Const3 α).card)
+        = 6 * (Inj3 α).card + 3 * Fintype.card α ^ 3 + (Const3 α).card) :
+    D₃ α + 9 * Fintype.card α ^ 2 = D₃closed (Fintype.card α) := by
+  classical
+  rw [card_Inj3, card_Const3] at hsplit
+  have harith := descFactorial_three (Fintype.card α)
+  unfold D₃closed
+  omega
 
 end Proxigap
