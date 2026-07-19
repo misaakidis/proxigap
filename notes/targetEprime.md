@@ -338,6 +338,12 @@ distribution of prime factors rather than through norm sizes.
 
 ## 8. Factoring the invariants: idea 4 confirmed, and §7.2 REFUTED
 
+> **⚠ LARGELY DEFLATED — see `idea3_exceptional_endgame.md` §11.** The "tiny
+> norm" reading below compares against the maximum/median rather than the
+> ORDER STATISTIC. At the 2nd percentile — exactly where the minimum of 34
+> draws belongs — the norms are unremarkable, and the `2^k·p` form follows from
+> size + divisibility by `p`. §7.2's refutation is unaffected.
+
 *Executes the handoff's idea 4 (`experiments/targetE_factor_invariants.py`).
 Exact norms `N(x) = Res(t^{s/2}+1, x(t))` in `ℤ[ζ_s]`, `s = 2^v`.*
 
@@ -584,6 +590,11 @@ class counts are lower bounds.
 ---
 
 ## 11. The associate test: §10's caveat discharged, and one under-count found
+
+> **⚠ REINTERPRETED — see `idea3_exceptional_endgame.md` §11.2.** The associate
+> classes are real, but largely *implied*: ten invariants of norm `4p` all in
+> `𝔭` generate the ideal `π²𝔭` by unique factorisation, hence must be
+> associates. The test confirmed what the norm value already forced.
 
 *`experiments/targetE_associate_test.py`. Exact divisibility in
 `ℤ[ζ_s] = ℤ[t]/(t^{s/2}+1)`: `x₁, x₂` are associates iff `|N(x₁)| = |N(x₂)|` and

@@ -414,3 +414,78 @@ that form.
 claim weakened in the unfavourable one.** That combination — the structural fact
 survives, the quantitative dominance does not — is the same shape as most of this
 session's results.
+
+---
+
+## 11. The crossover is **ORDER STATISTICS** — deflating §§8–10 and much of `targetEprime.md` §§8–11
+
+*`experiments/targetE_crossover_explained.py`. Asked why the crossover sits at
+`φ=32`; tested the deflationary hypothesis before accepting a structural one.*
+
+### 11.1 The test
+
+`ln|N(x)|` is a sum over `φ(s)` conjugates, so it has substantial spread, and the
+minimum over `k` collision orbits sits near the `1/(k+1)` quantile. If the
+observed minima sit at their order-statistic percentiles, **no structure is
+needed**.
+
+| `s` | `φ` | `k` orbits | obs min `\|N\|` | obs/median | **obs percentile** | **`1/(k+1)`** |
+|---|---|---|---|---|---|---|
+| 16 | 8 | 2 | `1.08·10⁴` | `55` | **0.977** | 0.333 |
+| 32 | 16 | 4 | `2.95·10⁵` | `8.3` | **0.756** | 0.200 |
+| **64** | **32** | **34** | `1.59·10⁴` | `1.8·10⁻⁵` | **0.0208** | **0.0286** |
+| **128** | **64** | **16** | `3.04·10¹²` | `6.1·10⁻⁶` | **0.0705** | **0.0588** |
+
+> **At `φ = 32` and `φ = 64` the observed minimum sits essentially exactly where
+> the minimum of `k` independent draws should**: `0.0208` vs `0.0286`, and
+> `0.0705` vs `0.0588`. At `φ = 8, 16` the observed minima are *above* the
+> order-statistic prediction — i.e. if anything the collision invariants there are
+> unusually **large**, and with 2 and 4 draws that is noise.
+
+**The `obs/median` column falls six orders of magnitude while the *percentile*
+stays in the same ballpark.** The crossover is entirely (a) the widening of the
+norm distribution with `φ` and (b) the growth in the number of collision orbits.
+**There is no phase transition and no small-norm anomaly.**
+
+### 11.2 What this deflates — my own claims, in order
+
+- **`targetEprime.md` §8.1, "the spike invariants have exceptionally small
+  norm": DEFLATED.** They sit at the 2nd percentile, which is exactly where the
+  minimum of 34 draws belongs. I compared against the maximum (corrected in §6.2),
+  then the heuristic, then the median — and never against the *order statistic*,
+  which is the right comparison and the one that dissolves the effect.
+- **The "resonance form `N = 2^k·p`": largely DEFLATED too.** Given `|N|` at the
+  2nd percentile (`≈1.6·10⁴`) and `p | N` with `p = 7937`, the cofactor `N/p` is
+  forced to be tiny — `2, 4, 8` are the only options available. The factorisation
+  is a *consequence* of the size plus divisibility, not an independent signature.
+- **`targetEprime.md` §11's "one associate class of 10": largely DEFLATED.** If
+  ten invariants all have `N = 4p` exactly and all lie in `𝔭`, their ideal is
+  forced to be `π²𝔭` (unique factorisation, `N(π)=2`), so they *must* be
+  associates. The associate test confirmed a fact that the norm value already
+  implied.
+- **Idea 4's confirmation (§8): substantially weakened.** I credited it as
+  "confirmed, more strongly than §8 credited" — that was wrong.
+- **§10.2's "crossover confirmed at an independent level": correct but
+  misleading.** `φ=64` does reproduce `φ=32`; both are order statistics.
+
+### 11.3 What survives
+
+- **The excess and the spikes themselves** — measured, real, unaffected.
+- **The two-component law** (`targetE_tail_law.md`) — unaffected.
+- **The FRI-tower structure** — `x ∈ ℤ[ζ_s]`, `y ∈ ℤ[ζ_{s/2}]`, `R_3` as
+  consecutive-level first-moment matching (`targetEprime.md` §§6.1, 7.1). These
+  are theorems about the *conditions*, not about norm sizes.
+- **`R_3(ℂ)` closed form and the Lam–Leung/FRI identification** — theorems,
+  untouched.
+- **Idea 2's low class-concentration**, but *reinterpreted*: few classes share `𝔭`
+  because small norms force determined ideals, not because of a privacy mechanism.
+
+### 11.4 The methodological point
+
+The right null for "is this quantity anomalously small?" is not the maximum, nor a
+heuristic scale, nor even the median — it is **the order statistic for the number
+of draws that produced it**. I used the first three across §§8–10 and reached a
+structural conclusion each time; the fourth dissolves it. **Four baselines agreed
+with each other and were all the wrong comparison.**
+
+> Agreement among several wrong baselines is not corroboration.
