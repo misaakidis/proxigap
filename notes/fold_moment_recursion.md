@@ -577,6 +577,161 @@ computation samples that band.** Round 9 does the next best thing — measure th
 crossover constant where it *is* reachable (`w=2`, varying `n` and `p`) and ask
 whether it drifts.
 
-### 12.4 Round 9: the crossover constant
+### 12.4 Round 9: the crossover constant is **not** absolute — it grows with `κ/n`
 
-*(pending — see §12.5)*
+15 cases, `n ∈ {16,32,64}` × 5 primes each, `κ` scanned 2..34, crossover `κ*`
+located where `|log(D-ratio) − log(2^κ/p)|` is minimal.
+
+- **C4 CONFIRMED** — the slack profile is exactly one bump:
+  **diagonal side `slack < 1`** (favourable, down to **0.018**),
+  **gas side `slack = 1.0000`** (the tautology of §12.2),
+  **single overshoot at the crossover**.
+- **C1 CONFIRMED** — a genuine overshoot exists, max `1.0176`.
+
+But C2 and C3 as I printed them are misleading, because they hold `p` or `n`
+fixed while `κ*` moves. **The unifying variable is `κ*/n`**:
+
+| `κ*/n` | 0.13–0.20 | 0.25–0.47 | 0.50 | 0.75 | 0.94 | 1.19 | 1.25 |
+|---|---|---|---|---|---|---|---|
+| `η = max slack − 1` | 0.0000 | ≤0.0004 | 0.0033 | 0.0066 | 0.0051 | 0.0142 | **0.0176** |
+
+(`n=64` supplies the first column, `n=32` the second, `n=16` the rest; `κ*`
+moves right as `p` grows, since `κ* ≈ log₂ p` + correction.)
+
+> **The per-rung overshoot is not an absolute constant. It is ≈0 for
+> `κ/n ≲ 0.5` and grows past `κ/n ≈ 1`, reaching 1.8% at `κ/n = 1.25`.**
+
+### 12.5 Why this is the sharpest risk to (b) the program has found
+
+Two facts now collide:
+
+1. **`η` grows with `κ/n`** (§12.4, measured).
+2. **`κ/n` doubles every rung** (§11.2, structural) — and in the prize regime
+   it starts at `Θ(1)`, since `κ = m = Θ(n)`.
+
+So the per-rung constant is *not* fixed along the tower: it is `η(κ·2^t/n)`,
+evaluated at a ratio that doubles each rung. If `η` continued to grow like the
+measured trend, the product `∏_t (1 + η(κ2^t/n))` would not stay poly.
+
+**What saves it, maybe**: at large `κ/n_t` the object goes deep-gas, where
+slack `= 1` *tautologically* (§12.2) — so `η` should turn over and vanish once
+the rung leaves the crossover band. Round 7 saw exactly that (slack `= 1.0000`
+at `κ/n₂ ∈ [1,3]`, deep gas). The question is whether the tower's rungs *stay*
+in the crossover band or fall out of it — and that depends on `w` halving in
+step, i.e. on the `w = Θ(n)` regime that §12.3 shows is computationally
+unreachable.
+
+> **Honest status of (b): the recursion is favourable everywhere measured
+> except a narrow crossover band, where it costs ≤1.8%; the prize regime sits
+> in that band; and whether the band is escaped along the tower cannot be
+> decided by any computation this program can run.**
+
+This is a genuine redirect. The object to bound is no longer "ρ" or even
+"slack", but the **crossover profile `η(κ/n, w)`** — specifically whether the
+rung stays in the crossover band as `(w,n,κ) → (w/2, n/2, κ)`.
+
+### 12.6 Corrected next actions
+
+- **Analytic, not numerical**: derive `η` at the crossover from the split
+  identity. On the diagonal side slack is `(R₀/D₀)/(R₁/D₁)`; at the crossover
+  both `D` and `N` contribute, and `η` should come out of the *interference*
+  between them. A two-term model `R ≈ D + N` predicts
+  `slack = (D₀+N₀)/(D₁+N₁) · (D₁/D₀)`-type expressions — worth checking
+  whether that alone reproduces the measured 1.8% bump, in which case `η` is a
+  *bookkeeping* artefact of the `max(·,·)` envelope rather than real arithmetic.
+  **This is the cheapest decisive test available and should be next.**
+- If the two-term model reproduces `η`, replace `envelope = max(D-ratio, ann)`
+  by `envelope = (D₀+N₀)/(2^κ(D₁+N₁))` and re-read every round: the bump
+  should vanish and the telescoping of §11.3 becomes exactly true.
+- Do **not** run more corner sweeps. §12.2 is the reason.
+
+---
+
+## 13. Round 10: the two-term model fails — and that reveals the real mechanism
+
+*Script: `../experiments/fold_moment_recursion10.py`. Tests §12.6's hypothesis
+that the crossover bump is a `max(·,·)` kink artefact.*
+
+### 13.1 S1 REFUTED, in the opposite direction
+
+Replacing `envelope = max(D-ratio, annealed)` by the smooth two-term
+`envelope = (D₀+N₀)/(2^κ(D₁+N₁))` makes the bump **worse**, not better:
+
+| envelope | worst bump |
+|---|---|
+| `max(D-ratio, ann)` (rounds 3–9) | **+0.0176** |
+| smooth `(D₀+N₀)/(D₁+N₁)` | **+0.1286** |
+
+Predicted ≥5× shrink; measured 0.1× — i.e. 7× growth. The bump is **not** a
+kink artefact.
+
+### 13.2 Why: `R ≈ D + N` is simply false in the intermediate band
+
+The diagnostic columns `R/(D+N)` are far from 1:
+
+| n=16, p=3697 | κ=4 | 8 | 12 | 16 | 20 |
+|---|---|---|---|---|---|
+| `R₀/(D₀+N₀)` | 1.005 | 1.220 | 2.103 | 2.455 | 1.963 |
+| `R₁/(D₁+N₁)` | 2.679 | **4.599** | 3.748 | 2.618 | 1.928 |
+
+**The two-term model under-predicts `R` by up to 4.6×.** This is not surprising
+in hindsight — `R = Σ_z F(z)² ≥ (Σ_z F)²/p = N` by Cauchy–Schwarz, with equality
+only if the fibers are *uniform*, and a multiplicative subgroup's power-sum
+fibers are conspicuously not uniform. So `D + N` was never a model of `R`; it
+is a **lower bound**, and the envelope was a lower bound too.
+
+### 13.3 The real mechanism (and it is a better statement than the old one)
+
+> **The fold recursion does not hold because `R` is well-modelled at each
+> level. It holds because the large unmodelled excess is nearly the SAME at
+> both levels of the rung, and cancels in the ratio.**
+
+At `n=16, p=3697, κ=20` the two levels carry excess `1.963` and `1.928` — each
+~2×, but their ratio is `1.018`. That near-cancellation, not any envelope
+accounting, is what makes `slack ≈ 1`. **This is a genuine structural statement
+about the fold**: the fold approximately *preserves the excess structure*, which
+is far stronger and more interesting than `R ≈ D + N` would have been.
+
+### 13.4 What this costs the earlier rounds
+
+**S3 partially REFUTED.** The "favourable region" (`slack < 1`) of rounds 3–9 is
+substantially **envelope-dependent**. At `n=32, p=1217` it collapses:
+
+| κ | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|
+| slack (max envelope) | 0.116 | **0.080** | 0.092 | 0.141 |
+| slack (smooth envelope) | 1.038 | **1.129** | 1.075 | 1.028 |
+
+So "the recursion is strictly favourable" was reading the envelope, not the
+arithmetic. It survives at `n=16` (slack_smooth down to 0.25) but not at `n=32`.
+**Only claims invariant under envelope choice should be trusted.**
+
+### 13.5 What survives — and it is enough
+
+Across every tested point and **both** envelopes, slack lies in
+`[0.25, 1.13]`. That is envelope-robust, and it is the claim (b) actually needs:
+
+    R_κ(w, μ_n)  ≤  1.13 · 2^κ · R_κ(w/2, μ_{n/2})   (worst measured case)
+
+Tower cost `1.13^{log₂ n} = n^{0.176}` — **still poly, still inside (V)'s
+slack.** So (b) survives round 10, with a per-rung constant roughly 7× worse
+than §12.4 advertised.
+
+### 13.6 Status of (b) after ten rounds
+
+| claim | status |
+|---|---|
+| fold split exact; `2^κ` diagonal-free | **[THEOREM]**, verified |
+| `S_max = binom(2κ,κ)` at constant tuples ⟹ no pointwise proof | **[THEOREM]** |
+| Newton triviality (`w ≥ κ` ⟹ `R = D`) ⟹ content lives at `κ > w` | **[THEOREM]** |
+| `slack = 1` in both deep corners | **[TAUTOLOGY]** — most measured 1.000s |
+| `R ≈ D + N` | **[FALSE]**, off by up to 4.6× |
+| excess nearly cancels across a rung | **[MEASURED]** — the real mechanism |
+| per-rung constant ≤ 1.13, envelope-robust | **[MEASURED]**, 5 sizes |
+| tower stays in the crossover band at `w = Θ(n)` | **[UNREACHABLE]** — §12.3 |
+| the recursion closes `w`-growth | **[OPEN]** — §8.1 unchanged |
+
+**Next**: §8.1's aggregate bound is still the only proof obligation, but it
+should now be posed against the mechanism of §13.3 — *prove the excess-transfer
+statement* (the unmodelled excess is preserved across a fold rung to within
+`1+o(1)`) rather than trying to model `R` by `D+N`, which is refuted.
