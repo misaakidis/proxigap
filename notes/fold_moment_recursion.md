@@ -1431,3 +1431,68 @@ independently reproduced, with **no wrong number found anywhere**.
 
 **The pattern is now measured, not just asserted: the computations hold; the
 interpretations are where the errors are.**
+
+---
+
+## 21. `δ_N` re-derived by EXACT enumeration — the estimator question is closed
+
+*Script: `../experiments/delta_N_exact.py`. The independent review could not
+settle rounds 15–16 and asked for the round-16 weighting to be re-derived,
+noting it is **the load-bearing measurement for (b)**. This removes the
+estimator entirely.*
+
+### 21.1 Method
+
+No sampling and no weighting choice: enumerate **every** ordered pair in `Sol`
+and compute the exact conditional means. Made tractable by aggregating per
+bucket — since `D_c` depends only on the *multiset* of `c`,
+
+    total over all pairs in a bucket = Σ_v (Σ_{c∈b} D_c[v])²
+    diagonal part = Σ_{multiset classes M} mult(M)²·Σ_v D_M[v]²
+    off-diagonal  = total − diagonal
+
+which is `O(|b|)` per bucket instead of `O(|b|²)` and is **exact**. This reaches
+`1.1·10¹⁰` off-diagonal pairs at `(n=32, κ=5)`.
+
+### 21.2 Result
+
+| n | p | κ | off-diag pairs | `E[S\|off]` | annealed | **`δ_N` EXACT** | r16 (pair-unif) | r15 (bucket-unif) |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 97 | 4 | 1.8·10⁵ | 2.3918 | 2.6392 | **−0.0937** | −0.0844 ✓ | −0.0758 ✓ |
+| 16 | 97 | 5 | 1.1·10⁷ | 10.2808 | 10.5567 | **−0.0261** | −0.0277 ✓ | −0.0223 ✓ |
+| 16 | 193 | 4 | 1.3·10⁵ | 0.3352 | 1.3264 | **−0.7473** | −0.7571 ✓ | −0.6169 ✗ |
+| 16 | 193 | 5 | 7.1·10⁶ | 2.8875 | 5.3057 | **−0.4558** | −0.4512 ✓ | −0.3885 ✗ |
+| 32 | 97 | 4 | 4.4·10⁷ | 2.4896 | 2.6392 | **−0.0567** | −0.0412 ✓ | −0.0849 ✓ |
+| 32 | 97 | 5 | 1.1·10¹⁰ | 10.4230 | 10.5567 | **−0.0127** | −0.0083 ✓ | −0.0302 ✓ |
+| 32 | 193 | 4 | 2.2·10⁷ | 1.2968 | 1.3264 | **−0.0224** | −0.0351 ✓ | **+0.0708 ✗** |
+
+- **E1 CONFIRMED, 7/7** — the exact values match round 16's **pair-uniform**
+  sampling everywhere. **The round-16 weighting is vindicated.**
+- **E2** — round 15's **bucket-uniform** sampling matches only 4/7, failing
+  exactly where the bias bites.
+- **E3 CONFIRMED — `δ_N ≤ 0` at all 7 exactly-enumerated points**, with no
+  estimator, no weighting, and no confidence interval required.
+
+### 21.3 The discriminator, settled
+
+At `(n=32, p=193, κ=4)` — the point that produced round 15's false "REFUTED":
+
+    exact          = −0.0224
+    round 15 (biased)  = +0.0708   ← the false verdict
+    round 16 (correct) = −0.0351
+
+**The sign flip is confirmed by exact computation.** Round 15's `+0.0708` was
+purely the sampling bias; the true value is negative.
+
+### 21.4 Status
+
+> **(b)'s load-bearing measurement no longer rests on an estimator.**
+> `δ_N ≤ 0` — the one-sided bound the reduction requires — now holds by **exact
+> enumeration** over up to `10¹⁰` pairs, at every point tested.
+
+**Unchanged limitations** (exactness removes estimator risk, not regime risk):
+`κ ≤ 5`, `w = 2`, `h ≤ 16`. §12.3's barrier stands — the `w = Θ(n)` band remains
+unreachable, so this is evidence at accessible parameters, not at the ones that
+matter for the prize.
+
+**This closes the review's sole "could not settle" item.**
