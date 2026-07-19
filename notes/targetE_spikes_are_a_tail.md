@@ -38,6 +38,15 @@ The familiar analogues: `a_p` for elliptic curves (Hasse bound, Sato–Tate, wit
 near-extremal *"champion primes"* studied for **frequency** but not
 characterised individually), and Kloosterman sums (vertical Sato–Tate, Katz).
 
+> **Refined in `champion_prime_analogy.md`.** The champion-prime analogy is apt
+> for the **birthday** component (dominant at `p ≈ s²`, where the main term
+> `6s³ ≈ 6p^{3/2}` genuinely grows with `p`) and **wrong** for the **algebraic**
+> component (dominant at `p ≫ s²`, where at fixed `s` the main term does not
+> grow at all and the excess is a degeneration, not a fluctuation). The right
+> analogue there is Serre's *exceptional primes* / divisibility, and the
+> flat-per-dyadic-band profile is the signature that tells them apart. Also:
+> "champion" is `a_p = −⌊2√p⌋` specifically; *extremal* is the general notion.
+
 > **So "what is special about 5857?" is probably mis-posed. Nothing is. It is a
 > draw from the tail.**
 
