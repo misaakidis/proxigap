@@ -573,3 +573,98 @@ the induction shape is supported and the step lemma is the program's new
 sharpest target. If enhancements grow with `s` at fixed prime-band, the shape
 dies and §14.1 says so cheaply. *(Order-statistics discipline: report full
 distributions, not maxima; nulls from order statistics.)*
+
+---
+
+## 15. §14.4 was run, and it retired §14.3's program
+
+§14.4 set the falsifiable test for §14.3's tower-induction shape: measure the
+per-level lifting enhancement, and *"if enhancements grow with `s` at fixed
+prime-band, the shape dies"*. It was run. The shape died — but not by that
+route, and the actual cause is more basic than the test anticipated.
+
+Full detail in `notes/tower_induction_lemma.md` §§10–14 and
+`notes/char0_E_exact.md`. Outcomes in dependency order:
+
+### 15.1 The measured coefficients, and their two retractions `[RETRACTED ×2]`
+
+| statistic | claim | fate |
+|---|---|---|
+| `ENH2 ≈ 1` across levels | supports `C ≤ 1` | **artifact of lumping** two channels; `Cexc` alone is 3–30 (§10.2) |
+| `K` growth `≍ s^0.7` (`s ≤ 128`) | no constant `K` exists | **artifact of stopping at 128**; `s=256` decayed the exponent |
+| `K` growth logarithmic (`≈ ½log₂ s`) | polylog is affordable | **artifact of a contaminated `E_ℂ`**; flips to power under a 10% correction |
+
+Three successive readings of the same statistic, each overturned by the next.
+The pattern is §9.4's second failure mode, and the common cause is that every
+one of them was a fitted null on ≤ 5 points.
+
+### 15.2 The tower recursion is EMPTY `[MEASURED, decisive]`
+
+The step lemma §14.3 asks for does not fail — it is vacuous. Measuring the
+homogeneous channel's share `(64/p)·excess_v(s/2) / excess_v(s)` on primes with
+`excess_v > 0`, prize band:
+
+| `s` | `#p` | median share | q90 | max |
+|---|---|---|---|---|
+| 32 | 5 | **0.00000** | 0.00000 | 0.00000 |
+| 64 | 16 | **0.00000** | 0.00507 | 0.00641 |
+| 128 | 33 | **0.00000** | 0.00057 | 0.00139 |
+
+A median of exactly zero, never above 0.6%. **The level-`v` excess is native,
+not inherited**, so the induction transports nothing and reduces "bound the
+excess at level `v`" to itself. §14.3's *"total excess `≤ C^{log₂ s}·(base)`"*
+never had a base to compound from.
+
+This is a **direct count with no null in it** — which is why it, unlike §15.1,
+is expected to hold.
+
+### 15.3 `E_ℂ` is exact `[THM-shaped, verified + pre-registered]`
+
+    E_ℂ(s) = 15s³ − 45s² + 40s = 5s(3s² − 9s + 8)     (s = 2^v)
+
+The `min`-over-6-primes estimator every enhancement number divides by fails the
+`p`-independence test a structural count must pass (7.7% spread at `s=32,64`).
+Replacing it with the exact antipodal criterion for `s = 2^v`
+(`Σc[k]ζ^k = 0 ⟺ c[k] = c[k+s/2]`, i.e. §4's Lam–Leung specialisation) gives a
+prime-free collision count. Exact at `s = 4..128`, then **pre-registered and
+confirmed at `s = 256`** (`248719360`). The estimator overstates with error
+growing in `s` (`0, 0, 0, 3.1%, 10.7%`) — the direction that masks growth.
+
+Exponent exactly `3`, not the `3.1` fitted from contaminated values.
+
+### 15.4 Lean: `D₃` closed unconditionally `[THM]`
+
+`Proxigap/FibreCount.lean` + `Proxigap/D3Assembly.lean`, zero `sorry`:
+
+    D₃ α + 9·s² = 6s³ + 4s      for every finite α,  s = |α|
+
+`DiagonalCount` had this by `decide` for `s ≤ 4` only. All three fibre values
+(`6`/`3`/`1`) are now proved, and `sum_fibre_eq` assembles them over a
+three-way partition (`Two3` defined as the complement, so the partition holds
+by construction). Also added, and correct though currently inapplicable:
+`tower_excess_affine_var`, `geom_sum_le_inv_one_sub`, `sum_le_of_geom_decay`,
+`tower_excess_top_dominated`, `sum_le_of_linear_growth`.
+
+### 15.5 Convergence with the condensate line
+
+`condensate_measurement.md` (parallel track) reached the same terminus
+independently: at `w = Θ(s)`, *"(K) holds"* and *"the gas is annealed"* are the
+same statement, so measurement is circular and evidence must come from
+structure (monodromy / (V)). Two lines, different objects, same verdict —
+**the measurement phase on this branch is over**.
+
+Its §8 lesson is the one to carry: *every* error there came from an
+analytically-derived null, and the surviving results were direct counts. §15.1
+and §15.2 reproduce that split exactly.
+
+### 15.6 Status board delta
+
+| item | status |
+|---|---|
+| §14.3 tower-induction program | **`[RETIRED]`** §15.2 — recursion carries no information |
+| `ENH2`/`Cexc`/`K` measurement line | **`[RETIRED]`** §15.1 — coefficients of an empty recursion |
+| `K ≍ ½log₂ s` | **`[RETRACTED]`** §15.3 — flips under the `E_ℂ` correction |
+| `E_ℂ(s) = 15s³−45s²+40s` | **`[VERIFIED + PRE-REGISTERED]`** §15.3 — Lean target |
+| `D₃` general `s` | **`[THM]`** §15.4 — was `[QUESTIONED]` |
+| homogeneous channel share `= 0` | **`[MEASURED, direct]`** §15.2 |
+| next binding target | single-level native excess; (V)/monodromy per §15.5 |
