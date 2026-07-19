@@ -74,11 +74,45 @@ individually bounded by `≈ 3^w` and few — main-dominance holds.
   variable `t` — **[open, but the same mechanism applies]**. This is the step
   that would turn the unweighted equidistribution into the max-fiber bound.
 
-**Why this is the promising route.** It is *dual* (w-dimensional, not
-s-dimensional), so it sidesteps the primal Cauchy–Schwarz / Littlewood–Offord
-wall entirely; its main term is exact; and its error is controlled by Weil on the
-subgroup — a tool we *have* — rather than the [NOT FOUND] multivariate Vinogradov
-/ bilinear-LO the primal route needed. The Mahler-measure-1 identity is the
-structural gift that makes the off-diagonal exponentially small. If any single
-direction closes the kernel, I now think it is this one. Independent of the MCA
-track; feeds the LIST challenge only.
+## Working the weight variable through: it gives the 2nd moment, not the max [honest correction]
+
+Carrying weight+balance variables (t, u) through the dual sum,
+`N(t,u) = (1/p^w) Σ_ξ ∏_i(1 + t u ψ(u_i) + t u^{−1} ψ(−u_i))`, the extraction
+`P_d = [t^{2d} u^0] N` has main term `(1+t(u+u^{−1}))^s → C(s,2d)C(2d,d)`, the
+annealed `P_d`. So the weight variable turns the dual sum into the **second
+moment** `Σ_z X_z² = C(s,m) + Σ_d C(s−2d,m−d) P_d`, main-dominated (annealed) by
+the same Mahler + Weil mechanism.
+
+**But the second moment does not control the max at the boundary**
+(`experiments/moment_ladder.py`). Computing `M_r = Σ_z X_z^r` versus the flat
+value `p^w A^r`:
+
+- `A ≫ 1` (interior-ish): `M_r/flat` stays bounded (1.00, 1.02, 1.06 for
+  r=2,4,6) — the ladder closes, `Λ_max ≈ poly·A`.
+- `A ≲ 1` (the **boundary**, the hard regime): `M_r/flat` **grows with r** —
+  2.55, 30.3, 576 (r=2,4,6). The max is condensate-driven, and the second
+  moment (`M_2/flat = 2.55`) is blind to it (`M_6/flat = 576`).
+
+So the dual sum delivers the **second moment**, but `Λ_max` needs the whole
+ladder, which does **not** close from the second moment where `A ≲ 1`. The
+max-vs-second-moment gap is real and persists exactly at the boundary.
+
+## Status (corrected)
+
+- Dual w-dim identity + main-dominance of the **global / second-moment** count:
+  **[elegant, numerically strong, Weil-accessible]** — a genuinely clean
+  derivation of "the ±1 syndromes / the second moment are annealed."
+- **But it does not bridge the max-vs-second-moment gap.** The dual-cube's power
+  is the *global* (z-summed) count; the *max fiber* fixes z and needs the ladder,
+  which the second moment does not give at the boundary. My earlier "most
+  promising route to close the kernel" was over-optimistic — corrected by the
+  ladder test.
+
+**Net.** The dual-cube is the cleanest route to the *second moment* (annealed,
+via Mahler measure 1 + subgroup Weil), and it sidesteps the primal LO/Vinogradov
+wall for *that* object. It does not close `Λ_max`: the max is condensate-driven
+at the boundary (higher moments grow), so closing it still needs the condensate
+rigidity — the poly count (C, proved) for the symmetric fibers, plus the open
+gas-Poisson bound for the generic ones. The dual sum supplies the gas *second*
+moment; the gas *max* remains the open kernel. Independent of the MCA track;
+feeds the LIST challenge only.
