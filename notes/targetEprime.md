@@ -580,3 +580,75 @@ landing in **one** `𝔭` is `1, 1, 8`.
 true, with the strongest evidence being that at two of three levels the worst
 prime's entire anomaly is one resonance class. Nothing here proves it, and the
 class counts are lower bounds.
+
+---
+
+## 11. The associate test: §10's caveat discharged, and one under-count found
+
+*`experiments/targetE_associate_test.py`. Exact divisibility in
+`ℤ[ζ_s] = ℤ[t]/(t^{s/2}+1)`: `x₁, x₂` are associates iff `|N(x₁)| = |N(x₂)|` and
+`x₂ | x₁` (the quotient then has norm `±1`, hence is a unit). Galois twists
+`σ_t : ζ ↦ ζ^t`, `t` odd, tested as a fallback.*
+
+| `s` | `p` | `\|N\|` | orbits | pairs | associates | Galois | **unexplained** |
+|---|---|---|---|---|---|---|---|
+| 16 | 337 | 10784 | 2 | 1 | **1** | 0 | **0** |
+| 32 | 577 | 295424 | 4 | 6 | **6** | 0 | **0** |
+| 64 | 7937 | 31748 = `2²·p` | 10 | 45 | **45** | 0 | **0** |
+| 64 | 7937 | 15874 = `2·p` | 4 | 6 | **6** | 0 | **0** |
+| 64 | 7937 | 63496 = `2³·p` | 4 | 6 | **6** | 0 | **0** |
+| 64 | 7937 | 1040334338 = `2·p·65537` | 8 | 28 | 4 | 0 | **24** |
+| 64 | 7937 | four classes of size 2 | 2 each | 1 each | **1** each | 0 | **0** |
+
+### 11.1 §10.4(1) is discharged — and the warning was justified
+
+> **`s = 16` and `s = 32`: confirmed.** The worst prime's entire excess really is
+> the **unit orbit of a single element** — not merely same-norm. Every pair is an
+> associate, and no Galois twist is even needed.
+
+> **`s = 64`: the under-count was real.** The class `|N| = 2·p·65537` has 8 orbits
+> but only **4 of 28** pairs are associates — consistent with it splitting into
+> **4 distinct associate classes of 2**. So the true class count at `s = 64` is
+> **11, not the 8 that distinct-norms reported.**
+
+I flagged in §10.4(1) that distinct-`|N|` under-counts and that the readings were
+lower bounds. **That caveat was load-bearing**: 7 of 8 norm classes are genuinely
+single classes, but the eighth is four. Revised growth: **1, 1, 11**.
+
+### 11.2 The sharper structure: privacy is excellent *on the resonance form*
+
+Splitting `s = 64, p = 7937` by whether the norm is `2^k·p`:
+
+| part | orbits | **associate classes** |
+|---|---|---|
+| **resonance form** `N = 2^k·p` (`k = 1,2,3`) | **18** | **3** |
+| extra odd prime factor (65537, 100609, 32833, 7873·4673) | 16 | 8 |
+
+> **Every resonance-form norm class is exactly one associate class**, and the three
+> of them account for 18 of 34 orbits. **All the class multiplicity lives in the
+> non-resonance part.**
+
+So the handoff's picture is right *precisely where it claimed to be*: the
+`u·π^k·σ_t(α)` family is tightly concentrated (3 classes / 18 orbits), and the
+splitting happens only among invariants carrying an unrelated large prime.
+
+### 11.3 Galois never contributed
+
+`0` Galois-twisted matches in every class. Either two invariants are associates
+outright, or no `σ_t` relates them. For this family the `σ_t` in
+`α′ = u·π^k·σ_t(α)` appears to be **inert** — worth noting against the corpus's
+weight-4 formulation, where it may behave differently.
+
+### 11.4 Status of idea 2 after the test
+
+| claim | status |
+|---|---|
+| worst-prime excess = one resonance class at `s = 16, 32` | **`[VERIFIED]`** — associate test, all pairs |
+| class counts `1, 1, 8` | **corrected to `1, 1, 11`** |
+| resonance-form classes are single associate classes | **`[VERIFIED]`** — 3 classes, 18 orbits, 0 unexplained |
+| concentration is low | **stands** — 11 classes vs a census of order `10²` |
+| non-concentration in general | **`[OPEN]`** — Bang–Zsygmondy untouched |
+
+**Scope**: one prime per level, three levels. The `s = 64` split into 4 classes is
+*inferred* from `4/28` associate pairs matching the arithmetic of four 2-element
+classes; I did not enumerate the classes explicitly.
