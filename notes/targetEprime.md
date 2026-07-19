@@ -429,3 +429,80 @@ something else still carries most of the anomaly.
   its `p | N(y)` column was meaningless. §8.2 rests on the corrected run.
 - Two primes only (one spike, one control). §8.1's contrast is sharp but wants
   more spike primes.
+
+---
+
+## 9. Idea 1 (norm-chain collapse): the implication is automatic, but the spike factors
+
+*`experiments/targetE_normchain.py`. `Gal(ℚ(ζ_s)/ℚ(ζ_{s/2})) = {1, σ}` with
+`σ(ζ) = −ζ` (as `ζ^{s/2} = −1`), `σ` fixing `ω := ζ²`; relative norm
+`N(x) = x(ζ)·x(−ζ) ∈ ℤ[ω]`.*
+
+### 9.1 Test A — the norm-chain implication is **automatic**, hence vacuous
+
+`𝔭 | x ⟹ 𝔭 | x·σ(x) = N(x)`, and `N(x) ∈ ℤ[ω]`, so `𝔭′ := 𝔭 ∩ ℤ[ω]` divides
+`N(x)`. Measured anyway: **12/12** sampled orbits at `p = 7937`, as forced.
+
+> **True but explains nothing.** And the weight is the tell: `x` has weight 6, so
+> `N(x) = x·σ(x)` has weight up to **36**. The implication lands in a
+> level-`(v−1)` family far larger than the weight-6 one whose anomaly was
+> measured. **The predicted collapse of the two-level correlation to
+> single-level divisibility does not occur.**
+
+### 9.2 Test B — the level-`v` anomaly does **not** cause the level-`(v−1)` one
+
+Every level-`v` collision `(A,B)` has `ΣA² ≡ ΣB²`, so `(A², B²)` is a
+level-`(v−1)` first-moment match: the collisions **inject** into the
+level-`(v−1)` excess. Counting at `p = 7937`:
+
+| | orbits |
+|---|---|
+| level-`(v−1)` (`μ_32`) first-moment excess | `445440` tuples `≈ 386.7` orbits |
+| level-`v` collisions injecting into it | **34** |
+| **fraction accounted for** | **0.088** |
+
+> The lower level's anomaly is **~11× larger** than the image of the upper one.
+> So the two levels are both anomalous, but the level-`(v−1)` anomaly is
+> **largely independent** — it is not inherited from level `v`. If anything the
+> causality runs the other way: level `v−1` is the big reservoir, and level `v`
+> is the small subset that lifts.
+
+### 9.3 What the measurement *did* buy: the spike factors cleanly
+
+Baseline level-`(v−1)` orbit count is `(s/2)^6/p / (36·(s/2)) = 117.4`; observed
+`386.7`. And §7.4 found the collisions sit on **20 distinct folded pairs**, so the
+lifting rate is `20/386.7 = 5.2%` against the naive `64/p = 0.81%`.
+
+    3.29  (level-(v−1) first-moment excess)   ×   6.4  (enhanced lifting rate)
+      =  21.1   ≈   the measured r₂ = 22.25.
+
+> ### The 22× spike factors as ≈3.3× at level `v−1` times ≈6.4× in the lifting.
+>
+> Both factors are anomalous, and roughly equally so on a log scale. The
+> `3.29` reproduces `r₁(s=32) = 3.29` from §7.2 **exactly**, which is an
+> independent consistency check on the whole bookkeeping.
+
+**So §7.6's "the anomaly recurses down the tower" now has a magnitude**: about a
+third of the spike (in log terms) lives at level `v−1`, and it is *not* caused by
+the level-`v` collisions. The remaining two thirds is the lifting-rate
+enhancement — §7.4's corrected target, still unexplained.
+
+### 9.4 Verdict on idea 1
+
+| the handoff predicted | outcome |
+|---|---|
+| `𝔭\|x` implies level-down divisibility via the norm | **yes — but automatic**, and at weight 36 not 6 |
+| the two-level correlation collapses to single-level divisibility + chain counting | **no** |
+| "anomaly recurses" becomes a corollary rather than a mystery | **no** — it stays a mystery, but is now *quantified* (§9.3) |
+
+The prediction was explicitly "I predict yes"; the divisibility half holds
+vacuously and the collapse half does not. **The useful residue is §9.3's
+factorisation**, which was not part of the proposal.
+
+### 9.5 Scope
+
+- One spike prime. §9.3's factorisation should be checked at `p = 7489`
+  (`r₂ = 7.94`) before it is relied on.
+- The orbit bookkeeping mixes orbit sizes (`s` at level `v`, `s/2` below) and
+  weight-36 normalisation; the `3.29` agreeing with §7.2's independently measured
+  `r₁(s=32)` is the reason to trust it, but it is arithmetic, not proof.
