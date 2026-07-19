@@ -26,6 +26,7 @@ beaten.  Formalising it pins the wall, it does not move it.
 
 **Status.**  Builds; zero `sorry`.
 -/
+import Proxigap.DiagonalEnergy
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic
 
@@ -48,7 +49,12 @@ noncomputable def fixData (q : (Fin 3 → F) × (Fin 3 → F)) : F × (Fin 3 →
 open scoped Classical in
 /-- **At most two completions.**  Once `(a₃, b)` is fixed, `a₁` satisfies a
 quadratic whose coefficients are determined, so the fibre has at most `2`
-elements.  `2 ≠ 0` is where the characteristic enters. -/
+elements — the two orderings of `{a₁, a₂}`.
+
+The char-`≠ 2` step is **not** re-derived here: it is exactly
+`DiagonalEnergy.moment_pair_iff`, the `k = 2` statement that matching the first
+two power sums forces the multiset to match.  This lemma is its relative form,
+with `(a₃, b)` fixed. -/
 theorem card_fibre_le_two (S : Finset F) (h2 : (2 : F) ≠ 0)
     (c : F × (Fin 3 → F)) :
     (((Sol S).filter (fun q => fixData q = c)).card) ≤ 2 := by
@@ -70,23 +76,16 @@ theorem card_fibre_le_two (S : Finset F) (h2 : (2 : F) ≠ 0)
     rw [hb] at h1 h2'
     exact ⟨by linear_combination h1 - ha3,
       by linear_combination h2' - (q.1 2 + c.1) * ha3⟩
-  set σ : F := (∑ i, c.2 i) - c.1 with hσ
-  -- every member's first coordinate is one of two values
-  have hdich : ∀ q ∈ T, q.1 0 = q₀.1 0 ∨ q.1 0 = σ - q₀.1 0 := by
+  -- every member's first coordinate is one of `q₀`'s two, by `moment_pair_iff`
+  have hdich : ∀ q ∈ T, q.1 0 = q₀.1 0 ∨ q.1 0 = q₀.1 1 := by
     intro q hq
     obtain ⟨hs, hq2⟩ := key q hq
     obtain ⟨hs0, hq20⟩ := key q₀ hq₀
-    have e1 : q.1 1 = σ - q.1 0 := by rw [← hs]; ring
-    have e2 : q₀.1 1 = σ - q₀.1 0 := by rw [← hs0]; ring
-    rw [e1] at hq2
-    rw [e2] at hq20
-    have hdiff : (2 : F) * (q.1 0 - q₀.1 0) * (q.1 0 + q₀.1 0 - σ) = 0 := by
-      linear_combination hq2 - hq20
-    rcases mul_eq_zero.mp hdiff with h | h
-    · rcases mul_eq_zero.mp h with h' | h'
-      · exact absurd h' h2
-      · exact Or.inl (sub_eq_zero.mp h')
-    · exact Or.inr (by linear_combination h)
+    have hpair := (moment_pair_iff h2 (q₀.1 0) (q₀.1 1) (q.1 0) (q.1 1)).mp
+      ⟨by rw [hs0, hs], by rw [hq20, hq2]⟩
+    rcases hpair with ⟨h, -⟩ | ⟨h, -⟩
+    · exact Or.inl h
+    · exact Or.inr h
   -- the first coordinate determines the whole tuple
   have hinj : Set.InjOn (fun q : (Fin 3 → F) × (Fin 3 → F) => q.1 0) T := by
     intro q hq q' hq' hval
@@ -112,12 +111,12 @@ theorem card_fibre_le_two (S : Finset F) (h2 : (2 : F) ≠ 0)
     · exact h1
     · exact ha3.trans ha3'.symm
   -- conclude
-  have hsub : T.image (fun q => q.1 0) ⊆ {q₀.1 0, σ - q₀.1 0} := by
+  have hsub : T.image (fun q => q.1 0) ⊆ {q₀.1 0, q₀.1 1} := by
     intro x hx
     obtain ⟨q, hq, rfl⟩ := mem_image.mp hx
     rcases hdich q hq with h | h <;> simp [h]
   calc T.card = (T.image (fun q => q.1 0)).card := (Finset.card_image_of_injOn hinj).symm
-    _ ≤ ({q₀.1 0, σ - q₀.1 0} : Finset F).card := Finset.card_le_card hsub
+    _ ≤ ({q₀.1 0, q₀.1 1} : Finset F).card := Finset.card_le_card hsub
     _ ≤ 2 := by
         refine le_trans (Finset.card_insert_le _ _) ?_
         simp
