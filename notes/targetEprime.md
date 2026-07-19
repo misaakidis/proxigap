@@ -113,10 +113,21 @@ not the typical prime):
 > **`r₂` carries the spike.** At the worst prime the total inflation is
 > `67.6× = 3.04 × 22.25`, and the conditional factor supplies `22.25` of it.
 
+**Confirmed independently at `s = 96`** (top 8 by `excess`):
+
+| `p` | 5857 | 7489 | 12289 | 4993 | 27361 | 20929 | 18913 | 8929 |
+|---|---|---|---|---|---|---|---|---|
+| `r₁` | 1.80 | 1.50 | 1.42 | 0.97 | 1.69 | 1.84 | 1.67 | 1.20 |
+| **`r₂`** | **9.37** | **7.94** | **7.99** | **1.82** | **29.29** | **15.79** | **14.15** | **4.40** |
+
+`r₁ ∈ [0.97, 1.84]` — modest and bounded. `r₂ ∈ [1.8, 29.3]` — carries the whole
+tail. At `p = 5857`, the original spike from
+`targetE_spikes_are_a_tail.md`, the inflation `16.9×` factors as `1.80 × 9.37`.
+
 **So the answer is mechanism (b): the two conditions are correlated, and the
 correlation is what produces the tail.** Mechanism (a) — an inflated additive
-energy for `μ_s` — is essentially absent (`r₁ ≈ 1`), even at `p = 7937` where it
-contributes only a factor 3 against the conditional factor's 22.
+energy for `μ_s` — is essentially absent (`r₁` never exceeds ~3 and is usually
+`≈1`), at both `s = 64` and `s = 96`.
 
 ### Why this is the good outcome
 
