@@ -167,11 +167,41 @@ vanishing-sum count, where the Shkredov/MRSS subgroup-energy-on-curves machinery
 and Stepanov's method (which bounds the actual count, not just moments, and could
 beat the √q wall the harmonic-analysis route hits) are the candidate tools.
 
+### Literature verdict (lit sweep #8) and the reach of the trivial bound
+
+Sweep #8 (`notes/lit_sweep8_X0_joint_vanishing.md`) surveyed the exact object.
+Verdict, confirmed: the structural/condensate term (Lam–Leung/Sivek) is **in
+hand**; the w=1 near-annealed energy (MRSS `E⁺(Γ) ≪ s^{49/20}`, HBK `s^{5/2}`)
+is **in hand**; the w ≥ 2 *second moment* at s ∼ √p is **partial** (Mansfield–
+Mudgal quadratic Vinogradov `J_s ≪ s^{2s−2−1/9}`, arXiv:2310.02950); and the
+**w ≥ 2 max-fiber `X_0 ≤ poly·max(1, C(s,m)/p^w)` is [NOT FOUND]**. The
+Cauchy–Schwarz wall (energy → max loses `p^{w/2}`) is confirmed as the reason
+every energy method (Mudgal, MRSS) stops short. Closing it needs a genuine ℓ∞ /
+Stepanov-for-systems argument that the literature does not contain.
+
+**Where the trivial bound reaches — and where it dies.** Fixing the w constraints
+`(e_1,…,e_w)` and choosing the `m − w` "free" roots *determines* the remaining w
+roots (they are the roots of a degree-w polynomial whose coefficients are fixed
+by z and the free roots), so
+
+  **X_z ≤ s^{m−w} = s^k,  k := m − w** (the code dimension).
+
+This is poly(s) exactly when the **codimension k is bounded** — e.g. the
+smallest open case m=3, w=2 (k=1): `X_z ≤ s/3`, verified, with the sharper
+reduction `3·X_z ≤ #{a∈μ_s : a²−z_1a+z_2 ∈ μ_s} ≤ s`
+(`experiments/m3_stepanov_foothold.py`). But the **prize regime has k = Θ(s)**
+(rate ρ = k/s constant), where `s^k` is exponential and the trivial bound
+collapses. So the bounded-codimension corner is trivially poly; the genuine
+[NOT FOUND] frontier is precisely **large codimension k = Θ(s) with w ≥ 2** —
+where neither the trivial parametrization nor any energy bound reaches, and only
+a Stepanov-for-systems ℓ∞ argument (which does not yet exist) would.
+
 Net honest: pushing (R) proved the symmetry, the annealed average, the poly
 condensate (C), and the max dichotomy — reducing the list-challenge kernel to
 the single, sharply-stated residual (R′), the generic-gas anti-concentration,
 now identified as **accidental power-sum vanishing sums of roots of unity**
-(w=1 done; w ≥ 2 open).
+(w=1 done; bounded-k done trivially; **w ≥ 2 with k = Θ(s) is the open kernel**,
+confirmed [NOT FOUND] and requiring new mathematics — Stepanov-for-systems).
 That residual is the same √q wall the whole program keeps hitting; the value
 here is that everything *except* it is now proved, and the KKH threshold is
 pinned to the coset count. Independent of the MCA track; feeds the LIST
