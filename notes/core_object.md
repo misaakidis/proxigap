@@ -100,6 +100,17 @@ character sums" in the analytic sense.
    is the S-form, confined to the window \([g{+}2, g{+}2{+}2(m_1{-}1)]\)
    where no degree/dimension argument applies.
 
+6. **Track A analytic seed (2026-07-19).** Twist Gram **(G)** — near-
+   orthonormality of \(T_J=\prod_i f_{j_i}\) uniform in \(d\) — is
+   **[THM]** (`theorem_G_tame.md`). This yields sharp \(R_3\) only for
+   \(d\le p^{1/4-\varepsilon}\) (B2_weak); Mudgal–Mansfield give
+   \(R_3\ll s^{4-1/9}\) (B2_MM). Prize-scale \(R_3=(1+o(1))(D_3+N_3)\) at
+   \(s\sim\sqrt p\) remains **[OPEN]** and is ordinary subgroup Vinogradov
+   (not a Deligne corollary of (G); `prove_B2_assemble.md`). Fixed-\(w\)
+   Halász list bound is already settled (`open_problem.md`); the kernel
+   for \(w=\Theta(s)\) still needs higher \(R_k\). Frame:
+   `program_frame_680_G.md`; prize-face statement: `open_problem.md`.
+
 ## One-sentence closer (corrected)
 
 The list face of the prize is the max-fiber problem for truncated
@@ -171,9 +182,20 @@ and joint power-sum equidistribution on \(\mu_s\) (quantity-dependent √q
 reopens character sums for **large** moments):
 [`lit_sweep7_energy_powersum_kernel.md`](lit_sweep7_energy_powersum_kernel.md).
 
-**Lit sweeps #8–#10 (2026-07-19).** \(X_0\) joint vanishing
+**Lit sweeps #8–#12 (2026-07-19).** \(X_0\) joint vanishing
 ([`lit_sweep8_X0_joint_vanishing.md`](lit_sweep8_X0_joint_vanishing.md));
 Dickson fibers on \(\mu_s\)
 ([`lit_sweep9_Dickson_fibers_subgroup.md`](lit_sweep9_Dickson_fibers_subgroup.md));
 sign-layer Littlewood–Offord / fold decorrelation
-([`lit_sweep10_Littlewood_Offord_signlayer.md`](lit_sweep10_Littlewood_Offord_signlayer.md)).
+([`lit_sweep10_Littlewood_Offord_signlayer.md`](lit_sweep10_Littlewood_Offord_signlayer.md));
+condensate counts + joint sign+fold
+([`lit_sweep11_condensate_joint_LO.md`](lit_sweep11_condensate_joint_LO.md));
+Stepanov/\(E(A)\) collision tools + claim audit
+([`lit_sweep12_Stepanov_E_collision.md`](lit_sweep12_Stepanov_E_collision.md)).
+
+**Track A / Vinogradov seed (2026-07-19).** (G) [THM]; B2_weak + B2_MM [THM];
+B2_assemble [OPEN]:
+[`theorem_G_tame.md`](theorem_G_tame.md),
+[`prove_B2_assemble.md`](prove_B2_assemble.md),
+[`program_frame_680_G.md`](program_frame_680_G.md),
+[`open_problem.md`](../open_problem.md).

@@ -110,20 +110,27 @@ exhaustive** (audit correction, `lit_verify_dyadic_object.md` R1); use
 subset size \(m\) and the threshold \(a\ge m+2E_{\max}\), or enumerate
 E-type patterns explicitly.
 
-## Lean statement sketch (do not prove yet; T2 deliverable)
+## Lean mechanization (T2 deliverable — DONE)
+
+Mechanized in `Proxigap/Rung.lean` (builds, **0 `sorry`**), on an
+`EnergyDomain G` (finite multiplicative subgroup of `Fˣ` with `-1 ∈ G`,
+`1 ≠ -1`, hence char `≠ 2`) from `Proxigap.EnergyIdentity`.
 
 ```lean
 -- Finset/Vieta style, cf. Proxigap/EnergyIdentity.lean.
--- domain: D : Finset F := mu n; pairing i ↦ -i; sq : D → Dh two-to-one.
--- theorem rung_agr (r : D → F) (q0 q1 : Polynomial F) :
---   agr D (fun x => q0.eval (x^2) + x * q1.eval (x^2)) r
---     = 2 * agrInt Dh (q0, q1) (pairSplit r)
---       + (Dh.filter (fun y =>
---           (q0.eval y - re r y)^2 = y * (q1.eval y - ro r y)^2 ∧
---           ¬(q0.eval y = re r y ∧ q1.eval y = ro r y))).card
--- Key lemmas: two-to-one fiber sum over D = sum over Dh of fiber counts;
--- the per-fiber trichotomy (cases on A = ±xB); 2⁻¹ ≠ 0.
+-- evalRung q0 q1 x = q0.eval (x^2) + x * q1.eval (x^2)
+-- squareDomain G = G.image (· ^ 2) is the half-level μ_{n/2};
+-- someSqrt picks a root, sq_preimage_eq: fiber = {x, -x}.
+theorem rung_agr {G : Finset F} (hG : EnergyDomain G)
+    (q0 q1 : Polynomial F) (r : F → F) :
+    agr G (evalRung q0 q1) r = 2 * agr2 G q0 q1 r + sectorS G q0 q1 r
 ```
+
+Key lemmas as anticipated: `agr_eq_sum_fiberAgr` (two-to-one fiber sum over
+`G` = sum over `squareDomain G` of fiber counts); the per-fiber trichotomy
+`fiberAgr_trichotomy` (cases on `A = ±xB`); `EnergyDomain.two_ne_zero`
+(`2⁻¹ ≠ 0`). Corollary 1's even sector is `rung_agr_evenWord_evenSector`:
+`agr_G(q₀(x²), r) = 2·∑_{y} [q₀(y) = rₑ(y)]` for an even word.
 
 ## What this theorem does and does not give
 

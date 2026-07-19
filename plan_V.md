@@ -95,10 +95,41 @@ below C–S)** — the final form, inside Katz's Mellin-convolution framework
 all non-paired `C ≤ 3` at `p ≤ 4093`, dominant classes flat, degenerate
 strata ≤ 5%, no common phase direction; the one upward-sloping class is
 recovery-from-deep-cancellation (same class the r=2 test flagged), still
-`C < 1`. NEXT candidates: sweep #15 (joint Gauss/Jacobi angle
-equidistribution, Mellin-convolution decorrelation); or the classical
-sub-case `d=4, j ∈ {0,2}` (quartic/Jacobsthal evaluations) as the first
-provable non-paired class.
+`C < 1`. **FIRST CLASS PROVED** (`notes/first_class_theorem.md`): `d=4`,
+`(0,0,0)` vs `(0,2,2)` — HD duplication → rank-1 + exact Jacobi collapse +
+spectral C–S + `T_2` 4th moment. Frontier: odd-`j` rank-2 obstruction.
+**A2 DOOR PROBE (2026-07-19, `notes/a2_door_digit_weights.md`):** hoped-for
+Stickelberger digit-sum shortcut to uniform-in-`d` assembly weights
+**REFUTED** — per-term Gauss count `maxN=12` for both paired and non-paired
+at all tested `d` (including `d∼√p`). Weight 5 lives in oscillatory
+cancellation across characters, not in digit drops. BFZ remains valid for
+*single-sum* HS slopes only. Residual A2 = geometry of the convolution /
+matching sheaf with `d` tracked (parallel to A1).
+
+**Tannakian identify step (2026-07-19, `notes/tannakian_assembly_identify.md`):**
+assembly object named — `G_J = F_{j1}⊗F_{j2}⊗F_{j3}` on `G_m` with
+`Trace=T_J=∏T_{j_i}`, Mellin `=C3_J`. (Correction: assembly = **tensor** of
+kernels, not mid-convolution of three `F_j`.) Checklist I1 **DONE**; I2–I4
+(irreducibility, non-isomorphism, sharp rate, uniform in `d`) **OPEN**.
+I3 probe: non-paired spectra have relative `ℓ²` gap `≳1` and cosine at
+`n^{-1/2}` scale (`experiments/tannakian_identify_probe.py`). Primers updated
+(`primer_monodromy_mellin_V.md` §§4.3–4.5).
+
+**Boneh path formalized (2026-07-19):** core conjecture **(G)**
+(`notes/core_problem_gram.md`); prize wiring `notes/boneh_to_gram.md`
+(lemmas B0–B6). Targets filed: A3, B4 (+ empirics), B5, mini-B5.
+
+**(G) PROVED uniform in `d` (2026-07-19):** `notes/theorem_G_tame.md`.
+**B2 honesty (same day):** triangle+(G) ⇒ B2_weak only. Door A (coherent Gram
+from G_tame ⇒ prize \(R_3\)) **REFUTED**: twist sum is coset-supported, so NP
+*is* the Vinogradov error (`notes/prove_B2_assemble.md` §3). Live doors:
+Mudgal upgrade, A3-mono, or poly-slack Halász. B2_MM [THM] gives
+`R_3 ≪ s^{4−1/9}`.
+Frame: `notes/program_frame_680_G.md`; core: `notes/core_problem_gram.md`.
+
+**GATE (sweep #15 + follow-up):** Evans–Greene **REFUTED** as rank-1
+linearization. Fixed-`d` class theorems remain specializations of (G).
+Open prize gap after (G): **B2_assemble** + A3 + Vinogradov→list.
 
 **GATE RESULT (sweep #14, audited, 2026-07-19): partially built.** The
 single-sum p-adic layer exists — Blache–Férard–Zhu (MRL 15, arXiv:0706.2340)

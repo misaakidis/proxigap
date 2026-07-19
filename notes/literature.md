@@ -101,7 +101,12 @@ Restricted lists on agreement sets \(S\subset\mu_n\): see [lit_sweep4_restricted
 List interior \(\Lambda_{\max}\) vs average: see [lit_sweep5_list_interior_maxfiber.md](lit_sweep5_list_interior_maxfiber.md).  
 Structure-plus-remainder **methods** (√q-free gas bound): see [lit_sweep6_structure_remainder_methods.md](lit_sweep6_structure_remainder_methods.md).  
 Converged-kernel **energies / joint power sums** on \(\mu_s\): see [lit_sweep7_energy_powersum_kernel.md](lit_sweep7_energy_powersum_kernel.md).
-Signed-sum / Littlewood–Offord sign layer on \(\mu_s\): see [lit_sweep10_Littlewood_Offord_signlayer.md](lit_sweep10_Littlewood_Offord_signlayer.md).
+Signed-sum / Littlewood–Offord sign layer on \(\mu_s\): see [lit_sweep10_Littlewood_Offord_signlayer.md](lit_sweep10_Littlewood_Offord_signlayer.md).  
+Condensate **counts** + joint sign+fold LO: see [lit_sweep11_condensate_joint_LO.md](lit_sweep11_condensate_joint_LO.md).  
+Stepanov / \(E(A)\) collision + claim audit: see [lit_sweep12_Stepanov_E_collision.md](lit_sweep12_Stepanov_E_collision.md).  
+Growing-\(w\) monodromy / (V): see [lit_sweep13_growing_w_monodromy_V.md](lit_sweep13_growing_w_monodromy_V.md).  
+Diagonal / lacunary / Jacobi faces of \(M_k\): see [lit_sweep14_diagonal_lacunary_Jacobi.md](lit_sweep14_diagonal_lacunary_Jacobi.md).  
+Assembly near-orthogonality (FF hypergeometric / Mellin / Gauss angles): see [lit_sweep15_assembly_hypergeometric_Mellin.md](lit_sweep15_assembly_hypergeometric_Mellin.md).
 
 ---
 

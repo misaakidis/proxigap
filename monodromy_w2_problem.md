@@ -220,5 +220,14 @@ however, is the equidistribution statement above.*
 `k=3` near-orthogonality for the rank-one twist sector at `d = 4`
 (Hasse–Davenport duplication ⟹ exact rank-one convolution collapse ⟹
 spectral Cauchy–Schwarz + a fixed-dimension Weil II moment), with the rank-2
-sector measured at the same generic Deligne scale. The open mathematics is
-uniformity in `d` up to `d ∼ √p`.*
+sector measured at the same generic Deligne scale (`notes/rank2_cone_vanishing.md`,
+Theorem D for one class at `p≡5 (mod 8)`). The open mathematics is
+uniformity in `d` up to `d ∼ √p`.
+
+*Mellin packaging of the same seed (`notes/tannakian_assembly_identify.md`):*
+on the dense line, `T_J(t)=∏_i T_{j_i}(1,t)` is the trace of
+`G_J=F_{j_1}⊗F_{j_2}⊗F_{j_3}` on `G_m`; its Mellin transform is the triple
+convolution `C3_J`. Near-orthogonality of non-paired `C3_J` is Tannakian
+orthogonality for distinct `G_J`. Digit-sum shortcuts to the weight do not work
+(`notes/a2_door_digit_weights.md`); the remaining obligations are irreducibility,
+non-isomorphism, and the sharp rate, uniform in `d`.*

@@ -4,7 +4,7 @@
 equivalent to the list-decodability of Reed–Solomon codes on a smooth domain above
 the Johnson bound (Arnon–Boneh–Fenzi, "Open Problems in List Decoding and
 Correlated Agreement", ePrint 2026/680), and to the soundness margin of FRI-based
-STARK proofs. 2026-07-19.*
+STARK proofs. Updated 2026-07-19 with the Track A status of this repository.*
 
 ## The problem
 
@@ -80,6 +80,26 @@ Let `ζ` be a primitive `s`-th root of unity in `𝔽_p`. The following count th
   García–Voloch, Corvaja–Zannier, Makarychev–Vyugin `≪ D^3|H|^{2/3}` — give the
   bounded-`w` case independently, via face (3).)
 
+### Track A progress in this repository (2026-07-19)
+
+Analytic engine aimed at the Vinogradov face of the same conjecture, at the
+seed `w=2`, then upward. Status:
+
+| claim | status |
+|---|---|
+| Twist Gram **(G)**: non-paired triple products \(T_J=\prod f_{j_i}\) are near-orthogonal on \(\mathbb F_p^\times\), uniformly in twist order \(d\le p^{1/2+\varepsilon}\) | **[THM]** `notes/theorem_G_tame.md` (selection rule → Katz on the smooth quadric) |
+| **B2_weak**: (G) ⇒ \(R_3=(1+o(1))(D_3+N_3)\) for \(d\le p^{1/4-\varepsilon}\) | **[THM]** triangle inequality on Gram entries |
+| **B2_MM**: \(R_3\ll s^{4-1/9}\) for \(s\ll\sqrt p\) | **[THM]** Mansfield–Mudgal (QJM 2024) — power saving, not sharp |
+| **B2_assemble**: \(R_3=(1+o(1))(D_3+N_3)\) at prize \(d\sim\sqrt p\) | **[OPEN]** = seed subgroup Vinogradov |
+| A3 / all \(k\); B4 packaging; B5 ⇒ list / \(N_t\) | **[OPEN]** after seed |
+
+**Important correction.** (G) does **not** automatically give prize-scale \(R_3\).
+Summing the twist Gram over non-paired classes collapses, by a Fourier identity,
+onto the matching variety **inside the cosets of \(\ker\rho\cong\mu_s\)** — i.e.
+onto the Vinogradov count itself (`notes/prove_B2_assemble.md` §3). So the
+remaining seed gap is ordinary (untwisted) quadratic Vinogradov on \(\mu_s\), not
+a further Deligne corollary of (G).
+
 ## Where the difficulty actually lives
 
 The recurring `p^{w/2}` "`√q` wall" is an artifact of the **assembler**, not of the
@@ -97,6 +117,11 @@ tilted-Halász prefactor `p^w` is super-polynomial, and the layer-cake needs the
 > removing the structural (Lam–Leung/Sivek coset) family — closely enough that the
 > Halász layer-cake still returns `\mathrm{poly}·\max(1,A)` at `w = Θ(s)`.
 
+At the first cohomological stratum (`w=2`, `k=3`, `s\sim\sqrt p`) this is exactly
+**B2_assemble** above: need \(R_3=(1+o(1))(D_3+N_3)\), where Mudgal–Mansfield
+already give the weaker \(R_3\ll s^{4-1/9}\). The twist-Gram theorem (G) is
+proved and useful for medium \(d\), but the prize seed is Vinogradov, not Gram.
+
 This is Vinogradov / Bourgain–Chang / Wooley territory (mean values and additive
 energies of subgroups), not a rigidity barrier. It is genuinely open at
 `w = Θ(s)` — the higher subgroup energies at this scale are [NOT FOUND] in the
@@ -112,6 +137,16 @@ the diagonal-exact energy directly and never forms the fold-sensitive curve.)*
 
 ## Entry points
 
+- **Sharpen Mudgal–Mansfield at \(r=3\)** from \(s^{4-1/9}\) to \(D_3+N_3\sim s^3\)
+  (or \(s^{3+\varepsilon}\)) for \(A=\mu_s\), \(s\sim\sqrt p\). That is B2_assemble
+  and the first Halász input past fixed \(w\).
+- **Joint monodromy / Larsen for the twist family** \(\{T_j\}\) of the subgroup
+  exponential sum \(P=\sum_{a\in\mu_s}\psi(\xi_1 a+\xi_2 a^2)\): one big-monodromy
+  theorem would give all moments \(R_k\) at once (A3-mono), bypassing per-\(k\)
+  Vinogradov.
+- **Poly-slack Halász:** feed \(R_3\ll s^{4-1/9}\) (or B2_weak for medium \(d\))
+  into a tilted assembler that tolerates polynomial slack — weaker constants,
+  possibly still enough for a nontrivial list radius above Johnson.
 - **Prove `E(A) ≤ C(w)` for a *fixed generic* `A` at `s ≈ √p`** by a two-variable
   Stepanov argument, identifying precisely the degenerate locus (`\prod_A = x^{w+1}
   − c`) that must be excluded. This settles bounded `w` cleanly and isolates the
@@ -123,6 +158,9 @@ the diagonal-exact energy directly and never forms the fold-sensitive curve.)*
   (face (2)): the maximum number of weight-`m` ternary vectors in a coset. Even the
   unweighted count `|C ∩ \{−1,0,1\}^s| ∼ 3^s/p^w` is provable by the dual character
   sum; the weight-resolved maximum is the open piece.
+
+Pointers in this repo: `notes/program_frame_680_G.md`, `notes/theorem_G_tame.md`,
+`notes/prove_B2_assemble.md`, `notes/boneh_to_gram.md`, `notes/CORPUS.md`.
 
 ## Scope
 

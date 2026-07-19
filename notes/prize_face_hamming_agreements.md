@@ -73,7 +73,7 @@ satisfies \(\lvert S_{f,c}\rvert\ge(1-\delta)n\). Counting such \(c\) is \(\lver
 
 ```
                     ┌─────────────────────────────────────┐
-                    │ PRIZE FACE                          │
+                    │ PRIZE FACE (Boneh / ABF 680)        │
                     │ δ* for |Λ(C^{≡m},δ)| ≤ ε*|F|        │
                     │ and/or ε_mca(C,δ) ≤ ε*              │
                     └──────────────┬──────────────────────┘
@@ -87,8 +87,8 @@ satisfies \(\lvert S_{f,c}\rvert\ge(1-\delta)n\). Counting such \(c\) is \(\lver
           │                        │              ▼                   ▼
           │                        │     Johnson/CA theorems    list⇒MCA (√loss)
           │                        │     BCIKS / BCHKS          GCXK25 Thm 3
-          │                        │              │
-          │                        │              ▼
+          │                        │              │             N_t ⇒ line dec.
+          │                        │              ▼             ⇒ MCA (B0–B1)
           │                        │     admissibility (q,a,b)
           │                        │     BCHKS Def 1.11 / Conj 1.12
           │                        │              │
@@ -98,11 +98,23 @@ satisfies \(\lvert S_{f,c}\rvert\ge(1-\delta)n\). Counting such \(c\) is \(\lver
    near-capacity lists)      fiber upper        ⇐ two-fluid E⁺, T_acc
           │                  bounds [OPEN]            │
           │                        │                  ▼
-          └────────────────────────┴──────────► A.5.3** unlock
-                                               resonance census +
-                                               ideal privacy + Bass box
-                                               (our submission draft)
+          │                        │            A.5.3** unlock
+          │                        │            (gas / admissibility)
+          │                        │
+          │              ┌─────────┴─────────┐
+          │              ▼                   ▼
+          │     Route (V) / Vinogradov    Route N_t
+          │     P on μ_s, moments R_k     sporadic clusters
+          │              │                   │
+          │              ▼                   ▼
+          │     seed (G): Gram of T_J     Nt_attack Track A/B
+          │     boneh_to_gram.md          primer_approach_680
+          │              │
+          └──────────────┴──────────► Gap B: Vinogradov / fiber
+                                      ⇒ |Λ| or N_t  [OPEN]
 ```
+
+Full Boneh↔(G) chain with lemma IDs B0–B6: [`boneh_to_gram.md`](boneh_to_gram.md).
 
 ### 2.1 Layer map with honesty tags
 
@@ -122,6 +134,8 @@ satisfies \(\lvert S_{f,c}\rvert\ge(1-\delta)n\). Counting such \(c\) is \(\lver
 | Tiny CA error ⇒ list decoding | BCHKS Thm 1.9; Crites–Stewart Thm 2 | **[FACT-L]** (barrier: need \(\lvert\Lambda\rvert<\lvert\mathbb{F}\rvert\) first) |
 | Extremal lists are coset-structured (“reduction completeness”) | our Lemma A sketch | **[OPEN]** |
 | Direct formula \(E^+(\mu_s)\mapsto\lvert\Lambda\rvert\) | — | **does not exist** [FACT-L survey; see §4] |
+| Seed (G): Gram near-orthonormality of twist tensors | `core_problem_gram.md` | **[CONJ]** — (V) at \(w=2,k=3\) |
+| (G) ⇒ Vinogradov on \(\mu_s\) ⇒ \(\lvert\Lambda\rvert\)/\(N_t\) | `boneh_to_gram.md` B2–B5 | **[OPEN]** chain; B5 = Gap B |
 
 ---
 

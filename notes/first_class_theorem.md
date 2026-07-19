@@ -135,3 +135,18 @@ application plus a finite constant-weight-subvariety check (which is exactly
 where the paired/resonant content lives). The genuinely open mathematics is
 **uniformity in `d`** — the prize shape `d ∼ √p` — matching the problem
 docs' original assessment, but with the fixed-`d` floor now constructive.
+
+## Evans–Greene linearization [REFUTED] and cone vanishing [THM]
+
+See `rank2_cone_vanishing.md`. Quadratic `{}_2F_1` does **not** reduce odd-`j`
+`M_j` to rank one. Instead, for `p ≡ 5 (mod 8)`,
+`Sum_t T_1^2 conj(T_2) = -g(ρ)^2 g(η)` exactly (`|·|=p^{3/2}`), by vanishing
+of the projective circle sum `Sum_{u^2+v^2=1} ρ(u)ρ(v)` under 90° rotation
+and `ρ(-1)=-1`. Same size for the weight `η(t)ψ(1/(4t))`.
+
+**Other-agent template (Thm 1 Steps 4–5) on this class:** Plancherel + `T_0`
+pairing is already the reduction to `R_m,R_∘,R_g,R_gg`. Spectral C–S uses the
+mixed sixth moment `Σ|T_1|^4|T_2|^2 = (2+o(1))p^4 + O(p^{7/2})` (Thm C),
+giving `|R_g|,|R_gg|=O(p^{5/2})`. Cone vanishing supplies `|R_m|,|R_∘|=p^{3/2}`.
+**Theorem D:** class `(0,1,1)` vs `(0,0,2)` proved for all `p ≡ 5 (mod 8)`.
+Open: `p ≡ 1 (mod 8)`, and uniformity in `d`.

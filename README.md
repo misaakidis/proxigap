@@ -65,7 +65,9 @@ generic (“two-fluid” / condensate / gas); **reserve** \(H_2(\rho)/\log_2 q\)
    Lit: [`notes/lit_sweep5_list_interior_maxfiber.md`](notes/lit_sweep5_list_interior_maxfiber.md).
    Gas-bound **methods** (√q-free structure+remainder): [`notes/lit_sweep6_structure_remainder_methods.md`](notes/lit_sweep6_structure_remainder_methods.md).
    Converged **energy / joint power-sum** kernel: [`notes/lit_sweep7_energy_powersum_kernel.md`](notes/lit_sweep7_energy_powersum_kernel.md).
-   Sign-layer LO / fold decorrelation: [`notes/lit_sweep10_Littlewood_Offord_signlayer.md`](notes/lit_sweep10_Littlewood_Offord_signlayer.md).
+   Sign-layer LO / fold decorrelation: [`notes/lit_sweep10_Littlewood_Offord_signlayer.md`](notes/lit_sweep10_Littlewood_Offord_signlayer.md);
+   condensate counts + joint fold: [`notes/lit_sweep11_condensate_joint_LO.md`](notes/lit_sweep11_condensate_joint_LO.md);
+   Stepanov/\(E(A)\) + claim audit: [`notes/lit_sweep12_Stepanov_E_collision.md`](notes/lit_sweep12_Stepanov_E_collision.md).
 
 Almost-all generators already track the reserve via B8 + §7.5; the prize residue
 is **worst-case** lines / sets \(S\). Target quantity is always

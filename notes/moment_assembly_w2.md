@@ -40,16 +40,17 @@ measured `C = 15.99 / 31.75 / 63.97` at `n = 256 / 1008 / 4092`
 This is the sharpest form of the assembly conjecture: one-sided, anchored at
 Cauchy–Schwarz, over an explicit finite alphabet.
 
-**(c) The Katz frame, closed loop.** `C3_J[c]` is a convolution of
-Gauss-monomial spectra — a finite-field **hypergeometric-type** trace, and
-`\circledast` is precisely the Mellin convolution of Katz's *Convolution and
-Equidistribution*. So the assembly conjecture is a statement **inside the
-framework Katz built**: near-orthogonality of distinct convolution objects =
-the FKM joint-independence of the twist family (`properties_of_V.md` P2/P18),
-now with the exact objects named. The `k=1` analogue (equidistribution of
-Gauss-sum angles over the character group) is classical (Katz). What is
-needed is the pattern/joint version for the specific rank-≤3 convolutions
-`C3_J` — a posed question for the expert list.
+**(c) The Katz frame, closed loop.** On the \(t\)-line,
+`T_J(t)=\prod_i T_{j_i}(1,t)` is the trace of the **tensor**
+`G_J=F_{j_1}\otimes F_{j_2}\otimes F_{j_3}` of kernel sheaves; `C3_J`
+is its Mellin transform (convolution of spectra). Near-orthogonality of
+distinct `C3_J` is therefore Tannakian orthogonality for distinct
+`G_J` — inside Katz *Convolution and Equidistribution*, with the object
+named (`tannakian_assembly_identify.md`). Middle convolution builds each
+kernel `F_j` (Gauss-pair / hypergeometric); assembly correlates **tensors**,
+not a further mid-convolution of three kernels. The `k=1` analogue is
+classical Gauss-angle equidistribution. What remains is I2–I4 on that note
+(irreducibility, non-isomorphism, sharp rate — uniform in `d`).
 
 ## 3. Quantitative confirmation [MEASURED]
 
@@ -81,14 +82,19 @@ needed is the pattern/joint version for the specific rank-≤3 convolutions
 | paired = norms; `C_{\mathrm{paired}} = \sqrt{p−1}` exactly | **[THM]** + measured to 3 digits |
 | Cauchy–Schwarz = the exponent-3 barrier | **[THM, one line]** |
 | assembly conjecture (near-orthogonality, `\sqrt{p−1}` below C–S) | **[OPEN]** — (V) at `k=3`, final form |
+| sheaf named: `G_J=⊗ F_{j_i}`, Mellin `=C3_J` | **[I1 DONE]** — `tannakian_assembly_identify.md` |
+| irreducibility / non-iso / sharp rate (uniform in `d`) | **[I2–I4 OPEN]** |
 | random-phase law `C = O(1)`, strata negligible, no main term | [MEASURED, 3 primes × 10 classes] |
 
 The open core of (V) at the first cohomological stratum is now: *prove that
 two distinct triple Mellin convolutions of Gauss-pair spectra decorrelate at
-square-root level.* Next moves (either): (i) sweep #15 — literature on joint
-equidistribution of Gauss/Jacobi angle patterns and decorrelation of Mellin
-convolutions (Katz C&E, Kowalski et al. sums-of-products); (ii) attempt the
-smallest case analytically: `d = 4`, classes with `j ∈ \{0, 2\}` reduce to
-quadratic/quartic Gauss sums with known explicit evaluations (Gauss,
-Jacobsthal) — a fully classical sub-case that may be provable by hand and
-would be the first *proven* non-paired class.
+square-root level.* **First non-paired class proved** (`first_class_theorem.md`):
+`d=4`, `J=(0,0,0)` vs `J'=(0,2,2)` via HD → rank-1 + Jacobi collapse at
+`x=1/2` + spectral C–S + 4th moment of `T_2`. Frontier = **rank obstruction**
+for odd `j` (rank-2 Salié/hypergeometric kernels).
+
+**Lit gate (sweep #15, `lit_sweep15_assembly_hypergeometric_Mellin.md`):**
+Evans–Greene quadratic `{}_2F_1` = best linearization candidate; Katz C&E =
+Tannakian home (cross-orthogonality predicted, not packaged for `C3_J`);
+Rojas-León monomial Gauss independence covers `(χ,χ²)` patterns; explicit
+assembly theorem and verbatim Weil bound for `W` both [NOT FOUND].

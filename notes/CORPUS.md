@@ -2,12 +2,16 @@
 
 Index of notes, primers, verification code, and Lean modules for understanding the Proximity Prize arithmetic program (smooth-domain RS, \(\mu_s\), two-fluid / REM transfer, STARK-prime admissibility).
 
-**Start here if new:** [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) → [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) → [minimal_reading_list.md](minimal_reading_list.md) → [proximity_prize_report.md](proximity_prize_report.md).  
+**Start here if new:** [program_frame_680_G.md](program_frame_680_G.md) → [undergrad_smooth_domains_proximity.md](undergrad_smooth_domains_proximity.md) → [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) → [primer_monodromy_mellin_V.md](primer_monodromy_mellin_V.md) → [core_problem_gram.md](core_problem_gram.md) → [theorem_G_tame.md](theorem_G_tame.md) → [boneh_to_gram.md](boneh_to_gram.md) → [proximity_prize_report.md](proximity_prize_report.md).  
+**One-page frame (680 / FRI / (G) / physics honesty):** [program_frame_680_G.md](program_frame_680_G.md).  
 **MCA→\(N_t\) approach (680 language):** [primer_approach_680.md](primer_approach_680.md).  
+**(V) / Track A vocabulary:** [primer_monodromy_mellin_V.md](primer_monodromy_mellin_V.md).  
+**(G) [THM]:** [core_problem_gram.md](core_problem_gram.md) · [theorem_G_tame.md](theorem_G_tame.md).  
+**B2 / A3 attack:** [prove_A3_pert.md](prove_A3_pert.md) · [prove_B2_assemble.md](prove_B2_assemble.md) — B2_weak + B2_MM [THM]; B2_assemble [OPEN].  
+**Next after (G):** [prove_B2_assemble.md](prove_B2_assemble.md) · [target_A3_propagation.md](target_A3_propagation.md) · [target_B4_vinogradov_w2.md](target_B4_vinogradov_w2.md).  
 **Coset / MDS / geometry primer + Track B:** [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md).  
-**\(N_t\) attack plan (coset + FRI tracks):** [Nt_attack.md](Nt_attack.md).  
-**First-principles derivation (energy identity → gas averages):** [first_principles_accidental_energy.md](first_principles_accidental_energy.md).  
-**Face of the contribution:** condensate/gas split → resonance census + ideal privacy; exponent ladders are scaffolding (§A of the submission).
+**\(N_t\) attack plan:** [Nt_attack.md](Nt_attack.md).  
+**Physics transfer (honesty):** [lit_crypto_physics_transfer.md](lit_crypto_physics_transfer.md) — solid for \(\mu_s\) bookkeeping; not a proof of (G) or MCA.
 
 ---
 
@@ -20,6 +24,21 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [Nt_attack.md](Nt_attack.md) | Operative Track A/B attack plan after the primers |
 | [first_principles_accidental_energy.md](first_principles_accidental_energy.md) | Step-by-step derivation: \(E^+\) identity (Lean spine) → two-fluid → average \(O(s^{m+1}/p)\) vs sharp \(s^m/p\) |
 | [physics_primer_rem_two_fluid.md](physics_primer_rem_two_fluid.md) | Physics/math toolkit from first principles: probability → REM → two-fluid → cyclotomic bridge |
+| [core_problem_gram.md](core_problem_gram.md) | **(G) [THM]** — Gram of twist tensors \(T_J\) near-orthonormal, uniform in \(d\) |
+| [boneh_to_gram.md](boneh_to_gram.md) | **Boneh ↔ (G)** — prize MCA/list ← Vinogradov ← (V) ← (G); lemma IDs B0–B6; next = A3/B4 |
+| [target_B4_vinogradov_w2.md](target_B4_vinogradov_w2.md) | Target lemma B4 — \(w=2\) Vinogradov / \(R_k=D_k+N_k\) under (G)+A3; empirics |
+| [target_A3_propagation.md](target_A3_propagation.md) | Target A3/B3 — propagate seed \(k=3\) to all \(k\) (mono or pert) |
+| [target_B5_gapB.md](target_B5_gapB.md) | Target B5 / Gap B — Vinogradov ⇒ \(\lvert\Lambda\rvert\) or \(N_t\) |
+| [program_frame_680_G.md](program_frame_680_G.md) | **One-page frame** — 680/FRI goal, (G) status, physics-transfer honesty |
+| [theorem_G_tame.md](theorem_G_tame.md) | **Theorem (G)** — uniform in \(d\); selection rule → Katz on smooth quadric |
+| [prove_A3_pert.md](prove_A3_pert.md) | **B2/A3** — B2_weak [THM]; A3-pert reduction |
+| [prove_B2_assemble.md](prove_B2_assemble.md) | **B2_assemble** — NP identity; Mudgal B2_MM [THM]; coherent Gram gap |
+| [prove_G_matching_variety.md](prove_G_matching_variety.md) | Matching expansion [THM]; reduction apparatus |
+| [prove_G_purity.md](prove_G_purity.md) | Transversality / tame Euler scaffolding for G_tame |
+| [M4_betti_stability.md](M4_betti_stability.md) | Stratification; \(p^3\) iff paired; empirics |
+| [primer_monodromy_mellin_V.md](primer_monodromy_mellin_V.md) | **(V) vocabulary** — monodromy, Frobenius, Mellin/\(g\cdot g\), \(C3_J(k)\), convolution thm, Tannakian orthogonality |
+| [tannakian_assembly_identify.md](tannakian_assembly_identify.md) | Name \(\mathcal G_J=F_{j_1}\otimes F_{j_2}\otimes F_{j_3}\); free vs not-free (I1–I5); I3 probe |
+| [lit_crypto_physics_transfer.md](lit_crypto_physics_transfer.md) | Crypto/coding papers using physics transfer (REM/spin-glass) vs FRI lineage — intersection [NOT FOUND] |
 | [minimal_reading_list.md](minimal_reading_list.md) | Annotated external bibliography (Derrida, BCMN, Bovier–Kurkova, Lam–Leung, ABF/BCHKS/KKH, …) |
 
 ---
@@ -56,6 +75,16 @@ Index of notes, primers, verification code, and Lean modules for understanding t
 | [lit_sweep8_X0_joint_vanishing.md](lit_sweep8_X0_joint_vanishing.md) | Lit sweep #8: \(X_0\) / max fiber of joint power sums on \(\mu_s\), \(s\sim\sqrt{p}\), \(w\ge 2\) — ranked theorems |
 | [lit_sweep9_Dickson_fibers_subgroup.md](lit_sweep9_Dickson_fibers_subgroup.md) | Lit sweep #9: Dickson value sets / fibers on \(\mu_s\), \(s\sim\sqrt{p}\); multivariate target [NOT FOUND] |
 | [lit_sweep10_Littlewood_Offord_signlayer.md](lit_sweep10_Littlewood_Offord_signlayer.md) | Lit sweep #10: Erdős–LO anticoncentration over \(\mathbb F_p\) for signed sums on \(\mu_s\); sign condensate; joint fold decorrelation [NOT FOUND]s |
+| [lit_sweep11_condensate_joint_LO.md](lit_sweep11_condensate_joint_LO.md) | Lit sweep #11: (A) count inverse-LO condensates in \(\mu_s\); (B) joint sign+fold anticoncentration — both poly-count / joint annealed [NOT FOUND] |
+| [lit_sweep12_Stepanov_E_collision.md](lit_sweep12_Stepanov_E_collision.md) | Lit sweep #12: Stepanov/subgroup-curve tools for \(E(A)\) collision count + claim validation (a)–(f) |
+| [lit_sweep13_growing_w_monodromy_V.md](lit_sweep13_growing_w_monodromy_V.md) | Lit sweep #13: proving (V) — growing-\(w\) monodromy / subgroup Vinogradov / CLT; 2025–2026 pass |
+| [lit_sweep14_diagonal_lacunary_Jacobi.md](lit_sweep14_diagonal_lacunary_Jacobi.md) | Lit sweep #14: diagonal / lacunary / Jacobi faces of \(M_k\) (AP exponents; Stickelberger; HD; char-0 Vinogradov; conditional FRI) |
+| [lit_sweep15_assembly_hypergeometric_Mellin.md](lit_sweep15_assembly_hypergeometric_Mellin.md) | Lit sweep #15: assembly near-orthogonality — FF hypergeometric / Katz Mellin / Gauss angles / Salié / Weil II / 2026 ePrints |
+| [rank2_cone_vanishing.md](rank2_cone_vanishing.md) | Evans–Greene linearization REFUTED; cone vanishing \(\Rightarrow\) exact \(R_\circ=-g(\rho)^2 g(\eta)\) for \(p\equiv5\pmod8\) |
+| [a2_door_digit_weights.md](a2_door_digit_weights.md) | A2 door: digit-sum shortcut **REFUTED**; residual = geometry of \(\mathcal G_J\) |
+| [jacobi_kernel_w2.md](jacobi_kernel_w2.md) | Mellin kernel \(M_j=g(\rho^j\chi^2)g(\overline\chi)\) — kernel layer of A2′ |
+| [moment_assembly_w2.md](moment_assembly_w2.md) | Assembly layer — \(C3_J\) convolutions; (V) ⇔ near-orthogonality |
+| [first_class_theorem.md](first_class_theorem.md) | First proved non-paired class: \(d=4\), \((0,0,0)\) vs \((0,2,2)\) |
 | [inspiration_cross_domain.md](inspiration_cross_domain.md) | Cross-domain analogues for \(N_t\) + persistent sector (sparse zeros, Levenshtein, spiked models) |
 | [primer_approach_680.md](primer_approach_680.md) | **Textbook primer** — 680 language from RS/MCA to \(N_t\) reduction (self-contained) |
 | [coset_Nt_geometry_primer.md](coset_Nt_geometry_primer.md) | Coset/MDS geometry of \(N_t\), B21–B22, open kernel, Track B |

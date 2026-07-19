@@ -169,3 +169,48 @@ assert top >= 10, ("joint plant failed", top)
 print(f"  top extension family: joint size {top}; A_F(10) = {AF10:.3g} "
       f"-> a structured family where the top-field benchmark predicts "
       f"~1e-11. Subfield/structured term is not optional.")
+
+print("=== E4: controlled e2 dial (Track B / Nt_attack.md) ===")
+# Dial: f2 = codeword + n_err errors (few errors ⇒ large e2), plus pure random.
+# PREDICTION: ext families at t≥6 ~0 for random/small-e2; rise with e2.
+print(f"  {'mode':>8} {'e2':>4} {'t5':>5} {'t6':>5} {'t7':>5}  (means over 5 draws)")
+
+def e2_dial_row(label, make_f2, draws=5):
+    acc = {5: 0.0, 6: 0.0, 7: 0.0}
+    e2s = []
+    for _ in range(draws):
+        f2 = make_f2()
+        m2 = max(len(agrset(cw, f2)) for cw in CW)
+        e2s.append(m2 - k)
+        f1 = rw()
+        BC = base_clusters(f1, f2, 4)
+        FL = f2_list(f2, 4)
+        fams = {}
+        for (g0, c0, S0) in BC:
+            for (v, T) in FL:
+                j = len(S0 & T)
+                if j >= 4:
+                    u0 = tuple((CW[c0][i] - g0 * CW[v][i]) % p for i in range(n))
+                    key = (u0, v)
+                    if fams.get(key, 0) < j:
+                        fams[key] = j
+        for t in (5, 6, 7):
+            acc[t] += sum(1 for j in fams.values() if j >= t)
+    e2_mean = sum(e2s) / len(e2s)
+    print(f"  {label:>8} {e2_mean:>4.1f} {acc[5]/draws:>5.1f} "
+          f"{acc[6]/draws:>5.1f} {acc[7]/draws:>5.1f}")
+
+def plant_f2(n_err):
+    def make():
+        u = list(CW[random.randrange(len(CW))])
+        f2 = u[:]
+        if n_err:
+            for j in random.sample(range(n), n_err):
+                f2[j] = (f2[j] + random.randrange(1, p)) % p
+        return f2
+    return make
+
+e2_dial_row("random", rw)
+for n_err in (8, 6, 4, 3, 2, 1, 0):
+    e2_dial_row(f"err{n_err}", plant_f2(n_err))
+print("E4 done.")
