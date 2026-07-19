@@ -1,0 +1,110 @@
+# Research direction: condensate-certified FRI
+
+*2026-07-19. A STARK-specific program: a proximity test whose soundness analysis
+consumes only theorems this corpus already has — not the open list conjecture.
+Companion: `stark_playbook.md` (items C.9–C.13), `rung_theorem.md`,
+`../DIRECTION.md` (STEP 1/2 pincer), `../bridging_lemma.md` (B2/B2⁺/B8/B9⁺).*
+
+## The idea in one paragraph
+
+The corpus has cornered FRI's exposure to a single family. Every cheating
+configuration is either **gas** — generic, annealed by each round's fresh
+challenge (B8, Lean; the right quantifier for a protocol, since the word is
+committed before the challenge) — or **condensate** — fold-invariant,
+antipodally/subgroup-structured, exactly enumerable (Sivek/Lam–Leung tower,
+provably poly). The open ℓ∞ problem is needed only to handle the condensate
+*blindly*. But FRI is not blind: the verifier already opens `f(x)` and `f(−x)`
+at every fold query, so the condensate's signature — excess antipodal structure,
+persisting down the tower at exactly relative weight `s/m` — is in the
+transcript at **zero extra queries**. Add an explicit antipodal-consistency /
+fold-persistence side-condition, and prove soundness by case split: structured
+cheaters are *caught* (their count is a theorem), everything else is *annealed*
+(also a theorem). If it closes, FRI gets proven — not conjectured — soundness
+at δ up to the reserve floor `1−ρ−Θ(1/log n)` on 2-power domains, while the
+list grand challenge stays open. The open problem is engineered around, not
+solved.
+
+## Milestones
+
+- **M1 [assembly of in-hand pieces].** *Gas half:* for any committed `f` whose
+  persistent sector is empty at threshold θ, per-round soundness error ≤
+  annealed + `q^{−s}`-exceptional. Ingredients: rung identity (Lean, 0 sorry),
+  B8 half-quenched (Lean), fold polarization (STEP 1: generic/antipodal
+  generators polarize to far; only the subgroup family is a fold fixed point).
+- **M2 [protocol design].** The statistic `S(f)`: antipodal agreement /
+  fold-persistence aggregated from existing openings; baseline distribution
+  under honest and random words; rejection rule. Zero extra queries.
+- **M3 [the load-bearing new theorem — "visibility"].** Any `f` that is δ-far
+  yet fools the standard test with noticeable probability has persistent-sector
+  mass ≥ θ, hence `S(f)` deviates detectably. Strictly weaker than the list
+  conjecture: not "the list is small" but "large lists are antipodally
+  *visible*". Support: the rigidity reduction's proven half (symmetric-`z`
+  sector poly, `Rigidity.lean`), Λ_max condensate-achieved exactly through
+  `s=42`, STEP-2 adversarial search found no dangerous invisible family.
+- **M4 [adaptivity].** Fiat–Shamir grinding: the exceptional generator set is
+  `q^{−s}`-sparse; quantify the grinding advantage into the soundness error.
+
+**Positioning.** Chai–Fan 2026/858 buys above-Johnson CA with 2× queries and
+annealed guarantees; 2026/861 exploits the same orbit symmetry but needs a
+dominance conjecture for general inputs. This direction is the quenched-side
+counterpart: the symmetry consumed as a *detector*, backed by the enumerable-
+condensate theorems, at zero query overhead.
+
+**Kill criterion.** M3 is the open problem's shadow. If there exist δ-far words
+with lists beyond the trivial partition floor whose error geometry is
+antipodally flat AND fold-non-persistent, the detector is blind and the
+direction degrades to a conditional result. That is cheaply falsifiable — the
+experiment below.
+
+## The M3 falsification probe — PREDICTIONS (registered before first run)
+
+`experiments/antipodal_visibility.py`. RS[𝔽₉₇, μ₁₆, k=2] (matches the corpus
+N_t toys). Above-Johnson threshold t=5 (agr ≥ 5/16; Johnson agr ≈ 5.66;
+annealed ≈ 5e−3), below-Johnson control t=6. Exact list counts by pair-subset
+interpolation (every agr ≥ 2 codeword found). Statistics per word: `L_t`;
+`D_fold` = mean over 16 random γ of relative distance of the folded word
+`f_e + γ f_o` (on μ₈) to the folded code; error-support antipodal-paired
+fraction and μ₈-subgroup fraction w.r.t. each listed codeword. Families:
+random; codeword+gas error (wt 11); subgroup-supported error (μ₈, wt 8 and
+μ₈+3, wt 11); paired-support error; minimally-paired error; 3-split words
+(f = c₁/c₂/c₃ on a partition 6+5+5, both paired and unpaired partitions);
+hill-climbs maximizing `L` and maximizing `(L, D_fold)` jointly
+(the adversarial "large list, gas-like" search), ~25k evaluations total.
+
+- **V1**: random words: `L₅` mode 0, max ≤ 2; gas errors polarize
+  (`D_fold ≥ 0.7` typical).
+- **V2 (calibration)**: 3-split words give `L₅ = 3` (= ⌊n/t⌋, the trivial
+  partition floor) with arbitrary geometry, including unpaired, and high
+  `D_fold` — so the visibility claim starts strictly ABOVE the floor.
+- **V3**: subgroup/paired families are fold-persistent (`D_fold ≤ 0.55`, the
+  s/m fixed point) and attain the maximal observed `L₅`.
+- **V4 (M3 core)**: within budget, NO word with `L₅ ≥ 4` (beyond the floor)
+  and `D_fold ≥ 0.7`: beyond-partition lists force fold-persistence.
+
+## RESULTS (2026-07-19, first run, ~25k evaluations)
+
+- **V1 PASS.** Random: `L₅` max 1. Gas wt-11: `L₅` ≤ 2, `D_fold = 0.83`.
+- **V2 PASS.** Both split families hit `L₅ = 3` exactly, with unpaired
+  geometry and `D_fold ≈ 0.80` — the floor is structure-free, as registered.
+- **V3 SPLIT.** Persistence: **exact** — μ₈-supported wt-8 errors give
+  `D_fold = 0.495` vs the predicted `s/m = 0.5` fixed point. But the subgroup
+  families did NOT exceed the trivial floor (`L₅ ≤ 2 < 3`): at this scale the
+  condensate confers persistence, not yet list excess.
+- **V4 PASS, but VACUOUSLY.** No word with `L₅ ≥ 4` was found by any family or
+  either hill-climb — the beyond-floor regime is **unpopulated** at
+  (n=16, k=2, t=5) within budget. No kill for M3; also no positive stress.
+- **REFINEMENT (unregistered, the run's real finding): fold-persistence is
+  subgroup-support-specific, not antipodal-pairing-generic.** Fully-paired
+  wt-11 supports: `D_fold = 0.74`; minimally-paired: `0.84`; subgroup μ₈:
+  `0.495`; subgroup+3 contamination: `0.80`. Two consequences: (i) the M2
+  statistic should target *fold-persistence / subgroup alignment*, not raw
+  antipodal pairing of the error; (ii) persistence is fragile under
+  contamination — a cheater who noises the structured family to evade the
+  detector also destroys the structure that made it dangerous, which is
+  exactly the shape the M3 rigidity claim needs.
+
+**Next iteration (required before M3 is genuinely stress-tested):** scale to
+n = 32/64 and seed the search with explicit Sivek/KKH condensate words — the
+constructions that provably carry beyond-floor lists at boundary radii — then
+re-run the Pareto test (`max D_fold at each L ≥ ⌊n/t⌋+1`). Only a populated
+beyond-floor regime can kill or corroborate visibility.
