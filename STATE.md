@@ -8,6 +8,11 @@ what to do next" note. 2026-07-19.*
 
 1. **Reduction + interior: proved, machine-checked** (Lean, std axioms): MCA ⇒ list
    kernel (audited to 680); interior bound `Λ_max ≤ A + C(w√p+m−1,m)` (Weil+Newton).
+   *(2026-07-20)* **The condensate is now exact and machine-checked too**:
+   `X(0) = C(s/d₀, j/d₀)` on 2-power domains — halves (a), (b) and the converse all
+   in Lean (`lean_status.md` §E, `condensate_findings.md`). It does **not** narrow
+   the open problem: at `w = Θ(s)` the condensate is `O(1)` and `Λ_max` is set
+   entirely by the gas.
 2. **The `√q` wall was the *assembler*, not the arithmetic.** Cauchy–Schwarz loses
    `p^{w/2}`; **tilted Halász** (large deviation) does not.
 3. **Fixed `w`, `k=Θ(s)`: a theorem** — `Λ_max ≤ C_{w,ρ}(p^w/s)max(1,A)` from the

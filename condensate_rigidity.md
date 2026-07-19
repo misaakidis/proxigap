@@ -32,6 +32,13 @@ is a union of μ_d-cosets. Two facts:
    Σ_{a∈ζμ_d} a = 0 and Σ a² = 0 (sums of a nontrivial coset of roots of unity
    vanish), so any union of μ_d-cosets has e_1 = e_2 = 0. They are exactly the
    fold-tower condensate of `fold_axis_synthesis.md`, one algebraic layer per d.
+   **[LEAN] (2026-07-20)** `Proxigap/Condensate.lean`, `Ew_eq_zero_of_lt_orderOf`.
+   The count is `Proxigap/CondensateCount.lean`, and on 2-power domains the
+   *converse* holds too (`Proxigap/Converse.lean`) — so the `z = 0` fiber is
+   **exactly** `C(s/d₀, j/d₀)`, not merely at least. See
+   `notes/converse_condensate_2power.md`; the converse is **false** for general
+   `s` (counterexample at `s = 30`), which is why the 2-power domain matters.
+   *This settles the `z = 0` fiber only — `Λ_max = X_0` remains [conj] below.*
 2. **∏ of a μ_d-coset is x^d − c** (since ∏_{a∈ζμ_d}(x−a) = x^d − ζ^d): the
    maximally structured, level-set-saturating cubics/polynomials.
 

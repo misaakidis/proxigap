@@ -110,22 +110,92 @@ Uniform quantitative max-fiber control beyond the condensate, in the hard regime
 - **Track B** (certify FRI without the kernel): depth-collapse detector `[LEAN]`
   + conditional soundness `[PAPER/planned]` — sidesteps (V) for deployment.
 
+## E. The condensate — the `z = 0` fiber, exact and machine-checked (2026-07-20)
+
+The structural half of the two-fluid split. On `μ_s` the fiber of `E_w` over
+`z = 0` is the set of `μ_{d₀}`-invariant subsets, `d₀` = least divisor of
+`gcd(j,s)` exceeding `w`, and `X(0) = C(s/d₀, j/d₀)`, independent of `p`.
+`condensate_measurement.md` §1 established this by measurement; it is now a
+theorem in all three parts. Equivalently (locator form) the condensate is
+`{f | f(X) = h(X^d)}` — the **pullbacks along the `t`-fold FRI fold**.
+
+| Object | Lean (`Proxigap/…`) | Status |
+|---|---|---|
+| (a) `μ_d`-invariant, `d > w` ⟹ `E_w = 0` | `Condensate.Ew_eq_zero_of_lt_orderOf` | [LEAN] isolated |
+| (b) count: exactly `C(#G/d, j/d)` such `j`-subsets | `CondCount.card_invariant_subsets` | [LEAN] isolated |
+| (b) general form: fibers of size `d` ⟹ saturated `j`-sets ↔ `(j/d)`-sets of base | `CondCount.card_saturated` | [LEAN] isolated |
+| base lemma: Lam–Leung at the prime 2 | `Converse.vanishing_iff`, `…neg_mem_of_sum_eq_zero` | [LEAN] `ConverseBase.lean` |
+| converse: `p_1..p_w = 0` ⟹ `μ_{2^T}`-invariant (`s = 2^v`) | `Converse.converse` | [LEAN] isolated |
+| **hence `X(0) = C(s/d₀, j/d₀)` exactly, on 2-power domains** | (a)+(b)+converse | **[LEAN]** |
+
+Notes that matter for reading these:
+
+- **The converse is a 2-power statement and cannot be generalized.** It holds iff
+  `s` is a prime power or squarefree with two primes, and is **false** otherwise —
+  counterexample at `s = 30`, where `M = {ζ⁰,ζ¹,ζ¹⁰,ζ¹⁶,ζ²⁰}` is a `μ₃`-coset
+  together with a *disjoint* `μ₂`-coset: `p₁ = 0` but `M` is invariant under no
+  subgroup. Predicted from the mechanism (`μ_p`- and `μ_q`-cosets can be disjoint
+  exactly when `μ_p·μ_q ≠ μ_s`), then verified on 15 values of `s` with no
+  mispredictions. So `s = 2^v` being a prime power is not a convenience — it is
+  what makes the statement true.
+- Mathlib has **no** Lam–Leung and no theory of vanishing sums of roots of unity
+  (confirmed by search), so `ConverseBase` is built from
+  `cyclotomic_eq_minpoly_rat` / `degree_cyclotomic` / `minpoly.dvd`.
+- Non-vacuity of `converse` checked by instantiation at `s = 4`, `M = {1,−1}`,
+  `ζ = i` (`experiments/converse_lean_nonvacuity.lean`) — the hypotheses are
+  satisfiable and the conclusion is not trivially true.
+- **This does not touch (K).** It pins the *condensate*; at `w = Θ(s)` the
+  condensate is `O(1)` and the open question is entirely the gas. See
+  `condensate_findings.md` §4–5 for why that reduction is circular to test by
+  measurement.
+
+Also from this session, previously unlisted:
+
+| Object | Lean (`Proxigap/…`) | Status |
+|---|---|---|
+| Interior bound via Fourier inversion (`Ŝ(ξ) = e_m`) | `interior_fiber_bound`, `…_choose` | [LEAN] isolated |
+
+## Ledger drift (2026-07-20)
+
+**This ledger is incomplete.** 28 of the 49 modules in `Proxigap/` are not listed
+anywhere in it, including work from parallel sessions (`Char0Assembly`,
+`Char0Count`, `Char0Fibre`, `CharZeroTriples`, `CosetVanishing`, `CurveDecoding`,
+`CurveDichotomy`, `D3Assembly`, `DiagonalCount`, `EnergySumset`, `FibreCount`,
+`Interleaving`, `KKH`, `ListToMCA`, `ParameterCard`, `Protocol`, `ProximityGap`,
+`SelfInversive`, `Attack`, `Basic`, `Bracket`, `Challenges`, `Code`, `Interface`).
+No status is assigned to those here because it has not been verified in this
+session, and the legend's discipline is that **[LEAN] means checked, not
+assumed**. Treat their absence as "unaudited", not as "unproved".
+
 ## Bottom line
 
 Everything on the *reduction* and the *fixed-`w` / base-case* side is machine-checked
-on standard axioms. Everything genuinely hard — the smooth-domain `LineKernel`, the
-quenched max-fiber (V) at `w=Θ(s)`, Layer 2 — is `[OPEN]`, and the analytic inputs
-that bridge to it (Weil, the Halász layer-cake, the geometry's E4/FKM step) are
-`[PAPER]`, not Lean. No Lean theorem in this repo claims the prize, or any bound
-above Johnson on the smooth domain, is settled.
+on standard axioms, and as of 2026-07-20 so is the **condensate** — the `z = 0`
+fiber is now exactly `C(s/d₀, j/d₀)` by theorem rather than by measurement (§E).
+Everything genuinely hard — the smooth-domain `LineKernel`, the quenched max-fiber
+(V) at `w=Θ(s)`, Layer 2 — is `[OPEN]`, and the analytic inputs that bridge to it
+(Weil, the Halász layer-cake, the geometry's E4/FKM step) are `[PAPER]`, not Lean.
+No Lean theorem in this repo claims the prize, or any bound above Johnson on the
+smooth domain, is settled.
+
+**§E does not narrow the open problem.** Pinning the condensate exactly is a
+statement about the *structural* fluid; at `w = Θ(s)` the condensate is `O(1)` and
+`Λ_max` is set entirely by the gas. The gain is that one of the two fluids is now
+certified, not that the gap shrank.
 
 ## Build hygiene notes
 
-- `PowerSumRigidity`, `TiltedDecoupling`, `FiberInjective`, `TwoTierMCA` are now
-  **root-wired** (`Proxigap.lean`): the full build completes at **3053 jobs**
-  within the RAM budget (thread-limited), so every module in this ledger is in the
-  checked import closure — no orphan files. (Newton + Vieta + ℂ are the marginal
-  imports; they fit.)
+- `PowerSumRigidity`, `TiltedDecoupling`, `FiberInjective`, `TwoTierMCA` are
+  **root-wired** (`Proxigap.lean`): that part of the build completes at **3053
+  jobs** within the RAM budget (thread-limited). (Newton + Vieta + ℂ are the
+  marginal imports; they fit.)
+- **Correction (2026-07-20):** the earlier claim that "every module in this ledger
+  is in the checked import closure — no orphan files" no longer holds. The §E
+  modules (`Condensate`, `CondensateCount`, `ConverseBase`, `Converse`,
+  `InteriorBound`) are deliberately **isolated** — each builds and is
+  `#print axioms`-verified standalone, but they are not root-wired, to respect the
+  targeted-import / OOM discipline. Isolation is build hygiene, not a weaker
+  guarantee (see the legend).
 - `lean_definitions_audit.md` records the def-level faithfulness check vs the PDF.
 
 ## Integrity audit (2026-07-19, library-wide)
