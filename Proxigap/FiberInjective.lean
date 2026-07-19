@@ -125,4 +125,41 @@ theorem fiber_sq_sum_eq_collisions {D : Finset F} {m w : ℕ} :
   · rintro ⟨⟨hM, hMz⟩, hM', hM'z⟩
     exact ⟨⟨⟨hM, hM'⟩, hMz.trans hM'z.symm⟩, hMz⟩
 
+/-- The **elementary-symmetric** feature map `E_w^{esym}(M) = (e₁(M),…,e_w(M))`,
+the coordinate change of `Rigidity.Ew` (power sums) via Newton–Girard. -/
+noncomputable def Esym (w : ℕ) (M : Finset F) : Fin w → F :=
+  fun j => M.val.esymm ((j : ℕ) + 1)
+
+/-- **Newton–Girard fiber refinement (char-dependent half).**  When `1,…,w` are
+invertible, equal power-sum feature `E_w(M) = E_w(M')` forces equal
+elementary-symmetric feature `Esym(M) = Esym(M')`.  So the `E_w`-fiber partition
+refines the `Esym`-fiber partition; with the unconditional converse (elementary
+symmetric ⟹ power sums, standard Newton) the two feature maps have **coinciding
+fibers** — i.e. `Λ_max` is the same whether the list face is read through power
+sums or elementary symmetrics, validating `core_object.md`'s use of power sums.
+No cardinality hypothesis: holds for subsets of any size. -/
+theorem Esym_eq_of_Ew_eq {w : ℕ} (hchar : ∀ k : ℕ, 1 ≤ k → k ≤ w → (k : F) ≠ 0)
+    {M M' : Finset F} (h : Rigidity.Ew w M = Rigidity.Ew w M') : Esym w M = Esym w M' := by
+  classical
+  have hpow : ∀ k : ℕ, 1 ≤ k → k ≤ w →
+      (∑ x : ↥M, ((x : F)) ^ k) = ∑ x : ↥M', ((x : F)) ^ k := by
+    intro k hk1 hkw
+    have hjw : k - 1 < w := by omega
+    have eM : (∑ x : ↥M, ((x : F)) ^ k) = Rigidity.Ew w M ⟨k - 1, hjw⟩ := by
+      rw [Finset.sum_coe_sort M (fun a => a ^ k)]
+      simp only [Rigidity.Ew]
+      refine Finset.sum_congr rfl (fun a _ => ?_); congr 1; omega
+    have eM' : (∑ x : ↥M', ((x : F)) ^ k) = Rigidity.Ew w M' ⟨k - 1, hjw⟩ := by
+      rw [Finset.sum_coe_sort M' (fun a => a ^ k)]
+      simp only [Rigidity.Ew]
+      refine Finset.sum_congr rfl (fun a _ => ?_); congr 1; omega
+    rw [eM, eM', h]
+  have hesym := esymm_eq_of_psum_eq_le (fun x : ↥M => (x : F)) (fun x : ↥M' => (x : F))
+    hchar hpow
+  funext j
+  have hj1 : (j : ℕ) + 1 ≤ w := j.isLt
+  have hval := hesym ((j : ℕ) + 1) hj1
+  rw [map_coe_univ_val M, map_coe_univ_val M'] at hval
+  simpa only [Esym] using hval
+
 end Proxigap

@@ -73,6 +73,7 @@ layer-cake and the `p^w` prefactor keep it from the prize.
 | the decoupling `X_z·q^m(1−q)^{s−m} ≤ ρ_tilt` | `TiltedDecoupling.fiberCount_le_of_tiltFiber_le` | [LEAN] root-wired |
 | `m ≤ w ⟹ Λ_max = 1` (MDS/injective corner) | `FiberInjective.card_fiber_le_one` (via `Ew_eq_imp_eq`) | [LEAN] root-wired |
 | **base-case `R_w` control**: fiber second moment `Σ_z X_z² = R_w` (collision count); base value `R_w = C(·,m)` (pure diagonal) for `m ≤ w` | `FiberInjective.fiber_sq_sum_eq_collisions`, `collisions_eq_diagonal` | [LEAN] root-wired — the exact value the geometric `R_w` asymptotics must reduce to |
+| **Newton–Girard control**: power-sum feature ⟹ elementary-symmetric feature (char `> w`); so `E_w` and the `Esym` map have **coinciding fibers** (same `Λ_max`) | `FiberInjective.Esym_eq_of_Ew_eq`, `PowerSumRigidity.esymm_eq_of_psum_eq_le` | [LEAN] root-wired — char-dependent half; converse (`Esym ⟹ E_w`) is unconditional standard Newton. Validates `core_object.md`'s use of power sums |
 | Weil bound `β ≤ w√p` (element-level subgroup sums) | — | **[PAPER]** (mathlib has only `gaussSum`, `\|gaussSum\|=√p`; general Weil–Carlitz–Uchiyama absent) |
 | Halász layer-cake `ρ_tilt ≤ 32/s²` (cos/exp/Markov) | — | **[PAPER]** |
 | the `p^w` prefactor ⟹ **poly only for fixed `w`** | — | scope fact: closes `δ` within `O(1/s)` of capacity only |

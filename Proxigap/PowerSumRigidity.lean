@@ -101,6 +101,40 @@ theorem psum_determines_esymm {σa σb : Type*} [Fintype σa] [Fintype σb] {w :
           Multiset.sum_zero, Multiset.esymm, Multiset.powersetCard_eq_empty k hkb,
           Multiset.map_zero, Multiset.sum_zero]
 
+/-- **Bounded `psum ⟹ esymm` (no cardinality constraint).**  If `1,…,w` are
+invertible and two families have equal power sums up to order `w`, their elementary
+symmetric functions agree up to order `w`.  Unlike `psum_determines_esymm` this
+needs **no** `card = w` hypothesis (it stops at `k ≤ w`), so it applies to
+`m`-subsets of any size — the char-dependent half of the Newton–Girard equivalence
+`(p₁,…,p_w) ↔ (e₁,…,e_w)`. -/
+theorem esymm_eq_of_psum_eq_le {σa σb : Type*} [Fintype σa] [Fintype σb] {w : ℕ}
+    (fa : σa → F) (fb : σb → F)
+    (hchar : ∀ k : ℕ, 1 ≤ k → k ≤ w → (k : F) ≠ 0)
+    (hpsum : ∀ k : ℕ, 1 ≤ k → k ≤ w → (∑ i, (fa i) ^ k) = ∑ i, (fb i) ^ k) :
+    ∀ k, k ≤ w →
+      (Multiset.map fa univ.val).esymm k = (Multiset.map fb univ.val).esymm k := by
+  classical
+  intro k
+  induction k using Nat.strong_induction_on with
+  | _ k ih =>
+    intro hk
+    rcases Nat.lt_or_ge k 1 with hk0 | hk1
+    · have : k = 0 := by omega
+      subst this
+      simp [Multiset.esymm, Multiset.powersetCard_zero_left]
+    · have hrhs : (∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            (-1 : F) ^ a.1 * (Multiset.map fa univ.val).esymm a.1 * (∑ i, (fa i) ^ a.2))
+          = ∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            (-1 : F) ^ a.1 * (Multiset.map fb univ.val).esymm a.1 * (∑ i, (fb i) ^ a.2) := by
+        refine Finset.sum_congr rfl (fun a ha => ?_)
+        simp only [mem_filter, Finset.mem_antidiagonal] at ha
+        obtain ⟨hsum, hlt⟩ := ha
+        rw [ih a.1 hlt (by omega), hpsum a.2 (by omega) (by omega)]
+      have hmul : (k : F) * (Multiset.map fa univ.val).esymm k
+          = (k : F) * (Multiset.map fb univ.val).esymm k := by
+        rw [newton_multiset fa k, newton_multiset fb k, hrhs]
+      exact mul_left_cancel₀ (hchar k hk1 hk) hmul
+
 /-- **General-`w` diagonal-exactness: `w` power sums determine `w` points.**  In a
 field where `1,…,w` are invertible (char `0` or `> w`), two `w`-point families with
 equal power sums `∑ᵢ (fa i)ᵏ = ∑ᵢ (fb i)ᵏ` for all `1 ≤ k ≤ w` are equal as
