@@ -120,6 +120,9 @@ more accurately is not progress against it. The honest position:
   (`= k` for `i < k`) and confirmed at `k = 2, 3`, but **`Swan_∞` is not
   determined at all**, so there is no `C₀` for these sheaves, and irreducibility /
   `G_geom` / distinctness / determinant are untouched.
+  *(Updated: `Swan` now derived — `C₀ = k²`, and it is harmless because
+  `k ≤ w < κ` wherever (V) has content and `16^κ(2κ)!` absorbs `k^{2κ}`. The
+  blocker is now only `H²_c = 0`.)*
 - `r ≥ 3`: open. Needs either a fibration of the `(r−1)`-dimensional base into
   curves with uniformity in the fibration parameter, or higher-dimensional
   machinery (Katz *Sommes exponentielles*, Fouvry–Katz stratification), or the

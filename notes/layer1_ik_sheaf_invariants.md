@@ -125,13 +125,31 @@ breaks at `0` are `≤ i/(k−i)`, so
 At `(i,k) = (1,2)` this is `C₀ = 4` with prefactor `1`, reproducing the `w = 2`
 value. ✓
 
-**But `k` is not bounded.** On an `r = 2` stratum of support `{i,k}` we have
-`k ≤ w`, and in the prize band `w = Θ(n)`. So `C₀ = k²` can be `Θ(n²)`, and
-`C(κ) ≤ n^{4κ}` is **not** of the form `C^κ·poly(n)` with `C` absolute — which is
-what (V) requires. The `r = 2` strata are curve problems, but their constants
-degrade with the support height. **This is a genuine obstruction to the `w > 2`
-programme that was not visible before**, and it is separate from the `r ≥ 3`
-difficulty.
+> **RETRACTED 2026-07-20, same day.** This subsection originally concluded that
+> `C₀ = k²` is *"a genuine obstruction to the `w > 2` programme that was not
+> visible before."* **That is wrong**, and the error was comparing `C₀ = k²`
+> against the number `16` instead of comparing `k^{2κ}` against the assembler's
+> actual denominator `16^κ(2κ)!`.
+
+`k` is indeed unbounded — on an `r = 2` stratum of support `{i,k}`, `k ≤ w`, and
+`w = Θ(n)` in the prize band. But that does not matter, for a reason already in
+the corpus:
+
+**Newton triviality** (`fold_moment_recursion.md` §11.1, a theorem): if `w ≥ κ`
+and `p > κ` then `R_κ = D(κ,n)` exactly, since `p_1..p_κ` determine `e_1..e_κ` by
+Newton, hence the multiset. **So all of (V)'s content lives strictly at `κ > w`.**
+
+On an `r = 2` stratum, `k ≤ w < κ`. And by Stirling,
+
+    k^{2κ} ≤ 16^κ (2κ)!   ⟺   k ≲ 8κ/e ≈ 2.94 κ,
+
+so `k < κ` clears it with a factor `≈ 2.94^{2κ}` to spare (checked numerically for
+`κ = 3 … 80`: log-slack `10.7 … 178.2`). **The Halász assembler's own factorial
+denominators absorb `C₀ = k²` throughout the regime where (V) has content.**
+
+So `C₀ = k²` is *not* an obstruction. What remains blocking for `(i,k) ≠ (1,2)`
+is the `H²_c = 0` package — and there the `(2,3)` monodromy signal (§2) is the
+real worry, not the constant.
 
 ## 3. What is NOT established — the honest ledger
 
@@ -151,11 +169,13 @@ reconstructing the local FT from memory — my from-memory attempts gave
 it. The lesson is narrow and worth keeping: *local Fourier transform slope rules
 are not reconstructible from one calibration point; cite them.*
 
-**What remains blocking.** `C₀ = k²` is now derived, but it is **not absolute**
-(§2b), and the whole count is conditional on `H²_c = 0`, which needs the
-irreducibility / `G_geom` / distinctness / determinant package — none of which is
-established for `(i,k) ≠ (1,2)`. So the reduction of
-`layer1_axis_and_sparsity.md` §2 remains a reduction.
+**What remains blocking.** `C₀ = k²` is derived and, per §2b's retraction,
+**harmless** — the assembler's `16^κ(2κ)!` absorbs it wherever (V) has content
+(`κ > w ≥ k`). The blocker is now solely the `H²_c = 0` package —
+irreducibility / `G_geom ⊇ SL_r` / distinctness / determinant — none established
+for `(i,k) ≠ (1,2)`, with `(2,3)`'s `m₆ ≈ 5` pointing *against* big monodromy.
+So the reduction of `layer1_axis_and_sparsity.md` §2 remains a reduction, but for
+a different reason than I gave this morning.
 
 ## 4. Method note — the same failure, fourth time
 
