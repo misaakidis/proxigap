@@ -83,6 +83,22 @@ remainder of A2′ is the **moment assembly**: the balanced character-tuple sum
 of twelve Gauss-sum monomials must exhibit √-cancellation — (V) restated in
 the Jacobi calculus, now over an explicit finite alphabet with digit-sum
 valuations.
+**ASSEMBLY LAYER STRUCTURED (2026-07-19, `notes/moment_assembly_w2.md` +
+`experiments/moment_assembly_w2.py`):** exact identity
+`F₃^dense = ⟨C3_J, C3_{J'}⟩/(p²(p−1)⁴)` with `C3_J` the triple Mellin
+convolution of kernel spectra [THM, verified 3 ways to 1e−13]. Corollaries:
+paired classes are NORMS (exp 3 structural; `C_paired = √(p−1)` exactly,
+measured to 3 digits); Cauchy–Schwarz is the exponent-3 barrier; **(V) at
+k=3 ⇔ distinct twisted convolution spectra are near-orthogonal (`√(p−1)`
+below C–S)** — the final form, inside Katz's Mellin-convolution framework
+(closes the loop with the FKM joint-independence formulation). Measured:
+all non-paired `C ≤ 3` at `p ≤ 4093`, dominant classes flat, degenerate
+strata ≤ 5%, no common phase direction; the one upward-sloping class is
+recovery-from-deep-cancellation (same class the r=2 test flagged), still
+`C < 1`. NEXT candidates: sweep #15 (joint Gauss/Jacobi angle
+equidistribution, Mellin-convolution decorrelation); or the classical
+sub-case `d=4, j ∈ {0,2}` (quartic/Jacobsthal evaluations) as the first
+provable non-paired class.
 
 **GATE RESULT (sweep #14, audited, 2026-07-19): partially built.** The
 single-sum p-adic layer exists — Blache–Férard–Zhu (MRL 15, arXiv:0706.2340)
