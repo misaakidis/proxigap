@@ -23,6 +23,7 @@ of (K)'s faces) · `open_problem.md` (self-contained statement) ·
 | 4 | Char-0 fiber over `0` is exactly `C(s/d₀, j/d₀)` | **[Lean]** (1+2+3) |
 | 4b | 𝔽_p fiber `X(0) ≥ C(s/d₀, j/d₀)` | **[Lean]** (1+2) |
 | 4c | 𝔽_p fiber `X(0) = C(s/d₀, j/d₀)` (`p`-independent) | **[measured]** at small λ; *false* in general — see `(32,6,2)` |
+| 4d | `X(0) = ∑_{e\|gcd(j,s)} T(s/e, j/e, ⌊w/e⌋)` — stabiliser recursion | **[proved + verified]** `notes/zero_fiber_recursion.md`; 4c is its "all `e ≤ w` strata empty" case |
 | 5 | Condensate = locators `f(X) = h(X^d)` = pullbacks along the FRI fold | **[proved]** trivial restatement |
 | 6 | At fixed `w`, gas tracks the annealed prediction (0.96–1.07) | **[measured]** |
 | 7 | At fixed `j`, gas max stays below the condensate, gap widens | **[measured]**, pre-registered |
