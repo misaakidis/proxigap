@@ -162,11 +162,18 @@ because three of them nearly became reported results.
 | 5 | third moment shows a heavy tail (+5.88σ) | **artifact** — null ignored the disjointness/matching correlation forced by collision separation |
 | 6 | moment ladder = tail suppression bearing on ℓ^∞ | **deflated** — collision separation alone predicts (1−P)^{C(r,2)} and matches |
 | 7 | null orbit count = cells/s | **off** by 0.25–1.4% (Burnside); orbits are stratified by z₁ = 0 |
+| 8 | "§1's `X(0) = C(s/d₀,j/d₀)` is now machine-checked" | **overclaim** — the converse is char-0, so it pins the *condensate*; over 𝔽_p only `X(0) ≥ …` is proved. Equality needs "no gas at z=0", which is **false in general** — the `(32,6,2)` row of the very run that produced the formula shows condensate `0` vs `X(0)` `64`/`32`. Propagated into 7 docs before being caught |
 
 Surviving, and the reason to trust them: the condensate formula (§1–2, exact and
 p-independent across primes and scales) and the scaling test (§4, pre-registered
 prediction matched to three digits). Both are direct counts; neither depends on a
-null model, which is where every error above originated.
+null model, which is where errors #1–#7 originated.
+
+#8 is a different failure mode and worth separating: not a bad null, but a
+**quantifier/setting slip** — char-0 structure silently read as the 𝔽_p count.
+Same shape as #3. The tell was present in the data the whole time (`(32,6,2)`
+prints `NO`), so the lesson is narrower and sharper: *when a run prints a row
+that contradicts the headline, that row is the result.*
 
 **Lesson.** Every one of #4–#7 came from an analytically-derived error bar. The
 one measurement that never broke is the one with no null in it. Build the null by
