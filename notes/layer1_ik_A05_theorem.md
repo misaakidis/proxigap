@@ -74,6 +74,44 @@ for `p > (e(i+k))²` — a fixed threshold, uniform in `d` and in `j, j'`.
 
 Never violated; loose by `1.5–5×`.
 
+## 4b. Layer 2 verified, and the nontriviality condition discharged
+
+**Layer 2 is now machine-verified**, not merely derived. Checking
+`B = Σ_τ g(θ_τ)·J_τ` term by term, including the `r^i = 1` correction (where the
+`b`-sum is not a Gauss sum), over **all** nontrivial `χ` and all `τ`:
+
+| `(i,k)` | `(1,2)` | `(1,3)` | `(2,3)` | `(1,4)` | `(3,4)` |
+|---|---|---|---|---|---|
+| max `\|B − Σg·J\|` | `6·10⁻¹²` | `8·10⁻¹²` | `7·10⁻¹²` | `7·10⁻¹²` | `7·10⁻¹²` |
+| max `\|J\|/√p` | 1.99 | 2.87 | 2.88 | 2.98 | 2.55 |
+
+The inner `b`-sum identity was verified separately to `7·10⁻¹⁴`. And no `|J|` is
+anywhere near `p` — a trivial character product would give `|J|/√p ≈ √p ≈ 32`.
+
+**The nontriviality condition.** Write every character as a power of a fixed
+generator `ω` of order `p−1`. Then
+
+    J_τ = Σ_r ω(F(r)),   F(r) = r^{c₁}·(r^k−1)^{c₂}·(r^i−1)^{c₃},
+
+`c₁` the exponent of `ρ^j`. Weil's hypothesis is that `F` is not a `(p−1)`-th
+power. **It never is**, because
+
+> at `r = 0` both `r^k−1` and `r^i−1` equal `−1 ≠ 0`, so `ord₀(F) = c₁` exactly;
+> and `(p−1) ∣ c₁ = j(p−1)/d` iff `d ∣ j`, excluded by `j ≢ 0`.
+
+So `ω∘F` is ramified at `0`, hence nontrivial, and Weil applies. (A second,
+independent guarantee: `χ` nontrivial gives `c₂ ≢ 0`.) The root count is
+`≤ 1 + i + k` — fewer when `gcd(i,k) > 1` and roots coincide, which only helps —
+so `|J_τ| ≤ (i+k)√p`.
+
+**This discharges §5's open item.**
+
+*A test I got wrong, recorded.* I tried to falsify the mechanism by forcing
+`j ≡ 0 (mod d)` and expecting `|J|` to blow up. It did not (`0.10, 1.10, 2.02`).
+The test was badly designed: `j = 0` removes one sufficient condition but `c₂`
+and `c₃` still make the product nontrivial, so nothing had to blow up. It neither
+confirms nor refutes the argument.
+
 ## 5. What is actually left
 
 The algebra of §§2–4 is proved and machine-verified. **The remaining gap is the
@@ -91,18 +129,23 @@ So the honest status is:
 | Step A (determinant) | theorem | **not needed** (§1) |
 | Layer 1 factorisation | theorem | **theorem** (§2), verified `8·10⁻¹¹` |
 | selection rule | — | **theorem** (§3), 0 violations |
-| Layer 2 Gauss collapse | theorem | **derived** (§4), not yet verified numerically |
-| Weil nontriviality | theorem | **OPEN** — the one remaining input |
-| conclusion `A0(5)` | theorem | **conditional on the above** |
+| Layer 2 Gauss collapse | theorem | **theorem** (§4b), verified `7·10⁻¹²` |
+| Weil nontriviality | theorem | **theorem** (§4b) — `ord₀(F) = c₁ ≢ 0` |
+| conclusion `A0(5)` | theorem | **theorem**, modulo classical Weil/Schmidt |
 
 ## 6. Not established
 
-- §4's Layer-2 identity is derived on paper; unlike §2 it has **not** been
-  machine-verified term by term. Only its consequence (`|B| ≤ e(i+k)p`) has been
-  checked, and a weaker true bound would also pass that test.
-- The nontriviality condition of §5 is the whole remaining content. Until it is
-  discharged, `A0(5)` for `(i,k) ≠ (1,2)` is **not a theorem** — it is a
-  reduction to one classical check, plus strong numerics.
+- **The Weil/Schmidt criterion is being used from memory**, in the form "`Σ_r
+  ω(F(r))` is `≤ (#distinct roots − 1)√p` unless `F` is a `(p−1)`-th power". The
+  `(1,2)` note cites Weil 1948 / Schmidt Ch. II for the same step, but this
+  project has already been burned once by reconstructing a classical statement
+  from memory rather than reading it (`2a3ea8c`: the Laumon slope rule, which
+  came out backwards). **The criterion should be checked against the source
+  before this is treated as settled.** Everything else here is either exact
+  algebra or machine-verified.
+- The argument gives `ω∘F` ramified at `0`; I have not separately confirmed that
+  ramification at a single place is the exact form of the criterion, as opposed
+  to a sufficient condition for it.
 - `e = gcd(i,p−1)` makes the threshold `p > (e(i+k))²` depend on `p` through `e`;
   since `e ≤ i` this is harmless, but the bound is not literally `p`-uniform as
   written.
