@@ -45,16 +45,20 @@ abbrev Elt (h : ℕ) := Fin h × Bool
 def tri6 {α : Type*} (x : Fin 6 → α) : Multiset α :=
   {x 0, x 1, x 2, x 3, x 4, x 5}
 
-/-- The multiset of three antipodal pairs named by `y`. -/
+/-- The multiset of three antipodal pairs named by `y`: the three "upper" items
+together with the three "lower" ones.  Grouping by `Bool` rather than
+interleaving costs nothing and makes the fibre computation in
+`Proxigap/Char0Fibre.lean` land directly on `Multiset.replicate`. -/
 def pairMultiset {h : ℕ} (y : Fin 3 → Fin h) : Multiset (Elt h) :=
-  {(y 0, true), (y 0, false), (y 1, true), (y 1, false), (y 2, true), (y 2, false)}
+  Multiset.map (fun i => (y i, true)) (univ : Finset (Fin 3)).val
+    + Multiset.map (fun i => (y i, false)) (univ : Finset (Fin 3)).val
 
 open scoped Classical in
 /-- **The char-0 count.**  6-tuples whose multiset is a union of three antipodal
 pairs — equivalently, by the antipodal criterion, pairs `(A,B) ∈ μ_s³ × μ_s³`
 with `Σa = Σb` in `ℤ[ζ_s]`. -/
 noncomputable def Balanced (h : ℕ) : Finset (Fin 6 → Elt h) :=
-  univ.filter (fun x => ∃ y : Fin 3 → Fin h, tri6 x = pairMultiset y)
+  univ.filter (fun x => ∃ y : Fin 3 → Fin h, triN x = pairMultiset y)
 
 /-- The closed form, subtraction-free. -/
 def E_closed (s : ℕ) : ℕ := 15 * s ^ 3 + 40 * s

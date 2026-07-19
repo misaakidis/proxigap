@@ -120,7 +120,32 @@ hypothesis — exactly the position `D₃` was in this morning before
 
 `Proxigap/FibreCount.lean` now also carries the arity-general fibre lemma
 `card_fibreN_injective : Injective a → (fibreN a).card = n!`, which supplies the
-`720` at `n = 6`. The `180` and `20` (repeated-element multisets) remain.
+`720` at `n = 6`.
+
+**All three fibre values are now proved** (`Proxigap/Char0Fibre.lean`):
+
+| type of `y` | fibre | theorem |
+|---|---|---|
+| injective (three distinct pair-types) | `720` | `card_fibre_pairMultiset_injective` |
+| two-equal (one doubled) | `180` | `card_fibre_pairMultiset_two` |
+| constant (one tripled) | `20` | `card_fibre_pairMultiset_const` |
+
+The `180` and `20` are **multinomial**, not factorial (`6!/(2!2!1!1!)` and
+`6!/(3!3!)`), and Mathlib has `Nat.multinomial` but no "orderings of a multiset"
+theorem to cite. Proving that theorem was avoidable: the fibre size depends only
+on the *multiplicity profile*, not on which elements carry it. So
+`card_fibreOver_map` establishes invariance under an embedding of the value type
+(bijection `x ↦ f ∘ x`; surjective because every entry of a tuple in the fibre
+lies in `M.map f`), the two counts are `decide`d once on the smallest type
+carrying the profile — `Bool` (`2⁶ = 64` tuples) and `Bool × Bool` (`4⁶ = 4096`)
+— and transported to `Elt h` for every `h`.
+
+What is still open is therefore no longer a fibre value but the **assembly**,
+the same step `D3Assembly` performs for `D₃`: summing over `Balanced h` and
+splitting by the type of `y`. The wrinkle relative to `D₃` is that the sum runs
+over `y` rather than `x`, so the `6 / 3 / 1` overcount of `y`'s naming the same
+multiset has to be divided out explicitly — which is exactly why the fibre
+values `720 / 180 / 20` enter the hypothesis as `120 / 60 / 20`.
 
 ## 5. Not established
 
