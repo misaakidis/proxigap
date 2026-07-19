@@ -649,6 +649,43 @@ weight-4 formulation, where it may behave differently.
 | concentration is low | **stands** — 11 classes vs a census of order `10²` |
 | non-concentration in general | **`[OPEN]`** — Bang–Zsygmondy untouched |
 
-**Scope**: one prime per level, three levels. The `s = 64` split into 4 classes is
-*inferred* from `4/28` associate pairs matching the arithmetic of four 2-element
-classes; I did not enumerate the classes explicitly.
+**Scope**: one prime per level, three levels. ~~The `s = 64` split into 4 classes
+is *inferred*…~~ — **discharged in §11.5 by explicit union–find enumeration with
+representatives.**
+
+### 11.5 Explicit enumeration — the inference was right
+
+*`experiments/targetE_enumerate_classes.py`. Associate is an equivalence relation
+within a fixed norm (`x₂ | x₁` with equal norms ⟹ the quotient is a unit ⟹
+`x₁ | x₂`; and divisibility composes), so the classes are the connected components
+of the associate graph, computed by union–find rather than inferred from a pair
+count.*
+
+`p = 7937`, `s = 64`, 34 orbits, 8 norm values:
+
+| `\|N\|` | orbits | **classes** | sizes | representative `A_logs / B_logs` |
+|---|---|---|---|---|
+| `31748 = 2²p` | 10 | **1** | `[10]` | `(0,0,37) / (41,46,60)` |
+| `1040334338 = 2p·65537` | 8 | **4** | `[2,2,2,2]` | `(0,2,14)/(5,25,53)`, `(0,2,41)/(43,59,62)`, `(0,7,30)/(25,41,60)`, `(0,16,52)/(9,29,59)` |
+| `15874 = 2p` | 4 | **1** | `[4]` | `(0,16,57) / (11,18,55)` |
+| `63496 = 2³p` | 4 | **1** | `[4]` | `(0,23,55) / (14,41,51)` |
+| `2336051429384` | 2 | **1** | `[2]` | `(0,0,9) / (18,55,60)` |
+| `1597067266` | 2 | **1** | `[2]` | `(0,9,11) / (16,57,60)` |
+| `34089155428352` | 2 | **1** | `[2]` | `(0,19,55) / (23,32,51)` |
+| `521191042` | 2 | **1** | `[2]` | `(0,21,30) / (5,17,46)` |
+| | **34** | **11** | | |
+
+> **The `[2,2,2,2]` split is confirmed by enumeration, not inferred.** `4/28`
+> associate pairs was also consistent with a 3-class plus 2-class plus singletons
+> partition; it is in fact four 2-element classes. **Total: 11 associate
+> classes**, as §11.1 revised.
+
+**And §11.2's sharper structure is now exact**, not a norm-level proxy:
+
+> The three resonance-form norms `2p, 2²p, 2³p` carry **18 orbits in exactly 3
+> associate classes** — one class each. **The single class of size 10 alone
+> accounts for 29% of the whole spike.** All 8 remaining classes live in the
+> non-resonance part.
+
+Everything above is now enumerated with explicit representatives; §11.4's scope
+caveat about the inferred split is discharged.
