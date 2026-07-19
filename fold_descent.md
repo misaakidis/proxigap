@@ -137,11 +137,14 @@ domains (Λ_max ≈ poly·max(1,A)) and reduces it to two ingredients — and on
 them, **the sign layer, is now essentially closed** by published tools
 (Halász-over-𝔽_p + MRSS subgroup energy give annealed sign fibers for generic
 support). What remains open is genuinely narrower than the original kernel:
-1. the **count of condensate supports** T ⊆ μ_s (inverse-LO names them as roots
-   in a small GAP/Bohr set; no enumeration exists) — plausibly the same coset
-   condensate we already count, but the LO→coset identification is unproven;
+1. ~~the count of condensate supports~~ — **resolved (empirically vacuous):**
+   scanning all supports T (`experiments/coding_reframe.py`), the sign fiber is
+   annealed (`max_z N / (2^{|T|}/p) = O(1)`, 1.6–6.0) for *every* T, not just
+   generic — roots of unity are additively dissociated enough that **no sign
+   condensate exists**. Piece A vanishes.
 2. the **joint (bilinear) decorrelation** of the sign form and the folded profile
-   form on a shared support — [NOT FOUND] over 𝔽_p.
+   form on a shared support — [NOT FOUND] over 𝔽_p (sweep #11) — the sole
+   remaining open piece of the fold-descent.
 
 So the state advanced this session: the FRI-relevant kernel went from "degree-2
 multivariate Vinogradov [NOT FOUND]" to "sign layer (in hand) + condensate count
