@@ -1,12 +1,32 @@
 # Layer 2: how to approach it
 
+> ## ⚠ SUPERSEDED IN PART — read `layer2_route_D_audit.md` first
+>
+> Route D (§6) was executed and **falsified two of this note's claims**:
+>
+> 1. **§1's "`√d`" is wrong.** The gap is **one factor of `d`** (`d^5 → d^{4−δ}`,
+>    `prove_B2_assemble.md` §2/§6.2). `√d` was my invention, unsourced.
+> 2. **§6's route C — the "highest-value action" — is Door A, already
+>    `[REFUTED]`** as circular in `prove_B2_assemble.md` §3.1–3.2, §7. The
+>    resonant kernel is supported on matched cosets, so `NP` **is** untwisted
+>    Vinogradov on `μ_s`. **Withdrawn.**
+> 3. §3's route-A refutation is **correct but a rediscovery** of §3.1, not a new
+>    closure. Downgraded.
+> 4. §5's `−1 ∈ ker ρ` dichotomy **stands** (different statistic from `R_3`).
+> 5. The reformulation in §2 **stands** and is the note's durable content.
+>
+> **Layer 2 does not dissolve under audit**: `KEY = |NP|/(d^4p^{7/2})` shows no
+> decay across `d = 6…40` on the prize diagonal. Live routes are the corpus's
+> (`live_routes_B2.md`), not this note's.
+
 *2026-07-19. Written in response to "then suggest how to approach Layer 2".
 Layer 1's dependency list is empty (`M1_gap62_fkm_source_read.md` §11,
 `A0_is_katz_tiep_family.md` §7.4bis — both now cited, not derived). Layer 2 is
 the program's only open mathematics.*
 
-**Headline: the natural first route is refuted by measurement, and the
-refutation reframes the outreach ask into something much more specific.**
+**Headline (as revised): the twist/coset Fourier duality (§2) is exact and is the
+durable result; the routes it suggested (§6) were wrong, and the audit that
+killed them is `layer2_route_D_audit.md`.**
 
 ---
 
@@ -16,7 +36,9 @@ Layer 1 bounds each twist class `T_j(t) = Σ_a ρ^j(a)ψ(a + ta²)` individually
 with square-root cancellation, via FKM. Layer 2 needs the `2κ`-th moment
 assembled from those classes to hold **uniformly in `κ`** — the corpus's
 "`κ`-uniform mixing". The accounting says the shortfall between what Layer 1
-gives tuple-wise and what (V) needs is a factor **`√d`**.
+gives tuple-wise and what (V) needs is **one factor of `d`** (`|NP| ≤ Bd^5p^{7/2}`
+by triangle; B2_assemble needs `≪ d^{4−δ}p^{7/2}`). *[Corrected — this section
+originally said `√d`, which was unsourced. See `layer2_route_D_audit.md` §D1.]*
 
 ## 2. The reformulation (verified, and it is the useful new fact)
 
@@ -57,8 +79,13 @@ supplies the missing `√d`. Test
 `ratio` is **flat in `d`** (0.89–0.96 at `κ=2` across `d = 4…25`) where the route
 requires it to fall like `d^{−1/2}`. Not a near miss — no trend at all.
 
-> **Coset averaging supplies nothing.** The `√d` does not come from summing over
-> `m`. Route A is closed.
+> **Coset averaging supplies nothing.** Route A is closed.
+
+*Note added after D1.* Route A was framed against the wrong target (`√d` rather
+than one factor of `d`). **The refutation survives the correction a fortiori**:
+`ratio` is flat in `d`, so coset averaging supplies no power of `d` at all —
+neither `d^{1/2}` nor `d^1`. And per D3, §3.1 of `prove_B2_assemble.md` explains
+why: the cosets are scaling-equivalent, each carrying the same `R_3` as `μ_s`.
 
 **Regime check** (per `fold_moment_recursion.md` §12.2's taxonomy — the pre-flight
 I now owe every claim):
@@ -111,7 +138,16 @@ Two things worth recording:
 
 ## 6. Where to go next, ranked
 
-### C (recommended first). Reframe the outreach ask as joint equidistribution of the coset-sum vector
+### ~~C (recommended first)~~ **WITHDRAWN — this is Door A, already `[REFUTED]`**
+
+> **Do not pursue.** `prove_B2_assemble.md` §3.1 proves the resonant kernel is
+> supported on matched cosets and degenerates there to a pure counting weight
+> `d^5`; §3.2 concludes the route is circular; §7 records it as `[REFUTED]`.
+> Asking for the joint law of the coset-sum vector *is* asking for Vinogradov on
+> `μ_s`. Retained below only as a record of the error. See
+> `layer2_route_D_audit.md` §D2.
+
+#### ~~Reframe the outreach ask as joint equidistribution of the coset-sum vector~~
 
 Since the `√d` is not in the `m`-average (§3), it must be in how the `d` coset
 sums **co-vary as `t` runs**. The object is the vector
@@ -140,7 +176,9 @@ with their `Σj ≡ 0` selection rule, is a well-posed Katz-style question.
 > law factorizes. Route A's flat `ratio ≈ 1` is weak evidence that it nearly
 > does — which would mean the `√d` is genuinely absent and §D applies.
 
-### D (cheap, and it may dissolve the problem). Audit whether `√d` is actually required
+### ~~D~~ **DONE — see `layer2_route_D_audit.md`. It did not dissolve the problem.**
+
+#### ~~Audit whether the shortfall is actually required~~
 
 Route A's refutation has a second reading: perhaps the coset sums really are
 "independent to leading order", the moments really are `≈ M_base`, and **the
