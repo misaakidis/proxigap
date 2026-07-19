@@ -199,3 +199,60 @@ its regime, refuted outside it (as the two-fluid law demands); (iv) two
 protocol lessons: the statistic must be tower-recursive, and regime-awareness
 (A ≲ 1) is part of the claim. Next: M1 write-up (assembly), and a
 tower-depth-2 detector re-run at a v₂-rich condensate-dominated shape.
+
+## RESULTS, iteration 4 (2026-07-19, `tower_detector.py`) — the depth-collapse theorem
+
+Predictions Z1–Z4 in-file; run at n=24, m=8, k=6, p ∈ {577 (A=2.2), 1249
+(A=0.47, v₂=5)}.
+
+- **Z1 FAIL (honest):** at p=1249 the argmax fiber does NOT revert to (0,0):
+  it is 22 at the *mixed-sector* z=(585,1) (X₀ stays 15; best quarter-z 20).
+  The structured sectors (quarter/mixed) out-count the even sector at both
+  primes. The "argmax = X₀" picture is even-sector-specific.
+- **Z2/Z3 PASS, in exact form — and the mechanism is a THEOREM, not a
+  statistic.** Every fiber word — even (z=0), quarter (p₂=0), mixed
+  ((585,1)) — has depth-2 fold variance **exactly 0.0000** across independent
+  challenge paths (γ₁,γ₂), at both primes; random and pencil words are
+  strictly positive (0.007–0.022). Z4 PASS: means separate nothing
+  (D₁ ∈ [0.67,0.74], D₂ ≈ 0.665 for all); the discriminator is the exact
+  zero.
+
+**Depth-collapse theorem [elementary; proof one paragraph].** Let
+`f = −S_z + c` with `S_z = x^m − e₁x^{m−1} + e₂x^{m−2}` and `c ∈ RS_k`
+(k = m−2) — i.e. any word in a degree-≤m polynomial coset, which by the
+locator correspondence includes every extremal fiber word of every sector.
+One fold sends the high part to `−y^{m/2} + (γ₁e₁−e₂)y^{m/2−1}`; a second
+fold sends it to `−u^{m/4} + t·u^{m/4−1}` with `t = γ₂(γ₁e₁−e₂)`. Whenever
+`m/4 − 1 < k₂` (the level-2 code degree — true at the FRI-consistent rate),
+the `t`-term lies IN the level-2 code, so
+`dist(fold²_{γ₁,γ₂}(f), RS^{(2)})` is **independent of (γ₁,γ₂)** —
+depth-⌈log₂(w+1)⌉ fold variance is exactly zero for the entire deg-≤m coset
+family, sector-blind. Generic words have positive variance. (General w:
+collapse depth ⌈log₂(w+1)⌉.)
+
+**Protocol consequence (M2, upgraded).** The verifier's queries already open
+`f(x), f(−x)`; from opened antipodal pairs it can evaluate the fold at ANY
+challenge of its own choosing at the queried positions — so the variance
+statistic across a few self-chosen (γ₁,γ₂) paths is computable **locally and
+for free**. The detector: flag committed words whose sampled twice-folded
+agreement pattern is challenge-independent. By the theorem this catches every
+deg-≤m-coset word (= the entire known extremal family, all sectors); by
+iteration-3/4 measurement generic words are strictly variance-positive. The
+refined visibility conjecture (M3) becomes: `Λ(f) ≫ poly·max(1,A)` forces `f`
+(near) a deg-≤m polynomial coset, hence depth-collapse-visible.
+
+## M1 skeleton (the gas-half theorem — assembly targets)
+
+Statement to write out: *for committed `f` with persistent sector
+`Z_c = {y : f_o(y)=0, f_e(y)=c(y)}` bounded by `θn/2` for every level-down
+codeword `c`, the per-round bad-challenge fraction is
+`≤ L_J·(n/2)/((t−θn/2)·q)`,* via: (a) the pointwise trichotomy (Lean:
+`curve_dichotomy` / B1) — each position is sporadic (≤1 challenge) or
+persistent; (b) `Σ_γ agr(fold_γ f, c) ≤ q|Z_c| + n/2` by summing; (c) the
+level-down list `L_J` Johnson-bounded below Johnson radius (Lean). The
+complementary wing: if `|Z(f_o)| > (1−θ)n/2` the word is near-even and the
+round is a benign domain-halving (proximity transfers to `f_e` one level
+down — needs a short transfer lemma [DERIV]). The residual is the moderate-
+`|Z|` middle band = the known kernel (DIRECTION STEP 1/2), now sandwiched
+between two proven wings AND covered by the depth-collapse detector above
+when the word is coset-structured. All pieces named; write-up is assembly.
