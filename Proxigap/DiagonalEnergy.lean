@@ -170,4 +170,23 @@ theorem card_momentPairs (h2 : (2 : F) ≠ 0) (G : Finset F) :
     exact hce
   omega
 
+/-- The load-bearing consequence in the form the tilted-Halász level-set estimate
+`#{ξ : |P(ξ)| ≥ τ} ≤ p²·R₂/τ⁴` consumes: `R₂(G) ≤ 2|G|²`, with **no accidental
+excess** over the diagonal. -/
+theorem card_momentPairs_le (h2 : (2 : F) ≠ 0) (G : Finset F) :
+    (momentPairs G).card ≤ 2 * (G.card * G.card) := by
+  rw [card_momentPairs h2]; omega
+
+/-- Specialization to the smooth-domain field `ZMod p` (`p` prime, `p ≠ 2`): for
+any `G ⊆ 𝔽_p` — in particular the smooth domain `G = μ_s` — the moment-curve
+energy is exactly `2|G|² − |G|`, i.e. `R₂ = 2s² − s`.  A per-field, machine-checked
+certificate of the diagonal-exactness underlying the fixed-`w` list bound. -/
+theorem card_momentPairs_zmod {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) (G : Finset (ZMod p)) :
+    (momentPairs G).card = 2 * (G.card * G.card) - G.card := by
+  refine card_momentPairs ?_ G
+  intro h
+  have h' : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
+  rw [ZMod.natCast_eq_zero_iff] at h'
+  exact hp ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp h')
+
 end Proxigap
