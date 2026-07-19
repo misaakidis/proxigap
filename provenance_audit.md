@@ -123,6 +123,38 @@ hypothesis (`LineKernel`, and the `β`-bound in the interior theorem).
 
 ---
 
+## 0.6. Disambiguation: the two `R_k = D_k + N_k` (notation collision, NOT a retraction)
+
+*Recorded 2026-07-20 after a review flagged an apparent contradiction. There is
+none — but the collision is a live trap, so it is written down here.*
+
+The corpus contains **two different quantities** both written `R_k`, both modelled
+as `D_k + N_k`, with **opposite verdicts**:
+
+| | fold / direction-(b) | monodromy / (V) |
+|---|---|---|
+| object | `R_k(w=1, μ_n)`, via `Σ_{v∈𝔽_p}\|Σ_{a∈μ_n}e_p(va)\|^{2k} = p·R_k(1,μ_n)` | `R_k = p^{-2}Σ_ξ\|P(ξ)\|^{2k} = #{(a,b)∈μ_s^{2k} : Σa_i=Σb_i, Σa_i²=Σb_i²}` |
+| **w** | **1** (a single power sum) | **2** (the moment curve `(a,a²)`) |
+| where | `notes/fold_moment_recursion.md` §13 | `monodromy_w2_problem.md:139`, `properties_of_V.md:7` |
+| verdict | **`D+N` retracted as a model** — under-predicts `R` by up to 4.6× | **`R_k = D_k+N_k` to ~1%** — [MEASURED], stands |
+
+So self-review item #4 (`notes/session_review_2026-07-20.md`, "`R ≈ D + N` —
+false, off by 4.6×") retracts the **w=1 fold** model *only*. It does **not**
+retract the w=2 (V) claim, and `STATE.md`/`properties_of_V.md`/
+`monodromy_w2_problem.md` are not carrying a stale result.
+
+**The substantive caveat that does carry across.** The retraction's mechanism is
+dimension-agnostic Cauchy–Schwarz: `R = Σ_z F(z)² ≥ (Σ_z F)²/p^w = N`, with
+equality only when the fibers are *uniform*. So `D+N` is structurally a
+**lower-bound shape**, never automatically a model, at any `w`. At `w=1` the
+subgroup's power-sum fibers are conspicuously non-uniform and the model fails by
+4.6×. The w=2 (V) measurement says the fibers *are* essentially uniform there —
+which is precisely the surprising "structured code = random code" (Katz) content
+of (V), not a routine fit. Anyone reasoning "`D+N` models `R`" generically will
+be wrong; the w=2 tightness is a claim that has to be earned each time.
+
+---
+
 ## 1. The anchor: the two grand challenges (680, re-read from PDF)
 
 Independently re-read from `2026-680.pdf`, p. 4–5 and Def 4.3, to confirm the
