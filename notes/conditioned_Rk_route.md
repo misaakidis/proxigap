@@ -55,6 +55,12 @@ something stronger; the expansion above generates `G` at many `(η,ξ)` and the
 bookkeeping of which moments appear is not done. Until that is checked, "it is
 an induction" is a **plausible reading, not a proved structure.**
 
+> ✅ **RESOLVED — see §7.** The bookkeeping is verified (decisive check passes).
+> "Only `w=2` objects appear" is **confirmed**. But the reading
+> *"seed ⟹ all `w=2^j`"* is **wrong**: the `W`s appear in **products at
+> correlated frequencies**, not as the plain moment `R_κ(2,μ_n)`. §7 gives the
+> corrected structure.
+
 ## 3. The one genuine relaxation this route buys
 
 The `t=0` term of `p^{-2}Σ_t|P(t)|^{2κ}` is the annealed `n^{2κ}/p²`; the rest
@@ -122,3 +128,96 @@ attempts — but with a materially weaker requirement.
 3. Outreach (sweep #18 §Expert contacts): the constant-factor framing is a much
    more answerable question to put to **Shkredov / Shparlinski / Kerr** than the
    original conditioned-energy ask.
+
+---
+
+## 7. Bookkeeping VERIFIED — and it corrects §2
+
+*Script: `../experiments/induction_bookkeeping.py`. All three checks pass,
+including the decisive one.*
+
+### 7.1 The expansion, fully
+
+    R_k(ρ) = (4^k/p) Σ_ξ C_ξ(ρ)^{2k},        C_ξ = Σ_{i=1}^{2κ} cos(2πξρ_i/p)
+    C_ξ = A_ξ(c) + A_ξ(c'),                   A_ξ(c) = Σ_i f_ξ(c_i),  f_ξ(c)=cos(2πξ·r(c)/p)
+    Σ_{Sol} A_ξ(c)^j A_ξ(c')^{2k−j} = p^{−1} Σ_η Φ_j(η,ξ)·Φ_{2k−j}(−η,ξ)
+    Φ_j(η,ξ) = Σ_{c∈μ_h^κ} e_p(η Σc_i)·A_ξ(c)^j   — a polynomial in the local sum
+    L(η,ξ,m) = Σ_{c∈μ_h} e_p(ηc)·f_ξ(c)^m
+
+### 7.2 Two identities, both exact
+
+> **(I) FREE COMPLETION AT EVERY `m`.** `cos` is even, so `cos^m` is even for
+> **all** `m` (odd `m` included); `e_p(ηr²)` is even too. Hence the summand is
+> `r → −r` invariant and the half-sum over representatives completes:
+>
+> `L(η,ξ,m) = ½ Σ_{r∈μ_n} e_p(ηr²)·cos^m(2πξr/p)`
+>
+> **I1 CONFIRMED**, max error `8.9·10⁻¹⁶` over all `η, ξ` and `m = 0..5`.
+> This generalises round 12's `cos²` observation to every power.
+
+> **(II) ONLY `w=2` OBJECTS.** Expanding `cos^m`:
+>
+> `L(η,ξ,m) = 2^{−(m+1)} Σ_l binom(m,l)·W(η, (m−2l)ξ)`,
+> `W(η,ν) := Σ_{r∈μ_n} e_p(ηr² + νr)`
+>
+> **I2 CONFIRMED**, max error `1.5·10⁻¹⁵`. **No higher-degree phase ever
+> appears, at any `m`.**
+
+> **(III) THE CHAIN.** `Σ_{Sol} R_k(ρ)` by brute force `= 576`; by the character
+> chain `= 576.000000` (imag `−5.7·10⁻¹⁴`). **I3 CONFIRMED — decisive.**
+
+### 7.3 The refinement that corrects §2
+
+§2 read this as *"seed ⟹ all `w = 2^j`"*, on the grounds that the moments of `W`
+are `R_κ(2,μ_n)`. **That reading is wrong.** Within a single term of the
+expansion:
+
+- **`η` is shared** by all factors (one constraint frequency);
+- **every `ν` is an integer multiple of the same `ξ`**, `ν = jξ` with `|j| ≤ 2k`.
+
+So the error is a **sums-of-products object in `W` at correlated frequencies**,
+not the free moment `Σ_t|P(t)|^{2κ} = R_κ(2,μ_n)`. **You cannot simply plug in
+the seed.**
+
+### 7.4 What it *is* — and why that is good news anyway
+
+Products of `W(η, j_iξ)` summed over `ξ` is exactly the **FKM sums-of-products**
+shape: `W(η,·)` is the additive Fourier transform of `r ↦ e_p(ηr²)·1_{μ_n}(r)`,
+i.e. a trace function, and we sum a product of its scalings over `ξ`.
+
+**FKM Prop. 1.1 is the matching tool, and the corpus has already established it
+as a verbatim fit elsewhere** (handoff §2.1/§4.3: "arbitrary tuples of different
+sheaves with conductor-only constants — our per-class sums verbatim").
+
+**Unchecked**: FKM-type results need the factors pairwise non-isomorphic. Here
+all shifts pass through the origin (`ν = j_iξ`, `b_i = 0`), differing only by
+scaling — so the sheaves `K(j_i x)` are Kummer-type pullbacks and **may coincide
+for related `j`**. Whether Prop. 1.1's hypotheses hold for *this* family is the
+next thing to check, and I am flagging it rather than assuming it.
+
+### 7.5 One genuinely encouraging structural point
+
+- **`η = 0`** contributes the **unconstrained** average — precisely the term
+  MRSS/HBK already control.
+- **`η ≠ 0`** is the correction, and there the **quadratic phase is present**.
+
+So the correction is *not* the degenerate Gauss-period sum `Σ_{r∈μ_n}e_p(νr)`
+that stalled round 12 — it is a genuine `w=2` mixed sum, which is exactly the
+object Layer 1's machinery was built for.
+
+### 7.6 Corrected status
+
+| step | status |
+|---|---|
+| free completion at every `m` | **[THEOREM]**, verified `8.9e−16` |
+| only `w=2` objects `W(η,ν)` appear | **[THEOREM]**, verified `1.5e−15` |
+| full chain reproduces `Σ_{Sol}R_k` | **[VERIFIED]**, exact |
+| "seed ⟹ all `w=2^j`" | **REFUTED** — products, not moments (§7.3) |
+| error is an FKM sums-of-products object | **[DERIV]** |
+| FKM Prop. 1.1 hypotheses hold here | **[OPEN]** — possible sheaf coincidences |
+| `η≠0` correction carries the quadratic phase | **[DERIV]** — not the round-12 degenerate case |
+
+**Next**: check whether the sheaves `K(j_i x)`, `j_i ∈ {−2k,…,2k}`, are pairwise
+non-isomorphic for the `η≠0` family. If yes, FKM Prop. 1.1 applies and the
+conditioned-`R_k` lemma follows with conductor-only constants. If no, identify
+the coincidences — they are a finite, explicit list.
