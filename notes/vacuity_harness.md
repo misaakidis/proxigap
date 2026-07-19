@@ -70,3 +70,53 @@ as a fact about object `Y` (`N_j` vs `𝓕_j`; char-0 vs 𝔽_p; Sol-total vs
 Sol-non-diagonal). That failure mode needs a different discipline: **name the
 object at the point of computation, not at the point of write-up.** Not
 mechanised here, and I do not currently see how to mechanise it.
+
+---
+
+## Appendix: mechanical scan of the 250 existing scripts
+
+Delegated to a Haiku subagent with a strictly mechanical brief (five patterns,
+each requiring `file:line` + concrete evidence; no mathematical judgment; no file
+modification). **Every claim was then verified independently.** The verification
+mattered:
+
+| pattern | agent | verified truth |
+|---|---|---|
+| A composite in a prime list | 0 | **0 ✓** (checked every `PRIMES`-named list with `isprime`) |
+| B always-true guard | 0 | **0 ✓** (the 3 greps are *documentation of* the bug, not instances) |
+| C suppressed empty rows | 0 | **✗ WRONG — 6 real hits** |
+| D infeasible enumeration | 0 | **0 ✓** for literal arguments (variable-argument cases uncovered by either scan) |
+| E conclusion that cannot fail | 7 | real, but ≥1 misfiled path (`notes/` for a file in `experiments/`) |
+
+### The pattern-C hits the scan missed
+
+    experiments/converse_condensate_verify.py:37   if A or B:
+    experiments/zero_fiber_recursion.py:54         if o or pr:
+    experiments/fold_moment_recursion6.py:238      if rows:
+    experiments/fold_moment_recursion7.py:242      if rows:
+    experiments/fold_moment_recursion15.py:209     if rows:
+    experiments/delta_N_exact.py:142               if rows:
+
+The first is the canonical instance, **quoted verbatim in the agent's own brief**,
+and it was still missed.
+
+**The four `if rows:` hits are in the `δ_N` line** (`d808fdd`, rounds 15–16 and
+the exact enumeration). That is the same row-suppression shape, in the evidence
+base whose §20.1 already records a tautology class, and whose `δ_N` points I
+separately found to be 2-of-4 vacuous (`delta_N_char_attempt.md` §4). Worth the
+other track's attention: a suppressed row there is invisible in exactly the
+regime where `δ_N` carries no information.
+
+### On the delegation
+
+Net roughly break-even, and only positive *because* it was verified. The agent
+confirmed three zeros correctly — genuine value, since those were 250-file
+arithmetic checks I'd otherwise have run myself — but missed the pattern with the
+most instances, including its own worked example. Verification cost four tool
+calls, comparable to doing the scan directly.
+
+**Lesson for future delegation here:** a subagent reporting *zero hits* is itself
+a check that cannot fail, and must be treated exactly like a vacuous measurement
+— independently reproduced, not accepted. The brief's "a false positive costs
+more than a miss" instruction plausibly encouraged the under-reporting; for
+recall-critical scans the incentive should be reversed.
