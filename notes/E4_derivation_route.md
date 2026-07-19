@@ -1,0 +1,111 @@
+# E4: the determinant model, reduced to ONE local-Fourier computation
+
+*2026-07-20. Both reviewers named E4 as Layer 1's linchpin — `a0_closures.md`'s
+C1 and C2 both open "By E4…" while E4 itself is `[MEASURED exact; DERIV via
+stationary phase — to be written]`. This note does not write E4, but it
+**decomposes it into three steps, verifies two of them exactly, and reduces the
+third to a single citable local-FT statement.***
+
+## The claim (A0(3) / E4)
+
+    det 𝓕_j = c_j · L_{χ_(j)}(t) ⊗ L_{ψ(−1/4t)}
+
+with the wild factor **`j`-independent** — which is what makes it cancel
+`κ`-vs-`κ` and yields the selection rule.
+
+## The decomposition
+
+### (a) Completing the square — EXACT, elementary
+
+`a + ta² = t(a + 1/2t)² − 1/4t`; substituting `b = a + 1/2t` then `b = u/2t`:
+
+> **`T_j(t) = ψ(−1/4t) · ρ^{−j}(2t) · M_j(1/4t)`,
+> where `M_j(v) = Σ_u ρ^j(u−1)·ψ(v u²)`.**
+
+**Verified exactly**: `max|LHS − RHS| ≤ 2.5·10⁻¹⁴` over all `t` and `j = 1..4`
+at `(p,d) = (41,8), (73,8), (97,16), (193,8)`.
+
+Sheaf-theoretically, with `𝓜_j` the sheaf of trace `M_j`:
+
+    𝓕_j ≅ L_{ψ(−1/4t)} ⊗ L_{ρ^{−j}(2t)} ⊗ [v ↦ 1/4t]^* 𝓜_j.
+
+### (b) The determinant of `𝓜_j` — the one step that needs citing
+
+Taking determinants of (a) (rank 2, so the rank-1 factors square):
+
+    det 𝓕_j = L_{ψ(−1/2t)} ⊗ L_{ρ^{−2j}(2t)} ⊗ (det 𝓜_j)(1/4t).           (★)
+
+For (★) to produce A0(3)'s `ψ(−1/4t)`, we need **`det 𝓜_j` to have wild part
+exactly `ψ(+v)`** — then `ψ(−1/2t)·ψ(+1/4t) = ψ(−1/4t)`. ✓
+
+> **VERIFIED**: computing `det 𝓜_j = (M² + M⁽²⁾)/2` over `𝔽_{p²}`, the residue
+> `det·ψ(−αv)` is multiplicative-constant **only** for `α = +1`:
+>
+> | `p,d` | `ψ(+v)` | `ψ(−v)` | `ψ(+v/2)` | none |
+> |---|---|---|---|---|
+> | 41,8 | **0.0000** | 1.2604 | 1.3875 | 1.4628 |
+> | 73,8 | **0.0000** | 1.5522 | 1.5901 | 1.0104 |
+> | 97,16 | **0.0000** | 0.9331 | 1.6289 | 0.5006 |
+>
+> (purity `‖det|−p‖ ≤ 7·10⁻¹³` throughout).
+
+**Why this is the natural home of "stationary phase".** By §1 of
+`specialist_review_layer1.md`, `𝓜_j = FT_ψ(𝓝_j)` with
+`𝓝_j = [2]_*L_{ρ^j(x−1)}` — rank 2, **tame**, singular exactly at `w ∈ {0,1,∞}`
+(the `w=1` singularity coming from `x=1`, where `x−1` vanishes; `w=0` from the
+ramification of `[2]`).
+
+Laumon's local Fourier transform / stationary phase says the wild part of
+`FT_ψ(𝓝)` at `∞` is assembled from the **finite** singularities of `𝓝`, a
+singularity at `w = a` contributing `ψ(a·v)`. Here that predicts
+`ψ(1·v) = ψ(v)` from `w = 1` — **exactly what is measured** — with `w = 0`
+contributing nothing wild (`a = 0`).
+
+> **E4 reduces to: the local Fourier transform of `[2]_*L_{ρ^j(x−1)}` at its
+> `w = 1` singularity contributes `ψ(v)` to the determinant, with multiplicity
+> one.** That is a single standard local computation (Laumon, *Transformation de
+> Fourier*, §2; or Katz, *ESDE* §7), not a `κ`- or `d`-dependent estimate.
+
+### (c) Bookkeeping — EXACT
+
+Substituting (b) into (★): `det 𝓕_j = ψ(−1/4t) ⊗ (Kummer in t)`. **Independently
+confirmed** in `specialist_review_layer1.md` §6.1: testing `det 𝓕_j·ψ(−α/t)` for
+multiplicative-constancy gives spread **exactly 0.0000** at `α = −1/4`, versus
+1.13–1.41 for `−1/2`, `+1/4`, and no-wild.
+
+## Why the wild factor is `j`-independent
+
+Immediate from the decomposition: `j` enters (a) **only** through
+`ρ^{−j}(2t)` — a *tame* Kummer factor — and through `𝓜_j`'s tame part. The wild
+`ψ(−1/4t)` in (★) comes from the `ψ(−1/2t)` of the square-completion and the
+`ψ(+1/4t)` of `det 𝓜_j`, **neither of which sees `j`**: the square-completion
+constant `−1/4t` is independent of the character, and `𝓜_j`'s wild part comes
+from the *location* `w = 1` of the singularity, which is `ρ^j`-independent.
+
+> **This is the structural reason for the `j`-independence the corpus observed
+> and relies on** — it is not a coincidence of the measurement.
+
+## Status
+
+| step | status |
+|---|---|
+| (a) square-completion identity | **[THEOREM]**, elementary; verified `2.5·10⁻¹⁴` |
+| (b) `det 𝓜_j` wild part `= ψ(+v)` | **[MEASURED exact]**; reduces to one local-FT computation |
+| (c) bookkeeping ⟹ A0(3) | **[THEOREM]** given (a),(b); independently confirmed |
+| `j`-independence of the wild factor | **[DERIV]** — structural, from (a)+(b) |
+
+**What remains of E4 is step (b), and only its `w = 1` local contribution.**
+That is a bounded, standard, citable computation — materially smaller than "a
+stationary-phase derivation, to be written", and it now sits in a chain whose
+other two links are exact.
+
+**Recommended for the write-up**: present E4 as (a)+(b)+(c) rather than as a
+single stationary-phase computation. The square-completion makes the
+`j`-independence transparent, which is the property Layer 1 actually consumes.
+
+**Caveat.** I have not performed the local-FT computation in (b); I have
+verified its *conclusion* numerically at four `(p,d)` and identified the standard
+result that should supply it. Given this session's record — three of four of my
+specialist inferences were wrong while every computation held — **treat (b)'s
+attribution to Laumon stationary phase as a pointer to check, not a citation to
+trust.**
