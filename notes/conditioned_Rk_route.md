@@ -299,3 +299,110 @@ Corrected observed maxima of `|cross|/(p·n)` in tier 2: `0.581` (`p=257`),
 Prop. 1.1 on the family `{K(j x)}_{1≤|j|≤2k}` with the conductor bookkeeping,
 and confirm the resulting bound is strong enough for `θ < 1` (§3–4). That is
 the same "write-up, no new math" character as handoff M1.
+
+---
+
+## 9. FKM assembly with conductor bookkeeping — and §8 must be RETRACTED
+
+*Scripts: `../experiments/fkm_conductor_check.py` plus the deployed-field check.
+This is the assembly step, and it does **not** go through unconditionally.*
+
+### 9.1 First correction: I misstated the hypothesis
+
+§8.3 concluded *"FKM Prop. 1.1's distinctness hypothesis holds."* **Prop. 1.1
+has no distinctness hypothesis.** Verbatim (`lit_sweep16_validation_fkm_fit.md`):
+
+> *If `H²_c(𝔸¹ × 𝔽̄_p, ⊗_i 𝓕_i ⊗ D(𝓖)) = 0` then `|Σ_x K_1⋯K_k·conj(M)| ≤ C√p`,
+> where `C` depends only on `k` and on the conductors.*
+
+The hypothesis is **`H²_c` vanishing** — equivalently, the tensor has no trivial
+quotient. Pairwise non-isomorphism is a *route* to that (via Goursat–Kolchin),
+not the thing itself. **I conflated a sufficient ingredient with the hypothesis.**
+
+### 9.2 The conductor bookkeeping — this part is fine
+
+Measured `max_ν |W(η,ν)| / √n` across `p ∈ {257, 769, 3329}` and `n = 8…256`:
+
+| n | 8 | 16 | 32 | 64 | 128 | 256 |
+|---|---|---|---|---|---|---|
+| p=3329 | 2.79 | 3.17 | 3.33 | 3.13 | 2.72 | 2.75 |
+
+**Essentially constant ≈ 2–3.3, uniformly in `n` and `p`.** So `W` enjoys
+square-root cancellation *in `n`*, and `K := W/√n` is a genuinely **bounded**
+trace function — the right weight-0 normalisation, with `Σ_ν|W|² = p·n` exact.
+Good: the family is not obviously high-rank.
+
+### 9.3 …but the FKM *conclusion* fails in tier 2
+
+FKM's conclusion, in this normalisation, is `|Σ_ν K(ν)·conj(K(jν))| ≤ C√p`. The
+closed form (§8.1) gives, in tier 2, exactly `p·|G|/n`. Since `G` is a Gauss
+period over `μ_{n/2}` with typical size `≈ √n`:
+
+    p·|G|/n ≈ p/√n ≈ p^{3/4}  at boundary shape,   versus  √p = p^{1/2}.
+
+**Fails by ≈ `p^{1/4}`.** It fails robustly: saving it would need `|G| ≤ Cn/√p`,
+i.e. `|G| = O(1)` at boundary — but `G` is a sum of `~n` roots of unity of
+typical size `p^{1/4}`.
+
+> **So `H²_c ≠ 0` in tier 2.** The tensor *does* acquire a trivial quotient when
+> `λ = j₁/j₂ ∈ μ_n` — the subgroup symmetry is exactly that quotient.
+
+Consistency check (**F2**): the **full-group** analogue
+`V(η,ν) = Σ_{r∈𝔽_p^*}e_p(ηr²+νr)` gives `C = 0.90, 1.07, 0.97, 1.02` across
+`p = 73…4289` — bounded, textbook FKM behaviour. **The subgroup is the culprit,
+not the quadratic phase.**
+
+### 9.4 Retractions
+
+- **§8.3 RETRACTED.** "Factors pairwise non-isomorphic ⟹ FKM's hypothesis
+  holds" — the implication is false; the hypothesis is `H²_c` vanishing, which
+  fails in tier 2 *despite* non-isomorphism.
+- **§8.4 RETRACTED.** I called the exceptional-prime worry "dissolved". **It was
+  the right worry.** Tier 2 is exactly where the assembly breaks, and it is
+  governed precisely by the exceptional-prime condition.
+
+The §8 mathematics (three tiers, exact orthogonality in tier 3, `|G| < n`) all
+stands. Only the *verdict drawn from it* was wrong.
+
+### 9.5 What the assembly actually yields: a per-field criterion
+
+> **Assembly condition.** For a given `(p, n, k)`, FKM Prop. 1.1 applies to
+> `{K(jx)}_{1≤|j|≤2k}` provided **no ratio `j₁/j₂` with `1 ≤ j₁ < j₂ ≤ 2k`
+> lies in `μ_n \ {±1}`** — equivalently `ord_p(j₁/j₂) ∤ n`. Then every pair is
+> tier 3 (exactly orthogonal) and the bound holds with `C = C(k)`.
+
+Decidable by finite computation. At deployed fields (`j ≤ 12`):
+
+| field | n=2¹⁶ | n=2²⁰ | n=2²⁴ |
+|---|---|---|---|
+| **KoalaBear** | ✅ none | ✅ none | ❌ `(8,9)` |
+| **BabyBear** | ✅ none | ✅ none | ✅ none |
+| **Goldilocks** | ❌ `(1,8)` | ❌ `(1,8)` | ❌ `(1,8)` |
+
+**Goldilocks fails at every size** because `8 ∈ μ_n` (its `2`-adic structure
+puts small powers of 2 in the subgroup). **BabyBear is clean throughout.**
+**KoalaBear is clean to `n = 2²⁰` and fails at `2²⁴`.**
+
+That is exactly the per-field-certificate architecture the corpus already uses
+for admissibility and gas-emptiness — and it has real teeth: it separates
+Goldilocks from BabyBear on a structural ground, not a numerical one.
+
+### 9.6 Status
+
+| step | status |
+|---|---|
+| Prop. 1.1's hypothesis is `H²_c` vanishing | **[FACT-L]** — §8 misstated it |
+| `K = W/√n` bounded (`max|W| ≈ 3√n`) | **[MEASURED]**, uniform in `n, p` |
+| tier 3 ⟹ exactly orthogonal | **[THEOREM]** (§8) |
+| tier 2 ⟹ FKM conclusion fails by `p^{1/4}` | **[DERIV + MEASURED]** |
+| full-group analogue obeys FKM | **[MEASURED]**, `C ≈ 1` |
+| assembly under the tier-3 criterion | **[DERIV]** — modulo the `H²_c`/Goursat step |
+| the `H²_c` vanishing proof itself | **[OPEN]** — same obligation as Layer 1 |
+| conditioned-`R_k` lemma | **[OPEN]**, now per-field conditional |
+
+**Net.** The assembly does not close the lemma unconditionally, and my §8
+verdict was wrong. What it *does* produce is a **decidable per-field criterion**
+under which the FKM route is available, plus the observation that the residual
+`H²_c`-vanishing obligation is *the same one Layer 1 already carries* — so this
+route converges on the corpus's existing open statement rather than adding a new
+one.
