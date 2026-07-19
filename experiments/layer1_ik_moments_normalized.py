@@ -85,7 +85,7 @@ def boot(K, reps=400, seed=0):
     return np.percentile(acc, 2.5, axis=0), np.percentile(acc, 97.5, axis=0)
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and __import__("sys").argv[-1] != "rank":
     CASES = [
         ("(1,2) CALIB SU(2)", 1, 2, [1009, 2017, 4093, 8089]),
         ("(1,3) CALIB SU(3)", 1, 3, [1009, 2017, 4093, 8089]),
@@ -112,3 +112,58 @@ if __name__ == "__main__":
             if abs(rz[1] - r[1]) > 0.01:
                 print(f"{'  (t≠0)':>7}{'':>23}   ||{rz[0]:>9.3f}{rz[1]:>9.3f}{rz[2]:>9.2f}")
         print()
+
+
+# ---------------------------------------------------------------------------
+# Rank at k >= 4 -- the ledger's remaining open item in this table.
+#
+# `rank = k` is derived for i < k and confirmed only at k = 2,3; the note's
+# (1,4) row is flagged "inconsistent" from two primes (m8 = 27.6 / 21.1).
+# m8 separates rank 3 (22.9) from rank >=4 (24.0) by only 4%.  m10 separates
+# them by 17% -- 102.1 vs 119.6 -- so it is the statistic to use.  Targets from
+# Haar simulation, not from the note.
+# ---------------------------------------------------------------------------
+
+def ratios10(K):
+    m = [np.mean(K ** (2 * r)) for r in (1, 2, 3, 4, 5)]
+    return m, (m[1] / m[0] ** 2, m[2] / m[0] ** 3, m[3] / m[0] ** 4, m[4] / m[0] ** 5)
+
+
+def boot10(K, reps=300, seed=0):
+    rng = np.random.default_rng(seed)
+    n = len(K)
+    acc = [ratios10(K[rng.integers(0, n, n)])[1] for _ in range(reps)]
+    acc = np.array(acc)
+    return np.percentile(acc, 2.5, axis=0), np.percentile(acc, 97.5, axis=0)
+
+
+def isprime(n):
+    if n < 2:
+        return False
+    d = 2
+    while d * d <= n:
+        if n % d == 0:
+            return False
+        d += 1
+    return True
+
+
+def rank_run():
+    print("\nRANK at k >= 4.  targets (Haar):  m8/m2^4 = 22.9 [r=3] / 24.0 [r>=4]")
+    print("                                 m10/m2^5 = 102.1 [r=3] / 119.6 [r>=4]\n")
+    PRIMES = [p for p in (1009, 2017, 4093, 8089, 12277, 16381) if isprime(p) and p % 4 == 1]
+    for (i, k, tag) in [(1, 2, "rank 2 CALIB"), (1, 3, "rank 3 CALIB"),
+                        (1, 4, "rank 4?  THE OPEN ITEM"), (1, 5, "rank 5?")]:
+        print(f"=== (i,k) = ({i},{k})   {tag} ===")
+        print(f"{'p':>7}{'m2':>8}{'m8/m2^4':>10}{'m10/m2^5':>11}   95% CI on m10/m2^5")
+        for p in PRIMES:
+            K = traces(p, 4, 1, i, k)
+            m, r = ratios10(K)
+            lo, hi = boot10(K)
+            print(f"{p:>7}{m[0]:>8.3f}{r[2]:>10.2f}{r[3]:>11.1f}   [{lo[3]:.0f}, {hi[3]:.0f}]",
+                  flush=True)
+        print()
+
+
+if __name__ == "__main__" and __import__("sys").argv[-1] == "rank":
+    rank_run()
