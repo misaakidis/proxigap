@@ -82,8 +82,14 @@ Restricting to `s = 2^v` (`experiments/targetE_growth.py`, prize window
 > **`max_p excess ≍ 4.5·s²` at power-of-two `s`** — stable across an 8× range,
 > hence `max_p excess = Θ(s²) = o(s³)`. **Target E holds.**
 
-Contrast the non-power-of-two `s` from `targetE_excess.md`, where `max/s²` is
-both larger and *growing*: `s=36`: 13.3, `s=44`: 15.8, `s=52`: 14.7, `s=60`: 8.0.
+~~Contrast the non-power-of-two `s`, where `max/s²` is both larger and
+*growing*: `s=36`: 13.3, `s=44`: 15.8, `s=52`: 14.7, `s=60`: 8.0.~~
+**CORRECTED — that was cherry-picked** (`why_powers_of_two.md` §5). Those are the
+bad cases; the `odd(s)=7` family gives `3.86, 3.86, 4.50, 5.79`, comparable to
+the powers of two, and `s = 56` is *below* every power of two. The honest
+contrast is **stability, not minimality**: `s = 2^v` is moderate and predictable
+(`2.25 – 5.20` across `s = 16…256`), while general `s` ranges `0.00` (`s=12`) to
+`41.62` (`s=96`). The prize-regime measurement itself is unaffected.
 
 **Sampling check.** A `max` over few samples is biased low, so the favourable
 direction of this result demanded a check. Running-max as a function of sample
@@ -146,4 +152,4 @@ term now measured rather than assumed.**
 | `max_p excess ≍ 4.5 s²` at `s = 2^v` | **[MEASURED]** 5 values; `s=128` full window |
 | Target E in the prize regime | **[PLAUSIBLE]** — was `[QUESTIONED]` |
 | B2_assemble for general `s` | **[QUESTIONED]** — unchanged |
-| why `2^v` is better behaved | **[OPEN]** |
+| why `2^v` is better behaved | **[OPEN]** — `why_powers_of_two.md`: char-0 side explained by FRI⟺Lam–Leung `[THM]`; the mod-`p` side is **not**, and the odd-part mechanism is **refuted** |
