@@ -84,6 +84,24 @@ big monodromy, which is what the `r = 2` programme wants, not against it.
 - `(3,4)` remains unresolved: `m₆/m₂³ = 6.11, 6.03, 5.61` at `p = 1009, 2017,
   4093`, consistent with `r ≥ 3` but not sharp. Its `p = 2017` row has
   `m₂ = 1.121`, an outlier I have not explained.
-- Nothing here touches the **other** obstruction from `2a3ea8c`, which is the
-  binding one: `C_0 = k²` is not absolute when `k ≤ w = Θ(n)`. That is
-  independent of whether monodromy is big.
+## 7. What this actually unblocks — corrected
+
+My first write-up closed by saying this "does not touch the binding obstruction,
+`C₀ = k²` not being absolute". **That was stale when written.** `fc8d388`
+(01:45, thirteen minutes earlier) had already *retracted* that obstruction: the
+assembler's `16^κ(2κ)!` absorbs `k^{2κ}` wherever (V) has content, since
+`κ > w ≥ k`. I cited a retracted claim because I read `2a3ea8c` and not the
+commit that superseded it — the third time in two days I have acted on a
+document without checking whether the tree moved past it.
+
+With `C₀` retracted, `layer1_ik_sheaf_invariants.md` states the blocker for
+`(i,k) ≠ (1,2)` is **solely** the `H²_c = 0` package — irreducibility,
+`G_geom ⊇ SL_r`, distinctness, determinant — *"with `(2,3)`'s `m₆ ≈ 5` pointing
+against big monodromy"*. That clause is exactly what §5 refutes.
+
+So the correct reading is stronger than I first gave: this does not merely
+reopen a side route. It removes the only piece of **negative evidence** against
+the sole remaining blocker. The four inputs stay unproved — that is unchanged —
+but nothing now points against them. Corrected in place at four locations in
+`layer1_ik_sheaf_invariants.md` (§2 reading, §2b closing line, ledger row,
+final conclusion).

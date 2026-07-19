@@ -66,11 +66,19 @@ the `SU(r)` values apply only if `G_geom` is the full `SL_r`. Re-read that way:
 
 - `(1,2)`: `m₆ → 5`, `m₄ → 2` — consistent with rank 2 and `G_geom = SL₂`. ✓ (known)
 - `(1,3)`: `m₆ → 5.96`, `m₈ → 22.5` — consistent with rank 3 and `G_geom = SL₃`. ✓
-- **`(2,3)`: rank is 3, but `m₆ = 4.98 / 4.79` — the `SU(2)` value, *below* the
+- ~~**`(2,3)`: rank is 3, but `m₆ = 4.98 / 4.79` — the `SU(2)` value, *below* the
   `SU(3)` value 6, and *decreasing* in `p`.** This is not a rank read-off; it is
   evidence that **`G_geom ⊊ SL₃` for `(i,k) = (2,3)`** — i.e. the A2-analogue
-  (big monodromy) may genuinely FAIL off `i = 1`. Not established, but it is the
-  natural reading and it is the opposite of what the `r = 2` programme needs.
+  (big monodromy) may genuinely FAIL off `i = 1`.~~
+  > **REFUTED 2026-07-20** — `notes/layer1_ik_moments_recheck.md`. Two errors.
+  > (i) Only two primes: from `p = 4093` the raw `m₆` is `5.90, 6.50, 6.07`, not
+  > `≈ 5`, and not decreasing. (ii) Unnormalised: this row has `m₂ = 0.934`
+  > against `(1,3)`'s `0.997`, and `m₂ → 1`, so the deficit is finite-`p`. The
+  > rank-*independent* check `m₄/m₂² = 2` fails raw (`1.76`) and passes
+  > normalised (`2.02`), which is what says to read ratios. Scale-invariant
+  > `m₆/m₂³` at `p = 4093, 8089, 12277` is `6.50, 6.09, 5.75`, every CI
+  > **excluding 5**. `(2,3)` is *consistent* with big monodromy, not against it.
+  > (This does not prove `G_geom = SL₃`; it removes the evidence against.)
 - `(1,4)`, `(1,5)`, `(3,4)`, `(2,5)`: unresolved at these sample sizes;
   `(1,4)` gives contradictory values at two primes.
 
@@ -149,8 +157,10 @@ so `k < κ` clears it with a factor `≈ 2.94^{2κ}` to spare (checked numerical
 denominators absorb `C₀ = k²` throughout the regime where (V) has content.**
 
 So `C₀ = k²` is *not* an obstruction. What remains blocking for `(i,k) ≠ (1,2)`
-is the `H²_c = 0` package — and there the `(2,3)` monodromy signal (§2) is the
-real worry, not the constant.
+is the `H²_c = 0` package. ~~and there the `(2,3)` monodromy signal (§2) is the
+real worry~~ — **corrected 2026-07-20**: that signal is refuted
+(`layer1_ik_moments_recheck.md`), so the package is blocking because its four
+inputs are *unproved*, not because there is evidence against any of them.
 
 ## 3. What is NOT established — the honest ledger
 
@@ -160,7 +170,7 @@ real worry, not the constant.
 | tameness / singular locus of `𝓕^{(i,k)}` | **not determined** |
 | `Swan_∞`, `Swan_0`, max break | **derived** §2b (Laumon/Katz): `Swan_∞ = 0`, `Swan_0 = i`, break `i/(k−i)` |
 | geometric irreducibility (A0(1) analogue) | consistent, not proved |
-| `G_geom ⊇ SL_r` (A2 analogue) | not attempted — and `(2,3)`'s `m₆ ≈ 5` is *evidence against* it off `i = 1` (§2) |
+| `G_geom ⊇ SL_r` (A2 analogue) | not attempted — ~~and `(2,3)`'s `m₆ ≈ 5` is *evidence against* it off `i = 1`~~; that evidence is **refuted** (`layer1_ik_moments_recheck.md`), `(2,3)` is consistent with big monodromy |
 | no rank-1 twist isomorphism (A0(5) analogue) | not attempted |
 | determinant / selection rule (A0(4) analogue) | not attempted |
 
@@ -174,7 +184,10 @@ are not reconstructible from one calibration point; cite them.*
 **harmless** — the assembler's `16^κ(2κ)!` absorbs it wherever (V) has content
 (`κ > w ≥ k`). The blocker is now solely the `H²_c = 0` package —
 irreducibility / `G_geom ⊇ SL_r` / distinctness / determinant — none established
-for `(i,k) ≠ (1,2)`, with `(2,3)`'s `m₆ ≈ 5` pointing *against* big monodromy.
+for `(i,k) ≠ (1,2)`. ~~with `(2,3)`'s `m₆ ≈ 5` pointing *against* big
+monodromy.~~ **Corrected 2026-07-20**: with more primes and normalised moments
+that signal is gone (`layer1_ik_moments_recheck.md`), so nothing currently points
+against big monodromy off `i = 1` — the four inputs are simply unproved.
 So the reduction of `layer1_axis_and_sparsity.md` §2 remains a reduction, but for
 a different reason than I gave this morning.
 
