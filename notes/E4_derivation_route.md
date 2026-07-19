@@ -272,3 +272,91 @@ at `α = +1`, versus 0.93–1.63 for every alternative).
 
 **This removes "the reference is unobtainable" as an obstacle.** E4 is a
 write-up task with all sources in hand.
+
+---
+
+## Addendum 4: step (b) DERIVED — the local structure at `S = {0,1}`
+
+*With Laumon in hand, the remaining evaluation is elementary. This completes
+E4(b) modulo three standard inputs, all named.*
+
+### The two summands
+
+By Laumon 2.3.3.1(iii), the local monodromy of `𝓜_j = FT_ψ(𝓝_j)` at `∞'` is
+
+    ⊕_{s ∈ S} [ L_{ψ(sv)} ⊗ 𝔉^{(0,∞')}(local structure of 𝓝_j at s) ]   ⊕  (term at x=∞),
+
+with `S = {0, 1}` since `𝓝_j = [2]_*L_{ρ^j(x−1)}` is tame with those finite
+singularities.
+
+**At `s = 1`.** The two preimages under `x ↦ x² = w` are `x = ±1`, and `[2]` is
+**étale** there (`2·1 ≠ 0` for odd `p`), so `𝓝_j` splits locally:
+
+- at `x = +1`: `L_{ρ^j(x−1)}` is tame with Kummer monodromy `ρ^j` — **ramified**;
+- at `x = −1`: lisse — **unramified**, so it contributes **no vanishing cycles**.
+
+Hence the `s=1` summand is `L_{ψ(v)} ⊗ 𝔉^{(0,∞')}(𝓛_{ρ^j})`. Since
+`𝔉^{(0,∞')}` of a **tame rank-1** sheaf is again **tame of rank 1** (equivalently:
+the Fourier transform of a Kummer sheaf is a Kummer sheaf times a Gauss sum,
+`Σ_x χ(x)ψ(xv) = χ̄(v)·g(χ)`), this summand is
+
+> **rank 1, wild, with wild part exactly `L_{ψ(v)}` — Swan 1.**
+
+**At `s = 0`.** Here `L_{ρ^j(x−1)}` is *lisse* (`0−1 = −1 ≠ 0`), but `[2]` is
+**ramified** (branch point). So locally `𝓝_j ≅ [2]_*(𝟙) ≅ 𝟙 ⊕ 𝓛_{χ₂}` up to the
+scalar `ρ^j(−1)`. The `𝟙` part is unramified (no vanishing cycles); the `𝓛_{χ₂}`
+part is tame ramified. So the `s=0` summand is
+`L_{ψ(0·v)} ⊗ 𝔉^{(0,∞')}(𝓛_{χ₂}) = 𝟙 ⊗ (tame rank 1)`:
+
+> **rank 1, TAME — no wild part.**
+
+### The conclusion
+
+Total rank `1 + 1 = 2` ✓ (matching `𝓜_j`'s rank, hence `𝓕_j`'s). Breaks at `∞`
+are `(0, 1)`, so
+
+    det 𝓜_j = (tame) ⊗ (L_{ψ(v)} ⊗ tame) = L_{ψ(v)} ⊗ (tame),
+
+> **`det 𝓜_j` has wild part exactly `ψ(v)`** — which is step (b), and with (a)
+> and (c) gives `det 𝓕_j = L_{ψ(−1/4t)} ⊗ (Kummer)`, i.e. **A0(3)/E4**. ∎
+
+### Why the earlier shortcut failed, explained
+
+Addendum 1's pointwise split failed **for exactly the reason this derivation
+succeeds**: 2.3.3.1(iii) decomposes the **local monodromy at `∞'`**, not the
+trace function at finite `v`. The structure (`rank 1 tame` ⊕ `rank 1 wild`) is
+what determines `det`'s wild part; it does **not** license writing
+`M_j(v) = A(v) + B(v)` in closed form. Both of my numerical findings are
+consistent with this: `det`'s wild part **is** `ψ(v)` (verified), and the
+pointwise split **fails** (verified).
+
+### The three inputs, all named
+
+1. **Laumon Prop. 2.3.3.1(iii)** — the decomposition over finite singularities
+   *(quoted, `refs/laumon_1987_transformation_de_fourier.pdf` p. 161)*;
+2. **`𝔉^{(0,∞')}(tame rank 1) = tame rank 1`** — standard; concretely the Gauss-sum
+   identity `Σ_x χ(x)ψ(xv) = χ̄(v)g(χ)`. *(Laumon §2.4 / Fu for the general local
+   FT; the rank-1 tame case is classical.)*
+3. **The local structure of `𝓝_j` at `w = 0, 1`** — elementary, computed above
+   (étale at `s=1`, branch point at `s=0`, `[2]_*𝟙 ≅ 𝟙 ⊕ 𝓛_{χ₂}`).
+
+### Status of E4, final
+
+| step | status |
+|---|---|
+| (a) square-completion | **[THEOREM]**, exact |
+| (b) `det 𝓜_j` wild part `= ψ(v)` | **[DERIVED]** — Addendum 4; verified numerically at 4 `(p,d)` |
+| (c) bookkeeping ⟹ A0(3) | **[THEOREM]** given (a),(b) |
+| `j`-independence | **[DERIV]**, structural — and now *visible*: `j` enters only the tame Kummer at `x=+1`, never the location `s=1` |
+
+> **E4 is derived, not merely measured.** What a referee would still want: the
+> `𝔉^{(0,∞')}` normalisation checked against Laumon §2.4/Fu (I used the classical
+> Gauss-sum form), and the vanishing-cycle bookkeeping written out. Neither is a
+> gap in the argument — they are the write-up.
+
+**Caveat, given this session's record.** This is *my* derivation from a quoted
+proposition plus elementary local geometry. Three of my four prior specialist
+inferences were wrong. The parts to check hardest: that unramified summands
+contribute no vanishing cycles (used twice), and the `𝔉^{(0,∞')}` rank-1 claim.
+The *conclusion* is independently confirmed numerically, which is why I state it
+as derived rather than conjectural.
