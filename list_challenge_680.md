@@ -159,9 +159,9 @@ number is
   K ≤ Σ_{d | gcd(m,s), d>1} C(s/d, m/d) ≤ d(s)·√C(s, m) ≤ poly(s)·max(1, A),
 
 so the condensate is **provably polynomial**, and its exact count crosses n^c
-precisely where the Karppinen–Kopparty–Hariharan-type counterexamples appear —
-identifying those counterexamples as the coset condensate. (The Vandermonde
-core is Lean-formalized, `choose_sq_le`.)
+precisely where the Krachun–Kazanin–Häböck (KKH, ePrint 2026/782)
+near-capacity counterexamples appear — identifying those counterexamples as the
+coset condensate. (The Vandermonde core is Lean-formalized, `choose_sq_le`.)
 
 **(iii) Max dichotomy.** Splitting z by orbit type, Λ_max = max( symmetric-block
 fibers, generic-block fibers ). The symmetric half is ≤ K + O(A) = poly by (ii).
