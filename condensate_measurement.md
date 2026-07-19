@@ -111,10 +111,15 @@ it can.
 1. **Do not re-run gas statistics for (K).** §6 is the reason; the fence is
    structural, not a matter of more compute.
 2. **The condensate formula is now exact and cheap.** `X(0) = C(s/d₀, j/d₀)` is a
-   closed form with no fitted constant. It is a candidate for Lean: the statement
-   "μ_d-coset unions with d > w have E_w = 0" is elementary (a geometric-series
-   identity per coset), and would machine-check the condensate half of the
-   two-fluid split, complementing `PowerSumRigidity.lean`.
+   closed form with no fitted constant. **Half of it is now Lean** —
+   `Proxigap/Condensate.lean` proves `Ew_eq_zero_of_lt_orderOf`: any `M` stable
+   under multiplication by an element of order `> w` has `E_w(M) = 0`, so the
+   condensate does sit in the fiber over `0` (standard 3 axioms, 0 `sorry`). The
+   proof needs no roots of unity — rescaling permutes `M`, so `S = gⁱ·S` and
+   `(1 − gⁱ)S = 0`. What remains is the **counting** half, "there are exactly
+   `C(s/d, j/d)` such subsets", a coset-space bijection; and the *converse*
+   (these are the only ones — the full Lam–Leung/Sivek classification), which is
+   what would upgrade "⊆ the fiber" to "= the fiber".
 3. **The sharp open statement**, in the form this line leaves it:
    > For w = Θ(s) on the open side, does max over generic z of X_z stay
    > ≤ poly(s)? Equivalently: are the accidental (char-p) power-sum vanishing
