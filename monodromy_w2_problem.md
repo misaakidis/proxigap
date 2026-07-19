@@ -258,12 +258,18 @@ The `k=3` case factors into two layers:
   covariance absent). Layer 2 is genuine mixing, not a classical angle
   pattern.
 
-> **The Layer-2 problem (the current sharpest ask).** Prove quantitative
-> equidistribution — square-root cancellation in the coset size — of the
-> normalized class values `F_3(J;J′)/p^{5/2}` as `(J;J′)` ranges over the
-> selection-rule coset, jointly in the six twist slots. This is a
-> Convolution-and-Equidistribution-type statement about a **fixed** object
-> in the asymptotic `d → ∞`: the growing parameter of the original problem
-> appears only as the **size of the averaging set** — on the *favorable*
-> side of the theory, unlike every previous formulation (where growing `d`
-> meant growing rank and Swan conductor).
+> **The Layer-2 problem (the current sharpest ask — `κ`-uniform form).**
+> Prove quantitative equidistribution — square-root cancellation in the
+> coset size — of the normalized class values `F_κ(J;J′)/p^{κ−1/2}` as
+> `(J;J′)` ranges over the selection-rule coset of `(ℤ/d)^{2κ}`, **jointly
+> in the `2κ` twist slots and uniformly in `κ ≤ O(n)`** (constants `C^κ`
+> admissible). This is a Convolution-and-Equidistribution-type statement
+> about a **fixed** object in the asymptotic `d → ∞`: the growing parameter
+> of the original problem appears only as the **size of the averaging
+> set** — on the *favorable* side of the theory, unlike every previous
+> formulation (where growing `d` meant growing rank and Swan conductor).
+> The `κ = 3` case is the seed; per-class bounds are proved for every `κ`
+> (`notes/layer1_all_k_680.md`) with constants measured `≈ 1.5^κ`, so this
+> single mixing statement **is** the subgroup Vinogradov conjecture (V) at
+> `w = 2` in its entirety — and, through the tilted-Halász assembler, the
+> smooth-domain list bound of ePrint 2026/680 on the `w = 2` slice.
