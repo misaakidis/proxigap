@@ -1,0 +1,294 @@
+# The moment-level fold recursion (direction (b)): first reconnaissance
+
+*2026-07-19/20. Continuing `HANDOFF_2026-07-19.md` §10(b) — the highest-EV
+direction, ranked first there because it is untested, cheap to falsify, and
+attacks the deepest layer (`w`-growth) directly. This note records the exact
+split, three rounds of measurement, and an honest verdict. Scripts:
+`../experiments/fold_moment_recursion{,2,3}.py`.*
+
+**Headline**: the fold split at the moment level is an **exact identity**
+[THEOREM, verified 48/48], the extremal sign-layer configuration is
+**solved in closed form** (`S_max = binom(2κ,κ)` at constant tuples)
+[THEOREM, verified], and that closed form **rules out any pointwise proof
+of the recursion** — it must be proved in aggregate. The aggregate ratio
+itself behaves, tracking a two-regime envelope to three digits.
+
+---
+
+## 1. The split (exact, elementary)
+
+Let `n = 2^v`, `μ_n = ⟨ζ⟩ ⊆ 𝔽_p^*`, fold `a ↦ a²`, which is 2-to-1 onto
+`μ_{n/2} = ⟨η⟩`, `η = ζ²`. Fix representatives `rep(η^j) = ζ^j`,
+`j = 0..n/2−1` (one root per fibre; **no two representatives are
+antipodal**). Every `a ∈ μ_n` is uniquely `a = ε·rep(c)` with `c = a² `,
+`ε = ±1`, so
+
+    μ_n^κ  ≅  μ_{n/2}^κ × {±1}^κ.
+
+Power sums split **by parity of the exponent**, because `ε² = 1`:
+
+| exponent | value | layer |
+|---|---|---|
+| `p_2(a) = Σ a_i²` | `= p_1(c)` | EVEN — power sums of `c` |
+| `p_4(a) = Σ a_i⁴` | `= p_2(c)` | EVEN |
+| `p_1(a) = Σ a_i` | `= Σ ε_i r_i` | ODD — **signed** sums of reps |
+| `p_3(a) = Σ a_i³` | `= Σ ε_i r_i³` | ODD |
+
+(`r_i := rep(c_i)`.) Hence the `w=4` Vinogradov system on `μ_n` splits
+exactly:
+
+> **Split identity.**
+> `R_κ(4, μ_n) = Σ_{(c,c') ∈ Sol₂(μ_{n/2})} S(c,c')`, where
+> `S(c,c') = #{(ε,ε') : Σε_i r_i = Σε'_i r'_i and Σε_i r_i³ = Σε'_i r'_i³}`.
+
+**The even layer is literally the seed** — `w=2` on the halved domain — and
+the odd layer is a signed-sum layer carrying `w/2` conditions. Generally,
+`w → ⌊w/2⌋` on `μ_{n/2}` with `⌈w/2⌉` odd conditions.
+
+*Status*: [THEOREM, elementary]; verified independently (direct enumeration
+of `μ_n^κ` vs fold assembly) on **48/48 rungs**, `κ ∈ {2,3}`, `n ∈ {8,16,32}`,
+6 primes each, both `4→2` and `6→3`. Prediction F1 **CONFIRMED**.
+
+## 2. Why the normalisation is `2^κ` and the recursion is diagonal-free
+
+`diag R_κ(4, μ_n) = κ! n^κ` and `diag R_κ(2, μ_{n/2}) = κ! (n/2)^κ`, ratio
+exactly `2^κ`. So define
+
+    ρ := R_κ(4, μ_n) / ( 2^κ · R_κ(2, μ_{n/2}) ).
+
+The `2^κ` is **pure diagonal bookkeeping, not a loss**. Iterating `t` rungs,
+
+    R_κ(w, μ_n) ≤ C^t · 2^{κt} · R_κ(w/2^t, μ_{n/2^t}),
+
+and with `t = log₂ w` rungs (from `w = Θ(n)` down to `w = O(1)`, where (V) is
+**closed**), `2^{κt} ≈ n^κ` reproduces exactly the diagonal, leaving
+
+    R_κ(w, μ_n) ≤ C^{log n} · n^κ = n^{κ + log₂ C}.
+
+**So `C = ρ` bounded by an absolute constant ⟹ `w`-growth reduces to
+`w = O(1)`, at a poly loss the assembler absorbs.** That is the whole bet,
+and it is one number.
+
+## 3. Round 1 was arithmetically empty — and saying so mattered
+
+First run: `ρ ∈ [1.016, 1.234]`, monotonically → 1 with `n`. Tempting. But
+`R_top/diag = 1.000` and `R_bot/diag = 1.000` at **every** point, and
+`R_top` was **identical across all six primes**. Diagnosis: at `κ=3, w=4`
+the system is overdetermined (4 equations, 3 variables), so only permutation
+solutions exist. `ρ → 1` there measures the bookkeeping of §2 and nothing
+else.
+
+> **Verdict: F1 confirmed, F2 untested.** Recorded because the failure mode
+> is generic — a Vinogradov rung with `κ ≤ w` is diagonal-only and will
+> always report a beautiful `ρ ≈ 1`.
+
+Reaching gas needs `N/D = n^κ/(κ! p^w) ≳ 1`, i.e. **large κ at small p** —
+direct enumeration cannot get there (`μ_16^8 = 4.3·10⁹` tuples). The
+character identity can, for free in κ:
+
+    R_κ(w, μ_n) = (1/p^w) Σ_{t ∈ 𝔽_p^w} |P(t)|^{2κ},
+    P(t) = Σ_{a ∈ μ_n} e_p(t_1 a + … + t_w a^w).
+
+Cost is `p^w · n` to build the `|P|` table; **every κ is then a free
+reduction**. This is the reusable trick of this note.
+
+## 4. The sign layer, solved exactly
+
+Round 2 measured `S_max/2^κ` dead flat across every `n` and `p`: `1.50`
+(κ=2), `2.50` (κ=3), `4.375` (κ=4), `7.875` (κ=5). Those are
+`6/4, 20/8, 70/16, 252/32`:
+
+> **Theorem (extremal sign configuration).** `S_max = binom(2κ, κ)`,
+> attained exactly at the **constant tuples** `c = c' = (x,…,x)`.
+>
+> *Proof.* If all `c_i` are equal then all representatives coincide (`= r`),
+> so `Σ ε_i r_i = (#plus − #minus)·r` depends only on the number of `+`s —
+> and **every** odd power sum collapses the same way (same integer multiple
+> of `r^e`). The `2^κ` sign vectors therefore collapse onto `κ+1` values
+> with multiplicities `binom(κ,j)`, giving
+> `S = Σ_j binom(κ,j)² = binom(2κ,κ)` by Vandermonde. ∎
+
+Verified exactly at κ = 2,3,4,5 × (n,p) ∈ {(8,41),(8,97),(16,97),(16,257)}:
+**16/16 exact matches**, flat in `n` and `p`. Prediction S1 **CONFIRMED**.
+
+### 4.1 The consequence — and it is the load-bearing one
+
+`binom(2κ,κ) ~ 4^κ/√(πκ)`, so
+
+    S_max / 2^κ  =  binom(2κ,κ)/2^κ  ~  2^κ/√(πκ)
+
+grows **exponentially in κ**: 1.5, 2.5, 4.4, 7.9, 14.4, 50.3, 180.4 at
+κ = 2,3,4,5,6,8,10.
+
+> **A pointwise bound `S ≤ S_max` costs an extra `2^κ` per rung, i.e.
+> `2^{κ log n} = n^κ` over the tower — fatal.**
+>
+> **⟹ the moment recursion can only be proved in AGGREGATE (average of `S`
+> over the even-layer solution set), never pointwise.**
+
+This is exactly the failure mode of the old `fold_descent` product bound
+(also a pointwise/union bound, also exponentially loose — `1.22^s`). **The
+fold punishes union bounds at both the ℓ∞ and the moment level, for the same
+structural reason.** The difference is that here the extremal configuration
+is *explicit and measure-zero*: constant tuples are `n/2` of the `(n/2)^κ`
+tuples. And the aggregate is indeed unharmed — `mean(S)/2^κ` measured
+`2.02 → 1.27` going `n = 8 → 16` at κ=5, i.e. **decreasing toward 1 as the
+degeneracy dilutes** (S2 confirmed).
+
+## 5. The aggregate, in the gas regime
+
+With the character route, `(n,p) = (16,17)` reaches genuine gas (`N/D`
+crosses 1 at κ=8). There the aggregate ratio tracks the annealed prediction
+to three digits:
+
+| κ | ρ | `2^κ/p²` | `N/D` top |
+|---|---|---|---|
+| 8 | 1.026 | 0.886 | 1.28 |
+| 9 | 1.868 | 1.772 | 2.27 |
+| 10 | 3.611 | 3.543 | 3.63 |
+| 11 | 7.136 | 7.087 | 5.28 |
+| 12 | 14.21 | 14.17 | 7.04 |
+
+Prediction G1 **CONFIRMED**: in the annealed regime `ρ → 2^κ/p²`, as the
+split predicts (`N_top = n^{2κ}/p⁴` vs `2^κ N_bot = n^{2κ}/(2^κ p²)`).
+
+**Important qualification this forces.** `ρ` is *not* bounded uniformly in κ:
+at fixed `p` it grows like `2^κ`. This is harmless for the prize (κ is fixed,
+`p → ∞`, so `2^κ/p² → 0`) but it means **any claim "ρ ≤ C absolute" must be
+qualified `p² ≫ 2^κ`**. The honest form of the rung is the two-regime
+envelope
+
+    ρ  ≤  C · max( D(κ,n)/(2^κ D(κ,n/2)) ,  2^κ/p² ),
+
+`D` the exact permutation-diagonal. Round 2 appeared to violate this by a
+factor 18 at `(n=8, κ=12)`; diagnosed as `κ > n`, where the diagonal is
+**not** `κ! n^κ` (tuples are repeat-heavy) so the first ratio was mis-set to
+1. Round 3 computes `D` exactly by a partition DP and tests the envelope in
+its correct form on the `n`-trend.
+
+*(Round 3 results — see §6.)*
+
+## 6. Round 3: the envelope holds with `C = 1.007`, flat in `n`
+
+Exact permutation-diagonal (partition DP), gas points `(8,17), (16,17),
+(32,97)`, `κ ≤ min(n,14)`. Slack `:= ρ / envelope`.
+
+| n | p | worst slack | max ρ | D-ratio at κ=4 |
+|---|---|---|---|---|
+| 8 | 17 | **1.000** | 6.03 | 1.529 |
+| 16 | 17 | **1.007** | 56.71 | 1.222 |
+| 32 | 97 | **1.000** | 1.743 | 1.102 |
+
+- **E1 CONFIRMED**: envelope constant `C = max slack = 1.007` (predicted
+  ≤ 3). The envelope is *tight from above* — slack saturates at 1.00 in the
+  annealed regime and drops as low as **0.044** in between, i.e. `ρ` is
+  frequently an order of magnitude *below* the envelope.
+- **E2 CONFIRMED**: slack is flat in `n` (1.000 → 1.007 → 1.000). The
+  recursion survives the `n`-trend test that round 1 could not perform.
+- **The D-ratio converges to 1**: at fixed κ=4 it reads `1.529 → 1.222 →
+  1.102` for `n = 8,16,32`, consistent with `1 + O(κ²/n)`.
+
+### 6.1 The honest form of the result
+
+`ρ` itself is **not** bounded by a small absolute constant — it grows like
+`2^κ/p²` at fixed `p` (max ρ = 56.7 at `n=16, p=17, κ=14`). The correct
+statement is the envelope one:
+
+> **[MEASURED, 3 sizes, 36 (n,p,κ) points]**
+> `R_κ(4, μ_n) ≤ 1.01 · 2^κ · R_κ(2, μ_{n/2}) · max( 1 + O(κ²/n), 2^κ/p² )`.
+
+In the **prize regime** — `κ` fixed, `p → ∞`, so `2^κ/p² → 0` — the envelope
+collapses to `1 + O(κ²/n)` and the clean recursion holds:
+
+    ρ  ≤  1 + O(κ²/n).
+
+Data: identifying the regime by the *measured* `N/D ≪ 1` (diagonal-dominated,
+which is the prize regime's character) rather than by asserting `n ≈ √p`,
+`(n=32, p=97)` gives `ρ = 0.986` (κ=3, `N/D = 6·10⁻⁵`), `0.820` (κ=4),
+`0.514` (κ=5, `N/D = 4·10⁻³`) — all **below 1**, as F2's reasoning predicted
+(the `w=4` side has more equations, so relatively less excess).
+
+*Caveat on shape*: these points have `p < n²`, so `μ_n` sits **above** the
+seed's `s ≈ √p` boundary. The `κ ≤ w` obstruction of §3 and the `p^w` cost of
+the character table squeeze the accessible window from both sides; no tested
+point is simultaneously at boundary shape *and* in gas. That window is the
+main measurement gap left open here.
+
+### 6.2 What the tower then costs [DERIV, hedged]
+
+Multiplying `1 + O(κ²·2^t/n)` over rungs `t = 0..log₂ n` gives
+`Σ_t κ²2^t/n = O(κ²)`, so the diagonal-ratio product is `exp(O(κ²))` —
+**constant in `n`**, κ-dependent only, exactly the kind of constant the
+assembler absorbs. Together with the measured `C = 1.007`:
+
+    R_κ(w, μ_n)  ≤  e^{O(κ²)} · n^{0.01} · n^κ .
+
+Even a much cruder `C = 2` would give `n^{κ+1}`, still within (V)'s `poly(s)`
+slack. **The recursion has substantial slack to spare** — this is the main
+positive finding of the session.
+
+## 7. Honest status
+
+| claim | status |
+|---|---|
+| Fold split of the Vinogradov system, `w → w/2` on `μ_{n/2}` | **[THEOREM, elementary]**, verified 48/48 |
+| `2^κ` normalisation is diagonal-free (tower reproduces `n^κ`) | **[THEOREM, arithmetic]** |
+| `S_max = binom(2κ,κ)` at constant tuples | **[THEOREM]**, verified 16/16 exact |
+| Pointwise sign bound is fatal (`n^κ` over the tower) | **[DERIV]** from the above |
+| `ρ → 2^κ/p²` in the annealed regime | **[MEASURED]**, 3 digits |
+| `ρ ≤ C·envelope`, `C = 1.007`, flat in `n` | **[MEASURED]**, 36 points, 3 sizes |
+| prize regime: `ρ ≤ 1 + O(κ²/n)` | **[MEASURED]**, `ρ < 1` throughout at `(32,97)` |
+| tower loss `e^{O(κ²)}·n^{0.01}` | **[DERIV]** from the above, hedged |
+| the recursion closes `w`-growth | **[OPEN]** — needs the aggregate bound *proved* |
+
+**The gap, stated plainly**: everything above says the recursion inequality
+is *true*, with room to spare. None of it says how to *prove* it. The proof
+obligation is exactly one aggregate statement — §8.1.
+
+## 8. What this changes for the program
+
+### 8.1 The single proof obligation
+
+> **Aggregate sign-layer bound (target).** Uniformly over `n = 2^v` and
+> `κ` fixed,
+> `Σ_{(c,c') ∈ Sol₂(μ_{n/2})} S(c,c')  ≤  (1 + O(κ²/n)) · 2^κ · |Sol₂(μ_{n/2})|`.
+
+Everything else in the tower is bookkeeping proved above. Note what this
+statement is *not*: it is not a max bound (§4.1 kills that), and it is not an
+ℓ∞ statement (that was `fold_descent`). It is a **mean of a degree-1 signed
+object over the solution set of the seed** — and both factors are objects the
+corpus already controls.
+
+### 8.2 Consequences for the wider program
+
+1. **The target is now precisely stated and is a mean, not a max**: bound
+   `Σ_{Sol₂(μ_{n/2})} S(c,c')` in aggregate. Everything in it is degree-1
+   in the sign variables — the same "relative/joint `w=1`" shape that
+   `fold_descent` identified, but now at the moment level where the
+   diagonal bookkeeping is exact and loss-free.
+2. **The extremal obstruction is explicit and dilute** (constant tuples,
+   `binom(2κ,κ)`). Any aggregate argument must simply avoid taking a max —
+   a much softer requirement than the ℓ∞ route ever had.
+3. **`κ ≤ w` rungs are diagnostically worthless** — record this so no
+   future session re-derives `ρ ≈ 1` and celebrates.
+4. Ranking unchanged: (b) remains first. Nothing here refutes it; the
+   `w`-halving structure survived contact, and the one hard constraint it
+   produced (aggregate-not-pointwise) is a *guide to the proof*, not a
+   no-go.
+
+## 9. Next actions
+
+- **Round 4**: the aggregate bound as a statement about the *distribution*
+  of `S` over `Sol₂` — measure `Σ S` against `2^κ|Sol₂|` directly and find
+  what controls the excess (predict: repeat-multiplicity profile of `c`).
+- **Round 5**: the general rung `w → w/2` with `⌈w/2⌉` odd conditions at
+  `w = 8 → 4` — check the prediction that *more* odd conditions makes the
+  sign layer *smaller* (round 1 saw `6→3` identical to `4→2`, but both were
+  in the empty regime).
+- **Round 6 (closes the §6.1 caveat)**: reach a point that is at boundary
+  shape *and* in gas. `p^w` blocks the character route beyond `p ≈ 100` at
+  `w=4`; the way in is to sum over `t` on the **fold axis only** (the split
+  says the `w=4` table factors through the even/odd decomposition), reducing
+  the cost from `p^4` to `p² · p²` with the odd block reusable across `n`.
+- Then M4 (`w=3` recon) as the handoff ordered — but note (b) has now
+  earned priority over it, exactly as §10(b) predicted it would.
