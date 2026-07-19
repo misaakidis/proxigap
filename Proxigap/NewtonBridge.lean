@@ -1,0 +1,102 @@
+/-
+Proxigap: discharging the `newton_majorization` recursion hypothesis from
+mathlib's Newton identities — the "future work" gap named in `Majorization.lean`.
+
+`Majorization.lean` proves the abstract majorant core: any real sequence `M`
+with `M 0 ≤ 1` obeying `m·M m ≤ β·∑_{j<m} M j` is bounded by `binom(β+m-1, m)`.
+It takes the recursion inequality (`hrec`) as a hypothesis.  Here we DISCHARGE
+`hrec` for the actual elementary symmetric functions of concrete points, via
+`MvPolynomial.mul_esymm_eq_sum` (Newton's identity, Weil-side β on the power
+sums), yielding the end-to-end analytic bound of `majorization.md`:
+
+  `esymm_norm_le_major` :  if the evaluated power sums satisfy
+  `‖∑_a (f a)^i‖ ≤ β` for every `i ≥ 1`, then the `m`-th evaluated elementary
+  symmetric function obeys `‖e_m(f)‖ ≤ major β m = binom(β+m-1, m)`.
+
+Applied with `f a = z_a` the unit-circle points of `majorization.md §reduction`
+and `β = w√p` (Weil), this is `|Ŝ(ξ)| = |e_m| ≤ binom(w√p+m-1, m)` — the
+prize-half bound, now with the Newton-identity step machine-checked rather than
+on paper.  The Weil bound `β ≤ w√p` itself is the remaining documented input.
+
+Isolated module (imports `Majorization` + mathlib Newton identities + ℂ), not
+wired into the root, per the targeted-import build discipline.
+-/
+import Proxigap.Majorization
+import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+
+namespace Proxigap
+
+open Finset MvPolynomial
+
+variable {σ : Type*} [Fintype σ]
+
+/-- **Newton-identity discharge of `hrec`.**  For concrete points `f : σ → ℂ`,
+the evaluated elementary symmetric functions `E j := ‖(aeval f) (esymm σ ℂ j)‖`
+satisfy the Newton recursion inequality driving `newton_majorization`, provided
+the evaluated power sums are bounded: `‖(aeval f) (psum σ ℂ i)‖ ≤ β` for `i ≥ 1`.
+Hence `‖(aeval f) (esymm σ ℂ m)‖ ≤ major β m = binom(β+m-1, m)`. -/
+theorem esymm_norm_le_major (f : σ → ℂ) {β : ℝ} (hβ : 0 ≤ β)
+    (hP : ∀ i : ℕ, 1 ≤ i → ‖(aeval f) (psum σ ℂ i)‖ ≤ β) (m : ℕ) :
+    ‖(aeval f) (esymm σ ℂ m)‖ ≤ major β m := by
+  classical
+  refine newton_majorization hβ (M := fun j => ‖(aeval f) (esymm σ ℂ j)‖) ?_ ?_ m
+  · -- base: ‖e₀‖ = ‖1‖ = 1 ≤ 1
+    rw [esymm_zero, map_one, norm_one]
+  · -- recursion: k·‖e_k‖ ≤ β·∑_{j<k} ‖e_j‖
+    intro k _
+    -- Newton's identity in ℂ, obtained by evaluating the MvPolynomial identity
+    have key : (k : ℂ) * (aeval f) (esymm σ ℂ k)
+        = (-1 : ℂ) ^ (k + 1) * ∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            (-1 : ℂ) ^ a.1 * (aeval f) (esymm σ ℂ a.1) * (aeval f) (psum σ ℂ a.2) := by
+      have h := congrArg (fun p => (aeval f) p) (mul_esymm_eq_sum σ ℂ k)
+      simpa only [map_mul, map_natCast, map_pow, map_neg, map_one, map_sum] using h
+    -- reindex the filtered antidiagonal by its first coordinate onto range k
+    have hinj : ∀ x ∈ (antidiagonal k).filter (fun a => a.1 < k),
+        ∀ y ∈ (antidiagonal k).filter (fun a => a.1 < k), x.1 = y.1 → x = y := by
+      intro x hx y hy hxy
+      simp only [mem_filter, Finset.mem_antidiagonal] at hx hy
+      apply Prod.ext hxy
+      omega
+    have himg : ((antidiagonal k).filter (fun a => a.1 < k)).image (fun a => a.1)
+        = range k := by
+      ext j
+      simp only [mem_image, mem_filter, Finset.mem_antidiagonal, mem_range]
+      constructor
+      · rintro ⟨a, ⟨_, hlt⟩, rfl⟩; exact hlt
+      · intro hj; exact ⟨(j, k - j), ⟨by omega, hj⟩, rfl⟩
+    have reindex : ∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+          ‖(aeval f) (esymm σ ℂ a.1)‖
+        = ∑ j ∈ range k, ‖(aeval f) (esymm σ ℂ j)‖ := by
+      rw [← himg, Finset.sum_image hinj]
+    -- the norm chain
+    calc (k : ℝ) * ‖(aeval f) (esymm σ ℂ k)‖
+        = ‖(k : ℂ) * (aeval f) (esymm σ ℂ k)‖ := by
+          rw [norm_mul, Complex.norm_natCast]
+      _ = ‖(-1 : ℂ) ^ (k + 1) * ∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            (-1 : ℂ) ^ a.1 * (aeval f) (esymm σ ℂ a.1) * (aeval f) (psum σ ℂ a.2)‖ := by
+          rw [key]
+      _ = ‖∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            (-1 : ℂ) ^ a.1 * (aeval f) (esymm σ ℂ a.1) * (aeval f) (psum σ ℂ a.2)‖ := by
+          rw [norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
+      _ ≤ ∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            ‖(-1 : ℂ) ^ a.1 * (aeval f) (esymm σ ℂ a.1) * (aeval f) (psum σ ℂ a.2)‖ :=
+          norm_sum_le _ _
+      _ = ∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            ‖(aeval f) (esymm σ ℂ a.1)‖ * ‖(aeval f) (psum σ ℂ a.2)‖ := by
+          refine Finset.sum_congr rfl (fun a _ => ?_)
+          rw [norm_mul, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
+      _ ≤ ∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            ‖(aeval f) (esymm σ ℂ a.1)‖ * β := by
+          refine Finset.sum_le_sum (fun a ha => ?_)
+          refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
+          have h2 : 1 ≤ a.2 := by
+            simp only [mem_filter, Finset.mem_antidiagonal] at ha
+            omega
+          exact hP a.2 h2
+      _ = β * ∑ a ∈ (antidiagonal k).filter (fun a => a.1 < k),
+            ‖(aeval f) (esymm σ ℂ a.1)‖ := by
+          rw [← Finset.sum_mul, mul_comm]
+      _ = β * ∑ j ∈ range k, ‖(aeval f) (esymm σ ℂ j)‖ := by rw [reindex]
+
+end Proxigap

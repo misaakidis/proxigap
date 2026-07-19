@@ -158,16 +158,17 @@ route.
   with equality for `major`). Standard axioms only, 0 sorry, warning-clean.
   (The earlier `NewtonMajorization.lean`/`majorize` c47d7ed was deduped into this
   canonical file when two sessions converged on the identical formalization.)
-  The Newton-identity reduction `M m = |e_m|`, `m·|e_m| ≤ β·∑_{j<m}|e_j|`, and
-  the Weil bound `β ≤ w√p` are documented but not yet in Lean. **The reduction is
-  now scoped to a named mathlib lemma:** `MvPolynomial.mul_esymm_eq_sum`
-  (`Mathlib.RingTheory.MvPolynomial.NewtonIdentities`) gives Newton's identity
-  `k·eₖ = (−1)^{k+1}∑_{a.1<k}(−1)^{a.1}·e_{a.1}·p_{a.2}` verbatim; specializing to
-  the concrete points via `Multiset.esymm` and taking `Complex.abs` +
-  triangle-inequality on the antidiagonal sum discharges `hrec`. This closes the
-  "would need Newton's identity for `e_m` of complex unit-modulus numbers" gap to
-  a concrete (heavier-import) Lean task, not open mathematics. Root-wiring is
-  sync-gated (shared `Proxigap.lean` has parallel-track edits).
+  The Newton-identity reduction `M m = |e_m|`, `m·|e_m| ≤ β·∑_{j<m}|e_j|` is
+  **now also in Lean** (`Proxigap/NewtonBridge.lean`, theorem
+  `Proxigap.esymm_norm_le_major`, standard axioms, 0 sorry): evaluating mathlib's
+  `MvPolynomial.mul_esymm_eq_sum` (Newton's identity
+  `k·eₖ = (−1)^{k+1}∑_{a.1<k}(−1)^{a.1}·e_{a.1}·p_{a.2}`) at concrete points
+  `f : σ → ℂ` and taking `‖·‖` + the triangle inequality on the antidiagonal sum
+  with `‖pᵢ‖ ≤ β` discharges the `hrec` hypothesis, giving
+  `‖(aeval f)(esymm σ ℂ m)‖ ≤ major β m = binom(β+m−1, m)` directly. So the full
+  chain `power sums bounded ⟹ |e_m| ≤ binom(β+m−1,m)` is machine-checked; only the
+  **Weil bound `β ≤ w√p`** remains a documented (analytic) input, not yet in Lean.
+  Root-wiring is sync-gated (shared `Proxigap.lean` has parallel-track edits).
 - β ≤ w√p: **[THEOREM]** (Weil, completing the subgroup sum), machine-checked.
 - Λ_max ≤ A + binom(w√p+m−1, m): **[THEOREM, unconditional]**, machine-checked.
 - Λ_max ≤ poly·A: **[THEOREM in the deep interior** n ≥ 4(w√p+m), m ≳ w log p**]**;

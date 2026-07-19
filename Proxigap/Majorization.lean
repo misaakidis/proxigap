@@ -21,13 +21,15 @@ numbers and no Newton's identity — it is a real-sequence induction — so it
 Leans with light imports.  The Newton-identity step and the Weil bound
 `β ≤ w√p` are documented in `majorization.md`.
 
-Discharging `hrec` from mathlib (future work, deliberately not imported here to
-keep this module light): `MvPolynomial.mul_esymm_eq_sum`
-(`Mathlib.RingTheory.MvPolynomial.NewtonIdentities`) is Newton's identity
-`k·eₖ = (-1)^{k+1}·∑_{a.1<k} (-1)^{a.1}·e_{a.1}·p_{a.2}` verbatim.  Specialize to
-concrete points with `Multiset.esymm`, take `Complex.abs`, and apply the triangle
-inequality on the antidiagonal sum with `|p_i| ≤ β` to obtain exactly this
-`hrec`.  So the reduction is a named, heavier-import Lean task — not open math.
+Discharging `hrec` from mathlib is now DONE, in the sibling module
+`Proxigap.NewtonBridge` (`esymm_norm_le_major`): evaluating
+`MvPolynomial.mul_esymm_eq_sum` (Newton's identity
+`k·eₖ = (-1)^{k+1}·∑_{a.1<k} (-1)^{a.1}·e_{a.1}·p_{a.2}`) at concrete points
+`f : σ → ℂ` and taking `‖·‖` + the triangle inequality on the antidiagonal sum
+with `‖pᵢ‖ ≤ β` yields exactly this `hrec`, so
+`‖(aeval f)(esymm σ ℂ m)‖ ≤ major β m`.  That heavier import (Newton identities
++ ℂ) is kept out of THIS module by the targeted-import discipline; only the
+remaining Weil bound `β ≤ w√p` stays documented (not in Lean).
 
 Standard axioms only.  Kept import-light (`Proxigap.Basic`), no
 `LinearAlgebra.Basis`, per the project's targeted-import build discipline.
