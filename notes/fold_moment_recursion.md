@@ -123,8 +123,12 @@ grows **exponentially in κ**: 1.5, 2.5, 4.4, 7.9, 14.4, 50.3, 180.4 at
 > **A pointwise bound `S ≤ S_max` costs an extra `2^κ` per rung, i.e.
 > `2^{κ log n} = n^κ` over the tower — fatal.**
 >
-> **⟹ the moment recursion can only be proved in AGGREGATE (average of `S`
-> over the even-layer solution set), never pointwise.**
+> **⟹ the recursion cannot be proved by bounding `S` by its GLOBAL MAXIMUM.**
+>
+> ⚠️ *Corrected (§20.5): the original wording said "never pointwise", which is
+> too strong. A tuple-varying bound `S(c,c') ≤ f(c,c')` that is then summed is
+> pointwise in the ordinary sense and is **not** excluded. What is excluded is
+> taking a max.*
 
 This is exactly the failure mode of the old `fold_descent` product bound
 (also a pointwise/union bound, also exponentially loose — `1.22^s`). **The
@@ -399,7 +403,15 @@ first at true boundary: `n=8, p=73` (`n/√p = 0.936`), `n=16, p=257`
   `κ=8, n=8`. The envelope claim was right; my scalar restatement of it was
   not.
 
-### 10.4 Net effect on (b)
+### 10.4 Net effect on (b) — ⚠️ **RETRACTED IN FULL (§20.1)**
+
+> **This entire subsection is vacated.** `R_top = D_top` **exactly** at all 12
+> boundary points (independently confirmed), so `slack ≤ 1` is a **forced
+> identity**, not a measurement. The claims below — "per-rung constant is 1, not
+> merely bounded", "strictly favourable as `n` grows", "the F2 mechanism
+> confirmed directly" — are **withdrawn**. Retained only as the record of the
+> error. See §20.1.
+
 
 The recursion now has its **cleanest possible reading in the prize corner**:
 at genuine boundary shape with `κ ≤ 2w`, the rung is *diagonal-bookkeeping
@@ -1285,3 +1297,137 @@ This does **not** replace expert review. It moves the residual from "does FKM
 even apply to a tuple of different sheaves?" to two hypotheses FKM themselves
 call routine for same-type `SL₂` factors — a much smaller target for a specialist
 to check.
+
+---
+
+## 20. Independent adversarial review — corrections
+
+*2026-07-20. An independent agent re-derived and re-computed everything from
+scratch with its own conventions. **It reproduced every number and found no
+wrong arithmetic.** All seven findings are one level up: definitional checks
+reported as verified, an asymptotic rate asserted against the trend, headlines
+broader than their proofs, and one round that is empty for a reason §12.2 does
+not name. Corrections below, most serious first.*
+
+### 20.1 [B1] Round 6 is VACUOUS — a fourth tautology class
+
+> **`R_top = D_top` exactly at all 12 boundary points.** Independently
+> confirmed here: `n=16,p=257` for `κ=2..6`; `n=8,p=73` for `κ=2..8`.
+
+Whenever `R_top = D_top`, then since `env ≥ D-ratio`,
+
+    slack ≤ (R_top/D_top)·(D_bot/R_bot) = D_bot/R_bot ≤ 1   — IDENTICALLY.
+
+So §10.3's `0.983 → 0.947 → 0.898` is **not** "the `w=4` side carries less
+excess". The `w=4` side carries **zero** excess; the numbers measure only how
+much `w=2` excess `μ_8`/`μ_16` happens to host. **§10.4 is retracted in full.**
+
+**This is a fourth tautology class §12.2 misses**, and it is sharper than the
+`N/D ≈ 10⁻⁵` explanation given there:
+
+> **`R_top = D_top` ⟹ `slack ≤ 1` identically, regardless of `N/D`.**
+
+**It is also strictly more general than the admissibility check**: `κ = 5,6` at
+`n=16, p=257` are *admissible* (`k = 1,2`) and still forced. So striking
+inadmissible rows is **not** sufficient triage — §19.1's marking was necessary
+but not sufficient.
+
+> **PRE-FLIGHT CHECKLIST, corrected order:**
+> 1. **`R_top = D_top`?** → `slack ≤ 1` is forced; the run is empty. *(cheapest,
+>    most general — check first)*
+> 2. `k = κ − w ≥ 1`? → otherwise not a code.
+> 3. `κ ≤ w`? → Newton-trivial.
+> 4. Report the regime with every `slack`-like number.
+
+### 20.2 [B2] `session_review.md` §3 was wrong for round 6
+
+I wrote that admissibility "probably doesn't change the structural conclusions".
+For the *derivations* that is right. But round 6's **substantive conclusion** is
+fully vacated by §20.1. Rounds 3 and 7 are less damaged (round 7's informative
+`κ = 5..16` window survives); rounds 11/15/16 are clean.
+
+### 20.3 [B3] Three "verified N/N" checks are IDENTITIES, not measurements
+
+- `ρ = E_Sol[S]/2^κ` — this is **division by `|Sol|`**. The script's P1 flag
+  literally re-checks the §1 split identity.
+- The convex decomposition — this is the **law of total expectation**, with
+  `δ_D`, `δ_N` *defined* by the very equations being "verified". It cannot fail.
+- The completion identity and the `cos^m` expansion — evenness and the binomial
+  theorem.
+
+**New tag introduced: `[IDENTITY]`**, distinct from `[MEASURED]`. Machine-checking
+one-liners to `10⁻¹⁵` creates false empirical weight. The convex decomposition's
+value is as a **reparametrisation** — real, but not a verified result.
+
+### 20.4 [B4] `δ_D = D-ratio + O(1/p)` is NOT supported — the residual is sporadic
+
+The `p`-trend I never ran (`n=32`): `resid·p` = `1.19, 1.19, 1.97, 2.17, 2.76`
+at `p = 97,193,257,353,449` — **increasing** — then **exactly 0** from `p = 577`
+onward. That is a threshold phenomenon (accidental linear relations among
+representatives dying out), **not** smooth `O(1/p)` decay. The residual is also
+**positive** — the unfavourable direction.
+
+§14.4's substitution `δ_D = D-ratio − 1 + O(1/p)`, which feeds
+`slack ≤ 1 + max(0,δ_N) + O(1/p)`, is **an unjustified smoothing**. The
+qualitative conclusion (`δ_D → D-ratio`) stands; **the rate does not**.
+
+Better, and one line: `E[S|diag]·|diagSol| ≥ D(κ,n)` with equality iff no
+non-permutation pair has matching odd sums, so **`δ_D ≥ D-ratio − 1`** — state
+the inequality, not an asymptotic equality.
+
+### 20.5 [B5] "No pointwise proof" was too broad
+
+Proved: bounding `S` by its **global maximum** costs `n^κ` over the tower.
+Claimed in the headline: "rules out any pointwise proof". A tuple-varying
+`S(c,c') ≤ f(c,c')` summed afterwards is pointwise and **not** excluded. §4.1's
+body text was already right ("must avoid taking a max"); the headline was not.
+Corrected inline.
+
+### 20.6 [B6] The crossover check is a derivation, not external validation
+
+`mint_margin(n,k,m,p,0,0) = log2binom(n,m) − (m−k)log2 p` **is** the crossover
+condition `C(n,m) = p^w`. `diff = 0` is guaranteed by construction. Worse,
+`band_edge_delta`/`excess_readout` were added to `stark_lint.py` by *this
+session's own* commit `896ee2e` — the linter's self-check compares my note to my
+note. (`mint_margin` itself predates, so the **observation** that the moment side
+and the list-budget floor are one inequality is genuine — but it is a one-line
+derivation.) Corrected inline.
+
+### 20.7 [B7] "Kills every character route" was too broad
+
+`h_{u,t} = P(t)` shows the **fold's** character decomposition gives no advantage
+over attacking `R_κ` directly. It does **not** show every character route is
+circular — the FKM sums-of-products route in `conditioned_Rk_route.md` §7–9 is
+not refuted by it, merely not *helped* by the fold. §17.3's phrasing ("the moment
+object is not analytically fresh territory") is the defensible version;
+`session_review.md` §5.1's "kills every character route" is not, and §17.2's
+"circular" verdict was in tension with §9 of the other note. **Defensible claim:
+the fold provides no analytic leverage; character routes must supply their own
+input.**
+
+### 20.8 Two smaller corrections
+
+- **`|G(a)| < n` proof (§8.3 of `conditioned_Rk_route`).** I wrote
+  "`|G(a)| = n ⟺ as = 0 ∀s`". That is the condition for `G(a) = n`. The correct
+  condition is **constant phase**, `a(s−1) = 0 ∀s ∈ μ_{n/2}`, needing `n ≥ 4`.
+  **Conclusion survives; the written proof does not.**
+- **`S_max = binom(2κ,κ)` needs a `p`-hypothesis.** It is the
+  Erdős–Littlewood–Offord bound and requires `p` large enough to avoid
+  wraparound. The note asserts "flat in `n` and `p`" with no hypothesis. It
+  survived the reviewer's wraparound tests at `2κ ≥ p`, but **no `p`-condition
+  was proved**.
+- **`slack` tautology algebra assumed even `w`.** For odd `w`,
+  `ω = ⌈w/2⌉ ≠ w/2` and the deep-gas identity is not exact. Footnote needed.
+
+### 20.9 What the review confirmed
+
+Worth recording, since it is the load-bearing half: **the parity split
+(10/10 exact), `S_max = binom(2κ,κ)` (10/10, argmax always constant pairs,
+including at `2κ ≥ p`), `h_{u,t} = P(t)`, the deep-gas tautology (`R/N → 1.0000`
+by `κ≈16`, and round 7's `slack₂ = 1.01874` reproduced independently), the
+dictionary reading, the crossover fixed point (36/36 at deployed scale), and all
+four sheaf cross-correlation claims including the per-field table** — all
+independently reproduced, with **no wrong number found anywhere**.
+
+**The pattern is now measured, not just asserted: the computations hold; the
+interpretations are where the errors are.**
