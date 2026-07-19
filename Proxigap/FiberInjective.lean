@@ -12,8 +12,9 @@ points, so no two distinct `m`-subsets share their first `w ≥ m` power sums.
 It is the direct application of the general-`w` rigidity
 (`Proxigap.psum_determines_multiset`, two index types) to the two subsets
 `M, M' ↪ 𝔽` via the coercions `↥M → 𝔽`, `↥M' → 𝔽` — no ordering of the field is
-used.  Standard axioms only.  Isolated module (imports `Rigidity` +
-`PowerSumRigidity`), not root-wired.
+used.  Standard axioms only.  Narrow-import module (`Rigidity` +
+`PowerSumRigidity`); **root-wired** via `Proxigap.lean` (line 34).  (The header
+previously said "not root-wired"; that was stale.)
 -/
 import Proxigap.Rigidity
 import Proxigap.PowerSumRigidity

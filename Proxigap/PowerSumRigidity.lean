@@ -22,7 +22,8 @@ elementary symmetric functions (`psum_determines_esymm`), then Vieta
 (`Multiset.prod_X_sub_C_coeff`) + `roots_multiset_prod_X_sub_C` turn equal
 `esymm` into equal `∏(X − aᵢ)` into equal root multisets.
 
-Standard axioms only.  Isolated module (Newton + Vieta imports), not root-wired.
+Standard axioms only.  Leaf module (Newton + Vieta imports only); root-wired via
+`Proxigap.lean`, alongside — and independently of — `Proxigap.NewtonBridge`.
 -/
 import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
 import Mathlib.RingTheory.Polynomial.Vieta
@@ -40,8 +41,11 @@ power sum `∑ᵢ (f i)ᵏ`.
 
 Named `aeval_psum_field` (not `aeval_psum`) because `Proxigap.aeval_psum` is
 already taken by the ℂ-specific helper in `Proxigap.NewtonBridge` (the interior
-bound's Newton chain); sharing the name makes the two modules mutually
-un-importable, which silently blocks wiring this module into the root. -/
+bound's Newton chain); reusing that name would be a duplicate declaration once
+both modules are imported together, as the root does today.  This general-field
+version subsumes the ℂ one; they are kept separate only so that `NewtonBridge`
+(and hence `InteriorBound`) need not pull in the Vieta/`Polynomial.Roots`
+imports, per the targeted-import build discipline. -/
 theorem aeval_psum_field {σ : Type*} [Fintype σ] (f : σ → F) (i : ℕ) :
     (aeval f) (psum σ F i) = ∑ a, (f a) ^ i := by
   simp only [MvPolynomial.psum, map_sum, map_pow, aeval_X]

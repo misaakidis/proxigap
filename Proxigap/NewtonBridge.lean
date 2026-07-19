@@ -18,8 +18,17 @@ and `β = w√p` (Weil), this is `|Ŝ(ξ)| = |e_m| ≤ binom(w√p+m-1, m)` — 
 prize-half bound, now with the Newton-identity step machine-checked rather than
 on paper.  The Weil bound `β ≤ w√p` itself is the remaining documented input.
 
-Isolated module (imports `Majorization` + mathlib Newton identities + ℂ), not
-wired into the root, per the targeted-import build discipline.
+Narrow-import module (`Majorization` + mathlib Newton identities + ℂ), per the
+targeted-import build discipline; root-wired via `Proxigap.lean`.
+
+Distinct from `Proxigap.PowerSumRigidity`, which also evaluates
+`mul_esymm_eq_sum` at concrete points but for the opposite purpose: there the
+identity is *inverted* (divide by `k`, needing `1,…,w` invertible) to prove
+exact rigidity `p₁..p_w ⟹ e₁..e_w ⟹ equal multisets`.  Here it is only
+*estimated* (triangle inequality, no division, no characteristic hypothesis) to
+feed a quantitative majorant.  The only shared content is the one-line
+`aeval_psum` helper, deliberately duplicated to keep the Vieta imports out of
+this file's dependency cone.
 -/
 import Proxigap.Majorization
 import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities

@@ -29,8 +29,9 @@ The statement is over an abstract finite domain type `σ` with a point map
 `pt : σ → F`; taking `σ = ↥L` (the smooth domain as a type) and `pt = Subtype.val`
 recovers the fiber of `Proxigap.Rigidity.Ew` on `L`.
 
-Standard axioms only.  Isolated module (imports `NewtonBridge` + character theory);
-not wired into the root by default (sync-gated), like the other analytic modules.
+Standard axioms only.  Narrow-import module (`NewtonBridge` + character theory);
+**root-wired** via `Proxigap.lean` (line 28).  (The header previously said "not
+wired into the root by default"; that was stale.)
 -/
 import Proxigap.NewtonBridge
 import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
