@@ -1025,6 +1025,7 @@ noncomputable def mcaBadFracProx (C : Set (ι → F)) (δfld δint : ℚ)
         ¬ ∃ S' : Finset ι, (1 - δint) * (Fintype.card ι : ℚ) ≤ (S'.card : ℚ)
             ∧ PairAgreesOn C S' f₁ f₂).card : ℚ) / (Fintype.card F : ℚ)
 
+omit [DecidableEq F] in
 /-- **B2⁺, headline form.**  A line whose generator agrees with a codeword off
 a set `E` of size `w` has ZERO proximity-loss MCA bad fraction at any loss
 `≥ w/n`: `mcaBadFracProx C δ_fld δ_int f₁ f₂ = 0` whenever
@@ -1032,7 +1033,6 @@ a set `E` of size `w` has ZERO proximity-loss MCA bad fraction at any loss
 `ε_mca(𝒞, δ, δ + w/n) = 0` — B8's exceptional set (near-codeword generators,
 `w = n − e₂` small) is MCA-safe at proximity loss `w/n`, a proximity-loss
 companion to `mcaBadFrac_le_of_scalar` (B2). -/
-omit [DecidableEq F] in
 theorem mcaBadFracProx_eq_zero_of_near_codeword (C : Submodule F (ι → F))
     {f₁ v f₂ : ι → F} {E : Finset ι} (hv : v ∈ C)
     (he : ∀ i, i ∉ E → f₂ i = v i) (δfld δint : ℚ)
