@@ -1,0 +1,129 @@
+/-
+Proxigap: the tower-induction scaffold — conditional on the per-level step lemma.
+
+`notes/SESSION_2026-07-19_FINDINGS.md §14.3` proposes the revised proof shape for
+the privacy/excess conjecture:
+
+> Formulate privacy per level; induct on `v` (`s = 2^v`). The inductive step needs
+> ONE lemma: the lifting rate of excess pairs from level `v−1` to level `v`
+> exceeds its expected value by at most an absolute constant `C`, for every prime.
+> Then the total excess is `≤ C^{log₂ s}·(base) = poly(s)`.
+
+This module machine-checks **everything except that step lemma**, in the pattern
+the program already uses for the interior bound (Weil abstracted as a named
+hypothesis, all surrounding structure proved):
+
+* `tower_excess_le_var` — the honest general form: with per-level rates `c i`,
+  the level-`v` excess is `≤ (∏_{i<v} c i)·B`.
+* `tower_excess_le` — constant-rate corollary: `E v ≤ C^v · B`.
+* `tower_excess_poly` — **the §14.3 conclusion**: if `C ≤ 2^d` for a *fixed*
+  `d : ℕ`, then `E v ≤ (2^v)^d · B = s^d · B`, i.e. polynomial in `s = 2^v`.
+* `tower_growing_rate_superpoly` — **why uniformity is load-bearing**: a rate that
+  grows (`c i = 2^i`) makes the product exceed *every* fixed `s^d`. So "each level
+  is finite" is not enough; `C` must be absolute.
+
+**On the two inputs this leaves open.**
+
+1. *The step lemma* (`hstep`) is the analytic content and is not formalizable
+   here — it is a counting inequality uniform over all primes. `ℚ(ζ_s)/ℚ(ζ_{s/2})`
+   being quadratic makes the *mechanism* classical (splitting/inertia, relative
+   norm a binary form), but the *claim* is a uniform-in-`p` bound, which is the
+   same species of input as the Weil bound in `InteriorBound.lean`: correctly
+   carried as a hypothesis, not proved.
+2. *The base case* (`hbase : E 0 ≤ B`) is, per §14.3, "a finite check at small
+   `s`" — a `native_decide` certificate once the concrete excess function is
+   pinned down. It is deliberately left as a hypothesis here rather than invented:
+   this module must not fabricate the combinatorial object it is scaffolding.
+
+**The sharp point the statement is designed to expose.** §14.3 says "absolute
+constant `C`". The `C ≤ 2^d` form makes the requirement checkable: `d` is a fixed
+natural. If instead the rate grows with the level — even doubly-logarithmically,
+e.g. `C ~ log s` giving `(log s)^{log₂ s} = s^{log₂ log s}` — the conclusion
+degrades to quasi-polynomial and §14.3's poly slack is gone.
+`tower_growing_rate_superpoly` is the formal witness that this failure mode is
+real, so the §14.4 measurement should falsify *growth in `C`*, not merely confirm
+that `C` is small.
+
+Standard axioms only.  Import-light (`Proxigap.Basic`); not wired into the root.
+-/
+import Proxigap.Basic
+
+namespace Proxigap
+
+open Finset
+
+/-- **Tower induction, general form.**  If the level-`0` excess is at most `B` and
+each level lifts by a rate `c v ≥ 0`, then the level-`v` excess is at most
+`(∏_{i<v} c i)·B`. -/
+theorem tower_excess_le_var {E : ℕ → ℝ} {c : ℕ → ℝ} {B : ℝ}
+    (hc : ∀ i, 0 ≤ c i) (hbase : E 0 ≤ B)
+    (hstep : ∀ v, E (v + 1) ≤ c v * E v) (v : ℕ) :
+    E v ≤ (∏ i ∈ range v, c i) * B := by
+  induction v with
+  | zero => simpa using hbase
+  | succ n ih =>
+    calc E (n + 1) ≤ c n * E n := hstep n
+      _ ≤ c n * ((∏ i ∈ range n, c i) * B) := mul_le_mul_of_nonneg_left ih (hc n)
+      _ = (∏ i ∈ range (n + 1), c i) * B := by rw [Finset.prod_range_succ]; ring
+
+/-- **Constant-rate corollary.**  An absolute per-level constant `C` gives
+`E v ≤ C^v · B` — the `C^{log₂ s}` of §14.3, since `s = 2^v`. -/
+theorem tower_excess_le {E : ℕ → ℝ} {C B : ℝ}
+    (hC : 0 ≤ C) (hbase : E 0 ≤ B)
+    (hstep : ∀ v, E (v + 1) ≤ C * E v) (v : ℕ) :
+    E v ≤ C ^ v * B := by
+  have h := tower_excess_le_var (c := fun _ => C) (fun _ => hC) hbase hstep v
+  simpa [Finset.prod_const, Finset.card_range] using h
+
+/-- **The §14.3 conclusion: the tower bound is polynomial in `s = 2^v`.**  If the
+absolute per-level constant satisfies `C ≤ 2^d` for a *fixed* `d : ℕ`, then
+
+  `E v ≤ (2^v)^d · B = s^d · B`,
+
+i.e. the excess is polynomial in `s` of degree `d` — "spikes compound
+multiplicatively down the tower but only polynomially in total". -/
+theorem tower_excess_poly {E : ℕ → ℝ} {C B : ℝ} {d : ℕ}
+    (hC : 0 ≤ C) (hCd : C ≤ 2 ^ d) (hB : 0 ≤ B) (hbase : E 0 ≤ B)
+    (hstep : ∀ v, E (v + 1) ≤ C * E v) (v : ℕ) :
+    E v ≤ ((2 : ℝ) ^ v) ^ d * B := by
+  have h1 : E v ≤ C ^ v * B := tower_excess_le hC hbase hstep v
+  have h2 : C ^ v ≤ ((2 : ℝ) ^ d) ^ v := pow_le_pow_left₀ hC hCd v
+  have h3 : ((2 : ℝ) ^ d) ^ v = ((2 : ℝ) ^ v) ^ d := by
+    rw [← pow_mul, ← pow_mul, Nat.mul_comm]
+  calc E v ≤ C ^ v * B := h1
+    _ ≤ ((2 : ℝ) ^ d) ^ v * B := mul_le_mul_of_nonneg_right h2 hB
+    _ = ((2 : ℝ) ^ v) ^ d * B := by rw [h3]
+
+/-- **Uniformity of the per-level constant is load-bearing.**  If the rate grows
+with the level — here the concrete witness `c i = 2^i` — then the tower product
+`∏_{i<v} c i` exceeds `(2^v)^d = s^d` for *every* fixed degree `d`, once
+`v > 2d+1`.  So the §14.3 induction needs `C` genuinely absolute: "each level is
+finite" does not suffice, and a rate creeping up with `s` degrades the conclusion
+below polynomial.  (This is why the §14.4 measurement must falsify *growth* in the
+rate, not merely check that it is small.) -/
+theorem tower_growing_rate_superpoly (d v : ℕ) (hv : 2 * d + 1 < v) :
+    (2 ^ v) ^ d < ∏ i ∈ range v, 2 ^ i := by
+  have hsum : ∏ i ∈ range v, 2 ^ i = 2 ^ (∑ i ∈ range v, i) := by
+    rw [Finset.prod_pow_eq_pow_sum]
+  have hgauss : (∑ i ∈ range v, i) * 2 = v * (v - 1) := Finset.sum_range_id_mul_two v
+  have hlt : v * d < ∑ i ∈ range v, i := by
+    obtain ⟨w, rfl⟩ : ∃ w, v = w + 1 := ⟨v - 1, by omega⟩
+    simp only [Nat.add_sub_cancel] at hgauss
+    have hw : 2 * d < w := by omega
+    have hkey : (w + 1) * (2 * d) < (w + 1) * w := mul_lt_mul_of_pos_left hw (by omega)
+    have hS : 2 * (∑ i ∈ range (w + 1), i) = (w + 1) * w := by
+      rw [Nat.mul_comm]; exact hgauss
+    have h2 : 2 * ((w + 1) * d) < 2 * (∑ i ∈ range (w + 1), i) := by
+      rw [hS]
+      calc 2 * ((w + 1) * d) = (w + 1) * (2 * d) := by ring
+        _ < (w + 1) * w := hkey
+    exact lt_of_mul_lt_mul_left h2 (by omega)
+  rw [hsum, ← pow_mul]
+  -- Route through `ℕ`: the goal is in `ℝ`, and applying a `Nat` power lemma to it
+  -- directly forces a `MulLeftStrictMono ℝ` instance search that fails under this
+  -- module's light imports.  Casting sidesteps it.
+  have hnat : (2 : ℕ) ^ (v * d) < (2 : ℕ) ^ (∑ i ∈ range v, i) :=
+    Nat.pow_lt_pow_right (by norm_num) hlt
+  exact_mod_cast hnat
+
+end Proxigap
