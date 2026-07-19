@@ -196,12 +196,35 @@ collapses. So the bounded-codimension corner is trivially poly; the genuine
 where neither the trivial parametrization nor any energy bound reaches, and only
 a Stepanov-for-systems ℓ∞ argument (which does not yet exist) would.
 
+### The Dickson reduction and lit sweep #9 (the terminus)
+
+For w=2 the residual has an exact algebraic form (`experiments/dickson_reduction.py`):
+fixing the k=m−2 free roots, the two determined roots split over μ_s iff
+**D_s(B,C) = 2 and Cˢ = 1** (D_s the s-th Dickson polynomial), equivalently
+**C ∈ μ_s and B ∈ {r + C r⁻¹ : r ∈ μ_s}** (a Kloosterman/hyperbola condition).
+So X_z counts μ_s-points on a Dickson value-set / hyperbola system. Sweep #9
+(`notes/lit_sweep9_Dickson_fibers_subgroup.md`) surveyed this precisely:
+
+- **Bounded k is improvable by existing theory.** The bivariate (r,C) count is a
+  plane-curve-on-G×G problem: Makarychev–Vyugin/Corvaja–Zannier give
+  ≪ max(s^{2/3}, s²/p) = s^{2/3} at s ≈ √p (better than the trivial s/3 for m=3);
+  Shparlinski–Voloch Kloosterman-over-subgroup (K_p(H;α,β) ≪ τ^{23/36}p^{1/6})
+  and Chou–Mullen–Wassermann (exact ℓ∞ Dickson fibers over the full field) are
+  the analytic inputs.
+- **The prize case is [NOT FOUND].** Every bivariate bound treats (r,C) as *free
+  coordinates* on G×G; none applies once B(a),C(a) are *polynomials* in an
+  ambient free a ∈ μ_s^k. Stepanov-for-systems on μ_s^k with k ≥ 2 — the exact
+  requirement for k = Θ(s) — does not exist in the literature.
+
 Net honest: pushing (R) proved the symmetry, the annealed average, the poly
 condensate (C), and the max dichotomy — reducing the list-challenge kernel to
 the single, sharply-stated residual (R′), the generic-gas anti-concentration,
-now identified as **accidental power-sum vanishing sums of roots of unity**
-(w=1 done; bounded-k done trivially; **w ≥ 2 with k = Θ(s) is the open kernel**,
-confirmed [NOT FOUND] and requiring new mathematics — Stepanov-for-systems).
+now identified as **accidental power-sum vanishing sums of roots of unity** =
+**multivariate Dickson fibers on μ_s^k** (w=1 done; bounded-k improvable via
+Makarychev–Vyugin/Corvaja–Zannier to s^{2/3}; **w ≥ 2 with k = Θ(s) is the open
+kernel**, confirmed [NOT FOUND] across sweeps #7–#9 — it is a genuine open
+problem in the analytic number theory of subgroups, requiring a Stepanov-for-
+systems ℓ∞ bound that has not been developed).
 That residual is the same √q wall the whole program keeps hitting; the value
 here is that everything *except* it is now proved, and the KKH threshold is
 pinned to the coset count. Independent of the MCA track; feeds the LIST
