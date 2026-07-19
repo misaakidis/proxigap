@@ -75,6 +75,35 @@ variables (Dickson), where Stepanov-for-systems is [NOT FOUND]. The descent
 replaces the degree-2 coupling by a **degree-1 correlation along the fold**,
 which is a genuinely more structured — and plausibly more tractable — target.
 
+## Decorrelation test: the lemma is true, but the fold buys less than hoped
+
+`experiments/decorrelation_test.py` measures the gas max (fiber size after
+removing structural subsets) against the Poisson-tail prediction k* (the max of
+p² independent occupancy cells with mean A), for 2-power domains μ_16, μ_32.
+
+**The lemma holds empirically.** Λ_max ≈ poly·max(1, A) throughout: for A ≫ 1
+every fiber is ≈ A and the max is A·(1.15–2.6) — Poisson-scale; for A < 1 the
+max is the structural coset count. The generic-z gas is ≤ Poisson k* in every
+case. So the only-large-fibers-are-annealed-plus-condensate picture stands.
+
+**But two honest corrections to my optimism:**
+
+1. *At the character level the fold is not new.* The local factor of the fold
+   decomposition equals the pair-product of the original generating function
+   ∏_{a∈μ_s}(1 + t ψ(u a + v a²)) = ∏_{pairs}(…); the fold merely groups the same
+   product by ± pairs. So the decomposition gives **no analytic (character-sum)
+   advantage** — proving the decorrelation via characters just recovers the √q
+   wall. Any gain must be **combinatorial / inductive**, not analytic.
+
+2. *The z=0 enhancement is coherent, not cleanly recursive.* I expected the
+   excess at z=0 to be the recursive tower (antipodal subsets whose squares
+   vanish). It is not: at A ≫ 1 the z=0 fiber is **0% antipodal** (μ_32/𝔽_97,
+   m=6: X_0=160, none antipodal; μ_32/𝔽_193, m=6: X_0=64, none). The z=0 excess
+   is a bounded *coherent symmetry-fixed-point* effect (z=0 is the twist fixed
+   point), not a clean recursive-coset spike — so a tidy induction on the tower
+   is **not** handed to us by the structure. (Only in the A ≈ 1 regime, e.g.
+   μ_16/𝔽_97 m=8, is the z=0 fiber 100% antipodal.)
+
 ## Honest status
 
 - Fold decomposition E_2 = profile ⋉ sign: **[THEOREM, elementary, verified]**.
@@ -82,11 +111,23 @@ which is a genuinely more structured — and plausibly more tractable — target
   **exponentially loose**, so not sufficient.
 - Λ_prof, Λ_sign individually annealed (w=1-type): **[conj, verified small]**,
   reducible to the proved w=1 case.
-- The closing lemma (decorrelation of the two w=1 layers off the condensate):
-  **[open]** — the real target, now a degree-1 correlation statement on the fold
-  tower, not a degree-2 multivariate Vinogradov. Induction w → w−1 down the
-  tower would then close all w for 2-power domains, base case w=1 (proved).
+- Decorrelation lemma (gas is Poisson-scale off the condensate): **[conj,
+  verified true to μ_32]** — the target holds empirically, Λ_max ≈ poly·max(1,A).
+- The closing lemma **[open]**: reduce X_{(z1,z2)} = Σ_T N(T,z1)·M(T,z2) to
+  annealed. Named ingredients: (a) the profile w=1 fiber (proved-class);
+  (b) the signed-sum sign layer N(T,z1) — an **Erdős–Littlewood–Offord
+  anticoncentration over 𝔽_p** for the roots {r_j}, empirically annealed
+  (Λ_sign ≈ 2^{|T|}/p, no bad support found); (c) their **decorrelation over
+  supports T**, which the gas test confirms but no argument yet proves.
 
-Reframes the kernel for the FRI-relevant (2-power) domains onto the fold axis and
-into the degree-1 world; does not solve it. General (non-2-power) s lacks the
-clean tower. Independent of the MCA track; feeds the LIST challenge only.
+**Net, fully honest.** The fold-descent (i) confirms the kernel target is *true*
+for 2-power domains (Λ_max ≈ poly·max(1,A)), and (ii) names its ingredients
+(ELO-over-𝔽_p + w=1 + decorrelation). It does **not** prove it, and two hopes
+were corrected by experiment: the decomposition is analytically the *same*
+object (no character-sum shortcut — any proof must be combinatorial/inductive),
+and the z=0 condensate is a coherent symmetry effect, not a clean recursive
+tower, so induction down the tower is not structurally free. Progress: the
+kernel is confirmed true and reduced to a degree-1 (ELO) target on the fold axis
+for the FRI-relevant domains — a better-posed problem than the degree-2
+multivariate Vinogradov [NOT FOUND], but still open. General (non-2-power) s
+lacks the tower. Independent of the MCA track; feeds the LIST challenge only.
