@@ -107,3 +107,79 @@ corpus's Diophantine-monodromy work is not wasted: it independently corroborates
 a result Katz and Tiep prove, and it supplies the imprimitive exclusion in a form
 their Thm 2.4.4 leaves open. But "measured, not proved" no longer applies to the
 `G°_geom = SL₂` step.
+
+---
+
+## 6. §§10.2–10.3 read — A0(2) is CLOSED, and the dihedral exclusion is unnecessary
+
+*§10.2 is "The `(A,1)`-case" — exactly ours. Theorem 10.2.4 assumes `D ≥ 3`, but
+**Remark 10.2.5 treats `D = 2` explicitly**, which is our rank.*
+
+### Remark 10.2.5, verbatim (our case)
+
+> *"For `H := H_{big,2,1,θ}`, we have `p` odd, and its determinant is
+> `L_ψ ⊗ L_{χ₂}`, so when its `G_geom` is infinite, it must be
+> `{γ ∈ GL₂ | det(γ)^{2p} = 1}`. Thus **`F(2,1,θ)` will have
+> `G_geom = {γ ∈ GL₂ | det(γ)^p = 1}`**. Again by Theorem 2.4.4, **`G_geom` for
+> `F(2,1,χ)` will be infinite for `p > 5`**. In fact for `p = 3`, `G_geom` is
+> finite precisely when `χ = χ₂`, and for `p = 5` `G_geom` is infinite for all
+> nontrivial `χ`."*
+
+### What this settles
+
+> **For `p > 5`: `G_geom(F(2,1,χ)) = {γ ∈ GL₂ : det(γ)^p = 1}`,
+> unconditionally — hence `G°_geom = SL₂`.**
+
+**The corpus's dihedral/imprimitive exclusion is NOT NEEDED.** Katz–Tiep settle
+the infinite-vs-finite dichotomy outright at `p > 5`; there is no residual case
+to kill by measurement. §2's citation chain simplifies to a single step.
+
+**The finite cases are completely classified** (Theorem 10.2.6): `G` is finite
+iff one of (i)–(v). For `A = 2` with `χ` nontrivial, only (i) can hold
+(`p > 2`, `A = (q+1)/2` forces `q = 3`, i.e. `p = 3`, with `χ = 1` or `χ₂`) —
+matching Remark 10.2.5's "for `p = 3`, finite precisely when `χ = χ₂`".
+
+### This also locates my specialist §5 concern exactly
+
+`χ = ρ^j` is the quadratic character `χ₂` **precisely when `j = d/2`** — the index
+`specialist_review_layer1.md` §5 singled out as carrying FKM's special involution,
+and the same index the corpus's "`d = 2` is degenerate" observation points at.
+
+> **Katz–Tiep confirm `j = d/2` is the exceptional index — but only at `p = 3`.**
+> For `p > 5` it is as good as any other `j`. So the concern was correctly
+> *located* and is *empty at every prime that matters*.
+
+### The determinant, independently corroborated
+
+Remark 10.2.5 states `det H_{big,2,1,θ} = L_ψ ⊗ L_{χ₂}` — an Artin–Schreier times
+a Kummer. That is **the same shape as A0(3)/E4's
+`det 𝓕_j = c_j·L_{χ_(j)} ⊗ L_{ψ(−1/4t)}`**, now from the published side. It also
+re-confirms the finite-order determinant used in `specialist_review_layer1.md`
+§6.7.2 (`det^{2p} = 1` upstairs, `det^p = 1` after the `[A]`-pullback).
+
+### Revised status of A0
+
+| A0 item | before | now |
+|---|---|---|
+| (1) rank 2, irreducible | measured + Diophantine | **derived** (GOS + FT of `[2]_*`), §2–3 of specialist review |
+| (2) `G_geom ⊇ SL₂` | measured (2nd moment, Larsen, dihedral exclusion) | **CITED** — Katz–Tiep Rem. 10.2.5, `p > 5`, unconditional |
+| (3) `det = Kummer ⊗ L_ψ` | `[MEASURED exact]`, E4 unwritten | **derived** (E4 Add. 4/6) **+ corroborated** (Rem. 10.2.5) |
+| (4)/(5) twist-distinctness | measured | unchanged — still the corpus's own |
+
+**Two of A0's four inputs are now published theorems, and a third is derived
+three ways.** What remains genuinely the corpus's own is the twist-distinctness
+(4)/(5) — which is exactly what FKM's Def. 2.1(4)/Remark 2.2 needs, and which no
+external source covers because the *family* `{𝓕_j}_j` across `j` is the corpus's
+own construction.
+
+### Caveats
+
+- The `p > 5` threshold is Katz–Tiep's; the corpus's `p ≥ 7` was *stricter*, so
+  nothing breaks — but the write-up should quote `p > 5` and cite, not `p ≥ 7`
+  and argue.
+- `G_geom` vs `G°_geom` across the `[2]`-pullback and the `ρ^{−j}(s)` twist still
+  needs care (§4 caveat stands). Rem. 10.2.5 already accounts for the `[A]`-pullback
+  on *their* side (`det^{2p} → det^p`); our extra twist is not covered by it.
+- I have **not** read §10.3 (the `(A,B)`-case, `B ≥ 2`) in detail — it is not
+  needed for `(2,1)`, but would matter if the programme ever moves to `w > 2`,
+  where the analogous family may have `B ≥ 2`.
