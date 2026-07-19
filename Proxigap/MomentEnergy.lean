@@ -111,4 +111,24 @@ theorem momentEnergy2_eq (G : Finset F) (h2 : (2 : F) ≠ 0) :
   rw [hconst, hind] at hsplit
   omega
 
+/-- The load-bearing consequence in the form the tilted-Halász level-set estimate
+`#{ξ : |P(ξ)| ≥ τ} ≤ p²·R_2/τ⁴` consumes: the moment-curve energy is `≤ 2|G|²`,
+with **no accidental excess** over the diagonal. -/
+theorem momentEnergy2_le (G : Finset F) (h2 : (2 : F) ≠ 0) :
+    momentEnergy2 G ≤ 2 * G.card ^ 2 := by
+  rw [momentEnergy2_eq G h2]; omega
+
+/-- Specialization to the smooth-domain field `ZMod p` (`p` prime, `p ≠ 2`): for
+any `G ⊆ 𝔽_p` — in particular the smooth domain `G = μ_s` — the moment-curve
+additive energy is exactly `2|G|² − |G|`, i.e. `R_2 = 2s² − s`.  A per-field,
+machine-checked certificate of the diagonal-exactness underlying the fixed-`w`
+list-challenge bound. -/
+theorem momentEnergy2_zmod {p : ℕ} [Fact p.Prime] (hp : p ≠ 2) (G : Finset (ZMod p)) :
+    momentEnergy2 G = 2 * G.card ^ 2 - G.card := by
+  refine momentEnergy2_eq G ?_
+  intro h
+  have h' : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h
+  rw [ZMod.natCast_eq_zero_iff] at h'
+  exact hp ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).mp h')
+
 end Proxigap
