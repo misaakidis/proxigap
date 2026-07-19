@@ -21,8 +21,11 @@ closed form**, reducing everything to an "excess" term; the excess was shown to
 be a **two-component** object (birthday + algebraic); the two defining conditions
 were proved to sit at **consecutive levels of the FRI tower**, with no
 characteristic-zero degeneracy available; and the remaining obstruction is a
-correlation between those levels. Along the way four of my own claims were
-retracted, mostly for under-sampled `max`-statistics.
+correlation between those levels. **Then a late check dissolved much of the
+downstream reading**: the "anomalously small norm / resonance" signature that
+§§12–13 were built on turns out to be an order statistic. Along the way
+**twelve** of my own claims were retracted or corrected — see §9, which is the
+section to read first.
 
 ---
 
@@ -233,7 +236,7 @@ at controls) — real but worth ≈1.7× against a spike of 22×. The anomaly is
 an average of `0.9 s^5` per prime, i.e. **the trivial bound**. Any proof must use
 the *distribution* of prime factors, not their size.
 
-### 7.6 The anomaly recurses down the tower `[MEASURED, thin]`
+### 7.6 The anomaly recurses down the tower `[MEASURED, thin]` — quantified in §13.1
 
 The spike prime `7937` is anomalous at **both** level 6 (`r₁ = 3.04`) and level 5
 (`r₁ = 3.29`); all five controls sit at `≈1` or below at both. One spike prime —
@@ -263,26 +266,64 @@ algebraic half is the obstruction**.
 
 ## 9. Retractions — my own claims that did not survive
 
-| claim | fate | how it was caught |
+**This is the longest section for a reason.** Ordered by how much downstream work
+each one invalidates.
+
+### 9.1 The expensive one: the small-norm / resonance reading
+
+| claim | fate |
+|---|---|
+| "spike invariants have exceptionally small norm" (`targetEprime.md` §8.1) | **DEFLATED** — they sit at the 2nd percentile, exactly where the minimum of 34 draws belongs |
+| "resonance form `N = 2^k·p` is a structural signature" | **DEFLATED** — with `\|N\| ≈ 1.6·10⁴` and `p \| N`, `p = 7937`, the cofactor is *forced* to be 2, 4, 8 |
+| "one associate class of 10" (`targetEprime.md` §11) | **DEFLATED** — ten invariants of norm `4p` in `𝔭` generate `π²𝔭` by unique factorisation, so they *must* be associates |
+| "the `φ=16→φ=32` crossover is real" (§10 of `idea3_...`) | **DEFLATED** — it is the norm distribution widening plus more collision orbits |
+| idea 4 "confirmed, more strongly than credited" | **withdrawn** |
+
+**How it was caught**: comparing the observed minimum against the *order statistic*
+for the number of draws that produced it. Observed percentiles `0.021` and `0.071`
+against expected `1/(k+1) = 0.029` and `0.059`.
+
+> **I had checked four baselines — the maximum `6^{φ}`, a `6^{φ/2}` heuristic, an
+> extrapolated median, and a measured median — and reported the anomaly as robust
+> because all four agreed. They were all the wrong comparison.**
+> **Agreement among several wrong baselines is not corroboration.**
+
+### 9.2 Retracted theorems and predictions
+
+| claim | fate | caught by |
+|---|---|---|
+| §7.2 "no `ℂ`-degenerate family, so the `1/p²` rate is not undercut" | **REFUTED** — signed-permutation pairs have `y = 0` identically | factoring invariants (`targetEprime.md` §8.2) |
+| §8.1's norm baseline `6^{φ(s)}` | **wrong baseline** — typical is `≈6^{φ/2}`, and even that is off | `s=16` enumeration |
+| "`s=32` is where separation begins" | **REFUTED** — the observed invariant is *at* the median | full `s=32` enumeration |
+| "`median ≈ 1.92^{φ}`" | **drifts** — `C: 1.934 → 1.884`; over-predicts `φ=64` by 2.7× | `φ=64` probe |
+| extrapolated `median(64) ≈ 8.9·10⁹` | **10× high** — measured `8.70·10⁸` | direct sampling |
+| §8.2's "49th percentile" | **wrong measure** — `~76th` under the `(A,B)` weighting | validation failure in §9 of `idea3_...` |
+| idea 1's "norm-chain collapse" | **prediction failed** — the implication is automatic and vacuous | §13.1 |
+| the spike is Littlewood–Offord degeneracy | **refuted as the mechanism** | max cluster size is 2 |
+
+### 9.3 Earlier retractions (Layer 2 and sampling)
+
+| claim | fate | caught by |
 |---|---|---|
 | the Layer-2 gap is `√d` | **retracted** — it is one factor of `d` | reading `prove_B2_assemble.md` |
 | route C is the highest-value action | **retracted** — it is Door A, already refuted | reading the corpus |
-| `max_p excess ≍ 4.5s²`, "remarkably stable" | **retracted** — undersampling | widening the window: `4.50`→`18.00` at `s=64` |
-| "powers of two are more stable" | **in doubt** — `max/mean` 17.5 vs 27.6 | equal-sampling comparison |
+| `max_p excess ≍ 4.5s²`, "remarkably stable" | **retracted** — undersampling (`4.50 → 18.00` at `s=64`) | widening the window |
+| "powers of two are more stable" | **in doubt** | equal-sampling comparison |
 | excess governed by `odd(s)` | **refuted** | two controlled sweeps |
-| the spike is LO degeneracy | **refuted as the mechanism** | cluster sizes max out at 2 |
-| non-powers-of-two are "larger and growing" | **corrected — cherry-picked** | the `odd=7` family disproves it |
+| non-powers-of-two are "larger and growing" | **corrected — cherry-picked** | the `odd=7` family |
 
-**The recurring failure mode**, worth carrying forward:
+### 9.4 The two failure modes, stated for reuse
 
-> A heavy-tailed maximum plateaus between jumps. Observing a plateau — even a long
-> one, even "saturating at the first sample" — is **not** evidence of a ceiling.
-> For any `max`-based statistic, vary the sample size over at least an order of
-> magnitude before claiming stability.
+> **(i) A heavy-tailed maximum plateaus between jumps.** A plateau — even a long
+> one, even "saturating at the first sample" — is not evidence of a ceiling. Vary
+> sample size by an order of magnitude before claiming stability.
+>
+> **(ii) The null for "is this anomalously small?" is the order statistic** for
+> the number of draws that produced it — not the maximum, not a heuristic scale,
+> not the median.
 
-And the pattern the reviewers had already flagged held all session: **the
-structural observations were right, the inferences drawn from them were often
-wrong.**
+And the reviewers' pattern held throughout, now including my proofs: **the
+structural observations survived; the inferences drawn from them mostly did not.**
 
 ---
 
@@ -317,19 +358,14 @@ in this session is `R_3(𝔽_p) − D_3 − …` — so it was worth machine-che
 | `E_p[excess] ≍ N_3` | `[MEASURED]` §6.3 |
 | two-component law | `[MEASURED]`/`[PROPOSED]` §6.4 |
 | conditions at consecutive tower levels | `[THM]` §7.1 |
-| no char-0 degeneracy for `s = 2^v` | `[THM]` §7.2 |
+| no char-0 degeneracy for `s = 2^v` | **`[REFUTED]`** §7.2, §9.2 |
 | divisor counting ruled out | `[THM]` §7.5 |
+| norm distribution depends on `φ(s)` only | `[MEASURED]` §13.2 |
+| small-norm / resonance signature | **`[DEFLATED]`** §9.1 — order statistics |
 | **Target E / E′** | **`[OPEN]`** |
 | B2_assemble, general `s` | `[QUESTIONED]` |
 | `max_p excess` growth exponent | `[OPEN]` — data too erratic |
-
-**Next actions, in order.** (1) More spike primes, to make §7.6's recursion claim
-carry weight. (2) Bound the lifting rate at consecutive tower levels — §7.4's
-corrected target, the live form of Target E′. (3) Finish the Lean general theorem
-along the documented route. (4) Everything else in `live_routes_B2.md` is
-unchanged.
-
----
+| ideal privacy as the final lemma (§12) | **`[ARGUED, evidence weakened]`** — see §13.4 |
 
 ## 12. Cross-track synthesis (Fable track, post-review): the spiral has closed
 
@@ -400,3 +436,76 @@ problem's coordinate system, never its mechanism.
 (2) §12.3.1 norm-chain test [cheap];
 (3) more spike primes for §7.6 [as previously listed];
 (4) then the privacy lemma attempt with the gauge-fixed ideal state space.
+
+
+---
+
+## 13. The four handoff ideas: outcomes
+
+*Added after executing all four of the handoff's proposed probes. §12's synthesis
+is left as written; this section records what the probes actually returned,
+including where they undercut §12.*
+
+### 13.1 Idea 1 — norm-chain collapse: **prediction failed, factorisation gained**
+
+`𝔭 | x ⟹ 𝔭 | x·σ(x) = N(x) ∈ ℤ[ω]`, so `𝔭′ | N(x)` — **automatic**, hence vacuous
+as an explanation, and at weight 36 rather than 6. Measured 12/12 as forced.
+
+Test B: level-`v` collisions inject into the level-`(v−1)` excess, but account for
+only **8.8%** of it (34 orbits against ≈387). The lower level is the reservoir,
+not the consequence.
+
+**What it bought instead** — the spike factors cleanly:
+
+    3.29 (level-(v−1) excess) × 6.4 (enhanced lifting rate) = 21.1 ≈ r₂ = 22.25
+
+and the `3.29` reproduces the independently measured `r₁(s=32)` exactly. **§7.6's
+"the anomaly recurses" now has a magnitude**: ~⅓ of the spike (log scale) sits at
+level `v−1` and is *not* inherited from level `v`.
+
+### 13.2 Idea 2 — per-prime privacy: **measured, then reinterpreted**
+
+Raw-tuple version is vacuous (`≈ s⁴`, automatically `poly(s)`). Class version:
+`1, 1, 11` classes at the worst prime for `s = 16, 32, 64`, against a census of
+order `10²`. The associate test **verified** the `s=16, 32` "single unit orbit"
+readings, and **explicit union–find enumeration** confirmed the `s=64` split into
+`[2,2,2,2]` (total 11 classes, correcting the norm-proxy count of 8).
+
+**But §9.1 reinterprets this**: few classes share `𝔭` because *small norms force
+determined ideals*, not because of a privacy mechanism. The measurement stands;
+the mechanism reading does not.
+
+### 13.3 Idea 3 — Serre-exceptional endgame: **viable only under one reading**
+
+- `excess > 0` as "exceptional" is **refuted** — a rising fraction, `0.25 → 0.73`.
+- `excess ≫ N_3` is sparse (`0.00–0.05`), and is the reading the theorem needs.
+- **New constraint**: the off-list theorem must be `O(N_3)`, not `excess = 0`.
+- **Forward test BLOCKED**: at `s=16` there is no norm separation to exploit
+  (58% of the family has `\|N\| ≤ 2000`); at `s=64` enumeration means `~10¹⁰`
+  elements. *Uninformative where feasible, infeasible where informative.*
+
+### 13.4 Idea 4 — discovery engine: **confirmed, then deflated**
+
+Initially the strongest result: invariants of norm `2^k·p` exactly, matching
+`u·π^k·σ_t(α)` verbatim, with the corpus's weight-4 census as precedent (weight
+mismatch noted). **§9.1 removes it**: at the 2nd percentile with `p | N`, the
+`2^k` cofactor is forced. **Galois never contributed** (0 twisted matches) — the
+`σ_t` in the resonance form appears inert for this weight-6 family.
+
+### 13.5 Net effect on §12
+
+| §12 claim | after the probes |
+|---|---|
+| the algebraic component **is** the unit-resonance object | **weakened** — the resonance signature is an order statistic; the *objects* still coincide in type, but the evidence offered was not evidence |
+| convergence from two directions is strong evidence | **unaffected as an observation**, but §12.1's "receipts" (the resonance form at `p=7937`) are now deflated |
+| the fold is coordinate system, never mechanism | **unaffected** — and idea 1's vacuous norm-chain is another instance |
+| §12.3.1–4 proof shape | 1 failed, 2 reinterpreted, 3 blocked, 4 deflated |
+
+**One correction to §12.1's framing**: the corpus family
+(`lit_verify_resonance_privacy.md`) is **weight 4** (house ≤ 4); ours is **weight
+6**. Same object *type*, not the identical family — "verbatim" is too strong.
+
+> **Honest net**: §12's convergence observation may still be right, but this
+> session did not supply evidence for it. What it did supply — Layer 1 closed,
+> `R_3(ℂ)` exact, the FRI⟺Lam–Leung identification, the tower-level structure,
+> and divisor counting ruled out — is in §§1–7 and is unaffected.
