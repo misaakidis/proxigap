@@ -28,3 +28,4 @@ import Proxigap.Rigidity
 import Proxigap.InteriorBound
 
 import Proxigap.DiagonalEnergy
+import Proxigap.DepthCollapse

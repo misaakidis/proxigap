@@ -53,6 +53,18 @@ potentially reducing A2 to a Sage script (`jacobi_weights_w2.py`) with the
 measured `p^{5/2}` and the Salié `d=2` anomaly as integer-exact checks.
 Gate: lit sweep #14 (strands 1–4) to see what the diagonal-systems and
 Newton-polygon literature already has — NO prior sweep searched this face.
+**GATE RESULT (sweep #14, audited, 2026-07-19): partially built.** The
+single-sum p-adic layer exists — Blache–Férard–Zhu (MRL 15, arXiv:0706.2340)
+give Hodge–Stickelberger slopes for exactly our composed phase `P(x^d)`
+(fixed `w`, generic coefficients); Cochrane–Pinner's `M` IS our full-field
+`M_w` with AP exponents as their Example 3.1 (`M ∼ (∏ jd)·p^w`, diagonal-
+dominated); Bourgain's Mordell applies pointwise at fixed `w`, `d ∼ √p`.
+**The `k = w+1` moment-level weight computation is [NOT FOUND]** — A2′ is
+novel work built on BFZ+Gross–Koblitz infrastructure, not a pre-built recipe.
+Also [NOT FOUND]: HD product for the `d → 2d` fold of lacunary families
+(idea V is unclaimed), and any conditional-on-structured-list FRI soundness
+(B6 unclaimed; LPC "list" is a name collision). Experts: Cochrane/Pinner,
+Shparlinski (+Rudnick/Garaev), Zhu/Wan/Blache.
 
 **A3. Propagation `k = w+1 → all k`.** [conditional on A1 or A2]
 Via the identified monodromy group (Deligne equidistribution gives all moments
@@ -75,10 +87,14 @@ rank/Swan grow. Do not start here.
 list; near-even wing = benign domain-halving (one short [DERIV] transfer
 lemma to write). Skeleton in `notes/direction_condensate_certified_fri.md`.
 
-**B2. Lean the depth-collapse theorem.** [short; high value]
-P5 is a one-paragraph algebraic fact (cross-terms drop below the level code
-degree); machine-checking it makes the detector's core citable. Target:
-`Proxigap/DepthCollapse.lean`, statement over any field, any even `n`.
+**B2. Lean the depth-collapse theorem.** [DONE 2026-07-19]
+`Proxigap/DepthCollapse.lean` (root-wired, full build 3049 jobs, std axioms,
+0 sorry, warning-clean): `fold` (coefficient-level FRI fold), `fold_coeff`,
+`fold_eval` (the denominator-cleared protocol identity
+`(P(x)+P(−x))x + γ(P(x)−P(−x)) = 2x·(fold γ P)(x²)`, valid at x=0),
+`fold_natDegree_le`, and **`depth_collapse`**: for `4 ∣ m`, `deg T < m`, the
+twice-folded `X^m + T` differs across any two challenge pairs by degree
+`< m/4` — the detector's core, machine-checked over any field.
 
 **B3. Detector robustness.** [experiment]
 The deployed statistic needs exact-zero → near-zero thresholding: measure the
