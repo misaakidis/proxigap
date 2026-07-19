@@ -403,3 +403,108 @@ names the `κ = 2w` crossover that organises the whole phase plane.
   annealed branch is the only other behaviour. Round 3's `(16,17)` data
   already suggests yes; a clean `κ = 2w ± 2` scan would settle it.
 - Do **not** attempt boundary+gas again. §10.2(a) is the reason.
+
+---
+
+## 11. Round 7: rethinking (b) — the triviality boundary, and the tower
+
+*Script: `../experiments/fold_moment_recursion7.py`. Rounds 1–6 all measured
+**one rung**; (b)'s claim is about **`log n` rungs composed**. Two structural
+facts I had not named say composition is where the risk lives.*
+
+### 11.1 The exact triviality boundary (this is a theorem)
+
+> **Newton triviality.** If `w ≥ κ` and `p > κ`, then
+> `R_κ(w, μ_n) = D(κ, n)` **exactly**.
+>
+> *Proof.* The power sums `p_1..p_κ` determine `e_1..e_κ` by Newton's
+> identities (denominators `1..κ`, invertible as `p > κ`), hence determine the
+> multiset. So matching power sums ⟺ equal multisets ⟺ permutation. ∎
+
+Verified 12/12. **This is why round 1 measured nothing** (κ=3, w=4) and why
+`R_top` was byte-identical across all six primes there.
+
+> **⟹ every rung with `κ ≤ w` is a tautology; all of (V)'s content lives
+> strictly at `κ > w`.** First thing to check in any future Vinogradov
+> experiment in this corpus.
+
+*My T1 prediction was stated as an "iff" and is **REFUTED** in that form*:
+`R = D` also occurs accidentally at `κ > w` when the domain is too small to
+host any excess — e.g. `(n=8, w=2, κ=3)`, the seed itself, is exactly diagonal
+on `μ_8`. Only the forward (Newton) direction is real; the converse is the
+same "arithmetically empty" phenomenon as round 1, not a boundary.
+
+### 11.2 The rung does not preserve shape
+
+The rung sends `(w,n) → (w/2, n/2)` but leaves `κ` alone (a κ-tuple folds to a
+κ-tuple). **So `κ/n` doubles every rung.** The tower therefore necessarily ends
+deep in the `κ ≫ n_t` regime — precisely the corner where round 2's naive
+envelope broke by 18×.
+
+And in the true prize regime this is not a late-rung nuisance but the whole
+story: the agreement parameter is `κ = m = Θ(n)` and `w = Θ(n)`, so `κ/n` is a
+constant from rung 0.
+
+### 11.3 The right reformulation: monotone normalized excess
+
+Since `slack = ρ/envelope = (R₀/D₀)/(R₁/D₁)` when the envelope is the diagonal
+branch, **`slack ≤ 1` says exactly that `R/D` is monotone along the tower**.
+If it held at every rung the tower would telescope,
+
+    R_κ(w, μ_n)/D(κ,n)  ≤  R_κ(w_t, μ_{n_t})/D(κ,n_t),
+
+with the `2^κ` bookkeeping cancelling entirely. That is a much cleaner target
+than "`ρ ≤ C`" — and it relocates the risk to the **terminal** object.
+
+*Endgame check*: at `w = Θ(n)` the tower runs `t = log w` rungs and lands on a
+domain of size `n/w = O(1)` with `κ = Θ(n)`. Terminal excess
+`R_κ(1,μ_c)/D(κ,c) ≈ κ^{(c−1)/2}/p`, which at `κ = Θ(n)`, `p ≈ n²`, `c = O(1)`
+is **poly(n)** — and (V) explicitly allows `poly(s)` loss. **The endgame
+survives.**
+
+### 11.4 The two-rung tower, measured
+
+`(w=4, μ_32) → (w=2, μ_16) → (w=1, μ_8)` at `p=97`, `κ = 2..24` (w=1 is the
+additive-energy level, which is *closed* — a genuine miniature of (b)'s
+endgame).
+
+| κ | slack₁ | slack₂ | total | κ/n₂ |
+|---|---|---|---|---|
+| 4 | 0.745 | 0.359 | 0.267 | 0.50 |
+| 6 | 0.201 | 0.461 | 0.093 | 0.75 |
+| 8 | 0.050 | **1.019** | 0.051 | 1.00 |
+| 12 | 0.148 | 1.000 | 0.148 | 1.50 |
+| 16 | 0.961 | 1.000 | 0.961 | 2.00 |
+| 24 | 1.000 | 1.000 | 1.000 | 3.00 |
+
+- **T2 (composition) — holds**: max total slack **1.0000**, max single-rung
+  slack **1.0187**. No compounding.
+- **T3 CONFIRMED**: the deep corner is handled by the *exact* diagonal —
+  `slack₂ → 1.0000` for all `κ/n₂ ∈ [1,3]`. Round 2's 18× break was **purely
+  the mis-set diagonal**, not a real effect.
+- **T4**: slack rises to ≈1 and *saturates*; it does not degrade with shape
+  drift. At large κ both sides are fully annealed (`env` = the `2^κ/p^{w/2}`
+  branch), so `slack = 1` there is trivially true — the informative window is
+  `κ = 5..16`, where slack₁ dips as low as **0.044**.
+
+### 11.5 Two honest corrections to this round's own output
+
+1. **The "compose? exact" column is worthless.** By construction
+   `ρ_tot = ρ₁ρ₂` and `env_tot = env₁env₂`, so `slack_tot = slack₁·slack₂`
+   is a *definitional identity*, not a check. It should not have been printed
+   as evidence. The real content is that each `slack_i ≲ 1`.
+2. **Strict monotonicity is FALSE.** `slack₂ = 1.0187` at κ=8 — the
+   diagonal/annealed crossover — so `R/D` is *not* monotone; it overshoots by
+   ~1.9%. The clean telescoping statement of §11.3 must therefore be weakened
+   to `slack ≤ 1 + η` with `η ≈ 0.02`, giving a tower loss
+   `(1+η)^{log₂ n} = n^{0.027}`. Still poly, so (b) is unharmed — but the
+   elegant "monotone excess" formulation does not survive contact.
+
+### 11.6 Net
+
+(b) survives the composition test, which was its real untested claim. The
+per-rung constant does not grow along the tower, the `κ ≫ n_t` corner is tame
+once the diagonal is exact, and the endgame's terminal loss is poly. The proof
+obligation (§8.1) is unchanged, but it is now better targeted: prove
+`slack ≤ 1 + O(1/n)` per rung — equivalently, near-monotonicity of `R/D` along
+the fold — rather than any absolute bound on `ρ`.
