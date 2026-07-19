@@ -114,11 +114,12 @@ at `w = Θ(n)` the overwhelming majority of `ξ` are dense. Restating the obstac
 more accurately is not progress against it. The honest position:
 
 - `r ≤ 1`: closed form, all `w`, all `κ`. **Done** (§1).
-- `r = 2`: reduces to the `w = 2` curve problem. **Done modulo** re-running the
-  monodromy package for the sheaf `t ↦ ∑_a ρ^j(a)ψ(a^i + t a^k)` — its local
-  invariants (rank, `Swan_∞`, tameness) must be recomputed for general `(i,k)`;
-  they are *not* automatically `(rank 2, Swan_∞ = 1)` as at `(i,k) = (1,2)`. **I
-  have not done this**, and it is the natural next step.
+- `r = 2`: reduces to the `w = 2` curve problem. **Still a reduction, not a
+  theorem** — the monodromy package for `t ↦ ∑_a ρ^j(a)ψ(a^i + t a^k)` is not
+  done. Attempted in `notes/layer1_ik_sheaf_invariants.md`: the rank is derived
+  (`= k` for `i < k`) and confirmed at `k = 2, 3`, but **`Swan_∞` is not
+  determined at all**, so there is no `C₀` for these sheaves, and irreducibility /
+  `G_geom` / distinctness / determinant are untouched.
 - `r ≥ 3`: open. Needs either a fibration of the `(r−1)`-dimensional base into
   curves with uniformity in the fibration parameter, or higher-dimensional
   machinery (Katz *Sommes exponentielles*, Fouvry–Katz stratification), or the
