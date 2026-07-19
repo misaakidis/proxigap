@@ -69,30 +69,58 @@ A typical FRI soundness term is of the form \(|\Lambda|/|\mathbb F|\) (or an MCA
 
 ---
 
-## 6. State of the barrier (updated 2026-07-19)
+## 6. State of the barrier (final update, 2026-07-19)
 
-The open kernel behind the AMBER band has been reduced, over this research
-round, to **one elementary counting statement** (`../open_problem.md`, "current
-sharpest form"): *solutions of `Σaᵢ = Σbᵢ, Σaᵢ² = Σbᵢ²` with six variables in
-a subgroup of size ≈ √p number `(6+o(1))s³` — diagonal only.* What this means
-for FRI:
+**The excess dictionary (use this mental model).** For
+`𝒞 = RS[𝔽, ℒ, k]`, `ℒ = μ_n` smooth, rate `ρ`, radius `δ`: write the
+**excess** `w = (1−δ−ρ)·n` — how far the agreement `m = (1−δ)n` sits above
+the dimension `k`. Then the entire proven/open frontier reads off `w`
+(`layer1_all_k_680.md` §1):
 
-- **Nothing changed about deployed soundness** — Johnson-band operation stays
-  unconditionally proven; the barrier concerns rate *above* Johnson.
-- **The barrier is no longer "amorphous rigidity".** Its per-class half is now
-  a theorem with an absolute constant, uniform in the domain parameter (FKM +
-  monodromy of the twist family, `notes/a0_closures.md`); what remains is one
-  mixing/equidistribution statement whose growing parameter (`d ∼ √p`, i.e.
-  the *co-index* of the FFT domain) sits on the favorable side of the known
-  theory. Practically: the two-fluid AMBER estimate now rests on "everything
-  proved except one named cancellation, measured to hold in the strongest
-  form" — materially stronger evidence than a bare conjecture.
-- **Detector-side (condensate-certified FRI, `direction_condensate_certified_fri.md`)**:
-  the per-round case analysis (gas wing / near-even wing / detector-visible
-  middle band) is unchanged and now sits on the same proven monodromy
-  foundations; the depth-collapse detector core is machine-checked
-  (`Proxigap/DepthCollapse.lean`), with deployment thresholding tracked as
-  plan item B3.
+| band (in `w`) | radius | status |
+|---|---|---|
+| `δ < 1−√ρ` (Johnson) | any `w` | **proved unconditionally** — deployed soundness lives here; every batching arity [Lean] |
+| `w = O(1)` | `δ = 1−ρ−O(1/n)`, capacity-approaching | **proved** (tilted Halász): worst-case list = average × poly. *Caution: the average `A` itself is exponential here — this is a structure theorem, not a bigger safe band* |
+| `w = 2` slice (the analytic template) | — | **everything proved except ONE mixing statement**: per-class bounds at every moment order, `d`-uniform, absolute constants (`FKM + monodromy`, `a0_closures.md`, `layer1_all_k_680.md`); the boxed κ-uniform mixing ask (`../monodromy_w2_problem.md`) is the entire remainder |
+| `w = Θ(n)` | `δ = 1−ρ−Θ(1)`, the above-Johnson bulk — **where the rate gains live** | open; the two-layer architecture + measured flat constants are the transfer evidence; also the new record `R₃ = 6s³ + O(s^{18/5})` on the seed |
+| `δ ≥` audited floor | — | **provably broken** [audited, replayed] |
+
+**What Ethereum can consume today (no conjectures):**
+
+1. **Parameter certification** — `linter/stark_lint.py` GREEN/AMBER/RED with
+   every verdict traceable (Lean theorem or audited row). GREEN-Johnson now
+   also covers every interleaving arity; budgets must be priced at max over
+   intermediate fields.
+2. **Per-round soundness pieces, proved**: the gas-half theorem (per-round
+   bad-challenge fraction with the cluster count as explicit input) and the
+   near-even domain-halving transfer with *sharp* constant `4w/n`
+   (`m1_gas_half_theorem.md`); the rung identity and the fold-persistence
+   signature — a subgroup-supported error folds with relative weight exactly
+   `s/m` — as a **regression-test oracle**: inject condensate errors (F97
+   certified break instances in-repo) and check the predicted persistence.
+3. **Depth-collapse fact, machine-checked** (`Proxigap/DepthCollapse.lean`):
+   deg-≤m-coset words have challenge-independent twice-folded distance.
+   *Honest caveat from B3*: the binary variance detector is **not deployable
+   on toy evidence** (generic words can sample zero variance at small n);
+   until a large-`n` concentration analysis is done, the certified side-check
+   is the **enumerative** one — test against the explicitly enumerable
+   condensate list, which needs no threshold.
+4. **Domain/prime hygiene, theorem-backed**: pure 2-power domains (mixed
+   radix has provably larger list floors); per-field gas-emptiness census
+   below the accident onset `s_m(p) = Θ((m!p)^{1/(m−1)})` — a finite
+   computation upgrading AMBER to per-field conditional certificates;
+   challenge-grinding resistance is a soundness parameter (the exceptional
+   generator set is `q^{−s}`-sparse).
+
+**What changes if the mixing statement falls.** (V) at `w = 2` closes; the
+architecture transfers to `w = Θ(n)`; smooth-domain RS list decoding moves
+from Johnson toward capacity — for Ethereum's FRI/STIR/WHIR stacks this is
+**fewer queries / smaller proofs at the same 2⁻¹²⁸ security**, on exactly
+the production FFT domains (BabyBear/KoalaBear/Goldilocks). The statement is
+posed, in the experts' formalism, with all supporting data, in
+`../monodromy_w2_problem.md` — circulation-ready. Conversely, a mixing
+*counterexample* would locate the true list radius and harden the current
+floors into a ceiling; either outcome ends the AMBER band's ambiguity.
 
 ## 7. Pointers in-repo
 

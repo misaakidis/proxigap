@@ -116,6 +116,35 @@ this corpus. Every item is tagged with its backing: [Lean] machine-checked,
     conjectured/proven soundness modes); the linter's GREEN/AMBER/RED is a
     machine-checkable version of the same discipline.
 
+## Update (end of 2026-07-19 research round)
+
+Status changes to the items above, all evidence-graded:
+
+- **C.9 (antipodal statistic) — downgraded to enumerative form.** The
+  depth-collapse fact behind the detector is now machine-checked
+  (`Proxigap/DepthCollapse.lean`), but B3 thresholding **failed at toy
+  scale** (generic words can sample zero fold-variance; contamination breaks
+  exactness at weight 1). Until a large-n concentration analysis exists, use
+  the **enumerative side-check** — compare against the explicitly enumerable
+  condensate list — not a variance threshold. The regression-test item
+  (C.12, inject condensate errors, check the exact `s/m` fold-persistence)
+  is unaffected and remains the strongest free test.
+- **C.13 (per-round accounting) — upgraded**: the gas-half per-round theorem
+  and the near-even transfer (sharp constant `4w/n`) are now proved
+  (`m1_gas_half_theorem.md`), and the middle band is measured **unpopulated
+  by every natural error model** (0/200) — it requires engineered structure.
+  Per-round budgets can cite theorems for both wings.
+- **The AMBER band's basis — strongest to date**: the open kernel is now
+  literally one mixing statement (everything else — per-class bounds at
+  every moment order, uniform in the domain co-index — is proved;
+  `layer1_all_k_680.md`). The two-fluid advisory `δ* ≈ 1−ρ−0.68/log₂n`
+  stays advisory, but its structural half is theorem-backed.
+- **New designer vocabulary — the excess `w = (1−δ−ρ)n`**: price your radius
+  by excess, not by δ alone. `w = O(1)` slices are understood (worst =
+  average, but the average is huge); the rate gains live at `w = Θ(n)`,
+  which is exactly one (posed, circulating) mixing statement away at the
+  template level. See `ethereum_fri_pcs.md` §6 for the full band table.
+
 ## One-paragraph summary
 
 Stay GREEN when you can (it's free below Johnson, for any batching width);
