@@ -119,3 +119,93 @@ multi-sheaf framework, and normalise the determinant so "bountiful" applies.
 **Next**: read `sums-of-products.pdf` §2 ("A general framework", pp. 8–16) for
 the different-sheaves case. That is the section that decides whether Layer 1 can
 cite FKM for the hypothesis as well as the conclusion.
+
+---
+
+## 7. §2 read — the multi-sheaf gap is CLOSED
+
+*FKM §2 "A general framework", pp. 8–13. It does handle different sheaves, and
+it supplies exactly our criterion.*
+
+### 7.1 Definition 2.1 — the multi-sheaf GKR condition ("generous tuple")
+
+> **Definition 2.1** (p. 8). *Let `𝓕 = (𝓕_i)` be a tuple of ℓ-adic
+> middle-extension sheaves on `𝔸¹`, all lisse on `U`. `𝓕` is **`U`-generous** if:*
+> *(1) the `𝓕_i` are geometrically irreducible and pointwise pure of weight 0 on `U`;*
+> *(2) for all `i`, the normalizer of `G_i^0` is contained in `𝐆_m G_i^0 ⊂ GL(V_i)`
+> and its Lie algebra is simple;*
+> *(3) for all `i ≠ j`, the pairs `(G_i^0, Std_i)` and `(G_j^0, Std_j)` are
+> **Goursat-adapted** in the sense of [Katz, p. 24];*
+> *(4) for all `i ≠ j` and all 1-dimensional characters `χ` of `G`, there is no
+> isomorphism `ϱ̃_i ≃ ϱ̃_j ⊗ χ`, **or** `D(ϱ̃_i) ≃ ϱ̃_j ⊗ χ`.*
+
+> **Remark 2.2.** *The last condition holds in particular if, for `i ≠ j`, there
+> is no rank 1 sheaf `𝓛` such that `𝓕_i ≃ 𝓕_j ⊗ 𝓛`, **or** `D(𝓕_i) ≃ 𝓕_j ⊗ 𝓛`,
+> and we will usually check it in this form.*
+
+> **This is exactly what §8–§9 measured.** `M₁[j,j'] = |Σ_t T_j conj(T_{j'})|`
+> tests the first form; `M₂[j,j'] = |Σ_t T_j T_{j'}|` tests the second
+> (`D(𝓕_j) ≃ 𝓕_{j'}⊗𝓛`). Both came out at `2/√p` — no isomorphism in either
+> form. **A0(4)/(5) plus §9 verify Definition 2.1(4) via Remark 2.2, in FKM's
+> own recommended form.**
+
+### 7.2 "Generous" is much weaker than "bountiful" — §5.2's worry dissolves
+
+§5.2 flagged that our `𝓕_j` may fail Def. 1.2 ("bountiful") because
+`det 𝓕_j = Kummer ⊗ L_ψ` is non-trivial, so `G_geom ≠ SL₂` exactly.
+
+**Def. 2.1 does not require that.** Condition (2) asks only that the normalizer
+of `G_i^0` sit inside `𝐆_m G_i^0` with simple Lie algebra — satisfied by
+`G^0 = SL₂` inside `GL₂` with `𝔰𝔩₂` simple, **regardless of determinant**. FKM
+confirm this reading in Example 2.3(3): *"Given `𝓕_0` … with geometric monodromy
+group `G_0` **containing** `SL_r` … the tuple `([×a_i]^*𝓕_0)` is
+`𝐆_m`-generous."*
+
+> **"Bountiful" is only needed for the §1 corollaries. §2's general theory needs
+> only "generous", which our family plausibly satisfies.**
+
+(Also worth noting: Example 2.3(3) requires the `a_i` *"distinct modulo `±1`"* —
+FKM's own `±1` identification, the exact analogue of §9's involution finding.)
+
+### 7.3 Theorem 2.10 IS our tensor, and it yields Lemma 5.1
+
+> **Theorem 2.10** (Diagonal classification, 2; p. 13). *Let `𝓕` be `U`-generous
+> … Let `m, n` be `k`-tuples of integers with `n_i + m_i ⩾ 1`. Denote*
+> `𝓕_{m,n} = ⊗_i (𝓕_i^{⊗m_i} ⊗ D(𝓕_i)^{⊗n_i})`. *We have*
+> `H²_c(U × 𝔽̄_p, 𝓕_{m,n} ⊗ D(𝒢)) ≠ 0`
+> *only if there exists a geometric isomorphism `π^*𝒢 ≃ ⊗_i Λ_i(π^*𝓕_i)` where
+> `Λ_i` is an irreducible representation of `G_i^0` which is also a
+> subrepresentation of `Std_i^{⊗m_i} ⊗ D(Std_i)^{⊗n_i}`.*
+
+**`𝓕_{m,n}` is precisely our tensor**, with `m_i` = times index `i` appears
+unprimed and `n_i` = times primed. Taking `𝒢 = 𝟙`, `H²_c ≠ 0` requires each
+`Λ_i` trivial, i.e. **the trivial representation must be a subrepresentation of
+`Std_i^{⊗m_i} ⊗ D(Std_i)^{⊗n_i}`**. For `SL₂` (`Std` self-dual) that is
+`Std^{⊗(m_i+n_i)}`, which contains the trivial rep **iff `m_i + n_i` is even**.
+
+> **That is exactly `M1_goursat_2kappa.md` Lemma 5.1 — now *derived from a
+> published theorem* rather than reconstructed.** Theorem 2.7's companion also
+> supplies the dimension bound
+> `dim H²_c ≤ ∏_i mult_{Λ_i}(Std_i^{⊗n_i})`.
+
+### 7.4 Updated status of M1's gaps
+
+| gap | status |
+|---|---|
+| §6.1 involution bookkeeping | **CLOSED** (§9) — and it is FKM's `±1` identification |
+| §6.2 "`H²` criteria are single-sheaf" | **CLOSED** — Def. 2.1 + Thm 2.10 handle different sheaves |
+| §5.2 "bountiful" may fail | **DISSOLVED** — §2 needs only "generous", which allows non-trivial `det` |
+| Lemma 5.1 parity criterion | **now CITABLE** — FKM Thm 2.10 + Def. 1.3 |
+| Def. 2.1(3) "Goursat-adapted [Katz p. 24]" | **[OPEN]** — needs Katz *ESDE*; not verifiable from FKM alone |
+| Def. 2.1(2) normalizer condition for our `𝓕_j` | **[PLAUSIBLE]** — `SL₂ ⊂ GL₂`, `𝔰𝔩₂` simple; not formally checked |
+
+**Net.** M1 is much closer to referee grade than it was. The write-up no longer
+needs to *reconstruct* the Goursat argument: it can cite **Def. 2.1 + Remark 2.2
++ Lemma 2.4 + Thm 2.10**, with the corpus's measured cross-moments discharging
+Def. 2.1(4) in exactly the form FKM recommend. **One genuine residual**: Def.
+2.1(3)'s "Goursat-adapted" is defined in Katz *ESDE* p. 24 and cannot be checked
+without that source.
+
+**This also retroactively justifies the corpus's `A0` programme**: the exact
+cross-moment identities computed there are not ad hoc — they are precisely the
+checks Remark 2.2 prescribes.
