@@ -231,13 +231,43 @@ genuinely corpus-owned, measured step** in the monodromy package.
 
 ### 7.4 Honest scope
 
-- The hypergeometric isomorphism criterion (same upstairs/downstairs multisets)
-  is standard `[Ka-ESDE, ch. 8]`; I have **not** quoted the precise statement,
-  including its disjointness hypotheses. **Check before relying on it.**
-- Hypergeometrics are classified up to **multiplicative translation**; FKM
-  Def. 2.1(4) asks about isomorphism *on the same base, no translation*, which
-  is the more restrictive question — so translations do not add isomorphisms
-  here, but this should be stated rather than assumed.
+- ~~The hypergeometric isomorphism criterion is standard `[Ka-ESDE, ch. 8]`;
+  I have **not** quoted the precise statement.~~ **CLOSED 2026-07-19** — located
+  and quoted; see §7.4bis. My working citation "Th. 8.4.2" was **wrong**: 8.4.2
+  is the basic-properties theorem. The criterion is **Cor. 8.5.3.1**.
+- ~~Hypergeometrics are classified up to **multiplicative translation**~~ — the
+  concern is void: Cor. 8.5.3.1 asserts uniqueness of `λ` *together with* the
+  character sets, so translation is **tracked, not quotiented**. Isomorphism on
+  the same base is exactly what the corollary classifies.
+
+### 7.4bis The criterion, quoted (ESDE, book p. 277 = PDF p. 282)
+
+> **Corollary 8.5.3.1** Let `𝓕` be an irreducible middle extension sheaf on
+> `𝔾_m` whose Euler characteristic `χ(𝔾_m, 𝓕) = −1`. Then there exists a
+> **unique** `λ ∈ k^×` and **unique disjoint** sets of `χ`'s and `ρ`'s such that
+> `K ≅ 𝓗_λ(!, ψ; χ's; ρ's)`.
+>
+> *proof.* The existence is given by the theorem [8.5.3]. The `χ`'s (resp. the
+> `ρ`'s) with their multiplicities are precisely the tame characters which occur
+> in the `I(0)`-semisimplification of `𝓕` as `I(0)`-representation (resp. in the
+> `I(∞)`-semisimplification). The uniqueness of `λ` results from the following
+> general lemma.
+
+**Disjointness is defined at book p. 262 (PDF 267), in (8.4.1):**
+
+> We say that the `χ`'s and the `ρ`'s are **disjoint** if `(n,m) ≠ (0,0)` and if
+> we have `χ_i ≠ ρ_j` for any `i = 1,…,n` and any `j = 1,…,m`. [Thus if either
+> `n = 0` or if `m = 0`, but `n+m ≠ 0`, then disjointness holds automatically.]
+
+**Our disjointness check.** `𝓜_j` is type `(2,1)` with upstairs `{1, χ₂}` and
+downstairs `{β_j}`, `β_j² = ρ^j`. Disjointness `⟺ β_j ∉ {1, χ₂} ⟺ β_j² ≠ 1 ⟺
+ρ^j ≠ 1 ⟺ j ≢ 0 (mod d)`. **So the criterion applies for every `j ≠ 0`** —
+and `j = 0` is the degenerate coset (`T_0` is the full sum, not a twist class),
+already excluded everywhere in the assembly. `χ(𝔾_m,·) = −1` holds since
+`𝓗` is hypergeometric (Thm. 8.4.2(1) gives `χ = −1` for `Hyp`).
+
+**Consequence for §7.3**: the argument at lines 218–223 is now run against a
+quoted statement with its hypotheses verified, not against memory.
 - The transfer across the `[2]`-pullback and our `ρ^{−j}(s)` twist carries the
   same caveat as §4.
 - **This does not replace the corpus's measurement** — it explains it. The

@@ -196,7 +196,7 @@ unprimed and `n_i` = times primed. Taking `𝒢 = 𝟙`, `H²_c ≠ 0` requires 
 | §6.2 "`H²` criteria are single-sheaf" | **CLOSED** — Def. 2.1 + Thm 2.10 handle different sheaves |
 | §5.2 "bountiful" may fail | **DISSOLVED** — §2 needs only "generous", which allows non-trivial `det` |
 | Lemma 5.1 parity criterion | **now CITABLE** — FKM Thm 2.10 + Def. 1.3 |
-| Def. 2.1(3) "Goursat-adapted [Katz p. 24]" | **[OPEN]** — needs Katz *ESDE*; not verifiable from FKM alone |
+| Def. 2.1(3) "Goursat-adapted [Katz p. 24]" | **[CITED]** — ESDE Example 1.8.1; see §11.1 |
 | Def. 2.1(2) normalizer condition for our `𝓕_j` | **[PLAUSIBLE]** — `SL₂ ⊂ GL₂`, `𝔰𝔩₂` simple; not formally checked |
 
 **Net.** M1 is much closer to referee grade than it was. The write-up no longer
@@ -357,3 +357,72 @@ group, i.e. by a **rank-1 twist**. That is exactly what Def. 2.1(4) excludes for
 > alone.** What remains between here and "Layer 1 is a theorem" is the write-up
 > — plus the Layer-2 mixing statement, which was always the open core and is
 > untouched by any of this.
+
+---
+
+## 11. §10 UPGRADED: "bypassed" → "cited" (ESDE located, 2026-07-19)
+
+*The user supplied ESDE as `refs/c646596e9a2f991ea01a1249a0a28b33.pdf` (scanned,
+435 pp., offset: book p. N = PDF p. N+5). §1.8 is at PDF pp. 30–31.*
+**§10's derivation was correct, and it is now unnecessary — Katz states exactly
+this case.**
+
+### 11.1 "Goursat-adapted" — the definition's worked case, verbatim
+
+> **Example 1.8.1** (ESDE book p. 25) If both `(G_i, V_i)` are isomorphic to
+> `(G, std_n)` where `G` is one of the classical simple groups `SL(n ≥ 2)`,
+> `SO(odd n ≥ 3)`, `Sp(even n ≥ 2)`, `SO(even n ≥ 6)` and `std_n` is its standard
+> `n`-dimensional representation `ω₁`, then only for `(SO(8), std_8)` does
+> Goursat-adapted fail.
+
+> **This closes FKM Def. 2.1(3) by citation for our tuple.** Every factor is
+> `(SL₂, std₂)`; `SL(n ≥ 2)` is on the list; `(SO(8), std₈)` is the sole
+> exception and is not us. **`[OPEN]` in §7's table → `[CITED]`.**
+
+### 11.2 The Goursat–Kolchin–Ribet proposition, verbatim
+
+> **Proposition 1.8.2** (Goursat–Kolchin–Ribet, [Kol], [Ri]; ESDE book p. 26)
+> Suppose:
+> 1. each `G_i^{0,der}` operates irreducibly on `V_i` and `Lie(G_i^{0,der})` is
+>    simple;
+> 2. for `i ≠ j`, `(G_i^{0,der}, V_i)` and `(G_j^{0,der}, V_j)` are
+>    Goursat-adapted;
+> 3. for `i ≠ j` and any character `χ`, `ρ_i` and `χ ⊗ ρ_j` are **not**
+>    isomorphic;
+> 4. for `i ≠ j` and any `χ`, `(ρ_i)^*` and `χ ⊗ ρ_j` are **not** isomorphic.
+>
+> Then `G^{0,der}` is the subgroup `∏_i G_i^{0,der}` of `∏_i GL(V_i)`.
+
+**Our inputs, matched hypothesis by hypothesis:**
+
+| Prop. 1.8.2 | our tuple | status |
+|---|---|---|
+| (1) `G_i^{0,der} = SL₂` irred. on `V_i`, `𝔰𝔩₂` simple | Katz–Tiep Rem. 10.2.5 (`p > 5`) + classical | **cited** |
+| (2) Goursat-adapted | Example 1.8.1, `(SL₂,std₂)` | **cited** (§11.1) |
+| (3) `𝓕_i ≇ 𝓕_j ⊗ 𝓛` | `A0_is_katz_tiep_family.md` §7.3, now on quoted Cor. 8.5.3.1 | **derived** |
+| (4) `D(𝓕_i) ≇ 𝓕_j ⊗ 𝓛` | rank-2 self-duality `D(𝓕_j) ≅ 𝓕_j ⊗ δ_j^{−1}` reduces (4) to (3) | **derived** |
+
+Note the correction this forces on my §10 write-up: Prop. 1.8.2 concludes about
+`G^{0,der}`, not `G^0`. For `SL₂` factors `G^{0,der} = G^0` since `SL₂` is its
+own derived group, so the conclusion `G^0 = ∏ SL₂` is unaffected — but the
+statement should be quoted as Katz writes it.
+
+### 11.3 What §10.2's honest-scope caveats become
+
+- ~~"my derivation of a standard argument, not a quotation"~~ — **superseded**;
+  Prop. 1.8.2 is the quotation, and the delicate step I flagged (identity
+  component ⟹ sheaves-up-to-twist) is subsumed in Katz's hypotheses (3)/(4),
+  which are stated at the level of representations, exactly where we verify them.
+- ~~"does not verify Def. 2.1(3); it bypasses it"~~ — **now verified**, §11.1.
+- §10's derivation is retained below as an independent check, not as the route.
+
+### 11.4 Also corrected
+
+`M1_goursat_2kappa.md` and this note's §1 carry my citation "Katz *ESDE* 8.11.5"
+for GKR, already flagged wrong. **The correct locator is ESDE Prop. 1.8.2
+(book p. 26), with Def. of Goursat-adapted on book p. 24 and Example 1.8.1 on
+book p. 25.** Chapter 8's `8.4.2` — which I separately cited from memory for the
+*hypergeometric isomorphism criterion* — is **also wrong**: 8.4.2 is the
+basic-properties theorem (simple perverse; rank; local monodromy). The
+isomorphism/uniqueness criterion is **Cor. 8.5.3.1** (book p. 277). See
+`A0_is_katz_tiep_family.md` §7.4bis.
