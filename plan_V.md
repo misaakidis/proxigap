@@ -68,6 +68,21 @@ quantized at exactly `3.00`/`4.00` (integer weights); Salié control separates
 proving the r=1 regression alone was insufficient and is now corroborated by
 a cancellation-proof method. Remaining A2′: the symbolic Jacobi/Stickelberger
 decomposition (digit-sum form of these measured weights).
+**A2′ SYMBOLIC LAYER DONE at kernel level (2026-07-19,
+`notes/jacobi_kernel_w2.md` + `experiments/jacobi_kernel_w2.py`):**
+(i) quasi-homogeneity collapses the ξ-plane to a line [THM]; (ii) **Mellin of
+the dense kernel = `g(ρ^jχ²)·g(χ̄)`** — a product of two Gauss sums, the
+kernel-level Jacobi decomposition [THM, verified 1e−12], with kernel purity
+(`|M| = p` generically) and the Salié mechanism located; (iii) Stickelberger
+makes the kernel's `p`-adic spectrum an explicit **digit sum** [classical
+corollary]; (iv) dense collapse renders every k=3 moment `O(p²)` [THM] —
+large-`p` sweep: max non-paired exponent **2.698 → 2.655 → 2.599** at
+`p = 257/1009/4093`, monotone down, fitting `2.5 + log_p C`, `C ≈ 2–3`:
+weight 5 with bounded multiplicity, third independent confirmation. The OPEN
+remainder of A2′ is the **moment assembly**: the balanced character-tuple sum
+of twelve Gauss-sum monomials must exhibit √-cancellation — (V) restated in
+the Jacobi calculus, now over an explicit finite alphabet with digit-sum
+valuations.
 
 **GATE RESULT (sweep #14, audited, 2026-07-19): partially built.** The
 single-sum p-adic layer exists — Blache–Férard–Zhu (MRL 15, arXiv:0706.2340)
