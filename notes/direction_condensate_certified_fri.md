@@ -108,3 +108,42 @@ n = 32/64 and seed the search with explicit Sivek/KKH condensate words — the
 constructions that provably carry beyond-floor lists at boundary radii — then
 re-run the Pareto test (`max D_fold at each L ≥ ⌊n/t⌋+1`). Only a populated
 beyond-floor regime can kill or corroborate visibility.
+
+## RESULTS, iteration 2 (2026-07-19, `antipodal_visibility_scaled.py`, n=32/64)
+
+Design change forced by honesty: the first iteration's "partition floor" was
+not the true trivial bound — a **pencil** (L lines through one domain point,
+disjoint agreement sets elsewhere) is structure-free and realizes
+`L_pencil = ⌊(n−1)/(t−1)⌋ > ⌊n/t⌋`. The visibility bar must sit above ALL
+generic-incidence constructions; predictions W1–W4 registered in-file.
+
+- **W1 PASS.** Pencils hit exactly `L = L_pencil` (5 at n=32, 6 at n=64) with
+  generic geometry and `D_fold ≈ 0.88–0.93`. The trivial family at k=2 is
+  incidence geometry, and it is entirely non-persistent.
+- **W2 PARTIAL.** Coset-aligned splits are more persistent than generic splits
+  (`D_fold 0.73–0.74` vs `0.85–0.90`) but not ≤ 0.6 as predicted: full
+  antipodal pairing (paired = 1.00) without subgroup support buys only partial
+  persistence. Sharpens iteration 1's refinement: the fold fixed point needs
+  *subgroup support*, and coset-blocks of lines are only halfway there.
+- **W3 PASS (still vacuously at the top).** Neither 400-word families nor
+  climbs (12k/6k evals, pencil+subgroup seeds) found ANY word beyond
+  `L_pencil` — at k=2 toys, every achieved list level is realizable
+  structure-free, and the beyond-incidence regime is empty. No kill for M3;
+  the arithmetic danger zone remains unpopulated at these shapes, consistent
+  with the corpus finding that the condensate advantage lives at boundary
+  parameter shapes (`k = Θ(s)`), not at k=2.
+- **W4 PASS, sharply.** Boundary subgroup errors sit at `D_fold = 0.495 /
+  0.498` at n = 32/64 — the `s/m = 0.5` fold fixed point, exact and
+  scale-stable.
+
+**Iteration-2 verdict for the program.** The M2 detector statistic is
+validated: `D_fold` separates the one dangerous family from everything generic
+with **zero overlap** (≈0.50 vs ≥0.85 across ~5k words and all adversarial
+climbs, two scales). What the toys cannot yet do is populate lists beyond
+generic incidence — that regime IS the open problem's habitat. So the program's
+empirical status: detector works; visibility (M3) unfalsified twice but only
+weakly stressed. Next escalation: k ≥ 4 (pencils generalize to low-degree
+curve designs — compute the generic-incidence floor there), or drive the word
+constructions directly from the `E_w` fiber object at boundary shape
+(`condensate_rigidity.md`: `Λ_max = X_0` coset-union count, exact to s=42),
+where beyond-incidence lists provably exist and their `D_fold` can be measured.
