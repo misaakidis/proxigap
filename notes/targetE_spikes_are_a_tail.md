@@ -76,7 +76,7 @@ between jumps — the s=64 row above sits at 4.50 from `n=2` to `n=16` and then
 jumps 4×. **Plateaus are not ceilings, and I should not have read one as the
 other.**
 
-### 4.2 "Powers of two are more stable" is **IN DOUBT**
+### 4.2 "Powers of two are more stable" is **IN DOUBT** (and §5 does not rescue it)
 
 `why_powers_of_two.md` §5 concluded the distinguishing feature of `s = 2^v` was
 *stability*. With comparable sampling that gap narrows a lot:
@@ -105,29 +105,34 @@ below. What survives unconditionally is only the mean:
   conjecture matching the framing, not a measurement — and the first two data
   points below run against it.**
 
-**Pending measurement**: full-window `max/s²` for `s = 32, 64, 128` at equal
-window shape. First two points, and they are **unfavourable**:
+**Measurement, now complete.** Full-window `max/s²` for powers of two,
+`p ∈ [0.5s², 4s²]`:
 
 | `s` | #primes | `mean/s²` | `max/s²` | `max/mean` | **`max/s³`** |
 |---|---|---|---|---|---|
-| 32 | 28 | 1.00 | 4.50 | 4.5 | **0.1406** |
-| 64 | 55 | 1.03 | 18.00 | 17.4 | **0.2812** |
-| 128 | ~92 | — | — | — | *pending* |
+| 32 | 28 | 1.00 | 4.50 | 4.5 | 0.1406 |
+| 64 | 55 | 1.03 | 18.00 | 17.4 | 0.2812 |
+| 128 | 85 | 0.88 | 5.06 | 5.7 | **0.0396** |
 
-`mean/s²` is flat at `≈1` (so `mean ≍ N_3` is solid). But **`max/s³` doubled**
-between `s=32` and `s=64` — over this range `max` is growing like `s⁴`, not
-`s²·polylog`. If that persisted, `excess` would **not** be `o(s³)` and **Target E
-would fail**.
+> **The `s⁴` scare dissolves.** `max/s³` goes `0.1406 → 0.2812 → 0.0396`: the
+> apparent doubling from `s=32` to `s=64` was a fluctuation, not a trend, and
+> `s=128` is 7× *below* `s=64`. **I was one data point away from reporting that
+> Target E fails.**
 
-Two reasons not to conclude that yet, and one reason to worry:
+**But the measurement does not settle Target E either.** `max/s²` reads
+`4.50, 18.00, 5.06` — the statistic is so erratic that three values cannot
+determine a growth exponent. What it does establish:
 
-- the prime count also roughly doubled (28 → 55), so part of the growth is more
-  draws from the tail, not a larger tail;
-- two points cannot distinguish `s⁴` from `s²·log`-type growth with a slowly
-  varying prefactor;
-- **but** the direction is against the conjecture in §5, and I have already been
-  wrong three times this session in the favourable direction. **The `s=128` point
-  decides it and I should not pre-empt it.**
+- **`mean/s² = 1.00, 1.03, 0.88` — flat.** `mean_p excess ≍ N_3 ≍ s²` is solid,
+  now over full windows.
+- `max_p excess` is heavy-tailed with `max/mean` between 4.5 and 17.4, varying
+  non-monotonically in `s`. **No exponent is extractable at these sizes.**
+
+> **Honest status of Target E: `[OPEN]`, neither supported nor threatened by this
+> data.** Determining `max_p excess` needs either far larger `s` (costly: the
+> collision count is `Θ(s³)` per prime, over `Θ(s/log s)` primes) or a
+> theoretical tail law of the kind §2 points to — the latter is the better route,
+> and is what the Sato–Tate-style framing is *for*.
 
 ## 6. Lesson
 
