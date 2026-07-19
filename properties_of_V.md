@@ -72,10 +72,16 @@ that (V) is the right object, not a method artifact.
    — the dual, detection-side face of the fold-invariance of the condensate.
 
 6. **The ℓ∞ face transfers to RS lists losslessly.** The locator correspondence
-   `f = −S_z` maps each fiber member to a codeword agreeing on exactly that
-   subset: `L = X_z` with equality, measured on the nose (6=6, 15=15, 22=22 at
-   `s/√p = 1.00`, `fiber_word_visibility.py`). (V)'s ℓ∞ consequences hit the list
-   grand challenge with no slack in either direction.
+   `f_z = −T_z` maps each fiber member `M` to the codeword `R_M = σ_M − T_z`
+   agreeing with `f_z` on exactly `M`, and every codeword at agreement `≥ m`
+   arises this way at agreement exactly `m`: `X_z = |L(f_z, δ)|` **with equality
+   in both directions**. Theorem and proof (a short interpolation/degree argument;
+   fixing `E_w(M)=z` fixes the top `w` coefficients of the locator, leaving exactly
+   `k = m−w` free — a degree-`<k` message): [`locator_correspondence.md`].
+   Corroborated on the nose (6=6, 15=15, 22=22 at `s/√p = 1.00`,
+   `fiber_word_visibility.py`). So (V)'s ℓ∞ consequences hit the list grand
+   challenge with no slack in either direction. *(Was tagged [PROVED] on the three
+   measurements alone with the correspondence unstated; the theorem now backs it.)*
 
 ## Quantitative properties [MEASURED]
 
