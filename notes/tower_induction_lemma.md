@@ -381,3 +381,126 @@ what `tower_excess_affine_log` would consume at `C = 1`.
   prize point, which matters because `p` is fixed while `s` halves down the tower,
   so the induction descends into exactly that regime.
 - `E_ℂ(s)` is a `min` over 6 large primes — a heuristic, and every `ENH2` depends on it.
+
+## 11. K's distribution, measured
+
+`experiments/tower_K_bound.py`. `K(p,s) := excess_v(p,s)·p / (64·E_ℂ(s/2))` — the
+inhomogeneous coefficient in `excess_v ≤ (64/p)·excess_1 + K·(64/p)·E_ℂ`, which is
+what `Proxigap.tower_excess_affine_log` consumes at `C = 1`. Every prime `≡ 1 mod s`
+in the band; no striding; running max in seeded random order.
+
+### 11.1 The numbers
+
+Prize band `p ∈ [0.5, 2]s²`:
+
+| `s` | `#p` | `exc=0` | med | q75 | q90 | q99 | mean | **max** |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 8 | 0.75 | 0.00 | 0.03 | 0.26 | 0.56 | 0.09 | 0.59 |
+| 32 | 13 | 0.62 | 0.00 | 0.72 | 0.88 | 1.63 | 0.36 | 1.73 |
+| 64 | 22 | 0.27 | 0.91 | 1.25 | 1.75 | 16.57 | 1.70 | **20.47** |
+| 128 | 40 | 0.17 | 1.50 | 2.18 | 2.79 | 4.71 | 1.57 | 5.34 |
+
+Wide band `p ∈ [0.5, 16]s²`:
+
+| `s` | `#p` | `exc=0` | med | q75 | q90 | q99 | mean | **max** |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 63 | 0.97 | 0.00 | 0.00 | 0.00 | 0.30 | 0.01 | 0.59 |
+| 32 | 118 | 0.90 | 0.00 | 0.00 | 0.14 | 2.74 | 0.17 | 3.56 |
+| 64 | 199 | 0.82 | 0.00 | 0.00 | 1.74 | 20.57 | 0.99 | **27.33** |
+
+Tail fractions:
+
+| `s` | band | `K>1` | `K>3` | `K>8` | `K>32` |
+|---|---|---|---|---|---|
+| 16 | prize | 0.00 | 0.00 | 0.00 | 0.00 |
+| 32 | prize | 0.08 | 0.00 | 0.00 | 0.00 |
+| 64 | prize | 0.50 | 0.05 | 0.05 | 0.00 |
+| 128 | prize | 0.70 | 0.10 | 0.00 | 0.00 |
+| 64 | wide | 0.15 | 0.08 | 0.05 | 0.00 |
+
+### 11.2 What this says
+
+1. **`K` is not small.** The bulk is `O(1)` — median `0.9–1.5`, q90 under `2.8` —
+   but the max is `20–27`, and no sample anywhere exceeded `32`. So `K ≤ 32` is
+   consistent with everything measured; `K ≤ 1` is dead, and so is `K ≤ 8`.
+2. **Bulk and tail move in opposite directions.** From `s=64` to `s=128` the
+   *median* rises (`0.91 → 1.50`) while the *max* falls (`20.5 → 5.3`). The 20.5
+   is one prime, `p = 7937` — the `q99` of `16.6` at `s=64` versus `q90` of `1.75`
+   is a single point. The distribution is bulk-plus-spike, not a shifting bulk.
+3. **The spike is not a sampling artifact.** Running max in random order at
+   `s=64` prize band: `0.8, 1.6, 1.8, 20.5, 20.5` at `n = 1,5,10,20,22`. It
+   appears late because it is rare, not because the band was undersampled — the
+   band was enumerated exhaustively.
+4. **The median's growth is the real worry, not the max.** Medians `0.00, 0.00,
+   0.91, 1.50` across `s = 16..128` in the prize band. If that is genuine growth
+   rather than the `exc=0` fraction draining (`0.75 → 0.17`, which mechanically
+   lifts the median off zero), then no constant `K` survives. **The two are not
+   separated by this data** and separating them is the next experiment: condition
+   on `exc > 0` and re-read the median.
+5. **The worst primes are all `≡ 1 mod s` with `p/s²` at the top of the band**
+   (`7937` at `1.94`; wide-band worst `48449` at `11.83`, `63361` at `15.47`).
+   Consistent with §10.6 — the tail lives away from the prize point, and the
+   induction descends into that regime as `s` halves with `p` fixed.
+
+### 11.3 Not established
+
+- Boundedness of `K`. `K ≤ 32` is *unfalsified*, not proved, and rests on ≤ 199
+  primes per level and `s ≤ 128`.
+- Whether the median growth in 11.2(4) is real. This is the load-bearing unknown.
+- `s = 256` was not run in the prize band here (`#p` and `excess_and_types` cost);
+  §10.5's `K ≈ 14` at `s=256` came from worst-prime probing, not a full band.
+- Everything still inherits the `E_ℂ(s)` heuristic (§10.6).
+
+## 12. Separating the two explanations of 11.2(4) — the median growth is REAL
+
+§11.2(4) left open whether the rising median of `K` was genuine growth or an
+artifact of the `exc = 0` fraction draining (`0.75 → 0.17`), which mechanically
+lifts a median off zero. Conditioning on `excess > 0` separates them.
+
+Prize band `p ∈ [0.5, 2]s²`:
+
+| `s` | `#p` | `#pos` | med(all) | **med(`K>0`)** | q75(`K>0`) | mean(`K>0`) |
+|---|---|---|---|---|---|---|
+| 16 | 8 | 2 | 0.00 | 0.35 | 0.47 | 0.35 |
+| 32 | 13 | 5 | 0.00 | 0.82 | 0.89 | 0.92 |
+| 64 | 22 | 16 | 0.91 | 1.07 | 1.64 | 2.34 |
+| 128 | 40 | 33 | 1.50 | **1.75** | 2.27 | 1.90 |
+
+**The draining explanation is refuted.** The conditional median grows too:
+`0.35 → 0.82 → 1.07 → 1.75` over `s = 16..128`, a factor of `5` for `8×` in `s`,
+i.e. roughly `K ≍ s^0.7` (step-wise exponents `1.23, 0.39, 0.71` — noisy, and the
+`s=16` row rests on 2 primes).
+
+### 12.1 Why this is worse than the max
+
+The `20.5` spike of §11.2(2) is a single prime and could be absorbed by any
+`K ≤ 32`. A growing *bulk* cannot: it says **no constant `K` exists**, and
+therefore `tower_excess_affine_log` at `C = 1` with constant `K` does not close
+the tower. The lemma is proved in Lean and remains correct; what is now in doubt
+is whether its hypothesis is ever satisfiable uniformly in `s`.
+
+### 12.2 The dimensional count says it should have been `O(1)`
+
+`E_ℂ(s) ≍ s^3.1` empirically (`446720 → 3865600` from `s=32` to `64`, ratio
+`8.65`). In the prize band `p ≍ s²`, and the birthday channel gives
+`excess ≍ s⁵/p² ≍ s`. So
+
+    K = excess·p / (64·E_ℂ(s/2))  ≍  s·s² / (s/2)³  =  O(1).
+
+The measurement disagrees with this count. **One of the two is wrong**, and which
+one is the live question. Candidates, in order of suspicion:
+
+1. The algebraic channel (not the birthday one) dominates the conditional bulk at
+   these `s`, and it does not scale like `s⁵/p²`.
+2. `E_ℂ(s) ≍ s^3.1` is read off two points and the true exponent is larger.
+3. `s ≤ 128` is pre-asymptotic and the exponent is drifting down toward `0`
+   (step-wise exponents `1.23, 0.39, 0.71` are not inconsistent with noise around
+   a decaying trend).
+
+### 12.3 Not established
+
+- The exponent `0.7`. Three usable rows, `#pos` of `5, 16, 33`; the `s=16` row is
+  2 primes and should carry no weight.
+- That `K` is unbounded. Growth over `16 ≤ s ≤ 128` is not an asymptotic claim,
+  and (3) above is a live alternative. `s = 256` is the discriminating run.
+- Any of §11.3's caveats are lifted by this — they all still apply.

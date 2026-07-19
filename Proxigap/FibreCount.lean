@@ -19,10 +19,14 @@ iterating inside it expensive.  Nothing here needs them.
 
 * **injective case: DONE** — `card_fibre_injective : (fibre a).card = 6`.
 * **constant case: DONE** — `card_fibre_const : (fibre (const x)).card = 1`.
-* **exactly-two-equal case: OPEN** — the remaining `3`.
+* **exactly-two-equal case: DONE** — `card_fibre_two_eq : (fibre ![x,x,y]).card = 3`
+  for `x ≠ y`, plus `fibre_congr` to move a general two-valued triple to that
+  canonical representative.
 
-With the `6` and the `1` in hand, the only gap between here and
-`DiagonalCount.D₃_closed_form_of_split` is the middle type.
+All three fibre values are now proved.  What remains between here and
+`DiagonalCount.D₃_closed_form_of_split` is no longer a fibre fact but the
+**assembly**: summing the fibre over all triples
+(`Finset.card_eq_sum_card_fiberwise`) and splitting that sum by type.
 -/
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fintype.Perm
@@ -175,5 +179,64 @@ theorem card_fibre_injective {a : Fin 3 → α} (ha : Function.Injective a) :
   rw [hEq, Finset.card_image_of_injective _ (comp_perm_injective ha), Finset.card_univ,
       Fintype.card_perm]
   simp [Nat.factorial]
+
+/-! ### The exactly-two-equal case
+
+The middle type.  `a` takes two values, one of them twice; the fibre is the
+three placements of the lone entry.  The fibre depends on `a` only through
+`tri3 a`, so it suffices to treat the canonical representative `![x, x, y]`.
+
+The forward inclusion runs on `Multiset.count`: every entry of `b` is `x` or
+`y`, and counting `y` on both sides of `tri3 b = {x, x, y}` kills the five
+placements that put the wrong number of `y`s in. -/
+
+/-- The fibre sees `a` only through `tri3 a`. -/
+theorem fibre_congr {a a' : Fin 3 → α} (h : tri3 a = tri3 a') :
+    fibre a = fibre a' := by
+  ext b; simp [fibre, h]
+
+/-- Every entry of a triple in the fibre of `![x, x, y]` is `x` or `y`. -/
+theorem entry_eq_of_mem_fibre_two {x y : α} {b : Fin 3 → α}
+    (hb : tri3 b = tri3 ![x, x, y]) (i : Fin 3) : b i = x ∨ b i = y := by
+  have hmem : b i ∈ tri3 ![x, x, y] := hb ▸ entry_mem_tri3 b i
+  rw [mem_tri3_iff] at hmem
+  simpa [or_assoc] using hmem
+
+/-- **The fibre of a two-valued triple has exactly `3` elements.** -/
+theorem card_fibre_two_eq {x y : α} (hxy : x ≠ y) :
+    (fibre ![x, x, y]).card = 3 := by
+  classical
+  have hyx : y ≠ x := Ne.symm hxy
+  have hEq : fibre ![x, x, y] = {![x, x, y], ![x, y, x], ![y, x, x]} := by
+    ext b
+    simp only [fibre, mem_filter, mem_univ, true_and, mem_insert, mem_singleton]
+    constructor
+    · intro hb
+      have h0 := entry_eq_of_mem_fibre_two hb 0
+      have h1 := entry_eq_of_mem_fibre_two hb 1
+      have h2 := entry_eq_of_mem_fibre_two hb 2
+      have hc := congrArg (Multiset.count y) hb
+      rcases h0 with h0 | h0 <;> rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;>
+        simp [tri3, h0, h1, h2, hxy, hyx] at hc ⊢ <;>
+        [ (exact Or.inl (by funext i; fin_cases i <;> simpa using ‹_›));
+          (exact Or.inr (Or.inl (by funext i; fin_cases i <;> simpa using ‹_›)));
+          (exact Or.inr (Or.inr (by funext i; fin_cases i <;> simpa using ‹_›))) ]
+    · have swap₁ : ∀ u v w : α, ({u, v, w} : Multiset α) = {v, u, w} :=
+        fun u v w => Multiset.cons_swap u v {w}
+      have swap₂ : ∀ u v w : α, ({u, v, w} : Multiset α) = {u, w, v} :=
+        fun u v w => congrArg _ (Multiset.cons_swap v w 0)
+      rintro (rfl | rfl | rfl) <;> simp only [tri3, Matrix.cons_val_zero,
+        Matrix.cons_val_one, Matrix.head_cons, Matrix.cons_val_two, Matrix.tail_cons]
+      · exact swap₂ x y x
+      · rw [swap₁ y x x]; exact swap₂ x y x
+  rw [hEq]
+  have h₁ : (![x, x, y] : Fin 3 → α) ≠ ![x, y, x] := by
+    intro h; exact hxy (by simpa using congrFun h 1)
+  have h₂ : (![x, x, y] : Fin 3 → α) ≠ ![y, x, x] := by
+    intro h; exact hxy (by simpa using congrFun h 0)
+  have h₃ : (![x, y, x] : Fin 3 → α) ≠ ![y, x, x] := by
+    intro h; exact hxy (by simpa using congrFun h 0)
+  rw [Finset.card_insert_of_notMem (by simp [h₁, h₂]),
+      Finset.card_insert_of_notMem (by simp [h₃]), Finset.card_singleton]
 
 end Proxigap
