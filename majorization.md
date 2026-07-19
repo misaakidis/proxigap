@@ -166,9 +166,19 @@ route.
   `f : σ → ℂ` and taking `‖·‖` + the triangle inequality on the antidiagonal sum
   with `‖pᵢ‖ ≤ β` discharges the `hrec` hypothesis, giving
   `‖(aeval f)(esymm σ ℂ m)‖ ≤ major β m = binom(β+m−1, m)` directly. So the full
-  chain `power sums bounded ⟹ |e_m| ≤ binom(β+m−1,m)` is machine-checked; only the
-  **Weil bound `β ≤ w√p`** remains a documented (analytic) input, not yet in Lean.
-  Root-wiring is sync-gated (shared `Proxigap.lean` has parallel-track edits).
+  chain `power sums bounded ⟹ |e_m| ≤ binom(β+m−1,m)` is machine-checked. The
+  reduction of the §reduction section is **also in Lean now**: theorem
+  `Proxigap.powersetCard_prod_norm_le_major` states the bound on the actual
+  list-challenge Fourier coefficient `Ŝ(ξ) = ∑_{|M|=m} ∏_{a∈M} z_a` (identified
+  with `e_m` via mathlib's `Finset.esymm_map_val`), i.e.
+  `‖∑_{|M|=m} ∏_{a∈M} z_a‖ ≤ binom(β+m−1, m)`. **What remains documented (not in
+  Lean):** the pointwise factorization `ψ(ξ·E_w(M)) = ∏_{a∈M} z_a` with
+  `z_a = ψ(φ(a))`; the **Weil bound `β ≤ w√p`** (mathlib has only Gauss sums,
+  `|gaussSum| = √p` — the general Weil–Carlitz–Uchiyama polynomial exponential-sum
+  bound is absent, so this input is genuinely out of scope, correctly abstracted
+  as the `β`-hypothesis); and the Fourier-inversion step
+  `Λ_max ≤ A + max_{ξ≠0}‖Ŝ(ξ)‖`. Root-wiring is sync-gated (shared `Proxigap.lean`
+  has parallel-track edits).
 - β ≤ w√p: **[THEOREM]** (Weil, completing the subgroup sum), machine-checked.
 - Λ_max ≤ A + binom(w√p+m−1, m): **[THEOREM, unconditional]**, machine-checked.
 - Λ_max ≤ poly·A: **[THEOREM in the deep interior** n ≥ 4(w√p+m), m ≳ w log p**]**;

@@ -120,4 +120,23 @@ theorem esymm_norm_le_major_family (f : σ → ℂ) {β : ℝ} (hβ : 0 ≤ β)
   rw [aeval_psum]
   exact hP i hi
 
+/-- **Bound on the list-challenge Fourier coefficient `Ŝ(ξ)`** (the
+`majorization.md` reduction).  `Ŝ(ξ) = ∑_{|M|=m} ∏_{a∈M} z_a` — the exponential
+sum over `m`-subsets, which factors to this product form once
+`ψ(ξ·E_w(M)) = ∏_{a∈M} z_a` with `z_a = ψ(φ(a))` (the documented pointwise step)
+— is exactly the `m`-th elementary symmetric function of the points (mathlib's
+`Finset.esymm_map_val`: `esymm = ∑_{t ∈ powersetCard m} ∏ z`).  Hence, whenever
+the element-level subgroup power sums `p_i = ∑_a z_a^i` obey `‖p_i‖ ≤ β`
+(`i ≥ 1`; the Weil bound `β ≤ w√p` is the remaining analytic input),
+
+  `‖Ŝ(ξ)‖ = ‖∑_{|M|=m} ∏_{a∈M} z_a‖ ≤ binom(β+m-1, m)`.
+
+Feeding `β ≤ w√p` and Fourier inversion `X_z ≤ A + max_{ξ≠0}‖Ŝ(ξ)‖` (documented,
+not in Lean) gives the prize-half `Λ_max ≤ A + binom(w√p+m-1, m)`. -/
+theorem powersetCard_prod_norm_le_major (z : σ → ℂ) {β : ℝ} (hβ : 0 ≤ β)
+    (hP : ∀ i : ℕ, 1 ≤ i → ‖∑ a, (z a) ^ i‖ ≤ β) (m : ℕ) :
+    ‖∑ t ∈ (univ : Finset σ).powersetCard m, ∏ a ∈ t, z a‖ ≤ major β m := by
+  rw [← Finset.esymm_map_val z univ m]
+  exact esymm_norm_le_major_family z hβ hP m
+
 end Proxigap
