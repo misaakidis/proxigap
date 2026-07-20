@@ -198,7 +198,8 @@ ruled out by the density triangulation, `targetE_density_triangulation.md`). At 
 | 11 | Fixed-`w` tilted-Halász closure | **[PROVED+Lean]** — closes fixed `w` only |
 | 12 | Char-`p` classification / resultant `Res(Φ_s,Q)` (Idea 4) | **[dual/circular for fixed `p`]** — Kambiré's construction direction, not our bound |
 | 13 | Stickelberger / `𝔭`-adic | **[REFUTED]** — excess is a `𝔭`-adic unit |
-| 14 | Cyclotomic-norm / action-orbit (`2026/861`) | **[UNDER DEEP-READ]** — a claimed plain-RS above-Johnson bound on our exact `ℤ[ζ_s]` object |
+| 14 | Cyclotomic-norm / action-orbit (`2026/861`) | **[NOT our object]** — deep-read: its action-orbit symmetry `=` our Idea-3 orbit-quantization (independent), but its bound is gated to *3-position-sparse* adversaries at rate 1/4, and its "norm non-vanishing" (Q1) is a **single-discriminant** Diophantine condition (`D=83,860,066,393,667`), NOT `Norm_{ℚ(ζ_s)/ℚ}` of subset-sum differences. Not a threat, not an advance |
+| 17 | BCIKS **Conjecture 1.12** (`2025/2055`): sumset sizes `|G^{(+ℓ)}|` of a multiplicative subgroup | **[our object's cousin — the authority conjectures it]** — used only for a *conditional, near-`δ`* negative; no unconditional counterexample exists on our exact `μ_s` domain (both papers state this), so `R_3≤Cs³` in the interior is **not contradicted** by any known result |
 | 15 | Coding-theory transfer (GG25/random) | **[NO]** — plain `μ_s` lacks subspace-design & randomness |
 | 16 | Protocol re-analysis on a `b`-bundled folded code | **[OPEN, live]** — deployed-soundness sidestep, not a pure-prize proof |
 

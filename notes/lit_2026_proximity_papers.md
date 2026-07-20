@@ -181,3 +181,37 @@ A targeted ePrint/arXiv sweep (verified against live titles) maps the current fi
 **Not actionable (recorded so not re-chased):** 2605.07595 (Yuan–Zhu, random — needs the
 randomness `μ_s` lacks); 2601.10047 (Jeronimo–Liu–Rajpal, **withdrawn**, subsumed by GG25);
 2607.08516 (GGSW, curve-track); 2502.14358 / 2604.13431 (exposition / keyword-only).
+
+## Deep-read verdict: 2026/861 and 2025/2055 (2026-07-20)
+
+**2026/861 (Chai–Fan, "Action–Orbit … / Beyond Correlated Agreement") — NOT our object; real but narrow.**
+- Thm 5.4: for **3-position-sparse** `f`, above Johnson, rate 1/4, `K(f)=|V_δ(f)|/q ≤ 10`
+  unconditional to `(2^19,2^17)`. Its **action-orbit symmetry (Thm 2.1) IS our Idea-3
+  orbit-quantization** (`dist(h_α)=dist(h_{αμ^{b−a}})`, bad-`α` set = union of `⟨ω^{b−a}⟩`-orbits)
+  — independently found, used as a *reduction* tool (orbits not elements), elementary.
+- **Its "norm non-vanishing" is NOT our object.** Conjecture 4.12 / Q1 is a **single fixed
+  discriminant** `D=83,860,066,393,667` Diophantine non-vanishing tied to a Gröbner elimination
+  for the specific `(3k/2,2k)` two-monomial pencil — *not* `Norm_{ℚ(ζ_s)/ℚ}` of subset-sum
+  differences, not `s`-indexed, not `Res(Φ_s,Q)`, not Lam–Leung. Settled only `d∈{4,8}`.
+- **Three-layer conditionality (authors' own table):** only the sparse/rate-1/4 slice is
+  unconditional; general-`f` is conjecture-gated (Q2), defended by ~615M trials, not proved.
+  A *radius* result (not a query-cost trade like 858), but gated to a narrow adversary class —
+  not a general list-size/energy bound. **Verdict: neither threat nor advance to our program.**
+
+**2025/2055 (updated BCIKS) — its negative does NOT constrain us; and it conjectures our object.**
+- Positive tops out at Johnson (zero-loss, `O(n/η^5)` exceptions, arbitrary domain). Negative
+  Thm 1.6 (`Ω(n^{1.99})` exceptions) is on **random `𝔽₂`-linear subspaces, char 2** — NOT our
+  deterministic 2-power multiplicative subgroup — so it is **compatible, not an obstruction**.
+- **Key cross-reference: BCIKS Conjecture 1.12** — sumset sizes `|G^{(+ℓ)}|` of a multiplicative
+  subgroup `G` — is explicitly *our object's cousin* (the subset-sum/Vinogradov object), and the
+  field's **authority team states it as an open conjecture**, using it only for a *conditional,
+  near-`δ`* negative. **Both papers explicitly note the absence of any unconditional counterexample
+  on the multiplicative-subgroup domain** (861 Remark C.22: "lacks an analogous explicit dense
+  construction"). So `R_3 ≤ Cs³` in the Johnson-to-capacity interior for `μ_s` is **not
+  contradicted by any known result** — the interior is genuinely open, not disproved.
+
+**Net:** the two most-actionable finds do not resolve or threaten the `R_3−D_3` core. The
+authoritative confirmation that (i) our orbit-quantization is exactly what a deployed-scale
+soundness paper independently uses, and (ii) BCIKS themselves conjecture our subset-sum object
+and find no counterexample on our domain, *raises* confidence that the interior target is true
+and that the list-track core is the right, field-recognized open object.
