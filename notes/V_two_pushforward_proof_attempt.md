@@ -61,8 +61,8 @@ open Layer-2 mixing, and the `2^κ` growth is why (a large sieve where the famil
 
 | step | statement | status |
 |---|---|---|
-| single-sheaf `[2]_*𝓕_j=𝓕_j⊕𝓕_j^{[−1]}`, big monodromy preserved | loss-free **diagonal** descent | **[PROVED, mod `[−1]`-distinctness]** — Goursat + Layer 1 |
-| `[−1]`-distinctness `𝓕_j≇𝓕_j^{[−1]}` | A0-type character computation | **[LIKELY]** — corpus A0 machinery, not asserted done |
+| single-sheaf `[2]_*𝓕_j=𝓕_j⊕𝓕_j^{[−1]}`, big monodromy preserved | loss-free **diagonal** descent | **[THEOREM]** — Goursat + Layer 1 + `[−1]`-distinctness (now proved) |
+| `[−1]`-distinctness `𝓕_j≇𝓕_j^{[−1]}` | A0-type character computation | **[THEOREM]** — `V_minus1_distinctness_theorem.md` (A0(5) + trace id + Schur), verified |
 | joint `[2]_*𝓖_J` `→ 2^κ` pieces stay jointly distinct | loss-free **off-diagonal** descent | **[OPEN]** — IS Layer 2; the `2^κ` arity growth |
 | full loss-free `[2]`-descent ⟹ (V) at critical density | — | **[OPEN]** — needs the joint step |
 
