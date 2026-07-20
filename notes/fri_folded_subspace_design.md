@@ -81,24 +81,60 @@ standard query repetition for `2^{-λ}`.
    agreement, and GG25's "folded-RS corollary" may implicitly contain part of this. **Must be
    checked against STIR/WHIR/GG25's own corollaries before any novelty claim.**
 
+## 4b. CORRECTION after deep-read of GGSW Def 2.7 — the type mismatch (route weakened)
+
+Reading GGSW's actual **Definition 2.7** (curve-decodability of a code `C`): given
+`u_0,…,u_ℓ`, if `Σu_jα^j` is `δ`-close to codewords `f(α)∈C` for `≥a` values of `α`, then a
+*codeword*-curve `Σc_jα^j` (`c_j∈C`) agrees on `≥b`. Their capacity result (Cor 4.5/4.6,
+Thm 5.2: `δ→1−τ(d)−η`) needs **`C` subspace-design**.
+
+**Trace FRI through it (the fix).** The moment-curve fold `Σβ^i g_i` produces a **plain**
+word on `μ_{s/b}`, and the `g_i` are plain `RS[μ_{s/b},k/b]` words. So FRI's fold soundness is
+curve-decodability with **`C = RS[μ_{s/b}]` — the PLAIN code**, whose curve-decodability at
+capacity is exactly Kambiré-vulnerable. **The subspace-design code `FRS_b` (alphabet `𝔽^b`,
+bundled words) is a DIFFERENT ambient object; GGSW's capacity curve-decodability is for
+curves of *bundled* words in `FRS_b`, which FRI's plain fold is not.** My §2 conflated
+"FRI folds via the `μ_b` structure" with "FRI's soundness uses `FRS_b`'s subspace-design" —
+**it does not.** Route #3, as a re-analysis of *plain* FRI, **reduces to the plain-code
+problem at capacity and does NOT sidestep it.**
+
+**What actually reaches capacity, and what it costs.** GG25's capacity holds for a protocol
+that *tests the folded (bundled) code `FRS_b` directly* — i.e. commits to and low-degree-tests
+`FRS_b` / a multiplicity code (query bundled symbols). That is a **different construction**
+(a folded-RS / multiplicity-code IOPP), capacity-sound by GG25, but **not plain FRI**, and
+essentially already the known "use a subspace-design code" route — a protocol *change*, not a
+free re-analysis.
+
+**The one genuinely-open remnant.** FRI needs curve-decodability of `RS[μ_{s/b}]` only for
+`u_j` that are *structured* — the components of a folded-RS word `(g_i)∈FRS_b` — not arbitrary
+`u_j`. Whether this **restricted (structured-`u_j`) plain-code curve-decodability** reaches
+capacity (i.e. whether Kambiré's specific counterexample line is excluded by the
+folded-component constraint) is **unresolved** — and is the only place `FRS_b`'s structure
+could still help. It is a genuine, precise open question, but NOT something GG25/GGSW deliver
+off the shelf.
+
 ## 5. Status
 
 | item | status |
 |---|---|
-| `log b` FRI rounds `=` tensor fold `⊗(1,β_j)` on the `μ_b`-folded RS code | **[VERIFIED]** — `fri_fold.py`, exact |
-| bundled `(g_i)` `∈ FRS_b`, which is subspace-design | **[CITED]** GK16/GG25 |
-| subspace-design curve-decodability covers the MULTILINEAR tensor family at capacity | **[OPEN — the gap]** — GGSW-adjacent, BaseFold does multilinear but not at capacity |
-| composition → FRI `δ→1−R−η` soundness from the folded code | **[DERIV, conditional on the gap]** |
-| sidesteps the plain-domain core (Kambiré failure) | **[DERIV]** — soundness via `FRS_b`, not plain `μ_s` |
-| novelty vs STIR/WHIR/GG25 corollaries | **[UNCHECKED]** — literature gap confirmed, overlap not ruled out |
+| `log b` FRI rounds `=` tensor fold `⊗(1,β_j)`; correlated `β` `=` degree-`(b-1)` moment curve `Σβ^i g_i` | **[VERIFIED]** — `fri_fold.py`, exact |
+| bundled `(g_i)` `∈ FRS_b`, which is subspace-design | **[CITED]** GK16/GG25 — but see below |
+| FRI's plain fold soundness `=` `FRS_b` (bundled) curve-decodability at capacity | **[FALSE — type mismatch]** — it is PLAIN-code `RS[μ_{s/b}]` curve-decodability (GGSW Def 2.7) |
+| route #3 sidesteps the plain-domain core via `FRS_b` | **[REFUTED, this note §4b]** — reduces to plain-code at capacity (Kambiré-vulnerable) |
+| capacity via *testing* `FRS_b`/multiplicity code directly | **[CITED, GG25]** — but a DIFFERENT construction (folded-RS IOPP), not plain FRI; largely known |
+| restricted (structured-`u_j`) plain-code curve-decodability reaches capacity | **[OPEN]** — the only genuine remnant; does the folded-component constraint exclude Kambiré's line? |
 
-## Net
+## Net (corrected)
 
-The deployment sidestep is **structurally real and assembled into a concrete conditional**:
-FRI's fold *is* folded-RS decoding (verified), the folded code *is* subspace-design (cited),
-and GG25/GGSW give capacity gaps for such codes — so **deployed soundness to `δ→1−R−η` follows
-IF subspace-design curve-decodability extends to the multilinear tensor family** (the one gap,
-GGSW-adjacent). This would make the pure prize non-binding for deployment. **Next concrete
-step:** check whether GGSW's row-span-constrained curve-decodability, or a BaseFold-style
-multilinear argument on a subspace-design code, covers the tensor family at capacity — that
-single lemma closes the route, and it is coding-theory, not the number-theoretic `√p` wall.
+**Route #3 does NOT work as a re-analysis of plain FRI.** The structural mapping is real and
+verified (FRI = tensor/moment-curve fold on the `μ_b` components), but reading GGSW's own
+curve-decodability definition shows FRI's fold soundness is curve-decodability of the **plain**
+code `RS[μ_{s/b}]` — the subspace-design code `FRS_b` is a *different* (bundled) ambient object,
+and its capacity result does not transfer to plain FRI. My earlier claim conflated the two;
+**corrected.** Capacity IS reachable by *switching to* a folded-RS / multiplicity-code IOPP
+(test the bundled code directly — GG25-sound, but a protocol change, and essentially the known
+"use a subspace-design code" route), NOT by re-analyzing FRI. **The only genuine open remnant:**
+FRI needs plain-code curve-decodability only for *structured* `u_j` (folded-RS components); does
+that restriction escape Kambiré at capacity? Unresolved, precise, and the sole place `FRS_b`'s
+structure could still matter — but not delivered off the shelf. **Honest downgrade: the
+deployment "sidestep" is really "switch codes," and the pure prize remains the plain-code wall.**
