@@ -549,6 +549,7 @@ needed at prize scale (huge index, smooth μ_n, worst-case not random).*
 | #16v | FKM Prop 1.1 fit validation | **[FOUND — closes Layer 1 modulo one monodromy computation]** — upgrades #16's own verdict for Layer 1 only; Layer 2 stays [NOT FOUND] | C | `notes/lit_sweep16_validation_fkm_fit.md` |
 | #17 | Two-condition Stepanov/subgroup intersections | Line case [tight, NOT FOUND to improve]; multi-shift improvement [NOT FOUND to transfer] to this object | D | `notes/lit_sweep17_two_condition_Stepanov.md` |
 | #18 | Conditioned signed energy of √-root atoms under Σc=Σc′ | [NOT FOUND]; closest published object treats wrong domain (interval roots, not constrained subgroup) | D | `notes/lit_sweep18_conditioned_R_k.md` |
+| #19 | Cross-domain (EC/modular forms, coding theory, cryptography) sweep for `R_3` 6th moment | [NOT FOUND] any lead beating banked `s^{11/3}`; convergent with #9/#11/#13/#17 from an independent (external) search; two new in-house-first dead ends (dual-BCH/Kasami, subgroup Salié); corroborates Piece-B joint sign+fold LO as sharpest open gap | D | `notes/lit_sweep19_cross_domain_R3_moment.md` |
 
 **Supporting (non-numbered):** `literature.md` (citation-hub map, confirms
 the same hole bibliometrically); `minimal_reading_list.md` (annotated

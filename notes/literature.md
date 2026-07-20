@@ -107,6 +107,7 @@ Stepanov / \(E(A)\) collision + claim audit: see [lit_sweep12_Stepanov_E_collisi
 Growing-\(w\) monodromy / (V): see [lit_sweep13_growing_w_monodromy_V.md](lit_sweep13_growing_w_monodromy_V.md).  
 Diagonal / lacunary / Jacobi faces of \(M_k\): see [lit_sweep14_diagonal_lacunary_Jacobi.md](lit_sweep14_diagonal_lacunary_Jacobi.md).  
 Assembly near-orthogonality (FF hypergeometric / Mellin / Gauss angles): see [lit_sweep15_assembly_hypergeometric_Mellin.md](lit_sweep15_assembly_hypergeometric_Mellin.md).
+Cross-domain (elliptic curves/modular forms, coding theory, cryptography) sweep for the `R_3` 6th-moment / Target-E gap: see [lit_sweep19_cross_domain_R3_moment.md](lit_sweep19_cross_domain_R3_moment.md) — convergent with `lit_sweep9/11/13/17`, no new lead beats banked `s^{11/3}`.
 
 ---
 
