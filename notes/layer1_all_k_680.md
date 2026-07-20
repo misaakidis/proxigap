@@ -84,8 +84,18 @@ to a coset of `∼ d^{2κ−1}` non-paired tuples.
 4. **Constant growth**: FKM's `C` is a sum of Betti numbers of the `2κ`-fold
    tensor — exponential in `κ` with bounded base (bounded conductors;
    Katz/Sawin complexity calculus). **Measured**: `\max |F_κ|/p^{κ−1/2}` at
-   `κ = 3, 4, 5` equals `C^κ` with `C ≈ 1.35–1.6`, flat across
+   `κ = 3, 4, 5` equals `C^κ` with `C ≈ 1.35–1.6` **[UNREPRODUCIBLE — see
+   below]**, flat across
    `d = 28, 62` — far inside the assembler's `16^κ`.
+
+> **[UNREPRODUCIBLE, 2026-07-20]** The `C ≈ 1.35–1.6` figures above come from
+> `experiments/k_scan_layer1.py`, which is a 19-line **docstring with zero
+> executable statements**; git shows one commit for it and the code was **never
+> committed in any revision**. The numbers cannot be checked from this
+> repository. *They are also no longer needed:* `C(κ) ≤ 4^κ` is now **proved**
+> (`notes/layer1_explicit_C0.md`, Euler–Poincaré on `𝔾_m`), so item 4's
+> conclusion should rest on that proof, not on this measurement.
+> See `notes/audit_three_items.md` §1.
 
 *Remaining write-ups (bounded, none conceptual): the Goursat paragraph for
 `2κ` factors with the involution bookkeeping; ~~the FKM conductor/Betti

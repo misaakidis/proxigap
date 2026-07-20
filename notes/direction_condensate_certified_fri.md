@@ -148,7 +148,8 @@ empirical status: detector works; visibility (M3) unfalsified twice but only
 weakly stressed. Next escalation: k ≥ 4 (pencils generalize to low-degree
 curve designs — compute the generic-incidence floor there), or drive the word
 constructions directly from the `E_w` fiber object at boundary shape
-(`condensate_rigidity.md`: `Λ_max = X_0` coset-union count, exact to s=42),
+(`condensate_rigidity.md`: `Λ_max = X_0` coset-union count — ~~exact to s=42~~,
+**withdrawn**; holds at `A ≪ 1` only, `notes/audit_three_items.md`),
 where beyond-incidence lists provably exist and their `D_fold` can be measured.
 
 ## RESULTS, iteration 3 (2026-07-19, `fiber_word_visibility.py`, fiber-driven words)

@@ -145,7 +145,8 @@ Notes that matter for reading these:
   counterexample at `s = 30`, where `M = {ζ⁰,ζ¹,ζ¹⁰,ζ¹⁶,ζ²⁰}` is a `μ₃`-coset
   together with a *disjoint* `μ₂`-coset: `p₁ = 0` but `M` is invariant under no
   subgroup. Predicted from the mechanism (`μ_p`- and `μ_q`-cosets can be disjoint
-  exactly when `μ_p·μ_q ≠ μ_s`), then verified on 15 values of `s` with no
+  exactly when `μ_p·μ_q ≠ μ_s`), then verified on 15 values of `s` (all
+  `s ≤ 30`; `s = 105` inconclusive) with no
   mispredictions. So `s = 2^v` being a prime power is not a convenience — it is
   what makes the statement true.
 - Mathlib has **no** Lam–Leung and no theory of vanishing sums of roots of unity

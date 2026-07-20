@@ -67,7 +67,11 @@ is a union of μ_d-cosets. Two facts:
 2. **∏ of a μ_d-coset is x^d − c** (since ∏_{a∈ζμ_d}(x−a) = x^d − ζ^d): the
    maximally structured, level-set-saturating cubics/polynomials.
 
-## The finding: Λ_max = X_0 = coset count, exactly [measured, exact to s=42]
+## The finding: Λ_max = X_0 = coset count [WITHDRAWN — see the header box]
+
+> Formerly *"exactly [measured, exact to s=42]"*. Holds only at `A ≪ 1`;
+> `argmax = 0` fails in 7 of 15 rows and `Λ_max > X00` at `(24,4)`, `(36,4)`.
+> `notes/audit_three_items.md`.
 
 `experiments/condensate_conjecture.py` (exact enumeration, boundary s/√p ≈ 1,
 w = 2, arities m):

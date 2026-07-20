@@ -27,7 +27,8 @@ of (K)'s faces) · `open_problem.md` (self-contained statement) ·
 | 5 | Condensate = locators `f(X) = h(X^d)` = pullbacks along the FRI fold | **[proved]** trivial restatement |
 | 6 | At fixed `w`, gas tracks the annealed prediction (0.96–1.07) | **[measured]** |
 | 7 | At fixed `j`, gas max stays below the condensate, gap widens | **[measured]**, pre-registered |
-| 8 | `Λ_max` = condensate on the open side | **[measured]** at small `s`; **[conj]** in general (`condensate_rigidity.md`) |
+| 8 | `Λ_max` = condensate, `A ≪ 1` | **[measured]** at small λ |
+| 8b | `Λ_max` = condensate at `A ≳ 1` | **FALSE as measured** — `(40,6)`, `A=1.497`: `argmax ≠ 0`, `X00 = 0`, `Λ_max` gas-driven (`notes/audit_three_items.md`) |
 | 9 | **(K)**: `Λ_max ≤ poly(s)·max(1,A)` at `w = Θ(s)` | **OPEN** |
 | 10 | Equivalently at `w = Θ(s)`: `Λ_gas ≤ poly(s)` | **OPEN** — same statement |
 | 11 | Measurement cannot settle 9/10 | **[argued]** §5, two independent fences |
@@ -80,7 +81,9 @@ fixed-point-free, hence a perfect matching, and each matched pair unions to a
 
 **The converse is false in general, and the boundary is sharp**: it holds iff `s`
 is a prime power or squarefree with two primes, and fails otherwise
-(`12, 18, 20, 24, 30` all break; predicted then verified on 15 values, no
+(`12, 18, 20, 24, 30` all break; predicted then verified on 15 values, **all
+`n ≤ 30`** — the three-prime half rests on `n = 30` alone, and `n = 105` is
+inconclusive (search truncated by cost); no
 mispredictions). At `s = 30`, `M = {ζ⁰,ζ¹,ζ¹⁰,ζ¹⁶,ζ²⁰}` is a μ₃-coset union a
 **disjoint** μ₂-coset: `p₁ = 0` but invariant under no subgroup. The mechanism is
 elementary — μ_p- and μ_q-cosets can be disjoint exactly when `μ_p·μ_q ≠ μ_s`,
@@ -264,8 +267,13 @@ requirement is weaker and sits behind a different conjecture.
 1. For `w = Θ(s)` on the open side, does `max_z X_z` over generic `z` stay
    `≤ poly(s)`? Equivalently: are the accidental (char-p) power-sum vanishing sums
    annealed at `w = Θ(s)`?
-2. Is `Λ_max` = the condensate in general (`condensate_rigidity.md`'s rigidity
-   conjecture), or only at the small `s` where it has been checked?
+2. ~~Is `Λ_max` = the condensate in general?~~ **Answered, negatively, for
+   `A ≳ 1`**: `condensate_rigidity.md`'s "exact to `s = 42`" is **withdrawn**
+   (`notes/audit_three_items.md`). `argmax = 0` fails in 7 of 15 rows, and
+   `Λ_max > X00` at `(24,4)` and `(36,4)` where the condensate is nonzero. What
+   remains open is the *refined* form already in
+   `direction_condensate_certified_fri.md`: argmax = the largest **structured
+   sector**, which at `v₂`-rich primes sits at quarter/mixed `z ≠ 0`.
 3. Does the converse of half (a) hold for `s` not a prime power? Open here.
 4. **M3 (visibility)** — the FRI-side statement, weaker than 1.
 

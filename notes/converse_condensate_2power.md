@@ -130,7 +130,10 @@ can be disjoint exactly when `μ_p·μ_q ≠ μ_s`, i.e. when `pq ≠ s`:
 
 This is why `s = 15` survives: with `s = pq` squarefree, every μ_3-coset meets
 every μ_5-coset, so a *set* can never mix them and must be purely one or the
-other. Predicted, then verified on all 15 values above — no mispredictions
+other. Predicted, then verified on all 15 values above — **all `n ≤ 30`**; the
+three-prime half of the classification rests on `n = 30` alone, and `n = 105` is
+**inconclusive**, not confirming (the cost gate drops `j ≥ 5`, while the first
+counterexample at `n = 30` appears at `j = 5`). No mispredictions
 (`experiments/converse_offprime_search.py`).
 
 **Consequence for us.** `s = 2^v` is a prime power, so the prize setting sits

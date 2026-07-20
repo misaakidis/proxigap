@@ -121,7 +121,9 @@ non-paired selection-allowed tuples:
 | 5 | 9.6 | 4.7 | 1024 |
 
 The bound holds with 10–50× slack, and the slack **grows** with `κ` — measured
-growth is `≈1.35–1.6` per step against the proved `4`. That is expected and not a
+growth is `≈1.35–1.6` **[unreproducible: `k_scan_layer1.py` is a docstring stub
+and its code was never committed — `notes/audit_three_items.md` §1]** per step
+against the proved `4`. That is expected and not a
 defect: the count assumes **no cancellation** among the `≈4^κ` Frobenius
 eigenvalues of `H¹_c`, whereas the data shows the usual square-root-type
 cancellation. A sharp constant would need eigenvalue equidistribution, which is

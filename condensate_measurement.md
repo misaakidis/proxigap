@@ -2,7 +2,9 @@
 
 *2026-07-20. A measurement line on the list kernel (K), run with the char-0
 condensate split. The condensate at z = 0 is pinned to an exact, p-independent
-formula; on the open side it **is** Λ_max; and the same formula reproduces both
+formula; on the open side **at small λ** it **is** Λ_max (not at `A ≳ 1` —
+`condensate_rigidity.md`'s stronger claim is withdrawn, `notes/audit_three_items.md`);
+and the same formula reproduces both
 the constant-gap theorem and the KKH near-capacity counterexample. What remains
 open is stated sharply at the end, together with an argument that it is
 **circular** to test by measurement — which is why this line stops here.*
@@ -19,8 +21,10 @@ Companion to `condensate_rigidity.md` (which conjectured Λ_max = coset count) a
 >
 >   **X(0) = C(s/d₀, j/d₀)**,  independent of p,
 >
-> and on the open side (A < 1) this **is** Λ_max: the gas max stays strictly
-> below it, and the gap widens geometrically in s.
+> and on the open side at **small λ** this **is** Λ_max: the gas max stays
+> strictly below it, and the gap widens geometrically in s. *(Not at `A ≳ 1`:
+> `condensate_rigidity.md`'s stronger "exact to s=42" claim is withdrawn —
+> `notes/audit_three_items.md`.)*
 
 Measured, not fitted. `X(0) = 16` for (s,j,w) = (64,4,2) at p = 193, 449, 1153 — a
 35× range in λ; `= 8` for (32,4,2) at p = 97, 193, 449; `= 8` for (32,4,3);
