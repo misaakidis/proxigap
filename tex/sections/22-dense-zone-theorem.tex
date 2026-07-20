@@ -1,0 +1,62 @@
+\section{An unconditional theorem on a dense range of domain sizes}
+\label{sec:dense-zone}
+
+\subsection{Statement}
+
+\begin{theorem}[Dense-zone theorem]
+\label{thm:dense-zone}
+\status{proved}
+There is $\varepsilon_0>0$ such that for every prime $p$ and every $n=2^v$ dividing $p-1$
+with $n\in(p^{2/3+\varepsilon_0},\,p^{3/4})$,
+\[
+\Rk3(\mun)\;=\;(1+o(1))\,N_3(\mun)\qquad(p\to\infty),
+\]
+where $N_3(\mun)=n^6/p^2$ is the annealed value.
+\end{theorem}
+
+\todo{Full proof. Two ingredients, both to be stated precisely with exact hypotheses:
+\begin{enumerate}
+\item An unconditional pointwise power-saving bound for the mixed exponential sum
+$\Wsum{\eta}{\nu}=\sum_{r\in\mun}\ep(\eta r^2+\nu r)$, uniform in the (nonzero) coefficients,
+imported from Ostafe--Shparlinski--Voloch's theorem on Weil sums over subgroups of order at
+least $p^{3/7+\varepsilon}$~\cite{OstafeShparlinskiVoloch2023}. State the exact
+theorem as used (binomial case, coefficient-uniform base case of their induction) and the
+resulting exponent. Source: notes/osv\_missing\_input\_II.md \S6 (Theorems A--C there).
+\item An operator/spectral argument in the style of Shkredov's medium-subgroup
+sixth-moment asymptotic~\cite{Shkredov2014FFA}, adapted from the single additive constraint
+$\sum x_i=\sum y_i$ to the joint system defining $\Rk3$, using the exact fourth moment
+$\Rk2=2n^2-n$ (\cref{prop:D3-exact} at $\kappa=2$) as the bootstrap input in place of
+Shkredov's (weaker, only bounded) additive energy. Source:
+notes/annulus\_R3\_extension.md.
+\end{enumerate}
+State precisely why the argument is confined to
+$n>p^{2/3+\varepsilon_0}$: the diagonal term $\Dk3(n)\asymp n^3$ ceases to dominate the
+annealed term $N_3(\mun)\asymp n^6/p^2$ below $n\asymp p^{2/3}$, and this threshold is
+intrinsic to the method (\cref{prop:no-crossing} below), not merely to the current bound on
+the exponential-sum input.}
+
+\begin{proposition}[The method cannot cross $p^{2/3}$]
+\label{prop:no-crossing}
+\status{proved}
+No bound on $\max_{\eta,\nu}|\Wsum\eta\nu|$ of the shape used in
+\cref{thm:dense-zone}, however strong, extends the argument below $n\asymp p^{2/3}$: at that
+point the required exponential-sum saving would have to beat square-root cancellation
+($\eta\ge 1/4$ in the notation of \S\ref{sec:boundary}(i)), which is precisely the barrier
+identified there.
+\end{proposition}
+\todo{Proof: exhibit the exact exponent budget (the connected/Wick-subtracted operator
+bootstrap still requires $\eta\ge 1/4$ below $p^{2/3}$, against the available $\eta=1/54$ or
+the measured $\eta\approx 0.20$). Source: notes/connected\_band\_operator.md.}
+
+\subsection{What remains}
+
+\todo{One paragraph: \cref{thm:dense-zone} covers a genuine sub-range of domain sizes with no
+appeal to \cref{conj:SA}; the remaining range, $n\in(\sqrt p,\,p^{2/3+\varepsilon_0})$, is
+exactly where \cref{conj:SA} would need to apply. State the exact composition: if
+\cref{conj:SA} holds, a single ratio-$1/8$ reduction per halving of $n$, iterated
+$O(\log p)$ times from the unconditional anchor of \cref{thm:dense-zone}, yields
+$\Rk3(\mun)\le Cn^3$ for $n$ at critical density; give the exact closure identity and cite
+notes/foldEC\_connected\_calculus.md for the calculation, including why the exponent
+`$1/8$' in the reduction is itself exact (it is the loss-free diagonal descent of
+\cref{prop:D3-exact}, not an estimate) and only the residual correction term is
+\cref{conj:SA}.}

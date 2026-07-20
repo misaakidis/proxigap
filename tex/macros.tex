@@ -1,0 +1,44 @@
+% Canonical notation — mirrors notes/CANON.md \S3. Keep the two files in sync;
+% CANON.md is the naming authority, this file is its LaTeX rendering.
+
+% --- fields, groups, characters ---
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fpx}{\mathbb{F}_p^{\times}}
+\newcommand{\mun}{\mu_n}
+\newcommand{\mus}{\mu_s}
+\newcommand{\muh}{\mu_h}
+\newcommand{\rchar}{\rho}                 % order-d multiplicative character
+\newcommand{\lchar}{\lambda}              % order-2 character (reserved: never an eigenvalue)
+\newcommand{\ep}{e_p}                     % additive character x -> e^{2 pi i x/p}
+
+% --- the system's exponential sums ---
+\newcommand{\Psum}[2]{P(#1,#2)}           % P(t,u) = sum_{a in mu_n} e_p(ta+ua^2)
+\newcommand{\Wsum}[2]{W(#1,#2)}           % W(eta,nu) mixed subgroup sum
+\newcommand{\Tsum}[2]{T_{#1}(#2)}         % T_j(t) twist sum
+
+% --- counts ---
+\newcommand{\Rk}[1]{R_{#1}}               % R_kappa: the kappa-th moment / Vinogradov count
+\newcommand{\Dk}[1]{D_{#1}}               % D_kappa: diagonal (symmetry-forced) count
+\newcommand{\Eemph}{E_{\mathbb C}}        % char-0 structured count (closed form)
+\newcommand{\Exc}{\mathrm{Exc}}           % quenched excess: Exc_v(p) = R_3 - D_3 (axes fixed)
+\newcommand{\Ebar}{\bar{E}}               % annealed excess: Ebar_v = E_p[Exc_v(p)]
+\newcommand{\Emeasure}{\mathcal{E}}       % excess measure: E(T) = sum_v Ebar_v T^v
+\newcommand{\kappasix}{\kappa_6}          % connected 6-point cumulant
+
+% --- disorder / tower ---
+\newcommand{\pfrak}{\mathfrak{p}}         % fixed degree-1 prime above p
+\newcommand{\Dens}{\mathcal{D}}           % disorder ensemble D_v
+\newcommand{\rung}{\mathrm{rung}}
+
+% --- misc ---
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\newcommand{\ii}{\mathrm{i}}
+
+% --- cleveref fallback (cleveref not installed; see tex/README.md) ---
+% Provides \cref/\Cref/\crefrange as plain \ref wrappers so the document compiles.
+% These do NOT print the environment name ("Theorem", "equation", ...) the way real
+% cleveref does -- write "Theorem~\cref{thm:foo}" explicitly until cleveref is installed.
+\providecommand{\cref}[1]{\ref{#1}}
+\providecommand{\Cref}[1]{\ref{#1}}
+\providecommand{\crefrange}[2]{\ref{#1}--\ref{#2}}

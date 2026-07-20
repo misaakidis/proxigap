@@ -1,0 +1,31 @@
+\section{The capacity landscape}
+\label{sec:capacity}
+
+\todo{Full section, largely expository/citation-based. Source:
+notes/layer2\_discussion\_log\_2026-07-20.md \S3, notes/lit\_sweep20-24 for exact citations.}
+
+\subsection{Three regimes}
+
+\todo{State, with citations, the three-part picture of worst-case proximity gaps /
+list-decoding as a function of proximity $\delta$ relative to capacity $1-\rho$:
+\begin{itemize}
+\item $\delta\le 1-\sqrt\rho$ (Johnson bound): polynomial list size, proved
+unconditionally~\cite{BCIKS20}.
+\item $\delta=1-\rho-\Theta(1/\log n)$ (the boundary strip): worst-case proximity gaps
+\emph{fail} here~\cite{KKH2026}; any design assuming capacity-type behaviour in this strip
+is unsound.
+\item the interior band strictly between: open in general; this is where \cref{conj:SA} and
+its consequences (\S\ref{sec:dense-zone}) live.
+\end{itemize}
+State also the deterministic improvements just past Johnson (a fixed $O(1/n)$ margin) with
+their exact citation and what they do \emph{not} give (a statement in the interior band).}
+
+\subsection{List decoding versus correlated agreement}
+
+\todo{One paragraph distinguishing the two challenges of~\cite{ABF680} (single-word list
+size versus line/correlated-agreement error) and stating precisely, with citation, that the
+correlated-agreement face consumed by deployed FRI is strictly weaker than the worst-case
+list-size face studied in this paper: a resolution of \cref{conj:SA} would improve knowledge
+of the latter, and does not by itself change deployed FRI's soundness proof, which already
+uses only the Johnson-bound-based guarantee. Source: notes/objects.md
+(`Non-edge' remark and `properties\_of\_V.md' P17).}

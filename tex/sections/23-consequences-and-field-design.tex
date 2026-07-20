@@ -1,0 +1,35 @@
+\section{Consequences for proof-system design}
+\label{sec:field-design}
+
+\todo{Full section. Source: notes/broader\_implications\_symmetries.md \S1,
+notes/anchored\_ladder\_field\_design.md.}
+
+\subsection{Field ranking}
+
+\todo{Rank the deployed FRI/STARK base fields by how much of their FFT domain range falls
+inside \cref{thm:dense-zone}'s unconditional zone versus the open critical range: BabyBear
+(anchored above a stated domain size), Goldilocks (its largest domain sits exactly at the
+critical point $\sqrt p$, with no unconditional anchor above it), KoalaBear, and the absence
+of a smooth multiplicative domain for M31-based circle STARKs (state what replaces $\mun$
+there and that the analogous theory has not been carried out, as an open direction rather
+than a claim). Give the precise domain-size thresholds from
+notes/anchored\_ladder\_field\_design.md.}
+
+\subsection{Provable-domain fields}
+
+\todo{State the explicit candidate primes designed so that every deployed FFT domain size
+falls inside the unconditional zone of \cref{thm:dense-zone} (e.g.\ $3\cdot2^{30}+1$,
+$3\cdot2^{36}+1$, $9\cdot2^{33}+1$; verify primality and the domain-size claim in-line or in
+a table), and the trade-off analysis: smaller base field forces challenges to be sampled
+from an extension field, but the list-size object of \S\ref{sec:list-fiber} is defined over
+the base field regardless (the locator correspondence is domain-agnostic), so this is a
+trade with no cost to the guarantee proved here.}
+
+\subsection{Sampling the field}
+
+\todo{One paragraph: since the open part of the picture is exactly a statement about a
+single prime versus its average (\cref{conj:SA}), a protocol that samples or rotates its base
+field converts reliance on the unproved worst-case statement into reliance on the measured
+averaged one (\S\ref{sec:annealed}); state this as a design option, with the honest caveat
+that it changes what is assumed, not what is proved, and quantify the residual risk using the
+measured tail in \S\ref{sec:annealed}.}

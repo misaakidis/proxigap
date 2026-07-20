@@ -1,0 +1,79 @@
+\section{Arithmetic self-averaging}
+\label{sec:conjecture}
+
+\subsection{Statement}
+
+\begin{conjecture}[Arithmetic self-averaging]
+\label{conj:SA}
+\status{conjectured}
+There is an absolute constant $C$ such that for every $v$ and every prime $p\equiv 1
+\ (\mathrm{mod}\ 2^v)$ with $p\asymp 4^v$,
+\[
+\Exc(2^v;p)\;\le\;C\cdot 8^v.
+\]
+\end{conjecture}
+
+\todo{One paragraph: state plainly what this says --- that no individual prime produces
+excess larger, up to a constant, than the average established in \S\ref{sec:annealed}; that
+the averaged statement (over $\Dens_v$) is measured true with room (order $n^2$, not merely
+$n^3$), so \cref{conj:SA} is not a statement that the average is small, but that the maximum
+over the disorder ensemble tracks the average. Give the two-tier restatement: `annealed'
+(\S\ref{sec:annealed}, measured) versus `quenched' (\cref{conj:SA}, open).}
+
+\subsection{Equivalent forms}
+
+\todo{State the equivalent formulations proved in this paper (each an identity, not an
+analogy, several machine-verified), so that a partial result in any one language transfers
+immediately to the others:
+\begin{itemize}
+\item the Vinogradov form, \cref{conj:SA} above;
+\item the spectral form: near-diagonality of the frame potential of the twisted convolution
+family, restricted to admissible classes (state precisely; note the corresponding
+\emph{unrestricted} statement is false, \cref{prop:fp-false} below);
+\item the connected-cumulant form: a single square-root-cancellation estimate for the
+connected sixth-order correlation $\kappasix$, summed over the relevant class lattice with
+one power of the class count saved against the trivial bound (source:
+notes/connected\_lag\_parseval.md);
+\item the norm-divisibility form: rationality, with dominant pole $1/8$ rather than $1/4$,
+of the annealed excess measure $\Emeasure(T)$ under the natural relative-norm
+map along the tower $\mun\supset\mu_{n/2}\supset\cdots$ (source:
+notes/rung\_as\_norm\_divisibility.md) --- noting per \S\ref{sec:annealed} that this specific
+pole value is now known to be false; the equivalence of the \emph{forms} survives even
+though the originally conjectured pole does not.
+\end{itemize}
+Prove each equivalence, or cite the note where it is proved, with explicit conversion
+constants.}
+
+\begin{proposition}
+\label{prop:fp-false}
+\status{proved}
+The unrestricted frame potential of the twisted convolution family is \emph{not}
+near-diagonal at critical density: it exceeds the diagonal term by a factor growing with
+$n$. Near-diagonality can only hold after restricting to admissible (selection-rule-compatible)
+pairs of classes.
+\end{proposition}
+\todo{Proof: Parseval identity for the frame potential, plus a positive lower bound on the
+diagonal slice of the second moment of the twist kernel. Source:
+notes/layer2\_agent\_report\_2026-07-20.md, Theorem~1.}
+
+\subsection{What is known unconditionally about the exceptional part}
+
+\todo{Collect, as a single list with tags, everything proved without assuming
+\cref{conj:SA}: the degenerate/resonant class contribution is bounded on its own
+(Proposition, notes/layer2\_agent\_report\_2026-07-20.md \S2); the pointwise mixed
+subgroup-sum bound imported from~\cite{OstafeShparlinskiVoloch2023} closes the analogous
+statement whenever the relevant parameter is large (state the precise threshold and what it
+buys, notes/osv\_missing\_input\_II.md); the unconditional annulus theorem of
+\S\ref{sec:dense-zone} is the sharpest unconditional instance of \cref{conj:SA}-type
+behaviour currently provable.}
+
+\subsection{Discussion}
+
+\todo{Short discussion paragraph, plain register: the conjecture is a statement of the same
+shape as several settled instances elsewhere (self-averaging of disorder in the sense of
+statistical mechanics; concentration of measure over an ensemble; worst-case/average-case
+equivalence in complexity theory) but is not implied by, and does not imply, any of those.
+State the honest open status and the two most promising avenues for a proof, each in one
+sentence, citing the corresponding note (notes/foldEC\_connected\_calculus.md;
+notes/broader\_implications\_symmetries.md \S2 on a concentration-of-measure approach via the
+variance of $\Exc(n;p)$ over $\Dens_v$, not yet computed).}

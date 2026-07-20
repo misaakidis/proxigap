@@ -1,0 +1,71 @@
+\section{Where structure ends}
+\label{sec:boundary}
+
+\todo{Full section. Source: notes/layer2\_agent\_report\_2026-07-20.md,
+notes/seventh\_projection\_synthesis.md \S4, notes/layer2\_discussion\_log\_2026-07-20.md.}
+
+\subsection{The fiber-dimension criterion}
+
+\todo{State plainly: for $\kappa\le 2$ the solution fiber over a fixed value of the power
+sums is a single point (Newton's identities determine the multiset); this is why
+\cref{prop:D3-exact} is elementary algebra. At $\kappa=3$ the fiber over a fixed pair of
+power sums is a curve (the conic $(x-y)(x+y+c)=\delta$ arising from the two constraints);
+this is the first point at which the counting problem has genuine arithmetic content. State
+this as the organizing principle of the section: every technique below is evaluated against
+where it stops relative to this threshold.}
+
+\subsection{Six ways to fail, precisely}
+
+\todo{This subsection is the paper's technical core for `why this is hard'. For each item,
+state the precise obstruction as a proposition with a short proof or an explicit
+counterexample; do not merely assert failure. Source notes listed per item.}
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Pointwise bounds are insufficient even if true.}
+\todo{The interpolation $\Rk{3}\le n^2\cdot(\max_{t,u}|\Psum tu|)^2$ (via the exact fourth
+moment $\Rk 2=2n^2-n$) requires square-root cancellation $\max|\Psum tu|\ll\sqrt n$ to reach
+$\Rk 3\ll n^3$. Prove: (a) this exponent is provably unreachable by known subgroup
+Weil-sum technology at $n\asymp\sqrt p$ (two independent method-ceilings, at exponents $1/16$
+and $1/8$ of the trivial bound, both below the required $1/4$); (b) it is also
+\emph{false as stated}: the true pointwise maximum is measured at $n^{0.60}$, strictly above
+$\sqrt n$. Source: notes/uline\_energy\_attempt.md, notes/curvecount\_eta\_improvement.md.}
+\item \emph{$\ell^2$ methods reproduce the trivial bound exactly.}
+\todo{Prove that any large-sieve/Cauchy--Schwarz bound on the relevant twisted family is
+bounded below by the diagonal term of that same family --- i.e.\ such methods cannot beat
+the trivial triangle inequality on this problem, independent of which twisted basis is used.
+Source: notes/layer2\_agent\_report\_2026-07-20.md \S3b, notes/foldEC\_scheme.md.}
+\item \emph{No symmetry forces the needed cancellation.}
+\todo{Exhibit every natural involution of the problem ($t\mapsto -t$, the reflection
+$(J,J')\mapsto(-J,-J')$ on the twist classes, the quadratic-twist pairing) and show each
+either fixes the relevant quantity or forces it real, never changes its sign. Conclude the
+excess is not symmetry-protected: no cancellation-by-pairing argument can close the gap.
+Source: notes/signed\_skewness\_attack.md.}
+\item \emph{Moment methods are circular at the required order.}
+\todo{The tilted large-deviation method that proves the case $\kappa\le w$ requires, at
+$\kappa=3$, control of the fourth moment beyond what is available without already assuming
+the target bound. Source: notes/levelset\_tail\_attack.md.}
+\item \emph{The exact algebraic part is free; the residual is an irreducible connected
+cumulant.} \todo{Present the Wick/cumulant decomposition of the relevant correlation:
+symmetry-forced (`Wick') terms are exact and machine-verified
+(Proxigap/WickLayer.lean); what remains is a single connected sixth-order cumulant, one
+power of $\sqrt p$ smaller than the trivial bound, whose required cancellation is exactly
+the excess. Source: notes/connected\_lag\_parseval.md.}
+\item \emph{Congruencing-type induction does not transfer.}
+\todo{State precisely why efficient congruencing (Wooley) does not abstract from $p$-adic
+translation to the multiplicative $2$-power tower: the required translation-dilation
+invariance is present, but the concentrated (`ill-conditioned') branch that congruencing
+handles combinatorially is, in this setting, not the enumerable symmetry-forced part ---
+prove this by exhibiting an exceptional solution whose concentration profile is a genuine
+reduction accident, not a lift of a characteristic-zero configuration. Source:
+notes/foldEC\_dichotomy\_census.md, notes/foldEC\_scheme.md (for the constructive attempt),
+notes/foldEC\_connected\_calculus.md.}
+\end{enumerate}
+
+\subsection{Summary}
+
+\todo{One paragraph: six independent technique classes, evaluated to their limit, all stop
+at the same residual quantity, with the residual's size and structure consistent across all
+six formulations (cross-reference the explicit conversion identities relating them,
+Wick/lag/norm-divisibility, each verified exactly / machine-checked). This is the evidence,
+independent of the conjecture itself, that the residual is well-posed and irreducible with
+current technique.}

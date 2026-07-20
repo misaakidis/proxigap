@@ -1,0 +1,57 @@
+\section{The averaged picture at critical density}
+\label{sec:annealed}
+
+Throughout this section $n=2^v$ is fixed at critical density, i.e.\ $p$ ranges over the
+disorder ensemble $\Dens_v=\{p\ \text{prime}: p\equiv 1\ (\mathrm{mod}\ n),\ p\asymp n^2\}$,
+and we study $\Exc(n;p)$ as $p$ varies over $\Dens_v$.
+
+\subsection{Two components are exactly rational}
+
+\todo{State and prove: the generating functions
+$\sum_v \Dk 3(2^v)T^v$ and $\sum_v \Eemph(2^v)T^v$ (the diagonal count and the
+characteristic-zero structured count of \S\ref{sec:system}) are rational functions of $T$,
+with all poles among $\{1/8,1/4,1/2\}$ and dominant pole $1/8$. This is elementary once the
+closed forms $\Dk3(n)=6n^3-9n^2+4n$ and $\Eemph(n)=15n^3-45n^2+40n$ are known: both satisfy
+the order-three linear recurrence with characteristic polynomial $(x-8)(x-4)(x-2)$. State
+the Lean verification: \texttt{Proxigap/WickLayer.lean}
+(\texttt{D3tower\_rec}, \texttt{Ectower\_rec}, \texttt{char\_poly\_factor}).}
+
+\begin{proposition}
+\label{prop:diag-cond-rational}
+\status{proved, Lean-verified}
+The generating functions of $\Dk3(2^v)$ and $\Eemph(2^v)$ are rational with dominant pole
+$1/8$.
+\end{proposition}
+
+\subsection{The residual measure}
+
+\begin{definition}
+The \emph{annealed excess} at level $v$ is $\Ebar_v=\mathbb{E}_{p\in\Dens_v}[\Exc(2^v;p)]$,
+and the \emph{excess measure} is the formal generating function
+$\Emeasure(T)=\sum_v\Ebar_v\,T^v$.
+\end{definition}
+
+\todo{Present the finite computational test of the rationality/pole location of
+$\Emeasure(T)$: sampled means with bootstrap confidence intervals at $v=4,\dots,9$
+($n=16,\dots,512$), the fitted growth rate, and the two findings: (a) the sequence
+$\Ebar_v/8^v$ decreases monotonically toward zero rather than converging to a positive
+constant, refuting a dominant pole at $1/8$; (b) $\Ebar_v/4^v$ is bounded (order $1$), and
+$\log\Ebar_v$ grows at a single exponential rate with no doubling-type acceleration, which
+is the signature that would be expected of a non-rational (super-polynomial-coefficient)
+measure. Present the coefficient table. Tag every entry \status{measured}; state explicitly
+that six data points cannot pin an exact pole and that the conclusion is a finite,
+falsifiable test that this measure survived, not a proof. Source:
+notes/excess\_measure\_coefficients.md.}
+
+\begin{center}
+\todo{Insert the coefficient table (mean, CI, median, hit rate, ratios to $4^v$ and $8^v$)
+from notes/excess\_measure\_coefficients.md.}
+\end{center}
+
+\subsection{Interpretation}
+
+\todo{One paragraph: the averaged excess at critical density behaves as though it were an
+\emph{annealed} (second-moment / random) quantity, of order $n^2$, far below the $n^3$
+budget the target bound would need; this is measured with substantial room, not merely
+`just enough'. The open question, addressed in \S\ref{sec:conjecture}, is whether every
+individual prime shares this behaviour, or only the average.}

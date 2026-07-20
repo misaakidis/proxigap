@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage{lmodern} % Latin Modern: outline fonts in every encoding; this machine has
+                      % no metafont binary, so bitmap CM fonts (e.g. TS1/tcrm) fail to
+                      % build on demand. lmodern sidesteps that entirely.
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{xcolor}
+% Bibliography: biblatex+biber, not natbib+bibtex -- this machine's TeX Live ships
+% biber but no bibtex binary at all (see tex/README.md).
+\usepackage[style=authoryear,backend=biber,sorting=nyt]{biblatex}
+\addbibresource{refs.bib}
+% NOTE (see tex/README.md): amsthm, mathtools, cleveref are not installed on this
+% machine's TeX Live and are NOT auto-installed here (this is the distro's TeX Live;
+% tlmgr refuses to touch it, and installing system packages needs explicit consent).
+% Install via the OS package manager for the intended rendering, e.g.
+%   sudo dnf install texlive-amsthm texlive-mathtools texlive-cleveref
+% Until then, minimal fallbacks are provided below and in macros.tex.
+
+\input{macros}
+
+% --- theorem environments (kernel \newtheorem; no amsthm styling distinctions) ---
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+% --- status tags used throughout (see tex/README.md and notes/CANON.md) ---
+% \status{proved} / \status{measured} / \status{conjectured}
+\newcommand{\status}[1]{\textup{[\textsc{#1}]}}
+% \todo{...} for drafting placeholders; render visibly so nothing ships silently.
+\newcommand{\todo}[1]{{\color{red}\textbf{TODO:} #1}}
+
+\title{Arithmetic Self-Averaging and Proximity Gaps\\ for Reed--Solomon Codes over Smooth Domains}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+\input{sections/00-abstract}
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\input{sections/01-introduction}
+
+\part{Arithmetic self-averaging}
+\label{part:one}
+\input{sections/10-system-and-decomposition}
+\input{sections/11-boundary}
+\input{sections/12-annealed-theorems}
+\input{sections/13-self-averaging-conjecture}
+
+\part{Proximity gaps for Reed--Solomon codes}
+\input{sections/20-list-and-fiber}
+\input{sections/21-capacity-map}
+\input{sections/22-dense-zone-theorem}
+\input{sections/23-consequences-and-field-design}
+
+\input{sections/30-discussion}
+
+\appendix
+\input{sections/90-lean-artifacts}
+
+\printbibliography
+
+\end{document}

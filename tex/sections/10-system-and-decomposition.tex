@@ -1,0 +1,89 @@
+\section{The system and its exact decomposition}
+\label{sec:system}
+
+Fix a prime $p$ and let $\mun\subset\Fpx$ be the subgroup of order $n=2^v$. Write
+$D=(p-1)/n$ for the index. We study the sixth-moment (Vinogradov) count
+\begin{equation}
+\label{eq:R3-def}
+\Rk{3}(\mun)\;=\;\#\bigl\{(a_1,a_2,a_3,b_1,b_2,b_3)\in\mun^6:\ \textstyle\sum_i a_i=\sum_i b_i,\ \sum_i a_i^2=\sum_i b_i^2\bigr\}.
+\end{equation}
+Equivalently, writing $\Psum{t}{u}=\sum_{a\in\mun}\ep(ta+ua^2)$,
+$\Rk{3}(\mun)=p^{-2}\sum_{t,u}\lvert\Psum{t}{u}\rvert^6$. Section~\ref{sec:list-fiber} relates
+$\Rk{3}$ to the worst-case list size of the Reed--Solomon code evaluated on $\mun$.
+
+\subsection{The diagonal}
+
+\begin{definition}
+The \emph{diagonal} solutions of \cref{eq:R3-def} are those with $(b_1,b_2,b_3)$ a
+permutation of $(a_1,a_2,a_3)$. Write $\Dk{3}(n)$ for their count.
+\end{definition}
+
+\begin{proposition}[Newton/Vieta rigidity]
+\label{prop:D3-exact}
+\status{proved, Lean-verified}
+\[
+\Dk{3}(n)=6n^3-9n^2+4n.
+\]
+More generally $\Rk{\kappa}=\Dk{\kappa}$ exactly whenever $\kappa\le w$, where $w=2$ is the
+number of power-sum constraints imposed in \cref{eq:R3-def}: $w$ power sums determine an
+unordered $w$-tuple, so no non-diagonal solution exists below that threshold.
+\end{proposition}
+\todo{State the general diagonal-exactness proposition ($R_k=D_k$, $k\le w$) precisely; cite
+Proxigap/DiagonalEnergy.lean, Proxigap/PowerSumRigidity.lean, Proxigap/WickLayer.lean
+(foldRung\_diag). $\kappa=3$, $w=2$ is the first non-trivial case: $\kappa>w$.}
+
+\subsection{The exceptional part is empty in characteristic zero}
+
+Write $\Exc(n;p):=\Rk{3}(\mun)-\Dk{3}(n)$ for the \emph{excess}: the count of non-diagonal
+solutions of \cref{eq:R3-def} over $\Fp$. The following theorem says that, for $n$ a power of
+two, no such solution can be lifted to characteristic zero.
+
+\begin{theorem}[Characteristic-zero rigidity]
+\label{thm:char0-vacuity}
+\status{proved, Lean-verified: \texttt{Proxigap/CharZeroVacuity.lean},
+\texttt{char0\_excess\_vanishes}, zero \texttt{sorry}, standard axioms}
+Let $n=2^v$ and let $\zeta$ be a primitive $n$-th root of unity in a field of characteristic
+zero. If two triples $A,B$ of powers of $\zeta$ satisfy $\sum A=\sum B$ and
+$\sum A^2=\sum B^2$, then $A$ and $B$ are equal as multisets.
+\end{theorem}
+
+\todo{State the proof sketch (two applications of the antipodal vanishing-sums lemma for
+$2$-power roots of unity, folded through $\zeta\mapsto\zeta^2$; \texttt{ConverseBase.lean}).
+Note the general-$n$ picture (Aliev--Smyth effective Laurent + the exact torsion computation
+on $V$: no isolated torsion points at any order; the only positive-dimensional char-$0$
+locus is the $\zeta_3$-coset, present iff $3\mid n$, hence never for $n=2^v$) --- source:
+notes/thmL\_N0\_computation.md, notes/prize\_face\_torsion\_attempt.md,
+notes/lit\_sweep23\_Laurent\_GCD.md. State this as a remark; the Lean theorem above is the
+statement actually used.}
+
+\begin{corollary}
+\label{cor:accidents-are-modp}
+Every non-diagonal solution of \cref{eq:R3-def} is a genuine reduction phenomenon: it exists
+only because a specific nonzero algebraic integer is divisible by $p$.
+\end{corollary}
+
+\subsection{Anatomy of an exceptional solution}
+\label{ssec:anatomy}
+
+\todo{Full section. Source: notes/accident\_valuation\_profiles.md,
+notes/baker\_fixed\_embedding.md, notes/seventh\_projection\_synthesis.md \S2,
+notes/proof\_completion\_sweep.md item (2).
+Content: (i) every exceptional solution factors as one linear-form condition
+($\sum(a_i-b_i)=0$) times one quadratic-form condition ($\sum(a_i^2-b_i^2)=0$); (ii) prove
+the Type-A/Type-B dichotomy as a clean iff-theorem: the quadratic form vanishes already in
+characteristic zero if and only if $B$ is an antipodal modification of $A$ (state and prove;
+this is a genuine general theorem, distinct from the numerically-verified valuation facts
+below); (iii) report, as a verified computation over the sampled instances (1046 exceptional
+solutions across 7 primes, tag as \status{verified on all sampled instances}, not as a
+universal theorem), that the linear-form condition is always witnessed by a simple zero
+($p\|$ the relevant algebraic integer) with no deeper $p$-adic structure. State plainly that
+this reduces the entire problem to a multiplicity-one counting question.}
+
+\subsection{The two-part decomposition}
+
+Summarizing \cref{prop:D3-exact,thm:char0-vacuity} and \cref{ssec:anatomy}:
+\[
+\Rk{3}(\mun)\;=\;\underbrace{\Dk{3}(n)}_{\text{symmetry-forced, exact}}\;+\;\underbrace{\Exc(n;p)}_{\text{residual, a genuinely mod-$p$ count}}.
+\]
+The first term is closed-form and machine-verified. The remainder of Part~\ref{part:one}
+is devoted to the second.

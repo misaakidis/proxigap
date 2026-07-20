@@ -1,0 +1,34 @@
+\section{List size as a torsion-fiber count}
+\label{sec:list-fiber}
+
+\todo{Full section. Source: notes/paper\_background\_pre\_session.md \S3.1,
+locator\_correspondence.md, Proxigap/Locator.lean.}
+
+\subsection{Reed--Solomon codes on smooth domains}
+
+\todo{Define $\mathrm{RS}[\mun,k]$ (evaluations on $\mun$ of degree-$<k$ polynomials, rate
+$\rho=k/n$); define the list $\Lambda(\mathrm{RS},\delta,f)$ and the worst-case list size
+$\Lambda_{\max}(m)$ at agreement radius corresponding to $m$ points, following~\cite{ABF680}
+Def.~2.8.}
+
+\begin{theorem}[Locator correspondence]
+\label{thm:locator}
+\status{proved, Lean-verified: \texttt{Proxigap/Locator.lean}}
+\todo{State the exact bijection between the fiber $\{M: |M|=m,\ E_w(M)=z\}$ of the
+elementary-symmetric-function map $E_w$ and the list $\{R\in P_{<k}:\mathrm{agr}(R,f_z)\ge
+m\}$, both at agreement exactly $m$; conclude $\Lambda_{\max}(m)=\max_z|\{M:E_w(M)=z\}|$.}
+\end{theorem}
+
+\subsection{The connection to \texorpdfstring{$\Rk\kappa$}{R\_kappa}}
+
+\todo{Explain: $E_w(M)=z$ for varying $M$ with $|M|=m=\kappa$ is exactly the fiber structure
+of \cref{eq:R3-def} when $\kappa=3$ (and the $\kappa$-fold generalization for larger $m$);
+the worst-case fiber size at $\kappa=3$ is controlled by $\Rk3$ via
+$\max_z|\mathrm{fiber}|^2\le\sum_z|\mathrm{fiber}|^2 \le \Rk3$ crudely, and by the sharper
+level-set relation of \S\ref{sec:dense-zone} when more is known. State precisely which
+moment order $\kappa$ corresponds to which $m$, and flag that the full prize (worst-case
+list size at $m=\Theta(n)$) requires control of \emph{all} moments, not only $\kappa=3$;
+$\kappa=3$ is the base case of a tower (the `fold') reducing higher $m$ to lower $m$ at half
+the domain size --- summarize the tower without re-deriving it, citing
+notes/fold\_axis\_synthesis.md, notes/fold\_moment\_recursion.md, and
+notes/tower\_kappa\_audit.md for exactly how much of the tower is unconditionally closed.}
