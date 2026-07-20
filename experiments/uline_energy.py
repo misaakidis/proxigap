@@ -176,6 +176,36 @@ def scaling(vmin=6, vmax=10, seed=7):
         print(f"fit log(max/n)~ -eta*log p  [{lab:>15}]:  eta = {-slope:.4f}")
     print("(eta>0 => power saving p^-eta ; eta>=1/4 => square-root cancellation / R_3-level)")
 
+def ceiling():
+    """curvecount_eta_improvement.md: orbit-amplification bound max|W| <= (p^2 R_k/n)^{1/2k},
+    R_k(mu_n) = joint (1,2) 2k-moment; shows k=3 trivial, k=4 -> eta=1/16 ceiling."""
+    from collections import defaultdict
+    def Rk(p, n, k):
+        S = np.array(subgroup(p, n)[0], dtype=np.int64); sq = (S*S) % p
+        acc = defaultdict(int)
+        for i in range(n): acc[(int(S[i]), int(sq[i]))] += 1
+        for _ in range(k-1):
+            nxt = defaultdict(int)
+            for (u, v), c1 in acc.items():
+                for i in range(n):
+                    nxt[((u+int(S[i])) % p, (v+int(sq[i])) % p)] += c1
+            acc = nxt
+        return sum(c*c for c in acc.values())
+    def maxW(p, n, g):
+        mx = 0; S = np.array(subgroup(p, n)[0], dtype=np.int64)
+        for (c, lab) in coset_reps(p, n, g, 20, seed=7):
+            mag = np.abs(np.fft.fft(np.bincount(((S*S+c*S) % p), minlength=p).astype(float))); mag[0] = -1
+            mx = max(mx, mag.max())
+        return mx
+    print(f"{'n':>5} {'p':>8} {'maxW/n':>7} {'R3/n^3':>7} {'amp3/n':>7} {'R4/n^4':>7} {'amp4/n':>7} {'amp-holds':>10}")
+    for v in [5, 6, 7]:
+        p, n, m = find_crit_prime(v); g = subgroup(p, n)[1]; mw = maxW(p, n, g)
+        R3 = Rk(p, n, 3); a3 = (p*p*R3/n)**(1/6)/n
+        R4 = Rk(p, n, 4); a4 = (p*p*R4/n)**(1/8)/n
+        ok = (mw**6*n <= p*p*R3) and (mw**8*n <= p*p*R4)
+        print(f"{n:>5} {p:>8} {mw/n:>7.4f} {R3/n**3:>7.2f} {a3:>7.4f} {R4/n**4:>7.2f} {a4:>7.4f} {str(ok):>10}")
+    print("k=3 amp>1 (trivial, capped by D_3=6n^3); k=4 amp->p^{-1/16} (ceiling, D_4=24n^4)")
+
 def identity_check():
     """Verify Theorem 4 (uline_energy_attempt.md): Sum_{c!=0} E+(B_c) = p(2n^2-n)+n^4-E+(mu)-E+(sq)."""
     def Ep(f, p): return int(round(float(np.sum(np.abs(np.fft.fft(f))**4))/p))
@@ -193,12 +223,15 @@ if __name__ == "__main__":
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--scaling", action="store_true", help="decay-exponent eta fit (OSV truth)")
     ap.add_argument("--identity", action="store_true", help="verify Theorem-4 ray identity")
+    ap.add_argument("--ceiling", action="store_true", help="amplification ceiling (eta_k, k=3,4)")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
     if args.scaling:
         scaling(seed=args.seed); sys.exit(0)
     if args.identity:
         identity_check(); sys.exit(0)
+    if args.ceiling:
+        ceiling(); sys.exit(0)
     # (p, n, #cosets to sample)
     battery = [
         (1249, 32, 4),      # n=32, sqrt(p)=35.3   near-critical (slightly sub)
