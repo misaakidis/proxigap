@@ -62,3 +62,19 @@ equals the annealed one — *primes are interchangeable disorder*.
 NP (→ gas sum), "B2_assemble" (→ SA at critical), "coset mixing", "joint distinctness JD-mix"
 (→ SA projections), "the √p wall" in formal text (→ symmetry–randomness boundary at critical
 density). Historical notes keep their vocabulary; CANON governs the paper and future work.
+
+## 5. RULING (2026-07-21, final): one coined term; academic plain style
+
+- The paper coins exactly ONE term: **arithmetic self-averaging** (the conjecture and the
+  contribution, in its own section). All other coinages are demoted to plain descriptions:
+  "Exhaustive Projection" → systematic elimination across tool classes (no capital letters);
+  "Critical Arithmetic" → dropped; "fiber-dimension criterion" → stated as a sentence;
+  "condensate/gas" → internal shorthand only; in the paper: the structured (symmetry-forced,
+  exactly enumerated) part and the exceptional (residual) part. "Two-fluid" may appear once,
+  attributed as an analogy, not as a name.
+- Style: academic, clear, to the point. No defensive or apologetic framing; no grandiosity.
+  State what is proved, what is measured, what is conjectured — with tags — and stop.
+- Title (working): **"Arithmetic Self-Averaging and Proximity Gaps for Reed–Solomon Codes
+  over Smooth Domains"** (alternatives: "…and the List Decoding of Reed–Solomon Codes over
+  Smooth Domains"; "…with Applications to Proximity Gaps"). Part I: the decomposition and
+  the conjecture. Part II: proximity gaps / list decoding / MCA and field design.
