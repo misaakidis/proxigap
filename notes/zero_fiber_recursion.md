@@ -96,6 +96,30 @@ surprising; there was simply no signal. Twelve rows of "OK" carried almost no
 information, and the stabiliser census — which felt like testing the *mechanism*
 rather than the consequence — was equally empty for the same reason.
 
+## The theorem that replaces P1
+
+P1 asked for `s ∣ gas`. The orbit argument behind it was sound; only its *range*
+was wrong. Each stratum's members carry a **free `μ_{s/e}`-action**, so:
+
+> **`(s/e) ∣ T_e`** — free-orbit divisibility. **[LEAN]** `Proxigap/FreeOrbit.lean`,
+> `card_dvd_of_free`: a finite group acting freely on a finite type has order
+> dividing that type's cardinality. (Orbits are the fibres of the orbit map, so
+> it follows from `CondCount.card_sat`. Standard 3 axioms, 0 `sorry`.)
+
+Hence
+
+    gas ≡ ∑_{1 < e ≤ w} T_e   (mod s),
+
+so `gas ≡ 0 (mod s)` **iff** that sum vanishes mod `s` — in particular whenever
+every stratum with `1 < e ≤ w` is empty, which is exactly what held at the small
+parameters where P1 looked confirmed.
+
+**Checked on the falsification data**: `(s/e) ∣ T_e` on **10/10** measured
+strata; `s ∣ T_e` fails on **6** of them — those six are P1's counterexamples.
+So the corrected statement is not a weakening chosen to fit; it is the divisor
+the orbit argument actually gives, and it separates the confirming from the
+refuting parameters exactly.
+
 ## Correct statement
 
     X(0) = C(s/d₀, j/d₀)  +  ∑_{e | gcd(j,s), e ≤ w}  T(s/e, j/e, ⌊w/e⌋)
