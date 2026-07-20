@@ -1,4 +1,10 @@
-# The crude bound's residual gap is logarithmic, not `n^{1/3}`
+# The crude bound's constant is BOUNDED (`→ 6`), not `n^{1/3}` — and what that costs
+
+> **Superseding note (same day).** The first version of this file concluded "the gap
+> is logarithmic". Deriving `C` analytically (§5) shows it is **bounded**, converging
+> to `6p/n² = 6` on the critical line; the apparent log growth is the `O(1/n)`
+> approach to that limit. The `n^{1/3}` refutation below stands; the "logarithm"
+> reading is superseded by §5–§6.
 
 *2026-07-20. Adversarial stress-test of `dfe642e` ("Crude total bound for Target E:
 closes most of the gap, short by `n^{1/3}`"). Verification:
@@ -99,3 +105,50 @@ diagonal instead of dropping all of it), can plausibly absorb.
   `s/√p = 1.089`).
 - **This does not close Target E.** It relocates the residual from a power to a
   logarithm. Whether that logarithm is removable is open.
+
+
+## 5. Sharper: `C` is bounded, and its limit is derivable
+
+Two identities, verified exactly (`p=257,n=16` and `p=1153,n=32`; the `totS` values
+`22480`, `187520` also agree with an independent `Σ_ξ|P(ξ)|⁶/p²` computation):
+
+```
+totS = R_3 = #{(a,b,c,a',b',c') ∈ μ_n⁶ : Σa = Σa', Σa² = Σa'²}
+ndP  = E_3⁺(μ_{n/2}) − D_3(n/2)
+```
+
+so `C = n·R_3 / (64·(E_3⁺ − D_3))`. Now feed in what is already known:
+`R_3 → D_3(n) ≈ 6n³` (Target E's own content) and `E_3⁺(μ_h) ≈ h⁶/p` (annealed —
+`c8996d3`), with `h = n/2`:
+
+```
+C  ≈  n·6n³ / (64 · h⁶/p)  =  6p/n²   →  6   on the critical line p ≈ n².
+```
+
+Measured against that prediction, at the prime nearest `n²`:
+
+| n | p | C measured | `6p/n²` | ratio |
+|--:|--:|--:|--:|--:|
+| 64 | 4289 | 3.556 | 6.283 | 0.566 |
+| 128 | 16001 | 4.431 | 5.860 | 0.756 |
+| 256 | 67073 | 4.968 | 6.141 | 0.809 |
+| 512 | 262657 | 5.261 | 6.012 | 0.875 |
+
+The ratio rises to 1 **from below**, with deficits `0.434, 0.244, 0.191, 0.125` —
+halving per doubling, i.e. an `O(1/n)` correction. So `C` is **bounded**; the
+"logarithmic growth" of §1–§4 is the approach to the constant, not growth.
+
+## 6. The honest consequence: this lands *on* (V), not around it
+
+`C` bounded `⟺ R_3 = O(n³) ⟺` **Target E itself**. So measuring `C → 6` is
+measuring Target E's truth (which was already known: `R_3/D_3 → 1`), not proving it.
+
+What the crude route genuinely achieves is removing the *diagonal-subtraction*
+circularity (§17's obstruction): the surviving object `Σ_Sol S = R_3` has a clean
+closed character expression. But bounding `R_3` by characters **is** the 6th-moment
+/ big-monodromy problem (V). So the crude bound is a legitimate *reformulation* that
+lands squarely on (V) — it does not provide a path around it.
+
+Net: the residual is not `n^{1/3}`, and not a logarithm; it is the whole of (V),
+now stated as "bound `Σ_Sol S` by characters" with the correct constant known
+(`6p/n²`) and the target `O(1)` rather than a growing quantity.
