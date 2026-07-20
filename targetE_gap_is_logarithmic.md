@@ -152,3 +152,43 @@ lands squarely on (V) — it does not provide a path around it.
 Net: the residual is not `n^{1/3}`, and not a logarithm; it is the whole of (V),
 now stated as "bound `Σ_Sol S` by characters" with the correct constant known
 (`6p/n²`) and the target `O(1)` rather than a growing quantity.
+
+
+## 7. Correction to §5: the constant is set by the antipodal condensate
+
+§5's `C ≈ 6p/n²` is **too crude** — it takes `ndP ≈ h⁶/p` (purely annealed) and so
+predicts `C` growing without bound off the critical line. Measured, `C` *saturates*
+there (n=64: 5.23 at `p=65729`, while `6p/n² = 96`). Diagnosis (direct measurement
+of the parts):
+
+- `totS = R_3 = D_3(n)` **exactly** (1536256) for `p ≥ 4289` — no accidental solutions.
+- `ndP` saturates at `≈ 293760` instead of following `h⁶/p → 16335`.
+
+The reason is **structural, not annealed**: `E_3⁺` has a `p`-independent floor from
+**antipodal** triples — `(a, −a, b)` all share the sum `b`, and `−1 ∈ μ_h`. That
+contributes `≈ 9h³ = 294912`, matching the measured `293760`. So
+
+```
+ndP  ≈  h⁶/p  +  9h³            (annealed  +  antipodal condensate)
+C    ≈  6n / (n³/p + 72)
+```
+
+| n | p | s/√p | C measured | `6n/(n³/p+72)` | err |
+|--:|--:|--:|--:|--:|--:|
+| 64 | 4289 | 0.977 | 3.556 | 2.885 | 18.9% |
+| 128 | 16001 | 1.012 | 4.431 | 3.782 | 14.6% |
+| 256 | 67073 | 0.988 | 4.968 | 4.768 | 4.0% |
+| 512 | 262657 | 0.999 | 5.261 | 5.269 | **0.2%** |
+| 64 | 16193 | 0.503 | 4.849 | 4.354 | 10.2% |
+| 64 | 65729 | 0.250 | 5.230 | 5.053 | 3.4% |
+
+The fit improves monotonically with `n` and is exact to 0.2% at `n=512`. It also
+explains the off-critical saturation: for `p ≫ n³` the model gives `C → n/12`
+(`n=64`: predicted 5.33, measured 5.23).
+
+**The conclusion of §5–§6 is unchanged and strengthened.** On the critical line
+`C ≈ 6n/(n+72) → 6`: bounded, with an explicit `O(1/n)` approach. What changes is
+the *explanation* of the finite-`n` deficit — it is not a slow logarithm but the
+**antipodal condensate** term `9h³` in `ndP`, i.e. the crude bound's constant is
+governed by `diagonal / (annealed + condensate)`. The condensate that (V) must
+subtract is also what sets this constant.
