@@ -88,23 +88,44 @@ Never violated; loose by `1.5–5×`.
 The inner `b`-sum identity was verified separately to `7·10⁻¹⁴`. And no `|J|` is
 anywhere near `p` — a trivial character product would give `|J|/√p ≈ √p ≈ 32`.
 
-**The nontriviality condition.** Write every character as a power of a fixed
-generator `ω` of order `p−1`. Then
+**The nontriviality condition — RETRACTED as discharged, 2026-07-20.**
 
-    J_τ = Σ_r ω(F(r)),   F(r) = r^{c₁}·(r^k−1)^{c₂}·(r^i−1)^{c₃},
+I claimed this was discharged by an `ord₀` argument. **It is not.** Checking the
+hypothesis against a source (below) shows I stated the argument against the wrong
+form of the theorem.
 
-`c₁` the exponent of `ρ^j`. Weil's hypothesis is that `F` is not a `(p−1)`-th
-power. **It never is**, because
+*What the source says.* [Winger, *A proof of Weil's bound on general character
+sums*, Thm 1.1] — `χ` nontrivial of order `d`, `f` with `m` distinct roots in
+`F̄_q`, `deg g = n`, and **`Y^d − f(X)` and `Z^q − Z − g(X)` absolutely
+irreducible**; then `|Σ_x χ(f(x))ψ(g(x))| ≤ (m+n−1)√q`. The **distinct-roots**
+form is confirmed — that is what would give `(i+k)√p` — but the hypothesis is
+absolute irreducibility of `Y^d − f`, not the weaker thing I wrote.
 
-> at `r = 0` both `r^k−1` and `r^i−1` equal `−1 ≠ 0`, so `ord₀(F) = c₁` exactly;
-> and `(p−1) ∣ c₁ = j(p−1)/d` iff `d ∣ j`, excluded by `j ≢ 0`.
+*Why my argument fails.* Merging the three characters into a single `ω` of order
+`p−1` makes the hypothesis `Y^{p−1} − F` absolutely irreducible, which requires
+`F` to be a non-`e`-th-power for **every prime** `e ∣ p−1` — not merely a
+non-`(p−1)`-th power. My `ord₀(F) = c₁` gives that only if some prime `e ∣ p−1`
+fails to divide `c₁`. At the very primes I ran it does not:
 
-So `ω∘F` is ramified at `0`, hence nontrivial, and Weil applies. (A second,
-independent guarantee: `χ` nontrivial gives `c₂ ≢ 0`.) The root count is
-`≤ 1 + i + k` — fewer when `gcd(i,k) > 1` and roots coincide, which only helps —
-so `|J_τ| ≤ (i+k)√p`.
+    p = 1009,  p−1 = 1008 = 2⁴·3²·7,  d = 4,  j = 1
+    c₁ = j(p−1)/d = 252 = 2²·3²·7        — divisible by 2, 3 and 7, i.e. by every
+                                            prime dividing p−1
 
-**This discharges §5's open item.**
+So the `r = 0` place supplies **no** obstruction, and the argument is vacuous
+exactly where I ran it.
+
+*What is actually needed.* The multi-character form — `Σ_r Πχ_l(f_l(r))` with the
+hypothesis that the **product character is nontrivial**, which is what the
+`(1,2)` proof invokes ("three-point multiplicative character sum with nontrivial
+product"). Under that form the local component at `r = 0` is `ρ^j ≠ 1` and the
+argument does work. But **I have not located a precisely citable statement of the
+multi-character version**; secondary sources confirm it exists ("bounds hold
+under the condition of the nontrivial product character") without a theorem I can
+point at.
+
+**Status: the Weil step is OPEN, not discharged.** The empirical picture is
+unchanged and strong (`max|J|/√p ∈ [1.99, 2.98]`, never near the `≈√p ≈ 32` a
+trivial product would give), but that is evidence, not the hypothesis.
 
 *A test I got wrong, recorded.* I tried to falsify the mechanism by forcing
 `j ≡ 0 (mod d)` and expecting `|J|` to blow up. It did not (`0.10, 1.10, 2.02`).
@@ -130,22 +151,19 @@ So the honest status is:
 | Layer 1 factorisation | theorem | **theorem** (§2), verified `8·10⁻¹¹` |
 | selection rule | — | **theorem** (§3), 0 violations |
 | Layer 2 Gauss collapse | theorem | **theorem** (§4b), verified `7·10⁻¹²` |
-| Weil nontriviality | theorem | **theorem** (§4b) — `ord₀(F) = c₁ ≢ 0` |
-| conclusion `A0(5)` | theorem | **theorem**, modulo classical Weil/Schmidt |
+| Weil nontriviality | theorem | **OPEN** (§4b) — needs the *multi-character* form; my `ord₀` argument was against the single-character one and is vacuous |
+| conclusion `A0(5)` | theorem | **conditional** on that step |
 
 ## 6. Not established
 
-- **The Weil/Schmidt criterion is being used from memory**, in the form "`Σ_r
-  ω(F(r))` is `≤ (#distinct roots − 1)√p` unless `F` is a `(p−1)`-th power". The
-  `(1,2)` note cites Weil 1948 / Schmidt Ch. II for the same step, but this
-  project has already been burned once by reconstructing a classical statement
-  from memory rather than reading it (`2a3ea8c`: the Laumon slope rule, which
-  came out backwards). **The criterion should be checked against the source
-  before this is treated as settled.** Everything else here is either exact
-  algebra or machine-verified.
-- The argument gives `ω∘F` ramified at `0`; I have not separately confirmed that
-  ramification at a single place is the exact form of the criterion, as opposed
-  to a sufficient condition for it.
+- **The single-character criterion is now confirmed against a source** (Winger
+  Thm 1.1): distinct-roots form, hypothesis `Y^d − f` absolutely irreducible.
+  Checking it is what exposed the error above — the caveat flagged in `b60beaf`
+  ("used from memory, should be checked") was warranted, and the check failed.
+- **The multi-character form is still uncited.** That is the one the proof needs.
+- Everything else in §§2–4b — Layer 1, the selection rule, Layer 2, the inner
+  `b`-sum identity — is exact algebra, machine-verified to `10⁻¹¹`–`10⁻¹⁴`, and
+  is unaffected.
 - `e = gcd(i,p−1)` makes the threshold `p > (e(i+k))²` depend on `p` through `e`;
   since `e ≤ i` this is harmless, but the bound is not literally `p`-uniform as
   written.
