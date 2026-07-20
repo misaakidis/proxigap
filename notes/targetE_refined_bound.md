@@ -90,24 +90,51 @@ quantitative form of the base case:
 
     Target E   ⟸   R_κ(2, μ_n)  ≤  2^κ·D  +  4^κ·|Sol_nd|·C/n
 
-i.e. *the `w=2` moment exceeds `2^κ` times the diagonal by at most `C/n` of the
-non-diagonal solution count.* Measured excess over `2^κD`:
+> **SECOND CORRECTION.** I reported the excess over `2^κ·D(h)` as
+> `11.2 %, 4.9 %, 2.4 %, 1.4 %`. **Almost all of that is a normalisation
+> mismatch, not excess.** `2^κ·D(h=n/2)` is *not* the diagonal of
+> `R_κ(2,μ_n)`; the true diagonal is `D_κ(n) = 36C(n,3)+9n(n−1)+n`, and
+> `D_κ(n)/2^κD(h) − 1 = 10.4 %, 4.9 %, 2.4 %, 1.2 %` — which is the reported
+> "excess" to within a fraction of a percent.
 
-| `n` | 16 | 32 | 64 | 128 |
+Against the **true** diagonal:
+
+| `n` | `p` | `D_κ(n)` | `R_κ(2,μ_n)` | `(R−D_κ)/D_κ` |
 |---|---|---|---|---|
-| `(R_κ − 2^κD)/2^κD` | 11.2 % | 4.9 % | 2.4 % | 1.4 % |
+| 16 | 257 | 22 336 | 22 480 | **0.65 %** |
+| 32 | 929 | 187 520 | 187 520 | **0 %** |
+| 32 | 1217 | 187 520 | 192 128 | 2.46 % |
+| 64 | 4289 | 1 536 256 | 1 536 256 | **0 %** |
+| 64 | 4481 | 1 536 256 | 1 540 864 | 0.30 % |
+| 128 | 16001 | 12 435 968 | 12 459 008 | 0.19 % |
 
-Halving per doubling — so `R_κ(2,μ_n) = 2^κD·(1 + O(1/n))`, which is (V) at
-`w = 2` in its sharpest measured form. **That is the content: not a route around
-the base case, but a precise statement of what the base case must satisfy**, with
-the constant now measured rather than conjectured.
+So the honest statement is `R_κ(2,μ_n) = D_κ(n) + E` with `E/D_κ ∈ [0, 2.5 %]`,
+**exactly zero at two of six points** — and the `1/n`-decay I fitted was fitting
+the normalisation mismatch, not `E`.
 
-## What remains
+## What remains — and why I am not attempting it
 
-1. **Prove `R_κ(2,μ_n) ≤ 2^κD(1 + O(1/n))`** — the base case, unchanged in
-   difficulty by anything here.
-2. A lower bound on `|Sol_nd|` (counting, no arithmetic subtlety).
-3. Confirmation of the `n^{−0.6}` trend at `n = 256, 512` on non-Fermat primes.
+The target is `R_κ(2,μ_n) ≤ D_κ(n)(1 + O(1/n))`, i.e. bounding the cubic-pencil
+excess `E`. **That is Target E itself**, and the parallel track has already
+reduced it exactly and *proved obstructions to the routes I would have taken*
+(`e17cbde`):
+
+- **Exact reduction [THM, 7/7]**: `E = ∑_{u,v}N(u,v)² − ∑_M ord(M)² − [3∣s](4s²−12s)`,
+  where a size-3 multiset with `(e₁,e₂) = (u,v)` is a fully-split fibre of the
+  pencil `g_{u,v}(r) = r³ − ur² + vr`. So `E` is carried by *degenerate* `(u,v)`
+  where `g_{u,v}` takes two values each three times on `μ_s`.
+- **Obstruction 1 [PROVED]**: Weil/exponential-sum is lossy — `max|P| ≤ 2√p`
+  gives `R_3 ≤ 16s⁵`, so any improvement *is* (V) itself. **This is precisely the
+  route the identity `∑_{Sol}S = (1/p²)∑|W|^{2κ}` would lead to.**
+- **Obstruction 2 [PROVED]**: no subgroup descent (full-stratum).
+- **Obstruction 3 [PROVED]**: no archimedean height gap — `N(x) ≤ 6^{s/2}` is too
+  weak. **This is the same computation as my finiteness theorem**
+  (`deltaN_finiteness.md`), independently arrived at; my measured
+  admitting-density rising to 61 % is the quantitative form of their "no gap".
+
+So the remaining statement is the genuine open core, with three elementary attack
+classes proved closed. Attempting it here would repeat work already done and
+already shown not to close.
 
 ## Honest status
 
