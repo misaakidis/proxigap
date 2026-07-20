@@ -30,3 +30,14 @@ in `objects.md`.*
   `[DERIV]` (or similarly explicit downgrade) to the `objects.md` bullet, so
   it does not read as flush with the `[THEOREM]` bullets around it in the
   same "Proved edges" list.
+
+## New objects/edges from session 2026-07-20 (part 2) — for objects.md owner to register
+
+- **Relative norm `N(α)=α_0²−ηα_1²=α·\overline{α}`** — the fold `a↦a²` as the exact norm
+  `ℚ(ζ_s)/ℚ(ζ_{s/2})`; `excess ⟺ N(α)≡0 mod 𝔭`. [THM] `targetE_relative_norm_exact.md`.
+- **`[2]`-pushforward `[2]_*𝓕_j = 𝓕_j ⊕ 𝓕_j^{[−1]}`** — single-sheaf big monodromy `SL₂×SL₂`
+  unconditional. [THM] `V_minus1_distinctness_theorem.md`.
+- **`[−1]`-distinctness `𝓕_j ≇ [−1]^*𝓕_j`** — new edge, from A0(5) at `(j,−j)`. [THM].
+- **Assembly reflection symmetry `|⟨C3_J,C3_{J'}⟩|=|⟨C3_{−J},C3_{−J'}⟩|`** — halves Layer 2. [THM].
+- **Central-moment identity `R_3=4s³−3s²+E[Δ³]`** — target `⟺ E[Δ³]≤Cs³`. [THM].
+- Layer 2 sharpest form: **frame potential `Σ_{J,J'}|⟨C3_J,C3_{J'}⟩|²` near-diagonal** (large sieve).

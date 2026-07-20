@@ -227,6 +227,45 @@ banked or external tool closes it (two lit sweeps + Stepanov-cap + monodromy-wal
 land on the same `√p` object). Two literature gaps confirmed absent: **FRI-fold ↔
 subspace-design**, and **subgroup-Vinogradov at `√p`** — so the core is genuinely novel.
 
+## Session 2026-07-20 (part 2): the fold structure, and the open core in sharpest form
+
+*New results after §C's catalog. The unifying discovery: the fold `a↦a²` is the corpus's single
+operation, made exact and unified this session.*
+
+**New theorems / identities (banked):**
+- **Central-moment identity** `R_3 = 4s³−3s² + E[Δ³]` **[THM, verified]** — `R_2` is the Lean-exact
+  variance; target `⟺ E[Δ³]≤Cs³` (skewness of `|P|²`), and elementarily `⟸ max|P|≤C√(s log p)`
+  (a single quadratic subgroup sum = the assembler/Cauchy–Schwarz wall) (`targetE_central_moment_reduction.md`).
+- **Relative-norm identity** `excess ⟺ N(α)=α_0²−ηα_1²=α\overline{α}≡0` **[THM, verified]** — the fold
+  as an exact per-tuple norm `ℚ(ζ_s)/ℚ(ζ_{s/2})`; unifies fold + cyclotomic-norm(861) + resultant
+  (Kambiré) + antipodal(`ConverseBase`) as ONE norm tower (`targetE_relative_norm_exact.md`).
+- **`[−1]`-distinctness** `𝓕_j ≇ [−1]^*𝓕_j` **[THEOREM]** (A0(5) at `(j,−j)` + trace identity + Schur;
+  `V_minus1_distinctness_theorem.md`) ⟹ **single-sheaf `[2]`-descent `[2]_*𝓕_j=𝓕_j⊕𝓕_j^{[−1]}` has
+  `SL₂×SL₂`, unconditional** — the loss-free DIAGONAL descent, proved.
+- **Assembly reflection symmetry** `|⟨C3_J,C3_{J'}⟩| = |⟨C3_{−J},C3_{−J'}⟩|` **[THM, verified]** —
+  Layer 2 needs only HALF the class pairs (`fold_structure_ramifications.md`).
+- **Density-fold synthesis** `[VERIFIED]` — the fold HALVES `ρ=s/√p`, connecting the open critical
+  point (`ρ=1`) to the PROVED sparse regime (MM); the sole obstruction is the per-rung arity growth
+  `= [2]`-pushforward rank growth (`V_fold_density_synthesis.md`).
+
+**The open core, sharpest form (equivalent statements, ALL open):**
+> **`(V)` / Layer 2 `=`** the summed cancellation `|Σ_{non-paired}F_κ| ≤ d^4 p^{7/2}` (one `d` below
+> the triangle) `=` the **frame potential / second moment** `Σ_{J,J'}|⟨C3_J,C3_{J'}⟩|²` is
+> near-diagonal `=` the **cross-`J` joint independence** of the `2^κ` pieces of `[2]_*𝓖_J` `=` a
+> **large sieve where the sheaf family scales with the conductor at `√p`** `=` shares Bourgain P5's wall.
+
+**What is PROVED around it (so the core is fully surrounded):** diagonal `[2]`-descent `[THM]`;
+per-class Layer 1 (`D_χ`/GKR) `[THM]`; the `(ℤ/2)^κ` pieces of `[2]_*𝓖_J` handled by `[−1]`-distinctness;
+the assembly `(J,J')↦(−J,−J')` symmetry `[THM]`; `R_2`/`D_3`/`E_ℂ` exact `[Lean]`; relative-norm identity
+`[THM]`; fold reduces density to the proved sparse regime `[VERIFIED]`. **Only the summed / large-sieve
+step is open** — the `d^5→d^4` cancellation that no per-class tool supplies.
+
+**Routes tried this session, each reducing to the summed/large-sieve wall:** central moment → pointwise
+subgroup sum; relative norm → resultant (circular at fixed `p`); Stepanov-on-average → caps `s^{18/5}`
+(Gaussian, fixed exponent); `[2]`-pushforward → joint `2^κ` distinctness; coding subspace-design →
+folded-only (`b`-factor metric loss); `D_χ` engine → per-class (triangle). Convergence from every
+direction = strong evidence the frame-potential/large-sieve statement is the irreducible core.
+
 ## Lit status footer (2026-07-18, deep-read R1–R4)
 
 - [VERIFIED] Zhu–Wan arXiv:1101.0289 Thm 1.1 (HTML/PDF): \(M_H(k,b)\) counts
