@@ -33,6 +33,14 @@ contamination at any prize-relevant n. TODO next session: verify the Aliev–Smy
 applies verbatim (V is not a hypersurface — apply to each form / use their subvariety
 version), compute/bound N₀ for V, and Lean the n > N₀ vacuity if feasible.
 
+**Lit verification (Sweep #23):** Aliev–Smyth Thm 1.2 applies directly to general
+subvarieties with max degree \(d=2\), \(n=6\) — **[FOUND]**. Order bound \(N_0\) is
+**algorithmically effective** (cyclotomic factors from resultants) but not packaged as a
+small explicit integer; \(N_{\mathrm{tor}}(6,2)\) is astronomical (\(c_1(6)=6^{187500}\cdots\)).
+See [lit_sweep23_Laurent_GCD.md](lit_sweep23_Laurent_GCD.md). Mod-\(p\) two-form GCD
+analogue of Levin/CZ: **[NOT FOUND]**; Silverman NYJM 2004 shows FF char-\(p\) GCD is
+*large* — blocks naive FF→mod-\(p\) transfer.
+
 ## 3. Why the residual is deep [assessment]
 
 For n > N₀ the excess counts ζ ∈ tors_n with 𝔭 | F₁(ζ) AND 𝔭 | F₂(ζ), both nonzero in
