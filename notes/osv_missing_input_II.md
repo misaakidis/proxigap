@@ -1,0 +1,205 @@
+# OSV "Weil sums over small subgroups" vs missing input (II): conditional analysis
+
+*2026-07-20, follow-on to `uline_energy_attempt.md` (Theorem 4, the u-line ray identity) and
+`lit_sweep20_pointwise_FF_circle_annulus.md` §1A/A5. Target paper: Ostafe–Shparlinski–Voloch,
+arXiv:2211.07739, "Weil sums over small subgroups" — NOT in `refs/`; exact statement being fetched.
+This note (a) does the conditional analysis assuming the bound in the stated shape, (b) gives the
+verification checklist for the fetch agent, (c) reports the measured decay exponent `η` that OSV
+would have to match. Tags per corpus discipline; the corpus has a ~50% retraction rate, so the
+conditional verdict is explicitly conditional.*
+
+**Stated OSV shape (as surfaced).** For `f ∈ 𝔽_p[x]`, `deg f = n_f ≥ 1`, and `G ≤ 𝔽_p^×` of order
+`τ ≥ p^{3/7+ε}`,
+```
+    S(G;f) = Σ_{x∈G} e_p(f(x))  ≪  τ · p^{−η_{n_f}(ε)},        η_{n_f}(ε) > 0.
+```
+**Our object.** `W(η,ν) = Σ_{r∈μ_n} e_p(η r² + ν r)` is exactly `S(μ_n; f)` with `f(x)=η x²+ν x`,
+`n_f = 2` (when `η≠0`), `G = μ_n`, `τ = n ≍ p^{1/2}`. Since `1/2 ≥ 3/7 + ε` for `ε ≤ 1/2−3/7 = 1/14`,
+**OSV applies at the critical shape** and yields, for a fixed `ε∈(0,1/14]`,
+```
+    |W(η,ν)|  ≪  n · p^{−η_2(ε)}    for all η ≠ 0  (uniform in the coefficients — TO BE VERIFIED, §2).
+```
+Write `θ := p^{−η_2(ε)}`. This is a **power saving**, stronger than the fixed `θ<1` the corpus asks.
+
+---
+
+## 1. Conditional analysis: what it closes, what it does not
+
+### 1a. Missing input (II) — CLOSED (given uniformity). Tower-regime lemma killed outright.
+
+`conditioned_Rk_route.md` §3 needs exactly `max_{(η,ν)≠0}|W(η,ν)| ≤ θ n` with `θ<1` fixed, and notes
+the tower regime has `κ = Θ(n) = Θ(√p)`. Its off-diagonal contribution is
+`≤ p²·θ^{2κ}·n^{2κ}/p²`, negligible once `2κ·log(1/θ) > 2 log p`. **Substituting the OSV power
+saving `θ = p^{−η_2}`:**
+```
+    2κ·η_2·log p > 2 log p   ⟺   κ > 1/η_2   =  O(1).
+```
+Including brainstorm-A's §7 correction (the `W`'s appear in **products at correlated frequencies**,
+and the total cost of summing over the `≤ p²` frequency pairs is `p²`, i.e. the sharper
+`2κ log(1/θ) > 3 log p`): the condition becomes `κ > 3/(2η_2) = O(1)`. Either way it is a **fixed
+constant** (`≈ 5–8` at the measured `η_2≈0.20`, §3). **The tower regime has `κ = Θ(√p) ≫ 1/η_2`, so
+every rung satisfies it with astronomical room.** So — conditional on OSV holding uniformly in the
+coefficients — the **tower-regime conditioned-`R_k` lemma (`conditioned_Rk_route.md` §3, the input
+brainstorm A targets) is a THEOREM for all `κ ≥ ⌈3/(2η_2)⌉`, i.e. the entire tower.** Two upgrades on
+brainstorm A:
+- A needed only a fixed `θ<1` and got "`≤ O(1)` bad frequencies per row"; OSV's power saving gives
+  `max|W| ≤ θn` with **no exceptional set at all** — the census is not "`O(1)` bad `u`", it is **zero
+  bad `u`** for `p` large (§1c).
+- A's mechanism required `κ ≥ C log p`; the power saving drops this to `κ ≥ O(1)` (constant),
+  because each good factor now contributes `p^{−η_2}` not merely `< 1`.
+
+**Consequence (hedged).** IF the fold-descent tower's per-rung consumption is `κ ≥ 3/(2η_2)` at every
+rung (brainstorm A priority-queue item 2 — *still to verify against `fold_moment_recursion.md`*),
+then OSV closes approach 10 (the `w=Θ(n)→2` fold descent) and, via the `smooth_prize_composition.md`
+skeleton, the smooth-domain prize's single open input. **This route does NOT pass through
+`R_3 ≤ Cs³`** (§1b) — it is the parallel fold/`δ_N` face.
+
+### 1b. `R_3 ≤ Cs³` — NOT closed. Needs `η_2 ≥ 1/4` (square-root cancellation / Gaussian level).
+
+`R_3 = (1/p²)Σ_{t,u}|P(t,u)|^6`, `P(t,u) = Σ_{a∈μ_s}e_p(ta+ua²)` (this is our `W` with
+`(t,u)=(ν,η)`, `s=n`). The `max²·ℓ⁴` interpolation is the natural route:
+```
+    R_3 = (1/p²)Σ|P|^6 ≤ (max_{≠0}|P|²)·(1/p²)Σ|P|⁴ = max|P|²·R_2,   R_2 = 2s²−s  (Lean-exact).
+    R_3 ≤ Cs³   ⟸   max|P|² · 2s² ≤ Cs³   ⟺   max_{(t,u)≠0}|P(t,u)| ≤ C·√s.
+```
+So the interpolation route needs **full square-root cancellation** `max|W| ≪ √n`. In `θ`-units:
+`max|W| ≤ n·p^{−η_2}` and `√n = p^{1/4}`, `n = p^{1/2}`, so `max|W| ≤ √n ⟺ p^{1/2−η_2} ≤ p^{1/4} ⟺`
+```
+    η_2 ≥ 1/4.
+```
+**This is the Gaussian/6th-moment wall.** `η_2 = 1/4` is `max|W| ≍ √n`, i.e. the mixed sum achieving
+square-root cancellation at `n=√p` — far beyond what any Bourgain-P5-style / subconvex method
+delivers (P5 gives *some* `η>0`; SRC at `√p` is a different order). OSV is a P5-breaker (`η_2>0`),
+**not** an SRC theorem, so it will **not** reach `1/4`. Note the interpolation is *sufficient, not
+necessary*: `R_3 ≤ Cs³` is measured TRUE (`R_3 ≈ 6s³`, Gaussian) even though `η_2 < 1/4`; the point
+is that **this route cannot prove it**, consistent with `R_3` being the genuinely deeper 6th-moment
+object (core §B(ii): `R_3=6s³` is one moment of the full Gaussian, `max|P|≪√s ⟹ R_3` but not
+conversely).
+
+**Bonus — my direction-B energy resolved by OSV.** Trivially `E⁺(B_c) ≤ max|W|²·(1/p)Σ_u|W|² =
+(n p^{−η_2})²·n = n^{3−4η_2}`, uniform in `c`. So OSV gives `E⁺(B_c) ≪ n^{3−4η_2}` for **every** `c`
+(the uniform-in-`c` bound `uline_energy_attempt.md` §3 could not supply): any `η_2>0` beats trivial
+`n³`; `η_2 = 1/4` recovers the measured truth `E⁺ = O(n²)`; the measured `η_2≈0.20` gives
+`E⁺ ≪ n^{2.2}`. This ties the two tasks together: **the same OSV exponent controls both the pointwise
+wall (II) and the u-line energy.**
+
+### 1c. Impact on the bad-`u` census and on the ladder's critical rung.
+
+- **Census (both mine and A's) is superseded — for the better.** With `max_c max_u |W_c(u)| ≤ n
+  p^{−η_2}`, the exceptional set `{u : |W_c(u)| ≥ θ' n}` is **empty** for any fixed `θ'>0` once
+  `p^{−η_2} < θ'`. So neither `E⁺(B_c)=O(n²)` (my Theorem 1/4) nor `E(μ_n)=O(n²)` (A's MRSS input,
+  only conjectural) is *needed* for the census — OSV gives zero bad `u` directly and unconditionally
+  (given its hypotheses). The energy route remains the fallback only if OSV's coefficient-uniformity
+  (§2) fails for some coset class.
+- **Ladder critical rung (direction C).** C obtained the max bound "for free above `p^{3/4}`"
+  (`Σ|P|^6 ≤ Cs³ ⟹ #{|P|≥θs}<1`) and needed a per-rung descent to reach `√p`. OSV supplies the max
+  bound directly at `τ ≥ p^{3/7} < √p`, i.e. **at and below the critical rung** — removing the
+  max-bound premise of the ladder at the exact point it was missing. The ladder's *other* need — the
+  signed excess-equidistribution refinement `excess(μ_{s/2}) ≤ (1+ε)(1/8)excess(μ_s)` — is a
+  `δ_N`-type count, not a max bound, so OSV touches it only through the census and does not close it.
+
+---
+
+## 2. Verification checklist for the fetched paper (hand to fetch agent)
+
+The conditional verdict in §1 rests on properties the surfaced summary does not pin down. In priority
+order:
+
+1. **[CRITICAL] Uniformity in the coefficients of `f`.** Is the implied constant in
+   `S(G;f) ≪ τ p^{−η_{n_f}}` **uniform over all `f` of degree `n_f`** (with nonzero leading
+   coefficient), or does it depend on `f`'s coefficients / is it "for all but a few `f`"? We need it
+   uniform over **all** `(η,ν)` with `η≠0` — equivalently over all monic-normalised `f(x)=x²+(ν/η)x`
+   as the coset `ν/η ∈ 𝔽_p^×/μ_n` ranges over **all** cosets — because the tower consumes `W` at
+   *specific* frequencies, not generic ones. If the bound is only generic/almost-all in `f`, the
+   analysis of §1a needs the tower's actual frequency set checked against the exceptional set.
+2. **[CRITICAL] Explicit form and size of `η_2(ε)`, evaluated at `ε = 1/14`.** `η_2(1/14)` is the
+   number that (i) closes the tower lemma for `κ > 3/(2η_2(1/14))` and (ii) must be `≥ 1/4` to touch
+   `R_3` (§1b — expected NOT to hold). Record the explicit dependence (is it `η_2 = c·ε`, `c·ε²`,
+   `ε/n_f`, …?) and the numeric value at `ε=1/14`. *Prediction:* small (proven savings ≪ the measured
+   truth `η≈0.20`, §3), certainly `< 1/4`.
+3. **[degenerate coefficient cases]** Behavior when `ν=0` (`f=ηx²`, a monomial composed with `x²`)
+   and `η=0` (`f=νx`, `n_f=1`). The `ν=0` case is `f(x)=η x² = η·(x²)` — potentially the excluded
+   "`g(x^k)` with `k | τ`" degeneracy (here `k=2 | τ=2^v`); note `x²` maps `μ_n → μ_{n/2}` 2-to-1, so
+   `W(η,0) = 2 Σ_{y∈μ_{n/2}} e_p(η y)`, **already proved with saving `p^{−1/16}`** (report §3c). The
+   `η=0` case is a linear/Gauss sum, also already proved. **So the only case we actually need from OSV
+   is `n_f = 2` with `η≠0` AND `ν≠0`** — a genuinely degree-2, non-`g(x^k)` polynomial. Confirm OSV
+   covers this (it should — `+νx` breaks the `x²`-degeneracy).
+4. **[degeneracy hypotheses]** Does OSV require `f` **not** of the form `g(x^k)+ (additive)`, or `f`
+   not constant on cosets of some subgroup, or exclude additive/linearised polynomials? Our
+   `f=ηx²+νx` (`ην≠0`) is none of these, but record the exact exclusion list to be sure the mixed
+   sector is inside scope.
+5. **[range]** Confirm the threshold is `τ ≥ p^{3/7+ε}` (not `3/8`, `1/2+ε`, …) so that `τ=√p` is
+   strictly inside with `ε=1/14>0`, and that the bound is genuinely **pointwise per `f`** (not an
+   `ℓ^k`-average over `f`, which would be the already-known moment and useless here).
+
+---
+
+## 3. Measured decay exponent `η` — the truth OSV must match
+
+Full u-line FFT per coset, `max_{u≠0}|W_c(u)|/n`, over an escalating series of **critical** pairs
+`p ≡ 1 (mod n)`, `n=2^v ≈ √p` (`experiments/uline_energy.py --scaling`):
+
+| v | n | p | p/n² | MAX_c max_u |W|/n | mean_c (per-coset max)/n | std |
+|---|---|---|---|---|---|---|
+| 6 | 64 | 4289 | 1.047 | 0.4276 | 0.3494 | 0.021 |
+| 7 | 128 | 16001 | 0.977 | 0.3051 | 0.2695 | 0.013 |
+| 8 | 256 | 65537 | 1.000 | 0.2314 | 0.2082 | 0.012 |
+| 9 | 512 | 262657 | 1.002 | 0.1756 | 0.1554 | 0.008 |
+| 10 | 1024 | 1051649 | 1.003 | 0.1238 | 0.1158 | 0.005 |
+
+Log-log fit `log(max/n) = −η·log p + const` (5 points, `p` spans 4289→1.05M, i.e. 2.4 decades):
+```
+    η (MAX over cosets)      = 0.220
+    η (mean per-coset max)   = 0.200
+```
+Successive ratios per `p×4` step: `0.71, 0.76, 0.76, 0.71` → constant → a **clean power law**, not a
+log or a constant. **Verdict: `max|W_c(u)|/n` decays as `p^{−η}` with `η ≈ 0.20`, a genuine power
+saving — NOT a constant `θ`.**
+
+**Interpretation.**
+- `η ≈ 0.20 > 0` ⟹ the mixed sum **does** beat the trivial bound by a power — exactly the qualitative
+  statement OSV asserts. OSV's *proven* `η_2(1/14)` will be `≤` this (proven ≤ truth), possibly much
+  smaller, but **any `η_2>0` suffices for §1a** (tower lemma).
+- `η ≈ 0.20 < 1/4` ⟹ even the empirical truth at these sizes has **not** reached square-root
+  cancellation `η=1/4`; consistent with §1b — `R_3 ≤ Cs³` (which needs `η≥1/4` via interpolation) is
+  the deeper Gaussian object, and OSV is on the wrong side of the SRC line for it. (Whether the true
+  `η` drifts up to `1/4` asymptotically or saturates below is not resolvable from 2.4 decades; the
+  fitted `0.20`–`0.22` is stable and below `1/4`.)
+- Note `max|W| ≈ n·p^{−0.20} = n·n^{−0.40} = n^{0.60}` at critical density — between `√n` (SRC,
+  `n^{0.5}`) and trivial (`n`); slightly worse than full SRC, matching `η<1/4`.
+
+---
+
+## 4. Verdict
+
+**Conditional (on OSV holding uniformly in the coefficients, `n_f=2`, `ην≠0`):**
+- **Missing input (II) is CLOSED**, and with a power saving `θ=p^{−η_2}` it **kills the tower-regime
+  conditioned-`R_k` lemma outright** for all `κ > 3/(2η_2) = O(1)` — the whole `κ=Θ(√p)` tower — with
+  *zero* exceptional frequencies (superseding brainstorm A's `O(1)`-bad-frequency census and A's need
+  for `κ≥C log p` and for the only-conjectural `E(μ_n)=O(n²)`). It also gives `E⁺(B_c) ≪ n^{3−4η_2}`
+  uniformly in `c`, resolving direction B's energy question as a corollary.
+- **`R_3 ≤ Cs³` is NOT closed.** The `max²·ℓ⁴` route needs `η_2 ≥ 1/4` (square-root cancellation,
+  Gaussian level); OSV delivers `η_2>0` but not `1/4`. The conic/6th-moment face stays open.
+- **Net:** if the fold tower's rung consumption is `κ ≥ 3/(2η_2)` (item 2, unverified), OSV closes the
+  fold-descent route to the prize *without* going through `R_3`. This is a major conditional advance;
+  its two load-bearing unknowns are (i) OSV's coefficient-uniformity (§2.1) and (ii) the tower's
+  per-rung `κ` (brainstorm A item 2).
+
+**Measured:** `max|W_c(u)|/n ~ p^{−η}`, `η ≈ 0.20` — a genuine power saving (P5-broken empirically),
+below the `1/4` SRC line. This is the ground truth OSV's `η_2(1/14)` must be consistent with (and will
+be weaker than).
+
+**Status ledger.**
+
+| item | tag |
+|---|---|
+| `W(η,ν) = S(μ_n; ηx²+νx)`, `n_f=2`, `τ=n≍p^{1/2} > p^{3/7}` ⟹ OSV in range | **[THM, elementary]** |
+| §1a: OSV `⟹` tower lemma for `κ>3/(2η_2)`, zero bad freqs | **[COND on OSV + uniformity]** |
+| §1b: `R_3≤Cs³` via interpolation needs `η_2 ≥ 1/4` (SRC), unreached | **[THM, computation]** |
+| §1b bonus: `E⁺(B_c) ≪ n^{3−4η_2}` uniform in `c` | **[COND on OSV]** |
+| §1c: census → zero bad `u`; ladder max-premise supplied at critical rung | **[COND on OSV]** |
+| §3: `max|W_c|/n ~ p^{−η}`, `η≈0.20` (power saving, `<1/4`) | **[MEASURED, 2.4 decades]** |
+| OSV coefficient-uniformity + explicit `η_2(1/14)` | **[TO FETCH — §2]** |
+
+*Artifacts:* `experiments/uline_energy.py --scaling` (the η-fit); companion
+`uline_energy_attempt.md` (Theorem 4 ray identity feeding §1b bonus).

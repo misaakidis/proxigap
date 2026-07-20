@@ -137,11 +137,68 @@ def run(cases, seed=0):
                   f"{tmax:>9.4f} {bad[0.35]:>8}   rho={rho:.3f}({tag})")
         print()
 
+def find_crit_prime(v):
+    """Smallest-offset prime p = m*2^v + 1 with m closest to 2^v, so n=2^v ~ sqrt(p) (critical)."""
+    n = 2**v
+    for off in range(0, n):
+        for m in (n+off, n-off):
+            if m < 2: continue
+            p = m*n + 1
+            if is_prime(p): return p, n, m
+    return None
+
+def scaling(vmin=6, vmax=10, seed=7):
+    """Measure max_{u!=0}|W_c(u)|/n over an escalating series of critical (n,p) and several cosets;
+    fit log(max/n) vs log p to extract the decay exponent eta (theta = p^{-eta})."""
+    print(f"{'v':>3} {'n':>6} {'p':>10} {'p/n^2':>7} {'#cos':>5} "
+          f"{'MAX max|W|/n':>13} {'mean/n':>8} {'std':>7}")
+    data = []
+    for v in range(vmin, vmax+1):
+        r = find_crit_prime(v)
+        if not r: continue
+        p, n, m = r
+        Smu, g = subgroup(p, n); S = np.array(Smu, dtype=np.int64)
+        reps = coset_reps(p, n, g, 40 if v <= 9 else 24, seed=seed)
+        permax = []
+        for (c, lab) in reps:
+            mag = np.abs(np.fft.fft(np.bincount(((S*S+c*S) % p), minlength=p).astype(float)))
+            mag[0] = -1.0
+            permax.append(mag.max()/n)
+        permax = np.array(permax)
+        data.append((p, n, permax.max(), permax.mean()))
+        print(f"{v:>3} {n:>6} {p:>10} {p/n**2:>7.3f} {len(permax):>5} "
+              f"{permax.max():>13.4f} {permax.mean():>8.4f} {permax.std():>7.4f}")
+    lp = np.array([math.log(d[0]) for d in data])
+    A = np.vstack([lp, np.ones_like(lp)]).T
+    for lab, idx in (("MAX over cosets", 2), ("mean per-coset", 3)):
+        y = np.array([math.log(d[idx]) for d in data])
+        slope = np.linalg.lstsq(A, y, rcond=None)[0][0]
+        print(f"fit log(max/n)~ -eta*log p  [{lab:>15}]:  eta = {-slope:.4f}")
+    print("(eta>0 => power saving p^-eta ; eta>=1/4 => square-root cancellation / R_3-level)")
+
+def identity_check():
+    """Verify Theorem 4 (uline_energy_attempt.md): Sum_{c!=0} E+(B_c) = p(2n^2-n)+n^4-E+(mu)-E+(sq)."""
+    def Ep(f, p): return int(round(float(np.sum(np.abs(np.fft.fft(f))**4))/p))
+    for (p, n) in [(1249, 32), (7681, 64)]:
+        Smu, g = subgroup(p, n); S = np.array(Smu, dtype=np.int64)
+        LHS = sum(Ep(np.bincount(((S*S+c*S) % p), minlength=p).astype(float), p) for c in range(1, p))
+        Emu = Ep(np.bincount(S % p, minlength=p).astype(float), p)
+        Esq = Ep(np.bincount(((S*S) % p), minlength=p).astype(float), p)
+        RHS = p*(2*n*n-n) + n**4 - Emu - Esq
+        print(f"p={p:>5} n={n:>3}: Sum_c E+(B_c)={LHS}  RHS={RHS}  MATCH={LHS==RHS}  "
+              f"avg/n^2={LHS/(p-1)/n**2:.4f} (~2+n^2/p={2+n*n/p:.4f})")
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--full", action="store_true")
+    ap.add_argument("--scaling", action="store_true", help="decay-exponent eta fit (OSV truth)")
+    ap.add_argument("--identity", action="store_true", help="verify Theorem-4 ray identity")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
+    if args.scaling:
+        scaling(seed=args.seed); sys.exit(0)
+    if args.identity:
+        identity_check(); sys.exit(0)
     # (p, n, #cosets to sample)
     battery = [
         (1249, 32, 4),      # n=32, sqrt(p)=35.3   near-critical (slightly sub)
