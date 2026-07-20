@@ -120,6 +120,11 @@ critical value is `1`. The rows closest to critical — `n = 16` at `p = 193, 25
 where `s/√p = 1.15, 1.00` — are exactly the **vacuous** ones: no off-diagonal
 even-solution admits any sign completion there.
 
-So the pattern from `condensate_findings.md` §5 repeats in a new place: the
-regime that matters is the one where the measurement empties out. `δ_N ≤ 0` at
-`κ = 3` is now solid at `s ≫ √p`; at `s ≈ √p` it is untested, not confirmed.
+> **CORRECTED — see `notes/deltaN_finiteness.md`.** I read this as "the regime
+> that matters is where the measurement empties out". **Wrong diagnosis.** The
+> vacuity is not a critical-regime effect: scanning all 92 primes `≡ 1 mod 16`
+> up to 6000 at `n = 16` gives off-diagonal completions for **only**
+> `p ∈ {17, 97, 337}`, and it is not monotone in `p`. It is a **finiteness**
+> phenomenon — the `α`-set in `ℤ[ζ_n]` is fixed and `p`-independent, so an
+> accident needs `p ∣ N(α)`, which only finitely many `p` satisfy. The 9
+> informative rows stand; the reason the others are empty is arithmetic.
