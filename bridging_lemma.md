@@ -387,7 +387,7 @@ unconditionally, and every non-scalar line needs the class bounds only at
 some codeword translate.  **That hypothesis is the exact supply target of
 the subfield-aware conjecture.**
 
-## Lemma B2⁺ (near-code generators: proximity-loss companion to B2) [PROPOSED, elementary]
+## Lemma B2⁺ (near-code generators: proximity-loss companion to B2) [THEOREM, elementary; verified]
 
 *(Naming: the MCA ladder is B1–B10; the numeral "B11" is taken by the
 MDS-coset block below, so this companion to B2 is **B2⁺**. It resolves the
@@ -437,10 +437,10 @@ is near the code (the regime where near-code lines matter); for far
 generators w/n ≈ 1−ρ is large and B2⁺ is vacuous — precisely where B8 takes
 over.
 
-*Status.* [PROPOSED] — elementary, proof above; NOT yet formalized. Lean
-needs the two-radius `mcaBadFrac` / `MCAErrorLE` (single-δ at present); the
-(δ, δ+loss) shape mirrors the RVW (δ, 2δ)-CA in
-`Proxigap/ProximityGap.lean`. Cross-ref: `lines_above_johnson.md` §7.6.
+*Status.* [THEOREM] — proved in Lean:
+`Proxigap/LineDecoding.lean`, `mca_pairAgree_of_near_codeword` and
+`mcaBadFracProx_eq_zero_of_near_codeword` (the two-radius `mcaBadFracProx`
+scaffold is defined there too). Cross-ref: `lines_above_johnson.md` §7.6.
 
 ## MDS-coset / seed slices B11–B22
 

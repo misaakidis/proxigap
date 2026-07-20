@@ -14,12 +14,22 @@ Companion to `condensate_rigidity.md` (which conjectured Λ_max = coset count) a
 
 ---
 
+> **CORRECTED (see §7 item 2 and §8 item 8).** The `X(0) = C(s/d₀, j/d₀)`
+> headline below is exact over char 0 (the condensate). Over 𝔽_p, only
+> `X(0) ≥ C(s/d₀, j/d₀)` is proved in general; the equality additionally
+> needs "no gas at z = 0," which is measured only at small λ and is **false
+> in general** (`(32,6,2)`: condensate `0` vs `X(0)` `64`/`32`). This was
+> flagged in this file as "an overclaim propagated into 7 docs before being
+> caught" — the headline below was never rewritten to match.
+
 ## 1. The one-line result
 
 > On the smooth domain μ_s, the fiber of E_w over z = 0 is **exactly** the set of
-> μ_{d₀}-invariant subsets, d₀ = least divisor of gcd(j,s) exceeding w:
+> μ_{d₀}-invariant subsets, d₀ = least divisor of gcd(j,s) exceeding w, **in
+> characteristic 0**; over 𝔽_p in general only `≥` holds (see corrected box
+> above):
 >
->   **X(0) = C(s/d₀, j/d₀)**,  independent of p,
+>   **X(0) ≥ C(s/d₀, j/d₀)**,  with equality in char 0,
 >
 > and on the open side at **small λ** this **is** Λ_max: the gas max stays
 > strictly below it, and the gap widens geometrically in s. *(Not at `A ≳ 1`:

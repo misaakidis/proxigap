@@ -8,6 +8,12 @@ to one clean statement (`max N = O(1)` on a fixed non-adapted conic `⟺` big mo
 and Layer 2 cleaned up (single coset-mixing statement, no tier-2 wall).** Companion:
 `cover_note.md`, `layer2_what_we_know.md`, `targetE_max_reachable.md`.*
 
+*Superseded note (added retroactively): the `R_3 ≤ C·s^{11/3}` bound below is a valid,
+independently-derived bound, but is no longer the best known — the parallel-track
+`R_3 = 6s³ + O(s^{18/5})` (18/5 = 3.6 < 11/3 ≈ 3.667) in `notes/s185_theorem_closures.md`
+is strictly sharper and is treated as the current record elsewhere in the corpus
+(`notes/RESULTS.md` Track D §D3, Inconsistencies §Z6).*
+
 ## Five-line summary
 
 1. **`R_3 ≤ C s^{11/3}`** (rigorous, via the collision-conic reduction + Corvaja–Zannier)

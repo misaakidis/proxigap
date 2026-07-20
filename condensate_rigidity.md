@@ -73,6 +73,12 @@ is a union of μ_d-cosets. Two facts:
 > `argmax = 0` fails in 7 of 15 rows and `Λ_max > X00` at `(24,4)`, `(36,4)`.
 > `notes/audit_three_items.md`.
 
+**RETRACTED — see box above.** The table and summary paragraph immediately
+below restate the pre-retraction "zero gas everywhere" finding; they are kept
+for the record but are contradicted by the withdrawal box at the top of this
+file (counterexamples at `(24,4)`, `(36,4)` and gas-driven `(40,6)`, all absent
+from this table's arity list).
+
 `experiments/condensate_conjecture.py` (exact enumeration, boundary s/√p ≈ 1,
 w = 2, arities m):
 
@@ -87,9 +93,10 @@ w = 2, arities m):
 | 40 | 4 | 10 | **(0,0)** | 10 | 10 | **0** |
 | 42 | 3 | 14 | **(0,0)** | 14 | 14 | **0** |
 
-**In every coset-composable arity, Λ_max = X_(0,0) = the coset-union count,
-with ZERO gas at the extremal value.** The max fiber *is* the condensate — not
-approximately, exactly. When the arity is not coset-composable (e.g. m=3, 3∤s),
+*(RETRACTED claim, kept for the record — see box above.)* "In every
+coset-composable arity, Λ_max = X_(0,0) = the coset-union count, with ZERO gas
+at the extremal value. The max fiber *is* the condensate — not approximately,
+exactly." When the arity is not coset-composable (e.g. m=3, 3∤s),
 there is no condensate, X_(0,0)=0, and Λ_max collapses to gas level (1–13,
 annealed-scale). One honest wrinkle: s=24, m=4 has a nonzero-z gas fiber of 7
 slightly above the coset count 6 — the genuine O(annealed) gas term, real but

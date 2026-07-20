@@ -42,7 +42,7 @@ match. Otherwise \(P\) is a nonzero polynomial and its zero set on
 members at \((32,5,a{=}6)\), \(p\in\{97,193\}\): observed
 \(\max S=7\le12\) ✓ (S-histograms concentrated at \(\{4,\dots,7\}\)).
 
-## 3. Theorem (priced rung and class quenched ceiling) [THEOREM]
+## 3. Theorem (priced rung and class quenched ceiling) [RETRACTED]
 
 Let \(r\) be a degree-\(\le D\) polynomial word on \(\mu_n\) (i.e. \(r\)
 is the restriction of a polynomial of degree \(\le D\); the class
