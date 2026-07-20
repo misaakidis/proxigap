@@ -123,6 +123,27 @@ multi-character version**; secondary sources confirm it exists ("bounds hold
 under the condition of the nontrivial product character") without a theorem I can
 point at.
 
+**A second attempt, also failed.** Merging instead with `n = lcm` of the *actual*
+character orders makes the exponent condition automatic (for each prime `e ∣ n`
+some `a_l` has `e`-valuation `0` — verified exhaustively over 59 318 order
+triples, zero failures), and the binomial criterion is confirmed from a source:
+*X^n − α is irreducible if α is not a `p`-th power for each prime `p ∣ n`, plus
+`α ∉ −4K⁴` when `4 ∣ n`* (Lang, *Algebra* VI.9.1; the `4 ∣ n` clause is vacuous
+over an algebraically closed base). But turning "not an `e`-th power" into a
+statement about places requires knowing which places exist, and **my check of
+that fails at `(1,2)`, where the result is a theorem** — e.g. `j=1, c=2, t=760`
+gives every available order even, so the test reports `F` a square. Since the
+`(1,2)` bound is proved, the test is wrong, not the mathematics: choosing `n` as
+the lcm over-counts when the composite character has smaller exact order, and one
+must reduce to that exact order first.
+
+**Three consecutive errors in this one argument** — an inverted divisibility test,
+counting roots in `𝔽_p` where Weil counts them in `𝔽̄_p`, and now an `n` that is
+too large. I am stopping here rather than producing a fourth. The next person
+should either read how the `(1,2)` proof discharges its Layer 3 (it asserts the
+multi-character form directly: *"a three-point multiplicative character sum with
+nontrivial product obeys Weil/Schmidt"*) or cite the multi-character theorem.
+
 **Status: the Weil step is OPEN, not discharged.** The empirical picture is
 unchanged and strong (`max|J|/√p ∈ [1.99, 2.98]`, never near the `≈√p ≈ 32` a
 trivial product would give), but that is evidence, not the hypothesis.
