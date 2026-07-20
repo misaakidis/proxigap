@@ -114,3 +114,23 @@ structured families generating the excess classes and count them by formula.
 
 What is now excluded is the easier hope: that there are finitely many classes to
 enumerate once and for all.
+
+## Follow-up: one sub-stratum classified, and `n = 16` discredited as a base case
+
+See `notes/excess_e1zero_stratum.md`. Attempting the classification produced two
+candidate laws off `n = 16`; **both are dead** — one was a tautology (`e3'/e3 ∈
+μ_n` holds because `e3` is a product of three elements of `μ_n`), the other an
+`n = 16` artifact.
+
+What replaced them is a proved-and-verified statement about the `e1 = 0` locus
+only: it is exactly the zero-sum triples of `μ_n`, paired by negation
+`{A, −A}`. That locus is a characteristic-`p` accident (three `2^v`-th roots of
+unity never sum to zero in char 0, since `3 ∤ n`), it has size `~n` when it is
+nonempty at all, and it is a **small minority** of the excess — 3% at
+`n = 256`, and **0% at `n = 32`**, where 2 classes exist with no `e1 = 0` fibre
+at all.
+
+So the sublinear class growth measured above lives entirely in the `e1 ≠ 0`
+bulk, which is untouched. And `n = 16`, where the excess is *only* the char-`p`
+contaminant, is not a valid base case for this problem — which is why the
+structure read off it generalised to nothing.

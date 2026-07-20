@@ -102,9 +102,29 @@ with contextlib.redirect_stdout(buf):
 assert "allowed vacuous strata" in buf.getvalue()
 exercised.add("vacuous-stratum-optout")
 
+# 11. a KNOWN-NEGATIVE control must not by itself sink the verdict to FAIL --
+#     otherwise `expect(ok=False)`, documented as the strongest calibration, is
+#     unusable: every run carrying one reported FAIL regardless of its real rows.
+def t11(H):
+    H.expect("cal", value=1.0, tol=0.1)
+    H.expect("known-neg", ok=False)
+    H.row("cal", informative=True, got=1.0, ok=True)
+    H.row("known-neg", informative=True, ok=False)   # supposed to fail
+    H.row("real", informative=True, ok=True)
+c, out = verdict(t11); assert c == 0 and "PASS" in out, (c, out)
+exercised.add("known-negative-does-not-sink")
+
+# 12. ...but if the known-negative control STOPS failing, that is still caught.
+def t12(H):
+    H.expect("known-neg", ok=False)
+    H.row("known-neg", informative=True, ok=True)    # no longer detects the bug
+c, out = verdict(t12); assert c == 2 and "KNOWN-NEGATIVE" in out, (c, out)
+exercised.add("known-negative-stopped-detecting")
+
 EXPECTED = {"no-calibration","calibration-absent","calibration-wrong","all-vacuous",
             "genuine-fail","clean-pass","cost-gate-logged","composite-rejected",
-            "vacuous-stratum","vacuous-stratum-optout"}
+            "vacuous-stratum","vacuous-stratum-optout",
+            "known-negative-does-not-sink","known-negative-stopped-detecting"}
 missing = EXPECTED - exercised
 assert not missing, f"self-test did not exercise: {missing}"
 print(f"vacuity self-test: {len(exercised)}/{len(EXPECTED)} failure paths exercised and caught")

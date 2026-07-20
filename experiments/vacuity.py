@@ -149,7 +149,14 @@ class Harness:
     def report(self, verbose: bool = True, allow_vacuous_strata: bool = False) -> int:
         n_inf = sum(r.informative for r in self._rows)
         missing = sorted(set(self._expected) - self._cal_seen)
-        fails = [r for r in self._rows if r.ok is False]
+        # A row declared via `expect(ok=False)` is a KNOWN-NEGATIVE control: it is
+        # SUPPOSED to report ok=False, and `_cal_fail` already flags it if it ever
+        # stops doing so.  Counting it here too made every run carrying such a
+        # control verdict FAIL, i.e. made the strongest calibration unusable.
+        known_negative = {lbl for lbl, (_, _, want_ok) in self._expected.items()
+                          if want_ok is False}
+        fails = [r for r in self._rows
+                 if r.ok is False and r.label not in known_negative]
 
         if verbose:
             print(f"\n=== {self.name} ===")
