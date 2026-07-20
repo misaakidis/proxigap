@@ -4,7 +4,7 @@
 equivalent to the list-decodability of Reed–Solomon codes on a smooth domain above
 the Johnson bound (Arnon–Boneh–Fenzi, "Open Problems in List Decoding and
 Correlated Agreement", ePrint 2026/680), and to the soundness margin of FRI-based
-STARK proofs. Updated 2026-07-19 with the Track A status of this repository.*
+STARK proofs. Updated 2026-07-20.*
 
 ## The problem
 
@@ -59,11 +59,24 @@ Let `ζ` be a primitive `s`-th root of unity in `𝔽_p`. The following count th
   the subgroup (`|\sum_{a∈μ_s} e_p(k·φ(a))| ≤ w√p` for a degree-`≤w` phase `φ`)
   plus the Newton identity. This is `poly·A` in the deep interior.
 - **Average.** `X_z = X_{ζ⋆z}`; the generic fiber averages to exactly `A`.
-- **The extremal configurations.** The over-represented (`X_z ≫ A`) fibers are the
-  cosets of the prime subgroups `μ_d ⊆ μ_s` (`\prod_A = x^d − c`) — the classical
-  Lam–Leung / (for `s = 2^v`) Sivek vanishing sums. They are **exactly countable
-  and polynomial** in number. The conjecture is thus: *only these structured
-  fibers are large.*
+- **The structured configurations, now exactly counted [LEAN].** The
+  `μ_d`-coset-invariant subsets (`\prod_A = x^d − c`) sit in the fiber over
+  `z = 0` and number exactly `C(s/d₀, j/d₀)`, `d₀` = least divisor of `gcd(j,s)`
+  exceeding `w`. Both halves are machine-checked (`Proxigap/Condensate.lean`,
+  `CondensateCount.lean`), as is the **converse** for `s = 2^v`
+  (`Proxigap/Converse.lean`: `p_1=…=p_w=0 ⟹ μ_d`-invariant), whose one classical
+  input — Lam–Leung at the prime 2 — had to be built, mathlib having no
+  vanishing-sums theory. *The converse is sharp*: it holds iff `s` is a prime
+  power or squarefree with two primes, and **fails at `s = 30`**. So the 2-power
+  domain is what makes the characterisation true, not merely cheap.
+- **But "only these are large" is WITHDRAWN.** `condensate_rigidity.md`'s
+  `Λ_max = coset count, exact to s = 42` does not survive re-running its own
+  script: `argmax = 0` fails in 7 of 15 rows, and `Λ_max > X_0` at
+  `(s,m) = (24,4)` and `(36,4)` where the condensate is nonzero. At the one
+  configuration with `A ≳ 1` — `(40,6)`, `A = 1.50` — the max is attained off
+  `z = 0` and is entirely gas-driven. `Λ_max = X_0` survives **only at `A ≪ 1`**;
+  the refined form (argmax = the largest *structured sector*, at quarter/mixed
+  `z ≠ 0` for `v₂`-rich primes) is what remains open.
 - **Second moment.** `\sum_z X_z^2` is `poly·A^2 p^w` (annealed), provable via a
   `w`-dimensional dual character sum whose main-dominance uses that
   `\int \log|1+2\cosθ|\,dθ = 0` (Mahler measure of `1+z+z^2` is 1) and Weil.
@@ -99,13 +112,37 @@ counting statement:
 > `μ_s×μ_s` grid in `O(1)` points* (degenerate locus fully classified:
 > `σ = q = 0` only).
 
+**Three structural facts added 2026-07-20**, which change how this seed should be
+read:
+
+1. **`w = 2` is the base of a tower, not a slice.** The 2-adic fold `a ↦ a²`
+   descends `w = Θ(n)` to `w = 2` in `log n` rungs
+   (`notes/targetE_w2_to_wn_transfer.md`). Stress-tested: the bottom rung
+   contracts the excess by **16–110×** (favourable), but rungs above it are
+   *untestable* — informativeness needs `κ > w`, so a chain topped at `w = 2^j`
+   needs `κ > 2^j` (`notes/fold_rung_stresstest.md`). The collapse rests on one
+   measured rung plus an overdetermination heuristic.
+2. **The list-track and fold-track cores are one object.** Target E's
+   signed-root Littlewood–Offord bound **is** direction (b)'s `δ_N` at `κ = 3`
+   — same atoms, alphabet, conditioning, diagonal exclusion
+   (`notes/targetE_is_deltaN.md`). And Target E needs a bound `√p` *weaker* than
+   `δ_N ≤ o(1)`.
+3. **The seed's excess is a cubic-pencil count, with three attack classes proved
+   closed.** `R_3 − D_3` is carried by degenerate `(u,v)` where
+   `g_{u,v}(r) = r³ − ur² + vr` takes two values three times each on `μ_s`.
+   Proved obstructions: Weil/exponential-sum is lossy (`max|P| ≤ 2√p` gives
+   `R_3 ≤ 16s⁵`, so improvement *is* (V)); no subgroup descent; no archimedean
+   height gap (`N(x) ≤ 6^{s/2}` too weak — equivalently, the density of primes
+   admitting accidental completions rises to `61%` by `n = 64`,
+   `notes/deltaN_finiteness.md`).
+
 Everything else at the seed is now proved. The two-layer decomposition
 (`notes/brainstorm3_two_layers.md`) writes `R_3` as an average of `∼d^5`
 twisted class sums `F(J;J')`, and:
 
 | claim | status |
 |---|---|
-| **Layer 1** (every non-paired class): `\|F(J;J')\| ≤ C\,p^{5/2}`, `C` absolute, **uniform in the twist order `d`** | **[THM]** — FKM Prop 1.1 (conductor-only constants) + the monodromy package: each twist sheaf `𝓕_j` irreducible with `G_{\mathrm{geom}} ⊇ SL_2`, pairwise twist-distinct, `\det = \mathrm{Kummer}(j)⊗L_{ψ(−1/4t)}` (`notes/a0_monodromy_family.md`, `a0_closures.md`; base cases `first_class_theorem.md`, `rank2_p1mod8_closure.md`) |
+| **Layer 1** (every non-paired class): `\|F(J;J')\| ≤ C\,p^{5/2}`, `C` absolute, **uniform in the twist order `d`**; and the constant is now **explicit, `C(κ) ≤ 4^κ`** (Euler–Poincaré on `𝔾_m`: `rank(𝓣)=4^κ`, `Swan_∞=0`, `Swan_0 ≤ rank`; `notes/layer1_explicit_C0.md`) | **[THM]** — FKM Prop 1.1 (conductor-only constants) + the monodromy package: each twist sheaf `𝓕_j` irreducible with `G_{\mathrm{geom}} ⊇ SL_2`, pairwise twist-distinct, `\det = \mathrm{Kummer}(j)⊗L_{ψ(−1/4t)}` (`notes/a0_monodromy_family.md`, `a0_closures.md`; base cases `first_class_theorem.md`, `rank2_p1mod8_closure.md`) |
 | Twist Gram **(G)**, B2_weak (`d ≤ p^{1/4−ε}`), B2_MM | **[THM]** (`notes/theorem_G_tame.md`; Mansfield–Mudgal) |
 | **Layer 2**: square-root cancellation of the class values *across* the twist coset (equivalently `R_3 = (1+o(1))(D_3+N_3)` at `d ∼ √p`) | **[OPEN]** — *the* open object. Measured: class phases equidistribute (all low harmonics at `1/\sqrt N`), and are **not** Gauss-monomial-shaped — genuine mixing (`experiments/class_phase_equidistribution.py`) |
 | A3 (all `k`), then `w = Θ(s)` | **[OPEN]** after seed — the full-prize layers above the seed |
@@ -149,6 +186,12 @@ At the first cohomological stratum (`w=2`, `k=3`, `s\sim\sqrt p`) this is exactl
 already give the weaker \(R_3\ll s^{4-1/9}\). The twist-Gram theorem (G) is
 proved and useful for medium \(d\), but the prize seed is Vinogradov, not Gram.
 
+*(Caveat added 2026-07-20: the two-fluid "structural + accidental" split is a
+char-0 lifting convention, not a canonical decomposition. Over `𝔽_p` the halves
+give only `X_0 ≥ C(s/d₀,j/d₀)`; equality is a small-`λ` phenomenon and fails once
+the gas populates the fiber — e.g. `(s,j,w) = (32,6,2)` has condensate `0` but
+`X_0 = 64` at `p = 193` and `32` at `p = 449`.)*
+
 This is Vinogradov / Bourgain–Chang / Wooley territory (mean values and additive
 energies of subgroups), not a rigidity barrier. It is genuinely open at
 `w = Θ(s)` — the higher subgroup energies at this scale are [NOT FOUND] in the
@@ -177,7 +220,14 @@ the diagonal-exact energy directly and never forms the fold-sensitive curve.)*
   condensate.
 - **Count the accidental (characteristic-`p`) vanishing sums** — those that vanish
   mod `p` but not over `ℚ` — and show they are annealed after removing the
-  Lam–Leung/Sivek structural family. This is face (1) of the problem.
+  Lam–Leung/Sivek structural family. This is face (1) of the problem. *Status
+  2026-07-20:* the char-0 side is now settled — over `ℤ[ζ_{2^v}]` a signed sum
+  vanishes **iff** antipodally paired (`Proxigap/ConverseBase.lean`), so the
+  accidental count is exactly `X_0` minus an explicitly known baseline. The
+  `z = 0` fiber further stratifies by stabiliser, each stratum being *the same
+  problem one fold down*: `X(0) = ∑_{e∣gcd(j,s)} T(s/e, j/e, ⌊w/e⌋)`
+  (`notes/zero_fiber_recursion.md`). The `e = 1` stratum does not reduce — it is
+  the open part.
 - **Bounded-height Reed–Solomon codewords.** Bound `|C ∩ \{−1,0,1\}^s|` *by weight*
   (face (2)): the maximum number of weight-`m` ternary vectors in a coset. Even the
   unweighted count `|C ∩ \{−1,0,1\}^s| ∼ 3^s/p^w` is provable by the dual character
