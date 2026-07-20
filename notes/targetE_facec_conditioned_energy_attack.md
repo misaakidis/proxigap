@@ -182,13 +182,47 @@ the mean level is favorable, but the route needs the **tail/max** of `E` over
 conditioned pairs controlled too. **Next test:** the variance / max of `E(ρ)` over
 `Σc=Σc'` at bad primes, and the `κ`-dependence (FJLS is asymptotic in `2κ`).
 
+## Addendum 2 — the ℓ² tail check: the caveat resolves FAVORABLY (no condensate tail)
+
+`scratchpad/facec_tail.py`, `s=64`, **exact** enumeration of the full conditioned set
+`Sol = {(c,c')∈μ_h³×μ_h³ : Σc=Σc'}`, splitting `R_3 = R_diag + R_off` (diagonal =
+`c'` a permutation of `c`; off-diagonal = the excess-carrying part):
+
+| `p` | `R_3/s³` | `R_off/s³` (excess) | #off-pairs | `max S` | top 0.1% | top 1% | top 10% |
+|---|---|---|---|---|---|---|---|
+| 4289 (good) | 5.860 | 0.000 | 0 | — | — | — | — |
+| 4801 | 5.869 | 0.009 | 1152 | 2 | 0.1% | 1.0% | 10.0% |
+| 2113 | 5.913 | 0.053 | 5760 | 4 | 0.1% | 1.6% | 16.7% |
+| **7937 (bad)** | 6.142 | **0.264** | 16128 | **6** | **0.1%** | **1.4%** | **14.0%** |
+
+> **The bad-prime excess is a proliferation of MODEST pairs, not a heavy tail.** At
+> `p=7937` the excess `R_off/s³=0.264` comes from `16128` off-diagonal conditioned
+> pairs of mean `S≈4.3` and **max `S=6`** (of a possible `64`) — the distribution is
+> essentially **uniform** (top `0.1%` of pairs carry `0.1%` of the excess; top `10%`
+> carry `14%`, barely above the uniform `10%`). A condensate/heavy tail would put
+> `30–50%` in the top `0.1%`. **There is none.**
+
+**This resolves the ℓ² caveat of Addendum 1 in the favorable direction.** The excess
+is *mean/aggregate-carried*, not tail-carried — so the FJLS mean-level control
+(Addendum 1, ratio `≤1.11`) is the **right and sufficient** frame: there is no
+inverse-LO condensate tail to enumerate (the lit_sweep11 Piece A `[NOT FOUND]` risk
+does **not** bite here). The remaining obligation is exactly a **mean/aggregate**
+bound `R_off/s³ ≤ C` uniformly — the object whose unconditioned case is published and
+whose conditioned mean is measured non-inflating.
+
+> **Net upgrade to the route:** the one thing that could have killed FJLS — a heavy
+> condensate tail making the mean bound insufficient — is **measured absent** at the
+> worst prime. Face (c) is now a *pure mean-energy* problem, no tail-counting.
+
 ## Status
 
 | item | status |
 |---|---|
 | `R_3 = (1/p²)Σ_{t,u}\|G(t,u)\|^{2κ}`, `G` quadratic subgroup sum | **[THEOREM]**, verified exact |
 | sub-lemma (c′) at mean level: conditioning doesn't inflate `E±` | **[MEASURED]** — ratio `≤1.11`, incl. bad prime |
-| (c′) tail/max over conditioned pairs | **[OPEN/UNTESTED]** — the ℓ² risk |
+| ℓ² tail: excess is condensate-carried (heavy tail) | **REFUTED** — spread/uniform, `max S=6`, top 0.1%→0.1% |
+| face (c) is a pure mean/aggregate-energy problem (no tail-count) | **[MEASURED]** — the favorable frame |
+| mean/aggregate bound `R_off/s³ ≤ C` uniformly in `p` | **[OPEN]** — the sole remaining obligation |
 | `u=0` slice `= E_κ^+(μ_s)/p` (published unconditioned case) | **[CITED]** MRSS/HBK |
 | `R_3/s³ → 6⁻` at prize (`δ_N<0`, sub-annealed) | **[MEASURED]** — favorable |
 | quadratic term gives better cancellation | **REFUTED** — `max\|G\|` larger on `u≠0` |
