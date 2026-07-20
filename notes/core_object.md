@@ -161,25 +161,39 @@ session against the four 2026 papers (`lit_2026_proximity_papers.md`):
    (updated BCIKS `2025/2055`). **[CITED]** The **interior** (Johnson `<δ<`
    capacity`−Ω(1/log n)`) is our open object.
 
-### B. The core quantity, four equivalent faces (all one statement)
+### B. The core quantity, its faces — equivalence status made honest
 
-`R_3 = (1/p²)Σ_{t,u}|P(t,u)|^6`, `P(t,u)=Σ_{a∈μ_s}e_p(ta+ua²)`; the `≍`-target is
-`R_3 ≤ Cs³` (`D_3=6s³−9s²+4s` exact, `[Lean]`). The excess `R_3−D_3` is:
+*(2026-07-20 correction, on the challenge "how do you know these are equivalent?":
+separate PROVEN-equivalent / STRICTLY-STRONGER / SAME-WALL-analogy. Earlier phrasing
+flattened all of these into "one statement"; that is hereby qualified.)*
 
-- **(analytic, face c)** conditioned additive energy of square-root atoms / `δ_N`
-  — mean-favorable, **no condensate tail** (`targetE_facec_conditioned_energy_attack.md`);
-- **(geometric, Layer 2)** Tannakian orthogonality of the twist tensors `𝓖_J` =
-  an **FKM large sieve** over `~d^{2κ−1}` sheaves, uniform in `d`
-  (`layer2_monodromy_attempt.md`);
-- **(spectral, Gaussian)** `|P|/√s → complex Gaussian` (`E|Z|^6=6`); mass in the
-  **moderate band** `[√s,s^{0.7}]`, tail `N(λ)≈p²e^{−λ²/s}`, **orbit-quantized**
-  (`|P(ζt,ζ²u)|=|P|`, dual of Lean `fiber_card_twist`);
-- **(additive)** `max N = O(1)` per collision-conic / the subgroup Vinogradov `(V)`.
+`R_3 = (1/p²)Σ_{t,u}|P(t,u)|^6`, `P(t,u)=Σ_{a∈μ_s}e_p(ta+ua²)`; `≍`-target `R_3 ≤ Cs³`
+(`D_3=6s³−9s²+4s` `[Lean]`).
 
-Unified verdict: **critical-density (`ρ=s/√p`) subgroup genericity**; the separator is
-`ρ` alone — **not** `v₂(p−1)`, cube structure, `𝔭`-adic valuation, or symmetry (all
-ruled out by the density triangulation, `targetE_density_triangulation.md`). At `ρ=1`
-(the prize) it is exactly **Bourgain's Problem 5** at `√p`.
+**(i) PROVEN-EQUIVALENT — literally `R_3` in different transforms** (each an identity; the
+spectral one numerically verified 22480/187520): `Σ_{u,v}N(u,v)²` (additive ℓ²) `=`
+`(1/p²)Σ|P|^6` (spectral) `=` `Σ_{Sol}S(c,c')` (fold/`δ_N`, **[THM 48/48]**) `=`
+`Σ_{J,J'}⟨C3_J,C3_{J'}⟩/const` (assembly **[THM, 3 ways]**; the six monodromy sub-faces of
+`layer2_what_we_know §2` are transforms of this). These **are** one statement.
+**Layer 2** (the open input) = the off-diagonal of (i) (non-paired classes) = an FKM large
+sieve over `~d^{2κ−1}` sheaves uniform in `d`; **face (c)/`δ_N`** = the fold form of (i).
+Both **genuinely equivalent** to `R_3≤Cs³`.
+
+**(ii) STRICTLY STRONGER — sufficient, NOT equivalent** (not "faces"):
+- `max N = O(1)` (ℓ∞): `⟹ R_3≤Cs³` (since `R_3=ΣN²≤max N·s³`), **converse false**.
+- full complex-Gaussian equidistribution (**all** moments): `⟹ R_3=6s³`; converse false —
+  `R_3=6s³` is only the **6th** moment. "The Gaussian" is the whole law, `R_3` one moment of it.
+
+**(iii) SAME-WALL ANALOGY — NOT proven equivalent:**
+- **Bourgain's Problem 5** (`max_a|Σ_{x∈H}χ(x+a)|`, `|H|≈√p`) is *pointwise, single-sum*;
+  `R_3` is a *6th moment*. Link = (1) shared `√p` threshold (analogy) + (2) the
+  **conditioned-`W` tier-2 aggregate** `Σ_λG(η(1−λ²))` reduces to it (agent-3) — but that is
+  a **different sheaf family** from Layer-2-proper (`layer2_what_we_know §4`, "do not
+  conflate"). **The core SHARES Bourgain P5's wall; it is not proven to BE it.**
+
+Unified verdict (unaffected): the separator is the density `ρ=s/√p` alone — **not**
+`v₂(p−1)`, cube structure, `𝔭`-adic valuation, or symmetry (`targetE_density_triangulation.md`).
+The open core is (i)'s off-diagonal at `ρ=1`.
 
 ### C. The complete approach catalog
 

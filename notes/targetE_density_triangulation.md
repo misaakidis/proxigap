@@ -102,10 +102,12 @@ Putting it together:
 - **Faces — equivalent or merely co-critical?** Three faces are `√p`-critical:
   (a) max M `= O(1)` [incidence; CZ gives `s^{2/3}`]; (b) shifted-subgroup
   cancellation [`= Bourgain P5`]; (c) `δ_N` / conditioned additive energy [`=`
-  Target E LO, `targetE_deltaN_unification.md`]. (a) and (c) are the **same object**
-  (ℓ∞ vs ℓ² of the same fiber distribution) — established. (b) is agent-3's
-  identification of the tier-2 aggregate. Whether (b) is *equivalent* to (a)/(c) or
-  only a **sibling at `√p`** is **not established** — do not claim equivalence.
+  Target E LO, `targetE_deltaN_unification.md`]. **CORRECTION (2026-07-20):** (a) and
+  (c) are **NOT the same object** — (a) is ℓ∞ (`max N`), (c) is ℓ² (`R_3=ΣN²`); (a)`⟹`(c)
+  but **not conversely**, so (a) is *strictly stronger/sufficient*, not equivalent. Earlier
+  "(a)=(c) same object [THM]" was wrong. (b) is agent-3's identification of the tier-2
+  aggregate. Whether (b) is *equivalent* to (c) or only a **sibling at `√p`** is **not
+  established** — do not claim equivalence.
   What is clear: all three are the same critical-density phenomenon, and the
   honest, most tractable-*looking* one remains (c), because it alone carries the
   `2`-power antipodal structure (published unconditioned case + one conditioned
@@ -122,7 +124,8 @@ Putting it together:
 | shifted-subgroup face `=` Bourgain Problem 5, open at `√p` | **[CITED]** — Chang 2010; Gong 2014 |
 | fold `a↦a²` does not help the character-sum face | **[CITED]** — agent-3 pt 2 |
 | `√p` wall is Bourgain's wall (explains corpus-wide `s^{2/3}` gap) | **[DERIV]** |
-| faces (a)=(c) [same object]; (b) equivalent to them | (a)=(c) **[THM]**; (b)≡ **[OPEN/unclaimed]** |
+| (a) `max N` vs (c) `R_3` | (a)`⟹`(c) **[THM]**, converse **FALSE** — (a) strictly stronger, NOT equivalent (corrected) |
+| (b) shifted-subgroup `=` Bourgain P5 equivalent to (c) | **[OPEN/unclaimed]** — same-`√p`-wall analogy only |
 | the only leverage: `2`-power antipodal structure, via face (c) | **[STRATEGY]** |
 
 ## Net
