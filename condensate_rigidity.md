@@ -3,8 +3,30 @@
 *2026-07-19. The list grand challenge (Λ_max = max fiber of E_w on μ_s ≤ poly·max(1,A))
 reduced to a clean extremal-combinatorics statement about divisors of x^s − 1,
 plus exact coset enumeration. The reduction is a THEOREM; the reduced rigidity
-statement is [conj], but confirmed EXACT (Λ_max = coset count, zero gas) across
-every coset-composable arity to s = 42 (`experiments/condensate_conjecture.py`).*
+statement is [conj]. **The "confirmed EXACT to s = 42" claim below is
+WITHDRAWN** — see the box immediately after this paragraph.*
+
+> **WITHDRAWN 2026-07-20** (`notes/audit_three_items.md`). The header formerly
+> read *"confirmed EXACT (Λ_max = coset count, zero gas) across every
+> coset-composable arity to s = 42."* Re-running
+> `experiments/condensate_conjecture.py` contradicts it:
+> `argmax = 0` fails in **7 of 15** rows, and `Λ_max > X00` in two rows whose
+> condensate is **nonzero** — `(s,m) = (24,4)`: `7 > 6`, and `(36,4)`: `11 > 9`.
+> Both are coset-composable (`d ∈ {2,4}` divides `m`; `coset = 6, 9`), so the
+> "non-composable arities collapse to gas" escape does not cover them. The one
+> row with `A ≳ 1` — `(40,6)`, `A = 1.497` — has `argmax ≠ 0`, `X00 = 0`, and
+> `Λ_max` entirely gas-driven.
+>
+> **This was already known in the corpus and not propagated here.**
+> `notes/direction_condensate_certified_fri.md` §"iteration 3" (commit
+> `3853126`, five hours after this note's origin `c2db185`) records: *"the
+> `Λ_max = X_(0,0)` conjecture needs the refinement: argmax = largest structured
+> sector, which at v₂-rich primes sits at quarter/mixed `z ≠ 0`."* That is the
+> same finding. This note was never corrected.
+>
+> **What survives:** `Λ_max = X_0` in the small-λ regime (`A ≪ 1`), which is
+> where 12 of the 15 rows sit. It is **not** supported at `A ≳ 1`, and `A ≳ 1`
+> is the side that matters for (K).
 
 ## Reformulation: fibers = divisors of x^s − 1 with fixed top coefficients
 

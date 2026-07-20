@@ -39,8 +39,11 @@ solved.
   mass ≥ θ, hence `S(f)` deviates detectably. Strictly weaker than the list
   conjecture: not "the list is small" but "large lists are antipodally
   *visible*". Support: the rigidity reduction's proven half (symmetric-`z`
-  sector poly, `Rigidity.lean`), Λ_max condensate-achieved exactly through
-  `s=42`, STEP-2 adversarial search found no dangerous invisible family.
+  sector poly, `Rigidity.lean`), ~~Λ_max condensate-achieved exactly through
+  `s=42`~~ — **withdrawn**, and this file's own iteration-3 section already said
+  so: argmax sits at quarter/mixed `z ≠ 0` at v₂-rich primes
+  (`notes/audit_three_items.md`; `Λ_max = X_0` survives only at `A ≪ 1`) —
+  STEP-2 adversarial search found no dangerous invisible family.
 - **M4 [adaptivity].** Fiat–Shamir grinding: the exceptional generator set is
   `q^{−s}`-sparse; quantify the grinding advantage into the soundness error.
 
