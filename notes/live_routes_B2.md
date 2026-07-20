@@ -11,12 +11,12 @@ Write \(s\mid(p-1)\), \(d=(p-1)/s\), \(R_3=\#\{(a,b)\in\mu_s^6:\sum a_i=\sum b_i
 
 | regime | tool | conclusion |
 |---|---|---|
-| \(s\ge p^{3/4-\varepsilon}\) (\(d\le p^{1/4+\varepsilon}\)) | B2_weak (G_tame + triangle) | \(R_3=(1+o(1))(D_3+N_3)\) **[THM]** |
+| \(s\ge p^{3/4+\varepsilon}\) (\(d\le p^{1/4-\varepsilon}\)) | B2_weak (G_tame + triangle) | \(R_3=(1+o(1))(D_3+N_3)\) **[THM]** |
 | \(s\ll p^{1/2}\) | Mansfield–Mudgal | \(R_3\ll s^{4-1/9}\) **[THM]** |
 | \(s\sim\sqrt p\) (prize) | — | sharp \(R_3\sim s^3\) **[OPEN]** |
-| \(p^{1/2}\ll s\ll p^{3/4}\) | neither B2_weak nor MM | **[OPEN]** even for power saving |
+| \(p^{1/2}\ll s\ll p^{3/4}\) | neither B2_weak nor MM | **[OPEN]** for Vinogradov \(R_3\) power saving |
 
-Prize sits at the MM edge. The annulus above \(\sqrt p\) is also open.
+Prize sits at the MM edge. The annulus above \(\sqrt p\) remains open for **Vinogradov** \(R_3\); classical additive \(E_3(\mu_s)\) *is* covered there (Shkredov FFA 2014 asymptotic; MRSS Thm 6.5 for \(E_2\)) — see `lit_sweep20_pointwise_FF_circle_annulus.md`.
 
 ---
 

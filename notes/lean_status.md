@@ -202,6 +202,26 @@ Also from this session, previously unlisted:
 |---|---|---|
 | Interior bound via Fourier inversion (`Ŝ(ξ) = e_m`) | `interior_fiber_bound`, `…_choose` | [LEAN] isolated |
 
+## E″. The Wick / fold-rung algebra layer (2026-07-21)
+
+The deterministic complement of the `µ_excess=0` conjecture (`proof_completion_sweep.md`):
+the exact ℤ-algebra of the fold rung and the rationality of the diagonal + condensate tower
+measures. All `ring`/`norm_num`, no `decide` over `s`, no `sorry`.
+
+| Object | Lean (`Proxigap/WickLayer.…`) | Status |
+|---|---|---|
+| fold-rung diagonal identity `64·D₃(s/2)−D₃(s)=42s³−135s²+124s` | `foldRung_diag` | **[LEAN]** `0 sorry` |
+| rung-residual split `64·E(s/2)−E(s) = (signed moment)−(signed diagonal)` | `rung_residual_split` | **[LEAN]** `0 sorry` |
+| `D₃(2^v)` order-3 recurrence (roots 8,4,2) = rationality, dominant pole `1/8` | `D3tower_rec` | **[LEAN]** `0 sorry` |
+| `E_ℂ(2^v)` same recurrence = condensate-measure rationality | `Ectower_rec` | **[LEAN]** `0 sorry` |
+| char poly `x³−14x²+56x−64=(x−8)(x−4)(x−2)` | `char_poly_factor` | **[LEAN]** `0 sorry` |
+
+`lake build Proxigap.WickLayer` ✔ (801 jobs, 5.4 s, no warnings, standard 3 axioms). Targeted
+imports `Mathlib.Tactic.{Ring,NormNum}` (repo OOMs on full Mathlib). The closed forms
+`E_ℂ(s)=15s³−45s²+40s` (`E_closed`) and `D₃(s)=6s³−9s²+4s` (`D₃closed`) are pre-existing.
+These three tower lemmas are steps 2,3,5 of the conditional-closure scaffold (§4 of that note);
+only step 6 (`µ_excess=0`) remains open.
+
 ## Ledger drift (2026-07-20)
 
 **This ledger is incomplete.** 28 of the 49 modules in `Proxigap/` are not listed
