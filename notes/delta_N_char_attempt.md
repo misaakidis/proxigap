@@ -76,17 +76,30 @@ difference of two near-equal quantities to relative precision **6–11%**, which
 finer than character bounds usually deliver. That is the honest reason the route
 stalls, and it is consistent with §17's verdict without merely restating it.
 
-## 4. Vacuity warning on the evidence base
+## 4. Vacuity — and a correction to my own warning
 
-Two of the four points above have **non-diagonal `S` = 0** — no off-diagonal
-even-solution admits *any* sign completion. There `δ_N^cond = −1` holds
-vacuously and says nothing about the mechanism. `fold_moment_recursion.md` §14.5
-already flags this for `(16,257,3)`; the phenomenon is more widespread than that
-one row, and the informative points here are only `(97,16,3)` and `(193,32,3)`.
+Two of the four points **I** computed have non-diagonal `S = 0`: at
+`(p,n,κ) = (97,16,2)` and `(193,16,3)` no off-diagonal even-solution admits *any*
+sign completion, so `δ_N^cond = −1` holds vacuously.
 
-Any future `δ_N` measurement should **report the non-diagonal `S` count
-alongside `δ_N`**, so vacuous points are visibly distinguished from favourable
-ones.
+> **CORRECTED 2026-07-20.** I originally wrote that this makes the corpus's
+> evidence base suspect — *"the phenomenon is more widespread than that one
+> row."* **That is wrong, and it is the same error I made three times today:**
+> a correct fact about *my* parameters reported as a fact about *theirs*.
+>
+> My vacuous points are at **κ = 2, 3**. `fold_moment_recursion.md` §21.2's seven
+> exactly-enumerated points are all at **κ = 4, 5**, and every one publishes a
+> nonzero off-diagonal count — `off-diag pairs` from `1.8·10⁵` to `1.1·10¹⁰`,
+> `E[S|off]` from `0.335` to `10.42`. **All seven are informative.**
+> Moreover `experiments/delta_N_exact.py` already computes and reports
+> `off_pairs` and `off_S` (lines 79–91) — the vacuity discriminator was in their
+> script before I suggested adding it.
+
+**What survives.** Vacuity in this quantity is a **low-κ** phenomenon: the
+off-diagonal solution set is too sparse at `κ = 2,3` to admit completions, and
+becomes populated by `κ = 4`. That is worth knowing when choosing parameters —
+a cheap `κ = 2` run of this measurement tests nothing — but it does not touch
+§21's conclusion.
 
 ---
 
