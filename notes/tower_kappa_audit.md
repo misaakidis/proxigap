@@ -26,14 +26,17 @@ on the near-critical density band; the sub-`p^{3/7}` tail and the `κ=3` conic f
   `≈(1/2)log₂p` rungs — the near-critical band `ρ_j∈[p^{−1/14},1]` (≈ the top 1/7)**. Below
   `p^{3/7}` the descent is subcritical and outside OSV's proven range.
 
-- **Composed result (list face).** locator[THM] + fold split[THM] + diagonal-exactness[THM] +
-  **OSV per-rung `δ_N` on the critical band `[p^{3/7},√p]` [THM, on OSV]** + subcritical tail
-  [DERIV/MM] + fixed-`w` base[THM] ⟹ the smooth-domain **LIST** bound `Λ_max≤poly(s)·max(1,A)`
-  becomes unconditional **on the hard near-critical band**, discharging `smooth_prize_composition.md`'s
-  hole ⋆ there. Two residuals remain: (i) the **sub-`p^{3/7}` sparse tail at list-`κ`**
-  (OSV out of range; the corpus's density-fold/MM covers it at `κ=3` but its extension to
-  `κ=Θ(√p)` is **[DERIV], not verified**), and (ii) the two plumbing joints (small-subgroup base,
-  inter-`2^j` `w`).
+- **Composed result (list face) — CORRECTED in §8.** The binding constraint is not the subgroup
+  size but the **factor DEGREE**. The rung `w_j→w_j/2` has a forced-Gauss factor of degree
+  `⌊w_j/2⌋≈n_j/2`, which **grows with the subgroup**; OSV's saving `η_d` decays super-exponentially
+  in `d` (`η_2≈0.056, η_4≈10^{−4}`). So OSV closes **only the `w=4` (degree-2) rung, and only on
+  `τ≥p^{3/7}`**; BGK closes the `w=2` (degree-1) rung at **every** density; the **entire high-`w`
+  bulk (`w≥6`, degree `≥3`) is uncovered by any subgroup-sum method, at any density**. The composed
+  `Λ_max≤poly(s)·max(1,A)` is therefore **banked-except-one-named-lemma**: the high-`w`/sparse rungs
+  reduce to one conditioned-energy lemma at `κ=Θ(√p)` that subgroup sums provably cannot supply
+  (either the fixed-`n` induction's degree-stability [PLAUSIBLE], or the large-`κ` sparse MM bound
+  [NOT FOUND at large `κ`]). See §8. (Earlier draft's "OSV closes the near-critical band" was wrong:
+  that band has the *highest* degree.)
 
 - **NOT reached: the `κ=3` conic face `R_3≤Cs³`.** It is a separate low-moment object, off the
   list tower. The `max²·ℓ⁴` route needs `η≥1/4` (square-root cancellation); OSV gives `η=1/54`,
@@ -160,11 +163,113 @@ leaving only the (easier, subcritical) tail and the known plumbing joints.
 - `smooth_prize_composition.md` steps 1–6/⋆; `fold_moment_recursion.md` §§1–2,11,19;
   `targetE_deltaN_unification.md` (prize LO `=` `δ_N` at `κ=3`, the conic identification).
 
-## 7. Pass/fail summary
+## 7. Pass/fail summary (superseded by §8 — the degree correction)
 
 | face / band | rungs | thresholds | verdict |
 |---|---|---|---|
 | conic `R_3` (`κ=3,w=2`) | 1 | T1 ✗, T3 vacuous, `η=1/54<1/4` | **FAIL — unreached** |
-| list, critical band `[p^{3/7},√p]` | top `≈1/7` | T1 ✓ T2 ✓ T3 ✓ | **PASS — OSV closes** |
-| list, sparse tail `(1,p^{3/7})` | `≈6/7` | T1 ✓ T3 ✓, **T2 ✗** | **OSV silent — [DERIV] sparse/MM at large `κ`** |
+| list, critical band `[p^{3/7},√p]` | top `≈1/7` | T1 ✓ T2 ✓ T3 ✓ **but Tdeg ✗ (§8)** | **PARTIAL — see §8** |
+| list, sparse tail `(1,p^{3/7})` | `≈6/7` | T1 ✓ T3 ✓, **T2 ✗** | **OSV silent** |
 | list, base `w=O(1)` | last few | fixed-`w` closure | **PASS — [PROVED+Lean]** |
+
+> **§8 CORRECTS this table.** The critical-band "PASS" above assumed the per-rung error is degree-2.
+> It is not: the rung's forced-Gauss factor has degree `⌊w_j/2⌋≈n_j/2`, which **grows with the
+> subgroup**, and OSV's saving `η_d` decays super-exponentially in `d`. So OSV closes only the
+> **degree-≤2** rungs (`w∈{2,4}`), not the high-`w` bulk. Read §8 for the true verdict.
+
+---
+
+## 8. Tail analysis — the degree correction, and the true residual
+
+*Follow-up task: close/characterise the sub-`p^{3/7}` tail. Reading the OSV proof internals
+(`fetch_OSV_Shkredov_2003.md`) changes the picture for the whole tower, not just the tail.
+Scripts: `experiments/tower_tail_w4.py`, `experiments/tower_tail_w2_largekappa.py`.*
+
+### 8.1 The per-rung factor degree, and OSV's two internal limits
+
+At the rung `R_κ(w_j,μ_{n_j})→R_κ(w_j/2,μ_{n_j/2})` the even layer `Sol` is the `⌊w_j/2⌋`-condition
+Vinogradov system `{Σc^m=Σc'^m : m=1..⌊w_j/2⌋}` on `c∈μ_{n_j/2}`. The unpicked-atom **forced-Gauss
+factor** therefore detects **all `⌊w_j/2⌋` even frequencies**:
+```
+   Σ_{c∈μ_{n_j/2}} e_p(η_1 c + η_2 c² + … + η_{⌊w_j/2⌋} c^{⌊w_j/2⌋})  =  S(μ_{n_j/2}; f),  deg f = ⌊w_j/2⌋.
+```
+The censusA "only `W(η,ν)` degree-2 objects appear" is the **`w=2`** special case (`⌊2/2⌋=1` even
+condition ⇒ `deg=1` in `c`). For general `w_j` the degree is `⌊w_j/2⌋`, and since the fold keeps
+`w_j≍n_j`, **`deg ≈ n_j/2` — it grows with the subgroup.** OSV's exponent for degree `d`
+(`fetch_OSV` eq. 1.5/1.6):
+```
+   η_d(ε) ≥ c·(7ε/9)^{d−1}/(d−2)!  ⟹  η_2(1/14)≈5.6e−2, η_3≈3.1e−3, η_4≈8.6e−5, η_8≈2.3e−12.
+```
+**Super-exponential decay:** OSV gives no usable saving past `d≈3`. And the degree-`d` **subgroup
+floor** rises with `d`; for `d=2` (Lemma 3.7, `S≪τ^{20/27}p^{1/9}`, Corvaja–Zannier `p^{2/3}` curve
+count) it is
+```
+   τ^{20/27}p^{1/9} < τ  ⟺  τ > p^{(1/9)/(7/27)} = p^{3/7}   (CZ-tight; the 4th-moment/MRSS route is
+   worse, p^{20/31}).  So p^{3/7} is the degree-2 floor, NOT an artifact.
+```
+
+### 8.2 Rung-by-rung, by degree (this replaces §3b's density-only table)
+
+`w_j = w_0/2^j` runs `Θ(√p),…,8,4,2` up the fold; the forced-Gauss degree is `⌊w_j/2⌋ = …,4,2,1`.
+
+| rung (top→base) | `deg` in `c` | tool | needs | verdict |
+|---|---|---|---|---|
+| `w_j≥6` (bulk) | `≥3` | OSV | `η_{≥3}≈10^{−3}…0` AND `τ≥`(rising floor) | **UNCOVERED** — `η_d→0` even at `τ=√p` |
+| `w_j=4` | `2` | OSV Lemma 3.7 | `τ≥p^{3/7}` | covered on `[p^{3/7},√p]`; **sparse `τ<p^{3/7}` uncovered** (CZ-tight) |
+| `w_j=2` | `1` | **BGK** | `τ≥p^{δ}`, **any `δ>0`** (BGK `δ'(δ)>0`) | **BANKED at every density**, incl. deep sparse |
+
+So the earlier "OSV closes the critical band" is **wrong**: the critical band is exactly where
+`w_j` (hence the degree) is **largest** (`≈√p`), so OSV's `η_d` is astronomically small there.
+**OSV closes only the `w=4` rung (degree-2, `τ≥p^{3/7}`); BGK closes the `w=2` rung (degree-1) at
+all densities; every `w≥6` rung is uncovered by any subgroup-sum method, at any density** — because
+the degree grows with the subgroup and no subgroup-sum estimate survives `deg ≈ |H|`.
+
+**"Complete to `μ_{2n_j}`" does not help.** Lifting `Σ_{c∈μ_{n_j/2}}e_p(f(c))=½Σ_{y∈μ_{n_j}}e_p(f(y²))`
+**doubles the degree** (`deg f(y²)=2 deg f`) while only doubling the subgroup — net neutral
+(discussion-log §4: the squaring up-tower is "exactly trivial at every rung"). It re-enters range
+only if `n_j≈p^{3/7}` already, and then costs the degree it saves.
+
+### 8.3 Numerics — sparse rungs are favourable, but not via subgroup sums
+
+- **`w=4` rung, exact non-diagonal `δ_N`** (`tower_tail_w4.py`): at every accessible sparse pair
+  (`n=8,16`; `p=97…4289`; `κ=3,4`) there are **zero non-diagonal even-solutions** — the rung is
+  diagonal-only, `δ_N=−1`. Sparse rungs are favourable, but by the **small-domain / Newton**
+  mechanism (§11.1), *not* by cancellation in a degree-2 sum.
+- **`w=2` rung, large-`κ` via `|P|^{2κ}`** (`tower_tail_w2_largekappa.py`): `δ_N<0` for moderate
+  `κ`, and for `n≥16` it **decreases as `p` grows** (sparser ⇒ less gas ⇒ more favourable) — the
+  "sparse is easier" intuition confirmed *where gas exists*. (For `n=8` the ratio is
+  density-independent — too small to host gas; and for `κ≳n` the `κ≫n` endgame dominates and the
+  `2^κ` normalisation breaks, so those entries are not informative.)
+- The tower's actual regime `κ=Θ(√p)≫n_j` stays numerically unreachable (§12.3 barrier).
+
+### 8.4 The true residual, and the final composed status
+
+The subgroup-sum route (OSV/BGK/CZ) **cannot** close the high-`w` rungs: the forced-Gauss degree
+`⌊w_j/2⌋≈n_j/2` grows with the subgroup, past every saving. So the OSV-note's Theorem B
+("closes the whole tower for `κ>81`") holds **only for the `w=2` seed** it literally analyses; the
+reduction of `w=Θ(√p)` down to that seed is where the content sits, and it needs **one** of:
+
+- **(A) the fixed-`n` induction** (`conditioned_Rk_route` §2): keep `n=√p` (in OSV range) and grow
+  `w`, *provided each `w`-step's error stays degree-2*. That degree-stability is **[PLAUSIBLE]**,
+  verified only for `w=2→4` (§7); my fold analysis (degree `⌊w/2⌋`) is evidence **against** it for
+  `w>4`. If it holds, OSV degree-2 closes every step. **[UNVERIFIED structural claim.]**
+- **(B) a large-`κ` sparse/high-degree conditioned-energy bound** for `μ_{n_j}` directly — the
+  Mudgal–Mansfield sparse family (`R_3≤s^{4−1/9}`) **at `κ=Θ(√p)`**, which is established only at
+  `κ=3`. **[NOT FOUND at large `κ`.]**
+
+> **Final composed status — banked-except-one-named-lemma.**
+> `Λ_max ≤ poly(s)·max(1,A)` for `μ_s` at prize radius decomposes into rungs of which:
+> - the **`w=2` (degree-1) rungs are fully banked at every density** — BGK (any `τ≥p^ε`) + 1-form
+>   FJLS/censusA forced-Gauss lever [THM];
+> - the **`w=4` (degree-2) rung is banked on `[p^{3/7},√p]`** — OSV Lemma 3.7 [THM];
+> - the **entire high-`w` bulk (`w≥6`, degree `≥3`) and the sparse `w=4` rungs reduce to ONE named
+>   lemma:** *the conditioned additive-energy / anti-concentration bound for `μ_{n_j}` at moment
+>   order `κ=Θ(√p)` with `⌊w_j/2⌋` constraints* — equivalently, either **(A)** degree-stability of
+>   the fixed-`n` `w`-induction, or **(B)** the large-`κ` sparse MM bound. Subgroup-sum technology
+>   (OSV/BGK/CZ) **provably does not supply it** (degree `≈|H|`).
+> The `κ=3` conic `R_3≤Cs³` remains a separate, unreached object (`η=1/54<1/4`).
+
+**Net vs the prior audit:** OSV's contribution shrinks from "the near-critical band" to "the `w=4`
+degree-2 rung on `[p^{3/7},√p]` (plus the `w=2` seed, which was BGK's anyway)." The named residual
+is **not** a density gap — it is a **degree** gap intrinsic to the fold, and it is the same shape
+whether the subgroup is critical or sparse.
