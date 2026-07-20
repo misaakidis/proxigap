@@ -141,3 +141,20 @@ Two readings, both relevant:
 - `notes/layer2_brainstorm_2026-07-20.md` — directions A–H + priority queue.
 - `experiments/layer2_report_census.py` — census + V1–V3 verifications (`--report`).
 - This log.
+
+## 8. Round-1 subagent verdicts (consolidated)
+
+- **A (census): REFUTED as stated, replaced by a correct lever.** Frequency structure confirmed
+  exact (no hidden independent frequencies; chain reproduces brute force err=0). But "O(1) bad
+  factors per term" is FALSE (one bad ξ poisons up to 2k factors), and "O(1) bad ν per row" needs
+  the conjectural E⁺(μ_n)=O(n²) (MRSS gives only p^{9/40}/θ⁴). Correct lever: ≥2(κ−k) unpicked
+  atoms force UNSHIFTED Gauss factors Ĝ(η), bounded by BGK unconditionally (|H|≥√p) — giving
+  E[R_k|Sol]=(1+o(1))·free for κ−k > 1/δ'(1/2), tight (ratio 1.0000 measured). The mixed-sum wall
+  never enters; but the input is BGK, the parameter is κ−k, and the κ=3 prize face is UNTOUCHED.
+  Needs: effective BGK δ'(1/2). `notes/censusA_conditioned_Rk_attempt.md`.
+- **B (u-line): near-Sidon.** E⁺(B_c)=Θ(n²) measured; E⁺=Σ_δT(δ)², T = conic-grid count — same
+  shape as the κ=3 prize face; Weil caps trivial; Thm 4 ray identity makes the c-average exact.
+- **C (ladder): two-speed.** Uniform 1/8-rung reaches only s^{7/2}; rungs split 1/64 dense /
+  1/8 critical; critical rung is signed-cancellation, not per-twist smallness. Field candidates
+  3·2^30+1, 3·2^36+1, 9·2^33+1; Goldilocks anchor-less.
+- Round 2 in flight: B on OSV 2211.07739 (may BE missing input II), C on Shkredov-annulus → R_3.
