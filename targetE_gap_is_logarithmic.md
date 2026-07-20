@@ -153,6 +153,15 @@ Net: the residual is not `n^{1/3}`, and not a logarithm; it is the whole of (V),
 now stated as "bound `Σ_Sol S` by characters" with the correct constant known
 (`6p/n²`) and the target `O(1)` rather than a growing quantity.
 
+**Independently confirmed.** `c24ebab` reaches the same verdict by a different
+route: simplifying `A(u,v)` to `W(u,v)/n` and applying orthogonality gives
+`Σ_Sol S = (1/p²)Σ_{u,v}|W(u,v)|^{2κ} = R_κ(w=2, μ_n)` — verified exact 5/5 against
+an independent codepath. That is the *character* derivation of the same identity
+this note obtains *combinatorially* (`totS = R_3`, §5). Two independent methods,
+one conclusion: **the quantity needing an upper bound is the `w=2` moment itself —
+the base of the fold tower, i.e. the whole smooth-domain prize — not a new or
+easier object.**
+
 
 ## 7. Correction to §5: the constant is set by the antipodal condensate
 
