@@ -59,26 +59,64 @@ content of the measurement is: *the accidental diagonal is itself small enough
 that using it as an upper bound still clears `n^{−1}`.* That is a real statement,
 and it is the one being tested; it is not a measurement of `LO` itself.
 
-## What remains, to make this a proof
+## What `∑_{Sol}S` actually is — a correction
 
-The bound is now a chain of two explicit quantities, so a proof needs:
+> **I overclaimed the reduction.** I described item 1 below as "a one-variable
+> character sum … not a joint equidistribution statement — which is what makes
+> this different from Layer 2 and from `δ_N`." **That is wrong**, and the
+> simplification shows why.
 
-1. **An upper bound on `∑_{Sol}S = h^{2κ}(4^κ/p²)∑_{u,v}|A(u,v)|^{2κ}`** matching
-   the measured values — a Weil/Deligne-type estimate on
-   `A(u,v) = E_{r∈R}[cos(2πur/p)e_p(vr²)]`, which is a one-variable character sum
-   over a transversal with a quadratic phase.
-2. **A lower bound on `|Sol_nd|`** — a counting statement about the even system,
-   no arithmetic subtlety expected.
+Writing `cos = (e_p(ur)+e_p(−ur))/2` and using `(−r)² = r²`,
+
+    A(u,v) = (1/2h)∑_{r∈R} e_p(vr²)(e_p(ur)+e_p(−ur))
+           = (1/n)∑_{r∈μ_n} e_p(vr² + ur)  =:  W(u,v)/n,
+
+so by orthogonality
+
+> **`∑_{Sol}S = (1/p²)∑_{u,v}|W(u,v)|^{2κ} = R_κ(w=2, μ_n)`.**
+
+**Confirmed 5/5** against `fold_rung_excess_stresstest.py`, an independent
+codepath: `(97,32) → 274 304`, `(193,32) → 212 096`, `(193,64) → 3 125 632`,
+`(449,64) → 1 819 648`, `(769,128) → 19 204 352`, all exact.
+
+So the quantity needing an upper bound **is the `w = 2` moment** — the base case
+of the fold tower, i.e. the whole smooth-domain prize (`b12b443`). It is not a
+new or easier object. My framing claimed a reduction that does not exist.
+
+## What survives, and it is still worth having
+
+The refined bound is **tight**, and it converts Target E into a sharp,
+quantitative form of the base case:
+
+    Target E   ⟸   R_κ(2, μ_n)  ≤  2^κ·D  +  4^κ·|Sol_nd|·C/n
+
+i.e. *the `w=2` moment exceeds `2^κ` times the diagonal by at most `C/n` of the
+non-diagonal solution count.* Measured excess over `2^κD`:
+
+| `n` | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|
+| `(R_κ − 2^κD)/2^κD` | 11.2 % | 4.9 % | 2.4 % | 1.4 % |
+
+Halving per doubling — so `R_κ(2,μ_n) = 2^κD·(1 + O(1/n))`, which is (V) at
+`w = 2` in its sharpest measured form. **That is the content: not a route around
+the base case, but a precise statement of what the base case must satisfy**, with
+the constant now measured rather than conjectured.
+
+## What remains
+
+1. **Prove `R_κ(2,μ_n) ≤ 2^κD(1 + O(1/n))`** — the base case, unchanged in
+   difficulty by anything here.
+2. A lower bound on `|Sol_nd|` (counting, no arithmetic subtlety).
 3. Confirmation of the `n^{−0.6}` trend at `n = 256, 512` on non-Fermat primes.
-
-Item 1 is the substance. It is a **single-sum** estimate, not a joint
-equidistribution or mixing statement — which is what makes this different from
-Layer 2 and from `δ_N`.
 
 ## Honest status
 
 `[MEASURED]`, 12 informative rows, four values of `n`, exponent fitted over
-`n = 16…128`. **Not a proof.** But the reduction is clean: Target E now follows
-from one character-sum upper bound plus one counting lower bound, with `n^{0.6}`
-of slack — where three days ago the same core required a sharp annealed-level
-statement by a route since shown circular.
+`n = 16…128`. **Not a proof, and not a reduction to anything easier** — see the
+correction above: the quantity to be bounded is the `w=2` moment itself.
+
+What the exercise did produce: the identity `∑_{Sol}S = R_κ(2,μ_n)` (verified
+5/5 across independent codepaths), and the sharp form
+`R_κ(2,μ_n) = 2^κD(1 + O(1/n))` with the `O(1/n)` measured at 11.2 %, 4.9 %,
+2.4 %, 1.4 %. That is a quantitative target for the base case where previously
+there was only "prove `O(1)`".
