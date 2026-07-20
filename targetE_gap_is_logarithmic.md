@@ -1,0 +1,89 @@
+# The crude bound's residual gap is logarithmic, not `n^{1/3}`
+
+*2026-07-20. Adversarial stress-test of `dfe642e` ("Crude total bound for Target E:
+closes most of the gap, short by `n^{1/3}`"). Verification:
+`experiments/targetE_crude_exponent_stresstest.py`.*
+
+## What was claimed
+
+`dfe642e` measures `C := n · crude_bound` on the critical line `s ≈ √p`, over
+`n = 16, 32, 64, 128` (3 primes each), and fits
+
+```
+n=16 -> 2.16   n=32 -> 2.90   n=64 -> 3.83   n=128 -> 4.31
+log2(4.31/2.16)/log2(128/16) = 1/3   =>   C ~ n^{1/3}
+```
+concluding: truth `n^{-2}`, Target E needs `n^{-1}`, crude bound gives `n^{-2/3}`
+— **short by `n^{1/3}`**. The point `p = 65537` (`n=256`, `C = 2.649`) was excluded
+as a Fermat prime "breaking the trend".
+
+## Stress-test: 5 primes per `n`, extended to `n = 256`
+
+| n | C (median of 5 primes nearest `n²`) | local log-log slope |
+|--:|--:|--:|
+| 16 | 2.154 | — |
+| 32 | 3.014 | 0.485 |
+| 64 | 3.556 | 0.238 |
+| 128 | 4.264 | 0.262 |
+| 256 | 4.968 | 0.220 |
+
+(Restricting to the **3** nearest primes per `n`, matching `dfe642e`'s protocol,
+gives medians `2.154, 3.014, 3.715, 4.264, 4.968` and slopes
+`0.485, 0.302, 0.199, 0.220` — same conclusion.)
+
+**1. The Fermat exclusion was sound.** At `n=256` the five nearest primes give
+`C = 2.649` (65537, Fermat), `5.128`, `4.968`, `4.577`, `5.435`. `65537` really is
+anomalously *low*, so dropping it was right — and the non-Fermat `n=256` points
+**extend** the trend rather than break it. That part of `dfe642e` survives.
+
+**2. But the exponent is not `1/3`, and not constant.** The local slopes
+`0.485, 0.238, 0.262, 0.220` **decrease** from the first segment and settle near
+`0.22–0.26`, well below `1/3`. The quoted `0.333` is the `16→128` *endpoint* slope, which is dominated by
+the anomalously steep first segment; dropping the smallest `n` gives `0.240`
+(`32→256`).
+
+**3. The decisive discriminator — increments.** For a power law `C ~ n^α`,
+successive increments `C(2n) − C(n)` **grow** geometrically (by `2^α`); for
+`C ~ log n` they are **constant**.
+
+```
+measured increments : 0.860, 0.542, 0.708, 0.703    (flat)
+n^{1/3} would give  : 0.560, 0.705, 0.889, 1.120    (growing)
+```
+
+The measured increments do not grow. This separates the two hypotheses in a way
+the endpoint fit cannot.
+
+**4. The log model fits to ~3% everywhere.** `C = −0.535 + 0.688·log₂ n` predicts
+`(2.22, 2.90, 3.59, 4.28, 4.97)` against actual `(2.15, 3.01, 3.56, 4.26, 4.97)` —
+across the full 16× range in `n`.
+
+## Consequence
+
+The crude total bound gives `LO ≤ C/n` with `C ~ log n`, i.e.
+
+```
+crude bound  =  O(log n / n),   NOT  O(n^{-2/3}).
+Target E needs  O(1/n).
+```
+
+> **The crude route is short by a LOGARITHM, not by `n^{1/3}`.**
+
+That is a materially different position. `n^{1/3}` is a genuine power-law deficit
+that no bookkeeping removes; a single logarithm is the kind of loss that a dyadic
+decomposition, or a slightly less crude bound (one that retains part of the
+diagonal instead of dropping all of it), can plausibly absorb.
+
+## Honest caveats
+
+- **Range.** Four doublings (`16 → 256`). Over that span `n^{0.22}` and `log n` are
+  not separable by endpoints alone — the *increments* test is what separates them,
+  and it favours `log`. A further doubling (`n = 512`) would settle it; the
+  increment for `256→512` should be `≈ 0.70` under the log model and `≈ 1.4` under
+  `n^{1/3}`.
+- **Spread is real.** At `n=64` the five primes span `1.967 – 4.224`. Medians over
+  the ≥3 primes nearest `n²` are the right statistic, and points far off the
+  critical line must not be mixed in (the low `n=64` outlier `p=3457` sits at
+  `s/√p = 1.089`).
+- **This does not close Target E.** It relocates the residual from a power to a
+  logarithm. Whether that logarithm is removable is open.
