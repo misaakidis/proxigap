@@ -250,9 +250,11 @@ The subgroup-sum route (OSV/BGK/CZ) **cannot** close the high-`w` rungs: the for
 reduction of `w=Θ(√p)` down to that seed is where the content sits, and it needs **one** of:
 
 - **(A) the fixed-`n` induction** (`conditioned_Rk_route` §2): keep `n=√p` (in OSV range) and grow
-  `w`, *provided each `w`-step's error stays degree-2*. That degree-stability is **[PLAUSIBLE]**,
-  verified only for `w=2→4` (§7); my fold analysis (degree `⌊w/2⌋`) is evidence **against** it for
-  `w>4`. If it holds, OSV degree-2 closes every step. **[UNVERIFIED structural claim.]**
+  `w`, *provided each `w`-step's error stays degree-2*. **REFUTED** (`w_induction_stability.md`,
+  2026-07-21): the `w`-rung's core object is `W_M(η,ν)=Σ_r e_p(Σ_{m≤⌊w/2⌋}η_m r^{2m}+νr)`, degree
+  `2⌊w/2⌋ = w` — verified exactly (chain=brute at `w=2,4`; degree-8 core at `w=8`). "Only `w=2`
+  objects appear" was a single-constraint (`w=2`) artifact. Degrees accumulate; OSV degree-2 does
+  **not** iterate. So option (A) is closed negatively.
 - **(B) a large-`κ` sparse/high-degree conditioned-energy bound** for `μ_{n_j}` directly — the
   Mudgal–Mansfield sparse family (`R_3≤s^{4−1/9}`) **at `κ=Θ(√p)`**, which is established only at
   `κ=3`. **[NOT FOUND at large `κ`.]**
