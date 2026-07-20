@@ -269,7 +269,8 @@ skeleton is Lean'd (`Layer1Twist.lean`, `SelectionRule.lean`).*
 | FKM multi-sheaf Prop 1.1 + Goursat–Kolchin–Ribet for the 2κ-tensor | [CITED] (was gap) | `notes/M1_gap62_fkm_source_read.md`, `notes/M1_goursat_2kappa.md` §9–11 | none |
 | `A0(5)` general-(i,k) distinctness | **[OPEN]** — algebra proved, one Weil nontriviality step missing; a prior "discharged" claim retracted in the same note | `notes/layer1_ik_A05_theorem.md`, `notes/layer1_ik_distinctness_and_scatter.md` | algebra: `Layer1Twist.lean`/`SelectionRule.lean` |
 | Conjectured distinctness constant `=i·k` | **[REFUTED]** — killed by 4 further test cases | `notes/layer1_ik_distinctness_and_scatter.md` §2 | — |
-| `k=4` rank exclusion of rank-3 | [MEASURED/PROVED at 3 primes] | `notes/layer1_rank_k4_settled.md` | none |
+| `k=4` rank exclusion of rank-3 | **[MEASURED]** at 3 primes (p=65537, 250013, 700001), calibrations exact — ~~[MEASURED/PROVED]~~ **not proved**: these are Frobenius-trace moments, consistent with a rank reading but not a derivation of one, and they exclude rank 3 without establishing rank *exactly* 4 (the CI also contains the rank-≥5 target) | `notes/layer1_rank_k4_settled.md` §4 | none |
+| Moment method **saturates** for rank confirmation at `k ≥ 5` | [MEASURED + structural] — the rank-`N`-vs-`N+1` gap collapses `20% → 4.35% → 0.84% → 0.14%` (exact Rains/Gessel targets) while sampling error falls only as `p^{-1/2}`, so the required prime grows ~25× per rank step; `k≥5` unreachable at any feasible `p` | `notes/layer1_rank_confirmation_limit.md` §2 | none |
 | `C₀=k²` obstruction to w>2 (general-(i,k) strata) | **[REFUTED, same-day self-retraction]** — wrong comparison; absorbed by Halász assembler once κ>w | `notes/layer1_ik_sheaf_invariants.md` §2b | — |
 | `G_geom⊇SL_r` violated at `(2,3)` (evidence against big monodromy off i=1) | **[REFUTED]** — undersampling artifact; at p≥16193 raw moments land on SU(3) | first raised `layer1_ik_sheaf_invariants.md` §2, refuted `notes/layer1_ik_moments_recheck.md` | — |
 | `[UNREPRODUCIBLE]` constant `C≈1.35–1.6` | **[REFUTED as evidence]** — source script has zero executable code, never committed | `notes/layer1_all_k_680.md` inline flag; `notes/audit_three_items.md` §1 | — |
@@ -492,9 +493,16 @@ disjoint from `Condensate.lean`/`CondensateCount.lean`.*
 | Vieta/pencil identification (e₁,e₂)≡(Σa,Σa²), char≠2 | [THEOREM, Lean] | `Proxigap/CubicPencil.lean` `pow12_eq_iff` — shared with Track D's Target-E |
 | Fiber-collision/list separation (m≤w ⟹ Λ_max=1) | [THEOREM, Lean] | `Proxigap/FiberInjective.lean` `Ew_eq_imp_eq`, `collision_separation` |
 | Dual w-dim (MacWilliams-style) identity | [THEOREM] elementary, verified s=12 | `dual_cube.md` |
+| **Fold identity** — `p_i(M)=0` for `e∤i`; `p_{et}(M)=e·Σc_l^t`; hence the `z=0` fibre is *recursive* | [THEOREM, Lean] — subsumes the two duplicate vanishing modules (`Condensate.lean`, `CosetVanishing.lean`), which prove only the first clause | `Proxigap/FoldIdentity.lean` `fold_powerSum_of_not_dvd`, `fold_powerSum_dvd`, `fold_conditions_iff` |
+| **`m₂` closed form** `= (1/p)Σ_{ζ∈μ_g} χ̄(ζ)S(ζ)`, and the induced **selection rule**: trace vanishes identically unless `ρ` is trivial on `μ_{gcd(i,k,p−1)}` | [THEOREM, verified `≤8·10⁻¹⁵`; selection rule pre-registered then confirmed, incl. `max_t\|K(t)\|=1.6·10⁻¹⁵` at `(2,4),p=4093`] | `notes/layer1_m2_selection_rule.md`; group form in `Proxigap/SelectionRule.lean` `sum_monoidHom` |
+| Character-summed-over-a-finite-group selection rule, general | [THEOREM, Lean] — one statement covering its three appearances (`m₂`, `A0(5)` Layer 2, `FoldIdentity`) | `Proxigap/SelectionRule.lean` `sum_monoidHom` |
 
-All seven Char0/Diagonal/Fibre Lean modules + `D3Assembly.lean`: confirmed 0
-real `sorry`, no non-standard axioms. `lean_status.md` §E self-discloses it
+All Char0/Diagonal/Fibre Lean modules + `D3Assembly.lean`, `FoldIdentity.lean`,
+`SelectionRule.lean`, `CubicPencil.lean`, `SumNSq.lean`, `Layer1Twist.lean`,
+`TargetEBound.lean`: confirmed 0 real `sorry`, no non-standard axioms — each
+built explicitly, since **`Proxigap.lean` imports only a curated subset and 18
+modules sit outside the default target**, so `lake build` alone does not compile
+them (`notes/layer1_ik_A05_theorem.md`, commit `c6575ff`). `lean_status.md` §E self-discloses it
 does **not** audit most of these modules — "unaudited, not unproved."
 
 ## Open cores — Track E
