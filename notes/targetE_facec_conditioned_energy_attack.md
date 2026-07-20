@@ -152,11 +152,43 @@ resonant-cell contribution (which sank the pointwise route at `2κ`) subdominant
   proof must use the *aggregate* structure of the `2k`-mixed moment, not pointwise
   cancellation of `G(t,u)`.
 
+## Addendum — the sub-lemma (c′) tested directly: conditioning does NOT inflate the atom energy
+
+`scratchpad/facec_cond.py`, `κ=6` (12 atoms), signed atom energy
+`E±(ρ) = (1/p)Σ_t (Σ_i 2cos(2πt ρ_i/p))^4`, sampled `E_cond` (over `Σc=Σc'`) vs
+`E_uncond` (free), including the known **bad** prime `p=7937`:
+
+| `s` | `p` | `R_3/s³` | `E_uncond` | `E_cond` | ratio |
+|---|---|---|---|---|---|
+| 16 | 257 | 5.49 | 9542 | 10160 | 1.065 |
+| 16 | 577 | 5.45 | 8456 | 9341 | 1.105 |
+| 32 | 1153 | 5.72 | 4710 | 4919 | 1.044 |
+| 32 | 1217 | 5.86 | 4729 | 5023 | 1.062 |
+| 64 | 2113 | 5.91 | 3026 | 3001 | 0.992 |
+| 64 | **7937** | **6.14** | 3113 | 3377 | **1.085** |
+| 64 | 4289 | 5.86 | 2946 | 2960 | 1.005 |
+
+> **`E_cond/E_uncond ∈ [0.99, 1.11]` — bounded near 1, and NOT inflated at the bad
+> prime.** Conditioning on the sum of squares does not inflate the signed atom
+> energy. This is sub-lemma (c′) measured favorable, the first direct positive
+> evidence for the FJLS route (mean-level).
+
+**Honest caveat (why this is necessary but not sufficient).** `R_3 = Σ_{Sol} S` is
+an **ℓ² object** (`ΣN²`), sensitive to *rare heavy* conditioned pairs (condensates);
+the **mean** `E_cond` is ℓ¹ and can stay flat while a few structured pairs inflate
+`R_3`. The bad prime `p=7937` has `R_3/s³=6.14` (positive excess) yet mean ratio only
+`1.085` — consistent with the excess living in the **tail**, not the mean. So (c′) at
+the mean level is favorable, but the route needs the **tail/max** of `E` over
+conditioned pairs controlled too. **Next test:** the variance / max of `E(ρ)` over
+`Σc=Σc'` at bad primes, and the `κ`-dependence (FJLS is asymptotic in `2κ`).
+
 ## Status
 
 | item | status |
 |---|---|
 | `R_3 = (1/p²)Σ_{t,u}\|G(t,u)\|^{2κ}`, `G` quadratic subgroup sum | **[THEOREM]**, verified exact |
+| sub-lemma (c′) at mean level: conditioning doesn't inflate `E±` | **[MEASURED]** — ratio `≤1.11`, incl. bad prime |
+| (c′) tail/max over conditioned pairs | **[OPEN/UNTESTED]** — the ℓ² risk |
 | `u=0` slice `= E_κ^+(μ_s)/p` (published unconditioned case) | **[CITED]** MRSS/HBK |
 | `R_3/s³ → 6⁻` at prize (`δ_N<0`, sub-annealed) | **[MEASURED]** — favorable |
 | quadratic term gives better cancellation | **REFUTED** — `max\|G\|` larger on `u≠0` |
