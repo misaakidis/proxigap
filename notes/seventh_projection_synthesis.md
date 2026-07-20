@@ -74,3 +74,20 @@ the enumerated char-0 structure.
 | diagonal & condensate measures rational | **[THM, closed forms]** |
 | µ_excess = 0 | **[OPEN — the conjecture]**; finite falsifiability test in progress |
 | entry-level hypothesis; per-prime uniform θ; Sinnott-as-citation | **[REFUTED, on record]** |
+
+## 6. CORRECTION (2026-07-21, post finite test — excess_measure_coefficients.md)
+
+The finite test SURVIVES µ_excess = 0 (single-exponential growth, no super-rational signature,
+recurrence-consistent) but **FALSIFIES the pole assignment 1/8**: the excess measure's dominant
+pole is ≈ 1/4 (the annealed N₃ ≍ n²) — 1/8 belongs to the DIAGONAL, not the gas. Ē_v/8^v → 0
+monotonically; even max-over-sampled-p excess/n³ → 0. §1 restated:
+
+> **(µ_excess = 0, corrected).** Ē(T) is rational with every pole of modulus > 1/8;
+> equivalently 𝔼_𝔭[excess_v] = o(8^v). Measured: dominant pole ≈ 1/4, i.e. averaged excess
+> is ANNEALED-scale — the averaged prize inequality holds with room. The open gap is
+> WORST-CASE over 𝔭 (max_p excess ≤ C·8^v), toward which the measured max also trends to 0
+> relative to n³. Type-A and Type-B components both track 4^v; neither carries a 1/8 pole.
+
+Coordinator's third on-record correction: §1's original pole was inherited from the closure
+calculus's sufficient condition; the truth is strictly stronger on average. The paper should
+state the averaged theorem-candidate at pole 1/4 and the worst-case conjecture separately.
