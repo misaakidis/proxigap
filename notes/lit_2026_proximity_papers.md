@@ -143,3 +143,41 @@ subspace-design + random RS — the MCA-ladder framework anchor). `KKH26` = Kamb
 `2604.09724` (Apr; boundary refutation over prime fields). Yuan–Zhu `2605.07595` (May;
 syndrome-space) and GGSW `2607.08516` (Jul; curve-LCL) are new random-ensemble results;
 register under the MCA/curve track, not the list core. See `notes/objects_md_flags.md`.
+
+## IACR sweep (2026-07-20): the plain-domain cluster, and two confirmed open gaps
+
+A targeted ePrint/arXiv sweep (verified against live titles) maps the current field. The
+**plain deterministic subgroup-domain cluster** (our exact object):
+
+| ref | what | bearing |
+|---|---|---|
+| **2026/782** Krachun–Kazanin–Haböck | **the authoritative disproof** of BCIKS20 near-capacity for RS over prime-field subgroups; explicit line, `2^{Ω(1/η)}` close points, `η=Θ(1/log n)`; new additive-comb lemma on **sums of roots of unity** | = our `KKH26`; Kambiré `2604.09724` is its fleshed-out companion (ONE cluster, not two) |
+| **2025/2055** Ben-Sasson–Carmon–Haböck–Kopparty–Saraf | **updated BCIKS authority**: `O(1)` exceptions at unique-decoding, `O(n)` at Johnson (down from `O(n²)`); NEW negative: beyond Johnson **`Ω(n^{1.99})` exceptions** required for some RS, general `n^τ` tradeoff | the interior exception-count frontier; supersedes original BCIKS20 |
+| **2025/1712** Okamoto | syndrome-space **trichotomy** in rank margin `Δ=t−d`: `Δ=0` no content, `Δ=1` knife-edge (rigidity fails, **needs extra structure**), `Δ≥2` unconditional rigidity under `(r+1)k<m+1` | positive-side; `Δ=1` knife-edge may = our critical density |
+| 2025/2046 Crites–Stewart | disproves CA/MCA/list-decodability up-to-capacity; CA-small-error ⟹ list decoding | negative, capacity-form |
+
+**Most actionable NEW find — a different lever on our exact object:**
+
+> **2026/861** Chai–Fan, *"Action–Orbit FRI Soundness Above the Johnson Radius: a Rigorous
+> `O(1)/|F|` Bound on Plain RS."* Claims an above-Johnson soundness bound for **plain RS**
+> via "action–orbit symmetry on cyclic FRI domains," explicitly **avoiding CA / character
+> sums / list-decoding**, and connecting to **norm non-vanishing in cyclotomic class-field
+> extensions** — i.e. `ℤ[ζ_s]`-norm conditions, *exactly our excess object*
+> (`Res(Φ_s,Q)` / the `(δ_1,δ_2)` ideal). A genuinely different technique from the additive
+> combinatorics of 2026/782, from the same group as the (corpus-audited) `2026/858`
+> threshold-halving. **To be deep-read.**
+
+**Two confirmed open gaps (the sweep found NOTHING — validating our core's novelty):**
+
+1. **FRI fold `x↦x²` ↔ subspace-design property: no paper bridges them.** Folded-RS folding
+   (`m`-ary symbol bundling) is a *different operation* from FRI's binary domain-halving fold,
+   and nothing connects them. **My speculation last turn (`targetE_resultant_and_fold.md` §3)
+   is genuinely novel — a literature gap, not just a corpus gap.**
+2. **Subgroup additive-energy / Vinogradov at `|H|≈√p`: nothing on point.** The nearest is the
+   ad-hoc roots-of-unity lemma inside 2026/782 itself. **Our Layer-2 / `R_3` core is genuinely
+   absent from the literature** — confirming (with lit_sweep19, and now an independent sweep)
+   that it is a real open problem at the frontier, not something already solved we missed.
+
+**Not actionable (recorded so not re-chased):** 2605.07595 (Yuan–Zhu, random — needs the
+randomness `μ_s` lacks); 2601.10047 (Jeronimo–Liu–Rajpal, **withdrawn**, subsumed by GG25);
+2607.08516 (GGSW, curve-track); 2502.14358 / 2604.13431 (exposition / keyword-only).
