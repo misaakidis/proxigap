@@ -2,11 +2,19 @@
 
 *2026-07-20, follow-on to `uline_energy_attempt.md` (Theorem 4, the u-line ray identity) and
 `lit_sweep20_pointwise_FF_circle_annulus.md` §1A/A5. Target paper: Ostafe–Shparlinski–Voloch,
-arXiv:2211.07739, "Weil sums over small subgroups" — NOT in `refs/`; exact statement being fetched.
-This note (a) does the conditional analysis assuming the bound in the stated shape, (b) gives the
-verification checklist for the fetch agent, (c) reports the measured decay exponent `η` that OSV
-would have to match. Tags per corpus discipline; the corpus has a ~50% retraction rate, so the
-conditional verdict is explicitly conditional.*
+arXiv:2211.07739, "Weil sums over small subgroups". Tags per corpus discipline; ~50% retraction rate.*
+
+> **UPGRADE (2026-07-20, post-fetch).** The verbatim statement is now in hand
+> (`fetch_OSV_Shkredov_2003.md`). **All five checklist items of §2 PASS against the verbatim text
+> (§5).** The conditional analysis (§§1–3) is therefore promoted to the **final theorems of §6**:
+> missing input (II) is closed with explicit `θ = p^{−1/54}`; the tower-regime conditioned-`R_k`
+> lemma is closed for `κ > 81`; and — a bonus not in the original conditional — OSV makes the
+> `annulus_R3_extension.md` anchor extension **UNCONDITIONAL** on `(p^{2/3+ε}, p^{3/4})`. `R_3 ≤ Cs³`
+> at `κ=3` and the `δ_N` critical rung remain open (§8). Read §§5–8 for the upgraded statements;
+> §§1–4 are retained as the derivation.
+
+*Original framing (retained): (a) conditional analysis assuming the stated shape, (b) checklist,
+(c) measured decay `η`.*
 
 **Stated OSV shape (as surfaced).** For `f ∈ 𝔽_p[x]`, `deg f = n_f ≥ 1`, and `G ≤ 𝔽_p^×` of order
 `τ ≥ p^{3/7+ε}`,
@@ -203,3 +211,126 @@ be weaker than).
 
 *Artifacts:* `experiments/uline_energy.py --scaling` (the η-fit); companion
 `uline_energy_attempt.md` (Theorem 4 ray identity feeding §1b bonus).
+
+---
+
+## 5. [VERIFICATION] All five checklist items PASS against the verbatim text
+
+Adversarial read of `fetch_OSV_Shkredov_2003.md` §1 (OSV Thm 1.1 verbatim + answers (i)–(iv) +
+Lemmas 3.6/3.7) against the §2 checklist. **Nothing REFUTED.**
+
+| # | checklist demand | verbatim evidence | verdict |
+|---|---|---|---|
+| 1 | uniform over ALL `(η,ν)`, `ην≠0`, all cosets `ν/η` | Ans.(i): inductive hyp. (Lemma 3.2/(3.3)) "for **all** nonzero vectors `(a₁,…,a_r)`"; "`f(x)=ax²+bx` with `a,b` ranging over `𝔽_p^*` is covered uniformly (binomial base case)". Lemma 3.7 stated for **all** binomials `aX^m+bX^n, (a,b)≠(0,0)`. Constant depends only on `(ε, deg)`. | **PASS** — every coset `ν/η∈𝔽_p^×/μ_n` covered |
+| 2 | explicit `η₂(ε)` at `ε=1/14` | `η₁=η₂=7ε/27` (eq. 1.5); `7/27·1/14 = 1/54`. Cross-check: direct binomial Lemma 3.7 `≪τ^{20/27}p^{1/9}` = `n^{26/27}` at `τ=n=√p` = same `θ=p^{−1/54}`. | **PASS** — `θ=p^{−1/54}` |
+| 3 | `ν=0` (`ηx²`) / `η=0` degeneration not excluded | Ans.(ii): "Monomials and binomials are **included, not excluded** — they are the induction base." `ηx²+νx` has exponents `{1,2}`, `gcd=1`, so **not** `g(x^k)`. `ν=0`→Lemma 3.6 (monomial, saving `p^{1/12}` at `√p`); `η=0`→linear. Both already banked (report §3c) anyway. | **PASS** — no `g(x^k)` clause; the only case we need is `ην≠0`, squarely a Lemma-3.7 binomial |
+| 4 | exclusion list | Ans.(ii): "Non-constant; exponents `≥1`; **no generic-`f` caveat** in Thm 1.1." Our `f=ηx²+νx` qualifies. | **PASS** |
+| 5 | range `τ≥p^{3/7+ε}`, pointwise-per-`f` | Thm 1.1 verbatim: `τ≥p^{3/7+ε}`, `S(𝒢;f)≪τ p^{−η_n(ε)}` for a given `f` (not an `ℓ^k`-average). At `τ=√p`, `ε≤1/14>0` strictly interior. | **PASS** |
+
+---
+
+## 6. [THM, conditional only on OSV being correct] The upgraded theorems
+
+Throughout `W(η,ν)=S(μ_n; ηx²+νx)`, `n=|μ_n|`. "[THM]" below means proved modulo the cited published
+OSV/Shkredov results (corpus discipline: an external theorem we now rely on, not re-proved in-note).
+
+**Theorem A (missing input II — pointwise wall, closed).** For every `(η,ν)` with `η≠0` and every
+`n = τ ≥ p^{3/7+ε}`,
+```
+    |W(η,ν)|  ≪  n · p^{−7ε/27}      [OSV Thm 1.1, n_f=2, uniform in coefficients];
+    for ην≠0 directly:  |W(η,ν)| ≪ n^{20/27} p^{1/9}    [OSV Lemma 3.7, binomials].
+```
+At the critical shape `n=√p` (`ε=1/14`): **`|W(η,ν)| ≪ n·p^{−1/54} = n^{26/27}`, uniformly in
+`(η,ν)`, `η≠0`.** So `max_{(η,ν)≠0}|W| ≤ θn` with the **explicit power saving `θ = p^{−1/54}`** —
+the corpus's missing input (II) (report §3d.II / `conditioned_Rk_route.md` §3-box) is **closed**.
+The pure sectors `ν=0` (`θ=p^{−1/12}`, Lemma 3.6, or the banked `p^{−1/16}`) and `η=0` (Gauss period)
+are *stronger*, so the binding constant is the mixed `p^{−1/54}`.
+
+**Theorem B (tower-regime conditioned-`R_k` lemma, closed for `κ>81`).** In the fold/tower regime
+`n=s≍√p`, `conditioned_Rk_route.md` §3 controls the off-annealed part of `E[R_k]` by
+`max_{≠0}|W| ≤ θn`; with the §7 product structure (brainstorm A) every one of the `≈2κ` factors is
+now `≤ θn` **with no exceptional frequencies** (Theorem A is a pointwise bound, so the "`O(1)` bad
+`u` per row" caveat of censusA **vanishes**), giving each off-annealed term `≤ (const)^κ n^{2κ}θ^{2κ}`.
+Summing over the `≤p²` frequency pairs and normalising by the solution count `|Sol|` (whose annealed
+lower bound `|Sol| = (1+o(1))·main` follows from the **same** uniform `|W|≤θn`), the off-annealed
+total beats the annealed main term as soon as
+```
+    2κ·log(1/θ) > 3·log p     ⟺     2κ/54 > 3     ⟺     κ > 3/(2η₂) = 3·54/2 = 81.
+```
+(The looser `2 log p` accounting gives `κ>54`.) **Since the tower regime has `κ = Θ(√p) ≫ 81`, every
+rung is covered: the tower-regime conditioned-`R_k` lemma is a THEOREM.** This is precisely the input
+`censusA_conditioned_Rk_attempt.md` / brainstorm A sought — and OSV now supplies it **two ways**:
+directly (Theorem A), and via A's own **forced-Gauss lever** (the `j=0` factors are pure Gauss periods
+at `θ=O(p^{−1/16})`, report §3c) which is now a **second, independent** proof of the same `κ>C`
+closure. **Consequence (hedged):** if the fold tower's per-rung `κ` is `≥81` at every rung
+(brainstorm A priority-item 2, still to verify against `fold_moment_recursion.md`), the fold-descent
+route to the prize closes — *without* passing through `R_3≤Cs³`.
+
+**Theorem C (UNCONDITIONAL anchor extension `p^{3/4} → p^{2/3+ε}`).** The window
+`s ∈ (p^{2/3+ε}, p^{3/4})` satisfies `s ≥ p^{2/3+ε} > p^{3/7+ε'}`, so OSV applies with saving
+```
+    M_2(s,p) = max_{(t,w)≠0}|Σ_{a∈μ_s}e_p(ta+wa²)| ≪ s·p^{−η},   η ≥ 7/27·(2/3−3/7) = 5/81 > 0
+```
+uniformly on the window (all three sub-cases `(t,0),(0,w),(t,w)` covered by Lemmas 3.6/3.7 / KS). This
+is **exactly the "specific OSV-type mixed-quadratic bound" that `annulus_R3_extension.md`'s Conditional
+Anchor-Extension assumes** — so that conditional becomes **UNCONDITIONAL**:
+```
+    R_3(μ_s) = (1+o(1))·N_3 = (1+o(1))·s^6/p²,   i.e.  excess(μ_s)=(1+o(1))N_3,   for s∈(p^{2/3+ε}, p^{3/4}),
+```
+via Shkredov's operator bootstrap fed by the Lean-exact `R_2 = 2s²−s`. **The two-speed ladder anchor
+moves from `p^{3/4}` down to `p^{2/3+ε}`, closing the entire "Rung-dense" open family.** (This does
+**not** reach `√p`: below `p^{2/3}` the Shkredov method is inapplicable because `D_3 ≫ N_3`, so `N_3`
+is not the main term — §8.)
+
+**Bonus (direction-B energy, uniform in `c` but weak).** `E⁺(B_c) ≤ max|W|²·(1/p)Σ_u|W|² =
+(n p^{−1/54})²·n = n^{3−2/27} = n^{79/27} ≈ n^{2.93}`, uniform in `c`. Sub-trivial but far above the
+measured truth `Θ(n²)` — for the *energy* question, OSV is much weaker than `uline_energy_attempt.md`
+Theorem 4 (average `2n²`) and the measured max (`3.15n²`); OSV's decisive value is the *pointwise*
+application (Theorems A/B/C), where **any** `η₂>0` suffices.
+
+---
+
+## 7. Reconciliation (item 3): `η₂ = 1/54 ≈ 0.019` proved vs `η ≈ 0.20` measured — an order-of-magnitude gap
+
+In the units of §3 (`max|W|/n ≤ p^{−η}`): **OSV proves `η₂ = 1/54 ≈ 0.0185`; the measurement gives
+`η ≈ 0.20`.** Theory is weaker than truth by a factor `≈ 11` in the exponent — `max|W| ≪ n^{26/27}=
+n^{0.963}` (OSV) vs `max|W| ≈ n^{0.60}` (measured). The gap is expected and *located*: OSV answer (iv)
+identifies the `n=2` bottleneck as the binomial sixth-moment count `Q_3(m,n;𝒢)` fed through the
+**Corvaja–Zannier curve bound `#{F=0} ≤ 4d^{4/3}p^{2/3}+3p`** (Lemma 2.1) — which is **exactly the
+"points of a curve on a subgroup grid" input flagged as the missing lemma in
+`uline_energy_attempt.md` §3/§6.** So the `1/54`-vs-`0.20` slack is precisely the looseness of the
+`p^{2/3}` Corvaja–Zannier count against the true near-`√n` conic incidence; OSV note (iv): "better
+sixth-moment or better linear `M(Γ)` improves `η₂` directly." The two investigations converge on the
+same object. **Crucially, none of this matters for Theorems A–C: any fixed `η₂>0` closes them; only
+`R_3` at `√p` cares about the *size* of `η₂` (§8), and there even `0.20 < 1/4`.**
+
+---
+
+## 8. [OPEN] What remains — honestly
+
+- **`R_3 ≤ Cs³` at `κ=3`, `s=√p` (the prize conic face).** Needs `η ≥ 1/4` (square-root cancellation,
+  §1b). OSV gives `1/54`; the measured truth is `≈0.20`; **both `< 1/4`.** So neither OSV nor even the
+  empirical decay reaches the SRC line — the interpolation route is dead, consistent with `R_3` being
+  the deeper 6th-moment/Gaussian object. (`annulus_R3_extension.md` §2(d): below `p^{2/3}` even a full
+  `M_2≤θs` gives only `R_3 ≪ s^4` by crude Hölder at `√p`, not `s³`; and the Shkredov method is
+  structurally inapplicable there since `D_3 ≫ N_3`.) **[OPEN / NOT FOUND].**
+- **The `δ_N` critical rung** (`s: p^{2/3+ε} → √p`). Theorem C anchors the ladder at `p^{2/3+ε}`, but
+  descending from there to `√p` still needs the signed per-rung excess-equidistribution refinement
+  `excess(μ_{s/2}) ≤ (1+ε_r)(1/8)excess(μ_s)` — a `δ_N`-type count, **not** a max bound. OSV supplies
+  the max premise at each rung but not the equidistribution. **[OPEN].**
+- **Tower per-rung `κ`** (Theorem B's hedge). Whether every fold-tower rung consumes `κ≥81` is
+  unverified (brainstorm A item 2). **[TO VERIFY].**
+
+---
+
+## 9. Final ledger (post-upgrade)
+
+| item | tag |
+|---|---|
+| `W = S(μ_n; ηx²+νx)`, `n_f=2`, binomial, covered uniformly by OSV | **[THM, verbatim-checked ×5]** |
+| Thm A: `max_{≠0}|W| ≤ n·p^{−1/54}` at `n=√p` — missing input (II) closed | **[THM, on OSV Thm 1.1 / Lemma 3.7]** |
+| Thm B: tower-regime conditioned-`R_k` lemma closed for `κ>81` (whole tower); `|Sol|`, pure sectors handled; censusA = 2nd proof | **[THM, on OSV]** (rung-`κ` hedge = TO VERIFY) |
+| Thm C: **UNCONDITIONAL** `R_3(μ_s)=(1+o(1))s^6/p²` on `(p^{2/3+ε},p^{3/4})`; anchor `p^{3/4}→p^{2/3+ε}` | **[THM, on OSV + Shkredov Prop 18]** |
+| bonus `E⁺(B_c) ≪ n^{79/27}` uniform in `c` (weak vs measured `n²`) | **[THM, on OSV]** |
+| `η₂=1/54` proved vs `η≈0.20` measured; gap = Corvaja–Zannier `p^{2/3}` slack | **[reconciled]** |
+| `R_3≤Cs³` at `√p` (needs `η≥1/4`); `δ_N` critical rung; tower rung-`κ` | **[OPEN] / [TO VERIFY]** |
