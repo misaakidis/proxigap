@@ -114,10 +114,18 @@ Both faces stall on the **subgroup structure at critical density**, and it is th
 | face | tool | how the subgroup blocks it |
 |---|---|---|
 | additive | Stepanov / Corvaja–Zannier | density-blind: ceils at `s^{2/3}` (`→ s^{11/3}`) |
-| AG / monodromy | FKM Prop. 1.1 | `H^2_c ≠ 0` in tier 2 (`j_1/j_2∈μ_s`): the subgroup symmetry is a trivial quotient |
+| AG / monodromy (twist route) | FKM Prop. 1.1 + GKR | Layer 1 **clean** (A0(5)); only the **coset mixing** is open — *not* tier-2 |
 
-The full-group analogue (`\sum_{r∈𝔽_p^×}`) obeys both bounds sharply; **the subgroup is
-the culprit on both sides**. That is the precise content of "Layer 2 is hard": the
+*(**Correction, `tier2_trace_through_NP.md`:** an earlier version of this row said the
+AG face suffers `H^2_c≠0` in "tier 2". That was the **conditioned / `W(η,·)` route**, a
+different sheaf family; the **twist route** that defines `NP` has `⟨T_j,T_{j'}⟩ =
+p^{3/2}` uniformly — no tier-2 — and the conditioned route's tier-2 cancels in
+aggregate anyway. Layer 2 has **no independent tier-2 wall** on either face; its sole
+open content is the coset mixing.)*
+
+The full-group analogue (`\sum_{r∈𝔽_p^×}`) obeys the additive bound sharply; **the
+subgroup is the culprit on both sides — through the density (additive) and the coset
+mixing (AG), which are the same statement**. That is the precise content of "Layer 2 is hard": the
 multiplicative subgroup, at index `d ≈ √p`, is exactly rigid enough to defeat the
 generic tool (Stepanov / FKM) yet — measured — still additively/monodromically generic
 (`max N=O(1)`, phases equidistribute). Layer 2 is the statement that *this genericity
