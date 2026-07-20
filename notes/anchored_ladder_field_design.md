@@ -240,8 +240,20 @@ residual is the uniform-in-`k` kernel (`core_object` rung 5, OPEN).**
 
 ## JOB 4 — what remains open, exact quantitative form
 
+> **UPDATE (2026-07-20, `annulus_R3_extension.md`).** Rung-dense below may be
+> *eliminated*: Shkredov's `E_3` operator method (FFA 30, 2014) covers the additive
+> sixth moment down to `p^{2/3}`, and transfers structurally to `R_3` with the exact
+> input `R_2=2s²−s` (Lean) — modulo ONE checkable lemma, a mixed-quadratic pointwise
+> bound `max_{(t,w)≠0}|Σ_{a∈μ_s}e_p(ta+wa²)| ≪ s·p^{−η}` on `(p^{2/3+ε},p^{3/4})` (OSV
+> τ≥p^{3/7+ε} is a candidate). If it holds, the anchor moves `p^{3/4}→p^{2/3+ε}`, and
+> the SINGLE uniform `(1/8)`-rung then reaches `R_3(√p) ≤ C_ε s^{3+6ε}` — the two-speed
+> split dissolves and only Rung-critical remains. See that note for the budget and the
+> updated field table (`2^{21}–2^{23}` deployed bands become conditionally provable;
+> Goldilocks still gains nothing).
+
 The prize (`R_3(μ_s) ≤ Cs³` at `s≈√p`) is NOT closed by direction C. The anchored
-ladder reduces it to **two open rung families across the annulus** `(p^{1/2},p^{3/4})`:
+ladder reduces it to **two open rung families across the annulus** `(p^{1/2},p^{3/4})`
+(the first now potentially closed by the extension above):
 
 > **(Rung-dense) [OPEN].** Continue B2_weak's `R_3=(1+o(1))(D_3+N_3)` (i.e.
 > `excess=(1+o(1))N_3`) from `s≥p^{3/4}` down through `s∈[p^{2/3},p^{3/4}]` — the
