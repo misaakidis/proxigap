@@ -1,4 +1,24 @@
-# The crude total bound for Target E: closes most of the gap, short by `n^{1/3}`
+# The crude total bound for Target E — ~~short by `n^{1/3}`~~ REFUTED
+
+> **THE `n^{1/3}` EXPONENT IN THIS NOTE IS REFUTED.** Read
+> `notes/targetE_gap_is_logarithmic.md` (`e7f2af2`, `3c6e3ae`) and the derivation
+> in `b888195`/`8c999c6` instead. Summary of what happened to each claim:
+>
+> | claim here | fate |
+> |---|---|
+> | `C ≍ n^{1/3}` on the critical line | **REFUTED.** `1/3` was the *endpoint* slope `16→128`, dominated by the steep first segment. Local slopes run `0.485, 0.238, 0.262, 0.220, 0.102` — decelerating; at `n = 512` the slope is `0.102`, a third of what `n^{1/3}` demands |
+> | excluding `p = 65537` as a Fermat prime | **SOUND** ✓ — at `n = 256` the five nearest primes give `2.649 (65537), 5.128, 4.968, 4.577, 5.435`, so it really is anomalously low |
+> | "the remaining gap is `n^{1/3}`, not `n`" | **wrong size, right direction** — the gap is at most logarithmic, and `b888195` derives that `C` is **bounded** |
+> | the route is non-circular | **false** — `C` bounded `⟺ R_3 = O(n³) ⟺` Target E itself, as I concluded independently in `a7c1d88` |
+>
+> **My own caveat named the failure and I did not act on it**: *"the exponent
+> `1/3` is fitted over four `n` values and should be confirmed at `n = 256, 512`
+> on non-Fermat primes."* Someone else ran `n = 256, 512`. Flagging a limitation
+> is not the same as testing it.
+>
+> **What survives**: the identity `∑_{Sol}S = R_κ(2,μ_n)` (independently
+> re-confirmed in `b888195`), and the observation that the crude bound needs no
+> diagonal subtraction. The *quantitative* conclusions below do not.
 
 *2026-07-20. Following `targetE_is_deltaN.md` — Target E needs `√p` less than
 `δ_N`, so a crude bound might do. Tested the crudest one. **It does not close,
