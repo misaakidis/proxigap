@@ -27,6 +27,15 @@ nothing ships silently un-drafted.
 ## Build
 
 ```
+./mkscript              # build main.pdf
+./mkscript clean        # remove generated files, keep main.pdf
+./mkscript distclean    # remove generated files and main.pdf
+```
+
+`mkscript` runs the sequence below directly; run it by hand if you need to see or debug an
+individual pass:
+
+```
 pdflatex main && biber main && pdflatex main && pdflatex main
 ```
 
