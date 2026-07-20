@@ -155,6 +155,42 @@ Notes that matter for reading these:
 - Non-vacuity of `converse` checked by instantiation at `s = 4`, `M = {1,−1}`,
   `ζ = i` (`experiments/converse_lean_nonvacuity.lean`) — the hypotheses are
   satisfiable and the conclusion is not trivially true.
+
+## E′. Char-0 excess vacuity on the 2-power (prize) domain (2026-07-21)
+
+The `κ = 3` counterpart of the condensate, one level up: not the fiber over `0`,
+but the **whole off-diagonal excess** of the fixed 4-fold
+`V = {∑a_i = ∑b_i, ∑a_i² = ∑b_i²} ⊂ 𝔾_m^6`. `notes/thmL_N0_computation.md`
+established computationally that V has **no isolated torsion points** and that its
+only non-diagonal torsion locus is the ζ₃-triple coset (needs `3 ∣ n`); hence on
+`n = 2^v` the char-0 excess is **exactly 0**. That 2-power vacuity is now
+machine-checked.
+
+| Object | Lean (`Proxigap/…`) | Status |
+|---|---|---|
+| **char-0 excess of V vanishes on 2-power domains** (two size-3 root-of-unity multisets with equal `∑ζ^{a_i}` and `∑ζ^{2a_i}` are equal) | `CharZeroVacuity.char0_excess_vanishes` | **[LEAN]** isolated, `0 sorry`, standard 3 axioms |
+
+**Statement (as formalized).** For `ζ` a primitive `2^(v+2)`-th root of unity in a
+`CharZero` field and multiplicity vectors `cA, cB : ℕ → ℤ` that are nonnegative,
+supported on `range (2^(v+2))`, of total mass `3`, and satisfy
+`∑ₖ cA_k ζ^k = ∑ₖ cB_k ζ^k` **and** `∑ₖ cA_k ζ^{2k} = ∑ₖ cB_k ζ^{2k}`, one has
+`∀ k, cA k = cB k`. I.e. the only way two triples of `2`-power roots of unity share
+their first two power sums is to be the same multiset — the excess is empty.
+
+- **Proof (no Conway–Jones, as the note predicted).** The multiplicity difference
+  `d = cA − cB` gives two vanishing sums; `ConverseBase.vanishing_iff` applied to the
+  linear sum forces period `2^{v+1}`, and applied to the squared sum (frequencies in
+  `μ_{2^{v+1}}` via `ζ ↦ ζ²`, primitive `2^{v+1}`-th root) forces period `2^v`. So `d`
+  is constant on the 4-orbits `{r, r+2^v, r+2·2^v, r+3·2^v}`, and per orbit
+  `4·d_r = (∑cA over orbit) − (∑cB over orbit) ∈ [−3, 3]` ⇒ `d_r = 0`. Reuses only the
+  banked 2-power lemma `Converse.vanishing_iff`; the `ζ²`-primitivity is `IsPrimitiveRoot.pow`.
+- **Scope / honesty.** This is the `κ=3` / triple case, and the **char-0** statement — it
+  says every mod-`p` excess at `n=2^v` is a genuine `𝔭`-adic accident (both forms nonzero
+  in `ℤ[ζ_n]`, both `≡0 mod 𝔭`), not a char-0 solution reduced. It does **not** bound the
+  mod-`p` excess (the open `R_3 ≤ Cs³` face); it removes the char-0 contamination, matching
+  `targetE_excess_classes.md`'s measured mod-`p` classes (verified accidents, e.g.
+  `n=16,p=257`). General `κ` and general (non-2-power) `n` would need the full
+  Conway–Jones `R₂,R₃` classification (`thmL_N0_computation.md` §4).
 - **This does not touch (K).** It pins the *condensate*; at `w = Θ(s)` the
   condensate is `O(1)` and the open question is entirely the gas. See
   `condensate_findings.md` §4–5 for why that reduction is circular to test by
