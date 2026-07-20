@@ -158,3 +158,26 @@ Two readings, both relevant:
   1/8 critical; critical rung is signed-cancellation, not per-twist smallness. Field candidates
   3·2^30+1, 3·2^36+1, 9·2^33+1; Goldilocks anchor-less.
 - Round 2 in flight: B on OSV 2211.07739 (may BE missing input II), C on Shkredov-annulus → R_3.
+
+## 9. Endgame consolidation (rounds 2–4 + coordinator contributions)
+
+**Coordinator's own findings this session** (beyond the report/brainstorm): the exact Parseval
+chain `Σ_adm F̃ = d⁵Σ_{m,t}|P_m|⁶` and Gram-kernel identities (report §3a); the twisted-dilation
+invariance `(η,ν)→(ηh²,νh)` and orbit invariant `u=ν²/η` reducing the mixed sector to
+`Σ_r e_p(u·r(r+1))` (→ direction B); the bad-frequency census idea (REFUTED by agent A as
+stated; replaced by the forced-Gauss/BGK lever — retraction recorded); the "signed rung =
+half-period lag autocorrelation of the F-array" reformulation (→ `signed_rung_lag_correlation.md`,
+exact, verified); the torsion reformulation `R₃ = #(V ∩ tors_n)` + candidate Thm L
+(→ `prize_face_torsion_attempt.md`, banked via sweep #23).
+
+**Final state after rounds 2–4:** OSV verified coefficient-uniform ⟹ missing input (II) CLOSED
+(θ=p^{−1/54}); tower conditioned-R_k closed at w=2 everywhere (BGK), w=4 on [p^{3/7},√p];
+tower RETRACTION: high-w bulk is a degree gap OSV cannot cross; annulus anchor UNCONDITIONAL
+(R₃=(1+o(1))N₃ on (p^{2/3+ε},p^{3/4})); η≥1/4 doubly infeasible (ceilings 1/16, 1/8; truth
+η≈0.20); κ=3 face not symmetry-protected (no Δ-flipping involution); tilt circular at R₃
+(needs R₄); Thm L: char-0 excess = 0 for n > N₀ absolute [bankable, Aliev–Smyth]; residual =
+mod-p two-form GCD, [NOT FOUND], with Silverman's char-p large-GCD as negative transfer
+evidence. Field design: provable-domain candidates 3·2^30+1, 3·2^36+1, 9·2^33+1; Goldilocks
+anchor-less. Sweeps #20–23 committed. The single open core, five projections: pointwise (dead),
+ℓ² (≡triangle), signed (⅛-rung / (P,Q) joint phase), lag (6-point lag-Parseval), GCD (mod-p
+two-form). All equivalent faces of 6th-order joint Gaussianity at the Fourier fixed point.
