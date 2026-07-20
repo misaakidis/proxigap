@@ -26,6 +26,7 @@ as a Fermat prime "breaking the trend".
 | 64 | 3.556 | 0.238 |
 | 128 | 4.264 | 0.262 |
 | 256 | 4.968 | 0.220 |
+| **512** | **5.332** | **0.102** |
 
 (Restricting to the **3** nearest primes per `n`, matching `dfe642e`'s protocol,
 gives medians `2.154, 3.014, 3.715, 4.264, 4.968` and slopes
@@ -47,12 +48,24 @@ successive increments `C(2n) − C(n)` **grow** geometrically (by `2^α`); for
 `C ~ log n` they are **constant**.
 
 ```
-measured increments : 0.860, 0.542, 0.708, 0.703    (flat)
-n^{1/3} would give  : 0.560, 0.705, 0.889, 1.120    (growing)
+measured increments : 0.860, 0.542, 0.708, 0.703, 0.364   (flat, then FALLING)
+n^{1/3} would give  : 0.560, 0.705, 0.889, 1.120, 1.412   (growing)
 ```
 
 The measured increments do not grow. This separates the two hypotheses in a way
 the endpoint fit cannot.
+
+**The `n = 512` point settles it.** Three primes (262657, 260609, 265729; spread
+3%) give median `C = 5.332`, an increment of **0.364** over `n=256` — against
+`≈0.70` predicted by the log model and `≈1.40` by `n^{1/3}`. The local log-log
+slope there is **0.102**, versus the constant `0.333` a power law `n^{1/3}`
+requires. `n^{1/3}` is refuted by a factor of ~4 on the increment.
+
+Moreover the top increment is *half* the log model's, so growth at the top is
+**slower than logarithmic** — consistent with `C` saturating to a constant. If
+`C` is in fact bounded, the crude route closes Target E outright. One decelerating
+increment is not proof of saturation (an `n=1024` point would separate "bounded"
+from "log"), but the direction is unambiguous.
 
 **4. The log model fits to ~3% everywhere.** `C = −0.535 + 0.688·log₂ n` predicts
 `(2.22, 2.90, 3.59, 4.28, 4.97)` against actual `(2.15, 3.01, 3.56, 4.26, 4.97)` —
@@ -67,7 +80,8 @@ crude bound  =  O(log n / n),   NOT  O(n^{-2/3}).
 Target E needs  O(1/n).
 ```
 
-> **The crude route is short by a LOGARITHM, not by `n^{1/3}`.**
+> **The crude route is short by at most a LOGARITHM — and possibly by nothing —
+> not by `n^{1/3}`.**
 
 That is a materially different position. `n^{1/3}` is a genuine power-law deficit
 that no bookkeeping removes; a single logarithm is the kind of loss that a dyadic
@@ -76,11 +90,9 @@ diagonal instead of dropping all of it), can plausibly absorb.
 
 ## Honest caveats
 
-- **Range.** Four doublings (`16 → 256`). Over that span `n^{0.22}` and `log n` are
-  not separable by endpoints alone — the *increments* test is what separates them,
-  and it favours `log`. A further doubling (`n = 512`) would settle it; the
-  increment for `256→512` should be `≈ 0.70` under the log model and `≈ 1.4` under
-  `n^{1/3}`.
+- **Range.** Five doublings (`16 → 512`). The `256→512` increment (0.364) refutes
+  `n^{1/3}` (1.412) decisively and undershoots the log model (0.70), but
+  separating "bounded" from "`log n`" needs `n = 1024`.
 - **Spread is real.** At `n=64` the five primes span `1.967 – 4.224`. Medians over
   the ≥3 primes nearest `n²` are the right statistic, and points far off the
   critical line must not be mixed in (the low `n=64` outlier `p=3457` sits at
