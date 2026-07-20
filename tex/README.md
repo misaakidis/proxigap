@@ -27,12 +27,12 @@ nothing ships silently un-drafted.
 ## Build
 
 ```
-./mkscript              # build main.pdf
-./mkscript clean        # remove generated files, keep main.pdf
-./mkscript distclean    # remove generated files and main.pdf
+./build.sh              # build main.pdf
+./build.sh clean        # remove generated files, keep main.pdf
+./build.sh distclean    # remove generated files and main.pdf
 ```
 
-`mkscript` runs the sequence below directly; run it by hand if you need to see or debug an
+`build.sh` runs the sequence below directly; run it by hand if you need to see or debug an
 individual pass:
 
 ```

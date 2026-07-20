@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# tex/mkscript — build the paper. See tex/README.md for the environment quirks this
+# tex/build.sh — build the paper. See tex/README.md for the environment quirks this
 # sequence works around (no bibtex, no amsthm/mathtools/cleveref, no metafont).
 #
 # Usage:
-#   ./mkscript            build main.pdf (pdflatex, biber, pdflatex x2)
-#   ./mkscript clean       remove generated files (keeps main.pdf)
-#   ./mkscript distclean   remove generated files AND main.pdf
+#   ./build.sh            build main.pdf (pdflatex, biber, pdflatex x2)
+#   ./build.sh clean       remove generated files (keeps main.pdf)
+#   ./build.sh distclean   remove generated files AND main.pdf
 set -euo pipefail
 cd "$(dirname "$0")"
 
