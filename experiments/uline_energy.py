@@ -206,6 +206,29 @@ def ceiling():
         print(f"{n:>5} {p:>8} {mw/n:>7.4f} {R3/n**3:>7.2f} {a3:>7.4f} {R4/n**4:>7.2f} {a4:>7.4f} {str(ok):>10}")
     print("k=3 amp>1 (trivial, capped by D_3=6n^3); k=4 amp->p^{-1/16} (ceiling, D_4=24n^4)")
 
+def tail():
+    """levelset_tail_attack.md: empirical tail of X=|P(t,u)|^2/s over the full grid vs the
+    complex-Gaussian model Pr(X>=x)=e^-x, and moments M_k/(k! s^k) (=1 iff Gaussian)."""
+    for v in [5, 6, 7]:
+        p, n, m = find_crit_prime(v); s = n
+        S = np.array(subgroup(p, n)[0], dtype=np.int64); sq = (S*S) % p
+        w = np.exp(2j*np.pi*np.arange(p)/p)
+        Mk = np.zeros(7); xs = np.array([0.5, 1, 2, 3, 4, 5, 6, 8, 10, 15]); cnt = np.zeros(len(xs))
+        for u in range(p):
+            g = np.zeros(p, dtype=complex); g[S] = w[(u*sq) % p]
+            P2 = np.abs(np.fft.fft(g))**2
+            for k in range(1, 7): Mk[k] += np.sum(P2**k)
+            X = P2/s
+            for i, x in enumerate(xs): cnt[i] += np.count_nonzero(X >= x)
+        Mk /= p*p
+        print(f"\n--- p={p} s={n} (p/s^2={p/n**2:.3f}) ---")
+        print("  M_k/(k! s^k) k=1..6:", ' '.join(f'{Mk[k]/(math.factorial(k)*s**k):.3f}' for k in range(1, 7)),
+              f" R_3/s^3={Mk[3]/s**3:.2f}(G6) R_4/s^4={Mk[4]/s**4:.1f}(G24)")
+        print(f"  {'x':>5} {'Pr(X>=x)':>10} {'e^-x':>9} {'ratio':>6}")
+        for i, x in enumerate(xs):
+            pr = cnt[i]/(p*p)
+            if pr > 0: print(f"  {x:>5.1f} {pr:>10.3e} {math.exp(-x):>9.2e} {pr/math.exp(-x):>6.2f}")
+
 def identity_check():
     """Verify Theorem 4 (uline_energy_attempt.md): Sum_{c!=0} E+(B_c) = p(2n^2-n)+n^4-E+(mu)-E+(sq)."""
     def Ep(f, p): return int(round(float(np.sum(np.abs(np.fft.fft(f))**4))/p))
@@ -224,6 +247,7 @@ if __name__ == "__main__":
     ap.add_argument("--scaling", action="store_true", help="decay-exponent eta fit (OSV truth)")
     ap.add_argument("--identity", action="store_true", help="verify Theorem-4 ray identity")
     ap.add_argument("--ceiling", action="store_true", help="amplification ceiling (eta_k, k=3,4)")
+    ap.add_argument("--tail", action="store_true", help="empirical level-set tail of |P|^2/s")
     ap.add_argument("--seed", type=int, default=1)
     args = ap.parse_args()
     if args.scaling:
@@ -232,6 +256,8 @@ if __name__ == "__main__":
         identity_check(); sys.exit(0)
     if args.ceiling:
         ceiling(); sys.exit(0)
+    if getattr(args, "tail", False):
+        tail(); sys.exit(0)
     # (p, n, #cosets to sample)
     battery = [
         (1249, 32, 4),      # n=32, sqrt(p)=35.3   near-critical (slightly sub)
