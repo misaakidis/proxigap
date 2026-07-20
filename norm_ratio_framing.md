@@ -73,3 +73,60 @@ Two readings:
 **Next check.** Impose the `Σa²` constraint and re-measure the coset split; if the
 `ζ`-coset stays `≤ 1` under the constraint, the norm framing reduces Target E to
 bounding the `μ_{s/2}`-coset concentration away from the primitive coset.
+
+
+## Part II — under the `Σa²` constraint (the actual Target E object)
+
+The check promised above, now done (`experiments/norm_ratio_with_Q.py`). Pairs of
+triples `(T,T')` from `μ_n` with `q(T)=q(T')`, decomposed by `4b773f4`:
+`α = 0 ⟺` (`α₁=0` and `α₀=0`) [structural] or (`α₁≠0` and ratio `= ζ`) [accident].
+
+**Validation.** `R_3 = structural + accident` reproduces the known values exactly,
+and in *every* case the structural part is **exactly `D_3`**: 22336 (n=16), 187520
+(n=32), 1536256 (n=64). The char-0 part is precisely the diagonal.
+
+| p | n | n/√p | accidents | `R[ζ]`/annealed | `ζ`-coset | `μ_{n/2}`-coset |
+|--:|--:|--:|--:|--:|--:|--:|
+| 97 | 16 | 1.62 | 1440 | 0.515 | 0.540 | 4.48 |
+| 113 | 16 | 1.51 | 0 | 0.000 | 0.000 | 5.68 |
+| 193 | 16 | 1.15 | 0 | 0.000 | 0.000 | 9.69 |
+| 257 | 16 | 1.00 | 144 | 0.154 | 0.154 | 12.91 |
+| 337 | 16 | 0.87 | 576 | 0.806 | 0.806 | 16.93 |
+| 401 | 16 | 0.80 | 0 | 0.000 | 0.000 | 20.14 |
+| 577 | 16 | 0.67 | 0 | 0.000 | 0.000 | 28.98 |
+| 929 | 32 | 1.05 | 0 | 0.000 | 0.470 | 16.91 |
+| 1153 | 32 | 0.94 | 0 | 0.000 | 0.065 | 23.79 |
+
+**`R[ζ] ≤ annealed` in every case** (max 0.806, zero in six of nine) — Target E's
+requirement, never approached. Accidents are *sporadic and arithmetic*: present at
+`p = 97, 257, 337`, absent at `113, 193, 401, 577`. The apparent "growth" of the
+`ζ`-coset noted from two points in Part I (0.065 → 0.331) is **not a trend** — across
+this wider sample the value bounces without monotonicity.
+
+**The concentration is explained.** The `μ_{n/2}`-coset value grows `∝ p` (4.48 → 28.98
+as `p: 97 → 577` at fixed `n`, a 6.5× rise for a 5.9× rise in `p`): that coset carries a
+`p`-independent *structural* population while the annealed mean scales as `1/p`. It is
+disjoint from the accident locus.
+
+### Scope correction to Part I's lemma
+
+**The coset-constancy lemma does *not* survive the `Σa²` constraint.** Scaling by
+`u ∈ μ_{n/2}` multiplies `q` by `u²`, so it does not preserve the `Q`-buckets, and the
+invariance argument breaks. The data confirms it: at `n=32`, `R[ζ]=0` while the
+`ζ`-coset average is `0.470` / `0.065` — non-constant. Part I's lemma is therefore
+valid only for the *unconstrained* model.
+
+### What replaces it [DERIVED + VERIFIED exactly]
+
+Under `Q` there is a different symmetry. Scaling every element by `ζ` preserves the
+constraint pairing and *swaps parities*, giving `α₀' = ζ²α₁`, `α₁' = α₀`, hence
+
+> `R[r] = R[ζ²/r]`,  an involution of the ratio line — **with `ζ` as a fixed point**
+> (`ζ²/ζ = ζ`).
+
+Verified exactly: **0 violations out of `p−1`** at `(257,16)`, `(337,16)`, `(1153,32)`.
+
+This is the sharper structural statement. The accident value `ζ` is not a generic
+point of a coset — it is a **fixed point of the symmetry acting on the ratio line**,
+which is a far more rigid position, and the measured mass there is `≤` annealed with
+no trend in any direction.
