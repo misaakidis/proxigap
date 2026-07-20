@@ -189,6 +189,66 @@ energy is the provable side, the pointwise bound remains missing input (II).
 
 ---
 
+## 5b. [THM, exact & unconditional] The u-line is a ray-slice; its average over `c` is forced
+
+*(Session continuation — the most productive lead. It gives the first unconditional handle and
+explains the measured constant.)*
+
+Note `𝒲_c(u) = Σ_r e_p(u r² + uc r) = W(u, uc)`: **the u-line is exactly the ray
+`{(η,ν) = (u,uc) : u∈𝔽_p}` of slope `c` in the 2-D twist plane.** Hence `E⁺(B_c)` is one *ray-slice*
+of the 2-D fourth moment `Σ_{η,ν}|W(η,ν)|⁴`, whose total is exactly the Sidon value:
+```
+    Σ_{(η,ν)∈𝔽_p²} |W(η,ν)|⁴ = p²·#{(r₁,r₂,r₃,r₄)∈μ_n⁴ : r₁+r₂=r₃+r₄ AND r₁²+r₂²=r₃²+r₄²}
+                             = p²·#{{r₁,r₂}={r₃,r₄}} = p²(2n²−n).     [exact-verified: 130816 at n=256]
+```
+Partitioning `𝔽_p²∖{0}` into lines through the origin and separating the two axes (`ν=0` ↔ pure
+quadratic sum over `{r²}`; `η=0` ↔ pure additive sum over `μ_n`) gives, exactly:
+
+**Theorem 4 (fourth-moment ray identity).**
+```
+    Σ_{c≠0} E⁺(B_c)  =  p(2n²−n) + n⁴ − E⁺(μ_n) − E⁺(μ_n²),
+```
+where `E⁺(μ_n)` is the additive energy of the subgroup and `E⁺(μ_n²)` that of its set of squares
+`{r²:r∈μ_n}`. **Verified to the integer** (`experiments/uline_energy.py` identity check):
+`p=1249,n=32`: both sides `3551296`; `p=7681,n=64`: both sides `79147136`.
+
+**Corollary 4a (average is O(n²), unconditional).** Dividing by the `p−1` nonzero slopes,
+```
+    avg_{c≠0} E⁺(B_c) = 2n² + n⁴/p − (E⁺(μ_n)+E⁺(μ_n²))/(p−1)  =  (2 + n²/p)·n² − O(E⁺(μ_n)/p).
+```
+Since `E⁺(μ_n), E⁺(μ_n²) ≤ n³` trivially (or `≪ n^{49/20}` by MRSS), the correction is `O(n)` at
+`n≍√p`. **At critical density `n=√p` this is `(3+o(1))·n²` — the measured constant `3` is now
+explained: `3 = 2` (Sidon diagonal) `+ 1` (the `n⁴/p` "wrap-around"/mean-square term, exactly `n²`
+when `p=n²`).** So `E⁺(B_c) = O(n²)` holds *on average over the coset direction* with an **explicit,
+unconditional** constant. Measured `avg_c E⁺(B_c)/n²`: `2.78` (p=1249, vs `2+n²/p=2.82`),
+`2.52` (p=7681, vs `2.53`), `3.00` (p=65537, all 255 sampled cosets).
+
+**Corollary 4b (uniformity is empirically near-perfect).** Over **all 255 cosets** at `p=65537,n=256`:
+`min = 2.95n²`, `mean = 3.00n²`, `max = 3.14n²`, `std = 0.025n²`; every coset lands in `[2.95,3.15]n²`.
+So `max_c E⁺(B_c) ≤ 3.15n²` measured — the uniform bound the target asks for holds with an absurdly
+good constant.
+
+**What this reframes (the honest payoff).** The open problem is now precisely localised:
+`E⁺(B_c)` is a ray-slice of a 2-D object whose **total, average, and even the axis slices are exactly
+or unconditionally known**; the *only* missing piece is the **uniformity / large-deviation over the
+slope `c`** — controlling `max_c` (or the variance `Σ_c E⁺(B_c)²`, an 8th-moment `R_4`-type object)
+rather than the average. This is a strictly smaller and better-posed target than "bound `E⁺(B_c)` for
+each `c`".
+
+**Duality with direction A's slicing (important).** The *transverse* slicing — fix `η`, sum over all
+`ν` — gives `T₂^η = (1/p)Σ_ν|W(η,ν)|⁴ = #{r₁+r₂=r₃+r₄}`-twisted, with the **trivial unconditional
+per-row bound `T₂^η ≤ E⁺(μ_n) ≪ n^{49/20}`** (triangle inequality on the twist) — this is exactly
+direction A's input. The `c`-ray slicing (this note) has **no** such trivial per-slice bound (the
+factor `u` multiplies both `η` and `ν`, so the completion in the report §3c "stalls" reappears), but
+its **average is pinned by Theorem 4**. Both slicings average to `2n²`; A's is the one with a
+provable per-slice bound. **Consequence for both:** the `O(1)`-per-slice census (brainstorm A's
+claim) needs `E⁺(μ_n) = O(n²)` — which is *measured* (`4.11n²`) but only *conjectural*; the provable
+MRSS `n^{49/20}` yields census `#bad ≤ n^{9/20}/θ⁴` per slice (sub-trivial, **not** `O(1)`). This
+sharpens brainstorm A's flagged risk: its "`≤ 2/θ⁴ = O(1)` per row" silently used the conjectural
+`E = O(n²)`, not the banked MRSS bound.
+
+---
+
 ## 6. Exact statements for external literature search
 
 Hand these to the search agent. All are for `H = μ_n` a multiplicative subgroup of `𝔽_p^×`,
