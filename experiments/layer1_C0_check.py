@@ -48,6 +48,13 @@ def T_table(p,d):
         T[j] = (rho*ea) @ Ea2
     return T
 
+import sys; sys.path.insert(0, "experiments")
+from vacuity import Harness
+H = Harness("Layer-1 C_0 = 4 consistency",
+            informative="the check CAN fail (CHECK 2 is a proved-loose bound vs a "
+                        "much smaller measured quantity, so it cannot)")
+H.expect("CHECK1 p=1009 d=28")
+
 print("CHECK 1 -- second moment  sum_t |T_j|^2 = p(p-1) - rho^j(-1) p   [CAN FAIL]")
 ok1=True
 for (p,d) in ((101,4),(101,10),(257,8),(1009,28),(769,16)):
@@ -61,6 +68,7 @@ for (p,d) in ((101,4),(101,10),(257,8),(1009,28),(769,16)):
         rel=abs(obs-pred)/abs(pred)
         if rel>1e-9: ok1=False; print(f"   FAIL p={p} d={d} j={j} rel={rel:.2e}")
     print(f"   p={p:5d} d={d:3d}: all j pass (max rel err < 1e-9)")
+    H.row(f"CHECK1 p={p} d={d}", informative=True, ok=ok1, stratum="CHECK1")
 print("   CHECK 1:", "PASS" if ok1 else "*** FAIL ***")
 
 print("\nCHECK 2 -- consistency floor  max|F_k|/p^{k-1/2} <= 2^{2k-1}   [cannot fail]")
@@ -84,6 +92,10 @@ for (p,d) in ((1009,28),(769,16)):
             best=max(best,abs(F_kappa(T,p,J,Jp))/p**(kap-0.5))
         print(f"   p={p} d={d} kappa={kap}: {n:3d} tuples, max ratio {best:7.3f}"
               f"   bound {2**(2*kap-1):5d}   {'ok' if best<=2**(2*kap-1) else 'EXCEEDED'}")
+        # marked NON-informative: a proved-loose bound checked against a much
+        # smaller measured quantity is exactly a check that cannot fail.
+        H.row(f"CHECK2 p={p} k={kap}", informative=False,
+              ok=(best <= 2**(2*kap-1)), stratum="CHECK2", data={"ratio": f"{best:.3f}"})
 
 print("\nCHECK 3 -- d=2 degeneracy: non-paired hypothesis must be VACUOUS  [CAN FAIL]")
 d=2
@@ -96,3 +108,7 @@ for kap in (1,2,3,4):
             if sorted(J)!=sorted(Jp): nonpaired+=1
     print(f"   d=2 kappa={kap}: selection-allowed {tot}, non-paired {nonpaired}"
           f"   -> {'VACUOUS (bound says nothing, as required)' if nonpaired==0 else '*** NON-VACUOUS ***'}")
+    H.row(f"CHECK3 d=2 k={kap}", informative=(tot > 0), ok=(nonpaired == 0),
+          stratum="CHECK3", data={"allowed": tot, "non-paired": nonpaired})
+
+raise SystemExit(H.report(verbose=False, allow_vacuous_strata=True))

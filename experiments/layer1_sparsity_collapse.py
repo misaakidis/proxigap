@@ -39,13 +39,27 @@ def check(p,d,i,k,j):
             inv=(pow(xi_k,i,p)*pow(pow(xi_i,k,p),p-2,p))%p     # xi_k^i / xi_i^k
             buckets.setdefault(inv,[]).append(abs(T))
     spreads=[max(v)-min(v) for v in buckets.values()]
-    return len(buckets), max(spreads)
+    minsize=min(len(v) for v in buckets.values())
+    return len(buckets), max(spreads), minsize
+
+import sys; sys.path.insert(0, "experiments")
+from vacuity import Harness
+
+# A class with ONE member has spread 0 trivially: "collapses" would be vacuous.
+H = Harness("r=2 sparsity collapse",
+            informative="every invariant class has >= 2 members (spread is a real test)")
+H.expect("p=41,i=1,k=2")          # the known w=2 support
 
 print("support {i,k}: does |T_j| depend ONLY on the invariant xi_k^i/xi_i^k ?")
-print(f"{'p':>5}{'d':>4}{'i':>3}{'k':>3}{'j':>3}{'#classes':>10}{'max spread':>12}  verdict")
+print(f"{'p':>5}{'d':>4}{'i':>3}{'k':>3}{'j':>3}{'#classes':>10}{'min|class|':>11}{'max spread':>12}  verdict")
 for (p,d,i,k,j) in [(41,4,1,2,1),(41,4,1,3,1),(41,4,2,3,1),(41,8,1,4,3),
                     (73,8,1,2,1),(73,8,1,3,2),(73,8,2,5,3),(73,8,3,4,1)]:
     if (p-1)%d: continue
-    nc,sp=check(p,d,i,k,j)
-    print(f"{p:>5}{d:>4}{i:>3}{k:>3}{j:>3}{nc:>10}{sp:>12.2e}  "
-          f"{'COLLAPSES (1 param)' if sp<1e-9 else '*** does not collapse ***'}")
+    nc,sp,ms=check(p,d,i,k,j)
+    ok = sp < 1e-9
+    H.row(f"p={p},i={i},k={k}", informative=(ms >= 2), ok=ok,
+          data={"classes": nc, "min|class|": ms, "spread": f"{sp:.1e}"})
+    print(f"{p:>5}{d:>4}{i:>3}{k:>3}{j:>3}{nc:>10}{ms:>11}{sp:>12.2e}  "
+          f"{'COLLAPSES (1 param)' if ok else '*** does not collapse ***'}"
+          + ("" if ms >= 2 else "   <-- VACUOUS: singleton classes"))
+raise SystemExit(H.report(verbose=False))

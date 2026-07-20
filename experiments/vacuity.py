@@ -92,13 +92,19 @@ class Harness:
     _dropped: list[tuple[str, str]] = field(default_factory=list)
 
     # -- calibration ------------------------------------------------------
-    def expect(self, label: str, value: float | None = None, tol: float = 1e-9):
+    def expect(self, label: str, value: float | None = None, tol: float = 1e-9,
+               ok: bool | None = None):
         """Declare a calibration case with a known answer.
 
-        Its ABSENCE from the output is itself a failure -- that is the bug that
-        silently dropped every `i = 1` row, calibration included.
+        `ok=False` declares a KNOWN-NEGATIVE control -- a row that is supposed to
+        fail.  That is the strongest calibration available, because it verifies
+        the check can still DETECT failure, not merely that it agrees when
+        nothing is wrong.  Prefer it where a known counterexample exists.
+
+        The calibration's ABSENCE from the output is itself a failure -- that is
+        the bug that silently dropped every `i = 1` row, control included.
         """
-        self._expected[label] = (value, tol)
+        self._expected[label] = (value, tol, ok)
 
     # -- rows -------------------------------------------------------------
     def row(self, label: str, informative: bool, ok: bool | None = None,
@@ -106,11 +112,18 @@ class Harness:
             stratum: str | None = None):
         if label in self._expected:
             self._cal_seen.add(label)
-            want, tol = self._expected[label]
+            want, tol, want_ok = self._expected[label]
             if want is not None:
                 if got is None or abs(got - want) > tol:
                     self._cal_fail.append(f"{label}: got {got!r}, expected {want!r} +-{tol}")
-            elif ok is False:
+            if want_ok is not None:
+                if ok is not want_ok:
+                    self._cal_fail.append(
+                        f"{label}: KNOWN-{'POSITIVE' if want_ok else 'NEGATIVE'} control "
+                        f"reported ok={ok!r}, expected {want_ok!r}"
+                        + ("  -- the check has stopped detecting a known failure"
+                           if want_ok is False else ""))
+            elif want is None and ok is False:
                 self._cal_fail.append(f"{label}: calibration row reported ok=False")
         self._rows.append(_Row(label, bool(informative), ok, data or {}, stratum))
 
