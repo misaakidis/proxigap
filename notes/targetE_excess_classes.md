@@ -74,7 +74,43 @@ argument as `Condensate.lean` + `Converse.lean`, applied one level up — to the
 The `n = 16` class already shows a recognisable mechanism (antipodal sums), which
 is the kind of thing such a classification would be made of.
 
-**Next test, decisive:** class counts at `n = 256, 512` over several primes each.
-If they stay in the single digits, attempt the classification. If they grow like
-`n`, this is bookkeeping and dies — the same fate as the `n^{1/3}` fit, and it
-should be checked *before* being built on this time.
+## The decisive test, run `[MEASURED]`
+
+`experiments/targetE_excess_classes_large.py`, sort-based bucketing
+(`C(514,3) = 22.5·10⁶` triples), several primes near `n²` per `n`, `p = 65537`
+excluded as Fermat:
+
+| `n` | 16 | 32 | 64 | 128 | 256 | 512 |
+|---|---|---|---|---|---|---|
+| classes | 1 | 0, 2 | 1, 1 | 3, 3, 6 | 3, 4 | **6, 7, 12** |
+| median | 1 | 2 | 1 | 3 | 4 | **7** |
+
+*(`n = 128` reproduced the independent small-`n` implementation exactly — 3 classes
+at `p = 16001` — so the two codepaths agree.)*
+
+**The answer is in between, and both halves matter.**
+
+**It is not `O(1)`.** The count *grows*: fitted exponent `0.61` over `n ≥ 128`,
+`0.56` over the full range — roughly `√n`. So **"a fixed handful of classes" is
+wrong**, and the version of this note above overstated it.
+
+**It is far below `Θ(n)`.** Target E needs `#classes = O(n)`; measured `≈ n^{0.6}`
+leaves margin `n^{0.4}`. At `n = 512`, linear scaling from `n = 16` would predict
+`32`; observed median is `7`.
+
+**Reliability.** Small integers with real `p`-variance (`6` to `12` at `n = 512`,
+a factor 2), two or three primes per `n`, six values of `n`. The exponent should
+be read as "sublinear, around `√n`", not as `0.6 ± 0.05`. Given that my previous
+extrapolation (`n^{1/3}`) looked clean over `16…128` and collapsed at `256…512`,
+the honest claim is the *inequality* — sublinear — not the exponent.
+
+## What survives
+
+A **growing but sublinear** family does not kill the classification idea; it
+changes what a classification must produce. The condensate itself grows —
+`C(s/d₀, j/d₀)` — and is still explicitly classified, because the classification
+yields a **formula**, not a list. The target here is the same shape: find the
+structured families generating the excess classes and count them by formula.
+
+What is now excluded is the easier hope: that there are finitely many classes to
+enumerate once and for all.
