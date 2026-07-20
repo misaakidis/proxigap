@@ -134,6 +134,84 @@ rung, a \(g\)-scale \(S\)-collision bound on fiber words), which no
 peer-reviewed result currently supplies in the prize regime.
 
 
+## Properties of the smooth-domain code, and the complete approach catalog (session synthesis, 2026-07-20)
+
+*Consolidates the 2026-07-20 session. Each entry carries an honest status; this
+corpus has a ~50% retraction history, so `[MEASURED]`/`[DERIV]` are exactly that.*
+
+### A. What the smooth-domain RS code IS (its distinguishing properties)
+
+`𝒞 = RS[𝔽_p, μ_s, k]`, evaluation set the 2-power multiplicative subgroup
+`μ_s = μ_{2^v} ⊂ 𝔽_p^×`, `n=s=2^v`, FFT/FRI-native. Its properties, sharpened this
+session against the four 2026 papers (`lit_2026_proximity_papers.md`):
+
+1. **NOT a subspace-design code** (unlike folded RS / multiplicity, which have the
+   `𝔽^s`-alphabet property `avg dim(A∩𝒞_i)≈R·dim(A)`). This is *load-bearing*: it is
+   exactly why GG25's `δ→1−R` does not apply. **[FACT, GG25]**
+2. **NOT random** (unlike random-evaluation RS). Its parity-check matrix is
+   **structured**, so the union-bound / syndrome-space wins (Yuan–Zhu, GGSW) do not
+   transfer. **[FACT]** So `μ_s` sits in a genuine gap: neither winning class.
+3. **Carries the fold `a↦a²`** (2-adic tower, kernel `{±1}` antipodal) — the FRI
+   protocol fold, and the Vinogradov-descent axis. **[THM]**
+4. **List face = max-fiber of `E_w`**, and `Λ_max = |L(f_z,δ)|` exactly (locator
+   correspondence). **[THEOREM, Lean `Locator.lean`]**
+5. **Bracketed:** proximity gaps hold below Johnson (Guruswami–Sudan), and **FAIL at
+   `capacity−Θ(1/log n)`** (KKH `2026/782` / Kambiré; new additive-comb lemma on sums
+   of roots of unity). Beyond Johnson, **`Ω(n^{1.99})` exceptions** for some RS
+   (updated BCIKS `2025/2055`). **[CITED]** The **interior** (Johnson `<δ<`
+   capacity`−Ω(1/log n)`) is our open object.
+
+### B. The core quantity, four equivalent faces (all one statement)
+
+`R_3 = (1/p²)Σ_{t,u}|P(t,u)|^6`, `P(t,u)=Σ_{a∈μ_s}e_p(ta+ua²)`; the `≍`-target is
+`R_3 ≤ Cs³` (`D_3=6s³−9s²+4s` exact, `[Lean]`). The excess `R_3−D_3` is:
+
+- **(analytic, face c)** conditioned additive energy of square-root atoms / `δ_N`
+  — mean-favorable, **no condensate tail** (`targetE_facec_conditioned_energy_attack.md`);
+- **(geometric, Layer 2)** Tannakian orthogonality of the twist tensors `𝓖_J` =
+  an **FKM large sieve** over `~d^{2κ−1}` sheaves, uniform in `d`
+  (`layer2_monodromy_attempt.md`);
+- **(spectral, Gaussian)** `|P|/√s → complex Gaussian` (`E|Z|^6=6`); mass in the
+  **moderate band** `[√s,s^{0.7}]`, tail `N(λ)≈p²e^{−λ²/s}`, **orbit-quantized**
+  (`|P(ζt,ζ²u)|=|P|`, dual of Lean `fiber_card_twist`);
+- **(additive)** `max N = O(1)` per collision-conic / the subgroup Vinogradov `(V)`.
+
+Unified verdict: **critical-density (`ρ=s/√p`) subgroup genericity**; the separator is
+`ρ` alone — **not** `v₂(p−1)`, cube structure, `𝔭`-adic valuation, or symmetry (all
+ruled out by the density triangulation, `targetE_density_triangulation.md`). At `ρ=1`
+(the prize) it is exactly **Bourgain's Problem 5** at `√p`.
+
+### C. The complete approach catalog
+
+| # | approach | status / ceiling |
+|---|---|---|
+| 1 | List `=` max-fiber `E_w` (locator) | **[THEOREM, Lean]** — foundation |
+| 2 | Two-fluid: condensate (Lam–Leung/Sivek antipodal) + gas | **[THM at energy layer; law CONJ]** |
+| 3 | Cubic-pencil / collision-conic: `R_3=ΣN²`, `max M=O(1)` | **[THM reduction]**; `max M=O(1)` **[OPEN]** |
+| 4 | Corvaja–Zannier / pointwise Stepanov | `R_3≤s^{11/3}` **[THM]** |
+| 5 | On-average / two-condition Stepanov | `R_3=6s³+O(s^{18/5})` **[record]**; **provably caps at `s^{18/5}`** (fixed exponent; effective `k` drifts up = Gaussian) — `targetE_stepanov_average_orbit.md` |
+| 6 | Orbit-quantization of the large-values set | **[VERIFIED]** free sharpening — changes constant, not exponent |
+| 7 | Monodromy Layer 1 (per-class) | **[THEOREM]** (Katz–Tiep + GKR) |
+| 8 | Monodromy Layer 2 (coset/large-sieve) | **[OPEN]** — the core; GKR gives per-class only (= triangle `d^5`) |
+| 9 | Face (c) / FJLS conditioned energy | mean-favorable **[MEASURED]**, no tail; sub-lemma (c′) **[OPEN]** |
+| 10 | Fold descent `w=Θ(n)→w=2` | diagonal loss-free **[THM]**; per-rung `δ_N` **[OPEN]** |
+| 11 | Fixed-`w` tilted-Halász closure | **[PROVED+Lean]** — closes fixed `w` only |
+| 12 | Char-`p` classification / resultant `Res(Φ_s,Q)` (Idea 4) | **[dual/circular for fixed `p`]** — Kambiré's construction direction, not our bound |
+| 13 | Stickelberger / `𝔭`-adic | **[REFUTED]** — excess is a `𝔭`-adic unit |
+| 14 | Cyclotomic-norm / action-orbit (`2026/861`) | **[UNDER DEEP-READ]** — a claimed plain-RS above-Johnson bound on our exact `ℤ[ζ_s]` object |
+| 15 | Coding-theory transfer (GG25/random) | **[NO]** — plain `μ_s` lacks subspace-design & randomness |
+| 16 | Protocol re-analysis on a `b`-bundled folded code | **[OPEN, live]** — deployed-soundness sidestep, not a pure-prize proof |
+
+### D. The composition skeleton — one hole
+
+Locator `[Lean]` → fold split `[THM]` → diagonal-exactness `[Lean]` → antipodal
+baseline `[Lean, ConverseBase]` → fixed-`w` closure `[proved]` compose into a
+**conditional proof** of the smooth-domain prize; the **single** open input is face
+(8)/(9) — Layer 2 = the Gaussian = Bourgain P5 (`smooth_prize_composition.md`). No
+banked or external tool closes it (two lit sweeps + Stepanov-cap + monodromy-wall all
+land on the same `√p` object). Two literature gaps confirmed absent: **FRI-fold ↔
+subspace-design**, and **subgroup-Vinogradov at `√p`** — so the core is genuinely novel.
+
 ## Lit status footer (2026-07-18, deep-read R1–R4)
 
 - [VERIFIED] Zhu–Wan arXiv:1101.0289 Thm 1.1 (HTML/PDF): \(M_H(k,b)\) counts
