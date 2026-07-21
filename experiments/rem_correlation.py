@@ -1,0 +1,422 @@
+#!/usr/bin/env python3
+"""
+rem_correlation.py -- Two-point correlation of the fibre landscape G(z), z in F_p^2,
+and the truncated-second-moment / circularity test.
+
+Setup: mu_n < F_p^* of order n = 2^v.  For M subset mu_n with |M| = m,
+E_2(M) = (e_1(M), e_2(M)) in F_p^2.  G(z) = #{M : |M| = m, E_2(M) = z}.
+
+KEY POINT (why this is fast and EXACT -- no subset enumeration):
+adding a new element x to a set S updates the elementary symmetric functions by
+    e_1(S u {x}) = e_1(S) + x
+    e_2(S u {x}) = e_2(S) + x*e_1(S)
+so the generating count dp[k][a][b] = #{k-subsets with e1=a, e2=b} obeys an exact
+DP over the n elements with state space (m+1) x p x p.  Cost O(n*m*p^2) integer ops.
+This reaches n=32, p=193 (C(32,16) = 6.0e8 subsets) instantly and in ~10 MB.
+The DP is validated against brute-force enumeration for small cases.
+
+Everything reported from the DP is EXACT integer arithmetic (int64; no overflow --
+totals are at most C(32,16) = 6.0e8).
+
+JOB 1: autocorrelation C(delta) = Cov(G(z), G(z+delta)) / Var(G) over additive shifts
+       delta in F_p^2, computed exactly by direct convolution (small p) / FFT (checked).
+JOB 2: exact N_L = #{z : G(z) >= L}, model E[N_L], truncated vs full second moment.
+"""
+
+import numpy as np
+from itertools import combinations
+from math import comb, log, sqrt
+
+
+# ----------------------------------------------------------------- subgroup
+
+def mu(n, p):
+    """The multiplicative subgroup of order n in F_p^*, as a sorted numpy array."""
+    assert (p - 1) % n == 0, f"n={n} does not divide p-1={p-1}"
+    e = (p - 1) // n
+    g = None
+    for cand in range(2, p):
+        # find a generator of F_p^*
+        seen, x, ok = set(), 1, True
+        order = 1
+        x = cand % p
+        y = x
+        while y != 1:
+            y = (y * cand) % p
+            order += 1
+        if order == p - 1:
+            g = cand
+            break
+    assert g is not None
+    h = pow(g, e, p)
+    S = sorted({pow(h, i, p) for i in range(n)})
+    assert len(S) == n
+    return np.array(S, dtype=np.int64)
+
+
+# ----------------------------------------------------------------- exact DP
+
+def fibre_table(n, p, m, elems=None):
+    """Exact table G[a,b] = #{M subset mu_n, |M|=m, e1(M)=a, e2(M)=b} over F_p.
+
+    DP over elements; state (k, e1, e2).  Returns int64 array of shape (p, p).
+    """
+    if elems is None:
+        elems = mu(n, p)
+    ar = np.arange(p)
+    # dp[k] is a p x p int64 array
+    dp = [np.zeros((p, p), dtype=np.int64) for _ in range(m + 1)]
+    dp[0][0, 0] = 1
+    for xi, x in enumerate(elems):
+        x = int(x)
+        kmax = min(m - 1, xi)
+        # column index used to realise  b -> b + a*x  (a shift of row a by a*x)
+        cols = (ar[None, :] - ar[:, None] * x) % p        # cols[a, b] = b - a*x
+        rows_dst = (ar + x) % p
+        for k in range(kmax, -1, -1):
+            D = dp[k]
+            if not D.any():
+                continue
+            R = D[ar[:, None], cols]                      # R[a,b] = D[a, b-a*x]
+            dp[k + 1][rows_dst, :] += R
+    return dp[m]
+
+
+def fibre_table_bruteforce(n, p, m):
+    """Independent check by explicit enumeration of all m-subsets."""
+    elems = mu(n, p)
+    G = np.zeros((p, p), dtype=np.int64)
+    for S in combinations([int(x) for x in elems], m):
+        e1 = 0
+        e2 = 0
+        for x in S:
+            e2 = (e2 + x * e1) % p
+            e1 = (e1 + x) % p
+        G[e1, e2] += 1
+    return G
+
+
+# ----------------------------------------------------- JOB 1: correlations
+
+def autocorr(G):
+    """Exact normalised autocorrelation C[d1,d2] = Cov(G(z), G(z+d)) / Var(G),
+    averaged over z in F_p^2, with the cyclic (additive) shift on F_p x F_p.
+
+    Uses the Wiener-Khinchin identity via FFT, then rounds: the underlying
+    quantity  sum_z G(z)G(z+d)  is an integer, so we can and do verify integrality.
+    """
+    p = G.shape[0]
+    N = p * p
+    F = np.fft.fft2(G.astype(float))
+    R = np.fft.ifft2(np.abs(F) ** 2).real / 1.0            # R[d] = sum_z G(z)G(z+d)
+    Rint = np.rint(R)
+    err = np.abs(R - Rint).max()
+    mean = G.sum() / N
+    cov = Rint / N - mean * mean
+    var = cov[0, 0]
+    return cov / var, Rint, err, mean, var
+
+
+def radial_profile(C, p):
+    """Group the correlation by the two natural 'distances' requested:
+       (i)  delta = (d1, 0)  : only e_1 differs
+       (ii) delta = (0, d2)  : only e_2 differs
+       (iii) both differ     : average over all d with d1 != 0 and d2 != 0,
+                               binned by min(|d1|, p-|d1|).
+    """
+    out = {}
+    d = np.arange(p)
+    dist = np.minimum(d, p - d)
+    out["e1_only"] = [(int(dist[i]), float(C[i, 0])) for i in range(1, p)]
+    out["e2_only"] = [(int(dist[j]), float(C[0, j])) for j in range(1, p)]
+    both = C[1:, 1:]
+    out["both_mean"] = float(both.mean())
+    out["both_max"] = float(both.max())
+    out["both_min"] = float(both.min())
+    out["offdiag_mean"] = float((C.sum() - C[0, 0]) / (p * p - 1))
+    return out
+
+
+def orbit_symmetry_check(G, n, p):
+    """G is EXACTLY invariant under the mu_n-scaling action
+           (e1, e2)  ->  (c*e1, c^2*e2),   c in mu_n
+    because M -> cM permutes the m-subsets of mu_n.  Verify, and report the
+    resulting exact long-range correlation structure (orbit sizes)."""
+    elems = mu(n, p)
+    ar = np.arange(p)
+    ok = True
+    for c in elems:
+        c = int(c)
+        Gc = G[(ar[:, None] * c) % p, (ar[None, :] * c * c) % p]
+        if not np.array_equal(Gc, G):
+            ok = False
+            break
+    # orbit sizes of the action on F_p^2
+    lab = -np.ones((p, p), dtype=np.int64)
+    sizes = {}
+    oid = 0
+    for a in range(p):
+        for b in range(p):
+            if lab[a, b] >= 0:
+                continue
+            orb = {((a * int(c)) % p, (b * int(c) * int(c)) % p) for c in elems}
+            for (u, v) in orb:
+                lab[u, v] = oid
+            sizes[oid] = len(orb)
+            oid += 1
+    return ok, lab, sizes
+
+
+# ----------------------------------------------- JOB 2: truncation / moments
+
+def poisson_model_ENL(G_total, p, w, L):
+    """E[N_L] in the annealed model: C(n,m) balls thrown uniformly into p^w cells,
+    E[N_L] = p^w * P(Bin(T, 1/p^w) >= L).  Computed with the exact binomial tail
+    via a stable Poisson approximation with lambda = A (T huge, 1/p^w tiny);
+    both are reported."""
+    cells = p ** w
+    A = G_total / cells
+    # Poisson tail P(X >= L) with mean A, in log space
+    from math import lgamma
+    # sum_{k>=L} e^-A A^k / k!  -- sum until terms negligible
+    tot = 0.0
+    k = L
+    while True:
+        lt = -A + k * log(A) - lgamma(k + 1)
+        t = np.exp(lt)
+        tot += t
+        if k > A and t < 1e-18 * max(tot, 1e-300):
+            break
+        k += 1
+        if k > L + 20000:
+            break
+    return cells * tot, A
+
+
+def job2(G, n, p, w, m, labels=None, sizes=None):
+    p2 = p ** w
+    T = int(G.sum())
+    assert T == comb(n, m)
+    A = T / p2
+    flat = G.ravel()
+    S_full = int((flat.astype(object) ** 2).sum())     # exact sum_z G(z)^2
+    Gmax = int(flat.max())
+    rows = []
+    # ladder of thresholds near the max
+    cand = sorted(set([Gmax, Gmax - 1, Gmax - 2,
+                       int(np.ceil(A + 3 * sqrt(max(A, 1e-9)))),
+                       int(np.ceil(A + 2 * sqrt(max(A, 1e-9)))),
+                       int(np.ceil(A + sqrt(max(A, 1e-9)))),
+                       max(1, int(np.ceil(A)))]))
+    cand = [c for c in cand if c >= 1 and c <= Gmax]
+    for L in cand:
+        NL = int((flat >= L).sum())
+        S_trunc = int((flat[flat >= L].astype(object) ** 2).sum())
+        ENL, _ = poisson_model_ENL(T, p, w, L)
+        # number of distinct mu_n-orbits represented in the tail
+        northo = None
+        if labels is not None:
+            northo = len(set(labels.ravel()[flat >= L].tolist()))
+        rows.append(dict(L=L, N_L=NL, S_trunc=S_trunc, S_full=S_full,
+                         frac=S_trunc / S_full, E_NL=ENL, orbits=northo))
+    return dict(T=T, A=A, Gmax=Gmax, S_full=S_full, rows=rows)
+
+
+# ----------------------------------------------------------------- driver
+
+CASES = [
+    # (n, p, m)
+    (16, 17, 8), (16, 17, 10), (16, 17, 6), (16, 17, 11), (16, 17, 12),
+    (16, 97, 8), (16, 97, 10), (16, 97, 6),
+    (32, 97, 10), (32, 97, 12), (32, 97, 16), (32, 97, 8),
+    (32, 193, 16), (32, 193, 10), (32, 193, 12),
+]
+
+
+def validate():
+    print("=== DP validation against brute-force enumeration ===")
+    for (n, p, m) in [(16, 17, 4), (16, 17, 5), (16, 97, 4), (8, 17, 3), (16, 97, 5)]:
+        a = fibre_table(n, p, m)
+        b = fibre_table_bruteforce(n, p, m)
+        ok = np.array_equal(a, b)
+        print(f"  n={n:3d} p={p:4d} m={m:2d}  C(n,m)={comb(n,m):>10d}  "
+              f"DP==bruteforce: {ok}  total={int(a.sum())}")
+        assert ok
+    print()
+
+
+def run(n, p, m, w=2, do_orbits=True):
+    print(f"===== n={n}  p={p}  m={m}  w={w} =====")
+    G = fibre_table(n, p, m)
+    T = int(G.sum())
+    assert T == comb(n, m), (T, comb(n, m))
+    A = T / p ** w
+    print(f"  C(n,m) = {T}   cells p^w = {p**w}   A = {A:.4f}   "
+          f"max G = {int(G.max())}   min G = {int(G.min())}   zeros = {int((G==0).sum())}")
+
+    C, R, err, mean, var = autocorr(G)
+    print(f"  mean G = {mean:.4f}  var G = {var:.4f}  (FFT integrality err {err:.2e})")
+    prof = radial_profile(C, p)
+    print(f"  C(0,0) = {C[0,0]:.6f}  (by construction 1)")
+    print(f"  mean of C over all delta != 0 : {prof['offdiag_mean']:.6e}")
+    print(f"  delta=(d1,0), d1!=0 : mean {np.mean([v for _,v in prof['e1_only']]):.6e} "
+          f" max {max(v for _,v in prof['e1_only']):.6e}"
+          f"  min {min(v for _,v in prof['e1_only']):.6e}")
+    print(f"  delta=(0,d2), d2!=0 : mean {np.mean([v for _,v in prof['e2_only']]):.6e} "
+          f" max {max(v for _,v in prof['e2_only']):.6e}"
+          f"  min {min(v for _,v in prof['e2_only']):.6e}")
+    print(f"  both differ         : mean {prof['both_mean']:.6e} "
+          f" max {prof['both_max']:.6e}  min {prof['both_min']:.6e}")
+    # correlation vs log-distance test on the e1 axis
+    ds = np.array([d for d, _ in prof['e1_only']], dtype=float)
+    vs = np.array([v for _, v in prof['e1_only']], dtype=float)
+    sel = ds > 0
+    if sel.sum() > 3:
+        cc = np.corrcoef(np.log(ds[sel]), vs[sel])[0, 1]
+        print(f"  corr( C(d,0), -log d ) = {-cc:+.4f}   (log-correlated would be ~ +1)")
+
+    lab = sz = None
+    if do_orbits:
+        ok, lab, szs = orbit_symmetry_check(G, n, p)
+        from collections import Counter
+        cnt = Counter(szs.values())
+        print(f"  mu_{n}-scaling symmetry (e1,e2)->(c e1, c^2 e2) exact: {ok}"
+              f"   orbit-size histogram {dict(sorted(cnt.items()))}")
+
+    res = job2(G, n, p, w, m, labels=lab)
+    print(f"  --- JOB 2 --- full second moment sum_z G^2 = {res['S_full']}"
+          f"   (annealed p^w*A^2+... = {p**w * A * A:.3e})")
+    print(f"      {'L':>8} {'N_L (exact)':>13} {'E[N_L] model':>14} "
+          f"{'orbits':>7} {'S_trunc':>16} {'S_trunc/S_full':>15}")
+    for r in res['rows']:
+        print(f"      {r['L']:>8} {r['N_L']:>13} {r['E_NL']:>14.4g} "
+              f"{str(r['orbits']):>7} {r['S_trunc']:>16} {r['frac']:>15.4e}")
+    print()
+    return G, C, res
+
+
+# ------------------------------------------ deeper structural analysis pass
+
+def deep(n, p, m, w=2):
+    """Second pass: dispersion, argmax location, moment-bound ladder, orbit-resolved
+    correlation.  All EXACT integer arithmetic except the printed floats."""
+    G = fibre_table(n, p, m)
+    T = int(G.sum())
+    cells = p ** w
+    A = T / cells
+    Gmax = int(G.max())
+    Go = G.astype(object)
+    S2 = int((Go ** 2).sum())
+    P_off = S2 - T                       # ordered pairs M != M' with equal (e1,e2)
+    P_ann = T * (T - 1) / cells          # annealed expectation of P_off
+    var = S2 / cells - A * A
+    D = var / A                          # index of dispersion (Poisson => 1)
+
+    where = np.argwhere(G == Gmax)
+    at_zero = bool(G[0, 0] == Gmax)
+    # is the max at the symmetry fixed point z=0?
+    G00 = int(G[0, 0])
+
+    print(f"--- n={n} p={p} m={m} w={w} ---")
+    print(f"  T=C(n,m)={T}  cells={cells}  A={A:.4f}  Gmax={Gmax}  G(0,0)={G00}"
+          f"  argmax count={len(where)}  max at z=0: {at_zero}")
+    print(f"  Var={var:.4f}   index of dispersion D=Var/A = {D:.4f}"
+          f"   (Poisson=1; D<1 = better-than-random equidistribution)")
+    print(f"  off-diagonal coincident pairs P_off = {P_off}   annealed {P_ann:.4g}"
+          f"   ratio {P_off/P_ann:.6f}   (D = 1 + (P_off-P_ann)/T = "
+          f"{1 + (P_off - P_ann)/T:.4f})")
+
+    # moment-bound ladder: Gmax - A <= (cells * mu_k)^(1/k) for even k
+    dev = Go - int(round(A)) if float(A).is_integer() else None
+    Gf = G.astype(float)
+    print(f"  moment ladder: bound B_k = A + (cells * mu_k)^(1/k), mu_k = k-th central moment")
+    print(f"      {'k':>4} {'B_k':>14} {'B_k/Gmax':>10}")
+    Ac = A
+    for k in [2, 4, 6, 8, 12, 16, 24, 32, 48, 64]:
+        mu_k = float(np.mean((Gf - Ac) ** k))
+        if mu_k <= 0:
+            continue
+        Bk = Ac + (cells * mu_k) ** (1.0 / k)
+        print(f"      {k:>4} {Bk:>14.2f} {Bk/Gmax:>10.4f}")
+
+    # orbit-resolved correlation on the two axes
+    C, R, err, mean, varc = autocorr(G)
+    elems = mu(n, p)
+    sq = sorted({(int(c) * int(c)) % p for c in elems})
+    # classes of nonzero d1 under d1 -> c*d1 ; of nonzero d2 under d2 -> c^2*d2
+    def classes(acts):
+        seen, out = set(), []
+        for d in range(1, p):
+            if d in seen:
+                continue
+            orb = sorted({(d * a) % p for a in acts})
+            seen |= set(orb)
+            out.append(orb)
+        return out
+    c1 = classes([int(c) for c in elems])
+    c2 = classes(sq)
+    print(f"  e1-axis: {len(c1)} symmetry classes of nonzero delta; "
+          f"C(delta1,0) per class: "
+          + ", ".join(f"{C[o[0],0]:+.4f}" for o in c1))
+    print(f"  e2-axis: {len(c2)} symmetry classes; C(0,delta2) per class: "
+          + ", ".join(f"{C[0,o[0]]:+.4f}" for o in c2))
+    ndiag = C[1:, 1:]
+    print(f"  generic (both coords differ): mean {ndiag.mean():+.3e}  "
+          f"rms {float(np.sqrt((ndiag**2).mean())):.3e}  "
+          f"|max| {np.abs(ndiag).max():.3e}   [1/sqrt(cells) = {1/sqrt(cells):.3e}]")
+    print()
+    return G
+
+
+def summary():
+    """Compact table: dispersion, z=0 enhancement, moment ladder depth, EV model error."""
+    print(f"{'n':>3} {'p':>4} {'m':>3} {'C(n,m)':>10} {'cells':>6} {'A':>10} "
+          f"{'Gmax':>7} {'G(0,0)':>7} {'max z!=0':>8} {'D=Var/A':>8} "
+          f"{'k*(1%)':>7} {'B2/Gmax':>8} {'E[N_Gmax]':>11} {'N_Gmax':>7}")
+    for (n, p, m) in CASES:
+        G = fibre_table(n, p, m)
+        T = int(G.sum()); cells = p * p; A = T / cells
+        Gmax = int(G.max()); G00 = int(G[0, 0])
+        Gc = G.copy(); Gc[0, 0] = -1
+        gmax_nz = int(Gc.max())
+        Gf = G.astype(float)
+        var = float(Gf.var())
+        D = var / A
+        s = sqrt(var)
+        u = (Gf - A) / s                       # standardised, keeps powers in range
+        kstar = None
+        B2 = None
+        for k in range(2, 129, 2):
+            mu_k = float(np.mean(u ** k))
+            if mu_k <= 0:
+                continue
+            Bk = A + s * (cells * mu_k) ** (1.0 / k)
+            if k == 2:
+                B2 = Bk
+            if Bk / Gmax <= 1.01 and kstar is None:
+                kstar = k
+        ENL, _ = poisson_model_ENL(T, p, 2, Gmax)
+        NL = int((G >= Gmax).sum())
+        z0 = (G00 - A) / s
+        zg = (gmax_nz - A) / s
+        print(f"{n:>3} {p:>4} {m:>3} {T:>10} {cells:>6} {A:>10.3f} "
+              f"{Gmax:>7} {G00:>7} {gmax_nz:>8} {D:>8.4f} "
+              f"{str(kstar):>7} {B2/Gmax:>8.3f} {ENL:>11.3e} {NL:>7}"
+              f" {z0:>7.2f} {zg:>7.2f}")
+
+
+if __name__ == "__main__":
+    import sys
+    if sys.argv[1:2] == ["summary"]:
+        summary()
+        raise SystemExit
+    if sys.argv[1:2] == ["deep"]:
+        for (n, p, m) in CASES:
+            deep(n, p, m)
+        raise SystemExit
+    validate()
+    which = sys.argv[1:] if len(sys.argv) > 1 else None
+    for (n, p, m) in CASES:
+        if which and f"{n},{p},{m}" not in which:
+            continue
+        run(n, p, m)
