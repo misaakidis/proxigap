@@ -348,3 +348,25 @@ if __name__ == "__main__":
     if which in ("all", "5"):
         s5_deep_rungs(); s5_asymptotic_table(); s5_usable_rungs()
     if which in ("all", "6"): s6_end_to_end()
+
+
+# ---------------------------------------------------------------- S7 scaling law
+
+def s7_scaling_law(vs=(6, 7, 8, 10, 12, 14), gammas=(0.125, 0.25), cs=(1.0, 2.0, 4.0)):
+    """
+    Predicted:  sum_u log2 C_u  >=  sum_j 2^{v-j-1} (j - gamma log2 p)_+  ~  n / p^gamma.
+    Verified against the exact rung-by-rung sum.
+    """
+    print("\n=== S7  scaling law  sum_u log2 C_u  ~  n / p^gamma  (m = n/2) ===")
+    print("  gamma  c    v    n        exact sum   n/p^gamma   ratio   gamma*c")
+    for gamma in gammas:
+        for c in cs:
+            for v in vs:
+                n = 1 << v
+                m = n // 2
+                lp = c * v                       # log2 p
+                tot = sum(max(0.0, 2**(u - 1) * (math.log2(m / 2**(u - 1) + 1) - gamma * lp))
+                          for u in range(1, v + 1))
+                pred = n / 2**(gamma * lp)
+                print(f"  {gamma:.3f} {c:4.1f} {v:3d} {n:8d}   {tot:10.4g}  {pred:10.4g}  "
+                      f"{tot/max(pred,1e-30):6.3f}   {gamma*c:.3f}")
