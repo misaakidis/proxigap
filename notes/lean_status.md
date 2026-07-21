@@ -222,6 +222,60 @@ imports `Mathlib.Tactic.{Ring,NormNum}` (repo OOMs on full Mathlib). The closed 
 These three tower lemmas are steps 2,3,5 of the conditional-closure scaffold (§4 of that note);
 only step 6 (`µ_excess=0`) remains open.
 
+## E‴. The char-0 classification at **general `(m,w)`** (2026-07-21)
+
+`notes/char0_general_mw.md` Theorem 1 — the general-parameter statement of which
+§E′ (`m=3, w=2`) is the special case `m < d₀`. Now machine-checked.
+
+| Object | Lean (`Proxigap/CharZeroGeneral.…`) | Status |
+|---|---|---|
+| **Theorem 1** (Fourier form): `d̂(j)=0` for `j=0..w` ⟺ `∑d=0` and `d` is `(n/d₀)`-periodic | `main` | **[LEAN]** `0 sorry`, standard 3 axioms |
+| the induction (dyadic vanishing halves the period) | `tower` | **[LEAN]** |
+| set form: `A,B` collide at level `w` ⟺ `𝟙_A−𝟙_B` is `μ_{d₀}`-invariant | `collide_iff_sets` | **[LEAN]** |
+| Cor. 2, coset form: `A∖B` is a union of full `μ_{d₀}`-cosets | `coset_closed` | **[LEAN]** |
+| Cor. 2, vacuity: `m < d₀` ⟹ **no collisions** (`A = B`) | `eq_of_collide_of_card_lt` | **[LEAN]** — contains `CharZeroVacuity`'s `(m,w)=(3,2)` case as `3 < 4 = d₀` |
+
+**Statement (as formalized).** With `n = 2^(T+u)`, `d₀ = 2^T`, `n/d₀ = 2^u`, `ζ` a
+primitive `n`-th root in a `CharZero` field, `d : ℕ → ℤ` `n`-periodic (i.e. a
+function on `ℤ/n`), and `2^T` the least power of two exceeding `w`
+(`hw : w < 2^T`, `hmin : ∀ t < T, 2^t ≤ w`):
+
+```
+(∀ j ≤ w, ∑_{k<n} (d k : K) * ζ^(j*k) = 0)
+  ↔ (∑_{k<n} d k = 0  ∧  ∀ k, d (k + 2^u) = d k)
+```
+
+- **Faithfulness.** `hw`/`hmin` say exactly "`2^T = d₀`" (from the familiar
+  `2^T ≤ 2w`, `hmin` is immediate). The theorem is proved for **arbitrary integer**
+  `d`, not only `{−1,0,1}`-valued `d` — a *strengthening*: neither the paper proof
+  nor this one uses the bound. `collide_iff_sets` specializes back to honest
+  indicator differences `𝟙_A − 𝟙_B` of two equal-size subsets of `ℤ/n`, with the
+  collision condition in its power-sum form `p_j(A) = p_j(B)`, `j = 1..w` (which is
+  equivalent to the `e_j` form by Newton–Girard in char 0 — already banked as
+  `PowerSumRigidity.esymm_eq_of_psum_eq_le`, **not** re-proved here; the `j = 0`
+  Fourier coefficient is supplied by the `|A| = |B|` hypothesis).
+- **Proof.** Exactly the note's induction, in coefficient form, reusing only the
+  banked `ConverseBase.vanishing_iff`. `tower`: at depth `t` the datum is period
+  `n/2^t`; folding `d̂(2^t) = 0` over residues collapses it to
+  `2^t·∑_{r<n/2^t} d_r (ζ^{2^t})^r = 0`, and `ζ^{2^t}` being a primitive
+  `(n/2^t)`-th root, the lemma halves the period. Largest usable `t` is `T−1 =
+  ⌊log₂ w⌋` — the machine-checked reason the answer depends on `w` only through
+  `⌊log₂ w⌋`. The easy direction is a geometric-series cancellation
+  (`twisted_fold` with `q = ζ^{j·n/d₀} ≠ 1`). Only `j = 0` and the dyadic
+  `j = 2^t` are consumed; all other `j ≤ w` are redundant, as the note predicted.
+- **Non-vacuity** checked by instantiation at `n = 4`, `d₀ = 2`, `w = 1`, `ζ = i`,
+  `M = {ζ⁰,ζ²}`, `M' = {ζ¹,ζ³}` (`experiments/char0_general_nonvacuity.lean`):
+  hypotheses satisfiable, conclusion not trivially true.
+- **Not formalized** (arithmetic bookkeeping on top, not new mathematics):
+  Corollary 3's list size `Λ = C(A+B, A)` and `Λ_max = C(n/d₀, m/d₀)`, hence the
+  `2^{1/γ}` bound and the KKH-boundary reading of §3 of the note; and Theorem 4
+  (complement duality). These remain **[THM, paper + verified]**, not [LEAN].
+- **Scope.** Characteristic zero and `n = 2^v`, as the note's Theorem 1. Says
+  nothing about the mod-`p` gas. Builds standalone
+  (`lake build Proxigap.CharZeroGeneral` ✔, 2745 jobs, ~10 s); isolated, not
+  root-wired, targeted imports (`Proxigap.ConverseBase`,
+  `Mathlib.Algebra.Ring.GeomSum`).
+
 ## Ledger drift (2026-07-20)
 
 **This ledger is incomplete.** 28 of the 49 modules in `Proxigap/` are not listed
