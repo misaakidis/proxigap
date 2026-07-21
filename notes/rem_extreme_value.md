@@ -890,7 +890,7 @@ problem — only that it is smaller and sharper.
 
 ---
 
-# STEP 1(3) — THE FIBRE IS A CONSTANT-WEIGHT CODE: `Λ_max = O(1)` unconditionally for `γ > ρ(1−ρ)`
+# STEP 1(3) — THE FIBRE IS A CONSTANT-WEIGHT CODE  ⚠ *see §21: this region IS the Johnson region; what is new is only a sharper constant*
 
 *2026-07-21. This is the strongest result in this note and it needs no arithmetic input at all —
 no gas conjecture, no `N_sp`, no character sums. It is a classical coding bound applied to an object
@@ -1113,3 +1113,146 @@ codes with distance >= 2(w+1) and that Plotkin is tight at its threshold, which 
 barrier statement -- beyond Johnson the extremal ABSTRACT constant-weight code is
 exponentially large while our arithmetic Lambda_max is measured at 1-2, so no argument
 using only the distance property can work there. See the follow-up in this note.
+
+---
+
+# §21 — ⚠ CORRECTION: the Plotkin bound IS Johnson, plus a small uniform sharpening
+
+*2026-07-21. The coordinator's conversion is correct. I verified it independently and my §17
+framing ("closes `γ > ρ(1−ρ)`") was misleading — that region **is** the Johnson region, already
+covered by a Lean-proved corpus bound. What survives is a modest sharpening of the constant.*
+
+## 21.1 The conversion, verified independently
+
+Identification (coherent with the separation lemma): a codeword agreeing with the received word on
+`M` has `m = |M| = (1−δ)n`; two such polynomials differ by one of degree `< k = ρ_r n`, and
+`deg(f_M − f_{M'}) ≤ m−w−1` forces `w+1 = m−k`, so
+```
+      ρ_mine := m/n = 1−δ ,        γ_mine := (w+1)/n = (1−δ) − ρ_r .
+```
+Then, **symbolically exact** (sympy, `simplify(... ) == 0`):
+```
+      γ_mine − ρ_mine(1−ρ_mine)  ≡  (1−δ)² − ρ_r
+```
+so the Plotkin condition `γ_mine > ρ_mine(1−ρ_mine)` is **identically** `(1−δ)² > ρ_r`, i.e.
+```
+      δ < 1 − √ρ_r        — EXACTLY the Johnson radius.
+```
+Also checked numerically: 200 000 random `(δ, ρ_r)` in the region, **0 mismatches** between
+`γ/(γ−ρ(1−ρ))` and `(1−δ−ρ_r)/((1−δ)²−ρ_r)`.
+
+**I agree with the coordinator.** The Plotkin argument does not reach beyond Johnson; it reproduces
+it. This is unsurprising in hindsight — the classical Johnson list-decoding bound is proved by a
+packing argument of the same shape. **§17's claim to "settle a region" is withdrawn**: the region was
+already settled.
+
+## 21.2 The constant: a genuine, uniform sharpening
+
+```
+      this note :   Λ_max ≤ (1 − δ − ρ_r) / ((1−δ)² − ρ_r)
+      corpus    :   Λ_max ≤ (1 − δ)       / ((1−δ)² − ρ_r)
+```
+- **Denominators identical** ⟹ the two bounds have **exactly the same domain of validity**
+  (`(1−δ)² > ρ_r`). The sharpening is not bought by shrinking the region.
+- `corpus − mine = ρ_r/((1−δ)²−ρ_r) > 0` whenever `ρ_r > 0`, so the improvement is **strict and
+  uniform on the whole Johnson region**.
+- Ratio `mine/corpus = 1 − ρ_r/(1−δ)`. At `ρ_r = 1/4, δ = 1/4`: ratio `2/3`. As `δ → 1−√ρ_r` (the
+  edge) both blow up and the ratio tends to `1 − ρ_r/√ρ_r = 1 − √ρ_r`, so the saving persists to the
+  edge. At small rate the saving vanishes; at high rate it is substantial.
+
+**Caveat.** I take the corpus bound's numerator `(1−δ)` on the coordinator's statement — I have not
+read the Lean source. If the Lean numerator differs, the comparison must be redone; the derivation of
+*my* numerator `(1−δ−ρ_r)` is self-contained in §17.1–17.2 and verified in ~60 exact cases.
+
+---
+
+# §22 — THE BARRIER: combinatorics is provably exhausted at Johnson
+
+## 22.1 GV for constant-weight codes, and the exact threshold coincidence
+
+Gilbert–Varshamov (greedy sphere-covering in the Johnson scheme; the ball of radius `2(t−1)` around a
+weight-`m` word contains `Σ_{i<t} C(m,i)C(n−m,i)` weight-`m` words):
+```
+      A(n, 2t, m)  ≥  C(n,m) / Σ_{i=0}^{t−1} C(m,i) C(n−m,i) ,        t = w+1.
+```
+Asymptotically, with `μ = m/n`, `γ = (w+1)/n`:
+```
+      R_GV(μ,γ) = H(μ) − max_{0≤ξ≤γ} [ μ·H(ξ/μ) + (1−μ)·H(ξ/(1−μ)) ]
+```
+
+**Proposition (proved, not measured).** `R_GV(μ, μ(1−μ)) = 0` exactly.
+*Proof.* Take `ξ = μ(1−μ)`. Then `ξ/μ = 1−μ` and `ξ/(1−μ) = μ`, so the bracket is
+`μH(1−μ) + (1−μ)H(μ) = μH(μ) + (1−μ)H(μ) = H(μ)`, using `H(1−μ) = H(μ)`. Hence the max is `≥ H(μ)`,
+and `R_GV ≤ 0`; since `R_GV ≥ 0` always, it is `0`. ∎
+
+**So the GV threshold and the Plotkin/Johnson threshold COINCIDE EXACTLY.** Confirmed numerically
+(`R_GV = 0.00000` at `γ = μ(1−μ)` for `μ = 0.5, 0.4, 0.3`), and strictly positive immediately below:
+
+| `γ / μ(1−μ)` | 1.00 | 0.95 | 0.90 | 0.80 | 0.60 | 0.40 |
+|---|---|---|---|---|---|---|
+| `R_GV` at `μ=0.5` | 0 | 0.0018 | 0.0072 | 0.0290 | 0.1187 | 0.2781 |
+| `R_GV` at `μ=0.4` | 0 | 0.0018 | 0.0072 | 0.0288 | 0.1169 | 0.2723 |
+| `R_GV` at `μ=0.3` | 0 | 0.0018 | 0.0071 | 0.0279 | 0.1108 | 0.2541 |
+
+There is **no gap to exploit**: combinatorics is sharp up to Johnson and turns exponential the instant
+you pass it.
+
+## 22.2 The barrier, stated
+
+> **Barrier.** Any argument that uses *only* the separation property (i.e. treats a fibre as an
+> abstract binary constant-weight code of length `n`, weight `m`, minimum distance `2(w+1)`) can
+> prove at best `Λ_max ≤ A(n, 2(w+1), m)`. Strictly below the Johnson radius,
+> `A(n,2(w+1),m) ≥ 2^{R_GV·n}` with `R_GV > 0`. Hence **no distance-only argument can establish a
+> poly(n) bound on `Λ_max` beyond the Johnson radius.** Any such proof must use the arithmetic
+> structure — that our subsets lie in `μ_n` — and not merely that they are far apart.
+
+GV is non-constructive (greedy/probabilistic), but the barrier needs only *existence*, which GV
+supplies. I additionally verified it by **explicit construction** (§22.3), so no citation is relied on.
+
+## 22.3 Quantifying the gap — explicit codes vs our fibres
+
+I built abstract codes with the *same* `(n, m, d=2(w+1))` by randomized greedy (a construction, hence a
+rigorous lower bound), and compared against the exact arithmetic fibre maximum (full enumeration,
+`p` large so `A ≪ 1` and the count is pure arithmetic):
+
+| n | m | w | `d` | region | GV lb | **explicit construction** | **our `Λ_max`** | ratio |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 8 | 2 | 6 | below | 15.2 | **66** | **6** | **11.0×** |
+| 16 | 10 | 2 | 6 | below | 10.9 | **48** | **4** | 12.0× |
+| 16 | 6 | 2 | 6 | below | 10.9 | **45** | **4** | 11.2× |
+| 16 | 12 | 2 | 6 | below | 4.1 | 15 | 4 | 3.8× |
+| 16 | 8 | 3 | 8 | below | 3.2 | 16 | 6 | 2.7× |
+| 16 | 10 | 3 | 8 | ABOVE | 2.6 | 13 | 3 | 4.3× |
+| 16 | 8 | 4 | 10 | ABOVE | 1.4 | 4 | 2 | 2.0× |
+
+**At `n=16, m=8, w=2` an abstract constant-weight code with our exact parameters has ≥ 66 codewords
+while our arithmetic fibre has 6.** That factor of 11 — already at `n = 16` — *is* the arithmetic
+content of the problem: it is precisely what the subgroup structure buys over pure packing.
+Asymptotically the same gap is `2^{Θ(n)}` versus (conjecturally) `poly(n)`.
+
+## 22.4 ⚠ What this does NOT establish
+
+- **The barrier is conditional.** It says: *if* `Λ_max` is poly(n) below the Johnson radius, *then*
+  no distance-only argument can prove it. I have **not** established that `Λ_max` is poly there —
+  that is the open problem, and §§10–16 is where it stands.
+- **The `w=2` rows are illustrative, not asymptotic.** At fixed `w`, `γ = (w+1)/n → 0`, so `w=2` sits
+  asymptotically *deep* below the threshold, where `Λ_max ≈ max(A, Λ₀)` is **not** `O(1)`. The finite
+  `n=16` comparisons show the mechanism; they are not evidence of an asymptotic `O(1)`.
+- The greedy constructions are lower bounds on `A(n,d,m)`, not the exact values; the true `A` is at
+  least as large, so the gap is at least as wide as tabulated.
+- Better constant-weight lower bounds than GV exist in some ranges; I did not survey them, since GV
+  plus the explicit constructions already suffice for the barrier.
+
+## §23 — Revised map of the problem
+
+```
+   δ < 1 − √ρ_r   (Johnson region)  : Λ_max = O(1).  Already Lean-proved in the corpus;
+                                      this note sharpens the CONSTANT uniformly, from
+                                      (1−δ)/((1−δ)²−ρ_r)  to  (1−δ−ρ_r)/((1−δ)²−ρ_r).
+   δ ≥ 1 − √ρ_r   (beyond Johnson)  : combinatorics is PROVABLY EXHAUSTED (§22) — the GV
+                                      threshold coincides exactly with Johnson, and abstract
+                                      codes with our parameters are exponentially large.
+                                      Any bound here MUST use the mu_n arithmetic.
+                                      This is where the corpus's hard regime lives, and where
+                                      the §§10–16 residue (N_sp, the gas) is the only route.
+```

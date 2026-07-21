@@ -697,6 +697,18 @@ def d0_of(w):
     return d
 
 
+def gv_constant_weight(n, m, t):
+    """Gilbert-Varshamov lower bound  A(n, 2t, m) >= C(n,m) / sum_{i<t} C(m,i)C(n-m,i).
+
+    Asymptotic exponent  R_GV(mu,gamma) = H(mu) - max_{xi<=gamma}[mu H(xi/mu)+(1-mu)H(xi/(1-mu))].
+    PROPOSITION: R_GV(mu, mu(1-mu)) = 0 exactly -- put xi = mu(1-mu), then xi/mu = 1-mu and
+    xi/(1-mu) = mu, so the bracket is mu H(1-mu) + (1-mu) H(mu) = H(mu).  Hence the GV threshold
+    COINCIDES EXACTLY with the Plotkin/Johnson threshold gamma = mu(1-mu): combinatorics is sharp
+    up to Johnson and exponential immediately beyond.  This is the barrier of note section 22."""
+    den = sum(comb(m, i) * comb(n - m, i) for i in range(t))
+    return comb(n, m) / den
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:2] == ["summary"]:
