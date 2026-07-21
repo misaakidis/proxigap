@@ -113,6 +113,6 @@ Consequences and the ladder it opens:
 | parametrized 2-condition reduction | **[THM]**, verified exact |
 | frequency analysis: naive plateau at `s^{2/3}` ∀#conditions | [DERIV, ledger above] |
 | `N(z) ≤ Cs^{2/3}` by direct HBK adaptation | [claimed; write-up task] |
-| below `2/3` per fiber, or pencil-averaged Stepanov | **[OPEN — posed]**; lit: [lit_sweep17_two_condition_Stepanov.md](lit_sweep17_two_condition_Stepanov.md) — verdict = (b) Stepanov-on-average; no uniform \(<2/3\) for all line shifts; multi-shift *line* exponents improve (\(2/3\to3/5\)) |
+| below `2/3` per fiber, or pencil-averaged Stepanov | **[OPEN — posed]**; lit: [lit_sweep17_two_condition_Stepanov.md](lit_sweep17_two_condition_Stepanov.md) — verdict = (b) Stepanov-on-average; no uniform \(<2/3\) for all line shifts; multi-shift *line* exponents improve (\(2/3\to3/5\)); conic pencil \(L^2\) / pointwise \(\lvert H\rvert^{1/2}\): [lit_sweep20_pointwise_FF_circle_annulus.md](lit_sweep20_pointwise_FF_circle_annulus.md) **[NOT FOUND]** |
 | resolvent reduction `X ≤ 2N_{\mathrm{res}}` (1-var, 2-membership, quadratic arg) | **[THM]**, verified 0/16k violations |
 | VS-ladder adaptation to `G₀ ∩ Q^{-1}(G₁)` (target `s^{3/5}` ⟹ `R_3 ≪ s^{18/5}`) | [OPEN — next attempt, in the experts' formalism] |

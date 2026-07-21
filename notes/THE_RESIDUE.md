@@ -98,8 +98,18 @@ exceeding `w`. Hence
 ```
 
 with `Λ₀ = O(1)` at constant gap **[PROVED]**, and the **gas** = mod-`p` sporadic
-collisions = the residue. At the distinguished fibre `z = 0` the decomposition is exact:
-`G(0) = Λ₀ + n·N_sp`, sporadics arriving in complete `μ_n`-orbits.
+collisions = the residue. At the distinguished fibre `z = 0`:
+
+```
+    G(0) = Λ₀ + Σ_orbits |O| .
+```
+
+**CORRECTION (2026-07-21).** This note previously asserted the stronger `G(0) = Λ₀ + n·N_sp`,
+i.e. that sporadics always arrive in *complete* `μ_n`-orbits. That is **false for `m ≥ 6`**:
+sporadic orbits can have nontrivial dilation stabiliser (orders 2, 4, 8 observed), so orbits
+are short. Counterexample `n=64, m=6, p=193`: `(G−Λ₀)/n = 33.5`, not an integer. The relation
+does hold at `m = 4`, where the `μ₂`-stable 4-sets are exactly the condensate. Any argument in
+the corpus that assumed complete orbits at `m ≥ 6` must be re-checked.
 
 So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly in `m`.**
 
@@ -110,7 +120,7 @@ So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly
 | `N_sp ≤ poly(n)` uniformly in `m` | the residue itself | open |
 | `ε = poly(n)` (off-multiple spectral mass) | **weaker** — LP tolerates it linearly | open; cannot be self-bootstrapped |
 | ternary near-min BCH codeword count `≤ poly(n)` | = (R5) | open, [NOT FOUND] in literature |
-| `#(μ_n × μ_n ∩ conic) ≤ poly` uniformly | = (R7), fixed `m` only | `m=4` closed: `O(n^{3/4})` by Weil ⟹ `Λ_max = O(n^{7/4})` |
+| `#(μ_n × μ_n ∩ conic) ≤ poly` uniformly | = (R7), fixed `m` only | `m=4` closed: `Λ_max = O(n²)` uniformly in `p` **[THM]**. The sharper `O(n^{7/4})` was crossover-specific and is withdrawn as a uniform claim. Route is **provably vacuous for every `m ≥ 5`** |
 
 ## 5. Excluded tool classes (each with a structural reason, not a failed attempt)
 
@@ -131,8 +141,15 @@ So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly
 ## 6. Measured truth (exact enumeration unless noted)
 
 - `Λ_max ∈ {1,2}` at `w = Θ(n)`; `Λ_max ≈ max(A, Λ₀)` throughout.
-- `N_sp`: `0–3` at `m=4` for `n ≤ 512`; `≤ 5` at `m=8`; **no growth in `n`**, but grows
-  with `m`, peaking near `m ≈ n/2` — the regime that is computationally out of reach.
+- `N_sp` at `m=4` is now **understood in closed form** and the earlier "no growth in `n`" was
+  an artefact of sampling only large `p`. **[THM]** `Q(b,c) = c² + (b+1)c + (b²+b+1)` is monic
+  in `c`, so `T ≤ 2n` and `N_sp(n,4,p) ≤ (n−3)/12` **uniformly in `p`** — a genuine quenched
+  bound, and nearly sharp. **[MEASURED]** `N_sp ≈ Poisson(ρ)` with `ρ = n³/24p²`, verified over
+  four decades of `ρ`; at `n = 65536, p = 65537` the density null predicts `2730.58` and the
+  measurement is `2730`. So the `p`-dependence is **pure density, not arithmetic**: the
+  large-`N_sp` primes are the *small* ones (`sup_p N_sp = Θ(n)` when `n+1` is a Fermat prime),
+  not primes in any special class.
+- `N_sp ≤ 2` measured at `m = 5, 6`, with `Λ₀ = 0` there — **pure-gas fibres**.
 - `ε` (off-multiple mass): `0` when `d₀ | m`, else `1.25–7.71`; `O(1)` in all cases.
 - Generic tail empty at `C = 3` (18/18 cases); the max is attained at distinguished
   fibres, not generic ones.

@@ -290,6 +290,11 @@ skeleton is Lean'd (`Layer1Twist.lean`, `SelectionRule.lean`).*
 | Conic route: `R₃ ≪ s^{11/3}` | [THEOREM] (modulo cited CZ/MV) | `notes/layer2_conic_route.md` — see also Track E (Target-E), where this figures as "max reachable" and is itself now superseded by a same-day parallel-track result (Inconsistencies §Z6) |
 | Conic-gas conjecture `#(μ_s×μ_s∩C_z)=O(1)` | **[OPEN]**, corrected to `max(1,s²/p)·(log p)^{O(1)}` after honest re-examination | `notes/layer2_conic_route.md` |
 | Layer 2 ⟺ additive max N(u,v)=O(1) on collision conic ⟺ subgroup Vinogradov J₃(μ_s) | [DERIV] (equivalence argued) | `notes/handoff_targetE_layer2_2026-07-20.md`, `notes/conic_subgroup_problem.md` |
+| `[−1]`-distinctness `𝓕_j ≇ [−1]^*𝓕_j` (all j≢0) | **[THEOREM]** — A0(5)+trace id+Schur; makes diagonal `[2]`-descent unconditional | `notes/V_minus1_distinctness_theorem.md` |
+| Diagonal loss-free `[2]_*𝓕_j` big monodromy (Goursat+Layer 1) | **[THEOREM]** — was mod `[−1]`-distinctness; now unconditional | `notes/V_two_pushforward_proof_attempt.md`, `notes/V_minus1_distinctness_theorem.md` |
+| (JD-alg): algebraic `2^κ`-distinctness of `[2]_*𝒢_J` via reindex `𝓕_j^{[−1]}≅𝓕_{−j}⊗L'` + A0(5)+GKR | **[THEOREM]** (generic J); colliding pairs classified by multiset equality | `notes/V_JD_alg_lemma.md`, `notes/V_joint_distinctness_attack.md`; verified `experiments/V_joint_distinctness_reindex.py` |
+| (JD-alg) ⇒ loss-free mixing descent | **[BLOCKED / REFUTED as a route]** — reindexing shows expanded family ⊆ `{𝒢_J}`; (JD-alg)≠(JD-mix) | `notes/V_joint_distinctness_attack.md`, `notes/V_JD_mix_equals_conic.md` |
+| Compose(1) glue: full-`F_3` NP = Gen+Deg+Non with Non≈0, Deg≳80%, Gen≲19% | **[MEASURED / LIVE]** — dense-line NonRes was an artifact; Deg-core Layer 2 is the commit path | `notes/layer2_compose1_glue_test.md`; `experiments/layer2_generic_vs_degenerate_NP.py`, `experiments/jacobi_kernel_w2.py` |
 
 ## C3. Tier-2 aggregation
 
@@ -313,7 +318,11 @@ skeleton is Lean'd (`Layer1Twist.lean`, `SelectionRule.lean`).*
 
 ## Open cores — Track C
 
-1. **Layer 2** coset-mixing/joint-independence statement — the central open item.
+1. **Layer 2 / (JD-mix)** coset-mixing/joint-independence — the central open
+   item. Algebraic `2^κ`-distinctness (JD-alg) is now **[THEOREM]** and does
+   **not** discharge mixing (`V_JD_alg_lemma.md`). After compose(1)
+   (`layer2_compose1_glue_test.md`), the open content is **degenerate-class
+   Vinogradov / Conjecture B** — generics cancel in full `F_3`.
 2. General-(i,k) A0(5) distinctness (one Weil nontriviality step).
 3. `r≥3` sparsity strata (needed for w=Θ(n), the actual prize band) — genuinely new obstruction, not curve-reducible.
 4. Write-up-only remainders (E4 write-up, normalizer check, Goursat packaging) — not open mathematics, just unwritten.
@@ -372,6 +381,10 @@ monodromy/AG form ⟺ Layer 2 (`notes/handoff_targetE_layer2_2026-07-20.md`).
 | FKM Prop 1.1 unconditional pairwise application | **[RETRACTED]** — misstated hypothesis; fails "tier 2" by p^{1/4}; survives only as per-field decidable criterion | `notes/conditioned_Rk_route.md` §8→§9 |
 | Fold-tower degree reduction (general-w Stepanov plan) | **[STRUCTURALLY BLOCKED]** — works only on fold-invariant configs, zero leverage on the gas | `stepanov_cube.md` |
 | P1 ("gas≡0 mod s") for z=0 fiber decomposition | **[REFUTED]** — 80,736 explicit counterexamples | `notes/zero_fiber_recursion.md` |
+| Excess symmetry-class count is `O(1)` (handful of classes) | **[REFUTED]** — grows ~`n^{0.6}` at n≤512; still ≪`Θ(n)` (Target E margin) | `notes/targetE_excess_classes.md`; `experiments/targetE_excess_classes_large.py` |
+| Gas excess-class ratio classification (`α₀,α₁` thin structured set) | **[DEAD]** — 0/18 gas classes in `μ_n` or `±η^k`; short-word collapses are pigeonhole | `notes/targetE_gas_ratio_census.md` |
+| Density-aware Stepanov by dropping HBK Lemma 3 (`AB>t`) | **[DEAD as route past `s^{2/3}`]** — Lemma 3 not necessary for this P, but `D·A~s^{4/3}≫ABC~s` still locks the ledger | `notes/targetE_conic_density_aware.md` |
+| Crude-bound constant `C~n^{1/3}` deficit | **[REFUTED]** — `C→6` bounded (antipodal condensate sets the constant); lands on (V), not around it | `targetE_gap_is_logarithmic.md` |
 
 ## D3. Surviving/active route and current bound
 
@@ -386,6 +399,12 @@ monodromy/AG form ⟺ Layer 2 (`notes/handoff_targetE_layer2_2026-07-20.md`).
 | Fold reduces Target E to one signed-root LO bound `LO≤Cs^{−1}` | [DERIV] — LO bound itself [NOT FOUND] in literature | `notes/targetE_fold_LO_litcheck.md` | — |
 | w=2 is the base case of the 2-adic fold tower for w=Θ(n) | [DERIV, structure] | `notes/targetE_w2_to_wn_transfer.md` | — |
 | Two-condition Stepanov/resolvent reduction `X(z)≤2N_res(z)` | [THM], verified 0/16k violations | `notes/two_condition_stepanov.md` | — |
+| `N(0,0)∈{0,2s}` by `3∤s`/`3|s` on the collision conic | **[THEOREM]** — cube pairs iff `ω∈μ_s` | `notes/targetE_extremal_proof_attempt.md` Thm A; cf. Route 1(a) |
+| `3|s` ⇒ `max N ≥ 2s`, achieved at `(u,v)=(0,0)` | **[THEOREM]**; at `ρ≈1` equality **[MEASURED]** across many s | `notes/targetE_extremal_incompatibility.md`, `notes/targetE_extremal_proof_attempt.md` |
+| `3∤s` at `ρ≈1`: `N/s^{2/3}` decays (`δ≈0.39` on `s=2^v≤128`); extremal ≠`(0,0)` | **[MEASURED]** | `notes/targetE_extremal_incompatibility.md`; `experiments/targetE_extremal_incompatibility.py` |
+| Conjecture B: `3∤s`, `(u,v)≠(0,0)`, `s≤√p` ⇒ `N=o(s^{2/3})` | **[OPEN]** — residual after Thm A; any `δ>0` beats `s^{11/3}` | `notes/targetE_extremal_proof_attempt.md` |
+| (JD-mix) = resonant Vinogradov = collision-conic `O(1)` | **[DERIV]** — sharpens the Track C/D identification after (JD-alg) banked | `notes/V_JD_mix_equals_conic.md` |
+| Compose(1): full-`F_3` NP mass on Deg; Gen cancel; Non≈0 | **[MEASURED / LIVE]** — commit = Deg-only / Conjecture B | `notes/layer2_compose1_glue_test.md` |
 
 **Lean summary:** `Proxigap/TargetEBound.lean` (`card_Sol_le`, `R_3≤2s⁴`, header
 explicitly states "this file does not advance Target E — it fixes the
@@ -398,15 +417,22 @@ identification of the (e₁,e₂)-grouping). No Lean proof of the `s^{11/3}` or
 
 > **Prove `max_p excess(p,s) ≤ C·s³` for s=2^v, p≈s²** — equivalently
 > `max_{u,v} #(μ_s²∩C_{u,v})=O(1)` on the collision conic, equivalently big
-> geometric monodromy of the twist family (= Track C's Layer 2), equivalently
-> the signed-root LO bound `LO≤Cs^{−1}`.
+> geometric monodromy of the twist family (= Track C's Layer 2 = (JD-mix)),
+> equivalently the signed-root LO bound `LO≤Cs^{−1}`.
 
 True (measured to s=512); needed only in bounded/`≍` form; proved only to
 `s^{11/3}`/`s^{18/5}` (both ~s^{2/3} above target); not reachable by any
 current finite-field method (each of Weil, Stepanov/Corvaja–Zannier, moment
-ladder, Stickelberger provably stops short, for distinct proved reasons).
-Explicitly characterized as the finite-field analogue of the number-field
-subspace theorem.
+ladder, Stickelberger, beyond-Lemma-3 Stepanov, gas-class formulas
+provably stops short, for distinct proved reasons). Char-0 obstruction
+(`N(0,0)=2s` when `3|s`) is excised by the FFT domain; residual is
+Conjecture B (nonzero fibers when `3∤s`). Explicitly characterized as the
+finite-field analogue of the number-field subspace theorem.
+
+**Active commit (after compose(1)).** Full-`F_3` NP sits on degenerate
+classes (`layer2_compose1_glue_test.md`). Prove Conjecture B / additive
+`O(1)` only for reducible tensors (repeats, `0`, antipodes); do not budget
+AG cancel on generics for the mixing gap.
 
 ---
 
@@ -550,6 +576,16 @@ needed at prize scale (huge index, smooth μ_n, worst-case not random).*
 | #17 | Two-condition Stepanov/subgroup intersections | Line case [tight, NOT FOUND to improve]; multi-shift improvement [NOT FOUND to transfer] to this object | D | `notes/lit_sweep17_two_condition_Stepanov.md` |
 | #18 | Conditioned signed energy of √-root atoms under Σc=Σc′ | [NOT FOUND]; closest published object treats wrong domain (interval roots, not constrained subgroup) | D | `notes/lit_sweep18_conditioned_R_k.md` |
 | #19 | Cross-domain (EC/modular forms, coding theory, cryptography) sweep for `R_3` 6th moment | [NOT FOUND] any lead beating banked `s^{11/3}`; convergent with #9/#11/#13/#17 from an independent (external) search; two new in-house-first dead ends (dual-BCH/Kasami, subgroup Salié); corroborates Piece-B joint sign+fold LO as sharpest open gap | D | `notes/lit_sweep19_cross_domain_R3_moment.md` |
+| #20 | Pointwise wall / FF model / circle STARKs / annulus \(R_3\) | (1A) packaged \(E^+((H+c)^2)\) [NOT FOUND]; (1B) conic pointwise \({\|H\|}^{1/2}\) & clean \(L^2\) pencil [NOT FOUND], line \(2/3\) tight; (2) FF coset-Mellin \(\sqrt q\) [NOT FOUND], KR/Sawin critical variance yes; (3) circle CA via BCIKS transfer [FOUND 2024/278]; domain-\(p\) design for Track A [NOT FOUND]; annulus classical \(E_3\) **covered** (Shkredov FFA 2014 / MRSS 6.5), Vinogradov \(R_3\) still open | D/E | `notes/lit_sweep20_pointwise_FF_circle_annulus.md` |
+| #21 | Signed / non-positive large sieve; twisted energies; \(E(\Gamma)-8E(\Gamma^2)\) | **[NOT FOUND]** all exact asks; closest = Shkredov \(T^g\) (PSD in apps), Kowalski dual LS (\(\ell^2\)), abs. \(\chi\)-bilinear over subgroups; confirms ⅛-rung needs new signed input | D | `notes/lit_sweep21_signed_largesieve.md` |
+| #22 | Joint \((P,Q)\) incomplete quadratic + twist | Full-field Mellin/\((\mathcal F,\mathcal F\otimes L_\chi)\) Goursat **[FOUND]** (Katz/FKM); incomplete joint / 6th-Gaussian over \(\mu_n\) / Salié-twist phases / \(E(\Gamma^2)=\tfrac18 E(\Gamma)\) / mixed \(\sum P^3\overline Q^3\) all **[NOT FOUND]** | D | `notes/lit_sweep22_joint_PQ.md` |
+| #23 | Effective Laurent / torsion mod \(p\) / GCD | Aliev–Smyth \(N_{\mathrm{tor}}(n,d)\) **[FOUND]** (codim-2 OK; \(N_0\) algorithmic); \(\#(\mu_n^k\cap V(\mathbb F_p))\) **[NOT FOUND]**; Levin/BCZ/CZ FF char-0 **[FOUND]**; mod-\(p\) GCD **[NOT FOUND]**; Silverman \(\mathbb F_q[T]\) blocks FF→mod-\(p\) transfer | D | `notes/lit_sweep23_Laurent_GCD.md` |
+| #24 | Hua/VMVT on subgroups; EC along \(\mu_{2^v}\); \(\ell^2\)-decoupling→\(\mathbb F_p\) | (1) MM \(J_3\ll\|A\|^{35/9}\) for sparse \(A\subseteq\mathbb F_p\) **[FOUND partial]** (covers \(s=3,k=2\), not critical \(\|A\|^3\)); Hua-on-subgroups **[NOT FOUND]**; (2) Wooley nested EC in number/function fields **[FOUND]** (TDI+\(p\)-adic/degree); nesting along \(\mu_{2^v}\) **[NOT FOUND]**; (3) \(\mathbb Q_p\) parabola decoupling **[FOUND]**; BD-style \(\ell^2\) decoupling over \(\mathbb F_p\) / \(\delta\)-net on parabola **[NOT FOUND]** — \(R_3\ll s^3\) not covered | D/E | `notes/lit_sweep24_VMVT_Hua_EC_decoupling.md` |
+| #25 | Sinnott/FW; splitting-boundary \(v_{\mathfrak p}\); Weber; Baker–Yu | (1) \(\mu=0\) via \(\Gamma\)-transform of rational measures **[FOUND]**; Sinnott→divisibility-event counting **[NOT FOUND]**; (2) classical split law + Hasse/local norms **[FOUND]**; packaged split→inert valuation jump for fixed \(\alpha\) **[NOT FOUND]**; (3) Weber open; Miller \(h^+(256)=1\); FK \(\ell<10^9\); Sinnott \((U:C)=c\cdot h\) **[FOUND]**; (4) Yu effective / Tate–Voloch qualitative **[FOUND]**; counting/average over many sums **[NOT FOUND]** | D | `notes/lit_sweep25_Sinnott_Weber_BakerYu.md` |
+| #26 | (Arithmetic) self-averaging | Physics SA (Aharony–Harris / Wiseman–Domany) **[FOUND]**; phrase “arithmetic self-averaging” **[NOT FOUND]** (coinage); direct physics→Conj:SA transfer **blocked**; ANT shape analogues (BV, almost-all vs all, Var over families) **[FOUND]**; \(\mathrm{Var}_p(\Exc)\) **[NOT FOUND]** | D | `notes/lit_sweep26_self_averaging.md` |
+| #27 | Standard conjectures ⇒ \(R_3\ll n^3\) at \(\sqrt p\)? | **None imply target.** GRH/EH/Lindelöf: no documented implication for mixed \(W\) (**[NOT FOUND]** Ankeny→subgroup cancel); SP conjectures miss mixed phase; \(E^+\ll n^{2+o(1)}\) **provably insufficient** for 6th moment; mod-\(p\) GCD / growing-family Deligne **[NOT FOUND]**; Cramér/Chowla predict heuristically only | D/E | `notes/lit_sweep27_conjectures_imply_R3.md` |
+| #28 | Ternary near-min-weight of split \(p\)-ary BCH (\(n\mid p-1\), \(\delta=\gamma n\), wt \(O(w)\)) | Classical / Assmus–Mattson / MacWilliams: wrong scale (no poly(\(n\))); Krasikov–Litsyn: binary small-\(t\), binomial near \(n/2\); Ding–Li–Helleseth: extension length \(q^m-1\), no match; sparse-divisibility / Coppersmith: search not count; Lam–Leung: char-0 only — **poly(\(n\)) gas bound [NOT FOUND]**; heuristic main term \(\to0\) | D | `notes/lit_sweep28_BCH_ternary_near_min_weight.md` |
+| #29 | Costas: all large orders algebraic? | Extinction of sporadics/UE **conjectured** (Drakakis–Iorio–Rickard 2011), not proved; exhaustive: 1 sporadic at 27, **0** at 28–29; poly(\(n\)) sporadic bound **[NOT FOUND]**; symmetry⇒algebraic **[NOT FOUND]** (anti-reflective fails); Welch \(=\) discrete exp on \(\mathbb F_p^\times\), exact count \(2(p-1)\varphi(p-1)\) | — | `notes/lit_sweep29_Costas_sporadic_algebraic.md` |
 
 **Supporting (non-numbered):** `literature.md` (citation-hub map, confirms
 the same hole bibliometrically); `minimal_reading_list.md` (annotated

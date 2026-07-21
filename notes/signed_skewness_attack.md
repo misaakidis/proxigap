@@ -167,3 +167,5 @@ sign-blindness — i.e. an almost-orthogonality bound for the `μ_{s/2}`-twisted
 tracks the sign of the cross terms. This is the corpus's standing `[NOT FOUND]` (conductor-scaling
 signed large sieve); the new precision is that it is needed *only* for the ⅛-rung's `E_arith`
 fluid, the anchor and the `N_3` fluid now being unconditional via OSV.
+**Lit confirmation:** [lit_sweep21_signed_largesieve.md](lit_sweep21_signed_largesieve.md) —
+all exact asks **[NOT FOUND]** (incl. \(E(\Gamma)-8E(\Gamma^2)\)).

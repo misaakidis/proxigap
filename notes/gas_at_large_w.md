@@ -23,7 +23,9 @@ Notation. `M,M'\subseteq\mu_n`, `|M|=|M'|=m`, `\sigma_M=\prod_{a\in M}(X-a)\mid 
   `p`. So `D` is a multiple of `\prod_{j=0}^w(X-g^j)` — **the gas is exactly the set of low-weight
   codewords of the mod-`p` cyclic (BCH) code with `w+1` consecutive zeros, minus the
   `μ_{d_0}`-invariant ones** (which are the char-0 family `Λ_0`). This is a genuinely new, exact
-  reformulation.
+  reformulation. Lit sweep on whether classical BCH weight theory bounds this ternary near-min
+  count by `poly(n)`: [`lit_sweep28_BCH_ternary_near_min_weight.md`](lit_sweep28_BCH_ternary_near_min_weight.md)
+  — **[NOT FOUND]** (wrong regime: extension-field / small-\(t\) / full alphabet).
 - **Char-0 vacuity in the window is a theorem** (`char0_general_mw.md`): for `w<s<d_0` we have
   `d_0\nmid s`, so no `μ_{d_0}`-invariant `\delta` exists — **every window collision is a pure
   mod-`p` accident**.

@@ -84,29 +84,22 @@ def main():
     print("Lang-Weil test for absolute irreducibility of V_{m,w}  (d = m-1-w, deg = w!)")
     print("ratio = #V(F_p) / p^d   ->  1  iff absolutely irreducible")
     print("=" * 96)
-    cases = [(4, 2), (5, 2), (6, 2), (7, 2),
-             (5, 3), (6, 3), (7, 3),
-             (6, 4), (7, 4), (8, 4),
-             (7, 5), (8, 5)]
+    # d = 1 only: the cost is p^d * O(p^2), so d >= 2 is out of reach at informative p.
+    cases = [(4, 2), (5, 3), (6, 4), (7, 5), (8, 6)]
     primes = [101, 211, 401, 809, 1601]
     print(f"{'m':>3} {'w':>3} {'d':>3} {'deg':>4} | " +
-          " ".join(f"{'p='+str(p):>13}" for p in primes))
+          "  ".join(f"{'p='+str(p):>7}" for p in primes))
     for (m, w) in cases:
         d = m - 1 - w
-        if d >= 3:
-            continue                       # p^d enumeration too big
-        row = []
-        for p in primes:
-            if p ** d > 3_000_000:
-                row.append("     -")
-                continue
-            c = count_V(m, w, p)
-            row.append(f"{c}/{p**d}={c/p**d:.4f}")
+        row = [f"{count_V(m, w, p)/p**d:.3f}" for p in primes]
         print(f"{m:>3} {w:>3} {d:>3} {factorial(w):>4} | " +
-              " ".join(f"{r:>13}" for r in row))
+              "  ".join(f"{r:>7}" for r in row))
     print()
-    print("NOTE d=0 rows: V is a finite scheme of length w!; the ratio is then just the")
-    print("     number of F_p-rational points out of w! geometric ones.")
+    print("WARNING.  A degree-w! curve has genus up to O((w!)^2), so the Weil error")
+    print("2g*sqrt(p)/p is ~20/sqrt(p) at w=3 and ~1e4/sqrt(p) at w=5,6.  The rows for")
+    print("w >= 4 are therefore INCONCLUSIVE at these primes -- they must not be read as")
+    print("evidence for OR against absolute irreducibility.  Only w=2 is settled, and")
+    print("that by the rank argument (Gram = (I+J)/2, rank m-1 >= 3), not numerically.")
 
 
 if __name__ == '__main__':

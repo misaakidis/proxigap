@@ -1,0 +1,95 @@
+# Session 2026-07-21: four routes closed, three corrections, one convergent diagnosis
+
+*What was established, what was refuted, and what the pattern of refutations implies. All four
+lines opened this session terminated negatively; the value is in the structural reasons and in
+the theorems proved along the way. Companions: `THE_RESIDUE.md` (updated), `THE_ROOT.md`,
+`PHYSICS_REALITIES.md`, `PROGRAM_sidon_primes.md` (now marked refuted).*
+
+---
+
+## 1. Theorems proved
+
+| result | statement | where |
+|---|---|---|
+| monotonicity in `w` | `Λ_max(m,w+1) ≤ Λ_max(m,w)`; fibres nest under the added constraint | `sidon_Bm_propagation.md` |
+| perfect Sidon, unconditional | `P_w` is `B_2[1]` for **every** odd `p` and **every** `w ≥ 2`; hence `Λ_max ≤ 2C(n,m)/((n−m+1)(n−m+2))`, arithmetic-free | ” |
+| complement duality | `m ↔ n−m` is an exact fibrewise involution on `Λ_max` (`z ↔ −z`), via triangular unipotent `φ` on `(e_1..e_w)`; `N_sp(n,m) = N_sp(n,n−m)` | `sporadic_variety_m5_m6.md` |
+| the fold is a bijection | `M ↔ (M², d)`; even power sums descend verbatim, odd ones become moments of the signed fibre-difference against **odd frequencies on a half-window**. In char 0 the lift is unique from `j=1` alone, recovering `Λ = Λ₀` | `fold_descent_contraction.md` |
+| the sporadic variety | `V_{m,w} = π⁻¹(L)`, a complete intersection: `dim = m−1−w`, `deg = w!`. At `w=2` a single quadric, **degree 2 and absolutely irreducible for every `m ≥ 4`**; dimension grows linearly | `sporadic_variety_m5_m6.md` |
+| `N_sp` at `m=4`, quenched | `Q(b,c)` monic in `c` ⟹ `T ≤ 2n` ⟹ `N_sp(n,4,p) ≤ (n−3)/12` **uniformly in `p`**, nearly sharp | `Nsp_prime_dependence.md` |
+| condensate = torsion | the condensate is the torsion locus of `V`, the gas the non-torsion `μ_n`-points; re-derives Conway–Jones as a case of Laurent's theorem | `sporadic_variety_m5_m6.md` |
+
+## 2. Routes closed, with the reason
+
+**Sidon / `B_h[g]` structure.** `B_2[1] ⇏ B_m[f(m)]`: upper bound `C(k,m−2)/C(m,2)`, lower
+bound by pigeonhole, and they meet within a factor 2 for Singer and Bose–Chowla sets. The
+sharpest witness is the **full parabola over `𝔽_q`** — our own curve with `μ_n` enlarged —
+which is perfect Sidon and attains the ceiling. So Sidon-ness is not the distinguishing
+property. What distinguishes `μ_n` is *saturation* `A = C(n,m)/p^w`, and `A < 1` holds
+precisely when `γ ≳ 1/log p`: **the route is non-trivial exactly on the KKH boundary and
+nowhere better.** Total purchase over the trivial bound: a factor `(n−m)²/2`.
+
+**Fold / RG descent.** The lift multiplicity `C_u` matches its pigeonhole lower bound to
+within a percent (2024 vs 2049; 33.99 vs 34; 338.8 vs 351) — there is **no arithmetic
+rigidity in the lift beyond counting**, which was the entire hoped-for mechanism.
+`Σ_u log₂ C_u ≈ n/p^γ`, so the descent needs `γ log₂ p ≳ log₂ n` where the truth needs only
+`≳ 1`; the loss factor is exactly the number of rungs, the diagonal being re-paid at each.
+One rung worsens the quantity in 18/18 cases. The density `μ = m/n` doubles per rung
+(support escape closed: `p_j(M) = p_j(S) + 2p_j(D)`), and the extremal profile is the duality
+fixed point — so the descent is weakest at `m = n/2` *because* that point is self-dual.
+
+**Subgroup point count on the sporadic variety.** Degree stays 2 and absolute irreducibility
+holds for all `m ≥ 4`, so the Weil licence is present — but *dimension* grows linearly, and
+comparison against the trivial bound gives the criterion `d² < (m−1)/2`, i.e. at `w=2`
+**`m = 4` alone**. The crossover is the constant 4, not a growing function. Even at full Katz
+strength the route reaches only `γ > μ/2`, which at `μ = 1/2` misses the open window by a
+factor 2 and lands inside the already-proved Delsarte region: **it proves nothing new even at
+its theoretical maximum.**
+
+**Prime exclusion.** `3 | p−1` refuted (O/E `0.968` against `1.002`, 73 pairs, 4816 orbits);
+`v₂(p−1)` excess, `5|p−1`, `7|p−1`, `ω(p−1)` all null; Fermat-ness O/E `1.000`. The recorded
+`p = 65537` anomaly is **100% a density effect**. The `p`-dependence of `N_sp` is pure
+density, `N_sp ≈ Poisson(n³/24p²)`. Bad primes are the *small* primes — and smallness is not
+a congruence class, so there is nothing to exclude: `p = n+1 = 65537` at `n = 65536` is a
+standard NTT modulus and a legitimate challenge instance with `N_sp = 2730`.
+
+## 3. Corrections to the corpus
+
+1. **`G(0) = Λ₀ + n·N_sp` is false for `m ≥ 6`.** Sporadic orbits can have nontrivial
+   dilation stabiliser (orders 2, 4, 8 observed), so orbits are short. Counterexample
+   `n=64, m=6, p=193`: `(G−Λ₀)/n = 33.5`. Correct form `G(0) = Λ₀ + Σ|O|`. Holds at `m=4`.
+   **Any argument assuming complete orbits at `m ≥ 6` must be re-checked.**
+2. **`Λ_max = O(n^{7/4})` at `m=4` was crossover-specific.** Uniformly in `p` the method
+   gives `O(n²)`, and `Θ(n)` is attained. "`m=4` closed" stands; the exponent was overstated.
+3. **The earlier "`N_sp` shows no growth in `n`" was a sampling artefact** of only ever
+   testing large `p` relative to `n`. `sup_p N_sp = Θ(n)`.
+4. An apparent `m=8` excess was investigated and **retracted by its own author** — it does not
+   track `4|m`; it is a broad ≈2× under-prediction of the density null in the low-density
+   tail for all `m ≥ 7`, mechanism unverified.
+
+## 4. The convergent diagnosis
+
+Four independent routes, four different failure modes on the surface, one diagnosis
+underneath: **the object is counting-generic.** The Sidon bound is non-trivial exactly where
+the counting threshold sits. The fold's lift multiplicity equals its counting prediction to a
+percent. `N_sp` at `m=4` is Poisson with the density parameter, to four decades. The variety
+route's crossover is where the Weil error meets the counting bound.
+
+In every case the counting heuristic already predicts the truth, and the failure is that we
+cannot *prove* the heuristic. This is the pseudorandomness statement of `THE_ROOT.md` §4.3,
+now with four independent confirmations rather than as a suspicion. It also explains the
+recurring complaint recorded in `PHYSICS_REALITIES.md` §4 — *our methods average, the question
+is extremal* — from the other side: averaging methods reproduce the heuristic exactly, and the
+heuristic is right, but reproducing it is not proving it.
+
+**Consequence for strategy.** No internal structural argument has any visible purchase,
+because there is no structure: every place we have looked, the object matches its own random
+model. This is not an argument that the challenge is unprovable, but it is an argument that
+the remaining moves are (i) an external arithmetic input strong enough to certify the
+heuristic, or (ii) a proof technique that certifies pseudorandomness without exhibiting
+structure. Nothing in the corpus currently supplies either.
+
+**What is *not* closed.** The `m`-dependence — uniformity in `m` — remains untouched by
+everything above, and every route that closed did so at fixed small `m` or by an argument
+whose loss scales with `m`. The residue is unchanged: `γ*(n) = O(1/log n)`, uniformly in `m`,
+with `m = n/2` now understood as the self-dual point where it is hardest.

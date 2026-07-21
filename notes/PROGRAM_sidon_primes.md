@@ -1,5 +1,15 @@
 # Program: Sidon structure + fold descent + a prime-exclusion input
 
+> **STATUS 2026-07-21, end of session: this program is REFUTED at every link that was open.**
+> L3 proved (monotonicity). L4 proved false with matching bounds, and the Sidon route caps
+> exactly at the KKH boundary. **L5 (fold descent) does not contract** — lift multiplicity
+> matches the counting heuristic to within a percent; loss factor = number of rungs. **L6 is
+> misdirected**, not merely unproven: at `m=4` the `p`-dependence of `N_sp` is pure density,
+> the bad primes are the *small* ones, smallness is not a congruence class, and the extremal
+> case `p = n+1` (e.g. `p = 65537`, a standard NTT modulus) is a legitimate challenge instance
+> that cannot be excluded. The `3 | p−1` hypothesis is refuted (O/E `0.968`, 4816 orbits).
+> Kept as a record of a coherent program and how it failed. See `SESSION_CLOSURES.md`.
+
 *2026-07-21. Written in response to the working intuition that the proof leverages the
 smooth-domain hypothesis specifically, combines several fields, and bottoms out in a
 property of Sidon sets together with a property of primes. This note states that intuition

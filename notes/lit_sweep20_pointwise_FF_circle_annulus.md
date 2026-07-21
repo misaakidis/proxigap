@@ -74,15 +74,20 @@ S(G;f)\ll \tau\,p^{-\eta_n(\varepsilon)}.
 \]
 Nontrivial below the Weil threshold \(\tau\ge\sqrt p\).
 
-**Cite.** Bourgain–Garaev-type bounds; Kerr–Shparlinski arXiv:2003.06165 —
-\(\max_a|\sum_{x\in\mathcal H}e_p(ax)|\ll H^{5/8+o(1)}\) for \(H>p^{1/4}\).
+**Cite (linear phases).** Di Benedetto–Garaev–Garcia–González-Sánchez–Shparlinski–
+Trujillo, arXiv:2003.06165 (not Kerr–Shparlinski): for \(p^{1/4}<H<p^{1/2}\),
+\(\max_a|S_a(\mathcal H)|\lesssim H^{1-31/2880}\). *(Earlier sweep misattributed \(H^{5/8}\); that
+exponent is not the main theorem of 2003.06165.)*
 
-**Transfer.** Covers linear phases over \(H\) at \(|H|\sim\sqrt p\). Quadratic phase
-\(e_p(u\,x(x+c))\) over \(H\): completing / Weil on the Artin–Schreier cover gives
-\(O(\sqrt p)\) over the full field; over a **subgroup** of size \(\sqrt p\) the Ostafe–Shparlinski–
-Voloch technology applies when \(\tau\ge p^{3/7+\varepsilon}\) (includes \(\sqrt p\)). Exact constant /
-power for the specific phase \(ux(x+c)\) should be checked case-by-case — not a
-packaged “\(E^+((H+c)^2)\)” theorem.
+**Cite (quadratic / Weil over \(G\)).** OSV arXiv:2211.07739 Thm 1.1: for any
+\(f\in\mathbb F_p[X]\) of degree \(n\), \(\tau\ge p^{3/7+\varepsilon}\),
+\(S(\mathcal G;f)\ll\tau p^{-\eta_n(\varepsilon)}\) with \(\eta_1=\eta_2=\tfrac7{27}\varepsilon\).
+At \(\tau=p^{1/2}\) take \(\varepsilon=1/14\): \(\eta_2=1/54\). Uniform in all nonzero coefficient
+vectors; \(f(x)=ax^2+bx\) is the binomial base case (Lemma 3.7). Full fetch:
+see session notes / user Fetch 1–2 (2026-07-20).
+
+**Transfer.** Quadratic phase \(e_p(u\,x(x+c))\) over \(H\) of size \(\sqrt p\) is covered by
+OSV with saving \(p^{-1/54}\) (relative to \(\tau\)). Not a packaged “\(E^+((H+c)^2)\)” theorem.
 
 ### Prompt 1A [NOT FOUND]
 
