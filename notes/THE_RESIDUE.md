@@ -28,6 +28,16 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
   negative unconditional. The best unconditional result in that direction — Glibichuk–Konyagin,
   `|G|^{Ω(log ℓ)}` — falls far short. This calibrates the difficulty: we are attempting something
   the authors of the field state as an open conjecture and use only conditionally.
+- **Independent convergence on (R).** The third-party `rs-mca` campaign (P. Chojecki,
+  LLM-driven, not peer-reviewed, ~2 months of work) states its **Conjecture 27.1 = (R)**, in our
+  open window, as open. It converged on the same object, the same core, and the same barriers,
+  and stopped in the same place. Its norm-relaxation ceiling is **exactly our banked `φ(n)`
+  loss** — independently computed shortfalls of `2.2×10⁷` and `≈2.4×10⁷` bits at `n = 2^21`.
+  `RS_disproof_v3` is **sound but not material**: it disproves the *no-slack, up-to-capacity*
+  form, its own cap `g* ≈ H₂(ρ)/log₂|B|` is our saturation boundary, and at KoalaBear its floor
+  is vacuous for every `γ > 0.0322` against our window `[0.0476, 0.125]` — **disjoint**, `1.48×`
+  margin, short by a factor `6000` at the nearest point. Its construction is our `Λ₀` restated as
+  a lower bound, already owned by `char0_general_mw.md` and `lambda0_growth.md`.
 - **Their positives stop at Johnson** (Thm 1.5's hypothesis is literally `γ ∈ (0, 1−√ρ)`); the
   improvement is in the exception *count*, never the radius. Nothing external currently reaches
   into the open window.

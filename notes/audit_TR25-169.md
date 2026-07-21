@@ -428,3 +428,123 @@ security-bits ledger.**
 **Red-flag verdict on §8: none fired.** No proof of anything on our open list; no contradiction of
 any `[THM]`; no excluded-tool-class made to work. The section is an application of Lemma 6.1, already
 audited.
+
+---
+
+# APPENDIX B — Kambiré `2604.09724` vs Thm 7.1: the three questions
+
+*Read: title/abstract, §1, Theorem 1 + "Setting parameters", §2 construction and the counting setup
+(pp. 1–3). Not read: the Linnik computation in full, or the closing sections.*
+
+## B.0 ⚠ POINT (3) FIRST — the chain does not exist, because I retracted its first link
+
+**The coordinator's point (3) is built on my §3.1 cross-link, which I retracted earlier this same
+turn in Appendix A.0 (before this message arrived).** So, explicitly:
+
+```
+   (R)  ⟹  BCIKS Conj 1.12   —  FALSE, retracted (A.0): monotonicity in w runs the wrong way,
+                                 and the subgroup-size ranges are disjoint.
+   Conj 1.12  ⟹  Kambiré unconditional  —  MOOT, and doubly so: Kambiré does not use Conj 1.12
+                                            at all (B.2).
+```
+
+**So the feared position — "we are trying to prove something that implies a counterexample to
+something we also want to be true" — does not arise.** But the worry is a good one and deserves an
+answer that does not depend on my retraction. Here it is, in three layers:
+
+**Layer 1 — different quantities.** (R) bounds `Λ_max`, the **list size** at a single word.
+Kambiré Thm 1 bounds `|{z ∈ 𝔽_p : Δ(f+zg, C) ≤ δ}|`, the **number of bad scalars** on one line.
+These are different functionals. Thm 1.9 runs *gaps ⟹ list-decoding*, so a **gaps failure is the
+conclusion of that implication, not its hypothesis** — it does not hand back a list-size lower bound.
+`[DERIV]` **⚠ Flagging for the corpus:** `lit_2026_proximity_papers.md` glosses KKH as
+"`2^{Ω(1/η)}` **close points**", and `lambda0_growth.md` matches that against `Λ₀`, a **list**
+count. If "close points" there means bad scalars, that identification needs re-checking. **I have not
+verified it either way and it should not be assumed.**
+
+**Layer 2 — even read as list sizes, the numbers are compatible.** Kambiré produces `n^C` — a
+**polynomial** count. (R) asserts `Λ_max ≤ poly(n)`. **A polynomial lower bound does not contradict a
+polynomial upper bound.** What Kambiré refutes is the `n^τ`-*bounded* proximity gaps conjecture (for
+every `τ`), which is a much stronger requirement than ours. `[DERIV]`
+
+**Layer 3 — why both are true at once, structurally.** Both the counterexamples and our target are
+the *same* pseudorandomness statement, read at different redundancies `w`. Recall
+`A = C(n,m)/p^w` and my monotonicity theorem `Λ_max(m,1) ≥ Λ_max(m,w)`:
+- at `w = 1` with a small field, `A ≫ 1`, fibres are huge, and "sums spread out" is exactly what
+  *builds* the counterexample (it supplies many distinct bad `z`);
+- at `w = γn`, `A ≪ 1`, and the same pseudorandomness makes fibres `O(1)` — our target.
+
+The crossover `A = 1` is at `γ ≍ 1/log p`. **That is why all three derivations — KKH, Kambiré's
+`η = 2/(K log₂ n)`, and our own `Λ₀ = 2^{(H(ρ)/2)/η}` — land on `1/log n`: it is the same threshold.**
+No contradiction; one phenomenon, two sides. `[DERIV]`
+
+## B.1 POINT (1) — does Kambiré reach the interior? **NO, and it moves the wrong way.**
+
+**Theorem 1 (Kambiré), as stated.** For every constant `C > 0` and rate `ρ ∈ (0, ½)`, there are
+infinitely many `(n,k)` with `δ = (1 − k/n) − Ω(1/log n)` such that: there is a prime `p < n^A`,
+`p ≡ 1 (mod n)`; with `ω` a primitive `n`-th root in `𝔽_p^×`, **`D = ⟨ω⟩`** and `C = RS[𝔽_p, D, k]`,
+there exist `f,g` with `|{z : Δ(f+zg, C) ≤ δ}| ≥ n^C` and `Δ([f,g], C²) > δ`.
+
+**Our domain, confirmed.** `n := sm` with `s = 2^α` and `m = 2^{2^α/K − α}`, so
+`n = 2^{2^α/K}` — **a power of two**, and `D = ⟨ω⟩ = μ_{2^v}` exactly. `[VERIFIED from the parameter
+setting]` So this *is* the `μ_{2^v}` instantiation of Thm 7.1 that I flagged as possible in §2.3;
+`H = ⟨ξ⟩` of order `s`, `H^{(+r)}` the restricted `r`-fold sumset, `f = X^{rm}`, `g = X^{(r−1)m}` —
+the same template.
+
+**The capacity gap, computed exactly.** He sets `η := (1−ρ) − δ = 2/s`, and identity (2) of the
+parameter setting gives `K log₂ n = s`. Hence
+```
+        η  =  2 / (K log₂ n) ,        K ≈ max{ C/(ρ log(1/(2ρ))) , 9/(2 log 8) } .
+```
+**[DERIV, mine, from his identities]** Two consequences:
+
+1. `η = Θ(1/log n)` — **squarely the KKH strip**, exactly as my §2.3 estimate predicted. My earlier
+   conclusion **stands, now against the explicit construction rather than a generic estimate.**
+2. **The trade-off runs against the interior.** `K` grows linearly in `C`, so demanding more bad
+   scalars (`n^C`) forces `η` *smaller* — i.e. **closer to capacity, further from our window.** The
+   construction cannot be pushed up into `γ ≳ 1/8`; pushing it at all pushes it the wrong way.
+
+**Note the coordinate identity:** his `η = (1−ρ) − δ` and our `γ = (1−δ) − ρ` are the *same
+quantity*. So Kambiré sits at `γ = 2/(K log₂ n)` — the **lower edge** of our open window, with a
+constant that shrinks as `C` grows.
+
+**A genuine consistency check, and a pleasing one.** `lambda0_growth.md` predicts that at
+`γ = c/log₂ n` the char-0 count is polynomial of degree `H(ρ)/(2c)`. With `c = 2/K` that degree is
+`H(ρ)K/4 ∝ C`. Kambiré independently constructs `n^C`. **His construction's polynomial degree and our
+`Λ₀` classification's predicted degree are proportional, with the same parameter.** Two independent
+derivations agreeing on the exponent is a real check on our char-0 classification. `[DERIV]`
+
+## B.2 POINT (2) — **UNCONDITIONAL.** And the mechanism matters.
+
+Kambiré does **not** assume Conjecture 1.12. Where Thm 7.1 requires `|E^{(+ℓ)}| ≥ a` as a hypothesis
+about a *given* `𝔽_q`, Kambiré **chooses the prime last**: he fixes the combinatorial data
+(`s, r, m, H`), notes the subset sums `Σ_{i} ξ_i` are distinct in characteristic zero, and then uses
+a **quantitative Linnik theorem** to produce `p ≡ 1 (mod n)` with `p < n^A` at which the relevant
+subset-sum values remain distinct in `𝔽_p`. `[VERIFIED — this is his stated two-part structure]`
+
+> **This is the whole trick, and it is worth banking as a technique:** the conjectural hypothesis
+> (large restricted sumset over a *fixed* field) is replaced by a *characteristic-zero distinctness
+> fact plus prime avoidance*. Quantifier order does the work — `∃p` after `∃` combinatorics, rather
+> than `∀p`.
+
+**Consequences for our external picture:**
+- TR25-169 §7's prime-field negative is **no longer conditional** in the `μ_{2^v}` case; Kambiré
+  supplies it outright. Our §4 ledger row ("TR25-169 conditional; KKH unconditional") should be
+  amended to include Kambiré as the explicit, constructive route.
+- It **corroborates**, by construction, the corpus's own measurement that the bad primes are the
+  *small* ones (`p < n^A`), which the coordinator has recorded in `PROGRAM_sidon_primes.md`.
+- **[GAP — technique]** "Characteristic-zero distinctness + quantitative Linnik to select a good
+  prime" is not in our toolkit. Note it is used here to *build a counterexample*; whether it can be
+  inverted to *exclude* bad primes (which is what we would want) is not obvious and I make no claim.
+
+## B.3 Red-flag verdict on Kambiré
+
+**None fires, but one item needs the corpus's attention.**
+- Proves nothing on our open list; `n^C` is polynomial and compatible with (R).
+- Contradicts no `[THM]`. My monotonicity result is what *explains* the compatibility (B.0 Layer 3).
+- Excluded-tool-classes: he uses restricted sumsets, but for a **support lower bound** — the
+  direction our corpus already excludes for our purposes. Not a working instance of a barred method.
+- **⚠ Action item:** the "close points" ↔ "list size" identification flagged in B.0 Layer 1 should be
+  checked by whoever owns `lambda0_growth.md`. If KKH's `2^{Ω(1/η)}` counts bad *scalars* rather than
+  *codewords*, then the claim that `Λ₀` "reproduces the KKH lower bound" is comparing two different
+  functionals, and the `[EXACT]` tag on `log₂Λ₀·η = 0.5000` would need re-reading. **I have not
+  resolved this and it is the one thing in this audit I would not leave alone.**
