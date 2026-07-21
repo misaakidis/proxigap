@@ -56,7 +56,7 @@ spectra / Gurvits capacity (no usable tensoring; stability lost at the mod-p agg
 |---|---|---|
 | norm-per-rung adversarial audit | `audit_norm_per_rung_PROMOTED.md` | **PROMOTE to [THM]**; corrected prize-box margins 81–84 bits; external consistency vs 680 §3.2 passes in full |
 | p-jet / Witt-carry syndromes | `jet_witt_carry_axis.md` | carry canonical **[THM]** (formula, redundancy criterion, height cap); level-2 collective hope **REFUTED with an exact null** (carry cloud counting-generic; syzygy rank test matches equivariance-only prediction 0/0/10/31); two new extinction laws; open doors: level-3 probe, fold×Witt interlock |
-| B=4 block-free census | `blockfree_census_B4.md` | Λ_max = O(1) in-strip; maxima **bulk** on the block-free stratum; **p=1249** real isolated arithmetic outlier (19 orbit-events, PTE-degree-4 structure, E₄-injectivity fails sub-threshold, Λ_max still 2); repulsion **dissolved** (conditioning turns deficit into 11% surplus at live primes) |
+| B=4 block-free census | `blockfree_census_B4.md` | Λ_max = O(1) in-strip; maxima **bulk** on the block-free stratum; **p=1249** real arithmetic outlier (19 orbit-events, PTE-degree-4 structure, E₄-injectivity fails sub-threshold, Λ_max still 2 — "isolated" at m=8 was corrected by the completed m=10 band to a FAMILY {1217, 1249, 2113, 2273, 2657}, see the note's addendum); repulsion **dissolved** (conditioning turns deficit into 11% surplus at live primes) |
 | gas-death law + max-in-sector | `gas_death_capacity_law.md` | capacity law **HOLDS** (member c≈1, pair c≈1.5–1.7 — the two copies of entropy); max-in-deep-sector **HOLDS on full fibres** (0/38, in the zero-OR-short tower sense) |
 | SOS after slice-invariance | `sos_status_narrowed.md` | **ALIVE, narrowed**: slice-invariance does NOT derive the SOS floor (corrects `norm_per_rung` §1's "one number four ways" — narrative, not derivation); certified-dual caveat does NOT kill the hierarchy; integrality encoding **provably blind** (death = pure mod-p lift-merging, measured); the degree-6 character-SDP at n=16, p=17 vs 97 remains THE decisive experiment (scoped, deliberately not run) |
 | condenser impossibility lit | `condenser_lower_bound_verdict.md` | sweep32 **CONFIRMED at source** (no impossibility exists; question unposed); BKR is additive + rate→0 and its μ_n analogue is exactly the block-full locus (R★) removes; **DZ provenance FIX**: cite THE_ROOT's dichotomy as a pair (DZ mod-ℓ via KKPR; Voloch/Derksen–Masser mod-𝔭); refs/dvornicich2002.pdf does not exist in this repo |
@@ -85,9 +85,11 @@ spectra / Gurvits capacity (no usable tensoring; stability lost at the mod-p agg
   surplus (census). The jets agent's odd-coordinate sub-birthday deficit is recorded into the
   same verdict. The collective argument, if it exists, will not come from measured structure
   surplus **or** deficit.
-- **The m=10 census** completed after the census agent's cutoff: full band confirms the m=8
-  picture (bulk-dominated, max fibre growing with m at p_min only, w=5 E_w-injective across
-  the band tail). Raw table: scratchpad `bf_census_B4_m10.json` (this session's environment).
+- **The m=10 census** completed after the census agent's cutoff: Λ_max = O(1) across the full
+  band and bulk-dominated maxima confirmed — but the m=8 "p=1249 isolated" verdict is
+  **corrected**: at m=10 the super-null primes are a FAMILY ({1217, 1249, 2113, 2273, 2657},
+  r up to ≈50), consistent with the same k=7 PTE-degree-4 solutions padded to higher m. See
+  the addendum in `blockfree_census_B4.md`.
 
 ## 4. State of the programme question after this session
 

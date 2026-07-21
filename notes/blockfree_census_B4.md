@@ -73,3 +73,34 @@ Nothing in this strip exceeds the random model collectively. The one super-rando
 | 6 | gas-death = capacity N_bf^{2/w} (~2727 w4, ~560 w5), not n^2/4 | [MEASURED] | this strip; n^2/4 was n=16 w=3 |
 | 7 | repulsion = annealed-vs-quenched + conditioning artefact | [MEASURED] | p=17 live-prime surplus is the key |
 | 8 | engine correct: selfcheck + dilation + indep power sums | [MEASURED] | 608 pairs reproduced |
+---
+
+## Addendum (post-cutoff): the completed m=10 band — the outlier is a FAMILY, not a point
+
+*Added by the orchestrator after pid 7193 finished (46/46 primes; raw table `bf_census_B4_m10.json`,
+log `census_m10.log`, this session's scratchpad). Units: subset pairs; divide bulk counts by 32 for
+orbit events. All rows [MEASURED].*
+
+- **Λ_max = O(1) across the full band at m=10**: max fibre 8 (bulk) at p_min=97, 4 at 193, ≤3 by
+  257, and ≤2 everywhere past p=673. w=5: max ≤ 4 at p_min, ≤2 through p=1409, 1 (E_w-injective)
+  beyond — with one sporadic 16-pair cell at p=1409. (R★) never stressed.
+- **The §"outlier discipline" verdict "p=1249 real but ISOLATED" is corrected by the m=10 data —
+  it is a family.** Nonzero-pair tail at m=10 (w=4, ratio r = pairs/E_U): p=1217 r≈4.6 (4320
+  pairs), **p=1249 r≈35.6** (30432), **p=2113 r≈36.8** (3840), **p=2273 r≈49.7** (3872), p=2657
+  r≈10.7 (448), p=3169 r≈1.6 — against r ≈ 0.03–0.9 at ordinary primes. The two "smaller sporadic
+  1-event spikes" of the m=8 run (2113, 2273) are strong at m=10: the m=8 read was an
+  m-resolution artifact.
+- **[DERIV, plausible — not independently characterized]** The m=10 growth at p=1249
+  (608 → 30432 pairs, factor ≈ 50) is consistent with padding the *same* underlying k=7
+  disjoint-7-subset PTE-degree-4 solutions with common elements, i.e. the same arithmetic
+  objects seen at higher m, not new solutions. The per-prime membership of the family and its
+  m-scaling law are the concrete open measurement.
+- **Consequences.** (i) Sub-threshold E₄-injectivity failure is a positive-density-looking
+  phenomenon along the band tail at m=10 — the large-p rigidity threshold is doing real work
+  against a persistent family, not one accident. (ii) The family primes are the sharpest known
+  laboratory for the counterexample-side question (`condenser_lower_bound_verdict.md` §6): any
+  super-poly block-free construction would have to amplify exactly this kind of solution, and
+  here Λ_max stubbornly stays 2. (iii) Follow-up (replaces "hunt the arithmetic invariant of
+  p=1249"): compute the disjoint-7-subset PTE-degree-4 solution count over the band as a
+  function of p and test membership {1217, 1249, 2113, 2273, 2657} against arithmetic
+  discriminators; note v₂(p−1) is NOT the discriminator (checked at m=8).
