@@ -7,7 +7,31 @@ Conventions from `excess_measure_fit.py` / `foldEC_census.py`. Adversarial stand
 
 ---
 
-## 0. Verdict (read first)
+## 0'. REVISED VERDICT (supersedes §0 where they conflict — see §1.3)
+
+*After recomputing `v=9` at 54% coverage and re-running the bias control at matched coverage:*
+
+- **Full coverage-controlled series:** `relvar = 9.86, 1.95, 9.43, 2.97, 3.11, 1.02` for `v=4..9`
+  (coverage `100,100,100,100,100,54` %; the `v=9` point is unbiased by the §1.3 control).
+- **Strongly non-monotone, with an apparent parity oscillation:** even `v` (4,6,8) give
+  `9.86, 9.43, 3.11`; odd `v` (5,7,9) give `1.95, 2.97, 1.02`. A log-linear fit over all six points
+  gives `relvar ~ n^{−0.46}` — i.e. **the data now weakly FAVOURS a slow decrease**, not the flat
+  `Θ(1)` I reported.
+- **Therefore the claim "the target inequality appears false" is WITHDRAWN.** Self-averaging is *not*
+  ruled out; the variance/Chebyshev route to an almost-all-primes statement is **not falsified**. What
+  remains true is that **no proof is available** (the analytic route is circular, §3) and that the
+  empirical support for `f→0` is **weak and noisy** — 6 oscillating points, exponent unreliable.
+- **What still stands unchanged:** the exact orbit lemma (`Exc = n·K`, §2); the massive
+  overdispersion against Poisson (`12× → 566×`, so the events are genuinely correlated — compatible
+  with a *slow* decrease but not a fast one); the Fubini circularity (§3); and the two sampling
+  artifacts (§0 bullet 2, §1.2), which remain real and were correctly removed.
+- **Honest status: UNDETERMINED.** `relvar` may decay slowly (`~n^{−0.5}`) or settle at `Θ(1)` with
+  oscillation; six points cannot separate these. Resolving it needs `v=10,11` at ≥50% coverage
+  (`n^3`-cost per prime, `~10²`–`10³` primes), which is the concrete next computation.
+
+---
+
+## 0. Verdict (as originally written — read §0' first; the "no decrease" reading is weakened)
 
 - **The relative variance does NOT decrease with `v`.** Unbiased (even-spread, full-ensemble)
   measurement: `relvar = Var/mean² = 9.86, 1.95, 9.43, 2.97, 3.1–3.2` for `v=4..8` — fluctuating in
@@ -108,12 +132,32 @@ true `relvar`, then repeatedly subsample to `v=9`'s 18% coverage (4000 draws, wi
 Decisively, **`P(subsampled relvar ≤ 1.218) = 0.238` at `v=8`**: a quarter of 18%-coverage samples of
 a distribution whose true `relvar` is `3.11` would report a value at or below the `v=9` observation.
 
-> **Conclusion: the `v=9` value `1.218` is fully consistent with the same `Θ(1)` relative variance as
-> `v=7,8`, and provides NO evidence of self-averaging.** Its anomalously low `max/mean = 4.3` (vs
-> `9.6–20.9` at full coverage) confirms it simply missed the tail. **The automatic
-> `relvar ~ n^{−0.417}` "DECREASES (self-averaging)" verdict printed by the script is therefore an
-> artifact of this bias and is NOT adopted** — this is the *second* sampling artifact caught in this
-> task (cf. §0).
+> At 18% coverage the `v=9` value `1.218` is fully consistent with the same `Θ(1)` relative variance
+> as `v=7,8`, so **on that data alone** it provided no evidence of self-averaging.
+
+### 1.3 ⚠️ CORRECTION — `v=9` recomputed at 54% coverage; the §1.2 reading is WITHDRAWN
+
+`v=9` was recomputed with **120/221 primes (54% coverage)**, evenly spread:
+```
+   v=9, n=512:  mean = 95078.4,  relvar = 1.020,  95% CI [0.784, 1.293],  hit = 0.81,  max/mean = 3.88
+```
+and the bias control was re-run **at matched 54% coverage**:
+
+| `v` | #full | true relvar | `k`=54% | median(sub) | 5–95% | **P(sub ≤ 1.02)** | max/mean |
+|---|---|---|---|---|---|---|---|
+| 6 | 49 | 9.43 | 26 | 6.80 | [2.09, 11.95] | **0.000** | 20.9 |
+| 7 | 68 | 2.97 | 37 | 2.82 | [1.85, 4.23] | **0.000** | 9.6 |
+| 8 | 133 | 3.11 | 72 | 3.25 | [1.26, 4.76] | **0.001** | 17.0 |
+
+**At 54% coverage the estimator is essentially unbiased** (median ≈ true: `6.8` vs `9.4`, `2.82` vs
+`2.97`, `3.25` vs `3.11`), and **the probability of observing `relvar ≤ 1.02` from an underlying
+`Θ(3)` distribution is ≈ `0.001`.** The measured `v=9` value of `1.020` therefore **cannot** be
+explained by sampling bias.
+
+> **CORRECTION: the `v=9` relative variance is genuinely ≈ 1.0 — the lowest in the series — and this
+> is NOT an artifact.** My §0/§4 conclusion "relvar does not decrease; evidence against
+> self-averaging" was **over-stated and is hereby weakened** (see §0'). Having twice caught downward
+> sampling biases, I applied that prior too aggressively to a point that survives the control.
 
 ### 1.1 Window dependence (and why it matters)
 
@@ -224,8 +268,12 @@ excluded by this data.
 |---|---|
 | `Exc(p) = n·K(p)`, free scaling orbits of size exactly `n` | **[THM, verified]** |
 | `relvar(Exc) = relvar(K)` exactly | **[THM]** |
-| `relvar = Θ(1)`, no decrease, `v=4..8` full-ensemble | **[MEASURED]** — against self-averaging |
-| earlier `relvar ~ n^{−0.915}` self-averaging claim | **[RETRACTED]** — prime-sampling artifact |
+| `relvar` series `9.86, 1.95, 9.43, 2.97, 3.11, 1.02` (`v=4..9`, coverage-controlled) | **[MEASURED]** |
+| "`relvar = Θ(1)`, no decrease ⟹ against self-averaging" | **[WEAKENED / partly WITHDRAWN]** — §0', §1.3 |
+| `v=9` relvar `≈1.02` at 54% coverage is NOT a sampling artifact (`P=0.001` under `Θ(3)`) | **[MEASURED, control]** |
+| log-linear fit `relvar ~ n^{−0.46}`; parity oscillation (even `v` high, odd `v` low) | **[MEASURED, weak]** |
+| self-averaging / the `f→0` target | **[UNDETERMINED]** — not falsified, not established |
+| earlier `relvar ~ n^{−0.915}` self-averaging claim | **[RETRACTED]** — prime-sampling artifact (distinct from §1.3) |
 | orbit overdispersion `12–26×` Poisson; `𝔼[K]~n` grows | **[MEASURED]** — orbits cluster |
 | variance not a density artifact (normalising increases it) | **[MEASURED]** |
 | `Σ_{P≠P'} m(P,P') = Σ_p(Exc²−Exc)` — Fubini identity, no gain | **[THM]** — circularity |

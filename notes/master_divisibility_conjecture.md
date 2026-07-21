@@ -113,19 +113,27 @@ Sanity: `simdiv` reproduces the known excesses exactly (`n=16,p=257 → 144`; `p
 | 2 | **4** | 32 | 1820 | 23 | **23** | 688328 | 2726400 | 3.466 | 19.12 | **0.942** |
 | 2 | **5** | 16 | 1165 | 15 | **15** | 8289584 | 30396800 | 2.105 | 4.13 | **1.223** |
 | **4** | **6** | **16** | **0.126** | **15** | **0** | 0 | 0 | 0 | 0 | 0 (uninformative) |
+| **4** | **5** | **32** | **0.071** | **23** | **0** | 0 | 0 | 0 | 0 | 0 (uninformative) |
 | 4 | 5 | 8,16 | ≤0.018 | 8,15 | **0** | 0 | 0 | 0 | 0 | 0 (vacuous) |
 | 6 | 7 | 8 | 2.5e−6 | 8 | **0** | 0 | 0 | 0 | 0 | 0 (vacuous) |
 
 ### 3.1 The `w=4` attempt — the best feasible configuration is still uninformative
 
-`(w=4, κ=6, n=16)` maximises `L` subject to `n^κ ≤ 2·10⁷`, giving `L_pred = 0.126` — i.e. an expected
-`≈1.9` accident-carrying primes among the 15 available. **Measured: 0 hits, `Exc ≡ 0` at all 15
-primes** (179 s). Under the annealed model `P(0 hits) = e^{−1.89} = 0.15`, so this is *consistent*
-with MSD-at-annealed-strength, and equally consistent with the excess being *more* suppressed at
-`w=4`. **With zero observations neither reading can be distinguished: the configuration yields no
-information about the constant or the shape.** This is the empirical confirmation of §2: even the
-single best feasible `w=4` point cannot test the conjecture, and `w≥6` is short by ~20 orders of
-magnitude. **The cross-rung validation is therefore not merely unfinished — it is unattainable.**
+Both feasible `w=4` configurations were run to completion, at full prime coverage:
+
+| config | `L_pred` | #p | expected hits | **measured hits** | `P(0 | annealed)` | time |
+|---|---|---|---|---|---|---|
+| `κ=6, n=16` | 0.126 | 15 | ≈1.9 | **0** | `e^{−1.89}=0.15` | 179 s |
+| `κ=5, n=32` | 0.071 | 23 | ≈1.6 | **0** | `e^{−1.63}=0.20` | 554 s |
+
+`(κ=6,n=16)` maximises `L` subject to `n^κ ≤ 2·10⁷`. **Both returned `Exc ≡ 0` at every prime.**
+Each outcome is individually *consistent* with MSD-at-annealed-strength (`P(0) = 0.15, 0.20`), and
+equally consistent with the excess being *more* suppressed at `w=4`; jointly `P(0,0) ≈ 0.03`, which is
+mildly low but not anomalous. **With zero observations neither reading can be distinguished: these
+configurations yield no information about the constant or the shape.** This is the empirical
+confirmation of §2 — even the two best feasible `w=4` points cannot test the conjecture, and `w≥6` is
+short by ~20 orders of magnitude. **The cross-rung validation is therefore not merely unfinished — it
+is unattainable.**
 
 **Readings.**
 - **At critical density the ratio is ≈ 1** in every well-sampled row (`1.122, 0.942, 1.223`): the
