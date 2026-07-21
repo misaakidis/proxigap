@@ -32,6 +32,15 @@ numbers. Both halves have been probed hard with negative results, recorded below
 
 ## 2. Why entropy fails, stated precisely — and what it implies
 
+> **⚠ CORRECTION 16 (`injectivity_inequality.md`).** The premise of this section is **false**.
+> Information theory bounds entropy from *above* routinely — subadditivity, Shearer's lemma, Han's
+> inequality — and that is exactly the entropy method, assessed separately and correctly in
+> `INFORMATION_THEORY_LENS.md` §3 (caps at Johnson on (R4)). The decoder conclusion below survives
+> on its own terms; the reasoning that produced it does not. **What the correction yielded:** given
+> the right conditioning — *blocks*, not coordinate subsets — the same machinery gives a new
+> unconditional bound `Λ_max ≤ 2^{n−d₀}`, valid at every `z`, in the open window where Johnson does
+> not apply.
+
 The failure has a clean cause, and it is not incidental:
 
 > **Information theory bounds entropy from *below*** (you cannot compress below the entropy).
