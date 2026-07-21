@@ -70,7 +70,7 @@ labelled so. `w = 2` throughout. §§1–6: `n ∈ {16, 32}`, `p ∈ {17, 97, 19
   in `lambda0_growth.md`. So the fixed point obeys the corpus's own `max(A, Λ₀)` law and is *not* a
   separate threat. The raw ratio `G(0)/A` is **not** bounded (it reaches `145`), but only because
   `A → 0` there; `max(A, Λ₀)` is the correct denominator.
-- **`z=(0,0)` is the UNIQUE anomalous fibre.** A stabiliser computation classifies the short orbits
+- **`z=(0,0)` is the UNIQUE anomalous fibre** ⚠ *(true only at `w=2`; refuted for `w≥3` in §18.2)*. A stabiliser computation classifies the short orbits
   completely: only `{(0,0)}` and the punctured line `e₁=0` (orbits of size `n/2`). The line's max is
   *below* the generic max in **42 of 44** cases; the 2 exceptions are `3` vs `2` at `A = 0.19`
   (integer granularity). **The proof shape closes on the generic part alone.**
@@ -887,3 +887,198 @@ problem — only that it is smaller and sharper.
   character sum are infeasible there, and I know of no cheaper exact route.
 - The `O(n^{3/4})` Weil bound of §13.3 is a **sketch**, not a proof: I did not verify the constant or
   the genus-0 parametrisation's behaviour at the points where `b`, `c`, or `d` degenerates.
+
+---
+
+# STEP 1(3) — THE FIBRE IS A CONSTANT-WEIGHT CODE: `Λ_max = O(1)` unconditionally for `γ > ρ(1−ρ)`
+
+*2026-07-21. This is the strongest result in this note and it needs no arithmetic input at all —
+no gas conjecture, no `N_sp`, no character sums. It is a classical coding bound applied to an object
+we only just recognised as a code.*
+
+## 17.1 The separation lemma (proof)
+
+**Lemma.** If `M ≠ M'` are `m`-subsets of `μ_n` with the same `(e_1,…,e_w)`, then
+`|M \ M'| ≥ w+1`, hence Hamming distance `d(M,M') ≥ 2(w+1)`.
+
+*Proof.* Let `C = M∩M'`, `S = M\M'`, `S' = M'\M`, `k = |S| = |S'|`. The monic polynomials
+`f_M = ∏_{x∈M}(X−x)` and `f_{M'}` agree in their top `w+1` coefficients, so `deg(f_M − f_{M'}) ≤ m−w−1`.
+Also `f_M − f_{M'} = f_C·(f_S − f_{S'})` with `deg f_C = m−k`, and `f_S − f_{S'} ≠ 0` (as `S ≠ S'`)
+of degree `≤ k−1` (leading terms cancel). Hence `m−k ≤ m−w−1`, i.e. `k ≥ w+1`. ∎
+
+**So each fibre is a binary code of length `n`, constant weight `m`, minimum distance `≥ 2(w+1)`.**
+
+## 17.2 The Plotkin/Johnson bound
+
+Standard argument: `M` codewords, `s_k` = number with a 1 in column `k`, `Σ_k s_k = |C|·m`.
+```
+   C(|C|,2)·2δ  ≤  Σ_{i<j} d(c_i,c_j) = Σ_k s_k(|C|−s_k) ≤ |C|²m − |C|²m²/n = |C|²·m(n−m)/n
+```
+giving, with `δ = w+1`,
+```
+   ┌─────────────────────────────────────────────────────────────────┐
+   │   Λ_max  ≤   (w+1)·n / ( (w+1)·n − m(n−m) ) ,   valid whenever  │
+   │             (w+1)·n > m(n−m) ,  i.e.   γ > ρ(1−ρ)               │
+   └─────────────────────────────────────────────────────────────────┘
+       γ := (w+1)/n ,  ρ := m/n .   Asymptotic value:  γ / (γ − ρ(1−ρ)).
+```
+**This is an absolute constant — no dependence on `n`, `p`, or any arithmetic.** It bounds *every*
+fibre, not just `z=0`, so it bounds `Λ_max` directly.
+
+## 17.3 Verification — 0 failures
+
+Checked against exact fibre maxima (DP at `w=2`; full enumeration at general `w`), every case where
+the bound applies:
+
+| n | p | m | w | denom | Johnson | ⌊·⌋ | **true `Λ_max`** | holds |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 17 | 13 | 2 | 9 | 5.333 | 5 | 3 | ✓ |
+| 16 | 17 | 14 | 2 | 20 | 2.400 | 2 | 1 | ✓ |
+| 16 | 17 | 15 | 2 | 33 | 1.455 | 1 | 1 | ✓ |
+| 16 | 97 | 13 | 2 | 9 | 5.333 | 5 | 2 | ✓ |
+| 32 | 97 | 30 | 2 | 36 | 2.667 | 2 | 1 | ✓ |
+| 32 | 97 | 31 | 2 | 65 | 1.477 | 1 | 1 | ✓ |
+| 16 | 17 | 8 | 4 | — | 5.00 | 5 | 2 | ✓ |
+| 16 | 17 | 12 | 4 | — | 2.50 | 2 | 1 | ✓ |
+| 16 | 17 | 8 | 5 | — | 3.00 | 3 | 2 | ✓ |
+| 16 | 17 | 12 | 6 | — | 1.75 | 1 | 1 | ✓ |
+| 32 | 97 | 6 | 8 | — | 2.18 | 2 | 1 | ✓ |
+| … ~60 further `(n,p,m,w)` … | | | | | | | | **✓ (0 failures)** |
+
+## 17.4 The region it settles
+
+`Λ_max ≤ γ/(γ − ρ(1−ρ))`:
+
+| `ρ` | `ρ(1−ρ)` | `γ=.20` | `γ=.25` | `γ=.30` | `γ=.40` | `γ=.50` |
+|---|---|---|---|---|---|---|
+| 0.50 | 0.2500 | — | — | 6.00 | 2.67 | 2.00 |
+| 0.40 | 0.2400 | — | 25.00 | 5.00 | 2.50 | 1.92 |
+| 0.30 | 0.2100 | — | 6.25 | 3.33 | 2.11 | 1.72 |
+| 0.25 | 0.1875 | 16.00 | 4.00 | 2.67 | 1.88 | 1.60 |
+| 0.20 | 0.1600 | 5.00 | 2.78 | 2.14 | 1.67 | 1.47 |
+| 0.10 | 0.0900 | 1.82 | 1.56 | 1.43 | 1.29 | 1.22 |
+
+- **`γ > 1/4` gives `Λ_max = O(1)` for EVERY density `ρ`** (`max_ρ ρ(1−ρ) = 1/4`).
+- At `ρ = 1/2` the threshold is exactly `γ = 1/4`.
+
+**⚠ Honest scope.** `γ = ρ(1−ρ)` is the Plotkin point, and the bound degrades *discontinuously*: below
+it the denominator turns non-positive and the bound is **vacuous**, not weak. General constant-weight
+codes at `γ < ρ(1−ρ)` can be exponentially large (Gilbert–Varshamov), so **no coding-theoretic bound
+will do better below the threshold** — Singleton gives `2^{n(1−2γ)}`, Elias–Bassalygo similar. The
+arithmetic (`N_sp`, the gas, everything in §§10–16) is needed **only for `γ ≤ ρ(1−ρ)`**, and that is
+where the corpus's hard regime (`γ → 0`, `γ ≈ 1/log n`) entirely lives. **This does not touch the
+KKH strip.** I also cannot rule out that this bound is already known to the corpus — it is a textbook
+argument, and its novelty here is only the recognition that a fibre *is* a constant-weight code.
+
+---
+
+# STEP 0 — porting to `w = Θ(n)`: two claims survive, two are REFUTED
+
+Exact full enumeration of all `C(n,m)` subsets, general `w`, at `n=16` (`p=17,97,193`, `w=2..6`,
+`m=6,8,10,12`) and `n=32` (`p=97,193`, `w=2,4,8`, `m=6,8`).
+
+## 18.1 The general-`w` stabiliser computation (redone as asked)
+
+The dilation acts as `e_j ↦ c^j e_j`. So `c` stabilises `z` iff `c^j = 1` for every `j` with `e_j ≠ 0`:
+```
+      Stab(z) = μ_{gcd(n, g)} ,   g := gcd{ j : e_j ≠ 0 }   (g := 0, i.e. gcd = n, when z = 0)
+      orbit size = n / gcd(n, g)
+```
+At `w = 2` this gives only `{1, n/2, n}` — the §7.4 trichotomy. **At `w ≥ 3` there are many more
+strata**, one for each `d = 2^i` dividing `n`: the `z` supported on indices divisible by `d`.
+
+## 18.2 ⚠ REFUTED: `z=0` is NOT the unique anomaly once `w ≥ 3`
+
+| n | p | m | w | max by orbit size `{size: max fibre}` | winner |
+|---|---|---|---|---|---|
+| 16 | 17 | 8 | 2 | `{1: 54, 8: 45, 16: 49}` | `z=0` |
+| 16 | 17 | 8 | **3** | `{1: 6, 8: **7**, 16: 5}` | **orbit-size-8 stratum** |
+| 16 | 17 | 6 | **3** | `{1: 0, 8: **5**, 16: 4}` | **orbit-size-8 stratum** |
+| 16 | 97 | 6 | 3 | `{8: 3, 16: 3}` | tie |
+| 32 | 97 | 8 | 4 | `{1: 4, 8: 3, 16: 4, 32: 4}` | tie |
+
+At `w = 3` the intermediate stratum (`z` supported on even indices) **beats both `z=0` and the generic
+maximum**. §7.4's "`z=0` is the unique obstruction" was a `w=2` accident. The correct statement is
+that the anomalous set is the union of the short-orbit strata indexed by `d | n`, `d > 1`.
+
+## 18.3 CONFIRMED: `Λ₀ = C(n/d₀, m/d₀)` and `Λ₀ = O(1)` at `w = Θ(n)`
+
+Verified at every general-`w` case: `G(0) = Λ₀` exactly whenever `Λ₀` dominates, with
+`d₀` = least power of 2 exceeding `w`. E.g. `n=16, w∈{4,5,6}` ⟹ `d₀=8`, `Λ₀ = C(2, m/8)`:
+`m=8 → C(2,1) = 2 = G(0)` ✓; `m=12 → 8∤12 → Λ₀ = 0 = G(0)` ✓; `n=32, w=4, m=8` ⟹ `d₀=8`,
+`C(4,1) = 4 = G(0)` ✓.
+
+**At `w = γn`, `d₀ ≈ γn`, so `n/d₀ ≈ 1/γ = O(1)` and `Λ₀ ≤ 2^{1/γ} = O(1)`** — exactly as predicted.
+Confirmed numerically: `Λ₀ ≤ 4` at every `w ≥ 4` case tested, versus `Λ₀ = 70` at `w=2, n=32, m=16`.
+**The `w=2` corner really was degenerate, and everything is better at challenge parameters.**
+
+## 18.4 CONFIRMED: at `w = Θ(n)` the whole landscape is `O(1)`
+
+At `n=16, w ≥ 4` (`γ ≥ 0.25`): `Λ_max ∈ {1,2}` in every case, over three primes. At `n=32, w=8`
+(`γ=0.25`): `Λ_max = 1`. This is exactly what §17 predicts and explains — and it is *not* a
+fluctuation to be bounded probabilistically, it is forced by the code separation.
+
+---
+
+# STEP 1(1) — ⚠ QUANTIZATION REFUTED (and it fails worst exactly where it was wanted)
+
+The premise was: sporadics come in `μ_n`-orbits of size exactly `n`, so `G(0) − Λ₀ ∈ nℤ` and one never
+needs a sharp count. **Both halves are false.**
+
+**The action is not free.** `cM = M` iff `M` is a union of `⟨c⟩ = μ_d` cosets. For such `M`,
+`p_j(M) = Σ_a a^j·(d if d|j else 0)`, so `p_1 = … = p_{d−1} = 0` *identically*. Hence:
+- `d ≥ d₀` ⟹ `M` is char-0 (counted in `Λ₀`);
+- **`2 ≤ d < d₀` ⟹ `M` is sporadic with a nontrivial stabiliser**, orbit size `n/d`, and this
+  genuinely occurs.
+
+**Measured counterexamples at `w=2`** (`d₀=4`, so `d=2` half-orbits are possible):
+
+| n | p | m | `G(0)` | `Λ₀` | `(G(0)−Λ₀)/n` | integer? |
+|---|---|---|---|---|---|---|
+| 32 | 97 | 8 | 1260 | 28 | **38.50** | ✗ |
+| 32 | 97 | 12 | 24808 | 56 | **773.50** | ✗ |
+| 64 | 257 | 8 | 67224 | 120 | **1048.50** | ✗ |
+| 32 | 353 | 12 | 1896 | 56 | **57.50** | ✗ |
+
+4 of 14 cases. And the source is exactly identified: `G_ap − Λ₀` (antipodal-pair unions, `d=2`) is an
+exact multiple of `n/2` — `16 = 1·(n/2)`, `80 = 5·(n/2)`, `128 = 4·(n/2)`, `3040 = 95·(n/2)`.
+
+**Worse, the gain vanishes at challenge parameters.** The smallest sporadic orbit has size
+`n/d` with `d ≤ d₀/2`, i.e. size `≥ 2n/d₀`. At `w = γn`, `d₀ ≈ γn`, so the quantum is
+```
+        2n/d₀  ≈  2/γ  =  O(1)
+```
+**not `n`.** So at `w = Θ(n)` the quantization buys nothing at all: one would still need a sharp
+count. The idea works only in the `w = O(1)` corner, and even there only up to half-orbits.
+
+---
+
+## 19. Where this leaves the programme
+
+```
+   γ > ρ(1−ρ)   :  Λ_max = O(1),  PROVED unconditionally (§17), constant γ/(γ−ρ(1−ρ)).
+                   No arithmetic needed.  Covers all ρ once γ > 1/4.
+   γ ≤ ρ(1−ρ)   :  coding theory is vacuous (Plotkin point); the arithmetic residue of
+                   §§10–16 is required.  The corpus's hard regime (γ → 0, γ ≈ 1/log n,
+                   the KKH strip) lies entirely here.  UNTOUCHED.
+```
+
+Corrections to earlier sections forced by this round:
+1. §7.4 / §0 "`z=0` is the unique anomalous fibre" — **true only at `w=2`**. At `w ≥ 3` the
+   intermediate short-orbit strata can exceed it (§18.2).
+2. The quantization premise — **refuted** (§ above), with explicit counterexamples, and it degrades
+   to a quantum of `O(1)` at `w = Θ(n)`.
+3. §§10–16's `N_sp` apparatus is **not wrong but is confined to `γ ≤ ρ(1−ρ)`**; above the threshold
+   §17 supersedes it entirely.
+
+## 20. Coverage for §§17–19
+
+- **Exact.** All fibre counts by exact DP (`w=2`) or exhaustive enumeration of all `C(n,m)` subsets
+  (general `w`), with `Σ = C(n,m)` asserted. Johnson bound checked in ~60 applicable cases,
+  **0 failures**; it is never tight (typically 1.5–2× the truth).
+- General-`w` enumeration reached `n=16` (all `m`, `w ≤ 6`, three primes) and `n=32`
+  (`m ≤ 8`, `w ∈ {2,4,8}`). `n=32, m=8, w=8` and beyond were not reached — enumeration is `C(n,m)`.
+- The separation lemma and the Plotkin derivation are **proved above**, not measured; the numerics
+  only confirm them.
+- **Not addressed:** anything at `γ ≤ ρ(1−ρ)`. §17 gives no information there, and I make no claim
+  that the coding view helps below the Plotkin point.

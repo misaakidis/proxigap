@@ -660,6 +660,43 @@ def g00_charsum(n, p, m):
     return tot.real / (p * p)
 
 
+# ==================================================== STEP 1 -- the coding bound
+# SEPARATION LEMMA.  If M != M' are m-subsets of mu_n with the same (e_1..e_w) then
+# |M \ M'| >= w+1, so d_Hamming(M,M') >= 2(w+1).
+#   Proof: f_M - f_{M'} = f_C * (f_S - f_{S'}) with C = M and M', S = M\M', S' = M'\M.
+#   The left side has degree <= m-w-1 (top w+1 coefficients agree); deg f_C = m-|S| and
+#   f_S - f_{S'} is nonzero, so m-|S| <= m-w-1, i.e. |S| >= w+1.
+# Hence every fibre is a binary constant-weight code (length n, weight m, distance >= 2(w+1)),
+# and the Plotkin/Johnson bound applies.
+
+def johnson_bound(n, m, w):
+    """Plotkin/Johnson bound on EVERY fibre: Lambda <= (w+1)n / ((w+1)n - m(n-m)).
+    Returns None when the denominator is <= 0 (bound vacuous below the Plotkin point
+    gamma = rho(1-rho)).  Verified against exact fibre maxima in ~60 cases, 0 failures."""
+    den = (w + 1) * n - m * (n - m)
+    return None if den <= 0 else (w + 1) * n / den
+
+
+def stabiliser_orbit_size(z, n):
+    """Orbit size of a fibre label z = (e_1,...,e_w) under the dilation e_j -> c^j e_j.
+    Stab(z) = mu_{gcd(n, g)} with g = gcd{j : e_j != 0} (g = 0, gcd = n, when z = 0)."""
+    from math import gcd
+    g = 0
+    for j, ej in enumerate(z, start=1):
+        if ej != 0:
+            g = gcd(g, j)
+    return 1 if g == 0 else n // gcd(n, g)
+
+
+def d0_of(w):
+    """Least power of 2 exceeding w.  Char-0 solutions are unions of mu_{d0}-cosets,
+    so Lambda_0 = C(n/d0, m/d0) when d0 | m (else 0).  At w = gamma*n this is O(1)."""
+    d = 1
+    while d <= w:
+        d *= 2
+    return d
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:2] == ["summary"]:
