@@ -548,3 +548,120 @@ subset-sum values remain distinct in `𝔽_p`. `[VERIFIED — this is his stated
   *codewords*, then the claim that `Λ₀` "reproduces the KKH lower bound" is comparing two different
   functionals, and the `[EXACT]` tag on `log₂Λ₀·η = 0.5000` would need re-reading. **I have not
   resolved this and it is the one thing in this audit I would not leave alone.**
+
+---
+
+# APPENDIX C (2026-07-21) — adjudicating the rs-mca claim about Theorem 4.6
+
+*Requested: adjudicate the third-party `rs-mca` campaign's claim that "BCHKS25 Theorem 4.6 is not
+actually proved in the paper / its printed linear-in-`n` constant is unproved", plus a reported "32×
+undershoot in the ABF survey's rendering." rs-mca is unrefereed, LLM-driven, and has already
+retracted one of its own theorems — treated here as a lead to check, not a finding.
+I read §§3–4 in full for this (pp. 21–29).*
+
+## C.0 First: do we lean on Thm 4.6 anywhere? **NO.**
+
+`grep -rn "4\.6" notes/` in the BCIKS / 2025-2055 / TR25-169 context returns **nothing** — only
+`proximity-visual.html` CSS (`4.6rem`) and a `§14.6` section number in the session archive, both
+irrelevant. **No corpus note cites BCIKS/TR25-169 Theorem 4.6.** So even if the claim were fully
+correct, we inherit no gap. This is the operative answer for us. `[VERIFIED by grep]`
+
+## C.1 What Theorem 4.6 says, and how it is proved
+
+**[THM 4.6, as stated]** `C = RS_k[𝔽_q, D, k]`, `|D| = n`, dimension `k+1`, `ρ = k/n`. For any
+`u_0,…,u_M : D → 𝔽_q` and `γ ∈ (0, 1−√ρ)`, the **list-correlated-agreement exceptional set** `E`
+(scalars `z` where some line point is `γ`-close but `[u_0,…,u_M] ∉ C^{M+1}` on that agreement set)
+satisfies
+```
+        |E|  ≤  M · ( [2(m+½)⁵ + 3(m+½)γρ]/(3ρ^{3/2}) · n  +  (m+½)/√ρ ) ,   m = max(⌈√ρ/(1−√ρ−γ)⌉, 3).
+```
+
+**Its proof (p. 29, top) is a one-paragraph sketch** that "generalizes Section 3.2 as follows":
+look at *all* useful factors `R_i` of `Q(X,Y,Z) = C(X,Z)·∏_i R_i(X,Y,Z)` (useful = `R_i(X,p_z(X),Z)=0`
+for many claimed proximates `p_z`), decompose each into irreducible/separable components, argue each
+good factor causes few error-correcting proximates (most are co-curvilinear), and the non-useful
+factors cover few proximates by definition. **This is a proof sketch, not a written-out proof.**
+
+## C.2 Verdict: rs-mca is HALF-RIGHT — a fair "compressed proof" observation, OVERSTATED as a gap
+
+**The kernel of truth.** Thm 4.6's proof genuinely *is* a paragraph-level sketch that defers to
+§3.2. The specific step it compresses — passing from "a single useful factor" (which is all §3.2
+proves, for Thm 1.5) to "all useful factors" (the list/MCA version) — is a real generalization, and
+its details are not on the page. A referee could fairly ask for them. So "not fully written out in
+the paper" is **defensible**. `[VERIFIED — I read the proof paragraph]`
+
+**Why "the constant is unproved" is an OVERSTATEMENT.** The printed constant is **not conjured** — it
+is *inherited by an explicitly-stated `M`-scaling from a base case that IS fully proved*:
+
+- The identical functional form `[2(m+½)⁵ + 3(m+½)γρ]/(3ρ^{3/2})·n + (m+½)/√ρ` is **Theorem 1.5's
+  constant** (and Thm 4.2's, its `M`-fold correlated-agreement sibling, which prints it as
+  `M·(same)`).
+- **Theorem 1.5's constant IS derived in full in §3**, and I verified the derivation chain:
+  - **Lemma 3.1 (§3.1) — fully proved.** A variable-vs-equation count (`n_vars > n_eqs`, eqs 11–12,
+    with the closed-form binomial sums in the footnotes) shows the interpolation system has a
+    nonzero solution with degrees `D_X = (m+½)√(nk)`, `D_Y = (m+½)√(n/k)`, `D_Z = ⅓(m+½)²n/k`.
+    I checked the `n_vars > n_eqs` inequality reduction on p. 24; it is complete and correct.
+  - **§3.2 — the sufficient bound.** Establishes `a > 2D_X D_Y² D_Z + (γn+1)D_Y` (eq 13), and
+    `m ≥ √ρ/(2η)`; plugging Lemma 3.1's degrees into (13) yields Thm 1.5's constant **exactly**.
+- **The `M`-scaling is explicitly argued**, not assumed: §4.1 says the proof of Thm 4.1 "adapts the
+  interpolant Lemma 2.1 to the `M` times higher `Z`-degree … the final bound for `a` again scales by
+  the same factor," and §4.2 (Thm 4.2) prints `M·(Thm 1.5 constant)` on that basis. Thm 4.6 is the
+  list/MCA analogue of Thm 4.2 and carries the same `M·(…)`.
+
+> **So the linear-in-`n` constant is a proof-by-reduction with a stated scaling factor, resting on a
+> fully-derived base case — not an unjustified number.** What is genuinely only *sketched* is that
+> the "single-factor → all-useful-factors" step of the list version preserves that constant without
+> an additional blow-up. That is a legitimate but *narrow* concern, and it is a "please write out the
+> generalization" concern, not a "the constant is wrong / the theorem is unproved" one. rs-mca
+> conflates "compressed" with "unproved". `[DERIV]`
+
+**One honest caveat that cuts rs-mca's way.** Even Thm 1.5's proof delegates its hardest component —
+the Hensel-lift / smooth-solution step (p. 25, step 4, called "the major part of the proof") — to
+"sections 5.2.5–5.2.7 and Appendix A of [BCI⁺20]", i.e. to the *2020 J.ACM paper*, with a tweak.
+So the full chain for Thm 4.6's constant is: [4.6 sketch] → [§3.2, written] → [Lemma 3.1, written]
+→ [BCI⁺20 Hensel lift, external but refereed]. The paper is **not** self-contained down to first
+principles for this constant — but its foundation is a peer-reviewed prior publication, which is
+ordinary mathematical practice and **not** what rs-mca is alleging. `[VERIFIED — the delegation is
+stated explicitly on p. 24–25]`
+
+## C.3 The "32× undershoot in the ABF survey" — a claim about a THIRD document I cannot verify here
+
+"ABF survey" = Arnon–Boneh–Fenzi, *Open Problems in List Decoding and Correlated Agreement*
+(ePrint 2026/680) — **the prize companion paper itself**, not TR25-169. I do not have its rendering
+of this constant in front of me, so I **cannot confirm or refute the 32× figure**, and I decline to.
+Two things I *can* say:
+
+1. **It is a survey-vs-source discrepancy, not a defect in TR25-169.** Whatever the ABF survey prints,
+   TR25-169's own constant is internally consistent (Thm 4.6 = `M ×` Thm 4.2 = `M ×` Thm 1.5, all the
+   same expression). A mismatch in a survey's transcription is the survey's issue and is only *ours*
+   if we cite the survey's number — and the prize paper 2026/680 is exactly a document we do cite.
+2. **`32 = 2⁵` is suggestive of a specific normalization slip, not a factor-of-two soundness error.**
+   The constant's leading term is `2(m+½)⁵/(3ρ^{3/2})` with `m ≥ 3` forced, so `(m+½)⁵ ≥ 3.5⁵ ≈ 525`.
+   A clean `2⁵` gap is the fingerprint of a rendering that dropped the `(m+½)⁵`→ used `m⁵`, or
+   mishandled the `m+½` offset, or a power-of-two in the `D_X D_Y² D_Z` product. **This is a
+   plausible transcription artefact and I flag it as "check the 2026/680 rendering against
+   TR25-169 Thm 4.6 directly" — but it is outside what I can adjudicate without the survey text, and
+   it does not touch TR25-169's correctness.** `[flagged, not resolved]`
+
+## C.4 Calibration on rs-mca (as the coordinator requested)
+
+On this specific item rs-mca is **directionally right but overstated**: they correctly noticed the
+4.6 proof is a sketch, then inflated "compressed / delegates to §3.2 and BCI⁺20" into "not actually
+proved / constant unproved." That is the error profile of a careful-but-uncharitable reader, not a
+fabrication. Combined with the sibling audit's finding that rs-mca's own `RS_disproof_v3` is sound
+but disjoint from our window, I would weight rs-mca's *observations* as worth checking and its
+*verdicts* as needing independent confirmation before we act — which is how the coordinator has been
+treating them.
+
+## C.5 Ledger for Appendix C
+
+| item | tag |
+|---|---|
+| No corpus note leans on TR25-169 Thm 4.6 | **[VERIFIED by grep]** |
+| Thm 4.6's proof is a one-paragraph sketch deferring to §3.2 | **[VERIFIED from p. 29]** |
+| Its constant = `M ×` Thm 1.5's constant; Thm 1.5 fully derived in §3 (Lemma 3.1 + §3.2) | **[VERIFIED]** |
+| `M`-scaling explicitly argued (§4.1) — not assumed | **[VERIFIED from p. 26]** |
+| Thm 1.5 itself delegates the Hensel-lift core to refereed BCI⁺20 | **[VERIFIED from p. 24–25]** |
+| rs-mca "not proved / constant unproved" = **half-right, overstated** | **[DERIV]** |
+| "32× ABF-survey undershoot" — survey-vs-source, not a TR25-169 defect | **[flagged, unresolved]** — need 2026/680 text |
+| red flag from any of the above | **NONE** |

@@ -22,12 +22,16 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
   (unconditional, all RS codes) proves proximity gaps stop at the list-decoding radius.
   Contrapositive: *gaps beyond Johnson ⟹ list-size bounds beyond Johnson.* Attacking `Λ_max`
   and treating gaps as downstream is therefore forced, not a choice.
-- **(R) is *stronger* than the field authority's open conjecture.** By the elementary
-  `|E^{(+ℓ)}| ≥ C(|E|,ℓ)/max_z r_ℓ(z)`, **(R) implies BCIKS Conjecture 1.12** on sumset sizes
-  of multiplicative subgroups **[THM]**. Proving (R) would make their conditional prime-field
-  negative unconditional. The best unconditional result in that direction — Glibichuk–Konyagin,
-  `|G|^{Ω(log ℓ)}` — falls far short. This calibrates the difficulty: we are attempting something
-  the authors of the field state as an open conjecture and use only conditionally.
+- **(R) is a *cousin* of the field authority's open conjecture, NOT a strengthening of it.**
+  ⚠ *An earlier version of this bullet claimed "(R) implies BCIKS Conjecture 1.12 [THM]". That is
+  **RETRACTED** — see `audit_TR25-169.md` Appendix A.0.* The elementary inequality
+  `|E^{(+ℓ)}| ≥ C(|E|,ℓ)/max_z r_ℓ(z)` is correct, but the `max_z r_ℓ` in it is `Λ_max(ℓ, w=1)`
+  (sum only), and by our own monotonicity theorem `Λ_max(m,1) ≥ Λ_max(m,γn)`, so a bound at
+  `w = γn` gives **no** information at `w = 1`; moreover Conj 1.12 lives on subgroups of order
+  `b ≤ 10 log q` while (R) lives on `μ_{2^v}` with `n ≈ √q` — **disjoint parameter ranges**. The
+  two are the same pseudorandomness phenomenon read at different `w` (`A ≫ 1` vs `A ≪ 1`), which is
+  why both can be true at once. Difficulty calibration by implication is therefore **withdrawn**.
+  Glibichuk–Konyagin `|G|^{Ω(log ℓ)}` remains the record on Conj 1.12's own (support, `w=1`) turf.
 - **Independent convergence on (R).** The third-party `rs-mca` campaign (P. Chojecki,
   LLM-driven, not peer-reviewed, ~2 months of work) states its **Conjecture 27.1 = (R)**, in our
   open window, as open. It converged on the same object, the same core, and the same barriers,

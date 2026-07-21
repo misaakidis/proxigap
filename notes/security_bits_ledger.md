@@ -11,9 +11,17 @@ practice uses. Companion to `THE_RESIDUE.md` (what is open), `SESSION_CLOSURES.m
 > security bits today.**
 >
 > **One result would be worth 27–50% of that gap if a single open hypothesis were discharged:
-> the Delsarte LP, conditional on `ε = poly(n)`.** That makes `ε = poly(n)` — not the residue
-> itself — the highest-value open sub-problem in the corpus, and it is strictly weaker than
-> the residue. §3.3.
+> the Delsarte LP, conditional on `ε = poly(n)`.** ⚠ **UPDATE 2026-07-21:** `ε = poly(n)` was
+> subsequently proved **equivalent** to the residue, not weaker (`eps_polynomial_attack.md`).
+> So the "highest-value sub-problem" framing is **withdrawn** — discharging `ε` is exactly as
+> hard as (R) itself. The 27–50% figure stands as *what the LP would be worth if (R) held*, but
+> it is not a cheaper target. §3.3.
+>
+> **Additive floor (new, from `audit_TR25-169.md` §8 Lemma 8.4):** independently of
+> list-decoding, TR25-169's Ethstark-toy attack carries an unconditional *additive* soundness
+> floor `1/(2n)` per query. This is list-decoding-independent and belongs in the query-count
+> accounting; it does not change the factor-2 multiplicative gap but sets an absolute per-query
+> error that no proximity argument removes.
 
 ---
 

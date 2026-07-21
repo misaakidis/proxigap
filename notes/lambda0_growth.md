@@ -90,6 +90,15 @@ degree ⟹ super-poly.
 
 ## 4. KKH reconciliation (job 3) — exact
 
+> **⚠ UNVERIFIED PREMISE (flagged 2026-07-21, `audit_TR25-169.md` App. B.3).** The `[EXACT]`
+> match below compares `Λ₀` (which counts **fibre elements = list codewords**) against KKH's
+> `2^{Ω(1/η)}`. This is like-for-like **only if** KKH's `2^{Ω(1/η)}` counts *codewords* and not
+> *bad scalars* (a different functional). The parenthetical "close codewords" below is this
+> note's own reading, **not checked against the KKH source**. If KKH counts scalars, the
+> `[EXACT]` tag compares two different quantities and must be downgraded. Pending a source
+> check, treat the numerical coincidence `log₂Λ₀·η → 0.5` as [MEASURED] and the *identification*
+> with KKH as [PROVISIONAL].
+
 KKH: at gap `η` the list is `2^{Ω(1/η)}` (`≈2^{Ω(1/η)}` close codewords in the boundary strip
 `η=Θ(1/log n)`). From the closed form at `n=2^{22}`, `ρ=1/2`, `w` a power of 2 (so `d₀=2w`,
 `n/d₀ = 1/(2η)`):

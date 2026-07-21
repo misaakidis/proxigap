@@ -93,16 +93,24 @@ Two concrete, ordered sub-steps:
 
 ## 4. Why there is no shortcut through the field's conjecture
 
-Tempting idea: (R) implies BCIKS Conj 1.12, so maybe proving 1.12 (or a known weaker sumset
-bound) closes (R). **It does not.** Conj 1.12 lower-bounds the *sumset size* `|E^{(+ℓ)}|`;
-(R) upper-bounds the *representation multiplicity* `max_z r_ℓ(z)`. A lower bound on sumset
-size is *implied by* an upper bound on multiplicity (few collisions ⟹ large sumset), but not
-conversely — a set can have a large sumset and still have one heavily-represented value. So
-1.12 is **strictly weaker**, the field's open problem is a *consequence* of ours, and the best
-unconditional progress on it (Glibichuk–Konyagin `|G|^{Ω(log ℓ)}`) is nowhere near what (R)
-needs even if fully imported. No shortcut. The only sumset statement that would suffice is an
-upper bound on representation — which is (R) restated. This is worth stating because it means
-"work on Conj 1.12" is *not* a legitimate simplification, and we should not pretend it is.
+Tempting idea: proving BCIKS Conj 1.12 (or importing a known sumset bound) closes (R). **It
+does not**, and the reason is sharper than an earlier draft of this note claimed.
+
+⚠ *That draft asserted "(R) implies Conj 1.12", banked as [THM]. It is **retracted**
+(`audit_TR25-169.md` Appendix A.0, and `THE_RESIDUE.md` §0). The inequality
+`|E^{(+ℓ)}| ≥ C(|E|,ℓ)/max_z r_ℓ(z)` is correct, but its `max_z r_ℓ` is `Λ_max(ℓ, w=1)` — the
+sum alone, one constraint — while (R) lives at `w = γn`. By our own monotonicity theorem
+`Λ_max(m,1) ≥ Λ_max(m,γn)`, a bound at `w = γn` gives **no** information at `w = 1`. The
+implication ran the wrong way.*
+
+The corrected picture still yields "no shortcut", for a cleaner reason: **Conj 1.12 is the
+`w = 1` slice, (R) is the `w = γn` slice, of the same pseudorandomness phenomenon.** They live
+at disjoint redundancies (`A ≫ 1` vs `A ≪ 1`) and disjoint subgroup sizes (`b ≤ 10 log q` vs
+`n ≈ √q`), so neither implies the other. Worse for the "shortcut" hope: by monotonicity the
+`w = 1` quantity is the *larger* one, so Conj 1.12 is bounding something at least as hard, not
+easier. The record there — Glibichuk–Konyagin `|G|^{Ω(log ℓ)}` — is on its own `w = 1` turf
+and does not transfer. "Work on Conj 1.12" is not a legitimate simplification of (R); it is a
+different, and by this measure not-easier, problem.
 
 ## 5. Uniformity in `m` — the part no point-count touches
 
