@@ -136,6 +136,8 @@ So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly
 | averaging over `p` | Fubini-circular; norm relaxation loses exactly `φ(n)` |
 | restricted sumsets | direction mismatch: bounds support from below, we need max from above |
 | Sidon / `B_h[g]` structure | `B_2[1] ⇏ B_m[f(m)]`: matching bounds, attained by Singer/Bose–Chowla and by the full parabola over `𝔽_q`. Non-trivial exactly when `γ ≳ 1/log p` — i.e. capped at the KKH boundary. Total purchase: a factor `(n−m)²/2` |
+| ℓ² / spectral / operator methods (incl. Shkredov `T^g`) | any such bound reaches a max only via `max ≤ (Σ c_z²)^{1/2}`, and `Σ c_z² ≥ 2^k` from the `f=0` term alone ⟹ **bound `≥ 2^{n/4}` against a truth of `O(1)`**. Measured loss 3.9× → 138× over `n = 16..32` |
+| the λ / signed-rung programme | `λ(−1) = (−1)^{n/2} = +1` for `v ≥ 2`, so λ is **trivial on the fold fibre** and factors through `a ↦ a²`. `P` and `Q` are both exactly even in `t`: the whole `(P,Q)/S_k/F/Φ_T/SIGNED_k` apparatus is a function on `μ_n/{±1}` — **the fold is quotiented away before the machinery starts.** The programme's own recorded wall ("the involution carries sign `+1`, no negation — reality, not vanishing") *is* this blindness stated in its own language. Its failure to find a negating symmetry is a theorem, not bad luck |
 | fold / RG descent on the tower | lift multiplicity matches the counting heuristic to within a percent (no arithmetic rigidity); `Σ log₂ C_u ≈ n/p^γ` needs `γ log₂ p ≳ log₂ n` against a truth needing `≳ 1`. Loss factor = number of rungs; the diagonal is re-paid at each. One rung worsens the quantity, 18/18 |
 
 ## 6. Measured truth (exact enumeration unless noted)

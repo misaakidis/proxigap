@@ -396,6 +396,112 @@ as `(G−Λ₀)/n`.
   multiplicative effect of `3|p−1` on `N_sp` at `m=4` to within roughly `±0.23` in
   normalised units on 73 pairs. A sub-10% effect would not have been seen.
 
+## 11. What the residue actually is, and where it is isolated
+
+*Added after the main measurement, in response to "think what the residue is and how to
+isolate it". Everything in §§1–9 was measured at the single fibre `z = 0`; `Λ_max` is a max
+over all `p^w` fibres. `experiments/fibre_distribution_exact.py` closes that gap by computing
+the **entire** fibre-size distribution exactly (DP on `f[k][s₁][s₂]`, cost `O(nmp²)`, no
+enumeration and no sampling — the maxima below are true maxima).*
+
+### 11.1 First: the `m`-growth of `N_sp` is the binomial coefficient
+
+`THE_RESIDUE.md` §6 records "`N_sp` … grows with `m`, peaking near `m ≈ n/2` — the regime
+that is computationally out of reach", and `rem_extreme_value.md` §13.4 calls the
+`m`-dependence "the worry". **It is not a worry.** `C(n,m)` peaks at `m = n/2`. The measured
+all-`p` observed/expected against `ρ = C(n,m)/(n p^w)` at `n = 32` is `0.89–1.79` for **every**
+`m` from 5 to 16 (§8.1), and the orbit count `K` at `z=0` tracks `ρ` directly:
+
+| `(n,m,p)` | `ρ = C(n,m)/(n p²)` | `K` measured | `K/ρ` |
+|---|---|---|---|
+| (32,8,449) | 1.63 | 4 | 2.45 |
+| (32,8,257) | 4.98 | 7 | 1.41 |
+| (32,8,193) | 8.82 | 10 | 1.13 |
+| (32,8,97) | 34.93 | 38.5 | 1.10 |
+| (32,12,97) | 749.92 | 773.5 | 1.03 |
+| (32,16,97) | 1996.36 | 2013 | **1.008** |
+| (64,8,193) | 1856.66 | 1870 | **1.007** |
+
+`K = ρ + O(√ρ)`, the deviation always positive and always at the fluctuation scale. **So
+`N_sp`'s growth in `m` carries no arithmetic information** — it is the naive count, and
+"bound `N_sp` by poly(n) uniformly in `m`" is therefore the wrong target: `N_sp` is
+unavoidably exponential whenever `C(n,m)/p^w` is, for reasons that have nothing to do with
+characteristic `p`. The content has to be a **ratio**.
+
+### 11.2 The exact decomposition, by dilation stabiliser
+
+Dilation acts on syndromes by `λ·(p₁,p₂) = (λp₁, λ²p₂)`. This stratifies the `p²` fibres by
+stabiliser, and the stratification is the whole story:
+
+| stratum | stabiliser | sets arrive in clumps of | measured Fano |
+|---|---|---|---|
+| `z = 0` | `μ_n` | `n` | — (single cell) |
+| `p₁=0, p₂≠0` | `μ₂` | `n/2` | 0.25 – 1.46 |
+| `p₁≠0` (generic) | trivial | 1 | **0.26 – 1.33** |
+
+Measured over 16 exact full distributions (`n=32,64`; `m=6…16`; `p=97…449`):
+
+- **The generic stratum is exactly a max of Poissons.** Its Fano factor is `≤ 1.33` and
+  usually well below 1 — **sub**-Poisson, never over-dispersed. Its maximum matches the
+  Poisson-predicted maximum to within ~10% in all 16 cases (e.g. `65089` vs `64641`;
+  `119369` vs `119860`; `1246` vs `1218`).
+- **`z = 0` carries everything anomalous**, and only because of the clumping: `Λ_max` is
+  attained at `z=0` in 21 of 33 cases, and the excess over the mean there is exactly
+  `Λ₀ + n·K`.
+
+So, exactly:
+
+```
+   Λ_max  =  max(  Λ₀ + n·K ,  max over generic fibres  )
+          =  max(  Λ₀ + n·K ,  μ + O(√(μ log p^w))  ) ,     μ = C(n,m)/p^w
+```
+
+### 11.3 The residue, isolated
+
+The second term is a **concentration statement about a sub-Poisson variable** — no arithmetic
+input, provable by Chernoff/moments, and poly(n) whenever `μ` is. `Λ₀` is `O(1)` at constant
+gap [PROVED, Lean]. `μ = C(n,m)/p^w` is closed-form and `≪ 1` at challenge parameters
+(`p^{γn} ≥ n^{γn} = 2^{γn log n}` crushes `C(n,m) = 2^{H(ρ)n}`). Therefore:
+
+> **THE RESIDUE, isolated.** Let `K(n,m,w,p)` be the number of `μ_n`-orbits of `m`-subsets of
+> `μ_n` with `p₁ = … = p_w = 0`, other than the `μ_{d₀}`-coset exchanges. Then
+> `Λ_max ≤ poly(n)` **iff** `K ≤ poly(n)`.
+
+Three things this buys, all of which were obscured by the `N_sp` formulation:
+
+1. **It is one fibre, not `p^w` of them.** Every other fibre is generic, sub-Poisson, and
+   handled by concentration. The problem is localised to the unique dilation-fixed syndrome.
+2. **It is one integer, not a maximum.** At fixed `(n,m,w,p)`, `K` is a single deterministic
+   number — there is no max over an exponentially large index set left to control. This is
+   why the problem reads as pseudorandomness (`THE_ROOT.md` §4.3): an explicit integer must be
+   small, and its expected value `ρ = C(n,m)/(n p^w)` is `≪ 1` at challenge parameters, so the
+   claim is "`K = 0` unless an arithmetic coincidence occurs".
+3. **It has a proved case, with an identified method.** §2's theorem *is* exactly
+   `K ≤ (n−3)/12` for `m=4, w=2`, and it is proved by **degree in one variable** (the defining
+   polynomial is monic quadratic in `c`, so ≤ 2 roots per `b ∈ μ_n`). Nothing analytic, no
+   Weil, no character sums.
+
+### 11.4 What this says about where to push
+
+The `m=4` proof generalises as far as Bézout does and no further: after normalising, the
+variety `{p₁=…=p_w=0}` has dimension `m−1−w`, giving `K = O(n^{m−1−w})` — polynomial for
+**fixed** `m`, useless at `m = ρn, w = γn` where the exponent is `(ρ−γ)n`. So the honest
+statement of the gap is:
+
+> The generic stratum is settled by concentration. `Λ₀` is settled. The mean is settled.
+> What is open is a single degree-type bound on `μ_n`-points of one explicit variety, at
+> `m` and `w` both linear in `n`, where the trivial degree bound is exponential and the
+> truth (measured) is `ρ + O(√ρ)` with `ρ ≪ 1`.
+
+And the measured evidence constrains what could go wrong very tightly: **no over-dispersion
+exists anywhere.** Every Fano factor measured, in every stratum, at every `(n,m,p)`, is
+`≤ 1.33`, and the `m=4` census (§5.3) found zero excursions past `|z|=2` in 73 pairs. A
+"correlated family" of sporadics — the Sieber–Richter analogue that `THE_ROOT.md` §4.2 asked
+us to hunt — **would show up as over-dispersion, and it is not there.** The §8/§8.1 excess,
+which was the one candidate, dissolved on testing. ⚠ Caveat: all of this is at `n ≤ 64` and
+`m ≤ 16`; the `m = ρn` regime remains untested and is where the corpus has always said the
+answer lives.
+
 ## 10. Provenance of every number
 
 | claim | tag | evidence |

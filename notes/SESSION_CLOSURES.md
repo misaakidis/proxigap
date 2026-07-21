@@ -53,6 +53,45 @@ density, `N_sp ≈ Poisson(n³/24p²)`. Bad primes are the *small* primes — an
 a congruence class, so there is nothing to exclude: `p = n+1 = 65537` at `n = 65536` is a
 standard NTT modulus and a legitimate challenge instance with `N_sp = 2730`.
 
+**The λ / signed-rung layer (coordinator's conjectured identification — REFUTED).** I proposed
+that the corpus's λ-twist machinery *is* the odd-frequency sector of (R8), on the grounds that
+`ker λ = μ_{n/2} = im(fold)`. False, in one line: `λ = ρ^{n/2}` gives `λ(−1) = (−1)^{n/2} = +1`
+for every `v ≥ 2`, so **λ is trivial on the fold fibre `{a,−a}`** and factors through `a ↦ a²`.
+The trap is that `ker λ = im(fold)` is a true but empty coincidence — it says only that the
+quadratic character has the squares as its kernel. The fold's *fibres* are cosets of
+`ker(fold) = μ₂`, precisely where λ is constant. λ detects whether an element is a square; it
+cannot detect *which square root was chosen*, and that choice is the entirety of `C_u`.
+λ-twisting shifts `j ↦ j + n/2`, which **preserves the parity of `j`** — transverse to
+fibre-sensitivity, not aligned with it.
+
+Two by-products worth more than the conjecture was:
+
+- `P` and `Q` are both **exactly even in `t`** (verified to `2·10⁻¹⁵`). So the entire
+  `(P,Q)/S_k/F/Φ_T/SIGNED_k` programme is a function on `μ_n/{±1}`: **the fold has already
+  been quotiented away before that machinery starts.** This explains the λ programme's own
+  recurring wall — its recorded note "the involution carries sign `+1` … no negation —
+  reality, not vanishing" *is* the blindness, written in its own language and never recognised
+  as such. Its failure to find a negating symmetry is a **theorem, not bad luck**; anyone
+  returning to that route should stop.
+- `[−1]`-distinctness (`acbd2c9`) genuinely *is* the fold-fibre involution, unlike λ — but its
+  content is equidistribution, which **predicts** `C_u ≈` the pigeonhole value (676 vs 675.6;
+  2049 vs 2024). It would prove the descent dead rather than rescue it.
+
+**ℓ² / spectral / operator methods, as a class.** The one recorded crack in the signed
+literature — Shkredov's `T^g` admitting signed `g` — does formally apply to (R8), whose kernel
+`Π 2cos` is a genuine even signed weight. It is nonetheless dead, and the reason generalises:
+`T^g` is an ℓ² instrument, a max is reachable only through `max ≤ (Σ c_z²)^{1/2}`, and
+`Σ c_z² ≥ 2^k` from the `f = 0` term alone. **Every ℓ²/spectral/operator bound is therefore
+`≥ 2^{n/4}` against a truth of `O(1)`.** Measured loss grows 3.9× → 138× over `n = 16..32`.
+
+**The genuine duplication, and what it converts.** The real precursor of (R8) is not λ but
+`fold_moment_recursion.md` §1, whose "sign layer" is the same sector (verified) and whose
+banked `S_max = C(2κ,κ)` is the aggregate-level precursor of `C_u`. That note concluded only
+that "the recursion cannot be proved by bounding `S` by its global maximum" — a caveat about
+proof method, since `R_κ` is a *sum* and the degeneracy dilutes. `Λ_max` is a *max* and has no
+aggregate to retreat to. **That distinction converts an old caveat into a closed route**, and
+is a fifth independent instance of the recurring diagnosis in §4 below.
+
 ## 3. Corrections to the corpus
 
 1. **`G(0) = Λ₀ + n·N_sp` is false for `m ≥ 6`.** Sporadic orbits can have nontrivial
