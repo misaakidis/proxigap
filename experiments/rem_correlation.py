@@ -463,6 +463,40 @@ def ap_count(n, p, m):
     return int(dp[j, 0])
 
 
+def g00_m4(n, p):
+    """EXACT G(0,0) for m = 4, in O(n^2) hash ops + O(n^3) correction -- no p^2 table.
+
+    For a disjoint union, (e1, e2) compose as e1 = s1+s2, e2 = q1+q2+s1*s2.  So with
+    H[s,q] = #{2-subsets with (e1,e2) = (s,q)} (supported on only C(n,2) points, stored
+    sparsely), the ordered pairs (P1,P2) of 2-subsets with e1 = e2 = 0 satisfy s2 = -s1 and
+    q2 = s1^2 - q1, giving  N_all = sum_{(s1,q1)} H[s1,q1] * H[-s1, s1^2-q1].
+    Each 4-set arises from 3 unordered splits x 2 orders = 6 ordered pairs; pairs sharing
+    exactly one element are subtracted; P1 = P2 is impossible (needs s=q=0, i.e. a+b=ab=0).
+
+    This lets the m=4 crossover be reached at n = 512 where the p^2 DP is hopeless.
+    Validated against fibre_table() at (n,p) = (64,193), (128,257), (128,641), (128,769)."""
+    from collections import defaultdict
+    e = mu(n, p).astype(np.int64)
+    I, J = np.triu_indices(n, 1)
+    s = (e[I] + e[J]) % p
+    q = (e[I] * e[J]) % p
+    H = defaultdict(int)
+    for a, b in zip(s.tolist(), q.tolist()):
+        H[(a, b)] += 1
+    N_all = 0
+    for (s1, q1), c in H.items():
+        N_all += c * H.get(((-s1) % p, (s1 * s1 - q1) % p), 0)
+    N_sh = 0
+    for a in e.tolist():
+        b = e[:, None]
+        c = e[None, :]
+        ok = (((2 * a + b + c) % p == 0) & ((a * a + 2 * a * b + 2 * a * c + b * c) % p == 0)
+              & (b != a) & (c != a) & (b != c))
+        N_sh += int(ok.sum())
+    assert (N_all - N_sh) % 6 == 0
+    return (N_all - N_sh) // 6
+
+
 def jobB(cases):
     """The two-part bound.  Reports Lambda_max^gen and G(0) both normalised by
     max(A, char0), plus the standardised generic height against the Gaussian-EV

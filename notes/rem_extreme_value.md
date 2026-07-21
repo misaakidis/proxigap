@@ -58,9 +58,14 @@ labelled so. `w = 2` throughout. §§1–6: `n ∈ {16, 32}`, `p ∈ {17, 97, 19
 
 ### Added 2026-07-21 — Jobs A and B
 
+> **⚠ The numeric constants in this block were measured before the crossover was properly sampled and
+> are SUPERSEDED by §§10–12.** Corrected values: `max C = 5.951` (not `2.990`),
+> `max C_gen = 2.786` (not `1.876`). The *structural* claims below all stand.
+
 - **JOB A — the fixed point is SOLVED algebraically.** `G(0,0)` equals the char-0 count
   `C(n/4, m/4)` **exactly** whenever that term dominates (**17 of 17 such cases**), and
-  `G(0)/max(A, C(n/4,m/4)) ∈ [0.635, 2.990]` over **44 exact cases** to `n = 64`. The term is
+  `G(0)/max(A, C(n/4,m/4)) ∈ [0.635, 2.990]` over **44 exact cases** to `n = 64` *(→ `5.951` once the
+  crossover is sampled, §10.1)*. The term is
   `C(n/d₀, m/d₀)` with `d₀ = 4` = least power of 2 exceeding `w = 2` — **the same binomial as `Λ₀`**
   in `lambda0_growth.md`. So the fixed point obeys the corpus's own `max(A, Λ₀)` law and is *not* a
   separate threat. The raw ratio `G(0)/A` is **not** bounded (it reaches `145`), but only because
@@ -69,11 +74,12 @@ labelled so. `w = 2` throughout. §§1–6: `n ∈ {16, 32}`, `p ∈ {17, 97, 19
   completely: only `{(0,0)}` and the punctured line `e₁=0` (orbits of size `n/2`). The line's max is
   *below* the generic max in **42 of 44** cases; the 2 exceptions are `3` vs `2` at `A = 0.19`
   (integer granularity). **The proof shape closes on the generic part alone.**
-- **JOB B — the two-part bound holds numerically; the tail estimate that would prove it does not.**
-  Both parts obey the *same* law: `Λ_max^gen ≤ 1.876·max(A, Λ₀)` and `G(0) ≤ 2.990·max(A, Λ₀)`.
-  But the per-orbit tail the union bound needs is **not Poisson** (fails by up to `1.7e19` at the top)
-  and **not Gaussian with the true variance** (`σ_gen/√(2 ln N_orb)` ranges `0.62 – 2.92` — no uniform
-  constant). **That is the residue, and on the tail form the data is inconclusive.**
+- **JOB B — the two-part bound holds numerically; no *tail form* fits.** The per-orbit tail the union
+  bound needs is **not Poisson** (fails by up to `1.7e19` at the top) and **not Gaussian with the true
+  variance** (`σ_gen/√(2 ln N_orb)` ranges `0.62 – 2.92` — no uniform constant).
+  **Resolved in §11:** no tail *form* is needed — the generic tail above `3·max(A,Λ₀)` is
+  **empirically EMPTY** (18/18 cases), so the union-bound constraint is inactive by a wide margin.
+  The residue moved from a tail estimate to the sporadic-orbit count `N_sp` (§10.2, §12).
 
 ---
 
@@ -534,3 +540,182 @@ a second-moment sub-Gaussian estimate; §4.2 shows it is not obtainable from low
 - §8.2's rejection of the Gaussian form is a rejection of a *uniform constant* over the tested range.
   It does not exclude a tail estimate with an `(n,p,m)`-dependent constant, which may well be the
   right object.
+
+---
+
+# JOB A′ — the crossover constant, and why it is what it is (2026-07-21)
+
+## 10.1 ⚠ CORRECTION: `C = 3` is REFUTED
+
+§8.3 conjectured `Λ_max ≤ C·max(A, Λ₀)` with `C = 3` "supported by all 44 cases". That sample did
+not reach the crossover. Sampling the crossover properly (choosing, for each `(n,m)`, the primes
+`p ≡ 1 mod n` that put `A` near `Λ₀`) gives:
+
+```
+        MAX OBSERVED  C = Λ_max / max(A, Λ₀)  =  5.951      (n=32, p=577, m=8)
+        MAX OBSERVED  C_gen = Λ_max^gen / max(A, Λ₀)  =  2.786
+```
+
+**`C = 3` is false for `Λ_max`.** It is driven entirely by the fixed point: at `n=32, p=577, m=8`,
+`A = 31.59`, `Λ₀ = 28`, `Λ_max^gen = 88` (`C_gen = 2.79`) but `G(0,0) = 188` (`C = 5.95`).
+
+## 10.2 Why: `G(0)` = char-0 cosets + SPORADIC ORBITS
+
+Scanning `m = 4` over many primes (using an `O(n²)` exact counter, §10.3) reveals that `G(0,0)` takes
+only values `Λ₀ + n·N_sp` for a small integer `N_sp`:
+
+| n | `Λ₀ = n/4` | `G(0,0)` by prime |
+|---|---|---|
+| 64 | 16 | `16` at **all** of `p = 193, 257, 449, 577, 641, 769, 1153, 1217` (`N_sp = 0`) |
+| 128 | 32 | `160` at `p = 257, 641, 1409`; `32` at `p = 769, 1153, 2689, 3329, 3457` (`N_sp ∈ {0,1}`) |
+| 256 | 64 | `64` everywhere except `p = 257` (where `μ_n = F_p^*`, degenerate) |
+| 512 | 128 | `128` at all 25 primes tested (`N_sp = 0`) |
+
+**Interpretation.** `Λ₀ = n/4` is the char-0 family: for `m = 4`, `p₁ = p₂ = 0` forces the set
+`{x, −x, ix, −ix} = xμ_4`, a `μ_4`-coset, and there are `n/4` of them (this is the §7.1 lemma
+specialised). The *extra* solutions come in **complete `μ_n`-orbits of size `n`** — as they must,
+since `M ↦ cM` fixes `z = 0` — and each corresponds to a solution of the quartic `x⁴ + Bx + C` with
+`B ≠ 0` having all four roots in `μ_n mod p`. Whether such a solution exists is a **splitting
+condition on `p`** (Chebotarev-type), which is exactly why `G(0,0)` jumps discontinuously between
+`32` and `160` as `p` varies with no size trend.
+
+This **explains the crossover constant quantitatively**: at the crossover `A ≈ Λ₀`,
+```
+        C  ≈  (Λ₀ + n·N_sp)/Λ₀  =  1 + n·N_sp/Λ₀
+```
+- `m = 4` (`Λ₀ = n/4`): `C ≈ 1 + 4·N_sp`. **Predicts `C = 5` for `N_sp = 1` — observed `5.0000`
+  exactly at `n=128, p=641`** (`A = 25.96`, `Λ₀ = 32`, `G(0,0) = 160`).
+- `m = 8` (`Λ₀ = C(n/4,2)`): at `n=32`, `Λ₀ = 28`, `N_sp = 5` gives `G(0,0) = 28 + 160 = 188` —
+  **observed exactly**, and `C = 188/31.59 = 5.951`.
+
+**The fixed point is therefore fully accounted for**: `G(0) = Λ₀ + n·N_sp`, an exact decomposition
+into a char-0 coset count plus an arithmetic sporadic count. Bounding `C` reduces to **bounding
+`N_sp`** — a concrete, finite, algebraic question about `F_p`-points of an explicit 0-dimensional
+scheme, not a probabilistic one.
+
+## 10.3 Method note — reaching `n = 512` without a `p²` table
+
+The `p²` DP is hopeless at the `m=4` crossover for `n ≥ 256` (`p ≈ 1653, 4700`). It is also
+unnecessary. For a **disjoint** union, `(e₁,e₂)` composes as `e₁ = s₁+s₂`, `e₂ = q₁+q₂+s₁s₂`. With
+`H[s,q]` the 2-subset histogram — supported on only `C(n,2)` points, so stored sparsely — the ordered
+pairs of 2-subsets with `e₁=e₂=0` obey `s₂ = −s₁`, `q₂ = s₁²−q₁`, so
+```
+      N_all = Σ_{(s₁,q₁)} H[s₁,q₁] · H[−s₁, s₁²−q₁]
+      G(0,0) = (N_all − N_share1) / 6        (P₁ = P₂ impossible: needs a+b = ab = 0)
+```
+`O(n²)` hash lookups plus an `O(n³)` overlap correction — **no `p²` storage at all**. Implemented as
+`g00_m4` and **validated against the full DP** at `(n,p) = (64,193), (128,257), (128,641), (128,769)`
+(exact agreement), and the DP itself independently re-validated at `n=128` against explicit
+enumeration of all `C(128,4) = 10 668 000` 4-subsets.
+
+## 10.4 Is `C` growing with `n`? — NOT DETERMINED, but no growth seen
+
+`max_p C` at the crossover, over 40 primes per `n` (`m=4`), 25 for `n ≥ 256`:
+
+| n | 16 | 32 | 64 | 128 | 256 | 512 |
+|---|---|---|---|---|---|---|
+| `max_p C` (`m=4`) | 1.00 | 1.00 | 1.00 | **5.00** | 1.00 | 1.00 |
+| `max_p N_sp` | 0 | 0 | 0 | 1 | 0 (10 at degenerate `p=257`) | 0 |
+
+and at other `m` (full DP, all primes `p ≡ 1 mod n` up to ~1300, plus `p = 2017, 2081` for `m=12`):
+
+| `(n,m)` | `(16,8)` | `(32,8)` | `(16,12)` | `(32,12)` |
+|---|---|---|---|---|
+| `max_p C` | 1.333 | **5.951** | 1.270 | 2.714 |
+| at `p` | 97 | 577 | 17 | 2017 |
+
+**`C` is erratic, not monotone.** It is large exactly when a sporadic orbit happens to exist at a
+prime near the crossover — an arithmetic coincidence, not a size effect. Over `n = 16 … 512` at
+`m = 4` there is **no growth trend**. But:
+
+- **This is not evidence of boundedness.** The `m`-dependence is the worry: `max_p N_sp` was `0–1`
+  for `m=4` but reached `5` for `m=8` at `n=32`. Since `C ≈ 1 + n·N_sp/Λ₀`, and for `m=8`
+  `Λ₀ = C(n/4,2) ≈ n²/32`, one gets `C ≈ 1 + 32·N_sp/n` — which **decays** in `n` if `N_sp` stays
+  bounded, but grows if `N_sp` grows faster than `n`.
+- **I cannot test this.** The `m=8` crossover needs `p ≈ 6073` at `n=64` (a 2.6 GB table,
+  `1.8e10` ops) and `p ≈ 53689` at `n=128`. The `m=4` fast counter does not generalise cheaply to
+  `m=8` (the overlap inclusion–exclusion has terms of size 1,2,3). **The `n`-growth of `N_sp` at
+  `m ≥ 8` is the open question, and it is the one that decides the conjecture.**
+
+---
+
+# JOB B′ — the generic tail, characterised (2026-07-21)
+
+## 11.1 The headline: the generic tail at `C = 3` is EMPTY
+
+For every case tested, over the full-orbit cells (`e₁ ≠ 0`), the fraction with
+`G(z) ≥ 3·max(A, Λ₀)` is **exactly zero** — not small, zero. 18 of 18 cases.
+
+| n | p | m | `A` | `Λ₀` | `N_orb` | `≥1.5d` | `≥2d` | `≥2.5d` | `≥3d` | required `n/p²` | `Λ^gen/d` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 32 | 577 |  8 | 31.59 | 28 | 10 386 | 5.17e−02 | 3.85e−03 | 3.85e−04 | **0** | 9.6e−05 | 2.785 |
+| 32 | 641 |  8 | 25.60 | 28 | 12 820 | 1.58e−02 | 7.02e−04 | 7.80e−05 | **0** | 7.8e−05 | 2.786 |
+| 64 | 193 |  4 | 17.06 | 16 |    579 | 1.04e−02 | 0 | 0 | **0** | 1.7e−03 | 1.876 |
+| 32 | 449 |  8 | 52.17 | 28 |  6 286 | 9.55e−04 | 0 | 0 | **0** | 1.6e−04 | 1.859 |
+| 32 | 1153 | 12 | 169.84 | 56 | 41 508 | 3.86e−04 | 0 | 0 | **0** | 2.4e−05 | 1.749 |
+| 128 | 641 |  4 | 25.96 | 32 |  3 205 | 0 | 0 | 0 | **0** | 3.1e−04 | 1.406 |
+| … 12 further cases … | | | | | | 0 | 0 | 0 | **0** | | 1.00 – 1.33 |
+
+**(2) The union-bound requirement is met with room to spare.** It needs
+`P(G(z) ≥ 3·max(A,Λ₀)) < n/p^w`. The empirical LHS is `0` and the requirement is `2.4e−05 … 1.7e−03`.
+**Not marginal — the constraint is inactive.** `C = 3` is safe *for the generic part*; the conjecture
+fails only through `G(0)`, which §10.2 now handles algebraically.
+
+**(1) Does the fraction shrink with `n` at fixed ratio? — NO CLEAN LAW.** The `≥1.5d` fraction is
+governed by **proximity to the crossover**, not by `n`: it is `5.2e−02` at `A/Λ₀ = 1.13`, `1.6e−02` at
+`0.91`, and exactly `0` once `A/Λ₀` is away from 1 in either direction. **Reported as inconclusive on
+`n`; the controlling variable is `A/Λ₀`.**
+
+## 11.2 (3) The shape: a short terminating tail, not a hard ceiling
+
+The exact top of the generic distribution (value, #cells, #orbits, `G/d`):
+
+```
+ n=32 p=577 m=8  d=31.59 : (88,32,1,2.79) (82,32,1,2.60) (81,32,1,2.56) (80,32,1,2.53)
+                            (77,32,1,2.44) (74,128,4,2.34) (73,32,1,2.31) (72,32,1,2.28)
+ n=32 p=641 m=8  d=28.00 : (78,32,1,2.79) (67,32,1,2.39) (63,32,1,2.25) (61,32,1,2.18)
+                            (57,128,4,2.04) (56,32,1,2.00) (55,64,2,1.96) (54,160,5,1.93)
+ n=64 p=193 m=4  d=17.06 : (32,64,1,1.88) (29,64,1,1.70) (28,128,2,1.64) (27,64,1,1.58)
+                            (26,64,1,1.52) (25,256,4,1.47) (24,640,10,1.41) (23,1024,16,1.35)
+```
+
+Every top value occupies a whole number of `μ_n`-orbits (32, 64, 128, 160 cells = 1, 2, 4, 5 orbits at
+`n=32`) — the §3.2 quantisation, exact. The decay is **smooth**, one or a few orbits per level, with no
+plateau at the maximum. **So this is not a hard combinatorial ceiling — it is a genuine but very short
+tail that terminates well below `3d`.** I decline to claim a ceiling mechanism.
+
+One striking regularity, reported without explanation: `Λ^gen/d = 2.785` and `2.786` at the two
+independent crossover points `(32,577,8)` and `(32,641,8)`. With two coincident points I treat this as
+**suggestive only**.
+
+---
+
+## 12. Revised statement, and what is now open
+
+> **Conjecture (revised).** With `d₀` = least power of 2 exceeding `w`, and `Λ₀ = C(n/d₀, m/d₀)`:
+> ```
+>    Λ_max^gen  ≤  3 · max( C(n,m)/p^w , Λ₀ )        [generic part; tail above 3·max is EMPTY,
+>                                                     max observed 2.786, 18/18 cases]
+>    G(0)       =  Λ₀ + n · N_sp                     [fixed point; EXACT decomposition, all cases]
+>    Λ_max      ≤  max of the two
+> ```
+> so `Λ_max ≤ poly(n)·max(1, A)` **iff `N_sp = poly(n)`**.
+
+**Corrections to earlier sections of this note, forced by the wider data:**
+1. §8.3's `C = 3` for `Λ_max` is **refuted** (max observed `5.951`). It survives only for the
+   *generic* part.
+2. §7.2's `G(0)/max(A,Λ₀) ∈ [0.635, 2.990]` was a **sampling artefact** of not reaching the
+   crossover; the true range over the crossover-sampled set is `[0.635, 5.951]`.
+3. §0's "`G(0)` enhancement is a bounded multiplicative factor `≤ 1.22`" is **wrong in general** —
+   correct only away from the crossover. At the crossover it is `≈ 1 + n·N_sp/Λ₀`.
+
+**What is now open, precisely:** bound `N_sp(n,m)`, the number of `μ_n`-orbits of `m`-subsets of `μ_n`
+with `e₁ ≡ e₂ ≡ 0 mod p` that are *not* char-0 solutions. This is a finite algebraic question — the
+`F_p`-point count of an explicit 0-dimensional scheme, governed by a splitting condition — and it has
+replaced the probabilistic tail estimate as the residue. Measured: `N_sp ≤ 1` for `m=4`,
+`n = 16…512` (40 primes each); `N_sp ≤ 5` for `m=8`, `n=32`. **Its growth in `n` at `m ≥ 8` is
+untested and is the decisive missing measurement.**
+
+**Coverage.** All counts exact (`int64` DP with `Σ G = C(n,m)` asserted, or the `O(n²)` sparse counter,
+cross-validated against each other and against explicit enumeration at `n = 128`). Crossover reached
+for `m=4` at `n ≤ 512`, `m=8` at `n ≤ 32`, `m=12` at `n ≤ 32`. `w = 2` throughout.
