@@ -60,23 +60,20 @@ p$, which would say that the trivial solutions dominate.
 
 We separate~\eqref{eq:R3-intro} into its diagonal (rearrangement) solutions and the rest.
 
-\emph{The diagonal is exact} (\S\ref{sec:system}). The first question is whether the
-trivial solutions — those forced by symmetry — already dominate the count. They do: the
-number of diagonal solutions is
+\emph{The diagonal is exact} (\S\ref{sec:system}).
+The number of diagonal solutions is
 $\Dk3(n)=6n^3-9n^2+4n$, and more generally the moment equals its diagonal whenever the number
 of triple-entries does not exceed the number of power-sum constraints. This is elementary and
 we prove it in full.
 
-\emph{The excess is a reduction phenomenon} (\S\ref{sec:system}). The next question is
-whether the non-diagonal solutions are genuine or artefacts of reduction.
+\emph{The excess is a reduction phenomenon} (\S\ref{sec:system}).
 Let $\Exc(n;p)=\Rk3(\mun)-\Dk3(n)$
 count the non-diagonal solutions. We prove that for $n$ a power of two no non-diagonal
 solution exists over a field of characteristic zero: two triples of $n$-th roots of unity
 with equal first and second power sums are equal as multisets. Every non-diagonal solution
-over $\Fp$ is therefore caused by the divisibility of a specific nonzero algebraic integer by
-$p$.
+over $\Fp$ is therefore an artefact of reduction modulo $p$.
 
-\emph{The obstruction} (\S\ref{sec:boundary}). The obstacle to closing the gap is analytic.
+\emph{The obstruction} (\S\ref{sec:boundary}).
 A bound on the excess would follow from
 square-root cancellation for a mixed exponential sum over $\mun$ at $n\asymp\sqrt p$. We
 explain why the estimate needed is at the boundary of what the standard techniques deliver:
@@ -84,34 +81,37 @@ the fourth moment is exact and yields, by interpolation, a bound that is one pow
 weak; $\ell^2$-based methods reproduce the trivial bound; and the mean-value machinery
 developed over the integers does not transfer to the multiplicative setting at this scale.
 
-\emph{The averaged statement} (\S\ref{sec:annealed}). Changing the question from a fixed
-prime to an average over primes resolves the difficulty. Fix an order $n=2^v$ and average
+\emph{The averaged statement} (\S\ref{sec:annealed}).
+Fix an order $n=2^v$ and average
 $\Exc(n;p)$ over the primes $p\equiv1\pmod n$ with $p\asymp n^2$. Direct evaluation of the count indicates that the excess averages to the order of its random
 prediction, a full factor of $n$ below the diagonal $\Dk3\asymp n^3$; we state this as an
 observation supported by computation, not as a theorem.
 
-\emph{The conjecture} (\S\ref{sec:conjecture}). The remaining question is whether the
-average controls the individual value. Arithmetic self-averaging is the statement
-that the excess is close to its average for every admissible prime, not only on average:
-$\Exc(n;p)\le Cn^3$ uniformly. This is the single input, beyond what we prove, that yields the
-worst-case bound. We record several equivalent formulations and the unconditional facts known
-about the excess.
+\emph{The conjecture} (\S\ref{sec:conjecture}).
+Arithmetic self-averaging is the statement
+that the excess is controlled for every admissible prime, not only on average:
+$\Exc(n;p)\le Cn^3$ uniformly. This is the single arithmetic input, beyond what we prove, that yields the
+worst-case bound at critical density. We record a related spectral formulation and the facts known
+unconditionally about the excess.
 
-\emph{The dense range} (\S\ref{sec:dense-zone}). For domain sizes in the range
-$p^{2/3+\varepsilon}<n<p^{3/4}$ the count can be evaluated: $\Rk3(\mun)=(1+o(1))\,n^6/p^2$,
-by combining a pointwise bound for exponential sums over medium-sized subgroups with a
-spectral argument that uses the exact fourth moment. We isolate the spectral step as a lemma
-and outline, without carrying out, the adaptation of an existing single-constraint method that
-would supply it. We also show that the conclusion is false below $n\asymp p^{2/3}$, where the
-diagonal overtakes the random term; the range down to $\sqrt p$ is where self-averaging is
-required.
+\emph{A barrier} (\S\ref{sec:dense-zone}). The exact fourth moment yields, by interpolation,
+a bound on $\Rk3$ in terms of the pointwise maximum of $\lvert\Psum tu\rvert$. We show this
+interpolation is extremal: no argument using only the second moment, the fourth moment and the
+pointwise maximum can improve on it, so the exactness of the fourth moment confers no advantage
+within that class of arguments, and a proof of \cref{conj:SA} must use information beyond it.
+Outside critical density the count is understood --- for $n\ge p^{3/4+\varepsilon}$ by summing
+a small family of twists termwise, and for $n\ll p^{1/2}$ by a bound of Mansfield and
+Mudgal --- but neither range reaches $n\asymp\sqrt p$.
 
-\emph{Consequences} (\S\ref{sec:capacity}, \S\ref{sec:field-design}). These results have
-immediate consequences for field choice in deployed systems. We place them
-in the capacity landscape for smooth domains and derive design guidance for FRI-based systems:
-a ranking of the deployed prime fields by how much of their usable domain range lies in the
-unconditional zone, explicit primes for which the whole usable range does, and the observation
-that sampling the field replaces the worst-case statement by the averaged one.
+\emph{Consequences} (\S\ref{sec:list-fiber}, \S\ref{sec:capacity}, \S\ref{sec:field-design}).
+We reduce the critical-density list-size question to \cref{conj:SA} and deduce a polynomial
+bound on $\Lambda_{\max}$ at agreement $m=3$ assuming the conjecture
+(\S\ref{sec:list-fiber}).
+We place the picture in the capacity landscape for smooth domains and derive design guidance
+for FRI-based systems: a ranking of deployed prime fields by how much of their usable domain
+range lies outside the conjectural window, explicit primes for which the whole usable range
+does, and the observation that sampling the field replaces the worst-case statement by the
+averaged one.
 
 \subsection{Related work}
 
@@ -146,10 +146,11 @@ we do not use them.
 Part~\ref{part:one} develops the decomposition and the averaged statement in
 purely arithmetic terms: the system and its exact part (\S\ref{sec:system}), the analytic
 obstruction (\S\ref{sec:boundary}), the averaged behaviour of the excess (\S\ref{sec:annealed}),
-and the self-averaging conjecture with its equivalent forms (\S\ref{sec:conjecture}).
+and the self-averaging conjecture with a related spectral formulation (\S\ref{sec:conjecture}).
 Part~\ref{part:two} is coding-theoretic: the reduction from list size to the counting
-problem (\S\ref{sec:list-fiber}), the capacity landscape (\S\ref{sec:capacity}), the
-unconditional dense-range theorem (\S\ref{sec:dense-zone}), and the design consequences
+problem, including the bound conditional on \cref{conj:SA}
+(\S\ref{sec:list-fiber}), the capacity landscape (\S\ref{sec:capacity}), the
+dense-range asymptotic outlined in \S\ref{sec:dense-zone}, and the design consequences
 (\S\ref{sec:field-design}). \S\ref{sec:discussion} places the decomposition and the
 conjecture in relation to work in adjacent fields, \S\ref{sec:closing} states what is and is
 not established and describes what would be needed to complete the picture, and the appendix

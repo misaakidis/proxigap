@@ -35,24 +35,11 @@ all), and the growth of $\Ebar_v$ is single-exponential in $v$, consistent with 
 generating function and inconsistent with any faster growth. Together these indicate that the
 average excess is of the random order, not merely bounded by the diagonal.
 
-The following statement, proved in \S\ref{sec:dense-zone} as \cref{thm:dense-zone}, concerns
-a range of orders bounded away from critical density. It is a per-prime statement in a regime
-where $N_3$ exceeds the diagonal, so it does not by itself support \eqref{eq:annealed}, which
-concerns the average at critical density where the balance is reversed; we record it here
-because it is the one range in which the random-order behaviour is established rather than
-observed.
+The averaged behaviour above is an observation supported by computation. Outside critical
+density it can be established: when $n\ge p^{3/4+\varepsilon}$ the index $D=(p-1)/n$ is small
+enough that the count decomposes over a family of twists that can be summed termwise, giving
+$\Rk3(\mun)=(1+o(1))(\Dk3(n)+N_3(\mun))$, and when $n\ll p^{1/2}$ the bound of Mansfield and
+Mudgal~\cite{MansfieldMudgal2024} applies. Neither range includes $n\asymp\sqrt p$, and we are
+not aware of a power saving for $\Rk3$ in the intermediate range; see
+\S\ref{sec:dense-zone}.
 
-\begin{proposition}
-\label{prop:annealed-anchor}
-There is $\varepsilon_0>0$ such that for $n=2^v$ with $p^{2/3+\varepsilon_0}<n<p^{3/4}$,
-\[
-\Rk3(\mun)=(1+o(1))\,N_3(\mun)=(1+o(1))\,\frac{n^6}{p^2}\qquad(p\to\infty).
-\]
-\end{proposition}
-
-In the range of \cref{prop:annealed-anchor} the random term $N_3$ exceeds the diagonal, so the
-statement is that the count equals its random value; this is the unconditional instance of the
-excess behaving as predicted. The question left open is whether the same random-order
-behaviour holds for \emph{every} prime at critical density, and not only on average or in the
-higher range of \cref{prop:annealed-anchor}. That question is the subject of
-\S\ref{sec:conjecture}.

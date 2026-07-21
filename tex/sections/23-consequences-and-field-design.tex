@@ -1,8 +1,8 @@
 \section{Consequences for the choice of field}
 \label{sec:field-design}
 
-The unconditional range of \cref{thm:dense-zone} depends on the field: it covers domains
-whose exponent exceeds $\tfrac23\log_2 p$. A field designer can arrange for every FFT domain
+The range in which the count is understood without \cref{conj:SA} depends on the field: by
+\S\ref{sec:dense-zone} it covers domains whose exponent exceeds $\tfrac34\log_2 p$. A field designer can arrange for every FFT domain
 a system would use to fall inside this range, or can accept that some domains sit in the
 open window where the list-size behaviour depends on \cref{conj:SA}. This section develops
 the criterion, applies it to the deployed fields, and identifies candidate fields whose
@@ -14,7 +14,7 @@ FRI-based proof systems (Starknet, Plonky2/3, RISC Zero, zkSync, Polygon zkProve
 base field and commit to evaluation domains that are powers of two dividing $p-1$. The list
 size of the resulting Reed--Solomon code depends on where the domain sits relative to $\sqrt
 p$: below $\sqrt p$ (the sparse regime) the Mansfield--Mudgal bound applies unconditionally;
-above $p^{3/4}$ (the dense regime) \cref{thm:dense-zone} applies; between $\sqrt p$ and
+above $p^{3/4}$ (the dense regime) the termwise argument of \S\ref{sec:dense-zone} applies; between $\sqrt p$ and
 $p^{3/4}$ (the annulus) the sharp bound is open and rests on \cref{conj:SA}.
 
 The following table shows where the principal deployed fields fall.
@@ -38,11 +38,11 @@ p$, has no domain in the unconditional range at all.
 
 \subsection{A criterion}
 
-For $n=2^v$ dividing $p-1$, the domain $\mun$ lies in the unconditional range of
-\cref{thm:dense-zone} when $v>\tfrac23\log_2 p$, that is, when the domain exponent exceeds two
-thirds of the bit-length of $p$. A field $p=c\cdot2^k+1$ with small odd part $c$ has usable
+For $n=2^v$ dividing $p-1$, the domain $\mun$ lies in the unconditional range when
+$v>\tfrac34\log_2 p$, that is, when the domain exponent exceeds three quarters of the
+bit-length of $p$. A field $p=c\cdot2^k+1$ with small odd part $c$ has usable
 FFT domains of every order $2^v$ with $v\le k$, and since $p\approx c\cdot2^k$ the criterion
-reads $v>\tfrac23(k+\log_2 c)$: the domains in roughly the top third of the exponent range are
+reads $v>\tfrac34(k+\log_2 c)$: the domains in roughly the top quarter of the exponent range are
 covered unconditionally, while the smaller domains, down to $v\approx\tfrac12\log_2 p$, sit at
 or near critical density and depend on \cref{conj:SA}.
 
@@ -57,7 +57,7 @@ but the production range $2^{15}$--$2^{23}$ is not.
 One can choose the field so that every domain a system would use lies in the unconditional
 range, by taking the odd part small and the useful domains large relative to $\sqrt p$.
 The design rule is: take $p=c\cdot2^k+1$ prime with $c$ small (Hamming weight $1$ or $2$),
-so that $p\approx2^k$ and the conditional range $v>\tfrac23\log_2 p$ covers the widest
+so that $p\approx2^k$ and the unconditional range $v>\tfrac34\log_2 p$ covers the widest
 possible band of FFT domains.
 
 Among the candidates, $3\cdot2^{41}+1$ strikes the best balance:
@@ -67,15 +67,15 @@ Among the candidates, $3\cdot2^{41}+1$ strikes the best balance:
 \]
 
 It is a $42$-bit Proth prime with $c=3$ (Hamming weight $2$) and primitive root $5$. Its
-usable domain band $2^{30}$--$2^{41}$ lies entirely in the unconditional range of
-\cref{thm:dense-zone}: $12$ octaves of proved domains, compared with $4.5$ for BabyBear.
+usable domain band $2^{32}$--$2^{41}$ lies entirely in the unconditional range:
+about $10$ octaves of proved domains, compared with under $4$ for BabyBear.
 The quartic extension $\mathbb{F}_{p^4}$ has $|\mathbb{F}_{p^4}|\approx2^{170}$, giving a
 list budget $2^{-128}\cdot|\mathbb{F}_{p^4}|\approx2^{42}$ --- comfortably above $1$. A
 sextic extension reaches $2^{127}$, matching the security level of Goldilocks with a quadratic
 extension.
 
-Smaller alternatives exist but carry a cost. The field $3\cdot2^{36}+1$ ($37$-bit, $11$
-octaves) and $3\cdot2^{30}+1$ ($31$-bit, $9$ octaves) have narrower proved bands and require
+Smaller alternatives exist but carry a cost. The field $3\cdot2^{36}+1$ ($37$-bit, about $8$
+octaves) and $3\cdot2^{30}+1$ ($31$-bit, about $7$ octaves) have narrower proved bands and require
 larger extensions for a meaningful list budget: the quartic extension of $3\cdot2^{30}+1$
 gives $|\mathbb{F}_{p^4}|\approx2^{126}$, below the $2^{128}$ threshold, so a sextic
 extension is needed.
@@ -93,7 +93,7 @@ accident onset $s_4\approx54000$, well above the operative scale $s\approx\log_2
 but would need the same empirical check before deployment.
 
 \item \textit{The open window shrinks but does not vanish.} Even $3\cdot2^{41}+1$ has domains
-below $2^{30}$ that sit in the annulus. The self-averaging conjecture is what would close
+below $2^{32}$ that sit in the annulus. The self-averaging conjecture is what would close
 this window; the choice of field determines its width, not its existence.
 
 \item \textit{Deployment inertia.} BabyBear is deployed across Plonky2, Plonky3, and RISC~Zero.

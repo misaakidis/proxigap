@@ -20,7 +20,8 @@ in-line as `\todo{}` blocks pointing at specific files under `../notes/`.
   - `30`: discussion.
   - `90`: appendix (Lean-verified statements).
 
-`\status{proved}` / `\status{measured}` / `\status{conjectured}` tags every claim, matching
+`\status{proved}` / `\status{measured}` / `\status{conjectured}` /
+`\status{outlined}` / `\status{conditional}` tags every claim, matching
 the corpus-wide convention. `\todo{...}` marks drafting placeholders and renders in red —
 nothing ships silently un-drafted.
 

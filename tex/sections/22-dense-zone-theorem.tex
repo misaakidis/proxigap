@@ -1,88 +1,82 @@
-\section{The dense range}
+\section{A barrier for moment-based arguments}
 \label{sec:dense-zone}
 
-Away from critical density, in a range of domain sizes where the subgroup is large enough for
-nontrivial pointwise bounds to be available, the count can be evaluated. We state the result
-and give the argument in outline; the step that adapts an existing spectral method to the
-two-constraint setting is described but not carried out in full, and we flag it as such.
+The interpolation~\eqref{eq:interp} bounds $\Rk3$ using three quantities: the second moment
+of $\lvert\Psum tu\rvert$, the fourth moment, and the pointwise maximum. The first two are
+known exactly and the third is the subject of the estimates discussed in
+\S\ref{sec:boundary}. It is natural to ask whether a more careful argument --- a spectral
+decomposition, a dyadic decomposition of the level sets, or an operator bound --- could
+extract more from the same three inputs than the crude interpolation does. It cannot. This
+section makes that precise.
 
-\begin{proposition}
-\label{thm:dense-zone}
-Let $\varepsilon_0>0$ and let $n=2^v$ divide $p-1$ with $p^{2/3+\varepsilon_0}<n<p^{3/4}$.
-Assume the spectral bound of \cref{lem:operator} below. Then
+\begin{proposition}[Extremality of the interpolation]
+\label{prop:extremal}
+Write $X_\xi=\lvert P(\xi)\rvert^2$ for $\xi=(t,u)\in\Fp^2\setminus\{(0,0)\}$, and set
 \[
-\Rk3(\mun)=(1+o(1))\,\frac{n^6}{p^2}\qquad(p\to\infty).
+A=\sum_{\xi\neq0}X_\xi,\qquad B=\sum_{\xi\neq0}X_\xi^2,\qquad M^2=\max_{\xi\neq0}X_\xi .
 \]
-\end{proposition}
-
-In this range the random term $N_3(\mun)=n^6/p^2$ exceeds the diagonal $\Dk3(n)\asymp n^3$
-(the two are equal at $n\asymp p^{2/3}$), so the statement is that the count equals its random
-value; the excess is of lower order than $N_3$ throughout. The input we isolate is the
-following.
-
-\begin{lemma}[Two-constraint spectral bound]
-\label{lem:operator}
-For $n$ in the range above, the contribution to $p^{-2}\sum_{t,u}\lvert\Psum tu\rvert^6$ from
-the terms with $(t,u)\neq(0,0)$ is $o(n^6/p^2)$.
-\end{lemma}
-
-\Cref{lem:operator} is what the argument below reduces to. Shkredov's treatment of the sixth
-moment of medium-sized subgroups~\cite{Shkredov2014FFA} establishes the analogous statement
-for a single power-sum constraint, where the relevant operator is convolution on $\mun$ and
-the bootstrap input is the additive energy. In the present setting the constraint system is
-two-dimensional, the operator acts on the parabola $\{(a,a^2):a\in\mun\}$, and the bootstrap
-input is the fourth moment $\Rk2(\mun)=2n^2-n$, which is exact
-(\cref{prop:diag-below-w}) rather than merely bounded. We have not written out this
-adaptation, and we do not claim it as established; the outline below indicates the shape it
-would take and the pointwise input it would consume.
-
-\begin{proof}[Proof of \cref{thm:dense-zone}, given \cref{lem:operator}]
-By \cref{prop:spectral}, $\Rk3(\mun)=p^{-2}\sum_{t,u}\lvert\Psum tu\rvert^6$. The term
-$(t,u)=(0,0)$ contributes $\lvert\mun\rvert^6/p^2=n^6/p^2=N_3$, and by \cref{lem:operator} the
-remaining terms contribute $o(N_3)$.
-\end{proof}
-
-\begin{remark}[The pointwise input, and the shape of the missing step]
-\label{rem:outline}
-The external ingredient available for \cref{lem:operator} is a nontrivial pointwise bound for
-the mixed sum. For a subgroup of order at least $p^{3/7+\varepsilon}$, the Weil sum
-$\sum_{a\in\mun}\ep(f(a))$ of a quadratic $f$ satisfies $\ll n\,p^{-\eta}$ for some
-$\eta=\eta(\varepsilon)>0$, uniformly in the coefficients of
-$f$~\cite[Lem.~3.7]{OstafeShparlinskiVoloch2023}; since $n>p^{2/3}>p^{3/7}$ throughout our
-range, this applies to $\Psum tu$ for every $(t,u)$ with $u\neq0$, and for $u=0$ the sum is a
-Gauss period with its own power saving in the same range. A pointwise saving alone is not
-enough: inserting it into the interpolation~\eqref{eq:interp} gives only
-$\Rk3\ll n^4p^{-2\eta}$, which is $o(N_3)$ only for $n$ far above $p^{3/4}$. \Cref{lem:operator}
-would therefore have to come from the finer spectral argument, in which the pointwise saving
-enters the off-diagonal terms of the operator bound rather than the pointwise maximum, and in
-which the exact fourth moment supplies the bootstrap. Both the upper cutoff $n<p^{3/4}$ and
-the lower cutoff would be determined by that computation. We have not carried it out.
-\end{remark}
-
-The lower cutoff has, in addition, a reason independent of any method.
-
-\begin{proposition}
-\label{prop:no-crossing}
-For $n<p^{2/3}$ the conclusion of \cref{thm:dense-zone} is false: there the diagonal
-$\Dk3(n)\asymp n^3$ exceeds the random term $N_3=n^6/p^2$, and since $\Rk3\ge\Dk3$ the count
-cannot equal $(1+o(1))N_3$. Below $p^{2/3}$ the correct target is therefore the excess bound
-$\Rk3\le C\Dk3$ rather than an asymptotic for $N_3$.
+Then
+\[
+\sup\Bigl\{\sum_{\xi\neq0}X_\xi^{3}\ :\ 0\le X_\xi\le M^2,\ \sum_\xi X_\xi=A,\ \sum_\xi X_\xi^2=B\Bigr\}
+\;=\;(1+o(1))\,M^2B ,
+\]
+provided $M^2\ge(1+\delta)B/A$ for some fixed $\delta>0$. Consequently any upper bound for
+$\Rk3(\mun)$ that is a function of $A$, $B$ and $M$ alone is at least
+$p^{-2}M^2B$, which is the bound~\eqref{eq:interp}.
 \end{proposition}
 
 \begin{proof}
-$\Dk3(n)=6n^3-9n^2+4n\ge n^3$ for $n\ge2$, while $N_3=n^6/p^2<n^3$ exactly when $n<p^{2/3}$.
-Since every diagonal pair is a solution, $\Rk3\ge\Dk3>N_3$.
+Substitute $Y_\xi=X_\xi^2$, so that $X_\xi^3=Y_\xi^{3/2}$ and the constraint
+$\sum X_\xi^2=B$ becomes $\sum Y_\xi=B$ with $0\le Y_\xi\le M^4$. The function
+$t\mapsto t^{3/2}$ is convex on $[0,\infty)$, so on the polytope
+$\{0\le Y_\xi\le M^4,\ \sum Y_\xi=B\}$ the sum $\sum Y_\xi^{3/2}$ is maximized at an extreme
+point, that is, at a configuration in which all but at most one coordinate takes the value
+$0$ or $M^4$. Such a configuration has $k=B/M^4$ coordinates equal to $M^4$, and gives
+\[
+\sum_\xi Y_\xi^{3/2}=k\,M^6=\frac{B}{M^4}\,M^6=M^2B .
+\]
+It remains to check that the first-moment constraint can be met. The extremal configuration
+contributes $k\,M^2=B/M^2$ to $\sum X_\xi$, and $B/M^2\le A/(1+\delta)<A$ by hypothesis; the
+deficit $A-B/M^2$ can be distributed over the remaining coordinates at values
+$X_\xi=\varepsilon$ with $\varepsilon\to0$, which changes $\sum X_\xi^2$ and $\sum X_\xi^3$ by
+$o(1)$. Hence the supremum is $(1+o(1))M^2B$, attained in the limit.
 \end{proof}
 
-Reaching the excess bound $\Rk3\le C\Dk3$ at or below critical density by the interpolation
-of \S\ref{sec:boundary} would require $\max_{(t,u)\neq(0,0)}\lvert\Psum tu\rvert\ll\sqrt n$,
-a saving of exponent $1/4$; the saving available
-from~\cite{OstafeShparlinskiVoloch2023} in that range is a smaller power of $p$. This is the
-quantitative form of the obstruction described in \S\ref{sec:boundary}.
+In our situation $A=p^2n-n^2$ and $B=p^2(2n^2-n)-n^4$ by
+\cref{prop:spectral} and \cref{prop:diag-below-w}, so $B/A\approx 2n$, and the hypothesis
+$M^2\gtrsim 2n$ of \cref{prop:extremal} holds for every $n$ of interest --- indeed
+$M^2\ge A/p^2\approx n$ always, and at critical density the true maximum is larger still.
+\Cref{prop:extremal} therefore applies, and we conclude:
 
-Thus \cref{thm:dense-zone} addresses the range $p^{2/3+\varepsilon_0}<n<p^{3/4}$,
-and the remaining range $\sqrt p\le n\le p^{2/3}$ --- which includes critical density --- is
-exactly the domain of \cref{conj:SA}. The two statements are not related as special case to
-general case --- \cref{thm:dense-zone} lives where $N_3$ exceeds the diagonal and
-\cref{conj:SA} where the diagonal exceeds $N_3$ --- but the random-order behaviour asserted in
-the first is what the second would extend to the critical point.
+\begin{corollary}
+\label{cor:barrier}
+No argument that uses only the second moment, the fourth moment and the pointwise maximum of
+$\lvert\Psum tu\rvert$ --- however it decomposes the sum --- can improve on~\eqref{eq:interp}.
+In particular the exactness of $\Rk2(\mun)=2n^2-n$, which is available to us and is not
+available in the settings where comparable sixth-moment asymptotics have been proved, confers
+no advantage within this class of arguments.
+\end{corollary}
+
+This explains the shape of the difficulty. Sixth-moment asymptotics for subgroups of medium
+size have been obtained by spectral methods~\cite{Shkredov2014FFA}, but for the additive
+energy $\mathsf{E}_3(\mun)=\sum_x(\mun\circ\mun)(x)^3$, which is a trilinear form
+\emph{constrained} by $a+b+c=0$ in physical space. The strength of those arguments resides in
+that constraint, which permits a dyadic decomposition of the triple sum and its closure by
+intersection estimates for $\mun\cap(\mun+\delta)$. The count $\Rk3$ of \cref{prop:spectral}
+is instead an unconstrained sixth power sum in frequency space, and the two are different
+objects: $\mathsf{E}_3(\mun)\ne\sum_a\lvert\widehat{\mun}(a)\rvert^6$. An argument for
+$\Rk3$ in the manner of those results would require an analogue of the intersection estimate,
+namely a bound for the number of points of $\mun\times\mun$ on a fixed conic; we are not aware
+of such a bound at the relevant sizes.
+
+\subsection{What is known outside critical density}
+
+For $n$ large relative to $p$ the count is understood by other means: when
+$n\ge p^{3/4+\varepsilon}$, equivalently when the index $D=(p-1)/n$ is at most
+$p^{1/4-\varepsilon}$, the family of twists over which the count decomposes is small enough
+that termwise Weil bounds may be summed directly, and $\Rk3(\mun)=(1+o(1))(\Dk3(n)+N_3(\mun))$.
+For $n$ small, $n\ll p^{1/2}$, the bound $\Rk3\ll n^{4-1/9}$ of Mansfield and
+Mudgal~\cite{MansfieldMudgal2024} applies, being a statement about arbitrary sparse subsets
+of $\Fp$. Between these, for $p^{1/2}\ll n\ll p^{3/4}$, and in particular at the critical
+density $n\asymp\sqrt p$ that governs the coding application, we are not aware of any
+power saving for $\Rk3$; \cref{conj:SA} is the statement we isolate there.

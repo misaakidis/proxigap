@@ -43,11 +43,30 @@ of which there are $O(n^2)$. At those parameters,
 \[
 \sum_z\#\{M:|M|=3,\ E_2(M)=z\}^2=\tfrac{1}{36}\Rk3(\mun)+O(n^2),
 \]
-so a bound $\Rk3\ll n^3$ gives $\sum_z(\text{fibre size})^2\ll n^3$ and hence, by
-$\max_z\le(\sum_z(\cdot)^2)^{1/2}$, the bound $\Lambda_{\max}\ll n^{3/2}$ at the corresponding
-agreement. This passage from the second moment to the maximum is lossy, and a bound polynomial
-in $n$ is what it delivers; a sharper conclusion would need the distribution of fibre sizes
-rather than their second moment alone.
+so a bound $\Rk3\ll n^3$ is exactly a bound on the \emph{second moment} of the fibre sizes.
+
+It should be said clearly that at these particular parameters the second moment is not the
+route to the maximum, and that the maximum is in any case not interesting. Distinct triples
+lying in a common fibre of $E_2$ are pairwise disjoint: if two of them share an element $a$,
+then the equality of $e_1$ forces $b+c=b'+c'$ for the remaining elements, and the equality of
+$e_2$ then forces $bc=b'c'$, so the two triples coincide. Hence $k$ triples in one fibre
+occupy $3k$ distinct elements of $\mun$, giving
+\begin{equation}
+\label{eq:packing}
+\Lambda_{\max}(3)\ \le\ \lfloor n/3\rfloor
+\end{equation}
+with no arithmetic input at all. This is an instance of the elementary packing bound for a
+code of dimension $k=m-w=1$; at $m=3$, $w=2$ the code in question is the space of constants,
+so the case is degenerate as a coding statement. Any bound obtained from $\Rk3$ through the
+Cauchy inequality $\max_z\le(\sum_z(\cdot)^2)^{1/2}$ would give $n^{3/2}$, which
+is weaker than~\eqref{eq:packing}, so nothing is gained that way.
+
+The significance of $\Rk3$ for list decoding is therefore not a maximum-fibre bound at $m=3$.
+It is that the second moment of the fibre sizes is the quantity propagated by the recursion of
+the next subsection, which relates the parameters of interest to bounded ones. The distinction
+matters: at critical density the fibres at $m=3$ are of size at most $2$ or $3$ in every case
+we have computed, while their second moment is of order $n^3$; the second moment is a
+statement about how many fibres are nonempty, not about how large any one of them is.
 
 \subsection{Interleaving and the reduction in agreement}
 

@@ -24,7 +24,7 @@ statement having been formulated before. By \S\ref{sec:annealed} the average is 
 asks only for the weaker $n^3$, so it does not claim that every prime sees the average value,
 but that no prime sees a value larger, by more than a constant, than the diagonal. This is the
 one input, beyond the results of this paper, that yields the worst-case list bound of
-Part~\ref{part:two}.
+\S\ref{sec:list-fiber}.
 
 \subsection{A related spectral formulation}
 
@@ -53,11 +53,14 @@ Several pieces of \cref{conj:SA} are unconditional.
 its diagonal-level and characteristic-zero structure is exact and, in the $2$-power case,
 formally verified (appendix).
 
-\emph{The dense range.} \Cref{thm:dense-zone} (\S\ref{sec:dense-zone}) gives the
-random-order behaviour for $p^{2/3+\varepsilon}<n<p^{3/4}$, modulo the spectral step isolated
-there. \Cref{prop:no-crossing} shows the conclusion is false below $n\asymp p^{2/3}$, where
-the diagonal overtakes the random term; the range down to critical density is where
-\cref{conj:SA} is needed.
+\emph{Outside critical density.} For $n\ge p^{3/4+\varepsilon}$ the count is understood, and
+for $n\ll p^{1/2}$ a power saving is known (\S\ref{sec:dense-zone}); neither range reaches
+$n\asymp\sqrt p$.
+
+\emph{A barrier.} \Cref{prop:extremal} shows that no argument using only the second moment,
+the fourth moment and the pointwise maximum of $\lvert\Psum tu\rvert$ can establish
+\cref{conj:SA}, whatever bound on the maximum is supplied. Any proof must use information
+beyond that set.
 
 The reduction of the full worst-case problem (agreement $m=\Theta(n)$) to bounded moment order
 through the interleaving structure of \S\ref{sec:list-fiber} is not unconditional: the
