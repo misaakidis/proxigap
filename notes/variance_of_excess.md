@@ -262,7 +262,121 @@ expensive (`221` primes × `~10 s`). The verdict "no decrease" is robust across 
 coverage and across both window choices, but a genuine slow decay (e.g. `n^{-0.1}`) could not be
 excluded by this data.
 
-## 5. Ledger
+## 5. The parity signal — REFUTED as a structural law (it is a single-outlier effect)
+
+*Script: `experiments/parity_analysis.py`. Series under test:
+`relvar = 9.86, 1.95, 9.43, 2.97, 3.11, 1.02` (`v=4..9`), even `v` apparently `~3.6×` higher.*
+
+### 5.0 Mundane checks FIRST (as required)
+
+- **Admissible-set sizes show no parity:** `|D_v| = 15, 23, 49, 68, 133, 221` for `v=4..9`, against
+  the Chebotarev-type expectation `≈4.33·2^v/v`; ratios `0.87, 0.83, 1.06, 0.86, 0.96, 0.90`. No
+  even/odd pattern in availability or density.
+- **There is NO estimator bias to correct for `v=4..8`:** those runs used **100 % coverage**, so the
+  quoted `relvar` are the *exact population values* of the actual ensembles `D_v`, not estimates.
+  Only `v=9` is a sample (54 %), and §1.3's matched-coverage control showed it essentially unbiased.
+  **So the parity is a real feature of the ensembles — but `relvar` is tail-dominated and each
+  ensemble is small, so one prime can dominate it.** That is the first thing to test.
+
+### 5.1 (M1) Jackknife-the-max — decisive
+
+| `v` | parity | #p | relvar | max/mean | **relvar w/o max** | **drop factor** | argmax `p` | `v₂(p−1)` | `p/n²` |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | even | 15 | 9.857 | 12.0 | 14.000 | 0.70 | 337 | 4 | 1.316 |
+| 5 | odd | 23 | 1.952 | 4.84 | 1.923 | **1.02** | 1217 | 6 | 1.188 |
+| 6 | even | 49 | 9.428 | 20.9 | 2.982 | **3.16** | 7937 | 8 | 1.938 |
+| 7 | odd | 68 | 2.970 | 9.56 | 2.481 | **1.20** | 33409 | 7 | 2.039 |
+| 8 | even | 133 | 3.105 | 17.0 | 1.505 | **2.06** | **65537** | **16** | **1.000** |
+| 9 | odd | 120 | 1.020 | 3.88 | 1.006 | **1.01** | — | — | — |
+
+**The even-`v` elevation is carried by a single prime.** Removing the largest observation drops
+`relvar` by `3.16×` and `2.06×` at `v=6,8`, but by only `1.02×, 1.20×, 1.01×` at `v=5,7,9`.
+(`v=4` is pathological — 15 primes, only 2 nonzero — so deleting the max *raises* `relvar`.)
+
+**Jackknifed series** (`v=5..9`, dropping the pathological `v=4`):
+`1.92, 2.98, 2.48, 1.51, 1.01` — the even/odd values now **interleave; the parity is gone**, and the
+sequence declines slowly.
+
+### 5.2 One identifiable arithmetic contributor — but it cannot make a law
+
+The `v=8` outlier is `p = 65537 = 2¹⁶+1 = F₄`, the **Fermat prime**: it sits at `p/n² = 1.000`
+(*exactly* critical density) with maximal `v₂(p−1) = 16 = 2v`. Such a prime lies in `D_v` precisely
+when `2v` is a power of two, i.e. `v ∈ {4, 8, 16, …}` — genuinely structural, but far too **sparse**
+to produce a general even/odd law, and indeed the `v=6` outlier (`7937`, `v₂=8`) is *not* of this
+form. So the mechanism explains one point, not the pattern.
+
+### 5.3 (M2/M3) The task's hypothesis (d), and density
+
+| `v` | `corr(Exc, v₂(p−1))` | `corr(Exc, p/n²)` | `mean Exc ∣ v₂=v` | `mean Exc ∣ v₂>v` |
+|---|---|---|---|---|
+| 4 | −0.093 | −0.408 | 82.3 | 18.0 |
+| 5 | −0.052 | −0.171 | 797.5 | 1152.0 |
+| 6 | +0.056 | −0.145 | 3101.5 | 4007.0 |
+| 7 | −0.132 | −0.249 | 10435.8 | 6912.0 |
+| 8 | +0.353 | −0.367 | 21236.9 | 34884.0 |
+
+- **Hypothesis (d) (`v₂(p−1)` vs `v`) is NOT supported**: the correlation is weak and sign-inconsistent
+  (`−0.13 … +0.35`); the one notable value (`v=8`, `+0.35`) is precisely the Fermat-prime effect of
+  §5.2. The conditional means `v₂=v` vs `v₂>v` show no consistent ordering either.
+- `corr(Exc, p/n²)` is **consistently negative** (`−0.15 … −0.41`) — that is just the annealed
+  `n⁶/p²` density trend (denser ⇒ more excess), present at every `v`, hence not a parity mechanism.
+
+### 5.4 (Job 3) Separate subsequence fits — both decay
+
+| series | `β` (raw) | max&#124;resid&#124; | `β` (jackknifed) | max&#124;resid&#124; |
+|---|---|---|---|---|
+| even `v=4,6,8` | **−0.417** | 0.513 | −0.804 | 0.415 |
+| odd `v=5,7,9` | **−0.234** | 0.716 | −0.234 | 0.557 |
+| all `v=4..9` | −0.458 | **1.511** | −0.581 | **1.300** |
+| parity gap | `+1.87` (3.65×) | | `+1.24` (2.36×, inflated by the pathological `v=4`) | |
+
+**Both subsequences decay** (`relvar ~ n^{−0.42}` even, `n^{−0.23}` odd), and each fits far better
+than the combined series (residuals `0.51, 0.72` vs `1.51`). This is the "oscillation is a nuisance
+parameter" scenario — except that §5.1 shows the oscillation is not even a stable nuisance, it is one
+prime per ensemble.
+
+### 5.5 Verdicts
+
+> **PARITY: REFUTED as a structural law.** It is an extreme-value effect in small ensembles: the
+> even-`v` elevation is carried by a single prime (drop factors `3.16, 2.06` vs `≤1.20` at odd `v`),
+> and vanishes under jackknifing. One contributor is identifiable and genuinely arithmetic (the Fermat
+> prime at `v ∈ {4,8,16,…}`, §5.2) but is too sparse to generate an even/odd law. Candidates (a),(c),(d)
+> are not needed to explain the data; (d) is directly **not supported** (§5.3).
+
+> **SELF-AVERAGING: still UNDETERMINED, but the evidence has firmed slightly in its favour.** With the
+> single dominant prime removed, the series `1.92, 2.98, 2.48, 1.51, 1.01` (`v=5..9`) declines with no
+> parity; both raw subsequences decay. Nothing here proves `f→0` — and §3's Fubini circularity is
+> untouched — but the "flat `Θ(1)`" reading is now the weaker of the two.
+
+### 5.6 Job (1) — infeasible as specified; what was attempted
+
+| `v` | `n³` | memory (keys) | s/prime | `|D_v|` | 50 % coverage | total |
+|---|---|---|---|---|---|---|
+| 9 | `1.3·10⁸` | 1.0 GB | 10 | 221 | 110 | 0.3 h ✓ (done) |
+| 10 | `1.1·10⁹` | 8.0 GB | 80 | 430 | 215 | **4.8 h** |
+| 11 | `8.6·10⁹` | **64 GB** | 640 | 757 | 378 | **67 h** |
+
+**`v=11` is impossible outright** — 64 GB per prime exceeds available memory at *any* coverage.
+**`v=10` at ≥50 % coverage needs ~5 h**, beyond this session. A memory-lean partial run
+(40/430 = **9.3 %** coverage; `D₃` from its closed form, halving memory) was launched.
+
+**Bias calibration at the achievable 9.3 % coverage (done BEFORE reading any `v=10` number):**
+
+| calibrating `v` | true relvar | `k` | median(sub) | 5–95 % of sub | bias factor |
+|---|---|---|---|---|---|
+| 6 | 9.428 | 5 | 2.449 | **[0.83, 5.00]** | 3.85 |
+| 7 | 2.970 | 6 | 2.400 | **[0.73, 6.00]** | 1.24 |
+
+> **Conclusion: a `v=10` point at achievable coverage CANNOT discriminate the hypotheses.** The 5–95 %
+> band at 9.3 % coverage spans roughly an order of magnitude. A true relvar of `3` (parity prediction)
+> would report anywhere in `≈[0.7, 6]`; a true relvar of `0.7` (decay prediction) would report
+> `≈[0.2, 1.5]`. **These overlap heavily**, so no achievable `v=10` measurement separates them.
+> **Job (1) is therefore not merely infeasible at 50 % — it is uninformative at any feasible coverage.**
+> The parity question is settled instead by the jackknife of the *existing* full-coverage data (§5.1),
+> which needs no new levels. (The partial `v=10` run is left to complete; per this calibration it can
+> only be reported as a bracket, and must not be read as a point estimate.)
+
+## 6. Ledger
 
 | item | tag |
 |---|---|
@@ -272,7 +386,13 @@ excluded by this data.
 | "`relvar = Θ(1)`, no decrease ⟹ against self-averaging" | **[WEAKENED / partly WITHDRAWN]** — §0', §1.3 |
 | `v=9` relvar `≈1.02` at 54% coverage is NOT a sampling artifact (`P=0.001` under `Θ(3)`) | **[MEASURED, control]** |
 | log-linear fit `relvar ~ n^{−0.46}`; parity oscillation (even `v` high, odd `v` low) | **[MEASURED, weak]** |
-| self-averaging / the `f→0` target | **[UNDETERMINED]** — not falsified, not established |
+| self-averaging / the `f→0` target | **[UNDETERMINED]** — not falsified, not established; §5.4 tilts slightly toward decay |
+| **parity (even `v` ≈3.6× odd `v`)** | **[REFUTED as a structural law]** — §5.1 jackknife: carried by ONE prime (drop `3.16×, 2.06×` at even `v` vs `≤1.20×` at odd) |
+| jackknifed series `1.92, 2.98, 2.48, 1.51, 1.01` (`v=5..9`) — parity gone, slow decline | **[MEASURED]** |
+| `v=8` outlier = Fermat prime `65537 = n²+1`, `p/n²=1.000`, `v₂(p−1)=2v` | **[MEASURED]** — structural but sparse (`v∈{4,8,16,…}`), cannot make a law |
+| hypothesis (d): `Exc` vs `v₂(p−1)` | **[NOT SUPPORTED]** — corr `−0.13…+0.35`, sign-inconsistent |
+| both subsequences decay (`n^{−0.42}` even, `n^{−0.23}` odd), fit better than combined | **[MEASURED, 3 pts each]** |
+| job (1): `v=10`/`v=11` extension | **[INFEASIBLE & UNINFORMATIVE]** — `v=11` needs 64 GB/prime; `v=10` at 9.3 % has 5–95 % band `[0.7,6]`, cannot discriminate |
 | earlier `relvar ~ n^{−0.915}` self-averaging claim | **[RETRACTED]** — prime-sampling artifact (distinct from §1.3) |
 | orbit overdispersion `12–26×` Poisson; `𝔼[K]~n` grows | **[MEASURED]** — orbits cluster |
 | variance not a density artifact (normalising increases it) | **[MEASURED]** |
