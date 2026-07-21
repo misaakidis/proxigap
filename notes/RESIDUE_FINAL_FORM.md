@@ -110,5 +110,12 @@ MCA follows, loosely.**
 
 > **Bound, uniformly in `m` and at gap `γ ≍ 1/log n`, the number of `m`-subsets of `μ_{2^v}` whose
 > locator polynomial has no binomial factor and whose first `w` power sums take a prescribed
-> value — a count with no algebraic structure left in it, requiring a subgroup-grid point count in
-> dimension ≥ 2 that does not exist in the literature.**
+> value — a count with no algebraic structure left in it, for which the two known algebraic
+> encodings are both provably capped, and a third is missing.**
+
+**The two capped encodings, for the record.** The problem admits a *local* view (agreement
+positions — Guruswami–Sudan interpolates there, and caps exactly at Johnson) and a *global* view
+(the `w` symmetric-function constraints — the variety formulation, capped at `m = 4` by both
+dimension and degree). Both are available, both are exhausted, and they are the same problem seen
+through the locator correspondence. What is missing is a third encoding: `O(1)` variables, high
+degree, each block-free fibre element forcing a factor.
