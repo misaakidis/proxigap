@@ -1,4 +1,12 @@
-# Diamond–Gruen (ePrint 2025/2010): the capacity conjecture is FALSE — and our regime is the salvage
+# Diamond–Gruen (ePrint 2025/2010): the capacity conjecture is FALSE
+
+> **⚠ SUPERSEDED by `diamond_gruen_verified.md` (read at source).** Two claims below are
+> corrected there: (a) "evaluation domains unverified" — they are **all domains**, via the
+> **MDS property only**, hence domain-blind (MacWilliams blindness); (b) "our regime is the
+> salvage" — only half right: their Conj. 5.1 requires `η` bounded below too, and `η = γ`, so it
+> covers only the **constant-`γ` (easy) end** of our window. **(R) is strictly stronger than
+> their salvaged conjecture.** Also: their counterexample needs `k, h = o(√n)`, i.e. `ρ` and `γ`
+> both `o(n^{−1/2})` — a far larger separation than "rate → 0".
 
 *2026-07-21. Assessment of *On the Distribution of the Distances of Random Words*, Benjamin E.
 Diamond & Angus Gruen (Zero Latency Labs), ePrint 2025/2010 (rev. 2026-02-13). **The BCIKS

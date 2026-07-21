@@ -50,8 +50,13 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
   touch (R): our `ρ` is constant (`1/2, 1/4, 1/8`); their proposed restriction *is* our regime;
   and their object is **ball coverage** (the proximity-gap side), whereas (R) is the **list-size**
   side, related by TR25-169 Thm 1.9 in the direction *gaps ⟹ list bounds*, so a gap failure does
-  not imply a list failure. **Consequence: (R) is now the live form of the conjecture, not merely
-  the interesting case.** `[ABSTRACT-ONLY — the PDF 403s; see diamond_gruen_2025_2010.md §5.]`
+  not imply a list failure. **Consequence: (R) is strictly STRONGER than their salvaged Conjecture 5.1.**
+  Their amendment requires the relative shortfall `η` bounded below by a constant too, and
+  `η = γ` — so it covers only the constant-`γ` end of our window, which by our monotonicity
+  theorem is the *easy* end and follows from the `γ ≍ 1/log n` end they exclude. Their
+  counterexample needs `k, h = o(√n)` (both `ρ` and `γ` at `o(n^{−1/2})`), and is **domain-blind**
+  — it uses only the MDS property, an instance of MacWilliams blindness.
+  `[VERIFIED at source: diamond_gruen_verified.md]`
 - **Their positives stop at Johnson** (Thm 1.5's hypothesis is literally `γ ∈ (0, 1−√ρ)`); the
   improvement is in the exception *count*, never the radius. Nothing external currently reaches
   into the open window.
