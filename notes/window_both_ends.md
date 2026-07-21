@@ -52,6 +52,14 @@ pigeonhole.
 
 ## 3. The consequence: a concrete near-term milestone
 
+> **⚠ CALIBRATED (Correction 19, `milestone_calibrated.md`): this milestone is NOT modest.** No
+> unconditional improvement on Johnson is known for **any** specific RS evaluation set —
+> folded/PV codes are a different code, and the generic-RS results have the wrong quantifier. So
+> beating Johnson for `μ_n` would be the first such result, period. It is more modest than (R★)
+> and still major. **Its real value is as a filter:** test any candidate mechanism just below
+> `√ρ − ρ` first, where `B = 4` and conditions are most favourable; failure there means it cannot
+> reach `γ ≈ 0.032`, where `B = 16`.
+
 The strip
 
 ```
