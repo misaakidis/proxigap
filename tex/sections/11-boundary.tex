@@ -5,7 +5,8 @@ This section explains what makes the excess hard to bound at the critical densit
 that does not depend on any particular method. The content is a single reduction: controlling
 $\Exc(n;p)$ at $n\asymp\sqrt p$ would follow from square-root cancellation for an exponential
 sum over $\mun$, and that cancellation lies beyond the reach of the available estimates. The
-implication is in one direction only, and \S\ref{ssec:lossy} records that it is lossy.
+implication is in one direction only; \S\ref{ssec:lossy} records how much is lost, which is a
+single logarithm.
 
 \subsection{Reduction to a pointwise sum}
 
@@ -38,10 +39,20 @@ $n\asymp\sqrt p$ these balance and the completion returns the trivial size $n$. 
 power-saving bounds for such sums improve on this only for subgroups larger than a fixed power
 of $p$ strictly above $\sqrt p$, and even where they save, the saving is a small power of $p$,
 short of the factor $\sqrt n$ that \eqref{eq:interp} needs. Thus the pointwise route reaches
-the target only through an estimate that is not currently available at this density; and, as
-the frame of \S\ref{sec:annealed} will show, the pointwise maximum is in any case not as small
-as $\sqrt n$, so \eqref{eq:interp} is lossy and the true bound must come from the finer
-structure of the sixth moment rather than from the pointwise maximum alone.
+the target only through an estimate that is not currently available at this density.
+
+The obstruction here is the absence of a proof, not the falsity of the statement. Direct
+computation of $\max_{(t,u)\neq(0,0)}\lvert\Psum tu\rvert$ over the full frequency plane, at
+critical density and for $n$ from $32$ to $1024$, is fit with no free parameter by
+\[
+\max_{(t,u)\neq(0,0)}\lvert\Psum tu\rvert\ \approx\ \sqrt{\,n\log(p^2/n)\,}\ \asymp\ \sqrt{n\log n},
+\]
+the extreme value one expects from $p^2$ frequencies carrying $\asymp p^2/n$ independent values
+with an exponential tail. Substituted into \eqref{eq:interp} this gives
+$\Rk3\ll n^3\log n$: the interpolation is lossy only by a logarithm, and the pointwise route
+would reach the target up to that factor. What is missing is a proof of the bound
+$\max\lvert\Psum tu\rvert\ll\sqrt{n\log n}$, which is the sharpest form of the pointwise input
+and remains open.
 
 \subsection{Why second-moment methods do not suffice}
 

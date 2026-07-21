@@ -35,8 +35,12 @@ plane into rays and using `Σ_u|W_c|^6 ≤ (\max_u|W_c|)^2\cdot p\,E^+(B_c)`:
     R_3 ≪ n^3  ⟺  M ≪ \sqrt n  ⟺  η ≥ 1/4.
 ```
 **Even a perfect conic bound `T=O(1)` (`θ=0`) gives only `E^+=O(n^2)` and still leaves
-`R_3 ≤ 3M^2n^2`, requiring `M≪\sqrt n`.** Measured `η≈0.20<1/4`; OSV gives `1/54`
-(`osv_missing_input_II.md` §1b). The conic count does not touch `M`.
+`R_3 ≤ 3M^2n^2`, requiring `M≪\sqrt n`.** OSV gives only `η_2=1/54`. The conic count does not touch
+`M` at all — and `M` is the binding quantity. *(Correction 2026-07-21: an earlier version cited
+"measured `η≈0.20<1/4`" here as further evidence. That reading is withdrawn — `maxX_resolution.md`
+shows the truth is `M≈\sqrt{n\ln(p^2/n)}`, i.e. `η\to1/4` up to `\sqrt{\log}`. This does **not**
+weaken the blocker: the point stands that `T` cannot reach `M`, and it is now sharper — the live
+route runs through `M`, not through `T`.)*
 
 **(iii) `ℓ^4→ℓ^∞` is lossy.** `M ≤ (pE^+)^{1/4} ≤ (n^2\cdot n^{2+θ})^{1/4}=n^{1+θ/4}≥n` — trivial for
 every `θ≥0` (`levelset_tail_attack.md`: `ℓ^4` never controls `ℓ^∞`).

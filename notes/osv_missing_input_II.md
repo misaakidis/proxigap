@@ -79,10 +79,14 @@ So the interpolation route needs **full square-root cancellation** `max|W| ≪ �
 square-root cancellation at `n=√p` — far beyond what any Bourgain-P5-style / subconvex method
 delivers (P5 gives *some* `η>0`; SRC at `√p` is a different order). OSV is a P5-breaker (`η_2>0`),
 **not** an SRC theorem, so it will **not** reach `1/4`. Note the interpolation is *sufficient, not
-necessary*: `R_3 ≤ Cs³` is measured TRUE (`R_3 ≈ 6s³`, Gaussian) even though `η_2 < 1/4`; the point
-is that **this route cannot prove it**, consistent with `R_3` being the genuinely deeper 6th-moment
-object (core §B(ii): `R_3=6s³` is one moment of the full Gaussian, `max|P|≪√s ⟹ R_3` but not
-conversely).
+necessary*: `R_3 ≤ Cs³` is measured TRUE (`R_3 ≈ 6s³`, Gaussian); the point is that **OSV cannot prove
+it**, consistent with `R_3` being the genuinely deeper 6th-moment object (core §B(ii)).
+
+> **CORRECTION (2026-07-21).** This subsection previously added "and the empirical `η_2<1/4`, so the
+> route is dead on the truth". That is **withdrawn** (see §3): the truth is `max|W|≈\sqrt{n\ln(p^2/n)}`,
+> i.e. `η\to1/4` up to a `\sqrt{\log}`, which yields `R_3=O(n^3\log n)` through this very
+> interpolation. The route is **alive**; only OSV's *proven* exponent (`1/54`) falls short. The
+> sharpest live target is therefore `max|W| \ll \sqrt{n\log n}`.
 
 **Bonus — my direction-B energy resolved by OSV.** Trivially `E⁺(B_c) ≤ max|W|²·(1/p)Σ_u|W|² =
 (n p^{−η_2})²·n = n^{3−4η_2}`, uniform in `c`. So OSV gives `E⁺(B_c) ≪ n^{3−4η_2}` for **every** `c`
@@ -160,21 +164,30 @@ Log-log fit `log(max/n) = −η·log p + const` (5 points, `p` spans 4289→1.05
     η (MAX over cosets)      = 0.220
     η (mean per-coset max)   = 0.200
 ```
-Successive ratios per `p×4` step: `0.71, 0.76, 0.76, 0.71` → constant → a **clean power law**, not a
-log or a constant. **Verdict: `max|W_c(u)|/n` decays as `p^{−η}` with `η ≈ 0.20`, a genuine power
-saving — NOT a constant `θ`.**
+Successive ratios per `p×4` step: `0.71, 0.76, 0.76, 0.71` → a clean straight line on a log–log plot,
+so `max|W_c(u)|/n` **does** decay by a genuine power-like factor — NOT a constant `θ`.
 
-**Interpretation.**
-- `η ≈ 0.20 > 0` ⟹ the mixed sum **does** beat the trivial bound by a power — exactly the qualitative
-  statement OSV asserts. OSV's *proven* `η_2(1/14)` will be `≤` this (proven ≤ truth), possibly much
-  smaller, but **any `η_2>0` suffices for §1a** (tower lemma).
-- `η ≈ 0.20 < 1/4` ⟹ even the empirical truth at these sizes has **not** reached square-root
-  cancellation `η=1/4`; consistent with §1b — `R_3 ≤ Cs³` (which needs `η≥1/4` via interpolation) is
-  the deeper Gaussian object, and OSV is on the wrong side of the SRC line for it. (Whether the true
-  `η` drifts up to `1/4` asymptotically or saturates below is not resolvable from 2.4 decades; the
-  fitted `0.20`–`0.22` is stable and below `1/4`.)
-- Note `max|W| ≈ n·p^{−0.20} = n·n^{−0.40} = n^{0.60}` at critical density — between `√n` (SRC,
-  `n^{0.5}`) and trivial (`n`); slightly worse than full SRC, matching `η<1/4`.
+> **CORRECTION (2026-07-21, `maxX_resolution.md`): the fitted `η ≈ 0.20` is a LOG-FACTOR ARTIFACT, and
+> the reading "`η < 1/4`, so the truth has not reached square-root cancellation" is WITHDRAWN.**
+> The same six-size series is fit, with **zero free parameters**, by
+> `max|W| = \sqrt{n\ln(p^2/n)}` (equivalently `max X = |W|^2/n = \ln(p^2/n) \approx 3\ln n`) — measured
+> ratios `1.023, 0.968, 1.005, 0.995, 0.957, 1.001`, i.e. within `4.3\%` with no trend. If
+> `|W| = \sqrt{3n\ln n}` then `|W|/n = \sqrt{3\ln n}\,p^{-1/4}`, so a finite-range log–log fit returns
+> `η_{\mathrm{eff}} = 1/4 - 1/(2\ln p)`, which over exactly the primes used is
+> `0.190, 0.198, 0.205, 0.210, 0.214` — **averaging `0.20`**. So the data is consistent with
+> `η \to 1/4`, i.e. square-root cancellation up to `\sqrt{\log}`, and the sub-`1/4` fit is the
+> logarithm, not a power deficit. Consequently `max|W| ≈ n^{0.60}` is **wrong**; the truth is
+> `n^{1/2+o(1)}`. (The series is also the *mixed*-sector maximum: these coset representatives never
+> include `c=0`. Full-coverage values agree exactly where both were computed.)
+
+**Interpretation (as corrected).**
+- The mixed sum **does** beat the trivial bound — exactly the qualitative statement OSV asserts.
+  OSV's *proven* `η_2(1/14)=1/54` is far below the truth, but **any `η_2>0` suffices for §1a**
+  (tower lemma), which is unaffected by this correction.
+- **§1b is affected.** `R_3 ≤ Cs³` needs `η ≥ 1/4` via interpolation; the truth now appears to sit
+  *at* that line (up to `\sqrt{\log}`), giving `R_3 = O(n^3\log n)`. So the interpolation route is
+  **not dead on the truth** — it is open, and it is the sharpest live target
+  (`max|W| \ll \sqrt{n\log n}`). What remains true is that **OSV does not supply it**: `1/54 \ll 1/4`.
 
 ---
 
@@ -186,8 +199,10 @@ saving — NOT a constant `θ`.**
   *zero* exceptional frequencies (superseding brainstorm A's `O(1)`-bad-frequency census and A's need
   for `κ≥C log p` and for the only-conjectural `E(μ_n)=O(n²)`). It also gives `E⁺(B_c) ≪ n^{3−4η_2}`
   uniformly in `c`, resolving direction B's energy question as a corollary.
-- **`R_3 ≤ Cs³` is NOT closed.** The `max²·ℓ⁴` route needs `η_2 ≥ 1/4` (square-root cancellation,
-  Gaussian level); OSV delivers `η_2>0` but not `1/4`. The conic/6th-moment face stays open.
+- **`R_3 ≤ Cs³` is NOT closed by OSV.** The `max²·ℓ⁴` route needs `η_2 ≥ 1/4` (square-root
+  cancellation); OSV delivers `1/54`. The face stays open — but note (correction, §3) that the
+  *truth* sits at `η=1/4` up to `\sqrt{\log}`, so this route is **not excluded**, it is merely
+  not supplied by OSV. Live target: `max|W| \ll \sqrt{n\log n}`, giving `R_3=O(n^3\log n)`.
 - **Net:** if the fold tower's rung consumption is `κ ≥ 3/(2η_2)` (item 2, unverified), OSV closes the
   fold-descent route to the prize *without* going through `R_3`. This is a major conditional advance;
   its two load-bearing unknowns are (i) OSV's coefficient-uniformity (§2.1) and (ii) the tower's

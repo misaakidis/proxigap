@@ -2,10 +2,17 @@
 
 *2026-07-21. Target: `|L_λ| ≪ p²λ^{-3+ε}` where `L_λ=\{(t,u):X\ge λ\}`, `X=|W(t,u)|^2/n`. We have
 `|L_λ|\le 2p^2/λ^2` (exact 4th moment + Chebyshev) and need one more power of `λ`; it cannot come from
-moments (the 6th moment is the target) and the pointwise route is dead on the truth
-(`\max|W|≈n^{0.6}>n^{1/2}`). So the factor must come from large values being **rare for a structural
-reason**. This note runs the inverse problem in `(u,c)` coordinates at full coverage. Scripts:
-`experiments/levelset_structure.py`. Adversarial standard: the answer is a **clean negative**.*
+moments (the 6th moment is the target). So the factor must come from large values being **rare for a
+structural reason**. This note runs the inverse problem in `(u,c)` coordinates at full coverage.
+Scripts: `experiments/levelset_structure.py`. Adversarial standard: the answer is a **clean negative**.*
+
+> **CORRECTION (2026-07-21, `maxX_resolution.md`).** An earlier version of this note asserted that the
+> pointwise route is "dead on the truth" because `\max|W|≈n^{0.6}`. **That was wrong.** The
+> `n^{0.6}` came from reading a finite-range log–log fit (`η≈0.20`) as a power law; the same data is
+> fit, with **zero free parameters**, by `\max|W|\approx\sqrt{n\ln(p^2/n)}=n^{1/2+o(1)}`, and the
+> apparent `η<1/4` is exactly the log factor (`η_{\mathrm{eff}}=1/4-1/(2\ln p)=0.19\ldots0.21` over
+> the primes used). The pointwise route is **not** excluded by the truth. Everything else in this note
+> — the structure/inverse-theorem negative of §§2–3 — is unaffected and stands.
 
 **Coordinates.** `W(t,u)=e_p(-t^2/4u)\sum_a e_p(u(a+c)^2)`, `c=t/(2u)`, so `|W|` is the Fourier
 coefficient at `u` of `B_c=\{(a+c)^2\}` — the squares of a shifted subgroup (`uline_energy_attempt.md`).
@@ -109,19 +116,21 @@ two group symmetries are removed. The observable that would be needed for an inv
 exist: the large values occupy the orbit space uniformly, so the only "admissible set" is the whole
 space, which gives nothing.
 
-**Consequence.** The missing power of `λ` **cannot** come from an inverse/structure theorem. Combined
-with the two exclusions already banked, all three natural sources are now closed:
+**Consequence.** The missing power of `λ` **cannot** come from an inverse/structure theorem. Of the
+three natural sources, two are closed and one is **open but alive**:
 
 | source of the missing `λ^{-1}` | status |
 |---|---|
 | higher moments | **excluded** — the 6th moment *is* the target (`prop:extremal` barrier) |
-| pointwise `\max|W|\ll n^{1/2+ε}` | **excluded on the truth** — measured `\max|W|≈n^{0.6}` |
+| pointwise `\max|W|\ll\sqrt{n\log n}` | **OPEN, not excluded** — the truth is `\max|W|\approx\sqrt{n\ln(p^2/n)}`, i.e. `λ_{\max}=O(\log n)`, which *would* give `R_3=O(n^3\log n)`. See `maxX_resolution.md`. (The earlier entry here, "excluded on the truth, `\max|W|≈n^{0.6}`", was wrong.) |
 | structure/inverse theorem for `L_λ` | **excluded here** — corrected `z\in[-1,+0.2]`, no structure |
 
-So the `λ^{-3}` bound, if it is provable at all, must come from a mechanism that sees **no individual
-large value and no individual moment** — e.g. a genuine large-deviation/entropy argument for the joint
-law of `(W(t,u))_{t,u}`, or an equidistribution statement for the family that is not a moment bound.
-That is a strictly different kind of input from anything in the corpus.
+So the `λ^{-3}` bound, if it is provable at all, must come either from the **pointwise route** — which
+`maxX_resolution.md` shows is the live one, needing `\max|W|\ll\sqrt{n\log n}` and delivering
+`R_3=O(n^3\log n)` — or from a mechanism that sees **no individual large value and no individual
+moment**, e.g. a large-deviation/entropy argument for the joint law of `(W(t,u))_{t,u}`. Note the
+pointwise route does **not** contradict this section: it needs no inverse theorem, only the size of
+the maximum.
 
 ---
 
@@ -150,7 +159,8 @@ finite-size cutoff bites. Against the target:
 | conjugation `|W(t,u)|=|W(-t,-u)|` maps `I\to-I`, pairing orbits inside a coset | **[THM, elementary]** |
 | apparent coset concentration `z=-7`…`-13` | **[MEASURED]** — artifact |
 | **corrected `z\in[-1.0,+0.2]`: no structure beyond the two symmetries** | **[MEASURED, decisive]** |
-| top values live on the pure sector `t=0` (`\max X\approx15`, stable in `n`), measure `1/p`, already banked | **[MEASURED]** |
+| top values live on the pure sector `t=0`, measure `1/p`, already banked | **[MEASURED]** |
+| the `\max X\approx15` figures here are the **pure** sector; the mixed-sector max grows as `\ln(p^2/n)` | **[corrected — `maxX_resolution.md`]** |
 | tail `\approx e^{-λ}` for `λ\in[2,\log n]`; `\ll λ^{-3}` by 6–122× | **[MEASURED, full coverage]** |
 | an inverse theorem for `L_λ` | **[REFUTED]** |
 
@@ -158,8 +168,10 @@ finite-size cutoff bites. Against the target:
 `(p,λ)` points, and the correction factor is forced by a symmetry rather than fitted, so the negative is
 robust to sample size. The pure-sector observation is a genuine (small) structure but it is a
 measure-`1/p` slice that is already handled and cannot supply a `λ`-dependent saving. Nothing here
-bounds `R_3`; the value is the exclusion — **route (structure/inverse theorem) is now closed alongside
-moments and the pointwise max**, which is decisive negative information for planning.
+bounds `R_3`; the value is the exclusion — **the structure/inverse-theorem route is closed, alongside
+moments**. The pointwise route is *not* closed (`maxX_resolution.md`): the "`\max X` stable in `n`"
+remark above refers to the pure sector, and the mixed-sector maximum grows logarithmically, which is
+compatible with — indeed is exactly — square-root cancellation up to `\sqrt{\log}`.
 
 *Artifacts:* `experiments/levelset_structure.py` (level sets, raw structure, and the decisive
 before/after-conjugation significance test). Companions: `uline_energy_attempt.md` (`B_c`, `E^+`),
