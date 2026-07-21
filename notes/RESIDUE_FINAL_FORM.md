@@ -56,6 +56,22 @@ Status: **[NOT FOUND]**, confirmed by external sweep (lit sweep #30 Target A). T
 `d = 1` is known (García–Voloch, Corvaja–Zannier, Makarychev–Vyugin, Konyagin–Shparlinski–Vyugin);
 nothing upgrades it to `d ≥ 2`.
 
+> **⚠ CORRECTED (`target_A_is_not_enough.md`).** Target A closes each **fixed `m`** and does
+> **not** reach the challenge: at `m = μn`, `w = γn` the variety has
+> `dim = (μ−γ)n − 1 = Θ(n)` (e.g. **393 215** at `n = 2^20, μ=1/2, γ=1/8`) **[VERIFIED]**, and no
+> point-counting technology addresses dimension growing linearly in `n`. The variety encoding is
+> capped at `m = 4` — confirmed from the dimension side here and from the degree side by the
+> `d² < (m−1)/2` criterion.
+>
+> **The real missing input is an *encoding*, not a point count.** Where the polynomial method
+> succeeds it uses **few variables of high degree** — Guruswami–Sudan interpolates `Q(X,Y)` in 2
+> variables of degree `≈√(kn)`; GUV collapse to a *univariate* `Q''` via `Z_i ↦ Z^{h^i}`. Our
+> variety formulation is `Θ(n)` variables of degree `w!` — the wrong shape. What is needed is an
+> auxiliary polynomial in `O(1)` variables of controlled degree in which each block-free fibre
+> element forces a factor. **Both obvious candidates are spent:** distance-only encodings cap
+> exactly at Johnson (proved, GV = Johnson), and GUV's collapse needs the Parvaresh–Vardy relation
+> `f_i = f^{h^i}` that RS definitionally lacks.
+
 And by the **A/B duality**, this is a single wall, not two: our conditions
 `p_1 = ⋯ = p_w = 0` are homogeneous, so dehomogenising to reach a curve (where counts exist) is
 exactly the `μ_n`-scaling quotient — which trades `dim ≥ 2` for **higher degree**, and the
