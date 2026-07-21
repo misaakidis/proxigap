@@ -84,10 +84,16 @@ So the single most promising line is:
 
 Two concrete, ordered sub-steps:
 
-1. **Achievable increment:** extend M–V Thm 2 from `P(0,0) = 0` to non-zero constant term.
-   This closes `m = 4` *uniformly in `p`* with constant `n^{2/3}` (beating our crossover-only
-   `n^{3/4}`), and is a clean, publishable, self-contained result — the exact gap
-   `audit_refs_recent.md` identified. It also tests whether the technique bends at all.
+1. ~~**Achievable increment:** extend M–V Thm 2 from `P(0,0) = 0` to non-zero constant term.~~
+   ⚠ **DOWNGRADED (lit sweep #30, `sweep30_consequences.md` §1).** The natural generalisation
+   **has already been done**: Konyagin–Shparlinski–Vyugin (arXiv:2005.05315, Thm 1.2) drops
+   `P(0,0)=0`, replacing it with "*the lowest-degree homogeneous part `P^♯` has ≥ 2 monomials*" —
+   and our conic has `P^♯ ≡ 1`, a single monomial, so it **still fails**. The real ask is
+   removing the `P^♯` condition, which is sharper and harder than we thought, and is being asked
+   of the field's own experts on their own technique. **Not low-hanging fruit.**
+   Worse — see `sweep30_consequences.md` §2 — this is not even a separate obstruction from item 2
+   below: the `μ_n`-scaling symmetry *converts* the dimension obstruction into the constant-term
+   obstruction, so items 1 and 2 are one wall seen from either side of the quotient.
 2. **The prize:** `#(V_{m,w} ∩ μ_n^r) ≤ n^{dim − δ}` for `dim ≥ 2`, uniform in coefficients.
    This gives every fixed `m`; uniformity in `m` is then a *separate* limit (see §5).
 
