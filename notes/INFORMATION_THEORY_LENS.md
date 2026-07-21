@@ -98,9 +98,13 @@ Vadhan build lossless condensers from **Parvaresh–Vardy** codes, and the prope
 list-decodability well beyond Johnson. They do not use plain Reed–Solomon — because plain RS
 list-decoding beyond Johnson is *not available*, which is our residue.
 
-> **The extractor community's workaround for our difficulty is to change the code.** That option
-> is not open to us: FRI is committed to RS, and the corpus already recorded a **type mismatch**
-> on the folded-RS route (`7765506`: FRI folds to plain words, not `FRS_b`).
+> ⚠ **CORRECTED against the source** (`refs/TR06-134.pdf`; see `LOSSLESS_CONDENSER_LENS.md` §4a).
+> GUV **do** give an RS-based condenser — the abstract claims it "for the first time" — but a
+> **lossy** one, retaining a `(1−α)` fraction of min-entropy. PV is what buys the **lossless**
+> case. So the distinction is *lossy vs lossless*, not *RS fails vs PV works*, and
+> **(R) is exactly the statement that the RS condenser is lossless up to `poly`** — a sharper
+> form of a question open in that literature too. My earlier "the workaround is to change the
+> code" was too strong.
 
 This is a fifth independent field arriving at the same wall (after coding theory, statistical
 mechanics, number theory, and complexity), and the first where the standard response —
