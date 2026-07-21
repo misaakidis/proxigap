@@ -194,3 +194,54 @@ there. The circle result (3) is clean. The one thing that fails is a measured co
 theorem depends on, and it fails in exactly the way the coordinator predicted: a small-sample
 maximum that grows once the range is extended. Reporting it as a failure rather than dressing
 it up: **`N_sp ≤ 2` is dead; `N_sp` for `m = 5,6` is unbounded in the sense that matters.**
+
+---
+
+## 6. Independent second audit (2026-07-21, fresh session) — all four verdicts CONFIRMED
+
+*Re-run from scratch with a separately-written script `experiments/fold_bijection_audit.py`
+(does not import the §1–§5 machinery) plus a `p_min` sweep via `experiments/Nsp_m56_density.py`.
+Purpose: adversarial re-check of the two load-bearing items and the `N_sp` figure, independent
+of the code that produced §1–§5. Everything above reproduces.*
+
+**(1) Fold bijection — CONFIRMED base-free.** New script, `𝔽_p` power sums up to the full range
+`w = n−1`, `n = 8,16,32`, two primes each:
+- **T1** identity on the nose, 200 random `m`-subsets per case, `m ∈ {n/4, n/2}`: **OK 12/12**.
+- **T2** (the direct rs-mca analogue) identity **invariant under swapping half the half-window
+  representatives** `s_y ↔ −s_y`: **OK 6/6, base-free.** This is the acid test — a rep is exactly
+  the "frequency" that rs-mca held fixed by an unstated normalisation; here re-choosing it freely
+  leaves the identity intact because `d_y g^{i_y(2j−1)}` is invariant under the swap.
+- **T3** identity **invariant under dilation** `M ↦ g^t M`: **OK 6/6.**
+- **T4** `M ↦ (M², d)` **injective**, exhaustive at `n = 8,16`: **injective, all cases.**
+
+  No `e_1 = 0`, no root set to `1`, no centring appears anywhere in the derivation
+  `p_t(M) = Σ_y s_y^t[mult(s_y) + (−1)^t mult(−s_y)]`; the only input is `(−s)^t = (−1)^t s^t`.
+
+**(2) (R8) char-0 uniqueness — CONFIRMED base-free.** The degree bound `deg f < n/2 = deg Φ_n`
+uses only the *canonical* half-window `{0,…,n/2−1}` (one rep per antipodal pair, always
+available for `n = 2^v` — a fact about `ℤ/n`, not a normalisation of the collision). Equivalently
+`{ζ^0,…,ζ^{n/2−1}}` is the standard integral basis of `ℤ[ζ_n]`, so any nonzero integer half-window
+combination is `≠ 0` — base-agnostic. Sivek (no antipodal pair in a half-window ⟹ no vanishing
+sum) gives the same conclusion base-freely. The only genuine hypothesis is `n = 2^v` (standing).
+
+**(3)/(4) `N_sp ≤ 2` at `m = 5,6` — CONFIRMED to be a sampling artefact, with the mechanism
+pinned to `p_min`.** The prior audit found the outlier at `p ≈ 1.94 n²`; the second audit adds the
+complementary and arguably more important half — the growth at the *smallest* admissible prime,
+which the banked measurement (`lo = 8n` / "primes near `p*`") never reached:
+
+| `m` | `n=16` (`p_min=17`) | `n=32` (`p_min=97`) | `n=64` (`p_min=193`) | banked "≤2" (near `p*`) |
+|---|---|---|---|---|
+| `N_sp`, `m=5` | 1 | 0 (max 1 @ p=257) | **5** | 2 |
+| `N_sp`, `m=6` | 2 | **5** | **33.5** | 2 |
+| `G(0,0)`, `m=6` | 32 | 160 | **2144** | — |
+
+`N_sp` grows `2 → 5 → 33.5` over `n = 16,32,64` at `p_min`, tracking `Poisson(C(n,m)/(n p²))`
+(O/E `0.7–1.8`). The distinguished-fibre count `G(0,0) = 2144` at `m=6,n=64,p_min` means
+`Λ_max(6,2) ≥ 2144`. (The `m=6, n=64` counts `33.5, 21.5, 7.5` are non-integer — the short-orbit
+/ stabiliser effect of `THE_RESIDUE.md` §3 — so the clean observable is `G(0,0)`, which grows
+identically.) **The required coverage before any `N_sp` cap at fixed `m` can be asserted is a
+sweep down to `p_min = min{p : p ≡ 1 (mod n)}` (Fermat family `p = n+1` is extremal) across
+growing `n`; testing only `p ≳ p*` is structurally blind to the cap.**
+
+**Net: no defect in the two load-bearing items. `N_sp ≤ 2` at `m = 5,6` retracted as a cap,
+now by two independent routes (large-`p` arithmetic outlier + `p_min` density growth).**

@@ -88,16 +88,21 @@ degree ⟹ super-poly.
 > exceeding `w` jumps discretely as `w=γn` crosses powers of 2, moving `n/d₀` by up to `×2`; the
 > *envelope* is what the reading uses, and it is bounded exactly when `γ·log₂ n` is bounded below.)
 
-## 4. KKH reconciliation (job 3) — exact
+## 4. KKH reconciliation (job 3) — a RATE COINCIDENCE, not an identity of functionals
 
-> **⚠ UNVERIFIED PREMISE (flagged 2026-07-21, `audit_TR25-169.md` App. B.3).** The `[EXACT]`
-> match below compares `Λ₀` (which counts **fibre elements = list codewords**) against KKH's
-> `2^{Ω(1/η)}`. This is like-for-like **only if** KKH's `2^{Ω(1/η)}` counts *codewords* and not
-> *bad scalars* (a different functional). The parenthetical "close codewords" below is this
-> note's own reading, **not checked against the KKH source**. If KKH counts scalars, the
-> `[EXACT]` tag compares two different quantities and must be downgraded. Pending a source
-> check, treat the numerical coincidence `log₂Λ₀·η → 0.5` as [MEASURED] and the *identification*
-> with KKH as [PROVISIONAL].
+> **⚠ DOWNGRADED 2026-07-21 (`kkh_functional_check.md`, verified against Kambiré `2604.09724`).**
+> The `[EXACT]` tag below is **withdrawn**. `Λ₀` counts **fibre elements = list codewords = max
+> representation multiplicity**. KKH's `2^{Ω(1/η)}`, as fleshed out in Kambiré's Theorem 1,
+> counts **distinct scalars `z ∈ 𝔽_p` on a line with `Δ(f+zg,C) ≤ δ`** — i.e. the *image size*
+> `|H^{(+r)}|` of a restricted sumset, the proximity-gap-failure count. **Image size and max
+> fibre are dual/opposite functionals** — precisely the "direction mismatch" recorded in
+> `THE_RESIDUE.md` §5 (image bounds support from below; we bound max from above). So the shared
+> `2^{Θ(1/η)}` is a genuine **structural echo** (both are `μ`-coset packings carrying entropy
+> `H(ρ)`), **not** an identity of counted objects. Status: `log₂Λ₀·η → 0.5` is [MEASURED,
+> exact]; the *rate agreement* with KKH is [DERIV, both are `H(ρ)`-entropy packings]; the
+> *identification of the two counts* is **withdrawn**. KKH proper (`2026/782`) is not in the
+> repo; a direct read of its Remark 5 would settle whether even its own statement is scalars or
+> codewords, but Kambiré's companion already establishes the operative quantity is scalars.
 
 KKH: at gap `η` the list is `2^{Ω(1/η)}` (`≈2^{Ω(1/η)}` close codewords in the boundary strip
 `η=Θ(1/log n)`). From the closed form at `n=2^{22}`, `ρ=1/2`, `w` a power of 2 (so `d₀=2w`,
@@ -139,6 +144,8 @@ a lower-order correction in the provable region. Clean validation of the framewo
 | closed form `Λ₀^max = max C(A+B,A)` validated vs enumeration (3, 21, 21) | **[VERIFIED]** |
 | fixed constant gap `γ`: `Λ₀^max = 2^{Θ(1/γ)} = O(1)` in `n` | **[THM, exact binomial]** |
 | threshold `γ_c ≍ 1/log₂ n`; `γ≥c/log₂n` ⟹ `n^{H(ρ)/(κc)}` poly; `γ=o(1/log n)` ⟹ super-poly | **[EXACT]** |
-| `Λ₀ = 2^{(H(ρ)/2)/η}` reproduces KKH `2^{Ω(1/η)}` (`log₂Λ₀·η=0.5000`) | **[EXACT]** — char-0 saturates KKH |
+| `Λ₀ = 2^{(H(ρ)/2)/η}`, `log₂Λ₀·η=0.5000` | **[MEASURED, exact]** — the scaling itself |
+| *rate* matches KKH `2^{Ω(1/η)}` (both `H(ρ)`-entropy `μ`-coset packings) | **[DERIV]** — rate coincidence |
+| ~~char-0 count = KKH count~~ | **WITHDRAWN** — KKH/Kambiré count *scalars* (image size), `Λ₀` counts *codewords* (max fibre); dual functionals, see §4 |
 | char-0 list challenge in the constant-gap interior band | **[THEOREM]** — via classification; only gas open |
 | jaggedness in `v` at `γ=c/log n` | **[artifact of `d₀` discreteness]** — envelope bounded |
