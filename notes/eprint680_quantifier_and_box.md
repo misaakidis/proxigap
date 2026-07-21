@@ -43,7 +43,18 @@ fields specifically, and not unbounded p either. δ\*_C is per-code ("Ideally �
 choice"), so a theorem holding for *some* admissible (F, L, k) inside the box is a statement
 about challenge cells, not merely an adjacent asymptotic.
 
-## 3. What this decides for the rigidity phase [DERIV — arithmetic below, audit welcome]
+> **⚠ CORRECTED (same day, by the adversarial audit — `audit_norm_per_rung_PROMOTED.md` §4).**
+> The §3 arithmetic below contains the corpus's recurring failure mode by name: a **units
+> conflation** — the challenge's `k ≤ 2⁴⁰` is the RS *dimension*, while the theorem's `k` is the
+> symmetric difference `|MΔM'| ≤ min(2m, n)` (log₂K ≈ 42.8 at ρ = 1/16), and the table below also
+> **omits the ε\*-budget constraint** (`Λ ≤ 2⁻¹²⁸|F|` forces log₂p ≥ 128 + log₂(n·C(B,⌊B/2⌋))
+> ≈ 172–175 bits, which binds *above* the phase threshold at mid-strip). Corrected margins:
+> **~81–84 bits, not ~119** (per-rate: 84.4 at ρ=1/2 … 81.4 at ρ=1/16; γ\* = 0.082–0.084). The
+> qualitative conclusion — the sharpened phase sits inside the prize box, the §8 constant does
+> not — **stands**. Use the audit note's §4 table as the authority; the numbers below are kept
+> for the record of what the audit corrected.
+
+## 3. What this decides for the rigidity phase [DERIV — arithmetic below, superseded by the audit's corrected table]
 
 Take ρ = 1/16 at the box ceiling k = 2⁴⁰, so n = 2⁴⁴, and γ in the open strip (B = 4 band,
 γ ≈ 0.15):
