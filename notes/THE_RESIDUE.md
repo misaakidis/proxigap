@@ -1,0 +1,122 @@
+# The residue: every formulation we have established
+
+*2026-07-21. Canonical statement of the one open problem, in all equivalent forms
+discovered during the campaign, with status and provenance for each. Supersedes the
+scattered statements in the individual attack notes. Companion to `CANON.md` (vocabulary)
+and `NAME.md` (narrative).*
+
+---
+
+## 0. The statement, once
+
+For `n = 2^v`, `p ≡ 1 (mod n)`, `μ_n ≤ 𝔽_p^×`, and `w = γn` with `γ` a constant:
+
+> **(R)** `Λ_max(m,w) := max_z #{M ⊆ μ_n : |M| = m, E_w(M) = z} ≤ poly(n)`.
+
+Everything below is a restatement of (R), a decomposition of it, or a boundary on it.
+
+## 1. The parameter region
+
+| region | status | source |
+|---|---|---|
+| `δ < 1 − √ρ` (Johnson) | **PROVED** | classical; our Plotkin re-derivation sharpens the constant to `(1−δ−ρ)/((1−δ)²−ρ)` |
+| `γ ≳ 1/8` (one octave past Johnson) | **PROVED conditional on `ε = poly(n)`** | Delsarte LP, certified dual, `2n−2` exactly, `n ≤ 1024` |
+| `1/log n ≲ γ ≲ 1/8` | **OPEN — this is the residue** | — |
+| `γ = o(1/log n)` (KKH strip) | **FALSE** | KKH; independently re-derived by our `Λ₀ = 2^{(H(ρ)/2)(1/γ)}` |
+
+The open window is bounded on both sides by results we can derive from our own
+classification, which is the strongest internal consistency check the campaign produced.
+
+## 2. Equivalent formulations of (R)
+
+Each is an exact reformulation; the equivalences are proved, not analogies.
+
+**(R1) Fibre count.** As stated in §0. Equivalent to worst-case Reed–Solomon list size by
+the locator correspondence `Λ_max(m) = max_z |E_w^{-1}(z)|` **[THM, Lean]**.
+
+**(R2) Divisors in a flat.** `M ↦ σ_M` identifies `m`-subsets with monic degree-`m`
+divisors of `X^n − 1`; sharing the top `w` symmetric functions means lying in a common
+affine `(m−w)`-flat of coefficient space. So (R) = *how many monic degree-`m` divisors of
+`X^n − 1` lie in a fixed `k`-flat*, `k = m − w`.
+
+**(R3) Restricted sumset representation.** In power-sum coordinates the transition is
+`(p_1,…,p_w) ↦ (p_1+x, …, p_w+x^w)`, so with `P = {(x,…,x^w) : x ∈ μ_n} ⊆ 𝔽_p^w`,
+`G(z) = #{m-subsets of P summing to z}`. (R) = *bound the representation function of a
+restricted sumset*. `P` is a **perfect Sidon set** (`B_2[1]`), verified exhaustively;
+(R) is the `B_m[·]` question for `P`.
+
+**(R4) Constant-weight code.** Each fibre is a binary constant-weight code: length `n`,
+weight `m`, minimum distance `≥ 2(w+1)` **[THM: `|M \ M'| ≥ w+1` from the factorization
+`f_M − f_M' = f_{M∩M'}(f_S − f_{S'})`]**. (R) = *bound the size of that code*.
+
+**(R5) BCH low-weight codewords.** For differences: `δ = 1_M − 1_{M'}` is ternary,
+balanced, and its mod-`p` DFT vanishes on `w+1` consecutive frequencies — i.e. a low-weight
+codeword of the **split** `p`-ary BCH code with defining set `{g^0,…,g^w}`. (R) = *bound
+the number of ternary near-minimum-weight codewords*. "Split" (roots in the base field,
+since `n | p−1`) is the unusual feature: the classical literature is extension-field.
+
+**(R6) Cyclotomic divisibility.** A sporadic collision requires the fixed degree-1 prime
+`𝔭` to divide every syndrome `S_j(δ) = Σ_{i∈A} ζ^{ij} − Σ_{i∈B} ζ^{ij} ∈ ℤ[ζ_n]`,
+`j = 1..w`, with `(S_1,…,S_w) ≠ 0` in char 0 **[THM]**. (R) = *how often one fixed prime
+divides all `w` syndromes of a structured cyclotomic integer*.
+
+**(R7) Subgroup point count.** For fixed small `m` the conditions cut an explicit variety;
+at `m = 4` (after dilation, one root set to 1) it is the plane conic
+`b² + bc + c² + b + c + 1 = 0`, and `N_sp = (T−6)/24` with `T` the number of
+`μ_n × μ_n` points on it. (R) at fixed `m` = *points of a curve on a subgroup grid*.
+
+## 3. The decomposition (what is proved, what is left)
+
+**[THM, Lean at general `(m,w)`: `Proxigap/CharZeroGeneral.lean`]** Collisions in
+characteristic zero are exactly `μ_{d_0}`-coset exchanges, `d_0` = least power of two
+exceeding `w`. Hence
+
+```
+    Λ_max  =  Λ₀  +  gas ,        Λ₀ = C(n/d₀, m/d₀) ≤ 2^{1/γ}
+```
+
+with `Λ₀ = O(1)` at constant gap **[PROVED]**, and the **gas** = mod-`p` sporadic
+collisions = the residue. At the distinguished fibre `z = 0` the decomposition is exact:
+`G(0) = Λ₀ + n·N_sp`, sporadics arriving in complete `μ_n`-orbits.
+
+So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly in `m`.**
+
+## 4. Sufficient statements (any one of these closes it)
+
+| statement | strength needed | status |
+|---|---|---|
+| `N_sp ≤ poly(n)` uniformly in `m` | the residue itself | open |
+| `ε = poly(n)` (off-multiple spectral mass) | **weaker** — LP tolerates it linearly | open; cannot be self-bootstrapped |
+| ternary near-min BCH codeword count `≤ poly(n)` | = (R5) | open, [NOT FOUND] in literature |
+| `#(μ_n × μ_n ∩ conic) ≤ poly` uniformly | = (R7), fixed `m` only | `m=4` closed: `O(n^{3/4})` by Weil ⟹ `Λ_max = O(n^{7/4})` |
+
+## 5. Excluded tool classes (each with a structural reason, not a failed attempt)
+
+| class | why it cannot work |
+|---|---|
+| moment methods | interpolation is extremal against `{2nd, 4th, max}` (convexity) |
+| exponential sums | degree `Θ(n)` at challenge parameters; completed Weil vacuous for every `w ≥ 1` |
+| geometry of numbers | lattice is unimodular on `(1−γ)n` free coordinates; bound `3^{(1−γ)n}`, and it is attained |
+| combinatorial / packing | GV threshold coincides **exactly** with Johnson (proved identity) |
+| spectrum-constrained LP | tight at `2n−2`; certified dual shows degree grows with `n` for `r ≥ 3` |
+| difference-set / Galois | `p ≡ 1 (n)` ⟹ splits completely ⟹ Frobenius trivial; self-conjugacy impossible; multiplier group of sporadics measured `{1}` |
+| Chebotarev / reduction | sporadics are genuinely char-`p`; no char-0 configurations exist to reduce (Conway–Jones: `n = 2^v` has no cube roots of unity) |
+| averaging over `p` | Fubini-circular; norm relaxation loses exactly `φ(n)` |
+| restricted sumsets | direction mismatch: bounds support from below, we need max from above |
+
+## 6. Measured truth (exact enumeration unless noted)
+
+- `Λ_max ∈ {1,2}` at `w = Θ(n)`; `Λ_max ≈ max(A, Λ₀)` throughout.
+- `N_sp`: `0–3` at `m=4` for `n ≤ 512`; `≤ 5` at `m=8`; **no growth in `n`**, but grows
+  with `m`, peaking near `m ≈ n/2` — the regime that is computationally out of reach.
+- `ε` (off-multiple mass): `0` when `d₀ | m`, else `1.25–7.71`; `O(1)` in all cases.
+- Generic tail empty at `C = 3` (18/18 cases); the max is attained at distinguished
+  fibres, not generic ones.
+
+## 7. What is NOT the residue (recorded to prevent regression)
+
+The `w = 2` object `R_3(μ_s) ≤ Cs³` at `s ≈ √p` — the campaign's original target — sits at
+`δ = capacity − 2/n` with rate `ρ = 1/n`, a **degenerate corner** that does not bear on the
+challenge (`degree_capacity_dichotomy.md`). Its own residue (`max|W| ≪ √(n log n)`, the
+mixed subgroup sum) is a real and interesting open problem, but closing it would not close
+the challenge. Do not re-derive the challenge from it.
