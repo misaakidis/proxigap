@@ -129,9 +129,18 @@ So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly
 | statement | strength needed | status |
 |---|---|---|
 | `N_sp ≤ poly(n)` uniformly in `m` | the residue itself | open |
-| `ε = poly(n)` (off-multiple spectral mass) | **weaker** — LP tolerates it linearly | open; cannot be self-bootstrapped |
+| `ε = poly(n)` (off-multiple spectral mass) | ⚠ **EQUIVALENT, not weaker** (corrected 2026-07-21) | open; equivalent to the residue — `eps_polynomial_attack.md` §3 |
 | ternary near-min BCH codeword count `≤ poly(n)` | = (R5) | open, [NOT FOUND] in literature |
 | `#(μ_n × μ_n ∩ conic) ≤ poly` uniformly | = (R7), fixed `m` only | `m=4` closed: `Λ_max = O(n²)` uniformly in `p` **[THM]**. The sharper `O(n^{7/4})` was crossover-specific and is withdrawn as a uniform claim. Route is **provably vacuous for every `m ≥ 5`** |
+
+> **⚠ CORRECTION (2026-07-21) — `ε = poly(n)` is NOT a weaker target.** This table previously
+> tagged it "weaker — LP tolerates it linearly". The linear tolerance is real, but the target is
+> **logically equivalent to the residue**: `(⇐)` `ε(F) ≤ Σ_{i≥1} a_i = L−1 ≤ Λ_max−1`
+> unconditionally, and `(⇒)` the LP gives `Λ_max ≤ (2n−2)(1+0.47ε)`. Both directions hold, so
+> `ε = poly(n) ⟺ Λ_max = poly(n)`. `delsarte_lp.md` §8.1 already contained direction `(⇐)` as its
+> "cannot self-bootstrap" caveat; the two halves had not been put together. Consequence: **no
+> sub-problem strictly weaker than the residue with a demonstrated deployed payoff is currently
+> known.** Full argument and the `p_min` re-measurement: `eps_polynomial_attack.md`.
 
 ## 5. Excluded tool classes (each with a structural reason, not a failed attempt)
 

@@ -289,9 +289,18 @@ And the mechanism, for us, is nameable. A component of `V_{m,w}` that is a **tor
 of a subtorus** would carry `≈ n^{dim}` subgroup points instead of `O(1)` — an anomalously large
 `N_sp`, i.e. a counterexample. Status:
 
+**⚠ SUPERSEDED 2026-07-21 by `torsion_translate_components.md`.** The hunt was carried out. The
+table below is **wrong in its "EXCLUDED" rows**: absolute irreducibility rules out a torsion
+translate being a *component*, but not `V` **containing** one, and containment is what matters for
+counting — `V_{8,2}` contains the 1-dimensional coset `M = aμ_4 ⊔ bμ_4`. The mechanism is real at
+every `w`. It is nevertheless **closed by a theorem**: every subtorus coset in `V_{m,w}` has
+`dim ≤ ⌊m/(w+1)⌋ − 1 = O(1)` at challenge parameters, hence carries only poly(n) points, and the
+maximal ones are exactly the condensate. Absolute irreducibility for `w = 3..7` is also now proved
+there by monodromy. Read that note instead of this table.
+
 | regime | is the mechanism excluded? |
 |---|---|
-| `w = 2`, all `m ≥ 4` | **EXCLUDED [THM]** — `Q_m` has `1 + r + r(r+1)/2` monomials, never binomial, so never a torsion translate; and it is absolutely irreducible so it has no proper components at all (`sporadic_variety_m5_m6.md` §2) |
+| `w = 2`, all `m ≥ 4` | ~~EXCLUDED~~ **RETRACTED** — `Q_m` has `1 + r + r(r+1)/2` monomials, never binomial, so never a torsion translate; and it is absolutely irreducible so it has no proper components at all (`sporadic_variety_m5_m6.md` §2) |
 | `w = 2`, bad reduction | **EXCLUDED [THM]** — the only degeneration is `p \| m`, where the Gram matrix `(I+J)/2` drops to rank `m−2 ≥ 3`; still absolutely irreducible for `m ≥ 5` |
 | **`w ≥ 3`** | **NOT EXCLUDED — and entirely unexamined.** Degree is `w! ≥ 6`, the rank argument is unavailable, and `sporadic_variety_m5_m6.md` §2.1 could not even establish absolute irreducibility (Lang–Weil test inconclusive at reachable `p` for `w ≥ 4`) |
 

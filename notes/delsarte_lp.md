@@ -339,6 +339,23 @@ LP's tolerance — `eps = 8` costs only a factor `≈ 4.8` by §4's linear law, 
 **not** identically zero, and `frac(eps = 0)` varies from 9.8 % to 71 %. No trend in `n` is
 established (two values of `n`).
 
+> **⚠ CORRECTION (2026-07-21) — the range `0 … 7.71` is a `p_min` sampling artefact, and it
+> excludes this note's own data.** §2's table already records `eps = 28.4444` at
+> `(n,p) = (16,17)`, and `17 = p_min(16)`. The §8 survey above uses
+> `p ∈ {193,257,449,769,1153,1217,1409}`, which for `n=32` (`p_min=97`) and `n=64` (`p_min=193`)
+> never samples `p_min`. Exhaustive re-measurement at `n=16` over **all** primes `p ≡ 1 mod 16`
+> up to 1201 (132 cells): **every** cell exceeding `7.71` is at `p = 17 = p_min`
+> (`m=8`: `29.55`; `m=6`: `21.50`; `m=10`: `21.50`).
+>
+> **Correct statement:** `eps` is `O(1)` for `p ≳ 5·p_min`; at `p_min` it is a constant *fraction*
+> of `Λ_max − 1` (measured `0.54–0.69`) and grows with `Λ_max`. Measured
+> `corr(eps, Λ_max−1) = 0.959`.
+>
+> This is the same failure mode catalogued in `audit_G0_orbit_correction.md` §6 — the sixth
+> instance. See `eps_polynomial_attack.md` §2. **And see §8.1 below: the caveat there is not a
+> warning about one strategy but half of an equivalence — `eps = poly(n) ⟺ Λ_max = poly(n)`, so
+> this hypothesis is not weaker than the residue.**
+
 ## 8.1 What a proof of `eps = poly(n)` would require — and a circularity warning
 
 `eps` is the per-codeword count of *sporadic pairs*: `eps = (#ordered pairs at off-`d₀` distance)/L`.

@@ -160,10 +160,21 @@ proofs.** That is the only quantified deployable gain in the corpus.
   **zero** information about `γ = 1/16`; the LP route is reported to stop at `r ≥ 3`
   (`delsarte_lp.md:359–366`).
 
-> **Recommendation.** `ε = poly(n)` is the highest-value open sub-problem in the corpus: strictly
-> weaker than the residue (`THE_RESIDUE.md:89` already notes the LP "tolerates it linearly"), and
-> the only route with a quantified deployed payoff. Prioritise it over further direct assault on
-> `N_sp`.
+> **⚠ RETRACTED 2026-07-21 — this recommendation was wrong.** It read: "`ε = poly(n)` is the
+> highest-value open sub-problem in the corpus: strictly weaker than the residue … Prioritise it."
+> **`ε = poly(n)` is not weaker — it is logically equivalent to the residue**
+> (`eps_polynomial_attack.md` §3): `(⇐)` `ε ≤ Λ_max − 1` unconditionally, `(⇒)` the LP. Both
+> directions hold. I had repeated `THE_RESIDUE.md:132`'s "weaker" tag without checking it.
+>
+> The arithmetic above (`δ_LP`, the 27–50% figures) stands **conditionally** and is unchanged.
+> What does not stand is that the condition is cheaper to discharge than the residue. Corrected
+> row: *worth 0 bits today; would be worth 27–50% of the gap, but only at the price of proving
+> the residue itself, which the LP does not reduce.*
+>
+> **Consequence for this ledger's headline: there is no known sub-problem strictly weaker than
+> the residue with a demonstrated deployed payoff.** Every remaining route costs the full residue.
+> (Separately, the banked `ε = O(1)` was found to be a `p_min` artefact — at `p_min(16)=17`,
+> `ε = 28.4` against a banked ceiling of `7.71`.)
 
 ### 3.4 Monotonicity: structurally important, cryptographically inert
 

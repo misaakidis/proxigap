@@ -373,6 +373,15 @@ The varieties are **absolutely irreducible**, so there are no degenerate compone
 hoped-for "condensate = structured components / gas = residual points" split **does not occur
 as a decomposition into components**. But the separation *is* visible, in a sharper form:
 
+> **⚠ CORRECTED 2026-07-21 — see `torsion_translate_components.md` §1.2.** The inference below
+> from "not binomial" to "finitely many torsion points" is **INVALID**: Laurent's theorem says
+> the torsion points are a finite union of torsion cosets *contained in* `V`, and `V_{m,2}` does
+> contain positive-dimensional ones for `m ≥ 2d_0` (e.g. `M = aμ_4 ⊔ bμ_4` at `m = 8`), so it has
+> **infinitely many** torsion points. The measured `Λ_0 = C(n/4, m/4)` grows with `n`, which
+> already contradicts the claim. Additionally, Laurent/Manin–Mumford is a **characteristic-zero**
+> theorem and is vacuous over `𝔽̄_p`. The identification *condensate = char-0 torsion locus*
+> survives and is sharpened there; the finiteness claim does not.
+
 > **[THM] The condensate is the torsion locus.** The characteristic-zero solutions (unions of
 > `μ_4`-cosets, `Λ_0 = C(n/4, m/4)`) are precisely the points of `V_{m,2}` all of whose
 > coordinates are roots of unity — i.e. the **torsion points of `V_{m,2} ⊂ 𝔾_m^{m−1}`**. Since
