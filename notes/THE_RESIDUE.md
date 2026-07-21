@@ -15,6 +15,23 @@ For `n = 2^v`, `p ≡ 1 (mod n)`, `μ_n ≤ 𝔽_p^×`, and `w = γn` with `γ` 
 
 Everything below is a restatement of (R), a decomposition of it, or a boundary on it.
 
+**External status of (R), established by reference audit 2026-07-21
+(`audit_TR25-169.md`, against BCIKS = ECCC TR25-169 = ePrint 2025/2055).**
+
+- **Our `Λ_max`-first framing is externally certified, not merely strategic.** Their Thm 1.9
+  (unconditional, all RS codes) proves proximity gaps stop at the list-decoding radius.
+  Contrapositive: *gaps beyond Johnson ⟹ list-size bounds beyond Johnson.* Attacking `Λ_max`
+  and treating gaps as downstream is therefore forced, not a choice.
+- **(R) is *stronger* than the field authority's open conjecture.** By the elementary
+  `|E^{(+ℓ)}| ≥ C(|E|,ℓ)/max_z r_ℓ(z)`, **(R) implies BCIKS Conjecture 1.12** on sumset sizes
+  of multiplicative subgroups **[THM]**. Proving (R) would make their conditional prime-field
+  negative unconditional. The best unconditional result in that direction — Glibichuk–Konyagin,
+  `|G|^{Ω(log ℓ)}` — falls far short. This calibrates the difficulty: we are attempting something
+  the authors of the field state as an open conjecture and use only conditionally.
+- **Their positives stop at Johnson** (Thm 1.5's hypothesis is literally `γ ∈ (0, 1−√ρ)`); the
+  improvement is in the exception *count*, never the radius. Nothing external currently reaches
+  into the open window.
+
 ## 1. The parameter region
 
 | region | status | source |

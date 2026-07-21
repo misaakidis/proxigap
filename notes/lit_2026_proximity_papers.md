@@ -202,6 +202,16 @@ randomness `μ_s` lacks); 2601.10047 (Jeronimo–Liu–Rajpal, **withdrawn**, su
 - Positive tops out at Johnson (zero-loss, `O(n/η^5)` exceptions, arbitrary domain). Negative
   Thm 1.6 (`Ω(n^{1.99})` exceptions) is on **random `𝔽₂`-linear subspaces, char 2** — NOT our
   deterministic 2-power multiplicative subgroup — so it is **compatible, not an obstruction**.
+- **SCOPING CORRECTION (2026-07-21, `audit_TR25-169.md`).** The sentence above is right about
+  Thm 1.6 but was applied too broadly. **Thm 7.1 / 1.13 *does* reach our domain**: taking
+  `H = μ_{2^v}`, `G ≤ H` of 2-power order, `E = G` gives `D = μ_{2^v}` exactly. It was never
+  separately analysed here. It remains **not a threat**, for a different reason than stated: it
+  is *conditional on Conjecture 1.12*, and its proximity loss works out to `≈ 1/b` with
+  `b ≲ 10 log q`, i.e. `Θ(1/log n)` — landing in the **KKH strip we already record as FALSE**,
+  and it cannot be pushed into the interior. Conclusion unchanged; the reason needed correcting.
+- **This report is ECCC TR25-169** (7 Nov 2025) — the same paper. The differing report and
+  ePrint numbers caused a duplicate-find alarm during the reference audit; recorded here so it
+  is not re-triggered.
 - **Key cross-reference: BCIKS Conjecture 1.12** — sumset sizes `|G^{(+ℓ)}|` of a multiplicative
   subgroup `G` — is explicitly *our object's cousin* (the subset-sum/Vinogradov object), and the
   field's **authority team states it as an open conjecture**, using it only for a *conditional,
