@@ -1,5 +1,18 @@
 # Entropy, critical temperature, and why averaging fails: a freezing transition
 
+> **⚠ SUPERSEDED IN PART (2026-07-21) — see `ENTROPY_ROUND2_CORRECTIONS.md`.**
+> Two claims below are **WITHDRAWN**: (1) the "freezing transition at `k* ≈ 12`" — it is the
+> trivial asymptotic `(1/k)log₂Z = log₂Λ_max + (log₂N_max)/k`, and the sharp case merely had
+> ground-state degeneracy `N_max = 1`; there is **no phase transition in `k`**, and the correct
+> statement is `k* ≈ log₂N_max ≈ log₂ n`, **growing with `n`**. (2) the `γ`↔BCS-gap mapping —
+> a name-pun; correctly, `1/(2γ) = B = n/d₀` is the **effective system size** (block count), so
+> `log₂Λ₀ = B·H(μ)` is ordinary extensive entropy and there is no inversion. Consequence worth
+> keeping: at constant `γ`, `B = O(1)`, so the condensate has **no thermodynamic limit** and
+> cannot be the difficulty; the gas carries the `Θ(n)` degrees of freedom.
+> **Still valid below:** `k` as inverse temperature; the entropy balance
+> `γ_c = H(μ)/(2C log₂ n)`; the coding-entropy framing (GV = Johnson at one end, entropy balance
+> at the other); the third-law reading (now exact: residual entropy `= log₂N_max = log₂ n`).
+
 *2026-07-21. The superconductivity/entropy question, worked out. Two results: (1) the Rényi
 order `k` **is** inverse temperature, and we **measure a freezing transition** at `k* ≈ 12` —
 which converts "our methods average, the question is extremal" from a complaint into a phase
