@@ -81,6 +81,21 @@ the cores of §1. So:
 > "2-smoothness is the enemy" made quantitative: the enemy is precisely the failure of the DFT
 > uncertainty principle on `ℤ/2^v`, confined to the coset sublattice.
 
+> **⚠ CORRECTION (2026-07-21, later same day).** The paragraph below calls this reformulation a
+> *route*. That was over-optimistic and is **downgraded to a restatement**. Uncertainty principles
+> bound `|supp f|` *from below*; converting a count of collisions into an UP statement passes
+> through the differences `δ = 1_M − 1_{M'}`, and an UP lower bound on `|supp δ|` **is** the
+> minimum-distance property — which we proved caps exactly at Johnson (GV = Johnson). So the UP
+> route *is* the distance route. Donoho–Stark (`|supp f|·|supp f̂| ≥ n`, valid on every abelian
+> group) is far too weak here in any case: our `m ≈ n/2` is not sparse, and it yields only
+> `|supp δ| ≥ 1`. What would be needed is the **structural/inverse** version ("any `δ` whose `δ̂`
+> vanishes on `w+1` frequencies is close to coset structure"), and the corpus already records
+> **no inverse theorem** (`ace3daa`), consistent with counting-genericity.
+>
+> **One thing survives and is worth keeping:** Donoho–Stark's **equality case is exactly the
+> coset indicators** — so the condensate is precisely the UP-extremal set. That is an independent
+> structural confirmation of core-invisibility, from a third direction.
+
 This reframes the residue cleanly: **prove a restricted uncertainty principle — that a weight-`m`
 seed (no full `μ_{d₀}`-coset) with `w` prescribed low-frequency modes is nearly determined
 (poly-few).** The cores are handled separately (coset counting, `dim H`). This is a concrete,
