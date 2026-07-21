@@ -155,6 +155,20 @@ the corpus that assumed complete orbits at `m ≥ 6` must be re-checked.
 
 So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly in `m`.**
 
+**SHARPENED (2026-07-21, `seed_size_at_the_maximum.md`).** The seed formula
+`G(z) = Σ_{seeds S: p(S)=z} C(B−t(S), (m−|S|)/d₀)` **[THM, w-general]** discharges *every* stratum
+with a full `μ_{d₀}`-block: a seed of size `s` admits `≤ C(n,s) = n^s` choices and `≤ Λ₀ = O(1)`
+completions, so all strata `s < m` are polynomial whenever `s = O(1)`. The `s = m` stratum has
+completion count exactly `1`. Hence:
+
+> **(R) ⟺ `#{M : |M| = m, M contains no full μ_{d₀}-coset, E_w(M) = z} ≤ poly(n)`, uniformly.**
+
+The gas is therefore not "the non-condensate" but precisely the **block-free stratum**. This is a
+cleaner statement, not an easier one — block-free configurations are `99.7%` of all configurations
+at the measured parameters, so no counting slack is gained. **[MEASURED]** the maximum is
+nonetheless enriched in *small* seeds by up to `≈210×` (and is `100%` condensate at `m=4`, where
+the condensate is `0.0%` of configurations).
+
 ## 4. Sufficient statements (any one of these closes it)
 
 | statement | strength needed | status |
