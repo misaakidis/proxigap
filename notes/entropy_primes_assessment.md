@@ -83,6 +83,12 @@ that cap at `w/2` or at Johnson. In its favour: it is the only source of inequal
 exhausted list, it makes the target constructive rather than existential, and its failure points
 are localisable in a way that "no inequality exists" is not.
 
+> **⚠ The concrete test proposed below is CIRCULAR** — see `splitting_advice_circular.md`. By the
+> block-product bijection, the advice needed to split `z` *equals* `log Λ_max^{block-free}(z)`, so
+> the test measures the target by another name. The general claim of §2–3 (bounding `Λ_max` ⟺
+> exhibiting a decoder; a source of inequality not on the exhausted list) is unaffected; only this
+> first test fails.
+
 **Concrete first test.** At `w = 2, d₀ = 4` the within-block map is *injective on proper subsets*
 (verified 5/5) — i.e. **within a block, a decoder exists and is trivial.** The question is
 whether block-wise decoding composes across the `B ∈ {4,…,10}` blocks. That is exactly the
