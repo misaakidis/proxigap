@@ -573,11 +573,18 @@ only values `Λ₀ + n·N_sp` for a small integer `N_sp`:
 
 **Interpretation.** `Λ₀ = n/4` is the char-0 family: for `m = 4`, `p₁ = p₂ = 0` forces the set
 `{x, −x, ix, −ix} = xμ_4`, a `μ_4`-coset, and there are `n/4` of them (this is the §7.1 lemma
-specialised). The *extra* solutions come in **complete `μ_n`-orbits of size `n`** — as they must,
-since `M ↦ cM` fixes `z = 0` — and each corresponds to a solution of the quartic `x⁴ + Bx + C` with
+specialised). At `m = 4` the *extra* solutions come in **complete `μ_n`-orbits of size `n`** — and
+each corresponds to a solution of the quartic `x⁴ + Bx + C` with
 `B ≠ 0` having all four roots in `μ_n mod p`. Whether such a solution exists is a **splitting
 condition on `p`** (Chebotarev-type), which is exactly why `G(0,0)` jumps discontinuously between
 `32` and `160` as `p` varies with no size trend.
+
+> **⚠ SCOPE (added 2026-07-21).** "Complete orbits of size `n`" is a **theorem at `m = 4` only**,
+> where a nontrivial stabiliser forces `{±a,±b}` with `b = ±ia`, i.e. a `μ₄`-coset already counted
+> in `Λ₀`. It is **false for even `m ≥ 6`** — see **STEP 1(1)** below and
+> `audit_G0_orbit_correction.md`. The earlier justification "as they must, since `M ↦ cM` fixes
+> `z = 0`" was a non-sequitur: fixing the fibre does not make the action free. Correct general
+> form: `G(0) = Λ₀ + Σ_{sporadic O} |O|` with `|O| = n/d`, `d = |Stab| < d₀`.
 
 This **explains the crossover constant quantitatively**: at the crossover `A ≈ Λ₀`,
 ```
@@ -588,9 +595,11 @@ This **explains the crossover constant quantitatively**: at the crossover `A ≈
 - `m = 8` (`Λ₀ = C(n/4,2)`): at `n=32`, `Λ₀ = 28`, `N_sp = 5` gives `G(0,0) = 28 + 160 = 188` —
   **observed exactly**, and `C = 188/31.59 = 5.951`.
 
-**The fixed point is therefore fully accounted for**: `G(0) = Λ₀ + n·N_sp`, an exact decomposition
-into a char-0 coset count plus an arithmetic sporadic count. Bounding `C` reduces to **bounding
-`N_sp`** — a concrete, finite, algebraic question about `F_p`-points of an explicit 0-dimensional
+**The fixed point is therefore fully accounted for**: `G(0) = Λ₀ + Σ_{sporadic O} |O|`, a
+decomposition into a char-0 coset count plus an arithmetic sporadic count. (At `m = 4`, and
+whenever `m` is odd, every `|O| = n` and this is `Λ₀ + n·N_sp`; for even `m ≥ 6` short orbits
+occur — **STEP 1(1)**.) Bounding `C` reduces to **bounding the number of sporadic orbits `N_sp`**
+— a concrete, finite, algebraic question about `F_p`-points of an explicit 0-dimensional
 scheme, not a probabilistic one.
 
 ## 10.3 Method note — reaching `n = 512` without a `p²` table
@@ -696,7 +705,8 @@ independent crossover points `(32,577,8)` and `(32,641,8)`. With two coincident 
 > ```
 >    Λ_max^gen  ≤  3 · max( C(n,m)/p^w , Λ₀ )        [generic part; tail above 3·max is EMPTY,
 >                                                     max observed 2.786, 18/18 cases]
->    G(0)       =  Λ₀ + n · N_sp                     [fixed point; EXACT decomposition, all cases]
+>    G(0)       =  Λ₀ + Σ_orbits |O|  ≤  Λ₀ + n·N_sp   [fixed point; = Λ₀+n·N_sp iff m=4 or m odd
+>                                                       — see STEP 1(1)]
 >    Λ_max      ≤  max of the two
 > ```
 > so `Λ_max ≤ poly(n)·max(1, A)` **iff `N_sp = poly(n)`**.
@@ -839,8 +849,13 @@ is **additive, not multiplicative**. §12's conjecture must be restated:
 > ```
 >    Λ_max  ≤  max( 3·max(A, Λ₀) ,  Λ₀ + n·N_sp )
 > ```
-> the first term from the empty generic tail (§11, unchanged), the second an **identity**
-> (`G(0) = Λ₀ + n·N_sp` by definition of `N_sp`, an integer in every case measured).
+> the first term from the empty generic tail (§11, unchanged), the second an **upper bound**
+> (`G(0) = Λ₀ + Σ_orbits |O| ≤ Λ₀ + n·N_sp`, `N_sp` := the number of sporadic orbits).
+
+⚠ **Corrected 2026-07-21.** This previously read "the second an **identity** (`G(0) = Λ₀ + n·N_sp`
+… an integer in every case measured)". That is false for even `m ≥ 6` — contradicted by this
+note's own **STEP 1(1)** table (`38.50`, `773.50`, `1048.50`, `57.50`). The bound direction, which
+is all §15 uses, is unaffected. See `audit_G0_orbit_correction.md`.
 
 ## 15. Job 3 — the payoff, stated exactly
 
@@ -863,9 +878,11 @@ This is the useful conclusion, and it is much weaker than what was feared:
 
 **Sharpened statement of the residue:**
 
-> Bound `N_sp(n, m, p) = (G(0,0) − Λ₀)/n` by `poly(n)` **uniformly in `m`**.
+> Bound `N_sp(n, m, p) :=` **the number of sporadic `μ_n`-orbits** at `z = 0` by `poly(n)`
+> **uniformly in `m`**. (⚠ *Not* `(G(0,0) − Λ₀)/n`: that division is only valid at `m = 4` or
+> `m` odd — **STEP 1(1)**. In general `G(0,0) − Λ₀ = Σ|O| ∈ [2n·N_sp/d₀, n·N_sp]`.)
 
-**One caveat I want on the record.** `n·N_sp = G(0,0) − Λ₀` is the fibre count at `z = 0` minus its
+**One caveat I want on the record.** `G(0,0) − Λ₀ = Σ_orbits |O|` is the fibre count at `z = 0` minus its
 char-0 part. Bounding it is therefore *a max-fibre bound at a single distinguished point* — the same
 species of object as the original problem. The reduction is genuine progress (one explicit, maximally
 symmetric point instead of a max over `p^w` cells, and the generic part is now settled by the empty

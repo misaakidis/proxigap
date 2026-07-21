@@ -92,12 +92,46 @@ proof method, since `R_κ` is a *sum* and the degeneracy dilutes. `Λ_max` is a 
 aggregate to retreat to. **That distinction converts an old caveat into a closed route**, and
 is a fifth independent instance of the recurring diagnosis in §4 below.
 
+**Random self-reduction and the distinguished/generic decomposition (coordinator's proposal —
+CLOSED).** Motivated by lattice cryptography: since our diagnosis is "methods average, question
+is extremal", use the technology built for that bridge. Random self-reducibility (not Ajtai —
+we need an upper bound transferred *from* average *to* worst, the opposite direction) is
+**structurally absent [THM]**: RSR requires a group acting transitively on the instance space,
+and the only symmetry is `μ_n` dilation, order `n` acting on `p^w` instances, orbits covering
+`2^{−Θ(γn log n)}`. Discrete log has `Z_{p−1}` acting transitively on `𝔽_p^×`; here there is no
+candidate group at all.
+
+The fallback — decompose into distinguished fibres handled exactly plus generic fibres bounded
+by averaging — **dies on a count**. Distinguished ⟺ `e_j = 0` for every **odd** `j ≤ w`, and
+the locus `D_2` has size `p^{⌊w/2⌋} = n^{γn}`. Two sharpenings make it decisive: `D_2` *is* the
+entire instance space at redundancy `w/2`, which by the monotonicity theorem is a **strictly
+harder** problem — so the decomposition moves work the wrong way along the one axis where we
+have monotonicity; and the poly-sized strata (down to `z=0`) provably do **not** contain the
+maximum, `d=2` beating both `z=0` and generic. The `μ_d` symmetry yields Burnside *congruences*,
+not bounds, and its fixed locus is exactly `Λ₀` — already banked, with the gas untouched.
+Affordable only at `w = O(1)`, inside the KKH strip where (R) is false: method domain and truth
+domain disjoint, the same shape as the degree/capacity dichotomy. It also does not touch
+`m`-uniformity at all, `D` being defined without reference to `m`.
+
+**Moment circularity, now exact rather than suspected.** The most valuable by-product. For
+`A ≲ 1`, `Σ_z G(z)^k = (1+o(1))·N_max·Λ_max^k` already by `k ≈ 8–16` **[MEASURED]**, ratios
+`0.48 → 1.0000`, converging fastest exactly in the low-`A`, higher-`w` cases that matter. So
+any `k`-th moment bound sharp enough to give `poly(n)` **is** a bound on `Λ_max` up to
+`N_max^{1/k} = O(1)`: the moment method converges precisely because the moment has *become* the
+truth. At `k=2` the ratio is `0.002–0.03`, so low moments are genuinely not circular — **the
+circularity switches on exactly at the order where the bound becomes useful.** Independently
+matched by the earlier finding `k* > 128` when `A ≲ 1`.
+
 ## 3. Corrections to the corpus
 
-1. **`G(0) = Λ₀ + n·N_sp` is false for `m ≥ 6`.** Sporadic orbits can have nontrivial
-   dilation stabiliser (orders 2, 4, 8 observed), so orbits are short. Counterexample
-   `n=64, m=6, p=193`: `(G−Λ₀)/n = 33.5`. Correct form `G(0) = Λ₀ + Σ|O|`. Holds at `m=4`.
-   **Any argument assuming complete orbits at `m ≥ 6` must be re-checked.**
+1. ~~**`G(0) = Λ₀ + n·N_sp` is false for `m ≥ 6`**~~ — **NOT a new correction; see
+   `audit_G0_orbit_correction.md`.** The result is right (counterexample `n=64, m=6, p=193`:
+   `(G−Λ₀)/n = 33.5`; correct form `G(0) = Λ₀ + Σ|O|`; holds at `m=4` and for `m` odd), but it
+   was **already banked** — `rem_extreme_value.md` STEP 1(1) L1023–1052 and `RESULTS.md`
+   L227–228. Listing it here as a correction *this session made* was an incomplete literature
+   check. The audit found the stale text is confined to `rem_extreme_value.md` §§10.2/12/14/15;
+   **no banked theorem, Lean result, or conclusion changes.** What is new: the correction is a
+   factor `≤ 2` at `w=2` [THM] and empirically `≥ 0.94`.
 2. **`Λ_max = O(n^{7/4})` at `m=4` was crossover-specific.** Uniformly in `p` the method
    gives `O(n²)`, and `Θ(n)` is attained. "`m=4` closed" stands; the exponent was overstated.
 3. **The earlier "`N_sp` shows no growth in `n`" was a sampling artefact** of only ever

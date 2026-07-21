@@ -19,13 +19,24 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
 
 | region | status | source |
 |---|---|---|
-| `δ < 1 − √ρ` (Johnson) | **PROVED** | classical; our Plotkin re-derivation sharpens the constant to `(1−δ−ρ)/((1−δ)²−ρ)` |
+| `δ < 1 − √ρ` (Johnson) | **PROVED** | classical; our Plotkin argument **re-derives by a different route** the constant `(1−δ−ρ)/((1−δ)²−ρ)` — ⚠ it is **not** a sharpening, see below |
 | `γ ≳ 1/8` (one octave past Johnson) | **PROVED conditional on `ε = poly(n)`** | Delsarte LP, certified dual, `2n−2` exactly, `n ≤ 1024` |
 | `1/log n ≲ γ ≲ 1/8` | **OPEN — this is the residue** | — |
 | `γ = o(1/log n)` (KKH strip) | **FALSE** | KKH; independently re-derived by our `Λ₀ = 2^{(H(ρ)/2)(1/γ)}` |
 
 The open window is bounded on both sides by results we can derive from our own
 classification, which is the strongest internal consistency check the campaign produced.
+
+> **⚠ CORRECTION (2026-07-21) — the Plotkin "sharpening" is not one.** The Johnson row above
+> previously claimed our Plotkin re-derivation *sharpens* the corpus constant from
+> `(1−δ)/((1−δ)²−ρ)` to `(1−δ−ρ)/((1−δ)²−ρ)`. That comparison was made against the wrong Lean
+> lemma. `Proxigap/Bracket.lean:88` `johnson_RS_listBound` **already proves** the numerator
+> `(1 − (k−1)/n) − δ = 1 − δ − (k−1)/n`, i.e. the Plotkin numerator. The weaker `(1−δ)` numerator
+> appears only in `ParameterCard.lean:59`, which deliberately trades it away for the clean rate
+> `ρ = k/n`. `rem_extreme_value.md:1198–1200` flagged this exact risk ("I have not read the Lean
+> source"); the check had not been done. The Plotkin argument also does **not** move the radius
+> (withdrawn at `rem_extreme_value.md:1112–1115, 1161`). Deployed value: **0 bits** — see
+> `security_bits_ledger.md` §3.1.
 
 **The window collapses to a single threshold.** `Λ_max(m,w+1) ≤ Λ_max(m,w)` **[THM:** the
 `(w+1)`-st power-sum constraint refines the fibres of the `w`-th, so fibres nest**]**.
@@ -136,6 +147,9 @@ So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly
 | averaging over `p` | Fubini-circular; norm relaxation loses exactly `φ(n)` |
 | restricted sumsets | direction mismatch: bounds support from below, we need max from above |
 | Sidon / `B_h[g]` structure | `B_2[1] ⇏ B_m[f(m)]`: matching bounds, attained by Singer/Bose–Chowla and by the full parabola over `𝔽_q`. Non-trivial exactly when `γ ≳ 1/log p` — i.e. capped at the KKH boundary. Total purchase: a factor `(n−m)²/2` |
+| random self-reduction / worst-to-average | **[THM]** RSR needs a group acting transitively on the instance space. The only symmetry is `μ_n` dilation — order `n` acting on `p^w` instances, so orbits cover `n/p^w = 2^{−Θ(γn log n)}`. There is no candidate group at all (contrast discrete log: `Z_{p−1}` on `𝔽_p^×`, transitive). Neither direction — Ajtai's nor its converse — is available |
+| distinguished/generic fibre decomposition | distinguished ⟺ `e_j = 0` for all **odd** `j ≤ w` (`Stab(z) = μ_{gcd(n,g)}`). The locus is a linear subspace `D_2` of size `p^{⌊w/2⌋} = n^{γn}` — superexponential, not poly. Worse, `D_2` *is* the full instance space at redundancy `w/2`, which by monotonicity is a **strictly harder** problem: the decomposition moves work the wrong way along the one axis where we have monotonicity. Affordable only at `w = O(1)`, inside the KKH strip where (R) is **false** |
+| moment methods, second reason (sharper than convexity) | **[MEASURED]** for `A ≲ 1`, `Σ_z G(z)^k = (1+o(1))·N_max·Λ_max^k` already by `k ≈ 8–16`. So any `k`-th moment bound sharp enough to yield `poly(n)` **is** a bound on `Λ_max` up to `N_max^{1/k} = O(1)`. At `k=2` the ratio is `0.002–0.03`, so low moments are genuinely not circular — **the circularity switches on exactly at the order where the bound becomes useful.** Independently matched by `k* > 128` when `A ≲ 1` |
 | ℓ² / spectral / operator methods (incl. Shkredov `T^g`) | any such bound reaches a max only via `max ≤ (Σ c_z²)^{1/2}`, and `Σ c_z² ≥ 2^k` from the `f=0` term alone ⟹ **bound `≥ 2^{n/4}` against a truth of `O(1)`**. Measured loss 3.9× → 138× over `n = 16..32` |
 | the λ / signed-rung programme | `λ(−1) = (−1)^{n/2} = +1` for `v ≥ 2`, so λ is **trivial on the fold fibre** and factors through `a ↦ a²`. `P` and `Q` are both exactly even in `t`: the whole `(P,Q)/S_k/F/Φ_T/SIGNED_k` apparatus is a function on `μ_n/{±1}` — **the fold is quotiented away before the machinery starts.** The programme's own recorded wall ("the involution carries sign `+1`, no negation — reality, not vanishing") *is* this blindness stated in its own language. Its failure to find a negating symmetry is a theorem, not bad luck |
 | fold / RG descent on the tower | lift multiplicity matches the counting heuristic to within a percent (no arithmetic rigidity); `Σ log₂ C_u ≈ n/p^γ` needs `γ log₂ p ≳ log₂ n` against a truth needing `≳ 1`. Loss factor = number of rungs; the diagonal is re-paid at each. One rung worsens the quantity, 18/18 |

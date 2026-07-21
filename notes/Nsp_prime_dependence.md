@@ -342,7 +342,17 @@ most likely the null model.
 (Validation note: my independent meet-in-the-middle reproduces `rem_extreme_value.md` §10's
 recorded `n=32, m=8, p=577: G(0,0) = 188 = 28 + 5·32`, exactly.)
 
-### 8.2 ⚠ Correction: `G(0) = Λ₀ + n·N_sp` is NOT exact for `m ≥ 6`
+### 8.2 `G(0) = Λ₀ + n·N_sp` is NOT exact for `m ≥ 6` — independent confirmation of a known result
+
+**⚠ Correction to this section's own framing (added after `audit_G0_orbit_correction.md`).**
+This section originally presented the following as a new correction to the corpus. **It is
+not.** `rem_extreme_value.md` §"STEP 1(1) — ⚠ QUANTIZATION REFUTED" (L1023–1052) already states
+the identical result with the same mechanism and an overlapping set of counterexamples, and
+`RESULTS.md` L227 already tags the equality `[REFUTED]` while L228 banks the correct general
+form (the stabiliser recursion) as `[PROVED + verified]`. I had checked `THE_RESIDUE.md` §3,
+which does state it as exact, but not the rest of the corpus. What follows is therefore an
+**independent confirmation**, valuable only as such. The genuinely new part is the quantitative
+bound on the size of the correction, in `audit_G0_orbit_correction.md` §2.2.
 
 `THE_RESIDUE.md` §3 states this as an exact identity with "sporadics arriving in complete
 `μ_n`-orbits". **Measured counterexamples:**
