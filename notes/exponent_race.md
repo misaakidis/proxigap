@@ -62,21 +62,31 @@ it `(1/γ)log n`. Two consequences:
    at `(1/γ)log n`; joint counting is barred by the moment impossibilities; the challenge lives
    in between.**
 
-## 4. A measured anomaly that bears on §3: block-free syndrome repulsion [flagged, needs check]
+## 4. Block-free syndrome repulsion — CORRECTED after the conditional-null re-check
+## (`sieber_richter_measurements.md` §8; this section's first version was ~16× units-inflated)
 
-Sub-random rigidity in the new measurements (`sieber_richter_measurements.md`): at `n=16, w=3,
-m=8, p=97`, the uniform-syndrome heuristic expects `≈ C(16,8)²/(2·97³) ≈ 92` accidental
-same-fibre pairs; measured: **0** (all 423 pairs are char-0 condensate). At `n=32, w=3, z=0,
-m=16, p=257`: expected block-free zero-fibre occupancy `≈ 18`; measured 0. The block-free sector
-is not merely "as good as random" — it is **strongly sub-random** (matches the measured
-sub-Poisson Fano 0.65–1.0). ⚠ Caveat: the uniformity heuristic ignores syndrome-map
-non-uniformity; before leaning on this, re-derive the expected counts conditional on the actual
-`p_1`-marginal. If repulsion survives that correction, it says the missing `log n` is real
-structure (quasi-random spreading of block-free syndromes, "one level up" equidistribution) —
-i.e. the truth is NOT the random model but better, and a collective argument has more to work
-with than the union bound assumes. Candidate mechanism worth one thought-cycle: the condensate
-absorbs coincidences — exact pairs occupy syndrome cells and the remaining map is conditioned
-away from them.
+**⚠ CORRECTION (mine, units — the corpus's classic orbit-vs-subset conflation, caught by the
+re-check before anything was built on it).** Collisions arrive in dilation multiplets of ~`n`
+pairs; the Poissonizable unit is the ORBIT EVENT, not the pair. Re-analysis at event level:
+
+- "Expected 92, saw 0" is really **expected 4.07 orbit events at `p=97`, saw 0**; across the
+  band and `m ∈ {6,8}`: ~7.7–11.5 floor events, observed 0 → `P ≈ 5·10⁻⁴..2·10⁻²`. **Real, but
+  2.5–3.5σ — not `e^{−92}`.**
+- My "expected 18 at `p=257`, saw 0" was **0.70 expected events, `P(0) = 0.50` — no anomaly.**
+- Collateral: every z=0 "outlier" in the corpus dissolves at event level (the `P = 1.2·10⁻¹⁸`
+  row becomes `P = 0.085`; the w=2 `P = 6.8·10⁻²⁶` row becomes `P = 0.055`). Gas death at
+  `p ≥ 257` happens exactly where the uniform floor drops below 1 event.
+- What genuinely survives, two-sided: uniform is the FLOOR under any iid null (Σq² is minimized
+  by uniform, so no marginal conditioning can explain a deficit), and the measured relative pair
+  deficit `1 − obs/E_U` **grows** from 0.08% to 1.6% toward the death threshold, continuing into
+  ~100% suppression of the O(4)-event floor at `n=16` — **mild genuine hyperuniformity**, plus a
+  few-sigma sparse-regime suppression.
+
+**Revised input to §5:** a collective argument can lean on percent-scale hyperuniformity that
+strengthens as cells sparsify — not on strong repulsion. The uniform floor with orbit
+quantization already explains gas death and every z=0 record; the truth sits just below that
+floor. The missing `log n` will not come from a large measured surplus of structure; it must
+come from the argument itself.
 
 ## 5. Standing strategy consequence
 

@@ -145,9 +145,13 @@ the extra constraint):**
   - m=16: 480, 128, then 0 × 10;
   - m=20: 96, 32, 0 × 10; m=24: 0 × 12.
 - **The one sharp positive**: at m=16, p=193, `G_bf(0) = 128` against bulk-bf mean 52.6 and
-  bulk max 87 — a genuine z=0 excess (Poisson tail 1.2e-18), **entirely gone by p=257**. At
+  bulk max 87 — a z=0 excess (subset-level Poisson tail 1.2e-18), **entirely gone by p=257**. At
   p=97 the excess is marginal (480 vs bulk mean 414, bulk max 488). So the z=0 gas is real but
   it is a **small-p, distinguished-sector phenomenon**, not a property of the block-free bulk.
+  > ⚠ **CORRECTED in §8.3**: the z=0 cell receives whole dilation orbits as quanta, so
+  > subset-level tails overstate significance by the orbit factor; at event level this row is
+  > 4 events vs mean 1.64 (P = 0.085) and the w=2 tails below dissolve similarly. §8.3 is the
+  > authoritative version of every z=0 tail in this section.
 - **w=5 (B=4): the z=0 gas is identically zero** for m ∈ {8,12,16,20,24} at all 12 primes
   (`G(0) = Λ₀` exactly, every row).
 - Free cross-check: **complement duality verified exactly on G(0)** — the m=12 and m=20 rows
@@ -342,3 +346,112 @@ a REFUTED verdict would have been decisive; SURVIVES confirms the two determinis
 (singleton fibres at m < d₀, exactly the block-exchange class at m = 8, persisting to 2^50) and
 finds no conspiracy, but cannot distinguish the theorem from the (measured) stronger truth. The
 E_ann column is recorded per row in the JSON for exactly this reason.
+
+---
+
+## 8. Block-free syndrome repulsion: mostly a units artifact, a real few-sigma residue (`exponent_race.md` §4 caveat resolved)
+
+*Orchestrator follow-up. Script `experiments/bf_repulsion_null.py` (n16 / dense / zero); JSON
+`bf_repulsion_null.json` (scratchpad). This section also CORRECTS the z=0 tail bounds of §3
+(see 8.3) — same units-hygiene class as the corpus's 54× orbit-floor conflation.*
+
+### 8.1 The null: what conditioning can and cannot do [DERIV]
+
+- **(F1)** Among iid-marginal nulls, the uniform marginal MINIMISES
+  `E[pairs] = C(N_bf,2)·Σ_z q_z²` (Cauchy–Schwarz). Conditioning on any non-uniform syndrome
+  marginal only RAISES the expectation — **non-uniformity cannot explain a collision deficit.**
+  The requested empirical-marginal null is also unusable in practice:
+  `E[Σ q̂_z²] = Σq² + (1−Σq²)/N` [DERIV], and with `N ≈ 10⁴` samples in `p³ ≈ 10⁶–10⁸` cells the
+  shot-noise term dominates the signal by 1–4 orders (the computed `E_F ≈ 3900–4900`,
+  p-independent, is exactly the condensate self-pair noise — recorded in the JSON as
+  `E_F_shotnoise` to document the failure). **Recorded null choice: the uniform floor `E_U`,
+  legitimate by (F1), quantised per (F2).**
+- **(F2) Dilation quantisation.** Block-freeness and fibres are μ_n-equivariant, so accidental
+  collisions arrive in multiplets of ~n subset pairs (one orbit-collision event = one pair per
+  cell of the shared syndrome orbit). The Poissonizable unit is the ORBIT EVENT:
+  `E_ev = E_pairs / mean-orbit-size` (orbit counts measured exactly at n=16: 486 orbits of 7744
+  bf subsets at m=6, 682 of 10896 at m=8, i.e. mean sizes 15.93 / 15.98). At m = n/2, complement
+  duality can pair up to half the events (conservative /2 reported).
+
+### 8.2 Verdict (c): the naive anomaly was 16× units-inflated; a genuine few-sigma repulsion remains
+
+**[MEASURED] n=16, w=3, m∈{6,8}, p∈{97,113,193,241,257}, exhaustive.** Observed accidental
+(block-free) pairs: 0 in all 10 cells. Floor-null orbit events `E_ev = E_U/16`:
+
+| m | E_ev at p=97,113,193,241,257 | band total | P(0 everywhere) |
+|---|---|---|---|
+| 6 | 2.06, 1.30, 0.26, 0.13, 0.11 | 3.87 | 2.1e-2 |
+| 8 | 4.07, 2.58, 0.52, 0.27, 0.22 | 7.65 (3.82 compl.-conserv.) | 4.8e-4 (2.2e-2) |
+
+So "expected ≈ 92, saw 0" (exponent_race §4) is really "expected ≈ 4 orbit events at p=97, saw
+0"; across the band and both m, P(0) ≈ 5e-4..2e-2 conservative. **Repulsion is real but at the
+2.5–3.5σ scale, not the e⁻⁹² scale — the naive heuristic overstated the significance by ~10²⁵.**
+By (F1) no marginal-conditioning can undo the residue; by (F2) no further exact symmetry we
+know of can quantise it away (Galois does not preserve the window; reflection/inversion do not
+preserve fibres).
+
+### 8.3 CORRECTION to §3's z=0 tail bounds, and the z=0 record re-read at event level
+
+The z=0 cell is the dilation fixed point: a whole subset-orbit lands there or none of it, so
+z=0 occupancy arrives in quanta of ~n subsets and the subset-level Poisson tails previously
+quoted in §3 are wrong by the orbit factor. Corrected [MEASURED, orbit decomposition of the
+actual z=0 members — see table below]:
+
+| cell | G_bf(0) subsets | orbit events (sizes) | E_ev = N_orb/p^w | P[Pois ≥ obs] | previously quoted (subset-level) |
+|---|---|---|---|---|---|
+| n=32 w=3 m=16 p=97 | 480 | 15 (32×15) | 12.94 | 0.32 | 8.5e-4 |
+| … p=193 | 128 | 4 (32×4) | 1.64 | 0.085 | **1.2e-18** |
+| … p=257 | 0 | 0 | 0.70 | (P(0)=0.50) | — ("expected 18/22, saw 0") |
+| … p=449 | 0 | 0 | 0.13 | (P(0)=0.88) | — |
+| n=32 w=2 m=8 p=97 ⚠w2 | 1232 | 39 (32×38, 16×1) | 34.39 | 0.24 | 5.3e-5 |
+| … p=193 ⚠w2 | 320 | 10 (32×10) | 8.69 | 0.37 | 7.3e-3 |
+| … p=929 ⚠w2 | 64 | 2 (32×2) | 0.375 | 0.055 | **6.8e-26** |
+
+**The headline z=0 "outliers" dissolve**: every previously extreme subset-level tail becomes an
+event-level tail between 0.055 and 0.5 — the z=0 gas is **consistent with the uniform floor
+null once orbit-quantised**, at both w=2 and w=3, at every prime measured. The qualitative §3
+verdict (gas confined to zero/short sectors, dying in p and w; bulk Poisson) is UNCHANGED — it
+rests on means and exact zeros, not tails — but there is **no super-null concentration at z=0**:
+`N_sp` growth with m at w=2 tracks the annealed mean `C(n,m)/p^w`, and the "gas death" at
+p ≥ 257 (w=3) happens exactly where the floor expectation drops below 1 event (0.70 at p=257).
+The second exponent_race §4 datum ("expected ≈ 18 at z=0, p=257, saw 0") is at 0.70 expected
+events: **no anomaly whatsoever**.
+
+### 8.4 Scale of the dense-cell repulsion, and (d) its p-trend
+
+**[MEASURED] n=32, w=3, m=16, dense bulk-sector tables** (block-free counts; bulk = generic
+dilation sector; cell-level Fano = orbit-level Fano since orbit cells carry equal counts):
+
+| p | bulk mean_bf | Fano_bf | 1−F (repulsion scale) | obs/E_U pairs |
+|---|---|---|---|---|
+| 97 | 414.19 | 0.6511 | 0.349 | 0.99916 |
+| 193 | 52.58 | 0.8576 | 0.142 | 0.99729 |
+| 257 | 22.27 | 0.9038 | 0.096 | 0.99568 |
+| 449 | 4.18 | 0.9339 | 0.066 | 0.98417 |
+
+Two opposite trends, both real and both recorded ((d) has a two-sided answer):
+
+- the **variance deficit `1−F` decays with p** (0.35 → 0.14 → 0.10 → 0.066): as an absolute
+  Fano statement the bf cloud approaches Poisson from below as it sparsifies;
+- the **relative pair-count deficit `≈ (1−F)/mean` GROWS with p** (0.08% → 0.27% → 0.43% →
+  1.58%): the fraction of floor-expected collisions that fail to occur increases toward the
+  death threshold, continuing smoothly into the sparse regime where it reaches ~100% of the
+  ~4 expected events at n=16 (8.2). Sub-uniform pair counts are impossible under any iid null
+  (F1), and at these pair volumes the deficits are far outside counting noise — the bf cloud is
+  genuinely (mildly) hyperuniform, increasingly so in relative terms as cells sparsify.
+
+### 8.5 Answer for `exponent_race.md` §5
+
+**(c) verdict: the anomaly as stated was a units artifact; a genuine but mild repulsion
+remains.** The "0 vs 92" heuristic was inflated 16× by orbit quantisation and read as if each
+pair were an independent event; correctly quantised, the n=16 zero-collision band is a
+2.5–3.5σ residue (P ≈ 5e-4 raw, ≈ 2e-2 complement-conservative), and every z=0 "outlier" in the
+corpus is null-consistent at event level. What is available for a collective argument is the
+measured hyperuniformity: relative pair deficit growing from 0.08% (dense) to 1.6% approaching
+the death threshold, plus total suppression of the O(4)-event floor at n=16. This is real
+structure — sub-uniform is impossible for any iid model — but it is a **percent-scale, not
+log-n-scale, effect at the feasible cells**, and its absolute variance signature fades with p.
+Leaning a factor-`log n` collective argument on it requires believing the relative-deficit
+growth continues for many more octaves of p; the present data neither establishes nor rules
+that out. The honest summary: **the truth sits just below the uniform floor, and the floor
+itself (with orbit quantisation) already explains gas death and every z=0 record.**
