@@ -34,27 +34,55 @@ Consequences:
   `ess_shadow_framing.md` §4.1), size and depth trade off against `p`. Measurable now:
   **Experiment 4 should record `Q` (ratio-order lcm) per irreducible accident** alongside size.
 
-## 2. Dvornicich–Zannier: the sweep's rendition is provably lossy — get the paper
+## 2. Dvornicich–Zannier — READ AT SOURCE (`refs/dvornicich2002.pdf`). The sweep's rendition was
+## accurate; MY "counterexample" was the misreading. Corrected here, and the paper is a gift.
 
-Sweep #32 relayed (from a zbMATH summary, flagged as such there): *"if `Σ a_i ζ_i ≡ 0 (mod ℓ)`
-with no proper vanishing subsum, the same Conway–Jones constraints hold as for exact vanishing:
-`Q` squarefree and `Σ_{q|Q}(q−2) ≤ k−2`."*
+**⚠ CORRECTION (mine).** I previously claimed here that the sweep's rendition was provably lossy,
+exhibiting `3·1 + 2·i ≡ 0 mod (3+2i)` in `μ_4 ⊂ 𝔽_13`. **That was a misreading of "modulo a
+prime": DZ's congruence (3) is `Σ a_iζ_i ≡ 0 (mod ℓ)` for the RATIONAL prime `ℓ`, in the ring of
+algebraic integers** — i.e. `ℓ | α`, vanishing at **every** prime ideal above `ℓ` simultaneously
+— not vanishing mod one prime ideal `𝔭`. My example vanishes mod `(3+2i)` but not mod the
+conjugate `(3−2i)`, so it never satisfied their hypothesis. `[VERIFIED at source]` — statement of
+the Theorem, p. 105; pages are 104–108 (the 366–370 citation was wrong).
 
-**That reading is false as stated. Counterexample [VERIFIED by hand]:** in `μ_4 ⊂ 𝔽_13`
-(`i ↦ 5`): `5+5+1+1+1 = 13 ≡ 0 (mod 13)`, i.e. `3·1 + 2·i` vanishes mod the prime above 13 in
-`ℚ(i)`. Minimal: proper subset sums hit only `{1,…,12} mod 13`. Char-0 value `3+2i ≠ 0`
-(`N(3+2i) = 13` — it vanishes mod exactly the primes above 13). Depth `Q = 4`: **not squarefree**,
-and `(2−2) = 0 ≤ k−2` says nothing. Also consistent with §1: `13 ≤ 5^{φ(4)} = 25`. ✓
+**What the paper actually proves and says [VERIFIED at source]:**
 
-So the actual DZ theorem (Arch. Math. **79** (2002); pages cited inconsistently — sweep says
-366–370, the journal listing says 104–108 — resolve on fetch) must carry a hypothesis or
-dichotomy the summary dropped — most plausibly a largeness threshold `ℓ > B(k)` branch, or the
-modulus prime entering the constraint set, or coefficient restrictions. **Do not cite DZ in any
-form until the PDF is read.** What survives regardless is §1, which is self-contained.
+- **Theorem (p. 105).** If `Σ_{i<k} a_iζ_i ≡ 0 (mod ℓ)`, `a_i ∈ ℤ`, normalized (`ζ_0 = 1`, no
+  proper subsum `≡ 0 mod ℓ`), then the least common order `Q` of the `ζ_i` is **squarefree** and
+  `Σ_{p|Q}(p−2) ≤ k−2` — the full Conway–Jones rigidity, at every `ℓ`, mod-`ℓ`.
+- **Intro (pp. 104–105): the char-`p` analogue is FALSE, with their own counterexample:**
+  `1 + ξ − ξ^a = 0` with `ξ` a generator of `𝔽_{ℓ^b}^×` — a `k = 3` normalized relation of order
+  `Q = ℓ^b − 1`, unbounded. Residue-field relations (= mod one prime ideal) admit **no order
+  bound at all**.
+- The `Φ_105 mod 2` example (p. 105): normalized mod-`ℓ` congruences are strictly richer than
+  reduced char-0 relations — yet still obey the same `Q`-inequality.
 
-Why it matters: whatever DZ's true statement is, it is the closest published object to our
-accident zoo — it may bound the size/depth profile of minimal accidents at large `p`, which is
-exactly the open half of the two-factor model.
+**The dichotomy is exactly THE_ROOT, published, in our exact object:** mod-`ℓ` = the full
+rank-`φ(Q)` condition (all Galois coordinates of `ℤ[ζ]/(ℓ) ≅ 𝔽_p^{φ(n)}` in our split case) keeps
+characteristic-zero rigidity; mod-`𝔭` = one coordinate (rank 1) has none. Our accidents are the
+rank-1 objects; DZ is the citable theorem-level anchor for why they are unconstrained by order.
+
+**Two usable corollaries [DERIV — for the theory agent to verify and bank]:**
+
+1. **Scaling-orbit rigidity.** `p` is unramified in `ℚ(ζ_n)` and Galois is transitive on the
+   `𝔭 | p`, so `α ≡ 0 (mod p)` ⟺ every Galois conjugate `σα ≡ 0 (mod 𝔭_0)` for one fixed `𝔭_0`.
+   Conjugation acts on exponents by `(ℤ/n)^×`-scaling. Hence by DZ's theorem: **an accident whose
+   entire exponent-scaling orbit is accidental at the same `𝔭` must be exact** (for 2-power `n`:
+   `Q ≤ 2`, antipodal). Accidents are never scaling-invariant; each accident's `(ℤ/n)^×`-orbit
+   contains non-accidents.
+2. **The accident-size ladder = the Target A ladder.** A minimal accident of size `k` inside
+   `μ_n ⊂ 𝔽_p` is a point of a `(k−2)`-dimensional subgroup-grid variety (after the two-fold
+   normalization). DZ's own `k = 3` example restricted to `μ_n` is `1 + x = y`, `x, y ∈ μ_n` —
+   the García–Voloch curve count, `O(n^{2/3})`. `k = 4` is our conic — now `O(n^{2/3})` via KSV
+   (`constant_term_is_model_dependent.md` §6). **`k ≥ 5` is dimension `≥ 2` — exactly the
+   [NOT FOUND] wall.** So the bounded-size sector of the accident model is precisely the Target A
+   hierarchy, poly-known up to `k = 4`, open from `k = 5`.
+
+**Emerging program shape:** if Experiment 4 finds accident sizes bounded (or slowly growing),
+(R★) factors into (i) per-size accident counts = Target A at small fixed dimension (sharp,
+concrete, KSV-extendable?), (ii) depth-forcing (§1) shrinking the candidate pool, and (iii) the
+combinatorics of composing `≤ O(log n)` disjoint accidents. That is a much sharper decomposition
+than "uniform in `m`" — though (iii) naively gives `n^{O(log n)}`, so it needs its own idea.
 
 ## 3. SOS/PC warning (Bonacina–Galesi–Lauria, MFCS 2022 — paper in hand)
 

@@ -80,6 +80,13 @@ objects of that type demonstrably exist here.
 **What would settle it:** find any bijection acting on fibres, not induced by `μ_n`, that
 preserves the syndrome. The fold does not (it changes the level). Nothing else in the corpus does.
 
+> **⚠ CLOSED EMPIRICALLY (`no_fibre_structure.md`).** Measured at `n=32`: collision partners are
+> statistically **indistinguishable from random pairs** — mean distance `4.90` vs `4.88`,
+> at-minimum fraction `5.7%` vs `5.73%`, and `0/800` related by dilation or by a group
+> automorphism. So the accidents are structureless not merely individually but **pairwise**. Every
+> natural candidate for a fibre-intrinsic relation is negative; only the unfalsifiable remainder
+> (some *other* kind of structure) survives.
+
 ## 5. Net
 
 - **The Coulomb analogy largely fails**, for a specific reason: there the symmetry group was
