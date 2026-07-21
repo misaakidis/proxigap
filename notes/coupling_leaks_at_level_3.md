@@ -35,6 +35,13 @@ in `𝔽_p` (it is not). Corrected below.
 
 ## 2. What it says
 
+> **⚠ CORRECTION 22 (`sidon_is_newton.md`): the level-2 zero is VACUOUS.** It holds for *any*
+> evaluation set (verified on random sets) because it is Newton's identities — `k` elements are
+> determined by their first `k` power sums. It says nothing about `μ_n` or the coupling. The
+> correct frame: excess is identically zero when `w ≥ k`, and arithmetic only when `w < k`. The
+> section below should be read accordingly; §3's synthesis survives, for the better reason that
+> `R_3` at `w=2` is the **smallest underdetermined case**.
+
 **Level 2: the coupling contributes exactly zero — 9/9, every `n`, every `p`.** This is the Sidon
 property (`R_2 = 2n²−n` exactly, banked `[THM]`), and in the formula's language it means **the
 field and domain terms fully account for level 2.** No third term there.

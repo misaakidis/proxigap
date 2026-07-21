@@ -1,3 +1,10 @@
+> ⚠ **CORRECTION 22 (2026-07-21, `sidon_is_newton.md`).** The positive by-product recorded
+> here — *`P_w` is `B_2[1]` for every odd `p` and every `w ≥ 2`* — is **universal**: it holds
+> for **any** evaluation set, being the `k=2` case of Newton's identities (`k` elements are
+> determined by their first `k` power sums). It therefore carries **no arithmetic information
+> about `μ_{2^v}`** and must not be cited as a domain property. ⚠ **UNIVERSAL, NOT ARITHMETIC**.
+> The main result of this note — `B_2[1] ⇏ B_m[f(m)]` with matching bounds — is unaffected.
+
 # Does `B_2[1]` propagate to `B_m[f(m)]`? — NO, refuted maximally; plus `w`-monotonicity
 
 *2026-07-21. Answers the three-part question on formulation (R3) of `THE_RESIDUE.md`:
