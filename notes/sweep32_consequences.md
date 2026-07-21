@@ -73,10 +73,15 @@ rank-1 objects; DZ is the citable theorem-level anchor for why they are unconstr
 2. **The accident-size ladder = the Target A ladder.** A minimal accident of size `k` inside
    `μ_n ⊂ 𝔽_p` is a point of a `(k−2)`-dimensional subgroup-grid variety (after the two-fold
    normalization). DZ's own `k = 3` example restricted to `μ_n` is `1 + x = y`, `x, y ∈ μ_n` —
-   the García–Voloch curve count, `O(n^{2/3})`. `k = 4` is our conic — now `O(n^{2/3})` via KSV
-   (`constant_term_is_model_dependent.md` §6). **`k ≥ 5` is dimension `≥ 2` — exactly the
-   [NOT FOUND] wall.** So the bounded-size sector of the accident model is precisely the Target A
-   hierarchy, poly-known up to `k = 4`, open from `k = 5`.
+   the García–Voloch curve count, `O(n^{2/3})`.
+   > **⚠ CORRECTED (theory agent, `ess_shadow_framing.md` §4.4): two ladders were conflated
+   > here.** A size-4 SINGLE relation (one vanishing sum) lives on a dim-2 surface — **open**,
+   > not closed by KSV. What KSV closed at `O(n^{2/3})` is the `(m, w) = (4, 3)` SYSTEM instance
+   > (the conic, all three window constraints imposed). System accidents of size `k` live on
+   > fixed coefficient-free varieties of expected dim `k − 1 − w` (BCH floor at dim 0); the
+   > single-relation ladder starts being open already at `k = 4`. The corrected statement of the
+   > wall: **system pieces are poly-counted while `k − 1 − w ≤ 1`; the [NOT FOUND] dim ≥ 2 wall
+   > is `k ≥ w + 3`.**
 
 **Emerging program shape:** if Experiment 4 finds accident sizes bounded (or slowly growing),
 (R★) factors into (i) per-size accident counts = Target A at small fixed dimension (sharp,

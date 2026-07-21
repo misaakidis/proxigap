@@ -339,17 +339,251 @@ blocks. Two consequences:
   on. The factoring survives in corrected form (§4.2.4): (i) count **minimal** accidents at
   the BCH floor, (ii) the combination layer is provably harmless at the endpoint.
 
-**Proposed cheap decisive measurement** (for the measurement agent — not run here, not on
-any dead-end list): take the recorded sporadic pairs at `n = 64, m = 6` (both the density
-population and the `p = 7937` outlier — after its independent verification, HANDOFF §7.5),
-and for each collision `δ` (support ≤ 12) test all `2^{|supp δ|}` sub-configurations for
-mod-`p` system-vanishing. Output: the irreducibility profile (are sporadics irreducible of
-size `Θ(m)`, or combinations of a small dictionary?), and, per fibre of size `> 2`, whether
-its elements differ by shared/overlapping accidents. If sporadics are typically irreducible
-with support growing like `2m`, consequence (b)'s factoring dies and the framing loses its
-only lever on `m`-uniformity; if they decompose, item (b) becomes the sharpest open
-sub-question in the corpus. Standard cautions: full prime band including `p_min`; `w`
-convention recorded explicitly; not `w = 2`.
+**Proposed cheap decisive measurement — Experiment 4** (for the measurement agent — not run
+here, not on any dead-end list): take the recorded sporadic pairs at `n = 64, m = 6` (both
+the density population and the `p = 7937` outlier — after its independent verification,
+HANDOFF §7.5), and for each collision `δ` (support ≤ 12) test all `2^{|supp δ|}`
+sub-configurations for mod-`p` system-vanishing. Output: the irreducibility profile, the
+**size and depth `Q` (ratio-order lcm) of each minimal piece** (`sweep32_consequences.md`
+§1), and, per fibre of size `> 2`, whether elements differ by shared/overlapping accidents.
+Note (from §4.2 below): pieces have support `≥ w+1` [DERIV], so at `m = 6, w = 5` a
+collision splits into at most two pieces — the test is binary there and gains resolution
+at larger `m`. Standard cautions: full prime band including `p_min`; `w` convention
+recorded explicitly; not `w = 2`.
+
+> **⚠ OUTCOME (same day, `sieber_richter_measurements.md` Exp 4 + 4a) [MEASURED]:** run.
+> Collisions are **whole-irreducible in 99.4–100%** of every all-`z` cell; accident size is
+> `Θ(m)` (tracks `|MΔM'|`), depth `Q = n` (maximal) nearly always; disjoint packing `t ≤ 2`
+> everywhere; frontier statistic `r = ln p/(φ(Q) ln k) ≤ 0.27` over ~25,000 accidents. **The
+> bounded-dictionary hope is dead by measurement; the composition layer (§4.2.4) survives
+> as a theorem but its dictionary is not small at small `p`.** Additionally [MEASURED]: the
+> gas itself is a small-prime phenomenon — block-free collisions vanish identically above a
+> modest prime threshold in every measured cell — which is the phenomenon the height
+> mechanism (`heights_and_the_window.md`, incl. the audited §§7–8) explains from first
+> principles and turns into a `(γ, p)`-phase theorem candidate.
+
+### 4.2 The accident calculus: BCH floor, depth, and the composition bound
+
+*Integrates the depth inequality (`sweep32_consequences.md` §1) and corrects the two-factor
+model. Object language: a **piece** = minimal mod-`𝔭` system-vanishing configuration
+(`θ : μ_n → ℤ`, all `w` window syndromes `≡ 0 mod 𝔭`, no proper sub-configuration
+system-vanishing); a **single-relation accident** = one syndrome only. These are different
+objects and the depth inequality treats them very differently.*
+
+**(1) [DERIV] The BCH floor: bounded-size pieces do not exist.** If `θ` has support size
+`t ≤ w` and `Σ_i θ(x_i) x_i^j ≡ 0 (mod p)` for `j = 1..t`, the matrix `(x_i^j)` is
+`diag(x_i) × Vandermonde`, invertible over `𝔽_p` (the `x_i ∈ μ_n` are distinct, nonzero —
+`μ_n` injects into `𝔽_p^×`). So `θ = 0`. **Every piece has support `≥ w + 1 = γn + 1`.**
+(Sub-configuration version of the corpus's distance bound in (R4).) Consequences:
+- The "(bounded size × depth)" two-factor model **dissolves at the size axis**: there is no
+  bounded-size sector for full-window accidents; "size `= O(1)`" is possible only when the
+  *window* is short — the `m`-small regime `w = m − 1`, where pieces of size `≥ m` exist
+  and are exactly the `N_sp` objects.
+- At the floor, `k ≥ w+1 ≈ γn` makes the depth inequality nearly vacuous:
+  `φ(Q*) ≥ log p / log k ≈ 2` at `p ≈ n²` — constant depth-forcing only. **Depth-forcing
+  has teeth exactly where the window is short** (single relations; `m`-small), not at the
+  challenge window.
+- `k = 2` accidents never exist at any window (reduction `μ_n → 𝔽_p` is injective, so a
+  2-term mod-`𝔭` relation is a char-0 relation). Hence all single-relation accidents have
+  `k ≥ 3`.
+
+**(2) [DERIV] Depth vs blocks — the exact relation.** Depth `Q` = lcm of ratio orders =
+`n/2^s`, `2^s = gcd(n, {e_i − e_1})`. Blocks are residue classes mod `B` in exponents. So
+`Q | d₀ ⟺ the support lies inside a single block` (differences divisible by `B ⟺ n/Q ∈ Bℤ`).
+The two parameters are otherwise independent axes: `Q` measures the 2-adic spread of one
+accident's support; `d₀` is the completeness scale for char-0 vanishing; block-freeness of
+`M` (no *full* coset) does not constrain the depth of small-support sub-configurations.
+Three sharp interaction facts:
+- A `±`constant-sign full block, viewed as a piece, has depth exactly `d₀`.
+- A single-block piece (`Q | d₀`) has support `≥ w+1 > d₀/2`: **it occupies more than half
+  of its block** — the "defected condensate" shape. Rescaled by the block map it is a
+  full-window accident inside `μ_{d₀}` — a group of size `< 2w` — which makes the
+  single-block sector **exhaustively searchable at small `d₀`** (see verdict below).
+- **Valuation-class aliveness [DERIV]:** for `θ` with ℤ coefficients, the char-0 syndrome
+  `S_j(θ)` vanishes for ONE `j` with `v₂(j) = s` iff `Φ_{n/2^s} | f_θ` iff it vanishes for
+  ALL such `j ≤ w` (§1.1 logic). So the char-0-alive window indices form a union of 2-adic
+  valuation classes, the depth inequality applies per alive class with
+  `Q_s = Q / gcd(Q, 2^s)`, and its binding form uses the deepest alive class. Dead classes
+  are cyclotomic divisibilities: as `p` grows past `k^{φ(Q_s)}` class by class, accidents
+  are forced to accumulate the divisibilities `Φ_{n/2^s} | f_θ` **bottom-up toward the full
+  block product** — increasing `p` freezes accidents toward char-0 structure one valuation
+  class at a time, with total kill (`Λ = Λ₀`, no accidents of coefficient mass `≤ k`) at
+  `p > k^{φ(n)}`. (Related in spirit to `accident_valuation_profiles.md` — not read here;
+  reconcile terminology when merging.)
+
+**(3) [DERIV] What depth-forcing does to the candidate pool: almost nothing at the
+challenge window, a lot in the `m`-small regime.** Supports of size `k` and depth `≤ Q`
+number `≤ (n/Q)·C(Q, k)` — for `k = O(1)` and `Q_min = Θ(log p)` the excluded shallow
+sliver is `≈ n·(log p)^k / k!`, negligible against the `Θ(n^k)` pool: depth-forcing prunes
+only the most structured (near-subgroup) candidates. At the challenge window, `k ≥ w+1`
+and the forcing is `Q* ≥ 4` — no pruning at all. Its real quantitative content for genuine
+pieces is the norm ledger: `𝔭 | S_j` for every alive `j`, with the per-class norm bound —
+useful as a *search filter* in the `m`-small regime (at `m = 6, p = 7937, k ≤ 12`:
+`Q* ≥ 8`, consistent with the sweep's check).
+
+**(4) [DERIV] The composition bound — the combination layer is provably harmless.** Every
+mod-`𝔭` collision decomposes (canonically, e.g. lexicographically) into support-disjoint
+pieces; each piece has support `≥ w+1`, so at most `T = n/(w+1) < 1/γ` pieces fit. Let
+`D_M` = #{pieces `θ` anchored at `M`: `θ⁻ ⊆ M`, `θ⁺ ∩ M = ∅`}. The map
+(fibre element `M'`) `↦` (piece set of `1_{M'} − 1_M`) is injective, so
+```
+    Λ_fibre(M)  ≤  Σ_{t ≤ 1/γ} C(D_M, t)  ≤  (1 + D_M)^{1/γ} .
+```
+This supersedes §4.1(a): the disjoint-toggling lower-bound mechanism caps at `2^{1/γ} ≈ n`
+at the endpoint unconditionally, and the entire fibre problem compresses onto `D_M`. Two
+further reductions make `D_M` clean:
+- **`D_M` is `z`-free and coefficient-free.** Pieces are difference objects: no fibre value
+  `z` appears. A piece of support `k` and sign pattern `ε ∈ {±1}^k` is a `μ_n`-point of the
+  FIXED variety `V_{k,ε,w} = {Σ_i ε_i x_i^j = 0, j = 1..w} ⊆ 𝔾_m^{k−1}` (after rotation
+  normalization). So `D_M ≤ D_total = Σ_{k,ε} #minimal(V_{k,ε,w} ∩ μ_n^{k−1})` — **pure
+  subgroup-grid point counting on fixed varieties**: the coefficient-uniformity demand that
+  blocked Target A is gone. What remains against it: `k` ranges up to `n` (dimension
+  `k−1−w` grows again) and `2^k` sign patterns.
+- **Anchoring** (`θ⁻ ⊆ M`) is the one constraint distinguishing `D_M` from `D_total`, and
+  the only place `m` enters. No current tool consumes it. For large pieces it is a strong
+  containment condition; consuming it is the identified missing idea for the large-piece
+  sector (see §4.4 verdict).
+
+### 4.3 Scaling-orbit rigidity (DZ) — verified, banked; the partial-orbit lever assessed
+
+*Dvornicich–Zannier, Arch. Math. 79 (2002) 104–108, read at source here
+(`refs/dvornicich2002.pdf`). Their (3): `Σ a_i ζ_i ≡ 0 (mod ℓ)` for a RATIONAL prime `ℓ`,
+in the ring of algebraic integers; normalized = `ζ_0 = 1` and no proper subsum `≡ 0 (mod
+ℓ)`. Theorem: `Q` squarefree and `Σ_{p|Q}(p−2) ≤ k−2` (Conway–Jones budget), where `k` = the
+number of TERMS (roots), coefficients arbitrary in `ℤ` (p. 106: `k` may be replaced by the
+number of terms with coefficient not divisible by `ℓ`). Intro pp. 104–105: the residue-field
+analogue is false (`1 + ξ − ξ^a = 0`, `Q = ℓ^b − 1` unbounded). All [VERIFIED at source].*
+
+**Lemma (scaling-orbit rigidity) [DERIV, banked].** Let `α = Σ_{i<k} a_i ζ^{n_i}`,
+`ζ = ζ_Q`, `Q | n = 2^v`, normalized (`n_0 = 0` by rotation; `gcd(Q, n_i) = 1` by choice of
+`Q` minimal), `a_i ∈ ℤ∖{0}`, and suppose `α` is `𝔭`-minimal (no proper subsum `≡ 0 mod 𝔭`).
+If **every** scaling `σ_c(α) = Σ a_i ζ^{c n_i}`, `c ∈ (ℤ/Q)^×`, is `≡ 0 (mod 𝔭)`, then:
+`σ_c(α) ≡ 0 (mod 𝔭) ⟺ α ≡ 0 (mod σ_c^{−1}𝔭)`, and complete splitting gives
+`α ≡ 0 (mod ∏_{𝔮|p} 𝔮) = (mod p)`; `𝔭`-minimality forces DZ-normalization (a subsum
+`≡ 0 mod p` would be `≡ 0 mod 𝔭`); DZ then gives `Q` squarefree, so `Q ≤ 2` for 2-power
+`n`, i.e. `α = a_0 − a_1` up to rotation: **either the relation is exact-antipodal
+(char 0), or its coefficient mass is `≥ p`.** For `±1`-coefficient accidents with
+`k ≤ n < p`: **exact.** No genuine signed accident is accidental on its full scaling
+orbit. (Explains the corpus's measured multiplier group `{1}` for sporadics.)
+
+**Quantitative orbit-count bound [DERIV, new inequality — Parseval-sharpened].** Let
+`C = {c ∈ (ℤ/Q)^× : σ_c(α) ≡ 0 mod 𝔭}` (the accidental scalings). The ideal `(α)` is
+divisible by `∏_{c∈C} σ_c^{−1}𝔭`, so `p^{|C|} ≤ |N_{ℚ(ζ_Q)/ℚ}(α)|`. Parseval over the full
+group `ℤ/Q` (distinct exponents): `Σ_{j∈ℤ/Q} |Σ_i a_i ζ^{j n_i}|² = Q·Σ a_i² = Qk` for
+`±1` coefficients; AM–GM over the `φ(Q) = Q/2` unit conjugates gives
+`|N(α)| ≤ (Qk/φ(Q))^{φ(Q)/2} = (2k)^{φ(Q)/2}`. Hence
+```
+    |C|  ≤  (φ(Q)/2) · log(2k) / log p ,       and at |C| = 1:   φ(Q) ≥ 2 log p / log(2k)
+```
+— the second is the depth inequality **sharpened by a factor ≈ 2** over the ℓ∞ form
+(`sweep32_consequences.md` §1), and the first interpolates continuously from rank 1
+(`|C| = 1`, depth inequality) to rank `φ(Q)` (`|C| = φ(Q)` forces `p ≤ √(2k)`,
+impossible — the quantitative shadow of the DZ endpoint, recovered without DZ; DZ adds the
+structural `Q ≤ 2` classification at that endpoint).
+
+**The partial-orbit / fixed-field lever: assessed NEGATIVE [DERIV].** The hoped-for
+strengthening (trace/norm to the fixed field `K_H` of a subgroup `H ≤ (ℤ/Q)^×` of
+accidental scalings, yielding intermediate-rank inequalities beyond the orbit count) does
+not materialise, for a threshold-coincidence reason: (i) the relative-norm route reproduces
+exactly `p^{|H|} ≤ |N(α)|` — norms are multiplicative, fixed fields give nothing new;
+(ii) the trace route (`Tr_{L/K_H}(α) ≡ 0 mod 𝔭_K`, conjugates bounded by `|H|k`) forces the
+**exact char-0 Gaussian-period relation** `Σ_i a_i η_H(n_i) = 0` — a genuine structural
+conclusion — but only when `p > (|H|k)^{φ(Q)/|H|}`, i.e. `|H| ≳ φ(Q)·log(k|H|)/log p`,
+while the orbit-count bound already forbids `|H| > (φ(Q)/2)·log(2k)/log p`. The trace
+threshold sits strictly above the norm ceiling (`2 log(k|H|) > log 2k` for `|H| ≥ 2`):
+**whenever the trace argument would fire, the hypothesis is already impossible.** The
+interpolation the coordinator asked for exists, and it is exactly the orbit-count
+inequality — nothing stronger hides in the fixed fields. Value retained: the orbit bound is
+a genuine new unconditional constraint on **scaling-correlated accident families** (the
+Sieber–Richter-type object `THE_ROOT.md` §4.2 asked for), and at saturation
+(`|C| ≈ (φ(Q)/2) log_p 2k`) the Parseval profile is forced near-flat — a hunting
+signature. It bounds family sizes, not the number of distinct orbits, so it does not by
+itself touch `m`-uniformity or filter condition 3.
+
+### 4.4 The accident-size ladder, corrected, and the honest assembled model
+
+**⚠ Correction to `sweep32_consequences.md` §2 corollary 2 (ladder conflation).** There are
+TWO ladders and the drafted corollary merges them:
+- **Single-relation ladder** (one syndrome): size-`k` accident = point on a fixed
+  `(k−2)`-dim grid variety. `k = 3`: `1 + x = y` — the García–Voloch/CZ curve, `O(n^{2/3})`
+  [rank correct]. **`k = 4` is a 2-dim surface (`1+x₂+x₃ = y` or `1+x₂ = y₁+y₂`) — the
+  dim ≥ 2 [NOT FOUND] wall, OPEN.** It is *not* the corpus's closed conic.
+- **System ladder** (window `w`): size-`k` piece = `μ_n`-point of `V_{k,ε,w}`, every
+  component of dim `≥ k−1−w` [THM, Krull], expected dim `= k−1−w`. The BCH floor `k = w+1`
+  sits at expected dim 0; `k = w+2` at curves; `k = w+3` at the dim-2 wall. **The corpus's
+  closed `m = 4` conic is the `(m,w) = (4,3)` instance of the SYSTEM ladder** (after the
+  corpus's symmetric-function reduction), not the `k = 4` rung of the single-relation one.
+The correct headline: **the Target A hierarchy re-enters at the BCH floor, re-indexed by
+`k − (w+1)`** — floor pieces are expected-dim-0, floor+1 pieces are curves (in a
+high-dimensional grid `μ_n^{w+1}`, so the plane-curve technology of GV/CZ/KSV applies only
+через a finite plane projection — checkable, not automatic), floor+2 hits the recorded wall.
+
+**The assembled model (task 2), honest version.** With the BCH floor there is no
+`(bounded k) × (depth) × (disjointness)` count; the correct assembly is:
+```
+    Λ_fibre ≤ (1 + D_M)^{1/γ},   D_M ≤ D_total = Σ_{k ≥ w+1} Σ_ε #minimal(V_{k,ε,w} ∩ μ_n^{k−1})
+```
+with the `k`-sum's low rungs (floor, floor+1) plausibly boundable by existing or near-
+existing grid technology and everything from floor+3 up open (dim ≥ 2), plus `2^k` sign
+patterns making the large-`k` tail combinatorially explosive unless minimality or anchoring
+is consumed there. **The identified missing constraints, in order of promise: (i) a
+piece-size cap or decay (does minimality bound `k` near the floor? — Experiment 4 measures
+exactly this); (ii) anchoring (`θ⁻ ⊆ M`) for the large-`k` tail; (iii) a finite plane
+projection for the floor+1 curve.**
+
+> **⚠ OUTCOME [MEASURED, same day]:** (i) is answered NO — minimal pieces have size `Θ(m)`
+> at the measured (small-`p`) cells; the dictionary route is dead where the gas lives. The
+> composition bound stands as an inequality; its role shrinks to bounding the (measured
+> `t ≤ 2`) combination layer. The live route for the gas is now the height mechanism
+> (`heights_and_the_window.md` §§7–8): above a `p`-threshold polynomial in `n` at constant
+> `γ`, the recursion there forces `f_D` block-constant and the block-free stratum is
+> `E_w`-injective — `m`-uniformly. The open front is the exponent race (`n^{2/γ}` needed vs
+> deployed `p ≈ n^{2..4}`), not the dictionary.
+
+**The quasipoly question (task 2 verdict).** The exponent in the composition bound is
+`1/γ`, so:
+- **At constant `γ` — the entire deployed/open window `(0.032, 0.207)` — `D ≤ poly(n)`
+  gives `Λ ≤ poly(n)^{O(1)}`: POLY.** The prize budget `Λ_max ≤ ε*·q` (`q ≈ n²`,
+  `CHALLENGES_IN_IT_TERMS.md` §4) is served iff `D_M ≲ (ε*q)^{γ}` — e.g. at `γ = 1/8`,
+  `D_M ≤ (ε*q)^{1/8}`: a small-poly dictionary suffices.
+- **At the `γ ≍ 1/log n` endpoint, `D ≤ poly(n)` gives only `n^{O(log n)}` — quasipoly,
+  which exceeds `ε*·q` asymptotically and concretely** (`n^{log n} = 2^{400}` at
+  `n = 2^{20}` vs a budget of order `2^{60}`). So **no, (R★) should not be reconsidered as
+  quasipoly-truth**: quasipoly does not serve the challenge as posed.
+- Strategic inversion worth recording: monotonicity collapses the proof burden to the
+  endpoint, but the composition bound is `γ`-sensitive and strongest at constant `γ`. **If
+  the dictionary route is pursued, attack the deployed window directly and do NOT route
+  through the endpoint** — the first candidate mechanism in the corpus whose natural
+  domain is the constant-`γ` strip `(0.125, 0.207)` that CORRECTION 18 opened (there
+  `1/γ ≤ 8` and Johnson is the only competitor). Its filter-3 test is then concrete:
+  beat Johnson at `B = 4` ⟺ `D_M = O(n^{c})` for small `c` on that strip.
+
+### 4.5 Lam–Leung finite fields, read at source (`refs/9605216.pdf`)
+
+All [VERIFIED at source] here; 15 pp. Their `m` = our `n` (root order), their `n` = weight.
+- **(a) The split-relevant result, Thm 3.1** (`m₀ := gcd(p−1, m) ≥ 3`, their
+  `d₀ := (p−1)/m₀` — a NOTATION CLASH with our `d₀`, do not conflate): every weight
+  `≥ (p−1)/m₀ + 1` is realized: `[d₀+1, ∞) ⊆ W_p(m₀) ⊆ W_p(m)`. Proof = Cauchy–Davenport
+  on `t∗H`, `H = μ_{m₀} ⊆ 𝔽_p`, upgraded by the multiplicative-stabilizer trick
+  (`(t+1)∗H∖{0}` is `H`-invariant, so its size is a multiple of `m₀`). For our fully split
+  `μ_n ⊂ 𝔽_p`, `p ≈ n²`: existence of vanishing sums at every weight `≳ n` — i.e. at and
+  above the top of the multiplicity-free range. **Existence only, multiplicities allowed,
+  single relation (`j = 1`), no census**: nothing that counts configurations, nothing
+  about a window. Their guiding frame (§1) is diagonal forms `x_1^d + ⋯ + x_t^d = 0`,
+  `d = (p−1)/m`, i.e. the Gauss/Jacobi-sum world our degree/capacity dichotomy already
+  closed.
+- **(b) Split examples vs the depth inequality: consistent and nearly sharp.** Ex 2.1:
+  `1 + 1 + 9 ≡ 0` in `𝔽_11`, i.e. `α = 2 + ζ_5`, `k = 3`, `N(α) = Φ_5(−2) = 11 = p`
+  exactly. Ex 2.4: `25 + 6·1 ≡ 0` in `𝔽_31`, i.e. `α = 6 + ζ_3`, `k = 7`,
+  `N(α) = 31 = p` exactly. Both are **exact norm-captures** (`N(α) = p`), the boundary
+  case of `p ≤ k^{φ(Q)}` — model accidents for the hunt: search primes with many
+  small-`ℓ¹` cyclotomic elements of norm exactly `p·unit`.
+- **(c) Nothing constrains multiplicity-free / signed accidents.** Their minimal-sum
+  classification (Rem 2.7: minimal sums are `p·1 = 0` and `1 + α + ⋯ + α^{ℓ−1} = 0` up to
+  rotation) holds ONLY when `Φ_m` is irreducible mod `p` — maximal Frobenius, the opposite
+  of our split case — and their split counterexamples (2.1, 2.4) use multiplicities
+  essentially. The signed, multiplicity-free, windowed object is untouched. [NOT FOUND]
+  stands for our regime, now confirmed at source rather than via the sweep.
 
 ---
 
@@ -476,3 +710,4 @@ any hit (would be gold); NOT-FOUND expected and fine.
 | 3. missing theorem | (R★-ESS), §3.1: mod-p count of coset-free solutions of the power-sum system on `μ_n`, uniform in `z` and `m`. = Target A weakened to the nondegenerate locus per fixed `m`, strengthened by `m`-uniformity globally; usable delta = the consumable hypothesis. Externally calibrated by sweep #31 (§3.4): char-0 side = Evertse `(k+1)^{3(k+1)²}` (we replace it by 0); char-p side vacuous over `𝔽_p` via the G-trivial clause [DERIV]; the split poly-counting question is **unposed, not refuted** |
 | 4. char-0 answer | **Zero, uniformly in `m`** [DERIV]; (R★) is purely mod-p accidents, so Evertse's exponential-in-`k` bound is not an inherited obstacle; accidents per configuration confined to poly(n) primes, the open part is per-prime allocation; new necessary condition: ≤ `O(log n)` disjoint compatible irreducible accidents per `M` (§4.1a), plus a cheap decisive irreducibility measurement (§4.1) |
 | 5. filter | Fails condition 3 today (no inequality supplied); passes 1–2 vacuously/structurally. Value = §2 scope finding + §4.1 decomposition + external prediction confirmed at theorem level by sweep #31 (G-trivial clause ⟺ trivial Frobenius ⟺ THE_ROOT). Three of six draft questions answered by the sweep; four refined questions remain (§5.1, Q1′–Q4), aimed at the certified-unposed gap: quantitative isotrivial/split counting |
+| **end-of-day revision** | **The fifth source of inequality is HEIGHT THEORY** (archimedean size vs `𝔭`-adic divisibility), now held in three independent slicings: per-configuration prime count (§4), Galois-orbit count with the negative fixed-field verdict (§4.3), and the frequency-side window dichotomy + audited flip recursion (`heights_and_the_window.md` §§1, 7–8) — the last yielding a theorem candidate: `Λ_max = Λ₀` and block-free `E_w`-injectivity for `p > 16^{1/γ}n^{2/γ}`, uniform in `m`, unconditional, pending one independent re-audit and the §8.4 kill-tests. Measurements (`sieber_richter_measurements.md`) independently show the gas is a small-prime phenomenon — the same phase picture from the empirical side. The naming journey (ESS → nondegeneracy → accidents → heights) ends at a mechanism that consumes NEITHER block-freeness NOR minimality: it consumes char-0 cyclotomic irreducibility + coefficient boundedness, which the rank collapse never touched |

@@ -218,8 +218,28 @@ the accident support)` per accident (orchestrator addendum).
 (k = |S|+|S′|), i.e. bounded-size accidents must be 2-adically deep. Frontier statistic
 `r = ln p / (φ(Q) ln k)` (prediction r ≤ 1; r ≈ 1 = near-extremal/structured).
 
-**[MEASURED]** (500 pairs/cell across the same settings + n=64 z=0 + m=16 z=0):
-PENDING_DEPTH_RESULTS
+**[MEASURED]** (40 cells: n=32 all-z w=3 m∈{6,8} and w=5 m=8 full bands; n=32 z=0 m=16 at
+p=97,193; n=64 m=6 z=0 at 13 primes incl. 7937; 500 pairs/cell; `sr_depth.json`):
+
+- **Every accident sits at (near-)maximal depth**: Q = n in ~all cases (n=32: Q=32 for 100% of
+  ~15,000 accidents measured; n=64: Q=64 for 93–100%, the remainder Q=32 — support inside one
+  parity class, i.e. the μ_{n/2} subgrid — appearing only at w=2 and small k).
+- **The frontier is never approached**: global r_max = 0.270 (n=64, p=7937 — its unusually
+  small k=4 accidents at full depth Q=64), typical r ≈ 0.10–0.19; **0 of ~25,000 accidents
+  exceed r = 0.8, none violate r ≤ 1**. The prediction `p ≤ k^{φ(Q)}` holds with 4–10× slack
+  in the exponent everywhere.
+- Contrapositive check: shallow accidents that WOULD violate the bound (e.g. k=4 with Q ≤ 8 at
+  p = 7937, needing `p ≤ 4^{φ(8)} = 256`) are indeed absent — the small accidents that exist
+  are exactly the maximally deep ones.
+- **Depth correlates with block spread**: at n=64, w=2 the Q=64 accidents touch 5–6 blocks
+  (mode) while the rare Q=32 accidents touch 3 — shallower = more block-concentrated,
+  consistent with "structure lives at low depth", but even those sit far inside the bound.
+
+> **Verdict (4a): accidents are 2-adically deep and norm-generic.** The accident-depth
+> inequality is respected with large slack; nothing sits near the extremal frontier, so the
+> measured gas gives no sign of the norm-extremal structured accidents that a depth-based
+> classification would need to rule out separately. Together with the Θ(m) size profile:
+> the gas is deep, big, and structureless — in the 2-adic direction too.
 
 ---
 
@@ -260,5 +280,65 @@ impossible since `x + y ≡ x² + y² ≡ 0 (mod p)` has no solution on μ_n for
 4. **Exp 4 (irreducibility): accidents are whole-irreducible with size Θ(m)** (99.4–100% in
    every all-z cell; z=0: 89–99.5%); t ≤ 2 always. The ess §4.1(b) factoring (bounded accidents
    × log-disjointness) is dead on arrival; §4.1(a)'s necessary condition is comfortably
-   satisfied. Depth addendum: PENDING_DEPTH_SUMMARY
+   satisfied. Depth addendum: all accidents at (near-)maximal 2-adic depth Q ≈ n; frontier
+   statistic r = ln p / (φ(Q) ln k) ≤ 0.27 across ~25,000 accidents, 40 cells (prediction
+   r ≤ 1) — the sweep32 accident-depth inequality holds with 4–10× exponent slack; no
+   norm-extremal accidents exist in the measured range.
 5. **p=7937 verified** (w=2 only, N_sp = 3 orbit units, 26-prime band recorded).
+
+---
+
+## 7. Kill-tests for the large-p rigidity theorem candidate (`heights_and_the_window.md` §8.4)
+
+*Added on orchestrator instruction, after Exps 1–4. Script:
+`experiments/rigidity_killtests.py`; raw JSON `rigidity_killtests.json` (scratchpad). Corrected
+thresholds per §7(c1); the tested structure is antipodal SYMMETRY `f_D(e+n/2) = +f_D(e)` per
+§7(c2). A parallel re-audit agent owns `experiments/rung_descent_check.py`; no file overlap.*
+
+**Verdicts: TEST 1 SURVIVES, TEST 2 SURVIVES, TEST 3 SURVIVES — with an explicit power
+caveat (below).** No counterexample exists; the `counterexamples` list in the JSON is empty
+above threshold.
+
+**TEST 1 (flat threshold, n=16, w=4, γ=1/4).** [MEASURED, exhaustive] m ∈ {4,6,8} (m=6,8 added
+for power; thresholds 20.0 / 22.3 / 24.0 bits at k ≤ 2m), 15 primes ≡ 1 mod 16: continuity band
+[17, 97, 113, 193, 241, 257, 337, 353] plus flat band [65537, 131249, 262193, 2097169, 4194353,
+16777441, 67108913] (2^16–2^26). Every same-fibre pair of every fibre checked for symmetry.
+Above threshold: 8 rows, **2 pairs total, both symmetric AND coset-structured** — they are the
+deterministic m=8 block exchange {even exponents} ↔ {odd exponents} (the Λ₀ = C(2,1) = 2
+class), present at every prime from 97 to 2^50. **0 violations above threshold.**
+
+**TEST 2 (recursive threshold, same cell).** [MEASURED, exhaustive] Primes 2199023255617
+(2^41), 35184372088961 (2^45), 1125899906842769 (2^50); recursive thresholds 40.0 / 44.7 / 48.0
+bits at m = 4/6/8. Above threshold (6 rows): m=4, m=6 fibres are **all singletons** (0 pairs —
+as §8 predicts, since coset-constant nonzero `f_D` is impossible at m < d₀ = 8); at m=8, p=2^50
+exactly ONE collision pair exists and it is the block exchange, coset-constant as required.
+**0 non-coset pairs above threshold.**
+
+**TEST 3 (n=32, w=8, γ=1/4, m=6).** [MEASURED, exhaustive over all C(32,6) = 906192 subsets]
+p = 131297 (17.0 bits, below thr 22.3) and p = 16777441 (24.0 bits, above): **0 collision pairs
+at either prime** (syndromes are 8-tuples; annealed expectation 5e-30 / 7e-47).
+
+**Continuity table (§8.4 test 3) — violation rate vs p, n=16, w=4** (the only rows in any cell
+where accidental collisions exist at all):
+
+| p | bits | m=6 pairs (asym) | m=8 pairs (asym) |
+|---|---|---|---|
+| 17 (=p_min=n+1 ⚠) | 4.1 | 40 (40 = 100%) | 241 (240; the 1 symmetric = block exchange) |
+| 97 … 2^50 | 6.6–50 | 0 | 1 (block exchange only, 0 asym) |
+
+So below threshold the permitted violations are real and in fact **dominant** at p=17 — and the
+entire accidental-collision phenomenon at this cell dies by p = 97, i.e. **the truth outruns
+the flat threshold (2^20) by a factor ≈ 2^13 in p** at this cell, matching §8.2's "truth far
+stronger than the theorem" reading. Also note m=4, p=17: annealed expectation 19.8 pairs,
+measured 0 — a strong sub-annealed suppression at the degenerate corner (recorded, not
+interpreted).
+
+**Power caveat (must travel with "SURVIVES").** [DERIV] In the flat phase,
+`w·log₂p > 2n(1+½log₂k) ≥ log₂ C(n,m)² ≥ log₂(#pairs)`, so the annealed expected number of
+accidental collisions is < 1 for the entire ensemble — above threshold the only collisions that
+can exist at all are arithmetic conspiracies (which is exactly what the theorem excludes) or
+the deterministic coset exchanges (which it permits). The tests therefore have one-sided power:
+a REFUTED verdict would have been decisive; SURVIVES confirms the two deterministic predictions
+(singleton fibres at m < d₀, exactly the block-exchange class at m = 8, persisting to 2^50) and
+finds no conspiracy, but cannot distinguish the theorem from the (measured) stronger truth. The
+E_ann column is recorded per row in the JSON for exactly this reason.
