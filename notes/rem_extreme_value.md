@@ -3,7 +3,9 @@
 *2026-07-21. Test of the extreme-value / truncated-second-moment route to `Λ_max = poly(n)`.
 Script: `experiments/rem_correlation.py`. All fibre tables are EXACT (integer DP, validated
 cell-by-cell against brute-force enumeration); nothing below is sampled or estimated unless
-labelled so. `w = 2` throughout; `n ∈ {16, 32}`, `p ∈ {17, 97, 193}`.*
+labelled so. `w = 2` throughout. §§1–6: `n ∈ {16, 32}`, `p ∈ {17, 97, 193}` (15 cases).
+§§7–9 (Jobs A, B, added 2026-07-21): `n ∈ {16, 32, 64}`, `p ∈ {17, 97, 193, 257, 449, 577}`,
+`m ∈ {4, 8, 12, 16}` (44 cases).*
 
 ---
 
@@ -23,9 +25,11 @@ labelled so. `w = 2` throughout; `n ∈ {16, 32}`, `p ∈ {17, 97, 193}`.*
      summing to `≈ −1` (a row-sum constraint).
   Neither is a genuine long-range *field* correlation; both are rigid finite-group facts.
 
-- **The generic maximum sits at `3.0 – 4.4 σ` in every single case** — precisely the
-  independent-extreme-value band for `p^w/n ≈ 300–1200` effective cells (`√(2 ln 294) = 3.37`,
-  `√(2 ln 1164) = 3.76`). **The generic part of the landscape is confirmed independent-EV.**
+- **The generic maximum sits at `3.0 – 4.4 σ` in all 15 cases of §§1–6** — the independent-EV band
+  for `p^w/n ≈ 300–1200` effective cells (`√(2 ln 294) = 3.37`, `√(2 ln 1164) = 3.76`).
+  **⚠ Superseded by §8.2:** over the wider 44-case sweep the range widens to `1.47 – 11.90 σ` and
+  `σ_gen/√(2 ln N_orb)` runs `0.62 – 2.92`. The independent-EV picture is a good *description* here
+  but **is not uniform**, and the stronger reading of this bullet does not survive.
 
 - **JOB 2 — truncation is NOT circular, but it does not help.** The tail carries only
   `10⁻⁵ … 10⁻³` of the full second moment `Σ_z G(z)²`, so the truncated object is genuinely
@@ -51,6 +55,25 @@ labelled so. `w = 2` throughout; `n ∈ {16, 32}`, `p ∈ {17, 97, 193}`.*
   It also *corrects* `gas_large_s.md`: the Poisson-EV *level* is right to ~10 %, but the Poisson tail
   *probability* at that level is wrong by `10⁴`, so the heuristic cannot be converted to a union bound
   as it stands.
+
+### Added 2026-07-21 — Jobs A and B
+
+- **JOB A — the fixed point is SOLVED algebraically.** `G(0,0)` equals the char-0 count
+  `C(n/4, m/4)` **exactly** whenever that term dominates (**17 of 17 such cases**), and
+  `G(0)/max(A, C(n/4,m/4)) ∈ [0.635, 2.990]` over **44 exact cases** to `n = 64`. The term is
+  `C(n/d₀, m/d₀)` with `d₀ = 4` = least power of 2 exceeding `w = 2` — **the same binomial as `Λ₀`**
+  in `lambda0_growth.md`. So the fixed point obeys the corpus's own `max(A, Λ₀)` law and is *not* a
+  separate threat. The raw ratio `G(0)/A` is **not** bounded (it reaches `145`), but only because
+  `A → 0` there; `max(A, Λ₀)` is the correct denominator.
+- **`z=(0,0)` is the UNIQUE anomalous fibre.** A stabiliser computation classifies the short orbits
+  completely: only `{(0,0)}` and the punctured line `e₁=0` (orbits of size `n/2`). The line's max is
+  *below* the generic max in **42 of 44** cases; the 2 exceptions are `3` vs `2` at `A = 0.19`
+  (integer granularity). **The proof shape closes on the generic part alone.**
+- **JOB B — the two-part bound holds numerically; the tail estimate that would prove it does not.**
+  Both parts obey the *same* law: `Λ_max^gen ≤ 1.876·max(A, Λ₀)` and `G(0) ≤ 2.990·max(A, Λ₀)`.
+  But the per-orbit tail the union bound needs is **not Poisson** (fails by up to `1.7e19` at the top)
+  and **not Gaussian with the true variance** (`σ_gen/√(2 ln N_orb)` ranges `0.62 – 2.92` — no uniform
+  constant). **That is the residue, and on the tail form the data is inconclusive.**
 
 ---
 
@@ -283,3 +306,231 @@ Two distinct failure modes, both real:
 - The `σ(0)` outlier size varies from `−3.0` to `+10.9` with no pattern identified over 15 cases.
   Whether `σ(0)` grows with `n` is **not determined by this data** and is the obvious next
   measurement.
+
+---
+
+# JOB A — pinning the fixed point `G(0)` (2026-07-21)
+
+## 7.1 The algebraic identity: `G(0)` is a char-0 coset count
+
+`z = (0,0)` means `e₁ = e₂ = 0`, equivalently (Newton, `p` odd) the power sums `p₁ = p₂ = 0`.
+
+**Lemma (char 0).** For `n = 2^v`, the number of `M ⊂ μ_n` with `|M| = m` and `p₁(M) = p₂(M) = 0`
+*identically* (not merely mod `p`) is
+```
+        #{p₁ = 0}      = C(n/2, m/2)      if 2 | m,  else 0
+        #{p₁ = p₂ = 0} = C(n/4, m/4)      if 4 | m,  else 0
+```
+*Proof sketch.* By Lam–Leung, a `0/1` vanishing sum of `n`-th roots of unity with `n` a prime power
+`2^v` is an `N`-combination of the length-2 relations `x + (−x)`; so `p₁(M) = 0` iff `M` is a union of
+antipodal pairs. The `n/2` antipodal pairs correspond bijectively to `μ_{n/2}` via `{x,−x} ↦ x²`, and
+for `M` the union of the pairs indexed by `S ⊂ μ_{n/2}` we get `p₂(M) = 2·Σ_{y∈S} y`. So
+`p₁ = p₂ = 0` iff additionally `S` has vanishing sum in `μ_{n/2} = μ_{2^{v−1}}` — the *same problem one
+level down* — giving `C(n/4, m/4)` by a second application. ∎
+
+**Verified by brute force**, independently of the DP, by explicit cyclotomic reduction (count vector
+mod `x^{n/2}+1`) over *all* `m` for `n = 8` and `n = 16`: both closed forms match exactly in all 26
+cases.
+
+**Identification.** `C(n/4, m/4) = C(n/d₀, m/d₀)` with `d₀ = 4` = the least power of 2 exceeding
+`w = 2`. This is **literally the `Λ₀` binomial** of `lambda0_growth.md` §1. The fixed-point count and
+the char-0 collision count are the same coset combinatorics. Write `Λ₀ := C(n/4, m/4)` below.
+
+## 7.2 The measurement: `G(0)` obeys `max(A, Λ₀)`
+
+Exact DP, 44 cases, `n ∈ {16,32,64}`, `p ∈ {17,97,193,257,449,577}`, `m ∈ {4,8,12,16}`. Every run
+asserts `Σ G = C(n,m)` exactly, which also certifies no `int64` overflow.
+
+**(a) `G(0)/A` is NOT bounded** — it ranges `0.635 … 145.2` and grows without limit as `A → 0`.
+Reporting it was the wrong normalisation: when `A → 0`, `G(0)` does not go to 0, it goes to `Λ₀`.
+
+**(b) `G(0) = Λ₀` EXACTLY whenever `Λ₀ ≥ A`.** In **all 17** cases tested with `Λ₀ ≥ A`, the DP gives
+`G(0,0) = C(n/4, m/4)` **on the nose** — the mod-`p` fibre contains *no* accidental solutions at all:
+
+| n | p | m | A | `Λ₀ = C(n/4,m/4)` | `G(0,0)` | equal? |
+|---|---|---|---|---|---|---|
+| 16 |  97 | 4 | 0.193 | 4 | 4 | ✓ |
+| 16 |  97 | 8 | 1.368 | 6 | 6 | ✓ |
+| 16 | 193 | 4 | 0.049 | 4 | 4 | ✓ |
+| 16 | 193 | 12 | 0.049 | 4 | 4 | ✓ |
+| 16 | 257 | 8 | 0.195 | 6 | 6 | ✓ |
+| 32 |  97 | 4 | 3.822 | 8 | 8 | ✓ |
+| 32 | 193 | 4 | 0.965 | 8 | 8 | ✓ |
+| 32 | 257 | 4 | 0.544 | 8 | 8 | ✓ |
+| 32 | 449 | 4 | 0.178 | 8 | 8 | ✓ |
+| 64 | 257 | 4 | 9.620 | 16 | 16 | ✓ |
+| 64 | 449 | 4 | 3.152 | 16 | 16 | ✓ |
+| 64 | 577 | 4 | 1.908 | 16 | 16 | ✓ |
+| … (17/17) | | | | | | ✓ |
+
+**This settles the deep-gap regime: the fixed point is a char-0 count, computed in closed form, with
+no probabilistic content whatsoever.** And `C(n/4,m/4)` at constant gap is `O(1)` by
+`lambda0_growth.md`.
+
+**(c) `G(0)/max(A, Λ₀)` over all 44 cases: `[0.635, 2.990]`.** Extremes:
+
+| n | p | m | A | `Λ₀` | `G(0,0)` | `G(0)/max(A,Λ₀)` |
+|---|---|---|---|---|---|---|
+| 32 | 449 |  8 | 52.17 | 28 | 156 | **2.990**  ← worst, at the crossover `A ≈ Λ₀` |
+| 32 | 257 |  8 | 159.25 | 28 | 252 | 1.582 |
+| 32 | 449 | 12 | 1120.0 | 56 | 1464 | 1.307 |
+| 32 | 193 |  8 | 282.38 | 28 | 348 | 1.232 |
+| 16 |  17 |  8 | 44.53 | 6 | 54 | 1.213 |
+| 64 | 193 | 16 | 1.31e10 | 1820 | 1.31e10 | 1.0000 |
+| 16 |  17 |  4 | 6.298 | 4 | 4 | **0.635**  ← smallest |
+
+The worst cases sit at the **crossover** `A ≈ Λ₀`, exactly where `gas_large_s.md` located the hard
+regime. Away from it the ratio is `1.00` to 4 decimals in both directions.
+
+**(d) Growth in `n`: NOT DETERMINED.** The worst constant occurs at `n = 32`, not `n = 64`, so no
+growth is visible — but this is **not** evidence of boundedness, because the `A ≈ Λ₀` crossover is
+only sampled at three points (`m = 4`, `n = 16,32,64`, giving `1.27, 1.25, 1.88`). Reaching the
+crossover at `n = 64, m = 8` needs `p ≈ 6070`, i.e. a `p² = 3.7e7` table (~2.6 GB) — beyond the memory
+budget. **The `n`-dependence of the constant is open.**
+
+## 7.3 Partial decomposition (honest: incomplete)
+
+Define `G_ap(n,p,m) := #{S ⊂ μ_{n/2} : |S| = m/2, Σ S ≡ 0 mod p}` — the antipodal-pair subsets
+(`p₁ = 0` in char 0) with `p₂ ≡ 0` mod `p`. Exactly computable by a 1-D DP; verified nesting
+`Λ₀ ≤ G_ap ≤ G(0,0)` in all cases.
+
+| n | p | m | A | `Λ₀` | `G_ap` | `G(0,0)` | `(G(0,0) − G_ap)/A` |
+|---|---|---|---|---|---|---|---|
+| 32 | 449 |  8 | 52.17 | 28 | 28 | 156 | **2.453** |
+| 32 | 257 |  8 | 159.25 | 28 | 28 | 252 | 1.407 |
+| 32 | 193 |  8 | 282.38 | 28 | 28 | 348 | 1.133 |
+| 32 |  97 |  8 | 1117.90 | 28 | 44 | 1260 | 1.088 |
+| 64 | 193 |  8 | 118826 | 120 | 248 | 119800 | 1.006 |
+| 64 | 257 | 12 | 4.97e7 | 560 | 3600 | 49720208 | 0.9999 |
+
+The residual `(G(0,0) − G_ap)/A → 1` for large `A`, as an unstructured remainder should. **But it
+reaches `2.45` at the crossover and I have no algebraic account of that excess.** The subsets with
+`p₁ ≡ 0 mod p` but `p₁ ≠ 0` in char 0 are not classified here. **Stated as open, not fitted.**
+
+## 7.4 Job A(3) — the other short orbits: `z=0` is the unique anomaly
+
+**Complete classification.** Stabiliser of `z = (e₁,e₂)` under `(e₁,e₂) ↦ (c e₁, c² e₂)`, `c ∈ μ_n`:
+
+| stratum | condition on `c` | stabiliser | orbit size | count |
+|---|---|---|---|---|
+| `e₁ ≠ 0` | `c e₁ = e₁ ⟹ c = 1` | trivial | `n` | `(p²−p)/n` orbits |
+| `e₁ = 0, e₂ ≠ 0` | `c² = 1 ⟹ c = ±1` | `{±1}` | `n/2` | `(p−1)/(n/2)` orbits |
+| `e₁ = e₂ = 0` | all `c` | `μ_n` | `1` | 1 orbit |
+
+So the short orbits are **exactly** the origin and the punctured line `e₁ = 0` — matching the measured
+orbit histograms of §3.2 (`p=97,n=32`: `{1:1, 16:6, 32:291}`) with no residue. This is a finite,
+complete check.
+
+**Result: the punctured line is NOT anomalous.** Over all 44 cases, `max_{line} G` exceeds
+`max_{bulk} G` in **2 cases only**, both `n=16, p=97, A=0.193`, where the values are `3` vs `2` —
+integer granularity at `A < 1`, not structure. Standardised heights are systematically *lower* on the
+line than in the bulk (`σ_line = 0.27 … 3.69` vs `σ_bulk = 1.47 … 11.90`, excluding the two `A<1`
+cases).
+
+**Verdict: `z = (0,0)` is the unique obstruction.** The proof shape of §5 survives intact.
+
+---
+
+# JOB B — attempting the two-part bound (2026-07-21)
+
+## 8.1 What the argument would be
+
+```
+   Λ_max  ≤  max( G(0) ,  Λ_max^gen )
+   Λ_max^gen := max over the (p^w − p)/n full-size orbits  (the line is dominated, §7.4)
+```
+- **Part 1 (`G(0)`) — controlled.** §7.2: `G(0) = Λ₀` exactly when `Λ₀ ≥ A`; otherwise
+  `G(0) ≤ 2.990·max(A, Λ₀)` over the tested range. `Λ₀ = C(n/4,m/4) = O(1)` at constant gap.
+- **Part 2 (`Λ_max^gen`) — needs a union bound.** Pick one representative per full-size orbit
+  (`N_orb = (p^w−p)/n` of them; §3.2 shows `G` is constant on orbits so representatives suffice, and
+  §3.1 shows the representatives are essentially uncorrelated). Then
+  ```
+       P( Λ_max^gen ≥ L )  ≤  N_orb · P( G(z) ≥ L )     for a GENERIC z, uniform over orbits
+  ```
+  and one needs `N_orb · P(G ≥ L) < 1` at the target `L = C·max(A, Λ₀)`.
+
+**The union bound therefore needs exactly one input: a tail estimate `P(G(z) ≥ L)` for a generic `z`,
+uniform over orbit representatives.** Everything else is now supplied.
+
+## 8.2 What the data supports — and does not
+
+**The conclusion form holds cleanly.** Over all 44 exact cases:
+```
+        Λ_max^gen  ≤  1.876 · max(A, Λ₀)          (max observed 1.876, at n=64, p=193, m=4)
+        G(0)       ≤  2.990 · max(A, Λ₀)          (max observed 2.990, at n=32, p=449, m=8)
+   so   Λ_max      ≤  2.990 · max(A, Λ₀)
+```
+
+**But no standard tail form reproduces it.**
+
+*(i) Poisson tail — fails, badly.* Comparing the empirical bulk tail against `N_bulk·P(Pois(A) ≥ L)`:
+
+| n | p | m | A | `L` | empirical | Poisson model | ratio |
+|---|---|---|---|---|---|---|---|
+| 64 | 577 |  8 | 13294.6 | 14460 = `Λ^gen` | 64 | `3.7e−18` | **1.7e+19** |
+| 64 | 449 | 12 | 1.63e7 | 16315729 | 64 | `5.4e−05` | **1.2e+06** |
+| 32 | 449 |  8 | 52.17 | 97 | 32 | `3.8e−03` | **8.4e+03** |
+| 16 | 257 |  8 | 0.195 | 5 | 16 | `0.131` | 122 |
+| 64 | 257 | 16 | 7.40e9 | 7396455421 | 64 | `2.09e+04` | **0.0031** |
+| 32 | 193 | 12 | 6061.7 | 6192 | 32 | `1784` | 0.018 |
+
+Errors run from `3e−3` to `2e+19`, **in both directions**. A Poisson union bound would be unsound.
+
+*(ii) Gaussian tail with the true variance — also fails.* A union bound over `N_orb` sub-Gaussian
+cells would give `Λ^gen ≤ A + σ√(2 ln N_orb)`. Measured `σ_bulk / √(2 ln N_orb)`:
+
+| range | cases |
+|---|---|
+| `0.62 – 0.98` | `n=16,p=17`; `n=32,p=193`; `n=64,p=193/257` |
+| `1.0 – 1.5` | `n=16,p=97`; `n=32,p=97/257`; `n=64,p=449` |
+| `1.5 – 2.0` | `n=32,p=449`; `n=64,p=577` |
+| `2.2 – 2.9` | `n=16,p=193/257` (all with `A < 0.4`) |
+
+**No uniform constant.** The bound is violated (ratio `> 1`) in 24 of 44 cases, by up to `2.92×`.
+Excluding `A < 1` (where Gaussian language is meaningless — `G` takes values in `{0,1,2}`) the ratio
+still reaches `1.81` (`n=64, p=577, m=12`). **Inconclusive: I cannot state the per-orbit tail in
+Gaussian form with a constant this data supports.**
+
+## 8.3 The residue, stated as a conjecture
+
+The two-part decomposition is sound and Part 1 is now algebraic. **Part 2 is the entire residue**, and
+it is *not* reducible to a Poisson or sub-Gaussian tail. What the data does support is the conclusion:
+
+> **Conjecture (fibre-max law, `w = 2`).** With `d₀` the least power of 2 exceeding `w`,
+> ```
+>       Λ_max(n, p, m, w)  ≤  C · max( C(n,m)/p^w ,  C(n/d₀, m/d₀) )
+> ```
+> for an absolute constant `C`. **All 44 exact cases satisfy this with `C = 3`** (observed max
+> `2.990`; generic part alone `1.876`).
+
+This is the same `max(A, Λ₀)` shape `gas_large_s.md` proposed, now (i) verified against the *exact*
+maximum rather than a Poisson-EV proxy, (ii) with `Λ₀` identified as a genuine char-0 count with a
+proved closed form, and (iii) with the fixed point `z=0` shown to obey it too rather than being an
+exception.
+
+**What remains unproved, precisely:** a bound `P(G(z) ≥ C·max(A,Λ₀)) < n/p^w` for generic `z`, uniform
+over orbit representatives. §8.2 shows this cannot be obtained from the annealed Poisson model or from
+a second-moment sub-Gaussian estimate; §4.2 shows it is not obtainable from low-degree moments in the
+`A ≲ 1` regime. **No route to it is offered here.**
+
+---
+
+## 9. Coverage and caveats for Jobs A and B
+
+- **Exactness.** All 44 cases are full exact `int64` DP with `Σ G = C(n,m)` asserted (which certifies
+  no overflow). The char-0 closed form is independently brute-force verified for `n = 8, 16`, all `m`.
+  `G_ap` is an exact 1-D DP with its own total assertion.
+- `w = 2` only, `n ≤ 64`, `p ≤ 577`. **The constant `C = 3` is an observation over this range, not an
+  asymptotic claim.**
+- **The `n`-growth of `C` is undetermined** (§7.2d): the `A ≈ Λ₀` crossover, where the constant is
+  attained, is sampled at only 3 points, and the next crossover point (`n=64, m=8`) needs a ~2.6 GB
+  table. This is the single most important missing measurement and it is a memory problem, not a
+  conceptual one — a chunked or exponential-sum evaluation of `G` at large `p` would settle it.
+- The residual excess `(G(0,0) − G_ap)/A ≈ 2.45` at the crossover (§7.3) is **unexplained**. The
+  subsets with `p₁ ≡ 0 mod p` but `p₁ ≠ 0` in char 0 are not classified.
+- The two `line > bulk` exceptions (§7.4) are at `A = 0.193` with values `3` vs `2`. I read these as
+  integer granularity, but with `n = 16` and 44 cases I cannot exclude a genuine small-`A` effect on
+  the line. **Flagged, not resolved.**
+- §8.2's rejection of the Gaussian form is a rejection of a *uniform constant* over the tested range.
+  It does not exclude a tail estimate with an `(n,p,m)`-dependent constant, which may well be the
+  right object.

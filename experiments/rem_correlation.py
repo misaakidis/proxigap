@@ -368,6 +368,125 @@ def deep(n, p, m, w=2):
     return G
 
 
+# ============================================================ JOB A
+# The fixed point z=(0,0) and the other short orbits of the mu_n-dilation action.
+#
+# Stabiliser of z=(e1,e2) under (e1,e2) -> (c e1, c^2 e2), c in mu_n:
+#   e1 != 0        : c*e1 = e1 => c = 1.  Orbit size n.               (generic)
+#   e1 = 0, e2 != 0: c^2 = 1   => c = +-1. Orbit size n/2.            (SHORT)
+#   e1 = e2 = 0    : all c.     Orbit size 1.                          (SHORT, fixed point)
+# So the short orbits are EXACTLY {0} and the (p-1)/(n/2) orbits on the punctured
+# line e1 = 0.  This is a complete, finite classification -- Job A(3) is a check of
+# that line plus the origin, nothing else.
+
+def char0_p1p2(n, m):
+    """Exact char-0 count of M subset mu_n (n = 2^v), |M| = m, with p1(M) = p2(M) = 0.
+    By Lam-Leung (prime-power 2), a 0/1 vanishing sum of n-th roots of unity is a union
+    of antipodal pairs {x,-x}.  Applying that twice:
+        p1 = 0        <=> M is a union of antipodal pairs  <=> C(n/2, m/2) choices
+        p1 = p2 = 0   <=> ... twice ...                    <=> C(n/4, m/4) choices
+    Verified by brute force against explicit cyclotomic reduction for n = 8, 16 (all m)."""
+    if m % 4 != 0:
+        return 0
+    return comb(n // 4, m // 4)
+
+
+def char0_p1(n, m):
+    if m % 2 != 0:
+        return 0
+    return comb(n // 2, m // 2)
+
+
+def fixed_point_stats(n, p, m, G=None):
+    """All Job-A quantities for one (n, p, m).  Exact int64 (total is asserted == C(n,m),
+    which also certifies no overflow occurred)."""
+    if G is None:
+        G = fibre_table(n, p, m)
+    T = int(G.sum())
+    assert T == comb(n, m), f"OVERFLOW or DP error at n={n},p={p},m={m}"
+    cells = p * p
+    A = T / cells
+    G00 = int(G[0, 0])
+    line = G[0, 1:]                       # e1 = 0, e2 != 0   (the short orbits)
+    bulk = G[1:, :]                       # e1 != 0           (the full-size orbits)
+    Gline = int(line.max())
+    Gbulk = int(bulk.max())
+    var = float(G.astype(float).var())
+    s = sqrt(var) if var > 0 else float('nan')
+    return dict(n=n, p=p, m=m, T=T, A=A, G00=G00, ratio=G00 / A if A > 0 else float('nan'),
+                Gline=Gline, Gbulk=Gbulk, Gmax=int(G.max()),
+                line_ratio=Gline / A if A > 0 else float('nan'),
+                bulk_ratio=Gbulk / A if A > 0 else float('nan'),
+                sig0=(G00 - A) / s, sigline=(Gline - A) / s, sigbulk=(Gbulk - A) / s,
+                c0_p1p2=char0_p1p2(n, m), c0_p1=char0_p1(n, m),
+                R0=int(G[0, :].sum()), A1=T / p, s=s, var=var)
+
+
+def jobA(cases):
+    hdr = (f"{'n':>4}{'p':>5}{'m':>4} {'C(n,m)':>20} {'A':>13} "
+           f"{'G(0,0)':>12} {'G(0)/A':>8} {'max line':>12} {'line/A':>8} "
+           f"{'max bulk':>12} {'bulk/A':>8} {'sig0':>7} {'sigline':>8} {'sigbulk':>8}")
+    print(hdr)
+    out = []
+    for (n, p, m) in cases:
+        if (p - 1) % n != 0:
+            print(f"  skip n={n} p={p}: n does not divide p-1")
+            continue
+        r = fixed_point_stats(n, p, m)
+        out.append(r)
+        print(f"{r['n']:>4}{r['p']:>5}{r['m']:>4} {r['T']:>20} {r['A']:>13.2f} "
+              f"{r['G00']:>12} {r['ratio']:>8.4f} {r['Gline']:>12} {r['line_ratio']:>8.4f} "
+              f"{r['Gbulk']:>12} {r['bulk_ratio']:>8.4f} "
+              f"{r['sig0']:>7.2f} {r['sigline']:>8.2f} {r['sigbulk']:>8.2f}")
+    return out
+
+
+def ap_count(n, p, m):
+    """Exact #{S subset mu_{n/2} : |S| = m/2, sum(S) = 0 mod p}.
+
+    This counts the M subset mu_n that are UNIONS OF ANTIPODAL PAIRS (hence p1(M) = 0
+    identically, in char 0) and additionally have p2(M) = 0 mod p: writing M as the union
+    of the pairs indexed by S subset mu_{n/2} (via {x,-x} <-> x^2), p2(M) = 2*sum(S).
+    So this is the 'char-0-structured' part of the fixed-point count G(0,0)."""
+    if m % 2:
+        return 0
+    k, j = n // 2, m // 2
+    els = mu(k, p)
+    dp = np.zeros((j + 1, p), dtype=np.int64)
+    dp[0, 0] = 1
+    ar = np.arange(p)
+    for xi, x in enumerate(els):
+        x = int(x)
+        for t in range(min(j - 1, xi), -1, -1):
+            dp[t + 1, (ar + x) % p] += dp[t]
+    assert int(dp[j].sum()) == comb(k, j)
+    return int(dp[j, 0])
+
+
+def jobB(cases):
+    """The two-part bound.  Reports Lambda_max^gen and G(0) both normalised by
+    max(A, char0), plus the standardised generic height against the Gaussian-EV
+    level sqrt(2 ln N_orb) that a union bound over orbit representatives would need."""
+    print(f"{'n':>4}{'p':>5}{'m':>3} {'A':>13} {'c0':>6} {'maxBULK':>14} "
+          f"{'bulk/max(A,c0)':>14} {'G(0)/max(A,c0)':>14} {'sigbulk':>8} "
+          f"{'sqrt(2lnNorb)':>13} {'ratio':>6}")
+    mb = m0 = 0.0
+    for (n, p, m) in cases:
+        if (p - 1) % n != 0:
+            continue
+        r = fixed_point_stats(n, p, m)
+        A, c0 = r['A'], r['c0_p1p2']
+        d = max(A, c0, 1e-99)
+        Norb = (p * p - p) / n                 # full-size orbits (e1 != 0)
+        g = sqrt(2 * log(Norb))
+        rb, r0 = r['Gbulk'] / d, r['G00'] / d
+        mb, m0 = max(mb, rb), max(m0, r0)
+        print(f"{n:>4}{p:>5}{m:>3} {A:>13.3f} {c0:>6} {r['Gbulk']:>14} "
+              f"{rb:>14.4f} {r0:>14.4f} {r['sigbulk']:>8.2f} {g:>13.2f} "
+              f"{r['sigbulk']/g:>6.2f}")
+    print(f"\nMAX: Lambda_max^gen / max(A,c0) = {mb:.3f}   G(0)/max(A,c0) = {m0:.3f}")
+
+
 def summary():
     """Compact table: dispersion, z=0 enhancement, moment ladder depth, EV model error."""
     print(f"{'n':>3} {'p':>4} {'m':>3} {'C(n,m)':>10} {'cells':>6} {'A':>10} "
