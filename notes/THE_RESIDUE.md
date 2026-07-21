@@ -66,7 +66,8 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
 | region | status | source |
 |---|---|---|
 | `δ < 1 − √ρ` (Johnson) | **PROVED** | classical; our Plotkin argument **re-derives by a different route** the constant `(1−δ−ρ)/((1−δ)²−ρ)` — ⚠ it is **not** a sharpening, see below |
-| `γ ≳ 1/8` (one octave past Johnson) | **PROVED conditional on `ε = poly(n)`** | Delsarte LP, certified dual, `2n−2` exactly, `n ≤ 1024` |
+| ~~`γ ≳ 1/8` (one octave past Johnson)~~ | ⚠ **VACUOUS — do not count as coverage.** `ε = poly(n)` was **proved equivalent to the residue** (`eps_polynomial_attack.md`), so this row is conditional on the goal itself | Delsarte LP, certified dual, `2n−2` exactly, `n ≤ 1024` |
+| `γ > √ρ − ρ` (Johnson) — **the true unconditional frontier**: `0.207` at `ρ=1/2`, `0.250` at `ρ=1/4` | **PROVED** | classical |
 | `max(H/log₂p, H/(2log₂n)) ≲ γ ≲ 1/8` | **OPEN — this is the residue** | ⚠ **CORRECTED** — see below |
 | `γ = o(1/log n)` (KKH strip) | **FALSE** | KKH; independently re-derived by our `Λ₀ = 2^{(H(ρ)/2)(1/γ)}` |
 
@@ -81,6 +82,17 @@ classification, which is the strongest internal consistency check the campaign p
 > (`p=2^31`) are **saturation-limited** for `n = 2^16…2^24` (`γ_sat = 0.0323` vs
 > `γ_cond = 0.031…0.021`); Goldilocks (`p=2^64`) is **condensate-limited**. The window is widest at
 > `p ≈ n²`, and both deployed families miss that optimum in opposite directions.
+>
+> **CORRECTION 18 (`window_both_ends.md`) — the HIGH end was also wrong.** The `γ ≳ 1/8` row above
+> is **vacuous**. The true unconditional frontier is **Johnson, `γ > √ρ − ρ`** (`0.207` at `ρ=1/2`).
+> So the honest open window at deployed parameters is `(0.032, 0.207)` — **width factor ≈ 6–8×,
+> against the 2.5× the corpus had been claiming.** The open problem is roughly **three times
+> wider** than stated, wrong in both directions.
+>
+> **Near-term milestone that follows:** the strip `γ ∈ (1/8, √ρ−ρ) ≈ (0.125, 0.207)` is
+> unconditionally open and the corpus wrongly believed it covered. By monotonicity, an
+> unconditional bound at *any* `γ` below `√ρ−ρ` would be the first crack in the Johnson threshold —
+> a far more modest target than the residue at `γ ≈ 0.032`.
 
 > **⚠ CORRECTION (2026-07-21) — the Plotkin "sharpening" is not one.** The Johnson row above
 > previously claimed our Plotkin re-derivation *sharpens* the corpus constant from
