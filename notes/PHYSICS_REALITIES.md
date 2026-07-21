@@ -138,3 +138,32 @@ the gas measurement. **Fyodorov–Hiary–Keating extremes**: requires log-corre
 measured absent, so the machinery does not transfer — this one is *refuted*, not merely
 unproven. **Ergodic rigidity** (`×2×3`): the tower has a `×2` action but sporadics are the
 non-invariant solutions, so rigidity has no purchase.
+
+---
+
+## 7. Maxwell-demon / information-engine framing (2026-07-21) — faithful but not additive
+
+*Assessed from arXiv 2507.13412 (Xiao–Zeng–Wang, "Information-Assisted Carnot Engine Surpasses
+Standard Thermodynamic Bounds"), a thermodynamics paper with no coding-theory content.*
+
+**The structural analogy is real.** A Carnot engine cannot beat `η_C` *without measurement*; adding
+measurement + feedback lets it operate where the standard cycle is prohibited, with the excess
+accounted by mutual information (Landauer). Our situation has the same shape: **Johnson cannot be
+beaten using only distance** (our proved GV = Johnson identity), and beating it requires an extra
+resource — the arithmetic of the evaluation set.
+
+**And our own determinism bound is literally a demon argument.** Measure blocks `0..B−2`, deduce
+block `B−1` from the constraint. That is measurement-plus-feedback, and it buys exactly `d₀ = 2γn`
+bits (`injectivity_inequality.md`). Its `1/γ` inefficiency — spending the whole `≈2n`-bit
+constraint budget to deduce `2γn` bits — is the "Landauer cost" of a measurement that is expensive
+relative to what it infers, and `nonlocalisation_theorem.md` proves that cost is **forced**.
+
+**Why it adds nothing.** Pushed further, the accounting becomes self-referential: the mutual
+information between the syndrome and `M` *is* the equivocation, which *is* `log Λ_max` — the
+quantity being bounded. The demon framing therefore restates the problem rather than constraining
+it.
+
+**Verdict by our own rule** (`ENTROPY_ROUND2_CORRECTIONS.md` §5): this is **shared vocabulary**
+("information beats a bound"), not an exact correspondence like Matsubara–Matsuda's
+partition-function equality or `k` as inverse temperature. Treat as suggestive framing only; do
+not build on it. Recorded so the analogy is not re-derived and mistaken for leverage.
