@@ -303,3 +303,128 @@ did not open — **flagged as the one unaudited section with any plausible beari
 2. Add the TR25-169 ↔ 2025/2055 identity to the table so the ECCC number does not trigger this alarm
    again.
 3. Bank Thm 1.9 in `THE_RESIDUE.md` as external certification that (R1) is the forced primary object.
+
+---
+
+# APPENDIX A (2026-07-21, later same day) — ⚠ RETRACTION of the §3.1 cross-link, and §8
+
+## A.0 ⚠⚠ RETRACTION: "(R) implies BCIKS Conjecture 1.12" is FALSE. Do not lean on it.
+
+**I was asked to make §3.1 solid before the corpus leans on it. It does not survive the check.
+It has been banked in `THE_RESIDUE.md` §0 and must be removed.**
+
+The inequality itself is fine. The error is in **which `Λ_max` it involves**.
+
+**[THM, correct]** For `E ⊆ 𝔽_q`, `|E^{(+ℓ)}| ≥ C(|E|,ℓ) / max_z r_ℓ(z)`, where `r_ℓ(z)` counts
+`ℓ`-subsets of `E` summing to `z`. `r_ℓ` prescribes **only the sum** — it is `Λ_max(ℓ, w=1)`.
+
+**[THM, fatal]** By the monotonicity theorem I proved earlier today
+(`sidon_Bm_propagation.md` §2), `Λ_max(m,w)` is **non-increasing in `w`**, so
+```
+        Λ_max(m, 1)  ≥  Λ_max(m, γn) .
+```
+**The monotonicity runs the wrong way for this cross-link.** (R) is a statement at `w = γn`; the
+cross-link needs one at `w = 1`. A bound at `w = γn` gives **no information** at `w = 1`. My §3.1
+silently identified the two.
+
+**And the `w = 1` quantity is not small.** `Λ_max(m,1) ≈ C(n,m)/p`, which at `m = n/2` is
+`≈ 2^n/(p√n)` — exponentially large for any `p` polynomial in `n`. So the needed hypothesis is not
+merely unproved by (R); **it is false in the form (R) is stated.**
+
+**Two further independent mismatches, each alone sufficient:**
+
+| | our (R) | Conjecture 1.12 |
+|---|---|---|
+| redundancy | `w = γn`, `γ` constant | `w = 1` (sum only) |
+| subgroup | `μ_{2^v}`, `n ≈ √p` or `n = 2^{20}` | `G` of order `b ≤ 10 log q` — **logarithmic** |
+| family | `n` a power of 2, `n \| p−1` | any `b`; no 2-power condition |
+| quantifier | `∀` primes/`n`/`m` in range | `∃` infinitely many `q`, `∃ b`, `∃ G` |
+
+The subgroup-size mismatch is on its own decisive: with `n ≈ √p` and `b ≤ 10 log q`, the two
+parameter ranges are **disjoint**, and "poly(n)" at `n = b ≤ 10 log q` is not even the right
+target shape (Conj 1.12 needs support `≥ q/10 ≈ 2^{b/10}/10`, i.e. *exponential* in `b`).
+
+**Corrected statement of what is true.** `[THM]`
+> An anti-concentration bound for **subset sums** (`w = 1`) of a multiplicative subgroup `G ≤ 𝔽_q^*`
+> of order `b`, at `ℓ = ⌊b/2⌋`, of the form `max_z r_ℓ(z) ≤ C(b,ℓ)·10/q`, implies `(q,q/10,b)` is
+> admissible. Conjecture 1.12 asks for such a `b ≤ 10 log q` for infinitely many `q`.
+
+That is a `w = 1` statement about logarithmically-small subgroups. It is a **cousin** of our object —
+which is exactly, and only, what `lit_2026_proximity_papers.md` already said ("our object's cousin").
+**The corpus's original characterisation was right and my "strictly stronger" upgrade was wrong.**
+
+**Required corpus edits:** revert the second banked item in `THE_RESIDUE.md` §0 (commit 3545962), and
+restore the "cousin" language. The Thm 1.9 item banked alongside it is **unaffected and stands** —
+that one I verified from the paper's own §6 proof, not by an inference of mine.
+
+**Lesson for the ledger.** The failure mode was exactly the one the coordinator anticipated: a
+one-line inequality, correct in itself, applied across a quantifier/parameter boundary without
+checking that the two `Λ_max`'s were the same object. My own monotonicity theorem was the refutation
+and I had proved it four hours earlier. Flagging this as a self-caught error of the same species as
+the `C = 3` and `G(0) = Λ₀ + n·N_sp` retractions already in `rem_extreme_value.md`.
+
+## A.1 §8 — attacks on STARKs near the list-decoding radius
+
+Read §8.3 (the Ethstark toy problem) in full; §§8.1–8.2 skimmed via §8.3's use of them.
+
+**The protocol (Sta23 toy problem).** `C = RS[𝔽_q,D,k]`, `δ = 1−k/n`. Prover sends `f : D → 𝔽_q`;
+verifier picks `α,β` uniformly; prover must convince that `f ∈ C` with underlying `F(α) = β`, via
+FRI with repetition parameter `t` on `h^{f,α,β}(x) = (f(x)−β)/(x−α) ∈ C' = RS[𝔽_q,D,k−1]`.
+
+**Believed-best prover success (Sta23):** `1/q + (1−δ)^t`.
+
+**[THM, theirs — Lemma 8.4]** Let `γ_q = LDR_{𝔽_q,D,q}(δ) + 1/n`. Then there is `f` with
+`Pr_{α,β}[Δ(h^{f,α,β}, C') ≤ γ_q] ≥ 1/(2n)`, giving prover success
+```
+        1/(2n)  +  (1 − γ_q)^t .
+```
+*Proof (I read it):* take `f` with `|{P ∈ C : Δ(f,P) ≤ γ_q}| ≥ q` (exists by definition of `γ_q`),
+apply Lemma 6.1 with `S = 𝔽_q` to get `E_α|L(α)| ≥ ½min(q, q/k) ≥ q/(2n)`, then quotient. Correct.
+
+**Two separate degradations versus the believed bound:**
+1. **Additive term `1/q → 1/(2n)`.** Since `n ≪ q`, this is a large worsening and is
+   **unconditional — it does not depend on `LDR` at all.**
+2. **Base `(1−δ) → (1−γ_q)`.** This bites **iff `γ_q < δ`**, i.e. iff the code's list-decoding radius
+   at list size `q` is strictly below the distance. The paper: *"If the Reed–Solomon code `C` has a
+   small list decoding radius for list size `q`, then this is potentially a much larger success
+   probability. Examples of (infinite families of) Reed–Solomon codes with `γ_q < δ − Ω(1)` are
+   known, for example in [BSKR06]."*
+
+> **Bearing on us: the attack's strength is governed EXACTLY by `LDR` = our `Λ_max` question.** This
+> is a second, independent appearance of the same reduction as Thm 1.9, now on the *concrete attack*
+> side rather than the abstract-gap side. It reinforces (does not threaten) our framing.
+>
+> **The `γ_q < δ − Ω(1)` examples are [BSKR06]** = Ben-Sasson–Kopparty–Radhakrishnan, *subspace
+> polynomials and list decoding of RS codes* — **characteristic 2, subspace-polynomial domains**,
+> the same char-2 machinery as their Thm 1.6. **No prime-field / `μ_n` instance is exhibited.**
+> `[VERIFIED]`
+
+### A.1.1 Consistency with our security-bits ledger — CONFIRMED, and I can now derive the factor 2
+
+Our ledger records the proved-vs-conjectured gap as **exactly a factor 2 in queries at every rate and
+field**. §8.3 lets me derive that rather than assert it. `[DERIV, mine]`
+
+For target security `2^{−λ}`, the query count from a soundness base `(1−γ)^t` is
+`t = λ/log₂(1/(1−γ))`. Proved radius is Johnson `γ_J = 1−√ρ`; conjectured radius is capacity
+`γ_c = 1−ρ` (`ρ` = rate). Then
+```
+        t_J / t_c  =  log₂(1/(1−γ_c)) / log₂(1/(1−γ_J))
+                   =  log₂(1/ρ) / log₂(1/√ρ)
+                   =  log₂(1/ρ) / (½ log₂(1/ρ))  =  2      exactly, for every ρ ∈ (0,1).
+```
+**The factor 2 is precisely the square root in the Johnson radius**, and it is rate-independent and
+field-independent as the ledger states. `[THM, elementary]` This is a clean independent confirmation
+of a banked ledger entry, and it now has a one-line reason rather than a table of instances.
+
+**What §8 adds that the ledger does not have:** the **additive** `1/(2n)` term of Lemma 8.4 is
+unconditional and independent of the list-decoding question. Our ledger's factor-2 accounting is
+about the *exponential* term only. `[GAP — small, but real: the additive floor is not in our
+security-bits picture.]` For deployed parameters (`n = 2^{20}`, `λ = 100`) a `1/(2n) ≈ 2^{−21}`
+floor is far above `2^{−100}` and would dominate unless the protocol composition removes it — I have
+**not** checked whether the deployed STARK constructions are subject to this floor, and it is
+outside my competence in this session to say. **Recommend routing this one item to whoever owns the
+security-bits ledger.**
+
+**Red-flag verdict on §8: none fired.** No proof of anything on our open list; no contradiction of
+any `[THM]`; no excluded-tool-class made to work. The section is an application of Lemma 6.1, already
+audited.

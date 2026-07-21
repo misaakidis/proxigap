@@ -4,7 +4,12 @@
 > L3 proved (monotonicity). L4 proved false with matching bounds, and the Sidon route caps
 > exactly at the KKH boundary. **L5 (fold descent) does not contract** — lift multiplicity
 > matches the counting heuristic to within a percent; loss factor = number of rungs. **L6 is
-> misdirected**, not merely unproven: at `m=4` the `p`-dependence of `N_sp` is pure density,
+> misdirected**, and now **refuted by construction**: Kambiré (*Proximity Gaps Fails Near
+> Capacity over Prime Fields*, Apr 2026, `refs/2604.09724v1-1.pdf`) **constructs** bad primes
+> `p ≡ 1 (mod n)` with `p < n^A` via quantitative Linnik, instantiating BCIKS Thm 7.1. So L6
+> **cannot take the form "the exceptional prime set is empty"** — the set is provably non-empty
+> and explicitly constructible. This independently corroborates our own measurement that the bad
+> primes are the *small* ones. Also: at `m=4` the `p`-dependence of `N_sp` is pure density,
 > the bad primes are the *small* ones, smallness is not a congruence class, and the extremal
 > case `p = n+1` (e.g. `p = 65537`, a standard NTT modulus) is a legitimate challenge instance
 > that cannot be excluded. The `3 | p−1` hypothesis is refuted (O/E `0.968`, 4816 orbits).
