@@ -27,6 +27,17 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
 The open window is bounded on both sides by results we can derive from our own
 classification, which is the strongest internal consistency check the campaign produced.
 
+**The window collapses to a single threshold.** `Λ_max(m,w+1) ≤ Λ_max(m,w)` **[THM:** the
+`(w+1)`-st power-sum constraint refines the fibres of the `w`-th, so fibres nest**]**.
+Therefore proving (R) at the low endpoint `γ ≈ 1/log n` proves it at every larger `γ`, and the
+Delsarte-LP region `γ ≳ 1/8` is the *weakest* point of the window, unextendable downward. (R)
+is equivalent to the single statement `γ*(n,C) = O(1/log n)`. This gives **no** leverage on
+uniformity in `m`, which remains the binding difficulty.
+
+**Complement duality.** `m ↔ n−m` is a genuine fibrewise involution on `Λ_max`, via `z ↔ −z`
+**[THM, from `p_j(μ_n) = 0` for `j ≤ w < n`; 15/15 exhaustive]**. Its fixed point is `m = n/2`,
+which is where `N_sp` is measured to peak — the maximum sits at the self-dual point.
+
 ## 2. Equivalent formulations of (R)
 
 Each is an exact reformulation; the equivalences are proved, not analogies.
@@ -59,6 +70,17 @@ since `n | p−1`) is the unusual feature: the classical literature is extension
 `𝔭` to divide every syndrome `S_j(δ) = Σ_{i∈A} ζ^{ij} − Σ_{i∈B} ζ^{ij} ∈ ℤ[ζ_n]`,
 `j = 1..w`, with `(S_1,…,S_w) ≠ 0` in char 0 **[THM]**. (R) = *how often one fixed prime
 divides all `w` syndromes of a structured cyclotomic integer*.
+
+**(R8) Half-window odd-frequency lift uniqueness.** The fold `a ↦ a²` is a *bijection*
+`M ↔ (M², d)` with `d` the signed fibre-difference vector **[THM]**. Even power sums descend
+verbatim (`p_{2j}(M) = p_j(M²)`); odd power sums become moments of `d` against **odd
+frequencies on a half-window** of `ℤ/n`. In characteristic zero the lift is unique from the
+`j=1` condition alone (`deg Φ_n = n/2` beats the half-window), recovering `Λ = Λ₀` **[THM,
+matches the Lean char-0 theorem]**. Hence: *every mod-`p` sporadic is exactly a failure of
+half-window odd-frequency lift uniqueness.* This is sharper than (R5) — split BCH, **odd**
+defining set, half support — and is the most refined statement of the residue we have.
+Caveat: the mod-`p` lift multiplicity is **measured to match the counting heuristic to within
+a percent**, so whatever exploits (R8) will not be a counting argument.
 
 **(R7) Subgroup point count.** For fixed small `m` the conditions cut an explicit variety;
 at `m = 4` (after dilation, one root set to 1) it is the plane conic
@@ -103,6 +125,8 @@ So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly
 | Chebotarev / reduction | sporadics are genuinely char-`p`; no char-0 configurations exist to reduce (Conway–Jones: `n = 2^v` has no cube roots of unity) |
 | averaging over `p` | Fubini-circular; norm relaxation loses exactly `φ(n)` |
 | restricted sumsets | direction mismatch: bounds support from below, we need max from above |
+| Sidon / `B_h[g]` structure | `B_2[1] ⇏ B_m[f(m)]`: matching bounds, attained by Singer/Bose–Chowla and by the full parabola over `𝔽_q`. Non-trivial exactly when `γ ≳ 1/log p` — i.e. capped at the KKH boundary. Total purchase: a factor `(n−m)²/2` |
+| fold / RG descent on the tower | lift multiplicity matches the counting heuristic to within a percent (no arithmetic rigidity); `Σ log₂ C_u ≈ n/p^γ` needs `γ log₂ p ≳ log₂ n` against a truth needing `≳ 1`. Loss factor = number of rungs; the diagonal is re-paid at each. One rung worsens the quantity, 18/18 |
 
 ## 6. Measured truth (exact enumeration unless noted)
 
