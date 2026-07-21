@@ -327,9 +327,13 @@ Two distinct failure modes, both real:
         #{p₁ = 0}      = C(n/2, m/2)      if 2 | m,  else 0
         #{p₁ = p₂ = 0} = C(n/4, m/4)      if 4 | m,  else 0
 ```
-*Proof sketch.* By Lam–Leung, a `0/1` vanishing sum of `n`-th roots of unity with `n` a prime power
-`2^v` is an `N`-combination of the length-2 relations `x + (−x)`; so `p₁(M) = 0` iff `M` is a union of
-antipodal pairs. The `n/2` antipodal pairs correspond bijectively to `μ_{n/2}` via `{x,−x} ↦ x²`, and
+*Proof sketch.* A `0/1` (indeed any `ℕ`-) vanishing sum of `n`-th roots of unity with `n = 2^v` is a
+union of antipodal pairs `{x,−x}`; so `p₁(M) = 0` iff `M` is such a union. **[THM, elementary — do NOT
+cite Lam–Leung for this.** `Φ_n(X) = X^{n/2}+1`, so `f(X) = Σ c_i X^i` with `f(ζ)=0` has `Φ_n | f` in
+`ℤ[X]` (Gauss); writing `f = (X^{n/2}+1)Q` forces `c_j = c_{j+n/2}`. Lam–Leung's Main Theorem is only
+the *weight-set* statement `W(2^v) = 2ℕ`; the *structural* antipodal-pair claim is one they explicitly
+decline to prove in general (Remark 5.3, false for `r ≥ 3`) and never state for `r = 1`. Our `n = 2^v`
+is `r = 1`, where the four-line argument above settles it. See `audit_refs_listdecoding.md` §2.** The `n/2` antipodal pairs correspond bijectively to `μ_{n/2}` via `{x,−x} ↦ x²`, and
 for `M` the union of the pairs indexed by `S ⊂ μ_{n/2}` we get `p₂(M) = 2·Σ_{y∈S} y`. So
 `p₁ = p₂ = 0` iff additionally `S` has vanishing sum in `μ_{n/2} = μ_{2^{v−1}}` — the *same problem one
 level down* — giving `C(n/4, m/4)` by a second application. ∎
