@@ -1,16 +1,27 @@
-We study Reed--Solomon codes evaluated on the multiplicative subgroup $\mu_n\subset\Fp$ of
-$2$-power order $n$, at the critical density $n\asymp\sqrt p$ where worst-case list size and
-proximity-gap behaviour are open. We show that the relevant counting problem splits exactly
-into a symmetry-forced part, which we enumerate and verify by machine, and a residual part,
-which we prove is random on average over the underlying prime. We isolate the exact point at
-which this splitting breaks down --- the first moment whose solution variety acquires positive
-dimension --- and show that every classical technique (Weil bounds, large sieves, moment
-methods, congruencing) becomes vacuous exactly there and nowhere before it. The remaining gap
-is a single, precisely stated conjecture: that the residual count does not merely average
-correctly but is close to its average for every individual prime. We call this property
-\emph{arithmetic self-averaging}. We prove it on average with room to spare, prove its
-deterministic complement unconditionally (part of it formally verified in Lean), and derive
-from it an unconditional theorem for Reed--Solomon list size on a dense range of domain sizes,
-together with a description of exactly which further domain sizes, and which field choices,
-arithmetic self-averaging would cover. We conclude with consequences for the design of
-FRI-based proof systems.
+We study Reed--Solomon codes evaluated on a multiplicative subgroup $\mun\subset\Fp$ of
+$2$-power order $n$, at the density $n\asymp\sqrt p$ at which worst-case list size and
+proximity-gap behaviour are not currently understood. The governing quantity is a
+sixth-moment count $\Rk3(\mun)$, the number of pairs of triples in $\mun$ with equal first
+and second power sums. We show that this count separates into a diagonal part, which we
+evaluate in closed form, and a remaining part, the \emph{excess}, which counts solutions
+that exist over $\Fp$ but not over $\mathbb{C}$; for $2$-power $n$ we prove that no
+non-diagonal solution lifts to characteristic zero, so the excess is entirely a
+reduction phenomenon.
+
+We describe the analytic obstruction to bounding the excess: it is equivalent to
+square-root cancellation for a mixed exponential sum over $\mun$ at the density $n\asymp\sqrt
+p$, a regime in which the standard character-sum, additive-energy, and mean-value techniques
+each stop short of the required exponent. We then change the question from a fixed prime to
+an average over primes. Averaged over the primes $p$ that support a subgroup of a given
+order, the excess is of the order of its random prediction, which is smaller than the
+diagonal by a full power of $n$; consequently $\Rk3=(1+o(1))\,\Dk3$ on average. Whether the
+same holds for every individual prime is the property we call \emph{arithmetic
+self-averaging}, and it is the sole remaining input needed for the worst-case bound. We give
+numerical evidence for it, and we prove one unconditional instance: for domain sizes in the
+range $p^{2/3+\varepsilon}<n<p^{3/4}$ the excess is of its random order, with no appeal to
+self-averaging.
+
+We translate these results into the coding-theoretic language of list size and proximity
+gaps, locate them in the capacity landscape for smooth domains, and derive consequences for
+the choice of field in FRI-based proof systems. A companion formalization in Lean of the
+elementary and characteristic-zero parts is described in the appendix.

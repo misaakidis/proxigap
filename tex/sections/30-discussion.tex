@@ -1,32 +1,35 @@
 \section{Discussion}
 \label{sec:discussion}
 
-\todo{Full section, brief (1--2 pages). Source: notes/broader\_implications\_symmetries.md
-\S2, notes/seventh\_projection\_synthesis.md \S4. Keep to plain academic register; no
-additional coined terminology (per notes/CANON.md \S5). Candidate content, one short
-paragraph each:}
+The results of this paper divide the list-size question for smooth Reed--Solomon domains into
+a part that is settled and a part that is not, and identify the boundary between them
+precisely. The count $\Rk3$ splits into a diagonal, evaluated in closed form, and an excess
+that exists only after reduction modulo $p$ (\cref{thm:char0}). The excess is of its random
+order on average over the prime, unconditionally so in a range of domain sizes bounded away
+from critical density (\cref{thm:dense-zone}), and \cref{prop:no-crossing} shows that this
+range is the largest the present method reaches. What is left is the passage from the average
+to the individual prime at critical density, which is \cref{conj:SA}.
 
-\subsection{Where the boundary sits in general}
-\todo{The organizing principle of \S\ref{sec:boundary} --- that provable structure ends
-exactly at the first moment whose solution fiber acquires positive dimension --- is stated
-here only for this system, but the criterion itself is not specific to it; note this as a
-question for other structured counting problems (other algebraic codes, other subgroup
-families) rather than as a general theorem.}
+The structure exposed here — an exact, symmetry-forced part together with a remainder that is
+random on average — is the same one that organizes list decoding through the interleaving
+reduction of \S\ref{sec:list-fiber}: the diagonal corresponds to the structured sublist and
+the excess to the generic remainder. The point at which the elementary treatment stops is the
+point at which the count first admits solutions that are not forced by symmetry, namely the
+third moment, where two power sums no longer pin a triple. Below that order the count is
+determined; at it, arithmetic enters.
 
-\subsection{Relation to disorder-averaging elsewhere}
-\todo{One paragraph noting, without claiming a formal connection, that
-\cref{conj:SA} has the same logical shape as self-averaging statements for disordered
-systems in statistical mechanics and as worst-case/average-case equivalences studied in
-complexity theory: in each case a quantity's average behaviour is understood and the open
-question is whether it concentrates around that average for every instance. State plainly
-that no technical transfer from either area is used in this paper; the connection is
-presented as a possible avenue (e.g.\ a direct computation of the variance of $\Exc(n;p)$
-over $\Dens_v$, which the methods of \S\ref{sec:annealed} make computable and which has not
-yet been carried out).}
+\Cref{conj:SA} is a statement of a familiar type: a quantity whose average is understood, with
+the open question being whether it concentrates around that average across an ensemble. We
+have not used any external theory of concentration, and state the analogy only to locate the
+problem. A direct line of attack is to compute the variance of $\Exc(n;p)$ over the admissible
+primes, which the exact evaluation of the count makes accessible; we have not carried this
+out.
 
-\subsection{Scope}
-\todo{State explicitly what this paper does not do: it does not resolve the Proximity
-Prize; it does not prove \cref{conj:SA}; the dense-zone theorem covers a genuine but partial
-range of domain sizes; the full worst-case list-size bound at agreement $m=\Theta(n)$
-requires, beyond \cref{conj:SA} at the base level, control of the higher moments in the fold
-tower, only partially closed (\S\ref{sec:list-fiber}, notes/tower\_kappa\_audit.md).}
+Finally, the scope. This paper does not resolve the list-decoding challenge of~\cite{ABF680}.
+It does not prove \cref{conj:SA}. \Cref{thm:dense-zone} covers a genuine but partial range of
+domain sizes, and the full worst-case problem at agreement $\Theta(n)$ requires, beyond
+\cref{conj:SA} at the base of the interleaving tower, the analogous control at the higher
+levels, which we have not established. What the paper provides is a reduction of the smooth-domain
+list-size problem, at its critical density, to a single arithmetic statement about the excess,
+together with the unconditional facts surrounding that statement and their consequences for
+field choice.

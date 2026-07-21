@@ -1,31 +1,38 @@
 \section{The capacity landscape}
 \label{sec:capacity}
 
-\todo{Full section, largely expository/citation-based. Source:
-notes/layer2\_discussion\_log\_2026-07-20.md \S3, notes/lit\_sweep20-24 for exact citations.}
+We place the counting problem in the landscape of radii for smooth domains, and separate the
+list-size question studied here from the correlated-agreement question consumed by FRI.
 
 \subsection{Three regimes}
 
-\todo{State, with citations, the three-part picture of worst-case proximity gaps /
-list-decoding as a function of proximity $\delta$ relative to capacity $1-\rho$:
-\begin{itemize}
-\item $\delta\le 1-\sqrt\rho$ (Johnson bound): polynomial list size, proved
-unconditionally~\cite{BCIKS20}.
-\item $\delta=1-\rho-\Theta(1/\log n)$ (the boundary strip): worst-case proximity gaps
-\emph{fail} here~\cite{KKH2026}; any design assuming capacity-type behaviour in this strip
-is unsound.
-\item the interior band strictly between: open in general; this is where \cref{conj:SA} and
-its consequences (\S\ref{sec:dense-zone}) live.
-\end{itemize}
-State also the deterministic improvements just past Johnson (a fixed $O(1/n)$ margin) with
-their exact citation and what they do \emph{not} give (a statement in the interior band).}
+Let the capacity radius be $1-\rho$ (the Singleton/distance radius of the code, up to the
+$1/n$ term). Three regimes are distinguished for worst-case behaviour on smooth domains.
 
-\subsection{List decoding versus correlated agreement}
+Up to the Johnson radius $1-\sqrt\rho$, the list size $\Lambda_{\max}$ is polynomial in $n$
+for every word and every code~\cite{BCIKS20}, and the proximity-gap dichotomy for lines holds:
+a line of words either has almost all points within radius $\delta$ of the code or has only a
+vanishing fraction. Deployed FRI soundness is proved in this regime.
 
-\todo{One paragraph distinguishing the two challenges of~\cite{ABF680} (single-word list
-size versus line/correlated-agreement error) and stating precisely, with citation, that the
-correlated-agreement face consumed by deployed FRI is strictly weaker than the worst-case
-list-size face studied in this paper: a resolution of \cref{conj:SA} would improve knowledge
-of the latter, and does not by itself change deployed FRI's soundness proof, which already
-uses only the Johnson-bound-based guarantee. Source: notes/objects.md
-(`Non-edge' remark and `properties\_of\_V.md' P17).}
+Close to the capacity radius, at $\delta=1-\rho-\Theta(1/\log n)$, the worst-case behaviour
+fails: there are lines, not almost all of whose points are close, that nonetheless contain
+more close points than the gap would allow~\cite{KKH2026}. Any design that assumes
+capacity-type list behaviour in this strip is not sound.
+
+Between the Johnson radius and this strip lies the interior band, where worst-case polynomial
+list size is not known for a fixed structured domain such as $\mun$. The counting bound
+$\Rk3\ll n^3$, and \cref{conj:SA} which would supply it at critical density, live in this
+band. A resolution would establish worst-case polynomial list size in the interior for
+smooth domains, upgrading what is currently known only on average or for generic domains.
+
+\subsection{List size versus correlated agreement}
+
+The challenge studied here is the worst-case list size of a single word. The quantity that
+FRI consumes is the correlated-agreement error $\varepsilon_{\mathrm{mca}}$ for lines of
+words, which by the general inequalities of~\cite{ABF680} is no larger than what the list-size
+bound would give and is proved in the Johnson regime independently of the interior-band
+question. A resolution of \cref{conj:SA} therefore sharpens the worst-case list-size picture
+in the interior band; it does not change the soundness proof of a protocol that already
+operates within the Johnson regime, and it is not required for such a protocol to be sound.
+The two should not be conflated: closing the list-size question in the interior neither
+follows from nor implies the correlated-agreement bounds used in deployment.

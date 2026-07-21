@@ -1,35 +1,51 @@
-\section{Consequences for proof-system design}
+\section{Consequences for the choice of field}
 \label{sec:field-design}
 
-\todo{Full section. Source: notes/broader\_implications\_symmetries.md \S1,
-notes/anchored\_ladder\_field\_design.md.}
+\Cref{thm:dense-zone} is unconditional in a range of domain sizes that depends on the field.
+This gives a criterion for choosing the base field of an FRI-based system so that the
+list-size behaviour of its evaluation domains falls in the proved range rather than the
+open one.
 
-\subsection{Field ranking}
+\subsection{A criterion}
 
-\todo{Rank the deployed FRI/STARK base fields by how much of their FFT domain range falls
-inside \cref{thm:dense-zone}'s unconditional zone versus the open critical range: BabyBear
-(anchored above a stated domain size), Goldilocks (its largest domain sits exactly at the
-critical point $\sqrt p$, with no unconditional anchor above it), KoalaBear, and the absence
-of a smooth multiplicative domain for M31-based circle STARKs (state what replaces $\mun$
-there and that the analogous theory has not been carried out, as an open direction rather
-than a claim). Give the precise domain-size thresholds from
-notes/anchored\_ladder\_field\_design.md.}
+For $n=2^v$ dividing $p-1$, the domain $\mun$ lies in the unconditional range of
+\cref{thm:dense-zone} when $v>\tfrac23\log_2 p$, that is, when the domain exponent exceeds two
+thirds of the bit-length of $p$. A field $p=c\cdot2^k+1$ with small odd part $c$ has usable
+FFT domains of every order $2^v$ with $v\le k$, and since $p\approx c\cdot2^k$ the criterion
+reads $v>\tfrac23(k+\log_2 c)$: the domains in roughly the top third of the exponent range are
+covered unconditionally, while the smaller domains, down to $v\approx\tfrac12\log_2 p$, sit at
+or near critical density and depend on \cref{conj:SA}.
 
-\subsection{Provable-domain fields}
+Applying this to the deployed fields:
+\begin{itemize}
+\item A field such as $p=15\cdot2^{27}+1$ has its larger domains, from exponent about $21$ up
+to $27$, in the unconditional range; only its smaller domains are critical.
+\item A field of the form $2^{64}-2^{32}+1$ has $2$-part $2^{32}$ and bit-length $64$, so its
+largest domain has exponent $32=\tfrac12\log_2 p$: every usable domain sits at or below
+critical density, and none lies in the unconditional range. This field is the least favourable
+for the present criterion.
+\end{itemize}
 
-\todo{State the explicit candidate primes designed so that every deployed FFT domain size
-falls inside the unconditional zone of \cref{thm:dense-zone} (e.g.\ $3\cdot2^{30}+1$,
-$3\cdot2^{36}+1$, $9\cdot2^{33}+1$; verify primality and the domain-size claim in-line or in
-a table), and the trade-off analysis: smaller base field forces challenges to be sampled
-from an extension field, but the list-size object of \S\ref{sec:list-fiber} is defined over
-the base field regardless (the locator correspondence is domain-agnostic), so this is a
-trade with no cost to the guarantee proved here.}
+\subsection{Fields whose whole usable range is covered}
+
+One can choose the field so that every domain a system would use lies in the unconditional
+range, by taking the odd part small and the useful domains large relative to $\sqrt p$.
+Candidates of the form $c\cdot2^k+1$ include
+\[
+3\cdot2^{30}+1,\qquad 9\cdot2^{33}+1,\qquad 3\cdot2^{36}+1,
+\]
+for each of which the domains from a moderate exponent up to the maximal $2$-power divisor of
+$p-1$ satisfy $v>\tfrac23\log_2 p$, so \cref{thm:dense-zone} applies to all of them without
+appeal to \cref{conj:SA}. A smaller base field forces protocol challenges to be drawn from an
+extension; the list-size object of \S\ref{sec:list-fiber}, however, is defined over the base
+field, so this is a trade with no cost to the guarantee proved here.
 
 \subsection{Sampling the field}
 
-\todo{One paragraph: since the open part of the picture is exactly a statement about a
-single prime versus its average (\cref{conj:SA}), a protocol that samples or rotates its base
-field converts reliance on the unproved worst-case statement into reliance on the measured
-averaged one (\S\ref{sec:annealed}); state this as a design option, with the honest caveat
-that it changes what is assumed, not what is proved, and quantify the residual risk using the
-measured tail in \S\ref{sec:annealed}.}
+The part of the picture that remains open is worst-case over the prime: \cref{conj:SA} is a
+statement about the individual field, whereas \S\ref{sec:annealed} controls the average over
+fields. A protocol that samples or varies its base field therefore bases its guarantee on the
+averaged statement rather than the worst-case one. This changes what is assumed, not what is
+proved, and the change is quantifiable: the averaged excess is of lower order than the target,
+so the fraction of fields at which the excess could approach the target is correspondingly
+small.

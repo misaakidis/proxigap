@@ -42,3 +42,8 @@
 \providecommand{\cref}[1]{\ref{#1}}
 \providecommand{\Cref}[1]{\ref{#1}}
 \providecommand{\crefrange}[2]{\ref{#1}--\ref{#2}}
+
+% --- proof helpers (no amsthm; see tex/README.md) ---
+% \qedhere is an amsthm command; with the hand-rolled proof env it is a no-op
+% (the closing box is emitted by \end{proof}).
+\providecommand{\qedhere}{}

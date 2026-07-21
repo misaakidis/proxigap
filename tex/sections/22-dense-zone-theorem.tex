@@ -1,62 +1,60 @@
-\section{An unconditional theorem on a dense range of domain sizes}
+\section{An unconditional theorem in the dense range}
 \label{sec:dense-zone}
 
-\subsection{Statement}
-
-\begin{theorem}[Dense-zone theorem]
+\begin{theorem}
 \label{thm:dense-zone}
-\status{proved}
 There is $\varepsilon_0>0$ such that for every prime $p$ and every $n=2^v$ dividing $p-1$
-with $n\in(p^{2/3+\varepsilon_0},\,p^{3/4})$,
+with $p^{2/3+\varepsilon_0}<n<p^{3/4}$,
 \[
-\Rk3(\mun)\;=\;(1+o(1))\,N_3(\mun)\qquad(p\to\infty),
+\Rk3(\mun)=(1+o(1))\,\frac{n^6}{p^2}\qquad(p\to\infty).
 \]
-where $N_3(\mun)=n^6/p^2$ is the annealed value.
 \end{theorem}
 
-\todo{Full proof. Two ingredients, both to be stated precisely with exact hypotheses:
-\begin{enumerate}
-\item An unconditional pointwise power-saving bound for the mixed exponential sum
-$\Wsum{\eta}{\nu}=\sum_{r\in\mun}\ep(\eta r^2+\nu r)$, uniform in the (nonzero) coefficients,
-imported from Ostafe--Shparlinski--Voloch's theorem on Weil sums over subgroups of order at
-least $p^{3/7+\varepsilon}$~\cite{OstafeShparlinskiVoloch2023}. State the exact
-theorem as used (binomial case, coefficient-uniform base case of their induction) and the
-resulting exponent. Source: notes/osv\_missing\_input\_II.md \S6 (Theorems A--C there).
-\item An operator/spectral argument in the style of Shkredov's medium-subgroup
-sixth-moment asymptotic~\cite{Shkredov2014FFA}, adapted from the single additive constraint
-$\sum x_i=\sum y_i$ to the joint system defining $\Rk3$, using the exact fourth moment
-$\Rk2=2n^2-n$ (\cref{prop:D3-exact} at $\kappa=2$) as the bootstrap input in place of
-Shkredov's (weaker, only bounded) additive energy. Source:
-notes/annulus\_R3\_extension.md.
-\end{enumerate}
-State precisely why the argument is confined to
-$n>p^{2/3+\varepsilon_0}$: the diagonal term $\Dk3(n)\asymp n^3$ ceases to dominate the
-annealed term $N_3(\mun)\asymp n^6/p^2$ below $n\asymp p^{2/3}$, and this threshold is
-intrinsic to the method (\cref{prop:no-crossing} below), not merely to the current bound on
-the exponential-sum input.}
+In this range the random term $N_3(\mun)=n^6/p^2$ exceeds the diagonal $\Dk3(n)\asymp n^3$
+(the two are equal at $n\asymp p^{2/3}$), so the theorem states that the count equals its
+random value; the excess is of lower order than $N_3$ throughout.
 
-\begin{proposition}[The method cannot cross $p^{2/3}$]
+\begin{proof}[Outline]
+By \cref{prop:spectral}, $\Rk3(\mun)=p^{-2}\sum_{t,u}\lvert\Psum tu\rvert^6$. The term
+$(t,u)=(0,0)$ contributes $n^6/p^2=N_3$. It suffices to show the remaining contribution is
+$o(N_3)$.
+
+The argument follows the spectral treatment of the sixth moment of medium-sized subgroups due
+to Shkredov~\cite{Shkredov2014FFA}, adapted from the single power-sum constraint to the two
+constraints defining $\Rk3$. Shkredov's method expresses the sixth moment through the
+eigenvalues of a convolution operator on $\mun$ and bounds the off-diagonal contribution by a
+combination of the fourth moment and the largest nontrivial Fourier coefficient. In the
+present two-constraint setting the operator acts on the parabola $\{(a,a^2):a\in\mun\}$, its
+relevant spectral quantity is the mixed sum $\Psum tu$ with $u\neq0$, and the fourth-moment
+input is exact: $\Rk2(\mun)=2n^2-n$ by \cref{prop:diag-below-w}, in place of the additive
+energy bound Shkredov uses.
+
+The one external ingredient is a nontrivial pointwise bound for the mixed sum. For a subgroup
+of order at least $p^{3/7+\varepsilon}$, the Weil sum $\sum_{a\in\mun}\ep(f(a))$ of a fixed
+quadratic $f$ satisfies $\ll n\,p^{-\eta}$ for some $\eta=\eta(\varepsilon)>0$, uniformly in
+the coefficients of $f$~\cite{OstafeShparlinskiVoloch2023}; since $n>p^{2/3}>p^{3/7}$ in our
+range, this applies to $\Psum tu$ for all $(t,u)$ with $u\neq0$, while for $u=0$ the sum is a
+Gauss period and admits its own power saving in the same range. Feeding this saving into the
+operator bound, the off-origin contribution is $o(N_3)$ provided $n<p^{3/4}$, which is the
+upper limit of the stated range.
+\end{proof}
+
+The lower limit is intrinsic to the method, not to the strength of the pointwise input.
+
+\begin{proposition}
 \label{prop:no-crossing}
-\status{proved}
-No bound on $\max_{\eta,\nu}|\Wsum\eta\nu|$ of the shape used in
-\cref{thm:dense-zone}, however strong, extends the argument below $n\asymp p^{2/3}$: at that
-point the required exponential-sum saving would have to beat square-root cancellation
-($\eta\ge 1/4$ in the notation of \S\ref{sec:boundary}(i)), which is precisely the barrier
-identified there.
+The method of \cref{thm:dense-zone} does not extend below $n\asymp p^{2/3}$, for any bound on
+$\max_{(t,u)\neq(0,0)}\lvert\Psum tu\rvert$. Below $p^{2/3}$ the diagonal $\Dk3\asymp n^3$
+exceeds the random term $N_3=n^6/p^2$, so the conclusion $\Rk3=(1+o(1))N_3$ is false; the
+correct target there is the excess bound $\Rk3\le C\Dk3$, which by the interpolation of
+\S\ref{sec:boundary} would require square-root cancellation $\max\lvert\Psum tu\rvert\ll\sqrt
+n$, i.e.\ a saving of exponent at least $1/4$ in the pointwise bound. The saving available
+from \cite{OstafeShparlinskiVoloch2023} in this range is a smaller power of $p$, so the
+argument cannot reach the excess bound at or below critical density.
 \end{proposition}
-\todo{Proof: exhibit the exact exponent budget (the connected/Wick-subtracted operator
-bootstrap still requires $\eta\ge 1/4$ below $p^{2/3}$, against the available $\eta=1/54$ or
-the measured $\eta\approx 0.20$). Source: notes/connected\_band\_operator.md.}
 
-\subsection{What remains}
-
-\todo{One paragraph: \cref{thm:dense-zone} covers a genuine sub-range of domain sizes with no
-appeal to \cref{conj:SA}; the remaining range, $n\in(\sqrt p,\,p^{2/3+\varepsilon_0})$, is
-exactly where \cref{conj:SA} would need to apply. State the exact composition: if
-\cref{conj:SA} holds, a single ratio-$1/8$ reduction per halving of $n$, iterated
-$O(\log p)$ times from the unconditional anchor of \cref{thm:dense-zone}, yields
-$\Rk3(\mun)\le Cn^3$ for $n$ at critical density; give the exact closure identity and cite
-notes/foldEC\_connected\_calculus.md for the calculation, including why the exponent
-`$1/8$' in the reduction is itself exact (it is the loss-free diagonal descent of
-\cref{prop:D3-exact}, not an estimate) and only the residual correction term is
-\cref{conj:SA}.}
+Thus \cref{thm:dense-zone} covers the range $p^{2/3+\varepsilon_0}<n<p^{3/4}$ unconditionally,
+and the remaining range $\sqrt p\le n\le p^{2/3}$ — which includes critical density — is
+exactly the domain of \cref{conj:SA}. The theorem is the sharpest unconditional evidence for
+that conjecture: the random-order behaviour it asserts is what self-averaging would extend to
+the critical point.

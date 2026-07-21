@@ -1,34 +1,55 @@
-\section{List size as a torsion-fiber count}
+\section{List size and the counting problem}
 \label{sec:list-fiber}
 
-\todo{Full section. Source: notes/paper\_background\_pre\_session.md \S3.1,
-locator\_correspondence.md, Proxigap/Locator.lean.}
+We recall how the worst-case list size of $\mathrm{RS}[\mun,k]$ is expressed through a fiber
+count, and how that count is the quantity $\Rk3$ of Part~\ref{part:one}. We follow the
+formulation of~\cite{ABF680}.
 
-\subsection{Reed--Solomon codes on smooth domains}
+\subsection{Codes, lists, and agreement}
 
-\todo{Define $\mathrm{RS}[\mun,k]$ (evaluations on $\mun$ of degree-$<k$ polynomials, rate
-$\rho=k/n$); define the list $\Lambda(\mathrm{RS},\delta,f)$ and the worst-case list size
-$\Lambda_{\max}(m)$ at agreement radius corresponding to $m$ points, following~\cite{ABF680}
-Def.~2.8.}
+For the evaluation domain $\mun$ and dimension $k=\rho n$, the code is
+$\mathrm{RS}[\mun,k]=\{(f(a))_{a\in\mun}:\deg f<k\}$. For a received word $g\in\Fp^{\mun}$
+and a radius $\delta$, the list is
+\[
+\Lambda(g,\delta)=\{c\in\mathrm{RS}[\mun,k]:\ \operatorname{agr}(c,g)\ge(1-\delta)n\},
+\]
+where $\operatorname{agr}$ is the number of agreeing coordinates. The worst-case list size at
+agreement $m=(1-\delta)n$ is $\Lambda_{\max}(m)=\max_g|\Lambda(g,\delta)|$. The list-decoding
+challenge of~\cite{ABF680} asks, for the interleaved codes $\mathrm{RS}[\mun,k]^{\equiv s}$,
+for the largest radius at which $\Lambda_{\max}$ stays below a target fraction of the field.
 
-\begin{theorem}[Locator correspondence]
-\label{thm:locator}
-\status{proved, Lean-verified: \texttt{Proxigap/Locator.lean}}
-\todo{State the exact bijection between the fiber $\{M: |M|=m,\ E_w(M)=z\}$ of the
-elementary-symmetric-function map $E_w$ and the list $\{R\in P_{<k}:\mathrm{agr}(R,f_z)\ge
-m\}$, both at agreement exactly $m$; conclude $\Lambda_{\max}(m)=\max_z|\{M:E_w(M)=z\}|$.}
-\end{theorem}
+\subsection{The fiber correspondence}
 
-\subsection{The connection to \texorpdfstring{$\Rk\kappa$}{R\_kappa}}
+A codeword agreeing with $g$ on a set $M\subseteq\mun$ of size $m$ is determined by the
+degree-$<k$ interpolant through $M$; the compatibility of that interpolant with $g$ off $M$ is
+governed by the elementary symmetric functions of $M$. Writing $w=m-k$ and letting
+$E_w(M)=(e_1(M),\dots,e_w(M))$ be the top $w$ elementary symmetric functions of $M$, the
+number of codewords agreeing with a suitable word on exactly $m$ points equals the number of
+sets $M$ of size $m$ with a prescribed value of $E_w$. This is the locator correspondence
+(a bijection between the agreement list and a fiber of $E_w$); consequently
+\[
+\Lambda_{\max}(m)=\max_{z}\ \#\{M\subseteq\mun:\ |M|=m,\ E_w(M)=z\}.
+\]
 
-\todo{Explain: $E_w(M)=z$ for varying $M$ with $|M|=m=\kappa$ is exactly the fiber structure
-of \cref{eq:R3-def} when $\kappa=3$ (and the $\kappa$-fold generalization for larger $m$);
-the worst-case fiber size at $\kappa=3$ is controlled by $\Rk3$ via
-$\max_z|\mathrm{fiber}|^2\le\sum_z|\mathrm{fiber}|^2 \le \Rk3$ crudely, and by the sharper
-level-set relation of \S\ref{sec:dense-zone} when more is known. State precisely which
-moment order $\kappa$ corresponds to which $m$, and flag that the full prize (worst-case
-list size at $m=\Theta(n)$) requires control of \emph{all} moments, not only $\kappa=3$;
-$\kappa=3$ is the base case of a tower (the `fold') reducing higher $m$ to lower $m$ at half
-the domain size --- summarize the tower without re-deriving it, citing
-notes/fold\_axis\_synthesis.md, notes/fold\_moment\_recursion.md, and
-notes/tower\_kappa\_audit.md for exactly how much of the tower is unconditionally closed.}
+Fixing the first $w$ power sums is equivalent, by Newton's identities, to fixing $E_w$. The
+number of \emph{pairs} of sets sharing a value of $E_w$ is therefore a Vinogradov count of the
+kind studied in Part~\ref{part:one}: for the first non-trivial parameters $w=2$ and $m$ small,
+the pair count is $\Rk3(\mun)$, and a bound $\Rk3\ll n^3$ controls the second moment of the
+fiber sizes, hence $\Lambda_{\max}$ at the corresponding agreement, up to the passage from a
+second moment to a maximum discussed in \S\ref{sec:dense-zone}.
+
+\subsection{Interleaving and the reduction in agreement}
+
+The full challenge concerns agreement $m=\Theta(n)$, i.e.\ $w=\Theta(n)$, not the bounded $w$
+of the previous paragraph. The interleaving structure $\mathrm{RS}^{\equiv s}$
+of~\cite[Def.~2.13]{ABF680} relates a code on $\mun$ at a given agreement to a code on the
+subgroup $\mu_{n/2}$ at half the parameters: an $s$-fold interleaving is $s$ fast Fourier
+transforms of size $n/s$, and running this in reverse expresses the list at $(\mun,m)$ as a
+weighted census of lists at $(\mu_{n/2},m/2)$ together with a boundary term. Iterating relates
+agreement $\Theta(n)$ on $\mun$ to bounded agreement on a subgroup of the tower
+$\mun\supset\mu_{n/2}\supset\cdots$. The base of this reduction is the bounded-$w$ count, i.e.\
+$\Rk3$; the higher steps are the same counting problem at successive domain sizes. In
+particular \cref{conj:SA} is the base case, and the structured part of each list (the
+diagonal, corresponding in the coding picture to a structured sublist) is exactly the part
+that survives the interleaving unchanged, while the excess is the generic remainder whose
+control is at issue.
