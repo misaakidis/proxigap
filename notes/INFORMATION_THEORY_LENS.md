@@ -107,8 +107,10 @@ list-decoding beyond Johnson is *not available*, which is our residue.
 > code" was too strong.
 
 This is a fifth independent field arriving at the same wall (after coding theory, statistical
-mechanics, number theory, and complexity), and the first where the standard response —
-substitute a better-behaved code — is visible and unavailable to us.
+mechanics, number theory, and complexity) — and, with the correction above, the sharpest external
+calibration we have: **the lossless regime has been reached only with PV codes, while RS has been
+shown to reach only the lossy regime, and whether RS can be lossless is open there as it is
+here.** (R) is a sharper form of that open question.
 
 ## 6. Net
 
@@ -120,7 +122,8 @@ substitute a better-behaved code — is visible and unavailable to us.
 | entropy method (Shearer/Han) | **[DERIV] provably caps at Johnson** via GV = Johnson; closed |
 | block-conditioned entropy recursion | closed by `PROOF_STRATEGY.md` §2 (recursion class) |
 | folding as extraction; residue = "is RS on `μ_n` a lossless condenser?" | **useful reframing**, names the exact object |
-| GUV use Parvaresh–Vardy, *not* RS, precisely because of this | **corroboration**; the standard workaround is closed to FRI |
+| GUV: RS gives a **lossy** condenser (`1−α` of min-entropy); PV gives the **lossless** one | **[VERIFIED at source]** `refs/TR06-134.pdf`. (R) = "the RS condenser is lossless up to `poly`" — open there too |
+| lossless condenser ⟺ bipartite expander with expansion "greater than half the left degree" | **[VERIFIED at source]** — this is Kahale's `d/2` spectral barrier, i.e. our ℓ² exclusion proved independently |
 
 **Bottom line.** Information theory supplies the sharpest available *statement* of the problem
 and one genuine new impossibility, and it independently confirms the diagnosis from a fifth
