@@ -205,7 +205,17 @@ So (R) reduces to: **bound `N_sp` (equivalently the gas) by `poly(n)`, uniformly
   measurement is `2730`. So the `p`-dependence is **pure density, not arithmetic**: the
   large-`N_sp` primes are the *small* ones (`sup_p N_sp = Θ(n)` when `n+1` is a Fermat prime),
   not primes in any special class.
-- `N_sp ≤ 2` measured at `m = 5, 6`, with `Λ₀ = 0` there — **pure-gas fibres**.
+- ~~`N_sp ≤ 2` at `m = 5, 6`~~ — **REFUTED (`newton_obstruction_audit.md`)**, an `n ≤ 32`
+  artefact of the same "small-sample cap" kind as the five `p_min` errors. At `n = 64, m = 6`:
+  the density term reaches `N_sp = 33` (tracking the null `C(n,m)/(n p²)` to ~7%), **and a
+  large-`p` arithmetic outlier gives `N_sp = 3` at `p = 7937 ≈ 1.94 n²` — 161× the density
+  null, at a prime nearly twice `n²`** (well inside the "safe" large-`p` regime the old sample
+  lived in). The counting-generic term scales `~n/m!` at fixed density, so **no constant cap
+  exists asymptotically**; the honest object is `max(density term, arithmetic outlier)`. `Λ₀ = 0`
+  at `m = 5, 6` still holds (pure-gas fibres). Breaks no theorem — `N_sp` here is exactly the
+  open (R7). **Note: the `p = 7937` outlier is the first sign of genuine arithmetic (non-density)
+  structure in `N_sp` at large `p`, absent at `m = 4` — i.e. the `m`-dependence showing teeth
+  precisely where the residue lives.**
 - `ε` (off-multiple mass): `0` when `d₀ | m`, else `1.25–7.71`; `O(1)` in all cases.
 - Generic tail empty at `C = 3` (18/18 cases); the max is attained at distinguished
   fibres, not generic ones.

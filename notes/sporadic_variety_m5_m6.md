@@ -329,10 +329,22 @@ minor sharpening of `THE_RESIDUE.md` §4 and `rem_extreme_value.md` §15, record
 | **5** | 16, 32, 64 | 5 each | 0, **1**, **2** | 0, 0, 0 |
 | **6** | 16, 32, 64 | 5 each | 0, **2**, **2** | 0, 0, 0 |
 
-Consistent with the banked picture (`N_sp` small, growing with `m`, no growth in `n`), and it
 extends `N_sp` measurements to `m = 5` for the first time. Note again `Λ_0 = 0` for
 `m = 5, 6` — these fibres are **pure gas**, which makes them the cleanest available probes of
 the sporadic term.
+
+> **⚠ CORRECTION (2026-07-21, `newton_obstruction_audit.md`).** The `max_p N_sp = 2` figures
+> above are an **`n ≤ 32` / near-`p*` sampling artefact** — the same small-sample-cap error as
+> the five `p_min` cases. A meet-in-the-middle counter (cross-checked 4/4 against this table)
+> extended the range and found, **at `n = 64, m = 6`**: the density regime (`p ≈ 3n`) reaching
+> `N_sp = 33` (tracking the null to ~7%), and — more importantly — a **large-`p` arithmetic
+> outlier `N_sp = 3` at `p = 7937 ≈ 1.94 n²`, which is 161× the density null**, three clean
+> `μ_n`-orbits, at a prime nearly twice `n²`. So there is **no constant cap** (the density term
+> scales `~n/m!`), and the honest object is `max(density, arithmetic outlier)`. This does not
+> touch the geometry results of this note (char-0 irreducibility + Lang torsion finiteness); it
+> corrects only the §4.1 calibration. The `p = 7937` datum is the first evidence of genuine
+> arithmetic (non-density) structure in `N_sp` at large `p` — absent at `m = 4` — i.e. the
+> `m`-dependence appearing exactly in the open regime.
 
 ### 4.2 The truth tracks the density heuristic, not the trivial bound
 
@@ -529,7 +541,7 @@ short of the target, it is short of the target even at its theoretical maximum.
 | Katz `p^{d/2}` version ⟺ `w > (m−1)/2`; at `w=2` still `m = 4` only | **[DERIV, Katz IMRN 2007 cited]** |
 | route closes `m ≤ 4`, provably vacuous for `m ≥ 5`, at every `n`; `f(n) = 4` constant | **[DERIV — the main output]** |
 | at `m ≈ n/2`: Weil exceeds trivial by `n^{Θ(n²)}`; trivial itself `n^{Θ(n)}` | **[DERIV]** |
-| `N_sp ≤ 2` measured at `m=5,6`, `n ≤ 64`; `Λ_0 = 0` there (pure gas) | **[MEASURED, exact]** |
+| ~~`N_sp ≤ 2` at `m=5,6`~~ REFUTED (n<=32 artefact; N_sp=33 density + outlier N_sp=3 at p=7937=1.94n^2, 161x null at n=64,m=6); `Λ_0 = 0` there stands | **[CORRECTED, see §4.1]** |
 | `T_quad/T_full` up to `18×`: the eliminate-`x_m` proxy fails for `m ≥ 5` | **[MEASURED]** |
 | `Λ_max = O(n^{7/4})` at `m=4` is **crossover-specific**; uniform in `p` the same method gives `O(n²)` | **[correction, minor]** |
 | absolute irreducibility of `V_{m,w}` for `w ≥ 4` (`deg = w! ≥ 24`) | **[OPEN — Lang–Weil test INCONCLUSIVE at accessible `p`; needed wherever ★★ holds, i.e. small gap, but that regime is already inside the proved region]** |
