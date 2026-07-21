@@ -3,13 +3,19 @@
 
 The elementary and characteristic-zero parts of Part~\ref{part:one} have been formalized in
 Lean~4 (with \texttt{mathlib}). We record the statements and their status. All items below are
-complete, with no unproved steps, on the standard axioms \texttt{propext},
-\texttt{Classical.choice}, and \texttt{Quot.sound}.
+on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound};
+the characteristic-zero rigidity, the antipodal lemma, and the $\Rk2$ identity are fully
+proved, while the general closed form for $\Dk3$ is the one item with a remaining gap
+(see below).
 
 \begin{itemize}
-\item The closed form $\Dk3(n)=6n^3-9n^2+4n$ for the diagonal count (\cref{prop:D3}), and the
-identity $\Rk2(\mun)=2n^2-n$, together with the general statement that the moment equals its
-diagonal below the constraint threshold (\cref{prop:diag-below-w}).
+\item The identity $\Rk2(\mun)=2n^2-n$ and the general statement that the moment equals its
+diagonal below the constraint threshold (\cref{prop:diag-below-w}), both proved in full for
+arbitrary $n$ and arbitrary field.  The closed form $\Dk3(n)=6n^3-9n^2+4n$ for the diagonal
+count (\cref{prop:D3}) is kernel-verified by \texttt{decide} for $n\le 4$ and by
+\texttt{norm\_num} spot-checks at $n=8,12$; the general case reduces to a single
+combinatorial input (orbit--stabiliser for the $S_3$-action) that is verified numerically to
+$n=72$ but not yet formally proved for all~$n$.
 
 \item The characteristic-zero rigidity of \cref{thm:char0} for $2$-power $n$: two triples of
 $n$-th roots of unity with equal first and second power sums coincide as multisets. The proof

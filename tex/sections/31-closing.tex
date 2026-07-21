@@ -1,0 +1,31 @@
+\section{Concluding remarks}
+\label{sec:closing}
+
+The results of this paper divide the list-size question for smooth Reed--Solomon domains into
+a part that is settled and a part that is not, and identify the boundary between them. The
+count $\Rk3$ splits into a diagonal, evaluated in closed form, and an excess that exists only
+after reduction modulo $p$ (\cref{thm:char0}). The excess is of its random order on average
+over the prime, and in a range of domain sizes bounded away from critical density this holds
+per prime (\cref{thm:dense-zone}); \cref{prop:no-crossing} shows that this range is the
+largest the present method reaches. What is left is the passage from the average to the
+individual prime at critical density, which is \cref{conj:SA}.
+
+Two lines of further work are visible from here. The first is to estimate the variance of
+$\Exc(n;p)$ over the admissible primes. The exact evaluation of the count makes this
+accessible by the same computation that produced the averages of \S\ref{sec:annealed}, and a
+variance bound would limit the number of primes at which the excess can approach the diagonal,
+which is a weaker but still useful form of \cref{conj:SA}. The second is to carry the
+interleaving reduction of \S\ref{sec:list-fiber} through the higher levels of the tower with
+the boundary terms controlled, which is what would convert a bound at the base of the tower
+into a bound at agreement $\Theta(n)$.
+
+The scope of what is claimed should be stated plainly. This paper does not resolve the
+list-decoding challenge of~\cite{ABF680}, and it does not prove \cref{conj:SA}.
+\Cref{thm:dense-zone} covers a genuine but partial range of domain sizes, and its proof
+adapts an existing spectral method to a two-constraint setting in a way we outline rather
+than carry out in full. The full worst-case problem at agreement $\Theta(n)$ requires, beyond
+\cref{conj:SA} at the base of the interleaving tower, the analogous control at the higher
+levels, which we have not established. What the paper provides is a reduction of the
+smooth-domain list-size problem at its critical density to a single arithmetic statement about
+the excess, the unconditional facts surrounding that statement, and the consequences of both
+for the choice of field.

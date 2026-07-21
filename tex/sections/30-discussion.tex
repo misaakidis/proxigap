@@ -1,35 +1,69 @@
 \section{Discussion}
 \label{sec:discussion}
 
-The results of this paper divide the list-size question for smooth Reed--Solomon domains into
-a part that is settled and a part that is not, and identify the boundary between them
-precisely. The count $\Rk3$ splits into a diagonal, evaluated in closed form, and an excess
-that exists only after reduction modulo $p$ (\cref{thm:char0}). The excess is of its random
-order on average over the prime, unconditionally so in a range of domain sizes bounded away
-from critical density (\cref{thm:dense-zone}), and \cref{prop:no-crossing} shows that this
-range is the largest the present method reaches. What is left is the passage from the average
-to the individual prime at critical density, which is \cref{conj:SA}.
+The decomposition used here is not specific to Reed--Solomon codes, and the statement left
+open belongs to a family of questions studied in several fields. This section records those
+connections. They are offered to place the problem, not as technical input: none of the
+results below is used in the proofs of \S\S\ref{sec:system}--\ref{sec:dense-zone}, and we do
+not claim that the techniques developed in those settings transfer.
 
-The structure exposed here — an exact, symmetry-forced part together with a remainder that is
-random on average — is the same one that organizes list decoding through the interleaving
-reduction of \S\ref{sec:list-fiber}: the diagonal corresponds to the structured sublist and
-the excess to the generic remainder. The point at which the elementary treatment stops is the
-point at which the count first admits solutions that are not forced by symmetry, namely the
-third moment, where two power sums no longer pin a triple. Below that order the count is
-determined; at it, arithmetic enters.
+\subsection{Where the elementary treatment stops}
 
-\Cref{conj:SA} is a statement of a familiar type: a quantity whose average is understood, with
-the open question being whether it concentrates around that average across an ensemble. We
-have not used any external theory of concentration, and state the analogy only to locate the
-problem. A direct line of attack is to compute the variance of $\Exc(n;p)$ over the admissible
-primes, which the exact evaluation of the count makes accessible; we have not carried this
-out.
+The count $\Rk3$ is determined by symmetry up to the point at which the fibres of the
+constraint map acquire positive dimension. For $\kappa$ variables subject to $w$ power-sum
+constraints with $\kappa\le w$, the fibre over a fixed value of the constraints is a single
+multiset (\cref{prop:diag-below-w}), and the count is exactly its diagonal. At $\kappa=3$,
+$w=2$ the fibre is a curve, and non-diagonal solutions become possible; this is where the
+arithmetic of the domain enters, and it is also where the analytic difficulty of
+\S\ref{sec:boundary} appears. The same criterion --- locate the first constraint system whose
+fibres are positive-dimensional --- applies verbatim to other structured counting problems,
+for instance to other evaluation domains or to codes defined by different algebraic
+conditions. We state it as an observation about this system rather than as a theorem, since
+what makes it useful is the accompanying exact evaluation of the diagonal, which must be
+redone in each case.
 
-Finally, the scope. This paper does not resolve the list-decoding challenge of~\cite{ABF680}.
-It does not prove \cref{conj:SA}. \Cref{thm:dense-zone} covers a genuine but partial range of
-domain sizes, and the full worst-case problem at agreement $\Theta(n)$ requires, beyond
-\cref{conj:SA} at the base of the interleaving tower, the analogous control at the higher
-levels, which we have not established. What the paper provides is a reduction of the smooth-domain
-list-size problem, at its critical density, to a single arithmetic statement about the excess,
-together with the unconditional facts surrounding that statement and their consequences for
-field choice.
+\subsection{Averages and individual instances}
+
+\Cref{conj:SA} asserts that a quantity whose average is understood does not deviate far from
+that average at any individual instance. Statements of this shape occur in several areas.
+
+In the theory of disordered systems, a quantity depending on a random environment is called
+self-averaging when its value concentrates, as the system size grows, around its expectation
+over the environment; the distinction between averaging over the environment and fixing it is
+standard, and much of the technical difficulty in that subject lies in passing from the first
+to the second. In computational complexity, worst-case to average-case reductions address the
+same gap in the opposite direction, seeking to derive hardness at every instance from hardness
+on average. In probability, the passage is the subject of concentration inequalities, which
+bound the deviation of a function of many independent inputs from its mean.
+
+The analogy is structural, and its limits should be stated. In our setting the ensemble is a
+set of primes, the ``environment'' is the choice of prime, and there is no independence to
+exploit: the excess is a deterministic arithmetic quantity, and the averaging is over an
+arithmetic family, not a product measure. None of the standard concentration machinery
+applies directly for this reason. What the analogy does supply is a natural line of attack,
+namely to estimate the variance of $\Exc(n;p)$ over the admissible primes, which would bound
+the number of primes at which the excess can be large; \S\ref{sec:closing} returns to this.
+
+\subsection{Structured and generic parts of a list}
+
+The split of $\Rk3$ into diagonal and excess matches the way lists are described in the
+coding-theoretic literature on smooth domains, where one distinguishes a structured sublist,
+whose members are related to one another by symmetries of the evaluation domain, from a
+generic remainder. In our count the diagonal is the structured part: it consists of the
+solutions forced by rearrangement, it is exactly enumerable, and it is what survives the
+interleaving reduction of \S\ref{sec:list-fiber} unchanged. The excess is the generic
+remainder. The reduction in \S\ref{sec:list-fiber} thus expresses a coding-theoretic
+dichotomy in arithmetic terms, and \cref{thm:char0} identifies the source of the generic part
+as reduction modulo $p$ rather than any structure of the domain over $\mathbb{Q}$.
+
+\subsection{Higher-order correlations}
+
+A bound on $\Rk2$, the fourth moment, is a statement about pairwise correlations in $\mun$
+and is exact here. The open statement concerns the sixth moment, that is, correlations of
+order three. This distinction --- pairwise information being available while the next order is
+not --- recurs in the study of pseudorandom structures, where expansion properties expressible
+through second moments are often accessible while their higher-order analogues are not. The
+counting problem studied here is a concrete instance in which the second-order information is
+not merely available but exact, so that the difficulty is isolated cleanly at the next order.
+Whether the higher-order mixing properties studied for other combinatorial structures bear on
+$\mun$ is not addressed by the present work.

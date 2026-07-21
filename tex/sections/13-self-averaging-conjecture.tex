@@ -22,22 +22,23 @@ but that no prime sees a value larger, by more than a constant, than the diagona
 one input, beyond the results of this paper, that yields the worst-case list bound of
 Part~\ref{part:two}.
 
-\subsection{Equivalent form}
+\subsection{A related spectral formulation}
 
-\Cref{conj:SA} has a spectral formulation. Let $\rchar$ be a character of $\Fpx$ of order
+There is a closely related statement in spectral form; it is not equivalent to
+\cref{conj:SA}, being an asymptotic rather than a bounded-ratio assertion, but it is the shape
+in which the difficulty of \S\ref{sec:boundary} appears. Let $\rchar$ be a character of $\Fpx$ of order
 $D$, and for a triple of indices $J=(j_1,j_2,j_3)$ let $C_J$ be the triple product of the
-twisted sums $\Tsum{j_i}t=\sum_{a\in\mun}\rchar^{j_i}(a)\ep(a+ta^2)$. The count $\Rk3$ is the
-diagonal of the correlation $\langle C_J,C_{J'}\rangle$; the target is that this correlation,
-summed over the admissible index pairs, is near-diagonal:
+twisted sums $\Tsum{j_i}t=\sum_{a\in\mun}\rchar^{j_i}(a)\ep(a+ta^2)$. The count $\Rk3$ is the sum of the correlations $\langle C_J,C_{J'}\rangle$ over admissible
+pairs; the statement in question is that the second moment of these correlations is
+near-diagonal:
 \[
 \sum_{(J,J')\ \text{admissible}}\bigl\lvert\langle C_J,\,C_{J'}\rangle\bigr\rvert^2
 \ \le\ (1+o(1))\cdot(\text{diagonal}).
 \]
 Here a pair $(J,J')$ is admissible when $\sum_i j_i\equiv\sum_i j_i'\pmod D$. The
 restriction to admissible pairs (those compatible with this selection rule)
-$\sum_i j_i\equiv\sum_i j_i'$) is necessary: the unrestricted second moment is not
-near-diagonal at critical density, as the diagonal slice already exceeds it by a factor growing
-with $n$. This is the form in which the difficulty was described in \S\ref{sec:boundary}: the
+$\sum_i j_i\equiv\sum_i j_i'$) is necessary: without it the second moment exceeds its diagonal by a factor growing with $n$,
+so no near-diagonal statement can hold. This is the form in which the difficulty was described in \S\ref{sec:boundary}: the
 family grows with the conductor.
 
 \subsection{What is known unconditionally}
@@ -48,16 +49,16 @@ Several pieces of \cref{conj:SA} are unconditional.
 its diagonal-level and characteristic-zero structure is exact and, in the $2$-power case,
 formally verified (appendix).
 
-\emph{The dense range.} \Cref{thm:dense-zone} (\S\ref{sec:dense-zone}) proves the
-random-order behaviour unconditionally for $p^{2/3+\varepsilon}<n<p^{3/4}$, the sharpest
-unconditional instance of \cref{conj:SA}-type behaviour. \Cref{prop:no-crossing} shows this
-range cannot be extended below $n\asymp p^{2/3}$ by the same method, and the remaining range
-down to critical density is exactly where \cref{conj:SA} is needed.
+\emph{The dense range.} \Cref{thm:dense-zone} (\S\ref{sec:dense-zone}) gives the
+random-order behaviour for $p^{2/3+\varepsilon}<n<p^{3/4}$, modulo the spectral step isolated
+there. \Cref{prop:no-crossing} shows the conclusion is false below $n\asymp p^{2/3}$, where
+the diagonal overtakes the random term; the range down to critical density is where
+\cref{conj:SA} is needed.
 
-\emph{Reduction to bounded order.} The full worst-case list-size problem (agreement
-$m=\Theta(n)$) reduces to the case of bounded moment order through the interleaving structure of
-\S\ref{sec:list-fiber}; \cref{conj:SA} is the base case of that reduction, and the higher cases
-are governed by the same phenomenon at successive domain sizes.
+The reduction of the full worst-case problem (agreement $m=\Theta(n)$) to bounded moment order
+through the interleaving structure of \S\ref{sec:list-fiber} is not unconditional: the
+boundary terms at each level of the tower require control we have not established.
+\Cref{conj:SA} is the base case of that reduction.
 
 \subsection{Remarks}
 

@@ -59,15 +59,16 @@ constraints.
 
 \begin{proposition}
 \label{prop:diag-below-w}
-Let $R_{\kappa,w}(\mun)$ count pairs $(a,b)\in\mun^\kappa\times\mun^\kappa$ with
-$\sum_i a_i^j=\sum_i b_i^j$ for $1\le j\le w$. If $\kappa\le w$ then every solution is
+Let $p>\kappa$ and let $R_{\kappa,w}(\mun)$ count pairs $(a,b)\in\mun^\kappa\times\mun^\kappa$
+with $\sum_i a_i^j=\sum_i b_i^j$ for $1\le j\le w$. If $\kappa\le w$ then every solution is
 diagonal. In particular the system in \cref{prop:spectral} $(\kappa=3,\,w=2)$ is the first in
 which non-diagonal solutions can occur.
 \end{proposition}
 
 \begin{proof}
 The first $\kappa$ power sums of a multiset of size $\kappa$ determine its elementary
-symmetric functions by Newton's identities, hence the monic polynomial of degree $\kappa$
+symmetric functions by Newton's identities, which require inverting $1,\dots,\kappa$ and so
+are available since $p>\kappa$; hence the monic polynomial of degree $\kappa$
 with that multiset as its roots, hence the multiset. If $w\ge\kappa$, the constraints for
 $j=1,\dots,\kappa$ already force $\{a\}=\{b\}$.
 \end{proof}
@@ -98,7 +99,8 @@ Consider the relation $\sum_i a_i-\sum_i b_i=0$, a vanishing sum of at most six 
 of unity with coefficients in $\{+1,-1\}$. Since $n$ is a power of two, every vanishing sum
 of $n$-th roots of unity is a nonnegative integer combination of rotated antipodal pairs
 $\{\eta,-\eta\}$ with $\eta^{n}=1$: the only rational prime dividing $n$ is $2$, and by the
-classification of vanishing sums of roots of unity of prime-power order the minimal relations
+classification of vanishing sums of roots of unity of prime-power
+order~\cite{ConwayJones1976,LamLeung2000} the minimal relations
 are exactly $\eta+(-\eta)=0$. Hence the two multisets $\{a_i\}$ and $\{b_i\}$ can be matched,
 after cancellation, into antipodal pairs $\{\eta,-\eta\}$; equivalently the multiset
 difference is supported on such pairs.
@@ -112,13 +114,18 @@ relation; balancing the two relations simultaneously forces the number of unmatc
 to be zero. Thus $A=B$ as multisets.
 \end{proof}
 
-A self-contained formal version of \cref{thm:char0} for $2$-power $n$, together with the
-underlying antipodal vanishing-sum lemma, is described in the appendix. Over $\mathbb{C}$ the
-statement is an instance of the fact that a fixed subvariety of a torus meets the torsion
-points only in a controlled way; for the two forms defining our system, effective forms of
-that principle~\cite{AlievSmyth2012} show there are no isolated non-diagonal torsion solutions
-of any order, and the only positive-dimensional family of solutions is present when $3\mid n$,
-hence never for $n=2^v$.
+The step balancing the two relations admits a short case analysis over the possible pairings,
+which we omit here; a self-contained formal version of \cref{thm:char0} for $2$-power $n$,
+together with the underlying antipodal vanishing-sum lemma, is described in the appendix.
+
+Over $\mathbb{C}$ the statement is an instance of the theorem of
+Laurent~\cite{Laurent1984} that a subvariety of a torus meets the torsion points in a finite
+union of torsion cosets; effective forms of that theorem~\cite{AlievSmyth2012} bound the
+number of such cosets for a given degree. For the two forms defining our system, a direct
+computation shows that there are in fact no isolated non-diagonal torsion solutions of any
+order, and that the only positive-dimensional family occurs when $3\mid n$, hence never for
+$n=2^v$; \cref{thm:char0} is the case of that computation we use, and is proved above
+independently of it.
 
 \begin{corollary}
 \label{cor:modp}

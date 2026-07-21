@@ -3,8 +3,9 @@
 
 This section explains what makes the excess hard to bound at the critical density, in a form
 that does not depend on any particular method. The content is a single reduction: controlling
-$\Exc(n;p)$ at $n\asymp\sqrt p$ is equivalent to square-root cancellation for an exponential
-sum over $\mun$, and that cancellation lies just beyond the reach of the available estimates.
+$\Exc(n;p)$ at $n\asymp\sqrt p$ would follow from square-root cancellation for an exponential
+sum over $\mun$, and that cancellation lies beyond the reach of the available estimates. The
+implication is in one direction only, and \S\ref{ssec:lossy} records that it is lossy.
 
 \subsection{Reduction to a pointwise sum}
 
@@ -24,11 +25,11 @@ cancellation for the mixed sum
 \[
 \Psum tu=\sum_{a\in\mun}\ep(ta+ua^2)
 \]
-uniformly in $(t,u)$. Conversely such a bound is essentially necessary for the interpolation
-route: \eqref{eq:interp} is the only elementary way to pass from the exact fourth moment to
-the sixth.
+uniformly in $(t,u)$. The implication runs only in this direction; \eqref{eq:interp} is lossy,
+as the next subsection records.
 
 \subsection{Why the required cancellation is at the boundary}
+\label{ssec:lossy}
 
 For a single subgroup of order $n\asymp\sqrt p$, the sum $\Psum tu$ is a complete quadratic
 exponential sum restricted to $\mun$. Completing the restriction to a sum over all of $\Fpx$
@@ -47,8 +48,8 @@ structure of the sixth moment rather than from the pointwise maximum alone.
 An alternative to the pointwise route is to bound the sixth moment by a second-moment (large
 sieve or Cauchy--Schwarz) inequality over the family of twisted sums whose diagonal is
 $\Rk3$. Any such inequality is controlled from below by the diagonal contribution of that same
-family, which at critical density already equals the trivial bound; a second-moment estimate
-therefore cannot improve on the triangle inequality here. This is the reason the problem is
+family, which at critical density already equals the trivial bound; the second-moment
+estimates of this shape therefore cannot improve on the triangle inequality here. This is the reason the problem is
 not resolved by the equidistribution and large-sieve theory for families of exponential sums:
 those theorems are quantitative when the family is fixed and the field grows, whereas the
 family relevant here grows with the conductor, at exactly the rate of the cancellation sought.

@@ -3,51 +3,55 @@
 
 \subsection{Reed--Solomon codes on smooth domains}
 
-For a prime $p$, an evaluation domain $S\subseteq\Fp$ of size $n$, and a dimension
-$k=\rho n$, the Reed--Solomon code $\mathrm{RS}[S,k]$ consists of the evaluation vectors
-$(f(x))_{x\in S}$ of polynomials $f\in\Fp[X]$ of degree less than $k$; the ratio $\rho$ is
-the rate. When $S=\mun$ is a multiplicative subgroup whose order $n$ is a power of two,
-encoding and interpolation are fast Fourier transforms over $\Fp$. Domains of this kind are
-the evaluation domains of the FRI protocol and of the STARK proof systems built on it, and
-the soundness of those systems is a quantitative statement about how many codewords can
-simultaneously be close to a given word, and about how proximity to the code behaves along
-lines of words.
+Three radii organize the list-decoding behaviour of a Reed--Solomon code of rate
+$\rho$. Below the unique-decoding radius $(1-\rho)/2$ each word has at most one
+nearby codeword. Up to the Johnson radius $1-\sqrt\rho$ the number of codewords
+within relative distance $\delta$ of any word is bounded by a polynomial in $n$,
+uniformly over words and over codes. Between the Johnson radius and the capacity
+radius $1-\rho$ the situation is more delicate: a polynomial bound is known for
+random codes and for algebraically generic evaluation domains, but for a fixed
+structured domain such as $\mun$ it is not known in general, and recent work
+shows it can fail close to capacity. The proximity gaps of~\cite{BCIKS20}
+express a companion dichotomy for affine lines of words: up to the Johnson
+radius, a line either has almost all of its points close to the code or has only
+a small fraction close, with nothing in between. This dichotomy is what FRI
+consumes.
 
-Three radii organize the list-decoding behaviour of a Reed--Solomon code. Below the
-unique-decoding radius $(1-\rho)/2$ each word has at most one nearby codeword. Up to the
-Johnson radius $1-\sqrt\rho$ the number of codewords within relative distance $\delta$ of any
-word is bounded by a polynomial in $n$, uniformly over words and over codes. Between the
-Johnson radius and the capacity radius $1-\rho$ the situation is more delicate: a polynomial
-bound is known for random codes and for algebraically generic evaluation domains, but for a
-fixed structured domain such as $\mun$ it is not known in general, and recent work shows it
-can fail close to capacity. The proximity gaps of~\cite{BCIKS20} express a companion
-dichotomy for affine lines of words: up to the Johnson radius, a line either has almost all
-of its points close to the code or has only a small fraction close, with nothing in between.
-This dichotomy is what FRI consumes.
+For a prime $p$, an evaluation domain $S\subseteq\Fp$ of size $n$, and a
+dimension $k=\rho n$, the Reed--Solomon code $\mathrm{RS}[S,k]$ consists of the
+evaluation vectors $(f(x))_{x\in S}$ of polynomials $f\in\Fp[X]$ of degree less
+than $k$; the ratio $\rho$ is the rate. When $S=\mun$ is a multiplicative
+subgroup whose order $n$ is a power of two, encoding and interpolation are fast
+Fourier transforms over $\Fp$. Domains of this kind are the evaluation domains
+of the FRI protocol and of the STARK proof systems built on it, and the
+soundness of those systems is a quantitative statement about how many codewords
+can simultaneously be close to a given word, and about how proximity to the code
+behaves along lines of words.
 
-The open behaviour therefore lives in the band strictly between the Johnson and capacity
-radii, and the question this paper addresses is the worst-case list size there for the
-specific domain $\mun$, at the size $n\asymp\sqrt p$. This size is distinguished. Detecting
-membership in $\mun$ requires averaging over the $D=(p-1)/n$ characters trivial on $\mun$,
-which costs a factor $D$; the Weil bound saves a factor $\sqrt p$; at $n\asymp\sqrt p$ one
-has $D\asymp\sqrt p$ and the two exactly cancel, so completion followed by the Weil bound
-returns the trivial estimate. Every scale-changing symmetry of the problem is neutral at this
+The open behaviour therefore lives in the band strictly between the Johnson and
+capacity radii, and the question this paper addresses is the worst-case list
+size there for the specific domain $\mun$, at the size $n\asymp\sqrt p$. The
+critical density is where the trivial bounds and the nontrivial bounds meet.
+Detecting membership in $\mun$ requires averaging over the $D=(p-1)/n$
+characters trivial on $\mun$, which costs a factor $D$; the Weil bound saves a
+factor $\sqrt p$; at $n\asymp\sqrt p$ one has $D\asymp\sqrt p$ and the two
+exactly cancel, so completion followed by the Weil bound returns the trivial
+estimate. Every scale-changing symmetry of the problem is neutral at this
 point, and it is here that the analytic difficulty concentrates.
 
 \subsection{The counting problem}
 
 The worst-case list size is governed by a counting problem on $\mun$. Writing
 $\Psum{t}{u}=\sum_{a\in\mun}\ep(ta+ua^2)$ for the exponential sum attached to the parabola
-$a\mapsto(a,a^2)$, the quantity of interest is the sixth moment
+$a\mapsto(a,a^2)$, the quantity of interest is the sixth moment: the number of
+pairs of triples in $\mun$ that agree in their first two power sums.
 \begin{equation}
 \label{eq:R3-intro}
 \Rk3(\mun)=\frac{1}{p^2}\sum_{t,u\in\Fp}\bigl\lvert\Psum tu\bigr\rvert^6
 =\#\Bigl\{(a,b)\in\mun^3\times\mun^3:\ \textstyle\sum_i a_i=\sum_i b_i,\ \sum_i a_i^2=\sum_i b_i^2\Bigr\}.
 \end{equation}
-This is a quadratic Vinogradov mean value: it counts pairs of triples in $\mun$ that agree in
-their first two power sums. Its size decides whether lists at the relevant agreement level
-are polynomial; the reduction from list size to~\eqref{eq:R3-intro} is recalled in
-\S\ref{sec:list-fiber}. There are always about $6n^3$ trivial solutions, those in which
+The question is whether the trivial solutions — those forced by symmetry —
+already dominate. There are always about $6n^3$ of them, those in which
 $(b_1,b_2,b_3)$ is a rearrangement of $(a_1,a_2,a_3)$; the content of the problem is whether
 the remaining solutions are few. The target bound is $\Rk3(\mun)\le Cn^3$ at $n\asymp\sqrt
 p$, which would say that the trivial solutions dominate.
@@ -56,45 +60,54 @@ p$, which would say that the trivial solutions dominate.
 
 We separate~\eqref{eq:R3-intro} into its diagonal (rearrangement) solutions and the rest.
 
-\emph{The diagonal is exact} (\S\ref{sec:system}). The number of diagonal solutions is
+\emph{The diagonal is exact} (\S\ref{sec:system}). The first question is whether the
+trivial solutions — those forced by symmetry — already dominate the count. They do: the
+number of diagonal solutions is
 $\Dk3(n)=6n^3-9n^2+4n$, and more generally the moment equals its diagonal whenever the number
 of triple-entries does not exceed the number of power-sum constraints. This is elementary and
 we prove it in full.
 
-\emph{The excess is a reduction phenomenon} (\S\ref{sec:system}). Let $\Exc(n;p)=\Rk3(\mun)-\Dk3(n)$
+\emph{The excess is a reduction phenomenon} (\S\ref{sec:system}). The next question is
+whether the non-diagonal solutions are genuine or artefacts of reduction.
+Let $\Exc(n;p)=\Rk3(\mun)-\Dk3(n)$
 count the non-diagonal solutions. We prove that for $n$ a power of two no non-diagonal
 solution exists over a field of characteristic zero: two triples of $n$-th roots of unity
 with equal first and second power sums are equal as multisets. Every non-diagonal solution
 over $\Fp$ is therefore caused by the divisibility of a specific nonzero algebraic integer by
-$p$, and we describe the resulting solutions precisely.
+$p$.
 
-\emph{The obstruction} (\S\ref{sec:boundary}). Bounding the excess is equivalent to
+\emph{The obstruction} (\S\ref{sec:boundary}). The obstacle to closing the gap is analytic.
+A bound on the excess would follow from
 square-root cancellation for a mixed exponential sum over $\mun$ at $n\asymp\sqrt p$. We
 explain why the estimate needed is at the boundary of what the standard techniques deliver:
 the fourth moment is exact and yields, by interpolation, a bound that is one power of $n$ too
 weak; $\ell^2$-based methods reproduce the trivial bound; and the mean-value machinery
 developed over the integers does not transfer to the multiplicative setting at this scale.
 
-\emph{The averaged statement} (\S\ref{sec:annealed}). Fix an order $n=2^v$ and average
-$\Exc(n;p)$ over the primes $p\equiv1\pmod n$ with $p\asymp n^2$. Direct computation of the
-count is consistent with this average being of the order $n^2$, the random prediction, which
-is smaller by a factor $n$ than the diagonal $\Dk3\asymp n^3$. On average, therefore,
-$\Rk3=(1+o(1))\Dk3$.
+\emph{The averaged statement} (\S\ref{sec:annealed}). Changing the question from a fixed
+prime to an average over primes resolves the difficulty. Fix an order $n=2^v$ and average
+$\Exc(n;p)$ over the primes $p\equiv1\pmod n$ with $p\asymp n^2$. Direct evaluation of the count indicates that the excess averages to the order of its random
+prediction, a full factor of $n$ below the diagonal $\Dk3\asymp n^3$; we state this as an
+observation supported by computation, not as a theorem.
 
-\emph{The conjecture} (\S\ref{sec:conjecture}). Arithmetic self-averaging is the statement
+\emph{The conjecture} (\S\ref{sec:conjecture}). The remaining question is whether the
+average controls the individual value. Arithmetic self-averaging is the statement
 that the excess is close to its average for every admissible prime, not only on average:
 $\Exc(n;p)\le Cn^3$ uniformly. This is the single input, beyond what we prove, that yields the
 worst-case bound. We record several equivalent formulations and the unconditional facts known
 about the excess.
 
-\emph{An unconditional theorem} (\S\ref{sec:dense-zone}). For domain sizes in the range
-$p^{2/3+\varepsilon}<n<p^{3/4}$ we prove $\Rk3(\mun)=(1+o(1))\,n^6/p^2$ with no assumption,
+\emph{The dense range} (\S\ref{sec:dense-zone}). For domain sizes in the range
+$p^{2/3+\varepsilon}<n<p^{3/4}$ the count can be evaluated: $\Rk3(\mun)=(1+o(1))\,n^6/p^2$,
 by combining a pointwise bound for exponential sums over medium-sized subgroups with a
-spectral argument that uses the exact fourth moment. We also show that this method cannot be
-pushed below $n\asymp p^{2/3}$; the remaining range down to $\sqrt p$ is exactly where
-self-averaging is required.
+spectral argument that uses the exact fourth moment. We isolate the spectral step as a lemma
+and outline, without carrying out, the adaptation of an existing single-constraint method that
+would supply it. We also show that the conclusion is false below $n\asymp p^{2/3}$, where the
+diagonal overtakes the random term; the range down to $\sqrt p$ is where self-averaging is
+required.
 
-\emph{Consequences} (\S\ref{sec:capacity}, \S\ref{sec:field-design}). We place these results
+\emph{Consequences} (\S\ref{sec:capacity}, \S\ref{sec:field-design}). These results have
+immediate consequences for field choice in deployed systems. We place them
 in the capacity landscape for smooth domains and derive design guidance for FRI-based systems:
 a ranking of the deployed prime fields by how much of their usable domain range lies in the
 unconditional zone, explicit primes for which the whole usable range does, and the observation
@@ -110,7 +123,7 @@ who obtain a bound weaker than the diagonal at the critical size. Exponential su
 additive energies of multiplicative subgroups near $\sqrt p$ were studied by Heath-Brown and
 Konyagin~\cite{HeathBrownKonyagin2000}, by Murphy, Rudnev, Shkredov and
 Shteinikov~\cite{MRSS2019}, and by Shkredov~\cite{Shkredov2014FFA}, whose sixth-moment
-asymptotic in the medium range underlies our unconditional theorem. Pointwise bounds for
+asymptotic in the medium range is the model for the argument of \S\ref{sec:dense-zone}. Pointwise bounds for
 Weil sums restricted to small subgroups are due to Ostafe, Shparlinski and
 Voloch~\cite{OstafeShparlinskiVoloch2023}; we use their theorem in the medium range. The
 monodromy of the sheaves attached to the sums $\Psum tu$ and their twists is governed by the
@@ -137,5 +150,7 @@ and the self-averaging conjecture with its equivalent forms (\S\ref{sec:conjectu
 Part~\ref{part:two} is coding-theoretic: the reduction from list size to the counting
 problem (\S\ref{sec:list-fiber}), the capacity landscape (\S\ref{sec:capacity}), the
 unconditional dense-range theorem (\S\ref{sec:dense-zone}), and the design consequences
-(\S\ref{sec:field-design}). \S\ref{sec:discussion} discusses scope and context, and the
-appendix describes the formalization.
+(\S\ref{sec:field-design}). \S\ref{sec:discussion} places the decomposition and the
+conjecture in relation to work in adjacent fields, \S\ref{sec:closing} states what is and is
+not established and describes what would be needed to complete the picture, and the appendix
+describes the formalization.

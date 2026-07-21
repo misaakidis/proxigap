@@ -1,4 +1,6 @@
-We study Reed--Solomon codes evaluated on a multiplicative subgroup $\mun\subset\Fp$ of
+Understanding the list-decoding behaviour of Reed--Solomon codes on structured
+evaluation domains is a central question for the soundness of FRI-based proof
+systems.  We study such codes evaluated on a multiplicative subgroup $\mun\subset\Fp$ of
 $2$-power order $n$, at the density $n\asymp\sqrt p$ at which worst-case list size and
 proximity-gap behaviour are not currently understood. The governing quantity is a
 sixth-moment count $\Rk3(\mun)$, the number of pairs of triples in $\mun$ with equal first
@@ -8,13 +10,14 @@ that exist over $\Fp$ but not over $\mathbb{C}$; for $2$-power $n$ we prove that
 non-diagonal solution lifts to characteristic zero, so the excess is entirely a
 reduction phenomenon.
 
-We describe the analytic obstruction to bounding the excess: it is equivalent to
+We describe the analytic obstruction to bounding the excess: the bound would follow from
 square-root cancellation for a mixed exponential sum over $\mun$ at the density $n\asymp\sqrt
 p$, a regime in which the standard character-sum, additive-energy, and mean-value techniques
 each stop short of the required exponent. We then change the question from a fixed prime to
-an average over primes. Averaged over the primes $p$ that support a subgroup of a given
-order, the excess is of the order of its random prediction, which is smaller than the
-diagonal by a full power of $n$; consequently $\Rk3=(1+o(1))\,\Dk3$ on average. Whether the
+an average over primes. Direct evaluation of the count indicates that, averaged over the
+primes $p$ that support a subgroup of a given order, the excess is of the order of its random
+prediction, smaller than the diagonal by a full power of $n$; we state this as an observation
+supported by computation rather than as a theorem. Whether the
 same holds for every individual prime is the property we call \emph{arithmetic
 self-averaging}, and it is the sole remaining input needed for the worst-case bound. We give
 numerical evidence for it, and we prove one unconditional instance: for domain sizes in the
@@ -23,5 +26,4 @@ self-averaging.
 
 We translate these results into the coding-theoretic language of list size and proximity
 gaps, locate them in the capacity landscape for smooth domains, and derive consequences for
-the choice of field in FRI-based proof systems. A companion formalization in Lean of the
-elementary and characteristic-zero parts is described in the appendix.
+the choice of field in FRI-based proof systems.

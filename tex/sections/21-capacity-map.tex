@@ -10,7 +10,8 @@ Let the capacity radius be $1-\rho$ (the Singleton/distance radius of the code, 
 $1/n$ term). Three regimes are distinguished for worst-case behaviour on smooth domains.
 
 Up to the Johnson radius $1-\sqrt\rho$, the list size $\Lambda_{\max}$ is polynomial in $n$
-for every word and every code~\cite{BCIKS20}, and the proximity-gap dichotomy for lines holds:
+for every word and every code~\cite{GuruswamiSudan1999}, and the proximity-gap dichotomy for
+lines holds:
 a line of words either has almost all points within radius $\delta$ of the code or has only a
 vanishing fraction. Deployed FRI soundness is proved in this regime.
 
@@ -29,7 +30,8 @@ smooth domains, upgrading what is currently known only on average or for generic
 
 The challenge studied here is the worst-case list size of a single word. The quantity that
 FRI consumes is the correlated-agreement error $\varepsilon_{\mathrm{mca}}$ for lines of
-words, which by the general inequalities of~\cite{ABF680} is no larger than what the list-size
+words --- the probability, over the line parameter, that a line not correlated with the code
+nonetheless has a close point --- which by the general inequalities of~\cite{ABF680} is no larger than what the list-size
 bound would give and is proved in the Johnson regime independently of the interior-band
 question. A resolution of \cref{conj:SA} therefore sharpens the worst-case list-size picture
 in the interior band; it does not change the soundness proof of a protocol that already

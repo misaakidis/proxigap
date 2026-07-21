@@ -11,7 +11,7 @@
 \usepackage{xcolor}
 % Bibliography: biblatex+biber, not natbib+bibtex -- this machine's TeX Live ships
 % biber but no bibtex binary at all (see tex/README.md).
-\usepackage[style=authoryear,backend=biber,sorting=nyt]{biblatex}
+\usepackage[style=numeric-comp,backend=biber,sorting=nyt]{biblatex}
 \addbibresource{refs.bib}
 % NOTE (see tex/README.md): amsthm, mathtools, cleveref are not installed on this
 % machine's TeX Live and are NOT auto-installed here (this is the distro's TeX Live;
@@ -56,6 +56,7 @@
 
 \input{sections/01-introduction}
 
+\clearpage
 \part{Arithmetic self-averaging}
 \label{part:one}
 \input{sections/10-system-and-decomposition}
@@ -71,6 +72,7 @@
 \input{sections/23-consequences-and-field-design}
 
 \input{sections/30-discussion}
+\input{sections/31-closing}
 
 \appendix
 \input{sections/90-lean-artifacts}
