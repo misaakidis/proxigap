@@ -241,3 +241,139 @@ spectral mass — which is strictly weaker than anything previously required.
   but it means the true `Λ_max` may be far below `2n−2` — indeed `Λ₀ = 6` vs `30` at `n=16`.
 - LP values are floating point via HiGHS; the `r=2` results are exact integers `2n−2` and reproduce
   identically across runs, so I regard those as reliable. The `r≥4` values are not.
+
+---
+
+# §7 — JOB 2 FIRST: the `n^{r−1}` law is REFUTED; the LP caps at `r ≤ 2`
+
+*2026-07-21. Reporting the law question first, as instructed, because it resolves negatively and
+that bounds the whole route.*
+
+## 7.1 Certified bounds — method
+
+Floating-point primal values were unreliable past `n = 128`. Two fixes, both now in
+`experiments/delsarte_dual.py`:
+
+1. **Certified dual.** Any feasible dual `y` gives a rigorous bound `1 + Σ_k μ_k y_k` — no reliance on
+   solver convergence. The dual has only `r = |A|` constraints, so an optimal basic solution has `≤ r`
+   nonzeros: identify that support numerically, then solve the `r × r` system and **verify feasibility
+   in exact `Fraction` arithmetic**. The reported numbers are therefore *proofs*, not solver output.
+2. **Per-column scaling.** The real bug: `Q_k(i)` spans ~10 orders of magnitude *across `i`*, so a
+   single global (or even per-row) scale drove the rhs to `1e−18`, below HiGHS's feasibility
+   tolerance — the solver then returned `y = 0` and a bound of 1. Rescaling `y_k = u_k / max_i|Q_k(i)|`
+   puts every matrix entry in `[−1,1]` with rhs `1`. This is what unlocked `n ≥ 64`.
+
+## 7.2 The ladder (all values CERTIFIED, exact rational dual)
+
+| `r` | `n` | certified LP | local degree `Δlog₂LP / Δlog₂n` |
+|---|---|---|---|
+| 1 | 16 … 1024 | **2** (every `n`) | **0** |
+| 2 | 16 | 30 | — |
+| 2 | 32 | 62 | 1.047 |
+| 2 | 64 | 126 | 1.023 |
+| 2 | 128 | 254 | 1.011 |
+| 2 | 256 | 510 | 1.006 |
+| 2 | 512 | 1022 | 1.003 |
+| 2 | 1024 | **2046** | **1.001 → exactly 1** |
+| 3 | 48 | 3 338.5 | — |
+| 3 | 96 | 86 115 | **4.689** |
+| 3 | 192 | 4 707 406 | **5.773** |
+| 4 | 32 | 1 763.3 | — |
+| 4 | 64 | 267 275 | **7.244** |
+| 4 | 128 | 6.602e+07 | **7.948** |
+
+**`r = 2` is now certified as exactly `2n − 2` for `n = 16 … 1024`.** That result is rigorous.
+
+**But the law `LP ~ c_r n^{r−1}` is false.** It predicts local degree `r−1 = 2` at `r=3` and `3` at
+`r=4`; the measured degrees are `4.7–5.8` and `7.2–7.9`. Worse, **the local degree INCREASES with `n`**
+in both cases — a fixed polynomial `n^c` has *constant* local degree `c`. The second differences of
+`log₂ LP` against `log₂ n` are `+1.08` (`r=3`) and `+0.70` (`r=4`), consistent with quasi-polynomial
+`n^{Θ(log n)}` growth. For contrast, at `r = 2` the local degree *decreases* to exactly 1.
+
+**Verdict on Job 2: the hypothesis fails. The LP does NOT cover the interior band.** It gives a
+polynomial bound only for `r ≤ 2`, i.e. `γ ≳ 1/8`, and there is no `n^{1/(4γ)}` law reproducing the
+KKH boundary from the LP side. That consistency check is not available.
+
+## 7.3 JOB 1 — `r = 4` resolved: not polynomial
+
+The question I declined to call last round is now answered as far as the data can: with certified
+bounds and a third point, `r=4` has local degree `7.24 → 7.95`, **increasing**. That is inconsistent
+with any fixed polynomial over the measured range. Combined with `r=3` showing the same signature
+(`4.69 → 5.77`), the pattern is systematic, not noise.
+
+**⚠ Caveats, stated plainly.**
+- Three points per `r`, hence **two** slope estimates each. That is enough to reject a *constant*
+  local degree but not enough to pin the true growth (`n^{Θ(log n)}` vs `2^{Θ(n^α)}` vs a polynomial
+  of very high degree with slow convergence). I claim **"not a fixed polynomial over the range
+  tested"**, not a proven super-polynomial lower bound.
+- `n = 256+` at `r ≥ 3` still fails: the numeric support identification degenerates. I tried five
+  tolerance settings and exact-rational fallbacks.
+- Certified dual bounds are upper bounds on the LP optimum. Where the primal was also trustworthy
+  they agree (`r=4, n=32`: 1763.28 both; `n=64`: 267274.9 both), so the dual is optimal there. At
+  `n=128` the certified `6.6019e7` is *below* the numeric primal `6.6833e7`, confirming the primal
+  was the inaccurate one and the certified value is the reliable figure.
+
+---
+
+# §8 — JOB 3: the `eps` distribution, widened (and a correction)
+
+Measured over **all** fibres, not just extrema, in the challenge regime:
+
+| n | p | m | w | `A` | `Λ_max` | mean `eps` | median | max | `frac(eps=0)` | **`eps` of extremal fibre** |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 64 | 1153 | 4 | 2 | 0.478 | 16 | 0.284 | 0.000 | 2.00 | 69.7 % | **0.00** |
+| 64 | 769 | 4 | 2 | 1.074 | 16 | 0.257 | 0.000 | 2.00 | 71.2 % | **0.00** |
+| 64 | 449 | 4 | 2 | 3.152 | 16 | 0.516 | 0.500 | 2.86 | 41.9 % | **0.00** |
+| 32 | 1153 | 6 | 2 | 0.682 | 11 | 0.795 | 1.000 | 4.57 | 32.3 % | 4.00 |
+| 32 | 1217 | 6 | 2 | 0.612 | 14 | 1.200 | 1.000 | 7.71 | 9.8 % | **7.71** |
+| 32 | 1409 | 6 | 2 | 0.457 | 11 | 0.951 | 1.000 | 4.00 | 14.3 % | 4.00 |
+| 32 | 193 | 6 | 3 | 0.126 | 7 | 0.808 | 1.000 | 3.00 | 0 / 1.43 | 0.00 / 1.43 |
+| 32 | 257 | 6 | 3 | 0.053 | 8 | 0.819 | 1.000 | 2.00 | 19.8 % | 1.25 |
+
+**⚠ CORRECTION to §2.** The `eps = 0` seen at `n = 16` was **not** general — it was an artefact of
+`d₀ | m` there (`m=8`, `d₀=4`), where the extremal fibre is the pure `μ₄`-coset family. When
+`d₀ ∤ m` (`m=6`, `Λ₀ = 0`) the extremal fibre is *itself* sporadic and `eps` is `1.25 – 7.71`.
+
+**Honest reading:** `eps` is `O(1)` across everything measured (`0 … 7.71`), comfortably inside the
+LP's tolerance — `eps = 8` costs only a factor `≈ 4.8` by §4's linear law, still `poly(n)`. But it is
+**not** identically zero, and `frac(eps = 0)` varies from 9.8 % to 71 %. No trend in `n` is
+established (two values of `n`).
+
+## 8.1 What a proof of `eps = poly(n)` would require — and a circularity warning
+
+`eps` is the per-codeword count of *sporadic pairs*: `eps = (#ordered pairs at off-`d₀` distance)/L`.
+
+- **It is weaker than bounding `N_sp`.** `N_sp` counts sporadic orbits (absolute); `eps` is a *ratio*
+  of sporadic pairs to codewords. A fibre could have many sporadic elements yet small `eps` if most
+  *pairs* within it are coset exchanges.
+- **But it is not independent of the goal.** Trivially `eps ≤ L − 1 ≤ Λ_max − 1`. So
+  `Λ_max = poly(n)` ⟹ `eps = poly(n)`, and substituting the trivial bound into
+  `Λ_max ≤ (2n−2)(1 + 0.47·eps)` gives `Λ_max ≤ (2n−2)(1 + 0.47(Λ_max−1))`, which is **vacuous**.
+  **The LP cannot bootstrap its own hypothesis.** An independent argument for `eps = poly(n)` is
+  required, and §4's forgiving tolerance does not remove that need.
+- I have **not** examined the corpus's syndrome-norm invariant or window-vanishing results and cannot
+  say whether either yields `eps = poly(n)`. That check is outstanding and I decline to guess.
+
+---
+
+# §9 — Revised verdict on the LP route
+
+```
+   r = 1   (gamma ~ 1/4)  : LP = 2         CERTIFIED, all n <= 1024.        O(1).
+   r = 2   (gamma ~ 1/8)  : LP = 2n - 2    CERTIFIED, all n <= 1024.        POLYNOMIAL.
+                            Strictly beyond the Johnson radius, where Plotkin is vacuous.
+                            TIGHT (greedy constructions attain it) => best possible
+                            spectrum-only bound; cannot give O(1).
+   r >= 3  (gamma <~ 1/12): local degree INCREASES with n (4.7->5.8 and 7.2->7.9).
+                            Not a fixed polynomial over the tested range.  The LP route
+                            appears to STOP here.
+```
+
+**So the LP buys exactly one octave in `γ`: from `γ > 1/4` (Johnson) to `γ ≳ 1/8`.** It does not
+reach the interior band, and the hoped-for `n^{1/(4γ)}` law connecting to the KKH boundary does not
+exist. Within that octave the result is real, certified, and conditional only on `eps = poly(n)` —
+but §8.1 shows that condition is not free.
+
+**Coverage for §§7–9.** All `r ≤ 2` values are exact rational certified duals, `n ≤ 1024`.
+`r = 3, 4` rest on three certified points each; `n ≥ 256` is beyond the numerics. The `eps` survey
+covers `n ∈ {32, 64}`, `m ∈ {4, 6}`, `w ∈ {2, 3}`, eight `(n,p,m,w)` combinations, full enumeration.
