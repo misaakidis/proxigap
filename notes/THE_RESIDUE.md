@@ -42,6 +42,16 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
   is vacuous for every `γ > 0.0322` against our window `[0.0476, 0.125]` — **disjoint**, `1.48×`
   margin, short by a factor `6000` at the nearest point. Its construction is our `Λ₀` restated as
   a lower bound, already owned by `char0_general_mw.md` and `lambda0_growth.md`.
+- **⚠ The unrestricted capacity conjecture is now FALSE — and our regime is the salvage.**
+  Diamond–Gruen (ePrint 2025/2010, rev. 2026-02-13) disprove the BCIKS (J. ACM '23) capacity
+  conjecture. Their counterexample families have **`ρ → 0`, `δ → 1`**, and they explicitly propose
+  restricting the conjecture *"to families whose relative rates are bounded from below by a
+  positive constant"* — i.e. **exactly our constant-rate setting**. Three reasons it does not
+  touch (R): our `ρ` is constant (`1/2, 1/4, 1/8`); their proposed restriction *is* our regime;
+  and their object is **ball coverage** (the proximity-gap side), whereas (R) is the **list-size**
+  side, related by TR25-169 Thm 1.9 in the direction *gaps ⟹ list bounds*, so a gap failure does
+  not imply a list failure. **Consequence: (R) is now the live form of the conjecture, not merely
+  the interesting case.** `[ABSTRACT-ONLY — the PDF 403s; see diamond_gruen_2025_2010.md §5.]`
 - **Their positives stop at Johnson** (Thm 1.5's hypothesis is literally `γ ∈ (0, 1−√ρ)`); the
   improvement is in the exception *count*, never the radius. Nothing external currently reaches
   into the open window.
