@@ -84,3 +84,19 @@ bound — only that it is the level at which the obstruction of §1 lifts.
   Lasserre/SOS hierarchy at level `≈ 1/γ` — `6–18` in the window, `≈ log n` at the hard end.
   Untried, does not route through equidistribution, and is the first candidate to partially pass
   both pincer criteria.
+
+## 6. EXTERNAL STATUS (lit sweep #33, 2026-07-21)
+
+**Locality is a *stated* hypothesis of the exact-count toolkit, not merely a convenience.**
+Crutchfield et al., *Entropy* **24** (2022) paper-state that transfer-matrix methods succeed only
+when the configuration measure **factors over contiguous blocks of finite size**, and fail when
+long-range structure destroys that factorisation.
+
+Since §1 proves every nonzero combination of our constraints is supported on `≥ n(1−γ)` points,
+**our constraints violate that hypothesis.** Hence this theorem **excludes as a class** the
+ice-model / dimer / vertex-model / transfer-matrix / Bethe-ansatz technology — Lieb's square ice,
+Kasteleyn's Pfaffians, Baxter's six- and eight-vertex solutions, spin ice. Global Fourier-type
+constraints are **[NOT FOUND]** anywhere in that literature.
+
+This puts the theorem in the same status class as GV = Johnson and MacWilliams blindness: a
+structural exclusion of a named external toolkit, not an internal observation.

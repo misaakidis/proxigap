@@ -4,6 +4,8 @@
 staircase / partial commensurability) and finding it **negative**. Includes the scoping that makes
 this a real question rather than a category error.*
 
+***Executed** as lit sweep #33: [`lit_sweep33_PHYSICS_SEARCH_PROMPT.md`](lit_sweep33_PHYSICS_SEARCH_PROMPT.md). Verdict: local exact-count tech FOUND; global Fourier / config-vs-random **[NOT FOUND]**; subextensive entropy examples exist but via CLS packing, not transferable to (R★).*
+
 ---
 
 ## 0. The honest framing, first (read before using the prompt)
