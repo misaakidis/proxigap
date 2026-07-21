@@ -25,24 +25,42 @@ redone in each case.
 \subsection{Averages and individual instances}
 
 \Cref{conj:SA} asserts that a quantity whose average is understood does not deviate far from
-that average at any individual instance. Statements of this shape occur in several areas.
+that average at any individual instance. Statements of this shape are familiar within
+analytic number theory itself, and also occur in adjacent fields.
 
-In the theory of disordered systems, a quantity depending on a random environment is called
-self-averaging when its value concentrates, as the system size grows, around its expectation
-over the environment; the distinction between averaging over the environment and fixing it is
-standard, and much of the technical difficulty in that subject lies in passing from the first
-to the second. In computational complexity, worst-case to average-case reductions address the
-same gap in the opposite direction, seeking to derive hardness at every instance from hardness
-on average. In probability, the passage is the subject of concentration inequalities, which
-bound the deviation of a function of many independent inputs from its mean.
+The closest analogue is the pattern established by the Bombieri--Vinogradov
+theorem~\cite{Bombieri1965}, which gives an error term for primes in arithmetic progressions,
+of the quality that the generalized Riemann hypothesis would give, on average over the moduli
+$q$ up to roughly $x^{1/2}$, while the corresponding statement for every individual modulus in
+that range remains open and is the content of the Elliott--Halberstam conjecture. The
+distribution of $\Rk3$ over primes stands in the same relation: the average over the family is
+accessible, the individual member is not, and the gap between them is not a technical
+convenience but the location of the difficulty. The same pattern recurs in the theory of level
+of distribution, where averaging over moduli is what makes results attainable, and in
+statements about almost all Dirichlet characters where an exceptional set cannot be excluded.
+It also underlies the use of probabilistic models for arithmetic
+functions~\cite{Harper2020}, which predict the typical behaviour of an arithmetic quantity
+without controlling every instance.
 
-The analogy is structural, and its limits should be stated. In our setting the ensemble is a
-set of primes, the ``environment'' is the choice of prime, and there is no independence to
-exploit: the excess is a deterministic arithmetic quantity, and the averaging is over an
-arithmetic family, not a product measure. None of the standard concentration machinery
-applies directly for this reason. What the analogy does supply is a natural line of attack,
-namely to estimate the variance of $\Exc(n;p)$ over the admissible primes, which would bound
-the number of primes at which the excess can be large; \S\ref{sec:closing} returns to this.
+In the theory of disordered systems a quantity depending on a random environment is called
+self-averaging when its relative variance tends to zero as the system size grows, so that one
+large sample represents the ensemble; the failure of this property at critical points, where a
+single sample need not be representative, is a studied phenomenon~\cite{AharonyHarris1996,
+WisemanDomany1995}. We have borrowed the name from this usage. In computational complexity,
+worst-case to average-case reductions address the same gap in the opposite direction, seeking
+to derive hardness at every instance from hardness on average; in probability, the passage is
+the subject of concentration inequalities.
+
+The limits of these analogies should be stated. In our setting the ensemble is a set of primes,
+the ``environment'' is the choice of prime, and there is no independence to exploit: the excess
+is a deterministic arithmetic quantity, and the averaging is over an arithmetic family, not a
+product measure. No standard concentration inequality applies for this reason, and none of the
+results cited above bears on \cref{conj:SA} directly. What the number-theoretic analogues do
+supply is a method: variance asymptotics for counting functions over arithmetic families are
+standard, and have been computed in related settings~\cite{KeatingRudnick2014}. Estimating
+the variance of $\Exc(n;p)$ over the admissible primes would bound the number of primes at
+which the excess can be large, giving a weaker form of \cref{conj:SA};
+\S\ref{sec:closing} returns to this.
 
 \subsection{Structured and generic parts of a list}
 
