@@ -51,9 +51,17 @@ Runge–Lenz vector revealed `SO(4)`. The field's track record is that *accident
 relation); level-set structure found to be a symmetry artefact with no inverse theorem.
 
 So we have looked for hidden symmetry along several axes and found none. **But "we looked and
-found nothing" is exactly what was said about the Coulomb degeneracy before Runge–Lenz.** Recorded
-as a standing caution: *the counting-generic diagnosis is an inference from failure to find
-structure, and that inference has a known failure mode.*
+found nothing" is exactly what was said about the Coulomb degeneracy before Runge–Lenz.** > **⚠ ANSWERED, largely — see `runge_lenz_answered.md`.** The Coulomb analogy fails on a specific
+> structural point: there the symmetry group was *larger than apparent*; here the char-0
+> classification is **provably complete** (Lean, general `(m,w)`), so the symmetry explanation is
+> exhausted *before* the gas is defined. And reduction mod `p` **cannot enlarge** the symmetry
+> group — dilation and complement exist in both characteristics, Galois does not preserve the
+> constraint set `{1..w}`, and `Aut(𝔽_p)` is trivial. Specialisation produces *coincidences*, not
+> symmetries, and a coincidence without a group **is** an accident. Measured signature:
+> **1046/1046** accidents are simple, Galois-isolated zeros with no tower structure, and the
+> multiplier group is trivial. **Residual gap:** a *fibre-intrinsic* bijection not induced by a
+> domain map is not excluded — and the fold `M ↔ (M²,d)` proves such objects exist here. That is
+> the honest, narrowed form of the caution.
 
 ## 3. The sub-extensive examples are on the wrong side
 
