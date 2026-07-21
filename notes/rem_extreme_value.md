@@ -1082,3 +1082,34 @@ Corrections to earlier sections forced by this round:
   only confirm them.
 - **Not addressed:** anything at `γ ≤ ρ(1−ρ)`. §17 gives no information there, and I make no claim
   that the coding view helps below the Plotkin point.
+
+---
+
+## CORRECTION (coordinator, post-hoc): the Plotkin threshold IS the Johnson radius
+
+The threshold `gamma > rho(1-rho)` above uses `rho = m/n` (the WEIGHT fraction), not the
+code rate. Converting to code parameters with `gamma = 1-delta-rho_rate` and weight
+fraction `m/n = 1-delta`:
+
+    1 - delta - rho_rate > delta - delta^2  <=>  (1-delta)^2 > rho_rate
+                                            <=>  delta < 1 - sqrt(rho_rate)
+
+which is exactly the Johnson radius. The Plotkin argument therefore does NOT reach beyond
+Johnson; it reproduces it. (Unsurprising in hindsight: the classical Johnson list-decoding
+bound is itself proved by a packing argument of this shape.)
+
+What the bound does give: `Lambda_max <= (1-delta-rho)/((1-delta)^2-rho)` against the
+corpus's existing Lean-proved Johnson bound `(1-delta)/((1-delta)^2-rho)` -- same
+denominator, numerator smaller by `rho`. A modest sharpening of the CONSTANT in the region
+Johnson already covers, not a new region. (Checked at rho=1/4, delta=0.4: 3.18 vs 5.45.)
+
+The coordinator relayed this as "closes a real region of parameter space outright" before
+doing the conversion; that was wrong and is retracted here. The agent had explicitly
+flagged the risk ("I can't rule out that this is already known -- it's a textbook
+argument").
+
+The finding retains value in a different direction: it shows the fibres are constant-weight
+codes with distance >= 2(w+1) and that Plotkin is tight at its threshold, which sets up a
+barrier statement -- beyond Johnson the extremal ABSTRACT constant-weight code is
+exponentially large while our arithmetic Lambda_max is measured at 1-2, so no argument
+using only the distance property can work there. See the follow-up in this note.
