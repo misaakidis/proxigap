@@ -67,11 +67,20 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
 |---|---|---|
 | `δ < 1 − √ρ` (Johnson) | **PROVED** | classical; our Plotkin argument **re-derives by a different route** the constant `(1−δ−ρ)/((1−δ)²−ρ)` — ⚠ it is **not** a sharpening, see below |
 | `γ ≳ 1/8` (one octave past Johnson) | **PROVED conditional on `ε = poly(n)`** | Delsarte LP, certified dual, `2n−2` exactly, `n ≤ 1024` |
-| `1/log n ≲ γ ≲ 1/8` | **OPEN — this is the residue** | — |
+| `max(H/log₂p, H/(2log₂n)) ≲ γ ≲ 1/8` | **OPEN — this is the residue** | ⚠ **CORRECTED** — see below |
 | `γ = o(1/log n)` (KKH strip) | **FALSE** | KKH; independently re-derived by our `Λ₀ = 2^{(H(ρ)/2)(1/γ)}` |
 
 The open window is bounded on both sides by results we can derive from our own
 classification, which is the strongest internal consistency check the campaign produced.
+
+> **⚠ CORRECTION 17 (2026-07-21, `window_boundary_corrected.md`).** The low end had been quoted
+> throughout as `1/log n`. There are **two** lower boundaries and the active one is the larger:
+> **saturation** `γ ≥ H(μ)/log₂p` (set by the *field* size; below it `A > 1` and even the counting
+> heuristic predicts a large `Λ_max`) and **condensate** `γ ≥ H(μ)/(2log₂n)` (set by the *domain*
+> size; KKH). Saturation binds ⟺ `p < n²`. **[VERIFIED]** at `μ=1/2`: BabyBear/KoalaBear/M31
+> (`p=2^31`) are **saturation-limited** for `n = 2^16…2^24` (`γ_sat = 0.0323` vs
+> `γ_cond = 0.031…0.021`); Goldilocks (`p=2^64`) is **condensate-limited**. The window is widest at
+> `p ≈ n²`, and both deployed families miss that optimum in opposite directions.
 
 > **⚠ CORRECTION (2026-07-21) — the Plotkin "sharpening" is not one.** The Johnson row above
 > previously claimed our Plotkin re-derivation *sharpens* the corpus constant from
