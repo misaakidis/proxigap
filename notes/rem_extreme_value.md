@@ -692,7 +692,7 @@ independent crossover points `(32,577,8)` and `(32,641,8)`. With two coincident 
 
 ## 12. Revised statement, and what is now open
 
-> **Conjecture (revised).** With `d₀` = least power of 2 exceeding `w`, and `Λ₀ = C(n/d₀, m/d₀)`:
+> **Conjecture (revised).** ⚠ *Superseded by §14 — the sporadic term is additive, not multiplicative.* With `d₀` = least power of 2 exceeding `w`, and `Λ₀ = C(n/d₀, m/d₀)`:
 > ```
 >    Λ_max^gen  ≤  3 · max( C(n,m)/p^w , Λ₀ )        [generic part; tail above 3·max is EMPTY,
 >                                                     max observed 2.786, 18/18 cases]
@@ -719,3 +719,171 @@ untested and is the decisive missing measurement.**
 **Coverage.** All counts exact (`int64` DP with `Σ G = C(n,m)` asserted, or the `O(n²)` sparse counter,
 cross-validated against each other and against explicit enumeration at `n = 128`). Crossover reached
 for `m=4` at `n ≤ 512`, `m=8` at `n ≤ 32`, `m=12` at `n ≤ 32`. `w = 2` throughout.
+
+---
+
+# JOB A″ — attacking `N_sp` directly (2026-07-21)
+
+## 13.1 The `m=4` object IS a plane conic
+
+At `m = 4`, normalise by dilation to `a = 1`. An orbit is `(b,c,d) ∈ μ_n³` with
+`1+b+c+d = 0` and `1+b²+c²+d² = 0`. Eliminating `d = −1−b−c` from the second equation:
+
+```
+      1 + b² + c² + (1+b+c)² = 0   ⟹   2(b² + bc + c² + b + c + 1) = 0
+```
+so the whole `m=4` problem is the **plane conic**
+```
+      Q(b,c) :   b² + b c + c² + b + c + 1 = 0 ,        d = −1−b−c
+```
+with `T := #{(b,c,d) ∈ μ_n³ : Q = 0, all distinct from 1 and each other}` and, exactly,
+```
+      G(0,0) = n·T/24 ,        N_sp = (T − 6)/24 .
+```
+**Validated against the exact DP** at `(n,p) = (64,193), (64,257), (128,257), (128,641), (128,769),
+(128,1409), (256,769), (256,3329)` — exact agreement in all 8. Cost drops from `O(n²)` (or `O(p²)`)
+to **`O(n log p)`**, which is what makes §13.4 possible.
+
+**Structure of `Q`** (verified symbolically): absolutely irreducible (irreducible over `Q`, `Q(i)`,
+`Q(√−3)`, and `Q̄`); discriminant as a quadratic in `b` is `−3c²−2c−3`; it has the rational point
+`(−1, i)`, so over `F_p` (once `i ∈ μ_n`, i.e. `4 | n`) it is a smooth genus-0 curve `≅ P¹`.
+Crucially, `Q` has **6 monomials**, so it is **not** of the binomial form `b^i c^j = ζ` — i.e. **not a
+torsion translate of a subtorus**. By Lang's theorem (Ihara–Serre–Tate; Laurent for `G_m²`) it
+therefore contains only **finitely many torsion points**.
+
+## 13.2 ⚠ Job 1(b) REFUTED: the sporadics are not reductions of char-0 configurations
+
+The hypothesis was that sporadics form "a finite fixed set of algebraic configurations that happen to
+reduce into `μ_n` mod `p`", so that `N_sp` would be bounded by an absolute constant. **This is false.**
+
+In `μ_{2^v}` there are **no non-char-0 configurations at all** to reduce. By Conway–Jones (and
+Lam–Leung), a vanishing sum of 4 roots of unity is a combination of the 2-term relation `x + (−x)` and
+the 3-term relation `x(1+ω+ω²)`; since `n = 2^v` contains **no cube roots of unity**, only the 2-term
+relation is available, so every weight-4 vanishing sum is **two antipodal pairs**. Verified
+exhaustively over all `μ_64`: the only solution triple is `{16,32,48} = μ_4`, i.e. `T = 6`.
+
+**So every sporadic orbit is a genuinely characteristic-`p` object**: a point of `Q` lying in
+`μ_n × μ_n` over `F_p` that does *not* lift to a torsion point in characteristic 0. The correct
+framework is Job 1(a) — a **subgroup point count on a curve over `F_p`** — and Chebotarev/char-0
+rigidity does **not** bound it.
+
+## 13.3 What the standard tools actually give
+
+Detecting `μ_n`-membership by multiplicative characters, with `Ĥ` the `(p−1)/n` characters trivial on
+`μ_n`, and parametrising the conic by `P¹`:
+```
+      T = (n/(p−1))³ · Σ_{χ₁,χ₂,χ₃ ∈ Ĥ}  Σ_{s ∈ P¹(F_p)} χ₁(b(s)) χ₂(c(s)) χ₃(d(s))
+```
+- **Main term** (all `χ` trivial): `≈ #Q(F_p) · (n/p)³ ≈ n³/p²`. At the crossover
+  `p ≈ √(4C(n,4)/n) ≈ √(n³/6)`, this is `≈ 6` — **exactly the char-0 count**. So `N_sp` is a *pure
+  fluctuation term* with predicted mean `O(1)`, indeed `→ 0`. **The data confirms this**: mean `N_sp`
+  is `≈ 0.1` and flat across `n = 1024 … 16384` (§13.4).
+- **Weil error**: each nontrivial character sum along the genus-0 curve is `O(√p)`, and there are
+  `((p−1)/n)³` of them, so the error bound is `(n/(p−1))³ · ((p−1)/n)³ · O(√p) = O(√p)`. At the
+  crossover `√p ≈ n^{3/4}`. **The Weil error swamps the main term by a factor `n^{3/4}`.**
+
+So the honest answer to Job 1(a): **the standard tools give `N_sp = O(n^{3/4})` at `m = 4`, not
+`O(1)`.** This is the usual "subgroup smaller than the Weil error" barrier. Note however that
+`O(n^{3/4})` is *polynomial*, which §15 shows is already enough.
+
+## 13.4 Job 2 — measured growth of `N_sp`
+
+**(a) `m = 4`, via the conic** (`O(n log p)`; 24 primes straddling the crossover per `n`):
+
+| `n` | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 | 16384 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `max_p N_sp` | 0 | 0 | 0 | 1 | 0 | 0 | 1 | **3** | 2 | **3** | 2 |
+| `mean_p N_sp` | 0 | 0 | 0 | .33 | 0 | 0 | .04 | .14 | .08 | .17 | .17 |
+
+**`N_sp` is not bounded by 1** (my §10 statement, based on `n ≤ 512`, was premature). It reaches 3.
+But the **mean is flat at `≈ 0.1`**, exactly as the `n³/p² ≈ 6` main-term calculation predicts. The
+growth of the *max* from 0 to 3 over ten octaves is weak and is a max over a **finite prime sample** —
+it is not, and cannot be, a bound on `max` over all `p`.
+
+**(b) `m = 8`, via the `O(p²m)` character sum** (reaching `(n,m,p) = (64,8,7489)`, where the `p²` DP
+would need 2.6 GB):
+
+| `n` | 16 | 32 | 64 |
+|---|---|---|---|
+| `max_p N_sp` (`m=8`) | 0 (2 primes) | **4** (10 primes) | 2 (4 primes) |
+
+**No growth in `n` at fixed `m`** — it goes *down* from `n=32` to `n=64`.
+
+**(c) `m`-growth at fixed `n = 32`** (character sum, primes near each crossover):
+
+| `m` | 4 | 6 | 8 | 10 | 12 | 16 | 20 |
+|---|---|---|---|---|---|---|---|
+| `Λ₀` | 8 | **0** | 28 | **0** | 56 | 70 | 56 |
+| `max_p N_sp` | 0 | 0 | 4 | 1 | **8** | 7 | **8** |
+
+`N_sp` **grows with `m`**, peaking around `m ≈ n/2`. The `m = 20` column reproduces `m = 12` exactly —
+the `m ↔ n−m` duality of §7, confirmed again.
+
+**Verdict on Job 2: `N_sp` grows with `m`, not with `n`.** But the constant-density regime that the
+challenge lives in (`m = ρn`) is **out of reach**: `n=64, m=32` needs `p ≈ 1.2e7` and `p²m ≈ 5e15`
+operations. **Whether `N_sp` is poly or exponential in `n` at constant density is NOT DETERMINED.**
+
+## 14. ⚠ The `m ≡ 2 mod 4` control BREAKS the multiplicative conjecture
+
+The control at `m = 10` (where `4 ∤ m`, so `Λ₀ = 0`) is decisive against §12's form:
+
+| n | m | p | A | `Λ₀` | `G(0,0)` | `N_sp` | `C₀ = G(0,0)/max(A,Λ₀)` |
+|---|---|---|---|---|---|---|---|
+| 32 | 10 | 8609 | 0.87 | 0 | 32 | 1 | **36.76** |
+
+When `Λ₀ = 0` and `A → 0`, a *single* sporadic orbit still contributes `G(0,0) = n`, so
+`C₀ = n/A → ∞`. **`Λ_max ≤ C·max(A, Λ₀)` is therefore false for any constant `C`** — the sporadic term
+is **additive, not multiplicative**. §12's conjecture must be restated:
+
+> **Conjecture (re-revised).**
+> ```
+>    Λ_max  ≤  max( 3·max(A, Λ₀) ,  Λ₀ + n·N_sp )
+> ```
+> the first term from the empty generic tail (§11, unchanged), the second an **identity**
+> (`G(0) = Λ₀ + n·N_sp` by definition of `N_sp`, an integer in every case measured).
+
+## 15. Job 3 — the payoff, stated exactly
+
+At constant gap, `A ≪ 1` and `Λ₀ = O(1)` (`lambda0_growth.md`), so the bound collapses to
+```
+      Λ_max  ≤  max( O(1) ,  O(1) + n·F )  =  O(n · F)        where  N_sp ≤ F(n,m).
+```
+
+**Therefore `Λ_max = poly(n)` ⟺ `F = poly(n)`.**
+
+This is the useful conclusion, and it is much weaker than what was feared:
+
+- **`F = O(1)` suffices but is NOT necessary.** It would give `Λ_max = O(n)`.
+- **Any `F = poly(n)` suffices.** In particular the Weil bound `F = O(n^{3/4})` of §13.3 gives
+  `Λ_max = O(n^{7/4})` — **so `m = 4` is CLOSED, unconditionally, by standard tools.**
+- **For any FIXED `m`, the problem is already closed trivially**: `N_sp ≤ C(n,m)/n = O(n^{m−1})`,
+  polynomial in `n`. So no new idea is needed for bounded `m`.
+- **The entire difficulty is `m` growing with `n`.** At `m = ρn` the trivial bound `C(n,m)/n` is
+  exponential, and nothing above applies.
+
+**Sharpened statement of the residue:**
+
+> Bound `N_sp(n, m, p) = (G(0,0) − Λ₀)/n` by `poly(n)` **uniformly in `m`**.
+
+**One caveat I want on the record.** `n·N_sp = G(0,0) − Λ₀` is the fibre count at `z = 0` minus its
+char-0 part. Bounding it is therefore *a max-fibre bound at a single distinguished point* — the same
+species of object as the original problem. The reduction is genuine progress (one explicit, maximally
+symmetric point instead of a max over `p^w` cells, and the generic part is now settled by the empty
+tail of §11), but it is **not** a reduction to a different kind of question, and §4's circularity
+warning applies to it with equal force. I do not claim this residue is easier than the original
+problem — only that it is smaller and sharper.
+
+## 16. Coverage for §§13–15
+
+- **Exact / validated.** The conic identity `G(0,0) = nT/24` is checked against the exact DP at 8
+  `(n,p)`; the `O(p²m)` character sum reproduces the exact DP to `~1e-14` at 5 `(n,p,m)` and is
+  integer-valued to `1e-13`. The char-0 classification is verified by exhaustive search over `μ_64`.
+- **`m=4`** measured to `n = 2^14` with 24 primes per `n`; **`m=8`** to `n = 64` with 4–10 primes;
+  **`m ≤ 20`** at `n = 32`.
+- **`max_p N_sp` is a max over a finite prime sample**, never over all `p`. The `m=4` numbers rest on
+  24 primes each; a larger sample would likely raise the max. **No claim of a true maximum is made.**
+- **Not determined:** the growth of `N_sp` in the constant-density regime `m = ρn` — the only regime
+  the challenge actually needs. Reaching `n=64, m=32` requires `p ≈ 1.2e7`; both the DP and the
+  character sum are infeasible there, and I know of no cheaper exact route.
+- The `O(n^{3/4})` Weil bound of §13.3 is a **sketch**, not a proof: I did not verify the constant or
+  the genus-0 parametrisation's behaviour at the points where `b`, `c`, or `d` degenerates.

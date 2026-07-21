@@ -558,6 +558,108 @@ def summary():
               f" {z0:>7.2f} {zg:>7.2f}")
 
 
+# ============================================================ JOB A'' -- N_sp
+# N_sp(n,m,p) := (G(0,0) - Lambda_0)/n, the number of mu_n-orbits of m-subsets with
+# e1 = e2 = 0 that are NOT char-0 solutions.  Integer in every case measured.
+
+def sqrt_mod(D, p):
+    """All square roots of D mod p (Tonelli-Shanks). [] if D is a non-residue."""
+    if D == 0:
+        return [0]
+    if pow(D, (p - 1) // 2, p) != 1:
+        return []
+    if p % 4 == 3:
+        r = pow(D, (p + 1) // 4, p)
+    else:
+        q, s = p - 1, 0
+        while q % 2 == 0:
+            q //= 2
+            s += 1
+        z = 2
+        while pow(z, (p - 1) // 2, p) != p - 1:
+            z += 1
+        M, c0, t, r = s, pow(z, q, p), pow(D, q, p), pow(D, (q + 1) // 2, p)
+        while t != 1:
+            i, tt = 0, t
+            while tt != 1:
+                tt = tt * tt % p
+                i += 1
+            b2 = pow(c0, 1 << (M - i - 1), p)
+            M, c0 = i, b2 * b2 % p
+            t = t * c0 % p
+            r = r * b2 % p
+    return [r, (-r) % p]
+
+
+def nsp_m4(n, p):
+    """N_sp at m = 4, in O(n log p) -- no p^2 table, reaches n = 2^14 easily.
+
+    Normalising a = 1, an orbit is (b,c,d) in mu_n^3 with 1+b+c+d = 0 and
+    1+b^2+c^2+d^2 = 0.  Eliminating d = -1-b-c from the second equation gives the
+    PLANE CONIC     b^2 + b c + c^2 + b + c + 1 = 0,
+    absolutely irreducible, 6 monomials (so NOT a torsion translate of a subtorus,
+    hence only finitely many torsion points in char 0 by Lang's theorem).  Its only
+    char-0 point set in mu_{2^v} is the mu_4 coset {i,-1,-i}, contributing T = 6.
+    Returns (N_sp, T) with G(0,0) = n*T/24 and N_sp = (T-6)/24."""
+    els = mu(n, p)
+    S = set(els.tolist())
+    inv2 = (p + 1) // 2
+    T = 0
+    for b in els.tolist():
+        for rt in set(sqrt_mod((-3 * b * b - 2 * b - 3) % p, p)):
+            c = (-(b + 1) + rt) * inv2 % p
+            d = (-1 - b - c) % p
+            if c not in S or d not in S:
+                continue
+            if len({1, b, c, d}) != 4:
+                continue
+            T += 1
+    assert (T - 6) % 24 == 0, (n, p, T)
+    return (T - 6) // 24, T
+
+
+def g00_charsum(n, p, m):
+    """G(0,0) for ANY m, in O(p^2 m) -- no p^2 table, so it reaches (n,m,p) = (64,8,7489)
+    where the DP would need 2.6 GB.  Since p1, p2 are ADDITIVE over elements,
+
+        G(0,0) = (1/p^2) sum_{s,t in F_p}  e_m({ e_p(s x + t x^2) : x in mu_n })
+
+    where e_m is the m-th elementary symmetric function of n unimodular numbers
+    (cost O(nm) by the standard recursion).  The dilation symmetry (s,t) -> (c s, c^2 t)
+    leaves the multiset invariant, so only (p-1)/n * p + O(p) evaluations are needed.
+    Validated to ~1e-14 against the exact DP at (32,97,8), (32,449,8), (32,577,8),
+    (32,641,8), (16,97,8)."""
+    from sympy import factorint
+    f = list(factorint(p - 1).keys())
+    g = 2
+    while not all(pow(g, (p - 1) // q, p) != 1 for q in f):
+        g += 1
+    h = pow(g, (p - 1) // n, p)
+    els = [pow(h, i, p) for i in range(n)]
+    E = np.exp(2j * np.pi * np.arange(p) / p)
+    tot = 0.0 + 0j
+    t = np.arange(p, dtype=np.int64)
+    Ek = np.zeros((m + 1, p), dtype=np.complex128)
+    Ek[0] = 1.0
+    for x in els:                                    # s = 0 sector, weight 1
+        w = E[(t * (x * x % p)) % p]
+        for k in range(m, 0, -1):
+            Ek[k] += Ek[k - 1] * w
+    tot += Ek[m].sum()
+    u = np.arange(p, dtype=np.int64)
+    for j in range((p - 1) // n):                    # s != 0, orbit size n
+        s0 = pow(g, j, p)
+        s0sq = s0 * s0 % p
+        Ek = np.zeros((m + 1, p), dtype=np.complex128)
+        Ek[0] = 1.0
+        for x in els:
+            w = E[(s0 * x + u * (s0sq * (x * x % p) % p)) % p]
+            for k in range(m, 0, -1):
+                Ek[k] += Ek[k - 1] * w
+        tot += n * Ek[m].sum()
+    return tot.real / (p * p)
+
+
 if __name__ == "__main__":
     import sys
     if sys.argv[1:2] == ["summary"]:
