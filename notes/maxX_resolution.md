@@ -52,11 +52,26 @@ All `(t,u)\in\mathbb F_p^2`, `(0,0)` excluded; exact.
 | 32 | 929 | 1.050 | **10.884** | 12.909 | 7.546 | 12.909 | 10.20 |
 | 64 | 4289 | 0.977 | **11.699** | 15.093 | 5.766 | 15.093 | 12.57 |
 | 128 | 16001 | 1.012 | **14.711** | 15.006 | 11.465 | 15.006 | 14.51 |
-| 256 | 65537 | 1.000 | (confirmation run; `\ge16.844` at 12% coverage) | — | — | — | 16.64 |
+| 256 | 65537 | 1.000 | **16.844** | **48.878** | 10.691 | 48.878 | 16.64 |
 
-The **mixed** maximum is the one that matters: the pure-quadratic sector is a measure-`1/p` slice
-(contributing `\le\max_{\mathrm{pure}}^3/p\to0` to `\mathbb E[X^3]`) and is already banked with a power
-saving `θ=O(p^{-1/16})` (report §3c).
+The `n=256` row (full coverage, completed) confirms the mixed law: `16.844` vs the parameter-free
+prediction `16.64`, **ratio `1.012`**.
+
+> **Important refinement (from the `n=256` row): the sectors must be separated, and it is the MIXED
+> maximum that enters.** At `p=65537` — a Fermat prime — the *pure-quadratic* sector is anomalous:
+> `\max X_{t=0}=48.878`, three times the value at `n=64,128` and far above `\ln(p^2/n)`. That sector is
+> `W(0,u)=2\sum_{b\in\mu_{n/2}}e_p(ub)`, a Gauss period, and it does **not** obey the log law. It does
+> not damage the conclusion, because the correct bookkeeping is a **sector split**, not a global max:
+> ```
+>   \mathbb E[X^3] = \underbrace{p^{-2}\!\!\sum_{\text{mixed}}\!X^3}_{\le\ \lambda^{\mathrm{mix}}_{\max}\mathbb E[X^2]}
+>    + \underbrace{p^{-2}\!\!\sum_{t=0}X^3}_{=\ n^{-3}p^{-2}\sum_u|W(0,u)|^6} + (u=0\text{ term}) + p^{-2}n^3 .
+> ```
+> The `t=0` term is `n^{-3}p^{-1}\cdot 2^6 J`, `J=\#\{\sum b_i=\sum b_i': b\in\mu_{n/2}^6\}\approx
+> (n/2)^6/p`, giving `\approx n/p = 1/n \to 0`. **So each pure sector contributes `O(1/n)` to
+> `\mathbb E[X^3]` regardless of its maximum** — it is only `p` points — and the bound is driven
+> entirely by `\lambda^{\mathrm{mix}}_{\max}`, which is the quantity that follows `\ln(p^2/n)`.
+> (This is why the pure sectors were already banked separately at `θ=O(p^{-1/16})`, report §3c: their
+> *max* is not small, but their *measure* is `1/p`.)
 
 ## 2. Job 2 — which growth laws are excluded
 
@@ -97,13 +112,16 @@ maximum. Converting `X=(|W|/n)^2n`: `11.70, 14.71, 16.46, 17.15, 20.82`. Full co
 
 ## 4. Job 4 — verdict and consequence
 
-**`\max X` is logarithmic:** `\lambda_{\max}\approx\ln(p^2/n)=3\ln n` at critical density (parameter-free
-fit, `\pm7\%`, six sizes). Therefore, **from the exact fourth moment alone**,
+**The mixed-sector `\max X` is logarithmic:** `\lambda^{\mathrm{mix}}_{\max}\approx\ln(p^2/n)=3\ln n`
+at critical density (parameter-free fit, `\pm7\%`, six sizes, confirmed to `1.2\%` at `n=256`).
+Therefore, **from the exact fourth moment alone**, via the sector split of §1,
 ```
-    \mathbb E[X^3] \le (2-1/n)\lambda_{\max} \approx 6\ln n
+    \mathbb E[X^3] \le (2-1/n)\,\lambda^{\mathrm{mix}}_{\max} + O(1/n) \approx 6\ln n
     \quad\Longrightarrow\quad
     R_3 \le 6\,n^3\ln n .
 ```
+(The pure sectors are handled by their `O(1/n)` measure, not by their maximum — see §1. A *global*
+`\max X` would be contaminated by the Fermat-prime Gauss-period spike and is the wrong object.)
 So `R_3=O(n^3\log n)` — the target up to one logarithm — **follows immediately from
 `\lambda_{\max}=O(\log n)`**, which is what the truth does. This does **not** prove it:
 `\max|W|\ll\sqrt{n\log n}` is exactly missing input (II) in sharpened form, still unproven and still

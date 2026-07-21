@@ -41,18 +41,23 @@ of $p$ strictly above $\sqrt p$, and even where they save, the saving is a small
 short of the factor $\sqrt n$ that \eqref{eq:interp} needs. Thus the pointwise route reaches
 the target only through an estimate that is not currently available at this density.
 
-The obstruction here is the absence of a proof, not the falsity of the statement. Direct
-computation of $\max_{(t,u)\neq(0,0)}\lvert\Psum tu\rvert$ over the full frequency plane, at
-critical density and for $n$ from $32$ to $1024$, is fit with no free parameter by
+The obstruction here is the absence of a proof, not the falsity of the statement, provided the
+two degenerate lines are separated off first. The lines $t=0$ and $u=0$ carry only $O(p)$ of the
+$p^2$ frequencies, and their contribution to $\Rk3$ is $O(1/n)$ --- on $t=0$ the sum is a Gauss
+period over $\mu_{n/2}$ and $p^{-2}\sum_{u}\lvert\Psum 0u\rvert^6$ is $n^3\cdot O(1/n)$ --- so
+they are controlled by their measure, not by their size. (Their size is genuinely not small: at
+the Fermat prime $p=65537$ the maximum on $t=0$ is three times its value at neighbouring sizes.)
+Off those lines, direct computation over the full frequency plane at critical density, for $n$
+from $32$ to $1024$, is fit with no free parameter by
 \[
-\max_{(t,u)\neq(0,0)}\lvert\Psum tu\rvert\ \approx\ \sqrt{\,n\log(p^2/n)\,}\ \asymp\ \sqrt{n\log n},
+\max_{t\neq0,\ u\neq0}\lvert\Psum tu\rvert\ \approx\ \sqrt{\,n\log(p^2/n)\,}\ \asymp\ \sqrt{n\log n},
 \]
-the extreme value one expects from $p^2$ frequencies carrying $\asymp p^2/n$ independent values
-with an exponential tail. Substituted into \eqref{eq:interp} this gives
-$\Rk3\ll n^3\log n$: the interpolation is lossy only by a logarithm, and the pointwise route
-would reach the target up to that factor. What is missing is a proof of the bound
-$\max\lvert\Psum tu\rvert\ll\sqrt{n\log n}$, which is the sharpest form of the pointwise input
-and remains open.
+the extreme value expected from $\asymp p^2/n$ independent values with an exponential tail (the
+sum is constant on the $\mu_n$-orbits of $(t,u)$, which have size $n$). Applying \eqref{eq:interp}
+to the off-line frequencies alone therefore gives $\Rk3\ll n^3\log n$: the interpolation is lossy
+only by a logarithm, and the pointwise route would reach the target up to that factor. What is
+missing is a proof of the bound $\max_{t,u\neq0}\lvert\Psum tu\rvert\ll\sqrt{n\log n}$, which is
+the sharpest form of the pointwise input and remains open.
 
 \subsection{Why second-moment methods do not suffice}
 
