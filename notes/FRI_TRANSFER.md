@@ -96,17 +96,46 @@ Concretely for a proof engineer: do not attempt to close the capacity gap with a
 argument. This is not a heuristic — it is why every such attempt in this corpus capped at
 Johnson, and the corpus contains a dozen of them.
 
-## 5. What the whole thing is worth today: still zero deployed bits
+## 5. The condensate tax creates an interior optimum — closer to capacity is NOT always better
 
-Unchanged from `security_bits_ledger.md`, and worth repeating so §2 is not over-read:
+An earlier draft of this note ended "zero deployed bits, nothing here moves a deployed
+parameter." That is right about our **positive** results (Johnson constant, LP, monotonicity,
+`m=4` — see `security_bits_ledger.md`) and **wrong** about §2, which is a *negative* result with
+real deployment consequence. Working it through:
 
-- The proved-vs-conjectured gap is **exactly a factor 2 in queries** at every rate and field
-  (`t_J/t_cap = log(1/ρ)/log(1/√ρ) = 2`) — the factor 2 *is* the square root in the Johnson
-  radius.
-- Our results move **zero deployed bits**. §2's condensate cost is a *limit on achievable
-  claims*, not an improvement to any deployed parameter set.
-- `ε = poly(n)` was proved **equivalent** to the residue, so the ledger's "27–50% of the gap"
-  target is retracted — there is no cheaper sub-problem.
+```
+    t(γ)  =  ( λ + H(ρ+γ)/(2γ) ) / log₂(1/(ρ+γ))          [queries for λ bits, δ = 1−ρ−γ]
+```
+
+The numerator diverges as `γ → 0` (condensate tax) while the denominator saturates at
+`log₂(1/ρ)`. So `t(γ)` has an **interior minimum**. At `λ = 100`:
+
+| `ρ` | optimal `γ` | optimal `δ` | tax at optimum | `t` with tax | `t` ignoring tax |
+|---|---|---|---|---|---|
+| `1/2` | `1/26` | 0.461 | 12.8 bits | **126** | 112 |
+| `1/4` | `1/28` | 0.714 | 12.0 bits | **62** | 55 |
+| `1/8` | `1/38` | 0.849 | 11.8 bits | **41** | 37 |
+
+And pushing past the optimum *costs* queries: at `ρ=1/2`, `γ=1/64` needs **138** queries versus
+**126** at the optimum — over-aggressive proximity is self-defeating, because the list you must
+union-bound over grows faster than the per-query yield.
+
+**Two deployable statements:**
+
+1. **There is an optimal proximity parameter, and it is not "as close to capacity as possible."**
+   It sits `γ ≈ 1/26…1/38` below capacity (`δ` about 0.015–0.04 short), with a condensate tax of
+   ~12 bits at the optimum — remarkably stable across rates.
+2. **The conjectured factor-2 saving is partly pre-spent.** Johnson (`ρ=1/2`) needs `t ≈ 200`;
+   naive capacity gives `t = 100` (the factor 2); the optimum *accounting for the condensate*
+   gives `t = 126`. **Realizable saving ≈ 1.6×, not 2×.** The ledger's factor 2 is the right
+   ceiling but not the achievable number.
+
+**Caveats, and they matter.** `Λ₀` is a *lower* bound on `Λ_max`, so this is the **best case** —
+the gas (open) can only push `t` up. The accounting assumes the standard list-decoding soundness
+form `ε ≈ Λ_max(1−δ)^t`; real FRI analyses carry additional terms (commit-phase soundness,
+proximity-gap error). And `Λ₀` is nonzero only when `d₀ | m`; since `d₀ ≈ 2γn` and the admissible
+`m` range is `Θ(n)` wide, such `m` exist in range, but the tax is attached to those weights
+rather than to every `m`. The optimum's location also depends on `λ` (computed here at 100).
 
 ## 6. What does NOT transfer — stated explicitly
 
@@ -136,5 +165,6 @@ To prevent the physics vocabulary from being read as more than it is:
 | `γ_c = H(μ)/(2log₂n)`, `γ_c log₂n` constant at 0.50 / 0.42 | **[VERIFIED]** — KKH as an entropy budget |
 | condensate visible only in last `log₂B = O(1)` FRI rounds | **[DERIV]**, via the proved fold bijection |
 | minimum moment order `k* ≈ log₂ n`, growing | **[MEASURED]** — retires second-moment approaches |
-| deployed security improvement | **zero** (unchanged) |
+| deployed security improvement from our *positive* results | **zero** (unchanged) |
+| *design* consequence of the condensate tax | **interior optimum** `γ≈1/26…1/38`; realizable saving **1.6×**, not 2× (§5) |
 | any attack, or any statement about adversary runtime | **none** |
