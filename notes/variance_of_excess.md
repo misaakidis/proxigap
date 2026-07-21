@@ -15,6 +15,12 @@ Conventions from `excess_measure_fit.py` / `foldEC_census.py`. Adversarial stand
   `3.21` on 90 evenly spread). **This is evidence against the self-averaging hypothesis**: the
   inequality the route needs (`f→0`) is not supported by the data; `relvar` looks `Θ(1)`.
 
+- **Two sampling artifacts had to be removed to see this** (§0 bullet 2 and §1.2). Both produced a
+  *spurious* self-averaging signal, and both are downward biases at large `v` where coverage is
+  thin. **Any variance claim in this programme must report prime-sampling coverage AND the
+  small-sample bias of the variance estimator.** The raw script verdicts (`relvar ~ n^{−0.915}`,
+  then `n^{−0.417}`) are **both artifacts and are NOT adopted.**
+
 - **⚠️ A first run appeared to show self-averaging (`relvar ~ n^{−0.915}`) — that was a SAMPLING
   ARTIFACT and is RETRACTED.** The prime sampler took the *first* `k` primes of `[n²,4n²]`, so at
   `v=8` it covered only 45% and at `v=9` only **11%** of the ensemble — and only the **dense end**
@@ -62,12 +68,17 @@ diagnostic only.
 | 7 | 128 | 68/68 | 8673.9 | 14948.2 | **2.97** | [1.67, 4.55] | 9.6 | 0.44 | 0.76 |
 | 8 | 256 | 133/133 | 27803.9 | — | **3.11** | — | — | 0.60 | — |
 | 8 | 256 | 90/133 (spread) | 31257.6 | 56011 | **3.21** | [1.02, 5.20] | 15.1 | 0.66 | 1.77 |
+| 9 | 512 | 40/221 (spread) | 68198.4 | 75250 | **1.22** | [0.78, 1.70] | **4.3** | 0.75 | 0.66 |
 
 The two independent `v=8` measurements (all 133 primes; 90 evenly spread) agree: `relvar ≈ 3.1–3.2`.
-**`v=9` was not completed at full coverage** — `221` primes × `~10 s` each; the only `v=9` figures
-obtained came from truncated (dense-end) samples and are therefore **not usable** for the trend (that
-is exactly the artifact retracted in §0). The verdict below rests on `v=4..8` at full/near-full
-coverage.
+
+**The `v=9` point needs care and does NOT establish a trend (§1.2).** A naive log-linear fit over
+`v=4..9` returns `relvar ~ n^{−0.417}` ("self-averaging") — but (i) the sequence is **non-monotone**
+(`9.86, 1.95, 9.43, 2.97, 3.21, 1.22`), (ii) the `v=9` estimate uses only **18% coverage** (40/221),
+and (iii) its `max/mean = 4.3` is far below the `15–21` seen at `v=6,8` — **the signature of a
+sample that missed the tail**, not of a thinner tail. For a heavy-tailed variable the sample variance
+is **biased downward** at small sample size, so a low `relvar` at 18% coverage is exactly what one
+expects even with no change in the underlying distribution. §1.2 tests this directly.
 
 **Tail.** `#{p : Exc > k·mean}` for `k=2,4,8` was `(2,1,1), (8,1,0), (5,2,1), (14,4,1), (6,1,1)` at
 `v=4..8`: there is **always ≈1 prime exceeding 8× the mean** — the heavy tail does not thin out.
@@ -78,6 +89,31 @@ coverage.
 `(1+0.757)/0.44−1 = 2.99` vs measured `2.97`). The hit-rate `h` **does** grow (`0.13→0.60`), which
 would help — but `cond.relvar` does **not** shrink (`0.72, 0.14, 2.71, 0.76, …`), so `relvar` does
 not fall.
+
+### 1.2 CONTROL: small-sample downward bias of `relvar` (why the `v=9` point is uninformative)
+
+For a heavy-tailed variable the sample variance is biased **downward** — a small sample usually
+misses the rare large values. `v=9` was measured at 18% coverage, so this bias must be quantified
+before reading its low `relvar` as a trend. **Test:** take each `v` with FULL coverage, compute the
+true `relvar`, then repeatedly subsample to `v=9`'s 18% coverage (4000 draws, without replacement):
+
+| `v` | #full | **true relvar** | `k`=18% | **median relvar(sub)** | 5–95% of sub | **P(sub ≤ 1.22)** | max/mean (full) |
+|---|---|---|---|---|---|---|---|
+| 6 | 49 | 9.43 | 9 | **3.13** | [1.26, 9.00] | 0.045 | 20.9 |
+| 7 | 68 | 2.97 | 12 | **2.41** | [1.08, 5.76] | 0.076 | 9.6 |
+| 8 | 133 | 3.11 | 24 | **1.58** | [0.91, 5.90] | **0.238** | 17.0 |
+
+**The bias is large and in the predicted direction:** at 18% coverage the median estimate falls to
+`3.13` (from `9.43`) at `v=6` and to `1.58` (from `3.11`) at `v=8` — factors of `3.0×` and `2.0×`.
+Decisively, **`P(subsampled relvar ≤ 1.218) = 0.238` at `v=8`**: a quarter of 18%-coverage samples of
+a distribution whose true `relvar` is `3.11` would report a value at or below the `v=9` observation.
+
+> **Conclusion: the `v=9` value `1.218` is fully consistent with the same `Θ(1)` relative variance as
+> `v=7,8`, and provides NO evidence of self-averaging.** Its anomalously low `max/mean = 4.3` (vs
+> `9.6–20.9` at full coverage) confirms it simply missed the tail. **The automatic
+> `relvar ~ n^{−0.417}` "DECREASES (self-averaging)" verdict printed by the script is therefore an
+> artifact of this bias and is NOT adopted** — this is the *second* sampling artifact caught in this
+> task (cf. §0).
 
 ### 1.1 Window dependence (and why it matters)
 

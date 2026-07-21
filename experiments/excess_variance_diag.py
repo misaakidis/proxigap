@@ -84,3 +84,34 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ---------------- (C) Small-sample downward bias of relvar (the v=9 control) ----------------
+def subsample_bias(vs=(6, 7, 8), frac=0.18, ndraw=4000, seed=0, thresh=1.218):
+    """For v with FULL coverage: true relvar, then repeatedly subsample to `frac` coverage.
+    Heavy tails => sample variance is biased DOWN, so a low relvar at thin coverage is expected
+    even with no change in the underlying distribution.  Reports P(sub <= thresh)."""
+    rng = np.random.default_rng(seed)
+    print(f"  {'v':>2} {'#full':>6} {'relvar(full)':>12} {'k':>4} {'median(sub)':>12} "
+          f"{'5-95%':>20} {'P(sub<=%.2f)'%thresh:>14} {'max/mean':>9}")
+    for v in vs:
+        n = 1 << v
+        ps = primes_in(n, 10**9)
+        ex = np.array([R3_excess(n, p) for p in ps], float)
+        full = ex.var(ddof=1)/ex.mean()**2
+        k = max(5, int(round(frac*len(ps))))
+        subs = []
+        for _ in range(ndraw):
+            s = ex[rng.choice(len(ex), k, replace=False)]
+            if s.mean() > 0:
+                subs.append(s.var(ddof=1)/s.mean()**2)
+        subs = np.array(subs)
+        print(f"  {v:>2} {len(ps):>6} {full:>12.3f} {k:>4} {np.median(subs):>12.3f} "
+              f"[{np.percentile(subs,5):>7.3f},{np.percentile(subs,95):>8.3f}] "
+              f"{(subs<=thresh).mean():>14.3f} {ex.max()/ex.mean():>9.2f}")
+        sys.stdout.flush()
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "bias":
+    print("CONTROL: small-sample downward bias of relvar at v=9 coverage (18%)")
+    subsample_bias()
