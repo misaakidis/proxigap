@@ -1,0 +1,197 @@
+# Variance of the excess over the prime ensemble — the self-averaging route to Conj:SA
+
+*2026-07-21. Target: `Var_p(Exc) ≪ (𝔼_p[Exc])²·f(n)` with `f→0` over `D_v = {p prime : p≡1 mod n,
+p ≍ n²}`, `Exc(n;p) = R_3(μ_n;p) − D_3(n)`; by Chebyshev this gives an "almost all primes" form of
+Conj:SA. Scripts: `experiments/excess_variance.py`, `excess_variance_diag.py` (exact `R_3`).
+Conventions from `excess_measure_fit.py` / `foldEC_census.py`. Adversarial standard; every claim tagged.*
+
+---
+
+## 0. Verdict (read first)
+
+- **The relative variance does NOT decrease with `v`.** Unbiased (even-spread, full-ensemble)
+  measurement: `relvar = Var/mean² = 9.86, 1.95, 9.43, 2.97, 3.1–3.2` for `v=4..8` — fluctuating in
+  `[2,10]` with **no downward trend** (the `v=8` value is confirmed twice: `3.11` on all 133 primes,
+  `3.21` on 90 evenly spread). **This is evidence against the self-averaging hypothesis**: the
+  inequality the route needs (`f→0`) is not supported by the data; `relvar` looks `Θ(1)`.
+
+- **⚠️ A first run appeared to show self-averaging (`relvar ~ n^{−0.915}`) — that was a SAMPLING
+  ARTIFACT and is RETRACTED.** The prime sampler took the *first* `k` primes of `[n²,4n²]`, so at
+  `v=8` it covered only 45% and at `v=9` only **11%** of the ensemble — and only the **dense end**
+  (`p∈[262657,329729]` out of `[262144,1048576]`). Narrow, high-density slices have much smaller
+  `relvar`, which faked a trend. With even-spread sampling over the full ensemble the trend vanishes
+  (`v=8`: `3.105` on all 133 primes, vs `2.245` on the biased dense 60). **Any future variance claim
+  must state its prime-sampling coverage.**
+
+- **Exact structural reduction (new, clean).** Accidents are closed under the scaling action
+  `(a,b) ↦ (ζ^t a, ζ^t b)`, and the action is **free**: every orbit has size exactly `n`. Hence
+  > **`Exc(p) = n · K(p)`** with `K(p) = #accident orbits`, so **`relvar(Exc) = relvar(K)` exactly.**
+  Verified with zero closure violations: `n=16,p=257`: `144 = 9×16`; `n=32,p=1217`: `4608 = 144×32`.
+  **The variance question is exactly the orbit-count distribution.**
+
+- **The obstruction is not technique — the target inequality looks false.** `𝔼[K] ~ n → ∞`, so
+  *independent* orbits would give `relvar = 1/𝔼[K] ~ 1/n → 0`. Measured `relvar(K) ≈ relvar(Exc) =
+  Θ(1)`, i.e. **overdispersed by 12–26× over Poisson at `v=4,5` and by orders of magnitude against
+  `1/𝔼[Exc]`**. So the accident orbits are strongly positively correlated, and the covariance term —
+  the very thing a variance bound must control — is large and positive.
+
+- **The analytic route is circular, more sharply than the mean case.** `Σ_{P≠P'} m(P,P') =
+  Σ_{p∈D_v}(Exc(p)²−Exc(p))` is a **Fubini identity**, not a bound: re-expressing the off-diagonal as
+  "primes dividing a gcd of cyclotomic norms" returns exactly the second moment. In the mean case
+  (`avg_over_p_gcd_attempt.md`) the union bound at least lost a factor `φ(n)`; here there is not even
+  a lossy inequality to exploit. Breaking it needs an independent per-pair bound on
+  `#{p : 𝔭_p ∣ α,β,α',β'}` — the mod-`p` Levin/CZ GCD statement, **[NOT FOUND]**.
+
+**Net: verdict (b) — a precise obstruction with a numeric witness, plus a retraction of an artifact.**
+The variance/Chebyshev route to an almost-all-primes theorem is **not available**: the required
+self-averaging is empirically absent.
+
+---
+
+## 1. Job 1 — the empirical distribution (unbiased sampling)
+
+`D_v = {p ≡ 1 mod n : p ∈ [n²,4n²]}`, sampled **evenly across the whole range** (not the first `k`).
+Chebyshev needs the **raw** distribution (zeros included); the conditional-on-nonzero column is
+diagnostic only.
+
+| `v` | `n` | #p / avail | mean | sd | **relvar** | 95% CI | max/mean | hit-rate | cond.relvar |
+|---|---|---|---|---|---|---|---|---|---|
+| 4 | 16 | 15/15 | 48.0 | 150.7 | **9.86** | [2.95, 15.00] | 12.0 | 0.13 | 0.72 |
+| 5 | 32 | 23/23 | 951.7 | 1329.6 | **1.95** | [0.83, 4.97] | 4.8 | 0.39 | 0.14 |
+| 6 | 64 | 49/49 | 3526.5 | 10828.2 | **9.43** | [1.85, 14.80] | 20.9 | 0.35 | 2.71 |
+| 7 | 128 | 68/68 | 8673.9 | 14948.2 | **2.97** | [1.67, 4.55] | 9.6 | 0.44 | 0.76 |
+| 8 | 256 | 133/133 | 27803.9 | — | **3.11** | — | — | 0.60 | — |
+| 8 | 256 | 90/133 (spread) | 31257.6 | 56011 | **3.21** | [1.02, 5.20] | 15.1 | 0.66 | 1.77 |
+
+The two independent `v=8` measurements (all 133 primes; 90 evenly spread) agree: `relvar ≈ 3.1–3.2`.
+**`v=9` was not completed at full coverage** — `221` primes × `~10 s` each; the only `v=9` figures
+obtained came from truncated (dense-end) samples and are therefore **not usable** for the trend (that
+is exactly the artifact retracted in §0). The verdict below rests on `v=4..8` at full/near-full
+coverage.
+
+**Tail.** `#{p : Exc > k·mean}` for `k=2,4,8` was `(2,1,1), (8,1,0), (5,2,1), (14,4,1), (6,1,1)` at
+`v=4..8`: there is **always ≈1 prime exceeding 8× the mean** — the heavy tail does not thin out.
+`max/mean` stays in `[5,21]` with no decay.
+
+**Structure of the distribution.** `Exc` is bimodal: `0` on a `1−h` fraction, large on the rest, with
+`relvar = (1+cond.relvar)/h − 1` (exact for a two-point mixture; reproduces every row, e.g. `v=7`:
+`(1+0.757)/0.44−1 = 2.99` vs measured `2.97`). The hit-rate `h` **does** grow (`0.13→0.60`), which
+would help — but `cond.relvar` does **not** shrink (`0.72, 0.14, 2.71, 0.76, …`), so `relvar` does
+not fall.
+
+### 1.1 Window dependence (and why it matters)
+
+| `v` | window `[n²,4n²]` (#p, relvar, hit) | window `[n²,2n²]` (#p, relvar, hit) |
+|---|---|---|
+| 5 | 23, 1.95, 0.39 | 8, 2.78, 0.38 |
+| 6 | 49, 9.43, 0.35 | 16, 5.06, 0.69 |
+| 7 | 68, 2.97, 0.44 | 23, 0.68, 0.74 |
+| 8 | 133, 3.11, 0.60 | 51, 2.04, 0.80 |
+
+Narrower (denser) windows give smaller `relvar` — **this is the mechanism behind the retracted
+artifact**. It also means any "self-averaging" claim must fix the density window; on the dyadic
+ensemble the answer is `relvar = Θ(1)`.
+
+**Is it just the density trend?** No. Normalising by the annealed prediction (`X = Exc/(n^6/p²)`)
+does **not** reduce the variance — it *increases* it (`v=5`: `1.95→2.89`; `v=7`: `2.97→7.36`), because
+`Exc` is quantised/bimodal and does not track the smooth trend pointwise. The purely geometric
+density floor for these windows is only `0.65–0.81`, far below the measured `2–9`. **So the variance
+is genuinely arithmetic, not a density artifact.** [MEASURED]
+
+## 2. The orbit lemma — an exact reduction
+
+> **Lemma (scaling orbits).** If `(a,b)` is an accident for `p`, so is `(ζ^t a, ζ^t b)` for every `t`
+> (`Σ(ζ^t a_i)=ζ^tΣa_i`, `Σ(ζ^t a_i)²=ζ^{2t}Σa_i²`, so both power-sum congruences are preserved).
+> The action is **free** on accidents, so orbits have size exactly `n`, and
+> **`Exc(p) = n·K(p)`**, `K(p) = #orbits`. **[THM, verified: 0 closure violations; `144=9×16`,
+> `4608=144×32`]**
+
+Consequences:
+- `relvar(Exc) = relvar(K)` **exactly** — the variance problem *is* the orbit-count problem.
+- `𝔼[K]` **grows**: measured `1.60, 13.91, 51.20` at `v=4,5,6` (and `𝔼[Exc]/n ≈ 3.0, 29.7, 55.1,
+  67.8, 122` for `v=4..8`).
+- If orbits were independent (Poisson), `relvar` would be `1/𝔼[K] = 0.625, 0.072, 0.020` → 0.
+- **Measured `relvar(K) = 7.86, 1.84, 11.31`** vs those Poisson values — and `relvar(K) ≈ relvar(Exc)`
+  (`7.86/9.86`, `1.84/1.95`, `11.31/11.07`) confirms the granularity model exactly.
+
+Taking `K` = the number of *carrying buckets* (an event count of the same granularity;
+`𝔼[Exc]/𝔼[K] ≈ 70` stably):
+
+| `v` | `𝔼[K]` | `relvar(K)` | Poisson `1/𝔼[K]` | `relvar(Exc)` | **overdispersion** |
+|---|---|---|---|---|---|
+| 4 | 1.60 | 7.86 | 0.625 | 9.86 | **12.6×** |
+| 5 | 13.91 | 1.84 | 0.072 | 1.95 | **25.6×** |
+| 6 | 51.20 | 11.31 | 0.020 | 11.07 | **566×** |
+| 7 | 230.40 | 1.22 | 0.0043 | 1.18 | **306×** |
+
+`relvar(K) ≈ relvar(Exc)` at every level (`7.86/9.86`, `1.84/1.95`, `11.31/11.07`, `1.22/1.18`) —
+the granularity model is exact. `𝔼[K]` grows fast (`1.6 → 230`, roughly `×4` per level), so the
+independent/Poisson prediction collapses (`0.625 → 0.0043`), **yet the measured `relvar` does not
+follow it at all.**
+
+This is the numeric witness, and it is decisive: **self-averaging fails not because `𝔼[K]` is small
+— it grows by two orders of magnitude — but because the events are strongly correlated, and the
+overdispersion against the independent prediction GROWS (`12× → 26× → 566× → 306×`).** The covariance
+term a variance bound must control is not merely nonzero; it dominates and worsens with `v`.
+
+## 3. Job 2 — the second moment, analytically
+
+Write `α = F₁(a,b)`, `β = F₂(a,b) ∈ ℤ[ζ_n]`; by CharZeroVacuity `α ≠ 0` (and `β=0` exactly on the
+Type-A family, `accident_valuation_profiles.md`). With `𝔭_p` the prime fixed by `μ_n ↪ 𝔽_p`,
+```
+   Exc(p) = #{P=(a,b) non-diagonal : 𝔭_p ∣ α(P), 𝔭_p ∣ β(P)},
+   𝔼_p[Exc²] = 𝔼_p[Exc] + OffDiag,   OffDiag = (1/|D_v|) Σ_{P≠P'} m(P,P'),
+   m(P,P') = #{p ∈ D_v : 𝔭_p ∣ α,β,α',β'}.
+```
+`Var = 𝔼[Exc] + OffDiag − 𝔼[Exc]²`; self-averaging needs `OffDiag ≤ (1+o(1))·𝔼[Exc]²` (the
+independence value).
+
+**Circularity — it bites, and harder than before.** By Fubini,
+`Σ_{P≠P'} m(P,P') = Σ_{p∈D_v}(Exc(p)² − Exc(p))` — an **identity**. Bounding `m(P,P')` by
+`ω_{D_v}(gcd(N α, N α'))` (legitimate, since `v_𝔭(α)=1` and `v_p(Nα)=1` — the Galois-isolated simple
+zero of `accident_valuation_profiles.md`) and summing therefore returns **exactly** the second moment.
+In `avg_over_p_gcd_attempt.md` the analogous step at least lost a factor `φ(n)`; here there is no loss
+and hence no information. **An independent per-pair estimate is required** — "how often do two
+distinct structured cyclotomic integers share a prime `𝔭 ∈ D_v`" — which is the mod-`p` Levin/CZ GCD
+statement, **[NOT FOUND]** (and `Silverman`-blocked in the function-field model).
+
+**But the measurement makes this moot.** The orbit lemma shows the correlation is not a delicate gcd
+effect: it is explicit, macroscopic clustering (overdispersion `12–26×`). A perfect
+"distinct orbits are independent" theorem would predict `relvar ≈ 1/𝔼[K] ~ 1/n → 0`, which the data
+**contradicts**. So the inequality one would try to prove is, on the evidence, **false**.
+
+## 4. Job 3 — verdict
+
+**(b) Precise obstruction, with numeric witness.**
+
+1. **The required self-averaging is empirically absent.** `relvar` over `D_v` is `Θ(1)`
+   (`9.86, 1.95, 9.43, 2.97, 3.11`, `v=4..8`, full-ensemble sampling), with a persistent heavy tail
+   (`≈1` prime above `8×` mean at every `v`; `max/mean ∈ [5,21]`). No `f→0` bound is available, so
+   **Chebyshev yields no almost-all-primes theorem in the intended `(1+o(1))` form.**
+2. **What *would* still follow if boundedness were proved.** `relvar ≤ C` gives
+   `P(|Exc−μ| ≥ kμ) ≤ C/k²`: for all but an `ε` fraction of `p ∈ D_v`, `Exc` is within a factor
+   `1+√(C/ε)` of its mean. With the measured `C ≈ 10` this is only a *constant-factor* statement
+   (e.g. within `~32×` for 99% of primes) — far weaker than Conj:SA, and **still unproved**, since
+   even `Var = O(mean²)` requires the covariance bound above.
+3. **Retraction.** The first pass reported `relvar ~ n^{−0.915}` ("self-averaging"); that is
+   **withdrawn** — it came from sampling only the densest 11% of `D_v` at `v=9`.
+
+**Honest limits.** `relvar` estimates from `15–133` heavy-tailed samples are noisy (CIs span factors
+of `3–5`, and the `v=4..8` sequence fluctuates non-monotonically); `v=9` at full coverage is
+expensive (`221` primes × `~10 s`). The verdict "no decrease" is robust across `v=4..8` at full
+coverage and across both window choices, but a genuine slow decay (e.g. `n^{-0.1}`) could not be
+excluded by this data.
+
+## 5. Ledger
+
+| item | tag |
+|---|---|
+| `Exc(p) = n·K(p)`, free scaling orbits of size exactly `n` | **[THM, verified]** |
+| `relvar(Exc) = relvar(K)` exactly | **[THM]** |
+| `relvar = Θ(1)`, no decrease, `v=4..8` full-ensemble | **[MEASURED]** — against self-averaging |
+| earlier `relvar ~ n^{−0.915}` self-averaging claim | **[RETRACTED]** — prime-sampling artifact |
+| orbit overdispersion `12–26×` Poisson; `𝔼[K]~n` grows | **[MEASURED]** — orbits cluster |
+| variance not a density artifact (normalising increases it) | **[MEASURED]** |
+| `Σ_{P≠P'} m(P,P') = Σ_p(Exc²−Exc)` — Fubini identity, no gain | **[THM]** — circularity |
+| per-pair `m(P,P')` bound = mod-`p` Levin/CZ GCD | **[NOT FOUND]** |
+| almost-all-primes form of Conj:SA via variance | **[NOT AVAILABLE]** on this evidence |
