@@ -20,8 +20,11 @@ Everything below is a restatement of (R), a decomposition of it, or a boundary o
 
 - **Our `Λ_max`-first framing is externally certified, not merely strategic.** Their Thm 1.9
   (unconditional, all RS codes) proves proximity gaps stop at the list-decoding radius.
-  Contrapositive: *gaps beyond Johnson ⟹ list-size bounds beyond Johnson.* Attacking `Λ_max`
-  and treating gaps as downstream is therefore forced, not a choice.
+  Contrapositive: *gaps beyond Johnson ⟹ list-size bounds beyond Johnson.* ⚠ **But this constrains
+  the RADIUS, not the METHOD** — see Correction 20 (`yuan_zhu_syndrome_space.md`). Yuan–Zhu prove
+  gaps to near-capacity for random linear/RS codes **without list decoding as the engine**, so MCA
+  can be attacked directly without first proving (R★). Treating gaps as strictly downstream was a
+  strategic choice justified by a misreading.
 - **(R) is a *cousin* of the field authority's open conjecture, NOT a strengthening of it.**
   ⚠ *An earlier version of this bullet claimed "(R) implies BCIKS Conjecture 1.12 [THM]". That is
   **RETRACTED** — see `audit_TR25-169.md` Appendix A.0.* The elementary inequality
