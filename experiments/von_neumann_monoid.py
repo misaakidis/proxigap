@@ -149,6 +149,35 @@ def part2():
     print("[P2] pitch = 1 + p + ... + p^(f-1) = (p^f-1)/(p-1) mod n  OK (all cases)")
 
 
+# ---------------------------------------------------------------- Part 3
+
+def part3():
+    """Per-generator Landauer accounting on the toy machine.
+
+    Cost metric: entropy drop (in bits) of the uniform distribution on the
+    state set under one application of the generator, H(uniform) - H(t#uniform).
+    Permutations must cost exactly 0; a write of one fresh bit exactly 1.
+    """
+    from collections import Counter
+    from math import log2
+
+    print()
+    gens, N = toy_machine()
+    for name, t in sorted(gens.items()):
+        counts = Counter(t)
+        H = -sum((c / N) * log2(c / N) for c in counts.values())
+        drop = log2(N) - H
+        kind = "unit (group part)" if is_perm(t) else "idempotent (write)"
+        print(f"[P3] {name:7s} image {len(counts)}/{N}  entropy drop = "
+              f"{drop:.3f} bits  [{kind}]")
+        if is_perm(t):
+            assert abs(drop) < 1e-12, "group generators must be dissipation-free"
+        else:
+            assert drop > 0, "non-injective generators must erase"
+    print("[P3] Landauer accounting: units erase 0 bits; every write erases > 0  OK")
+
+
 if __name__ == "__main__":
     part1()
     part2()
+    part3()
