@@ -368,3 +368,16 @@ components become what they structurally were: **vanishing-sum rigidity** = Act 
 grounded in `glass_reading_of_self_averaging.md` (exact pieces stamped) and the opacity
 principle ("perfect crystals are informationally opaque" — the delineation theorem's narrative
 form) anchors the introduction.
+
+## AMENDMENT 2 (user decisions, 2026-07-22)
+
+- **The engineered STARK is named "Crystaline"** (user spelling as given — one ell; a name, not
+  the English adjective). It carries every transferable lesson from the domain analysis; the
+  paper's Part III presents it with a lessons-transfer table (theory lesson → design decision)
+  and a fully-tagged parameter card. Its soundness statement cites T1–T5 + C1 explicitly and
+  never a refuted-family conjecture — the anti-drift design principle made into a product rule.
+- **Narrative style ruling:** build from fundamentals, then show how they combine and what they
+  do together — applied where it fits, not overdone. Adopted as: Pass-1 miniature (the paper in
+  5 pages, phase-diagram cartoon, micro-example), then a fundamentals→composition body
+  (five short fundamentals, each with its one figure; theorems presented as their
+  compositions), closing at Crystaline.
