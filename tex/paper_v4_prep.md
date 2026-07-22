@@ -112,9 +112,17 @@ $=C(B,m/d_0)$ when $d_0\mid m$, else $C(B,\lfloor B/2\rfloor)$) --- the structur
 Diamantane, forward-referenced). The phase diagram (spine figure) with bands: broken / classical /
 crystal phase / conjectural strip / capacity. Deployed points overlaid (field ladder table:
 BabyBear/KoalaBear/M31 empty; Goldilocks nonempty; native $\sim2^{128}$; prize-box $\sim2^{200}$).
+The field ladder is now backed by an **exhaustive** search (`field_search_artifacts.md`, landed
+after v1 of this dossier): among 827 NTT-friendly primes with $v_2\ge27$, **BabyBear is the unique
+$\le31$-bit prime** and **Goldilocks the unique clean-Solinas 64-bit prime** ($\gamma^*$ depends
+only on $\log_2 p$, so no 64-bit prime improves coverage); a new datapoint, the 34-bit Solinas prime
+$129\cdot2^{27}+1=2^{34}+2^{27}+1$, is the minimal admissible base at the largest deployment point
+$(n,w)=(2^{24},2^{12})$, where BabyBear sits below the melting minimum. State the
+**coverage-vs-security caveat** here: a smaller base minimizes Diamantane's output but its flat-$k$
+proved-coverage strip is empty; only a *larger base* (not any extension) buys the wide strip.
 G4 reprise: the melting curve and the classification are two readings of one flow ($s=\sqrt p$ the
 RG fixed point). *Sources:* `audit_norm_per_rung_PROMOTED.md` §4, `deployed_field_design_and_ledger.md`
-§2--3, `gas_death_capacity_law.md` §3.
+§2--3, `field_search_artifacts.md`, `gas_death_capacity_law.md` §3.
 
 **5. Disorder and opacity.**
 The exceptional primes: defects surviving crystallization with no char-0 explanation. The **defect
@@ -129,9 +137,20 @@ additive (binary-tower / Binius) hosts $N^{\Theta(m)}$ (BKR subspace polynomials
 native to additive crystals; BKR transported to $\mu_n$ yields exactly the block-full binomials
 $=\Lambda_0=O(1)$. Guard-rail: not a Binius security claim. The **piezoelectric selection rule**
 belongs to the analogy ledger but is previewed here: $-1\in\mu_n$ makes the crystal
-centrosymmetric. *Sources:* `blockfree_census_B4.md` (+ addendum), `pte_bridge_and_pure_products.md`,
-`pte_discriminator_predictive_tests.md`, `incomplete_splitting_delineation.md`,
-`general_crystal_theorems_G1-G4.md` (G2), `circle_domain_frobenius.md`.
+centrosymmetric. **A deployed instance of the delineation, placed here as a remark:** the NIST
+CRYSTALS lattice schemes operate in power-of-two cyclotomic rings $\mathbb Z_q[x]/(x^N+1)$ ---
+exactly the pure-two-power multiplicative crystals of this paper --- and **Kyber's "incomplete NTT"
+is a literal instance of incomplete splitting at residue degree $f=2$** ($q=3329$, $v_2(q-1)=8<9$,
+so $\mu_{256}\subset\mathbb F_q^\times$ but $\mu_{512}\not\subset$, and $x^{256}+1$ factors into 128
+quadratics), whereas Dilithium and Falcon are perfect crystals ($f=1$, complete NTT). This is the
+delineation identity, not a metaphor (`pq_crystals_connections.md` §1, [verified at source]). The
+comparative table gains a **fourth family slot reserved for the circle / ECFFT domains study now in
+flight** (`circle_ecfft_domains.md`, pending; working hypothesis: circle $=$ our crystal in the
+quadratic extension, THE ROOT mirrored to $n\mid p+1$; ECFFT $=$ an isogeny-chain flow with the
+disorder ensemble shifting from primes to curves). *Sources:* `blockfree_census_B4.md` (+ addendum),
+`pte_bridge_and_pure_products.md`, `pte_discriminator_predictive_tests.md`,
+`incomplete_splitting_delineation.md`, `general_crystal_theorems_G1-G4.md` (G2),
+`circle_domain_frobenius.md`, `pq_crystals_connections.md`, `circle_ecfft_domains.md` (pending).
 
 **6. Lines: correlated agreement and proximity gaps.**
 Adopt 680 vocabulary wholesale: line $\mathcal F=\{f_1+\gamma f_2\}$, line-decodable
@@ -180,13 +199,38 @@ multi-axis anti-glass evidence table is deferred to Appendix A but summarized. *
 
 **9. Artifacts.**
 **9.1 Diamantane** (compressor): $M\mapsto E_w(M)+O(1)$ condensate index; $O(n\log n)$ via FFT;
-lossless above the melting curve; overhead ratio $\approx\log n/2H$; **Shannon-optimal
-$\Leftrightarrow$ C1**. A diamondoid is a finite self-contained fragment of the diamond lattice
-(chemistry reading, stated once). **9.2 Crystalline** (STARK): soundness cites only T1--T5 + C1
-(the anti-drift rule); *= Diamantane iterated along the canonical renormalization flow of G4, plus
-challenges and commitment* (canonical relation sentence). Lessons-transfer table (theory lesson
-$\to$ design decision), the base-vs-extension lever, pure-two-power domain, PQ column (arithmetic
-core takes no quantum discount), two parameter cards (Goldilocks now-deployable; prize-box witness).
+lossless above the melting curve; overhead ratio $\approx\log n/2H$. **The optimality claim must be
+stated honestly (dialogue-settled, `SESSION_2026-07-22_dialogue_captures.md` §1):** Diamantane does
+**not** beat entropy/arithmetic coders on *raw* position-only sparse sets --- there the floor is
+$\log_2 C(n,w)$ and enumerative coding meets it to $O(1)$, while Diamantane pays a constant factor
+$\approx2\log_2 p/\log_2(n/w)$ (measured $5$--$11\times$ at deployment points). The optimality lives
+in a **different source class**: a $w$-sparse *vector* over $\mathbb F_p$ (positions and values),
+entropy $\approx w\log_2 p$ in the melting regime $\log p\gg\log n$, where the ratio is
+$\approx2$ and the route from $2$ toward $1$ (half the syndrome budget sufficing) is the v=1 law's
+half-threshold separation, conditional on C1 --- that is the content of "**Shannon-optimal
+$\Leftrightarrow$ C1**". The class advantages no entropy coder has: **linear** ($O(\log n)$ update
+per edit vs full re-encode), **robust** (it *is* a decoder --- corruption below the melting curve is
+corrected for free), **composable** (its outputs are the layers Crystalline commits). Paper-ready
+line: entropy coders reach the floor but produce opaque, fragile, non-composable bits; Diamantane
+pays the opacity price $\approx\log n/2H$ and buys linearity, robustness, and verifiability --- and
+C1 is precisely the statement that no further price is owed. The **free-excitations framing**
+(`crystal_lessons_optimality.md` lesson 1) belongs beside this optimality discussion: ground state
+$=$ $O(1)$ description; each defect costs exactly its entropy with no interaction terms left
+uncompressed; residual interactions beyond $\mathrm{poly}(n)$ would contradict C1. A diamondoid is a
+finite self-contained fragment of the diamond lattice (chemistry reading, stated once).
+**Overhead-ratio table** (`field_search_artifacts.md` §2): output $D=w\log_2 p+\log_2\Lambda_0$;
+ratio $<1$ vs the sparse-source optimum, $2.6$--$3.4\times$ vs position-only, and a smaller base is
+strictly better ($1.85$--$2.05\times$ smaller $D$ than Goldilocks). **9.2 Crystalline** (STARK):
+soundness cites only T1--T5 + C1 (the anti-drift rule); *= Diamantane iterated along the canonical
+renormalization flow of G4, plus challenges and commitment* (canonical relation sentence).
+Lessons-transfer table (theory lesson $\to$ design decision), the base-vs-extension lever (**one
+permitted image, used once: the crystal is grown in the smallest field that sustains it; the probes
+that interrogate it live in the extension --- bulk and instrument, one lattice**), pure-two-power
+domain, PQ column (arithmetic core takes no quantum discount), two parameter cards (Goldilocks
+now-deployable; prize-box witness). Two disjoint base fields per artifact are **forbidden by
+composition** (Crystalline's layers *are* Diamantane outputs; a field crossing needs a
+non-arithmetic bridge that destroys the linearity making layers syndromes) --- nested fields, not
+disjoint ones (`SESSION_2026-07-22_dialogue_captures.md` §2, `field_search_artifacts.md` §3).
 One guarantee read twice: statically losslessness (Diamantane), interactively soundness
 (Crystalline). Equivalence display: **Diamantane Shannon-optimal $\Leftrightarrow$ arithmetic
 self-averaging $\Leftrightarrow$ Crystalline sound at capacity radii.** Prize map subsection (Card 2
