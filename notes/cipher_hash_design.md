@@ -245,3 +245,26 @@ MDS + wide-trail + BCLR; none is produced, and I did not find one in the literat
 clean); primary content was read via landing-page abstracts, the ESC-2017 BCLR slides, and Carlet's
 open chapter, cross-checked against dblp/Springer metadata. The three DDT/Patterson identities were
 additionally derived and numerically confirmed here (scratchpad only).*
+
+## Dialogue addendum: "shine through the vitro" — why optical search does not break PoW
+
+User proposal: replace electricity-burning PoW by shining light through the glass until
+a specific light appears. Three-part verdict:
+1. THE GLASS THESIS IS THE DEFENSE. A well-made hash has a FLAT diffraction pattern by
+   design (the glass-maker criterion, this note): no Bragg peak exists for any incident
+   light. "Shining until a specific light appears" is matched filtering — it locks onto
+   structure, and the hash's security IS the engineered absence of structure. The only
+   optical strategy left is trial-by-trial illumination = brute force again. PoW hashes
+   are secure against optics precisely insofar as they are good glass.
+2. THERMODYNAMICS RE-DENOMINATES, NEVER CANCELS. Analog optical parallelism divides the
+   photon budget across candidate modes; distinguishing the hit needs sufficient SNR per
+   mode, so total energy scales with candidates tried — the Landauer/energy-barrier
+   accounting (fiat_shamir_quench.md: barrier = log2 B bits) is substrate-independent.
+   Prior art concurs: "optical PoW" proposals (photonic-miner hashes, e.g. oPoW) shift
+   cost from OPEX (electricity) to CAPEX (photonic hardware); they do not abolish cost.
+3. WHAT LEGITIMATELY REPLACES BURNING: not free search but (a) Crystalline's actual
+   proposition — certainty from counting bounds + sampling, no joules burned for
+   soundness; (b) scarcity re-based on stake, space, or SEQUENTIAL TIME: the VDF is the
+   anti-optical primitive (sequential squaring has no parallel shortcut — a beam cannot
+   widen its way through a chain of dependent steps). Sybil resistance still requires a
+   scarce resource; proofs certify, they do not create scarcity.
