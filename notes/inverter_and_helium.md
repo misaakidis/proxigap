@@ -65,3 +65,30 @@ Transfer, on top of the refrigerant entry (challenges pump out adversarial entro
 - Design question the reading poses for Crystalline [OPEN]: the tower's per-layer heat
   load is computable from the norm rigidity accounting — a load-matched (inverter) query
   and grinding-insulation schedule per layer, replacing the uniform worst-case schedule.
+
+## CORRECTION (2026-07-22, user-caught): "supersolid Diamantane" is an analogy, not a material
+
+The user correctly challenged "supersolid Diamantane." Disentangling three collided things:
+1. DIAMANTANE (our compressor): a mathematical/software object (rust/). Real as math.
+2. Diamantane the MOLECULE: a real diamondoid (C14H20), a rigid diamond-lattice fragment.
+   It is NOT a supersolid — just a stiff molecule, no superflow.
+3. SUPERSOLID: a physical phase (diagonal crystal order + off-diagonal superfluid order).
+   HONEST PHYSICS STATUS: confirmed only in ultracold DIPOLAR quantum gases (dysprosium/
+   erbium, 2019, Nature — Tanzi/Böttcher/Chomaz). NOT established in helium-4: the
+   Kim-Chan 2004 torsional-oscillator claim was reinterpreted as defect plasticity and
+   effectively retracted (~2012). No diamondoid is a supersolid.
+
+THEREFORE, corrections to this note's earlier text:
+- "Diamantane IS a supersolid" OVERSTATED. Correct claim: our compressor has a MATHEMATICAL
+  property — rigid commitment (the syndrome lattice) + cheap O(log n) incremental update —
+  that is ANALOGOUS to the supersolid ideal (order coexisting with flow). The property is
+  GROUNDED (rust-measured update cost); the physics label is an ANALOGY, tag [ANALOGY],
+  and must not read as a material claim.
+- The "vacancy condensate" mechanism I invoked is the CONTESTED helium-4 story, not
+  settled physics — demote to [HEURISTIC, contested] or drop; if a physical exemplar is
+  wanted, cite the 2019 dipolar-gas supersolids, not helium-4.
+- Paper impact: the §9.1 characterization of Diamantane must say "supersolid-LIKE
+  (rigid + incrementally updatable)" as an explicit analogy, or drop the word. The
+  grounded content is linearity/robustness/composability; "supersolid" is decoration.
+Lesson logged: a vivid physics NAME invited a material claim the math never made. The
+admissibility rule applies to names, not just sentences.
