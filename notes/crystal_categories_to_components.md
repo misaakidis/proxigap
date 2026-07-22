@@ -43,7 +43,10 @@ computation-model notes; dictionary parts tagged.*
 ## Level 3 — by ROLE-OBJECT (the specific crystals as components)
 - The DOMAIN crystal mu_n -> provides the evaluation domain / the "address space" of the
   transform.
-- The TRACE crystal (AIR time-crystal) -> provides the MATERIALIZED execution: memory +
+- The TRACE crystal (AIR temporal lattice / trace crystal on the time axis — **NOT a "time
+  crystal"**; that physics term names SSB of time-translation symmetry, the opposite of the
+  trace's uniform-rule symmetry; see time_crystal_direction.md, crystal_theory_and_component_mapping.md)
+  -> provides the MATERIALIZED execution: memory +
   registers + program counter laid out over time as one certifiable object.
 - The EXTENSION crystal F_{p^k} -> provides the verifier's randomness / soundness bits.
 - DIAMANTANE (compressor crystal) -> provides MEMORY / COMPRESSION (condensate + syndrome).
