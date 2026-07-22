@@ -115,6 +115,9 @@ mod tests {
         // spot-check a few evaluations against Horner on the domain.
         let omega = F::two_adic_root(log_n);
         for &idx in &[0usize, 1, 2, n / 2, n - 1] {
+            if idx >= n {
+                continue;
+            }
             let x = omega.pow(idx as u64);
             assert_eq!(work[idx], horner(&coeffs, x), "eval mismatch at {idx}");
         }
