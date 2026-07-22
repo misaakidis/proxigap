@@ -47,3 +47,31 @@ Appendix B symmetry entries use canonical class symbols: base crystal = C_{2^k}
 (cyclic, centrosymmetric-in-2D); circle crystal = D_{2^k} (dihedral); piezoelectric
 branch = the antipode-free mixed-radix classes; the 432 caveat quoted wherever the
 selection rule is stated.
+
+## Addendum (dialogue): class 432 — the non-centrosymmetric non-piezoelectric
+
+432 (Schoenflies O) = the pure rotation group of the cube/octahedron, order 24, chiral
+(no inversion, no mirrors, no improper operations at all). Why piezoelectricity still
+vanishes [textbook group theory]: the piezo tensor lives in (polar vector) x (symmetric
+strain). In O the polar vector transforms as T1 while symmetric strain decomposes as
+A1+E+T2; the products T1xA1, T1xE, T1xT2 contain NO invariant A1 component — zero
+independent piezo constants. The rep mismatch does what inversion does elsewhere.
+Contrast 23 (T) and -43m (Td, e.g. GaAs): same cubic family, also inversionless, but
+their rep structure leaves exactly one invariant (d14) — both ARE piezoelectric. And 432
+remains chiral and optically active: it responds to light's handedness but not to squeeze.
+
+Lessons for the corpus:
+1. AUDIT RULE: absence of the antipode is NECESSARY, not SUFFICIENT, for odd response.
+   The corpus claim "genuine piezoelectricity only on mixed-radix cube-triples" must be
+   checked by the FULL invariant computation (Neumann properly: decompose the response
+   tensor under the ENTIRE symmetry group of the domain), not by the inversion test
+   alone — a cube-triple domain might carry other symmetries that annihilate the odd
+   channel on their own. Flagged as a required check before the selection-rule prose is
+   finalized. [ACTION for paper/sequel]
+2. SECURITY READING: a channel can be closed by the COMBINATION of symmetries none of
+   which individually forbids it — and an auditor testing only for the standard
+   protective symmetry (the center) will wrongly report the channel open. Protection
+   assembled from pure rotations alone = defense in depth by group composition.
+3. The rarity note: 432 materials are uncommon (beta-Mn the standard example) — the
+   class is a thin exceptional stratum, our "exceptional object" pattern appearing in
+   the classification itself.
