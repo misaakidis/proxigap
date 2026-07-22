@@ -203,3 +203,55 @@ Part II — CRYSTALLIC MACHINES:
   13 Quantum posture. 14 Why and how one uses it (motivation, crystalware today).
   Appendices: analogy ledger (incl. Neumann table, holograms, corrections-honest);
   terminology; evidence.
+
+## RESTRUCTURE (2026-07-22, after user: "still scattered, should be more fundamental")
+
+The topical outline is RETIRED. Part II is rebuilt as a DERIVATION — the mirror of Part
+I's constructive journey. Part I: from a bare field, construct the crystal and prove its
+laws. Part II: from a bare question, derive the machine — and the crystal of Part I turns
+out to be the unique answer at its center.
+
+THE OPENING QUESTION (Part II's axiom, classical register):
+  "How can one mind trust another's computation without repeating it?"
+(The stranger problem; GMR/interactive proofs as the historical anchor; BFLS
+"holographic proofs" as the founding image.)
+
+THE FIVE NECESSITIES (each chapter proves a requirement; the machine is what remains):
+N1. DELOCALIZATION. Checking without re-running requires that every fragment of the
+    record carry the whole — the holographic property (BFLS; ghosts). What has it:
+    low-degree encodings. => codes; the crystal enters as the delocalized record.
+N2. EXACTNESS AND FINITENESS. Fragment-checking must bound error: Schwartz-Zippel needs
+    a finite field; analog and Real RAM fail (no commitment of reals, no bounded
+    sampling). => F_p, the three faces; the Real RAM anchor. N1+N2 together SELECT the
+    information crystal of Part I as the unique record: delocalized, exact, finite,
+    transform-cheap (smooth). The two parts fuse here.
+N3. MATERIALIZED TIME. To check a PROCESS, its time must become an object: the trace —
+    the temporal lattice; the F_p-RAM mapping; gates-as-constraints (a run = a
+    satisfying assignment). => the machine's object and model of computation.
+N4. A SECOND PHASE. Binding what was committed and hiding what must stay hidden cannot
+    be done by order alone: a disordered phase is REQUIRED (commitment, quench,
+    concealment) — the glass; five jobs; the concentration principle (all cryptographic
+    trust in one swappable component); phase != fold. => the two-phase machine, one
+    chemistry.
+N5. COMPOSITION. Trust that cannot compose dies at its first boundary: recursion
+    (self-application, universality x3), aggregation, networks — packets, the
+    chemistry-typed link law, the coding/no-cross-talk results, trust metrology. => the
+    machine reaches other machines; certainty becomes a transmissible quantity.
+THEN:
+L. THE LIMITS (what cannot be certified): mechanics-not-judgment (the glass-processor
+   dichotomy), analog only-to-tolerance, prove-is-expensive/verify-is-cheap economics,
+   quantum posture (priced, bulk/shell). The honesty chapter — the corrections live here
+   as fence-posts.
+U. THE USE: why and how (the stranger, the crowd, posterity, the secret, the swarm;
+   three roles; crystalware today = the present instance).
+
+EVERY previously-verified piece slots under a necessity (nothing scattered): holography
+->N1; Real RAM/field ->N2; AIR/RAM/gates ->N3; phases/glass/architecture ->N4;
+universality/networks/pipeline ->N5; dichotomy/quantum/economics ->L; motivation ->U.
+The Neumann table, machine graph, group-as-calculus become FIGURES/ledger entries inside
+N3-N5, not chapters. Pipeline details (polarization algebra, load-matching) are N5-
+adjacent craft, appendix-eligible.
+
+ONE-LINE ARC OF THE WHOLE PAPER: Part I constructs the crystal and counts its ghosts;
+Part II derives, from the ancient problem of trusting a stranger, that a machine of
+certainty MUST be built of exactly such crystals — and builds it.
