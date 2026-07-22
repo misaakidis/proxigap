@@ -104,6 +104,13 @@ prove per-pair is all there is"* — after this session the candidate space is s
   way); (b) the **fold×Witt interlock** (level-2 exceptions are exactly rung-1 objects with
   depth-2 folded accidents — a candidate "v=1 law" theorem at p > Cn); (c) the **level-3 carry
   probe** (the one measurement that could revive the jet axis); (d) the **de-aliasing question**
+  > **OUTCOME UPDATE (same session, `witt_level3_and_fold_interlock.md`):** door (b) is now a
+  > **[THM]** — the v=1 law holds at exactly *half* the rigidity threshold,
+  > log₂p > (1/(4γ))(1+log₂K), consistency verified to the number on all 16 measured
+  > exceptions (folded norm 2·97² exactly; death bracketed (181, 256), observed 193). Door (c)
+  > is **closed negative** — exact equivariance-only null at the gas peak through degree 8 at
+  > level 3; higher-degree excess disqualified as collective by fibre-specificity and
+  > section-dependence. The jet axis is dead through level 3; the tower is collectively inert.
   (`incomplete_splitting_delineation.md` followup: an f=1 object whose *effective* residue
   degree over the whole stratum is Θ(log n) — the programme question in its sharpest arithmetic
   form).
