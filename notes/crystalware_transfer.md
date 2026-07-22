@@ -79,3 +79,21 @@ Verdict: excellent medium, with one inversion to respect.
   output in phase-glass storage. Each does the one job the other cannot.
 - Pleasing detail: 5D silica is read by POLARIZATION microscopy — the nanogratings are
   birefringent; the archive is interrogated with polarized light, our own probe.
+
+## CORRECTION to §2 (per crystalware_trust_metrology.md): recursion is a SIZE repeater, NOT
+## a soundness/doubt repeater.
+My §2 claimed "recursion regenerates certainty the way digital repeaters regenerate signal"
+and "crystalware relays fight doubt." BOTH OVERSTATED. Trust-metrology verdict:
+- DOUBT ONLY ACCUMULATES (union bound): eps_total <= sum eps_i; recursion re-ATTESTS but
+  cannot RE-EXAMINE, so eps_out <= eps_rec + eps_in — it cannot scrub inherited error.
+- Recursion regenerates SIZE (O(1) root), not soundness. It is a COMPACTOR (keeps the
+  proof small), NOT a digital repeater (does not clean the doubt-signal). The digital-
+  repeater analogy is WRONG for doubt.
+- GOOD NEWS that survives: doubt grows only LOGARITHMICALLY — k hops lose exactly log2 k
+  bits, so 40 bits survives a million hops (~20 left). Networks are viable not because
+  doubt is regenerated but because it accumulates so slowly.
+- Recursive Fiat-Shamir soundness is genuinely OPEN (no ROM proof; KRS'25 attack; Plonky2
+  dodges via a circuit-depth < hash-depth side condition). State as open, never as a clean
+  bound.
+The corrected metaphor: crystalline relays COMPACT (bound size); they do not CLEAN doubt.
+Certainty is spent, not refreshed — but spent logarithmically.
