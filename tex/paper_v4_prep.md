@@ -4,8 +4,11 @@
 plan to be approved before any `.tex` body is written. Title is exactly **"Information Crystals"**
 (no subtitle; user directive). Binding inputs: `notes/paper_terminology_policy.md` (Amendments
 1--6, all read; Amendment 6 retires "rung"), `notes/paper_scoping.md`, `notes/general_crystal_theorems_G1-G4.md`,
-the theorem source notes, and the user-approved section specification. This file is prep, not
-paper prose.*
+the theorem source notes, and the user-approved section specification. **Updated 2026-07-22** to
+absorb five late notes (`crystal_lessons_optimality.md`, `crystal_lessons_security.md`,
+`field_search_artifacts.md`, `pq_crystals_connections.md`, `fiat_shamir_quench.md`) and
+`SESSION_2026-07-22_dialogue_captures.md`; a circle/ECFFT study is reserved (§7). This file is prep,
+not paper prose.*
 
 ---
 
@@ -238,6 +241,27 @@ self-averaging $\Leftrightarrow$ Crystalline sound at capacity radii.** Prize ma
 `deployed_field_design_and_ledger.md`, `field_property_desiderata.md`, `pq_security_lens.md`,
 `it_lens_for_fri_starks.md`, `cluster_count_...md` §6, `prize_claim_envelopes_in_phase.md`.
 
+**Related work and open problems (closing discussion, within/after §9).**
+*Related work:* a short paragraph acknowledging the NIST **CRYSTALS** suite (Cryptographic Suite
+for Algebraic Lattices; CRYSTALS-Kyber $=$ ML-KEM, CRYSTALS-Dilithium $=$ ML-DSA). The echo with
+"information crystal" is substantive --- both name a lattice-ordered object whose security is a form
+of self-averaging (theirs the worst-case-to-average-case reductions of Ajtai/Regev/Lyubashevsky--
+Peikert--Regev, a theorem over instances at a fixed ring; ours arithmetic self-averaging, a
+conjecture over the prime ensemble). Stress the differences honestly: computational vs
+information-theoretic security type; different disorder ensembles; the ELOS "provably weak
+instantiations" immunized by Peikert are the cryptographic analogue of our classified exceptional
+primes. **Naming acknowledgment left to the user** (`pq_crystals_connections.md` §5 provides the
+draft paragraph; recommended placement is a remark in the comparative section beside the G2 dichotomy
+and the Kyber identity). *Open problems (design-space map, `SESSION_2026-07-22_dialogue_captures.md`
+§3):* the **field staircase down the tower** (each decimation step shrinks the melting minimum, so a
+multi-prime tower is possible --- the crossing step needs its own soundness proof; the first new
+architectural question the theory poses rather than answers); **different folds $=$ different crystal
+system paid in symmetry** (mixed-radix folds are non-centrosymmetric --- the piezoelectric case,
+losing Neumann protection; additive folds are the G2 bad branch); **different operations** (circle,
+ECFFT --- outside the current theorems, under investigation, the reserved comparative slot).
+*Sources:* `pq_crystals_connections.md`, `SESSION_2026-07-22_dialogue_captures.md` §3,
+`circle_ecfft_domains.md` (pending).
+
 **Appendix A --- Evidence inventory.** Numerical experiments, censuses, the predictive
 discriminator tests: the multi-axis anti-glass table (capacity law; Witt L2/L3 null; rank-reduction
 null; budget-sharing null; repulsion null; PTE bounded-$p$ family), the MITM cells, the
@@ -250,7 +274,26 @@ expository (crystal/lattice EXACT; crystallographic restriction EXACT; melting *
 opacity=T3 EXACT; $p$-as-disorder-ensemble EXPOSITORY; Kim--Chan supersolid arc EXPOSITORY-
 methodological; Ring-LWE structure-vs-hardness EXPOSITORY). Includes the **piezoelectric selection
 rule**: $-1\in\mu_n$ makes the crystal centrosymmetric, forbidding odd cross-response; genuine
-piezoelectricity only on mixed-radix cube-triples.
+piezoelectricity only on mixed-radix cube-triples. This appendix now also carries, as its ledger
+backbone, the **six crystallographic optimality lessons** (`crystal_lessons_optimality.md`: ground
+state $=$ $O(1)$ description / free excitations; sharp phase boundary; defects thermodynamically
+necessary, optimality stated quenched; Neumann's principle; self-averaging vs glass; renormalization
+purity --- each admissible only because a theorem or measurement stands under it, and where it
+asserts optimality with no theorem the assertion *is* C1) and the **seven security lessons**
+(`crystal_lessons_security.md`: long-range order $=$ hardness; classified cleavage planes; defects
+$=$ weak keys; Neumann channel elimination; self-averaging $=$ worst-to-average reduction; bulk vs
+surface under quantum attack; and lesson 7, **now upgraded to [ANALOGY-PRECISE + PROP]**:
+Fiat--Shamir is a quench). The Fiat--Shamir-quench dictionary (`fiat_shamir_quench.md`) enters
+**Appendix B only --- nothing to the body** (ruling already made): the 11-row quenched$\leftrightarrow$
+crypto dictionary with an energy-barrier proposition ($\varepsilon_{\mathrm{FS}}\le
+B\varepsilon_{\mathrm{RBR}}+O(B^2/2^\kappa)$, loss $=\log_2 B$ bits; Block--Garreta), stated with the
+head-on asymmetry: FS no-glass is worst-case-over-states (adversary chooses, RBR/$\Lambda_{\max}$),
+C1's no-glass is typical-over-samples (nature chooses, $\mathrm{Var}/\mathbb E^2$). The **ELOS
+$\to$ Peikert arc** (`pq_crystals_connections.md`) is cited here as a second, cryptographic
+instance of the paper's evidence style (apparent disorder resolving into a classified thin defect
+family), alongside Kim--Chan. *Sources:* `crystal_lessons_optimality.md`,
+`crystal_lessons_security.md`, `fiat_shamir_quench.md`, `pq_crystals_connections.md`,
+`glass_reading_of_self_averaging.md`.
 
 **Appendix C --- Structural lemmas (neutral).** X1--X7 stated as facts about the object, never as
 attempts: Witt-carry axis inert through level 3; local-profile genericity (rank reduction
@@ -305,17 +348,34 @@ top-level T-numbers.
 3. (Optional, only if it clarifies) the descent-ladder / decimation cartoon for Sec. 3; the crystal
    (lattice + coset-exchange) for Sec. 2. Kept minimal.
 
+2b. The **split-field "one permitted image"** (Sec. 9): a single small line/box captioned "bulk and
+   instrument, one lattice" --- the crystal grown in the smallest sustaining base, probes drawn from
+   the extension. Used once; no more field imagery elsewhere (dialogue ruling).
+
 **Tables.**
 - Theorem-summary table (Sec. 1 or 4).
 - Field-ladder / deployed-fields comparison (Sec. 4 / Sec. 9): BabyBear/KoalaBear/M31 (empty),
   Goldilocks $(0.164,0.207)$@$2^{20}$, $21\cdot2^{124}+1$ native $(0.082,0.207)$, $\sim2^{200}$
   prize-box.
+- **Field-search / base+extension table** (Sec. 4 or Sec. 9; `field_search_artifacts.md`): the
+  exhaustive verdict (827 primes; BabyBear the unique $\le31$-bit, Goldilocks the unique clean-Solinas
+  64-bit; the $129\cdot2^{27}+1$ largest-point winner) with each base's cheapest binomial extension
+  ($x^5-2$ over BabyBear, $x^2-7$ over Goldilocks, $x^4-5$ over $129\cdot2^{27}+1$) and per-mul cost;
+  the coverage-vs-security caveat column.
+- **Diamantane overhead-ratio table** (Sec. 9.1; `field_search_artifacts.md` §2): output
+  $D=w\log_2 p+\log_2\Lambda_0$; ratio vs sparse-source optimum ($<1$), vs position-only
+  ($2.6$--$3.4\times$), vs Goldilocks ($1.85$--$2.05\times$) --- carries the honest "does not beat
+  entropy coders on raw position-only sets" reading.
 - Corrected prize-box strip table (Sec. 6): per-rate $\gamma^*$, Johnson gap, strip, mid-strip need
   $\approx172$--$175$ bits, margin $\approx81$--$84$ bits.
 - Prize envelopes (Sec. 6): $\delta^*$, $\delta_{LDC}$, residual per rate.
 - Multi-axis anti-glass evidence table (App. A).
 - Defect-family table (App. A): the five exceptional primes, resultant, $v_p$.
+- **Deployed-lattice-crystals table** (App. B / comparative remark; `pq_crystals_connections.md`):
+  Kyber/Dilithium/Falcon with $q$, $v_2(q-1)$, complete vs incomplete NTT, residue degree $f$.
 - Two Crystalline parameter cards (Sec. 9).
+- **Fiat--Shamir-quench dictionary table** (App. B only; `fiat_shamir_quench.md`): the 11-row
+  crypto$\leftrightarrow$physics correspondence with the energy-barrier proposition.
 - Terminology / analogy-ledger tables (App. B, D).
 
 Design investment will be calibrated with the `artifact-design` skill only if an HTML/visual
@@ -379,6 +439,33 @@ Resolution rule (user-set): favor later-dated notes and in-body CORRECTED blocks
     translate on ingestion --- decimation step / layer / round; T1 = norm rigidity theorem. The
     shorthand must not leak into the paper.
 
+12. **Diamantane optimality --- honest scope (new, dialogue-settled).** A naive "Diamantane is a
+    Shannon-optimal compressor" claim is **false for position-only sparse sets**: enumerative coding
+    meets $\log_2 C(n,w)$ to $O(1)$ and Diamantane loses a factor $\approx2\log_2 p/\log_2(n/w)$
+    (measured $5$--$11\times$). **Resolve:** the optimality claim is stated only for the $w$-sparse
+    $\mathbb F_p$-*vector* source in the melting regime (ratio $\approx2$, route to $1$ via the v=1
+    law conditional on C1); the sales point is the *class* (linear/robust/composable), not raw size.
+    "Shannon-optimal $\Leftrightarrow$ C1" is anchored to that source
+    (`SESSION_2026-07-22_dialogue_captures.md` §1).
+
+13. **"Melting-curve minimum" full-form vs m-lens (new).** Taken literally with $\gamma=w/n$ the
+    full-form threshold gives thousands of bits (dominated) for a fixed-weight source; the operative
+    Diamantane optimum is the **m-lens** (low-weight-resolved) minimum. **Resolve:** report the m-lens
+    minimum as primary (with the full form noted as dominated); the winners are $31$--$34$-bit primes
+    either way, so the verdict is robust to the reading (`field_search_artifacts.md` §2).
+
+14. **Lesson-7 status (new).** Earlier notes marked Fiat--Shamir-as-quench [HEURISTIC]; the dedicated
+    study upgrades it to **[ANALOGY-PRECISE + PROP]**. **Resolve:** use the upgraded label, but the
+    ruling that it enters **Appendix B only, nothing to the body** stands (`fiat_shamir_quench.md`
+    §0, `crystal_lessons_security.md` lesson 7).
+
+15. **Kyber/CRYSTALS placement + naming (new).** The Kyber incomplete-NTT $=$ residue-degree-$f{=}2$
+    identity is [verified at source] and belongs in the comparative section as a remark; the broader
+    self-averaging$\leftrightarrow$worst-to-average parallel is an honest **analogy** (theorem there,
+    conjecture here; different disorder; IT vs computational type), not a reduction. **Resolve:**
+    present at analogy strength; the CRYSTALS naming acknowledgment is **deferred to the user**
+    (`pq_crystals_connections.md` §5).
+
 Non-conflicts noted for the record: the norm-per-rung "$1/\gamma$ four ways is one object" was a
 narrative unification, not a derivation (`sos_status_narrowed.md`) --- the paper will not assert a
 derivation there. The two $1/\gamma$ floors bound different objects and differ by a factor 2.
@@ -407,5 +494,17 @@ derivation there. The two $1/\gamma$ floors bound different objects and differ b
 
 ---
 
-*End of dossier. Awaiting the go message before writing `information_crystals.tex`. The `.bib`
+## 7. Pending inputs reserved (do not write yet)
+
+- **`circle_ecfft_domains.md` (in flight).** A comparative-section slot is reserved beside the G2
+  additive-vs-multiplicative dichotomy and the Kyber $f{=}2$ identity for the circle / ECFFT domains
+  study. Working hypothesis to be confirmed on landing: circle $=$ our crystal in the quadratic
+  extension (THE ROOT mirrored to $n\mid p+1$, an $f{=}2$ twisted crystal); ECFFT $=$ isogeny-chain
+  flow with no global isomorphism to $\mu_n$ (disorder ensemble shifting from primes to
+  curves-at-fixed-$p$). No text until the note lands.
+
+*Dossier updated 2026-07-22 after five notes landed (`crystal_lessons_optimality.md`,
+`crystal_lessons_security.md`, `field_search_artifacts.md`, `pq_crystals_connections.md`,
+`fiat_shamir_quench.md`) plus `SESSION_2026-07-22_dialogue_captures.md`. HOLD on paper prose remains
+in force. Awaiting the go message before writing `information_crystals.tex`. The `.bib`
 (`information_crystals.bib`) is drafted locally and uncommitted; it is not paper prose.*
