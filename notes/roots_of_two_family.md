@@ -94,3 +94,23 @@ PUNS OUT: "root" homonym (Merkle root vs root of unity); Cayley-Dickson doubling
 (R->C->H->O dims 1,2,4,8 — shares only "dimension doubling").
 PICKS for paper: hypercube/bit-reversal identity + tensor-power/k-qubit identity (both
 EXACT); paperfolding as epigraph. (Round-1 gem: wavelets/MRA.)
+
+## Round 3-4 (fast) — tagged
+R3 EXACT: Hadamard/Walsh transform (2^k ±1 matrix, H_k=H_1⊗H_{k-1}; boolean-sibling of our
+NTT over {±1}^k); Kronecker/tensor recursion (A^⊗k; Cooley-Tukey = Kronecker factorization);
+Cantor set/dyadic intervals; two's-complement ring Z/2^k.
+R3 GROUNDED: binary fission (1->2->4 growth front); half-life/exp decay (anneal schedule);
+single-elimination bracket (aggregation tree, log2 n rounds); Galton/Pascal mod 2 (Sierpinski).
+R3 SQRT2/music: tritone = sqrt2 (splits octave); equal temperament = 12th root of 2.
+R4 EXACT: Gray code (single-bit-change ordering of {0,1}^k — the fold's boundary structure);
+Reed-Muller codes RM(r,k) on 2^k points (the boolean-domain cousin of RS — the additive/
+Binius branch's home); Hamming/hypercube distance; fast Walsh-Hadamard = the boolean NTT.
+R4 GROUNDED: butterfly effect namesake (Lorenz) vs FFT butterfly [PUN-adjacent, flag];
+successive approximation ADC (bit-by-bit halving = binary search in hardware); mipmaps
+(dyadic image pyramid = wavelet/MRA in graphics, EXACT-ish).
+R4 SQRT2: diagonal of the unit square; RMS/root-mean-square (the "2" in L2 norm; the Johnson
+radius lives in L2 — faint but real contact); standard deviation.
+PUNS OUT (running): Merkle-root homonym; Cayley-Dickson; I Ching 64; binary stars; two cultures.
+NET PICKS (all rounds) for paper: [EXACT] wavelets/MRA, hypercube/bit-reversal, k-qubit
+tensor power, Hadamard/Walsh (bits-vs-field theme), Reed-Muller (the additive-branch cousin).
+Epigraph: paperfolding. The rest = ledger color.
