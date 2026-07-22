@@ -337,3 +337,21 @@ described via vanishing sums (only the title NOUN is FLAG 1).*
 | DZ mod-ℓ + Voloch/Derksen–Masser mod-𝔭 = the dichotomy as a PAIR | [VERIFIED, corpus: condenser_lower_bound_verdict.md] |
 | Mahler/resultant conventions, deep holes, Crites–Stewart reserve, TR25-169 forced framing | [VERIFIED, corpus: heights_and_the_window / crites_stewart / audit_TR25-169] |
 | 680 vocabulary wholesale on proof-systems side | [VERIFIED, corpus: map_680.md, README] |
+
+---
+
+## RESOLUTIONS (user decisions, 2026-07-22 — supersede the flag list above)
+
+| flag | decision |
+|---|---|
+| 1 (title) | **"Vanishing-sum rigidity and arithmetic self-averaging: worst-case list decoding of Reed–Solomon codes on smooth domains"** — "cyclotomic rigidity" dropped (Mochizuki collision); "arithmetic self-averaging" remains the single coinage |
+| 2 (list parts) | **structured / residual** (condensate/gas retired to internal shorthand) |
+| 3 (stratum) | **block-free stratum** — kept, defined once |
+| 4 (seed) | **reduced configuration**; the formula = the **coset-weight reduction identity** |
+| 5 (collisions) | **exceptional collision** (USER-CHOSEN over accidental/sporadic/unforced); the conspiracy family = **exceptional primes** (Serre-echo intentional and apt: primes where generic behavior fails, characterized by the resultant discriminator) |
+| 6 (core-invisibility) | unnamed one-line orthogonality lemma |
+
+Propagation rule for the paper: the forced/exceptional dichotomy replaces forced/accidental
+everywhere; "accident(al)" and "sporadic" survive only in corpus-internal notes, never in the
+paper. The conjecture reads: *primes are interchangeable disorder, up to a classified sparse
+family of exceptional primes with bounded effect.*
