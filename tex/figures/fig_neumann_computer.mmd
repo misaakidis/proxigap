@@ -1,0 +1,88 @@
+%% The symmetry-class computer: every block at the class its tensors license.
+%% Grouped into subgraphs by symmetry family. Edge classes:
+%%   solid  ( --> )  = data flow
+%%   dashed ( -.-> ) = control / clock / randomness / certification
+%% The certifier (C_{2^k} over F_p) is the one block no crystal class supplies:
+%% styled distinct (thick dashed magenta border), living above the restriction ceiling.
+flowchart TB
+  IN([M — message / trace])
+  OUT([accept / reject])
+
+  subgraph SPINE["Centrosymmetric spine · odd-dead (11 Laue classes)"]
+    COMPUTE["COMPUTE — datapath\nO_h m-3m (single-crystal Si)"]
+    SVOL["STORE-volatile — DRAM / gate\nC_2h 2/m (HfO2, BaTiO3>Tc)"]
+    NVMEM["STORE-NV — RRAM / MTJ / qubit\nD_4h, O_h, O_h/C_3v (TiO2-x, MgO, NV-)"]
+    HEAT["MOVE-heat — thermal bus\nO_h m-3m (diamond)"]
+    SUBBUS["MOVE — protected / power bus\nD_3d -3m, C_2h 2/m (Bi2Se3, b-Ga2O3)"]
+  end
+
+  subgraph ACENTRIC["Acentric transduction branch · odd-alive (20 piezo classes)"]
+    CLOCK["CLOCK — timebase\nD3 32 (a-quartz)"]
+    NVFE["STORE-NV — ferroelectric\nC4v 4mm, C2v mm2 (PZT, HfO2, ScAlN)"]
+    IO["I/O — transduce / sense\nC3v 3m, C2v mm2, C2 2 (LiTaO3, PVDF, TGS)"]
+    EOGATE["MODULATE — EO gate\nD2d -42m (KDP)"]
+  end
+
+  subgraph GYRO["Gyrotropic · rank-2 axial routing (center absent)"]
+    RFBUS["MOVE — RF / optical / AO bus\nC3v 3m, C6v 6mm, D4 422 (LiNbO3, AlN, TeO2)"]
+    DIODE["MOVE — nonreciprocal diode\nT-broken magnetic (Ce:Bi:YIG)"]
+  end
+
+  subgraph SUPER["Broken U(1) · gap protection"]
+    LOSSLESS["MOVE-lossless — bus / switch\ns-wave full gap (Nb, Al)"]
+    READOUT["TRANSDUCE-out / REFERENCE\nflux quantum h/2e (dc-SQUID, JVS)"]
+  end
+
+  subgraph SOFT["Broken / absent order · glasses & soft matter"]
+    ARCH["STORE-archival\nglass inf-inf-m to inf/mm (fused silica)"]
+    DISPLAY["DISPLAY\nD_inf-h nematic (liquid crystal)"]
+    REMEMBER["REMEMBER-approx — associative\nspin glass (Hopfield / LLM)"]
+    PCM["STORE-NV — phase change\namorphous <-> m-3m (Ge2Sb2Te5)"]
+  end
+
+  subgraph ENTROPY["Fluctuation · entropy source"]
+    RAND["RANDOMIZE\nthermal inf-inf-m / vacuum U(1) (resistor, QRNG)"]
+  end
+
+  subgraph GAPLESS["Gapless Dirac · interaction"]
+    INTER["INTERACT — nonlinear gate\nD_6h 6/mmm gapless (graphene chi-3)"]
+  end
+
+  subgraph FORBID["Above the restriction ceiling · informational (no material)"]
+    CERT["CERTIFY — execution soundness\nC_2^k over F_p (NTT / Fiat-Shamir / Merkle)"]
+  end
+
+  %% ---- data flow (solid) ----
+  IN --> COMPUTE
+  COMPUTE <--> SVOL
+  COMPUTE <--> NVMEM
+  COMPUTE <--> NVFE
+  COMPUTE --> RFBUS
+  COMPUTE --> SUBBUS
+  COMPUTE --> INTER
+  COMPUTE <--> LOSSLESS
+  COMPUTE --> HEAT
+  RFBUS --> IO
+  RFBUS --> DIODE
+  IO --> DISPLAY
+  NVMEM --> PCM
+  NVMEM --> ARCH
+  COMPUTE --> ARCH
+  LOSSLESS --> READOUT
+
+  %% ---- control / clock / randomness / certification (dashed) ----
+  CLOCK -. timing .-> COMPUTE
+  CLOCK -. timing .-> RFBUS
+  RAND -. randomness .-> CERT
+  READOUT -. sensed signal .-> COMPUTE
+  REMEMBER -. recalled pattern .-> COMPUTE
+  EOGATE -. gated light .-> RFBUS
+  CERT -. soundness certificate .-> COMPUTE
+  CERT -. verified openings .-> READOUT
+  CERT --> OUT
+
+  %% ---- the certifier is visually distinct ----
+  classDef certifier fill:#2a1440,stroke:#c47bff,stroke-width:4px,stroke-dasharray:6 4,color:#f4e9ff;
+  classDef ceiling fill:#1a0e2e,stroke:#7a4fb0,stroke-width:2px,color:#e8dcff;
+  class CERT certifier;
+  class FORBID ceiling;
