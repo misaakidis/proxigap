@@ -1,0 +1,18 @@
+[package]
+name = "crystalline"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Crystalline: a FRI-style low-degree prover/verifier (§9.2) over smooth domains."
+
+[lib]
+name = "crystalline"
+path = "src/lib.rs"
+
+[[bin]]
+name = "crystalline-demo"
+path = "src/bin/demo.rs"
+
+[dependencies]
+diamantane = { path = "../diamantane" }

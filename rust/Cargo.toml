@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["diamantane", "crystalline"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+publish = false
+
+# Reference implementation accompanying the paper
+# "Information Crystals: worst-case list decoding of Reed-Solomon codes on smooth domains."
+# Two artifacts: Diamantane (the compressor, §9.1) and Crystalline (the STARK/prover, §9.2).
+# Zero external dependencies: pure-std field arithmetic, NTT, SHA-256, and Merkle trees.
+
+[profile.release]
+opt-level = 3
+lto = "thin"
