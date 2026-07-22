@@ -114,3 +114,37 @@ PUNS OUT (running): Merkle-root homonym; Cayley-Dickson; I Ching 64; binary star
 NET PICKS (all rounds) for paper: [EXACT] wavelets/MRA, hypercube/bit-reversal, k-qubit
 tensor power, Hadamard/Walsh (bits-vs-field theme), Reed-Muller (the additive-branch cousin).
 Epigraph: paperfolding. The rest = ledger color.
+
+## Cybersecurity "root of two" — the sqrt-of-space / birthday family
+THE cryptographic root of two [EXACT]: security often = SQUARE ROOT of the naive space.
+2^{n/2} is the recurring wall:
+- Birthday bound: collisions appear at ~2^{n/2} (why 256-bit hash = 128-bit collision sec).
+- Meet-in-the-middle: split the cipher in half, 2^{n/2} time+memory (double-DES = 2^{57},
+  not 2^{112}) — cryptanalysis's own FOLD (halve the exponent by splitting in two).
+- Baby-step/giant-step & Pollard rho (discrete log): sqrt(group order) = 2^{n/2}.
+- Grover (quantum preimage): 2^{n/2} — the quantum root of two (BHT collision: 2^{n/3}).
+All the same phenomenon: the square root of the search space is the real security level.
+Ties to our quantum audit (notes/quantum_core_audit.md): the 2λ digest rule IS "double n
+to beat the birthday/Grover root-of-two".
+
+## THE RHYME with our theory [GROUNDED-ANALOGY, check-worthy]
+The birthday bound is an ONSET-OF-COLLISION threshold; our MELTING CURVE is also an
+onset-of-collision threshold (below it: unique decoding, no list; above it: codewords
+collide in the ball, Lambda_max > 1 = list ambiguity begins). And our whole theory COUNTS
+collisions (Lambda_max = list/collision count; capacity law = Poisson onset of collisions;
+exceptional primes = anomalous-collision wavelengths). So cryptography's root-of-two
+(collisions at sqrt(N)) and our melting curve (list-ambiguity onset) are both
+"birthday problems" — but for DIFFERENT ensembles (random hash outputs vs code geometry on
+mu_n). Mechanism differs; the SHAPE (a sharp collision-onset threshold) is shared. Honest
+tag: grounded rhyme, not identity. Candidate framing: the melting curve is the code's
+birthday bound; the proximity GAP says the onset is SHARP (a phase transition), which is
+MORE than a generic birthday bound gives.
+
+## Fresh security connections (not root-of-two)
+- DATA-OBLIVIOUS by construction: the machine's control flow is fixed (arithmetic
+  circuit, no data-dependent branches) => constant-time, side-channel-resistant by
+  construction — a security FEATURE, already noted in crystalic ALU note.
+- TRANSPARENCY: no trusted setup, public coins (no secret key anywhere) — supply-chain /
+  ceremony risk eliminated; nothing-up-my-sleeve provenance (the mining-defense note).
+- The CONCENTRATION principle (crystalware_v2): all cryptographic trust in ONE swappable
+  glass component => minimal, auditable attack surface; swap the glass if it falls.
