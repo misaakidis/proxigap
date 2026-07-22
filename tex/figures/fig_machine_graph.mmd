@@ -1,0 +1,55 @@
+flowchart LR
+  IN([M — message / trace])
+  OUT([accept / reject])
+  DEC([M recovered — decompression])
+
+  subgraph SETUP["Setup (once)"]
+    INSP["Defect inspector\nprovenance + ceiling gate + discriminator"]
+  end
+
+  subgraph PLANT["Arithmetic plant"]
+    MONT["DC link\nMontgomery in/out (oil)"]
+    NTT["Inverter (NTT)\nDC coefficients ⇄ AC phasors"]
+    CLK["Clock\ntime = multiplication by g"]
+  end
+
+  subgraph CORE["Crystal core"]
+    XTL["The crystal μ_n\ncentrosymmetric workpiece"]
+    MANI["Interleave manifold\nm channels, no-cross-talk (MCA)"]
+    PBS["Polarizing beam splitter\nfold: even/odd, analyzer angle γ"]
+    DIA["Diamantane press\nsyndrome + condensate index per layer"]
+    GAUGE["Melting-curve gauge\nunique-decoding budget"]
+  end
+
+  subgraph COOL["Cooling loop"]
+    RES["Extension reservoir F_{p^k}\nbirefringent medium, capacity k·log p"]
+    REF["Refrigerant loop\nchallenges absorb adversarial entropy"]
+    DRV["Inverter drive\nload-matched per-layer schedule"]
+    INS["Insulation\ngrinding barrier ζ (PoW)"]
+    FS["Quench unit (Fiat–Shamir)\nfreezes randomness into transcript"]
+  end
+
+  subgraph SHELL["Shell"]
+    MERK["Casing — Merkle/SHA-256\nGrover discount lands here only"]
+    PORT["Sampling ports\ndiffraction queries"]
+    VER["Verifier\nthe crystallographer"]
+  end
+
+  IN --> MONT --> NTT --> XTL
+  INSP -. certifies field .-> XTL
+  CLK -. drives translation .-> XTL
+  XTL --> MANI --> PBS
+  PBS -- "layer per decimation step" --> DIA
+  GAUGE -. admissibility .-> DIA
+  DIA -- "layer digest" --> MERK
+  DIA -. lossless above gauge .-> DEC
+  MERK -- roots --> FS
+  RES -- working fluid --> REF
+  FS -- "frozen randomness" --> REF
+  REF -- "angle γ (next round)" --> PBS
+  DRV -. modulates .-> REF
+  DRV -. modulates .-> PORT
+  INS -. barrier height .-> FS
+  PORT -- "fold-consistency + paths" --> PBS
+  PORT -- openings --> MERK
+  PORT --> VER --> OUT
