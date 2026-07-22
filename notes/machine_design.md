@@ -39,3 +39,25 @@ Components (grounding in parentheses):
 Static reading (Diamantane alone): IN → plant → crystal → press → decompression, gauge
 green — losslessness. Interactive reading (Crystalline): the full cooled, cased, quenched
 loop — soundness. One machine, two duty cycles ("one guarantee read twice").
+
+## Addendum (dialogue): light-checking, the field, and the one-crystalware stack
+
+- LIGHT-CHECKING, two senses kept distinct: (math, EXACT) the verifier's queries ARE
+  shining character-light at the committed object — sampling its diffraction pattern;
+  soundness = a defect always scatters into some sampled angle. (physics, bounded) the
+  bench's optics certify the SUBSTRATE, not the execution: SHG-silence certifies the
+  diamond's centrosymmetry; execution correctness is certified only by the mathematical
+  diffraction (the FPGA-computed queries). The "where physics stops being math" boundary
+  passes exactly between these.
+- THE FIELD: BabyBear p = 2^31 - 2^27 + 1 (unique by exhaustive search), challenges from
+  the quintic binomial extension x^5 - 2; physical light remains an analog shadow —
+  arithmetic lives in F_p only.
+- ONE CRYSTALWARE [the unification]: on a single substrate (one field, one domain family
+  mu_n, one character basis) run: the program (crystal ISA), the hash (Poseidon-class =
+  a crystal-native program), the commitment casing (Merkle over that hash), the
+  compressor (Diamantane), the prover (Crystalline), the transcript (FS over the same
+  hash). One datapath in silicon. Recursion is the proof that the unification closes:
+  the verifier is itself a crystal-native program, so the machine processes its own
+  certificates natively — self-applicability realized on one substrate. This is where
+  deployed practice converged (Plonky3-class stacks: BabyBear + Poseidon2 throughout);
+  the crystal frame supplies the reason it HAD to converge there.
