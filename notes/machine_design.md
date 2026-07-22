@@ -105,3 +105,23 @@ Correct challenge; the two statements reconcile precisely:
   can accelerate approximate convolution and tiny exact cases, never the deployed NTT.
 - Canon statement: the lens is the NTT's twin over C — the illustrative incarnation of
   the inverter; the machine's inverter is the lens made exact by leaving the continuum.
+
+## Addendum 4 (dialogue): running it on an FPGA
+
+Three tiers, one governing constraint (MEMORY BANDWIDTH, not arithmetic):
+- T1 DEMONSTRATOR (Artix-7 class, $150-300 board): full verifier (tiny, milliseconds)
+  + prover up to n ~ 2^14 entirely in BRAM. Yes, today. BabyBear 31-bit multiply = 2
+  DSP48 slices + shift-add reduction (the Solinas shape is FPGA-native); butterfly
+  pipelines and Poseidon2 cores exist in the open ecosystem.
+- T2 PERFORMANCE PROVER (data-center card, HBM: Alveo U55C class): n = 2^20 trace = 4 MB
+  per column > Artix BRAM (~0.6 MB usable) -> streaming NTT against HBM; the
+  commercially validated path (Irreducible-class FPGA proving). Beats CPU on
+  throughput/watt; competes on latency only with deep pipelining.
+- T3 EMBEDDED VERIFIER: the verifier fits in a corner of any FPGA (smart-NIC, enclave,
+  satellite) — certificates checked at wire speed; arguably the most valuable tier
+  (verification everywhere, proving centralized).
+Diamantane on FPGA is the friendliest of all: the syndrome is a truncated streaming NTT,
+and the BM decompressor is the same architecture as the hardware RS decoders shipped in
+every disk/DVD controller for decades (over GF(2^8) there; ours is the F_p re-core).
+The rust/ workspace is the reference model; an HDL core (butterfly + reduction +
+testbench cross-checked against rust) is the natural next artifact if wanted.
