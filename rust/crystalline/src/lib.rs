@@ -1,1 +1,51 @@
-//! placeholder
+//! # Crystalline
+//!
+//! Reference implementation of the §9.2 STARK/prover from
+//! *"Information Crystals: worst-case list decoding of Reed–Solomon codes on smooth
+//! domains."*
+//!
+//! Crystalline is a FRI-style low-degree prover/verifier over the same smooth domain
+//! `mu_n subset F_p^x` used by [`diamantane`]. The canonical relation:
+//!
+//! > *Crystalline is Diamantane iterated along the canonical renormalization flow,
+//! > together with challenges and commitment.*
+//!
+//! It commits to a codeword with a Merkle tree (this crate's own SHA-256), folds the
+//! domain `mu_n -> mu_{n/2} -> ...` by repeated **decimation steps** — one committed
+//! **layer** each — with Fiat–Shamir challenges drawn from the transcript, emits a
+//! Diamantane syndrome per layer, and checks `s` query openings for fold consistency.
+//!
+//! Zero external dependencies beyond [`diamantane`] (whose [`Field`](diamantane::Field)
+//! and NTT it reuses).
+//!
+//! ## Example
+//!
+//! ```
+//! use diamantane::field::{Field, Goldilocks};
+//! use diamantane::ntt;
+//! use crystalline::{prove, verify, Params};
+//!
+//! // an honest rate-1/8 codeword: a degree < n/8 polynomial evaluated on mu_n.
+//! let log_n = 8;
+//! let n = 1usize << log_n;
+//! let mut coeffs = vec![Goldilocks::zero(); n];
+//! for (i, c) in coeffs.iter_mut().take(n / 8).enumerate() {
+//!     *c = Goldilocks::from_u64((i as u64 + 1) * 3);
+//! }
+//! ntt::ntt(&mut coeffs); // evaluations on mu_n
+//! let proof = prove(&coeffs, Params::default());
+//! assert!(verify(&proof));
+//! ```
+
+pub mod fri;
+pub mod merkle;
+pub mod sha256;
+pub mod transcript;
+
+pub use fri::{
+    inspect_field, inspect_prime, prove, verify, Params, Proof, QueryProof, RoundOpening,
+    SetupError, DEFAULT_LOG_BLOWUP, EXCEPTIONAL_PRIMES,
+};
+pub use merkle::MerkleTree;
+pub use sha256::{sha256, Digest};
+pub use transcript::Transcript;

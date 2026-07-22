@@ -88,13 +88,13 @@ mod tests {
         let vals: Vec<Goldilocks> = (0..n).map(|i| Goldilocks::from_u64(i as u64 * 7 + 3)).collect();
         let tree = MerkleTree::commit(&vals);
         let root = tree.root();
-        for i in 0..n {
+        for (i, &v) in vals.iter().enumerate() {
             let path = tree.open(i);
-            assert!(verify_path(&root, i, vals[i], &path), "verify {i}");
+            assert!(verify_path(&root, i, v, &path), "verify {i}");
             // wrong value must fail
-            assert!(!verify_path(&root, i, vals[i].add(Goldilocks::one()), &path));
+            assert!(!verify_path(&root, i, v.add(Goldilocks::one()), &path));
             // wrong index must fail
-            assert!(!verify_path(&root, (i + 1) % n, vals[i], &path) || i == n - 1);
+            assert!(!verify_path(&root, (i + 1) % n, v, &path) || i == n - 1);
         }
     }
 
