@@ -12,7 +12,7 @@ the prover is a crystallizer; a hash function is a GLASS-MAKER — it must take 
 crystal-structured input and emit output with no detectable long-range order. Diffusion =
 melting; rounds = melting time; security margin = margin past complete amorphization.
 
-## E1 [claimed EXACT, under verification]: cryptanalysis IS diffraction
+## E1 [VERIFIED-WITH-CORRECTIONS — see VERIFICATION §E1]: cryptanalysis IS diffraction
 
 Linear cryptanalysis measures correlations of the cipher with CHARACTERS — the linear
 approximation table is the cipher's character/Walsh-Fourier spectrum, i.e. its
@@ -23,8 +23,8 @@ criterion in crystal language: a primitive is secure when its diffraction patter
 — no Bragg peaks above noise. Attackers are crystallographers; designers must build
 perfect glass.
 
-## E2 [claimed EXACT, under verification]: round constants are symmetry breakers, and
-## G3-style analysis audits them
+## E2 [VERIFIED-WITH-CORRECTIONS — see VERIFICATION §E2; prior art deflates novelty]: round
+## constants are symmetry breakers, and G3-style analysis audits them
 
 Arithmetization-oriented primitives (Poseidon/Rescue/Monolith/Anemoi class) are built
 from exactly our objects: circulant/MDS linear layers (diagonalized by the crystal's
