@@ -300,3 +300,27 @@ RAINBOW TABLES in crystal terms:
   hash raises the per-cell energy. Both are "make the input source itself a glass too."
 - Honest scope: this is textbook TMTO restated in the dictionary — naming, no new attack
   or defense. Sequel/Appendix-B pedagogy only.
+
+## Dialogue addendum 3: diffusion needs confusion — Shannon's pair in phase language
+
+User intuition: keys get "diffused"; something else is needed — what? Answer: CONFUSION,
+Shannon's other primitive (Communication Theory of Secrecy Systems, 1949). The pair maps
+exactly onto the two phases:
+- DIFFUSION = the crystal's job: the LINEAR spreading layer (MDS/circulant, diagonal in
+  the character basis — our NTT atoms). Spreads every input bit's influence everywhere.
+  But linear maps preserve the lattice: any composition of diffusion layers is one linear
+  map — a change of basis, solvable by linear algebra. Diffusion alone NEVER melts;
+  a purely diffused cipher is an intact crystal wearing a costume.
+- CONFUSION = the quench's job: the NONLINEAR, key-entangling layer (S-box/power maps).
+  The irreducible amorphizer — the only ingredient that breaks the lattice. Nonlinearity
+  is not an optimization; it is what makes glass glass.
+- The glass-maker recipe = ALTERNATION: spread (crystal), scramble (quench), repeat —
+  exactly Poseidon's MDS + power-map rounds, AES's MixColumns + SubBytes. Rounds =
+  quench-and-spread cycles until no crystallinity survives (the BCLR/flat-spectrum
+  audits certify completion).
+Physical footnote (both senses of "diffusion" converge): in storage glass, THERMAL
+diffusion is the ERASER — heating silica anneals the voxels away; keys persist because
+room-temperature diffusion constants are geological, and femtosecond writing is
+non-thermal (localized, non-equilibrium — the anti-diffusion process). Diffusion spreads
+and erases; its counterpart — confusion in ciphers, localized writing in storage — is
+what creates and protects structure-bearing secrets.
