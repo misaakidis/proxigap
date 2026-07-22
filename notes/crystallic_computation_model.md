@@ -99,3 +99,50 @@ One line: the crystallic machine = Real RAM over F_p; finiteness makes constant-
 arithmetic honest, removes the floor/mod pathology, and is the precondition for
 certification. Compute is old (algebraic machines since BSS); the finite field is what
 makes it CERTIFIABLE.
+
+## The components in RAM terms, and how we theorize them
+*Follows the Real RAM anchor. The crystallic machine = an F_p-RAM whose execution trace is
+materialized as a committed time-crystal over which a sublinear verifier checks the
+transition by sampling.*
+
+MAPPING (RAM component -> crystallic realization -> theorized as):
+- Memory cell -> a coordinate of a trace column -> an element of F_p.
+- Register file -> fixed columns per row -> the state vector s_t in F_p^w.
+- CPU / ALU -> the crystalic ALU (add, mul mod p, butterfly, Poseidon round) -> the
+  transition function delta: F_p^w -> F_p^w.
+- Instruction / opcode -> AIR selector + transition polynomial -> a constraint
+  C(s_t, s_{t+1}) = 0.
+- Stored program -> the constraint system (the AIR) -> a fixed set of low-degree polys.
+- Program counter -> a trace column; clock = multiplication by g -> the time index t on
+  the subgroup <g> subset mu_n (air_spacetime_crystal.md).
+- The RUN (execution) -> the TRACE = the time-crystal, a T x w table -> its low-degree
+  extension = Reed-Solomon codewords (THE central object; the paper's crystal).
+- Random access (read/write) -> permutation/lookup (offline memory checking) -> an
+  address-time-sorted permutation argument proving each read returns the last write.
+- I/O -> boundary constraints -> public values pinned at the trace boundary.
+- Halt (finite run) -> trace length T -> finite T, padded to a 2-power (padding law).
+NEW components with NO classical-RAM analogue (because a RAM never had to PROVE it ran):
+- COMMIT -> Merkle/Diamantane over the trace -> a vector commitment to the codewords.
+- CERTIFY -> fold + query (Crystalline) -> an IOP: a SUBLINEAR verifier samples the
+  constraints; soundness = "how many bad traces survive the sampling".
+- VERIFY -> a tiny F_p-RAM checking the certificate -> recursion (the verifier is itself
+  a crystallic-machine computation, closing self-applicability).
+
+HOW WE THEORIZE THEM (the load-bearing point):
+- The COMPUTE side is standard: F_p-RAM = Real RAM over a finite field; the trace/AIR is
+  the standard arithmetization (R1CS/Plonkish/AIR). Nothing new is claimed here.
+- The CERTIFY side is where OUR mathematics lives. The verifier checks the trace by
+  sampling a committed Reed-Solomon encoding; its soundness is exactly "how many words
+  are close to the code but encode a BAD trace" — the LIST-DECODING / PROXIMITY-GAP
+  question. So the paper's theorems (Lambda_max, the melting curve, proximity gaps past
+  Johnson, C1) ARE the theory of the CERTIFY component's soundness. The RAM is the setting;
+  the certify is the subject; our theorems are its soundness law.
+- The philosophical statement: a classical RAM's trace is EPHEMERAL and PRIVATE — it runs
+  and vanishes. The crystallic machine MATERIALIZES the trace as a committed algebraic
+  crystal and makes its correctness checkable by a STRANGER. Every RAM component has a
+  crystallic twin; the new triad (commit/certify/verify) has no RAM ancestor, and it is
+  the entire subject of the theory.
+
+One line: in RAM terms the crystallic machine is an F_p-RAM plus a commit-certify-verify
+triad on its materialized trace; we theorize the RAM half with Real-RAM/arithmetization
+(standard) and the triad with information-crystal soundness (ours).
