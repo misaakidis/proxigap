@@ -59,3 +59,36 @@ Crystalware v2 is silicon's own strategy lifted to arithmetic: one chemistry for
 whole machine, with the crystal phase certifying, the glass phase concealing, an
 epitaxial probe layer, piezo transducers only at the pins, and a single passivated
 surface facing the boolean world.
+
+## Addendum (dialogue): the five jobs of glass — hashes in the crystalware
+
+THE CONCENTRATION PRINCIPLE [load-bearing]: the arithmetic core is unconditional
+(counting theorems + C1); the hash is the ONLY component resting on a computational
+assumption. The machine's entire cryptographic burden concentrates in its glass. Deployed
+soundness = min(core, shell). Corollary: Diamantane uses NO hash at all — the static
+artifact is assumption-free; only interaction needs glass. Crystal alone compresses;
+crystal + glass proves.
+
+The five jobs, each with different requirements:
+1. CASING (Merkle binding): collision resistance. Quantum pricing per quantum_core_audit:
+   preimage Grover-exact 2-lambda; collision BHT query-model 3-lambda vs cost-model
+   2-lambda (operative recommendation 2-lambda).
+2. QUENCH (Fiat-Shamir): transcript -> challenges. Needs round-by-round soundness (the
+   no-metastable-states condition); grinding barrier log2(B) bits, insulation zeta as
+   PoW; energy-barrier PROP measured 0.92 bits/doubling.
+3. IN-CHEMISTRY GLASS (Poseidon2-class): the recursion-cheap glass made of crystal atoms.
+   Design tension named: arithmetization-friendliness pulls the glass TOWARD structure;
+   algebraic (Groebner) cryptanalysis is precisely an attempted RE-CRYSTALLIZATION of
+   the glass. Security margin = distance from re-crystallization. Audit obligations:
+   BCLR/G3 invariant check (round constants truly quench — no residual crystallinity),
+   flat-spectrum criteria (max Bragg peak minimized).
+4. PASSIVATION (SHA/Keccak skin): the world-facing Boolean glass — conservative, decades
+   of cryptanalysis, EVM-native; bridge tax paid exactly once at the surface.
+5. PROVENANCE (nothing-up-my-sleeve): hashing as the ceremony that quenches PARAMETER
+   choice (constants from public seeds; salt = per-instance quenching of the input
+   distribution, addendum 2 of cipher_hash_design).
+
+Why concentration is good engineering: all cryptographic risk in one small, swappable,
+intensively audited component. If a glass ever falls, swap the glass; the crystal —
+theorems, code, tower — is untouched. All the faith in one gasket, and the gasket is
+replaceable.
