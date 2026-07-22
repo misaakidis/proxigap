@@ -60,13 +60,12 @@ no `Real.logb`; the log₂ closed forms above are the same inequalities solved f
 ## Imports
 
 Targeted (the repo OOMs on `import Mathlib`).  `CharZeroGeneral` supplies the
-field / `IsPrimitiveRoot` / `Finset` / `ind` layer; `Rung` supplies the
-antipodal-split vocabulary referenced in the docstrings; `Batteries.Util.ProofWanted`
+field / `IsPrimitiveRoot` / `Finset` / `ind` layer; `Batteries.Util.ProofWanted`
 supplies the `proof_wanted` command; `Nat.Log` supplies `Nat.log 2 w = ⌊log₂ w⌋`.
-Not root-wired (do not add to `Proxigap.lean`).
+`Proxigap.Rung` is referenced only conceptually (reuse map above), not imported —
+this file uses no `Rung` definition.  Not root-wired (do not add to `Proxigap.lean`).
 -/
 import Proxigap.CharZeroGeneral
-import Proxigap.Rung
 import Batteries.Util.ProofWanted
 import Mathlib.Data.Nat.Log
 
