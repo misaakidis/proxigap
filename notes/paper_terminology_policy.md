@@ -355,3 +355,16 @@ Propagation rule for the paper: the forced/exceptional dichotomy replaces forced
 everywhere; "accident(al)" and "sporadic" survive only in corpus-internal notes, never in the
 paper. The conjecture reads: *primes are interchangeable disorder, up to a classified sparse
 family of exceptional primes with bounded effect.*
+
+## AMENDMENT (user decision, 2026-07-22, supersedes RESOLUTIONS row 1)
+
+**Title: "Information Crystals: worst-case list decoding of Reed–Solomon codes on smooth
+domains."** USER-SET. Register note: this is a title-level name for the theory (titles may name;
+the in-text one-coinage rule is untouched — "arithmetic self-averaging" remains the paper's sole
+coined term, and "information crystal" is DEFINED in the abstract's first sentence as a code
+whose redundancy is organized by a lattice domain, then used descriptively). The former title's
+components become what they structurally were: **vanishing-sum rigidity** = Act II section name;
+**arithmetic self-averaging** = Act III section name and the coinage. The crystal frame is
+grounded in `glass_reading_of_self_averaging.md` (exact pieces stamped) and the opacity
+principle ("perfect crystals are informationally opaque" — the delineation theorem's narrative
+form) anchors the introduction.

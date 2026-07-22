@@ -1,4 +1,11 @@
-# Vanishing-sum rigidity and arithmetic self-averaging: worst-case list decoding of Reed–Solomon codes on smooth domains
+# Information Crystals: worst-case list decoding of Reed–Solomon codes on smooth domains
+
+*(Title USER-SET 2026-07-22, superseding the earlier settled title. "Information Crystals" is the
+title-level name of the theory; the former title's two mechanism names survive as the section
+names they always were: vanishing-sum rigidity = Act II, arithmetic self-averaging = Act III and
+the paper's single in-text coinage. The subtitle carries the search terms; the abstract's first
+sentence defines the title: an information crystal is a code whose redundancy is organized by a
+lattice domain, here RS on μ_{2^v} ⊂ F_p^×.)*
 
 *Consolidation-paper skeleton, v2 (markdown-first), 2026-07-22. Fresh start — supersedes `tex/`.
 Terminology is the SETTLED table of `notes/paper_terminology_policy.md` §RESOLUTIONS (binding).
