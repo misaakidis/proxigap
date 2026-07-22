@@ -45,3 +45,38 @@ shot at light speed and can read periods (dualization), but it yields |FT|^2 (ap
 ~8-bit, phase lost). It CANNOT do the exact NTT the crystallic machine's CERTIFY needs —
 that stays digital. The experiment's value: it makes "the lens is the Fourier transform"
 and "why exactness needs arithmetic, not light" both physically visible.
+
+## Prior art (searched 2026-07-22) — what people have actually done
+VERDICT: the two halves of our experiment split cleanly in the literature — one half is a
+well-trodden hobby project, the other (the computing use) is done with proper SLMs, NOT
+with a DVD.
+
+DVD AS A GRATING (the spectrometer half) — WIDELY DONE [VERIFIED]:
+- DVD-R peeled to its transparent layer = a ~1350 lines/mm transmission grating (CD ~625);
+  the standard cheap DIY spectrometer (cardboard + DVD + webcam/phone + free software like
+  Theremino). ~1 EUR. Many builds: PhysicsOpenLab, Instructables, Hackaday, a smartphone
+  refractive-index optosensor (PMC8839442), 3D-printed phone spectrometers.
+- So "shine light through a DVD, read its diffraction" = a classic education/DIY experiment.
+  Our period-finding demo (part C) is exactly this, quantified.
+
+OPTICAL FOURIER COMPUTING (the computing half) — DONE, but with SLMs not DVDs [VERIFIED]:
+- The 4f correlator (Marechal-Croce 1953) does the FT with lenses + an SLM at the Fourier
+  plane; optical correlators reach ~300k frames/s; optical CNNs / amplitude-only Fourier
+  neural nets (arXiv 2008.05853, 2103.09044) are current. The COMPUTING uses a
+  reconfigurable LCD/DMD SLM, NOT a written disc.
+- A DVD is a FIXED (write-once) amplitude mask, so it fits the 4f INPUT-mask slot but is not
+  reconfigurable — nobody uses a DVD as the compute SLM (you'd use an LCD). Our note already
+  says this (a DVD = a cheap fixed SLM).
+
+WHAT NOBODY SEEMS TO HAVE DONE (the honest gap):
+- Using a DVD specifically as the input mask of a 4f optical Fourier PROCESSOR to
+  demonstrate period-finding/dualization AS THE READ-PATH OF A PROOF SYSTEM (our framing) —
+  that connection (optical dualization <-> the crystallic verifier's read) appears novel as
+  a FRAMING, though every physical PIECE is standard. The physics is old; the tie to
+  Shor-dualization / the certify read-path is ours.
+- Optical Gauss-sum FACTORING exists (NMR/optical/cold-atom, ~2007) but NOT on a DVD, and it
+  does not scale (already noted in shor_in_crystal_form.md).
+
+NET: the experiment reuses 100% standard, validated physics (DVD grating + 4f Fourier
+optics); its only originality is the FRAMING (optical dualization as the machine's read
+path) and the honest side-by-side of "light does the FT / light cannot certify".
