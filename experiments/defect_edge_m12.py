@@ -149,7 +149,7 @@ def w4_keys(bf, nbf, p, h):
     return key
 
 def groups_from_keys(k):
-    order = np.argsort(k, kind="stable")
+    order = np.argsort(k)          # default introsort; grouping needs no stability
     ks = k[order]
     bnd = np.flatnonzero(np.diff(ks)) + 1
     return np.split(order, bnd)
