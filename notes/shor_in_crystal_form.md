@@ -51,3 +51,43 @@ quantum superposition (the real speedup source). Our machine cannot perform step
 superposition) and has no hidden crystal to diffract (public structure) — so it holds the
 diffraction apparatus (the transform) but neither Shor's substrate nor Shor's secret
 (can_we_do_shor.md).
+
+## The Shor OPERATION on crystals: dualization (reciprocal-lattice extraction)
+User: "what is the Shor operation on crystals?" Cast as an operation [EXACT translation of
+standard HSP/QFT facts]:
+
+DEFINITION. Shor's operation on a crystal = RECIPROCAL-LATTICE EXTRACTION:
+  input:  a HIDDEN crystal — a function periodic on an unknown sublattice H (period r),
+          given as a black-box oracle.
+  output: H itself (the period r / the real-space lattice constant).
+  method: apply the group Fourier transform (QFT). A function periodic on H maps to a
+          function SUPPORTED ON THE ANNIHILATOR H^perp (the reciprocal/dual lattice,
+          spacing ~ M/r). Measure a point of H^perp (a Bragg peak) -> read H.
+So Shor's operation is DUALIZATION: real crystal -> reciprocal crystal; the unknown
+real-space period r becomes a measurable reciprocal-space spacing 1/r. It is the
+crystallographer's fundamental operation (real space <-> reciprocal space) applied to a
+crystal one cannot see directly, made feasible by the quantum ability to HOLD and
+TRANSFORM an exponentially large crystal in polynomial time.
+
+IT ACTUALIZES THE CRYSTAL'S ONE PHYSICAL PROPERTY: diffraction (hidden_periodic_crystal.md
+said the comb's only genuine physical property is diffraction). Shor's operation = perform
+that diffraction and read it. Nothing more exotic than "take its reciprocal lattice."
+
+CONTRAST WITH OUR OPERATIONS ON CRYSTALS [the payoff]:
+- Our FOLD (decimation): mu_n -> mu_{n/2}, squaring — a real-space COARSE-GRAINING that
+  halves the crystal, staying WITHIN one crystal family (an endomorphism). Same-space.
+- SHOR (dualization): real crystal -> RECIPROCAL crystal, extract the spacing. Cross-space
+  (real -> reciprocal).
+- Both run on the SAME engine (the Fourier transform: NTT = QFT), but the fold USES it to
+  coarse-grain and Shor USES it to DUALIZE-and-measure. Our verifier also diffracts, but to
+  CHECK a KNOWN crystal, not to extract a hidden period.
+So the three crystal operations of this whole story, by what they do to a crystal:
+  FOLD = decimate (halve, same space);  VERIFY = diffract-and-check (known crystal);
+  SHOR = dualize (reciprocal lattice of a HIDDEN crystal, read the spacing).
+The order-knowledge axis picks which you need: known spacing -> fold/verify; unknown
+spacing -> Shor's dualization to find it.
+
+ONE LINE: the Shor operation on a crystal is DUALIZATION — compute its reciprocal lattice
+by Fourier transform and read the Bragg peaks to recover the hidden period; it is the
+crystallographer's real<->reciprocal duality applied to an unseeable, exponentially large
+crystal that only superposition can hold.
