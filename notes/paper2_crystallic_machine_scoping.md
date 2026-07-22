@@ -82,3 +82,53 @@ five jobs of glass). 5 Pipeline (tower, polarization algebra, load matching).
 result). 7 Networks of machines (packets, repeaters, links, commodities). 8 The two
 processors and recrystallization. 9 Quantum posture. 10 Outlook (one page: crystalware
 today; open problems incl. the analog-certification question).
+
+## SUPERSEDING RULING (2026-07-22, later): ONE PAPER — the final paper
+
+User ruling: there is ONE paper (the last one), merging Paper I (Information Crystals,
+held dossier) with the theoretical-machine content. Title [USER-SET, variant open]:
+"Information Crystals and Crystallic Machines" (vs "...Crystallic Computers" — under
+discussion). The Paper I dossier remains the mathematical core; the machine chapters
+join it. Still in DISCUSSION mode — no writing until the user approves structure.
+
+## The terminology ladder (user-proposed, affirmed; final say user's)
+
+Mirrors the historical ladder Turing machine -> von Neumann architecture -> computer ->
+software:
+- CRYSTALLIC MACHINE = the theorized object: the abstract mathematical machine, PRE-VON-
+  NEUMANN, like "Turing machine". Contents: the domain crystal, the trace time-crystal
+  (AIR), the fold, the certify operation, the universality theorems. What we theorize.
+- CRYSTALLIC COMPUTER = the machine given an ARCHITECTURE: the Neumann-table
+  decomposition, assemblies/pipeline, phase doctrine (crystal computes+certifies, glass
+  conceals), networks. "The crystallic machine becomes a crystallic computer when its
+  functions are assigned to parts" — exactly the user's "before Neumann / after".
+- CRYSTALLIC COMPUTING = the paradigm (what one does with them).
+- CRYSTALWARE = today's deployed register only (BabyBear/Poseidon/FPGA stacks) — the
+  present partial instance of the crystallic computer.
+Title recommendation: "Information Crystals and Crystallic MACHINES" — Turing's own
+register ("computing machinery"); the machine is the theorized object and subsumes the
+computer chapter; "Computers" would narrow the title to the architecture. User decides.
+
+## Why and how would someone use a crystallic computer (discussion draft for the paper's motivation)
+
+WHY — five situations where it is the only tool:
+1. THE STRANGER: the answer must be believed by someone who cannot trust or re-run you
+   (consensus/money, audits, science replication). Certainty without acquaintance.
+2. THE CROWD: verification must be radically cheaper than computation (phones, light
+   clients, on-chain verifiers) — trust compressed logarithmically.
+3. POSTERITY: the answer must outlive its maker (self-proving archives; receivers who
+   can ask no questions).
+4. THE SECRET: the computation is private but its correctness must be public — zk,
+   certainty without data (compliance without disclosure).
+5. THE SWARM: many claims must become one (recursion/aggregation; machine-to-machine
+   trust for autonomous agents — machines cannot extend social trust; they can check
+   certificates).
+HOW — the user experience:
+- You do not program it differently: ordinary programs on a universal ISA; the certify
+  wraps execution. Run -> answer + certificate; hand both to anyone; they check in
+  milliseconds on anything, forever. Computation that carries its own receipt.
+- Three roles: PROVE (heavy, centralized, paid), VERIFY (ubiquitous, nearly free),
+  CONDENSE (Diamantane: store/ship as syndromes). Proving centralizes; verification
+  goes everywhere — the social contract of the machine.
+- The mental-model shift: outputs become PORTABLE FACTS; trust becomes an engineered
+  budget (soundness bits) like power or latency — the doubt-refrigeration bill.
