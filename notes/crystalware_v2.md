@@ -92,3 +92,31 @@ Why concentration is good engineering: all cryptographic risk in one small, swap
 intensively audited component. If a glass ever falls, swap the glass; the crystal —
 theorems, code, tower — is untouched. All the faith in one gasket, and the gasket is
 replaceable.
+
+## Clarification (dialogue): is the PHASE the FOLD? No. Can both phases be on one crystal? Yes.
+User asked "so the phase is the fold? and this can be on the same crystal?" Disentangling
+(anti-conflation discipline):
+
+- PHASE vs FOLD are DIFFERENT CATEGORIES. A PHASE is a STATE (ordered crystal / disordered
+  glass). The FOLD is an OPERATION (decimation mu_n -> mu_{n/2}, one norm-map / RG step,
+  G4). A state is not an operation.
+- The FOLD acts WITHIN the crystal phase and PRESERVES it: a low-degree codeword folds to a
+  lower-degree codeword — still crystalline, symmetry-preserving coarse-graining (confirmed
+  by the time-crystal audit's "symmetry-PRESERVING" finding). The fold does NOT make glass.
+- What MAKES the glass phase is a DIFFERENT operation: VITRIFICATION = the Poseidon round =
+  MDS (diffusion) + nonlinear S-box x^5 + round constants (confusion). That amorphizes the
+  symmetry. Fold = coarse-graining (stays crystal); vitrification = amorphizing (crystal ->
+  glass). Do not equate them.
+- The ONE legitimate deep link [GROUNDED, subtle]: the crystal phase is the FOLD's RG FIXED
+  POINT — low-degree structure is what stays invariant under folding (G4 reading). So the
+  fold DEFINES/reveals the phase as its invariant; it is not itself the phase. A glass does
+  not fold to a clean lower glass — non-invariance under the fold is a signature of the
+  disordered phase.
+
+- "CAN BOTH BE ON THE SAME CRYSTAL?" YES — this is the crystalware-v2 thesis. Both phases
+  are built from the SAME field arithmetic over the SAME F_p: the NTT/code (crystal) and
+  Poseidon (glass) are the SAME atoms in different arrangement — same chemistry, phase-
+  engineered (like crystalline Si and amorphous SiO2 sharing silicon). One datapath runs
+  both. Deployed reality: BabyBear + Poseidon2 on one field. So yes, one crystal (one
+  chemistry) carries both the ordered and the disordered phase; the fold operates on the
+  ordered phase, vitrification produces the disordered one, and the machine alternates them.
