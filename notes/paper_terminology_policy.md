@@ -394,3 +394,29 @@ form) anchors the introduction.
   efficiency forces it), introduce each concept exactly when the journey needs it, and let
   "information crystals" be NAMED mid-paper at the earned moment — the title's object emerges
   rather than opens. Destination: Crystalline.
+
+## AMENDMENT 4 (precedence rule, RATIFIED 2026-07-22)
+
+**The precedence rule (user-set):** terms selected by field rank (1) science-general + information
+theory, (2) number theory, (3) cryptography; where a physics term and another field's term compete
+for the same concept, the physics term wins. User decisions outrank the rule. Sole-owner concepts
+keep their owner's term regardless of rank (ratified: 680 keeps the prize-facing layer).
+
+**Flips ratified:** (i) the **two-fluid decomposition**, **condensate** and **gas**, are the paper's
+names for the structured/residual split (first use glossed; Tisza–Landau and Matsubara–Matsuda
+attributed once); (ii) the phase boundary is the **melting curve**, its threshold the **freezing
+threshold**; "vanishing-sum rigidity" remains the Act II name and NT gloss; (iii) the **defect
+split**: *exceptional prime* = the prime (user-chosen, unchanged); **defect** = the collision
+configuration in crystal-frame prose, *exceptional collision* the formal alias; the family's
+measured profile = the **defect spectrum**; (iv) **quenched/annealed** admissible paper-wide
+(680-facing statements still spell out quantifiers); (v) the core-invisibility lemma is the
+**systematic-absence lemma** (crystallographic extinction rule), proved by the one-line
+orthogonality argument.
+
+**Unchanged:** all KEEPs (defining set, syndrome, fibre, error-locator polynomial, Λ_max, 680
+wholesale, block-free stratum, reduced configuration); all NT citations; title, Crystalline,
+journey narrative, one-coinage rule ("arithmetic self-averaging" sole coinage; physics winners are
+imported standard terms). Stamp discipline per glass_reading §3 carried. External-recognizability
+ledger: see the terminology agent's verification pass (condensate/two-fluid, defect, melting curve,
+quenched/annealed, self-averaging, glass = non-self-averaging, systematic absences — all
+[VERIFIED at source] or [STANDARD, textbook]).
