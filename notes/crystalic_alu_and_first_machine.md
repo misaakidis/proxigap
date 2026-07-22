@@ -48,11 +48,21 @@ execution TRACE (the AIR spacetime-crystal) and emits a CERTIFICATE that the tra
 valid run of the program. Concretely = the Crystalline prover: commit the trace (Merkle
 over Poseidon), fold it down the decimation tower with Fiat-Shamir challenges, emit the
 query openings. Its output is a few hundred KB that anyone verifies in ms without re-running.
-Why no crystal class licenses it (Neumann table Block II): certification needs
-odd-dead + gapped + forbidden-2^k-order simultaneously — no material has all three, so the
-certify block must be informational (C_{2^k} over F_p). Matter computes, stores, moves,
-clocks; only mathematics certifies. The certify is the machine's reason to exist:
-it turns a private computation into a public fact.
+
+The Neumann-table reading (Block II) — "certification needs odd-dead + gapped +
+forbidden-2^k-order simultaneously, no material has all three, so only mathematics certifies"
+— is an ANALOGY, not an impossibility. **[CORRECTED per CORRECTION_only_math_certifies.md]**
+Certification is a *mathematical operation* (arithmetization + IOP + Schwartz-Zippel), and it
+runs on ordinary matter exactly like any other computation — the Crystalline prover above is
+software on the same silicon as the compute, just as TLS, secure boot, and code signing
+certify on commodity chips every day. The certify is not a block matter cannot supply; it is
+the one function we choose to implement *informationally* (as an IOP over F_p) rather than
+with a material response tensor — a dictionary entry, not a theorem. The "forbidden 2^k"
+imagery, unpacked, is just FFT-friendliness: the evaluation domain needs a 2^k-th root of
+unity, which exists iff 2^k | p−1, i.e. v₂(p−1) ≥ k (a 2-power-smooth prime) — the algebraic
+order of a field element, unrelated to the spatial crystallographic restriction on Euclidean
+lattices. The certify remains the machine's reason to exist: it turns a private computation
+into a public fact.
 
 ## 4. Materials easy to source + the first small machine (staged, real BOM)
 

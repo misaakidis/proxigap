@@ -27,9 +27,17 @@ computation-model notes; dictionary parts tagged.*
 - MIXED-RADIX (cube-triples, non-centrosymmetric) PROVIDES: the RESPONSIVE / piezoelectric
   domains (alternative crystal systems), at the cost of the defect-richer branch. Property:
   response (trades the selection-rule protection for generality). [G1, G2, piezo note]
-- FORBIDDEN C_{2^k} (order beyond the crystallographic restriction) PROVIDES: the CERTIFIER
-  itself — the one component matter cannot supply (Neumann table Block II). Property: the
-  high symmetry order that IS the FFT power => the certify is NECESSARILY informational.
+- "FORBIDDEN" C_{2^k} (the FFT-friendly domain) PROVIDES: the CERTIFIER — the certify
+  operation (arithmetization + IOP). Property: the domain carries a 2^k-th root of unity,
+  which is what makes the FFT/NTT exist. **[CORRECTED per CORRECTION_only_math_certifies.md]**
+  The "order beyond the crystallographic restriction / a component matter cannot supply /
+  necessarily informational" gloss (Neumann table Block II) is an ANALOGY, not an
+  impossibility: certification is a mathematical operation that runs on ordinary matter like
+  any computation (TLS/secure boot/STARKs all certify on commodity silicon). The real
+  algebraic fact is v₂(p−1) ≥ k, i.e. 2^k | p−1 (a 2-power-smooth prime) — the multiplicative
+  order of a root of unity in F_p, unrelated to the spatial crystallographic restriction on
+  Euclidean lattices. The certify is simply the one component we implement informationally
+  (an IOP over F_p) rather than with a material response tensor.
   [symmetry_class_computer, point_group_placement]
 
 ## Level 3 — by ROLE-OBJECT (the specific crystals as components)
@@ -52,8 +60,10 @@ Two phases run the machine: the CRYSTAL phase gives order, hence code, transform
 and certification; the GLASS phase gives disorder, hence hashing, commitment, and
 concealment. Within the crystal phase, the CYCLIC class gives the transform and the
 protective centrosymmetry, the DIHEDRAL twist gives the extension/challenges, the MIXED-
-RADIX class gives responsive (but less protected) alternatives, and the FORBIDDEN class is
-the certifier that no material can be. The role-objects (domain, trace, extension,
+RADIX class gives responsive (but less protected) alternatives, and the "FORBIDDEN" class is
+the certifier — the component we implement informationally (an IOP over F_p) rather than with
+a material response tensor, an analogy and not an impossibility (see the corrected bullet
+above). The role-objects (domain, trace, extension,
 Diamantane, Crystalline) are these categories instantiated as the actual components. Each
 category earns its place by the tensor/selection-rule algebra (physics-grade where marked),
 and the load-bearing soundness is the crystal phase's low-degree checkability — our theorems.

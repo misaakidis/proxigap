@@ -28,8 +28,17 @@ re-targets.*
 2. THE NEUMANN BREAKDOWN (symmetry_class_computer.md): the decomposition of the von
    Neumann architecture into symmetry classes — the Neumann table AS CLASSIFICATION
    (one material exemplar per row, no device depth), the functional-completeness
-   theorem-shape, and the crown: certification requires the forbidden class C_{2^k};
-   matter computes, stores, moves, clocks — only mathematics certifies.
+   theorem-shape, and the crown, DEMOTED to a tagged analogy:
+   **[CORRECTED per CORRECTION_only_math_certifies.md]** the "certification requires the
+   forbidden class C_{2^k}; matter computes, stores, moves, clocks — only mathematics
+   certifies" line is an ANALOGY, not an impossibility theorem. Certification is a
+   mathematical operation (arithmetization + IOP) that runs on ordinary matter like any
+   computation (TLS/secure boot/STARKs certify on commodity silicon); the certify is the one
+   function we implement informationally rather than with a material response tensor. The real
+   algebraic content behind the "forbidden 2^k" imagery is FFT-friendliness — v₂(p−1) ≥ k
+   (a 2-power-smooth prime), the multiplicative order of a root of unity in F_p, unrelated to
+   the spatial crystallographic restriction. Keep the Neumann table as a dictionary; drop the
+   theorem-shaped overclaim.
 3. AIR = TIME CRYSTAL (air_spacetime_crystal.md): the exact identification (trace on
    the subgroup, clock = multiplication by g, transition uniformity = translation
    symmetry; superlattices; boundary conditions as long-range order).
@@ -57,9 +66,14 @@ re-targets.*
    calculation, communication, certainty); the opacity price as the Carnot bound.
 10. VERIFICATION AS DIFFRACTION: queries = character probes; Freivalds/random-probe
     checking of untrusted compute as the crystal's native trick (kept abstract).
-11. FORBIDDEN SYMMETRY (point_group_placement.md): C_{2^k} beyond the crystallographic
-    restriction; physical displays as projections (quasicrystal reading); why the
-    machine is necessarily informational — the paper's philosophical anchor.
+11. "FORBIDDEN SYMMETRY" (point_group_placement.md): the C_{2^k} / crystallographic-
+    restriction imagery and physical displays as projections (quasicrystal reading) — kept as
+    an evocative ANALOGY. **[CORRECTED per CORRECTION_only_math_certifies.md]** NOT "why the
+    machine is necessarily informational": the crystallographic restriction governs spatial
+    lattice symmetry and is unrelated to the algebraic order of a root of unity in F_p (the
+    real fact is v₂(p−1) ≥ k, FFT-friendliness). Certification runs on ordinary matter; there
+    is no impossibility here, only a memorable parallel. Register/motivation, not a
+    philosophical anchor for an impossibility claim.
 12. QUANTUM POSTURE (bounded, theory only): immunity priced exactly; the quantum
     Diamantane isometry; the split-prover entangled hazard; bulk/shell.
 
@@ -79,7 +93,8 @@ Turing machine (universality x3). 3 The object it runs on (AIR = time crystal;
 imported from Paper I). 4 Architecture (the abstract machine graph; phase doctrine;
 five jobs of glass). 5 Pipeline (tower, polarization algebra, load matching).
 6 The Neumann breakdown (the table as classification; the forbidden-class certifier
-result). 7 Networks of machines (packets, repeaters, links, commodities). 8 The two
+as a tagged analogy, NOT an impossibility result — see the CORRECTED item 2 above).
+7 Networks of machines (packets, repeaters, links, commodities). 8 The two
 processors and recrystallization. 9 Quantum posture. 10 Outlook (one page: crystalware
 today; open problems incl. the analog-certification question).
 

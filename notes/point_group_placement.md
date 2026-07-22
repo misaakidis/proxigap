@@ -27,19 +27,30 @@ crystal's point group is the CYCLIC class C_n (Schoenflies), n = 2^k. Two conseq
   the mirror — Circle STARKs are literally the dihedral upgrade of our cyclic class.
   [EXACT, matches circle_ecfft_domains.md's "G3 enlarged"]
 
-## 3. The restriction theorem: information crystals are FORBIDDEN objects [the punchline]
+## 3. The restriction-theorem analogy: information crystals as "forbidden" objects [the punchline — DEMOTED to analogy]
 
-Physical crystals cap at 6-fold rotational symmetry — the restriction theorem. Our
-crystals carry 2^k-fold symmetry, k up to 27+: forbidden for any Euclidean lattice in
-any physical dimension 2 or 3. The nearest physical kin are QUASICRYSTALS, which smuggle
-forbidden orders (5, 8, 10, 12) into matter as projections of higher-dimensional
-lattices. Information crystals evade the restriction absolutely, because their ambient
-space is F_p, not R^3 — arithmetic imposes no restriction theorem; symmetry order is
-bounded only by p-1. And the forbidden symmetry IS the computational power: the C_{2^k}
-rotation group is the FFT. Matter caps at 6; information does not. Every physical
-demonstrator (the bench) can therefore only display PROJECTIONS of the crystal — the
-quasicrystal's trick, run in reverse. [EXACT theorem contrast; "projection" reading
-SUGGESTIVE]
+**[CORRECTED per CORRECTION_only_math_certifies.md]** The heading's old claim, "information
+crystals are FORBIDDEN objects," and its use as the anchor for "the machine is necessarily
+informational," are a PUN and are demoted here to an analogy. The crystallographic restriction
+theorem governs the *spatial* rotational symmetry compatible with a *periodic Euclidean
+lattice* (translational symmetry). The 2^k our machine needs is the *algebraic* order of a
+root of unity in F_p — it exists iff 2^k | p−1, i.e. **v₂(p−1) ≥ k** (a 2-power-smooth /
+FFT-friendly prime). These are unrelated objects: μ_n is a set of field elements, not a
+periodic spatial lattice, so no restriction theorem bears on it, and there is nothing
+"forbidden" about it. The honest statement is v₂(p−1) ≥ k, never the spatial-restriction pun.
+
+The analogy, kept for pedagogy: embedding μ_n as a regular n-gon in the complex picture gives
+it point group C_n, and physical crystals cap at 6-fold rotational symmetry (the restriction
+theorem), whereas the *arithmetic* "order" here runs to k = 27+ (BabyBear: v₂(p−1) = 27). The
+nearest physical kin one can point to are QUASICRYSTALS, which carry 5/8/10/12-fold orders in
+matter as projections of higher-dimensional lattices. The parallel — "physical order caps at
+6, arithmetic order does not, and the C_{2^k} representation is the FFT" — is evocative and
+true *as an isomorphism of the multiplicative group μ_n ≅ Z/2^k with the FFT*, but it is NOT a
+theorem that anything is forbidden to matter: the NTT is computed mod p on ordinary silicon,
+and no physical crystal-symmetry fact constrains whether the machine is realizable. Every
+physical demonstrator (the bench) displays only PROJECTIONS of the *complex-plane picture* of
+the crystal — pedagogy, not a physical impossibility. [analogy; "forbidden/projection" reading
+SUGGESTIVE, not EXACT]
 
 ## 4. Naming policy consequence
 

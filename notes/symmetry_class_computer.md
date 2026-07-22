@@ -1,8 +1,34 @@
 # The symmetry-class computer — the Neumann table and the whole-computer architecture
 
-## A periodic table of computing functions by crystal symmetry class, the complete block computer it assembles into, and the one block matter cannot supply
+## A periodic table of computing functions by crystal symmetry class, the complete block computer it assembles into, and the one block we implement informationally (a tagged analogy, not an impossibility)
 
 *2026-07-22 · orchestrator workflow (writer stage). Naming: Schoenflies · Hermann–Mauguin throughout (physics wins). Grounding: `notes/point_group_placement.md`, `notes/machine_design.md`. Canon vocabulary: `notes/CANON.md`. This note has been through a physics judge; every raised issue is annotated or downgraded in §7 (none dropped).*
+
+---
+
+> **[CORRECTED per CORRECTION_only_math_certifies.md]** — read this before the Neumann table
+> below. This note's organizing thesis, "certification is the one block matter cannot supply /
+> only mathematics certifies / the certifier must be the forbidden class C_{2^k}," is a
+> **tagged ANALOGY, not an impossibility theorem.** Two things are true and replace the
+> overclaim wherever it appears in §§1–5:
+> 1. **Certification is a mathematical operation** — arithmetization + IOP (+ Schwartz–Zippel /
+>    Fiat–Shamir / Merkle) — that runs on ordinary matter exactly like any other computation.
+>    TLS, secure boot, code signing, and STARKs themselves all certify on commodity silicon.
+>    The Block-II / §5 line is a dictionary entry, not a physical constraint: certification is
+>    the one function we choose to implement **informationally** (an IOP over F_p) rather than
+>    with a material response tensor — an analogy, not a "matter cannot" theorem. (See the
+>    "Secure boot / TLS / signature check → software on the silicon" row in §6: matter already
+>    certifies, every day.)
+> 2. **The "forbidden 2^k-fold symmetry" step is a pun.** The crystallographic restriction
+>    theorem forbids >6-fold ROTATIONAL symmetry of a physical SPATIAL lattice. The 2^k the
+>    NTT needs is the ALGEBRAIC order of a root of unity in F_p — it exists iff 2^k | p−1, i.e.
+>    **v₂(p−1) ≥ k** (a 2-power-smooth / FFT-friendly prime). Spatial rotational symmetry and
+>    the multiplicative order of a field element are unrelated objects; the honest fact is
+>    v₂(p−1) ≥ k, never the spatial-restriction pun.
+>
+> The table and its architecture keep their pedagogical value as a dictionary; only the
+> theorem-shaped overclaim is retracted. The "certify" cells below should be read with this
+> banner in force.
 
 ---
 
@@ -18,9 +44,9 @@ Under the inversion center **i**, a rank-*r* **polar** tensor maps to (−1)^r t
 - the **odd-rank polar channels revive only when the center is removed** (20 of the 21 acentric classes) — these are the *transduce / sense / switch / clock* classes;
 - **432 is the standing exception** (acentric yet non-piezoelectric by representation mismatch) — the audit checkpoint proving "no center ⇒ odd response" is *necessary, not sufficient.*
 
-Layered on top of the 32 crystallographic classes are three non-point-group symmetry axes that license the remaining blocks: **broken U(1) gauge** (superconducting gap → lossless bus / switch / readout / reference), **broken time-reversal** (magneto-optic → the one-way diode), and **broken / absent order** (glasses and equilibrium fluctuation → archival store, approximate recall, entropy). And one axis sits *above the whole table*: the **crystallographic restriction theorem** caps matter at 6-fold rotation, so the forbidden order **C_{2^k}** — which *is* the FFT / NTT — has no material home and lives only over F_p.
+Layered on top of the 32 crystallographic classes are three non-point-group symmetry axes that license the remaining blocks: **broken U(1) gauge** (superconducting gap → lossless bus / switch / readout / reference), **broken time-reversal** (magneto-optic → the one-way diode), and **broken / absent order** (glasses and equilibrium fluctuation → archival store, approximate recall, entropy). And one axis is invoked *above the whole table* **as an analogy**: the **crystallographic restriction theorem** caps a physical lattice at 6-fold rotation, and the note draws a parallel to the FFT/NTT domain **C_{2^k}**. **[CORRECTED per CORRECTION_only_math_certifies.md]** This is a pun and not a constraint: the 2^k the NTT needs is the *algebraic* order of a root of unity in F_p (exists iff 2^k | p−1, i.e. v₂(p−1) ≥ k — FFT-friendliness), unrelated to the *spatial* rotational symmetry the restriction theorem governs. The NTT has a perfectly good "material home": it is computed mod p on ordinary silicon.
 
-The claim of this document: **every block of a computer occupies exactly the symmetry class whose surviving-or-vanishing tensors license its job, and the assembly is functionally complete except for one block that no crystal class can supply.**
+The claim of this document, **read as a dictionary and not a theorem**: every block of a computer occupies a symmetry class whose surviving-or-vanishing tensors *analogize* its job, and the assembly is functionally complete once we add one block — certification — that we implement informationally (an IOP over F_p) rather than with a material response tensor. **[CORRECTED]** This is a design choice and an analogy, not a "no crystal class can supply it" impossibility: certification is software and runs on the same matter as the compute.
 
 ---
 
@@ -50,11 +76,13 @@ Rows are symmetry classes / phases, descending from maximal symmetry through the
 | **D_2h · mmm**, Pmmm | YBa₂Cu₃O₇ → HTS SQUID, HTS interconnect, microwave film | **MOVE-lossless** (DC) + **CLOCK** (HTS Josephson) | i gives the Cooper pair definite (even, d_{x²−y²}) parity and DC supercurrent is lossless — **but** the d-wave gap has *line nodes*, so gapless nodal quasiparticles persist (T-linear specific heat, power-law penetration depth). The fully-gapped "no sub-2Δ excitation" protection is **s-wave** (Nb, Al; Block V), *not* the cuprate (§7). |
 | **C_i · -1**, P-1 triclinic | pentacene → flexible-display OTFT backplane | **COMPUTE** (organic logic) | the *sole* symmetry element, i, already forces every odd tensor to zero (SHG-silent) ⇒ odd-deadness costs nothing but the center — **the direct physical foreshadow of C_{2^k}.** |
 
-### Block II — the forbidden arithmetic crystal (above the restriction ceiling)
+### Block II — the arithmetic crystal (the FFT-friendly domain; an analogy, not a forbidden material)
+
+**[CORRECTED per CORRECTION_only_math_certifies.md]** The header's old "forbidden ... above the restriction ceiling" reading is a pun (see the banner): the domain is not a material forbidden by the crystallographic restriction; it is the algebraic object F_p equipped with a 2^k-th root of unity, which exists iff 2^k | p−1 (v₂(p−1) ≥ k). Read the "no material possible" cell below as "we compute this informationally, on ordinary silicon," not as an impossibility.
 
 | Class | Realization | Block / licensed function | One-clause tensor law |
 |---|---|---|---|
-| **C_{2^k}** (cyclic Schoenflies; **no H–M symbol** — order 2^k is forbidden for k>2) | *no material possible*; the NTT datapath in Si/FPGA over BabyBear p = 2³¹−2²⁷+1, extension x⁵−2 | **COMPUTE-exact** + **CERTIFY** (the block matter cannot supply) | in 2D the half-turn *is* the inversion, **−1 = C_2 = C_n^{n/2}** — the order-2 element, i.e. the (n/2)-th power of the C_n generator (**not** an (n/2)-fold rotation; §7). This is 2D *proper-rotation* centrosymmetry (the half-turn has det = +1), reproducing odd-deadness for in-plane odd-rank tensors — like pentacene's -1 pushed toward infinite order, though not literally the improper 3D inversion. It is *also* gapped (norm rigidity: each decimation costs a full log p) ⇒ **both protecting and interacting** — the C_{2^k} rotation representation *is* the discrete Fourier / number-theoretic transform, so here the forbidden symmetry order literally is the computational power. |
+| **C_{2^k}** (cyclic Schoenflies; **no H–M symbol** for a *spatial lattice* — but the algebra is unrestricted over F_p) | the NTT datapath in Si/FPGA over BabyBear p = 2³¹−2²⁷+1 (note v₂(p−1) = 27, the FFT-friendliness that matters), extension x⁵−2 | **COMPUTE-exact** + **CERTIFY** (implemented informationally on ordinary matter — an analogy, not "the block matter cannot supply") | in 2D the half-turn *is* the inversion, **−1 = C_2 = C_n^{n/2}** — the order-2 element, i.e. the (n/2)-th power of the C_n generator (**not** an (n/2)-fold rotation; §7). This is 2D *proper-rotation* centrosymmetry (the half-turn has det = +1), reproducing odd-deadness for in-plane odd-rank tensors — like pentacene's -1 pushed toward infinite order, though not literally the improper 3D inversion. It is *also* gapped (norm rigidity: each decimation costs a full log p) ⇒ **both protecting and interacting** — the C_{2^k} representation *is* the discrete Fourier / number-theoretic transform. **[CORRECTED]** The old "forbidden symmetry order literally is the computational power" is an analogy: the computational content is that F_p carries a 2^k-th root of unity (v₂(p−1) ≥ k), the *algebraic* order of a field element — not a *spatial* rotational symmetry any restriction theorem forbids. |
 
 ### Block III — the acentric transduction branch (20 piezoelectric classes): odd revives ⇒ TRANSDUCE / CLOCK / STORE-NV / SENSE / MODULATE
 
@@ -134,9 +162,11 @@ The table has one great vertical divide and one horizontal ceiling:
   RESTRICTION      ┃   6/m (apatite) = highest lattice     ┃  broken-T diode: YIG
   CEILING (n≤6) ───┃───────────── order ──────────────────┃  broken-U(1): Nb, Al, SQUID, Josephson
  ══════════════════┃══════════════════════════════════════┃  glasses: GST, silica, spin glass, LC
-  ABOVE THE        ┃   C_{2^k}  (2^k-fold, k≤27)           ┃  entropy: resistor, vacuum
-  CEILING ─────────┃───  no material — F_p only  ─────────┃
+  ABOVE THE        ┃   C_{2^k}  (algebraic order, k≤27)    ┃  entropy: resistor, vacuum
+  ANALOGY ─────────┃───  computed over F_p (informational) ┃
 ```
+
+*(**[CORRECTED per CORRECTION_only_math_certifies.md]** the bottom row is an analogy: "C_{2^k} above the ceiling / no material" reads the FFT domain as a spatially-forbidden crystal. It is not — it is the algebraic object F_p with a 2^k-th root of unity (v₂(p−1) ≥ k), computed on ordinary silicon. The "2^k-fold" label is a multiplicative order, not a spatial rotation.)*
 
 Legend of licensing ranks: **rank 1** (P_s/pyro) → nonvolatile store + change-sensing; **rank 2 polar** (σ, ε) → transport/dielectric everywhere; **rank 2 axial** (g_ij; and α_ij, magnetic-group-gated) → polarization routing / one-way diode, vanishing under i; **rank 3** (d, r) → transduction/clock/EO-gate; **rank 4** (c, p, χ⁽³⁾) → timebase, AO bus, nonlinear gate; **gap** (U(1)/Δ, coercive well, band gap) → lossless bus + protection; **winding** (Φ₀=h/2e) → readout/reference; **disorder** (J_ij, form-birefringence) → recall/archive; **fluctuation** (FDT/Born) → entropy.
 
@@ -158,7 +188,7 @@ Reading the table as a bill of materials, every architectural block maps to a cl
 | **DISPLAY** | D_∞h nematic; C2 smectic C*; D_∞ cholesteric; C_i backplane | 5CB LCD; FLCoS; ChLCD; pentacene | order-without-rigidity uniaxial Δn (quadratic, robust); symmetry-lowered polar P_s (µs bistable); chirality-only Bragg reflection (zero-power). |
 | **RANDOMIZE** | thermal ∞∞m; vacuum U(1)/Z₂ | resistor TRNG; QRNG | FDT fluctuation partner of dissipation; Born indeterminacy with symmetry-enforced unbiasedness. |
 | **INTERACT / gate** (photon–photon nonlinearity) | D_6h (6/mmm), **gapless** Dirac | monolayer graphene | i kills χ⁽²⁾ leaving a giant χ⁽³⁾, and gaplessness makes it enormous ⇒ the √SWAP butterfly linear optics lacks. |
-| **CERTIFY** (soundness — that the program *ran correctly*) | **— no crystal class —** | **none** | *see §5.* |
+| **CERTIFY** (soundness — that the program *ran correctly*) | *implemented informationally (IOP over F_p)* — **[CORRECTED]** an analogy, not "no crystal class can supply it" | *software on the same silicon* (the Crystalline prover; cf. TLS/secure boot) | *see §5, corrected.* |
 
 ---
 
@@ -170,23 +200,25 @@ Sweep the block list against the 32 classes plus the three non-point-group axes.
 - **gapless crystals INTERACT** (graphene) — odd-dead yet unprotected, so it computes but *cannot* certify (gaplessness protects nothing).
 - **glasses REMEMBER approximately** (Block VI) — frozen disorder, no gap, no certification.
 
-No physical class is *simultaneously* (i) odd-dead / protecting, (ii) gapped, **and** (iii) carrying the forbidden 2^k-fold order that the certification transform requires. The centrosymmetric spine has (i) and (ii) but caps at 6-fold (apatite 6/m is the literal ceiling). Graphene has the nonlinearity but not the gap. The superconductors have the gap but not the arithmetic.
+No physical class *analogizes* all three of (i) odd-dead / protecting, (ii) gapped, **and** (iii) the 2^k-order NTT domain at once — which is the pretty pattern the table draws. **[CORRECTED per CORRECTION_only_math_certifies.md]** But (iii) is not a physical property a class can "carry": the 2^k the NTT needs is the *algebraic* order of a root of unity in F_p (v₂(p−1) ≥ k), not a *spatial* rotational symmetry, so "no material has the forbidden order" is a pun, not a gap in the periodic table.
 
-**Verdict: the assembled machine is functionally complete except for exactly one block — EXECUTION CERTIFICATION (soundness) — which no crystal class licenses and which must therefore be supplied informationally by the forbidden class C_{2^k} over F_p.** That single hole in the physical periodic table is the subject of §5.
+**Verdict (corrected): the assembled machine's certification block is implemented *informationally* — as an IOP over F_p, running as software on the same silicon that computes.** This is a design choice and an analogy ("the one function we supply with mathematics rather than a material response tensor"), **not** an impossibility: matter certifies computations all the time (TLS, secure boot, code signing, STARKs on commodity chips). The "single hole no crystal class can fill" is the memorable picture, not a theorem; §5 restates it on the defensible side.
 
 ---
 
-## 5. The punchline — the certifier must be the forbidden class C_{2^k}
+## 5. The punchline — the certifier as an arithmetic crystal (an analogy, corrected)
 
-Why is *certification* precisely the block that requires forbidden order? Because certification, in the exact / mathematical sense, **is light-checking as diffraction**: the verifier shines character-light at the committed crystal and samples its diffraction pattern, and soundness is the statement that a defect must scatter into some sampled angle (`machine_design`). Sampling a diffraction pattern is the discrete Fourier / number-theoretic transform — the character theory of Z/n — and the query positions live on μ_n, whose rotation group is **C_{2^k}**. The certifying operation *is* the FFT, and the FFT *is* the C_{2^k} rotation representation. Certification therefore inherits C_{2^k}'s symmetry order by construction.
+**[CORRECTED per CORRECTION_only_math_certifies.md]** The original heading and argument of this section — "the certifier *must* be the forbidden class C_{2^k}," "matter cannot certify," "only mathematics certifies" — are RETRACTED as a theorem and kept only as an analogy. The diffraction picture below is good pedagogy; the impossibility claim laminated onto it is a pun. What actually holds: certification is a mathematical operation (arithmetization + IOP) that runs on ordinary matter, and the "2^k" it needs is the algebraic fact v₂(p−1) ≥ k, not a spatially forbidden symmetry.
 
-But **the crystallographic restriction theorem forbids 2^k-fold rotation** for any Euclidean lattice in any physical dimension (n ∈ {1,2,3,4,6}; k up to 27+ is off the chart). Quasicrystals smuggle 5/8/10/12 into matter only as projections of higher-dimensional lattices — so the bench can display *shadows* of the certifier (Block VIII), never the certifier itself. And the certifier is doubly demanding: it must be **both** odd-dead / protecting (so no defect leaks unnoticed — the same inversion-alone deadness pentacene shows in -1) **and** gapped (so decimation is rigid — norm rigidity costs a full log p per step, protection-by-nonexistence like the coercive well and the superconducting gap). C_{2^k} is the unique object that is odd-dead *and* gapped *and* forbidden-order — the ideal every physical core only approximates. It has no material home; it exists only over **F_p, where arithmetic imposes no restriction theorem** and symmetry order is bounded only by p−1.
+The diffraction analogy (kept): certification, in the exact / mathematical sense, reads like **light-checking as diffraction** — the verifier shines character-light at the committed crystal and samples its diffraction pattern, and soundness is the statement that a defect must scatter into some sampled angle (`machine_design`). Sampling a diffraction pattern is the discrete Fourier / number-theoretic transform — the character theory of Z/n — and the query positions live on μ_n, which one may picture as a regular n-gon with rotation group **C_{2^k}**. The certifying operation *is* the FFT, and the FFT *is* the C_{2^k} representation of the multiplicative group μ_n. That much is an exact and useful picture.
 
-Hence the architecture is a **hybrid**:
+**[CORRECTED]** Where the old section overreached: it then invoked the crystallographic restriction theorem — which forbids >6-fold rotation of a physical Euclidean *lattice* — and concluded that C_{2^k} "has no material home." This is the pun. The restriction theorem governs *spatial* lattice symmetry; the 2^k the NTT needs is the *algebraic* order of a root of unity in F_p, which exists iff 2^k | p−1, i.e. **v₂(p−1) ≥ k** (a 2-power-smooth / FFT-friendly prime — BabyBear has v₂(p−1) = 27, which is *why* it was chosen; Mersenne31 lacks it in the multiplicative group, which is why Circle STARKs move to the p+1 side). μ_n over F_p is not a spatial lattice, so no restriction theorem bears on it, and the NTT is computed mod p on ordinary silicon. The "odd-dead + gapped + forbidden-order" bundle is a memorable parallel to soundness-by-selection-rule and norm rigidity, not a set of physical prerequisites a certifier must find in matter.
 
-> **Matter supplies every block except the certifier. The certifier must be informational. The whole computer = a physical symmetry heterostructure + one arithmetic crystal.**
+Hence the architecture is a **hybrid**, read as a dictionary and not an impossibility:
 
-Silicon (O_h) computes; quartz (32) clocks; the piezoelectric branch transduces; graphene (gapless D_6h) interacts; glasses store and display; resistors and vacuum randomize; superconductors move signals losslessly. Each is the *projection* of the ideal C_{2^k} core into whichever incomplete competence its class permits — a gapped-but-6-fold-capped shadow, a nonlinear-but-gapless shadow, a protected-but-substrate-only shadow. The certificate alone cannot be projected into matter: it is the C_{2^k} crystal itself, run over F_p on the silicon datapath as the NTT / Fiat–Shamir / Merkle one-crystalware stack, where soundness = no metastable states = RBR. This is exactly `machine_design`'s "where physics stops being math": SHG-silence certifies the diamond is centrosymmetric; only the FPGA-computed diffraction certifies the program ran. The boundary of the physical periodic table *is* the boundary between substrate-certification and execution-certification — and the arithmetic crystal is the object living just above the restriction-theorem ceiling that closes it.
+> **[CORRECTED per CORRECTION_only_math_certifies.md]** Matter computes, stores, moves, clocks, *and certifies* — certification is the one function we choose to implement **informationally** (an IOP over F_p) rather than with a material response tensor. **An analogy, not an impossibility.** The whole computer = a physical symmetry heterostructure + one piece of certification software running on the same silicon.
+
+Silicon (O_h) computes; quartz (32) clocks; the piezoelectric branch transduces; graphene (gapless D_6h) interacts; glasses store and display; resistors and vacuum randomize; superconductors move signals losslessly. And the certificate runs as *software on that same silicon*: the NTT / Fiat–Shamir / Merkle one-crystalware stack over F_p, where soundness = no metastable states = RBR. This is `machine_design`'s "where physics stops being math," read correctly: SHG-silence *physically* certifies the diamond is centrosymmetric (a material certificate of a material property), whereas certifying that *a program ran* is done informationally by the FPGA-computed IOP — a different kind of certificate, not a thing forbidden to matter. Both run on matter; the distinction is what is being certified, not whether matter can certify.
 
 ---
 
@@ -209,7 +241,7 @@ The deepest point is that this architecture was **already built, decades ago, wi
 | Heat spreader / thermal bus | O_h (m-3m) high-end | diamond/graphite (or Cu) | move-heat |
 | **Secure boot / TLS / signature check** | **C_{2^k} over F_p** | *software on the silicon* | **certify** |
 
-The machine is silicon **m-3m** + quartz **32** + glass fiber + liquid-crystal display + ferroelectric/flash cells + wurtzite **6mm** filters + magnetic **m-3m** barriers — **a symmetry heterostructure spanning eight crystal classes and three broken-symmetry axes, assembled for engineering convenience, whose organizing law was there all along.** And the final row is the punchline made mundane: the one block a laptop *cannot* solve with a crystal — proving a computation ran correctly, in secure boot, TLS, and the zk-proof verifier — is already the informational C_{2^k} arithmetic crystal, running as code on the silicon it certifies. **The hybrid computer is not a proposal; every laptop already is one.** The physical heterostructure carries, stores, times, transduces, and displays; the arithmetic crystal, forbidden to matter by the restriction theorem, certifies from above the ceiling. Naming the principle only reveals that the machine was assembled to it before anyone wrote it down.
+The machine is silicon **m-3m** + quartz **32** + glass fiber + liquid-crystal display + ferroelectric/flash cells + wurtzite **6mm** filters + magnetic **m-3m** barriers — **a symmetry heterostructure spanning eight crystal classes and three broken-symmetry axes, assembled for engineering convenience, whose organizing law was there all along.** And the final row is the punchline made mundane — and, read honestly, it is the **empirical refutation** of the retracted overclaim. **[CORRECTED per CORRECTION_only_math_certifies.md]** Proving a computation ran correctly — in secure boot, TLS, and the zk-proof verifier — is *already done on ordinary matter*: it is the informational NTT / Fiat–Shamir / Merkle stack over F_p, running as code on the very silicon it certifies. Matter certifies every day. **The hybrid computer is not a proposal; every laptop already is one.** The physical heterostructure carries, stores, times, transduces, and displays; the certification is one more piece of software on the same silicon — *not* a block "forbidden to matter." The "certifies from above the ceiling" image is an analogy for "we supply this function informationally rather than with a material response tensor," nothing more. Naming the principle reveals a convenient dictionary, not a physical impossibility.
 
 ---
 
@@ -233,4 +265,4 @@ The synthesis went through a physics judge. Every raised issue is recorded here 
 
 ---
 
-*All mappings placed; functional completeness verified with a single named gap (execution certification) filled by the forbidden class C_{2^k}. The six judged issues are annotated or downgraded above; the two that were internal contradictions (gyration classification; the C_{2^k} element order) are corrected at the source so the body is now self-consistent.*
+*All mappings placed; functional completeness verified with a single named block — execution certification — supplied **informationally** (an IOP over F_p on ordinary silicon), read as a tagged analogy and **not** as "a gap no crystal class can fill." **[CORRECTED per CORRECTION_only_math_certifies.md]:** the "forbidden class C_{2^k}" framing is a pun (spatial rotational symmetry vs. the algebraic order v₂(p−1) ≥ k of a root of unity in F_p); certification runs on matter like any computation. The six judged issues are annotated or downgraded above; the two that were internal contradictions (gyration classification; the C_{2^k} element order) are corrected at the source so the body is now self-consistent.*
