@@ -26,11 +26,18 @@ Exact resultant: reduce f_D mod Phi_32 = x^16+1 (x^16 = -1) to an integer g of d
 fraction-free Bareiss (exact integer, verified == sympy.resultant, ~0.19 ms).
 
 Subcommands:
-  mine [Kmin Kmax SAMPLES]   Monte-Carlo over +/-1 differences of each k in [Kmin,Kmax];
-                             SAMPLES per k.  Tally distinct monoprime primes, bit-bands,
-                             disguise flags.  (default 3 9 40000)
+  genuine [Kmin Kmax SAMPLES]  PRIMARY inversion.  For each block-free +/-1 difference f_D,
+                             the genuine defective primes are split odd divisors of the gcd
+                             of the NONZERO window-frequency resultants
+                             Res(Phi_32,f_D), Res(Phi_16,f_D), Res(Phi_8,f_D) -- i.e. f_D
+                             vanishes on the FULL window {1,2,3,4} mod p.  Measures the true
+                             minable density, max bit-size, and disguise gates. (def 3 9 30000)
+  mine [Kmin Kmax SAMPLES]   Naive inversion (Res(Phi_32,.) only) -- OVER-counts by picking up
+                             single-odd-frequency (v_p=1) coincidences that are NOT genuine
+                             collisions.  Kept to DEMONSTRATE that a resultant divisor is
+                             necessary-not-sufficient (0 genuine among ~31k monoprimes).
   ceiling                    The archimedean disguise ceiling log2 p_max(n,w) table
-                             + enumeration-cost estimate to reach deployment bit-size.
+                             + targeted-construction feasibility (low-weight window-codeword).
 
 Output: SCRATCH/adversarial_mining_<tag>.json
 Units: distinct primes; a "monoprime config" is one f_D whose Res is 2^a*p^e, p sole odd.

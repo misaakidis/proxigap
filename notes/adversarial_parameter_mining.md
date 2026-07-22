@@ -157,7 +157,20 @@ size and two-adicity — fail hard for all five.)
 list size `Λ_max` (the security-relevant quantity — soundness scales with list size, not pair count)
 at exceptional vs generic primes, m=8 and m=10:
 
-<!-- VALUE_TABLE -->
+| p | class | m=8 `Λ_max` | m=8 pairs | m=8 colliding fibres | fibre-size hist | ratio r |
+|---|---|---|---|---|---|---|
+| **1249** | exceptional | **2** | 608 | 608 | `{2: 608}` | 26.75 |
+| **2273** | exceptional | **2** | 32 | 32 | `{2: 32}` | 15.44 |
+| **2657** | exceptional (m=10-only) | 1 | 0 | 0 | `{}` | 0 |
+| 3169 | generic (past family) | 1 | 0 | 0 | `{}` | 0 |
+| 97 | generic gas-alive | **4** | 582504 | 549320 | `{2:533040, 3:16072, 4:208}` | 0.93 |
+
+The single cleanest row: at p=1249 the 608 colliding pairs occupy **608 distinct size-2 fibres**
+(`{2: 608}`) — every excess pair is its own fibre, so the 27× ratio inflates the *pair count*, never
+a *fibre*. And a generic gas-alive prime (p=97, `r=0.93`, at the random model) actually has a *larger*
+`Λ_max = 4` than any exceptional prime: the defect's signature is *many isolated pairs*, not a large
+list. (m=10 max fibre `≤2` past p=673 is already MEASURED in `blockfree_census_B4.md` addendum;
+recomputing it here OOMs on the 64.5M-row memmap, so it is cited, not rerun.)
 
 **Reading.** [MEASURED] `Λ_max = 2` at every exceptional prime, at both m. The `~50×` pair-count
 explosion at p=1249 (608 → 30432) is **padding across distinct fibres** (the `padding law`,
