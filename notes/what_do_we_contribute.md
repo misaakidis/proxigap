@@ -47,3 +47,43 @@ old prior art. Our contribution is one piece of mathematics: worst-case proximit
 list-decoding bounds for Reed-Solomon codes on smooth domains past Johnson, plus the
 self-averaging conjecture and two constructions. The crystal-and-light story is FRAMING and
 DEMONSTRATION for that math, and must be presented as such — never as the novelty.
+
+## Addendum: two user claims — "crystals have different info properties" + "holographic Turing-universal leads somewhere"
+
+CLAIM 1 — "we contribute the idea that different physical crystals have different
+information properties." Honest calibration:
+- BARE STATEMENT: NOT novel. Neumann's principle (symmetry -> response tensor, ~1885/1920s)
+  + a century of engineering (piezo clocks, ferroelectric memory, photorefractive holo,
+  SAW) already uses "material property -> function". Search found symmetry is standardly
+  "important for designing NLO/ferroelectric-memory devices" — the individual mappings and
+  the Neumann basis are textbook.
+- THE POSSIBLY-NOVEL PART: the SYSTEMATIC TABULATION as a "periodic table of COMPUTING
+  functions by crystal symmetry class" (the Neumann table) — a classification of computing
+  ROLES (compute/store/transduce/route/certify) by point group, with the tensor argument
+  per entry. A quick search did NOT surface an existing such computing-role tabulation
+  (found: crystallographic classification, symmetry-for-materials-design, ML symmetry ID —
+  none is "computing functions by symmetry class"). So the FRAMING/SYNTHESIS may be a modest
+  novel organizing contribution [PLAUSIBLE-NOVEL, needs a real prior-art pass before any
+  claim]. It is PEDAGOGICAL/ORGANIZING, Appendix/sequel grade — NOT a theorem, NOT the
+  paper's core. Present as "an organizing synthesis" with full Neumann/engineering credit,
+  never as a discovery of the underlying physics.
+- HONEST STATUS: a candidate secondary contribution (the tabulation + the light-writable-vs-
+  certification-grade symmetry exclusion), pending a proper prior-art check. Do NOT claim it
+  as core.
+
+CLAIM 2 — "holographic Turing-universal can lead somewhere." Honest directions (which are
+OURS vs the field's):
+- [FIELD, not ours] Making optical nonlinearity cascadable/scalable (graphene, photonics) —
+  the engineering frontier that would make optical Turing machines physical. Not our lane.
+- [GENUINELY OPEN, partly ours] The COMPUTE-CERTIFY HYBRID: analog optical machine COMPUTES
+  (fast, Turing-universal-in-idealization, approximate) + our crystal machine CERTIFIES
+  (exact, Freivalds/spot-check). The user set certify aside, but the ultimate synthesis
+  (light computes, crystal certifies) is a real open direction and the one place our work
+  meets the holographic-Turing line. Candidate to develop.
+- [LIKELY-NEGATIVE but clarifying, ours] EXACT optical Turing machine: to be exact you must
+  discretize -> finite-field arithmetic -> which optics cannot do natively (the recurring
+  wall). So "exact optical universality" loops back to needing our finite-field machine =>
+  a clarifying impossibility, not a device. Worth stating cleanly.
+- HONEST verdict: it leads somewhere as a SYNTHESIS (compute-certify hybrid) and as a
+  clarifying boundary (exact needs finite fields), NOT as a new optical device (that is the
+  field's engineering problem, exponent-conserved). Develop the hybrid if the user wants.
