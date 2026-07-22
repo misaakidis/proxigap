@@ -54,3 +54,26 @@ The connection is exact at the CODE level (delocalization, reconstruction radii,
 and analogical at the OPTICS level (fringes, beams). Our theorems are not about light;
 they are about how many reconstructions survive damage — which is the hologram's deepest
 question, asked exactly.
+
+## Verified pedigree + title assessment (user proposal: "Information Crystals and Holographic Computing")
+
+VERIFIED AT SOURCE: "holographic proofs" is the ORIGINAL NAME OF PCPs. Babai-Fortnow-
+Levin-Szegedy ("Checking computations in polylogarithmic time", 1991) called their systems
+holographic (also transparent) proofs; the model was later renamed PCP by Arora-Safra.
+Polishchuk-Spielman, "Nearly-linear size holographic proofs" (STOC 1994) — the bivariate-
+testing lineage DIRECTLY upstream of STARK soundness — carries the name in its title.
+So our ghost-image reading has first-rate pedigree: the founders saw the same picture and
+named the field for it.
+
+TITLE ASSESSMENT (decision = user's):
+- FOR: the term is native to our exact field (not an import!), and the image is exact.
+- AGAINST: (1) "holographic proof" is a SUPERSEDED synonym for PCPs GENERALLY — titling
+  our paper "Holographic Computing" claims/renames the whole PCP-IOP field rather than
+  naming our contribution (smooth-domain soundness + the machine); (2) hard collision:
+  "holographic computing" is Microsoft's marketing term for HoloLens/mixed reality;
+  (3) AdS/CFT misread risk in physics-adjacent audiences.
+- RECOMMENDATION: keep "Information Crystals and Crystallic Machines" as the title; put
+  holography INSIDE the paper as the cited lineage + intro image: "our subject is the
+  soundness theory of what the founders called holographic proofs — we bound their
+  ghosts" (cite BFLS 1991; Polishchuk-Spielman 1994). One sentence in the abstract is
+  also defensible. The pedigree is stronger as a citation than as a title claim.
