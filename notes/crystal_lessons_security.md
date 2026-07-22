@@ -32,7 +32,17 @@ heuristic. Canon terms per Amendments 5-6.*
    the shell (hash commitments, Grover on queries) — the surface; the arithmetic core — the
    bulk — is a counting fact, information-theoretic, quantum-immune. Crystals: surface
    phenomena vs bulk properties.
-7. **[HEURISTIC] Fiat–Shamir as quenching.** Replacing live (thermal) verifier randomness
-   with hash-frozen (quenched) randomness is a quench; the security question is whether
-   quenching induces a glass phase. Suggestive language only — no theorem stands under this
-   yet; do not let it into the paper body.
+7. **[ANALOGY-PRECISE + PROP] Fiat–Shamir is a quench.** Replacing live (annealed,
+   fresh-per-round) verifier randomness with hash-frozen (quenched) randomness is a quench.
+   Developed in `fiat_shamir_quench.md`. The danger is **not** an automatic glass: it is a
+   **best-of-B ground-state search** (GRINDING / STATE-RESTORATION) in the frozen landscape,
+   an **energy barrier of height log₂B bits** — the exact reading of the FS soundness bound
+   `ε_FS ≤ B·ε_RBR + O(B²/2^κ)` (Block–Garreta) [VERIFIED]. **Round-by-round soundness** is the
+   **no-metastable-state (Lyapunov/monotone) condition**: "doomed" prefixes stay doomed under
+   every prover move (RBR ⟺ state-restoration soundness, Holmgren [VERIFIED]); when it fails you
+   get a real glass (KRS "How to Prove False Statements", FS-of-GKR [VERIFIED]). Full dictionary
+   table (11 rows, [VERIFIED] citations) in `fiat_shamir_quench.md` §2. **The C1 parallel is
+   structural but the operation differs** — C1 is typical-over-primes (nature chooses, average);
+   FS is worst-case-over-states (adversary chooses, max), so the FS no-glass certificate is RBR,
+   not self-averaging (§4). EXP 1 measures the barrier: 0.92 bits lost per doubling of B (pred.
+   1.0). **Appendix B admissible** (cited security-lens analogy); nothing new to the paper body.

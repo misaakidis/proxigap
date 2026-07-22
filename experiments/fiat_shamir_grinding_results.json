@@ -1,0 +1,160 @@
+{
+  "meta": {
+    "started": "2026-07-22 12:59:17",
+    "n_note": "small n, toy",
+    "elapsed_sec": 20.4
+  },
+  "exp1_barrier": {
+    "n": 256,
+    "a": 0.5,
+    "t": 8,
+    "eps_single": 0.00390625,
+    "lambda_annealed": 8.0,
+    "trials": 4000,
+    "rows": [
+      {
+        "B": 1,
+        "log2B": 0.0,
+        "p_accept_mc": 0.0025,
+        "sec_bits_mc": 8.643856189774725,
+        "p_accept_analytic": 0.00390625,
+        "sec_bits_analytic": 8.0
+      },
+      {
+        "B": 2,
+        "log2B": 1.0,
+        "p_accept_mc": 0.008,
+        "sec_bits_mc": 6.965784284662087,
+        "p_accept_analytic": 0.0077972412109375,
+        "sec_bits_analytic": 7.002820519062379
+      },
+      {
+        "B": 4,
+        "log2B": 2.0,
+        "p_accept_mc": 0.01475,
+        "sec_bits_mc": 6.083141235300245,
+        "p_accept_analytic": 0.015533685451373458,
+        "sec_bits_analytic": 6.00845603219191
+      },
+      {
+        "B": 16,
+        "log2B": 4.0,
+        "p_accept_mc": 0.064,
+        "sec_bits_mc": 3.965784284662087,
+        "p_accept_analytic": 0.06070190410618359,
+        "sec_bits_analytic": 4.042114417915463
+      },
+      {
+        "B": 64,
+        "log2B": 6.0,
+        "p_accept_mc": 0.2285,
+        "sec_bits_mc": 2.129733929604017,
+        "p_accept_analytic": 0.22158039064455715,
+        "sec_bits_analytic": 2.174097883047326
+      },
+      {
+        "B": 256,
+        "log2B": 8.0,
+        "p_accept_mc": 0.6355,
+        "sec_bits_mc": 0.6540359696571283,
+        "p_accept_analytic": 0.6328402451084638,
+        "sec_bits_analytic": 0.6600867448045803
+      },
+      {
+        "B": 1024,
+        "log2B": 10.0,
+        "p_accept_mc": 0.9795,
+        "sec_bits_mc": 0.029882602394500034,
+        "p_accept_analytic": 0.9818272653594924,
+        "sec_bits_analytic": 0.02645886396182078
+      },
+      {
+        "B": 4096,
+        "log2B": 12.0,
+        "p_accept_mc": 1.0,
+        "sec_bits_mc": -0.0,
+        "p_accept_analytic": 0.9999998909360707,
+        "sec_bits_analytic": 1.573459985677973e-07
+      },
+      {
+        "B": 16384,
+        "log2B": 14.0,
+        "p_accept_mc": 1.0,
+        "sec_bits_mc": -0.0,
+        "p_accept_analytic": 1.0,
+        "sec_bits_analytic": -0.0
+      }
+    ],
+    "barrier_slope_bits_per_log2B": 0.9191377904733937
+  },
+  "exp2_selfaverage": {
+    "n": 1024,
+    "weight": 64,
+    "subgroup_order_s": 64,
+    "samples": 400,
+    "t": 8,
+    "generic_final_agreement": {
+      "E": 0.6637500001075,
+      "Var": 0.10881093735729376,
+      "R_selfavg": 0.24698096504875053,
+      "max": 1.0,
+      "max_over_mean": 1.5065913368558064,
+      "p95": 1.0
+    },
+    "condensate_final_agreement": {
+      "E": 0.3862500002275,
+      "Var": 0.04393593732425625,
+      "R_selfavg": 0.29449838035211195,
+      "max": 0.5,
+      "max_over_mean": 1.2944983811145674,
+      "p95": 0.5
+    },
+    "note": "R_selfavg = Var/E^2 of surviving relative agreement across the far-word ensemble. Small R = fluid (worst word ~ typical). Theta(1) R or large max_over_mean = glass (a worst-case word the grinder can commit to)."
+  },
+  "exp2b_nsweep": {
+    "density": 16,
+    "samples": 400,
+    "rows": [
+      {
+        "n": 64,
+        "weight": 4,
+        "generic_R": 0.26200274301681653,
+        "condensate_R": 0.9138755910899471,
+        "generic_max_over_mean": 1.4814814812071329,
+        "condensate_max_over_mean": 1.9138755945880355
+      },
+      {
+        "n": 128,
+        "weight": 8,
+        "generic_R": 0.2578438573202113,
+        "condensate_R": 0.9138755910899471,
+        "generic_max_over_mean": 1.5037593982305386,
+        "condensate_max_over_mean": 1.9138755945880355
+      },
+      {
+        "n": 256,
+        "weight": 16,
+        "generic_R": 0.280867234413314,
+        "condensate_R": 1.0512820426561467,
+        "generic_max_over_mean": 1.5564202331481172,
+        "condensate_max_over_mean": 2.051282046969099
+      },
+      {
+        "n": 512,
+        "weight": 32,
+        "generic_R": 0.24698096504875053,
+        "condensate_R": 0.5873015835726882,
+        "generic_max_over_mean": 1.5065913368558064,
+        "condensate_max_over_mean": 1.5873015854371377
+      },
+      {
+        "n": 1024,
+        "weight": 64,
+        "generic_R": 0.24698096504875053,
+        "condensate_R": 0.29449838035211195,
+        "generic_max_over_mean": 1.5065913368558064,
+        "condensate_max_over_mean": 1.2944983811145674
+      }
+    ]
+  }
+}
