@@ -71,3 +71,42 @@ The user's target vision, answered honestly in both registers:
 - WHERE THE TWO MEET: the Freivalds bridge — the algebraic crystal spot-checking the
   optical one with random probes — is the one place the physical dream and the exact
   machine touch. The paper builds the exact one; the outlook names its physical shadow.
+
+## Placement (dialogue): photorefractive holographic processors in the modular machine
+
+WHAT THEY ACTUALLY COMPUTE [real, Psaltis-era + modern]:
+1. Vector-matrix multiply: angularly-multiplexed volume gratings store a weight matrix;
+   an input beam diffracts into the weighted superposition — analog matmul in one pass.
+2. Correlation / matched filtering (VanderLugt, joint-transform correlators): shine an
+   image, get correlation peaks against stored templates — pattern recognition.
+3. Associative recall: partial/noisy input retrieves the closest stored pattern
+   (phase-conjugate resonators; Hopfield-in-light) — content-addressable memory.
+4. Novelty filtering (four-wave mixing): output = what CHANGED vs the stored steady state.
+5. Reconfigurable interconnects: holographic gratings as rewritable optical wiring.
+6. Adaptive weights: the crystal LEARNS by exposure (photorefractive plasticity).
+
+WHICH MODULES OF OUR MACHINE THEY ARE (modular, different crystals per component):
+- The ANALOG LINEAR-ALGEBRA ACCELERATOR (weight-glass slot): #1 — the MLP/matmul module,
+  approximate, behind the Freivalds spot-check boundary.
+- The APPROXIMATE ASSOCIATIVE MEMORY / CAM module: #2-3 — this is their TRUEST slot: the
+  glass-processor row ("glasses remember approximately"), the physical proto-LLM.
+- The CHANGE DETECTOR (interrupt/profiler row): #4.
+- The REWRITABLE ROUTING module (MOVE row): #5.
+- The MESOPHASE/adaptive-weights slot (attention-adjacent): #6.
+- NOT the certify (needs exact F_p), NOT the exact store (destructive read, volatility —
+  memory workflow verdict), NOT the clock.
+
+THE SELECTION-RULE PAYOFF [grounded, Neumann earning its keep]: the photorefractive
+effect REQUIRES a linear electro-optic coefficient => NON-centrosymmetric host (LiNbO3,
+BSO — all acentric). So light-writable memory is FORBIDDEN to the centrosymmetric
+protect-class and mandatory to the responsive branch: the same symmetry split that
+protects our certify-class crystals makes them unwritable-by-light, and vice versa.
+Protection and light-writability are mutually exclusive BY SYMMETRY — a crystal cannot
+both be odd-dead (inert, certification-grade) and photorefractive (responsive,
+memory-grade). The modular machine's "different crystals for different components" is
+therefore not a preference but a selection rule.
+
+STRUCTURE NOTE: the photorefractive is a CRYSTAL HOST carrying GLASS CONTENT — the
+hologram is a written quasi-random index modulation inside an ordered acentric lattice
+(same host/content pattern as NV-diamond: ordered host, information-bearing defect
+content). Ordered container, disordered payload.
