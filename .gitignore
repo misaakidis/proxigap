@@ -1,3 +1,4 @@
 /.lake
 *.sage.py
 __pycache__/
+rust/target/
