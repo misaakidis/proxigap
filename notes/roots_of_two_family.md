@@ -54,3 +54,43 @@ DSP), radix-2 recursion (computation). The wavelet identity (#1) is the most val
 un-logged one. The doubling-map conjugacy (#5) is the prettiest honest analogy. Everything
 "period-doubling" is a known pun. The paper can state #1-#4 as fact; #5-#8 as tagged
 analogy; #9-#10 stay out.
+
+## Round 2 (dialogue): further entries
+
+11. THE x^2 DICHOTOMY: FOLD vs FROBENIUS [EXACT, instructive]. In odd characteristic,
+    x->x^2 is 2-to-1 — the fold. In characteristic 2, the SAME formula is the Frobenius
+    automorphism — bijective, additive-linear, a SYMMETRY. One map, two worlds: the
+    multiplicative/additive (G2) dichotomy read off a single formula. Our branch uses x^2
+    as an operation; the binary branch IS x^2 as a symmetry.
+12. SQUARES, THE QUADRATIC CHARACTER, RECIPROCITY [EXACT-adjacent]. The fold's image =
+    the squares; membership is tested by the order-2 (quadratic) character; quadratic
+    reciprocity is the law of that character — number theory's primordial "two". Our
+    2-power tower is the 2-part of the cyclotomic edifice that generalizes it. Centrosymmetry
+    (+/-1) = the parity/order-2 character = the same two.
+13. FERMAT'S TWO SQUARES = SMOOTHNESS AT k=2 [EXACT, lovely]. mu_4 subset F_p iff
+    p == 1 mod 4 iff p = a^2 + b^2 (splits in Z[i]). Our admissibility ladder v_2(p-1) >= k
+    has Fermat's Christmas theorem as its first nontrivial rung; each further k = splitting
+    one level higher in the 2-cyclotomic tower.
+14. THE NYQUIST TWO = THE MELTING-CURVE TWO [EXACT; + one OPEN question]. 2w syndromes for
+    w unknowns (Prony/Nyquist pairing: each spike needs two measurements). The melting
+    curve's factor 2 IS the sampling theorem's 2. OPEN: is the opacity price ~2 (cost of
+    linearity, Ancheta) the SAME two — and is the v=1 law's half-threshold (route 2->1)
+    precisely "beating Nyquist with structure"? Candidate one-line lemma; verify before use.
+15. THE TWO TWO-SYSTEMS AND THE BOOLEAN TAX [structural, sharp]. Multiplicative two:
+    mu_{2^k} torsion (our crystal). Additive two: base-2 positional digits (bits). The
+    machine's expensive bit-decomposition is TRANSLATION BETWEEN THE TWO GREAT TWO-SYSTEMS
+    — same "2", inc
+
+## More (round 2, fast) — tagged
+EXACT: binary/base-2 (butterfly network = hypercube {0,1}^k, bit-reversal); tensor powers
+(C^2)^{⊗k} = k qubits (mu_{2^k} = k-qubit basis; fold = partial trace); dyadic tree / 2-adic
+boundary (Merkle IS this tree); paperfolding/dragon-curve + Thue-Morse (2-automatic; fold a
+strip = literal decimation).
+GROUNDED: binary search/bisection; AGM (Gauss, pair-and-fold, quadratic conv.); EC point
+doubling [2]P (ECFFT); square-and-multiply exponent ladder; dyadic mesh refinement.
+SQRT(2) VEIN: Pythagorean incommensurability [weak, open]; A4/ISO-216 paper (sqrt2 = the
+fold-invariant rectangle — the one real sqrt2+fold meeting); silver ratio/Pell [numerology].
+PUNS OUT: "root" homonym (Merkle root vs root of unity); Cayley-Dickson doubling
+(R->C->H->O dims 1,2,4,8 — shares only "dimension doubling").
+PICKS for paper: hypercube/bit-reversal identity + tensor-power/k-qubit identity (both
+EXACT); paperfolding as epigraph. (Round-1 gem: wavelets/MRA.)
