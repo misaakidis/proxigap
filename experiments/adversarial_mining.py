@@ -118,18 +118,39 @@ def v2p1(p):
     return v
 
 # ------------------------------------------------------------------ mine
+def order32_root(p):
+    """least h of multiplicative order 32 mod p (p = 1 mod 32)."""
+    from sympy import primitive_root
+    g = primitive_root(p)
+    return pow(g, (p - 1) // N, p)
+
+def is_genuine_defect(pos, neg, p):
+    """True iff f_D is a GENUINE window-w=4 collision mod p: f_D(h^j)=0 mod p for
+    j=1..4 (the FULL window, incl. even freqs 2,4 which Res(Phi_32,.) does NOT see).
+    v_p=2 monoprime is necessary (odd freqs {1,3}); this adds the even-freq check."""
+    if p % N != 1:
+        return False
+    h = order32_root(p)
+    Hpow = [pow(h, e, p) for e in range(N)]
+    for j in range(1, 5):
+        s = 0
+        for e in pos: s = (s + pow(Hpow[e % N], j, p))
+        for e in neg: s = (s - pow(Hpow[e % N], j, p))
+        if s % p != 0:
+            return False
+    return True
+
 def mine(kmin, kmax, samples):
     random.seed(20260722)
     t0 = time.time()
-    # per prime: which k's produced it, count of monoprime configs, best example
+    # per prime: which k's, config count, example N, v_p seen, genuine-defect flag
     prime_hits = defaultdict(lambda: {"ks": set(), "n_configs": 0, "example_N": None,
-                                       "min_vp": None})
+                                      "vps": set(), "genuine": False, "vp2_configs": 0})
     per_k = {}
     for k in range(kmin, kmax + 1):
-        kc = Counter()  # class counts this k
-        distinct_here = set()
-        seen_fd = set()
-        tries = 0; done = 0
+        kc = Counter(); vpc = Counter()
+        distinct_here = set(); genuine_here = set()
+        seen_fd = set(); tries = 0; done = 0
         elts = list(range(N))
         while done < samples and tries < samples * 6:
             tries += 1
@@ -143,18 +164,25 @@ def mine(kmin, kmax, samples):
             kind, p, vp, v2 = classify(Nv)
             kc[kind] += 1
             if kind == "monoprime":
+                vpc[vp] += 1
                 distinct_here.add(p)
                 h = prime_hits[p]
-                h["ks"].add(k); h["n_configs"] += 1
-                if h["example_N"] is None:
-                    h["example_N"] = Nv
-                h["min_vp"] = vp if h["min_vp"] is None else min(h["min_vp"], vp)
+                h["ks"].add(k); h["n_configs"] += 1; h["vps"].add(vp)
+                if h["example_N"] is None: h["example_N"] = Nv
+                # genuine defect requires v_p = ceil(w/2)=2 AND full-window collision
+                if vp == 2:
+                    h["vp2_configs"] += 1
+                    if not h["genuine"] and is_genuine_defect(pos, neg, p):
+                        h["genuine"] = True; genuine_here.add(p)
+                    elif h["genuine"]:
+                        genuine_here.add(p)
         per_k[k] = {"sampled": done, "class_counts": dict(kc),
+                    "vp_hist_monoprime": {str(v): c for v, c in sorted(vpc.items())},
                     "distinct_monoprimes": len(distinct_here),
-                    "monoprime_rate": round(kc["monoprime"] / max(done, 1), 5)}
-        print(f"  k={k}: sampled={done} classes={dict(kc)} "
-              f"distinct_monoprimes={len(distinct_here)} [{round(time.time()-t0)}s]",
-              flush=True)
+                    "distinct_genuine_defects": len(genuine_here)}
+        print(f"  k={k}: sampled={done} mono={kc['monoprime']} vp_hist={dict(vpc)} "
+              f"distinct_mono={len(distinct_here)} GENUINE_defects={len(genuine_here)} "
+              f"[{round(time.time()-t0)}s]", flush=True)
     # summarize primes: bit-band histogram, split (=1 mod 32) filter, disguise
     band = Counter(); split_band = Counter()
     disguise_candidates = []
