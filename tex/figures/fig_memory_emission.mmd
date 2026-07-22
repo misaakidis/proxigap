@@ -1,0 +1,62 @@
+%% Signal path: the KV-cache memory crystal emitting into the static weight glass.
+%% The cache is kept ELECTRONICALLY (no optical crystal is fast-append +
+%% nondestructive-read + GB-scale-growing at once). It is DISPLAYED into the weight
+%% plane each token via an SLM (Path A). Path B (all-optical holographic readout)
+%% is drawn but rejected for the per-token cache (intensity-limited ms write +
+%% erasing readout) -- correct only for static write-once weights.
+%% Edge classes:
+%%   solid  ( --> )  = optical / data signal path
+%%   dashed ( -.-> ) = electronic feedback / control / certification
+%% RED = the real bottleneck (emitter space-bandwidth-time + electronic loop),
+%% NOT the ns optical transit through the glass.
+flowchart TB
+  START([token step])
+  OUT([next-token logits])
+
+  subgraph MEM["Memory crystal (ELECTRONIC · acentric addressable class)"]
+    KV["KV-CACHE — SRAM/HBM\nsupersolid-like Diamantane (sparse condensate:\nrigid past + O(log n) frictionless append)\nglass (dense gas: O(1)-write / O(n)-read)\ngrows with context; GQA Llama-70B 32K ~= 10-11 GB"]
+    COMMIT["Commitment\nsparse: homomorphic accumulator (no re-encode)\ndense: plain Merkle (O(log n) hash recompute) + STARK"]
+  end
+
+  subgraph EMIT["Emitter — Path A (E/O, the winner)"]
+    LASER["COHERENT LASER\nsingle-frequency, collimated, spatial+temporal coherence"]
+    SLM["INPUT / SLM PLANE — imprint stored K/V or Q as phase/amplitude\nLCoS ~60 Hz (16.7 ms, multi-ms LC settle) | DMD 32 kHz binary\nMQW SEED GHz (small) | TFLN MZM ~100 GHz (serial, VpiL~2.3 V-cm)"]
+  end
+
+  subgraph OPTIC["Static weight crystal · 4f VanderLugt correlator (ns transit; ps only on-chip)"]
+    L1["FOURIER LENS f\nfree 2-D optical FT"]
+    WGLASS["WEIGHT PLANE @ f — STATIC odd-dead fused-silica weight glass\nmatched filter, multiplies in Fourier domain (MLP = glass-static)\n[MZI mesh substitutes on-chip]"]
+    L2["FOURIER LENS f\ninverse FT"]
+    DET["DETECTOR / OUTPUT PLANE @ f\nphotodetector array (input->output = 4f)"]
+  end
+
+  subgraph FB["Sample + feedback (the loop FLOOR)"]
+    NL["NONLINEARITY + SOFTMAX / SAMPLE"]
+    FREI["Freivalds random-probe check\nshine random r, verify A(Br)=Cr -- tolerance only"]
+  end
+
+  PATHB["PATH B (REJECTED for cache): photorefractive sillenite Bi12SiO20\nK stored as volume index grating; Q Bragg-diffracts;\nfield amplitude ~ Q.K, intensity ~ |Q.K|^2 (sign needs homodyne).\nFAILS: intensity-limited ms write vs ~1 ms/token + erasing readout.\nCorrect only for STATIC write-once weights."]
+
+  START -.-> KV
+  KV -->|read stored K/V or Q vector| LASER
+  LASER --> SLM
+  SLM --> L1
+  L1 --> WGLASS
+  WGLASS --> L2
+  L2 --> DET
+  DET --> NL
+  DET -.-> FREI
+  NL -.->|append new token's K/V| KV
+  KV <-.-> COMMIT
+  NL -.-> OUT
+
+  KV -. "static-weight regime only" .-> PATHB
+  PATHB -. "not per-token" .-> WGLASS
+
+  %% ---- the emitter + electronic loop are the bottleneck (red), not the glass ----
+  classDef bottleneck fill:#3a0d0d,stroke:#ff5a5a,stroke-width:4px,color:#ffe5e5;
+  classDef fast fill:#0d2a1a,stroke:#3ad17a,stroke-width:2px,color:#e5fff0;
+  classDef rejected fill:#2a1440,stroke:#c47bff,stroke-width:2px,stroke-dasharray:6 4,color:#f4e9ff;
+  class SLM,NL,KV bottleneck;
+  class L1,WGLASS,L2,DET fast;
+  class PATHB rejected;
