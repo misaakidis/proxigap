@@ -420,3 +420,18 @@ imported standard terms). Stamp discipline per glass_reading §3 carried. Extern
 ledger: see the terminology agent's verification pass (condensate/two-fluid, defect, melting curve,
 quenched/annealed, self-averaging, glass = non-self-averaging, systematic absences — all
 [VERIFIED at source] or [STANDARD, textbook]).
+
+## Amendment 5 (2026-07-22) — the two artifacts, user-named
+
+- **Diamantane** [USER-SET]: the information-theoretically optimal compressor of §9.1
+  (M ↦ E_w(M) + condensate index). Supersedes all orchestrator candidates ("crystal
+  compressor", "condensate coder"). Chemistry reading is apt and may be stated once:
+  a diamondoid is a finite, self-contained fragment of the diamond lattice — a molecule
+  carrying the crystal's geometry.
+- **Crystalline** [USER-SET, spelling fixed]: the STARK/prover of §9.2.
+- Canonical relation sentence (paper-ready): *Crystalline is Diamantane iterated along the
+  canonical renormalization flow (G4), together with challenges and commitment.* The shared
+  guarantee is read twice: statically it is losslessness (Diamantane), interactively it is
+  soundness (Crystalline); both meet arithmetic self-averaging (§8) at their optimum.
+- Presentation order per fundamentals-first ruling: §9.1 Diamantane (primitive) before
+  §9.2 Crystalline (composition).

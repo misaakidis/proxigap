@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" font-family="Helvetica,Arial,sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444"/>
+    </marker>
+  </defs>
+  <rect width="960" height="600" fill="#fafaf7"/>
+  <text x="480" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#1a1a2e">The two artifacts of the information crystal</text>
+
+  <!-- ============ PANEL A: DIAMANTANE ============ -->
+  <rect x="30" y="60" width="430" height="330" rx="10" fill="#ffffff" stroke="#b8b2a7"/>
+  <text x="245" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#0f4c5c">§9.1&#160;&#160;DIAMANTANE&#160;—&#160;the compressor</text>
+  <text x="245" y="106" text-anchor="middle" font-size="11.5" font-style="italic" fill="#666">a finite fragment carrying the lattice's structure</text>
+
+  <!-- crystal source: circle with lattice points, some filled (the subset M) -->
+  <circle cx="130" cy="215" r="62" fill="none" stroke="#8a8577" stroke-width="1.2"/>
+  <g fill="#c9c3b6">
+    <circle cx="192" cy="215" r="4"/><circle cx="187.3" cy="238.7" r="4"/><circle cx="173.8" cy="258.8" r="4"/>
+    <circle cx="153.7" cy="272.3" r="4"/><circle cx="106.3" cy="272.3" r="4"/><circle cx="86.2" cy="258.8" r="4"/>
+    <circle cx="72.7" cy="238.7" r="4"/><circle cx="68" cy="215" r="4"/><circle cx="86.2" cy="171.2" r="4"/>
+    <circle cx="130" cy="153" r="4"/><circle cx="173.8" cy="171.2" r="4"/>
+  </g>
+  <g fill="#0f4c5c">
+    <circle cx="130" cy="277" r="5"/><circle cx="72.7" cy="191.3" r="5"/><circle cx="106.3" cy="157.7" r="5"/>
+    <circle cx="153.7" cy="157.7" r="5"/><circle cx="187.3" cy="191.3" r="5"/>
+  </g>
+  <text x="130" y="310" text-anchor="middle" font-size="11.5" fill="#444">M ⊂ μ_n&#160;&#160;(nH(μ) bits)</text>
+
+  <!-- arrow to syndrome -->
+  <line x1="205" y1="215" x2="268" y2="215" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="236" y="204" text-anchor="middle" font-size="11" fill="#444">E_w&#160;(FFT)</text>
+
+  <!-- the diamondoid output: two fused hexagon cages -->
+  <g stroke="#0f4c5c" stroke-width="1.8" fill="#dff0f3">
+    <polygon points="316,196 340,182 364,196 364,224 340,238 316,224"/>
+    <polygon points="364,196 388,182 412,196 412,224 388,238 364,224"/>
+  </g>
+  <g fill="#0f4c5c">
+    <circle cx="316" cy="196" r="3"/><circle cx="340" cy="182" r="3"/><circle cx="364" cy="196" r="3"/>
+    <circle cx="388" cy="182" r="3"/><circle cx="412" cy="196" r="3"/><circle cx="412" cy="224" r="3"/>
+    <circle cx="388" cy="238" r="3"/><circle cx="364" cy="224" r="3"/><circle cx="340" cy="238" r="3"/><circle cx="316" cy="224" r="3"/>
+  </g>
+  <text x="364" y="258" text-anchor="middle" font-size="11.5" fill="#0f4c5c">syndrome + condensate index</text>
+  <text x="364" y="273" text-anchor="middle" font-size="11.5" fill="#0f4c5c">γn·log₂p + O(1) bits</text>
+
+  <!-- decompression arrow back -->
+  <path d="M 340 245 Q 240 300 175 282" fill="none" stroke="#8a8577" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arr)"/>
+  <text x="262" y="305" text-anchor="middle" font-size="10.5" fill="#8a8577">decompression (unique above the melting curve)</text>
+
+  <!-- guarantees -->
+  <text x="48" y="342" font-size="11.5" fill="#333">lossless above the melting curve — <tspan font-weight="bold">[THM 4.3]</tspan></text>
+  <text x="48" y="360" font-size="11.5" fill="#333">overhead ratio ≈ log n / 2H — the opacity price <tspan font-weight="bold">[THM]</tspan></text>
+  <text x="48" y="378" font-size="11.5" fill="#333">Shannon-optimal (ratio → 1) <tspan font-weight="bold">⟺ §8 self-averaging</tspan></text>
+
+  <!-- ============ PANEL B: CRYSTALLINE ============ -->
+  <rect x="500" y="60" width="430" height="330" rx="10" fill="#ffffff" stroke="#b8b2a7"/>
+  <text x="715" y="88" text-anchor="middle" font-size="17" font-weight="bold" fill="#7a1f3d">§9.2&#160;&#160;CRYSTALLINE&#160;—&#160;the prover</text>
+  <text x="715" y="106" text-anchor="middle" font-size="11.5" font-style="italic" fill="#666">the compressor iterated along the canonical flow, plus interaction</text>
+
+  <!-- the RG tower: circles shrinking, each with a small diamantane box and challenge -->
+  <circle cx="590" cy="185" r="48" fill="none" stroke="#8a8577" stroke-width="1.2"/>
+  <text x="590" y="189" text-anchor="middle" font-size="11" fill="#444">μ_n</text>
+  <circle cx="712" cy="205" r="34" fill="none" stroke="#8a8577" stroke-width="1.2"/>
+  <text x="712" y="209" text-anchor="middle" font-size="11" fill="#444">μ_{n/2}</text>
+  <circle cx="806" cy="222" r="23" fill="none" stroke="#8a8577" stroke-width="1.2"/>
+  <text x="806" y="226" text-anchor="middle" font-size="10" fill="#444">μ_{n/4}</text>
+  <circle cx="874" cy="234" r="14" fill="none" stroke="#8a8577" stroke-width="1.2"/>
+  <text x="874" y="238" text-anchor="middle" font-size="9" fill="#444">…</text>
+
+  <line x1="638" y1="190" x2="676" y2="200" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="746" y1="211" x2="781" y2="218" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="829" y1="227" x2="858" y2="231" stroke="#444" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- fold labels with challenges -->
+  <text x="657" y="182" text-anchor="middle" font-size="10.5" fill="#7a1f3d">fold(γ₁)</text>
+  <text x="763" y="202" text-anchor="middle" font-size="10.5" fill="#7a1f3d">fold(γ₂)</text>
+  <text x="843" y="217" text-anchor="middle" font-size="10.5" fill="#7a1f3d">fold(γ₃)</text>
+
+  <!-- diamantane mini-cages under each fold -->
+  <g stroke="#0f4c5c" stroke-width="1.2" fill="#dff0f3">
+    <polygon points="643,252 653,246 663,252 663,264 653,270 643,264"/>
+    <polygon points="663,252 673,246 683,252 683,264 673,270 663,264"/>
+    <polygon points="749,266 759,260 769,266 769,278 759,284 749,278"/>
+    <polygon points="769,266 779,260 789,266 789,278 779,284 769,278"/>
+  </g>
+  <text x="716" y="300" text-anchor="middle" font-size="10.5" fill="#0f4c5c">a Diamantane emitted per rung (the committed layers)</text>
+
+  <!-- soundness lines -->
+  <text x="518" y="330" font-size="11.5" fill="#333">bad list = the folding fibres, classified — <tspan font-weight="bold">[THM 3.1 + L 3.2]</tspan></text>
+  <text x="518" y="348" font-size="11.5" fill="#333">gaps beyond Johnson, fold sector — <tspan font-weight="bold">[THM 6.4]</tspan>, chain <tspan font-weight="bold">[P 6.1]</tspan></text>
+  <text x="518" y="366" font-size="11.5" fill="#333">every soundness line cites a theorem or <tspan font-weight="bold">§8</tspan> — the anti-drift rule</text>
+
+  <!-- ============ RELATION BAND ============ -->
+  <rect x="30" y="410" width="900" height="160" rx="10" fill="#f2efe8" stroke="#b8b2a7"/>
+  <text x="480" y="438" text-anchor="middle" font-size="14.5" font-weight="bold" fill="#1a1a2e">How they are related</text>
+  <text x="480" y="464" text-anchor="middle" font-size="12.5" fill="#333">Crystalline&#160;=&#160;Diamantane iterated along the canonical RG flow (G4), plus challenges and commitment.</text>
+  <text x="480" y="486" text-anchor="middle" font-size="12.5" fill="#333">One guarantee, read twice:&#160;&#160;“nothing hides in the fibres”&#160;—&#160;statically it is losslessness (Diamantane), interactively it is soundness (Crystalline).</text>
+  <text x="480" y="508" text-anchor="middle" font-size="12.5" fill="#333">Both cite the same five theorems; both meet the same conjecture at their optimum:</text>
+  <text x="480" y="532" text-anchor="middle" font-size="13" font-weight="bold" fill="#7a1f3d">Diamantane Shannon-optimal&#160;&#160;⟺&#160;&#160;arithmetic self-averaging (§8)&#160;&#160;⟺&#160;&#160;Crystalline sound at capacity radii</text>
+  <text x="480" y="556" text-anchor="middle" font-size="11" font-style="italic" fill="#666">diamondoid: a finite, self-contained fragment of the diamond lattice — a molecule carrying the crystal’s geometry</text>
+</svg>
