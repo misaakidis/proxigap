@@ -146,3 +146,48 @@ HOW WE THEORIZE THEM (the load-bearing point):
 One line: in RAM terms the crystallic machine is an F_p-RAM plus a commit-certify-verify
 triad on its materialized trace; we theorize the RAM half with Real-RAM/arithmetization
 (standard) and the triad with information-crystal soundness (ours).
+
+## What operations are better on the field (the crystallic computer's natural workload)
+*The cost metric is CONSTRAINT COUNT / polynomial DEGREE, not FLOPs or boolean gates. An
+op is cheap iff it is low-degree algebra over F_p; expensive iff it needs bit-decomposition
+(leaving the field for bits). Established AO-vs-boolean knowledge; grounded.*
+
+CHEAP (field-native, few/low-degree constraints) — RUN THESE ON THE CRYSTAL:
+- Field arithmetic: add, multiply, dot products, MATRIX MULTIPLY, linear algebra (a
+  multiply is ONE constraint). Matmul-heavy workloads are the sweet spot.
+- Polynomial evaluation and the NTT/FFT (the butterfly is the primitive op) — native.
+- Anything expressible as LOW-DEGREE polynomial relations (the whole point of AIR).
+- Field-DESIGNED hashes (Poseidon, Rescue) — cheap by construction (why they exist).
+- Reed-Solomon / linear codes / syndrome (E_w) computation — native (Diamantane).
+- Elliptic-curve ops over a matched field, sum-check, polynomial IOPs, Merkle over AO
+  hashes — moderate-to-cheap.
+
+EXPENSIVE (need bit-decomposition / foreign structure — the TAX) — AVOID OR ISOLATE:
+- BIT operations: XOR, AND, shifts, bitwise logic — each bit is a constraint (x^2=x); a
+  field element must be range-decomposed first. This is THE tax.
+- COMPARISONS / inequalities (<, >), integer division, floor, non-field modulus — all need
+  range checks (bit decomposition). A comparison is not free here.
+- BIT-ORIENTED hashes/ciphers: SHA-256, Keccak, AES (GF(2^8)) — bit-heavy, expensive
+  (exactly why AO hashes were invented; the boolean "passivation" is paid once at the skin).
+- FOREIGN-FIELD arithmetic: computing over a DIFFERENT modulus than the native one
+  (e.g. secp256k1 inside BabyBear) — very expensive (the grain-boundary tax, staircase).
+- Floating point, string processing, boolean-heavy branching — expensive.
+
+THE PROGRAMMER'S RULE: express computation in ALGEBRA, not BITS. The crystallic computer
+rewards low-degree algebraic thinking and punishes bit-level thinking. Stay in-chemistry
+(crystalware_v2); pay the boolean tax only once, at the surface.
+
+TIES TO THE THEORY:
+- This IS the recrystallization criterion (recrystallization_pilot): an op is cheap iff it
+  was "secretly a crystal" (low-degree, character-structured). Fourier/algebraic = native;
+  bit-twiddling = glass, must be vitrified and paid for.
+- The certify asymmetry: expensive ops cost only ONCE at prove time; verify stays cheap. So
+  the calculus is (a) is the op naturally algebraic? and (b) is it verified often enough to
+  amortize the one-time proving cost?
+- Deployment reading: AO primitives (Poseidon-class), FFT-based DSP, verifiable linear
+  algebra / matmul (ML inference minus its nonlinearities), EC-signature verification, and
+  proof recursion are the crystallic computer's home turf; general-purpose bit-heavy code
+  is where it pays the most and where a boolean CPU still wins on raw compute.
+
+One line: run ALGEBRA on the crystal (multiply, FFT, low-degree, field-native hashing);
+keep BITS (xor, compare, foreign fields, SHA) off it or isolated to a paid-once surface.
