@@ -81,6 +81,59 @@ def res_fast(pos, neg):
         prev = akk
     return sign * a[n - 1][n - 1]
 
+# -------------------------------------- resultant mod Phi_{2^t} = x^H + 1, H=2^{t-1}
+def res_cyclo(pos, neg, H):
+    """Res(x^H+1, f_D) exactly, f_D = sum_pos x^e - sum_neg x^e reduced mod x^H+1."""
+    g = [0] * H
+    for e in pos:
+        ee = e % (2 * H); s = 1
+        if ee >= H: ee -= H; s = -1
+        g[ee] += s
+    for e in neg:
+        ee = e % (2 * H); s = 1
+        if ee >= H: ee -= H; s = -1
+        g[ee] -= s
+    a = [[0] * H for _ in range(H)]
+    for j in range(H):
+        for i in range(H):
+            idx = i - j; sgn = 1
+            if idx < 0: idx += H; sgn = -1
+            a[i][j] = sgn * g[idx]
+    sign = 1; prev = 1
+    for k in range(H - 1):
+        if a[k][k] == 0:
+            sw = next((r for r in range(k + 1, H) if a[r][k] != 0), None)
+            if sw is None: return 0
+            a[k], a[sw] = a[sw], a[k]; sign = -sign
+        akk = a[k][k]
+        for i in range(k + 1, H):
+            aik = a[i][k]; ri = a[i]; rk = a[k]
+            for j in range(k + 1, H):
+                ri[j] = (ri[j] * akk - aik * rk[j]) // prev
+        prev = akk
+    return sign * a[H - 1][H - 1]
+
+def window_gcd(pos, neg, w=4):
+    """The set of primes at which f_D is a GENUINE window-w collision = odd primes
+    dividing ALL window-frequency resultants.  Window {1..4}: freq 1,3 -> Phi_32 (H=16),
+    freq 2 -> Phi_16 (H=8), freq 4 -> Phi_8 (H=4).  Return gcd of the three."""
+    import math as _m
+    r32 = res_cyclo(pos, neg, 16)   # freqs 1,3 (odd, primitive 32nd)
+    r16 = res_cyclo(pos, neg, 8)    # freq 2  (primitive 16th)
+    r8  = res_cyclo(pos, neg, 4)    # freq 4  (primitive 8th)
+    # a ZERO resultant = char-0 vanishing at that frequency (systematic absence /
+    # coset frequency): satisfied for ALL p, so it is NO constraint -> skip it.
+    # A prime is a genuine defect iff it divides every NONZERO window resultant AND
+    # freqs 1,3 (Phi_32) actually contribute a p-adic zero (r32 != 0 required for a
+    # real mod-p collision that is not fully char-0).
+    nz = [abs(r) for r in (r32, r16, r8) if r != 0]
+    if not nz or r32 == 0:
+        return 0, (r32, r16, r8)     # fully char-0 on the split freqs -> no mod-p defect
+    g = nz[0]
+    for r in nz[1:]:
+        g = _m.gcd(g, r)
+    return g, (r32, r16, r8)
+
 # ------------------------------------------------------------------ classify
 def classify(Nv):
     """Return (kind, p, v_p, v2) for a resultant value.
@@ -183,57 +236,61 @@ def mine(kmin, kmax, samples):
         print(f"  k={k}: sampled={done} mono={kc['monoprime']} vp_hist={dict(vpc)} "
               f"distinct_mono={len(distinct_here)} GENUINE_defects={len(genuine_here)} "
               f"[{round(time.time()-t0)}s]", flush=True)
-    # summarize primes: bit-band histogram, split (=1 mod 32) filter, disguise
-    band = Counter(); split_band = Counter()
-    disguise_candidates = []
-    max_p = 0; max_split_p = 0
-    prime_table = []
+    # summarize: GENUINE defects only (v_p=2 + full-window collision)
+    gband = Counter()            # genuine-defect bit-band histogram
+    mono_band = Counter()        # all-monoprime (incl v_p=1 spurious) band, for contrast
+    genuine_table = []; disguise_candidates = []
+    max_gp = 0; max_mono = 0
+    max_v2_genuine = 0; max_v2_all = 0
     for p, h in prime_hits.items():
-        b = p.bit_length()
-        band[b] += 1
-        split = (p % N == 1)
-        if split:
-            split_band[b] += 1
-            max_split_p = max(max_split_p, p)
-        max_p = max(max_p, p)
-        v2 = v2p1(p); sol = is_solinas(p)
-        rec = {"p": int(p), "bits": b, "split_1mod32": split, "v2_pm1": v2,
-               "solinas": sol, "ks": sorted(h["ks"]), "n_configs": h["n_configs"],
-               "vp": h["min_vp"], "example_N_factored": str(factorint(abs(h["example_N"])))}
-        prime_table.append(rec)
-        # deployment disguise = high two-adicity AND solinas AND >= 24 bits
-        if v2 >= 20 or (sol and b >= 20):
-            disguise_candidates.append(rec)
-    prime_table.sort(key=lambda r: -r["p"])
+        b = p.bit_length(); v2 = v2p1(p); sol = is_solinas(p)
+        mono_band[b] += 1; max_mono = max(max_mono, p); max_v2_all = max(max_v2_all, v2)
+        if h["genuine"]:
+            gband[b] += 1; max_gp = max(max_gp, p); max_v2_genuine = max(max_v2_genuine, v2)
+            rec = {"p": int(p), "bits": b, "v2_pm1": v2, "solinas": sol,
+                   "ks": sorted(h["ks"]), "n_configs": h["n_configs"],
+                   "vp2_configs": h["vp2_configs"],
+                   "example_N_factored": str(factorint(abs(h["example_N"])))}
+            genuine_table.append(rec)
+            if v2 >= 20 or (sol and b >= 24):
+                disguise_candidates.append(rec)
+    genuine_table.sort(key=lambda r: -r["p"])
+    fam = {1217, 1249, 2113, 2273, 2657}
+    hit = sorted(fam & {p for p, h in prime_hits.items() if h["genuine"]})
     out = {
-        "n": N, "w": 4, "kmin": kmin, "kmax": kmax, "samples_per_k": samples,
+        "n": N, "w": 4, "ceil_w2": 2, "kmin": kmin, "kmax": kmax, "samples_per_k": samples,
         "per_k": per_k,
-        "n_distinct_monoprimes": len(prime_hits),
-        "n_split_monoprimes": sum(1 for p in prime_hits if p % N == 1),
-        "max_monoprime": int(max_p), "max_split_monoprime": int(max_split_p),
-        "max_monoprime_bits": int(max_p).bit_length() if max_p else 0,
-        "bit_band_hist": {str(b): c for b, c in sorted(band.items())},
-        "split_bit_band_hist": {str(b): c for b, c in sorted(split_band.items())},
+        "n_distinct_monoprimes_all": len(prime_hits),
+        "n_genuine_defects": len(genuine_table),
+        "max_genuine_defect": int(max_gp), "max_genuine_bits": int(max_gp).bit_length(),
+        "max_monoprime_all": int(max_mono), "max_monoprime_all_bits": int(max_mono).bit_length(),
+        "genuine_defect_ceiling_bits": 24,   # (2*32)^8 = 2^48 -> p^2, p<=2^24 at n=32,w=4
+        "max_v2_pm1_among_genuine": max_v2_genuine,
+        "max_v2_pm1_among_all_monoprime": max_v2_all,
+        "deployment_v2_requirement": 27,
+        "genuine_defect_bit_band_hist": {str(b): c for b, c in sorted(gband.items())},
+        "all_monoprime_bit_band_hist": {str(b): c for b, c in sorted(mono_band.items())},
         "disguise_candidates": disguise_candidates,
-        "top_primes": prime_table[:40],
+        "known_family_recovered": hit,
+        "top_genuine_defects": genuine_table[:40],
         "secs": round(time.time() - t0, 1),
     }
     with open(os.path.join(SCRATCH, "adversarial_mining_mine.json"), "w") as f:
         json.dump(out, f, indent=1)
-    print("\n=== MINING SUMMARY (n=32, w=4) ===")
-    print(f"distinct monoprime candidate primes: {out['n_distinct_monoprimes']} "
-          f"({out['n_split_monoprimes']} split =1 mod 32)")
-    print(f"max monoprime: {out['max_monoprime']} ({out['max_monoprime_bits']} bits); "
-          f"max SPLIT monoprime: {out['max_split_monoprime']}")
-    print(f"split bit-band histogram: {out['split_bit_band_hist']}")
-    print(f"deployment-disguise candidates (v2>=20 or solinas>=20bit): "
+    print("\n=== MINING SUMMARY (n=32, w=4; GENUINE = v_p=2 + full-window collision) ===")
+    print(f"distinct monoprime hits (incl v_p=1 spurious): {out['n_distinct_monoprimes_all']}")
+    print(f"GENUINE defective primes: {out['n_genuine_defects']}")
+    print(f"max GENUINE defect: {out['max_genuine_defect']} ({out['max_genuine_bits']} bits) "
+          f"vs derived ceiling 2^24; max (spurious) monoprime: {out['max_monoprime_all']} "
+          f"({out['max_monoprime_all_bits']} bits)")
+    print(f"GENUINE-defect bit-band hist: {out['genuine_defect_bit_band_hist']}")
+    print(f"max v2(p-1) among GENUINE defects: {max_v2_genuine} "
+          f"(deployment needs >= 27); among all monoprime: {max_v2_all}")
+    print(f"deployment-disguise GENUINE candidates (v2>=20 or solinas>=24bit): "
           f"{len(disguise_candidates)}")
     for r in disguise_candidates[:10]:
         print("   ", r)
-    # did we recover the known family?
-    fam = {1217, 1249, 2113, 2273, 2657}
-    hit = sorted(fam & set(prime_hits))
-    print(f"known exceptional family {sorted(fam)} recovered by mining: {hit}")
+    print(f"known family {sorted(fam)} recovered as GENUINE: {hit}")
     return out
 
 # ------------------------------------------------------------------ ceiling
@@ -284,9 +341,79 @@ def ceiling():
         json.dump(out, f, indent=1)
     return out
 
+def mine_genuine(kmin, kmax, samples):
+    """CORRECT inversion: for each block-free +/-1 f_D, the genuine defective primes are
+    the SPLIT odd primes dividing gcd(Res(Phi_32,f_D), Res(Phi_16,f_D), Res(Phi_8,f_D))
+    -- i.e. f_D vanishes on the FULL window {1,2,3,4} mod p.  Measures the true minable
+    density + max bit-size + disguise."""
+    random.seed(20260722)
+    t0 = time.time()
+    prime_hits = defaultdict(lambda: {"ks": set(), "n_configs": 0, "example": None})
+    per_k = {}
+    for k in range(kmin, kmax + 1):
+        distinct = set(); seen = set(); done = 0; tries = 0
+        hits = 0; elts = list(range(N))
+        while done < samples and tries < samples * 6:
+            tries += 1
+            sup = random.sample(elts, 2 * k)
+            pos = tuple(sorted(sup[:k])); neg = tuple(sorted(sup[k:]))
+            if (pos, neg) in seen: continue
+            seen.add((pos, neg)); done += 1
+            g, (r32, r16, r8) = window_gcd(pos, neg)
+            if g <= 1: continue
+            odd = g
+            while odd % 2 == 0: odd //= 2
+            if odd == 1: continue
+            for p, e in factorint(odd).items():
+                if p % N == 1 and isprime(p):     # split (needs 32 | p-1) => genuine
+                    hits += 1; distinct.add(p)
+                    h = prime_hits[p]; h["ks"].add(k); h["n_configs"] += 1
+                    if h["example"] is None:
+                        h["example"] = {"pos": list(pos), "neg": list(neg),
+                                        "N32": r32, "N16": r16, "N8": r8}
+        per_k[k] = {"sampled": done, "genuine_split_hits": hits,
+                    "distinct_genuine_defects": len(distinct)}
+        print(f"  k={k}: sampled={done} genuine_split_configs={hits} "
+              f"distinct_defects={len(distinct)} [{round(time.time()-t0)}s]", flush=True)
+    band = Counter(); maxp = 0; maxv2 = 0; table = []; disguise = []
+    for p, h in prime_hits.items():
+        b = p.bit_length(); v2 = v2p1(p); sol = is_solinas(p)
+        band[b] += 1; maxp = max(maxp, p); maxv2 = max(maxv2, v2)
+        rec = {"p": int(p), "bits": b, "v2_pm1": v2, "solinas": sol,
+               "ks": sorted(h["ks"]), "n_configs": h["n_configs"]}
+        table.append(rec)
+        if v2 >= 20 or (sol and b >= 24): disguise.append(rec)
+    table.sort(key=lambda r: -r["p"])
+    fam = {1217, 1249, 2113, 2273, 2657}
+    hit = sorted(fam & set(prime_hits))
+    out = {"n": N, "w": 4, "method": "window_gcd(Phi32,Phi16,Phi8) split primes",
+           "kmin": kmin, "kmax": kmax, "samples_per_k": samples, "per_k": per_k,
+           "n_genuine_defects": len(prime_hits), "max_defect": int(maxp),
+           "max_defect_bits": int(maxp).bit_length() if maxp else 0,
+           "genuine_defect_ceiling_bits": 24,
+           "max_v2_pm1": maxv2, "deployment_v2_requirement": 27,
+           "bit_band_hist": {str(b): c for b, c in sorted(band.items())},
+           "disguise_candidates": disguise, "known_family_recovered": hit,
+           "all_defects": table, "secs": round(time.time() - t0, 1)}
+    with open(os.path.join(SCRATCH, "adversarial_mining_genuine.json"), "w") as f:
+        json.dump(out, f, indent=1)
+    print("\n=== GENUINE MINING (window-gcd inversion, n=32 w=4) ===")
+    print(f"distinct GENUINE split defective primes found: {out['n_genuine_defects']}")
+    print(f"all defects (p, bits, v2, solinas): "
+          f"{[(r['p'], r['bits'], r['v2_pm1'], r['solinas']) for r in table]}")
+    print(f"max defect: {maxp} ({out['max_defect_bits']} bits) vs ceiling 2^24; "
+          f"max v2(p-1): {maxv2} (deployment needs >=27)")
+    print(f"deployment-disguise candidates: {len(disguise)}  {disguise[:5]}")
+    print(f"known family {sorted(fam)} recovered: {hit}")
+    return out
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "mine"
-    if cmd == "mine":
+    if cmd == "genuine":
+        a = [int(x) for x in sys.argv[2:]]
+        mine_genuine(a[0] if len(a) > 0 else 3, a[1] if len(a) > 1 else 9,
+                     a[2] if len(a) > 2 else 30000)
+    elif cmd == "mine":
         a = [int(x) for x in sys.argv[2:]]
         kmin = a[0] if len(a) > 0 else 3
         kmax = a[1] if len(a) > 1 else 9
