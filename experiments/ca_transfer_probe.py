@@ -226,6 +226,42 @@ def make_lines(dom, k, m, p):
     fe = [(r[x] + r[(x + half) % n]) % p for x in range(n)]
     fo = [(r[x] - r[(x + half) % n]) % p for x in range(n)]
     lines["fri_fold"] = (fe, fo)
+
+    # --- near-code stress lines: f1,f2 = codeword + weight-w error, so p(L)>0 and
+    #     the close-list at each gamma is nontrivial (this is where MCA can fail) ---
+    def rand_codeword():
+        T = list(range(k))
+        vals = [random.randrange(p) for _ in range(n)]
+        return lagrange_all(dom, T, vals, p)
+
+    def plant_error(cw, supp):
+        v = list(cw)
+        for x in supp:
+            v[x] = (v[x] + random.randrange(1, p)) % p
+        return v
+
+    wgt = m - k + 1  # error weight just past unique-decoding coordination
+    u1, u2 = rand_codeword(), rand_codeword()
+    supp1 = random.sample(range(n), (n - m))
+    supp2 = random.sample(range(n), (n - m))
+    lines["nearcode_rand"] = (plant_error(u1, supp1), plant_error(u2, supp2))
+
+    # adversarial condensate line: errors planted on mu_{d0}-coset structure (antipodal),
+    # the SAME structure the norm-per-rung THM classifies -> the worst case if any
+    cos = [x for x in range(n) if (x % d0) in (0, 1)]  # coset-aligned support
+    esupp = cos[:(n - m)] if len(cos) >= (n - m) else cos + random.sample(
+        [x for x in range(n) if x not in cos], (n - m) - len(cos))
+    lines["nearcode_coset"] = (plant_error(u1, esupp), plant_error(u2, esupp))
+
+    # the 680 MCA lower-bound template (lines 1440-1460 of 680.txt): f2 supported on a
+    # set D, f1 chosen to make many gamma agree with 0 on complementary sets
+    D = random.sample(range(n), m)
+    f1t = [0] * n
+    f2t = [0] * n
+    for x in D:
+        f2t[x] = 1
+        f1t[x] = (- (dom[x]) ) % p  # so that at gamma=dom[x], f1+gamma f2 vanishes at x-ish
+    lines["adv_680"] = (f1t, f2t)
     return lines
 
 
