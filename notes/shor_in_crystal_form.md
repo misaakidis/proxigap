@@ -136,3 +136,45 @@ ONE LINE: physically dualize a crystal by diffraction — a coherent beam plus a
 the crystal into its reciprocal lattice at the speed of light; you read the spacing
 directly (that is Shor's goal) but lose the phases (the phase problem), and only a real
 material or grating can be diffracted, never an abstract crystal.
+
+## "Can I do Shor with a CD?" — input encoding, diffraction, and why it does NOT scale
+User: give the input via a physical grating (CD), then X-ray/diffract to read the lattice.
+Honest answer: you can do OPTICAL FACTORING of SMALL numbers this way (real, demonstrated),
+but you CANNOT do Shor (it does not scale). The bottleneck is BUILDING the crystal, not
+reading it.
+
+HOW YOU GIVE THE INPUT [real approaches]:
+- Encode the periodic function as a physical grating / multipath interferometer: the "CD"
+  is a grating whose lines/paths carry the function values. The standard scheme is
+  GAUSS-SUM FACTORING: G(l;N) = sum_m exp(2 pi i l m^2 / N) peaks when l is a factor of N.
+  Demonstrated physically — NMR (Mehring, Mahesh ~2007), optical/laser-pulse, and cold-atom
+  interferometers realize the sum as interference. [VERIFIED real experiments; verify exact
+  cites at submission.]
+- Then DIFFRACTION (laser or X-ray) performs the Fourier sum for free (speed of light) and
+  the pattern reveals the period / the factor-signature (the reciprocal lattice / the
+  Gauss-sum peaks). Reading is easy.
+
+THE CATCH — the crux [EXACT]: to MATERIALIZE the periodic function you must EVALUATE it at
+enough points to show the period. The period r of a^x mod N is EXPONENTIALLY LARGE (~N),
+and Gauss sums need exponentially/subexponentially many terms to suppress GHOST FACTORS. So
+the grating needs exponentially many lines = an EXPONENTIALLY LONG CD, built one line at a
+time = exponential time/space. The DIFFRACTION is free; BUILDING THE GRATING is the wall.
+=> works for tiny N (demos exist), does NOT scale, is NOT a poly-time factoring algorithm
+(worse than the number field sieve). Same wall as can_we_do_shor.md: the transform/readout
+is cheap; feeding it the exponential signal is not.
+
+WHY SHOR BEATS THE CD [the whole difference]: Shor builds the grating in quantum
+SUPERPOSITION — one quantum evaluation gives a^x for ALL x at once (poly qubits). A CD is
+CLASSICAL: built line by line => exponential. The quantum advantage is entirely in the
+BUILD step (holding an exponential crystal in poly resources), not in the diffraction. A CD
+is stuck at the build; superposition is not.
+
+OUR MACHINE has NO such problem: its crystal is OPEN and poly-size, explicitly held —
+nothing hidden to materialize, no exponential build. Only Shor's TARGET (the hidden
+crystal) has the exponential-build issue, which superposition solves and a CD cannot.
+
+ONE LINE: a CD (a physical grating) can factor SMALL N by Gauss-sum diffraction — you
+encode the periodic function as grating lines and diffract to read the period — but it is
+NOT Shor and does NOT scale, because materializing the exponentially-long grating is
+exponential work; Shor's only magic is building that grating in superposition, which a CD
+cannot do.
