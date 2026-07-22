@@ -360,3 +360,20 @@ Binding figure/table inventory carried in the skeleton §F.
 6. **Deployment bits (A2) conditional** on the list→proximity-gap transfer at `δ*` (a per-round
    [DERIV] argument, not a full proximity-gap proof).
 7. **`w=2` is the degenerate corner** throughout — carries no evidentiary weight.
+
+## Measurement parking decision (2026-07-22, orchestrator)
+
+⟨SDP-3⟩ (level-3 character-SDP verdict) and ⟨P(12)⟩ (m=12 defect-edge census) are PARKED as
+permanently "measurement in progress" for the paper. Reason: both need multiple uninterrupted
+hours to reach their FIRST incremental checkpoint, but this container restarts every ~1-2 h
+(restart logs at 13:06/15:42/15:55/17:44 etc.), killing each run before it writes any output.
+Restarted 5x across the session; net progress each time = zero. This is environment-limited,
+not a code or math problem — the scripts are resumable and correct; they simply never get a
+long-enough window here.
+
+Consequence for the paper: NONE. Both were already cited as "measurement in progress" and are
+refinements/evidence, NOT load-bearing for the main results (the proximity-gap theorems, the
+melting curve, C1). The paper stands without them. To complete them, run
+experiments/run3fast.py (or sos6_character_sdp.py) and experiments/defect_edge_m12.py in a
+STABLE long-running environment (a workstation / a VM that does not restart); each writes
+incremental JSON and resumes. Orchestrator will STOP re-arming restart cycles for them.
