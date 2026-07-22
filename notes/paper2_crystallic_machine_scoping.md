@@ -147,3 +147,59 @@ HOW — the user experience:
   goes everywhere — the social contract of the machine.
 - The mental-model shift: outputs become PORTABLE FACTS; trust becomes an engineered
   budget (soundness bits) like power or latency — the doubt-refrigeration bill.
+
+## STATUS (2026-07-22, late): where the crystallic-machines half stands
+
+SETTLED CONTENT (verified/corrected, ready to write from):
+1. Model of computation [workflow-verified, judge-corrected]: gates = arithmetic
+   constraints (boolean subsumed; constraint-not-transformation); model = arithmetic-
+   circuit SAT over F_p + IOP verification + delegation framing; F_p member of the
+   Real-RAM/BSS family (finiteness => certifiability — the Real RAM anchor); the RAM
+   mapping (F_p-RAM + commit/certify/verify triad); ops economics (algebra cheap, bits
+   taxed); the three faces of F_p. THE HONEST FRAME: nothing new in the model — the new
+   content is theorems about the certify's soundness (the crystals half). This framing is
+   the machine half's spine and license.
+2. Universality: three senses, ending in self-applicability (recursion).
+3. The object: AIR = temporal lattice (exact nested-crystal statement; "time crystal"
+   retired by audit).
+4. Architecture: abstract machine graph (5 assemblies, 1 feedback loop); phase doctrine
+   (one chemistry, two phases; five jobs of glass; concentration principle; phase != fold);
+   group-as-calculus table; the light-writability/protection selection rule (modularity
+   as law); Neumann table as TAGGED physical-register analogy (post-sweep).
+5. Pipeline: fold = polarizing-splitter exact algebra; interleave no-cross-talk theorem;
+   load-matched scheduling (STIR/WHIR classified).
+6. Networks: protocol stack; chemistry-typed link law (staircase-grounded); network coding
+   (headroom cliff k_max = floor(W/w); syndrome = keyless homomorphic MAC; FRIDA/PeerDAS
+   alignment). [Trust metrology PENDING — the one missing subsection.]
+7. Two processors: crystal vs glass; the input-axis dichotomy (theorem-grade conditional);
+   recrystallization compiler + measured pilot.
+8. Quantum posture: priced immunity; quantum Diamantane isometry; split-prover hazard.
+9. Motivation: why/how (five situations, three roles); lineage as REGISTER only.
+10. Holography: digital-hologram reading; ghosts = list decoding; BFLS pedigree (intro
+    image candidate). [AdS/CFT bridge check PENDING.]
+CORRECTIONS COMPLIANCE: supersolid, photorefractive-keeper, only-math-certifies (swept),
+time-crystal (swept), instant-LLM — all recorded; the half must be written against them.
+
+PENDING INPUTS: trust-metrology agent (network §); AdS/CFT agent (holography placement).
+
+OPEN USER DECISIONS: (a) title confirm — standing recommendation "Information Crystals
+and Crystallic Machines", holography in the intro; (b) paradigm name (crystallic
+computing?); (c) the machine's proper name (Crystallizer / Certainty Engine / Assayer) —
+optional; (d) approval of the merged outline below; then (e) THE GO.
+
+## PROPOSED MERGED OUTLINE (one paper, two parts — for user approval)
+Part I — INFORMATION CRYSTALS (the held dossier, unchanged): construction -> classification
+-> melting curve -> disorder/opacity -> proximity gaps -> below the curve -> self-averaging.
+Part II — CRYSTALLIC MACHINES:
+  8 The crystallic machine (model of computation: gates-as-constraints; F_p-RAM; Real RAM
+    anchor; universality x3; the honest what-is-new).
+  9 The object it runs (AIR = temporal lattice; trace; commit/certify/verify triad —
+    imports Part I's theorems as the certify's soundness law).
+  10 Architecture (assemblies; phase doctrine; five jobs of glass; group-as-calculus;
+     modularity as selection rule).
+  11 Pipeline and networks (polarization algebra; load matching; packets/links/coding;
+     trust metrology when landed).
+  12 The two processors (glass dichotomy; recrystallization; certification ladder).
+  13 Quantum posture. 14 Why and how one uses it (motivation, crystalware today).
+  Appendices: analogy ledger (incl. Neumann table, holograms, corrections-honest);
+  terminology; evidence.
