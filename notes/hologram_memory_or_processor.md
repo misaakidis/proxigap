@@ -93,14 +93,29 @@ no proper idempotents), not one theorem — keep them as parallel rows, never fu
   arXiv:2103.13404). Resonant upstream fact: holographic QEC is incompatible with exact
   global symmetry (Harlow–Ooguri, PRL 122, 191601, 2019) — the symmetry that would give
   nice transversal gates is what holography forbids.
-- **2025, the reversal-with-a-catch:** heterogeneous holographic codes (two seed codes on
-  an alternating hyperbolic tiling, e.g. Steane + quantum Reed–Muller) achieve UNIVERSAL
+- **2025, the reversal-with-a-catch:** heterogeneous holographic codes achieve UNIVERSAL
   fault-tolerant logic on the boundary (Steinberg–Fan–Eisert–Feld–Jahn–Cao,
-  arXiv:2504.10386, Apr 2025; journal venue unconfirmed as of this note). Mechanism: NOT
-  a counterexample to Eastin–Knill or Cree et al. — universality is bought by
-  heterogeneous concatenation and non-Clifford injection, i.e. by stepping outside the
-  transversal/protected group. "Never a processor" is refuted; "a processor only via
-  non-group operations" is confirmed.
+  arXiv:2504.10386, Apr 2025; preprint, journal venue unconfirmed). Refined mechanism
+  (full text read): alternating hyperbolic tiling {q₁, p/2, q₂} (hyperbolic iff
+  1/q₁+1/q₂+2/p < 1, e.g. {8,2,16}) with TWO seed codes whose finite transversal groups
+  are COMPLEMENTARY — Steane ⟦7,1,3⟧ (transversal Cliffords) alternating with quantum
+  Reed–Muller ⟦15,1,3⟧ (transversal T); both CSS so CX is transversal throughout; T̄ is
+  (T†)^⊗15 on QRM tensors, pushed through Steane layers (non-transversal there) and
+  re-converging to transversal form; branch-reconnection after two layers = built-in
+  code switching. Eastin–Knill is intact per layer (each code's transversal group stays
+  finite); universality is a property of the heterogeneous composite plus the switching
+  maps, which belong to NEITHER code's protected group. Cree et al. is evaded by
+  HYPOTHESIS VIOLATION, not contradiction: their no-go assumes subsystem complementary
+  recovery; these codes satisfy only the weaker operator-algebra (sub-algebra)
+  reconstruction, so transversal T on the QRM side is permitted. Numbers: holographic
+  QRM alone has erasure threshold ≈19.2% (capacity bound 50%); the heterogeneous code
+  saves 21.8% physical qubits vs standard two-layer concatenation; logical distance
+  scaling beats √n; a "black hole" deformation (remove central tensors) gives
+  finite-rate, multiply-addressable universal FT blocks. Stated limitations: ideal
+  syndrome extraction assumed; mostly zero-rate asymptotics. "Never a processor" is
+  refuted; "a processor only via non-group operations" is confirmed — with "non-group"
+  now meaning precisely: operations outside any single code's finite protected group
+  (the union of two symmetry groups plus switching generates what neither group can).
 
 So the answer to the round's question: **a hologram remembers by symmetry and computes
 only by breaking it.** The holographic part of any machine is its protection organ — in
