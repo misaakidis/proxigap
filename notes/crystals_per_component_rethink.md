@@ -52,3 +52,22 @@ clocked by xg) and needs no time crystal; a physical realization could use a tim
 as its incorruptible CLOCK and as protected MEMORY — its two honest jobs, neither of which
 is computing. The exactness lives in the algebra (cyclic group, cyclotomic lattice, norm
 map); every geometric/point-group/time-crystal reading is the analogy layer, tagged.
+
+## Reconciliation (dialogue): "a crystal you shine light through, get the response, keep state"
+The user's target vision, answered honestly in both registers:
+- IN MATTER, the dream machine has a NAME and a history: the photorefractive holographic
+  processor (Psaltis-era optical computing; modern passive form = diffractive networks).
+  Light writes holograms (state), a reference beam reads out (response), the structured
+  medium computes in one pass. REAL, built in labs — and it lost to silicon on the walls
+  we catalogued: slow/destructive/volatile state, ~8-bit analog precision, no exactness,
+  hence no certifiability. Each clause of the vision is individually real in matter; the
+  conjunction is what physics rations.
+- IN ALGEBRA, the sentence is LITERALLY TRUE of our machine, clause by clause:
+  the machine IS a crystal (mu_n, the code — exact crystals in the algebraic-lattice
+  sense); "shine light through" = evaluate characters / sample the committed word (the
+  diffraction reading is exact algebra); "get the response" = the openings at the sampled
+  points; "keep state" = the committed trace — perfect, permanent, incorruptible memory.
+  The dream machine exists EXACTLY, with "light" = characters, in F_p.
+- WHERE THE TWO MEET: the Freivalds bridge — the algebraic crystal spot-checking the
+  optical one with random probes — is the one place the physical dream and the exact
+  machine touch. The paper builds the exact one; the outlook names its physical shadow.
