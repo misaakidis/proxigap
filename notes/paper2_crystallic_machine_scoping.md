@@ -255,3 +255,47 @@ adjacent craft, appendix-eligible.
 ONE-LINE ARC OF THE WHOLE PAPER: Part I constructs the crystal and counts its ghosts;
 Part II derives, from the ancient problem of trusting a stranger, that a machine of
 certainty MUST be built of exactly such crystals — and builds it.
+
+## RESTRUCTURE v3 (2026-07-22, after user: "terrible narrative — see Turing, von Neumann,
+## holographic/quantum computing intros"). The five-necessities derivation is RETIRED.
+
+Pattern learned from the sources: Turing ABSTRACTS A FAMILIAR PRACTICE into a plainly
+defined machine (the man with paper -> tape/states); von Neumann ANATOMIZES BY ORGANS,
+numbered, each introduced by its function (CA, CC, M, I, O); Feynman/Deutsch open with ONE
+QUESTION the existing machines cannot answer. Definition first, theorems after,
+philosophy last or never.
+
+PART II NARRATIVE (in the tradition):
+1. THE QUESTION (one paragraph, Feynman-move): a computer can calculate anything
+   calculable — but it cannot make a stranger BELIEVE its result short of re-execution.
+   Computing solved calculation; it never solved conviction. What machine convinces?
+2. THE EXAMINER, ABSTRACTED (Turing-move, one page): the familiar practice is the
+   examiner who cannot re-do every line of a long calculation and instead SPOT-CHECKS a
+   few. Abstract it: what must the WORKSHEET be, so that a few sampled lines convince?
+   Answer, plainly defined: the crystallic machine — a machine whose every run deposits
+   its steps as a RECORD on which sampling is sound. (The record's required form is
+   exactly the crystal of Part I; stated, not yet proved.)
+3. THE ANATOMY (von Neumann-move, the chapter's core): the organs of the crystallic
+   computer, numbered, each by function — deliberately extending the EDVAC decomposition:
+   (i) CA, the arithmetic organ: F_p arithmetic, the butterfly its native operation;
+   (ii) M, the record: the trace, a temporal lattice (memory that is the computation);
+   (iii) CC, control and clock: time = multiplication by g;
+   (iv) I/O: boundary constraints;
+   (v) THE VITREOUS ORGAN (new): commitment and quench — the glass; binding and hiding;
+   (vi) THE CERTIFYING ORGAN (new): fold and query — the organ no previous machine
+   class possessed, and the reason this one exists.
+   One sentence of lineage: organs i-iv are von Neumann's; organs v-vi are this paper's.
+4. THEOREMS OF THE MACHINE (Turing-move, part two): universality (one machine, all
+   programs); self-application (it certifies its own verifier); and SOUNDNESS — the
+   certifying organ's law, which is Part I imported whole: the ghost-counting theorems
+   are exactly what make organ (vi) an organ and not a hope.
+5. MACHINES CONVINCING MACHINES (composition): recursion, aggregation, networks, the
+   link law — certainty as a transmissible quantity.
+6. LIMITS AND USE (honest close): certifies mechanics, never judgment; analog only to
+   tolerance; prove-costly/verify-cheap economics; quantum posture priced; then who uses
+   it and how (the stranger, the crowd, posterity, the secret, the swarm; crystalware
+   today).
+All verified content slots by organ/theorem (nothing scattered); Neumann table, machine
+graph, calculus table = figures within §3; polarization/load-matching = §3/§5 craft;
+holography = §2's image (the worksheet every fragment of which remembers the whole) with
+the BFLS citation.
