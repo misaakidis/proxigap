@@ -268,3 +268,35 @@ a specific light appears. Three-part verdict:
    anti-optical primitive (sequential squaring has no parallel shortcut — a beam cannot
    widen its way through a chain of dependent steps). Sybil resistance still requires a
    scarce resource; proofs certify, they do not create scarcity.
+
+## Dialogue addendum 2: optical brute-force inversion, and rainbow tables in crystal terms
+
+BRUTE-FORCE INVERSION BY LIGHT — no, and the reason sharpens §1:
+- Two searches must not be conflated. PoW = find ANY input landing in a target SET
+  (huge target, many solutions, difficulty-tunable) — hard but tractable, the miner's job.
+  Preimage inversion = find THE input for one exact digest (target size 1 in 2^256) —
+  Grover-hard classically-infeasible. Optics changes neither exponent; a lens computes a
+  linear (Fourier) transform, and a cryptographic hash is engineered to have NO linear
+  structure (flat spectrum, glass), so there is nothing for the optical transform to
+  exploit. Optical parallelism = trial-by-trial illumination = brute force with photons,
+  Landauer-billed (addendum 1). No peak to lock onto because the glass has none.
+- Contrast that resolves apparent tension with Diamantane: Diamantane "decompresses"
+  (inverts) because it is a CRYSTAL (linear code, structure everywhere) BELOW its melting
+  curve — invertibility is exactly the surviving structure. A hash is the OPPOSITE object
+  by design: a glass, no structure, non-invertible. Same theory, opposite phase — the
+  glass-maker/crystallizer polarity again. You can invert the crystal; you cannot invert
+  the glass. That IS the distinction between a code and a hash.
+
+RAINBOW TABLES in crystal terms:
+- A rainbow table = precomputed condensate for a NON-glassy (low-entropy) input source:
+  passwords are not random, so their induced measure has structure the flat hash cannot
+  remove from the INPUT side. The table crystallizes that residual input structure once,
+  amortized over many inversions — a time-memory tradeoff (Hellman/Oechslin), the
+  compressed map of a chosen input region.
+- Crystal reading: the hash amorphizes the MAP, not the SOURCE. Rainbow tables attack the
+  source's residual order, not the hash's (nonexistent) order. The defense is standard and
+  fits the frame exactly: SALT = per-instance quenching of the input distribution
+  (destroys the shared table's structure, forcing re-crystallization per salt); a slow
+  hash raises the per-cell energy. Both are "make the input source itself a glass too."
+- Honest scope: this is textbook TMTO restated in the dictionary — naming, no new attack
+  or defense. Sequel/Appendix-B pedagogy only.
