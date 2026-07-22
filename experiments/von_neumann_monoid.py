@@ -157,6 +157,10 @@ def part3():
     Cost metric: entropy drop (in bits) of the uniform distribution on the
     state set under one application of the generator, H(uniform) - H(t#uniform).
     Permutations must cost exactly 0; a write of one fresh bit exactly 1.
+
+    This is a toy instance of the invertible<->zero-EP dichotomy and per-step
+    ln-collapse cost of Ouldridge & Wolpert, New J. Phys. 25, 123013 (2023)
+    (arXiv:2208.06895) - see notes/hologram_memory_or_processor.md SS5.
     """
     from collections import Counter
     from math import log2

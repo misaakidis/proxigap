@@ -171,6 +171,16 @@ any draft.
 4. **[park]** Time-screw reading of the cycle (Xu–Wu space-time groups) — one Appendix-B
    sentence, no more.
 
+*ADDENDUM (same day, after the follow-up research round — see
+hologram_memory_or_processor.md): §2's Landauer↔KR [GAP] is resolved to PARTIAL/PRIOR-ART
+(DeDeo 2011 has the KR reversible/irreversible layering without thermodynamics;
+Ouldridge & Wolpert 2023 have the invertible ⇔ zero-entropy-production theorem with
+per-step ln-collapse cost without the algebra; only the thin expository fusion is
+unclaimed — cite, don't claim). §5's address-translation analogy is KILLED at the
+classical level (erasure-coded storage LBA mapping is established engineering) and demoted
+to at most one credited Appendix-B clause. §7 item 2 is closed accordingly; the quantum
+instance of §2's dichotomy (Eastin–Knill / holographic codes) is documented there too.*
+
 ## References introduced by this note (all agent-verified unless marked)
 
 Krohn & Rhodes, Trans. AMS 116 (1965) 450–464 · Eilenberg, *Automata, Languages and
