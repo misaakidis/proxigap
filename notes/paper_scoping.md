@@ -306,19 +306,39 @@ prize site, not 680 — flag for the submission cover letter, not the paper body
 **The single unresolved prize-relevant object** is the open residual strip `γ ∈ (γ_sat, γ*)` — the
 one factor `log n` — whose closure is arithmetic self-averaging (C1), gated on G4 (level-3 SDP).
 
-### 4.3 Venue recommendation
+### 4.3 Venue recommendation and prize placement
 
 Two-audience result → two viable venues:
 - **Primary (theory):** a top TCS/crypto venue with a list-decoding + proof-systems audience —
-  STOC/FOCS/CRYPTO/ITCS (the 680 authors' community). Lead with T1 (rigidity theorem) and the prize
-  envelope A1; the number-theory mechanism is the engine, the deployed ledger A2–A5 the stake.
+  STOC/FOCS/CRYPTO/ITCS (the 680 authors' community). Lead with the phase-diagram spine and T1
+  (crystallization theorem); the number-theory mechanism is the engine, Crystaline (Part III) the stake.
 - **Secondary / arithmetic depth:** a coding-theory / number-theory venue (IEEE-IT, or a math
   journal) for the coset-weight-distribution and vanishing-sum-rigidity framing, where T3
-  (residue-degree delineation) and C1 are the draws.
-Recommendation: single paper, TCS-venue framing, with the number-theory apparatus in a
-self-contained section — the three-act narrative already does this. The prize submission is a
-separate cover-letter deliverable pointing at A1 (base-code + MCA envelope) as the concrete,
-proved, in-box past-Johnson statement.
+  (residue-degree delineation / opacity) and C1 are the draws.
+Recommendation: single paper, TCS-venue framing, with the number-theory apparatus in the
+fundamentals→composition body. **Under the "Information Crystals" funnel the prize map is a Part III
+subsection (§15 of the skeleton, Card 2 = the prize-box witness), NOT a standalone Part IV** — the prize
+is the funnel's applied endpoint alongside Crystaline. The prize *submission* is a separate cover-letter
+deliverable pointing at Card 2 (base-code LIST + free-interleaving MCA envelope) as the concrete, proved,
+in-box past-Johnson statement; the monetary/eligibility rules live at proximityprize.org, not in 680.
+
+### 4.4 Section plan (Information Crystals funnel — matches `tex/paper_v2_skeleton.md` v3)
+
+The skeleton is a **spiral opening + fundamentals-to-composition** structure (user style ruling,
+`paper_terminology_policy.md` AMENDMENT 2), not the earlier flat three-act. Mapping claim-inventory ids
+(§1) to the funnel:
+
+| funnel location | contents | claim ids |
+|---|---|---|
+| **Pass 1 — Miniature** (~5pp) | hook (conjecture-drift), one-sentence question, the phase-diagram spine, opacity principle, answer shape (T1–T5+C1+Crystaline), the hand-checkable `n=16,p=17,w=3,m=6` micro-example (Λ=5; one coset-exchange + one exceptional collision, both computed) | all, in miniature |
+| **Body — Fundamentals** F1–F5 (one figure each) | F1 crystal, F2 prism (ROOT), F3 two budgets, F4 entropy ledger, F5 defects | definitional |
+| **Body — Compositions** | F2+F3 per rung=dichotomy; +fold ladder=**T1**; doubled F3=**T2**; F2 at f>1=**T3**; T1 on augmented code=**T4**; F1 counting=**T5**; F4+F5+corpus=**C1** (multi-axis evidence table + microscope panel); comparative crystallography (mult/circle/additive) | T1–T5, C1, X1–X7 |
+| **Part III — Crystaline** | lessons-transfer table (theory lesson→design decision); two parameter cards (Goldilocks now-deployable; prize-box witness); soundness ledger w/ PQ column; field ladder; structural defense; linter; anti-drift product rule; **prize map subsection** + cover-letter note; novelty/gate/blocking | A1–A5, prize map, §3, §5 |
+| **Appendices** | heights; T1 constants; Lean bridge; numeric record; 680 consistency; comparative measurements; **exclusion table** (X1–X7); **terminology minimap**; **analogy ledger** (each metaphor stamped exact/expository) | — |
+
+Two pending-measurement flags mark landing spots throughout: **⟨SDP-3⟩** (level-3 SDP; gates C1
+provability) and **⟨P(12)⟩** (the `k≥11/m≥12` defect-spectrum edge; gates defect-census completeness).
+Binding figure/table inventory carried in the skeleton §F.
 
 ---
 
