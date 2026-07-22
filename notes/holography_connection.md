@@ -89,3 +89,42 @@ chain (see ads_cft_connection.md) — RS codes build the perfect tensors that bu
 HaPPY holographic models. They meet our crystals at the same code, on opposite sides of
 the melting curve: holography uses the MDS erasure guarantee WITHIN unique decoding; our
 theorems govern the same code BEYOND it.
+
+## Title reassessment (user: "holographic machines is more accurate, it works with holograms")
+The user is RIGHT that it works with holograms [EXACT at code level]: the codeword IS a
+digital hologram (delocalization), verification IS holographic (fragment->whole; BFLS
+pedigree). And the user's implicit insight DISSOLVES my earlier "mixes two metaphor-wells"
+objection: in real holography the hologram is RECORDED IN A CRYSTAL (photorefractive plate).
+Our hologram (the codeword) is recorded ON our crystal (mu_n, the evaluation domain). So
+"Information Crystals [the medium] and Holographic Machines [that record/read holograms in
+them]" is a COHERENT physical pairing, not a clash — the hologram lives in the crystal.
+This is a real point and upgrades "holographic machines" from "rejected" to "genuine
+contender."
+
+The honest level distinction (both accurate):
+- CRYSTAL = the OBJECT / medium. mu_n and the RS/cyclotomic lattice are crystals in the
+  EXACT algebraic-lattice sense (the mapping verdict). What the machine is MADE OF.
+- HOLOGRAPHIC = the BEHAVIOR / function. Delocalized encoding + certify-by-sampling. What
+  the machine DOES. Field-native name (BFLS). A PROPERTY of the crystal-code, stored ON
+  the crystal.
+So the title choice is EMPHASIS: the object we discovered (crystal) vs the function it
+performs (holographic). Part I is unambiguously the object ("Information Crystals").
+
+Remaining honest cons of "holographic" (weaker than I first said, not zero):
+- Branding: "holographic" -> HoloLens/AR/3-D-display in the popular ear (real, overloaded).
+- "Holographic proof" = superseded name for PCPs GENERALLY -> mild "renames the field"
+  risk (weaker for "machines" than for "computing").
+- AdS/CFT misread in physics-adjacent readers.
+Pros of "holographic": accurate to FUNCTION; field pedigree; coherent with crystals
+(hologram-in-crystal).
+
+REVISED RECOMMENDATION (naming = user's): both titles are now defensible.
+- "Information Crystals and Crystallic Machines" = object-consistent, avoids HoloLens,
+  one object-family. (slight lean, for coherence + branding.)
+- "Information Crystals and Holographic Machines" = emphasizes function + the founding
+  holographic-proofs pedigree; coherent because holograms live in crystals. NO LONGER
+  strongly objected to. Would pair with a §that states the codeword=digital-hologram
+  identity and the BFLS citation up front.
+Third option if undecided: title "Information Crystals", subtitle or Part II title carries
+"holographic". The machine's function is holographic either way; only the banner word
+differs. User decides.
