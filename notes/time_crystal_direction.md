@@ -12,6 +12,15 @@ meaning; **[OPEN]** = not settled here.*
 
 ---
 
+> **Companion (2026-07-22): the ACTIVE-ENGINE reading.** This note audits the *passive-record* framing
+> ("is the AIR **trace** a time crystal?"). The distinct question "could a genuine DTC be the **clock /
+> drive that RUNS the operations** — the active engine, not the record?" is audited in
+> `time_crystal_engine_reading.md`. Its verdict: still a MISNOMER for "the engine" (the DTC is the driven
+> *response*, not the drive; DTCs "do not perform gates or algorithms"), but it salvages two real,
+> source-demonstrated auxiliary roles — a rigid **clock-divider** (not an absolute reference) and a
+> **protected memory** (2 phases = 1 MBL-protected bit; 36→60-qubit GHZ "safe house"). A DTC is a
+> STORE + clock-conditioning element, never compute/certify/engine.
+
 ## 0. VERDICT (front-loaded)
 
 **"AIR = time crystal" is a MISNOMER, and it is the *worst kind* — the physics term names the exact
