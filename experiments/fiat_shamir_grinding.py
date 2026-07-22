@@ -233,6 +233,29 @@ def exp2_selfaverage(n=256, weight=16, samples=300, t=8, seed=7):
     return RESULTS["exp2_selfaverage"]
 
 
+def exp2b_nsweep(ns=(64, 128, 256, 512, 1024), density=16, samples=400, t=8, seed=11):
+    """The real self-averaging test: does R = Var/E^2 SHRINK with n for the generic
+    ensemble (fluid) while staying Theta(1) for the condensate ensemble (glass)?
+    Weight scaled with n (weight = n/density) so density is fixed across the sweep."""
+    sweep = []
+    for n in ns:
+        weight = max(4, n // density)
+        e = exp2_selfaverage(n=n, weight=weight, samples=samples, t=t, seed=seed + n)
+        sweep.append(
+            {
+                "n": n,
+                "weight": weight,
+                "generic_R": e["generic_final_agreement"]["R_selfavg"],
+                "condensate_R": e["condensate_final_agreement"]["R_selfavg"],
+                "generic_max_over_mean": e["generic_final_agreement"]["max_over_mean"],
+                "condensate_max_over_mean": e["condensate_final_agreement"]["max_over_mean"],
+            }
+        )
+        RESULTS["exp2b_nsweep"] = {"density": density, "samples": samples, "rows": sweep}
+        dump()
+    return RESULTS["exp2b_nsweep"]
+
+
 if __name__ == "__main__":
     t0 = time.time()
     print("EXP 1: energy-barrier scaling of query-grinding (real hash oracle) ...")
@@ -245,6 +268,11 @@ if __name__ == "__main__":
           f"max/mean = {e2['generic_final_agreement']['max_over_mean']}")
     print(f"  condens. R = {e2['condensate_final_agreement']['R_selfavg']}, "
           f"max/mean = {e2['condensate_final_agreement']['max_over_mean']}")
+    print("EXP 2b: self-averaging TREND in n (fluid shrinks, glass stays Theta(1)) ...")
+    e2b = exp2b_nsweep()
+    for r in e2b["rows"]:
+        print(f"  n={r['n']:5d}  generic R={r['generic_R']:.3f}  "
+              f"condensate R={r['condensate_R']:.3f}")
     RESULTS["meta"]["elapsed_sec"] = round(time.time() - t0, 1)
     dump()
     print(f"done in {RESULTS['meta']['elapsed_sec']}s -> {OUT}")
