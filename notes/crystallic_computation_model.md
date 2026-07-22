@@ -62,3 +62,40 @@ speed/material story. The crystallic computer is orthogonal to material:
 The gates are arithmetic constraints, not boolean transformations; computation is
 exhibiting a trace and checking it; and the new generation is not a new material but a new
 AXIS — certainty as a computed quantity — on largely the same silicon.
+
+## Anchor (user-directed): Real RAM — the crystallic machine's continuous ancestor
+*From the Real RAM Wikipedia article, read this session.*
+
+Real RAM: registers hold REAL numbers; +,-,*,/ and comparison are unit-cost; floor/mod are
+FORBIDDEN because they would give PSPACE-complete power. Closely resembles Blum-Shub-Smale.
+Idealizes EXACT real arithmetic (its use in computational geometry needs exactness integers
+cannot give).
+
+THE PLACEMENT [sharp, sourced]: the crystallic machine is the FINITE-FIELD member of the
+algebraic-machine family (Real RAM / BSS), i.e. Real RAM with R replaced by F_p. This
+single substitution resolves BOTH of Real RAM's pathologies AND unlocks certification:
+1. "Constant-time arithmetic is unrealistic" (the standard critique of Real RAM): over F_p
+   with BOUNDED precision, unit-cost arithmetic is HONEST — a 31-bit multiply is a real
+   constant-cost operation, not an idealization. The crystallic machine is the algebraic
+   model made physically realistic by finiteness.
+2. The floor/mod -> PSPACE pathology: over F_p there are NO reals to round (no floor), and
+   "mod p" is not a dangerous added superpower — it IS the field operation, the native
+   ring law. The crystallic machine keeps the clean algebraic gate set precisely because
+   finiteness removes the operation that made Real RAM explode.
+3. THE DEEPEST POINT — finiteness is REQUIRED for the certify, not merely convenient.
+   Random-point checking (Schwartz-Zippel: a nonzero degree-d polynomial has <= d/|F|
+   roots), commitment (you cannot hash or Merkle-commit a real number), and BOUNDED
+   soundness error all NEED a finite field. Real RAM and BSS can COMPUTE but cannot
+   SELF-CERTIFY: no finite domain to sample, no way to commit a real, no bounded error.
+   The crystallic machine trades the reals for F_p and GAINS certifiability — which is
+   exactly why every deployed proof system lives over a finite field, never the reals.
+4. Ties the analog wall shut (optical_llm_token_speed.md, memory notes): analog hardware
+   computes over approximate reals = inexact = UNCERTIFIABLE (Freivalds only to a
+   tolerance). Real RAM idealizes exact reals that analog cannot deliver anyway; F_p is
+   exact AND finite AND realizable in bounded registers — the sweet spot the reals miss on
+   both sides (too idealized for hardware, too infinite for certification).
+
+One line: the crystallic machine = Real RAM over F_p; finiteness makes constant-time
+arithmetic honest, removes the floor/mod pathology, and is the precondition for
+certification. Compute is old (algebraic machines since BSS); the finite field is what
+makes it CERTIFIABLE.
