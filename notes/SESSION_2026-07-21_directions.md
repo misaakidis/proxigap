@@ -111,6 +111,14 @@ prove per-pair is all there is"* — after this session the candidate space is s
   > is **closed negative** — exact equivariance-only null at the gas peak through degree 8 at
   > level 3; higher-degree excess disqualified as collective by fibre-specificity and
   > section-dependence. The jet axis is dead through level 3; the tower is collectively inert.
+  > **Further outcomes:** the budget-sharing intuition is DEAD (`budget_sharing_no_law.md`: no
+  > sharing law, and the shared-budget premise is ill-posed — co-colliding pairs saturate
+  > per-pair budgets identically to solo pairs at matched (p,k); the collective content is the
+  > COUNT, i.e. the barred joint moment). The cluster lemma became a degree-stratified [THM]
+  > (`cluster_count_covered_cells_degree_stratified.md`: proved for deg f₂ ≲ 0.8t with the
+  > unconditional low-degree ε_mca envelope inside the prize box at ~43–46-bit margins; the
+  > high-degree residual IS the self-averaging conjecture; FRI fold lines are the FRI-native
+  > easier target). SDP level-3 read-out still pending.
   (`incomplete_splitting_delineation.md` followup: an f=1 object whose *effective* residue
   degree over the whole stratum is Θ(log n) — the programme question in its sharpest arithmetic
   form).
