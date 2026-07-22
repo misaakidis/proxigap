@@ -120,7 +120,48 @@ def modelA():
 # ---------------------------------------------------------------------------
 # MODEL B -- optimal relay (recursion) placement. Fiber amplifier-spacing law.
 # ---------------------------------------------------------------------------
-def modelB(T=4096, lam0=40.0, W=1.0, c_v=1e-4, eps_rec_bits=30.0, lam_target=27.0):
+def modelB0_size_not_soundness():
+    """HONEST HEADLINE, made computable. Recursion is a SIZE repeater, not a SOUNDNESS
+    repeater. Whether an upstream chain of T hops is FORWARDED whole or RE-PROVEN r times,
+    the end-to-end soundness carries the SAME union-bounded base error T*eps0 -- re-proving
+    only ADDS its own r*eps_rec and never scrubs inherited doubt (a recursive proof
+    re-ATTESTS 'a valid-looking proof existed', it does not re-EXAMINE the original witness,
+    so it cannot remove the inner soundness error). What recursion DOES reset is the
+    representation/verification size, from O(segment length) to O(1). This is where the
+    optical-repeater metaphor of crystalware_transfer.md must be fenced: an optical/digital
+    repeater re-decides each bit against a threshold and genuinely removes noise; a proof
+    repeater cannot. Table: forward-only vs recurse-every-s, same T, showing (lambda_end,
+    max un-condensed size)."""
+    T, lam0, eps_rec_bits = 1024, 40.0, 30.0
+    eps0, eps_rec = eps_of(lam0), eps_of(eps_rec_bits)
+    rows = []
+    for s in (T, 256, 64, 16, 4, 1):  # s=T is forward-only (no repeater); s=1 recurse every hop
+        r = T / s
+        eps_end = T * eps0 + (r if s < T else 0) * eps_rec  # forward-only adds no eps_rec
+        rows.append({
+            "spacing_s": s,
+            "mode": "forward-only" if s == T else f"recurse every {s}",
+            "n_repeaters": int(r) if s < T else 0,
+            "lambda_end": round(bits(eps_end), 4),
+            "base_error_term_lambda": round(bits(T * eps0), 4),
+            "max_uncondensed_size": s,  # O(1) root after each repeater; segment grows to s
+        })
+    R["modelB0_size_not_soundness"] = {
+        "claim": "recursion resets SIZE (O(1) root) but not SOUNDNESS (inherited T*eps0 is "
+        "carried, never scrubbed); re-proving only adds its own r*eps_rec.",
+        "T": T, "lambda0": lam0, "eps_rec_bits": eps_rec_bits,
+        "rows": rows,
+        "reading": "Every row carries the identical base-error term -log2(T*eps0)="
+        f"{round(bits(T*eps0),3)} bits. Forward-only achieves it with NO added recursion "
+        "noise but max size T; recursing adds r*eps_rec noise and buys only size = s. So "
+        "soundness is monotone non-improving along a chain regardless of re-proving -- the "
+        "repeater regenerates the packet's SIZE, not its certainty. The transfer note's "
+        "'recursion regenerates certainty' is precise only for representation, not soundness.",
+    }
+    dump()
+
+
+def modelB(label, T=4096, lam0=40.0, W=1.0, c_v=1e-4, eps_rec_bits=30.0, lam_target=27.0):
     """
     Chain of T composition hops, per-hop base error eps0 = 2^-lam0.
     Repeaters every s hops -> r = T/s recursion proofs.
@@ -138,6 +179,11 @@ def modelB(T=4096, lam0=40.0, W=1.0, c_v=1e-4, eps_rec_bits=30.0, lam_target=27.
         total(s) = W*T/s + c_v*T*s/2   -> interior optimum s* = sqrt(2W/c_v).
 
     Constraint: eps_end(s) <= 2^-lam_target  (the SNR / soundness floor).
+
+    We run two regimes: (i) soundness-SLACK, where the base attenuation leaves head-room and
+    the unconstrained sqrt-law optimum s* is FEASIBLE (interior optimum realized); (ii)
+    soundness-BINDING, where base attenuation nearly exhausts the budget and the floor pushes
+    the optimum to the largest-spacing (fewest-amplifiers) corner.
     """
     eps0 = eps_of(lam0)
     eps_rec = eps_of(eps_rec_bits)
@@ -189,7 +235,7 @@ def modelB(T=4096, lam0=40.0, W=1.0, c_v=1e-4, eps_rec_bits=30.0, lam_target=27.
             if best is None or row["total_cost"] < best["total_cost"]:
                 best = row
 
-    R["modelB_optimal_relay"] = {
+    R.setdefault("modelB_optimal_relay", {})[label] = {
         "params": {"T": T, "lambda0": lam0, "W": W, "c_v": c_v,
                    "eps_rec_bits": eps_rec_bits, "lambda_target": lam_target},
         "s_star_cost_unconstrained_sqrt2W_over_cv": round(s_star_cost, 3),
@@ -198,10 +244,14 @@ def modelB(T=4096, lam0=40.0, W=1.0, c_v=1e-4, eps_rec_bits=30.0, lam_target=27.
         "s_min_from_soundness": (round(s_min_sound, 3) if math.isfinite(s_min_sound) else None),
         "sweep": rows,
         "optimal_feasible_spacing": best,
+        "regime": ("SLACK: s* feasible, interior sqrt-law optimum realized"
+                   if (feasible_base and s_min_sound <= s_star_cost)
+                   else "BINDING: soundness floor overrides the cost optimum, pushed to corner"),
         "reading": "Cost optimum s*=sqrt(2W/c_v) balances proving vs verification (the fiber "
         "amplifier-spacing sqrt law). Soundness is a FLOOR: re-proving only adds eps_rec, so "
         "the floor bounds spacing from BELOW (too many noisy amplifiers break the SNR). "
-        "Optimal = cheapest spacing that still meets the floor.",
+        "Optimal = cheapest spacing that still meets the floor. If s_min_sound <= s*, the "
+        "interior optimum is realized; else the floor pushes to the largest-spacing corner.",
     }
     dump()
 
@@ -367,12 +417,26 @@ if __name__ == "__main__":
         print(f"  {r['k']:5d} hops: loss={r['loss_bits']:.3f} bits  "
               f"(predicted log2(k)={r['predicted_loss_log2k']:.3f})")
 
+    print("\nMODEL B0: recursion is a SIZE repeater, not a SOUNDNESS repeater")
+    modelB0_size_not_soundness()
+    for r in R["modelB0_size_not_soundness"]["rows"]:
+        print(f"  {r['mode']:>18s}: lambda_end={r['lambda_end']:.3f}  "
+              f"max_size={r['max_uncondensed_size']:5d}  (base term "
+              f"{r['base_error_term_lambda']:.3f} bits, identical everywhere)")
+
     print("\nMODEL B: optimal relay/recursion placement (fiber amplifier spacing)")
-    modelB()
-    b = R["modelB_optimal_relay"]
-    print(f"  s*_cost = sqrt(2W/c_v) = {b['s_star_cost_unconstrained_sqrt2W_over_cv']}")
-    print(f"  s_min from soundness   = {b['s_min_from_soundness']}")
-    print(f"  optimal feasible spacing: {b['optimal_feasible_spacing']}")
+    # regime (i): soundness-SLACK -> interior sqrt-law optimum realized
+    modelB("slack", T=1024, lam0=45.0, W=1.0, c_v=1e-4, eps_rec_bits=40.0, lam_target=30.0)
+    # regime (ii): soundness-BINDING -> floor overrides, pushed to fewest-amplifiers corner
+    modelB("binding", T=4096, lam0=40.0, W=1.0, c_v=1e-4, eps_rec_bits=30.0, lam_target=27.0)
+    for lab in ("slack", "binding"):
+        b = R["modelB_optimal_relay"][lab]
+        print(f"  [{lab}] {b['regime']}")
+        print(f"    s*_cost=sqrt(2W/c_v)={b['s_star_cost_unconstrained_sqrt2W_over_cv']}  "
+              f"s_min_sound={b['s_min_from_soundness']}  "
+              f"optimal spacing s={b['optimal_feasible_spacing']['spacing_s']} "
+              f"(cost={b['optimal_feasible_spacing']['total_cost']}, "
+              f"lambda_end={b['optimal_feasible_spacing']['lambda_end']})")
 
     print("\nMODEL C: doubt-distance routing with reset stations (gas station)")
     modelC()
