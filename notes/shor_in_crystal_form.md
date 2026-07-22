@@ -91,3 +91,48 @@ ONE LINE: the Shor operation on a crystal is DUALIZATION — compute its recipro
 by Fourier transform and read the Bragg peaks to recover the hidden period; it is the
 crystallographer's real<->reciprocal duality applied to an unseeable, exponentially large
 crystal that only superposition can hold.
+
+## How to PHYSICALLY dualize a crystal
+User: "how can I physically dualize a crystal?" Answer [EXACT physics]: by DIFFRACTION.
+Dualization (real lattice -> reciprocal lattice) is not a computation you run on a physical
+crystal — it is a MEASUREMENT. Put the crystal in a coherent beam; the far-field / focal-
+plane pattern IS its reciprocal lattice. A LENS (or free-space propagation to the far
+field) performs the Fourier transform physically, at the speed of light (Fraunhofer
+diffraction = Fourier transform of the structure).
+
+REAL METHODS (pick by wavelength ~ lattice spacing):
+- X-RAY DIFFRACTION (XRD): X-rays (~0.1 nm) at a crystal -> Bragg spots at reciprocal-
+  lattice points (nl = 2d sin th). Laue / powder / single-crystal diffractometry. THE
+  standard.
+- ELECTRON DIFFRACTION (in a TEM): the diffraction pattern is a direct image of a section
+  of the reciprocal lattice (Ewald-sphere cut).
+- NEUTRON DIFFRACTION: for magnetic / light-atom structure; same reciprocal-lattice
+  readout.
+- OPTICAL (grating / photonic crystal): a laser through a period-d grating -> diffraction
+  orders at spacing ~1/d. Tabletop demo: a CD/DVD track (~1.6 um) diffracts white light
+  into a rainbow; the order angles give 1/period. You literally dualize a CD by shining
+  light on it.
+
+THE ONE HONEST CATCH — the PHASE PROBLEM: diffraction measures |F|^2 (intensities), NOT
+the phases. So physical dualization gives the reciprocal-lattice GEOMETRY (spot POSITIONS
+= the lattice spacing) + intensities, but loses the phase. For PERIOD-FINDING (Shor's goal
+= the spot positions / spacing) this is ENOUGH. For full real-crystal RECONSTRUCTION you
+must additionally solve the phase problem (direct methods). Diffraction hands you the
+reciprocal lattice; it does not hand you the phases for free.
+
+CONNECTION [honest]:
+- Shor's QFT = the quantum version of this diffraction, on an EXPONENTIALLY LARGE hidden
+  crystal you could never physically build/illuminate — that size is the quantum
+  advantage.
+- Our verifier does the EXACT ARITHMETIC dualization (the NTT / character coefficients) on
+  a PUBLIC crystal in F_p — no phase loss, exact, because it is arithmetic not analog.
+- PUN GUARD: you can physically diffract a real MATERIAL crystal (atoms) or a real grating.
+  You CANNOT literally shine X-rays at mu_n or at the abstract hidden comb — they are
+  algebraic/quantum objects, not materials; "dualizing" them means the arithmetic NTT
+  (exact) or the quantum QFT (Shor), or building a physical proxy grating of the right
+  spacing and diffracting THAT. Physical diffraction is analog/approximate (+ phase
+  problem); exact dualization needs the arithmetic.
+ONE LINE: physically dualize a crystal by diffraction — a coherent beam plus a lens turns
+the crystal into its reciprocal lattice at the speed of light; you read the spacing
+directly (that is Shor's goal) but lose the phases (the phase problem), and only a real
+material or grating can be diffracted, never an abstract crystal.
