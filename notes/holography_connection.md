@@ -77,3 +77,15 @@ TITLE ASSESSMENT (decision = user's):
   soundness theory of what the founders called holographic proofs — we bound their
   ghosts" (cite BFLS 1991; Polishchuk-Spielman 1994). One sentence in the abstract is
   also defensible. The pedigree is stronger as a citation than as a title claim.
+
+## CORRECTION to §4 (per ads_cft_connection.md, erasure-vs-error): the entanglement wedge
+is an ERASURE threshold — unique isometric recovery inside, secret-shared inaccessibility
+outside; below threshold you get NOTHING, not ghosts. Holography's non-uniqueness is many
+boundary representations of ONE bulk operator (redundancy) — the OPPOSITE of our one
+corrupted word -> many candidate messages (list ambiguity). §4's closing line ("how many
+bulk reconstructions a corrupted boundary admits — the ghost question") is RETRACTED as an
+erasure/error category slip. The real bridge is elsewhere and stronger: the AME/MDS/RS
+chain (see ads_cft_connection.md) — RS codes build the perfect tensors that build the
+HaPPY holographic models. They meet our crystals at the same code, on opposite sides of
+the melting curve: holography uses the MDS erasure guarantee WITHIN unique decoding; our
+theorems govern the same code BEYOND it.
