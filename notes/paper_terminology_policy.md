@@ -381,3 +381,16 @@ form) anchors the introduction.
   5 pages, phase-diagram cartoon, micro-example), then a fundamentals→composition body
   (five short fundamentals, each with its one figure; theorems presented as their
   compositions), closing at Crystaline.
+
+## AMENDMENT 3 (user corrections/decisions, 2026-07-22)
+
+- **Spelling: "Crystalline"** (double ell) — corrects Amendment 2.
+- **No failure catalogue in the paper.** The impossibility results appear as neutral structural
+  lemmas where positioning requires them (e.g. "distance-only bounds cap at Johnson: GV=Johnson
+  identity"), never as narrative ("we tried X"). The tool-map figure is demoted to an appendix
+  or cut.
+- **The narrative is a constructive JOURNEY, not a hunt**: begin at full generality (a field, a
+  code, the list question — opening C), narrow only by necessity (the domain enters when
+  efficiency forces it), introduce each concept exactly when the journey needs it, and let
+  "information crystals" be NAMED mid-paper at the earned moment — the title's object emerges
+  rather than opens. Destination: Crystalline.
