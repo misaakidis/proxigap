@@ -87,3 +87,38 @@ OURS vs the field's):
 - HONEST verdict: it leads somewhere as a SYNTHESIS (compute-certify hybrid) and as a
   clarifying boundary (exact needs finite fields), NOT as a new optical device (that is the
   field's engineering problem, exponent-conserved). Develop the hybrid if the user wants.
+
+## Prior-art on "a class system / map of crystals to computational properties" (searched 2026-07-22)
+User asked if a classification of the COMPUTATIONAL properties of atoms/molecules/crystals
+already exists. Honest findings — THREE established maps exist, plus one honest gap:
+
+1. SYMMETRY -> PHYSICAL PROPERTIES: Nye, "Physical Properties of Crystals: their
+   representation by tensors and matrices" (1957) + the International Tables ch.10.2 —
+   THE canonical map: point group -> which response tensors (piezo, pyro, elastic, EO,
+   etc.) are allowed/vanish. This IS "Neumann's principle, tabulated." So the symmetry->
+   property half of our Neumann table is 65-year-old textbook material (Nye). We contribute
+   NOTHING there.
+2. MATERIALS -> COMPUTING FUNCTION (device reviews): "Beyond Silicon: Materials, Mechanisms
+   and Methods for Physical Neural Computing" (arXiv 2604.09833) classifies physical
+   computing substrates by DATA TYPE, MEMORY ARCHITECTURE, EXECUTION MODEL, and by coupling
+   carrier (charge/waves/mass) and scale. So a taxonomy of computing substrates EXISTS —
+   but organized by device/mechanism/data-type, NOT by crystallographic symmetry class.
+3. IN-MATERIO / RESERVOIR COMPUTING: a whole field (Stepney-Horsman "when does a substrate
+   compute?"; reservoir-computing-in-materio) studies the computational properties of
+   physical substrates. Established. (Note: reservoir computing = fading-memory filters,
+   NOT Turing-complete — turing_complete_holographic.md.)
+
+THE HONEST GAP (bearing on our "Neumann table for computing"):
+- Nye maps symmetry -> PHYSICAL properties (not computing roles). The physical-computing
+  taxonomies map materials -> COMPUTING roles but NOT via crystallographic symmetry class.
+- The SPECIFIC composition "crystallographic symmetry class -> COMPUTING FUNCTION
+  (compute/store/transduce/route/certify), via the Nye tensor per entry" — i.e. gluing
+  Nye's symmetry->property map to a computing-role map — was NOT found as an existing
+  systematic table. So our Neumann-table-for-computing is PLAUSIBLY a novel FRAMING/BRIDGE
+  between two existing maps (Nye's symmetry->property and the substrate->computing-role
+  taxonomies), NOT new physics. [PLAUSIBLE-NOVEL as a synthesis; needs a deeper prior-art
+  pass; Appendix/sequel grade; credit Nye + the substrate taxonomies fully.]
+- HONEST verdict: the two ingredient-maps are well established (Nye 1957; physical-computing
+  taxonomies 2020s); our only candidate contribution is COMPOSING them (symmetry-class ->
+  computing-role) and the forbidden-class/mutual-exclusion observations — a modest bridge,
+  not a discovery. Do NOT claim the maps; claim (if verified) only the composition.
