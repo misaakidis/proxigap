@@ -130,15 +130,37 @@ def classify_resultant(N_val, p):
 
 # ---------------------------------------------------------------- syndrome / grouping
 
-def w4_key_sorted_with_perm(bf, nbf, idx, p, h):
-    """Return sorted w4 keys and the permutation (for recovering members)."""
+CHUNK = 4_000_000
+
+def w4_keys_chunked(bf, nbf, p, h):
+    """Memory-light sorted-argument w4 keys: never materialize the full int64 index
+    array (that is 5.2 GB for m=10).  Process in CHUNK-row blocks."""
     Hs = np.array([pow(h, e, p) for e in range(N)], dtype=np.int64)
-    X0 = Hs[idx]                       # (nbf, m)
-    k = X0.sum(axis=1) % p
-    Y = X0.copy()
-    for _ in range(3):
-        Y = (Y * X0) % p
-        k = k * p + (Y.sum(axis=1) % p)
+    key = np.empty(nbf, dtype=np.int64)
+    for a in range(0, nbf, CHUNK):
+        b = min(a + CHUNK, nbf)
+        X0 = Hs[bf[a:b].astype(np.intp)]      # (chunk, m)
+        k = X0.sum(axis=1) % p
+        Y = X0.copy()
+        for _ in range(3):
+            Y = (Y * X0) % p
+            k = k * p + (Y.sum(axis=1) % p)
+        key[a:b] = k
+    return key
+
+def w4_key_sorted_with_perm(bf, nbf, idx, p, h):
+    """Return keys and the argsort permutation (for recovering members).
+    idx may be a precomputed int index array (m=8 fast path) or None (chunked)."""
+    if idx is not None:
+        Hs = np.array([pow(h, e, p) for e in range(N)], dtype=np.int64)
+        X0 = Hs[idx]
+        k = X0.sum(axis=1) % p
+        Y = X0.copy()
+        for _ in range(3):
+            Y = (Y * X0) % p
+            k = k * p + (Y.sum(axis=1) % p)
+    else:
+        k = w4_keys_chunked(bf, nbf, p, h)
     order = np.argsort(k, kind="stable")
     return k, order
 
@@ -319,9 +341,8 @@ def measured_m10_pairs(p):
     """Directly regenerate the m=10 block-free w4 colliding pairs at p as a set of
     (frozenset A, frozenset B)."""
     bf, nbf = load_bf(10)
-    idx = bf[:].astype(np.intp)
     h = h_of(p)
-    k, order = w4_key_sorted_with_perm(bf, nbf, idx, p, h)
+    k, order = w4_key_sorted_with_perm(bf, nbf, None, p, h)   # chunked, memory-light
     groups = groups_from_keys(k, order)
     pairset = set()
     npairs = 0
@@ -333,7 +354,6 @@ def measured_m10_pairs(p):
             A = frozenset(int(x) for x in bf[i]); Bs = frozenset(int(x) for x in bf[j])
             pairset.add(frozenset((A, Bs)))
             npairs += 1
-    del idx
     return pairset, npairs
 
 def padding_law(p):
@@ -342,9 +362,8 @@ def padding_law(p):
     print("=" * 70)
     # m=8 colliding pairs
     bf8, nbf8 = load_bf(8)
-    idx8 = bf8[:].astype(np.intp)
     h = h_of(p)
-    k, order = w4_key_sorted_with_perm(bf8, nbf8, idx8, p, h)
+    k, order = w4_key_sorted_with_perm(bf8, nbf8, None, p, h)   # chunked
     groups = groups_from_keys(k, order)
     m8pairs = []
     for g in groups:
@@ -354,7 +373,6 @@ def padding_law(p):
         for i, j in itertools.combinations(gl, 2):
             m8pairs.append((frozenset(int(x) for x in bf8[i]),
                             frozenset(int(x) for x in bf8[j])))
-    del idx8
     n_m8 = len(m8pairs)
     # combinatorial prediction ignoring block-free / overcount
     khist8 = Counter()
