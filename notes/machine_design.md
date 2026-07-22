@@ -61,3 +61,28 @@ loop — soundness. One machine, two duty cycles ("one guarantee read twice").
   certificates natively — self-applicability realized on one substrate. This is where
   deployed practice converged (Plonky3-class stacks: BabyBear + Poseidon2 throughout);
   the crystal frame supplies the reason it HAD to converge there.
+
+## Addendum 2 (dialogue): bigger fields for physical machines; the pure-polarization machine
+
+- BIGGER FIELDS, PHYSICALLY: allowed, priced, and physics pushes the OTHER way. In
+  silicon a bigger base (Goldilocks, or the native-128 ladder winner 21*2^124+1) costs
+  multiplier area/time (~4x per doubling of width) and buys the wide proved coverage
+  strip (+15.5 bits / 26 fewer queries at 2^20) — the same coverage-vs-cost dial as in
+  software, now in DSP slices. In optics, field size is moot: analog light cannot
+  represent even 31-bit F_p exactly; bigger fields worsen the shadow. Physical machines
+  favor SMALL fields; choose big bases only for the coverage strip, and only in silicon.
+- PURE-POLARIZATION MACHINE — three walls [textbook-grade]:
+  1. MODIFY: easy — wave plates apply any SU(2) rotation to a Jones vector.
+  2. KEEP: hard — light does not stand still. Storage = fiber loops (lossy per round
+     trip) or mapping into matter (atomic/quantum memories, ms-seconds). Photons are
+     good buses, bad registers.
+  3. COMPUTE: fundamentally limited — Jones calculus is one 2x2 unitary; any cascade of
+     wave plates COLLAPSES to a single rotation (group composition, no expressivity
+     growth). Pure polarization = a one-instruction machine: exactly our fold doublet
+     (the +/-x two-state degree of freedom), nothing more. Universality needs many
+     spatial modes (interferometer meshes) + nonlinearity + digitization.
+  4. EXACTNESS (the circularity): F_p is discrete, optics continuous; making analog
+     optics exact requires error correction — i.e. a code — i.e. the crystal itself.
+     The optical machine would need the machine as its own error corrector. The bench
+     ruling stands: silicon computes, optics carries and illustrates; polarization is
+     the ideal BUS for the doublet, matter the register, F_p the arithmetic.
