@@ -42,3 +42,26 @@ Grounding tags per the admissibility rule.*
 - Vocabulary note: "condensate" (canon, Amendment 4) aligns with the Bose-condensed
   fraction; He-4 is the bosonic case — no exclusion obstruction to total condensation,
   matching the condensate's O(1) index.
+
+## Addendum: the air-conditioning inverter (the intended reading)
+
+A fixed-speed air conditioner is bang-bang: the compressor runs at full power or not at
+all, over-cooling and restarting against a varying heat load, paying start/stop losses and
+temperature ripple. An inverter drive modulates compressor frequency continuously to MATCH
+the load.
+
+Transfer, on top of the refrigerant entry (challenges pump out adversarial entropy):
+- Classic FRI is the fixed-speed unit: one rate, one challenge regime, uniform query
+  discipline regardless of how the per-round heat load varies down the tower — deep rounds
+  are over-cooled.
+- The inverter is per-round load matching: re-tune rate/arity/security allocation each
+  decimation round to the actual residual error. This is not hypothetical — STIR ("Shift
+  To Improve Rate") and WHIR do exactly this, re-adjusting rate per round for their
+  query savings. STIR/WHIR are inverter air conditioners; the analogy classifies existing
+  systems rather than inventing one. [Grounded: STIR/WHIR at source via field_staircase
+  note's literature check.]
+- Start/stop losses = per-proof setup overhead; recursion/amortization = continuous
+  operation. [HEURISTIC]
+- Design question the reading poses for Crystalline [OPEN]: the tower's per-layer heat
+  load is computable from the norm rigidity accounting — a load-matched (inverter) query
+  and grinding-insulation schedule per layer, replacing the uniform worst-case schedule.
