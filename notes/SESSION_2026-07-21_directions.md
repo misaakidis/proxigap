@@ -124,6 +124,7 @@ prove per-pair is all there is"* — after this session the candidate space is s
 | `norm_per_rung` §1 "four 1/γ's are one object" | narrative unification, not a derivation; the two 1/γ floors bound different objects and differ by factor 2 | `sos_status_narrowed.md` §1 |
 | `norm_per_rung` §2.2 absorption `k ≤ w²/8` | valid but conservative; proved boundary `k ≤ w³/54`, near-tight at w = 3·2^r−1 | `audit` §1 |
 | sweep32 DZ "read at source" | self-contradictory; PDF absent from repo; re-cite the dichotomy as DZ-mod-ℓ (via KKPR) + Voloch/Derksen–Masser-mod-𝔭 | `condenser_lower_bound_verdict.md` §5 |
+| prize-box margins read as challenge-object margins | they are **base-code (m=1)** margins: the interleaved C^{≡m} pays the Lemma-2.10 r-fold cost (271–330 bits at the phase edge — outside the box; inside it, past-Johnson survives at ρ ∈ {1/2,1/4,1/8} with degraded δ\*, and is erased at ρ=1/16). MCA interleaving is FREE (680 Thm 4.7), so the MCA envelope reaches the base δ\*. Single tightening lever: the conservative factor-n agreement-level union | `prize_claim_envelopes_in_phase.md` (post-audit delineation) |
 | gas death "p ≈ n²/4" | capacity law `N_bf^{2/w}` × utilization | `blockfree_census_B4.md` |
 | max-in-deep-sector (raw form) | holds only on full fibres in the tower sense; refuted on the block-free stratum | §3 above |
 
