@@ -86,3 +86,22 @@ loop — soundness. One machine, two duty cycles ("one guarantee read twice").
      The optical machine would need the machine as its own error corrector. The bench
      ruling stands: silicon computes, optics carries and illustrates; polarization is
      the ideal BUS for the doublet, matter the register, F_p the arithmetic.
+
+## Addendum 3 (dialogue): "but optics does FFT" — the reconciliation
+
+Correct challenge; the two statements reconcile precisely:
+- A lens IS a Fourier engine — the most celebrated analog computation there is. But it
+  transforms SPATIAL modes (thousands of amplitude/phase pixels across the wavefront),
+  not polarization. Polarization alone = 2 modes = one doublet (Addendum 2 stands);
+  spatial optics = n modes = the transform. Different resources.
+- What the lens computes is the COMPLEX DFT — approximately (8-12 bits of analog SNR per
+  pass). The NTT is the SAME representation-theoretic object — the character theory of
+  Z/n — realized over F_p instead of C. Same butterflies, same symmetry, different
+  coefficient ring. Light performs the group theory natively; it does not perform the
+  field. No physical process is known that reduces mod p.
+- Near-exception worth recording: exact integer convolution via approximate complex FFT
+  (Schonhage-Strassen-style) needs ~log2(n * c^2) bits of precision — for useful n and
+  coefficient sizes that is 30+ bits, far beyond optical SNR. So an optical front-end
+  can accelerate approximate convolution and tiny exact cases, never the deployed NTT.
+- Canon statement: the lens is the NTT's twin over C — the illustrative incarnation of
+  the inverter; the machine's inverter is the lens made exact by leaving the continuum.
