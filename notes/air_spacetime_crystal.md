@@ -7,6 +7,14 @@ Amendments 1–6 (never "rung"; decimation step / layer / round). Tags: **[VERIF
 confirmed against the AIR/STARK references this session; **[EXACT]** = a rigorous, definitional
 identity; **[SUGGESTIVE]** = analogy-level, not a theorem.*
 
+> **⚠ LABEL CORRECTION (2026-07-22, appended §7; see `time_crystal_direction.md`).** The word **"time
+> crystal"** in this note's title and throughout §0–§2/§6 is a **[MISNOMER]** and must be retired. A
+> (discrete) time crystal is *defined* by the **spontaneous BREAKING** of time-translation symmetry;
+> the AIR trace's uniform transition rule is that symmetry, **unbroken** — the opposite property. The
+> correct term is **temporal lattice** (or, in-canon, **"the trace crystal on the time axis"**). Every
+> EXACT statement below survives verbatim under the corrected label; only "time/spacetime crystal" is
+> wrong. Read §7 before lifting anything from §0–§2.
+
 ---
 
 ## 0. VERDICT (front-loaded)
@@ -307,3 +315,65 @@ is one paragraph. Criterion satisfied — only exact content reaches the body.
 *Primary references (for the paper's `.bib`, paper-writer's call): ethSTARK, ePrint 2021/582
 (Ben-Sasson et al.); the original STARK/APR-ALI paper, ePrint 2018/046 (Ben-Sasson–Bentov–Horesh–
 Riabzev); LogUp, ePrint 2022/1530 (Haböck). No files outside `notes/` touched; no experiments run.*
+
+---
+
+## 7. CORRECTION — "time crystal" is a MISNOMER; the object is a TEMPORAL LATTICE
+
+*Appended 2026-07-22 (physics-audit agent, same branch). Full audit: `time_crystal_direction.md`.
+This section supersedes the label "time crystal" / "spacetime crystal" everywhere above. It does NOT
+retract any EXACT statement — only the physics term of art.*
+
+**The error.** This note demoted "2D spacetime crystal" to "**1D time crystal** + `w`-register motif"
+(§0, §1, §2, §6) and treated that as the crystallographically precise form. The word **"time
+crystal,"** however, is a physics term of art with an exact meaning that is the **opposite** of what
+the AIR has:
+
+- A **(discrete) time crystal** is *defined* by the **spontaneous BREAKING** of (discrete) time-
+  translation symmetry — a driven many-body state that responds at a period **longer** than the drive
+  (subharmonic / period-doubling), stabilized by MBL or prethermalization, rigid to perturbation.
+  [VERIFIED source: Wilczek, PRL 109 160401 (2012) = the ground-state SSB proposal; Watanabe–Oshikawa,
+  PRL 114 251603 (2015) = *Absence of Quantum Time Crystals*, the equilibrium no-go; the Floquet DTC
+  reviews (Else/Khemani/Yao); realized Google Sycamore, Nature 30 Nov 2021, and Randall et al.,
+  Science 2021.]
+- The **AIR trace** has the **opposite** property: the transition rule is **uniform** — the *same*
+  transition polynomial at every clock cycle (fact (d) above) — which **is** discrete time-translation
+  symmetry, **unbroken**. The lattice `⟨g⟩` is imposed by construction (the clock is discrete a
+  priori); nothing spontaneously breaks anything. A structure that HAS a symmetry is not a crystal
+  that BREAKS it.
+
+So "AIR = time crystal" is not an overstatement of degree — it is an **inversion**. If anything, the
+AIR is the analogue of the **Floquet drive** (the symmetric substrate on which a DTC could form), not
+of the symmetry-broken crystal. [MISNOMER.]
+
+**The corrected label.** The AIR domain `⟨g⟩` is a **temporal lattice** — a one-dimensional arithmetic
+lattice whose coordinate is the clock. Equivalently, inside this paper's own canon (where "crystal" =
+"an arithmetic lattice on the circle," an *imposed* periodic structure, not an SSB claim —
+`general_crystal_theorems_G1-G4.md` §0), it is **"the trace crystal, oriented along the time axis."**
+Both are correct; **never** "time crystal" or "spacetime crystal." The nested-crystal statement of §2
+is unaffected: *the trace crystal `⟨g⟩` (order `T`, a temporal lattice) nested inside the code crystal
+`μ_n` (order `n`) at index `1/rate`* — verbatim, minus the two words.
+
+**Two consequences for the ledgers above:**
+
+- §2 dictionary, final rows: "the whole trace as a spacetime crystal → 1D time crystal + motif" is
+  **replaced** by "→ **temporal lattice** (trace crystal on the time axis); NOT a physics time
+  crystal." §6 ledger row "bare AIR is a **1D time crystal + motif**" → "bare AIR is a **temporal
+  lattice** (trace crystal, time axis) + `w`-register motif; the 'time crystal' label is a
+  **[MISNOMER]** — the AIR *has* the time-translation symmetry a DTC *breaks*."
+- The FOLD is **not** the rescue either. One might hope the fold's period-doubling (`n → n/2`) is the
+  DTC-like object, since period-doubling is the DTC signature. It is a **pun**: the fold doubles a
+  **lattice constant** under a **symmetry-preserving** coarse-graining (decimation-in-time, exactly as
+  §4 already frames it), whereas DTC period-doubling doubles a **dynamical response period** under
+  **symmetry-breaking**. Opposite symmetry status, opposite direction (coarsen vs add a slower mode),
+  different sense of "period." §4's stamping of the fold as decimation-in-time (EXACT) / RG-as-process
+  (EXPOSITORY) was already correct and made no DTC claim; this note only forecloses the leap. See
+  `time_crystal_direction.md` §3.
+
+**What is admissible for the paper.** All EXACT content survives (temporal lattice; uniform transition
+= discrete time-translation symmetry; nested `⟨g⟩ ⊂ μ_n`; fold = decimation-in-time). The DTC connection
+is a **NAME, not a mechanism** — no MBL / prethermal / subharmonic-rigidity physics transfers (no drive,
+no heating, no SSB in the AIR/FRI setting). The only admissible DTC appearance is the one already
+correctly scoped in `physical_machine_engineering.md`: a DTC as an *illustration of the clock
+constraint's rigidity* in a museum demonstrator, explicitly tagged [ANALOGY], never as the machine's
+object or mechanism. Disambiguation sentence for the paper: see `time_crystal_direction.md` §5.
