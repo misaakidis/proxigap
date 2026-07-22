@@ -435,3 +435,16 @@ quenched/annealed, self-averaging, glass = non-self-averaging, systematic absenc
   soundness (Crystalline); both meet arithmetic self-averaging (§8) at their optimum.
 - Presentation order per fundamentals-first ruling: §9.1 Diamantane (primitive) before
   §9.2 Crystalline (composition).
+
+## Amendment 6 (2026-07-22) — "rung" retired, canon replacements
+
+"Rung" was orchestrator shorthand (ladder imagery) with no canon standing. Replacements,
+per the precedence rule, apply everywhere including code:
+- One application of the fold μ_m → μ_{m/2}: **decimation step** (canon on two floors:
+  decimation-in-time FFT in signal processing; decimation RG in physics — no conflict).
+- The committed object at each level of the tower: **layer** (established FRI usage).
+- The interactive challenge/commit step in Crystalline: **round** (interactive proofs).
+- "Norm-per-rung rigidity" is retitled the **norm rigidity theorem**; its statement reads
+  "each decimation step contributes a full factor log p".
+- "A Diamantane per rung" → "a Diamantane emitted per layer".
+Subject to user override; user remains the naming authority.
