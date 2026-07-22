@@ -58,3 +58,24 @@ ZERO-KNOWLEDGE = certainty WITHOUT data — the glass masks the witness while th
 certifies the statement; the machine can transfer the truth of a thing while withholding
 the thing. No classical channel has this mode; it is the crystalware channel's
 signature capability.
+
+## Addendum (dialogue): keys printed on glass — the two glasses
+
+User's intended sense: private keys/seeds etched in glass as cold storage, replacing USB.
+Verdict: excellent medium, with one inversion to respect.
+- WHY GLASS BEATS USB [real tech]: flash stores charge that leaks (years-decades) behind
+  a controller running firmware (BadUSB-class attack surface); silica stores permanent
+  structure — no charge, no controller, NO CODE (a medium that cannot execute anything
+  has no exploits), immune to EMP/heat/water, lifetime geological (5D femtosecond
+  nanogratings, Project-Silica-class; consumer tier = laser-engraved quartz tiles).
+  Write-once = tamper-evident: etching is permanent, modification leaves traces —
+  integrity by physics.
+- THE INVERSION: physical glass is TRANSPARENT — readable by anyone with optics. It
+  provides permanence and integrity, NOT confidentiality. Therefore: etch only the
+  OUTPUT of the mathematical glass — ciphertext, passphrase-protected seeds (BIP39 +
+  passphrase), or Shamir shares split across plates in separate places. Never raw keys.
+- THE TWO GLASSES [the frame's sentence]: the cryptographic glass CONCEALS; the silica
+  glass PRESERVES. A proper cold wallet is the first etched into the second — hash-glass
+  output in phase-glass storage. Each does the one job the other cannot.
+- Pleasing detail: 5D silica is read by POLARIZATION microscopy — the nanogratings are
+  birefringent; the archive is interrogated with polarized light, our own probe.
