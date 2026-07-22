@@ -178,3 +178,36 @@ encode the periodic function as grating lines and diffract to read the period �
 NOT Shor and does NOT scale, because materializing the exponentially-long grating is
 exponential work; Shor's only magic is building that grating in superposition, which a CD
 cannot do.
+
+## Clarification: a LITERAL compact disc (not "CD = grating" generically)
+User means an actual compact disc. Two honest points, one a correction.
+
+A CD IS LITERALLY A DIFFRACTION GRATING [EXACT]: the data track is a spiral with ~1.6 um
+pitch (DVD 0.74, Blu-ray 0.32) — that periodicity is why a CD throws RAINBOWS. Shine a
+laser, get diffraction orders; the order angles give the track pitch (the reciprocal
+lattice). So yes, you physically diffract a CD and read its periodicity.
+
+CORRECTION — NOT X-RAYS, use LIGHT [EXACT physics]: the probe wavelength must MATCH the
+feature size (Bragg: n l = 2 d sin th). CD features are ~1 um => visible/near-IR LIGHT
+(~0.5 um) diffracts off them (the rainbow). X-rays (~0.1 nm) are ~10,000x too short — they
+are for ATOMIC crystals (0.1 nm spacing), and would pass through a CD's micron structure
+seeing nothing periodic at their scale. So it is "CD + LASER" or "atomic crystal + X-ray",
+never "CD + X-ray". Probe and lattice constant must match.
+
+GIVING THE INPUT: write the periodic function as the PIT/LAND pattern (a spatial grating
+whose lines encode f(x)); illuminate with a laser; the far-field pattern is the reciprocal
+lattice = the period.
+
+THE SCALING REALITY [EXACT]: a CD holds ~10^10 features. To read the period r of a^x mod N
+by diffraction you need many periods on the disc, and r is EXPONENTIALLY large (~N). So a
+real CD can optically factor only TRIVIALLY SMALL N (a demonstration), never a
+cryptographic N. Same wall: building/holding the exponential grating is the cost; the
+diffraction is free. => a compact disc can DEMONSTRATE optical period-finding for tiny
+numbers; it CANNOT do Shor (no superposition to build the exponential grating; a CD is a
+fixed ~10^10-line classical grating).
+
+ONE LINE: a real compact disc is a micron-pitch diffraction grating you read with a LASER
+(not X-rays — wrong wavelength for micron features); you can encode a small periodic
+function in its pits and diffract to read the period, but the disc holds only ~10^10 lines
+while Shor's periods are exponential, so a CD demonstrates optical factoring of tiny N and
+never does Shor.
