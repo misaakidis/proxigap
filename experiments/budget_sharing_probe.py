@@ -54,8 +54,9 @@ EVENT_CAP = 400                           # cap events/prime for Res (dense prim
 
 def load_bf_m(m):
     path = os.path.join(SCRATCH, f"bf_combos_n32_m{m}.npy")
+    # N_bf = C(32,m) - B*C(32-d0, m-d0) (single full mu8-coset; two cosets need 16>m elts)
     total = math.comb(32, m)
-    bad = B * math.comb(32 - m, m - D0) if m >= D0 else 0   # j=1 incl-excl term
+    bad = B * math.comb(32 - D0, m - D0) if m >= D0 else 0
     nbf = total - bad
     assert os.path.getsize(path) == nbf * m, (os.path.getsize(path), nbf * m)
     return np.memmap(path, dtype=np.int8, mode="r", shape=(nbf, m)), nbf, m
