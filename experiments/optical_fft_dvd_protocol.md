@@ -80,3 +80,37 @@ WHAT NOBODY SEEMS TO HAVE DONE (the honest gap):
 NET: the experiment reuses 100% standard, validated physics (DVD grating + 4f Fourier
 optics); its only originality is the FRAMING (optical dualization as the machine's read
 path) and the honest side-by-side of "light does the FT / light cannot certify".
+
+## Can I run a zkVM "over" this optical experiment? — honest architecture
+DIRECT ANSWER: NO. The optical bench and a zkVM are on opposite sides of the exact/
+approximate wall. A zkVM needs EXACT F_p arithmetic + exact NTT + hashing + Merkle + FRI +
+soundness; the optical bench gives an ANALOG |FT|^2 (approximate, ~8-bit, PHASE LOST). It
+cannot perform ANY of the zkVM's exact/certify operations — not even accelerate the NTT
+(the zkVM's NTT must be exact over F_p; optics returns an approximate power spectrum over C,
+useless for the exact low-degree extension). The certify is digital, full stop.
+
+WHAT THE OPTICAL BENCH CAN HONESTLY DO ALONGSIDE A REAL (DIGITAL) zkVM — three bounded roles:
+1. DEMONSTRATION / PEDAGOGY: run the real zkVM in software (rust/), and use the optical
+   bench to VISUALIZE the verifier's "diffract-and-read" step as literal light (dualization
+   made visible). The light shows the principle; the silicon does the proof. A museum/
+   teaching pairing, not a computation.
+2. PHYSICAL RANDOMNESS: laser SPECKLE / shot noise -> a hardware entropy source (QRNG-style)
+   for setup or prover blinding. Real but tiny; the arithmetic core stays deterministic
+   (hash-based Fiat-Shamir needs no physical entropy, but setup/ZK-blinding can use it).
+3. ARCHIVE (the strongest real combination): the DIGITAL zkVM produces the proof; BURN it to
+   the DVD with its native RS coding -> a self-proving optical archive
+   (dvd_player_and_zkevm.md). The DVD stores + error-corrects; it does not compute.
+
+THE CONCRETE BUILDABLE PROJECT ("zkVM + optical experiment", each doing its honest job):
+  a. Run a real zkVM / the rust/ crystalline prover on a CPU-FPGA -> proof pi.  [EXACT, digital]
+  b. Burn (Diamantane record + pi) to a writable DVD via its RS interface.       [archive]
+  c. Optical bench: illuminate a written pattern, show the |FT|^2 diffraction     [demo]
+     peaks reading a period = the verifier's diffraction step, as light.
+  d. (optional) speckle -> QRNG feeding setup entropy.                            [randomness]
+Nowhere does light run the zkVM; light DEMONSTRATES one step, ARCHIVES the output, and
+RANDOMIZES the setup. The proof itself is exact silicon arithmetic.
+
+ONE LINE: you cannot run a zkVM over the optical experiment (analog |FT|^2 cannot do exact
+F_p certify); run the zkVM in software and let the optical bench VISUALIZE the verifier's
+diffraction, the DVD ARCHIVE the proof (RS-coded), and speckle RANDOMIZE the setup — three
+honest roles, none of them the compute/certify, which stays digital.
