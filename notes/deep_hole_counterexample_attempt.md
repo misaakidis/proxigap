@@ -11,41 +11,86 @@ verification (below). Per `RESEARCH_METHODOLOGY.md` §7. No file modified; no co
 
 ---
 
+## CORRECTION 2026-07-23 (post independent-judge review; `judge_deep_hole.md`)
+
+*Per `RESEARCH_METHODOLOGY.md` §6 — recorded, not silently rewritten. The judge confirmed the
+**single-pole collapse lemma is SOUND, exact, and scale-independent** (the `(x−a)`-twist is a Hamming
+isometry, `a ∉ μ_n`; every bad-`z` witness has `(x−a)c ∈ RS_{<k+1}`, reproduced 100% independently).
+Two overclaims are retracted:*
+
+- **[MAJOR — retract the §3 sums-of-deep-holes collapse].** The `m=1` magic works **only** because
+  `V′ = 1` is a *constant*, so `(x−a)RS_{<k} + ⟨1⟩ = RS_{<k+1}` is a **standard** RS code T1 covers.
+  For `m ≥ 2`, `V′` has degree `m−1 ≥ 1` (non-constant), and `V·RS_{<k} + ⟨V′⟩` is a dimension-`(k+1)`
+  **non-standard** code that un-scales (by nowhere-zero `V`) back to `RS_{<k} + ⟨f₂⟩` with
+  `deg f₂ = n−1` — the **original high-degree `[GATED:C1]` object**. T4's low-degree theorem assumes a
+  *standard* base code, so "few deep holes ⟹ low-degree ⟹ `[THM]`-poly" **mis-applies T4** and is
+  withdrawn. Corrected status: **single-pole deep holes collapse (proven); tuned COMBINATIONS of deep
+  holes are NOT shown to collapse — that escape is formally OPEN.** Numerically no escape found (sums
+  track the single pole to ratio 1.0 at every tested radius), but `n≤16` gives a strip interior only
+  0–1 integers wide, so it is **unrefuted-but-undecided, not blocked.**
+- **[MINOR — the headline "verification" table is at the capacity edge].** `556≤560, 1797≤1820,
+  4784≤4960` are measured at `a = k+1`, where `|Λ(RS_{<k+1})| = C(n,k+1)` is the **fully saturated,
+  vacuous** list (`560=C(16,3)`, `1820=C(16,4)`, `4960=C(32,3)` exactly). These confirm the
+  **`(x−a)`-twist ALGEBRA and the containment `|Γ| ≤ list`**, NOT poly-control in-strip. The in-strip
+  poly-boundedness rests on the **T1 lemma (scale-independent)** — `|Γ| ≤ Λ_max(RS_{<k+1}, a)`, which
+  is `Λ₀=poly` *above `RS_{<k+1}`'s melting/injectivity threshold* (holds at the deployed prize box;
+  there is an `O(1/n)` sub-band near the strip's capacity edge where the augmented code is melted and
+  the bound is the open `Λ_max`, not `Λ₀`) — not on these edge numerics.
+
+*Retained as SOUND: the single-pole collapse lemma (§2), the capacity-regime/strip-disjointness for
+single poles (§5), the BKR additive contrast (§6, tagged down to `[DERIV]` on the multiplicative-twist
+half). The §0 verdict, §3, §7 are rescoped below.*
+
+---
+
 ## 0. Verdict, front-loaded
 
 > **NO GLASS. Deep holes CANNOT produce a super-polynomial cluster on `μ_n` in the covered strip —
 > they provably COLLAPSE to the T1-controlled fixed-word slice. This is a real no-glass result
-> (outcome (b) CONSTRUCTION FAILS), with an exact structural lemma and a scale-independent reason,
-> not merely a failed search.**
+> not a whole-family "no-glass THM".**
 >
-> **THE DEEP-HOLE COLLAPSE LEMMA `[THM-adjacent: exact algebra + MEASURED-exact verification]`.** On
-> `μ_n`, a single-deep-hole fold line `{f₁ + z·(1/(x−a))}` (`a ∉ μ_n`) has bad-parameter count
+> **SINGLE-POLE: structurally blocked (exact lemma). ENGINEERED COMBINATIONS: undecided (no
+> counterexample found, but not closed).**
+>
+> **THE SINGLE-POLE COLLAPSE LEMMA `[THM: exact algebra + MEASURED-exact verification of the twist]`.**
+> On `μ_n`, a single-deep-hole fold line `{f₁ + z·(1/(x−a))}` (`a ∉ μ_n`, so `x−a` is nowhere zero —
+> a Hamming isometry) has bad-parameter count
 > ```
 >     |Γ|  =  #{z : ∃ c ∈ RS_{<k}, agr(c, f₁ + z/(x−a)) ≥ a_thr}
 >          ≤  |Λ( RS_{<k+1}, agreement ≥ a_thr, g )|,   g := (x−a)·f₁,
 > ```
 > the **fixed-word list of the STANDARD code `RS_{<k+1}` on `μ_n`** around the fixed word `g`. Reason:
-> `z` is bad iff `z = (x−a)(c − f₁)` is *constant* on the agreement set, i.e. `Q := (x−a)c` (which
-> lies in `(x−a)RS_{<k}`) agrees with `g + z·𝟙` there — a **constant-generator** line; and the
-> augmented code `D = (x−a)RS_{<k} + ⟨𝟙⟩ = RS_{<k+1}` **exactly** (dim `k+1`, both `⊆ RS_{<k+1}`,
-> intersection `0`). So every bad `z`'s codeword `c` satisfies `(x−a)c ∈ RS_{<k+1}`, and the
-> deep-hole clusters are exactly the fixed-word list of standard RS on `μ_n` — which **norm-rigidity
-> T1 confines to the condensate `Λ₀ = poly`** in the covered strip. **Deep holes are pinned to the
-> Λ₀ (fixed-word) slice; they cannot glass.**
+> `z` is bad iff `z = (x−a)(c − f₁)` is *constant* on the agreement set, i.e. `Q := (x−a)c` (in
+> `(x−a)RS_{<k}`) agrees with `g + z·𝟙` there — a **constant-generator** line; and the augmented code
+> `D = (x−a)RS_{<k} + ⟨𝟙⟩ = RS_{<k+1}` **exactly** (dim `k+1`; the `𝟙` is *constant* — this is what
+> makes `D` STANDARD, and it is special to `m=1`). So a single deep hole is monomially equivalent to a
+> **constant-generator (degree-0)** line over standard `RS_{<k+1}`, reducing deep-hole-C1 to the
+> ordinary fixed-word `Λ_max(RS_{<k+1})` question — which **T1 closes above `RS_{<k+1}`'s
+> injectivity/melting threshold** (incl. the deployed prize box). **Single deep holes add NO new
+> counterexample mechanism.**
 >
-> **Verified exactly** (`n=16,32`, `k=2,3`): for **every** bad `z` (556 / 1797 / 4784 of them),
-> `(x−a)c ∈ RS_{<k+1}` — `100%`; and `|Γ| ≤ |Λ(RS_{<k+1})|` holds with the counts `556 ≤ 560`,
-> `1797 ≤ 1820`, `4784 ≤ 4960`. **Growth signature** (`deep_hole_hunt.py`, `n=16→48`): deep-hole
-> worst-case `|Γ|` = the random baseline to `ratio 1.0` at every radius — **no enhancement over the
-> annealed/typical family**, at any scale probed.
+> **ENGINEERED COMBINATIONS — OPEN (retracted overclaim).** For a sum `Σ_{i=1}^m 1/(x−a_i)`, the
+> twisted generator `V′` has degree `m−1 ≥ 1` (NON-constant for `m ≥ 2`), so the augmented code is a
+> **non-standard** dim-`(k+1)` code that un-scales back to the *original* high-degree `[GATED:C1]`
+> object — T1's low-degree theorem does **not** apply. So **tuned combinations of deep holes are NOT
+> shown to collapse.** Numerically they show no enhancement (sums track the single pole to `ratio 1.0`
+> at every tested radius, `n≤48`), but the strip interior is 0–1 integers wide at that scale, so this
+> is **unrefuted-but-undecided**, not blocked.
 >
-> **The regime answer (Q1, decisive).** Deep holes give a *large* bad-count only at the **capacity
-> edge** (`a_thr → k`, where the fixed-word list `|Λ(RS_{<k+1})| → C(n,k+1)` is huge and T1 is
-> vacuous) — **above the covered strip**. That is exactly the regime where Crites–Stewart broke
-> *up-to-capacity* (`γ = 0`). In the **covered strip** (`γ > γ*`, agreement above the RS_{<k+1}
-> Johnson threshold) the same list is condensate-small (T1-bounded). **So deep-hole clusters are a
-> capacity-regime phenomenon, disjoint from C1's strip statement — C1 is untouched, and in fact
-> SUPPORTED: the one named counterexample route is structurally blocked on `μ_n`.**
+> **Twist verified exactly** (`n=8,16,32`, `k=2,3`): for **every** bad `z`, `(x−a)c ∈ RS_{<k+1}` —
+> `100%`; and the containment `|Γ| ≤ |Λ(RS_{<k+1})|` holds (`556 ≤ 560`, `1797 ≤ 1820`, `4784 ≤ 4960`).
+> **⚠ Caveat:** these counts are at `a_thr = k+1` = the **capacity edge** of `RS_{<k+1}`, where the
+> RHS `= C(n,k+1)` is the **saturated, vacuous** list — so they confirm the **twist algebra and the
+> containment**, NOT poly-control. In-strip poly-boundedness rests on the T1 lemma (scale-independent),
+> not on these edge numbers.
+>
+> **The regime answer (Q1, for single poles).** A single deep hole gives a *large* bad-count only at
+> the **capacity edge** (`a_thr → k`, where `|Λ(RS_{<k+1})| → C(n,k+1)` and T1 is vacuous) — the
+> regime where Crites–Stewart broke *up-to-capacity* (`γ = 0`). Above `RS_{<k+1}`'s melting threshold
+> (which covers the deployed prize box, and all but an `O(1/n)` sub-band near the strip's capacity
+> edge) the same list is condensate-small. **So single-pole deep-hole clusters are a capacity-regime
+> phenomenon, disjoint from C1's deployed strip — the single-pole route is structurally blocked; the
+> combination route is open. C1 is supported for the tested route, not proved.**
 
 ---
 
