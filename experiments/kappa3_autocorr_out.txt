@@ -1,0 +1,610 @@
+kappa=3 shift-variable autocorrelation measurement (dense t-line = corpus S_NP threshold convention)
+--- DIRECT CHECK p=41 d=5 (brute force over d^6 ordered pairs) ---
+  max rel err C_tau (factorized vs direct) = 1.64e-16
+  max rel err P_tau (locus vs direct)      = 1.46e-16
+  paired mass off Tau0 (must be 0)          = 0.00e+00
+  S_NP factorized=-2.6335653e+08 vs AGG-PAIRED=-2.6335653e+08 rel=3.39e-16
+  I5 PASS
+--- DIRECT CHECK p=97 d=8 (brute force over d^6 ordered pairs) ---
+  max rel err C_tau (factorized vs direct) = 2.11e-16
+  max rel err P_tau (locus vs direct)      = 1.41e-16
+  paired mass off Tau0 (must be 0)          = 6.10e-05
+  S_NP factorized=-2.5672271e+10 vs AGG-PAIRED=-2.5672271e+10 rel=1.49e-15
+  I5 PASS
+=== p=41 d=5 s=8 rho=s/sqrt(p)=1.249 v2(p-1)=3 [0.0s] ===
+  identities I1=1.5e-16/1.5e-16 I2=3.9e-16 I3=0.0e+00 I4=3.8e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.743   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=12 n_wall=12
+    gen : med=1.191e+07 max=1.353e+07  med/B1[d^1.5 p^3.5]=2.4141
+    wall: med=1.213e+07 max=2.183e+07  med/(d^2 p^4)=0.1718   wall/gen med ratio=1.02
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=12
+  top-5 |C^NP|: tau=(4, 1, 0) wall 2.18e+07; tau=(1, 4, 0) wall 2.18e+07; tau=(4, 0, 1) wall 2.18e+07; tau=(0, 4, 1) wall 2.18e+07; tau=(1, 0, 4) wall 2.18e+07
+  S_NP=-2.63357e+08+1.7e-08i  KEY=|S_NP|/d^4p^3.5=0.9548 (/d^5: 0.19096)
+    S_wall=-1.4562e+08  KEY_wall=0.5280   S_gen=-1.17737e+08+1.1e-08i  KEY_gen=0.4269
+    gen tau-coherence |S_gen|/Sum|C|=0.8237  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.918  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.048 (line convention only)
+=== p=41 d=8 s=5 rho=s/sqrt(p)=0.781 v2(p-1)=3 [0.0s] ===
+  identities I1=1.4e-16/1.4e-16 I2=1.7e-16 I3=1.3e-16 I4=6.9e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.646   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=42 n_wall=21
+    gen : med=1.909e+07 max=2.661e+07  med/B1[d^1.5 p^3.5]=1.9114
+    wall: med=3.694e+07 max=4.588e+07  med/(d^2 p^4)=0.2042   wall/gen med ratio=1.94
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=21
+  top-5 |C^NP|: tau=(4, 4, 0) wall 4.59e+07; tau=(4, 0, 4) wall 4.59e+07; tau=(0, 4, 4) wall 4.59e+07; tau=(3, 0, 5) wall 4.24e+07; tau=(0, 5, 3) wall 4.24e+07
+  S_NP=-1.55441e+09+9.7e-08i  KEY=|S_NP|/d^4p^3.5=0.8599 (/d^5: 0.10749)
+    S_wall=-7.75329e+08  KEY_wall=0.4289   S_gen=-7.79084e+08+2e-08i  KEY_gen=0.4310
+    gen tau-coherence |S_gen|/Sum|C|=0.9640  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.985  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 0.156 (line convention only)
+=== p=73 d=9 s=8 rho=s/sqrt(p)=0.936 v2(p-1)=3 [0.0s] ===
+  identities I1=1.6e-16/1.6e-16 I2=5.4e-16 I3=0.0e+00 I4=3.4e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.708   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=56 n_wall=24
+    gen : med=2.332e+08 max=3.717e+08  med/B1[d^1.5 p^3.5]=2.5981
+    wall: med=3.988e+08 max=4.859e+08  med/(d^2 p^4)=0.1734   wall/gen med ratio=1.71
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=24
+  top-5 |C^NP|: tau=(8, 1, 0) wall 4.86e+08; tau=(8, 0, 1) wall 4.86e+08; tau=(1, 8, 0) wall 4.86e+08; tau=(1, 0, 8) wall 4.86e+08; tau=(0, 8, 1) wall 4.86e+08
+  S_NP=-2.10872e+10+2.4e-07i  KEY=|S_NP|/d^4p^3.5=0.9670 (/d^5: 0.10744)
+    S_wall=-9.68024e+09  KEY_wall=0.4439   S_gen=-1.1407e+10-2.4e-07i  KEY_gen=0.5231
+    gen tau-coherence |S_gen|/Sum|C|=0.8717  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.954  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 0.319 (line convention only)
+=== p=97 d=8 s=12 rho=s/sqrt(p)=1.218 v2(p-1)=5 [0.0s] ===
+  identities I1=0.0e+00/1.9e-18 I2=1.5e-16 I3=1.3e-16 I4=1.6e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.676   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=42 n_wall=21
+    gen : med=3.754e+08 max=5.703e+08  med/B1[d^1.5 p^3.5]=1.8456
+    wall: med=6.122e+08 max=1.171e+09  med/(d^2 p^4)=0.1080   wall/gen med ratio=1.63
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=21
+  top-5 |C^NP|: tau=(7, 0, 1) wall 1.17e+09; tau=(1, 0, 7) wall 1.17e+09; tau=(0, 7, 1) wall 1.17e+09; tau=(0, 1, 7) wall 1.17e+09; tau=(7, 1, 0) wall 1.17e+09
+  S_NP=-2.56723e+10+2.3e-06i  KEY=|S_NP|/d^4p^3.5=0.6973 (/d^5: 0.08716)
+    S_wall=-1.43114e+10  KEY_wall=0.3887   S_gen=-1.13609e+10+8.5e-07i  KEY_gen=0.3086
+    gen tau-coherence |S_gen|/Sum|C|=0.7805  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.899  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 0.630 (line convention only)
+=== p=97 d=12 s=8 rho=s/sqrt(p)=0.812 v2(p-1)=5 [0.0s] ===
+  identities I1=1.8e-16/1.8e-16 I2=3.7e-16 I3=1.5e-16 I4=9.3e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.721   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=110 n_wall=33
+    gen : med=9.432e+08 max=1.785e+09  med/B1[d^1.5 p^3.5]=2.5242
+    wall: med=2.096e+09 max=2.26e+09  med/(d^2 p^4)=0.1644   wall/gen med ratio=2.22
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=33
+  top-5 |C^NP|: tau=(10, 2, 0) wall 2.26e+09; tau=(2, 10, 0) wall 2.26e+09; tau=(0, 10, 2) wall 2.26e+09; tau=(10, 0, 2) wall 2.26e+09; tau=(2, 0, 10) wall 2.26e+09
+  S_NP=-1.53494e+11+2.6e-06i  KEY=|S_NP|/d^4p^3.5=0.8235 (/d^5: 0.06863)
+    S_wall=-6.42307e+10  KEY_wall=0.3446   S_gen=-8.92638e+10+1.2e-07i  KEY_gen=0.4789
+    gen tau-coherence |S_gen|/Sum|C|=0.8703  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.955  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.108 (line convention only)
+=== p=113 d=8 s=14 rho=s/sqrt(p)=1.317 v2(p-1)=4 [0.0s] ===
+  identities I1=1.5e-16/1.5e-16 I2=1.7e-18 I3=0.0e+00 I4=4.6e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.707   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=42 n_wall=21
+    gen : med=9.468e+08 max=1.147e+09  med/B1[d^1.5 p^3.5]=2.7281
+    wall: med=5.926e+08 max=1.215e+09  med/(d^2 p^4)=0.0568   wall/gen med ratio=0.63
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=21
+  top-5 |C^NP|: tau=(6, 2, 0) wall 1.21e+09; tau=(2, 6, 0) wall 1.21e+09; tau=(6, 0, 2) wall 1.21e+09; tau=(2, 0, 6) wall 1.21e+09; tau=(0, 6, 2) wall 1.21e+09
+  S_NP=-2.61667e+10+1.8e-07i  KEY=|S_NP|/d^4p^3.5=0.4165 (/d^5: 0.05206)
+    S_wall=-1.06327e+10  KEY_wall=0.1692   S_gen=-1.5534e+10-1.8e-07i  KEY_gen=0.2473
+    gen tau-coherence |S_gen|/Sum|C|=0.4838  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.789  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 4.387 (line convention only)
+=== p=113 d=14 s=8 rho=s/sqrt(p)=0.753 v2(p-1)=4 [0.0s] ===
+  identities I1=0.0e+00/3.3e-18 I2=4.9e-18 I3=0.0e+00 I4=1.9e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.700   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=156 n_wall=39
+    gen : med=2.264e+09 max=3.585e+09  med/B1[d^1.5 p^3.5]=2.8173
+    wall: med=4.433e+09 max=6.399e+09  med/(d^2 p^4)=0.1387   wall/gen med ratio=1.96
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=39
+  top-5 |C^NP|: tau=(7, 7, 0) wall 6.4e+09; tau=(7, 0, 7) wall 6.4e+09; tau=(0, 7, 7) wall 6.4e+09; tau=(11, 3, 0) wall 5.43e+09; tau=(11, 0, 3) wall 5.43e+09
+  S_NP=-4.16179e+11-3.8e-06i  KEY=|S_NP|/d^4p^3.5=0.7063 (/d^5: 0.05045)
+    S_wall=-1.66872e+11  KEY_wall=0.2832   S_gen=-2.49307e+11+0i  KEY_gen=0.4231
+    gen tau-coherence |S_gen|/Sum|C|=0.7566  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.930  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.620 (line convention only)
+=== p=157 d=13 s=12 rho=s/sqrt(p)=0.958 v2(p-1)=2 [0.0s] ===
+  identities I1=1.6e-16/1.6e-16 I2=1.1e-17 I3=0.0e+00 I4=4.2e-17 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.738   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=132 n_wall=36
+    gen : med=3.718e+09 max=8.218e+09  med/B1[d^1.5 p^3.5]=1.6359
+    wall: med=1.012e+10 max=1.666e+10  med/(d^2 p^4)=0.0986   wall/gen med ratio=2.72
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=36
+  top-5 |C^NP|: tau=(10, 3, 0) wall 1.67e+10; tau=(3, 10, 0) wall 1.67e+10; tau=(0, 10, 3) wall 1.67e+10; tau=(0, 3, 10) wall 1.67e+10; tau=(10, 0, 3) wall 1.67e+10
+  S_NP=-7.89481e+11-6.9e-05i  KEY=|S_NP|/d^4p^3.5=0.5701 (/d^5: 0.04385)
+    S_wall=-3.84212e+11  KEY_wall=0.2774   S_gen=-4.05268e+11-3.8e-05i  KEY_gen=0.2926
+    gen tau-coherence |S_gen|/Sum|C|=0.7602  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.913  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.080 (line convention only)
+=== p=193 d=12 s=16 rho=s/sqrt(p)=1.152 v2(p-1)=6 [0.0s] ===
+  identities I1=0.0e+00/1.5e-18 I2=3.3e-16 I3=0.0e+00 I4=2.9e-17 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.748   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=110 n_wall=33
+    gen : med=9.469e+09 max=1.665e+10  med/B1[d^1.5 p^3.5]=2.2808
+    wall: med=2.245e+10 max=2.588e+10  med/(d^2 p^4)=0.1124   wall/gen med ratio=2.37
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=33
+  top-5 |C^NP|: tau=(11, 1, 0) wall 2.59e+10; tau=(1, 11, 0) wall 2.59e+10; tau=(11, 0, 1) wall 2.59e+10; tau=(1, 0, 11) wall 2.59e+10; tau=(0, 11, 1) wall 2.59e+10
+  S_NP=-1.4634e+12-4.6e-05i  KEY=|S_NP|/d^4p^3.5=0.7066 (/d^5: 0.05889)
+    S_wall=-5.95954e+11  KEY_wall=0.2878   S_gen=-8.67445e+11-1.7e-05i  KEY_gen=0.4189
+    gen tau-coherence |S_gen|/Sum|C|=0.7770  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.937  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.840 (line convention only)
+=== p=193 d=16 s=12 rho=s/sqrt(p)=0.864 v2(p-1)=6 [0.0s] ===
+  identities I1=3.1e-16/3.1e-16 I2=1.4e-16 I3=0.0e+00 I4=1.3e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.765   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=210 n_wall=45
+    gen : med=1.498e+10 max=2.621e+10  med/B1[d^1.5 p^3.5]=2.3434
+    wall: med=2.789e+10 max=5.645e+10  med/(d^2 p^4)=0.0785   wall/gen med ratio=1.86
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=45
+  top-5 |C^NP|: tau=(11, 0, 5) wall 5.64e+10; tau=(5, 0, 11) wall 5.64e+10; tau=(0, 11, 5) wall 5.64e+10; tau=(0, 5, 11) wall 5.64e+10; tau=(11, 5, 0) wall 5.64e+10
+  S_NP=-3.03821e+12-9.2e-05i  KEY=|S_NP|/d^4p^3.5=0.4642 (/d^5: 0.02901)
+    S_wall=-1.55061e+12  KEY_wall=0.2369   S_gen=-1.48761e+12-3.1e-05i  KEY_gen=0.2273
+    gen tau-coherence |S_gen|/Sum|C|=0.5324  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.866  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 0.636 (line convention only)
+=== p=241 d=10 s=24 rho=s/sqrt(p)=1.546 v2(p-1)=4 [0.0s] ===
+  identities I1=1.2e-16/1.2e-16 I2=2.2e-16 I3=2.1e-16 I4=4.1e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.720   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=72 n_wall=27
+    gen : med=1.912e+10 max=2.61e+10  med/B1[d^1.5 p^3.5]=2.7828
+    wall: med=2.019e+10 max=2.991e+10  med/(d^2 p^4)=0.0599   wall/gen med ratio=1.06
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=27
+  top-5 |C^NP|: tau=(8, 0, 2) wall 2.99e+10; tau=(0, 8, 2) wall 2.99e+10; tau=(2, 8, 0) wall 2.99e+10; tau=(2, 0, 8) wall 2.99e+10; tau=(8, 2, 0) wall 2.99e+10
+  S_NP=-9.70573e+11-6.1e-05i  KEY=|S_NP|/d^4p^3.5=0.4467 (/d^5: 0.04467)
+    S_wall=-5.43526e+11  KEY_wall=0.2501   S_gen=-4.27046e+11+6.1e-05i  KEY_gen=0.1965
+    gen tau-coherence |S_gen|/Sum|C|=0.3523  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.738  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 20.916 (line convention only)
+=== p=241 d=24 s=10 rho=s/sqrt(p)=0.644 v2(p-1)=4 [0.0s] ===
+  identities I1=1.6e-16/1.6e-16 I2=4.1e-16 I3=1.2e-16 I4=1.2e-17 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.760   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=506 n_wall=69
+    gen : med=6.065e+10 max=1.306e+11  med/B1[d^1.5 p^3.5]=2.3738
+    wall: med=1.793e+11 max=2.613e+11  med/(d^2 p^4)=0.0923   wall/gen med ratio=2.96
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=69
+  top-5 |C^NP|: tau=(12, 12, 0) wall 2.61e+11; tau=(12, 0, 12) wall 2.61e+11; tau=(0, 12, 12) wall 2.61e+11; tau=(22, 2, 0) wall 2.56e+11; tau=(2, 22, 0) wall 2.56e+11
+  S_NP=-3.58889e+13-0.0013i  KEY=|S_NP|/d^4p^3.5=0.4978 (/d^5: 0.02074)
+    S_wall=-1.28478e+13  KEY_wall=0.1782   S_gen=-2.30411e+13-0.00061i  KEY_gen=0.3196
+    gen tau-coherence |S_gen|/Sum|C|=0.7250  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.934  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 2.566 (line convention only)
+=== p=257 d=16 s=16 rho=s/sqrt(p)=0.998 v2(p-1)=8 [0.0s] ===
+  identities I1=0.0e+00/1.3e-20 I2=1.7e-16 I3=1.5e-16 I4=0.0e+00 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.744   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=210 n_wall=45
+    gen : med=4.752e+10 max=8.36e+10  med/B1[d^1.5 p^3.5]=2.7285
+    wall: med=9.324e+10 max=1.119e+11  med/(d^2 p^4)=0.0835   wall/gen med ratio=1.96
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=45
+  top-5 |C^NP|: tau=(12, 0, 4) wall 1.12e+11; tau=(0, 12, 4) wall 1.12e+11; tau=(12, 4, 0) wall 1.12e+11; tau=(0, 4, 12) wall 1.12e+11; tau=(4, 12, 0) wall 1.12e+11
+  S_NP=-1.08698e+13+0.00073i  KEY=|S_NP|/d^4p^3.5=0.6095 (/d^5: 0.03809)
+    S_wall=-3.78001e+12  KEY_wall=0.2120   S_gen=-7.08983e+12+0.00037i  KEY_gen=0.3975
+    gen tau-coherence |S_gen|/Sum|C|=0.8115  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.942  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 13.457 (line convention only)
+=== p=337 d=14 s=24 rho=s/sqrt(p)=1.307 v2(p-1)=4 [0.0s] ===
+  identities I1=0.0e+00/1.3e-18 I2=1.6e-16 I3=0.0e+00 I4=8.8e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.747   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=156 n_wall=39
+    gen : med=9.374e+10 max=1.741e+11  med/B1[d^1.5 p^3.5]=2.5470
+    wall: med=1.202e+11 max=1.659e+11  med/(d^2 p^4)=0.0476   wall/gen med ratio=1.28
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=39
+  top-5 |C^NP|: tau=(12, 7, 9) half 1.74e+11; tau=(9, 12, 7) half 1.74e+11; tau=(7, 12, 9) half 1.74e+11; tau=(7, 9, 12) half 1.74e+11; tau=(7, 5, 2) half 1.74e+11
+  S_NP=-1.23338e+13+0.00024i  KEY=|S_NP|/d^4p^3.5=0.4570 (/d^5: 0.03264)
+    S_wall=-4.49094e+12  KEY_wall=0.1664   S_gen=-7.84283e+12-0.00012i  KEY_gen=0.2906
+    gen tau-coherence |S_gen|/Sum|C|=0.5006  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.847  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 6.571 (line convention only)
+=== p=337 d=24 s=14 rho=s/sqrt(p)=0.763 v2(p-1)=4 [0.0s] ===
+  identities I1=1.6e-16/1.6e-16 I2=1.3e-16 I3=0.0e+00 I4=1.2e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.775   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=506 n_wall=69
+    gen : med=1.918e+11 max=3.11e+11  med/B1[d^1.5 p^3.5]=2.3216
+    wall: med=5.585e+11 max=7.976e+11  med/(d^2 p^4)=0.0752   wall/gen med ratio=2.91
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=69
+  top-5 |C^NP|: tau=(16, 8, 0) wall 7.98e+11; tau=(8, 16, 0) wall 7.98e+11; tau=(16, 0, 8) wall 7.98e+11; tau=(8, 0, 16) wall 7.98e+11; tau=(0, 16, 8) wall 7.98e+11
+  S_NP=-1.01337e+14+0.0034i  KEY=|S_NP|/d^4p^3.5=0.4347 (/d^5: 0.01811)
+    S_wall=-3.85058e+13  KEY_wall=0.1652   S_gen=-6.2831e+13+0.0015i  KEY_gen=0.2695
+    gen tau-coherence |S_gen|/Sum|C|=0.6679  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.925  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.347 (line convention only)
+=== p=433 d=18 s=24 rho=s/sqrt(p)=1.153 v2(p-1)=4 [0.0s] ===
+  identities I1=2.7e-16/2.7e-16 I2=4.3e-16 I3=2.1e-16 I4=1.8e-17 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.771   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=272 n_wall=51
+    gen : med=2.26e+11 max=4.912e+11  med/B1[d^1.5 p^3.5]=1.7516
+    wall: med=4.832e+11 max=8.691e+11  med/(d^2 p^4)=0.0424   wall/gen med ratio=2.14
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=51
+  top-5 |C^NP|: tau=(13, 5, 0) wall 8.69e+11; tau=(13, 0, 5) wall 8.69e+11; tau=(5, 13, 0) wall 8.69e+11; tau=(5, 0, 13) wall 8.69e+11; tau=(0, 13, 5) wall 8.69e+11
+  S_NP=-4.1111e+13-0.0024i  KEY=|S_NP|/d^4p^3.5=0.2318 (/d^5: 0.01288)
+    S_wall=-2.45814e+13  KEY_wall=0.1386   S_gen=-1.65295e+13-0.00098i  KEY_gen=0.0932
+    gen tau-coherence |S_gen|/Sum|C|=0.2669  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.738  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 14.831 (line convention only)
+=== p=433 d=24 s=18 rho=s/sqrt(p)=0.865 v2(p-1)=4 [0.0s] ===
+  identities I1=0.0e+00/3.4e-19 I2=3.6e-18 I3=1.8e-16 I4=1.5e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.776   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=506 n_wall=69
+    gen : med=3.57e+11 max=9.066e+11  med/B1[d^1.5 p^3.5]=1.7975
+    wall: med=8.512e+11 max=1.657e+12  med/(d^2 p^4)=0.0420   wall/gen med ratio=2.38
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=69
+  top-5 |C^NP|: tau=(12, 12, 0) wall 1.66e+12; tau=(12, 0, 12) wall 1.66e+12; tau=(0, 12, 12) wall 1.66e+12; tau=(20, 0, 4) wall 1.54e+12; tau=(0, 20, 4) wall 1.54e+12
+  S_NP=-1.34718e+14+0.0078i  KEY=|S_NP|/d^4p^3.5=0.2404 (/d^5: 0.01002)
+    S_wall=-7.04167e+13  KEY_wall=0.1256   S_gen=-6.43014e+13+0.0039i  KEY_gen=0.1147
+    gen tau-coherence |S_gen|/Sum|C|=0.3470  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.813  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 29.562 (line convention only)
+=== p=577 d=8 s=72 rho=s/sqrt(p)=2.997 v2(p-1)=6 [0.0s] ===
+  identities I1=2.1e-16/2.1e-16 I2=3.0e-18 I3=1.9e-16 I4=1.3e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.726   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=42 n_wall=21
+    gen : med=3.168e+11 max=4.476e+11  med/B1[d^1.5 p^3.5]=3.0338
+    wall: med=1.409e+11 max=1.439e+11  med/(d^2 p^4)=0.0199   wall/gen med ratio=0.44
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=21
+  top-5 |C^NP|: tau=(6, 4, 6) eqpair+half 4.48e+11; tau=(4, 6, 6) eqpair+half 4.48e+11; tau=(6, 6, 4) eqpair+half 4.48e+11; tau=(2, 2, 4) eqpair+half 4.48e+11; tau=(4, 2, 2) eqpair+half 4.48e+11
+  S_NP=-5.19727e+12-0.00079i  KEY=|S_NP|/d^4p^3.5=0.2750 (/d^5: 0.03437)
+    S_wall=-2.17621e+12  KEY_wall=0.1151   S_gen=-3.02106e+12-0.00012i  KEY_gen=0.1598
+    gen tau-coherence |S_gen|/Sum|C|=0.2139  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.578  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 27.668 (line convention only)
+=== p=577 d=12 s=48 rho=s/sqrt(p)=1.998 v2(p-1)=6 [0.0s] ===
+  identities I1=1.3e-16/1.3e-16 I2=1.1e-16 I3=0.0e+00 I4=1.5e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.745   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=110 n_wall=33
+    gen : med=3.939e+11 max=9.762e+11  med/B1[d^1.5 p^3.5]=2.0534
+    wall: med=3.031e+11 max=5.265e+11  med/(d^2 p^4)=0.0190   wall/gen med ratio=0.77
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=33
+  top-5 |C^NP|: tau=(10, 10, 4) eqpair 9.76e+11; tau=(2, 2, 8) eqpair 9.76e+11; tau=(10, 4, 10) eqpair 9.76e+11; tau=(8, 2, 2) eqpair 9.76e+11; tau=(4, 10, 10) eqpair 9.76e+11
+  S_NP=-5.16523e+12+0.00098i  KEY=|S_NP|/d^4p^3.5=0.0540 (/d^5: 0.00450)
+    S_wall=-5.92364e+12  KEY_wall=0.0619   S_gen=7.58411e+11+0i  KEY_gen=0.0079
+    gen tau-coherence |S_gen|/Sum|C|=0.0147  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.075  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 100.380 (line convention only)
+=== p=577 d=16 s=36 rho=s/sqrt(p)=1.499 v2(p-1)=6 [0.0s] ===
+  identities I1=1.2e-16/1.2e-16 I2=1.9e-18 I3=0.0e+00 I4=1.8e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.774   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=210 n_wall=45
+    gen : med=5.6e+11 max=1.24e+12  med/B1[d^1.5 p^3.5]=1.8963
+    wall: med=8.834e+11 max=1.881e+12  med/(d^2 p^4)=0.0311   wall/gen med ratio=1.58
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=45
+  top-5 |C^NP|: tau=(8, 8, 0) wall 1.88e+12; tau=(8, 0, 8) wall 1.88e+12; tau=(0, 8, 8) wall 1.88e+12; tau=(6, 0, 10) wall 1.51e+12; tau=(10, 6, 0) wall 1.51e+12
+  S_NP=-1.01477e+14+0.0073i  KEY=|S_NP|/d^4p^3.5=0.3356 (/d^5: 0.02097)
+    S_wall=-4.63619e+13  KEY_wall=0.1533   S_gen=-5.51152e+13+0.0049i  KEY_gen=0.1823
+    gen tau-coherence |S_gen|/Sum|C|=0.4433  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.831  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 30.049 (line convention only)
+=== p=577 d=24 s=24 rho=s/sqrt(p)=0.999 v2(p-1)=6 [0.0s] ===
+  identities I1=3.0e-16/3.0e-16 I2=3.5e-16 I3=0.0e+00 I4=2.2e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.766   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=506 n_wall=69
+    gen : med=9.692e+11 max=4.073e+12  med/B1[d^1.5 p^3.5]=1.7864
+    wall: med=2.896e+12 max=4.247e+12  med/(d^2 p^4)=0.0454   wall/gen med ratio=2.99
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=69
+  top-5 |C^NP|: tau=(23, 0, 1) wall 4.25e+12; tau=(1, 0, 23) wall 4.25e+12; tau=(0, 23, 1) wall 4.25e+12; tau=(0, 1, 23) wall 4.25e+12; tau=(23, 1, 0) wall 4.25e+12
+  S_NP=-4.61434e+14-0.027i  KEY=|S_NP|/d^4p^3.5=0.3014 (/d^5: 0.01256)
+    S_wall=-2.0305e+14  KEY_wall=0.1326   S_gen=-2.58384e+14-0.02i  KEY_gen=0.1688
+    gen tau-coherence |S_gen|/Sum|C|=0.4664  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.861  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.696 (line convention only)
+=== p=577 d=32 s=18 rho=s/sqrt(p)=0.749 v2(p-1)=6 [0.1s] ===
+  identities I1=1.3e-16/1.3e-16 I2=2.0e-16 I3=0.0e+00 I4=2.2e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.772   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=930 n_wall=93
+    gen : med=1.357e+12 max=3.535e+12  med/B1[d^1.5 p^3.5]=1.6251
+    wall: med=5.646e+12 max=9.511e+12  med/(d^2 p^4)=0.0497   wall/gen med ratio=4.16
+  DEG locus (>5x med_gen): n=21 on-wall=21 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=93
+  top-5 |C^NP|: tau=(16, 16, 0) wall 9.51e+12; tau=(16, 0, 16) wall 9.51e+12; tau=(0, 16, 16) wall 9.51e+12; tau=(20, 12, 0) wall 8.65e+12; tau=(20, 0, 12) wall 8.65e+12
+  S_NP=-1.02549e+15-0.035i  KEY=|S_NP|/d^4p^3.5=0.2119 (/d^5: 0.00662)
+    S_wall=-5.44319e+14  KEY_wall=0.1125   S_gen=-4.81174e+14-0.016i  KEY_gen=0.0994
+    gen tau-coherence |S_gen|/Sum|C|=0.3672  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.836  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 16.401 (line convention only)
+=== p=577 d=36 s=16 rho=s/sqrt(p)=0.666 v2(p-1)=6 [0.1s] ===
+  identities I1=1.8e-16/1.8e-16 I2=5.9e-16 I3=2.6e-16 I4=0.0e+00 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.785   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=1190 n_wall=105
+    gen : med=2.113e+12 max=5.227e+12  med/B1[d^1.5 p^3.5]=2.1196
+    wall: med=9.987e+12 max=1.319e+13  med/(d^2 p^4)=0.0695   wall/gen med ratio=4.73
+  DEG locus (>5x med_gen): n=42 on-wall=42 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=105
+  top-5 |C^NP|: tau=(31, 5, 0) wall 1.32e+13; tau=(5, 31, 0) wall 1.32e+13; tau=(31, 0, 5) wall 1.32e+13; tau=(5, 0, 31) wall 1.32e+13; tau=(0, 31, 5) wall 1.32e+13
+  S_NP=-2.9561e+15-0.055i  KEY=|S_NP|/d^4p^3.5=0.3814 (/d^5: 0.01059)
+    S_wall=-1.02885e+15  KEY_wall=0.1327   S_gen=-1.92726e+15-0.047i  KEY_gen=0.2487
+    gen tau-coherence |S_gen|/Sum|C|=0.7313  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.944  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.273 (line convention only)
+=== p=577 d=48 s=12 rho=s/sqrt(p)=0.500 v2(p-1)=6 [0.3s] ===
+  identities I1=1.6e-16/1.6e-16 I2=4.9e-16 I3=0.0e+00 I4=2.2e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.777   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=2162 n_wall=141
+    gen : med=2.878e+12 max=1.133e+13  med/B1[d^1.5 p^3.5]=1.8753
+    wall: med=2.172e+13 max=2.913e+13  med/(d^2 p^4)=0.0850   wall/gen med ratio=7.55
+  DEG locus (>5x med_gen): n=141 on-wall=141 off-wall=0    [>10x: n=6 on-wall=6]   3(d-1)=141
+  top-5 |C^NP|: tau=(39, 9, 0) wall 2.91e+13; tau=(39, 0, 9) wall 2.91e+13; tau=(9, 39, 0) wall 2.91e+13; tau=(9, 0, 39) wall 2.91e+13; tau=(0, 39, 9) wall 2.91e+13
+  S_NP=-6.20074e+15+0i  KEY=|S_NP|/d^4p^3.5=0.2531 (/d^5: 0.00527)
+    S_wall=-3.11824e+15  KEY_wall=0.1273   S_gen=-3.0825e+15+0i  KEY_gen=0.1258
+    gen tau-coherence |S_gen|/Sum|C|=0.4724  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.889  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 1.202 (line convention only)
+=== p=1009 d=24 s=42 rho=s/sqrt(p)=1.322 v2(p-1)=4 [0.1s] ===
+  identities I1=1.3e-16/1.3e-16 I2=3.8e-16 I3=0.0e+00 I4=1.6e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.783   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=506 n_wall=69
+    gen : med=6.627e+12 max=1.596e+13  med/B1[d^1.5 p^3.5]=1.7274
+    wall: med=1.509e+13 max=3.224e+13  med/(d^2 p^4)=0.0253   wall/gen med ratio=2.28
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=69
+  top-5 |C^NP|: tau=(0, 20, 4) wall 3.22e+13; tau=(0, 4, 20) wall 3.22e+13; tau=(20, 0, 4) wall 3.22e+13; tau=(4, 0, 20) wall 3.22e+13; tau=(20, 4, 0) wall 3.22e+13
+  S_NP=-1.54471e+15+0.14i  KEY=|S_NP|/d^4p^3.5=0.1427 (/d^5: 0.00595)
+    S_wall=-1.01964e+15  KEY_wall=0.0942   S_gen=-5.25071e+14+0.016i  KEY_gen=0.0485
+    gen tau-coherence |S_gen|/Sum|C|=0.1434  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.673  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 10.280 (line convention only)
+=== p=1153 d=32 s=36 rho=s/sqrt(p)=1.060 v2(p-1)=7 [0.1s] ===
+  identities I1=0.0e+00/1.4e-18 I2=3.8e-19 I3=0.0e+00 I4=1.2e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.788   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=930 n_wall=93
+    gen : med=1.643e+13 max=4.733e+13  med/B1[d^1.5 p^3.5]=1.7435
+    wall: med=5.434e+13 max=9.413e+13  med/(d^2 p^4)=0.0300   wall/gen med ratio=3.31
+  DEG locus (>5x med_gen): n=6 on-wall=6 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=93
+  top-5 |C^NP|: tau=(27, 5, 0) wall 9.41e+13; tau=(27, 0, 5) wall 9.41e+13; tau=(5, 27, 0) wall 9.41e+13; tau=(5, 0, 27) wall 9.41e+13; tau=(0, 27, 5) wall 9.41e+13
+  S_NP=-1.12382e+16-0.31i  KEY=|S_NP|/d^4p^3.5=0.2059 (/d^5: 0.00643)
+    S_wall=-4.94602e+15  KEY_wall=0.0906   S_gen=-6.2922e+15+0.062i  KEY_gen=0.1153
+    gen tau-coherence |S_gen|/Sum|C|=0.4044  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.853  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 16.640 (line convention only)
+=== p=1153 d=36 s=32 rho=s/sqrt(p)=0.942 v2(p-1)=7 [0.2s] ===
+  identities I1=1.8e-16/1.8e-16 I2=5.5e-16 I3=0.0e+00 I4=1.2e-17 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.793   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=1190 n_wall=105
+    gen : med=2.331e+13 max=5.678e+13  med/B1[d^1.5 p^3.5]=2.0731
+    wall: med=7.439e+13 max=1.337e+14  med/(d^2 p^4)=0.0325   wall/gen med ratio=3.19
+  DEG locus (>5x med_gen): n=3 on-wall=3 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=105
+  top-5 |C^NP|: tau=(18, 0, 18) wall 1.34e+14; tau=(18, 18, 0) wall 1.34e+14; tau=(0, 18, 18) wall 1.34e+14; tau=(6, 0, 30) wall 1.01e+14; tau=(30, 0, 6) wall 1.01e+14
+  S_NP=-2.61328e+16+0.5i  KEY=|S_NP|/d^4p^3.5=0.2989 (/d^5: 0.00830)
+    S_wall=-8.31779e+15  KEY_wall=0.0951   S_gen=-1.7815e+16+0.62i  KEY_gen=0.2038
+    gen tau-coherence |S_gen|/Sum|C|=0.6431  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.925  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 5.094 (line convention only)
+=== p=2161 d=8 s=270 rho=s/sqrt(p)=5.808 v2(p-1)=4 [0.2s] ===
+  identities I1=2.7e-16/2.7e-16 I2=2.4e-16 I3=0.0e+00 I4=1.2e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.720   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=42 n_wall=21
+    gen : med=2.517e+13 max=4.761e+13  med/B1[d^1.5 p^3.5]=2.3710
+    wall: med=1.131e+13 max=3.96e+13  med/(d^2 p^4)=0.0081   wall/gen med ratio=0.45
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=21
+  top-5 |C^NP|: tau=(6, 4, 6) eqpair+half 4.76e+13; tau=(4, 6, 6) eqpair+half 4.76e+13; tau=(4, 2, 2) eqpair+half 4.76e+13; tau=(2, 4, 2) eqpair+half 4.76e+13; tau=(6, 6, 4) eqpair+half 4.76e+13
+  S_NP=6.12481e+14+0.047i  KEY=|S_NP|/d^4p^3.5=0.3187 (/d^5: 0.03984)
+    S_wall=1.93971e+14  KEY_wall=0.1009   S_gen=4.18509e+14-0.0078i  KEY_gen=0.2178
+    gen tau-coherence |S_gen|/Sum|C|=0.3664  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.714  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 5.011 (line convention only)
+=== p=2161 d=12 s=180 rho=s/sqrt(p)=3.872 v2(p-1)=4 [0.2s] ===
+  identities I1=0.0e+00/6.8e-19 I2=4.4e-16 I3=1.4e-16 I4=5.5e-19 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.749   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=110 n_wall=33
+    gen : med=3.01e+13 max=1.11e+14  med/B1[d^1.5 p^3.5]=1.5436
+    wall: med=4.486e+13 max=4.678e+13  med/(d^2 p^4)=0.0143   wall/gen med ratio=1.49
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=33
+  top-5 |C^NP|: tau=(8, 8, 8) eqpair 1.11e+14; tau=(4, 4, 4) eqpair 1.11e+14; tau=(6, 3, 3) eqpair+half 7.78e+13; tau=(3, 6, 3) eqpair+half 7.78e+13; tau=(9, 9, 6) eqpair+half 7.78e+13
+  S_NP=-2.0593e+15-0.48i  KEY=|S_NP|/d^4p^3.5=0.2117 (/d^5: 0.01764)
+    S_wall=-1.18323e+15  KEY_wall=0.1216   S_gen=-8.76069e+14-0.16i  KEY_gen=0.0901
+    gen tau-coherence |S_gen|/Sum|C|=0.2326  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.654  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 2.453 (line convention only)
+=== p=2161 d=16 s=135 rho=s/sqrt(p)=2.904 v2(p-1)=4 [0.2s] ===
+  identities I1=0.0e+00/4.8e-19 I2=1.2e-19 I3=1.2e-16 I4=2.2e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.779   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=210 n_wall=45
+    gen : med=3.911e+13 max=9.664e+13  med/B1[d^1.5 p^3.5]=1.3027
+    wall: med=1.826e+13 max=1.141e+14  med/(d^2 p^4)=0.0033   wall/gen med ratio=0.47
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=45
+  top-5 |C^NP|: tau=(8, 8, 0) wall 1.14e+14; tau=(8, 0, 8) wall 1.14e+14; tau=(0, 8, 8) wall 1.14e+14; tau=(15, 15, 2) eqpair 9.66e+13; tau=(15, 2, 15) eqpair 9.66e+13
+  S_NP=-3.60921e+15+0.062i  KEY=|S_NP|/d^4p^3.5=0.1174 (/d^5: 0.00734)
+    S_wall=-9.05926e+14  KEY_wall=0.0295   S_gen=-2.70328e+15-0.12i  KEY_gen=0.0879
+    gen tau-coherence |S_gen|/Sum|C|=0.3192  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.772  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 19.450 (line convention only)
+=== p=2161 d=24 s=90 rho=s/sqrt(p)=1.936 v2(p-1)=4 [0.2s] ===
+  identities I1=1.9e-16/1.9e-16 I2=2.9e-16 I3=0.0e+00 I4=2.0e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.784   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=506 n_wall=69
+    gen : med=1.004e+14 max=3.138e+14  med/B1[d^1.5 p^3.5]=1.8201
+    wall: med=1.214e+14 max=2.518e+14  med/(d^2 p^4)=0.0097   wall/gen med ratio=1.21
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=69
+  top-5 |C^NP|: tau=(16, 16, 16) eqpair 3.14e+14; tau=(8, 8, 8) eqpair 3.14e+14; tau=(14, 0, 10) wall 2.52e+14; tau=(10, 0, 14) wall 2.52e+14; tau=(0, 14, 10) wall 2.52e+14
+  S_NP=-4.31015e+15+0i  KEY=|S_NP|/d^4p^3.5=0.0277 (/d^5: 0.00115)
+    S_wall=-8.14826e+15  KEY_wall=0.0524   S_gen=3.83811e+15+1i  KEY_gen=0.0247
+    gen tau-coherence |S_gen|/Sum|C|=0.0810  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.578  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 58.311 (line convention only)
+=== p=2161 d=30 s=72 rho=s/sqrt(p)=1.549 v2(p-1)=4 [0.3s] ===
+  identities I1=0.0e+00/3.2e-20 I2=2.5e-18 I3=1.5e-16 I4=9.8e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.789   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=812 n_wall=87
+    gen : med=1.43e+14 max=3.219e+14  med/B1[d^1.5 p^3.5]=1.8556
+    wall: med=2.681e+14 max=4.484e+14  med/(d^2 p^4)=0.0137   wall/gen med ratio=1.87
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=87
+  top-5 |C^NP|: tau=(19, 11, 0) wall 4.48e+14; tau=(19, 0, 11) wall 4.48e+14; tau=(11, 19, 0) wall 4.48e+14; tau=(11, 0, 19) wall 4.48e+14; tau=(0, 19, 11) wall 4.48e+14
+  S_NP=-6.28175e+16-8.5i  KEY=|S_NP|/d^4p^3.5=0.1653 (/d^5: 0.00551)
+    S_wall=-2.31526e+16  KEY_wall=0.0609   S_gen=-3.96648e+16-4.5i  KEY_gen=0.1044
+    gen tau-coherence |S_gen|/Sum|C|=0.3419  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.825  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 23.488 (line convention only)
+=== p=2161 d=36 s=60 rho=s/sqrt(p)=1.291 v2(p-1)=4 [0.3s] ===
+  identities I1=2.3e-16/2.3e-16 I2=5.1e-16 I3=0.0e+00 I4=7.0e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.789   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=1190 n_wall=105
+    gen : med=1.581e+14 max=5.628e+14  med/B1[d^1.5 p^3.5]=1.5602
+    wall: med=4.248e+14 max=9.255e+14  med/(d^2 p^4)=0.0150   wall/gen med ratio=2.69
+  DEG locus (>5x med_gen): n=3 on-wall=3 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=105
+  top-5 |C^NP|: tau=(18, 18, 0) wall 9.26e+14; tau=(18, 0, 18) wall 9.26e+14; tau=(0, 18, 18) wall 9.26e+14; tau=(19, 0, 17) wall 6.78e+14; tau=(17, 0, 19) wall 6.78e+14
+  S_NP=-7.5833e+16-11i  KEY=|S_NP|/d^4p^3.5=0.0962 (/d^5: 0.00267)
+    S_wall=-4.41249e+16  KEY_wall=0.0560   S_gen=-3.1708e+16-4i  KEY_gen=0.0402
+    gen tau-coherence |S_gen|/Sum|C|=0.1550  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.719  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 18.725 (line convention only)
+=== p=2161 d=40 s=54 rho=s/sqrt(p)=1.162 v2(p-1)=4 [0.4s] ===
+  identities I1=0.0e+00/9.5e-20 I2=2.5e-16 I3=0.0e+00 I4=1.5e-17 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.804   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=1482 n_wall=117
+    gen : med=2.062e+14 max=6.601e+14  med/B1[d^1.5 p^3.5]=1.7373
+    wall: med=5.764e+14 max=8.357e+14  med/(d^2 p^4)=0.0165   wall/gen med ratio=2.80
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=117
+  top-5 |C^NP|: tau=(32, 0, 8) wall 8.36e+14; tau=(8, 0, 32) wall 8.36e+14; tau=(0, 8, 32) wall 8.36e+14; tau=(0, 32, 8) wall 8.36e+14; tau=(32, 8, 0) wall 8.36e+14
+  S_NP=-1.48566e+17-8.5i  KEY=|S_NP|/d^4p^3.5=0.1237 (/d^5: 0.00309)
+    S_wall=-6.41249e+16  KEY_wall=0.0534   S_gen=-8.44415e+16-6i  KEY_gen=0.0703
+    gen tau-coherence |S_gen|/Sum|C|=0.2695  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.804  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 9.586 (line convention only)
+=== p=2161 d=45 s=48 rho=s/sqrt(p)=1.033 v2(p-1)=4 [0.7s] ===
+  identities I1=1.2e-16/1.2e-16 I2=3.5e-16 I3=0.0e+00 I4=2.6e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.808   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=1892 n_wall=132
+    gen : med=2.218e+14 max=6.024e+14  med/B1[d^1.5 p^3.5]=1.5665
+    wall: med=1.026e+15 max=1.545e+15  med/(d^2 p^4)=0.0232   wall/gen med ratio=4.63
+  DEG locus (>5x med_gen): n=36 on-wall=36 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=132
+  top-5 |C^NP|: tau=(28, 17, 0) wall 1.54e+15; tau=(17, 28, 0) wall 1.54e+15; tau=(28, 0, 17) wall 1.54e+15; tau=(17, 0, 28) wall 1.54e+15; tau=(0, 28, 17) wall 1.54e+15
+  S_NP=-2.83938e+17-9i  KEY=|S_NP|/d^4p^3.5=0.1476 (/d^5: 0.00328)
+    S_wall=-1.32038e+17  KEY_wall=0.0686   S_gen=-1.519e+17-9i  KEY_gen=0.0790
+    gen tau-coherence |S_gen|/Sum|C|=0.3379  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.841  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 12.938 (line convention only)
+=== p=2161 d=48 s=45 rho=s/sqrt(p)=0.968 v2(p-1)=4 [1.9s] ===
+  identities I1=0.0e+00/2.4e-19 I2=2.9e-16 I3=1.4e-16 I4=1.8e-17 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.804   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=2162 n_wall=141
+    gen : med=1.924e+14 max=5.467e+14  med/B1[d^1.5 p^3.5]=1.2331
+    wall: med=1.16e+15 max=1.569e+15  med/(d^2 p^4)=0.0231   wall/gen med ratio=6.03
+  DEG locus (>5x med_gen): n=117 on-wall=117 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=141
+  top-5 |C^NP|: tau=(28, 20, 0) wall 1.57e+15; tau=(20, 28, 0) wall 1.57e+15; tau=(28, 0, 20) wall 1.57e+15; tau=(20, 0, 28) wall 1.57e+15; tau=(0, 28, 20) wall 1.57e+15
+  S_NP=-2.86165e+17+13i  KEY=|S_NP|/d^4p^3.5=0.1149 (/d^5: 0.00239)
+    S_wall=-1.60173e+17  KEY_wall=0.0643   S_gen=-1.25992e+17+8i  KEY_gen=0.0506
+    gen tau-coherence |S_gen|/Sum|C|=0.2774  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.819  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 3.956 (line convention only)
+=== p=3169 d=24 s=132 rho=s/sqrt(p)=2.345 v2(p-1)=5 [0.5s] ===
+  identities I1=0.0e+00/1.4e-19 I2=1.2e-16 I3=1.2e-16 I4=5.2e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.798   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=506 n_wall=69
+    gen : med=3.84e+14 max=1.341e+15  med/B1[d^1.5 p^3.5]=1.8228
+    wall: med=5.681e+14 max=1.414e+15  med/(d^2 p^4)=0.0098   wall/gen med ratio=1.48
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=69
+  top-5 |C^NP|: tau=(19, 5, 0) wall 1.41e+15; tau=(19, 0, 5) wall 1.41e+15; tau=(5, 0, 19) wall 1.41e+15; tau=(0, 19, 5) wall 1.41e+15; tau=(0, 5, 19) wall 1.41e+15
+  S_NP=-1.11516e+17-10i  KEY=|S_NP|/d^4p^3.5=0.1876 (/d^5: 0.00782)
+    S_wall=-4.23627e+16  KEY_wall=0.0713   S_gen=-6.91538e+16-4i  KEY_gen=0.1163
+    gen tau-coherence |S_gen|/Sum|C|=0.3494  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.815  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 9.146 (line convention only)
+=== p=3169 d=48 s=66 rho=s/sqrt(p)=1.172 v2(p-1)=5 [0.7s] ===
+  identities I1=1.7e-16/1.7e-16 I2=2.5e-16 I3=0.0e+00 I4=0.0e+00 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.805   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=2162 n_wall=141
+    gen : med=1.092e+15 max=2.749e+15  med/B1[d^1.5 p^3.5]=1.8324
+    wall: med=3.204e+15 max=5.271e+15  med/(d^2 p^4)=0.0138   wall/gen med ratio=2.93
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=141
+  top-5 |C^NP|: tau=(42, 6, 0) wall 5.27e+15; tau=(6, 42, 0) wall 5.27e+15; tau=(0, 42, 6) wall 5.27e+15; tau=(0, 6, 42) wall 5.27e+15; tau=(42, 0, 6) wall 5.27e+15
+  S_NP=-1.12876e+18-36i  KEY=|S_NP|/d^4p^3.5=0.1187 (/d^5: 0.00247)
+    S_wall=-4.57405e+17  KEY_wall=0.0481   S_gen=-6.7135e+17-40i  KEY_gen=0.0706
+    gen tau-coherence |S_gen|/Sum|C|=0.2889  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.826  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 3.903 (line convention only)
+=== p=3169 d=66 s=48 rho=s/sqrt(p)=0.853 v2(p-1)=5 [1.3s] ===
+  identities I1=2.7e-16/2.7e-16 I2=3.8e-16 I3=1.9e-16 I4=2.1e-16 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.807   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=4160 n_wall=195
+    gen : med=1.475e+15 max=4.412e+15  med/B1[d^1.5 p^3.5]=1.5355
+    wall: med=9.224e+15 max=1.276e+16  med/(d^2 p^4)=0.0210   wall/gen med ratio=6.25
+  DEG locus (>5x med_gen): n=165 on-wall=165 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=195
+  top-5 |C^NP|: tau=(0, 55, 11) wall 1.28e+16; tau=(55, 0, 11) wall 1.28e+16; tau=(55, 11, 0) wall 1.28e+16; tau=(11, 55, 0) wall 1.28e+16; tau=(11, 0, 55) wall 1.28e+16
+  S_NP=-2.7653e+18+1.3e+02i  KEY=|S_NP|/d^4p^3.5=0.0813 (/d^5: 0.00123)
+    S_wall=-1.74727e+18  KEY_wall=0.0514   S_gen=-1.01803e+18+96i  KEY_gen=0.0299
+    gen tau-coherence |S_gen|/Sum|C|=0.1559  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.763  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 49.424 (line convention only)
+=== p=4177 d=24 s=174 rho=s/sqrt(p)=2.692 v2(p-1)=4 [1.6s] ===
+  identities I1=0.0e+00/1.8e-19 I2=1.3e-18 I3=0.0e+00 I4=5.4e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.793   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=506 n_wall=69
+    gen : med=8.704e+14 max=2.474e+15  med/B1[d^1.5 p^3.5]=1.5717
+    wall: med=9.277e+14 max=2.547e+15  med/(d^2 p^4)=0.0053   wall/gen med ratio=1.07
+  DEG locus (>5x med_gen): n=0 on-wall=0 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=69
+  top-5 |C^NP|: tau=(22, 2, 0) wall 2.55e+15; tau=(2, 22, 0) wall 2.55e+15; tau=(22, 0, 2) wall 2.55e+15; tau=(0, 22, 2) wall 2.55e+15; tau=(2, 0, 22) wall 2.55e+15
+  S_NP=-2.00502e+17-33i  KEY=|S_NP|/d^4p^3.5=0.1283 (/d^5: 0.00535)
+    S_wall=-7.68117e+16  KEY_wall=0.0492   S_gen=-1.2369e+17-14i  KEY_gen=0.0792
+    gen tau-coherence |S_gen|/Sum|C|=0.2705  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.769  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 22.742 (line convention only)
+=== p=4177 d=58 s=72 rho=s/sqrt(p)=1.114 v2(p-1)=4 [1.6s] ===
+  identities I1=0.0e+00/1.1e-19 I2=1.9e-16 I3=1.8e-16 I4=5.7e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.811   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=3192 n_wall=171
+    gen : med=3.119e+15 max=1.018e+16  med/B1[d^1.5 p^3.5]=1.4990
+    wall: med=1.606e+16 max=2.136e+16  med/(d^2 p^4)=0.0157   wall/gen med ratio=5.15
+  DEG locus (>5x med_gen): n=87 on-wall=87 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=171
+  top-5 |C^NP|: tau=(29, 0, 29) wall 2.14e+16; tau=(0, 29, 29) wall 2.14e+16; tau=(29, 29, 0) wall 2.14e+16; tau=(21, 37, 0) wall 2.1e+16; tau=(21, 0, 37) wall 2.1e+16
+  S_NP=-5.06502e+18-96i  KEY=|S_NP|/d^4p^3.5=0.0950 (/d^5: 0.00164)
+    S_wall=-2.53848e+18  KEY_wall=0.0476   S_gen=-2.52655e+18-2.2e+02i  KEY_gen=0.0474
+    gen tau-coherence |S_gen|/Sum|C|=0.2278  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.800  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 37.577 (line convention only)
+=== p=4177 d=72 s=58 rho=s/sqrt(p)=0.897 v2(p-1)=4 [2.3s] ===
+  identities I1=0.0e+00/1.9e-19 I2=2.0e-16 I3=0.0e+00 I4=4.7e-18 PASS
+  A-level: med|A_u|/(d*sqrt(sp)) = 0.812   (u!=0, all t)
+  |C^NP| on Tau0\0: n_gen=4970 n_wall=213
+    gen : med=5.08e+15 max=1.638e+16  med/B1[d^1.5 p^3.5]=1.7654
+    wall: med=2.753e+16 max=3.52e+16  med/(d^2 p^4)=0.0174   wall/gen med ratio=5.42
+  DEG locus (>5x med_gen): n=141 on-wall=141 off-wall=0    [>10x: n=0 on-wall=0]   3(d-1)=213
+  top-5 |C^NP|: tau=(40, 32, 0) wall 3.52e+16; tau=(40, 0, 32) wall 3.52e+16; tau=(32, 40, 0) wall 3.52e+16; tau=(32, 0, 40) wall 3.52e+16; tau=(0, 32, 40) wall 3.52e+16
+  S_NP=-1.80297e+19-6.4e+02i  KEY=|S_NP|/d^4p^3.5=0.1424 (/d^5: 0.00198)
+    S_wall=-5.78123e+18  KEY_wall=0.0457   S_gen=-1.22485e+19-3.8e+02i  KEY_gen=0.0968
+    gen tau-coherence |S_gen|/Sum|C|=0.4771  coh_exp=log(|S_gen|/rms)/log(n_gen)=0.900  (0.5=sqrt-cancel, 1=coherent)
+    off-sector leakage |S_off|/|S_NP| = 11.166 (line convention only)
+
+================ SCALING FITS ================
+-- fixed p=2161, vs d (n=9) --
+   slope log med|C^NP|_gen   =   1.356
+   slope log med|C^NP|_wall  =   2.621
+   slope log |S_gen|         =   3.436
+   slope log S_wall          =   3.769
+-- fixed p=577,  vs d (n=7) --
+   slope log med|C^NP|_gen   =   1.288
+   slope log med|C^NP|_wall  =   2.882
+   slope log |S_gen|         =   4.623
+   slope log S_wall          =   4.176
+-- fixed d=24,   vs p (n=8) --
+   slope log med|C^NP|_gen   =   3.400
+   slope log med|C^NP|_wall  =   3.036
+   slope log |S_gen|         =   2.967
+   slope log S_wall          =   3.054
+-- critical line d~sqrt(p) (0.72<=rho<=1.35, n=28, p=41..4177) --
+   slope log KEY  =|S_NP|/d^4p^3.5  vs log p =  -0.528
+   slope log KEY_wall               vs log p =  -0.527
+   slope log KEY_gen                vs log p =  -0.538
+-- global fit  log y = a log d + b log p + c  (all rows) --
+   |S_NP|         : a(d)= 3.967  b(p)= 2.998  R^2=0.995
+   |S_gen|        : a(d)= 3.982  b(p)= 3.013  R^2=0.990
+   |S_wall|       : a(d)= 3.936  b(p)= 3.008  R^2=0.998
+   med|C^NP|_gen  : a(d)= 1.408  b(p)= 3.430  R^2=0.999
+   med|C^NP|_wall : a(d)= 2.773  b(p)= 3.044  R^2=0.998
+-- sign census: S_NP.real < 0 in 41/42 domains --
+
+-- per-domain summary (all rows) --
+    p   d   rho    r_A  medgen/B1  wall/gen  nDEG onwall     KEY  KEY_w  KEY_g cohexp
+   41   5  1.25  0.743     2.4141       1.0     0      0   0.955  0.528  0.427   0.92
+   41   8  0.78  0.646     1.9114       1.9     0      0   0.860  0.429  0.431   0.98
+   73   9  0.94  0.708     2.5981       1.7     0      0   0.967  0.444  0.523   0.95
+   97   8  1.22  0.676     1.8456       1.6     0      0   0.697  0.389  0.309   0.90
+   97  12  0.81  0.721     2.5242       2.2     0      0   0.824  0.345  0.479   0.96
+  113   8  1.32  0.707     2.7281       0.6     0      0   0.417  0.169  0.247   0.79
+  113  14  0.75  0.700     2.8173       2.0     0      0   0.706  0.283  0.423   0.93
+  157  13  0.96  0.738     1.6359       2.7     0      0   0.570  0.277  0.293   0.91
+  193  12  1.15  0.748     2.2808       2.4     0      0   0.707  0.288  0.419   0.94
+  193  16  0.86  0.765     2.3434       1.9     0      0   0.464  0.237  0.227   0.87
+  241  10  1.55  0.720     2.7828       1.1     0      0   0.447  0.250  0.197   0.74
+  241  24  0.64  0.760     2.3738       3.0     0      0   0.498  0.178  0.320   0.93
+  257  16  1.00  0.744     2.7285       2.0     0      0   0.610  0.212  0.398   0.94
+  337  14  1.31  0.747     2.5470       1.3     0      0   0.457  0.166  0.291   0.85
+  337  24  0.76  0.775     2.3216       2.9     0      0   0.435  0.165  0.270   0.93
+  433  18  1.15  0.771     1.7516       2.1     0      0   0.232  0.139  0.093   0.74
+  433  24  0.87  0.776     1.7975       2.4     0      0   0.240  0.126  0.115   0.81
+  577   8  3.00  0.726     3.0338       0.4     0      0   0.275  0.115  0.160   0.58
+  577  12  2.00  0.745     2.0534       0.8     0      0   0.054  0.062  0.008   0.07
+  577  16  1.50  0.774     1.8963       1.6     0      0   0.336  0.153  0.182   0.83
+  577  24  1.00  0.766     1.7864       3.0     0      0   0.301  0.133  0.169   0.86
+  577  32  0.75  0.772     1.6251       4.2    21     21   0.212  0.112  0.099   0.84
+  577  36  0.67  0.785     2.1196       4.7    42     42   0.381  0.133  0.249   0.94
+  577  48  0.50  0.777     1.8753       7.5   141    141   0.253  0.127  0.126   0.89
+ 1009  24  1.32  0.783     1.7274       2.3     0      0   0.143  0.094  0.049   0.67
+ 1153  32  1.06  0.788     1.7435       3.3     6      6   0.206  0.091  0.115   0.85
+ 1153  36  0.94  0.793     2.0731       3.2     3      3   0.299  0.095  0.204   0.92
+ 2161   8  5.81  0.720     2.3710       0.4     0      0   0.319  0.101  0.218   0.71
+ 2161  12  3.87  0.749     1.5436       1.5     0      0   0.212  0.122  0.090   0.65
+ 2161  16  2.90  0.779     1.3027       0.5     0      0   0.117  0.029  0.088   0.77
+ 2161  24  1.94  0.784     1.8201       1.2     0      0   0.028  0.052  0.025   0.58
+ 2161  30  1.55  0.789     1.8556       1.9     0      0   0.165  0.061  0.104   0.82
+ 2161  36  1.29  0.789     1.5602       2.7     3      3   0.096  0.056  0.040   0.72
+ 2161  40  1.16  0.804     1.7373       2.8     0      0   0.124  0.053  0.070   0.80
+ 2161  45  1.03  0.808     1.5665       4.6    36     36   0.148  0.069  0.079   0.84
+ 2161  48  0.97  0.804     1.2331       6.0   117    117   0.115  0.064  0.051   0.82
+ 3169  24  2.34  0.798     1.8228       1.5     0      0   0.188  0.071  0.116   0.81
+ 3169  48  1.17  0.805     1.8324       2.9     0      0   0.119  0.048  0.071   0.83
+ 3169  66  0.85  0.807     1.5355       6.3   165    165   0.081  0.051  0.030   0.76
+ 4177  24  2.69  0.793     1.5717       1.1     0      0   0.128  0.049  0.079   0.77
+ 4177  58  1.11  0.811     1.4990       5.1    87     87   0.095  0.048  0.047   0.80
+ 4177  72  0.90  0.812     1.7654       5.4   141    141   0.142  0.046  0.097   0.90
+--- GRID (full F_3, unnormalized Sum_xi) p=97 d=8 s=12 [0.0s] ---
+  Q4 off-sector: |Sum C_offsector|/|Sum C_Tau0| = 9.95e-16  (exact-zero expected)
+  med|C^NP| gen=8.203e+09 wall=4.465e+10 ratio=5.44
+  DEG(>5x med_gen): n=27 on-wall=15   3(d-1)=21
+  S_NP=-1.33669e+12+1.8e-05i  |S_NP|/(d^4 p^4.5)=0.3743  /(d^5 p^4.5)=0.04679
+--- GRID (full F_3, unnormalized Sum_xi) p=113 d=8 s=14 [0.0s] ---
+  Q4 off-sector: |Sum C_offsector|/|Sum C_Tau0| = 1.53e-15  (exact-zero expected)
+  med|C^NP| gen=1.235e+11 wall=5.757e+10 ratio=0.47
+  DEG(>5x med_gen): n=0 on-wall=0   3(d-1)=21
+  S_NP=-3.93878e+12+3.1e-05i  |S_NP|/(d^4 p^4.5)=0.5548  /(d^5 p^4.5)=0.06935
+--- GRID (full F_3, unnormalized Sum_xi) p=193 d=12 s=16 [0.1s] ---
+  Q4 off-sector: |Sum C_offsector|/|Sum C_Tau0| = 4.32e-18  (exact-zero expected)
+  med|C^NP| gen=1.707e+12 wall=3.039e+12 ratio=1.78
+  DEG(>5x med_gen): n=0 on-wall=0   3(d-1)=33
+  S_NP=-2.25957e+14-0.00098i  |S_NP|/(d^4 p^4.5)=0.5653  /(d^5 p^4.5)=0.04711
+--- GRID (full F_3, unnormalized Sum_xi) p=257 d=16 s=16 [0.3s] ---
+  Q4 off-sector: |Sum C_offsector|/|Sum C_Tau0| = 6.42e-16  (exact-zero expected)
+  med|C^NP| gen=1.211e+13 wall=1.635e+13 ratio=1.35
+  DEG(>5x med_gen): n=0 on-wall=0   3(d-1)=45
+  S_NP=-2.2173e+15+0.031i  |S_NP|/(d^4 p^4.5)=0.4838  /(d^5 p^4.5)=0.03024

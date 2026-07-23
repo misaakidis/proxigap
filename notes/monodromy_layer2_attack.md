@@ -428,3 +428,17 @@ that §3's exponential-Betti obstruction is the true wall, and adds no path thro
 - Numerics re-run this session: `notes/verify_monodromy_w2_twist.py` (Q1–Q5, p=41/97),
   `experiments/frobenius_weight_test.py` (d=5/p=41, d=9/p=73; no weight-6, max `exp_2=2.58`).
   [MEASURED, reproduced]
+
+---
+
+## SUPERSESSION NOTE (2026-07-23, κ3 autocorrelation round — see `kappa3_autocorrelation_sheaf.md` + `kappa3_autocorr_numerics.md`)
+
+The §5/§8.2 statements that the decisive `w=2` computation is "measured at threshold (`KEY = O(1)`,
+no margin, sign flips)" are **SUPERSEDED**: that was the `p ≤ 577` window of a decaying curve. The
+extended measurement (42 in-phase domains, `p = 41..4177`, exact factorized `C_τ` engine, cross-leg
+adjudicated) gives `|S_NP| = c·d^{3.97}p^{3.00}` (`R²=0.995`), sign STABLY negative (41/42), and
+`KEY = |S_NP|/d⁴p^{7/2}` decaying with slope `≈ −0.53` — i.e. **`d⁴`-forced in-range, `d⁵` excluded
+by `~p`, true size `≈ −c·d⁴p³` (√p BELOW the old threshold convention)**. In-range only; no
+asymptotic claim. The τ-sheaf conductor is **d-uniform (≤ 31, absolute)** — the fixed-κ dodge is
+real; the remaining open items are the repaired subgroup atom and the main-term identification of
+`−c·d⁴p³` (see the κ3 notes' adjudication).
