@@ -55,14 +55,14 @@ FIELDS = {
 LOG2P = {name: math.log2(p) for name, p in FIELDS.items()}
 
 RATES = {"1/2 (2x, deployed)": 0.5, "1/4 (4x)": 0.25, "1/8 (8x)": 0.125, "1/16 (16x)": 0.0625}
-DOMAINS = [9, 10, 11, 12, 13, 14, 15, 16]   # log2 n; DAS small-domain regime (2^9 = 2D-danksharding row .. 2^16)
+DOMAINS = [9, 10, 11, 12, 13, 14, 15, 16]   # log2 n; DAS small-domain regime (2^9 = 2D-danksharding COLUMN .. 2^16)
 LAMBDAS = [20, 30, 50]       # confidence targets (bits); DAS per-client soundness
 
 # Deployed workload anchors (per-codeword message length k, in field elements):
-#   EIP-4844 blob (1D RS over whole blob): k = 4096 = 2^12  ->  n = k/rho
-#   2D danksharding row/col:               k = 256  = 2^8   ->  n = k/rho  (small per-codeword domain)
-BLOB_K_LOG2 = 12      # 4096-element EIP-4844 blob
-DANK2D_K_LOG2 = 8     # 256-element 2D danksharding row
+#   EIP-4844 blob (1D RS over whole blob, DEPLOYED PeerDAS): k = 4096 = 2^12  ->  n = k/rho  (row codeword)
+#   FUTURE full-2D-danksharding COLUMN (256 blobs -> 512):  k = 256  = 2^8   ->  n = k/rho  (short codeword; roadmap, KZG)
+BLOB_K_LOG2 = 12      # 4096-element EIP-4844 blob = danksharding ROW codeword (deployed 1D)
+DANK2D_K_LOG2 = 8     # 256-element future-2D-danksharding COLUMN codeword (roadmap, not deployed)
 
 
 def gamma_star(log2n, log2p):
@@ -155,12 +155,12 @@ for rlabel, rho in RATES.items():
     print(f"    rho={rlabel:<16} gamma_J={gamma_J(rho):.4f}  log2 n_max = {ceil_log2n:6.2f}  -> n_max = 2^{nmax}")
 
 # --------------------------------------------------------------------------- #
-section("1b. THE ANSWER FOR THE ACTUAL DEPLOYED WORKLOAD (domain n is COUPLED to blob size: n = k/rho)")
+section("1b. THE ANSWER PER WORKLOAD (domain n COUPLED to blob size n=k/rho; deployed 1D vs roadmap 2D)")
 # --------------------------------------------------------------------------- #
 print("For a fixed message length k, redundancy and domain are LINKED: n = k/rho, so log2 n = log2 k + log2(1/rho).")
 print("More redundancy (smaller rho) => LARGER domain => larger gamma* => harder for the 31-bit strip. Two anchors:\n")
-for klabel, klog2 in [("EIP-4844 1D blob  k=4096=2^12", BLOB_K_LOG2),
-                      ("2D danksharding row k=256=2^8", DANK2D_K_LOG2)]:
+for klabel, klog2 in [("EIP-4844 1D blob (DEPLOYED) k=4096=2^12 [row codeword]", BLOB_K_LOG2),
+                      ("future-2D-danksharding COLUMN (roadmap) k=256=2^8", DANK2D_K_LOG2)]:
     print(f"  {klabel}  (n = k/rho):")
     print(f"    {'rho':>16} {'log2 n':>7} {'gamma*(31b)':>12} {'gamma_J':>8} {'31-bit strip':>22} {'delta*':>8}")
     for rlabel, rho in RATES.items():
@@ -178,10 +178,11 @@ for klabel, klog2 in [("EIP-4844 1D blob  k=4096=2^12", BLOB_K_LOG2),
         print(f"    {rlabel:>16} {log2n:>7.1f} {gs:>12.4f} {gj:>8.4f} {status:>22} {dstr:>8}")
     print()
 print("  READOUT:")
-print("   * EIP-4844 1D-over-blob (k=4096): 31-bit strip EMPTY at deployed rho=1/2 (n=2^13); a THIN")
-print("     revival only at rho=1/4 (n=2^14, at the very edge of the n_max=2^14 ceiling).")
-print("   * 2D danksharding row (k=256, small per-codeword domain n=2^9..2^12): 31-bit strip NONEMPTY")
-print("     even at DEPLOYED rho=1/2 (n=2^9, width 0.045, +15% radius) -- the architecture is decisive.")
+print("   * EIP-4844 1D-over-blob (k=4096, the DEPLOYED PeerDAS geometry): 31-bit strip EMPTY at")
+print("     rho=1/2 (n=2^13); a THIN revival only at rho=1/4 (n=2^14, at the edge of n_max=2^14).")
+print("   * FUTURE-2D-danksharding COLUMN (k=256, short codeword n=2^9..2^12; roadmap, KZG-based):")
+print("     31-bit strip NONEMPTY even at rho=1/2 (n=2^9, width 0.045, +15% radius). Short codewords")
+print("     buy a 31-bit FRI-DAS a proved strip -- a DESIGN RULE, not a property of deployed PeerDAS.")
 
 # --------------------------------------------------------------------------- #
 section("2. STRIP STATUS AND RADII, both fields, at the DEPLOYED anchor rho=1/2")

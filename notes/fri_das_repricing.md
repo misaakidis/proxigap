@@ -83,12 +83,19 @@ strip.** Precisely:
 | **a future FRI-DAS pushed past Johnson** | + past-Johnson list bound | **(c) our covered strip** | **YES — but doubly conditional (below)** |
 
 **Two honesty rails carried from Track A** (do not drop):
-1. **The (c) column is doubly conditional.** It requires (i) a FRI-DAS *built* to push past Johnson —
-   none exists; 2026/1055 stops at Johnson — AND (ii) the list→proximity-gap transfer at `δ*`, which
-   is **[THM]** only for scalar/near-codeword/low-degree lines and **OPEN for the worst-case FRI fold
-   line** (`fri_deployment_benchmark.md` F1). DAS's proximity test *is* FRI folding, so it inherits
-   this open transfer identically. **(c) is "what a past-Johnson FRI-DAS would price if built and if
-   the transfer holds" — a research frontier, not a deployed guarantee.**
+1. **The (c) column is doubly conditional, and its FRI-native shortcut is resolved-NEGATIVE.** It
+   requires (i) a FRI-DAS *built* to push past Johnson — none exists; 2026/1055 stops at Johnson — AND
+   (ii) the list→proximity-gap (soundness) transfer at `δ*`. That transfer is **[THM]** only for
+   scalar/near-codeword/low-degree lines, and for the worst-case FRI fold line it is **not merely open
+   but resolved-NEGATIVE for FRI-native shortcuts**: per the descent adjudication
+   (`judge_open_attack_round.md` §2) the worst-case fold generator escapes *both* [THM] escape sectors
+   — the low-degree sector (its odd part has degree `≈n/2`) AND the near-codeword/low-weight sector
+   (that [THM] is **vacuous** here: it certifies only words `(δ*+wt(e_o)/n)`-far, and for a
+   folding-vulnerable line `wt(e_o)/n ≈ 2δ*` forces the required far-radius above the RS covering
+   radius `1−ρ`, so no such word exists). What remains is gated on the **arithmetic self-averaging
+   conjecture** — the campaign's one factor `log n` — not on a routine lemma. DAS's proximity test
+   *is* FRI folding, so it inherits this identically. **(c) is "what a past-Johnson FRI-DAS would price
+   if built and if self-averaging holds" — a research frontier, not a deployed guarantee.**
 2. **The 31-bit revival answer is model-independent; the sample counts are the generic term.** Strip
    nonemptiness (`γ*<γ_J`) is pure `(n,p,ρ)` arithmetic — it does **not** depend on any sampling-model
    constant. The sample *counts* in §3 use the generic query-phase term `−log₂(1−δ)` bits/sample (the
@@ -144,12 +151,13 @@ exactly the standard danksharding "sample `q` cells" accounting `[VERIFIED: matc
 a 31-bit FRI-DAS to reach past Johnson** — both the widest strip and the largest tolerable domain.
 `[THM-arithmetic]`
 
-### 2.2 The deployed workload — domain is COUPLED to blob size (`n = k/ρ`)
+### 2.2 Per workload — domain is COUPLED to blob size (`n = k/ρ`); deployed 1D vs roadmap 2D
 
 For a fixed message length `k`, redundancy and domain are linked: `n = k/ρ`, so more redundancy
-(smaller `ρ`) means a *larger* domain, which fights the strip. Two deployed anchors, 31-bit field:
+(smaller `ρ`) means a *larger* domain, which fights the strip. Two anchors, 31-bit field — one
+deployed, one roadmap:
 
-**EIP-4844 1D-over-blob (`k=4096=2¹²`):**
+**EIP-4844 1D-over-blob (`k=4096=2¹²`) — *deployed PeerDAS geometry*:**
 
 | `ρ` | `n=k/ρ` | `γ*(31b)` | `γ_J` | 31-bit strip | `δ*` |
 |---|---|---|---|---|---|
@@ -158,20 +166,27 @@ For a fixed message length `k`, redundancy and domain are linked: `n = k/ρ`, so
 | 1/8 | 2¹⁵ | 0.2588 | 0.2286 | empty | — |
 | 1/16 | 2¹⁶ | 0.2750 | 0.1875 | empty | — |
 
-**2D danksharding row/cell (`k=256=2⁸`, small per-codeword domain):**
+**Future full-2D-danksharding COLUMN code (`k=256=2⁸`, short per-codeword domain — roadmap, not
+deployed; the current 2D design is KZG):**
 
 | `ρ` | `n=k/ρ` | `γ*(31b)` | `γ_J` | 31-bit strip | `δ*` |
 |---|---|---|---|---|---|
-| **1/2 (deployed)** | 2⁹ | 0.1618 | 0.2071 | **NONEMPTY** w=0.0453 | 0.338 (+15.5%) |
+| **1/2 (2×)** | 2⁹ | 0.1618 | 0.2071 | **NONEMPTY** w=0.0453 | 0.338 (+15.5%) |
 | 1/4 | 2¹⁰ | 0.1780 | 0.2500 | **NONEMPTY** w=0.0720 | 0.572 (+14.4%) |
 | 1/8 | 2¹¹ | 0.1941 | 0.2286 | **NONEMPTY** w=0.0344 | 0.681 (+5.3%) |
 | 1/16 | 2¹² | 0.2103 | 0.1875 | empty | — |
 
-**Readout.** With 1D-over-whole-blob the 31-bit strip is **empty at deployed `ρ=1/2`** and only
-thinly revived at `ρ=1/4`. But the **2D-danksharding architecture — short per-codeword rows
-(`n=2⁹–2¹¹`) — puts the 31-bit field inside a genuinely nonempty past-Johnson strip even at deployed
-`ρ=1/2`** (`+15.5%` radius at `n=2⁹`). The revival is real and its size is set by the DAS
-*architecture's per-codeword domain*, not by the field turn the industry is worried about. `[MEASURED]`
+*(A full-2D-danksharding matrix is `256 blobs × 4096 elements`, extended 2× each way to `512 × 8192`:
+the **row** codeword is `k=4096, n=2¹³` (the 1D table above), the **column** codeword is `k=256,
+n=2⁹`. The short codeword is the column.)*
+
+**Readout.** With 1D-over-whole-blob — *the deployed PeerDAS geometry* — the 31-bit strip is **empty
+at `ρ=1/2`** and only thinly revived at `ρ=1/4`. But **short per-codeword domains — the future-2D
+danksharding COLUMN codes (`n=2⁹–2¹¹`), or any short-codeword FRI-DAS design — put the 31-bit field
+inside a genuinely nonempty past-Johnson strip even at `ρ=1/2`** (`+15.5%` radius at `n=2⁹`). The
+revival's size is set by the *per-codeword domain* (a design choice), not by the field turn the
+industry is worried about. This is future/roadmap relevance, not a property of deploying PeerDAS.
+`[MEASURED]`
 
 ### 2.3 Goldilocks for contrast — comfortably nonempty everywhere
 
@@ -265,19 +280,22 @@ VERIFIED source: EIP-7594 KZG cell proofs]`
 1. **We do not claim any DAS scheme is insecure**, and we do not claim a past-Johnson FRI-DAS exists.
    2026/1055 reaches **Johnson**, MCA-proven; past-Johnson is an *unbuilt frontier* (`transformations_
    survey.md` §1 correction). Column (c) is a design target, not a deployed guarantee.
-2. **Column (c) is doubly conditional** (§0 rail 1): needs a past-Johnson construction AND the
-   list→proximity-gap transfer, which is **OPEN for the worst-case FRI fold line** (only
-   scalar/near-codeword/low-degree lines are [THM], `fri_deployment_benchmark.md` F1). DAS's FRI
-   folding inherits this identically. What is *unconditionally* [THM] is the **list size** `Λ_max=Λ₀`
-   in the strip, not the sampling-soundness conversion.
+2. **Column (c) is doubly conditional, and its FRI-native shortcut is resolved-NEGATIVE** (§0 rail 1):
+   needs a past-Johnson construction AND the list→proximity-gap transfer. The transfer is **not merely
+   open** — for the worst-case FRI fold line it is resolved-NEGATIVE for FRI-native shortcuts: the
+   worst-case fold generator escapes both [THM] escape sectors (low-degree, and the near-codeword/
+   low-weight sector whose [THM] is *vacuous* here), leaving the conversion gated on the arithmetic
+   **self-averaging** conjecture (`judge_open_attack_round.md` §2; `fri_deployment_benchmark.md` F1).
+   DAS's FRI folding inherits this identically. What is *unconditionally* [THM] is the **list size**
+   `Λ_max=Λ₀` in the strip, not the sampling-soundness conversion.
 3. **The 31-bit revival (§2) is model-independent and robust; the sample counts (§3) are the generic
    term.** `γ*<γ_J` is pure `(n,p,ρ)` arithmetic. The `−log₂(1−δ)` sampling accounting is the
    standard DAS term (exact at capacity/erasure); the **paper-specific FRIDA/2026-1055 commitment-size
    constants are `[UNVERIFIED]`** (eprint PDFs 403 this session), so treat the §3 sample *counts* as
    the generic leading term, not a reproduction of either paper's exact cost model.
 4. **`ρ` and `n` are coupled for a fixed codeword (`n=k/ρ`).** The decoupled scan (§2.1 ceilings) shows
-   the envelope; the deployed-faithful numbers (§2.2) honor `n=k/ρ`. Do not read a `(ρ,n)` cell that
-   violates the architecture's `k`.
+   the envelope; the workload-faithful numbers (§2.2) honor `n=k/ρ` (deployed 1D `k=4096`; future-2D
+   column `k=256`). Do not read a `(ρ,n)` cell that violates the architecture's `k`.
 5. **Multiplicative-domain only.** This prices RS on `μ_n ⊂ 𝔽_p^×`. A FRI-DAS over Circle-M31 (the
    `f=2` twisted domain) or Binius-additive is outside this strip (`transformations_survey.md` §2;
    `circle_ecfft_domains.md`) — the circle covered-strip transfer is unwritten, the additive case is
@@ -296,19 +314,22 @@ VERIFIED source: EIP-7594 KZG cell proofs]`
 | strip nonempty iff `γ*=(1+log₂n)/(2log₂p) < γ_J=√ρ−ρ` (post-correction formula) | [THM, `fri_deployment_benchmark.md`] |
 | 31-bit domain ceiling `n_max=2^⌊2log₂p(√ρ−ρ)−1⌋`; peaks at `ρ=1/4` (`γ_J` maximal), `n_max=2¹⁴`; `ρ=1/2` gives `2¹¹` | [THM-arithmetic + MEASURED] |
 | EIP-4844 1D blob (`k=4096`, `n=k/ρ`): 31-bit EMPTY at `ρ=1/2` (`n=2¹³`); thin revival at `ρ=1/4` (`n=2¹⁴`, w=0.0073, +1.5%) | [MEASURED] |
-| 2D danksharding row (`k=256`, `n=2⁹–2¹¹`): 31-bit NONEMPTY even at deployed `ρ=1/2` (`n=2⁹`, w=0.045, δ*=0.338 vs δ_J=0.293, +15.5%) | [MEASURED] |
+| future-2D-danksharding COLUMN code (`k=256`, `n=2⁹–2¹¹`, roadmap not deployed): 31-bit NONEMPTY even at `ρ=1/2` (`n=2⁹`, w=0.045, δ*=0.338 vs δ_J=0.293, +15.5%) | [MEASURED] |
+| "deployed-track" corrected to "roadmap/future-2D": deploying PeerDAS is 1D `n=2¹³` (EMPTY); revival is a short-codeword design rule | [CORRECTED, judge B-1] |
 | Goldilocks: strip nonempty & wide at all DAS domains/rates (`γ*∈[0.11,0.13]<γ_J`) | [MEASURED] |
 | sample counts (a)/(b)/(c)/(d), both fields; unique→Johnson 17–54% fewer (2026/1055 proven); Johnson→ours 21–32% (Goldi, conditional) | [MEASURED] |
 | FRIDA=unique (2024/248); 2026/1055=Johnson (MCA-proven); KZG-DAS=capacity/erasure (off-axis, per-cell binding) | [VERIFIED source: abstracts + EIP-7594] |
-| column (c) doubly conditional: needs past-Johnson construction (unbuilt) AND fold-line list→gap transfer (OPEN) | [GROUNDED corpus: `fri_deployment_benchmark.md` F1 + `transformations_survey.md` §1] |
+| column (c) doubly conditional: needs past-Johnson construction (unbuilt) AND fold-line list→gap transfer, which is resolved-NEGATIVE for FRI-native shortcuts (worst-case fold escapes both [THM] sectors; near-codeword [THM] vacuous) — gated on self-averaging | [GROUNDED corpus: `fri_deployment_benchmark.md` F1 + `judge_open_attack_round.md` §2] |
 | paper-specific FRIDA/2026-1055 commitment-size cost formulas | [UNVERIFIED — eprint PDFs 403 this session] |
 
 ## 8. The one-line answer for the coordinator
 
-**Yes — DAS's small-domain regime revives the 31-bit strip, and it is the only deployed-track place
-that does: at 2D-danksharding per-codeword domains (`n=2⁹–2¹¹`) the 31-bit field has a genuinely
-nonempty proved-past-Johnson strip even at deployed `ρ=1/2` (+15.5% radius at `n=2⁹`); at 1D-over-blob
-(`n=2¹³`) it is empty at `ρ=1/2` and only thinly revived at `ρ=1/4` (`n=2¹⁴`); `ρ=1/4` is the optimal
-rate (`γ_J` peaks). Goldilocks has the strip everywhere. All (c) numbers stay doubly conditional
-(past-Johnson construction unbuilt; fold-line transfer open); the revival's *existence* is
-unconditional arithmetic.**
+**Yes — DAS's short-codeword regime revives the 31-bit strip (unconditional arithmetic), but its
+relevance is ROADMAP/future-2D-danksharding, NOT deploying PeerDAS: at the future-2D COLUMN codes
+(`k=256, n=2⁹–2¹¹`) the 31-bit field has a genuinely nonempty proved-past-Johnson strip even at
+`ρ=1/2` (+15.5% radius at `n=2⁹`) — but deploying PeerDAS is 1D-over-blob (`n=2¹³`), which is EMPTY at
+`ρ=1/2` and only thinly revived at `ρ=1/4` (`n=2¹⁴`). `ρ=1/4` is the optimal rate (`γ_J` peaks).
+Goldilocks has the strip everywhere. Honest form = a design rule: short codewords buy a 31-bit FRI-DAS
+a proved past-Johnson strip. All (c) numbers stay doubly conditional (past-Johnson construction
+unbuilt; and the FRI-native soundness shortcut is resolved-NEGATIVE — gated on self-averaging); only
+the revival's *existence* is unconditional.**
