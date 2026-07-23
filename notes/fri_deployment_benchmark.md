@@ -299,10 +299,13 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
 4. **Absolute bits in §3 are leading-term.** They omit the additive commit-phase / interleaving /
    list-size terms (~20–25 bits), which is why they exceed the systems' published targets. Only the
    (a):(b):(c) ratio at fixed `s` is exact. For a system's true published bits, use its own formula.
-5. **Circle STARKs and Binius are outside the multiplicative theory.** Our results do not transfer
-   to M31-circle (needs the f=2 twisted analog, unwritten for the covered strip) or to
-   additive/binary domains (BKR bad configs native — the contrast is adversarially *against* the
-   deployer, not for).
+5. **Circle STARKs and Binius are outside the multiplicative theory.** For M31-circle the f=2
+   twisted covered strip is now WRITTEN (`circle_covered_strip_transfer.md`, 2026-07-23,
+   judge-corrected): the abstract circle code carries a Goldilocks-budget strip (62-bit reading,
+   [THM]-grade list size), but the *deployed* x-line/Chebyshev code numbers remain
+   transport-conditional (x-line↔RS dictionary unaudited) — it prices the `N/A` cell, it does not
+   overturn this fence. Additive/binary domains unchanged (BKR bad configs native — the contrast
+   is adversarially *against* the deployer, not for).
 6. **Stone/Stwo exact query counts are `[UNVERIFIED]`.** The rate and the capacity-pricing rule are
    `[VERIFIED src]`; the specific `s, ζ` used are representative, not the exact production values.
 7. **STIR/WHIR are query-count optimizations, not regime changes.** We do not claim our theorem
@@ -331,7 +334,7 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
 | ethSTARK proven-mode: +25 proved *list-size* bits at s=104 from covered strip (δ*=0.578 vs δ_J=0.5) | **[DERIV from THM]** — soundness-bit conversion CONDITIONAL on list→gap transfer, OPEN for the worst-case fold line |
 | recovery fraction of the factor-2 in the strip: ~15–27% depending on rate (≈18% at ρ=1/2, peak ≈27% near ρ=1/4; ~5–7% at ρ=1/16) | **[MEASURED]** `experiments/fri_pricing_table.py` |
 | R2 low-degree [THM] sector is itself large-field-gated (`log₂p>31.6` even for descent-capped fold `d₂≈0.25n`) → 31-bit negative holds for R2 too | **[MEASURED]** (judge recompute, upheld) |
-| our strip N/A to circle-M31 (needs f=2 twisted analog) and to Binius (opposite geometry) | **[DERIV]** |
+| circle-M31: f=2 twisted strip written (`circle_covered_strip_transfer.md`) — abstract-code Goldilocks-budget strip [THM-grade list size], deployed x-line numbers transport-conditional; Binius still N/A (opposite geometry) | **[DERIV + THM corpus budget]** |
 | exceptional-prime screen negligible at deployed scale (`n³/p²<2^{−10}`) | **[MEASURED]** `deployed_field_design_and_ledger.md` §3.4 |
 
 ## 8. Caveats and followups
@@ -345,16 +348,21 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
   [THM] sector. **This is the highest-value FRI-native open task surfaced here, and until it is
   discharged the deployment recommendation (§5.3) is a research direction, not a deploy-today
   guarantee.**
-  **RESOLVED 2026-07-23 — NEGATIVE (`descent_e2_dial_attempt.md`):** the e₂-dial is **not
-  turnable**. Obstruction: the LOW-DEGREE/LOW-WEIGHT DUALITY — a low-weight (sparse-error) parent
-  has a full-degree odd part (`deg r_o = n₂−1` measured exact at n=16/32/64, two primes), so
-  capping the fold generator's degree forbids exactly the sparse errors soundness must catch. All
-  three rescue branches collapse onto closed corpus negatives (packing bound exponential past
-  Johnson; tower recursion = the list-object descent losing `log n`/rung). The fold sector stays
-  gated on **arithmetic self-averaging with no FRI-native shortcut** — the (c)-column's
-  conditionality is now known to be irreducible by FRI-specific structure. By-product [THM]: the
-  fold-peel identity `Fold_γ(c+e) = Fold_γ(c) + (e_e + γ e_o)` isolates the obstruction in the
-  single high-degree object `e_o`.
+  **RESOLVED 2026-07-23 — NEGATIVE (`descent_e2_dial_attempt.md`, judge-corrected per
+  `judge_open_attack_round.md`):** the e₂-dial is **not turnable**. The degree-stratified theorem
+  has exactly two [THM] escape sectors — **low-degree** and **low-weight/near-codeword** — and the
+  worst-case fold generator's error part `e_o` is **high in both dual coordinates**: `deg e_o =
+  n₂−1` for any non-antipodal error (measured exact at n=16/32/64, two primes), and `wt(e_o) ≈
+  2δ*n` — a constant fraction, not sparse. The near-codeword carve-out genuinely *applies* to the
+  fold line (via the peel identity) but is **vacuous**: its cost-0 radius `δ* + wt(e_o)/n ≈
+  2–3·δ*` exceeds the RS covering radius `1−ρ`, so no qualifying word exists. All rescue branches
+  collapse onto closed corpus negatives (packing bound exponential past Johnson; tower recursion =
+  the list-object descent losing `log n`/rung). The OPEN case is precisely the
+  **high-weight-odd-part / folding-vulnerable** fold line (`wt(e_o)/n > γ`; high degree is
+  necessary but not sufficient), gated on **arithmetic self-averaging with no FRI-native
+  shortcut** — the (c)-column's conditionality is irreducible by FRI-specific structure.
+  By-product [THM]: the fold-peel identity `Fold_γ(c+e) = Fold_γ(c) + (e_e + γ e_o)` isolates the
+  obstruction in the single object `e_o`.
 - **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is unwritten and would
   extend our purchase to a real deployed system; the f=2 arithmetic is closed
   (`circle_domain_frobenius.md`) but the covered-strip statement over the circle domain is not.

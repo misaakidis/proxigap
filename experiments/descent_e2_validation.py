@@ -11,20 +11,28 @@ f1 = r_e, f2 = r_o = the EVEN/ODD decimation of the committed parent word r.
 Claims tested (all exact over F_p, stdlib only):
 
   C1  deg(r_o) is LOW (< k/2) only when the parent r is itself a codeword;
-      for any parent carrying a sparse error (the FRI adversary's freedom),
+      for any parent carrying an error (the FRI adversary's freedom is a
+      delta*-far error = a CONSTANT FRACTION >= delta*n, NOT sparse),
       deg(r_o) ~ n/2 >> t.  => the fold generator is HIGH-DEGREE structurally.
-      Mechanism: a LOW-WEIGHT error has a FULL-DEGREE interpolant (m/w duality).
+      Mechanism: ANY nonzero non-antipodal error has a FULL-DEGREE interpolant,
+      at ANY weight (this is weight-independent -- not a low-weight phenomenon).
+      Low-degree and low-weight are the TWO dual [THM] escape sectors (m/w
+      duality); the worst-case fold error is high in BOTH (see C3 + note Sec 2.5).
 
   C2  The fold-peel identity:  Fold_g(c+e) = Fold_g(c) + (e_e + g*e_o),
       with Fold_g(c) a CHILD codeword and (e_e + g*e_o) the folded error,
       wt(folded error) <= wt(e).  Hence the residual fold line has generator
-      e_o = odd part of the sparse error, and deg(e_o) ~ n/2.
+      e_o = odd part of the error, and deg(e_o) ~ n/2.
 
-  C3  When the parent is delta*-CLOSE (r = c + e), r_o is <= wt(e_o)-close to
-      the child code (via c_o in C_{i+1}) -- the "close" branch of the e2-dial;
-      but the residual moving-line generator e_o is still HIGH-degree, so the
-      recursion is the fold-tower descent of the list object (closed NEGATIVELY
-      in fold_descent_contraction.md: loses log n per rung).
+  C3  r_o = c_o + e_o is a NEAR-CODEWORD of the child code (agrees with c_o in
+      C_{i+1} off supp(e_o)), so the near-codeword [THM] carve-out APPLIES -- but
+      the odd-error weight wt(e_o)/n ~ 2*delta* is a CONSTANT FRACTION (measured
+      0.44-0.50), so the carve-out is VACUOUS: its cost-0 radius delta*+wt(e_o)/n
+      ~ 3*delta* exceeds the RS covering radius 1-rho, no word satisfies it (note
+      Sec 2.5).  r_o is thus high in BOTH coordinates: near-codeword (weight) AND
+      full-degree.  [Recursing on the "close" branch instead = the fold-tower
+      list descent, closed NEGATIVELY in fold_descent_contraction.md, loses
+      log n per rung.]
 
   C4  Self-averaging fingerprint (small covered cell): the bad-gamma fraction
       (fold of a FAR parent landing delta*-close to the child code) is
@@ -181,7 +189,7 @@ def C1_C2_C3(p, n, k, delta_star):
     c = poly_eval_on_domain(ccoef, dom_n, p)
     ce, co = fold_decompose(c, g, n, p)
     deg_co = interp_degree(co, g2, N2, p)
-    # (b) codeword + sparse error at delta*
+    # (b) codeword + delta*-far error (constant fraction, NOT sparse)
     w_err = max(1, int(round(delta_star * n)))
     err_pos = random.sample(range(n), w_err)
     e = [0] * n
@@ -258,10 +266,10 @@ def C4_self_averaging(n, k, delta_star, p_inphase, p_ctrl):
 
 def main():
     print("=" * 82)
-    print("C1/C2/C3  fold generator degree, peel identity, close-branch proximity")
-    print("  t (deg threshold for the [THM] sector) ~ child dim k2 = k/2;")
-    print("  claim: deg(r_o) LOW only for a pure codeword parent; HIGH once a")
-    print("  sparse error is present (low weight -> full degree).")
+    print("C1/C2/C3  fold generator degree, peel identity, near-codeword proximity")
+    print("  t (deg threshold for the low-degree [THM] sector) ~ child dim k2 = k/2;")
+    print("  claim: deg(r_o) LOW only for a pure codeword parent; HIGH once ANY")
+    print("  error is present (full-degree interpolant, weight-independent).")
     print("=" * 82)
     for (p, n, k) in [(193, 16, 4), (193, 32, 8), (193, 64, 16), (769, 64, 16)]:
         delta_star = 0.30
@@ -273,7 +281,7 @@ def main():
         print(f"   deg(r_o)  [codeword+error parent]= {r['deg_ro']:>3}   "
               f"(>= k2 -> HIGH-deg sector ? {'YES' if r['deg_ro'] >= r['k2'] else 'no'})")
         print(f"   deg(e_o)  [odd part of error]    = {r['deg_eo']:>3}   "
-              f"(~ N2/2={r['N2']//2}: low-weight error -> full degree)")
+              f"(~ N2-1={r['N2']-1}: any non-antipodal error -> full degree)")
         print(f"   deg(far_o)[generic far parent]   = {r['deg_fo']:>3}")
         print(f"   deg(Fold_g(c)) [child codeword]  = {r['deg_fc']:>3}   "
               f"(< k2 ? {'YES' if r['deg_fc'] < r['k2'] else 'NO'})")
@@ -282,9 +290,9 @@ def main():
               f"wt(folded err)={r['wt_folded']} <= wt(e)={r['wt_e']} ? "
               f"{'YES' if r['wt_folded'] <= r['wt_e'] else 'NO'}")
         print(f"   C3 dist(r_o, child) = hamming(r_o, c_o) = {r['dist_ro']} "
-              f"(= wt(e_o)={r['wt_eo']}); rel = {r['rel_child']:.3f} <= 2*delta*="
+              f"(= wt(e_o)={r['wt_eo']}); rel = {r['rel_child']:.3f} ~ 2*delta*="
               f"{2*delta_star:.2f} ? {'YES' if r['rel_child'] <= 2*delta_star + 1e-9 else 'NO'}"
-              f"  (close-branch: r_o near-codeword, but generator e_o still HIGH-deg)")
+              f"  (near-codeword sector APPLIES but VACUOUS: 3*delta* > 1-rho; note 2.5)")
     print()
     print("=" * 82)
     print("C4  self-averaging fingerprint (bad-gamma fraction), n=16 covered cell")
@@ -334,8 +342,8 @@ def main():
     deg_eo_gen = interp_degree(eo_gen, g2, N2, p)
     print(f"  antipodally-symmetric error: e_o == 0 ? {'YES' if allzero else 'NO'}"
           f"  (deg(e_o)={deg_eo_sym}) -> SCALAR carve-out sector")
-    print(f"  generic sparse error:        deg(e_o)={deg_eo_gen} (~N2/2={N2//2}) "
-          f"-> HIGH-deg obstruction sector")
+    print(f"  generic (non-antipodal) error: deg(e_o)={deg_eo_gen} (~N2-1={N2-1}) "
+          f"-> HIGH-deg (weight then decides: high wt = obstruction, note 2.5)")
     print("  => the fold adversary faces a DICHOTOMY: e_o high-degree (self-averaging")
     print("     obstruction) OR e_o ~ 0 (scalar carve-out, already [THM]). No escape")
     print("     into the low-degree [THM] sector with a genuine (non-degenerate) error.")

@@ -67,8 +67,8 @@ were reworded.)*
 >   word has a full-degree interpolant); the low-degree sector fails.
 > - **high weight** — `wt(e_o)/n ≈ 2δ*` (a *constant fraction*, measured 0.44–0.50), so the
 >   near-codeword sector's two-radius statement is **VACUOUS**: it certifies soundness only for
->   words `≈3δ*`-far, which exceeds the RS covering radius `1−ρ` (`DAS 1.01 > 0.5`; `ethSTARK
->   1.68 > 0.75`) — no such word exists.
+>   words `(δ* + wt(e_o)/n) ≈ 2–3·δ*`-far, which exceeds the RS covering radius `1−ρ` across the
+>   whole range (`DAS: 0.84–1.01 > 0.5`; `ethSTARK: 1.06–1.68 > 0.75`) — no such word exists.
 >
 > `[THM, elementary + MEASURED exact]`. Low degree and low weight are the two dual coordinates of the
 > whole problem (the m/w duality the corpus is built on); the FRI error is a δ*-far constant fraction
@@ -122,7 +122,8 @@ line to two class counts: the fixed-word list `L̄` (**discharged** by norm rigi
 `= O(n)` in a covered cell) and the **cluster count `N̄`** — the single open input. The
 degree-stratified [THM] (`cluster... §2.3`) bounds `N̄ = poly(n)` **iff `deg f₂ = deg r_o < t`**.
 
-**So the entire question is: what is `deg r_o` for the deployed fold line?**
+**So the question is: does the deployed fold generator `r_o` fall in either [THM] escape sector —
+low-degree (`deg r_o < t`, §2.2) or low-weight/near-codeword (§2.5)?** The answer is no to both.
 
 ---
 
@@ -324,12 +325,14 @@ stratum; consistent with the counting-generic diagnosis.
 | deployed fold line = `{r_e + γ r_o}`, generator `r_o` = odd decimation of committed parent | **[THM]** (fold bijection, `FRI_TRANSFER.md` §3) |
 | fold-peel identity `Fold_γ(c+e)=Fold_γ(c)+(e_e+γe_o)`; `Fold_γ(c)∈C_{i+1}`; `wt(folded)≤wt(e)` | **[THM, elementary]** + **[MEASURED exact]** C2 |
 | `N̄`(fold) = moving-line list of child code around `e_o` | **[THM]** §2.1 |
-| `deg r_o = deg e_o ≈ n/2 ≫ t` for any genuine sparse-error parent (low weight ⟹ full degree) | **[THM/MEASURED]** C1, `n=16..64` |
-| degree-stratified [THM] bound is VACUOUS for the fold line (`deg r_o ≥ t`) | **[MEASURED]** C4 |
-| adversary dichotomy: low `deg e_o` ⟹ scalar carve-out [THM]; else high-degree obstruction | **[MEASURED]** C5 |
+| **low-degree sector fails:** `deg r_o = deg e_o ≈ n/2 ≫ t` for any non-antipodal error, at any weight (full-degree interpolant, weight-independent) | **[THM/MEASURED]** C1, `n=16..64` |
+| low-degree `[THM]` bound is VACUOUS for the fold line (`deg r_o ≥ t`) | **[MEASURED]** C4 |
+| **low-weight/near-codeword sector APPLIES** (`r_o=c_o+e_o`, `E=supp(e_o)`) **but is VACUOUS**: cost-0 radius `δ*+wt(e_o)/n ≈ 3δ* > 1−ρ` (DAS 1.01>0.5; ethSTARK 1.68>0.75) | **[THM + MEASURED]** §2.5, C3 |
+| worst-case fold error `e_o` is high in BOTH coordinates (deg `≈n/2`, wt `≈2δ*n > γn`) ⟹ evades both [THM] sectors | **[THM/MEASURED]** C3 |
+| degree-coordinate escape is only `e_o≡0` (antipodal) = scalar carve-out [THM] | **[MEASURED]** C5 |
 | `e₂`-dial far branch = exponential packing past Johnson | **[THM]** `cluster... §2.2` |
-| `e₂`-dial close branch = fold-tower list descent, loses `log n`/rung, needs `p≥n^{1/γ}` | **[THM/DERIV]** `fold_descent_contraction.md` §5 |
-| net: fold sector = arithmetic self-averaging; `e₂`-dial not turnable; no FRI-native shortcut | **[DERIV]** — obstruction, not discharge |
+| `e₂`-dial close/recursion branch = fold-tower list descent, loses `log n`/rung, needs `p≥n^{1/γ}` | **[THM/DERIV]** `fold_descent_contraction.md` §5 |
+| net: folding-vulnerable fold line = arithmetic self-averaging; `e₂`-dial not turnable; no FRI-native shortcut | **[DERIV]** — obstruction, not discharge |
 
 ## 7. Caveats and followups
 

@@ -337,11 +337,12 @@ Goldilocks (64-bit) cross-check `γ* = 0.1641` reproduces `fri_deployment_benchm
 | `circle_domain_frobenius.md`: nontrivial Frobenius "buys nothing"; useful rank stays 1 | **rank** of the constraint system | correct — the `Λ₀` *classification* is unchanged (§4C). Says nothing about height. |
 | same: null `∝ 1/p²`, obs/null ≈ 1.00–1.07 [MEASURED] | **gas density** | this IS the 62-bit density (a `p²`-sized residue field). Their measurement *is* corroborating evidence for the 62-bit reading; they read it as "no *extra* suppression," not "no advantage." |
 | same §4: `γ' = γ/2`, `Λ₀` squared, "circle worse" | **matched-`W` condensate** | reproduced exactly (§4C); a matched-`W` artifact, not the covered-strip (matched-code) question. |
-| `circle_ecfft_domains.md` §1.3: "`log p → 2 log p`, more rigid per step" [THM corpus] | **rigidity per step** | exactly right — and this note carries it through to `γ*` and the Stwo strip, which §1.3 did not. It concluded "neutral relative to `F_{p²}`"; the deployed consequence (relative to M31's *empty* baseline) is a full Goldilocks-class strip. |
-| `incomplete_splitting_delineation.md`: `f=2` "degenerate," `1/(fγ)` threshold [THM] | **closure/list-decoding gain** | the closure gain is degenerate (rank); the height gain (`1/(fγ)` = 62-bit `γ*`) is full. Both true (§3). |
+| `circle_ecfft_domains.md` §1.3: "`log p → 2 log p`, more rigid per step" [THM corpus] | **the 62-bit budget itself** | **already states the budget** (F1) — this note does not discover it. What §1.3 did *not* do: carry it to `γ*`, tabulate the Stwo budget-strip, or analyze the deployed x-line transfer. §1.3 concluded "neutral relative to `F_{p²}`"; this note supplies the deployment consequence (transport-conditional, §7). |
+| `incomplete_splitting_delineation.md`: §3 `1/(fγ)` threshold, `f=2` "degenerate" [THM] | **the height halving** | §3 IS the `1/(fγ)` height halving = 62-bit `γ*` (F1). The "degenerate" is the *closure/list-decoding* gain (rank); the *height* gain is full. Both true (§3 here). |
 
-Net: no corpus claim is overturned. The gap they left — **compute `γ*_circle` and check the strip** —
-is what was missing, and it is nonempty.
+Net: **no corpus claim is overturned, and the 62-bit budget is not new** (F1). What this note adds is
+narrow: carrying the budget to `γ*_circle`, the Stwo budget-strip table (transport-conditional), the
+`F_p`-transfer analysis, and the height-vs-rank reconciliation.
 
 ---
 
@@ -371,14 +372,18 @@ is what was missing, and it is nonempty.
 
 ### 6.3 The gain is a constant factor, not asymptotic
 The `f=2` twist buys exactly one octave (`31 → 62`). It does **not** survive to the residue endpoint
-`γ = 1/log n` (constant `f` dies at F1, delineation §4). This is a Goldilocks-class *constant-factor*
-result — enough to flip M31 from empty to nonempty, not a capacity theorem. [DERIV]
+`γ = 1/log n` (constant `f` dies at F1, delineation §4). This is a Goldilocks-*budget* *constant-factor*
+result — enough to price M31's previously-`N/A` cell nonempty, not a capacity theorem. [DERIV]
 
-### 6.4 Transport audit not performed
-The HLP circle code is an AG code on `x²+y²=1`; the identification with the power-sum-fibre object is
-the Frame A/B subcode argument (§2.3), which gives the safe upper-bound direction. Whether the HLP
-code's actual worst case *saturates* this bound (vs being looser) is the `stark_playbook.md` §8
-transport audit, not done here. [OPEN, does not affect the soundness-safe direction]
+### 6.4 Transport audit not performed (the load-bearing gap, F3 — see also VERDICT and §2.3)
+The HLP circle code is the `F_p`-rational x-line / symmetric-Laurent code on `x²+y²=1`. It is **not**
+the same-`k` subcode of `RS[F_{p²}, μ_n, k]` — a symmetric degree-`<k` Laurent poly lives in a
+*two-sided* RS of one-sided dimension `≈ 2k` (§2.3). So the "list `⊆ F_{p²}` list ⟹ safe upper bound"
+intuition holds only through the **x-line↔RS degree/rate dictionary** (`stark_playbook.md` §8;
+`circle_ecfft_domains.md` open gap v), which fixes the rate `ρ` and hence the strip endpoints and is
+**not audited here**. The 62-bit budget on the abstract `RS[F_{p²}, μ_n, k]` is solid; its attachment
+to the deployed code — and the specific `(0.169, 0.207)` numbers — is `[DERIV]`-conditional on this
+transport. This is promoted into the VERDICT, not left as a footnote. [OPEN, load-bearing]
 
 ---
 
@@ -472,13 +477,15 @@ flagged entry, not an overturned verdict.
 | circle fold = G4 norm-map decimation; circle `= μ_n` over `F_{p²}` (Frame A, perfect `f=1`) | **[THM corpus]** `circle_ecfft_domains.md`, `general_crystal_theorems_G1-G4.md` |
 | syndrome `S_j = Σ z^j ∈ F_{p²}`, self-conjugate for rational `δ`; `μ_{d₀}`-condensate verbatim | **[THM corpus]** + [DERIV] |
 | forced-zero closure `|Ū| = 2w` (circle) vs `w` (mult); `v_p(N)` doubles | **[THM corpus delineation]** + **[MEASURED, ratio 2.00 exact]** A0/A |
-| free-conjugate = free as constraint (rank) but independent factor of `N` (height) | **[DERIV]** — the crux; the covered strip is height |
-| `γ*_circle = (1+log₂n)/(2 log₂ p²)` = 62-bit budget; Frame A = Frame B | **[THM-grade, this note]** from corpus theorems + §2 |
-| rigidity onset: circle death prime = `√`(mult death prime), ratio `log₂ p` = 2.00 | **[MEASURED, deterministic]** B |
+| free-conjugate = free as constraint (rank) but independent factor of `N` (height) | **[DERIV]** — the crux (judge-confirmed); the covered strip is height, not rank |
+| `γ*_circle = (1+log₂n)/(2 log₂ p²)` = 62-bit budget on `RS[F_{p²}, μ_n, k]`; Frame A = Frame B | **[THM corpus, assembled]** = `circle_ecfft` §1.3 + delineation §3 (F1 — NOT new here) |
+| rigidity onset "ratio 2.00" | **[CONSISTENCY IDENTITY, not a measurement]** B (F4); `(med/w)/(med/2w)=2` by construction |
+| char-0 norm `v_p(N)` doubling at cell `(32,4,2)` | **[MEASURED, illustrative]** A (F5; confounds prime/domain, one cell); load-bearing evidence is A0 + §2 |
+| forced-zero closure `|Ū| = 2w` (circle) vs `w` (mult), frame-free | **[THM corpus delineation]** + **[MEASURED, ratio 2.00 exact]** A0 |
 | matched-code `Λ₀` = mult `Λ₀`; matched-`W` squaring (11.7×,184×,46704×) reproduced | **[MEASURED]** C, reproduces `circle_domain_frobenius.md` §4 |
-| Stwo/M31: strip EMPTY at 31 bits → NONEMPTY (Goldilocks-class) at 62; `(0.169,0.207)` @ `n=2²⁰,ρ=½` | **[MEASURED = computed]** strip table |
-| deployed `F_p`-circle list `⊆ F_{p²}` RS list ⟹ 62-bit bound is a safe upper bound | **[DERIV]** subcode argument |
-| soundness conversion inherits the OPEN fold-line list→gap transfer (same as Goldilocks) | **[OPEN, inherited]** |
+| benchmark left M31-circle `N/A` (unpriced); this prices a NONEMPTY budget-strip `(0.169,0.207)` @ `n=2²⁰,ρ=½` on the abstract code | **[MEASURED = computed]** strip table (F2 — prices, not overturns) |
+| deployed x-line code transfer to `RS[F_{p²}, μ_n, k]` (2-sided `≈2k`, rate `ρ`) | **[DERIV, transport-conditional]** (F3 — NOT a same-`k` subcode; x-line↔RS dictionary unaudited) |
+| soundness conversion: self-averaging-gated, FRI-native route CLOSED | **[resolved-NEGATIVE for FRI, inherited]** (F6) `descent_e2_dial_attempt.md` |
 | `A=A^{−1}` stratum: 31-bit budget, `p^w`-denser gas, `≈√(#sets)` sub-dominant | **[THM corpus]** + [DERIV] — the circle-only obstruction |
 | gain is constant-factor (one octave), degenerate at residue endpoint `γ=1/log n` | **[DERIV]** |
 
