@@ -1,0 +1,5 @@
+[gt] p=97: Lambda_max=3 at z in [(0, 2, 0), (0, 3, 0), (0, 31, 0)]
+[gt] p=17: Lambda_max=5 at z in [(0, 3, 0), (0, 5, 0), (0, 6, 0)]
+[skip] p97_L1 already done: 8008.169
+[skip] p17_L1 already done: 8008.169
+[run] p97_L2: level=2 p=97 z=(0, 2, 0) (Nb will be 137); solving...

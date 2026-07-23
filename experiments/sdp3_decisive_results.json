@@ -1,0 +1,52 @@
+{
+ "p97_L1": {
+  "value": 8008.169,
+  "status": "optimal",
+  "time": 0.08302569389343262,
+  "Nb": 17,
+  "NY": 137,
+  "dj": [
+   5,
+   3,
+   5
+  ],
+  "ncons": 5,
+  "p": 97,
+  "level": 1,
+  "z": [
+   0,
+   2,
+   0
+  ],
+  "Lambda_max": 3,
+  "ceiling": 8008,
+  "wall_time": 3.2,
+  "frac_of_ceiling": 1.0,
+  "dropped": false
+ },
+ "p17_L1": {
+  "value": 8008.169,
+  "status": "optimal",
+  "time": 0.03711819648742676,
+  "Nb": 17,
+  "NY": 137,
+  "dj": [
+   3,
+   5,
+   3
+  ],
+  "ncons": 5,
+  "p": 17,
+  "level": 1,
+  "z": [
+   0,
+   3,
+   0
+  ],
+  "Lambda_max": 5,
+  "ceiling": 8008,
+  "wall_time": 0.1,
+  "frac_of_ceiling": 1.0,
+  "dropped": false
+ }
+}
