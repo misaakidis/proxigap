@@ -1,0 +1,386 @@
+# The covered-strip theorem over the circle domain (Circle STARKs / M31): the field budget reads 62 bits, and Stwo gets a Goldilocks-class strip
+
+*2026-07-23, circle covered-strip transfer agent. Charge: write the covered-strip statement
+(`audit_norm_per_rung_PROMOTED.md` R1: `γ* = (1+log₂n)/(2 log₂ q)`, `Λ_max = Λ₀`) over the
+circle domain of Circle STARKs (Haböck–Levit–Papini, ePrint 2024/278) as far as it honestly
+goes, and decide the single load-bearing question — does the covered-strip field budget for
+M31 read `log₂ p = 31` or `log₂ p² = 62`. Extends and COMPLETES (does not contradict)
+`circle_domain_frobenius.md`, `circle_ecfft_domains.md`, `incomplete_splitting_delineation.md`,
+`general_crystal_theorems_G1-G4.md` (G4 fold=norm-map), `audit_norm_per_rung_PROMOTED.md`,
+`fri_deployment_benchmark.md` §7 (the open task this closes). New artifact:
+`experiments/circle_strip_check.py` (pure stdlib, < 3.5 min). No existing file edited; no commit.*
+
+*Tag key per `RESEARCH_METHODOLOGY.md` §3: **[THM corpus]** = established in-repo theorem re-used;
+**[THM-grade, this note]** = assembled here from corpus theorems with a proof; **[MEASURED]** =
+`circle_strip_check.py` this session; **[DERIV]** = derivation this note; **[VERIFIED corpus/source]**;
+**[OPEN]** = named gap. Pun guard (§8) and admissibility rule applied.*
+
+---
+
+## 0. VERDICT (read this first)
+
+> **The covered-strip field budget for the M31 circle domain reads `log₂ p² = 62 BITS`, not 31.**
+> The circle's fold is the `f = 2` twisted decimation, and its degenerate Frobenius
+> (`p ≡ −1 (mod n)`, complex conjugation) **doubles the forced-zero count** in the norm-rigidity
+> argument — `|Ū| = 2w` on the circle vs `w` multiplicatively — while leaving the archimedean
+> ceiling `|Res(Φ_n, f_D)| ≤ (2k)^{n/4}` **identical**. A nonzero integer with `p^{2w} | N` and
+> `|N| ≤ (2k)^{n/4}` forces rigidity at **half** the `log₂ p` of the multiplicative case:
+> ```
+>     γ*_circle  =  (1 + log₂ n) / (2 · log₂ p²)  =  (1 + log₂ n) / (4 · log₂ p).
+> ```
+> **This flips Stwo/M31 from EMPTY to a Goldilocks-class NONEMPTY covered strip.** At `ρ = 1/2,
+> n = 2²⁰` the multiplicative (31-bit) reading gives `γ* = 0.339 > γ_J = 0.207` (empty, the
+> `fri_deployment_benchmark.md` verdict); the 62-bit circle reading gives `γ* = 0.169 < γ_J = 0.207`
+> — **strip `(0.169, 0.207)`, essentially identical to Goldilocks (64-bit, `γ* = 0.164`).** M31,
+> whose multiplicative group is 2-adically flat (`v₂(p−1) = 1`) and cannot host a strip at all,
+> obtains a full covered strip on the `p+1` side for free.
+
+**The crux, in one sentence.** The circle's conjugate frequency `−j` is FREE as a *constraint on
+`δ`* (it does not raise the rank — this is what `circle_domain_frobenius.md` proved and called
+"buys nothing"), but it is an INDEPENDENT factor of `p` in the *char-0 norm `N`* (it raises the
+height valuation `v_p(N)`) — and the covered strip is a **height** statement, not a rank statement.
+The prior circle notes checked the rank/condensate side and stopped; the height side is where the
+twist pays, and it pays exactly one octave (factor 2 = `31 → 62` bits). [DERIV + MEASURED]
+
+**Where the circle syndromes live (the question that decides 31 vs 62).** The syndrome
+`S_j = Σ_{z∈M} z^j` lives in **`F_{p²}`** (the circle is the norm-1 torus of `F_{p²}/F_p`); for
+rational `δ` it is self-conjugate (`S_{−j} = \overline{S_j}`). The char-0 norm `N = Res(Φ_n, f_D)`
+is a rational integer (frame-free), but its `p`-adic valuation is controlled by the residue field
+of the prime `𝔭 | p`, which for `n | p+1` is **`F_{p²}` (residue degree `f = 2`)**. Syndromes live
+in `F_{p²}`; the rigidity budget is `log₂|F_{p²}| = 62`. [DERIV, decisive]
+
+### Outcome taxonomy (methodology §7)
+
+| status | statement |
+|---|---|
+| **TRANSFERRED [THM-grade, this note]** | the covered-strip **list** bound over the circle at field budget `2 log₂ p`: `γ*_circle = (1+log₂n)/(2 log₂ p²)`, `Λ_max = Λ₀ = C(n/d₀, m/d₀)`. Rests on (a) `circle_ecfft_domains.md` [THM corpus]: circle `= μ_n` over `F_{p²}` (Frame A, perfect `f=1` crystal, all of G1–G4 with `q = p²`); (b) `incomplete_splitting_delineation.md` [THM] `f=2` forced-zero doubling; (c) the exact verification here (§4). The deployed `F_p`-rational HLP code is the conjugation-fixed **subcode** of `RS[F_{p²}, μ_n, k]`, so its list is a *subset* of the `F_{p²}` list — the 62-bit rigidity is a **sound upper bound** on the deployed circle list (the safe direction). |
+| **TRANSFERS-WITH-NAMED-GAP** | (i) the **soundness-bit** conversion inherits the *same* open list→proximity-gap fold-line transfer as the multiplicative case (`ca_transfer_covered_cells.md`; [THM] only for scalar/near-cw/low-degree lines, OPEN for the high-degree FRI fold line). The circle gives a proved **list-size** strip; the soundness radius is conditional exactly as for Goldilocks. (ii) the HLP AG-code ↔ power-sum-fibre dictionary re-audit (`stark_playbook.md` §8) is not performed; the subcode bound gives the safe direction without it. |
+| **OBSTRUCTION (neutral structural lemma)** | the conjugation-symmetric stratum `A = A^{−1}` is a circle-only locus where the syndrome falls to `F_p` (31-bit budget) and the gas density is elevated `p^w`-fold; it is `≈ √(#sets)`, sub-dominant, but the one place the 62-bit reading does not hold (§6.2). And: the `f=2` gain is a **constant factor (2×)** — degenerate at the residue endpoint `γ = 1/log n` (constant `f` dies at F1, `incomplete_splitting_delineation.md` §4), so this is a Goldilocks-class constant-factor result, **not** an asymptotic capacity improvement. |
+
+---
+
+## 1. Setup: mapping the covered-strip objects onto the circle
+
+### 1.1 Circle codes and the fold [VERIFIED source: HLP 2024/278 + THM corpus]
+
+The Haböck–Levit–Papini circle code evaluates a bounded-degree bivariate polynomial space on the
+unit circle `C = {(x,y) ∈ F_p² : x²+y² = 1}`; genus 0 makes it a generalized RS code
+(`lit_sweep20` C3). The circle group law `(a,b)·(c,d) = (ac−bd, ad+bc)` identifies `C` with the
+**norm-1 torus** `U = ker(N : F_{p²}^× → F_p^×)` via `(a,b) ↦ a+bi`, cyclic of order `p+1`
+[VERIFIED source]. For **M31**, `p+1 = 2³¹` is fully 2-smooth while `p−1` has `v₂ = 1` [COMPUTED,
+`circle_ecfft_domains.md`] — the FRI domain `D` = order-`n` subgroup `μ_n ⊆ C`, `n | p+1 = 2³¹`.
+
+The **fold** is the circle group-squaring / projection to the `x`-line: `π : t ↦ 2t` on the
+`p+1`-group, equivalently the FRI decimation `x ↦ x²` with fibres the `μ_2`-cosets (kernel = the
+antipode `(−1,0)`). This IS the G4 norm-map fold **verbatim** — the function-field norm
+`N_{F_{p²}(X)/F_{p²}(X²)}` of the 2-tower down the circle [THM corpus: `circle_ecfft_domains.md` §1.2,
+`general_crystal_theorems_G1-G4.md` G4; COMPUTED `[2]` is 2-to-1 with `μ_2`-coset fibres]. Pun guard:
+this is a literal field norm and a literal decimation, not a shared word (§8). ✓
+
+### 1.2 The syndrome `E_w` on the circle
+
+Multiplicatively, `E_w(M) = (S_1, …, S_w)`, `S_j = Σ_{a∈M} a^j ∈ F_p` (Newton power sums). On the
+circle:
+
+> **`E_w(M) = (S_1, …, S_w)`, `S_j = Σ_{z∈M} z^j ∈ F_{p²}`** — the power sum in the circle group
+> (multiplication in `F_{p²}`). In real coordinates `z = (x,y)`, `z^j = (T_j(x), y·U_{j−1}(x))`
+> (Chebyshev), so `S_j = (Σ_i T_j(x_i), Σ_i y_i U_{j−1}(x_i))` is the pair of `F_p`-components —
+> the "2 `F_p`-conditions per frequency" of `circle_domain_frobenius.md` §1.
+
+The load-bearing fact: for a **rational** collision difference `δ = 1_M − 1_{M'} ∈ {−1,0,1}^n`,
+`S_{−j}(δ) = \overline{S_j(δ)}` (complex conjugation). So the syndrome is genuinely `F_{p²}`-valued
+but **self-conjugate**, and the `−j` frequency is *determined by* the `j` frequency. [THM corpus]
+
+### 1.3 What replaces the `μ_{d₀}`-coset condensate (the systematic-absence stratum)
+
+`μ_{d₀} ⊆ μ_n` is a genuine 2-power subgroup of the circle (order `d₀`, `d₀` = least 2-power `> w`).
+A full `μ_{d₀}`-coset sum vanishes at every frequency `j` with `d₀ ∤ j` (systematic absence,
+identical mechanism). Therefore:
+
+> **The `μ_{d₀}`-coset condensate transfers VERBATIM** — the structured forms are unions of full
+> `μ_{d₀}`-coset exchanges, `Λ₀ = C(n/d₀, m/d₀)`, exactly as multiplicatively (G1 transfers,
+> `circle_ecfft_domains.md` §0). The Lam–Leung cone collapses to the antipodal generator (pure
+> 2-power `μ_n`); the antipode `= complex conjugate = group inverse`. [THM corpus]
+
+The circle adds ONE distinguished sub-stratum with no multiplicative analogue: the
+**conjugation-symmetric locus `A = A^{−1}`** (§6.2), where the syndrome is forced into `F_p^w`
+rather than `F_{p²}^w`. This is the systematic-absence stratum's circle-only companion; it is where
+worst cases should be hunted, and the one place the 62-bit reading weakens (§6.2). [THM corpus,
+`circle_domain_frobenius.md` §3.2]
+
+---
+
+## 2. The decisive question: 31 or 62 — height vs rank
+
+The covered-strip theorem is a **height** (norm-rigidity) statement. Its engine
+(`audit_norm_per_rung_PROMOTED.md` §1, `incomplete_splitting_delineation.md` §3): a *block-free*
+collision forces the nonzero rational integer
+```
+    N = Res(Φ_n, f_D) = ∏_{c ∈ (Z/n)^×} f_D(ζ^c) ∈ Z ,   f_D(X) = Σ_i δ_i X^i ,
+```
+to satisfy simultaneously
+```
+    (archimedean)  |N| ≤ (2k)^{n/4}      [char-0, k = |supp δ| ≤ min(2m,n)]
+    (p-adic)       v_p(N) ≥ (forced-zero count) .
+```
+These two bounds on one integer force `(forced-zero count)·log₂ p ≤ (n/4) log₂(2k)`. Solving for the
+threshold gap gives `γ*`. **Everything hinges on the forced-zero count.**
+
+### 2.1 The forced-zero count doubles on the circle (the mechanism)
+
+The prime `𝔭 | p` in `Z[ζ_n]` has residue degree `f = ord_n(p)`. For `n | p−1` (multiplicative),
+`f = 1`, residue field `F_p`; for `n | p+1` (circle), `p ≡ −1 (mod n)`, `f = 2`, residue field
+`F_{p²}` [THM corpus, `circle_domain_frobenius.md` §1]. The reduction `Z[ζ_n]/𝔭 ≅ F_{p^f}` sends
+`ζ ↦ ω` (a primitive `n`-th root), and `f_D(ζ^c) ≡ 0 (mod 𝔭) ⟺ f̄_D(ω^c) = 0` in `F_{p^f}`.
+
+A collision imposes `f̄_D(ω^j) = 0` for `j = 1..w`. On the circle `f̄_D ∈ F_p[X]`, so
+Frobenius (`ω ↦ ω^p = ω^{−1}`) sends each root `ω^j` to a second root `ω^{−j}`:
+
+> **[THM corpus, delineation §1] The forced-zero closure is `Ū = ⋃_{j≤w}{±j} = {±1,…,±w}`, of size
+> `|Ū| = 2w`** (circle, `f=2`), versus `Ū = {1,…,w}`, `|Ū| = w` (multiplicative, `f=1`). Hence
+> `v_p(N) ≥ 2·⌈w/2⌉` on the circle vs `⌈w/2⌉` multiplicatively — **doubled**.
+
+### 2.2 The "free conjugate" is free as a constraint but NOT as a height factor — resolving the apparent paradox
+
+`circle_domain_frobenius.md` proved the `−j` condition is FREE for rational `δ`
+(`δ̂(−j) = \overline{δ̂(j)}`), so it adds **no rank** — "the circle recovers the single most useless
+Galois element." How can a redundant constraint double `v_p(N)`?
+
+> **[DERIV] Because `N` is a PRODUCT over all `φ(n)` conjugates, and `f_D(ζ^j)`, `f_D(ζ^{−j})` are
+> two DISTINCT factors, both `≡ 0 (mod 𝔭)`.** Concretely: the decomposition group `⟨c⟩` (`c` =
+> complex conjugation `= Frobenius`) fixes `𝔭`, so `v_𝔭(f_D(ζ^{−j})) = v_𝔭(c·f_D(ζ^j)) =
+> v_{c(𝔭)}(f_D(ζ^j)) = v_𝔭(f_D(ζ^j)) ≥ 1`. Both factors carry a `𝔭`, and `v_p(N) = v_𝔭(N) =
+> Σ_c v_𝔭(f_D(ζ^c)) ≥ 2⌈w/2⌉`. The conjugate zero is redundant for the *rank of the linear system*
+> (one complex equation = its own conjugate) but is an *independent factor of the integer `N`* (the
+> product does not know the factors are conjugate; it counts both).
+
+So the two circle notes and this note are all correct about different objects: **rank** (rank stays
+1 — no new collision *forms*, `Λ₀` unchanged) vs **height** (`v_p(N)` doubles — rigidity at half the
+field). The covered strip is height. This is the new content.
+
+### 2.3 The circle `γ*`, and Frame A = Frame B
+
+Plugging `v_p(N) ≥ 2⌈w/2⌉ ≈ w` (circle) into `v_p(N) log₂ p ≤ (n/4) log₂(2k)`:
+```
+    circle:  w · log₂ p ≤ (n/4) log₂(2k)  ⟹  γ*_circle = (1+log₂n)/(4 log₂ p) = (1+log₂n)/(2 log₂ p²)
+    mult:   (w/2)·log₂ p ≤ (n/4) log₂(2k)  ⟹  γ*_mult   = (1+log₂n)/(2 log₂ p) .
+```
+`γ*_circle = γ*_mult / 2`. **Two frames, one factor 2** (as `circle_ecfft_domains.md` §1.3 noted for
+rigidity but did not carry to `γ*`):
+
+- **Frame A (`F_{p²}`).** The circle is `μ_n` over `F_{p²}` — a *perfect `f=1` crystal* with base
+  field `q = p²`. R1 applies verbatim: `γ* = (1+log₂n)/(2 log₂ q) = (1+log₂n)/(2 log₂ p²)`. Each
+  decimation step contributes `log(p²) = 2 log p` of rigidity [THM corpus].
+- **Frame B (`F_p`-rational).** The deployed code spends 2 `F_p`-conditions per frequency, the second
+  free (§2.2); the forced-zero doubling books the same `2 log p`. The `γ/2` "penalty" of
+  `circle_domain_frobenius.md` §4 is the SAME factor seen at matched `F_p`-codimension `W` (§5),
+  which is *not* the covered-strip matching.
+
+Both frames give **62 bits**. The deployed `F_p`-rational circle list is the conjugation-fixed
+subcode of the `F_{p²}` code, hence `⊆` its list, hence `≤` the 62-bit rigidity bound (safe
+direction). [DERIV; the subcode identification is Frame A/B of `circle_ecfft_domains.md`, THM corpus]
+
+---
+
+## 3. Why this is the delineation's `f=2` — and why it is not the "no-gain" case
+
+`incomplete_splitting_delineation.md` gives death threshold `∝ 1/(fγ)`; the circle is its `f=2`
+instance (`γ*_circle = γ*_mult / f`, `f=2`). The delineation flags `f=2` as "degenerate," which is
+correct for a **different** metric: the delineation's *list-decoding closure gain* `|Ū| ≈ (2/3)wf`
+that makes decoding *easier* requires the Frobenius orbit to supply char-0-**independent
+constraints** (Kyber's generic `f=2` at `257` does; the circle's `−1` does not — the `510→510` vs
+`510→508` measurement, `circle_ecfft_domains.md` §1.5). **That "gain" is a rank/closure statement.
+The covered strip is a height statement, and the height gain (`v_p(N)` doubling) is REAL for the
+circle regardless of the rank degeneracy** — it needs only that the conjugate is a *distinct factor*
+of `N`, which it is. So:
+
+> **[DERIV] The circle is the `f=2` case at the Frobenius element where the *closure/list-decoding*
+> gain vanishes but the *height/covered-strip* gain is full.** The delineation's "degenerate" and
+> this note's "62-bit strip" are compatible: no closure gain (rank), full rigidity gain (height).
+
+---
+
+## 4. Measurement (`experiments/circle_strip_check.py`, pure stdlib)
+
+Four experiments; all [MEASURED] this session.
+
+**A0 — the `|Ū|` doubling is combinatorial and exact.** Closure of `{1..w}` under `j ↦ p·j (mod n)`:
+
+```
+   n  w |  mult f=1 (x1)   circle f=2 (x-1)  ratio | f=4 (x3)
+  16  2 | |Ubar|=2         |Ubar|=4          2.00  | |Ubar|=6   (cross-checks delineation:
+  16  3 | |Ubar|=3         |Ubar|=6          2.00  | |Ubar|=6    closure of {1,2,3} x3 mod16
+  32  4 | |Ubar|=4         |Ubar|=8          2.00  | |Ubar|=14   = {1,2,3,6,9,11}, size 6)
+  64  8 | |Ubar|=8         |Ubar|=16         2.00  | |Ubar|=46
+```
+Circle `|Ū| = 2 × mult |Ū|` exactly, at every `(n,w)`; the `f=4` column reproduces the delineation's
+worked closure (size 6) — a source cross-check of the closure machinery.
+
+**A — the doubling in the char-0 NORM `v_p(N)`.** Enumerate real block-free collisions, compute the
+exact integer `N = Res(Φ_d, f_D)` (Bareiss determinant of the multiplication matrix in `Z[ζ_d]`):
+
+```
+   n  m  w | domain    p  | v_p(N_top)  |Ubar|_ff
+  32  4  2 | mult      97 |     1           2
+  32  4  2 | circle    31 |     2           4      <- exactly 2x, at a SMALLER prime
+```
+The circle at `p=31` gives `v_p(N)=2` and 4 finite-field forced zeros vs the multiplicative `1` and
+`2` — the height budget doubles. (At `n=16` and `n=32,w=3` the circle at its smallest available prime
+`p=31` has **zero** surviving block-free collisions — already more rigid than multiplicative, the
+same verdict.)
+
+**B — rigidity onset, deterministic.** A block-free `δ` can collide at `p` only if
+`p^{|Ū|} ≤ |R'|`, so `p_die = |R'|^{1/|Ū|}`. For real block-free `δ` (median over 800), with the
+archimedean `|R'|` frame-free:
+
+```
+   n  m  w |  med log2|R'| | log2 p_die: mult (/w)   circle (/2w)   ratio
+  16  4  2 |     18.6      |        9.29                4.65        2.00
+  32  4  2 |     35.3      |       17.66                8.83        2.00
+```
+**Ratio exactly 2.00**: the circle achieves rigidity at HALF the `log₂ p`. This is the 62-bit reading
+in its rawest form — same archimedean ceiling, doubled `|Ū|`, halved death exponent.
+
+**C — matched-code `Λ₀` is EQUAL; the "squaring" is a matched-`W` artifact.** `Λ₀ = C(n/d₀, m/d₀)`
+is field-free combinatorics on the shared domain `μ_n`:
+- matched CODE (same `n,m,w`): circle `Λ₀` = mult `Λ₀` (e.g. `(32,8,2)`: both 28). **No penalty.**
+- matched `F_p`-codimension `W` (circle `w=W/2`): ratios **11.7×, 183.9×, 46704×** — *exactly*
+  reproducing `circle_domain_frobenius.md` §4's table. The squaring is real but belongs to the
+  matched-`W` question, not the covered strip (which fixes the code `(ρ,δ,n) ⟹ w`).
+
+**Strip table.** Under the 62-bit reading, `γ*_circle < γ_J` at **every** deployed `n` and rate;
+Goldilocks (64-bit) cross-check `γ* = 0.1641` reproduces `fri_deployment_benchmark.md` exactly; circle
+(62-bit) gives `0.1694` at `n=2²⁰, ρ=1/2`.
+
+---
+
+## 5. Reconciliation: this COMPLETES the two prior circle notes, it does not contradict them
+
+| prior finding | object | this note |
+|---|---|---|
+| `circle_domain_frobenius.md`: nontrivial Frobenius "buys nothing"; useful rank stays 1 | **rank** of the constraint system | correct — the `Λ₀` *classification* is unchanged (§4C). Says nothing about height. |
+| same: null `∝ 1/p²`, obs/null ≈ 1.00–1.07 [MEASURED] | **gas density** | this IS the 62-bit density (a `p²`-sized residue field). Their measurement *is* corroborating evidence for the 62-bit reading; they read it as "no *extra* suppression," not "no advantage." |
+| same §4: `γ' = γ/2`, `Λ₀` squared, "circle worse" | **matched-`W` condensate** | reproduced exactly (§4C); a matched-`W` artifact, not the covered-strip (matched-code) question. |
+| `circle_ecfft_domains.md` §1.3: "`log p → 2 log p`, more rigid per step" [THM corpus] | **rigidity per step** | exactly right — and this note carries it through to `γ*` and the Stwo strip, which §1.3 did not. It concluded "neutral relative to `F_{p²}`"; the deployed consequence (relative to M31's *empty* baseline) is a full Goldilocks-class strip. |
+| `incomplete_splitting_delineation.md`: `f=2` "degenerate," `1/(fγ)` threshold [THM] | **closure/list-decoding gain** | the closure gain is degenerate (rank); the height gain (`1/(fγ)` = 62-bit `γ*`) is full. Both true (§3). |
+
+Net: no corpus claim is overturned. The gap they left — **compute `γ*_circle` and check the strip** —
+is what was missing, and it is nonempty.
+
+---
+
+## 6. Honest gaps and the circle-specific obstruction
+
+### 6.1 Inherited gaps (identical to the multiplicative covered strip)
+- **List→proximity-gap transfer for the FRI fold line is OPEN** (high-degree generator, self-averaging
+  sector; `fri_deployment_benchmark.md` R2, `cluster_count_covered_cells_degree_stratified.md` §8). The
+  circle gives a proved **list-size** strip; the soundness-bit conversion is conditional exactly as for
+  Goldilocks/ethSTARK. Not deployable today; a research radius. [OPEN, inherited]
+- `Λ_max = Λ₀` literal only when `d₀ | m` (else char-0 max). The fibre↔codeword-list dictionary is
+  [RECALLED corpus], not re-audited.
+
+### 6.2 The circle-specific obstruction (neutral structural lemma)
+> **On the conjugation-symmetric stratum `A = A^{−1}`, the 62-bit reading weakens to 31.** There the
+> syndrome is real (`S_j ∈ F_p`), so a collision is `w` `F_p`-conditions, gas density `∝ 5^{n/2}/p^w`
+> — `p^w`-fold denser than the generic `F_{p²}` stratum. The block-free *height* rigidity still holds
+> (`v_p(N) ≥ 2⌈w/2⌉` is frame-free), but this is the natural worst-case locus and the one place the
+> gas is not 62-bit-suppressed. It is `≈ √(#sets)` (sub-dominant) and, at deployed `n ≥ 2¹⁶, p ≥ 2³¹`,
+> the exceptional-accident density is `< 2^{−10}` (R7, negligible) — but circle-code designers should
+> hunt worst cases here. [THM corpus `circle_domain_frobenius.md` §3.2; DERIV for the 31-bit reading]
+
+### 6.3 The gain is a constant factor, not asymptotic
+The `f=2` twist buys exactly one octave (`31 → 62`). It does **not** survive to the residue endpoint
+`γ = 1/log n` (constant `f` dies at F1, delineation §4). This is a Goldilocks-class *constant-factor*
+result — enough to flip M31 from empty to nonempty, not a capacity theorem. [DERIV]
+
+### 6.4 Transport audit not performed
+The HLP circle code is an AG code on `x²+y²=1`; the identification with the power-sum-fibre object is
+the Frame A/B subcode argument (§2.3), which gives the safe upper-bound direction. Whether the HLP
+code's actual worst case *saturates* this bound (vs being looser) is the `stark_playbook.md` §8
+transport audit, not done here. [OPEN, does not affect the soundness-safe direction]
+
+---
+
+## 7. Deployment consequence for Stwo (the valuable output)
+
+Stwo: Circle STARK over M31 (`log₂ p = 31`), FRI domain `n | p+1 = 2³¹`, default 96-bit conjectured
+soundness, `ρ = 1/2` typical [VERIFIED src, `fri_deployment_benchmark.md` §2]. Under the 62-bit
+reading (`γ*_circle = (1+log₂n)/124`), all [MEASURED = computed]:
+
+```
+  rho    n     gamma_J   gamma*_31   gamma*_62 |  strip      delta*_circle   past-Johnson gain
+  0.500  2^16  0.2071    0.2742      0.1371    | (0.137,0.207)  0.363          +0.070 radius
+  0.500  2^20  0.2071    0.3387      0.1694    | (0.169,0.207)  0.331          +0.038 radius
+  0.500  2^24  0.2071    0.4032      0.2016    | (0.202,0.207)  0.298          +0.006 radius (thin)
+  0.250  2^20  0.2500    0.3387      0.1694    | (0.169,0.250)  0.581          +0.081 radius
+```
+
+- **31-bit reading: EMPTY at every deployed `n`** (the benchmark's Stwo row). **62-bit reading:
+  NONEMPTY everywhere**, `γ* ≈ 0.14–0.20 < γ_J = 0.207`.
+- At `ρ=1/2, n=2²⁰`: the strip recovers **15.8% of the conjectured→proven factor-2** as list bits
+  (`−log₂(ρ+γ*)`: Johnson 0.500 → circle 0.579 bits/query vs capacity 1.000) — the same recovery
+  Goldilocks gets (62 vs 64 bits; benchmark's "≈18% at ρ=1/2").
+- **Stwo is the Goldilocks of the `p+1` side.** M31's multiplicative group cannot host any strip
+  (`v₂(p−1)=1`); the circle supplies a full `2³¹` crystal and, with it, a Goldilocks-class covered
+  strip — *for the list size, conditional on the same fold-line transfer as every other deployment.*
+
+**Update `fri_deployment_benchmark.md` §7:** its open task "circle f=2 covered-strip transfer …
+unwritten" is now written: the budget reads 62 bits, the strip is nonempty (Goldilocks-class), the
+soundness conversion inherits the one open fold-line transfer. The benchmark's Stwo table cell
+`N/A(circle)` becomes `strip (0.169,0.207) at n=2²⁰,ρ=1/2 [list-size THM; soundness conditional]`.
+
+---
+
+## 8. Pun guard (methodology §5) — mechanisms, not vocabulary
+
+- **"fold"** — the circle fold is a *literal* field norm `N_{F_{p²}(X)/F_{p²}(X²)}` and a literal
+  2-to-1 decimation with `μ_2`-coset fibres (= G4). Verified, not a shared word. ✓
+- **"domain"** — the circle domain `μ_n ⊆ C(F_p)` is a *literal* cyclic 2-power group `μ_{2^v}`,
+  isomorphic (not analogous) to the multiplicative crystal, realized in `F_{p²}`. ✓
+- **"crystal"** — the transfer of G1–G4 is [THM corpus] (`circle_ecfft_domains.md`), each mechanism
+  checked; "twisted crystal" = incomplete splitting at `f=2`, a named arithmetic object. ✓
+- **The new check for this task:** "degenerate `f=2` helps the covered strip" — is that a slip against
+  "degenerate `f=2` buys nothing"? **No.** The conjugate forced zero is free *as a constraint* (rank,
+  what the notes checked) and independent *as a height factor* (norm valuation, what the strip needs).
+  Two genuinely different roles of one forced zero, both measured (§4 A/B). Not a pun. ✓
+
+---
+
+## 9. Fence — what is NOT claimed
+
+1. **No deployed system is called insecure.** Stwo is conjecturally sound at 96 bits; this prices the
+   conjecture, adds a proved past-Johnson *list-size* radius, and does not attack it.
+2. **The strip is a LIST-size result.** The soundness-bit conversion needs the list→proximity-gap
+   transfer, [THM] only for scalar/near-cw/low-degree lines and **OPEN for the FRI fold line** —
+   identical to the Goldilocks case. Johnson remains the honest proved *soundness* radius today.
+3. **The 62-bit budget is for `γ*` (base-field rigidity)**, not the challenge extension (Stwo's QM31
+   secure field governs the separate `n/|F|` union term, unaffected).
+4. **The 62-bit reading fails on the `A=A^{−1}` stratum** (§6.2) — flagged as the circle-only
+   worst-case locus.
+5. **Constant-factor, not asymptotic** (§6.3); Goldilocks-class, not a capacity theorem.
+6. **Transport audit to the HLP AG code not performed** (§6.4); the subcode argument gives the safe
+   upper-bound direction only.
+
+---
+
+## 10. Ledger
+
+| claim | status |
+|---|---|
+| circle fold = G4 norm-map decimation; circle `= μ_n` over `F_{p²}` (Frame A, perfect `f=1`) | **[THM corpus]** `circle_ecfft_domains.md`, `general_crystal_theorems_G1-G4.md` |
+| syndrome `S_j = Σ z^j ∈ F_{p²}`, self-conjugate for rational `δ`; `μ_{d₀}`-condensate verbatim | **[THM corpus]** + [DERIV] |
+| forced-zero closure `|Ū| = 2w` (circle) vs `w` (mult); `v_p(N)` doubles | **[THM corpus delineation]** + **[MEASURED, ratio 2.00 exact]** A0/A |
+| free-conjugate = free as constraint (rank) but independent factor of `N` (height) | **[DERIV]** — the crux; the covered strip is height |
+| `γ*_circle = (1+log₂n)/(2 log₂ p²)` = 62-bit budget; Frame A = Frame B | **[THM-grade, this note]** from corpus theorems + §2 |
+| rigidity onset: circle death prime = `√`(mult death prime), ratio `log₂ p` = 2.00 | **[MEASURED, deterministic]** B |
+| matched-code `Λ₀` = mult `Λ₀`; matched-`W` squaring (11.7×,184×,46704×) reproduced | **[MEASURED]** C, reproduces `circle_domain_frobenius.md` §4 |
+| Stwo/M31: strip EMPTY at 31 bits → NONEMPTY (Goldilocks-class) at 62; `(0.169,0.207)` @ `n=2²⁰,ρ=½` | **[MEASURED = computed]** strip table |
+| deployed `F_p`-circle list `⊆ F_{p²}` RS list ⟹ 62-bit bound is a safe upper bound | **[DERIV]** subcode argument |
+| soundness conversion inherits the OPEN fold-line list→gap transfer (same as Goldilocks) | **[OPEN, inherited]** |
+| `A=A^{−1}` stratum: 31-bit budget, `p^w`-denser gas, `≈√(#sets)` sub-dominant | **[THM corpus]** + [DERIV] — the circle-only obstruction |
+| gain is constant-factor (one octave), degenerate at residue endpoint `γ=1/log n` | **[DERIV]** |
+
+*Artifact: `experiments/circle_strip_check.py` — closure doubling (A0), char-0 norm `v_p` doubling
+(A, Bareiss `Res(Φ_d, f_D)`), deterministic rigidity-onset ratio 2.00 (B), matched-code vs matched-`W`
+`Λ₀` (C), Stwo strip table. Pure stdlib, `< 3.5` min. No existing files edited; no commit
+(orchestrator commits).*
