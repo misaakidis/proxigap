@@ -359,3 +359,152 @@ adjudication the charge asks for:
   which is the barred clique/counting horn (`pte_bridge §4b`).
 - No file owned by another agent was touched (SDP-3, f=2, Angle-A source, Layer-2, middle_m, rns_crt).
   New note + `experiments/griffiths_rare_region_density.py` only.
+
+---
+
+## §10. SDRG method + Kovács–Iglói (2022) — assessment
+
+*2026-07-23, same agent, follow-up. Charge: assess Strong Disorder RG (SDRG) as a METHOD for C1,
+building on §§0–9. Source pinned at open access (PMC8776845). Physics verified there this session.*
+
+### 10.0 VERDICT — read first
+
+> **SDRG is the MAX-native tool for the right REGIME (strong disorder, where the extreme is handled
+> directly and moment/monodromy methods fail) — and it fails on C1 for TWO independent, decisive
+> reasons, plus it delivers one genuine piece of CORROBORATION.** (1) **Admissibility:** SDRG's
+> decimation rule requires a LOCAL chain/lattice of RANDOM couplings so that eliminating the strongest
+> one generates a *local* effective coupling `J_eff ~ J_L J_R/Ω` to its neighbours. Our object is a
+> single DETERMINISTIC prime with monodromy-long-range-correlated site values and NO local
+> random-coupling chain — the exact `no-i.i.d.-block` admissibility failure of `mbl_eth §3.1`. The
+> rule literally cannot be run. (2) **Wrong class:** SDRG's fixed point is the Infinite-Randomness
+> Fixed Point (IRFP), which governs the RTFIM Griffiths phase — the **Class-B**, continuously-varying-
+> `z'`, strong-Griffiths, *self-averaging-FAILS* phase. My §3 measured our object to be **Class A**
+> (floor-pinned `ρ(v_p)`, no tunable `z'`). SDRG is the machinery for the *opposite* class. So:
+> **inapplicable (admissibility) + against-grain (wrong class)** — the max-decimation structure does
+> **not** survive the non-locality. And separately (3) the fold `x↦x²` is **block-spin (Kadanoff,
+> uniform) RG, not SDRG** — a decimation-RG `[PUN]`. (4) The log-`L` extreme of Kovács–Iglói is
+> **genuine [ANALOGY]-grade corroboration** of C1's `log n` mean→max shape (the sub-extensive extreme
+> = the no-glass signature, and it holds even in the harder Class B) — but it is a *different quantity*
+> (cluster geometry in a real random magnet vs deterministic arithmetic max) and licenses **no
+> transferable theorem**. Corroboration, not proof. `[OBSTRUCTION + one ANALOGY corroboration]`
+
+### 10.1 Kovács–Iglói pinned at source `[VERIFIED src: Sci Rep 12, 1046 (2022), PMC8776845]`
+
+- **Model:** random transverse-field Ising model (RTFIM) on hypercubic lattices in **d = 1, 2, 3**;
+  diluted (percolation-cluster) and random (uniform `J`, `h`) variants.
+- **SDRG decimation rule (Ma–Dasgupta–Hu):** eliminate the LARGEST parameter each step. Strong bond
+  `J_ij`: merge `i,j` into a cluster with effective field `h̃ = h_i h_j / J_ij`. Strong field `h_i`:
+  generate effective couplings between the neighbours, `J̃_jk = J_ji J_ik / h_i`. "Maximum rule" for
+  parallel couplings in `d>1`. This is a **max-ordered, one-at-a-time, LOCAL-coupling-generating** RG,
+  asymptotically EXACT at strong disorder (flows to the IRFP).
+- **The exact result (the EXTREME cluster):** the "energy cluster" = the cluster with the *smallest
+  excitation energy* = "the rare region we are looking for" — a **worst-case / max-type** object
+  (disorder-averaged over samples, `[…]_av`). Its geometry grows **logarithmically** in the linear
+  system size `L`:
+  ```
+     mass    [μ]_av(L) ≃ σ·ln L + c₂ ,      extent  [ℓ]_av(L) ≃ λ·ln L + c₁
+     (random model)   d=1: σ≈1.0, λ≈1.7 ;  d=2: σ≈0.38, λ≈0.30 ;  d=3: σ≈0.16, λ≈0.13
+  ```
+  clusters quasi-1D / tree-like. **Confirmed EXTREME** (smallest-gap), not a typical average — it is
+  the disorder-average of the per-sample worst rare region, an extreme-value statistic.
+
+### 10.2 Is SDRG a method-match for C1? — the fold is block-spin, NOT SDRG `[DERIV + PUN]`
+
+The attractive premise is exact: SDRG is the one RG that is MAX-based (targets the extreme) and
+asymptotically exact at strong disorder — precisely where the corpus's moment/monodromy tools (exact
+for weak/Gaussian disorder, bulk-`k`) fail, and precisely the `max_z` (mean→max) difficulty C1 is.
+And the FRI fold `x↦x²` is a banked decimation RG (`G4`; `our_hamiltonian §102`). So: does the fold
+admit an SDRG reformulation?
+
+**No — the fold is Kadanoff BLOCK-SPIN RG, a different scheme.** Grounded, not asserted
+(`our_hamiltonian.md` L102–106; `machine_has_a_hamiltonian.md` L62): "the fold is real-space RG
+(**block-spin decimation**) … each decimation step contributes a full factor `log p`." The two schemes
+are structurally distinct:
+
+| | block-spin (fold `x↦x²`) | SDRG (Ma–Dasgupta–Hu) |
+|---|---|---|
+| what is decimated | ALL of `μ_n` uniformly (every antipodal pair `{x,−x}↦x²`) | the STRONGEST coupling first, one at a time |
+| ordering | regular / data-independent | data-dependent (largest `Ω` first) |
+| coupling generated | none local — a uniform `2:1` norm map | local `J_eff ~ J_L J_R/Ω` between neighbours |
+| eigenvalue / yield | factor `log p` per fold (norm rigidity `[THM]`) | the IRFP flow |
+
+The fold decimates the whole ring at once (uniform); SDRG decimates the extreme first and generates a
+new *local* coupling. **"Decimation RG" is shared vocabulary between Kadanoff block-spin and
+Ma–Dasgupta–Hu SDRG — a `[PUN]`.** The one real multiplicative structure (`N = ∏_{c odd} f_D(ζ^c)`,
+norm = product of conjugates) is the *block-spin eigenvalue* (uniform product over the fixed Galois
+orbit, computed once — the `log p` per fold), **not** an iterated max-ordered local `J_eff`. So there
+is no local effective-coupling structure to iterate SDRG on: to run SDRG one needs a chain of couplings
+between syndromes to renormalise, and §3.2 of `rem_extreme_value` measured the generic fibre landscape
+to be short-range / **independent** (`C(δ)≈0`, no local coupling) plus rigid finite-group correlations
+on measure-zero sets. Decimating the dominant cluster (`z=0`, the largest fibre) generates **no** local
+effective coupling to "neighbouring" syndromes, because the neighbours are uncorrelated and the
+arithmetic yields no `J_L J_R/Ω` rule. `[DERIV]`
+
+### 10.3 Admissibility + wrong-class — the expected wall, decisively `[OBSTRUCTION]`
+
+Two independent failures, either one fatal:
+
+- **(a) No local random-coupling chain (admissibility).** SDRG *is* its decimation rule; the rule
+  needs neighbours to generate `J_eff` between. A single deterministic prime with long-range monodromy
+  correlations and no i.i.d. block (`mbl_eth §3.1`, `self_averaging_gate`) supplies no such chain. The
+  method cannot even be initialised on our object. This is the same admissibility wall Harris/MBL/ETH
+  hit — SDRG re-expresses it, does not remove it.
+- **(b) Wrong class (against-grain).** Even granting a chain, SDRG flows to the IRFP, which describes
+  the RTFIM **Griffiths phase = Class B** (`d_RR = d_c^−`, power-law `ρ(Ω)`, continuously-varying `z'`
+  diverging at criticality, `P(q)`/order-parameter self-averaging FAILS). My §3 measured our object to
+  be **Class A** (floor-pinned `ρ(v_p)`, no tunable `z'`, weak/essential Griffiths). SDRG's fixed point
+  is for the class we are NOT in. Using the IRFP machinery to argue our (Class-A, self-averaging-holds)
+  case is the §6 wrong-way error made sharper: SDRG is the *engine of the phase where self-averaging
+  fails*.
+
+**Adjudication: (a) inapplicable, expected wall — decisively.** The max-decimation structure does not
+survive the non-locality; SDRG's power comes *precisely* from the local-random-coupling-chain flowing
+to infinite randomness that our deterministic, long-range, Class-A object lacks. Same shape as every
+physics near-hit (§7): the method that would natively handle `max_z` needs the ensemble structure the
+deterministic object provably lacks. No reformulation reaches `max_z`; nothing banked as a lever.
+
+### 10.4 Does the log-`L` extreme transfer? — corroboration, not a lever `[ANALOGY]`
+
+The striking coincidence: Kovács–Iglói's extreme (smallest-gap) cluster has mass/extent `~ ln L`
+(sub-extensive), and C1's expected answer is that `N̄ = max_{z≠0} G(z)` exceeds the annealed mean by
+exactly ONE factor `log n` (sub-extensive = self-averaging = no glass; `FLAGSHIP §6`,
+`ENTROPY_ROUND2`: `k* = log N_max ≈ log n`). The shapes match: an extreme that is only *logarithmically*
+larger than typical is the no-glass signature — the worst case does not scale as a power of the volume.
+
+**Why this is genuine corroboration.** (i) It is the right *kind* of object — the disorder-average of
+the per-sample MAX (an extreme-value statistic), not the annealed mean; SDRG computes exactly the
+mean→max quantity C1 is about. (ii) Converting units: their `L` is linear size, volume `V = L^d`, so
+`ln L = (1/d) ln V`; our `n = |μ_n|` is the volume, so our `log n ↔ ln V` — both **logarithmic in the
+system size**, the same sub-extensive shape. (iii) Most tellingly, this holds in the **harder Class B**
+(strong Griffiths); if the extreme cluster geometry is only `log L` even there, our easier Class A
+should be at least as well-behaved — so the `log n` gap is, if anything, conservative for us. This is
+real physical evidence that C1 is TRUE with the `log n` gap we identified.
+
+**Why it is not a lever (corroboration ≠ proof).** (i) Different quantity: their `log L` is the
+*geometric* mass/extent of a spatial cluster in a *genuine random magnet*; ours is a *deterministic
+arithmetic fibre-count* max. The cluster-geometry ↔ fibre-count map is the §2 `[ANALOGY]`, no mechanism.
+(ii) Their extreme *gap* is `exp(−mass) ~ L^{−σ}` — a power law (that IS their `z'`, Class B); it is the
+cluster *geometry* that is `log`, so the clean shape-match is geometry↔count, not gap↔count. (iii) No
+theorem crosses from "SDRG extreme cluster mass `~ log L` in RTFIM (Class B, i.i.d. disorder)" to
+"arithmetic `N̄ ~ mean·poly(log n)` (deterministic, Class A)". It is a physical expectation with the
+right shape — the diagnostic side of §6, not the proof side. Like RMT/MIPT/ETH before it: a correct,
+vivid, corroborating framing that transfers no theorem across the mean→max wall.
+
+### 10.5 Ledger addition
+
+| # | claim | tag |
+|---|---|---|
+| 11 | Kovács–Iglói: RTFIM `d=1,2,3`; SDRG max-decimation `J_eff~J_LJ_R/Ω`; EXTREME cluster mass/extent `~ln L` (σ,λ per d) | `[VERIFIED src: PMC8776845]` |
+| 12 | fold `x↦x²` = block-spin (Kadanoff, uniform) RG, factor `log p`/fold — NOT SDRG; "decimation RG" a `[PUN]` | `[DERIV + GROUNDED: our_hamiltonian §102]` |
+| 13 | SDRG inapplicable: no local random-coupling chain (admissibility, `mbl_eth §3.1`) AND flows to IRFP = Class B (wrong class vs our Class A) | `[OBSTRUCTION]` |
+| 14 | log-`L` extreme = corroboration of C1's `log n` mean→max shape (holds even in harder Class B) but different quantity, no transferable theorem | `[ANALOGY]` |
+| 15 | **SDRG: same-wall/against-grain (max-tool for the wrong class + no i.i.d. chain); log-`L` corroborates, proves nothing; C1 unchanged `[OPEN]`** | VERDICT |
+
+### 10.6 Coverage/caveats
+
+- Physics verified at the PMC HTML (open access); constants `σ,λ` quoted as rendered. The `ln L`
+  laws and the SDRG rule are the paper's; the class assignment (RTFIM Griffiths = Class B) is standard
+  (`§1`, Vojta review) and consistent with `z'→∞` at the IRFP.
+- The "Class A (ours) easier than Class B (theirs), so `log n` conservative" argument is an
+  *intuition from the class ordering*, not a transfer — flagged as such (§10.4).
+- No new computation was needed beyond §3; no owned file touched.
