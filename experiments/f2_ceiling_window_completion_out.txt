@@ -1,0 +1,25 @@
+f=2 ceiling-window completion: corrected ceiling 32^8 = 2^40 (k=|supp|<=16),
+window q <= 1024; primes to test in (260,1024]: [271, 337, 367, 383, 401, 431, 433, 463, 479, 593, 607, 719, 751, 863, 881, 911, 977, 991, 1009] (19 primes)
+[combos] N_bf = 10518296
+[f2-window] p=271 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [27.4s]
+[t] q=271 done in 27.4s
+[f2-window] p=337 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [25.9s]
+[t] q=337 done in 25.9s
+[f2-window] p=367 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.1s]
+[t] q=367 done in 26.1s
+[f2-window] p=383 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.9s]
+[t] q=383 done in 26.9s
+[f2-window] p=401 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [25.0s]
+[t] q=401 done in 25.0s
+[f2-window] p=431 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [25.2s]
+[t] q=431 done in 25.2s
+[f2-window] p=433 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [24.5s]
+[t] q=433 done in 24.5s
+[f2-window] p=463 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [25.8s]
+[t] q=463 done in 25.8s
+[f2-window] p=479 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.4s]
+[t] q=479 done in 26.4s
+[f2-window] p=593 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [24.0s]
+[t] q=593 done in 24.0s
+[f2-window] p=607 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.2s]
+[t] q=607 done in 26.2s
