@@ -132,6 +132,19 @@
   .flip p { margin: 0; font-size: .98rem; color: var(--ink-soft); }
   .flip .weak p { text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--muted) 55%, transparent); }
 
+  /* ---------- timeline ---------- */
+  .era { border-top: 1px solid var(--line); background: var(--surface-2); }
+  .era h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin-bottom: .4rem; }
+  .era .sub { font-family: var(--sans); font-size: .92rem; color: var(--muted); margin: 0 0 1.6rem; max-width: 40rem; }
+  .timeline { display: flex; gap: 0; overflow-x: auto; padding-bottom: 1rem; }
+  .tl-item { flex: 0 0 auto; min-width: 150px; max-width: 190px; position: relative; padding: 0 1.1rem 0 0; }
+  .tl-item::before { content: ""; position: absolute; top: .32rem; left: 0; right: 0; height: 1px; background: var(--line-strong); }
+  .tl-item::after { content: ""; position: absolute; top: .13rem; left: 0; width: .42rem; height: .42rem; border-radius: 50%; background: var(--cool); }
+  .tl-item.warm::after { background: var(--warm); }
+  .tl-year { font-family: var(--mono); font-size: .8rem; font-weight: 600; color: var(--ink); margin-top: 1rem; }
+  .tl-what { font-family: var(--sans); font-size: .8rem; color: var(--ink-soft); line-height: 1.45; margin-top: .25rem; }
+  .tl-what .m { font-family: var(--mono); font-size: .74rem; color: var(--muted); }
+
   /* ---------- legend / key ---------- */
   .key { border-top: 1px solid var(--line); }
   .key-grid { display: grid; gap: 1.4rem 2.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1.6rem; }
@@ -278,6 +291,26 @@
     </div>
   </section>
 
+  <section class="era">
+    <div class="wrap">
+      <p class="eyebrow">1901 — 2024</p>
+      <h2>A century of crystalware</h2>
+      <p class="sub">Information technology began as literal crystal technology — radios were "crystal sets" because of the galena detector — and it never stopped. Every date verified at source.</p>
+      <div class="timeline">
+        <div class="tl-item warm"><div class="tl-year">1901·04</div><div class="tl-what">Bose patents the <strong>galena</strong> detector; 1906: carborundum &amp; silicon. The "crystal set."</div></div>
+        <div class="tl-item"><div class="tl-year">1921·27</div><div class="tl-what">Cady's quartz oscillator; Marrison–Horton <strong>quartz clock</strong> <span class="m">~0.2 s/day</span></div></div>
+        <div class="tl-item warm"><div class="tl-year">1947·54</div><div class="tl-what"><strong>Transistor</strong> on single-crystal Ge; then Teal's silicon, grown by Czochralski pulling.</div></div>
+        <div class="tl-item warm"><div class="tl-year">1960</div><div class="tl-what">Maiman's <strong>ruby laser</strong> — coherent light from a doped crystal <span class="m">694.3 nm</span></div></div>
+        <div class="tl-item warm"><div class="tl-year">1968</div><div class="tl-what">Ovshinsky: reversible switching in chalcogenides — the <strong>crystal↔glass bit</strong> is born.</div></div>
+        <div class="tl-item"><div class="tl-year">1969</div><div class="tl-what">Seiko Astron: first quartz watch at <span class="m">8192 Hz = 2¹³</span> — a power-of-two clock from day one.</div></div>
+        <div class="tl-item"><div class="tl-year">1987</div><div class="tl-what"><strong>Photonic crystals</strong> (Yablonovitch, John): the lattice becomes a design variable.</div></div>
+        <div class="tl-item warm"><div class="tl-year">2008·11</div><div class="tl-what">Memristor &amp; racetrack; ferroelectric <strong>HfO₂</strong> — CMOS-compatible broken-symmetry bits.</div></div>
+        <div class="tl-item"><div class="tl-year">2015·17</div><div class="tl-what">Six-hour Eu:YSO coherence; Optane PCM ships; fiber-loss record <span class="m">0.1419 dB/km</span></div></div>
+        <div class="tl-item"><div class="tl-year">2024</div><div class="tl-what">Lattice clock at <span class="m">8.1×10⁻¹⁹</span>; ion-crystal gates at <span class="m">99.914%</span> — crystal computing, deployed.</div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="key">
     <div class="wrap">
       <p class="eyebrow">How to read a specimen</p>
@@ -289,7 +322,7 @@
         </div>
         <div class="key-item">
           <h4>Licensed by</h4>
-          <div class="swatch-row"><span class="lic lic-exact">Nye&#8209;exact</span> &nbsp;symmetry theorem (transducers)</div>
+          <div class="swatch-row"><span class="lic lic-exact">Nye&#8209;exact</span> &nbsp;tensor theorem — necessary condition (20 of 21 acentric classes; 432 the exception)</div>
           <div class="swatch-row"><span class="lic lic-emp">empirical</span> &nbsp;engineering fact (compute / store)</div>
         </div>
         <div class="key-item">
@@ -311,9 +344,9 @@
       <div class="head">
         <div>
           <p class="eyebrow" style="margin-bottom:.5rem;">The specimens</p>
-          <h2>Eleven information crystals</h2>
+          <h2>Twenty-eight specimens</h2>
         </div>
-        <span class="count">crystal → property → organ → status</span>
+        <span class="count">crystal → symmetry → property → organ → licensing → one verified number</span>
       </div>
 
       <div class="grid" id="grid">
@@ -342,7 +375,7 @@
         <div class="pole warm">
           <div class="ptitle"><span class="swatch sw-warm"></span>Idempotent organs</div>
           <div class="axis">irreversible · broken symmetry · ΔS &gt; 0</div>
-          <p>A write is idempotent: <span class="mono">w∘w = w</span>. A group has no such element — so a <em>perfect</em> crystal cannot store. You must break symmetry.</p>
+          <p>A write is idempotent: <span class="mono">w∘w = w</span>. A group has no such element — so a <em>perfect</em> crystal cannot store. Every nonvolatile bit is a <strong>broken symmetry</strong>, a <strong>lattice defect</strong>, or a <strong>barrier-held metastable state</strong> — audited against every deployed memory below; Flash is the case that forces the third clause, and DRAM (no barrier that holds — hence the 64&nbsp;ms refresh) the exception that proves it.</p>
           <ul>
             <li><strong>Memory</strong> — domains, winding numbers, trapped flux</li>
             <li><strong>Certify</strong> — the non&#8209;invertible fold (the norm map)</li>
@@ -382,47 +415,98 @@
 
 <footer>
   <div class="wrap">
-    <p class="scope"><strong>Scope.</strong> This is the materials-science-of-information catalog: a sequel / appendix-grade <em>organization</em>, not new physics. Its contribution is the arrangement — von&nbsp;Neumann organs as columns, real crystals as rows, split by the reversible / irreversible dichotomy — credited to Nye (1957) for the transducer licensing and to the physical-computing substrate taxonomy for the rest. The one genuine synthesis is the two-crystal compute–certify machine, whose certifying organ is built and tested.</p>
-    <p class="refs">Facts verified: Silicon <code>Fd-3m · m-3m</code>, centrosymmetric · α-quartz <code>32</code>, piezoelectric (the watch crystal at 2¹⁵ Hz) · LiNbO₃ <code>3m</code>, Pockels + photorefractive · silica fiber ~0.2 dB/km at 1550 nm · RSFQ bit = one flux quantum <code>Φ₀ = h/2e</code> (Likharev &amp; Semenov, 1991) · NV diamond room-temperature spin qubit · FeRAM &amp; racetrack (Parkin et al., <em>Science</em>, 2008) · photonic matmul (Shen et al., <em>Nat. Photonics</em>, 2017) · of 32 point groups: 11 centrosymmetric, 20 piezoelectric, 432 the sole acentric non-piezoelectric class.</p>
+    <p class="scope"><strong>Scope.</strong> This is the materials-science-of-information catalog: a sequel / appendix-grade <em>organization</em>, not new physics. Its contribution is the arrangement — von&nbsp;Neumann organs as columns, real crystals as rows, split by the reversible / irreversible dichotomy — credited to Nye (1957) for the transducer licensing and to the physical-computing substrate taxonomy for the rest. <strong>Prior art.</strong> The nearest cousin found in our search is the IRDS <em>Beyond CMOS</em> roadmap (2021, §1.3), which taxonomizes devices by <em>state variable</em> (charge, spin, phase, …) — a physics-first axis; Nikonov–Young benchmark by energy–delay; Nye/Newnham map point group → response tensor. None indexes crystals by the <em>machine organ</em> served under an explicit licensing discipline. Verdict: no antecedent found in our search — stated as a search result, not a proof of novelty. The one genuine synthesis is the two-crystal compute–certify machine, whose certifying organ is built and tested.</p>
+    <p class="refs">Facts verified: Silicon <code>Fd-3m · m-3m</code>, centrosymmetric · α-quartz <code>32</code>, piezoelectric (the watch crystal at 2¹⁵ Hz) · LiNbO₃ <code>3m</code>, Pockels + photorefractive · silica fiber ~0.2 dB/km at 1550 nm · RSFQ bit = one flux quantum <code>Φ₀ = h/2e</code> (Likharev &amp; Semenov, 1991) · DRAM refresh 64 ms (JEDEC) — the exception proving the storage thesis · GST rewritable ≠ reversible (the write is an idempotent) · CSAC = Cs-133 CPT · Sr optical-lattice clock 8.1×10⁻¹⁹ (Aeppli et al., 2024) · NV diamond room-temperature spin qubit · photonic matmul (Shen et al., <em>Nat. Photonics</em>, 2017) · Nye's theorem in necessary-condition form: of 21 acentric classes 20 are piezoelectric, 432 the sole exception.</p>
   </div>
 </footer>
 
 <script>
   // Catalog data — crystal, formula, point group, property, organ(s), licensing, status, dichotomy class.
   const specimens = [
-    { name:"Silicon", formula:"Si · diamond-cubic", pg:"m-3m", pgn:"O_h · centrosymmetric",
-      prop:"A semiconductor band gap; every transistor a switchable flip-flop. The whole von Neumann core on one centrosymmetric crystal.",
-      organs:[["Compute · Memory · Clock","both"]], lic:"empirical", lict:"band structure", status:"deployed", cls:"both" },
-    { name:"α-Quartz", formula:"SiO₂ · trigonal", pg:"32", pgn:"D₃ · chiral",
-      prop:"Piezoelectric resonance — a mechanical mode so stable it became the clock. Literally the quartz clock.",
-      organs:[["Clock","cool"]], lic:"exact", lict:"Nye · piezo tensor", status:"deployed", cls:"cool" },
-    { name:"Silica glass", formula:"SiO₂ · amorphous", pg:"—", pgn:"no lattice · glass",
-      prop:"Ultralow-loss guided light, ~0.2 dB/km near 1550 nm. The interconnect the whole network runs on.",
-      organs:[["Move","cool"]], lic:"empirical", lict:"transparency · TIR", status:"deployed", cls:"cool" },
-    { name:"Lithium niobate", formula:"LiNbO₃ · trigonal", pg:"3m", pgn:"C₃ᵥ · acentric ferroelectric",
-      prop:"A large Pockels effect drives telecom modulators; photorefraction writes volume holograms.",
-      organs:[["Modulate","cool"],["Store","warm"]], lic:"exact", lict:"Nye · EO tensor", status:"deployed", cls:"cool" },
-    { name:"Ferroelectric", formula:"PZT · HfO₂", pg:"polar", pgn:"broken symmetry",
-      prop:"Two switchable polarization states hold a nonvolatile bit — the ferroelectric domain as memory (FeRAM).",
-      organs:[["Memory","warm"]], lic:"empirical", lict:"π₀ domain label", status:"deployed", cls:"warm" },
-    { name:"Ferromagnet", formula:"racetrack · MTJ", pg:"broken", pgn:"broken symmetry",
-      prop:"A magnetic domain wall, shuttled along a nanowire, stores and shifts bits — Parkin's racetrack.",
-      organs:[["Memory","warm"]], lic:"empirical", lict:"π₀ / π₁ defect", status:"deployed", cls:"warm" },
-    { name:"Superconductor", formula:"Nb · RSFQ", pg:"U(1)", pgn:"broken U(1) · π₁ = ℤ",
-      prop:"A bit is a single flux quantum Φ₀ = h/2e trapped in a loop; Josephson junctions move it. Crystalline computing hardware.",
-      organs:[["Reversible logic","cool"],["Flux memory","warm"]], lic:"empirical", lict:"π₁ integer", status:"deployed", cls:"both" },
-    { name:"Diamond (NV)", formula:"C · N-vacancy", pg:"defect", pgn:"lattice + point defect",
-      prop:"An optically-addressable electron spin, coherent at room temperature — a qubit for sensing and quantum memory.",
-      organs:[["Quantum memory","warm"]], lic:"empirical", lict:"defect state", status:"lab", cls:"warm" },
+    { name:"Galena", formula:"PbS · rock-salt", pg:"m-3m", pgn:"centrosymmetric",
+      prop:"The cat's-whisker detector — radio's first rectifier. Licensed by the Schottky point contact, not symmetry: the first information crystal was already empirically licensed.",
+      num:"Bose patent US 755,840 (filed 1901)", organs:[["Detect","warm"]], lic:"empirical", lict:"interface", status:"historical", cls:"warm" },
+    { name:"Germanium", formula:"Ge · diamond-cubic", pg:"m-3m", pgn:"Fd-3m · centrosymmetric",
+      prop:"The first transistor: solid-state gain on a single crystal, 16 Dec 1947 — computing becomes a crystal-growth story.",
+      num:"first amplification 1947 · Eg 0.67 eV", organs:[["Compute","warm"]], lic:"empirical", lict:"band structure", status:"historical", cls:"warm" },
+    { name:"Ruby", formula:"Cr³⁺:Al₂O₃", pg:"-3m", pgn:"host centric · doped",
+      prop:"Maiman's laser, 16 May 1960 — the first coherent light source is a doped crystal; the gain is defect-licensed.",
+      num:"694.3 nm · three-level", organs:[["Light source","warm"]], lic:"empirical", lict:"dopant/defect", status:"historical", cls:"warm" },
+    { name:"Silicon", formula:"Si · diamond-cubic", pg:"m-3m", pgn:"Oₕ · centrosymmetric",
+      prop:"A band gap and a switchable transistor: the whole von Neumann core on one centrosymmetric crystal — computes, but cannot transduce.",
+      num:"the substrate of ~everything since 1954", organs:[["Compute · Memory · Clock","both"]], lic:"empirical", lict:"band structure", status:"deployed", cls:"both" },
+    { name:"α-Quartz", formula:"SiO₂ · trigonal", pg:"32", pgn:"D₃ · chiral · non-polar",
+      prop:"Piezoelectric resonance became the clock — from the 1927 Bell Labs quartz clock to the tuning fork in every watch.",
+      num:"32768 Hz = 2¹⁵ · Q ~10⁴–10⁶", organs:[["Clock","cool"]], lic:"exact", lict:"Nye · piezo", status:"deployed", cls:"cool" },
+    { name:"SAW / BAW filters", formula:"LiTaO₃ · AlN · quartz", pg:"3m · 6mm · 32", pgn:"acentric piezo family",
+      prop:"Interdigital and film-bulk acoustic resonators filter every radio band your phone touches — Nye-licensed transduction at scale.",
+      num:">50 acoustic filters per phone (>70 with 5G)", organs:[["RF filter","cool"]], lic:"exact", lict:"Nye · piezo", status:"deployed", cls:"cool" },
+    { name:"Silica fiber", formula:"a-SiO₂ · glass", pg:"—", pgn:"amorphous · no lattice",
+      prop:"Ultralow-loss guided light on the Rayleigh floor — the interconnect the world runs on.",
+      num:"record 0.1419 dB/km @1560 nm (2017)", organs:[["Move","cool"]], lic:"empirical", lict:"transparency", status:"deployed", cls:"cool" },
+    { name:"Faraday garnet", formula:"YIG / TGG", pg:"m-3m", pgn:"Ia-3d · CENTROSYMMETRIC",
+      prop:"The optical diode: nonreciprocal rotation licensed by broken TIME-REVERSAL symmetry (magnetization) — not broken inversion. The licensing lesson of the whole catalog.",
+      num:"TGG Verdet ≈ −38 rad·T⁻¹·m⁻¹ @1064 nm", organs:[["Move (one-way)","warm"]], lic:"exact", lict:"broken time-reversal", status:"deployed", cls:"warm" },
+    { name:"III-V laser", formula:"GaAs / InP · zincblende", pg:"4̄3m", pgn:"T_d · acentric",
+      prop:"The transmitter of every fiber link. Emission is band-structure-licensed; the acentricity separately licenses χ⁽²⁾ but does not cause the light.",
+      num:"Eg 1.42 eV · telecom 1.31/1.55 µm", organs:[["Transmit","warm"]], lic:"empirical", lict:"direct band gap", status:"deployed", cls:"warm" },
+    { name:"SPDC crystal", formula:"β-BBO / PPLN", pg:"3m", pgn:"C₃ᵥ · acentric",
+      prop:"Entangled-photon pairs from χ⁽²⁾ down-conversion — quantum I/O licensed by an odd-rank tensor surviving an acentric class.",
+      num:"PPLN d₃₃ ≈ 27 pm/V", organs:[["Quantum I/O","cool"]], lic:"exact", lict:"Nye · χ⁽²⁾", status:"lab", cls:"cool" },
+    { name:"Photonic crystal", formula:"Si inverse opal", pg:"designed", pgn:"engineered lattice",
+      prop:"The lattice as a design variable: a band gap for light, by construction (Yablonovitch & John, 1987).",
+      num:"3D gap ~1.46 µm (Blanco 2000)", organs:[["Route","cool"]], lic:"empirical", lict:"designed bands", status:"lab", cls:"cool" },
+    { name:"Lithium niobate", formula:"LiNbO₃ · trigonal", pg:"3m", pgn:"C₃ᵥ · ferroelectric",
+      prop:"The Pockels workhorse of telecom modulation; photorefraction writes volume holograms.",
+      num:"EO r₃₃ ≈ 31 pm/V", organs:[["Modulate","cool"],["Store","warm"]], lic:"exact", lict:"Nye · EO tensor", status:"deployed", cls:"cool" },
+    { name:"Phase-change GST", formula:"Ge₂Sb₂Te₅", pg:"Fm-3m ⇄ glass", pgn:"crystal ⇄ melt-quenched amorphous",
+      prop:"The crown specimen: the bit IS which side of the melting curve the material froze on. RESET = melt + 2 ns quench; SET = anneal. Rewritable ≠ reversible — every write pays entropy.",
+      num:"SET ~23 ns · CD-RW → Optane → automotive ePCM", organs:[["Memory","warm"],["Quench","warm"]], lic:"empirical", lict:"bonding contrast", status:"deployed", cls:"warm" },
+    { name:"5D silica voxels", formula:"fs-written a-SiO₂", pg:"—", pgn:"glass + nanogratings",
+      prop:"Femtosecond-written birefringent voxels: archival permanence in fused silica — the vitreous organ's literal medium.",
+      num:"decay ~3×10^(20±1) yr at 303 K", organs:[["Archive","warm"]], lic:"empirical", lict:"engineered defect", status:"lab", cls:"warm" },
+    { name:"DRAM", formula:"1T1C · Si + high-k", pg:"lattice of cells", pgn:"engineered array",
+      prop:"Leaky charge on a capacitor lattice — no broken symmetry, no barrier that holds: the exception that proves the storage thesis.",
+      num:"refresh every 64 ms (JEDEC)", organs:[["Memory (volatile)","warm"]], lic:"empirical", lict:"rank-2 tensor, allowed in all 32 classes", status:"deployed", cls:"warm" },
+    { name:"Flash", formula:"floating gate · SiO₂", pg:"—", pgn:"amorphous barrier",
+      prop:"Charge trapped behind a 3.1 eV oxide barrier — a barrier-held metastable state: neither broken symmetry nor defect. The case that forces the thesis's third clause.",
+      num:"~10-year retention (JESD47)", organs:[["Memory","warm"]], lic:"empirical", lict:"tunneling barrier", status:"deployed", cls:"warm" },
+    { name:"Ferroelectric HfO₂", formula:"Si:HfO₂ / HZO", pg:"Pca2₁", pgn:"polar orthorhombic · metastable",
+      prop:"Ferroelectricity discovered in hafnia (2011) made the broken-inversion bit CMOS-compatible: the domain is the memory.",
+      num:"Pr > 10 µC/cm² (Böscke 2011)", organs:[["Memory","warm"]], lic:"empirical", lict:"broken inversion", status:"deployed", cls:"warm" },
+    { name:"STT-MRAM", formula:"CoFeB/MgO pMTJ", pg:"broken T", pgn:"magnetization · time-reversal",
+      prop:"The bit is a magnetization direction; tunnel magnetoresistance reads it. Racetrack shuttles domain walls down a wire.",
+      num:"TMR record 604% (2008) · shipping eMRAM", organs:[["Memory","warm"]], lic:"empirical", lict:"broken time-reversal", status:"deployed", cls:"warm" },
+    { name:"RRAM filament", formula:"HfO₂ / TaOₓ", pg:"defect line", pgn:"oxygen-vacancy filament",
+      prop:"The bit is literally a defect: an oxygen-vacancy conductive filament formed and ruptured on demand.",
+      num:">10¹² cycles · ~10 ns (Lee 2011)", organs:[["Memory","warm"],["Analog compute","cool"]], lic:"empirical", lict:"defect", status:"deployed", cls:"warm" },
+    { name:"Skyrmion host", formula:"MnSi · FeGe · multilayers", pg:"P2₁3", pgn:"chiral · DMI",
+      prop:"A topological winding number as the bit — protected against continuous unwinding (finite-barrier in a real lattice, not absolute).",
+      num:"~1 nm (Fe/Ir(111)) · sub-100 nm at room T", organs:[["Memory","warm"]], lic:"empirical", lict:"topology (real invariant)", status:"lab", cls:"warm" },
+    { name:"RSFQ niobium", formula:"Nb loops · JJ", pg:"broken U(1)", pgn:"π₁ = ℤ",
+      prop:"A bit is one flux quantum Φ₀ = h/2e trapped in a loop; Josephson junctions shuttle it at picosecond scale.",
+      num:"Φ₀ = h/2e (Likharev–Semenov 1991)", organs:[["Logic","cool"],["Flux memory","warm"]], lic:"empirical", lict:"π₁ integer", status:"deployed", cls:"both" },
+    { name:"Ion Coulomb crystal", formula:"trapped ions · QCCD", pg:"Γ ≳ 170", pgn:"Coulomb-crystallized chain",
+      prop:"The literal crystal computer: the processor IS a crystal of its own qubits, laser-cooled into Coulomb order and gated by light.",
+      num:"99.914(3)% two-qubit fidelity (Quantinuum, 2024)", organs:[["Quantum compute","both"]], lic:"empirical", lict:"Coulomb order", status:"deployed", cls:"both" },
+    { name:"Eu:YSO memory", formula:"¹⁵¹Eu³⁺:Y₂SiO₅", pg:"C2/c host", pgn:"rare-earth dopant site",
+      prop:"Nuclear spins in a cold crystal hold quantum states for six hours — the longest quantum memory in any solid.",
+      num:"spin coherence 370±60 min at 2 K (Zhong 2015)", organs:[["Quantum memory","cool"]], lic:"empirical", lict:"dopant + ZEFOZ", status:"lab", cls:"cool" },
+    { name:"NV diamond · ²⁸Si:P", formula:"point defects", pg:"C₃ᵥ site", pgn:"defect in a perfect host",
+      prop:"Optically-addressable spins at point defects: room-temperature sensing, second-scale quantum memories — defect-licensed, not topological.",
+      num:"NV T₂ 1.8 ms room-T · ³¹P nuclear 35.6 s", organs:[["Sense","cool"],["Quantum memory","warm"]], lic:"empirical", lict:"defect", status:"lab", cls:"both" },
     { name:"NTT butterfly", formula:"μ_n on FPGA / ASIC", pg:"2ᵏ", pgn:"the domain realized",
       prop:"F_p arithmetic flattened into the butterfly dataflow — today's literal physical crystal of our own domain μ_n.",
-      organs:[["Arithmetic","cool"]], lic:"algebraic", lict:"cyclic 2ᵏ structure", status:"deployed", cls:"cool", mine:true },
-    { name:"Photonic mesh", formula:"Si-photonics · SLM", pg:"acentric", pgn:"acentric optical media",
-      prop:"A matrix product from interfering light in one shot — the analog compute accelerator (Shen et al., 2017).",
-      organs:[["Analog compute","cool"]], lic:"exact", lict:"EO + Fourier optics", status:"lab", cls:"cool" },
-    { name:"Optical lattice", formula:"cold atoms · ℤ[ζ₈]", pg:"8-fold", pgn:"engineered quasicrystal",
-      prop:"Programmable geometry — the eightfold shadow of ℤ[ζ₈] — and ⟦5,1,3⟧-scale qubits: the protection organ.",
-      organs:[["Protection","cool"]], lic:"empirical", lict:"cut-and-project", status:"lab", cls:"cool" },
+      num:"BabyBear · Goldilocks", organs:[["Arithmetic","cool"]], lic:"algebraic", lict:"cyclic 2ᵏ structure", status:"deployed", cls:"cool", mine:true },
+    { name:"Photonic mesh", formula:"Si-photonics MZI", pg:"engineered", pgn:"interferometer array",
+      prop:"A matrix product from interfering light in one pass (Shen 2017) — the compute crystal of the two-crystal machine below.",
+      num:"analog MAC at light speed", organs:[["Analog compute","cool"]], lic:"empirical", lict:"interference", status:"lab", cls:"cool" },
+    { name:"Optical-lattice clock", formula:"⁸⁷Sr in light", pg:"analogy", pgn:"standing-wave 'crystal of light'",
+      prop:"Atoms held in an engineered crystal of light, interrogated in the Lamb-Dicke regime — among the lowest-uncertainty frequency standards ever built. Not a material crystal: tagged as the field's own analogy.",
+      num:"8.1×10⁻¹⁹ systematic (Aeppli 2024)", organs:[["Clock","cool"]], lic:"empirical", lict:"engineered · magic λ", status:"lab", cls:"cool" },
+    { name:"8-fold optical lattice", formula:"cold atoms · ℤ[ζ₈]", pg:"8-fold", pgn:"engineered quasicrystal",
+      prop:"The geometric shadow of ℤ[ζ₈], programmable — localization, Bose glass, and the protection organ's laboratory.",
+      num:"localization at V₀ ≈ 1.78 E_rec", organs:[["Protection","cool"]], lic:"empirical", lict:"cut-and-project", status:"lab", cls:"cool" },
   ];
 
   const grid = document.getElementById("grid");
@@ -453,6 +537,7 @@
         <span class="formula" style="margin-left:.5rem;">${esc(s.pgn)}</span>
       </div>
       <div class="prop">${esc(s.prop)}</div>
+      ${s.num ? `<div class="formula" style="margin-top:-.2rem;">◇ ${esc(s.num)}</div>` : ""}
       <div class="foot">
         ${organs}
         <span class="lic ${licClass}" title="${esc(s.lict)}">${licLabel}</span>
