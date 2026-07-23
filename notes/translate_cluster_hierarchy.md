@@ -8,6 +8,17 @@ of condensate hierarchies plus an unstructured background. This closes the *stru
 the Kotecký–Preiss sum and isolates precisely what remains. Companion to `ROTON_SOFTENING.md`,
 `crystallization_measured.md`, `PROOF_STRATEGY.md`.*
 
+> **⚠ CORRECTION (2026-07-23), see `STATUS_convolution_residual_inequality.md`.** The activity
+> `C(n/4, (m−|S|)/4)` used in §2, §4 and the §5 open inequality (i) is an **OVER-COUNT** and inequality
+> (i) as written here is **[RETRACTED] / FALSE** (exact witness `n=16,m=12,p=1153,z=(0,34)`: literal
+> LHS `=15 > Λ₀=4`, true `G(z)=1`). The correct activity is `C(n/4 − τ(S), (m−|S|)/4)` where `τ(S)` =
+> #μ₄-cosets the seed touches (the condensate cannot reoccupy the seed's cosets). With this correction
+> the exact fibre count `G(z)=Σ_{block-free S: p(S)=z} C(n/4−τ(S),(m−|S|)/4)` is a `[THM]`, and the true
+> statement `Λ_max = Λ₀` reduces to the *corrected* sub-claim
+> `Σ_{j≥1} N_{4j}(z)·C(n/4−j−1, m/4−j) ≤ Λ₀` for `z≠0` in-phase (= C1, still OPEN). §§1–3 below (the
+> decomposition structure, coset-counting, KP framing) stand; only the §2/§4/§5 activity *value* and the
+> literal (i) are corrected. Read the STATUS note for the full verdict and the two retractions.
+
 ---
 
 ## 1. The decomposition law — verified exactly

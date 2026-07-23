@@ -1,0 +1,174 @@
+# Flagship proof ledger — exact status of the load-bearing theorems
+
+*2026-07-23. One place stating, for each flagship result, the EXACT hypotheses, what is proved
+unconditionally `[THM]`, what is machine-checked in Lean, what is measured, and what is gated on C1.
+Paper-critical: this is the honesty-of-status spine (`paper_v4_prep.md` §1 asks for it). Paper
+numbering per `paper_v4_prep.md` §2 (T1..T5, C1). Sources cited per row; Lean status from the
+sorry-audit in §7. No claim here that is not backed by a named source note or a Lean file.*
+
+**Tag legend:** `[THM]` = paper-proved unconditionally (proof in the cited note) · `[LEAN k]` =
+formalized, `k` = `sorry`/`admit` count in the relevant file(s) (0 = complete) · `[MEASURED]` =
+numeric evidence only · `[DERIV]` = exact algebra · `[CONJECTURE]` · `[GATED: C1]` = unconditional
+modulo the arithmetic self-averaging conjecture · `[OPEN]`.
+
+---
+
+## 0. The matrix (read first)
+
+| # | result | unconditional? | Lean | the fence (what is NOT claimed) |
+|---|---|---|---|---|
+| **T1** | norm rigidity: each decimation step contributes a full `log p` | **[THM]**, audited | core `[LEAN 0]`, per-rung sharpening `[LEAN 1]` | not a prize *solution*; gives rigidity in the box, C1 still needed past the frozen strip |
+| **T2** | v=1 law: mod-`p²` separation at half the T1 threshold | **[THM/DERIV]** | — (paper-proof) | on the measured rung-1 exception locus; `w=2` degenerate corner excluded |
+| **T3** | delineation: missing `log n` = residue degree `f = ord_n(p)` | **[THM]** | Frobenius forcing verified `F_81` `[MEASURED]` | a *delineation*, not a prize attack; says nothing new about `f=1` directly |
+| **T4** | degree-stratified cluster ⇒ unconditional MCA past Johnson | **[THM] low-degree sector only** | bridge `[LEAN 0]`, carve-outs `[LEAN 0]` | high-degree sector is `[GATED: C1]`; naive lemma FALSE on raw lines (carve-outs load-bearing) |
+| **T5** | the `O(d₀)` agreement-level union | **[THM]** | — | a counting bound, not a proximity-gap by itself |
+| **C1** | arithmetic self-averaging: quenched `Λ_max` = annealed over primes, no glass | **[CONJECTURE]** | — | THE open item; = the *corrected* convolution residual (`STATUS_convolution_residual_inequality.md`; the naive form is [RETRACTED]) |
+
+**The single gate.** Everything unconditional stops at the *frozen strip* (above the melting curve,
+`Λ_max = Λ₀` exactly). Past it, the only missing piece is **C1**, now sharply reduced to one
+*corrected* inequality (verdict landed 2026-07-23, `STATUS_convolution_residual_inequality.md`): for
+every `z ≠ 0` at in-phase `p`,
+`Σ_{j≥1} N_{4j}(z)·C(n/4−j−1, m/4−j) ≤ Λ₀`, where `N_{4j}(z)` is a block-free seed-syndrome count one
+size down — "the residue recursed." (The naive form `Σ_S C(n/4,(m−|S|)/4) ≤ Λ₀` is **FALSE** — it
+over-counts; **[RETRACTED]**, see §6.) No other flagship result depends on an open conjecture.
+
+---
+
+## 1. T1 — norm rigidity `[THM]`
+
+> **Statement (audited form, `audit_norm_per_rung_PROMOTED.md` §1).** Let `n = 2^v`, `1 ≤ w < n`,
+> `γ = w/n`, `p ≡ 1 (mod n)`, `d₀` = least 2-power `> w`, `B = n/d₀`, `K = min(2m, n)`. If
+> `log₂ p > (1/(2γ))(1 + log₂ K)` and `K ≤ w³/54` (or unconditionally `log₂ p > (3/(4γ))(1 + log₂ K)`),
+> then every syndrome fibre is a single coset-exchange class: `Λ_max = Λ₀ ≤ C(B, ⌊B/2⌋)`, and the
+> block-free stratum is `E_w`-injective. Per-decimation-step form: the bound is
+> `A_r = (n_r/(4⌈w_r/2⌉))(1 + log₂ k_r)` at step `r`; **each decimation step contributes a full
+> factor `log p`** to the rigidity.
+
+- **Proof skeleton.** Norm `N(f_D) = Res(Φ_{n_r}, f_D) = ∏_{c odd} f(ζ^c) ∈ ℤ`. Two budgets:
+  archimedean ceiling `|N| ≤ (2k_r)^{n_r/4}` (AM–GM over the `n_r/4` odd primitive factors) vs
+  `𝔭`-adic floor `v_p(N) ≥ ⌈w_r/2⌉` (the odd window indices are distinct units, each contributing
+  `≥1` at the same split prime). Ceiling `< p^{floor}` forces `N = 0`, i.e. `Φ_{n_r} | f_D`, i.e.
+  `f_D` constant on `μ_{d₀}`-cosets. Descent over decimation steps `r` gives the per-step law. `[THM]`
+- **Numeric.** `experiments/audit_norm_rung_independent.py` (norm as `Res(Φ_n, f_D)` via sympy,
+  independent of the ring-arithmetic checker). `[MEASURED, corroborating]`
+- **Prize box.** In the box the margin is **81–84 bits** of spare `log₂ p` over threshold
+  (`audit_norm_per_rung_PROMOTED.md` §4; the older ~119/137-bit figures are superseded — see
+  `paper_v4_prep.md` §5 resolution 1). `[THM + MEASURED]`
+- **Lean.** `Proxigap/Rigidity.lean`, `Proxigap/PowerSumRigidity.lean` `[LEAN 0]`; the per-rung
+  sharpening `Proxigap/NormPerRung.lean` `[LEAN 1]` (one `sorry` in the descent assembly; paper-proved).
+- **Fence.** T1 freezes the crystal *above the melting curve*. It is not a prize solution: the box
+  needs the frozen strip to reach the deployed `(n,w)`, and past the strip C1 is required.
+
+## 2. T2 — the v=1 half-threshold law `[THM/DERIV]`
+
+> **Statement (`witt_level3_and_fold_interlock.md` §0 Charge-1).** On the measured rung-1 exception
+> locus, a depth-2 (mod-`p²`) accident is excluded at exactly **half** the T1 threshold: the fold
+> sends an antipodally-symmetric difference `D` on `μ_n` to `D̄` on `μ_{n/2}` with halved window
+> `w₁ = ⌊w/2⌋`, and `F_{2j'}(D) = 2·F̄_{j'}(D̄)` exactly, so odd folded-window coordinates pay
+> `v_𝔭 ≥ 2` against the same archimedean cap — half the `p`-threshold.
+
+- **Consequence.** The polynomial phase is `p > n^{Θ(1/γ)}`, **not** `p > Cn` — the separation
+  survives to polynomially-large primes. `[DERIV]`
+- **Fence.** Stated on the rung-1 exception locus; `w = 2` is the degenerate corner (excluded
+  throughout). Level-3 (mod-`p³`) probe is **dead through level 3** `[MEASURED]` — no revival of the
+  collective axis (same note §0 Charge-2).
+
+## 3. T3 — delineation (the missing `log n` = `f`) `[THM]`
+
+> **Statement (`incomplete_splitting_delineation.md` §1).** Because `δ_i ∈ F_p` and
+> `φ(S_j(δ)) = S_{pj}(δ)` for Frobenius `φ`, a collision closes under `×p mod n`: the true defining
+> set is the `p`-cyclotomic-coset closure `Ū = ⋃_{j≤w} {p^i j mod n}`. At `f = ord_n(p) = 1`
+> (complete splitting, `n | p−1`) every coset is a singleton, `Ū = {1..w}` — no enlargement (the
+> rank collapse of THE ROOT). For `f ≥ 3` the closure grows; `|Ū| ≈ (2/3) w f`, and the melting
+> boundary scales `∝ 1/(f γ)`. **The corpus's missing factor `log n` is the residue degree `f`.**
+
+- **Verified.** Frobenius forcing exact over `F_81` (`n=16, p=3, f=4`): 0 violations in 271,960
+  closure evaluations; closure of `{1,2,3}` under `×3 mod 16` is `{1,2,3,6,9,11}`. `[MEASURED, exact]`
+- **Fence.** A *delineation*, not a prize attack: everything gets *easier* as `f` grows and trivial
+  at `f = Θ(log n)`. It says nothing new about `f=1` directly, but gives a second, arithmetic-side
+  proof of the same phase boundary the heights `[THM]` found, and names the knob.
+
+## 4. T4 — degree-stratified cluster theorem `[THM]` (low-degree) / `[GATED: C1]` (high-degree)
+
+> **Statement (`cluster_count_covered_cells_degree_stratified.md` §0).** The cluster count `N̄`
+> splits by the generator degree `d₂`. **Low-degree sector** (`d₂ < t`): the coset-dictionary
+> reduction lands the cluster in the fixed-word list of the augmented code `RS[μ_n, d₂+1]`; when that
+> is in-phase, `N̄ ≤ (d₀'−w')·C(B', ⌊B'/2⌋) = poly(n)`. Composed with the machine-checked
+> line-decoding bridge `ε_mca ≤ (N̄⌊n/(t+1)⌋ + n L̄ + 1)/|F|` and the scalar / near-codeword
+> carve-outs, this gives **unconditional** `ε_mca(C, δ*) ≤ O(n²)/|F|` past Johnson for the
+> low-degree sector. **High-degree sector** (`d₂ ≥ t`, incl. the adversarial 680 template): no
+> in-phase RS superset — the bound is vacuous; the worst-case-`f₂` gap is exactly C1.
+
+- **Lean.** The line-decoding bridge (`Proxigap/LineDecoding.lean`, `ListToMCA.lean`,
+  `TwoTierMCA.lean`, `CurveDecoding.lean`) is `[LEAN 0]`; the degenerate carve-outs
+  (`mcaBadFrac_le_of_scalar`, `mcaBadFracProx_eq_zero_of_near_codeword`) are `[LEAN 0]`. The
+  machine-checked bridge is load-bearing and complete.
+- **Fence (load-bearing).** The *naive* cluster lemma is **FALSE** on raw lines — the scalar and
+  near-codeword carve-outs are required, not cosmetic. The high-degree sector is `[GATED: C1]`; it
+  is not an independent open problem, it is "the one factor `log n`" (= C1).
+
+## 5. T5 — the `O(d₀)` agreement-level union `[THM]`
+
+The block-free stratum's contribution over agreement levels unions to an `O(d₀)` term
+(`union_tightening_and_z0_emptiness.md`). A counting bound feeding T4's `n L̄` term; not itself a
+proximity-gap statement. `[THM]`
+
+## 6. C1 — arithmetic self-averaging `[CONJECTURE]` — the only open gate
+
+> **Statement (amended, `HANDOFF.md` §2, `NAME_v2_assessment.md`).** Over the prime ensemble the
+> quenched worst-case `Λ_max(p)` equals the annealed/typical value up to a **sparse, classified,
+> bounded** exceptional family of primes — "no glass phase" — past the Johnson radius.
+
+- **Reduced to one inequality (corrected 2026-07-23).** The convolution-residual workflow
+  (`STATUS_convolution_residual_inequality.md`) landed a retraction + a sharpened reduction:
+  - **[RETRACTION]** the naive bound `Σ_{S: p(S)=z} C(n/4,(m−|S|)/4) ≤ Λ₀` is **FALSE** — the
+    activity `C(n/4,·)` over-counts (lets the condensate reoccupy the seed's `τ(S)` touched cosets).
+    Exact witnesses (`n=16,m=12,p=1153`: literal `15 > Λ₀=4`; true `G=1`). The honest activity is
+    `C(n/4 − τ(S), (m−|S|)/4)` (the exact fibre decomposition, now `[THM]`).
+  - **[REDUCED to C1]** with the correction, `Λ_max = Λ₀` reduces to: for every `z ≠ 0` in-phase,
+    `Σ_{j≥1} N_{4j}(z)·C(n/4−j−1, m/4−j) ≤ Λ₀`; for `m ≤ n/2`, log-concavity collapses this to a
+    total-seed-count bound `Σ_{j≥1} N_{4j}(z) ≤ (n/4−m/4+1)/(m/4)`. `N_{4j}(z)` is a syndrome-fibre
+    count one size down. This IS C1 (a max-over-`z` statement; combinatorics gives only the mean, the
+    mean→max gap is exactly the arithmetic equidistribution C1 asserts). `[REDUCED valid = THM; the
+    sub-claim OPEN]`.
+  - **In-phase is mandatory:** `(i)` fails out-of-phase (`p=97,113`; `Λ_max > Λ₀` at `z≠0`), so this
+    is a phase statement, not a regime-free inequality. `[MEASURED, exact]`.
+- **Evidence.** Exceptional family `{1217,1249,2113,2273,2657}` at `n=32` classified, `Λ_max` stays
+  2; resultant discriminator predictive 5/5; capacity law Poisson-exact; adversarial parameter
+  mining: planted-defect fields effectively impossible, defender wins. `[MEASURED]`
+- **Provability flag.** `⟨SDP-3⟩` (level-3 character SDP) gates whether C1 is *provable* by the SOS
+  route; parked (environment-limited), cited "measurement in progress" (`paper_v4_prep.md` §1).
+
+---
+
+## 7. Lean sorry-audit (honest formalization status)
+
+`find Proxigap -name '*.lean'` = **63 files; 47 are `sorry`/`admit`-free (75%).** The 16 with a
+`sorry` are the harder assembly/char-0 files, each paper-proved:
+
+- **0-sorry, load-bearing:** `Rigidity`, `PowerSumRigidity`, `Johnson`, `ProximityGap`,
+  `Interleaving`, `LineDecoding`, `ListToMCA`, `TwoTierMCA`, `TwoTierCollapse`, `CurveDecoding`,
+  `Converse`, `ConverseBase`, `TowerInduction`, `FiberInjective`, `FreeOrbit`, `Moments`,
+  `Majorization`, `NewtonBridge`, `WickLayer`-recurrence pieces, the two MCA carve-outs, the
+  `Instances/*` parameter cards.
+- **Carries 1 `sorry` (paper-proved, Lean gap in the assembly):** `NormPerRung` (per-rung descent),
+  `FoldIdentity`, `Char0Fibre`, `Char0Assembly`, `CharZeroGeneral`, `CosetVanishing`, `FibreCount`,
+  `EnergyIdentity`, `D3Assembly`, `CubicPencil`, `SelectionRule`, `SumNSq`, `TargetEBound`,
+  `Layer1Twist`; `DiagonalCount` carries 2.
+
+**Honest headline:** the *machine-checked line-decoding bridge* (the T4 soundness composition) and
+the *core rigidity* are fully formalized (0 sorry); the *per-decimation-step sharpening* and the
+*char-0 vanishing assembly* remain paper-proved with Lean gaps. State it this way in the paper.
+
+---
+
+## 8. What a reader should take away
+
+1. Unconditional, machine-checkable: worst-case list decoding / proximity gaps PAST the Johnson
+   radius for the frozen strip (T1) and the low-degree / FRI-folding sector (T4), with the soundness
+   bridge in Lean.
+2. Everything past the frozen strip and the high-degree sector reduces to **one** conjecture, C1,
+   itself now reduced to a single self-similar coset-count inequality.
+3. The physical/magnetic/holographic framing is NOT among the above — it is the paper's language
+   (Hamiltonian, spectral gap, RG) plus a fenced analogy appendix; the contribution is the
+   arithmetic soundness math in this ledger.

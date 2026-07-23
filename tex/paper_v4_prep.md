@@ -82,6 +82,31 @@ the FFT is its Bloch--Fourier theory; a code carried by such a lattice is an *in
 *Sources:* `general_crystal_theorems_G1-G4.md` (G4 verbatim), `audit_norm_per_rung_PROMOTED.md` §1
 (norm identity), `glass_reading_of_self_averaging.md` §2, `paper_terminology_policy.md` §2.
 
+**Cross-cutting lens — the Hamiltonian (Part I core; user decision 2026-07-23).**
+The energy $H(\delta)=\sum_{j=1}^w|S_j(\delta)|^2=\sum_{i,i'}K(i-i')\,\delta_i\delta_{i'}$,
+$K(m)=\sum_{j=1}^w\zeta^{mj}$ (a real circulant quadratic form on $\mu_n\cong\mathbb Z/n$; coupling
+$J(m)=2\sum_j\cos(2\pi mj/n)$ = Dirichlet kernel of the window), is a **derivation from our own
+objects** (`our_hamiltonian.md`, machine-verified) and is placed in **Part I core** as a unifying
+lens, threaded through the existing sections — it is NOT a new section and NOT an analogy:
+- **§2 (introduce it):** at the syndrome map $E_w$ / $\Lambda_{\max}=\max_z|E_w^{-1}(z)|$, note
+  $H\ge 0$ with $H(\delta)=0\iff\delta$ is a collision, so **$\Lambda_{\max}$ = worst-case
+  ground-state degeneracy** and the fibres are the ground-state manifold.
+- **§3 (THE ROOT):** the circulant $H$ is diagonalized by the DFT; its **normal modes are the
+  Frobenius $p$-cyclotomic-coset orbits** of size $f=\mathrm{ord}_n(p)$; $f=1$ = maximal mode
+  degeneracy (the rank collapse, restated spectrally).
+- **§3–§4 (rigidity / melting):** **soundness = spectral gap**; the norm $N(\delta)$ is the char-0
+  action and $p$ a **quantization scale**, so T1 = "large $p$ gaps the spectrum, no spurious
+  ground states" and the **melting curve = ground-state degeneracy vs $\gamma$**.
+- **§4 (G4 reprise):** the fold is the **block-spin RG** of $H$ — this makes the dossier's existing
+  "$s=\sqrt p$ RG fixed point / renormalization flow" language literal, not metaphorical.
+- **§8 (C1):** C1 = "the ground-state degeneracy self-averages over the arithmetic (prime) disorder."
+**Fence (binding).** Part I uses ONLY the exact, physics-neutral re-encoding (energy, ground state,
+spectral gap, RG, mode degeneracy) — all literally our algebra. The *magnetism physics* (the Sourlas
+map, the Nishimori line, the AT-line / spin-glass companion conjecture, natural-crystal no-glass)
+stays in **Appendix I (analogy ledger)**, stamped, never in the Part I body.
+*Sources:* `our_hamiltonian.md`, `machine_has_a_hamiltonian.md` (the fences), `magnetism_and_information.md`
+and `natural_crystal_self_averaging_conjecture.md` (appendix-only), `FLAGSHIP_PROOF_LEDGER.md`.
+
 **3. The characteristic-zero classification (rigidity).**
 THE ROOT: $n\mid p-1 \Leftrightarrow p$ splits completely in $\mathbb{Q}(\zeta_n)\Leftrightarrow$
 Frobenius trivial on $\mu_n$ (Neukirch). A collision is a **vanishing sum of roots of unity**
