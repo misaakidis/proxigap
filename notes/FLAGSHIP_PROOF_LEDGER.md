@@ -179,6 +179,17 @@ proximity-gap statement. `[THM]`
     **no direct worst-case measurement at separating scale**. The Track-3 "growth-law evidence for C1"
     is withdrawn (measured a counting convention on the wrong generator). Honest stance: no
     counterexample, clean structure, plausible truth, but **located doubt at the `max_z` step**.
+- **First CORRECT open-family measurement (2026-07-23, `open_family_gamma_computation.md`).** Redone
+  on the **right object** (sporadic `N̄` off `Z(f₂)` + `|Γ|`, not raw total) and the **right generator**
+  (far-from-`C`, high in *both* coordinates; adv680 excluded as a labeled carve-out control), all four
+  Track-3 traps audited-avoided. Result: `|Γ|` and `N̄` are **flat — `O(1)`, log-log slope `α=0.000`** —
+  across `n=16/32/64`, and the `p`-robustness sweep plateaus at `1` across three decades of `p` (the
+  quenched value, not an artifact); the reduction `N̄ ≤ |Γ|·Λ₀` held in every non-blowup cell. So the
+  earlier "no measurement of the open family" gap is **filled at accessible scale, and it leans FOR C1**
+  (no uptick). Caveats (binding): `n≤64` still **cannot separate poly(n) from `O(1)`** (not a separation,
+  not a proof); and at deployed `ρ=1/2` the coset-leader sporadic `N̄ ≡ 0` (`a > n−k`, boundary-degenerate),
+  so the flat evidence is mostly `k=2,4` / `ρ≈1/4`. `[MEASURED, exact — replaces the retracted Track-3
+  evidence]`
   - **`[FLAG] RESOLVED (2026-07-23, `lean_Nbar_convention_resolved.md`).** `LineKernel`
     (`LineDecoding.lean` L248–252) defines `N̄` as the **sporadic/cluster count**
     `{c : ∃γ, sporAgr(f₁,f₂,γ,c) ≥ t+1}` (agreement *off* `Z(f₂)`) — the **post-split** count, NOT the
