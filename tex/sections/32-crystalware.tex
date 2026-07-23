@@ -1,0 +1,223 @@
+% ------------------------------------------------------------------------------
+% 32-crystalware.tex — the Crystalware closing section.
+% Drafted 2026-07-23 on user GO. Sources: notes/crystalware_organizing_principle.md
+% (judged structure), notes/crystalware_small_section_design.md,
+% notes/part_two_object_first_restructure.md, notes/periodic_table_information_
+% crystals.md (+ dated correction), notes/c1_next_moves_results.md,
+% notes/adelic_atlas_and_vertical_protocol.md. Grade discipline per the judged
+% corrections: "kernel-checked" is reserved for the compiled Lean instances (with
+% trust base stated); the folding exchange rate is a paper-level theorem whose
+% statement is pinned in Lean; licensing claims are stated as licensing, never as
+% physical theorems; novelty claims are search-negatives with scope stamps.
+% ------------------------------------------------------------------------------
+
+\section{Crystalware: information crystals as an engineering discipline}
+\label{sec:crystalware}
+
+Information technology has been a crystal practice from its beginning. The
+point-contact rectifier was a galena crystal; the first transistor was grown
+germanium; the present stack realizes each function of a computing machine in a
+crystal selected for a specific symmetry property --- silicon for switching,
+quartz for timekeeping, silica for transmission, chalcogenide glasses for
+storage \cite{IRDS2021,NikonovYoung2013}. The preceding sections add an
+arithmetic member to this family: the multiplicative subgroup $\mun \subset
+\Fpx$, whose symmetry group, decimation maps, and melting behaviour we have
+treated throughout in the vocabulary of crystallography. This closing section
+organizes the observation into a small engineering discipline, in deliberate
+analogy with materials selection in mechanical design
+\cite{Ashby1989}: a \emph{property card} states what each crystal is; a
+\emph{selection chart} states which crystal serves a given function; a
+\emph{composition rule} states how crystals combine across interfaces; and a
+single accounting principle prices every operation. The discipline's
+distinguishing feature --- and the reason this section belongs to the present
+paper rather than to a survey --- is that for the arithmetic crystal all three
+instruments attain proof grade: the chart's law is a classical reciprocity
+theorem, the card's entries are machine-checked
+(Appendix~\ref{app:lean}), and the price of certification is a theorem of this
+paper.
+
+\subsection{The symmetry economy}
+\label{sec:symmetry-economy}
+
+The organizing dichotomy is algebraic. In any monoid of machine
+transformations the invertible elements form a group, and a finite monoid is a
+group precisely when its only idempotent is the identity; a write --- a
+transformation that discards its argument's history --- is a non-identity
+idempotent. Machine functions divide accordingly: transport, routing, and
+clocking can in principle be carried by group elements (reversibly, without
+thermodynamic cost), whereas writing, deciding, and committing are idempotent
+and carry the Landauer cost \cite{Landauer1961}. Physical crystals realize the
+two sides through symmetry and its absence. Reversible functions are licensed
+by symmetry classes in the sense of Nye's tensor criterion --- a necessary
+condition, not a sufficient one: of the $21$ acentric crystal classes, $20$
+admit piezoelectricity, with class $432$ the sole exception
+\cite{Nye1957} --- while nonvolatile storage requires, in every deployed
+instance we have examined, one of three mechanisms: a broken symmetry, a
+lattice defect, or a metastable state held by an energy barrier. (Dynamic
+memory, which possesses none of the three and must therefore be refreshed on a
+millisecond scale, is the exception that delimits the rule.)
+
+A proof system adds two organs to this classical anatomy, and both are
+realized by non-invertible maps of the record itself: \emph{commitment}, a
+many-to-one hash of the record, and \emph{certification}, built from the
+two-to-one folding map $x \mapsto x^2$ that carries $\mun$ to $\mu_{n/2}$. The
+even--odd decomposition $f \mapsto (f_e, f_o)$ underlying the fold is the
+decimation-in-time butterfly and is a dimension-preserving bijection
+$\mathrm{RS}_{<k}(\mun) \cong \mathrm{RS}_{<k/2}(\mu_{n/2})^2$; the
+\emph{lossy} step is the projection $g_\alpha = f_e + \alpha f_o$, which
+replaces the committed record by one of half its size. Two distinct
+quantities are discarded at each round and must not be conflated: the single
+logical bit of the $\{x,-x\}$ sign ambiguity, and the $(k/2)\log_2 p$ bits of
+field data dropped by the projection. In exchange, the verifier's confidence
+tightens by the round-wise bounds of \S\ref{sec:dense-zone}. Certification is
+thus controlled erasure: rigidity is purchased with the record, at a rate
+fixed by theorem rather than by engineering. This exchange --- symmetry held
+for memory, symmetry broken for computation, record spent for conviction ---
+is the accounting principle to which every row of the discipline's catalog
+reduces.
+
+\subsection{Information Crystal Periodicities}
+\label{sec:periodicities}
+
+Fix $n = 2^k$ and let the prime vary. The behaviour of the crystal $\mun$
+over $\Fp$ is governed by the splitting of $p$ in the cyclotomic field
+$\mathbb{Q}(\zeta_n)$: for odd $p$ the prime is unramified, the residue
+degree of every prime above it equals $f = \mathrm{ord}_n(p)$, and $p$ splits
+completely if and only if $p \equiv 1 \pmod n$ \cite{Washington1997}. Since
+$\mathrm{Gal}(\mathbb{Q}(\zeta_n)/\mathbb{Q}) \cong (\mathbb{Z}/n)^\times$
+canonically, with the Frobenius at $p$ equal to the class of $p$, every
+Galois-determined property of the crystal is constant on residue classes
+modulo $n$, and each class contains primes of Dirichlet density $1/\varphi(n)$
+--- Chebotarev's theorem reducing, for this abelian tower, to Dirichlet's.
+The prime ensemble therefore organizes into a chart --- rows indexed by the
+tower level $k$, columns by residue classes --- on which the residue degree,
+the point-group data of \S\ref{sec:field-design}, and the dihedral twist at
+$p \equiv -1$ are column-constant, while the prime's size enters only through
+$\log p$. The column trajectories admit a closed form.
+
+\begin{proposition}[two-adic trajectory]
+\label{prop:fingerprint}
+Let $p$ be odd, $a = v_2(p-1)$, and $t = v_2(p^2-1)$. Then for every
+$k \ge 1$,
+\[
+  \mathrm{ord}_{2^k}(p) \;=\;
+  \begin{cases}
+    1 & k \le a,\\
+    2^{\max(1,\,k-t+1)} & k > a.
+  \end{cases}
+\]
+In particular the pair $(p \bmod 4,\, t)$ determines the entire sequence
+$k \mapsto \mathrm{ord}_{2^k}(p)$.
+\end{proposition}
+
+\begin{proof}
+Lifting the exponent at $2$: for odd $p$ and $j \ge 1$,
+$v_2\bigl(p^{2^j}-1\bigr) = t + j - 1$, while $v_2(p-1) = a$ at $j=0$. The
+order is the least $2^j$ with $v_2(p^{2^j}-1) \ge k$.
+\end{proof}
+
+The pair $(p \bmod 4, t)$ is an exact classifier of the tower behaviour but
+not a total order; the natural total order remains $p$ itself, which governs
+the melting thresholds of \S\ref{sec:dense-zone}. The two extreme classes
+$p \equiv \pm 1 \pmod{2^k}$ play a distinguished role, best stated
+two-adically: $\mathbb{Q}_2$ contains exactly two roots of unity, $\pm 1$,
+and a prime hosts the level-$k$ evaluation domain natively precisely when it
+is $2^{-k}$-close to one of them --- $\mu_{2^k} \subset \Fpx$ when
+$|p-1|_2 \le 2^{-k}$, and $\mu_{2^k}$ inside the norm-one circle of
+$\mathbb{F}_{p^2}$ when $|p+1|_2 \le 2^{-k}$. Deployed practice conforms
+exactly: the production fields of \S\ref{sec:field-design} have
+$v_2(p-1) = 27, 24, 32, 192$ (BabyBear, KoalaBear, Goldilocks, Stark252),
+while Mersenne-31 has $v_2(p+1) = 31$ and is used through the circle
+construction \cite{HLP2024}; residue classes approximating neither root of
+unity are served by elliptic-curve transforms \cite{BCKL2021}. Two fences
+apply: the trichotomy concerns transform-based (FFT/FRI) systems only, and
+high two-adicity is standard design vocabulary --- what the chart contributes
+is the classifier of Proposition~\ref{prop:fingerprint}, the density law, and
+the placement of the anomalies, to which we now turn.
+
+\emph{Anomalies.} \status{measured} Call a block-free configuration
+\emph{conspiratorial} at $p$ when its cyclotomic resultant
+$N = \mathrm{Res}(\Phi_n, f_D)$, a fixed nonzero rational integer, acquires
+$p$-adic valuation $\lceil w/2 \rceil$; these are the exceptional primes at
+which list sizes exceed the generic count. Both extreme classes carry such a
+family, and only finitely many primes can carry one at all, since $|N|$ is
+bounded by an archimedean ceiling. At $n = 32$, $w = 4$ the split class
+hosts the family $\{1217, 1249, 2113, 2273, 2657\}$ with valuation $p^2$;
+the inert (circle) class hosts, with the \emph{doubled} valuation $q^4$
+forced by the residue degree, exactly the family $\{17, 31, 113\}$ ---
+exhaustively, over the entire window the ceiling permits. Membership in
+either family is determined by no congruence condition on $p$: it is an
+existence statement over configurations, isotope-level data invisible to the
+chart's columns. For deployed systems the self-averaging conjecture
+(\cref{conj:SA}) is accordingly needed only on the two extreme classes, and
+this restriction inherits both anomaly families --- one on each side.
+
+\emph{Selection.} The chart supports a selection procedure in Ashby's sense
+--- function, constraint, objective, index \cite{Ashby1989} --- with one
+caveat stated plainly: for storage, timing, and transmission the
+figure-of-merit indices are empirical, as they are throughout materials
+engineering \cite{NikonovYoung2013}, whereas the certification index --- the
+rigidity gained per unit of record erased, \S\ref{sec:symmetry-economy} ---
+is derived. It is, to our knowledge, the only selection index in any
+materials discipline whose value is fixed by a theorem.
+
+\subsection{The two-crystal architecture}
+\label{sec:two-crystal}
+
+The discipline's composition rule is best exhibited by the machine it
+recommends. Light interrogates a crystal in three inequivalent modes.
+Diffraction \emph{reads}: the far-field pattern is the Fourier transform of
+the scattering density, and the crystal's symmetry group is legible in its
+selection rules --- a read-only interaction. Transmission through a
+\emph{programmed} medium \emph{computes}: a lens effects an exact Fourier
+transform in amplitude, and a programmable interferometer mesh effects a
+general linear map in a single pass \cite{Shen2017}. Neither mode
+\emph{certifies}: intensity detection discards phase --- the phase problem of
+crystallography is the physical form of the limitation --- and homodyne
+detection recovers phase only within error bars, yielding a measurement,
+never a certificate. Over $\Fp$ the same transform is exact: the
+number-theoretic transform is the discrete Fourier transform of the
+arithmetic crystal, and a verifier may sample the transformed record at a
+handful of points and bind the whole of it, the license being precisely the
+proximity gaps established in this paper.
+
+The resulting architecture separates the two competences. An analog front
+end --- concretely, a photonic mesh --- proposes a product $C = AB$ at high
+throughput and finite precision; the claim is quantized (entries reduced
+below $p$), committed, and then certified by an algebraic execution trace
+whose transition constraints encode the quantized computation, checked at an
+out-of-domain point and folded down the tower of
+\S\ref{sec:symmetry-economy}. The certifying component is implemented in the
+accompanying artifact: a reset-accumulator trace with out-of-domain
+evaluation implementing matrix-product certificates, with soundness resting
+on the covered range of \S\ref{sec:dense-zone} and, in the open window, on
+\cref{conj:SA}. We emphasize the scope of the claim: one organ of this
+architecture --- the certifying one --- is implemented and tested; the
+architecture as a whole is a design.
+
+Each crystal in the discipline carries a property card, and here the
+arithmetic side departs from all materials practice we are aware of. The
+cards of physical crystals record measured quantities; the cards of
+computational materials databases record computed ones, with error bars. The
+cards of the arithmetic crystal are checked in a proof kernel: the
+parameter-card instances of Appendix~\ref{app:lean} certify domain
+cardinalities, folding facts, and challenge budgets for the deployed field
+KoalaBear, with the trust base of each entry stated (kernel-only for
+elementary facts; kernel plus compiled evaluation for large-domain facts),
+and the fingerprint entries of Proposition~\ref{prop:fingerprint} for the
+remaining deployed fields are stated in the same form, their compilation
+pending. Within the scope of our search --- published literature; patents
+and non-English sources unsearched --- no antecedent exists for a
+materials-style property card whose entries are theorems. Measured,
+computed, and proved are three distinct trust classes for a datasheet, and
+the arithmetic crystal is, at present, the sole occupant of the third.
+
+That asymmetry is the section's conclusion, and the paper's closing register.
+The economy is one: symmetry held is memory, symmetry broken is computation,
+record spent is conviction. Every crystal in the information stack
+participates in that economy on measured terms; the crystal studied in this
+paper participates on proved ones. A materials science whose newest member
+comes with theorems attached is, we believe, worth naming, and Crystalware
+--- the catalog of information crystals organized by the machine function
+each serves, priced by the exchange rates above --- is the name this paper
+proposes for it.
