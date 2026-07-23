@@ -132,8 +132,11 @@ pub struct Proof<F: Field> {
 
 /// The even/odd fold: given `f(x)` and `f(-x)`, the challenge `gamma`, and the point `x`,
 /// return `f_e(x^2) + gamma * f_o(x^2)`.
+///
+/// Shared with [`crate::air`], which folds its composition codeword with the identical
+/// rule so the two provers stay bit-compatible.
 #[inline]
-fn fold_pair<F: Field>(f_lo: F, f_hi: F, gamma: F, x: F) -> F {
+pub(crate) fn fold_pair<F: Field>(f_lo: F, f_hi: F, gamma: F, x: F) -> F {
     let two_inv = F::from_u64(2).inv();
     let even = f_lo.add(f_hi).mul(two_inv); // f_e(x^2)
     let odd = f_lo.sub(f_hi).mul(two_inv).mul(x.inv()); // f_o(x^2)

@@ -37,11 +37,13 @@
 //! assert!(verify(&proof));
 //! ```
 
+pub mod air;
 pub mod fri;
 pub mod merkle;
 pub mod sha256;
 pub mod transcript;
 
+pub use air::{prove_inner_product, verify_inner_product, AirProof, AirQuery};
 pub use fri::{
     inspect_field, inspect_prime, prove, verify, Params, Proof, QueryProof, RoundOpening,
     SetupError, DEFAULT_LOG_BLOWUP, EXCEPTIONAL_PRIMES,
