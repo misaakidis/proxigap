@@ -44,7 +44,7 @@ landscape** — and that half is not the deployed one. Ranked by (groundedness �
 | **1** | **Ethereum DAS (PeerDAS / danksharding / FRIDA)** | **split: PUN-free but regime-gated** | `Λ_max` on `μ_n` past the **Johnson** radius is the proved resource a FRI-DAS pushed **past Johnson** *would* spend. 2026/1055 reaches only **beyond unique decoding up to Johnson** (MCA-proven, classical list); the corpus's past-Johnson strip is the **next frontier**, not what 2026/1055 already consumes | **HONEST NEGATIVE for deployed DAS** (KZG + unique-decoding RS: our past-Johnson machinery is irrelevant); **CONDITIONAL/FRONTIER POSITIVE** for a future transparent FRI-DAS pushed *past Johnson* (the late-2025 large-field MCA disproofs motivate the arithmetic route) |
 | **2** | **Polynomial-commitment family (KZG / FRI / STIR / WHIR / Basefold / Ligero-Brakedown)** | mechanism, per family | which family prices soundness in the list-decoding regime (→ `Λ_max`) vs unique decoding vs algebraic binding | grounded; **stakes overlap Track A** — one tagged paragraph each, defer numbers to `fri_deployment_benchmark.md` |
 | **3** | **Compressed sensing / Prony / super-resolution (finite-field, exact)** | **REAL mechanism** (Prony over `F_p` = our syndrome decoder verbatim) after killing the real-valued RIP half | the above-threshold ambiguity count **IS the RS list-decoding list size** (well-studied — spark/coherence just aren't the tools that give it); what is *ours* is only its **smooth-`μ_n` past-Johnson VALUE** `Λ_max = Λ₀` | grounded, conceptual yield; a remark, not a chapter |
-| **4** | **Sketching / streaming (l0-sampling, linear sketches, robust streaming)** | **PARTIAL** — linear sketch = syndrome (real), l0-sampling = `F_p` sparse recovery (real), but the robust-streaming worst-case is a **different axis** | nothing the robust-streaming line needs; our deterministic public map *sidesteps* the Hardt–Woodruff attack rather than answering it | weak survivor / near-miss — same "for-all" count as #3, wrong adversary model |
+| **4** | **Sketching / streaming (l0-sampling, linear sketches, robust streaming)** | **PARTIAL** — linear sketch = syndrome (real); l0-sampling's *`s`-sparse inner primitive* = `F_p` sparse recovery (real); but the robust-streaming worst-case is a **different axis** | nothing the robust-streaming worst-case needs (our seedless map *sidesteps* the Hardt–Woodruff seed-attack); a real *second* contact is the deterministic-vs-randomized `2w` tradeoff (our `k_max` law is the price randomization avoids) | weak survivor / near-miss — same "for-all" count as #3, wrong adversary model |
 | **5** | **Network coding** | **REAL, already grounded** (`crystalware_network_coding.md`) | round's lens changes nothing; reinforces the DAS/`Λ_max` tie | **status confirmed, no redo** |
 | — | Regenerating codes / repair bandwidth | **PUN** (shared "MDS/RS" only) | nothing | **KILLED** |
 | — | Freivalds / PIT / polynomial-evaluation arguments | **PUN** (shared "polynomial over `F_p`") | nothing — soundness is the *channel-floor* term our arithmetic explicitly does not govern | **KILLED** |
@@ -232,19 +232,28 @@ the (random) matrix is drawn [VERIFIED source: Gilbert–Indyk *Sparse Recovery 
 
 > **[DERIV] Above the unique-recovery threshold, the worst-case list size `Λ_max` = the number of
 > `≤ w'`-sparse explanations that share the same `2w` power sums on `μ_n`, in the worst case — i.e.
-> the exact *for-all ambiguity* of under-sampled Prony recovery on a smooth roots-of-unity domain.**
-> Spark says "unique below threshold"; coherence gives a stability radius; **neither counts the
-> ambiguity above threshold.** That count, past Johnson, on `μ_n`, is precisely our contribution
-> (`Λ_max = Λ₀` in the covered strip; the melting-curve boundary `THE_FORMULA.md`).
+> the *for-all ambiguity* of under-sampled Prony recovery on a smooth roots-of-unity domain.** By the
+> Prony = dual-RS identity above, **that count IS the RS list-decoding list size** — the number of RS
+> codewords in a Hamming ball, an object studied for decades (Johnson, Guruswami–Sudan, and the
+> corpus's own past-Johnson work). So the *quantity* is not new. What spark and coherence do is
+> different: spark says "unique below threshold," coherence gives a stability radius; **neither is a
+> tool that counts the above-threshold list at all.** And what is *ours* is not the quantity's
+> existence but its **smooth-`μ_n` past-Johnson VALUE**: `Λ_max = Λ₀` in the covered strip
+> (`THE_FORMULA.md`; the melting-curve boundary). The reframing for the compressor paper: Diamantane's
+> melting curve is the for-all recovery threshold of finite-field Prony, and its past-Johnson list
+> value is the RS list size on `μ_n` that our arithmetic pins down.
 
-**Prior art for "list sparse recovery"?** Thin on *this exact quantity*: the CS literature studies
-list recovery of *codes* (Guruswami–Indyk) and for-all/for-each thresholds, but does not, as far as
-reachable this session, compute the worst-case count of sparse explanations for a *deterministic
-Vandermonde/DFT* map past the unique threshold. [OPEN — a targeted prior-art check ("list decoding
-Prony", "ambiguity of sparse Fourier below Nyquist", "identifiability of super-resolution past the
-Rayleigh limit over finite fields") is worth one external pass before any novelty claim.] Honest
-status: the *object* (ambiguity count) is standard-adjacent; the *smooth-domain worst-case bound on
-it* is ours, but I have not confirmed no one has stated it.
+**Prior art.** The above-threshold count itself is **not** open — it is the RS list-decoding list
+size, studied for decades (Johnson, Guruswami–Sudan, and the corpus's own past-Johnson work). What is
+thin is the *value on smooth roots-of-unity domains past Johnson*: the CS literature studies list
+recovery of *codes* (Guruswami–Indyk) and for-all/for-each thresholds, but — as far as reachable this
+session, and per the judge's independent prior-art pass (`judge_transformations_survey.md` Finding 3:
+found the standard "Prony = dual-RS syndrome decoding" framing but **no** paper computing the
+worst-case count on roots-of-unity past Johnson) — no one has computed that specific `μ_n` past-Johnson
+value. [OPEN — a targeted pass ("list decoding Prony", "ambiguity of sparse Fourier below Nyquist",
+"identifiability of super-resolution past the Rayleigh limit over finite fields") before any novelty
+claim.] Honest status: the *quantity* is a well-studied RS list size; the *smooth-`μ_n` past-Johnson
+value* `Λ_max = Λ₀` is ours, and I have not confirmed no one has stated that value.
 
 **Stakes / tractability:** conceptual — this reframes Diamantane's melting curve as "the for-all
 threshold of finite-field Prony, and `Λ_max` as its above-threshold ambiguity." A clean remark for
@@ -255,12 +264,16 @@ Prony=syndrome, Gilbert–Indyk for-all/for-each] + [DERIV] + [GROUNDED corpus] 
 
 ## 4. Sketching / streaming — partial contact, wrong adversary (near-miss)
 
-**The real mechanism.** A **linear sketch is a syndrome**: both are `F_p`-linear (or `ℝ`-linear) maps
-`v ↦ Mv` to a low-dimensional space. **l0-sampling literally uses finite-field sparse-recovery
-sketches** (1-sparse recovery via `(Σ v_i, Σ i·v_i, fingerprint)` over a prime field; s-sparse
-recovery composes these) — that primitive **is** Prony/Berlekamp–Massey (§3), hence our decoder.
-So "linear sketch = syndrome" and "l0-sampling = `F_p` sparse recovery" are **not puns** — genuine
-mechanism contact. [DERIV + VERIFIED source: standard l0-sampling constructions]
+**The real mechanism, scoped precisely.** A **linear sketch is a syndrome**: both are `F_p`-linear
+(or `ℝ`-linear) maps `v ↦ Mv` to a low-dimensional space. l0-sampling's **`s`-sparse-recovery inner
+primitive** (1-sparse recovery via `(Σ v_i, Σ i·v_i, fingerprint)` over a prime field; `s`-sparse
+composes these) **is** Prony/Berlekamp–Massey (§3), hence our decoder — genuine mechanism contact.
+But our object is that **inner primitive only**, not the whole l0-sampler: the sampler wraps it in
+**randomized level-subsampling** (geometric level sets, hashed selection), and *that randomized outer
+layer* is where the seed lives. So "linear sketch = syndrome" is exact; "l0-sampling = our decoder"
+**over-identifies** — our seedless map is the deterministic core, missing precisely the randomized
+layer the adaptive adversary attacks (which *reinforces* the different-adversary verdict below).
+[DERIV + VERIFIED source: standard l0-sampling constructions]
 
 **Why it is nonetheless a near-miss for our worst-case theme.** The headline worst-case result in
 streaming — **Hardt–Woodruff: linear sketches are inherently non-robust to an adaptive adversary**,
@@ -282,11 +295,23 @@ worst-case axis than ours**:
 > above-threshold ambiguity). So: real mechanism contact, but the marquee "robust streaming = our
 > worst-case-vs-average" identification is **false** — different adversary, different failure.
 
-**Verdict:** weak survivor. The l0-sampling ↔ Prony ↔ our-decoder chain is a genuine and pretty
-mechanism link (linear sketches = syndromes is worth one sentence), but it yields the same for-all
-count as #3 and does **not** connect to the adversarially-robust-streaming worst-case, which is a
-seed-robustness question our seedless map does not have. Lower stakes than #1–#3. **Tag:** [DERIV] +
-[VERIFIED source: Hardt–Woodruff / Ben-Eliezer] + [PARTIAL / near-miss].
+**The genuine tradeoff bridge (not to be discarded).** "Sidesteps" is not "null." A deterministic
+*for-all* sketch is not free — recovering every `w`-sparse vector demands **`≥ 2w` measurements**
+(the note's own "spark `= 2w+1` rows" fact; the corpus's `k_max = ⌊W/w⌋` melting-curve law). **That
+deterministic-recovery lower bound is exactly the price randomized streaming pays randomization to
+avoid** — buying sublinear/for-each recovery at the cost of the seed-attackable robustness
+Hardt–Woodruff exploits. So the two settings sit at opposite corners of one **deterministic-vs-
+randomized** tradeoff: our map is the *"expensive (`2w`) but robust (seedless)"* corner that robust
+streaming is trying **not** to pay for. This is a real contact — and it ties §4 back to the corpus's
+`k_max` law — it is just a *tradeoff* bridge, not a worst-case-theme identification. [DERIV + GROUNDED
+corpus: `k_max = ⌊W/w⌋`]
+
+**Verdict:** weak survivor. The l0-inner-primitive ↔ Prony ↔ our-decoder chain is a genuine mechanism
+link (linear sketches = syndromes is worth one sentence), and the deterministic-vs-randomized `2w`
+tradeoff is a real second contact — but it yields the same for-all count as #3 and does **not**
+connect to the adversarially-robust-streaming worst-case, which is a seed-robustness question our
+seedless map does not have. Lower stakes than #1–#3. **Tag:** [DERIV] + [VERIFIED source:
+Hardt–Woodruff / Ben-Eliezer] + [GROUNDED corpus: `k_max`] + [PARTIAL / near-miss].
 
 ---
 
@@ -353,8 +378,9 @@ past-Johnson work **only through the same DAS/FRIDA channel as #1**, not indepen
 | Real-valued RIP/coherence/spark CS is a PUN on "sparse recovery"; killed | [PUN → killed] |
 | for-all vs for-each (Gilbert–Indyk) = worst-case vs average; `Λ_max` = for-all ambiguity above threshold on `μ_n`; spark/coherence do not count it | [VERIFIED source + DERIV] |
 | prior art for this exact "list sparse recovery" count unconfirmed | [OPEN prior-art] |
-| linear sketch = syndrome; l0-sampling = `F_p` sparse recovery = our decoder (real mechanism) | [DERIV + VERIFIED source: standard l0-sampling] |
+| linear sketch = syndrome (exact); l0-sampling's `s`-sparse *inner primitive* = `F_p` sparse recovery = our decoder (real mechanism); "l0-sampling = our decoder" over-identifies (misses the randomized outer layer) | [DERIV + VERIFIED source: standard l0-sampling] |
 | Hardt–Woodruff / Ben-Eliezer robust-streaming worst-case = adaptive-adversary-vs-randomized-seed = DIFFERENT axis; our deterministic seedless map sidesteps it | [DERIV + VERIFIED source: JACM 2021] |
+| genuine *second* contact: deterministic for-all recovery costs `≥2w` measurements (= corpus `k_max=⌊W/w⌋`) — the price randomized streaming avoids paying; a deterministic-vs-randomized tradeoff bridge, not a worst-case-theme identification | [DERIV + GROUNDED corpus: `k_max`] |
 | network coding grounded (`crystalware_network_coding.md`); `k_max=⌊W/w⌋` unique-decoding fact; touches `Λ_max` only via DAS channel; status unchanged | [GROUNDED corpus + MEASURED artifact] |
 | regenerating codes: no `f=ord_n(p)` / smooth-domain contact (MDS+subpacketization+alignment); pun on "RS/MDS" | [DERIV — killed] |
 | Freivalds/PIT: Schwartz–Zippel per-point = channel-floor term (extension field), NOT source-condensing; pun on "polynomial" | [DERIV, grounded on it-lens converse split — killed] |

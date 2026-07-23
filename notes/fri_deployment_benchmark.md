@@ -16,13 +16,41 @@ existing file modified; no commit (orchestrator commits).*
 
 ---
 
+## CORRECTION 2026-07-23 (post independent-judge review; `judge_fri_deployment.md`)
+
+*Recorded per `RESEARCH_METHODOLOGY.md` §6 — the retraction is a first-class output, not a
+silent rewrite. Verdict was SOUND-WITH-CORRECTIONS; the quantitative spine (factor-2, +25 proved
+bits at ethSTARK, 31-bit emptiness) reproduced independently and stands.*
+
+- **[MAJOR — F1] FRI fold lines are NOT in the unconditional `[THM]` half of the
+  list→proximity-gap transfer.** The original draft wrote five times that the degree-stratified
+  cluster [THM] (R2) discharges the transfer for "low-degree / **fold-native**" generator lines.
+  That is wrong: a *general adversarial* δ-far word has fold generator `f_o` of degree `≈ n/2 ≫ t`
+  — the **high-degree obstruction = self-averaging** sector. Per R2's own source
+  (`cluster_count_covered_cells_degree_stratified.md` §8), fold lines enter the [THM] sector
+  **only under an unproven child-rate degree-capping descent (the `e₂`-dial)**. The [THM] half is
+  therefore **scalar / near-codeword / low-degree (`d₂ ≲ 0.8t`) lines ONLY**; FRI fold lines are
+  in the **conjectural half** (open, pending the descent). All five sites are corrected below, and
+  the ethSTARK/Goldilocks deliverable is downgraded from "actionable now" to **"not yet
+  deployable" — the worst-case fold transfer at `δ*` is OPEN**.
+- **[MINOR — F2/F3]** The headline verdict now carries the conditional-on-transfer caveat; §0.3 and
+  §5.3 now state plainly that moving to `δ*` is **not proved-sound today**.
+- **[MINOR — F4]** The `log₂p ≳ 60` threshold is the `n=2^24, ρ=1/2` end (50.7 at `n=2^20`; 42 at
+  `ρ=1/4`); the `(ρ,n)`-dependence and the thin `ρ=1/4` 31-bit strip at `n ≲ 2^14` are now stated.
+- **[NIT — F5/F6]** "~25–30% recovery" → "~15–27% (≈18% at ρ=1/2, peak ≈27% near ρ=1/4)"; added
+  that R2's low-degree sector is *itself* large-field-gated, so the 31-bit negative holds for R2
+  too (no swallowed contribution).
+
+---
+
 ## 0. Verdict, front-loaded
 
 > **Every high-performance FRI system in production prices soundness at CAPACITY under a
 > conjecture that has since been disproved at its boundary — and the honest unconditional floor
 > at their published query counts is exactly HALF the bits they claim. Our covered-strip theorem
-> is a genuine THIRD option (a *proved* radius past Johnson, recovering part of the missing
-> factor-2), but it bites ONLY for base fields of ≳ 60 bits — which among deployed systems means
+> is a genuine THIRD option (a *proved* radius past Johnson; the soundness-bits recovery of part
+> of the missing factor-2 is conditional on the list→proximity-gap transfer), but it bites ONLY
+> for base fields of ≳ 60 bits (at large deployed `n, ρ=1/2`) — which among deployed systems means
 > ethSTARK's 61-bit field and Goldilocks deployments. For the 31-bit small-field systems that
 > dominate today (RISC Zero, SP1, Plonky3-BabyBear/KoalaBear, Stwo/M31) our worst-case strip is
 > EMPTY at every deployed domain size; we add nothing to their worst-case pricing, and saying so
@@ -42,19 +70,27 @@ Three sharpest takeaways:
 
 2. **Our theorem is Goldilocks-class-only, and I can say exactly where it stops.** The
    covered-strip radius `δ* = 1−ρ−γ*`, `γ* = (1+log₂n)/(2log₂p)`, is past Johnson **iff**
-   `γ* < γ_J = √ρ−ρ`. That needs `log₂p ≳ 60` at deployed `n`. So the strip is **nonempty for
-   ethSTARK-p (61-bit) and Goldilocks (64-bit)** and **empty for BabyBear/KoalaBear/M31 (31-bit)
-   at every `n ≥ 2^16`** `[MEASURED]`. The small-field turn (2026/1371) that the whole industry
+   `γ* < γ_J = √ρ−ρ`. The field threshold is `(ρ,n)`-dependent: `log₂p > 60.4` at `n=2^24,ρ=1/2`,
+   `50.7` at `n=2^20,ρ=1/2`, `42.0` at `n=2^20,ρ=1/4` (so "`≳60`" is the conservative
+   large-domain/`ρ=1/2` end). At every deployed `n ≥ 2^16` and *every* rate the strip is **nonempty
+   for ethSTARK-p (61-bit) and Goldilocks (64-bit)** and **empty for BabyBear/KoalaBear/M31
+   (31-bit)** `[MEASURED]` (the sole 31-bit nonempty cells are vanishingly thin, only at `ρ=1/4,
+   n ≲ 2^14` — below deployed scale). The small-field turn (2026/1371) that the whole industry
    is taking moves *away* from where our worst-case theorem has purchase. This is not a defect to
    hide; it is the honest scope, and it is dictated by the base field alone.
 
-3. **What a deployer does tomorrow is a field/domain/placement decision, and for one live system
-   (ethSTARK / Goldilocks-FRI) it is actionable now — conditionally.** In the covered strip our
-   [THM] proves `Λ_max = Λ₀` (the list is exactly the fold fibres), licensing a radius past
-   Johnson that recovers ~25–30% of the factor-2 — **conditional on the list→proximity-gap
-   transfer** (the one named open lemma, `ca_transfer_covered_cells.md`; the degree-stratified
-   cluster [THM] discharges it for low-degree/fold-native generator lines). Everything past that
-   is still the same single conjecture the campaign gates on.
+3. **What a deployer does tomorrow is a field/domain/placement decision — and for the one live
+   in-scope case (ethSTARK / Goldilocks-FRI) it is a *research* recommendation, NOT yet
+   deployable.** In the covered strip our [THM] proves the *list size* `Λ_max = Λ₀` (the list is
+   exactly the fold fibres); converting that to a *soundness* radius past Johnson recovers
+   **~15–27% of the factor-2 (≈18% at ρ=1/2, peaking ≈27% near ρ=1/4)** — but only through the
+   **list→proximity-gap transfer** (the one named open lemma, `ca_transfer_covered_cells.md`). The
+   degree-stratified cluster [THM] discharges that transfer **only for scalar / near-codeword /
+   low-degree (`d₂ ≲ 0.8t`) generator lines**; **FRI fold lines — the deployment-relevant case —
+   are the still-OPEN high-degree half** (covered only under the unproven child-rate degree-capping
+   descent, `cluster_count...§8`). So moving a deployment to `δ*` today rests on an unproved
+   proximity-gap statement, not a theorem. Everything past the strip is still the same single
+   conjecture the campaign gates on.
 
 ---
 
@@ -63,7 +99,7 @@ Three sharpest takeaways:
 | # | result | exact statement | tag | proved / located in |
 |---|---|---|---|---|
 | R1 | **Covered-strip past-Johnson list bound (norm rigidity)** | For `n=2^v`, `p≡1 (mod n)`, gap `γ=(1−ρ)−δ` with `γ ∈ (γ*, γ_J)`, `γ*=(1+log₂n)/(2log₂p)`: every collision difference is `μ_{d₀}`-coset-constant, so `Λ_max = Λ₀ = C(n/d₀, m/d₀)` (char-0 value; `= C(B,⌊B/2⌋)` bound), the block-free stratum is `E_w`-injective, and the worst-case list **is** the set of FRI folding fibres. Sufficient field: `log₂p > (1/(2γ))(1+log₂K)`, `K=min(2m,n)` (exact for `w=2^a, 3·2^a`); unconditional form `(3/(4γ))(1+log₂K)`. | **[THM]** | `audit_norm_per_rung_PROMOTED.md` §1 (promoted, constants corrected, independent re-derivation); prize-box margins **81–84 bits** §4 |
-| R2 | **Degree-stratified cluster theorem (unconditional MCA / proximity gaps past Johnson for bounded-degree generator lines, incl. FRI folding lines)** | In a covered cell, for a coset-leader line `{f₁+γf₂}` whose generator has `deg f₂ = d₂ < t` with `RS[μ_n,d₂+1]` in-phase at excess `w′=t−d₂`: the cluster count `N̄ ≤ O(n/B′)·Λ₀′ = poly(n)`; composed with the machine-checked bridge, `ε_mca(C,δ*) ≤ poly(n)/|𝔽|` **unconditionally** for scalar / near-codeword / low-degree (`d₂ ≲ 0.8t`) lines. Chain `ε_pg ≤ ε_ca ≤ ε_mca` (MCA is the per-fold proximity-gap error; interleaved MCA is FREE, 680 Thm 4.7). | **[THM]** (low-degree sector; LEAN bridge); obstruction (`d₂≥t`) = self-averaging conjecture | `cluster_count_covered_cells_degree_stratified.md` §2.3, §6; bridge `Proxigap/LineDecoding.lean` |
+| R2 | **Degree-stratified cluster theorem (unconditional MCA / proximity gaps past Johnson for bounded-degree generator lines)** | In a covered cell, for a coset-leader line `{f₁+γf₂}` whose generator has `deg f₂ = d₂ < t` with `RS[μ_n,d₂+1]` in-phase at excess `w′=t−d₂`: the cluster count `N̄ ≤ O(n/B′)·Λ₀′ = poly(n)`; composed with the machine-checked bridge, `ε_mca(C,δ*) ≤ poly(n)/|𝔽|` **unconditionally** for scalar / near-codeword / low-degree (`d₂ ≲ 0.8t`) lines. **FRI fold lines are NOT in this [THM] sector** — a general adversarial fold generator has `d₂ ≈ n/2 ≫ t` (high-degree obstruction = self-averaging); fold lines enter only under the still-OPEN child-rate degree-capping descent (`§8`, the `e₂`-dial). Chain `ε_pg ≤ ε_ca ≤ ε_mca` (MCA is the per-fold proximity-gap error; interleaved MCA is FREE, 680 Thm 4.7). | **[THM]** (low-degree/scalar/near-cw sector; LEAN bridge); obstruction (`d₂≥t`, incl. general fold lines) = self-averaging conjecture | `cluster_count_covered_cells_degree_stratified.md` §2.3, §6, **§8**; bridge `Proxigap/LineDecoding.lean` |
 | R3 | **Delineation `f = ord_n(p)`** | The corpus's "missing factor `log n`" is the residue degree `f=ord_n(p)`: `f=1 ⟺ n|p−1 ⟺ complete splitting ⟺ FFT-friendly` (THE ROOT). Frobenius forces the defining set to the `p`-cyclotomic closure `Ū`, `|Ū|≈(2/3)wf`; death threshold `∝ 1/(fγ)`. At `f=1` (all deployed FRI) `|Ū|=w` is the minimum — complete splitting **minimizes** the forced list, which is exactly why FFT-friendliness is the hard locus. | **[THM]** (Frobenius forcing; 0/271960); **[DERIV]** (missing-log n = f) | `incomplete_splitting_delineation.md` §1,§4,§7 |
 | R4 | **Saturation boundary = Crites–Stewart corrected-conjecture boundary** | Provably-broken floor `γ_sat = H(μ)/log₂p` (binds iff `p<n²`); independently, Crites–Stewart's corrected list-decoding-capacity bound `δ < 1−H_q(ρ)` is `γ > H_q(ρ)−ρ` — **identical to 6 decimals** (0.032258 at `q=2^31,ρ=1/2`; loss `1/log₂q`). The open window is exactly `(γ_sat, γ_J)`. | **[VERIFIED, exact]** (two independent derivations agree) | `crites_stewart.md`; `THE_FORMULA.md` §3 |
 | R5 | **The two-term formula** | `log₂Λ_max ≈ max(nH(μ) − γn·log₂p, H(μ)/(2γ))` = source-entropy−capacity (field-limited, term 1) vs invisible-entropy (domain-limited, term 2); reproduces `γ_sat` (term 1) and `γ_c=H(μ)/(2log₂n)` (term 2, = KKH). Which term binds = which field. 31-bit fields are field-limited; Goldilocks domain-limited. | **[DERIV]**, exact for boundaries | `THE_FORMULA.md`; `it_lens_for_fri_starks.md` §1 |
@@ -172,7 +208,7 @@ on the list→proximity-gap transfer** (§5, `ca_transfer_covered_cells.md`).
 
 | system | field bits | does our covered strip reach it? | what we add |
 |---|---|---|---|
-| **ethSTARK** (conj/proven) | 61 | **YES** `(γ*,γ_J)=(0.172,0.250)` at ρ=1/4, n=2^20 | a *proved* radius past Johnson; recovers ~25% of the factor-2 at ρ=1/4 (`b/q 1.00→1.24`), **conditional on the transfer** |
+| **ethSTARK** (conj/proven) | 61 | **YES** `(γ*,γ_J)=(0.172,0.250)` at ρ=1/4, n=2^20 | a *proved* radius past Johnson for the *list size*; recovers ≈24% of the factor-2 at ρ=1/4 (`b/q 1.00→1.24`) **as soundness bits only conditional on the transfer** (open for the worst-case fold line) |
 | **Plonky3-Goldilocks, Miden, Polygon** | 64 | **YES** `(0.164,0.207)` at ρ=1/2, n=2^20 | same: +proved bits past Johnson in the strip; the ledger's 26 queries / 15.5 bits at n=2^20 (`deployed_field_design_and_ledger.md` §4.1) |
 | **Stone/Cairo** (if run over ≥60-bit base) | 64 | **YES** `(0.164,0.188)` at ρ=1/16 | strip narrower at low rate but nonempty |
 | **RISC Zero** | 31 (BabyBear) | **NO — EMPTY** (`γ*=0.34 > γ_J=0.25`) | **nothing** to the worst-case pricing; only the low-weight m-lens sector (`min-wt≤4`) is covered, which is not the deployed worst case |
@@ -186,7 +222,12 @@ on the list→proximity-gap transfer** (§5, `ca_transfer_covered_cells.md`).
 *out of* that regime for prover-throughput reasons. So for the systems with the most momentum, our
 honest contribution is a **precise negative**: the past-Johnson worst-case list bound is empty at
 your parameters, so do not read it as covering you — your soundness past Johnson remains the open
-conjecture, and the m-lens only certifies the low-weight sector.
+conjecture, and the m-lens only certifies the low-weight sector. **The negative holds for R2 too,
+not just R1:** R2's low-degree [THM] sector needs the *augmented* code `RS[μ_n,d₂+1]` in-phase,
+which is itself a large-field condition — even a descent-capped child-rate fold line (`d₂≈0.25n`)
+needs `log₂p > 31.6` at `n=2^20`, above BabyBear's 30.9. So at 31-bit fields R2 contributes only
+its unconditional degenerate carve-outs (scalar → `1/|𝔽|`, near-codeword → `0`), never the
+worst/realistic generator sectors. No back-door contribution survives at 31-bit.
 
 ---
 
