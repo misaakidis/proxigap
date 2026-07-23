@@ -53,12 +53,12 @@ airtight and primary; reason 2 (transfer) is a weaker related-object arm.)*
 
 ## 0. Verdict, front-loaded
 
-> **OUTCOME: (b) OBSTRUCTION. The fold does NOT substitute for Jo's shortening: it fails on the full
-> `|Γ| = N̄` for TWO independent structural reasons, and it fails even before the transfer question —
-> the fold moves the radius the WRONG way.** This maximally corners C1: the two candidate reductions
-> to constant-width past Johnson — Jo's combinatorial **shortening** (exponential transfer, and it
-> destroys smoothness) and our arithmetic **fold** (wrong direction; and a weaker transfer arm) —
-> **both foreclosed as reductions to constant-width past Johnson on smooth `μ_n`.**
+> **OUTCOME: (b) OBSTRUCTION. The standard 2-power FRI fold does NOT substitute for Jo's shortening:
+> it fails even before the transfer question — the fold moves the radius the WRONG way (airtight),
+> with a weaker supporting transfer arm.** This forecloses the **structure-preserving-reduction
+> subspace** — the two candidate reductions to constant-width past Johnson, Jo's combinatorial
+> **shortening** (exponential transfer, and it destroys smoothness) and our arithmetic **fold** (wrong
+> direction) — **but does NOT corner C1 the inequality** (which stays open; see scope note below).
 >
 > **Scope, stated up front:** this closes the **structure-preserving-reduction subspace**
 > (shortening ∪ fold), *not* C1 the inequality. **C1 remains OPEN**, its live attacks being the
@@ -138,45 +138,58 @@ subgroup** — so it *destroys* the arithmetic norm-rigidity needs. (This retrac
 | **rate** | `(K−t)/(n−t)` **> K/n (INCREASES)** | `(K/2)/(n/2) = K/n` **(PRESERVED)** |
 | domain structure | `L∖S` **not a subgroup** (smoothness destroyed) | `μ_{n/2}` **still a subgroup** (smoothness preserved) |
 | **effect on the word's radius** | budget `E` fixed; word moves **within** `C_S`-Johnson (rate ↑ ⇒ Johnson threshold drops below the retained agreement) | error `δ → ~2δ` (peel: child = `fold_γ(c) + folded error`, `wt ≤ wt(e)`); word moves **toward capacity**, *more* past Johnson |
-| granularity | `O(1/n)` per coordinate (fine); `t=Θ(h)` to reach `h` steps | **whole strip width `γ_J` per step** (coarse); overshoots (numeric §4) |
+| granularity | `O(1/n)` per coordinate (fine); `t=Θ(h)` to reach `h` steps | **Johnson → capacity per step** (identity `2δ_J−δ_J²=1−ρ`); overshoots (numeric §4) |
 | "which coordinates" price | `C(n,t)/C(T,t)` (`= r^{Θ(t)}`, exp at `t=Θ(n)`) | **none** — fold is a canonical 2-to-1 map (no coordinate choice) |
-| the fold's actual price | — | **fibre multiplicity** `C_u`; T1 bounds one fixed-word fibre (`log p`), NOT the moving cluster (§3) |
+| the fold's actual price | — | **fibre multiplicity** `C_u`; T1 bounds one fixed-word fibre (`log p`), NOT the moving cluster (§3, weaker arm) |
 
-**The decisive mismatch (direction).** Shortening's power is that raising the rate brings the *fixed*
-budget *within* Johnson, where a poly bound exists. The fold keeps the rate and pushes the word
-*farther past* Johnson (toward capacity). They move in **opposite directions** on the rate/
-distance-to-Johnson axis, so the fold cannot play shortening's role in the proof strategy
-("reduce to a within-Johnson code where BCHKS applies"). The fold has no coordinate-choice transfer
-(a genuine improvement over shortening's `C(n,t)/C(T,t)`), but that gain is moot because the fold does
-not reach the within-Johnson regime — and its *own* price (fibre multiplicity) blows up anyway (§3).
+**The decisive mismatch (direction) — the airtight foreclosure.** Shortening's power is that raising
+the rate brings the *fixed* budget *within* Johnson, where a poly bound exists. The fold keeps the
+rate and pushes the word *farther past* Johnson: the generic child error obeys `δ' = 2δ − δ²`, and
+the **exact identity `2δ_J − δ_J² = 1−ρ`** sends a Johnson-radius parent to *exactly capacity* (all
+rates, all scales), with any strictly-past-Johnson parent going *past* capacity (monotonicity). They
+move in **opposite directions** on the rate/distance-to-Johnson axis, so the fold cannot play
+shortening's role ("reduce to a within-Johnson code where BCHKS applies"); the set of parents whose
+child lands *inside* the strip is exactly the *within-Johnson* parents, where BCHKS already applies
+and there is nothing to reduce. There is no "partial fold" to tune the landing, and no coordinate-
+choice transfer (a genuine improvement over shortening's `C(n,t)/C(T,t)`) — but that gain is moot,
+because the child sits at the refuted covering radius and the recursion is vacuous.
+*(Secondary remark: the inequality `δ_J > γ_J`, i.e. `(1−√ρ)²>0`, also holds, but it is not the
+operative reason — the identity + monotonicity is. The step from Johnson `δ_J·√ρ` exactly equals the
+strip width `γ_J = √ρ·δ_J`.)*
 
 ---
 
-## 3. The transfer for the FULL `|Γ| = N̄` — the crux `[DERIV + MEASURED, from fold_descent_contraction]`
+## 3. The transfer arm (secondary) `[DERIV, related-object — weaker than the §0/§2 wrong-direction arm]`
+
+*This arm is NOT the foreclosure — arm 1 (overshoot) alone closes the route. It is recorded because
+it is suggestive, but its certainty is inherited from a **related-but-distinct** object, so it is
+tagged `[DERIV, synthesis]` and reconciled below with `jo_degree_count_route.md`'s "inconclusive."*
 
 The coordinator's hope: the fold's transfer = fibre multiplicity, and T1 bounds it at `log p` per
 fold (the fibre is one coset-exchange class in the frozen strip), so poly where shortening is
-exponential. **This holds for the `Λ₀` slice and fails for the full `|Γ|`:**
+exponential. **This holds for the `Λ₀` slice; on the moving cluster it is at best synthesis:**
 
 - **The fixed-word fibre (`Λ₀`) transfer is poly [THM].** In char 0 the fold lift is unique
   (`fold_descent_contraction.md` §1.1, `C_u = 1`), reproducing `Λ = Λ₀` exactly; in the frozen strip
   T1 makes each fibre a single coset-exchange class. This is exactly why the scalar/near-cw/low-degree
   sectors are unconditional (`cluster… §6`).
-- **The full `|Γ| = N̄` (moving cluster / gas) transfer is SUPER-CONSTANT [THM/DERIV + MEASURED].**
+- **The descent of the `Λ_max` counting object is super-constant [THM/MEASURED, on `Λ_max`].**
   `fold_descent_contraction.md` proved, and measured tight (§3.1, §5), that the descent multiplicity
-  obeys `Σ_u log₂ C_u ≈ n/p^γ` (bisection-verified ratio 0.61–1.43; exhaustive `p≈n²` corroboration).
-  The descent contracts to poly **only if** `γ·log₂ p ≳ log₂ n`, i.e. `p ≥ n^{1/γ}`, whereas the truth
-  needs only `γ·log₂ p ≳ 1`. **The loss factor is exactly `log₂ n` = the number of rungs: the gas
-  re-pays the diagonal (fibre-multiplicity) entropy once per fold.** And the extremal profile is the
-  duality fixed point `m = n/2` — the descent is *weakest precisely at the critical point where the
-  gas lives*. So the moving-cluster part reintroduces the blowup; T1's per-fold `log p` covers only
-  the negligible `Λ₀` slice (`jo_degree_count_route.md`: `Λ₀ ≤ 6` of `|Γ| ~ 2.7·10⁴`).
+  obeys `Σ_u log₂ C_u ≈ n/p^γ` (bisection-verified ratio 0.61–1.43; exhaustive `p≈n²` corroboration):
+  contracts to poly **only if** `γ·log₂ p ≳ log₂ n`, i.e. `p ≥ n^{1/γ}`, vs the truth's `γ·log₂ p ≳ 1`
+  — loss `= log₂ n = #rungs`, extremal at the duality fixed point `m=n/2` (where the gas lives).
+- **⚠ The cross-object caveat.** That law is for **`Λ_max` on `μ_n`** (the collision/condensate count).
+  The bad-parameter count `|Γ| = N̄` (moving-cluster) is *linked* to it through the coset-dictionary
+  reduction but is **not the same object**, and `jo_degree_count_route.md` §0/§4 — explicitly about
+  `|Γ|`'s `h`-scaling — leaves it **UNRESOLVED** (T1 provably reaches only the `Λ₀` slice, `≤ 6` of
+  `|Γ| ~ 2.7·10⁴`). So the step "`|Γ|`-transfer loses `log n`" is a **`[DERIV, synthesis]`** importing
+  the `Λ_max` law onto `N̄`, in mild tension with that parallel note.
 
-> **[DERIV] The fold-descent transfer for the full bad-parameter count `|Γ| = N̄` is not poly: it
-> loses a factor `log n` (one per rung), needing `p ≥ n^{1/γ}` — the same `log n` wall as the moment
-> route and the `e₂`-degree route. The fold's canonical (choice-free) structure removes shortening's
-> `C(n,t)/C(T,t)` combinatorial factor, but the *arithmetic* fibre-multiplicity re-pays it, per rung,
-> on the gas.**
+> **[DERIV, synthesis — weaker arm] The fold-DESCENT transfer for the `Λ_max` counting object loses a
+> factor `log n` (one per rung), needing `p ≥ n^{1/γ}` `[THM/MEASURED]`; importing this onto the
+> bad-parameter count `|Γ| = N̄` is suggestive but not established (the `|Γ|`-transfer is inconclusive
+> per `jo_degree_count_route.md`). This arm SUPPORTS but does not carry the verdict; the foreclosure
+> is the wrong-direction/overshoot arm, which is airtight.**
 
 ---
 
@@ -193,44 +206,62 @@ fold, code `RS_{<K} → RS_{<K/2}`. Note `strip-top = δ_J + γ_J = 1−ρ = cap
 | n=16 k=2 (⅛) | 0.646 | 0.625 (≈δ_J) | 0.750 | near strip-top |
 | n=32 k=4 (⅛) | 0.646 | 0.656 (≈δ_J) | **0.875** | **AT strip-TOP = capacity (refuted/saturated)** |
 
-**Read:** a parent at Johnson folds straight to `δ' ≈ 1−ρ` (capacity = covering radius) in ONE step,
-jumping the whole covered strip (width `γ_J`). The child sits at the covering radius — maximally far,
-in the up-to-capacity-refuted zone — so its bad-count is saturated and a fold-recursion bound through
-it is **vacuous**. The fold cannot be tuned to land at an intermediate covered radius (it has no
-"partial fold"), so it cannot realize shortening's fine `O(1/n)` control. `[MEASURED, n≤32 exact;
-the δ→~2δ / cover-radius-saturation is structural, not scale-dependent]`
+**Read:** the child values match the **exact identity `δ'=2δ−δ²`** and its Johnson evaluation
+`2δ_J−δ_J²=1−ρ` — a parent at Johnson folds straight to `δ' = 1−ρ` (capacity = covering radius) in
+ONE step, jumping the whole covered strip (width `γ_J`); a parent *past* Johnson folds *past*
+capacity (monotone), pinning the nearest-codeword distance at the covering radius. The child sits in
+the up-to-capacity-refuted zone, its bad-count saturated, so a fold-recursion bound through it is
+**vacuous**. The fold cannot be tuned to land at an intermediate covered radius (no "partial fold"),
+so it cannot realize shortening's fine `O(1/n)` control. `[MEASURED, n≤32 exact; the identity
+`2δ−δ² / 2δ_J−δ_J²=1−ρ` is structural, not scale-dependent]`
 
 ---
 
 ## 5. Honest outcome (STEP 3)
 
-**Taxonomy verdict: (b) OBSTRUCTION — the fold does not substitute for shortening on the full `|Γ|`.**
-Two independent, mutually reinforcing reasons:
+**Taxonomy verdict: (b) OBSTRUCTION — the standard 2-power FRI fold does not substitute for Jo's
+shortening as a reduction to constant-width past Johnson on smooth `μ_n`.** The foreclosure rests on:
 
-1. **Wrong direction / overshoot** (§2, §4): shortening raises the rate to reach *within* Johnson
-   (fine, `O(1/n)`/coord); the fold preserves the rate and jumps to *capacity* (coarse, whole strip
-   per step), landing in the refuted zone — so it cannot even play shortening's structural role.
-2. **Transfer blowup on the moving cluster** (§3): the fold-descent transfer for `|Γ| = N̄` loses
-   `log n` per rung (`fold_descent_contraction`), the gas re-paying fibre-multiplicity; T1 reaches only
-   the negligible `Λ₀` slice.
+1. **Wrong direction / overshoot [AIRTIGHT — this is the foreclosure]** (§2, §4): shortening raises
+   the rate to reach *within* Johnson (fine, `O(1/n)`/coord); the fold preserves the rate and, by the
+   exact identity `2δ_J−δ_J²=1−ρ` (+ monotonicity), sends any at/past-Johnson word to capacity or
+   beyond — landing the child in the refuted covering-radius zone where the recursion is vacuous.
+2. **Transfer arm [SUPPORTING, weaker]** (§3): the fold-*descent* of the `Λ_max` object loses `log n`
+   per rung (`fold_descent_contraction` `[THM/MEASURED]`); importing this onto `|Γ|=N̄` is
+   `[DERIV, synthesis]`, in tension with `jo_degree_count_route`'s "inconclusive" — so it supports but
+   does not carry the verdict.
 
-**C1 cornering (the value of the negative).** Both candidate "move below/past Johnson" reductions to
-constant-width now provably fail: Jo's **shortening** (exponential transfer, smoothness-destroying)
-and our **fold** (wrong direction + `log n`-lossy transfer). The wall is the same
-moving-cluster/gas = arithmetic self-averaging = the one factor `log n`, now attested from four
-angles: moments (dead), `e₂`-degree (inconclusive-leaning-obstruction), Jo's shortening (exponential),
-and the fold-descent (this note, `log n`-lossy). **Jo §5.4's "new structural information about
-agreement sets on smooth domains" cannot be the fold** — the fold is the arithmetic move we already
-have, and it hits the wall.
+**Scope of the negative — what is and is NOT cornered (per the judge).** This closes the
+**structure-preserving-reduction subspace** (raise-rate shortening ∪ rate-preserving fold): the two
+candidate reductions that "move the word below/past Johnson by a structure move" both fail — Jo's
+**shortening** by an *exponential* transfer (and smoothness destruction), our **fold** by the
+*wrong-direction overshoot*. These are **different barriers**, not one wall: shortening's is
+`r^{Θ(n)}` (combinatorial, general-`L`, smoothness-loss); the fold's is the capacity overshoot. The
+`N̄`/gas self-averaging wall itself is real, but only the *reduction approaches to it* are foreclosed
+here.
 
-**The precise sub-lemma that would (narrowly) revive a fold route, and why it looks closed.** A
-revival would need a fold variant that (i) lands the child in the strip *interior* (not capacity) and
-(ii) has a poly transfer on `N̄`. (i) is refuted by the overshoot (the fold's step is `Θ(δ)`, the
-strip is `Θ(γ_J)`, and `δ_J > γ_J` at every rate — there is no room). (ii) is refuted by
-`fold_descent_contraction`'s measured-tight `n/p^γ`. Absent a genuinely new decimation (not the
-`a ↦ a²` fold — e.g. a `μ_{d}`-decimation with `d` tuned so the error grows by `< γ_J`, which is not
-a subgroup-preserving 2-power fold and reopens the smoothness question), the fold route is closed.
-`[DERIV]`
+> **C1 the inequality remains OPEN** (`FLAGSHIP_PROOF_LEDGER.md` §6, `self_averaging_synthesis_2026-
+> 07-23.md` §1). Its corpus-ranked **#1/#2 live vehicles — degree-6 character-SDP (SDP-3) and
+> big-monodromy Layer-2 — are DIRECT positivity/monodromy attacks, not structure-move reductions, and
+> are untouched by this negative.** ⚠ **Retraction:** the prior "C1 maximally cornered from four
+> independent angles" is withdrawn — moments + fold-descent are two faces of one self-averaging
+> phenomenon, Jo-shortening is a different (exponential) barrier, and the `e₂`-degree route is
+> *inconclusive, not a corner*. There are not four independent obstructions, and C1 is not maximally
+> cornered.
+
+What Jo §5.4 asks for ("new structural information about agreement sets on smooth domains") is
+therefore **not** the fold (which we already have and which overshoots); it is exactly the direct
+positivity/monodromy content C1 still needs.
+
+**Why no fold variant revives it.** A revival needs (i) the child in the strip *interior* and (ii) a
+poly `N̄`-transfer. (i) is refuted by the identity: the generic `d`-to-1 decimation error is
+`δ'=1−(1−δ)^d`, which at Johnson is `1−ρ^{d/2} ≥ 1−ρ` — **every** algebraic decimation overshoots to
+capacity, and **higher radix overshoots MORE** (`d=3,4,8 → 0.875,0.9375,0.9961` at ρ=¼), so the
+"higher-radix ⇒ smaller jump" hope is *backwards*; the 2-to-1 fold is already minimal-jump. The only
+non-growth case `δ'=δ` is fibre-paired (antipodal) error = the **already-discharged near-codeword
+carve-out**, not the open family. And an **ECFFT/isogeny** decimation lands on **curve points, not
+`μ_n`** — forfeiting norm-rigidity T1, i.e. reproducing exactly shortening's smoothness loss. So the
+non-2-power hatch is *more* foreclosed, not a live lead. `[DERIV]`
 
 ---
 
@@ -242,25 +273,33 @@ a subgroup-preserving 2-power fold and reopens the smoothness question), the fol
 | shortening destroys the subgroup (`L∖S` not smooth) ⇒ incompatible with norm-rigidity | **[VERIFIED source + DERIV]** |
 | Jo §5.4 names constant-width-on-smooth-subgroup w/ small bad-count as THE open problem | **[VERIFIED source]** (verbatim) |
 | fold preserves rate `(n/2,K/2)`; child Johnson = parent Johnson | **[DERIV]** |
-| fold ~doubles the error (peel `wt ≤ wt(e)`), moving toward capacity — OPPOSITE to shortening's within-Johnson goal | **[DERIV]** |
-| one fold sends `δ=δ_J → δ'≈1−ρ` (capacity=cover.radius=refuted top), jumping the whole strip | **[MEASURED]** exact, n≤32 |
-| fold-descent transfer for full `|Γ|=N̄` is super-constant: `Σ log C_u ≈ n/p^γ`, needs `p≥n^{1/γ}`, loses `log n`/rung | **[THM/DERIV+MEASURED]** = `fold_descent_contraction.md` |
+| generic child error `δ'=2δ−δ²` (peel/`ν→ν²`; `δ'=δ` only for antipodal = discharged carve-out) | **[DERIV + MEASURED]** |
+| **exact identity `2δ_J−δ_J²=1−ρ`**: parent at Johnson folds to EXACTLY capacity, all ρ, all scale; past-Johnson → past capacity (monotone) | **[DERIV, exact + MEASURED]** — the AIRTIGHT arm |
+| one fold sends `δ=δ_J → δ'=1−ρ` (capacity=cover.radius=refuted), jumping the whole strip; recursion vacuous | **[MEASURED]** exact, n≤32 |
+| fold-DESCENT transfer for the `Λ_max` object is super-constant (`Σ log C_u ≈ n/p^γ`, needs `p≥n^{1/γ}`) | **[THM/MEASURED]** = `fold_descent_contraction.md` (on `Λ_max`) |
+| importing that onto `|Γ|=N̄` (bad-parameter count) | **[DERIV, synthesis]** — tension w/ `jo_degree_count_route`'s "inconclusive"; SUPPORTING, not the verdict |
 | T1's `log p`/fold bounds only the `Λ₀` fixed-word fibre (negligible slice `≤6` of `|Γ|~2.7·10⁴`) | **[THM + MEASURED]** |
-| verdict: fold does NOT substitute for shortening on full `|Γ|`; OBSTRUCTION; both reductions hit the wall | **[DERIV]** |
-| wall = moving-cluster/gas = self-averaging = one factor `log n`, now attested from 4 angles | **[DERIV, synthesis]** |
+| every `d`-to-1 decimation overshoots (`δ'=1−ρ^{d/2}≥1−ρ`); higher radix worse; ECFFT forfeits `μ_n` | **[DERIV, exact]** |
+| verdict: standard 2-power fold does NOT substitute for shortening; OBSTRUCTION (via the wrong-direction arm) | **[DERIV]** |
+| **scope:** closes the structure-preserving-reduction subspace only; **C1 the inequality stays OPEN** | **[assessment; corpus: `FLAGSHIP` §6, `self_averaging_synthesis` §1]** |
+| ⚠ RETRACTED: "C1 maximally cornered from four independent angles" (2 faces of one wall + 1 exp barrier + 1 inconclusive) | **[correction]** |
+| C1's live vehicles = degree-6 SDP-3 (#1) + big-monodromy Layer-2 (#2), DIRECT, untouched by this negative | **[VERIFIED corpus rank]** |
 
 ## 7. Caveats and followups
 
 - **The `Λ₀`-slice poly transfer is real** — this note does not weaken the unconditional
   low-degree/scalar/near-codeword sectors; it localizes the failure to the `N̄`/gas slice, consistent
-  with every prior negative.
-- **Not an attack** — a proof-strategy negative (no structure-preserving reduction with poly transfer
-  for the full bad-count), not a broken deployment. `|Γ|=N̄` is measured `O(n)` in-phase
-  (`cluster… §5`); self-averaging appears to hold, unprovably.
-- **The one un-foreclosed variant** (§5): a non-2-power decimation tuned to grow the error by `< γ_J`
-  per step — but that is not the FRI fold and is not subgroup-preserving, i.e. it reopens exactly the
-  smoothness Jo's shortening loses. No evidence it helps; recorded as the only technical gap.
+  with every prior negative. (Judge-confirmed clean; the negative does NOT strengthen the positive.)
+- **Scope is a strategy-negative, not a C1 verdict.** It forecloses the structure-preserving-reduction
+  approach (shortening ∪ fold); **C1 the inequality remains OPEN** with its two direct vehicles
+  (SDP-3, monodromy Layer-2) untouched. Do not read "the wall" as "C1 closed" — only the *reduction
+  approaches to* the `N̄`/gas wall are foreclosed here.
+- **Not an attack** — a proof-strategy negative, not a broken deployment. `|Γ|=N̄` is measured `O(n)`
+  in-phase (`cluster… §5`); self-averaging appears to hold, unprovably.
+- **The transfer arm (§3) is the weakest link** — it imports `Λ_max`'s descent law onto `N̄` by a
+  synthesis the parallel note leaves inconclusive; the foreclosure does not rely on it.
 - **Positioning (for the paper):** cite Jo §5.4 as the statement of the open problem; state that our
   covered-strip result is the "positive constant relative improvement on a smooth subgroup with small
-  bad-count" Jo names as open — unconditional for the low-degree sector, gated on self-averaging for
-  the fold sector — and that neither shortening nor folding closes the fold sector (this note).
+  bad-count" Jo names as open — unconditional for the low-degree sector, gated on C1/self-averaging
+  for the fold sector — and that the *reduction* approaches (shortening, fold) do not reach the fold
+  sector, leaving it to the direct (SDP-3/monodromy) attacks.
