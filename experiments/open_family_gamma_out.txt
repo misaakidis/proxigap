@@ -1,0 +1,128 @@
+================================================================================
+VALIDATION: k-subset method vs brute force (all p^k codewords, all p gammas)
+  n=8 k=2 a=3 p=41 open_leader      fast(|G|=35,Nbar=10,tot=42) multi(|G|=35,Nbar=10,tot=42) ref(|G|=35,Nbar=10,tot=42)  OK
+  n=8 k=2 a=3 p=41 adv680_ind*ctrl  fast(|G|=41,Nbar=41,tot=41) multi(|G|=41,Nbar=41,tot=41) ref(|G|=41,Nbar=41,tot=41)  OK
+  n=8 k=2 a=3 p=41 nearcw_w1_ctrl   fast(|G|=41,Nbar=41,tot=41) multi(|G|=41,Nbar=41,tot=41) ref(|G|=41,Nbar=41,tot=41)  OK
+  n=8 k=2 a=3 p=73 open_leader      fast(|G|=39,Nbar=17,tot=48) multi(|G|=39,Nbar=17,tot=48) ref(|G|=39,Nbar=17,tot=48)  OK
+  n=8 k=2 a=3 p=73 adv680_ind*ctrl  fast(|G|=73,Nbar=73,tot=73) multi(|G|=73,Nbar=73,tot=73) ref(|G|=73,Nbar=73,tot=73)  OK
+  n=8 k=2 a=3 p=73 nearcw_w1_ctrl   fast(|G|=73,Nbar=73,tot=73) multi(|G|=73,Nbar=73,tot=73) ref(|G|=73,Nbar=73,tot=73)  OK
+  validation PASSED (brute == numpy-core == fast-multi-core)
+
+####################################################################################################
+# LADDER  k=2 w=2 (rho=1/8,1/16,1/32)   (fixed k, fixed excess w=a-k; per-n IN-PHASE prime)
+####################################################################################################
+====================================================================================================
+CELL k=2 w=2 (rho=1/8,1/16,1/32)  n=16 k=2 a=t+1=4  rho=0.125  w=a-k=2  n-k(cov.rad)=14  Johnson_a=5.66
+  p=5521 (~2^12.4)  in-phase thr~2^16.0 -> OUT(gas-alive)  |  past-Johnson=True  |  a<=n-k(sporadic nontrivial)=True  a>=k=True
+  annealed E[N-bar]=C(n,a)p^(k+1-a) ~ 3.30e-01  (B8: mean gas; held ~const across ladder)
+  C(n,k)=120 k-subsets per (f1,f2) evaluation
+  [OPEN] open_randleader_0    deg= 15 wt= 14(=0.88n) d(f2,C)=14   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand3
+  [OPEN] open_randleader_1    deg= 15 wt= 14(=0.88n) d(f2,C)=14   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand4
+  [OPEN] open_randleader_2    deg= 15 wt= 14(=0.88n) d(f2,C)=14   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_cosetrep
+  [OPEN] open_randleader_3    deg= 15 wt= 14(=0.88n) d(f2,C)=13   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand3
+  [OPEN] open_oddpart_0       deg= 15 wt= 14(=0.88n) d(f2,C)=13   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand1
+  [OPEN] open_oddpart_1       deg= 15 wt= 14(=0.88n) d(f2,C)=13   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand0
+  [OPEN] open_oddpart_2       deg= 15 wt= 14(=0.88n) d(f2,C)=13   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand3
+  [OPEN] open_wt8             deg= 15 wt= 14(=0.88n) d(f2,C)=8    |Gamma|=  5521 Nbar= 5521 DIAG-totcount=  5521 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [OPEN] open_wt10            deg= 15 wt= 14(=0.88n) d(f2,C)=10   |Gamma|=  5521 Nbar= 5521 DIAG-totcount=  5521 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [OPEN] open_wt13            deg= 15 wt= 14(=0.88n) d(f2,C)=13   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand3
+  [OPEN] open_wt14            deg= 15 wt= 14(=0.88n) d(f2,C)=14   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand4
+  [CTRL] ctrl_adv680_ind      deg= 15 wt=  4(=0.25n) d(f2,C)=4    |Gamma|=  5521 Nbar= 5521 DIAG-totcount=  5521 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_nearcw_w1       deg= 15 wt= 14(=0.88n) d(f2,C)=1    |Gamma|=  5521 Nbar= 5521 DIAG-totcount=  5521 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_nearcw_w2       deg= 15 wt=  2(=0.12n) d(f2,C)=2    |Gamma|=     1 Nbar=    0 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [CTRL] ctrl_antipodal       deg= 15 wt= 16(=1.00n) d(f2,C)=8    |Gamma|=  5521 Nbar= 5521 DIAG-totcount=  5521 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  >>> OPEN worst |Gamma|=1 (Nbar=1, deg=15, wt=14=0.88n) via open_randleader_0
+  >>> OPEN worst Nbar   =1 (|Gamma|=1) via open_randleader_0
+  --- CTRL worst |Gamma|=5521 (Nbar=5521) via ctrl_adv680_ind [carve-out, NOT open-family evidence]
+====================================================================================================
+CELL k=2 w=2 (rho=1/8,1/16,1/32)  n=32 k=2 a=t+1=4  rho=0.062  w=a-k=2  n-k(cov.rad)=30  Johnson_a=8.00
+  p=108161 (~2^16.7)  in-phase thr~2^32.0 -> OUT(gas-alive)  |  past-Johnson=True  |  a<=n-k(sporadic nontrivial)=True  a>=k=True
+  annealed E[N-bar]=C(n,a)p^(k+1-a) ~ 3.32e-01  (B8: mean gas; held ~const across ladder)
+  C(n,k)=496 k-subsets per (f1,f2) evaluation
+  [OPEN] open_randleader_0    deg= 31 wt= 30(=0.94n) d(f2,C)=30   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_randleader_1    deg= 31 wt= 30(=0.94n) d(f2,C)=30   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_oddpart_0       deg= 31 wt= 30(=0.94n) d(f2,C)=21   |Gamma|=108161 Nbar=108161 DIAG-totcount=108161 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [OPEN] open_wt19            deg= 31 wt= 30(=0.94n) d(f2,C)=19   |Gamma|=108161 Nbar=108161 DIAG-totcount=108161 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_adv680_ind      deg= 31 wt=  4(=0.12n) d(f2,C)=4    |Gamma|=108161 Nbar=108161 DIAG-totcount=108161 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_nearcw_w1       deg= 31 wt=  1(=0.03n) d(f2,C)=1    |Gamma|=     1 Nbar=    0 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  >>> OPEN worst |Gamma|=1 (Nbar=1, deg=31, wt=30=0.94n) via open_randleader_0
+  >>> OPEN worst Nbar   =1 (|Gamma|=1) via open_randleader_0
+  --- CTRL worst |Gamma|=108161 (Nbar=108161) via ctrl_adv680_ind [carve-out, NOT open-family evidence]
+====================================================================================================
+CELL k=2 w=2 (rho=1/8,1/16,1/32)  n=64 k=2 a=t+1=4  rho=0.031  w=a-k=2  n-k(cov.rad)=62  Johnson_a=11.31
+  p=1906241 (~2^20.9)  in-phase thr~2^64.0 -> OUT(gas-alive)  |  past-Johnson=True  |  a<=n-k(sporadic nontrivial)=True  a>=k=True
+  annealed E[N-bar]=C(n,a)p^(k+1-a) ~ 3.33e-01  (B8: mean gas; held ~const across ladder)
+  C(n,k)=2,016 k-subsets per (f1,f2) evaluation
+  [OPEN] open_randleader_0    deg= 63 wt= 62(=0.97n) d(f2,C)=61   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand2
+  [OPEN] open_randleader_1    deg= 63 wt= 62(=0.97n) d(f2,C)=62   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_oddpart_0       deg= 63 wt= 62(=0.97n) d(f2,C)=51   |Gamma|=1906241 Nbar=1906241 DIAG-totcount=1906241 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [OPEN] open_wt38            deg= 63 wt= 62(=0.97n) d(f2,C)=38   |Gamma|=1906241 Nbar=1906241 DIAG-totcount=1906241 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_adv680_ind      deg= 63 wt=  4(=0.06n) d(f2,C)=4    |Gamma|=1906241 Nbar=1906241 DIAG-totcount=1906241 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_nearcw_w1       deg= 63 wt=  1(=0.02n) d(f2,C)=1    |Gamma|=     1 Nbar=    0 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  >>> OPEN worst |Gamma|=1 (Nbar=1, deg=63, wt=62=0.97n) via open_randleader_0
+  >>> OPEN worst Nbar   =1 (|Gamma|=1) via open_randleader_0
+  --- CTRL worst |Gamma|=1906241 (Nbar=1906241) via ctrl_adv680_ind [carve-out, NOT open-family evidence]
+----------------------------------------------------------------------------------------------------
+GROWTH FIT [k=2 w=2 (rho=1/8,1/16,1/32)]  (n | OPEN worst |Gamma| | OPEN worst N-bar)
+   n= 16: |Gamma|=    1  N-bar=    1  |G|/n=0.062  |G|/(n log2 n)=0.0156  N/n=0.062
+   n= 32: |Gamma|=    1  N-bar=    1  |G|/n=0.031  |G|/(n log2 n)=0.0063  N/n=0.031
+   n= 64: |Gamma|=    1  N-bar=    1  |G|/n=0.016  |G|/(n log2 n)=0.0026  N/n=0.016
+   |Gamma| ~ n^alpha : alpha=0.000  R^2=nan   (alpha~1 => Theta(n); alpha~0 => O(1); alpha>=2 => super-linear/uptick)
+   N-bar   ~ n^alpha : alpha=0.000  R^2=nan
+   [SCALE CAVEAT: 3 points, n<=64 CANNOT separate poly(n) from O(1).]
+####################################################################################################
+# LADDER  k=4 w=2 (n=16:rho=1/4, 32:1/8)   (fixed k, fixed excess w=a-k; per-n IN-PHASE prime)
+####################################################################################################
+====================================================================================================
+CELL k=4 w=2 (n=16:rho=1/4, 32:1/8)  n=16 k=4 a=t+1=6  rho=0.250  w=a-k=2  n-k(cov.rad)=12  Johnson_a=8.00
+  p=24049 (~2^14.6)  in-phase thr~2^18.3 -> OUT(gas-alive)  |  past-Johnson=True  |  a<=n-k(sporadic nontrivial)=True  a>=k=True
+  annealed E[N-bar]=C(n,a)p^(k+1-a) ~ 3.33e-01  (B8: mean gas; held ~const across ladder)
+  C(n,k)=1,820 k-subsets per (f1,f2) evaluation
+  [OPEN] open_randleader_0    deg= 15 wt= 12(=0.75n) d(f2,C)=12   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_randleader_1    deg= 15 wt= 12(=0.75n) d(f2,C)=12   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_randleader_2    deg= 15 wt= 12(=0.75n) d(f2,C)=12   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_randleader_3    deg= 15 wt= 12(=0.75n) d(f2,C)=12   |Gamma|=     2 Nbar=    1 DIAG-totcount=     2 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand1
+  [OPEN] open_oddpart_0       deg= 15 wt= 12(=0.75n) d(f2,C)=12   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_oddpart_1       deg= 15 wt= 12(=0.75n) d(f2,C)=12   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_oddpart_2       deg= 15 wt= 12(=0.75n) d(f2,C)=12   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_wt8             deg= 15 wt= 12(=0.75n) d(f2,C)=8    |Gamma|= 24049 Nbar=24049 DIAG-totcount= 24049 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [OPEN] open_wt10            deg= 15 wt= 12(=0.75n) d(f2,C)=10   |Gamma|= 24049 Nbar=24049 DIAG-totcount= 24049 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [OPEN] open_wt11            deg= 15 wt= 12(=0.75n) d(f2,C)=11   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_wt12            deg= 15 wt= 12(=0.75n) d(f2,C)=12   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand3
+  [CTRL] ctrl_adv680_ind      deg= 15 wt=  6(=0.38n) d(f2,C)=6    |Gamma|= 24049 Nbar=24049 DIAG-totcount= 24049 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_nearcw_w1       deg= 15 wt=  1(=0.06n) d(f2,C)=1    |Gamma|=     1 Nbar=    0 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand2
+  [CTRL] ctrl_nearcw_w2       deg= 15 wt=  2(=0.12n) d(f2,C)=2    |Gamma|=     2 Nbar=    0 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand2
+  [CTRL] ctrl_antipodal       deg= 15 wt= 16(=1.00n) d(f2,C)=8    |Gamma|= 24049 Nbar=24049 DIAG-totcount= 24049 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  >>> OPEN worst |Gamma|=2 (Nbar=1, deg=15, wt=12=0.75n) via open_randleader_3
+  >>> OPEN worst Nbar   =1 (|Gamma|=1) via open_randleader_0
+  --- CTRL worst |Gamma|=24049 (Nbar=24049) via ctrl_adv680_ind [carve-out, NOT open-family evidence]
+====================================================================================================
+CELL k=4 w=2 (n=16:rho=1/4, 32:1/8)  n=32 k=4 a=t+1=6  rho=0.125  w=a-k=2  n-k(cov.rad)=28  Johnson_a=11.31
+  p=2718817 (~2^21.4)  in-phase thr~2^36.7 -> OUT(gas-alive)  |  past-Johnson=True  |  a<=n-k(sporadic nontrivial)=True  a>=k=True
+  annealed E[N-bar]=C(n,a)p^(k+1-a) ~ 3.33e-01  (B8: mean gas; held ~const across ladder)
+  C(n,k)=35,960 k-subsets per (f1,f2) evaluation
+  [OPEN] open_randleader_0    deg= 31 wt= 28(=0.88n) d(f2,C)=28   |Gamma|=     2 Nbar=    0 DIAG-totcount=     2 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_rand2
+  [OPEN] open_randleader_1    deg= 31 wt= 28(=0.88n) d(f2,C)=27   |Gamma|=     1 Nbar=    1 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  [OPEN] open_oddpart_0       deg= 31 wt= 28(=0.88n) d(f2,C)=26   |Gamma|=2718817 Nbar=    1 DIAG-totcount=2718817 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [OPEN] open_wt19            deg= 31 wt= 28(=0.88n) d(f2,C)=19   |Gamma|=2718817 Nbar=2718817 DIAG-totcount=2718817 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_adv680_ind      deg= 31 wt=  6(=0.19n) d(f2,C)=6    |Gamma|=2718817 Nbar=2718817 DIAG-totcount=2718817 Lam0=  - [Nbar<=|G|Lam0:N/A(blowup)] f1=f1_zeroCW* [BLOWUP=>f2 near-code carve-out, translation-discharged; NOT open worst-case]
+  [CTRL] ctrl_nearcw_w1       deg= 31 wt=  1(=0.03n) d(f2,C)=1    |Gamma|=     1 Nbar=    0 DIAG-totcount=     1 Lam0=  1 [Nbar<=|G|Lam0:True] f1=f1_zeroCW*
+  >>> OPEN worst |Gamma|=2 (Nbar=0, deg=31, wt=28=0.88n) via open_randleader_0
+  >>> OPEN worst Nbar   =1 (|Gamma|=1) via open_randleader_1
+  --- CTRL worst |Gamma|=2718817 (Nbar=2718817) via ctrl_adv680_ind [carve-out, NOT open-family evidence]
+----------------------------------------------------------------------------------------------------
+GROWTH FIT [k=4 w=2 (n=16:rho=1/4, 32:1/8)]  (n | OPEN worst |Gamma| | OPEN worst N-bar)
+   n= 16: |Gamma|=    2  N-bar=    1  |G|/n=0.125  |G|/(n log2 n)=0.0312  N/n=0.062
+   n= 32: |Gamma|=    2  N-bar=    1  |G|/n=0.062  |G|/(n log2 n)=0.0125  N/n=0.031
+   |Gamma| ~ n^alpha : alpha=0.000  R^2=nan   (alpha~1 => Theta(n); alpha~0 => O(1); alpha>=2 => super-linear/uptick)
+   N-bar   ~ n^alpha : alpha=0.000  R^2=nan
+   [SCALE CAVEAT: 2 points, n<=64 CANNOT separate poly(n) from O(1).]
+####################################################################################################
+# P-ROBUSTNESS (n=32,k=4,a=6): OPEN worst |Gamma| vs p  (gas-alive -> plateau)
+####################################################################################################
+   p=2^ 15.7 (E[Nbar]~1.67e+01): OPEN worst |Gamma|=     22 Nbar=    10 |Gamma|/p=4.04e-04
+   p=2^ 18.1 (E[Nbar]~3.33e+00): OPEN worst |Gamma|=      5 Nbar=     2 |Gamma|/p=1.84e-05
+   p=2^ 20.4 (E[Nbar]~6.67e-01): OPEN worst |Gamma|=      2 Nbar=     2 |Gamma|/p=1.47e-06
+   p=2^ 21.4 (E[Nbar]~3.33e-01): OPEN worst |Gamma|=      1 Nbar=     1 |Gamma|/p=3.68e-07
+   p=2^ 23.0 (E[Nbar]~1.11e-01): OPEN worst |Gamma|=      1 Nbar=     1 |Gamma|/p=1.23e-07
+   p=2^ 25.7 (E[Nbar]~1.67e-02): OPEN worst |Gamma|=      1 Nbar=     1 |Gamma|/p=1.84e-08

@@ -215,6 +215,19 @@ def gamma_nbar_exact(dom, k, a, p, f1, f2, use_obj=None, want_lambda0=True):
                 gammas=(Gamma if not blow_tot else None))
 
 # ---------------- fast pure-Python core: many f1 sharing one f2 ----------------
+def batch_inv(vals, p):
+    """Montgomery batch inverse: inverses of a list of NONZERO residues in 1 modinv + O(m) mults."""
+    m = len(vals)
+    if m == 0: return []
+    pref = [1]*(m+1)
+    for i in range(m): pref[i+1] = pref[i]*vals[i] % p
+    inv_all = pow(pref[m], -1, p)
+    out = [0]*m
+    for i in range(m-1, -1, -1):
+        out[i] = pref[i]*inv_all % p
+        inv_all = inv_all*vals[i] % p
+    return out
+
 def gamma_nbar_multi(dom, k, a, p, f1_list, f2, want_lambda0=True):
     """Same objects as gamma_nbar_exact, but evaluates a LIST of f1 against a fixed f2,
     sharing the per-subset Lagrange matrix and b_T = interp(f2|T) (the dominant cost).
@@ -261,14 +274,17 @@ def gamma_nbar_multi(dom, k, a, p, f1_list, f2, want_lambda0=True):
             A = [ (aT[x]-F1[x]) % p for x in rng ]
             # ---- TOTAL agreement ----
             base_tot = k; gt = {}
+            nzB = []; nzA = []
             for x in rng:
                 if inT[x]: continue
                 Bx = B[x]
                 if Bx == 0:
                     if A[x] == 0: base_tot += 1
                 else:
-                    g = ((-A[x]) * pow(Bx, -1, p)) % p
-                    gt[g] = gt.get(g, 0) + 1
+                    nzB.append(Bx); nzA.append(A[x])
+            for Ax, Binv in zip(nzA, batch_inv(nzB, p)):
+                g = ((-Ax) * Binv) % p
+                gt[g] = gt.get(g, 0) + 1
             if base_tot >= a and b_nonzero: bt[fi] = True
             for g, cnt in gt.items():
                 if base_tot + cnt >= a:
@@ -282,14 +298,17 @@ def gamma_nbar_multi(dom, k, a, p, f1_list, f2, want_lambda0=True):
                         if want_lambda0: Pgs[fi][g].add(cv)
             # ---- SPORADIC agreement (off Z) ----
             base_sp = base_sp0; gs = {}
+            nzB = []; nzA = []
             for x in rng:
                 if not offZ_out[x]: continue
                 Bx = B[x]
                 if Bx == 0:
                     if A[x] == 0: base_sp += 1
                 else:
-                    g = ((-A[x]) * pow(Bx, -1, p)) % p
-                    gs[g] = gs.get(g, 0) + 1
+                    nzB.append(Bx); nzA.append(A[x])
+            for Ax, Binv in zip(nzA, batch_inv(nzB, p)):
+                g = ((-Ax) * Binv) % p
+                gs[g] = gs.get(g, 0) + 1
             if base_sp >= a and b_nonzero: bs[fi] = True
             for g, cnt in gs.items():
                 if base_sp + cnt >= a:
@@ -616,11 +635,11 @@ if __name__ == "__main__":
     #       Rate rho=k/n falls as n grows (labeled); this is the accessible growth probe
     #       (fixed-RATE ladders need C(n,rho*n) subsets = infeasible past n~16-32).
 
-    # LADDER B: k=4, w=2 -> a=6.  n in {16,32,64}. n=16 is rho=1/4 (deployed-ish rate).
-    RB = run_ladder([(16,4,6),(32,4,6),(64,4,6)], "k=4 w=2 (n=16:rho=1/4, 32:1/8, 64:1/16)")
-
-    # LADDER A: k=2, w=2 -> a=4.  n in {16,32,64}.  smallest dimension, deepest reach.
+    # LADDER A: k=2, w=2 -> a=4.  n in {16,32,64}.  smallest dimension, deepest reach (cheap).
     RA = run_ladder([(16,2,4),(32,2,4),(64,2,4)], "k=2 w=2 (rho=1/8,1/16,1/32)")
+
+    # LADDER B: k=4, w=2 -> a=6.  n in {16,32} (n=16 is rho=1/4, deployed-ish; n=64 k=4 too slow).
+    RB = run_ladder([(16,4,6),(32,4,6)], "k=4 w=2 (n=16:rho=1/4, 32:1/8)")
 
     # P-ROBUSTNESS: at fixed n=32,k=4,a=6 sweep p from gas-alive up through mean-dead, showing
     # the worst-case OPEN |Gamma| PLATEAU (the quenched in-phase value we report on the ladder).
