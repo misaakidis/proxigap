@@ -17,7 +17,7 @@ modulo the arithmetic self-averaging conjecture · `[OPEN]`.
 
 | # | result | unconditional? | Lean | the fence (what is NOT claimed) |
 |---|---|---|---|---|
-| **T1** | norm rigidity: each decimation step contributes a full `log p` | **[THM]**, audited | core `[LEAN 0]`, per-rung sharpening `[LEAN 1]` | not a prize *solution*; gives rigidity in the box, C1 still needed past the frozen strip |
+| **T1** | norm rigidity: each decimation step contributes a full `log p` | **[THM]**, audited *paper* proof | core `[LEAN 0]`; per-rung theorem is `proof_wanted` (statement-only, no proof — rests on paper) | not a prize *solution*; gives rigidity in the box, C1 still needed past the frozen strip |
 | **T2** | v=1 law: mod-`p²` separation at half the T1 threshold | **[THM/DERIV]** | — (paper-proof) | on the measured rung-1 exception locus; `w=2` degenerate corner excluded |
 | **T3** | delineation: missing `log n` = residue degree `f = ord_n(p)` | **[THM]** | Frobenius forcing verified `F_81` `[MEASURED]` | a *delineation*, not a prize attack; says nothing new about `f=1` directly |
 | **T4** | degree-stratified cluster ⇒ unconditional MCA past Johnson | **[THM] low-degree sector only** | bridge `[LEAN 0]`, carve-outs `[LEAN 0]` | high-degree sector `[GATED: C1]`, now reduced (2026-07-23) to `\|Γ\|≤poly` (# live challenges) — deg is a red herring; RS-locator + second-moment routes proved DEAD; = C1 |
@@ -54,8 +54,10 @@ over-counts; **[RETRACTED]**, see §6.) No other flagship result depends on an o
 - **Prize box.** In the box the margin is **81–84 bits** of spare `log₂ p` over threshold
   (`audit_norm_per_rung_PROMOTED.md` §4; the older ~119/137-bit figures are superseded — see
   `paper_v4_prep.md` §5 resolution 1). `[THM + MEASURED]`
-- **Lean.** `Proxigap/Rigidity.lean`, `Proxigap/PowerSumRigidity.lean` `[LEAN 0]`; the per-rung
-  sharpening `Proxigap/NormPerRung.lean` `[LEAN 1]` (one `sorry` in the descent assembly; paper-proved).
+- **Lean.** `Proxigap/Rigidity.lean`, `Proxigap/PowerSumRigidity.lean` `[LEAN 0]` (genuinely proved);
+  the per-rung theorem is recorded in `Proxigap/NormPerRung.lean` as **`proof_wanted`** (statement-only —
+  no `sorry`, no proof, nothing added to the environment). So T1's `[THM]` status rests on the **audited
+  paper proof**, not a Lean proof. (Correction 2026-07-23; see §7.)
 - **Fence.** T1 freezes the crystal *above the melting curve*. It is not a prize solution: the box
   needs the frozen strip to reach the deployed `(n,w)`, and past the strip C1 is required.
 
