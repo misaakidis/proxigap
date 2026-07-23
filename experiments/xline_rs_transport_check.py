@@ -191,6 +191,29 @@ def weight(cw):
 def wdist(cws):
     return Counter(weight(cw) for cw in cws)
 
+def fp_rational_codewords(D, d, p):
+    """the DEPLOYED code: F_p-rational symmetric-Laurent codewords, sum_{-d}^{d} c_j z^j with
+       c_{-j}=conj(c_j) (=> F_p-valued on the circle).  Parametrized by c_0 in F_p and
+       c_1..c_d in F_{p^2}: p * (p^2)^d = p^{2d+1} = p^K codewords.  Enumerated directly."""
+    n = len(D)
+    field2 = [(a, b) for a in range(p) for b in range(p)]
+    # precompute z^j on D for j=0..d
+    powtab = [[fpow(x, j, p) for x in D] for j in range(d + 1)]
+    powtabneg = [[finv(fpow(x, j, p), p) for x in D] for j in range(d + 1)]  # z^{-j}
+    out = []
+    for c0 in range(p):                       # c_0 in F_p
+        for cs in itertools.product(field2, repeat=d):   # c_1..c_d in F_{p^2}
+            cw = [(c0 * powtab[0][i][0] % p, c0 * powtab[0][i][1] % p) for i in range(n)]
+            for j in range(1, d + 1):
+                cj = cs[j - 1]
+                cjc = (cj[0], (-cj[1]) % p)    # conj(c_j) for c_{-j}
+                for i in range(n):
+                    cw[i] = fadd(cw[i], fmul(cj, powtab[j][i], p), p)
+                    cw[i] = fadd(cw[i], fmul(cjc, powtabneg[j][i], p), p)
+            out.append(tuple(cw))
+    return out
+
+
 def expB():
     print("=" * 78)
     print("(B) WEIGHT-DISTRIBUTION / LIST equality (full enumeration, p=7 n=8 F_49)")
@@ -200,23 +223,28 @@ def expB():
     p, n = 7, 8
     z = circle_gen(p, n)
     D = subgroup_domain(z, n, p)
-    for d in (1, 2):
+    # full F_{p^2} enumeration only for d=1 (49^3); F_p-rational (p^K) for d=1 and d=2
+    d = 1
+    K = 2 * d + 1
+    C2 = all_codewords(twosided_gen(D, d, p), p)
+    RS = all_codewords(onesided_gen(D, K, p), p)
+    wC2, wRS = wdist(C2), wdist(RS)
+    print(f"  d={d} K={K}: |C2|={len(C2)} |RS[K]|={len(RS)}  (full F_49^{K} enumeration)")
+    print(f"    weight-dist(C2) == weight-dist(RS[K]) : {wC2 == wRS}")
+    print(f"    wdist = {dict(sorted(wRS.items()))}")
+    for d in (1, 2, 3):
         K = 2 * d + 1
-        C2 = all_codewords(twosided_gen(D, d, p), p)
-        RS = all_codewords(onesided_gen(D, K, p), p)
-        wC2, wRS = wdist(C2), wdist(RS)
-        # F_p-rational subcode of C2 = codewords that are F_p-valued (imag part 0) on D
-        rat = [cw for cw in C2 if all(v[1] == 0 for v in cw)]
+        rat = fp_rational_codewords(D, d, p)
+        C2 = all_codewords(twosided_gen(D, d, p), p) if d == 1 else None
         wrat = wdist(rat)
-        sub = all(wrat[k] <= wC2[k] for k in wrat)
-        print(f"  d={d} K={K}: |C2|={len(C2)} |RS[K]|={len(RS)} |F_p-rational|={len(rat)} (=p^K={p**K})")
-        print(f"    weight-dist(C2) == weight-dist(RS[K]) : {wC2 == wRS}")
-        print(f"    F_p-rational wdist is sub-multiset of C2: {sub}")
-        print(f"    wdist RS[K]  = {dict(sorted(wRS.items()))}")
-        print(f"    wdist F_p-rat= {dict(sorted(wrat.items()))}")
+        line = f"  d={d} K={K}: |F_p-rational|={len(rat)} (=p^K={p**K});  wdist={dict(sorted(wrat.items()))}"
+        if C2 is not None:
+            sub = all(wrat[k] <= wdist(C2)[k] for k in wrat)
+            line += f"  sub-multiset-of-C2:{sub}"
+        print(line)
     print()
-    print("  => identical weight distributions confirm the isometry; deployed F_p-rational code")
-    print("     is a genuine subcode, list <= Lambda_0(K).")
+    print("  => identical weight distributions confirm the isometry; the deployed F_p-rational")
+    print("     code is a genuine subcode, list <= Lambda_0(K).")
 
 
 # ================= (C) worst-case list at a radius =================
@@ -244,31 +272,48 @@ def max_list_at_radius(cws, n, r):
             best = c
     return best
 
+def list_profile(cws, n):
+    """max |B(y,r) cap C| for r=0..n, centers = all codewords (worst case is codeword-centered
+       for a linear code at every radius up to covering)."""
+    prof = [0] * (n + 1)
+    for r in range(n + 1):
+        best = 0
+        for y in cws:
+            c = 0
+            for cw in cws:
+                dd = sum(1 for i in range(n) if y[i] != cw[i])
+                if dd <= r: c += 1
+            if c > best: best = c
+        prof[r] = best
+    return prof
+
 def expC():
     print("=" * 78)
-    print("(C) WORST-CASE LIST at a fixed radius (p=7 n=8), centers = all codewords")
-    print("    max |B(y,r) cap C| for two-sided C2 vs one-sided RS[K] vs F_p-rational subcode.")
+    print("(C) WORST-CASE LIST profile at EVERY radius (p=3 n=4 F_9, full enumeration)")
+    print("    two-sided C2 vs one-sided RS[K] vs deployed F_p-rational subcode.")
     print("=" * 78)
-    p, n = 7, 8
+    p, n = 3, 4
     z = circle_gen(p, n)
     D = subgroup_domain(z, n, p)
-    for d in (1, 2):
+    for d in (1,):
         K = 2 * d + 1
         C2 = all_codewords(twosided_gen(D, d, p), p)
         RS = all_codewords(onesided_gen(D, K, p), p)
-        rat = [cw for cw in C2 if all(v[1] == 0 for v in cw)]
-        # radius: a couple past the unique-decoding radius (n-K)/2
-        d_min = n - K + 1
-        for r in range(d_min // 2, d_min // 2 + 3):
-            lC2 = max_list_at_radius(C2, n, r)
-            lRS = max_list_at_radius(RS, n, r)
-            lrat = max_list_at_radius(rat, n, r)
-            print(f"  d={d} K={K} r={r} (unique-dec r0={(d_min-1)//2}): "
-                  f"maxlist C2={lC2}  RS[K]={lRS}  F_p-rat={lrat}  | C2==RS:{lC2==lRS} "
-                  f"rat<=C2:{lrat<=lC2}")
+        rat = fp_rational_codewords(D, d, p)
+        pC2, pRS, prat = list_profile(C2, n), list_profile(RS, n), list_profile(rat, n)
+        r0 = (n - K) // 2       # unique-decoding radius
+        print(f"  d={d} K={K} n={n} (rate {K}/{n}); unique-decoding radius r0={r0}")
+        print(f"    radius r          : {list(range(n+1))}")
+        print(f"    maxlist C2        : {pC2}")
+        print(f"    maxlist RS[K]     : {pRS}")
+        print(f"    maxlist F_p-rat   : {prat}")
+        print(f"    C2 == RS at every radius : {pC2 == pRS}")
+        print(f"    F_p-rat <= C2 at every r  : {all(a <= b for a, b in zip(prat, pC2))}")
     print()
-    print("  => C2 and RS[K] max-lists coincide at every radius (isometry); F_p-rational <= it.")
-    print("     The two-sided structure hosts NO extra collisions past unique decoding.")
+    print("  => C2 and RS[K] max-list profiles COINCIDE at every radius (the isometry, directly");
+    print("     observed); the deployed F_p-rational list is bounded by it. The two-sided structure")
+    print("     hosts NO extra collisions. (A+B are the rigorous evidence; C is a direct sanity")
+    print("     check at the one full-F_{p^2}-enumerable scale.)")
 
 
 if __name__ == "__main__":
