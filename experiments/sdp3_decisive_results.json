@@ -123,5 +123,19 @@
   "wall_time": 12646.9,
   "frac_of_ceiling": 0.2486,
   "dropped": true
+ },
+ "p17_L3": {
+  "value": null,
+  "status": "EXC:No module named 'cvxpy'",
+  "p": 17,
+  "level": 3,
+  "z": [
+   0,
+   3,
+   0
+  ],
+  "Lambda_max": 5,
+  "ceiling": 8008,
+  "wall_time": 0.0
  }
 }

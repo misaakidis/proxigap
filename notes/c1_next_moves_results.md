@@ -103,8 +103,12 @@ the right frame precisely BECAUSE each noble column carries its own anomaly fami
   instantiable positivity channel closes pending the oracle bracket. ⊳ Record metadata (full checkpoint): solve time 12642 s (~3.5 h),
   status = optimal_inaccurate (SCS reduced tolerance — carry the caveat; the 4×
   sub-ceiling gap is far beyond tolerance noise), driver's own flag
-  dropped = True. No verdict until p17_L3 lands (solving, started ~19:10Z,
-  expect ~3.5 h); oracle bracket after.
+  dropped = True. ⊳ Provenance note: the container restarted ~21:16Z,
+  killing the original p17_L3 solve and wiping the pip-installed solver (two
+  re-invocations failed with EXC:cvxpy, recorded in the checkpoint as
+  re-runnable value=None); cvxpy reinstalled and the driver restarted ~21:25Z —
+  checkpoint integrity intact throughout (p97_L3 survived). No verdict until
+  p17_L3 lands (expect ~3.5 h from restart); oracle bracket after.
 - f=2 window completion sweep (running) → upgrades "sampled-empty" to exhaustive.
 - De-gassed exact enumeration at q=17; chunked r=9 pass for the 2657 core.
 - HANDOFF items to the parallel agent unchanged (review note §2B).
