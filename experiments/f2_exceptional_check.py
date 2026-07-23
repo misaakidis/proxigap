@@ -222,9 +222,13 @@ def census_collisions(combos, HA, HB, p):
     eq = np.ones(nbf - 1, dtype=bool)
     for c in s:
         eq &= (c[1:] == c[:-1])
-    # group runs of eq==True
+    # group runs of eq==True.  PAIR_CAP bounds the pairs materialized (small fields
+    # gas-swamp); we still report the TRUE pair count and max fibre.
+    PAIR_CAP = 400_000
     pairs = []
     maxfib = 1
+    true_npairs = 0
+    capped = False
     i = 0
     while i < nbf - 1:
         if eq[i]:
@@ -232,20 +236,24 @@ def census_collisions(combos, HA, HB, p):
             while j < nbf - 1 and eq[j]:
                 j += 1
             grp = [int(order[t]) for t in range(i, j + 1)]   # colliding indices
-            maxfib = max(maxfib, len(grp))
+            g = len(grp)
+            maxfib = max(maxfib, g)
+            true_npairs += g * (g - 1) // 2
             grp.sort()
-            if len(grp) > 500:
-                # anchor-only pairing (avoid O(g^2)); event-dedup downstream captures types
-                for b_ in range(1, len(grp)):
-                    pairs.append((grp[0], grp[b_]))
-            else:
-                for a_ in range(len(grp)):
-                    for b_ in range(a_ + 1, len(grp)):
-                        pairs.append((grp[a_], grp[b_]))
+            if not capped:
+                if g > 200:
+                    for b_ in range(1, g):            # anchor-only (O(g))
+                        pairs.append((grp[0], grp[b_]))
+                else:
+                    for a_ in range(g):
+                        for b_ in range(a_ + 1, g):
+                            pairs.append((grp[a_], grp[b_]))
+                if len(pairs) > PAIR_CAP:
+                    capped = True
             i = j + 1
         else:
             i += 1
-    return pairs, len(pairs), maxfib
+    return pairs, true_npairs, maxfib, capped
 
 # ------------------------------------------------------------------ resultant Res(Phi_32, f_D)
 def bareiss_det(M):
@@ -318,8 +326,9 @@ def analyze(combos, p, f, tag, out):
         HA, HB = roots_f1(p)
     else:
         HA, HB = roots_f2(p)
-    pairs, npairs, maxfib = census_collisions(combos, HA, HB, p)
+    pairs, npairs, maxfib, capped = census_collisions(combos, HA, HB, p)
     # dilation-dedup the colliding f_D into events; classify resultants
+    EVENT_CAP = 20000
     events = {}
     for (i, j) in pairs:
         A = tuple(int(x) for x in combos[i]); Bs = tuple(int(x) for x in combos[j])
@@ -327,6 +336,9 @@ def analyze(combos, p, f, tag, out):
         cf = canon_fD(fD)
         if cf not in events:
             events[cf] = fD
+            if len(events) >= EVENT_CAP:
+                capped = True
+                break
     cls_ctr = Counter()
     vp_ctr = Counter()
     mono_examples = []
@@ -341,14 +353,15 @@ def analyze(combos, p, f, tag, out):
     n_events = len(events)
     conspiracies = cls_ctr.get("monoprime", 0)
     secs = time.time() - t0
-    line = (f"[{tag}] p={p} f={f}  pairs={npairs} events={n_events} maxfib={maxfib} "
+    cap_s = " CAPPED(gas-sampled)" if capped else ""
+    line = (f"[{tag}] p={p} f={f}  pairs={npairs} events={n_events}{cap_s} maxfib={maxfib} "
             f"| classes={dict(cls_ctr)} monoprime_vp={dict(sorted(vp_ctr.items()))} "
             f"| CONSPIRACIES(monoprime@p)={conspiracies}")
     if mono_examples:
         line += "  ex=" + ";".join(f"v{vp}:N={Nval}(k={k})" for vp, Nval, k in mono_examples)
     line += f"  [{secs:.1f}s]"
     print(line, flush=True); out.write(line + "\n"); out.flush()
-    return dict(p=p, f=f, npairs=npairs, events=n_events, maxfib=maxfib,
+    return dict(p=p, f=f, npairs=npairs, events=n_events, maxfib=maxfib, capped=capped,
                 classes=dict(cls_ctr), monoprime_vp=dict(vp_ctr),
                 conspiracies=conspiracies, mono_examples=mono_examples)
 

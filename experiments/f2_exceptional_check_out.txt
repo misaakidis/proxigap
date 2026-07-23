@@ -21,13 +21,85 @@ CEILING-CONFINEMENT (archimedean |N| <= (2k)^(n/4) = 2^32, k=8):
 ------------------------------------------------------------------------------
 PART 3  f=1 VALIDATION (reproduce census family; expect monoprime v_p=2 => p^2):
 ------------------------------------------------------------------------------
-[f1-valid] p=1217 f=1  pairs=32 events=2 maxfib=2 | classes={'monoprime': 2} monoprime_vp={2: 2} | CONSPIRACIES(monoprime@p)=2  ex=v2:N=12133081088(k=8);v2:N=12133081088(k=8)  [18.8s]
-[f1-valid] p=1249 f=1  pairs=608 events=4 maxfib=2 | classes={'monoprime': 4} monoprime_vp={2: 4} | CONSPIRACIES(monoprime@p)=4  ex=v2:N=49920032(k=7);v2:N=12779528192(k=8);v2:N=49920032(k=7);v2:N=12779528192(k=8)  [19.2s]
-[f1-valid] p=2113 f=1  pairs=32 events=2 maxfib=2 | classes={'monoprime': 2} monoprime_vp={2: 2} | CONSPIRACIES(monoprime@p)=2  ex=v2:N=285745216(k=8);v2:N=285745216(k=8)  [19.1s]
-[f1-valid] p=2273 f=1  pairs=32 events=2 maxfib=2 | classes={'monoprime': 2} monoprime_vp={2: 2} | CONSPIRACIES(monoprime@p)=2  ex=v2:N=165328928(k=8);v2:N=165328928(k=8)  [21.5s]
+[f1-valid] p=1217 f=1  pairs=32 events=2 maxfib=2 | classes={'monoprime': 2} monoprime_vp={2: 2} | CONSPIRACIES(monoprime@p)=2  ex=v2:N=12133081088(k=8);v2:N=12133081088(k=8)  [23.2s]
+[f1-valid] p=1249 f=1  pairs=608 events=4 maxfib=2 | classes={'monoprime': 4} monoprime_vp={2: 4} | CONSPIRACIES(monoprime@p)=4  ex=v2:N=49920032(k=7);v2:N=12779528192(k=8);v2:N=49920032(k=7);v2:N=12779528192(k=8)  [23.6s]
+[f1-valid] p=2113 f=1  pairs=32 events=2 maxfib=2 | classes={'monoprime': 2} monoprime_vp={2: 2} | CONSPIRACIES(monoprime@p)=2  ex=v2:N=285745216(k=8);v2:N=285745216(k=8)  [22.9s]
+[f1-valid] p=2273 f=1  pairs=32 events=2 maxfib=2 | classes={'monoprime': 2} monoprime_vp={2: 2} | CONSPIRACIES(monoprime@p)=2  ex=v2:N=165328928(k=8);v2:N=165328928(k=8)  [22.3s]
 
 ------------------------------------------------------------------------------
 PART 4  f=2 EXHAUSTIVE census in F_{q^2}, q in {15,17,31} mod 32, q<=260
         (the ceiling-permitted window; a genuine f=2 exceptional => monoprime v_q=4):
 ------------------------------------------------------------------------------
   f=2 primes in window: [17, 31, 47, 79, 113, 127, 191, 223, 239, 241]
+[f2-exh] p=17 f=2  pairs=2207664 events=11622 CAPPED(gas-sampled) maxfib=12 | classes={'char0': 231, 'monoprime': 3252, 'composite_shared': 8139} monoprime_vp={4: 2894, 6: 356, 8: 2} | CONSPIRACIES(monoprime@p)=3252  ex=v4:N=334084(k=6);v4:N=334084(k=5);v4:N=334084(k=7);v4:N=334084(k=5)  [70.4s]
+[f2-exh] p=31 f=2  pairs=64 events=4 maxfib=2 | classes={'monoprime': 4} monoprime_vp={4: 4} | CONSPIRACIES(monoprime@p)=4  ex=v4:N=118210688(k=8);v4:N=118210688(k=8);v4:N=29552672(k=8);v4:N=29552672(k=8)  [35.1s]
+[f2-exh] p=47 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [27.4s]
+[f2-exh] p=79 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.2s]
+[f2-exh] p=113 f=2  pairs=96 events=10 maxfib=2 | classes={'char0': 8, 'monoprime': 2} monoprime_vp={4: 2} | CONSPIRACIES(monoprime@p)=2  ex=v4:N=652189444(k=8);v4:N=652189444(k=8)  [25.6s]
+[f2-exh] p=127 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [28.3s]
+[f2-exh] p=191 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.1s]
+[f2-exh] p=223 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [23.7s]
+[f2-exh] p=239 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [22.0s]
+[f2-exh] p=241 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [22.0s]
+
+------------------------------------------------------------------------------
+PART 5  f=2 BEYOND-CEILING sample up to ~3000 (expected empty by the ceiling):
+------------------------------------------------------------------------------
+  sample: [271, 401, 479, 751, 977, 1087, 1231, 1361, 1487, 1583, 1823, 1999, 2143, 2287, 2417, 2609]
+[f2-far] p=271 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [32.1s]
+[f2-far] p=401 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [25.5s]
+[f2-far] p=479 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [28.6s]
+[f2-far] p=751 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [25.6s]
+[f2-far] p=977 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.1s]
+[f2-far] p=1087 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [27.1s]
+[f2-far] p=1231 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [22.5s]
+[f2-far] p=1361 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [21.7s]
+[f2-far] p=1487 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [22.0s]
+[f2-far] p=1583 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [22.4s]
+[f2-far] p=1823 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [22.9s]
+[f2-far] p=1999 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [21.9s]
+[f2-far] p=2143 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [23.1s]
+[f2-far] p=2287 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [21.9s]
+[f2-far] p=2417 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [20.8s]
+[f2-far] p=2609 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [20.6s]
+
+==============================================================================
+VERDICT
+==============================================================================
+f>=2 EXCEPTIONALS FOUND -- support is NOT confined to the noble f=1 column;
+the p==1 mod 32 confinement was a CENSUS ARTIFACT.  Primes:
+  q=17 (f=2): 3252 conspiracy events, monoprime v_q={4: 2894, 6: 356, 8: 2}, examples=[(4, 334084, 6), (4, 334084, 5), (4, 334084, 7), (4, 334084, 5)]
+  q=31 (f=2): 4 conspiracy events, monoprime v_q={4: 4}, examples=[(4, 118210688, 8), (4, 118210688, 8), (4, 29552672, 8), (4, 29552672, 8)]
+  q=113 (f=2): 2 conspiracy events, monoprime v_q={4: 2}, examples=[(4, 652189444, 8), (4, 652189444, 8)]
+
+Per-prime f=2 event distribution (p, f, collisions, events, classes, conspiracies):
+  q=   17  pairs=2207664 events=11622 classes={'char0': 231, 'monoprime': 3252, 'composite_shared': 8139} conspiracies=3252
+  q=   31  pairs=    64 events=    4 classes={'monoprime': 4} conspiracies=4
+  q=   47  pairs=     0 events=    0 classes={} conspiracies=0
+  q=   79  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  113  pairs=    96 events=   10 classes={'char0': 8, 'monoprime': 2} conspiracies=2
+  q=  127  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  191  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  223  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  239  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  241  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  271  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  401  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  479  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  751  pairs=     0 events=    0 classes={} conspiracies=0
+  q=  977  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 1087  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 1231  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 1361  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 1487  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 1583  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 1823  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 1999  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 2143  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 2287  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 2417  pairs=     0 events=    0 classes={} conspiracies=0
+  q= 2609  pairs=     0 events=    0 classes={} conspiracies=0
+
+READING A vs B note: the p-agnostic literal-q^2 test (Reading A) is ill-posed at
+f=2 (a bare q^2 = partial non-collision resonance).  The correct notion (Reading B,
+extension-field collision) carries signature q^4; see per-prime monoprime_vp above.

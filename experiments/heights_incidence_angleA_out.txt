@@ -1,0 +1,176 @@
+heights_incidence_angleA.py  --  Angle A first step + avg_over_p_gcd reconciliation
+date 2026-07-23 ; n in {16,32}, w=4 ; all rows [MEASURED]/[EXACT]
+
+==============================================================================
+PART 1.  Exact resultant machinery validated against sympy
+==============================================================================
+  120 random configs (n=16,32): resultant_exact == sympy.resultant : PASS
+  R(S) = Res(Phi_n, f_D) computed as exact negacyclic det (int Bareiss).
+
+==============================================================================
+PART 2.  n=32, w=4 family reproduced; R(S) monoprime signature verified EXACTLY
+==============================================================================
+  disjoint r-subset PTE cores (each padded to the census's m=8 by any of the
+  n - 2r free positions -> census 'events').  R(S) via our exact det, independent
+  of both the census power-sum path AND sympy.
+
+  --- FAMILY primes ---
+    p= 1217 r=8 k~8 events=3 pairs=38  classes={'char0': 2, 'monoprime_saturated': 1}
+            [char0] e.g. R = 
+            [monoprime_saturated] e.g. R = 2^13 * 1217^2     (census: 2^13 * 1217^2)
+    p= 1249 r=7 k~7 events=1 pairs=32  classes={'monoprime_saturated': 1}
+            [monoprime_saturated] e.g. R = 2^5 * 1249^2     (census: 2^5 * 1249^2  (k=7))
+    p= 1249 r=8 k~8 events=3 pairs=38  classes={'char0': 2, 'monoprime_saturated': 1}
+            [char0] e.g. R = 
+            [monoprime_saturated] e.g. R = 2^13 * 1249^2     (census: 2^5 * 1249^2  (k=7))
+    p= 2113 r=8 k~8 events=3 pairs=38  classes={'char0': 2, 'monoprime_saturated': 1}
+            [char0] e.g. R = 
+            [monoprime_saturated] e.g. R = 2^6 * 2113^2     (census: 2^6 * 2113^2)
+    p= 2273 r=8 k~8 events=3 pairs=38  classes={'char0': 2, 'monoprime_saturated': 1}
+            [char0] e.g. R = 
+            [monoprime_saturated] e.g. R = 2^5 * 2273^2     (census: 2^5 * 2273^2)
+
+  --- CONTROL primes ---
+    p=  193 r=7 k~7 events=23 pairs=688  classes={'monoprime_saturated': 8, 'composite_shared': 12, 'monoprime': 3}
+            [monoprime_saturated] e.g. R = 2^16 * 193^2
+            [composite_shared] e.g. R = 2^5 * 97^1 * 193^2
+            [monoprime] e.g. R = 2^2 * 193^3
+    p=  193 r=8 k~8 events=40 pairs=2278 (truncated)  classes={'char0': 3, 'monoprime_saturated': 12, 'composite_shared': 23, 'monoprime': 2}
+            [char0] e.g. R = 
+            [monoprime_saturated] e.g. R = 2^18 * 193^2
+            [composite_shared] e.g. R = 2^2 * 193^2 * 353^1
+            [monoprime] e.g. R = 2^1 * 193^3
+    p=  353 r=7 k~7 events=1 pairs=32  classes={'monoprime_saturated': 1}
+            [monoprime_saturated] e.g. R = 2^5 * 353^2
+    p=  353 r=8 k~8 events=13 pairs=342  classes={'char0': 3, 'composite_shared': 7, 'monoprime_saturated': 3}
+            [char0] e.g. R = 
+            [composite_shared] e.g. R = 2^5 * 97^1 * 353^2
+            [monoprime_saturated] e.g. R = 2^7 * 353^2
+
+==============================================================================
+PART 3.  THE DECISIVE DELIVERABLE -- the phi(n) relaxation, measured
+==============================================================================
+  phi(32) = 16.  avg_over_p_gcd measured ratio = 8 = phi(16) on the
+  w=2 two-form object (CIRCULAR there).  Here: config = difference WORD f_D.
+
+  (3a) Galois-invariance of the resultant: R(sigma_t . f_D) = R(f_D) for all t?
+       p=1249: R = 49920032 = {2: 5, 1249: 2};  R(sigma_t f_D)==R for all 16 units: True
+       => every Galois twist is a DISTINCT word with the IDENTICAL integer R,
+          hence satisfies the norm floor v_p(R) >= ceil(w/2) at the SAME p.
+
+  (3b) per-CORE Galois orbit of each genuine (non-char0) monoprime family core.
+       For one PTE core f_D colliding at the standard window {1..w} mod p:
+         norm-relaxed count B = #{orbit twists with v_p(R) >= ceil(w/2)}
+         fixed-embedding count W = #{orbit twists still colliding at std window}
+       ratio B/W is the analogue of avg_over_p_gcd's phi(n) loss.  (char0 cores
+       excluded: R=0 collides at EVERY window, an artefact that dilutes the ratio.)
+
+    p= 1217 core#0 k=8 v_p=2: distinct twists=16  B(v_p>=floor)=16  W(std-window)=1  ->  B/W = 16.0
+    p= 1249 core#0 k=7 v_p=2: distinct twists=16  B(v_p>=floor)=16  W(std-window)=1  ->  B/W = 16.0
+    p= 1249 core#1 k=8 v_p=2: distinct twists=16  B(v_p>=floor)=16  W(std-window)=1  ->  B/W = 16.0
+    p= 2113 core#0 k=8 v_p=2: distinct twists=16  B(v_p>=floor)=16  W(std-window)=1  ->  B/W = 16.0
+    p= 2273 core#0 k=8 v_p=2: distinct twists=16  B(v_p>=floor)=16  W(std-window)=1  ->  B/W = 16.0
+
+    AGGREGATE over family cores:  B=80  W=5  ->  B/W = 16.0   (phi(32)=16;  avg_over_p_gcd: 8=phi(16))
+
+  READING: each core's Galois orbit is phi(n) distinct words, ALL sharing the
+  identical integer R (=> all satisfy the norm floor at p), but exactly ONE
+  collides at the standard window.  So the norm-relaxed criterion over-counts the
+  fixed-embedding exceptional set by ~phi(n) -- the SAME loss as avg_over_p_gcd.
+  Whether this is FATAL is decided in Part 4b / the writeup (it is NOT: the RHS
+  Sum_S omega(R(S)) has an independent finite ceiling |R(S)|<=(2k)^{n/4}).
+
+==============================================================================
+PART 4a.  n=16, w=4 FULLY-ENUMERABLE lab: incidence table + height mass
+==============================================================================
+  config space = disjoint block-free pairs, |A|=|B| in {2,3,4}: 535990 configs
+  R(S)=0 (char-0 / Phi_16 | f_D) configs: 238
+  T(16,4) = Sum_S log|R(S)| = 3367695.7   (mean log|R| = 6.286)
+  height mass Sum v_p log p by band:  p<100: 1965346.9 (58.4%)   p>=n^2/2=128: 1227473.3 (36.45%)
+  largest primes dividing any R(S): [9601, 10337, 10369, 14321, 15569, 15761]
+  INCIDENCE (split p=1 mod 16 with v_p(R)>=ceil(w/2)=2):
+      p=17: #configs with v_p(R)>=2 = 53184
+      p=97: #configs with v_p(R)>=2 = 192
+      p=113: #configs with v_p(R)>=2 = 256
+
+==============================================================================
+PART 4b.  n=32, w=4 SAMPLED height/tail (config space ~2^n, cannot enumerate)
+==============================================================================
+  sampled 12000 random pairs of INDEPENDENT block-free m=8 sets (3s); k=|supp f_D|/2 varies, hist(k)~{1:1, 2:6, 3:134, 4:829, 5:2717, 6:4279, 7:3244, 8:790}
+  block-free m=8 subset count N_bf = 10,518,296
+  config-space size ~ C(N_bf,2) = 5.532e+13  (~2^45.7)
+  mean log|R(S)| = 15.611  (|R|<=(2k)^{n/4}=(32)^8 -> log<= 27.7)
+  EXTRAPOLATED T(32,4) ~ C(N_bf,2) * mean log|R| = 8.636e+14 (~2^49.6)
+  mean odd-omega(R) = 1.48   (avg_over_p_gcd: gcd small-prime; here R is a full norm)
+  height mass by prime band (sample):
+      p<10    :  16813.8  (  9.0%)
+      10-100  :  12606.5  (  6.7%)
+      100-nn  :  24619.3  ( 13.1%)
+      >=nn    : 133298.4  ( 71.2%)
+  small-prime (p<100) mass fraction = 15.7% ; large (p>=n^2) mass fraction = 71.2%
+  configs with a prime factor in the ACCIDENT window [n^2/2,2n^2]=[512,2048]: 2181/12000 = 18.18%
+  max prime over sample: 10597021217
+  ==> resultant is LARGE-prime dominated (contrast avg_over_p_gcd's gcd: small-prime dominated)
+
+==============================================================================
+PART 5.  HONEST WRITE-UP AND VERDICT
+==============================================================================
+
+CAP (restated, binding).  The Angle-A sieve delivers DENSITY-0 EXISTENCE ONLY:
+  Sum_p Gamma(p) <= Sum_S omega(R(S)) <= T(n,w)/log P_min < infinity  => at fixed n only
+  finitely many primes host a block-free collision (exceptional primes have density 0).
+  It gives NO classification and NO certificate for the deployed prime.  The config space
+  is HUGE: at n=32 the "config = pair of block-free m=8 subsets" space has size
+  ~C(N_bf,2) ~ 2^46, and the total height is T(32,4) ~ 8.6e+14
+  ~ 2^50  (>> 2^n=2^32).  A finite T of this size PERMITS up to exp(n)
+  exceptional primes at fixed n, so the bound is SILENT at the deployed ~2^200 prime, where
+  a stronger banked fixed-word [THM] already exists (C1 map B.3).  Small n licenses nothing
+  asymptotic.
+
+DOES ANGLE A EVADE THE TWO DEATHS OF avg_over_p_gcd?  -- MEASURED: death#1 defanged,
+death#2 does NOT recur; the cap is the config-space size, not either death.
+
+  DEATH #1 -- the phi(n) relaxation: PRESENT but DEFANGED (not circular).
+  * It IS present.  The config space (difference words f_D = subset PAIRS) is Galois-stable:
+    sigma_t.(M,M')=(tM,tM') is another block-free config with the IDENTICAL integer R
+    (resultant Galois-invariant, part 3a, verified for all 16 units).  Each genuine PTE core
+    has a phi(n)-orbit of distinct words, ALL sharing R hence ALL meeting the norm floor
+    v_p(R)>=ceil(w/2), but exactly ONE colliding at the standard window.  Measured per-core
+    B/W = phi(32) = 16 (part 3b) -- the exact mirror of avg_over_p_gcd's 8 = phi(16).
+  * But it is NOT circular.  There the bound was Sum_p excess <= Sum_zeta omega(gcd) =
+    phi(n)*Sum_p excess with NO independent handle on the RHS -> trivially true, vacuous.
+    Here the RHS Sum_S omega(R(S)) is bounded ABOVE, independently of any excess, by the
+    archimedean ceiling: R(S) is a FIXED nonzero integer (char-0 non-collision / Thm L:
+    for n>N_0 char-0 excess=0, so Phi_n does not divide f_D => R(S)!=0) with
+    |R(S)| <= (2k)^{n/4} (measured |R| well under the ceiling, part 4b).  The phi(n) is
+    absorbed into the constant T, not multiplied against the unknown.  So
+    Sum_p Gamma(p) <= T/log P_min is a genuine finite bound.  The relaxation that was FATAL
+    for the average-over-p bound is merely LOSSY here.
+
+  DEATH #2 -- small-prime domination: does NOT recur for the resultant.
+  * In avg_over_p_gcd the controlled quantity was Sum_zeta log GCD(N1,N2) -- the SHARED part
+    of two norms -- which is small-prime dominated (log gcd ~ 2, a few small primes), so the
+    accident-scale (large p ~ n^2) mass is a vanishing tail: needed n^4, measured ~1.6 n^6.
+  * Angle A's object is a SINGLE full norm R(S)=Res(Phi_n,f_D), NOT a gcd.  A generic
+    cyclotomic-integer norm carries a genuine LARGE prime factor, so the height mass moves
+    the OTHER way as n grows:  Sum v_p log p carried by p<100 falls from
+    58% at n=16 (exact, |R| tiny <=16^4) to 16% at n=32 (sampled);
+    at n=32 fully 71% of the mass sits at p>=n^2, and 18% of configs
+    carry a prime factor in the accident window [n^2/2, 2n^2].  So the resultant is
+    increasingly LARGE-prime dominated -- the accident scale is where the mass IS, not a
+    starved tail.  Death #2 is EVADED (it was specific to the gcd of two forms).
+
+VERDICT.  Angle A SURVIVES first contact with the data.  It does NOT die avg_over_p_gcd's
+death: (i) the phi(n) relaxation is present but defanged by the independent archimedean
+ceiling on the fixed integer R(S); (ii) the small-prime swamp does not even recur -- the
+single resultant is large-prime dominated, the opposite of the gcd.  What Angle A delivers
+is exactly, and only, the density-0 EXISTENCE statement its own cap allows: a finite
+Sum_p Gamma(p), i.e. exceptional primes of density 0 / a bounded-p family per column
+(consistent with the measured extinction past 2273 at m=8).  The binding limiter is NOT
+either death but the SIZE of the config space: T ~ 2^50 at n=32 permits exp(n) exceptional
+primes and is silent at the deployed ~2^200 prime, where the banked fixed-word [THM] is
+strictly stronger.  Clean result, reported plainly: Angle A is a legitimate density-0
+EXISTENCE lemma that survives the reconciliation, but it is NOT a route to the missing
+factor log n and NOT a deployed-prime certificate.
+
+[done]

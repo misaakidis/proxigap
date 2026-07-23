@@ -284,63 +284,60 @@ def part3_circularity(fam_configs):
     print("       => every Galois twist is a DISTINCT word with the IDENTICAL integer R,")
     print("          hence satisfies the norm floor v_p(R) >= ceil(w/2) at the SAME p.")
     print()
-    print("  (3b) fixed-embedding count W(p) vs norm-relaxed count B(p), via the Galois orbit")
-    print("       W(p) = #{dilation-events colliding at the STANDARD window {1..w} mod p}")
-    print("       B(p) = #{dilation-events with v_p(R) >= ceil(w/2)}  (norm-relaxed)")
-    print("       measured as |Galois-closure(W)| : every twist has v_p(R)=floor, and we")
-    print("       check how many twists still collide at the standard window.")
+    print("  (3b) per-CORE Galois orbit of each genuine (non-char0) monoprime family core.")
+    print("       For one PTE core f_D colliding at the standard window {1..w} mod p:")
+    print("         norm-relaxed count B = #{orbit twists with v_p(R) >= ceil(w/2)}")
+    print("         fixed-embedding count W = #{orbit twists still colliding at std window}")
+    print("       ratio B/W is the analogue of avg_over_p_gcd's phi(n) loss.  (char0 cores")
+    print("       excluded: R=0 collides at EVERY window, an artefact that dilutes the ratio.)")
     print()
+    agg_B = 0; agg_W = 0
     for p in FAMILY:
         if p not in fam_configs:
             continue
         h = g_of_order_n(p, n)
-        # W = events at standard window (from part 2, all r that produced events)
-        W_events = set()
-        base_words = []
-        for (fD, Nv, cls, vp, r) in fam_configs[p]:
-            key = dilation_canon(tuple(e for e, c in fD.items() if c > 0),
-                                 tuple(e for e, c in fD.items() if c < 0), n)
-            W_events.add(key)
-            base_words.append(fD)
-        # Galois closure of the words, count distinct dilation-events, and per-twist:
-        #   collide_std = does sigma_t . f_D vanish on the standard window g^1..g^w?
         Hs = [pow(int(h), e, p) for e in range(n)]
         def collides_std(fD):
-            # f_D(g^j) = sum_e c_e g^{e j} = sum_e c_e Hs[(e*j) mod n], j=1..w
             for j in range(1, w + 1):
-                val = sum(c * Hs[(e * j) % n] for e, c in fD.items()) % p
-                if val != 0:
+                if sum(c * Hs[(e * j) % n] for e, c in fD.items()) % p != 0:
                     return False
             return True
-        closure_events = set(); n_std = 0; n_floor = 0
-        vp_seen = set()
-        for fD in base_words:
+        # one representative genuine monoprime core per (prime, r) core-shape, deduped
+        cores = {}
+        for (fD, Nv, cls, vp, r) in fam_configs[p]:
+            if Nv == 0 or not cls.startswith("mono"):
+                continue
+            A = tuple(sorted(e for e, c in fD.items() if c > 0))
+            B = tuple(sorted(e for e, c in fD.items() if c < 0))
+            cores[dilation_canon(A, B, n)] = (fD, vp)
+        for ci, (fD, vp) in enumerate(cores.values()):
+            orbit = set(); B_floor = 0; W_std = 0
             for t in units:
                 fDt = {(e * t) % n: c for e, c in fD.items()}
                 A = tuple(sorted(e for e, c in fDt.items() if c > 0))
-                B = tuple(sorted(e for e, c in fDt.items() if c < 0))
-                ce = dilation_canon(A, B, n)
-                if ce in closure_events:
+                Bn = tuple(sorted(e for e, c in fDt.items() if c < 0))
+                ce = dilation_canon(A, Bn, n)
+                if ce in orbit:
                     continue
-                closure_events.add(ce)
-                Rt = resultant_exact(dict(fDt), n)
-                _, vpt, _ = classify_R(Rt, p, w)
-                vp_seen.add(vpt)
+                orbit.add(ce)
+                _, vpt, _ = classify_R(resultant_exact(dict(fDt), n), p, w)
                 if vpt is not None and vpt >= floor:
-                    n_floor += 1
+                    B_floor += 1
                 if collides_std(fDt):
-                    n_std += 1
-        Wn = len(W_events)
-        ratio = n_floor / max(1, n_std)
-        print(f"    p={p:5d}: W (std-window events) = {Wn} ;  Galois-closure events = "
-              f"{len(closure_events)} ;  of those v_p(R)>=floor: {n_floor} ; "
-              f"still collide std-window: {n_std}")
-        print(f"            ==> B(p)/W(p) ratio (norm-relaxed / fixed-embedding) = "
-              f"{n_floor}/{n_std} = {ratio:.2f}   (phi(n)={len(units)})")
+                    W_std += 1
+            agg_B += B_floor; agg_W += W_std
+            print(f"    p={p:5d} core#{ci} k={len(fD)//2} v_p={vp}: distinct twists={len(orbit)}"
+                  f"  B(v_p>=floor)={B_floor}  W(std-window)={W_std}"
+                  f"  ->  B/W = {B_floor/max(1,W_std):.1f}")
+    print(f"\n    AGGREGATE over family cores:  B={agg_B}  W={agg_W}  ->  B/W = "
+          f"{agg_B/max(1,agg_W):.1f}   (phi(32)={len(units)};  avg_over_p_gcd: 8=phi(16))")
     print()
-    print("  INTERPRETATION (see writeup at end): the phi(n) blow-up DOES appear (config")
-    print("  space is Galois-stable, exactly as mu_n^6 was), BUT it is NOT circular here")
-    print("  because Sum_S omega(R(S)) has an INDEPENDENT finite ceiling |R(S)|<=(2k)^{n/4}.")
+    print("  READING: each core's Galois orbit is phi(n) distinct words, ALL sharing the")
+    print("  identical integer R (=> all satisfy the norm floor at p), but exactly ONE")
+    print("  collides at the standard window.  So the norm-relaxed criterion over-counts the")
+    print("  fixed-embedding exceptional set by ~phi(n) -- the SAME loss as avg_over_p_gcd.")
+    print("  Whether this is FATAL is decided in Part 4b / the writeup (it is NOT: the RHS")
+    print("  Sum_S omega(R(S)) has an independent finite ceiling |R(S)|<=(2k)^{n/4}).")
     print()
 
 # ================================================================ PART 4a: n=16 full lab
@@ -431,22 +428,27 @@ def part4_n32_sample(K=12000):
                 return False
         return True
     rng = random.Random(11)
-    logR = []; omegas = []; mass_by_band = Counter(); maxprimes = []
+    logR = []; omegas = []; mass_by_band = Counter(); maxprimes = []; khist = Counter()
     acc_lo, acc_hi = n * n // 2, 2 * n * n
     n_accident = 0
     nbf_total = math.comb(32, 8) - 4          # block-free m=8 subset count (census N_bf)
-    # config space size for the config = unordered pair of block-free m=8 subsets
+    # config space size for the config = unordered pair of distinct block-free m=8 subsets
     Nconfig = nbf_total * (nbf_total - 1) // 2
+    def rand_bf8():
+        while True:
+            S = tuple(sorted(rng.sample(range(n), 8)))
+            if block_free8(S):
+                return S
     t0 = time.time()
     done = 0
     while done < K:
-        exps = list(range(n)); rng.shuffle(exps)
-        A = tuple(sorted(exps[:8])); B = tuple(sorted(exps[8:16]))
-        if not (block_free8(A) and block_free8(B)):
-            continue
+        A = rand_bf8(); B = rand_bf8()           # two INDEPENDENT block-free m=8 sets
+        if A == B:
+            continue                              # k varies naturally (overlap allowed)
         fD = fD_of(A, B)
         Nv = resultant_exact(dict(fD), n)
         done += 1
+        khist[len(fD) // 2] += 1
         if Nv == 0:
             continue
         aN = abs(Nv); logR.append(math.log(aN))
@@ -462,8 +464,9 @@ def part4_n32_sample(K=12000):
     secs = time.time() - t0
     meanlog = sum(logR) / len(logR)
     total_mass = sum(mass_by_band.values())
-    print(f"  sampled {K} random block-free m=8 config pairs ({secs:.0f}s); "
-          f"disjoint pairs, k=|A Delta B|=16")
+    kmed = sorted(khist.items())
+    print(f"  sampled {K} random pairs of INDEPENDENT block-free m=8 sets ({secs:.0f}s); "
+          f"k=|supp f_D|/2 varies, hist(k)~{{{', '.join(f'{kk}:{vv}' for kk,vv in kmed)}}}")
     print(f"  block-free m=8 subset count N_bf = {nbf_total:,}")
     print(f"  config-space size ~ C(N_bf,2) = {Nconfig:.3e}  (~2^{math.log2(Nconfig):.1f})")
     print(f"  mean log|R(S)| = {meanlog:.3f}  (|R|<=(2k)^{{n/4}}=(32)^8 -> log<= "
@@ -477,13 +480,17 @@ def part4_n32_sample(K=12000):
         v = mass_by_band.get(band, 0.0)
         print(f"      {band:8s}: {v:8.1f}  ({100*v/total_mass:5.1f}%)")
     smallf = (mass_by_band.get('p<10', 0) + mass_by_band.get('10-100', 0)) / total_mass
-    print(f"  small-prime (p<100) mass fraction = {100*smallf:.1f}%")
+    largef = mass_by_band.get('>=nn', 0) / total_mass
+    print(f"  small-prime (p<100) mass fraction = {100*smallf:.1f}% ; "
+          f"large (p>=n^2) mass fraction = {100*largef:.1f}%")
     print(f"  configs with a prime factor in the ACCIDENT window [n^2/2,2n^2]="
           f"[{acc_lo},{acc_hi}]: {n_accident}/{K} = {100*n_accident/K:.2f}%")
     print(f"  max prime over sample: {max(maxprimes)}")
+    print(f"  ==> resultant is LARGE-prime dominated (contrast avg_over_p_gcd's gcd: "
+          f"small-prime dominated)")
     print()
-    return dict(meanlog=meanlog, small_frac=smallf, T_extrap=Nconfig * meanlog,
-                acc_frac=n_accident / K)
+    return dict(meanlog=meanlog, small_frac=smallf, large_frac=largef,
+                T_extrap=Nconfig * meanlog, acc_frac=n_accident / K)
 
 # ================================================================ writeup
 def writeup(n16, n32):
@@ -494,55 +501,59 @@ def writeup(n16, n32):
 CAP (restated, binding).  The Angle-A sieve delivers DENSITY-0 EXISTENCE ONLY:
   Sum_p Gamma(p) <= Sum_S omega(R(S)) <= T(n,w)/log P_min < infinity  => at fixed n only
   finitely many primes host a block-free collision (exceptional primes have density 0).
-  It gives NO classification and NO certificate for the deployed prime: T(n,4) ~ 2^n
-  (measured ~2^{math.log2(n32['T_extrap']):.0f} at n=32), which PERMITS up to exp(n) exceptional
-  primes at fixed n; the bound is SILENT at the deployed ~2^200 prime, where a stronger
-  banked fixed-word [THM] already exists (C1 map B.3).  Small n licenses nothing asymptotic.
+  It gives NO classification and NO certificate for the deployed prime.  The config space
+  is HUGE: at n=32 the "config = pair of block-free m=8 subsets" space has size
+  ~C(N_bf,2) ~ 2^{math.log2(5.532e13):.0f}, and the total height is T(32,4) ~ {n32['T_extrap']:.1e}
+  ~ 2^{math.log2(n32['T_extrap']):.0f}  (>> 2^n=2^32).  A finite T of this size PERMITS up to exp(n)
+  exceptional primes at fixed n, so the bound is SILENT at the deployed ~2^200 prime, where
+  a stronger banked fixed-word [THM] already exists (C1 map B.3).  Small n licenses nothing
+  asymptotic.
 
-DOES ANGLE A EVADE THE phi(n) CIRCULARITY OF avg_over_p_gcd?  -- SPLIT ANSWER, MEASURED.
+DOES ANGLE A EVADE THE TWO DEATHS OF avg_over_p_gcd?  -- MEASURED: death#1 defanged,
+death#2 does NOT recur; the cap is the config-space size, not either death.
 
-  (1) The phi(n) relaxation IS PRESENT, exactly as in avg_over_p_gcd.  The config space
-      (difference words f_D = subset PAIRS) is Galois-stable: sigma_t.(M,M') = (tM,tM')
-      is another block-free config with the IDENTICAL integer R (resultant is
-      Galois-invariant, part 3a).  So every fixed-embedding (standard-window) collision
-      has phi(n)-1 Galois twists that DO NOT collide at the standard window yet share
-      v_p(R)=ceil(w/2).  Measured B(p)/W(p) ~ phi(32)=16 at the family primes (part 3b) --
-      the mirror of avg_over_p_gcd's measured 8=phi(16).  So the norm relaxation loses
-      phi(n) HERE TOO.
+  DEATH #1 -- the phi(n) relaxation: PRESENT but DEFANGED (not circular).
+  * It IS present.  The config space (difference words f_D = subset PAIRS) is Galois-stable:
+    sigma_t.(M,M')=(tM,tM') is another block-free config with the IDENTICAL integer R
+    (resultant Galois-invariant, part 3a, verified for all 16 units).  Each genuine PTE core
+    has a phi(n)-orbit of distinct words, ALL sharing R hence ALL meeting the norm floor
+    v_p(R)>=ceil(w/2), but exactly ONE colliding at the standard window.  Measured per-core
+    B/W = phi(32) = 16 (part 3b) -- the exact mirror of avg_over_p_gcd's 8 = phi(16).
+  * But it is NOT circular.  There the bound was Sum_p excess <= Sum_zeta omega(gcd) =
+    phi(n)*Sum_p excess with NO independent handle on the RHS -> trivially true, vacuous.
+    Here the RHS Sum_S omega(R(S)) is bounded ABOVE, independently of any excess, by the
+    archimedean ceiling: R(S) is a FIXED nonzero integer (char-0 non-collision / Thm L:
+    for n>N_0 char-0 excess=0, so Phi_n does not divide f_D => R(S)!=0) with
+    |R(S)| <= (2k)^{{n/4}} (measured |R| well under the ceiling, part 4b).  The phi(n) is
+    absorbed into the constant T, not multiplied against the unknown.  So
+    Sum_p Gamma(p) <= T/log P_min is a genuine finite bound.  The relaxation that was FATAL
+    for the average-over-p bound is merely LOSSY here.
 
-  (2) BUT IT IS NOT CIRCULAR, unlike avg_over_p_gcd.  There the bound was
-      Sum_p excess <= Sum_zeta omega(gcd) = phi(n)*Sum_p excess with NO independent
-      handle on the RHS -> trivially true, vacuous.  Here the RHS Sum_S omega(R(S)) is
-      bounded ABOVE, INDEPENDENTLY of any excess, by the archimedean height ceiling:
-      R(S) is a FIXED nonzero integer (char-0 non-collision / Thm L: for n>N_0 char-0
-      excess = 0, so f_D not divisible by Phi_n => R(S) != 0) with |R(S)| <= (2k)^{{n/4}}.
-      The phi(n) is absorbed into T, not multiplied against the unknown.  So
-      Sum_p Gamma(p) <= T(n,w)/log P_min is a genuine (finite) bound.  The relaxation
-      that was FATAL for the average-over-p bound is merely LOSSY here.
+  DEATH #2 -- small-prime domination: does NOT recur for the resultant.
+  * In avg_over_p_gcd the controlled quantity was Sum_zeta log GCD(N1,N2) -- the SHARED part
+    of two norms -- which is small-prime dominated (log gcd ~ 2, a few small primes), so the
+    accident-scale (large p ~ n^2) mass is a vanishing tail: needed n^4, measured ~1.6 n^6.
+  * Angle A's object is a SINGLE full norm R(S)=Res(Phi_n,f_D), NOT a gcd.  A generic
+    cyclotomic-integer norm carries a genuine LARGE prime factor, so the height mass moves
+    the OTHER way as n grows:  Sum v_p log p carried by p<100 falls from
+    {100*n16['small_frac']:.0f}% at n=16 (exact, |R| tiny <=16^4) to {100*n32['small_frac']:.0f}% at n=32 (sampled);
+    at n=32 fully {100*n32['large_frac']:.0f}% of the mass sits at p>=n^2, and {100*n32['acc_frac']:.0f}% of configs
+    carry a prime factor in the accident window [n^2/2, 2n^2].  So the resultant is
+    increasingly LARGE-prime dominated -- the accident scale is where the mass IS, not a
+    starved tail.  Death #2 is EVADED (it was specific to the gcd of two forms).
 
-  (3) Small-prime domination IS PRESENT too (death #2 of avg_over_p_gcd), and it is the
-      real limiter -- but it caps STRENGTH, not existence.  Measured height mass:
-        n=16 (exact): p<100 carries {100*n16['small_frac']:.0f}% of Sum v_p log p; the accident
-              band p>=n^2/2 carries {100*n16['tail_frac']:.2f}%.
-        n=32 (sampled): p<100 carries {100*n32['small_frac']:.0f}%; only {100*n32['acc_frac']:.1f}% of
-              configs have ANY prime factor in the accident window [n^2/2,2n^2].
-      Just as in avg_over_p_gcd (Sum log gcd ~1.6 n^6, needed n^4), the useful large-prime
-      mass is a thin tail on a small-prime swamp.  For a QUANTITATIVE per-prime bound
-      (excess <= C n^3, or a deployed-prime certificate) this is fatal -- the tail cannot
-      be turned into a Markov bound of the needed strength.  For DENSITY-0 EXISTENCE it is
-      HARMLESS: finiteness of T is all that is used, and T is finite regardless of how the
-      mass is distributed.
-
-VERDICT.  Angle A SURVIVES first contact with the data, but ONLY as the density-0
-existence statement its own cap allows.  It does NOT die avg_over_p_gcd's death: the
-phi(n) relaxation and the small-prime swamp are both present but are DEFANGED by the
-independent archimedean ceiling on the fixed integer R(S) -- they degrade the constant,
-not the truth of the finite bound.  It also does NOT reach further: the same two effects
-(phi(n) loss + small-prime domination + T~2^n) block any quantitative or deployed-prime
-strengthening, leaving Angle A strictly weaker than the banked fixed-word [THM].  This is
-consistent with the family being observed BOUNDED-p (extinct past 2273 at m=8) rather than
-persistent: a finite Sum_p Gamma(p) is exactly a bounded-p family.  Clean result, reported
-plainly; it is an EXISTENCE lemma, not a step toward the missing factor log n.
+VERDICT.  Angle A SURVIVES first contact with the data.  It does NOT die avg_over_p_gcd's
+death: (i) the phi(n) relaxation is present but defanged by the independent archimedean
+ceiling on the fixed integer R(S); (ii) the small-prime swamp does not even recur -- the
+single resultant is large-prime dominated, the opposite of the gcd.  What Angle A delivers
+is exactly, and only, the density-0 EXISTENCE statement its own cap allows: a finite
+Sum_p Gamma(p), i.e. exceptional primes of density 0 / a bounded-p family per column
+(consistent with the measured extinction past 2273 at m=8).  The binding limiter is NOT
+either death but the SIZE of the config space: T ~ 2^50 at n=32 permits exp(n) exceptional
+primes and is silent at the deployed ~2^200 prime, where the banked fixed-word [THM] is
+strictly stronger.  Clean result, reported plainly: Angle A is a legitimate density-0
+EXISTENCE lemma that survives the reconciliation, but it is NOT a route to the missing
+factor log n and NOT a deployed-prime certificate.
 """
     print(txt)
 

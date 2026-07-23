@@ -236,3 +236,25 @@ elements (Ga/Sc/Ge predicted-vs-measured) · Seaborg actinide concept (1944/45) 
 Landauer, IBM J. Res. Dev. 5, 183 (1961) · Horowitz, ISSCC 2014 · corpus:
 crystalware_catalog.md, von_neumann_algebra_map.md, general_crystal_theorems_G1-G4.md,
 circle_ecfft_domains.md, FLAGSHIP_PROOF_LEDGER.md, storyline_three_movements.md.
+
+## CORRECTION (2026-07-23, same day, measured): exceptionality is a TWO-noble-column phenomenon
+
+§2's anomaly rule stated: "hosting μ_{2^k} multiplicatively REQUIRES the p≡1 column,
+so large-t/ε=1 is NECESSARY to be an exceptional-prime candidate." This CONFLATED
+multiplicative hosting (f=1) with exceptionality. The f≥2 check (experiments/
+f2_exceptional_check.py, workflow wf_2a690104-61b, judge-verified with independent
+reproduction) found exceptional conspiracies in the CIRCLE column too: at n=32, w=4,
+f=2 primes q ∈ {17, 31, 113} carry conspiracy events with the DOUBLED valuation
+signature odd(N) = q⁴ (= f·⌈w/2⌉ = 4; the f=2 analog of the f=1 family's p²), e.g.
+N = 2⁷·31⁴, 2²·113⁴ — the census's original "all exceptionals are p≡1 mod 32" was a
+CONSTRUCTION ARTIFACT (it mined only where μ_32 ⊂ F_p). Corrected statement: the
+necessary condition is NOBILITY (p ≡ ±1 mod 2^k — either extreme column, each
+hosting the crystal in F_{p^f}), and each noble column carries its own sporadic
+exceptional family, the f=2 one more valuation-rigid (q⁴) and hence confined to
+smaller primes. [NO-BRIDGE] on the iff is unchanged. Ceiling note (judge-corrected):
+the archimedean ceiling at k=|supp f_D|≤16 is 32⁸ = 2⁴⁰ (an earlier 2³² figure is
+empirically falsified — measured |R| up to ~2^34.9), so the f=2 window is q ≤ 1024;
+exhaustive to 260, completion sweep of (260,1024] in
+experiments/f2_ceiling_window_completion.py. Deployment safety unchanged: M31
+(2³¹−1) sits far above the window at measured k. Scale fence: k ≤ 8 (m = 8) only;
+nothing asymptotic.
