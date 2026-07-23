@@ -290,6 +290,25 @@ standing fresh lead; the round produced **no counterexample** (`n≤64`, license
 and **no advance** (a prior "n=256, 4× deeper" headline was a fabrication, **[RETRACTED]** by the
 judges).
 
+**Probe of the degree-count route (2026-07-23, `jo_degree_count_route.md`) — INCONCLUSIVE-AT-SCALE,
+with two corrections that keep it precisely alive:**
+- **[DERIV, correction — softens the "moment routes corner C1" framing above]** The moment-wall does
+  **NOT** transfer to the degree-count route. At Johnson the excess `a−K = Θ(n)` already, yet Jo
+  *proves* `O(K⁶)` there — so his algebraic-degree engine is strictly **stronger** than any moment
+  bound, and the moment argument that killed the internal route would falsely kill Jo's own proven
+  fixed-`h` result. So "all internal routes dead ⟹ C1 cornered" is too strong: the degree-count route
+  is genuinely open, not a third dead end.
+- **[DERIV + MEASURED, sobering]** The open object — the bad-parameter count `|Γ|` for the high-degree
+  fold line — **is the moving cluster `N̄`**, which **T1/T3 norm-rigidity provably do NOT reach** (they
+  bound only the fixed-word slice `Λ₀`; measured, `Λ₀ ≤ 6` is a negligible `O(1)` slice of `|Γ| ~
+  2.7·10⁴`). So closing C1 by this route needs Jo's **actual `O(K⁶)` engine** (or a new
+  degree-bounding tool), not norm-rigidity alone — the "× norm-rigidity" in the borrow candidate is
+  aspirational until the engine is read.
+- **What would decide it:** (1) the Jo PDF (still Cloudflare-403, no Wayback/arXiv) to read the
+  `O(K⁶)` engine's `h`-dependence; (2) a large-`n` (`n ≳ 2¹⁰`, `k~8`) `μ_n`-vs-generic-`L` `h`-sweep —
+  the `n≤64` probe is `0`-to-noise in the genuine window `[k+2, a_J]`. **Net: C1 has exactly one
+  precisely-located live thread, conditionally open, not closed.**
+
 **Deployment status (this session, all judged).** The unconditional T1/T4 results, priced against
 real deployed FRI (`fri_deployment_benchmark.md`, `ethstark_absolute_bits.md`): the covered strip is a
 *proved third radius* between Johnson (proved, ½ bits/query) and capacity (conjectured-and-disproved-
