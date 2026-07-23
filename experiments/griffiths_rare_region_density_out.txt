@@ -1,0 +1,16 @@
+
+=== n=16, w=2, split-prime floor ceil(w/2)=1 ===
+total split-prime-hosted collision configs: 14596  (pair-cap hit: True)
+rho(v_p) distribution: {1: 11927, 2: 2497, 3: 171, 4: 1}
+  -> pinned at floor=1? fraction at floor = 0.8171;  fraction >= floor = 1.0000
+odd(N) monoprime==host-prime: {True: 11441, False: 3155}
+nonzero-density primes: [17, 97, 113, 193, 241, 257, 337, 353, 401, 449, 577]
+density by prime (p:count): {17: 11252, 97: 2048, 113: 712, 193: 168, 241: 48, 257: 32, 337: 80, 353: 104, 401: 32, 449: 16, 577: 104}
+log-log slope of collision density vs p (annealed falloff exponent): -1.809
+  [context: annealed 2nd-moment collision count ~ C(n,m)^2 / p^w; predicted ~ -w = -2]
+
+=== n=32, w=4, floor ceil(w/2)=2 (family spot-check) ===
+  k=7: archimedean ceiling p <= (2k)^(n/2w) = 14^4 = 38416
+  k=8: archimedean ceiling p <= (2k)^(n/2w) = 16^4 = 65536
+  corpus [MEASURED]: family {1217,1249,2113,2273,2657} all v_p=2=floor,
+  monoprime N=2^a*p^2; family DIES at 2273 (m=8) << ceiling 65536 (k=8).
