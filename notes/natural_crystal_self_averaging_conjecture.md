@@ -293,5 +293,20 @@ long-range and higher-`d` screw structures where the conjecture is non-trivial (
 - Imry, Ma, "Random-Field Instability of the Ordered State of Continuous Symmetry", Phys. Rev.
   Lett. 35, 1399 (1975).
 - Toulouse, "Theory of the frustration effect in spin glasses: I", Commun. Phys. 2, 115 (1977).
-</content>
-</invoke>
+
+---
+
+## Reviewer pass (orchestrator, 2026-07-23) — pun guard attacked, fence holds
+
+Attacked the analogy directly; the Fence (§3) survives. Verified independently: the AT-line
+direction (glassy = below/low-field side) and the "free energy self-averages even in the glass,
+but `P(q)` does not" subtlety are stated correctly — the non-self-averaging observable is named
+right. §3.3 is the load-bearing honesty: the literal 1-D reading is nearly free (van Hove), so the
+analogy flatters the wrong side; this is admitted, not buried. **One refinement for future use
+[ANALOGY, sharper]:** the `Λ_max ↔ F_N` row (§2.1) pairs a *worst-case/extremal* coding quantity
+with the *typical* free energy; the tightest physical match to "worst realization = typical" is
+free-energy self-averaging **plus** absence of large deviations (ground-state / extreme-value
+concentration), not free-energy concentration alone. Does not change the verdict — the row is
+already tagged [ANALOGY] and the extremal nuance lives inside "no glass". Verdict: **companion
+conjecture is sound and paper-appendix-usable as fenced; it is not, and is not presented as,
+evidence for C1.**
