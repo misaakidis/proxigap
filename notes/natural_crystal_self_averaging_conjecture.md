@@ -183,11 +183,34 @@ mechanism (which remains the [ANALOGY] of §3.2, screw-as-visual-rhyme). Two fur
 each tagged: (i) helium stays crystalline past the *classical* Lindemann melting criterion
 (Lindemann ratio ≈ 0.2, ~2× classical) because zero-point coherence holds it — structurally
 mirroring our rigidity holding the list bounded **past Johnson** (the internal "melting curve")
-[ANALOGY, structural rhyme]; (ii) helium needs pressure ≥ 25 bar to freeze (quantum fluctuations
-keep it fluid otherwise), mirroring our rigidity needing `log p` above threshold to "freeze" — the
-field size `p` plays helium's pressure [ANALOGY, parametric rhyme]. **Do NOT transfer helium's high
-compressibility** (~100× water) — helium is a *soft* crystal, our norm-rigidity is *stiff*; that
-axis is a disanalogy [flagged].
+[ANALOGY, structural rhyme]; (ii) **the two knobs, correctly separated (CORRECTION 2026-07-23 — an
+earlier draft mis-called `p` the "pressure").** Helium has TWO independent ingredients and μ_n has the
+same two: **(pressure)** = the **proximity gap `γ = w/n`**, the tuning parameter with critical value
+`γ_c` = the melting curve [corpus: `ENTROPY_AND_CRITICAL_TEMPERATURE.md`, "γ … like pressure or
+doping"] — crank `γ` up (back off from capacity) → frozen; release it (`γ → γ_c`, toward capacity) →
+melts; helium's ≥25-bar critical freezing pressure is exactly this critical-`γ` axis. **(coherence
+strength)** = **`log p`** (the arithmetic zero-point, "log p per fold") — bigger `p` = stronger
+coherence = the crystal stays frozen at *lower* pressure (smaller `γ`, nearer capacity) than the
+classical (Johnson) melting point allows. **The covered strip `(γ*, γ_J)` IS the coherence-extended
+frozen region** — the arithmetic analog of helium's Lindemann-0.2 "holds past classical melting."
+So coherence (`log p`) buys the past-Johnson region; pressure (`γ`) is where you sit within it.
+[ANALOGY, parametric rhyme; the γ=pressure identification is corpus-established]. **(iii) Compressibility is NOT a
+disanalogy — CORRECTION 2026-07-23.** An earlier version fenced helium's high compressibility as a
+disanalogy ("helium soft, our rigidity stiff") — that **conflated two independent rigidities** and is
+**retracted**. Mechanical rigidity (bulk modulus / resistance to squeezing) and *order* rigidity
+(does the crystalline/list order survive) are different axes. Helium is mechanically **soft** AND
+order-**rigid** (holds hcp under 30 % compression, never glasses); μ_n is likewise mechanically
+**compressible** (the fold halves it each decimation; the construction is literally a *compressor*,
+Diamantane) AND order-**rigid** (the list stays `Λ₀`-bounded through the fold — "log p per fold").
+On **both** axes they agree, and the hinge is **coherence**: quantum zero-point coherence lets helium
+be soft-yet-ordered; arithmetic coherence (complete splitting `f=1`, character-orthogonality /
+equidistribution — THE ROOT, preserved by the norm-map fold) lets μ_n be compressible-yet-order-rigid.
+A *classical* crystal shatters/melts under that compression; a *coherent* one deforms and keeps its
+order. **This sharpens the conjecture's mechanism:** a glass is the *loss* of phase coherence, so
+"no glass" = coherence maintained = (rigorously) the character sums stay **equidistributed** = **big
+monodromy** — i.e. the coherence reading points at the monodromy/random-matrix route (Layer-2), the
+live rigorous attack on C1. [ANALOGY for the physics transfer; the coherence↔equidistribution↔
+monodromy identification is the [REAL] route, `layer2_monodromy_attempt.md`.]
 
 **Fence (unchanged, reinforced §3.6):** this is a *predictor*, not a proof — GFA descriptors are
 heuristics, the glass transition is unsolved, and the transfer to μ_n is [ANALOGY] (exact only at
