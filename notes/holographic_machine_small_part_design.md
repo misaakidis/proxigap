@@ -1,5 +1,10 @@
 # The Holographic Machines part, distilled: law-first skeleton ending in nature
 
+> **SUPERSEDED (same day) in beat order by part_two_object_first_restructure.md**
+> (user's restructure: observation → lineage → Turing → nature; von Neumann moves
+> to Crystalware; the Feynman/conviction opening dropped). Content below survives
+> relocated; see the restructure note for the operative skeleton.
+
 *2026-07-23, machine-algebra thread. User: "do the same for the Holographic Machines
 part" — the same treatment as crystalware_small_section_design.md: fundamental
 intuition named, beats compressed, sprawl demoted, and the part now ENDS with the

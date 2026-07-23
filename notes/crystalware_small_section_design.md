@@ -1,5 +1,10 @@
 # Crystalware as a SMALL section: the law, the chart, and the shine-light-through computer
 
+> **AMENDED (same day) by part_two_object_first_restructure.md §2**: the von
+> Neumann anatomy MOVES HERE from Part II (new §2 "The Anatomy", carrying the
+> organ identities, the screw law, the dichotomy ledger with strength column, and
+> the per-rung ledger). Skeleton below otherwise stands.
+
 *2026-07-23, machine-algebra thread. User's restructuring: the Holographic Machine
 part ENDS by showing the exact system exists in nature; Crystalware then becomes a
 SMALL section — crystal lineage + (algebraic, periodicity, properties, links to our
