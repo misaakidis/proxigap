@@ -40,7 +40,27 @@ Observables: heat trace `Θ(t)=Tr e^{−tH}`, spectral dimension `d_s(t) = −2 
 - **Numerology fence.** His `1/2` = (order-4 op)/(dim-1); unrelated to our Johnson `√ρ`-half or the
   critical line. Do NOT match.
 
+## Primary-source confirmation (arXiv 2604.03351v1, full PDF read 2026-07-23)
+Full-text keyword scan confirms and sharpens the verdict:
+- **Zero worst-case / quenched / tail content** ("worst" 0, "quenched" 0, "tail" 0 hits). The paper is
+  entirely about *typical/average* spectral observables (heat trace, `d_s`) — it does **not** touch the
+  WORST-CASE (quenched) question that is our actual open problem, so it cannot help the quenched bound.
+- **No monodromy / Weil / L-function** (0 hits each). The one "Frobenius" mention is in the Connes-NCG
+  comparison, where the paper explicitly places itself OUTSIDE the Frobenius-flow/adèle machinery:
+  "the coherence model constructs an emergent coherence geometry from prime pair divergences,
+  emphasizing thermodynamic and dimensional quantities rather than **algebraic relations**." So it sits
+  outside exactly the machinery (Frobenius/monodromy) that is OUR route.
+- **The GUE contrast is a further DISANALOGY, not a bridge.** Watson claims the prime spectrum is
+  MORE rigid than random matrices: "the severe dimensional reduction … cannot be attributed to
+  random-matrix-type level statistics alone … it is the arithmetic sparsity and multiplicative
+  isolation of the primes—rather than level repulsion—that enforce the strong suppression." But this is
+  (i) his-operator-specific and NUMERICAL (no theorem), and (ii) **the opposite of OUR object's measured
+  behavior**: our character sums are RMT-GENERIC (`P(ξ)/√s → Gaussian, kurtosis 0` — they look *random*,
+  not more-rigid-than-random). So we cannot even borrow "arithmetic beats GUE" — his object is
+  more-rigid-than-GUE, ours IS GUE-like. Different objects, opposite spectral behavior.
+
 ## Bottom line
-`[VERIFIED source; PUN — object-distinct; DOES-NOT-TRANSFER]`. The genuine "arithmetic coherence"
-bearing on C1 remains the **monodromy / L-function route** (Layer-2, `layer2_monodromy_attempt.md`),
-grounded where this paper is speculative. Do not re-chase Watson's framework as a technique for C1.
+`[VERIFIED source, primary; PUN — object-distinct; DOES-NOT-TRANSFER; zero worst-case content]`. The
+genuine "arithmetic coherence" bearing on C1 remains the **monodromy / L-function route** (Layer-2,
+`layer2_monodromy_attempt.md`), grounded where this paper is speculative, and about the WORST-CASE
+statistics this paper never addresses. Do not re-chase Watson's framework as a technique for C1.
