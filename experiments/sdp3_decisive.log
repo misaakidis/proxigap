@@ -2,13 +2,7 @@
 [gt] p=17: Lambda_max=5 at z in [(0, 3, 0), (0, 5, 0), (0, 6, 0)]
 [skip] p97_L1 already done: 8008.169
 [skip] p17_L1 already done: 8008.169
-[run] p97_L2: level=2 p=97 z=(0, 2, 0) (Nb will be 137); solving...
-[gt] p=97: Lambda_max=3 at z in [(0, 2, 0), (0, 3, 0), (0, 31, 0)]
-[gt] p=17: Lambda_max=5 at z in [(0, 3, 0), (0, 5, 0), (0, 6, 0)]
-[skip] p97_L1 already done: 8008.169
-[skip] p17_L1 already done: 8008.169
-[run] p97_L2: level=2 p=97 z=(0, 2, 0) (Nb will be 137); solving...
-[done] p97_L2: value=7136.704 status=optimal frac_ceil=0.8912 time=205.3s
-[run] p17_L2: level=2 p=17 z=(0, 3, 0) (Nb will be 137); solving...
-[done] p17_L2: value=6207.974 status=optimal frac_ceil=0.7752 time=80.5s
-[run] p97_L3: level=3 p=97 z=(0, 2, 0) (Nb will be 697); solving...
+[skip] p97_L2 already done: 7136.704
+[skip] p17_L2 already done: 6207.974
+[skip] p97_L3 already done: 1990.493
+[run] p17_L3: level=3 p=17 z=(0, 3, 0) (Nb will be 697); solving...
