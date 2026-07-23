@@ -88,10 +88,14 @@ Per deployed system (query term, at each system's actual (ρ, s, ζ)):
 | Plonky3-Goldilocks | 64 | 1/2 | 100 | 66 | 116 | 75 | (0.164, 0.207) |
 | RISC Zero | 31 | 1/4 | 50 | 50 | 100 | **EMPTY** | γ*=0.34 > γ_J=0.25 |
 | SP1 Turbo / Plonky3-BB | 31 | 1/2 | 100 | 66 | 116 | **EMPTY** | γ*≈0.34 > 0.21 |
-| Stwo (M31 circle) | 31 (62 twisted) | 1/2 | 96 | 48 | 96 | (0.169, 0.207)† | abstract circle code |
+| Stwo (M31 circle) | 31 (62 twisted) | 1/2 | 96 | 48 | 96 | (0.169, 0.207)† | deployed code, same footing as Goldilocks |
 
-† Goldilocks-budget strip for the abstract circle code (62-bit f=2 reading, judge-confirmed
-arithmetic); deployed Stwo x-line numbers transport-conditional (`circle_covered_strip_transfer.md`).
+† 62-bit f=2 reading, judge-confirmed. The x-line↔RS transport is now DONE and judge-reviewed
+(`xline_rs_transport_audit.md`, `judge_xline_transport.md`): the deployed Stwo two-sided/Chebyshev
+code inherits the covered-strip Λ₀ list budget exactly (`z^d` isometry onto literal RS at dim
+K=2d+1; twin-coset = union of full μ_{d₀}-cosets, Experiment D verified), so this is a
+**Goldilocks-equivalent worst-case list-size budget** on the *deployed* code — conditional only on
+the shared self-averaging soundness gate. Residual: twin-coset rigidity measured, not re-derived.
 
 ## T6. ethSTARK in its own units ([MEASURED] `ethstark_calibration.py`; gate: eq. 10 reproduces published 79/104/140 to <0.15 bit)
 

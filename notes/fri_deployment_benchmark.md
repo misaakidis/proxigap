@@ -180,9 +180,15 @@ Stwo (M31 circle)             M31         0.500   96    0      48       96    (0
 ```
 
 † Circle domain, not multiplicative μ_n: the strip is written (`circle_covered_strip_transfer.md`)
-via the 62-bit f=2 twisted budget — [THM-grade **list size**]; the deployed x-line/Chebyshev code
-numbers are transport-conditional (x-line↔RS audit pending), so this row prices the *abstract*
-circle code, not yet a deployed Stwo guarantee.
+via the 62-bit f=2 twisted budget — [THM-grade **list size**]. The x-line↔RS transport audit is now
+DONE and judge-reviewed (`xline_rs_transport_audit.md`, `judge_xline_transport.md`): the deployed
+Stwo two-sided/Chebyshev code maps by a `z^d` Hamming isometry onto the *literal* RS[F_{p²},D,K] at
+the deployed dimension K=2d+1, and Stwo's twin-coset domain is a union of full μ_{d₀}-cosets so the
+same Λ₀ classification applies (Experiment D verified). So this row now stands on the **same footing
+as Goldilocks** — a Goldilocks-equivalent worst-case **list-size** budget at the deployed rate,
+conditional only on the shared self-averaging soundness gate (not a claimable soundness radius).
+Honest residual: the twin-coset block-free *rigidity* is measured-consistent, not independently
+re-derived.
 
 - **(a) PROVEN** = unconditional Johnson floor at that `s`: `½log₂(1/ρ)` bits/query. This is what
   is actually proved today.
@@ -377,12 +383,14 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
   Q2: the gap is a **proof-gap, not a vulnerability** — worst-case `N̄ = O(n)` measured, no known
   attack (n ≤ 64 scale caveat). One outstanding at-source check: 2026/858, 2026/861 (snippet-only,
   appear to compose at sub-δ* radius, do not close our sector).
-- **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is now **WRITTEN**
-  (`circle_covered_strip_transfer.md`, judge-confirmed): the abstract circle code carries a
-  Goldilocks-budget strip (62-bit reading, [THM-grade list size]); what remains is the x-line↔RS
-  transport audit before the *deployed* Stwo numbers are claimable (they are transport-conditional).
-  So this extends our purchase to a real deployed system's *abstract code* today, pending one audit
-  for the deployed code.
+- **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is **WRITTEN and the
+  transport audit is DONE** (`circle_covered_strip_transfer.md`, `xline_rs_transport_audit.md`, both
+  judge-reviewed): the deployed Stwo two-sided/Chebyshev code inherits the covered-strip Λ₀ list
+  budget exactly (via the `z^d` isometry onto literal RS at dim K=2d+1, and the twin-coset =
+  union-of-full-cosets Λ₀ transfer, Experiment D). So Stwo now stands on the **same footing as
+  Goldilocks** for the worst-case **list-size** budget — the only remaining conditionality is the
+  universal self-averaging soundness gate, identical to Goldilocks/ethSTARK. Residual: twin-coset
+  block-free *rigidity* is measured, not independently re-derived (the structured Λ₀ count is proved).
 - **Absolute-bit calibration**: a follow-up could plug our `−log₂Λ₀` and the commit-phase terms
   into ethSTARK's exact eq.10/eq.19 to produce the *system's-own-units* bit delta (rather than the
   leading-term comparison), sharpening the ethSTARK/Goldilocks recommendation to a production
