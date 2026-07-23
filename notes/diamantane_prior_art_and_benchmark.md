@@ -224,19 +224,24 @@ the condensate peel.
 | 4 full cosets + 20 gas | 32788 | 8200 | 65532 | 65568 | **672** (zlib/bitmap) |
 | 2 full cosets + 8 gas (n=2¹⁴) | 4104 | 4104 | 14343 | 13336 | **344** (zlib/bitmap) |
 
-**The honest, two-sided finding.** The condensate peel **matters only against structure-blind
-sparse coders**: Golomb–Rice, Elias–Fano and the entropy coder treat the 16k–33k structured
-points as a dense random set and **blow up to 13k–98k bits** — 6–13× *worse than even the raw
-`n`-bit bitmap*, and 7–16× worse than Diamantane's flat 8200/3976. Diamantane's syndrome stays
-flat because it only ever encodes the 8–20 gas points; the condensate byte carries the rest
-for free. **But general-purpose compressors crush Diamantane here** (344–672 bits vs 8200)
+**The honest, two-sided finding** *(F1/F2 corrected — the earlier draft overstated in the harsh
+direction here)*. The condensate peel **matters only against structure-blind sparse coders**:
+Golomb–Rice, Elias–Fano and the entropy coder treat the 16k–33k structured points as a dense
+random set and **fail to compress it at all** — landing at **0.81×–1.50× the raw `n`-bit
+bitmap** (Golomb/range mostly *below* the bitmap at 0.81–1.00×; Elias–Fano up to 1.50× at
+4full+20gas), i.e. no better than just storing the bitmap, and **3.2×–24.7× larger than
+Diamantane** (Goldilocks 6.5–12×, BabyBear 13–25×). Diamantane's syndrome stays flat because it
+only ever encodes the 8–20 gas points; the condensate byte carries the rest for free. **But
+general-purpose compressors crush Diamantane here**: per row, brotli/zlib on the bitmap beat
+Diamantane by **~6×–18×** (Goldilocks 12×–18×, e.g. 8200 vs 448 at 2full+10gas; BabyBear 6×–9×),
 because a full residue class mod 8 is a *byte-periodic* bitmap (repeating `0x09`), exactly the
-redundancy deflate/brotli are built to find. So the condensate's advantage is **relative to
-sparse coders that have no notion of structure, not absolute** — a general compressor that sees
-the periodicity wins by 12–24×. The condensate's true, non-size virtue is that its 1-byte
-description is **workload-independent and exact**: it captures *any* full-coset pattern
-deterministically regardless of whether the bitmap happens to be byte-aligned-periodic, whereas
-brotli's win is opportunistic on this particular layout.
+redundancy deflate/brotli are built to find. (The `344`-bit best-GP figure belongs to the
+`n=2¹⁴` row, where Diamantane is `4104`, not `8200` — quote per row.) So the condensate's
+advantage is **relative to sparse coders that have no notion of structure, not absolute** — a
+general compressor that sees the periodicity wins. The condensate's true, non-size virtue is
+that its 1-byte description is **workload-independent and exact**: it captures *any* full-coset
+pattern deterministically regardless of whether the bitmap happens to be byte-aligned-periodic,
+whereas brotli's win is opportunistic on this particular layout.
 
 ### 3.3 Time (ms) — encode / decode, random sparse, Goldilocks
 
@@ -249,7 +254,8 @@ brotli's win is opportunistic on this particular layout.
 | 20 | 128 | 5.07 | **792.5** | 0.126 / 0.420 | 0.140 / 0.429 | 194 / 254 | 45.0 / 0.067 |
 
 Diamantane's decode is `O(n·w)` (root-finding sweep over the whole domain) and **explodes to
-0.4–0.8 s at `n = 2²⁰`**, where Golomb/Elias–Fano decode in **<0.5 ms** — a **100×–1800×** gap.
+0.4–0.8 s at `n = 2²⁰`**, where Golomb/Elias–Fano decode in **<0.5 ms** — a **~100×–1900×** gap
+(measured max ≈1887× at `w=128` vs Golomb decode).
 The README flags this as a reference-implementation choice (a production coder would use
 NTT-based multipoint evaluation, ~`O(n log n)`); even so, as-measured, Diamantane is the
 slowest decoder in the table by three orders of magnitude at large `n`. Golomb/Elias–Fano
@@ -272,16 +278,16 @@ punishing constant (`2·log₂p` bits per element).
 **Loses (measured):**
 - **Size, random sparse:** last place, **4×–16× above entropy** and above the Golomb–Rice
   winner. BabyBear 4–8×, Goldilocks 8–16×.
-- **Size, structured:** beaten **12×–24×** by general-purpose compressors that see the
-  byte-periodic coset pattern (344–672 vs 8200 bits).
-- **Speed:** decode **100×–1800× slower** than Golomb/Elias–Fano at large `n` (reference `O(n·w)`
+- **Size, structured:** beaten **~6×–18×** per row by general-purpose compressors that see the
+  byte-periodic coset pattern (Goldilocks 12×–18×, BabyBear 6×–9×).
+- **Speed:** decode **~100×–1900× slower** than Golomb/Elias–Fano at large `n` (reference `O(n·w)`
   decoder; NTT would narrow but not close the gap).
 
 **"Wins" (all shared with the classical syndrome/reconciliation family, none unique to us):**
-- **Vs structure-blind sparse coders on structured input:** 7×–16× smaller than Golomb/EF/range
-  on the condensate workloads — because those coders have no structure model and Diamantane's
-  syndrome only pays for the gas. Real, but the comparison is against the wrong tool; a
-  general compressor beats both.
+- **Vs structure-blind sparse coders on structured input:** 3.2×–24.7× smaller than
+  Golomb/EF/range on the condensate workloads (Goldilocks 6.5×–12×, BabyBear 13×–25×) — because
+  those coders have no structure model and Diamantane's syndrome only pays for the gas. Real,
+  but the comparison is against the wrong tool; a general compressor beats both.
 - **Determinism:** exact syndrome decode, no probabilistic failure (unlike IBLT). This is
   PinSketch's edge.
 - **Linearity / homomorphism:** `S_s(A ∪̇ B) = S_s(A) + S_s(B)` — streamable, mergeable,
@@ -308,7 +314,7 @@ pays the opacity price for linearity) and `SESSION_2026-07-22 dialogue captures`
 
 | # | claim | tag |
 |---|---|---|
-| 1 | Diamantane's mechanism = PinSketch (BCH/RS syndrome secure-sketch, `SS(w)=syn(x_w)`, Berlekamp–Massey decode) | [VERIFIED source: Wikipedia *Secure sketch* quoting DORS construction] |
+| 1 | Diamantane's mechanism = PinSketch (BCH/RS syndrome secure-sketch, `SS(w)=syn(x_w)`, Berlekamp–Massey decode) | [VERIFIED source: DORS arXiv cs/0602007 §6 extracted at source by judge (`SS(w)=syn(x_w)`, an `(n−k)`-bit quantity); + Wikipedia *Secure sketch*] |
 | 2 | CPISync (Minsky–Trachtenberg–Zippel) already owns "size ∝ #differences, independent of universe" via characteristic-polynomial encoding | [VERIFIED source: IEEE-IT 49(9) abstract] |
 | 3 | IBLT / Graphene: set reconciliation in space ∝ symmetric difference, independent of `n`; IBLT decode probabilistic | [VERIFIED: Wikipedia *IBLT* + search on E-G-U-V SIGCOMM 2011, Graphene CBT 2017] |
 | 4 | Decoder = Prony's method = Berlekamp–Massey = BCH decode = ℓ₀ sparse exact recovery; unique-decoding radius = exact-recovery threshold | [VERIFIED standard/textbook; Wikipedia *Prony's method* confirms recurrence+rooting mechanism] |
