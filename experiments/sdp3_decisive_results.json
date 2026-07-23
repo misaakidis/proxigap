@@ -48,5 +48,55 @@
   "wall_time": 0.1,
   "frac_of_ceiling": 1.0,
   "dropped": false
+ },
+ "p97_L2": {
+  "value": 7136.704,
+  "status": "optimal",
+  "time": 204.2092969417572,
+  "Nb": 137,
+  "NY": 2517,
+  "dj": [
+   5,
+   3,
+   5
+  ],
+  "ncons": 5,
+  "p": 97,
+  "level": 2,
+  "z": [
+   0,
+   2,
+   0
+  ],
+  "Lambda_max": 3,
+  "ceiling": 8008,
+  "wall_time": 205.3,
+  "frac_of_ceiling": 0.8912,
+  "dropped": false
+ },
+ "p17_L2": {
+  "value": 6207.974,
+  "status": "optimal",
+  "time": 80.3670072555542,
+  "Nb": 137,
+  "NY": 2517,
+  "dj": [
+   3,
+   5,
+   3
+  ],
+  "ncons": 5,
+  "p": 17,
+  "level": 2,
+  "z": [
+   0,
+   3,
+   0
+  ],
+  "Lambda_max": 5,
+  "ceiling": 8008,
+  "wall_time": 80.5,
+  "frac_of_ceiling": 0.7752,
+  "dropped": false
  }
 }
