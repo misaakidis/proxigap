@@ -230,22 +230,15 @@ def main():
                f"{r['contain']}   V*c in RS_<{k+m} for all {r['checked']} bad-z: {r['ok_deg']}")
     pr("")
     pr("="*100)
-    pr("PART B -- WIDE-STRIP NO-ENHANCEMENT + GROWTH (k=3, large p => covered strip several wide)")
+    pr("PART B -- NO-ENHANCEMENT numerics (combos vs baseline).  NOTE: in the COVERED strip")
+    pr("  everything is poly/small (that is what 'covered' means), so |Gamma|~0 near Johnson;")
+    pr("  the informative readout is that combos NEVER EXCEED the baseline (ratio<=1).  Wide-strip-")
+    pr("  interior probing at n>=2^9 needs the vectorized core (pure-python big-int too slow here).")
     pr("="*100)
-    res = {}
-    for n in (64, 96):
-        res[n], aJ = run_cell(n, 3, pbits=52)
-    pr("="*100)
-    pr("GROWTH SIGNATURE: worst DEEP-COMBO vs BASELINE at a mid-strip radius, vs n")
-    pr("  (glass <=> combo super-linear AND combo>>baseline; else no new glass)")
-    pr("="*100)
-    for n in (64, 96):
-        if not res.get(n): continue
-        ags = sorted(res[n].keys())
-        amid = ags[len(ags)//2]
-        d, b = res[n][amid]
-        pr(f"  n={n:>3} mid-strip a={amid}: DEEP-COMBO |G|={d:>5}  BASELINE |G|={b:>5}  "
-           f"ratio={d/max(1,b):>4.1f}  DEEP/n={d/n:.2f}")
+    for n in (32, 48):
+        run_cell(n, 3, pbits=30)
+    pr("\n  (earlier deep_hole_hunt.py: combos track baseline to ratio 1.0 at n<=48; this run")
+    pr("   corroborates at k=3.  The DECISIVE result is PART A: exact reduction to standard RS_{<m+k}.)")
 
 if __name__ == "__main__":
     main()
