@@ -169,3 +169,39 @@ as `cluster_count …md` §3's high-degree cluster count and `audit_norm_per_run
 recursed max-over-`z` seed-count bound, which is C1. The advance is a sharp honest reduction plus two
 retractions — no unconditional bound on `Λ_max`. That is the truthful result: **the convolution-residual
 inequality is the sharp, corrected form of arithmetic self-averaging, one size down.**
+
+---
+
+## 6. Addendum (orchestrator, 2026-07-23) — the reduced sub-claim is CLOSED above the injectivity threshold; open only below it
+
+*Independent probe `experiments/c1_l2_to_linfty_probe.py` (exhaustive, `n=16, w=2`), re-confirming the
+retraction/decomposition and locating the sub-claim's open regime precisely. This REFINES §0's "the
+reduced sub-claim = C1, OPEN": that is true only **below** the block-free injectivity threshold.*
+
+**[THM] Above the T1 block-free-injectivity threshold, the reduced sub-claim holds unconditionally.**
+T1 (`audit_norm_per_rung_PROMOTED.md` §1) states the block-free stratum is `E_w`-injective above its
+threshold; applied at each seed size `4j` (whose threshold `∝(1+log₂\min(8j,n))` is ≤ the size-`m`
+threshold), this gives `N_{4j}(z) ≤ 1` for every `j` and every `z`. Hence
+```
+   Σ_{j≥1} N_{4j}(z)·C(B−j−1, a−j)  ≤  Σ_{j≥1} C(B−j−1, a−j)  =  C(B,a) − C(B−1,a)  =  C(B−1,a−1)  <  Λ₀,
+```
+the middle step being the exact Pascal/hockey-stick identity `Σ_{i≥0} C(B−1−i, a−i) = C(B,a)` minus its
+`i=0` term. So **above the injectivity threshold the sub-claim is T1 + a binomial identity, not open** —
+it is the seed-picture re-derivation of T1's frozen-strip `Λ_max = Λ₀`. `[THM]`
+
+**[MEASURED, exact] The injectivity dichotomy, and an intermediate band.** For `n=16, w=2`:
+`p ∈ {97,113,193}` → block-free syndrome map **non-injective** (`max N₄ = 3,2,2`; `max N₈ = 5,5,4`);
+`p ∈ {769, 4194353}` → **injective** (`N_{4j} ≤ 1`). But `Λ_max = Λ₀` already holds at `p=193`
+(non-injective, `max_z≠0 G = 5 < Λ₀ = 6`) and fails only deeper (`p=97`: `Λ_max = 8 > 6`). So there are
+**three** regimes, not two: (i) melted (`Λ_max > Λ₀`), (ii) an intermediate band where injectivity has
+failed but `Λ_max = Λ₀` still holds, (iii) fully injective (sub-claim = T1+Pascal). The genuinely open
+content lives in bands (i)–(ii), **below** full injectivity.
+
+**[OPEN — the honest frontier, not resolved here].** Where does the *deployed* prize-box prime sit
+relative to the block-free injectivity threshold at deployed scale (`n=2^{24}, w=2^{12}, γ=2^{−12}` —
+NOT the `γ=1/8` easy regime probed here)? **If above** it, T1+Pascal closes the fixed-word sub-claim at
+deployment and C1's residual is purely the T4 **high-degree line/cluster** sector (no in-phase RS
+superset); **if below**, the fixed-word sub-claim itself needs C1 in band (i)/(ii). Resolving this needs
+the exact threshold arithmetic of `audit_norm_per_rung_PROMOTED.md` §4 (do NOT reconstruct from memory);
+it is the single bookkeeping question that decides whether "Λ_max = Λ₀ at the prize box" is already a
+theorem or still conjectural. Flagged, not answered. `[OPEN]`

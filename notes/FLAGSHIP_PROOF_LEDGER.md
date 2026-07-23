@@ -133,6 +133,14 @@ proximity-gap statement. `[THM]`
     sub-claim OPEN]`.
   - **In-phase is mandatory:** `(i)` fails out-of-phase (`p=97,113`; `Λ_max > Λ₀` at `z≠0`), so this
     is a phase statement, not a regime-free inequality. `[MEASURED, exact]`.
+  - **Refinement (2026-07-23, `STATUS_…` §6):** above the **T1 block-free-injectivity threshold** the
+    reduced sub-claim is **closed unconditionally** — `N_{4j}(z) ≤ 1` (T1) plus the Pascal identity
+    `Σ_{j≥1} C(B−j−1,a−j) = C(B−1,a−1) < Λ₀`. So it is C1-open **only below** that threshold (three
+    regimes measured: melted / intermediate `Λ_max=Λ₀`-but-non-injective / fully injective). **The one
+    bookkeeping question:** does the *deployed* prize-box prime sit above or below the injectivity
+    threshold (needs `audit_norm_per_rung §4` arithmetic)? Above ⇒ fixed-word `Λ_max=Λ₀` is already a
+    theorem there and C1's residual is purely the T4 high-degree line sector; below ⇒ the fixed-word
+    sub-claim itself needs C1. `[OPEN — decides theorem-vs-conjecture at deployment]`.
 - **Evidence.** Exceptional family `{1217,1249,2113,2273,2657}` at `n=32` classified, `Λ_max` stays
   2; resultant discriminator predictive 5/5; capacity law Poisson-exact; adversarial parameter
   mining: planted-defect fields effectively impossible, defender wins. `[MEASURED]`
