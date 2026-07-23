@@ -171,6 +171,24 @@ additive-vs-multiplicative asymmetry the deep-hole `(x−a)`-twist exposed arith
 stratum; additive ones do not). Two independent readings — arithmetic (twist collapse) and physical
 (no competing ordering) — predict the same no-glass, which is the honest strength of the grounding.
 
+**A real-material instance: solid helium [PHYSICS, cited; added 2026-07-23].** The cleanest physical
+realization of the competing-orderings prediction is **solid helium** — the archetypal quantum
+crystal. Its α phase is **hcp, space group `P6₃/mmc`, which contains a 6₃ screw axis** [PHYSICS,
+standard], and helium **never forms a glass**: it is single-component, unfrustrated, with one
+dominant ordering and no incompatible competitor — exactly the low-GFA/no-glass regime above, and a
+concrete crystal that *carries* a screw axis while not glassing. **Causation fence (load-bearing):**
+helium's no-glass is caused by its being **unfrustrated/pure**, NOT by the 6₃ axis — so helium
+instances the *frustration/competing-orderings* mechanism (§1.5–1.6), not a "screw ⇒ no glass"
+mechanism (which remains the [ANALOGY] of §3.2, screw-as-visual-rhyme). Two further honest rhymes,
+each tagged: (i) helium stays crystalline past the *classical* Lindemann melting criterion
+(Lindemann ratio ≈ 0.2, ~2× classical) because zero-point coherence holds it — structurally
+mirroring our rigidity holding the list bounded **past Johnson** (the internal "melting curve")
+[ANALOGY, structural rhyme]; (ii) helium needs pressure ≥ 25 bar to freeze (quantum fluctuations
+keep it fluid otherwise), mirroring our rigidity needing `log p` above threshold to "freeze" — the
+field size `p` plays helium's pressure [ANALOGY, parametric rhyme]. **Do NOT transfer helium's high
+compressibility** (~100× water) — helium is a *soft* crystal, our norm-rigidity is *stiff*; that
+axis is a disanalogy [flagged].
+
 **Fence (unchanged, reinforced §3.6):** this is a *predictor*, not a proof — GFA descriptors are
 heuristics, the glass transition is unsolved, and the transfer to μ_n is [ANALOGY] (exact only at
 the partition-function level; "helium does not know about μ_n"). The competing-orderings criterion
