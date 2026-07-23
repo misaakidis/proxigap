@@ -304,10 +304,21 @@ with two corrections that keep it precisely alive:**
   2.7·10⁴`). So closing C1 by this route needs Jo's **actual `O(K⁶)` engine** (or a new
   degree-bounding tool), not norm-rigidity alone — the "× norm-rigidity" in the borrow candidate is
   aspirational until the engine is read.
-- **What would decide it:** (1) the Jo PDF (still Cloudflare-403, no Wayback/arXiv) to read the
-  `O(K⁶)` engine's `h`-dependence; (2) a large-`n` (`n ≳ 2¹⁰`, `k~8`) `μ_n`-vs-generic-`L` `h`-sweep —
-  the `n≤64` probe is `0`-to-noise in the genuine window `[k+2, a_J]`. **Net: C1 has exactly one
-  precisely-located live thread, conditionally open, not closed.**
+
+**UPDATE — Jo PDF now read in full (`jo_1432_fulltext_audit.md`, `[VERIFIED source]`).** The engine
+is **agreement-set shortening**, and the "borrow Jo's engine × norm-rigidity" idea is **RETRACTED**:
+shortening `t=Θ(h)` coordinates gives an exponential transfer `r^{Θ(h)}` (Jo's own §5.4 barrier), and
+shortening `μ_n` **destroys the subgroup structure** norm-rigidity needs — the two are incompatible,
+not composable. Two upgrades: (a) **positioning** — Jo §5.4 states our *exact* target ("a positive
+constant relative improvement beyond Johnson on a prescribed smooth subgroup, small bad-count …
+progress requires new structural information about agreement sets on smooth domains") as HIS main
+open problem, so our arithmetic-surplus framing is his boundary, not just ours; (b) **refined C1
+lead `[HEURISTIC]`** — replace shortening with the structure-**preserving** fold `μ_n→μ_{n/2}`, whose
+per-fold transfer norm-rigidity controls (`log p`/fold) where the combinatorial `C(n,t)/C(T,t)` is
+exponential; the open crux is whether that fold-transfer stays poly on the **full** `|Γ|=N̄`, not just
+`Λ₀`. Under rigorous derivation now (`fold_as_shortening.md`, in flight). **Net: C1 has exactly one
+precisely-located live thread — fold-as-structure-preserving-shortening — conditionally open, not
+closed.**
 
 **Deployment status (this session, all judged).** The unconditional T1/T4 results, priced against
 real deployed FRI (`fri_deployment_benchmark.md`, `ethstark_absolute_bits.md`): the covered strip is a
