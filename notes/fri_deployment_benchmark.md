@@ -345,6 +345,16 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
   [THM] sector. **This is the highest-value FRI-native open task surfaced here, and until it is
   discharged the deployment recommendation (§5.3) is a research direction, not a deploy-today
   guarantee.**
+  **RESOLVED 2026-07-23 — NEGATIVE (`descent_e2_dial_attempt.md`):** the e₂-dial is **not
+  turnable**. Obstruction: the LOW-DEGREE/LOW-WEIGHT DUALITY — a low-weight (sparse-error) parent
+  has a full-degree odd part (`deg r_o = n₂−1` measured exact at n=16/32/64, two primes), so
+  capping the fold generator's degree forbids exactly the sparse errors soundness must catch. All
+  three rescue branches collapse onto closed corpus negatives (packing bound exponential past
+  Johnson; tower recursion = the list-object descent losing `log n`/rung). The fold sector stays
+  gated on **arithmetic self-averaging with no FRI-native shortcut** — the (c)-column's
+  conditionality is now known to be irreducible by FRI-specific structure. By-product [THM]: the
+  fold-peel identity `Fold_γ(c+e) = Fold_γ(c) + (e_e + γ e_o)` isolates the obstruction in the
+  single high-degree object `e_o`.
 - **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is unwritten and would
   extend our purchase to a real deployed system; the f=2 arithmetic is closed
   (`circle_domain_frobenius.md`) but the covered-strip statement over the circle domain is not.
