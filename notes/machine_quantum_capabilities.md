@@ -30,8 +30,14 @@ two stations.
 Quantum polynomial (RS) codes over F_p (Aharonov-Ben-Or fault tolerance) are CSS codes
 evaluated on our domains — quantum information protected by OUR crystal's order. QEC
 generally = crystalline order for quantum data (topological codes = its most rigid form).
-Open [OPEN]: a "quantum Diamantane" — Schumacher compression + syndrome structure; does a
-melting curve exist for quantum sources on mu_n?
+
+**Quantum Diamantane [RESOLVED → NEW-OBJECT, `quantum_diamantane.md`].** Coherent isometry
+`V:|M⟩ ↦ |E_w(M)⟩` on w-sparse supports exists iff above the classical melting curve
+([MEASURED] hydrogen atom); no-cloning dissolved by `V†`; classical double-duty splits into
+Knill–Laflamme `2w+1` vs Schumacher `S(ρ)`. Exact-linear opacity ≈2 [FORCED]
+(`quantum_c1_probe.md`); entropy floor needs dropping the syndrome interface. `E_w`
+Shor/HSP [KILLED] (`quantum_Ew_attack_probe.md`). Supersolid updates = transversal gates,
+ceiling Eastin–Knill. Closest family: Aharonov–Ben-Or Galois-qudit RS on `μ_n`.
 
 ## D. Entangled provers: the machine's ultimate reach [VERIFIED: MIP* = RE]
 

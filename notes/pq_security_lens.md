@@ -172,12 +172,14 @@ already accounts for).
 > **Guard-rail (analogy discipline, applied strictly).** This is an argument about **known
 > attack classes** (Grover on search, Ambainis on collision), not a proof of no quantum advantage.
 > It says: the code-layer attack surface is *structured and enumerated*, so the two generic
-> quantum speedups have no unstructured target here. It does **not** rule out a bespoke quantum
-> algorithm exploiting the algebraic structure of `μ_n` (e.g. a hidden-subgroup or period-finding
-> angle on the syndrome map) — the campaign has not analyzed that, and the corpus's `THE_ROOT`
-> (Frobenius trivial when `n | p−1`) is a *classical* rigidity statement, not a quantum one. Flag
-> for followup: is there a quantum period-finding attack on the `E_w` syndrome map? Not obviously,
-> but not excluded here.
+> quantum speedups have no unstructured target here.
+>
+> **§3c followup CLOSED 2026-07-24 (`quantum_Ew_attack_probe.md`).** The concrete
+> Shor/HSP/period-finding / hidden-shift angle on `E_w` is [KILLED]: the map is a public
+> linear syndrome whose kernel and cyclic equivariance are public — Fourier sampling returns
+> only the known row space; there is no secret period. Quantum BM/Prony recovers public words
+> only and cannot change a counting bound. Residual caveat: no general no-quantum-algorithm
+> theorem (DQI/RS soft-decoder literature is real but not reduced to an `E_w` forgery).
 
 ### 3.d The conjecture-drift inheritance is a quantum liability too [DERIV]
 
@@ -239,8 +241,8 @@ and they make the layer split (§1) an auditable output rather than a narrative.
 3. **There is no quantum target at the code layer — but say only that.** The bad list is the
    explicit, enumerable condensate; the gas is measured dead above capacity; Grover/Ambainis have
    no unstructured search to accelerate. This is an argument about **known attack classes**, not a
-   proof of no quantum advantage — a bespoke period-finding attack on the `E_w` syndrome map is a
-   flagged, un-analyzed followup.
+   proof of no quantum advantage. The concrete Shor/HSP angle on `E_w` is now
+   [KILLED] (`quantum_Ew_attack_probe.md`); residual: no general no-quantum-algorithm theorem.
 
 ## 6. Ledger of claims
 
@@ -265,7 +267,7 @@ and they make the layer split (§1) an auditable output rather than a narrative.
 - **The FS query-re-rolling subtlety** (§3b) means the "query counts unchanged" column depends on
   grinding doing its job; the conservative reading doubles both query counts and savings. Both
   are computed; neither erodes the proved-strip advantage.
-- **§3c is guard-railed to known attack classes.** The un-analyzed followup: a quantum
-  period-finding / hidden-subgroup angle on the `E_w` syndrome map. Not obviously available (the
-  map is not a group homomorphism in the required sense), but not excluded here.
+- **§3c Shor/HSP on `E_w`:** CLOSED — [KILLED] for the stated map
+  (`quantum_Ew_attack_probe.md`). Residual OPEN only as “no general no-algorithm theorem”
+  (DQI not reduced to forgery).
 - **Not touched (other agents):** SOS/SDP, PTE height bounds, gcd/subspace triage.

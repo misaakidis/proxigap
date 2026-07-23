@@ -42,7 +42,8 @@ no-cloning is dissolved (not obstructed) by reversibility.** Precisely, in one s
    - **correction** is governed by the **Knill–Laflamme distance `2w+1`** of the Galois-qudit RS code.
    The coherent isometry sits at the correction threshold (rate `2w` qudits, opacity price ≈ 2, exactly
    the classical figure); reaching the Schumacher floor `S(ρ)` is the **quantum analogue of Conjecture
-   C1** and is [OPEN], inherited verbatim from the classical opacity gap.
+   C1** — CLOSED as forced for exact linear `V` (`quantum_c1_probe.md`); residual OPEN only
+   if the syndrome/composable interface is dropped.
 
 4. **[VERIFIED source + ANALOGY] The supersolid claim is coherent and half-realized — its precise
    failure is Eastin–Knill.** "Quantum Diamantane = a QEC code on μ_n whose syndrome is the compressed
@@ -58,8 +59,16 @@ no-cloning is dissolved (not obstructed) by reversibility.** Precisely, in one s
 **Bottom line: [NEW-OBJECT, assembled from named literature, with one genuinely new named map (the
 coherent Diamantane isometry) whose existence threshold = the classical melting curve]. Not
 obstructed; no-cloning dissolved by reversibility. Two honest limits: Schumacher-optimality is the
-quantum C1 [OPEN], and universal frictionless updates are barred by Eastin–Knill [VERIFIED].**
-Sequel placement in §4.
+quantum C1 closed as [FORCED] for exact linear `V` (`quantum_c1_probe.md`), and universal
+frictionless updates are barred by Eastin–Knill [VERIFIED].** Sequel placement in §4.
+
+*Addendum 2026-07-24:* (i) existence boundary [MEASURED] on `(n=8,p=17)` —
+injective at `L=2w`, collisions at `L=2w−1`
+(`quantum_diamantane_isometry_measured.md`); (ii) quantum C1 [FORCED opacity 2 for exact
+linear] — Singleton/kernel distance, not an arithmetic conjecture
+(`quantum_c1_probe.md`); unrestricted flat sparse sources reach `S(ρ)` by reversible
+enumeration (nonlinear; drops the Diamantane interface); (iii) `E_w` Shor/HSP followup
+[KILLED] (`quantum_Ew_attack_probe.md`).*
 
 ---
 
@@ -163,11 +172,14 @@ The **two thresholds now separate** (they coincide only in the classical single-
 | **Knill–Laflamme distance `2w+1`** (= Galois-qudit RS `d`) | exact recovery / correction of `w` errors; existence of the isometry | sharp, exact; = the melting curve | the `2w` syndrome / unique-decoding boundary |
 | **Schumacher `S(ρ)`** (von Neumann entropy) | the *optimal* qudit rate | asymptotic-fidelity sharp; **the isometry does NOT reach it** (sits at `2w`, opacity 2) | the entropy floor `w·log₂ p`; Diamantane's opacity price above it |
 
-**[OPEN — the quantum C1.]** Closing the gap from the isometry's `2w` qudits down toward Schumacher's
-`S(ρ)` is the quantum form of "Shannon-optimal ⟺ C1" (`mdl_two_part_reading.md` §3): the assertion that
-the residual syndrome content is incompressible with no third structure. It inherits the
-`it_lens_for_fri_starks.md` §2 barrier verbatim (information theory delimits, cannot decide the arithmetic
-interior). The quantum framing adds a coordinate system, not a lever.
+**[CLOSED — quantum C1 for exact linear `V`; `quantum_c1_probe.md`.]** Exact global
+`F_p`-linear recovery of all `w`-sparse vectors forces `r ≥ 2w` (kernel distance + Singleton;
+RS attains). Measured sharp on the hydrogen atom
+(`quantum_diamantane_isometry_measured.md`). Not an Ancheta converse and not a self-averaging
+question. Unrestricted route to `S(ρ)`: reversible enumeration of the sparse alphabet
+(nonlinear; opacity → 1 flat) — quantum supplies no extra leverage. Residual [OPEN] only if one
+demands both entropy rate *and* the syndrome/composable Diamantane interface (constrained
+variant). Knill–Laflamme/CSS govern correction, not source-compression rate.
 
 ### 2.3 What EXISTS in the literature vs what is new [VERIFIED source]
 
@@ -255,7 +267,8 @@ Exact requirements for quantum Diamantane, stated as a specification:
    Berlekamp–Massey uncomputation [COMPUTED].
 3. **Decompression is `V†`** (reversible restoration), which is *why* no-cloning is respected — no second
    copy is ever formed [COMPUTED].
-4. **Rate = `2w` qudits, opacity price ≈ 2**; reaching Schumacher's `S(ρ)` is the **quantum C1** [OPEN].
+4. **Rate = `2w` qudits, opacity price ≈ 2** for exact linear `V` — [FORCED]
+   (`quantum_c1_probe.md`); entropy floor needs dropping the syndrome interface.
 5. **Correction threshold = Knill–Laflamme distance `2w+1`** of the code — distinct from the Schumacher
    *rate* threshold; the classical single-object coincidence splits [VERIFIED source + COMPUTED].
 6. **Supersolid updates = transversal logical gates**, frictionless up to the **Eastin–Knill** ceiling;
@@ -287,7 +300,7 @@ same open conjecture wearing a quantum coat.
 | 4 | QND stabilizer syndrome extraction reveals errors without collapsing logical data = the supersolid property, literal | [VERIFIED source + ANALOGY] |
 | 5 | `V:|M⟩↦|E_w(M)⟩` is an isometry ⟺ `E_w` injective on `w`-sparse supports ⟺ above the melting curve; sharp, identical boundary | [COMPUTED] |
 | 6 | No-cloning dissolved: decompression = `V†` (reversible BM), restores `|M⟩` with no second copy | [COMPUTED] |
-| 7 | Rate `2w` qudits, opacity price ≈ 2 (= classical); reaching `S(ρ)` = quantum C1 | [COMPUTED + OPEN] |
+| 7 | Rate `2w` / opacity ≈2 for exact linear `V` [FORCED]; unrestricted flat → `S(ρ)` by enumeration | [COMPUTED; probe] |
 | 8 | Two thresholds split: Knill–Laflamme distance `2w+1` (correction/existence) vs Schumacher `S(ρ)` (rate) | [VERIFIED source + COMPUTED] |
 | 9 | Quantum compressed sensing / sparse tomography = low-rank / many-copy / read-out regime — NOT the coherent object | [VERIFIED source] |
 | 10 | Supersolid updates = transversal logical gates; frictionless up to **Eastin–Knill**; universal comp. needs code-switching "phase change" | [VERIFIED source + ANALOGY] |
@@ -309,13 +322,13 @@ same open conjecture wearing a quantum coat.
 
 ## 7. Caveats and non-claims
 
-- **The isometry is not Schumacher-optimal.** It sits at the classical `2w`/opacity-2 point; the route to
-  `S(ρ)` is the quantum C1 [OPEN] and must not be claimed as achieved.
+- **The isometry is not Schumacher-optimal.** It sits at the forced `2w`/opacity-2 linear point;
+  reaching `S(ρ)` requires leaving the syndrome interface (`quantum_c1_probe.md`).
 - **"Lossless above the curve" is exact only for *existence/correction* (Knill–Laflamme), asymptotic for
   *rate* (Schumacher).** Do not merge the two the way the classical single object invites.
 - **The supersolid update picture is bounded by Eastin–Knill**; "frictionless" covers compression,
   correction, and the transversal (Clifford-like) layer only, never universal computation.
 - **This note asserts an assembly, not a new theorem.** Each part is standard; the named coherent map on
   `μ_n` and the melting-curve = isometry-existence identification are the contribution, both [COMPUTED].
-- **Not analyzed (flagged elsewhere, `pq_security_lens.md` §3c):** a bespoke quantum period-finding attack
-  on `E_w` itself; out of scope here, still open there.
+- **`E_w` Shor/HSP (`pq_security_lens.md` §3c):** CLOSED [KILLED] —
+  `quantum_Ew_attack_probe.md`. Residual: no general no-algorithm theorem (DQI not reduced).
