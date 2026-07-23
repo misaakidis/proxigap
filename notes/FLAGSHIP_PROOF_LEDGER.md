@@ -164,6 +164,28 @@ proximity-gap statement. `[THM]`
 - **Evidence.** Exceptional family `{1217,1249,2113,2273,2657}` at `n=32` classified, `Λ_max` stays
   2; resultant discriminator predictive 5/5; capacity law Poisson-exact; adversarial parameter
   mining: planted-defect fields effectively impossible, defender wins. `[MEASURED]`
+- **Two-track verdict (2026-07-23, `self_averaging_gate_after_two_tracks.md`).**
+  - **Spin-glass/concentration route FORECLOSED `[DERIV]`.** No rigorous self-averaging tool
+    (Guerra–Toninelli, Pastur–Shcherbina/Efron–Stein/McDiarmid, Ghirlanda–Guerra, ALR/KP) transfers:
+    the arithmetic disorder is a single object with no i.i.d. block, and — the deepest reason —
+    `Λ_max = max_z G(z)` is an **extremal / order-parameter** functional (the arithmetic analogue of
+    `P(q)`, which is exactly what does *not* self-average in a glass), so concentration collapses the
+    *mean* (= the annealed `A`, already owned) and recovering `max_z` costs a `~p²`-fibre union bound
+    `≥ log p` = the one factor `log n`. Confirms + deepens T3 (second-moment impossible).
+  - **Evidence-honesty correction `[RETRACTION-adjacent]`.** The affirmative evidence for C1 is
+    **thinner than the headline suggested**: the "adv680 `N̄ = O(n)` harmless floor" measures a
+    **near-codeword carve-out** generator (indicator, deg `n−1`, half weight), **not** the actual open
+    family (high in BOTH degree and weight, where the carve-out is vacuous). The open family itself has
+    **no direct worst-case measurement at separating scale**. The Track-3 "growth-law evidence for C1"
+    is withdrawn (measured a counting convention on the wrong generator). Honest stance: no
+    counterexample, clean structure, plausible truth, but **located doubt at the `max_z` step**.
+  - **`[FLAG]` reconciliation for the Lean-bridge owner:** does `mcaErrorLE_of_lineKernel_main` consume
+    the raw codeword count (`Θ(p)`) or the post-split sporadic count (`O(n)`)? The leader-translation
+    does **not** collapse the adv680 family at `m ≤ n/2` (tension with `cluster_count …§4` "family
+    evaporates"). Settle against `Proxigap/LineDecoding.lean`, not from agent notes.
+  - **Live routes (only these):** degree-6 character-SDP (positivity), big-monodromy Layer-2, and a
+    correctly-defined `N̄` on a genuinely-two-coordinate generator at a native `~2^128` field
+    (`n=2^12–2^16`). `[OPEN]`
 - **Provability flag.** `⟨SDP-3⟩` (level-3 character SDP) gates whether C1 is *provable* by the SOS
   route; parked (environment-limited), cited "measurement in progress" (`paper_v4_prep.md` §1).
 
