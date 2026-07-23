@@ -368,6 +368,15 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
   shortcut** — the (c)-column's conditionality is irreducible by FRI-specific structure.
   By-product [THM]: the fold-peel identity `Fold_γ(c+e) = Fold_γ(c) + (e_e + γ e_o)` isolates the
   obstruction in the single object `e_o`.
+  **PROTOCOL-LEVEL (2026-07-23, `deployment_reachability_amortization.md` +
+  `multiround_union_soundness_audit.md`, `[VERIFIED src]`):** the negative is not a per-fold
+  artifact — FRI's multi-round structure does NOT rescue it. FRI soundness is a *union* of
+  per-round proximity gaps (ethSTARK Thm 3 = BCIKS Thm 8.3, error `∝ (Σᵢ tᵢ)/q`); BCIKS batching is
+  within-round, not across the r independently-challenged rounds, so one un-provable fold-sector
+  term (one "lucky laundering fold") breaks the union, and the laundered word is never re-caught.
+  Q2: the gap is a **proof-gap, not a vulnerability** — worst-case `N̄ = O(n)` measured, no known
+  attack (n ≤ 64 scale caveat). One outstanding at-source check: 2026/858, 2026/861 (snippet-only,
+  appear to compose at sub-δ* radius, do not close our sector).
 - **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is now **WRITTEN**
   (`circle_covered_strip_transfer.md`, judge-confirmed): the abstract circle code carries a
   Goldilocks-budget strip (62-bit reading, [THM-grade list size]); what remains is the x-line↔RS

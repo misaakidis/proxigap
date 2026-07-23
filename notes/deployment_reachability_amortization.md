@@ -116,3 +116,16 @@ falsifiable, evidence-supported conjecture — the same one gating the whole cam
 - **`[FLAG]` for the FRI-source expert (parallel agent):** confirm §1's soundness structure (union of
   per-round proximity gaps + query soundness; no across-round batching tool) against BCIKS 2020 /
   DEEP-FRI at source. The negative rests on that structure being the standard one.
+  **RESOLVED 2026-07-23 — AFFIRMATIVE, `[VERIFIED src]` (`multiround_union_soundness_audit.md`).**
+  The union structure is verified: ethSTARK Thm 3 = `[BCI+20 Thm 8.3]` (BCIKS 2020/654) has
+  commit-phase error `∝ (Σᵢ tᵢ)/q` — an explicit sum over the r folding rounds — and BCIKS
+  correlated-agreement batching is WITHIN-round (the fold line is the `l=1` interleaved case), not
+  across the r independently-challenged rounds; no published tool beats the union. §1's negative
+  holds. **Strengthened:** the folding-vulnerable condition `wt(e_o)/n > γ` is the same inequality
+  as the descent §2.5 near-codeword vacuity and holds at EVERY far round in-strip, so the open
+  sector is reached at the FIRST fold — the §1 `[HEURISTIC]` "O(1) open rounds" hedge is moot; the
+  barrier is one open term's SIZE, not its count. **One outstanding check (honest):** the 2026
+  past-Johnson works 2026/858 (threshold-halving) and 2026/861 (action-orbit) were read at
+  snippet-level only (Cloudflare); the snippets show per-round composition at a conservative sub-δ*
+  radius, so they do not appear to close our sector, but a full read is the last step before
+  asserting "open at δ*" with certainty.
