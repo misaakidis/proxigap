@@ -95,7 +95,10 @@ Per deployed system (query term, at each system's actual (ρ, s, ζ)):
 code inherits the covered-strip Λ₀ list budget exactly (`z^d` isometry onto literal RS at dim
 K=2d+1; twin-coset = union of full μ_{d₀}-cosets, Experiment D verified), so this is a
 **Goldilocks-equivalent worst-case list-size budget** on the *deployed* code — conditional only on
-the shared self-averaging soundness gate. Residual: twin-coset rigidity measured, not re-derived.
+the shared self-averaging soundness gate. Residual (`twin_coset_rigidity.md`, judge-reviewed): the
+twin-coset Λ₀ *upper bound* is strongly evidenced ([THM] fold-descent + exhaustive in-strip numerics
+incl. p=127) but the per-rung base case is OPEN (coupling-elimination route refuted); the Λ₀ *count*
+is [THM].
 
 ## T6. ethSTARK in its own units ([MEASURED] `ethstark_calibration.py`; gate: eq. 10 reproduces published 79/104/140 to <0.15 bit)
 

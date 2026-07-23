@@ -187,8 +187,11 @@ the deployed dimension K=2d+1, and Stwo's twin-coset domain is a union of full �
 same Λ₀ classification applies (Experiment D verified). So this row now stands on the **same footing
 as Goldilocks** — a Goldilocks-equivalent worst-case **list-size** budget at the deployed rate,
 conditional only on the shared self-averaging soundness gate (not a claimable soundness radius).
-Honest residual: the twin-coset block-free *rigidity* is measured-consistent, not independently
-re-derived.
+Honest residual (`twin_coset_rigidity.md`, judge-reviewed): the twin-coset Λ₀ *upper bound*
+(block-free rigidity) is strongly evidenced — [THM] fold-descent recursion + exhaustive in-strip
+injectivity incl. the pure-2-power p=127 — but the per-rung injective *base case* on the two-arc
+domain is OPEN (the subgroup norm bound doesn't transfer verbatim; the coupling-elimination proof
+route was tried and refuted), so "same γ*" rests on numerics.
 
 - **(a) PROVEN** = unconditional Johnson floor at that `s`: `½log₂(1/ρ)` bits/query. This is what
   is actually proved today.
@@ -390,7 +393,9 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
   union-of-full-cosets Λ₀ transfer, Experiment D). So Stwo now stands on the **same footing as
   Goldilocks** for the worst-case **list-size** budget — the only remaining conditionality is the
   universal self-averaging soundness gate, identical to Goldilocks/ethSTARK. Residual: twin-coset
-  block-free *rigidity* is measured, not independently re-derived (the structured Λ₀ count is proved).
+  block-free *rigidity* upper bound is strongly evidenced ([THM] fold-descent + exhaustive in-strip
+  numerics incl. p=127) but the per-rung base case is OPEN (coupling-elimination route refuted); the
+  structured Λ₀ *count* is proved.
 - **Absolute-bit calibration**: a follow-up could plug our `−log₂Λ₀` and the commit-phase terms
   into ethSTARK's exact eq.10/eq.19 to produce the *system's-own-units* bit delta (rather than the
   leading-term comparison), sharpening the ethSTARK/Goldilocks recommendation to a production
