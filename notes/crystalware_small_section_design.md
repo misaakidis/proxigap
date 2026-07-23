@@ -4,6 +4,13 @@
 > Neumann anatomy MOVES HERE from Part II (new §2 "The Anatomy", carrying the
 > organ identities, the screw law, the dichotomy ledger with strength column, and
 > the per-rung ledger). Skeleton below otherwise stands.
+>
+> **CRISPED (same day) by crystalware_organizing_principle.md** (judged, 6-agent
+> workflow): the section's organizing principle is now the design discipline —
+> card/chart/stack priced by one ledger, with the proof-grade column on the
+> arithmetic crystal as the genuinely new element. That note's §3 gives the
+> operative 5-subsection structure (this note's skeleton merged into it) and the
+> grade-corrected print-ready forms.
 
 *2026-07-23, machine-algebra thread. User's restructuring: the Holographic Machine
 part ENDS by showing the exact system exists in nature; Crystalware then becomes a
