@@ -313,12 +313,22 @@ not composable. Two upgrades: (a) **positioning** — Jo §5.4 states our *exact
 constant relative improvement beyond Johnson on a prescribed smooth subgroup, small bad-count …
 progress requires new structural information about agreement sets on smooth domains") as HIS main
 open problem, so our arithmetic-surplus framing is his boundary, not just ours; (b) **refined C1
-lead `[HEURISTIC]`** — replace shortening with the structure-**preserving** fold `μ_n→μ_{n/2}`, whose
-per-fold transfer norm-rigidity controls (`log p`/fold) where the combinatorial `C(n,t)/C(T,t)` is
-exponential; the open crux is whether that fold-transfer stays poly on the **full** `|Γ|=N̄`, not just
-`Λ₀`. Under rigorous derivation now (`fold_as_shortening.md`, in flight). **Net: C1 has exactly one
-precisely-located live thread — fold-as-structure-preserving-shortening — conditionally open, not
-closed.**
+lead `[HEURISTIC]`** — the fold `μ_n→μ_{n/2}` as a structure-preserving substitute for shortening.
+
+**RESOLVED — fold-as-shortening FORECLOSED (`fold_as_shortening.md` + `judge_fold_as_shortening.md`).**
+The fold cannot substitute for shortening: shortening *raises* the rate to land within-Johnson; the
+fold *preserves* the rate and, by the exact identity `2δ_J − δ_J² = 1−ρ`, folds a parent at Johnson
+generically to **exactly capacity in one step** (every rate/scale) — the wrong direction, overshooting
+the whole strip. (The `|Γ|`-transfer arm is weaker/related-object; the overshoot arm is airtight.)
+Every algebraic decimation is `≥2`-to-1 and overshoots *more* (`1−ρ^{d/2}`), and ECFFT abandons `μ_n`
+(forfeits norm-rigidity) — so **no reduction variant works**.
+
+**Net (judge-corrected — the earlier "maximally cornered / one live thread" was an OVERCLAIM).** What
+is foreclosed is the **structure-preserving-REDUCTION subspace** (shortening ∪ fold). C1-the-inequality
+stays **OPEN**, and the corpus's **#1/#2 DIRECT vehicles are untouched and live: the degree-6 SDP-3 and
+the big-monodromy Layer-2** (neither is a reduction; both attack the coset-count inequality of §6
+directly). The one-factor-`log n` wall on the `N̄`/gas slice is real, but only the *reduction approaches*
+to it are closed; the direct attacks are the standing leads.
 
 **Deployment status (this session, all judged).** The unconditional T1/T4 results, priced against
 real deployed FRI (`fri_deployment_benchmark.md`, `ethstark_absolute_bits.md`): the covered strip is a
