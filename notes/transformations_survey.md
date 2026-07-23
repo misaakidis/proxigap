@@ -326,10 +326,11 @@ decode cliff (100% at k=8 → 0% at k=9, `W=64,w=8`) [MEASURED]; (C) cancellatio
 coefficients, forcible by a chosen-coefficient adversary [MEASURED].
 
 **Does this round's worst-case-list lens change its status? No.** The lens *reinforces* one link:
-in-network combining ≡ FRI batching, whose soundness is CA/MCA, and the DAS use of that batching
-inherits the whole `Λ_max` problem past Johnson (2026/1055) — i.e. network coding touches our
-past-Johnson work **only through the same DAS/FRIDA channel as #1**, not independently. The
-`k_max=⌊W/w⌋` law is a *unique-decoding* (Berlekamp–Massey) fact and is orthogonal to `Λ_max`.
+in-network combining ≡ FRI batching, whose soundness is CA/MCA (Johnson-proven; 2026/1055's DAS use
+stays at Johnson). Network coding therefore touches our **past-Johnson** work only through the same
+**conditional future-frontier** channel as #1 — i.e. only *if* a FRI-DAS is pushed past Johnson — not
+independently and not through any deployed or currently-built system. The `k_max=⌊W/w⌋` law is a
+*unique-decoding* (Berlekamp–Massey) fact, orthogonal to `Λ_max`.
 **Status: grounded, done; no redo warranted.** [GROUNDED corpus + MEASURED artifact]
 
 ---
@@ -390,10 +391,13 @@ past-Johnson work **only through the same DAS/FRIDA channel as #1**, not indepen
 - **DAS repricing table not built** (§1.2): the tractable, high-value follow-up — a FRI-DAS
   parameter set priced under unique / covered-strip / capacity, the DAS analogue of Track A's STARK
   table. Shares machinery with `fri_deployment_benchmark.md`.
-- **PDFs behind Cloudflare this session:** 2024/248, 2026/1055, 2023/1079 read via abstract/secondary
-  + prior corpus at-source; the *deep* technical claims (exact FRIDA consistency-criterion statement,
-  the 2026/1055 main theorem's radius/list-size dependence) inherit `crystalware_network_coding.md`'s
-  earlier at-source reading. Re-verify against the PDFs when a browser-capable fetch is available.
+- **PDFs behind Cloudflare this session:** 2024/248, 2026/1055, 2023/1079 read via **abstract** +
+  secondary sources; the *deep* technical claims (exact FRIDA consistency-criterion statement, the
+  2026/1055 main theorem's precise radius/list-size dependence) rest on **abstract-level** reading —
+  `crystalware_network_coding.md`'s backstop is itself abstract-level, NOT deep-PDF. The judge
+  independently re-confirmed the 2026/1055 and 2026/1367 abstracts verbatim, so the substance stands
+  at abstract level; re-verify against the PDFs (the Johnson-vs-past-Johnson radius above all) when a
+  browser-capable fetch is available.
 - **"List sparse recovery" prior-art pass** (§3.2) before any novelty claim on the above-threshold
   ambiguity count.
 - **Ligero/Brakedown exact proximity radius** per deployed implementation [OPEN-verify] (§2).
