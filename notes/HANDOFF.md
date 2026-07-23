@@ -43,6 +43,15 @@ material — NOT the contribution. (See notes/what_do_we_contribute.md — the r
   block-spin RG; `f=ord_n(p)` = mode degeneracy. Placed in paper Part I core (`our_hamiltonian.md`,
   `machine_has_a_hamiltonian.md`; magnetism physics fenced to the analogy appendix,
   `magnetism_and_information.md`, `natural_crystal_self_averaging_conjecture.md`).
+- **Geometry of C1 + physics verdict [synthesis, 2026-07-23]** — `geometry_of_c1_and_physics_verdict.md`.
+  The positive characterization: C1's object = the SUP-NORM of a Frobenius trace function on a
+  symplectic-monodromy sheaf over the cyclotomic base `μ_n⊂S¹` (Class A, not Griffiths; height-rarity
+  on the circle × sup-norm on the SL₂/USp manifold; the `log n` = the `L²→L^∞` mean→max gap). Plus:
+  (i) "no glass" ≠ C1 (condensate `Λ₀` proved vs moving cluster `N̄` open); (ii) the three-part physics
+  verdict (believe C1, prove it with arithmetic — SEVEN faces, one wall: moment/RMT/monodromy/spin-
+  glass/Harris/Griffiths/SDRG all annealed-bulk, blind to the quenched tail); (iii) the PROVABLE
+  export bridge (our monodromy is Altland–Zirnbauer Class C = spin-singlet BdG superconductors;
+  Katz–Sarnak gives the shared `USp` bulk law — same in the bulk, different in the tail).
 - Exceptional primes {1217,1249,2113,2273,2657} [MEASURED]; resultant discriminator
   (predictive 5/5); disguise ceiling; capacity law (quenched=annealed death, Poisson). The
   mining study: planted-defect fields are effectively impossible + defender wins.
