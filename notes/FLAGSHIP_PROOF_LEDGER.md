@@ -20,7 +20,7 @@ modulo the arithmetic self-averaging conjecture · `[OPEN]`.
 | **T1** | norm rigidity: each decimation step contributes a full `log p` | **[THM]**, audited | core `[LEAN 0]`, per-rung sharpening `[LEAN 1]` | not a prize *solution*; gives rigidity in the box, C1 still needed past the frozen strip |
 | **T2** | v=1 law: mod-`p²` separation at half the T1 threshold | **[THM/DERIV]** | — (paper-proof) | on the measured rung-1 exception locus; `w=2` degenerate corner excluded |
 | **T3** | delineation: missing `log n` = residue degree `f = ord_n(p)` | **[THM]** | Frobenius forcing verified `F_81` `[MEASURED]` | a *delineation*, not a prize attack; says nothing new about `f=1` directly |
-| **T4** | degree-stratified cluster ⇒ unconditional MCA past Johnson | **[THM] low-degree sector only** | bridge `[LEAN 0]`, carve-outs `[LEAN 0]` | high-degree sector is `[GATED: C1]`; naive lemma FALSE on raw lines (carve-outs load-bearing) |
+| **T4** | degree-stratified cluster ⇒ unconditional MCA past Johnson | **[THM] low-degree sector only** | bridge `[LEAN 0]`, carve-outs `[LEAN 0]` | high-degree sector `[GATED: C1]`, now reduced (2026-07-23) to `\|Γ\|≤poly` (# live challenges) — deg is a red herring; RS-locator + second-moment routes proved DEAD; = C1 |
 | **T5** | the `O(d₀)` agreement-level union | **[THM]** | — | a counting bound, not a proximity-gap by itself |
 | **C1** | arithmetic self-averaging: quenched `Λ_max` = annealed over primes, no glass | **[CONJECTURE]** | — | THE open item; = the *corrected* convolution residual (`STATUS_convolution_residual_inequality.md`; the naive form is [RETRACTED]) |
 
@@ -106,6 +106,20 @@ over-counts; **[RETRACTED]**, see §6.) No other flagship result depends on an o
 - **Fence (load-bearing).** The *naive* cluster lemma is **FALSE** on raw lines — the scalar and
   near-codeword carve-outs are required, not cosmetic. The high-degree sector is `[GATED: C1]`; it
   is not an independent open problem, it is "the one factor `log n`" (= C1).
+- **Sharpened (2026-07-23, `STATUS_high_degree_line_sector.md`).** The high-degree sector now has a
+  **degree-independent reduction `[THM]`**: `N̄ ≤ |Γ|·Λ₀`, `Γ = {γ : ∃c∈C, agr(c,f₁+γf₂)≥a}` = the
+  **live challenges**, `Λ₀ = O(n)` the per-word frozen-strip list (a `[THM]`). This keeps `C`
+  in-phase and localizes **all** difficulty into `|Γ|` — `deg f₂` is a **red herring** — sidestepping
+  the augmented-code obstruction. So the sole open sub-claim is `|Γ| ≤ poly(n)`, which **is** the
+  convolution residual `N_{4j}(z)` of `STATUS_convolution` §3 (a divisor-of-`Xⁿ−1` hitting count) —
+  *one problem, not two*. Two attack families proved **DEAD** `[THM negatives]`: the RS-locator /
+  resultant route is **vacuous** past unique decoding (the syndrome window is too short for a
+  Hankel minor); the **second-moment / any bounded-order concentration** is impossible (needs
+  `Ω(n)` moments = the full worst case). The `e₂`-axis has a genuine **middle gap** (width
+  `2δ−(1−ρ)`) past unique decoding where neither Lean carve-out applies — the deployed worst-case
+  fold line can sit there. Deployed FRI fold reduces *generically + conditionally* to Lemma A2, not
+  unconditionally (consistent with the parallel agent's descent-negative and
+  `deployment_reachability_amortization.md`).
 
 ## 5. T5 — the `O(d₀)` agreement-level union `[THM]`
 
