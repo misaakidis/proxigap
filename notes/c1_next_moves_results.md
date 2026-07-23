@@ -100,8 +100,11 @@ the right frame precisely BECAUSE each noble column carries its own anomaly fami
   (gas-alive, Λ_max = 5) is solving now — p17 staying high ⇒ positivity sees
   gas-death (the drop is arithmetic); p17 dropping comparably ⇒ level 3 is
   death-blind like level 2 (the drop is generic tightening) and the last
-  instantiable positivity channel closes pending the oracle bracket. No
-  verdict until p17_L3 lands; oracle bracket after.
+  instantiable positivity channel closes pending the oracle bracket. ⊳ Record metadata (full checkpoint): solve time 12642 s (~3.5 h),
+  status = optimal_inaccurate (SCS reduced tolerance — carry the caveat; the 4×
+  sub-ceiling gap is far beyond tolerance noise), driver's own flag
+  dropped = True. No verdict until p17_L3 lands (solving, started ~19:10Z,
+  expect ~3.5 h); oracle bracket after.
 - f=2 window completion sweep (running) → upgrades "sampled-empty" to exhaustive.
 - De-gassed exact enumeration at q=17; chunked r=9 pass for the 2657 core.
 - HANDOFF items to the parallel agent unchanged (review note §2B).
