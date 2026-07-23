@@ -89,7 +89,8 @@ families,” [NO-BRIDGE] as a shared protocol substrate.
   analogous to scrambling [ANALOGY; NO-BRIDGE].
 - **Magic ⟂ `f`:** transversal non-Clifford availability is not predicted by residue degree
   even on `F_{p^f}` / circle (`magic_above_f_probe.md`); defining-set Schur/Minkowski
-  structure is the criterion.
+  structure is the criterion — and **same `(f,|Ū|)` can give opposite CSS-T verdicts**
+  (`minkowski_defining_set_magic_probe.md`, `n=15` witness).
 - **Title-neighbour fence:** arXiv:2512.00607 is a conditional classical deterministic-
   computation geometry paper, with no quantum resource, verification mechanism, or
   holographic-physics transfer (`arxiv_2512_00607_probe.md`) [NO-BRIDGE].
@@ -98,21 +99,24 @@ families,” [NO-BRIDGE] as a shared protocol substrate.
 
 1. ~~Does `f` govern transversal-T on `μ_n⊂F_p^×`?~~ **CLOSED — vacuous**
    (`f_vs_transversal_T_probe.md`). ~~Dimension above: does `f`/`|Ū|` track magic
-   on `F_{p^f}` / circle?~~ **CLOSED — no** (`magic_above_f_probe.md`):
-   monomial triorthogonality passes at `f=1,2,4` (hydrogen; circle `(8,7)`;
-   extension `(16,3)`/`F_81`); controlled by exponent sums mod `n`, not residue
-   degree. Defining-set Minkowski structure remains the real criterion; `f` alone
-   is not a magic predictor.
+   on `F_{p^f}` / circle?~~ **CLOSED — no** (`magic_above_f_probe.md`).
+   ~~Same `f` and `|Ū|` ⇒ same CSS-T?~~ **CLOSED — NO** (`minkowski_defining_set_magic_probe.md`):
+   exact opposite verdicts at `n=15`, `f=4`, `|Ū|=5` (PASS `C1` vs FAIL `C3`);
+   Minkowski geometry of defining sets decides, not residue-degree summaries.
 2. ~~Mahadev CVQC on our crystals?~~ **CLOSED** — needs eTCF/trapdoor (LWE concrete);
    public `μ_n` FRI has no such secret (`mahadev_inversion_probe.md`).
 3. ~~Constrained quantum-C1 (Diamantane interface + near-`S(ρ)`)?~~ **CLOSED — forced
    ≥2 for exact interface** (`constrained_quantum_c1_probe.md`); named route only via
    average-case/approximate matched syndrome coding (drops exact all-support recovery).
-4. DQI/RS soft-decoder literature: any reduction to an `E_w` forgery?
-   (`quantum_Ew_attack_probe.md` residual).
+4. ~~DQI/RS soft-decoder → `E_w` forgery?~~ **CLOSED — non-transfer**
+   (`dqi_Ew_residual_close.md`); optimization/coset-sampling ≠ sparse fibre/opening.
 5. ~~Black-hole rate axis as capability framing~~ **CLOSED — narrow framing only**:
    protected-vacuum / capacity-for-protection vocabulary; no new capability or transfer
    theorem (`black_hole_capability_probe.md`).
 6. Split-prover FRI under entanglement — **OPEN HARD / proof gap only**: no published
    entangled-soundness theorem, attack, or repaired FRI construction
    (`entangled_fri_soundness_probe.md`).
+
+**Closed this round (cumulative):** fold ≠ Petz; Mahadev needs eTCF; `f` vacuous
+on-domain; magic ⟂ `f` even above; DQI ↛ `E_w` forgery; black-hole = framing only;
+constrained quantum-C1 forced ≥2 under exact interface.
