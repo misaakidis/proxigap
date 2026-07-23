@@ -318,29 +318,31 @@ pays the opacity price for linearity) and `SESSION_2026-07-22 dialogue captures`
 | 2 | CPISync (Minsky–Trachtenberg–Zippel) already owns "size ∝ #differences, independent of universe" via characteristic-polynomial encoding | [VERIFIED source: IEEE-IT 49(9) abstract] |
 | 3 | IBLT / Graphene: set reconciliation in space ∝ symmetric difference, independent of `n`; IBLT decode probabilistic | [VERIFIED: Wikipedia *IBLT* + search on E-G-U-V SIGCOMM 2011, Graphene CBT 2017] |
 | 4 | Decoder = Prony's method = Berlekamp–Massey = BCH decode = ℓ₀ sparse exact recovery; unique-decoding radius = exact-recovery threshold | [VERIFIED standard/textbook; Wikipedia *Prony's method* confirms recurrence+rooting mechanism] |
-| 5 | Candidate (i) condensate peel = syndrome coset-invariance (full coset is a codeword, vanishing geometric sum = "systematic absence"); mechanism classical, packaging on `μ_n` narrowly ours | [GROUNDED: compress.rs derivation; PARTIAL-ours] |
+| 5 | Candidate (i): mechanism classical (character-sum vanishing + generic linear-sketch code-coset invariance in DORS), but the peeled object — full multiplicative-subgroup cosets `ω^b·μ_{n/8}`, no analogue in primitive BCH on `F_{2^m}^×` (odd order) — is domain-specific and narrowly ours; peel is absent from DORS at source | [GROUNDED: compress.rs derivation + judge at-source DRS check; PARTIAL-ours, reinforced] |
 | 6 | Candidate (ii) implemented melting curve = classical unique-decoding radius `w`; the artifact does not operate past Johnson | [GROUNDED: compress.rs `AboveMeltingCurve`] |
 | 7 | Candidate (ii) `Λ_max` past Johnson on `μ_n` is ours, but is a decoding-radius theorem, not a compression property | [THM (paper) — but not a compressor claim] |
 | 8 | Candidate (iii) "Crystalline = Diamantane iterated" = ours as framing, shared `syndrome()` primitive, no theorem content; recursive FS soundness OPEN | [ANALOGY; OPEN for soundness] |
 | 9 | Random-sparse: Diamantane 4–16× above `log₂C(n,w)` and above Golomb–Rice | [MEASURED: bench_compressors_results.json] |
-| 10 | Structured: general-purpose compressors beat Diamantane 12–24× (byte-periodic cosets); sparse coders lose 7–16× to Diamantane on the same input | [MEASURED] |
-| 11 | Diamantane decode `O(n·w)` → 0.4–0.8 s at `n=2²⁰`, 100–1800× slower than Golomb/EF | [MEASURED] |
+| 10 | Structured: general-purpose compressors beat Diamantane ~6–18× per row (byte-periodic cosets); structure-blind sparse coders land at 0.81–1.50× the raw bitmap and 3.2–24.7× larger than Diamantane on the same input | [MEASURED; F1/F2 corrected post-judge] |
+| 11 | Diamantane decode `O(n·w)` → 0.4–0.8 s at `n=2²⁰`, ~100–1900× slower than Golomb/EF (max ≈1887×) | [MEASURED; F3 reconciled] |
 | 12 | Size-flat-in-`n` crossover vs Golomb at `n/w ≈ 2⁶²`(BabyBear)–`2¹²⁸`(Goldilocks): never practical | [COMPUTED] |
 | 13 | Diamantane's only non-classical distinction = identity with the FRI prover primitive (code reuse, not compression) | [GROUNDED: README, compress.rs] |
-| 14 | `cargo test --workspace` passes; `diamantane-demo` reproduces README grid exactly | [MEASURED this session] |
+| 14 | `cargo test --workspace` passes (22 unit — 10 crystalline + 12 diamantane — + 2 doctests); `diamantane-demo` reproduces README grid exactly | [MEASURED this session; F4 corrected] |
+| 15 | `Λ₀ = C(8,4) = 70` is decorative doc text; the condensate byte is a 256-state 8-bit mask and never computes 70 anywhere in `compress.rs` | [GROUNDED: compress.rs; F6] |
 
 **Correction guard (HANDOFF §4).** This note does not reintroduce any retracted overclaim; in
-particular it does not claim Diamantane beats entropy, does not claim the condensate is a novel
-lemma, and does not read "systematic absence / crystal" as a mechanism beyond the syndrome
-coset-invariance it names (PUN GUARD §5 applied and passed — the crystallography and coding
-vocabularies here denote the *same* vanishing geometric sum, which is why the condensate adds
-no capability).
+particular it does not claim Diamantane beats entropy, and does not read "systematic absence /
+crystal" as a mechanism beyond the character-sum vanishing it names (PUN GUARD §5 applied and
+passed — the crystallography and coding vocabularies denote the *same* vanishing sum). It also
+does not commit the *opposite* error: the peeled object (full multiplicative-subgroup cosets of
+the smooth domain) is genuinely absent from PinSketch and has no primitive-BCH analogue, so
+candidate (i) is PARTIAL-ours, not fully classical — the §CORRECTION block records the earlier
+draft's over-harshness on this point and on the §3.2 benchmark ratios.
 
-**Unverified / follow-up.** (a) The DORS and CPISync source PDFs did not text-extract cleanly
-via the fetch tool; the PinSketch construction and the CPISync mechanism are confirmed at the
-Wikipedia-quoting-source and abstract level respectively — a formula-level re-audit of the
-displayed BCH parameters and the rational-interpolation step is a cheap follow-up if
-formula-level `[VERIFIED source]` is wanted. Marked accordingly, not `[UNVERIFIED]`, since the
-constructions are standard and cross-checked against the corpus. (b) Whether any *impossibility*
-for plain RS as a lossless condenser exists remains OPEN (`LOSSLESS_CONDENSER_LENS.md` §5),
-orthogonal to this benchmark.
+**Unverified / follow-up.** (a) The PinSketch construction is now **[VERIFIED at source]** —
+the judge extracted `SS(w)=syn(x_w)` verbatim from DORS arXiv cs/0602007 §6 and confirmed the
+peel/condensate is absent from DORS (`notes/judge_diamantane_benchmark.md`). CPISync's
+mechanism remains confirmed at the abstract level; a formula-level re-audit of the
+rational-interpolation step is a cheap optional follow-up (the construction is standard). (b)
+Whether any *impossibility* for plain RS as a lossless condenser exists remains OPEN
+(`LOSSLESS_CONDENSER_LENS.md` §5), orthogonal to this benchmark.
