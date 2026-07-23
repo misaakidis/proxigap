@@ -12,8 +12,39 @@ contradicting `rust/README.md`, `rust/diamantane/src/compress.rs`, `mdl_two_part
 Reproducibility: `experiments/bench_compressors.py` (+ Rust harness
 `rust/diamantane/src/bin/bench_harness.rs`), inputs and Diamantane measurements in
 `experiments/bench_diamantane.json`, all coder results in
-`experiments/bench_compressors_results.json`. `cargo test --workspace` passes (12 unit + 2
-doctests in the run) and `diamantane-demo` reproduces the README grid exactly.
+`experiments/bench_compressors_results.json`. `cargo test --workspace` passes (22 unit — 10
+crystalline + 12 diamantane — + 2 doctests) and `diamantane-demo` reproduces the README grid
+exactly.
+
+---
+
+## CORRECTION (2026-07-23, post-judge) — over-harshness fixes, per RESEARCH_METHODOLOGY.md §6
+
+An independent adversarial judge (`notes/judge_diamantane_benchmark.md`, verdict
+**SOUND-WITH-CORRECTIONS**) re-ran the full benchmark at source and found the errors clustered
+**in the harsh direction** — a spin failure in a "no-spin" section, and one to own plainly. The
+verdict and every prior-art / ours-vs-classical adjudication stand unchanged; the fixes are
+quantitative and all in Diamantane's favour:
+
+- **[MAJOR, F1]** §3.2 previously claimed the structure-blind sparse coders land "6–13× worse
+  than even the raw `n`-bit bitmap." **FALSE.** From the committed JSON they land at
+  **0.81×–1.50× the raw bitmap** (Golomb/range mostly *below* it; Elias–Fano up to 1.5×) — i.e.
+  no better than storing the bitmap, not an order of magnitude above it. The "6–13×" was a
+  mislabeled copy of the sparse-÷-Diamantane ratio. Corrected in §3.2/§4.
+- **[MINOR, F2]** "general-purpose beats Diamantane 12×–24×" was a cross-row mix (the 24× pairs
+  an `n=2¹⁴` best-GP size with an `n=2¹⁶` Diamantane size). True **per-row** range is
+  **~6×–18×** (Goldilocks 12×–18×, BabyBear 6×–9×). Corrected in §3.2/§4.
+- **[MINOR, F3]** decode-slowdown range reconciled to **~100×–1900×** everywhere (measured max
+  ≈1887× at `n=2²⁰,w=128` vs Golomb decode; both the old "1000×" and "1800×" understated it).
+- **[MINOR, F4]** test count corrected from "12 unit" to **22 unit (10 crystalline + 12
+  diamantane) + 2 doctests**, matching the README.
+- **[MINOR, F5, in our favour]** candidate (i)'s justification sharpened: the generic
+  code-offset invariance in DRS is *not* the same object as the domain-specific full-`μ_{n/8}`-
+  coset invisibility (which has no analogue in standard primitive BCH on `F_{2^m}^×`, odd group
+  order). The at-source check (DRS arXiv cs/0602007 has **no** two-fluid decomposition; "coset"
+  appears once, in a bibliography entry) **reinforces** the PARTIAL verdict.
+- **[NIT, F6]** `Λ₀ = C(8,4) = 70` is decorative doc text; the condensate byte is a 256-state
+  bitmask and never computes 70. Stated accurately where mentioned.
 
 ---
 
@@ -27,7 +58,7 @@ Graphene).** The decode is Prony's method = Berlekamp–Massey = BCH syndrome de
 algorithm under three names. On the benchmark Diamantane **loses on both axes at every
 practical parameter**: on pure size it is **4×–16× above the position entropy `log₂C(n,w)` and
 4×–16× above the plain Golomb–Rice winner**; on time its `O(n·w)` reference decoder is
-**100×–1000× slower** than Golomb/Elias–Fano and blows up to 0.4–0.8 s at `n = 2²⁰` where the
+**~100×–1900× slower** than Golomb/Elias–Fano and blows up to 0.4–0.8 s at `n = 2²⁰` where the
 sparse coders finish in <0.5 ms.
 
 **What is genuinely ours is NOT in the artifact's compression behaviour.** It is upstream, in
@@ -67,7 +98,7 @@ shortest linear recurrence the `S_s` satisfy (Berlekamp–Massey) and rooting it
 
 | prior work | what it does | relation to Diamantane | tag |
 |---|---|---|---|
-| **PinSketch** — Dodis, Ostrovsky, Reyzin, Smith, *Fuzzy Extractors* (SIAM J. Comput. 2008; eprint 2003/235); set-difference sketch from Dodis–Reyzin–Smith | secure sketch of a set = **`SS(w) = syn(x_w)`**, the syndrome of the characteristic vector under a `[n, n−tα, 2t+1]` BCH code; size `≤ log₂C(n,t)`; recover by syndrome decoding | **This is Diamantane's exact mechanism.** Power sums = BCH syndrome; Berlekamp–Massey decode is identical. Diamantane compresses a set from scratch rather than a set *difference*, and side-channels the syndrome-invisible full cosets (the condensate byte) — otherwise the same object. | [VERIFIED source: Wikipedia *Secure sketch*, quoting `SS(w)=syn(x_w)`, the `[n,n−tα,2t+1]₂` BCH code, and size `k ≤ n − log(n choose t)`] |
+| **PinSketch** — Dodis, Ostrovsky, Reyzin, Smith, *Fuzzy Extractors* (SIAM J. Comput. 2008; eprint 2003/235); set-difference sketch from Dodis–Reyzin–Smith | secure sketch of a set = **`SS(w) = syn(x_w)`**, the syndrome of the characteristic vector under a `[n, n−tα, 2t+1]` BCH code; size `≤ log₂C(n,t)`; recover by syndrome decoding | **This is Diamantane's exact mechanism.** Power sums = BCH syndrome; Berlekamp–Massey decode is identical. Diamantane compresses a set from scratch rather than a set *difference*, and side-channels the syndrome-invisible full cosets (the condensate byte) — otherwise the same object. | [VERIFIED source: DORS arXiv cs/0602007 §6, *"the syndrome construction says that `SS(w) = syn(xw)`… an `(n−k)`-bit quantity"* — extracted at source by the judge, `notes/judge_diamantane_benchmark.md`; also Wikipedia *Secure sketch*. The judge confirms DORS contains **no** two-fluid decomposition and no full-subgroup-coset side-channel ("coset" occurs once, in a bibliography entry) — reinforcing candidate (i) PARTIAL.] |
 | **CPISync** — Minsky, Trachtenberg, Zippel, *Set Reconciliation with Nearly Optimal Communication Complexity*, IEEE-IT 49(9):2213–2218, 2003 | encode a set as a **characteristic polynomial**, transmit its evaluations (equivalently power sums), interpolate the ratio to recover the symmetric difference; communication `~ #differences m`, **independent of universe size** for sparse differences | Same primitive (power sums ↔ characteristic-polynomial coefficients via Newton's identities). CPISync **already owns "size independent of `n`"** — Diamantane's flat-in-`n` size is not new. | [VERIFIED source: IEEE-IT ref + abstract — "polynomial encoding of sets… nearly optimal communication complexity when the sets… are sparse"] |
 | **IBLT set reconciliation** — Eppstein, Goodrich, Uyeda, Varghese, *What's the Difference?*, SIGCOMM 2011; IBLT data structure: Goodrich & Mitzenmacher, Allerton 2011 | invertible Bloom lookup table reconciles two sets in space `O(d)`, `d = |symmetric difference|`, **independent of `n`**; probabilistic peeling decode | Same "size ∝ #differences, not `n`" regime. Differs: IBLT decode is *probabilistic* (can fail); the syndrome decode is *deterministic* — this is Diamantane's one honest edge over IBLT, and it is PinSketch's edge, not Diamantane's. | [VERIFIED: Wikipedia *IBLT* (attributes the data structure to Goodrich–Mitzenmacher 2011) + search on E-G-U-V SIGCOMM 2011] |
 | **Graphene** — Ozisik, Andresen, Bissias, Houmansadr, Levine, CBT 2017 | block propagation by set reconciliation: **Bloom filter + IBLT**; ≈10% of Compact Blocks' bytes | Deployed set-reconciliation system; size ∝ difference, not `n`. Same family; no algebraic domain. | [VERIFIED: search — "novel combination of a Bloom filter and an IBLT", "~10% of Compact Blocks"] |
@@ -86,29 +117,33 @@ COMPOSITION** (per methodology §8), and the composition is thin.
 ### (i) The two-fluid condensate peel via systematic absence — **PARTIAL, leaning CLASSICAL**
 
 *Claim:* full `μ_{d0}`-cosets (`d0 = n/8`) are syndrome-invisible on smooth 2-power domains
-and are peeled into the condensate byte with its `Λ₀ = C(8,4) = 70` accounting; this exploits
-extinction and is ours.
+and are peeled into the condensate byte (labelled `Λ₀ = C(8,4) = 70` in the docs — decorative
+crystallographic vocabulary, see below); this exploits extinction and is ours.
 
 **Skeptic.** A full block `{i : i ≡ b (mod 8)}` contributes
 `S_s = ω^{bs} Σ_j (ω^8)^{js} = 0` for all `1 ≤ s ≤ 2w < n/8`, because the geometric sum over a
-full coset of `μ_{n/8}` vanishes unless `(n/8) | s`. But "the indicator of a full coset lies in
-the kernel of the syndrome map" is exactly "**a full coset is a codeword**, and adding a
-codeword does not change the syndrome" — the *defining* coset-invariance of syndrome coding.
-DORS state plainly that a secure sketch reveals only the coset of the input. So the condensate
-is not exploiting a new lemma; it is quotienting out codewords the syndrome cannot see **by
-construction**. The crystallographic name "systematic absence / extinction" is the same
-vanishing geometric sum under a different vocabulary — and here that is **not a pun** (PUN GUARD
-§5 checked: it is genuinely the same mechanism), which is precisely why it does not add
-content. "Peel the dense structured part, sparse-code the residual" is the universal hybrid
-(RLE + residual) move in compression.
+full coset of `μ_{n/8}` vanishes unless `(n/8) | s`. The *generic* half of this is classical:
+DORS's `SS(w)=syn(x_w)` reveals only the coset of the input under the **code** `C` (the
+`x mod C` code-offset invariance), universal to any linear sketch. **But** — and this is where
+the earlier draft over-conceded — the condensate does not peel a generic `C`-coset; it peels a
+specific object, the full **multiplicative-subgroup** cosets `ω^b·μ_{n/8}`, which happen to be
+`C`-codewords *only because of the smooth 2-power structure of `μ_n`* (`8 | n`, window
+`2w < d0`). Standard primitive BCH on `F_{2^m}^×` has **no analogue**: that evaluation group
+has *odd* order `2^m − 1`, hence no index-8 subgroup and no full-coset invisibility at all (at
+source: the judge's DRS extract — DORS have no two-fluid decomposition; `notes/judge_diamantane_benchmark.md`).
+So the picture is: the *vanishing character sum* is classical (orthogonality, 1800s), and the
+generic code-coset invariance is DORS; the *choice to exploit the domain's own full subgroup
+cosets* is not in either and is the narrowly-ours part. The crystallographic name "systematic
+absence / extinction" for the vanishing sum is **not a pun** (PUN GUARD §5: same math), but the
+*object* it names is domain-specific.
 
-**Adjudication: PARTIAL.** The mechanism (syndrome coset-invariance) is CLASSICAL. What is
-narrowly ours is the *packaging*: on `μ_n` the syndrome-invisible codewords one chooses to
-side-channel are the full `μ_{n/8}`-cosets, enumerable in exactly one byte (8 blocks), and the
-byte is *needed* for losslessness-from-scratch (a pure PinSketch difference-sketch would lose
-the invisible cosets). That is a real but small engineering choice, not a new capability. **No
-novelty is claimed over extinction-aware / coset-structured coding; the condensate is
-coset-invariance made explicit.**
+**Adjudication: PARTIAL.** Mechanism (character-sum vanishing + linear-sketch coset invariance)
+CLASSICAL; the composition — side-channelling the smooth domain's full `μ_{n/8}`-cosets, which
+have no counterpart in ordinary BCH, enumerable in one byte, and *needed* for
+losslessness-from-scratch (a pure PinSketch difference-sketch would silently lose the invisible
+cosets) — is genuinely ours, a touch more so than "coset-invariance made explicit" would
+suggest. It remains a narrow, domain-specific engineering choice, not a new capability, so
+PARTIAL stands — now with an at-source negative (the peel is absent from PinSketch) behind it.
 
 ### (ii) The melting curve as the worst-case-list statement — compressor boundary **CLASSICAL**; `Λ_max` past Johnson **OURS but not exercised here**
 

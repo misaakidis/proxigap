@@ -247,13 +247,17 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
    multiplicative theory — a deployer on those domains should not import our strip; the additive
    case is *adversarially worse* (BKR native), the circle case is open pending the f=2 transfer.
 
-3. **Parameter placement inside the covered strip.** For a Goldilocks/ethSTARK-class deployment,
-   do not sit at Johnson and do not sit at capacity. Place the proximity parameter at
-   `δ* = 1−ρ−γ*` (top of the covered strip): a Goldilocks deployment at `n=2^20, ρ=1/2` can move
-   from `δ_J=0.293` to `δ*=0.336` and **prove** the same target with **26 fewer queries (13%)** —
-   no conjecture consumed — *once the transfer is discharged*. Pushing all the way to capacity is
-   both unproved and, per `FRI_TRANSFER.md` §5, self-defeating past the condensate-tax optimum
-   (`γ≈1/26`).
+3. **Parameter placement inside the covered strip — a research target, NOT a deploy-today
+   recommendation.** For a Goldilocks/ethSTARK-class deployment, the *goal* is to place the
+   proximity parameter at `δ* = 1−ρ−γ*` (top of the covered strip): a Goldilocks deployment at
+   `n=2^20, ρ=1/2` would move from `δ_J=0.293` to `δ*=0.336` and prove the same target with 26
+   fewer queries (13%). **But this is not proved-sound today.** The move rests on R1's *list-size*
+   bound plus the list→proximity-gap transfer at `δ*`, and that transfer is **OPEN for the
+   worst-case (high-degree) fold line** (only scalar/near-cw/low-degree lines are [THM], R2). So a
+   deployer sitting at `δ*` now would be relying on an unproved proximity-gap statement, not a
+   theorem — "no conjecture consumed" holds only *after* the transfer is discharged. Until then,
+   Johnson (`δ_J`) is the honest proved radius. (Pushing all the way to capacity is both unproved
+   and, per `FRI_TRANSFER.md` §5, self-defeating past the condensate-tax optimum `γ≈1/26`.)
 
 4. **Setup inspection.** At deployed `n≥2^16, p≥2^31` the exceptional-prime screen is **not worth
    running** — accident density `<2^{−10}` (R7). The one live hygiene rule is structural: pure
@@ -267,8 +271,10 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
    `security_bits_ledger.md` §4.3). Our covered strip removes the conjecture **only inside
    `(γ*,γ_J)` for Goldilocks-class fields, and only modulo the list→proximity-gap transfer** — the
    single named lemma (`ca_transfer_covered_cells.md` §3), whose fixed-word half is [THM] (R1) and
-   whose low-degree/fold-native line half is [THM] (R2), leaving the high-degree generator half =
-   the arithmetic self-averaging conjecture = the campaign's one factor `log n`.
+   whose **scalar / near-codeword / low-degree (`d₂ ≲ 0.8t`) line half is [THM] (R2)**, leaving the
+   high-degree generator half — **which includes the general adversarial FRI fold line (`d₂ ≈ n/2`;
+   covered only under the open child-rate degree-capping descent)** — = the arithmetic
+   self-averaging conjecture = the campaign's one factor `log n`.
 
 ---
 
@@ -282,11 +288,14 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
    BabyBear/KoalaBear/M31 for all `n≥2^16`; the m-lens covers only the low-weight sector, not the
    deployed `m≈ρn` worst case. Do not read R1 as covering RISC Zero / SP1 / Plonky3-small-field /
    Stwo.
-3. **The (c) bits are conditional.** They require the list→proximity-gap transfer at `δ*`. R1
-   proves the *list size*; the transfer to the *soundness error* is [THM] only for the low-degree /
-   scalar / near-codeword / fold-native line sector (R2), and gated on self-averaging for the
-   high-degree sector. The table's (c) column is "what proved-past-Johnson buys *if* the transfer
-   holds."
+3. **The (c) bits are conditional, and the FRI-relevant case is the OPEN half.** They require the
+   list→proximity-gap transfer at `δ*`. R1 proves the *list size*; the transfer to the *soundness
+   error* is [THM] only for the **scalar / near-codeword / low-degree (`d₂ ≲ 0.8t`)** line sector
+   (R2), and gated on self-averaging for the high-degree sector — **which includes the general FRI
+   fold line** (`d₂ ≈ n/2`, covered only under the still-open child-rate degree-capping descent,
+   `cluster_count...§8`). So for the deployment-relevant object (the fold) the transfer is **open**,
+   not proved. The table's (c) column is "what proved-past-Johnson list size buys *if* the transfer
+   holds" — a research target, not a deployed guarantee.
 4. **Absolute bits in §3 are leading-term.** They omit the additive commit-phase / interleaving /
    list-size terms (~20–25 bits), which is why they exceed the systems' published targets. Only the
    (a):(b):(c) ratio at fixed `s` is exact. For a system's true published bits, use its own formula.
@@ -306,7 +315,7 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
 | claim | tag |
 |---|---|
 | R1 covered-strip past-Johnson list bound `Λ_max=Λ₀`, `γ*=(1+log₂n)/(2log₂p)`, margins 81–84 bits | **[THM]** `audit_norm_per_rung_PROMOTED.md` |
-| R2 degree-stratified cluster [THM]: unconditional `ε_mca≤poly/|𝔽|` for low-degree/scalar/near-cw/fold lines; chain `ε_pg≤ε_ca≤ε_mca` | **[THM]** (+ LEAN bridge) `cluster_count_covered_cells_degree_stratified.md` |
+| R2 degree-stratified cluster [THM]: unconditional `ε_mca≤poly/|𝔽|` for scalar/near-cw/low-degree (`d₂≲0.8t`) lines ONLY; general FRI fold lines (`d₂≈n/2`) are the open self-averaging half; chain `ε_pg≤ε_ca≤ε_mca` | **[THM]** (low-deg sector; + LEAN bridge) `cluster_count_covered_cells_degree_stratified.md` §8 |
 | R3 delineation `f=ord_n(p)`; missing log n = residue degree; `f=1` is the hard locus | **[THM]** (Frobenius) + **[DERIV]** `incomplete_splitting_delineation.md` |
 | R4 saturation boundary = Crites–Stewart corrected boundary, identical to 6 decimals | **[VERIFIED, exact]** `crites_stewart.md` |
 | every high-perf deployment prices each query as `log₂(1/ρ)` bits (capacity/conjectured) | **[VERIFIED src]** (ethSTARK, RISC0, SP1, Plonky3, Stone, Stwo) |
@@ -319,18 +328,23 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
 | Binius additive domains; BKR bad configs native; list-decoding regime up to Johnson | **[VERIFIED src]** 2023/1784, 2024/504 + `it_lens_for_fri_starks.md` §3.2 |
 | conjectured→proven gap `(b)/(a)=2.00` at every rate | **[MEASURED]** = `security_bits_ledger.md` §1.2 |
 | covered strip nonempty iff `log₂p≳60`; EMPTY at all 31-bit deployed fields; nonempty ethSTARK-p/Goldilocks | **[MEASURED]** `experiments/fri_pricing_table.py` |
-| ethSTARK proven-mode: +25 proved bits at s=104 from covered strip (δ*=0.578 vs δ_J=0.5) | **[DERIV from THM]** — CONDITIONAL on list→gap transfer |
+| ethSTARK proven-mode: +25 proved *list-size* bits at s=104 from covered strip (δ*=0.578 vs δ_J=0.5) | **[DERIV from THM]** — soundness-bit conversion CONDITIONAL on list→gap transfer, OPEN for the worst-case fold line |
+| recovery fraction of the factor-2 in the strip: ~15–27% depending on rate (≈18% at ρ=1/2, peak ≈27% near ρ=1/4; ~5–7% at ρ=1/16) | **[MEASURED]** `experiments/fri_pricing_table.py` |
+| R2 low-degree [THM] sector is itself large-field-gated (`log₂p>31.6` even for descent-capped fold `d₂≈0.25n`) → 31-bit negative holds for R2 too | **[MEASURED]** (judge recompute, upheld) |
 | our strip N/A to circle-M31 (needs f=2 twisted analog) and to Binius (opposite geometry) | **[DERIV]** |
 | exceptional-prime screen negligible at deployed scale (`n³/p²<2^{−10}`) | **[MEASURED]** `deployed_field_design_and_ledger.md` §3.4 |
 
 ## 8. Caveats and followups
 
 - **The single deliverable that converts (c) from conditional to unconditional** is the
-  list→proximity-gap transfer at `δ*` in covered cells — [THM] for the low-degree/fold-native line
-  sector (R2), gated on self-averaging for high-degree lines. A descent argument capping the FRI
-  fold generator's degree at child rate (`cluster_count...` §8, the `e₂`-dial) would land the *fold
-  sector* — all a deployed FRI verifier actually needs — in the [THM] sector. **Highest-value
-  FRI-native open task surfaced here.**
+  list→proximity-gap transfer at `δ*` in covered cells — [THM] for the scalar / near-codeword /
+  low-degree (`d₂ ≲ 0.8t`) line sector (R2), but **OPEN (gated on self-averaging) for the general
+  FRI fold line**, whose generator is high-degree (`d₂ ≈ n/2`). The concrete open sub-task: a
+  descent argument capping the FRI fold generator's degree at child rate (`cluster_count...` §8,
+  the `e₂`-dial) would land the *fold sector* — all a deployed FRI verifier actually needs — in the
+  [THM] sector. **This is the highest-value FRI-native open task surfaced here, and until it is
+  discharged the deployment recommendation (§5.3) is a research direction, not a deploy-today
+  guarantee.**
 - **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is unwritten and would
   extend our purchase to a real deployed system; the f=2 arithmetic is closed
   (`circle_domain_frobenius.md`) but the covered-strip statement over the circle domain is not.
