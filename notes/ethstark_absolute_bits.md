@@ -18,8 +18,9 @@ source. Tags per `RESEARCH_METHODOLOGY.md` §3; admissibility + PUN GUARD obeyed
 
 **The validation gate PASSES: eq. (10) (Theorem 3 = [BCI+20] Thm 8.3) reproduces ethSTARK's own
 published proven triples `s = 79 @ 80b`, `s = 104 @ 100b`, `s = 140 @ 128b` to within <0.15 bit**
-(computed λ = 80.43 / 99.87 / 127.87; each published `s` clears its target and `s−1` falls short;
-the minimal clearing `s` is within ±1 of the published value, the residual being the eq. (18)
+(computed λ = 80.43 / 99.87 / 127.87; the 80b point clears its target while the 100b/128b points
+fall ~0.13 bit short — i.e. strict clearing needs `s+1` there — so the minimal clearing `s` is
+within ±1 of the published value in every case, the residual being the eq. (18)
 `min{·}−1` rounding + integer‑`s` + exact‑rate correction). The commit-phase terms of eq. (10)
 are non-binding at the paper's chosen `e=3` (−log₂ = 132.9 / 138.2 bits ≫ target); the query term
 `(√ρ(1+1/2m))^s` at `m=3` (0.7776 bits/query) dominates. **Because the gate passes, the
