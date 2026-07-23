@@ -185,3 +185,57 @@ identifiers; no toolchain in container, no code written. Fingerprints of deploye
 fields recomputed in-session (0 mismatches). Corpus anchors:
 periodic_table_information_crystals.md, physical_crystal_of_the_domain.md (two
 shadows), storyline_three_movements.md, FLAGSHIP_PROOF_LEDGER.md.
+
+## Addendum (same day): nature's periodic table of crystal structures — the third vertex
+
+*User-supplied pointer: en.wikipedia.org/wiki/Periodic_table_(crystal_structure).
+Fetched and folded in. This is a cousin our prior-art sweep MISSED — closer in name
+than anything found (IRDS, Idreos, TQC, Fano) — and it completes a triangle.*
+
+**What it is [VERIFIED lit, fetched].** The standard periodic table annotated by the
+crystal structure each ELEMENT adopts — at STP and at melting point, elements shaded
+by Bravais lattice, structures given as Strukturbericht types (A1 = fcc/Cu-type,
+A2 = bcc/W-type, A3 = hcp/Mg-type, A4 = diamond cubic) with space groups and lattice
+parameters. Documented trends: alkali metals bcc; Cu/Ag/Au (group 11) fcc;
+lanthanides predominantly hexagonal; Si and Ge diamond cubic (our catalog's charge
+row). Licensed anomalies of its own: α-Mn (58 atoms/cell, four inequivalent
+environments), β-B (105 atoms/cell, ground state "not fully settled"), α-Ga
+(anisotropic orthorhombic), Po — the ONLY simple-cubic element (the naive textbook
+lattice realized exactly once in nature). Pervasive allotropy (α/β/γ forms under
+temperature/pressure).
+
+**The triangle of tables, with arrow directions.**
+- (i) NATURE'S: Z → crystal structure — crystal structure as a (weakly) periodic
+  PROPERTY of the elements. Recurrence down groups, no strict law stated (the
+  article makes no formal periodicity claim), anomalies α-Mn/β-B/Po.
+- (ii) OUR TABLE A: the crystal family μ_{2^k} given its OWN periodic table — the
+  splitting chart, element = residue class, law EXACT (Artin reciprocity).
+- (iii) OUR ORGAN GRID: information crystals → machine organ, licensed catalog.
+
+The inversion is now one sentence: **nature's table says which crystal each element
+becomes; our table says which element each crystal instance is.** The arrow reverses
+— structure-as-property-of-Z versus arithmetic-class-as-element-of-a-structure.
+
+**Scorecard placement [honest calibration].** Nature's crystal-structure table is
+itself only WEAKLY periodic: structure recurs down groups but is not a strict
+function of Z; grounding (packing energetics, DFT) is deferred and has hard cases
+(β-B unsettled). Epistemically it sits closer to our organ grid than to our Table A.
+That sharpens the round's punchline rather than weakening it: even in nature, the
+crystal-structure column of the periodic table is empirical-with-trends — Table A
+being EXACT is the anomaly among periodic tables, because its law is reciprocity,
+not energetics.
+
+**One light rhyme [FRAMING].** Nature's conditions axis (T, P → allotropy: α-Po →
+β-Po at melting) corresponds to our tower level k (a prime's structure changes at
+its threshold τ: f = 1 flat, then doubling). Same element, different structure under
+different conditions — in ours, "conditions" = how far up the tower you ask.
+
+**Fence update.** Add to the prior-art fence (supplementing
+periodic_table_information_crystals.md §6, as an addendum here rather than a
+rewrite of the judged note): "Periodic table (crystal structure)" (Wikipedia;
+Strukturbericht/Pearson data) — crystal structure tabulated OVER the chemical
+elements; scope-disjoint from both our tables (it indexes atomic matter by Z, not
+information crystals by organ, and it is not a splitting chart), but it is the
+canonical prior instance of "periodic table" and "crystal structure" in one object,
+and our search should have surfaced it. Scope stamp of the original sweep stands
+corrected by user contribution.
