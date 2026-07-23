@@ -53,38 +53,44 @@ were reworded.)*
 ## 0. Verdict, front-loaded
 
 > **The fold sector does NOT land in the [THM] sector. The e₂-dial is not turnable, and the
-> obstruction is a clean, corpus-native structural fact — the LOW-DEGREE / LOW-WEIGHT DUALITY:**
+> obstruction is a clean, corpus-native structural fact — a TWO-COORDINATE ESCAPE:**
 >
-> The degree-stratified cluster [THM] is unconditional exactly for generator lines whose generator
-> is a **low-degree polynomial** (`deg f₂ < t`). The deployed FRI fold line's generator is `r_o` =
-> the **odd decimation of the committed parent word**. For any parent that is not itself a codeword
-> — i.e. carrying the sparse **low-WEIGHT** error that is the FRI adversary's entire freedom and
-> the object of list-decoding — `r_o` has degree `≈ n/2 ≫ t`, because **a low-weight (sparse-
-> support) word has a full-degree interpolant**. Low degree and low weight are the two *dual*
-> coordinates of the whole problem; the [THM] sector is defined by low degree, the FRI adversary
-> lives in low weight, and the fold maps the one into the other. **Capping the fold generator's
-> degree = forbidding exactly the sparse errors soundness must catch.** `[THM, elementary +
-> MEASURED exact]`.
+> The degree-stratified cluster [THM] gives unconditional `ε_mca ≤ poly(n)/|𝔽|` for a generator
+> line in either of **two low-* [THM] sectors**: (i) **low-degree** generator (`deg f₂ < t`), or
+> (ii) **low-weight / near-codeword** generator (`f₂` = codeword off a small set `E`, cost `0` at
+> proximity loss `|E|/n`). [The scalar carve-out is the degenerate `E = ∅` case of (ii).] The
+> deployed FRI fold line's generator is `r_o` = the **odd decimation of the committed parent word**,
+> and by the peel identity `r_o = c_o + e_o` (`c_o ∈ C_{i+1}`, `e_o` = odd part of the error). The
+> worst-case (folding-vulnerable) fold generator is **HIGH IN BOTH dual coordinates and so evades
+> both sectors**:
+> - **high degree** — `deg e_o ≈ n_{i+1} − 1 ≫ t` for *any* nonzero non-antipodal error (a generic
+>   word has a full-degree interpolant); the low-degree sector fails.
+> - **high weight** — `wt(e_o)/n ≈ 2δ*` (a *constant fraction*, measured 0.44–0.50), so the
+>   near-codeword sector's two-radius statement is **VACUOUS**: it certifies soundness only for
+>   words `≈3δ*`-far, which exceeds the RS covering radius `1−ρ` (`DAS 1.01 > 0.5`; `ethSTARK
+>   1.68 > 0.75`) — no such word exists.
 >
-> The `e₂`-dial's two escape branches each collapse onto an already-closed corpus negative:
-> - **degree route** (make `deg r_o < t`): impossible for a genuine error, by the duality above;
-> - **proximity route, "far" branch** (`r_o` far from the child code ⟹ small agreement excess ⟹
->   packing bound): the packing bound is **exponential past Johnson** (`cluster... §2.2`) — no good;
-> - **proximity route, "close" branch** (`r_o` near the child code ⟹ recurse to the child rung):
->   the recursion **is** the fold-tower descent of the list object, which loses a factor `log n`
->   per rung and needs `p ≥ n^{1/γ}` — **closed negatively** in `fold_descent_contraction.md`.
+> `[THM, elementary + MEASURED exact]`. Low degree and low weight are the two dual coordinates of the
+> whole problem (the m/w duality the corpus is built on); the FRI error is a δ*-far constant fraction
+> that is high in **both**, so the fold carries the adversary's freedom outside both [THM] sectors at
+> once. The `e₂`-dial's remaining branches also collapse onto already-closed corpus negatives:
+> - **proximity, "far" branch** (`r_o` far from the child code ⟹ small agreement excess ⟹ packing
+>   bound): the packing bound is **exponential past Johnson** (`cluster... §2.2`) — no good;
+> - **proximity, "close"/recursion branch** (recurse to the child rung): the recursion **is** the
+>   fold-tower descent of the list object, which loses a factor `log n` per rung and needs
+>   `p ≥ n^{1/γ}` — **closed negatively** in `fold_descent_contraction.md`.
 >
-> All three are the same wall (the campaign's one factor `log n` = arithmetic self-averaging) seen
-> from three sides. **`(c)` stays conditional on self-averaging.** Empirically the fold sector
-> *does* self-average (bad-γ fraction `O(n)/|𝔽|` in covered cells, `cluster... §5`), so the
-> `(c)`-numbers are very likely correct — but no unconditional proof is available, and I can now say
-> *precisely why* the FRI-native route (which looked strictly easier) is not.
+> All routes are the same wall (the campaign's one factor `log n` = arithmetic self-averaging).
+> **`(c)` stays conditional on self-averaging.** Empirically the fold sector *does* self-average
+> (bad-γ fraction `O(n)/|𝔽|` in covered cells, `cluster... §5`), so the `(c)`-numbers are very likely
+> correct — but no unconditional proof is available, and I can now say *precisely why* the FRI-native
+> route (which looked strictly easier) is not.
 
-**One genuinely new positive by-product** (the fold-peel identity, §2, elementary [THM], exact in
+**One genuinely new positive by-product** (the fold-peel identity, §2.1, elementary [THM], exact in
 the validator): `Fold_γ(c+e) = Fold_γ(c) + (e_e + γ·e_o)` — the fold of a near-codeword parent is a
 **child codeword plus the folded error**, with generator `e_o` = odd part of the error. This
 reduces the fold cluster count to a moving-line list around the folded error, cleanly isolating the
-obstruction in the single high-degree object `e_o`.
+obstruction in the single object `e_o` (high in both degree and weight).
 
 ---
 
@@ -143,39 +149,44 @@ Two facts make this useful:
 > **[THM] The fold cluster count `N̄` for the parent `c+e` equals the moving-line list count of the
 > child code `C_{i+1}` around the folded error, with generator `e_o`.** The clean codeword part
 > `Fold_γ(c)` peels off; the *entire* obstruction is carried by the single object `e_o` = the odd
-> decimation of the sparse error.
+> decimation of the error.
 
-### 2.2 The crux: `deg r_o = deg e_o ≈ n/2` — low weight forces full degree [THM + MEASURED]
+### 2.2 First [THM] sector (low degree): `deg r_o = deg e_o ≈ n/2` for any genuine error [THM + MEASURED]
 
 `c_o` is low-degree (`< k_{i+1}`). So `deg r_o = deg(c_o + e_o) = deg e_o` whenever `deg e_o ≥
-k_{i+1}`. And `e_o` is the odd decimation of a **weight-`w` sparse error** (`w = δ*·n_i`). A sparse-
-support word on `μ_{n_i}` has, generically, a **full-degree interpolant** (`deg ≈ n_i − 1`), so its
-odd part `e_o` on `μ_{n_{i+1}}` has `deg ≈ n_{i+1} − 1 ≈ n_i/2`. This is the low-degree/low-weight
-duality: sparsity in the *evaluation* basis is genericity (full degree) in the *coefficient* basis.
+k_{i+1}`. And `e_o` is the odd decimation of the error `e`. A word with an arbitrary non-antipodal
+support on `μ_{n_i}` has, generically, a **full-degree interpolant** (`deg ≈ n_i − 1`) — this holds
+for *any* nonzero non-antipodal error, of **any** weight (it is **not** a low-weight phenomenon: a
+`δ*`-far error of weight `≈ 0.5n` has a full-degree odd part just as a weight-1 error does). So `e_o`
+on `μ_{n_{i+1}}` has `deg ≈ n_{i+1} − 1 ≈ n_i/2`.
 
-> **[THM/MEASURED] `deg r_o ≈ n_{i+1} − 1 ≫ t` for every parent carrying a genuine sparse error.**
+> **[THM/MEASURED] `deg r_o ≈ n_{i+1} − 1 ≫ t` for every non-codeword parent.**
 > Measured exactly (`descent_e2_validation.py`, `n ∈ {16,32,64}`, `p ∈ {193,769}`):
 > `deg(c_o) = 1,2,7` (`< k₂`, codeword parent) vs `deg(r_o) = deg(e_o) = 7,15,31` (`= n₂−1`,
-> maximal) once a `δ*`-weight error is present. The generic far parent also gives `n₂−1`.
+> maximal) once *any* error is present. The generic far parent also gives `n₂−1`.
 
 The `deg r_o < t` hypothesis of the degree-stratified [THM] therefore **fails structurally**, not by
-adversarial bad luck. The generator is high-degree *because* the adversary's freedom is low-weight.
+adversarial bad luck: the odd decimation of any evaluation-basis error is full-degree. This closes
+the **low-degree** [THM] sector for the fold line. (The **low-weight / near-codeword** sector is
+dispatched separately in §2.5 — it applies, but is vacuous, and that is where the deployment-relevant
+subtlety lives.)
 
-### 2.3 The adversary cannot escape by lowering `deg e_o` [MEASURED — robustness]
+### 2.3 The one degree-escape is degenerate: antipodal error ⟹ scalar carve-out [MEASURED]
 
-Could the adversary choose a special error with *low-degree* `e_o`? The extreme is an **antipodally-
-symmetric** error `e(y) = e(−y)`: then `e_o ≡ 0` identically (validator: `e_o = 0`, `deg = −1`). But
-`e_o = 0` makes the fold line **scalar/degenerate** (`f₂ = r_o = c_o`, a codeword) — which is exactly
-the **scalar / near-codeword carve-out** that is *already* unconditional [THM]
-(`cluster... §4`, `mcaBadFrac_le_of_scalar`). So the adversary faces a **dichotomy**:
+Could the adversary force *low-degree* `e_o`? The only way is an **antipodally-symmetric** error
+`e(y) = e(−y)`, giving `e_o ≡ 0` identically (validator: `e_o = 0`, `deg = −1`). But `e_o ≡ 0` makes
+the fold line **scalar/degenerate** (`f₂ = r_o = c_o`, a codeword) — the **scalar carve-out**,
+already unconditional [THM] (`cluster... §4`, `mcaBadFrac_le_of_scalar`). So on the *degree*
+coordinate:
 
 ```
-    deg e_o HIGH  (generic sparse error)  →  the self-averaging obstruction (open)
+    deg e_o HIGH  (any generic error)     →  low-degree [THM] sector FAILS (see §2.5 for weight)
     deg e_o ~ 0   (antipodal error)       →  scalar carve-out, already [THM]
 ```
 
-There is **no genuine (non-degenerate) error that lands in the low-degree [THM] sector.** The
-degree is the true dividing line, and it sits against the deployment-relevant case.
+But degree is **not** the whole story: a high-degree `e_o` can still be **low-weight** (a sparse
+error has a full-degree *yet* low-weight odd part), and those lines are the second [THM] sector
+(§2.5). The true dividing line is **weight**, not degree; the worst-case fold line is high in both.
 
 ### 2.4 The `e₂`-dial's proximity route, and why both branches are already-closed negatives
 
@@ -187,15 +198,56 @@ bound B1; if close, charge to the child-rung certificate." Both branches close n
   independent bound is the packing bound `N̄ ≤ C(M, m₂+1)/C(a, m₂+1)` (`cluster... §2.2`), which is
   **exponential in the past-Johnson mid-window** (`≈ (n/a)^{m₂+1}`, poly only for `a ≳ 0.91n`). No
   good. `[THM = cluster... §2.2]`
-- **`r_o` close to `C_{i+1}`** (`§2.1`: this is the near-codeword parent, where `r_o` is `≤ 2δ*`-
-  close to the child code via `c_o` — validator C3: `dist(r_o, C_{i+1}) = wt(e_o)`, rel `≤ 2δ*`):
-  "charge to the child-rung certificate" **is** recursion down the fold tower. But the residual
-  line's generator is *still* `e_o` (high degree), so the recursion is the descent of the list
-  object itself — which `fold_descent_contraction.md` proves **loses a factor `log n` per rung**
-  (`Σ_u log₂ C_u ≈ n/p^γ`; needs `p ≥ n^{1/γ}` where the truth needs `p ≥ 2^{1/γ}`), and is weakest
-  exactly at the self-dual critical point `m = n/2` where the gas lives. **Closed negatively.**
+- **`r_o` close to `C_{i+1}`** (`§2.1`: `r_o` is `≤ 2δ*`-close to the child code via `c_o` —
+  validator C3: `dist(r_o, C_{i+1}) = wt(e_o)`, rel `≤ 2δ*`): the *non-recursive* dispatch is the
+  **near-codeword [THM] carve-out — which applies but is vacuous (§2.5)**. If instead one "charges to
+  the child-rung certificate" by *recursion*, that recursion **is** the fold-tower descent of the
+  list object — residual generator still `e_o`, `deg ≈ n/2` — which `fold_descent_contraction.md`
+  proves **loses a factor `log n` per rung** (`Σ_u log₂ C_u ≈ n/p^γ`; needs `p ≥ n^{1/γ}` where the
+  truth needs `p ≥ 2^{1/γ}`), weakest at the self-dual critical point `m = n/2`. **Closed negatively.**
 
 So the proximity descent offers no route the degree descent didn't; it relabels the same wall.
+
+### 2.5 Second [THM] sector (low weight / near-codeword): APPLIES to the fold line, but is VACUOUS [THM + MEASURED]
+
+This is the escape route the low-degree analysis alone does not cover, and it must be dispatched
+explicitly (judge finding A-1). The degree-stratified theorem's **near-codeword carve-out**
+(`Proxigap/LineDecoding.lean`, `mcaBadFracProx_eq_zero_of_near_codeword` L1036;
+`mcaBadFracProx_eq_zero_of_near_codeword` in `cluster... §4`) gives `ε_mca = 0` when the generator
+`f₂` equals a codeword `v ∈ C_{i+1}` off a set `E`. By the peel identity `r_o = c_o + e_o` with
+`c_o ∈ C_{i+1}` and `E = supp(e_o)`, **the fold generator genuinely satisfies this hypothesis** —
+so, unlike the low-degree sector, this carve-out does *formally apply to the fold line*, regardless
+of `deg r_o`. (Validator C3: `dist(r_o, C_{i+1}) = wt(e_o)`, exact witness `c_o`.)
+
+**But it is a two-radius statement, and vacuous on the worst case.** The Lean hypothesis
+(`hloss`, L1039) grants cost `0` only at **proximity loss `w/n = wt(e_o)/n`**: reading it as a
+soundness statement, it proves `ε_mca = 0` only for parent words that are `(δ* + wt(e_o)/n)`-far
+from `C_i`. For it to be **non-vacuous** the required far-radius must not exceed the RS covering
+radius `1−ρ` (no word is farther), i.e.
+
+```
+    non-vacuous  ⟺  wt(e_o)/n  ≤  (1−ρ) − δ*  =  γ    (the proximity GAP, ≈ 0.16–0.21).
+```
+
+But the soundness-relevant, **folding-vulnerable** fold line has odd error `wt(e_o)/n ≈ 2δ*` — a
+**constant fraction** (measured 0.44–0.50 at `δ*=0.30`, C3; bounded by `wt(e)/n_{i+1} = 2δ*`),
+which is `≫ γ`. So the required far-radius exceeds the covering radius and **no such word exists**:
+
+```
+    DAS      δ*=0.338, 1−ρ=0.500:  need parent (0.84–1.01)-far  >  0.500   → VACUOUS
+    ethSTARK δ*=0.561, 1−ρ=0.750:  need parent (1.06–1.68)-far  >  0.750   → VACUOUS
+```
+
+> **[THM + MEASURED] The near-codeword [THM] sector holds for the fold line but its hypothesis is
+> unsatisfiable on the worst case (`wt(e_o)/n ≈ 2δ* > γ`), so it certifies soundness for no
+> existing word.** It covers **only** fold lines with `wt(e_o)/n ≤ γ` — high-degree but
+> **low-weight** odd part — and those are precisely the lines where the γ-independent even part
+> `e_e` dominates the folded error, so the fold provably *cannot* bring a far word close (they were
+> never the obstruction). The worst case is **high in both dual coordinates** — high degree
+> (§2.2) AND high weight (here) — and evades both [THM] sectors.
+
+This completes the dispatch: the two low-* [THM] sectors of the degree-stratified theorem are
+low-degree and low-weight, and the deployed folding-vulnerable fold line escapes **both**.
 
 ---
 
@@ -203,17 +255,19 @@ So the proximity descent offers no route the degree descent didn't; it relabels 
 
 | check | claim | result |
 |---|---|---|
-| **C1** | `deg(r_o)` low only for a codeword parent; high with a sparse error | `deg(c_o)=1/2/7` (`<k₂`) vs `deg(r_o)=7/15/31` (`=n₂−1`) at `n=16/32/64` — **confirmed, both primes** |
-| **C1'** | mechanism = low weight ⟹ full degree | `deg(e_o)=n₂−1` (odd part of the sparse error is maximal-degree) |
+| **C1** | `deg(r_o)` low only for a codeword parent; high with **any** error | `deg(c_o)=1/2/7` (`<k₂`) vs `deg(r_o)=7/15/31` (`=n₂−1`) at `n=16/32/64` — **confirmed, both primes** |
+| **C1'** | mechanism = full-degree interpolant of any non-antipodal error (weight-independent) | `deg(e_o)=n₂−1` (odd part of the error is maximal-degree, at constant-fraction weight) |
 | **C2** | fold-peel identity `Fold_γ(c+e)=Fold_γ(c)+(e_e+γe_o)` | **HOLDS exactly** at every cell; `Fold_γ(c)` is a child codeword (`deg<k₂`); `wt(folded err) ≤ wt(e)` |
-| **C3** | close-branch: `r_o` near-codeword, generator still high-degree | `dist(r_o,C_{i+1}) = wt(e_o)`, rel `≤ 2δ*` (near) **and** `deg(r_o)=n₂−1` (high) simultaneously |
-| **C4** | fold-line `[THM]` bound is vacuous (`deg r_o ≥ child t`) | `deg(r_o)=7 ≥ t=6` in the covered `n=16` cell — **aug-RS bound VACUOUS**; bad-γ fraction `0` both in-phase and control (cell too small to separate; self-averaging *contrast* is `cluster... §5`) |
-| **C5** | no escape: low-`deg(e_o)` ⟹ scalar carve-out | antipodal error ⟹ `e_o≡0` (scalar [THM]); generic ⟹ `deg=n₂−1` (obstruction) — **dichotomy confirmed** |
+| **C3** | near-codeword: `r_o` is `wt(e_o)`-close to `C_{i+1}`, and simultaneously high-degree | `dist(r_o,C_{i+1}) = wt(e_o)`, rel `≈ 2δ*` (0.44–0.50) **and** `deg(r_o)=n₂−1` — high in **both** coordinates |
+| **C4** | fold-line low-degree `[THM]` bound is vacuous (`deg r_o ≥ child t`) | `deg(r_o)=7 ≥ t=6` in the covered `n=16` cell — **aug-RS bound VACUOUS**; bad-γ fraction `0` both in-phase and control (cell too small to separate; self-averaging *contrast* is `cluster... §5`) |
+| **C5** | degree-coordinate dichotomy: only escape is `e_o≡0` = scalar | antipodal error ⟹ `e_o≡0` (scalar [THM]); generic ⟹ `deg=n₂−1` — **dichotomy confirmed** (weight is the real discriminator, §2.5) |
 
-**Honest scope.** These are consistency cells (`n ≤ 64`); they establish the *degree* facts
-(C1–C3,C5) exactly and structurally (independent of `n`), and confirm the `[THM]`-bound is vacuous
-for the fold line (C4). They do **not** attempt to measure self-averaging at scale — that contrast
-is banked at deployment-relevant cells in `cluster... §5` and is not re-fought here.
+**Honest scope.** These are consistency cells (`n ≤ 64`); they establish the *degree* and *weight*
+facts (C1–C3, C5) exactly and structurally (independent of `n`), and confirm the low-degree
+`[THM]`-bound is vacuous for the fold line (C4). The near-codeword vacuity (§2.5) is a covering-radius
+computation from `wt(e_o)/n ≈ 2δ*` (C3), not a separate measurement. They do **not** attempt to
+measure self-averaging at scale — that contrast is banked at deployment-relevant cells in
+`cluster... §5` and is not re-fought here.
 
 ---
 
@@ -222,22 +276,27 @@ is banked at deployment-relevant cells in `cluster... §5` and is not re-fought 
 - **NOT a [THM]-grade discharge.** The fold sector does not enter the unconditional [THM] sector.
 - **A partial result WITH the missing lemma named precisely:** the fold `N̄` `=` moving-line list of
   the child code around `e_o` (§2.1, [THM]); its poly-bound is the **arithmetic self-averaging
-  conjecture** for the RS + odd-decimation-of-sparse-error ensemble — the campaign's one factor
-  `log n`. The FRI-native route does **not** reduce it.
+  conjecture** for the RS + odd-decimation-of-error ensemble — the campaign's one factor `log n`.
+  The FRI-native route does **not** reduce it.
 - **A neutral structural lemma (the dead-end, recorded as a fact about the object):**
 
-  > **[THM/structural] The FRI fold line's generator is the odd decimation `r_o` of the committed
-  > parent word; for any parent carrying a genuine (non-antipodal) sparse error, `deg r_o ≈ n/2 ≫ t`,
-  > because a low-weight word has a full-degree interpolant. Hence the deployed fold line is
-  > intrinsically in the high-degree cluster sector, its degree-stratified [THM] bound is vacuous,
-  > and the `e₂`-dial cannot cap the degree without forbidding the very sparse errors soundness
-  > exists to catch. The proximity variant of the dial reduces to either the exponential packing
-  > bound (`cluster... §2.2`) or the `log n`-lossy fold-tower descent (`fold_descent_contraction.md`),
-  > both already closed. The three routes are one wall: arithmetic self-averaging.**
+  > **[THM/structural] The FRI fold line's generator is the odd decimation `r_o = c_o + e_o` of the
+  > committed parent word. The degree-stratified theorem offers two unconditional [THM] escape
+  > sectors — low-degree (`deg f₂ < t`) and low-weight/near-codeword (`f₂` = codeword off a small
+  > set) — and the deployed folding-vulnerable fold line evades BOTH: `deg e_o ≈ n/2` (any
+  > non-antipodal error has a full-degree interpolant, at any weight) blocks the low-degree sector,
+  > and `wt(e_o)/n ≈ 2δ* > γ` (a constant fraction, exceeding the proximity gap) makes the
+  > near-codeword carve-out vacuous — its cost-0 radius `δ*+wt(e_o)/n` exceeds the RS covering radius
+  > `1−ρ`, so no word satisfies its hypothesis. The `e₂`-dial's proximity variant reduces to either
+  > the exponential packing bound (`cluster... §2.2`) or the `log n`-lossy fold-tower descent
+  > (`fold_descent_contraction.md`), both already closed. All routes are one wall: arithmetic
+  > self-averaging. The worst-case fold error is high in BOTH dual coordinates (degree and weight),
+  > which is exactly why neither low-* sector catches it.**
 
   Add to `THE_RESIDUE.md` §5 (excluded tool classes) and to `cluster... §8` as the resolution of the
-  "`e₂`-dial worth pursuing" followup: **pursued; the fold sector is high-degree by the low-degree/
-  low-weight duality, so the dial is not turnable and the fold `N̄` is self-averaging, full stop.**
+  "`e₂`-dial worth pursuing" followup: **pursued; the folding-vulnerable fold line is high in both
+  degree and weight, escaping both [THM] sectors, so the dial is not turnable and the fold `N̄` is
+  self-averaging, full stop.**
 
 ---
 
@@ -245,17 +304,18 @@ is banked at deployment-relevant cells in `cluster... §5` and is not re-fought 
 
 The `(c)`-column stays **conditional on self-averaging** for the deployment-relevant (fold) case —
 unchanged in *status*, but the note's "highest-value FRI-native open task" (§8) is now **resolved
-as not-easier**: the fold sector is not a strictly-easier target than the general high-degree
-cluster count; it is the *same* self-averaging object, forced high-degree by the duality. The honest
-line for a deployer is therefore firmer than before: moving to `δ*` past Johnson rests on
-self-averaging, and there is no FRI-specific shortcut around it. (I did not edit the benchmark note;
-this note is the record. A one-line pointer could be added to its §8 if the orchestrator wants it.)
+as not-easier**: the folding-vulnerable fold line is not a strictly-easier target than the general
+high-degree/high-weight cluster count; it is the *same* self-averaging object, escaping both [THM]
+sectors because its odd error is high in both dual coordinates. The honest line for a deployer is
+therefore firmer than before: moving to `δ*` past Johnson rests on self-averaging, and there is no
+FRI-specific shortcut around it. (I did not edit the benchmark note; per the orchestrator's
+instruction the §8 resolution paragraph is left for reconciliation once this note is final.)
 
 The one *positive* transferable item is the **fold-peel identity** (§2.1): a clean, exact reduction
 of the fold proximity-gap object to a fixed child codeword plus a folded-error moving line — useful
-if any future tool can bound the moving-line list of a low-weight (`= wt(e)`), high-degree generator.
-That is precisely the object `it_lens_for_fri_starks.md` §3.3 calls the incompressible stratum;
-consistent with the counting-generic diagnosis.
+if any future tool can bound the moving-line list of a high-degree, high-weight (`wt(e_o)/n > γ`)
+generator. That is precisely the object `it_lens_for_fri_starks.md` §3.3 calls the incompressible
+stratum; consistent with the counting-generic diagnosis.
 
 ## 6. Ledger
 

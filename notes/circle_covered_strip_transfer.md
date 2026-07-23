@@ -65,21 +65,34 @@ attribution, and the strength of the deployed-code claim — not to the math.***
 
 ## 0. VERDICT (read this first)
 
-> **The covered-strip field budget for the M31 circle domain reads `log₂ p² = 62 BITS`, not 31.**
-> The circle's fold is the `f = 2` twisted decimation, and its degenerate Frobenius
-> (`p ≡ −1 (mod n)`, complex conjugation) **doubles the forced-zero count** in the norm-rigidity
-> argument — `|Ū| = 2w` on the circle vs `w` multiplicatively — while leaving the archimedean
-> ceiling `|Res(Φ_n, f_D)| ≤ (2k)^{n/4}` **identical**. A nonzero integer with `p^{2w} | N` and
-> `|N| ≤ (2k)^{n/4}` forces rigidity at **half** the `log₂ p` of the multiplicative case:
+> **The circle's covered-strip field budget is `log₂ p² = 62 BITS` — a KNOWN corpus fact
+> (`circle_ecfft_domains.md` §1.3 [THM corpus]: `2 log p` per decimation step; `incomplete_splitting_
+> delineation.md` §3: `death ∝ 1/(fγ)`, here `f = 2`). This note CARRIES that budget through to `γ*`,
+> the Stwo strip, and a reconciliation of why it holds.** The circle's fold is the `f = 2` twisted
+> decimation, and its degenerate Frobenius (`p ≡ −1 (mod n)`, complex conjugation) **doubles the
+> forced-zero count** in the norm-rigidity argument — `|Ū| = 2w` on the circle vs `w` multiplicatively
+> — while leaving the archimedean ceiling `|Res(Φ_n, f_D)| ≤ (2k)^{n/4}` **identical**. A nonzero
+> integer with `p^{2w} | N` and that ceiling forces rigidity at **half** the `log₂ p` of the
+> multiplicative case:
 > ```
 >     γ*_circle  =  (1 + log₂ n) / (2 · log₂ p²)  =  (1 + log₂ n) / (4 · log₂ p).
 > ```
-> **This flips Stwo/M31 from EMPTY to a Goldilocks-class NONEMPTY covered strip.** At `ρ = 1/2,
-> n = 2²⁰` the multiplicative (31-bit) reading gives `γ* = 0.339 > γ_J = 0.207` (empty, the
-> `fri_deployment_benchmark.md` verdict); the 62-bit circle reading gives `γ* = 0.169 < γ_J = 0.207`
-> — **strip `(0.169, 0.207)`, essentially identical to Goldilocks (64-bit, `γ* = 0.164`).** M31,
-> whose multiplicative group is 2-adically flat (`v₂(p−1) = 1`) and cannot host a strip at all,
-> obtains a full covered strip on the `p+1` side for free.
+> **Carried to Stwo/M31, this PRICES a covered strip the benchmark left `N/A` (unpriced), and the
+> price is Goldilocks-*budget*.** At `ρ = 1/2, n = 2²⁰` the naive multiplicative substitution
+> `log₂ p = 31` — which no corpus note endorses for a domain living in `F_{p²}` — would give
+> `γ* = 0.339 > γ_J = 0.207` (empty); the correct 62-bit budget gives `γ* = 0.169 < γ_J = 0.207`,
+> **budget-strip `(0.169, 0.207)`, the same `γ*` window as Goldilocks (64-bit, `γ* = 0.164`).** M31,
+> 2-adically flat multiplicatively (`v₂(p−1) = 1`, no multiplicative strip at all), gets this on the
+> `p+1` side.
+>
+> **LOUD CAVEAT (F3), carried at headline volume.** The `(0.169, 0.207)` numbers are a budget on the
+> abstract code `RS[F_{p²}, μ_n, k]` (Frame A), where they are solid. The **deployed** Stwo code is the
+> `F_p`-rational x-line / real-subfield (symmetric Laurent / Chebyshev) code, which is **not** the
+> same-`k` subcode of `RS[F_{p²}, μ_n, k]` — a symmetric degree-`<k` Laurent polynomial sits in a
+> *two-sided* RS of one-sided dimension `≈ 2k`. So the deployed strip is `[DERIV]` on an **unaudited
+> x-line↔RS degree/rate dictionary** (the transport `stark_playbook.md` §8 demands), and even the rate
+> `ρ` that sets the endpoints is not pinned. Read the Stwo consequence as **budget-Goldilocks-class,
+> deployed-transfer-conditional**, not a [THM] strip on the deployed code.
 
 **The crux, in one sentence.** The circle's conjugate frequency `−j` is FREE as a *constraint on
 `δ`* (it does not raise the rank — this is what `circle_domain_frobenius.md` proved and called
@@ -99,9 +112,10 @@ in `F_{p²}`; the rigidity budget is `log₂|F_{p²}| = 62`. [DERIV, decisive]
 
 | status | statement |
 |---|---|
-| **TRANSFERRED [THM-grade, this note]** | the covered-strip **list** bound over the circle at field budget `2 log₂ p`: `γ*_circle = (1+log₂n)/(2 log₂ p²)`, `Λ_max = Λ₀ = C(n/d₀, m/d₀)`. Rests on (a) `circle_ecfft_domains.md` [THM corpus]: circle `= μ_n` over `F_{p²}` (Frame A, perfect `f=1` crystal, all of G1–G4 with `q = p²`); (b) `incomplete_splitting_delineation.md` [THM] `f=2` forced-zero doubling; (c) the exact verification here (§4). The deployed `F_p`-rational HLP code is the conjugation-fixed **subcode** of `RS[F_{p²}, μ_n, k]`, so its list is a *subset* of the `F_{p²}` list — the 62-bit rigidity is a **sound upper bound** on the deployed circle list (the safe direction). |
-| **TRANSFERS-WITH-NAMED-GAP** | (i) the **soundness-bit** conversion inherits the *same* open list→proximity-gap fold-line transfer as the multiplicative case (`ca_transfer_covered_cells.md`; [THM] only for scalar/near-cw/low-degree lines, OPEN for the high-degree FRI fold line). The circle gives a proved **list-size** strip; the soundness radius is conditional exactly as for Goldilocks. (ii) the HLP AG-code ↔ power-sum-fibre dictionary re-audit (`stark_playbook.md` §8) is not performed; the subcode bound gives the safe direction without it. |
-| **OBSTRUCTION (neutral structural lemma)** | the conjugation-symmetric stratum `A = A^{−1}` is a circle-only locus where the syndrome falls to `F_p` (31-bit budget) and the gas density is elevated `p^w`-fold; it is `≈ √(#sets)`, sub-dominant, but the one place the 62-bit reading does not hold (§6.2). And: the `f=2` gain is a **constant factor (2×)** — degenerate at the residue endpoint `γ = 1/log n` (constant `f` dies at F1, `incomplete_splitting_delineation.md` §4), so this is a Goldilocks-class constant-factor result, **not** an asymptotic capacity improvement. |
+| **TRANSFERRED [THM corpus, assembled + carried here]** | the covered-strip **list** bound over the *abstract* code `RS[F_{p²}, μ_n, k]` (Frame A) at field budget `2 log₂ p`: `γ*_circle = (1+log₂n)/(2 log₂ p²)`, `Λ_max = Λ₀ = C(n/d₀, m/d₀)`. This is **already corpus** — (a) `circle_ecfft_domains.md` §1.3 [THM corpus]: circle `= μ_n` over `F_{p²}` (perfect `f=1` crystal, all of G1–G4 with `q = p²`; "`2 log p` per step"); (b) `incomplete_splitting_delineation.md` §3 [THM] `f=2` height halving `1/(fγ)`. What this note **adds**: assembling (a)+(b) into `γ*_circle`, the exact re-verification (§4), and the carry to the Stwo strip. NOT a new budget. |
+| **TRANSFERS-WITH-NAMED-GAP (deployed code)** | the transfer from the abstract `RS[F_{p²}, μ_n, k]` bound to the **deployed** Stwo code is `[DERIV]` on an unaudited dictionary. The deployed code is the `F_p`-rational x-line / symmetric-Laurent code — **not** the same-`k` subcode of `RS[F_{p²}, μ_n, k]` (a symmetric degree-`<k` Laurent poly lives in a two-sided RS of one-sided dim `≈ 2k`), so the subcode/upper-bound argument and the rate `ρ` setting the strip endpoints depend on the x-line↔RS degree/rate transport (`stark_playbook.md` §8, `circle_ecfft` open gap v), **not performed here**. The `(0.169, 0.207)` Stwo numbers are budget-Goldilocks-class **conditional on this transport**. |
+| **TRANSFERS-WITH-NAMED-GAP (soundness)** | the **soundness-bit** conversion (list-size → proximity-gap radius) is gated on arithmetic self-averaging exactly as the multiplicative case, and — the sharpened status — the FRI-native shortcut is **resolved NEGATIVE** (`descent_e2_dial_attempt.md`: the `e₂`-dial is not turnable; the fold sector is irreducibly self-averaging "with no FRI-native shortcut"). So the circle gives a **list-size** budget-strip; the soundness radius is NOT pending an open lemma but *known to require self-averaging with no FRI-specific discharge* — identical to Goldilocks. Johnson stays the honest proved soundness radius. |
+| **OBSTRUCTION (neutral structural lemma)** | the conjugation-symmetric stratum `A = A^{−1}` is a circle-only locus where the syndrome falls to `F_p` (31-bit budget) and the gas density is elevated `p^w`-fold; it is `≈ √(#sets)`, sub-dominant, but the one place the 62-bit reading does not hold (§6.2). And: the `f=2` gain is a **constant factor (2×)** — degenerate at the residue endpoint `γ = 1/log n` (constant `f` dies at F1, `incomplete_splitting_delineation.md` §4), so this is a Goldilocks-*budget* constant-factor result, **not** an asymptotic capacity improvement. |
 
 ---
 
@@ -222,9 +236,17 @@ rigidity but did not carry to `γ*`):
   `circle_domain_frobenius.md` §4 is the SAME factor seen at matched `F_p`-codimension `W` (§5),
   which is *not* the covered-strip matching.
 
-Both frames give **62 bits**. The deployed `F_p`-rational circle list is the conjugation-fixed
-subcode of the `F_{p²}` code, hence `⊆` its list, hence `≤` the 62-bit rigidity bound (safe
-direction). [DERIV; the subcode identification is Frame A/B of `circle_ecfft_domains.md`, THM corpus]
+Both frames give **62 bits** for the abstract code `RS[F_{p²}, μ_n, k]`. **The deployed-code transfer
+is where the caveat bites (F3).** The intuition "the deployed `F_p`-rational circle list `⊆` the
+`F_{p²}` list, so the 62-bit bound is a safe upper bound" is *directionally* right but **not at the
+same `k`**: the deployed code is the symmetric-Laurent / Chebyshev code `span{T_j(x)} ↔
+span{z^j + z^{−j}}`, and a symmetric degree-`<k` Laurent polynomial occupies `{z^0..z^{k−1}} ∪
+{z^{n−k+1}..z^{n−1}}` — a *two-sided* RS of one-sided dimension `≈ 2k`, not the one-sided
+`RS[F_{p²}, μ_n, k]`. So the inclusion, and with it the **rate `ρ`** that fixes the strip endpoints,
+is the unaudited x-line↔RS degree/rate dictionary (`stark_playbook.md` §8; `circle_ecfft_domains.md`
+open gap v). **The 62-bit list-size bound over `RS[F_{p²}, μ_n, k]` is solid; its attachment to the
+deployed code is `[DERIV]` on that dictionary, and the specific `(0.169, 0.207)` numbers inherit the
+conditionality.** [DERIV, fenced]
 
 ---
 
@@ -262,30 +284,38 @@ Four experiments; all [MEASURED] this session.
 Circle `|Ū| = 2 × mult |Ū|` exactly, at every `(n,w)`; the `f=4` column reproduces the delineation's
 worked closure (size 6) — a source cross-check of the closure machinery.
 
-**A — the doubling in the char-0 NORM `v_p(N)`.** Enumerate real block-free collisions, compute the
-exact integer `N = Res(Φ_d, f_D)` (Bareiss determinant of the multiplication matrix in `Z[ζ_d]`):
+**A — the doubling in the char-0 NORM `v_p(N)` [ILLUSTRATIVE, F5].** Enumerate real block-free
+collisions, compute the exact integer `N = Res(Φ_d, f_D)` (Bareiss determinant of the multiplication
+matrix in `Z[ζ_d]`):
 
 ```
    n  m  w | domain    p  | v_p(N_top)  |Ubar|_ff
   32  4  2 | mult      97 |     1           2
-  32  4  2 | circle    31 |     2           4      <- exactly 2x, at a SMALLER prime
+  32  4  2 | circle    31 |     2           4      <- 2x, at ONE controlled cell
 ```
 The circle at `p=31` gives `v_p(N)=2` and 4 finite-field forced zeros vs the multiplicative `1` and
-`2` — the height budget doubles. (At `n=16` and `n=32,w=3` the circle at its smallest available prime
-`p=31` has **zero** surviving block-free collisions — already more rigid than multiplicative, the
-same verdict.)
+`2`. **Honest scope (F5):** this cell runs mult at `p=17/97` and circle at `p=31` — *different primes
+and disjoint `δ`-populations*, and three of four circle cells return "0 (none)" (already rigid at
+`p=31`), so the char-0 **norm** doubling is exhibited at exactly **one** controlled cell, `(32,4,2)`.
+The effect is real, but **the load-bearing evidence is A0 (frame-free closure ratio 2.00) + the §2
+ideal-norm derivation** (both prime-independent); A is illustrative corroboration, not a controlled
+measurement. (That the circle at its smallest available prime `p=31` is *already* more rigid than
+multiplicative is itself consistent with the 62-bit reading.)
 
-**B — rigidity onset, deterministic.** A block-free `δ` can collide at `p` only if
-`p^{|Ū|} ≤ |R'|`, so `p_die = |R'|^{1/|Ū|}`. For real block-free `δ` (median over 800), with the
-archimedean `|R'|` frame-free:
+**B — rigidity onset [CONSISTENCY IDENTITY, not a measurement, F4].** A block-free `δ` can collide at
+`p` only if `p^{|Ū|} ≤ |R'|`, so `p_die = |R'|^{1/|Ū|}`. For real block-free `δ` (median over 800):
 
 ```
    n  m  w |  med log2|R'| | log2 p_die: mult (/w)   circle (/2w)   ratio
   16  4  2 |     18.6      |        9.29                4.65        2.00
   32  4  2 |     35.3      |       17.66                8.83        2.00
 ```
-**Ratio exactly 2.00**: the circle achieves rigidity at HALF the `log₂ p`. This is the 62-bit reading
-in its rawest form — same archimedean ceiling, doubled `|Ū|`, halved death exponent.
+**The ratio 2.00 is an algebraic identity `(med/w)/(med/2w) = 2`, NOT a measurement (F4)** — it holds
+for any data, given the *assumed* `|Ū|_circle = 2w` (from A0) and the shared archimedean `med log₂|R'|`.
+The one genuinely empirical input is that `med log₂|R'|` is **the same** for both accountings — i.e.
+the archimedean ceiling is frame-free, which is the substantive point. Read B as: *given A0's
+`|Ū| = 2w` and the frame-free `|R'|`, the death exponent halves by construction* — a consistency
+check on the height inequality, with A0 + the derivation carrying the doubling.
 
 **C — matched-code `Λ₀` is EQUAL; the "squaring" is a matched-`W` artifact.** `Λ₀ = C(n/d₀, m/d₀)`
 is field-free combinatorics on the shared domain `μ_n`:
@@ -318,10 +348,15 @@ is what was missing, and it is nonempty.
 ## 6. Honest gaps and the circle-specific obstruction
 
 ### 6.1 Inherited gaps (identical to the multiplicative covered strip)
-- **List→proximity-gap transfer for the FRI fold line is OPEN** (high-degree generator, self-averaging
-  sector; `fri_deployment_benchmark.md` R2, `cluster_count_covered_cells_degree_stratified.md` §8). The
-  circle gives a proved **list-size** strip; the soundness-bit conversion is conditional exactly as for
-  Goldilocks/ethSTARK. Not deployable today; a research radius. [OPEN, inherited]
+- **List→proximity-gap transfer for the FRI fold line is resolved NEGATIVE for FRI-native shortcuts,
+  not merely open (F6).** The high-degree fold generator puts the transfer in the self-averaging sector;
+  `descent_e2_dial_attempt.md` (2026-07-23) closed the `e₂`-dial escape **negatively** — it is "not
+  turnable" (low-degree/low-weight duality), so the fold sector is *irreducibly* gated on arithmetic
+  self-averaging "with no FRI-native shortcut." The circle inherits this exactly: its soundness-bit
+  conversion is not "pending an open lemma" but **known to require self-averaging with no FRI-specific
+  discharge**. The circle gives a proved **list-size** budget-strip; Johnson stays the honest proved
+  soundness radius. Not deployable today; a research radius. [resolved-NEGATIVE for the FRI route,
+  inherited]
 - `Λ_max = Λ₀` literal only when `d₀ | m` (else char-0 max). The fibre↔codeword-list dictionary is
   [RECALLED corpus], not re-audited.
 
@@ -361,19 +396,32 @@ reading (`γ*_circle = (1+log₂n)/124`), all [MEASURED = computed]:
   0.250  2^20  0.2500    0.3387      0.1694    | (0.169,0.250)  0.581          +0.081 radius
 ```
 
-- **31-bit reading: EMPTY at every deployed `n`** (the benchmark's Stwo row). **62-bit reading:
-  NONEMPTY everywhere**, `γ* ≈ 0.14–0.20 < γ_J = 0.207`.
-- At `ρ=1/2, n=2²⁰`: the strip recovers **15.8% of the conjectured→proven factor-2** as list bits
-  (`−log₂(ρ+γ*)`: Johnson 0.500 → circle 0.579 bits/query vs capacity 1.000) — the same recovery
+- **The benchmark left M31-circle `N/A` (unpriced), NOT "31-bit empty" (F2).** Its considered position
+  is `N/A(circle) f=2 twisted` / "does not literally apply" / "transfer not written" — it never analyzed
+  a 31-bit reading. The naive multiplicative substitution `log₂ p = 31` *would* give `γ*=0.339` (empty)
+  at every deployed `n`, but that is a strawman no corpus note endorsed (the domain lives in `F_{p²}`).
+  **The correct 62-bit budget gives a NONEMPTY budget-strip** everywhere, `γ* ≈ 0.14–0.20 < γ_J = 0.207`.
+  This note *prices the previously-`N/A` cell*; it does not overturn a verdict.
+- At `ρ=1/2, n=2²⁰`: the budget-strip recovers **15.8% of the conjectured→proven factor-2** as list
+  bits (`−log₂(ρ+γ*)`: Johnson 0.500 → circle 0.579 bits/query vs capacity 1.000) — the same recovery
   Goldilocks gets (62 vs 64 bits; benchmark's "≈18% at ρ=1/2").
-- **Stwo is the Goldilocks of the `p+1` side.** M31's multiplicative group cannot host any strip
-  (`v₂(p−1)=1`); the circle supplies a full `2³¹` crystal and, with it, a Goldilocks-class covered
-  strip — *for the list size, conditional on the same fold-line transfer as every other deployment.*
+- **Stwo is the Goldilocks-*budget* of the `p+1` side, deployed-transfer-conditional (F3).** M31's
+  multiplicative group cannot host any strip (`v₂(p−1)=1`); the circle supplies a full `2³¹` crystal and,
+  with it, the Goldilocks `γ*`-window as a **budget on `RS[F_{p²}, μ_n, k]`**. The specific
+  `(0.169, 0.207)` numbers attach to the deployed x-line code only through the unaudited x-line↔RS
+  degree/rate dictionary (§2.3), and even the rate `ρ` is not pinned. And the soundness-bit conversion is
+  gated on self-averaging with the FRI-native route **closed** (F6), not merely open — Johnson remains
+  the proved soundness radius. So: a proved **list-size budget-strip on the abstract code**, a
+  **transport-conditional** deployed strip, a **self-averaging-gated** soundness radius. Not deployable
+  today.
 
-**Update `fri_deployment_benchmark.md` §7:** its open task "circle f=2 covered-strip transfer …
-unwritten" is now written: the budget reads 62 bits, the strip is nonempty (Goldilocks-class), the
-soundness conversion inherits the one open fold-line transfer. The benchmark's Stwo table cell
-`N/A(circle)` becomes `strip (0.169,0.207) at n=2²⁰,ρ=1/2 [list-size THM; soundness conditional]`.
+**Suggested update to `fri_deployment_benchmark.md` §7/§8 (for the orchestrator; not edited here):** its
+open task "circle f=2 covered-strip transfer … unwritten" is now written — the budget is the corpus
+`2 log₂ p` = 62 bits carried to `γ*`, giving a NONEMPTY budget-strip `(0.169,0.207)` at `n=2²⁰,ρ=1/2`
+on `RS[F_{p²}, μ_n, k]`; the deployed-code attachment is transport-conditional and the soundness
+conversion self-averaging-gated (FRI route closed). The `N/A(circle)` cell becomes `budget-strip
+(0.169,0.207) [abstract-code list-size; deployed-transfer + soundness conditional]` — a written-but-
+flagged entry, not an overturned verdict.
 
 ---
 
@@ -394,18 +442,26 @@ soundness conversion inherits the one open fold-line transfer. The benchmark's S
 
 ## 9. Fence — what is NOT claimed
 
+0. **The 62-bit budget is NOT a discovery of this note (F1).** It is `circle_ecfft_domains.md` §1.3
+   [THM corpus] (`2 log p`/step) + `incomplete_splitting_delineation.md` §3 (`1/(fγ)`); this note
+   assembles and carries it. New content = the Stwo strip numbers, the deployed-code transport analysis,
+   and the height-vs-rank reconciliation.
 1. **No deployed system is called insecure.** Stwo is conjecturally sound at 96 bits; this prices the
-   conjecture, adds a proved past-Johnson *list-size* radius, and does not attack it.
-2. **The strip is a LIST-size result.** The soundness-bit conversion needs the list→proximity-gap
-   transfer, [THM] only for scalar/near-cw/low-degree lines and **OPEN for the FRI fold line** —
-   identical to the Goldilocks case. Johnson remains the honest proved *soundness* radius today.
+   conjecture, adds a *list-size* budget past Johnson, and does not attack it.
+2. **The strip is a LIST-size result, and its soundness conversion is self-averaging-gated with the
+   FRI-native route CLOSED (F6), not open.** `descent_e2_dial_attempt.md` resolved the `e₂`-dial escape
+   negative; the fold sector is irreducibly self-averaging. Johnson remains the honest proved *soundness*
+   radius today — identical to the Goldilocks case.
 3. **The 62-bit budget is for `γ*` (base-field rigidity)**, not the challenge extension (Stwo's QM31
    secure field governs the separate `n/|F|` union term, unaffected).
 4. **The 62-bit reading fails on the `A=A^{−1}` stratum** (§6.2) — flagged as the circle-only
    worst-case locus.
-5. **Constant-factor, not asymptotic** (§6.3); Goldilocks-class, not a capacity theorem.
-6. **Transport audit to the HLP AG code not performed** (§6.4); the subcode argument gives the safe
-   upper-bound direction only.
+5. **Constant-factor, not asymptotic** (§6.3); Goldilocks-*budget*, not a capacity theorem.
+6. **The deployed-code strip is transport-conditional (F3), not a subcode bound at the same `k`.** The
+   deployed `F_p`-rational x-line code sits in a two-sided RS of one-sided dim `≈ 2k`; the x-line↔RS
+   degree/rate dictionary (`stark_playbook.md` §8) is NOT audited here, so the `(0.169, 0.207)` numbers
+   and the rate `ρ` are `[DERIV]`-conditional. The 62-bit budget on the *abstract* `RS[F_{p²}, μ_n, k]`
+   is solid; the deployed attachment is not.
 
 ---
 
