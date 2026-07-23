@@ -307,6 +307,112 @@ discrepancy is beaten — which no theorem in or out of the corpus does.
 
 ---
 
+## §8. CLM stripe-regrouping port — phase-preserving attempt on Σ_{non-paired} F_3
+
+*2026-07-23 continuation. Coordinator asked: port CLM (Chung–Liu–Mitzenmacher, Lemma 3.3)
+stripe-grouping to the non-paired twist classes, PHASE-PRESERVINGLY, and decide (a) closes to
+`d^4`, (b) reproduces `d^5` (phases don't regroup), or (c) reduces to a decidable cohomology.
+See `lit_clm_kwise_moment_method.md`.*
+
+### VERDICT: outcome (b), SHARPENED — with a genuine structural gain over CLM's own move.
+
+**The CLM stripe-regrouping ports EXACTLY and is genuinely phase-preserving; it cancels the
+MAIN term for free (via Layer-1 non-isomorphism, no magnitudes discarded) — which CLM's own
+AG-magnitude version cannot. But the `d^4` target lives entirely in the residual Weil ERROR of
+the aggregated sheaf, whose Betti number grows as `d^4` per sector and reproduces `d^5` when
+summed. The phase cancellation the numerics show (`S_NP ~ d^4`) IS that error cancelling, and it
+is the identical `#sheaves ≈ conductor` large sieve — §3's exponential-Betti wall, reached from
+the CLM side.** [DERIV + MEASURED] No advance to `d^4`; the obstruction is confirmed and
+mechanized from a second, independent direction.
+
+### 8.1 The port is an EXACT sign-preserving identity (not an AG bound)
+
+CLM's "stripe" = a fixed torus sector `σ = Σj (mod d)` (the Q4 selection rule already forces
+`Σj ≡ Σj'`, so ALL correlations live inside sectors). Group the Mellin/tensor vectors by sector
+and aggregate BEFORE any magnitude step:
+```
+  W_σ := Σ_{J: Σj=σ} G_J ,   G_J = T_{j1}T_{j2}T_{j3},
+  AGG := Σ_σ ‖W_σ‖²  =  Σ_{(J,J') same sector} ⟨G_J,G_{J'}⟩  =  PAIRED + S_NP.
+```
+This is EXACT and sign-preserving — no AM–GM, no `|·|`, no triangle inequality. It is the
+faithful analog of CLM's regrouping, but where CLM writes `|v_A v_B v_C v_D| ≤ ½(v_A²v_B²+…)`
+(discarding signs), we keep the complex `⟨G_J,G_{J'}⟩` intact inside a genuine squared norm.
+**This is the one place the port strictly improves on CLM: `‖W_σ‖²` retains every phase.**
+
+### 8.2 Measured (this session, `scratchpad/clm_stripe_dense.py`, dense t-line, p ≤ 577, d ≤ 24)
+
+- **Identity verified** (S_NP recovered as AGG − PAIRED consistently). [MEASURED]
+- **S_NP sits at `d^4`, not `d^5`:** `|S_NP|/(d^4·p^{7/2})` is O(1) and flat–decreasing
+  (0.58, 0.97, 0.68, 0.57, 0.45, 0.46, 0.23, 0.30 across the family), while
+  `|S_NP|/(d^5·p^{7/2})` decreases monotonically (0.19 → 0.013). Confirms the corpus's
+  `KEY = O(1)` — the true cancellation holds. [MEASURED]
+- **Within-sector INCOHERENCE (the main-term cancellation):** `AGG/strict-diag` = 2.8, 3.6–4.0,
+  4.3, 4.6, 5.0, 5.1 — **O(1), growing only weakly, NOWHERE near `d²`** (= 9, 81, 169, 324, 576).
+  So the ~`d²` vectors `{G_J : Σj=σ}` sum INCOHERENTLY (`‖W_σ‖² ~ d²·‖G‖²`, the orthogonal value),
+  NOT coherently (`d^4·‖G‖²`). The regrouping exposes the cancellation as a manifest fact. [MEASURED]
+
+### 8.3 Why it still does not close (the sheaf-theoretic form of the wall)
+
+`W_σ` is the trace function of the **aggregate sheaf** `𝓗_σ = ⊕_{J:Σj=σ} 𝓖_J`, of rank
+`~d²·rk(𝓖_J)`. Its second moment is
+```
+  ‖W_σ‖² = Σ_t |W_σ(t)|²  =  (mult. of 𝟙 in 𝓗_σ⊗𝓗_σ^∨)·p  +  (Weil error).
+```
+- **Main term — cancels PHASE-PRESERVINGLY for free.** The multiplicity of `𝟙` is
+  `#{(J,J'): 𝓖_J ≅ 𝓖_{J'}}` = the PAIRED-in-σ count, PROVIDED the non-paired `𝓖_J` are pairwise
+  non-isomorphic — which is exactly **Layer 1** (A0(2) distinctness + GKR, banked-mod-two-closures).
+  So `AGG_main = PAIRED`, giving `S_NP = ‖W_σ‖²_error` summed. The measured `AGG/strict = O(1)`
+  (not `d²`) is precisely this main term = paired diagonal. **This is the real gain: CLM discards
+  phase and reaches only the annealed magnitude; the norm-regrouping keeps phase and cancels the
+  main term via non-isomorphism.**
+- **Error term — IS the wall.** The residual is the Weil-II error of the rank-`d²` aggregate
+  `𝓗_σ`: its `End` has rank `~d^4`, sum of Betti `~d^4`, so `‖W_σ‖²_error ≲ d^4·√p` per sector,
+  and `Σ_σ ~ d·d^4·√p = d^5·√p` — the **triangle** again. Getting it to `d^4` needs the `d^4·√p`
+  error to itself exhibit `√`-cancellation across the `d²` constituents / across the `d` sectors —
+  the identical `d`-uniform large sieve at `#constituents (d²≈p) ≈ conductor (p)` (§3.4). The
+  phase cancellation the numerics show (`S_NP ~ d^4`) lives entirely in THIS error term, and the
+  regrouping gives no handle on it — `‖W_σ‖² ≥ 0` one-sidedly, useless for the upper bound on the
+  error. [DERIV]
+
+### 8.4 The precise disanalogy with CLM (why theirs closes and ours does not)
+
+CLM's regrouping closes because, over `±1` with **exact** 4-wise independence, the aggregated
+bad-tuple contributions are bounded by the **abundant non-axis-parallel diagonals** with the
+right multiplicity — a purely combinatorial count that closes WITHOUT any oscillation, because
+the "independence error" is identically zero (`E[z_Az_Bz_Cz_D] ∈ {0,1}` exact) and AG can
+afford to discard signs (`lit_clm_kwise_moment_method.md` §3). Our analog of that count is the
+aggregate's Weil error `d^4·√p`, which does **not** close on its own — `d²≈p` constituents in a
+`p`-dimensional trace space are not automatically orthogonal; their near-orthogonality is
+`⟨𝓖_J,𝓖_{J'}⟩`-small, the very Layer-2 statement. **CLM never needed the phases because its
+count closed at exact independence (infinite decoherence); we need the phases because our count
+is exactly critical (finite coherence, `#sheaves ≈ conductor`).** The Deligne discrepancy `C^k/√p`
+of §3 is precisely the "independence error CLM makes identically zero," now seen as the aggregate
+sheaf's non-closing Weil error.
+
+### 8.5 Outcome, against the three options
+
+- **(a) closes to `d^4`:** NO. The aggregate Weil error is `d^5`; no phase-preserving move seen
+  brings it down without the open large sieve.
+- **(b) reproduces `d^5`, phases don't regroup FOR FREE:** YES — sharpened. The MAIN term DOES
+  regroup phase-preservingly (Layer-1 non-iso), a real gain over CLM's magnitude method; but the
+  ERROR term stays at `d^5`, and the measured `d^4` cancellation lives in that error = the open
+  large sieve. "CLM combinatorics close the main term; the phase step is the wall" — confirmed,
+  and localized precisely to the aggregate's Weil-error cancellation.
+- **(c) reduces to a decidable cohomology:** PARTIALLY, and it was run. The decidable half —
+  `AGG_main = PAIRED` (main-term cancellation) — is confirmed numerically (`AGG/strict = O(1)`,
+  not `d²`). The undecidable half — whether `‖W_σ‖²_error` cancels `d^5→d^4` — is the same
+  `H^•_c`-of-the-union / large-sieve computation flagged OPEN in §5, and the numerics sit at
+  threshold (`|S_NP|/d^4 p^{7/2} = O(1)`, no margin), unable to separate `d^4` from `d^4·polylog`.
+
+**Net:** the CLM port is a worthwhile reframing — it is genuinely phase-preserving and cancels
+the main term, unifying the "torus sector = CLM stripe" and "aggregate sheaf 𝓗_σ" pictures — but
+it lands on the identical wall as §3, now stated as "the Weil error of the rank-`d²` aggregate
+sheaf does not close at `#constituents ≈ conductor`." It confirms, from the combinatorial side,
+that §3's exponential-Betti obstruction is the true wall, and adds no path through it. Reaching
+`d^4` remains gated on the `d`-uniform large sieve; nothing here is banked as proved.
+
+---
+
 ## Sources (verified at source this session)
 
 - Sawin–Forey–Fresán–Kowalski, *Quantitative sheaf theory*, JAMS 36 (2023), arXiv:2101.00635 —
