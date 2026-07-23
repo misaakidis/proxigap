@@ -1,0 +1,73 @@
+archimedean_smart_probe.py  -- SMART-technique verdict, data legs
+date 2026-07-23 ; n in {16,32} ; all rows [MEASURED]/[EXACT]
+
+[validate] 80 random configs: res_exact == sympy.resultant : PASS
+
+==========================================================================
+PART A.  n=16, w=2  FULLY ENUMERABLE -- Bombieri-Vaaler / Subspace blindness
+==========================================================================
+  n=16 w=2 ceil(w/2)=1  d0(least 2-power>w)=4  AM-GM ceiling exponent (n/4)log(2k)
+  configs enumerated: 534016
+  char-0 (N=0): 184   of which antipodal-symmetric (Phi_n | f_D, c_e=c_(e+n/2)): 184  (ALL)
+    => the char-0 (N=0) locus is EXACTLY the antipodally-structured deep
+       sector (the condensate), classified by elementary combinatorics
+       (x->-x invariance), NOT discovered by any height/lattice tool.
+
+  arithmetic configs (N!=0): 533832
+    log|N| range [0.69, 10.82], median 6.56
+
+  split-prime GENUINE resonances (p=1 mod 16, v_p(N)>=2):
+    p=   17: #configs=53184  min log|N|=6.36  max log|N|=10.25
+    p=   97: #configs=192  min log|N|=9.84  max log|N|=10.54
+    p=  113: #configs=256  min log|N|=10.15  max log|N|=10.15
+
+  SMALLEST exceptional-config |N|: 578 = 2^1 * 17^2  (k=4)
+    log|N|=6.36   vs AM-GM ceiling (n/4)log(2k)=8.32
+    => |N| is at PARSEVAL SCALE (large), the product is NOT small.
+       The anomaly is p-adic (|N|_p<=1/p), invisible to archimedean
+       geometry-of-numbers / Subspace (which trigger on |N| SMALL).
+
+  READING [MEASURED].  Bombieri-Vaaler successive-minima / the Subspace
+  theorem find SHORT vectors = SMALL products.  Here the only short vectors
+  are char-0 (N=0) = the condensate (owned).  Every exceptional PRIME rides
+  an integer of TYPICAL (median) Parseval height -- the product is generic,
+  NOT small; its p-divisibility is a p-adic event no archimedean lattice sees.
+  => BV / Subspace are BLIND to the exceptional primes (Wall 1, measured).
+
+==========================================================================
+PART B.  n=32, w=4 family -- Northcott/Schanuel-Manin height-count SATURATION
+==========================================================================
+  n=32 w=4 ceil(w/2)=2.  Family membership + monoprime signatures
+  N = 2^a * p^2 are [MEASURED, verified 5/5 in pte_bridge / pte_discriminator
+  / heights_incidence_angleA]; census values:
+    p= 1217: N = 2^13 * 1217^2
+    p= 1249: N = 2^5 * 1249^2 (k=7)
+    p= 2113: N = 2^6 * 2113^2
+    p= 2273: N = 2^5 * 2273^2
+    p= 2657: N = 2^a * 2657^2 (k=9, m=10)
+
+  archimedean ceiling (raw, k=8):  p <= (2k)^(n/2w) = 65536
+    with 2^a factor (a=5):  p <= ( (2k)^(n/4)/2^a )^(1/2) = 11585
+    with 2^a factor (a=6):  p <= ( (2k)^(n/4)/2^a )^(1/2) = 8192
+
+  HEIGHT-COUNT  N(H) = #{exceptional primes p <= H}  as H grows:
+          H |  N(H) | note
+       2000 |     2 | 
+       2273 |     4 | 
+       2657 |     5 | family COMPLETE
+       3200 |     5 | 
+       5000 |     5 | 
+       8000 |     5 | 
+      11585 |     5 | 2^a-tightened ceiling reached -- STILL FLAT
+      20000 |     5 | 
+      65536 |     5 | raw ceiling reached -- STILL FLAT (no new primes)
+
+  READING [MEASURED].  N(H) SATURATES at |family|=5 by H=2657 and stays flat
+  through both the 2^a-tightened (~11585) and raw (65536) ceilings.  The
+  whole exceptional set sits UNDER a fixed archimedean ceiling, so there is
+  NO H-asymptotic regime: Northcott finiteness == Angle A's cap (Sum_S omega
+  <= T), a Schanuel/Manin density-in-H has no variety/height-zeta to run on,
+  and the count is a volume/average object that never sees max_z.  The gap
+  11585->2273 is the monoprime-SATURATION count = the barred clique horn.
+
+[done]
