@@ -10,9 +10,27 @@ claim tagged; at-source where reachable. Tag key per `RESEARCH_METHODOLOGY.md` �
 *Verification note: eprint.iacr.org PDF endpoints sit behind a Cloudflare interstitial (403 to
 non-browser fetches) this session; abstract HTML pages and secondary sources (ACM/Springer/
 ethereum.org/EIPs) were reachable and are the [VERIFIED source] basis below. Where only the
-abstract or a secondary summary was readable, the tag is [VERIFIED source: abstract/secondary] and
-the deeper technical claim inherits the corpus's prior at-source reading
-(`crystalware_network_coding.md`, which verified 2024/248, 2026/1055, EIP-7594 at source).*
+abstract or a secondary summary was readable, the tag is [VERIFIED source: abstract]. The deeper
+technical claims inherit `crystalware_network_coding.md`'s prior reading, which is itself
+**abstract-level** (its ledger reads "[VERIFIED at source: 2026/1055 abstract]"), NOT deep-PDF; PDFs
+remain 403 this session. The independent adversarial judge (`judge_transformations_survey.md`,
+2026-07-23) re-confirmed the 2026/1055 and 2026/1367 abstracts **verbatim**, so the substance of the
+load-bearing quotations stands at abstract level.*
+
+> **⚠ CORRECTION 2026-07-23 (post-judge, MAJOR — `judge_transformations_survey.md` Finding 1).**
+> The first draft of this note attributed **past-Johnson** `Λ_max` spending to 2026/1055
+> ("the exact resource FRI-DAS-beyond-unique-decoding spends"). **That was a regime conflation and is
+> wrong.** At source, 2026/1055 reaches **beyond the *unique-decoding* radius up to the *Johnson*
+> radius** — its MCA analysis is Johnson-*proven*, i.e. it operates in the *classical* list-decoding
+> interval `(unique-decoding, Johnson]` where the list is bounded by the Johnson bound itself and adds
+> nothing new to price. The corpus's distinctive past-**Johnson** covered-strip result (`Λ_max = Λ₀`
+> in `(γ*, γ_J)`) is therefore the **next, unbuilt frontier**, NOT the resource 2026/1055 already
+> consumes. The positive is genuine but **conditional/frontier**, not realized-today. The SoK
+> (2026/1367) report that the generic large-field MCA-past-capacity route was disproved in late 2025
+> is the *motivation* for a smooth-`μ_n` arithmetic past-Johnson route, not evidence that any deployed
+> work spends it. §0 row #1, §1.2, the bridge box, and tag-ledger line 5 below are corrected
+> accordingly; §1 no longer contradicts §2 (which always correctly said MCA is Johnson-proven,
+> beyond-Johnson conjectural).
 
 ---
 
@@ -23,9 +41,9 @@ landscape** — and that half is not the deployed one. Ranked by (groundedness �
 
 | # | candidate | contact | what we ADD | verdict |
 |---|---|---|---|---|
-| **1** | **Ethereum DAS (PeerDAS / danksharding / FRIDA)** | **split: PUN-free but regime-gated** | `Λ_max` on `μ_n` past Johnson is the **exact resource** that FRI-DAS-beyond-unique-decoding (2026/1055) spends to shrink commitments | **HONEST NEGATIVE for deployed DAS** (KZG + unique-decoding RS: our past-Johnson machinery is irrelevant); **REAL POSITIVE for transparent FRI-DAS beyond unique decoding** (nascent, an active optimization frontier) |
+| **1** | **Ethereum DAS (PeerDAS / danksharding / FRIDA)** | **split: PUN-free but regime-gated** | `Λ_max` on `μ_n` past the **Johnson** radius is the proved resource a FRI-DAS pushed **past Johnson** *would* spend. 2026/1055 reaches only **beyond unique decoding up to Johnson** (MCA-proven, classical list); the corpus's past-Johnson strip is the **next frontier**, not what 2026/1055 already consumes | **HONEST NEGATIVE for deployed DAS** (KZG + unique-decoding RS: our past-Johnson machinery is irrelevant); **CONDITIONAL/FRONTIER POSITIVE** for a future transparent FRI-DAS pushed *past Johnson* (the late-2025 large-field MCA disproofs motivate the arithmetic route) |
 | **2** | **Polynomial-commitment family (KZG / FRI / STIR / WHIR / Basefold / Ligero-Brakedown)** | mechanism, per family | which family prices soundness in the list-decoding regime (→ `Λ_max`) vs unique decoding vs algebraic binding | grounded; **stakes overlap Track A** — one tagged paragraph each, defer numbers to `fri_deployment_benchmark.md` |
-| **3** | **Compressed sensing / Prony / super-resolution (finite-field, exact)** | **REAL mechanism** (Prony over `F_p` = our syndrome decoder verbatim) after killing the real-valued RIP half | worst-case list size = the **"for-all" ambiguity count** above the unique-recovery threshold on smooth roots-of-unity domains — a quantity spark/coherence theory does not provide | grounded, conceptual yield; a remark, not a chapter |
+| **3** | **Compressed sensing / Prony / super-resolution (finite-field, exact)** | **REAL mechanism** (Prony over `F_p` = our syndrome decoder verbatim) after killing the real-valued RIP half | the above-threshold ambiguity count **IS the RS list-decoding list size** (well-studied — spark/coherence just aren't the tools that give it); what is *ours* is only its **smooth-`μ_n` past-Johnson VALUE** `Λ_max = Λ₀` | grounded, conceptual yield; a remark, not a chapter |
 | **4** | **Sketching / streaming (l0-sampling, linear sketches, robust streaming)** | **PARTIAL** — linear sketch = syndrome (real), l0-sampling = `F_p` sparse recovery (real), but the robust-streaming worst-case is a **different axis** | nothing the robust-streaming line needs; our deterministic public map *sidesteps* the Hardt–Woodruff attack rather than answering it | weak survivor / near-miss — same "for-all" count as #3, wrong adversary model |
 | **5** | **Network coding** | **REAL, already grounded** (`crystalware_network_coding.md`) | round's lens changes nothing; reinforces the DAS/`Λ_max` tie | **status confirmed, no redo** |
 | — | Regenerating codes / repair bandwidth | **PUN** (shared "MDS/RS" only) | nothing | **KILLED** |
@@ -34,10 +52,13 @@ landscape** — and that half is not the deployed one. Ranked by (groundedness �
 
 **The one-sentence yield.** Across every "other transformation," the smooth-domain worst-case list
 bound `Λ_max` has genuine mechanism contact in precisely the systems that (a) test proximity to a
-Reed–Solomon code by sampling and (b) *choose to operate past the unique-decoding radius* — which
-today is **only the transparent-FRI-DAS / hash-PCS optimization frontier**, not any deployed KZG
-system; everywhere else the contact is either a classical unique-decoding/MDS fact (our past-Johnson
-work adds nothing) or a vocabulary pun.
+Reed–Solomon code by sampling and (b) *operate past the unique-decoding radius* — today only the
+transparent-FRI-DAS / hash-PCS frontier, never a deployed KZG system. But its **distinctive
+past-Johnson** value bites only *past the Johnson radius*, which no built system yet reaches (2026/1055
+stops at Johnson); in the built (unique-decoding, up-to-Johnson) regime the relevant facts are
+classical (MDS distance, Johnson/Guruswami–Sudan list size) and our past-Johnson work adds nothing.
+Everywhere outside this frontier the contact is either a classical unique-decoding/MDS fact or a
+vocabulary pun.
 
 ---
 
@@ -59,10 +80,13 @@ DAS has **two** decoding-flavored guarantees, and they must not be conflated:
   samples). This is the binding of the **commitment**, and it splits by scheme:
   - **PeerDAS / KZG (deployed):** binding is **algebraic** — the KZG commitment *is* to the
     polynomial; a valid cell-proof certifies that cell is the true evaluation of the committed
-    polynomial [VERIFIED source: EIP-7594 cell-KZG-proofs]. There is **no "distance to the code"
-    question at all** — the committed object is a polynomial by construction, so there is no list, no
-    proximity gap. Soundness rests on the pairing/`d`-DLOG binding assumption, not on any decoding
-    radius.
+    polynomial [VERIFIED source: EIP-7594 cell-KZG-proofs]. There is **no list / proximity object**
+    (the committed object is a polynomial by construction). The MDS *distance* still underlies
+    sampling and reconstruction — it is why "any ≥50% of cells reconstruct" and why a sampler that
+    hits random cells rejects unavailable data — but that is a **unique-decoding / erasure fact, never
+    a list one**; sampling soundness is a counting/union bound over the available fraction plus
+    binding (pairing/`d`-DLOG), with no proximity-gap or list component anywhere. Not on any *list*
+    decoding radius.
   - **FRIDA / transparent FRI-DAS:** the commitment is a Merkle root over an *alleged* codeword, so
     soundness needs a **proximity test** — FRI — to force "the committed word is close to RS."
     **FRIDA (Hall-Andersen–Simkin–Wagner, CRYPTO 2024, 2024/248) is analyzed at the *unique-decoding
@@ -88,30 +112,41 @@ because deployed DAS is an algebraically-bound, unique-decoding erasure system, 
 is precisely about the list ambiguity past Johnson that binding + unique decoding eliminate.*
 [DERIV, grounded on EIP-7594 + `it_lens_for_fri_starks.md` §1]
 
-**The positive (transparent FRI-DAS beyond unique decoding).** FRIDA's restriction to the
-unique-decoding radius is *the* source of its large commitments; shrinking them means operating in
+**The positive — CONDITIONAL / FRONTIER (transparent FRI-DAS past Johnson).** FRIDA's restriction to
+the unique-decoding radius is *the* source of its large commitments; shrinking them means operating in
 the **list-decoding regime**. **"Extending FRIDA Beyond Unique Decoding for Free" (Mohnblatt et al.,
-2026/1055)** does exactly this: it defines *opening-consistency **with assign*** — a property that
-**"crucially does not depend on the unique-decoding radius of the code"** — and analyzes FRI-DAS past
-unique decoding using **mutual correlated agreement (MCA)**, yielding **smaller commitments**
-[VERIFIED source: abstract + IACR-news + search corroboration]. In that regime the resource consumed
-is exactly the **worst-case list size on `μ_n` past Johnson** — the quantity our corpus proves
-(`Λ_max = Λ₀` in the covered strip; arithmetic self-averaging C1 past it;
-`it_lens_for_fri_starks.md` §2, §4). A follow-on transparent-DAS line is already active — **Deep-FRIDA**
-(smaller-size transparent DAS, Cybersecurity 2026, `10.1186/s42400-026-00564-9`) and **FRIVail**
-(FRI-Binius DAS, 2025/2292) [VERIFIED source: listings] — so the beyond-unique-decoding frontier is a
-live engineering target, not a thought experiment.
+2026/1055)** does exactly this — but only so far: it defines *opening-consistency **with assign*** — a
+property that **"crucially does not depend on the unique-decoding radius of the code"** — and analyzes
+FRI-DAS **beyond unique decoding up to the Johnson radius** using **mutual correlated agreement
+(MCA)**, yielding **smaller commitments** [VERIFIED source: abstract + IACR-news + search
+corroboration]. Crucially, its MCA analysis is **Johnson-*proven***, so 2026/1055 spends the
+**classical up-to-Johnson list size** (Johnson / Guruswami–Sudan) — an object that is *not* new and
+that the corpus's past-Johnson work does **not** improve. Pushing the radius **past Johnson** — the
+corpus's covered strip `(γ*, γ_J)` where `Λ_max = Λ₀` is *proved* (`it_lens_for_fri_starks.md` §2, §4;
+`THE_FORMULA.md`; arithmetic self-averaging C1 past it) — is a **further, unbuilt step**. And since the
+SoK (2026/1367) reports the **generic large-field MCA route past capacity was disproved in late 2025**,
+a smooth-`μ_n` **arithmetic** past-Johnson bound is exactly what such a step would require. That is the
+corpus's contribution as a **future** DAS input, not a cost of any current scheme. The
+beyond-unique-decoding frontier is nonetheless a live engineering target — **Deep-FRIDA** (smaller-size
+transparent DAS, Cybersecurity 2026, `10.1186/s42400-026-00564-9`) and **FRIVail** (FRI-Binius DAS,
+2025/2292) chase smaller commitments [VERIFIED source: listings] — so a future member pushed past
+Johnson is plausible, not fanciful.
 
-> **The bridge, at maximal strength and no stronger:** *`Λ_max` on smooth `μ_n` past Johnson is the
-> exact resource a FRI-DAS-beyond-unique-decoding accounting spends; our proved past-Johnson list
-> bound is a DAS commitment-size input, not a competitor to any DAS scheme.* [DERIV + VERIFIED source
-> 2026/1055; = `crystalware_network_coding.md` §2c verdict, sharpened by the unique/list/binding split
-> above.]
+> **The bridge, at exact strength and no stronger:** *IF a FRI-DAS is pushed **past the Johnson
+> radius** (2026/1055 is not — it stops at Johnson), THEN `Λ_max = Λ₀` on smooth `μ_n` in the covered
+> strip is the proved resource it would spend; our past-Johnson list bound is a **future** DAS
+> commitment-size input, not a cost of any current scheme and not a competitor to any.* The late-2025
+> large-field MCA-past-capacity disproofs (2026/1367) are the motivation for taking the *arithmetic*
+> smooth-domain route to that frontier. [DERIV + VERIFIED source 2026/1055, 2026/1367; = a corrected,
+> conditional sharpening of `crystalware_network_coding.md` §2c.]
 
 **Stakes.** High and asymmetric. The negative closes off the loudest possible overclaim ("our RS list
-work secures Ethereum DAS" — false for what is deployed). The positive is narrow but real: it is the
-one place worst-case-list-past-Johnson is a *design knob* for a production-track (post-quantum,
-trusted-setup-free) DAS, and the size reduction is the entire reason transparent DAS chases it.
+work secures Ethereum DAS" — false for what is deployed). The positive is narrow and **conditional**:
+past-Johnson worst-case list size *would* be a design knob for a production-track (post-quantum,
+trusted-setup-free) DAS **only once such a system is pushed past Johnson** — which none is today
+(2026/1055 stops at Johnson). What is real *now* is that shrinking transparent-DAS commitments is an
+active target and past-Johnson is the *next* lever on that same axis; the corpus supplies the proved
+arithmetic for that lever before anyone has needed it.
 
 **Tractability.** The bridge object already exists in the corpus (`Λ_max`, covered strip, C1). What is
 *not* done: pricing a concrete FRI-DAS parameter set (blob size, sample count, commitment size) under
@@ -308,9 +343,9 @@ past-Johnson work **only through the same DAS/FRIDA channel as #1**, not indepen
 |---|---|
 | PeerDAS = 1-D RS `2×` extension, reconstruct from ≥50% cells (MDS erasure interpolation, below unique decoding); KZG cell proofs bind algebraically | [VERIFIED source: EIP-7594 / ethereum.org] |
 | DAS reconstruction = unique/erasure decoding; soundness = binding (algebraic KZG vs proximity-test FRI); list decoding enters ONLY beyond-unique-decoding FRI-DAS | [DERIV + VERIFIED source] |
-| FRIDA (2024/248) analyzed at the unique-decoding radius; large commitments the cost | [VERIFIED source: abstract + ZKSecurity summary + corpus] |
-| 2026/1055 "opening-consistency with assign" extends FRI-DAS past unique decoding via MCA → smaller commitments | [VERIFIED source: abstract + IACR-news] |
-| `Λ_max` on `μ_n` past Johnson = exact resource beyond-unique-decoding FRI-DAS spends; a DAS input, not a competitor | [DERIV + GROUNDED corpus] |
+| FRIDA (2024/248) analyzed at the unique-decoding radius; large commitments the cost | [VERIFIED source: abstract — independently re-confirmed 2026-07-23 + ZKSecurity summary] |
+| 2026/1055 "opening-consistency with assign" extends FRI-DAS **beyond unique decoding up to Johnson** (MCA-*proven*) → smaller commitments; spends the **classical up-to-Johnson list size**, NOT a past-Johnson quantity | [VERIFIED source: abstract — independently re-confirmed 2026-07-23 + IACR-news] |
+| **(CORRECTED, judge Finding 1)** `Λ_max` on `μ_n` **past Johnson** = the proved resource a FRI-DAS *pushed past Johnson* **would** spend; it is the **next frontier**, NOT what 2026/1055 (which stops at Johnson) consumes; a **future** DAS input, not a competitor | [DERIV + GROUNDED corpus] |
 | Deployed KZG-DAS: our past-Johnson worst-case list machinery is IRRELEVANT (honest negative) | [DERIV, grounded] |
 | SoK 2026/1367: soundness axis = unique / Johnson / capacity; up-to-capacity + MCA conjectures disproved over large fields late 2025; Johnson unaffected | [VERIFIED source: 2026/1367 abstract] |
 | KZG no list contact; FRI/STIR/WHIR = proximity-gap/MCA (Johnson proven, capacity conjectured); Basefold/FRI-Binius in list-decoding regime (2024/1571); Ligero/Brakedown unique-decoding | [VERIFIED source (WHIR/Basefold) + DERIV (Ligero radius [OPEN-verify])] |
