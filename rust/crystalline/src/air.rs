@@ -565,29 +565,34 @@ pub fn verify_inner_product<F: Field>(proof: &AirProof<F>) -> bool {
 }
 
 // ===================================================================
-// A WHOLE MATRIX-VECTOR PRODUCT IN ONE TRACE (periodic accumulator reset)
+// A WHOLE MATRIX PRODUCT IN ONE TRACE (periodic accumulator reset)
 // ===================================================================
 //
-// To batch `m` dot products into one trace of length `L = m^2`, the accumulator resets
-// every `m` steps. Row `t = i*m + k` holds `A(g^t)=M[i][k]`, `B(g^t)=r[k]`, and `S` the
-// per-row running sum BEFORE the current term. The reset rows `t ≡ 0 (mod m)` are exactly
-// the subgroup `mu_m = <g^m> ⊂ mu_L`; the per-row outputs `y_i = S+A*B` land on the coset
-// `g^{m-1}·mu_m`. Three constraint families, each vanishing on a cyclotomic set:
-//   * reset:      `S(x)`                     vanishes on `mu_m`            (Z = x^m - 1)
-//   * transition: `S(gx) - S(x) - A(x)B(x)`  vanishes on `H \ coset`      (Z = (x^L-1)/(x^m-c))
-//   * result:     `S(x) + A(x)B(x) - Y(x)`   vanishes on the coset        (Z = x^m - c)
-// where `c = g^{m(m-1)}` and `Y` interpolates the claimed output vector on the coset.
-// Everything downstream (composition P, DEEP/OOD at `z`, batch, FRI, queries) is the same
-// machinery as the single inner product — only the constraint geometry is richer.
+// The inner-product AIR does one dot product per trace. A matrix-vector product is `m`
+// dot products; a matrix-matrix product is `m^2`. Both batch into ONE trace whose
+// accumulator RESETS every `d` steps (`d` = the contraction length). For a trace of
+// length `L` with `nout = L/d` outputs, the reset geometry lands on cyclotomic subgroups
+// of the domain:
+//   * reset rows `t ≡ 0 (mod d)` are exactly the subgroup `mu_{nout} = <g^d> ⊂ mu_L`;
+//   * the per-block outputs land on the coset `g^{d-1}·mu_{nout}`.
+// Three constraint families, each vanishing on a cyclotomic set:
+//   * reset:      `S(x)`                     on `mu_{nout}`   (Z = x^{nout} - 1)
+//   * transition: `S(gx) - S(x) - A(x)B(x)`  on `H \ coset`   (Z = (x^L-1)/(x^{nout}-c))
+//   * result:     `S(x) + A(x)B(x) - Y(x)`   on the coset     (Z = x^{nout} - c)
+// where `c = g^{(d-1)·nout}` and `Y` interpolates the claimed outputs on the coset.
+// Everything downstream (composition P, DEEP/OOD at `z`, batch, FRI, queries) is the
+// same machinery — only the vanishing exponents change with `nout`. `prove_matvec` and
+// `prove_matmul` just lay out the two operand columns and call the shared core.
 
-/// A DEEP-ALI proof that a committed `m×m` matrix times a committed length-`m` vector
-/// equals the claimed output vector `y`, all certified from ONE trace.
+/// A DEEP-ALI proof that a reset-accumulator trace certifies its `outputs` vector
+/// (`nout = L/d` block dot products). Produced by [`prove_matvec`] / [`prove_matmul`],
+/// verified by [`verify_reset`].
 #[derive(Clone, Debug)]
-pub struct MatvecProof<F: Field> {
-    pub m: usize,
+pub struct ResetAirProof<F: Field> {
+    pub d: usize,
     pub l: usize,
     pub n: usize,
-    pub y: Vec<F>,
+    pub outputs: Vec<F>,
     pub num_queries: usize,
     pub root_a: Digest,
     pub root_b: Digest,
@@ -599,11 +604,11 @@ pub struct MatvecProof<F: Field> {
     pub queries: Vec<AirQuery<F>>,
 }
 
-/// Interpolate `values` given at the coset points `alpha·omega_m^i` (i = 0..m) into
-/// coefficients of a degree-`< m` polynomial `Y`. `omega_m` is `intt`'s internal root.
+/// Interpolate `values` at coset points `alpha·omega_k^i` into coefficients of a
+/// degree-`< k` polynomial (`k = values.len()`, `omega_k` = intt's internal root).
 fn interp_coset<F: Field>(values: &[F], alpha: F) -> Vec<F> {
     let mut c = values.to_vec();
-    ntt::intt(&mut c); // coeffs of Y~ with Y~(omega_m^i) = values[i]
+    ntt::intt(&mut c);
     let alpha_inv = alpha.inv();
     let mut scale = F::one();
     for cj in c.iter_mut() {
@@ -613,52 +618,46 @@ fn interp_coset<F: Field>(values: &[F], alpha: F) -> Vec<F> {
     c
 }
 
-/// Prove `M · r = y` (returned) for an `m×m` matrix `M` and length-`m` vector `r`,
-/// `m` a power of two, batching all `m` row dot products into one trace of length `m^2`.
-pub fn prove_matvec<F: Field>(matrix: &[Vec<F>], r: &[F], num_queries: usize) -> MatvecProof<F> {
-    let m = r.len();
-    assert!(
-        m.is_power_of_two() && m >= 2,
-        "m must be a power of two >= 2"
-    );
-    assert_eq!(matrix.len(), m, "matrix must be m×m");
-    assert!(
-        matrix.iter().all(|row| row.len() == m),
-        "matrix must be m×m"
-    );
-    let l = m * m;
+/// The shared reset-accumulator DEEP-ALI prover. `a_on_h`, `b_on_h` are the two operand
+/// columns on `H = mu_L` (length `L`, a power of two); the accumulator resets every `d`
+/// steps, producing `nout = L/d` block dot products as `outputs`.
+fn prove_reset<F: Field>(
+    a_on_h: &[F],
+    b_on_h: &[F],
+    d: usize,
+    num_queries: usize,
+) -> ResetAirProof<F> {
+    let l = a_on_h.len();
+    assert_eq!(a_on_h.len(), b_on_h.len());
+    assert!(l.is_power_of_two() && d.is_power_of_two() && d >= 1 && d <= l);
+    let nout = l / d;
     let n = BLOWUP * l;
     assert!(
         n.trailing_zeros() <= F::TWO_ADICITY,
         "domain exceeds two-adicity"
     );
 
-    let g = F::two_adic_root(l.trailing_zeros()); // generator of H = mu_L
-    let gm1 = g.pow((m - 1) as u64); // g^{m-1}: coset shift for outputs
-    let c = g.pow((m * (m - 1)) as u64); // (g^{m-1})^m: the coset's x^m value
+    let g = F::two_adic_root(l.trailing_zeros());
+    let gd1 = g.pow((d - 1) as u64); // g^{d-1}: coset shift
+    let c = g.pow(((d - 1) * nout) as u64); // (g^{d-1})^{nout}
 
-    // Trace on H (length L), row-major with per-row accumulator reset.
-    let mut a_on_h = vec![F::zero(); l];
-    let mut b_on_h = vec![F::zero(); l];
+    // Trace on H with per-block accumulator reset; outputs = block sums.
     let mut s_on_h = vec![F::zero(); l];
-    let mut y = vec![F::zero(); m];
-    for i in 0..m {
+    let mut outputs = vec![F::zero(); nout];
+    for q in 0..nout {
         let mut acc = F::zero();
-        for k in 0..m {
-            let t = i * m + k;
-            a_on_h[t] = matrix[i][k];
-            b_on_h[t] = r[k];
-            s_on_h[t] = acc; // sum before this term
-            acc = acc.add(matrix[i][k].mul(r[k]));
+        for k in 0..d {
+            let t = q * d + k;
+            s_on_h[t] = acc;
+            acc = acc.add(a_on_h[t].mul(b_on_h[t]));
         }
-        y[i] = acc;
+        outputs[q] = acc;
     }
 
-    let (a_ev, a_c) = lde(&a_on_h, n);
-    let (b_ev, b_c) = lde(&b_on_h, n);
+    let (a_ev, a_c) = lde(a_on_h, n);
+    let (b_ev, b_c) = lde(b_on_h, n);
     let (s_ev, s_c) = lde(&s_on_h, n);
 
-    // Constraint polynomials (coefficient space, exact).
     let ab_c = poly_mul(&a_c, &b_c);
     let sg_c: Vec<F> = s_c
         .iter()
@@ -669,22 +668,20 @@ pub fn prove_matvec<F: Field>(matrix: &[Vec<F>], r: &[F], num_queries: usize) ->
         let t = poly_add(&sg_c, &poly_scale(&s_c, F::one().neg()));
         poly_add(&t, &poly_scale(&ab_c, F::one().neg()))
     };
-    // Y(x): interpolate the outputs on the coset g^{m-1}·mu_m.
-    let y_c = interp_coset(&y, gm1);
+    let y_c = interp_coset(&outputs, gd1);
     let res_num = poly_add(&poly_add(&s_c, &ab_c), &poly_scale(&y_c, F::one().neg()));
 
-    // Vanishing polynomials.
-    let mut z_reset = vec![F::zero(); m + 1]; // x^m - 1
+    let mut z_reset = vec![F::zero(); nout + 1]; // x^{nout} - 1
     z_reset[0] = F::one().neg();
-    z_reset[m] = F::one();
-    let mut z_coset = vec![F::zero(); m + 1]; // x^m - c
+    z_reset[nout] = F::one();
+    let mut z_coset = vec![F::zero(); nout + 1]; // x^{nout} - c
     z_coset[0] = c.neg();
-    z_coset[m] = F::one();
-    let mut xl_minus_1 = vec![F::zero(); l + 1]; // x^L - 1
+    z_coset[nout] = F::one();
+    let mut xl_minus_1 = vec![F::zero(); l + 1];
     xl_minus_1[0] = F::one().neg();
     xl_minus_1[l] = F::one();
-    let (z_trans, zt_rem) = poly_divmod(&xl_minus_1, &z_coset); // (x^L-1)/(x^m-c)
-    debug_assert!(zt_rem.iter().all(|v| v.is_zero()), "x^m-c divides x^L-1");
+    let (z_trans, ztr) = poly_divmod(&xl_minus_1, &z_coset);
+    debug_assert!(ztr.iter().all(|v| v.is_zero()), "x^nout-c divides x^L-1");
 
     let (q_reset, rr) = poly_divmod(&s_c, &z_reset);
     let (q_trans, rt) = poly_divmod(&t_c, &z_trans);
@@ -696,12 +693,11 @@ pub fn prove_matvec<F: Field>(matrix: &[Vec<F>], r: &[F], num_queries: usize) ->
     );
     debug_assert!(trim(rq).iter().all(|v| v.is_zero()), "result not satisfied");
 
-    // Fiat–Shamir: commit A,B,S; alpha; build P; commit P; z (OOD); ood evals; xi.
-    let mut tr = Transcript::new(b"crystalline-air-matvec-v1");
+    let mut tr = Transcript::new(b"crystalline-air-reset-v1");
     tr.absorb(&(n as u64).to_le_bytes());
     tr.absorb(&(l as u64).to_le_bytes());
-    tr.absorb(&(m as u64).to_le_bytes());
-    tr.absorb_field(&y);
+    tr.absorb(&(d as u64).to_le_bytes());
+    tr.absorb_field(&outputs);
     let tree_a = MerkleTree::commit(&a_ev);
     let tree_b = MerkleTree::commit(&b_ev);
     let tree_s = MerkleTree::commit(&s_ev);
@@ -733,7 +729,6 @@ pub fn prove_matvec<F: Field>(matrix: &[Vec<F>], r: &[F], num_queries: usize) ->
     tr.absorb_field(&[ood.a_z, ood.b_z, ood.s_z, ood.s_gz, ood.p_z]);
     let xi: F = tr.challenge();
 
-    // DEEP batch (identical shape to the inner-product prover).
     let gz = g.mul(z);
     let omega_n = F::two_adic_root(n.trailing_zeros());
     let xi2 = xi.mul(xi);
@@ -818,11 +813,11 @@ pub fn prove_matvec<F: Field>(matrix: &[Vec<F>], r: &[F], num_queries: usize) ->
         });
     }
 
-    MatvecProof {
-        m,
+    ResetAirProof {
+        d,
         l,
         n,
-        y,
+        outputs,
         num_queries,
         root_a: tree_a.root(),
         root_b: tree_b.root(),
@@ -835,10 +830,15 @@ pub fn prove_matvec<F: Field>(matrix: &[Vec<F>], r: &[F], num_queries: usize) ->
     }
 }
 
-/// Verify a matvec proof: accepts iff the committed trace certifies `M·r = proof.y`.
-pub fn verify_matvec<F: Field>(proof: &MatvecProof<F>) -> bool {
-    let (m, l, n) = (proof.m, proof.l, proof.n);
-    if !m.is_power_of_two() || l != m * m || n != BLOWUP * l || proof.y.len() != m {
+/// Verify a reset-accumulator DEEP-ALI proof; accepts iff the committed trace certifies
+/// `proof.outputs` (each entry a block dot product of the committed operands).
+pub fn verify_reset<F: Field>(proof: &ResetAirProof<F>) -> bool {
+    let (d, l, n) = (proof.d, proof.l, proof.n);
+    if !l.is_power_of_two() || n != BLOWUP * l || !d.is_power_of_two() || d == 0 || d > l {
+        return false;
+    }
+    let nout = l / d;
+    if proof.outputs.len() != nout {
         return false;
     }
     let num_folds = proof.g_roots.len();
@@ -849,14 +849,14 @@ pub fn verify_matvec<F: Field>(proof: &MatvecProof<F>) -> bool {
         return false;
     }
     let g = F::two_adic_root(l.trailing_zeros());
-    let gm1 = g.pow((m - 1) as u64);
-    let c = g.pow((m * (m - 1)) as u64);
+    let gd1 = g.pow((d - 1) as u64);
+    let c = g.pow(((d - 1) * nout) as u64);
 
-    let mut tr = Transcript::new(b"crystalline-air-matvec-v1");
+    let mut tr = Transcript::new(b"crystalline-air-reset-v1");
     tr.absorb(&(n as u64).to_le_bytes());
     tr.absorb(&(l as u64).to_le_bytes());
-    tr.absorb(&(m as u64).to_le_bytes());
-    tr.absorb_field(&proof.y);
+    tr.absorb(&(d as u64).to_le_bytes());
+    tr.absorb_field(&proof.outputs);
     tr.absorb_digest(&proof.root_a);
     tr.absorb_digest(&proof.root_b);
     tr.absorb_digest(&proof.root_s);
@@ -885,16 +885,15 @@ pub fn verify_matvec<F: Field>(proof: &MatvecProof<F>) -> bool {
         return false;
     }
 
-    // DEEP constraint check at z: the three constraint families combined.
-    // Y(z) is recomputed from the PUBLIC output claim y (the coset interpolant).
-    let y_c = interp_coset(&proof.y, gm1);
+    // DEEP constraint at z: the three families combined. Y(z) from the PUBLIC outputs.
+    let y_c = interp_coset(&proof.outputs, gd1);
     let y_z = ntt::horner(&y_c, z);
-    let zm = z.pow(m as u64);
+    let znout = z.pow(nout as u64);
     let zl = z.pow(l as u64);
-    let z_trans_z = zl.sub(F::one()).mul(zm.sub(c).inv());
+    let z_trans_z = zl.sub(F::one()).mul(znout.sub(c).inv());
     let t_z = o.s_gz.sub(o.s_z).sub(o.a_z.mul(o.b_z));
-    let reset_term = o.s_z.mul(zm.sub(F::one()).inv());
-    let result_term = o.s_z.add(o.a_z.mul(o.b_z)).sub(y_z).mul(zm.sub(c).inv());
+    let reset_term = o.s_z.mul(znout.sub(F::one()).inv());
+    let result_term = o.s_z.add(o.a_z.mul(o.b_z)).sub(y_z).mul(znout.sub(c).inv());
     let rhs = alpha0
         .mul(reset_term)
         .add(alpha1.mul(t_z.mul(z_trans_z.inv())))
@@ -922,7 +921,6 @@ pub fn verify_matvec<F: Field>(proof: &MatvecProof<F>) -> bool {
         {
             return false;
         }
-
         let x = omega_n.pow(j as u64);
         let inv_xz = x.sub(z).inv();
         let inv_xgz = x.sub(gz).inv();
@@ -941,7 +939,6 @@ pub fn verify_matvec<F: Field>(proof: &MatvecProof<F>) -> bool {
         if g_expected != g_from_tower {
             return false;
         }
-
         for (rr, opening) in q.folds.iter().enumerate() {
             let mm = n >> rr;
             let half = mm / 2;
@@ -971,8 +968,63 @@ pub fn verify_matvec<F: Field>(proof: &MatvecProof<F>) -> bool {
             }
         }
     }
-
     true
+}
+
+/// Prove `M · r = outputs` for an `m×m` matrix and length-`m` vector, batching all `m`
+/// row dot products into one trace of length `m^2` (reset every `m` steps).
+pub fn prove_matvec<F: Field>(matrix: &[Vec<F>], r: &[F], num_queries: usize) -> ResetAirProof<F> {
+    let m = r.len();
+    assert!(
+        m.is_power_of_two() && m >= 2,
+        "m must be a power of two >= 2"
+    );
+    assert_eq!(matrix.len(), m, "matrix must be m×m");
+    assert!(
+        matrix.iter().all(|row| row.len() == m),
+        "matrix must be m×m"
+    );
+    let l = m * m;
+    let mut a_on_h = vec![F::zero(); l];
+    let mut b_on_h = vec![F::zero(); l];
+    for i in 0..m {
+        for k in 0..m {
+            let t = i * m + k;
+            a_on_h[t] = matrix[i][k];
+            b_on_h[t] = r[k];
+        }
+    }
+    prove_reset(&a_on_h, &b_on_h, m, num_queries)
+}
+
+/// Prove `C = A · B` for two `m×m` matrices, batching all `m^2` entry dot products into
+/// ONE trace of length `m^3` (reset every `m` steps), `outputs[i*m + j] = C[i][j]`.
+/// A direct, fully-sound matmul certificate — no Freivalds reduction, no intermediate
+/// binding across sub-proofs.
+pub fn prove_matmul<F: Field>(a: &[Vec<F>], b: &[Vec<F>], num_queries: usize) -> ResetAirProof<F> {
+    let m = a.len();
+    assert!(
+        m.is_power_of_two() && m >= 2,
+        "m must be a power of two >= 2"
+    );
+    assert!(a.iter().all(|row| row.len() == m), "A must be m×m");
+    assert_eq!(b.len(), m, "B must be m×m");
+    assert!(b.iter().all(|row| row.len() == m), "B must be m×m");
+    let l = m * m * m;
+    let mut a_on_h = vec![F::zero(); l];
+    let mut b_on_h = vec![F::zero(); l];
+    // block q = i*m + j computes C[i][j] = sum_k A[i][k] B[k][j].
+    for i in 0..m {
+        for jj in 0..m {
+            let q = i * m + jj;
+            for k in 0..m {
+                let t = q * m + k;
+                a_on_h[t] = a[i][k];
+                b_on_h[t] = b[k][jj];
+            }
+        }
+    }
+    prove_reset(&a_on_h, &b_on_h, m, num_queries)
 }
 
 #[cfg(test)]
@@ -1140,12 +1192,12 @@ mod tests {
             let (matrix, r) = random_matvec::<F>(m, 0x3141 ^ m as u64);
             let proof = prove_matvec(&matrix, &r, 32);
             assert_eq!(
-                proof.y,
+                proof.outputs,
                 matvec_ref(&matrix, &r),
                 "claimed output vector matches"
             );
             assert!(
-                verify_matvec(&proof),
+                verify_reset(&proof),
                 "honest matvec at m={m} certifies in one trace"
             );
         }
@@ -1164,9 +1216,9 @@ mod tests {
     fn matvec_wrong_output_rejected() {
         let (matrix, r) = random_matvec::<Goldilocks>(8, 9);
         let mut proof = prove_matvec(&matrix, &r, 40);
-        proof.y[3] = proof.y[3].add(Goldilocks::one()); // corrupt one output entry
+        proof.outputs[3] = proof.outputs[3].add(Goldilocks::one()); // corrupt one output entry
         assert!(
-            !verify_matvec(&proof),
+            !verify_reset(&proof),
             "a wrong output entry must be rejected"
         );
     }
@@ -1177,7 +1229,7 @@ mod tests {
         let mut proof = prove_matvec(&matrix, &r, 40);
         proof.queries[0].cols.s = proof.queries[0].cols.s.add(BabyBear::one());
         assert!(
-            !verify_matvec(&proof),
+            !verify_reset(&proof),
             "a tampered accumulator opening must be rejected"
         );
     }
@@ -1192,14 +1244,88 @@ mod tests {
         let mut matrix2 = matrix.clone();
         matrix2[0][0] = matrix2[0][0].add(Goldilocks::one());
         let proof2 = prove_matvec(&matrix2, &r, 32);
-        assert_ne!(proof.y[0], proof2.y[0], "row 0 output changed");
+        assert_ne!(proof.outputs[0], proof2.outputs[0], "row 0 output changed");
         assert_eq!(
-            proof.y[1], proof2.y[1],
+            proof.outputs[1], proof2.outputs[1],
             "row 1 output unchanged (reset isolates rows)"
         );
         assert!(
-            verify_matvec(&proof2),
+            verify_reset(&proof2),
             "the altered matvec certifies its own output"
+        );
+    }
+
+    // ---- a whole matrix-matrix product in ONE trace ----
+
+    fn matmul_ref<F: Field>(a: &[Vec<F>], b: &[Vec<F>]) -> Vec<F> {
+        let m = a.len();
+        let mut out = vec![F::zero(); m * m];
+        for i in 0..m {
+            for j in 0..m {
+                let mut acc = F::zero();
+                for k in 0..m {
+                    acc = acc.add(a[i][k].mul(b[k][j]));
+                }
+                out[i * m + j] = acc;
+            }
+        }
+        out
+    }
+
+    fn random_matrix<F: Field>(m: usize, seed: u64) -> Vec<Vec<F>> {
+        let mut rng = Rng(seed | 1);
+        (0..m)
+            .map(|_| (0..m).map(|_| F::from_u64(rng.next() % 129)).collect())
+            .collect()
+    }
+
+    fn matmul_honest<F: Field>() {
+        for &m in &[2usize, 4] {
+            let a = random_matrix::<F>(m, 0xA1 ^ m as u64);
+            let b = random_matrix::<F>(m, 0xB2 ^ m as u64);
+            let proof = prove_matmul(&a, &b, 24);
+            assert_eq!(
+                proof.outputs,
+                matmul_ref(&a, &b),
+                "claimed product matches (row-major)"
+            );
+            assert!(
+                verify_reset(&proof),
+                "honest matmul at m={m} certifies in one trace of length m^3"
+            );
+        }
+    }
+
+    #[test]
+    fn matmul_honest_goldilocks() {
+        matmul_honest::<Goldilocks>();
+    }
+    #[test]
+    fn matmul_honest_babybear() {
+        matmul_honest::<BabyBear>();
+    }
+
+    #[test]
+    fn matmul_wrong_entry_rejected() {
+        let a = random_matrix::<Goldilocks>(4, 5);
+        let b = random_matrix::<Goldilocks>(4, 6);
+        let mut proof = prove_matmul(&a, &b, 40);
+        proof.outputs[5] = proof.outputs[5].add(Goldilocks::one()); // corrupt C[1][1]
+        assert!(
+            !verify_reset(&proof),
+            "a wrong product entry must be rejected"
+        );
+    }
+
+    #[test]
+    fn matmul_tampered_trace_rejected() {
+        let a = random_matrix::<BabyBear>(4, 15);
+        let b = random_matrix::<BabyBear>(4, 16);
+        let mut proof = prove_matmul(&a, &b, 40);
+        proof.queries[0].cols.a = proof.queries[0].cols.a.add(BabyBear::one());
+        assert!(
+            !verify_reset(&proof),
+            "a tampered operand opening must be rejected"
         );
     }
 }

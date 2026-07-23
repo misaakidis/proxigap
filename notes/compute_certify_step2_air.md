@@ -120,6 +120,32 @@ changes only y[0], confirming the reset genuinely isolates rows. So a whole m×m
 now certifies in one proof, which is the shape the Freivalds certificate wants (Br,
 A(Br), Cr are three such matvecs).
 
+## 3d. A whole matrix–matrix product in ONE trace [BUILT — 2026-07-23, same day]
+
+The reset machinery generalizes past matvec: a full `C = A·B` batches all m² dot
+products into ONE trace of length L = m³, no Freivalds reduction and no intermediate
+binding across sub-proofs — a **direct, fully-sound matmul certificate**. The reset
+geometry is the same, parameterized by the number of outputs nout = L/d (d = contraction
+length): reset rows are the subgroup μ_nout ⊂ μ_L (Z = x^nout − 1), outputs land on the
+coset g^{d−1}·μ_nout (Z = x^nout − c). For matvec: L = m², nout = m. For matmul: L = m³,
+nout = m². The three constraint families and all downstream machinery (DEEP/OOD, batch,
+FRI) are byte-identical; only the vanishing exponents change with nout.
+
+Refactor (no behavior change to matvec): the shared core is `prove_reset(a_on_h, b_on_h,
+d, nq)` + `verify_reset`; `prove_matvec` and `prove_matmul` just lay out the two operand
+columns (matmul's block q = i·m+j fills A[i][k], B[k][j] over k) and call it. Both return
+`ResetAirProof` (verified by `verify_reset`); the old `MatvecProof`/`verify_matvec` are
+subsumed. Degree check: q_result dominates at deg < 2L − nout < 2L = proven bound, fits.
+
+Tests (crystalline lib 23 → 27): honest matmul at m = 2,4 on both fields (`proof.outputs`
+= the row-major product), a wrong product entry rejected, a tampered operand opening
+rejected. So the artifact now certifies a whole matmul from one trace — the compute-
+certify hybrid's compute half (Freivalds/quantization, step 1) and its certify half (a
+STARK over the crystal) are both real code, and the certify half now covers matmul
+directly rather than only through the Freivalds reduction. (This is the honest resolution
+of the intermediate-binding gap flagged for the Freivalds route: certify the matmul
+directly instead of stitching three matvecs.)
+
 ## 4. Honest scope (the fence, in the module banner too)
 
 - REFERENCE DEEP-ALI: LDE blowup 4, proven low-degree bound 2L, one OOD point, one

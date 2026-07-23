@@ -44,8 +44,8 @@ pub mod sha256;
 pub mod transcript;
 
 pub use air::{
-    prove_inner_product, prove_matvec, verify_inner_product, verify_matvec, AirProof, AirQuery,
-    MatvecProof,
+    prove_inner_product, prove_matmul, prove_matvec, verify_inner_product, verify_reset, AirProof,
+    AirQuery, ResetAirProof,
 };
 pub use fri::{
     inspect_field, inspect_prime, prove, verify, Params, Proof, QueryProof, RoundOpening,
