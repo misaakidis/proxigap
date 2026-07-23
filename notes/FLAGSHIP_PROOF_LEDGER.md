@@ -179,10 +179,15 @@ proximity-gap statement. `[THM]`
     **no direct worst-case measurement at separating scale**. The Track-3 "growth-law evidence for C1"
     is withdrawn (measured a counting convention on the wrong generator). Honest stance: no
     counterexample, clean structure, plausible truth, but **located doubt at the `max_z` step**.
-  - **`[FLAG]` reconciliation for the Lean-bridge owner:** does `mcaErrorLE_of_lineKernel_main` consume
-    the raw codeword count (`Θ(p)`) or the post-split sporadic count (`O(n)`)? The leader-translation
-    does **not** collapse the adv680 family at `m ≤ n/2` (tension with `cluster_count …§4` "family
-    evaporates"). Settle against `Proxigap/LineDecoding.lean`, not from agent notes.
+  - **`[FLAG] RESOLVED (2026-07-23, `lean_Nbar_convention_resolved.md`).** `LineKernel`
+    (`LineDecoding.lean` L248–252) defines `N̄` as the **sporadic/cluster count**
+    `{c : ∃γ, sporAgr(f₁,f₂,γ,c) ≥ t+1}` (agreement *off* `Z(f₂)`) — the **post-split** count, NOT the
+    raw total-agreement count. Track-3's `Θ(p)` used *total* agreement (a different object, the
+    persistent/near-codeword family), discharged by `L̄` + codeword-translation invariance
+    (`mcaErrorLE_of_lineKernel_upToTranslation`). The rs-locator reduction `N̄ ≤ |Γ|·Λ₀` uses the
+    *sporadic* count too — so it, and `|Γ|≤poly = C1`, are on the **right object**; the gate is
+    unchanged. Only a one-line wording fix to `cluster_count …§4` ("codeword translation") remains,
+    non-blocking.
   - **Live routes (only these):** degree-6 character-SDP (positivity), big-monodromy Layer-2, and a
     correctly-defined `N̄` on a genuinely-two-coordinate generator at a native `~2^128` field
     (`n=2^12–2^16`). `[OPEN]`
