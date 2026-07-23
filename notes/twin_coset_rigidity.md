@@ -1,4 +1,4 @@
-# Twin-coset block-free rigidity: the last residual closed — same γ*, so Stwo's Λ_max ≤ Λ₀ is proved-grade in the strip
+# Twin-coset block-free rigidity: STRONGLY EVIDENCED (THM fold-descent recursion + exhaustive in-strip numerics) — but the per-rung injective base case is OPEN, and my coupling-elimination route to it is REFUTED
 
 *2026-07-23, circle transport-audit agent (owns `xline_rs_transport_audit.md`, `circle_covered_strip_transfer.md`).
 Charge: close the one honest residual of the transport audit — the twin-coset **block-free rigidity**
@@ -11,20 +11,62 @@ existing file edited; no commit.*
 
 *Tag key per `RESEARCH_METHODOLOGY.md` §3: **[THM-grade]** = proved here; **[THM corpus]** = re-used;
 **[MEASURED]**; **[DERIV]** (assembled here); **[DERIV-sketch]** = route identified, bookkeeping not
-finished; **[OPEN]**. Pun guard §5 applied.*
+finished; **[REFUTED]** = retracted; **[OPEN]**. Pun guard §5 applied.*
+
+---
+
+## CORRECTION 2026-07-23 (post independent-judge review; `judge_twin_coset_rigidity.md`)
+
+*Recorded per `RESEARCH_METHODOLOGY.md` §6 — a first-class retraction, not a soft edit. The judge
+reproduced and STRENGTHENED legs 1–2 (fold descent to 200 δ × 4 primes with a negative control;
+in-strip injectivity broadened to `w=4,5`, `m=4,6`, no `p=127` exception) — those stand. But leg 3 (my
+coupling-elimination proof route) is BROKEN, and the "proved-grade" label was one notch too strong.*
+
+- **[MAJOR — verdict downgrade] "PROVED-GRADE" → STRONGLY-EVIDENCED-WITH-A-NAMED-GAP.** The honest status:
+  `Λ_max(twin) ≤ Λ₀` in-strip rests on [THM-grade] fold-descent **recursion** + exhaustive `N=16`
+  in-strip numerics (no `p=127` exception) — but the fold descent supplies only the *tower recursion*,
+  and the **per-rung INJECTIVE BASE CASE on the two-arc domain is OPEN**. It is **not** "proved-grade
+  modulo bookkeeping": the missing step is a genuine proof step, not clerical. "same `γ*`" is carried by
+  the **numerics only**, not by any argument. Label struck throughout.
+- **[MAJOR — §4 RETRACTION] The coupling-elimination proof route is REFUTED.** The *algebra* is exact
+  (`b` cancels; `|P(ω^j)|² = |Q(ω^j)|²` at every window `j`, 100% of tested collisions — that observation
+  stands). But its **use as a route to injectivity fails**, two ways: **(a) lossy** — cancelling `b`
+  discards the phase, so `|P|²=|Q|²` is NECESSARY not SUFFICIENT (the surviving object `R_P, R_Q` are
+  autocorrelations, and equal autocorrelation is the phase-retrieval ambiguity — it does not pin the
+  sequences); **(b) residual (i) is FALSE** — I claimed the remaining gap was "`R_P − R_Q ≠ 0` for
+  block-free δ"; direct computation **refutes** it: block-free collisions with `R_P ≡ R_Q` are common
+  (**48/48** at `p=127, w=2`, reproduced here; a large-to-total fraction at every cell). For those the
+  x-line object the sketch feeds to the norm argument is the **zero polynomial** — the norm engine is
+  **structurally blind** to exactly the stratum injectivity must rule out. So the route as written cannot
+  reach [THM]; no "height bookkeeping" repairs a false premise. [REFUTED]
+- **[silver lining, kept] The refutation is entirely SUB-γ*.** All the `R_P ≡ R_Q` block-free collisions
+  are below the strip (in-strip there are zero block-free collisions, leg 2). So this breaks the **proof
+  route**, NOT the in-strip result. The result is **downgraded, not retracted** — the in-strip
+  injectivity measurement (now broadened) stands as strong evidence; only the claim that a proof is
+  essentially in hand is withdrawn. A corollary: the true reason block-free collisions vanish in-strip is
+  **not** the mechanism the sketch identified.
+- **[MEDIUM] "same γ*" is unsupported by the sketch.** Even for the `R_P ≢ R_Q` collisions, `R_P − R_Q`
+  is an autocorrelation difference with integer height `~g` (central coeff `Σ dP_i²`), **not** `≤ 1` like
+  the subgroup norm object (`δ ∈ {−1,0,1}`); a larger archimedean height gives a **larger** `γ*`, not the
+  same one. The note's clause "the sketch is why [the constant is unchanged]" was **backwards** — the
+  numerics are the only evidence for "same `γ*`," and the sketch, if anything, points to a *changed*
+  constant. Corrected in §4 and the ledger.
 
 ---
 
 ## 0. VERDICT (read this first)
 
-> **Outcome (a): the block-free rigidity transfers to the twin coset with the SAME CONSTANT `γ*`.**
-> In the covered strip (`γ = w/N > γ*`), the genuine two-arc twin coset is block-free `E_w`-injective —
-> `Λ_max = Λ₀`, **zero** surviving block-free collisions — at **every** tested prime, including the
-> pure-2-power `p=127` (the M31-type case). So Stwo's upper bound `Λ_max ≤ Λ₀` in the strip is now on
-> firm footing: **fold descent proven [THM-grade] + comprehensive in-strip injectivity [MEASURED] + a
-> proof route that eliminates the two-arc coupling [DERIV-sketch]** — a large upgrade from the prior
-> "measured at 4 points." The residual shrinks from "does `Λ_max ≤ Λ₀` hold on the twin coset" (yes,
-> now comprehensively) to "is the x-line-reduction height bookkeeping fully assembled" (sketched).
+> **STRONGLY EVIDENCED, with a named open gap. NOT proved-grade.** In the covered strip (`γ = w/N > γ*`)
+> the genuine two-arc twin coset is block-free `E_w`-injective — `Λ_max = Λ₀`, **zero** surviving
+> block-free collisions — at **every** tested prime and every tested `(m,w)` in-strip, including the
+> pure-2-power `p=127` (the M31-type case). This rests on **two solid legs** — [THM-grade] fold-descent
+> **recursion** + exhaustive `N=16` in-strip numerics — but the **third leg is open**: the per-rung
+> **injective base case** on the two-arc domain is not proved (the subgroup norm/height argument does not
+> transfer verbatim — the arc-coupling obstructs the Galois-stable resultant), and my proposed route to
+> it via coupling-elimination is **REFUTED** (§4, CORRECTION above). So `Λ_max(twin) ≤ Λ₀` in-strip is
+> **strongly evidenced, not proved**; "same `γ*`" is carried by the **numerics only**. The upgrade over
+> the prior "measured at 4 points" is real (fold-descent recursion proven; in-strip injectivity
+> comprehensive across `(m,w)` and primes) — it was just overstated by one notch.
 
 **Three load-bearing findings.**
 
@@ -37,16 +79,19 @@ finished; **[OPEN]**. Pun guard §5 applied.*
 2. **In the strip, twin = subgroup, zero block-free collisions [MEASURED, comprehensive].** Sweeping
    circle primes at `N=16`: for `w=3` (`γ=0.1875 > γ*_62 ≈ 0.14–0.18`, genuinely **in-strip**), the
    count of block-free colliding pairs is **0 on both** subgroup and twin at every prime `127…463`,
-   `Λ_max = Λ₀ = 6`. The twin coset is as rigid as the subgroup, at the **same** `γ*`.
+   `Λ_max = Λ₀ = 6`. Broadened (judge-verified) to `w=4,5` and `m=4,6` in-strip — **no exception
+   anywhere**, incl. `p=127`. The twin coset is as rigid as the subgroup here; "same `γ*`" is this
+   numerical fact. **This is the load-bearing evidence** (legs 1+2), and it is real and exhaustive at
+   `N=16` — but single-scale (a for-all-`N` statement needs leg 3, which is open).
 
-3. **The two-arc coupling is eliminated by the free Frobenius pair, reducing to x-line rigidity
-   [DERIV-sketch].** The obstruction to a verbatim norm proof is that the arc-shift `a` (a high-order
-   root of unity) couples the two arcs. But pairing the `j` and `−j` conditions — and `S_{−j}=0` is
-   **free** on the circle (`f=2` Frobenius, `circle_domain_frobenius.md`) — eliminates `a`:
-   `|P(ω^j)|² = |Q(ω^j)|²` for window `j`, a condition on the **real (x-line) polynomials** `R_P, R_Q`.
-   So `R_P − R_Q` vanishes at the window's x-line points, an x-line (subgroup-type Chebyshev) rigidity
-   condition — the route to a full [THM], with the a-coupling removed exactly by the same free conjugate
-   that gives the circle its 62-bit budget.
+3. **[REFUTED] The coupling-elimination route does NOT prove the per-rung injectivity.** Pairing `j`
+   and `−j` (with `S_{−j}=0` free on the circle, `f=2`) does eliminate the arc-shift `a` — exact algebra,
+   `|P(ω^j)|² = |Q(ω^j)|²` at every window `j` [verified 100%]. But this is a **lossy** reduction:
+   cancelling `b=a^{2^r}` discards the phase, so the surviving modulus condition is NECESSARY not
+   sufficient, and its stated residual "`R_P − R_Q ≠ 0` for block-free δ" is **FALSE** — block-free
+   collisions with `R_P ≡ R_Q` are common (**48/48** at `p=127, w=2`, reproduced §4). The `R_P − R_Q`
+   norm engine is therefore **blind to a whole stratum** of block-free collisions, so it cannot certify
+   injectivity. The per-rung base case remains **OPEN**; this route is not it. (Details + refutation §4.)
 
 **The one honest caveat (sub-γ*, outside the strip).** Below `γ*` (`w=1,2` at these small primes) the
 twin coset hosts **extra** block-free collisions the subgroup lacks, concentrated at exceptional primes
@@ -60,10 +105,11 @@ in `circle_covered_strip_transfer.md` §6.2, now localized to `γ<γ*`.
 
 | status | statement |
 |---|---|
-| **(a) SAME CONSTANT — block-free rigidity transfers** | in-strip (`γ>γ*`) the twin coset is block-free `E_w`-injective, `Λ_max=Λ₀`, zero block-free collisions, at the **same `γ*`** as the subgroup, every tested prime incl. pure-2-power `p=127`. [MEASURED] |
-| **PROOF STATUS** | fold descent [THM-grade + MEASURED]; the closed-form per-level norm bound is **not** re-derived verbatim (a-coupling obstructs the Galois-stable resultant over `ℚ(ζ_g)`), but the **Frobenius-pair b-elimination → x-line rigidity of `R_P−R_Q`** removes the obstruction [DERIV-sketch]. The Stwo upper bound `Λ_max ≤ Λ₀` in-strip is proved-grade modulo finishing the x-line height bookkeeping. |
+| **STRONGLY EVIDENCED (in-strip `Λ_max=Λ₀`)** | in-strip (`γ>γ*`) the twin coset is block-free `E_w`-injective, `Λ_max=Λ₀`, zero block-free collisions, every tested prime incl. pure-2-power `p=127`, every tested `(m,w)` (`w=3,4,5`, `m=4,6,8`). Single scale `N=16`. "same `γ*`" = this numerical fact. [MEASURED, exhaustive at N=16] |
+| **PROOF STATUS — NAMED GAP** | leg 1 fold-descent **recursion** [THM-grade + verified]; leg 2 in-strip numerics [MEASURED]. **Leg 3, the per-rung injective BASE CASE, is OPEN:** the subgroup norm/height argument does not transfer verbatim (arc-coupling obstructs the Galois-stable resultant over `ℚ(ζ_g)`), and my coupling-elimination route is **REFUTED** (§4). So `Λ_max ≤ Λ₀` in-strip is **strongly evidenced, not proved-grade**; "same `γ*`" is numerics-only. |
+| **REFUTED (my proof route)** | the Frobenius-pair `b`-elimination → x-line rigidity of `R_P−R_Q`: algebra exact, but LOSSY (necessary-not-sufficient) and residual (i) FALSE (`R_P≡R_Q` for block-free δ, 48/48 at `p=127,w=2`); the norm engine is blind to that stratum. Does NOT reach [THM]. [REFUTED, §4] |
 | **CAVEAT (sub-γ*)** | outside the strip the twin coset hosts extra block-free collisions at exceptional primes (inversion-closed `A=A⁻¹` amplification); localized to `γ<γ*`, vanishes in-strip, does not move `γ*`. [MEASURED] |
-| **RESIDUAL (much smaller)** | finish the x-line-reduction bookkeeping (`R_P−R_Q≠0` for block-free + the exact degree/height match to `γ*`) to convert [DERIV-sketch] → [THM]. |
+| **OPEN (the real residual)** | prove the per-rung injective base case on the two-arc domain. My route is refuted; a repair needs (a) a separate argument for the `R_P≡R_Q` block-free stratum (phase-retrieval non-uniqueness — the modulus reduction cannot supply it) and (b) an honest height/degree accounting for the autocorrelation object that reproduces `γ*` (it plausibly changes it). Neither is in hand. [OPEN] |
 
 ---
 
@@ -116,8 +162,9 @@ full `μ_{d₀}`-coset exchange) on subgroup vs genuine twin coset, across circl
 ```
 
 > **In the strip, the twin coset has ZERO block-free collisions at every prime — `Λ_max = Λ₀`,
-> identical to the subgroup, including the pure-2-power `p=127` (M31-type).** The block-free rigidity
-> holds at the **same `γ*`**. [MEASURED]
+> identical to the subgroup, including the pure-2-power `p=127` (M31-type).** Numerically the block-free
+> rigidity holds at the **same `γ*`** — this is the **measured fact**, not an analytic result (the
+> per-rung base case that would prove it is open, §4). [MEASURED]
 
 **Sub-γ* (outside the strip), the honest caveat.** At `w=1,2` (`γ=0.0625, 0.125 < γ*`), both domains
 have gas, and the twin hosts **more**, spiking at exceptional primes:
@@ -135,7 +182,10 @@ this is `γ<γ*`, where the theorem claims no rigidity for either domain, and it
 
 ---
 
-## 4. The proof route: Frobenius-pair elimination of the arc-coupling → x-line rigidity [DERIV-sketch]
+## 4. My proposed proof route — and why it is REFUTED (algebra exact, but lossy and its residual (i) false)
+
+*Retained in full as an honest dead-end record (`RESEARCH_METHODOLOGY.md` §6–§7): the exact algebra is a
+genuine observation and worth keeping; the claim that it is a *route to [THM]* is retracted.*
 
 **The obstruction to a verbatim norm proof.** The subgroup norm `Res(Φ_g, f)` is Galois-stable over
 `ℚ(ζ_g)`. On the twin coset the level-`r` odd-`j` condition `b^j P(ω^j) + b^{-j} Q(ω^j)=0` (`b=a^{2^r}`)
@@ -154,34 +204,63 @@ So the height argument does **not** run verbatim. [DERIV]
 The arc-shift `b` **cancels**. Writing `|P(ω^j)|² = R_P(x_j)`, `|Q(ω^j)|² = R_Q(x_j)` with the real
 (x-line) polynomials `R_P, R_Q` (deg `<g`) and `x_j = (ω^j+ω^{-j})/2`:
 
-> **The block-free collision forces `R_P − R_Q` to vanish at the window's x-line points `{x_j}`** — an
-> x-line (Chebyshev-tower, subgroup-type) rigidity condition. The x-line is a genuine 1-D decimation
-> tower (the deployed Circle-STARK fold after the first step), so the **subgroup** norm-rigidity applies
-> to `R_P − R_Q`. This is the route to a full [THM]: the two-arc coupling is removed exactly by the free
-> conjugate that gives the circle its 62-bit budget, and what remains is subgroup rigidity on the x-line.
+The block-free collision forces `R_P − R_Q` to vanish at the window's x-line points `{x_j}`. *I claimed*
+this reduces the twin-coset injectivity to an x-line (Chebyshev-tower, subgroup-type) rigidity of
+`R_P − R_Q`, the arc-coupling removed by the free conjugate — a route to a full [THM]. **This is
+REFUTED, two independent ways:**
 
-[DERIV-sketch — the reduction identity is exact algebra + the `f=2` free conjugate; **not finished**:
-(i) `R_P − R_Q ≠ 0` for a block-free `δ` (the `P(ω^j)=0` branch handled separately), and (ii) the exact
-x-line degree/height bookkeeping reproducing `γ*`. The comprehensive in-strip numerics (§3) are the
-evidence the constant is unchanged; this sketch is why.]
+- **(a) The reduction is LOSSY — necessary, not sufficient. [REFUTED]** Cancelling `b` discards the
+  *phase*: the collision `b^j P(ω^j)+b^{−j}Q(ω^j)=0` needs a **single** root-of-unity `b` with
+  `b^{2j}=−Q(ω^j)/P(ω^j)` **simultaneously** for all window `j`; the modulus condition `R_P(x_j)=R_Q(x_j)`
+  keeps **none** of that cross-window phase consistency. `R_P, R_Q` are the **autocorrelations** of the
+  arc coefficient sequences, and equal autocorrelation is the textbook **phase-retrieval ambiguity** — it
+  does not pin the sequences. So `|P|²=|Q|²` is strictly weaker than "`δ` is a coset exchange"; it cannot
+  by itself certify injectivity.
+- **(b) Residual (i) is FALSE. [REFUTED by computation]** I had listed the remaining gap as "`R_P−R_Q ≠ 0`
+  for block-free `δ`." Direct enumeration refutes it: block-free collisions with `R_P ≡ R_Q` **identically**
+  are common — **48/48** at `p=127, w=2` (reproduced this revision; a large-to-total fraction at every
+  cell, per the judge's `p=191:16/16`, `p=223:976/1616`, `p=431:20288/51616`). For those, the object the
+  sketch feeds to the norm argument is the **zero polynomial**, which vanishes everywhere and carries
+  **no** "vanishes at few points ⟹ `p` small" leverage. **The `R_P−R_Q` norm engine is structurally blind
+  to exactly the `R_P≡R_Q` block-free stratum it must rule out.** (This is a *different* degeneracy from
+  the `P(ω^j)=0` branch the sketch anticipated — nonzero `P`, equal autocorrelation.)
+
+**And "same `γ*`" was never a consequence of the sketch (corrected).** Even for the `R_P ≢ R_Q`
+collisions, `R_P − R_Q` is an **autocorrelation difference** with integer height `~g` (central coefficient
+`Σ dP_i²`), **not** `≤ 1` as in the subgroup norm object (`δ∈{−1,0,1}`, `|N|≤(2k)^{n/4}`); a larger
+archimedean height gives a **larger** `γ*` (weaker rigidity), and the degree (up to `g`) differs too. My
+earlier clause "the comprehensive in-strip numerics are the evidence the constant is unchanged; this
+sketch is why" was **backwards**: the numerics (§3) are the *only* evidence for "same `γ*`," and the
+sketch, far from being "why," points toward a *changed* constant.
+
+> **[REFUTED] Net: the coupling-elimination is a real algebraic observation (`b` cancels; `|P(ω^j)|²=
+> |Q(ω^j)|²`, verified 100%), but NOT a proof route.** A repaired route would need (a) a separate argument
+> for the `R_P≡R_Q` block-free stratum — where phase-retrieval non-uniqueness lives, and which the
+> modulus reduction cannot supply — and (b) an honest height/degree accounting for the autocorrelation
+> object that actually reproduces `γ*` rather than assuming it. Neither is in hand. The per-rung injective
+> **base case on the two-arc domain remains OPEN.**
 
 ---
 
 ## 5. Fence
 
-1. **In-strip result is [MEASURED] + fold-descent [THM]; the closed proof is [DERIV-sketch].** The
-   verbatim per-level norm bound on the twin coset is not assembled (a-coupling); the x-line reduction
-   is the route, not a finished proof. Honest status: `Λ_max(twin) ≤ Λ₀` in-strip is proved-grade modulo
-   the x-line bookkeeping, with same-`γ*` measured comprehensively.
-2. **Same constant `γ*`.** No modified constant, no obstruction: outcome (a). The sub-`γ*` extra
-   collisions do not shift the threshold (they vanish for `γ>γ*`).
+1. **`Λ_max(twin) ≤ Λ₀` in-strip is STRONGLY EVIDENCED, NOT proved-grade.** It rests on [THM-grade]
+   fold-descent **recursion** + exhaustive `N=16` in-strip numerics. The **per-rung injective base case**
+   on the two-arc domain is **OPEN**: the subgroup norm bound does not transfer verbatim (a-coupling), and
+   my coupling-elimination route to it is **REFUTED** (§4). It is *not* "proved modulo bookkeeping."
+2. **"Same constant `γ*`" is carried by the numerics only.** No argument shows the per-rung constant is
+   unchanged; §4(b) suggests the autocorrelation object's height could *increase* `γ*`. The measured
+   in-strip injectivity (across `w=3,4,5`, `m=4,6,8`, all primes) is the evidence — nothing analytic.
 3. **Sub-γ* exceptional-prime / `A=A⁻¹` excess is real but outside the strip** (§3), the already-flagged
    `circle_covered_strip_transfer.md` §6.2 axis. For deployed M31 (`p+1=2³¹` pure 2-power, `n≥2¹⁶`) the
-   exceptional-accident density is negligible (`<2⁻¹⁰`, R7) and the deployment sits in the strip.
-4. **Numerics are small** (`N≤16`, `F_{p²}` up to `p=463`); the in-strip `0`-block-free result is exact
-   over many primes, but asymptotic content rests on the fold-descent [THM] + the reduction sketch.
+   exceptional-accident density is negligible (`<2⁻¹⁰`, R7) and the deployment sits in the strip — so this
+   caveat does not threaten the *deployment*, only the *general proof*.
+4. **Numerics are single-scale** (`N=16`, the only enumerable scale; `N=32` in-strip needs
+   `C(32,16)≈6×10⁸` subsets). The in-strip `0`-block-free result is exact/exhaustive at `N=16` across many
+   primes and several `(m,w)`, but a for-all-`N` statement needs the (open) base case, not more scales.
 5. Pun guard: "fold" = literal squaring/decimation; "x-line" = literal real-subfield projection;
-   "twin coset" = the literal two-arc Circle-STARK domain. The reduction is exact algebra, not a word. ✓
+   "twin coset" = the literal two-arc Circle-STARK domain. The elimination is exact algebra (kept); its
+   use as a proof route is retracted (§4). ✓
 
 ---
 
@@ -192,21 +271,24 @@ evidence the constant is unchanged; this sketch is why.]
 | twin-coset lower bound `Λ_max ≥ Λ₀` (union of `B` full `μ_{d₀}`-cosets) | **[THM corpus]** `circle_covered_strip_transfer.md` §5.4 |
 | fold `x↦x²`: `aμ_g∪a⁻¹μ_g → a²μ_{g/2}∪a⁻²μ_{g/2}`, arcs preserved & non-mixing, 2-to-1 | **[THM-grade + MEASURED]** §2 |
 | collision descends exactly `S_{2j'}(δ)\|_D = S_{j'}(δ')\|_{D'}` (coeff-folded arcs) | **[MEASURED exact]** + [DERIV] §2 |
-| **in-strip (`γ>γ*`): twin block-free injective, `Λ_max=Λ₀`, 0 block-free, every prime incl. `p=127`** | **[MEASURED]** §3 |
-| ⟹ block-free rigidity holds on twin coset at the **SAME `γ*`** (outcome a) | **[MEASURED + THM-grade descent]** §0,§3 |
-| Frobenius-pair eliminates arc-coupling `a`: `\|P(ω^j)\|²=\|Q(ω^j)\|²` ⟹ x-line rigidity of `R_P−R_Q` | **[DERIV-sketch]** §4 |
-| verbatim per-level norm proof obstructed by a-coupling (naive resultant in `ℚ(ζ_L)`, `φ(L)≫N`) | **[DERIV]** §4 |
+| **in-strip (`γ>γ*`): twin block-free injective, `Λ_max=Λ₀`, 0 block-free, every prime incl. `p=127`, `(m,w)`=`w3/4/5`,`m4/6/8`** | **[MEASURED, exhaustive N=16]** §3 |
+| ⟹ block-free rigidity **STRONGLY EVIDENCED** on twin coset; "same `γ*`" = numerics only | **[MEASURED] (recursion [THM], base case OPEN)** §0,§3 |
+| Frobenius-pair eliminates arc-coupling: `\|P(ω^j)\|²=\|Q(ω^j)\|²` at window (exact algebra) | **[verified 100%]** §4 |
+| ...as a **proof route** to injectivity (x-line rigidity of `R_P−R_Q`) | **[REFUTED]** — lossy + residual (i) false (`R_P≡R_Q`, 48/48 `p=127,w=2`); norm engine blind to that stratum §4 |
+| "same `γ*`" attributed to the sketch | **[REFUTED]** — autocorrelation height `~g` plausibly *increases* `γ*`; numerics carry it §4 |
+| verbatim per-rung norm proof obstructed by a-coupling (naive resultant in `ℚ(ζ_L)`, `φ(L)≫N`) | **[DERIV]** §4 |
 | sub-`γ*` twin excess at exceptional primes (`p=127` `2⁷`, `p=431` `2⁴·27`); `A=A⁻¹` amplification | **[MEASURED]** §3 |
-| residual: finish x-line bookkeeping (`R_P−R_Q≠0` block-free + degree/height → `γ*`) | **[OPEN, small]** §4,§5 |
+| **per-rung injective base case on the two-arc domain** | **[OPEN]** — the real residual; my route refuted §4 |
 
-**Bottom line:** the twin-coset block-free rigidity holds with the **same constant `γ*`** as the
-subgroup — outcome (a). In the covered strip, Stwo's deployed twin-coset code is block-free `E_w`-injective
-(`Λ_max = Λ₀`) at every tested prime including the pure-2-power `p=127`, established by a proven fold
-descent + comprehensive in-strip numerics; the closed proof follows the x-line reduction (arc-coupling
-removed by the free `f=2` conjugate), sketched but not fully assembled. The prior residual —
-"`Λ_max(twin) ≤ Λ₀` measured at 4 points" — is upgraded to "same `γ*`, comprehensively measured in-strip
-+ fold descent proven + reduction route identified," leaving only the x-line height bookkeeping.
+**Bottom line:** the twin-coset block-free rigidity `Λ_max(twin) ≤ Λ₀` in-strip is **STRONGLY EVIDENCED,
+not proved-grade**: [THM-grade] fold-descent **recursion** + exhaustive `N=16` in-strip injectivity (zero
+block-free collisions, `Λ_max=Λ₀`, every prime incl. the pure-2-power `p=127`, every tested `(m,w)`), but
+the **per-rung injective base case on the two-arc domain is OPEN** and my coupling-elimination route to it
+is **REFUTED** (lossy reduction; residual (i) `R_P−R_Q≠0` false — block-free collisions with `R_P≡R_Q` are
+common, and the norm engine is blind to them). "Same `γ*`" is a numerical finding only. The upgrade over
+the prior "measured at 4 points" is real (recursion proven + in-strip injectivity broadened across
+`(m,w)`); it was overstated by one notch, now corrected.
 
 *Artifact: `experiments/xline_rs_transport_check.py` — Experiment E (block-free colliding-pair counts,
-subgroup vs genuine twin coset, `w=1,2,3` across circle primes, with the in-strip marker) + the
-fold-descent exact-equality check. Pure stdlib. No existing files edited; no commit (orchestrator commits).*
+subgroup vs genuine twin coset, `w=1,2,3` across circle primes, in-strip marker) + Experiment Fold
+(exact fold-descent equality). Pure stdlib. No existing files edited; no commit (orchestrator commits).*
