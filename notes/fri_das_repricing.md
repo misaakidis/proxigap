@@ -24,29 +24,54 @@ constant.*
 
 ---
 
+> **⚠ CORRECTION 2026-07-23 (post-judge, `judge_open_attack_round.md` deliverable B).**
+> Two status/terminology fixes; **no number and no conclusion changes** (the judge reproduced every
+> number and confirmed the strip is applied inside its proved hypotheses — BabyBear `p ≡ 1 mod 2⁹`,
+> the in-phase field condition `log₂p > 30.72` at the `n=2⁹` strip edge is met by BabyBear's `30.91`).
+> **(B-1, MAJOR):** the first draft called the 31-bit revival "the one **deployed-track** application."
+> That overstates status. **Deploying PeerDAS (EIP-7594, live) is 1D with `n=2¹³` — this note's own
+> EMPTY row.** The `k=256, n=2⁹` short codeword where the 31-bit strip revives belongs to **future
+> full-2D-danksharding** (a KZG-roadmap item), not to anything running, and it would additionally need
+> a (non-existent) past-Johnson **FRI**-DAS replacing KZG. The honest reading is a **design rule**: the
+> 31-bit revival is an *unconditional-arithmetic fact about short-codeword FRI-DAS geometry* (the
+> future-2D column, or any short-codeword design), **not** about deploying PeerDAS. **(B-2, MINOR):**
+> the `k=256` codeword is the danksharding **COLUMN** (256 blobs → 512 extended), not the "row" (rows
+> are `k=4096, n=2¹³`); relabeled throughout (and in the script). **(fold-line conditionality):** the
+> `(c)`-column soundness conversion is not merely "open" — per the descent resolution
+> (`judge_open_attack_round.md` §2) it is **resolved-NEGATIVE for FRI-native shortcuts**: the
+> worst-case fold line escapes *both* [THM] escape sectors (low-degree AND near-codeword/low-weight —
+> the latter [THM] is *vacuous* on the worst case), so the conversion is gated on the arithmetic
+> self-averaging conjecture, not awaiting a routine lemma. Language below updated accordingly.
+
 ## 0. FRONT-LOADED VERDICT
 
-**The sharp answer — does DAS's small-domain regime revive the 31-bit strip? YES, decisively, but
-it is ARCHITECTURE-gated, and it is the one place in the whole campaign where a 31-bit field gets a
-genuinely nonempty proved-past-Johnson strip.** Precisely:
+**The sharp answer — does DAS's small-domain regime revive the 31-bit strip? YES as unconditional
+arithmetic, but its relevance is ROADMAP/future-2D-danksharding, NOT deployed PeerDAS — and it is the
+one geometry in the whole campaign where a 31-bit field gets a genuinely nonempty proved-past-Johnson
+strip.** Precisely:
 
 - The 31-bit strip has an **exact domain ceiling** `n_max = 2^⌊2 log₂p·(√ρ−ρ) − 1⌋`. It **peaks at
   `ρ=1/4`** — because `γ_J = √ρ−ρ` is maximized at `ρ=1/4` (`γ_J=0.25`), so the field-gating is
   loosest there — giving `n_max = 2¹⁴`. At deployed `ρ=1/2`, `n_max = 2¹¹`. `[THM-arithmetic]`
-- **EIP-4844 1D-over-whole-blob** (`k=4096`, so `n = k/ρ`): 31-bit strip **EMPTY at deployed `ρ=1/2`**
-  (`n=2¹³`); a **thin** revival only at `ρ=1/4` (`n=2¹⁴`, width `0.0073`, `δ*=0.507` vs `δ_J=0.500`,
-  +1.5% radius) — sitting at the very edge of the `n_max=2¹⁴` ceiling. `[MEASURED]`
-- **2D danksharding row/cell codes** (`k=256`, small per-codeword `n=2⁹–2¹¹`): 31-bit strip
-  **NONEMPTY even at deployed `ρ=1/2`** — at `n=2⁹`, width `0.045`, `δ*=0.338` vs `δ_J=0.293`,
-  **+15.5% radius, PAST JOHNSON, on a 31-bit field.** `[MEASURED]`
+- **EIP-4844 1D-over-whole-blob** (`k=4096`, so `n = k/ρ`) — *this is what PeerDAS deploys today*:
+  31-bit strip **EMPTY at deployed `ρ=1/2`** (`n=2¹³`); a **thin** revival only at `ρ=1/4` (`n=2¹⁴`,
+  width `0.0073`, `δ*=0.507` vs `δ_J=0.500`, +1.5% radius) — sitting at the very edge of the
+  `n_max=2¹⁴` ceiling. `[MEASURED]`
+- **Future full-2D-danksharding COLUMN codes** (`k=256`, small per-codeword `n=2⁹–2¹¹`) — *roadmap,
+  not deployed, and KZG in the current design*: 31-bit strip **NONEMPTY even at `ρ=1/2`** — at
+  `n=2⁹`, width `0.045`, `δ*=0.338` vs `δ_J=0.293`, **+15.5% radius, PAST JOHNSON, on a 31-bit
+  field.** `[MEASURED]`
 
-> **So the architecture is decisive.** STARK trace domains (`n≥2¹⁶`) put the 31-bit field
-> *always* outside the strip (`fri_deployment_benchmark.md`). Whole-blob 1D FRI-DAS (`n=2¹³`)
-> keeps it outside at `ρ=1/2`. But **DAS's small per-codeword domains — the 2D-danksharding
-> `n=2⁹–2¹¹` rows — are small enough that `γ* = (1+log₂n)/(2log₂p)` drops below `γ_J`, and the
-> 31-bit field lands inside a genuinely nonempty (not razor-thin) proved-past-Johnson strip.** DAS
-> is the one deployed-track application where the industry's 31-bit turn and our worst-case strip
-> can coexist — because DAS codewords are short.
+> **So the codeword geometry is decisive — as a design rule, not a deployed fact.** STARK trace
+> domains (`n≥2¹⁶`) put the 31-bit field *always* outside the strip (`fri_deployment_benchmark.md`).
+> Deployed 1D PeerDAS (`n=2¹³`) keeps it outside at `ρ=1/2` — the deployed case is EMPTY. But **short
+> per-codeword domains — the future-2D-danksharding `n=2⁹–2¹¹` COLUMN codes, or any short-codeword
+> FRI-DAS design — are small enough that `γ* = (1+log₂n)/(2log₂p)` drops below `γ_J`, and the 31-bit
+> field lands inside a genuinely nonempty (not razor-thin) proved-past-Johnson strip.** The
+> design-guidance reading: *short codewords buy a 31-bit FRI-DAS a proved past-Johnson strip* — the
+> one geometry where the industry's 31-bit turn and our worst-case strip can coexist. This is future/
+> roadmap relevance (full 2D danksharding is unshipped and KZG-based), not a property of deploying
+> PeerDAS.
 
 **The regime map (who lives where):**
 

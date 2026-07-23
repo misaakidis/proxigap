@@ -14,6 +14,42 @@ recorded as a NEUTRAL STRUCTURAL LEMMA, not a failure. Did NOT touch root-level 
 
 ---
 
+## ADDENDUM / CORRECTION 2026-07-23 (post independent-judge review; `judge_open_attack_round.md` deliverable A)
+
+*Per `RESEARCH_METHODOLOGY.md` §6 — recorded, not silently rewritten. Verdict: SOUND-WITH-
+CORRECTIONS. The negative STANDS and is **strengthened** and **completed**; no conditionality
+weakens; the fold sector does not reopen. Three framing/completeness fixes, applied throughout below:*
+
+- **[A-1, completeness] The near-codeword ([THM]) escape sector is now explicitly dispatched
+  (new §2.5) — it APPLIES to the fold line but is VACUOUS.** By the peel identity `r_o = c_o + e_o`,
+  the fold generator genuinely agrees with the child codeword `c_o` off `E = supp(e_o)`, so the
+  Lean carve-out `mcaBadFracProx_eq_zero_of_near_codeword` (L1036) formally applies. But it is a
+  *two-radius* statement: it gives `ε_mca = 0` only at **proximity loss `wt(e_o)/n`**. For the
+  soundness-relevant (folding-vulnerable) fold line `wt(e_o)/n ≈ 2δ*` (measured 0.44–0.50, C3), so
+  it certifies soundness only for words `≈3δ*`-far, which **exceeds the RS covering radius `1−ρ`**
+  (`DAS: 0.84–1.01 > 0.5`; `ethSTARK: 1.06–1.68 > 0.75`) — **no such word exists.** Vacuous. This
+  closes the last [THM]-sector escape route.
+- **[A-2, framing] The headline "duality" is corrected — and the correction STRENGTHENS it.** The
+  degree-stratified theorem has **two** unconditional [THM] escape sectors: **low-degree**
+  (`deg f₂ < t`) and **low-weight / near-codeword** (`f₂` = codeword off a small set). The
+  worst-case fold generator `e_o` is **high in BOTH** dual coordinates — high degree AND high weight
+  — so it evades both. The prior wording "the FRI adversary lives in low weight / sparse errors" was
+  **wrong**: the `δ*`-far error is a **constant fraction** `≥ δ*n` (up to `0.56n > n/2` for
+  ethSTARK), **not** sparse; and `deg e_o ≈ n/2` holds for *any* nonzero non-antipodal error, not
+  because of low weight. The obstruction is a genuine two-coordinate escape, not a degree accident.
+- **[A-3, terminology] The open case is the "high-weight-odd-part / folding-vulnerable" fold line**,
+  not merely "high-degree." High degree is **necessary but not sufficient**: high-degree *low-weight*
+  fold lines (`wt(e_o) = o(γn)`) ARE covered by the near-codeword sector, non-vacuously — and those
+  are exactly the lines where the fold provably cannot bring a far word close (the γ-independent even
+  part dominates), never the obstruction. The OPEN set is precisely `{wt(e_o)/n > γ}`.
+
+*(Backbone unchanged and machine-checked: the fold-peel identity [THM, C2], `deg r_o = n₂−1`
+[MEASURED, both primes], `Fold_γ(c) ∈ C_{i+1}`, `wt(folded) ≤ wt(e)`, C4 vacuity of the
+degree-stratified bound. The script's measurements all reproduced; only its sparse-error comments
+were reworded.)*
+
+---
+
 ## 0. Verdict, front-loaded
 
 > **The fold sector does NOT land in the [THM] sector. The e₂-dial is not turnable, and the

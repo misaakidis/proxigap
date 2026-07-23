@@ -1,4 +1,4 @@
-# The covered-strip theorem over the circle domain (Circle STARKs / M31): the field budget reads 62 bits, and Stwo gets a Goldilocks-class strip
+# Carrying the circle's (known) 62-bit budget through to γ* and the Stwo covered strip (Circle STARKs / M31): a deployment corollary + rank-vs-height reconciliation
 
 *2026-07-23, circle covered-strip transfer agent. Charge: write the covered-strip statement
 (`audit_norm_per_rung_PROMOTED.md` R1: `γ* = (1+log₂n)/(2 log₂ q)`, `Λ_max = Λ₀`) over the
@@ -14,6 +14,52 @@ M31 read `log₂ p = 31` or `log₂ p² = 62`. Extends and COMPLETES (does not c
 **[THM-grade, this note]** = assembled here from corpus theorems with a proof; **[MEASURED]** =
 `circle_strip_check.py` this session; **[DERIV]** = derivation this note; **[VERIFIED corpus/source]**;
 **[OPEN]** = named gap. Pun guard (§8) and admissibility rule applied.*
+
+---
+
+## CORRECTION 2026-07-23 (post independent-judge review; `judge_circle_transfer.md`)
+
+*Recorded per `RESEARCH_METHODOLOGY.md` §6 — retraction as a first-class output, not a silent rewrite.
+Verdict was SOUND-WITH-CORRECTIONS; the arithmetic crux SURVIVED full re-derivation: the `v_p(N)`
+doubling is the residue degree `f = 2` (two independent bookkeepings — fixed-`𝔭` product and ideal-norm
+`Σ f·v_𝔭` — agree at `2⌈w/2⌉`), the `−j` zero is NOT a double-count, and the archimedean ceiling is
+genuinely frame-invariant (same `ℚ(ζ_n)`, same integer `N`; judge §A). All fixes are to **novelty,
+attribution, and the strength of the deployed-code claim — not to the math.***
+
+- **[MAJOR — F1] The 62-bit budget is NOT discovered here; it is [THM corpus].** `γ*_circle =
+  (1+log₂n)/(2 log₂ p²)` is the `2 log p`/decimation-step budget already in `circle_ecfft_domains.md`
+  §1.3 ("melting threshold reads `2 log₂ p > (·)/γ`" = `γ*` halved), and the `f=2` height halving
+  `death ∝ 1/(fγ)` is `incomplete_splitting_delineation.md` §3. This note ASSEMBLES those two corpus
+  theorems and CARRIES the budget through to `γ*`, the Stwo strip table, and the rank-vs-height
+  reconciliation. Retitled; the genuinely new content is (a) the Stwo strip numbers, (b) the `F_p`
+  safe-direction argument, (c) the height-vs-rank framing.
+- **[MAJOR — F2] The benchmark said `N/A(circle)`, not "31-bit empty."** `fri_deployment_benchmark.md`'s
+  considered position for M31-circle is `N/A(circle) f=2 twisted` / "does not literally apply" / "the
+  covered-strip transfer to the circle domain is not written" — it left the circle **UNPRICED**. No corpus
+  note endorsed a 31-bit reading; the naive `log₂ p = 31` substitution *would* give `γ*=0.339` (empty),
+  but that is a strawman. This note **prices** the previously-`N/A` cell; it does not overturn a verdict.
+  All "flips from EMPTY" language removed.
+- **[MAJOR — F3] The deployed-code identification is an unaudited x-line↔RS transport — promoted into the
+  VERDICT.** The deployed HLP/Stwo code is the `F_p`-rational x-line / real-subfield (symmetric
+  Laurent / Chebyshev) code, NOT literally the conjugation-fixed subcode of `RS[F_{p²}, μ_n, k]` at the
+  *same* `k`: a symmetric Laurent poly of degree `<k` occupies `{z^0..z^{k−1}} ∪ {z^{n−k+1}..z^{n−1}}`,
+  i.e. a *two-sided* RS of one-sided dimension `≈2k`. So the 62-bit **list-size bound over
+  `RS[F_{p²}, μ_n, k]` is solid**, but its transfer to the deployed code — and the specific
+  `(0.169, 0.207)` rate/strip numbers — is `[DERIV]` on the unaudited degree/rate dictionary.
+  "Goldilocks-class" is qualified throughout to **"Goldilocks-*budget*, deployed-transfer-conditional"**
+  (Goldilocks' strip is [THM] directly on its `RS[F_p, μ_n, k]`; the circle's is a transport-conditional
+  upper bound — different epistemic status).
+- **[MINOR — F4]** Experiment B's "ratio 2.00" is the algebraic identity `(med/w)/(med/2w)=2`, not a
+  measurement — relabelled a consistency check; A0 (frame-free closure) + the height derivation carry the
+  doubling.
+- **[MINOR — F5]** Experiment A confounds prime with domain (mult `p=17/97` vs circle `p=31`, disjoint
+  `δ`-populations); the char-0 **norm** doubling is exhibited at one controlled cell `(32,4,2)`. A0 + the
+  derivation are load-bearing; A is illustrative.
+- **[MINOR — F6]** The fold-line list→proximity-gap transfer is not merely "open" — it is resolved-
+  **NEGATIVE** for FRI-native shortcuts (`descent_e2_dial_attempt.md`: the `e₂`-dial is "not turnable,"
+  the fold sector is irreducibly gated on arithmetic self-averaging "with no FRI-native shortcut").
+  Taxonomy/fence updated: the soundness conversion is gated on self-averaging, and the FRI-specific route
+  is CLOSED, not pending.
 
 ---
 
