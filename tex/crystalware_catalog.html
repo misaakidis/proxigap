@@ -1,0 +1,510 @@
+<title>Crystalware — A Materials Science of Information</title>
+<style>
+  :root {
+    /* light theme (default) — cool off-white, chosen not defaulted */
+    --bg: #eef1f5;
+    --surface: #ffffff;
+    --surface-2: #f6f8fb;
+    --line: #d7dee7;
+    --line-strong: #c2ccd8;
+    --ink: #141d28;
+    --ink-soft: #38465a;
+    --muted: #5d6b7d;
+    --cool: #1683a8;      /* reversible · symmetry · dissipation-free */
+    --cool-soft: #d3ebf3;
+    --warm: #b06a1f;      /* irreversible · broken symmetry · memory */
+    --warm-soft: #f2e2cd;
+    --shadow: 0 1px 2px rgba(20,29,40,.06), 0 8px 24px rgba(20,29,40,.06);
+
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+
+    --maxw: 1140px;
+    --prose: 40rem;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1016;
+      --surface: #141a23;
+      --surface-2: #10151d;
+      --line: #232d3b;
+      --line-strong: #33465c;
+      --ink: #e9eef5;
+      --ink-soft: #b7c3d2;
+      --muted: #8593a4;
+      --cool: #54c5ea;
+      --cool-soft: #14343f;
+      --warm: #e5a24c;
+      --warm-soft: #372814;
+      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 40px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #eef1f5; --surface: #ffffff; --surface-2: #f6f8fb;
+    --line: #d7dee7; --line-strong: #c2ccd8;
+    --ink: #141d28; --ink-soft: #38465a; --muted: #5d6b7d;
+    --cool: #1683a8; --cool-soft: #d3ebf3; --warm: #b06a1f; --warm-soft: #f2e2cd;
+    --shadow: 0 1px 2px rgba(20,29,40,.06), 0 8px 24px rgba(20,29,40,.06);
+  }
+  :root[data-theme="dark"] {
+    --bg: #0d1016; --surface: #141a23; --surface-2: #10151d;
+    --line: #232d3b; --line-strong: #33465c;
+    --ink: #e9eef5; --ink-soft: #b7c3d2; --muted: #8593a4;
+    --cool: #54c5ea; --cool-soft: #14343f; --warm: #e5a24c; --warm-soft: #372814;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 14px 40px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.4rem); }
+  section { padding-block: clamp(2.6rem, 6vw, 4.4rem); }
+  .prose { max-width: var(--prose); }
+  .prose p { color: var(--ink-soft); }
+  a { color: var(--cool); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+  h1, h2, h3 { text-wrap: balance; line-height: 1.12; margin: 0; font-weight: 600; }
+  .eyebrow {
+    font-family: var(--sans); font-size: .72rem; font-weight: 600;
+    letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+    margin: 0 0 1rem;
+  }
+  .sans { font-family: var(--sans); }
+  .mono { font-family: var(--mono); font-variant-ligatures: none; }
+
+  /* ---------- header ---------- */
+  header.masthead {
+    position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background:
+      radial-gradient(120% 140% at 82% -20%, color-mix(in oklab, var(--cool) 16%, transparent), transparent 55%),
+      var(--surface-2);
+  }
+  #lattice { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .5; }
+  @media (prefers-color-scheme: dark) { #lattice { opacity: .6; } }
+  :root[data-theme="light"] #lattice { opacity: .5; }
+  :root[data-theme="dark"] #lattice { opacity: .6; }
+  .masthead .wrap { position: relative; padding-block: clamp(3rem, 8vw, 5.4rem); }
+  .masthead h1 {
+    font-size: clamp(2.7rem, 7.5vw, 5rem);
+    letter-spacing: -0.02em; font-weight: 600; margin: .1em 0 .28em;
+  }
+  .masthead .lede {
+    font-size: clamp(1.12rem, 2.4vw, 1.42rem); color: var(--ink-soft);
+    max-width: 34rem; margin: 0;
+  }
+  .masthead .lede em { color: var(--ink); font-style: italic; }
+  .thesis {
+    margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid var(--line);
+    max-width: 44rem; font-size: 1.06rem; color: var(--ink-soft);
+  }
+  .thesis .cool { color: var(--cool); font-style: italic; }
+  .thesis .warm { color: var(--warm); font-style: italic; }
+
+  /* ---------- reframing ---------- */
+  .reframe h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); margin-bottom: 1rem; }
+  .flip {
+    display: grid; gap: 1px; background: var(--line);
+    border: 1px solid var(--line); border-radius: 3px; overflow: hidden;
+    margin-top: 1.8rem; max-width: none;
+  }
+  @media (min-width: 720px) { .flip { grid-template-columns: 1fr 1fr; } }
+  .flip > div { background: var(--surface); padding: 1.5rem 1.6rem; }
+  .flip .weak { color: var(--muted); }
+  .flip .strong { }
+  .flip .tag {
+    font-family: var(--sans); font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+    text-transform: uppercase; display: inline-block; margin-bottom: .7rem;
+  }
+  .flip .weak .tag { color: var(--muted); }
+  .flip .strong .tag { color: var(--cool); }
+  .flip h3 { font-size: 1.2rem; margin-bottom: .5rem; font-weight: 600; }
+  .flip p { margin: 0; font-size: .98rem; color: var(--ink-soft); }
+  .flip .weak p { text-decoration: line-through; text-decoration-color: color-mix(in oklab, var(--muted) 55%, transparent); }
+
+  /* ---------- legend / key ---------- */
+  .key { border-top: 1px solid var(--line); }
+  .key-grid { display: grid; gap: 1.4rem 2.2rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-top: 1.6rem; }
+  .key-item { font-family: var(--sans); font-size: .9rem; }
+  .key-item h4 { font-family: var(--sans); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 .7rem; font-weight: 700; }
+  .swatch-row { display: flex; align-items: center; gap: .55rem; margin-bottom: .5rem; color: var(--ink-soft); }
+  .swatch { width: 1.4rem; height: .9rem; border-radius: 2px; flex: none; }
+  .sw-cool { background: color-mix(in oklab, var(--cool) 32%, var(--surface)); border: 1px solid var(--cool); }
+  .sw-warm { background: color-mix(in oklab, var(--warm) 32%, var(--surface)); border: 1px solid var(--warm); }
+  .dot { width: .58rem; height: .58rem; border-radius: 50%; flex: none; }
+  .dot-solid { background: var(--ink-soft); }
+  .dot-open { background: transparent; border: 1.5px solid var(--muted); }
+  .lic { font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: .1rem .45rem; border-radius: 3px; }
+  .lic-exact { color: var(--cool); border: 1px solid color-mix(in oklab, var(--cool) 55%, transparent); }
+  .lic-emp { color: var(--muted); border: 1px dashed var(--line-strong); }
+
+  /* ---------- catalog ---------- */
+  .catalog { background: var(--surface-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .catalog .head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1.5rem; }
+  .catalog h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); }
+  .catalog .count { font-family: var(--sans); font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .grid {
+    margin-top: 1.8rem; display: grid; gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  }
+  .spec {
+    position: relative; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 3px; padding: 1.15rem 1.2rem 1.25rem;
+    display: flex; flex-direction: column; gap: .7rem;
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .spec:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+  .spec::before {
+    content: ""; position: absolute; top: -1px; left: 1.15rem; right: 1.15rem; height: 2px;
+    background: var(--accent); border-radius: 2px;
+  }
+  .spec.cool { --accent: var(--cool); }
+  .spec.warm { --accent: var(--warm); }
+  .spec.both { --accent: linear-gradient(90deg, var(--cool), var(--warm)); }
+  .spec .top { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; }
+  .spec .name { font-size: 1.22rem; font-weight: 600; letter-spacing: -.01em; }
+  .spec .formula { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-top: .12rem; }
+  .spec .status { display: flex; align-items: center; gap: .32rem; font-family: var(--sans); font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-top: .28rem; }
+  .pg {
+    font-family: var(--mono); font-size: .96rem; font-weight: 600; color: var(--ink);
+    background: var(--surface-2); border: 1px solid var(--line);
+    padding: .16rem .5rem; border-radius: 3px; display: inline-block;
+  }
+  .pg-label { font-family: var(--sans); font-size: .62rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: .3rem; }
+  .spec .prop { font-size: .96rem; color: var(--ink-soft); line-height: 1.5; }
+  .spec .foot { margin-top: auto; display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; padding-top: .3rem; }
+  .organ {
+    font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+    padding: .2rem .5rem; border-radius: 3px; white-space: nowrap;
+  }
+  .organ.cool { color: var(--cool); background: color-mix(in oklab, var(--cool) 16%, transparent); }
+  .organ.warm { color: var(--warm); background: color-mix(in oklab, var(--warm) 16%, transparent); }
+  .spec.mine { outline: 1px solid color-mix(in oklab, var(--cool) 40%, transparent); outline-offset: 3px; }
+  .mine-flag { font-family: var(--sans); font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--cool); }
+
+  /* ---------- dichotomy ---------- */
+  .dich h2 { font-size: clamp(1.6rem, 3.6vw, 2.15rem); margin-bottom: .5rem; }
+  .dich .sub { color: var(--muted); font-family: var(--sans); font-size: .95rem; max-width: 40rem; margin: 0 0 2rem; }
+  .poles { display: grid; gap: 1rem; }
+  @media (min-width: 760px) { .poles { grid-template-columns: 1fr 1fr; } }
+  .pole { border: 1px solid var(--line); border-radius: 4px; padding: 1.5rem 1.6rem; background: var(--surface); }
+  .pole.cool { background: linear-gradient(180deg, color-mix(in oklab, var(--cool) 7%, var(--surface)), var(--surface)); border-color: color-mix(in oklab, var(--cool) 30%, var(--line)); }
+  .pole.warm { background: linear-gradient(180deg, color-mix(in oklab, var(--warm) 7%, var(--surface)), var(--surface)); border-color: color-mix(in oklab, var(--warm) 30%, var(--line)); }
+  .pole .ptitle { font-family: var(--sans); font-weight: 700; font-size: 1.02rem; display: flex; align-items: center; gap: .5rem; margin-bottom: .3rem; }
+  .pole.cool .ptitle { color: var(--cool); }
+  .pole.warm .ptitle { color: var(--warm); }
+  .pole .axis { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-bottom: .9rem; }
+  .pole p { margin: 0 0 .7rem; font-size: .96rem; color: var(--ink-soft); }
+  .pole ul { margin: .2rem 0 0; padding-left: 1.1rem; font-family: var(--sans); font-size: .88rem; color: var(--ink-soft); }
+  .pole li { margin-bottom: .25rem; }
+  .lands { margin-top: 1.6rem; font-size: 1.05rem; color: var(--ink); max-width: 44rem; }
+  .lands strong { font-weight: 600; }
+
+  /* ---------- payoff ---------- */
+  .payoff { background: var(--surface-2); border-top: 1px solid var(--line); }
+  .payoff .eyebrow { color: var(--cool); }
+  .payoff h2 { font-size: clamp(1.7rem, 4vw, 2.4rem); max-width: 22ch; margin-bottom: 1rem; }
+  .payoff .intro { max-width: var(--prose); color: var(--ink-soft); }
+  .machine { display: grid; gap: 1rem; margin-top: 2rem; align-items: stretch; }
+  @media (min-width: 800px) { .machine { grid-template-columns: 1fr auto 1fr; align-items: center; } }
+  .crystal-card { border: 1px solid var(--line); border-radius: 4px; padding: 1.6rem; background: var(--surface); }
+  .crystal-card.cool { border-color: color-mix(in oklab, var(--cool) 38%, var(--line)); }
+  .crystal-card.warm { border-color: color-mix(in oklab, var(--warm) 38%, var(--line)); }
+  .crystal-card .role { font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; margin-bottom: .6rem; }
+  .crystal-card.cool .role { color: var(--cool); }
+  .crystal-card.warm .role { color: var(--warm); }
+  .crystal-card .cname { font-size: 1.3rem; font-weight: 600; margin-bottom: .1rem; }
+  .crystal-card .cmeta { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin-bottom: .8rem; }
+  .crystal-card p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+  .crystal-card .built { margin-top: .9rem; font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .04em; display: inline-flex; align-items: center; gap: .4rem; }
+  .crystal-card.cool .built { color: var(--muted); }
+  .crystal-card.warm .built { color: var(--warm); }
+  .join { display: flex; align-items: center; justify-content: center; font-family: var(--mono); color: var(--muted); font-size: 1.5rem; }
+  @media (max-width: 799px) { .join { transform: rotate(90deg); padding: .3rem 0; } }
+  .payoff .close { margin-top: 1.8rem; font-size: 1.08rem; max-width: 46rem; color: var(--ink); }
+
+  /* ---------- footer ---------- */
+  footer { border-top: 1px solid var(--line); color: var(--muted); font-family: var(--sans); }
+  footer .wrap { padding-block: 2.4rem; }
+  footer .scope { font-size: .86rem; max-width: 46rem; line-height: 1.6; }
+  footer .scope strong { color: var(--ink-soft); font-weight: 600; }
+  footer .refs { margin-top: 1rem; font-size: .74rem; color: var(--muted); line-height: 1.7; }
+  footer .refs code { font-family: var(--mono); color: var(--ink-soft); }
+
+  :focus-visible { outline: 2px solid var(--cool); outline-offset: 3px; border-radius: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="masthead">
+  <canvas id="lattice" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">A materials science of information · Movement III</p>
+    <h1>Crystalware</h1>
+    <p class="lede">The crystals we already compute with, catalogued by the machine&#8209;organ each one serves — and why <em>symmetry</em> can build only half a computer.</p>
+    <p class="thesis">Don't ask which symmetry class computes — that question is ill&#8209;posed. Invert it: start from real information&#8209;bearing crystals, read off each one's property, and sort them by organ. Then one axis organizes everything — <span class="cool">reversible</span> work is what symmetry gives you for free; <span class="warm">irreversible</span> work — memory, certification — you can only get by breaking it.</p>
+  </div>
+</header>
+
+<main>
+  <section class="reframe">
+    <div class="wrap">
+      <div class="prose">
+        <p class="eyebrow">The move</p>
+        <h2>Invert the question</h2>
+        <p>The old framing asked a materials question backwards, and it overclaimed. Neumann's principle licenses a crystal's <em>response tensors</em> — it cannot speak about computing, storing, or certifying, none of which are tensors. So the honest catalog runs the other way.</p>
+      </div>
+      <div class="flip">
+        <div class="weak">
+          <span class="tag">Ill-posed</span>
+          <h3>Which symmetry class computes?</h3>
+          <p>Symmetry → computing function. Overclaims: compute, store, and certify are not response tensors, so no point group can license them.</p>
+        </div>
+        <div class="strong">
+          <span class="tag">The catalog</span>
+          <h3>Which organ does this crystal serve?</h3>
+          <p class="sans" style="text-decoration:none;color:var(--ink-soft);margin:0;">Real crystal → its property → the von&nbsp;Neumann organ it provides. Empirical, grounded in deployed hardware, never speculative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="key">
+    <div class="wrap">
+      <p class="eyebrow">How to read a specimen</p>
+      <div class="key-grid">
+        <div class="key-item">
+          <h4>The dichotomy — color</h4>
+          <div class="swatch-row"><span class="swatch sw-cool"></span> reversible · symmetry · dissipation&#8209;free</div>
+          <div class="swatch-row"><span class="swatch sw-warm"></span> irreversible · broken symmetry · memory</div>
+        </div>
+        <div class="key-item">
+          <h4>Licensed by</h4>
+          <div class="swatch-row"><span class="lic lic-exact">Nye&#8209;exact</span> &nbsp;symmetry theorem (transducers)</div>
+          <div class="swatch-row"><span class="lic lic-emp">empirical</span> &nbsp;engineering fact (compute / store)</div>
+        </div>
+        <div class="key-item">
+          <h4>Deployment</h4>
+          <div class="swatch-row"><span class="dot dot-solid"></span> in production hardware today</div>
+          <div class="swatch-row"><span class="dot dot-open"></span> experimental / in the lab</div>
+        </div>
+        <div class="key-item">
+          <h4>Point group</h4>
+          <div class="swatch-row"><span class="pg">m&#8209;3m</span></div>
+          <div class="swatch-row" style="font-size:.82rem;">the crystallographic signature — Schoenflies / Hermann&#8209;Mauguin</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:.5rem;">The specimens</p>
+          <h2>Eleven information crystals</h2>
+        </div>
+        <span class="count">crystal → property → organ → status</span>
+      </div>
+
+      <div class="grid" id="grid">
+        <!-- cards injected below via template for cleanliness -->
+      </div>
+    </div>
+  </section>
+
+  <section class="dich">
+    <div class="wrap">
+      <p class="eyebrow">Why the catalog looks the way it does</p>
+      <h2>Symmetry builds half a computer</h2>
+      <p class="sub">Every crystal above lands on one side of a single line. The line is thermodynamic: reversible operations cost no heat and come from a group; irreversible operations pay Landauer's toll and need a broken symmetry.</p>
+      <div class="poles">
+        <div class="pole cool">
+          <div class="ptitle"><span class="swatch sw-cool"></span>Group organs</div>
+          <div class="axis">reversible · symmetry · ΔS = 0</div>
+          <p>The point group and the translation lattice are <em>groups</em> — every element invertible. They give you the organs that lose no information.</p>
+          <ul>
+            <li><strong>Compute</strong> — the reversible core of arithmetic</li>
+            <li><strong>Control &amp; clock</strong> — time = multiplication by <span class="mono">g</span></li>
+            <li><strong>Transport</strong> — lossless interconnect</li>
+            <li><strong>Transduce</strong> — the Nye&#8209;licensed couplers</li>
+          </ul>
+        </div>
+        <div class="pole warm">
+          <div class="ptitle"><span class="swatch sw-warm"></span>Idempotent organs</div>
+          <div class="axis">irreversible · broken symmetry · ΔS &gt; 0</div>
+          <p>A write is idempotent: <span class="mono">w∘w = w</span>. A group has no such element — so a <em>perfect</em> crystal cannot store. You must break symmetry.</p>
+          <ul>
+            <li><strong>Memory</strong> — domains, winding numbers, trapped flux</li>
+            <li><strong>Certify</strong> — the non&#8209;invertible fold (the norm map)</li>
+          </ul>
+        </div>
+      </div>
+      <p class="lands">So the materials science of information is the materials science of that split: <strong>symmetry hands you the reversible organs; you break it — into domains, flux quanta, defects — to buy the irreversible ones.</strong> Silicon is the one specimen that does both, which is why the whole von&nbsp;Neumann core fits on it.</p>
+    </div>
+  </section>
+
+  <section class="payoff">
+    <div class="wrap">
+      <p class="eyebrow">The payoff — one machine, two crystals</p>
+      <h2>Verified approximate computation</h2>
+      <p class="intro">Here the catalog stops being a table and becomes an architecture. The compute–certify machine puts exactly one crystal at each pole of the dichotomy: an <span style="color:var(--cool)">optical crystal</span> computes fast and approximate, an <span style="color:var(--warm)">arithmetic crystal</span> certifies the quantized claim exactly. Light computes; the lattice certifies.</p>
+      <div class="machine">
+        <div class="crystal-card cool">
+          <div class="role">Compute organ</div>
+          <div class="cname">Photonic mesh</div>
+          <div class="cmeta">Si&#8209;photonics · MZI array · analog</div>
+          <p>A matrix product falls out of interfering light in one pass — fast, parallel, and approximate. No proof, only a measurement with error bars.</p>
+          <div class="built">deployed hardware</div>
+        </div>
+        <div class="join" aria-hidden="true">⟶</div>
+        <div class="crystal-card warm">
+          <div class="role">Certify organ</div>
+          <div class="cname">Crystalline</div>
+          <div class="cmeta">F<sub>p</sub> STARK on μ<sub>n</sub> · DEEP&#8209;ALI</div>
+          <p>The quantized claim <span class="mono">C = A·B</span> becomes an algebraic trace and is certified over the field — soundness resting on the proximity gap that Part&nbsp;I proves.</p>
+          <div class="built">◆ built this session — running code</div>
+        </div>
+      </div>
+      <p class="close">Two crystals, two organs, one machine — and it is the honest resolution of the whole arc: the analog world computes what it is fast at, and the crystal's own non&#8209;invertible fold certifies the result. <strong>Crystalware here is not a metaphor. It is the architecture, and the hard organ exists.</strong></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="scope"><strong>Scope.</strong> This is the materials-science-of-information catalog: a sequel / appendix-grade <em>organization</em>, not new physics. Its contribution is the arrangement — von&nbsp;Neumann organs as columns, real crystals as rows, split by the reversible / irreversible dichotomy — credited to Nye (1957) for the transducer licensing and to the physical-computing substrate taxonomy for the rest. The one genuine synthesis is the two-crystal compute–certify machine, whose certifying organ is built and tested.</p>
+    <p class="refs">Facts verified: Silicon <code>Fd-3m · m-3m</code>, centrosymmetric · α-quartz <code>32</code>, piezoelectric (the watch crystal at 2¹⁵ Hz) · LiNbO₃ <code>3m</code>, Pockels + photorefractive · silica fiber ~0.2 dB/km at 1550 nm · RSFQ bit = one flux quantum <code>Φ₀ = h/2e</code> (Likharev &amp; Semenov, 1991) · NV diamond room-temperature spin qubit · FeRAM &amp; racetrack (Parkin et al., <em>Science</em>, 2008) · photonic matmul (Shen et al., <em>Nat. Photonics</em>, 2017) · of 32 point groups: 11 centrosymmetric, 20 piezoelectric, 432 the sole acentric non-piezoelectric class.</p>
+  </div>
+</footer>
+
+<script>
+  // Catalog data — crystal, formula, point group, property, organ(s), licensing, status, dichotomy class.
+  const specimens = [
+    { name:"Silicon", formula:"Si · diamond-cubic", pg:"m-3m", pgn:"O_h · centrosymmetric",
+      prop:"A semiconductor band gap; every transistor a switchable flip-flop. The whole von Neumann core on one centrosymmetric crystal.",
+      organs:[["Compute · Memory · Clock","both"]], lic:"empirical", lict:"band structure", status:"deployed", cls:"both" },
+    { name:"α-Quartz", formula:"SiO₂ · trigonal", pg:"32", pgn:"D₃ · chiral",
+      prop:"Piezoelectric resonance — a mechanical mode so stable it became the clock. Literally the quartz clock.",
+      organs:[["Clock","cool"]], lic:"exact", lict:"Nye · piezo tensor", status:"deployed", cls:"cool" },
+    { name:"Silica glass", formula:"SiO₂ · amorphous", pg:"—", pgn:"no lattice · glass",
+      prop:"Ultralow-loss guided light, ~0.2 dB/km near 1550 nm. The interconnect the whole network runs on.",
+      organs:[["Move","cool"]], lic:"empirical", lict:"transparency · TIR", status:"deployed", cls:"cool" },
+    { name:"Lithium niobate", formula:"LiNbO₃ · trigonal", pg:"3m", pgn:"C₃ᵥ · acentric ferroelectric",
+      prop:"A large Pockels effect drives telecom modulators; photorefraction writes volume holograms.",
+      organs:[["Modulate","cool"],["Store","warm"]], lic:"exact", lict:"Nye · EO tensor", status:"deployed", cls:"cool" },
+    { name:"Ferroelectric", formula:"PZT · HfO₂", pg:"polar", pgn:"broken symmetry",
+      prop:"Two switchable polarization states hold a nonvolatile bit — the ferroelectric domain as memory (FeRAM).",
+      organs:[["Memory","warm"]], lic:"empirical", lict:"π₀ domain label", status:"deployed", cls:"warm" },
+    { name:"Ferromagnet", formula:"racetrack · MTJ", pg:"broken", pgn:"broken symmetry",
+      prop:"A magnetic domain wall, shuttled along a nanowire, stores and shifts bits — Parkin's racetrack.",
+      organs:[["Memory","warm"]], lic:"empirical", lict:"π₀ / π₁ defect", status:"deployed", cls:"warm" },
+    { name:"Superconductor", formula:"Nb · RSFQ", pg:"U(1)", pgn:"broken U(1) · π₁ = ℤ",
+      prop:"A bit is a single flux quantum Φ₀ = h/2e trapped in a loop; Josephson junctions move it. Crystalline computing hardware.",
+      organs:[["Reversible logic","cool"],["Flux memory","warm"]], lic:"empirical", lict:"π₁ integer", status:"deployed", cls:"both" },
+    { name:"Diamond (NV)", formula:"C · N-vacancy", pg:"defect", pgn:"lattice + point defect",
+      prop:"An optically-addressable electron spin, coherent at room temperature — a qubit for sensing and quantum memory.",
+      organs:[["Quantum memory","warm"]], lic:"empirical", lict:"defect state", status:"lab", cls:"warm" },
+    { name:"NTT butterfly", formula:"μ_n on FPGA / ASIC", pg:"2ᵏ", pgn:"the domain realized",
+      prop:"F_p arithmetic flattened into the butterfly dataflow — today's literal physical crystal of our own domain μ_n.",
+      organs:[["Arithmetic","cool"]], lic:"algebraic", lict:"cyclic 2ᵏ structure", status:"deployed", cls:"cool", mine:true },
+    { name:"Photonic mesh", formula:"Si-photonics · SLM", pg:"acentric", pgn:"acentric optical media",
+      prop:"A matrix product from interfering light in one shot — the analog compute accelerator (Shen et al., 2017).",
+      organs:[["Analog compute","cool"]], lic:"exact", lict:"EO + Fourier optics", status:"lab", cls:"cool" },
+    { name:"Optical lattice", formula:"cold atoms · ℤ[ζ₈]", pg:"8-fold", pgn:"engineered quasicrystal",
+      prop:"Programmable geometry — the eightfold shadow of ℤ[ζ₈] — and ⟦5,1,3⟧-scale qubits: the protection organ.",
+      organs:[["Protection","cool"]], lic:"empirical", lict:"cut-and-project", status:"lab", cls:"cool" },
+  ];
+
+  const grid = document.getElementById("grid");
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  specimens.forEach((s, i) => {
+    const art = document.createElement("article");
+    art.className = "spec " + s.cls + (s.mine ? " mine" : "");
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      art.style.opacity = "0";
+      art.style.transform = "translateY(10px)";
+      art.style.transition = "opacity .5s ease " + (i*45) + "ms, transform .5s ease " + (i*45) + "ms, border-color .18s ease, box-shadow .18s ease";
+    }
+    const statusDot = s.status === "deployed" ? "dot-solid" : "dot-open";
+    const organs = s.organs.map(o => `<span class="organ ${o[1]==='both'?'cool':o[1]}">${esc(o[0])}</span>`).join("");
+    const licClass = s.lic === "exact" ? "lic-exact" : "lic-emp";
+    const licLabel = s.lic === "exact" ? "Nye-exact" : (s.lic === "algebraic" ? "algebraic" : "empirical");
+    art.innerHTML = `
+      <div class="top">
+        <div>
+          <div class="name">${esc(s.name)} ${s.mine ? '<span class="mine-flag">ours</span>' : ''}</div>
+          <div class="formula">${esc(s.formula)}</div>
+        </div>
+        <div class="status"><span class="dot ${statusDot}"></span>${esc(s.status)}</div>
+      </div>
+      <div>
+        <span class="pg-label">point group</span>
+        <span class="pg">${esc(s.pg)}</span>
+        <span class="formula" style="margin-left:.5rem;">${esc(s.pgn)}</span>
+      </div>
+      <div class="prop">${esc(s.prop)}</div>
+      <div class="foot">
+        ${organs}
+        <span class="lic ${licClass}" title="${esc(s.lict)}">${licLabel}</span>
+      </div>`;
+    grid.appendChild(art);
+  });
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll(".spec").forEach(el => { el.style.opacity = "1"; el.style.transform = "none"; });
+    }));
+  }
+
+  // Static point-lattice motif in the header — crystallographic order, drawn once.
+  const cv = document.getElementById("lattice");
+  function drawLattice() {
+    const host = cv.parentElement;
+    const w = host.clientWidth, h = host.clientHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = w * dpr; cv.height = h * dpr;
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const cool = getComputedStyle(document.documentElement).getPropertyValue("--cool").trim() || "#54c5ea";
+    const a = 46;                     // lattice constant
+    const sh = a * 0.5;               // row shear → oblique (non-square) cell
+    const pts = [];
+    for (let row = -1; row * a < h + a; row++) {
+      for (let col = -1; col * a < w + a + h; col++) {
+        const x = col * a + row * sh * 0.34;
+        const y = row * a * 0.82;
+        pts.push([x, y]);
+      }
+    }
+    // bonds to right and down-right neighbours
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = cool;
+    ctx.globalAlpha = 0.14;
+    for (const [x, y] of pts) {
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + a, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + a * 0.34, y + a * 0.82); ctx.stroke();
+    }
+    ctx.globalAlpha = 0.5;
+    ctx.fillStyle = cool;
+    for (const [x, y] of pts) {
+      ctx.beginPath(); ctx.arc(x, y, 1.7, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  drawLattice();
+  let rt;
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawLattice, 150); });
+  // redraw if the viewer flips theme (accent hue changes)
+  const mo = new MutationObserver(drawLattice);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawLattice);
+</script>
