@@ -68,3 +68,16 @@ service was mapping exactly what belongs where. Decide and freeze this.
 3 (verified approximate computation) — the one genuinely new synthesis that is ours + open.
 4 (setup-inspection protocol) — small, real, deployable, honest.
 Everything else is exposition, analogy, or sequel.
+
+### Added 2026-07-23 (ratified by the user), sequel ledger:
+9. [OPEN, well-posed, ours-to-ask] Does f = ord_n(p) govern transversal-T availability
+   (CSS-T / triorthogonality weight-divisibility conditions) for CSS codes built from
+   evaluation codes on μ_n? Rationale: the cyclic-code divisibility theory (McEliece,
+   Discrete Math. 3, 1972: weights divisible by p^{λ−1}) is computed via Gauss sums whose
+   valuations Stickelberger gives as base-p digit sums, and its combinatorics is organized
+   by the p-Frobenius orbits mod n — the same ⟨p⟩-orbit data f summarizes. If yes, one
+   arithmetic invariant (f) would control both the list-decoding gain (delineation THM)
+   and magic-gate availability on the same domain. Sequel-grade; no answer claimed. Full
+   derivation context: heterogeneous_holographic_vs_our_crystals.md §3. (Collision guard:
+   the divisibility theory's "cyclotomic cosets" = q-Frobenius orbits, NOT our
+   μ_{d₀}-cosets.)

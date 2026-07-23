@@ -342,3 +342,18 @@ and Goyeneche et al. (arXiv:1506.08857) verbatim for the final citation.
 
 *No files outside `notes/` touched. No experiments run (literature audit). One correction FLAGGED
 for `holography_connection.md` §4 (erasure-vs-error category slip), not executed here.*
+
+## Addendum (2026-07-23, ratified by the user): the converse — perfection requires the large alphabet
+
+Source-ledger row 9 ("RS/GRS route is large-q") upgrades to a theorem-backed converse
+[VERIFIED lit, citation pass in heterogeneous_holographic_vs_our_crystals.md]: qubit AME
+states exist ONLY for n ∈ {2,3,5,6} (Higuchi–Sudbery PLA 273, 2000: no AME(4,2); Scott
+PRA 69, 052330, 2004: none for n ≥ 8 via Rains-type shadow bounds; Huber–Gühne–Siewert
+PRL 118, 200502, 2017: no AME(7,2), the last case). The HaPPY seed ⟦5,1,3⟧ = AME(6,2)
+is therefore the LAST qubit perfect tensor; every larger qubit holographic code is
+necessarily non-perfect/non-MDS. The ratified Appendix-B sentence: "Reed–Solomon/MDS
+codes construct the perfect tensors of holographic codes, and only they can: qubit
+perfect tensors stop at six legs, so large-alphabet evaluation codes are the unique
+source of exactly-perfect holography; qubit holographic computing (Steinberg et al.,
+arXiv:2504.10386, 2025) proceeds precisely by giving up perfection for transversal
+structure."
