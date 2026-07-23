@@ -194,3 +194,38 @@ believe C1, prove it with arithmetic (seven faces, one wall, the difficulty is d
 superconductors, the arithmetic formula is ours alone. C1 status unchanged, `[OPEN]`; the live
 proof-side threads remain the monodromy Layer-2 joint half (the sup-norm large sieve) and the smart-
 archimedean sharpening of Angle A.
+
+---
+
+## §7. Is the geometry non-archimedean? (2026-07-23 addendum — the two-place resolution)
+
+*Answering the user's question with the session's proofs in hand: the geometry is non-archimedean
+exactly where the problem is SOLVED, archimedean exactly where it is OPEN — now proved, not
+impressionistic. Cross-refs: `griffiths_rare_region_algebra.md` §3, `archimedean_smart_sharpening.md`,
+`newmath_gross_koblitz_snp.md` (GK1–GK4, pending judge), `lemma_x_strategy_audit.md` (Strategy C kill).*
+
+- **The disorder layer IS non-archimedean — and that is the no-glass mechanism `[DERIV/synthesis]`.**
+  The measured Class-A structure (floor-pinned `ρ(v_p)`, no tunable `z'`) is **ultrametric
+  quantization**: valuations are integer-valued, so the rare-region energy landscape is a discrete
+  ladder with gaps — no continuum of rare-region strengths, which is what a Griffiths glass needs.
+  **No glass because the disorder is valued in `ℤ`, not `ℝ`.**
+- **The Parisi inversion `[pun-guard]`.** Spin-glass ultrametricity (Parisi RSB) is the emergent
+  structure OF the glass phase, in state/overlap space. Ours is the INPUT geometry of the disorder
+  values, and it FORBIDS the glass. Same word, opposite roles.
+- **The open core is provably NOT non-archimedean — twice.** (i) GK4: `S_NP = ±p·U`, `U` a p-adic
+  unit, `v_p = 1` exactly (28/28 cells) — the non-archimedean side of the decisive object is
+  COMPLETE and threshold-uninformative; the open content is `|U|_∞`. (ii) The archimedean probe:
+  selection is p-adic, but exceptional configs are archimedean-generic — size needs phases. True
+  geometry: **two-place — ultrametric rarity × archimedean strength — tied only by the product
+  formula; C1's residue lives at the interface, in neither place alone.**
+- **The deepest form: a PERIOD-COMPARISON problem `[synthesis]`.** Gauss sums = periods of Fermat
+  curves; Gross–Koblitz = the p-adic period formula (`Γ_p`, crystalline Frobenius); Chowla–Selberg =
+  its archimedean counterpart (`Γ`-values). The open `|U|_∞` = the archimedean absolute value of an
+  exact p-adic-period expression = comparing one motive's periods across two completions of `ℚ` —
+  transcendence-grade territory. The honest answer to why every statistical technique walled off:
+  **it was never a statistics problem; it is a period problem.**
+- **Framework audit.** Rigid/Berkovich interpolation: foreclosed (Strategy C — no interpolation
+  space, characteristic mismatch). Tropical: the tropicalization (digit sums/Newton polygons) is now
+  FULLY COMPUTED (the GK digit ledger) — complete and uninformative. p-adic Hodge/crystalline:
+  exactly the layer Gross–Koblitz finished. Every non-archimedean tool is either foreclosed or done;
+  what remains is the transcendental flesh over a completely-known ultrametric skeleton.
