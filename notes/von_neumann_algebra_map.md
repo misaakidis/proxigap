@@ -171,6 +171,16 @@ any draft.
 4. **[park]** Time-screw reading of the cycle (Xu–Wu space-time groups) — one Appendix-B
    sentence, no more.
 
+*CORRECTION (2026-07-23, per the superspace/inflation verification pass in
+names_and_the_quasicrystal_sibling.md): §3's list of non-invertible crystal-side
+carriers item (4) — "quasicrystal substitution/inflation semigroups" — is WRONG for
+recognizable primitive aperiodic substitutions (Ammann–Beenker included): by
+recognizability the inflation map is INVERTIBLE (a homeomorphism with unique deflation)
+on the tiling hull [Baake & Grimm 2013]. The genuine finite-to-one behavior in the
+cut-and-project context is the torus parametrization on singular strata (window
+boundary), not the substitution. Item (4) is rescoped accordingly; items (1)–(3)
+(fusion d>1, Kashiwara operators, physical defect writing) stand.*
+
 *ADDENDUM (same day, after the follow-up research round — see
 hologram_memory_or_processor.md): §2's Landauer↔KR [GAP] is resolved to PARTIAL/PRIOR-ART
 (DeDeo 2011 has the KR reversible/irreversible layering without thermodynamics;
