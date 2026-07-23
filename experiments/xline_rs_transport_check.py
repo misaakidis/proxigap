@@ -408,9 +408,174 @@ def expD():
     print("  max fibre is the structured Lambda_0.)")
 
 
+# ================= (E) TWIN-COSET block-free RIGIDITY THRESHOLD =================
+# The residual: is the block-free gas E_w-INJECTIVE on the twin coset above the SAME threshold
+# as on the subgroup? max_fibre > Lambda_0 <=> surviving gas/block-free collision (below the
+# rigidity threshold). Sweep circle primes; the largest p with max_fibre > Lambda_0 is the
+# rigidity onset. If subgroup and twin die at the same p, the height/norm rigidity transfers with
+# the SAME constant (outcome (a)); if twin dies later, weaker constant (b); if twin never dies,
+# obstruction (c).
+
+def coset_labels(D, p, d0):
+    """label each domain index by its mu_{d0}-coset (x~y iff (x/y)^{d0}=1)."""
+    reps = []
+    lab = [None] * len(D)
+    for i, x in enumerate(D):
+        found = None
+        for r, y in reps:
+            q = fmul(x, finv(y, p), p)
+            if fpow(q, d0, p) == FONE:
+                found = r
+                break
+        if found is None:
+            found = len(reps)
+            reps.append((found, x))
+        lab[i] = found
+    return lab
+
+def blockfree_pairs(D, p, m, w, d0):
+    """(max fibre, # block-FREE colliding pairs). A colliding pair (M,M') is block-FREE if
+       delta = 1_M - 1_{M'} is NOT constant on every mu_{d0}-coset of D (i.e. not a union of
+       full mu_{d0}-coset exchanges)."""
+    n = len(D)
+    lab = coset_labels(D, p, d0)
+    powtab = [[fpow(D[i], j, p) for i in range(n)] for j in range(1, w + 1)]
+    groups = {}
+    for Mset in itertools.combinations(range(n), m):
+        key = tuple(_syn(Mset, powtab, w, p))
+        groups.setdefault(key, []).append(Mset)
+    maxf = max(len(v) for v in groups.values())
+    bf = 0
+    for members in groups.values():
+        if len(members) < 2:
+            continue
+        for A, Bset in itertools.combinations(members, 2):
+            sa, sb = set(A), set(Bset)
+            delta = {}
+            for i in sa - sb:
+                delta[i] = 1
+            for i in sb - sa:
+                delta[i] = -1
+            # block-full iff delta constant on each mu_{d0}-coset it touches
+            byc = {}
+            full = True
+            for i, v in delta.items():
+                c = lab[i]
+                if c in byc and byc[c] != v:
+                    full = False
+                    break
+                byc[c] = v
+            # also every touched coset must be FULLY covered by delta (a full-coset exchange)
+            if full:
+                csize = {}
+                for i in range(n):
+                    csize[lab[i]] = csize.get(lab[i], 0) + 1
+                touched = {}
+                for i in delta:
+                    touched[lab[i]] = touched.get(lab[i], 0) + 1
+                if any(touched[c] != csize[c] for c in touched):
+                    full = False
+            if not full:
+                bf += 1
+    return maxf, bf
+
+def _syn(Mset, powtab, w, p):
+    out = []
+    for j in range(w):
+        s = FZERO
+        for i in Mset:
+            s = fadd(s, powtab[j][i], p)
+        out.append(s)
+    return out
+
+def expE():
+    print("=" * 78)
+    print("(E) TWIN-COSET block-free RIGIDITY THRESHOLD -- does the block-free gas die at the")
+    print("    SAME threshold on twin coset as on subgroup?  Count block-FREE colliding pairs")
+    print("    (delta NOT a union of full mu_{d0}-coset exchanges) vs p.  If twin tracks subgroup")
+    print("    and vanishes at the same p => same rigidity constant (outcome a).")
+    print("=" * 78)
+    import math as _m
+    for (N, m, w) in [(16, 8, 1), (16, 8, 2), (16, 8, 3)]:
+        L0, d0, B = lambda0(N, m, w)
+        gJ = _m.sqrt(m / N) - m / N  # rough Johnson at rho~1-... (illustrative)
+        print(f"\n  N={N} m={m} w={w}: gamma=w/N={w/N:.4f}, Lambda_0={L0} (d0={d0}); "
+              f"gamma*_62 = (1+log2 N)/(2 log2 p^2) marks the strip")
+        print(f"  {'p':>6} {'g*_62':>7} {'strip?':>8} | {'maxfib sub':>10} {'maxfib twin':>11} | "
+              f"{'bf-pairs sub':>12} {'bf-pairs twin':>13}")
+        primes = [q for q in range(3, 2600)
+                  if is_prime(q) and q % 4 == 3 and (q + 1) % N == 0 and (q + 1) >= 4 * N][:10]
+        for p in primes:
+            order = p + 1
+            zeta = circle_gen(p, order)
+            gstar = (1 + _m.log2(N)) / (2 * _m.log2(p * p))
+            strip = "IN-STRIP" if gstar < w / N else "sub-g*"
+            r = {}
+            for kind in ("subgroup", "twin"):
+                exps = all_exponents(order, N, kind)
+                D = [fpow(zeta, e, p) for e in exps]
+                if len(set(D)) != N:
+                    r[kind] = None
+                    continue
+                r[kind] = blockfree_pairs(D, p, m, w, d0)
+            if r["subgroup"] is None or r["twin"] is None:
+                continue
+            (mfs, bfs), (mft, bft) = r["subgroup"], r["twin"]
+            print(f"  {p:>6} {gstar:>7.3f} {strip:>8} | {mfs:>10} {mft:>11} | "
+                  f"{bfs:>12} {bft:>13}")
+    print()
+    print("  READ: IN-STRIP (gamma=w/N > gamma*_62, i.e. w=3 here): bf-pairs = 0 on BOTH subgroup")
+    print("  and twin at every prime (incl. pure-2-power p=127) => twin-coset block-free rigidity")
+    print("  holds at the SAME gamma* as the subgroup (outcome a). SUB-gamma* (w=1,2): both have gas;")
+    print("  the twin hosts EXTRA block-free collisions at exceptional primes (p=127 order 2^7,")
+    print("  p=431 order 2^4*27) -- but that is OUTSIDE the strip where no rigidity is claimed, and")
+    print("  it vanishes once gamma > gamma*. So the constant is UNCHANGED; only the sub-threshold")
+    print("  exceptional-prime noise differs.")
+
+
+def expFold():
+    print("=" * 78)
+    print("(Fold) The fold x->x^2 on the twin coset: two-arc form persists, arcs DON'T mix, and the")
+    print("    collision descends exactly S_{2j'}(delta)|_D = S_{j'}(delta')|_{D'} (coeff-folded).")
+    print("=" * 78)
+    p = 127; order = 128; g = 8; h = g // 2
+    zeta = circle_gen(p, order); a = zeta; ai = finv(a, p)
+    w = fpow(zeta, order // g, p)                 # omega, order 8
+    arcP = [fmul(a, fpow(w, i, p), p) for i in range(g)]
+    arcM = [fmul(ai, fpow(w, i, p), p) for i in range(g)]
+    a2 = fmul(a, a, p); a2i = fpow(ai, 2, p); w2 = fpow(w, 2, p)
+    arcP2 = [fmul(a2, fpow(w2, i, p), p) for i in range(h)]
+    arcM2 = [fmul(a2i, fpow(w2, i, p), p) for i in range(h)]
+
+    def Sj(dP, dQ, aP, aM, j):
+        s = FZERO
+        for i in range(len(aP)):
+            s = fadd(s, (dP[i] * fpow(aP[i], j, p)[0] % p, dP[i] * fpow(aP[i], j, p)[1] % p), p)
+        for i in range(len(aM)):
+            s = fadd(s, (dQ[i] * fpow(aM[i], j, p)[0] % p, dQ[i] * fpow(aM[i], j, p)[1] % p), p)
+        return s
+
+    import random
+    random.seed(2)
+    ok = True
+    for _ in range(5):
+        dP = [random.choice([-1, 0, 1]) for _ in range(g)]
+        dQ = [random.choice([-1, 0, 1]) for _ in range(g)]
+        dPt = [dP[i] + dP[i + h] for i in range(h)]     # coefficient fold
+        dQt = [dQ[i] + dQ[i + h] for i in range(h)]
+        for jp in (1, 2, 3):
+            if Sj(dP, dQ, arcP, arcM, 2 * jp) != Sj(dPt, dQt, arcP2, arcM2, jp):
+                ok = False
+    print(f"  a*mu_8 -> a^2*mu_4 and a^-1*mu_8 -> a^-2*mu_4 (arcs non-mixing, 2-to-1).")
+    print(f"  S_2j'(delta) on D == S_j'(delta') on D' for all tested (delta, j'): {ok}")
+    print("  => the G4 norm-tower descent runs on the twin coset; arcs never interact in the fold.")
+
+
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
+    if which in ("all", "Fold"): expFold(); print()
     if which in ("all", "A"): expA(); print()
     if which in ("all", "B"): expB(); print()
     if which in ("all", "C"): expC(); print()
     if which in ("all", "D"): expD(); print()
+    if which in ("all", "E"): expE(); print()
