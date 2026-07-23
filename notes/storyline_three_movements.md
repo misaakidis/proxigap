@@ -66,8 +66,20 @@ ones, built from the crystal's non-invertible maps.*
 
 ## Movement III — CRYSTALWARE (the sequel: a materials science of information)
 
-Using crystals BY their information properties, organized by the three senses of
-"crystal group" (now all written):
+*STRENGTHENED 2026-07-23 — see crystalware_catalog.md. The fix: Crystalware is NOT
+"which symmetry class computes?" (ill-posed, the retracted pun). It INVERTS — start from
+the crystals we already use for information (silicon CPU, silica fiber, quartz clock,
+LiNbO3 modulators, superconductors, our NTT-on-silicon), read off each one's property,
+and organize them by the algebraic von Neumann ORGAN it serves. The deliverable is a
+CATALOG: crystal → symmetry/property → information role → organ → status. Organized by
+the group/idempotent dichotomy (symmetry gives the reversible organs; broken symmetry/
+defects give memory + certification), with an honest licensing split (Nye-EXACT for
+transducers, EMPIRICAL for compute/store/certify). The payoff and one real contribution:
+the compute–certify hybrid is a TWO-CRYSTAL machine — an optical crystal computes, a
+silicon crystal (Crystalline, the DEEP-ALI matmul certifier we built this session)
+certifies — Crystalware as architecture, not metaphor, with the hard organ built.*
+
+The three senses of "crystal group" feed the catalog's licensing column:
 - **Sense A** (physical point group → response tensors → transducer functions): Nye's
   engine n_G(W) = (1/|G|)Σχ_W(R); the symmetry/tensor map — transduce, clock, modulate,
   route, sense; honest deflation: compute/certify/general-store are NOT tensor-mediated.
@@ -84,9 +96,12 @@ Using crystals BY their information properties, organized by the three senses of
   vacuum blocks (MDS = min-cut saturation).
 - The deployed register closes the ladder: crystallic machine → crystallic computer →
   crystallic computing → **crystalware** (BabyBear/Poseidon/FPGA — today's hardware).
+- The catalog + the two-crystal hybrid ARE the section (crystalware_catalog.md §2, §6):
+  a table of real information crystals by organ, and the built compute–certify machine
+  as its worked instance.
 
-One sentence: *what real crystals can do for information machines, function by function,
-every entry tagged and credited.*
+One sentence: *the crystals we already compute with, catalogued by the machine-organ each
+serves — and one machine (analog optics + F_p certifier) built from two of them.*
 
 ## The arc in one breath
 
