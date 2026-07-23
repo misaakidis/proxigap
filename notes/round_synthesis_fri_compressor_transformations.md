@@ -64,19 +64,47 @@ SOUND-WITH-CORRECTIONS, no FATAL findings. Corrected notes: `fri_deployment_benc
   source-condensing), robust streaming (adaptive-vs-seed axis; though a genuine second bridge
   was salvaged: the 2w deterministic-recovery price randomized streaming avoids paying).
 
-## 2. Open tasks surfaced by the round (ranked)
+## 2. Open tasks surfaced by the round — ALL FOUR EXECUTED AND JUDGED (2026-07-23, second wave)
 
-1. **The descent / e₂-dial** (`cluster_count_covered_cells_degree_stratified.md` §8): cap the
-   FRI fold generator's degree at child rate → lands the fold sector in [THM] → converts the
-   +25 ethSTARK bits from conditional to unconditional. The single highest-value FRI-native
-   open lemma; everything in Track A's (c)-column gates on it.
-2. **Circle f=2 covered-strip transfer** (Stwo/M31): the f=2 arithmetic is closed in the
-   corpus; the covered-strip statement over the circle domain is unwritten — would extend our
-   purchase to a deployed 31-bit system through the twisted route.
-3. **FRI-DAS repricing table** (unique / Johnson / covered-strip / capacity): the DAS analogue
-   of Track A's table, quantifying what the past-Johnson frontier would buy commitment-size-wise.
-4. **ethSTARK absolute-bit calibration**: plug −log₂Λ₀ + commit terms into eq.10/eq.19 for a
-   system's-own-units delta.
+All four ran as an open-attack round (same protocol: generate → judge → correct; judges
+`judge_open_attack_round.md`, `judge_circle_transfer.md`). Outcomes:
+
+1. **Descent / e₂-dial → RESOLVED NEGATIVE, airtight** (`descent_e2_dial_attempt.md`): the
+   degree-stratified theorem's two [THM] escape sectors (low-degree; low-weight/near-codeword)
+   are BOTH evaded by the worst-case fold generator — `deg e_o = n₂−1` for any non-antipodal
+   error, `wt(e_o) ≈ 2δ*n`; the near-codeword carve-out applies but is VACUOUS (cost-0 radius
+   exceeds the covering radius). Open case named: the high-weight-odd-part / folding-vulnerable
+   fold line, gated on arithmetic self-averaging with **no FRI-native shortcut**. The
+   (c)-column's conditionality is irreducible by FRI-specific structure. By-product [THM]:
+   the fold-peel identity.
+2. **Circle f=2 covered-strip transfer → WRITTEN, judged, scoped** (`circle_covered_strip_
+   transfer.md`): the 62-bit field budget (residue degree f=2 doubles v_p in the char-0 norm;
+   archimedean ceiling invariant — judge re-derived, NOT a conjugate double-count) was already
+   [THM corpus] (`circle_ecfft` §1.3, delineation §3); the note carries it through to the strip:
+   the abstract M31 circle code gets a **Goldilocks-budget strip (0.169, 0.207)** at ρ=1/2,
+   n=2^20 — but the deployed Stwo x-line/Chebyshev code numbers are **transport-conditional**
+   (x-line↔RS dictionary unaudited). Prices the benchmark's N/A cell; does not overturn its
+   fence.
+3. **FRI-DAS repricing → the round's surprise, judged and rescoped** (`fri_das_repricing.md`):
+   the 31-bit strip REVIVES at short codewords — nonempty iff `n ≤ 2^⌊2log₂p(√ρ−ρ)−1⌋`. NOT
+   deploying PeerDAS (1D, n=2^13: empty); the revival is a **design rule for future
+   full-2D-danksharding columns (k=256, n=2^9: δ*=0.338 vs δ_J=0.293, +15.5% proved-list
+   radius on 31-bit)** and any short-codeword FRI-DAS. Existence = unconditional arithmetic,
+   on-hypothesis (judge-checked).
+4. **ethSTARK absolute-bit calibration → SOUND outright** (`ethstark_absolute_bits.md`):
+   validation gate passed (eq. 10 reproduces published s=79/104/140 to <0.15 bit, honest not
+   fitted); substituting δ*=0.561 into ethSTARK's own formula: **79→57 / 104→74 / 140→97
+   queries (~30% fewer openings)** or +26/+37/+52 bits at fixed s — every number priced as
+   what self-averaging would buy (per #1, no cheaper route exists).
+
+### Remaining opens after the second wave (ranked)
+1. **Arithmetic self-averaging** (C1-adjacent) — now known to be THE gate for every deployed
+   soundness conversion (fold sector), with no FRI-native shortcut. Unchanged as the campaign's
+   central conjecture; the second wave sharpened its perimeter, not its interior.
+2. **The x-line↔RS transport audit** (circle): the one lemma between the abstract circle strip
+   and real Stwo numbers.
+3. **Prior-art sweep on the degree-stratified theorem** (`lit_sweep25` outstanding) before any
+   publication novelty claim.
 
 ## 3. Method ledger for the round
 
