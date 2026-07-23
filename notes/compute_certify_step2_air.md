@@ -63,21 +63,50 @@ Reuse is real: air.rs imports fri::fold_pair, merkle::{MerkleTree, verify_path},
 sha256::Digest, transcript::Transcript, and diamantane's Field + NTT — same primitives,
 same fold, same field, one crate.
 
+## 3b. DEEP/OOD hardening [BUILT — 2026-07-23, same day]
+
+The first cut checked the constraint at the FRI *query points* (in `mu_n`) — soundness
+only "a fraction of the domain". Hardened to a **DEEP-ALI** protocol (Ben-Sasson–
+Goldberg–Kopparty–Saraf 2019), the standard production shape:
+
+- A single **out-of-domain point** `z` is drawn by Fiat–Shamir from `F_p \ mu_n`
+  (deterministic redraw loop rejecting `z^n = 1`). The constraint
+  `P(z) = alpha0 T(z)/Z_T(z) + alpha1 S(z)/(z-1) + alpha2 (S(z)+A(z)B(z)-y)/(z-g^{L-1})`
+  is checked **once, off the domain** — a Schwartz–Zippel test over the *whole field*
+  (cheat probability `~ deg/p ~ 2L/p`), not a domain fraction. `z ∉ mu_L` guarantees
+  every denominator is nonzero.
+- The prover sends out-of-domain evaluations `A(z), B(z), S(z), S(gz), P(z)` (Horner on
+  the coefficient vectors), absorbed into the transcript before the batch challenge so
+  they can't be chosen adaptively.
+- Those OOD values are bound to the committed codewords by **DEEP quotients**
+  `deep_U(x) = (U(x) - U(z))/(x - z)` (and `(S(x) - S(gz))/(x - g z)`), which are
+  low-degree iff the claimed `U(z)` is the true value. The five DEEP quotients are
+  batched `G = deep_A + xi deep_B + xi^2 deep_S + xi^3 deep_Sg + xi^4 deep_P` and
+  low-degree-tested by the one FRI tower — batching soundness = the proximity gap.
+- The transition's shifted read `S(gx)` is now handled entirely at the OOD point (one
+  Horner eval `S(gz)`), so queries open `S` only at `j` — cleaner than the in-domain
+  version's `S(g·x)` opening.
+
+New tests (crystalline lib 16 → 18, still no warnings): `tampered_ood_evaluation_
+rejected` (corrupt `S(z)` → breaks the DEEP-quotient binding) and `tampered_ood_result_
+rejected` (corrupt `P(z)` → breaks the constraint-at-z check). All prior tests still
+pass. The protocol structure is now the production one; only the parameters (blowup 4,
+query count, field) remain reference-grade.
+
 ## 4. Honest scope (the fence, in the module banner too)
 
-- REFERENCE construction: LDE blowup 4, proven low-degree bound 2L, constraint checked
-  at the FRI query points (an ALI protocol; no out-of-domain/DEEP point). Query
-  soundness is reference-grade — enough to reject the tampered tests, NOT production
-  parameters (which want a DEEP-ALI OOD point + more queries + a bigger field).
+- REFERENCE DEEP-ALI: LDE blowup 4, proven low-degree bound 2L, one OOD point, one
+  batch. The *protocol structure* is now production-shaped (a single-point DEEP-ALI
+  STARK, §3b); the *parameters* (query count, field size) are reference-grade.
 - What is FAITHFUL and load-bearing: the anatomy (trace, transition + boundary
-  constraints, composition, fold tower) and total reuse of Crystalline's primitives.
-  The certifying organ exists as running code now.
-- Still open (step 2 fully / step 3 hardening): (a) a real analog front-end feeding
+  constraints, composition, DEEP/OOD binding, fold tower) and total reuse of
+  Crystalline's primitives. The certifying organ exists as running code now.
+- Still open (step 2 fully / step 3 integration): (a) a real analog front-end feeding
   quantized operands + batching many inner products into ONE trace with a periodic
-  reset column (so a whole matvec is one AIR, not n proofs); (b) DEEP/OOD hardening for
-  production soundness; (c) folding the matmul certificate into the deployed Crystalline
-  prover's own transcript so it is literally "one construction read a third time"
-  (static losslessness / interactive soundness / computation certificate).
+  reset column (so a whole matvec is one AIR, not n proofs); (b) production parameters
+  (larger field / more queries / grinding); (c) folding the matmul certificate into the
+  deployed Crystalline prover's own transcript so it is literally "one construction read
+  a third time" (static losslessness / interactive soundness / computation certificate).
 
 ## 5. Status updates to the ledger
 

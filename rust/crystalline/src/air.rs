@@ -1,4 +1,4 @@
-//! The certifying organ as an **AIR** — the constraint layer Crystalline was missing.
+//! The certifying organ as an **AIR**, hardened with a **DEEP/OOD point**.
 //!
 //! `fri.rs` proves a single codeword low-degree. This module adds the piece that turns
 //! that proximity engine into a certifier of *computation*: an Algebraic Intermediate
@@ -19,19 +19,24 @@
 //! step1.md): every entry of a Freivalds matrix–vector product `B r`, `A(Br)`, `C r` is
 //! one such inner product, so tiling this AIR certifies the whole quantized matmul claim.
 //!
-//! ## Why the batching is sound (thematically exact)
-//! The prover commits `A, B, S, P` (P = the constraint composition), draws a Fiat–Shamir
-//! `xi`, and low-degree-tests the single random combination `G = A + xi B + xi^2 S +
-//! xi^3 P`. That one FRI implies each column is close to low-degree **by correlated
-//! agreement / the proximity gap** — the very phenomenon *Information Crystals* studies.
-//! The certifier's soundness is the paper's own theorem, wearing work clothes.
+//! ## DEEP/OOD soundness (the hardening)
+//! The constraint is checked at a single **out-of-domain point** `z`, drawn by
+//! Fiat–Shamir from `F_p \ mu_n`. Because `z` is off the evaluation domain, the check
+//! `P(z) == alpha0 T(z)/Z_T(z) + alpha1 S(z)/(z-1) + alpha2 (S(z)+A(z)B(z)-y)/(z-g^{L-1})`
+//! is a Schwartz–Zippel test over the *whole field* — a cheating trace passes with
+//! probability `~ deg/p`, not "a fraction of the domain" (the weakness of checking at
+//! in-domain query points). The claimed out-of-domain evaluations are bound to the
+//! committed codewords by **DEEP quotients** `(U(x) - U(z)) / (x - z)`, which are
+//! low-degree iff `U(z)` is the true value; these are batched into one codeword and
+//! low-degree-tested by FRI. The batch's soundness is itself the **proximity gap** /
+//! correlated agreement that *Information Crystals* studies — Part I's theorem
+//! certifying Part II's computation. (DEEP: Ben-Sasson–Goldberg–Kopparty–Saraf 2019.)
 //!
 //! ## Scope (honest)
-//! Reference construction: LDE blowup 4, low-degree bound `2L`, constraint checked at the
-//! FRI query points (an ALI protocol; no out-of-domain point). Query soundness is the
-//! reference kind — enough to reject the tampered instances in the tests, not production
-//! parameters. What is faithful: the anatomy (trace, transition + boundary constraints,
-//! composition, fold tower) and the reuse of every Crystalline primitive.
+//! Reference DEEP-ALI: LDE blowup 4, low-degree bound `2L`, one OOD point, one batch.
+//! The *protocol structure* is the production one (a single-point DEEP-ALI STARK); the
+//! *parameters* (query count, field size) are reference-grade. Every commitment, fold,
+//! and hash is a reused Crystalline primitive.
 
 use diamantane::field::Field;
 use diamantane::ntt;
@@ -92,10 +97,10 @@ fn div_by_linear<F: Field>(poly: &[F], root: F) -> (Vec<F>, F) {
         return (Vec::new(), F::zero());
     }
     let deg = poly.len() - 1;
-    let mut q = vec![F::zero(); deg.max(1)];
     if deg == 0 {
         return (vec![F::zero()], poly[0]);
     }
+    let mut q = vec![F::zero(); deg];
     q[deg - 1] = poly[deg];
     for i in (0..deg - 1).rev() {
         q[i] = poly[i + 1].add(root.mul(q[i + 1]));
@@ -104,7 +109,7 @@ fn div_by_linear<F: Field>(poly: &[F], root: F) -> (Vec<F>, F) {
     (q, rem)
 }
 
-/// Long-divide `num` by `den` (den monic-or-not, leading nonzero); returns `(q, rem)`.
+/// Long-divide `num` by `den` (leading coeff nonzero); returns `(quotient, remainder)`.
 fn poly_divmod<F: Field>(num: &[F], den: &[F]) -> (Vec<F>, Vec<F>) {
     let den = trim(den.to_vec());
     let dlead_inv = den.last().copied().unwrap().inv();
@@ -134,24 +139,36 @@ fn lde<F: Field>(vals_on_h: &[F], n: usize) -> (Vec<F>, Vec<F>) {
     (ev, coeffs)
 }
 
+/// Draw a Fiat–Shamir field element outside `mu_n` (and nonzero): the DEEP/OOD point.
+/// Deterministic redraw loop so prover and verifier agree.
+fn draw_ood<F: Field>(tr: &mut Transcript, n: usize) -> F {
+    let mut ctr = 0u64;
+    loop {
+        let z: F = tr.challenge();
+        if !z.is_zero() && z.pow(n as u64) != F::one() {
+            return z; // z not an n-th root of unity ⇒ z ∉ mu_n
+        }
+        tr.absorb(&ctr.to_le_bytes());
+        ctr += 1;
+    }
+}
+
 // ----------------------------------------------------------------- the proof
 
-/// One query's opening of the four column codewords at position `j`, plus `S` at `g·j`.
+/// One query's opening of the four committed column codewords at position `j`.
 #[derive(Clone, Debug)]
 pub struct ColumnOpening<F: Field> {
     pub a: F,
     pub b: F,
     pub s: F,
-    pub s_next: F, // S(g·x), at index (j + n/L) mod n
     pub p: F,
     pub a_path: Vec<Digest>,
     pub b_path: Vec<Digest>,
     pub s_path: Vec<Digest>,
-    pub s_next_path: Vec<Digest>,
     pub p_path: Vec<Digest>,
 }
 
-/// One `(lo, hi)` opening in the `G` fold tower.
+/// One `(lo, hi)` opening in the `G` (DEEP-batched) fold tower.
 #[derive(Clone, Debug)]
 pub struct FoldOpening<F: Field> {
     pub lo: F,
@@ -167,7 +184,18 @@ pub struct AirQuery<F: Field> {
     pub folds: Vec<FoldOpening<F>>,
 }
 
-/// An AIR proof: the claim `y`, the four column roots, the `G` fold tower, and queries.
+/// The out-of-domain evaluations the prover sends: the trace + composition at `z`, and
+/// `S` at `g·z` (the shifted point the transition constraint reads).
+#[derive(Clone, Debug)]
+pub struct OodEvals<F: Field> {
+    pub a_z: F,
+    pub b_z: F,
+    pub s_z: F,
+    pub s_gz: F,
+    pub p_z: F,
+}
+
+/// A DEEP-ALI AIR proof.
 #[derive(Clone, Debug)]
 pub struct AirProof<F: Field> {
     pub l: usize,
@@ -178,14 +206,15 @@ pub struct AirProof<F: Field> {
     pub root_b: Digest,
     pub root_s: Digest,
     pub root_p: Digest,
+    pub ood: OodEvals<F>,
     pub g_roots: Vec<Digest>,
     pub g_final: Vec<F>,
     pub queries: Vec<AirQuery<F>>,
 }
 
-/// Build the trace, constraints, composition, and a low-degree proof certifying
-/// `sum_t a[t]*b[t] == y` for the returned `y`. `a` and `b` must have equal
-/// power-of-two length `L >= 2`.
+/// Build the trace, constraints, composition, out-of-domain evaluations, and a DEEP
+/// low-degree proof certifying `sum_t a[t]*b[t] == y` for the returned `y`. `a` and `b`
+/// must have equal power-of-two length `L >= 2`.
 pub fn prove_inner_product<F: Field>(a: &[F], b: &[F], num_queries: usize) -> AirProof<F> {
     let l = a.len();
     assert_eq!(a.len(), b.len());
@@ -198,7 +227,6 @@ pub fn prove_inner_product<F: Field>(a: &[F], b: &[F], num_queries: usize) -> Ai
         n.trailing_zeros() <= F::TWO_ADICITY,
         "domain exceeds two-adicity"
     );
-    let step = n / l;
 
     let g = F::two_adic_root(l.trailing_zeros()); // generator of H = mu_L
     let gl1 = g.pow((l - 1) as u64); // g^{L-1}
@@ -223,7 +251,6 @@ pub fn prove_inner_product<F: Field>(a: &[F], b: &[F], num_queries: usize) -> Ai
         .enumerate()
         .map(|(k, &c)| c.mul(g.pow(k as u64)))
         .collect(); // S(g x)
-                    // T = S(g x) - S(x) - A(x) B(x)
     let t_c = {
         let t = poly_add(&sg_c, &poly_scale(&s_c, F::one().neg()));
         poly_add(&t, &poly_scale(&ab_c, F::one().neg()))
@@ -246,8 +273,8 @@ pub fn prove_inner_product<F: Field>(a: &[F], b: &[F], num_queries: usize) -> Ai
     debug_assert!(r1.is_zero(), "init boundary not satisfied");
     debug_assert!(r2.is_zero(), "result boundary not satisfied");
 
-    // Commit A, B, S; draw constraint challenges; build P; commit P; draw batch xi.
-    let mut tr = Transcript::new(b"crystalline-air-v1");
+    // Commit A, B, S; draw constraint challenges; build P; commit P.
+    let mut tr = Transcript::new(b"crystalline-air-deep-v1");
     tr.absorb(&(n as u64).to_le_bytes());
     tr.absorb(&(l as u64).to_le_bytes());
     tr.absorb_field(&[y]);
@@ -271,19 +298,43 @@ pub fn prove_inner_product<F: Field>(a: &[F], b: &[F], num_queries: usize) -> Ai
     ntt::ntt(&mut p_ev);
     let tree_p = MerkleTree::commit(&p_ev);
     tr.absorb_digest(&tree_p.root());
+
+    // DEEP/OOD point z ∉ mu_n, then the out-of-domain evaluations (bound into FS).
+    let z = draw_ood::<F>(&mut tr, n);
+    let ood = OodEvals {
+        a_z: ntt::horner(&a_c, z),
+        b_z: ntt::horner(&b_c, z),
+        s_z: ntt::horner(&s_c, z),
+        s_gz: ntt::horner(&s_c, g.mul(z)),
+        p_z: ntt::horner(&p_c, z),
+    };
+    tr.absorb_field(&[ood.a_z, ood.b_z, ood.s_z, ood.s_gz, ood.p_z]);
     let xi: F = tr.challenge();
+
+    // DEEP quotients on mu_n and their batch G = deep_A + xi*deep_B + xi^2*deep_S
+    // + xi^3*deep_Sg + xi^4*deep_P  (deep_U(x) = (U(x) - U(z)) / (x - z)).
+    let gz = g.mul(z);
+    let omega_n = F::two_adic_root(n.trailing_zeros());
     let xi2 = xi.mul(xi);
     let xi3 = xi2.mul(xi);
-
-    // Batch codeword G = A + xi B + xi^2 S + xi^3 P.
-    let g_ev: Vec<F> = (0..n)
-        .map(|i| {
-            a_ev[i]
-                .add(xi.mul(b_ev[i]))
-                .add(xi2.mul(s_ev[i]))
-                .add(xi3.mul(p_ev[i]))
-        })
-        .collect();
+    let xi4 = xi3.mul(xi);
+    let mut g_ev = vec![F::zero(); n];
+    let mut x = F::one();
+    for (i, gi) in g_ev.iter_mut().enumerate() {
+        let inv_xz = x.sub(z).inv();
+        let inv_xgz = x.sub(gz).inv();
+        let da = a_ev[i].sub(ood.a_z).mul(inv_xz);
+        let db = b_ev[i].sub(ood.b_z).mul(inv_xz);
+        let ds = s_ev[i].sub(ood.s_z).mul(inv_xz);
+        let dsg = s_ev[i].sub(ood.s_gz).mul(inv_xgz);
+        let dp = p_ev[i].sub(ood.p_z).mul(inv_xz);
+        *gi = da
+            .add(xi.mul(db))
+            .add(xi2.mul(ds))
+            .add(xi3.mul(dsg))
+            .add(xi4.mul(dp));
+        x = x.mul(omega_n);
+    }
 
     // FRI tower on G (same fold as fri.rs).
     let mut layers: Vec<Vec<F>> = vec![g_ev];
@@ -301,11 +352,11 @@ pub fn prove_inner_product<F: Field>(a: &[F], b: &[F], num_queries: usize) -> Ai
         let gamma: F = tr.challenge();
         let omega = F::two_adic_root(m.trailing_zeros());
         let half = m / 2;
-        let mut x = F::one();
+        let mut xx = F::one();
         let mut next = Vec::with_capacity(half);
         for i in 0..half {
-            next.push(fold_pair(cur[i], cur[i + half], gamma, x));
-            x = x.mul(omega);
+            next.push(fold_pair(cur[i], cur[i + half], gamma, xx));
+            xx = xx.mul(omega);
         }
         layers.push(next);
         challenges.push(gamma);
@@ -318,17 +369,14 @@ pub fn prove_inner_product<F: Field>(a: &[F], b: &[F], num_queries: usize) -> Ai
     let mut queries = Vec::with_capacity(num_queries);
     for _ in 0..num_queries {
         let position = tr.challenge_index(n);
-        let jn = (position + step) % n;
         let cols = ColumnOpening {
             a: a_ev[position],
             b: b_ev[position],
             s: s_ev[position],
-            s_next: s_ev[jn],
             p: p_ev[position],
             a_path: tree_a.open(position),
             b_path: tree_b.open(position),
             s_path: tree_s.open(position),
-            s_next_path: tree_s.open(jn),
             p_path: tree_p.open(position),
         };
         let mut folds = Vec::with_capacity(num_folds);
@@ -360,13 +408,15 @@ pub fn prove_inner_product<F: Field>(a: &[F], b: &[F], num_queries: usize) -> Ai
         root_b: tree_b.root(),
         root_s: tree_s.root(),
         root_p: tree_p.root(),
+        ood,
         g_roots,
         g_final,
         queries,
     }
 }
 
-/// Verify an AIR proof. Returns `true` iff accepted (certifying `sum a_t b_t = proof.y`).
+/// Verify a DEEP-ALI AIR proof. Returns `true` iff accepted (certifying
+/// `sum a_t b_t = proof.y`).
 pub fn verify_inner_product<F: Field>(proof: &AirProof<F>) -> bool {
     let (l, n) = (proof.l, proof.n);
     if !n.is_power_of_two() || n != BLOWUP * l || !l.is_power_of_two() {
@@ -379,12 +429,12 @@ pub fn verify_inner_product<F: Field>(proof: &AirProof<F>) -> bool {
     if proof.queries.len() != proof.num_queries {
         return false;
     }
-    let step = n / l;
     let g = F::two_adic_root(l.trailing_zeros());
     let gl1 = g.pow((l - 1) as u64);
 
-    // Replay Fiat–Shamir: commitments → alpha's → P root → xi → tower challenges.
-    let mut tr = Transcript::new(b"crystalline-air-v1");
+    // Replay Fiat–Shamir: commitments → alpha → P root → z (OOD) → OOD evals → xi →
+    // tower challenges → final → query positions.
+    let mut tr = Transcript::new(b"crystalline-air-deep-v1");
     tr.absorb(&(n as u64).to_le_bytes());
     tr.absorb(&(l as u64).to_le_bytes());
     tr.absorb_field(&[proof.y]);
@@ -395,13 +445,17 @@ pub fn verify_inner_product<F: Field>(proof: &AirProof<F>) -> bool {
     let alpha1: F = tr.challenge();
     let alpha2: F = tr.challenge();
     tr.absorb_digest(&proof.root_p);
+    let z = draw_ood::<F>(&mut tr, n);
+    let o = &proof.ood;
+    tr.absorb_field(&[o.a_z, o.b_z, o.s_z, o.s_gz, o.p_z]);
     let xi: F = tr.challenge();
     let xi2 = xi.mul(xi);
     let xi3 = xi2.mul(xi);
+    let xi4 = xi3.mul(xi);
 
     let mut challenges = Vec::with_capacity(num_folds);
-    for r in 0..num_folds {
-        tr.absorb_digest(&proof.g_roots[r]);
+    for root in proof.g_roots.iter() {
+        tr.absorb_digest(root);
         let gamma: F = tr.challenge();
         challenges.push(gamma);
     }
@@ -413,56 +467,70 @@ pub fn verify_inner_product<F: Field>(proof: &AirProof<F>) -> bool {
         return false;
     }
 
+    // THE DEEP CONSTRAINT CHECK, at the out-of-domain point z (full-field soundness).
+    // z ∉ mu_L so every denominator is nonzero.
+    let zl = z.pow(l as u64);
+    let t_z = o.s_gz.sub(o.s_z).sub(o.a_z.mul(o.b_z));
+    let zt_z = zl.sub(F::one()).mul(z.sub(gl1).inv());
+    let init = o.s_z.mul(z.sub(F::one()).inv());
+    let res = o
+        .s_z
+        .add(o.a_z.mul(o.b_z))
+        .sub(proof.y)
+        .mul(z.sub(gl1).inv());
+    let rhs = alpha0
+        .mul(t_z.mul(zt_z.inv()))
+        .add(alpha1.mul(init))
+        .add(alpha2.mul(res));
+    if o.p_z != rhs {
+        return false;
+    }
+
     let positions: Vec<usize> = (0..proof.num_queries)
         .map(|_| tr.challenge_index(n))
         .collect();
-
     let omega_n = F::two_adic_root(n.trailing_zeros());
+    let gz = g.mul(z);
 
     for (qi, q) in proof.queries.iter().enumerate() {
         if q.position != positions[qi] || q.folds.len() != num_folds {
             return false;
         }
         let j = q.position;
-        let jn = (j + step) % n;
         let c = &q.cols;
 
-        // 1. Merkle-authenticate the five column openings.
+        // 1. Merkle-authenticate the four column openings.
         if !verify_path(&proof.root_a, j, c.a, &c.a_path)
             || !verify_path(&proof.root_b, j, c.b, &c.b_path)
             || !verify_path(&proof.root_s, j, c.s, &c.s_path)
-            || !verify_path(&proof.root_s, jn, c.s_next, &c.s_next_path)
             || !verify_path(&proof.root_p, j, c.p, &c.p_path)
         {
             return false;
         }
 
-        // 2. G-combination binds the columns to the low-degree-tested batch.
-        let g_at_j = c.a.add(xi.mul(c.b)).add(xi2.mul(c.s)).add(xi3.mul(c.p));
+        // 2. Recompute the DEEP batch at x_j from the opened columns and OOD evals;
+        //    this binds the committed codewords to the out-of-domain evaluations.
+        let x = omega_n.pow(j as u64);
+        let inv_xz = x.sub(z).inv();
+        let inv_xgz = x.sub(gz).inv();
+        let da = c.a.sub(o.a_z).mul(inv_xz);
+        let db = c.b.sub(o.b_z).mul(inv_xz);
+        let ds = c.s.sub(o.s_z).mul(inv_xz);
+        let dsg = c.s.sub(o.s_gz).mul(inv_xgz);
+        let dp = c.p.sub(o.p_z).mul(inv_xz);
+        let g_expected = da
+            .add(xi.mul(db))
+            .add(xi2.mul(ds))
+            .add(xi3.mul(dsg))
+            .add(xi4.mul(dp));
+
         let round0 = &q.folds[0];
         let g_from_tower = if j < n / 2 { round0.lo } else { round0.hi };
-        if g_at_j != g_from_tower {
+        if g_expected != g_from_tower {
             return false;
         }
 
-        // 3. Constraint check at x = omega_n^j, for x outside H (x^L != 1).
-        let x = omega_n.pow(j as u64);
-        let xl = x.pow(l as u64);
-        if xl != F::one() {
-            let t_x = c.s_next.sub(c.s).sub(c.a.mul(c.b));
-            let zt_x = xl.sub(F::one()).mul(x.sub(gl1).inv());
-            let init = c.s.mul(x.sub(F::one()).inv());
-            let res = c.s.add(c.a.mul(c.b)).sub(proof.y).mul(x.sub(gl1).inv());
-            let rhs = alpha0
-                .mul(t_x.mul(zt_x.inv()))
-                .add(alpha1.mul(init))
-                .add(alpha2.mul(res));
-            if c.p != rhs {
-                return false;
-            }
-        }
-
-        // 4. G fold-consistency down the tower.
+        // 3. G fold-consistency down the tower.
         for (r, opening) in q.folds.iter().enumerate() {
             let m = n >> r;
             let half = m / 2;
@@ -578,6 +646,32 @@ mod tests {
         assert!(
             !verify_inner_product(&proof),
             "tampered path must be rejected"
+        );
+    }
+
+    #[test]
+    fn tampered_ood_evaluation_rejected() {
+        // The DEEP hardening's own test: corrupting a claimed out-of-domain evaluation
+        // breaks either the constraint-at-z check or the DEEP-quotient binding.
+        let l = 16;
+        let (a, b) = random_vecs::<Goldilocks>(l, 55);
+        let mut proof = prove_inner_product(&a, &b, 40);
+        proof.ood.s_z = proof.ood.s_z.add(Goldilocks::one());
+        assert!(
+            !verify_inner_product(&proof),
+            "tampered out-of-domain evaluation must be rejected"
+        );
+    }
+
+    #[test]
+    fn tampered_ood_result_rejected() {
+        let l = 32;
+        let (a, b) = random_vecs::<BabyBear>(l, 71);
+        let mut proof = prove_inner_product(&a, &b, 40);
+        proof.ood.p_z = proof.ood.p_z.add(BabyBear::one());
+        assert!(
+            !verify_inner_product(&proof),
+            "tampered P(z) must be rejected"
         );
     }
 
