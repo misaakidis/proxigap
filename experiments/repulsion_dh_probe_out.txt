@@ -1,0 +1,36 @@
+repulsion_dh_probe.py -- Deuring-Heilbronn-repulsion verdict, data legs
+date 2026-07-23 ; all rows [MEASURED]/[EXACT]
+
+==========================================================================
+PART A.  Per-config two-prime repulsion  =  the height-ceiling [DERIV]
+==========================================================================
+  [n16 FULL, v>=2 (genuine, above w=2 floor)]  n=16  disjoint block-free pairs (m in (2, 3, 4)), exceptional floor v>=2
+     configs enumerated: 534016
+     #exceptional split primes (v>=2) per config -> #configs:
+        0 prime(s): 480384 configs
+        1 prime(s): 53632 configs
+     configs with >=2 exceptional split primes: 0
+     largest single exceptional split prime: 113
+     -> NO config has two split primes at v>=2: the ceiling forbids two exceptionals on one config (per-config repulsion, MEASURED).
+
+  [n32 SAMPLE, v>=2]  n=32  6000 random block-free configs, floor v>=2
+     #exceptional split primes per config -> #configs: {0: 5866, 1: 133, 2: 1}
+     configs with >=2 exceptional split primes: 1
+     largest single exceptional split prime seen: 12641
+     max product of two exceptional primes: 65281
+
+==========================================================================
+PART B.  Inter-prime spacing  =  Landau-Page/Deuring-Heilbronn analog test
+==========================================================================
+  [B] inter-prime spacing: family {1217,...,2657} vs random 5-subsets of primes = 1 mod 32
+     candidate primes =1 mod 32 in [1217,2657]: 12  (family occupies 5 of them)
+     family consecutive gaps: [32, 160, 384, 864]  (min gap 32 = 1249-1217)
+     family min nearest-neighbour gap: 32
+     random 5-subsets (200000 trials): mean min-nn-gap = 93.7
+        P(random min-nn-gap <= family's 32) = 0.292
+        P(random min-nn-gap >= family's 32) = 1.000
+     READING: repulsion would show as family min-gap ANOMALOUSLY LARGE (P(random >=) small).
+     Observed: family's smallest gap (32) is the MINIMUM POSSIBLE (two consecutive primes =1 mod 32 differing by 32) -> family is if anything
+     CLUSTERED, not repelled.  No inter-prime spacing repulsion. [MEASURED]
+
+[done]
