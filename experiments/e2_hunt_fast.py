@@ -79,36 +79,43 @@ def _Pmatrix(dom_arr, T, p, use_obj):
         P[j] = (num * dinv) % p
     return P
 
-def compute_Nbar(dom, k, m, p, f1, f2, use_obj=None):
-    """Exact N-bar via code-line enumeration. Returns (Nbar, maxlist)."""
+def compute_Nbar(dom, k, m, p, f1, f2, use_obj=None, return_blowup=False):
+    """Exact N-bar via code-line enumeration. CORRECT handling of the persistent family:
+    if a subset T has P0 = k + #persistent >= m and b_T != 0, the WHOLE code-line
+    {a_T + s b_T : s in F_p} clusters (each member at its own challenge s) -> BLOWUP,
+    N-bar ~ |F| (exponential). We detect this and (by default) return p as the count.
+    Otherwise N-bar = #distinct codewords from Case-B sporadic gammas (+ Case-A with b=0)."""
     from collections import Counter
     n = len(dom)
     if use_obj is None:
-        use_obj = p.bit_length() > 30  # int64 safe only for products of 2 sub-2^31 numbers
+        use_obj = p.bit_length() > 30
     dtype = object if use_obj else np.int64
     dom_arr = np.array([int(x) for x in dom], dtype=dtype)
     F1 = np.array([int(x) % p for x in f1], dtype=dtype)
     F2 = np.array([int(x) % p for x in f2], dtype=dtype)
-    idx = np.arange(n)
     cluster = set()
-    persistent = []
+    blowup = False
+    blow_lines = 0
     for T in combinations(range(n), k):
-        P = _Pmatrix(dom_arr, T, p, use_obj)     # (k,n)
-        f1T = F1[list(T)]; f2T = F2[list(T)]
-        a = (f1T @ P) % p                          # interpolate f1 on T -> codeword a
-        b = (f2T @ P) % p
+        P = _Pmatrix(dom_arr, T, p, use_obj)
+        a = (F1[list(T)] @ P) % p
+        b = (F2[list(T)] @ P) % p
         A = (a - F1) % p
         B = (b - F2) % p
-        # points outside T. On T, A=B=0 by construction.
         mask_out = np.ones(n, dtype=bool); mask_out[list(T)] = False
         Bz = B[mask_out]; Az = A[mask_out]
-        # persistent points: B==0 and A==0 (agree for all gamma)
         zeroB = (Bz == 0)
         pers = k + int(np.count_nonzero(zeroB & (Az == 0)))
         if pers >= m:
-            persistent.append(a.copy()); continue
+            # Case A: whole code-line clusters. If b_T nonconstant on the line (b != multiple
+            # giving distinct members), blowup. b is a codeword; a+s b distinct in s iff b != 0.
+            if int(np.count_nonzero(b != 0)) > 0:
+                # b != 0 codeword: {a + s b : s in F_p} are p distinct clustering codewords
+                blowup = True; blow_lines += 1
+            else:
+                cluster.add(tuple(int(x) for x in a))  # b == 0: single codeword a
+            continue
         need = max(1, m - pers)
-        # sporadic gammas: for B!=0, gamma = -A/B
         nz = ~zeroB
         Anz = Az[nz]; Bnz = Bz[nz]
         gammas = [((-int(Anz[i])) * pow(int(Bnz[i]) % p, -1, p)) % p for i in range(len(Anz))]
@@ -116,12 +123,11 @@ def compute_Nbar(dom, k, m, p, f1, f2, use_obj=None):
             if c_ >= need:
                 cv = (a + g_*b) % p
                 g_word = (F1 + g_*F2) % p
-                agr = int(np.count_nonzero(cv == g_word))
-                if agr >= m:
+                if int(np.count_nonzero(cv == g_word)) >= m:
                     cluster.add(tuple(int(x) for x in cv))
-    for a in persistent:
-        cluster.add(tuple(int(x) for x in a))
-    return len(cluster)
+    if return_blowup:
+        return (p if blowup else len(cluster)), blowup, blow_lines
+    return p if blowup else len(cluster)
 
 def excess_e2(dom, k, p, f2, use_obj=None):
     """m2 = max over C-codewords of agree(f2, codeword); e2 = m2 - k."""
@@ -147,6 +153,26 @@ def poly_degree(dom, w, p):
         c = c*ninv % p
         if c != 0: deg = j
     return deg
+
+def nearest_codeword(dom, k, p, f, use_obj=None):
+    """max-agreement codeword to f (Hamming-nearest when max agr >= k). Returns (u*, maxagr)."""
+    n = len(dom)
+    if use_obj is None: use_obj = p.bit_length() > 30
+    dtype = object if use_obj else np.int64
+    dom_arr = np.array([int(x) for x in dom], dtype=dtype)
+    F = np.array([int(x) % p for x in f], dtype=dtype)
+    best = -1; bestu = None
+    for T in combinations(range(n), k):
+        P = _Pmatrix(dom_arr, T, p, use_obj)
+        u = (F[list(T)] @ P) % p
+        agr = int(np.count_nonzero(u == F))
+        if agr > best: best, bestu = agr, [int(x) for x in u]
+    return bestu, best
+
+def coset_leader(dom, k, p, f):
+    """min-weight coset representative of f + C: f - (nearest codeword)."""
+    u, agr = nearest_codeword(dom, k, p, f)
+    return [ (int(f[x]) - u[x]) % p for x in range(len(f)) ], agr
 
 def rand_codeword(dom, k, p, rnd):
     n = len(dom)
