@@ -83,7 +83,12 @@ may be said that the interface is the device." (Nobel lecture, Rev. Mod. Phys. 7
 783 (2001); ⊳ wording confirmed in secondary sources, verify page at source before
 print; the dictum is NOT in the 1983 Surface Science 132, 543 paper — checked.)
 
-**Ledger (PRICE).** The symmetry economy: reversible organs on unbroken symmetry,
+**Ledger (PRICE).** ⊳ Register split binding (per the Landauer/Schumacher
+adjudication, commit 69fa847): the fold's two costs live in different registers
+and are never summed — the {±1} sign ambiguity is 1 LOGICAL bit per point
+(geometric log 2), while the lossy projection g_α = f_e + α·f_o drops (k/2)·log p
+FIELD bits per round; "spend half the record" refers to the latter. The symmetry
+economy: reversible organs on unbroken symmetry,
 irreversible on breaking it; per FRI rung spend half the record, buy log p of
 rigidity [THM, promoted; statement pinned]. ⊳ "The ledger charges at every
 interface" carries the mixed-grade footnote or is dropped. Phase-problem line
