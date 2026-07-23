@@ -14,6 +14,14 @@
 \section{Crystalware: information crystals as an engineering discipline}
 \label{sec:crystalware}
 
+% --- SOURCES: lineage (notes/crystalware_catalog.md sec 1-2 + Provenance) ---
+% Galena point-contact: Bose US patent 755,840, filed 1901, granted 1904; PbS centric m-3m --
+%   rectification = Schottky point contact, NOT crystal symmetry (empirically licensed).
+% First transistor: Bardeen-Brattain point-contact on single-crystal Ge, 16 Dec 1947 (Eg 0.67 eV).
+% Silica fiber record 0.1419 dB/km @1560nm (Sumitomo, OFC 2017 Th5D.1); deployed 0.16-0.20 dB/km.
+% Chalcogenide storage = GST-225 (Ge2Sb2Te5) PCM; founding: Ovshinsky, PRL 21, 1450 (1968).
+% Quartz timekeeping: watch fork 32768 Hz = 2^15. Full 28-specimen evidence table:
+%   notes/crystalware_catalog.md (v2, judged); cited once here by design (appendix-grade).
 Information technology has been a crystal practice from its beginning. The
 point-contact rectifier was a galena crystal; the first transistor was grown
 germanium; the present stack realizes each function of a computing machine in a
@@ -36,6 +44,29 @@ theorem, the card's entries are machine-checked
 (Appendix~\ref{app:lean}), and the price of certification is a theorem of this
 paper.
 
+% --- SOURCES: symmetry economy (notes/von_neumann_algebra_map.md sec 2; crystalware_catalog sec 0,2,4;
+%     landauer notes; crystalware_organizing_principle.md sec 1 Ledger) ---
+% [EXACT textbook] finite monoid is a group iff its only idempotent is the identity; a write w
+%   (w.w = w) is a non-identity idempotent. Landauer cost lands exactly on non-identity idempotents;
+%   the group of units dissipates nothing. Landauer, IBM JRD 5, 183 (1961).
+% [MEASURED] experiments/von_neumann_monoid.py: 8-state toy machine, |M|=1116, units=4,
+%   idempotents=125; each idempotent write drops exactly 1.000 bit, unit generators 0.000.
+% Pun guard: von Neumann ALGEBRAS (operator algebras / regular rings) are unrelated to the
+%   von Neumann ARCHITECTURE -- never cite operator-algebra literature here.
+% Nye licensing [judge-corrected form]: NECESSARY condition, never iff; of 21 acentric classes
+%   all but 432 admit piezoelectricity (432 acentric yet tensor-dead, representation mismatch).
+% Storage trichotomy [judge-forced three-disjunct]: broken symmetry | lattice defect |
+%   barrier-held metastable state; DRAM = the exception proving it (no disjunct -> JEDEC 64 ms
+%   refresh; DRAM uses permittivity, the rank-2 tensor allowed in ALL 32 classes).
+% Fold bijection [banked, commit 69fa847 landauer adjudication]: Phi: f -> (f_e,f_o) is the
+%   DIT-FFT butterfly, a dimension-preserving bijection RS_{<k}(mu_n) ~ RS_{<k/2}(mu_{n/2})^2;
+%   it re-indexes losslessly and does NOT compress; the lossy step is the projection
+%   g_a = f_e + a f_o (rank k/2), whose error IS the proximity gap.
+% REGISTER SPLIT (never sum the two): {x,-x} sign ambiguity of x -> x^2 = 1 LOGICAL bit/point
+%   (log 2); the projection drops (k/2) log2 p FIELD bits/round; "record spent" = the latter.
+% Fence: the currency is soundness bits, never joules -- Landauer proper is NOT-APPLICABLE to
+%   the abstract verifier (no substrate, no temperature, no reset; Bennett: non-injective
+%   != physical erasure). See notes/landauer_adjudication.md sec 2.
 \subsection{The symmetry economy}
 \label{sec:symmetry-economy}
 
@@ -76,6 +107,17 @@ for memory, symmetry broken for computation, record spent for conviction ---
 is the accounting principle to which every row of the discipline's catalog
 reduces.
 
+% --- SOURCES: periodicities (notes/periodic_table_meaning_and_lean.md sec 1;
+%     notes/periodic_table_information_crystals.md, judged 8-agent workflow) ---
+% Splitting law: for odd p, n = 2^k: p unramified in Q(zeta_n) (only p | n ramifies);
+%   (p) = P_1...P_g with every residue degree f = ord_n(p), g = phi(n)/f; splits completely
+%   iff p = 1 mod n. CITATION CAVEAT: statement confirmed via Encyclopedia of Mathematics +
+%   PlanetMath; Washington GTM 83 Thm 2.13 number corroborated but NOT read from the book
+%   this session -- verify at source before camera-ready; Neukirch ANT Ch. I sec 10 equivalent.
+% Gal(Q(zeta_n)/Q) ~ (Z/n)^x canonically with Frob_p = (p mod n): Chebotarev for this abelian
+%   tower IS Dirichlet, density 1/phi(n) per class.
+% Fence: "mu_n in F_p^x" is the f=1 column only; off it the crystal lives in F_{p^f} --
+%   which is exactly what f encodes.
 \subsection{Information Crystal Periodicities}
 \label{sec:periodicities}
 
@@ -95,6 +137,18 @@ the point-group data of \S\ref{sec:field-design}, and the dihedral twist at
 $p \equiv -1$ are column-constant, while the prime's size enters only through
 $\log p$. The column trajectories admit a closed form.
 
+% --- SOURCES: fingerprint proposition (notes/periodic_table_information_crystals.md sec 2) ---
+% (Z/2^k)^x ~ Z/2 x Z/2^{k-2} = <-1> x <5> for k >= 3. Verification: 0 mismatches over all odd
+%   p < 10^5, k = 3..20; independently RECOMPUTED by the workflow's fact judge (p < 10^4,
+%   k <= 16, plus trajectory-uniqueness on the 23 (eps,t)-classes), 0 mismatches.
+% The pair is NON-INJECTIVE (168 primes < 10^5 share (1,3)): an exact classifier, not a
+%   Moseley-style atomic number; the total order is p itself (judge-corrected formulation).
+% Lean/Mathlib support (pinned mathlib v4.32.0, commit 81a5d25, names verified at SHA):
+%   padicValNat.pow_two_sub_one / pow_two_sub_pow (NumberTheory/Multiplicity.lean) = the LTE
+%   engine; ZMod.orderOf_five + ZMod.isCyclic_units_two_pow_iff (RingTheory/ZMod/UnitsCyclic).
+%   ABSENT from Mathlib: the product MulEquiv for (Z/2^k)^x and any Dirichlet-DENSITY result.
+%   Nothing compiled in-container (no toolchain); formalization plan in
+%   notes/periodic_table_meaning_and_lean.md sec 4.
 \begin{proposition}[two-adic trajectory]
 \label{prop:fingerprint}
 Let $p$ be odd, $a = v_2(p-1)$, and $t = v_2(p^2-1)$. Then for every
@@ -116,6 +170,25 @@ $v_2\bigl(p^{2^j}-1\bigr) = t + j - 1$, while $v_2(p-1) = a$ at $j=0$. The
 order is the least $2^j$ with $v_2(p^{2^j}-1) \ge k$.
 \end{proof}
 
+% --- SOURCES: extreme classes + deployed conformance (periodic_table_meaning_and_lean.md sec 2;
+%     adelic_atlas_and_vertical_protocol.md sec 1) ---
+% [EXACT elementary] Q_2 contains exactly {+-1} as roots of unity; hosting the level-k domain
+%   = being 2^{-k}-close to a torsion point of Z_2^x. Column space of the infinite chart =
+%   lim (Z/2^k)^x = Z_2^x ~ {+-1} x (1+4 Z_2) ~ Z/2 x Z_2 (5 topological generator; Serre,
+%   Course in Arithmetic Ch. II). Abundance = Haar: density of a column = Haar measure of its
+%   ball; measured P(t >= T) = 2^{3-T}.
+% Deployed two-adicities (recomputed, 0 mismatches; sources: RISC Zero / Plonky2 / Plonky3 /
+%   StarkWare docs): BabyBear 2^31-2^27+1 -> v2(p-1)=27 ("maximal two-adicity of all primes
+%   <= 31 bits"); KoalaBear 2^31-2^24+1 -> 24; Goldilocks 2^64-2^32+1 -> 32; Stark252 -> 192;
+%   BN254/BLS12-381 scalars 28/32 (computed-certain, no verbatim vendor doc). M31 2^31-1 ->
+%   v2(p+1)=31, circle group of order p+1 on x^2+y^2=1 (HLP ePrint 2024/278: "when p+1 is
+%   divisible by a large power of 2 ... as efficient as traditional STARKs and ECFFT"); Stwo.
+% ECFFT (arXiv 2107.08473): fields "with no smooth order root of unity"; ecfft-bn254 README:
+%   "BN254 base field which is not FFT friendly (two-adicity of 1)". Same curve BN254 donates
+%   a noble scalar field AND an interior base field.
+% FENCES: (i) trichotomy is FFT/FRI-scoped -- secp256k1 systems (order 2-adicity 6) use no FFT
+%   at all (Bulletproofs/IPA); (ii) "two-adicity"/"FFT-friendly" is community vocabulary
+%   (ePrint 2022/586) -- the contribution is the classifier + densities + anomaly placement.
 The pair $(p \bmod 4, t)$ is an exact classifier of the tower behaviour but
 not a total order; the natural total order remains $p$ itself, which governs
 the melting thresholds of \S\ref{sec:dense-zone}. The two extreme classes
@@ -135,6 +208,34 @@ high two-adicity is standard design vocabulary --- what the chart contributes
 is the classifier of Proposition~\ref{prop:fingerprint}, the density law, and
 the placement of the anomalies, to which we now turn.
 
+% --- SOURCES: anomalies, both extreme classes ---
+% f=1 SPLIT family {1217, 1249, 2113, 2273, 2657} at n=32, w=4 [MEASURED, census]:
+%   monoprime resultants N = Res(Phi_32, f_D) = 2^a p^2, v_p = 2 = ceil(w/2); per-prime:
+%   1217 -> 2^13 1217^2; 1249 -> 2^5 1249^2 (k7) and 2^13 1249^2 (k8); 2113 -> 2^6 2113^2;
+%   2273 -> 2^5 2273^2; 2657 (k=9, m=10, 14 events). Sources: notes/blockfree_census_B4.md,
+%   notes/pte_bridge_and_pure_products.md sec 2. Independently reproduced to the integer by
+%   experiments/heights_incidence_angleA.py (banked _out.txt).
+% f=2 CIRCLE family {17, 31, 113} [MEASURED this session, judge-reproduced]: doubled valuation
+%   v_q(N) >= f ceil(w/2) = 4 (mechanism: circle_covered_strip_transfer.md sec 2.1 +
+%   incomplete_splitting |Ubar| = 2w); census over F_{q^2} in experiments/
+%   f2_exceptional_check.py + _out.txt; q=17 counts gas-capped/sampled (carry qualifier);
+%   q=31 (4 events) and q=113 (2 events) reproduced exactly by the verification judge
+%   (workflow wf_2a690104-61b); window CLOSED exhaustively by experiments/
+%   f2_ceiling_window_completion.py: all 19 f=2 primes in (260, 1024] zero.
+%   Record: notes/c1_next_moves_results.md sec 2 + dated correction block on
+%   notes/periodic_table_information_crystals.md.
+% CEILING CONVENTION [judge-corrected]: archimedean ceiling at k = |supp f_D| <= 16 is
+%   32^8 = 2^40 (the 16^8 = 2^32 figure in pte_discriminator sec 1 is a pre-existing slip,
+%   empirically falsified by measured |R| ~ 2^34.9); hence f=1 window to ~11.5k, f=2 window
+%   q <= 1024 (q^4 costs twice the height per prime).
+% Not-a-congruence [MEASURED-negative]: pte_discriminator_predictive_tests.md sec 4 -- no
+%   congruence/order condition on p is constant on the family; membership is an existence
+%   statement over configurations. SCALE FENCE: k <= 8 (m = 8) at f=2; k <= 9 at f=1;
+%   nothing asymptotic.
+% C1-noble scoping: notes/c1_next_moves_results.md sec 3 -- conj:SA restricted to the two
+%   extreme classes suffices for all deployed parameters; circle transfer for list size is
+%   theorem-grade (notes/circle_covered_strip_transfer.md: Hamming isometry to
+%   RS[F_{p^2}, D, K], K = 2d+1); residual per-rung base case on the two-arc domain OPEN.
 \emph{Anomalies.} \status{measured} Call a block-free configuration
 \emph{conspiratorial} at $p$ when its cyclotomic resultant
 $N = \mathrm{Res}(\Phi_n, f_D)$, a fixed nonzero rational integer, acquires
@@ -152,6 +253,18 @@ chart's columns. For deployed systems the self-averaging conjecture
 (\cref{conj:SA}) is accordingly needed only on the two extreme classes, and
 this restriction inherits both anomaly families --- one on each side.
 
+% --- SOURCES: selection + the derived index (crystalware_organizing_principle.md sec 1) ---
+% Ashby method: function/constraint/objective/index; Acta Metall. 37(5), 1273-1293 (1989),
+%   Overview No. 80 (the property charts); book 5th ed. 2017. Prior imports into
+%   microelectronics are auxiliary-materials only (Srikar-Spearing J. MEMS 2003 heat sinks/
+%   MEMS structures) -- never the information function. Nikonov-Young (Proc. IEEE 101, 2498
+%   (2013); JXCDC 2015) = descriptive benchmarking, logic circuits, one energy-delay plane.
+% The certification index: per-rung form A_r = (n_r/(4 ceil(w_r/2)))(1 + log2 k_r), log p of
+%   rigidity per decimation step [THM at promoted-note grade:
+%   notes/audit_norm_per_rung_PROMOTED.md sec 1]. FATAL-correction discipline: the statement
+%   is machine-PINNED in Proxigap/NormPerRung.lean via proof_wanted (statement-only, 0 sorry,
+%   NO proof) -- never describe as "kernel-checked"; that term is reserved for the compiled
+%   instance files (KoalaBear/F97/ParameterCard).
 \emph{Selection.} The chart supports a selection procedure in Ashby's sense
 --- function, constraint, objective, index \cite{Ashby1989} --- with one
 caveat stated plainly: for storage, timing, and transmission the
@@ -161,6 +274,28 @@ rigidity gained per unit of record erased, \S\ref{sec:symmetry-economy} ---
 is derived. It is, to our knowledge, the only selection index in any
 materials discipline whose value is fixed by a theorem.
 
+% --- SOURCES: optical modes + fence (crystalware_small_section_design.md sec 4;
+%     storyline_three_movements.md Movement II sec 6) ---
+% Three modes: diffraction = far-field Fourier transform of the scattering density
+%   [textbook crystallography]; lens = exact amplitude FT [Goodman, Fourier Optics];
+%   programmable MZI mesh = general linear map in one pass (Shen et al., Nat. Photonics 11,
+%   441 (2017)).
+% The phase-problem fence MUST travel with the homodyne caveat: homodyne recovers phase only
+%   within error bars -- a measurement, never a certificate.
+% Lineage guard: never drift toward the RETRACTED "only mathematics certifies"
+%   (notes/CORRECTION_only_math_certifies.md, 2026-07-22: the claim was a pun on 2^k-fold
+%   symmetry -- spatial >6-fold restriction vs algebraic root-of-unity order -- and is kept
+%   as analogy only). The surviving corpus fence: "analog != exact; optics can demo/archive/
+%   randomize, never certify" (storyline Movement II sec 6).
+% Crystalline artifact (rust/crystalline/src/air.rs; notes/compute_certify_step2_air.md):
+%   reset-accumulator DEEP-ALI AIR; trace on temporal lattice H = mu_L; transition
+%   T(x) = S(gx) - S(x) - A(x)B(x); DEEP/OOD point z outside mu_n, Schwartz-Zippel ~2L/p;
+%   DEEP quotients batched into one FRI (DEEP = BGKS 2019). Direct matmul C = AB in ONE trace
+%   L = m^3 via periodic accumulator reset (reset rows = subgroup mu_nout, outputs on coset
+%   g^{d-1} mu_nout) -- no Freivalds step, no intermediate-binding gap. 27 tests green incl.
+%   tamper rejections (wrong claim / column / Merkle path / OOD eval / product entry /
+%   operand). BLOWUP=4, FINAL_LEN=2; protocol structure production-grade, parameters
+%   reference-grade.
 \subsection{The two-crystal architecture}
 \label{sec:two-crystal}
 
@@ -195,6 +330,24 @@ on the covered range of \S\ref{sec:dense-zone} and, in the open window, on
 architecture --- the certifying one --- is implemented and tested; the
 architecture as a whole is a design.
 
+% --- SOURCES: property cards + novelty scope (Proxigap/Instances/KoalaBear.lean;
+%     crystalware_organizing_principle.md sec 1-2) ---
+% KoalaBear card, q = 2^31 - 2^24 + 1 = 2130706433, PROVED in-file: L.card = 128; all
+%   elements 128th roots of unity (filter-count form -- Finset.decidableBAll at this modulus
+%   costs ~5 GB native, hence the workaround); q prime (Fact, native_decide); the fold map
+%   x -> x^2 exactly 2-to-1 onto G with G.card = 64; exceeds_challenge_budget
+%   q^6 < 2^128 C(128,64) (via 4^n < n centralBinom, pure kernel); johnson_lt_delta
+%   1 - sqrt(63/128) ~ 0.298 < 1/2 (pure kernel). JUDGE CAVEAT: orderOf omega = 128 is
+%   asserted in a DOCSTRING only, not proved -- say "the 128-element group of 128th roots".
+% Trust bases per entry: norm_num/decide = pure kernel; native_decide = kernel + ofReduceBool
+%   compiler trust. Fingerprint cards for BabyBear/Goldilocks/M31 are DESIGN TARGETS,
+%   uncompiled (no toolchain in the drafting container).
+% Novelty comparanda (search-negative, scope-stamped): Gebru et al., "Datasheets for
+%   Datasets" (arXiv:1803.09010) = prose; Materials Project / MGI = DFT with error bars;
+%   topological quantum chemistry = computed diagnosis (2017 formalism arXiv:1703.02050;
+%   2019 screening Nature 566, 480: 26,938 -> 7,385; 2022 Science update: 96,196 -- keep
+%   each number with its own paper). Scope stamp verbatim: web + journals searched; patents
+%   and non-English literature NOT searched -- "we found no antecedent", never "none exists".
 Each crystal in the discipline carries a property card, and here the
 arithmetic side departs from all materials practice we are aware of. The
 cards of physical crystals record measured quantities; the cards of
