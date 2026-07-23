@@ -244,3 +244,46 @@ rigidity are **genuinely Lean-proved (0 sorry)**. But **T1 (norm-per-rung) itsel
 3. The physical/magnetic/holographic framing is NOT among the above — it is the paper's language
    (Hamiltonian, spectral gap, RG) plus a fenced analogy appendix; the contribution is the
    arithmetic soundness math in this ledger.
+
+## 9. Positioning vs concurrent work + deployment status (added 2026-07-23)
+
+**The positioning that survives prior-art (the honest headline).** The paper must NOT claim
+"first past-Johnson MCA" — concurrent work **Jo, ePrint 2026/1432** owns that
+(`concurrent_jo_1432_readthrough.md`, `[VERIFIED-ABSTRACT]`; PDF Cloudflare-blocked). Jo proves, for
+RS on **arbitrary** evaluation sets, an unconditional MCA bound at Johnson + a *fixed* `h` steps
+(`ε_mca = O_{r,h}(K⁶/q)`) — but only **`O(1/n)` past Johnson** in relative radius. The precise,
+defensible framing this forces is stronger, not weaker:
+
+> **Our contribution is the *arithmetic surplus*.** A general (non-arithmetic) method stalls a hair
+> past Johnson (`O(1/n)`, Jo). The smooth-`μ_n` **arithmetic** (T1 norm rigidity, T3 the `f=ord_n(p)`
+> delineation) buys a **constant-width** strip with worst-case *list-size equality* `Λ_max = Λ₀` —
+> exactly the gap between the general-method boundary and what the domain's structure delivers. Jo
+> marks the boundary; we are the surplus above it. `[DERIV, positioning; VERIFIED-ABSTRACT for Jo]`
+
+**Novelty (paper-readiness sweep, `paper_readiness_verification.md`):** core claim = **PARTIAL-OVERLAP**.
+Ours-and-unmatched: worst-case `Λ_max=Λ₀` across a *constant-width* strip (T1); the norm-rigidity
+mechanism; the `f=ord_n(p)` delineation (T3). Not ours: the open problem itself, and
+first-past-Johnson-MCA (concurrent Jo). The three "exact bridges" (Kyber incomplete-NTT=`f=2`,
+RS/MDS=AME perfect tensors, Circle-STARK=`f=2` twist) are `[VERIFIED src]` prior-art restatements —
+framing, not contribution; sole novel bridge-item = the circle-vs-Kyber degenerate-Frobenius
+contrast `[COMPUTED]`.
+
+**A fresh C1 lead from Jo (for the open gate, §6).** Jo's theorem quantifies over *every* affine line
+— **including the high-degree fold line** T4's descent isolated — so it proves, unconditionally *at
+the boundary* (`h` fixed), exactly the object C1 conjectures *across the strip*. This (a) confirms the
+object is **not intrinsically un-provable**, and (b) reframes C1 as **"widen a Johnson+`O(1/n)` bound
+to constant width"** = push Jo's fixed `h` to `h=Θ(n)`, controlling the `h`-scaling of the `O(K⁶)`
+bad-parameter-locus degree. Top borrow candidate: **Jo's per-line bad-parameter degree count ×
+our `μ_n` norm-rigidity**. `[HEURISTIC — gated on obtaining the Jo PDF to read the engine]`
+
+**Deployment status (this session, all judged).** The unconditional T1/T4 results, priced against
+real deployed FRI (`fri_deployment_benchmark.md`, `ethstark_absolute_bits.md`): the covered strip is a
+*proved third radius* between Johnson (proved, ½ bits/query) and capacity (conjectured-and-disproved-
+at-boundary, full bits) — worth ~30% fewer queries in ethSTARK's own units (104→74 @ 100 bits),
+**conditional on C1 for the deployment-relevant fold line** (soundness conversion), unconditional for
+the low-degree sector. Empty at 31-bit long domains (field-gating `γ*<γ_J`, independent of C1);
+revived at short DAS codewords; Stwo/Circle-M31 gets a Goldilocks-equivalent deployed list-size budget
+(transport `[THM-grade]`, twin-coset count `[THM]`, rigidity upper bound strongly-evidenced-with-open-
+base-case). Protocol-level: FRI's multi-round structure does **not** rescue the fold sector
+(`multiround_union_soundness_audit.md`, `[VERIFIED src]` BCIKS union) — the conditionality is a
+proof-gap, not a vulnerability (`N̄=O(n)` measured, no known attack, `n≤64` scale caveat).
