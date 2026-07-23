@@ -1,0 +1,2097 @@
+{
+  "meta": {
+    "have_zstd": true,
+    "have_brotli": true,
+    "note": "sizes in bits; general coders run on both packed bitmap and varint-delta index stream; sparse-set coders and range coder round-trip verified."
+  },
+  "results": [
+    {
+      "field": "Goldilocks",
+      "log_n": 10,
+      "n": 1024,
+      "w": 8,
+      "weight": 8,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 64.66124662613228,
+        "sparse_valued_opt": 568.0,
+        "raw_bitmap": 1024
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 1032,
+          "encode_ms": 0.008393000000000001,
+          "decode_ms": 0.065527,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 240,
+          "encode_ms": 0.007592999963890179,
+          "decode_ms": 0.0006699999630654929,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 152,
+          "encode_ms": 0.004795000108970271,
+          "decode_ms": 0.0004859999762629741,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 456,
+          "encode_ms": 0.027904000035050558,
+          "decode_ms": 0.0042709999661383335,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 440,
+          "encode_ms": 0.02381000001605571,
+          "decode_ms": 0.0029329999051697087,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 736,
+          "encode_ms": 1307.180614999993,
+          "decode_ms": 0.016612999957033026,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 544,
+          "encode_ms": 66.8462170000339,
+          "decode_ms": 0.013057000046501344,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 344,
+          "encode_ms": 0.0730790000034176,
+          "decode_ms": 0.0036089999184696353,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 160,
+          "encode_ms": 0.0011649999578366987,
+          "decode_ms": 0.000371999931303435,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 224,
+          "encode_ms": 0.6731340000669661,
+          "decode_ms": 0.005291999968903838,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 120,
+          "encode_ms": 0.39706499990188604,
+          "decode_ms": 0.0007670000741200056,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 66,
+          "param_k": 6,
+          "encode_ms": 0.006574000053660711,
+          "decode_ms": 0.014670000041405729,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 70,
+          "low_bits": 7,
+          "encode_ms": 0.00712300004579447,
+          "decode_ms": 0.016019000099731784,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 96,
+          "encode_ms": 0.19694900004196825,
+          "decode_ms": 0.24993800002448552,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 10,
+      "n": 1024,
+      "w": 8,
+      "weight": 8,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 64.66124662613228,
+        "sparse_valued_opt": 303.255128,
+        "raw_bitmap": 1024
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 504,
+          "encode_ms": 0.006652,
+          "decode_ms": 0.05299,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 240,
+          "encode_ms": 0.0072420000378770055,
+          "decode_ms": 0.0006839999286967213,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 152,
+          "encode_ms": 0.0047859999767752015,
+          "decode_ms": 0.0005470000132845598,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 456,
+          "encode_ms": 0.023712000029263436,
+          "decode_ms": 0.003452999976616411,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 440,
+          "encode_ms": 0.02162399994176667,
+          "decode_ms": 0.0030909999395589693,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 736,
+          "encode_ms": 79.55932100003338,
+          "decode_ms": 0.014806000081080128,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 544,
+          "encode_ms": 65.88392600008319,
+          "decode_ms": 0.013013000057071622,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 344,
+          "encode_ms": 0.037414000075841614,
+          "decode_ms": 0.0005470000132845598,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 160,
+          "encode_ms": 0.0010739998970166198,
+          "decode_ms": 0.00037300003441487206,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 224,
+          "encode_ms": 0.529758999959995,
+          "decode_ms": 0.002115000029334624,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 120,
+          "encode_ms": 0.38752800003294396,
+          "decode_ms": 0.0007669999604331679,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 66,
+          "param_k": 6,
+          "encode_ms": 0.006385000006048358,
+          "decode_ms": 0.014415999999073392,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 70,
+          "low_bits": 7,
+          "encode_ms": 0.007049000032566255,
+          "decode_ms": 0.014774999954170198,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 96,
+          "encode_ms": 0.19729500002085842,
+          "decode_ms": 0.2663679999841406,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "Goldilocks",
+      "log_n": 12,
+      "n": 4096,
+      "w": 16,
+      "weight": 16,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 147.70753965821086,
+        "sparse_valued_opt": 1152.0,
+        "raw_bitmap": 4096
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 2056,
+          "encode_ms": 0.038545,
+          "decode_ms": 0.477164,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 400,
+          "encode_ms": 0.023118999934013118,
+          "decode_ms": 0.0011610000001383014,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 280,
+          "encode_ms": 0.0056699999504417065,
+          "decode_ms": 0.0005949999604126788,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 712,
+          "encode_ms": 0.0302030000511877,
+          "decode_ms": 0.0055149999980130815,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 624,
+          "encode_ms": 0.07903999994596234,
+          "decode_ms": 0.0037700000348195317,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 896,
+          "encode_ms": 72.51451700005873,
+          "decode_ms": 0.015574000030937896,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 672,
+          "encode_ms": 68.50734900001498,
+          "decode_ms": 0.013341999988369935,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 488,
+          "encode_ms": 0.26919599997654586,
+          "decode_ms": 0.0008150000212481245,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 280,
+          "encode_ms": 0.0018659999341252842,
+          "decode_ms": 0.00036500000533123966,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 480,
+          "encode_ms": 1.5689299999621653,
+          "decode_ms": 0.0029789999871354667,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 240,
+          "encode_ms": 0.5633440000565315,
+          "decode_ms": 0.0007870000899856677,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 151,
+          "param_k": 7,
+          "encode_ms": 0.022040999965611263,
+          "decode_ms": 0.031506000027548,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 159,
+          "low_bits": 8,
+          "encode_ms": 0.01382599998578371,
+          "decode_ms": 0.032215000032920216,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 176,
+          "encode_ms": 0.8276559999558231,
+          "decode_ms": 0.9619859999929758,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 12,
+      "n": 4096,
+      "w": 16,
+      "weight": 16,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 147.70753965821086,
+        "sparse_valued_opt": 622.510256,
+        "raw_bitmap": 4096
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 1000,
+          "encode_ms": 0.024824000000000002,
+          "decode_ms": 0.37885599999999997,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 400,
+          "encode_ms": 0.02513399999770627,
+          "decode_ms": 0.0011189999895577785,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 280,
+          "encode_ms": 0.005545000021811575,
+          "decode_ms": 0.000577000037083053,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 712,
+          "encode_ms": 0.033561000009285635,
+          "decode_ms": 0.005534999900191906,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 624,
+          "encode_ms": 0.024341999960597605,
+          "decode_ms": 0.003714999934345542,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 896,
+          "encode_ms": 70.54103999996642,
+          "decode_ms": 0.015640000015082478,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 672,
+          "encode_ms": 67.94757699992715,
+          "decode_ms": 0.015720999954282888,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 488,
+          "encode_ms": 0.2741270000115037,
+          "decode_ms": 0.0008250000291809556,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 280,
+          "encode_ms": 0.001720000000204891,
+          "decode_ms": 0.00038199993923626607,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 480,
+          "encode_ms": 1.838414999951965,
+          "decode_ms": 0.00306699996599491,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 240,
+          "encode_ms": 0.601578999976482,
+          "decode_ms": 0.0007639999921593699,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 151,
+          "param_k": 7,
+          "encode_ms": 0.012545000004138274,
+          "decode_ms": 0.031556999942949915,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 159,
+          "low_bits": 8,
+          "encode_ms": 0.013675999980478082,
+          "decode_ms": 0.03340600005685701,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 176,
+          "encode_ms": 0.8294279999745413,
+          "decode_ms": 0.9932300000627947,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "Goldilocks",
+      "log_n": 14,
+      "n": 16384,
+      "w": 32,
+      "weight": 32,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 330.2930329923433,
+        "sparse_valued_opt": 2336.0,
+        "raw_bitmap": 16384
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 4104,
+          "encode_ms": 0.181658,
+          "decode_ms": 3.348735,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 736,
+          "encode_ms": 0.18373499995050224,
+          "decode_ms": 0.0033499999290143023,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 520,
+          "encode_ms": 0.0067199999875811045,
+          "decode_ms": 0.0004920000264974078,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 1016,
+          "encode_ms": 0.05299399992964027,
+          "decode_ms": 0.011051999990741024,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 880,
+          "encode_ms": 0.039294999965022726,
+          "decode_ms": 0.007475999950656842,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 1184,
+          "encode_ms": 74.55099999992854,
+          "decode_ms": 0.018085999954564613,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 896,
+          "encode_ms": 69.22362200009502,
+          "decode_ms": 0.012865000030615192,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 768,
+          "encode_ms": 2.912992000005943,
+          "decode_ms": 0.0025100000584643567,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 504,
+          "encode_ms": 0.011570999959076289,
+          "decode_ms": 0.00038999996831989847,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 776,
+          "encode_ms": 8.78809400001046,
+          "decode_ms": 0.005530000066755747,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 464,
+          "encode_ms": 0.7012720000147965,
+          "decode_ms": 0.0007499999128413037,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 336,
+          "param_k": 8,
+          "encode_ms": 0.024997000082294107,
+          "decode_ms": 0.0739979999480056,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 351,
+          "low_bits": 9,
+          "encode_ms": 0.035306999961903784,
+          "decode_ms": 0.07327699995585135,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 360,
+          "encode_ms": 3.048851000016839,
+          "decode_ms": 3.908030000047802,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 14,
+      "n": 16384,
+      "w": 32,
+      "weight": 32,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 330.2930329923433,
+        "sparse_valued_opt": 1277.020512,
+        "raw_bitmap": 16384
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 1992,
+          "encode_ms": 0.12169799999999999,
+          "decode_ms": 3.012383,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 736,
+          "encode_ms": 0.16963200005193357,
+          "decode_ms": 0.0024050000320130493,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 520,
+          "encode_ms": 0.0067749999743682565,
+          "decode_ms": 0.0004830000079891761,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 1016,
+          "encode_ms": 0.04706200002146943,
+          "decode_ms": 0.011099000062131381,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 880,
+          "encode_ms": 0.031145999969339755,
+          "decode_ms": 0.007959000072332856,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 1184,
+          "encode_ms": 95.60198099995887,
+          "decode_ms": 0.01782999993338308,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 896,
+          "encode_ms": 69.95033600003353,
+          "decode_ms": 0.01816700000745186,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 768,
+          "encode_ms": 2.9976440000609728,
+          "decode_ms": 0.0024639999764985987,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 504,
+          "encode_ms": 0.012018999996143975,
+          "decode_ms": 0.0003930000502805342,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 776,
+          "encode_ms": 7.800805999977456,
+          "decode_ms": 0.00743199996122712,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 464,
+          "encode_ms": 0.662811000097463,
+          "decode_ms": 0.0007670000741200056,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 336,
+          "param_k": 8,
+          "encode_ms": 0.02487900007963617,
+          "decode_ms": 0.07457000003796566,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 351,
+          "low_bits": 9,
+          "encode_ms": 0.031007000075078395,
+          "decode_ms": 0.07541499996932544,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 360,
+          "encode_ms": 3.35813699996379,
+          "decode_ms": 3.7811720000036075,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "Goldilocks",
+      "log_n": 16,
+      "n": 65536,
+      "w": 64,
+      "weight": 64,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 727.9604619385896,
+        "sparse_valued_opt": 4736.0,
+        "raw_bitmap": 65536
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 8200,
+          "encode_ms": 0.8341609999999999,
+          "decode_ms": 25.559169999999998,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 1456,
+          "encode_ms": 1.0564240000121572,
+          "decode_ms": 0.008667000088280474,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 1056,
+          "encode_ms": 0.010765999945760996,
+          "decode_ms": 0.0005330000476533314,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 1624,
+          "encode_ms": 0.11111599997093435,
+          "decode_ms": 0.029353999934755848,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 1520,
+          "encode_ms": 0.05288699992433976,
+          "decode_ms": 0.00944900000376947,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 1920,
+          "encode_ms": 82.7312300000358,
+          "decode_ms": 0.031147000072451192,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 1472,
+          "encode_ms": 68.57571700004428,
+          "decode_ms": 0.012988999969820725,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 1480,
+          "encode_ms": 6.6777360000287445,
+          "decode_ms": 0.00313300006382633,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 1040,
+          "encode_ms": 0.014964000001782551,
+          "decode_ms": 0.000365999994755839,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 1344,
+          "encode_ms": 21.091166000019257,
+          "decode_ms": 0.010939000048892922,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 1000,
+          "encode_ms": 0.7222619999538438,
+          "decode_ms": 0.0007830000186004327,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 737,
+          "param_k": 9,
+          "encode_ms": 0.05820799992761749,
+          "decode_ms": 0.15699499999755062,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 767,
+          "low_bits": 10,
+          "encode_ms": 0.062239000044428394,
+          "decode_ms": 0.16722899999876972,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 760,
+          "encode_ms": 12.591244999953233,
+          "decode_ms": 15.270720999978948,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 16,
+      "n": 65536,
+      "w": 64,
+      "weight": 64,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 727.9604619385896,
+        "sparse_valued_opt": 2618.041024,
+        "raw_bitmap": 65536
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 3976,
+          "encode_ms": 0.629155,
+          "decode_ms": 24.416422999999998,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 1456,
+          "encode_ms": 0.762924000014209,
+          "decode_ms": 0.008619000027465518,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 1056,
+          "encode_ms": 0.009804000001167879,
+          "decode_ms": 0.0005450000344353612,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 1624,
+          "encode_ms": 0.11333800000556948,
+          "decode_ms": 0.029320000066945795,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 1520,
+          "encode_ms": 0.04708300002675969,
+          "decode_ms": 0.010219000046163274,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 1920,
+          "encode_ms": 82.41399799999272,
+          "decode_ms": 0.024656000050526927,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 1472,
+          "encode_ms": 68.19205499994041,
+          "decode_ms": 0.01350600007299363,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 1480,
+          "encode_ms": 6.770082000002731,
+          "decode_ms": 0.003076999973927741,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 1040,
+          "encode_ms": 0.014928000041436462,
+          "decode_ms": 0.00036400001590664033,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 1344,
+          "encode_ms": 20.824108999931923,
+          "decode_ms": 0.010204999966845207,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 1000,
+          "encode_ms": 0.665363000052821,
+          "decode_ms": 0.0007419999974445091,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 737,
+          "param_k": 9,
+          "encode_ms": 0.059037000028183684,
+          "decode_ms": 0.1631819999374784,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 767,
+          "low_bits": 10,
+          "encode_ms": 0.06292000000485132,
+          "decode_ms": 0.16354299998511124,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 760,
+          "encode_ms": 12.801861000070858,
+          "decode_ms": 15.491127000018423,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "Goldilocks",
+      "log_n": 20,
+      "n": 1048576,
+      "w": 64,
+      "weight": 64,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 984.0020822643396,
+        "sparse_valued_opt": 4992.0,
+        "raw_bitmap": 1048576
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 8200,
+          "encode_ms": 2.218693,
+          "decode_ms": 395.750322,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 2776,
+          "encode_ms": 1.8970239999589467,
+          "decode_ms": 0.21953700002086407,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 1304,
+          "encode_ms": 0.011985999890384846,
+          "decode_ms": 0.0005480000027091592,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 2168,
+          "encode_ms": 1.0796679999884873,
+          "decode_ms": 0.35369199997603573,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 1792,
+          "encode_ms": 0.06393599994680699,
+          "decode_ms": 0.010652000014488294,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 3136,
+          "encode_ms": 116.5240159999712,
+          "decode_ms": 0.14093599997977435,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 1696,
+          "encode_ms": 70.58860799998001,
+          "decode_ms": 0.014256999975259532,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 2728,
+          "encode_ms": 3.1016469999940455,
+          "decode_ms": 0.007599000014124613,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 1288,
+          "encode_ms": 0.018433000036566227,
+          "decode_ms": 0.00036999995245423634,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 2552,
+          "encode_ms": 24.96252599996751,
+          "decode_ms": 0.08262999995167775,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 1248,
+          "encode_ms": 1.0826159999623997,
+          "decode_ms": 0.0007670000741200056,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 993,
+          "param_k": 13,
+          "encode_ms": 0.06847600002402032,
+          "decode_ms": 0.22824699999546283,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 1023,
+          "low_bits": 14,
+          "encode_ms": 0.07303999996111088,
+          "decode_ms": 0.22330299998429837,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 1216,
+          "encode_ms": 238.43135799995707,
+          "decode_ms": 247.33328100001017,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 20,
+      "n": 1048576,
+      "w": 64,
+      "weight": 64,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 984.0020822643396,
+        "sparse_valued_opt": 2874.041024,
+        "raw_bitmap": 1048576
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 3976,
+          "encode_ms": 1.96156,
+          "decode_ms": 383.300122,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 2776,
+          "encode_ms": 1.867640999989817,
+          "decode_ms": 0.21285799994075205,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 1304,
+          "encode_ms": 0.011628000038399477,
+          "decode_ms": 0.0005460000238599605,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 2168,
+          "encode_ms": 1.074668000001111,
+          "decode_ms": 0.3616280000642291,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 1792,
+          "encode_ms": 0.0463869999975941,
+          "decode_ms": 0.010277999990648823,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 3136,
+          "encode_ms": 123.72550000009142,
+          "decode_ms": 0.14929900009974517,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 1696,
+          "encode_ms": 69.09144000007927,
+          "decode_ms": 0.01327899997249915,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 2728,
+          "encode_ms": 3.031346000057056,
+          "decode_ms": 0.007583000069644186,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 1288,
+          "encode_ms": 0.028421000024536625,
+          "decode_ms": 0.00046599996039731195,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 2552,
+          "encode_ms": 26.494315000036295,
+          "decode_ms": 0.0731129999849145,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 1248,
+          "encode_ms": 1.1425200000303448,
+          "decode_ms": 0.000740999894333072,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 993,
+          "param_k": 13,
+          "encode_ms": 0.06502200005797931,
+          "decode_ms": 0.2232320000530308,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 1023,
+          "low_bits": 14,
+          "encode_ms": 0.07148299994241825,
+          "decode_ms": 0.21665600002052088,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 1216,
+          "encode_ms": 218.26085499992587,
+          "decode_ms": 240.989098,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "Goldilocks",
+      "log_n": 20,
+      "n": 1048576,
+      "w": 128,
+      "weight": 128,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 1843.8270944649423,
+        "sparse_valued_opt": 9856.0,
+        "raw_bitmap": 1048576
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 16392,
+          "encode_ms": 5.068291,
+          "decode_ms": 792.527058,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 4008,
+          "encode_ms": 2.1504410000261487,
+          "decode_ms": 0.1932090000309472,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 2280,
+          "encode_ms": 0.02172300003167038,
+          "decode_ms": 0.0005910000027142814,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 3480,
+          "encode_ms": 1.0937099999637212,
+          "decode_ms": 0.3729519999069453,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 3384,
+          "encode_ms": 0.15957799996613176,
+          "decode_ms": 0.02213699997355434,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 4416,
+          "encode_ms": 117.28100000004815,
+          "decode_ms": 0.1354369999262417,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 2688,
+          "encode_ms": 68.6590720000595,
+          "decode_ms": 0.021991000039633946,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 4664,
+          "encode_ms": 7.937587000014901,
+          "decode_ms": 0.009826999985307339,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 2272,
+          "encode_ms": 0.024512999971193494,
+          "decode_ms": 0.00037000006614107406,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 3904,
+          "encode_ms": 44.970874999989974,
+          "decode_ms": 0.06714799997098453,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 2216,
+          "encode_ms": 1.2112470000147368,
+          "decode_ms": 0.005330000021785963,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 1864,
+          "param_k": 12,
+          "encode_ms": 0.1255909999144933,
+          "decode_ms": 0.4197890000341431,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 1919,
+          "low_bits": 13,
+          "encode_ms": 0.13972700003250793,
+          "decode_ms": 0.4289469999321227,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 1984,
+          "encode_ms": 194.20230499997615,
+          "decode_ms": 254.13986099999875,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 20,
+      "n": 1048576,
+      "w": 128,
+      "weight": 128,
+      "workload": "random_sparse",
+      "condensate_index": 0,
+      "baselines_bits": {
+        "log2_choose_n_weight": 1843.8270944649423,
+        "sparse_valued_opt": 5620.082048,
+        "raw_bitmap": 1048576
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 7944,
+          "encode_ms": 3.956815,
+          "decode_ms": 775.735558,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 4008,
+          "encode_ms": 2.2140930000205117,
+          "decode_ms": 0.19996600008198584,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 2280,
+          "encode_ms": 0.02324100000805629,
+          "decode_ms": 0.0006370000846800394,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 3480,
+          "encode_ms": 1.078495000001567,
+          "decode_ms": 0.38255900005879084,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 3384,
+          "encode_ms": 0.1688390000254003,
+          "decode_ms": 0.02429900007427932,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 4416,
+          "encode_ms": 117.66358800002763,
+          "decode_ms": 0.22686700003760052,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 2688,
+          "encode_ms": 73.25988700006292,
+          "decode_ms": 0.013169999988349446,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 4664,
+          "encode_ms": 7.5005980000923955,
+          "decode_ms": 0.010470999995959573,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 2272,
+          "encode_ms": 0.02612399998724868,
+          "decode_ms": 0.00037300003441487206,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 3904,
+          "encode_ms": 44.229417999986254,
+          "decode_ms": 0.06913200002145459,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 2216,
+          "encode_ms": 1.2479540000640554,
+          "decode_ms": 0.005321999992702331,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 1864,
+          "param_k": 12,
+          "encode_ms": 0.12673599997015117,
+          "decode_ms": 0.4299920000221391,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 1919,
+          "low_bits": 13,
+          "encode_ms": 0.13949599997431505,
+          "decode_ms": 0.42327099993144657,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 1984,
+          "encode_ms": 191.61384099993484,
+          "decode_ms": 242.87592800010316,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "Goldilocks",
+      "log_n": 16,
+      "n": 65536,
+      "w": 64,
+      "weight": 16394,
+      "workload": "structured_2full+10gas",
+      "condensate_index": 9,
+      "baselines_bits": {
+        "log2_choose_n_weight": 53175.648389387374,
+        "sparse_valued_opt": 1081989.5686477306,
+        "raw_bitmap": 65536
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 8200,
+          "encode_ms": 0.231623,
+          "decode_ms": 4.567899000000001,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 520,
+          "encode_ms": 0.15616199993928603,
+          "decode_ms": 0.012603000072886061,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 584,
+          "encode_ms": 0.15421900002365874,
+          "decode_ms": 0.018935999946734228,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 720,
+          "encode_ms": 0.06338000002870103,
+          "decode_ms": 0.02526999992369383,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 640,
+          "encode_ms": 3.4207340000875774,
+          "decode_ms": 0.1123570000345353,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 1056,
+          "encode_ms": 74.24946999992699,
+          "decode_ms": 0.024396000071646995,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 1344,
+          "encode_ms": 70.2216759999601,
+          "decode_ms": 0.036898000075780146,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 528,
+          "encode_ms": 0.07759300001453084,
+          "decode_ms": 0.001575000055709097,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 680,
+          "encode_ms": 0.1607420000482307,
+          "decode_ms": 0.0021039999182903557,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 448,
+          "encode_ms": 4.553494999981922,
+          "decode_ms": 0.007483999979740474,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 512,
+          "encode_ms": 2.017775000012989,
+          "decode_ms": 0.008270000080301543,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 57352,
+          "param_k": 1,
+          "encode_ms": 11.947110000050998,
+          "decode_ms": 17.947985999967386,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 65553,
+          "low_bits": 1,
+          "encode_ms": 15.943574999937482,
+          "decode_ms": 18.83880099990165,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 53216,
+          "encode_ms": 16.799476999949547,
+          "decode_ms": 21.7881490000309,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 16,
+      "n": 65536,
+      "w": 64,
+      "weight": 16394,
+      "workload": "structured_2full+10gas",
+      "condensate_index": 9,
+      "baselines_bits": {
+        "log2_choose_n_weight": 53175.648389387374,
+        "sparse_valued_opt": 539461.1397017308,
+        "raw_bitmap": 65536
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 3976,
+          "encode_ms": 0.179965,
+          "decode_ms": 3.499783,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 520,
+          "encode_ms": 0.15997400009837293,
+          "decode_ms": 0.013523000006898656,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 584,
+          "encode_ms": 0.14447500007008784,
+          "decode_ms": 0.01959200005785533,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 720,
+          "encode_ms": 0.0739900000326088,
+          "decode_ms": 0.028713999995488848,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 640,
+          "encode_ms": 3.508222999926147,
+          "decode_ms": 0.1084929999706219,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 1056,
+          "encode_ms": 91.65581199999906,
+          "decode_ms": 0.029583000014099525,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 1344,
+          "encode_ms": 83.99420199998531,
+          "decode_ms": 0.047878000032142154,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 528,
+          "encode_ms": 0.10247199998048018,
+          "decode_ms": 0.0018099999579135329,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 680,
+          "encode_ms": 0.22374499997113162,
+          "decode_ms": 0.0023110000029191724,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 448,
+          "encode_ms": 6.005231000017375,
+          "decode_ms": 0.010384999995949329,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 512,
+          "encode_ms": 2.6227419999713675,
+          "decode_ms": 0.008030000003600435,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 57352,
+          "param_k": 1,
+          "encode_ms": 14.084786000012173,
+          "decode_ms": 17.987669000035567,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 65553,
+          "low_bits": 1,
+          "encode_ms": 19.491559000016423,
+          "decode_ms": 20.629088999953638,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 53216,
+          "encode_ms": 16.49400600001627,
+          "decode_ms": 20.451042999980018,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "Goldilocks",
+      "log_n": 16,
+      "n": 65536,
+      "w": 64,
+      "weight": 32788,
+      "workload": "structured_4full+20gas",
+      "condensate_index": 15,
+      "baselines_bits": {
+        "log2_choose_n_weight": 65527.65663567589,
+        "sparse_valued_opt": 2131191.1372954613,
+        "raw_bitmap": 65536
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 8200,
+          "encode_ms": 0.40499799999999997,
+          "decode_ms": 8.793959000000001,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 672,
+          "encode_ms": 0.21013100001709972,
+          "decode_ms": 0.011154999924656295,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 928,
+          "encode_ms": 0.23116600004868815,
+          "decode_ms": 0.027671999987433082,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 896,
+          "encode_ms": 0.07108800002697535,
+          "decode_ms": 0.025820000018939027,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 840,
+          "encode_ms": 6.951547999960894,
+          "decode_ms": 0.20377199996346462,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 1248,
+          "encode_ms": 77.3056960000531,
+          "decode_ms": 0.02367599995523051,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 1696,
+          "encode_ms": 95.7907739999655,
+          "decode_ms": 0.06028600000718143,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 848,
+          "encode_ms": 1.6486069999928077,
+          "decode_ms": 0.0013389999367063865,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 1000,
+          "encode_ms": 0.3602269999873897,
+          "decode_ms": 0.0026309999157092534,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 688,
+          "encode_ms": 9.239939999929447,
+          "decode_ms": 0.00797899997451168,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 808,
+          "encode_ms": 5.287846999976864,
+          "decode_ms": 0.01819299995986512,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 65532,
+          "param_k": 0,
+          "encode_ms": 12.22543599999426,
+          "decode_ms": 19.56919500003096,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 98319,
+          "low_bits": 0,
+          "encode_ms": 28.7565269999277,
+          "decode_ms": 29.90279100004045,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 65568,
+          "encode_ms": 23.98138800003835,
+          "decode_ms": 24.60722800003623,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 16,
+      "n": 65536,
+      "w": 64,
+      "weight": 32788,
+      "workload": "structured_4full+20gas",
+      "condensate_index": 15,
+      "baselines_bits": {
+        "log2_choose_n_weight": 65527.65663567589,
+        "sparse_valued_opt": 1046134.2794034615,
+        "raw_bitmap": 65536
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 3976,
+          "encode_ms": 0.319547,
+          "decode_ms": 7.947851,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 672,
+          "encode_ms": 0.22573699993699847,
+          "decode_ms": 0.011000000085914508,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 928,
+          "encode_ms": 0.22087299998929666,
+          "decode_ms": 0.026931999968837772,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 896,
+          "encode_ms": 0.06290300007094629,
+          "decode_ms": 0.02670499998203013,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 840,
+          "encode_ms": 7.128555999997843,
+          "decode_ms": 0.22930400007226126,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 1248,
+          "encode_ms": 241.7434729999286,
+          "decode_ms": 0.03243799994834262,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 1696,
+          "encode_ms": 116.76069099996766,
+          "decode_ms": 0.06845799998700386,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 848,
+          "encode_ms": 2.1343629999819314,
+          "decode_ms": 0.0016860000187080004,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 1000,
+          "encode_ms": 0.4749860000856643,
+          "decode_ms": 0.003126000024167297,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 688,
+          "encode_ms": 12.328004999972109,
+          "decode_ms": 0.009633999979996588,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 808,
+          "encode_ms": 6.930292999982157,
+          "decode_ms": 0.025124999979198037,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 65532,
+          "param_k": 0,
+          "encode_ms": 15.429855999968822,
+          "decode_ms": 24.20322099999339,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 98319,
+          "low_bits": 0,
+          "encode_ms": 31.9699499999615,
+          "decode_ms": 30.48080199994274,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 65568,
+          "encode_ms": 23.59520799996062,
+          "decode_ms": 26.24681800000417,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "Goldilocks",
+      "log_n": 14,
+      "n": 16384,
+      "w": 32,
+      "weight": 4104,
+      "workload": "structured_2full+8gas",
+      "condensate_index": 36,
+      "baselines_bits": {
+        "log2_choose_n_weight": 13297.526270796521,
+        "sparse_valued_opt": 270852.44717594865,
+        "raw_bitmap": 16384
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 4104,
+          "encode_ms": 0.070748,
+          "decode_ms": 0.971456,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 344,
+          "encode_ms": 0.14451499998813233,
+          "decode_ms": 0.0026479999633011175,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 440,
+          "encode_ms": 0.05089499995847291,
+          "decode_ms": 0.0072539999109721975,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 592,
+          "encode_ms": 0.020774999939021654,
+          "decode_ms": 0.00878600008036301,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 560,
+          "encode_ms": 0.38031799999771465,
+          "decode_ms": 0.02922500004842732,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 832,
+          "encode_ms": 177.07156099993426,
+          "decode_ms": 0.01889800000753894,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 992,
+          "encode_ms": 59.03362099991227,
+          "decode_ms": 0.026379000019005616,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 392,
+          "encode_ms": 0.9734449999996286,
+          "decode_ms": 0.0011000000768035534,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 448,
+          "encode_ms": 0.7305550000182848,
+          "decode_ms": 0.001421999968442833,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 352,
+          "encode_ms": 3.6287870000251132,
+          "decode_ms": 0.004941000042890664,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 352,
+          "encode_ms": 4.660148999960256,
+          "decode_ms": 0.005976000011287397,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 14343,
+          "param_k": 1,
+          "encode_ms": 4.010443999959534,
+          "decode_ms": 5.418988999963403,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 16398,
+          "low_bits": 1,
+          "encode_ms": 5.212851999999657,
+          "decode_ms": 5.8284760000333335,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 13336,
+          "encode_ms": 5.484728999931576,
+          "decode_ms": 6.604788000004191,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    },
+    {
+      "field": "BabyBear",
+      "log_n": 14,
+      "n": 16384,
+      "w": 32,
+      "weight": 4104,
+      "workload": "structured_2full+8gas",
+      "condensate_index": 36,
+      "baselines_bits": {
+        "log2_choose_n_weight": 13297.526270796521,
+        "sparse_valued_opt": 135038.32783994864,
+        "raw_bitmap": 16384
+      },
+      "coders": {
+        "diamantane": {
+          "size_bits": 1992,
+          "encode_ms": 0.058387999999999995,
+          "decode_ms": 0.70326,
+          "roundtrip": true,
+          "input": "syndrome"
+        },
+        "zlib9:bitmap": {
+          "size_bits": 344,
+          "encode_ms": 0.13030100001287792,
+          "decode_ms": 0.003008999897247122,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zlib9:idxlist": {
+          "size_bits": 440,
+          "encode_ms": 0.06304099997578305,
+          "decode_ms": 0.006337999934658001,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "bz2:bitmap": {
+          "size_bits": 592,
+          "encode_ms": 0.026800999989973207,
+          "decode_ms": 0.010008999993260659,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "bz2:idxlist": {
+          "size_bits": 560,
+          "encode_ms": 0.49840700000913785,
+          "decode_ms": 0.036432000001696,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "lzma:bitmap": {
+          "size_bits": 832,
+          "encode_ms": 60.74109399992267,
+          "decode_ms": 0.018415999988974363,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "lzma:idxlist": {
+          "size_bits": 992,
+          "encode_ms": 58.75737600001685,
+          "decode_ms": 0.022552000018549734,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "zstd19:bitmap": {
+          "size_bits": 392,
+          "encode_ms": 1.0014020000426171,
+          "decode_ms": 0.0014749999763807864,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "zstd19:idxlist": {
+          "size_bits": 448,
+          "encode_ms": 0.7306749999997919,
+          "decode_ms": 0.001411999960510002,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "brotli11:bitmap": {
+          "size_bits": 352,
+          "encode_ms": 3.6010469999609995,
+          "decode_ms": 0.004816000000573695,
+          "roundtrip": true,
+          "input": "bitmap"
+        },
+        "brotli11:idxlist": {
+          "size_bits": 352,
+          "encode_ms": 4.6851629999764555,
+          "decode_ms": 0.006073000008655072,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "golomb_rice": {
+          "size_bits": 14343,
+          "param_k": 1,
+          "encode_ms": 3.9742810000689133,
+          "decode_ms": 5.29385800007276,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "elias_fano": {
+          "size_bits": 16398,
+          "low_bits": 1,
+          "encode_ms": 5.271941000046354,
+          "decode_ms": 5.9188550000044415,
+          "roundtrip": true,
+          "input": "idxlist"
+        },
+        "range_bitmap": {
+          "size_bits": 13336,
+          "encode_ms": 5.537747000062154,
+          "decode_ms": 6.639979000055973,
+          "roundtrip": true,
+          "input": "bitmap"
+        }
+      }
+    }
+  ]
+}
