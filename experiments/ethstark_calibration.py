@@ -205,17 +205,26 @@ def stage2_substitute(log2n=LOG2_D):
     print()
 
     # (A) bits gained at FIXED s (the published proven s)
-    print("  (A) BITS GAINED at fixed s  [Delta_lambda = s*(bO-bJ) - log2 Lambda_0]:")
-    print(f"      {'s (pub)':>9}{'proven lam':>12}{'ours lam':>10}{'Delta bits':>12}"
-          f"{'(cond.)':>9}")
+    # pure radius gain = s*(bO-bJ) - log2 Lambda_0 ; realized gain is capped by ethSTARK's
+    # OWN pre-FRI/commit ceiling -log2 eps_0 (122 @ e=3, 183 @ e=4) -- our theorem only
+    # improves the QUERY term, not the commit phase.
+    print("  (A) BITS GAINED at fixed s  [query-radius gain = s*(bO-bJ) - log2 Lambda_0;")
+    print("      realized = capped by ethSTARK's pre-FRI commit ceiling -log2 eps_0]:")
+    print(f"      {'s (pub)':>9}{'proven lam':>12}{'ours lam':>10}{'realized':>10}"
+          f"{'pure-radius':>12}{'ceiling?':>10}{'(cond.)':>9}")
     gains = {}
     for target in TARGETS:
         s_pub, e = PUBLISHED[target]
         lp = lambda_proven(s_pub, e)
         lo = lambda_ours(s_pub, e, log2n, lam0)
         d = lo - lp
-        gains[target] = d
-        print(f"      {s_pub:>9}{lp:>12.2f}{lo:>10.2f}{d:>+12.2f}{'OPEN':>9}")
+        pure = s_pub * (bO - bJ) - lam0
+        capped = "CAPPED@%d" % round(neg_log2_eps0(e)) if abs(pure - d) > 0.5 else "no"
+        gains[target] = dict(realized=d, pure=pure)
+        print(f"      {s_pub:>9}{lp:>12.2f}{lo:>10.2f}{d:>+10.2f}{pure:>+12.2f}"
+              f"{capped:>10}{'OPEN':>9}")
+    print("      (at 100b/e=3 the radius gain overruns ethSTARK's commit ceiling 122; raising e")
+    print("       unlocks the full pure-radius gain. bits-gained is the LESS clean view; use (B).)")
     print()
 
     # (B) queries saved at FIXED lambda target
