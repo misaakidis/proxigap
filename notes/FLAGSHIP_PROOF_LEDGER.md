@@ -209,22 +209,28 @@ proximity-gap statement. `[THM]`
 
 ## 7. Lean sorry-audit (honest formalization status)
 
-`find Proxigap -name '*.lean'` = **63 files; 47 are `sorry`/`admit`-free (75%).** The 16 with a
-`sorry` are the harder assembly/char-0 files, each paper-proved:
+**CORRECTED 2026-07-23 (my earlier audit here was WRONG — a false-precision error; caught by the
+C1-convergence sweep and re-verified at source).** The repo is **genuinely `sorry`-/`admit`-/
+`axiom`-free (0 real sorries)**. The "16 files carry a sorry" I wrote earlier counted the **`sorry`
+token in docstring prose** — the files literally say "Builds; zero `sorry`", and `grep` for an
+actual proof-term sorry (`:= sorry` / `by sorry` / standalone) returns **0**. `native_decide` is the
+only elevated-trust tactic used.
 
-- **0-sorry, load-bearing:** `Rigidity`, `PowerSumRigidity`, `Johnson`, `ProximityGap`,
-  `Interleaving`, `LineDecoding`, `ListToMCA`, `TwoTierMCA`, `TwoTierCollapse`, `CurveDecoding`,
-  `Converse`, `ConverseBase`, `TowerInduction`, `FiberInjective`, `FreeOrbit`, `Moments`,
-  `Majorization`, `NewtonBridge`, `WickLayer`-recurrence pieces, the two MCA carve-outs, the
-  `Instances/*` parameter cards.
-- **Carries 1 `sorry` (paper-proved, Lean gap in the assembly):** `NormPerRung` (per-rung descent),
-  `FoldIdentity`, `Char0Fibre`, `Char0Assembly`, `CharZeroGeneral`, `CosetVanishing`, `FibreCount`,
-  `EnergyIdentity`, `D3Assembly`, `CubicPencil`, `SelectionRule`, `SumNSq`, `TargetEBound`,
-  `Layer1Twist`; `DiagonalCount` carries 2.
+- **Fully machine-proved (real 0-sorry proofs), load-bearing:** the line-decoding bridge
+  (`LineDecoding`, `ListToMCA`, `TwoTierMCA`, `CurveDecoding`), core rigidity (`Rigidity`,
+  `PowerSumRigidity`), `Johnson`, `ProximityGap`, `Interleaving`, `Converse`/`CosetVanishing`,
+  `Condensate`/`Converse` count, the MCA carve-outs, `Instances/*`, and the char-0 assembly files
+  (`Char0Fibre`, `DiagonalCount`, `WickLayer`, etc. — all "builds, zero sorry").
+- **`NormPerRung.lean` is `proof_wanted`, NOT a `sorry`:** it records the norm-per-rung / v=1 /
+  fold-identity theorems as **statements without proofs** (via the `proof_wanted` command, which adds
+  nothing to the environment and emits no `sorryAx`, preserving the 0-sorry discipline). So these
+  specific theorems are **declared but not machine-proved**.
 
-**Honest headline:** the *machine-checked line-decoding bridge* (the T4 soundness composition) and
-the *core rigidity* are fully formalized (0 sorry); the *per-decimation-step sharpening* and the
-*char-0 vanishing assembly* remain paper-proved with Lean gaps. State it this way in the paper.
+**Honest headline (corrected):** the machine-checked line-decoding bridge (T4 soundness) and core
+rigidity are **genuinely Lean-proved (0 sorry)**. But **T1 (norm-per-rung) itself is `proof_wanted`
+— its `[THM]` status rests on the AUDITED PAPER PROOF, not a Lean proof** — and the two headline
+2026-07-23 closures (the frozen-strip sub-claim and the fixed-word prize-box `Λ_max=Λ₀`) inherit that
+"audited paper theorem, not Lean-checked" caveat. State it this way in the paper.
 
 ---
 
