@@ -197,11 +197,13 @@ it is the seed-picture re-derivation of T1's frozen-strip `Λ_max = Λ₀`. `[TH
 failed but `Λ_max = Λ₀` still holds, (iii) fully injective (sub-claim = T1+Pascal). The genuinely open
 content lives in bands (i)–(ii), **below** full injectivity.
 
-**[OPEN — the honest frontier, not resolved here].** Where does the *deployed* prize-box prime sit
-relative to the block-free injectivity threshold at deployed scale (`n=2^{24}, w=2^{12}, γ=2^{−12}` —
-NOT the `γ=1/8` easy regime probed here)? **If above** it, T1+Pascal closes the fixed-word sub-claim at
-deployment and C1's residual is purely the T4 **high-degree line/cluster** sector (no in-phase RS
-superset); **if below**, the fixed-word sub-claim itself needs C1 in band (i)/(ii). Resolving this needs
-the exact threshold arithmetic of `audit_norm_per_rung_PROMOTED.md` §4 (do NOT reconstruct from memory);
-it is the single bookkeeping question that decides whether "Λ_max = Λ₀ at the prize box" is already a
-theorem or still conjectural. Flagged, not answered. `[OPEN]`
+**[RESOLVED 2026-07-23, from `audit_norm_per_rung_PROMOTED.md` §4].** The deployed prize-box prime is
+`≈ 2^{199.9}` (≈200 bits), **above** both the injectivity/rigidity threshold (≈146 bits at ρ=1/16,
+γ=0.15) and the list-size constraint (≈172–175 bits), margin ~81–84 bits to 256. So the fixed-word
+`Λ_max = Λ₀` at the prize box is a **THEOREM** (T1 frozen strip + Pascal), **not** gated on C1 — the
+deployed base code is inside the frozen strip. Consequently **C1's genuine residual is exactly the T4
+high-degree line sector**: `C+⟨f₂⟩` with high-degree `f₂` has no in-phase RS superset, so it sits
+outside the frozen strip *for any `p`* and is the one object that cannot be brought above the
+injectivity threshold (`cluster_count_…degree_stratified.md` §0, same conclusion). The §0 framing "the
+reduced sub-claim = C1, open" is thus precise **only for the high-degree / out-of-phase augmented
+code**; for the in-phase fixed word it is T1+Pascal. `[RESOLVED]`

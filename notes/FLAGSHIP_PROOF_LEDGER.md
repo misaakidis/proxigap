@@ -136,11 +136,17 @@ proximity-gap statement. `[THM]`
   - **Refinement (2026-07-23, `STATUS_…` §6):** above the **T1 block-free-injectivity threshold** the
     reduced sub-claim is **closed unconditionally** — `N_{4j}(z) ≤ 1` (T1) plus the Pascal identity
     `Σ_{j≥1} C(B−j−1,a−j) = C(B−1,a−1) < Λ₀`. So it is C1-open **only below** that threshold (three
-    regimes measured: melted / intermediate `Λ_max=Λ₀`-but-non-injective / fully injective). **The one
-    bookkeeping question:** does the *deployed* prize-box prime sit above or below the injectivity
-    threshold (needs `audit_norm_per_rung §4` arithmetic)? Above ⇒ fixed-word `Λ_max=Λ₀` is already a
-    theorem there and C1's residual is purely the T4 high-degree line sector; below ⇒ the fixed-word
-    sub-claim itself needs C1. `[OPEN — decides theorem-vs-conjecture at deployment]`.
+    regimes measured: melted / intermediate `Λ_max=Λ₀`-but-non-injective / fully injective).
+  - **Bookkeeping question RESOLVED (2026-07-23, from `audit_norm_per_rung §4`, not memory):** the
+    deployed prize-box prime is `≈ 2^{199.9}` (≈200 bits), **above** both the injectivity threshold
+    (≈146 bits at ρ=1/16, γ=0.15) and the list-size constraint (≈172–175 bits). Therefore **the
+    fixed-word `Λ_max = Λ₀` at the prize box is a THEOREM** (T1 frozen strip + Pascal) — **not** gated
+    on C1; the deployed base code is inside the frozen strip. **C1's genuine residual is exactly the
+    T4 high-degree line sector**, where `C+⟨f₂⟩` (high-degree `f₂`) has no in-phase RS superset and so
+    sits outside the frozen strip *for any `p`* — the one object that cannot be brought above the
+    injectivity threshold. "In-phase" = "above the injectivity threshold" is precisely the hypothesis
+    T1+Pascal needs, and the high-degree augmented code is the sole place it fails. Consistent with
+    `cluster_count_…degree_stratified.md` §0. `[RESOLVED: fixed-word = THM at deployment; C1 = T4 high-degree sector only]`.
 - **Evidence.** Exceptional family `{1217,1249,2113,2273,2657}` at `n=32` classified, `Λ_max` stays
   2; resultant discriminator predictive 5/5; capacity law Poisson-exact; adversarial parameter
   mining: planted-defect fields effectively impossible, defender wins. `[MEASURED]`
