@@ -276,6 +276,18 @@ to constant width"** = push Jo's fixed `h` to `h=Θ(n)`, controlling the `h`-sca
 bad-parameter-locus degree. Top borrow candidate: **Jo's per-line bad-parameter degree count ×
 our `μ_n` norm-rigidity**. `[HEURISTIC — gated on obtaining the Jo PDF to read the engine]`
 
+**Why this is now THE lead (moment routes exhausted, `self_averaging_synthesis_2026-07-23.md`,
+judge-verified).** The 2026-07-23 synthesis round proved the **moment/second-moment family is a
+dead end**: the exponential-moment (MGF) sufficient-lemma that would close C1 is, at the
+Chernoff-optimal order `s*=Θ(n log q)`, `Ω(n)`-moment control — which `STATUS_high_degree` §T3
+proves **equals the full worst case**. So the "clean sufficient lemma" is *as hard as C1 itself*,
+and every **bounded**-order moment is strictly too weak (`√M` vs `log M` dichotomy). This is a
+durable **[THM, negative]** — it pins exactly why the `mean→max` step resists — and it means the
+internal-moment attack is closed. The **degree-count route (Jo × norm-rigidity)** is therefore the
+standing fresh lead; the round produced **no counterexample** (`n≤64`, licenses nothing asymptotic)
+and **no advance** (a prior "n=256, 4× deeper" headline was a fabrication, **[RETRACTED]** by the
+judges).
+
 **Deployment status (this session, all judged).** The unconditional T1/T4 results, priced against
 real deployed FRI (`fri_deployment_benchmark.md`, `ethstark_absolute_bits.md`): the covered strip is a
 *proved third radius* between Johnson (proved, ½ bits/query) and capacity (conjectured-and-disproved-
