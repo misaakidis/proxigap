@@ -93,6 +93,33 @@ rejected` (corrupt `P(z)` → breaks the constraint-at-z check). All prior tests
 pass. The protocol structure is now the production one; only the parameters (blowup 4,
 query count, field) remain reference-grade.
 
+## 3c. A whole matrix–vector product in ONE trace [BUILT — 2026-07-23, same day]
+
+The inner-product AIR proves one dot product per trace; a matvec is m of them. Batched
+into a SINGLE trace of length L = m² via a **periodic accumulator reset** (`prove_matvec`
+/ `verify_matvec`). Row t = i·m + k holds A(g^t)=M[i][k], B(g^t)=r[k], S = the per-row
+running sum before the current term; the accumulator resets every m steps. The reset
+geometry lands exactly on cyclotomic subgroups — the satisfying part:
+- the **reset rows** t ≡ 0 (mod m) are EXACTLY the subgroup μ_m = ⟨g^m⟩ ⊂ μ_L, vanishing
+  polynomial x^m − 1;
+- the **per-row outputs** land on the coset g^{m−1}·μ_m, vanishing polynomial x^m − c,
+  c = g^{m(m−1)};
+- three constraint families: reset S(x) on μ_m, transition S(gx)−S(x)−A(x)B(x) on
+  H∖coset (Z = (x^L−1)/(x^m−c)), result S(x)+A(x)B(x)−Y(x) on the coset, where Y
+  interpolates the claimed output VECTOR on the coset (verifier recomputes Y(z) from the
+  public y).
+Everything downstream — composition, DEEP/OOD at z, batch, FRI, queries — is the exact
+same machinery; only the constraint geometry is richer (three cyclotomic vanishing sets
+instead of one point + two). This is the temporal lattice doing real work: the AIR's
+periodic structure is the μ_m-subgroup structure of the domain.
+
+Tests (crystalline lib 18 → 23): honest matvec at m = 2,4,8 on both fields (`proof.y`
+matches the reference product); a wrong output entry rejected; a tampered accumulator
+opening rejected; and `matvec_reset_isolates_rows` — perturbing row 0's matrix data
+changes only y[0], confirming the reset genuinely isolates rows. So a whole m×m matvec
+now certifies in one proof, which is the shape the Freivalds certificate wants (Br,
+A(Br), Cr are three such matvecs).
+
 ## 4. Honest scope (the fence, in the module banner too)
 
 - REFERENCE DEEP-ALI: LDE blowup 4, proven low-degree bound 2L, one OOD point, one
@@ -101,12 +128,16 @@ query count, field) remain reference-grade.
 - What is FAITHFUL and load-bearing: the anatomy (trace, transition + boundary
   constraints, composition, DEEP/OOD binding, fold tower) and total reuse of
   Crystalline's primitives. The certifying organ exists as running code now.
+- DONE since: batching a whole matvec into ONE trace via periodic reset (§3c).
 - Still open (step 2 fully / step 3 integration): (a) a real analog front-end feeding
-  quantized operands + batching many inner products into ONE trace with a periodic
-  reset column (so a whole matvec is one AIR, not n proofs); (b) production parameters
-  (larger field / more queries / grinding); (c) folding the matmul certificate into the
-  deployed Crystalline prover's own transcript so it is literally "one construction read
-  a third time" (static losslessness / interactive soundness / computation certificate).
+  quantized operands (the sensor side); (b) enforce B's cross-row periodicity as an
+  explicit constraint (currently B = r-repeated by construction — the gadget certifies
+  the batched accumulation to the claimed outputs; reading it AS a shared-r matvec
+  assumes the operand layout, fine for Freivalds where r is the FS challenge placed into
+  B); (c) production parameters (larger field / more queries / grinding); (d) folding
+  the certificate into the deployed Crystalline prover's own transcript so it is
+  literally "one construction read a third time" (static losslessness / interactive
+  soundness / computation certificate).
 
 ## 5. Status updates to the ledger
 
