@@ -91,8 +91,17 @@ the right frame precisely BECAUSE each noble column carries its own anomaly fami
 
 ## 4. Standing items
 
-- SDP-3: level-3 p=97 solving; then p=17, oracle bracket; pre-registered
-  drop-vs-vacuous semantics (review note §2A).
+- SDP-3 INTERIM (2026-07-23 ~20:10Z): **p97_L3 = 1990.493 LANDED** (checkpointed).
+  Ladder at p=97 (death case, true Λ_max = 3): L1 8008 (ceiling) → L2 7136.7
+  (0.89·ceiling, death-blind) → L3 1990.5 (0.25·ceiling) — the anchor-psd
+  level-3 tightening does REAL work (3.6× drop, first sub-ceiling movement of
+  the whole ladder) but the value is still ~660× the true count, NOT
+  true-count scale. THE READ IS DIFFERENTIAL AND STILL PENDING: p17_L3
+  (gas-alive, Λ_max = 5) is solving now — p17 staying high ⇒ positivity sees
+  gas-death (the drop is arithmetic); p17 dropping comparably ⇒ level 3 is
+  death-blind like level 2 (the drop is generic tightening) and the last
+  instantiable positivity channel closes pending the oracle bracket. No
+  verdict until p17_L3 lands; oracle bracket after.
 - f=2 window completion sweep (running) → upgrades "sampled-empty" to exhaustive.
 - De-gassed exact enumeration at q=17; chunked r=9 pass for the 2657 core.
 - HANDOFF items to the parallel agent unchanged (review note §2B).
