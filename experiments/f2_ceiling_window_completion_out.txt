@@ -23,3 +23,20 @@ window q <= 1024; primes to test in (260,1024]: [271, 337, 367, 383, 401, 431, 4
 [t] q=593 done in 24.0s
 [f2-window] p=607 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.2s]
 [t] q=607 done in 26.2s
+[f2-window] p=719 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [25.1s]
+[t] q=719 done in 25.1s
+[f2-window] p=751 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.0s]
+[t] q=751 done in 26.0s
+[f2-window] p=863 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.2s]
+[t] q=863 done in 26.2s
+[f2-window] p=881 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [24.1s]
+[t] q=881 done in 24.1s
+[f2-window] p=911 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [25.2s]
+[t] q=911 done in 25.2s
+[f2-window] p=977 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [24.0s]
+[t] q=977 done in 24.0s
+[f2-window] p=991 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [26.5s]
+[t] q=991 done in 26.5s
+[f2-window] p=1009 f=2  pairs=0 events=0 maxfib=1 | classes={} monoprime_vp={} | CONSPIRACIES(monoprime@p)=0  [24.2s]
+[t] q=1009 done in 24.2s
+[done] window (260,1024] complete.

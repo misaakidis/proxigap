@@ -68,10 +68,12 @@ and q=113 exactly and confirmed q=47 empty.
 - ⊳ CEILING RE-SCOPED (judge, MEDIUM): the correct archimedean ceiling at
   k = |supp f_D| ≤ 16 is 32⁸ = 2⁴⁰ (the 2³² figure inherited a pre-existing
   constant slip in pte_discriminator §1 and is empirically falsified: measured
-  |R| up to 2^34.9). True f=2 window: q ≤ 1024. Status: exhaustive q ≤ 260;
-  sampled-empty {271, 337, 383, 401, 479, 751, 977} (judge ran 337, 383: zero);
-  completion sweep of ALL remaining f=2 primes in (260, 1024] launched
-  (experiments/f2_ceiling_window_completion.py, running).
+  |R| up to 2^34.9). True f=2 window: q ≤ 1024. STATUS: **WINDOW CLOSED
+  EXHAUSTIVELY** — completion sweep (experiments/f2_ceiling_window_completion.py
+  + _out.txt) ran ALL 19 f=2 primes in (260, 1024]: zero conspiracies at every
+  one. Combined with the exhaustive q ≤ 260 census: **the f=2 exceptional family
+  at n=32, w=4, k ≤ 8 is exactly {17, 31, 113}** [MEASURED, exhaustive over the
+  ceiling-permitted window; k ≤ 8 scale fence unchanged].
 - Deployment safety unchanged and non-asymptotic: M31 = 2³¹−1 ≫ 1024 at measured
   k ≤ 8; both noble columns are exceptional-free at deployed scale for measured k.
 - The f=2 family is MORE valuation-rigid (q⁴ vs p²), hence confined to smaller
