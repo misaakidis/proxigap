@@ -124,3 +124,50 @@ Vol. 1, CUP (2013) [cyclotomic model sets; n = 5, 8, 12 trio] · Wang–Chen–K
 Washington, GTM 83, Thm 2.13; Neukirch, ANT I §10 [splitting] · Shechtman–Blech–Gratias–
 Cahn, PRL 53, 1951 (1984) [standard; user-shared context, not re-verified this session]
 · experiments/cyclotomic_two_shadows.py [MEASURED].
+
+## Addendum (same day): the programmable shadow, and the localization rhyme
+
+*User-supplied context on quasicrystalline optical lattices (tunability, quantum
+simulation, localization physics), verified by a citation agent — with one correction to
+the shared summary, encoded below.*
+
+**The geometric shadow is programmable [VERIFIED lit].** The eightfold optical lattice
+is built from four 1D lattices at 45° with mutual detuning making the time-averaged 2D
+potential a genuine static quasicrystal (Viebahn et al., PRL 122, 110404 (2019)), and it
+is CLEAN — no solid-state impurities. Raising the lattice DEPTH (laser intensity) drives
+a ground-state localization transition at V₀ ≈ 1.78 E_rec (Sbroscia–Viebahn–Carter–Yu–
+Gaunt–Schneider, "Observing Localization in a 2D Quasicrystalline Optical Lattice," PRL
+125, 200604 (2020)). CORRECTION to the shared summary: depth drives the extended →
+critical → localized transitions; beam angles and detuning are geometry/averaging
+CONTROLS (they set the eightfold symmetry and staticity), not demonstrated transition
+drivers. No peer-reviewed "quasicrystalline optical lattices" review exists to cite —
+cite the two PRLs.
+
+**The shadow-crossing fence [load-bearing].** The optical lattice realizes and programs
+the GEOMETRIC shadow of ℤ[ζ_8]. Shadow-specific physics does not cross shadows: spectra,
+transport, and localization of the optical shadow say NOTHING about the arithmetic
+shadow mod p — no cold-atom experiment probes, evidences, or certifies a proximity gap,
+a list bound, or C1. What the shadows share is the parent lattice and the C_8 action;
+what each does with it is its own. (Same discipline as erasure-vs-error: shared object,
+disjoint properties.)
+
+**The one honest ledger rhyme [ANALOGY].** The physics specialty of these platforms is
+localization from DETERMINISTIC aperiodicity: the Aubry–André model (Ann. Israel Phys.
+Soc. 3, 133 (1980); Harper, Proc. Phys. Soc. A 68, 874 (1955)) shows a deterministic
+quasiperiodic potential mimicking disorder well enough to localize, with a SHARP,
+spectrum-wide transition exactly at the Fourier-SELF-DUAL point λ = 2J (no mobility edge
+in the pure model; generalized models and experiments have mobility edges — an
+energy-dependent localized/extended boundary: Lüschen et al., PRL 120, 160404 (2018);
+cold-atom realization of AA localization: Roati et al., Nature 453, 895 (2008); random
+original: Anderson, PR 109, 1492 (1958)). This paradigm — deterministic aperiodic
+structure standing in for randomness, with sharp transitions — is the closest physics
+HOME for C1's "arithmetic disorder": the prime ensemble is deterministic arithmetic
+conjectured to behave as clean, self-averaging disorder (no glass phase) with a sharp
+boundary (the melting curve). Tag: [ANALOGY], ledger-grade. Do NOT promote further: no
+claim that the melting curve sits at a self-dual point, and no third name for the curve
+(same rule that blocked "horizon"). The rhyme's value is orientation — C1's intuition
+has a studied physics genus — not evidence.
+
+**Sequel line.** If crystalware ever wants a laboratory, the tunable eightfold optical
+lattice is the programmable edition of the domain's geometric shadow — a simulator of
+the shadow, never a certifier of the arithmetic.
