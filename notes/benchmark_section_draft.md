@@ -9,6 +9,14 @@ figure traces to a committed regenerating script. Tags per `RESEARCH_METHODOLOGY
 Conditionality rail: all δ* soundness figures are list-size [THM] with the soundness conversion
 gated on arithmetic self-averaging (no FRI-native shortcut — `descent_e2_dial_attempt.md`).*
 
+> **⚠ CORRECTION 2026-07-23 (post-judge, `judge_benchmark_section.md`).** The first draft's
+> numbers reproduced exactly but were quoted **self-flatteringly in both directions** — the honest
+> cost was stated at δ*'s mildest cell (F3) and the Johnson gain at δ*'s most generous baseline
+> (F2). Fixed below: cost ranges now shown in full, the ~30% gain anchored to a named baseline, two
+> omitted costs added (recursion/IVC amplification F1; fixed commit-phase mass F4), and the epistemic
+> claim narrowed from "mostly proved" to "a safer conjecture" (F6). A benchmark's honesty column
+> quoting its subject's best case is the same failure as a wins-only benchmark — recorded, not hidden.
+
 ---
 
 ## B.0 The four baselines (a benchmark needs a "vs what")
@@ -27,52 +35,77 @@ gated on arithmetic self-averaging (no FRI-native shortcut — `descent_e2_dial_
 This is the comparison where δ* WINS. ethSTARK own-units (`ethstark_calibration.py`, gate:
 eq. 10 reproduces published s to <0.15 bit):
 
-| target λ | Johnson s | δ* s | queries saved | proof/verify saved | bits @ fixed s |
+| target λ | Johnson s | δ* s | queries saved | query-phase proof/verify saved | bits @ fixed s |
 |---|---|---|---|---|---|
 | 80 | 79 | **57** | −22 (28%) | ~28% | +26 |
 | 100 | 104 | **74** | −30 (29%) | ~29% | +37 (realizes +21 at e=3) |
 | 128 | 140 | **97** | −43 (31%) | ~31% | +52 |
 
-Per-query 0.778 → 1.189 bits (δ*=0.561 vs δ_J=0.417). Proof and verify scale with `s`, so ~30%
-fewer queries ⇒ ~30% smaller proof and ~30% faster verification. [MEASURED, CONDITIONAL]
+Per-query 0.778 → 1.189 bits (δ*=0.561 vs δ_J=0.417). **Which Johnson baseline (F2):** these
+28–31% are measured against ethSTARK's own `√ρ(1+1/2m)` Johnson (m=3, 0.778 b/q — its actual proven
+mode), so "~30% off the *proved* number" is honest *in ethSTARK's units*. Against the **clean**
+`½·log₂(1/ρ)` = 1.000 b/q Johnson of B.0, the saving is **~16–20%** and the factor-2 recovery
+**~24%**; keep both anchored. **What scales (F4):** proof and verify scale with `s` only in the
+**query phase**; the fixed commit-phase / DEEP / final-poly terms do not, so the whole-proof effect
+is smaller and can saturate against the commit ceiling (ethSTARK 100b/e=3 realizes +21, not +37).
+[MEASURED, CONDITIONAL]
 
 ## B.2 THE REGRESSION — δ* vs capacity (what production actually assumes)
 
 **This is the column a wins-only benchmark hides.** δ* sits *inside* capacity, so against a
-capacity-priced deployment δ* is a strict performance LOSS on every axis:
+capacity-priced deployment δ* is a strict performance LOSS on every axis. **The −38% below is the
+MILDEST cell in the whole box** (best rate ρ=1/4, smallest n=2²⁰); the regression is worse
+everywhere else — full range in the recomputation table:
 
 | axis | capacity (assumed) | δ* (ours) | δ* regression |
 |---|---|---|---|
-| bits / query (ρ=1/4) | 2.000 | 1.244 | **−38%** |
-| queries at fixed λ | s | **~1.6–1.7·s** | **+60–70% more** |
-| proof size | 1× | **~1.6×** | **+60% bigger** |
-| verify time | 1× | **~1.6×** | **+60% slower** |
+| bits / query (ρ=1/4, n=2²⁰) | 2.000 | 1.244 | **−38% (mildest)** |
+| bits / query (range over ρ, n) | — | — | **−38% to −52%** |
+| queries at fixed λ | s | **1.6–2.1·s** | **+61% to +110% more** |
+| query-phase proof size | 1× | **1.6–2.1×** | **+61% to +110% bigger** |
+| query-phase verify time | 1× | **1.6–2.1×** | **+61% to +110% slower** |
 | soundness footing | conjectured (disproved at bdy) | list [THM] + self-averaging | **better (the only win)** |
+
+At the widely-deployed ρ=1/2 the regression is −43% to −50%; at ethSTARK's actual n=2²², ρ=1/4 it is
+−40.5% (query multiplier 1.68), not the −38% headline. Recomputation table (61-bit, regression vs
+capacity): ρ=1/2 → −43/−46/−50% at n=2²⁰/²²/²⁴; ρ=1/4 → −38/−40/−43%; ρ=1/16 → −48/−50/−52% (empty
+past n=2²⁰).
 
 > If the up-to-capacity conjecture is merely unproven-but-true, δ* is **pure cost** — more
 > queries and bigger proofs for security already in hand. δ*'s case against capacity is entirely
-> epistemic: it moves most of the bits onto a proved list bound, at a measured performance price.
+> epistemic (F6): it does **not** move the bits onto a proved bound — for the deployment-relevant
+> fold line *all* soundness bits still ride self-averaging (the list *size* is [THM], the soundness
+> conversion is not; FRI-native shortcut resolved-NEGATIVE). What it buys is a **safer conjecture**:
+> it trades the up-to-capacity conjecture (disproved at its boundary, must carry a Θ(1/log n) margin)
+> for the narrower self-averaging conjecture (not disproved, empirically holds) — at a measured
+> performance price.
 
 ## B.3 Universal costs of adopting δ* (regardless of baseline)
 
 | cost | detail | tag |
 |---|---|---|
 | **loses the 31-bit prover ecosystem** | strip empty at BabyBear/KoalaBear/M31 (`γ*>γ_J` ∀ n≥2¹⁶); δ* forces ≳60-bit base → slower field mult, wider commitments, more memory — the throughput the industry migrated *to* 31-bit to get | [MEASURED] `fri_pricing_table.py` |
-| **may need larger extension e** | query gain clipped by commit-phase ceiling; ethSTARK 100b/e=3 realizes +21 not +37 unless e raised → more hashing | [MEASURED] `ethstark_calibration.py` |
+| **recursion / IVC amplification** | the +61–110% verifier cost of B.2 is paid AGAIN as prover cost in the enclosing layer whenever the FRI verifier is arithmetized and proved — and IVC is the native mode of the 31-bit systems B.6 discusses | [DERIV from B.2] |
+| **may need larger extension e** (fixed-s view only) | in the *bits-at-fixed-s* view, query gain clipped by commit-phase ceiling; ethSTARK 100b/e=3 realizes +21 not +37 unless e raised → more hashing. **Absent in the queries-saved-at-fixed-λ deployment view** (each target sits below the ceiling) | [MEASURED] `ethstark_calibration.py` |
 | **pure 2-power domain only** | mixed radix admits coset condensates the fold cannot kill | [THM] |
 | **audit burden** | norm-rigidity + residue-degree + self-averaging vs one-line Johnson | [qualitative] |
 | **conditional soundness** | adds the self-averaging dependency Johnson does not carry; no FRI-native shortcut (descent negative) — if it fails in-regime the δ* bits evaporate | [THM: no shortcut] `descent_e2_dial_attempt.md` |
 
 **Escape hatches that keep δ* on a small field:** short codewords (DAS 2D-danksharding column,
 n=2⁹: +15.5% radius on 31-bit, `fri_das_repricing.md`) and the M31 circle's 62-bit twisted
-budget (`circle_covered_strip_transfer.md`, deployed x-line numbers transport-conditional). Both
-are narrow and not the general-purpose STARK regime.
+budget (`circle_covered_strip_transfer.md`). The DAS hatch is **narrow** — it touches only
+short-codeword DAS, not general-purpose STARK proving (trace domains n≥2¹⁶). The circle hatch is
+**not narrow**: Circle-STARK over M31 is a flagship general-purpose deployed prover (Stwo), so it
+*would* recover the 31-bit ecosystem — **but** the deployed x-line circle-strip transfer is
+transport-conditional/unaudited (the abstract-circle 62-bit budget is [THM-grade list size]; the
+deployed-code numbers are not yet claimable). So the honest cost is "loses the 31-bit ecosystem
+*unless the circle transport audit succeeds*."
 
 ## B.4 What does NOT get worse (fairness column)
 
 | unchanged | why |
 |---|---|
-| prover time at fixed field | set by n and the fold tower, not by δ; the prover-cost hit comes only if δ* forces a field change, which is a field choice not δ* |
+| prover time at fixed field (single-shot only) | set by n and the fold tower, not by δ; the prover-cost hit comes only if δ* forces a field change. **Caveat (F1):** in recursive/IVC settings the +61–110% verifier work of B.2 becomes prover work in the enclosing layer — see the recursion row in B.3 |
 | transparency | no trusted setup added |
 | per-query verifier logic | same fold-consistency check |
 | the list-size bound itself | Λ_max=Λ₀ is unconditional [THM] in the strip — the one figure with no asterisk |
@@ -95,8 +128,9 @@ compression. [MEASURED]
   the strip is empty, and even where nonempty δ* would be a performance regression against the
   capacity number they already assume.
 - **The honest one-liner for the abstract:** δ* is a regression against capacity-pricing and a
-  conditional win against Johnson-pricing — it buys ~30% off the *proved* number by spending the
-  31-bit ecosystem and one sharply-perimetered open conjecture.
+  conditional win against Johnson-pricing — it buys ~30% off ethSTARK's *own proven-mode* number
+  (~16–24% against a clean Johnson baseline) by spending the 31-bit ecosystem and trading a
+  disproved-at-boundary conjecture for a narrower, still-standing one.
 
 ## B.7 Open items feeding this section
 - Self-averaging (the conversion gate) — a live high-degree-sector workflow is attacking it
