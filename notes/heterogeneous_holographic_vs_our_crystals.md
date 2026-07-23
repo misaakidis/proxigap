@@ -87,11 +87,13 @@ source of exactly-perfect holography; qubit holographic computing (Steinberg et 
 
   **[OPEN, ours to ask]** For CSS codes built from evaluation codes on OUR domains μ_n
   ⊂ F_p^×, do the transversal-T / triorthogonality divisibility conditions depend on the
-  residue degree f = ord_n(p)? McEliece/Stickelberger says the relevant valuations are
-  computed from Frobenius-orbit data mod n — the same data f summarizes. If yes, f would
-  govern not only the list-decoding gain (delineation THM) but also magic-gate
-  availability on the same domain — a second information property controlled by the same
-  arithmetic invariant. Sequel-grade; no answer claimed here.
+  residue degree f = ord_n(p)? …
+
+  **→ CLOSED 2026-07-24 (`f_vs_transversal_T_probe.md`).** Vacuous in the stated model:
+  `μ_n ⊂ F_p^×` ⇒ `n|p−1` ⇒ `f=1`. Measured: hydrogen `(8,17)` admits prime-qudit
+  transversal non-Clifford at `f=1`. McEliece p-adic weight divisibility does not transfer
+  to CSS-T criteria. Broadened cyclic/subfield version remains sequel-grade (defining sets
+  / Schur–Minkowski; `f` alone insufficient).
 
 ## 4. Placement in our frames [FRAMING]
 

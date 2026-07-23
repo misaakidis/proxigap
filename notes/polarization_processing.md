@@ -41,14 +41,12 @@ states), calcite double refraction, liquid-crystal displays (computing WITH pola
 photoelastic stress analysis (stress read out through crossed polarizers — cf. the MEV/
 piezo readings: interrogating hidden stress by polarized probes).
 
-## One new question [OPEN]
+## One new question [OPEN] → CLOSED
 
-The polarizer reading suggests a Bell-test-flavored soundness formulation: consistency
-demanded at randomly chosen "analyzer angles" gamma_1, gamma_2 at successive layers —
-is there a CHSH-like inequality bounding classical (cheating) strategies that honest
-codewords saturate? Likely a re-dress of existing soundness algebra, but worth one look:
-if a nontrivial inequality exists, it would give soundness a device-independent-style
-statement.
+Settled in `bell_soundness.md` (2026-07-22): single-prover polarizer game is an LHV
+re-dress of FRI soundness (no Bell inequality); only split-prover enters nonlocal-game
+territory, where entangled-prover soundness is an attack surface (Natarajan–Vidick).
+See `machine_quantum_capabilities.md` §D.
 
 ## 5. The holographic machine, completed (2026-07-23 addendum — session upgrades)
 

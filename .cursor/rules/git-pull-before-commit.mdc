@@ -1,0 +1,14 @@
+---
+description: Always git pull before creating a commit
+alwaysApply: true
+---
+
+# Pull before commit
+
+Before creating any git commit:
+
+1. Run `git pull --rebase` (or `git pull` if rebase is inappropriate for the branch) so the local branch incorporates remote commits first.
+2. Resolve any conflicts from the pull before staging/committing.
+3. Only then stage files and run `git commit`.
+
+Do not commit on top of a stale local HEAD when a remote tracking branch exists. If there is no remote or the branch does not track one, skip the pull and proceed.
