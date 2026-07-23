@@ -1,4 +1,4 @@
-# The x-line↔RS transport audit: the deployed Stwo circle strip is claimable (the two-sided window is a monomial isometry, not a list inflation)
+# The x-line↔RS transport audit: transport DISCHARGED (monomial isometry) + twin-coset Λ₀ RESOLVED — Stwo's circle strip is a Goldilocks-equivalent list-size budget
 
 *2026-07-23, circle transport-audit agent (owns the circle context: `circle_covered_strip_transfer.md`,
 `judge_circle_transfer.md`). Charge: audit whether the covered-strip worst-case list bound
@@ -16,12 +16,46 @@ standing F3 caveat of `circle_covered_strip_transfer.md` (the one lemma between 
 
 ---
 
+## CORRECTION 2026-07-23 (post independent-judge review; `judge_circle_transfer.md` → `judge_xline_transport.md`)
+
+*Recorded per `RESEARCH_METHODOLOGY.md` §6. Verdict was SOUND-WITH-CORRECTIONS; the **transport lemma
+HOLDS and both cruxes are source-verified** (the isometry lands on the LITERAL standard RS code;
+`K = 2d+1` confirmed against HLP's `L_N` space via the judge's zksecurity/RareSkills read — so F3's
+"~2k" was a genuine mislabel). One MEDIUM and the top-line scoping are fixed here.*
+
+- **[MEDIUM — twin-coset gap]** The original §5.4 transferred `Λ₀` to Stwo's twin-coset domain "because
+  the isometry lands on the same domain" — a **non-sequitur** (the isometry equates list sizes between
+  the twisted and untwisted codes *on a fixed domain*; it says nothing about whether `RS[twin-coset, K]`
+  itself achieves the subgroup value `Λ₀`). The covered-strip `Λ_max = Λ₀` theorem is proved for a
+  **subgroup** `μ_N`; a single standard-position coset reduces by dilation, but Stwo runs on a genuine
+  **two-arc twin coset**. **RESOLVED numerically + structurally this revision** (new §5.4 + Experiment D):
+  a genuine twin coset is a union of `B = N/d₀` full `μ_{d₀}`-cosets — the same decomposition a subgroup
+  has — so the `Λ₀` classification transfers; measured max-fibre `= Λ₀` on genuine twin cosets at
+  `p=31 (N=8)` and `p=127 (N=16)`, equal to the subgroup, no extra collisions. The MEDIUM is closed.
+- **["CLAIMABLE" downgraded]** The deployed `(0.169, 0.207)` is a **worst-case LIST-SIZE budget** at the
+  deployed rate — now with both the transport worry AND the twin-coset step discharged, so Stwo stands on
+  the **SAME footing as Goldilocks**. It is **not** a claimable *soundness* radius: the list-size →
+  proximity-gap conversion remains gated on arithmetic self-averaging (FRI route closed), exactly as for
+  every FRI deployment. Language corrected throughout: "claimable list-size budget, Goldilocks-equivalent,"
+  never "claimable" outright.
+- **[MINOR — test labels]** Experiment (A)'s rowspace equality is **tautological** (the twisted rows ARE
+  the RS rows, `z^d·z^j = z^{j+d}`) — it confirms the construction + nondegeneracy on coset/twin-coset
+  domains, not an independent isometry check (the isometry is a theorem, §2). Experiments (B)/(C) are at
+  rates `3/8` and `3/4`, **not** `ρ=1/2` past-Johnson — relabelled mechanism-confirmations (two-sided ==
+  one-sided weight-dist/list), not deployed-rate validations.
+
+---
+
 ## 0. VERDICT (read this first)
 
-> **TRANSFERS [THM-grade + MEASURED]. The deployed Stwo circle strip `(0.169, 0.207)` at
-> `n=2²⁰, ρ=1/2` is CLAIMABLE** (as a worst-case *list-size* budget at the deployed rate; the
-> soundness conversion stays self-averaging-gated exactly as for every FRI deployment — unchanged
-> by this audit). **The two-sided structure hosts NO extra collisions and inflates NO list.**
+> **TRANSFERS [THM-grade + MEASURED]. Two things are discharged — the two-sided/dimension worry AND
+> the twin-coset `Λ₀` step — so the deployed Stwo circle strip `(0.169, 0.207)` at `n=2²⁰, ρ=1/2` is a
+> worst-case LIST-SIZE budget at the deployed rate, putting Stwo on the SAME FOOTING AS GOLDILOCKS.**
+> It is **not** a claimable *soundness* radius: the list-size → proximity-gap conversion stays
+> self-averaging-gated (FRI route closed), exactly as for every FRI deployment — unchanged by this
+> audit. Two independent worries resolved: (1) the two-sided structure hosts NO extra collisions and
+> inflates NO list (monomial isometry, §2); (2) Stwo's genuine two-arc TWIN COSET still achieves the
+> subgroup `Λ₀` (§5.4 + Experiment D). What remains is only the universal soundness gate.
 
 **The one-line lemma (the whole audit).** Multiplication by the fixed **nowhere-zero** function `z^d`
 is a diagonal **Hamming isometry** that shifts the two-sided frequency window `{−d..d}` to the
@@ -43,22 +77,32 @@ is no separate "`k`" being doubled: `K` is both the deployed dimension and the R
 isometry lands on. The covered strip was always to be read at the deployed rate, and at the deployed
 rate the transfer is **exact**. [DERIV]
 
-**Robustness.** The lemma needs only that (i) the domain is nowhere-zero (`μ_n ⊆ F_{p²}^×`, and every
-circle point is a unit — true for subgroup, coset, and the Stwo **twin-coset**), and (ii) the code's
-frequency support is a **contiguous window** of the character group (any interval, shiftable to start
-at 0). It does **not** depend on the exact HLP dimension convention (`d+1` vs `2d+1` vs the FFT-space
-count) — any contiguous-window evaluation code on a unit domain is monomially equivalent to a
-one-sided RS of its own dimension. So even with the primary source unfetched (§1, Cloudflare-blocked),
-the audit stands on a structural fact the corpus already pins. [DERIV]
+**Robustness of the isometry (two-sided vs one-sided).** The isometry lemma needs only that (i) the
+domain is nowhere-zero (`μ_n ⊆ F_{p²}^×`, every circle point a unit — true for subgroup, coset, AND the
+Stwo twin-coset), and (ii) the frequency support is a **contiguous window** (any interval, shiftable to
+start at 0). It does **not** depend on the exact HLP dimension convention (`d+1` vs `2d+1` vs the
+FFT-space count) — any contiguous-window evaluation code on a unit domain is monomially equivalent to a
+one-sided RS of its own dimension. This equates the *two-sided and one-sided codes on whatever domain
+they live on*. [DERIV]
+
+**The separate twin-coset question (the judge's MEDIUM, now resolved).** The isometry above says the
+deployed code equals a **one-sided RS on the same domain `D`** — but if `D` is a genuine twin coset, it
+does **not** follow from the isometry that `RS[D, K]` achieves the *subgroup* value `Λ₀` (that would be
+a non-sequitur — the covered-strip theorem is proved for a subgroup `μ_N`). §5.4 settles this
+separately: a twin coset `D = aμ_g ∪ a^{−1}μ_g` is a **union of `B = N/d₀` full `μ_{d₀}`-cosets** (since
+`μ_{d₀} ⊆ μ_g`), the same decomposition a subgroup has, so the `Λ₀ = C(B, m/d₀)` classification
+transfers [THM-grade]; measured max-fibre `= Λ₀` on genuine twin cosets (Experiment D). Both the
+isometry (domain-fixed) and the twin-coset `Λ₀` step are needed, and both hold. [DERIV + MEASURED]
 
 ### Outcome taxonomy (methodology §7)
 
 | status | statement |
 |---|---|
-| **TRANSFERS [THM-grade + MEASURED]** | the covered-strip list bound transfers to the deployed circle code **exactly**, at the deployed dimension `K`/rate `ρ`. Full `F_{p²}` two-sided code: `Λ_max = Λ₀(K)` (monomial isometry to one-sided RS, §2; MEASURED — identical weight distributions and identical max-list profiles at every radius, §3). Deployed `F_p`-rational subcode: `Λ_max ≤ Λ₀(K)` (subcode; MEASURED sub-multiset). **The Stwo `(0.169, 0.207)` numbers become claimable** as a list-size budget. |
-| **NO OBSTRUCTION** | the two-sided-dim-`2d` window is not a list inflation — it is the deployed dimension `K` itself, reached by a diagonal isometry. No extra collisions past Johnson (MEASURED, §3C). |
-| **INHERITED GAP (unchanged)** | the soundness-bit conversion (list-size → proximity-gap radius) remains self-averaging-gated with the FRI-native route closed (`descent_e2_dial_attempt.md`), exactly as for Goldilocks/ethSTARK. This audit is about the **list-size** transport only; it does not touch the soundness gate. |
-| **MINOR RESIDUAL** | primary HLP 2024/278 unfetched (Cloudflare); the code structure is reconstructed from the corpus and the lemma is convention-independent (§1, §5). |
+| **TRANSPORT DISCHARGED [THM-grade + MEASURED]** | the two-sided-dim-`2d` structure is a diagonal **isometry** to a one-sided RS of the deployed dimension `K` (§2), NOT a list inflation. Full `F_{p²}` two-sided code: `Λ_max(D) = Λ_max(RS[D,K])` at every radius (MEASURED identical weight distributions and max-list profiles, §3B/C). The "~2k" was a `d`-vs-`K` mislabel (judge-confirmed). |
+| **TWIN-COSET Λ₀ RESOLVED [THM-grade + MEASURED]** | Stwo's genuine two-arc twin coset `D = aμ_g ∪ a^{−1}μ_g` is a union of `B = N/d₀` full `μ_{d₀}`-cosets, so the covered-strip `Λ₀ = C(B, m/d₀)` classification transfers (§5.4); measured max-fibre `= Λ₀ =` subgroup value on genuine twin cosets `p=31 (N=8)`, `p=127 (N=16)`, no extra collisions (§3D). |
+| **NET: Goldilocks-equivalent LIST-SIZE budget** | deployed Stwo circle code: `Λ_max ≤ Λ₀(K)` at the deployed rate `ρ = K/n`. The `(0.169, 0.207)` strip is a proved+measured worst-case **list-size** budget — same footing as Goldilocks. **Not** a claimable soundness radius. |
+| **INHERITED GAP (unchanged, universal)** | the list-size → proximity-gap **soundness** conversion stays self-averaging-gated, FRI route closed (`descent_e2_dial_attempt.md`), exactly as for Goldilocks/ethSTARK. This audit does not touch the soundness gate. |
+| **MINOR RESIDUALS** | (i) primary HLP 2024/278 unfetched (Cloudflare); code structure corpus-reconstructed + judge-source-verified; convention-independent (§1). (ii) the block-free norm-**rigidity** re-derivation on the twin coset is measured-consistent, not independently re-proved (the *structured* `Λ₀` count IS proved; §5.4). |
 
 ---
 
@@ -127,33 +171,51 @@ case is monomially rotated, not enlarged. [DERIV]
 
 ## 3. Numeric verification (`experiments/xline_rs_transport_check.py`, stdlib) [MEASURED]
 
-**(A) Monomial equivalence — exact, general.** `rowspace(z^d ⊙ C₂) == rowspace(RS[F_{p²}, D, K])`
-over `F_{p²}`, for `(p,n,d)` = `(7,8,1..3), (31,16,3), (31,32,5), (127,32,7)`, on **subgroup, coset,
-AND twin-coset** domains — **18/18 True**, both ranks `= K`. The twin-coset (the Stwo standard-position
-domain) passes identically. This is the lemma, verified directly.
+**(A) Monomial construction confirmation [tautological — construction + nondegeneracy].**
+`rowspace(z^d ⊙ C₂) == rowspace(RS[F_{p²}, D, K])`, `18/18 True`, ranks `= K`, on subgroup/coset/twin-
+coset for `(p,n,d)` up to `(127,32,7)`. *Honest label:* the twisted rows literally **are** the RS rows
+(`z^d·z^j = z^{j+d}`), so equality holds by construction — (A) confirms the code is built correctly and
+the generators stay independent (rank `K`, nondegenerate) on each domain, **not** an independent test of
+the isometry (which is the theorem of §2).
 
-**(B) Weight-distribution / list equality — full `F_{p²}` enumeration** (`p=7, n=8, F_49`):
+**(B) Weight-distribution equality [mechanism confirmation, rate 3/8 — NOT ρ=1/2]** (`p=7, n=8, F_49`):
 ```
   d=1, K=3:  |C2| = |RS[K]| = 117649 (=49^3)
     weight-dist(C2) == weight-dist(RS[K]) : True     wdist = {0:1, 6:1344, 7:16512, 8:99792}
     F_p-rational subcode |·| = 343 (=p^K),  wdist = {0:1, 6:168, 7:48, 8:126}  sub-multiset: True
 ```
-Identical weight distributions ⟹ identical list-decoding (a stronger check than needed). The deployed
-`F_p`-rational code is a genuine subcode (`p^K` vs `(p²)^K` codewords; MDS min-distance `n−K+1=6`).
+Two-sided `C2` and one-sided `RS[K]` have identical weight distributions ⟹ identical list-decoding; the
+deployed `F_p`-rational code is a genuine subcode (MDS min-distance `n−K+1=6`). *This confirms the
+two-sided==one-sided mechanism at a small rate; it is not a ρ=1/2 deployed-rate validation.*
 
-**(C) Worst-case list profile at every radius — full enumeration** (`p=3, n=4, F_9`):
+**(C) Worst-case list profile [mechanism confirmation, rate 3/4 — NOT ρ=1/2]** (`p=3, n=4, F_9`):
 ```
   radius r        :  0    1    2    3    4
-  maxlist C2      :  1    1   49  273  729
-  maxlist RS[K]   :  1    1   49  273  729      C2 == RS at every radius : True
+  maxlist C2      :  1    1   49  273  729      C2 == RS at every radius : True
+  maxlist RS[K]   :  1    1   49  273  729
   maxlist F_p-rat :  1    1   13   21   27      F_p-rat <= C2 at every r : True
 ```
-The two-sided code and the one-sided RS have **identical** max-list profiles at every radius (the
-isometry, directly observed); the deployed `F_p`-rational list is strictly bounded by it. **The
-two-sided structure hosts no extra collisions.**
+`C2` and `RS[K]` have identical max-list profiles at every radius (the isometry, directly observed);
+the deployed `F_p`-rational list is bounded by it. *Small-rate mechanism confirmation, not ρ=1/2.*
 
-*(A) is the rigorous, parameter-general evidence; (B)/(C) corroborate at the scales where full
-`F_{p²}` enumeration is feasible.*
+**(D) TWIN-COSET `Λ₀` [the MEDIUM, settled].** Max syndrome-fibre (`= Λ_max` via the fibre↔list
+dictionary) on subgroup / single-coset / **genuine twin coset**, vs `Λ₀ = C(B, m/d₀)`:
+```
+   p   N  m  w | Lambda_0  d0  B | subgroup  coset   TWIN | genuine? twin<=L0?
+  31   8  4  2 |        2   4  2 |        2      2      2  |   True      True
+  31   8  4  1 |        6   2  4 |        6      6      6  |   True      True
+ 127  16  8  2 |        6   4  4 |        6      6      6  |   True      True
+ 127  16  8  3 |        6   4  4 |        6      6      6  |   True      True
+```
+On genuine twin cosets (verified NOT a single subgroup coset), **`Λ_max(twin) = Λ_max(subgroup) = Λ₀`**
+in every case — the two-arc structure hosts **no** extra worst-case collisions. (`w≥2` ⟹ the gas null
+over `F_{p²}` is negligible, so the max fibre is the structured `Λ₀`; the `w=1` row includes the
+mild-gas regime and still gives exactly `Λ₀`.) This settles the judge's MEDIUM: `RS[twin-coset, K]`
+achieves the subgroup `Λ₀`. See §5.4 for the structural reason.
+
+*Evidence hierarchy: §2 (the isometry) is the parameter-general theorem for the two-sided/dimension
+question; §5.4 (the `μ_{d₀}`-coset decomposition) is the theorem-grade argument for the twin-coset;
+(A)–(D) are the numeric confirmations at feasible scales.*
 
 ---
 
@@ -169,10 +231,14 @@ for the list-size statement:
 > `n=2²⁰, ρ=1/2`: **budget-strip `(0.169, 0.207)`, `δ* = 0.331` vs `δ_J = 0.293`**, a proved
 > worst-case list-size radius past Johnson for Stwo. [THM-grade + MEASURED]
 
-The only reason "budget" and not the full soundness radius: the **list-size → proximity-gap
-soundness** conversion is still gated on arithmetic self-averaging (FRI-native route closed,
-`descent_e2_dial_attempt.md`) — identical to Goldilocks/ethSTARK, and **outside this audit's scope**.
-This audit closes the *transport* gap (list-size on the deployed code), not the *soundness* gate.
+Both list-size worries are now discharged — the two-sided/dimension transport (§2) **and** the
+twin-coset `Λ₀` step (§5.4) — so this is a proved+measured worst-case **list-size** budget on the
+deployed code, at the deployed rate. The only reason "budget" and not the full soundness radius: the
+**list-size → proximity-gap soundness** conversion is still gated on arithmetic self-averaging
+(FRI-native route closed, `descent_e2_dial_attempt.md`) — identical to Goldilocks/ethSTARK, and
+**outside this audit's scope**. Stwo is now on exactly the **same footing as Goldilocks**: a
+Goldilocks-equivalent list-size budget, soundness-gated identically. This audit closes the *transport*
+and *twin-coset* gaps; it does not touch the universal *soundness* gate.
 
 ---
 
@@ -188,12 +254,30 @@ This audit closes the *transport* gap (list-size on the deployed code), not the 
 3. **Rate must be read as `ρ = K/n` (deployed dimension / domain), not `d/n`.** The `(0.169, 0.207)`
    numbers use the true code dimension `K`; a naive `d/n` would be the off-by-2× error the F3 caveat
    feared, and it is avoided by using `K`. Stwo's "rate/blowup" is `K/n` by definition, so consistent.
-4. **Twin-coset domain:** verified (§3A) that the monomial isometry holds on the twin-coset (two
-   inversion-closed cosets); the covered-strip `Λ₀` count, established for a single coset, transfers to
-   the twin-coset because the isometry lands it on the one-sided RS on the *same* domain. [MEASURED +
-   DERIV]
-5. **The `A=A^{−1}` stratum and `d₀|m` caveats** of `circle_covered_strip_transfer.md` §6 are
-   orthogonal to transport and carry over unchanged.
+4. **Twin-coset `Λ₀` — RESOLVED (was the judge's MEDIUM; the original claim here was a non-sequitur).**
+   The isometry (§2) equates the two-sided and one-sided codes *on a fixed domain* only; it does **not**
+   by itself give that `RS[twin-coset, K]` achieves the *subgroup* value `Λ₀` (the covered-strip theorem
+   is proved for a subgroup `μ_N`). A single standard-position coset reduces to the subgroup by a
+   dilation (a monomial equivalence), but Stwo's genuine **two-arc** twin coset is not a coset of any
+   subgroup. It is settled by a separate structural fact:
+   > **Lemma (twin coset = union of `B` full `μ_{d₀}`-cosets).** With `d₀ =` least 2-power `> w` and
+   > `d₀ ≤ g = N/2` (always in the strip, `γ < 1/2`), `μ_{d₀} ⊆ μ_g`, so each arc `aμ_g`, `a^{−1}μ_g` is
+   > a union of `g/d₀` full `μ_{d₀}`-cosets, and `D = aμ_g ∪ a^{−1}μ_g` is a union of `B = N/d₀` full
+   > `μ_{d₀}`-cosets — the **same** `μ_{d₀}`-coset decomposition a subgroup `μ_N` has. The covered-strip
+   > structured classification (G1) — structured collision differences are exchanges of full
+   > `μ_{d₀}`-cosets, count `Λ₀ = C(B, m/d₀)` — depends only on that decomposition, so it transfers to the
+   > twin coset **verbatim**. [THM-grade]
+
+   Measured (§3D): max-fibre `= Λ₀ =` subgroup value on genuine twin cosets `p=31 (N=8)`, `p=127 (N=16)`,
+   `w=1,2,3` — no extra collisions, even though the twin coset is inversion-closed (`D = D^{−1}`, so the
+   `A=A^{−1}` stratum is *native* there, and it still does not inflate the max fibre). **Minor residual:**
+   this proves the *structured* `Λ₀` count and measures the full `Λ_max`; the block-free norm-**rigidity**
+   (no block-free collision survives above `γ*`) is proved on the subgroup and here **measured-consistent**
+   on the twin coset, not independently re-derived via a norm bound on the twisted two-arc syndrome.
+   [THM-grade structured + MEASURED full `Λ_max`]
+5. **The `A=A^{−1}` stratum and `d₀|m` caveats** of `circle_covered_strip_transfer.md` §6 carry over
+   unchanged (the `A=A^{−1}` stratum is where the 62-bit budget locally weakens to 31; on the twin coset
+   it is native but measured sub-dominant, §3D).
 
 Pun guard (§5): "x-line," "fold," "circle code" are used as the literal HLP objects (evaluation code,
 squaring map, AG code), and the transport is a literal diagonal isometry, not a shared word. ✓
@@ -204,23 +288,27 @@ squaring map, AG code), and the transport is a literal diagonal isometry, not a 
 
 | claim | status |
 |---|---|
-| deployed circle code = two-sided Laurent window `{−d..d}`, dim `K=2d+1`, `F_p`-rational subcode | **[UNVERIFIED source, corpus-reconstructed]** §1 |
-| `z^{−a}` (unit) is a diagonal Hamming isometry; maps contiguous-window code onto one-sided `RS[K]` | **[THM-grade]** §2 |
-| ⟹ `Λ_max(two-sided F_{p²} code) = Λ₀(K)` exactly; `Λ_max(deployed F_p-rational) ≤ Λ₀(K)` | **[THM-grade]** §2 + **[MEASURED]** §3 |
-| monomial equivalence holds on subgroup/coset/twin-coset, 18/18, ranks `=K` | **[MEASURED]** §3A |
-| two-sided C2 and one-sided RS[K] identical weight distributions (`49^3` full enum) | **[MEASURED]** §3B |
-| C2 and RS[K] identical max-list profiles at every radius; F_p-rational `≤`; no extra collisions | **[MEASURED]** §3C |
-| the "~2k" is the deployed dimension `K` (= rate `ρ=K/n`), not a list inflation | **[DERIV]** §0, §5.3 |
-| **deployed Stwo strip `(0.169,0.207)` becomes claimable** (list-size, at deployed rate) | **[THM-grade + MEASURED]** §4 |
-| soundness conversion still self-averaging-gated (FRI route closed) — outside this audit | **[inherited, unchanged]** §4, §5.1 |
-| lemma convention-independent (contiguous window); twin-coset verified | **[DERIV + MEASURED]** §5 |
+| deployed circle code = two-sided Laurent window `{−d..d}`, dim `K=2d+1`, `F_p`-rational subcode | **[UNVERIFIED source, corpus-reconstructed + judge-source-verified]** §1 |
+| `z^{−a}` (unit) is a diagonal Hamming isometry; maps contiguous-window code onto one-sided `RS[D,K]` | **[THM-grade]** §2 |
+| ⟹ deployed code's `Λ_max` = one-sided `RS[D,K]`'s `Λ_max` at every radius (dim `K`, not `2K`) | **[THM-grade]** §2 + **[MEASURED]** §3B/C |
+| "~2k" is the deployed dimension `K` (= rate `ρ=K/n`), a `d`-vs-`K` mislabel, not a list inflation | **[DERIV, judge-confirmed]** §0, §5.3 |
+| **twin coset `D=aμ_g∪a^{−1}μ_g` = union of `B=N/d₀` full `μ_{d₀}`-cosets ⟹ structured `Λ₀` transfers** | **[THM-grade]** §5.4 |
+| genuine-twin-coset max-fibre `= Λ₀ =` subgroup value (`p=31 N=8`, `p=127 N=16`, `w=1,2,3`); no extra collisions | **[MEASURED]** §3D |
+| block-free norm-**rigidity** on the twin coset: measured-consistent, not independently re-proved | **[MEASURED, minor residual]** §5.4 |
+| (A) rowspace equality is tautological (construction confirm); (B)/(C) are rate 3/8, 3/4 mechanism checks, not ρ=1/2 | **[MEASURED, relabelled]** §3 |
+| deployed Stwo strip `(0.169,0.207)` = worst-case **list-size** budget, Goldilocks-equivalent (NOT claimable soundness) | **[THM-grade + MEASURED]** §4 |
+| soundness conversion still self-averaging-gated (FRI route closed) — universal, outside this audit | **[inherited, unchanged]** §4, §5.1 |
 
-**Bottom line:** the standing F3 transport caveat is discharged. The two-sided-dim-`2d` structure is a
-diagonal isometry to a one-sided RS of the deployed dimension, so the covered-strip list bound applies
-to the deployed Stwo code verbatim at the deployed rate — `Λ_max ≤ Λ₀(K)`, budget-strip `(0.169, 0.207)`.
-The remaining conditionality on the deployed number is **only** the soundness gate shared by every FRI
-deployment, which this audit does not touch.
+**Bottom line:** BOTH standing worries are discharged — the transport (two-sided-dim structure is a
+diagonal isometry to one-sided `RS[D,K]` of the deployed dimension) AND the twin-coset step (Stwo's
+two-arc domain is a union of `B` full `μ_{d₀}`-cosets, so it achieves the subgroup `Λ₀`; measured). The
+deployed Stwo circle code has `Λ_max ≤ Λ₀(K)` at the deployed rate, a Goldilocks-equivalent worst-case
+**list-size** budget, strip `(0.169, 0.207)`. The **only** remaining conditionality on the deployed
+number is the soundness gate shared by every FRI deployment (self-averaging, FRI route closed), which
+this audit does not touch. Minor residual: the block-free rigidity on the twin coset is measured, not
+independently re-proved via the twisted-syndrome norm bound.
 
-*Artifact: `experiments/xline_rs_transport_check.py` — monomial-equivalence rank check over `F_{p²}`
-(subgroup/coset/twin-coset), full-enumeration weight distributions (`p=7`), max-list profiles (`p=3`).
+*Artifact: `experiments/xline_rs_transport_check.py` — (A) monomial-construction rank check over `F_{p²}`
+(subgroup/coset/twin-coset), (B) full-enumeration weight distributions (`p=7`), (C) max-list profiles
+(`p=3`), (D) twin-coset max-fibre vs `Λ₀` on genuine two-arc domains (`p=31, p=127`).
 Pure stdlib, `< 3` min. No existing files edited; no commit (orchestrator commits).*
