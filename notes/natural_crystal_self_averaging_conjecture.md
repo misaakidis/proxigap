@@ -142,6 +142,42 @@ ring bipartite — a genuine rhyme, tagged [ANALOGY], **not** a shared mechanism
 Longer-range couplings on the ring can reintroduce frustration, which is precisely the
 long-range regime (§1.3) where the conjecture stops being trivial.
 
+### 1.6 The modern quantitative form: competing-orderings / glass-forming-ability [PHYSICS, cited: Tanaka group PRX 2018; Perim et al. 2016; grounding added 2026-07-23]
+
+The classical Toulouse frustration criterion (§1.5) has a modern, *quantitative* successor that
+sharpens exactly the clause the conjecture needs. The glass-forming-ability (GFA) literature
+recasts "frustration" as **competing orderings**: a system glasses to the degree that it hosts
+**multiple distinct structures of similar energy but incompatible symmetry**, which compete and
+mutually block each other from reaching the critical nucleus — the *confusion principle*.
+[PHYSICS, cited: H. Tanaka group, "Glass Forming Ability in Systems with Competing Orderings,"
+Phys. Rev. X 8, 021040 (2018); Perim et al., "Predicting Bulk Metallic Glass Forming Ability with
+the Thermodynamic Density of Competing Crystalline States," arXiv:1601.08233 — a computable
+descriptor: the density of near-degenerate crystalline competitors predicts GFA.] High GFA ⇔ many
+incompatible competitors; **low GFA (readily crystallizes, does not glass) ⇔ a single dominant
+ordering with no incompatible competitor.**
+
+**Why this grounds the conjecture more tightly than bare frustration [ANALOGY, over a [PHYSICS]
+predictor].** Read across the dictionary (§2.1): μ_n's structure has a **single, classified,
+dominant ordering** — the `μ_{d₀}`-coset condensate hierarchy (the `Λ₀` stratum of `audit_norm_
+per_rung_PROMOTED.md`). There is **no incompatible competing ordering** of comparable weight: the
+Frobenius/`f`-structure produces one coset lattice, not several mutually-frustrating ones (contrast
+the ADDITIVE domains, where BKR subspace-polynomial configurations ARE a native competing family —
+`it_lens_for_fri_starks.md` §3.2 — exactly the "competing orderings" that, on the frustration
+reading, would predict those domains DO glass, matching that the additive side hosts the known
+super-poly list construction). So the competing-orderings predictor comes out **low-GFA / no-glass
+for μ_n and high-GFA / glass for additive domains** — reproducing, from the physics side, the same
+additive-vs-multiplicative asymmetry the deep-hole `(x−a)`-twist exposed arithmetically
+(`deep_hole_counterexample_attempt.md`: multiplicative deep holes collapse to the single condensate
+stratum; additive ones do not). Two independent readings — arithmetic (twist collapse) and physical
+(no competing ordering) — predict the same no-glass, which is the honest strength of the grounding.
+
+**Fence (unchanged, reinforced §3.6):** this is a *predictor*, not a proof — GFA descriptors are
+heuristics, the glass transition is unsolved, and the transfer to μ_n is [ANALOGY] (exact only at
+the partition-function level; "helium does not know about μ_n"). The competing-orderings criterion
+makes the conjecture's clause **falsifiable in the physics** (find an incompatible competing coset
+ordering on μ_n and it would predict glass) and grounds "screw ⇒ no glass" in a live, cited,
+quantitative literature rather than a bare analogy — but it does not touch C1's proof status.
+
 ---
 
 ## 2. The correspondence, and where it becomes non-trivial
