@@ -1,0 +1,1 @@
+n=16 k=8 a=10  n-k=8  aJ=11.3  a>n-k=True => OPEN worst |Gamma|=1 Nbar=0 ; CTRL=262193
