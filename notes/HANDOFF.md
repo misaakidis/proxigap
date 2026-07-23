@@ -1,8 +1,8 @@
 # HANDOFF — Information Crystals / Proximity Prize work
 
-*2026-07-22. Orientation for a parallel agent, a future session, or the user. Read this
-first. The discipline of this whole effort: state exactly what is PROVED, what is MEASURED,
-what is CONJECTURAL, and what is ANALOGY — and never let the (beautiful) physical framing
+*2026-07-22 (updated 2026-07-23). Orientation for a parallel agent, a future session, or the
+user. Read this first. The discipline of this whole effort: state exactly what is PROVED, what is
+MEASURED, what is CONJECTURAL, and what is ANALOGY — and never let the (beautiful) physical framing
 masquerade as the contribution.*
 
 ## 1. THE PROJECT AND THE REAL CONTRIBUTION
@@ -30,6 +30,19 @@ material — NOT the contribution. (See notes/what_do_we_contribute.md — the r
 - C1 [CONJECTURE, amended]: over the prime ensemble, quenched = annealed up to poly(n);
   primes interchangeable up to a CLASSIFIED SPARSE family of exceptional primes with bounded
   effect (= "no glass phase").
+- **C1 RELOCATED (2026-07-23) — the single biggest status shift.** The FIXED-WORD `Λ_max=Λ₀` at
+  the deployed prize box is now a [THM] (frozen strip: deployed `p≈2^200` is above both the
+  ~146-bit injectivity threshold and the ~175-bit list constraint; T1 + a Pascal identity). So C1
+  is NO LONGER needed for the fixed-word problem at deployment. **C1's sole remaining residual is
+  the HIGH-DEGREE LINE SECTOR** of the degree-stratified cluster theorem (T4): `C+⟨f₂⟩` with
+  high-degree generator `f₂` has no in-phase RS superset, so rigidity can't reach it. That sector
+  is under active attack (workflow, §8). See `notes/FLAGSHIP_PROOF_LEDGER.md` (canonical status of
+  T1–T5, C1 + Lean sorry-audit) and `notes/STATUS_convolution_residual_inequality.md`.
+- **The Hamiltonian [DERIV, VERIFIED] (2026-07-23).** `Λ_max` = worst-case ground-state degeneracy
+  of a circulant Dirichlet-coupled diluted spin chain on `μ_n`; soundness = spectral gap; fold =
+  block-spin RG; `f=ord_n(p)` = mode degeneracy. Placed in paper Part I core (`our_hamiltonian.md`,
+  `machine_has_a_hamiltonian.md`; magnetism physics fenced to the analogy appendix,
+  `magnetism_and_information.md`, `natural_crystal_self_averaging_conjecture.md`).
 - Exceptional primes {1217,1249,2113,2273,2657} [MEASURED]; resultant discriminator
   (predictive 5/5); disguise ceiling; capacity law (quenched=annealed death, Poisson). The
   mining study: planted-defect fields are effectively impossible + defender wins.
@@ -60,6 +73,11 @@ This session retracted many; the retractions ARE part of the honest record:
 - "recursion regenerates certainty" -> NO; recursion is a SIZE compactor; doubt only
   ACCUMULATES (logarithmically, log2 k bits over k hops). Recursive Fiat-Shamir soundness is
   genuinely OPEN.
+- (2026-07-23) the convolution activity `Σ_S C(n/4,(m−|S|)/4) ≤ Λ₀` (translate_cluster_hierarchy
+  §2/§4/§5) is FALSE: it over-counts (condensate can't reoccupy the seed's cosets). Correct
+  activity `C(n/4−τ(S),·)`; the true fibre decomposition is now a [THM]. See STATUS note.
+- (2026-07-23) the "t is load-bearing beyond the size-floor" injection headline was REFUTED by its
+  own verifier (artifact of an impossible coset-floor `s/4` vs the honest `⌈s/3⌉`).
 
 ## 5. EXACT CROSS-FIELD BRIDGES (real, citable — the honest yield of the exploration)
 - CRYSTALS-Kyber/Dilithium rings ARE our cyclotomic lattices; Kyber's incomplete NTT = our
@@ -101,8 +119,13 @@ ONLY for transducer functions, ill-posed for compute/certify; beyond_silicon not
   <P(12)> (m=12 defect edge; experiments/defect_edge_m12.py). Run in a STABLE long-running
   env; both resume from incremental JSON. Container here restarts every ~1-2h and kills them
   before first checkpoint.
-- IN FLIGHT: the "insightful-directions" research round (a workflow) — commits its ranked
-  note to the feature branch; MERGE it into main when it lands.
+- IN FLIGHT (2026-07-23): the HIGH-DEGREE LINE SECTOR attack (workflow) — four angles (algebraic
+  RS-locator packing; Lemma A2 small-e₂ gas; FRI descent + large-e₂=near-codeword reduction;
+  counterexample hunt), adversarially verified. This is the sole remaining C1 residual (§2); the
+  deployable FRI/large-e₂ case may close, the small-e₂ generic case is C1 proper. FOLD verified
+  results into main + FLAGSHIP_PROOF_LEDGER when it lands.
+- Prior: the "insightful-directions" and proof-campaign rounds have landed; the convolution-residual
+  workflow landed the retraction + sharpened reduction (§4, STATUS note).
 
 ## 9. GIT & WORKFLOW
 - MAIN is now the working branch (merged all 182+ session commits). Commit on main;
@@ -114,9 +137,11 @@ ONLY for transducer functions, ill-posed for compute/certify; beyond_silicon not
 ## 10. NOTES MAP (where to find what)
 - Re-anchoring/scope: what_do_we_contribute.md, rethink_and_ideas.md, paper2_crystallic_
   machine_scoping.md, paper_v4_prep.md.
-- Core math: audit_norm_per_rung_PROMOTED.md, incomplete_splitting_delineation.md,
+- Core math: FLAGSHIP_PROOF_LEDGER.md (START HERE — canonical T1–T5/C1 status + Lean audit),
+  audit_norm_per_rung_PROMOTED.md, incomplete_splitting_delineation.md,
   cluster_count_covered_cells_degree_stratified.md, prize_claim_envelopes_in_phase.md,
-  general_crystal_theorems_G1-G4.md, glass_reading_of_self_averaging.md.
+  general_crystal_theorems_G1-G4.md, glass_reading_of_self_averaging.md,
+  STATUS_convolution_residual_inequality.md, our_hamiltonian.md.
 - Conjecture/evidence: pte_bridge_and_pure_products.md, pte_discriminator_predictive_tests.md,
   gas_death_capacity_law.md, adversarial_parameter_mining.md.
 - Exact bridges: pq_crystals_connections.md, ads_cft_connection.md, tensor_framing.md,
