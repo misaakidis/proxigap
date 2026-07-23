@@ -23,8 +23,11 @@ Grow the crystal, classify it, melt it, disorder it.
 
 One sentence: *we grow an information crystal and prove where it melts.*
 
-## Movement II — THE MACHINE (Part II; "Holographic Machines" vs "Crystallic Machines",
-user decides)
+## Movement II — THE MACHINE (Part II; TITLE DECIDED 2026-07-23: **"Holographic
+Machines"** — user ratified, object-first restructure; see
+part_two_object_first_restructure.md for the operative v4 beat order: the crystal
+computes → records are holograms → BFLS/zkSNARK lineage → this is the Turing → the
+thing in nature; von Neumann anatomy moves to Crystalware)
 
 The v3 narrative, now with the algebraic spine this session added:
 
@@ -112,8 +115,8 @@ way — from crystals' information properties back to machines.
 
 ## Open decisions (unchanged, user's)
 
-- Title of Movement II: "Holographic Machines" (names the novelty; collision risk) vs
-  "Crystallic Machines" (collision-free; ties to Movement III's ladder). Evidence
-  package: hologram_memory_or_processor.md §4.
+- ~~Title of Movement II~~ DECIDED 2026-07-23: **"Holographic Machines"** (user
+  ratified; the object-first restructure makes the name historical — §§1–2 are about
+  the holograph and the lineage that coined the word (BFLS) — not metaphorical).
 - GO for writing the paper (nothing drafted until then).
 - Candidate Amendment 7 (ban "norm residue") — pending ratification.

@@ -90,9 +90,9 @@ place, and Part II stops carrying a detour.
 
 ## 4. Open calls (user's, updated)
 
-1. §1 opening variant: (a) crystal-computes, (b) hologram observation, (c) rigid
-   residue — or a-then-b (my lean).
-2. Title (standing; object-first frame mildly favors "Holographic Machines").
+1. ~~§1 opening variant~~ DECIDED: (a) CRYSTAL-COMPUTES FIRST, then the hologram
+   observation nests (a-then-b). User: "crystal computes 1st."
+2. ~~Title~~ DECIDED: **"Holographic Machines"**. User ratified same turn.
 3. §4 exhibit: 23-element census table (my lean) vs noble-column placement table.
 4. Crystalware §2 depth: full four-row dichotomy ledger with strength column (my
    lean) vs monoid+crystal rows only.
