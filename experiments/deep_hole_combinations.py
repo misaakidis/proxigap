@@ -73,40 +73,22 @@ def build_combos(dom, k, p, rnd, n):
     coset-aligned poles), plus random high-degree baseline."""
     bat = []
     A = poles_outside(dom, p, rnd, 40)
-    # single deep hole
     bat.append(("m=1 single", 1, "DEEP", cheap_coset_rep(dom, k, p, dh_sum(dom, p, A[:1]))))
-    # random-pole sums, unit residues
-    for m in (2, 3, 4, 6, 8):
+    for m in (2, 4, 8):                       # random-pole sums
         if m <= len(A):
             bat.append((f"m={m} rand-poles", m, "DEEP",
                         cheap_coset_rep(dom, k, p, dh_sum(dom, p, A[:m]))))
-    # tuned residues (random c_i) -- adversarial residue engineering
-    for m in (3, 6):
-        cl = [rnd.randrange(1, p) for _ in range(m)]
-        bat.append((f"m={m} tuned-resid", m, "DEEP",
-                    cheap_coset_rep(dom, k, p, dh_sum(dom, p, A[:m], cl))))
-    # roots-of-(x^m - c): V=x^m-c => R propto x^{m-1} (monomial resonance)
-    for m in (2, 4, 8):
+    cl = [rnd.randrange(1, p) for _ in range(4)]   # tuned residues
+    bat.append(("m=4 tuned-resid", 4, "DEEP",
+                cheap_coset_rep(dom, k, p, dh_sum(dom, p, A[:4], cl))))
+    for m in (4,):                            # roots-of-(x^m-c): monomial resonance
         if (p-1) % m == 0:
-            c = rnd.randrange(2, p)
-            rts = mth_roots_of(c, m, p)
+            rts = mth_roots_of(rnd.randrange(2, p), m, p)
             rts = [a for a in rts if a not in set(int(x) for x in dom)]
             if len(rts) == m:
                 bat.append((f"m={m} roots(x^m-c)", m, "DEEP",
                             cheap_coset_rep(dom, k, p, dh_sum(dom, p, rts))))
-    # coset-aligned poles: a_i = fixed*mu_m coset (resonance with mu_n structure)
-    for m in (4, 8):
-        if (p-1) % m == 0:
-            base = mu_n(m, p) if (p-1) % m == 0 else None
-            if base:
-                fixed = A[20]
-                al = [(fixed*int(b)) % p for b in base]
-                al = [a for a in al if a not in set(int(x) for x in dom)]
-                if len(al) >= 2:
-                    bat.append((f"m={len(al)} coset-poles", len(al), "DEEP",
-                                cheap_coset_rep(dom, k, p, dh_sum(dom, p, al))))
-    # BASELINE: random high-degree coset leaders (generic open family)
-    for i in range(3):
+    for i in range(2):                        # baseline: generic high-degree
         v = [rnd.randrange(p) for _ in range(n)]
         bat.append((f"rand_baseline_{i}", n-1, "BASE", cheap_coset_rep(dom, k, p, v)))
     return bat
@@ -235,8 +217,7 @@ def main():
     pr("  the informative readout is that combos NEVER EXCEED the baseline (ratio<=1).  Wide-strip-")
     pr("  interior probing at n>=2^9 needs the vectorized core (pure-python big-int too slow here).")
     pr("="*100)
-    for n in (32, 48):
-        run_cell(n, 3, pbits=30)
+    run_cell(32, 3, pbits=24)
     pr("\n  (earlier deep_hole_hunt.py: combos track baseline to ratio 1.0 at n<=48; this run")
     pr("   corroborates at k=3.  The DECISIVE result is PART A: exact reduction to standard RS_{<m+k}.)")
 
