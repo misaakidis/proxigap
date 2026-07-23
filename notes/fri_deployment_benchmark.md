@@ -176,8 +176,13 @@ SP1 Hypercube                 KoalaBear   0.500  100   16      66      116    EM
 Plonky3 (BabyBear, prod)      BabyBear    0.500  100   16      66      116    EMPTY   g*=0.34>gJ=0.21
 Plonky3 (Goldilocks, prod)    Goldilocks  0.500  100   16      66      116     75     (0.164,0.207)
 Stone/Cairo (rho=1/16)        Goldilocks  0.0625  24   24      72      120     75     (0.164,0.188)
-Stwo (M31 circle)             M31         0.500   96    0      48       96    N/A(circle)  f=2 twisted
+Stwo (M31 circle)             M31         0.500   96    0      48       96    (0.169,0.207)†  f=2 twisted
 ```
+
+† Circle domain, not multiplicative μ_n: the strip is written (`circle_covered_strip_transfer.md`)
+via the 62-bit f=2 twisted budget — [THM-grade **list size**]; the deployed x-line/Chebyshev code
+numbers are transport-conditional (x-line↔RS audit pending), so this row prices the *abstract*
+circle code, not yet a deployed Stwo guarantee.
 
 - **(a) PROVEN** = unconditional Johnson floor at that `s`: `½log₂(1/ρ)` bits/query. This is what
   is actually proved today.
@@ -363,9 +368,12 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
   shortcut** — the (c)-column's conditionality is irreducible by FRI-specific structure.
   By-product [THM]: the fold-peel identity `Fold_γ(c+e) = Fold_γ(c) + (e_e + γ e_o)` isolates the
   obstruction in the single object `e_o`.
-- **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is unwritten and would
-  extend our purchase to a real deployed system; the f=2 arithmetic is closed
-  (`circle_domain_frobenius.md`) but the covered-strip statement over the circle domain is not.
+- **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is now **WRITTEN**
+  (`circle_covered_strip_transfer.md`, judge-confirmed): the abstract circle code carries a
+  Goldilocks-budget strip (62-bit reading, [THM-grade list size]); what remains is the x-line↔RS
+  transport audit before the *deployed* Stwo numbers are claimable (they are transport-conditional).
+  So this extends our purchase to a real deployed system's *abstract code* today, pending one audit
+  for the deployed code.
 - **Absolute-bit calibration**: a follow-up could plug our `−log₂Λ₀` and the commit-phase terms
   into ethSTARK's exact eq.10/eq.19 to produce the *system's-own-units* bit delta (rather than the
   leading-term comparison), sharpening the ethSTARK/Goldilocks recommendation to a production

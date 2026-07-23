@@ -41,8 +41,8 @@ bits/query** gain from a proved radius `δ* = 0.5615 > δ_J = 0.4167` (still sho
 `δ_cap = 0.75`). At Track A's representative `n = 2²⁰` the strip is wider and the deltas grow to
 **−25/−33/−47 queries (32–34%)** and **+30.7/+54.1 bits** at `s=79/140`.
 
-**THE CONDITIONALITY (on every headline number).** These price **what the descent lemma would
-buy, not a soundness bound we hold.** Our theorem proves the *list SIZE* `Λ_max = Λ₀` at `δ*`
+**THE CONDITIONALITY (on every headline number).** These price **what proving the self-averaging
+conjecture would buy, not a soundness bound we hold.** Our theorem proves the *list SIZE* `Λ_max = Λ₀` at `δ*`
 [THM, `audit_norm_per_rung_PROMOTED.md`]. Converting a list-size bound into the proximity-gap /
 soundness radius that eq. (10)'s query term actually needs requires the **list→proximity-gap
 transfer**, which is [THM] only for scalar / near-codeword / low-degree lines and **OPEN for the
@@ -226,8 +226,11 @@ insecure. PUN GUARD: "list size" (proved, `Λ₀`) and "proximity-gap error" (wh
 kept distinct — their identification is exactly the OPEN transfer, not assumed.
 
 **Follow-ups.** (a) Formula-level re-audit of eq. (10)'s two commit constants against a clean PDF
-render (only affects the non-bindingness margin, not the headline). (b) If the descent lemma
-(`cluster_count...§8`, `e₂`-dial) is discharged for the fold line, §3 becomes an unconditional
-system's-own-units improvement — the single highest-value FRI-native open task, now quantified in
-ethSTARK's own bits (~30% queries / +25–50 bits). (c) The same calibration for a Goldilocks (64-bit)
+render (only affects the non-bindingness margin, not the headline). (b) The descent lemma
+(`cluster_count...§8`, `e₂`-dial) that would make §3 unconditional is now **RESOLVED NEGATIVE**
+(`descent_e2_dial_attempt.md`, judge-confirmed): the fold line escapes both [THM] escape sectors
+(low-degree AND low-weight/near-codeword), so there is **no FRI-native shortcut** — §3's
+soundness conversion is gated on the arithmetic self-averaging conjecture itself, not on a missing
+FRI-specific lemma. The ~30% / +25–50 bits therefore prices what self-averaging would buy, with
+its perimeter now known to be irreducible by FRI structure. (c) The same calibration for a Goldilocks (64-bit)
 deployment is a one-line change (`log₂p`, `n`) and would extend the number to Plonky3-Goldilocks/Miden.
