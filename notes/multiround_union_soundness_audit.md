@@ -209,7 +209,7 @@ supported, with no known attack.
 | "union bounds applied across multiple rounds; `≤ n` bad `α`/round" | **[VERIFIED src, corroborating]** FRI-soundness-literature search snippet |
 | BCIKS 2020/654 PDF read directly | **[UNVERIFIED — Cloudflare 403]** — theorem obtained via ethSTARK's verbatim quotation instead |
 | DEEP-FRI 2019/336 eprint PDF | **[UNVERIFIED direct — Cloudflare 403]**; **[VERIFIED src]** via the Toronto author mirror |
-| 2026/858 (threshold halving) & 2026/861 (action-orbit) — past-Johnson FRI soundness, per-round & sub-`δ*` | **[UNVERIFIED — title/snippet only, Cloudflare]** — the one outstanding read before "open at `δ*`" is certain |
+| 2026/858 (threshold halving) & 2026/861 (action-orbit) — past-Johnson FRI soundness | **[VERIFIED-ABSTRACT]** re-read (`paper_readiness_verification.md`): **858's "sub-`δ*`" snippet-read was WRONG** — 858 proves soundness up to **capacity `1−ρ`** via a route that AVOIDS worst-case list size; the "halving" is a **2× query cost**, not a `δ/2` radius. So 858 **complements, does not subsume** our worst-case-list-size result (conclusion "doesn't close our sector" unchanged; reason corrected). 861 = orthogonal (pun-distinct challenge-orbits). PDFs still Cloudflare-blocked (full read outstanding). |
 | union closes for covered sectors, open for folding-vulnerable line | **[DERIV on THM]** (degree-stratified cluster thm) **+ [OPEN]** (self-averaging) |
 | folding-vulnerable at every far round (`3δ'>1−ρ`), = near-codeword-vacuity inequality | **[DERIV + MEASURED]** (descent note C3, §2.5) |
 
@@ -232,13 +232,17 @@ supported, with no known attack.
 
 ## 6. Caveats and followups
 
-- **The one outstanding source-check** is a full read of **2026/858 (threshold halving)** and
-  **2026/861 (action-orbit)** — the current-frontier past-Johnson FRI-soundness papers. By snippet
-  they compose per-round (union) and prove at a conservative sub-`δ*` radius (threshold `δ/2`), so
-  they do not appear to close the covered-strip folding-vulnerable line — but the covered strip
-  reaches `δ* = 1−ρ−γ*` and I have not confirmed none of them proves the fold gap *at that radius*.
-  This is the honest boundary; both were Cloudflare-blocked this session. Retry from a mirror before
-  any publication-grade "open at `δ*`" claim.
+- **CORRECTION 2026-07-23 (`paper_readiness_verification.md`, [VERIFIED-ABSTRACT]).** The
+  "sub-`δ*` / threshold `δ/2`" reading of **2026/858** above was WRONG. 858's abstract proves FRI
+  soundness up to **capacity `1−ρ`** via a route that **avoids the worst-case list size** — its
+  "threshold halving" is a **2× query-cost** result, not a radius at `δ/2`. So 858 **complements**
+  our worst-case-list-size theorem rather than sitting below or subsuming it; the conclusion (858
+  does not close our folding-vulnerable sector, which is precisely the worst-case list object 858
+  routes around) is **unchanged**. **2026/861** is orthogonal (pun-distinct challenge-orbits).
+  **NEW — concurrent work: Jo 2026/1432** occupies the first-past-Johnson-MCA headline regime but at
+  a narrow `O(1/n)` radius on the MCA *count*, not the worst-case list size across a constant-width
+  strip — so it is the closest concurrent result but does not match our specific object. Full PDFs of
+  858/861/1432 remain Cloudflare-blocked; retry from a mirror before any publication-grade claim.
 - **Q2 (reachability) is not re-litigated here** — 7919c8b's proof-gap-not-vulnerability framing rests
   on the corpus's `N̄=O(n)` measurements (`n≤64`, scale-caveated); I concur and did not re-measure.
 - **The protocol negative is about the PROOF, not an attack.** It says the multi-round structure does

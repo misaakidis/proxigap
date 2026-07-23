@@ -384,8 +384,11 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
   within-round, not across the r independently-challenged rounds, so one un-provable fold-sector
   term (one "lucky laundering fold") breaks the union, and the laundered word is never re-caught.
   Q2: the gap is a **proof-gap, not a vulnerability** — worst-case `N̄ = O(n)` measured, no known
-  attack (n ≤ 64 scale caveat). One outstanding at-source check: 2026/858, 2026/861 (snippet-only,
-  appear to compose at sub-δ* radius, do not close our sector).
+  attack (n ≤ 64 scale caveat). At-source re-read (`paper_readiness_verification.md`, [VERIFIED-ABSTRACT]):
+  2026/858 proves soundness up to *capacity* via a list-size-avoiding route (its "halving" is a 2×
+  query cost, NOT a δ/2 radius) so it **complements** our worst-case-list result, does not subsume it;
+  2026/861 orthogonal; concurrent Jo 2026/1432 occupies the past-Johnson-MCA headline at a narrow
+  O(1/n) radius (MCA-count, not our constant-width worst-case list strip). PDFs still blocked.
 - **The circle-STARK transfer** (f=2 twisted covered strip for Stwo/M31) is **WRITTEN and the
   transport audit is DONE** (`circle_covered_strip_transfer.md`, `xline_rs_transport_audit.md`, both
   judge-reviewed): the deployed Stwo two-sided/Chebyshev code inherits the covered-strip Λ₀ list
