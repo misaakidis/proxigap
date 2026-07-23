@@ -18,8 +18,12 @@ bits three ways, from the SAME actual (rate rho, query count s, grinding zeta):
         proved radius delta* = 1-rho-gamma*, gamma* = (1+log2 n)/(2 log2 p),
         VALID ONLY WHEN gamma* < gamma_J (strip nonempty). Then per query
         contributes -log2(rho+gamma*) bits, strictly between R/2 and R.
-        Conditional on the list->proximity-gap transfer (ca_transfer note).
-        EMPTY (adds nothing over Johnson) when gamma* >= gamma_J.
+        Conditional on the list->proximity-gap transfer (ca_transfer note):
+        [THM] only for scalar / near-codeword / low-degree (d2 <~ 0.8t) lines;
+        the general FRI FOLD line (d2 ~ n/2) is the OPEN self-averaging half,
+        so (c) is a research target for the deployment-relevant case, not a
+        deploy-today guarantee.  EMPTY (adds nothing over Johnson) when
+        gamma* >= gamma_J.
 
 Security bits (query phase) = s * bits_per_query - log2(Lambda_max) + zeta.
 We report the leading query term s*bits_per_query + zeta (the list-size term
