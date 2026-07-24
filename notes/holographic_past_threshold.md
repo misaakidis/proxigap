@@ -292,3 +292,44 @@ holography is an **eighth face on the same wall**, plus the first face that also
 `amplification_*`) touched. No Lean, no experiments. Not committed. C1 status: unchanged, `[OPEN]`.
 This note records a NEUTRAL structural lemma (the past-threshold holographic fence) plus one export
 analogy — not a "way we failed."*
+
+---
+
+## §8. The CORE holographic principle IS realized — the worst-case is boundary-controlled (2026-07-23 discussion addendum)
+
+*Distinct from §0–7 (which fenced the AdS/CFT *past-threshold* frontier as export-only). The user
+pasted the foundational holographic principle (Bekenstein bound, entropy=area-not-volume, bulk
+encoded on boundary). Verdict: unlike the frontier, the CORE principle is GENUINELY realized in our
+object — as the physical name for the ZR/Arakelov two-place boundary structure. FRAMING (unifies
+C=4 + T1 + the period problem under one principle; explains why bulk methods fail), not a lever
+(the boundary quantities are exactly what we compute). Cross-ref: geometry_of_c1_and_physics_verdict
+§7, lemma_x_strategy_audit §C, CAMPAIGN_STATE_AND_NEWMATH_INTUITION §3/§6.*
+
+- **Grothendieck–Ogg–Shafarevich IS an area law `[DERIV]`.** The 2k-th moment error is
+  `tr(Frob|H¹_c(𝓕^{⊗2k}))`; the bulk "volume" is `dim = 4^k` (the full DOF count). But the proved
+  break-count gives `dim H¹_c(𝓕^{⊗2k}) = Swan_∞(𝓕^{⊗2k})` — a LOCAL invariant at the single boundary
+  point `∞` (wild inertia `P_∞`). **The entire `4^k` bulk is encoded on the boundary `∞`, exactly**
+  (`C=4` sharpness = no redundancy). Boundary data captures all bulk DOF = the holographic principle
+  verbatim; GOS (global Euler char = boundary ramification data) is the area law.
+- **T1 IS a Bekenstein bound `[DERIV]`.** Worst-case entropy = `log N̄` (list min-entropy = Boltzmann
+  microstate count; Shannon↔Boltzmann banked in ENTROPY, `k`=inverse temperature). T1 bounds it by
+  BOUNDARY (two-place) data: `p^{⌈w/2⌉} ≤ |N| ≤ (2k)^{n/4}` (finite place `𝔭` + archimedean `∞`).
+  "Entropy ≤ area" ↔ "list-entropy ≤ two-place height."
+- **The unification `[synthesis]`.** The problem is boundary-controlled, and the boundary of the
+  arithmetic surface = the place `∞`, split into: (geometric `∞`) wild inertia → Swan → the **C=4
+  wall**; (archimedean `∞`) → `|U|_∞` → the **period problem**; plus the finite `𝔭` (Gross–Koblitz,
+  done). **The holographic principle = the physical name for "the two-place boundary controls the
+  bulk," and C=4 / T1 / the period core are its three boundary components.** This EXPLAINS THE
+  HARDNESS: the bulk is genuinely boundary-encoded, so there is no bulk shortcut — every route that
+  worked "in the bulk" (moment sums, statistics) failed because the information is not there; it is
+  on the boundary. Do the boundary analysis (Swan at geometric `∞`; `|U|_∞` at archimedean `∞`).
+- **Black-hole saturation (nice) `[GROUNDED]`.** The Weil-saturation lemma (bounded-rank maxes
+  saturate `2√p`, `amplification_sup_norm_route`) = Bekenstein saturation: the max-entropy config
+  saturates the boundary bound, as a black hole saturates the area bound.
+- **Strong–weak duality (the trap) `[DERIV]`.** AdS/CFT's power is hard-boundary ↔ easy-bulk-gravity.
+  A "gravity dual" trivializing the quenched sup-norm IS Missing Lemma X in disguise; no such dual is
+  known. The duality is the framing of the wall, not a way through it.
+
+**Net:** the CORE holographic principle is the correct FRAMING (boundary-controlled worst-case,
+unifying C=4 + T1 + period), sharper than the export-only AdS/CFT frontier, and it names precisely
+why bulk/statistical methods cannot reach C1. Not a lever. C1 [OPEN].
