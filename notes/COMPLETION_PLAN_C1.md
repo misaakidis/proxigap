@@ -389,6 +389,12 @@ F≤1−δ in dense band, **(B)** windowed remainder (Taylor: \|κ₄\|/λ=O(λ/
 7/9 dens≳6 cells hold; fails are κ₄-eats-headroom (32,8,97) and false-liquid F>1
 (32,8,353). Liquid predicate = dens≳6 **and** F<1. Lemma X = prove (A)+(B).
 
+## 4ℓ. Criterion (A) census (2026-07-24) → `fano_criterion_A_census.md`
+
+Exact: F₀=(1/(C p²))Σ_{≠0}|A(u,v)|². Census: uniform F≤1−δ on dens≥6 **refuted**
+(false liquids (24,12,193), (32,8,353) at dens∈[6,8)). Working hypothesis:
+dens≥10 ⇒ F≤0.76 (δ≈1/4) in-range. (A) still OPEN under a raised density floor.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
