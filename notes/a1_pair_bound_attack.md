@@ -95,6 +95,21 @@ spectra on `Γ` (Shparlinski–Shkredov–type bounds; Weil on
 `Σ_{s∈Γ} ψ(v s)` and higher convolutions). Leading model case = energy of
 `Γ` itself (4-term equations); need the 0-1-2 weighted lift.
 
+**Negative check — bare E₄(Γ) does not track Q.** Measured additive energy of
+`Γ=μ_{n/2}` itself:
+
+| cell | E₄(Γ)/(N⁴/p) | Q |
+|---|---|---|
+| FALSE (24,12,193) | 3.69 | 0.99 |
+| FALSE (32,8,353) | 3.88 | 0.59 |
+| LIQUID (32,8,257) | 3.58 | 0.10 |
+| LIQ⋆ (32,8,97) | 1.63 | 0.62 |
+| LIQUID (24,12,73) | 1.56 | 0.02 |
+
+`max_v|Σ_{s∈Γ}ψ(vs)|/√p ∈[0.46,0.76]` (Weil-friendly). High bare energy at
+(32,8,257) with small Q shows the failure lives in the **weighted m-occupancy**
+energy (and dens amplification), not in E₄(Γ) alone. Do not reduce past `𝒲`.
+
 Pointwise Deligne on `A(0,v)` remains too weak for the constant (as before).
 
 ---
@@ -117,6 +132,7 @@ Mult-2 identity checked previously to `≲1e-10`.
 | Off = within + cross; within negligible | **[DERIV]+[EMPIR]** |
 | (A1★) ⇒ weighted additive energy on `μ_{n/2}` | **[DERIV]** |
 | δ-type spectrum (quadruples + higher) | **[EMPIR]** |
+| bare E₄(Γ) tracks Q? | **[EMPIR] NO** — must keep weighted `𝒲` |
 | energy bound E(𝒲)−C²/p | **[OPEN]** — next proof step |
 | (A2) M, (B) κ₄ | still separate |
 
