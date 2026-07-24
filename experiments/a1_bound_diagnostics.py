@@ -6,11 +6,12 @@ Var(r) = C·Q = (1/p) Σ_{v≠0} |A(0,v)|² / p   [from Parseval]
        = (1/p) #{(S,T): q(S)=q(T)} − (C/p)²
        = (C/p) + (1/p) #{S≠T: q(S)=q(T)} − (C/p)².
 
-Target: show for dens≥10 that Q=Var(r)/C ≤ 1/2 (or any fixed <1).
+Correct target is (A1★): Q ≤ (1−δ)−M−U, not Q≤1/2. See a1_headroom_budget.py.
 
 This script reports, on liquid vs false cells:
   - max_v |A(0,v)| / √(C p)   (normalized Weil-style)
-  - quantiles of |A|²
+  - true RMS = √(mean |A|²/(C p)) ≈ √Q   (use this, not L¹ meanW)
+  - L¹ meanW (legacy; optimistic)
   - pair collision rate κ = #{S≠T: q equal} / C²
   - implied Q from pairs
 """
@@ -78,25 +79,23 @@ def analyze(p, n, m):
     mag2_nt[0] = 0
     # Weil-normalized: |A|/√(C p)
     weil = mag[1:] / math.sqrt(C * p)
+    rms = float(np.sqrt((mag[1:] ** 2).mean() / (C * p)))
     # pairs
     sum_r2 = float((r ** 2).sum())
-    pairs_equal = sum_r2  # includes S=T diagonal
     off = sum_r2 - C
-    kappa = off / (C * C)  # P(q(S)=q(T) | S≠T) roughly for ordered pairs S≠T
+    kappa = off / (C * C)  # ordered pairs S≠T with equal q, / C²
     Q = float(r.var()) / C
     dens = (C / (p * p)) / (2 * math.log(p))
-    # more accurate fibre dens from prior convention approximate
     return dict(
         p=p, n=n, m=m, C=C, dens=dens, Q=Q,
         max_weil=float(weil.max()),
         med_weil=float(np.median(weil)),
-        mean_weil=float(weil.mean()),
+        mean_weil=float(weil.mean()),  # L¹ — not RMS
+        rms=rms,
         p90_weil=float(np.quantile(weil, 0.90)),
         kappa=kappa,
         off_pairs=off,
-        Q_from_pairs=(off / p + C / p - (C / p) ** 2) / C,  # should = Q
-        # check: Var(r)=(sum r²)/p - (C/p)² = (off+C)/p - C²/p²
-        # Q=Var/C = (off+C)/(C p) - C/p²
+        Q_from_pairs=(off / p + C / p - (C / p) ** 2) / C,
     )
 
 
@@ -114,19 +113,14 @@ if __name__ == "__main__":
     ]
 
     print(f"{'tag':7s} {'(n,m,p)':14s} {'dens':6s} {'Q':6s} {'maxW':6s} "
-          f"{'p90W':6s} {'meanW':6s} {'κ·p':7s}")
-    # κ·p ~ 1 if almost uniform (P(equal)~1/p for independent)
+          f"{'RMS':6s} {'L1':6s} {'κ·p':7s}")
     rows = []
     for n, m, p in CELLS:
         if not is_prime(p) or (p - 1) % n:
             continue
         r = analyze(p, n, m)
-        # dens fix: use C/p^2 based dens for consistency with A1 note
         r["dens"] = (r["C"] / (p * p)) / (2 * math.log(p))
         rows.append(r)
-        tag = "FALSE" if r["Q"] > 0.5 and r["dens"] < 12 else (
-            "LIQUID" if r["dens"] >= 8 else "EDGE")
-        # better tag from known
         if (n, m, p) in [(24, 12, 193), (32, 8, 353)]:
             tag = "FALSE"
         elif r["dens"] >= 10:
@@ -134,24 +128,25 @@ if __name__ == "__main__":
         else:
             tag = "EDGE"
         print(f"{tag:7s} ({n:2d},{m:2d},{p:4d}) {r['dens']:6.2f} {r['Q']:6.3f} "
-              f"{r['max_weil']:6.2f} {r['p90_weil']:6.2f} {r['mean_weil']:6.2f} "
+              f"{r['max_weil']:6.2f} {r['rms']:6.2f} {r['mean_weil']:6.2f} "
               f"{r['kappa']*p:7.3f}")
 
     print("\nNOTES")
-    print("  maxW = max_{v≠0} |A(0,v)|/√(C p); Deligne-ish O(1) would be friendly.")
-    print("  κ·p = p·#{S≠T:q(S)=q(T)}/C² ; =1 if q(S) independent uniform on F_p.")
-    print("  (A1) Q≤1/2 ⇐ average_v |A|² ≤ (C² p)/2 ⇐ rough |A| ≲ C √(1/(2p)) ...")
-    print("  better: Q = (1/(C p²))Σ_{v≠0}|A|² ≤ 1/2 ⟺ mean_{v≠0}|A|² ≤ (C p²)/2.")
+    print("  maxW = max |A|/√(Cp); RMS=√(mean|A|²/(Cp))≈√Q; L1=mean|A|/√(Cp) (not RMS).")
+    print("  κ·p = p·#{S≠T:q(S)=q(T)}/C² ; →1 under independent-uniform null (heuristic).")
+    print("  Goalpost is (A1★) Q≤(1−δ)−M−U — see a1_headroom_budget.py — not Q≤1/2.")
     liq = [r for r in rows if r["dens"] >= 10]
     false = [r for r in rows if (r["n"], r["m"], r["p"]) in [(24, 12, 193), (32, 8, 353)]]
     if liq:
         print(f"\n  LIQUID dens≥10: maxW∈[{min(r['max_weil'] for r in liq):.2f},"
               f"{max(r['max_weil'] for r in liq):.2f}]  "
+              f"RMS∈[{min(r['rms'] for r in liq):.2f},{max(r['rms'] for r in liq):.2f}]  "
               f"κp∈[{min(r['kappa']*r['p'] for r in liq):.2f},"
               f"{max(r['kappa']*r['p'] for r in liq):.2f}]")
     if false:
         print(f"  FALSE: maxW∈[{min(r['max_weil'] for r in false):.2f},"
               f"{max(r['max_weil'] for r in false):.2f}]  "
+              f"RMS∈[{min(r['rms'] for r in false):.2f},{max(r['rms'] for r in false):.2f}]  "
               f"κp∈[{min(r['kappa']*r['p'] for r in false):.2f},"
               f"{max(r['kappa']*r['p'] for r in false):.2f}]")
 

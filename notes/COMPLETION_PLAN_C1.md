@@ -410,10 +410,17 @@ except the known ⋆(32,8,97) at Q=0.62. Next: bound Var(r) analytically.
 
 ## 4o. (A1) collision-bias / RMS form (2026-07-24) → `a1_bound_strategy.md`
 
-Exact: Q=(κp−1)(C/p²)+1/p. At dens≥10, (A1)⟺κp−1=O(1/(dens log p))
-⟺ RMS_v |A(0,v)|/√(Cp) ≤√(1/2). Measured: liquids sit under this except ⋆;
-false liquids have κp−1~0.01 amplified by C/p²~70. Next: Weil/mean-square bound
-on A(0,v)=[t^m]∏(1+tψ(v a²)).
+Exact: Q=(κp−1)(C/p²)+1/p. **Revised goalpost (A1★):** Q≤(1−δ)−M−U, not Q≤½
+(⋆ has Q=0.62 but Fano OK; false liquids often M-dominated). True RMS≈√Q; script
+`meanW` was L¹. Deligne pointwise insufficient alone. Next: mean-square/pair bound
+on Off−C²/p; debts (A1★)/(A2)/(B) kept separate from period Lemma-X spine.
+
+## 4p. (A1★) headroom budget + mult-2 GF (2026-07-24)
+→ `a1_bound_strategy.md`, `experiments/a1_headroom_budget.py`
+
+Measured room/slack vs old Q≤½; multiplicity-2 identity
+`∏_a(1+tψ(va²))=∏_{s∈μ_{n/2}}(1+tψ(vs))²` checked on even n≤24.
+⋆ slack≈−0.01 at δ=1/4 (lives on F₀=0.76 ceiling). False liquids: M eats room.
 
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).

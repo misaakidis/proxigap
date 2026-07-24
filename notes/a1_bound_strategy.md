@@ -1,7 +1,8 @@
 # (A1) bound strategy — collision bias amplified by density
 
-*2026-07-24. Scripts: `experiments/a1_bound_diagnostics.py`,
-`a1_quadratic_axis.py`. C1 [OPEN].*
+*2026-07-24 (revised same day: correct goalpost + RMS). Scripts:
+`experiments/a1_bound_diagnostics.py`, `a1_quadratic_axis.py`,
+`a1_headroom_budget.py`. C1 [OPEN].*
 
 ---
 
@@ -15,7 +16,8 @@ Define the collision bias
 
     κ := Off / C²,    κp := p · κ.
 
-Independent uniform `q` on `F_p` ⇒ `κp → 1`. Exact Fano mass:
+Independent uniform `q` on `F_p` ⇒ `κp → 1` (**null heuristic only** — actual
+`q=Σa²` on `μ_n` is structured). Exact Fano mass:
 
     Q = Var(r)/C = Off/(C p) + 1/p − C/p²
       = (κp − 1)·(C/p²) + 1/p.                      (☆)
@@ -25,7 +27,10 @@ For dense cells `C/p² ≫ 1`, the Poisson floor `1/p` is negligible and
     Q ≈ (κp − 1) · (C / p²).
 
 So **Q is the microscopic collision excess `(κp−1)`, amplified by the density
-factor `C/p² ≈ 2 dens log p`.**
+factor `C/p² ≈ 2 dens log p`.** Identity (☆) is exact; the independent-uniform
+story is only a null model.
+
+---
 
 ## 2. Measured amplification
 
@@ -39,50 +44,92 @@ factor `C/p² ≈ 2 dens log p`.**
 
 (⋆ needs κp to ~4 decimals; maxW=1.93 shows residual coherence.)
 
-**Weil sizes** `max_v |A(0,v)|/√(Cp)`: FALSE ~3.5–3.9; LIQUID dens≥10 ~0.26–1.93.
-O(1)–O(√log) is the friendly range; FALSE is only modestly larger — the damage is
-the **bias κp−1**, not a fully coherent spike.
+**Weil / RMS** (`a1_bound_diagnostics.py`): FALSE maxW~3.5–3.9, RMS~0.77–1.00;
+LIQUID dens≥10 maxW~0.26–1.93, RMS~0.13–0.79. L¹ meanW≪RMS on FALSE (0.2–0.3).
+Damage is **bias κp−1**, not a fully coherent spike.
 
-## 3. Equivalent (A1) targets
+### Headroom budget at δ=1/4 (`a1_headroom_budget.py`)
 
-On `{dens ≥ 10}` (so `C/p² ≥ 20 log p`), the empirical goal `Q ≤ 1/2` becomes
+| cell | Q | M | room=(1−δ)−M | slack | F₀ | Q≤½? |
+|---|---|---|---|---|---|---|
+| FALSE (24,12,193) | 0.99 | 1.14 | −0.39 | −1.38 | 2.13 | N |
+| FALSE (32,8,353) | 0.59 | 1.89 | −1.14 | −1.73 | 2.48 | N |
+| LIQUID (typical) | ≤0.23 | 0.16–0.48 | 0.27–0.59 | **>0** | ≤0.52 | Y |
+| ⋆(32,8,97) | 0.62 | 0.14 | 0.61 | **−0.01** | 0.76 | N |
 
-    κp − 1  ≤  (1/2) · (p² / C)  ≈ 1/(40 log p).           (A1′)
+⋆ sits on the empirical Fano ceiling `F₀=0.76`: with rigid δ=1/4 it barely misses
+(A1★), while still being the κ₄/(B) failure. Soften to “dens≥10 ⇒ F₀≤0.76” (census)
+rather than forcing δ=1/4 into the theorem statement. Mult-2 GF identity checked to
+`≲1e-10` on even n≤24.
 
-I.e. quadratic m-subset sums on `μ_n` are equidistributed with collision bias
-`O(1/(dens log p))`. Equivalent exponential-sum form:
 
-    (1/(p−1)) Σ_{v≠0} |A(0,v)|²  ≤  (C² / 2) · (something from (☆))
-    mean_{v≠0} |A(0,v)|²  ≤  (C p)/2 + lower order.         (A1″)
+---
 
-A pointwise `|A(0,v)| ≤ √(C p) · L` with `L = o(√(C/p))` would suffice but is far
-stronger than needed; **mean-square** cancellation (A1″) matches (☆) exactly.
+## 3. Correct (A1) goalpost  [revised]
 
-## 4. Proof routes for (A1′)/(A1″)
+Full Fano: `F₀ = Q + U + M` with measured `U≈0`. Liquid / criterion (A) needs
 
-1. **Generating function.**
+    F₀ ≤ 1 − δ     (empirical dens≥10: δ≈1/4 ⇒ F₀≤0.76).
+
+Hence the **quadratic budget** is
+
+    Q ≤ (1 − δ) − M − U.                                 (A1★)
+
+**Not** the earlier working target `Q≤1/2`. ⋆`(32,8,97)` has `Q=0.62>1/2` and,
+at rigid δ=1/4, slack≈−0.01 — it lives on the census ceiling `F₀=0.76`, while L4
+fails via **κ₄** (criterion B). False liquid `(32,8,353)` has `Q=0.59` but `M=1.89`
+— closing Q alone does not kill it.
+
+On dens≥10 with small M, (A1★) is often near `Q≲0.5`, which is why the old
+target looked right in-range. It is still the wrong theorem statement.
+
+**L² / RMS form** (script `meanW` was L¹ — do not use):
+
+    RMS² := (1/(p−1)) Σ_{v≠0} |A(0,v)|² / (C p)
+          = Q · p/(p−1) ≈ Q.                                 (A1″)
+
+So RMS≈√Q monitors Q, not Fano. Equivalent collision form of (A1★):
+
+    κp − 1  ≤  [(1−δ)−M−U − 1/p] · (p²/C).
+
+A pointwise `|A| ≤ L √(Cp)` only yields `Q ≤ L²`. Measured `L~2–4` does **not**
+give a useful Q bound. Mean-square cancellation matches (☆)/(A1★).
+
+---
+
+## 4. Proof routes for (A1★)/(A1″)
+
+1. **Generating function (multiplicity 2).**
    `A(0,v)=[t^m] ∏_{a∈μ_n}(1+t ψ(v a²))`. For even n, `{a²:a∈μ_n}=μ_{n/2}` with
-   multiplicity 2 — reduce to a product over a shorter cyclotomic circle.
-2. **Complete exponential sums / sheaves.**
-   The m-subset indicator against `ψ(v Σ a²)` is a trace function of a constructible
-   sheaf on `G_m` or a configuration space; Deligne gives `|A|≪ C^{1/2} p^{1/2} n^{O(1)}`
-   which plugs into (A1″) with room when `C ≫ p n^{O(1)}` (true for dens≥10, n fixed).
-   **This may already close (A1) for fixed n** — check the conductor carefully.
-3. **Pair interpretation.**
-   Bound `#{S≠T: Σa²(S)=Σa²(T)} − C²/p` by completing sums / Cauchy on the difference
-   set of square-sums.
+   multiplicity 2, so
+       ∏_{a∈μ_n}(1+t ψ(v a²)) = ∏_{s∈μ_{n/2}} (1+t ψ(v s))².
+   Reduce mean-square of the coeff to a shorter cyclotomic product.
 
-**Priority check:** whether a Weil bound on `A(0,v)` with conductor poly(n) yields
-(A1″) at dens≥10 for the prize range `n≤32`. If yes, (A1) is DONE for fixed n.
+2. **Mean-square / pairs (preferred analytic).**
+   Bound `Off − C²/p` = `#{S≠T: q(S)=q(T)} − C²/p` by completing sums on the
+   difference of square-sums. This is exactly (☆) rearranged — no pointwise Weil
+   needed.
 
-## 5. Status
+3. **Pointwise Deligne (insufficient alone).**
+   Trace-function bounds give `|A|≪ √(C p)·n^{O(1)}` (conductor-dependent). That
+   plugs into `Q≤L²` with an L too large for (A1★) in the prize range. Keep as
+   a crude majorant, not as the closing argument.
 
-| item | status |
-|---|---|
-| Q = Var(r)/C | **[DERIV]** |
-| Q ≈ (κp−1)(C/p²) | **[DERIV]** + measured |
-| (A1′) collision-bias form | **[DERIV]** |
-| Weil ⇒ (A1) for fixed n | **[OPEN]** — next computation/proof |
-| Mixed mass M | still needed for full (A) on dens∈[6,8) |
+**Priority:** prove a *mean-square* bound at the strength of (A1★) on dens≥10
+(or prove full `F₀≤1−δ` and treat Q as a diagnostic). Then (A2)=mixed M, then
+(B)=windowed κ₄. dens≥10 itself remains a census floor, not a theorem.
+
+---
+
+## 5. Three separate debts
+
+| debt | object | status |
+|---|---|---|
+| (A1★) | mean-square / collision bias of `r` | **[OPEN]** — identities [DERIV] |
+| (A2) | mixed mass `M` | **[OPEN]** — false liquids often M-dominated |
+| (B) | windowed κ₄ / CGF remainder | **[OPEN]** — ⋆ fails here with Fano OK |
+
+Do not conflate with the period/`pQ_NP` Lemma-X spine in §0–2 of the completion
+plan: same C1 slogan, different object (syndrome-gas L4 vs connected period).
 
 C1 [OPEN].

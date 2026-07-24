@@ -45,27 +45,23 @@ always.
 
 ## 3. Verdict
 
-1. **(★) stands:** (A1) = bound `Var(r)/C` for the quadratic subset-sum fibre.
+1. **(★) stands:** Q = Var(r)/C for the quadratic subset-sum fibre.
 2. **False liquids inflate both Q and M** — quadratic axis is not the whole Fano
-   failure; mixed `(u,v)` mass is often larger (`M~1–2`). A full (A) needs a mixed
-   bound too.
-3. **On dens≥10 liquids, Q is typically small (0.02–0.23)** except `(32,8,97)` at
-   `Q=0.62`, which tracks the earlier L4/κ₄ pathology. Working (A1) target on
-   dens≥10:
-
-    Q = Var(r)/C ≤ 1/2     (empirical; ⋆ is the boundary case)
-
-4. **Analytic meaning:** `r` is the pushforward of the uniform measure on m-subsets
-   of `μ_n` under `S↦Σa²`. Bounding `Var(r)` is a classical additive-combinatorics /
-   exponential-sum problem on squares in the cyclotomic subgroup — cleaner than the
-   full 2D syndrome field.
+   failure; mixed `(u,v)` mass is often larger (`M~1–2`). Full (A) needs mixed too.
+3. **Correct goalpost is (A1★), not Q≤½.** Liquid needs `F₀=Q+U+M≤1−δ`, i.e.
+       Q ≤ (1−δ) − M − U.
+   ⋆`(32,8,97)` has `Q=0.62>½` but `F₀=0.76<1` — Fano OK; L4 fails on κ₄.
+   Old working target `Q≤½` wrongly branded ⋆ as an (A1) failure.
+4. **Analytic meaning:** `r` is the pushforward of uniform m-subsets of `μ_n` under
+   `S↦Σa²`. Bounding mean-square of `A(0,v)` / collision bias of `r` is cleaner
+   than the full 2D field, but must leave budget for M.
 
 ## 4. Next sheaf/analytic targets (ordered)
 
-1. **(A1)** Bound `Var(r)` for `r(k)=#{S⊂μ_n:|S|=m, Σa²=k}` when `C/p²` is large
-   (dens≥10). Enough for the quadratic piece of Fano.
-2. **(A2)** Bound mixed mass `M=(1/(C p²))Σ_{u,v≠0}|A(u,v)|²` — needed for false
-   liquids and for closing full (A).
-3. **(B)** Windowed κ₄ / CGF remainder on `{dens≥10, F<1}`.
+1. **(A1★)** Mean-square / pair bound so `Q ≤ (1−δ)−M−U` on dens≥10 (census floor).
+2. **(A2)** Bound mixed mass `M` — needed for false liquids and full (A).
+3. **(B)** Windowed κ₄ / CGF remainder on `{dens≥10, F<1}` (⋆ fails here).
+
+See `a1_bound_strategy.md` and `a1_headroom_budget.py`.
 
 C1 [OPEN].
