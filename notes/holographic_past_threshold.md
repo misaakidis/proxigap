@@ -333,3 +333,106 @@ C=4 + T1 + the period problem under one principle; explains why bulk methods fai
 **Net:** the CORE holographic principle is the correct FRAMING (boundary-controlled worst-case,
 unifying C=4 + T1 + period), sharper than the export-only AdS/CFT frontier, and it names precisely
 why bulk/statistical methods cannot reach C1. Not a lever. C1 [OPEN].
+
+---
+
+## §9. Riding the black hole: the FORMULAS for what we are missing (2026-07-24 discussion)
+
+*Charge from the user: "ride the black hole concept, in particular try to get the formulas for what
+we are missing." Written after the period-core split (`period_core_hasse_davenport.md`, commit
+59c977c) handed this framing its sharpest payload. Pun guard ON throughout: each entry is tagged by
+whether it is a genuine FORMULA (rigorous or measured), a genuine PARALLEL that reorganizes a
+measurement, or FRAMING only. The section closes with the honest "what the black hole does NOT buy."*
+
+### 9.0 The one object we are missing
+Everything reduces to a single quenched bound. Write the moment error as a Frobenius trace on the
+middle cohomology of the tensor-power sheaf:
+
+    S(prime) = tr( Frob_p | H¹_c( 𝓕^{⊗2k} ) ) = Σ_{j=1}^{Δ} α_j,   |α_j| = √p^{(deg)}   [Weil]
+
+with **Δ = dim H¹_c = Swan_∞ = ½(4^k − C(2k,k))** FORCED by the break-count (the C=4 two-sided wall,
+GOS area law). The count Δ is known and large; **what we are missing is the size of the SUM** — the
+quenched sup over the family of the phase-cancellation among Δ unit vectors of length √p. That sup
+bound, uniform over the family, IS Missing Lemma X. The black-hole question is: *does the worst prime
+saturate the area (aligned phases) or radiate thermally (cancelled phases)?*
+
+### 9.1 FORMULA — the trace is a thermal spectrum (Dyson log-gas)  `[THM, Deligne/Katz–Sarnak]`
+The phases θ_j = arg(α_j/√p^{deg}) of a symplectic (Class-C, USp) monodromy family equidistribute by
+the **Sato–Tate law for USp(2g)**. The USp eigenvalue density is *exactly* a Dyson Coulomb-gas
+(log-gas) Boltzmann measure
+
+    dμ_{USp} ∝ ∏_{i<j} |cos θ_i − cos θ_j|^β · ∏_i (weight),   β = 1 (orthogonal-symplectic class),
+
+i.e. the Frobenius phases are the microstates of a **thermal ensemble at Dyson inverse-temperature
+β**. This is not analogy: the Sato–Tate measure of the family *is* a Coulomb-gas partition function.
+Consequence for the generic (thermal) prime:
+
+    |S| ≈ √p^{deg} · | Σ_j e^{iθ_j} |  ≈  √Δ · √p^{deg}        [square-root cancellation, "thermal"]
+
+versus the extremal (fully aligned) value
+
+    |S|_max = Δ · √p^{deg}.                                     [aligned, "extremal black hole"]
+
+The gap between these two is the entire C1 problem — √Δ vs Δ is the annealed-vs-quenched gap.
+
+### 9.2 PARALLEL — the split IS the replica-wormhole / Page computation  `[GROUNDED, today's data]`
+S is a **replica sum** (the 2k-th moment = a 2k-replica partition function Z_n). The period-core split
+decomposes it into exactly the two saddles of the gravitational replica path integral:
+
+| gravity | our object | scaling | sign | role |
+|---|---|---|---|---|
+| **disconnected / Hawking saddle** | `D_NP` (Gauss-monomial, factorized legs) | d^2.58 p^3.69 | +24/26 | thermal, gives the paradox |
+| **connected / replica-wormhole saddle** | `pQ_NP` (connected quadric period) | d^4.47 p^2.70 | **−26/26** | carries the coherent information |
+
+The **connected saddle dominates** (by a roughly constant factor ≈ 30–35 on the ρ≈1 band — an O(1),
+not parametric, dominance; state this honestly) and it is the **sign-definite** one. That the
+coherent/sign-definite part is precisely the *connected* part is the physical content of the replica
+trick: connected saddles restore unitarity and carry the island. The dominance of the wormhole saddle
+over the naive Hawking saddle is the **arithmetic Page transition**. This reorganizes the measured
+split into one statement and tells us *where to point the period tools*: at the connected saddle
+`pQ_NP`, never at the disconnected `D_NP` red herring.
+
+### 9.3 FORMULA (the missing one) — the island/RT bound = Lemma X in gravity clothes  `[the target]`
+The Ryu–Takayanagi/island prescription computes an entropy as
+`S = min_islands [ Area(∂I)/4 + S_matter(I) ]`. Transcribed to our arithmetic surface, the boundary
+`∂I` is the place `∞`, `Area/4` is the Swan/`C=4` area term, and `S_matter` is the connected period.
+The bound we are missing is the statement that the worst prime's connected period saturates only the
+**square-root** of the area, uniformly except on a sparse remnant set:
+
+    MISSING FORMULA (C1, black-hole form):
+      sup_{prime ∈ family}  |pQ_NP(prime)|  ≤  C · √{Swan_∞} · p^{3/2} · (elementary factor)
+      for all primes OUTSIDE the sparse "remnant" family {1217,1249,2113,2273,2657}.
+
+Equivalently: the arithmetic black hole **radiates thermally (√Δ) at every prime except the remnants**,
+where it retains coherence (Δ). This is *exactly* Missing Lemma X (the κ/d-uniform sheaf-side large
+sieve) — the RT/island formula gives the entropy *given which saddle dominates*, but WHICH saddle
+dominates at the single worst prime is the open input. No free lunch: gravity organizes, does not
+supply the estimate.
+
+### 9.4 FORMULA — the temperature and the "no-remnant" (cosmic-censorship) reading  `[DERIV]`
+- **Temperature.** The Dyson β of the USp ensemble is the black-hole temperature; the *rate of
+  approach* to Sato–Tate (the spectral gap / low-lying-zero repulsion of the family's L-functions) is
+  the surface gravity κ. A prime is "hot/thermal" iff its Frobenius sits in the bulk of `dμ_{USp}`.
+- **Remnants = exceptional primes = Siegel zeros.** A prime where coherence survives (aligned phases,
+  |S| near Δ√p) is a **remnant black hole**: a near-extremal configuration escaping thermalization.
+  These are exactly the classified exceptional family, and exactly the **Siegel-zero analog** (a low-
+  lying zero unusually close to the edge = a spectral gap that fails to open). Lemma X = a uniform
+  lower bound on the spectral gap over the family = **"no remnants form"** = an arithmetic
+  cosmic-censorship statement: no near-extremal black hole is hidden at an un-classified prime.
+
+### 9.5 Pun guard — what the black hole does and does NOT buy
+- **Buys (genuine):** (i) the trace = a thermal Coulomb-gas spectrum with a literal Dyson β `[THM]`;
+  (ii) the connected/disconnected split = the replica-wormhole/Hawking saddles, with today's
+  sign-definiteness of `pQ_NP` as the "coherent = connected" tell and the O(1) dominance as an
+  arithmetic Page transition `[GROUNDED]`; (iii) the exceptional family recast as remnant black holes
+  / Siegel zeros, and Lemma X as a no-remnant (cosmic-censorship) spectral-gap bound `[DERIV]` —
+  a clean, correct restatement of the missing formula that points the tools at `pQ_NP`.
+- **Does NOT buy:** the estimate itself. The RT/island formula, the Page curve, and Hawking-radiation
+  thermality are all *consequences of knowing which saddle dominates*; establishing that the connected
+  saddle stays thermal (√Δ, not Δ) at the worst prime is Lemma X, and no gravitational identity
+  supplies it — the strong–weak duality that would trivialize it is the trap already logged in §8.
+
+**Net (§9):** the black hole yields three genuine formulas — thermal trace (β-Coulomb gas),
+replica-wormhole split (today's `pQ_NP`/`D_NP`), no-remnant spectral-gap bound — and pins the missing
+one to the *connected quadric period* `pQ_NP` with a precise target inequality. It sharpens the
+FRAMING and the TARGET; it is not itself the lever. C1 [OPEN].
