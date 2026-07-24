@@ -97,3 +97,18 @@ object from this fibre-field Fano — they agree in sign in the dense regime but
 transfer annealed→fibre is not established; a first draw at a crossover case (F=1.14)
 looked bunched and would have mislabeled the physics. The gas is genuinely sub-Poisson
 only where typical ≫ log p. Figure: `experiments/syndrome_gas.png`.
+
+## 5. Behavior probe (2026-07-24) — phase diagram + Exc + transfer
+
+Full writeup: `syndrome_gas_behavior_probe.md` (`experiments/syndrome_gas_behavior.py`).
+
+Headline measurements:
+- **True liquid** needs dens=λ/(2log p) ≳ 6 (not ≳1.5): F≈0.3–0.4, R=N̄/λ≈1.1–1.3,
+  and **N̄ ≤ Poisson-max** (ratio 0.82–0.93). C1-consistent in-range.
+- **Exc at w=2 is not a clean condensation locus** — classified Exc sit in the sparse
+  band and look like matched smooth controls; Exc condensation remains a **w=4** claim.
+- **Annealed κ₄ ↛ fibre Fano** outside true liquid (κ₄≈−1 always; F>1 whenever dens≲4).
+  Drop as a proof step.
+- Nearest-neighbor `g2>0` everywhere ⇒ do **not** upgrade “sub-Poisson” to lattice DPP.
+
+Ontology unchanged: literal object = `G(z)`; proof object = L4/sheaf; C1 [OPEN].

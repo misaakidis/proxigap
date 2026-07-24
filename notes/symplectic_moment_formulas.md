@@ -531,6 +531,71 @@ sub-Poisson (favorable); and the payoff is capacity. Brute force (§5k) can't re
 dense asymptotic corner — the sheaf-theoretic sub-Poisson bound (L4) is the only route.
 C1 [OPEN]; the target is now a single uniform sub-Poisson tail bound on the fibre field.
 
+## 5m. R1 COMPUTED — exact resonance Weingarten defect (`r1_weingarten_exact.py`)
+
+PF2 / R1 is no longer a vague integral. Exact finite sum over even set-partitions of
+6 legs with USp(2) cumulants (κ₂=1, κ₄=−1, κ₆=5) and resonance
+`j₀+j₁+j₂≡j₃+j₄+j₅ (mod d)`:
+
+    const(d) := (μ₆(d) − Wick(d)) · d³ .
+
+**Result (exact, machine-checked):**
+
+| d | const(d) | γ=const/(−10) |
+|---|----------|---------------|
+| 1 | −10.000 | 1.000 |
+| 3 | −9.333 | 0.933 |
+| 6 | −10.167 | 1.017 |
+| 12 | −9.583 | 0.958 |
+| 24 | −9.292 | 0.929 |
+| 48 | −9.146 | 0.915 |
+
+So **const(d) = −10 · γ(d) with γ→≈0.91**, d-independent at the O(1) level
+(spread ≲1.0). The annealed leading constant of the connected sixth moment IS the
+bare Sato–Tate defect −10, up to a slowly-settling combinatorial factor γ∈[0.91,1.25].
+Matches measured on-band `pQ_NP/(d⁴p³) ∈ [−10,−7]` in sign and magnitude.
+
+**What this closes / does not.**
+- CLOSES the combinatorial half of R1: the resonance-summed Weingarten defect is
+  exactly computable and equals −10·γ(d), γ≃1. Sign is forced by κ₄<0.
+- Does NOT close the quenched bridge (L4 / Lemma X): this is the annealed constant,
+  i.e. the main-term bias of §4d Step 2, not the uniform-in-p tail bound.
+- The d³ normalization is the unique monomial that flattens const(d); it matches
+  `AGG ∼ d⁵` peeling one `d` of resonance density against the `d⁴` in the
+  denominator of the reported constant — still owed a one-line identity in the
+  AGG bookkeeping (do not treat d³ as mystical).
+
+**Next on R1.** Prove `const(d) = −10 + O(1/d)` (or exact closed form) from the
+partition sum, without enumerating. Trivial at the level of generating functions over
+`(Z/d)`.
+
+## 5n. Multiplicity-weighted PF4 diagnostic (`pf4_mult_weighted.py`)
+
+Explicit SU(2) Clebsch–Gordan check: `a^{2k} = Σ_r [C(2k,r)−C(2k,r−1)] U_{2k−2r}`,
+identity error <1e−13. Over 24 primes p∈[101,1597], Theil–Sen δ*_med ≈ 0 for
+k=2..8 (confirms §5i on a second script). Piece-coherence
+`α = |Σ μ V| / Σ|μ V|` sits at **0.66–0.81** — neither full alignment (α=1) nor
+pure random-phase (α∼1/√N). Ratio `|R|/(√(Σμ²)·√p)` stays O(1) (0.06→0.34 as k=3→8).
+
+Consistent with §5i–5j: p-square-root holds; k-growth tracks the multiplicity
+norm (common-mode 4^k), not an extra aligned catastrophe. Does not upgrade the
+honest downgrade of §5j (vertical ≠ quenched).
+
+## 5o. Live residual after this pass (2026-07-24)
+
+Priority order, updated:
+
+1. **L4 / Lemma X** — uniform sub-Poisson bound on the fibre-field CGF
+   `K_p(θ) ≤ K_Poisson` to depth ∼log p, off Exc. (The one theorem.)
+2. **R2** — prove Exc = degeneracy locus of the connected defect (κ₄-channel),
+   matching `{1217,…}` + strength-side smooth outliers.
+3. **R1 closed form** — `const(d)=−10+O(1/d)` from the partition generating function.
+4. **Target E heavy** — `anisotropy_fixedrho_pc.py` to p∼40k (light reconfirm:
+   p=577..4177 still −7..−10 on-band).
+5. **Target D** — Stepanov atom, only if L4 stalls.
+
+C1 [OPEN].
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),

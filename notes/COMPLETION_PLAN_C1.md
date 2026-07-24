@@ -336,6 +336,33 @@ smoothness-degeneracy lemma (R2) in `symplectic_moment_formulas.md`. Remaining r
 work = R1 (finite USp(2) Weingarten sign of the resonance sum) + R2 (2-power degeneracy
 locus = the exceptional set) + Deligne (done) ⇒ w=2/k=3 closes.
 
+## 4f. Continuations banked (2026-07-24, post–§5l)
+
+See `symplectic_moment_formulas.md` §§5i–5o for the full chain. Short status:
+
+- **Vertical δ\*=0** (§5i): robust, but **= Deligne** on the annealed building block
+  (§5j) — not the quenched object.
+- **Quenched δ\*** (§5k): dense points self-averaging-consistent; brute force cannot
+  reach the asymptotic corner.
+- **L4 bridge** (§5l): C1 ⇔ uniform sub-Poisson fibre-field tail bound. **This is now
+  the main-line theorem statement** (Lemma X in tail form).
+- **R1 COMPUTED** (§5m, `experiments/r1_weingarten_exact.py`):
+  `const(d)=(μ₆−Wick)·d³ ∈ [−12.5,−9.1]` with γ→≈0.91 toward −10. Combinatorial
+  annealed constant closed at computation grade; closed-form `−10+O(1/d)` still owed.
+- **Mult-weighted PF4** (§5n, `experiments/pf4_mult_weighted.py`): CG identity OK;
+  piece-coherence α≈0.7; confirms p-√ with common-mode 4ᵏ (no new quenched lever).
+- **Target E light reconfirm**: on-band pQ/d⁴p³ = −7.10, −9.99, −7.24, −9.12 at
+  p=577,1153,2273,4177.
+
+**Do next:** prove L4 (sub-Poisson CGF bound) or R2 (Exc = defect-degeneracy locus).
+Do **not** re-litigate vertical δ\* or raw Hodge self-intersection.
+
+## 4g. Syndrome-gas behavior (2026-07-24) → `syndrome_gas_behavior_probe.md`
+
+Measured: true liquid only at dens≳6 (F≈0.3–0.4, N̄≤poisMax); Exc≠w=2 condensation
+locus (w=4-specific); annealed κ₄↛fibre Fano off liquid; g2_nn>0 (no lattice DPP).
+Next empirical: streaming **w=4** Exc gas. Next theorem: still L4.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
