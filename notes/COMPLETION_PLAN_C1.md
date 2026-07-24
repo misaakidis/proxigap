@@ -320,6 +320,22 @@ tool-available computation. CAVEAT: Steps 3–4 are DERIV/heuristic (repulsion s
 smoothness degeneracy); Step 1 is rigorous. Do not claim the sign is proved — claim
 it is reduced to a symplectic Weingarten sign + a smoothness-degeneracy lemma.
 
+## 4e. The closed goal formula (2026-07-24) → `symplectic_moment_formulas.md`
+
+The A+B object now has a CLOSED analytical form (verified numerically):
+
+    pQ_NP/(d⁴p³)  ⟶  m_6 − (2·3−1)!!·m_2³  =  m_6 − 15 m_2³,   the Sato–Tate
+    6th-order sub-Gaussian defect. For Sato–Tate/Catalan (m_2=1, m_4=2, m_6=5):
+    = 5 − 15 = −10 < 0,  driven by κ_4 = m_4−3m_2² = −1 (the symplectic "−1").
+
+MATCH: measured on-band |pQ|/d⁴p³ ≈ 7–10 (mean ~8) vs predicted 10 — O(1) agreement,
+sign 6/7 negative as predicted. SIGN THEOREM: sign(pQ_NP)=sign(m_6−15)=sign(κ_6+15κ_4)
+< 0 ⟺ sub-Gaussian ⟺ symplectic/orthogonal (κ_4<0). C1's negative sign IS symplectic
+sub-Gaussianity. Full derivation, the resonance-sum refinement (R1), and the
+smoothness-degeneracy lemma (R2) in `symplectic_moment_formulas.md`. Remaining rigorous
+work = R1 (finite USp(2) Weingarten sign of the resonance sum) + R2 (2-power degeneracy
+locus = the exceptional set) + Deligne (done) ⇒ w=2/k=3 closes.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each

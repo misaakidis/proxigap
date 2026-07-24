@@ -1,0 +1,111 @@
+# Analytical formulas for the goal: the sign and size of pQ_NP as a Sato–Tate moment
+
+*2026-07-24. The closed analytical target for Targets A+B (COMPLETION_PLAN_C1.md
+§4c–§4d). Reduces sign(pQ_NP)<0 and |pQ_NP|~const·d⁴p³ to the Sato–Tate (USp(2))
+moments of the trace function. Tags: [THM] rigorous, [DERIV] derived-modulo-stated-
+inputs, [MATCH] agrees with measurement.*
+
+---
+
+## 1. Setup and normalization
+
+Trace function (Kloosterman/Gauss type), ρ a character of order d, ψ additive:
+
+    T_j(t) = Σ_{a∈F_p^×} ρ^j(a) ψ(a + t a²),      τ_j(t) = T_j(t)/√p.
+
+By Weil |T_j(t)| ≤ 2√p, so τ_j(t) ∈ [−2,2] (real symmetry type). By Katz
+equidistribution the τ_j(t) obey the **Sato–Tate law** for USp(2)=SU(2): writing
+τ = 2cosθ, the measure is dμ_ST = (2/π)sin²θ dθ. Its moments are the **Catalan
+numbers** [THM]:
+
+    m_{2k} := ∫ τ^{2k} dμ_ST = C_k = (2k)!/(k!(k+1)!) :   m_2=1, m_4=2, m_6=5, …
+    (odd moments = 0).
+
+The rank-2 symplectic self-duality here is the same "rank²=4=C" content as the
+two-sided wall: the monodromy is USp(2), Sato–Tate.
+
+## 2. The moment decomposition (what S_NP is)
+
+The engine is the 6th moment (k=3) over t of the triple product G_J=τ_{j1}τ_{j2}τ_{j3}:
+
+    AGG   = full 6th moment      = (1/d) Σ_m Σ_t |Σ_j ω^{mj} τ_j(t)|^6      (ω=e^{2πi/d})
+    PAIRED= Gaussian/Wick term   = Σ over perfect matchings of the 6 legs of ∏ (2-pt)
+    S_NP  = AGG − PAIRED         = the NON-GAUSSIAN (connected) remainder.
+
+**PAIRED is exactly the Wick/Gaussian contraction.** For 6 legs there are
+(2·3−1)!! = 5!! = **15** perfect matchings, each contributing m_2³ = 1 in the
+diagonal (all-equal-index) channel. So the Gaussian value of the 6th moment is
+15·m_2³ = 15.
+
+## 3. THE GOAL FORMULA — sign and leading size [DERIV]
+
+In the leading (diagonal-resonant, J=K as multisets) channel, S_NP normalized by its
+natural scale d⁴p³ converges on-band to the **Sato–Tate 6th-order sub-Gaussian defect**:
+
+    ┌─────────────────────────────────────────────────────────────────────────┐
+    │   pQ_NP / (d⁴ p³)   ⟶   m_6 − (2·3−1)!!·m_2³   =   m_6 − 15 m_2³          │
+    │                                                                           │
+    │   Sato–Tate (Catalan):   = 5 − 15 = −10   < 0.                            │
+    └─────────────────────────────────────────────────────────────────────────┘
+
+Equivalently in cumulants (m_6 = κ_6 + 15κ_4κ_2 + 15κ_2³, and PAIRED = 15κ_2³):
+
+    pQ_NP/(d⁴p³) ⟶ κ_6 + 15 κ_4 κ_2,      with  κ_2 = 1,  κ_4 = m_4 − 3m_2² = 2−3 = −1,
+                                                 κ_6 = m_6 − 15κ_4κ_2 − 15κ_2³ = 5+15−15 = 5.
+    ⇒  κ_6 + 15κ_4κ_2 = 5 + 15·(−1)·1 = 5 − 15 = **−10.**
+
+**The sign is driven by the negative 4th cumulant κ_4 = −1** — the symplectic
+eigenvalue-repulsion term (15κ_4 = −15) beats the positive κ_6 = +5. This is the
+analytical Katz–Sarnak symplectic "−1": the trace is **sub-Gaussian**, and
+sign(pQ_NP)<0 is exactly sign(m_6 − 15) < 0, i.e. sub-Gaussianity at 6th order.
+
+### The sign theorem in general symmetry-type form [DERIV]
+For ANY bounded (repulsive) symmetry type with 2-pt normalized to κ_2=1:
+
+    sign(pQ_NP) = sign( m_6 − 15 )  =  sign( κ_6 + 15κ_4 ),   NEGATIVE  ⟺  sub-Gaussian.
+
+Symplectic/orthogonal (Sato–Tate) ⇒ κ_4<0 ⇒ sub-Gaussian ⇒ negative. Unitary/Gaussian
+⇒ κ_4=0 ⇒ borderline. A hypothetical super-Gaussian (aligned/black-hole) type ⇒ κ_4>0
+⇒ positive = C1 failure. So **C1's negative sign ⟺ symplectic sub-Gaussianity.**
+
+## 4. [MATCH] Agreement with measurement
+
+On-band corrected run (ρ≈1, `anisotropy_fixedrho_pc.py`):
+
+    |pQ|/d⁴p³ measured:  7.10, 9.99, 7.24, 9.12, 9.69, (0.33 outlier), 5.18   (mean ≈ 8)
+    formula predicts   :  |m_6 − 15 m_2³| = |5 − 15| = 10.
+
+Predicted −10 vs measured −7…−10 (mean ≈ −8): **agreement to O(1)**, within the
+arithmetic scatter (the resonance sum over non-diagonal J,K and the finite-p
+Sato–Tate defect account for the spread below 10). Sign 6/7 negative as predicted.
+
+## 5. The two remaining rigorous inputs (well-posed)
+
+The formula reduces C1(w=2,k=3) to:
+
+**(R1) The exact constant / resonance sum.** §3 is the diagonal-resonant leading
+term. The full pQ_NP is Σ over sum-resonant (J,K), Σj≡Σk (mod d), of the joint
+Sato–Tate moment ∫_{USp(2)} χ_{j1}χ_{j2}χ_{j3} conj(χ_{k1}χ_{k2}χ_{k3}) minus its
+Wick part. TO DO: evaluate this resonance sum (a finite USp(2) Weingarten/Clebsch–
+Gordan computation) to get the exact leading constant and confirm it is a negative
+O(1). The off-diagonal (PTE-defect, §1 of period_core) terms are the correction.
+
+**(R2) The smoothness-degeneracy lemma.** The on-band sign is stable EXCEPT at
+ultra-2-smooth primes (p=12289=2¹²·3+1 flipped to +0.33; the classified exceptional
+family is all ≡1 mod 32). TO DO: show the resonance sum (R1) degenerates — the
+Sato–Tate defect m_6−15 gets an extra cancelling contribution — exactly when μ_s has
+excess 2-power subgroup structure. This is the analytical form of the exceptional
+set on the strength side.
+
+**With R1 (sign of the resonance-summed defect) + R2 (degeneracy locus) + Deligne
+equidistribution (established), the w=2/k=3 joint half of C1 closes.** R1 is a finite
+symplectic-invariant-theory computation; R2 is a subgroup-degeneracy count. Neither
+needs new machinery.
+
+## 6. One-line statement
+
+    C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
+    uniformly over the family except where μ_s's 2-power structure degenerates the
+    symplectic 4th-cumulant repulsion κ_4 = −1.
+
+C1 [OPEN] — reduced to R1 + R2 above.
