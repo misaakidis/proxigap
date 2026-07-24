@@ -168,9 +168,9 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 | 6 | (D2) discrepancy ↔ `K_eff` | test → proof | done | D* weak; ET≡`|π_k|` already known |
 
 Spike/`z≤4.5` is tautological on most of the band; D* does not separate.
-**P0 now:** prove `F<0.85⇒N̄≤pois` except `(24,7,73)`, or bound that
-orbit spike; treat near-FALSE soft as FALSE; decide `pois_orb` policy for ★.
-See `c1_soft_taxonomy.md`.
+**P0 now:** prove `F<0.9⇒N̄≤pois` except `(24,7,73)` (M-orbit bound);
+near-FALSE→FALSE toolkit; ★ policy in `c1_certificate_shape.md`.
+See `c1_soft_taxonomy.md`, `c1_certificate_shape.md`.
 
 ---
 
