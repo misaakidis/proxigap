@@ -121,13 +121,20 @@ different mass), exceptionals as anomalies.
 *Pedagogical alias, once:* “periodic table of information crystals.” Theorems say
 **splitting chart**.
 
+### Full section draft
+
+See `notes/NARRATIVE_information_crystal_periodicities.md` — prior art vs atlas
+(chemistry/mass, fingerprint, exceptionals, isotopes, C1 per column), IT reading,
+FRI/STARK payoff.
+
 ### Why IT cares
 
 - **Channel family is periodic:** same residue class ⇒ same structural blind spots /
   fold algebra of the syndrome channel (not the same `Λ_max` number — mass still
   scales).
 - **Field design = chart lookup:** choose column for chemistry, mass for security
-  margin — replaces folklore “pick a big FFT-friendly prime.”
+  margin — replaces folklore “pick a big FFT-friendly prime” *for soundness chemistry*
+  (FFT-friendly itself remains prior art).
 - **Ensemble statements (C1) are per-column:** self-averaging is natural on a
   Dirichlet class, not over all primes mixed.
 
