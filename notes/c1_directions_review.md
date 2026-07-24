@@ -170,9 +170,9 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 Spike/`z≤4.5` is tautological on most of the band; D* does not separate;
 var_frac↔Exc is also tautological (`c1_rethink_concentration.md`).
 
-**P0 now:** prove **(MC)** M-band Wick bound `E₄ᴹ ≤ 3 S₂(M)²` mid-band
-`F<0.9` off `(24,7,73)` — 4-wise phase cancellation, *not* IPR/align
-(`c1_m_cancellation.md` refutes those). Then lift to total `E₄≤3 S₂²`.
+**P0 now:** prove HC₂ / M-Wick via **phases of B_ξ** (angular 4-linear form)
+or U-stat Hoeffding kernels — dual `|B|` mass/Gowers **refuted** as separators
+(`c1_gowers_wick.md`). Target still `κ₄≤3(Fλ)²` / `E₄≤3S₂²` off `(24,7,73)`.
 
 ---
 
