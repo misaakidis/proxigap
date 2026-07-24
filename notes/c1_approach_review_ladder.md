@@ -72,15 +72,13 @@ analytic control of `W(m)` or of the lifts back to max.
 
 ## 5. Close plan (ordered)
 
-1. **Soft Exc closed as arithmetic (emp→lemma):** Soft-shaped =
-   dens≥6 ∧ `m < cool_k` is only `(24,7,73)` through ops≤5e8; only
-   `(24,73)` has `cool_k−m6min>0` among index∈{2,3}.
-2. **Structural Soft (idx=3):** Soft = unique mid-band cell with
-   `ΔPR≳2.8` / `W(P²R^{m−2})>1.5` (`c1_index3_polarize.md`). Prefer
-   proving `W(P²R^{m−2})≤1.5` off Soft, or Soft-unique by `(n,p)=(24,73)`.
-3. **Lift lemma (minimal):** `W(m)≤2.2 ⇒ E₄¹≤3` under `F<0.9`, or
-   directly `W(m)≤2.2 ⇒ κ₄/σ⁴≤3` (0 holes mid-band emp).
-4. **HC₂ → max:** already emp on band via `C_*≤1.5`; keep as second
-   stage (HC½ / Markov optimize).
+1. **Exc at HC₂ [EMP ops≤5e8]:** Soft = unique mid dens≥6 `κ₄>3`
+   (`c1_lift_margins.md`, `c1_exc_lift_verify.py`).
+2. **Structural Soft (idx=3):** Soft = unique Softish idx-3 /
+   `W(P²R^{m−2})>1.5` (`c1_index3_*.md`). Finite Soft OK.
+3. **Lift:** `W≤2.2 ⇒ E₄¹≤3` via amplitude defect
+   `Δ_amp=E₄¹−W` (liquid tightest emp); then `E₄¹⇒κ₄` dual.
+4. **Ladder:** `W(m)≤2.2` off Soft (index≥4 / cool idx-2,3).
+5. **HC₂ → max:** `C_*` / pois.
 
-P0: bound Soft-driver cross form `P²R^{m−2}` off `(24,73)`; then lift.
+P0: bound `Δ_amp` under `W≤2.2`, or prove `W≤2.2` off Soft.
