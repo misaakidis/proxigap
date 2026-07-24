@@ -352,3 +352,23 @@ In crystal language: temporal lattice `⟨g⟩ ⊂ μ_n` × width `w`, values in
 **Optional AdS rhyme (analogy only):** bulk ↔ full trace/witness; boundary ↔ commitment + few queries; reconstruction ↔ proximity gap. Not gravity spacetime.
 
 **Use in prose:** prefer “computational spacetime” / “AIR spacetime” / “trace lattice” over bare “spacetime” when the physics-holography misread is likely.
+
+---
+
+## 17. Own the whole path (user-ratified)
+
+*2026-07-24. User: “I own the whole path; I am modeling a holographic machine.”*
+
+**Stance:** as **model of the Holographic Machine**, we own the full arc — not only the past-Johnson half:
+
+| Segment | Role in the model |
+|---------|-------------------|
+| Clean crystal / MDS / within unique decoding | Machine works: computational spacetime is holographically reconstructible (erasure / unique decode; AME cousins) |
+| Melting curve / Johnson → ghosts / `Λ_max` | Machine fails: when few probes no longer license the whole |
+| Chart / noble isotopes | Which `(p,n)` host good computational spacetime |
+| Compute organ + certify organ | Full HM definition; Crystalware = how to build |
+| AdS / HaPPY rhyme | Same code family on the clean side; optional cousin, not the model’s spine |
+
+**Discipline (unchanged contribution fence):** *modeling* owns the whole path; *new math* is still concentrated on melting / proximity gaps past Johnson + C1 + artifacts. Do not shrink the object to “only ghosts” in prose — the paper models a machine that lives mostly in the clean regime and is *priced* by what happens when it melts.
+
+**One line:** we are not tourists on the AdS side of RS; we are building the machine whose computational spacetime *is* the hologram, end to end.
