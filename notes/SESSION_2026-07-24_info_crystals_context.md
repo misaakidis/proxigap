@@ -1,0 +1,179 @@
+# Session context 2026-07-24 — information crystals, machines, periodicity
+
+*Dialogue capture (user + agent). Settled framing from this conversation; no new
+theorems. Supersedes nothing in the math ledger; refines naming/scope talk for
+Part II / Crystalware and the layered definition of "information crystal."*
+
+---
+
+## 0. What this session was about
+
+A continuous thread from holographic/zkVM naming → computation in `μ_n` → optical
+runs → AIR as programmed crystal → usefulness → "information crystals" validity →
+alternatives (quasicrystals) → the periodic table → wormholes across isotopes →
+class properties beyond one isotope → uses → different math kits → storyline →
+pipelining → brainstorm. The user asked finally: write down the context.
+
+---
+
+## 1. Settled definitions
+
+### Information crystal (layered — user agreed)
+- **Paper core:** a code whose redundancy is organized by a lattice domain
+  (`paper_terminology_policy.md`). Smooth-domain RS on `μ_n` = theorem object.
+- **Algebraic family:** cyclotomic lattices `ℤ[ζ_n]`, Kyber-style rings, incomplete
+  NTT (`f=2`) — exact siblings, same parent.
+- **Shadows:** arithmetic `μ_n` (reduce mod `p`) + geometric quasicrystal
+  (cut-and-project) — shared parentage, not identity
+  (`physical_crystal_of_the_domain.md`, `names_and_the_quasicrystal_sibling.md`).
+- **Machine record:** AIR temporal lattice `⟨g⟩ ⊂ μ_n` (not a physics "time crystal").
+- **Crystalware:** physical crystals used *for* information — organ grid, different sense.
+
+Do **not** flatten Kashiwara crystals, DTCs, DNA tiles, or optical programmed
+crystals into the same definition.
+
+### Quasicrystal
+Applicable as **sibling / geometric host of the symmetry for `n ≥ 8`**, not as a
+rename of `μ_n`. Formal: sibling at a different place of `ℤ[ζ_n]`.
+
+### Periodicity table
+**Formal name:** splitting chart of the 2-power cyclotomic tower.
+**Alias:** periodic table of information crystals (once, with three-senses guard).
+
+| piece | meaning |
+|---|---|
+| row | `k` (`n = 2^k`) |
+| column / element | residue class of `p` mod `2^k` |
+| isotope | a prime in the class |
+| fingerprint `(ε,t)` | trajectory of `f = ord_{2^k}(p)` |
+| chemistry | `f`, G-class, dihedral twist |
+| mass | `log p` (melting margins) |
+| noble columns | `p≡1` (NTT) and `p≡−1` (circle) |
+
+Crystalware organ grid is **not** a second periodic table.
+
+Three senses of "periodic": (i) object is cyclic; (ii) law recurs in `p` with period
+`2^k` [THM]; (iii) Mendeleev format [ANALOGY for Part II].
+
+---
+
+## 2. Machine / holography (honest)
+
+- zkVM = Turing/von Neumann machine on state **plus** holographic certificate of the run.
+- "Holographic" names the examiner (record + certify), not the ALU.
+- Better banner for the whole machine: **crystallic machines** (or compute–certify);
+  keep "holographic" for proofs / examiner / BFLS lineage.
+- Universality inherited; each proof = bounded halted run; unbounded → recursion/IVC
+  (`log₂ k` doubt; recursive FS open).
+- Computation **can** be native in `μ_n` (NTT, fold, structured `F_p`); general Turing
+  compute usually runs elsewhere and is **arithmetized onto** the domain.
+- Optical run = analog linear compute (programmed crystal: mask/SLM/MZI/LiNbO₃);
+  certify stays digital. Phase problem = analog cannot certify.
+- AIR = programmed **arithmetic** temporal lattice (unit cell = transitions); not an
+  optical programmed crystal. Physical object today = `T×w` table of `F_p` in memory.
+- DNA tiles: can execute/grow a trace (thermodynamic); cannot project `μ_n`; not
+  adversary-sound. DTC: store / clock-divider, not execute or project.
+
+---
+
+## 3. What the table suggests
+
+- Mine noble columns; trichotomy NTT / circle / ECFFT.
+- Minimal machine (`p=17`) = light isotope of BabyBear chemistry.
+- Restate C1 **per column** (suggestion).
+- Exceptionals = in-column anomalies (placed, not explained).
+- Isotopes share wormhole **organ** (connected saddle `pQ_NP`); not the same
+  **budget** (mass + remnants). C1 = wormhole turns the curve over except remnants.
+
+---
+
+## 4. Properties beyond one isotope
+
+- **Class-wide:** G1–G4, hologram structure, wormhole *shape*.
+- **Same column:** same chemistry; mass scales margins; sparse remnants/exceptionals.
+- **Other noble column:** twisted sibling (`f=2` circle); own exceptional family.
+- **ECFFT:** extended G4 only; sequel.
+- Different species → different math kits (vanishing sums / conjugation twist /
+  isogenies / additive towers / Kyber rings).
+
+---
+
+## 5. Uses and pipelines
+
+**Do with them:** certify (STARK/FRI/zkVM); parameter design + linter; syndrome
+sketches (Diamantane); compute–certify hybrid; field hygiene via the chart.
+
+**Pipelines that work:**
+1. Nest: `⟨g⟩ ⊂ μ_n` + fold tower (same chemistry).
+2. Hybrid organs: optical compute → quantize → Crystalline.
+3. Recursion/networks: size↓, doubt↑ logarithmically; cheapest in-column.
+4. Cross-column / cross-characteristic: needs explicit transducers; no free norm map.
+
+---
+
+## 6. Storyline (three movements) — as ratified this thread
+
+- **I — Information crystals:** grow → classify (chart) → melt → disorder (C1).
+- **II — The machine:** crystal computes → holograms → BFLS/zkVM lineage → Turing
+  (inherited) → nature (noble columns). von Neumann anatomy → Crystalware.
+- **III — Crystalware:** organ catalog + two-crystal hybrid; periodicity = chart.
+
+Title lean from conversation: Part I = Information Crystals; machine = crystallic
+(or compute–certify); holographic for examiner/proofs. Quasicrystal in sibling
+paragraph, not as object rename.
+
+---
+
+## 7. Usefulness (re-anchor)
+
+Contribution = soundness math for RS on smooth domains past Johnson (+ C1 +
+artifacts). Optics/hardware/LiNbO₃ = framing/demo. Usefulness = conviction on the
+FFT-friendly crystals industry already uses.
+
+---
+
+## 8. Brainstorm bank (not committed)
+
+Hot: C1-per-column; optical→Crystalline demo; exceptional-prime compiler gate.
+Also: isotope cascade recursion; column-bridge AIR; quasicrystal/`μ_8` dual demo;
+pipeline soundness calculus; chart poster + linter-as-Mendeleev.
+Park: all-optical exact certify; DTC as ALU; flat rename covering all "crystals."
+
+---
+
+## 9. Key corpus anchors
+
+`periodic_table_information_crystals.md` · `periodic_table_meaning_and_lean.md` ·
+`physical_crystal_of_the_domain.md` · `names_and_the_quasicrystal_sibling.md` ·
+`part_two_object_first_restructure.md` · `storyline_three_movements.md` ·
+`zkvm_holographic_turing_name.md` · `general_crystal_theorems_G1-G4.md` ·
+`circle_ecfft_domains.md` · `holographic_past_threshold.md` §9 (wormhole) ·
+`what_do_we_contribute.md` · `crystalware_small_section_design.md` ·
+`air_spacetime_crystal.md` · `time_crystal_direction.md` ·
+`physical_zkvm_crystals.md`
+
+---
+
+## 10. Open user calls (from this thread)
+
+- Title banner: Information Crystals + Crystallic vs Holographic Machines (Part II
+  previously user-ratified "Holographic Machines"; this session leaned crystallic
+  for the whole machine — reconcile at GO).
+- C1-per-column restatement: suggestion only.
+- Whether to draft any brainstorm item.
+
+---
+
+## 11. Class-group seam explorers (same day, four agents)
+
+User floated real-cyclotomic `Cl^+` / `h_n^+` / Stickelberger / ± class numbers.
+Four explorers → unanimous **no flagship transfer**:
+
+- Stickelberger annihilators: DEAD for excess/G1/exceptionals; LIVE only as
+  Gauss–Jacobi valuation bookkeeping + Weber/circular-unit hygiene.
+- `h^+` vs exceptionals: NO-BRIDGE (ideals ≠ resultant hosts; `h^+(2^k)=1` in range).
+- Plus/minus vs f-spine: EXACT shared Gal atom (−1=conjugation); PUN/NO-BRIDGE
+  if `h^-` identified with `f=2` or ACNF with melting — do not cite in Part I.
+- Iwasawa → C1: KILL (quantifier mismatch: tower layers vs prime isotopes).
+
+Optional Appendix-B: one fence paragraph on conjugation’s two roles.
