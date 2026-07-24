@@ -72,16 +72,15 @@ analytic control of `W(m)` or of the lifts back to max.
 
 ## 5. Close plan (ordered)
 
-1. **Exhaustive `cool_k` census** on all prize `(n,p)` (even `n∈[12,32]`,
-   `n|(p−1)`, some `m` dens≥6 eligible) — expect only `(24,73)` has
-   `cool_k≥8`.
-2. **Finite Soft lemma:** if `cool_k(n,p)≥8` and dens≥6 at `m=7`, then
-   `(n,m,p)=(24,7,73)` (from census + optional proof that no other
-   index-3 pair reaches `cool_k=8`).
+1. **Soft Exc closed as arithmetic (emp→lemma):** Soft-shaped =
+   dens≥6 ∧ `m < cool_k` is only `(24,7,73)` through ops≤5e8; only
+   `(24,73)` has `cool_k−m6min>0` among index∈{2,3}.
+2. **Structural Soft (idx=3):** Soft = unique mid-band cell with
+   `ΔPR≳2.8` / `W(P²R^{m−2})>1.5` (`c1_index3_polarize.md`). Prefer
+   proving `W(P²R^{m−2})≤1.5` off Soft, or Soft-unique by `(n,p)=(24,73)`.
 3. **Lift lemma (minimal):** `W(m)≤2.2 ⇒ E₄¹≤3` under `F<0.9`, or
-   directly `W(m)≤2.2 ⇒ κ₄/σ⁴≤3` (check empirically first for holes).
+   directly `W(m)≤2.2 ⇒ κ₄/σ⁴≤3` (0 holes mid-band emp).
 4. **HC₂ → max:** already emp on band via `C_*≤1.5`; keep as second
    stage (HC½ / Markov optimize).
 
-P0 for next commit: step 1–2 (close Soft as arithmetic Exc), not more
-phase gadgets.
+P0: bound Soft-driver cross form `P²R^{m−2}` off `(24,73)`; then lift.

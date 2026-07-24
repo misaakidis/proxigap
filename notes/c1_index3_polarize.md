@@ -60,6 +60,12 @@ W > 2.2   ⟺   Soft = (24,7,73)
 
 Soft also uniquely maxes both **ΔPR** (+2.76) and **Δloo** (+4.76). Next ΔPR is `(22,9,67)` at +1.89.
 
+Even sharper on the driver term alone (ops≤3e8, dens≥6 idx=3):
+
+```text
+W( binom(m,2) P² R^{m−2} / m! ) > 1.5   ⟺   Soft
+```
+
 Structural reading:
 
 ```text
