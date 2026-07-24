@@ -83,23 +83,53 @@ exposition only.
 
 ---
 
-## §2 Classify — chemistry of hosts
+## §2 Classify — periodicity as an information-theoretic law
 
-Not all primes are equivalent hosts for the same `n`.
+### Three senses of “periodic” (IT-native)
 
-- **Spine:** residue degree `f = ord_n(p)`.
-- **Splitting chart** of the 2-power cyclotomic tower: rows `k` (`n=2^k`), columns =
-  residue classes of `p` mod `2^k`. Same column ⇒ same transform chemistry
-  (NTT-friendly `p≡1`, circle `p≡−1`, ECFFT otherwise).
-- **Mass:** `log p` scales rigidity margins (see melting).
-- **Noble columns:** hosts of deployed FRI fields (BabyBear-class, Mersenne-31-class).
-- **Exceptionals:** measured in-column anomalies for list/proximity — classified, not
-  explained by class-group folklore (NO-BRIDGE).
+| Sense | Meaning | Tag |
+|-------|---------|-----|
+| **(i) Object** | `μ_n` is a cyclic group — the code’s sites have period `n` | EXACT |
+| **(ii) Law** | Symmetry / transform / fold chemistry of the code recur as exact functions of `p` with period `2^k` | `[THM]` — the load-bearing periodicity |
+| **(iii) Table format** | Splitting chart laid out like a periodic table | Pedagogical alias only |
 
-*Pedagogical alias only:* “periodic table of information crystals.” Formal name:
-**splitting chart**. The clustering is classical (Dirichlet / Chebotarev /
-FFT-friendly design); the contribution is the atlas that ties columns to **list /
-proximity chemistry**, not a new clustering of primes.
+Sense (ii) is why periodicity belongs in an **information theory** paper: the
+*information properties* of the evaluation code — which FFT you get, which fold
+tower, which circle vs NTT chemistry, which `f`-spine controls capacity-like
+margins — are **periodic in the host prime**. Parameter design is not a scatterplot
+of primes; it is a periodic law on residue classes.
+
+### The splitting chart (formal name)
+
+Rows `k` (`n=2^k`); columns = residue classes of `p` mod `2^k`.
+
+- **Spine:** `f = ord_n(p)` constant on a cell.
+- **Chemistry (fixed by cell):** NTT (`p≡1`), circle (`p≡−1`), ECFFT (interior).
+- **Mass (scales margins):** `log p` — enters melting / norm rigidity, not chemistry.
+- **Fingerprint `(ε,t)`:** trajectory of `f` up the tower (atlas contribution).
+- **Noble columns:** deployed FRI hosts (BabyBear-class ≈ `+1`; Mersenne-31-class ≈ `−1`).
+- **Exceptionals:** in-column anomalies for list/proximity — placed, not class-group explained.
+
+**Classical prior art (cite, don’t claim):** Chebotarev = Dirichlet for this tower;
+“FFT-friendly” / 2-adicity already names the noble `p≡1` column; Circle STARKs the
+`p≡−1` side.
+
+**Ours (the atlas):** turn Frobenius classes into **list / proximity / transform
+chemistry** — chemistry vs mass, isotope reading (`p=17` ∼ BabyBear, same column,
+different mass), exceptionals as anomalies.
+
+*Pedagogical alias, once:* “periodic table of information crystals.” Theorems say
+**splitting chart**.
+
+### Why IT cares
+
+- **Channel family is periodic:** same residue class ⇒ same structural blind spots /
+  fold algebra of the syndrome channel (not the same `Λ_max` number — mass still
+  scales).
+- **Field design = chart lookup:** choose column for chemistry, mass for security
+  margin — replaces folklore “pick a big FFT-friendly prime.”
+- **Ensemble statements (C1) are per-column:** self-averaging is natural on a
+  Dirichlet class, not over all primes mixed.
 
 ---
 
@@ -133,7 +163,7 @@ Not a thermodynamic phase transition of matter; not a black-hole horizon.
 
 ## §4 Disorder — primes as an ensemble
 
-Fix the domain family; vary the prime host.
+Fix the domain family; vary the prime host **within a chart column**.
 
 - **Annealed:** average list / proximity behavior over primes in a column.
 - **Quenched:** worst prime in the ensemble.
@@ -149,7 +179,34 @@ vocabulary only; the conjecture is arithmetic.
 
 ---
 
-## §5 Artifacts
+## §5 How this informs FRI / STARK
+
+Part I is not abstract coding in a vacuum: the object *is* the FRI/STARK LDE medium.
+
+| Finding | FRI / STARK payoff |
+|---------|-------------------|
+| IT fence (no generic upper bound on `Λ_max`) | Explains why field/domain arithmetic — not Shannon packing alone — decides security past Johnson |
+| `log₂Λ_max` as equivocation | Makes the security formula `λ = t·log₂(1/(1−δ)) − log₂Λ_max` an IT identity, not a fudge |
+| **T1** norm rigidity (`log p` per fold) | Prices each FRI layer: bigger `p` buys rigidity per decimation; justifies mass in field choice |
+| Melting curve / clusters past Johnson | States when MCA / proximity claims are unconditional vs C1-gated — what a STARK may assert without ensemble hypotheses |
+| Frozen strip | Region where list is condensate-exact; deployed parameters often sit past it → need C1 or certificates |
+| Splitting chart / periodicity | Field design: pick noble column for NTT or circle chemistry; scale `log p` for margins; avoid known exceptionals |
+| Isotope reading | `p=17` toy and BabyBear share chemistry — smallest machine predicts the large host’s *kind* |
+| C1 | If true: security transfers across primes in a column (annealed design); if false: must certify per prime |
+| Exceptionals | Concrete blacklist / special-case for parameter linters |
+| Artifacts (Diamantane / Crystalline) | Compress and prove on the same object the theorems discuss |
+
+**One paragraph for the FRI reader:** *Deployed FRI already runs on our code crystals.
+Information theory shows why generic entropy bounds cannot finish past-Johnson
+soundness. We supply the arithmetic melting theory that begins to finish it, a
+periodic atlas for choosing hosts, and an ensemble conjecture for when a column’s
+typical prime is safe. The security ledger is then: queries buy `t·log₂(1/(1−δ))`;
+equivocation spends `log₂Λ_max`; each fold spends half the domain and buys `log p`
+rigidity; chemistry is periodic in `p mod 2^k`.*
+
+---
+
+## §6 Artifacts
 
 - **Diamantane:** syndrome / compression face of the crystal (working register).
 - **Crystalline:** prover / AIR face (working register).
@@ -159,15 +216,17 @@ information crystal and not a claim of new hardware.
 
 ---
 
-## §6 What Part I is not
+## §7 What Part I is not
 
 - Not a discovery of RS, FRI, or FFT-friendly primes.
 - Not a materials or optical computing paper.
 - Not AdS/CFT, Lloyd cosmology, or QHM foundations.
 - Not “we invented holographic machines” (zkVMs already implement the architecture).
+- Not a new Mendeleev law for primes (columns are classical; the atlas is ours).
 
 Part I = **IT vocabulary + arithmetic theorems** about when lattice-organized RS codes
-on smooth domains remain sound under list / proximity stress.
+on smooth domains remain sound under list / proximity stress — and a **periodic
+parameter law** for the hosts FRI already uses.
 
 ---
 
@@ -176,9 +235,10 @@ on smooth domains remain sound under list / proximity stress.
 - [ ] Open with the RS/`μ_n` code and the condenser/equivocation reading  
 - [ ] State the IT impossibility fence (why arithmetic is forced)  
 - [ ] Grow: lattice/`μ_n` structure (G1–G4)  
-- [ ] Classify: splitting chart + `f`-spine  
+- [ ] **Periodicity / classify:** three senses; splitting chart; IT motive for field design  
 - [ ] Melt: T1–T5 ledger in IT gloss; clean MDS face cited only  
-- [ ] Disorder: C1 + exceptionals  
+- [ ] Disorder: C1 + exceptionals (per column)  
+- [ ] **FRI/STARK payoff section** (mandatory for IT/crypto readers)  
 - [ ] Artifacts: one paragraph  
 - [ ] Analogies: footnotes / remarks, tagged, never in proof trees  
 
@@ -186,7 +246,8 @@ on smooth domains remain sound under list / proximity stress.
 
 ## Close
 
-*We take a standard lattice-organized code, name its information properties in the
-language of channels and condensers, prove that generic information theory cannot
-finish the soundness problem, and supply the arithmetic melting theory — and the
-ensemble conjecture — that begins to finish it.*
+*We take the lattice-organized code that FRI already runs on, name its information
+properties in the language of channels and condensers, prove that generic information
+theory cannot finish past-Johnson soundness, exhibit a periodic law for host chemistry,
+and supply the arithmetic melting theory — and the ensemble conjecture — that begin to
+finish the soundness problem STARKs actually face.*

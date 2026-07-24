@@ -54,19 +54,22 @@ hologram until melt. Crystalware realizes the von Neumann organs in matter.
 
 *Full IT-first draft: `notes/NARRATIVE_part_I_information_crystals.md` (2026-07-24).*
 
-**Arc:** Grow → Classify → Melt → Disorder (+ artifacts).
+**Arc:** Grow → Classify (**periodicity**) → Melt → Disorder → **FRI/STARK payoff**
+(+ artifacts).
 
 - **Grow:** RS on `μ_n` as lattice-organized code (code crystal); IT = adversarial
   source + syndrome channel; IT fence forces arithmetic.
-- **Classify:** `f`-spine; splitting chart of the 2-power cyclotomic tower; noble
-  columns; exceptionals as anomalies.
-- **Melt:** clean MDS face cited; contribution = past Johnson (T1 norm rigidity,
-  T4 clusters, …); `Λ_max` = equivocation; `λ` subtracts `log₂Λ_max`.
-- **Disorder:** C1 arithmetic self-averaging [CONJECTURE]; quenched ≈ annealed.
+- **Classify / periodicity:** three senses; law (ii) = information properties recur
+  with period `2^k` in `p`; splitting chart as field-design atlas.
+- **Melt:** clean MDS face cited; contribution = past Johnson (T1, T4, …);
+  `Λ_max` = equivocation; `λ` subtracts `log₂Λ_max`.
+- **Disorder:** C1 per column; exceptionals.
+- **FRI/STARK:** mandatory payoff — security ledger, field design, frozen strip, C1.
 - **Artifacts:** Diamantane, Crystalline.
 
 Cross-discipline only as tagged analogies. One sentence: *we grow a lattice-organized
-code and prove where its condenser melts.*
+code, exhibit a periodic host law, prove where its condenser melts, and say what that
+means for FRI.*
 
 ---
 
