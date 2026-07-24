@@ -6,22 +6,36 @@ Status: narrative draft for the paper arc — not theorems.*
 
 **Title:** *Information Crystals and Holographic Machines*
 
-**Page-one claim:** we study **information crystals** — lattices that do information
-work — and their **properties**; and we model the **holographic machine** whose
-records live on those crystals. Melting (proximity / list decoding past Johnson) is
-one property we prove; it is not the only story.
+**Page-one claim:** we define **information crystals** generally (lattice + information
+properties); we take up **computing spacetime** as the locus of execution (citing the
+physics literature that names spacetime-as-computation); and we instantiate the
+**holographic machine** on our **specific** crystals — smooth-domain code crystals —
+whose records are holograms until they melt.
+
+---
+
+## Definitional stack (locked)
+
+1. **Information crystals (general)** — lattice + information properties; barriers:
+   not metaphor-for-tidy-data; not every mineral. Many species.
+2. **Computing spacetime** — Pedraza–Russo–Svesko–Weller-Davies, *Computing
+   spacetime*, [arXiv:2205.05705](https://arxiv.org/abs/2205.05705) (`refs/2205.05705v2.pdf`):
+   spacetime as optimized computation (AdS/complexity essay). We cite for the
+   *concept*; we do not import Einstein-from-complexity theorems.
+3. **Our crystals → holographic machine** — code crystals on `μ_n` (RS / AIR
+   temporal lattice `⟨g⟩`) host computational spacetime `T×w` over `F_p`; hologram
+   property + examiner; melting theorems price soundness. Type specimen of (1)
+   used as the machine’s medium.
 
 ---
 
 ## One breath
 
 An information crystal organizes redundancy on a lattice so that local samples
-constrain the whole. A holographic machine is a universal computer whose execution
-occupies a **computational spacetime** on that crystal, plus an examiner that checks
-the run by holography — few probes, global honesty — until the crystal melts. We
-classify the crystals, price their melting, exhibit the machine as Turing + examiner,
-and place von Neumann’s organs in Crystalware: how such a machine is built from
-information-bearing crystals.
+constrain the whole. Computing spacetime is the idea that execution lives as a
+spacetime (physics: 2205.05705; ours: the AIR/trace lattice). A holographic machine
+puts that spacetime on **our** crystals: universal compute whose encoded run is a
+hologram until melt. Crystalware realizes the von Neumann organs in matter.
 
 ---
 

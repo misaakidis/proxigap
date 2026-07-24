@@ -404,3 +404,20 @@ the information geometry of the run, not a veto on the processor.
 
 Still avoid: claiming novelty is a new optical ALU, or that “holographic” = lasers.
 Still keep: universality inherited; BFLS as the proof-lineage name for the property.
+
+---
+
+## 20. Definitional stack (user, 2026-07-24)
+
+*User: define information crystals generally; then computing spacetime
+(refs/2205.05705v2.pdf); use our specific crystals for the holographic machine.*
+
+| Layer | What | Role |
+|-------|------|------|
+| **1. General** | **Information crystal** = lattice + information properties | Broad ontology; many species |
+| **2. Spacetime concept** | **Computing / computational spacetime** | Execution as a spacetime that computes / is computed; cite Pedraza–Russo–Svesko–Weller-Davies, *Computing spacetime*, arXiv:2205.05705 (Gravity Research Foundation essay; AdS complexity → Einstein) as the physics literature that *names* spacetime-as-computation |
+| **3. Our instance** | **Code crystals** (`μ_n` RS / AIR on `⟨g⟩`) | Specific crystals that host the holographic machine’s computational spacetime and examiner |
+
+**Citation fence [load-bearing]:** 2205.05705 realizes “spacetime optimizes its own quantum computation” in AdS/CFT (complexity, Lorentzian threads, Einstein from complexity laws). We do **not** claim their theorems. We borrow the *concept name* and the idea that spacetime can be computational; our object is the finite AIR/trace lattice on an information crystal, with holographic soundness priced by melting. Shared slogan, different mathematics.
+
+**Narrative order:** general crystals → computing spacetime (cite) → specialize to our crystals → holographic machine.
