@@ -184,6 +184,12 @@ Seven principles, distilled from the whole route-map. New attempts should be che
 
 ---
 
+> **⭐ TO FINISH THE PROOFS, READ `COMPLETION_PLAN_C1.md`** — the distilled intuition
+> (period problem / trace-not-dimension / connected-period pQ_NP / p-direction
+> anisotropy / inverse-black-hole sign) + the 5-target roadmap (A period bound, B
+> Hodge-index sign, C w=4 remnant test [script ready], D Stepanov atom, E asymptotic
+> anisotropy check) with sequencing and each target's first concrete step.
+
 ## §7. The concrete live targets (in priority order)
 
 1. **Main-term identification of `U ≈ −c·d⁴p²`** — DONE, PARTIAL/RE-ENCODES (`mainterm_snp.md`) and

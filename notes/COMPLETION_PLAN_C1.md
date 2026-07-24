@@ -1,0 +1,190 @@
+# C1 completion plan — the intuition + the roadmap to finish the proofs
+
+*Read-this-to-finish document. Companion to `CAMPAIGN_STATE_AND_NEWMATH_INTUITION.md`
+(the state spine). This file is the PLAN: what to prove, in what order, with the
+intuition that says it should work and the concrete first step of each. Written
+2026-07-24 after the period-core localization + black-hole formula session.
+C1 [OPEN].*
+
+---
+
+## 0. The one-paragraph situation
+
+C1 (arithmetic self-averaging: quenched worst-case N̄ = annealed/typical, up to the
+classified exceptional family {1217,1249,2113,2273,2657}) is **placed, not proved**.
+It is Elliott–Halberstam for the Class-C (symplectic, USp) monodromy family, past
+the large-sieve barrier Q=√x ↔ #sheaves=conductor at d≈√p. The moment/tensor route
+is a **two-sided theorem-dead end** (C=rank²=4 sharp: dim H¹_c(𝓕^{⊗2k}) = Swan_∞ =
+½(4^k−C(2k,k)), forced by USp Sato–Tate). Everything reduces to **one open object,
+Missing Lemma X** = the κ/d-uniform sheaf-side Deshouillers–Iwaniec large sieve for
+the Gauss-pair family. The decisive case is **w=2/k=3**, and this session localized
+it: the whole difficulty sits in the **archimedean size of a single connected
+quadric period pQ_NP**, and the required phase cancellation lives **only in the
+p/Frobenius direction** (measured p^2.7, well below thermal). That is the target.
+
+---
+
+## 1. The intuition, distilled (why the pieces should close)
+
+**(I1) It is a period problem, not an analytic one.** C1's residue = |U|_∞, the
+archimedean size of an *exact* p-adic period (Gross–Koblitz: S_NP = ±p·U, U a unit,
+v_p=1 exactly). The p-adic (finite-place) side is DONE and exact; only the
+archimedean size is open. This is a crystalline↔Betti period-comparison question —
+the deepest, least-explored, and the right toolkit is Lawrence–Venkatesh / p-adic
+Hodge, not sieves. **The trace, not the dimension.** The count Δ=dim H¹_c is forced
+(=Swan, the "area"); C1 is about the SUM tr(Frob|H¹_c) = phase cancellation among Δ
+unit vectors of length √p. New math must target the trace.
+
+**(I2) The connected period is the whole game (this session).** S_NP splits into
+disconnected D_NP (Gauss-monomial, factorized, subleading d^2.6, sign-random) +
+connected pQ_NP (quadric period, dominant d^4.3, sign-definite −26/26). The d⁴p³
+signal AND the stable-negative sign live ENTIRELY in pQ_NP. The disconnected leg is
+a red herring. **Point every tool at pQ_NP.**
+
+**(I3) The cancellation is already visible, only in p.** pQ_NP is anisotropic:
+~d^4.4 (aligned/coherent = the forced combinatorial area) × p^2.7 (thermal/cancelling
+= the Frobenius direction). C1 is a p-direction statement, and the p-direction
+already shows cancellation below thermal. **So Lemma X is NOT "find cancellation" —
+it is "prove the p-direction cancellation is UNIFORM (holds at the single worst
+prime), not merely on-average/in-range."** This is the annealed-visible /
+quenched-uniform gap, now localized to one direction of one period.
+
+**(I4) The sign is the mechanism (the "inverse black hole").** pQ_NP is the
+replica-WORMHOLE (connected) saddle; it enters the entropy with a MINUS sign and
+pulls the naive Hawking (disconnected D_NP) growth DOWN — that is the Page-curve
+turnover. The stubborn −26/26 sign (= arithmetic Hodge index, self-intersection ≤0)
+is the wormhole subtracting. We are bounding an entropy DEFICIT: C1 = "the negative
+correction turns the curve over at every prime but the exceptional set." So the sign
+is not decoration — **proving the sign-definiteness of pQ_NP is forced (a Hodge-index
+positivity) is itself a route to the worst-case bound.** (See I6.)
+
+**(I5) Two places, two directions.** ∞ gives the Bekenstein CEILING (list ≤ area,
+the Swan/C=4 side); 𝔭 gives an anti-Bekenstein FLOOR (list ≥ p^{⌈w/2⌉}, Gross–Koblitz
+valuation-exactly-1, it cannot be smaller). C1 lives in the squeeze between them.
+T1's integrality (the height being a rational integer with a two-place squeeze) was
+the *solved toy* of exactly this for the Λ₀ level; the H¹ analog is the open problem.
+**Believe the self-averaging** — the proof is missing, not the truth; seek the proof,
+not a counterexample.
+
+**(I6) Why w=2 is special, exactly (counting side).** By Newton's identities two
+power sums DETERMINE a 2-multiset → the k=2 PTE (Prouhet–Tarry–Escott) defect is
+identically 0 (verified, exact). The k=2 moment is rigidly its diagonal, zero
+fluctuation seed. At k=3 two power sums do NOT determine a 3-multiset → a genuine,
+nonzero PTE defect (~d^{−4.5}p^{3.3}) = the fluctuation seed. So w=2/k=3 does NOT
+close by an exact relation; it is the boundary case where the seed first appears and
+is smallest. That is why it is the decisive, attackable case.
+
+---
+
+## 2. The proof roadmap (priority order, each with the first concrete step)
+
+### TARGET A — the period-comparison bound on |pQ_NP|_∞  [the main line; I1+I2+I3]
+**Claim to prove.** For all primes in the family outside the classified exceptional
+set, |pQ_NP(p)| ≤ C·√{Swan_∞}·p^{3/2}·(elementary), uniformly in p — i.e. the
+p-direction stays at the thermal (√Δ) size, not the aligned (Δ) size, at the worst
+prime. (This IS Lemma X for w=2, in period form.)
+**Why it should work.** pQ_NP is a connected quadric period = a Jacobi-sum
+combination (Hasse–Davenport, Stickelberger). Its archimedean size is governed by a
+crystalline↔Betti comparison; transcendence/height methods (Baker, period relations)
+bound such sizes. The anisotropy (I3) says the p-growth is already sub-thermal in
+range — the theorem is that it stays so.
+**First concrete step.** Write pQ_NP explicitly as a sum of Jacobi-sum monomials via
+Stickelberger factorization of the connected quadric (the disconnected part is
+already the Gauss-monomial closed form; the connected residue is what remains). Then
+ask whether its archimedean absolute value obeys a Hodge-index bound (Target B). The
+untracked/attempted split scripts (`period_core_split.py`, `period_core_explore.py`)
+are the scaffolding; the next script computes the Jacobi-sum expansion of pQ_NP and
+checks term-by-term whether the negative sign is forced.
+
+### TARGET B — sign-definiteness of pQ_NP as a Hodge-index positivity  [I4]
+**Claim.** The −26/26 sign is not empirical luck: pQ_NP = a self-intersection number
+on an arithmetic surface, ≤0 by the arithmetic Hodge index theorem (Faltings–Hriljac
+/ arithmetic Hodge index of Moriwaki), with equality classifying the exceptional set.
+**Why it should work.** T1 was already shown to BE an Arakelov height (two-place
+squeeze = arithmetic degree). pQ_NP is the H¹-level analog; its stable sign is the
+signature of a Hodge-index form (which is negative-definite on the primitive part).
+**First concrete step.** Identify the arithmetic surface and the two divisor classes
+whose intersection is pQ_NP (the connected quadric = a correspondence on the
+Gauss-sum curve). Check numerically that the exceptional primes are exactly the
+sign-degeneracies (equality in Hodge index) — this ALSO gives an independent
+prediction of the exceptional set (cross-check against Target C).
+**Payoff.** If B holds, sign-definiteness + a Hodge-index inequality may bound
+|pQ_NP| directly (a definite quadratic form is controlled by its diagonal), giving
+Target A without a full period-comparison.
+
+### TARGET C — the remnant/exceptional identification at matching weight  [test now]
+**Claim.** The classified exceptional family = the "remnant" set = super-thermal
+outliers of the w=4 collision moment (Layer-1 rarity ≡ Layer-2 coherence).
+**Status.** w=2 test RAN → NULL (the w=2 connected period does NOT flag the family;
+`period_core_hasse_davenport.md` §5a). The MATCHING-weight w=4 test is written and
+ready: `experiments/remnant_w4_pc.py` (self-contained, heavy, for a local machine).
+**Decision rule.** Exceptional primes super-thermal (z>2 in R4-excess or large max
+fibre) → SUPPORTED: the two layers coincide, C1's mechanism is confirmed, and the
+exceptional set is *derivable* (Target B's degeneracy locus). Indistinguishable →
+DECOUPLED: the family is a rare exact coincidence, the black-hole framing is
+decoration (drop it, keep the period line A/B). Either result is decisive and must
+be banked.
+
+### TARGET D — the reduced Stepanov atom  [the elementary fallback; I6]
+**Claim.** The one-variable bound |Σ_r t_w(r) I(λ(r))| ≤ C·s^{2/3}·p² (a Stepanov /
+second-Weil-saving estimate on the τ-sheaf autocorrelation atom), fixed κ, d-uniform
+(conductor ≤31, the fixed-κ dodge is real and verified).
+**Why it should work.** w=2 is a FINITE computation per the fixed-κ dodge; the
+obstruction is the τ-circularity (the atom re-encodes the Vinogradov sixth moment).
+Stepanov's method gives square-root cancellation for one-variable sums unconditionally
+when the auxiliary polynomial degree is controlled.
+**First concrete step.** Break the τ-circularity: build the auxiliary Stepanov
+polynomial for λ(r) directly rather than through the sixth-moment recursion
+(trilinear/hybrid-conductor repair, CAMPAIGN_STATE §7 target 4). This is the
+non-period, elementary route — lower ceiling but no period-theory prerequisites.
+
+### TARGET E — the asymptotic anisotropy check  [de-risks A before investing]
+**Claim/question.** Is the measured p^2.7 (sub-thermal p-growth of pQ_NP) asymptotic
+or a small-p artifact? If it drifts toward p^4 (aligned) at large p, Target A's
+premise is FALSE and C1 is in danger; if it holds, A's target inequality is
+well-founded.
+**First concrete step.** Run pQ_NP on fixed-ρ bands to much larger p (heavy; a
+`pQ_NP`-large-p script analogous to `remnant_w4_pc.py`). Do this BEFORE committing to
+the period-comparison machinery — it is the cheap falsification test of the whole
+line.
+
+---
+
+## 3. Dependency / sequencing
+
+```
+E (asymptotic anisotropy)  ──guards──▶  A (period bound)  ◀──feeds──  B (Hodge sign)
+                                             │                            │
+C (w4 remnant test) ──if SUPPORTED──▶ exceptional set = B's degeneracy locus
+                                             │
+D (Stepanov atom) = independent elementary fallback if A/B stall
+```
+Recommended order: **C and E first** (both are ready-to-run heavy scripts, both are
+falsification tests that cost little and can kill a line before you invest). Then
+**B** (Hodge-index sign — likely the highest-leverage theorem, may yield A as a
+corollary). **A** is the deep main line; **D** the safety net.
+
+**Endpoint.** Success = the w=2/k=3 joint half CLOSED (A or B+D), a genuine
+unconditional advance = the first movement of the gate. Failure-but-mapped = the
+residual named with C/E resolved → the PAPER: covered strip conditional on C1 +
+unconditional sectors + C1 as *the* named open problem (Jo 2026/1432 §5.4 endorses
+this) + the two-sided C=4 wall + the d⁴ / anisotropy / period-localization evidence.
+The paper waits on user GO.
+
+---
+
+## 4. Ready-to-run artifacts (this session's deliverables)
+
+- `experiments/remnant_w4_pc.py` — TARGET C, self-contained, HEAVY, run locally.
+- `experiments/period_core_split.py` — the connected/disconnected split (pQ_NP).
+- `experiments/period_core_thermal_split.py` — the anisotropy fit (d vs p direction).
+- `experiments/period_core_pte.py` — the PTE defect (why w=2 special, k=2 rigid).
+- `experiments/remnant_exceptional_test.py` — the w=2 remnant test (NULL, ran).
+- Notes: `period_core_hasse_davenport.md` (the localization + anisotropy + §5a null),
+  `holographic_past_threshold.md` §8–§9.6 (the black-hole formulas + inverse-BH sign
+  + the weight-crossing caveat), `CAMPAIGN_STATE_AND_NEWMATH_INTUITION.md` (spine).
+
+## 5. Discipline (unchanged)
+Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
+Adversarially judge any claimed advance before banking a word. Commit + push each
+judged result. Believe the self-averaging; seek the proof. C1 [OPEN].
