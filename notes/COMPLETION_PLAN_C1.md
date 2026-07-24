@@ -429,6 +429,14 @@ Measured room/slack vs old Q≤½; multiplicity-2 identity
 Banked Off−C²/p=C(Qp−1), dens-amplifies-bias caveat, mult-2 GF as the reduced
 object. Next: mean-square Weil/pair bound on Off−C²/p (not pointwise Deligne).
 
+## 4r. Occupancy split: (A1★)=additive energy on μ_{n/2} (2026-07-24)
+→ `a1_pair_bound_attack.md`, `experiments/a1_occupancy_collisions.py`
+
+Off=within+cross with within/Off≤4% (p-free cover negligible). Cross=weighted
+additive energy of 0-1-2 occupancies on Γ=μ_{n/2}; δ-types dominated by
+quadruples s_i+s_j=s_k+s_l and higher ± relations. FALSE/LIQUID share shapes —
+excess is total energy, not a new type. Next: bound E(𝒲)−C²/p.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each

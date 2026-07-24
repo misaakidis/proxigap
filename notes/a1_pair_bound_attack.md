@@ -1,6 +1,7 @@
 # (A1★) pair completing-sum attack
 
-*2026-07-24. Follows `a1_bound_strategy.md`. C1 [OPEN].*
+*2026-07-24. Scripts: `experiments/a1_occupancy_collisions.py`.
+Follows `a1_bound_strategy.md`. C1 [OPEN].*
 
 ---
 
@@ -16,69 +17,107 @@ Exact:
     Q ≤ (1 − δ) − M
       ⟺  Off − C²/p  ≤  C p · ((1−δ)−M) − C.
 
-**Caveat (from (☆), measured on ⋆):** density *amplifies* residual collision bias.
-`C/p² ≈ 2 dens log p` multiplies `(κp−1)`. Ultra-dense ⋆`(32,8,97)` has tiny
-`κp−1` but large `C/p²` ⇒ `Q=0.62`. So dens≥10 does **not** force small Q; it
-only empirically keeps full `F₀≤0.76` in-range. Proof must kill `(κp−1)`, not hope
-density washes it out.
+**Caveat:** density amplifies residual `(κp−1)` via `C/p²`. Proof must kill the
+bias, not hope dens washes it out.
 
 ---
 
-## 2. Completing sums  [DERIV]
+## 2. Occupancy split  [DERIV + EMPIR]
 
-    Off = Σ_{S≠T} 1_{q(S)=q(T)}
-        = (C(C−1)/p) + (1/p) Σ_{v≠0} (|A(0,v)|² − C),
+Even `n`: squares give `μ_{n/2}` with mult. 2. Occupancy
+`ν: μ_{n/2}→{0,1,2}`, `Σν=m`, weight `w(ν)=∏ binom(2,ν_s)`,
+`L(ν)=Σ ν_s·s`. Then `C=Σw=C(n,m)` and
 
-with `A(0,v)=Σ_{|S|=m} ψ(v q(S))`. Equivalent and preferred for estimates:
+    Off = within + cross,
+    within = Σ_ν w(ν)(w(ν)−1),           # same ν, different preimages
+    cross  = Σ_{ν≠μ, L(ν)=L(μ)} w(ν)w(μ). # additive relations on μ_{n/2}
 
-    Σ_{v≠0} |A(0,v)|² = p · Off + C(p − C)     [from Parseval + Off def]
+**Measured** (`a1_occupancy_collisions.py`):
 
-or use (☆) directly once `Off−C²/p` is bounded.
+| cell | within/Off | cross/Off | within/(C²/p) | Q |
+|---|---|---|---|---|
+| all tested | **≤4%** | **≥96%** | **≪1** (0.001–0.04) | — |
+| FALSE (24,12,193) | 1.1% | 98.9% | 0.011 | 0.99 |
+| LIQ⋆ (32,8,97) | 0.1% | 99.9% | 0.001 | 0.62 |
+| LIQUID (24,12,73) | 0.4% | 99.6% | 0.004 | 0.016 |
 
----
+So:
+1. **within is negligible** vs the null `C²/p` and vs Off — the mult-2 cover does
+   **not** create the Fano failure.
+2. **(A1★) = bound `cross`**, i.e. weighted additive energy of configurations on
+   `μ_{n/2}`.
 
-## 3. Multiplicity-2 reduction  [DERIV + checked]
-
-For even `n` (all prize cells): `{a²:a∈μ_n}=μ_{n/2}` with mult. 2, and
-
-    ∏_{a∈μ_n}(1 + t ψ(v a²)) = ∏_{s∈μ_{n/2}}(1 + t ψ(v s))².
-
-Checked numerically (`a1_headroom_budget.py`, n≤24): coeff `[t^m]` matches FFT
-`A(0,v)` to `≲1e-10`. So
-
-    A(0,v) = [t^m] ∏_{s∈μ_{n/2}} (1 + 2 t ψ(v s) + t² ψ(v s)²).
-
-This is the generating function for **weighted** m-subsets of the half-circle
-(each site contributes 0, 1, or 2 with weights 1, 2ψ, ψ²) — not plain subsets.
-Still cleaner than the full 2D syndrome.
-
----
-
-## 4. Attack routes (ordered)
-
-1. **Pair difference.** Bound
-       Σ_{S≠T} Σ_{v≠0} ψ(v(q(S)−q(T))) = p(Off − C(C−1)/p)
-   by factoring the phase over the symmetric difference of S,T and applying a
-   Weil bound on the resulting Artin–Schreier / Kloosterman-type sum, *averaged*
-   in v (mean-square, not pointwise).
-
-2. **Half-circle GF moments.** Expand `|[t^m]∏(1+2w_s t+w_s² t²)|²` via Cauchy
-   or orthogonality in the character `w_s=ψ(v s)`; reduce to counting solutions of
-   linear forms in elements of `μ_{n/2}`.
-
-3. **Crude pointwise (insufficient).** Deligne on the m-subset exponential sum
-   gives `|A|≪√(Cp)·n^{O(1)}` ⇒ `Q≤L²` with L too large — keep only as majorant.
+Identity checked: `Off = within + cross` to machine precision.
 
 ---
 
-## 5. Status
+## 3. δ-types: what relations?
+
+For `ν≠μ` with `L(ν)=L(μ)`, set `δ=ν−μ ∈{−2..2}^N`, `Σδ=0`, `Σ δ_s s = 0`.
+Classify by `(supp, L1, shape=sorted|δ|)`.
+
+On n=16 (exact) and n=20/24 (sampled), mass spreads across many shapes; the
+simplest large piece is
+
+    supp=4, L1=4, shape=(1,1,1,1)
+    ⟺  s_i + s_j = s_k + s_l      (two +1, two −1)
+
+i.e. **additive quadruples in `μ_{n/2}`**. Also common: shapes with a `2`
+(using a double-occupied site) and 6–8 term ±1 relations.
+
+**FALSE vs LIQUID have similar δ-type spectra** (same shapes, comparable
+fractions). The pathology is **not** a new relation type — it is an
+**excess total energy** (`κp>1`), amplified by `C/p²`.
+
+---
+
+## 4. Reduced theorem target
+
+**(A1★′)** Let `Γ=μ_{n/2}⊂F_p^*` and `𝒲` the set of weight-`w` occupancies
+`ν:Γ→{0,1,2}` with `Σν=m`. Bound the weighted additive energy
+
+    E(𝒲) := Σ_{ν,μ∈𝒲} w(ν)w(μ) 1_{L(ν)=L(μ)}
+          = C + Off = C + within + cross
+
+so that `cross ≤ C²/p + C·p·((1−δ)−M) − C − within`, or on dens≥10 with room
+for M, simply
+
+    cross − C²/p  ≪  C p      (enough for Q=O(1) after (☆)).
+
+Equivalent completing-sum form:
+
+    cross − C(C−1_eff)/p  = (1/p) Σ_{v≠0} (|A(0,v)|² − C_eff),
+
+with `A(0,v)=Σ_ν w(ν) ψ(v L(ν))` the half-circle GF coefficient.
+
+**Analytic toolkit:** additive energy of multiplicative subgroups / markov
+spectra on `Γ` (Shparlinski–Shkredov–type bounds; Weil on
+`Σ_{s∈Γ} ψ(v s)` and higher convolutions). Leading model case = energy of
+`Γ` itself (4-term equations); need the 0-1-2 weighted lift.
+
+Pointwise Deligne on `A(0,v)` remains too weak for the constant (as before).
+
+---
+
+## 5. Completing sums / mult-2 GF  [DERIV]
+
+    Off = C(C−1)/p + (1/p) Σ_{v≠0}(|A(0,v)|² − C),
+    A(0,v) = [t^m] ∏_{s∈Γ}(1 + 2 t ψ(v s) + t² ψ(v s)²).
+
+Mult-2 identity checked previously to `≲1e-10`.
+
+---
+
+## 6. Status
 
 | item | status |
 |---|---|
 | Off−C²/p = C(Qp−1) | **[DERIV]** |
-| dens amplifies bias (⋆) | **[EMPIR]** — do not use dens as a Q-killer |
-| mult-2 GF identity | **[DERIV]** + checked |
-| mean-square pair bound | **[OPEN]** — next proof step |
-| (A2) mixed M, (B) κ₄ | still separate debts |
+| dens amplifies bias | **[EMPIR]** |
+| Off = within + cross; within negligible | **[DERIV]+[EMPIR]** |
+| (A1★) ⇒ weighted additive energy on `μ_{n/2}` | **[DERIV]** |
+| δ-type spectrum (quadruples + higher) | **[EMPIR]** |
+| energy bound E(𝒲)−C²/p | **[OPEN]** — next proof step |
+| (A2) M, (B) κ₄ | still separate |
 
 C1 [OPEN].
