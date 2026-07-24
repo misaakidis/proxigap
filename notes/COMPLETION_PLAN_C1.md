@@ -363,6 +363,12 @@ Measured: true liquid only at dens≳6 (F≈0.3–0.4, N̄≤poisMax); Exc≠w=2
 locus (w=4-specific); annealed κ₄↛fibre Fano off liquid; g2_nn>0 (no lattice DPP).
 Next empirical: streaming **w=4** Exc gas. Next theorem: still L4.
 
+## 4h. w=4 Exc gas (2026-07-24) → `syndrome_gas_w4_exc_probe.md`
+
+Streaming w=4 probe: Exc has N̄=2 with collisions; matched Ctrl is injective (N̄=1,
+zero collisions). **Supported as forced-pair / collision locus**, not macroscopic BEC.
+2657 injective (known off-pattern). Empiric Exc story closed at gas level; theorem = L4.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each

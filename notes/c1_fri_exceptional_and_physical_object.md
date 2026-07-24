@@ -112,3 +112,10 @@ Headline measurements:
 - Nearest-neighbor `g2>0` everywhere ⇒ do **not** upgrade “sub-Poisson” to lattice DPP.
 
 Ontology unchanged: literal object = `G(z)`; proof object = L4/sheaf; C1 [OPEN].
+
+## 6. w=4 follow-up — Exc = forced-pair locus (2026-07-24)
+
+`syndrome_gas_w4_exc_probe.md`: at census weight, Exc primes show `N̄=2` with
+nonzero collisions; matched Ctrl are injective (`N̄=1`, zero collisions). Supports
+Exc as the gas’s **collision locus** (Target-C dichotomy); rejects macroscopic BEC
+wording. 2657 remains the off-pattern injective Exc.
