@@ -519,6 +519,13 @@ DERIV: A(0,·) constant on μ_{n/2}-cosets; Σ_{v≠0}A=N Σ_c A_c; A_c∈ℝ if
 Empirically coh≈1 (no cancel). ★ = one coset with L_max≈1.93; (B) needs ≲1.22.
 Next: bound max_c |[t^m]∏_{s∈μ_N}(1+tψ(cs))²| / √(Cp).
 
+## 4ε. (B★) = coherent B∗B / K_eff (2026-07-24)
+→ `a1_Ac_convolution_K.md`, `experiments/a1_Ac_convolution_K.py`
+
+DERIV: A_c=Σ_j B(c,j)B(c,m−j). Empirically L_max=L_maj from K-profile.
+★: B(j)=(−1)^j K(j)√c_j on anti-aligned coset ⇒ K_eff≈2.78 > budget 2.21.
+Same ↑K disease as FALSE/(♠′). Goalpost: K_eff≲2.21 or break alternating lock.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
