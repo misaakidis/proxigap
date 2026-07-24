@@ -384,3 +384,6 @@ In crystal language: temporal lattice `⟨g⟩ ⊂ μ_n` × width `w`, values in
 5. **Near-term artifact:** **narrative first** (storyline / paper narrative), before experiment design or artifact polish.
 
 **Consequence for next work:** draft/refine the three-movement narrative so Movement I = info crystals + properties; Movement II = formal HM (UTM + computational spacetime + examiner); Movement III / Crystalware = von Neumann organ realization — aimed at an information-theory reader.
+
+**Done this turn:** full narrative draft at
+`notes/NARRATIVE_information_crystals_holographic_machines.md`.
