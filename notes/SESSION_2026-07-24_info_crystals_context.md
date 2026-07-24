@@ -65,9 +65,10 @@ Three senses of "periodic": (i) object is cyclic; (ii) law recurs in `p` with pe
 ## 2. Machine / holography (honest)
 
 - zkVM = Turing/von Neumann machine on state **plus** holographic certificate of the run.
-- "Holographic" names the examiner (record + certify), not the ALU.
-- Better banner for the whole machine: **crystallic machines** (or compute–certify);
-keep "holographic" for proofs / examiner / BFLS lineage.
+- **"Holographic"** = computational spacetime is a hologram (local ⇒ global). Examiner
+  uses it; melting prices it. ALU may be crystal-native — drop the weak “not ALU” veto.
+- Banner: holographic machine = whole architecture; BFLS lineage still names the proof
+  tradition that made the property industrial.
 - Universality inherited; each proof = bounded halted run; unbounded → recursion/IVC
 (`log₂ k` doubt; recursive FS open).
 - Computation **can** be native in `μ_n` (NTT, fold, structured `F_p`); general Turing
@@ -253,7 +254,7 @@ information work). Barriers: not metaphor-for-tidy-data; not every mineral.
 - **Two kingdoms:** atom crystals (order matter) | information crystals (order
 information). Same parent `ℤ[ζ_n]` can cast both shadows.
 - **Title locked:** *Information Crystals and Holographic Machines* — crystals =
-medium; holographic = examiner novelty (honesty: not the ALU).
+medium; holographic = spacetime-as-hologram (ALU may be native; see §19).
 - **Definition vs build (user-ratified 2026-07-24):** see §15.
 - **Table:** splitting chart primary; periodic-table alias; table-per-lattice-family
 yes, one mega-table no. Chart shows transform chemistry + `f` + mass — not
@@ -329,7 +330,7 @@ recent directions on constructing an experiment.*
 
 | Layer | Name | Job |
 |-------|------|-----|
-| **Definition** | **Holographic Machine** | Compute organ + holographic certify organ. Holography names the examiner (few probes ⇒ whole), not the ALU. Includes silicon zkVM as the already-deployed instance; optical propose is optional. |
+| **Definition** | **Holographic Machine** | Universal compute + computational spacetime that is a hologram + examiner that uses that property. Crystal-native ALU allowed. Silicon zkVM = deployed instance; optical propose optional. |
 | **Implementation** | **Crystalware** | How that machine is realized: organ-indexed materials / heterostructure / silicon NTT / photorefractive propose / code-crystal dispose. **Recent direction:** construct an experiment (smallest machine, sibling quasicrystal bench, shine-through demos) — sequel/build chapter, not the definition of the machine. |
 
 **Fence:** do not redefine “Holographic Machine” as optics. Do not promote Crystalware to the field’s core claim. Math of melting stays load-bearing; Crystalware stays how-to-build and how-to-show.
@@ -387,3 +388,19 @@ In crystal language: temporal lattice `⟨g⟩ ⊂ μ_n` × width `w`, values in
 
 **Done this turn:** full narrative draft at
 `notes/NARRATIVE_information_crystals_holographic_machines.md`.
+
+---
+
+## 19. Drop “not ALU” (user: the veto is weak)
+
+*2026-07-24.* Old honesty line — “holographic names the examiner, **not the ALU**” —
+is too defensive. It sounds like the machine is ordinary compute with a bolted-on
+proof gadget.
+
+**Replacement (positive):** holographic means **computational spacetime is a
+hologram** (local samples ⇒ global run). The examiner uses that property; melting
+prices it. The ALU **may be crystal-native** (NTT / butterfly / fold). Holography is
+the information geometry of the run, not a veto on the processor.
+
+Still avoid: claiming novelty is a new optical ALU, or that “holographic” = lasers.
+Still keep: universality inherited; BFLS as the proof-lineage name for the property.

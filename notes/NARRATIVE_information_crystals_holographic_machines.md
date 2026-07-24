@@ -82,8 +82,12 @@ A **holographic machine** is:
 > a Turing-universal compute organ **plus** a holographic certify organ  
 > whose execution record lives in **computational spacetime** on an information crystal.
 
-- **Holographic** names the examiner (BFLS “holographic proofs” → PCP → IOP → FRI →
-  STARK / zkVM), not the ALU.
+- **Holographic** means the machine’s **computational spacetime is a hologram**:
+  local samples of the encoded run determine the global execution (BFLS lineage →
+  FRI / STARK / zkVM). The examiner *uses* that property; melting *prices* it. This
+  is not a denial of compute — the ALU may be crystal-native (NTT / butterfly /
+  fold on `μ_n`). Holography is the information geometry of the run, not a veto on
+  the processor.
 - **Computational spacetime** is the finite AIR / trace lattice
   `{0,…,T−1} × {0,…,w−1}` over `F_p` (time × registers), living on temporal
   subcrystal `⟨g⟩ ⊂ μ_n`, LDE’d onto `μ_n` for probing. Physical seat today: digital
@@ -107,9 +111,9 @@ A **holographic machine** is:
 5. **It exists in nature.** Deployed provers sit on noble chart columns; the minimal
    complete instance `(n=8, p=17)` is the hydrogen atom — anatomy, not armor.
 
-**Movement II close:** *the holographic machine is the formal architecture that turns
-an information crystal into a universal, checkable computation — compute ordinary,
-certify holographic, spacetime computational.*
+**Movement II close:** *the holographic machine is a universal computer whose
+computational spacetime is a hologram — crystal-native compute allowed; examiner and
+melting theorems make that hologram usable and priced.*
 
 ---
 
@@ -159,7 +163,8 @@ face; we model the machine on that face and prove its melt.
 - [ ] Movement I opens on information crystals + properties; melting is a section, not
       the only thesis sentence.
 - [ ] Movement II defines HM + computational spacetime before optics metaphors.
-- [ ] Honesty clause once: universality inherited; holographic = examiner.
+- [ ] Honesty once: universality inherited; holographic = spacetime-as-hologram
+      (ALU may be crystal-native; do not use the weak “not ALU” veto).
 - [ ] Crystalware holds von Neumann anatomy + hybrid + (later) experiments.
 - [ ] Title stays *Information Crystals and Holographic Machines*.
 
