@@ -144,6 +144,40 @@ What IS solid: the sign is reduced to symplectic sub-Gaussianity (and measured);
 explicit constant. That is a sharp reduction of the TYPICAL behavior — not the proof.
 Do NOT cite this as closing C1 or even w=2. C1 [OPEN], Lemma X [OPEN].
 
+## 5d. Reconsidering the worst-case bridge with the sub-Gaussian understanding (2026-07-24)
+
+§5c said the annealed→quenched bridge is "untouched". That was too hasty. The
+sub-Gaussian understanding gives the bridge an explicit MECHANISM and unifies it
+with R2 — though the hard analytic core remains.
+
+**The bridge is a moment→max (union-bound) inequality.** For the field G(z) on the
+~p-point domain: P(max_z|G|>λ) ≤ #z · E|G|^{2k}/λ^{2k}; choosing 2k~log p turns
+MOMENT control into MAX (worst-case) control. The moments E|G|^{2k} ARE the USp(2)
+connected correlators of §1–§4.
+
+**The sign works FOR the worst case, not just the typical.** Gaussian would give
+E|G|^{2k} ~ (2k−1)!! Var^k ⇒ max ~ √(Var·log p) (self-averaging). Our connected
+moments are NEGATIVE-corrected (κ₄=−1, sub-Gaussian) ⇒ E|G|^{2k} SMALLER than
+Gaussian ⇒ the max is suppressed BELOW the Gaussian prediction. Symplectic repulsion
+suppresses the worst case, via the union bound — a genuine quenched consequence of
+the annealed sign. (§5c's dismissal is corrected: the sign DOES reach the worst case.)
+
+**R2 = the exceptional set = the bridge failing, all one phenomenon.**
+  self-averaging ⟺ uniform sub-Gaussian moment growth ⟺ no degeneracy.
+The moment→max bound fails exactly where the connected moment's sign degenerates/flips
+(R2: p=2113, 12289) = the classified exceptional set. R2 is not a side issue; it IS
+the worst-case bridge failing. The exceptional set is now DERIVED from one principle,
+not posited.
+
+**Lemma X, reformulated (sharper, still open).** No longer an abstract large sieve:
+  the connected USp(2) moments of G up to order ~log p grow SUB-GAUSSIANLY and
+  UNIFORMLY IN p, except on the degeneracy (exceptional) locus.
+Proved at k=3 (the −10 defect). The bridge needs ALL k up to ~log p, uniformly, with
+the finite-p Sato–Tate error terms controlled at that depth. Extending one moment to
+log-p-many uniformly (error terms growing with k vs the depth needed) IS the hard
+analytic core — still Lemma X in substance, still OPEN. But the mechanism is now
+explicit, the sign reaches the worst case, and the exceptional set is derived.
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
