@@ -178,6 +178,68 @@ log-p-many uniformly (error terms growing with k vs the depth needed) IS the har
 analytic core — still Lemma X in substance, still OPEN. But the mechanism is now
 explicit, the sign reaches the worst case, and the exceptional set is derived.
 
+## 5e. The equations (the worst-case bridge, precisely)
+
+**Objects.** Domain μ_s ⊂ F_p^×, N_z := #z ≍ p list-centers. Trace functions
+τ_j(t)=T_j(t)/√p ∈ [−2,2], USp(2) Sato–Tate, E_t[τ^{2m}] = C_m (Catalan: C_1,C_2,C_3
+= 1,2,5). Field G(z) (its max is N̄), centered Ĝ(z)=G(z)−E[G], variance σ².
+Normalized moments:
+
+    μ_{2k}(p) := E|Ĝ(z)|^{2k} / σ^{2k}.                                        (1)
+
+These are the connected USp(2) correlators; e.g. the k=3 result of §3 is
+    μ_6(p) = 15 + (m_6 − 15)·γ(p) = 15 − 10·γ(p),   γ(p) ≈ 0.7  (channel-mixing),  (2)
+so μ_6(p) ≈ 8 < 15 for p ∉ Exc (sub-Gaussian), driven by κ_4 = −1.
+
+**The bridge = moment→max union bound.** For any λ>0 and any k,
+
+    P( max_z |Ĝ(z)| > λσ ) ≤ N_z · μ_{2k}(p) · λ^{−2k}.                        (3)
+
+**Sub-Gaussian input ⇒ self-averaging.** Suppose the uniform bound
+
+    μ_{2k}(p) ≤ (2k−1)!! · B^k    for all 2 ≤ 2k ≤ log N_z,   B = O(1).        (4)
+
+Using (2k−1)!! ≤ (2k)^k and optimizing k in (3): put λ² = 2eB(log N_z + t), k =
+log N_z + t. Then the RHS of (3) ≤ e^{−t}, giving
+
+    max_z |Ĝ(z)| ≤ σ·√( 2eB·(log N_z + t) )    w.p. ≥ 1 − e^{−t}.             (5)
+
+Hence the worst case exceeds the typical scale σ only by a √(B log p) factor —
+**self-averaging** (N̄ ≈ E[G] once σ√(log p) = o(E[G])). The symplectic sign enters
+here: Gaussian is B=1; our κ_4<0 gives μ_{2k} BELOW Gaussian ⇒ effective B<1 ⇒ the
+worst case is suppressed BELOW the Gaussian bound (5).
+
+**Lemma X, as an inequality (the one remaining input).**
+
+    ∃ B=O(1):   μ_{2k}(p) ≤ (2k−1)!!·B^k   ∀ k ≤ log p,   ∀ p ∉ Exc,          (6)
+    UNIFORMLY in p (the finite-p Sato–Tate error controlled to depth k≍log p).
+
+Split μ_{2k}(p) = μ_{2k}^{USp} + E_k(p), where μ_{2k}^{USp} is the pure symplectic
+moment (sub-Gaussian, ≤ (2k−1)!!) and E_k(p) is the equidistribution discrepancy at
+moment 2k. (6) ⟺
+
+    |E_k(p)| < (2k−1)!!·(B^k − 1) + [Gaussian gap]   ∀ k ≤ log p,  p ∉ Exc.    (7)
+
+The hard core: E_k(p) grows with k while the depth needed is k≍log p — controlling it
+there is Lemma X. We have (6) at k=3 (eq. 2, μ_6≈8<15). [OPEN for k up to log p.]
+
+**Exceptional locus (degeneracy = bridge failure).**
+
+    p ∈ Exc  ⟺  ∃ k ≤ log p :  μ_{2k}(p) > (2k−1)!!   (super-Gaussian; sign flip).  (8)
+
+Empirically (R2) the flip appears already at k=3 for p=2113, 12289: μ_6(p) > 15
+(γ(p) < 0 in (2)). At such p, (5) fails and N̄ can exceed typical — self-averaging
+breaks exactly on Exc.
+
+**Summary chain.**
+
+    (4)/(6) sub-Gaussian moments  ──(3)union bound──▶  (5) max ≲ σ√(B log p)
+        │                                                      │
+        └── fails on Exc via (8) ──────────────────────────────┴──▶ self-averaging
+                                                                     except on Exc = C1.
+
+C1(w=2) ⟸ (6) uniform to depth log p. Proved at k=3; open for k ≤ log p. [OPEN]
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
