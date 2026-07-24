@@ -228,3 +228,84 @@ extension degree `f`, rate, or tensor legs — but electronic DFT still does not
 bound quenched `Λ_max`. Quantum contact is AME/perfect-tensor, not band theory.
 Keep both dimensions and quantum face in the object definition when saying
 “code crystal.”
+
+---
+
+## 14. Afternoon thread — context and intuitions (agent)
+
+*Written 2026-07-24 late afternoon: crystal ALU, web search, cold atoms, blended
+holographic machine. Agent intuitions, not new theorems. Commit-as-you-go.*
+
+### 14.1 Ontology that settled
+
+- **Broad:** information crystal = lattice + information properties (order doing
+  information work). Barriers: not metaphor-for-tidy-data; not every mineral.
+- **Narrow type specimen:** code crystal = evaluation code on an arithmetic lattice.
+- **Two kingdoms:** atom crystals (order matter) | information crystals (order
+  information). Same parent `ℤ[ζ_n]` can cast both shadows.
+- **Title locked:** *Information Crystals and Holographic Machines* — crystals =
+  medium; holographic = examiner novelty (honesty: not the ALU).
+- **Table:** splitting chart primary; periodic-table alias; table-per-lattice-family
+  yes, one mega-table no. Chart shows transform chemistry + `f` + mass — not
+  Landauer, Nye, AME, or melting numbers.
+
+### 14.2 Crystal ALU — intuition
+
+The crystal ALU is real as an **ISA over `F_p`** whose characteristic op is the
+butterfly (NTT / FRI atom), not as a magic mineral. Web check (2026-07-24):
+FPGA/GPU BabyBear NTT accelerators exist (Ponos GoldiBear, PipeZK, Icicle).
+Photonic modular/phase arithmetic exists at toy precision (PPMAP ~9-bit; GF(2^n)
+optical XOR adders) — **not** STARK-exact `F_p` certify stacks. Intuition: silicon
+*is* the atom crystal that hosts the information ALU today.
+
+### 14.3 Cold-atom / quasicrystal experiment — intuition
+
+Viebahn-class eightfold optical lattices are the right **geometry sibling**, not
+the ALU. They witness forbidden 8-fold order, inflation, phasons, parent rank.
+Shadow-crossing fence stands: atoms do not prove proximity gaps. Intuition: put
+the 4-beam bench beside the `(8,17)` 23-element machine as pedagogy — two smallest
+shadows of one parent — not as a certifier.
+
+### 14.4 User vision: one crystal that computes and certifies
+
+**Aspiration acknowledged:** a (possibly blended) crystal that both computes and
+is certifiable = the holographic machine as apparatus.
+
+**Agent intuition — how to honor it without breaking physics:**
+
+1. Homogeneous single medium blocked by (a) acentric writable vs centric certify
+   licensing, (b) analog vs exact `F_p`.
+2. **Blending = heterostructure by organ** (materials-science native): photonic
+   compute crystal → detect/quantize → Si crystal ALU → Crystalline certify.
+   That stack *is* the holographic machine in buildable form.
+3. “Combining crystals” should mean **organ-indexed laminate / hybrid**, not a
+   solid solution that erases the exact/analog wall.
+4. Title still honest: information crystals supply the certifiable record;
+   holographic machine is the blended apparatus that writes and checks holograms.
+
+### 14.5 What feels load-bearing vs decorative
+
+| load-bearing | decorative / sequel |
+|---|---|
+| code-crystal melting theorems | Mendeleev scorecard length |
+| splitting-chart chemistry atlas | class-group folklore |
+| compute–certify hybrid as architecture | single-material dream |
+| silicon as today’s crystal ALU | all-optical exact NTT |
+| quasicrystal as sibling demo | atoms as soundness oracle |
+| AME within / ghosts beyond | RT = list size |
+
+### 14.6 Open intuitions (not ratified)
+
+- Formalize broad info crystal as `(L, I)` or `(G, encode, probe)` in one page.
+- Unify T1 ledger with Landauer as “price of rigidity” — framing, check carefully.
+- C1-per-column as the natural ensemble for the chart.
+- Movement I figure: dual poster (Ammann–Beenker | `μ_8` on 17) + chart strip.
+- Keep “code crystals” available if “information crystals” drifts too wide in prose.
+
+### 14.7 One-breath agent stance
+
+The paper’s fundament is **sampleable soundness of lattice-organized codes until
+they melt**. Everything physical is either a **sibling shadow**, an **organ in a
+heterostructure**, or a **demo**. The holographic machine the user wants is best
+read as **Crystalware: crystals blended by organ so that computation proposes and
+the code crystal disposes** — not as one rock that is both light and Fiat–Shamir.
