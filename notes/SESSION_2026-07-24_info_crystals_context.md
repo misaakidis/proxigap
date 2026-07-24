@@ -635,3 +635,8 @@ universe” stays unprovable proposal language.
 **THOUGHT HARDER same day:** `notes/THINK_crystal_runs_reality.md` — S0/S1/S2
 strengths; dual-shadow Euclidean parent as the distinctive S1 (vs Lloyd); melting as
 holographic failure mode; one-page steelman.
+
+**User clarify (same day):** do **not** claim we run the universe (no S2). If math
+gets us toward the architectural picture (S1: dual-shadow Euclidean parent,
+holographic spacetime, melting as failure) — that is the good outcome. Cosmology
+stays out.
