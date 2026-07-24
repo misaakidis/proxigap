@@ -680,3 +680,29 @@ domain. Crystal/HM language = optional frame for that domain; not the IT contrib
 Ship melting / list / proximity past Johnson in condenser/equivocation language;
 keep MacWilliams-blindness / IT-upper-bound impossibility as the fence that forces
 arithmetic.
+
+---
+
+## 28. Method rule (user-ratified, 2026-07-24)
+
+*User: derive the whole Information Crystals part from information theory + math;
+cross-disciplinarity from references and explicit analogies that describe our
+contributions — not as foundations.*
+
+| Layer | Role |
+|-------|------|
+| **Foundation** | Information theory + mathematics (coding, arithmetic of `μ_n`, list/proximity, condensers, equivocation) |
+| **Object name** | “Information crystal” / code crystal = **optional alias** for lattice-organized codes on `μ_n`, introduced after the IT object is defined |
+| **Cross-discipline** | Crystallography, AdS/HaPPY, quasicrystals, Lloyd, optics, QHM — **references + explicit analogies** that *illustrate or situate* contributions, never premises of theorems |
+| **Analogy discipline** | Every analogy tagged; no theorem may depend on a physical crystal, gravity, or “universe” claim |
+
+**Consequence for Part I:** grow / classify / melt / disorder stated as coding-theoretic
+properties of evaluation codes on smooth domains. Chart = arithmetic of splitting /
+residue degree. Melting = list/proximity past Johnson. C1 = arithmetic self-averaging.
+
+**Consequence for Part II / Crystalware:** HM anatomy may use crystal language as
+exposition of known STARK/zkVM structure; novelty still the Part I math. Physics
+cousins stay footnote/Appendix-B.
+
+**One line:** IT + math derive the crystal part; other fields only *describe* what we
+proved.

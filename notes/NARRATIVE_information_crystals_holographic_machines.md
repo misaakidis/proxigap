@@ -18,6 +18,11 @@ mathematics for the smooth-domain code crystals that host those machines, plus w
 artifacts. Formal packaging: `notes/RESEARCH_hm_formalization_gaps.md`
 (`HM = (C,S,δ,E,Σ,V)`).
 
+**Method (2026-07-24):** Part I *Information Crystals* is derived from **information
+theory + mathematics** alone. Cross-disciplinary material enters only as **references
+and explicit analogies** that describe contributions — never as theorem premises
+(SESSION §28).
+
 ---
 
 ## Definitional stack (locked)
