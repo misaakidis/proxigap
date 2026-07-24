@@ -582,6 +582,12 @@ Pascal/GF is a weighted automaton on μ_n; DP = run it; small-μ Newton = cycle
 DFA. New tests: transfer coherence Coh↔K_eff; Nerode index as liquid predicate.
 Organizes (D1–D6), does not replace Weil/Newton.
 
+## 4ξ. Prize-range max census dens≥6 (2026-07-24)
+→ `c1_prize_max_census.md`, `experiments/c1_prize_max_census.py`
+
+91 cells: Exc_max has 7 condensates; F<1⇒max OK fails only at (24,7,73).
+SOFT_B = {(24,7,73), ★}. Certificate: Fano + Exc_max^F + Exc_B.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
