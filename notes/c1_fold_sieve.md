@@ -330,6 +330,11 @@ W_auto(n) ≤ (#Norm types with odd prime factor in [n²,4n²]) · (max Aut-orbi
 
 almost formally once the Norm list is classified.
 
+**Classification (2026-07-24).** At `n=16`, all **22** distinct `|N|` are closed-form
+matched; see `notes/c1_automatic_norms.md`. Key [THM]: antipodal `auto2` reps satisfy
+`|N(α)| = 2^{n/2}·|N(β)|` with 3-sparse `β ∈ ℤ[ζ_{n/2}]`. Window-ready:
+`2^8·257 = 2^8·N(2+ζ)` and `2^5·337` only.
+
 **n=32 sample (15k):** `auto2+fold_char0` ≈ 0.25% of reps; window-ready
 automatic hits include `1217`, `2273` with `|N|=2^{10}·1217`, `2^9·2273` —
 same monoprime package shape. Distinct `|N|` among automatic in-sample: 18.
@@ -346,7 +351,7 @@ W(n) = W_auto(n) + W_both(n)
 
 ---
 
-## 8. Status
+## 9. Status
 
 | item | tag |
 |---|---|
@@ -354,8 +359,9 @@ W(n) = W_auto(n) + W_both(n)
 | fold sieve ~230× on window mono | [EMP] §4 |
 | `n=16` exact `both` rejection | [EMP] §4.2 |
 | `W(n) ≪ n` ⇒ Conj:SA (conditional) | [COND] §5 |
-| automatic kinds: ≤12 Norms, `W_auto` from 2 types | [EMP] §9 |
-| classify automatic Norm list | [OPEN] §9 Lemma F |
+| automatic kinds: ≤12 Norms, `W_auto` from 2 types | [EMP] §8 |
+| **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
+| Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8 |
 | unconditional fold-sieve inequality | [OPEN] |
 
 See also `c1_chebotarev_exc.md` §§7–8; menu `c1_inspiration_menu.md` §1.

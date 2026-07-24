@@ -63,9 +63,11 @@ annealed scale and a sparse-family shape.
   only **~0.44%** pass (`q|Nβ` on `both`; `auto2`/`fold_char0` automatic);
   at `n=16`, **0/5408** window-`both` have `q|Nβ`. **Automatic kinds**
   (`auto2`/`fold_char0`) realize ≤12 distinct `|N|` at n=16; `W_auto(16)=24`
-  from **two** Norm types (`2^8·257`, `2^5·337`) — Lemma F classify those
-  Norms. Conj:SA ← `W_auto` classification + `W_both`/`q|Nβ` + `K≪n`
-  (`c1_fold_sieve.md` §§5,9).
+  from **two** Norm types (`2^8·257`, `2^5·337`). **`n=16` automatic Norm list
+  fully classified** (22 closed forms; antipodal `2^{n/2}·N(β)` for auto2) —
+  `notes/c1_automatic_norms.md`, `c1_automatic_kinds.py --verify`. Lemma F
+  general (`W_auto≪n`) still [OPEN]. Conj:SA ← Lemma F + `W_both`/`q|Nβ` +
+  `K≪n` (`c1_fold_sieve.md` §§5,9).
 
 ### 2. Theta sums / quantum chaos — sup-norm technology for `max|P|`
 

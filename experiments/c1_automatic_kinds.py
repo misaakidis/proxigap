@@ -4,7 +4,7 @@ r"""Automatic-kind census: auto2 / fold_char0 Aut-reps — the W(n) producers.
 At n=16 every window-ready type is automatic (no both). These kinds have
 strikingly few distinct |N| values; window-ready = Aut-orbits of 1–2 Norm types.
 
-See notes/c1_fold_sieve.md §9.
+See notes/c1_fold_sieve.md §8–9, notes/c1_automatic_norms.md.
 """
 from __future__ import annotations
 
@@ -21,10 +21,72 @@ from c1_chebotarev_oddpart import (  # noqa: E402
     is_prime_odd,
     iter_orbit_reps,
 )
+from norm_rung_check import norm_fD  # noqa: E402
+
+# Closed-form templates at n=16 (notes/c1_automatic_norms.md §2).
+N16_AUTO2: dict[int, dict[int, int]] = {
+    256: {0: 1, 8: -1},
+    512: {0: 1, 1: 1, 8: -1, 9: -1},
+    1024: {0: 1, 2: 1, 8: -1, 10: -1},
+    4096: {0: 1, 4: 1, 8: -1, 12: -1},
+    4352: {0: 1, 1: 1, 3: 1, 8: -1, 9: -1, 11: -1},
+    12544: {0: 1, 1: 1, 7: 1, 8: -1, 9: -1, 15: -1},
+    20736: {0: 1, 2: 1, 6: 1, 8: -1, 10: -1, 14: -1},
+    65536: {0: 2, 8: -2},
+    65792: {0: 2, 1: 1, 8: -2, 9: -1},
+    73984: {0: 2, 2: 1, 8: -2, 10: -1},
+    160000: {0: 2, 4: 1, 8: -2, 12: -1},
+    1679616: {0: 3, 8: -3},
+}
+N16_FOLD: dict[int, dict[int, int]] = {
+    32: {0: 1, 4: 1, 1: -1, 5: -1},
+    64: {0: 1, 4: 1, 2: -1, 6: -1},
+    544: {0: 1, 1: 1, 4: 1, 3: -1, 9: -1, 15: -1},
+    1088: {0: 1, 1: 1, 4: 1, 2: -1, 6: -1, 9: -1},
+    3104: {0: 1, 1: 1, 4: 1, 3: -1, 7: -1, 9: -1},
+    3136: {0: 1, 1: 1, 4: 1, 2: -1, 9: -1, 14: -1},
+    5184: {0: 2, 4: 1, 2: -1, 8: -1, 14: -1},
+    9248: {0: 2, 4: 1, 3: -1, 7: -1, 8: -1},
+    10784: {0: 2, 4: 1, 1: -1, 5: -1, 8: -1},
+    18496: {0: 2, 4: 1, 2: -1, 6: -1, 8: -1},
+}
+
+
+def verify_closed_forms(n: int, auto: list, fold: list) -> bool:
+    """Check every distinct |N| matches a known template Norm."""
+    if n != 16:
+        print("verify: only n=16 templates implemented")
+        return True
+    ok = True
+    obs_auto = {r["Na"] for r in auto}
+    obs_fold = {r["Na"] for r in fold}
+    for label, obs, templates in (
+        ("auto2", obs_auto, N16_AUTO2),
+        ("fold_char0", obs_fold, N16_FOLD),
+    ):
+        for Na in sorted(obs):
+            fD = templates.get(Na)
+            if fD is None:
+                print(f"  MISSING template {label} |N|={Na}")
+                ok = False
+                continue
+            got = abs(norm_fD(fD, n))
+            if got != Na:
+                print(f"  MISMATCH {label} |N|={Na} template gives {got}")
+                ok = False
+        extra = set(templates) - obs
+        if extra:
+            print(f"  unused templates {label}: {sorted(extra)}")
+    print(f"verify n=16: auto2 {len(obs_auto)}/{len(N16_AUTO2)}, "
+          f"fold {len(obs_fold)}/{len(N16_FOLD)} — "
+          f"{'OK' if ok else 'FAIL'}")
+    return ok
 
 
 def main() -> None:
-    v = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+    args = [a for a in sys.argv[1:] if a != "--verify"]
+    verify = "--verify" in sys.argv
+    v = int(args[0]) if args else 4
     n = 1 << v
     lo, hi = n * n, 4 * n * n
     print(f"=== automatic kinds n={n} window=[{lo},{hi}] ===")
@@ -74,6 +136,10 @@ def main() -> None:
             continue
         seen.add(key)
         print(f"  sample {key}: fD={fD_of(r['ms'], r['ms2'])}")
+
+    if verify:
+        if not verify_closed_forms(n, auto, fold):
+            sys.exit(1)
 
 
 if __name__ == "__main__":
