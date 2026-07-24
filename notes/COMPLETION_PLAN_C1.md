@@ -421,6 +421,13 @@ on Off−C²/p; debts (A1★)/(A2)/(B) kept separate from period Lemma-X spine.
 Measured room/slack vs old Q≤½; multiplicity-2 identity
 `∏_a(1+tψ(va²))=∏_{s∈μ_{n/2}}(1+tψ(vs))²` checked on even n≤24.
 ⋆ slack≈−0.01 at δ=1/4 (lives on F₀=0.76 ceiling). False liquids: M eats room.
+**Caveat:** dens amplifies `(κp−1)` — it does not force small Q (⋆).
+
+## 4q. (A1★) pair completing-sum attack (2026-07-24)
+→ `a1_pair_bound_attack.md`
+
+Banked Off−C²/p=C(Qp−1), dens-amplifies-bias caveat, mult-2 GF as the reduced
+object. Next: mean-square Weil/pair bound on Off−C²/p (not pointwise Deligne).
 
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
