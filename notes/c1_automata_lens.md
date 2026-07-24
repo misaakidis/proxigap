@@ -114,9 +114,11 @@ moment ladder does not.
 | item | status |
 |---|---|
 | Pascal = weighted automaton | **[DERIV]** (rename of banked (P)) |
-| DP = execute automaton | **[OPEN]** infra |
-| Coh / spectral gap test | **[OPEN]** |
+| DP = execute automaton | **[EMP]** — `c1_automata_formulas.py` |
+| Coh / spectral gap test | **[EMP]** — see `c1_automata_formulas.md` |
 | Nerode liquid predicate | **[OPEN]** |
 | Cobham-automatic Exc | likely **[REFUTE]** — cheap check |
+
+Formulas + census table: `notes/c1_automata_formulas.md`.
 
 C1 [OPEN].
