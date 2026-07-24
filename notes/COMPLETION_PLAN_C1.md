@@ -369,6 +369,12 @@ Streaming w=4 probe: Exc has N̄=2 with collisions; matched Ctrl is injective (N
 zero collisions). **Supported as forced-pair / collision locus**, not macroscopic BEC.
 2657 injective (known off-pattern). Empiric Exc story closed at gas level; theorem = L4.
 
+## 4i. L4 surrogate (2026-07-24) → `l4_fibre_cumulants_probe.md`
+
+Liquid cells: κ₂/λ≈0.46 and N̄≤poisMax (supportive). Raw κ₄/λ≫1 (refutes
+“all κ_j≤λ”). Correct L4 to a **saddle-window CGF / sub-Gaussian bound**, not
+raw cumulant Poisson-scale. Lemma X still OPEN under that sharpened reading.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
