@@ -9,11 +9,11 @@
 ## 0. Verdict
 
 Individual accident classes are **cross-prime sparse** (`max_hits = 1`).
-Hot-prime “packages” look like many classes firing together, but in char-0
-they are **Aut-orbits of one (rarely two) monoprime Norm type(s)**
-`N(α)=2^a·p` (§6) — not independent joint Frobenius of many `α`.
-`Var_p[Exc]` is therefore governed by the law of `odd_part(N(α))` and orbit
-size, not by pair-correlation of distinct splitting conditions.
+Hot packages are **Aut-orbits of one (rarely two) monoprime Norm type(s)**
+`N(α)=2^a·p` (§6). Carrying-ready types are rare and almost all have
+`odd_part < n²` (§7) — window hits are a thin tail. `Var_p[Exc]` / Conj:SA
+reduce to a **tail bound** on that window event (plus orbit-mass control),
+not pair-correlation of many independent splitters.
 
 ---
 
@@ -120,10 +120,11 @@ relative-norm tower still bottoms at Kambiré's resultant (circular for a
 ## 5. Next (still §1, or fork)
 
 1. ~~Replace Aut-labels by fixed char-0 `α`~~ → done, §6.
-2. ~~Classify hot primes~~ → done, §6: packages are Aut-orbits of monoprime Norm types.
-3. Parallel fork: menu §2 amplifier for `max|P|` (pointwise path A).
-4. Still open in §1: distribution of `odd_part(Norm(α))` over the family of
-   excess-capable `α` (when is it a Conj-window prime? size of Aut-orbit?).
+2. ~~Classify hot primes~~ → done, §6.
+3. ~~Law of `odd_part(N(α))`~~ → done, §7.
+4. Parallel fork: menu §2 amplifier for `max|P|` (pointwise path A).
+5. Still open: prove rarity / window-avoidance of carrying-ready types
+   (Conj:SA from odd-part tail bounds); calibrate `Exc = c·n·|Orb|`.
 
 ---
 
@@ -183,7 +184,7 @@ excess-capable digit vectors — when the odd part lands in `[n²,4n²]`.
 Exception `p=2017` (`N=2^9·97·2017`) shows the odd part need not be pure
 monoprime; still one type, one host.
 
-### 6.3 Status
+### 6.3 Status (superseded detail in §7)
 
 | claim | tag |
 |---|---|
@@ -191,7 +192,61 @@ monoprime; still one type, one host.
 | Aut-labels cross-prime sparse | [EMP] §3 |
 | hot package = monoprime Norm Aut-orbit | [EMP] §6 |
 | distinct types co-hit in window | [EMP] never (n=16,32) |
-| law of `odd_part(N(α))` / Conj:SA bound | [OPEN] |
+| law of `odd_part(N(α))` | [EMP] §7 |
+| Conj:SA bound from odd-part tails | [OPEN] |
 
-Status: **mechanism formalized; packages = monoprime Aut-orbits; Var
-redirected to Norm odd-part law; bound [OPEN].**
+---
+
+## 7. Law of `odd_part(N(α))` [EMP]
+
+Script: `experiments/c1_chebotarev_oddpart.py`.
+Universe = Aut-orbit reps of pairs of distinct 3-multisets with `N(α)≠0`.
+**Carrying-ready** = monoprime `odd_part(N)` and fold OK
+(`auto2` / `fold_char0`, or `both` with that prime also dividing `N(β)`).
+A window prime `p` is predicted hot iff ∃ type with `p|N(α)` and fold OK
+(covers multi-odd such as `97·2017`).
+
+### 7.1 Full census `n=16` (43 222 Aut-reps)
+
+| quantity | value |
+|---|---|
+| kinds | both 98.2%, auto2 1.0%, fold_char0 0.8% |
+| monoprime odd (no fold filter) | 51% |
+| **carrying-ready** | **4.20%** |
+| carrying-ready with odd in `[n²,4n²]` | **24 reps (0.055% of all)** |
+| window types | `257: auto2 2^8·257` (8 reps); `337: fold_char0 2^5·337` (16) |
+| `odd/n²` among carrying-ready | med `0.07`; **98.7% below `n²`**; 1.3% in window; **0% above `4n²`** |
+| Exc>0 prediction | **TP=2 FP=0 FN=0 TN=13** (exact on 15 window primes) |
+
+Raw monoprime (ignoring fold) puts 25% of odds in the window — almost all
+false; the fold filter is the load-bearing sieve.
+
+### 7.2 Random sample `n=32` (20 000 Aut-reps)
+
+| quantity | value |
+|---|---|
+| carrying-ready | 1.29% |
+| of those, odd in window | 4.2% of ready (`≈0.055%` of all — same order as n=16) |
+| `odd/n²` among ready | med `0.09`; 95% `<1`; 4% in `[1,4]`; 0.4% `>4` |
+
+Lex-prefix samples miss many `fold_char0` hot types (FN on prediction);
+use full enum or collision-first census (§6) for hit lists. Location law is
+stable under random sampling.
+
+### 7.3 Reading for Conj:SA
+
+1. **Rarity:** only ~1–4% of Aut-reps are carrying-ready; ~95–99% of those
+   have `odd_part < n²` (below the Conj window). Window hits are a thin tail.
+2. **Exact detector (n=16):** `p` hot ⇔ ∃ carrying type with `p|N(α)` and fold
+   OK. Quenched Exc is the orbit mass of that thin set.
+3. **Annealed scale** is then
+   `#types · P(ready) · P(odd∈[n²,4n²]|ready) · 𝔼[Exc|hit]`,
+   matching sparse monoprime packages.
+4. **Proof target:** bound `P(odd_part(N(α))∈[n²,4n²] and fold OK)` by
+   `O(1/n)` or better (archimedean size of `N` vs Chebotarev); Conj:SA
+   follows if orbit masses are `O(n²)` on that event.
+5. **Caveat:** `Exc/(n·orb_sum)` is not yet calibrated (n=16: `9/64`, `36/128`);
+   hit detection is exact, magnitude needs the orbit lemma bookkeeping.
+
+Status: **odd-part law banked; window-avoidance is the empirical SA engine;
+tail bound [OPEN].**

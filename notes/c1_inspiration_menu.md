@@ -54,11 +54,11 @@ annealed scale and a sparse-family shape.
   conductor” wall stated in Part I, but now in Galois language where sieve tools
   exist.
 - **Attacks:** path (B) variance / almost-all; sparse Exc family for Conj:SA.
-- **Progress (2026-07-24):** `notes/c1_chebotarev_exc.md` +
-  `experiments/c1_chebotarev_probe.py`, `c1_chebotarev_char0_census.py`.
-  Cross-prime Aut-labels sparse; hot packages are **monoprime Norm Aut-orbits**
-  (`N=2^a·p`, one type per hot `p`); distinct types never co-host in-window.
-  Var → law of `odd_part(N(α))`, not joint Frobenius of many independent `α`.
+- **Progress (2026-07-24):** `notes/c1_chebotarev_exc.md` §§1–7 +
+  `c1_chebotarev_{probe,char0_census,oddpart}.py`.
+  Hot packages = monoprime Norm Aut-orbits; carrying-ready types are rare
+  (~1–4%) and **~95–99% have odd_part below `n²`**; n=16 fold-correct
+  predictor is exact (TP/TN). Conj:SA ← tail bound on that window event.
 
 ### 2. Theta sums / quantum chaos — sup-norm technology for `max|P|`
 
