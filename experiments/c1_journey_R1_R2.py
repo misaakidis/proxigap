@@ -123,16 +123,13 @@ def sato_tate_moments(tj, p):
 
 # --------------------------------------------------------------------- R1
 def R1_resonance_constant(m_defect, d):
-    """Leading constant model: S_NP ~ p^3 * (# resonance classes weighted) * defect.
-    The sum-resonant (J,K), Sigma j = Sigma k (mod d), diagonal channel J~K as
-    multisets contributes n(J)=perm multiplicity each carrying the Sato-Tate defect
-    (m6-15). Enumerate and sum; the count ~ d^4 gives the measured d^4 p^3 scaling.
-    Returns predicted S_NP/(d^4 p^3) leading constant (sign is the robust part)."""
-    nJ = perm_mult(d)
-    # diagonal resonant weight per class, summed, normalized by d^4:
-    W = float(nJ.sum())                              # sum of perm multiplicities over J
-    # each diagonal class carries the connected defect (m6 - 15 m2^3); model constant:
-    return m_defect * W / d ** 4                      # -> O(1) * defect
+    """CORRECTED (measurement showed the constant is d-INDEPENDENT ~ -7, flat in d).
+    The leading constant is the BARE Sato-Tate defect m6-15 m2^3 = -10, NOT a
+    resonance-count-scaled version (the earlier perm/d^4 model wrongly decayed with
+    d: -2.35->-0.83). The d^4 p^3 scaling comes from the normalization, not a
+    multiplier; the resonance sum's NET leading weight is O(1). Measured ~-7 = the
+    bare defect -10 times a finite-p/off-diagonal factor ~0.7."""
+    return m_defect                                   # bare defect, d-independent
 
 # --------------------------------------------------------------------- main
 def journey(primes_A, primes_R2):

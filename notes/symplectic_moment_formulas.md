@@ -79,6 +79,25 @@ Predicted −10 vs measured −7…−10 (mean ≈ −8): **agreement to O(1)**,
 arithmetic scatter (the resonance sum over non-diagonal J,K and the finite-p
 Sato–Tate defect account for the spread below 10). Sign 6/7 negative as predicted.
 
+## 4b. Run confirmations & corrections (2026-07-24, `c1_journey_R1_R2.py`)
+
+- **Premise CONFIRMED empirically.** Measured trace moments tighten to Catalan as p
+  grows: p=2273 → ⟨|τ|²⟩=0.999, ⟨|τ|⁴⟩=1.982, ⟨|τ|⁶⟩=4.930 → 1,2,5. The USp(2)
+  Sato–Tate type (the foundation of the −10 defect) is measured, not assumed.
+- **R1 corrected: the constant is d-INDEPENDENT ≈ the bare defect.** Measured
+  pQ/d⁴p³ = −7.10, −6.89, −7.24 at d=24,32,71 — FLAT in d, = the bare defect
+  m₆−15 = −10 times a finite-p/off-diagonal factor ~0.7. There is NO resonance
+  multiplier at leading order (the earlier perm/d⁴ model wrongly decayed with d).
+  So R1's leading answer is simply the bare Sato–Tate defect; the resonance sum's
+  net leading weight is O(1). The exact ~0.7 finite-p factor is the refinement.
+- **R2 corrected: flips are real but the predictor is NOT v₂.** Sign flips observed
+  at p=2113 (+4.52, an ACTUAL exceptional-family prime) and p=12289 (+0.33, ultra-
+  smooth); but 769 (v₂=8) and 2273 (exceptional) stay negative. So the strength
+  const DOES cross zero at arithmetically special primes (incl. an exceptional one)
+  — the degeneracy mechanism EXISTS — but its locus is NOT a clean v₂ law; it needs
+  the resonance sum (R1) to determine the zero-crossing set. R2 is confirmed as a
+  phenomenon, predictor still open.
+
 ## 5. The two remaining rigorous inputs (well-posed)
 
 The formula reduces C1(w=2,k=3) to:
