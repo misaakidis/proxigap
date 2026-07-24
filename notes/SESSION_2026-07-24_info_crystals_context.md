@@ -199,3 +199,29 @@ and under-sells the chemistry atlas.
 
 Edits: `periodic_table_meaning_and_lean.md` §0; softened §0 of
 `periodic_table_information_crystals.md`.
+
+---
+
+## 13. Dimensions and quantum properties (user correction)
+
+Do not flatten code crystals to “classical Fourier on a circle only.” They carry
+real dimension and quantum structure:
+
+**Dimensions (arithmetic / coding):**
+- parent rank `φ(n)` of `ℤ[ζ_n]` (geometric shadow dimension related);
+- domain size `n`, rate `ρ`, window `w`, blowup `[μ_n : ⟨g⟩]`;
+- residue degree `f = ord_n(p)` (spine) — crystal lives in `F_{p^f}`;
+- list radius / melting as a dimension in parameter space.
+
+**Quantum properties (shared object, fenced regime):**
+- RS/MDS → AME / perfect tensors → HaPPY feedstock [VERIFIED bridge];
+- quantum Singleton = MDS distance = **within** unique decoding / erasure;
+- our theorems = **past** Johnson (ghosts / `Λ_max`) — complementary half;
+- large alphabet is where exactly-perfect holography lives (qubit AME stops at 6 legs).
+
+**Consequence for electronic-structure learning:** Bloch ↔ NTT remains the
+classical Fourier rhyme; band-index / multi-band language may rhyme with
+extension degree `f`, rate, or tensor legs — but electronic DFT still does not
+bound quenched `Λ_max`. Quantum contact is AME/perfect-tensor, not band theory.
+Keep both dimensions and quantum face in the object definition when saying
+“code crystal.”
