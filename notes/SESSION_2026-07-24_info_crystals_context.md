@@ -333,3 +333,22 @@ recent directions on constructing an experiment.*
 | **Implementation** | **Crystalware** | How that machine is realized: organ-indexed materials / heterostructure / silicon NTT / photorefractive propose / code-crystal dispose. **Recent direction:** construct an experiment (smallest machine, sibling quasicrystal bench, shine-through demos) — sequel/build chapter, not the definition of the machine. |
 
 **Fence:** do not redefine “Holographic Machine” as optics. Do not promote Crystalware to the field’s core claim. Math of melting stays load-bearing; Crystalware stays how-to-build and how-to-show.
+
+---
+
+## 16. Computational spacetime (user-ratified)
+
+*2026-07-24. User: roll with computational spacetime as the holographic spacetime of our machines.*
+
+**Definition:** the holographic “spacetime” of a Holographic Machine is **computational spacetime** — the finite execution lattice of a bounded halted run:
+
+\[
+\{0,\ldots,T-1\}\times\{0,\ldots,w-1\}
+\quad\text{(time × registers/columns over }F_p\text{)}
+\]
+
+In crystal language: temporal lattice `⟨g⟩ ⊂ μ_n` × width `w`, values in `F_p`; LDE/RS onto `μ_n` is the probeable record. Physical object today = `T×w` memory.
+
+**Optional AdS rhyme (analogy only):** bulk ↔ full trace/witness; boundary ↔ commitment + few queries; reconstruction ↔ proximity gap. Not gravity spacetime.
+
+**Use in prose:** prefer “computational spacetime” / “AIR spacetime” / “trace lattice” over bare “spacetime” when the physics-holography misread is likely.
