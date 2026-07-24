@@ -640,3 +640,43 @@ holographic failure mode; one-page steelman.
 gets us toward the architectural picture (S1: dual-shadow Euclidean parent,
 holographic spacetime, melting as failure) — that is the good outcome. Cosmology
 stays out.
+
+---
+
+## 27. Refocus: information theory (user, 2026-07-24)
+
+*User: now focus on information theory. Drop cosmology/QHM-as-universe as lead.*
+
+### IT objects (the paper’s language)
+
+| Our thing | IT name |
+|-----------|---------|
+| Cheating prover | Adversarial source |
+| List size `Λ_max` | Worst-case **equivocation** of syndrome channel `E_w` |
+| LIST challenge | Seedless **lossless condenser** (hard regime) |
+| MCA | Seeded **extractor** (weaker; LIST⇒MCA) |
+| FRI queries | Channel uses / hypothesis test |
+| Soundness bits | `λ ≈ t·log₂(1/(1−δ)) − log₂Λ_max` |
+| Melting | When condenser / proximity fails past Johnson |
+| Code crystal / `μ_n` | Structured evaluation domain (arithmetic enters here) |
+
+### The load-bearing IT thesis (corpus)
+
+> Information theory **names the boundaries** of FRI soundness and **cannot decide the
+> interior**: min-entropy chain rules give only the trivial `Λ_max ≥ A`; upper bounds
+> require the **arithmetic** of `E_w` on `μ_n`, not `(H(M), |supp Z|)` alone.
+
+So: IT = vocabulary + impossibility fence; **new formulas** = arithmetic on the crystal
+domain. Crystal/HM language = optional frame for that domain; not the IT contribution.
+
+### Audience priority (reaffirmed)
+
+1. Information theory / coding / proof systems  
+2. Crystal reading / HM anatomy as exposition  
+3. Physics cousins (HaPPY, Lloyd) = footnote at most  
+
+### Next IT work
+
+Ship melting / list / proximity past Johnson in condenser/equivocation language;
+keep MacWilliams-blindness / IT-upper-bound impossibility as the fence that forces
+arithmetic.
