@@ -1,7 +1,7 @@
 # (A1★) pair completing-sum attack
 
-*2026-07-24. Scripts: `experiments/a1_occupancy_collisions.py`.
-Follows `a1_bound_strategy.md`. C1 [OPEN].*
+*2026-07-24. Scripts: `a1_occupancy_collisions.py`, `a1_cyclotomic_delta.py`,
+`a1_B_convolution.py`. Follows `a1_bound_strategy.md`. C1 [OPEN].*
 
 ---
 
@@ -12,114 +12,87 @@ Exact:
     Off − C²/p = C (Q p − 1),
     Q = (κp − 1)(C/p²) + 1/p.
 
-(A1★) on a cell with mixed mass M (U≈0) and gap δ:
-
-    Q ≤ (1 − δ) − M
-      ⟺  Off − C²/p  ≤  C p · ((1−δ)−M) − C.
-
-**Caveat:** density amplifies residual `(κp−1)` via `C/p²`. Proof must kill the
-bias, not hope dens washes it out.
+(A1★): `Q ≤ (1−δ)−M`. Density amplifies `(κp−1)` — kill the bias, not hope dens
+washes it out.
 
 ---
 
 ## 2. Occupancy split  [DERIV + EMPIR]
 
-Even `n`: squares give `μ_{n/2}` with mult. 2. Occupancy
-`ν: μ_{n/2}→{0,1,2}`, `Σν=m`, weight `w(ν)=∏ binom(2,ν_s)`,
-`L(ν)=Σ ν_s·s`. Then `C=Σw=C(n,m)` and
+Even `n`: `ν: μ_{n/2}→{0,1,2}`, `Σν=m`, `w=∏ binom(2,ν)`, `L=Σν_s s`.
 
     Off = within + cross,
-    within = Σ_ν w(ν)(w(ν)−1),           # same ν, different preimages
-    cross  = Σ_{ν≠μ, L(ν)=L(μ)} w(ν)w(μ). # additive relations on μ_{n/2}
+    within = Σ_ν w(w−1),   # ≤4% of Off, ≪ C²/p  → negligible
+    cross  = Σ_{ν≠μ, L equal} w(ν)w(μ).
 
-**Measured** (`a1_occupancy_collisions.py`):
-
-| cell | within/Off | cross/Off | within/(C²/p) | Q |
-|---|---|---|---|---|
-| all tested | **≤4%** | **≥96%** | **≪1** (0.001–0.04) | — |
-| FALSE (24,12,193) | 1.1% | 98.9% | 0.011 | 0.99 |
-| LIQ⋆ (32,8,97) | 0.1% | 99.9% | 0.001 | 0.62 |
-| LIQUID (24,12,73) | 0.4% | 99.6% | 0.004 | 0.016 |
-
-So:
-1. **within is negligible** vs the null `C²/p` and vs Off — the mult-2 cover does
-   **not** create the Fano failure.
-2. **(A1★) = bound `cross`**, i.e. weighted additive energy of configurations on
-   `μ_{n/2}`.
-
-Identity checked: `Off = within + cross` to machine precision.
+**(A1★) = bound weighted additive energy of `𝒲` on `Γ=μ_{n/2}`.**
+Bare `E₄(Γ)` does **not** track Q — keep the weighted lift.
 
 ---
 
-## 3. δ-types: what relations?
+## 3. Cyclotomic δ-vanishing  [EMPIR REFUTED as discriminator]
 
-For `ν≠μ` with `L(ν)=L(μ)`, set `δ=ν−μ ∈{−2..2}^N`, `Σδ=0`, `Σ δ_s s = 0`.
-Classify by `(supp, L1, shape=sorted|δ|)`.
+Collision ⟺ `Σ δ_j ζ^j = 0` in `F_p`, `δ=ν−μ`. Unweighted census of canonical
+`δ` with `supp≤6`, `L1≤8`:
 
-On n=16 (exact) and n=20/24 (sampled), mass spreads across many shapes; the
-simplest large piece is
-
-    supp=4, L1=4, shape=(1,1,1,1)
-    ⟺  s_i + s_j = s_k + s_l      (two +1, two −1)
-
-i.e. **additive quadruples in `μ_{n/2}`**. Also common: shapes with a `2`
-(using a double-occupied site) and 6–8 term ±1 relations.
-
-**FALSE vs LIQUID have similar δ-type spectra** (same shapes, comparable
-fractions). The pathology is **not** a new relation type — it is an
-**excess total energy** (`κp>1`), amplified by `C/p²`.
-
----
-
-## 4. Reduced theorem target
-
-**(A1★′)** Let `Γ=μ_{n/2}⊂F_p^*` and `𝒲` the set of weight-`w` occupancies
-`ν:Γ→{0,1,2}` with `Σν=m`. Bound the weighted additive energy
-
-    E(𝒲) := Σ_{ν,μ∈𝒲} w(ν)w(μ) 1_{L(ν)=L(μ)}
-          = C + Off = C + within + cross
-
-so that `cross ≤ C²/p + C·p·((1−δ)−M) − C − within`, or on dens≥10 with room
-for M, simply
-
-    cross − C²/p  ≪  C p      (enough for Q=O(1) after (☆)).
-
-Equivalent completing-sum form:
-
-    cross − C(C−1_eff)/p  = (1/p) Σ_{v≠0} (|A(0,v)|² − C_eff),
-
-with `A(0,v)=Σ_ν w(ν) ψ(v L(ν))` the half-circle GF coefficient.
-
-**Analytic toolkit:** additive energy of multiplicative subgroups / markov
-spectra on `Γ` (Shparlinski–Shkredov–type bounds; Weil on
-`Σ_{s∈Γ} ψ(v s)` and higher convolutions). Leading model case = energy of
-`Γ` itself (4-term equations); need the 0-1-2 weighted lift.
-
-**Negative check — bare E₄(Γ) does not track Q.** Measured additive energy of
-`Γ=μ_{n/2}` itself:
-
-| cell | E₄(Γ)/(N⁴/p) | Q |
+| cell | boost = (#vanish)/(#δ/p) | Q |
 |---|---|---|
-| FALSE (24,12,193) | 3.69 | 0.99 |
-| FALSE (32,8,353) | 3.88 | 0.59 |
-| LIQUID (32,8,257) | 3.58 | 0.10 |
-| LIQ⋆ (32,8,97) | 1.63 | 0.62 |
-| LIQUID (24,12,73) | 1.56 | 0.02 |
+| FALSE (24,12,193) | **1.01** | 0.99 |
+| FALSE (32,8,353) | 1.11 | 0.59 |
+| LIQ⋆ (32,8,97) | 1.04 | 0.62 |
+| LIQUID (32,8,257) | **1.25** | 0.10 |
+| LIQUID (24,12,73) | 1.09 | 0.02 |
 
-`max_v|Σ_{s∈Γ}ψ(vs)|/√p ∈[0.46,0.76]` (Weil-friendly). High bare energy at
-(32,8,257) with small Q shows the failure lives in the **weighted m-occupancy**
-energy (and dens amplification), not in E₄(Γ) alone. Do not reduce past `𝒲`.
+Boost ~1 on FALSE; highest boost is a **liquid**. Quadruple `|Norm(α_δ)|` among
+cell primes only hits `{17,41,61}` — **not** `{97,193,353}`.
 
-Pointwise Deligne on `A(0,v)` remains too weak for the constant (as before).
+**Refuted:** “FALSE/⋆ = primes dividing low-supp cyclotomic norms.” Structure is in
+the **weights** `w(ν)w(μ)`, not in extra unweighted vanishing of simple `δ`.
 
 ---
 
-## 5. Completing sums / mult-2 GF  [DERIV]
+## 4. B-convolution reduction  [DERIV + EMPIR]
 
-    Off = C(C−1)/p + (1/p) Σ_{v≠0}(|A(0,v)|² − C),
-    A(0,v) = [t^m] ∏_{s∈Γ}(1 + 2 t ψ(v s) + t² ψ(v s)²).
+`Γ=μ_{n/2}`, `B(v,k)=Σ_{|S|=k⊂Γ} ψ(v ΣS)`. Then
 
-Mult-2 identity checked previously to `≲1e-10`.
+    A(0,v) = [t^m] ∏_{s∈Γ}(1+ψ(vs)t)²
+           = Σ_{j=0}^m B(v,j) B(v,m−j).                    (◆)
+
+Checked: `max_v |A − Σ B(j)B(m−j)| ≲ 1e-10`.
+
+Cauchy in `j`:
+
+    |A(v)|² ≤ (m+1) Σ_j |B(v,j)|² |B(v,m−j)|².
+
+Averaged majorant
+
+    Q_M3 := (1/(C p²)) Σ_{v≠0} (m+1) Σ_j |B(j)|²|B(m−j)|²
+
+satisfies **cau/A ∈ [1.6, 2.4]** on all tested cells (only ~2× loose):
+
+| cell | Q | Q_M3 | Q_M3≤0.75? |
+|---|---|---|---|
+| LIQUID dens≥10 (non-⋆) | ≤0.10 | **≤0.22** | YES |
+| LIQ⋆ (32,8,97) | 0.62 | 1.02 | NO |
+| FALSE | ≥0.59 | ≥1.04 | NO |
+
+So on the true dens≥10 liquid set, **proving `Q_M3 ≤ 1−δ−M` proves (A1★)** with
+room. The bound target is now mean-square control of **subset-sum energies on
+`Γ`**, not pointwise Weil on `A` and not unweighted δ-norms.
+
+---
+
+## 5. Next proof step  (A1★″)
+
+Prove, for even `n≤32`, `m`, and primes with dens≥10 (census floor):
+
+    (1/(C p²)) Σ_{v≠0} Σ_{j=0}^m |B(v,j)|² |B(v,m−j)|²
+        ≤  ((1−δ)−M)/(m+1).
+
+Toolkit: Parseval on k-subset sums of `Γ` (`Σ_v |B(v,k)|² = p Σ_t r_k(t)²`),
+bilinear forms / Holder to factor the product of energies, additive energy of
+`Γ` only as an input (not the full story). Pointwise `|B|≪_N √p` is available
+but overkill if mean-square closes.
 
 ---
 
@@ -127,13 +100,12 @@ Mult-2 identity checked previously to `≲1e-10`.
 
 | item | status |
 |---|---|
-| Off−C²/p = C(Qp−1) | **[DERIV]** |
-| dens amplifies bias | **[EMPIR]** |
-| Off = within + cross; within negligible | **[DERIV]+[EMPIR]** |
-| (A1★) ⇒ weighted additive energy on `μ_{n/2}` | **[DERIV]** |
-| δ-type spectrum (quadruples + higher) | **[EMPIR]** |
-| bare E₄(Γ) tracks Q? | **[EMPIR] NO** — must keep weighted `𝒲` |
-| energy bound E(𝒲)−C²/p | **[OPEN]** — next proof step |
+| Off=within+cross; within negligible | **[DONE]** |
+| bare E₄(Γ) tracks Q? | **[NO]** |
+| low-supp δ-norms explain FALSE/⋆? | **[NO]** |
+| A=Σ B(j)B(m−j) | **[DERIV]+checked** |
+| Q_M3 ~2×Q; closes on true liquids | **[EMPIR]** |
+| prove Q_M3 bound (A1★″) | **[OPEN]** |
 | (A2) M, (B) κ₄ | still separate |
 
 C1 [OPEN].

@@ -437,6 +437,14 @@ additive energy of 0-1-2 occupancies on Γ=μ_{n/2}; δ-types dominated by
 quadruples s_i+s_j=s_k+s_l and higher ± relations. FALSE/LIQUID share shapes —
 excess is total energy, not a new type. Next: bound E(𝒲)−C²/p.
 
+## 4s. δ-norms refuted; B-convolution majorant (2026-07-24)
+→ `a1_pair_bound_attack.md`, `a1_cyclotomic_delta.py`, `a1_B_convolution.py`
+
+Unweighted low-supp δ vanishing is ~random (boost~1) on FALSE/⋆; quadruple
+Norms miss {97,193,353}. Identity A=Σ_j B(j)B(m−j) checked. Cauchy majorant
+Q_M3≈(1.6–2.4)Q closes on true dens≥10 liquids (≤0.22) and fails on FALSE/⋆.
+Next: prove Q_M3 bound = mean-square of subset-sum energies on Γ (A1★″).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
