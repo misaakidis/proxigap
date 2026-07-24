@@ -306,3 +306,27 @@ fold-OK thin set.
 
 Status: **§1 empirically closed; proof = fold sieve + window-odd count;
 §2 corrected symmetry (`F_p^*` not `μ_n`).**
+
+---
+
+## 9. Fold sieve attack (detail in `c1_fold_sieve.md`)
+
+Formal lemmas + per-`q` tables: `notes/c1_fold_sieve.md`,
+`experiments/c1_fold_sieve.py`.
+
+**Sharpening since §8.2:**
+
+- Fold OK trichotomy proved char-0: `auto2` / `fold_char0` automatic;
+  `both` ⟺ need `q|N(β)` when `q=odd_part(Nα)`.
+- **`n=16` full:** among 5 432 window-monoprime reps, only **24** fold OK;
+  **5 408** blocked, all `both` with **`q∤Nβ` (exact 0/5408)**.
+- Compression factor `P(ready|win mono) ≈ 0.0044` (~230×); stable
+  `P(ready|all) ≈ 5.5×10⁻⁴` at `n=32` sample.
+- **Conditional Conj:SA:** `W(n):=#window-ready ≪ n` + hot orbit mass `≪ n`
+  ⇒ `Exc≪n³` via `Exc/(nK)∈{9/8,9/4}`.
+
+| item | tag |
+|---|---|
+| fold OK ⟺ `q|Nβ` on `both` | [THM] |
+| `n=16` exact `both` rejection | [EMP] |
+| `W(n)≪n` | [OPEN] |

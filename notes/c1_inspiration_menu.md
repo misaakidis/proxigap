@@ -54,11 +54,15 @@ annealed scale and a sparse-family shape.
   conductor” wall stated in Part I, but now in Galois language where sieve tools
   exist.
 - **Attacks:** path (B) variance / almost-all; sparse Exc family for Conj:SA.
-- **Progress (2026-07-24):** `notes/c1_chebotarev_exc.md` §§1–7 +
-  `c1_chebotarev_{probe,char0_census,oddpart}.py`.
+- **Progress (2026-07-24):** `notes/c1_chebotarev_exc.md` §§1–9 +
+  `notes/c1_fold_sieve.md` + `c1_chebotarev_{probe,char0_census,oddpart}.py`,
+  `c1_fold_sieve.py`.
   Hot packages = monoprime Norm Aut-orbits; carrying-ready types are rare
   (~1–4%) and **~95–99% have odd_part below `n²`**; n=16 fold-correct
-  predictor is exact (TP/TN). Conj:SA ← tail bound on that window event.
+  predictor is exact (TP/TN). **Fold sieve:** among window-monoprime reps,
+  only **~0.44%** pass (`q|Nβ` on `both`; `auto2`/`fold_char0` automatic);
+  at `n=16`, **0/5408** window-`both` have `q|Nβ`. Conj:SA ← prove
+  `#window-ready ≪ n` (conditional chain in `c1_fold_sieve.md` §5).
 
 ### 2. Theta sums / quantum chaos — sup-norm technology for `max|P|`
 
