@@ -440,6 +440,39 @@ and whether the error stays √-below main to depth k∼log p, and where it dege
 (the exceptional primes). THAT δ* (not the vertical one) is the C1 quantity. The
 vertical δ*=0 is the encouraging-but-known annealed prerequisite.
 
+## 5k. The QUENCHED δ* — the actual C1 object; brute force can't settle it (2026-07-24)
+
+`quenched_delta_star.py`: the real object G(z)=#{m-subsets of μ_n : syndrome
+(Σa,Σa²)=z}, N̄=max_{z≠0}G(z), typical=C(n,m)/p². Enumerated exactly (n≤24).
+
+**The naive verdict "δ*_q=+0.88, C1 in danger" is a CROSSOVER ARTIFACT** (same class
+as the §5h vertical "+0.8" and the old "threshold"). Correct model: G(z) is a Poisson
+field of mean λ=typical over ~p² syndromes, so
+
+    N̄ ≈ typical + c·√(typical·log p²)   (extreme value).
+
+Verified: p=241,typical=46.6 → predicts 91.6, measured 91 ✓. Self-averaging (N̄/typical
+→1) requires **typical ≫ log p**. At FIXED n, growing p shrinks typical∝p^{−2} toward
+log p, so the ratio inflating 1.09 (p=73, typical=507≫logp) → 3.9 (p=457, typical=13≈
+logp) is the system CROSSING into the sparse extreme-value regime — NOT C1 failing. The
+genuinely dense points (p=73,97: ratio 1.09,1.16) are self-averaging-consistent, and N̄
+sits at or below the Poisson-max prediction (consistent with the symplectic
+sub-Gaussianity of §5a-i).
+
+**Fundamental empirical obstacle.** The dense regime needs C(n,m)≳p²; enumeration caps
+n≤24, so the dense window is p≲100. Brute force CANNOT reach asymptotic C1 — you cannot
+measure your way there. This is itself a structural reason C1 resists: the self-averaging
+is asymptotic in (n,p)→∞ at fixed density, and that corner is computationally closed to
+enumeration. (The moment/sheaf route exists precisely to bypass this — which is why the
+whole reduction to tr H¹_c matters.)
+
+**Honest net.** The accessible dense points are consistent with self-averaging (N̄ ≈
+typical + Poisson-max correction, ratio→1 as typical≫logp), but too few and too small-p
+to measure δ*_q asymptotically. The quenched δ* is NOT settled empirically; the vertical
+δ*=0 (§5i, =Deligne) remains the annealed prerequisite; the gap between them (the summed
+field's worst case at fixed density, n~2log₂p) is Lemma X and is exactly where brute
+force runs out. C1 [OPEN].
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
