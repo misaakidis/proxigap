@@ -186,8 +186,12 @@ Seven principles, distilled from the whole route-map. New attempts should be che
 
 ## §7. The concrete live targets (in priority order)
 
-1. **Main-term identification of `U ≈ −c·d⁴p²`** (running). If captured, the `k=3` joint half may
-   close; residual fluctuation becomes the object of interest. `[experiments/mainterm_snp.py]`
+1. **Main-term identification of `U ≈ −c·d⁴p²`** — DONE, PARTIAL/RE-ENCODES (`mainterm_snp.md`) and
+   the fork RESOLVED by the period-core probe (`period_core_hasse_davenport.md`): the `k=3` joint half
+   does **not** close by an exact relation (k=3 PTE defect is genuinely nonzero; k=2 rigid, PTE≡0 by
+   Newton). But the target is now sharply localized: the `d⁴p³` signal + the (26/26) negative sign live
+   ENTIRELY in one **connected quadric period `pQ_NP`**; the disconnected Gauss-monomial leg is a
+   subleading (d^2.6 vs d^4.3), mostly-positive red herring. → makes target 3 concrete.
 2. **The reduced atom** — the one-variable Stepanov bound `≤ C·s^{2/3}·p²` (principle 4).
 3. **Period-comparison attack on `|U|_∞`** (principle 2) — the deepest, most speculative, least
    explored; needs a period-theorist's toolkit (crystalline↔Betti comparison, transcendence measures).
