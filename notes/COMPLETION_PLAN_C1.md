@@ -154,6 +154,13 @@ well-founded.
 `pQ_NP`-large-p script analogous to `remnant_w4_pc.py`). Do this BEFORE committing to
 the period-comparison machinery — it is the cheap falsification test of the whole
 line.
+**Status — SCRIPT READY, in-range HOLDS.** `experiments/anisotropy_largep_pc.py`
+(self-contained). Fixed d=24, p≤2500: global p-exponent b=2.89, and the upper-half
+window is LOWER (2.48) than the lower-half (3.03) — no aligned drift, if anything MORE
+cancellation at larger p. Encouraging but preliminary; run to P_MAX≥40000 (and d=48)
+on a local machine to confirm asymptotically. If upper-half b stays ≤3.5, Target A's
+premise is confirmed. (Caveat: fixed-d crosses ρ upward, so b mixes a ρ-trend; the
+robust fact is b<3.5 and non-increasing.)
 
 ---
 
