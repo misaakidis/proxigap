@@ -554,6 +554,13 @@ Strict L4 fails (c*=1.37). Large-θ Chernoff circular (max-dominated). Exact-K
 Markov on [0,θ*] only certifies soft ceiling ~poisMax+1%. Keep Exc_B direct
 max check; analytic soft-L4 optional.
 
+## 4κ. Rethink: dense MAX done; mid-band condensation is P0 (2026-07-24)
+→ `c1_rethink_midband.md`, `experiments/c1_midband_census.py`
+
+Stop ★ L4 chase. Dense-band max certificate-closed. Mid dens∈[6,18): 6
+condensation cells (N̄>poisMax), including SOFT_B (24,7,73) with F=0.64.
+Next: classify mid-band Exc / (24,7,73).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
