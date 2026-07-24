@@ -561,6 +561,12 @@ Stop ★ L4 chase. Dense-band max certificate-closed. Mid dens∈[6,18): 6
 condensation cells (N̄>poisMax), including SOFT_B (24,7,73) with F=0.64.
 Next: classify mid-band Exc / (24,7,73).
 
+## 4λ. SOFT_B (24,7,73) = M-heavy off-axis orbit (2026-07-24)
+→ `softb_2473_diagnose.md`, `experiments/softb_2473_diagnose.py`
+
+Not ★-type: Q≈0, M≈0.63, max = one off-axis μ_n-orbit, N̄/pois=1.048.
+Max geometry always one scaling orbit (on- or off-axis). Mid-band lever = (A2) M.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
