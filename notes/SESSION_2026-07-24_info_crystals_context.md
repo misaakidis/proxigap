@@ -564,3 +564,22 @@ symbols are `F_p`, with optional bulk-hidden holography.
 
 **One line:** mold a crystal whose sites are `F_p`-qudits and whose information property
 is holographic encoding — bulk timespace on the holograph, surface readable.
+
+---
+
+## 25. HM vs QHM (user, 2026-07-24)
+
+*User: if we work with bits → HM; if qudits → QHM.*
+
+| | **HM** (holographic machine) | **QHM** (quantum holographic machine) |
+|--|------------------------------|----------------------------------------|
+| Alphabet | **Bits** (in Si) emulating `F_p` | **Qudits** — native `F_p` (dim `p`) |
+| Crystal | Classical code crystal in memory | Galois-qudit / holographic QEC crystal |
+| Timespace | AIR `T×w` (readable in principle) | Logical bulk (may be hidden) |
+| Surface | Merkle + FRI / IOP | Syndromes / boundary legs |
+| Compute | Classical UTM via arithmetization | Needs explicit quantum/hybrid compute organ |
+| Our math home | Melting / proximity on `μ_n` | Clean MDS/AME face first; sequel |
+
+**Naming rule:** HM = bit-hosted classical holographic machine (deployed path).  
+QHM = qudit-hosted quantum holographic machine (promising native-field path).  
+Same architecture rhyme (crystal → timespace → surface holograph); different matter and compute obligations.
