@@ -29,13 +29,13 @@ Caveat: at larger ops, idx-2 can have `W>2.2` with cool κ₄
 
 To get `W≤2.2` off Soft on the prize mid-band:
 
-1. **Index ≥ 4:** prove `W(m)≤2.2` (room to 1.0 emp). More characters
-   in the projector `π₁=(1/idx)Σ G_χ` → more averaging; Weil/Deligne
-   on fourth moments of many twisted two-term sums.
-2. **Index = 2:** prove `W≤2.2` or accept finite check + note HC₂
-   survives even when `W>2.2` via negative `Δ_amp`.
+1. **Index ≥ 4:** prove `W(m)≤2.2` (room to 1.0 emp; checked maxW=1.004
+   on ops≤1.5e8 mid). More characters in `π₁=(1/idx)Σ G_χ` → averaging;
+   Weil/Deligne on fourth moments of many twisted two-term sums.
+2. **Index = 2:** prove `W≤2.2` on dens≥6 mid ops-band, or accept that
+   HC₂ survives via negative `Δ_amp` / `c111d` when `W` reheats.
 3. **Index = 3:** Soft unique Softish (finite `n≤60`); Soft =
-   `ΔPR` / `P²R^{m−2}` spike.
+   `ΔPR` / `P²R^{m−2}` / `c111d>2` spike.
 
 Lift (`c1_lift_margins.md`) then converts `W≤2.2` → HC₂ off Soft.
 

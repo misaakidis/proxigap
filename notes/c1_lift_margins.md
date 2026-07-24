@@ -69,6 +69,18 @@ W≤2.2  ⇒  E₄¹ ≤ 2.65 < 3   (room 0.35 at liquid)
 
 Only cool cell with `Δ_amp>1` is liquid `(24,8,73)`.
 
+Newton polarization (ops≤1.5e8 mid-band):
+
+```text
+c111d := 4⟨(π₁^m)³, δw e^{iθ}⟩ / S₂(|B|)²   (leading cross)
+c111d > 2  ⟺  Soft
+cool max c111d = 1.75 (liquid); Soft = 2.57
+cool: E₄¹ ≤ W + 1.05     (0 holes at 1.05; liquid = 1.043)
+```
+
+So Soft’s lift failure is the same spike: hot `W` **and** `c111d>2`.
+Cool lift = bound `c111d` (or `Δ_amp`) under `W≤2.2`.
+
 ---
 
 ## 4. Proof plan (refined)
@@ -93,7 +105,8 @@ Do **not** treat `W>2.2` as Soft globally — use HC₂ or
 | Soft unique HC₂ mid dens≥6 ops≤5e8 | **[EMP]** |
 | lift hole-free ops≤2e8 + margins | **[EMP]** |
 | `E₄(w¹e^{iθ})=W`, Soft = `Δ_amp>0` | **[DERIV]+[EMP]** |
-| analytic `Δ_amp` bound | **[OPEN]** next |
+| Soft unique `c111d>2`; cool `Δ_amp≤1.05` | **[EMP]** |
+| analytic `c111d` / `Δ_amp` bound | **[OPEN]** next |
 | `W≤2.2` off Soft | **[OPEN]** |
 
 C1 [OPEN].

@@ -81,4 +81,6 @@ analytic control of `W(m)` or of the lifts back to max.
 4. **Ladder:** `W(m)≤2.2` off Soft (index≥4 / cool idx-2,3).
 5. **HC₂ → max:** `C_*` / pois.
 
-P0: bound `Δ_amp` under `W≤2.2`, or prove `W≤2.2` off Soft.
+P0: bound `c111d` (or `Δ_amp≤1.05`) under `W≤2.2`; prove `W≤2.2` for
+index≥4 (emp max≈1.0). Soft at idx=3 = finite Exc / `c111d>2`.
+
