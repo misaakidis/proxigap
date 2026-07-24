@@ -52,37 +52,59 @@ isolate Soft the way `E₄ᴹ` / π₁-phase does — expect the Soft signal in
 
 ---
 
-## 3. Refined P0
+## 3. Census: lock predicate isolates Soft  [EMP]
+
+F<0.9 dens≥6, ops≤2e8: **161** cells; mid `F≥0.15`: **114**.
+
+Define
+
+```text
+close = |E₄ᴹ − E₄^π| / max(|E₄ᴹ|,|E₄^π|,ε)
+lock  = (close < 0.35) ∧ (E₄ᴹ > 3)
+```
+
+| cut | # mid cells | Soft? |
+|---|---|---|
+| **`lock`** | **1** | **only `(24,7,73)`** |
+| `κ₄/σ⁴ > 3` | **1** | only Soft |
+| `circ > 0.15` | 27 | Soft in, but many liquids higher |
+| `circ > 0.20` | 16 | Soft **out** (Soft circ=0.198) |
+
+So **circ alone is not a Soft detector** (top circ `(32,15,193)` at 0.399 has
+`E₄ᴹ=−0.23`). Soft = **π₁ form explains a supercritical Wick excess**.
+
+Near-miss: `(22,10,89)` has `E₄ᴹ=3.74` but `close=0.96` (not π₁-explained)
+and `κ₄/σ⁴=1.28` (HC₂ OK) — site kurtosis still safe.
+
+---
+
+## 4. Refined P0
 
 Prove for dens≥6, `F<0.9`, off `(24,7,73)`:
 
 ```text
-arg B_ξ   is sufficiently anti-aligned with   m arg π₁(ξ)
+either E₄ᴹ ≤ 3,
+or  |E₄ᴹ − E₄^π| / max(|E₄ᴹ|,|E₄^π|) ≥ 0.35
+   (residual phases kill the π₁ majorant).
 ```
-on M (dual-orbit fold) that
 
-```text
-S₄(|B| e^{i m arg π₁})   does not control S₄(B);
-```
-equivalently, the residual phase field cancels the π₁ majorant’s Wick
-excess down to `E₄ ≤ 3 S₂²`.
+Analytic content: on M, `arg B` is not locked to `m arg π₁` whenever the
+mass×π₁ 4-linear form would exceed Wick×3 — except Soft.
 
-Soft exception = cells where `arg B ≈ m arg π₁` on the M mass
-(certificate predicate candidate: `circ_corr(arg B, m arg π₁) ≰ ε`
-or `|E₄ᴹ − E₄^π|` small **and** `E₄^π > 3`).
-
-Parallel U-stat path: degree-4 Hoeffding kernel of the collision
-U-statistic — still open; order-2 `η_k` is insufficient as Soft detector.
+Parallel U-stat path: degree-4 Hoeffding kernel — still open; order-2 `η_k`
+insufficient as Soft detector.
 
 ---
 
-## 4. Status
+## 5. Status
 
 | claim | status |
 |---|---|
 | Soft ≈ mass×π₁-phase Wick | **[EMP]** |
-| liquids anti-align to π₁ | **[EMP]** |
-| η_k order-2 Soft separator | **[WEAK]** / inconclusive |
-| prove anti-alignment / residual cancel | **[OPEN] P0** |
+| liquids cancel away from π₁ majorant | **[EMP]** |
+| `lock` isolates Soft on mid-band | **[EMP]** unique |
+| circ alone Soft detector | **[REFUTE]** |
+| η_k order-2 Soft separator | **[WEAK]** |
+| prove lock fails off Soft | **[OPEN] P0** |
 
 C1 [OPEN].
