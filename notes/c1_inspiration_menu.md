@@ -61,8 +61,11 @@ annealed scale and a sparse-family shape.
   (~1–4%) and **~95–99% have odd_part below `n²`**; n=16 fold-correct
   predictor is exact (TP/TN). **Fold sieve:** among window-monoprime reps,
   only **~0.44%** pass (`q|Nβ` on `both`; `auto2`/`fold_char0` automatic);
-  at `n=16`, **0/5408** window-`both` have `q|Nβ`. Conj:SA ← prove
-  `#window-ready ≪ n` (conditional chain in `c1_fold_sieve.md` §5).
+  at `n=16`, **0/5408** window-`both` have `q|Nβ`. **Automatic kinds**
+  (`auto2`/`fold_char0`) realize ≤12 distinct `|N|` at n=16; `W_auto(16)=24`
+  from **two** Norm types (`2^8·257`, `2^5·337`) — Lemma F classify those
+  Norms. Conj:SA ← `W_auto` classification + `W_both`/`q|Nβ` + `K≪n`
+  (`c1_fold_sieve.md` §§5,9).
 
 ### 2. Theta sums / quantum chaos — sup-norm technology for `max|P|`
 

@@ -281,13 +281,68 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 
 ## 7. Blockers / next
 
-1. **Prove `W(n) ≪ n`** — needs archimedean + arithmetic on `Res(Φ_n,f_D)` odd
-   part in a length-`n²` interval (not Chebotarev on fixed `α`).
-2. **Prove `q|Nβ` sparsity** for window `both` — independent-of-`q` factor
-   `≪ 1/n` would already give `P(ready|win mono) ≪ 1/n`.
-3. **Full `n=32` enum** — random 20k misses hot `fold_char0`; confirm `W(32)`.
+1. **Prove `W_auto(n) ≪ n`** — automatic kinds have O(1) distinct `|N|` (§9);
+   classify those Norms (cyclotomic of low-complexity / antipodal packages).
+2. **Prove `q|Nβ` sparsity** for window `both` — at `n=16` exact zero; needed
+   when `W_both>0` (n=32+).
+3. **Full `n=32` enum** of automatic kinds (cheap: ≪1% of reps).
 4. **Orbit mass bound** — show window-ready types have `|Orb| ≪ n` (emp OK).
 5. **Formal link** `K_class` vs `K_orb` — constant `{9/8,9/4}` already bounded.
+
+---
+
+## 9. Automatic kinds = the `n=16` engine of `W(n)` [EMP → structure]
+
+Script: `experiments/c1_automatic_kinds.py`.
+
+At `n=16`, **every** window-ready type is `auto2` or `fold_char0`
+(`W_both(16)=0`). These kinds are tiny and algebraically rigid:
+
+| kind | #Aut-reps | #distinct `|N|` | #distinct odd | `odd=1` | `W` (window-ready) |
+|---|---|---|---|---|---|
+| `auto2` | 432 | **12** | 8 | 380 | **8** (all `q=257`, `|N|=2^8·257`) |
+| `fold_char0` | 364 | **10** | 7 | 219 | **16** (all `q=337`, `|N|=2^5·337`) |
+
+So `W(16)=W_auto(16)=24` comes from **exactly two** Norm types, each an
+Aut-orbit of size 8 / 16.
+
+**Structural observations [EMP].**
+
+1. **Pure ±1 antipodal** (`f = δ_e − δ_{e+n/2}`): 196 of 432 `auto2`; all have
+   `odd_part=1` (`N=2^a`). Never window-ready.
+2. **Window `auto2` at 257:** all 8 reps are Aut-images of
+   `f = 2(δ_0−δ_8)+(δ_1−δ_9)` i.e. `α = 2(1−ζ^8)+(ζ−ζ^9) = 4+2ζ = 2(2+ζ)`,
+   with `|N|=2^8·257` and `257=2^8+1`.
+3. **Window `fold_char0` at 337:** all 16 reps share one `|N|=2^5·337`;
+   5-sparse digit vectors, one Aut-orbit.
+4. **Few Norms total:** `auto2∪fold_char0` realizes ≤22 distinct absolute norms
+   at `n=16` — not a continuous family.
+
+**Lemma F (target).** The set
+`{ |N(α)| : α Aut-rep, kind ∈ {auto2, fold_char0} }`
+has size `≪ n` (or even `≪ v^{O(1)}`), and each value is `2^a · m` with
+`m` a product of Fermat / cyclotomic primes of controlled height. Then
+
+```text
+W_auto(n) ≤ (#Norm types with odd prime factor in [n²,4n²]) · (max Aut-orbit)
+         ≪ n
+```
+
+almost formally once the Norm list is classified.
+
+**n=32 sample (15k):** `auto2+fold_char0` ≈ 0.25% of reps; window-ready
+automatic hits include `1217`, `2273` with `|N|=2^{10}·1217`, `2^9·2273` —
+same monoprime package shape. Distinct `|N|` among automatic in-sample: 18.
+
+**Split of the `W(n)` problem.**
+
+```text
+W(n) = W_auto(n) + W_both(n)
+```
+
+- `W_auto`: classify O(1)–poly many Norms of automatic kinds (§9) — **best
+  attack on the n=16 phenomenon**.
+- `W_both`: fold sieve `q|Nβ` (§2.1) — vacuous at n=16; open for n≥32.
 
 ---
 
@@ -299,6 +354,8 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 | fold sieve ~230× on window mono | [EMP] §4 |
 | `n=16` exact `both` rejection | [EMP] §4.2 |
 | `W(n) ≪ n` ⇒ Conj:SA (conditional) | [COND] §5 |
+| automatic kinds: ≤12 Norms, `W_auto` from 2 types | [EMP] §9 |
+| classify automatic Norm list | [OPEN] §9 Lemma F |
 | unconditional fold-sieve inequality | [OPEN] |
 
 See also `c1_chebotarev_exc.md` §§7–8; menu `c1_inspiration_menu.md` §1.
