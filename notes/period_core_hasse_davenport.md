@@ -149,6 +149,26 @@ from rough term-counts — fully THERMAL (√#terms) ~ d^2.5 p^3.5, fully ALIGNE
   thermal 3.5). The Frobenius/spectral direction — exactly where C1 lives (the
   sup over primes of a Frobenius trace) — shows genuine phase cancellation.
 
+### 5a. Remnant test at w=2 — the connected period does NOT flag the exceptional family
+`experiments/remnant_exceptional_test.py`
+
+Direct test of the §9 black-hole conjecture "exceptional primes = remnants
+(super-thermal connected period)". All five classified exceptional primes are
+≡1 mod 32, so the natural n=32 domain is d=32. Computed |pQ_NP|/(d⁴p³) at
+{1217,1249,2113,2273,2657} vs 10 non-exceptional controls ≡1 mod 32 spanning the
+same s-range. Result — **NULL**:
+
+    exceptional |pQ|/d⁴p³ mean 6.13 (sd 1.81)   vs control 6.73 (sd 2.71)
+    z-scores of the five: {+0.82, −1.02, −0.76, +0.21, −0.36}   (all within ±1σ)
+
+The exceptional set is statistically indistinguishable from control (mean ratio
+0.91 — if anything slightly *lower*). **The w=2 connected period does not flag
+the exceptional family.** Two readings, both live: (i) the family is genuinely a
+**w=4** phenomenon invisible at w=2 (vindicates the weight-crossing caveat added
+to holographic §9.4) — settled only by the matching-weight w=4 test; or (ii) the
+remnant picture is decoration. Do NOT claim remnant=exceptional; at w=2 it is
+FALSE, and w=4 is untested (the heavy PC job `remnant_w4_pc.py`).
+
 **Consequence for Lemma X.** C1 is a statement in the p/Frobenius direction; the
 empirics say the needed cancellation is *already present* there (p^2.7 ≪ the
 aligned p^4). So Lemma X is **not** about discovering new cancellation — it is
