@@ -484,6 +484,14 @@ only as needed for exceptions — stop pointwise Pascal spine.
 17 dens≥18 F<1 cells sampled: Taylor-(B) fails only at ⋆ (κ₄/λ=745 vs need
 178). Next: classify/bound κ₄ at ultra-dense (32,8,97).
 
+## 4z. ★ κ₄ = s₂=0 axis multiplet excess (2026-07-24)
+→ `star_kappa4_axis_multiplet.md`, `experiments/star_kappa4_diagnose.py`
+
+N̄≤poisMax (C1 max OK). Exactly n equal spikes on axis s₂=0; neutralize them
+⇒ κ₄/λ 745→167 and Taylor-(B) holds. Same n-multiplet exists on (24,12,*)
+liquids — ★ fails by excess size under tight Fano, not unique geometry.
+Next: bound max G(s₁,0)−λ / explain multiplet size = n.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
