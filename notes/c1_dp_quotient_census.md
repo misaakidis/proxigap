@@ -73,13 +73,14 @@ Exc have `z≥4.72`). Sufficient liquid condition; residue = finite check on
    `pois_orb` (or prove a symmetry-corrected extreme-value law).
 
 4. **Refined orbit spike replaces D4.** Empirically
-   `F<1 ∧ z_max ≤ 4.5 ⇒ N̄≤poisMax` on the scanned band. Proof target:
-   sub-Poisson fibre + bounded orbit z-score ⇒ max OK; classify the
-   `z>4.5` residue (classical SOFT_B vs near-FALSE soft).
+   `F<1 ∧ z_max ≤ 4.5 ⇒ N̄≤poisMax` on the scanned band — **later audited
+   as mostly tautological** (`c1_spike_discrepancy.md`); contentful only for
+   `z_pois<4.5`, where the unique Fano Exc is `(24,7,73)`.
 
 5. **Priority shift.** Census is no longer “closed on enumerable band.”
    Need either (a) Newton majorant (P1) that covers large-C soft Exc, or
-   (b) a theorem-level spike bound, not a longer exception list.
+   (b) a theorem-level bound on near-FALSE soft + singleton SOFT_B — not a
+   longer exception list.
 
 ---
 

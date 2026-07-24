@@ -163,13 +163,13 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 | 4→ | (D6) orbit baseline | bookkeeping | done | **[EMP]** ★ flips |
 | 5→ | (D4) quotient-Fano | test | done | **[REFUTE]** F_bulk; use `z_max` |
 | 1 | DP point-count (kill `C≤1.2e7`) | infra | done | **[EMP]** 285 cells |
-| → | prove `F<1∧z≤4.5⇒max OK` or (D2) discrepancy→effective P | proof | next | **P0 now** |
-| 3 | (D3) moment-interpolation at soft Exc | test | minutes | open |
-| 6 | (D2) discrepancy ↔ `K_eff` | test → proof | ~1 day | open |
+| → | prove `F<1∧z≤4.5⇒max OK` or (D2) discrepancy→effective P | proof | done | **both [REFUTE] as stated** — `c1_spike_discrepancy.md` |
+| 3 | (D3) moment-interpolation at soft Exc | test | done | **[REFUTE]** vs poisMax on Exc |
+| 6 | (D2) discrepancy ↔ `K_eff` | test → proof | done | D* weak; ET≡`|π_k|` already known |
 
-(P1) is banked as a dual lemma (tight at ★, beats `C(n,m)`) but does **not**
-certify fibre max / Fano; SOFT_B is maj-CERT. Highest leverage is now a
-**spike / discrepancy theorem**, not a longer maj census.
+Spike/`z≤4.5` is tautological on most of the band; D* does not separate.
+**P0 now:** (i) large-C near-FALSE soft family, (ii) singleton `(24,7,73)`
+orbit-spike, (iii) theorems on `pois_orb`.
 
 ---
 
