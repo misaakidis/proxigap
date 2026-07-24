@@ -463,6 +463,13 @@ K≤3 for all j refuted by liquid (32,8,257). Need mid-j K(⌊m/2⌋)≲3–4.
 FALSE: K(j) monotone ↑ (coherent buildup); liquids: flat/↓. Next: Pascal
 de-correlation bound along B_Γ(j)=B_Γ₀(j)+ψ(vg)B_Γ₀(j−1).
 
+## 4w. Pascal: worst-case cos dead; peak alignment = FALSE (2026-07-24)
+→ `a1_pascal_decorrelation.md`
+
+(P) checked. max|cos|≈1 on all cells ⇒ uniform δ-induction fails. At the
+|B|-maximizing v*, FALSE has constructive alignment (cos*≳0.7); good liquids
+often destructive. Next: L² energy induction or global subgroup methods.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each

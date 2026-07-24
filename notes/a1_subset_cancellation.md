@@ -82,7 +82,8 @@ Pascal/correlation is the live route.
 | (♠′) mid-j `K(⌊m/2⌋)≤K_*≈3–4` | **[EMPIR]** on dens≥10 liquids; FALSE exceeds |
 | `K≤3` for all j | **[REFUTED]** by liquid (32,8,257) |
 | FALSE = increasing `K(j)` profile | **[EMPIR]** signature |
-| Pascal de-correlation proof | **[OPEN]** — next |
+| worst-case Pascal \|cos\| induction | **[REFUTED]** → `a1_pascal_decorrelation.md` |
+| L² / global-subgroup proof | **[OPEN]** |
 | (A2) M, (B) κ₄ | still separate |
 
 C1 [OPEN].
