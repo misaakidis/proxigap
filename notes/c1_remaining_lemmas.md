@@ -1,39 +1,45 @@
-# C1 remaining lemmas (emp → prove)
+# C1 remaining lemmas (emp → prove) — post rethink
 
-*2026-07-24. After Soft fingerprint + lift split. C1 [OPEN].*
+*2026-07-24. After Soft fingerprint + self-averaging rethink.
+Parent: `c1_rethink_self_averaging.md`. C1 [OPEN].*
 
-Certificate target:
+Certificate target (mid-band instance of C1):
 
 ```text
 dens≥6, F<0.9  ⟹  N̄ ≤ poisMax,   except Soft = (24,7,73).
 ```
 
-Emp chain (all mid-band ops≤2e8–5e8, 0 holes where claimed):
+Note: `poisMax = λ + √(2λ log N_z)` is the classical EV scale. This is
+**not** THE_RESIDUE `(R)` at `n∼√p`.
+
+Emp chain (optional anatomy in parentheses):
 
 ```text
-N̄≤pois  ←  κ₄/σ⁴≤3  ←  E₄¹≤3  ←  W≤2.2 ∧ Δ_amp≤1.05
-                ↑ Soft unique κ₄>3     ↑ Soft unique W>2.2 (idx=3)
-                                       ↑ Soft unique c111d>2
+N̄≤pois  ←  (κ₄≤3 ← E₄¹≤3 ← W≤2.2 / c111d) 
+         ↑ Soft unique N̄>pois mid-band
 ```
 
-## Lemmas still needed
+## P0 (load-bearing)
 
-| # | statement | emp status | attack |
+| # | statement | status |
+|---|---|---|
+| **P0a** Soft Exc | dens≥6 mid ∧ `N̄>pois` ⇒ Soft | **[EMP]** ops≤5e8; keep finite |
+| **P0b** Column SA / EV | Soft = in-column defect; pois=EV uniqueness | scripts `c1_column_sa_ratio.py`, `c1_ev_residual.py` |
+| **P0c** Bulk max | dens≥6 mid off Soft ⇒ `N̄≤pois` | emp; prove via EV and/or HC₂→max if needed |
+
+## Optional Exc anatomy (demoted — not P0)
+
+| # | statement | emp | note |
 |---|---|---|---|
-| **L1** Soft Exc | dens≥6 mid ∧ (`κ₄>3` ∨ `W>2.2`∧idx=3 ∨ `c111d>2`) ⇒ Soft | unique through ops≤5e8 / idx-3 n≤60 | finite check + dens decay |
-| **L2** Ladder idx≥4 | dens≥6 mid ∧ idx≥4 ⇒ `W≤2.2` (emp max≈1.0) | solid | Weil avg of ≥4 twisted two-term sums |
-| **L3** Ladder idx=2 | dens≥6 mid ⇒ HC₂ (even if `W` reheats) | `Δ_amp`/`c111d` save | or bound `W` |
-| **L4** Ladder idx=3 | dens≥6 mid ∧ (n,p)≠(24,73) ⇒ `W≤2.2` | Softish only Soft | Soft = `P²R` / ΔPR spike |
-| **L5** Lift | `W≤2.2` ⇒ `E₄¹≤3` via `Δ_amp≤1.05` or `c111d≤1.75` | 0 holes; liquid tight | bound `⟨(π₁^m)³,δw e^{iθ}⟩` |
-| **L6** Dual | `E₄¹≤3` ⇒ `κ₄≤3` | 0 holes | dual identity / Newton |
-| **L7** HC₂→max | `κ₄≤3` ∧ `F<0.9` ⇒ `N̄≤pois` | Soft unique violator | existing `C_*` |
+| L2 | idx≥4 ⇒ `W≤2.2` | maxW≈1.0 | low leverage for C1 |
+| L3–L4 | idx=2,3 ladder off Soft | Softish unique | Exc fingerprint only |
+| L5–L6 | `W→E₄¹→κ₄` | 0 holes; `c111d>2`⟺Soft | only if HC₂ is bulk path |
+| Soft π₁ / `P²R` / Δloo | Soft mechanism | emp | **cut** — diminishing returns |
 
 ## Prefer order
 
-1. **L1+L4** as finite Soft (already almost closed).
-2. **L2** (largest emp room).
-3. **L5** (liquid margin 0.35 on E₄¹).
-4. **L6–L7** (closer to existing dual work).
+1. **P0a+P0b** — Exc uniqueness + column/EV evidence (this rethink).
+2. **P0c** — prove bulk `N̄≤pois` (EV direct, or HC₂→max if fourth moments help).
+3. Soft Wick L2–L6 only if P0c chooses the HC₂ path.
 
-Do not reopen Soft microscopy. Scripts: `c1_exc_lift_verify.py`,
-`c1_lift_c111d.py`, `c1_index3_soft_unique.md`.
+Do not reopen Soft microscopy. C1 [OPEN].

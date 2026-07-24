@@ -81,6 +81,7 @@ analytic control of `W(m)` or of the lifts back to max.
 4. **Ladder:** `W(m)≤2.2` off Soft (index≥4 / cool idx-2,3).
 5. **HC₂ → max:** `C_*` / pois.
 
-P0: bound `c111d` (or `Δ_amp≤1.05`) under `W≤2.2`; prove `W≤2.2` for
-index≥4 (emp max≈1.0). Soft at idx=3 = finite Exc / `c111d>2`.
+P0: column SA / EV evidence + Soft Exc uniqueness for max≤pois
+(`c1_rethink_self_averaging.md`). Soft Wick L2–L5 demoted. Only then
+HC₂→max if fourth-moment control is the bulk proof.
 
