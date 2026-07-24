@@ -236,6 +236,38 @@ aligned p⁶. Favorable to Target A. Run `anisotropy_fixedrho_pc.py` to p~40k on
 stays negative. LESSON: every pQ_NP asymptotic claim must hold ρ≈1; fixed-d or
 fixed-p slices wander off-band and mislead.
 
+## 4c. The A+B unification: it is a symplectic (USp) group integral (2026-07-24)
+
+The Target-B cumulant refinement (§4b) resolves into a concrete, tool-grounded
+target that ALSO gives Target A. Chain:
+
+1. pQ_NP is a CONNECTED correlator (cumulant), not a raw self-intersection (§4b).
+2. The family's monodromy is USp (Class-C symplectic, Deligne-proven — the
+   campaign spine). Symplectic families carry a FORCED NEGATIVE BIAS in their trace
+   correlations (Katz–Sarnak: the forced central-point zero ⇒ negative one-level-
+   density / negative connected-moment bias — the symplectic "−1").
+3. Therefore **sign(pQ_NP) < 0 IS the sign of the connected 6-point USp Sato–Tate
+   moment** — a symplectic group integral. This UNIFIES the −26/26 on-band sign, the
+   cumulant/wormhole minus (§9.6), and the Class-C framing into ONE fact: the
+   symplectic symmetry type.
+4. Magnitude: the corrected on-band run gives |pQ|/d⁴p³ → bounded const (~−7±3),
+   i.e. |pQ| ~ p⁵ (b≈5) = "the connected USp 6-point moment is O(1)". So the
+   worst-case bound (Target A) is the SAME symplectic group integral, bounded.
+
+**So Targets A and B reduce to ONE object: the connected (cumulant) 6-point USp
+Sato–Tate moment** ∫_{USp} (connected part of tr^6) — its sign (should be <0) and
+its value (the self-averaging constant ~ the measured |pQ|/d⁴p³). Route: Katz–Sarnak
+equidistribution + symplectic Weingarten calculus — EXISTING tools, not a new
+Hodge-index theorem. This is the sharpest, most promising, and best-de-risked line.
+
+**Concrete next step.** Compute ∫_{USp(2N)} of the connected 6th moment of the trace
+(the third cumulant of tr in the symplectic ensemble); check (i) sign <0, (ii) that
+its value matches the on-band |pQ|/d⁴p³ constant. If both hold, A+B are done modulo
+the (Deligne-established) equidistribution — the w=2/k=3 joint half closes. This is
+the first thing to try in the next session.
+CAVEAT: the measured on-band constant has arithmetic scatter (~−7±3), so expect the
+match to be up to a bounded arithmetic factor, not exact; the SIGN is the clean part.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
