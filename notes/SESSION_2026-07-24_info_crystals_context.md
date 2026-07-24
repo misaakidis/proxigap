@@ -156,9 +156,12 @@ Park: all-optical exact certify; DTC as ALU; flat rename covering all "crystals.
 
 ## 10. Open user calls (from this thread)
 
-- Title banner: Information Crystals + Crystallic vs Holographic Machines (Part II
-  previously user-ratified "Holographic Machines"; this session leaned crystallic
-  for the whole machine — reconcile at GO).
+- ~~Title banner~~ **LOCKED this thread: "Information Crystals and Holographic Machines."**
+  Part I = Information Crystals (lattices with information properties; type specimen =
+  code crystals). Part II = Holographic Machines (examiner/proof organs; Turing
+  inherited; compute–certify hybrid). Honesty: holographic names the *novelty*
+  (record + certify), not the ALU; universality inherited; not a new device class.
+  Prior Part II-only ratification of "Holographic Machines" (2026-07-23) subsumed.
 - C1-per-column restatement: suggestion only.
 - Whether to draft any brainstorm item.
 
