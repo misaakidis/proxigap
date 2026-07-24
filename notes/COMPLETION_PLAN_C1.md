@@ -445,6 +445,11 @@ Norms miss {97,193,353}. Identity A=Σ_j B(j)B(m−j) checked. Cauchy majorant
 Q_M3≈(1.6–2.4)Q closes on true dens≥10 liquids (≤0.22) and fails on FALSE/⋆.
 Next: prove Q_M3 bound = mean-square of subset-sum energies on Γ (A1★″).
 
+## 4t. Q_M3 variance identity (2026-07-24) → `a1_QM3_variance.md`
+
+Exact: Q_M3=((m+1)/C)Σ_j Var(r_j∗r_{m−j}) on μ_{n/2}. Mid-j dominates.
+(A1★″)⇔Σ Var(ρ)≤C((1−δ)−M)/(m+1). Next: 4th-moment bound on B(v,⌊m/2⌋).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each

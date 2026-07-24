@@ -84,15 +84,13 @@ room. The bound target is now mean-square control of **subset-sum energies on
 
 ## 5. Next proof step  (A1★″)
 
-Prove, for even `n≤32`, `m`, and primes with dens≥10 (census floor):
+Exact (checked): `Q_M3 = ((m+1)/C) Σ_j Var(r_j ∗ r_{m−j})` on `Γ=μ_{n/2}`
+→ `a1_QM3_variance.md`. Mid-j dominates. Prove
 
-    (1/(C p²)) Σ_{v≠0} Σ_{j=0}^m |B(v,j)|² |B(v,m−j)|²
-        ≤  ((1−δ)−M)/(m+1).
+    Σ_j Var(r_j ∗ r_{m−j}) ≤ C((1−δ)−M)/(m+1),
 
-Toolkit: Parseval on k-subset sums of `Γ` (`Σ_v |B(v,k)|² = p Σ_t r_k(t)²`),
-bilinear forms / Holder to factor the product of energies, additive energy of
-`Γ` only as an input (not the full story). Pointwise `|B|≪_N √p` is available
-but overkill if mean-square closes.
+esp. fourth-moment bound on `B(v, ⌊m/2⌋)` (subset-sum energy of `μ_N`).
+
 
 ---
 
@@ -105,7 +103,8 @@ but overkill if mean-square closes.
 | low-supp δ-norms explain FALSE/⋆? | **[NO]** |
 | A=Σ B(j)B(m−j) | **[DERIV]+checked** |
 | Q_M3 ~2×Q; closes on true liquids | **[EMPIR]** |
-| prove Q_M3 bound (A1★″) | **[OPEN]** |
+| Q_M3=((m+1)/C)Σ Var(ρ_{j,m−j}) | **[DERIV]+checked** → `a1_QM3_variance.md` |
+| prove variance bound (A1★″) | **[OPEN]** |
 | (A2) M, (B) κ₄ | still separate |
 
 C1 [OPEN].
