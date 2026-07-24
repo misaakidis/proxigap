@@ -8,12 +8,12 @@
 
 ## 0. Verdict
 
-Individual accident classes are **cross-prime sparse** exactly as Chebotarev
-predicts (`max_hits = 1` on every tested window). The variance overdispersion
-in `variance_of_excess.md` is **not** from the same class firing at many primes;
-it is **within-prime clustering**: a few hot primes carry most of the class-mass
-(many Aut-orbits vanish together). So the Var program is a **joint-Frobenius /
-common-splitting** problem, not a rare-event union bound.
+Individual accident classes are **cross-prime sparse** (`max_hits = 1`).
+Hot-prime “packages” look like many classes firing together, but in char-0
+they are **Aut-orbits of one (rarely two) monoprime Norm type(s)**
+`N(α)=2^a·p` (§6) — not independent joint Frobenius of many `α`.
+`Var_p[Exc]` is therefore governed by the law of `odd_part(N(α))` and orbit
+size, not by pair-correlation of distinct splitting conditions.
 
 ---
 
@@ -119,13 +119,79 @@ relative-norm tower still bottoms at Kambiré's resultant (circular for a
 
 ## 5. Next (still §1, or fork)
 
-1. Replace Aut-labels by **fixed char-0** `α` (polynomial / resultant form) and
-   measure `#{p∶p|Norm(α)}` and joint `#{p∶p|Norm(α),Norm(α')}` on a wide
-   prime set — true Chebotarev densities, independent of `𝔽_p` generators.
-2. Classify hot primes: is the package a single Galois conjugacy constraint
-   (one Frobenius class ⇒ many `α`), or many independent constraints that
-   happen to co-occur?
+1. ~~Replace Aut-labels by fixed char-0 `α`~~ → done, §6.
+2. ~~Classify hot primes~~ → done, §6: packages are Aut-orbits of monoprime Norm types.
 3. Parallel fork: menu §2 amplifier for `max|P|` (pointwise path A).
+4. Still open in §1: distribution of `odd_part(Norm(α))` over the family of
+   excess-capable `α` (when is it a Conj-window prime? size of Aut-orbit?).
 
-Status: **mechanism formalized; emp sparsity vs clustering banked; Var
-program = joint Frobenius; bound [OPEN].**
+---
+
+## 6. Char-0 Norm types — packages are monoprime Aut-orbits [EMP]
+
+Script: `experiments/c1_chebotarev_char0_census.py` (+ `c1_chebotarev_char0_lib.py`).
+For each carrying pair at a window prime, build `f_D`, compute
+`N(α)=Res(Φ_n,f_D)`, classify the doubled digit vector
+(`auto2` / `fold_char0` with `Nb≡0` / `both`).
+
+### 6.1 Census (even-spread `[n²,4n²]`)
+
+**`n=16`:** only two hot primes; each is a **single** Norm type:
+
+| `p` | `|N(α)|` | kind | Aut-reps | `odd_part` |
+|---|---|---|---|---|
+| 257 | `2^8·257` | `auto2` | 8 | `=p` |
+| 337 | `2^5·337` | `fold_char0` | 16 | `=p` |
+
+**`n=32`:** nine hot primes; typically **one** Norm type per prime
+(1217 has two types, both with odd part `1217`):
+
+| `p` | `|N(α)|` (sample) | kind | monoprime? |
+|---|---|---|---|
+| 1217 | `2^2·1217`, `2^{10}·1217` | both / fold_char0 | yes |
+| 1249 | `2^{10}·1249` | fold_char0 | yes |
+| 2017 | `2^9·97·2017` | fold_char0 | **no** (extra 97) |
+| 2113 | `2^3·2113` | both | yes |
+| 2273…4001 | `2^9·p` | fold_char0 | yes |
+
+Across the whole window: **no Norm-type hits two distinct primes**.
+Tautological once `N=2^a·p` (or `2^a·97·p`): the only Conj-window host is `p`.
+
+### 6.2 Reading — revises the Var picture
+
+The §3 “many `α` share a Frobenius” package is **not** independent joint
+splitting. It is:
+
+> **one** (rarely two) cyclotomic integer(s) whose Norm is essentially
+> `2^a · p`, plus the full Aut-orbit of carrying pairs realizing that type.
+
+So `K_class(p) ≈ |Aut-orbit(α_*)|` when `p = odd_part(N(α_*))`, else `0`.
+Overdispersion = heavy-tailed orbit sizes on rare monoprime hits, not
+Cov of many independent indicators.
+
+The Var double sum collapses toward:
+
+```text
+Var_p[Exc] ≈ Var_p[ n · |Orb(α_*)| · 1_{p | N(α_*)} ]
+```
+
+over a sparse list of char-0 types `α_*`. Joint densities between *distinct*
+types are empirically ~0 in the window (never co-host). The open arithmetic
+question is the **law of `odd_part(N(α))` and `|Orb(α)|`** as `α` runs over
+excess-capable digit vectors — when the odd part lands in `[n²,4n²]`.
+
+Exception `p=2017` (`N=2^9·97·2017`) shows the odd part need not be pure
+monoprime; still one type, one host.
+
+### 6.3 Status
+
+| claim | tag |
+|---|---|
+| Exc ↔ relative-norm / Frobenius | [THM] banked |
+| Aut-labels cross-prime sparse | [EMP] §3 |
+| hot package = monoprime Norm Aut-orbit | [EMP] §6 |
+| distinct types co-hit in window | [EMP] never (n=16,32) |
+| law of `odd_part(N(α))` / Conj:SA bound | [OPEN] |
+
+Status: **mechanism formalized; packages = monoprime Aut-orbits; Var
+redirected to Norm odd-part law; bound [OPEN].**
