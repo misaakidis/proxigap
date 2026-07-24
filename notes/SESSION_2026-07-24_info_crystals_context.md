@@ -372,3 +372,15 @@ In crystal language: temporal lattice `⟨g⟩ ⊂ μ_n` × width `w`, values in
 **Discipline (unchanged contribution fence):** *modeling* owns the whole path; *new math* is still concentrated on melting / proximity gaps past Johnson + C1 + artifacts. Do not shrink the object to “only ghosts” in prose — the paper models a machine that lives mostly in the clean regime and is *priced* by what happens when it melts.
 
 **One line:** we are not tourists on the AdS side of RS; we are building the machine whose computational spacetime *is* the hologram, end to end.
+
+---
+
+## 18. Steering answers (user, 2026-07-24)
+
+1. **Audience:** information theory primary (prior ordering stands). Crypto/coding adjacent; physics is optional rhyme, not the lead reader.
+2. **Model kind:** **formal machine model** — exhibit universal Turing (inherited, cited) and von Neumann architecture; Crystalware = how that architecture is realized in crystals / organs.
+3. **Experiments:** deferred — discuss later.
+4. **Contribution line (page-one):** lead with **information crystals and their properties** (melting is one property studied) **and holographic machines** — not “melting theorems alone.” Model owns the whole path; melting is a studied face of the crystal, not the sole headline.
+5. **Near-term artifact:** **narrative first** (storyline / paper narrative), before experiment design or artifact polish.
+
+**Consequence for next work:** draft/refine the three-movement narrative so Movement I = info crystals + properties; Movement II = formal HM (UTM + computational spacetime + examiner); Movement III / Crystalware = von Neumann organ realization — aimed at an information-theory reader.
