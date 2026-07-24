@@ -1,0 +1,87 @@
+# Approach review — HC₂ → π₁ ladder: keep, cut, close
+
+*2026-07-24. After Wick-ladder Soft location. C1 [OPEN].*
+
+---
+
+## 1. What we were trying to do
+
+Certificate target (unchanged):
+
+```text
+dens≥6, F<0.9  ⟹  N̄ ≤ poisMax,   except Exc = {(24,7,73)}.
+```
+
+Attack chain actually run:
+
+```text
+max / pois
+  ← HC₂ (κ₄/σ⁴≤3)          [emp: Soft unique violator]
+  ← E₄ ≤ 3 S₂² on dual
+  ← Soft = M-phase disease
+  ← E₄¹ = E₄(|B|e^{i m arg π₁}) > 3  [Soft unique]
+  ← E₄(π₁^m/m!) = W(m) > 2.2         [Soft unique]
+  ← Soft = m < cool_k on (24,73)     [cool_k=8]
+```
+
+Each arrow is **empirically sharp** on the scanned mid-band. The object
+got cleaner (pure Gauss ladder). The **proof** did not: we still lack
+analytic control of `W(m)` or of the lifts back to max.
+
+---
+
+## 2. Keep
+
+| item | why |
+|---|---|
+| Certificate shape `F<0.9` except Soft | stable across ops≤5e8 |
+| Soft ≠ ★ (M vs Q); Soft ≠ liquid (same π₁, different `m`) | mechanism |
+| Dual identities / Plancherel / ρ₂↔κ₄ | verified 43/43 |
+| `W(m)` / `cool_k(n,p)` Soft fingerprint | arithmetic, checkable |
+| Finite Exc list strategy | prize band is finite |
+
+---
+
+## 3. Cut / do not reopen
+
+| dead end | note |
+|---|---|
+| dual `|B|` IPR / L⁴ / Gowers-of-mass | miss Soft |
+| Newton maj as max cert | liquids fail, Soft can pass |
+| circ(`arg B`, `m arg π₁`) alone | many calm high-circ cells |
+| mean `ζ=p₂/p₁²` | Soft=liquid |
+| Soft = deformed π₁ vs `(24,8,73)` | **same π₁** |
+| deeper Soft anatomy (more probes) | diminishing returns |
+
+---
+
+## 4. Honest gaps
+
+1. **Lift gap.** `W≤2.2 ⇒ E₄¹≤3 ⇒ κ₄≤3 ⇒ N̄≤pois` is chained by
+   empirics, not theorems. Soft is the unique mid-band violator at every
+   layer — suggestive but not a proof.
+
+2. **Scope gap.** Ladder facts are for ops≤2e8 mid `F∈[0.15,0.9)`.
+   Widen `(n,p)` scan for `cool_k≥8` before claiming uniqueness of `(24,73)`.
+
+3. **Drift risk.** Further Soft microscopy does not close C1. Prefer:
+   (a) classify Soft by finite `(n,p)` arithmetic, (b) prove `W≤2.2` off
+   that class, (c) prove one lift step analytically.
+
+---
+
+## 5. Close plan (ordered)
+
+1. **Exhaustive `cool_k` census** on all prize `(n,p)` (even `n∈[12,32]`,
+   `n|(p−1)`, some `m` dens≥6 eligible) — expect only `(24,73)` has
+   `cool_k≥8`.
+2. **Finite Soft lemma:** if `cool_k(n,p)≥8` and dens≥6 at `m=7`, then
+   `(n,m,p)=(24,7,73)` (from census + optional proof that no other
+   index-3 pair reaches `cool_k=8`).
+3. **Lift lemma (minimal):** `W(m)≤2.2 ⇒ E₄¹≤3` under `F<0.9`, or
+   directly `W(m)≤2.2 ⇒ κ₄/σ⁴≤3` (check empirically first for holes).
+4. **HC₂ → max:** already emp on band via `C_*≤1.5`; keep as second
+   stage (HC½ / Markov optimize).
+
+P0 for next commit: step 1–2 (close Soft as arithmetic Exc), not more
+phase gadgets.
