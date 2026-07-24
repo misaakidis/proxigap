@@ -451,3 +451,15 @@ lives on the surface.*
 - “Surface” here = code/commitment surface, not an event horizon in `F_p`.
 
 **One line:** bulk = computational spacetime; crystal = holographic encoder; surface = where the hologram is read.
+
+---
+
+## 22. Construction order (user-ratified)
+
+*2026-07-24. User: crystal → timespace → holographic UTM. Confirmed “sounds good.”*
+
+1. **Crystal** — information / code crystal (`μ_n`).
+2. **Timespace** — computational spacetime as the crystal’s temporal lattice
+   (`⟨g⟩ ⊂ μ_n`, AIR `T×w`); not a separate continuum.
+3. **Holographic UTM** — programs on that timespace + surface holograph; universality
+   inherited; examiner uses hologram property; melting prices it.
