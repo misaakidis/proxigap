@@ -402,6 +402,12 @@ Expanded census: dens≥10 has **0** false liquids (F≤0.76). False liquids are
 **axis-v** (`u=0`) excesses with `|A(0,v)|²/C~10³`. Sharpen (A)→(A0) density floor
 +(A1) bound on `Σ_v|A(0,v)|²`. Next sheaf target: pure quadratic m-subset sums.
 
+## 4n. (A1) exact: Q=Var(r)/C (2026-07-24) → `a1_quadratic_axis_probe.md`
+
+Parseval: quadratic-axis mass Q equals Var of the 1D fibre r(k)=#{S:Σa²=k},
+divided by C. False liquids inflate Q and mixed M; dens≥10 liquids have Q≲0.23
+except the known ⋆(32,8,97) at Q=0.62. Next: bound Var(r) analytically.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
