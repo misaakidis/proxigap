@@ -120,3 +120,41 @@ extended critical set (through p=4177). A structural fact, not a small-p artifac
 
 C1 [OPEN]. In-range evidence only (p ≤ 4177); the k=2 PTE identity (off2≡0) and
 the diagonal 6s²−9s+4 are exact and range-free.
+
+---
+
+## 5. Anisotropy of the connected period — the cancellation lives in the p-direction
+`experiments/period_core_thermal_split.py` (2026-07-24; direction-resolved fit
+of the §2 data)
+
+The connected period `pQ_NP` is strongly **anisotropic** in its two size
+parameters — d (combinatorial/degree) and p (arithmetic/Frobenius). Three
+concordant fits:
+
+    global (critical band, mixed):   pQ_NP ~ d^4.47 p^2.70   R²=0.99
+    FIXED p=577, vary d (pure d):    pQ_NP ~ d^4.42          R²=0.93
+    FIXED d=24, vary p (pure p):     pQ_NP ~        p^2.71   R²=0.95
+
+(the slices cross ρ=s/√p so their exponents are effective, not asymptotic; but
+all three agree on the qualitative split.)
+
+Compare the two black-hole (§9 of `holographic_past_threshold.md`) predictions
+from rough term-counts — fully THERMAL (√#terms) ~ d^2.5 p^3.5, fully ALIGNED
+(#terms) ~ d^5 p^4:
+
+- **d-direction is ALIGNED/COHERENT** (exponent ~4.4, near the maximal 5). This
+  is the combinatorial "area"/microstate count — the forced main term / diagonal
+  (Swan-side). No cancellation here, and none expected: the count is forced.
+- **p-direction CARRIES THE CANCELLATION** (exponent ~2.7, *below* even the
+  thermal 3.5). The Frobenius/spectral direction — exactly where C1 lives (the
+  sup over primes of a Frobenius trace) — shows genuine phase cancellation.
+
+**Consequence for Lemma X.** C1 is a statement in the p/Frobenius direction; the
+empirics say the needed cancellation is *already present* there (p^2.7 ≪ the
+aligned p^4). So Lemma X is **not** about discovering new cancellation — it is
+about proving the p-direction cancellation is **uniform**, i.e. holds at the
+single worst prime, not merely on average / on the measured sample. This is the
+same "annealed cancellation is visible, quenched uniformity is the gap" content
+as the whole campaign, now localized to one direction of one connected period.
+(Caveat: the absolute thermal/aligned predictions are rough term-counts; the
+robust, fit-independent fact is p-exponent ≈2.7 ≪ d-exponent ≈4.4.)

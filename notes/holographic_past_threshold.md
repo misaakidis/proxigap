@@ -413,12 +413,19 @@ supply the estimate.
 - **Temperature.** The Dyson β of the USp ensemble is the black-hole temperature; the *rate of
   approach* to Sato–Tate (the spectral gap / low-lying-zero repulsion of the family's L-functions) is
   the surface gravity κ. A prime is "hot/thermal" iff its Frobenius sits in the bulk of `dμ_{USp}`.
-- **Remnants = exceptional primes = Siegel zeros.** A prime where coherence survives (aligned phases,
-  |S| near Δ√p) is a **remnant black hole**: a near-extremal configuration escaping thermalization.
-  These are exactly the classified exceptional family, and exactly the **Siegel-zero analog** (a low-
-  lying zero unusually close to the edge = a spectral gap that fails to open). Lemma X = a uniform
-  lower bound on the spectral gap over the family = **"no remnants form"** = an arithmetic
-  cosmic-censorship statement: no near-extremal black hole is hidden at an un-classified prime.
+- **Remnants = super-thermal primes = Siegel zeros.** A prime where coherence survives (aligned
+  phases, |S| near Δ√p) is a **remnant black hole**: a near-extremal configuration escaping
+  thermalization — the **Siegel-zero analog** (a low-lying zero unusually close to the edge = a
+  spectral gap that fails to open). Lemma X = a uniform lower bound on the spectral gap over the family
+  = **"no remnants form"** = an arithmetic cosmic-censorship statement: no near-extremal black hole is
+  hidden at an un-classified prime.
+  **CAVEAT (weight-crossing, flagged 2026-07-24).** It is tempting to identify these remnants with the
+  *classified* exceptional family {1217,1249,2113,2273,2657}. That identification is a **conjecture,
+  not supported by present data**: the classified family is a **w=4, n=32** phenomenon (the T1
+  height/resultant side, `f2_exceptional_check.py` — the Layer-1 rarity census), whereas the remnant
+  here is a property of the **w=2, k=3** connected period `pQ_NP` (Layer-2 strength). The clean test
+  (does the connected period at the *matching* weight w=4 flag those primes as super-thermal?) is not
+  yet run. Do not assert remnant = classified-exceptional without it.
 
 ### 9.5 Pun guard — what the black hole does and does NOT buy
 - **Buys (genuine):** (i) the trace = a thermal Coulomb-gas spectrum with a literal Dyson β `[THM]`;
