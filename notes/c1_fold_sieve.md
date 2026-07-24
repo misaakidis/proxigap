@@ -12,13 +12,15 @@ Conj:SA at fixed `n=2^v` reduces to counting **char-0 Aut-reps** whose absolute 
 `N(α)=|Res(Φ_n,f_D)|` has odd part in the Conj window `[n²,4n²]` **and** satisfy the
 **fold OK** condition (second power-sum automatic). Empirically:
 
-| quantity | `n=16` (full) | `n=32` (20k sample) |
+| quantity | `n=16` (full) | `n=32` (full census) |
 |---|---|---|
-| `#Aut-reps` | 43 222 | 20 000 |
-| monoprime `q∈[n²,4n²]` | 5 432 (12.6% of all) | 2 120 (10.6%) |
-| **carrying-ready** (fold OK ∧ window) | **24** (0.055%) | **11** (0.055%) |
+| `#Aut-reps` | 43 222 | 1 148 533 |
+| monoprime `q∈[n²,4n²]` | 5 432 (12.6% of all) | 117 728 (10.25%) |
+| **carrying-ready** (fold OK ∧ window) | **24** (0.055%) | **608** (0.053%) |
 | `P(ready \| win mono)` | **0.44%** | **0.52%** |
-| `both` in window with `q∤Nβ` | **5 408 / 5 408** | 2 109 / 2 116 |
+| `both` in window with `q∤Nβ` | **5 408 / 5 408** | 117 120 / 117 504 |
+| **`W_both`** | **0** | **384** (4 Norm types) |
+| **`W_auto`** | **24** | **224** |
 
 The fold sieve rejects **>99.5%** of window monoprime types. At `n=16` the rejection
 is **exact** on the `both` branch: zero false `q|Nβ` among 5 408 window-`both` reps.
@@ -81,8 +83,16 @@ for monoprime `q`.)
 **Emp A′ (`n=16`, full census).** Among **5 408** window-`both` types:
 `#{q | Nβ} = 0`. Every window monoprime failure is a `both`-without-`q|Nβ` type.
 
-**Emp A″ (`n=32`, 20k sample).** `7/2 116` window-`both` have `q|Nβ`; all
-carrying-ready `both` hits are accounted for by those 7 (plus `auto2`/`fold_char0`).
+**Emp A″ (`n=32`, full census — `c1_wboth_census.py 5`).** `384/117 504`
+window-`both` have `q|Nβ` (0.327%); all window-ready `both` are accounted for
+by **4** square-linked Norm types at `q ∈ {1217,1249,1409,2113}` with
+`q²|Nβ`. See `notes/c1_wboth_n32.md`.
+
+**Emp A‴ (density vs naive).** Mean `1/q` over 23 window primes:
+`0.000465`; aggregate rate `0.00327`; ratio **7.0×**. Per active prime:
+`P(q|Nβ|both) ≈ 0.8–1.3%` vs `1/q ≈ 0.05–0.08%` (**10–20×**). Still
+**≪ 1** and fold sieve rejects 99.48% of window mono; unconditional
+`≪ 1/q` not yet established.
 
 **Target [OPEN].** Prove: for `kind=both` and window monoprime `q`,
 
@@ -91,8 +101,7 @@ P( q | N(β)  |  odd_part(Nα)=q, kind=both ) ≪ 1/q
 ```
 
 (hence `≪ 1/n²` since `q ≍ n²`). Naive independent-heuristic density is `1/q`;
-emp at `n=32` gives `0.0033` vs mean `1/q ≈ 0.00047` (ratio ≈ 7 — small sample,
-needs full enum).
+emp at `n=32` gives ratio ~7× mean `1/q` globally, ~10–20× on the 4 active primes.
 
 ---
 
@@ -157,7 +166,7 @@ The fold step compresses window monoprime by factor **~230×** (99.56% rejected)
 W(n) := #{window-ready Aut-reps} ≪ n
 ```
 
-Emp: `W(16)=24`, `W(32)≈11` in 20k sample (same density). If proved with
+Emp: `W(16)=24`, `W(32)=608` full census (`W_auto=224`, `W_both=384`). If proved with
 `max_{p hot} K(p) ≪ n` (orbit mass per hot prime), then
 `Exc(p) = c · n · K(p) ≪ n³` since `c ∈ {9/8, 9/4}` [EMP §8.1].
 
@@ -216,17 +225,18 @@ Fold rejection on window mono: **5 408 / 5 432** blocked; **100%** are `both
 
 Only `q=257,337` carry excess; ready types are **pure** `auto2` / `fold_char0`.
 
-### 4.3 `n=32` random 20k sample (location law stable)
+### 4.3 `n=32` full census (1 148 533 reps)
 
 | quantity | value |
 |---|---|
-| `P(win mono)` | 10.6% |
-| `P(ready \| win mono)` | 0.52% |
-| `P(ready \| all)` | 5.5×10⁻⁴ |
-| window-ready `both` with `q∥Nβ` | 7 (of 11 ready) |
+| `P(win mono)` | 10.25% |
+| `P(ready \| win mono)` | 0.516% |
+| `P(ready \| all)` | 5.29×10⁻⁴ |
+| `W_auto` / `W_both` / `W` | 224 / 384 / 608 |
+| window-`both` with `q∥Nβ` | 384 / 117 504 = 0.327% |
+| active `q` with any `q∥Nβ` | 4 / 23 window primes |
 
-Sample misses some `fold_char0` hot types (FN on full prediction); **density**
-matches `n=16`.
+Full tables: `notes/c1_wboth_n32.md`.
 
 ---
 
@@ -281,13 +291,15 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 
 ## 7. Blockers / next
 
-1. **Prove `W_auto(n) ≪ n`** — automatic kinds have O(1) distinct `|N|` (§9);
+1. **Prove `W_auto(n) ≪ n`** — automatic kinds have O(1) distinct `|N|` (§8);
    classify those Norms (cyclotomic of low-complexity / antipodal packages).
-2. **Prove `q|Nβ` sparsity** for window `both` — at `n=16` exact zero; needed
-   when `W_both>0` (n=32+).
-3. **Full `n=32` enum** of automatic kinds (cheap: ≪1% of reps).
-4. **Orbit mass bound** — show window-ready types have `|Orb| ≪ n` (emp OK).
-5. **Formal link** `K_class` vs `K_orb` — constant `{9/8,9/4}` already bounded.
+2. **Prove `q|Nβ` sparsity** for window `both` — at `n=16` exact zero; at
+   `n=32` only 4/23 window primes active, rate 0.33% (7× naive `1/q`).
+3. **Square-linked pattern** — all 4 window-ready `both` types have `q²|Nβ`;
+   prove or classify.
+4. **n=64 census** — ~30× rep growth; script ready (`c1_wboth_census.py`).
+5. **Orbit mass bound** — window-ready types have `|Orb| ≤ 16` (emp OK).
+6. **Formal link** `K_class` vs `K_orb` — constant `{9/8,9/4}` already bounded.
 
 ---
 
@@ -347,11 +359,33 @@ W(n) = W_auto(n) + W_both(n)
 
 - `W_auto`: classify O(1)–poly many Norms of automatic kinds (§9) — **best
   attack on the n=16 phenomenon**.
-- `W_both`: fold sieve `q|Nβ` (§2.1) — vacuous at n=16; open for n≥32.
+- `W_both`: fold sieve `q|Nβ` (§2.1) — vacuous at n=16; **`W_both(32)=384`**
+  from 4 square-linked types (`notes/c1_wboth_n32.md`).
 
 ---
 
-## 9. Status
+## 9. W_both branch [EMP — n=32 full]
+
+Script: `experiments/c1_wboth_census.py`.
+
+At `n=32`, **`W_both(32)=384`** = 128+64+64+128 from four Aut-orbits (size 16)
+at `q ∈ {1217,1249,1409,2113}`. Each satisfies `q²|Nβ` with monoprime `Nα`.
+
+| `q` | `\|Nα\|` | `\|Nβ\|` | `#ready` | hot collision? |
+|---|---|---|---|---|
+| 1217 | `2²·1217` | `2⁴·1217²` | 128 | yes |
+| 1249 | `2²·1249` | `2⁴·1249²` | 64 | no |
+| 1409 | `2·1409` | `2²·1409²` | 64 | no |
+| 2113 | `2³·2113` | `2⁶·2113²` | 128 | yes |
+
+**Fold compression unchanged:** `P(ready|win mono) ≈ 0.52%` matches n=16;
+`W_both` adds carrying-ready mass but does not inflate the sieve factor.
+
+Full census details: `notes/c1_wboth_n32.md`.
+
+---
+
+## 10. Status
 
 | item | tag |
 |---|---|
@@ -362,6 +396,8 @@ W(n) = W_auto(n) + W_both(n)
 | automatic kinds: ≤12 Norms, `W_auto` from 2 types | [EMP] §8 |
 | **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
 | Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8 |
+| `W_both(32)=384`, 4 square-linked types | [EMP] §9, `c1_wboth_n32.md` |
+| `P(q|Nβ|both) ≈ 0.33%` (7× naive `1/q`) | [EMP] §2.1, §9 |
 | unconditional fold-sieve inequality | [OPEN] |
 
 See also `c1_chebotarev_exc.md` §§7–8; menu `c1_inspiration_menu.md` §1.

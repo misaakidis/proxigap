@@ -1,0 +1,116 @@
+# W_both census at n=32 — full Aut-rep sweep
+
+*2026-07-24. Parent: `c1_fold_sieve.md` §2.1, §8. Script:
+`experiments/c1_wboth_census.py` (re-run: `python3 c1_wboth_census.py 5`).*
+
+---
+
+## 0. Executive summary
+
+Full census of **1 148 533** Aut-reps at `n=32` (27 min wall time).
+
+| quantity | value |
+|---|---|
+| `#Aut-reps` | 1 148 533 |
+| window-monoprime `q∈[1024,4096]` | 117 728 (10.25%) |
+| `kind=both` in window | 117 504 |
+| **`q\|Nβ` among window-both** | **384 / 117 504 = 0.3268%** |
+| mean `1/q` over 23 window primes hit | 0.000465 |
+| **ratio emp / naive `1/q`** | **7.0×** |
+| **`W(32)`** | **608** |
+| `W_auto(32)` | 224 (all `fold_char0`) |
+| **`W_both(32)`** | **384** (all `both`, 4 Norm types) |
+| `P(ready \| win mono)` | 0.516% |
+| `P(ready \| all)` | 5.29×10⁻⁴ |
+
+**Verdict on target §2.1:** `P(q|Nβ | both, q in window) ≈ 0.33%` is **≪ 1**
+(not ≪ `1/q` unconditionally — ratio ~7× naive mean `1/q`). However, hits
+occur at only **4 / 23** window primes; on those primes the per-`q` rate is
+`64–128 / ~8000–12000 ≈ 0.8–1.3%` vs `1/q ≈ 0.05–0.08%` (10–20×). The
+fold sieve still rejects **99.48%** of window-monoprime reps.
+
+---
+
+## 1. Window-ready `both` types (complete list)
+
+Four distinct `(q, |Nα|, |Nβ|)` packages; each is a single Aut-orbit of size 16.
+
+| `q` | `\|Nα\|` | `\|Nβ\|` | `gcd(q,Nβ)` | `#reps` | hot? |
+|---|---|---|---|---|---|
+| 1217 | `2²·1217` | `2⁴·1217²` | 1217 | 128 | yes (char0 census) |
+| 1249 | `2²·1249` | `2⁴·1249²` | 1249 | 64 | no (fold_char0 only in collision census) |
+| 1409 | `2·1409` | `2²·1409²` | 1409 | 64 | no |
+| 2113 | `2³·2113` | `2⁶·2113²` | 2113 | 128 | yes (char0 census) |
+
+**Structural pattern [EMP]:** whenever `q|Nβ`, we have `q² | Nβ` (never bare
+`q`). The `both` window-ready types are **square-linked**: `Nβ` carries `q²`
+while `Nα` is monoprime at `q`.
+
+Sample at `q=1217`: char0 collision census finds `|Nα|=4868=2²·1217 kind=both`
+at hot prime 1217; full sweep confirms 128 Aut-reps (8× the 16-pair collision
+slice) all with `|Nβ|=2⁴·1217²`.
+
+---
+
+## 2. Per-window-prime table
+
+23 odd primes in `[1024,4096]`. Only 4 have any `q|Nβ` hit.
+
+| `q` | `#mono` | `#ready` | `auto2` | `fold0` | `both` | `q\|Nβ` | `1/q` | `P(q\|Nβ\|both)` |
+|---|---|---|---|---|---|---|---|---|
+| 1217 | 12 224 | 160 | 0 | 32 | 12 192 | 128 | 0.000822 | 1.05% |
+| 1249 | 7 840 | 96 | 0 | 32 | 7 808 | 64 | 0.000800 | 0.82% |
+| 1409 | 7 744 | 64 | 0 | 0 | 7 744 | 64 | 0.000710 | 0.83% |
+| 2113 | 9 952 | 128 | 0 | 0 | 9 952 | 128 | 0.000473 | 1.29% |
+| 2273 | 7 488 | 32 | 0 | 32 | 7 456 | 0 | 0.000440 | 0 |
+| 2593 | 7 008 | 32 | 0 | 32 | 6 976 | 0 | 0.000386 | 0 |
+| 2689 | 6 592 | 32 | 0 | 32 | 6 560 | 0 | 0.000372 | 0 |
+| 3137 | 7 200 | 32 | 0 | 32 | 7 168 | 0 | 0.000319 | 0 |
+| 4001 | 6 368 | 32 | 0 | 32 | 6 336 | 0 | 0.000250 | 0 |
+| *14 other q* | *varies* | 0 | 0 | 0 | *all* | 0 | *≤0.00087* | 0 |
+
+---
+
+## 3. Comparison to hot-prime collision census
+
+Script: `c1_chebotarev_char0_census.py 5`. Nine monoprime incidences among
+23 window primes.
+
+| hot `p` | collision census kind | full-sweep window-ready |
+|---|---|---|
+| 1217 | `both` `\|Nα\|=2²·1217` + `fold_char0` `\|Nα\|=2¹⁰·1217` | both 128 + fold_char0 32 = 160 ready |
+| 1249 | `fold_char0` only | both 64 + fold_char0 32 = 96 ready |
+| 2017 | `fold_char0` (odd≠p) | 0 ready |
+| 2113 | `both` `\|Nα\|=2³·2113` | both 128 ready |
+| 2273,2593,2689,3137,4001 | `fold_char0` | fold_char0 32 each |
+
+**1409** and **1249-both** are invisible to the collision-first hot scan
+(no carrying collision at those primes in the char0 census budget), but appear
+in the full Aut-rep sweep. Hot detector remains sound: all collision-census
+`both` hits match full-sweep Norm types exactly.
+
+---
+
+## 4. W(n) split at n=32
+
+```text
+W(32) = W_auto(32) + W_both(32) = 224 + 384 = 608
+```
+
+Automatic kinds (`c1_automatic_kinds.py 5`): `auto2=1657`, `fold_char0=1880`;
+`W_auto=224` from **7** distinct `(q,|N|)` pairs (all `fold_char0`, orb=16 each).
+No window-ready `auto2` at n=32.
+
+**Density vs n=16:** `W(32)/n = 19` vs `W(16)/n = 1.5`. Not yet `≪ n` at n=32
+in absolute terms, but `W/n` may grow slowly; orbit mass per ready type is ≤16.
+
+---
+
+## 5. Blockers / next
+
+1. **Prove or refute `q²|Nβ`** when `q|Nβ` on window-both — emp 4/4 cases.
+2. **Per-q sparsity:** why only 4/23 window primes host any `q|Nβ` hit?
+3. **Bound target:** need `P(q|Nβ) ≪ 1/q` for fold-sieve step; emp gives
+   ~7× mean `1/q` globally, ~10–20× on active primes — not yet a proof.
+4. **n=64 census:** ~30× rep growth expected; feasible with optimized scan.
+5. **Classify the 4 square-linked both Norm types** — same mechanism as n=16?

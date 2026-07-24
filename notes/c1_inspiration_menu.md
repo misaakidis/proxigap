@@ -55,19 +55,20 @@ annealed scale and a sparse-family shape.
   exist.
 - **Attacks:** path (B) variance / almost-all; sparse Exc family for Conj:SA.
 - **Progress (2026-07-24):** `notes/c1_chebotarev_exc.md` §§1–9 +
-  `notes/c1_fold_sieve.md` + `c1_chebotarev_{probe,char0_census,oddpart}.py`,
-  `c1_fold_sieve.py`.
+  `notes/c1_fold_sieve.md` + `notes/c1_wboth_n32.md` +
+  `c1_chebotarev_{probe,char0_census,oddpart}.py`, `c1_fold_sieve.py`,
+  `c1_wboth_census.py`.
   Hot packages = monoprime Norm Aut-orbits; carrying-ready types are rare
   (~1–4%) and **~95–99% have odd_part below `n²`**; n=16 fold-correct
   predictor is exact (TP/TN). **Fold sieve:** among window-monoprime reps,
-  only **~0.44%** pass (`q|Nβ` on `both`; `auto2`/`fold_char0` automatic);
-  at `n=16`, **0/5408** window-`both` have `q|Nβ`. **Automatic kinds**
-  (`auto2`/`fold_char0`) realize ≤12 distinct `|N|` at n=16; `W_auto(16)=24`
-  from **two** Norm types (`2^8·257`, `2^5·337`). **`n=16` automatic Norm list
-  fully classified** (22 closed forms; antipodal `2^{n/2}·N(β)` for auto2) —
-  `notes/c1_automatic_norms.md`, `c1_automatic_kinds.py --verify`. Lemma F
-  general (`W_auto≪n`) still [OPEN]. Conj:SA ← Lemma F + `W_both`/`q|Nβ` +
-  `K≪n` (`c1_fold_sieve.md` §§5,9).
+  only **~0.5%** pass (`q|Nβ` on `both`; `auto2`/`fold_char0` automatic);
+  at `n=16`, **0/5408** window-`both` have `q|Nβ`; at **n=32 full census**
+  (`1.15M` reps): **`W(32)=608`** (`W_auto=224`, **`W_both=384`** from 4
+  square-linked types at `q∈{1217,1249,1409,2113}`); `P(q|Nβ|both)=0.33%`
+  (7× naive `1/q`, active at 4/23 window primes only). **`n=16` automatic Norm
+  list fully classified** (22 closed forms) — `notes/c1_automatic_norms.md`.
+  Lemma F general (`W_auto≪n`) still [OPEN]. Conj:SA ← Lemma F +
+  `W_both`/`q|Nβ` bound + `K≪n` (`c1_fold_sieve.md` §§5,8,9).
 
 ### 2. Theta sums / quantum chaos — sup-norm technology for `max|P|`
 
