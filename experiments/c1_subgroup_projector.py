@@ -73,18 +73,16 @@ def cell_projector(p: int, n: int, m: int) -> dict:
     M[0, :] = False
     M[:, 0] = False
     err = float(np.max(np.abs(pi_direct[M] - pi_rec[M])))
-    # principal = j=0
+    # principal = χ₀ piece; scale is 1/index, not 1/n
+    idx = (p - 1) // n
     G0 = Gs[0]
-    # energy shares on M
+    P = G0 / idx
+    R = pi_direct - P  # = (Σ_{ℓ≥1} G_ℓ)/idx
     e_pi = float(np.sum(np.abs(pi_direct[M]) ** 2))
-    e0 = float(np.sum(np.abs(G0[M] / n) ** 2))
-    # residual R = π₁ - G0/n
-    R = pi_direct - G0 / n
+    e0 = float(np.sum(np.abs(P[M]) ** 2))
     eR = float(np.sum(np.abs(R[M]) ** 2))
-    # cross 2 Re <G0/n, R>
     cross = e_pi - e0 - eR
 
-    # W from full π₁, from principal piece only, from residual
     def W_of(F: np.ndarray) -> float:
         Fm = np.zeros_like(F)
         Fm[M] = (F[M] ** m) / factorial(m)
@@ -94,7 +92,7 @@ def cell_projector(p: int, n: int, m: int) -> dict:
         return float((S4_of(Fm) - 3 * S2 * S2).real) / (S2 * S2)
 
     W = W_of(pi_direct)
-    W0 = W_of(G0 / n)
+    W0 = W_of(P)
     WR = W_of(R)
 
     # Weil-scale: mean |G_χ|/√p on M for each χ
