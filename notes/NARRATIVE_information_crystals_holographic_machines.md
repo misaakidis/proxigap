@@ -52,49 +52,21 @@ hologram until melt. Crystalware realizes the von Neumann organs in matter.
 
 ## Movement I — Information crystals
 
-### Grow
+*Full IT-first draft: `notes/NARRATIVE_part_I_information_crystals.md` (2026-07-24).*
 
-Start from a standard object with a new reading: Reed–Solomon evaluation on a smooth
-multiplicative domain `μ_n ⊂ F_p^×`. The domain is an arithmetic lattice. The code is
-not “data with check symbols”; it is **information organized by crystal symmetry**.
-Call the type specimen a **code crystal**. Broader umbrella: **information crystal**
-= lattice + information properties (structure that does information work). Parent
-ring `ℤ[ζ_n]` casts two shadows: arithmetic (`μ_n` mod `p`) and geometric
-(quasicrystal) — siblings, not identity.
+**Arc:** Grow → Classify → Melt → Disorder (+ artifacts).
 
-### Classify
+- **Grow:** RS on `μ_n` as lattice-organized code (code crystal); IT = adversarial
+  source + syndrome channel; IT fence forces arithmetic.
+- **Classify:** `f`-spine; splitting chart of the 2-power cyclotomic tower; noble
+  columns; exceptionals as anomalies.
+- **Melt:** clean MDS face cited; contribution = past Johnson (T1 norm rigidity,
+  T4 clusters, …); `Λ_max` = equivocation; `λ` subtracts `log₂Λ_max`.
+- **Disorder:** C1 arithmetic self-averaging [CONJECTURE]; quenched ≈ annealed.
+- **Artifacts:** Diamantane, Crystalline.
 
-The crystal has chemistry, not just size. Residue degree `f = ord_n(p)` is the spine;
-Galois / dilation / fold laws (G1–G4) are structural properties. The **splitting chart
-of the 2-power cyclotomic tower** (pedagogical alias: periodic table) stratifies primes
-by residue class mod `2^k`: same column ⇒ same transform chemistry (NTT / circle /
-ECFFT), mass `log p` scales margins. Noble columns host today’s deployed fields
-(BabyBear-class, Mersenne-31-class). Exceptionals are in-column anomalies.
-
-### Properties (of which melting is one)
-
-Properties are what an information theorist wants named:
-
-| Property | Meaning |
-|----------|---------|
-| Hologram / MDS face | within unique decoding / erasure: enough samples reconstruct uniquely |
-| Melting | past Johnson: list size / proximity gaps; ghosts; `Λ_max` |
-| Norm rigidity | each fold rung buys `log p` of rigidity |
-| Disorder / C1 | over primes, quenched ≈ annealed (conjecture); no glass phase |
-| Chart chemistry | which `(p,n)` host which transform and which margins |
-
-We own the **whole path** of the crystal as object: clean hologram *and* melt. New
-theorems concentrate on melting and related soundness; the model does not shrink to
-ghosts alone.
-
-### Artifacts
-
-Diamantane (compress / syndrome) and Crystalline (prove) are working registers on the
-crystal — not the definition of the field, but evidence the object computes and
-certifies in software.
-
-**Movement I close:** *an information crystal is grown, classified, and characterized;
-melting is the property that prices how far holography remains sound.*
+Cross-discipline only as tagged analogies. One sentence: *we grow a lattice-organized
+code and prove where its condenser melts.*
 
 ---
 
