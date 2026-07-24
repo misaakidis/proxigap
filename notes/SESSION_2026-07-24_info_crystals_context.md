@@ -425,3 +425,29 @@ Still keep: universality inherited; BFLS as the proof-lineage name for the prope
 **Research (same day):** Pedraza has **none** of our math. Full audit:
 `notes/computing_spacetime_field_audit.md` — field map; NO-BRIDGE to melting;
 automata = our AIR/C1 lanes, not Pedraza.
+
+---
+
+## 21. Bulk / surface dictionary (user intuition)
+
+*2026-07-24. User: information encoded in the crystal like a black hole; the holograph
+lives on the surface.*
+
+**Yes, as a code dictionary — fenced.**
+
+| Physics BH / AdS-QEC | Our holographic machine |
+|----------------------|-------------------------|
+| Bulk information | Computational spacetime (the run / witness / AIR interior) |
+| Encoded in geometry / horizon | Encoded in the **information crystal** (RS/LDE on `μ_n`) |
+| Holograph on the **surface** (boundary) | Holograph on the **surface of the record**: Merkle / commitment + openings — few surface probes |
+| Enough boundary ⇒ reconstruct bulk (erasure / MDS) | Enough honest samples ⇒ reconstruct low-degree run (**clean crystal**) |
+| Horizon / breakdown metaphors | **Melting** = when surface probes no longer license a unique bulk |
+
+**Positive line for prose:** the crystal is the encoding medium (BH-like: information is not stored as a local dump; it is holographically spread). The holograph the examiner reads lives on the **surface** of that encoding — commitments and query openings — not by scanning the whole bulk timespace.
+
+**Fences:**
+- Shared mechanism with AdS-QEC is **RS/MDS redundancy** (clean side), not GR black-hole thermodynamics.
+- Melting ≠ Hawking; ghosts ≠ entanglement wedge ([NO-BRIDGE] already).
+- “Surface” here = code/commitment surface, not an event horizon in `F_p`.
+
+**One line:** bulk = computational spacetime; crystal = holographic encoder; surface = where the hologram is read.
