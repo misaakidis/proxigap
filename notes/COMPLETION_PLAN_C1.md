@@ -512,6 +512,13 @@ DERIV: ε=δ+η, η=Z/p−λ≈(r(0)−C/p)/p, r(0)−C/p=p^{-1}Σ_{v≠0}A(0,v)
 At ★, η-term is ~88% of axis m₄ (δ secondary). (B) reduces to bounding the
 signed sum Σ A(0,v), i.e. (A1) bias not RMS Q. CS via Q too loose for (♯).
 
+## 4δ. Coset collapse of Σ A(0,v) (2026-07-24)
+→ `a1_signed_bias_cosets.md`, `experiments/a1_signed_bias_cosets.py`
+
+DERIV: A(0,·) constant on μ_{n/2}-cosets; Σ_{v≠0}A=N Σ_c A_c; A_c∈ℝ if 4|n.
+Empirically coh≈1 (no cancel). ★ = one coset with L_max≈1.93; (B) needs ≲1.22.
+Next: bound max_c |[t^m]∏_{s∈μ_N}(1+tψ(cs))²| / √(Cp).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
