@@ -77,3 +77,23 @@ GOS=area law, two-place=Bekenstein) is a facet of this one gas.
 
 C1 [OPEN]; physically = "the determinantal syndrome gas does not condense (except on the
 classified set)."
+
+## 4. MEASURED: the anti-bunching is real, but REGIME-DEPENDENT (2026-07-24, `draw_syndrome_gas.py`)
+
+Pun-guard check before drawing: is the fibre field actually sub-Poisson (repulsive), or
+was that an over-claim? Measured Fano factor F = Var(G)/Mean(G) over z≠0:
+
+    DENSE (typical ≫ log p):     (24,12,73) F=0.34 · (24,12,97) 0.38 · (20,10,61) 0.29
+                                  ⇒ SUB-POISSON (F≈0.3–0.4) = anti-bunching CONFIRMED.
+    CROSSOVER (typical ~ log p): (24,12,241) F=1.41 · (20,10,101) 1.14 ⇒ super-Poisson.
+
+So the determinantal/repulsive picture is CONFIRMED by data — but ONLY in the dense
+regime (typical ≫ log p), which is exactly the C1 self-averaging regime. In the
+finite-size crossover the field is super-Poisson (bunching). The anti-bunching appears
+precisely where it matters (the dense asymptotic corner) and is the mechanism suppressing
+N̄ toward typical. Honest caveats: (i) the sub-Poisson is measured in-range, not proven
+asymptotically; (ii) the annealed κ_4<0 (§3 of symplectic_moment_formulas) is a DIFFERENT
+object from this fibre-field Fano — they agree in sign in the dense regime but the
+transfer annealed→fibre is not established; a first draw at a crossover case (F=1.14)
+looked bunched and would have mislabeled the physics. The gas is genuinely sub-Poisson
+only where typical ≫ log p. Figure: `experiments/syndrome_gas.png`.
