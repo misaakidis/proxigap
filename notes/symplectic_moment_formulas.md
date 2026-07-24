@@ -473,6 +473,64 @@ to measure δ*_q asymptotically. The quenched δ* is NOT settled empirically; th
 field's worst case at fixed density, n~2log₂p) is Lemma X and is exactly where brute
 force runs out. C1 [OPEN].
 
+## 5l. The quenched→moment bridge, completed (large deviations)  [DERIV]
+
+This closes the loop: it connects the ACTUAL C1 object N̄ (§5k) to the tr H¹_c moments
+(§5a–j) precisely, via the large-deviation / cumulant-generating-function of the field.
+
+**Setup.** Field G(z), z over N_z ≍ p² syndromes (w=2), mean λ = typical = C(n,m)/p².
+Centered Ĝ = G − λ. Cumulants κ_j := κ_j(Ĝ). Cumulant generating function
+
+    K(θ) := log E_z[ e^{θ Ĝ(z)} ] = Σ_{j≥2} κ_j θ^j / j! .                        (L1)
+
+**The cumulants ARE the connected moments = tr H¹_c.** κ_j(G) is the connected j-point
+correlator of the fibre-count field, which by Grothendieck–Lefschetz is
+tr(Frob|H¹_c(𝓕^{⊗j}))/normalization — the SAME objects as §5a–j. So the moment
+reduction and the quenched field are one: K(θ) is assembled from the tr H¹_c.
+
+**Max via large deviations.** For a field over N_z points,
+
+    N̄ = max_z G(z) ≈ λ + λ t*,   where   λ·I(t*) = log N_z = 2 log p,             (L2)
+
+I(t) = sup_θ (θt − K(θ)/λ) the rate function. Two regimes:
+ • **Poisson/Gaussian tails** (κ_j at the Poisson scale): I(t) ≈ t²/2, so
+   t* ≈ √(2 log N_z / λ) and
+
+       N̄ ≈ λ + √( 2 λ log N_z ) = typical + √(4 typical log p).                   (L3)
+
+   Self-averaging N̄/λ → 1 ⟺ **λ ≫ log p** (the dense regime, §5k). (L3) matched the
+   data: p=241, λ=46.6 → 91.6 vs measured 91.
+ • **Heavier tails** (κ_j blow up): I smaller, t* larger, N̄ ≫ λ — self-averaging fails.
+
+**C1 as a uniform tail bound.** Therefore
+
+    C1  ⟺  K_p(θ) ≤ K_Poisson(θ)  (up to the saddle θ* for N_z points), UNIFORMLY in p,
+          except on the exceptional set.                                           (L4)
+
+Equivalently: the connected moments κ_j = tr H¹_c(𝓕^{⊗j}) stay ≤ Poisson-scale for j up
+to ∼ log N_z ∼ log p, uniformly — which is EXACTLY Lemma X (§5e-6 / PF4), now recognized
+as a sub-Poisson tail bound on the fibre field. The moment depth log p and the max over
+p² points are the SAME log p.
+
+**Symplectic sign ⇒ sub-Poisson ⇒ favorable.** κ_4 = −1 < 0 (§3, the symplectic "−1")
+makes the tail LIGHTER than Poisson (negative 4th cumulant ⇒ thinner tail), so N̄ ≤ (L3)
+— exactly the "N̄ at/below the Poisson-max prediction" seen in §5k. The symplectic
+repulsion is sub-Poisson clumping of the fibre field. Exceptional primes = where a κ_j
+flips super-Poisson (§5e-8 / §5k) = heavier tail = N̄ exceeds typical.
+
+**Capacity.** If C1 holds, N̄ = λ(1 + o(1)) = C(n,m)/p²·(1+o(1)) = the ANNEALED list
+size. Worst-case list = typical list ⇒ **list-decoding at CAPACITY on these domains**
+(no polynomial loss), except on the classified exceptional set. This is the payoff
+statement the whole program targets.
+
+**Net (L1–L4).** The quenched N̄, the moment reduction (tr H¹_c), and the exceptional
+set are ONE object seen three ways: N̄ is the max of a fibre field; its tail is the
+cumulant generating function assembled from the connected moments tr H¹_c; C1 is the
+uniform sub-Poisson bound on that tail (= Lemma X); the symplectic κ_4<0 makes it
+sub-Poisson (favorable); and the payoff is capacity. Brute force (§5k) can't reach the
+dense asymptotic corner — the sheaf-theoretic sub-Poisson bound (L4) is the only route.
+C1 [OPEN]; the target is now a single uniform sub-Poisson tail bound on the fibre field.
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
