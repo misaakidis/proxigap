@@ -1,4 +1,4 @@
-# Session context 2026-07-24 — information crystals, machines, periodicity
+#  isSession context 2026-07-24 — information crystals, machines, periodicity
 
 *Dialogue capture (user + agent). Settled framing from this conversation; no new
 theorems. Supersedes nothing in the math ledger; refines naming/scope talk for
@@ -19,13 +19,14 @@ pipelining → brainstorm. The user asked finally: write down the context.
 ## 1. Settled definitions
 
 ### Information crystal (layered — user agreed)
+
 - **Paper core:** a code whose redundancy is organized by a lattice domain
-  (`paper_terminology_policy.md`). Smooth-domain RS on `μ_n` = theorem object.
+(`paper_terminology_policy.md`). Smooth-domain RS on `μ_n` = theorem object.
 - **Algebraic family:** cyclotomic lattices `ℤ[ζ_n]`, Kyber-style rings, incomplete
-  NTT (`f=2`) — exact siblings, same parent.
+NTT (`f=2`) — exact siblings, same parent.
 - **Shadows:** arithmetic `μ_n` (reduce mod `p`) + geometric quasicrystal
-  (cut-and-project) — shared parentage, not identity
-  (`physical_crystal_of_the_domain.md`, `names_and_the_quasicrystal_sibling.md`).
+(cut-and-project) — shared parentage, not identity
+(`physical_crystal_of_the_domain.md`, `names_and_the_quasicrystal_sibling.md`).
 - **Machine record:** AIR temporal lattice `⟨g⟩ ⊂ μ_n` (not a physics "time crystal").
 - **Crystalware:** physical crystals used *for* information — organ grid, different sense.
 
@@ -33,22 +34,26 @@ Do **not** flatten Kashiwara crystals, DTCs, DNA tiles, or optical programmed
 crystals into the same definition.
 
 ### Quasicrystal
-Applicable as **sibling / geometric host of the symmetry for `n ≥ 8`**, not as a
+
+Applicable as **sibling / geometric host of the symmetry for `n ≥ 8*`*, not as a
 rename of `μ_n`. Formal: sibling at a different place of `ℤ[ζ_n]`.
 
 ### Periodicity table
+
 **Formal name:** splitting chart of the 2-power cyclotomic tower.
 **Alias:** periodic table of information crystals (once, with three-senses guard).
 
-| piece | meaning |
-|---|---|
-| row | `k` (`n = 2^k`) |
-| column / element | residue class of `p` mod `2^k` |
-| isotope | a prime in the class |
+
+| piece               | meaning                          |
+| ------------------- | -------------------------------- |
+| row                 | `k` (`n = 2^k`)                  |
+| column / element    | residue class of `p` mod `2^k`   |
+| isotope             | a prime in the class             |
 | fingerprint `(ε,t)` | trajectory of `f = ord_{2^k}(p)` |
-| chemistry | `f`, G-class, dihedral twist |
-| mass | `log p` (melting margins) |
-| noble columns | `p≡1` (NTT) and `p≡−1` (circle) |
+| chemistry           | `f`, G-class, dihedral twist     |
+| mass                | `log p` (melting margins)        |
+| noble columns       | `p≡1` (NTT) and `p≡−1` (circle)  |
+
 
 Crystalware organ grid is **not** a second periodic table.
 
@@ -62,17 +67,17 @@ Three senses of "periodic": (i) object is cyclic; (ii) law recurs in `p` with pe
 - zkVM = Turing/von Neumann machine on state **plus** holographic certificate of the run.
 - "Holographic" names the examiner (record + certify), not the ALU.
 - Better banner for the whole machine: **crystallic machines** (or compute–certify);
-  keep "holographic" for proofs / examiner / BFLS lineage.
+keep "holographic" for proofs / examiner / BFLS lineage.
 - Universality inherited; each proof = bounded halted run; unbounded → recursion/IVC
-  (`log₂ k` doubt; recursive FS open).
+(`log₂ k` doubt; recursive FS open).
 - Computation **can** be native in `μ_n` (NTT, fold, structured `F_p`); general Turing
-  compute usually runs elsewhere and is **arithmetized onto** the domain.
+compute usually runs elsewhere and is **arithmetized onto** the domain.
 - Optical run = analog linear compute (programmed crystal: mask/SLM/MZI/LiNbO₃);
-  certify stays digital. Phase problem = analog cannot certify.
+certify stays digital. Phase problem = analog cannot certify.
 - AIR = programmed **arithmetic** temporal lattice (unit cell = transitions); not an
-  optical programmed crystal. Physical object today = `T×w` table of `F_p` in memory.
+optical programmed crystal. Physical object today = `T×w` table of `F_p` in memory.
 - DNA tiles: can execute/grow a trace (thermodynamic); cannot project `μ_n`; not
-  adversary-sound. DTC: store / clock-divider, not execute or project.
+adversary-sound. DTC: store / clock-divider, not execute or project.
 
 ---
 
@@ -83,7 +88,7 @@ Three senses of "periodic": (i) object is cyclic; (ii) law recurs in `p` with pe
 - Restate C1 **per column** (suggestion).
 - Exceptionals = in-column anomalies (placed, not explained).
 - Isotopes share wormhole **organ** (connected saddle `pQ_NP`); not the same
-  **budget** (mass + remnants). C1 = wormhole turns the curve over except remnants.
+**budget** (mass + remnants). C1 = wormhole turns the curve over except remnants.
 
 ---
 
@@ -94,7 +99,7 @@ Three senses of "periodic": (i) object is cyclic; (ii) law recurs in `p` with pe
 - **Other noble column:** twisted sibling (`f=2` circle); own exceptional family.
 - **ECFFT:** extended G4 only; sequel.
 - Different species → different math kits (vanishing sums / conjugation twist /
-  isogenies / additive towers / Kyber rings).
+isogenies / additive towers / Kyber rings).
 
 ---
 
@@ -104,6 +109,7 @@ Three senses of "periodic": (i) object is cyclic; (ii) law recurs in `p` with pe
 sketches (Diamantane); compute–certify hybrid; field hygiene via the chart.
 
 **Pipelines that work:**
+
 1. Nest: `⟨g⟩ ⊂ μ_n` + fold tower (same chemistry).
 2. Hybrid organs: optical compute → quantize → Crystalline.
 3. Recursion/networks: size↓, doubt↑ logarithmically; cheapest in-column.
@@ -115,7 +121,7 @@ sketches (Diamantane); compute–certify hybrid; field hygiene via the chart.
 
 - **I — Information crystals:** grow → classify (chart) → melt → disorder (C1).
 - **II — The machine:** crystal computes → holograms → BFLS/zkVM lineage → Turing
-  (inherited) → nature (noble columns). von Neumann anatomy → Crystalware.
+(inherited) → nature (noble columns). von Neumann anatomy → Crystalware.
 - **III — Crystalware:** organ catalog + two-crystal hybrid; periodicity = chart.
 
 Title lean from conversation: Part I = Information Crystals; machine = crystallic
@@ -157,11 +163,11 @@ Park: all-optical exact certify; DTC as ALU; flat rename covering all "crystals.
 ## 10. Open user calls (from this thread)
 
 - ~~Title banner~~ **LOCKED this thread: "Information Crystals and Holographic Machines."**
-  Part I = Information Crystals (lattices with information properties; type specimen =
-  code crystals). Part II = Holographic Machines (examiner/proof organs; Turing
-  inherited; compute–certify hybrid). Honesty: holographic names the *novelty*
-  (record + certify), not the ALU; universality inherited; not a new device class.
-  Prior Part II-only ratification of "Holographic Machines" (2026-07-23) subsumed.
+Part I = Information Crystals (lattices with information properties; type specimen =
+code crystals). Part II = Holographic Machines (examiner/proof organs; Turing
+inherited; compute–certify hybrid). Honesty: holographic names the *novelty*
+(record + certify), not the ALU; universality inherited; not a new device class.
+Prior Part II-only ratification of "Holographic Machines" (2026-07-23) subsumed.
 - C1-per-column restatement: suggestion only.
 - Whether to draft any brainstorm item.
 
@@ -173,10 +179,10 @@ User floated real-cyclotomic `Cl^+` / `h_n^+` / Stickelberger / ± class numbers
 Four explorers → unanimous **no flagship transfer**:
 
 - Stickelberger annihilators: DEAD for excess/G1/exceptionals; LIVE only as
-  Gauss–Jacobi valuation bookkeeping + Weber/circular-unit hygiene.
+Gauss–Jacobi valuation bookkeeping + Weber/circular-unit hygiene.
 - `h^+` vs exceptionals: NO-BRIDGE (ideals ≠ resultant hosts; `h^+(2^k)=1` in range).
 - Plus/minus vs f-spine: EXACT shared Gal atom (−1=conjugation); PUN/NO-BRIDGE
-  if `h^-` identified with `f=2` or ACNF with melting — do not cite in Part I.
+if `h^-` identified with `f=2` or ACNF with melting — do not cite in Part I.
 - Iwasawa → C1: KILL (quantifier mismatch: tower layers vs prime isotopes).
 
 Optional Appendix-B: one fence paragraph on conjugation’s two roles.
@@ -190,13 +196,14 @@ clustering (Dirichlet / cyclotomic splitting / FFT-friendly 2-adicity already ex
 and under-sells the chemistry atlas.
 
 **Lock:**
+
 - Formal name: **splitting chart of the 2-power cyclotomic tower**.
 - Alias (once, pedagogical): periodic table of information crystals — with
-  three-senses guard + prior-art sentence on 2-adicity.
+three-senses guard + prior-art sentence on 2-adicity.
 - Punchline: *not a new clustering of primes; the atlas that turns classical
-  Frobenius classes into information-crystal chemistry.*
+Frobenius classes into information-crystal chemistry.*
 - Ours: `(ε,t)` fingerprint; chemistry vs mass; noble trichotomy; exceptional
-  placement; isotope reading (`p=17` ∼ BabyBear).
+placement; isotope reading (`p=17` ∼ BabyBear).
 - Not ours: the columns themselves; class-group explanations (§11).
 - Storyline: Movement I front-matter figure, not a contribution claim.
 
@@ -211,12 +218,14 @@ Do not flatten code crystals to “classical Fourier on a circle only.” They c
 real dimension and quantum structure:
 
 **Dimensions (arithmetic / coding):**
+
 - parent rank `φ(n)` of `ℤ[ζ_n]` (geometric shadow dimension related);
 - domain size `n`, rate `ρ`, window `w`, blowup `[μ_n : ⟨g⟩]`;
 - residue degree `f = ord_n(p)` (spine) — crystal lives in `F_{p^f}`;
 - list radius / melting as a dimension in parameter space.
 
 **Quantum properties (shared object, fenced regime):**
+
 - RS/MDS → AME / perfect tensors → HaPPY feedstock [VERIFIED bridge];
 - quantum Singleton = MDS distance = **within** unique decoding / erasure;
 - our theorems = **past** Johnson (ghosts / `Λ_max`) — complementary half;
@@ -239,15 +248,16 @@ holographic machine. Agent intuitions, not new theorems. Commit-as-you-go.*
 ### 14.1 Ontology that settled
 
 - **Broad:** information crystal = lattice + information properties (order doing
-  information work). Barriers: not metaphor-for-tidy-data; not every mineral.
+information work). Barriers: not metaphor-for-tidy-data; not every mineral.
 - **Narrow type specimen:** code crystal = evaluation code on an arithmetic lattice.
 - **Two kingdoms:** atom crystals (order matter) | information crystals (order
-  information). Same parent `ℤ[ζ_n]` can cast both shadows.
+information). Same parent `ℤ[ζ_n]` can cast both shadows.
 - **Title locked:** *Information Crystals and Holographic Machines* — crystals =
-  medium; holographic = examiner novelty (honesty: not the ALU).
+medium; holographic = examiner novelty (honesty: not the ALU).
+- **Definition vs build (user-ratified 2026-07-24):** see §15.
 - **Table:** splitting chart primary; periodic-table alias; table-per-lattice-family
-  yes, one mega-table no. Chart shows transform chemistry + `f` + mass — not
-  Landauer, Nye, AME, or melting numbers.
+yes, one mega-table no. Chart shows transform chemistry + `f` + mass — not
+Landauer, Nye, AME, or melting numbers.
 
 ### 14.2 Crystal ALU — intuition
 
@@ -274,25 +284,27 @@ is certifiable = the holographic machine as apparatus.
 **Agent intuition — how to honor it without breaking physics:**
 
 1. Homogeneous single medium blocked by (a) acentric writable vs centric certify
-   licensing, (b) analog vs exact `F_p`.
+  licensing, (b) analog vs exact `F_p`.
 2. **Blending = heterostructure by organ** (materials-science native): photonic
-   compute crystal → detect/quantize → Si crystal ALU → Crystalline certify.
+  compute crystal → detect/quantize → Si crystal ALU → Crystalline certify.
    That stack *is* the holographic machine in buildable form.
 3. “Combining crystals” should mean **organ-indexed laminate / hybrid**, not a
-   solid solution that erases the exact/analog wall.
+  solid solution that erases the exact/analog wall.
 4. Title still honest: information crystals supply the certifiable record;
-   holographic machine is the blended apparatus that writes and checks holograms.
+  holographic machine is the blended apparatus that writes and checks holograms.
 
 ### 14.5 What feels load-bearing vs decorative
 
-| load-bearing | decorative / sequel |
-|---|---|
-| code-crystal melting theorems | Mendeleev scorecard length |
-| splitting-chart chemistry atlas | class-group folklore |
-| compute–certify hybrid as architecture | single-material dream |
-| silicon as today’s crystal ALU | all-optical exact NTT |
-| quasicrystal as sibling demo | atoms as soundness oracle |
-| AME within / ghosts beyond | RT = list size |
+
+| load-bearing                           | decorative / sequel        |
+| -------------------------------------- | -------------------------- |
+| code-crystal melting theorems          | Mendeleev scorecard length |
+| splitting-chart chemistry atlas        | class-group folklore       |
+| compute–certify hybrid as architecture | single-material dream      |
+| silicon as today’s crystal ALU         | all-optical exact NTT      |
+| quasicrystal as sibling demo           | atoms as soundness oracle  |
+| AME within / ghosts beyond             | RT = list size             |
+
 
 ### 14.6 Open intuitions (not ratified)
 
@@ -305,7 +317,19 @@ is certifiable = the holographic machine as apparatus.
 ### 14.7 One-breath agent stance
 
 The paper’s fundament is **sampleable soundness of lattice-organized codes until
-they melt**. Everything physical is either a **sibling shadow**, an **organ in a
-heterostructure**, or a **demo**. The holographic machine the user wants is best
-read as **Crystalware: crystals blended by organ so that computation proposes and
-the code crystal disposes** — not as one rock that is both light and Fiat–Shamir.
+they melt**. The holographic machine is the **architecture** (compute + holographic
+certify). Crystalware is **how you build and demo it** — not the definition itself.
+
+---
+
+## 15. Holographic Machine vs Crystalware (user-ratified)
+
+*2026-07-24. User: agree on the definition; Crystalware = implementation, especially
+recent directions on constructing an experiment.*
+
+| Layer | Name | Job |
+|-------|------|-----|
+| **Definition** | **Holographic Machine** | Compute organ + holographic certify organ. Holography names the examiner (few probes ⇒ whole), not the ALU. Includes silicon zkVM as the already-deployed instance; optical propose is optional. |
+| **Implementation** | **Crystalware** | How that machine is realized: organ-indexed materials / heterostructure / silicon NTT / photorefractive propose / code-crystal dispose. **Recent direction:** construct an experiment (smallest machine, sibling quasicrystal bench, shine-through demos) — sequel/build chapter, not the definition of the machine. |
+
+**Fence:** do not redefine “Holographic Machine” as optics. Do not promote Crystalware to the field’s core claim. Math of melting stays load-bearing; Crystalware stays how-to-build and how-to-show.
