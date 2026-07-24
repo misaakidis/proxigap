@@ -89,14 +89,20 @@ Leave-out ΔW by principal degree `k` in `binom(m,k) P^k R^{m-k}/m!`:
 
 Soft heat lives in **P²R⁵** and **P³R⁴** (phase-aligned with π₁^m). On cool `(22,67)`, the same low-k mixers are **destructive**.
 
+Fourier of Soft `T₂=P²R⁵`: mild DC spike (~1.5% energy) — **not** Soft-unique
+(liquid DC even larger). Soft vs cool separator is full `W(T₂)`, not DC alone.
+
 ## Next (ordered)
 
-1. Bound the `k=2,3` cross correlators of `(P,R)` that produce Soft ΔPR.
-2. Bound `|ΔPR|≤2` off Soft (or Soft-unique by arithmetic of `(24,73)`).
-3. Keep `W≤2.2 ⇒ κ₄≤3` lift for the cool chamber (0 holes mid-band).
+1. Bound `W(P² R^{m−2})≤1.5` for idx-3 dens≥6 off Soft — Weil / Deligne on
+   the 4-linear form of twisted two-term sums `(G₀,G₁,G₂)`, or Soft-unique
+   arithmetic of `(n,p)=(24,73)`.
+2. Keep `W≤2.2 ⇒ κ₄≤3` lift for the cool chamber (0 holes mid-band).
+3. Avoid further Soft microscopy (DC, circ gadgets) unless a bound needs it.
 
 ## Files
 
 - `experiments/c1_index3_polarize.py`
+- `experiments/c1_soft_P2R_driver.py`
 - `experiments/c1_subgroup_projector.py` (fixed `/index` scaling)
 - `notes/c1_subgroup_projector.md`
