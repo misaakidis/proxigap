@@ -170,9 +170,9 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 Spike/`z≤4.5` is tautological on most of the band; D* does not separate;
 var_frac↔Exc is also tautological (`c1_rethink_concentration.md`).
 
-**P0 now:** prove **`E₄ ≤ 3 S₂²`** (dual form of HC₂) for `F<0.9` dens≥6
-off `(24,7,73)` — SOFT = uncancelled pure-M 4-fold (`c1_hc2_dual.md`).
-Newton/Gauss on dual orbits to get M-cancellation.
+**P0 now:** prove **(MC)** M-band Wick bound `E₄ᴹ ≤ 3 S₂(M)²` mid-band
+`F<0.9` off `(24,7,73)` — 4-wise phase cancellation, *not* IPR/align
+(`c1_m_cancellation.md` refutes those). Then lift to total `E₄≤3 S₂²`.
 
 ---
 
