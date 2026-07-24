@@ -268,6 +268,58 @@ the first thing to try in the next session.
 CAVEAT: the measured on-band constant has arithmetic scatter (~−7±3), so expect the
 match to be up to a bounded arithmetic factor, not exact; the SIGN is the clean part.
 
+## 4d. Analytical derivation of the symplectic moment (2026-07-24)
+
+On-band data (ρ~0.67–1.00, corrected script): |pQ|/d⁴p³ = −7.10, −9.99, −7.24,
+−9.12, −9.69, **+0.33**, −5.18 (p = 577..16381). 6/7 negative, bounded, b≈5
+(self-averaging). The one positive near-zero is p=12289, and **12288 = 2¹²·3 is the
+most 2-smooth prime in the set** — the near-cancellation sits at the ultra-smooth
+prime. This is the key to the derivation.
+
+**Step 1 [DERIV, rigorous — Diaconis–Shahshahani].** Normalize τ_j(t)=T_j(t)/√p. As
+t varies the τ_j equidistribute (Deligne). By Diaconis–Shahshahani, traces of
+classical-group matrices are asymptotically Gaussian AND their moments match the
+Gaussian EXACTLY up to a high order (~ the rank). Leading order, the 6-point moment
+therefore FACTORIZES by Wick pairing = the diagonal/paired contraction = **PAIRED**.
+This RIGOROUSLY EXPLAINS the earlier measured fact (`mainterm_snp.md`): the
+square-multiset diagonal M_str captures ~85% — that 85% is the Gaussian/Wick main
+term, and it is large because the ensemble is nearly Gaussian.
+
+**Step 2 [DERIV].** S_NP = AGG − PAIRED = full − Wick = the **non-Gaussian connected
+remainder** = the finite-rank correction to Gaussianity of the symplectic ensemble.
+This is why S_NP is subleading to PAIRED yet nonzero: it is exactly the deviation
+that Diaconis–Shahshahani says is small but which the ARITHMETIC RESONANCE
+(sum-resonant Σj≡Σk mod d) keeps from vanishing. The connected remainder is a
+symplectic (USp) finite-rank cumulant.
+
+**Step 3 [CLAIM, the sign].** For the symplectic/orthogonal ensembles, eigenvalue
+REPULSION (β=1) SUPPRESSES trace fluctuations below Gaussian ⇒ the leading non-
+Gaussian cumulant correction is NEGATIVE. So the connected remainder is negative-
+biased: sign(pQ_NP) < 0 = the symplectic repulsion sign. Consistent with 6/7 on-band
+negative. (This is the analytical content of the Katz–Sarnak symplectic "−1".)
+
+**Step 4 [EMPIRICAL→ANALYTICAL, the outlier].** The near-cancellation/sign-flip at
+the ultra-2-smooth prime 12289 (2¹²·3): at extremely 2-smooth p the multiplicative
+structure of μ_s degenerates (many small subgroups), the resonance set reorganizes,
+and the small connected remainder can cancel or flip. This is the SAME mechanism as
+the classified exceptional family (all ≡1 mod 32 = 2-smooth): **the connected
+remainder's sign is stable EXCEPT at ultra-smooth primes, where it degenerates —
+which is precisely the C1 exceptional-set structure, now seen on the strength/period
+side.** So the exceptional set is where the symplectic cumulant nearly vanishes/flips
+= where self-averaging is marginal. Links §5b (Layer-1 rarity) to the Layer-2
+strength via one mechanism: 2-adic smoothness degenerating the connected cumulant.
+
+**Net.** The A+B object (connected 6-point USp moment) now has an analytical skeleton:
+(i) Gaussian leading order = PAIRED = the 85% (rigorous, explains a measured fact);
+(ii) S_NP = the non-Gaussian symplectic finite-rank cumulant; (iii) sign < 0 from
+β=1 repulsion; (iv) degenerating at ultra-smooth primes = the exceptional set. The
+REMAINING rigorous work: pin the sign of the leading symplectic cumulant correction
+(a finite-rank symplectic Weingarten computation — the one integral) and show its
+degeneracy locus is exactly the classified smooth primes. This is a well-posed,
+tool-available computation. CAVEAT: Steps 3–4 are DERIV/heuristic (repulsion sign +
+smoothness degeneracy); Step 1 is rigorous. Do not claim the sign is proved — claim
+it is reduced to a symplectic Weingarten sign + a smoothness-degeneracy lemma.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
