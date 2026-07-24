@@ -137,8 +137,8 @@ G, with spike cells as the deficit locus.
 | vf↔Exc identity | **tautology** (banked) |
 | pois_F clarifies FALSE vs spike | **[EMP]** |
 | `F<0.9⇒N̄≤pois` except `(24,7,73)` | **[EMP]** keep as theorem shape |
-| hypercontractive deficit marks soft Exc | **[EMP]** |
-| orbit-height Bernstein / hypercontractive lemma | **[OPEN] P0** |
-| M-spike bound at `(24,7,73)` | **[OPEN]** escape clause |
+| hypercontractive deficit marks soft Exc | **[EMP]** — refined in `c1_hypercontractive.md` (`C_*`) |
+| (HC½) `C_*≤3/2` ⇒ max OK for F<0.9 | **[EMP]** cut; proof **[OPEN] P0** |
+| M-spike bound at `(24,7,73)` | **[OPEN]** escape (`C_*=1.54`) |
 
 C1 [OPEN].

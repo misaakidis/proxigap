@@ -170,9 +170,9 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 Spike/`z≤4.5` is tautological on most of the band; D* does not separate;
 var_frac↔Exc is also tautological (`c1_rethink_concentration.md`).
 
-**P0 now:** orbit-height **Bernstein / hypercontractive** lemma with
-variance proxy Fλ (or λ when F<0.9) ⇒ `N̄≤pois`; classify spike escape
-`(24,7,73)`. See `c1_rethink_concentration.md`, `c1_certificate_shape.md`.
+**P0 now:** prove **(HC½)** `‖G−λ‖_{2k} ≤ (3/2)√k ‖G−λ‖_2` for `F<0.9`
+off `(24,7,73)` — empirically `C_*≤1.5⇒N̄≤pois` with 0 exceptions
+(`c1_hypercontractive.md`). Spike escape = hypercontractive deficit.
 
 ---
 
