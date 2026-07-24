@@ -122,9 +122,9 @@ relative-norm tower still bottoms at Kambiré's resultant (circular for a
 1. ~~Replace Aut-labels by fixed char-0 `α`~~ → done, §6.
 2. ~~Classify hot primes~~ → done, §6.
 3. ~~Law of `odd_part(N(α))`~~ → done, §7.
-4. Parallel fork: menu §2 amplifier for `max|P|` (pointwise path A).
-5. Still open: prove rarity / window-avoidance of carrying-ready types
-   (Conj:SA from odd-part tail bounds); calibrate `Exc = c·n·|Orb|`.
+4. Parallel fork: menu §2 amplifier — started (`c1_amplifier_maxP.md`);
+   μ_n dead, `F_p^*` live.
+5. Still open: prove fold sieve / window-odd count (§8.2); IS weights for log-removal.
 
 ---
 
@@ -245,8 +245,64 @@ stable under random sampling.
 4. **Proof target:** bound `P(odd_part(N(α))∈[n²,4n²] and fold OK)` by
    `O(1/n)` or better (archimedean size of `N` vs Chebotarev); Conj:SA
    follows if orbit masses are `O(n²)` on that event.
-5. **Caveat:** `Exc/(n·orb_sum)` is not yet calibrated (n=16: `9/64`, `36/128`);
-   hit detection is exact, magnitude needs the orbit lemma bookkeeping.
+5. **Caveat:** `Exc/(n·K_class)` calibrates to `{9/8, 9/4}` on hot primes
+   (§8); hit detection is exact, magnitude is a constant multiple of `K_class`.
 
-Status: **odd-part law banked; window-avoidance is the empirical SA engine;
-tail bound [OPEN].**
+---
+
+## 8. Calibration + proof-attack shape
+
+### 8.1 `Exc` vs `K_class` [EMP]
+
+All tested hot fibres have size 2. With `K = #carrying classes = #Aut-reps`:
+
+| `n` | `p` | kind(s) | `Exc/n` | `K` | `Exc/(n K)` |
+|---|---|---|---|---|---|
+| 16 | 257 | auto2 | 9 | 8 | **9/8** |
+| 16 | 337 | fold_char0 | 36 | 16 | **9/4** |
+| 32 | 1217 | both+fold_char0 | 144 | 64 | **9/4** |
+| 32 | 2017 | fold_char0 | 36 | 32 | **9/8** |
+
+So `Exc = c·n·K` with `c∈{9/8,9/4}` (not always the free-orbit `c=1` of the
+raw orbit lemma’s labelling — bookkeeping mismatch between class count and
+`K_orb`, constant-bounded). For Conj:SA, `Exc≪n³` ⇔ `K≪n²` on every window
+`p`.
+
+### 8.2 Proof target (non-circular direction)
+
+**Want:** `#{α Aut-rep : fold OK and odd_part(N(α))∈[n²,4n²]} ≪ n`
+(emp ≈ `0.00055·#reps`, and `#reps≍n^6`, so ≪`n` is plausible).
+
+Then hot primes ≤ that count (monoprime), each with `K≪n` (emp `K≤n` at
+n=16, `K≤2n` at n=32), hence `Exc≪n·n·n = n³`.
+
+**Usmmas to prove:**
+
+1. **Archimedean.** For 6-sparse `f_D`, `|N(f_D)| ≤ H^{φ(n)/2}` with
+   `H=O(1)` ⇒ `log|N| ≪ n`. Limits how large `odd_part` can be, not whether
+   it lands in `[n²,4n²]`.
+2. **Fold sieve.** `P(fold OK | odd monoprime ∈ window) ≪ 1/n` or better —
+   the emp gap between 25% raw monoprime-in-window and 1.3% carrying-ready.
+   This is the load-bearing step; likely a second independent Norm condition
+   (`p|N(β)` for `both`) of density `1/p≍1/n²`.
+3. **One type per odd.** Emp: ≤2 Norm types per hot `p`. Needs: the fibre
+   of `Res(Φ_n,·)` at value `±2^a p` is Aut-small.
+
+**Circularity guard.** Counting `#{p:p|N(α)}` for fixed `α` is easy
+(Chebotarev); counting `#{α:p|N(α)}` for fixed `p` **is** the excess. The
+route above avoids that by bounding the **char-0 set** of `α` whose
+`odd_part` falls in the window (archimedean + fold), then pushing forward
+to primes — dual to the Kambiré resultant direction, but restricted to the
+fold-OK thin set.
+
+### 8.3 Status
+
+| item | tag |
+|---|---|
+| `Exc/(nK)∈{9/8,9/4}` | [EMP] |
+| fold sieve as SA engine | [EMP] §7; proof [OPEN] |
+| window-odd char-0 count `≪n` | [OPEN] proof target |
+| menu §2 `F_p^*` amplifier | [EMP] live — `c1_amplifier_maxP.md` |
+
+Status: **§1 empirically closed; proof = fold sieve + window-odd count;
+§2 corrected symmetry (`F_p^*` not `μ_n`).**

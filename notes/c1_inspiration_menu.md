@@ -70,10 +70,15 @@ Kurlberg–Rudnick; Bourgain toral eigenfunction bounds).
   `μ_n`-dilation orbit on `(t,u)` (orbits of size `n`, on which `|P|` is
   constant). An amplified second moment over the orbit could beat the
   Weil-completion balance at `n≍√p`.
-- **Concrete:** try a short amplifier `Σ_λ c_λ P(λt, λ²u)` and compute the
-  amplified moment via DP / FFT census machinery; even a `n^{1/4}` saving beats
-  the current stalemate.
-- **Attacks:** path (A) pointwise EV (best-looking conditional).
+- **Concrete:** try a short amplifier `Σ_λ c_λ P(λt, λ²u)` for `λ∈F_p^*`
+  (not merely `μ_n` — that action leaves `P` invariant) and compute the
+  amplified moment via DP / FFT; even a `n^{1/4}` saving beats the current
+  stalemate.
+- **Progress (2026-07-24):** `notes/c1_amplifier_maxP.md` +
+  `experiments/c1_amplifier_probe.py`. **μ_n-dilation is vacuous**
+  (`P(ζt,ζ²u)=P`). **`F_p^*`-dilation works:** L2 ratio `=1`, peak cancels.
+  Flat amp recovers at best the `√(n log n)` EV scale; log-removal needs
+  IS weights / dual (§3).
 
 ### 3. Landsberg–Schaar / approximate functional equation — critical-line reading
 
