@@ -81,7 +81,8 @@ analytic control of `W(m)` or of the lifts back to max.
 4. **Ladder:** `W(m)≤2.2` off Soft (index≥4 / cool idx-2,3).
 5. **HC₂ → max:** `C_*` / pois.
 
-P0: column SA / EV evidence + Soft Exc uniqueness for max≤pois
-(`c1_rethink_self_averaging.md`). Soft Wick L2–L5 demoted. Only then
-HC₂→max if fourth-moment control is the bulk proof.
+P0: Part I Conj:SA (`Exc≤C n³` / spectral / Var_p[Exc]) —
+`c1_rethink_self_averaging.md`. dens≥6 Soft Exc is a cousin certificate.
+Soft Wick L2–L5 demoted.
+
 

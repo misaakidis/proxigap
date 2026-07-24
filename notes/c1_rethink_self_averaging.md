@@ -1,86 +1,138 @@
 # Rethink — Soft ladder vs arithmetic self-averaging (C1)
 
-*2026-07-24. Corrects Soft/Wick P0 relative to proximity-gaps goal.*
+*2026-07-24. Corrects Soft/Wick P0 relative to proximity-gaps goal.
+Aligned with **tex Part I** (`tex/sections/10`–`13`) and Hamiltonian notes.*
 
 ---
 
-## 1. What C1 is
+## 1. What C1 is (Part I, authoritative)
 
-**Arithmetic self-averaging:** for fixed disorder (prime / generator),
-quenched `Λ_max = max_z G(z)` tracks the annealed scale, up to a sparse
-classified Exc family — the gate for proximity / list past Johnson
-(`THE_RESIDUE.md`, `glass_reading_of_self_averaging.md`).
-
-The dens≥6 Soft certificate is a **finite mid-band instance** of that shape:
+**Arithmetic self-averaging** ([`tex/sections/13-self-averaging-conjecture.tex`](../tex/sections/13-self-averaging-conjecture.tex), Conj.~SA):
 
 ```text
-N̄ ≤ poisMax  except Soft=(24,7,73)   under F<0.9
+Exc(2^v; p) ≤ C · 8^v
+  for p ≡ 1 (mod 2^v),  p ≍ 4^v
+⟺  Rk3(μ_n) ≤ C' n³   at critical density n ≍ √p.
 ```
 
-It is **not** THE_RESIDUE `(R)` at critical `n∼√p`, and it does **not**
-remove the annealed→quenched `log n` / `log p` union factor
-(`self_averaging_gate_after_two_tracks.md`).
+Formulas ([`10-system-and-decomposition.tex`](../tex/sections/10-system-and-decomposition.tex)):
+
+```text
+P(t,u) = Σ_{a∈μ_n} e^{2πi (ta+ua²)/p}          (= π₁ of Soft notes)
+Rk3(μ_n) = (1/p²) Σ_{t,u} |P(t,u)|⁶
+         = #{(a,b)∈μ_n³×μ_n³ : Σa=Σb, Σa²=Σb²}
+Dk3(n) = 6n³ − 9n² + 4n                         (diagonal, exact)
+Exc(n;p) = Rk3 − Dk3                            (non-diagonal; char-0 vanishes)
+```
+
+Annealed ([`12-annealed-theorems.tex`](../tex/sections/12-annealed-theorems.tex)):
+`Ē_v = avg_p Exc ≍ n² = N₃` (random prediction); Conj asks only the weaker
+quenched `Exc ≤ C n³`.
+
+**Spectral formulation** (related, not equivalent): twisted sums
+`T_j(t) = Σ_{a∈μ_n} χ^j(a) e(a+ta²)`; near-diagonal second moment of
+correlations `⟨C_J, C_{J'}⟩` over admissible multi-indices.
+
+**Boundary** ([`11-boundary.tex`](../tex/sections/11-boundary.tex)): pointwise route
+`Rk3 ≤ (max|P|)² · Rk2` needs `max|P| ≪ √n`; emp off-axis
+`max|P| ≈ √(n log n)` ⇒ `Rk3 ≪ n³ log n` (one-log loss). Second+fourth+max
+alone cannot prove Conj (extremal barrier).
+
+**Hamiltonian** ([`notes/our_hamiltonian.md`](our_hamiltonian.md)):
+`H(δ)=Σ_{j≤w}|S_j(δ)|²`; collisions = ground states; `Λ_max` = ground-state
+degeneracy. C1 = that degeneracy self-averages over prime disorder.
+
+**List link** ([`20-list-and-fiber.tex`](../tex/sections/20-list-and-fiber.tex)):
+`Σ_z (#fibre_3(z))² = Rk3/36 + O(n²)` — so `Rk3 ≪ n³` controls the
+**second moment** of `m=3` fibres, not `max_z` at general `m`.
+
+---
+
+## 2. dens≥6 Soft certificate — cousin, not Conj:SA
+
+```text
+N̄ ≤ poisMax  except Soft=(24,7,73)   under F<0.9, dens≥6
+```
+
+| | Part I Conj:SA | Soft dens≥6 max |
+|---|---|---|
+| Object | `Exc(n;p)` / `Rk3` | `N̄ = max_z G_m(z)` |
+| Density | `n ≍ √p` (critical) | dens≥6 mid-band |
+| Statistic | 6th moment of `P=π₁` | max fibre height |
+| Soft Wick `W(π₁^m)` | same `P`, wrong use | Exc anatomy only |
+
+Soft/Wick accidentally touched Part I’s spectral field `P=π₁`, but for
+fibre-max kurtosis — **not** `Exc` / `Rk3`. It does **not** close Conj:SA
+or remove the one-log residual of the pointwise route.
 
 ```text
 Proximity / list past Johnson
-  → C1 self-averaging (quenched tracks annealed)
-       → THE_RESIDUE (R) at n∼√p          [OPEN, prize-facing]
-       → dens≥6 max≤pois + Exc           [emp almost closed]
-            → Soft Wick / π₁ / c111d     [Exc anatomy only]
+  → C1 = Conj:SA  Exc≤C n³ / Rk3≤C'n³     [OPEN — Part I]
+       → Var_p[Exc] / spectral near-diag   [Part I remarks]
+       → dens≥6 max≤pois + Soft Exc        [emp cousin; secondary]
+            → Soft Wick / c111d            [cut — diminishing returns]
 ```
 
 ---
 
-## 2. Soft/Wick: help vs drift
+## 3. Soft/Wick: help vs drift
 
-| Work | Helps C1? | Why |
+| Work | Helps Conj:SA? | Why |
 |---|---|---|
-| Soft = unique `N̄>pois` mid dens≥6 | **Yes** | Exc classification |
-| Soft = unique `κ₄>3` / `c111d>2` | weakly | why Soft fails HC₂; optional |
-| Prove `W≤2.2` via Weil / `P²R` / idx≥4 | **low leverage** | sufficient fingerprint ≠ quenched=annealed |
-| Lift `W→E₄¹→κ₄` | medium | only if HC₂→max is the bulk proof |
-| Soft π₁ / Δloo / Fourier gadgets | **drift** | past diminishing returns |
-
-**Does Soft/Wick close the gap?** No. It closes (emp) a dens≥6 max
-certificate with one Exc. The prize-facing gap remains mean→max on fibres
-for one `p`.
+| Soft = unique `N̄>pois` mid dens≥6 | weakly (cousin Exc) | mid-band max certificate only |
+| Soft = unique `κ₄>3` / `c111d>2` | no | HC₂ anatomy |
+| Prove `W≤2.2` / `P²R` / idx≥4 | **no** | wrong theorem |
+| Soft π₁ gadgets | **drift** | `P` matters as `\|P\|⁶`, not Wick of `P^m` |
 
 ---
 
-## 3. Prefer measuring (C1-native)
+## 4. Prefer measuring (C1-native = Part I)
 
-1. **Column SA ratio:** fix even `n`, dens-eligible `m`, vary `p≡1 (mod n)`;
-   plot `N̄/λ` and `N̄/pois`. Soft should be an in-column defect.
-2. **EV residual:** Soft unique for `N̄ > λ+√(2λ log N_z)`? (Note: current
-   `poisMax` *is* that EV formula — report margins / uniqueness.)
-3. **Skip:** Soft polarization, `W(P²R)`, idx≥4 Weil unless EV/HC₂→max is
-   chosen as the bulk proof.
+1. **`Exc(n;p)/n³` column** (primary): `p≡1 (mod n)`, `p∈[n²,4n²]`;
+   scripts already exist — `experiments/excess_variance.py`,
+   `excess_measure_fit.py` (`R3_excess`). Snapshot:
+   `experiments/c1_part1_sa_snapshot.py`.
+2. **`Var_p[Exc]/Ē²`** (Part I remark): Chebyshev almost-all path; status
+   UNDETERMINED (`notes/variance_of_excess.md`) — do not fake SA from
+   biased sampling.
+3. **Pointwise EV of `P`:** confirm `max_{t,u≠0}|P| / √(n log n) → O(1)`;
+   closes Conj only up to the known one-log interpolation loss.
+4. **dens≥6 `N̄/pois`:** secondary cousin certificate
+   (`c1_column_sa_ratio.py`, `c1_ev_residual.py`). Soft = in-column defect.
+
+**Skip:** Soft polarization, `W(P²R)`, idx≥4 Weil as P0.
 
 ---
 
-## 4. P0 (updated)
+## 5. P0 (updated)
 
-1. Finite Soft Exc uniqueness for `max≤pois` (keep; no new Soft gadgets).
-2. Column SA + EV evidence scripts (this rethink).
-3. Only then HC₂→max if fourth-moment control is needed for the bulk.
+1. **Part I:** control quenched `Exc` (variance route and/or sixth-moment /
+   spectral near-diag beyond the extremal barrier).
+2. dens≥6 Soft Exc uniqueness for `max≤pois` (keep as parallel emp certificate).
+3. Soft Wick L2–L5 demoted to optional Exc anatomy.
 
-Demote Soft Wick lemmas L2–L5 to **optional Exc anatomy**.
+---
 
-Scripts: `experiments/c1_column_sa_ratio.py`, `c1_ev_residual.py`.
+## 6. Measurement snapshots
 
-## 5. Measurement snapshot (ops≤2e8 mid-band)
+### dens≥6 cousin (ops≤2e8 mid-band)
 
-**Column SA** (`c1_column_sa_ratio.py`): Soft unique Exc (`N̄/pois=1.0475`).
-On `n=24`, Soft is the only cell with `N̄>pois`; liquid `(24,8,73)` is
-0.884. Other columns max `N̄/pois ≤ 0.999` (tightest cool: `(32,11,449)`).
-Soft is an **in-column defect** on the `n=24` class.
+**Column SA** (`c1_column_sa_ratio.py`): Soft unique Exc (`N̄/pois=1.0475`);
+in-column `n=24` defect; other columns ≤0.999.
 
-**EV residual** (`c1_ev_residual.py`): `poisMax` ≡ classical EV
-`λ+√(2λ log N_z)`. Soft unique violator. Looser `loglog` scale has **48**
-violators — Exc policy must stay at full `log N_z`, not loglog. Cool max
-`N̄/pois=0.9986` (margin ~1). Soft `N̄/λ=1.586` vs cool max `1.376`.
+**EV residual** (`c1_ev_residual.py`): `poisMax≡EV`; Soft unique; loglog has
+48 violators — keep full `log N_z`.
 
-**Read:** dens≥6 C1 shape holds emp with Soft Exc; next P0 is prove bulk
-`N̄≤pois` off Soft (EV / HC₂), not Soft Wick anatomy.
+### Part I Conj:SA (`c1_part1_sa_snapshot.py`, critical window)
 
-Status: C1 [OPEN].
+| v | n | mean/n³ | max/n³ | relvar | hit |
+|--:|--:|--------:|------:|------:|----:|
+| 4 | 16 | 0.012 | 0.141 | 9.86 | 0.13 |
+| 5 | 32 | 0.029 | 0.141 | 1.95 | 0.39 |
+| 6 | 64 | 0.013 | 0.281 | 11.2 | 0.30 |
+| 7 | 128 | 0.005 | 0.040 | 3.52 | 0.40 |
+
+`max Exc/n³` stays O(1) on this sample (Conj-shaped); `mean/n³` small;
+`relvar` not clearly →0 (see `variance_of_excess.md`).
+
+Status: C1 / Conj:SA **[OPEN]**. dens≥6 Soft certificate emp-ready as cousin.
