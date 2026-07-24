@@ -75,10 +75,10 @@ Kurlberg–Rudnick; Bourgain toral eigenfunction bounds).
   amplified moment via DP / FFT; even a `n^{1/4}` saving beats the current
   stalemate.
 - **Progress (2026-07-24):** `notes/c1_amplifier_maxP.md` +
-  `experiments/c1_amplifier_probe.py`. **μ_n-dilation is vacuous**
-  (`P(ζt,ζ²u)=P`). **`F_p^*`-dilation works:** L2 ratio `=1`, peak cancels.
-  Flat amp recovers at best the `√(n log n)` EV scale; log-removal needs
-  IS weights / dual (§3).
+  `c1_amplifier_{probe,is}.py`. **μ_n-dilation vacuous** (`P(ζt,ζ²u)=P`).
+  **`F_p^*`-dilation works** (L2 ratio `=1`, peak cancels). **IS/structured
+  weights tested [EMP]:** Fejér worse, char twist ≤8% proxy win, no log
+  removal — flat best/tied. Dual or §3 AFE needed [OPEN].
 
 ### 3. Landsberg–Schaar / approximate functional equation — critical-line reading
 

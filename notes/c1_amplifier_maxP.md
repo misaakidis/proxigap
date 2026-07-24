@@ -1,7 +1,7 @@
 # Amplifier for `max|P|` — menu §2
 
 *2026-07-24. Path (A) pointwise EV. Parent: `c1_inspiration_menu.md` §2,
-`c1_chebotarev_exc.md` §5. Script: `experiments/c1_amplifier_probe.py`.
+`c1_chebotarev_exc.md` §5. Scripts: `experiments/c1_amplifier_{probe,is}.py`.
 Related emp: `targetE_central_moment.py` (`max|P|/√(n log p)≈1.3`).*
 
 ---
@@ -68,13 +68,71 @@ sieve object). That is a different family. Here the object is the
 
 ## 4. Next
 
-1. Replace flat weights by an Iwaniec–Sarnak amp on `λ∈F_p^*` (or on
-   `(ℤ/p)^*` via Dirichlet polynomials) and remeasure `max|A|`.
+1. ~~Replace flat weights by an Iwaniec–Sarnak amp~~ → **done [EMP]: no win**
+   (`c1_amplifier_is.py` §5).
 2. Exact identity for `𝔼|A|²` / off-diagonal as a character sum — prove
    ratio`=1`.
 3. Parallel: menu §3 AFE for the dual piece.
 4. Accept 1-log and combine with Part I interpolation if prize allows
    `Rk3≪n³ log n`.
 
-Status: **μ_n amp dead; `F_p^*` amp live and L2-orthogonal; log-removal
-still needs better weights/dual [OPEN].**
+Status: **μ_n amp dead; `F_p^*` amp live and L2-orthogonal; IS/structured
+weights do not beat flat on log-removal proxy [EMP]; dual/AFE still needed
+[OPEN].**
+
+---
+
+## 5. Iwaniec–Sarnak / structured weights (2026-07-24)
+
+Script: `experiments/c1_amplifier_is.py`.  Cells `n∈{16,32}`, `p≡1 mod n`
+near `n²` and in Conj window; `L∈{8,16}`.  Weights on dilates `P^{(g^k)}`:
+
+| scheme | `c_k` |
+|---|---|
+| flat | `1` |
+| fejer | `(1−k/L)_+` |
+| fejer2 | `(1−k/L)_+²` |
+| char_r | `exp(2πi r k/(p−1))`, `r∈{1, (p−1)/(2n)}` |
+
+Metrics (principal `(0,0)` excluded):
+
+```text
+l2_ratio = 𝔼|A|² / (‖c‖₂² 𝔼|P|²)
+peak     = max|A| / (‖c‖₁ max|P|)
+proxy    = max|A| / (‖c‖₁ √(n log p))    ← implied max|P| if no extra cancellation
+amp_ev   = max|A| / √(‖c‖₂² n log p)
+```
+
+### 5.1 Key numbers (representative)
+
+| `n` | `p` | `L` | scheme | `ev` | `l2` | `peak` | `proxy` | `Δproxy` |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 257 | 16 | flat | 1.30 | 1.00 | 0.087 | **0.113** | — |
+| 16 | 257 | 16 | fejer | 1.30 | 1.00 | 0.205 | 0.265 | +0.15 |
+| 16 | 257 | 16 | char_8 | 1.30 | 1.00 | 0.200 | 0.260 | +0.15 |
+| 16 | 577 | 16 | flat | 1.37 | 1.00 | 0.230 | **0.314** | — |
+| 16 | 577 | 16 | char_18 | 1.37 | 1.00 | 0.220 | **0.301** | −0.013 |
+| 32 | 1217 | 16 | flat | 1.31 | 1.00 | 0.224 | **0.293** | — |
+| 32 | 1217 | 16 | char_19 | 1.31 | 1.00 | 0.205 | **0.268** | −0.025 |
+
+Full table: run `python experiments/c1_amplifier_is.py`.
+
+### 5.2 Verdict
+
+- **L2 ratio stays `≈1`** for all schemes (character weights preserve
+  orthogonality; Fejér weights also incoherent at L2 level).
+- **Fejér / Fejér² are worse than flat** on the log-removal proxy: smaller
+  `‖c‖₁` (Fejér: `L/2` vs flat: `L`) raises `peak` and `proxy` despite
+  smoother taper — no saving.
+- **Non-principal character twist** (`char_r`) gives **marginal** proxy wins
+  in some cells (best: `−8%` at `n=32, p=1217, L=16`) but never approaches
+  a log-factor improvement; often ties flat (`char_1` ≈ flat exactly).
+- **Peak cancellation** still strong under all weights (`peak≪1` at `L=16`),
+  but the **proxy** (which divides by `‖c‖₁`, the natural amp denominator)
+  stays at the **`√(n log p)` EV scale**, not below it.
+
+**Honest conclusion:** classical IS-style smoothing (Fejér) and character
+twists on `F_p^*` dilations **do not remove the log** on this object.  Flat
+Fejér remains the best or tied baseline.  Next forks: (i) dual/off-diagonal
+saving on the amplified second moment; (ii) menu §3 AFE; (iii) accept 1-log
+and combine with Part I interpolation.
