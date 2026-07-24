@@ -408,6 +408,13 @@ Parseval: quadratic-axis mass Q equals Var of the 1D fibre r(k)=#{S:Σa²=k},
 divided by C. False liquids inflate Q and mixed M; dens≥10 liquids have Q≲0.23
 except the known ⋆(32,8,97) at Q=0.62. Next: bound Var(r) analytically.
 
+## 4o. (A1) collision-bias / RMS form (2026-07-24) → `a1_bound_strategy.md`
+
+Exact: Q=(κp−1)(C/p²)+1/p. At dens≥10, (A1)⟺κp−1=O(1/(dens log p))
+⟺ RMS_v |A(0,v)|/√(Cp) ≤√(1/2). Measured: liquids sit under this except ⋆;
+false liquids have κp−1~0.01 amplified by C/p²~70. Next: Weil/mean-square bound
+on A(0,v)=[t^m]∏(1+tψ(v a²)).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
