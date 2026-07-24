@@ -547,6 +547,13 @@ Census dens≥18, C≤1.2e7, even n≤32: 0 F≥1; Taylor-(B) fails only at ★;
 ★ has N̄/poisMax=0.988≤1. Dense-band C1 max = Taylor-(B) off Exc_B + direct
 max check on Exc_B. Uniform L4 through ★ optional/open.
 
+## 4ι. Non-Taylor CGF at ★ does not remove Exc_B (2026-07-24)
+→ `b_nontaylor_star_cgf.md`, `experiments/b_nontaylor_star_cgf.py`
+
+Strict L4 fails (c*=1.37). Large-θ Chernoff circular (max-dominated). Exact-K
+Markov on [0,θ*] only certifies soft ceiling ~poisMax+1%. Keep Exc_B direct
+max check; analytic soft-L4 optional.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
