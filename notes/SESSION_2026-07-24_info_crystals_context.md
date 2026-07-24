@@ -463,3 +463,66 @@ lives on the surface.*
    (`⟨g⟩ ⊂ μ_n`, AIR `T×w`); not a separate continuum.
 3. **Holographic UTM** — programs on that timespace + surface holograph; universality
    inherited; examiner uses hologram property; melting prices it.
+
+---
+
+## 23. Approach review — missing insights (agent, 2026-07-24)
+
+*Critical pass on the locked direction. Not a veto of the arc.*
+
+### What is strong
+- Clear construction order (crystal → timespace → HM).
+- Bulk/surface dictionary that matches code holography.
+- IT audience + formal machine model + Crystalware as implementation.
+- Honest fences on Pedraza, AdS ghosts, class group, “not ALU” fixed.
+
+### Gaps most likely to hurt
+
+1. **No formal syntax yet.** “Holographic UTM” is still narrative. Missing: a one-page
+   tuple — `(crystal, spacetime, transition, encode, surface, examiner)` — with
+   soundness as a theorem *about that tuple*. Without it, IT readers hear philosophy.
+
+2. **General information crystal underspecified.** `(L, I)` or equivalent never written.
+   Risk: umbrella too wide → reviewers say “everything is a crystal.” Need 2–3
+   non-examples and one acceptance test.
+
+3. **Clean half undertheorized relative to melt.** You own the whole path, but theorems
+   sit past Johnson. Missing insight: what *new* do you say about the clean hologram
+   face for IT (beyond citing MDS/BFLS)? If nothing, page-one must not imply new
+   clean-side theorems.
+
+4. **Surface geometry thin.** Bulk timespace geometry is known (1D temporal lattice +
+   motif). The *surface* (Merkle / query set / commitment tree) has almost no geometric
+   theory in the notes — yet you say the holograph lives there. Missing: surface as
+   combinatorial geometry (query graph, tree depth, Fiat–Shamir) tied to melting meters.
+
+5. **Complexity vs soundness split.** Pedraza/Susskind price *circuit cost*; you price
+   *sample soundness*. Missing explicit ledger: prover complexity / examiner query
+   complexity / soundness error — three meters, not one “holographic” blob. Recursion
+   doubt (`log₂ k`) belongs on that ledger.
+
+6. **Arithmetization seam.** Crystal-native compute (NTT) ≠ general UTM (compile onto
+   crystal). Missing crisp statement of the seam: when is the program *of* the crystal
+   vs *on* the crystal? That’s where “holographic UTM” can sound oversold.
+
+7. **IT-native priors underused.** Rate–distortion / Landauer / channel capacity /
+   interactive proof query complexity are closer to your audience than Pedraza. Risk:
+   leading with physics cousins while Shannon/BFLS/IOP vocabulary does more work.
+
+8. **C1 / disorder vs machine.** Chart and C1 are crystal chemistry; not yet coupled to
+   “which timespaces are typical hosts for HM.” Missing: machine-level reading of
+   exceptional primes (bad hosts? pathological surface?).
+
+9. **Contribution tension unresolved in one sentence.** Modeling owns whole path; novelty
+   is melting (+ artifacts). Until that sentence is stable, intro will wobble between
+   “new field” and “new bounds.”
+
+### What not to chase as “missing”
+- Einstein-from-complexity, horizon thermodynamics, class-group columns, homogeneous
+  optical exact STARK — already correctly fenced.
+
+### Highest-leverage next insights
+1. Formal HM tuple (one page).  
+2. Acceptance test for general information crystal.  
+3. Three-meter ledger (prove / query / soundness).  
+4. One sentence: model vs theorem contribution.
