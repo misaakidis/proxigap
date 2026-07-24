@@ -110,7 +110,17 @@ sign-degeneracies (equality in Hodge index) — this ALSO gives an independent
 prediction of the exceptional set (cross-check against Target C).
 **Payoff.** If B holds, sign-definiteness + a Hodge-index inequality may bound
 |pQ_NP| directly (a definite quadratic form is controlled by its diagonal), giving
-Target A without a full period-comparison.
+Target A without a full period-comparison. **This is why B is highest-leverage: one
+theorem (pQ_NP is a primitive self-intersection) yields BOTH the sign AND the bound.**
+**Status — premise CONSISTENT but NOT established** (`experiments/hodge_sign_probe.py`,
+2026-07-24). pQ_NP matches the sign of a manifestly negative-definite Gauss-period
+form (−var|η_m|²) 12/12 domains — BUT the magnitudes do not track (ratio varies 4
+orders), and since both quantities are individually negative the sign-agreement is
+near-tautological. So the probe only shows pQ_NP is *consistent* with living in a
+negative-definite (primitive) part; it does NOT identify the intersection form. The
+genuine step (identify the explicit divisor D = the connected quadric correspondence
+on the Gauss-sum curve, and its intersection pairing) is untouched and remains the
+real Target-B work. Do NOT claim the sign is explained yet.
 
 ### TARGET C — the remnant/exceptional identification at matching weight  [test now]
 **Claim.** The classified exceptional family = the "remnant" set = super-thermal
