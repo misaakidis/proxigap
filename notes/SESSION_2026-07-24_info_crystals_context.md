@@ -421,3 +421,7 @@ Still keep: universality inherited; BFLS as the proof-lineage name for the prope
 **Citation fence [load-bearing]:** 2205.05705 realizes “spacetime optimizes its own quantum computation” in AdS/CFT (complexity, Lorentzian threads, Einstein from complexity laws). We do **not** claim their theorems. We borrow the *concept name* and the idea that spacetime can be computational; our object is the finite AIR/trace lattice on an information crystal, with holographic soundness priced by melting. Shared slogan, different mathematics.
 
 **Narrative order:** general crystals → computing spacetime (cite) → specialize to our crystals → holographic machine.
+
+**Research (same day):** Pedraza has **none** of our math. Full audit:
+`notes/computing_spacetime_field_audit.md` — field map; NO-BRIDGE to melting;
+automata = our AIR/C1 lanes, not Pedraza.
