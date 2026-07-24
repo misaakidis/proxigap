@@ -382,6 +382,13 @@ one soft exceed (1.37) at ultra-dense n=32; marginal/sparse fail. Mechanism = Fa
 headroom under a Poisson envelope (not strict sub-Gaussianity at κ₂). **Banked L4
 statement:** windowed Poisson-Gaussian CGF bound. Next: prove it from sheaf side.
 
+## 4k. L4 headroom reduction (2026-07-24) → `l4_window_reduction.md`
+
+Exact: L4 ⟺ R(θ)≤((1−F)λ/2)θ². Sufficient sheaf criteria: **(A)** uniform Fano
+F≤1−δ in dense band, **(B)** windowed remainder (Taylor: \|κ₄\|/λ=O(λ/log p)).
+7/9 dens≳6 cells hold; fails are κ₄-eats-headroom (32,8,97) and false-liquid F>1
+(32,8,353). Liquid predicate = dens≳6 **and** F<1. Lemma X = prove (A)+(B).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
