@@ -505,6 +505,13 @@ DERIV: B orbit-constant; G(·,0)=Z/p+p^{-1}(β∗τ) on Γ=F_p^*/μ_n (even n).
 ★ has ν=3 ≅ C_3. Checked (♡′). K_B(★)=0.59 (B cancels); failure is eps in (♯).
 Next: bound Σ_Γ ε^4 via hatβ·hatτ (finite on small ν).
 
+## 4γ. ★ (B) = quadratic zero bias η (2026-07-24)
+→ `axis_eta_quadratic_bias.md`
+
+DERIV: ε=δ+η, η=Z/p−λ≈(r(0)−C/p)/p, r(0)−C/p=p^{-1}Σ_{v≠0}A(0,v).
+At ★, η-term is ~88% of axis m₄ (δ secondary). (B) reduces to bounding the
+signed sum Σ A(0,v), i.e. (A1) bias not RMS Q. CS via Q too loose for (♯).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
