@@ -436,3 +436,29 @@ supply the estimate.
 replica-wormhole split (today's `pQ_NP`/`D_NP`), no-remnant spectral-gap bound — and pins the missing
 one to the *connected quadric period* `pQ_NP` with a precise target inequality. It sharpens the
 FRAMING and the TARGET; it is not itself the lever. C1 [OPEN].
+
+### 9.6 "Inverse black hole" — the negative sign IS the Page-curve turnover  `[PARALLEL, reinterprets the sign]`
+The entropy is `S = −∂_n Tr ρⁿ|_{n=1}` and `Tr ρⁿ` = (disconnected Hawking saddle) + (connected
+wormhole saddle). The disconnected part makes entropy *grow* (the paradox/runaway); the connected
+wormhole enters with the *opposite sign* and pulls it back *down* — that downturn IS the Page curve.
+Our measured signs match this exactly:
+- `D_NP` (disconnected/Hawking, the runaway) — sign **+** (24/26);
+- `pQ_NP` (connected/wormhole, the correction) — sign **− (26/26)**.
+
+So the stubborn negative sign (logged as the arithmetic-Hodge-index self-intersection≤0 curiosity) is
+the **wormhole subtracting**. We are NOT bounding a black hole's entropy; we are bounding the island's
+entropy **deficit** — the negative correction that *prevents* the runaway list (the black hole) from
+forming. **C1 = "the anti-entropy correction turns the curve over at every prime except the
+remnants."** Generically we live in the island-dominated *inverse* phase; the black hole (coherence
+surviving, entropy running away) is the *exceptional failure* at the remnant primes.
+
+Bound direction inverts at one place too: place `∞` gives the Bekenstein **ceiling** (entropy ≤ area),
+but the finite place `𝔭` gives an **anti-Bekenstein floor** (list ≥ p^{⌈w/2⌉}, forced by Gross–Koblitz
+valuation-exactly-1 — it *cannot* be smaller). The two-place height is a black-hole ceiling (`∞`)
+against a white-hole-like floor (`𝔭`).
+
+Pun guard: the minus-sign ↔ Page-turnover is a genuine PARALLEL, not a theorem (`S_NP` is a Frobenius
+trace, not a von Neumann entropy). What it earns: the negative sign stops being a numerical accident
+and becomes *the mechanism* — the correction is *supposed* to be negative, and its magnitude is what
+C1 must lower-bound. Does not buy the estimate: "the correction turns the curve over at the worst
+prime" is Lemma X in the island's clothes.
