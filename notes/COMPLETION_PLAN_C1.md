@@ -492,6 +492,12 @@ N̄≤poisMax (C1 max OK). Exactly n equal spikes on axis s₂=0; neutralize the
 liquids — ★ fails by excess size under tight Fano, not unique geometry.
 Next: bound max G(s₁,0)−λ / explain multiplet size = n.
 
+## 4α. Axis multiplet formulas (2026-07-24) → `axis_multiplet_formulas.md`
+
+DERIV: G(λs₁,λ²s₂)=G(s₁,s₂); on s₂=0, values constant on μ_n-orbits of size n
+⇒ multiplet = one orbit. Exact G(s₁,0)=Z/p+p^{-1}Σ_{u≠0}B(u)ψ(−us₁) with
+B=exp sum on {Σa²=0}. κ₄ scale nε⁴/((p²−1)λ). Next: bound B or axis L⁴.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
