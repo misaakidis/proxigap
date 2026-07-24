@@ -567,6 +567,14 @@ Next: classify mid-band Exc / (24,7,73).
 Not ★-type: Q≈0, M≈0.63, max = one off-axis μ_n-orbit, N̄/pois=1.048.
 Max geometry always one scaling orbit (on- or off-axis). Mid-band lever = (A2) M.
 
+## 4μ. Approach review + new directions (2026-07-24)
+→ `c1_directions_review.md`
+
+Audit: poisMax ignores n-fold orbits; DP kills C≤1.2e7; axis toolkit misses M.
+Directions: (D1/P1) full-plane Newton majorant; (D2) Lee–Yang discrepancy;
+(D3) Rényi moment ladder; (D4) quotient-Fano; (D5) free-fermion; (D6) orbit gas.
+Priority: DP + Newton majorant theorem shape.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
