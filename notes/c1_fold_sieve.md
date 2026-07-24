@@ -291,7 +291,7 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 
 ---
 
-## 9. Automatic kinds = the `n=16` engine of `W(n)` [EMP → structure]
+## 8. Automatic kinds = the `n=16` engine of `W(n)` [EMP → structure]
 
 Script: `experiments/c1_automatic_kinds.py`.
 
