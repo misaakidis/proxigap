@@ -535,3 +535,32 @@ first passes. Editorial remaining: fold into narrative body.
 **EXPLORED same day:** quasicrystal approach as multi-`(L,I)` / multi-symmetry sibling —
 `notes/EXPLORE_quasicrystal_approach.md` (Tier A–C; HM slots empty; dual-shadow
 program).
+
+---
+
+## 24. Native-field physical path (user lean, 2026-07-24)
+
+*User: the “matches intuition” approach looks promising — prime qudits / holographic
+hidden state — not a mineral that is BabyBear.*
+
+**Promising Crystalware / sequel species:**
+
+| Piece | Role |
+|-------|------|
+| **Alphabet** | Physical `p`-qudits — Hilbert space `ℂ^p` with basis ↔ `F_p` |
+| **Code crystal (quantum)** | Galois-qudit RS / CSS / AME–perfect-tensor codes on (or cousin to) `μ_n` |
+| **Timespace** | Logical / bulk computational spacetime — may be **unreadable**; lives in code subspace |
+| **Surface** | Stabilizers / syndromes / boundary legs — what you measure (holograph) |
+| **Examiner** | Quantum error correction / holographic recovery (clean MDS face); classical FRI melt stays classical HM |
+
+**Relation to classical HM:** same field-and-hologram idea; **different machine**.
+Classical HM = Si + code crystal in RAM + FRI. Qudit path = matter whose *native*
+symbols are `F_p`, with optional bulk-hidden holography.
+
+**Fences:**
+- No STARK-scale `p≈2³¹` qudit crystal exists; start at small noble isotopes (`p=17`, …).
+- Does not replace Part I melting theorems; quantum side uses clean MDS/AME face first.
+- Quasicrystal optical lattice ≠ qudit `F_p` register (geometry sibling ≠ alphabet).
+
+**One line:** mold a crystal whose sites are `F_p`-qudits and whose information property
+is holographic encoding — bulk timespace on the holograph, surface readable.
