@@ -170,9 +170,9 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 Spike/`z≤4.5` is tautological on most of the band; D* does not separate;
 var_frac↔Exc is also tautological (`c1_rethink_concentration.md`).
 
-**P0 now:** prove **(HC₂)** `κ₄ ≤ 3(Fλ)²` for `F<0.9` off `(24,7,73)`
-(≡ `ρ₂≤1.1`); empirically implies `C_*≤1.5` and max OK.
-See `c1_hc_kappa4.md`, `c1_hypercontractive.md`.
+**P0 now:** prove **`E₄ ≤ 3 S₂²`** (dual form of HC₂) for `F<0.9` dens≥6
+off `(24,7,73)` — SOFT = uncancelled pure-M 4-fold (`c1_hc2_dual.md`).
+Newton/Gauss on dual orbits to get M-cancellation.
 
 ---
 
