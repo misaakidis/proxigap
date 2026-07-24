@@ -240,6 +240,82 @@ breaks exactly on Exc.
 
 C1(w=2) ⟸ (6) uniform to depth log p. Proved at k=3; open for k ≤ log p. [OPEN]
 
+## 5f. The pending formulary (every formula still owed a proof)
+
+Tags: [KNOWN] established · [COMPUTE] finite computation owed · [PROVE] the analytic
+core. 𝓕 = the rank-2 Kloosterman sheaf (USp(2) monodromy, Deligne).
+
+### PF1 [KNOWN] — the general-order symplectic defect (sub-Gaussianity of the main term)
+Single-site: E[τ^{2k}] = C_k (Catalan), Wick/Gaussian value (2k−1)!!. Defect
+
+    Δ_k := C_k − (2k−1)!! .    Δ_1=0, Δ_2=−1, Δ_3=−10, Δ_4=−91, Δ_5=−903, …
+
+Δ_k < 0 ∀k≥2 (sub-Gaussian, driven by κ_4=Δ_2=−1). Growth: (2k−1)!!/C_k → ∞, so
+Δ_k ∼ −(2k−1)!! — the symplectic moments sit FAR below Gaussian. (Main term: fine.)
+
+### PF2 [COMPUTE — this is R1] — the field moment via the channel/cumulant expansion
+    μ_{2k}(p) = Σ_{π ⊢ [2k]} ∏_{b∈π} κ_{|b|} · N_res(π; d) ,                      (PF2)
+sum over set-partitions π of the 2k legs; κ_{|b|} the connected USp(2) block moment
+(κ_2=1, κ_4=−1, κ_6=5, …); N_res(π;d) the count of resonance-admissible index
+assignments (Σj≡Σk mod d) compatible with π. OWED: evaluate (PF2) at general k for
+the exact constant; at k=3 it collapses to μ_6 = 15 − 10·γ, γ≈0.7 (the channel-mix
+of {all-equal:−10, two-equal:−1, distinct:0}). R1 = compute γ(k) and its sign.
+
+### PF3 [KNOWN structure] — the error term IS the trace on H¹_c (the C=4 wall)
+By Grothendieck–Lefschetz on 𝔸¹, Σ_t τ(t)^{2k} = (H²_c main term) − tr(Frob|H¹_c),
+so the finite-p discrepancy of (PF2) is
+
+    E_k(p) = − tr( Frob_p | H¹_c(𝔸¹, Sym^{2k}𝓕) ) / p^{k+1} ,                    (PF3a)
+    dim H¹_c(Sym^{2k}𝓕) = Swan_∞ = ½( 4^k − C(2k,k) )  ∼ 4^k/2  (the C=4 WALL).   (PF3b)
+
+Deligne (weight): |eigenvalues on H¹_c| ≤ p^{(2k+1)/2}, so the DIMENSION (trivial)
+bound is
+
+    |E_k(p)| ≤ dim H¹_c · p^{-1/2} = ½(4^k − C(2k,k))·p^{-1/2} .                   (PF3c)
+
+**So the C=4 wall (dim H¹_c ∼ 4^k) is exactly the error-term size in the bridge.**
+
+### PF4 [PROVE — the depth cap, the heart of Lemma X]
+The bridge (eq. 5e-3/6) needs (6): μ_{2k}(p) ≤ (2k−1)!!·B^k for k ≤ log(#z) ≈ log p.
+Insert (PF3c). The DIMENSION bound alone controls E_k only while 4^k ≲ √p:
+
+    dimension-bound depth:   k ≤ k_dim := ¼ log_2 p  (where 4^k ∼ √p).            (PF4a)
+    bridge-required depth:   k ≤ k_* := log p / … ≈ 0.69 log_2 p  (natural log #z). (PF4b)
+
+Since k_dim ≈ 0.36·k_* the dimension bound FALLS SHORT by a factor ≈2.8. Closing it
+requires TRACE cancellation on H¹_c below the dimension:
+
+    [PROVE]   |tr(Frob_p|H¹_c(Sym^{2k}𝓕))| ≤ √{dim H¹_c}·p^{(2k+1)/2}  (sq-root)   (PF4c)
+                 ⟹ depth k ≤ ½ log_2 p ;   full cancellation ⟹ k ≤ k_*.
+This is EXACTLY "target the TRACE not the DIMENSION" (CAMPAIGN principle 1): the count
+4^k is forced (PF3b), the sum tr(Frob|H¹_c) must be √(4^k)=2^k or smaller. (PF4c) at
+√-cancellation strength, uniformly in k ≤ log p, IS Missing Lemma X. [OPEN]
+
+### PF5 [PROVE — R2, the exceptional locus as trace-saturation]
+    p ∈ Exc  ⟺  ∃ k ≤ log p :  |tr(Frob_p|H¹_c(Sym^{2k}𝓕))| ≳ dim H¹_c·p^{(2k+1)/2}  (PF5)
+i.e. the Frobenius eigenvalues on H¹_c ALIGN (no cancellation) = the C=4 wall is
+TRACE-saturated at p. Then μ_{2k}(p) > (2k−1)!! (super-Gaussian, eq. 5e-8) and (5)
+fails. OWED: show the alignment locus is the classified finite set {1217,…} (+ the
+strength-side smooth primes 2113, 12289 seen at k=3). The Weil-saturation lemma
+(bounded-rank maxes saturate 2√p) is the k=1 shadow of (PF5).
+
+### PF6 [COMPUTE] — the self-averaging output
+With (6) at strength B and depth k_*, eq. 5e-5 gives N̄ = max_z G(z):
+
+    N̄ ≤ E[G] + C·σ·√{B·log p} ,   σ² = Var_z G(z) .                              (PF6)
+Self-averaging (N̄ ∼ E[G]) needs σ√{log p} = o(E[G]); OWED: the explicit σ and E[G]
+for the list-count field (the two-place height gives E[G] ≍ p^{⌈w/2⌉}; σ from the
+second moment). This converts (5) into the literal C1 statement.
+
+### The unified picture (what all six say together)
+    C=4 wall (PF3b: dim H¹_c∼4^k)  =  error-term size (PF3c)  =  depth cap (PF4a).
+    Lemma X (PF4c)  =  trace-cancellation of H¹_c below its dimension  =  extend
+        depth ¼log₂p → log p  =  "trace not dimension".
+    Exceptional set (PF5)  =  trace-saturation of the wall  =  R2 degeneracy (5e-8).
+    Bridge (5e-3) + PF4c + PF6  ⟹  N̄ ∼ E[G] except on Exc  =  C1.
+Everything reduces to (PF4c): square-root cancellation for tr(Frob|H¹_c(Sym^{2k}𝓕)),
+uniform in k ≤ log p, off the finite exceptional set. [OPEN — the one theorem left.]
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
