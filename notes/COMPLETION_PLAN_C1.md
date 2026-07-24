@@ -208,6 +208,34 @@ The paper waits on user GO.
   `holographic_past_threshold.md` §8–§9.6 (the black-hole formulas + inverse-BH sign
   + the weight-crossing caveat), `CAMPAIGN_STATE_AND_NEWMATH_INTUITION.md` (spine).
 
+## 4b. Updates 2026-07-24 (Target B refinement + Target E correction)
+
+**Target B — the sign is a CUMULANT sign, not a raw self-intersection (structural,
+rules out a dead end).** The naive "pQ_NP = D·D negative by Hodge index" is WRONG:
+the correspondence F₃(J;K)=Σ_t G_J(t)conj(G_K(t)) is a GRAM matrix of {G_J}, hence
+positive-semidefinite — any raw overlap of these classes is POSITIVE, not the
+indefinite signature Hodge index needs. pQ_NP's negativity comes from the
+CONNECTED/CUMULANT subtraction (connected part of AGG−PAIRED); a connected
+correlator can be negative though every raw overlap is positive. This is exactly the
+inverse-black-hole picture (holographic §9.6): the connected/wormhole saddle carries
+the minus sign. So re-aim B: prove the sign/bound via the connected-correlator's
+cumulant positivity structure (Schur complement of full-vs-diagonal moment), NOT a
+divisor self-intersection. Removes a dead end; unifies B with §9.6.
+
+**Target E — the fixed-d test was OFF-BAND; the corrected on-band test HOLDS.**
+`anisotropy_largep_pc.py` (fixed d) is FLAWED: at fixed d, ρ=s/√p runs away (to ~6.7
+by p=26k). Off-band pQ_NP is NOT sign-definite (sign flips to + observed at large ρ)
+and its exponent mixes a ρ-runaway. C1 is a CRITICAL-BAND (ρ≈1) statement, so the
+fixed-d run does not bear on it (the off-band sign flips are expected, NOT a C1
+threat). Corrected `anisotropy_fixedrho_pc.py` picks d≈(p−1)/(√p) to hold ρ≈1.
+Smoke test (p≤6151, ρ 0.67–1.00): **sign-definite negative 5/5 on-band**,
+|pQ|/d⁴p³ BOUNDED (−4.6..−10.0), on-band p-exponent **b=5.00** (the self-averaging
+value: on-band |pQ|~p⁵ ⟺ |pQ|/d⁴p³~const), upper-half 3.16 — NO drift toward the
+aligned p⁶. Favorable to Target A. Run `anisotropy_fixedrho_pc.py` to p~40k on-band
+(NOT the fixed-d version) to confirm: watch that |pQ|/d⁴p³ stays bounded and sign
+stays negative. LESSON: every pQ_NP asymptotic claim must hold ρ≈1; fixed-d or
+fixed-p slices wander off-band and mislead.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
