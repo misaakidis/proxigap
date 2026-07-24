@@ -92,6 +92,6 @@ Exc have `z≥4.72`). Sufficient liquid condition; residue = finite check on
 | D6 pois_orb; ★ flips | **[EMP]** |
 | `F<1∧z≤4.5⇒max OK` (ops≤2e8) | **[EMP]** sufficient |
 | full ops unbounded dens≥6 | remaining (ops≃86e9; optional) |
-| P1 Newton majorant | still **[OPEN]** — now higher leverage |
+| P1 Newton majorant | **[EMP]** formulas; **[REFUTE]** as max/Fano cert — `c1_newton_majorant.md` |
 
 C1 [OPEN].

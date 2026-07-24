@@ -159,17 +159,17 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 
 | # | action | type | cost | status |
 |---|---|---|---|---|
-| 1 | DP point-count (kill `C≤1.2e7`) | infra | done | **[EMP]** 285 cells |
+| 2 | (P1) Newton majorant lemma + census, full plane | proof + test | done | **[EMP]** formulas; **[REFUTE]** as max cert — see `c1_newton_majorant.md` |
 | 4→ | (D6) orbit baseline | bookkeeping | done | **[EMP]** ★ flips |
 | 5→ | (D4) quotient-Fano | test | done | **[REFUTE]** F_bulk; use `z_max` |
-| 2 | (P1) Newton majorant lemma + census, full plane | proof + test | ~1 day | **P0 now** |
+| 1 | DP point-count (kill `C≤1.2e7`) | infra | done | **[EMP]** 285 cells |
+| → | prove `F<1∧z≤4.5⇒max OK` or (D2) discrepancy→effective P | proof | next | **P0 now** |
 | 3 | (D3) moment-interpolation at soft Exc | test | minutes | open |
 | 6 | (D2) discrepancy ↔ `K_eff` | test → proof | ~1 day | open |
 
-See `c1_dp_quotient_census.md`: removing the C-bound expands `Exc_max^F` from
-1 to 12 cells. **Highest leverage is now (P1)** — census exception lists do
-not close. Spike predicate `F<1∧z≤4.5⇒max OK` is a useful sufficient lemma
-to prove; residue still needs Newton / discrepancy.
+(P1) is banked as a dual lemma (tight at ★, beats `C(n,m)`) but does **not**
+certify fibre max / Fano; SOFT_B is maj-CERT. Highest leverage is now a
+**spike / discrepancy theorem**, not a longer maj census.
 
 ---
 
