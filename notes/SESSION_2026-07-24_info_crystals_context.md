@@ -531,3 +531,7 @@ lives on the surface.*
 `notes/RESEARCH_hm_formalization_gaps.md` — HM=`(C,S,δ,E,Σ,V)`; `(L,I)`+acceptance
 test+non-examples; three-meter ledger; contribution sentence; surface/seam/C1→machine
 first passes. Editorial remaining: fold into narrative body.
+
+**EXPLORED same day:** quasicrystal approach as multi-`(L,I)` / multi-symmetry sibling —
+`notes/EXPLORE_quasicrystal_approach.md` (Tier A–C; HM slots empty; dual-shadow
+program).
