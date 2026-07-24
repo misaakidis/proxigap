@@ -408,6 +408,38 @@ evidence but not the assembled theorem. C1 [OPEN]; δ*=0 is now the robust empir
 finding, and the requirement is corrected to p-square-root (common-mode 4^k), not
 dim-square-root.
 
+## 5j. Reconciliation — δ*=0 is DELIGNE (the annealed building block), not the quenched C1 object
+
+Honest downgrade after pushing on the mechanism.
+
+**δ*(k)=0 for the vertical moment IS Deligne, roughly sharp.** R_k(p) =
+−tr(Frob|H¹_c(𝓕^{⊗2k}))/p^k, and Deligne (RH/finite fields) gives |tr| ≤
+dim_k·p^{(2k+1)/2}, i.e. |R_k| ≤ dim_k·√p — the p-exponent is PROVABLY ½ (δ*≤0), for
+each fixed k. The measured c_k≈0.02·4^k is ≈0.04× the dimension bound dim_k∼½4^k. So
+δ*=0 is NOT extra cancellation — it is Deligne's dimension bound, sharp up to a
+constant. Known in principle; the measurement confirms it holds and is sharp.
+
+**This is the annealed BUILDING BLOCK, not the quenched C1 object.** For Kloosterman
+the "worst case" max_t|a_t| ≤ 2 is trivial (Weil) — there is NO self-averaging problem.
+C1 is hard because its field G(z) is a SUM (the list count), whose max over z can be as
+large as its length; the nontrivial claim is √length, not length. R_k tests that single
+traces are Deligne-controlled; it does NOT test whether the assembled SUM self-averages.
+The quenched z-moment Σ_z|G(z)|^{2k} — whose main-vs-error decides max_z G(z) — is the
+real Lemma X, and the exceptional primes live there, NOT in the vertical moment.
+
+**What this correctly establishes / does not.**
+ ESTABLISHED (mechanism): USp(2) vertical moments square-root cancel in p (δ*=0,
+   =Deligne, sharp); the 4^k common-mode reasoning (§5i) is sound.
+ NOT established (the hard core): the SUMMED field G(z)=Σ (traces) self-averages in
+   its worst case over z. That is a DIFFERENT, higher moment whose discrepancy is
+   Lemma X; my δ* measurement is one level below it.
+
+**Sharpened next target.** Measure/attack the discrepancy of the QUENCHED z-field
+moment M_{2k}(p)=Σ_z|G(z)|^{2k} for the actual list-count field G — main term vs error,
+and whether the error stays √-below main to depth k∼log p, and where it degenerates
+(the exceptional primes). THAT δ* (not the vertical one) is the C1 quantity. The
+vertical δ*=0 is the encouraging-but-known annealed prerequisite.
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
