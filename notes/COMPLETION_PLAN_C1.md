@@ -375,6 +375,13 @@ Liquid cells: κ₂/λ≈0.46 and N̄≤poisMax (supportive). Raw κ₄/λ≫1 (
 “all κ_j≤λ”). Correct L4 to a **saddle-window CGF / sub-Gaussian bound**, not
 raw cumulant Poisson-scale. Lemma X still OPEN under that sharpened reading.
 
+## 4j. L4 saddle-window CGF (2026-07-24) → `l4_saddle_cgf_probe.md`
+
+Measured `K(θ)` on `[0,θ*]`: 5/6 liquid cells satisfy `K ≤ θ²λ/2` (ratios 0.37–0.63);
+one soft exceed (1.37) at ultra-dense n=32; marginal/sparse fail. Mechanism = Fano
+headroom under a Poisson envelope (not strict sub-Gaussianity at κ₂). **Banked L4
+statement:** windowed Poisson-Gaussian CGF bound. Next: prove it from sheaf side.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
