@@ -13,6 +13,10 @@ W(m)  = E₄( 1_M · π₁^m / m! ).
 
 Target: `W(m)≤2.2` for dens≥6 off Soft (finite Soft check OK).
 
+**Stratification (emp mid ops≤2e8):** index≥4 already `W≲1`; Soft danger
+is index=3 only (`c1_index_W_stratify.md`). Lift is `Δ_amp=E₄¹−W`
+(`c1_lift_margins.md`).
+
 ---
 
 ## 1. Search queries (priority order)
