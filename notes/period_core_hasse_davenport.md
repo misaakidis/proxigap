@@ -169,6 +169,45 @@ to holographic §9.4) — settled only by the matching-weight w=4 test; or (ii) 
 remnant picture is decoration. Do NOT claim remnant=exceptional; at w=2 it is
 FALSE, and w=4 is untested (the heavy PC job `remnant_w4_pc.py`).
 
+### 5b. Remnant test at w=4 (matching weight) — SUPPORTED, with two framing corrections
+`experiments/remnant_w4_pc.py` (ran locally, N_bf=10,518,296, ~10s/prime)
+
+The w=2 test was null (§5a); the matching-weight w=4 test (block-free power-sum
+collision moment R4(p) = #ordered pairs of block-free 8-subsets of Z/32 with equal
+E_1..E_4 mod p) gives a clean BINARY separation:
+
+    EXCEPTIONAL:  1217→R4=64  1249→R4=1216  2113→R4=64  2273→R4=64   2657→R4=0
+    CONTROL (13 primes ≡1 mod 32):  ALL R4=0
+
+**4/5 exceptional primes have R4>0; 0/13 controls do.** So the exceptional family
+= the primes where the w=4 block-free collision set is NON-EMPTY; generically it is
+empty. Layer-1 (rarity) and Layer-2 (coherence) ARE linked at the matching weight.
+
+**Correction 1 — the null is EMPTY, not thermal.** Every control has R4=0 despite
+Poisson "thermal" baselines of 1–63. The w=4 power sums over block-free subsets are
+**collision-AVOIDING (anti-thermal)**, not thermal. The script's "super-thermal
+z-score" framing reads the wrong null; the true signal is R4>0 vs R4=0 (binary),
+which is *cleaner and stronger* than the z-scores. The generic count is exactly
+zero, so the black-hole "thermal spectrum" baseline (holographic §9.1) is the wrong
+model for THIS observable — the right statement is "the fluctuation set is empty
+except on the classified exceptional family," which is precisely the C1 structure.
+
+**Correction 2 — no coherent orbit.** maxfibre=2 for every exceptional prime (pairs
+only), maxfibre=1 for controls. The remnant is "many independent forced PAIRS," not
+one coherent super-orbit. The black-hole coherent-condensate reading (a large fibre)
+is NOT supported; the collision *existence* is what carries the signal. 1249 is a
+dramatic arithmetic outlier (608 pairs vs ~32 for the others) — unexplained.
+
+**2657** (R4=0) is consistent: it was never in the m=8 validation set
+(`f2_exceptional_check.py` validated only {1217,1249,2113,2273}), so it is classified
+via a different config (m≠8); its m=8 R4=0 is expected, not a miss.
+
+**Honest discount.** The exceptional family was *defined* via w=4 block-free
+collisions, so R4>0 at them partly re-expresses the definition — this is a strong
+CONSISTENCY confirmation (Layer-1 solid, exceptional set well-defined by an
+empty/non-empty collision dichotomy), not an independent discovery. It does NOT bound
+the strength; the worst-case list bound is still Targets A/B (`COMPLETION_PLAN_C1.md`).
+
 **Consequence for Lemma X.** C1 is a statement in the p/Frobenius direction; the
 empirics say the needed cancellation is *already present* there (p^2.7 ≪ the
 aligned p^4). So Lemma X is **not** about discovering new cancellation — it is

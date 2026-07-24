@@ -1,0 +1,24 @@
+REMNANT w=4 TEST (block-free collision moment on Z/32, m=8) -- USER LOCAL RUN 2026-07-24
+==========================================================================
+block-free subsets N_bf = 10518296   (QUICK=False)
+pairs C(N_bf,2) = 5.532e+13
+
+--- EXCEPTIONAL ---
+[EXC] p= 1217  R4=     64  thermal=   50.43  excess=  +13.57  z= +1.91  maxfibre=  2
+[EXC] p= 1249  R4=   1216  thermal=   45.46  excess=+1170.54  z=+173.61  maxfibre=  2
+[EXC] p= 2113  R4=     64  thermal=    5.55  excess=  +58.45  z=+24.81  maxfibre=  2
+[EXC] p= 2273  R4=     64  thermal=    4.14  excess=  +59.86  z=+29.40  maxfibre=  2
+[EXC] p= 2657  R4=      0  thermal=    2.22  excess=   -2.22  z= -1.49  maxfibre=  1
+
+--- CONTROL (all R4=0, maxfibre=1) ---
+1153 thermal=62.60 | 1409 28.07 | 1601 16.84 | 1697 13.34 | 1889 8.69 | 2017 6.68
+2081 5.90 | 2593 2.45 | 2689 2.12 | 2753 1.93 | 3041 1.29 | 3169 1.10   (2801 skipped: not prime)
+
+VERDICT: 4/5 exceptional have R4>0; 0/13 controls do. maxfibre=2 (exc, pairs only) vs 1 (ctl).
+INTERPRETATION (see period_core_hasse_davenport.md sec 5b, adversarially corrected):
+ - true null is R4=0 (EMPTY/anti-thermal), NOT the Poisson thermal baseline (never realized);
+ - binary R4>0 vs R4=0 is the clean signal: Layer-1 rarity = Layer-2 coherence at w=4;
+ - maxfibre=2 => forced PAIRS, no coherent super-orbit (black-hole condensate reading refuted);
+ - honest discount: exceptional family was DEFINED via w=4 collisions => consistency confirmation;
+ - 2657 R4=0 = off-m=8 classified (not in f2 m=8 validation set), consistent;
+ - 1249 (608 pairs) unexplained arithmetic outlier.

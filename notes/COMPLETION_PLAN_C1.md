@@ -115,15 +115,22 @@ Target A without a full period-comparison.
 ### TARGET C — the remnant/exceptional identification at matching weight  [test now]
 **Claim.** The classified exceptional family = the "remnant" set = super-thermal
 outliers of the w=4 collision moment (Layer-1 rarity ≡ Layer-2 coherence).
-**Status.** w=2 test RAN → NULL (the w=2 connected period does NOT flag the family;
-`period_core_hasse_davenport.md` §5a). The MATCHING-weight w=4 test is written and
-ready: `experiments/remnant_w4_pc.py` (self-contained, heavy, for a local machine).
-**Decision rule.** Exceptional primes super-thermal (z>2 in R4-excess or large max
-fibre) → SUPPORTED: the two layers coincide, C1's mechanism is confirmed, and the
-exceptional set is *derivable* (Target B's degeneracy locus). Indistinguishable →
-DECOUPLED: the family is a rare exact coincidence, the black-hole framing is
-decoration (drop it, keep the period line A/B). Either result is decisive and must
-be banked.
+**Status — RESOLVED (2026-07-24): SUPPORTED, with corrected framing.** w=2 → NULL
+(§5a). w=4 (matching weight, `remnant_w4_pc.py`, ran) → **4/5 exceptional primes have
+R4>0, 0/13 controls do** (§5b). Layer-1 rarity and Layer-2 coherence ARE linked at
+the matching weight. TWO corrections: (i) the true null is R4=0 (EMPTY / anti-thermal,
+collision-avoiding) — NOT the Poisson "thermal" baseline, which is never realized; the
+black-hole thermal-spectrum model is the wrong model for this observable, the right
+statement is "the fluctuation set is empty except on the exceptional family" = the C1
+structure itself. (ii) maxfibre=2 everywhere — no coherent super-orbit; "forced pairs,"
+not a condensate. HONEST DISCOUNT: the family was *defined* via w=4 collisions, so this
+is a strong CONSISTENCY confirmation (exceptional set well-defined by an empty/nonempty
+collision dichotomy), not an independent discovery; it does NOT bound the strength.
+2657 (R4=0) is off-m=8 classified, consistent. 1249 (608 pairs) is an unexplained
+outlier. **Net: keep the period line A/B; the black-hole framing survives as the
+STRUCTURE (empty-except-exceptional) but its thermal/coherent-orbit specifics are
+refuted. The exceptional set is solid Layer-1; the open work is the Layer-2 strength
+bound.**
 
 ### TARGET D — the reduced Stepanov atom  [the elementary fallback; I6]
 **Claim.** The one-variable bound |Σ_r t_w(r) I(λ(r))| ≤ C·s^{2/3}·p² (a Stepanov /
