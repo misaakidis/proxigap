@@ -121,6 +121,29 @@ equidistribution (established), the w=2/k=3 joint half of C1 closes.** R1 is a f
 symplectic-invariant-theory computation; R2 is a subgroup-degeneracy count. Neither
 needs new machinery.
 
+## 5c. IS THIS A PROOF? NO — read this before citing.
+
+This is a REDUCTION + a heuristic sign explanation, NOT a proof of C1(w=2).
+Three gaps, in order of importance:
+
+1. **ANNEALED vs QUENCHED (the decisive gap).** All of §1–§4 is the AVERAGED moment
+   (average over t and over the family). C1 is a QUENCHED WORST-CASE statement (the
+   sup over z / the worst prime). A negative AVERAGE connected correlator does NOT
+   bound the WORST-CASE list. Bridging average→worst-case IS Missing Lemma X — the
+   original open problem. This account describes the annealed side (never the hard
+   part); the quenched uniformity is UNTOUCHED here.
+2. **R1 unproven** — the exact resonance-summed constant (the 0.7 channel-mixing) is
+   modeled/measured, not computed. Only the all-equal channel's sign is clear.
+3. **R2 unproven** — the exceptional-set degeneracy is a confirmed phenomenon
+   (p=2113 flips), not a lemma, and not yet even a clean v₂ law.
+Plus: Sato–Tate is a limit; the finite-p error terms needed for uniformity are
+uncontrolled.
+
+What IS solid: the sign is reduced to symplectic sub-Gaussianity (and measured); the
+85%, the negative sign, and the exceptional flips are unified; the target is one
+explicit constant. That is a sharp reduction of the TYPICAL behavior — not the proof.
+Do NOT cite this as closing C1 or even w=2. C1 [OPEN], Lemma X [OPEN].
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
