@@ -170,9 +170,9 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 Spike/`z≤4.5` is tautological on most of the band; D* does not separate;
 var_frac↔Exc is also tautological (`c1_rethink_concentration.md`).
 
-**P0 now:** prove **(HC½)** `‖G−λ‖_{2k} ≤ (3/2)√k ‖G−λ‖_2` for `F<0.9`
-off `(24,7,73)` — empirically `C_*≤1.5⇒N̄≤pois` with 0 exceptions
-(`c1_hypercontractive.md`). Spike escape = hypercontractive deficit.
+**P0 now:** prove **(HC₂)** `κ₄ ≤ 3(Fλ)²` for `F<0.9` off `(24,7,73)`
+(≡ `ρ₂≤1.1`); empirically implies `C_*≤1.5` and max OK.
+See `c1_hc_kappa4.md`, `c1_hypercontractive.md`.
 
 ---
 
