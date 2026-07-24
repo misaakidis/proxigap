@@ -12,6 +12,12 @@ physics literature that names spacetime-as-computation); and we instantiate the
 **holographic machine** on our **specific** crystals — smooth-domain code crystals —
 whose records are holograms until they melt.
 
+**Contribution sentence:** We model holographic machines whose computational spacetime
+lives on information crystals; we contribute worst-case melting / proximity-gap
+mathematics for the smooth-domain code crystals that host those machines, plus working
+artifacts. Formal packaging: `notes/RESEARCH_hm_formalization_gaps.md`
+(`HM = (C,S,δ,E,Σ,V)`).
+
 ---
 
 ## Definitional stack (locked)

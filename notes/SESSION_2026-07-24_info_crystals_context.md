@@ -526,3 +526,8 @@ lives on the surface.*
 2. Acceptance test for general information crystal.  
 3. Three-meter ledger (prove / query / soundness).  
 4. One sentence: model vs theorem contribution.
+
+**RESEARCHED 2026-07-24:** all four closed in
+`notes/RESEARCH_hm_formalization_gaps.md` — HM=`(C,S,δ,E,Σ,V)`; `(L,I)`+acceptance
+test+non-examples; three-meter ledger; contribution sentence; surface/seam/C1→machine
+first passes. Editorial remaining: fold into narrative body.
