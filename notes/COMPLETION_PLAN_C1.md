@@ -540,6 +540,13 @@ DERIV: Plancherel ΣS=−1, ΣS²=p−N; π-walk on C_μ; μ=6+p≡1(4) ⇒ 2-an
 ★ is the unique (32,8) prime with μ=6 and has L=1.93>1.22. Free angles do not
 save Taylor-(B). Next: exception certificate vs non-Taylor (B) at ★.
 
+## 4θ. Exc_B={★} dense-band max certificate (2026-07-24)
+→ `b_exception_certificate.md`, `experiments/b_exception_certificate.py`
+
+Census dens≥18, C≤1.2e7, even n≤32: 0 F≥1; Taylor-(B) fails only at ★;
+★ has N̄/poisMax=0.988≤1. Dense-band C1 max = Taylor-(B) off Exc_B + direct
+max check on Exc_B. Uniform L4 through ★ optional/open.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
