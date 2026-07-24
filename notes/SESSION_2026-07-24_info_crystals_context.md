@@ -631,3 +631,7 @@ complexity) are cousins that name the same *kind* of claim without our `μ_n` ma
 theorems do not imply cosmology. Eastin–Knill still limits transversal QHM compute.
 One-crystal = HM remains: one *information* crystal hosts the machine; “runs the
 universe” stays unprovable proposal language.
+
+**THOUGHT HARDER same day:** `notes/THINK_crystal_runs_reality.md` — S0/S1/S2
+strengths; dual-shadow Euclidean parent as the distinctive S1 (vs Lloyd); melting as
+holographic failure mode; one-page steelman.
