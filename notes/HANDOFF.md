@@ -5,6 +5,13 @@ user. Read this first. The discipline of this whole effort: state exactly what i
 MEASURED, what is CONJECTURAL, and what is ANALOGY — and never let the (beautiful) physical framing
 masquerade as the contribution.*
 
+> **⭐ FOR C1 CONTINUATION, READ FIRST: `CAMPAIGN_STATE_AND_NEWMATH_INTUITION.md`** — the durable
+> distillation of where C1 stands (= Elliott–Halberstam for the Class-C monodromy family; ONE named
+> open lemma; the `C=4` moment-wall is now a two-sided theorem; the `w=2` case is d⁴-forced) and,
+> crucially, the **new-math intuition** (attack the TRACE not the dimension; it's a PERIOD problem not
+> a statistics one; the fixed-κ dodge; believe the self-averaging). That note + FLAGSHIP §6 are the
+> C1 spine.
+
 ## 1. THE PROJECT AND THE REAL CONTRIBUTION
 Context: Ethereum Foundation Proximity Prize; ePrint 2026/680 (worst-case Reed-Solomon list
 decoding / MCA / proximity gaps on smooth 2-power domains mu_n subset F_p^x).
