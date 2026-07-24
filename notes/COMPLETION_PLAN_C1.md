@@ -533,6 +533,13 @@ DERIV: e_j via Newton from π_k=S(kv); S=μ^{-1}(-1+Σ χ̄G). (B★) depends on
 μ−1 Gauss sums (★: μ=6). |S|/√p alone does not separate fails. Next: small-μ
 Newton-orbit bound (not peel \|cos\|).
 
+## 4η. μ=6 structure; L≤1.22 at ★ refuted (2026-07-24)
+→ `a1_mu6_structure.md`, `experiments/a1_mu6_structure.py`
+
+DERIV: Plancherel ΣS=−1, ΣS²=p−N; π-walk on C_μ; μ=6+p≡1(4) ⇒ 2-angle family.
+★ is the unique (32,8) prime with μ=6 and has L=1.93>1.22. Free angles do not
+save Taylor-(B). Next: exception certificate vs non-Taylor (B) at ★.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
