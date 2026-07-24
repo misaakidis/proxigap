@@ -575,6 +575,13 @@ Directions: (D1/P1) full-plane Newton majorant; (D2) Lee–Yang discrepancy;
 (D3) Rényi moment ladder; (D4) quotient-Fano; (D5) free-fermion; (D6) orbit gas.
 Priority: DP + Newton majorant theorem shape.
 
+## 4ν. Automata lens (2026-07-24)
+→ `c1_automata_lens.md`
+
+Pascal/GF is a weighted automaton on μ_n; DP = run it; small-μ Newton = cycle
+DFA. New tests: transfer coherence Coh↔K_eff; Nerode index as liquid predicate.
+Organizes (D1–D6), does not replace Weil/Newton.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
