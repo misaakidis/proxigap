@@ -498,6 +498,13 @@ DERIV: G(λs₁,λ²s₂)=G(s₁,s₂); on s₂=0, values constant on μ_n-orbit
 ⇒ multiplet = one orbit. Exact G(s₁,0)=Z/p+p^{-1}Σ_{u≠0}B(u)ψ(−us₁) with
 B=exp sum on {Σa²=0}. κ₄ scale nε⁴/((p²−1)λ). Next: bound B or axis L⁴.
 
+## 4β. B(u) quotient DFT on F_p^*/μ_n (2026-07-24)
+→ `b_u_quotient_dft.md`, `experiments/b_u_axis_fourier.py`
+
+DERIV: B orbit-constant; G(·,0)=Z/p+p^{-1}(β∗τ) on Γ=F_p^*/μ_n (even n).
+★ has ν=3 ≅ C_3. Checked (♡′). K_B(★)=0.59 (B cancels); failure is eps in (♯).
+Next: bound Σ_Γ ε^4 via hatβ·hatτ (finite on small ν).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
