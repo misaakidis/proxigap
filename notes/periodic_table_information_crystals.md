@@ -10,10 +10,19 @@ companion: tex/periodic_table_information_crystals.html.*
 
 ## 0. The verdict up front
 
-There is exactly ONE genuine periodic table in this project, and it is Part I's:
-the arithmetic table of μ_n ⊂ F_p^×, n = 2^k. It passes the two load-bearing Mendeleev
-criteria — an exact ordering invariant and an exact recurrence law — as theorems, not
-observations. The crystalware side does NOT get a periodic table: ⊳ it ships as "the
+> **RETHINK (2026-07-24).** There is exactly ONE exact **splitting chart** in this
+> project — Part I's arithmetic chart of μ_n ⊂ F_p^×, n = 2^k — and "**periodic
+> table of information crystals**" is a pedagogical **alias** for that chart, not a
+> claim that we discovered a new clustering of primes. Columns / densities / `f` are
+> classical Chebotarev–Dirichlet (+ STARK "FFT-friendly" folklore for the noble
+> columns). What the chart *adds* is the chemistry atlas: `(ε,t)` fingerprint,
+> chemistry-vs-mass, noble trichotomy as one structure, exceptional placement,
+> isotope reading. See `periodic_table_meaning_and_lean.md` §0.
+
+The chart passes the two load-bearing Mendeleev *criteria* — an exact ordering
+invariant and an exact recurrence law — as theorems, not observations (Artin
+reciprocity of an abelian tower). That does **not** make it a new Mendeleev table of
+primes. The crystalware side does NOT get a periodic table: ⊳ it ships as "the
 crystalware organ grid" (a licensed catalog in Mendeleev FORMAT), because the scorecard
 (§5) shows it fails both load-bearing criteria, and calling it a periodic table would be
 the layout-gimmick move its own prior-art report documents (Constable 2019).

@@ -6,6 +6,33 @@ matter." Round run with two Opus verification agents (splitting-chart + deployed
 fields; Lean/Mathlib survey at the pinned commit). Companion:
 periodic_table_information_crystals.md (the judged table itself). No HTML this round.*
 
+## 0. RETHINK (2026-07-24) — chart first, table as alias
+
+The banner "periodic table of information crystals" over-sells *discovery of a
+clustering of primes* and under-sells *what the chart does for crystals*.
+
+**Classical (not ours):** columns = `p mod 2^k`; densities = Chebotarev = Dirichlet;
+`f = ord_{2^k}(p)`; complete split iff `p ≡ 1`; STARK/crypto "FFT-friendly" /
+2-adicity already names the noble `p ≡ 1` column (Circle STARKs the `p ≡ −1` side).
+
+**Ours (the atlas):** fingerprint `(ε,t)` = closed-form trajectory of `f` up the
+whole tower; chemistry vs mass (G-class / fold / NTT-vs-circle fixed by cell;
+`log p` only for melting margins); noble-column trichotomy as one structure
+(ε=1 → NTT; ε=3 → circle; interior → ECFFT); exceptional primes as in-column
+anomalies (placed, not explained); isotope reading (`p=17` and BabyBear = same
+element, different mass).
+
+**Punchline:** *The table is not a new clustering of primes; it is the atlas that
+turns classical Frobenius classes into information-crystal chemistry.*
+
+**Naming rule.** Theorems / Lean / formal prose: **splitting chart** (or "2-power
+cyclotomic splitting chart"). Pedagogical alias, once: "periodic table of
+information crystals" — with the three-senses guard and an explicit prior-art
+sentence on FFT-friendly / 2-adicity. Do **not** claim a new Mendeleev law for
+primes, nor class-group explanations of columns (session explorers: NO-BRIDGE /
+KILL). Storyline: Movement I front-matter figure, not a contribution claim;
+Mendeleev scorecard stays notes-hygiene, demoted in any paper-facing cut.
+
 ## 1. What the table is — three depths, now verified
 
 **Surface.** An exact classification chart of the prime ensemble: rows = tower levels

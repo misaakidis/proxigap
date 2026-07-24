@@ -177,3 +177,25 @@ Four explorers → unanimous **no flagship transfer**:
 - Iwasawa → C1: KILL (quantifier mismatch: tower layers vs prime isotopes).
 
 Optional Appendix-B: one fence paragraph on conjugation’s two roles.
+
+---
+
+## 12. Rethink the table (same day)
+
+**Problem:** "periodic table of information crystals" over-sells novelty of prime
+clustering (Dirichlet / cyclotomic splitting / FFT-friendly 2-adicity already exist)
+and under-sells the chemistry atlas.
+
+**Lock:**
+- Formal name: **splitting chart of the 2-power cyclotomic tower**.
+- Alias (once, pedagogical): periodic table of information crystals — with
+  three-senses guard + prior-art sentence on 2-adicity.
+- Punchline: *not a new clustering of primes; the atlas that turns classical
+  Frobenius classes into information-crystal chemistry.*
+- Ours: `(ε,t)` fingerprint; chemistry vs mass; noble trichotomy; exceptional
+  placement; isotope reading (`p=17` ∼ BabyBear).
+- Not ours: the columns themselves; class-group explanations (§11).
+- Storyline: Movement I front-matter figure, not a contribution claim.
+
+Edits: `periodic_table_meaning_and_lean.md` §0; softened §0 of
+`periodic_table_information_crystals.md`.
