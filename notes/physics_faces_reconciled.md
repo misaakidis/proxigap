@@ -1,0 +1,81 @@
+# Reconciling all the physics faces — and whether the syndrome gas is the RIGHT object
+
+*2026-07-24. Two questions: (1) how do all the accumulated physics analogies relate to
+the "determinantal syndrome gas"? (2) how are we SURE this is the right object? The
+second is answered honestly — including the ways we are NOT sure.*
+
+---
+
+## 1. The faces are not rivals — most are facets or projections of ONE gas
+
+The object: G(z) = #{m-subsets of μ_n with power-sum syndrome z} = the occupation field
+of a lattice gas (C(n,m) particles on ~p^w sites). N̄ = max_z G(z). Everything else is a
+facet, a regime, or a limit of this — grouped by whether it is LITERAL (a mathematical
+fact about the gas) or ANALOGY (a framing that rhymes but is not the object):
+
+| face | LITERAL / ANALOGY | which facet of the gas |
+|---|---|---|
+| **syndrome gas** | LITERAL (it IS G(z)) | the object itself |
+| **RMT / Sato–Tate (USp(2))** | LITERAL (the monodromy) | the microscopic 2-pt law → the anti-bunching (repulsion) |
+| **sheaf cohomology tr H¹_c** | LITERAL (Grothendieck–Lefschetz) | the cumulants of the gas, exactly |
+| **determinantal point process** | ANALOGY (statistics only) | the sub-Poisson occupation in the dense phase |
+| **spin glass** | ANALOGY | the QUENCHED disorder (over primes p); N̄ = ground-state; self-averaging = replica-symmetric, exceptional primes = RSB-like |
+| **MBL / ETH** | ANALOGY | thermal (liquid, self-averaging) vs localized (condensed, exceptional) |
+| **Griffiths / rare regions** | ANALOGY | the exceptional primes = rare regions driving the tail |
+| **Harris criterion** | ANALOGY | RG relevance of the disorder = do exceptional primes survive asymptotically |
+| **SDRG / folding tower** | ANALOGY | the FRI 2-power folding hierarchy on μ_{2^r} |
+| **Landauer / entropy** | ANALOGY | the information cost of the fold; Shannon↔Boltzmann bookkeeping |
+| **holography / GOS area law** | ANALOGY (but tight) | the moments are BOUNDARY-controlled (Swan_∞); bulk 4^k on the boundary |
+| **Bekenstein / two-place height** | ANALOGY | the floor–ceiling squeeze bounding the entropy log N̄ |
+| **black hole / replica wormhole** | ANALOGY | the large-deviation TAIL; connected saddle = the cumulant (§9.6) |
+| **condensation (BEC)** | ANALOGY (sharp) | N̄≫typical = one site macroscopically occupied = exceptional |
+
+**One-line reconciliation.** RMT gives the gas its repulsive two-point law; the sheaf
+gives its cumulants exactly; the gas's phases are the thermal/localized (ETH/MBL),
+liquid/condensed (BEC), replica-symmetric/broken (spin-glass) dichotomies; its disorder
+is over primes (Griffiths/Harris); its boundary controls its bulk (holography); its tail
+is the gravitational replica (black hole). **They all describe ONE field G(z) from
+different observables.** No contradiction — the earlier "8 faces all hit the same wall"
+is because they are the same object, and the wall is the quenched max_z of that object.
+
+## 2. How sure are we this is the RIGHT object? — three things we ARE sure of, three we are NOT
+
+### We ARE sure (these are theorems / definitions, not vibes):
+1. **The gas is LITERAL, not an analogy.** G(z) = #{m-subsets : syndrome = z} is the
+   DEFINITION of the C1 quantity (N̄ = max_z G(z), from the campaign statement). It is not
+   "C1 is like a gas" — G(z) is an occupation field, full stop. Every other physics face
+   is analogical; the gas is a renaming of the object into stat-mech language. That
+   privileges it: any correct framing must reduce to statements about G(z).
+2. **The reductions are exact.** cumulants of G = tr(Frob|H¹_c(𝓕^{⊗j})) by
+   Grothendieck–Lefschetz (§5l) — a THEOREM, not a metaphor. So the gas ↔ sheaf
+   cohomology link is rigorous.
+3. **It produced falsifiable observables.** The Fano factor F=Var/Mean is a concrete
+   measurable that the gas framing SUGGESTED, and measuring it (a) confirmed sub-Poisson
+   repulsion in the dense regime, (b) CAUGHT an over-claim (F>1 in the crossover). A
+   framing that yields checkable numbers — and that the numbers can refute — is doing
+   real work, not decoration.
+
+### We are NOT sure (the honest limits):
+1. **The proof object is the SHEAF, not the gas.** The gas is the right PHYSICAL object
+   (the literal field, good for intuition + observables); but the proof of C1 lives in
+   tr H¹_c(𝓕^{⊗2k}) and its sub-Poisson tail bound (Lemma X). The gas tells you WHAT to
+   prove (no condensation) and gives the order parameter; it does not tell you HOW. "Right
+   object for understanding" ≠ "right object for the proof."
+2. **No framing — gas included — has cracked the quenched wall.** The gas gave the
+   moment→max bridge and the condensation picture, but the uniform sub-Poisson bound to
+   depth log p is still open. The gas reorganizes the difficulty; it does not remove it.
+3. **The campaign is a graveyard of framings that were "annealed-only" or "export-only".**
+   RMT, spin-glass, SDRG, Landauer, holography each looked illuminating and each stopped
+   at the same wall. That history counsels humility: the gas produced observables (a good
+   sign the others lacked), but "produces observables" is necessary, not sufficient, for
+   "will yield the proof." Until Lemma X falls, the gas is the best-supported LITERAL
+   framing, not a proven-productive one.
+
+### Net
+We are sure the syndrome gas is the correct LITERAL object (it is the definition, its
+cumulants are the sheaf trace by a theorem, and it yields refutable observables). We are
+NOT sure it is the object that will PROVE C1 — that is the sheaf cohomology, and the
+proof (Lemma X = uniform sub-Poisson tail) is open. The physics faces are facets of the
+one gas, reconciled; the gas is privileged among them by being literal and generative;
+but privilege among framings is not a proof, and the campaign's history says to hold even
+a good framing loosely until the wall actually falls. C1 [OPEN].
