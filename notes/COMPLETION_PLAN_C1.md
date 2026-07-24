@@ -395,6 +395,13 @@ Exact: F₀=(1/(C p²))Σ_{≠0}|A(u,v)|². Census: uniform F≤1−δ on dens�
 (false liquids (24,12,193), (32,8,353) at dens∈[6,8)). Working hypothesis:
 dens≥10 ⇒ F≤0.76 (δ≈1/4) in-range. (A) still OPEN under a raised density floor.
 
+## 4m. dens≥10 validated + quadratic-axis mechanism (2026-07-24)
+→ `fano_floor_chars_probe.md`
+
+Expanded census: dens≥10 has **0** false liquids (F≤0.76). False liquids are
+**axis-v** (`u=0`) excesses with `|A(0,v)|²/C~10³`. Sharpen (A)→(A0) density floor
++(A1) bound on `Σ_v|A(0,v)|²`. Next sheaf target: pure quadratic m-subset sums.
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
