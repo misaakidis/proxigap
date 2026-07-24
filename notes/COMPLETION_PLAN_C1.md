@@ -526,6 +526,13 @@ DERIV: A_c=Σ_j B(c,j)B(c,m−j). Empirically L_max=L_maj from K-profile.
 ★: B(j)=(−1)^j K(j)√c_j on anti-aligned coset ⇒ K_eff≈2.78 > budget 2.21.
 Same ↑K disease as FALSE/(♠′). Goalpost: K_eff≲2.21 or break alternating lock.
 
+## 4ζ. Newton + μ_N-Gauss sums (2026-07-24)
+→ `a1_newton_gauss_S.md`, `experiments/a1_newton_gauss_S.py`
+
+DERIV: e_j via Newton from π_k=S(kv); S=μ^{-1}(-1+Σ χ̄G). (B★) depends on
+μ−1 Gauss sums (★: μ=6). |S|/√p alone does not separate fails. Next: small-μ
+Newton-orbit bound (not peel \|cos\|).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
