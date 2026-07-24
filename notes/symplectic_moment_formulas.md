@@ -346,6 +346,33 @@ CONFIRMED; the 4^k multiplicity-weighted case is the sharpened open target.
     modulus), uniformly for k≤log p, p∉Exc. The pieces' O(√p) cancellation is done;
     their mutual independence/quadrature-addition is what remains.
 
+## 5h. The final δ* (2026-07-24, `delta_star.py`) — measured, with the honest caveat
+
+δ* := the self-averaging discrepancy exponent, |R_k(p)| ∼ p^{1/2+δ*}, where
+R_k(p) = Σ_t a_t^{2k} − (p−1)C_k = −tr(Frob|H¹_c(𝓕^{⊗2k}))/p^k (Kloosterman model).
+δ*=0 ⟺ square-root cancellation ⟺ full self-averaging (worst=typical up to logs =
+capacity).
+
+**Measured δ*(k):** k=1: R_1≈0; k=2: −0.50 (|R_2|∼p^0); **k=3: +0.07 (≈0, sqrt-
+cancellation — our w=2 case is SAFE)**; k≥5: fit gives +0.5…+0.8.
+
+**The k≥5 numbers are a SMALL-SAMPLE ARTIFACT — do NOT bank them.** |R_k|/√p is
+NON-MONOTONIC in p (k=6: 3.6, 135, 183, 37, 108 — drops at p=4099), so the 5-point
+log-log fit reads arithmetic SCATTER as growth. Same trap as the earlier p≤577
+"threshold" artifact. The trustworthy statement: |R_k| ≤ dim H¹_c·√p (trivial) and is
+consistent with ∼√(dim)·√p, but the exponent is not cleanly measurable at n=5 primes.
+
+**HONEST FINAL δ*:**
+    δ* = 0 at fixed low depth (k≤3; the w=2/k=3 case is safe).
+    δ* at the bridge-critical depth k∼log p is UNRESOLVED (scatter-dominated).
+For these primes log p≈9, so k∼9 IS the required depth — exactly where the
+measurement collapses. The data does NOT establish δ*=0 there and does NOT rule out
+δ*>0. A positive δ* (self-averaging failing at asymptotic depth) is not excluded.
+This IS the PF4c k-uniformity gap, now with teeth: the decisive regime is empirically
+hard even to measure. Owed: a robust δ*(k) at k∼log p (many more primes, quantile/
+median statistics, not a 5-point fit) before ANY asymptotic δ* — zero or positive —
+is claimed. C1 [OPEN]; δ* proven 0 only at fixed depth.
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
