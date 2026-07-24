@@ -470,6 +470,20 @@ de-correlation bound along B_Γ(j)=B_Γ₀(j)+ψ(vg)B_Γ₀(j−1).
 |B|-maximizing v*, FALSE has constructive alignment (cos*≳0.7); good liquids
 often destructive. Next: L² energy induction or global subgroup methods.
 
+## 4x. Strategic review — reorient (2026-07-24) → `a1_strategic_review.md`
+
+dens≥10 is finite for fixed (n,m); asymptotic (♠′)/Pascal chase was the wrong
+primary. Expanded census **refutes dens≥10 Fano floor**: new fails (28,9,197)
+Q-heavy and (30,8,211) M-heavy. Working floor dens≥18 (0 fails in enumerable
+set). Priority: **(B) κ₄ on true liquids** (⋆), then (A2) M; (A1) mean-square
+only as needed for exceptions — stop pointwise Pascal spine.
+
+## 4y. (B) unique dens≥18 fail = ⋆(32,8,97) (2026-07-24)
+→ `b_kappa4_dens18.md`, `experiments/b_kappa4_dens18.py`
+
+17 dens≥18 F<1 cells sampled: Taylor-(B) fails only at ⋆ (κ₄/λ=745 vs need
+178). Next: classify/bound κ₄ at ultra-dense (32,8,97).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
