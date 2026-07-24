@@ -157,19 +157,19 @@ corrected baseline — ★'s status may honestly change from “max OK” to
 
 ## 3. Ranked next actions
 
-| # | action | type | cost |
-|---|---|---|---|
-| 1 | DP point-count (kill `C≤1.2e7`; full prize incl. `(32,16)`) | infra | hours |
-| 2 | (P1) Newton majorant lemma + census test, full plane | proof + test | ~1 day |
-| 3 | (D3) moment-interpolation test at ★ and `(24,7,73)` | test | minutes |
-| 4 | (D6) quotient-baseline recompute of both certificates | bookkeeping | hours |
-| 5 | (D4) quotient-Fano as liquid predicate | test | hours |
-| 6 | (D2) discrepancy ↔ `K_eff` correlation | test → proof | ~1 day |
+| # | action | type | cost | status |
+|---|---|---|---|---|
+| 1 | DP point-count (kill `C≤1.2e7`) | infra | done | **[EMP]** 285 cells |
+| 4→ | (D6) orbit baseline | bookkeeping | done | **[EMP]** ★ flips |
+| 5→ | (D4) quotient-Fano | test | done | **[REFUTE]** F_bulk; use `z_max` |
+| 2 | (P1) Newton majorant lemma + census, full plane | proof + test | ~1 day | **P0 now** |
+| 3 | (D3) moment-interpolation at soft Exc | test | minutes | open |
+| 6 | (D2) discrepancy ↔ `K_eff` | test → proof | ~1 day | open |
 
-**Highest leverage: #1 + #2 together.** DP makes the census total; the Newton
-majorant is the first *pointwise, unconditional, provable* bound that covers
-Q, M, and κ₄ in one statement. Certificate shape becomes “Newton majorant +
-finite check on the residue” — a theorem, not a census.
+See `c1_dp_quotient_census.md`: removing the C-bound expands `Exc_max^F` from
+1 to 12 cells. **Highest leverage is now (P1)** — census exception lists do
+not close. Spike predicate `F<1∧z≤4.5⇒max OK` is a useful sufficient lemma
+to prove; residue still needs Newton / discrepancy.
 
 ---
 

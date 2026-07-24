@@ -56,7 +56,9 @@ So prize-range max = Fano liquid predicate + two short lists:
     Exc_max^F = {(24,7,73)},
     Exc_B     = {(32,8,97)}   (L4/Taylor only; max OK).
 
-Caveat: `C>1.2e7` / odd `n` / dens&lt;6 still open; DP (directions #1) removes
-the C-bound.
+Caveat: `C>1.2e7` / odd `n` / dens&lt;6 still open. **Update (same day):** DP
+removes the C-bound (`c1_dp_quotient_census.md`); on the extended band the
+predicate `F<1⇒max OK` gains **11 more exceptions** — the unique-exception
+shape above is C-bound-specific.
 
 C1 [OPEN].
