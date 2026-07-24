@@ -583,3 +583,51 @@ is holographic encoding — bulk timespace on the holograph, surface readable.
 **Naming rule:** HM = bit-hosted classical holographic machine (deployed path).  
 QHM = qudit-hosted quantum holographic machine (promising native-field path).  
 Same architecture rhyme (crystal → timespace → surface holograph); different matter and compute obligations.
+
+---
+
+## 26. “Crystal runs reality” — proposal grade, not a theorem
+
+*2026-07-24. User: goal is one crystal = HM, or prove a crystal can run the
+universe; fundamental proposal; believes Euclidean geometry is already present.*
+
+### What we already have (Euclidean — two different meanings)
+
+| Object | Tag | Role |
+|--------|-----|------|
+| Parent `ℤ[ζ_n]` as **Euclidean ℤ-lattice** rank `φ(n)` | EXACT | Algebraic geometry of the parent crystal |
+| Crystallographic restriction on **periodic Euclidean space** | EXACT | Forces quasicrystal sibling for `n≥8` |
+| Pedraza / AdS: **Euclidean path-integral** state prep | THEIR lit | Physics “computing spacetime” cousin |
+| Our AIR timespace | EXACT | Discrete computational spacetime — not continuum E⁴ |
+
+Do not conflate: Euclidean *lattice* (number theory) ≠ Euclidean *spacetime signature*.
+
+### Can we *prove* the crystal runs the universe?
+
+**No.** That is Lloyd / digital-physics / “universe is a QCA” territory — consistent
+proposals, not theorems. Claiming a proof would break IT-audience discipline.
+
+### What we *can* propose (fundamental framing)
+
+**Proposal (metaphysical / Appendix-B grade):** Reality’s computable content is
+hosted on information crystals — lattices whose information properties are
+holographic. Observable physics is the **surface**; bulk computational spacetime
+is the encoded run. Our code crystal / QHM are **laboratory-scale instances** of
+that architecture; Lloyd (universe as quantum computer) and Pedraza (spacetime
+complexity) are cousins that name the same *kind* of claim without our `μ_n` math.
+
+**Dictionary (proposal only):**
+
+| Reality talk | Our object |
+|--------------|------------|
+| Substrate | Information crystal `(L,I)` / parent `ℤ[ζ_n]` |
+| “Geometry” | Euclidean parent lattice + geometric quasicrystal shadow; continuum GR not derived |
+| Dynamics | Transitions `δ` on computational spacetime |
+| Why local experience | Holographic surface / few probes |
+| Lab proof-of-concept | HM (bits) / QHM (qudits) |
+| Failure mode | Melting — holography ceases |
+
+**Fence:** this is a **worldview attachment** to the HM model, not Part I. Melting
+theorems do not imply cosmology. Eastin–Knill still limits transversal QHM compute.
+One-crystal = HM remains: one *information* crystal hosts the machine; “runs the
+universe” stays unprovable proposal language.
