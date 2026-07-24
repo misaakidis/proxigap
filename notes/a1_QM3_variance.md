@@ -78,7 +78,8 @@ So mid-j control ⇔ **fourth-moment / additive energy of the j-subset sums of
 |---|---|
 | Q_M3 = ((m+1)/C) Σ_j Var(ρ_{j,m−j}) | **[DERIV]+checked** |
 | mid-j dominates | **[EMPIR]** |
-| (A1★″) variance bound | **[OPEN]** |
+| mid-j → (♠) \|B\|≤K√c_j | **[DERIV]+EMPIR** → `a1_midj_energy.md` |
+| prove (♠) on μ_N | **[OPEN]** |
 | (A2) M, (B) κ₄ | still separate |
 
 C1 [OPEN].

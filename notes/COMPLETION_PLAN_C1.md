@@ -450,6 +450,12 @@ Next: prove Q_M3 bound = mean-square of subset-sum energies on Γ (A1★″).
 Exact: Q_M3=((m+1)/C)Σ_j Var(r_j∗r_{m−j}) on μ_{n/2}. Mid-j dominates.
 (A1★″)⇔Σ Var(ρ)≤C((1−δ)−M)/(m+1). Next: 4th-moment bound on B(v,⌊m/2⌋).
 
+## 4u. Mid-j energy → √c_j cancellation (2026-07-24) → `a1_midj_energy.md`
+
+H1 majorant (max|B|²·Σ|B|²)/p² is ~1.2× tight. Base |S|/√p always friendly.
+FALSE/⋆ have K=|B|/√c_j≈5 vs liquids K≈1–3. (A1★″′)∶ |B(v,j)|≤K√C(N,j) on
+μ_N (v≠0). Next: prove (♠).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
