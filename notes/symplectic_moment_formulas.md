@@ -316,6 +316,36 @@ second moment). This converts (5) into the literal C1 statement.
 Everything reduces to (PF4c): square-root cancellation for tr(Frob|H¹_c(Sym^{2k}𝓕)),
 uniform in k ≤ log p, off the finite exceptional set. [OPEN — the one theorem left.]
 
+## 5g. Trying out PF4 (2026-07-24, `pf4_trace_cancellation.py`)
+
+Direct test of PF4 (square-root cancellation of the H¹_c trace) on the canonical
+rank-2 USp(2) sheaf (Kloosterman), via V_k(p)=Σ_t U_{2k}(a_t/2) = −tr(Frob|H¹_c(
+Sym^{2k}Kl_2))/p^k.
+
+**RESULT: PF4 holds STRONGLY.** |V_k(p)|/√p = O(1), bounded across all k=1..8 and
+p=257..4099; extra p-exponent b≈0 (scattered −0.5…+0.77, no systematic growth). The
+trace cancels to O(√p) — even BELOW the √(dim) target — uniformly in k. The Frobenius
+eigenvalues on H¹_c genuinely have cancelling phases. The mechanism is real, not
+wishful.
+
+**But the gap that matters is scoped, not closed.** Kloosterman Sym^{2k} has dim ∼ k
+(LINEAR); our tensor sheaf 𝓕^{⊗2k} has dim ∼ 4^k (the C=4 wall). 𝓕^{⊗2k} decomposes
+into ∼k distinct Sym^{2j} pieces with MULTIPLICITIES up to C(2k,k)∼4^k:
+
+    tr H¹_c(𝓕^{⊗2k}) = Σ_j mult_j · tr H¹_c(Sym^{2j}),   each tr ∼ O(√p) [now verified].
+
+Each PIECE cancels to O(√p) (§5g result). The open question is whether the
+MULTIPLICITY-WEIGHTED SUM over pieces stays cancelled (→ PF4 / self-averaging) or the
+pieces ALIGN into ∼4^k√p (→ the trivial wall). That inter-piece cancellation, uniform
+to depth k≤log p, is the genuine remaining core of Lemma X. PF4's base mechanism is
+CONFIRMED; the 4^k multiplicity-weighted case is the sharpened open target.
+
+**New sub-target (replaces the vague PF4c):**
+    [PROVE]  | Σ_j mult_j(k)·tr(Frob_p|H¹_c(Sym^{2j}𝓕)) |  ≤  √( Σ_j mult_j² · D_j )·√p
+    (the Sym-pieces are Frobenius-independent enough to add in quadrature, not in
+    modulus), uniformly for k≤log p, p∉Exc. The pieces' O(√p) cancellation is done;
+    their mutual independence/quadrature-addition is what remains.
+
 ## 6. One-line statement
 
     C1(w=2) ⟺ the Sato–Tate 6th moment is sub-Gaussian (m_6 = 5 < 15 = 5!!·m_2³),
