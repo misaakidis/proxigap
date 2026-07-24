@@ -99,8 +99,9 @@ argument that outputs `√c_j`, not `p^{j/2}`.
 | Var ↔ `|B|⁴` mean | **[DERIV]** |
 | H1 ~1.2× tight | **[EMPIR]** |
 | base `|S|/√p` friendly always | **[EMPIR]** |
-| need (♠) `|B|≤K√c_j` | **[DERIV]** from H1+budget |
-| prove (♠) for `μ_N` | **[OPEN]** — next |
+| need (♠) \|B\|≤K√c_j | **[DERIV]** from H1+budget |
+| (♠′) mid-j only; FALSE=↑K(j) | **[EMPIR]** → `a1_subset_cancellation.md` |
+| prove Pascal de-correlation | **[OPEN]** |
 | (A2) M, (B) κ₄ | still separate |
 
 C1 [OPEN].

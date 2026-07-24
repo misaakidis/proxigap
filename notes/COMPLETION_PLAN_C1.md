@@ -456,6 +456,13 @@ H1 majorant (max|B|²·Σ|B|²)/p² is ~1.2× tight. Base |S|/√p always friend
 FALSE/⋆ have K=|B|/√c_j≈5 vs liquids K≈1–3. (A1★″′)∶ |B(v,j)|≤K√C(N,j) on
 μ_N (v≠0). Next: prove (♠).
 
+## 4v. (♠′) census: FALSE = increasing K(j) (2026-07-24)
+→ `a1_subset_cancellation.md`
+
+K≤3 for all j refuted by liquid (32,8,257). Need mid-j K(⌊m/2⌋)≲3–4.
+FALSE: K(j) monotone ↑ (coherent buildup); liquids: flat/↓. Next: Pascal
+de-correlation bound along B_Γ(j)=B_Γ₀(j)+ψ(vg)B_Γ₀(j−1).
+
 ## 5. Discipline (unchanged)
 Pun-guard every physical framing (framing vs lever; tag FORMULA/PARALLEL/FRAMING).
 Adversarially judge any claimed advance before banking a word. Commit + push each
