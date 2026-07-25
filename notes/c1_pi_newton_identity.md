@@ -428,6 +428,51 @@ question is even visible.
 
 ---
 
+## 2h. Conditioning on eligibility: the excess is ~45×, not ~7×
+
+The `7×` figure averages over reps that **cannot possibly** satisfy `q | Res` on size grounds.
+Measured at `n=32` (3000 window-`both` reps sampled from 37 969 Aut-reps):
+
+| quantity | value |
+|---|---|
+| median `\|Res(Φ_16, f)\| / q` | **0.170** (typically ~6× *too small*) |
+| `φ` = fraction with `\|Res\| ≥ q` (**necessary** for `q\|Res`) | **415 / 3000 = 0.1383** |
+| mean `1/q` over sampled window primes | 0.000522 |
+| naive rate `≈ 1/q` | 0.000522 |
+| size-aware rate `≤ φ/q` | 0.000072 |
+| corpus observed `384/117504` | **0.003268** |
+
+```text
+excess over naive       =  6.3×        (vs 7.02× using the exact 23-prime mean; the
+                                        difference is which primes the sample drew)
+excess over size-aware  =  45.2×
+```
+
+**Conditional statement.** Among reps that *can* work (`|Res| ≥ q`, 13.8% of the stratum),
+
+```text
+P( q | Res  |  eligible )  =  0.003268 / 0.1383  =  0.0236   ≈  45 × (1/q).
+```
+
+`1/q` remains the right null *for eligible reps*: `|Res|` then ranges over `[q, ≈410q]`, which holds
+`≈410` multiples of `q` in a range of size `≈410q`. So the 45× is a genuine excess, not a
+normalisation error.
+
+> **The `7×` understates the anomaly by a factor of `1/φ ≈ 7`.** It conflates "didn't happen because
+> it couldn't" with "didn't happen because it's rare". The structural excess — what §2e attributes to
+> gas clustering — is **~45×**, and `c1_fold_sieve.md` §2.1's `≪ 1/q` target is therefore ~45× wrong
+> in the *unfavourable* direction on the only informative stratum, not ~7×.
+
+Trend consistency: median `|Res|/q` moves `0.061 → 0.170` and `φ` moves `≈0.015 → 0.138` from
+`n=16` to `n=32` — the size bar loosens with `n` exactly as the ceiling table (§2f) predicts, so at
+`n = 64` the eligible fraction should be near 1 and the raw and conditional excesses should converge.
+**That is the cheap falsifiable prediction** of this whole picture: if `φ(64) ≈ 1` and the raw excess
+at `n=64` is still `≈ 45×`, gas clustering is real and `n`-stable; if the raw excess drops toward
+`1×`, then `1/q` was right all along and both the `n=16` zero and the `n=32` excess were finite-size
+effects in opposite directions.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
