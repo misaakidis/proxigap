@@ -120,3 +120,26 @@ way — from crystals' information properties back to machines.
   the holograph and the lineage that coined the word (BFLS) — not metaphorical).
 - GO for writing the paper (nothing drafted until then).
 - Candidate Amendment 7 (ban "norm residue") — pending ratification.
+
+## Movement I storyline — RATIFIED refinement 2026-07-25
+
+Movement I's four beats (grow / classify / melt / disorder) are unchanged, but the *thesis* they
+hang on is now fixed, and two structural beats were added. See
+`NARRATIVE_general_vs_specimen_balance.md` §8 and `paper_terminology_policy.md` **Amendment 8**.
+
+- **Spine:** host dependence factors into three strata — **type** (congruence-visible,
+  `p mod 2^k`), **scale** (`log p`), **residue** (visible only to `ℤ[ζ_n]` arithmetic). The
+  past-Johnson problem lives entirely in the residue, so **C1 is the name of the residue
+  stratum**, not an auxiliary hypothesis. *Retired:* the two-way type/scale (orig.
+  chemistry/mass) split — it implied soundness is a function of the residue class, which is
+  false. The single proved crossing from type into soundness is **T3**'s `1/(fγ)`.
+- **Amendment 8:** "information crystal" never appears in a theorem's hypotheses.
+- **New beat, before the class definition:** the IT impossibility fence, so the lattice frame
+  arrives as forced rather than preferred.
+- **New beat, own section:** the *deployment inversion* — at the deployed box the fixed-word
+  bound is a theorem; the whole residual is the high-degree fold line, which no field size can
+  reach.
+- **Ring crystal (CRYSTALS) promoted to a main-text witness** for the class, with its honest gap.
+
+One sentence, updated: *we grow an information crystal, show that the two cheap ways of looking
+at it are provably blind to the one thing that decides its security, and prove where it melts.*

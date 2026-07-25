@@ -448,3 +448,51 @@ per the precedence rule, apply everywhere including code:
   "each decimation step contributes a full factor log p".
 - "A Diamantane per rung" → "a Diamantane emitted per layer".
 Subject to user override; user remains the naming authority.
+
+## Amendment 8 (2026-07-25, RATIFIED) — placement rule for "information crystal"
+
+*Numbered 8 to leave candidate Amendment 7 ("norm residue", `norm_residue_naming_guard.md`)
+free for its own ratification. Derivation and rationale:
+`NARRATIVE_general_vs_specimen_balance.md` §0.*
+
+**The rule.**
+
+> "Information crystal" (and "code crystal", "trace crystal", … as class or species names)
+> appears in **definitions, section titles, and prose**. It **never** appears in a theorem's
+> hypotheses, statement, or proof. Theorems say *Reed–Solomon code on `μ_n ⊂ F_p^×`*.
+
+**Why.** The risk to the paper is not generality but *unpaid* generality: a class definition is
+tolerated exactly as far as something quantifies over the class. Under this rule nothing is
+claimed of the class in any theorem, so the generality cannot be attacked as unearned — while
+the name still does its organizing work in the exposition. Mechanically enforceable: grep the
+theorem environments.
+
+**Corollaries.**
+
+1. Lean names and docstrings follow the theorem side: `μ_n`/RS vocabulary, not crystal
+   vocabulary (consistent with Amendment 6's precedence rule applying to code).
+2. The **acceptance test** (`RESEARCH_hm_formalization_gaps.md` §2) is the definition's only
+   guard against metaphor drift; state it wherever the class definition is stated.
+3. Part I §3 carries an explicit **scope label**: *"No theorem below quantifies over this
+   definition."*
+4. The class definition earns its place through **witnesses**, not breadth of analogy —
+   currently G1–G4 (class-level structure theorems) and the ring-crystal / CRYSTALS `f=2`
+   correspondence. Physical-crystal recurrence is `[NO-BRIDGE]` decoration (see the retracted
+   `2^k` pun, `CORRECTION_only_math_certifies.md`).
+
+**Companion ratifications, same date, same source note §8** — recorded here because they bind
+the paper's structure, not only its vocabulary:
+
+- **The three-stratum spine is Part I's thesis.** Host dependence factors into *type*
+  (congruence-visible, `p mod 2^k`), *scale* (`log p`), and *residue* (visible only to
+  `ℤ[ζ_n]` arithmetic). **Retired:** the two-way type/scale (earlier "chemistry/mass") split,
+  which implied soundness is a function of the residue class — it is not (scale-blindness of
+  `(ε,t)`; the exceptionals' resultant discriminator; the `log₂p` capacity term). The single
+  proved crossing from type into soundness is **T3**'s melting-boundary factor `1/(fγ)`.
+- **C1 is the name of the residue stratum**, not an auxiliary hypothesis.
+- **The impossibility fence precedes the class definition** in Part I, so the lattice frame
+  arrives as forced rather than preferred.
+- **The ring-crystal (CRYSTALS) witness is main text**, ~2 paragraphs, with its honest gap
+  (their disorder is the LWE sample over a fixed ring; ours is the prime ensemble; no theorem
+  ties them).
+- **The deployment inversion is its own numbered section** of Part I.
