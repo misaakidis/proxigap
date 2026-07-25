@@ -299,6 +299,26 @@ V_auto2 = {32} = {n/2}          # all three auto2 samples antipodal
 V_fold  = {24} = {3n/8}         # Φ_n | g on the fold sample
 ```
 
+#### Closed forms [THM/EMP]
+
+Auto2 packages are antipodal lifts of 3-sparse half-field atoms with
+`N(β)=q`:
+
+| `q` | `β` (support in `[0,32)`) | `|N(β)|` | `|N(α)|=2^{32}|N(β)|` |
+|---:|---|---:|---|
+| 7937 | `1+ζ⁹+ζ²⁸` | 7937 | `2^{32}·7937` |
+| 14657 | `1−ζ⁹+ζ¹⁹` | 14657 | `2^{32}·14657` |
+| 15809 | `1−ζ⁸+ζ¹¹` | 15809 | `2^{32}·15809` |
+
+Fold package (two equivalent templates):
+
+```text
+N(1+ζ³̂ −ζ³ +ζ¹¹ +ζ²⁷ −ζ³² −ζ⁵¹) = 2^{24}·15809   # carrying sample
+N(1 − 2ζ − ζ⁸ − ζ¹⁶ + ζ²⁴)         = 2^{24}·15809   # ≤5-sparse witness
+```
+
+Verify: `python3 experiments/c1_n64_carrying_census.py --verify-forms`.
+
 #### `W_both(64)` (all equality / Ker(Norm) in carrying)
 
 | `q` | `v₂` | `|Nα|` | `#pairs` | `|N|=M_{n/2}` | `|Nβ|=|Nα|²` |
@@ -356,26 +376,19 @@ holds; fold is **deep** (`3n/8`) not `n/4+O(1)`. Still `O(1)` packages and
 ```text
 V_auto2(n) = { n/2 }                         # [THM] antipodal §1.1
 
-V_fold^shallow(n) = { n/4 + 1, n/4 + 2 }     # period-n/4 templates (n≤32)
-V_fold^deep(n)    = { 3n/8 }                 # period-n/8 templates (n=64)
-V_fold(n)         = regime(s) present in 𝒫
-V(n)              = V_auto2(n) ∪ V_fold(n)
+base(m) = n/2 − n/2^m                         # fold depth m≥2
+V_fold(n) = ⋃_m (base(m) + R_m)
+          R_2 = {1,2},   R_3 ⊆ {0,1,2} (emp {0})
+V(n) = V_auto2(n) ∪ V_fold(n)
 ```
 
-| regime | n=16 | n=32 | n=64 | note |
-|---|---|---|---|---|
-| shallow `n/4+{1,2}` | 5 ✓ | 9,10 ✓ | 17,18 empty | F4 residual `{1,2}` |
-| deep `3n/8` | 6 unpop. | 12 unpop. | **24 ✓** | uses `ζ^{n/8}` |
-| auto2 `n/2` | 8 ✓ | 16 no-win | **32 ✓** | antipodal / `β` |
+| `m` | period | n=16 | n=32 | n=64 |
+|---:|---|---|---|---|
+| 2 | `n/4` | 5 ✓ | 9,10 ✓ | — |
+| 3 | `n/8` | — | — | 24 ✓ |
+| auto2 | — | 8 ✓ | — | 32 ✓ |
 
-Old formula `V={n/4+1,n/4+2,n/2}` = shallow+auto2 only; n=64 adds **deep fold**.
-
-**n=16 package-class check.** Antipodal lifts + fold through `n/4`:
-`v₂∈{5,8}` → exactly `{257,337}`.
-
-**Structural reading.** Auto2 valuation is exactly `n/2` when `N(β)` odd.
-Fold valuation tracks dyadic depth: forced `v_λ`-block `n/4` (shallow) or
-`3n/8` (deep), plus residual. F4 must be per-depth (§4.2.3).
+See §4.2.3 for Conditional Lemma F4.
 ### 4.2 Lemma F attack plan — quantitative sketch
 
 #### 4.2.0 Definitions
@@ -475,62 +488,63 @@ exit the window.
 **Corollary (weak #P).** `#P(n) ≤ #𝒫(n) = O(n^3)` [THM from F3]. Target:
 replace by `#P(n) ≪ n` via F2+F4+F5.
 
-#### 4.2.3 Why `V_fold = {n/4+1, n/4+2}` — missing algebraic step
+#### 4.2.3 Fold selector F4 — depth-dependent [EMP → COND]
 
-**Background [THM].** In `ℤ[ζ_{2^v}]` (`v≥2`) the prime above 2 is
-`𝔭 = (λ)`, `λ = 1−ζ`, with `(2) = 𝔭^{n/4}` and `N(λ) = 2`. Hence
-`v₂(|N(α)|)` tracks `v_𝔭(α)` for elements that are a `𝔭`-power times a
-`𝔭`-unit.
+**Background [THM].** In `ℤ[ζ_{2^v}]` (`v≥2`): `𝔭=(λ)`, `λ=1−ζ`,
+`(2)=𝔭^{n/4}`, `N(λ)=2`, and `v₂(|N(α)|)=v_𝔭(α)` on the relevant locus.
 
-**Auto2 side [THM].** Antipodal ⇒ `|N(α)| = 2^{n/2}|N(β)|`, so
-`v₂ = n/2` whenever `N(β)` is odd. This **exactly** populates the singleton
-`V_auto2(n) = {n/2}`.
+**Auto2 [THM].** Antipodal ⇒ `v₂=n/2` when `N(β)` odd. Populates
+`V_auto2={n/2}` exactly (§1.1; n=64 atoms in §3.5).
 
-**Fold side [OPEN → conditional].** Fold templates carry the quarter-period
-term `ζ^{n/4}`. Standard 2-adic formula: `v_𝔭(1−ζ^{n/4}) = 2`. The fold
-condition (`Φ_n | g`) forces a fixed block of `𝔭`-divisibility of size
-`≍ n/4`, but not the full antipodal `n/2`.
-
-**Conjectural mechanism (≤32).**
+**Depth index `m`.** Let `m≥2` be the deepest dyadic period appearing in the
+fold template (`ζ^{n/2^m}` structurally present; `m=2` quarter, `m=3` eighth).
 
 ```text
-fold_char0  ⇒  v_𝔭(α) = n/4 + r,   r ∈ {1,2},
+base(m) := n/2 − n/2^m = n(2^{m−1} − 1)/2^m
 ```
 
-where the residual `r` is the `λ`-adic valuation of the **unit covolume**
-`α / λ^{n/4}` in the first ramified layer. A 2-bit of that quotient selects
-`r=1` vs `r=2`. Empty slots allowed (emp: `6` vacant at 16; `16` vacant of
-window auto2 at 32).
+| `m` | period | `base(m)` | emp residual `r` | emp `v₂` |
+|---:|---|---|---|---|
+| 2 | `n/4` | `n/4` | `{1,2}` | `n/4+{1,2}` at n≤32 |
+| 3 | `n/8` | `3n/8` | `{0}` (so far) | `3n/8` at n=64 |
 
-**Conditional Lemma F4 (fold selector).** *Assume* every window fold package
-factors as `α = λ^{n/4} · u` with `u ∈ ℤ[ζ]` and `v_𝔭(u) ∈ {1,2}`. Then
-`v₂(|N(α)|) ∈ {n/4+1, n/4+2}`.
-
-**n=64 carrying GT [EMP §3.5].** Fold package at `v₂=24=3n/8` (not
-`n/4+{1,2}`); auto2 at `v₂=32=n/2`. Depth-dependent F4:
+**Conditional Lemma F4 (depth-m fold selector).** If every window
+`fold_char0` package has a well-defined depth `m≥2` and
 
 ```text
-shallow (period n/4):  v_λ = n/4 + r,  r∈{1,2}
-deep    (period n/8):  v_λ = 3n/8      (emp)
-auto2:                 v_λ = n/2       [THM]
+α = λ^{base(m)} · u,   v_𝔭(u) ∈ R_m
 ```
 
-**Hardest gap.** Prove uniform `v_λ` formula per dyadic depth on fold
-package-class, then shell→few-odds (F5). House/shell (F1–F2) already OK.
+with `R_2={1,2}` and `R_3⊆{0,1,2}` (emp `R_3={0}`), then
+
+```text
+v₂(|N(α)|) ∈ base(m) + R_m ⊆ V_fold(n).
+```
+
+**Emp check.**
+
+| n | package | period marks | `m` | `base+r` | `v₂` |
+|---:|---|---|---:|---|---:|
+| 16 | `2^5·337` | `ζ^4` | 2 | 4+1 | 5 ✓ |
+| 32 | `2^9·q` / `2^{10}·q` | all have `ζ^8` | 2 | 8+{1,2} | 9,10 ✓ |
+| 64 | `2^{24}·15809` | sparse has `ζ^8,ζ^{16},ζ^{24}` | 3 | 24+0 | 24 ✓ |
+
+**Hardest gap.** Prove existence of depth `m` and residual set `R_m` from the
+fold condition `Φ_n|g` alone (not from template matching). Then F5.
 
 #### 4.2.4 Lemmas to prove (numbered) + tags
 
 | # | statement | tag | depends on |
 |---|---|---|---|
-| **F0** | Every window `W_auto` Aut-rep lies in `𝒫(n)` (package-class completeness) | [EMP 16/32] → [OPEN] | census; 64 GT open |
+| **F0** | Every window `W_auto` Aut-rep lies in `𝒫(n)` | [EMP 16/32/64] → [OPEN] | §3 |
 | **F1** | `|N(α)| ≤ C^{n/2}` for `α ∈ 𝒫(n)` | **[THM]** | triangle / house |
-| **F2** | Window + `v₂∈V_*(n)` ⇒ `M(α)` in `O((log n)/n)`-thin shell | **[THM]** | F1, def of `V_*` |
+| **F2** | Window + `v₂∈V_*(n)` ⇒ `M(α)` in thin shell | **[THM]** | F1 |
 | **F3** | `#𝒫(n) = O(n^3)` | **[THM]** | combinatorics |
-| **F3′** | Arch shell + `v₂`-cut collapses most of `𝒫` (emp 5.6% arch; 2 pkgs) | [EMP] | n=16 check |
-| **F4** | Fold ⇒ `v₂` in a short explicit set (`{n/4+1,n/4+2}` at ≤32; TBD at 64) | [COND] / [OPEN] | §4.2.3 |
-| **F5** | `#` distinct odd parts of high-`v₂` package Norms in the shell is `≪ n` | [OPEN] | F2+F4 |
-| **F6** | `W_auto(n) ≤ #P(n)·n` (orbit size ≤ `n` for package reps) | [EMP] → [OPEN easy] | Aut action |
-| **F7** | `#P(n) ≪ 1` or at least `#P(n) ≪ n` | [OPEN] load-bearing | F3′+F5 |
+| **F3′** | Arch shell + `v₂`-cut collapses most of `𝒫` | [EMP] | n=16 |
+| **F4** | Fold depth `m` ⇒ `v₂ ∈ base(m)+R_m` | **[COND]** §4.2.3 | `Φ_n\|g` → depth |
+| **F5** | `#` high-`v₂` package odds in shell `≪ n` | [OPEN] | F2+F4 |
+| **F6** | `W_auto(n) ≤ #P(n)·n` | [EMP] → [OPEN easy] | Aut |
+| **F7** | `#P(n) ≪ n` | [OPEN] load-bearing | F3′+F5 |
 
 **Lemma F (assembled).** F0+F4+F6+F7 ⇒ `W_auto(n) ≪ n`.
 

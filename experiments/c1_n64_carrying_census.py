@@ -18,6 +18,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from c1_chebotarev_char0_census import carrying_pairs, classify_pair  # noqa: E402
 from c1_chebotarev_char0_lib import factor_int, fD_of  # noqa: E402
 from c1_square_link_verify import m_half  # noqa: E402
+from norm_rung_check import norm_fD  # noqa: E402
+
+
+def verify_forms() -> bool:
+    """Closed forms for n=64 W packages (c1_automatic_norms.md §3.5)."""
+    n = 64
+    forms = [
+        ("β 7937", {0: 1, 9: 1, 28: 1}, 7937),
+        ("β 14657", {0: 1, 19: 1, 9: -1}, 14657),
+        ("β 15809", {0: 1, 11: 1, 8: -1}, 15809),
+        ("auto2 7937", {0: 1, 9: 1, 28: 1, 32: -1, 41: -1, 60: -1},
+         2**32 * 7937),
+        ("auto2 14657", {0: 1, 19: 1, 41: 1, 9: -1, 32: -1, 51: -1},
+         2**32 * 14657),
+        ("auto2 15809", {0: 1, 11: 1, 40: 1, 8: -1, 32: -1, 43: -1},
+         2**32 * 15809),
+        ("fold carrying", {0: 1, 11: 1, 27: 1, 3: -1, 32: -1, 51: -1},
+         2**24 * 15809),
+        ("fold sparse", {0: 1, 1: -2, 8: -1, 16: -1, 24: 1},
+         2**24 * 15809),
+    ]
+    print("=== verify n=64 package closed forms ===")
+    ok = True
+    for name, f, want in forms:
+        got = abs(norm_fD(f, n))
+        status = "OK" if got == want else "FAIL"
+        if got != want:
+            ok = False
+        print(f"  {status} {name}: N={factor_int(got)}")
+    print("VERIFY", "OK" if ok else "FAIL")
+    return ok
 
 
 def is_prime(q: int) -> bool:
@@ -109,4 +140,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(line_buffering=True)
-    main()
+    if "--verify-forms" in sys.argv:
+        if not verify_forms():
+            sys.exit(1)
+    else:
+        main()
