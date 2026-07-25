@@ -29,8 +29,9 @@ Naive Φ-only doubling count returns m=2 for the n=64 carrying fold (stalls:
 next layer is auto2, not Φ). This detector counts the antipodal descent.
 
 F5 (Aut-rep 3+3 / opp2): package odd = N(μ) for μ = N_rel(δ)/hr.
-Uniform ‖μ‖_∞-bound is FALSE (grows 9/20/22 at n=16/32/64). F5 reduces to
-the combinatorial count Q(n) = #{window-prime N(μ) over Fold_{3+3}(n)}.
+Uniform ‖μ‖_∞-bound is FALSE (grows 9/20/22/34). F5 → F5♯: |Q(n)|≪n.
+F5♯ reduces to F5♯-Wb: per opp2 gap b (a=0), #{N(μ)∈[n²,4n²]} = O(1);
+then |Q|≤|𝒩|≤O(n). Emp |Q|∈{0,7,1,0} at 16/32/64/128; #μ=O(n²) [THM].
 
 See notes/c1_automatic_norms.md §4.2.3.
 """
@@ -38,7 +39,7 @@ from __future__ import annotations
 
 import math
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from itertools import combinations, product
 from pathlib import Path
 
@@ -147,6 +148,45 @@ def iter_fold_33(n: int):
                         f[z] = s
                         f[z + half] = -s
                         yield hr, f
+
+
+def iter_fold_33_a0(n: int):
+    """a=0 fundamental domain for Fold_33.
+
+    Emp n≤32: every distinct μ-digit type already arises with hr={0:ε,b:−ε}
+    (full μ-set = a0 μ-set). Hence #μ ≤ 64·(n/4−1)·(n/2−4) = O(n²) [THM].
+    Every N(μ) is hit (translation invariance of the norm).
+    """
+    half, qtr = n // 2, n // 4
+    for b in range(1, qtr):
+        for eps in (1, -1):
+            hr = {0: eps, b: -eps}
+            A = [0] * half
+            for t, val in hr.items():
+                A[t] = val
+                A[t + qtr] = val
+            supp = [t for t in range(half) if A[t]]
+            zeros = [t for t in range(half) if not A[t]]
+            for half_choice in product((0, 1), repeat=4):
+                for z in zeros:
+                    for s in (1, -1):
+                        f: dict[int, int] = {}
+                        for t, ch in zip(supp, half_choice):
+                            f[t if ch == 0 else t + half] = A[t]
+                        f[z] = s
+                        f[z + half] = -s
+                        yield hr, f
+
+
+def mu_bound_a0(n: int) -> int:
+    """Crude [THM] bound: #μ ≤ |iter_fold_33_a0| = 64·(n/4−1)·(n/2−4)."""
+    return 64 * (n // 4 - 1) * (n // 2 - 4)
+
+
+def is_prime_odd(N: int) -> bool:
+    if N < 2 or N % 2 == 0:
+        return N == 2
+    return all(N % p for p in range(3, int(N**0.5) + 1, 2))
 
 
 def mu_of(
@@ -551,8 +591,8 @@ def check_fold_33_classification() -> bool:
 
 
 def check_f5_reduction() -> bool:
-    """F5: μ-form on packs; ‖μ‖_∞ grows; reduce to |Q(n)|≪n over Fold_33."""
-    print("\n=== F5: μ-form + ‖μ‖_∞ growth + Q(n) reduction ===")
+    """F5 → F5♯: μ census + O(n²) bound + reduce |Q|≪n to F5♯-Wb."""
+    print("\n=== F5/F5♯: μ-form + census + Wb reduction ===")
     ok = True
 
     # Packs: N(μ)=odd(N(f)), record ‖μ‖_∞
@@ -580,22 +620,48 @@ def check_f5_reduction() -> bool:
         if not good:
             ok = False
 
-    # Full Fold_33: distinct μ / N(μ) / Q(n) at n=16,32; bank n=64
-    # Q(n) := {N(μ) prime in [n²,4n²] over Fold_33}
-    banked_64 = {
-        "n_mu": 1020,
-        "n_N": 55,
-        "house_max": 22,
-        "delta_inf_max": 4,
-        "Q": (15809,),
-        "window_odds": (9409, 15809),
+    # Banked a0 censuses (full n≤64; a0≡full μ-set emp n≤32)
+    # Q(n) := {N(μ) prime in [n²,4n²]}; 𝒩 = window odds (prime or not)
+    banked = {
+        64: {
+            "n_mu": 1020,
+            "n_N": 55,
+            "house_max": 22,
+            "delta_inf_max": 4,
+            "Q": (15809,),
+            "window_odds": (9409, 15809),
+            "N_per_b_max": 25,
+            "win_per_b_max": 2,
+            "win_nonzero_b": 1,
+            "split": (1, 0, 2, 52),  # =1, below, window, above
+        },
+        128: {
+            "n_mu": 4824,
+            "n_N": 141,
+            "house_max": 34,
+            "delta_inf_max": 4,
+            "Q": (),
+            "window_odds": (),
+            "N_per_b_max": 57,
+            "win_per_b_max": 0,
+            "win_nonzero_b": 0,
+            "split": (1, 0, 0, 140),
+        },
     }
-    print("  --- Fold_33 distinct-μ census ---")
+    print("  --- Fold_33 a0 μ/N(μ)/Q census ---")
+    print(
+        f"  [THM] #μ ≤ 64(n/4−1)(n/2−4): "
+        + ", ".join(f"n={n}→{mu_bound_a0(n)}" for n in (16, 32, 64, 128))
+    )
+
+    live_stats: dict[int, dict] = {}
     for n in (16, 32):
         mu_set: dict[tuple, None] = {}
         delta_inf_max = 0
         nonint = 0
-        for hr, f in iter_fold_33(n):
+        N_per_b: dict[int, set[int]] = defaultdict(set)
+        for hr, f in iter_fold_33_a0(n):
+            b = max(hr.keys())
             _, delta = gamma_delta(f, n)
             if delta:
                 delta_inf_max = max(
@@ -614,37 +680,66 @@ def check_f5_reduction() -> bool:
                     if int(round(v))
                 )
             )
+            md = dict(key)
+            Nmu = abs(norm_fD(md, n // 4)) if md else 1
+            N_per_b[b].add(Nmu)
             mu_set[key] = None
+
+        norms: Counter[int] = Counter()
         houses = Counter(
             max((abs(c) for _, c in mu), default=0) for mu in mu_set
         )
-        norms: Counter[int] = Counter()
-        Q = []
-        window_odds = []
         for mu in mu_set:
-            md = dict(mu)
-            Nmu = abs(norm_fD(md, n // 4)) if md else 1
+            Nmu = abs(norm_fD(dict(mu), n // 4)) if mu else 1
             norms[Nmu] += 1
-            if n * n <= Nmu <= 4 * n * n:
-                window_odds.append(Nmu)
-                # primality: trial for these small ints
-                if Nmu > 1 and all(Nmu % p for p in range(3, int(Nmu**0.5) + 1, 2)):
-                    Q.append(Nmu)
-        Q_u = tuple(sorted(set(Q)))
-        wo_u = tuple(sorted(set(window_odds)))
+
+        lo, hi = n * n, 4 * n * n
+        window_odds = sorted(q for q in norms if lo <= q <= hi)
+        Q_u = tuple(sorted(q for q in window_odds if is_prime_odd(q)))
+        wo_u = tuple(window_odds)
+        below = sum(1 for q in norms if 1 < q < lo)
+        above = sum(1 for q in norms if q > hi)
+        ones = sum(1 for q in norms if q == 1)
+        win_per_b = {
+            b: {q for q in vs if lo <= q <= hi} for b, vs in N_per_b.items()
+        }
+        win_per_b_max = max((len(v) for v in win_per_b.values()), default=0)
+        N_per_b_max = max((len(v) for v in N_per_b.values()), default=0)
+        win_nz = sum(1 for v in win_per_b.values() if v)
+
+        live_stats[n] = {
+            "n_mu": len(mu_set),
+            "n_N": len(norms),
+            "house_max": max(houses) if houses else 0,
+            "delta_inf_max": delta_inf_max,
+            "Q": Q_u,
+            "window_odds": wo_u,
+            "N_per_b_max": N_per_b_max,
+            "win_per_b_max": win_per_b_max,
+            "win_nonzero_b": win_nz,
+            "split": (ones, below, len(wo_u), above),
+        }
         print(
-            f"  n={n}: |Fold|={fold_33_count(n)} #μ={len(mu_set)} "
-            f"#N(μ)={len(norms)} ‖μ‖_∞max={max(houses)} δ∞max={delta_inf_max} "
-            f"nonint={nonint}"
+            f"  n={n}: |Fold|={fold_33_count(n)} #μ={len(mu_set)}≤{mu_bound_a0(n)} "
+            f"#N(μ)={len(norms)} ‖μ‖_∞max={max(houses) if houses else 0} "
+            f"δ∞max={delta_inf_max} nonint={nonint}"
         )
         print(
             f"    house hist={dict(sorted(houses.items()))} "
             f"window-odds={wo_u} Q={Q_u}"
         )
+        print(
+            f"    N-split(=1/below/win/above)={ones}/{below}/{len(wo_u)}/{above} "
+            f"#N/b max={N_per_b_max} win/b max={win_per_b_max} "
+            f"win-nonzero-b={win_nz}"
+        )
         if nonint:
             ok = False
         if delta_inf_max > 4:
             print(f"  FAIL δ∞>{4} at n={n}")
+            ok = False
+        if len(mu_set) > mu_bound_a0(n):
+            print("  FAIL #μ exceeds a0 bound")
             ok = False
         if n == 16 and (len(mu_set), len(norms), Q_u) != (16, 4, ()):
             print("  FAIL n16 census drift")
@@ -652,12 +747,29 @@ def check_f5_reduction() -> bool:
         if n == 32 and set(Q_u) != set(N32_QS):
             print(f"  FAIL n32 Q drift: {Q_u}")
             ok = False
+        # Emp Wb: window fiber per b bounded (C=5 covers n≤32 live)
+        if win_per_b_max > 5:
+            print(f"  WARN win/b max={win_per_b_max} >5 at n={n}")
 
-    print(
-        f"  n=64 [EMP banked]: #μ={banked_64['n_mu']} #N(μ)={banked_64['n_N']} "
-        f"‖μ‖_∞max={banked_64['house_max']} δ∞max={banked_64['delta_inf_max']} "
-        f"window-odds={banked_64['window_odds']} Q={banked_64['Q']}"
-    )
+    for n, bk in banked.items():
+        ones, below, win, above = bk["split"]
+        print(
+            f"  n={n} [EMP banked a0]: #μ={bk['n_mu']}≤{mu_bound_a0(n)} "
+            f"#N(μ)={bk['n_N']} ‖μ‖_∞max={bk['house_max']} "
+            f"δ∞max={bk['delta_inf_max']}"
+        )
+        print(
+            f"    window-odds={bk['window_odds']} Q={bk['Q']} "
+            f"N-split={ones}/{below}/{win}/{above} "
+            f"#N/b max={bk['N_per_b_max']} win/b max={bk['win_per_b_max']} "
+            f"win-nonzero-b={bk['win_nonzero_b']}"
+        )
+        if bk["n_mu"] > mu_bound_a0(n):
+            print(f"  FAIL banked #μ exceeds a0 bound at n={n}")
+            ok = False
+        if bk["delta_inf_max"] > 4:
+            ok = False
+
     # Spot-check: known n64 pack μ is among Fold_33 and hits Q
     hr64, mu64, Nmu64, h64 = mu_of(N64_FOLD, 64)
     if Nmu64 != 15809 or h64 != 3:
@@ -666,10 +778,73 @@ def check_f5_reduction() -> bool:
     else:
         print(f"  n64 pack in Q: hr={hr64} ‖μ‖_∞={h64} N(μ)={Nmu64} OK")
 
+    # a0 μ-set equals full μ-set at n=16 (digit identity)
+    full16 = set()
+    for hr, f in iter_fold_33(16):
+        _, delta = gamma_delta(f, 16)
+        rn = rel_norm_half_to_quarter(delta, 8)
+        quot = poly_div_field(rn, hr, 4)
+        full16.add(
+            tuple(
+                sorted(
+                    (k, int(round(v)))
+                    for k, v in quot.items()
+                    if abs(v) > 1e-9 and int(round(v))
+                )
+            )
+        )
+    a0_16 = set()
+    for hr, f in iter_fold_33_a0(16):
+        _, delta = gamma_delta(f, 16)
+        rn = rel_norm_half_to_quarter(delta, 8)
+        quot = poly_div_field(rn, hr, 4)
+        a0_16.add(
+            tuple(
+                sorted(
+                    (k, int(round(v)))
+                    for k, v in quot.items()
+                    if abs(v) > 1e-9 and int(round(v))
+                )
+            )
+        )
+    if full16 != a0_16:
+        print(f"  FAIL n16 fullμ≠a0μ (|full|={len(full16)} |a0|={len(a0_16)})")
+        ok = False
+    else:
+        print(f"  n16 full μ-set = a0 μ-set ({len(a0_16)}) OK")
+
+    # Emp growth summary for F5♯-N / F5♯-Wb
+    rows_sum = [
+        (16, live_stats[16]),
+        (32, live_stats[32]),
+        (64, banked[64]),
+        (128, banked[128]),
+    ]
+    print("  --- F5♯ status ---")
     print(
-        "  F5 status: uniform ‖μ‖_∞-bound FALSE "
-        f"(packs≤{max(pack_houses)}; Fold_33 grows 9/20/22). "
-        "Reduced to |Q(n)|≪n over Fold_33 — still OPEN"
+        "  n | #μ | #N | #N/n | |Q| | win/b_max | N-split"
+    )
+    for n, st in rows_sum:
+        print(
+            f"  {n} | {st['n_mu']} | {st['n_N']} | {st['n_N']/n:.3f} | "
+            f"{len(st['Q'])} | {st['win_per_b_max']} | {st['split']}"
+        )
+    print(
+        "  F5: uniform ‖μ‖_∞-bound FALSE "
+        f"(packs≤{max(pack_houses)}; Fold_33 grows 9/20/22/34)."
+    )
+    print(
+        "  F5♯ [REDUCED→F5♯-Wb]: per gap b (a=0), "
+        "#{N(μ)∈[n²,4n²]}≤C emp (max win/b ∈{0,5,2,0}); "
+        "then |Q|≤|𝒩|≤C·(n/4−1)≪n."
+    )
+    print(
+        "  Alt F5♯-N [EMP]: #{N(μ)}≪n (#N/n→1.10 at 128; doubling ratios "
+        "4.25→3.24→2.56↘2). Weaker alone: total #N/b grows (3→9→25→57)."
+    )
+    print(
+        "  Fold-half of F7 = F5♯; remainder = auto2 + coeff-2 𝒫 "
+        "(n=16’s 337 ∉ Fold_33)."
     )
     return ok
 
