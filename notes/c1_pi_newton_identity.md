@@ -740,6 +740,81 @@ is sampling evidence, not a bound. `[MEASURED]`
 
 ---
 
+## 2n. The route to Conj:SA — and why `≪` was always the wrong target
+
+### Normalization, resolved from the corpus
+
+`c1_chebotarev_exc.md:45` `[THM, banked]`: **`Exc(p) = n · K_orb(p)`**, and `:163-169`:
+*"one (rarely two) cyclotomic integer(s) whose Norm is essentially `2^a·p`, plus the full Aut-orbit
+of carrying pairs realizing that type"*, so `K_class(p) ≈ |Aut-orbit(α_*)|`. Its hot examples:
+
+| `n` | `p` | `K_class` | `Exc` | `Exc/n³` | `K_class/n²` | `n²/4` |
+|---|---|---|---|---|---|---|
+| 16 | 337 | 16 | 576 | **9/64** | 0.0625 | 64 |
+| 32 | 1217 | 64 | 4 608 | **9/64** | 0.0625 | 256 |
+| 64 | 7937 | 1 088 | 73 728 | **9/32** | **0.266** | 1024 |
+
+### The structural point: Conj:SA is *tight*, not slack
+
+At `n=64`, `K_class = 1088 ≈ n²/4 = 1024` — the scaling group `n` times the units `φ(n)/2`, i.e.
+**one full Aut-orbit**, exactly as `:169` says. So
+
+```text
+K(p)  ≍  n²/4        and        Exc(p) = n·K  ≍  n³/4 .
+```
+
+**`Exc` is `Θ(n³)`, not `o(n³)`.** Conj:SA holds as an inequality with constant `≈ 9/32`, but there
+is no asymptotic slack to exploit. That retro-explains a pattern that ran through this whole
+thread: every `≪` target — `W(n) ≪ n`, `P(q|Nβ) ≪ 1/q`, `K ≪ n²` — kept coming out at the boundary
+or over, because **the truth is `Θ` with a constant, and `≪` was never the right shape of claim.**
+
+The corpus's own §5 asks for `K ≪ n²`; the data says `K = Θ(n²)`. The conjecture needs the
+*constant* bounded, not the order improved.
+
+### The route
+
+```text
+K(p)  ≤  (#v₂ values at that prime)  ×  (max Aut-orbit size)
+```
+
+because a window-ready `α` over a fixed hot `p` has `N(α) = ±2^{v₂}·p`, so the type is determined by
+its `v₂` alone (§2m), and each type contributes at most one orbit ("rarely two", `:169`).
+
+| factor | status after this session |
+|---|---|
+| max Aut-orbit `≤ n·φ(n)/2 = n²/4` | elementary; and **attained** — that is why `K ≍ n²/4` |
+| **`#v₂` values at a fixed hot prime** | **the entire remaining gap** |
+
+Measured `#v₂` per hot prime at `n=64` (§2m): `7937 → {1,2,5}`, `14657 → {1}`, `15809 → {3,4,8}`
+— i.e. **1 to 3, `O(1)`**. Theorem N bounds it by `O(log n)` (`v₂ ∈ ∪_m base(m)+R_m`, `≤log n`
+depths × `|R_2| = v₂(n)−3`).
+
+> **So Conj:SA reduces to: the number of distinct `v₂` values at a single hot prime is `O(1)`.**
+>
+> `O(log n)` — what Theorem N currently gives — is a factor `log n` too weak, since
+> `K ≤ O(log n)·n²/4` overshoots `n²`. Closing that last `log n` closes the conjecture.
+
+### Why this is the elegant form
+
+It moves the whole problem into the coordinate that is **already exactly computable**. The `q|Nβ`
+density, the `≪1/q` target, the 7×/45× excess, the shared-primitive-divisor problem (§2d) — all of
+that concerns the **odd** coordinate, and none of it is needed. The route needs only that the
+**`v₂` coordinate doesn't spread**, and `v₂` is `𝔽₂` submask arithmetic by Theorem N.
+
+The arithmetic half stays hard but becomes irrelevant to the count; the combinatorial half is the
+one that must be finished. That is the most favourable split available, and it is a direct
+consequence of separating the two coordinates (§2m).
+
+### Caution `[MEASURED, 3 points, partial census]`
+
+`Exc/n³` is **not** yet stable: `9/64, 9/64, 9/32` — it **doubled** at `n=64`, and that census
+covers only **30 of 49** window primes. If the constant keeps doubling, Conj:SA as stated fails.
+Three points cannot distinguish "constant `9/32` after a transient" from "growing like `log n`".
+**Extending the `Exc` census at `n=64` to all 49 primes, and reaching `n=128` on the hot primes
+only, is the measurement that matters most** — more than any further work on the `both` branch.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
