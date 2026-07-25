@@ -657,7 +657,8 @@ Opp2 norm: `|N(hr)|=2^{2^{v₂(b−a)}}` **[THM]** (λ-associate + unique prime
 above 2; verified n≤128). Residual `R_m(n)`: **[THM]** from opp2 distance.
 μ-form: **[EMP → partial THM]** — integrality of `μ=N_rel(δ)/hr` emp on all
 `Fold_{3+3}`; given integrality + opp2, `odd(N(f))=N(μ)` follows from
-γ=2δ + ★' + `|N(hr)|` pure 2-power. Digits: `δ_∞≤4` emp n≤128.
+γ=2δ + ★' + `|N(hr)|` pure 2-power. Digits: `δ_∞≤4` **[THM]** (B-shape +
+ZZ/cross vanishing).
 
 ##### Fold_{3+3} classification [THM structure + EMP completeness]
 
@@ -723,7 +724,25 @@ Packs alone had `‖μ‖_∞≤16`, but the full locus grows `9→20→22→34`
 `|B|=(1,1,1,1,2)`); μ always integral there; n=32 window odds = 7 primes +
 `2401=7^4`.
 
-**Named missing cut (F5♯ → F5♯-Wb).**
+**B-shape + δ_∞ [THM].** On `Fold_{3+3}` the half-window digits are
+`B = P + 2s\,e_z` with `P` 4-sparse ±1 on `{a,b,a+n/4,b+n/4}` and one
+antipodal slot `z` (weight forces `|B|=(1,1,1,1,2)`). Write
+`γ = B(ζ)B(−ζ) = γ_{PP} + γ_C + γ_{ZZ}`. Then `|γ_{ZZ}|_∞ = 4`,
+`|γ_{PP}|_∞ ≤ 4`, `|γ_C|_∞ ≤ 4`. Moreover, whenever the ZZ term hits an
+even index `r` (i.e. `r = 2z` or `r = 2z − n/2`), the cross term at that
+same `r` vanishes (partner would need to be `z` or `z+n/2`, not in `P`).
+Hence `|γ_{\mathrm{even}}| ≤ 8`, so `δ_∞ ≤ 4`. (Verified on the full
+parameter space through `n=128`.)
+
+**Antipodal gap [THM].** For `b = n/8` (a=0), `hr = ε(1 − ζ_{n/4}^{n/8})
+= ε(1 − (−1)) = 2ε` is rational in the quarter-field. Hence
+`μ = N_{\mathrm{rel}}(δ)/(2ε)` and
+```text
+|N(μ)| = |N_{ℚ(ζ_{n/2})/ℚ}(δ)| / 2^{n/8}.
+```
+(Verified on all antipodal a0 folds at n≤64.)
+
+**Named missing cut (F5♯-Wb → Wna + Wa).**
 
 ```text
 F5♯-Wb (b-window fiber).  Fix a=0, b ∈ {1,…,n/4−1}. Then
@@ -732,8 +751,24 @@ with C absolute (emp C≤5 on n≤128). Hence |𝒩(n)| ≤ C·(n/4−1) and
 |Q(n)| ≤ |𝒩(n)| ≪ n.
 ```
 
-Emp win/`b` max ∈ `{0,5,2,0}`. This is sharper than bounding total `#N(μ)`:
-the all-norm fiber grows, but the **window** fiber stays bounded.
+Emp win/`b` max ∈ `{0,5,2,0}`. Sharpened split:
+
+```text
+F5♯-Wna (non-antipodal Fermat escape).  If b ≠ n/8 and N(μ) > 1, then
+  |N(μ)| ≥ 2^{n/4} + 1.
+[EMP n≤64; min hits Fermat via μ ∼ 1+2^{v₂(n)−4} ζ_{n/4}.]
+For n ≥ 64 one has 2^{n/4}+1 > 4n², so the non-antipodal window fiber
+is empty.
+
+F5♯-Wa (antipodal window fiber).  For b = n/8,
+  #{ N(μ) ∈ [n²,4n²] } ≤ C
+(emp: ∅ at 16; {2401} at 32; {9409,15809} at 64; ∅ at 128).
+```
+
+**Consequence.** Wna + Wa + n≤32 exhaustion ⇒ F5♯-Wb. At n≥64 the only
+possible window contribution is the single antipodal gap (Wa); non-anti
+is killed by Fermat > 4n². At n=32 the win/`b` max = 5 is among non-anti
+odd gaps (Wna permits entry since 257 < 4096) — closed by a0 exhaustion.
 
 Alt (weaker): **F5♯-N** `#{N(μ)} ≪ n` [EMP, ratios↘2] also ⇒ F5♯, but does
 not explain window escape.
@@ -750,7 +785,9 @@ not explain window escape.
 | **F4** | Fold depth `m` ⇒ `v₂ ∈ base(m)+R_m` | **[THM Aut-rep 3+3]** ★'=NC+L | — |
 | **F5** | `|Q(n)| ≪ n` (fold window-prime `N(μ)`) | **[REDUCED]** → F5♯-Wb | F4 |
 | **F5♯** | `|Q(n)| ≪ n` over `Fold_{3+3}` | **[REDUCED]** → F5♯-Wb | μ-form; `#μ=O(n²)` |
-| **F5♯-Wb** | per gap `b`, window-`N(μ)` fiber `≤ C` | [OPEN] load-bearing | Fold_33 |
+| **F5♯-Wb** | per gap `b`, window-`N(μ)` fiber `≤ C` | **[REDUCED]** → Wna+Wa | Fold_33; δ∞ |
+| **F5♯-Wna** | non-anti ⇒ `N(μ)∈{1}∪[2^{n/4}+1,∞)` | [EMP] load-bearing | δ∞; opp2 |
+| **F5♯-Wa** | antipodal `b=n/8` window fiber `≤ C` | [EMP] load-bearing | hr≡±2 |
 | **F5♯-N** | `#{N(μ)} ≪ n` | [EMP] alt sufficient | — |
 | **F6** | `W_auto(n) ≤ #P(n)·n` | [EMP] → [OPEN easy] | Aut |
 | **F7** | `#P(n) ≪ n` | [OPEN] | F5♯ + auto2/`𝒫` |
@@ -790,8 +827,8 @@ Weakest inequality that closes Conj:SA on the auto branch:
 
 On the **fold 3+3 sub-branch**, `#P_fold ≤ |Q|`, so F5♯-Wb ⇒ F5♯ ⇒ that half
 of F7. Remaining for full F7: auto2 package odds + coeff-2 `𝒫`-templates
-(n=16’s 337). **Fold-half `#P≪n` is not yet theorem** — only reduced to
-F5♯-Wb.
+(n=16’s 337). **Fold-half `#P≪n` is not yet theorem** — reduced to
+F5♯-Wna + F5♯-Wa (n≤32 closed by exhaustion; n≥64 non-anti empty via Wna).
 
 #### 4.2.6 Status snapshot + next empirics
 
@@ -801,18 +838,20 @@ F5♯-Wb.
 [THM]     ★' and F4 on Aut-rep 3+3 locus; R_2(n)={1,2,…,n/16}
 [THM]     opp2 |N(hr)|=2^{2^{v₂(b−a)}}; Fold_33 count/structure
 [THM]     #μ ≤ 64(n/4−1)(n/2−4) = O(n²) via a=0 domain
+[THM]     B-shape (1,1,1,1,2); δ_∞≤4; antipodal hr≡±2 + N(μ)=|N(δ)|/2^{n/8}
 [EMP]     #P(16)=2, #P(32)=7; V populated at ≤32; F3′ thinning; F0 at 16/32
 [EMP]     n=64 carrying: V_auto2={32}, V_fold={24}; W_auto≥192 (§3.5)
 [DEF]     fold depth m from Φ_n|g tower (antipodal descent); detector fixed
-[EMP]     μ-form on Fold_33; δ_∞≤4 (n≤128); |Q|∈{0,7,1,0} at 16/32/64/128
-[EMP]     #N∼Θ(n); window escape (above-win dominates n≥64); win/b≤5
-[REDUCED] F5 → F5♯ → F5♯-Wb (b-window fiber O(1)); ‖μ‖_∞-bound FALSE
-[OPEN]    F5♯-Wb / F7 remainder (auto2 + coeff-2 𝒫); F0; F6; μ-integrality THM
+[EMP]     μ-form on Fold_33; |Q|∈{0,7,1,0} at 16/32/64/128
+[EMP]     #N∼Θ(n); window escape; win/b≤5; Wna Fermat min; Wa fiber ≤2
+[REDUCED] F5 → F5♯ → F5♯-Wb → F5♯-Wna + F5♯-Wa; ‖μ‖_∞-bound FALSE
+[OPEN]    F5♯-Wna / F5♯-Wa; F7 remainder (auto2 + coeff-2 𝒫); F0; F6; μ-int
 ```
 
-**Next.** Prove **F5♯-Wb** (per-gap window fiber of `N(μ)` is O(1)), closing
-fold-half of F7. Then F7 remainder: auto2 package odds + coeff-2 `𝒫`
-(n=16’s 337 ∉ `Fold_{3+3}`).
+**Next.** Prove **F5♯-Wna** (non-anti Fermat lower bound) — closes non-anti
+window for all `n≥64` — and **F5♯-Wa** (antipodal window fiber O(1)).
+Together ⇒ F5♯-Wb ⇒ fold-half of F7. Then F7 remainder: auto2 package
+odds + coeff-2 `𝒫` (n=16’s 337 ∉ `Fold_{3+3}`).
 
 ---
 

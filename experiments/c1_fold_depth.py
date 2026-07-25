@@ -30,8 +30,15 @@ next layer is auto2, not Φ). This detector counts the antipodal descent.
 
 F5 (Aut-rep 3+3 / opp2): package odd = N(μ) for μ = N_rel(δ)/hr.
 Uniform ‖μ‖_∞-bound is FALSE (grows 9/20/22/34). F5 → F5♯: |Q(n)|≪n.
-F5♯ reduces to F5♯-Wb: per opp2 gap b (a=0), #{N(μ)∈[n²,4n²]} = O(1);
-then |Q|≤|𝒩|≤O(n). Emp |Q|∈{0,7,1,0} at 16/32/64/128; #μ=O(n²) [THM].
+F5♯ → F5♯-Wb: per opp2 gap b (a=0), #{N(μ)∈[n²,4n²]} = O(1).
+
+F5♯-Wb reduced further (see §4.2.3):
+  [THM] B-shape (1,1,1,1,2); δ_∞ ≤ 4 (γ-even ≤8 via ZZ/cross vanishing).
+  [THM] antipodal b=n/8 ⇒ hr ≡ ±2 and N(μ)=|N(δ)|/2^{n/8}.
+  [EMP→F5♯-Wna] non-anti ⇒ N(μ)∈{1}∪[2^{n/4}+1,∞); for n≥64 this
+                exceeds 4n² ⇒ non-anti window empty.
+  [EMP→F5♯-Wa]  antipodal window fiber ≤ C (emp ≤2).
+  [THM n≤32]   Wb by a0 exhaustion (win/b max ≤5).
 
 See notes/c1_automatic_norms.md §4.2.3.
 """
@@ -834,17 +841,183 @@ def check_f5_reduction() -> bool:
         f"(packs≤{max(pack_houses)}; Fold_33 grows 9/20/22/34)."
     )
     print(
-        "  F5♯ [REDUCED→F5♯-Wb]: per gap b (a=0), "
-        "#{N(μ)∈[n²,4n²]}≤C emp (max win/b ∈{0,5,2,0}); "
-        "then |Q|≤|𝒩|≤C·(n/4−1)≪n."
+        "  F5♯ [REDUCED→F5♯-Wb→Wna+Wa]: per gap b (a=0), "
+        "#{N(μ)∈[n²,4n²]}≤C; then |Q|≤|𝒩|≤C·(n/4−1)≪n. "
+        "Emp win/b max ∈{0,5,2,0}."
     )
     print(
         "  Alt F5♯-N [EMP]: #{N(μ)}≪n (#N/n→1.10 at 128; doubling ratios "
         "4.25→3.24→2.56↘2). Weaker alone: total #N/b grows (3→9→25→57)."
     )
     print(
-        "  Fold-half of F7 = F5♯; remainder = auto2 + coeff-2 𝒫 "
+        "  Fold-half of F7 = F5♯-Wb; remainder = auto2 + coeff-2 𝒫 "
         "(n=16’s 337 ∉ Fold_33)."
+    )
+    return ok
+
+
+def B_of(f: dict[int, int], n: int) -> dict[int, int]:
+    half = n // 2
+    return {
+        t: f.get(t, 0) - f.get(t + half, 0)
+        for t in range(half)
+        if f.get(t, 0) - f.get(t + half, 0)
+    }
+
+
+def gamma_even_max_abs(n: int, b: int, signs: tuple, z: int, s: int) -> int:
+    """Max |γ_even| for abstract Fold_33 B-params (eps factored out)."""
+    half, q = n // 2, n // 4
+    u = [0] * half
+    u[0] = signs[0]
+    u[b] = -signs[1]
+    u[q] = signs[2]
+    u[q + b] = -signs[3]
+    u[z] = 2 * s
+    w = [u[t] * ((-1) ** t) for t in range(half)]
+    g = mul_mod_phi(u, w, half)
+    return max((abs(g[r]) for r in range(0, half, 2)), default=0)
+
+
+def check_f5_wb_reduction() -> bool:
+    """F5♯-Wb → Wna + Wa: δ∞, antipodal identity, Fermat escape, fibers."""
+    print("\n=== F5♯-Wb → Wna + Wa (δ∞ / antipodal / Fermat) ===")
+    ok = True
+
+    # --- [THM] B-shape (1,1,1,1,2) on a0 ---
+    for n in (16, 32):
+        bad = 0
+        for _, f in iter_fold_33_a0(n):
+            shape = tuple(sorted(abs(v) for v in B_of(f, n).values()))
+            if shape != (1, 1, 1, 1, 2):
+                bad += 1
+        print(f"  B-shape (1,1,1,1,2) n={n}: bad={bad}")
+        if bad:
+            ok = False
+
+    # --- [THM] δ∞ ≤ 4 via |γ_even| ≤ 8 on full param space ---
+    for n in (16, 32, 64, 128):
+        half, q = n // 2, n // 4
+        mx = 0
+        for b in range(1, q):
+            zeros = [t for t in range(half) if t not in (0, b, q, q + b)]
+            for signs in product((-1, 1), repeat=4):
+                for z in zeros:
+                    for s in (-1, 1):
+                        mx = max(mx, gamma_even_max_abs(n, b, signs, z, s))
+        dinf = mx // 2
+        print(f"  δ∞ param-space n={n}: max|γ_even|={mx} ⇒ δ∞≤{dinf}")
+        if dinf > 4:
+            print(f"  FAIL δ∞>{4} at n={n}")
+            ok = False
+
+    # --- [THM] antipodal hr≡±2 and N(μ)=|N(δ)|/2^{n/8} ---
+    for n in (16, 32, 64):
+        b_anti = n // 8
+        bad = 0
+        checked = 0
+        win: set[int] = set()
+        lo, hi = n * n, 4 * n * n
+        for hr, f in iter_fold_33_a0(n):
+            if max(hr) != b_anti:
+                continue
+            _, delta = gamma_delta(f, n)
+            Nd = (
+                abs(norm_fD(delta, n // 2))
+                if delta
+                else abs(norm_fD({0: 1}, n // 2))
+            )
+            rn = rel_norm_half_to_quarter(delta, n // 2)
+            # hr = ε(1 − ζ^{n/8}) ≡ 2ε in ℚ(ζ_{n/4})
+            quot = poly_div_field(rn, hr, n // 4)
+            mu = {
+                k: int(round(v))
+                for k, v in quot.items()
+                if abs(v) > 1e-9 and int(round(v))
+            }
+            Nmu = abs(norm_fD(mu, n // 4)) if mu else 1
+            pred = Nd // (1 << (n // 8))
+            if Nmu != pred:
+                bad += 1
+            if lo <= Nmu <= hi:
+                win.add(Nmu)
+            checked += 1
+        print(
+            f"  antipodal id n={n}: folds={checked} bad={bad} "
+            f"win={sorted(win)}"
+        )
+        if bad:
+            ok = False
+        if n == 64 and win != {9409, 15809}:
+            print(f"  FAIL n64 antipodal win drift {win}")
+            ok = False
+        if n == 32 and win != {2401}:
+            print(f"  FAIL n32 antipodal win drift {win}")
+            ok = False
+
+    # --- [EMP] F5♯-Wna: non-anti min(N>1) = 2^{n/4}+1; n≥64 ⇒ above window ---
+    for n in (16, 32, 64):
+        anti = n // 8
+        fermat = (1 << (n // 4)) + 1
+        lo, hi = n * n, 4 * n * n
+        mn: int | None = None
+        ones = 0
+        win_non: set[int] = set()
+        for hr, f in iter_fold_33_a0(n):
+            if max(hr) == anti:
+                continue
+            _, delta = gamma_delta(f, n)
+            rn = rel_norm_half_to_quarter(delta, n // 2)
+            quot = poly_div_field(rn, hr, n // 4)
+            mu = {
+                k: int(round(v))
+                for k, v in quot.items()
+                if abs(v) > 1e-9 and int(round(v))
+            }
+            Nmu = abs(norm_fD(mu, n // 4)) if mu else 1
+            if Nmu == 1:
+                ones += 1
+                continue
+            if mn is None or Nmu < mn:
+                mn = Nmu
+            if lo <= Nmu <= hi:
+                win_non.add(Nmu)
+        print(
+            f"  Wna n={n}: min(N>1)={mn} Fermat={fermat} ones={ones} "
+            f"non-anti win={sorted(win_non)}"
+        )
+        if mn != fermat:
+            print(f"  FAIL Wna min≠Fermat at n={n}")
+            ok = False
+        if n >= 64:
+            if fermat <= hi:
+                print(f"  FAIL Fermat={fermat} ≤ 4n²={hi}")
+                ok = False
+            if win_non:
+                print(f"  FAIL non-anti window nonempty at n={n}")
+                ok = False
+
+    # Banked n=128: Fermat ≫ 4n²; window empty (from prior a0 census)
+    f128 = (1 << 32) + 1
+    print(
+        f"  Wna n=128 [banked]: Fermat={f128} > 4n²={4*128*128}; "
+        "window empty (prior census)"
+    )
+
+    # --- status ---
+    print("  --- F5♯-Wb status ---")
+    print("  [THM] B-shape (1,1,1,1,2); δ_∞≤4 (|γ_even|≤8, ZZ⇒cross=0).")
+    print("  [THM] antipodal b=n/8: hr≡±2; N(μ)=|N(δ)|/2^{n/8}.")
+    print(
+        "  [EMP→F5♯-Wna] non-anti N(μ)∈{1}∪[2^{n/4}+1,∞); "
+        "n≥64 ⇒ non-anti window empty."
+    )
+    print(
+        "  [EMP→F5♯-Wa] antipodal window fiber ≤C (emp: ∅/{2401}/{9409,15809})."
+    )
+    print(
+        "  [THM n≤32] Wb by a0 exhaustion (win/b max 0/5). "
+        "Fold-half #P≪n still needs Wna+Wa."
     )
     return ok
 
@@ -885,6 +1058,7 @@ def verify_all() -> bool:
     ok &= check_autrep_hr_shape()
     ok &= check_fold_33_classification()
     ok &= check_f5_reduction()
+    ok &= check_f5_wb_reduction()
 
     print("\n=== Naive Φ-only counter (shows n=64 stall) ===")
     for name, n, f, want in (

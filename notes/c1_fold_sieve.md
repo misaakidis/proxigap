@@ -294,10 +294,11 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 1. **Prove `W_auto(n) ≪ n`** — Lemma F §4.2; `V_auto2={n/2}` [THM];
    fold depth-`m` selector (`base(m)+R_m`; detector fixed; ★'=NC+L
    **[THM on Aut-rep 3+3]** — L proved for opp2; F4 closed on that locus —
-   `c1_automatic_norms.md` §4.2.3). Emp `#P`: 2, 7, **4**. **F5♯ reduced**
-   to **F5♯-Wb**: per opp2 gap `b`, window-`N(μ)` fiber `≤C` (emp `≤5`;
-   `#μ=O(n²)` [THM]; `|Q|∈{0,7,1,0}` at 16/32/64/128). Fold-half of F7
-   = F5♯-Wb; remainder = auto2 + coeff-2 `𝒫` (n=16’s 337 ∉ `Fold_33`).
+   `c1_automatic_norms.md` §4.2.3). Emp `#P`: 2, 7, **4**. **F5♯-Wb reduced**
+   to **F5♯-Wna** (non-anti `N≥2^{n/4}+1`; n≥64 ⇒ window empty) + **F5♯-Wa**
+   (antipodal fiber `≤C`; emp `≤2`); δ_∞≤4 [THM]; `#μ=O(n²)` [THM];
+   `|Q|∈{0,7,1,0}` at 16/32/64/128. Fold-half of F7 = Wna+Wa; remainder =
+   auto2 + coeff-2 `𝒫` (n=16’s 337 ∉ `Fold_33`).
 2. **Prove `q|Nβ` sparsity** for window `both` — n=16 zero; n=32 four
    packages; n=64 carrying `W_both≥832` on 3 primes (all equality).
 3. **Square-linked pattern** — prove Ker(Norm) classification.
