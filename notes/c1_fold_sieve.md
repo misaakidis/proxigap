@@ -401,8 +401,8 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
 | **n=32 `W_auto` closed forms (7/7)** | **[THM/EMP]** `c1_automatic_norms.md` §3 |
 | **n=32 sparse `v₂∈{9,10}` = `W_auto` exactly** | **[EMP]** `c1_automatic_norms.md` §3.3 |
-| **n=64 sparse census: 49 window primes, 3/49 hits, `v₂=24`→`{15809}`** | **[EMP]** `c1_automatic_norms.md` §3.4 |
-| Lemma F general (`W_auto≪n`, `#P≪n`) | [OPEN] attack plan §4.2 of `c1_automatic_norms.md` (F1–F2 [THM]; F4–F5/F7 [OPEN]; 64 tension) |
+| **n=64 carrying GT: `W_auto≥192`, `W_both≥832`, `V={24,32}`** | **[EMP]** `c1_automatic_norms.md` §3.5 |
+| Lemma F general (`W_auto≪n`, `#P≪n`) | [OPEN] §4.2 (`V` revised shallow/deep) |
 | `W_both(32)=384`, 4 types with `|Nβ|=|Nα|²` | [EMP] §9, `c1_square_link.md` |
 | **Thm H: `|Nβ|=M_{n/2}(α)²` always** | **[THM]** `c1_square_link.md` §6 |
 | fold OK ⟺ `|Nα|=M_{n/2}(α)` | [EMP] window; Lemma G′ [OPEN] |
