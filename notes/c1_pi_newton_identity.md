@@ -162,6 +162,55 @@ value the corpus derived by a different argument.
 
 ---
 
+## 2c. The `both` branch: half of the square-link identity is Lemma D `[THM]`
+
+`c1_square_link.md` identifies `β` as **the doubled digit vector** — exactly the `g` of Lemma D. So
+Lemma D applies to the `both` branch directly, and it settles the 2-part of the square-link
+identity.
+
+`c1_square_link.md` §0 states fold OK on `both` is essentially `|N(β)| = |N(α)|²`, and for monoprime
+`Nα = 2^a q` this reads `Nβ = 2^{2a} q²`. Splitting the two coordinates:
+
+| coordinate | statement | status |
+|---|---|---|
+| 2-part | `v₂(Nβ) = 2·v₂(Nα) = 2a` | **`[THM]` — this is Lemma D**, unconditionally, for *every* digit vector |
+| odd part | `odd(Nβ) = q²` | **[OPEN]** — carries the whole content |
+
+So `Nβ = 2^{2a}q²` is not two facts but one: the `2^{2a}` is automatic. `[MEASURED]` the four
+published `n=32` window packages (`c1_square_link.md` §1) all satisfy `v₂(Nβ) = 2·v₂(Nα)` exactly:
+
+| `q` | `v₂(Nα)` | `2·v₂(Nα)` | `v₂(Nβ)` | `odd(Nβ) = q²` |
+|---|---|---|---|---|
+| 1217 | 2 | 4 | 4 ✓ | ✓ |
+| 1249 | 2 | 4 | 4 ✓ | ✓ |
+| 1409 | 1 | 2 | 2 ✓ | ✓ |
+| 2113 | 3 | 6 | 6 ✓ | ✓ |
+
+And on `both`-branch 3+3 carrying pairs generally: **3966 / 3966** (`n=16`: 56, `n=32`: 910,
+`n=64`: 3000), 0 exceptions.
+
+### The fence test — attempted, INCONCLUSIVE `[NEGATIVE RESULT, not evidence]`
+
+The decisive question is whether `q | Nβ` can be **polygon-visible** at all. Planned witness: two
+digit vectors with identical polygon data `{(k, v₂(S_k))}` — everything Theorem N can see — but
+differing on `q | Nβ`. Such a pair would prove no `𝔽₂`/valuation invariant decides fold OK.
+
+**The test did not run.** Across 3966 `both`-branch pairs at `n = 16, 32, 64`, `q | odd(Nβ)` fired
+**0 times**, so there were no positive cases to pair against negative ones, and the
+"same-profile-different-outcome" count is vacuously 0.
+
+This is **not** evidence either way, and in particular **not** a replication of the corpus's rates.
+The stratum is wrong: `c1_fold_sieve.md`'s hits are `w = 4`, `m = 8` **window** monoprime Aut-reps
+(`384 / 117 504 = 0.327%` at `n=32`), whereas this sample is `w = 3`, `3+3`, unrestricted `q`. At
+`0.327%`, 910 samples would predict ≈3 hits — observing 0 is unremarkable, and the `n=16` `0/56`
+says nothing next to the corpus's exact `0 / 5408`.
+
+To settle it, re-run on their window census stratum. Until then the §4 fence stands on the
+*a priori* argument (the polygon is a 2-adic object, `q | Nβ` is an odd-part condition), not on
+this measurement.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
@@ -227,9 +276,13 @@ untouched.
       settles the `v₂` coordinate of a package and says nothing about the other.
 - [ ] **`w = 4` / `4+4`.** Re-derive the §4.2.3 escape list as the weight-`≤8` classification, and
       check whether ★' can be restated unconditionally for `4+4` via Theorem N.
-- [ ] **Does the polygon compose with folding?** Thm H (`|Nβ| = M_{n/2}(α)²`,
-      `c1_square_link.md`) suggests a controlled relation between the polygons of `α` and `β`. If
-      the `both` branch's `q | Nβ` condition has a polygon reading, the larger half opens.
+- [x] **Does the polygon compose with folding?** **Yes — §2c.** `β` *is* the doubled vector, so
+      Lemma D gives `v₂(Nβ) = 2 v₂(Nα)` unconditionally, which is the 2-part of the square-link
+      identity. Only `odd(Nβ) = q²` remains.
+- [ ] **Is `q | Nβ` polygon-visible?** Attempted, **INCONCLUSIVE** (§2c): 0 positive cases in a
+      `w=3`/`3+3` sample, so no witness could be built. **Re-run on the `w=4`, `m=8` window census
+      stratum**, where the corpus measures `384/117504`. This is the one test that would either open
+      the `both` branch or close the fence with evidence rather than an a-priori argument.
 
 ---
 
@@ -247,5 +300,8 @@ untouched.
 | `base(m) + R_m` recovered from N on `Fold_33` | **[MEASURED]** §2b — `n=16` exhaustive 1536/1536, `n=32` 6000/6000, both packs |
 | `N16_FOLD` odd part `= 337` reproduced independently | **[MEASURED]** §2b — agrees with the corpus's `2⁵·337` |
 | `R_m` = low-weight codeword count (general) | [OPEN] §6 |
+| Square-link 2-part `v₂(Nβ) = 2v₂(Nα)` | **[THM]** §2c = Lemma D; 3966/3966 + all four published packages |
+| Square-link odd part `odd(Nβ) = q²` | [OPEN] — carries the whole content |
+| `q \| Nβ` polygon-visible? | **[INCONCLUSIVE]** §2c — 0 positives in the wrong stratum; needs `w=4`, `m=8` |
 | `#P(n) ≪ n` (F7) | **[NOT REACHABLE]** by `𝔽₂` means — odd coordinate |
 | anything about the odd part / window / `both` | **[NOT ADDRESSED]** §4 |
