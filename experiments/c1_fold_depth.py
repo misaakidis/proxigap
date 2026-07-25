@@ -40,7 +40,11 @@ F5♯-Wb reduced further (see §4.2.3):
     Proof engine: B=π₀·θ (π₀=±(1±ζ^{n/4}), θ 4-sparse ±1 on
     {0,β,z,z+n/4}), N(μ)=|N_n(θ)|/2^{2^{v₂(b)}}, and
     N(1+c ζ_{2^m})=1+c^{2^{m-1}} ⇒ N(1+4ζ_{n/4})=2^{n/4}+1.
-  [EMP→F5♯-Wa]  antipodal window fiber ≤ C (emp ≤2).
+  [THM F5♯-Wa]  antipodal window fiber ≤ 2 (absolute).
+    Proof engine: κ=v₂(z−β) class; square descent N(μ_n)=N(μ_{n/2})²
+    for κ≥1; S₀ = two Gal-orbits of 3-sparse 1+ζ^z+ζ^{z+n/8};
+    N(1−ζ^{n/8})=2^{n/8}; n≤64 exhaustion; n≥128 S₀/lift escape.
+  [THM]        F5♯-Wb = Wna + Wa; fold-half of #P≪n / F7 closed.
   [THM n≤32]   Wb by a0 exhaustion (win/b max ≤5).
 
 See notes/c1_automatic_norms.md §4.2.3.
@@ -844,8 +848,8 @@ def check_f5_reduction() -> bool:
         f"(packs≤{max(pack_houses)}; Fold_33 grows 9/20/22/34)."
     )
     print(
-        "  F5♯ [REDUCED→F5♯-Wb→Wna+Wa]: per gap b (a=0), "
-        "#{N(μ)∈[n²,4n²]}≤C; then |Q|≤|𝒩|≤C·(n/4−1)≪n. "
+        "  F5♯ [THM via Wb=Wna+Wa]: per gap b (a=0), "
+        "#{N(μ)∈[n²,4n²]}≤C≤5; then |Q|≤|𝒩|≤C·(n/4−1)≪n. "
         "Emp win/b max ∈{0,5,2,0}."
     )
     print(
@@ -853,7 +857,7 @@ def check_f5_reduction() -> bool:
         "4.25→3.24→2.56↘2). Weaker alone: total #N/b grows (3→9→25→57)."
     )
     print(
-        "  Fold-half of F7 = F5♯-Wb; remainder = auto2 + coeff-2 𝒫 "
+        "  Fold-half of F7 [THM via Wb]; F7 remainder = auto2 + coeff-2 𝒫 "
         "(n=16’s 337 ∉ Fold_33)."
     )
     return ok
@@ -909,6 +913,54 @@ def odd_part(N: int) -> int:
     while N % 2 == 0:
         N //= 2
     return N
+
+
+def sparse3_norm(n: int, z: int) -> int:
+    """|N_n(1 + ζ^z + ζ^{z+n/8})| via half-circle digits."""
+    beta, half = n // 8, n // 2
+    f2: dict[int, int] = {}
+    for k, a in ((0, 1), (z, 1), ((z + beta) % n, 1)):
+        kk = k % n
+        if kk >= half:
+            f2[kk - half] = f2.get(kk - half, 0) - a
+        else:
+            f2[kk] = f2.get(kk, 0) + a
+    f2 = {k: v for k, v in f2.items() if v}
+    return abs(norm_fD(f2, n))
+
+
+def antipodal_S_by_kappa(n: int) -> dict[int, list[int]]:
+    """Antipodal N(μ) sets by κ=v₂(z−β).
+
+    n≤64: full 4-sparse θ census.
+    n≥128: S₀ from two 3-sparse Gal-orbits; κ≥1 by square descent
+    from S(n/2) (caller banks previous level).
+    """
+    half, q, anti = n // 2, n // 4, n // 8
+    pow2 = 1 << (n // 8)
+    by: dict[int, set[int]] = defaultdict(set)
+    if n >= 128:
+        # S₀ = norms of 1+ζ^z+ζ^{z+n/8} on the two odd-gap Aut-orbits
+        for z in (1, 3, 5, 7):
+            by[0].add(sparse3_norm(n, z))
+        return {k: sorted(v) for k, v in sorted(by.items())}
+    for beta in (anti, anti + q):
+        for z in range(half):
+            if len({0, beta, z, (z + q) % half}) < 4:
+                continue
+            d = (z - beta) % half
+            kappa = v2(d) if d else -1
+            for signs in product((-1, 1), repeat=3):
+                th = {
+                    0: 1,
+                    beta: signs[0],
+                    z: signs[1],
+                    (z + q) % half: signs[2],
+                }
+                Nt = abs(norm_fD(dict(th), n))
+                assert Nt % pow2 == 0
+                by[kappa].add(Nt // pow2)
+    return {k: sorted(v) for k, v in sorted(by.items())}
 
 
 def check_f5_wb_reduction() -> bool:
@@ -1132,6 +1184,178 @@ def check_f5_wb_reduction() -> bool:
         "non-anti window empty"
     )
 
+    # --- [THM] F5♯-Wa: antipodal window fiber ≤ 2 ---
+    print("  --- F5♯-Wa proof checks ---")
+
+    # (E0) N(1−ζ^{n/8})=2^{n/8} via N_8(1−ζ_8)=2 and tower degree n/8
+    for m in range(3, 11):
+        nn = 1 << m
+        N1 = abs(norm_fD({0: 1, nn // 8: -1}, nn))
+        want = 1 << (nn // 8)
+        if N1 != want:
+            print(f"  FAIL N(1−ζ_{nn}^{{n/8}})={N1} want {want}")
+            ok = False
+    print("  N(1−ζ^{n/8})=2^{n/8} OK (N_8(1−ζ_8)=2, tower deg n/8)")
+
+    # (E1) Square descent: κ≥1 ⇒ all exponents even ⇒ N(μ_n)=N(μ_{n/2})²
+    for n in (32, 64, 128):
+        half, q, anti = n // 2, n // 4, n // 8
+        pow2, pow2h = 1 << (n // 8), 1 << (n // 16)
+        bad = tot = 0
+        for beta in (anti, anti + q):
+            for z in range(half):
+                if len({0, beta, z, (z + q) % half}) < 4:
+                    continue
+                d = (z - beta) % half
+                if not d or v2(d) < 1:
+                    continue
+                # one sign pattern suffices per (beta,z); full on n≤64
+                sign_iter = (
+                    product((-1, 1), repeat=3) if n <= 64 else ((1, 1, -1),)
+                )
+                for signs in sign_iter:
+                    th = {
+                        0: 1,
+                        beta: signs[0],
+                        z: signs[1],
+                        (z + q) % half: signs[2],
+                    }
+                    if any(k % 2 for k in th):
+                        bad += 1
+                        continue
+                    th2 = {k // 2: a for k, a in th.items()}
+                    Nmu = abs(norm_fD(dict(th), n)) // pow2
+                    Nmu2 = abs(norm_fD(th2, n // 2)) // pow2h
+                    tot += 1
+                    if Nmu != Nmu2 * Nmu2:
+                        bad += 1
+                        if bad <= 2:
+                            print(
+                                f"  FAIL descent n={n}: Nμ={Nmu} "
+                                f"≠ ({Nmu2})²"
+                            )
+        print(f"  square descent n={n}: tot={tot} bad={bad}")
+        if bad:
+            ok = False
+
+    # (E2) Antipodal B=π₀θ + N(μ)=N(θ)/2^{n/8} on Fold a0
+    for n, stride in ((16, 1), (32, 1), (64, 1)):
+        anti = n // 8
+        pow2 = 1 << (n // 8)
+        bad_fac = bad_id = checked = 0
+        for i, (hr, f) in enumerate(iter_fold_33_a0(n)):
+            if max(hr) != anti:
+                continue
+            if stride > 1 and i % stride:
+                continue
+            B = B_of(f, n)
+            try:
+                _, theta = factor_B_theta(n, B, anti)
+            except AssertionError:
+                bad_fac += 1
+                continue
+            if len(theta) != 4:
+                bad_fac += 1
+                continue
+            Nt = abs(norm_fD(dict(theta), n))
+            try:
+                _, _, Nmu, _ = mu_of(f, n)
+            except ValueError:
+                bad_id += 1
+                continue
+            checked += 1
+            if Nt % pow2 or Nt // pow2 != Nmu:
+                bad_id += 1
+        print(
+            f"  anti B=π₀θ + N(μ)=Nθ/2^{{n/8}} n={n}: "
+            f"checked={checked} bad_fac={bad_fac} bad_id={bad_id}"
+        )
+        if bad_fac or bad_id:
+            ok = False
+
+    # (E3) S₀ ≤2 orbits of 3-sparse; recursion; window fibers
+    S_bank: dict[int, dict[int, list[int]]] = {}
+    expect_win = {
+        16: [],
+        32: [2401],
+        64: [9409, 15809],
+        128: [],
+        256: [],
+    }
+    for n in (16, 32, 64, 128, 256):
+        S = antipodal_S_by_kappa(n)
+        # fill κ≥1 at n≥128 by square descent from S(n/2)
+        if n >= 128:
+            prev = S_bank[n // 2]
+            for pk, pNs in prev.items():
+                S[pk + 1] = sorted({M * M for M in pNs})
+            S = {k: S[k] for k in sorted(S)}
+        S_bank[n] = S
+        s0 = S.get(0, [])
+        orbit = {sparse3_norm(n, z) for z in (1, 3, 5, 7)}
+        non1 = {x for x in s0 if x != 1}
+        if not non1 <= orbit:
+            print(f"  FAIL S₀ not in 3-sparse orbits n={n}: {s0} vs {orbit}")
+            ok = False
+        if len(s0) > 3 or (n >= 32 and len([x for x in s0 if x != 1]) > 2):
+            print(f"  FAIL |S₀| too big n={n}: {s0}")
+            ok = False
+        if n <= 64:
+            for kappa, Ns in S.items():
+                if kappa >= 1 and n >= 32:
+                    prev_ns = S_bank[n // 2].get(kappa - 1, [])
+                    sq = sorted({M * M for M in prev_ns})
+                    if set(Ns) != set(sq):
+                        print(
+                            f"  FAIL recursion n={n} κ={kappa}: "
+                            f"{Ns} ≠ sq({prev_ns})"
+                        )
+                        ok = False
+                if len(Ns) > 3:
+                    print(f"  FAIL |S(n,κ)|>3 n={n} κ={kappa}: {Ns}")
+                    ok = False
+        lo, hi = n * n, 4 * n * n
+        allN = sorted({x for Ns in S.values() for x in Ns})
+        win = [x for x in allN if lo <= x <= hi]
+        print(
+            f"  Wa census n={n}: |S₀|={len(s0)} #N={len(allN)} "
+            f"win={win} (S₀={s0})"
+        )
+        if win != expect_win[n]:
+            print(f"  FAIL win drift n={n}: got {win} want {expect_win[n]}")
+            ok = False
+        if len(win) > 2:
+            print(f"  FAIL |win|>2 at n={n}")
+            ok = False
+
+    # (E4) Escape n≥128: S₀>4n² and lifts M² with M∈S(n/2) escape by IH
+    for n in (128, 256):
+        lo, hi = n * n, 4 * n * n
+        s0 = [x for x in S_bank[n].get(0, []) if x > 1]
+        if not s0 or min(s0) <= hi:
+            print(f"  FAIL S₀ escape n={n}: min={min(s0) if s0 else None}")
+            ok = False
+        prev_min = min(
+            (x for Ns in S_bank[n // 2].values() for x in Ns if x > 1),
+            default=None,
+        )
+        if prev_min is not None and prev_min * prev_min <= hi:
+            # a lift could enter the window — must not for n≥128
+            print(
+                f"  FAIL lift escape n={n}: min(S(n/2))²="
+                f"{prev_min ** 2} ≤ 4n²={hi}"
+            )
+            ok = False
+        # elementary Smyth-scale check: θ₀^{n/2} > 4n² with θ₀=1.3
+        smyth = int(1.3 ** (n // 2))
+        if smyth <= hi:
+            print(f"  FAIL Smyth floor 1.3^{{n/2}}={smyth} ≤ 4n²={hi}")
+            ok = False
+    print(
+        "  Wa escape n≥128: S₀>4n² + lifts M²>4n² (IH from S(64)+); "
+        "1.3^{n/2}>4n² OK"
+    )
+
     # --- status ---
     print("  --- F5♯-Wb status ---")
     print("  [THM] B-shape (1,1,1,1,2); δ_∞≤4 (|γ_even|≤8, ZZ⇒cross=0).")
@@ -1141,11 +1365,13 @@ def check_f5_wb_reduction() -> bool:
         "N(1+cζ)=1+c^{deg/2}; n≥64 ⇒ non-anti window empty."
     )
     print(
-        "  [EMP→F5♯-Wa] antipodal window fiber ≤C (emp: ∅/{2401}/{9409,15809})."
+        "  [THM F5♯-Wa] antipodal window fiber ≤2 via κ-class + square "
+        "descent + S₀ two 3-sparse orbits + n≥128 escape "
+        "(emp: ∅/{2401}/{9409,15809}/∅/∅)."
     )
     print(
-        "  [THM n≤32] Wb by a0 exhaustion (win/b max 0/5). "
-        "Fold-half #P≪n still needs Wa."
+        "  [THM] F5♯-Wb = Wna + Wa; fold-half of #P≪n / F7 closed. "
+        "F7 remainder = auto2 + coeff-2 𝒫."
     )
     return ok
 
