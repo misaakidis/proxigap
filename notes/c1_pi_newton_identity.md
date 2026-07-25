@@ -606,6 +606,82 @@ are recorded here only as documentation of the failed attempt.
 
 ---
 
+## 2l. `n=64` done properly: the Norm-type count is what stays constant
+
+`experiments/c1_canonical_reps.py` replaces the memoizing `seen` set with a **canonicity test**
+(accept a pair iff no unit improves `orbit_rep_pair`'s key): `O(φ(n))` time, `O(1)` memory. Uniform
+pair sampling + canonicity = **uniform over orbits**, since each orbit has exactly one canonical
+pair. Exhaustive at `n=16`: **43 318 orbits, identical set** to `iter_orbit_reps`.
+
+### Calibration at `n=32` — recovers the corpus's four types independently
+
+| | this sampler | corpus |
+|---|---|---|
+| acceptance | 0.063 | `1/φ(32) = 0.0625` ✓ |
+| window primes | **23** | 23 ✓ |
+| per-rep fold-OK | 0.00350 | `384/117504 = 0.003268` ✓ |
+| excess over `1/q` | 6.7× | 7.0× ✓ |
+| fold-OK primes | `{1217, 1249, 1409, 2113}` | same four ✓ |
+| fold-OK `\|Nα\|` | `{4868, 4996, 2818, 16904}` | `2²·1217, 2²·1249, 2·1409, 2³·2113` ✓ |
+
+So §2k's concentration worry is settled: **the sampler is sound, and the `n=64` concentration is
+real structure.** §2k was right that the *statistic* was wrong, wrong to suspect the *sampling*.
+
+### `n=64` (4 005 341 draws → 127 762 canonical → 1 500 window-`both`, 1246 s)
+
+| statistic | `n=32` | `n=64` |
+|---|---|---|
+| window primes **available** (`≡1 mod n` in `[n²,4n²]`) | 23 | **49** |
+| window primes **occurring** | 23 (all) | **3** |
+| distinct `\|Nα\|` Norm types | 98 | 25 |
+| **fold-OK Norm types** | **4** | **5** |
+| fold-OK primes | 4 / 23 = 17% | **3 / 3 = 100%** |
+| per-rep rate | 0.00350 | 0.01333 (143× `1/q`) |
+
+`fold-OK types = {15874: 12, 31748: 4, 253984: 1, 4047104: 2, 29314: 1}`,
+`primes = {7937: 17, 15809: 2, 14657: 1}`.
+
+**The reading.** At `n=64` only **3 of 49** available window primes occur at all — the monoprime
+condition (`|Res(Φ_64,f)| = 2^a·q` with `q` a single prime in a narrow window) is brutally
+restrictive once the norm has 32 conjugate factors. The stratum collapses, and what survives is
+almost entirely fold-OK. So the per-rep rate rising 4× is not clustering getting stronger; it is
+the **denominator collapsing**.
+
+The stable quantity is the one §2k argued for:
+
+> **# fold-OK Norm types: 4 → 5 across `n = 32 → 64`. Essentially constant.**
+
+### Correction: `W(n) ≪ n` is not "empirically dead" — I overstated that
+
+I claimed repeatedly this session (and in `RESEARCH_fri_impact_leverage.md` §1.1) that
+`W(n) ≪ n` is empirically dead, citing `W(32)/n = 19`, `W(64)/n ≥ 16`. Those ratios are
+**roughly constant**, which is what `W = Θ(n)` looks like — the scaling is fine and only the
+*constant* is ≈16–19. `W(16)/16 = 1.5` is low because `W_both(16) = 0` (the §2f ceiling artifact),
+not because the trend bends.
+
+And this measurement supplies the mechanism: if the fold-OK Norm-type count is `O(1)` and each
+contributes an Aut-orbit of size `≤ n`, then
+
+```text
+W_both(n)  ≤  (#fold-OK Norm types) × (max orbit)  =  O(1) × O(n)  =  O(n),
+```
+
+which is exactly **Lemma F's shape**, now observed on the `both` branch rather than only `auto`.
+`W_both` grows `384 → ≥832` because orbits double with `φ(n)`, **not** because more types qualify.
+
+So the honest status of the reduction: `W(n) = Θ(n)` is consistent with all three data points, the
+open question is the **constant**, and the corpus's §9 re-route to per-prime orbit mass remains the
+safer route — but the global route is not refuted, as I previously asserted. `[CORRECTION]`
+
+### Pre-registered test (§2j): resolved, and both branches were wrong
+
+Per-rep rate went **up** 4× (`0.0033 → 0.0133`), not flat (~31×) and not down 4× (~1×). Neither
+pre-registered branch fits, because both assumed the per-rep rate was a meaningful `n`-comparison —
+it is not, for the reason §2k identified. The corrected statistic (Norm-type count) is flat, which
+is the clustering-side conclusion arrived at through the right quantity.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer

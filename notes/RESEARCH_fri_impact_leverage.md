@@ -55,6 +55,17 @@ is open. The note's own next step stands: prove `L` (or `μ`) on the Aut-rep loc
 Anyone reading §2.4 or §5 without §9 will chase a falsified target — worth a forward pointer at
 the §2.4/§5 statements themselves.
 
+**`[CORRECTION 2026-07-26]` — I overstated this.** The ratios `19` and `≥16` at `n = 32, 64` are
+roughly *constant*, which is what `W = Θ(n)` looks like: the scaling is fine and only the constant
+is ≈16–19. (`W(16)/16 = 1.5` is low because `W_both(16) = 0`, a ceiling artifact —
+`c1_pi_newton_identity.md` §2f — not a bend in the trend.) A uniform-over-orbits census
+(`c1_pi_newton_identity.md` §2l) supplies the mechanism: the **fold-OK Norm-type count is
+essentially constant, 4 → 5 across `n = 32 → 64`**, so
+`W_both ≤ (#types) × (max orbit) = O(1) × O(n) = O(n)` — Lemma F's shape, on the `both` branch.
+`W_both` grows `384 → ≥832` because orbits double with `φ(n)`, not because more types qualify.
+So the global route is **not refuted**; the open question is the constant, and §9's per-prime
+route remains the safer one.
+
 Second unfavourable measurement: the `q | Nβ` density target is `≪ 1/q`, but measured is
 **7× mean `1/q` globally and 10–20× on the four active primes**. Still `≪ 1`, so the sieve
 survives; but the margin is an order of magnitude thinner than the naive heuristic, and the
