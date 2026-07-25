@@ -401,8 +401,8 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
 | Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8 |
 | `W_both(32)=384`, 4 types with `|Nβ|=|Nα|²` | [EMP] §9, `c1_square_link.md` |
-| `P(q|Nβ|both) ≈ 0.33%` ≈ `P(|Nβ|=|Nα|²)` | [EMP] near-iff |
-| Lemma G (`q|Nβ` ⟺ Norm-square) | [OPEN] prove |
+| **Thm H: `|Nβ|=M_{n/2}(α)²` always** | **[THM]** `c1_square_link.md` §6 |
+| fold OK ⟺ `|Nα|=M_{n/2}(α)` | [EMP] window; Lemma G′ [OPEN] |
 | unconditional fold-sieve inequality | [OPEN] |
 
 See also `c1_chebotarev_exc.md` §§7–8; menu `c1_inspiration_menu.md` §1.

@@ -105,9 +105,58 @@ on a thin locus of digit vectors.
 |---|---|
 | `|Nβ|=|Nα|²` on all 4 window both types | [EMP] exact |
 | near-iff with `q|Nβ` (99.96% sample) | [EMP] |
-| Lemma G on Conj window | [OPEN] prove |
-| digit-vector locus of Norm-square | [OPEN] |
-| exceptions only below window | [EMP] n=32 |
+| **`|Nβ| = M_{n/2}(α)²` always** | **[THM] §6** |
+| fold OK ⟺ `|Nα| = M_{n/2}(α)` (window) | [EMP] §6; [OPEN] exceptions |
+| Lemma G on Conj window | [OPEN] prove equality locus |
+| digit-vector locus of `\|Nα\|=M_half` | [OPEN] |
 
-Script probes: inline in session; census data `c1_wboth_census.py` /
-`c1_wboth_n32.md`.
+Script: `experiments/c1_square_link_verify.py`.
+
+---
+
+## 6. Half-field factorization [THM]
+
+Let `η = ζ_n²` (order `n/2`), and write
+
+```text
+α = Σ_e f_e ζ_n^e ∈ ℤ[ζ_n],
+α_η := Σ_e f_e η^e ∈ ℤ[η] ≅ ℤ[ζ_{n/2}],
+M_{n/2}(α) := |Norm_{ℚ(ζ_{n/2})/ℚ}(α_η)|.
+```
+
+The doubled digit vector `g` represents the same element as `α_η` inside
+`ℚ(ζ_n)`: `Σ g_k ζ_n^k = Σ f_e ζ_n^{2e} = α_η`. Since
+`[ℚ(ζ_n):ℚ(ζ_{n/2})]=2` and `α_η ∈ ℚ(ζ_{n/2})`,
+
+```text
+|N(β)| := |Norm_{ℚ(ζ_n)/ℚ}(α_η)|
+        = |Norm_{ℚ(ζ_{n/2})/ℚ}(α_η)|²
+        = M_{n/2}(α)².
+```
+
+**Theorem H.** For every digit vector (in particular every `kind=both` Aut-rep),
+`|N(β)|` is a perfect square and equals `M_{n/2}(α)²`.
+
+*Verified emp:* 3000/3000 random `both` at `n=32`.
+
+**Corollary.** The Norm-square identity `|N(β)| = |N(α)|²` is equivalent to
+
+```text
+M_{n/2}(α) = |N(α)|
+```
+
+i.e. the half-field Norm of the restricted element equals the full Norm of `α`.
+
+**Emp on fold-OK:** among monoprime-`both` with `q|Nβ`, `M_half = |Nα|` in
+198/200 samples; the 2 failures are the `q=97` exceptions (below window),
+where `q|Nβ` but `M_half ≠ |Nα|` (so `|Nβ| ≠ |Nα|²`).
+
+**Lemma G′ (rephrased).** On the Conj window, fold OK for `both` ⟺
+`M_{n/2}(α) = |Norm_{ℚ(ζ_n)/ℚ}(α)|`.
+
+This is the precise arithmetic locus: **full Norm equals half-field Norm**.
+(Always `|Nβ|=M²`; the rare event is `|Nα|=M`.)
+
+**Why this helps.** Relative-norm tower already compares levels `n` and `n/2`.
+Fold OK is the event that descending one rung does not change the absolute
+Norm — a rigidity condition on `α`, not an independent divisibility by `q`.

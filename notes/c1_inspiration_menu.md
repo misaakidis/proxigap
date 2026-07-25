@@ -65,10 +65,9 @@ annealed scale and a sparse-family shape.
   at `n=16`, **0/5408** window-`both` have `q|Nβ`; at **n=32 full census**
   (`1.15M` reps): **`W(32)=608`** (`W_auto=224`, **`W_both=384`** from 4
   square-linked types at `q∈{1217,1249,1409,2113}`); `P(q|Nβ|both)=0.33%`.
-  **Square-link [EMP]:** fold OK ⟺ `|Nβ|=|Nα|²` (99.96% iff; exact on window) —
-  `notes/c1_square_link.md` Lemma G. **`n=16` automatic Norm list classified**
-  (`c1_automatic_norms.md`). Conj:SA ← Lemma F + Lemma G locus + per-prime
-  `K≪n²` (`c1_fold_sieve.md` §§5,8,9).
+  **Square-link:** Thm H `|Nβ|=M_{n/2}(α)²` always; fold OK ⟺
+  `|Nα|=M_half` (`c1_square_link.md`). Conj:SA ← Lemma F + equality locus
+  `|Nα|=M_{n/2}|` + per-prime `K≪n²`.
 
 ### 2. Theta sums / quantum chaos — sup-norm technology for `max|P|`
 
