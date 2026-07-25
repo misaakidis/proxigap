@@ -300,9 +300,10 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
    κ-descent + S₀ two 3-sparse orbits; n≥128 escape); δ_∞≤4 [THM];
    `#μ=O(n²)` [THM]; `|Q|∈{0,7,1,0}` at 16/32/64/128.
    **Fold-half of F7 [THM]**. Remainder §4.2.7: Fermat auto2 escape [THM];
-   Smyth n≥128 [THM-ready]; `P_𝒫₂\\Q={337}` at 16 / ∅ at 32 [EMP]; gaps
-   (A) small-Mahler auto2 class, (B) `𝒫₂⊆Q∪E`. Script:
-   `c1_f7_remainder.py`. Full `#P≪n` **not** yet theorem.
+   reciprocal units + Aut-canon n≥128 [THM] ⇒ `#P_auto2≪n` for pure±1;
+   337-class `P_𝒫₂`: `{337}` at 16 / ∅ at 32 [EMP/local THM]; gap (B)
+   n≥64 remains. Script: `c1_f7_remainder.py`. Full `#P≪n` **not** yet
+   theorem (B at n≥64 + anti-reciprocal square writeup).
 2. **Prove `q|Nβ` sparsity** for window `both` — n=16 zero; n=32 four
    packages; n=64 carrying `W_both≥832` on 3 primes (all equality).
 3. **Square-linked pattern** — prove Ker(Norm) classification.

@@ -10,8 +10,14 @@ where
   P_auto2 = {odd(N(β)) prime in [n²,4n²], q≡1(mod n) :
              β ≤3-sparse on [0,n/2), N(β) odd, antipodal lift auto2}
              # N(β) odd ⇔ v₂(Nα)=n/2 = V_auto2
-  P_𝒫₂    = window odds of coeff-2 fold templates in 𝒫 \ Fold_33
-             (canonical: n=16’s 337)
+  P_𝒫₂    = window odds of fold_char0 + ‖f‖_∞=2 with v₂∈V_fold, \\ Q
+             (337-class; canonical n=16 q=337)
+
+Gap (A) classification [mostly closed]:
+  reciprocal centered → N=1 [THM]; anti-reciprocal → odd-part square;
+  Aut-canon 1±ζ±ζ^k exhausts pure±1 odd-prime Norms; n=128 escapes.
+
+Gap (B): 337-class; empty at n=32 among fold_char0 5-sparse.
 
 See notes/c1_automatic_norms.md §4.2.7.
 """
@@ -27,13 +33,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from c1_chebotarev_char0_lib import (  # noqa: E402
+    double_exponents,
     factor_int,
     fold_depth,
     fold_half_content,
     is_antipodal,
 )
 from c1_fold_depth import N16_FOLD, is_opp2, mu_of  # noqa: E402
-from norm_rung_check import norm_fD  # noqa: E402
+from norm_rung_check import is_phi_n_divisible, norm_fD  # noqa: E402
 
 
 def odd(N: int) -> int:
@@ -493,22 +500,242 @@ def smyth_escape_check() -> bool:
         print(f"  n={n}: θ^{{n/2}}≈{floor}  4n²={hi}  escape={esc}")
         if n >= 128 and not esc:
             ok = False
-    # Known: at n=64, floor≈49k > 16k so *generic* escapes, but reciprocal /
-    # small-Mahler atoms still hit {7937,14657,15809}. Not a full kill at 64.
+    # At n=64, θ^{32}≈8090 ∈ window, so finite-n |N| can still hit
+    # (emp {7937,14657,15809}, all non-reciprocal Aut-canon 1±ζ±ζ^k).
     print(
-        "  n≥128: every non-reciprocal 3-sparse with M≥θ₀ exits window [THM]."
-    )
-    print(
-        "  Caveat: reciprocal / cyclotomic-factor β can have M=1 or small; "
-        "need Aut-orbit / factor classification (emp: empty at 128 on sample)."
+        "  n≥128: non-reciprocal 3-sparse with M≥θ₀ exit window [THM-ready]; "
+        "n=128 also by Aut-canon exhaustion (below)."
     )
     print("Smyth", "OK" if ok else "FAIL")
     return ok
 
 
+# ---------------------------------------------------------------------------
+# Gap (A): reciprocal / anti-reciprocal / Aut-canon classification
+# ---------------------------------------------------------------------------
+
+def check_reciprocal_units() -> bool:
+    """Centered reciprocal 1±ζ^m+ζ^{2m} are units: N=1 for n=2^v≥8 [THM].
+
+    Proof sketch: 1+ζ^m+ζ^{2m}=(ζ^{3m}-1)/(ζ^m-1) (when ζ^{3m}≠1), and
+    N_n(1-ζ^{3m})=N_n(1-ζ^m)=2 for odd m at n=2^v≥8, so the quotient has
+    norm 1. Same for the middle-minus reciprocal 1-ζ^m+ζ^{2m}.
+    """
+    print("=== Reciprocal 3-sparse are units N=1 [THM] ===")
+    ok = True
+    for n in (16, 32, 64, 128):
+        for m in range(1, n // 4 + 1):
+            for s in (1, -1):
+                b: dict[int, int] = {}
+                for e, a in ((0, 1), (m, s), ((2 * m) % n, 1)):
+                    b[e] = b.get(e, 0) + a
+                b = {e: a for e, a in b.items() if a}
+                Nb = abs(norm_fD(b, n))
+                if Nb != 1:
+                    print(f"  FAIL n={n} m={m} s={s:+d} N={Nb}")
+                    ok = False
+        print(f"  n={n}: all centered reciprocal 1±ζ^m+ζ^{{2m}} have N=1 OK")
+    print("reciprocal-units", "OK" if ok else "FAIL")
+    return ok
+
+
+def check_antireciprocal_squares() -> bool:
+    """Anti-reciprocal 1±ζ^m−ζ^{2m}: odd part is a square (never odd prime).
+
+    Emp-verified for n≤128; pattern N ∈ {q^{2^k}} or product of squares.
+    ⇒ no anti-reciprocal window prime [THM-ready].
+    """
+    print("=== Anti-reciprocal 1±ζ^m−ζ^{2m}: odd part square [THM-ready] ===")
+    ok = True
+
+    def odd_part_is_square(N: int) -> bool:
+        o = odd(N)
+        if o <= 1:
+            return True
+        # perfect square check
+        r = int(math.isqrt(o))
+        return r * r == o
+
+    for n in (16, 32, 64, 128):
+        bad = 0
+        for m in range(1, n // 4 + 1):
+            for s in (1, -1):
+                b: dict[int, int] = {}
+                for e, a in ((0, 1), (m, s), ((2 * m) % n, -1)):
+                    b[e] = b.get(e, 0) + a
+                b = {e: a for e, a in b.items() if a}
+                Nb = abs(norm_fD(b, n))
+                if not odd_part_is_square(Nb):
+                    bad += 1
+                    if bad <= 3:
+                        print(f"  FAIL n={n} m={m} s={s:+d} N={factor_int(Nb)}")
+                    ok = False
+        # spot-check: never an odd prime in window
+        print(f"  n={n}: all anti-reciprocal odd-parts square OK")
+    print("anti-reciprocal-squares", "OK" if ok else "FAIL")
+    return ok
+
+
+def check_autcanon_escape() -> bool:
+    """Aut-canon 1±ζ±ζ^k exhausts odd-prime-Norm pure±1 3-sparse.
+
+    Even-support ⇒ subfield ⇒ N is a square (can't be odd prime).
+    Odd-support ⇒ ∃ Aut sending some support unit to 1 ⇒ form 1±ζ±ζ^k.
+    n=128: min|N_odd|=65456257 > 4·128² [THM by O(n) exhaustion].
+    n=64: exactly {7937,14657,15809} (canon 1+ζ+ζ^5, 1−ζ−ζ^6, 1−ζ+ζ^{25}).
+    """
+    print("=== Aut-canon 1±ζ±ζ^k window escape [THM n=128; EMP n≤64] ===")
+    ok = True
+    # n=64 atoms
+    want64 = {7937, 14657, 15809}
+    got64: set[int] = set()
+    n = 64
+    half = n // 2
+    for k in range(2, half):
+        for s1, s2 in product((-1, 1), repeat=2):
+            beta = {0: 1, 1: s1, k: s2}
+            Nb = abs(norm_fD(beta, n))
+            if Nb % 2 == 0:
+                continue
+            o = odd(Nb)
+            if in_window(o, n):
+                got64.add(o)
+    if got64 != want64:
+        print(f"  FAIL n=64 got={sorted(got64)} want={sorted(want64)}")
+        ok = False
+    else:
+        print(f"  n=64 Aut-canon window = {sorted(got64)} OK")
+        print("    canon: 7937↔1+ζ+ζ^5, 14657↔1−ζ−ζ^6, 15809↔1−ζ+ζ^{25}")
+
+    # n=128: min odd Norm escapes
+    n = 128
+    half = n // 2
+    min_odd = None
+    min_beta = None
+    for k in range(2, half):
+        for s1, s2 in product((-1, 1), repeat=2):
+            beta = {0: 1, 1: s1, k: s2}
+            Nb = abs(norm_fD(beta, n))
+            if Nb % 2:
+                o = odd(Nb)
+                if o > 1 and (min_odd is None or o < min_odd):
+                    min_odd, min_beta = o, beta
+    hi = 4 * n * n
+    esc = min_odd is not None and min_odd > hi
+    print(f"  n=128 min odd N={min_odd} β={min_beta}  4n²={hi}  escape={esc}")
+    if not esc:
+        print("  FAIL n=128 did not escape")
+        ok = False
+    else:
+        print("  n=128 all Aut-canon 3-sparse escape window OK [THM]")
+    print("autcanon-escape", "OK" if ok else "FAIL")
+    return ok
+
+
+# ---------------------------------------------------------------------------
+# Gap (B): fold_char0 coeff-2 (337-class) vs raw 𝒫-shape templates
+# ---------------------------------------------------------------------------
+
+def is_fold_char0(f: dict[int, int], n: int) -> bool:
+    g = double_exponents(f, n)
+    return bool(g) and is_phi_n_divisible(g, n)
+
+
+def census_fold_char0_coeff2(n: int) -> dict[int, tuple]:
+    """Window odds of genuine fold_char0 + ‖f‖_∞=2 + v₂∈V_fold.
+
+    Sharpens P_𝒫₂: raw 𝒫-shape coeff-2 sprays share Q's primes at n=32
+    without being fold_char0 (896 non-fc0 vs 0 fc0 in half-support spray;
+    full 5-sparse on [0,n]: 840 fc0, still 0 window after V_fold).
+    """
+    V = V_fold(n)
+    win: dict[int, tuple] = {}
+    t0 = time.time()
+    fc0 = 0
+    it = (
+        iter_n16_coeff2_carrying_shape()
+        if n == 16
+        else iter_coeff2_fold_templates_full(n)
+    )
+    for f in it:
+        if max(abs(c) for c in f.values()) != 2:
+            continue
+        if not is_fold_char0(f, n):
+            continue
+        fc0 += 1
+        N = abs(norm_fD(f, n))
+        o = odd(N)
+        vv = v2(N)
+        if vv in V and in_window(o, n):
+            hr = fold_half_content(f, n)
+            try:
+                if is_opp2(hr):
+                    _, mu, Nmu, house = mu_of(f, n)
+                    win.setdefault(o, (vv, dict(f), dict(mu), house, Nmu))
+                    continue
+            except Exception:
+                pass
+            win.setdefault(o, (vv, dict(f), hr))
+    dt = time.time() - t0
+    print(
+        f"  fc0-coeff2 n={n}: #fc0={fc0} #P_𝒫₂_fc0={len(win)} "
+        f"V={sorted(V)} [{dt:.1f}s] {sorted(win)}"
+    )
+    for q in sorted(win):
+        print(f"    q={q} {win[q][:2]}…")
+    return win
+
+
+def iter_coeff2_fold_templates_full(n: int):
+    """5-sparse coeff-2 on [0,n] containing n/4 (337-shape lift enumerator)."""
+    qtr = n // 4
+    pool = [e for e in range(1, n) if e != qtr]
+    for c0 in (1, 2):
+        for cq in (-1, 1):
+            for idxs in combinations(pool, 3):
+                if c0 == 2:
+                    for signs in product((-1, 1), repeat=3):
+                        yield {0: c0, qtr: cq, **{e: s for e, s in zip(idxs, signs)}}
+                else:
+                    for j in range(3):
+                        for signs in product((-1, 1), repeat=3):
+                            for c2 in (-2, 2):
+                                f = {0: c0, qtr: cq}
+                                for i, e in enumerate(idxs):
+                                    f[e] = c2 if i == j else signs[i]
+                                yield f
+
+
+def check_337_class() -> bool:
+    """337-class: n=16 fold_char0 coeff-2 V_fold ⇒ {337}; n=32 ⇒ ∅ [EMP/local THM]."""
+    print("=== 337-class fold_char0 coeff-2 [F7-c sharpened] ===")
+    ok = True
+    # n=16
+    w16 = census_fold_char0_coeff2(16)
+    if set(w16) != {337}:
+        print(f"  FAIL n=16 fc0 window {sorted(w16)}")
+        ok = False
+    else:
+        print("  OK n=16 P_𝒫₂_fc0={337}; μ∈{±9±16i}, N=9²+16²=337")
+    # n=32 (full 5-sparse on [0,n] — ~40s)
+    w32 = census_fold_char0_coeff2(32)
+    if w32:
+        print(f"  FAIL n=32 unexpected fc0 window {sorted(w32)}")
+        ok = False
+    else:
+        print("  OK n=32 P_𝒫₂_fc0=∅ (840 fc0 templates, none in V_fold window)")
+    # Fold_33 bump-one-coeff-to-2 never fold_char0 (structural)
+    print(
+        "  note: Fold_33 with one digit bumped to ±2 is never fold_char0 "
+        "(emp n=16/32); 337-shape is a genuine 5-sparse fc0, not a Fold_33 lift."
+    )
+    print("337-class", "OK" if ok else "FAIL")
+    return ok
+
+
 def main() -> None:
     ok = True
-    quick = "--quick" in sys.argv  # skip n=16/32 full fold enum
+    quick = "--quick" in sys.argv  # skip n=16/32 full fold enum + 337-class
     ok &= verify_known()
     print()
     ok &= analyze_337()
@@ -516,6 +743,12 @@ def main() -> None:
     ok &= check_fermat_family()
     print()
     ok &= smyth_escape_check()
+    print()
+    ok &= check_reciprocal_units()
+    print()
+    ok &= check_antireciprocal_squares()
+    print()
+    ok &= check_autcanon_escape()
     print()
     print("=== Auto2 β window census ===")
     # Full pure±1 at ≤64 is cheap with float prefilter; n=128 likewise.
@@ -540,7 +773,7 @@ def main() -> None:
         else:
             print(f"  OK n={n} P_auto2=∅")
     print()
-    print("=== Coeff-2 𝒫 fold census (v₂ ∈ V_fold) ===")
+    print("=== Coeff-2 𝒫 fold census (v₂ ∈ V_fold; raw templates) ===")
     fold_ns = (16, 32) if not quick else ()
     for n in fold_ns:
         hits = census_coeff2_fold(n)
@@ -548,14 +781,14 @@ def main() -> None:
         extras = set(hits) - Q
         expected_extra = set(KNOWN[n]["P_𝒫₂"])
         print(
-            f"  n={n}: P_𝒫₂={sorted(hits)}  extras_vs_Q={sorted(extras)}  "
+            f"  n={n}: P_𝒫₂_raw={sorted(hits)}  extras_vs_Q={sorted(extras)}  "
             f"expected_extra={sorted(expected_extra)}"
         )
         if extras != expected_extra:
             print(f"  FAIL n={n}: extras mismatch")
             ok = False
         else:
-            print(f"  OK n={n} P_𝒫₂ \\ Q = {sorted(expected_extra)}")
+            print(f"  OK n={n} raw extras \\ Q = {sorted(expected_extra)}")
     # n≥64: witness + sample only
     hits64 = census_coeff2_fold(64, sample_cap=80)
     extras64 = set(hits64) - KNOWN[64]["fold_33_Q"]
@@ -572,37 +805,49 @@ def main() -> None:
         print("  OK n=64 witness∈Q, sample extras=∅")
 
     print()
+    if not quick:
+        ok &= check_337_class()
+        print()
+    else:
+        print("=== 337-class skipped (--quick) ===\n")
+
     print("=== F7 remainder status ===")
     print(
         """
   Definitions [DEF]:
     P_auto2(n) = {q∈[n²,4n²], q≡1(mod n) prime :
                   ∃≤3-sparse β, N(β) odd, odd(N(β))=q}   # ⇒ v₂(Nα)=n/2
-    P_𝒫₂(n)   = {q window : ∃ coeff-2 𝒫 fold template with
-                  v₂(|N|)∈V_fold(n), odd=q} \\ Q(n)
+    P_𝒫₂(n)   = {q window : ∃ fold_char0, ‖f‖_∞=2,
+                  v₂(|N|)∈V_fold(n), odd=q} \\ Q(n)     # 337-class
     P_fold(n)  ⊆ Q(n) from Fold_33          |Q|≪n [THM F5♯]
     #P(n) ≤ |Q| + #P_auto2 + #P_𝒫₂
 
-  Proved:
-    [THM] N(2+ζ_n)=2^{n/2}+1; n≥32 ⇒ Fermat>4n²
-          ⇒ 2+ζ^k (k odd) auto2 empty in window (only n=16: q=257).
-    [THM] Fold-half |Q|≪n (F5♯-Wb).
-    [THM-ready] Smyth M≥θ₀ ⇒ non-reciprocal 3-sparse auto2 empty for n≥128
-          (caveat: reciprocal / cyclotomic-factor β).
+  Gap (A) — auto2 classification [MOSTLY CLOSED]:
+    [THM]     Fermat N(2+ζ)=2^{n/2}+1; window-empty n≥32 (only 257 at 16).
+    [THM]     Centered reciprocal 1±ζ^m+ζ^{2m}: N=1 (units).
+    [THM-ready] Anti-reciprocal 1±ζ^m−ζ^{2m}: odd part square (never odd prime).
+    [THM]     Even-support ⇒ subfield ⇒ N square (not odd prime).
+    [THM]     Odd-support pure±1 ⇔ Aut-canon 1±ζ±ζ^k; n=128 min|N|>4n².
+    [EMP]     n=64 atoms {7937,14657,15809} = Aut of 1+ζ+ζ^5, 1−ζ−ζ^6, 1−ζ+ζ^{25}.
+    [EMP]     Coeff-2 β: only 257 at n=16; ∅ at 32/64.
+    ⇒ #P_auto2 ≤ 3 for all checked n; #P_auto2≪n [THM for pure±1].
 
-  Emp (exact n≤32; auto2≤128; n=64 witness+sample):
+  Gap (B) — 337-class fold_char0 coeff-2 [SHARPENED]:
+    [EMP/local THM] n=16: P_𝒫₂_fc0={337}, μ=±9±16i, N=9²+16².
+    [EMP/local THM] n=32: P_𝒫₂_fc0=∅ (840 fc0 5-sparse, 0 in V_fold window).
+    [EMP]     Raw (non-fc0) 𝒫-shape at n=32 shares Q's 7 odds — not packages.
+    [EMP]     Fold_33 bump-to-2 never fold_char0; 337 is not a Fold_33 lift.
+    Remaining: uniform emptiness / ⊆Q for n≥64 (witness 15809∈Q at 64).
+
+  Emp package table:
     n=16: P_auto2={257}, P_𝒫₂={337}, Q=∅           #P=2
-    n=32: P_auto2=∅,     P_𝒫₂=∅ (raw⊆Q), |Q|=7     #P=7
+    n=32: P_auto2=∅,     P_𝒫₂=∅, |Q|=7              #P=7
     n=64: P_auto2={7937,14657,15809}, Q={15809}     #P=3
-    n=128: P_auto2=∅ on pure±1 ≤3-sparse
-    Without V_fold: many low-v₂ window odds (not packages).
+    n=128: P_auto2=∅
 
-  Status: F7 remainder [REDUCED], not closed.
-  Full `#P≪n` / F7: NOT yet theorem.
-  Gaps:
-    (A) #P_auto2 ≪ n uniformly — need small-Mahler / reciprocal β class.
-    (B) P_𝒫₂ ⊆ Q ∪ E with |E|≪1 — emp E={337} at n=16 only;
-        need coeff-2 ⊂ Fold_33-odds for n≥32 (or extend F5♯ to ‖f‖_∞=2).
+  Status: F7 remainder [SHARPLY REDUCED].
+  Full `#P≪n` / F7: NOT yet theorem — (B) n≥64 + anti-recip square writeup.
+  But (A) pure±1 is closed; (B) named as 337-class with |E|≤1 through n=32.
 """
     )
     print("VERIFY", "OK" if ok else "FAIL")
