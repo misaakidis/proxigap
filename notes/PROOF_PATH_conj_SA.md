@@ -451,10 +451,44 @@ Three fences on that:
    The retracted BCS-gap and freezing-transition puns (`ENTROPY_ROUND2_CORRECTIONS.md`) are the
    precedent for why this stays labelled.
 
-**The defensible one-liner:** *the window-`both` phenomenon switches on where an exponential
-archimedean ceiling crosses a polynomial prime window, at `n_c ≈ 52`; `n = 64` is the nearest
-sample above it, and every "`n=64` anomaly" in this note is one tail-dominated crossover, not five
-findings.*
+### `[TEST RUN 2026-07-26 — the controlled test FAILS to confirm the crossover]`
+
+The window-exponent test was proposed as the decisive check: scanning primes in `[n^k, 4n^k]`
+moves `n_c(k) = k·ln n / 0.152`, so raising `k` should move the onset right. Run
+(`experiments/c1_window_exponent.py`), with fixed prime-budget and clustering-normalised maxima:
+
+**At 30 primes per cell it looked like a clean confirmation** — `k=3` (`n_c = 88`) gave
+*0 hot* at `n = 16, 32, 64` and turned on only at `n = 128`; `k=4` (`n_c = 128`) gave 0 hot
+throughout `16…64`. Exactly the predicted on/off.
+
+**At 400 primes per cell the pattern dissolves:**
+
+| `k=3`, hot rate | `n=32` | `n=64` | `n=128` |
+|---|---|---|---|
+| 400-prime sample | **0.0025** (1 hot) | **0.0000** | **0.0050** (2 hot) |
+
+Non-monotone, and the one hot prime below the predicted threshold is `p = 65537` at `n=32` —
+a *Fermat* prime again. So the `k=3` behaviour is a **low, roughly flat background rate**, not a
+threshold; the 30-prime "on/off" was small-sample noise. `[MEASURED]`
+
+**What survives and what does not:**
+
+| claim | status |
+|---|---|
+| the ceiling arithmetic (`n=16` has one slot; `W_both(16)=0`) | **holds** — exact computation, not statistics |
+| `φ` progression `0.015 → 0.138 → 0.43 → 1` | **holds** — it is just `typ\|Res\|` vs `q` |
+| `max Exc/n³` peaks at `n=64` | **holds** as a measurement |
+| **that the `n_c ≈ 52` crossover *causes* that peak** | **NOT CONFIRMED** — the intervention that should have moved the peak did not |
+
+So the eligibility crossover is real arithmetic, but the causal story linking it to the `n=64`
+anomaly is **unsupported**. Demote §4d/§4e from "mechanism" to "hypothesis, tested, not
+confirmed". The `n=64` peak may still be `7937` being exceptional (clustering `30.8`, the highest
+seen) rather than criticality.
+
+**The defensible one-liner:** *an exponential archimedean ceiling crosses the polynomial prime window at `n_c ≈ 52`, which
+demonstrably controls **eligibility** (`φ`); whether it also explains the `n=64` peak in
+`Exc/n³` and `T` is a hypothesis that the `k`-variation test **failed to confirm**, so the
+competing reading — `7937` is simply exceptional — remains open.*
 
 ---
 
