@@ -191,11 +191,35 @@ odd coordinate: all are finite-state in disguise.
 
 ### Two bypasses that are real
 
-**(i) Scope — already achieved, and it is the deployment inversion.** C1 gates *only* the T4
-high-degree fold-line sector. The base code at deployed sizes is a **theorem**
-(`FLAGSHIP_PROOF_LEDGER.md:156-165`); so is the low-degree sector, the frozen strip, T1's `log p`
-per decimation, T3's `1/(fγ)`. A paper can state all of that unconditionally today and mark the
-fold line as the one gated claim. **This is the honest bypass and it costs nothing.**
+**(i) Scope — real, but it does NOT cost nothing.** `[CORRECTED 2026-07-26]` An earlier version of
+this section called scoping a free bypass. That is wrong, and the reason matters:
+
+> **The deployment payoff *is* the fold line, and the fold line is exactly what C1 gates.**
+
+`FLAGSHIP_PROOF_LEDGER.md:333-343`: the covered strip is worth *"~30% fewer queries in ethSTARK's
+own units (104→74 @ 100 bits), **conditional on C1 for the deployment-relevant fold line**
+(soundness conversion), unconditional for the low-degree sector."*
+
+So scoping yields the unconditional subset — base code at deployed sizes, low-degree sector, frozen
+strip, T1's `log p` per decimation, T3's `1/(fγ)` — and **surrenders precisely the headline
+number**. C1 is load-bearing for deployment, not merely mathematically interesting.
+
+**Two figures, do not conflate them:**
+
+| quantity | value | note |
+|---|---|---|
+| query-count reduction, ethSTARK units @100 bits | `104 → 74` ≈ **29%** | the "~30%" |
+| recovery *fraction of the factor-2* | **15–27%** (≈18% at `ρ=1/2`, peak ≈27% near `ρ=1/4`) | `fri_deployment_benchmark.md:107` |
+| same, at `ρ=1/16` (Stone/Cairo-like) | **~5–7%** | thin end |
+
+The benchmark's own `[NIT — F5/F6]` already **corrected "~25–30% recovery" down to "~15–27%"** — so
+if "≈30%" is being carried as the *recovery fraction*, that is the pre-correction figure. As a
+*query count* at that one operating point, `104→74` stands.
+
+**And the generality point stands independently.** Conj:SA is a statement about arithmetic
+self-averaging over a prime ensemble. Its interest does not reduce to the FRI corollary, and
+scoping the paper's claims does not retire the mathematics — it only limits what the paper asserts
+while the question stays open.
 
 **(ii) Weaker boundary — Jo's, and it costs the contribution.** Past-Johnson soundness has a
 general route (Jo, ePrint 2026/1432) that never mentions `Λ_max`. Taking it bypasses C1 completely
