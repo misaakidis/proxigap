@@ -547,6 +547,65 @@ That is the cleanest form of the test: **does the raw fold-OK rate track `1/q` d
 
 ---
 
+## 2k. `n=64`: the pre-registered test was ill-posed. Result withdrawn.
+
+**The numbers came out spectacular and I am not reporting them as a finding.**
+Random-pair sampling at `n=64`, 66 015 pairs → 800 window-`both` (414 s):
+
+| | measured | pre-registered (§2j) |
+|---|---|---|
+| `φ(64)` | **0.434** | 0.6–0.8 — **prediction failed** |
+| raw fold-OK rate | 0.01625 (13/800) | 0.0035 (clustering) / 0.000111 (`1/q`) |
+| excess over `1/q` | 176× | 31× / 1× |
+
+Taken at face value this is a crushing confirmation of clustering — the raw rate *rose* 5× from
+`n=32` instead of staying flat or falling 4×. **It is an artifact.** Concentration diagnostic:
+
+```text
+distinct window primes in 800 reps : 3     {7937: 349, 14657: 258, 15809: 193}   (all = 1 mod 64)
+positives by prime                 : {7937: 12, 14657: 1}
+distinct |Nα| Norm types           : 26
+positives by Norm type             : {15874: 10, 63496: 2, 29314: 1}  ->  3 types
+```
+
+with `15874 = 2·7937`, `63496 = 8·7937`, `29314 = 2·14657`. So **12 of the 13 positives are one
+prime, and 10 are a single Norm type.** The 800 "reps" are Aut-orbit images and repeat draws of
+~26 underlying objects. Effective sample size is **~3 Norm types**, not 800.
+
+### Why the test was ill-posed, not just underpowered
+
+A per-rep *rate* presumes reps are near-independent draws. At `n=64` the window-`both` stratum is
+dominated by a handful of Norm types, so `13/800` measures "3 of 26 Norm types happen to be
+fold-OK", massively resampled — a different quantity from `384/117504` at `n=32`, which ranged over
+23 primes. **The two are not comparable, so the flat-vs-falling discriminator of §2j cannot be
+evaluated as designed.** The defect is in my statistic, not in the data.
+
+This retroactively vindicates the corpus's own framing: `c1_fold_sieve.md` counts `W`, `W_auto`,
+`W_both` — **window-ready reps and Norm types** — not densities. My attempt to recast the `both`
+branch as a probability was the error; §2h's `45×` at `n=32` is on firmer ground (23 primes, 384
+corpus positives) but inherits the same conceptual worry and should be read as suggestive.
+
+### One thing it does establish, independently
+
+The concentration reproduces a corpus result from a different direction: `c1_fold_sieve.md` §7
+records `n=64` carrying `W_both ≥ 832` **on 3 primes**. This sampling independently lands on
+**3 primes** — `{7937, 14657, 15809}`, and `7937` is the subject of `p7937_reexamined.md`. Two
+different enumerations agreeing on "3 primes at `n=64`" is a real cross-check on the structure,
+even though the rate derived from it is not usable.
+
+### Status of the falsifier
+
+**Open, and needs restating.** The right `n=64` question is a **Norm-type count**, matching how `W`
+is defined — not a per-rep rate. Doing it properly needs orbit-rep enumeration at `n=64`, and the
+existing `iter_orbit_reps` **OOMs** there (it memoizes every orbit rep; ~10⁹ at `n=64`, killed at
+~3 GB free). A canonical-form test (accept a pair iff it equals its own orbit representative) would
+remove the memory cost — that is the prerequisite for any honest `n=64` statement.
+
+`[WITHDRAWN]` the `176×` figure and the `φ(64) = 0.434` value as evidence about the target. Both
+are recorded here only as documentation of the failed attempt.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer

@@ -1,77 +1,78 @@
-"""n=64 falsifier: measure phi (eligible fraction) and the raw fold-OK rate.
+"""n=64 discriminator, memory-free.
 
-Prediction from the ceiling table: ceiling 6^{phi(n/2)} = 6^16 = 2.8e12 vs window
-max 4n^2 = 16384, so phi(64) should be ~1 and the raw / conditional excesses must
-converge. Typical-size heuristic: |Res| ~ 6^{phi(m)/2} = 6^8 = 1.7e6 vs q ~ 8192,
-i.e. median |Res|/q ~ 200 (cf. measured 0.061 at n=16, 0.170 at n=32).
+iter_orbit_reps memoizes every orbit rep (~1e9 at n=64) and OOMs, so this samples
+(ms,ms2) triple pairs at random instead. Caveat: sampling pairs weights orbits by
+size, whereas the corpus's rates are per orbit-rep; most orbits have full size
+phi(n)=64/2=32 so the bias is mild, but it is a bias -- recorded, not hidden.
+
+Uses Observation B (this note's [THM]): Nbeta = Res(Phi_{n/2}, f)^2, so fold OK on
+`both` is  q | Res(Phi_{n/2}, f)  and the n-level norm of g is never needed. That
+halves the determinant work per rep.
 """
-import sys, statistics, time
+import sys, random, statistics, time
 from collections import Counter
 from pathlib import Path
-sys.path.insert(0, str(Path('experiments').resolve()))
-from c1_chebotarev_oddpart import classify, is_prime_odd, iter_orbit_reps
-from c1_chebotarev_char0_lib import fD_of
+sys.path.insert(0,'experiments')
 from c1_pi_newton import norm as pnorm
+from c1_chebotarev_char0_lib import fD_of, double_exponents
 
 n = 64; lo, hi = n*n, 4*n*n
-TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 1200
-t0 = time.time()
-scanned = tot = ge = zero = ok = 0
-rats = []; qs = Counter(); gas_shapes = Counter(); pos = []
+TARGET = int(sys.argv[1]) if len(sys.argv) > 1 else 800
+SEED = int(sys.argv[2]) if len(sys.argv) > 2 else 17
 
-def omega_of(n, q):
-    for a in range(2, 500):
-        w = pow(a, (q-1)//n, q)
-        if pow(w, n, q) == 1 and pow(w, n//2, q) != 1: return w
+def odd(m):
+    m = abs(m)
+    while m and m % 2 == 0: m //= 2
+    return m
+def isprime(m):
+    if m < 2: return False
+    for p in (2,3,5,7,11,13,17,19,23,29,31,37):
+        if m % p == 0: return m == p
+    d = m-1; r = 0
+    while d % 2 == 0: d //= 2; r += 1
+    for a in (2,3,5,7,11,13,17,19,23,29,31,37):
+        x = pow(a,d,m)
+        if x in (1,m-1): continue
+        for _ in range(r-1):
+            x = x*x % m
+            if x == m-1: break
+        else: return False
+    return True
+def phi_div(g, n):
+    return all(g.get(e,0) == g.get((e+n//2) % n, 0) for e in range(n))
 
-def cond_deg(f, n):
-    best = 1; d = 1
-    while d <= n:
-        if all(sum(v for e, v in f.items() if e % d == r) == 0 for r in range(d)): best = d
-        d *= 2
-    return best
-
-for ms, ms2 in iter_orbit_reps(n):
-    scanned += 1
-    c = classify(ms, ms2, n)
-    if c is None: continue
-    o = int(c["odd"])
-    if not (is_prime_odd(o) and lo <= o <= hi): continue
-    if c["kind"] != "both": continue
+rng = random.Random(SEED); t0 = time.time()
+sampled = tot = ge = ok = zero = 0
+rats = []; qs = Counter()
+while tot < TARGET and time.time()-t0 < 2100:
+    sampled += 1
+    ms  = tuple(sorted(rng.randrange(n) for _ in range(3)))
+    ms2 = tuple(sorted(rng.randrange(n) for _ in range(3)))
+    if ms == ms2: continue
     f = fD_of(ms, ms2)
-    R = abs(pnorm(f, n//2)); tot += 1; qs[o] += 1
-    if R == 0: zero += 1
-    else:
-        rats.append(R/o)
-        if R >= o: ge += 1
-    isok = (int(c["Nb"]) % o == 0); ok += isok
-    if (o-1) % n == 0:
-        w = omega_of(n, o)
-        if w:
-            ords = []
-            for j in range(n):
-                x = pow(w, j, o)
-                if sum(cc*pow(x, e, o) for e, cc in f.items()) % o == 0:
-                    t = 1; y = x
-                    while y != 1: y = y*x % o; t += 1
-                    ords.append(t)
-            d = cond_deg(f, n)
-            gas = tuple(sorted(x for x in ords if x > d))
-            gas_shapes[gas] += 1
-            if isok: pos.append((dict(f), o, ords, d, gas))
-    if tot >= TARGET: break
+    if not f: continue
+    Na = pnorm(f, n)
+    if Na == 0: continue
+    q = odd(Na)
+    if not (q > 1 and isprime(q) and lo <= q <= hi): continue
+    g = double_exponents(f, n)
+    if not g or phi_div(g, n): continue          # auto2 / fold_char0, not `both`
+    Rh = abs(pnorm(f, n//2))                      # Res(Phi_{n/2}, f);  Nbeta = Rh^2
+    if Rh == 0: continue                          # fold_char0 in disguise
+    tot += 1; qs[q] += 1
+    rats.append(Rh/q)
+    if Rh >= q: ge += 1
+    if Rh % q == 0: ok += 1
 
-phi = ge/max(1, tot-zero)
-mean_inv = sum(cnt/q for q, cnt in qs.items())/sum(qs.values())
-rate = ok/tot
-print(f"n=64  scanned {scanned} reps -> window-both {tot}  ({time.time()-t0:.0f}s)")
-print(f"  window primes seen: {len(qs)}   mean 1/q = {mean_inv:.6f}")
-print(f"  |Res(Phi_32,f)|/q : median {statistics.median(rats):.1f}  "
-      f"mean {statistics.mean(rats):.1f}  min {min(rats):.4f}   (Res=0: {zero})")
-print(f"  phi = frac |Res| >= q :  {ge}/{tot-zero} = {phi:.4f}   <-- predicted ~1")
-print(f"  fold OK (q|Nbeta)     :  {ok}/{tot} = {rate:.5f}")
-print(f"  excess over naive     :  {rate/mean_inv:.1f}x")
-print(f"  excess over size-aware:  {rate/(phi*mean_inv):.1f}x")
-print(f"  gas shapes: {dict(gas_shapes.most_common(10))}")
-print(f"  positives logged: {len(pos)}")
-for f,q,o,d,g in pos[:10]: print(f"     q={q} d={d} gas={g} orders={sorted(o)}")
+mean_inv = sum(c/q for q,c in qs.items())/sum(qs.values())
+phi = ge/tot; rate = ok/tot
+print(f"n=64  sampled {sampled} pairs -> window-both {tot}   ({time.time()-t0:.0f}s)")
+print(f"  distinct window primes seen: {len(qs)}   mean 1/q = {mean_inv:.7f}")
+print(f"  |Res(Phi_32,f)|/q : median {statistics.median(rats):.2f}  mean {statistics.mean(rats):.1f}")
+print(f"  phi = frac |Res| >= q      : {ge}/{tot} = {phi:.4f}    [pre-registered 0.6-0.8]")
+print(f"  RAW fold-OK rate q|Res     : {ok}/{tot} = {rate:.6f}")
+print(f"  excess over naive 1/q      : {rate/mean_inv:.1f}x")
+print(f"  excess over size-aware     : {rate/(phi*mean_inv):.1f}x")
+print()
+print(f"  PRE-REGISTERED: clustering -> raw ~0.0035 (~31x);  1/q correct -> raw ~0.000111 (~1x)")
+print(f"  n=32 raw rate was 0.003268 -- flat means clustering, 4x drop means 1/q")
