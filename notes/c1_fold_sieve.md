@@ -292,8 +292,9 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 ## 7. Blockers / next
 
 1. **Prove `W_auto(n) ≪ n`** — Lemma F §4.2; `V_auto2={n/2}` [THM];
-   fold depth-`m` selector (`base(m)+R_m`; detector fixed, Identity ★'
-   emp — `c1_automatic_norms.md` §4.2.3). Emp `#P`: 2, 7, **4**.
+   fold depth-`m` selector (`base(m)+R_m`; detector fixed; ★'=NC+L with
+   NC [THM], L/μ emp on packs — `c1_automatic_norms.md` §4.2.3). Emp `#P`:
+   2, 7, **4**. Next: prove L (or μ) on Aut-rep locus; then F5.
 2. **Prove `q|Nβ` sparsity** for window `both` — n=16 zero; n=32 four
    packages; n=64 carrying `W_both≥832` on 3 primes (all equality).
 3. **Square-linked pattern** — prove Ker(Norm) classification.
