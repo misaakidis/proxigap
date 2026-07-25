@@ -158,7 +158,7 @@ atoms (`1+ζ^k`, `1+ζ+ζ^j`, …). Conj:SA ← classify those atoms' odd parts 
 
 ## 5. Sparse low-`v₂` → equality cut at `n=32` [EMP]
 
-See full writeup: `c1_wboth_n32.md` §6. Script:
+See full writeup: `c1_wboth_n32.md` §6–§7. Script:
 `experiments/c1_wboth_equality_filter.py`.
 
 Among sparse monoprime Norms with `v₂∈{1,2,3}` (22 window primes), the
@@ -172,16 +172,110 @@ lift / no `W_both` package.
 
 ---
 
-## 6. Status
+## 6. Lemma I — equality lift + attack plan [DEF/CONJ]
+
+### 6.1 Definition (equality lift)
+
+Fix `n=2^v`. Let `f₀` be a **sparse** digit vector (support in `[0,n/2)`,
+small coeffs) with
+
+```text
+|N(f₀)| = 2^a · q,   q odd prime.
+```
+
+An Aut-rep digit vector `f` is an **equality lift** of `f₀` if
+
+1. **Same folded Galois class:** `fold_{n/2}(f) ∈ Aut(ℤ/n)·f₀`
+   (equivalently: `f` and `f₀` determine the same Aut-orbit of folded
+   half-field elements under `ζ^{n/2}=−1`);
+2. **Same Norm package:** `|N(f)| = |N(f₀)| = 2^a·q`;
+3. **Equality / Ker(Norm):** `|N(f)| = M_{n/2}(f)`.
+
+By Thm H / Lemma G′ (`c1_square_link.md` §§6–7), (3) is equivalent to
+`|Nβ|=|Nα|²` and to `N_rel(α)/α_η ∈ Ker(Norm_{ℚ(ζ_{n/2})/ℚ})`.
+
+Empirically equality lifts are **3+3** Aut-reps (three `+1`, three `−1`)
+with support in **both** halves of `ℤ/nℤ`. The sparse `f₀` itself never
+satisfies (3) for window packages at `n=32`.
+
+### 6.2 Emp confirmation (`n=32`)
+
+| `q` | package | sparse `|N|=M`? | `#` equality lifts | lift? |
+|---:|---|:---:|---:|:---:|
+| 1217 | `2²·1217` | no | 128 | **yes** |
+| 1249 | `2²·1249` | no | 64 | **yes** |
+| 1409 | `2·1409` | no | 32† | **yes** |
+| 2113 | `2³·2113` | no | 128 | **yes** |
+| 1153 | `2^{0,1,2}·1153` | no | 0 | **no** |
+| 2017 | `2^{0..3}·2017` | no | 0 | **no** |
+| 2657 | `2^{0,1}·2657` | no | 0 | **no** |
+
+†Atom-Aut 3+3 lifts; census ready mass 64 (complementary triple swap).
+
+**Reduced vs lift (structural):** on each W_both closed form, the sparse
+reduction has `odd_part(M_{n/2}) ∈ {1,17}` — **missing `q`** — while the
+equality lift has `M_{n/2}=2^a·q=|N|`. Support-doubling moves the window
+prime into the half-field Norm `Norm(α_η)`.
+
+### 6.3 Structural conjectures
+
+**Conjecture I₁ (liftability = W_both).** A window package `(q,a)` is
+`W_both`-ready iff its sparse Norm class admits an equality lift.
+At `n=32`: iff `(q,a)∈{(1217,2),(1249,2),(1409,1),(2113,3)}`.
+
+**Conjecture I₂ (α_η carries q).** Equality lifts exist iff some Aut-rep
+`f` in the Norm class satisfies `odd_part(M_{n/2}(f))=q` (equivalently
+`M_{n/2}(f)=|N(f)|`). Sparse half-supported reductions of liftable packages
+have `odd_part(M_{n/2})≪q`; lore packages admit no 3+3 redistribution that
+puts `q` into `Norm(α_η)`.
+
+**Conjecture I₃ (n=16 = empty window cut).** The equality Norm list is
+always short (Lemma I); `W_both(n)=0` whenever every odd part on that list
+is `<n²`. At `n=16`: 14 Norms, odd parts `{1,17,49,81,97}`, max `97<256`
+— same Lemma I phenomenon with empty window intersection (not absence of
+equality itself: 6805 equality both reps).
+
+### 6.4 Attack plan
+
+```text
+sparse low-v₂ packages  ──(I₂: α_η carries q?)──►  liftable packages
+        │                                              │
+        │ exact (q,a) proxy @ n=32                     │ window cut
+        ▼                                              ▼
+   22 → 4 packages                         W_both = Σ orb·[liftable ∩ window]
+```
+
+1. **Classify** sparse monoprime packages with `v₂∈{1,2,3}` (Norm-list proxy).
+2. **Decide liftability** by Conj I₂: search Aut-rep / 3+3 lifts with
+   `M_{n/2}=|N|` (Ker Norm), or prove closed-form factorizations that force
+   `q|Norm(α_η)` after support-doubling.
+3. **Window-cut** liftable packages → bound `W_both`.
+4. **Unify with n=16:** prove equality Norm list has all odds `<n²`
+   (done by closed forms §1.1) — vacuous `W_both`.
+
+**Next theorem to prove.** Liftability criterion (Conj I₂): for a folded
+cyclotomic atom `h` with `|N(h)|=2^a·q`, characterize when a coset
+redistribution `f` with `fold(f)=h` satisfies `Norm(α_η(f))=2^a·q`.
+Equivalent target: prove Conj I₁ at `n=32` from the four closed forms +
+non-liftability of the remaining 18 low-`v₂` packages.
+
+Script: `python3 experiments/c1_wboth_equality_filter.py --lemma-i`.
+
+---
+
+## 7. Status
 
 | claim | tag |
 |---|---|
 | n=16 equality: 14 Norms, 5 odds, 0 window | [EMP] |
 | **n=16 equality closed forms (14/14)** | **[THM/EMP] §1.1** |
-| mono odds all `<n²` at n=16 | [EMP] |
+| mono odds all `<n²` at n=16 | [EMP] / **= Conj I₃** |
 | n=32 window types = 4 known packages | [EMP] |
 | **sparse low-`v₂` 22→4 via exact packages** | **[EMP]** `c1_wboth_n32.md` §6 |
 | sparse `|N|=M` alone | **0 hits** (wrong class) [EMP] |
+| **equality lift def + 4 yes / 3 lore no** | **[DEF/EMP] §6** |
+| Conj I₁ (liftability ⟺ W_both) | [CONJ] §6.3 |
+| Conj I₂ (`α_η` carries `q`) | [CONJ] §6.3; emp on 4 forms |
 | Lemma I general (list size `≪n`) | [OPEN] |
 
-See `c1_square_link.md` §7; `c1_wboth_n32.md`; `c1_automatic_norms.md`.
+See `c1_square_link.md` §7; `c1_wboth_n32.md` §7; `c1_automatic_norms.md`.

@@ -11,7 +11,10 @@ but only 4 are W_both. This script compares cheap filters:
 Finding: (A) cuts 22→4 exactly; (B) cuts 22→0 (sparse reductions are not
 equality vectors); (C) recovers the ready Aut-reps with Ker(Norm) equality.
 
-See notes/c1_wboth_n32.md §6, notes/c1_square_link.md §§6–7.
+Lemma I mode (`--lemma-i`): equality-lift emp table for the 4 W_both
+packages vs lore extras {1153,2017,2657}; see notes/c1_equality_norms.md §6.
+
+See notes/c1_wboth_n32.md §6–§7, notes/c1_square_link.md §§6–7.
 """
 from __future__ import annotations
 
@@ -239,10 +242,111 @@ def report_sparse(r: dict) -> bool:
     return ok
 
 
+def report_lemma_i(n: int = 32) -> bool:
+    """Equality-lift emp table: 4 W_both yes, lore extras no (targeted)."""
+    print("=== Lemma I equality-lift table ===")
+    print("def: fold(f)∈Aut·f₀, |N(f)|=|N(f₀)|, |N|=M_{n/2}  (3+3 Aut-reps)")
+    print(f"{'q':>6} {'package':>12} {'sparse_eq':>10} {'#eq_lift':>8} "
+          f"{'odd(M)_sp':>10} {'odd(M)_lift':>12} {'lift?':>6}")
+    ok = True
+    census_ready = {1217: 128, 1249: 64, 1409: 64, 2113: 128}
+    for q, (h, Na) in sorted(CLOSED_FORMS.items()):
+        a = N32_WBOTH[q]
+        sp_eq = m_half(h, n) == abs(norm_fD(h, n))
+        _, odd_sp = v2_odd(m_half(h, n) or 1)
+        seen: set[tuple] = set()
+        ready = 0
+        odd_lift = None
+        for c in range(1, n, 2):
+            g = {(e * c) % n: coef for e, coef in h.items()}
+            ht = fold16(g, n)
+            key = tuple(sorted(ht.items()))
+            if key in seen:
+                continue
+            seen.add(key)
+            for f in lifts_of(ht, Na, n):
+                mh = m_half(f, n)
+                gg = double_exponents(f, n)
+                if not gg or is_phi_n_divisible(gg, n):
+                    continue
+                Nb = abs(norm_fD(gg, n))
+                if mh == Na and Nb == Na * Na:
+                    ready += 1
+                    if odd_lift is None:
+                        _, odd_lift = v2_odd(mh)
+        lift_ok = ready > 0 and not sp_eq
+        if not lift_ok:
+            ok = False
+        print(f"{q:6d} {f'2^{a}·{q}':>12} {str(sp_eq):>10} {ready:8d} "
+              f"{odd_sp:10d} {str(odd_lift):>12} {'YES' if lift_ok else 'NO':>6}"
+              f"  (census {census_ready[q]})")
+
+    print("\nlore extras — sparse fold→3+3 lift search (cap 8 classes/pkg):")
+    # Cheap: reuse sparse_filter already knows no sparse eq; lift refute via
+    # sampling fold classes of lore sparse atoms (full Aut census: 0 ready).
+    lore_atoms: dict[tuple[int, int], list] = defaultdict(list)
+    lore_folds: dict[tuple[int, int], set] = defaultdict(set)
+    t0 = time.time()
+    for f in iter_sparse(n):
+        N = abs(norm_fD(f, n))
+        if not N:
+            continue
+        v, o = v2_odd(N)
+        if o not in LORE_EXTRAS or v > 3:
+            continue
+        fk = tuple(sorted(fold16(f, n).items()))
+        if fk in lore_folds[(o, v)]:
+            continue
+        lore_folds[(o, v)].add(fk)
+        lore_atoms[(o, v)].append(f)
+    print(f"[lore sparse {time.time()-t0:.1f}s]")
+    for q in LORE_EXTRAS:
+        vs = sorted({v for (oq, v) in lore_atoms if oq == q})
+        any_lift = False
+        for v in vs:
+            Na = (1 << v) * q
+            tested = 0
+            for f0 in lore_atoms[(q, v)][:8]:
+                seen: set[tuple] = set()
+                for c in range(1, n, 2):
+                    g = {(e * c) % n: coef for e, coef in f0.items()}
+                    ht = fold16(g, n)
+                    key = tuple(sorted(ht.items()))
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    tested += 1
+                    for f in lifts_of(ht, Na, n):
+                        if m_half(f, n) != Na:
+                            continue
+                        gg = double_exponents(f, n)
+                        if not gg or is_phi_n_divisible(gg, n):
+                            continue
+                        Nb = abs(norm_fD(gg, n))
+                        if Nb == Na * Na:
+                            any_lift = True
+                            break
+                    if any_lift:
+                        break
+                if any_lift:
+                    break
+            print(f"  q={q} 2^{v}·{q}: tested_folds≈{tested} "
+                  f"lift={'YES' if any_lift else 'NO'}")
+            if any_lift:
+                ok = False
+                break
+        if not any_lift:
+            print(f"  q={q} v2={vs}: no equality lift (matches W_both=0)")
+    print("Conj I₂: liftable ⟺ odd_part(M_half)=q on some Aut-rep in class.")
+    print("VERIFY", "OK" if ok else "FAIL")
+    return ok
+
+
 def main() -> None:
     args = sys.argv[1:]
     lifts_only = "--lifts" in args
-    skip_sparse = lifts_only or "--lifts-only" in args
+    lemma_i = "--lemma-i" in args
+    skip_sparse = lifts_only or "--lifts-only" in args or lemma_i
     v = 5
     for a in args:
         if a.isdigit():
@@ -252,6 +356,11 @@ def main() -> None:
     print(f"=== W_both equality / package filter n={n} ===")
     t0 = time.time()
     ok = True
+    if lemma_i and n == 32:
+        ok = report_lemma_i(n) and ok
+        print(f"[lemma-i {time.time()-t0:.1f}s]")
+        print("VERIFY", "OK" if ok else "FAIL")
+        sys.exit(0 if ok else 1)
     if not skip_sparse:
         r = sparse_filter_census(n)
         print(f"[sparse {time.time()-t0:.1f}s]")

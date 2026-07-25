@@ -231,4 +231,5 @@ Same short-list rigidity as Lemma F (automatic Norms).
 | n=16 equality Norm list (14 values), 0 window | [EMP] `c1_equality_norms.md` |
 | n=16 equality closed forms (14/14) | [THM/EMP] `c1_equality_norms.md` §1.1 |
 | n=32 window-both closed forms (4/4) | [THM/EMP] `c1_wboth_n32.md` §1.1 |
-| Lemma I (bound equality∩window) | [OPEN] |
+| equality lift / Conj I₂ (`α_η` carries q) | [DEF/CONJ] `c1_equality_norms.md` §6 |
+| Lemma I (bound equality∩window) | [OPEN] attack plan §6.4 |

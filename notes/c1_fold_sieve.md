@@ -419,7 +419,9 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | **n=16 equality closed forms (14/14)** | **[THM/EMP]** `c1_equality_norms.md` |
 | **n=32 window-both closed forms (4/4)** | **[THM/EMP]** `c1_wboth_n32.md` §1.1 |
 | **sparse low-`v₂` 22→4 exact packages** | **[EMP]** `c1_wboth_n32.md` §6 |
-| Lemma I (equality Norm list / window) | [OPEN] general bound |
+| **equality lift def; 4 W_both yes / lore no** | **[DEF/EMP]** `c1_equality_norms.md` §6 |
+| Conj I₂ (`α_η` carries `q` ⟺ lift) | [CONJ] Lemma I attack |
+| Lemma I (equality Norm list / window) | [OPEN] general bound; attack §6.4 |
 | unconditional fold-sieve inequality | [OPEN] |
 
 See also `c1_chebotarev_exc.md` §§7–8; menu `c1_inspiration_menu.md` §1.

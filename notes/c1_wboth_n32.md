@@ -138,14 +138,15 @@ in absolute terms, but `W/n` may grow slowly; orbit mass per ready type is ≤16
 
 1. **Prove or refute `|Nβ|=|Nα|²` ⟺ `q|Nβ`** on window-both (Lemma G —
    `notes/c1_square_link.md`); emp 384/384 on window, 99.96% globally.
-2. **Per-q sparsity / Lemma I:** classify which sparse low-`v₂` packages
-   admit an equality lift (Ker Norm) — emp only the 4 exact packages (§6).
+2. **Lemma I / liftability (Conj I₂):** prove `α_η` carries `q` ⟺ equality
+   lift; classify liftable sparse packages — emp only the 4 (§7).
 3. **Bound target:** `W_both(n) ≤ (#equality window atoms) · (max orb)`.
 4. **n=64 census:** sparse `v₂`-filter + exact-package / lift-equality probe.
 5. ~~Classify the 4 Norm-square both types~~ — **done** §1.1.
 6. ~~Classify the 7 `W_auto` fold_char0 types~~ — **done**
    `c1_automatic_norms.md` §3.
 7. ~~Cheap 22→4 filter~~ — **done** §6 (exact packages; Ker Norm on lifts).
+8. ~~Equality-lift def + emp 4 yes / lore no~~ — **done** §7.
 
 ---
 
@@ -224,4 +225,57 @@ collision census with **0** window-ready mass — different branch.)
         └─ 18 rejected       → includes lore {1153,2017,2657}
   └─ 1 with no low v₂        → 2753 (v₂={0} only)
 ```
+
+---
+
+## 7. Equality lifts — Lemma I structure [DEF/EMP/CONJ]
+
+Parent formalization: `notes/c1_equality_norms.md` §6.
+Script: `python3 experiments/c1_wboth_equality_filter.py --lemma-i`.
+
+### 7.1 Definition
+
+An Aut-rep `f` is an **equality lift** of a sparse package atom `f₀` with
+`|N(f₀)|=2^a·q` when `fold_{n/2}(f)∈Aut·f₀`, `|N(f)|=2^a·q`, and
+`|N(f)|=M_{n/2}(f)` (Ker Norm / square-link). Emp: lifts are 3+3 Aut-reps
+on both halves of `ℤ/32ℤ`; the sparse reduction never equals.
+
+### 7.2 Emp confirmation table
+
+| `q` | package | sparse `|N|=M`? | `#eq` lifts | `odd(M)` on sparse | `odd(M)` on lift | lift? |
+|---:|---|:---:|---:|---|---|:---:|
+| 1217 | `2²·1217` | no | 128 | `{1}` | `{1217}` | **yes** |
+| 1249 | `2²·1249` | no | 64 | `{1}` | `{1249}` | **yes** |
+| 1409 | `2·1409` | no | 32† | `{17}` | `{1409}` | **yes** |
+| 2113 | `2³·2113` | no | 128 | `{17}` | `{2113}` | **yes** |
+| 1153 | `2^{0,1,2}` | no | 0 | — | — | **no** |
+| 2017 | `2^{0..3}` | no | 0 | — | — | **no** |
+| 2657 | `2^{0,1}` | no | 0 | — | — | **no** |
+
+†vs census ready 64. Sample lifts: `+[13,25,29]−[16,17,18]` (1217),
+`+[2,8,18]−[16,17,19]` (1249), `+[6,15,31]−[2,16,17]` (1409),
+`+[10,19,26]−[16,17,18]` (2113).
+
+**3+3 vs reduced:** each lift folds back to the §1.1 closed form; reduced
+sparse has `M_{n/2}` missing `q`, lift puts `q` into `Norm(α_η)`.
+
+### 7.3 Structural conjecture (liftability)
+
+```text
+(q,a) W_both-ready  ⟺  ∃ equality lift of sparse |N|=2^a·q
+                    ⟺  ∃ Aut-rep f in class with odd_part(M_{n/2}(f))=q.
+```
+
+Lore packages fail the second criterion under targeted 3+3 lift search of
+their sparse fold classes (and full Aut census: 0 ready). See Conj I₁–I₂
+in `c1_equality_norms.md` §6.3. **Next theorem:** prove the `α_η`-carries-`q`
+criterion for the four closed forms and refute it for the other low-`v₂`
+packages (or classify all liftable sparse atoms).
+
+### 7.4 n=16 as the same phenomenon
+
+`W_both(16)=0` because the equality Norm list (§`c1_equality_norms.md`) has
+14 values / 5 odd parts, all `<n²=256`. Equality is common (16% of both);
+the **window cut** is empty — Lemma I with zero liftable∩window packages,
+not failure of Ker(Norm).
 
