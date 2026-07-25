@@ -269,6 +269,62 @@ a different problem. Whether "roots at `ω` and `ω²`" is reachable by those me
 
 ---
 
+## 2e. The root set is condensate + gas, and that fixes the null model
+
+Observation B recasts fold OK as *"`f` vanishes mod `q` at both `ω` and `ω²`"* — a two-root
+condition. So the question becomes: **what does the root set of a sparse `f` inside `μ_n` look
+like?** Measured directly (`n = 32`, `both`-branch reps with `q` prime, `q ≡ 1 mod n`, 372 cases):
+
+| order profile of the root set | matches | count | example `q` |
+|---|---|---|---|
+| `{1:1, 2:1, 32:1}` | **`μ₂` ∪ one primitive** | 118 | 97 |
+| `{1:1, 2:1, 4:2, 32:1}` | **`μ₄` ∪ one primitive** | 212 | 193 |
+| `{1:1, 2:1, 4:2, 8:4, 32:1}` | **`μ₈` ∪ one primitive** | 42 | 257 |
+
+**372 / 372 — no other shape occurs.** Each profile matches the order profile of `μ_d` exactly
+(`φ(m)` elements of order `m` for each `m | d`), plus a single element of order `n`. The primes
+landing here — 97, 193, 257 — are precisely the `n=32` gas-band primes of
+`jet_witt_carry_axis.md`.
+
+**Why the subgroup part is forced, and by `f` alone `[THM, elementary]`.** For `x ∈ μ_d`, `x^e`
+depends only on `e mod d`, so `f(x) = Σ_{r mod d} c_r x^r` with `c_r = Σ_{e ≡ r (d)} f_e`. A
+polynomial of degree `< d` vanishing at all `d` points of `μ_d` is identically zero, hence
+
+```text
+f  vanishes on all of μ_d   ⟺   Σ_{e ≡ r (mod d)} f_e = 0  for every r mod d.
+```
+
+That is a **block / coset condition on `f`**, independent of `q`. So the root set splits as
+
+> **condensate** (a full subgroup `μ_d`, forced combinatorially by `f`'s block structure)
+> **+ gas** (isolated roots, arithmetic in `q`).
+
+The two-fluid decomposition the corpus counts in `Λ_max = Λ₀ + gas` is visible here directly, in
+the root set of one digit vector.
+
+### The consequence for the `q | Nβ` target
+
+Fold OK needs a root of order **exactly `n/2`**. In every observed case the condensate reaches only
+order `d ≤ 8` and the gas is a **single** element, of order `n`. So
+
+> **fold OK ⟺ the gas contains a second element, at order exactly `n/2`.**
+
+That reframes the target. `≪ 1/q` is the density of "a random integer is divisible by `q`" — but
+`Res(Φ_{n/2}, f)` is not a random integer; its vanishing is the event that a sparse `f` acquires a
+*second isolated root at a prescribed order*. **The right null model is the gas-size distribution**,
+which is exactly what the condensate/gas theory already governs — not a naive reciprocal.
+
+This is the concrete form of §2d's suggestion that the goal be `≪ C/q`: the constant `C` should be
+read off the gas statistics, and the measured 7× / 10–20× excess (`c1_fold_sieve.md` Emp A‴) is then
+a statement about gas clustering rather than an anomaly. `[DERIV — reframing, not a bound]`
+
+**Sample caveat, stated plainly.** Fold OK fired **0 / 372** here. That neither replicates nor
+contradicts the corpus: at its measured `384/117504 = 0.327%` a 372-case sample predicts ≈ 1.2 hits.
+The structural finding (root set `= μ_d ∪ {one primitive}`, 372/372) is robust independently of the
+rate question; the *rate* claims remain the corpus's, measured on the `w=4`, `m=8` window stratum.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
@@ -348,9 +404,16 @@ untouched.
 - [ ] **Is "roots at `ω` and `ω²`" reachable by Stepanov?** Unexamined. The corpus's
       `two_condition_stepanov.md` is a different two-condition problem (conic membership in `μ_s`);
       do not assume transfer.
-- [ ] **Restate the `q|Nβ` target as `≪ C/q`.** The levels are correlated through `f`, so `≪ 1/q`
-      may be the wrong normalisation — which would explain the measured 7×/10–20× excess without
-      any of it being anomalous.
+- [x] **Restate the `q|Nβ` target.** **Done — §2e.** The root set is `μ_d ∪ {one primitive}`
+      (372/372), so fold OK is "the gas acquires a second element at order exactly `n/2`". The null
+      model is the **gas-size distribution**, not `1/q`; `C` should be read off the gas statistics.
+- [ ] **Compute the gas-size distribution on the `w=4`, `m=8` window stratum** and check whether it
+      predicts `384/117504` quantitatively. This is now a well-posed question with the corpus's own
+      machinery, and it is the natural replacement for the `≪ 1/q` target.
+- [ ] **Does the condensate degree `d` bound the reachable orders?** Measured `d ≤ 8` at `n=32`,
+      never `d = 16`. If `d = n/2` is combinatorially impossible for `3+3` (a block condition with
+      `n/2` constraints on a 6-sparse vector), fold OK would need the *gas* to supply order `n/2` —
+      which may be where the rarity is provable.
 
 ---
 
@@ -375,6 +438,10 @@ untouched.
 | `both` fold OK = one prime in two consecutive cyclotomic factors of one `f` | **[THM]** §2d — equivalently `f(ω) = f(ω²) = 0 mod q` |
 | that this is the corpus's "ideal privacy" axiom, sharpened | **[DERIV]** §2d |
 | measured 7×/10–20× excess over `1/q` explained by level correlation | **[DERIV, heuristic]** §2d — suggests the target is `≪ C/q`, not `≪ 1/q` |
+| root set `= μ_d ∪ {one primitive}`, `d ∈ {2,4,8}` | **[MEASURED]** §2e — 372/372 at `n=32`, no other shape |
+| `f` vanishes on `μ_d` ⟺ block condition `Σ_{e≡r(d)} f_e = 0` | **[THM, elementary]** §2e — condensate part forced by `f`, independent of `q` |
+| fold OK ⟺ gas has a second element at order exactly `n/2` | **[DERIV]** §2e |
+| null model for `q\|Nβ` is the gas-size distribution, not `1/q` | **[DERIV, reframing]** §2e — not a bound |
 | Stepanov reach on "roots at `ω` and `ω²`" | **[OPEN, unexamined]** — `two_condition_stepanov.md` is a different problem |
 | `#P(n) ≪ n` (F7) | **[NOT REACHABLE]** by `𝔽₂` means — odd coordinate |
 | anything about the odd part / window / `both` | **[NOT ADDRESSED]** §4 |
