@@ -239,7 +239,7 @@ untouched.
 |---|---|
 | Theorem N (polygon, `≥` + uniqueness criterion) | **[THM]** §0, proof in three lines |
 | Corollary N′ (submask form, side condition) | **[THM]** conditional as stated; side condition holds on all tested carrying pairs |
-| Lemma L is the 2-sparse case of N′ | **[THM/MEASURED]** 1136/1136 |
+| Lemma L is the 2-sparse case of N′ | **[THM/MEASURED]** 650/650 |
 | `R_2(n)` recovered from N | **[MEASURED]** exact, `n = 16…128` |
 | four ★' counterexamples handled | **[MEASURED]** 12/12 |
 | ★' unconditional on all digit vectors | **[THM]** — this is Theorem N |
