@@ -25,7 +25,39 @@ from c1_square_link_verify import m_half  # noqa: E402
 
 def main() -> None:
     v = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+    verify = "--verify" in sys.argv
     n = 1 << v
+    if verify:
+        from norm_rung_check import norm_fD
+
+        templates = {
+            "1+ζ": ({0: 1, 1: 1}, 2),
+            "1+ζ²": ({0: 1, 2: 1}, 4),
+            "1+ζ⁴": ({0: 1, 4: 1}, 16),
+            "2": ({0: 2}, 256),
+            "1+ζ+ζ³": ({0: 1, 1: 1, 3: 1}, 17),
+            "1+ζ+ζ⁷": ({0: 1, 1: 1, 7: 1}, 49),
+            "1+ζ²+ζ⁶": ({0: 1, 2: 1, 6: 1}, 81),
+            "1+ζ+ζ³+ζ⁷": ({0: 1, 1: 1, 3: 1, 7: 1}, 194),
+        }
+        print("=== verify equality Norm templates n=16 ===")
+        ok = True
+        for name, (f, expect) in templates.items():
+            got = abs(norm_fD(f, 16))
+            status = "OK" if got == expect else "FAIL"
+            if got != expect:
+                ok = False
+            print(f"  N({name})={got} expect={expect} {status}")
+        # derived list
+        derived = [
+            (2, 2), (4, 4), (8, 8), (16, 16), (32, 32), (64, 64), (256, 256),
+            (34, 2 * 17), (68, 4 * 17), (136, 8 * 17), (272, 16 * 17),
+            (98, 2 * 49), (324, 4 * 81), (194, 194),
+        ]
+        print("derived |N| set:", sorted(x for x, _ in derived))
+        print("VERIFY", "OK" if ok else "FAIL")
+        return
+
     lo, hi = n * n, 4 * n * n
     print(f"=== equality-locus Norms n={n} window=[{lo},{hi}] ===")
     t0 = time.time()

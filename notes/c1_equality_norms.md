@@ -90,8 +90,49 @@ W_both(n) ≤ (#equality Norm types with monoprime odd ∈ [n²,4n²]) · (max o
 
 is `O(1)` or `≪ n` once the list is classified — same proof shape as Lemma F.
 
-**Status:** `[EMP]` complete list at `n=16` (14 Norms); `[OPEN]` general
-bound / closed forms for each of the 14 (analogous to `2+ζ` templates).
+**Classification at n=16 (2026-07-25).** All **14** `|N|` matched to closed
+templates in §1.1 — **[THM/EMP] complete**. General list-size bound still
+`[OPEN]`.
+
+### 1.1 Closed forms [THM/EMP]
+
+Building blocks (Norms in `ℤ[ζ_16]`, same as automatic list plus one):
+
+| element | `|N|` |
+|---|---|
+| `1+ζ` | 2 |
+| `1+ζ²` | 4 |
+| `1+ζ⁴` | 16 |
+| `2` | 256 |
+| `1+ζ+ζ³` | 17 |
+| `1+ζ+ζ⁷` | 49 |
+| `1+ζ²+ζ⁶` | 81 |
+| **`1+ζ+ζ³+ζ⁷`** | **194 = 2·97** |
+
+Equality Norms are `2^a` times these (or the element itself):
+
+| `|Nα|` | closed form | odd | `#reps` |
+|---|---|---:|---:|
+| 2 | `N(1+ζ)` | 1 | 1200 |
+| 4 | `N(1+ζ²)` | 1 | 1561 |
+| 8 | `2·N(1+ζ²)` | 1 | 832 |
+| 16 | `N(1+ζ⁴)` | 1 | 952 |
+| 32 | `2·N(1+ζ⁴)` | 1 | 320 |
+| 64 | `2²·N(1+ζ⁴)` | 1 | 182 |
+| 256 | `N(2)` | 1 | 66 |
+| 34 | `2·N(1+ζ+ζ³)` | 17 | 1056 |
+| 68 | `2²·N(1+ζ+ζ³)` | 17 | 320 |
+| 136 | `2³·N(1+ζ+ζ³)` | 17 | 192 |
+| 272 | `2⁴·N(1+ζ+ζ³)` | 17 | 64 |
+| 98 | `2·N(1+ζ+ζ⁷)` | 49 | 32 |
+| 324 | `2²·N(1+ζ²+ζ⁶)` | 81 | 12 |
+| 194 | `N(1+ζ+ζ³+ζ⁷)` | 97 | 16 |
+
+Max odd part `97 < n²=256` ⇒ no window-ready both. The new template
+`1+ζ+ζ³+ζ⁷` is the only equality block absent from the pure automatic list
+(`c1_automatic_norms.md`); all others are shared cyclotomic atoms.
+
+Verify: `python3 experiments/c1_equality_norms.py 4 --verify`.
 
 ---
 
@@ -104,11 +145,11 @@ W = W_auto + W_both
 | branch | locus | Norm rigidity | window at n=16 | window at n=32 |
 |---|---|---|---|---|
 | `W_auto` | `auto2`/`fold_char0` | ≤22 Norms | 2 types (`257,337`) | 7 fold_char0 types |
-| `W_both` | equality / Ker(Norm) | ≤14 Norms (n=16) | **0** | 4 types |
+| `W_both` | equality / Ker(Norm) | **14 Norms, closed forms** | **0** | 4 types |
 
-Both branches are short-list Norm phenomena; Conj:SA reduces to classifying
-those lists and showing their odd parts rarely land in `[n²,4n²]` with large
-orbit mass.
+Both branches are short-list Norm phenomena built from the same cyclotomic
+atoms (`1+ζ^k`, `1+ζ+ζ^j`, …). Conj:SA ← classify those atoms' odd parts vs
+`[n²,4n²]`.
 
 ---
 
@@ -117,8 +158,9 @@ orbit mass.
 | claim | tag |
 |---|---|
 | n=16 equality: 14 Norms, 5 odds, 0 window | [EMP] |
+| **n=16 equality closed forms (14/14)** | **[THM/EMP] §1.1** |
 | mono odds all `<n²` at n=16 | [EMP] |
 | n=32 window types = 4 known packages | [EMP] |
-| Lemma I (list size / window bound) | [OPEN] |
+| Lemma I general (list size `≪n`) | [OPEN] |
 
 See `c1_square_link.md` §7; `c1_wboth_n32.md`; `c1_automatic_norms.md`.
