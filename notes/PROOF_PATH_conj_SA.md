@@ -23,8 +23,29 @@ Full-window censuses (`c1_exc_full_window.py`), *complete* windows, not sampled:
 > (`c1_chebotarev_exc.md:169`). The conjecture is about a **constant**, and every `≪` target in
 > the campaign — `W(n) ≪ n`, `P(q|Nβ) ≪ 1/q`, `K ≪ n²` — was the wrong *shape* of claim.
 
-Extremes sit on structurally special primes: `257 = F₃`, `65537 = F₄`, and `7937`
-(`p7937_reexamined.md`). That is C1's sparse-exceptional clause showing up, not drift.
+`[CORRECTION 2026-07-26 — the "Fermat maximiser" pattern was largely an artifact.]` I twice
+claimed the extremes sit on structurally special primes (`257 = F₃`, `65537 = F₄`, `7937`).
+Two of the three do not survive checking:
+
+- **`Exc ~ baseline/p²`**, so the raw max over a window is **biased toward the smallest prime in
+  it**. At `n=256` the maximiser `65537 = 2¹⁶+1 = n²+1` is *exactly* the smallest window prime
+  (window starts at `65536`) — its Fermat-ness is confounded with the bias.
+- At `n=16` the maximiser is **`337`, not `257`**; `257` (the Fermat one) has `Exc = 144`, a
+  quarter of `337`'s `576`.
+
+Normalising by the Poisson baseline `C(M,2)/p²`, `M = C(n+2,3)`, the raw and clustering
+maximisers **disagree at half the sizes**:
+
+| `n` | raw max | clustering | clustering max | clustering |
+|---|---|---|---|---|
+| 16 | 337 | 5.46 | 337 (same) | 5.46 |
+| 32 | 1217 | 5.30 | **4001** | **28.62** |
+| 64 | **7937** | **30.81** | **7937 (same)** | **30.81** |
+| 128 | 33409 | 5.02 | **63361** | 13.05 |
+
+> **`7937` survives as genuinely exceptional** — maximal by *both* measures, and its clustering
+> `30.8` is the highest observed anywhere. The Fermat pattern does not survive. Use the
+> **clustering ratio**, not raw `Exc`, when asking which primes are anomalous.
 
 ---
 
