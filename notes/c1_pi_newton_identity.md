@@ -106,6 +106,62 @@ Spot check against the known window-ready rep: `α = 2(1−ζ^8)+(ζ−ζ^9) = 4
 
 ---
 
+## 2a. Lemma D — folding acts on the submask lattice as a bit-shift `[THM]`
+
+The first §6 test, answered affirmatively and provably. Let `g = f ∘ (×2 \bmod n)`, i.e.
+`g_{e'} = Σ_{2e ≡ e'} f_e` — their `double_exponents`, whose collision `g_{2e} = f_e + f_{e+n/2}`
+is the map `A`.
+
+> **Lemma D.** For all `k' < n/2`:
+> ```text
+> S_{2k'}(g) ≡ S_{k'}(f)  (mod 2),        S_{2k'+1}(g) ≡ 0  (mod 2).
+> ```
+> Hence `k₀(g) = 2·k₀(f)`, and where Corollary N′ applies,
+> **`v₂(|N(g)|) = 2·v₂(|N(f)|)`**.
+
+*Proof.* `2e mod n = 2·(e mod n/2)`, so `k ⊆₂ (2e mod n)` requires bit 0 of `k` clear — giving the
+odd-index statement — and for `k = 2k'` it is equivalent to `k' ⊆₂ (e mod n/2)`. For `k' < n/2`
+(automatic since `k = 2k' < n`) the top bit of `k'` is clear, so `k' ⊆₂ (e mod n/2) ⟺ k' ⊆₂ e`.
+Summing `f_e` over that set is `S_{k'}(f) mod 2`. ∎
+
+`[MEASURED]` `n = 16, 32, 64`: **14848 / 14848** index pairs satisfy the congruences, 0 mismatches;
+`k₀(g) = 2k₀(f)` on **848 / 848** primitive carrying pairs; `v₂(N(g)) = 2 v₂(N(f))` on
+**556 / 556**.
+
+**Reading.** The doubling map is a shift on the submask lattice, so the `v₂` filtration transforms
+by a clean rescaling rather than by a decomposition. Note the branch split falls out: `both` has
+`N(g) ≠ 0` and Lemma D applies; `fold_char0` is exactly `g(ζ) = 0` (since `g_e = g_{e+n/2}` and
+`ζ^{n/2} = −1`), where the law degenerates and one descends to the quarter field. So **Lemma D is
+a `both`-branch statement** — the branch §4 lists as untouched. It constrains the 2-part there; the
+`q | Nβ` condition is about the odd part, so this does not close it.
+
+---
+
+## 2b. `base(m) + R_m` is a corollary of Theorem N `[MEASURED, on their own locus]`
+
+Run on `experiments/c1_fold_depth.iter_fold_33` — the exact `Fold_33` locus of §4.2.3
+(`hr = ε(ζ^a − ζ^b)` opp2, period-`A` content split across halves, one antipodal `±` pair) — with
+`m` read off as `3 if b−a = n/8 else 2`:
+
+| `n` | tested | exact | tie | FALSE | `m=2`: `v₂` observed | `base(2)+R_2` | `m=3`: `v₂` | `base(3) = 3n/8` |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 1536 (exhaustive — matches their 1536 opp2) | **1536** | 0 | **0** | `{5}` | `{5}` ✓ | `{6}` | `6` ✓ |
+| 32 | 6000 (capped) | **6000** | 0 | **0** | `{9, 10}` | `{9, 10}` ✓ | `{12}` | `12` ✓ |
+
+**Known packs** (`c1_fold_depth.py` constants):
+
+| pack | `n` | `v₂(N)` | polygon | odd part | reading |
+|---|---|---|---|---|---|
+| `N16_FOLD` | 16 | 5 | 5 (`argmin=1`) ✓ | **337** | `= base(2)+1`; independently reproduces the corpus's window-ready `fold_char0` value `2⁵·337` |
+| `N64_FOLD` | 64 | 24 | 24 (`argmin=1`) ✓ | 15809 | `= base(3) = 3n/8` exactly |
+
+So on the locus where §4.2.3 needs `★' = NC + L` plus the Aut-rep 3+3 hypothesis, Theorem N returns
+the same `v₂` with no hypothesis, and the `base(m) + R_m` decomposition is **recovered as a
+corollary rather than assumed as a route**. The `2⁵·337` agreement is an independent check against a
+value the corpus derived by a different argument.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
@@ -162,10 +218,13 @@ untouched.
 
 ## 6. Next tests (in order; cheap, decisive)
 
-- [ ] **Fold depth from the polygon.** Does `e ↦ 2e` act on the submask lattice as a bit-shift? If
-      so `base(m)` is immediate and fold depth is a corollary of Theorem N rather than an input.
-- [ ] **`R_m` as a codeword count.** Compare weight-`≤6` codeword counts of the depth-`m` downset
-      code against the measured `#P` values (2, 7, 4) and the `n = 16, 32` full censuses.
+- [x] **Fold depth from the polygon.** **Done — Lemma D §2a `[THM]`:** `e ↦ 2e` is a bit-shift on
+      the submask lattice, `v₂` doubles under folding.
+- [x] **`base(m) + R_m` recovery.** **Done — §2b:** exact on their `Fold_33` locus at `n = 16`
+      (exhaustive, 1536) and `n = 32` (6000), plus both known packs.
+- [ ] **`#P(n) ≪ n` (F7).** *Not* reachable this way — `#P` counts **packages**, i.e. distinct
+      `(v₂, odd)` norm types, and the odd part is invisible to any `𝔽₂` argument (§4). Theorem N
+      settles the `v₂` coordinate of a package and says nothing about the other.
 - [ ] **`w = 4` / `4+4`.** Re-derive the §4.2.3 escape list as the weight-`≤8` classification, and
       check whether ★' can be restated unconditionally for `4+4` via Theorem N.
 - [ ] **Does the polygon compose with folding?** Thm H (`|Nβ| = M_{n/2}(α)²`,
@@ -184,6 +243,9 @@ untouched.
 | `R_2(n)` recovered from N | **[MEASURED]** exact, `n = 16…128` |
 | four ★' counterexamples handled | **[MEASURED]** 12/12 |
 | ★' unconditional on all digit vectors | **[THM]** — this is Theorem N |
-| `base(m)` as a corollary of N | [OPEN] §6 |
-| `R_m` = low-weight codeword count | [OPEN] §6 |
+| Lemma D (fold = bit-shift; `v₂` doubles) | **[THM]** §2a, proof in two lines; 14848+848+556 checks, 0 mismatches |
+| `base(m) + R_m` recovered from N on `Fold_33` | **[MEASURED]** §2b — `n=16` exhaustive 1536/1536, `n=32` 6000/6000, both packs |
+| `N16_FOLD` odd part `= 337` reproduced independently | **[MEASURED]** §2b — agrees with the corpus's `2⁵·337` |
+| `R_m` = low-weight codeword count (general) | [OPEN] §6 |
+| `#P(n) ≪ n` (F7) | **[NOT REACHABLE]** by `𝔽₂` means — odd coordinate |
 | anything about the odd part / window / `both` | **[NOT ADDRESSED]** §4 |
