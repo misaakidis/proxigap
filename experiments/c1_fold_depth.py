@@ -46,8 +46,10 @@ F5♯-Wb reduced further (see §4.2.3):
     N(1−ζ^{n/8})=2^{n/8}; n≤64 exhaustion; n≥128 S₀/lift escape.
   [THM]        F5♯-Wb = Wna + Wa; fold-half of #P≪n / F7 closed.
   [THM n≤32]   Wb by a0 exhaustion (win/b max ≤5).
-
-See notes/c1_automatic_norms.md §4.2.3.
+  [THM F7-b]   pure±1 auto2: reciprocal units + Aut-canon escape n≥128
+               ⇒ #P_auto2≪n (atoms at 64 are Aut of 1±ζ±ζ^k).
+  [F7-c]       337-class (fold_char0 ‖f‖_∞=2): {337} at 16; ∅ at 32;
+               n≥64 open — see c1_f7_remainder.py / §4.2.7.
 """
 from __future__ import annotations
 
