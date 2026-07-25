@@ -51,6 +51,44 @@ N16_FOLD: dict[int, dict[int, int]] = {
     18496: {0: 2, 4: 1, 2: -1, 6: -1, 8: -1},
 }
 
+# n=32 window fold_char0 packages (notes/c1_automatic_norms.md §3).
+N32_WINDOW_PACKS: dict[int, tuple[int, dict[int, int]]] = {
+    1217: (2**10 * 1217, {0: 1, 1: -2, 2: -1, 8: -1, 10: 1}),
+    1249: (2**10 * 1249, {0: 1, 1: -2, 6: -1, 8: -1, 14: 1}),
+    2273: (2**9 * 2273, {0: 1, 1: -2, 3: -1, 8: -1, 11: -1}),
+    2593: (2**9 * 2593, {0: 1, 1: -2, 7: -1, 8: -1, 15: -1}),
+    2689: (2**9 * 2689, {0: 1, 1: -2, 5: -1, 8: -1, 13: -1}),
+    3137: (2**9 * 3137, {0: 1, 1: -2, 3: -1, 8: 1, 11: 1}),
+    4001: (2**9 * 4001, {0: 1, 1: -2, 5: 1, 8: -1, 13: 1}),
+}
+N32_WINDOW_ATOMS: dict[int, dict[int, int]] = {
+    1217: {0: 1, 1: 1, 3: -1, 5: 1, 7: -1},
+    1249: {0: 1, 1: -1, 2: 1, 4: 1, 6: 1},
+    2273: {0: 1, 1: -1, 2: -1, 4: 1, 12: 1},
+    2593: {0: 1, 1: -1, 2: -1, 4: 1, 6: 1},
+    2689: {0: 1, 1: -1, 2: 1, 3: -1, 8: -1},
+    4001: {0: 1, 1: -1, 2: 1, 3: -1, 7: -1},
+}
+
+
+def verify_n32_window() -> bool:
+    print("=== verify n=32 window fold_char0 packages ===")
+    ok = True
+    for q, (want, f) in sorted(N32_WINDOW_PACKS.items()):
+        got = abs(norm_fD(f, 32))
+        status = "OK" if got == want else "FAIL"
+        if got != want:
+            ok = False
+        print(f"  pack q={q}: N={factor_int(got)} expect={factor_int(want)} {status}")
+    for q, f in sorted(N32_WINDOW_ATOMS.items()):
+        got = abs(norm_fD(f, 32))
+        status = "OK" if got == q else "FAIL"
+        if got != q:
+            ok = False
+        print(f"  atom q={q}: N={factor_int(got)} {status}")
+    print("VERIFY", "OK" if ok else "FAIL")
+    return ok
+
 
 def verify_closed_forms(n: int, auto: list, fold: list) -> bool:
     """Check every distinct |N| matches a known template Norm."""
@@ -84,7 +122,11 @@ def verify_closed_forms(n: int, auto: list, fold: list) -> bool:
 
 
 def main() -> None:
-    args = [a for a in sys.argv[1:] if a != "--verify"]
+    if "--verify-n32-window" in sys.argv:
+        if not verify_n32_window():
+            sys.exit(1)
+        return
+    args = [a for a in sys.argv[1:] if a not in ("--verify", "--verify-n32-window")]
     verify = "--verify" in sys.argv
     v = int(args[0]) if args else 4
     n = 1 << v

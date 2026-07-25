@@ -138,19 +138,49 @@ distinct (q, |N|) = { (257, 2^8·257), (337, 2^5·337) }   — exactly TWO types
 
 ---
 
-## 3. `n=32` sample [EMP]
+## 3. Window classification at `n=32` [THM/EMP]
 
-Full enum is expensive (`≫10⁷` orbit pairs). Random 20k Aut-reps (`v=5`):
+Full Aut-rep census (`c1_wboth_n32.md`): `W_auto(32)=224` from **exactly 7**
+`fold_char0` packages (no window-ready `auto2`). Each is an Aut-orbit of size 32.
 
-| quantity | value |
-|---|---|
-| `auto2` + `fold_char0` in sample | 55 / 20000 (0.28%) |
-| window-ready automatic in sample | 14 |
-| distinct `|N|` (automatic, sample) | 18 |
-| window `(q,|N|)` hits | `(1217, 2^{10}·1217)`, `(1249, 2^{10}·1249)`, `(3137, 2^9·3137)`, `(4001, 2^9·4001)` |
+### 3.1 Package templates (all 7)
 
-Same monoprime package shape as `n=16`: `|N| = 2^a · q` with window prime `q`.
-Sample misses some hot types (FN in predictor); density matches §8.
+Compact 5-sparse forms with a single coeff `±2` (support in `[0,16)`):
+
+| `q` | `|Nα|` | `#reps` | package template |
+|---:|---|---:|---|
+| 1217 | `2^{10}·1217` | 32 | `1−2ζ−ζ²−ζ⁸+ζ¹⁰` |
+| 1249 | `2^{10}·1249` | 32 | `1−2ζ−ζ⁶−ζ⁸+ζ¹⁴` |
+| 2273 | `2⁹·2273` | 32 | `1−2ζ−ζ³−ζ⁸−ζ¹¹` |
+| 2593 | `2⁹·2593` | 32 | `1−2ζ−ζ⁷−ζ⁸−ζ¹⁵` |
+| 2689 | `2⁹·2689` | 32 | `1−2ζ−ζ⁵−ζ⁸−ζ¹³` |
+| 3137 | `2⁹·3137` | 32 | `1−2ζ−ζ³+ζ⁸+ζ¹¹` |
+| 4001 | `2⁹·4001` | 32 | `1−2ζ+ζ⁵−ζ⁸+ζ¹³` |
+
+```text
+W_auto(32) = 7 × 32 = 224.
+```
+
+All seven share the shape `1 − 2ζ ± ζ⁸ + …` (half-field `ζ⁸` visible). Equivalent
+6-sparse ±1 carrying samples also exist (`c1_chebotarev_char0_census` at each `q`).
+
+### 3.2 Pure atoms `N(β)=q`
+
+| `q` | pure atom |
+|---:|---|
+| 1217 | `1+ζ−ζ³+ζ⁵−ζ⁷` |
+| 1249 | `1−ζ+ζ²+ζ⁴+ζ⁶` |
+| 2273 | `1−ζ−ζ²+ζ⁴+ζ¹²` |
+| 2593 | `1−ζ−ζ²+ζ⁴+ζ⁶` |
+| 2689 | `1−ζ+ζ²−ζ³−ζ⁸` |
+| 4001 | `1−ζ+ζ²−ζ³−ζ⁷` |
+| 3137 | *(no ≤5-sparse / one-±2 atom found on `[0,16)`)* |
+
+Same primes appear on the equality/`W_both` locus (`1217,1249`) and as pure
+Norms — window `W_auto` is again a **short cyclotomic Norm list**, not a random
+Frobenius spray.
+
+Verify: `python3 experiments/c1_automatic_kinds.py --verify-n32-window`.
 
 ---
 
@@ -162,34 +192,30 @@ Sample misses some hot types (FN in predictor); density matches §8.
 W_auto(n) ≤ (# distinct |N| with odd ∈ [n²,4n²]) · max Aut-orbit  ≪ n
 ```
 
-| component | `n=16` | status |
-|---|---|---|
-| `# distinct |N|` (auto2 ∪ fold_char0) | 22 | **[THM/EMP]** full closed list (§2) |
-| `#` with odd prime in window | **2** | **[EMP]** exact |
-| max Aut-orbit among window types | 16 | **[EMP]** |
-| `W_auto(16)` | 24 = 2×8 + 1×16 | **[EMP]** exact |
-| General bound `# distinct |N| ≪ n` | — | **[OPEN]** — need span/trichotomy proof |
-| General bound odd factors are Fermat/cyclotomic of height `≪ n` | partial | **[THM]** for auto2 via §1.1; **[OPEN]** for fold_char0 |
+| component | `n=16` | `n=32` | status |
+|---|---|---|---|
+| `#` window Norm packages | **2** | **7** | **[THM/EMP]** closed forms |
+| max Aut-orbit | 16 | 32 | **[EMP]** |
+| `W_auto` | 24 | 224 | **[EMP]** exact |
+| `# distinct \|N\|` (all automatic) | 22 | — | n=16 closed; n=32 full list [OPEN] |
+| General `# packages ≪ n` | — | — | **[OPEN]** |
 
-**Net:** Lemma F is **partially proved at n=16**: the entire automatic Norm list is
-classified; `W_auto(16)=24` follows from **two** window odd primes. The
-**general** `W_auto(n) ≪ n` remains open: one must show the closed list has
-size `≪ n` (not just `O(1)` at `n=16`) and that window odd parts are sparse.
+**Net:** Lemma F is **closed at the window** for `n∈{16,32}`: `W_auto` is a
+finite list of explicit cyclotomic Norms times orbit size. The general
+`W_auto(n)≪n` still needs a uniform bound on how many such packages can sit in
+`[n²,4n²]`.
 
 **Remaining gaps for `W_auto ≪ n`:**
 
-1. Prove `# { |N| : auto2/fold_char0 Aut-rep }` grows as `n^{o(1)}` (emp: 22 at
-   16, ~18 in 20k sample at 32).
-2. Prove window odd parts hit `≪ n` primes in `[n²,4n²]` (emp: 2 at 16, 4 in
-   sample at 32).
-3. Classify `fold_char0` odd factors beyond template matching (337, 97, … as
-   exact Norm values of bounded-complexity elements).
-4. `W_both` branch (n≥32): fold sieve `q|Nβ` — separate from Lemma F.
+1. Prove `#` window packages grows as `n^{o(1)}` (emp: 2 at 16, 7 at 32).
+2. Full automatic Norm list at `n=32` (not just window) — optional for Conj:SA.
+3. `W_both` branch: classified at n=16 (0) and n=32 (4) — see `c1_wboth_n32.md`.
 
 ---
 
 ## 5. References
 
 - `notes/c1_fold_sieve.md` §§8–9
+- `notes/c1_wboth_n32.md`
 - `notes/targetE_relative_norm_exact.md`
 - `experiments/c1_automatic_kinds.py`, `norm_rung_check.py`

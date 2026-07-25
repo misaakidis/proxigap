@@ -399,6 +399,7 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | `W(n) ≪ n` ⇒ Conj:SA (conditional) | [COND] §5 |
 | automatic kinds: ≤12 Norms, `W_auto` from 2 types | [EMP] §8 |
 | **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
+| **n=32 `W_auto` closed forms (7/7)** | **[THM/EMP]** `c1_automatic_norms.md` §3 |
 | Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8 |
 | `W_both(32)=384`, 4 types with `|Nβ|=|Nα|²` | [EMP] §9, `c1_square_link.md` |
 | **Thm H: `|Nβ|=M_{n/2}(α)²` always** | **[THM]** `c1_square_link.md` §6 |

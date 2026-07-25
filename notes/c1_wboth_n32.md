@@ -144,3 +144,5 @@ in absolute terms, but `W/n` may grow slowly; orbit mass per ready type is ≤16
    sparse cyclotomic list, not Bernoulli `1/q`.
 4. **n=64 census:** ~30× rep growth expected; feasible with optimized scan.
 5. ~~Classify the 4 Norm-square both types~~ — **done** §1.1.
+6. ~~Classify the 7 `W_auto` fold_char0 types~~ — **done**
+   `c1_automatic_norms.md` §3.

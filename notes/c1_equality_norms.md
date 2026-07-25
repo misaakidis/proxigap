@@ -147,7 +147,7 @@ W = W_auto + W_both
 
 | branch | locus | Norm rigidity | window at n=16 | window at n=32 |
 |---|---|---|---|---|
-| `W_auto` | `auto2`/`fold_char0` | ≤22 Norms | 2 types (`257,337`) | 7 fold_char0 types |
+| `W_auto` | `auto2`/`fold_char0` | ≤22 Norms | 2 types (`257,337`) | **7 fold_char0** (closed forms) |
 | `W_both` | equality / Ker(Norm) | **14 Norms, closed forms** | **0** | 4 types |
 
 Both branches are short-list Norm phenomena built from the same cyclotomic
