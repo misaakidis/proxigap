@@ -65,9 +65,10 @@ annealed scale and a sparse-family shape.
   at `n=16`, **0/5408** window-`both` have `q|Nβ`; at **n=32 full census**
   (`1.15M` reps): **`W(32)=608`** (`W_auto=224`, **`W_both=384`** from 4
   square-linked types at `q∈{1217,1249,1409,2113}`); `P(q|Nβ|both)=0.33%`.
-  **Square-link:** Thm H `|Nβ|=M_{n/2}(α)²` always; fold OK ⟺
-  `|Nα|=M_half` (`c1_square_link.md`). Conj:SA ← Lemma F + equality locus
-  `|Nα|=M_{n/2}|` + per-prime `K≪n²`.
+  **Square-link:** Thm H `|Nβ|=M_{n/2}²`; fold OK ⟺
+  `|Norm(N_rel)|=|Norm(α_η)|` (Ker of half-field Norm) —
+  `c1_square_link.md` §§6–7. Equality is common (5–16%); rarity is the
+  window cut. Conj:SA ← Lemma F + equality∩window bound + `K≪n²`.
 
 ### 2. Theta sums / quantum chaos — sup-norm technology for `max|P|`
 

@@ -160,3 +160,71 @@ This is the precise arithmetic locus: **full Norm equals half-field Norm**.
 **Why this helps.** Relative-norm tower already compares levels `n` and `n/2`.
 Fold OK is the event that descending one rung does not change the absolute
 Norm — a rigidity condition on `α`, not an independent divisibility by `q`.
+
+---
+
+## 7. Equality locus via relative norm [THM/EMP]
+
+Write `α = α₀ + ζ α₁` (`α₀,α₁ ∈ ℤ[η]`, `η=ζ²`) and
+
+```text
+N_rel(α) := α₀² − η α₁² = α·ᾱ ∈ ℤ[η]     (relative Norm ℚ(ζ_n)/ℚ(ζ_{n/2}))
+α_η      := Σ_k (f[k]+f[k+n/2]) η^k ∈ ℤ[η]  (folded evaluation)
+```
+
+Tower identity [THM]:
+
+```text
+|Norm_{ℚ(ζ_n)/ℚ}(α)| = |Norm_{ℚ(ζ_{n/2})/ℚ}(N_rel(α))|.
+```
+
+Half-field Norm [THM H]: `M_{n/2}(α) = |Norm_{ℚ(ζ_{n/2})/ℚ}(α_η)|`.
+
+Hence Lemma G′ becomes
+
+```text
+|Nα| = M_{n/2}(α)  ⟺  |Norm(N_rel(α))| = |Norm(α_η)|
+                   ⟺  Norm_{K/ℚ}(N_rel(α)/α_η) = ±1
+```
+
+in the fraction field `K=ℚ(ζ_{n/2})` (when `α_η≠0`). So the fold-OK both
+locus is exactly where the ratio `N_rel/α_η` lies in the **Norm-±1 kernel**
+`Ker(Norm_{K/ℚ}: K^×→ℚ^×)`.
+
+**Not** unit-associates in the narrow sense: emp on all 4 window types and
+100 random equality samples shows `N_rel` is never `±η^k α_η` and neither
+divides the other in `ℤ[η]/(η^{n/2}−1)`. The ratio is a genuine Norm-1
+element beyond `±η^ℤ`.
+
+### Emp rates
+
+| `n` | `#both` | `#{|Nα|=M_half}` | rate | `#window-ready both` |
+|---|---|---|---|---|
+| 16 (full) | 42 426 | 6 805 | **16.0%** | **0** |
+| 32 (sample/census) | — | ~5% (sample) | — | **384** |
+
+So equality itself is **not rare** (5–16%). What is rare is equality
+**and** monoprime `odd_part(Nα)` in `[n²,4n²]`:
+
+- `n=16`: 1648 equality∩monoprime, **0** in window → `W_both=0`.
+- `n=32`: 384 in window from 4 Aut-orbits.
+
+**Revised proof target.** Bound
+
+```text
+#{both Aut-rep : Norm(N_rel)=Norm(α_η) and odd_part(Nα)∈[n²,4n²]}
+```
+
+i.e. Norm-1 ratio **and** window location of `|Nα|` — not equality alone.
+The Norm-1 condition is the algebraic content of fold OK; the window cut is
+the same archimedean/odd-part problem as for automatic kinds.
+
+**Status addendum**
+
+| claim | tag |
+|---|---|
+| `|Nα|=|Norm(N_rel)|` tower | [THM] |
+| fold OK ⟺ `|Norm(N_rel)|=|Norm(α_η)|` | [THM] §7 |
+| ratio in Ker(Norm) beyond `±η^k` | [EMP] |
+| equality rate 5–16%; window cut is the rarity | [EMP] |
+| bound equality∩window | [OPEN] |

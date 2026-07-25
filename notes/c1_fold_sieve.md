@@ -403,6 +403,8 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | `W_both(32)=384`, 4 types with `|Nβ|=|Nα|²` | [EMP] §9, `c1_square_link.md` |
 | **Thm H: `|Nβ|=M_{n/2}(α)²` always** | **[THM]** `c1_square_link.md` §6 |
 | fold OK ⟺ `|Nα|=M_{n/2}(α)` | [EMP] window; Lemma G′ [OPEN] |
+| fold OK ⟺ `|Norm(N_rel)|=|Norm(α_η)|` (Ker Norm) | **[THM]** `c1_square_link.md` §7 |
+| equality common (5–16%); window cut rare | [EMP] §7 |
 | unconditional fold-sieve inequality | [OPEN] |
 
 See also `c1_chebotarev_exc.md` §§7–8; menu `c1_inspiration_menu.md` §1.
