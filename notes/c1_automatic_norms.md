@@ -231,9 +231,10 @@ W_auto(n) ≤ (# distinct |N| with odd ∈ [n²,4n²]) · max Aut-orbit  ≪ n
 | `#` window Norm packages | **2** | **7** | **[THM/EMP]** closed forms |
 | max Aut-orbit | 16 | 32 | **[EMP]** |
 | `W_auto` | 24 | 224 | **[EMP]** exact |
-| sparse `v₂`-filter = `W_auto` | — | **7=7** | **[EMP]** §3.3 |
+| sparse `v₂`-filter = `W_auto` | **`{5,8}` → `{257,337}`** | **7=7** | **[EMP]** §3.3, §4.1 |
+| proposed `V(n)` | `{5,6,8}` ⊇ emp | `{9,10,16}` ⊇ emp | **[EMP→conj]** §4.1 |
 | `# distinct \|N\|` (all automatic) | 22 | — | n=16 closed; n=32 full list [OPEN] |
-| General `# packages ≪ n` | — | — | **[OPEN]** |
+| General `# packages ≪ n` | — | — | **[OPEN]** §4.2 |
 
 **Net:** Lemma F is **closed at the window** for `n∈{16,32}`: `W_auto` is a
 finite list of explicit cyclotomic Norms times orbit size. At `n=32` the list
@@ -241,14 +242,126 @@ is recovered by a **sparse + high-`v₂` Norm census** with no reference to
 Aut-reps. The general `W_auto(n)≪n` still needs a uniform bound on how many
 `q` admit `|N|=2^{n/2−O(1)}·q` for sparse `f`.
 
+### 4.1 `v₂(n)` conjecture — selector `V(n)` [EMP → target THM]
+
+Write `n = 2^v`. Empirically the `W_auto` packages are exactly the sparse
+monoprime Norms whose 2-adic valuation lands in a short set `V(n)`:
+
+| `n` | `V(n)` emp | `#packages` | kinds | source |
+|---:|---|---:|---|---|
+| 16 | `{5, 8}` | 2 | fold `5` + auto2 `8` | §2; targeted check below |
+| 32 | `{9, 10}` | 7 | fold only | §3.3 |
+
+**Proposed formula** (split by kind):
+
+```text
+V_auto2(n)  = { n/2 }                         # antipodal: |N(α)| = 2^{n/2} |N(β)|, N(β) odd
+V_fold(n)   = { n/4 + 1, n/4 + 2 }            # emp window for fold_char0
+V(n)        = V_auto2(n) ∪ V_fold(n)
+            = { n/4 + 1, n/4 + 2, n/2 }
+```
+
+Consistency:
+
+| hypothesis | n=16 | n=32 | verdict |
+|---|---|---|---|
+| `n/2` (auto2, `N(β)` odd) | 8 ✓ | 16 (no window auto2) | **structural** §1.1 |
+| `n/4+1` (fold) | 5 ✓ | 9 ✓ | **emp both** |
+| `n/4+2` (fold) | 6 (unpopulated) | 10 ✓ | **emp ≥32** |
+| `n/2−1` | 7 ✗ | 15 ✗ | reject |
+| `φ(n)/2 = n/4` | 4 ✗ | 8 ✗ | reject as lone selector |
+
+So `V(n) = {n/4+1, n/4+2, n/2}` matches both windows: at `n=16` the middle
+slot `6` is empty among package-class sparse Norms; at `n=32` the auto2 slot
+`n/2=16` is empty of window-ready packages. Populated values are exactly the
+emp selectors `{5,8}` and `{9,10}`.
+
+**n=16 sparse filter check [EMP].** Naive half-field census
+(`support ⊂ [0,8)`, `c1_sparse_window_census.py`) sees `257,337` only at
+**low** `v₂` (e.g. `v₂∈{0,1,2,3}`) — it evaluates the half-polynomial in
+`ℚ(ζ_16)`, not the automatic lift. With the correct package class:
+
+- **auto2:** antipodal lifts of ≤3-sparse `β` on `[0,8)` → window hits include
+  `2^8·257` (and `2^9·257`, `2^9·337` non-monoprime-package noise at higher
+  `v₂`, not in `V`);
+- **fold:** 5-sparse support in `[0,8]` **including** the half index `8`,
+  ≤1 coeff of size 2 → window hits include `2^5·337`.
+
+Filter `v₂ ∈ {5,8}` on that class returns **exactly** `{257,337}` (= `W_auto`
+package set). No `C(15,4)` sweep needed.
+
+**Structural reading.** Fold templates carry a visible quarter-period:
+`ζ^{n/4}` (`ζ^4` at 16; `ζ^8` at 32), shape `1 − 2ζ ± ζ^{n/4} + ⋯`. The
+fold valuations sit at `n/4 + O(1)`; auto2 sits exactly at `n/2` by §1.1.
+Why the fold window is `{+1,+2}` rather than a single integer is still open
+(likely `v₂` of a `(1−ζ)`-power times a unit covolume).
+
+### 4.2 Lemma F attack plan — `#{q : v₂ ∈ V(n)} ≪ n`
+
+**Target count.**
+
+```text
+P(n) := { q ≡ 1 (mod n) in [n², 4n²] :
+          ∃ sparse package-class f with v₂(|N(f)|) ∈ V(n), odd_part = q }
+#P(n) ≪ n
+```
+
+Then `W_auto(n) ≤ #P(n) · max|Orb| ≤ #P(n) · n`. Emp: `#P ∈ {2,7}`,
+`|Orb| ≤ n`, so `W_auto = O(n)` once `#P = O(1)` (or `n^{o(1)}`).
+
+**Proof sketch / attack.**
+
+1. **Reduce to package class [structure].** Prove every window `W_auto` Aut-rep
+   is (i) antipodal auto2 with `|N|=2^{n/2}|N(β)|`, `β` ≤3-sparse in
+   `ℤ[ζ_{n/2}]`, or (ii) fold_char0 of shape `1−2ζ ± ζ^{n/4} +` (≤3 more
+   sparse terms), coeffs in `{±1,±2}`. Emp true at 16/32; upgrades Lemma F
+   from “all Aut-reps” to a finite-shape Norm census.
+
+2. **House / Mahler bound.** For such `f`, every Gal conjugate satisfies
+   `|σ_c(α)| ≤ ‖f‖₁ ≤ C` (absolute `C`, e.g. ≤10). Hence
+   `|N(α)| ≤ C^{φ(n)} = C^{n/2}`. Combined with `v₂ ∈ V(n) ≥ n/4+1` and
+   `q ≥ n²`:
+
+   ```text
+   2^{n/4} n²  ≲  |N(α)| = 2^a q  ≤  C^{n/2}.
+   ```
+
+   So admissible `q` lie in a **short logarithmic band** forced by the 2-power:
+   `log q = O(n)` with leading term constrained by `Σ_c log|σ_c(α)| − a log 2`.
+
+3. **2-adic rigidity.** Large `v₂(|N|)` means `α` is highly divisible by the
+   ramified prime above 2 in `ℤ[ζ_n]` (powers of `λ = 1−ζ_n`, or the
+   antipodal factor `1−ζ^{n/2}=2` for auto2). This cuts the sparse search to
+   a **coset of a `λ`-adic ball** — far fewer than the raw `O(n^k)` support
+   choices. Auto2 side is already exact: `#` window `N(β)` reduces to counting
+   3-sparse norms in `ℚ(ζ_{n/2})` of size `≍ n²` (Fermat-like; emp ≤1).
+
+4. **Count sparse Norms in the band.** Number of package-class digit vectors
+   is `≤ n^{k}` (`k ≤ 4` free exponents after shape freeze). Each contributes
+   at most one odd part. Crude bound `#P(n) ≤ n^{O(1)}` — too weak. Sharpen
+   by (2)+(3): either collide Norms (many `f` → same `N`), or archimedean
+   exclusion (most sparse `f` have some `|σ(α)| ≪ 1` killing the 2-adic
+   height, or `|σ(α)|` too large making `|N| ≫ 2^{n/2}·4n²`). Target:
+   `#` distinct high-`v₂` monoprime Norms `≪ n` (ideally `n^{o(1)}`).
+
+5. **Orbit assembly.** `W_auto ≤ #P(n) · n`. With `#P ≪ 1` (emp) get
+   `W_auto ≪ n`; with `#P ≪ n` get `W_auto ≪ n²`, still usable in the
+   `Exc ≪ n³` chain if per-prime orbit mass is the real input
+   (`c1_fold_sieve.md` §5).
+
+**Cheapest next empirics.** Run package-class sparse census at `n=64` with
+`V(64) = {17, 18, 32}`; check whether fold hits land in `{17,18}` and whether
+`#P(64)` stays small.
+
 **Remaining gaps for `W_auto ≪ n`:**
 
-1. Prove `#` window packages / high-`v₂` sparse Norms grows as `n^{o(1)}`
-   (emp: 2 at 16, 7 at 32).
-2. Identify the correct `v₂`-window as a function of `n` (emp: `{5,8}` at
-   n=16; `{9,10}` at n=32).
-3. `W_both` branch: classified at n=16 (0) and n=32 (4) — Ker(Norm) cut
+1. Prove `#P(n)` grows as `n^{o(1)}` (emp: 2 at 16, 7 at 32) — §4.2 steps 2–4.
+2. Prove `V_fold(n) = {n/4+1, n/4+2}` (structural `λ`-adic reason for `+1,+2`);
+   confirm empty slots are allowed (`6` at 16, `32` at 32).
+3. Package-class completeness: Aut-rep `W_auto` ⇒ shape (i)/(ii) above.
+4. `W_both` branch: classified at n=16 (0) and n=32 (4) — Ker(Norm) cut
    (`c1_wboth_n32.md`).
+5. `n=64` census under `V(64)={17,18,32}`.
 
 ---
 

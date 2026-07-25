@@ -291,8 +291,9 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 
 ## 7. Blockers / next
 
-1. **Prove `W_auto(n) ≪ n`** — at `n=32`, sparse Norms with `v₂∈{9,10}`
-   recover `W_auto` exactly (`c1_automatic_norms.md` §3.3); bound that count.
+1. **Prove `W_auto(n) ≪ n`** — selector conjecture
+   `V(n)={n/4+1,n/4+2,n/2}` (`c1_automatic_norms.md` §4.1): emp `{5,8}` at
+   16 and `{9,10}` at 32 recover `W_auto` exactly; bound `#P(n)≪n` (§4.2).
 2. **Prove `q|Nβ` sparsity** for window `both` — at `n=16` exact zero; at
    `n=32` only 4/23 window primes active, rate 0.33% (7× naive `1/q`).
 3. **Square-linked pattern** — all 4 window-ready `both` types have `q²|Nβ`;
@@ -402,7 +403,7 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
 | **n=32 `W_auto` closed forms (7/7)** | **[THM/EMP]** `c1_automatic_norms.md` §3 |
 | **n=32 sparse `v₂∈{9,10}` = `W_auto` exactly** | **[EMP]** `c1_automatic_norms.md` §3.3 |
-| Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8 |
+| Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8; `V(n)` conj §4.1 of `c1_automatic_norms.md` |
 | `W_both(32)=384`, 4 types with `|Nβ|=|Nα|²` | [EMP] §9, `c1_square_link.md` |
 | **Thm H: `|Nβ|=M_{n/2}(α)²` always** | **[THM]** `c1_square_link.md` §6 |
 | fold OK ⟺ `|Nα|=M_{n/2}(α)` | [EMP] window; Lemma G′ [OPEN] |
