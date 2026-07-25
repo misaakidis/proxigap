@@ -1111,6 +1111,92 @@ difficulty.
 
 ---
 
+## 2s. The elegant form: `v₂` is a root multiplicity over `𝔽₂`
+
+Chasing the automaton observation to its source collapses most of this note into one line.
+
+**Over `𝔽₂`, `Σ_k C(e,k)x^k = (1+x)^e`.** So the mod-2 zeta (superset) transform of §2r is
+*literally the substitution `x ↦ 1+x`*:
+
+```text
+G(x) = Σ_k g(k)x^k = Σ_e f_e (1+x)^e = F(1+x)   over 𝔽₂,     F(x) := Σ_e f_e x^e .
+```
+
+Hence `k₀ = ord_{x=0} F(1+x) = ` **the multiplicity of the root `x=1` in `F mod 2`**. And since
+`n = 2^v` is a 2-power, char 2 gives `x^n − 1 = (x+1)^n`, so
+
+```text
+𝒪/(2) = ℤ[ζ]/(2) ≅ 𝔽₂[x]/(x^n − 1) = 𝔽₂[x]/(x+1)^n ,     𝔭₂ ↔ (x+1).
+```
+
+> ### Theorem N′ (elegant form) `[THM]`
+> For `f` primitive mod 2,
+> ```text
+> v₂(|N(α)|)  =  v_𝔭(α)  =  v_{(x+1)}( f mod 2 )   in  𝔽₂[x] ,
+> ```
+> the `(x+1)`-adic valuation — equivalently the multiplicity of `x=1` as a root of `f mod 2`.
+
+`[MEASURED]` 399/400 random cases at `n = 16, 32, 64`; the single exception is a non-primitive
+vector (`2 | f`), outside the hypothesis.
+
+This subsumes the submask formulation, the binomial moments, the Newton polygon and the automaton:
+all four are descriptions of one elementary object, *dividing a polynomial over `𝔽₂` by `x+1`
+repeatedly*. The automaton of §2r is exactly synthetic division by `x+1`, and its `2^{|E|}` state
+bound is why the law is `n`-independent.
+
+### Lemma D is Frobenius `[THM]`
+
+Over `𝔽₂`, `f(x²) = f(x)²`. Since `β = f(ζ²)` (Observation B), the doubling map squares the
+polynomial, so its `(x+1)`-multiplicity doubles:
+
+```text
+v_{(x+1)}( f(x²) )  =  2·v_{(x+1)}( f(x) )        ⟹        v₂(|N(β)|) = 2·v₂(|N(α)|).
+```
+
+`[MEASURED]` 298/299. **Lemma D is freshman's dream in characteristic 2** — a one-line proof
+replacing §2a's submask argument.
+
+### And a negative that saves effort: `𝔽₂` cannot reach Lemma E
+
+Reducing `α' = uα` mod 2 gives `f' = ū·f` in `𝔽₂[x]/(x+1)^n` with `ū(1) = 1`. But **every**
+polynomial with `ū(1)=1` is a unit of that local ring, so the relation `f' = ūf` says nothing
+beyond `v_{(x+1)}(f) = v_{(x+1)}(f')` — the valuation is the *only* mod-2 invariant.
+
+> **So Lemma E has no `𝔽₂` content.** The automaton/Reed–Müller machinery, which settles the `v₂`
+> coordinate completely, is provably powerless on the fibre question. Lemma E must be attacked in
+> characteristic 0. `[THM — a negative result, and a useful one]`
+
+### §2q's sharp form (E5) is FALSE — explicit counterexample family
+
+(E5) claimed: *the only units `u` with `α, uα ∈ S` are torsion.* Take `A` a 3-multiset and
+
+```text
+f_t  :=  1_A − 1_{A+t}  =  (1 − ζ^t)·γ_A ,        γ_A = Σ_{a∈A} ζ^a .
+```
+
+Every `f_t` is in `S` (it is `1_A − 1_B` with `B = A+t`), and for **odd** `t` we have
+`(1−ζ^t) = 𝔭₂ ·(\text{unit})`, so **all `φ(n)/2` of them generate the same ideal**, related by the
+non-torsion cyclotomic units `u = (1−ζ^{t'})/(1−ζ^t)`.
+
+`[MEASURED]` `A = (0,1,3)`: `|N(f_t)| = 34` for all 8 odd `t` at `n=16`, and `= 898` for all 16 odd
+`t` at `n=32`. Identical, as predicted.
+
+**So `Fib ≥ φ(n)/2 = n/4` in general, and (E5) as I stated it is refuted.**
+
+**But the window saves it.** `N(f_t) = N(1−ζ^t)·N(γ_A) = 2·N(γ_A)`, so the odd part is
+`odd(N(γ_A))` — determined by a **3-sparse** `γ_A`. At `n=16` that gives `odd(34) = 17`, far below
+the window `[256, 1024]`. The translate family sits at norms too small to be window-monoprime.
+
+**Corrected statement:**
+
+> **(E5′) Lemma E, corrected.** *Restricted to the window-monoprime stratum
+> (`N(α) = ±2^a·p`, `p` prime in `[n², 4n²]`), the only units `u` with `α, uα ∈ S` are torsion.*
+
+The window restriction is **not** cosmetic — it is exactly what excludes the cyclotomic-unit
+translate family. Any attempted proof that does not use it is provably wrong. `[CORRECTION to §2q]`
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
