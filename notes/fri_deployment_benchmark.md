@@ -73,11 +73,32 @@ Three sharpest takeaways:
    `γ* < γ_J = √ρ−ρ`. The field threshold is `(ρ,n)`-dependent: `log₂p > 60.4` at `n=2^24,ρ=1/2`,
    `50.7` at `n=2^20,ρ=1/2`, `42.0` at `n=2^20,ρ=1/4` (so "`≳60`" is the conservative
    large-domain/`ρ=1/2` end). At every deployed `n ≥ 2^16` and *every* rate the strip is **nonempty
-   for ethSTARK-p (61-bit) and Goldilocks (64-bit)** and **empty for BabyBear/KoalaBear/M31
-   (31-bit)** `[MEASURED]` (the sole 31-bit nonempty cells are vanishingly thin, only at `ρ=1/4,
-   n ≲ 2^14` — below deployed scale). The small-field turn (2026/1371) that the whole industry
-   is taking moves *away* from where our worst-case theorem has purchase. This is not a defect to
-   hide; it is the honest scope, and it is dictated by the base field alone.
+   for ethSTARK-p (61-bit) and Goldilocks (64-bit)** and **empty for the multiplicative 31-bit
+   hosts — BabyBear / KoalaBear (`f=1`, `n | p−1`)** `[MEASURED]` (the sole such nonempty cells are
+   vanishingly thin, only at `ρ=1/4, n ≲ 2^14` — below deployed scale).
+
+   **`[CORRECTION 2026-07-25 — M31 is carved out of the "31-bit empty" statement.]`** An earlier
+   phrasing of this bullet read "empty for BabyBear/KoalaBear/**M31** (31-bit)", which contradicts
+   this note's own Stwo table row and footnote (§7) and the judge-reviewed transfer. M31-circle is
+   **not** a `log₂p = 31` substitution: the `f = 2` conjugate zero is an independent factor of the
+   norm, so `v_p(N)` doubles and the budget reads `γ*_circle = (1+log₂n)/(2 log₂ p²)` — 62
+   effective bits, giving the **nonempty** strip `(0.169, 0.207)` at `n=2^20, ρ=1/2`
+   (`circle_ecfft_domains.md` §1.3 + `incomplete_splitting_delineation.md` §3, assembled and
+   carried through in `circle_covered_strip_transfer.md`; deployed-code transport audited and
+   judge-reviewed in `xline_rs_transport_audit.md` / `judge_xline_transport.md`). Per that note's
+   own `[MAJOR — F2]`, the benchmark's considered position was `N/A(circle)` — **unpriced**, never
+   "31-bit empty"; the naive 31-bit reading (`γ* = 0.339`) is a strawman. Scope of the carve-out:
+   it is a **worst-case list-size budget** at the deployed rate, on the same footing as
+   Goldilocks — **not a claimable soundness radius**, since the list→proximity-gap conversion
+   remains gated (and for the FRI-native fold shortcut is resolved **negative**, not merely open;
+   `circle_covered_strip_transfer.md` §6.1 F6). Two further residuals: the `f=2` gain is a
+   constant factor (one octave), degenerate at the residue endpoint; and it falls back to the
+   31-bit reading on the sub-dominant conjugation-symmetric stratum `A = A^{-1}` (§6.2).
+
+   So the small-field turn (2026/1371) moves *away* from where our worst-case theorem has purchase
+   **for the multiplicative `f=1` hosts**, while the circle branch of that same turn keeps a
+   Goldilocks-equivalent list budget. This is not a defect to hide; it is the honest scope, and it
+   is dictated by the base field **and its residue degree** `f`.
 
 3. **What a deployer does tomorrow is a field/domain/placement decision — and for the one live
    in-scope case (ethSTARK / Goldilocks-FRI) it is a *research* recommendation, NOT yet
@@ -298,9 +319,13 @@ worst/realistic generator sectors. No back-door contribution survives at 31-bit.
    *which soundness is proved vs conjectured*. No adversary runtime, no attack. The capacity
    deployments are conjecturally sound; we price the conjecture, we do not break it
    (`FRI_TRANSFER.md` §6).
-2. **We do not claim covered-strip bits for any 31-bit deployment.** The strip is EMPTY at
-   BabyBear/KoalaBear/M31 for all `n≥2^16`; the m-lens covers only the low-weight sector, not the
-   deployed `m≈ρn` worst case. Do not read R1 as covering RISC Zero / SP1 / Plonky3-small-field /
+2. **We do not claim covered-strip bits for any 31-bit deployment.** The strip is EMPTY at the
+   multiplicative 31-bit hosts BabyBear/KoalaBear for all `n≥2^16`; the m-lens covers only the
+   low-weight sector, not the deployed `m≈ρn` worst case. **M31-circle is the one carve-out and it
+   is still not a bits claim:** it has a nonempty `f=2` *list-size* budget (§2 CORRECTION
+   2026-07-25, §7 table footnote), but the list→proximity-gap conversion is gated — and negative
+   for the FRI-native fold shortcut — so no covered-strip *soundness bits* are claimed there
+   either. Do not read R1 as covering RISC Zero / SP1 / Plonky3-small-field /
    Stwo.
 3. **The (c) bits are conditional, and the FRI-relevant case is the OPEN half.** They require the
    list→proximity-gap transfer at `δ*`. R1 proves the *list size*; the transfer to the *soundness

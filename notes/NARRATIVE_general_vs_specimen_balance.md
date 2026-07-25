@@ -167,8 +167,19 @@ Narrative form:
 This replaces a vague "we prove some things, C1 gates the rest" with a sharp, honest,
 memorable localization. It also correctly prices the payoff: ~30% fewer queries in
 ethSTARK's units (104→74 @ 100 bits) — **unconditional in the low-degree sector,
-C1-conditional for the deployment-relevant fold line**, and empty at 31-bit long domains
-by field-gating alone.
+C1-conditional for the deployment-relevant fold line**.
+
+**Second, independent boundary — field gating, stated with the `f` carve-out** `[added 2026-07-25]`.
+Do **not** write "empty at 31-bit": that lumps M31 in with the multiplicative hosts and
+contradicts the judge-reviewed transfer. Past Johnson needs
+`γ* = (1+log₂n)/(2·log₂p) < γ_J = √ρ−ρ`. Empty for **BabyBear / KoalaBear** (`f=1`, `n|p−1`);
+nonempty for Goldilocks / ethSTARK-p; and nonempty for **M31-circle** because `f=2` makes the
+conjugate zero an independent norm factor, doubling `v_p(N)` to a 62-bit budget —
+strip `(0.169, 0.207)` at `n=2^20, ρ=1/2`. That is the **one deployed place T3's `f` lever pays**,
+and the best evidence that the type stratum is not bookkeeping. It is a **list-size** budget only:
+the conversion is gated and **negative for the FRI-native fold shortcut**; the gain is one octave,
+degenerate at the residue endpoint; and it reverts to 31-bit on the conjugation-symmetric stratum.
+Full map and scope: Part I §8.1; `fri_deployment_benchmark.md` §2 CORRECTION 2026-07-25.
 
 ### 4.2 LIST ⇒ MCA, strictly one way, with a witness
 `CHALLENGES_IN_IT_TERMS.md:43-52`: LIST is **seedless** condensing, MCA is **seeded**
