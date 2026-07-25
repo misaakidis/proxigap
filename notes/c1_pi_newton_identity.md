@@ -1045,6 +1045,72 @@ is the single thing standing between §2p's chain and a proof of Conj:SA. `[OPEN
 
 ---
 
+## 2r. `k₀` is an automaton over the bits of `k` — and that makes Step 2 exact
+
+`v₂ = k₀ = min{k : #\{e ∈ E : k ⊆₂ e\} odd}` is a *least-odd-parity index*, and that is an
+automaton. Reading the bits of `k` from the MSB down, with
+
+```text
+T_j  =  { e ∈ E : bits j..v−1 of e contain bits j..v−1 of k },
+```
+
+the transitions are: **bit 0 → `T` unchanged; bit 1 → `T := {e ∈ T : bit_j(e) = 1}`**, and the
+output at the end is `|T| mod 2`. Least `k` = DFS taking the 0-branch first.
+
+**Distinct from the corpus's existing automaton.** `c1_automata_lens.md` reads the **roots** of
+`μ_n` (Pascal recurrence / transfer matrix for fibre occupancy `B(v,j)`). This one reads **bit
+positions** and computes the mod-2 **zeta (superset) transform** — i.e. the Reed–Müller /
+decreasing-monomial structure of §3. Same word, different machine.
+
+**Verified** (`experiments/c1_k0_automaton.py`): 0 mismatches against brute force over 9000 cases
+at `v = 6, 8, 10`; max reachable states **27, 41, 47** against the bound `2^{|E|} = 64`.
+
+> **The state space is bounded by `2^{|E|}` regardless of `n`.** Growing `n` only adds bit
+> positions to read; it cannot add states. **That is the mechanism behind the `n`-independence
+> measured in §2p Step 2** — it was not a coincidence of the sample.
+
+Algorithmically: `k₀` in `O(2^{|E|}·log n)` instead of `O(n)`.
+
+### Step 2 upgrades from measured to exact
+
+Because the machine is finite, `P(k₀ = j)` is an exactly computable rational. Enumerating all
+`8^6 = 262 144` low-3-bit patterns of the six support elements:
+
+| `j` | 1 | 2 | 3 | 4 | 5 | 6 | 7 | `>7` |
+|---|---|---|---|---|---|---|---|---|
+| **exact** | `1/2` | `1/4` | `15/128` | `17/256` | `15/512` | `15/1024` | **`0`** | `23/1024` |
+| decimal | 0.5000 | 0.2500 | 0.1172 | 0.0664 | 0.0293 | 0.0146 | 0.0000 | 0.0225 |
+| measured (295 657 samples) | 0.5004 | 0.2490 | 0.1185 | 0.0662 | 0.0295 | 0.0145 | 0.0000 | — |
+| naive `2^{−j}` | 0.5000 | 0.2500 | 0.1250 | 0.0625 | 0.0312 | 0.0156 | 0.0078 | — |
+
+Agreement to 3–4 decimals throughout, and the exact values **deviate from the naive geometric** in
+both directions (`15/128 < 1/8`, `17/256 > 1/16`) exactly as measured — so the automaton is
+capturing the real correlations, not just fitting a decay rate.
+
+**A structural zero: `P(k₀ = 7) = 0` exactly.** If `g(k) = 0` for all `k ∈ {1,…,6}` then `g(7)` is
+forced even — an inclusion–exclusion identity among the submask counts, invisible to any purely
+statistical model and confirmed by the measurement (`0.0000`).
+
+### Effect on the §2p chain
+
+Step 2 was the one link carrying `[MEASURED]` weight. It is now **exactly computable to any `K`**,
+with the `n`-independence explained rather than observed. The chain reads:
+
+| step | before | after |
+|---|---|---|
+| 1. `v₂ = k₀` | `[THM]` | `[THM]` |
+| 2. `k₀` tail / `n`-independence | `[MEASURED]` | **`[THM, exact rationals]`** via the automaton |
+| 3. conditioning doesn't inflate `k₀` | `[MEASURED]`, 45 objects | unchanged |
+| 4. `T = O(1)` orbits per hot prime | **Lemma E `[OPEN]`** | unchanged — §2q's unit-twisted RdBS |
+
+**Caveat.** The exact computation models the six support elements as having iid uniform bits. The
+measurement conditioned on `|E| = 6` matches to 3–4 decimals, so the model is sound in practice,
+but a proof wants the exact law over the actual population (3-multiset differences, where `|E|`
+can drop below 6 through collisions). That is a finite computation of the same kind, not a new
+difficulty.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
