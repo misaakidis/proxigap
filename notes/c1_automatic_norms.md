@@ -869,10 +869,67 @@ possible window contribution is the single antipodal gap (Wa); non-anti
 is killed by Fermat > 4n². At `n=32` the win/`b` max = 5 is among non-anti
 odd gaps (Wna permits entry since 257 < 4096) — closed by a0 exhaustion.
 **Fold-half of `#P≪n` / F7 is theorem.** F7 remainder: auto2 package odds
-+ coeff-2 `𝒫` (n=16’s 337 ∉ `Fold_{3+3}`).
++ coeff-2 `𝒫` (n=16’s 337 ∉ `Fold_{3+3}`) — status in §4.2.7.
 
 Alt (weaker): **F5♯-N** `#{N(μ)} ≪ n` [EMP, ratios↘2] also ⇒ F5♯, but does
 not explain window escape.
+
+#### 4.2.7 F7 remainder — auto2 + coeff-2 `𝒫` [REDUCED]
+
+Script: `experiments/c1_f7_remainder.py` (minutes: theorems + n≤32 exact +
+n≥64 witness/sample; no blind O(n³) norms).
+
+**Precise split.** With `V_*(n)=V_auto2∪V_fold` and `Q(n)` from Fold_33:
+
+```text
+P_auto2(n) := { q prime ∈ [n²,4n²], q≡1(mod n) :
+                ∃ ≤3-sparse β on [0,n/2), N(β) odd, odd(N(β))=q }
+             # N(β) odd ⇔ v₂(Nα)=n/2 = V_auto2 via α=2β antipodal lift
+
+P_𝒫₂(n)   := { q window : ∃ coeff-2 𝒫 fold template,
+                v₂(|N|)∈V_fold(n), odd=q }  \  Q(n)
+
+#P(n) ≤ |Q(n)| + #P_auto2(n) + #P_𝒫₂(n)
+```
+
+Raw monoprime Norm existence **without** the `v₂∈V_*` cut is useless: at
+n=16/32, coeff-2 5-sparse sprays 14 / 15 window odds, mostly low-`v₂`.
+
+##### Auto2 branch
+
+| claim | tag | note |
+|---|---|---|
+| `N(2+ζ_n)=2^{n/2}+1`; Aut: odd `k` same | **[THM]** | Φ-eval |
+| n≥32 ⇒ Fermat `>4n²` ⇒ no window `2+ζ^k` | **[THM]** | only n=16 hit: `q=257` |
+| even `k`: proper-power / subfield norms (not new primes) | **[THM/EMP]** | e.g. `N(2+ζ²)=17²` at 16 |
+| Smyth `M≥θ₀≈1.3247` ⇒ non-reciprocal 3-sparse empty for n≥128 | **[THM-ready]** | same floor as Wa; caveat reciprocal / cyclotomic-factor β |
+| `#P_auto2`: ∅,∅,{7937,14657,15809},∅ at 16/32/64/128 (pure±1; +257 coeff-2 at 16) | **[EMP]** | O(1) |
+
+Obstruction **(A):** uniform `#P_auto2≪n` needs a classification of
+**small-Mahler / reciprocal** 3-sparse β (the n=64 atoms sit below the
+generic Smyth floor).
+
+##### Coeff-2 `𝒫` branch (337-shape)
+
+Canonical n=16 pack `f=2−ζ+ζ⁴−ζ⁵−ζ⁸`: depth 2, `hr={0:1,1:−1}`,
+`μ={0:−9,1:16}`, `N(μ)=337`, `‖μ‖_∞=16` — **not** in Fold_33 (`|Q|(16)=0`).
+
+| n | `P_𝒫₂` after `v₂∈V_fold` | vs `Q` | tag |
+|---:|---|---|---|
+| 16 | `{337}` | extra (Q=∅) | **[EMP exact]** |
+| 32 | ∅ (raw V_fold hits = Q’s 7) | ⊆Q | **[EMP exact]** |
+| 64 | ∅ on witness+sample (15809∈Q) | ⊆Q | **[EMP]** |
+
+Obstruction **(B):** prove `P_𝒫₂ ⊆ Q ∪ E` with `|E|≪1` (emp `E={337}`
+only), or extend F5♯ μ-analysis to `‖f‖_∞=2`.
+
+##### Status
+
+```text
+F7 remainder:  [REDUCED] — Fermat auto2 escape [THM]; Smyth n≥128 [THM-ready];
+               P_𝒫₂\\Q = {337} at 16 and ∅ at 32 [EMP]; gaps (A)(B) remain.
+Full F7 / `#P≪n`:  NOT theorem  (fold-half yes; auto2+𝒫₂ no).
+```
 
 #### 4.2.4 Lemmas to prove (numbered) + tags
 
@@ -891,7 +948,10 @@ not explain window escape.
 | **F5♯-Wa** | antipodal `b=n/8` window fiber `≤ 2` | **[THM]** κ-descent + S₀ | hr≡±2 |
 | **F5♯-N** | `#{N(μ)} ≪ n` | [EMP] alt sufficient | — |
 | **F6** | `W_auto(n) ≤ #P(n)·n` | [EMP] → [OPEN easy] | Aut |
-| **F7** | `#P(n) ≪ n` | **[REDUCED]** fold-half [THM]; rem. auto2/`𝒫` | F5♯ |
+| **F7** | `#P(n) ≪ n` | **[REDUCED]** fold-half [THM]; rem. §4.2.7 (A)(B) | F5♯ |
+| **F7-a** | Fermat `2+ζ` auto2 empty for n≥32 | **[THM]** | N(2+ζ)=2^{n/2}+1 |
+| **F7-b** | Smyth ⇒ non-recip. 3-sparse auto2 empty n≥128 | **[THM-ready]** | M≥θ₀ |
+| **F7-c** | `P_𝒫₂\\Q={337}` at 16; ∅ at 32 | **[EMP]** | V_fold cut |
 
 **Lemma F (assembled).** F0+F4+F6+F7 ⇒ `W_auto(n) ≪ n`.
 
@@ -929,7 +989,8 @@ Weakest inequality that closes Conj:SA on the auto branch:
 On the **fold 3+3 sub-branch**, `#P_fold ≤ |Q|`, so F5♯-Wb ⇒ F5♯ ⇒ that half
 of F7. **Fold-half `#P≪n` is theorem** (Wna+Wa; n≤32 closed by exhaustion;
 n≥64 non-anti empty via Wna; antipodal fiber ≤2 via κ-descent). Remaining for
-full F7: auto2 package odds + coeff-2 `𝒫`-templates (n=16’s 337).
+full F7: auto2 + coeff-2 `𝒫` — **§4.2.7** (Fermat [THM]; Smyth n≥128
+[THM-ready]; `P_𝒫₂\\Q` emp-thin; gaps (A)(B) block full `#P≪n`).
 
 #### 4.2.6 Status snapshot + next empirics
 
@@ -944,16 +1005,20 @@ full F7: auto2 package odds + coeff-2 `𝒫`-templates (n=16’s 337).
 [THM]     F5♯-Wa: κ-descent N(μ_n)=N(μ_{n/2})²; S₀ two 3-sparse orbits;
           N(1−ζ^{n/8})=2^{n/8}; window fiber ≤2; n≥128 escape
 [THM]     F5♯-Wb = Wna+Wa; F5♯; fold-half of F7 / #P≪n
+[THM]     F7-a: N(2+ζ)=2^{n/2}+1; window-empty for n≥32
+[THM-ready] F7-b: Smyth non-reciprocal 3-sparse auto2 empty n≥128
 [EMP]     #P(16)=2, #P(32)=7; V populated at ≤32; F3′ thinning; F0 at 16/32
 [EMP]     n=64 carrying: V_auto2={32}, V_fold={24}; W_auto≥192 (§3.5)
+[EMP]     F7-c: P_𝒫₂\\Q={337} at 16; ∅ at 32; n=64 witness∈Q
+[EMP]     P_auto2 ∈ {∅,{257},{7937,14657,15809},∅} at 16/32/64/128
 [DEF]     fold depth m from Φ_n|g tower (antipodal descent); detector fixed
 [EMP]     μ-form on Fold_33; |Q|∈{0,7,1,0} at 16/32/64/128
 [EMP]     #N∼Θ(n); window escape; win/b≤5; Wa fiber ≤2
-[OPEN]    F7 remainder (auto2 + coeff-2 𝒫); F0; F6; μ-int
+[OPEN]    F7 gaps (A) auto2 small-Mahler class; (B) 𝒫₂⊆Q∪E; F0; F6; μ-int
 ```
 
-**Next.** F7 remainder: auto2 package odds + coeff-2 `𝒫` (n=16’s 337 ∉
-`Fold_{3+3}`). Fold-half of `#P≪n` is closed.
+**Next.** Close F7 gaps (A)/(B) in §4.2.7, or pivot Conj:SA to orbit mass /
+`K≪n²` / `W_both` / Lemma I. Full `#P≪n` is **not** yet theorem.
 
 ---
 
@@ -963,4 +1028,5 @@ full F7: auto2 package odds + coeff-2 `𝒫`-templates (n=16’s 337).
 - `notes/c1_wboth_n32.md`
 - `notes/targetE_relative_norm_exact.md`
 - `experiments/c1_automatic_kinds.py`, `c1_sparse_window_census.py`,
-  `c1_fold_depth.py`, `c1_n64_carrying_census.py`, `norm_rung_check.py`
+  `c1_fold_depth.py`, `c1_f7_remainder.py`, `c1_n64_carrying_census.py`,
+  `norm_rung_check.py`
