@@ -389,6 +389,45 @@ for it, and `n=32`'s `0.327%` with its 7×/10–20× excess is the **first** rea
 
 ---
 
+## 2g. `1/q` fails in **opposite directions** at `n=16` and `n=32`
+
+Setup cross-checks: 23 window primes `≡ 1 mod 32` in `[1024, 4096]` with mean `1/q = 0.000465`
+— **exactly** `c1_fold_sieve.md` Emp A‴'s figure — and the resulting ratio reproduces its 7.0×.
+
+| `n` | window primes | mean `1/q` | window-`both` | naive prediction | observed | ratio |
+|---|---|---|---|---|---|---|
+| 16 | 15 | 0.001914 | 5 408 | **10.4** | **0** | 0× — naive **over**predicts |
+| 32 | 23 | 0.000465 | 117 504 | **54.7** | **384** | **7.02×** — naive **under**predicts |
+
+> **`1/q` is not a null that brackets the truth.** Two distinct effects sit on either side of it:
+> the **height ceiling** suppresses at `n=16` (one slot, §2f), and **clustering** enhances at
+> `n=32`. The model is wrong in both directions, for different reasons.
+
+### Consequence for the §2.1 target
+
+`c1_fold_sieve.md` §2.1 states the target as
+
+```text
+P( q | N(β) | odd_part(Nα)=q, kind=both )  ≪  1/q      hence ≪ 1/n².
+```
+
+- The `n=16` datum **looks like** strong support (`0 ≪ 1/q`) but is a finite-size artifact and
+  supports nothing (§2f).
+- The `n=32` datum is `7.02×` **above** `1/q`.
+
+So **the only informative data point contradicts the target as literally written.** The corpus
+already records the 7× and notes "unconditional `≪ 1/q` not yet established"; the sharpening here is
+that the apparent corroboration at `n=16` must be withdrawn, leaving the target with no supporting
+evidence and one contradicting measurement.
+
+This does **not** sink the fold sieve. `P(ready | win mono) ≈ 0.0044–0.0052` is stable across
+`n = 16, 32` and is what the compression argument actually uses. What it does is relocate the
+burden: the `both`-branch target needs restating with an explicit constant (§2d/§2e — the gas
+statistics), and it needs to be argued at `n ≥ 32`, since `n=16` is outside the regime where the
+question is even visible.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
