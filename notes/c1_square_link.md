@@ -1,0 +1,113 @@
+# Square-link identity: `|N(β)| = |N(α)|²` on fold-OK both
+
+*2026-07-25. Parent: `c1_wboth_n32.md`, `c1_fold_sieve.md` §2.1/§9.
+Sharpens the `q²|Nβ` pattern to an exact Norm identity.*
+
+---
+
+## 0. Verdict
+
+For `kind=both` with monoprime `odd_part(Nα)=q`, fold OK is essentially
+equivalent to the integer identity
+
+```text
+|N(β)| = |N(α)|²
+```
+
+where `β` is the doubled digit vector (second power-sum form). All four
+window-ready `both` types at `n=32` satisfy it exactly; a 5 000-sample among
+all monoprime-`both` gives agreement **99.96%** with `q|Nβ` (2 exceptions,
+both at `q=97` below the Conj window, with `q|Nβ` but not a pure square).
+
+Consequently the emp pattern `q²|Nβ` is the monoprime special case:
+`Nα=2^a q` ⇒ `Nβ=2^{2a} q²`.
+
+---
+
+## 1. Window packages (`n=32`) — exact squares
+
+| `q` | `|Nα|` | `|Nα|²` | `|Nβ|` | equal? |
+|---|---|---|---|---|
+| 1217 | 4868 = `2²·1217` | 23 697 424 | 23 697 424 | ✓ |
+| 1249 | 4996 = `2²·1249` | 24 960 016 | 24 960 016 | ✓ |
+| 1409 | 2818 = `2·1409` | 7 941 124 | 7 941 124 | ✓ |
+| 2113 | 16904 = `2³·2113` | 285 745 216 | 285 745 216 | ✓ |
+
+Sample digit vectors (one Aut-rep each): all 6-sparse `±1` on two triples;
+`g=double(f)` is 5- or 6-sparse. Not equal to the digit vector of `α²` in the
+`ζ`-basis — so `β ≠ α²` as cyclotomic integers, but their **absolute Norms**
+match `Norm(α)²`.
+
+---
+
+## 2. Near-iff with `q|Nβ` [EMP]
+
+Random Aut-reps at `n=32`, `kind=both`, monoprime odd (`n=5000`):
+
+| event | count |
+|---|---|
+| `|Nβ|=|Nα|²` | 91 |
+| `q\|Nβ` | 93 |
+| both | 91 |
+| square ¬ div | **0** |
+| div ¬ square | **2** (both `q=97`) |
+| neither | 4907 |
+
+**Agreement 99.96%.** The two exceptions have `q|Nβ` with extra odd factors
+in `Nβ` (not a pure square of `Nα`).
+
+**Lemma G (target [THM]).** For `kind=both` and `odd_part(Nα)=q` prime,
+
+```text
+q | N(β)   ⟺   |N(β)| = |N(α)|²
+```
+
+except possibly a thin set of small `q` (emp: only `q=97` seen). On the Conj
+window `q∈[n²,4n²]` the exception set is empty at `n=32` (384/384 squares).
+
+---
+
+## 3. Heuristic why Norms square
+
+Algebraic numbers: if `β = α · σ(α)` for some `σ ∈ Gal(ℚ(ζ_n)/ℚ)`, then
+`Norm(β)=Norm(α)²` identically. Doubling `e ↦ 2e` is **not** a Galois
+element of `ℚ(ζ_n)` (`2` not in `(ℤ/n)ˣ`), but is the restriction /
+evaluation map `α(ζ) ↦ α(ζ²) ∈ ℚ(ζ_{n/2})`. So the identity is not the
+naive `β=α²`, nor a raw Gal-product inside `ℚ(ζ_n)`; it is a special
+relation between `Norm_{ℚ(ζ_n)/ℚ}(α)` and `Norm_{ℚ(ζ_n)/ℚ}(α(ζ²))`
+on a thin locus of digit vectors.
+
+**Target:** characterize digit vectors with
+`Norm(α(ζ²)) = Norm(α)²` — that is exactly the fold-OK both locus.
+
+---
+
+## 4. Consequences for Conj:SA
+
+1. **Fold sieve rephrasing.** On `both` + monoprime,
+   `P(fold OK) = P(|Nβ|=|Nα|²)`. Emp ~0.33% at window scale (`n=32`).
+2. **Square-link explained.** `q²|Nβ` is forced by the Norm-square identity
+   once `Nα=2^a q` — no longer an independent mystery.
+3. **Proof path.** Bound the number of Aut-reps with `Norm(α(ζ²))=Norm(α)²`
+   and `odd_part(Nα)∈[n²,4n²]`. At `n=32` that set has size **384** from
+   **4** Aut-orbits — same rigidity as automatic Norms (few types).
+4. **`W(n)≪n` recalibration.** `W(32)/n=19` vs `W(16)/n=1.5`. Per-prime
+   orbit mass stays `O(n)` (`≤128` reps at one `q`, orb≤16). Conditional
+   Conj:SA should use
+   `max_p K(p) ≪ n²` or `max_p (#ready types at p)·|Orb| ≪ n²`,
+   not global `W(n)≪n` alone. Emp `Exc(1217)=4608 ≪ n³=32768`.
+
+---
+
+## 5. Status
+
+| claim | tag |
+|---|---|
+| `|Nβ|=|Nα|²` on all 4 window both types | [EMP] exact |
+| near-iff with `q|Nβ` (99.96% sample) | [EMP] |
+| Lemma G on Conj window | [OPEN] prove |
+| digit-vector locus of Norm-square | [OPEN] |
+| exceptions only below window | [EMP] n=32 |
+
+Script probes: inline in session; census data `c1_wboth_census.py` /
+`c1_wboth_n32.md`.

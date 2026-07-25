@@ -369,9 +369,10 @@ W(n) = W_auto(n) + W_both(n)
 Script: `experiments/c1_wboth_census.py`.
 
 At `n=32`, **`W_both(32)=384`** = 128+64+64+128 from four Aut-orbits (size 16)
-at `q ∈ {1217,1249,1409,2113}`. Each satisfies `q²|Nβ` with monoprime `Nα`.
+at `q ∈ {1217,1249,1409,2113}`. Each satisfies **`|Nβ| = |Nα|²`**
+(`notes/c1_square_link.md`), hence `q²|Nβ` with monoprime `Nα`.
 
-| `q` | `\|Nα\|` | `\|Nβ\|` | `#ready` | hot collision? |
+| `q` | `\|Nα\|` | `\|Nβ\| = \|Nα\|²` | `#ready` | hot collision? |
 |---|---|---|---|---|
 | 1217 | `2²·1217` | `2⁴·1217²` | 128 | yes |
 | 1249 | `2²·1249` | `2⁴·1249²` | 64 | no |
@@ -381,7 +382,10 @@ at `q ∈ {1217,1249,1409,2113}`. Each satisfies `q²|Nβ` with monoprime `Nα`.
 **Fold compression unchanged:** `P(ready|win mono) ≈ 0.52%` matches n=16;
 `W_both` adds carrying-ready mass but does not inflate the sieve factor.
 
-Full census details: `notes/c1_wboth_n32.md`.
+**Conditional chain note:** use per-prime orbit mass `≪ n²` (emp OK:
+`Exc≪n³` on all hot `p`), not global `W(n)≪n` (`W(32)/n=19`).
+
+Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`.
 
 ---
 
@@ -396,8 +400,9 @@ Full census details: `notes/c1_wboth_n32.md`.
 | automatic kinds: ≤12 Norms, `W_auto` from 2 types | [EMP] §8 |
 | **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
 | Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8 |
-| `W_both(32)=384`, 4 square-linked types | [EMP] §9, `c1_wboth_n32.md` |
-| `P(q|Nβ|both) ≈ 0.33%` (7× naive `1/q`) | [EMP] §2.1, §9 |
+| `W_both(32)=384`, 4 types with `|Nβ|=|Nα|²` | [EMP] §9, `c1_square_link.md` |
+| `P(q|Nβ|both) ≈ 0.33%` ≈ `P(|Nβ|=|Nα|²)` | [EMP] near-iff |
+| Lemma G (`q|Nβ` ⟺ Norm-square) | [OPEN] prove |
 | unconditional fold-sieve inequality | [OPEN] |
 
 See also `c1_chebotarev_exc.md` §§7–8; menu `c1_inspiration_menu.md` §1.

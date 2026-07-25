@@ -42,9 +42,9 @@ Four distinct `(q, |Nα|, |Nβ|)` packages; each is a single Aut-orbit of size 1
 | 1409 | `2·1409` | `2²·1409²` | 1409 | 64 | no |
 | 2113 | `2³·2113` | `2⁶·2113²` | 2113 | 128 | yes (char0 census) |
 
-**Structural pattern [EMP]:** whenever `q|Nβ`, we have `q² | Nβ` (never bare
-`q`). The `both` window-ready types are **square-linked**: `Nβ` carries `q²`
-while `Nα` is monoprime at `q`.
+**Structural pattern [EMP → identity]:** whenever `q|Nβ`, we have
+`|Nβ| = |Nα|²` exactly (hence `q²|Nβ` when `Nα=2^a q`). See
+`notes/c1_square_link.md` Lemma G.
 
 Sample at `q=1217`: char0 collision census finds `|Nα|=4868=2²·1217 kind=both`
 at hot prime 1217; full sweep confirms 128 Aut-reps (8× the 16-pair collision
@@ -108,9 +108,10 @@ in absolute terms, but `W/n` may grow slowly; orbit mass per ready type is ≤16
 
 ## 5. Blockers / next
 
-1. **Prove or refute `q²|Nβ`** when `q|Nβ` on window-both — emp 4/4 cases.
-2. **Per-q sparsity:** why only 4/23 window primes host any `q|Nβ` hit?
-3. **Bound target:** need `P(q|Nβ) ≪ 1/q` for fold-sieve step; emp gives
-   ~7× mean `1/q` globally, ~10–20× on active primes — not yet a proof.
+1. **Prove or refute `|Nβ|=|Nα|²` ⟺ `q|Nβ`** on window-both (Lemma G —
+   `notes/c1_square_link.md`); emp 384/384 on window, 99.96% globally.
+2. **Per-q sparsity:** why only 4/23 window primes host any Norm-square hit?
+3. **Bound target:** rephrase as `P(|Nβ|=|Nα|²) ≪ 1/n` on window-both;
+   naive `1/q` is the wrong comparison once the identity is algebraic.
 4. **n=64 census:** ~30× rep growth expected; feasible with optimized scan.
-5. **Classify the 4 square-linked both Norm types** — same mechanism as n=16?
+5. **Classify the 4 Norm-square both types** — digit-vector locus.
