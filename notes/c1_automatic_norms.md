@@ -182,6 +182,40 @@ Frobenius spray.
 
 Verify: `python3 experiments/c1_automatic_kinds.py --verify-n32-window`.
 
+### 3.3 Completeness criterion [EMP → structure]
+
+Script: `experiments/c1_sparse_window_census.py`.
+
+There are **23** primes `q ≡ 1 (mod 32)` in `[n²,4n²]`. Every one of them
+arises as `odd_part(N(f))` for some 5-sparse `f` (coeffs in `{±1,±2}`, ≤1
+coeff of size 2, support in `[0,16)`). So **Norm existence is not the sieve** —
+almost every carrying-compatible window prime is a sparse cyclotomic Norm.
+
+The `W_auto` selector is the **2-adic valuation**:
+
+```text
+{ q ≡ 1 mod 32 in window : ∃ sparse f with |N(f)| ∈ {2⁹·q, 2¹⁰·q} }
+  = {1217, 1249, 2273, 2593, 2689, 3137, 4001}
+  = exact W_auto(32) package set.
+```
+
+No extras, no misses. Equivalently: among sparse monoprime Norms in the
+window, the packages with `v₂(|N|) ∈ {9,10}` are precisely the automatic
+window-ready types.
+
+| filter | `#primes` | matches |
+|---|---:|---|
+| sparse odd in window, `q≡1 mod n` | 23 | all carrying-compatible |
+| + `v₂ ∈ {9,10}` | **7** | **= `W_auto`** |
+| + `v₂ ∈ {1,2,3}` | 22 | ⊇ `W_both` (need Ker(Norm)) |
+
+So Lemma F at `n=32` reduces to: **prove that Aut-rep `fold_char0` window
+packages are exactly the sparse Norms with `v₂∈{9,10}`** (emp: yes), and
+bound how many such `q` exist (`≪ n`).
+
+`W_both` still needs the equality/Ker(Norm) cut — valuation alone is too
+loose (22 candidates → 4 packages).
+
 ---
 
 ## 4. Lemma F status
@@ -197,19 +231,24 @@ W_auto(n) ≤ (# distinct |N| with odd ∈ [n²,4n²]) · max Aut-orbit  ≪ n
 | `#` window Norm packages | **2** | **7** | **[THM/EMP]** closed forms |
 | max Aut-orbit | 16 | 32 | **[EMP]** |
 | `W_auto` | 24 | 224 | **[EMP]** exact |
+| sparse `v₂`-filter = `W_auto` | — | **7=7** | **[EMP]** §3.3 |
 | `# distinct \|N\|` (all automatic) | 22 | — | n=16 closed; n=32 full list [OPEN] |
 | General `# packages ≪ n` | — | — | **[OPEN]** |
 
 **Net:** Lemma F is **closed at the window** for `n∈{16,32}`: `W_auto` is a
-finite list of explicit cyclotomic Norms times orbit size. The general
-`W_auto(n)≪n` still needs a uniform bound on how many such packages can sit in
-`[n²,4n²]`.
+finite list of explicit cyclotomic Norms times orbit size. At `n=32` the list
+is recovered by a **sparse + high-`v₂` Norm census** with no reference to
+Aut-reps. The general `W_auto(n)≪n` still needs a uniform bound on how many
+`q` admit `|N|=2^{n/2−O(1)}·q` for sparse `f`.
 
 **Remaining gaps for `W_auto ≪ n`:**
 
-1. Prove `#` window packages grows as `n^{o(1)}` (emp: 2 at 16, 7 at 32).
-2. Full automatic Norm list at `n=32` (not just window) — optional for Conj:SA.
-3. `W_both` branch: classified at n=16 (0) and n=32 (4) — see `c1_wboth_n32.md`.
+1. Prove `#` window packages / high-`v₂` sparse Norms grows as `n^{o(1)}`
+   (emp: 2 at 16, 7 at 32).
+2. Identify the correct `v₂`-window as a function of `n` (emp: `{5,8}` at
+   n=16; `{9,10}` at n=32).
+3. `W_both` branch: classified at n=16 (0) and n=32 (4) — Ker(Norm) cut
+   (`c1_wboth_n32.md`).
 
 ---
 
@@ -218,4 +257,4 @@ finite list of explicit cyclotomic Norms times orbit size. The general
 - `notes/c1_fold_sieve.md` §§8–9
 - `notes/c1_wboth_n32.md`
 - `notes/targetE_relative_norm_exact.md`
-- `experiments/c1_automatic_kinds.py`, `norm_rung_check.py`
+- `experiments/c1_automatic_kinds.py`, `c1_sparse_window_census.py`, `norm_rung_check.py`

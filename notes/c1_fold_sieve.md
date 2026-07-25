@@ -291,13 +291,14 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 
 ## 7. Blockers / next
 
-1. **Prove `W_auto(n) ≪ n`** — automatic kinds have O(1) distinct `|N|` (§8);
-   classify those Norms (cyclotomic of low-complexity / antipodal packages).
+1. **Prove `W_auto(n) ≪ n`** — at `n=32`, sparse Norms with `v₂∈{9,10}`
+   recover `W_auto` exactly (`c1_automatic_norms.md` §3.3); bound that count.
 2. **Prove `q|Nβ` sparsity** for window `both` — at `n=16` exact zero; at
    `n=32` only 4/23 window primes active, rate 0.33% (7× naive `1/q`).
 3. **Square-linked pattern** — all 4 window-ready `both` types have `q²|Nβ`;
    prove or classify.
-4. **n=64 census** — ~30× rep growth; script ready (`c1_wboth_census.py`).
+4. **n=64 census** — sparse `v₂`-filter first (`c1_sparse_window_census.py`);
+   full Aut-rep optional.
 5. **Orbit mass bound** — window-ready types have `|Orb| ≤ 16` (emp OK).
 6. **Formal link** `K_class` vs `K_orb` — constant `{9/8,9/4}` already bounded.
 
@@ -400,6 +401,7 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | automatic kinds: ≤12 Norms, `W_auto` from 2 types | [EMP] §8 |
 | **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
 | **n=32 `W_auto` closed forms (7/7)** | **[THM/EMP]** `c1_automatic_norms.md` §3 |
+| **n=32 sparse `v₂∈{9,10}` = `W_auto` exactly** | **[EMP]** `c1_automatic_norms.md` §3.3 |
 | Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8 |
 | `W_both(32)=384`, 4 types with `|Nβ|=|Nα|²` | [EMP] §9, `c1_square_link.md` |
 | **Thm H: `|Nβ|=M_{n/2}(α)²` always** | **[THM]** `c1_square_link.md` §6 |
