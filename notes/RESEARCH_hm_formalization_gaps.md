@@ -114,7 +114,11 @@ An **information crystal** is a pair `(L, I)` where:
 | Code crystal | `μ_n` / eval domain | RS, fold, melting |
 | Trace crystal | `⟨g⟩` | AIR translation invariance |
 | Ring crystal | `ℤ[ζ_n]/(p)`, Kyber-style | NTT incomplete / module-LWE adjacent |
+| Holographic QEC | Hyperbolic / FCC tilings | Perfect–HTN / CSS; erasure | 
 | Geometric sibling | cut-and-project / optical lattice | Diffraction / phason — **not** certify |
+| Grid-cell (brain) | Hex modules + phases | RNS-like position code — **[ANALOGY], not certify** |
+
+Full tagged catalog: `NARRATIVE_information_crystal_species.md`.
 
 ---
 

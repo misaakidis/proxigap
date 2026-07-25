@@ -38,9 +38,11 @@ AdS/CFT holography is established to BE a quantum error-correcting code (Almheir
 Harlow: bulk operators are redundantly encoded on the boundary; any sufficiently large
 boundary region reconstructs the bulk — erasure coding). So "boundary determines bulk" and
 "fragment determines scene" and "samples determine codeword" are one structural idea at
-three scales; our research is the classical-soundness corner of it (how many bulk
-reconstructions a corrupted boundary admits — the ghost question again). NO AdS claims
-made; the tag is: same structure, established on their side, theorems on ours.
+three scales. The citable bridge is the shared **RS/MDS** backbone (perfect tensors ← AME ←
+MDS); holography uses the erasure/unique-decoding half, Part I the list/`Λ_max` half past
+Johnson (`ads_cft_connection.md`; cite pack `RESEARCH_ads_cft_bridge_citepack.md`). Do **not**
+identify AdS wedges with ghost lists (erasure ≠ error). NO AdS claims as theorems; optical
+ghosts remain the image for *our* list decoding.
 
 ## 5. Machine tie-ins (already placed)
 Photorefractive holographic processors = the approximate associative-memory module; the
