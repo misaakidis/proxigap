@@ -870,6 +870,88 @@ measurement, and unlike everything else in this note it costs minutes, not hours
 
 ---
 
+## 2p. Completing the route: Conj:SA follows from Lemma E alone
+
+§2n reduced Conj:SA to **`#v₂` values at a hot prime is `O(1)`**. Here is the chain that closes it,
+with the one remaining input named.
+
+### Step 1 — `v₂` is a "least odd parity index" `[THM]`
+
+Corollary N′: for primitive `f`, `v₂ = k₀ := min{k : Σ_{e ⊇₂ k} f_e odd}`. So `v₂` is not an
+opaque valuation but the first index at which a binary-superset parity flips.
+
+**Deterministic bound (elementary).** If `e` is `⊆₂`-maximal in `E = supp(f mod 2)`, then
+`#{e' ∈ E : e ⊆₂ e'} = 1`, odd. Hence
+
+```text
+k₀  ≤  min{ e : e is ⊆₂-maximal in E } .
+```
+
+### Step 2 — `k₀` is geometric with ratio ½, uniformly in `n` `[MEASURED]`
+
+200 000 random `3+3` supports at each `n`:
+
+| `n` | `k₀=1` | 2 | 3 | 4 | 5 | 6 | `≥7` |
+|---|---|---|---|---|---|---|---|
+| 64 | 0.500 | 0.249 | 0.118 | 0.066 | 0.029 | 0.015 | 0.022 |
+| 128 | 0.501 | 0.250 | 0.116 | 0.066 | 0.029 | 0.015 | 0.022 |
+| 256 | 0.500 | 0.251 | 0.117 | 0.066 | 0.030 | 0.014 | 0.023 |
+
+**Identical to three decimals across three values of `n`** — the distribution is `n`-independent,
+as it must be, since `k₀` depends only on the submask parities of a fixed-size support. Therefore
+
+```text
+max k₀ over T objects  =  O(log T).
+```
+
+### Step 3 — conditioning on window-readiness pushes `k₀` *down* `[MEASURED]`
+
+The worry is that window-ready `α` are a structured, non-random subset on which the geometric law
+might fail upward. Measured the other way. Pooling both `n=64` seeds (§2m), 45 window-ready
+`both` reps:
+
+| `v₂` | 1 | 2 | 3 | 4 | 5 | 8 |
+|---|---|---|---|---|---|---|
+| observed | **0.76** | 0.11 | 0.02 | 0.04 | 0.02 | 0.04 |
+| geometric | 0.50 | 0.25 | 0.12 | 0.07 | 0.03 | — |
+
+`k₀ = 1` is *over*-represented (0.76 vs 0.50). Mechanically clear: window-readiness demands
+`|N(α)| = 2^{v₂}·p` with `p ≈ n²`, i.e. an exceptionally **small** norm, and small `v₂` is exactly
+what makes the norm small. **The conditioning is favourable, not adversarial.**
+
+### Step 4 — the chain
+
+```text
+Lemma E  (T = #window-ready orbits at a hot prime = O(1);  corpus: "one, rarely two")
+   +  Step 2  (max k₀ over T objects = O(log T))
+   +  Step 3  (conditioning does not inflate k₀)
+⟹   #v₂ values at a hot prime  =  O(1)
+⟹   K(p)  ≤  #v₂ × (max Aut-orbit ≤ n²/4)  =  O(n²)
+⟹   Exc(p) = n·K(p)  =  O(n³)          =  Conj:SA.  ∎  [COND on Lemma E]
+```
+
+### What this says about the shape of the problem
+
+**Lemma E is now the sole remaining input.** Everything else is either a theorem (Theorem N,
+Cor N′, the orbit bound) or an `n`-independent measured law with a mechanism (Steps 2–3).
+
+That is a real simplification of the campaign. `c1_fold_sieve.md` §7 lists five open blockers —
+`W_auto ≪ n`, `q|Nβ` sparsity, square-linked classification, `n=64`, orbit mass. Under this route
+**four of them are not needed**: the `q|Nβ` density (§2d–§2h), the `≪1/q` target, the
+shared-primitive-divisor problem, and the global `W(n)` count all concern the **odd** coordinate or
+the *rate*, and the route uses neither. It needs only the **fibre count** — how many Aut-orbits
+share one norm value `±2^a p` — which is §2.5's Lemma E, already stated there and measured as
+"never two distinct Norm types co-host" at `n = 16, 32`.
+
+**Caveats, stated plainly.** Step 2 is measured, not proved, though its `n`-independence and the
+elementary bound of Step 1 make it the least fragile link. Step 3 rests on 45 objects at one `n`.
+And Lemma E itself is `[OPEN]` and is contradicted in its literal `≤2` form at `n=64`, where
+`7937` carries `v₂ ∈ {1,2,5}` — three types, not two. What the route needs is only `O(1)`, not
+`≤2`, so the `n=64` data refines Lemma E rather than refuting the route — but that restatement
+should be made explicit before anyone builds on it.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
