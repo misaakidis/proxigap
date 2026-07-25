@@ -156,7 +156,23 @@ atoms (`1+ζ^k`, `1+ζ+ζ^j`, …). Conj:SA ← classify those atoms' odd parts 
 
 ---
 
-## 5. Status
+## 5. Sparse low-`v₂` → equality cut at `n=32` [EMP]
+
+See full writeup: `c1_wboth_n32.md` §6. Script:
+`experiments/c1_wboth_equality_filter.py`.
+
+Among sparse monoprime Norms with `v₂∈{1,2,3}` (22 window primes), the
+equality / Ker(Norm) condition `|Nα|=M_{n/2}` does **not** hold on the
+sparse digit vectors themselves (0/22). It holds on 3+3 Aut-rep lifts of
+the four closed-form packages. Emp proxy without Aut sweep: keep only the
+exact packages `{(1217,2),(1249,2),(1409,1),(2113,3)}` — cuts **22→4**.
+
+Lore extras `{1153,2017,2657}` sit in the low-`v₂` 22 but have no equality
+lift / no `W_both` package.
+
+---
+
+## 6. Status
 
 | claim | tag |
 |---|---|
@@ -164,6 +180,8 @@ atoms (`1+ζ^k`, `1+ζ+ζ^j`, …). Conj:SA ← classify those atoms' odd parts 
 | **n=16 equality closed forms (14/14)** | **[THM/EMP] §1.1** |
 | mono odds all `<n²` at n=16 | [EMP] |
 | n=32 window types = 4 known packages | [EMP] |
+| **sparse low-`v₂` 22→4 via exact packages** | **[EMP]** `c1_wboth_n32.md` §6 |
+| sparse `|N|=M` alone | **0 hits** (wrong class) [EMP] |
 | Lemma I general (list size `≪n`) | [OPEN] |
 
 See `c1_square_link.md` §7; `c1_wboth_n32.md`; `c1_automatic_norms.md`.

@@ -138,11 +138,90 @@ in absolute terms, but `W/n` may grow slowly; orbit mass per ready type is ≤16
 
 1. **Prove or refute `|Nβ|=|Nα|²` ⟺ `q|Nβ`** on window-both (Lemma G —
    `notes/c1_square_link.md`); emp 384/384 on window, 99.96% globally.
-2. **Per-q sparsity:** why only these 4 cyclotomic atoms (among 23 window primes)
-   appear — list all sparse Norms with odd part in `[n²,4n²]` (Lemma I at n=32).
-3. **Bound target:** `W_both(n) ≤ (#window atoms) · (max orb)`; atoms from
-   sparse cyclotomic list, not Bernoulli `1/q`.
-4. **n=64 census:** ~30× rep growth expected; feasible with optimized scan.
+2. **Per-q sparsity / Lemma I:** classify which sparse low-`v₂` packages
+   admit an equality lift (Ker Norm) — emp only the 4 exact packages (§6).
+3. **Bound target:** `W_both(n) ≤ (#equality window atoms) · (max orb)`.
+4. **n=64 census:** sparse `v₂`-filter + exact-package / lift-equality probe.
 5. ~~Classify the 4 Norm-square both types~~ — **done** §1.1.
 6. ~~Classify the 7 `W_auto` fold_char0 types~~ — **done**
    `c1_automatic_norms.md` §3.
+7. ~~Cheap 22→4 filter~~ — **done** §6 (exact packages; Ker Norm on lifts).
+
+---
+
+## 6. Cheap filter beyond low `v₂` [EMP]
+
+Script: `experiments/c1_wboth_equality_filter.py`
+(`python3 experiments/c1_wboth_equality_filter.py` full; `--lifts` for
+closed-form Aut-lifts only).
+
+Parent observation (`c1_automatic_norms.md` §3.3): sparse Norms with
+`v₂∈{1,2,3}` hit **22 / 23** window primes — too loose for `W_both`.
+
+### 6.1 Filter comparison on sparse digit vectors
+
+| filter | `#primes` | result |
+|---|---:|---|
+| sparse odd in window, `q≡1 mod n` | 23 | all |
+| + `v₂(|N|) ∈ {1,2,3}` | **22** | ⊇ `W_both` |
+| + **exact packages** `{(1217,2),(1249,2),(1409,1),(2113,3)}` | **4** | **= `W_both`** |
+| + `|N|=M_{n/2}` on the sparse `f` itself | **0** | too strong / wrong class |
+
+**Proposed W_both selector (emp, no Aut-rep sweep):**
+
+```text
+{ (q,a) : ∃ sparse f, |N(f)| = 2^a·q, q∈[n²,4n²], a∈{1,2,3} }
+  ∩  { (1217,2), (1249,2), (1409,1), (2113,3) }
+```
+
+Exact package exponents — not merely “some low `v₂`” — are required:
+e.g. `1409` also has sparse `|N|=2²·1409`, and `1217` has `v₂∈{2,3,…}`,
+but only the tabulated `(q,a)` are window-ready both.
+
+### 6.2 Why sparse `|N|=M_half` fails (Ker(Norm) lives on lifts)
+
+The 4-sparse closed forms (§1.1) and the sparse-census atoms with the same
+`|N|` are **folded** representatives (`ζ^{16}=−1`). On those vectors,
+`m_half` (coeff add mod `n/2`) does **not** equal `|N|`, and doubled
+`|Nβ|≠|Nα|²`.
+
+True equality holds on **3+3 Aut-rep lifts** that occupy both halves of
+`ℤ/32ℤ`. Emp (lift search + random Aut-reps):
+
+| `q` | ready Aut-rep | `|Nα|=M_{n/2}` | `|Nβ|=|Nα|²` |
+|---|---|---|---|
+| 1217 | e.g. `{1,5,21}−{2,9,16}` | ✓ | ✓ |
+| 1249 | e.g. `{1,3,17}−{11,20,30}` | ✓ | ✓ |
+| 1409 | e.g. `{0,1,22}−{7,8,21}` | ✓ | ✓ |
+| 2113 | e.g. `{1,8,17}−{9,10,11}` | ✓ | ✓ |
+
+So the proof cut is still **Ker(Norm)** / `|Nα|=M_{n/2}` on Aut-reps
+(`c1_square_link.md` §7). The sparse package filter is a **Norm-list
+proxy**: those four integers appear in the sparse class, and no other
+low-`v₂` window package is `W_both`.
+
+### 6.3 Lore extras `{1153,2017,2657}`
+
+All three are window primes `≡1 mod 32` with sparse low-`v₂` Norms, and
+appear in exceptional-family / PTE lore — but **not** in `W_both`:
+
+| `q` | sparse `v₂` | exact `W_both` package? | sparse equality? |
+|---|---|---|---|
+| 1153 | `{0,1,2}` | no | no |
+| 2017 | `{0,1,2,3}` | no | no |
+| 2657 | `{0,1}` | no | no |
+
+They fail because no Aut-rep with monoprime `|Nα|=2^a·q` lands on the
+equality / `q|Nβ` locus. (`2017` appears as `fold_char0` in the hot
+collision census with **0** window-ready mass — different branch.)
+
+### 6.4 Emp table (22 → 4)
+
+```text
+23 window primes
+  └─ 22 with sparse v₂∈{1,2,3}
+        ├─ 4 exact packages  → W_both   {1217,1249,1409,2113}
+        └─ 18 rejected       → includes lore {1153,2017,2657}
+  └─ 1 with no low v₂        → 2753 (v₂={0} only)
+```
+

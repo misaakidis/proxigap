@@ -296,6 +296,8 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
    16 and `{9,10}` at 32 recover `W_auto` exactly; bound `#P(n)≪n` (§4.2).
 2. **Prove `q|Nβ` sparsity** for window `both` — at `n=16` exact zero; at
    `n=32` only 4/23 window primes active, rate 0.33% (7× naive `1/q`).
+   Emp selector: sparse low-`v₂` 22→4 via exact packages / Ker Norm lifts
+   (`c1_wboth_n32.md` §6).
 3. **Square-linked pattern** — all 4 window-ready `both` types have `q²|Nβ`;
    prove or classify.
 4. **n=64 census** — sparse `v₂`-filter first (`c1_sparse_window_census.py`);
@@ -411,6 +413,7 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | equality common (5–16%); window cut rare | [EMP] §7 |
 | **n=16 equality closed forms (14/14)** | **[THM/EMP]** `c1_equality_norms.md` |
 | **n=32 window-both closed forms (4/4)** | **[THM/EMP]** `c1_wboth_n32.md` §1.1 |
+| **sparse low-`v₂` 22→4 exact packages** | **[EMP]** `c1_wboth_n32.md` §6 |
 | Lemma I (equality Norm list / window) | [OPEN] general bound |
 | unconditional fold-sieve inequality | [OPEN] |
 

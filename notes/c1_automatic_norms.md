@@ -214,7 +214,9 @@ packages are exactly the sparse Norms with `v₂∈{9,10}`** (emp: yes), and
 bound how many such `q` exist (`≪ n`).
 
 `W_both` still needs the equality/Ker(Norm) cut — valuation alone is too
-loose (22 candidates → 4 packages).
+loose (22 candidates → 4 packages). Emp sharpening (`c1_wboth_n32.md` §6):
+exact packages `{(1217,2),(1249,2),(1409,1),(2113,3)}` cut **22→4**; sparse
+`|N|=M_half` alone gives 0 (equality lives on Aut-rep lifts).
 
 ---
 
