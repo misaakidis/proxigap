@@ -36,15 +36,21 @@ K(p)   ≤ (#v₂ values at p) × (max Aut-orbit ≤ n²/4)      [THM, ideal fac
 ⟹ Conj:SA  ⟸  #v₂ values at a hot prime = O(1)
 ```
 
-and `#v₂ = O(1)` follows from three inputs:
+**`[REVISED per review + §4 correction]`** The obligation is **`T = O(1)` Aut-orbits per hot
+prime**, and `#v₂ ≤ T` follows immediately. The pieces are *not* three co-equal pillars:
 
-| | input | status |
-|---|---|---|
-| **1** | `v₂ = k₀`, an explicit combinatorial statistic | **`[THM]`** |
-| **2** | the law of `k₀`: exact rationals, `n`-independent | **`[THM]`** exactly computable |
-| **3** | `T = O(1)` window-ready orbits per hot prime | **`[OPEN]` — Lemma E (E5′)** |
+| | ingredient | role | status |
+|---|---|---|---|
+| **A** | **`T = O(1)`** orbits per hot prime | **the obligation** | **`[OPEN]`** |
+| B | orbit size `≤ n²/4`, "one (rarely two) types" | packages `T` into `K` | **`[EMP]`** `c1_chebotarev_exc.md` §6 — *not* a theorem |
+| C | `v₂ = k₀` and its exact law | **supporting**: gives `#v₂ ≤ O(log T)` independently of A | `[THM]` |
 
-**One open input.** Everything else is closed.
+C is an *alternate* route to the same bound, not a third input: given A, `#v₂ ≤ T` needs no
+`k₀` theory at all. And B is measurement — if several large orbits co-host one `v₂`, the
+inequality needs fibre control regardless, which is A again.
+
+**One open obligation (A), one empirical package (B).** Route-relative: this is the Exc-orbit
+route; the `W_auto`/F7/`W_both` program is optional here, **not** refuted.
 
 ---
 
