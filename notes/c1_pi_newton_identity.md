@@ -211,6 +211,64 @@ this measurement.
 
 ---
 
+## 2d. `β = f(ζ²)`: the `both` branch is a shared-primitive-divisor problem
+
+Instead of the (near-tautological) fence test, the productive move is to identify `β` exactly.
+
+> **Observation B `[THM]`.** `g_{e'} = Σ_{2e ≡ e'} f_e` gives `g(ζ) = Σ_e f_e ζ^{2e} = f(ζ²)`. Since
+> `ζ²` is a **primitive `(n/2)`-th root of unity**, `β = f(ζ²)` lies in the subfield `ℚ(ζ_{n/2})`,
+> and the norm tower (degree 2) gives
+> ```text
+> N_n(β)  =  N_{n/2}(f)²  ,        N_d(f) := Res(Φ_{2^d}, f) .
+> ```
+
+That is **Thm H** (`|Nβ| = M_{n/2}(α)²`, `c1_square_link.md` §6) in one line, and it identifies the
+previously-abstract `M_{n/2}(α)` explicitly as `Res(Φ_{n/2}, f)` — the *same* digit vector evaluated
+one level down the tower.
+
+`[MEASURED]` `|N_n(g)| = N_{n/2}(f)²` on **1856 / 1856** (`n = 16`: 56, `n = 32`: 900, `n = 64`: 900),
+0 failures. And `q | N_n(g) ⟺ q | N_{n/2}(f)` on **418 / 418** — immediate from the square, since `q`
+is prime.
+
+### What the `both` condition then says
+
+Write `x^n − 1 = ∏_{d ≤ v} Φ_{2^d}(x)`, so the full circulant determinant factors as
+`∏_{j<n} f(ω^j) = ∏_d N_d(f)`. The `both`-branch fold-OK condition becomes:
+
+> `q = odd(N_v(f))` **and** `q | N_{v−1}(f)`
+>
+> — i.e. **one prime divides two consecutive cyclotomic factors of the same digit vector.**
+>
+> Equivalently mod `q`: `f` vanishes at **both `ω` and `ω²`**, where `ω` has order `n`. Two
+> prescribed, multiplicatively related roots of one sparse polynomial.
+
+This is precisely the object the corpus already isolated as its single analytic axiom:
+
+- `submission_stark_prime_admissibility.md` §806 — *"ideal privacy — distinct odd ideals rarely
+  share good primes `> X` — the Zsygmondy-mirror statement"*, carrying "all the remaining risk";
+- `lit_verify_resonance_privacy.md:151` — the BHV / Carmichael / Ward / Schinzel / Stewart
+  primitive-divisor literature *"controls primes dividing **one** sequence, not **shared** large
+  primes of **two** sparse cyclotomic-norm sequences."*
+
+**The sharpening.** Observation B says the two sequences are not arbitrary: they are
+`Res(Φ_{2^v}, f)` and `Res(Φ_{2^{v−1}}, f)` — consecutive cyclotomic factors of **one** `f`. That is
+a much more rigid configuration than "two sparse cyclotomic-norm sequences", and it is the correct
+minimal statement to take to the primitive-divisor literature.
+
+**It also predicts the measured excess** `[DERIV, heuristic — not proved]`. If the two levels were
+independent, `P(q | N_{v−1})` would be `≈ 1/q`. They are not independent — both are built from the
+same `f` — so an excess over `1/q` is expected. The fold sieve measures **7× the mean `1/q`
+globally and 10–20× on the four active primes** (`c1_fold_sieve.md` Emp A‴), consistent in sign and
+rough size with a correlated-levels heuristic. This does **not** prove the `≪ 1/q` target; if
+anything it suggests the target should be stated as `≪ C/q` with an explicit correlation constant.
+
+**Not claimed:** that the existing two-condition Stepanov machinery
+(`two_condition_stepanov.md`) applies. That note's two conditions are *conic membership in `μ_s`* —
+a different problem. Whether "roots at `ω` and `ω²`" is reachable by those methods is **unexamined**
+`[OPEN]`.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
@@ -279,10 +337,20 @@ untouched.
 - [x] **Does the polygon compose with folding?** **Yes — §2c.** `β` *is* the doubled vector, so
       Lemma D gives `v₂(Nβ) = 2 v₂(Nα)` unconditionally, which is the 2-part of the square-link
       identity. Only `odd(Nβ) = q²` remains.
-- [ ] **Is `q | Nβ` polygon-visible?** Attempted, **INCONCLUSIVE** (§2c): 0 positive cases in a
-      `w=3`/`3+3` sample, so no witness could be built. **Re-run on the `w=4`, `m=8` window census
-      stratum**, where the corpus measures `384/117504`. This is the one test that would either open
-      the `both` branch or close the fence with evidence rather than an a-priori argument.
+- [~] **Is `q | Nβ` polygon-visible?** Superseded rather than run. §2c's attempt was inconclusive
+      (wrong stratum), and on reflection the test is near-tautological — the polygon is a 2-adic
+      object and `q|Nβ` an odd-part divisibility, so a same-profile/different-outcome witness proves
+      only that. **§2d does the useful version instead**: it identifies what `q|Nβ` *is*.
+- [ ] **Take Observation B's minimal statement to the primitive-divisor literature.** The target is
+      not "two sparse cyclotomic-norm sequences" but the rigid pair `Res(Φ_{2^v}, f)`,
+      `Res(Φ_{2^{v−1}}, f)` for one `f`. Ask whether BHV-type methods bound shared divisors of
+      consecutive cyclotomic factors of a fixed sparse polynomial.
+- [ ] **Is "roots at `ω` and `ω²`" reachable by Stepanov?** Unexamined. The corpus's
+      `two_condition_stepanov.md` is a different two-condition problem (conic membership in `μ_s`);
+      do not assume transfer.
+- [ ] **Restate the `q|Nβ` target as `≪ C/q`.** The levels are correlated through `f`, so `≪ 1/q`
+      may be the wrong normalisation — which would explain the measured 7×/10–20× excess without
+      any of it being anomalous.
 
 ---
 
@@ -302,6 +370,11 @@ untouched.
 | `R_m` = low-weight codeword count (general) | [OPEN] §6 |
 | Square-link 2-part `v₂(Nβ) = 2v₂(Nα)` | **[THM]** §2c = Lemma D; 3966/3966 + all four published packages |
 | Square-link odd part `odd(Nβ) = q²` | [OPEN] — carries the whole content |
-| `q \| Nβ` polygon-visible? | **[INCONCLUSIVE]** §2c — 0 positives in the wrong stratum; needs `w=4`, `m=8` |
+| `q \| Nβ` polygon-visible? | **[INCONCLUSIVE, superseded]** §2c — wrong stratum, and the test is near-tautological; §2d replaces it |
+| **Observation B**: `β = f(ζ²)`, `N_n(β) = N_{n/2}(f)²` | **[THM]** §2d, one line — gives Thm H and identifies `M_{n/2}(α) = Res(Φ_{n/2}, f)`; 1856/1856 |
+| `both` fold OK = one prime in two consecutive cyclotomic factors of one `f` | **[THM]** §2d — equivalently `f(ω) = f(ω²) = 0 mod q` |
+| that this is the corpus's "ideal privacy" axiom, sharpened | **[DERIV]** §2d |
+| measured 7×/10–20× excess over `1/q` explained by level correlation | **[DERIV, heuristic]** §2d — suggests the target is `≪ C/q`, not `≪ 1/q` |
+| Stepanov reach on "roots at `ω` and `ω²`" | **[OPEN, unexamined]** — `two_condition_stepanov.md` is a different problem |
 | `#P(n) ≪ n` (F7) | **[NOT REACHABLE]** by `𝔽₂` means — odd coordinate |
 | anything about the odd part / window / `both` | **[NOT ADDRESSED]** §4 |
