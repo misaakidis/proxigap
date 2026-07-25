@@ -473,6 +473,45 @@ effects in opposite directions.
 
 ---
 
+## 2i. The positives are exactly one gas shape: `(n/2, n)` `[MEASURED]`
+
+`n=32`, 25 000 Aut-reps scanned → 1 490 window-`both`, of which **6** satisfy `q | Nβ`
+(rate **0.40%**, consistent with the corpus's `384/117504 = 0.327%`). Condensate degrees
+`d ∈ {1: 888, 2: 470, 4: 126, 8: 6}`. Gas order-multisets:
+
+| gas order-multiset | gas size | count | fold OK |
+|---|---|---|---|
+| `(32)` | 1 | 1 409 | 0 |
+| `(4, 4, 32)` | 3 | 71 | 0 |
+| `(8, 8, 8, 8, 32)` | 5 | 4 | 0 |
+| **`(16, 32)`** | **2** | **6** | **6** ✓ |
+
+> **Every positive has gas order-multiset exactly `(n/2, n)`, and every rep with that shape is a
+> positive — 6/6 and 1484/1484 on the negative side, 0 mismatches.**
+
+Two structural readings:
+
+1. **The non-fold-OK multi-gas shapes carry *complete* order classes** — `(4,4,32)` is both
+   elements of order 4 (`φ(4)=2`) plus one primitive; `(8,8,8,8,32)` is all four of order 8
+   (`φ(8)=4`) plus one primitive. The fold-OK shape `(16, 32)` carries a **single** element of
+   order 16, not the `φ(16)=8` of them. So the positives are not "one more order class joined the
+   condensate" — they are a genuinely isolated pair.
+2. **In this sample gas size 2 ⟺ fold OK** (6/6 both directions). That is a cleaner predicate than
+   the order condition, but it rests on 6 cases — suggestive, not established. The order-based
+   statement (`n/2` present) is the one verified at scale: 5408/5408 at `n=16` and 1490/1490 here.
+
+**What this gives the target.** The `q | Nβ` question is now completely concrete:
+
+> How often does a sparse `f` have gas exactly `{one root of order n/2, one root of order n}` —
+> a single isolated root at the half-primitive order, alongside the primitive one that made `q` hot?
+
+That is a **two-isolated-roots** count, not a divisibility density. It is the quantity §2e argued
+for and §2h measured a ~45× excess in, and it is the form in which the `both` branch should be
+posed — as a gas-configuration count over `μ_n`, where the corpus's own condensate/gas machinery
+applies, rather than as `P(q | \text{integer}) ≈ 1/q`.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
