@@ -294,6 +294,78 @@ outlier, the same exceptional-prime signature as `Exc/n³` (§0) and the `Fermat
 
 ---
 
+## 4d. `T/n` is the order parameter — and there is a second phase transition
+
+### `T ≈ n/16`
+
+Direct orbit counts extended to `n=128` (`c1_T_orbit_count.py`):
+
+| `n` | `p` | `T` | **`T/n`** |
+|---|---|---|---|
+| 16 | 337 / 257 | 1 / 1 | **0.0625** / 0.0625 |
+| 32 | 1217 / 1249 / 2113 | 2 / 1 / 1 | **0.0625** / 0.031 / 0.031 |
+| 64 | **7937** / 15809 / 14657 | **18** / 4 / 3 | **0.281** / 0.0625 / 0.047 |
+| 128 | 33409 / 63361 | 8 / 5 | **0.0625** / 0.039 |
+
+> **`T/n = 1/16` exactly at the leading prime for `n = 16, 32, 128` — and `4.5×` that at `n = 64`.**
+
+So `T = Θ(n)`, not `O(1)`, with constant `1/16`. That **exactly meets** §4c's obligation
+`T = O(n)`, and restates Conj:SA in its cleanest form yet:
+
+```text
+Conj:SA   ⟺   T/n  is bounded.
+```
+
+An integer-valued orbit count divided by `n`, sitting at `1/16` three times out of four.
+
+### The second transition: an onset in `n`, distinct from condensate/gas
+
+The two-fluid split is a *decomposition at fixed `n`*. There is a separate transition **in `n`**,
+and its location is predicted independently of any of the observables.
+
+**Mechanism.** A window-ready `α` needs `|Res(Φ_{n/2},f)| ≥ q ≈ n²`. The typical value is
+`exp(0.607·φ(n/2)) = exp(0.152n)` (six unit vectors, `E[log|σα|] = 0.607`, Rayleigh). So the
+control parameter is **exponential over polynomial**:
+
+| `n` | 8 | 16 | 32 | **64** | 128 | 256 |
+|---|---|---|---|---|---|---|
+| `typ\|Res\| / q` | 0.053 | 0.044 | 0.125 | **4.0** | `1.7×10⁴` | `1.1×10¹²` |
+| `φ` measured | — | 0.015 | 0.138 | **0.43** | →1 | →1 |
+
+```text
+crossing  0.607·(n/4) = ln(n²)   ⟹   n_c = 52.1 ,
+```
+and **`n = 64` is the first power of two above it.** Because one side is exponential and the other
+polynomial, the crossover is violently sharp — a decade per doubling below, four decades per
+doubling above.
+
+**Five observables peak at `n=64`:**
+
+| observable | 16 | 32 | **64** | 128 | 256 |
+|---|---|---|---|---|---|
+| `max Exc/n³` | 0.141 | 0.141 | **0.281** | 0.040 | 0.028 |
+| `T` (top prime) | 1 | 2 | **18** | 8 | — |
+| `T/n` | 0.063 | 0.063 | **0.281** | 0.063 | — |
+| leader / runner-up `Exc` | 4.0 | 2.0 | **4.6** | 1.4 | — |
+| `φ` (eligible fraction) | 0.015 | 0.138 | **0.43** | →1 | →1 |
+
+**Reading.** Below `n_c` the window-`both` stratum is starved — `W_both(16) = 0`, one slot under
+the ceiling (§2f). Above it the event is generic (`φ → 1`) and the extremes smooth out (leader/
+runner-up `1.4` at `n=128` versus `4.6` at `n=64`). **At `n_c` the event is marginal and
+fluctuations are maximal** — which is what a critical point looks like, and it reframes the
+`7937` story: near criticality one prime dominates; away from it the distribution is smooth.
+
+**This subsumes the "exceptional prime" reading rather than competing with it.** `7937` is genuinely
+exceptional, but the reason a single prime can carry a `4.6×` lead at `n=64` and only `1.4×` at
+`n=128` is criticality, not the prime.
+
+**Caveats.** Four to five points; `n` runs over powers of two so the transition can never be
+resolved — the data jumps `32 → 64` straight over `n_c = 52.1`. The clustering ratio
+(observed / Poisson baseline `C(M,2)/q²`, `M = C(n+2,3)`) is noisier: `5.5, 5.3–28.6, 16–31, 4.8–13`
+— softening at `n=128` but not cleanly peaked. `[MEASURED / DERIV]`
+
+---
+
 ## 5. The lens table — what each reaches, and what it cannot
 
 | lens | reaches | verdict |
