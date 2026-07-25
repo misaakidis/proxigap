@@ -682,6 +682,64 @@ is the clustering-side conclusion arrived at through the right quantity.
 
 ---
 
+## 2m. Saturation test: the **prime** coordinate is `O(1)`; the `v₂` coordinate is not
+
+Two independent seeds at `n=64`, 1500 window-`both` each:
+
+| | seed 11 | seed 99 | union |
+|---|---|---|---|
+| window primes | `{7937, 14657, 15809}` | `{7937, 14657, 15809}` | **3 — identical** |
+| fold-OK Norm types | 5 | 6 | **7** |
+
+So the **prime set saturates exactly** and the **type count does not**. The resolution: every
+fold-OK Norm type is `2^a·q` with `q` one of the three saturated primes.
+
+| `\|Nα\|` | `= 2^a · q` | | `\|Nα\|` | `= 2^a · q` |
+|---|---|---|---|---|
+| 15 874 | `2¹ · 7937` | | 252 944 | `2⁴ · 15809` |
+| 29 314 | `2¹ · 14657` | | 253 984 | `2⁵ · 7937` |
+| 31 748 | `2² · 7937` | | 4 047 104 | `2⁸ · 15809` |
+| 126 472 | `2³ · 15809` | | | |
+
+`v₂` values by prime: `7937 → {1,2,5}`, `14657 → {1}`, `15809 → {3,4,8}`.
+
+> **The non-saturation lives entirely in the `v₂` coordinate — and that is exactly the coordinate
+> Theorem N computes.**
+
+### The two halves of this note meet here
+
+A Norm type is a pair `(v₂, odd)`, and the session has separated them completely:
+
+| coordinate | governed by | status |
+|---|---|---|
+| `v₂` | **Theorem N** (§0) — `𝔽₂` submask arithmetic, unconditional | computable; ranges over `base(m) + R_m`, size `O(log n)` (`\|R_2(n)\| = v₂(n)−3`) |
+| odd | **Observation B** (§2d) — shared primitive divisor of `Res(Φ_{2^v},f)`, `Res(Φ_{2^{v−1}},f)` | **saturates at 3 primes at `n=64`**, both seeds |
+
+### Refinement of §2l's bound `[CORRECTION to my own correction]`
+
+§2l concluded `W_both ≤ (#types) × (max orbit) = O(1) × O(n) = O(n)`. The type count is **not**
+`O(1)` — it factors as `(#primes) × (#v₂ values)`, so
+
+```text
+W_both  ≤  (#primes) × (#v₂ values) × (max orbit)  =  O(1) × O(log n) × O(n)  =  O(n log n).
+```
+
+Slightly weaker than `O(n)`, and now with a mechanism for each factor. Both remain consistent with
+the data: `W/n = 19, ≥16` at `n = 32, 64`, and `W/(n log₂ n) = 3.8, ≥2.7` — three points cannot
+separate `Θ(n)` from `Θ(n log n)`.
+
+**What is genuinely established:** the *arithmetic* obstruction — the odd coordinate, the hard one,
+the one no `𝔽₂` argument reaches — is the one that **saturates at `O(1)` primes**. The coordinate
+that grows is the one already under exact control. That is the most favourable division of labour
+the `both` branch could have, and it is the first structural evidence this thread has produced
+*for* the sieve rather than against it.
+
+**Caveat:** "saturates" means two seeds × 1500 reps agreed at `n=64`; the `n=32` precedent (a
+2000-rep sample recovering the full census's exact four types) is the reason to credit it, but it
+is sampling evidence, not a bound. `[MEASURED]`
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
