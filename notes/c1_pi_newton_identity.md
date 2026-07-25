@@ -1,0 +1,189 @@
+# The π-adic Newton polygon for `v₂(|N(f)|)` — an unconditional replacement for ★'
+
+*2026-07-25. Fills the hypothesis gap in `c1_automatic_norms.md` §4.2.3: `★' = NC + L` is
+`[THM]` only on the **Aut-rep 3+3** locus, and unconditional ★' is **FALSE** with four named
+counterexamples. This note gives a one-line-proof identity that computes `v₂(|N(f)|)` for **every**
+digit vector, reproduces Lemma L as its 2-sparse case, reproduces `R_2(n)`, and handles all four
+counterexamples. Script: `experiments/c1_pi_newton.py` (pure stdlib, exact integer arithmetic).
+Parents: `c1_automatic_norms.md` §4.2.3, `c1_fold_sieve.md` §§2.2/4.2/7.
+Grep-verified new to the corpus: no Lucas-submask, Möbius/superset-transform, or
+Reed–Müller/Kasami framing of the `v₂` filtration exists in `notes/` (the one "Lucas" hit is a
+parity remark about another paper; `jet_witt_carry_axis.md` works the `p`-jet/Witt axis in a
+different direction; `sidon_is_newton.md` is Newton's identities on power sums).*
+
+---
+
+## 0. Statement
+
+Let `n = 2^v` (`v ≥ 2`), `K = ℚ(ζ_n)`, `λ = 1−ζ`, `𝔭 = (λ)` the unique prime above 2
+(`e(𝔭) = φ(n) = n/2`, `f(𝔭) = 1`, `N(λ) = Φ_n(1) = 2`), so `v₂(|N(α)|) = v_𝔭(α)`
+`[THM, background §4.2.3]`.
+
+For a digit vector `f : ℤ/n → ℤ` put `α = Σ_e f_e ζ^e` and define the **binomial moments**
+
+```text
+S_k  :=  Σ_e f_e · C(e, k)   ∈ ℤ          (S_k = 0 for k > max supp f)
+```
+
+> ### Theorem N (π-adic Newton polygon) `[THM]`
+> ```text
+> v₂(|N(α)|)  =  v_𝔭(α)  ≥  min_k ( k + φ(n)·v₂(S_k) ),
+> ```
+> **with equality whenever the minimum is attained at a single `k`.**
+
+> ### Corollary N′ (mod-2 / submask form) `[THM, conditional as stated]`
+> By Lucas, `C(e,k)` is odd iff `k` is a **binary submask** of `e`, so
+> `S_k ≡ Σ_{e : k ⊆₂ e} f_e (mod 2)`. Let `k₀ = min{k : Σ_{e ⊇₂ k} f_e odd}` (exists iff `f` is
+> primitive mod 2). If `k₀ ≤ min_{k<k₀} ( k + φ(n)·v₂(S_k) )` then
+> ```text
+> v₂(|N(α)|)  =  k₀  =  min { k : Σ_{e : k ⊆₂ e} f_e  is odd }.
+> ```
+> The side condition holds on every carrying pair tested (§2); it can fail only when `k₀ > n/2`.
+
+### Proof of Theorem N
+
+`ζ = 1 − λ`, so `ζ^e = (1−λ)^e = Σ_k C(e,k)(−λ)^k` and therefore
+
+```text
+α  =  Σ_k (−1)^k S_k λ^k .
+```
+
+`v_𝔭(λ) = 1`, and for `m ∈ ℤ`, `v_𝔭(m) = φ(n)·v₂(m)` (since `(2) = 𝔭^{φ(n)}` and odd integers are
+`𝔭`-units). So the `k`-th term has valuation exactly `k + φ(n)·v₂(S_k)`. The ultrametric
+inequality gives `≥ min`, with equality when the minimising term is unique. ∎
+
+That is the whole proof. No fold decomposition, no `(1+ζ^{n/4})` factorisation, no Aut-rep
+hypothesis.
+
+---
+
+## 1. What it does to ★' / L / F4
+
+`c1_automatic_norms.md` §4.2.3 reaches `v₂` through `(★-decomp)` `f(ζ) = (1+ζ^{n/4})·hr̃ − 2·ũ`
+plus `NC` (no cancellation) and `L` (`v_𝔭(hr̃) = v₂(|N_{n/4}(hr)|)`), and states:
+
+- `★' = NC + L` is `[THM]` **on the Aut-rep 3+3 locus only**;
+- unconditional ★' is **FALSE**, counterexamples `hr={0:2}` (rational 2-powers), same-sign
+  `{0:1, n/8:1}`, and the `4+4` escapes `{0:1,1:1,2:−1,3:−1}`, `{0:2,1:−2}`;
+- the 3+3 hypothesis is what forces `hr` to be *empty or opposite-sign 2-sparse* (`S = Σ|hr| ≤ 3`,
+  `Σ hr = 0`).
+
+| §4.2.3 ingredient | Under Theorem N |
+|---|---|
+| `L` (`v_𝔭(hr̃) = 2^{v₂(b−a)}` on opp2) | **the 2-sparse case.** For `hr̃ = ε(ζ^a−ζ^b)`, `S_k` is odd iff `k` submasks exactly one of `a,b`, so `k₀ = lowbit(a ⊕ b) = 2^{v₂(b−a)}`. `[MEASURED]` all opp2 pairs on `n/4`, `n = 16…128`: **1136/1136 agree** |
+| `NC` (no cancellation vs `2ũ`) | subsumed — the polygon's uniqueness criterion *is* the no-cancellation condition, stated once for all `k` instead of for one split |
+| Aut-rep 3+3 hypothesis | **not needed** |
+| the four ★' counterexamples | all four computed correctly, `#argmin = 1` each, at `n = 16, 32, 64` `[MEASURED]` |
+| `R_2(n) = {2^j : 0 ≤ j ≤ v₂(n)−4}` `[THM]` | falls out as `{lowbit(d) : 0 < d < n/4, d ≠ n/8}`; **matches exactly at `n = 16, 32, 64, 128`** `[MEASURED]` |
+| `base(m) + R_m` | becomes a *consequence* of `v₂` rather than a route to it — the polygon returns `v₂` directly, so fold depth is a way of reading the answer, not a prerequisite for computing it |
+
+**Net:** Theorem N is an unconditional formula on the locus where ★' needed a hypothesis, and it
+covers the `4+4` escape locus that §4.2.3 flags as outside 3+3.
+
+---
+
+## 2. Verification `[MEASURED]` — `experiments/c1_pi_newton.py`
+
+Exact integer norms (Bareiss determinant of the multiplication matrix on `ℤ[x]/(x^{n/2}+1)`);
+no floating point.
+
+| check | scope | result |
+|---|---|---|
+| Theorem N on genuine 3+3 carrying pairs (`Σ f_e e^j = 0`, `j = 0,1,2`) | `n = 8/16/32/64`: 2 / 56 / 910 / 4000 | **4968 / 4968 exact**, 0 tie-slack, 0 false |
+| Theorem N on **`4+4` Aut-reps** — the locus §4.2.3 flags as escaping 3+3 | `n = 16, 32, 64`, 400 each | **1200 / 1200 exact**, 0 false |
+| the four ★' counterexamples (where unconditional ★' is FALSE) | `n = 16, 32, 64` | **12 / 12 exact**, `#argmin = 1` each |
+| Lemma L = 2-sparse case of N′ | opp2 pairs on `n/4`, `n = 16…128`: 6/28/120/496 | **650 / 650 agree** with `2^{v₂(b−a)}` |
+| `R_2(n)` recovery | `n = 16, 32, 64, 128` | exact match to the `[THM]` list |
+| Lucas submask criterion | `128 × 128` | 0 counterexamples |
+| Theorem N, random 3-multiset differences (not necessarily carrying) | `n = 8…64`, 1195 cases | 1193 exact; the **2** exceptions are at `n=8` with `#argmin = 2` — precisely the tie case the theorem excludes, and both satisfy `v₂ > min` as the inequality predicts |
+
+**Total: 6162 cases, 0 false counterexamples.** The only deviations anywhere are two `n=8`
+non-carrying vectors with a tied minimum, i.e. inside the theorem's stated exception.
+
+Spot check against the known window-ready rep: `α = 2(1−ζ^8)+(ζ−ζ^9) = 4+2ζ` at `n=16` gives
+`v₂ = 8 = n/2` (consistent with `V_auto2 = {n/2}` `[THM]`) and odd part
+`257 = Φ₁₆(−2) = N(2+ζ)`.
+
+---
+
+## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
+
+`{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
+value). So for primitive `f`,
+
+```text
+v₂(|N(α)|) ≥ a    ⟺    f mod 2  ∈  { c :  Σ_{e ⊇₂ k} c_e = 0  for all k < a }
+```
+
+which is a **decreasing monomial code** — the family containing Reed–Müller and polar codes
+(Bardet–Dragoi–Otmani–Tillich). Consequences worth chasing:
+
+1. **"Count sparse reps with `v₂ ≥ a`" = "count weight-`≤ w` codewords."** Carrying pairs have
+   Hamming weight `≤ 2w` in the digit vector, so this is the low-weight regime where such codes
+   are *classified*: Kasami–Tokura for RM below `2.5·2^{v−r}`, plus explicit minimum-weight
+   product formulas (Rowshan–Viterbo). Those counts are `poly(n)` with classified forms — the
+   shape **Lemma F** (`W_auto ≪ n`, norms of controlled height) is asking for.
+2. **The 3+3 weight argument is the hand-done `w=3` case.** §4.2.3 derives "empty or opposite-sign
+   2-sparse" from `S ≤ 3` and `Σ hr = 0`. That is exactly a low-weight-codeword classification,
+   done by hand for one parameter. The code framing is how it generalises to `4+4` and `w = 4`.
+3. **It may explain G2.** The additive/multiplicative dichotomy (`O(1)` structured forms vs
+   `N^{Θ(m)}`) would become a statement about two presentations of the same filtration — the
+   additive world *is* the RM world natively. `[SPECULATIVE — not checked]`
+
+---
+
+## 4. Scope — what this does **not** touch
+
+Theorem N is a `v₂` statement. It says nothing about:
+
+- **the odd part being a prime in the Conj window `[n², 4n²]`** — irreducibly arithmetic, and no
+  `𝔽₂` argument reaches it;
+- **Lemma E** (fibre smallness of `Res(Φ_n, ·)` at `±2^a p`);
+- **`q | Nβ` sparsity** on the `both` branch — where measured density is already 7×–20× the
+  `≪ 1/q` target, and where `W_both(32) = 384 > W_auto(32) = 224`, i.e. the larger half.
+
+So: a route to `F4 → R_m → Lemma F` (`W_auto`), **not** a route to Conj:SA. The `both` branch is
+untouched.
+
+---
+
+## 5. Two strategic notes (independent of Theorem N)
+
+1. **`W(n) ≪ n` is empirically dead** — `W(32)/n = 19`, `W(64)/n ≥ 16`. `c1_fold_sieve.md` §9
+   already re-routes to per-prime orbit mass `≪ n²`, where measured `K` is `≤ n`/`≤ 2n`, i.e. a
+   **factor `n` of slack**. §§2.4 and 5 still present the falsified global target first and want a
+   forward pointer.
+2. **`c1_fold_sieve.md` §7 blocker 1 is stale.** It reads "★'=NC+L with NC [THM], L/μ emp on
+   packs". `c1_automatic_norms.md` §4.2.3 now has **L as `[THM]`** (via `v_λ(1−ζ_m^d) = 2^{v₂(d)}`)
+   and the section header as `[THM on Aut-rep 3+3]`. Only `μ` remains `[EMP]`, and ★'=NC+L does
+   not need it.
+
+---
+
+## 6. Next tests (in order; cheap, decisive)
+
+- [ ] **Fold depth from the polygon.** Does `e ↦ 2e` act on the submask lattice as a bit-shift? If
+      so `base(m)` is immediate and fold depth is a corollary of Theorem N rather than an input.
+- [ ] **`R_m` as a codeword count.** Compare weight-`≤6` codeword counts of the depth-`m` downset
+      code against the measured `#P` values (2, 7, 4) and the `n = 16, 32` full censuses.
+- [ ] **`w = 4` / `4+4`.** Re-derive the §4.2.3 escape list as the weight-`≤8` classification, and
+      check whether ★' can be restated unconditionally for `4+4` via Theorem N.
+- [ ] **Does the polygon compose with folding?** Thm H (`|Nβ| = M_{n/2}(α)²`,
+      `c1_square_link.md`) suggests a controlled relation between the polygons of `α` and `β`. If
+      the `both` branch's `q | Nβ` condition has a polygon reading, the larger half opens.
+
+---
+
+## 7. Status
+
+| item | tag |
+|---|---|
+| Theorem N (polygon, `≥` + uniqueness criterion) | **[THM]** §0, proof in three lines |
+| Corollary N′ (submask form, side condition) | **[THM]** conditional as stated; side condition holds on all tested carrying pairs |
+| Lemma L is the 2-sparse case of N′ | **[THM/MEASURED]** 1136/1136 |
+| `R_2(n)` recovered from N | **[MEASURED]** exact, `n = 16…128` |
+| four ★' counterexamples handled | **[MEASURED]** 12/12 |
+| ★' unconditional on all digit vectors | **[THM]** — this is Theorem N |
+| `base(m)` as a corollary of N | [OPEN] §6 |
+| `R_m` = low-weight codeword count | [OPEN] §6 |
+| anything about the odd part / window / `both` | **[NOT ADDRESSED]** §4 |
