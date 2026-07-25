@@ -537,7 +537,7 @@ factorization:
 | **γ=2δ** | `γ=f(ζ)f(−ζ)=2δ ∈ 2ℤ[ζ_{n/2}]` (`n≥8`); hence `|N_n(f)|=2^{n/4}\|N(δ)\|` exactly | **[THM]** |
 | **NC** | if `v_𝔭(hr̃)<n/4` then `v_𝔭(f)=n/4+v_𝔭(hr̃)` (no cancel vs `2ũ`, since `v(2ũ)≥n/2`) | **[THM]** |
 | **L** | `v_𝔭(hr̃)=v₂(\|N_{n/4}(hr)\|)` on Aut-rep 3+3 / opp2 | **[THM]** §below |
-| **μ** | `N_{n/2→n/4}(δ)=hr·μ` with `N(μ)` odd (`=odd(N(f))` on packs) | **[EMP all 9 packs + opp2 pure]** |
+| **μ** | `N_{n/2→n/4}(δ)=hr·μ` with `N(μ)` odd (`=odd(N(f))` on opp2) | **[EMP Fold_33 + packs]**; odd=N(μ) **[THM given integral]** |
 
 **Proof of γ=2δ.** With `n/4` even (`n≥8`), write
 `f(ζ)=(1+ζ^{n/4})S+2U` (periodization of `B` mod 2 under fold). Then
@@ -581,9 +581,10 @@ valuation `n/8`.) Hence L. Verified for all opp2 at n≤128 via `v_lambda`. ∎
 v₂(|N(f)|) = n/4 + v_𝔭(hr̃) = n/4 + v₂(|N_{n/4}(hr)|).
 ```
 
-Equivalently (μ-form, still emp): `|N_n(f)|=2^{n/4}·|N(hr)|·|N(μ)|` with
-`N(μ)` odd ⇒ ★' with no separate NC call. On packs / opp2 pure: μ holds
-(`N(μ)=1` for pure folds; `N(μ)=q` for carrying packs).
+Equivalently (μ-form): `|N_n(f)|=2^{n/4}·|N(hr)|·|N(μ)|` with
+`N(μ)` odd ⇒ ★' with no separate NC call. On `Fold_{3+3}` / packs: μ
+integral emp; given that + opp2 (`|N(hr)|` pure 2-power),
+`odd(N(f))=N(μ)` (`=1` pure; `=q` carrying).
 
 **Depth `m` from the doubling tower [DEF].**
 
@@ -652,26 +653,63 @@ true carrying samples are the `Φ|g` inputs.
 
 **Status.** Depth definition + detector: **done**. γ=2δ, NC, L (opp2 /
 Aut-rep 3+3): **[THM]**. ★' and F4: **[THM on Aut-rep 3+3 locus]**.
-μ-form: **emp** (implies ★' directly; used for F5). Residual `R_m(n)`:
-**[THM]** from opp2 distance formula.
+Opp2 norm: `|N(hr)|=2^{2^{v₂(b−a)}}` **[THM]** (λ-associate + unique prime
+above 2; verified n≤128). Residual `R_m(n)`: **[THM]** from opp2 distance.
+μ-form: **[EMP → partial THM]** — integrality of `μ=N_rel(δ)/hr` emp on all
+`Fold_{3+3}`; given integrality + opp2, `odd(N(f))=N(μ)` follows from
+γ=2δ + ★' + `|N(hr)|` pure 2-power.
 
-##### F5 sketch / obstruction
+##### Fold_{3+3} classification [THM structure + EMP completeness]
 
-F5 asks `#` high-`v₂` package odds in the F2 shell `≪ n`. Under F4
-(`v₂ ∈ base(m)+R_m`) + F2 (thin archimedean shell), candidates are 3+3
-Aut-rep folds whose opp2 `hr` has `v₂(N(hr))∈ R_m` and house in the shell.
+Write `Fold_{3+3}(n)` for Aut-rep 3+3 `fold_char0` with opp2 content.
+Weight forces `∑|A|=4` on the four period copies of `{a,b}`, each contributing
+exactly one nonzero among `{f(t),f(t+n/2)}`; remaining weight 2 is **one
+antipodal pair** `(f(z),f(z+n/2))=(s,−s)` at some `A(z)=0`.
 
-- `m=2`: `hr=ε(ζ^a−ζ^b)` with `b−a ≠ n/8`, residual `2^{v₂(b−a)}∈R_2(n)`.
-  Count with package odd = window-prime is the F5 cut; at n≤32,
-  `#P_fold ≤ 7`.
-- `m=3`: antipodal opp2 with `N(β)` odd ⇒ `v₂` pinned at `3n/8`.
+```text
+|Fold_{3+3}(n)| = C(n/4, 2) · 64 · (n/2 − 4)     (= 1536, 21504, 215040, …)
+```
 
-**Obstruction to close F5 now (banked):** μ-form gives package odd =
-`N(μ)` for integral `μ = N_rel(δ)/hr`. Need a uniform **house-bound on μ**
-(emp `house(μ) ≤ 16` on the 9 packs; pure folds have `N(μ)=1`) so that
-only O(1) or ≪n many μ can hit a window-prime norm — same shape as F3′
-thinning, not yet theorem. Equivalent combinatorial cut: count opp2 pairs
-`(a,b)` whose carrying lift has `odd(N(f))` prime in `[n²,4n²]`.
+(Choices: opp2 pair × sign × `2^4` half-assignments × `(n/2−4)` zero-slots ×
+antipodal sign.) Emp: every such vector is `fold_char0` (full n≤32; sampled
+n=64); at n=16 the generator equals the exhaustive opp2-fold set. Empty-hr
+3+3 folds (448 at n=16) are separate (no package odd).
+
+##### F5 precise / reduction
+
+**Definitions.** Digits `‖μ‖_∞ := max |coeff|` (not the arch `house` of F1).
+For `f ∈ Fold_{3+3}(n)` with integral `μ = N_rel(δ)/hr`,
+
+```text
+Q(n) := { N(μ(f)) : f ∈ Fold_{3+3}(n) }
+        ∩ { primes q ≡ 1 (mod n) in [n², 4n²] }.
+```
+
+**Lemma F5 (fold package odds) — precise target.** `|Q(n)| ≪ n`.
+Then `#P_fold(n) ≤ |Q(n)| ≪ n` on the Aut-rep 3+3 locus (F7’s fold half).
+Caveat: n=16 carrying fold `2−ζ+ζ⁴−ζ⁵−ζ⁸` is **coeff-2**, not in
+`Fold_{3+3}`; its odd `337` sits in the broader package class `𝒫(n)`, so full
+`#P` still needs the `𝒫`-template / auto2 branches.
+
+**Uniform ‖μ‖_∞-bound: FALSE.** Emp on `Fold_{3+3}`:
+
+| n | `|Fold|` | `#`distinct μ | `#`distinct `N(μ)` | `‖μ‖_∞` max | `δ_∞` max | `|Q|` |
+|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 1536 | 16 | 4 | 9 | 4 | **0** |
+| 32 | 21504 | 174 | 17 | 20 | 4 | **7** |
+| 64 | 215040 | 1020 | 55 | 22 | 4 | **1** |
+
+Packs alone had `‖μ‖_∞≤16`, but the full locus grows `9→20→22`. So F5 does
+**not** close by a uniform digit-house bound. Compression is elsewhere:
+`O(n³)` folds → `O(#μ)` digit types → few norms → `|Q|∈{0,7,1}`.
+
+**Also emp:** `δ_∞ ≤ 4` absolute on `Fold_{3+3}` (n≤64); μ always integral
+there; window-range odds at n=32 are the 7 primes plus `2401=7^4`.
+
+**Named missing cut (F5♯).** Prove `|Q(n)| ≪ n` (equivalently: the window
+slice of `{N(μ): f∈Fold_{3+3}}` is ≪n). Sufficient ingredients, none yet
+theorem: bound `#`distinct `N(μ)` by ≪n, or F2-style arch thinning on μ
+with a proved digit/arch control that forces only ≪n hits in `[n²,4n²]`.
 
 #### 4.2.4 Lemmas to prove (numbered) + tags
 
@@ -683,9 +721,10 @@ thinning, not yet theorem. Equivalent combinatorial cut: count opp2 pairs
 | **F3** | `#𝒫(n) = O(n^3)` | **[THM]** | combinatorics |
 | **F3′** | Arch shell + `v₂`-cut collapses most of `𝒫` | [EMP] | n=16 |
 | **F4** | Fold depth `m` ⇒ `v₂ ∈ base(m)+R_m` | **[THM Aut-rep 3+3]** ★'=NC+L | — |
-| **F5** | `#` high-`v₂` package odds in shell `≪ n` | [OPEN] | F2+F4; house-bound μ |
+| **F5** | `|Q(n)| ≪ n` (fold window-prime `N(μ)`) | **[REDUCED]** emp `|Q|∈{0,7,1}` | F4; F5♯ |
+| **F5♯** | window slice of `{N(μ)}` over `Fold_{3+3}` is ≪n | [OPEN] load-bearing | μ-form |
 | **F6** | `W_auto(n) ≤ #P(n)·n` | [EMP] → [OPEN easy] | Aut |
-| **F7** | `#P(n) ≪ n` | [OPEN] load-bearing | F3′+F5 |
+| **F7** | `#P(n) ≪ n` | [OPEN] | F5 + auto2/`𝒫` |
 
 **Lemma F (assembled).** F0+F4+F6+F7 ⇒ `W_auto(n) ≪ n`.
 
@@ -710,7 +749,7 @@ Since Lemma E (emp) gives ≤1 Norm type per hot `p` and `|Orb| ≤ n`, one has
 `K_auto(p) ≤ n` as soon as each `q ∈ P(n)` contributes a single Aut-orbit —
 so **`#P(n) < ∞` with `|Orb|≤n` already yields `Exc_auto ≪ n² ⊂ n³`**. The
 analytic bottleneck is therefore not the orbit factor but proving `P(n)` is
-finite / slowly growing, i.e. **F5/F7**.
+finite / slowly growing, i.e. **F5♯/F7**.
 
 Weakest inequality that closes Conj:SA on the auto branch:
 
@@ -720,21 +759,27 @@ Weakest inequality that closes Conj:SA on the auto branch:
 
 (If one only gets `#P ≤ n^{O(1)}` from F3, the chain stops short.)
 
+On the **fold 3+3 sub-branch**, `#P_fold ≤ |Q|`, so F5♯ ⇒ that half of F7.
+Remaining for full F7: auto2 package odds + coeff-2 `𝒫`-templates (n=16’s
+337).
+
 #### 4.2.6 Status snapshot + next empirics
 
 ```text
 [THM]     F1 house, F2 shell band, F3 cardinality, §1.1 auto2 v₂=n/2
 [THM]     ★-decomp, γ=2δ, NC, Lemma L on opp2 / Aut-rep 3+3
 [THM]     ★' and F4 on Aut-rep 3+3 locus; R_2(n)={1,2,…,n/16}
+[THM]     opp2 |N(hr)|=2^{2^{v₂(b−a)}}; Fold_33 count/structure
 [EMP]     #P(16)=2, #P(32)=7; V populated at ≤32; F3′ thinning; F0 at 16/32
 [EMP]     n=64 carrying: V_auto2={32}, V_fold={24}; W_auto≥192 (§3.5)
 [DEF]     fold depth m from Φ_n|g tower (antipodal descent); detector fixed
-[EMP]     μ-form on packs + opp2 pure (N(μ)=odd(N(f)))
-[OPEN]    F5/F7 (#P ≪ n via house-bound on μ); F0 general; F6 orbit bound
+[EMP]     μ-form on Fold_33 + packs; δ_∞≤4; |Q|∈{0,7,1} at 16/32/64
+[REDUCED] F5 → F5♯ (|Q(n)|≪n); uniform ‖μ‖_∞-bound FALSE
+[OPEN]    F5♯/F7; F0 general; F6 orbit bound; μ integrality as THM
 ```
 
-**Next.** F5: house-bound on `μ = N_rel(δ)/hr` (or count opp2 carrying
-lifts with window-prime odd norm) ⇒ `#P ≪ n`.
+**Next.** F5♯: prove `|Q(n)| ≪ n` (bound distinct `N(μ)` on `Fold_{3+3}`,
+or arch-thin the window slice). Then F7 with auto2 / `𝒫` remainder.
 
 ---
 

@@ -28,13 +28,18 @@ Algebraic status of ★' (see notes/c1_automatic_norms.md §4.2.3):
 Naive Φ-only doubling count returns m=2 for the n=64 carrying fold (stalls:
 next layer is auto2, not Φ). This detector counts the antipodal descent.
 
+F5 (Aut-rep 3+3 / opp2): package odd = N(μ) for μ = N_rel(δ)/hr.
+Uniform ‖μ‖_∞-bound is FALSE (grows 9/20/22 at n=16/32/64). F5 reduces to
+the combinatorial count Q(n) = #{window-prime N(μ) over Fold_{3+3}(n)}.
+
 See notes/c1_automatic_norms.md §4.2.3.
 """
 from __future__ import annotations
 
 import math
 import sys
-from itertools import combinations
+from collections import Counter
+from itertools import combinations, product
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -109,6 +114,56 @@ def is_opp2(hr: dict[int, int] | None) -> bool:
         return False
     vals = list(hr.values())
     return all(abs(v) == 1 for v in vals) and sum(vals) == 0
+
+
+def fold_33_count(n: int) -> int:
+    """|Fold_{3+3}(n)| = C(n/4,2)·64·(n/2−4) (opp2 period-A + one antipodal)."""
+    qtr = n // 4
+    return qtr * (qtr - 1) // 2 * 64 * (n // 2 - 4)
+
+
+def iter_fold_33(n: int):
+    """All Aut-rep 3+3 with opp2 period-A content + one antipodal ± pair.
+
+    Yields (hr, f). Emp n≤64: every such f is fold_char0; at n=16 this equals
+    the exhaustive opp2-fold set (1536).
+    """
+    half, qtr = n // 2, n // 4
+    for a, b in combinations(range(qtr), 2):
+        for eps in (1, -1):
+            hr = {a: eps, b: -eps}
+            A = [0] * half
+            for t, val in hr.items():
+                A[t] = val
+                A[t + qtr] = val
+            supp = [t for t in range(half) if A[t]]
+            zeros = [t for t in range(half) if not A[t]]
+            for half_choice in product((0, 1), repeat=4):
+                for z in zeros:
+                    for s in (1, -1):
+                        f: dict[int, int] = {}
+                        for t, ch in zip(supp, half_choice):
+                            f[t if ch == 0 else t + half] = A[t]
+                        f[z] = s
+                        f[z + half] = -s
+                        yield hr, f
+
+
+def mu_of(
+    f: dict[int, int], n: int
+) -> tuple[dict[int, int], dict[int, int], int, int]:
+    """Return (hr, μ, N(μ), ‖μ‖_∞) for fold_char0 f with opp2 hr."""
+    hr = fold_half_content(f, n)
+    assert hr is not None and is_opp2(hr)
+    _, delta = gamma_delta(f, n)
+    rn = rel_norm_half_to_quarter(delta, n // 2)
+    quot = poly_div_field(rn, hr, n // 4)
+    if not all(abs(x - round(x)) < 1e-9 for x in quot.values()):
+        raise ValueError(f"μ not integral for f={f}")
+    mu = {k: int(round(v)) for k, v in quot.items() if int(round(v))}
+    Nmu = abs(norm_fD(mu, n // 4)) if mu else 1
+    house_inf = max((abs(c) for c in mu.values()), default=0)
+    return hr, mu, Nmu, house_inf
 
 
 def pure_from_hr(n: int, hr: dict[int, int]) -> dict[int, int]:
@@ -419,40 +474,202 @@ def check_autrep_hr_shape() -> bool:
     return ok
 
 
-def check_f5_mu_house_sketch() -> bool:
-    """F5 bank: on packs, odd(N(f))=N(μ); house of μ is the remaining cut."""
-    print("\n=== F5 bank: package odds = N(μ) on packs ===")
+def check_opp2_norm_pure_2power() -> bool:
+    """Opp2: |N_{n/4}(hr)| = 2^{2^{v₂(b−a)}} exactly (odd part 1)."""
+    print("\n=== Opp2 |N(hr)| = 2^{2^{v₂(b−a)}} [THM check] ===")
     ok = True
-    rows = [("n16", 16, N16_FOLD), ("n64", 64, N64_FOLD)]
+    for n in (16, 32, 64, 128):
+        qtr = n // 4
+        bad = 0
+        for a, b in combinations(range(qtr), 2):
+            hr = {a: 1, b: -1}
+            Nhr = abs(norm_fD(hr, qtr))
+            expect = 1 << (1 << v2(b - a))
+            if Nhr != expect:
+                bad += 1
+                ok = False
+                if bad <= 2:
+                    print(f"  FAIL n={n} hr={hr} N={factor_int(Nhr)} want={expect}")
+        print(f"  n={n}: tot={qtr*(qtr-1)//2} bad={bad}")
+    return ok
+
+
+def check_fold_33_classification() -> bool:
+    """Fold_{3+3} = opp2 period-A + one antipodal; count formula; n=16 complete."""
+    print("\n=== Fold_{3+3} classification (period-A + antipodal) ===")
+    ok = True
+    for n in (16, 32, 64, 128):
+        print(f"  |Fold_33| pred n={n}: {fold_33_count(n)}")
+
+    # n=16: generator matches exhaustive opp2-fold set; all are fold_char0
+    n = 16
+    gen = {frozenset(f.items()) for _, f in iter_fold_33(n)}
+    if len(gen) != fold_33_count(n):
+        print(f"  FAIL n16 gen unique={len(gen)} want {fold_33_count(n)}")
+        ok = False
+    exh: set[frozenset] = set()
+    n_fold = n_empty = n_opp2 = 0
+    for pos in combinations(range(n), 3):
+        rem = [i for i in range(n) if i not in pos]
+        for neg in combinations(rem, 3):
+            f = fD_of(pos, neg)
+            if not is_phi_n_divisible(double_exponents(f, n), n):
+                continue
+            n_fold += 1
+            hr = fold_half_content(f, n)
+            if not hr:
+                n_empty += 1
+            elif is_opp2(hr):
+                n_opp2 += 1
+                exh.add(frozenset(f.items()))
+            else:
+                ok = False
+                print(f"  FAIL non-opp2 hr={hr}")
+    if gen != exh:
+        print(f"  FAIL n16 gen≠exh (|gen|={len(gen)} |exh|={len(exh)})")
+        ok = False
+    else:
+        print(
+            f"  n16: fold={n_fold} empty={n_empty} opp2={n_opp2} "
+            f"gen=exh={len(gen)} OK"
+        )
+
+    # period-A ⇒ fold_char0 at n=32 (full) and n=64 (stride sample)
+    for n, stride in ((32, 1), (64, 500)):
+        bad = tot = 0
+        for i, (_, f) in enumerate(iter_fold_33(n)):
+            if stride > 1 and i % stride:
+                continue
+            tot += 1
+            if not is_phi_n_divisible(double_exponents(f, n), n):
+                bad += 1
+                ok = False
+                if bad <= 2:
+                    print(f"  FAIL not fold n={n} f={f}")
+        print(f"  n={n}: period-A⇒fold checked={tot} bad={bad}")
+    return ok
+
+
+def check_f5_reduction() -> bool:
+    """F5: μ-form on packs; ‖μ‖_∞ grows; reduce to |Q(n)|≪n over Fold_33."""
+    print("\n=== F5: μ-form + ‖μ‖_∞ growth + Q(n) reduction ===")
+    ok = True
+
+    # Packs: N(μ)=odd(N(f)), record ‖μ‖_∞
+    rows = [("n16-pack", 16, N16_FOLD), ("n64-pack", 64, N64_FOLD)]
     for q in N32_QS:
         f = carrying_fold_sample(32, q)
         if f is not None:
             rows.append((f"n32-{q}", 32, f))
+    pack_houses = []
     for name, n, f in rows:
-        hr = fold_half_content(f, n)
-        assert hr is not None and is_opp2(hr)
-        _, delta = gamma_delta(f, n)
-        rn = rel_norm_half_to_quarter(delta, n // 2)
-        quot = poly_div_field(rn, hr, n // 4)
-        if not all(abs(x - round(x)) < 1e-9 for x in quot.values()):
-            print(f"  FAIL {name}: μ not integral")
+        try:
+            hr, mu, Nmu, house = mu_of(f, n)
+        except ValueError as e:
+            print(f"  FAIL {name}: {e}")
             ok = False
             continue
-        mu = {k: int(round(v)) for k, v in quot.items() if int(round(v))}
-        Nmu = abs(norm_fD(mu, n // 4)) if mu else 1
         Nf = abs(norm_fD(f, n))
         odd_f = Nf // (1 << v2(Nf))
-        # house proxy: max |coeff| of μ
-        house = max((abs(c) for c in mu.values()), default=0)
+        pack_houses.append(house)
+        good = Nmu == odd_f and v2(Nmu) == 0
         print(
-            f"  {name}: opp2 hr={hr} N(μ)={Nmu} odd(N(f))={odd_f} "
-            f"house(μ)={house} {'OK' if Nmu == odd_f and v2(Nmu) == 0 else 'FAIL'}"
+            f"  {name}: hr={hr} N(μ)={Nmu} ‖μ‖_∞={house} "
+            f"{'OK' if good else 'FAIL'}"
         )
-        if Nmu != odd_f or v2(Nmu) != 0:
+        if not good:
             ok = False
+
+    # Full Fold_33: distinct μ / N(μ) / Q(n) at n=16,32; bank n=64
+    # Q(n) := {N(μ) prime in [n²,4n²] over Fold_33}
+    banked_64 = {
+        "n_mu": 1020,
+        "n_N": 55,
+        "house_max": 22,
+        "delta_inf_max": 4,
+        "Q": (15809,),
+        "window_odds": (9409, 15809),
+    }
+    print("  --- Fold_33 distinct-μ census ---")
+    for n in (16, 32):
+        mu_set: dict[tuple, None] = {}
+        delta_inf_max = 0
+        nonint = 0
+        for hr, f in iter_fold_33(n):
+            _, delta = gamma_delta(f, n)
+            if delta:
+                delta_inf_max = max(
+                    delta_inf_max, max(abs(c) for c in delta.values())
+                )
+            rn = rel_norm_half_to_quarter(delta, n // 2)
+            quot = poly_div_field(rn, hr, n // 4)
+            if not all(abs(x - round(x)) < 1e-9 for x in quot.values()):
+                nonint += 1
+                ok = False
+                continue
+            key = tuple(
+                sorted(
+                    (k, int(round(v)))
+                    for k, v in quot.items()
+                    if int(round(v))
+                )
+            )
+            mu_set[key] = None
+        houses = Counter(
+            max((abs(c) for _, c in mu), default=0) for mu in mu_set
+        )
+        norms: Counter[int] = Counter()
+        Q = []
+        window_odds = []
+        for mu in mu_set:
+            md = dict(mu)
+            Nmu = abs(norm_fD(md, n // 4)) if md else 1
+            norms[Nmu] += 1
+            if n * n <= Nmu <= 4 * n * n:
+                window_odds.append(Nmu)
+                # primality: trial for these small ints
+                if Nmu > 1 and all(Nmu % p for p in range(3, int(Nmu**0.5) + 1, 2)):
+                    Q.append(Nmu)
+        Q_u = tuple(sorted(set(Q)))
+        wo_u = tuple(sorted(set(window_odds)))
+        print(
+            f"  n={n}: |Fold|={fold_33_count(n)} #μ={len(mu_set)} "
+            f"#N(μ)={len(norms)} ‖μ‖_∞max={max(houses)} δ∞max={delta_inf_max} "
+            f"nonint={nonint}"
+        )
+        print(
+            f"    house hist={dict(sorted(houses.items()))} "
+            f"window-odds={wo_u} Q={Q_u}"
+        )
+        if nonint:
+            ok = False
+        if delta_inf_max > 4:
+            print(f"  FAIL δ∞>{4} at n={n}")
+            ok = False
+        if n == 16 and (len(mu_set), len(norms), Q_u) != (16, 4, ()):
+            print("  FAIL n16 census drift")
+            ok = False
+        if n == 32 and set(Q_u) != set(N32_QS):
+            print(f"  FAIL n32 Q drift: {Q_u}")
+            ok = False
+
     print(
-        "  F5 obstruction: uniform house-bound on these μ "
-        "(or count opp2 hr with N(μ) prime in [n²,4n²]) — still OPEN"
+        f"  n=64 [EMP banked]: #μ={banked_64['n_mu']} #N(μ)={banked_64['n_N']} "
+        f"‖μ‖_∞max={banked_64['house_max']} δ∞max={banked_64['delta_inf_max']} "
+        f"window-odds={banked_64['window_odds']} Q={banked_64['Q']}"
+    )
+    # Spot-check: known n64 pack μ is among Fold_33 and hits Q
+    hr64, mu64, Nmu64, h64 = mu_of(N64_FOLD, 64)
+    if Nmu64 != 15809 or h64 != 3:
+        print(f"  FAIL n64 pack μ N={Nmu64} house={h64}")
+        ok = False
+    else:
+        print(f"  n64 pack in Q: hr={hr64} ‖μ‖_∞={h64} N(μ)={Nmu64} OK")
+
+    print(
+        "  F5 status: uniform ‖μ‖_∞-bound FALSE "
+        f"(packs≤{max(pack_houses)}; Fold_33 grows 9/20/22). "
+        "Reduced to |Q(n)|≪n over Fold_33 — still OPEN"
     )
     return ok
 
@@ -489,8 +706,10 @@ def verify_all() -> bool:
 
     ok &= check_counterexamples()
     ok &= check_lemma_L_opp2()
+    ok &= check_opp2_norm_pure_2power()
     ok &= check_autrep_hr_shape()
-    ok &= check_f5_mu_house_sketch()
+    ok &= check_fold_33_classification()
+    ok &= check_f5_reduction()
 
     print("\n=== Naive Φ-only counter (shows n=64 stall) ===")
     for name, n, f, want in (
