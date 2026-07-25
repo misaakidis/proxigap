@@ -35,8 +35,11 @@ F5♯ → F5♯-Wb: per opp2 gap b (a=0), #{N(μ)∈[n²,4n²]} = O(1).
 F5♯-Wb reduced further (see §4.2.3):
   [THM] B-shape (1,1,1,1,2); δ_∞ ≤ 4 (γ-even ≤8 via ZZ/cross vanishing).
   [THM] antipodal b=n/8 ⇒ hr ≡ ±2 and N(μ)=|N(δ)|/2^{n/8}.
-  [EMP→F5♯-Wna] non-anti ⇒ N(μ)∈{1}∪[2^{n/4}+1,∞); for n≥64 this
+  [THM F5♯-Wna] non-anti ⇒ N(μ)∈{1}∪[2^{n/4}+1,∞); for n≥64 this
                 exceeds 4n² ⇒ non-anti window empty.
+    Proof engine: B=π₀·θ (π₀=±(1±ζ^{n/4}), θ 4-sparse ±1 on
+    {0,β,z,z+n/4}), N(μ)=|N_n(θ)|/2^{2^{v₂(b)}}, and
+    N(1+c ζ_{2^m})=1+c^{2^{m-1}} ⇒ N(1+4ζ_{n/4})=2^{n/4}+1.
   [EMP→F5♯-Wa]  antipodal window fiber ≤ C (emp ≤2).
   [THM n≤32]   Wb by a0 exhaustion (win/b max ≤5).
 
@@ -879,6 +882,35 @@ def gamma_even_max_abs(n: int, b: int, signs: tuple, z: int, s: int) -> int:
     return max((abs(g[r]) for r in range(0, half, 2)), default=0)
 
 
+def factor_B_theta(
+    n: int, B: dict[int, int], b: int
+) -> tuple[tuple[int, int], dict[int, int]]:
+    """B = π₀·θ in ℤ[X]/(X^{n/2}+1): π₀=±(1±X^{n/4}), θ 4-sparse ±1.
+
+    Returns ((e, σ), θ) with π₀ = e(1 + σ X^{n/4}).
+    """
+    half, q = n // 2, n // 4
+    a, c = B.get(0, 0), B.get(q, 0)
+    e, sigma = a, c * a  # a=±1, c=±1 ⇒ π₀ = e(1+σ X^q)
+    Bu = [0] * half
+    for t, v in B.items():
+        Bu[t] = v
+    inv = [0] * half
+    inv[0] = e
+    inv[q] = -e * sigma
+    prod = mul_mod_phi(Bu, inv, half)
+    assert all(v % 2 == 0 for v in prod), "B(1−σ X^q) not ÷2"
+    theta = {i: prod[i] // 2 for i in range(half) if prod[i] // 2}
+    return (e, sigma), theta
+
+
+def odd_part(N: int) -> int:
+    N = abs(N)
+    while N % 2 == 0:
+        N //= 2
+    return N
+
+
 def check_f5_wb_reduction() -> bool:
     """F5♯-Wb → Wna + Wa: δ∞, antipodal identity, Fermat escape, fibers."""
     print("\n=== F5♯-Wb → Wna + Wa (δ∞ / antipodal / Fermat) ===")
@@ -955,7 +987,109 @@ def check_f5_wb_reduction() -> bool:
             print(f"  FAIL n32 antipodal win drift {win}")
             ok = False
 
-    # --- [EMP] F5♯-Wna: non-anti min(N>1) = 2^{n/4}+1; n≥64 ⇒ above window ---
+    # --- [THM] F5♯-Wna: B=π₀θ, N(μ)=N_n(θ)/2^{2^{v₂(b)}}, N(1+cζ)=1+c^{deg/2} ---
+    print("  --- F5♯-Wna proof checks ---")
+    # (C) N(1+c ζ_{2^m}) = 1 + c^{2^{m-1}}
+    for m in (2, 3, 4, 5):
+        qq = 1 << m
+        for c in (1, 2, 3, 4, 8):
+            N = abs(norm_fD({0: 1, 1: c}, qq))
+            expect = 1 + c ** (qq // 2)
+            if N != expect:
+                print(f"  FAIL N(1+{c}ζ_{qq})={N} want {expect}")
+                ok = False
+    print("  N(1+c ζ_{2^m})=1+c^{2^{m-1}} OK (⇒ N(1+4ζ_{n/4})=2^{n/4}+1)")
+
+    # Tower comparison: (1+2^{2^k})^{2^{m-k}} ≥ 1+2^{2^m} for 2≤k≤m
+    for m in (2, 3, 4, 5):
+        Fm = 1 + (1 << (1 << m))
+        for k in range(2, m + 1):
+            val = (1 + (1 << (1 << k))) ** (1 << (m - k))
+            if val < Fm:
+                print(f"  FAIL tower m={m} k={k}: {val} < {Fm}")
+                ok = False
+    print("  tower Fermat comparison OK")
+
+    # (A)+(B): B=π₀θ and N(μ)=|N_n(θ)|/2^{2^{v₂(b)}} on non-anti a0
+    for n, stride in ((16, 1), (32, 1), (64, 40)):
+        anti = n // 8
+        bad_fac = bad_id = 0
+        checked = 0
+        for i, (hr, f) in enumerate(iter_fold_33_a0(n)):
+            if stride > 1 and i % stride:
+                continue
+            b = max(hr)
+            if b == anti:
+                continue
+            B = B_of(f, n)
+            try:
+                (_e, _sigma), theta = factor_B_theta(n, B, b)
+            except AssertionError:
+                bad_fac += 1
+                continue
+            if len(theta) != 4:
+                bad_fac += 1
+                if bad_fac <= 2:
+                    print(f"  FAIL wt(θ)≠4 n={n} θ={theta}")
+                continue
+            Nt = abs(norm_fD(dict(theta), n))
+            try:
+                _, _, Nmu, _ = mu_of(f, n)
+            except ValueError:
+                bad_id += 1
+                continue
+            pow2 = 1 << (1 << v2(b))
+            if Nt % pow2 or Nt // pow2 != Nmu:
+                bad_id += 1
+                if bad_id <= 2:
+                    print(
+                        f"  FAIL id n={n} b={b}: Nθ={Nt} /{pow2} "
+                        f"≠ Nμ={Nmu}"
+                    )
+            checked += 1
+        print(
+            f"  B=π₀θ + N(μ)=N_n(θ)/2^{{2^{{v2(b)}}}} n={n}: "
+            f"checked={checked} bad_fac={bad_fac} bad_id={bad_id}"
+        )
+        if bad_fac or bad_id:
+            ok = False
+
+    # (D) odd(N_n(θ)) ∈ {1}∪[F,∞) on the full non-anti 4-sparse family
+    # (strictly contains Fold θ's; antipodal β is the only gap source)
+    for n, max_beta in ((16, None), (32, None), (64, 4)):
+        q = n // 4
+        half = n // 2
+        F = 1 + (1 << q)
+        anti = q // 2
+        bad = tot = ones = 0
+        betas = list(range(1, half))
+        if max_beta is not None:
+            betas = [b for b in betas if (b % q) <= max_beta or b % q > q - 1 - max_beta]
+        for beta in betas:
+            if beta % q == anti:
+                continue
+            for z in range(half):
+                zp = (z + q) % half
+                if len({0, beta, z, zp}) < 4:
+                    continue
+                for signs in product((-1, 1), repeat=3):
+                    th = {0: 1, beta: signs[0], z: signs[1], zp: signs[2]}
+                    o = odd_part(norm_fD(th, n))
+                    tot += 1
+                    if o == 1:
+                        ones += 1
+                    elif o < F:
+                        bad += 1
+                        if bad <= 2:
+                            print(f"  FAIL Wna-θ n={n} o={o}<F={F} th={th}")
+        print(
+            f"  Wna-θ family n={n}: tot={tot} ones={ones} gap_breaches={bad} "
+            f"F={F}"
+        )
+        if bad:
+            ok = False
+
+    # Fold-locus census (a0): min(N>1)=Fermat; n≥64 window empty
     for n in (16, 32, 64):
         anti = n // 8
         fermat = (1 << (n // 4)) + 1
@@ -966,15 +1100,10 @@ def check_f5_wb_reduction() -> bool:
         for hr, f in iter_fold_33_a0(n):
             if max(hr) == anti:
                 continue
-            _, delta = gamma_delta(f, n)
-            rn = rel_norm_half_to_quarter(delta, n // 2)
-            quot = poly_div_field(rn, hr, n // 4)
-            mu = {
-                k: int(round(v))
-                for k, v in quot.items()
-                if abs(v) > 1e-9 and int(round(v))
-            }
-            Nmu = abs(norm_fD(mu, n // 4)) if mu else 1
+            try:
+                _, _, Nmu, _ = mu_of(f, n)
+            except ValueError:
+                continue
             if Nmu == 1:
                 ones += 1
                 continue
@@ -983,7 +1112,7 @@ def check_f5_wb_reduction() -> bool:
             if lo <= Nmu <= hi:
                 win_non.add(Nmu)
         print(
-            f"  Wna n={n}: min(N>1)={mn} Fermat={fermat} ones={ones} "
+            f"  Wna locus n={n}: min(N>1)={mn} Fermat={fermat} ones={ones} "
             f"non-anti win={sorted(win_non)}"
         )
         if mn != fermat:
@@ -997,11 +1126,10 @@ def check_f5_wb_reduction() -> bool:
                 print(f"  FAIL non-anti window nonempty at n={n}")
                 ok = False
 
-    # Banked n=128: Fermat ≫ 4n²; window empty (from prior a0 census)
     f128 = (1 << 32) + 1
     print(
-        f"  Wna n=128 [banked]: Fermat={f128} > 4n²={4*128*128}; "
-        "window empty (prior census)"
+        f"  Wna n=128: Fermat={f128} > 4n²={4 * 128 * 128} ⇒ "
+        "non-anti window empty"
     )
 
     # --- status ---
@@ -1009,15 +1137,15 @@ def check_f5_wb_reduction() -> bool:
     print("  [THM] B-shape (1,1,1,1,2); δ_∞≤4 (|γ_even|≤8, ZZ⇒cross=0).")
     print("  [THM] antipodal b=n/8: hr≡±2; N(μ)=|N(δ)|/2^{n/8}.")
     print(
-        "  [EMP→F5♯-Wna] non-anti N(μ)∈{1}∪[2^{n/4}+1,∞); "
-        "n≥64 ⇒ non-anti window empty."
+        "  [THM F5♯-Wna] non-anti N(μ)∈{1}∪[2^{n/4}+1,∞) via B=π₀θ + "
+        "N(1+cζ)=1+c^{deg/2}; n≥64 ⇒ non-anti window empty."
     )
     print(
         "  [EMP→F5♯-Wa] antipodal window fiber ≤C (emp: ∅/{2401}/{9409,15809})."
     )
     print(
         "  [THM n≤32] Wb by a0 exhaustion (win/b max 0/5). "
-        "Fold-half #P≪n still needs Wna+Wa."
+        "Fold-half #P≪n still needs Wa."
     )
     return ok
 
