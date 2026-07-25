@@ -68,6 +68,10 @@ annealed scale and a sparse-family shape.
   exactly §3.3; **`W_both=384`** from 4
   square-linked types at `q∈{1217,1249,1409,2113}` with **closed forms**
   `c1_wboth_n32.md` §1.1); `P(q|Nβ|both)=0.33%`.
+  **n=64 sparse probe:** 49 window primes ≡1 mod 64; ≤5-sparse hits only
+  3/49; high-`v₂` filter `{24}` selects singleton `{15809}`
+  (`|N|=2^{24}·15809`); proposed `V(64)={17,18,32}` empty on that class
+  (`c1_automatic_norms.md` §3.4).
   **Square-link:** Thm H `|Nβ|=M_{n/2}²`; fold OK ⟺
   `|Norm(N_rel)|=|Norm(α_η)|` (Ker of half-field Norm) —
   `c1_square_link.md` §§6–7. Equality is common (5–16%); rarity is the

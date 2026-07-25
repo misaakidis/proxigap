@@ -291,18 +291,22 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 
 ## 7. Blockers / next
 
-1. **Prove `W_auto(n) ≪ n`** — selector conjecture
-   `V(n)={n/4+1,n/4+2,n/2}` (`c1_automatic_norms.md` §4.1): emp `{5,8}` at
-   16 and `{9,10}` at 32 recover `W_auto` exactly; bound `#P(n)≪n` (§4.2).
+1. **Prove `W_auto(n) ≪ n`** — Lemma F attack plan now quantitative
+   (`c1_automatic_norms.md` §4.2): `#P(n)` formalized; house `|N|≤C^{n/2}` and
+   thin `M`-shell are [THM] (F1–F2); weakest Conj:SA inequality is
+   `#P ≪ n`. Hardest gap: F4 (`λ`-adic fold selector) + F5 (shell → few
+   odds). Emp: `#P(16)=2`, `#P(32)=7`. **n=64 stress:** raw ≤5-sparse finds
+   `V(64)={17,18,32}` empty; high hit is `v₂=24` at `q=15809` only (§3.4).
 2. **Prove `q|Nβ` sparsity** for window `both` — at `n=16` exact zero; at
    `n=32` only 4/23 window primes active, rate 0.33% (7× naive `1/q`).
    Emp selector: sparse low-`v₂` 22→4 via exact packages / Ker Norm lifts
    (`c1_wboth_n32.md` §6).
 3. **Square-linked pattern** — all 4 window-ready `both` types have `q²|Nβ`;
    prove or classify.
-4. **n=64 census** — sparse `v₂`-filter first (`c1_sparse_window_census.py`);
-   full Aut-rep optional.
-5. **Orbit mass bound** — window-ready types have `|Orb| ≤ 16` (emp OK).
+4. **n=64 census** — sparse `v₂` done (§3.4: 49 window primes, 3/49 sparse
+   hits, high filter `{24}→{15809}`); Aut-rep / package-class GT still open.
+   Do not disturb running half-field jobs.
+5. **Orbit mass bound** — window-ready types have `|Orb| ≤ n` (emp OK).
 6. **Formal link** `K_class` vs `K_orb` — constant `{9/8,9/4}` already bounded.
 
 ---
@@ -405,7 +409,8 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | **`n=16` automatic Norm list (22 values) classified** | **[THM/EMP] `c1_automatic_norms.md`** |
 | **n=32 `W_auto` closed forms (7/7)** | **[THM/EMP]** `c1_automatic_norms.md` §3 |
 | **n=32 sparse `v₂∈{9,10}` = `W_auto` exactly** | **[EMP]** `c1_automatic_norms.md` §3.3 |
-| Lemma F general (`W_auto≪n`, list size `≪n`) | [OPEN] §8; `V(n)` conj §4.1 of `c1_automatic_norms.md` |
+| **n=64 sparse census: 49 window primes, 3/49 hits, `v₂=24`→`{15809}`** | **[EMP]** `c1_automatic_norms.md` §3.4 |
+| Lemma F general (`W_auto≪n`, `#P≪n`) | [OPEN] attack plan §4.2 of `c1_automatic_norms.md` (F1–F2 [THM]; F4–F5/F7 [OPEN]; 64 tension) |
 | `W_both(32)=384`, 4 types with `|Nβ|=|Nα|²` | [EMP] §9, `c1_square_link.md` |
 | **Thm H: `|Nβ|=M_{n/2}(α)²` always** | **[THM]** `c1_square_link.md` §6 |
 | fold OK ⟺ `|Nα|=M_{n/2}(α)` | [EMP] window; Lemma G′ [OPEN] |
