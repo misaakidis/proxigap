@@ -93,7 +93,46 @@ and `n = 2^v` makes `x^n−1 = (x+1)^n`, so `𝒪/(2) = 𝔽₂[x]/(x+1)^n` with
 
 ---
 
-## 4. Coordinate 2 — the odd part. Open, and precisely located.
+## 4. Coordinate 2 — the odd part. Open, and NOT where §4 originally said.
+
+> ### `[CORRECTION 2026-07-26 — (E5′) is FALSE, and the reviewer's cautions are accepted]`
+>
+> **(E5′) refuted.** Attempting to prove the unit-twisted RdBS disproved its premise. At `n=16`,
+> of **5632** window-monoprime members of `S`, **448 (8%)** admit a **non-torsion** cyclotomic-unit
+> multiple back in `S`. (Care needed: `u_c = (1−ζ^c)/(1−ζ)` is torsion exactly for `c ≡ ±1`, since
+> `u_{n−1} = −ζ^{−1}`; excluding those, hits remain at `c = 3,5,7,9,11,13`.) Breakdown by prime:
+> `257 → 192`, `881/401/337/433 → 64` each — and `257 = F₃` is `n=16`'s extremal prime.
+> So **unit-rigidity on the window stratum simply fails**; "unit-twisted RdBS" is *not* the
+> remaining input.
+>
+> **The reviewer was right on all four counts**, and the corrections compound:
+> 1. *`E5′ ⇒ T = O(1)` was compressed.* They are related, not identical — and now we know the
+>    antecedent is false while the consequent may well hold. The real obligation was always
+>    **`T = O(1)` directly**.
+> 2. *`#v₂ = O(1)` does not rest on three pillars.* If `T = O(1)` then `#v₂ ≤ T` immediately; the
+>    `k₀` law (§3) is **supporting structure and an alternate `O(log T)` bound**, not an
+>    independent input. §1's table overstated it.
+> 3. *The orbit package is empirical.* "One (rarely two) orbits per type, size `≤ n²/4`" is
+>    `c1_chebotarev_exc.md` §6 **measurement**, not theorem. If several large orbits co-host one
+>    `v₂`, the inequality needs fibre control anyway — i.e. `T` again.
+> 4. *"Only remaining input" is route-relative.* It means *for this Exc-orbit route*. The
+>    `W_auto` / F7 / `W_both` program is **strategically optional here, not refuted** — and §6.4
+>    already corrected `W = Θ(n)` in its favour.
+>
+> **What survives, and it is useful.** Weber's class-number problem: for `K = ℚ(ζ_{2^v})` the
+> cyclotomic units have index `h⁺` in the full unit group, and `h⁺ = 1` is **known** for the whole
+> computational range (`n ≤ 256`) and conjectured in general. So every unit is `±ζ^j ×` cyclotomic,
+> and the fibre is a computation over an **explicit family** rather than an abstract unit group.
+> That is what makes `T` measurable at all.
+>
+> **Provisional evidence that `T = O(1)` may still hold.** At `n=16`, `q = 257` carries 192 hit
+> *vectors*; the Aut-orbit (scaling × translation) has size `n·φ(n)/2 = 64`, giving `≈3` orbits —
+> `O(1)`-consistent. So `(E5′)` fails while the count that matters may not. `[MEASURED, thin]`
+>
+> **Status of Conj:SA on this route: conditional on `T = O(1)`, with the orbit-size and
+> one-type-per-`v₂` package still partly empirical.** Not "everything but a classical RdBS twist".
+
+### The original framing (superseded above, kept for the derivation)
 
 **Observation B `[THM]`.** `β = f(ζ²)`, so `N_n(β) = N_{n/2}(f)²` — Thm H in one line — and the
 `both` fold-OK condition becomes
@@ -175,14 +214,18 @@ Worth as much as the positives — each is effort no one needs to spend again.
 | odd coordinate saturates at `O(1)` primes | **[MEASURED]** 2 seeds, `n=64` |
 | `Exc/n³ ≤ 0.29`, `n = 16…256` | **[MEASURED]** full windows |
 | fold OK ⟺ gas element at order `n/2` | **[MEASURED]** 5408/5408 + 1490/1490 |
-| **Lemma E (E5′)** | **[OPEN] — the only remaining input** |
-| Conj:SA | **[COND on E5′]** |
+| **(E5′) unit-rigidity on the window stratum** | **[FALSE]** — 448/5632 at `n=16` (§4 correction) |
+| **`T = O(1)` orbits per hot prime** | **[OPEN] — the actual obligation** |
+| Weber `h⁺ = 1` ⟹ units are cyclotomic | **[THM]** for `n ≤ 256`; conjectural beyond |
+| orbit-size / one-type-per-`v₂` package | **[EMP]** `c1_chebotarev_exc.md` §6, not theorem |
+| Conj:SA | **[COND on `T = O(1)` + the EMP package]** |
 
 ---
 
 ## 8. If you want one sentence
 
-*`Exc` is `Θ(n³)` with a constant, the constant is governed by a pair `(v₂, p)`, the `v₂`
-coordinate is completely settled by an elementary `𝔽₂` fact — `v₂` is the multiplicity of `x=1` in
-`f mod 2` — and everything that remains is one classification in characteristic zero: a
-unit-twisted Rédei–de Bruijn–Schoenberg on the window-monoprime stratum.*
+*`Exc` is `Θ(n³)` with a constant; the constant is governed by a pair `(v₂, p)`; the `v₂`
+coordinate is completely settled by an elementary `𝔽₂` fact — the multiplicity of `x=1` in
+`f mod 2`; and what remains is a **counting** statement in characteristic zero — `T = O(1)`
+Aut-orbits per hot prime — which is **not** unit-rigidity (that is false) but is at least a
+computation over an explicit family, since Weber gives `h⁺ = 1` on the whole measured range.*
