@@ -512,6 +512,41 @@ applies, rather than as `P(q | \text{integer}) ≈ 1/q`.
 
 ---
 
+## 2j. Pre-registered `n=64` prediction (written before the run finished)
+
+Recorded ahead of the data so the discriminator cannot be fitted after the fact.
+
+**Inputs, measured independently of the census:**
+
+- 49 window primes `≡ 1 mod 64` in `[4096, 16384]`; **mean `1/q` = 0.0001112**
+  (cf. `n=16`: 0.001914 over 15 primes; `n=32`: 0.000465 over 23).
+- Direct size forecast on 400 random `3+3` vectors at `n=64`: median
+  `|Res(Φ_32, f)| ≈ 3.11 × 10⁴` against typical `q ≈ 10 432`, so **median `|Res|/q ≈ 3.0`**.
+  Trend: `0.061 → 0.170 → ≈3.0` for `n = 16, 32, 64`.
+
+**Correction to my own earlier prediction.** §2h said `φ(64) ≈ 1`. The direct forecast says
+**`φ(64) ≈ 0.6–0.8`** — a median ratio of 3 leaves a substantial minority below the bar. (My
+random-walk heuristic `6^{φ(m)/2} = 6^8 ≈ 1.7×10⁶` overestimated the typical `|Res|` by ~50×; the
+measured median is `3.1×10⁴`.) So raw and conditional excesses converge only **partially** at
+`n=64` — by a factor ≈1.4, not ≈7.
+
+**The discriminator:**
+
+| hypothesis | predicted raw fold-OK rate at `n=64` | as a multiple of `1/q` |
+|---|---|---|
+| gas clustering real, `n`-stable (conditional excess stays ≈45×) | `≈ 0.7 × 45 × 0.000111 ≈ 0.0035` | **≈31×** |
+| `1/q` correct asymptotically | `≈ 0.000111` | **≈1×** |
+
+These differ by ~30×, so a few hundred window-`both` reps separate them decisively. Note the
+clustering branch predicts a raw rate at `n=64` (`≈0.0035`) close to the `n=32` value (`0.0033`) —
+i.e. **an approximately `n`-independent raw rate** is the clustering signature, whereas the `1/q`
+branch requires the raw rate to fall by ~4× from `n=32` to `n=64` (tracking `mean 1/q`, which drops
+`0.000465 → 0.000111`).
+
+That is the cleanest form of the test: **does the raw fold-OK rate track `1/q` down, or stay flat?**
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
