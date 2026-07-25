@@ -68,7 +68,9 @@ annealed scale and a sparse-family shape.
   **Square-link:** Thm H `|Nβ|=M_{n/2}²`; fold OK ⟺
   `|Norm(N_rel)|=|Norm(α_η)|` (Ker of half-field Norm) —
   `c1_square_link.md` §§6–7. Equality is common (5–16%); rarity is the
-  window cut. Conj:SA ← Lemma F + equality∩window bound + `K≪n²`.
+  window cut. **Equality Norms at n=16:** only 14 values, 5 odds, all
+  `<n²` (`c1_equality_norms.md`) — `W_both(16)=0` by list geometry.
+  Conj:SA ← Lemma F + Lemma I + `K≪n²`.
 
 ### 2. Theta sums / quantum chaos — sup-norm technology for `max|P|`
 

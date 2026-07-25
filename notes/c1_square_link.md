@@ -216,8 +216,9 @@ So equality itself is **not rare** (5–16%). What is rare is equality
 ```
 
 i.e. Norm-1 ratio **and** window location of `|Nα|` — not equality alone.
-The Norm-1 condition is the algebraic content of fold OK; the window cut is
-the same archimedean/odd-part problem as for automatic kinds.
+Emp (`notes/c1_equality_norms.md`): at `n=16` the equality locus has only
+**14** distinct `|N|` and **5** odd parts, all with `odd < n²` → `W_both=0`.
+Same short-list rigidity as Lemma F (automatic Norms).
 
 **Status addendum**
 
@@ -227,4 +228,5 @@ the same archimedean/odd-part problem as for automatic kinds.
 | fold OK ⟺ `|Norm(N_rel)|=|Norm(α_η)|` | [THM] §7 |
 | ratio in Ker(Norm) beyond `±η^k` | [EMP] |
 | equality rate 5–16%; window cut is the rarity | [EMP] |
-| bound equality∩window | [OPEN] |
+| n=16 equality Norm list (14 values), 0 window | [EMP] `c1_equality_norms.md` |
+| Lemma I (bound equality∩window) | [OPEN] |
