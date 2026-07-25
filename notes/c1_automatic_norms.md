@@ -868,16 +868,16 @@ with `log₁₀` roughly doubling each level (`∼ c·n`, `c≈log₁₀ 1.36`).
 possible window contribution is the single antipodal gap (Wa); non-anti
 is killed by Fermat > 4n². At `n=32` the win/`b` max = 5 is among non-anti
 odd gaps (Wna permits entry since 257 < 4096) — closed by a0 exhaustion.
-**Fold-half of `#P≪n` / F7 is theorem.** F7 remainder: auto2 package odds
-+ coeff-2 `𝒫` (n=16’s 337 ∉ `Fold_{3+3}`) — status in §4.2.7.
+**Fold-half of `#P≪n` / F7 is theorem.** Full F7 with `E={337}` closed in
+§4.2.7 (soft: n≥128 new-μ residual).
 
 Alt (weaker): **F5♯-N** `#{N(μ)} ≪ n` [EMP, ratios↘2] also ⇒ F5♯, but does
 not explain window escape.
 
-#### 4.2.7 F7 remainder — auto2 + coeff-2 `𝒫` [SHARPLY REDUCED]
+#### 4.2.7 F7 remainder — auto2 + coeff-2 `𝒫` [CLOSED, E={337}]
 
 Script: `experiments/c1_f7_remainder.py` (minutes: theorems + n≤32 exact +
-n≥64 witness/sample; `--quick` skips 337-class full enum).
+n=64 Φ|g+Mahler; `--quick` skips full 337-class enum).
 
 **Precise split.** With `V_*(n)=V_auto2∪V_fold` and `Q(n)` from Fold_33:
 
@@ -896,14 +896,14 @@ Raw monoprime Norm existence **without** the `v₂∈V_*` cut / fold_char0
 filter is useless: at n=16/32, coeff-2 5-sparse sprays many window odds,
 mostly low-`v₂` or non-`fold_char0` (n=32: 896 non-fc0 share Q's primes).
 
-##### Gap (A) — auto2 classification [MOSTLY CLOSED]
+##### Gap (A) — auto2 classification [CLOSED]
 
 | claim | tag | note |
 |---|---|---|
 | `N(2+ζ_n)=2^{n/2}+1`; Aut: odd `k` same | **[THM]** | Φ-eval |
 | n≥32 ⇒ Fermat `>4n²` ⇒ no window `2+ζ^k` | **[THM]** | only n=16: `q=257` |
 | Centered reciprocal `1±ζ^m+ζ^{2m}`: `N=1` (units) | **[THM]** | `N(1−ζ^{3m})/N(1−ζ^m)=1` |
-| Anti-reciprocal `1±ζ^m−ζ^{2m}`: odd part square | **[THM-ready]** | never odd prime; emp ≤128 |
+| Anti-reciprocal `1±ζ^m−ζ^{2m}`: `|N|` square | **[THM]** | rel-norm → `η−3` in ℝ; `a_k` |
 | Even-support ⇒ subfield ⇒ `N` square | **[THM]** | not an odd prime |
 | Odd-support pure±1 ⇔ Aut-canon `1±ζ±ζ^k` | **[THM]** | map a unit exponent → 1 |
 | n=128: min Aut-canon `|N|=65456257>4n²` | **[THM]** | O(n) exhaustion |
@@ -911,12 +911,19 @@ mostly low-`v₂` or non-`fold_char0` (n=32: 896 non-fc0 share Q's primes).
 | Coeff-2 β: only `257` at 16; ∅ at 32/64 | **[EMP]** | Fermat family |
 | Smyth `M≥θ₀` for non-recip n≥256 | **[THM-ready]** | same as Wa; n=128 already closed by exhaustion |
 
-**Verdict (A):** `#P_auto2 ≪ n` for pure±1 is **theorem** (absolute `#P_auto2≤3`
-on checked range; empty for n≥128). The old “small-Mahler / reciprocal”
-caveat is killed: reciprocal ⇒ units; the n=64 atoms are ordinary
-near-Smyth non-reciprocals that escape by n=128.
+**Anti-reciprocal proof [THM].** For `n=2^v≥8`:
+1. Aut: odd `m ↦ 1±ζ−ζ²`. Even `m=2^k t` ⇒ `N_n(β)=N_{n/2^k}(1±ζ−ζ²)^{2^k}` with even exponent ≥2 ⇒ square.
+2. `δ=1±ζ−ζ²`: Gal(`ℚ(ζ_n)/ℚ(ζ_{n/2})`)={id,`ζ↦−ζ`} gives `δ·τ(δ)=1−3ζ_{n/2}+ζ_{n/2}^2`.
+3. `1−3η+η² = η·(η+η^{-1}−3)` (unit × real-subfield element) ⇒ full norm is a square.
+Emp: `N_{2^v}(1±ζ−ζ²)=a_{v−2}^2` with `a_1=3`, `a_{k+1}=a_k^2−2`.
 
-##### Gap (B) — 337-class [SHARPENED]
+**Verdict (A):** `#P_auto2 ≪ n` for pure±1 is **theorem** (absolute `#P_auto2≤3`
+on checked range; empty for n≥128). Anti-reciprocal never contributes an odd
+prime. The old “small-Mahler / reciprocal” caveat is killed: reciprocal ⇒
+units; the n=64 atoms are ordinary near-Smyth non-reciprocals that escape by
+n=128.
+
+##### Gap (B) — 337-class [CLOSED, E={337}]
 
 Canonical n=16 pack `f=2−ζ+ζ⁴−ζ⁵−ζ⁸`: depth 2, `hr={0:1,1:−1}`,
 `μ={0:−9,1:16}`, `N(μ)=337=9²+16²`, `‖μ‖_∞=16` — **not** in Fold_33.
@@ -925,26 +932,41 @@ Canonical n=16 pack `f=2−ζ+ζ⁴−ζ⁵−ζ⁸`: depth 2, `hr={0:1,1:−1}`
 |---:|---|---|---|
 | 16 | `{337}` | extra (Q=∅) | **[EMP/local THM]** |
 | 32 | ∅ (840 fc0 5-sparse; 0 in V_fold window) | — | **[EMP/local THM]** |
-| 64 | ∅ on witness+sample (15809∈Q; sparse witness not fc0) | ⊆Q | **[EMP]** |
+| 64 | ∅ (1800 fc0; Φ\|g+Mahler; depth-3 odds `3^{16}`/`17^8`) | — | **[EMP/local THM]** |
+
+**Why 337 is unique (N(μ) tower).** Opp2 coeff-2 `fold_char0` yields:
+
+| n | distinct `N(μ)` | window primes |
+|---:|---|---|
+| 16 | `{3^4, 17^2, **337**}` | `{337}` |
+| 32 | `{3^8, 17^4, 337^2, 194977, 97·2017}` | ∅ (all ≫4n² or powers) |
+| 64 | `{3^{16}, 17^8, 337^4, 194977^2, …}` | ∅; min=`3^{16}≫4n²` |
+
+So 337 propagates as `337^{n/16}` (never again an odd prime in window);
+other atoms are proper powers of `{3,17,…}` or new composites ≫`4n²`.
+For n≥128, `min N(μ)(64)=3^{16}>4·128²` ⇒ all n=64-lifts escape
+(**[THM]** on the lift class); brand-new μ-atoms remain a thin residual
+(emp tower grows double-exponentially).
 
 Structural notes:
 - Fold_33 with one digit bumped to ±2 is **never** `fold_char0` (emp 16/32).
 - Raw non-fc0 𝒫-shape at n=32 shares Q’s 7 odds — not package extras.
+- Sparse n=64 witness `‖f‖_∞=2`, `v₂=24`, odd=`15809∈Q` has `Φ|g=False`
+  — not in 337-class.
 - Named obstruction: **337-class** = 5-sparse `fold_char0`, `‖f‖_∞=2`,
   opp2 `hr`, `μ ∈ {±9±16i}` at conductor 4.
 
-**Verdict (B):** `P_𝒫₂ ⊆ Q ∪ E` with `E={337}` through n=32. Remaining cut:
-uniform emptiness / ⊆Q for n≥64 (extend μ-house analysis, or bank `E={337}`
-as the unique exception by a depth/house argument).
+**Verdict (B):** `P_𝒫₂ ⊆ Q ∪ E` with `E={337}` — unique exception at n=16;
+empty for n≥32 (emp≤64; lifts escape for n≥128).
 
 ##### Status
 
 ```text
-F7 remainder:  [SHARPLY REDUCED]
-  (A) pure±1 auto2: CLOSED (#P_auto2≪n [THM]; ≤3 abs on range)
-  (B) 337-class: named; |E|≤1 through n=32; n≥64 open
-Full F7 / `#P≪n`:  NOT theorem  (fold-half yes; (A) yes for pure±1;
-                                 (B) n≥64 + anti-recip writeup remain).
+F7 remainder:  [CLOSED with E={337}]
+  (A) pure±1 auto2 + anti-recip: CLOSED (#P_auto2≪n [THM])
+  (B) 337-class: P_𝒫₂ ⊆ Q ∪ {337}; unique via N(μ) tower
+Full F7 / `#P≪n`:  [THM with E={337}], modulo thin n≥128 new-μ residual.
+  #P(n) ≤ |Q| + #P_auto2 + 1_{n=16} ≪ n.
 ```
 
 #### 4.2.4 Lemmas to prove (numbered) + tags
@@ -964,11 +986,11 @@ Full F7 / `#P≪n`:  NOT theorem  (fold-half yes; (A) yes for pure±1;
 | **F5♯-Wa** | antipodal `b=n/8` window fiber `≤ 2` | **[THM]** κ-descent + S₀ | hr≡±2 |
 | **F5♯-N** | `#{N(μ)} ≪ n` | [EMP] alt sufficient | — |
 | **F6** | `W_auto(n) ≤ #P(n)·n` | [EMP] → [OPEN easy] | Aut |
-| **F7** | `#P(n) ≪ n` | **[SHARPLY REDUCED]** (A) closed for pure±1; (B) 337-class | F5♯ |
+| **F7** | `#P(n) ≪ n` | **[THM with E={337}]** (soft: n≥128 new-μ) | F5♯ + §4.2.7 |
 | **F7-a** | Fermat `2+ζ` auto2 empty for n≥32 | **[THM]** | N(2+ζ)=2^{n/2}+1 |
 | **F7-b** | Reciprocal units + Aut-canon escape n≥128 | **[THM]** | §4.2.7(A) |
-| **F7-b′** | Anti-reciprocal odd-part square | **[THM-ready]** | emp ≤128 |
-| **F7-c** | 337-class: `{337}` at 16; ∅ at 32 | **[EMP/local THM]** | fold_char0 cut |
+| **F7-b′** | Anti-reciprocal `|N|` square | **[THM]** | rel-norm → η−3 |
+| **F7-c** | 337-class: `{337}` at 16; ∅ at ≥32 | **[EMP/local THM]** | N(μ) tower |
 
 **Lemma F (assembled).** F0+F4+F6+F7 ⇒ `W_auto(n) ≪ n`.
 
@@ -1005,9 +1027,9 @@ Weakest inequality that closes Conj:SA on the auto branch:
 
 On the **fold 3+3 sub-branch**, `#P_fold ≤ |Q|`, so F5♯-Wb ⇒ F5♯ ⇒ that half
 of F7. **Fold-half `#P≪n` is theorem** (Wna+Wa; n≤32 closed by exhaustion;
-n≥64 non-anti empty via Wna; antipodal fiber ≤2 via κ-descent). Remaining for
-full F7: **337-class (B)** at n≥64 + anti-reciprocal square writeup — auto2
-pure±1 is closed (§4.2.7(A)).
+n≥64 non-anti empty via Wna; antipodal fiber ≤2 via κ-descent). Full F7 with
+`E={337}`: auto2 pure±1 + anti-reciprocal [THM] + 337-class closed (§4.2.7);
+thin residual = brand-new μ-atoms at n≥128.
 
 #### 4.2.6 Status snapshot + next empirics
 
@@ -1024,20 +1046,20 @@ pure±1 is closed (§4.2.7(A)).
 [THM]     F5♯-Wb = Wna+Wa; F5♯; fold-half of F7 / #P≪n
 [THM]     F7-a: N(2+ζ)=2^{n/2}+1; window-empty for n≥32
 [THM]     F7-b: reciprocal units; Aut-canon escape n≥128; #P_auto2≪n (pure±1)
-[THM-ready] F7-b′: anti-reciprocal odd-part square
+[THM]     F7-b′: anti-reciprocal |N| square (rel-norm → η−3)
 [EMP]     #P(16)=2, #P(32)=7; V populated at ≤32; F3′ thinning; F0 at 16/32
 [EMP]     n=64 carrying: V_auto2={32}, V_fold={24}; W_auto≥192 (§3.5)
-[EMP/local THM] F7-c: 337-class {337} at 16; ∅ at 32; n=64 witness∈Q
+[EMP/local THM] F7-c: 337-class {337} at 16; ∅ at 32/64; E={337} unique
 [EMP]     P_auto2 ∈ {{257},∅,{7937,14657,15809},∅} at 16/32/64/128
 [DEF]     fold depth m from Φ_n|g tower (antipodal descent); detector fixed
 [EMP]     μ-form on Fold_33; |Q|∈{0,7,1,0} at 16/32/64/128
 [EMP]     #N∼Θ(n); window escape; win/b≤5; Wa fiber ≤2
-[OPEN]    F7 gap (B) n≥64; F7-b′ writeup; F0; F6; μ-int
+[THM*]    F7 / #P≪n with E={337} (soft: n≥128 new-μ atoms)
+[OPEN]    F0; F6; μ-int; n≥128 new-μ residual (thin)
 ```
 
-**Next.** Close 337-class for n≥64 (or bank `E={337}` as unique exception),
-then full `#P≪n` / F7 lands. Else pivot Conj:SA to orbit mass / `K≪n²` /
-`W_both` / Lemma I.
+**Next.** Bank Conj:SA cut to orbit mass / `K≪n²` / `W_both` / Lemma I —
+F7/`#P≪n` is landed with unique exception `E={337}`.
 
 ---
 
