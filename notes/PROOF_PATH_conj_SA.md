@@ -236,6 +236,64 @@ computational escape.** `[DERIV]`
 
 ---
 
+## 4c. `T` measured directly — normalization pinned, obligation weaker than I claimed
+
+Rather than infer `T` from aggregates (which I mis-normalized three times), enumerate the
+`(Σ,Σ²)`-collisions at a hot prime and group them under the **explicit** group
+*scaling `e↦ce`* × *translation `e↦e+t`* (`experiments/c1_T_orbit_count.py`).
+
+| `n` | `p` | colliding pairs | **`T` = #Aut-orbits** | orbit sizes |
+|---|---|---|---|---|
+| 16 | 337 | **16** | **1** | {16} |
+| 16 | 257 | 8 | 1 | {8} |
+| 32 | **1217** | **64** | **2** | {32, 32} |
+| 32 | 1249 | 32 | 1 | {32} |
+| 32 | 1409 | 0 | 0 | — |
+| 32 | 2113 | 32 | 1 | {32} |
+| 64 | **7937** | **1088** | **18** | {64×16, 32×2} |
+| 64 | 14657 | 160 | 3 | {64×2, 32} |
+| 64 | 15809 | 224 | 4 | {64×3, 32} |
+
+### Normalization, settled
+
+The colliding-pair counts **16, 64, 1088** reproduce `c1_chebotarev_exc.md`'s published
+`K_class(16,337)=16`, `K_class(32,1217)=64`, `K_class(64,7937)=1088` **exactly**. So
+
+> **`K_class(p)` = the number of colliding pairs**, not an orbit size — and `T` is the number of
+> Aut-orbits among them. My earlier readings (`K_class ≈ |Aut-orbit|`, hence `T ≈ 1` or `T ≈ 4Exc/n²
+> ≈ 72`) were both wrong; the direct count settles it and agrees with the corpus at every
+> checkpoint.
+
+### The obligation is `T = O(n)`, not `T = O(1)`
+
+Measured orbit sizes are `≤ n` (8, 16, 32, 64 — never `n²/4`). So `K_class ≤ T·n`, and with
+`Exc = c·n·K_class`,
+
+```text
+Exc(p)  ≤  c · T · n²        ⟹        Conj:SA  ⟸  T = O(n).
+```
+
+`[CORRECTION]` §1 and §4 asked for `T = O(1)`. **`T = O(n)` suffices**, and the measured values
+sit far below it: `T ≤ 18` against `n = 64`.
+
+### But it is a restatement, not yet a bound
+
+`T = O(n)` together with orbit size `≥ n/2` (measured) gives `K_class = O(n²)`, which *is*
+Conj:SA. So the reduction is only as good as an **independent** bound on `T`. The cleanest open
+form the thread has produced:
+
+> **Bound the number of Aut-orbits of `(Σ,Σ²)`-collisions at a hot prime.**
+
+That is `T` with no normalization ambiguity left, and it is directly computable at any `(n,p)`.
+
+### The spike is exceptional again
+
+At `n=64`: `T = 18` for `7937` against `3` and `4` for `14657`, `15809`. Typical `T` runs
+`1, 1, 2, 1, 1, 3, 4` across `n = 16…64` — plausibly `O(1)` or `O(log n)` — with `7937` a `4–6×`
+outlier, the same exceptional-prime signature as `Exc/n³` (§0) and the `Fermat` maximisers.
+
+---
+
 ## 5. The lens table — what each reaches, and what it cannot
 
 | lens | reaches | verdict |
