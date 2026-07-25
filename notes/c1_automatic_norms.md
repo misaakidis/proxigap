@@ -359,7 +359,7 @@ W_auto(n) ≤ (# distinct |N| with odd ∈ [n²,4n²]) · max Aut-orbit  ≪ n
 | sparse raw filter | OK | OK | misses auto2 | need antipodal/`β` |
 | house / shell (F1–F2) | — | — | — | **[THM]** §4.2 |
 | General `#P(n) ≪ n` | — | — | — | **[OPEN]** |
-| Fold selector F4 | shallow OK | shallow OK | deep `3n/8` | **[COND/OPEN]** |
+| Fold selector F4 | shallow OK | shallow OK | deep `3n/8` | **[COND]** ★'+detector §4.2.3 |
 
 **Net:** Carrying GT at `n=64` repairs the sparse-only scare: `V_auto2={n/2}`
 holds; fold is **deep** (`3n/8`) not `n/4+O(1)`. Still `O(1)` packages and
@@ -378,8 +378,9 @@ V_auto2(n) = { n/2 }                         # [THM] antipodal §1.1
 
 base(m) = n/2 − n/2^m                         # fold depth m≥2
 V_fold(n) = ⋃_m (base(m) + R_m)
-          R_2 = {1,2},   R_3 ⊆ {0,1,2} (emp {0})
+          R_2 = {1,2},   R_3 = {0} (emp; N(β) odd)
 V(n) = V_auto2(n) ∪ V_fold(n)
+# depth m from Φ_n|g tower: see §4.2.3 / c1_fold_depth.py
 ```
 
 | `m` | period | n=16 | n=32 | n=64 |
@@ -388,7 +389,7 @@ V(n) = V_auto2(n) ∪ V_fold(n)
 | 3 | `n/8` | — | — | 24 ✓ |
 | auto2 | — | 8 ✓ | — | 32 ✓ |
 
-See §4.2.3 for Conditional Lemma F4.
+See §4.2.3 for Conditional Lemma F4 (Identity ★', fixed depth detector).
 ### 4.2 Lemma F attack plan — quantitative sketch
 
 #### 4.2.0 Definitions
@@ -488,7 +489,7 @@ exit the window.
 **Corollary (weak #P).** `#P(n) ≤ #𝒫(n) = O(n^3)` [THM from F3]. Target:
 replace by `#P(n) ≪ n` via F2+F4+F5.
 
-#### 4.2.3 Fold selector F4 — depth-dependent [EMP → COND]
+#### 4.2.3 Fold selector F4 — depth-dependent [EMP → COND, detector fixed]
 
 **Background [THM].** In `ℤ[ζ_{2^v}]` (`v≥2`): `𝔭=(λ)`, `λ=1−ζ`,
 `(2)=𝔭^{n/4}`, `N(λ)=2`, and `v₂(|N(α)|)=v_𝔭(α)` on the relevant locus.
@@ -496,41 +497,97 @@ replace by `#P(n) ≪ n` via F2+F4+F5.
 **Auto2 [THM].** Antipodal ⇒ `v₂=n/2` when `N(β)` odd. Populates
 `V_auto2={n/2}` exactly (§1.1; n=64 atoms in §3.5).
 
-**Depth index `m`.** Let `m≥2` be the deepest dyadic period appearing in the
-fold template (`ζ^{n/2^m}` structurally present; `m=2` quarter, `m=3` eighth).
+**Objects from `Φ_n|g` alone** (no template matching). Script:
+`experiments/c1_fold_depth.py`; helpers in `c1_chebotarev_char0_lib.py`.
+
+```text
+g  := double_exponents(f)          # always even-supported
+fold_char0  ⟺  Φ_n | g             # g(e)=g(e+n/2)
+h  := sym_half(g) on [0, n/2)      # equal antipodes
+hr := remap_even(h)                # e=2t ↦ t, lives on ℤ[ζ_{n/4}]
+```
+
+Since `g` is even-supported, `h(η)=hr(η²)` lies in the quarter-field, and
+`|N_{n/2}(h)| = |N_{n/4}(hr)|²` (subfield norm square).
+
+**Identity ★' [EMP all known packs → THM-ready].** For every carrying
+`fold_char0` sample tested (n=16 fold; all 7 n=32 packs; n=64 fold):
+
+```text
+v₂(|N_n(f)|) = n/4 + v₂(|N_{n/4}(hr)|).
+```
+
+Equivalently `|N_n(f)| = 2^{n/4} · |N_{n/4}(hr)| · q_odd` with `q_odd` odd
+(window prime on the known packs). The `n/4` is the forced 2-power from the
+`Φ_n|g` fold; the residual is exactly the quarter-field content's own `v₂`.
+
+*Proof sketch (gap = make ★' unconditional).* Relative norm
+`γ=f(ζ)f(−ζ)=E(η)²−η O(η)² ∈ ℚ(ζ_{n/2})` has `|N(γ)|=|N(f)|`. The
+digit sums `A(t)=f(t)+f(t+n/2)` equal `hr` on `[0,n/4)` with
+`A(t)=A(t+n/4)` (the `Φ_n|g` constraint), so the doubling image vanishes
+via `1+η^{n/4}=0`. Remaining claim: this forces
+`v_{λ_{n/2}}(γ)=n/4 + v_{λ_{n/4}}(hr)`. Emp-verified; algebraic closure open.
+
+**Depth `m` from the doubling tower [DEF, emp-closed].**
 
 ```text
 base(m) := n/2 − n/2^m = n(2^{m−1} − 1)/2^m
+
+m = 2  if hr is not antipodal on n/4
+m = 3  if hr is antipodal on n/4          # Φ then auto2
+m ≥ 4  if hr itself admits further Φ-folds (not yet seen)
 ```
 
-| `m` | period | `base(m)` | emp residual `r` | emp `v₂` |
-|---:|---|---|---|---|
-| 2 | `n/4` | `n/4` | `{1,2}` | `n/4+{1,2}` at n≤32 |
-| 3 | `n/8` | `3n/8` | `{0}` (so far) | `3n/8` at n=64 |
+Naive detector (count only consecutive `Φ`-preserving doublings of `g`)
+recovers `m=2` for all n≤32 packs but **stalls at m=2 for n=64**: after
+`Φ_64|g`, the half `h={6:−1,22:1}` is **antipodal** on 32 (so
+`double(h)=∅`), not `Φ`-symmetric. Fixed detector counts that auto2 descent.
+
+| `m` | period | `base(m)` | `hr` structure | residual `R_m` | emp `v₂` |
+|---:|---|---|---|---|---|
+| 2 | `n/4` | `n/4` | not antipodal | `{1,2}=v₂(N(hr))` | `n/4+{1,2}` at n≤32 |
+| 3 | `n/8` | `3n/8` | antipodal, `N(β)` odd | `{0}` | `3n/8` at n=64 |
+
+**Derivation of `v₂=base(m)+r` from ★'.**
+
+- `m=2`: `v₂(f)=n/4 + v₂(N(hr))` with emp `v₂(N(hr))∈{1,2}` ⇒
+  `V_fold ⊇ n/4+R_2`.
+- `m=3`: `hr` antipodal on `n/4` ⇒ `|N(hr)|=2^{(n/4)/2}|N(β)|=2^{n/8}` when
+  `N(β)` odd ⇒ `v₂(f)=n/4+n/8=3n/8=base(3)`.
+
+So
+
+```text
+V_fold(n) = ⋃_m (base(m) + R_m),   R_2={1,2},   R_3={0} (emp).
+```
 
 **Conditional Lemma F4 (depth-m fold selector).** If every window
-`fold_char0` package has a well-defined depth `m≥2` and
+`fold_char0` package has tower-depth `m≥2` as above and Identity ★' holds
+in general, then
 
 ```text
-α = λ^{base(m)} · u,   v_𝔭(u) ∈ R_m
-```
-
-with `R_2={1,2}` and `R_3⊆{0,1,2}` (emp `R_3={0}`), then
-
-```text
+α = λ^{base(m)} · u,   v_𝔭(u) ∈ R_m,
 v₂(|N(α)|) ∈ base(m) + R_m ⊆ V_fold(n).
 ```
 
-**Emp check.**
+**Emp check (fixed detector).**
 
-| n | package | period marks | `m` | `base+r` | `v₂` |
+| n | package | `hr` | `m` | `base+r` | `v₂` |
 |---:|---|---|---:|---|---:|
-| 16 | `2^5·337` | `ζ^4` | 2 | 4+1 | 5 ✓ |
-| 32 | `2^9·q` / `2^{10}·q` | all have `ζ^8` | 2 | 8+{1,2} | 9,10 ✓ |
-| 64 | `2^{24}·15809` | sparse has `ζ^8,ζ^{16},ζ^{24}` | 3 | 24+0 | 24 ✓ |
+| 16 | `2^5·337` | `{0:1,1:−1}` | 2 | 4+1 | 5 ✓ |
+| 32 | `2^9·q` / `2^{10}·q` | 2-sparse, not anti | 2 | 8+{1,2} | 9,10 ✓ |
+| 64 | `2^{24}·15809` | `{3:−1,11:1}` anti on 16 | 3 | 24+0 | 24 ✓ |
 
-**Hardest gap.** Prove existence of depth `m` and residual set `R_m` from the
-fold condition `Φ_n|g` alone (not from template matching). Then F5.
+n=64 chain detail: `g={6,22,38,54}` with `Φ_64|g`; `h={6:−1,22:1}`
+antipodal on 32; `hr={3:−1,11:1}` antipodal on 16 with `β={3:−1}`,
+`|N_{16}(hr)|=2^8`. Sparse witness `1−2ζ−ζ⁸−ζ¹⁶+ζ²⁴` shares `|N|` and
+marks `ζ^{n/8}`, but is **not** `Φ|g` (depth detector returns `None`);
+true carrying samples are the `Φ|g` inputs.
+
+**Status.** Depth definition + detector: **done** (all known packs).
+Identity ★' + `v₂=base(m)+r`: **derived from ★', emp-closed, proof of ★'
+still open**. Residual finiteness `R_m` from `Φ_n|g` alone: still the
+analytic gap before F5.
 
 #### 4.2.4 Lemmas to prove (numbered) + tags
 
@@ -541,7 +598,7 @@ fold condition `Φ_n|g` alone (not from template matching). Then F5.
 | **F2** | Window + `v₂∈V_*(n)` ⇒ `M(α)` in thin shell | **[THM]** | F1 |
 | **F3** | `#𝒫(n) = O(n^3)` | **[THM]** | combinatorics |
 | **F3′** | Arch shell + `v₂`-cut collapses most of `𝒫` | [EMP] | n=16 |
-| **F4** | Fold depth `m` ⇒ `v₂ ∈ base(m)+R_m` | **[COND]** §4.2.3 | `Φ_n\|g` → depth |
+| **F4** | Fold depth `m` ⇒ `v₂ ∈ base(m)+R_m` | **[COND]** ★' emp; detector fixed | prove ★' |
 | **F5** | `#` high-`v₂` package odds in shell `≪ n` | [OPEN] | F2+F4 |
 | **F6** | `W_auto(n) ≤ #P(n)·n` | [EMP] → [OPEN easy] | Aut |
 | **F7** | `#P(n) ≪ n` | [OPEN] load-bearing | F3′+F5 |
@@ -584,15 +641,15 @@ Weakest inequality that closes Conj:SA on the auto branch:
 ```text
 [THM]     F1 house, F2 shell band, F3 cardinality, §1.1 auto2 v₂=n/2
 [EMP]     #P(16)=2, #P(32)=7; V populated at ≤32; F3′ thinning; F0 at 16/32
-[EMP]     n=64: ≤5-sparse V(64) empty; high v₂=24 at 15809 (§3.4)
-[COND]    F4 fold selector (pair at ≤32; formula TBD at 64)
-[OPEN]    F5/F7 (#P ≪ n); F0 general; F6 orbit bound; 64 package-class GT
+[EMP]     n=64 carrying: V_auto2={32}, V_fold={24}; W_auto≥192 (§3.5)
+[DEF]     fold depth m from Φ_n|g tower (antipodal descent); detector fixed
+[EMP]     Identity ★' on all known fold packs; v₂=base(m)+r
+[COND]    F4: needs unconditional ★' (+ R_m finiteness)
+[OPEN]    F5/F7 (#P ≪ n); F0 general; F6 orbit bound
 ```
 
-**Next empirics** (do not disturb running half-field / sparse jobs): targeted
-package-class shapes at 64 (force `ζ^{16}` / antipodal lifts); Aut-rep sample
-for `W_auto(64)` ground truth. Light Norm checks only on closed templates
-(done above).
+**Next.** Prove Identity ★' (`v₂(N_n(f))=n/4+v₂(N_{n/4}(hr))`) from
+`Φ_n|g` alone; then F5 (`#` high-`v₂` package odds in shell `≪ n`).
 
 ---
 
@@ -601,4 +658,5 @@ for `W_auto(64)` ground truth. Light Norm checks only on closed templates
 - `notes/c1_fold_sieve.md` §§8–9
 - `notes/c1_wboth_n32.md`
 - `notes/targetE_relative_norm_exact.md`
-- `experiments/c1_automatic_kinds.py`, `c1_sparse_window_census.py`, `norm_rung_check.py`
+- `experiments/c1_automatic_kinds.py`, `c1_sparse_window_census.py`,
+  `c1_fold_depth.py`, `c1_n64_carrying_census.py`, `norm_rung_check.py`
