@@ -359,7 +359,7 @@ W_auto(n) ≤ (# distinct |N| with odd ∈ [n²,4n²]) · max Aut-orbit  ≪ n
 | sparse raw filter | OK | OK | misses auto2 | need antipodal/`β` |
 | house / shell (F1–F2) | — | — | — | **[THM]** §4.2 |
 | General `#P(n) ≪ n` | — | — | — | **[OPEN]** |
-| Fold selector F4 | shallow OK | shallow OK | deep `3n/8` | **[COND]** ★'=NC+L §4.2.3 |
+| Fold selector F4 | shallow OK | shallow OK | deep `3n/8` | **[THM Aut-rep 3+3]** §4.2.3 |
 
 **Net:** Carrying GT at `n=64` repairs the sparse-only scare: `V_auto2={n/2}`
 holds; fold is **deep** (`3n/8`) not `n/4+O(1)`. Still `O(1)` packages and
@@ -389,7 +389,7 @@ V(n) = V_auto2(n) ∪ V_fold(n)
 | 3 | `n/8` | — | — | 24 ✓ |
 | auto2 | — | 8 ✓ | — | 32 ✓ |
 
-See §4.2.3 for Conditional Lemma F4 (★'=NC+L; detector fixed).
+See §4.2.3 for Lemma F4 [THM on Aut-rep 3+3] (★'=NC+L; detector fixed).
 ### 4.2 Lemma F attack plan — quantitative sketch
 
 #### 4.2.0 Definitions
@@ -489,7 +489,7 @@ exit the window.
 **Corollary (weak #P).** `#P(n) ≤ #𝒫(n) = O(n^3)` [THM from F3]. Target:
 replace by `#P(n) ≪ n` via F2+F4+F5.
 
-#### 4.2.3 Fold selector F4 — depth-dependent [EMP → COND under ★'=NC+L]
+#### 4.2.3 Fold selector F4 — depth-dependent [THM on Aut-rep 3+3]
 
 **Background [THM].** In `ℤ[ζ_{2^v}]` (`v≥2`): `𝔭=(λ)`, `λ=1−ζ`,
 `(2)=𝔭^{n/2}`, `N(λ)=2`, and `v₂(|N(α)|)=v_𝔭(α)` (unique prime above 2,
@@ -521,22 +521,23 @@ Write `A(t)=f(t)+f(t+n/2)`, `ũ=∑_{t<n/2} f(t+n/2) ζ^t`, and
 
 **Identity ★' — algebraic status.**
 
-Emp on all 9 carrying packs:
+On all 9 carrying packs (and all opposite-sign 2-sparse pure folds):
 
 ```text
 v₂(|N_n(f)|) = n/4 + v₂(|N_{n/4}(hr)|).
 ```
 
 Unconditional ★' on *all* `fold_char0` is **FALSE** (counterexamples:
-pure folds with `hr={0:2}` at n=16,32 — `v₂` overshoots the prediction;
-Lemma L fails for rational 2-powers). Sharpened factorization:
+`hr={0:2}` — L fails for rational 2-powers; same-sign `hr={0:1,n/8:1}`
+vanishes in the quarter-field; `4+4` Aut-reps can escape opp2). Sharpened
+factorization:
 
 | step | statement | tag |
 |---|---|---|
 | **γ=2δ** | `γ=f(ζ)f(−ζ)=2δ ∈ 2ℤ[ζ_{n/2}]` (`n≥8`); hence `|N_n(f)|=2^{n/4}\|N(δ)\|` exactly | **[THM]** |
 | **NC** | if `v_𝔭(hr̃)<n/4` then `v_𝔭(f)=n/4+v_𝔭(hr̃)` (no cancel vs `2ũ`, since `v(2ũ)≥n/2`) | **[THM]** |
-| **L** | `v_𝔭(hr̃)=v₂(\|N_{n/4}(hr)\|)` (equal-level) | **[EMP packs / ±1-sparse; open in general]** |
-| **μ** | `N_{n/2→n/4}(δ)=hr·μ` with `N(μ)` odd (`=odd(N(f))` on packs) | **[EMP all 9 packs]** |
+| **L** | `v_𝔭(hr̃)=v₂(\|N_{n/4}(hr)\|)` on Aut-rep 3+3 / opp2 | **[THM]** §below |
+| **μ** | `N_{n/2→n/4}(δ)=hr·μ` with `N(μ)` odd (`=odd(N(f))` on packs) | **[EMP all 9 packs + opp2 pure]** |
 
 **Proof of γ=2δ.** With `n/4` even (`n≥8`), write
 `f(ζ)=(1+ζ^{n/4})S+2U` (periodization of `B` mod 2 under fold). Then
@@ -546,17 +547,45 @@ Lemma L fails for rational 2-powers). Sharpened factorization:
 **Proof of NC.** From ★-decomp: `v((1+ζ^{n/4})hr̃)=n/4+v(hr̃)` and
 `v(2ũ)≥n/2`. Strict inequality when `v(hr̃)<n/4` ⇒ no cancellation. ∎
 
-**★' = NC + L [THM under named hyps].** Combine: under NC,
-`v₂(|N(f)|)=n/4+v_𝔭(hr̃)`; under L this equals `n/4+v₂(|N_{n/4}(hr)|)`.
+**Aut-rep hypothesis (excludes the counterexamples).** A digit vector is
+**3+3 Aut-rep** if it has exactly three `+1` and three `−1`. Under
+`fold_char0`:
 
-Equivalently (μ-form, stronger emp): `|N_n(f)|=2^{n/4}·|N(hr)|·|N(μ)|` with
-`N(μ)` odd ⇒ ★' with no separate NC call.
+- `A(t)=f(t)+f(t+n/2)` is period-`n/4`, `hr=A|[0,n/4)`, and `∑ hr = 0`.
+- Weight: `∑_{t<n/2}|A(t)| ≤ ∑ |f| = 6`, but LHS `= 2S` with
+  `S=∑|hr|`, so `S ≤ 3`.
+- Digit vectors with coeffs in `{−2,…,2}`, `S≤3`, `∑hr=0`: only **empty**
+  or **opposite-sign 2-sparse ±1** (`hr = ε(ζ^a − ζ^b)`, `0≤a<b<n/4`).
 
-On Aut-rep / carrying packs: L and μ both hold (verified
-`c1_fold_depth.py`); NC holds because sparse `hr` has
-`v₂(N(hr))∈{1,2}` or `n/8` (antipodal), all `<n/4`.
+(Verified exhaustive at n=16: 1984 fold 3+3 → 448 empty + 1536 opp2, zero
+other. `4+4` escapes: can produce `{0:1,1:1,2:−1,3:−1}`, `{0:2,1:−2}`,
+etc.) So the Aut-rep hyp that excludes `{0:2^k}` / same-sign zeros /
+mixed-content L-failures is precisely **3+3**.
 
-**Depth `m` from the doubling tower [DEF, emp-closed].**
+**Proof of Lemma L on opp2.** Let `hr̃ = ε(ζ_n^a − ζ_n^b)` and
+`hr = ε(ζ_q^a − ζ_q^b)` with `q=n/4`, `0≤a<b<q`. Standard 2-power formula
+`v_λ(1−ζ_m^d) = 2^{v₂(d)}` (any `m=2^v≥4`, `d ≢ 0 mod m`) gives
+
+```text
+v_𝔭_n(hr̃) = 2^{v₂(b−a)} = v_𝔭_q(hr),
+```
+
+since `0 < b−a < q` so neither element vanishes. (Antipodal case
+`b−a=q/2=n/8`: quarter-field element becomes `±2 ζ^a`, still nonzero with
+valuation `n/8`.) Hence L. Verified for all opp2 at n≤128 via `v_lambda`. ∎
+
+**★' = NC + L [THM on Aut-rep 3+3 locus].** For opp2, valuation
+`2^{v₂(b−a)} ≤ n/8 < n/4`, so NC applies, and
+
+```text
+v₂(|N(f)|) = n/4 + v_𝔭(hr̃) = n/4 + v₂(|N_{n/4}(hr)|).
+```
+
+Equivalently (μ-form, still emp): `|N_n(f)|=2^{n/4}·|N(hr)|·|N(μ)|` with
+`N(μ)` odd ⇒ ★' with no separate NC call. On packs / opp2 pure: μ holds
+(`N(μ)=1` for pure folds; `N(μ)=q` for carrying packs).
+
+**Depth `m` from the doubling tower [DEF].**
 
 ```text
 base(m) := n/2 − n/2^m = n(2^{m−1} − 1)/2^m
@@ -571,44 +600,48 @@ recovers `m=2` for all n≤32 packs but **stalls at m=2 for n=64**: after
 `Φ_64|g`, the half `h={6:−1,22:1}` is **antipodal** on 32 (so
 `double(h)=∅`), not `Φ`-symmetric. Fixed detector counts that auto2 descent.
 
-| `m` | period | `base(m)` | `hr` structure | residual `R_m` | emp `v₂` |
+On Aut-rep opp2, residual valuations are forced:
+
+```text
+R_2(n) = {2^j : 0 ≤ j ≤ v₂(n)−4} = {1, 2, 4, …, n/16}
+R_3(n) = {0}   when N(β) odd (antipodal ⇒ v₂(N(hr))=n/8)
+```
+
+(At n=16: `R_2={1}`; n=32: `{1,2}`; n=64: `{1,2,4}`. Earlier emp
+`R_2={1,2}` was the n≤32 slice.)
+
+| `m` | period | `base(m)` | `hr` structure | residual `R_m` | `v₂` |
 |---:|---|---|---|---|---|
-| 2 | `n/4` | `n/4` | not antipodal | `{1,2}=v₂(N(hr))` | `n/4+{1,2}` at n≤32 |
-| 3 | `n/8` | `3n/8` | antipodal, `N(β)` odd | `{0}` | `3n/8` at n=64 |
+| 2 | `n/4` | `n/4` | opp2, not anti | `R_2(n)` [THM] | `n/4+R_2` |
+| 3 | `n/8` | `3n/8` | opp2 anti, `N(β)` odd | `{0}` | `3n/8` |
 
 **Derivation of `v₂=base(m)+r` from ★'.**
 
-- `m=2`: `v₂(f)=n/4 + v₂(N(hr))` with emp `v₂(N(hr))∈{1,2}` ⇒
-  `V_fold ⊇ n/4+R_2`.
-- `m=3`: `hr` antipodal on `n/4` ⇒ `|N(hr)|=2^{(n/4)/2}|N(β)|=2^{n/8}` when
-  `N(β)` odd ⇒ `v₂(f)=n/4+n/8=3n/8=base(3)`.
+- `m=2`: `v₂(f)=n/4 + 2^{v₂(b−a)}` with `b−a ≠ n/8` ⇒ residual in `R_2(n)`.
+- `m=3`: `hr` antipodal ⇒ `|N(hr)|=2^{n/8}` when `N(β)` odd ⇒
+  `v₂(f)=n/4+n/8=3n/8=base(3)`.
 
-So
-
-```text
-V_fold(n) = ⋃_m (base(m) + R_m),   R_2={1,2},   R_3={0} (emp).
-```
-
-**Conditional Lemma F4 (depth-m fold selector).** If every window
-`fold_char0` package has tower-depth `m≥2` as above and Identity ★'
-holds (i.e. NC+L, or the μ-form), then
+So on the Aut-rep locus
 
 ```text
-α = λ^{base(m)} · u,   v_𝔭(u) ∈ R_m,
-v₂(|N(α)|) ∈ base(m) + R_m ⊆ V_fold(n).
+V_fold(n) = ⋃_m (base(m) + R_m(n)).
 ```
 
-F4 is now **theorem under named hyp ★'=NC+L** (both emp-closed on the
-Aut-rep locus; NC is THM whenever `v₂(N(hr))<n/4`, which sparse packages
-satisfy). Remaining F4 gap = prove Lemma L on the Aut-rep / sparse locus
-(or prove the μ-form).
+**Lemma F4 (depth-m fold selector) [THM on Aut-rep 3+3].** Every window
+`fold_char0` 3+3 Aut-rep has tower-depth `m≥2` as above and Identity ★'
+(NC+L), hence
+
+```text
+α = λ^{base(m)} · u,   v_𝔭(u) ∈ R_m(n),
+v₂(|N(α)|) ∈ base(m) + R_m(n) ⊆ V_fold(n).
+```
 
 **Emp check (fixed detector).**
 
 | n | package | `hr` | `m` | `base+r` | `v₂` |
 |---:|---|---|---:|---|---:|
 | 16 | `2^5·337` | `{0:1,1:−1}` | 2 | 4+1 | 5 ✓ |
-| 32 | `2^9·q` / `2^{10}·q` | 2-sparse, not anti | 2 | 8+{1,2} | 9,10 ✓ |
+| 32 | `2^9·q` / `2^{10}·q` | opp2, not anti | 2 | 8+{1,2} | 9,10 ✓ |
 | 64 | `2^{24}·15809` | `{3:−1,11:1}` anti on 16 | 3 | 24+0 | 24 ✓ |
 
 n=64 chain detail: `g={6,22,38,54}` with `Φ_64|g`; `h={6:−1,22:1}`
@@ -617,30 +650,28 @@ antipodal on 32; `hr={3:−1,11:1}` antipodal on 16 with `β={3:−1}`,
 marks `ζ^{n/8}`, but is **not** `Φ|g` (depth detector returns `None`);
 true carrying samples are the `Φ|g` inputs.
 
-**Status.** Depth definition + detector: **done**. γ=2δ and NC: **[THM]**.
-★' = NC+L: **theorem under L** (L emp on packs; open as general lemma).
-μ-form: **emp on packs**, implies ★' directly. Residual finiteness `R_m`
-from `Φ_n|g` alone: still the analytic gap before F5.
+**Status.** Depth definition + detector: **done**. γ=2δ, NC, L (opp2 /
+Aut-rep 3+3): **[THM]**. ★' and F4: **[THM on Aut-rep 3+3 locus]**.
+μ-form: **emp** (implies ★' directly; used for F5). Residual `R_m(n)`:
+**[THM]** from opp2 distance formula.
 
 ##### F5 sketch / obstruction
 
 F5 asks `#` high-`v₂` package odds in the F2 shell `≪ n`. Under F4
-(`v₂ ∈ base(m)+R_m`) + F2 (thin archimedean shell), the candidates are
-digit vectors whose quarter-content `hr` has `v₂(N(hr))∈ R_m` and house
-in the shell band.
+(`v₂ ∈ base(m)+R_m`) + F2 (thin archimedean shell), candidates are 3+3
+Aut-rep folds whose opp2 `hr` has `v₂(N(hr))∈ R_m` and house in the shell.
 
-- `m=2`: `hr` not antipodal, `v₂(N(hr))∈{1,2}` — typically 2-sparse
-  `±1` differences on `ℤ[ζ_{n/4}]` (emp). Count of such with odd part
-  window-prime is the F5 cut; at n≤32 this yields `#P_fold ≤ 7`.
-- `m=3`: `hr` antipodal with `N(β)` odd ⇒ `v₂` pinned at `3n/8`; further
-  thinned by auto2 structure on the quarter-field.
+- `m=2`: `hr=ε(ζ^a−ζ^b)` with `b−a ≠ n/8`, residual `2^{v₂(b−a)}∈R_2(n)`.
+  Count with package odd = window-prime is the F5 cut; at n≤32,
+  `#P_fold ≤ 7`.
+- `m=3`: antipodal opp2 with `N(β)` odd ⇒ `v₂` pinned at `3n/8`.
 
-**Obstruction to close F5 now:** need a uniform bound on
-`#{hr : v₂(N_{n/4}(hr))∈R_m, M(hr) in shell, odd(N) prime ∈[n²,4n²]}`
-without enumerating Aut-reps. The μ-form says each such package odd equals
-`N(μ)` for an integral quotient `N_rel(δ)/hr`; bounding those μ's of house
-`≪ 1` in the shell is the remaining analytic step (same shape as F3′
-thinning, not yet theorem).
+**Obstruction to close F5 now (banked):** μ-form gives package odd =
+`N(μ)` for integral `μ = N_rel(δ)/hr`. Need a uniform **house-bound on μ**
+(emp `house(μ) ≤ 16` on the 9 packs; pure folds have `N(μ)=1`) so that
+only O(1) or ≪n many μ can hit a window-prime norm — same shape as F3′
+thinning, not yet theorem. Equivalent combinatorial cut: count opp2 pairs
+`(a,b)` whose carrying lift has `odd(N(f))` prime in `[n²,4n²]`.
 
 #### 4.2.4 Lemmas to prove (numbered) + tags
 
@@ -651,8 +682,8 @@ thinning, not yet theorem).
 | **F2** | Window + `v₂∈V_*(n)` ⇒ `M(α)` in thin shell | **[THM]** | F1 |
 | **F3** | `#𝒫(n) = O(n^3)` | **[THM]** | combinatorics |
 | **F3′** | Arch shell + `v₂`-cut collapses most of `𝒫` | [EMP] | n=16 |
-| **F4** | Fold depth `m` ⇒ `v₂ ∈ base(m)+R_m` | **[COND]** ★'=NC+L (NC THM; L emp) | prove L or μ |
-| **F5** | `#` high-`v₂` package odds in shell `≪ n` | [OPEN] | F2+F4; bound μ |
+| **F4** | Fold depth `m` ⇒ `v₂ ∈ base(m)+R_m` | **[THM Aut-rep 3+3]** ★'=NC+L | — |
+| **F5** | `#` high-`v₂` package odds in shell `≪ n` | [OPEN] | F2+F4; house-bound μ |
 | **F6** | `W_auto(n) ≤ #P(n)·n` | [EMP] → [OPEN easy] | Aut |
 | **F7** | `#P(n) ≪ n` | [OPEN] load-bearing | F3′+F5 |
 
@@ -693,17 +724,17 @@ Weakest inequality that closes Conj:SA on the auto branch:
 
 ```text
 [THM]     F1 house, F2 shell band, F3 cardinality, §1.1 auto2 v₂=n/2
-[THM]     ★-decomp, γ=2δ, NC (v(hr̃)<n/4 ⇒ v(f)=n/4+v(hr̃))
+[THM]     ★-decomp, γ=2δ, NC, Lemma L on opp2 / Aut-rep 3+3
+[THM]     ★' and F4 on Aut-rep 3+3 locus; R_2(n)={1,2,…,n/16}
 [EMP]     #P(16)=2, #P(32)=7; V populated at ≤32; F3′ thinning; F0 at 16/32
 [EMP]     n=64 carrying: V_auto2={32}, V_fold={24}; W_auto≥192 (§3.5)
 [DEF]     fold depth m from Φ_n|g tower (antipodal descent); detector fixed
-[EMP]     Lemma L + μ-form on all known fold packs; ★' holds there
-[COND]    F4: ★'=NC+L (needs L or μ on Aut-rep locus); R_m finiteness
-[OPEN]    F5/F7 (#P ≪ n); F0 general; F6 orbit bound
+[EMP]     μ-form on packs + opp2 pure (N(μ)=odd(N(f)))
+[OPEN]    F5/F7 (#P ≪ n via house-bound on μ); F0 general; F6 orbit bound
 ```
 
-**Next.** Prove Lemma L (or μ-form) on sparse/Aut-rep `hr`; then F5
-(`#` high-`v₂` package odds in shell `≪ n`) via house-bound on μ.
+**Next.** F5: house-bound on `μ = N_rel(δ)/hr` (or count opp2 carrying
+lifts with window-prime odd norm) ⇒ `#P ≪ n`.
 
 ---
 

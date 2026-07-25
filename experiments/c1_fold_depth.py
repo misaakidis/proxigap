@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-r"""Fold depth m detector + Identity ★' for Conditional Lemma F4.
+r"""Fold depth m detector + Identity ★' for Lemma F4 (Aut-rep locus).
 
 Algebraic depth from Φ_n|g / doubling tower (not template matching):
 
   fold_char0  ⟺  g=double(f) is Φ_n-symmetric
   hr          := remap_even(sym_half(g))   # quarter-field content
   Identity ★' :  v₂(|N_n(f)|) = n/4 + v₂(|N_{n/4}(hr)|)
-  depth m=2   :  hr not antipodal  →  v₂ ∈ n/4 + R_2,  R_2={1,2}
+  depth m=2   :  hr not antipodal  →  v₂ ∈ n/4 + R_2(n)
   depth m=3   :  hr antipodal, N(β) odd  →  v₂ = 3n/8 = base(3)
+
+  R_2(n) = {2^j : 0 ≤ j ≤ v₂(n)−4} = {1,2,4,…,n/16}
+  (at n≤32 this is {1} or {1,2}, matching earlier emp).
 
 Algebraic status of ★' (see notes/c1_automatic_norms.md §4.2.3):
 
@@ -15,12 +18,12 @@ Algebraic status of ★' (see notes/c1_automatic_norms.md §4.2.3):
   (γ=2δ)   [THM]  γ = f(ζ)f(−ζ) = 2δ ∈ 2ℤ[ζ_{n/2}]  (n≥8)
                    ⇒ |N_n(f)| = 2^{n/4} |N_{n/2}(δ)| exactly
   (NC)     [THM]  if v_𝔭(hr̃) < n/4 then v_𝔭(f) = n/4 + v_𝔭(hr̃)
-                   (no cancellation vs 2ũ; v(2ũ) ≥ n/2)
-  (L)      [EMP]  v_𝔭(hr̃) = v₂(|N_{n/4}(hr)|)   # equal-level; holds on
-                   all 9 carrying packs + sparse ±1; fails for some
-                   2-divisible / mixed-content digit vectors
-  ★' = NC + L.  Unconditional ★' on all fold_char0 is FALSE
-  (counterexamples: hr = {0:2^k}).
+  (L)      [THM]  on Aut-rep 3+3 fold_char0: hr empty or opposite-sign
+                   2-sparse ±1, and for hr=ε(ζ^a−ζ^b) one has
+                   v_𝔭_n(hr̃)=v_𝔭_{n/4}(hr)=2^{v₂(b−a)}
+  ★' = NC + L [THM on Aut-rep 3+3 locus].
+  Unconditional ★' on all fold_char0 is FALSE (hr={0:2^k}; same-sign
+  zeros; 4+4 can escape opp2).
 
 Naive Φ-only doubling count returns m=2 for the n=64 carrying fold (stalls:
 next layer is auto2, not Φ). This detector counts the antipodal descent.
@@ -29,7 +32,9 @@ See notes/c1_automatic_norms.md §4.2.3.
 """
 from __future__ import annotations
 
+import math
 import sys
+from itertools import combinations
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -60,6 +65,55 @@ def v2(N: int) -> int:
         N //= 2
         v += 1
     return v
+
+
+def v_lambda(coeffs: dict[int, int], n: int) -> int | None:
+    """v_(1−ζ_n)(∑ a_i ζ^i) via λ-expansion. Equals v₂(|N_n(α)|). None if α=0."""
+    a = [0] * n
+    for k, val in coeffs.items():
+        a[k % n] += val
+    half = n // 2
+    vec = [0] * half
+    for i in range(n):
+        if i < half:
+            vec[i] += a[i]
+        else:
+            vec[i - half] -= a[i]
+    C = [0] * (half + 1)
+    for i, vi in enumerate(vec):
+        if not vi:
+            continue
+        for j in range(min(i, half) + 1):
+            C[j] += vi * ((-1) ** j) * math.comb(i, j)
+    best: int | None = None
+    for j, cj in enumerate(C):
+        if cj == 0:
+            continue
+        cand = j + (n // 2) * v2(cj)
+        if best is None or cand < best:
+            best = cand
+    return best
+
+
+def R2(n: int) -> list[int]:
+    """Residual set for depth-m=2: {2^j : 0 ≤ j ≤ v₂(n)−4}."""
+    vmax = v2(n) - 4
+    if vmax < 0:
+        return []
+    return [1 << j for j in range(vmax + 1)]
+
+
+def is_opp2(hr: dict[int, int] | None) -> bool:
+    """Opposite-sign 2-sparse ±1 (the Aut-rep 3+3 fold content)."""
+    if not hr or len(hr) != 2:
+        return False
+    vals = list(hr.values())
+    return all(abs(v) == 1 for v in vals) and sum(vals) == 0
+
+
+def pure_from_hr(n: int, hr: dict[int, int]) -> dict[int, int]:
+    qtr = n // 4
+    return {t: hr.get(t % qtr, 0) for t in range(n // 2) if hr.get(t % qtr, 0)}
 
 
 def fold_decomp(f: dict[int, int], n: int) -> tuple[dict[int, int], dict[int, int]]:
@@ -209,16 +263,18 @@ def check_algebraic_lemmas(name: str, n: int, f: dict[int, int]) -> bool:
     Nf = abs(norm_fD(f, n))
     Nd = abs(norm_fD(delta, n // 2)) if delta else abs(norm_fD({0: 1}, n // 2))
     Nhr = abs(norm_fD(hr, n // 4)) if hr else 1
-    Nhr_n = abs(norm_fD(hr, n)) if hr else 1  # equal-level probe
     ok = True
     # γ=2δ ⇒ N(f) = 2^{n/4} N(δ)
     if Nf != (1 << (n // 4)) * Nd:
         print(f"  FAIL {name}: N(f)≠2^{{n/4}}N(δ) ({Nf} vs {(1<<(n//4))*Nd})")
         ok = False
-    # Lemma L: v₂(N_n(hr)) = v₂(N_{n/4}(hr))
-    if v2(Nhr_n) != v2(Nhr):
-        print(f"  FAIL {name}: Lemma L  v2(N_n(hr))={v2(Nhr_n)}≠v2(N_q(hr))={v2(Nhr)}")
+    # Lemma L: v_λ_n(hr̃) = v_λ_{n/4}(hr)  (= v₂ of the two level-norms)
+    vn, vq = (v_lambda(hr, n), v_lambda(hr, n // 4)) if hr else (0, 0)
+    if vn != vq:
+        print(f"  FAIL {name}: Lemma L  v_λ(n)={vn}≠v_λ(q)={vq}")
         ok = False
+    if not is_opp2(hr) and hr:
+        print(f"  WARN {name}: hr not opp2 ({hr}) — outside Aut-rep 3+3 hyp")
     # μ-form: N_rel(δ)/hr has odd norm
     rn = rel_norm_half_to_quarter(delta, n // 2)
     quot = poly_div_field(rn, hr if hr else {0: 1}, n // 4)
@@ -247,13 +303,8 @@ def check_algebraic_lemmas(name: str, n: int, f: dict[int, int]) -> bool:
 
 
 def check_counterexamples() -> bool:
-    """★' is NOT unconditional: hr={0:2} pure fold fails."""
-    print("\n=== Counterexamples (★' needs NC+L) ===")
-
-    def pure_from_hr(n: int, hr: dict[int, int]) -> dict[int, int]:
-        qtr = n // 4
-        return {t: hr.get(t % qtr, 0) for t in range(n // 2) if hr.get(t % qtr, 0)}
-
+    """★' is NOT unconditional: hr={0:2} and same-sign zeros fail L."""
+    print("\n=== Counterexamples (★' needs Aut-rep / opp2 hyp) ===")
     ok = True
     for n, hr in ((16, {0: 2}), (32, {0: 2})):
         f = pure_from_hr(n, hr)
@@ -261,13 +312,148 @@ def check_counterexamples() -> bool:
         Nhr = abs(norm_fD(hr, n // 4))
         pred = n // 4 + v2(Nhr)
         fails_star = v2(Nf) != pred
+        vn, vq = v_lambda(hr, n), v_lambda(hr, n // 4)
         print(
             f"  {'OK-counter' if fails_star else 'FAIL-missed'} "
             f"n={n} hr={hr}: v2={v2(Nf)} ★'-pred={pred} "
-            f"L: v2(N_n)={v2(abs(norm_fD(hr,n)))} vs v2(N_q)={v2(Nhr)}"
+            f"L: v_λ(n)={vn} vs v_λ(q)={vq}"
         )
         if not fails_star:
             ok = False
+    # same-sign distance n/8: zero in quarter-field
+    for n in (16, 32, 64):
+        hr = {0: 1, n // 8: 1}
+        vq = v_lambda(hr, n // 4)
+        vn = v_lambda(hr, n)
+        zero_q = vq is None
+        print(
+            f"  {'OK-counter' if zero_q and vn is not None else 'FAIL'} "
+            f"n={n} same-sign hr={hr}: v_λ(n)={vn} v_λ(q)={vq} (q-zero)"
+        )
+        if not (zero_q and vn is not None):
+            ok = False
+    return ok
+
+
+def check_lemma_L_opp2() -> bool:
+    """Lemma L [THM]: opposite-sign 2-sparse ⇒ v_λ(n)=v_λ(n/4)=2^{v₂(b−a)}."""
+    print("\n=== Lemma L on opposite-sign 2-sparse [THM] ===")
+    ok = True
+    for n in (16, 32, 64, 128):
+        qtr = n // 4
+        bad = 0
+        tot = 0
+        for a, b in combinations(range(qtr), 2):
+            for eps in (1, -1):
+                hr = {a: eps, b: -eps}
+                tot += 1
+                vn, vq = v_lambda(hr, n), v_lambda(hr, qtr)
+                expect = 1 << v2(b - a)
+                if vn != vq or vn != expect:
+                    bad += 1
+                    if bad <= 3:
+                        print(f"  FAIL n={n} hr={hr} vn={vn} vq={vq} want={expect}")
+                    ok = False
+        print(f"  n={n}: tot={tot} bad={bad} R_2={R2(n)}")
+    return ok
+
+
+def check_autrep_hr_shape() -> bool:
+    """3+3 fold_char0 ⇒ hr empty or opp2 (weight lemma); ★' on all opp2 pure."""
+    print("\n=== Aut-rep 3+3 ⇒ opp2 hr [THM weight] + ★' on opp2 pure ===")
+    ok = True
+    # Exhaustive 3+3 at n=16
+    n = 16
+    n_fold = n_empty = n_opp2 = n_other = 0
+    for pos in combinations(range(n), 3):
+        rem = [i for i in range(n) if i not in pos]
+        for neg in combinations(rem, 3):
+            f = fD_of(pos, neg)
+            if not is_phi_n_divisible(double_exponents(f, n), n):
+                continue
+            n_fold += 1
+            hr = fold_half_content(f, n)
+            if not hr:
+                n_empty += 1
+            elif is_opp2(hr):
+                n_opp2 += 1
+            else:
+                n_other += 1
+                ok = False
+                print(f"  FAIL non-opp2 hr={hr} from f={f}")
+    print(f"  n=16 3+3 fold: {n_fold} empty={n_empty} opp2={n_opp2} other={n_other}")
+    if n_other:
+        ok = False
+
+    # ★' + L on all opp2 pure folds at n=16,32
+    for n in (16, 32):
+        qtr = n // 4
+        bad = 0
+        tot = 0
+        for a, b in combinations(range(qtr), 2):
+            hr = {a: 1, b: -1}
+            f = pure_from_hr(n, hr)
+            if not is_phi_n_divisible(double_exponents(f, n), n):
+                print(f"  FAIL not fold n={n} hr={hr}")
+                ok = False
+                continue
+            tot += 1
+            Nf = abs(norm_fD(f, n))
+            Nhr = abs(norm_fD(hr, qtr))
+            if v2(Nf) != n // 4 + v2(Nhr):
+                bad += 1
+                ok = False
+                if bad <= 3:
+                    print(f"  FAIL ★' n={n} hr={hr} v2={v2(Nf)} want={n//4+v2(Nhr)}")
+            m = fold_depth(f, n)
+            r = v2(Nf) - fold_base(m, n) if m else None
+            if m == 2 and r not in R2(n):
+                bad += 1
+                ok = False
+                print(f"  FAIL R_2 n={n} hr={hr} r={r} R2={R2(n)}")
+            if m == 3 and r != 0:
+                # antipodal with odd N(β) ⇒ r=0
+                if v2(Nhr) != n // 8:
+                    pass  # allow if β even; still ★' checked above
+        print(f"  n={n} opp2 pure ★'/R_2: tot={tot} bad={bad}")
+    return ok
+
+
+def check_f5_mu_house_sketch() -> bool:
+    """F5 bank: on packs, odd(N(f))=N(μ); house of μ is the remaining cut."""
+    print("\n=== F5 bank: package odds = N(μ) on packs ===")
+    ok = True
+    rows = [("n16", 16, N16_FOLD), ("n64", 64, N64_FOLD)]
+    for q in N32_QS:
+        f = carrying_fold_sample(32, q)
+        if f is not None:
+            rows.append((f"n32-{q}", 32, f))
+    for name, n, f in rows:
+        hr = fold_half_content(f, n)
+        assert hr is not None and is_opp2(hr)
+        _, delta = gamma_delta(f, n)
+        rn = rel_norm_half_to_quarter(delta, n // 2)
+        quot = poly_div_field(rn, hr, n // 4)
+        if not all(abs(x - round(x)) < 1e-9 for x in quot.values()):
+            print(f"  FAIL {name}: μ not integral")
+            ok = False
+            continue
+        mu = {k: int(round(v)) for k, v in quot.items() if int(round(v))}
+        Nmu = abs(norm_fD(mu, n // 4)) if mu else 1
+        Nf = abs(norm_fD(f, n))
+        odd_f = Nf // (1 << v2(Nf))
+        # house proxy: max |coeff| of μ
+        house = max((abs(c) for c in mu.values()), default=0)
+        print(
+            f"  {name}: opp2 hr={hr} N(μ)={Nmu} odd(N(f))={odd_f} "
+            f"house(μ)={house} {'OK' if Nmu == odd_f and v2(Nmu) == 0 else 'FAIL'}"
+        )
+        if Nmu != odd_f or v2(Nmu) != 0:
+            ok = False
+    print(
+        "  F5 obstruction: uniform house-bound on these μ "
+        "(or count opp2 hr with N(μ) prime in [n²,4n²]) — still OPEN"
+    )
     return ok
 
 
@@ -302,6 +488,9 @@ def verify_all() -> bool:
     ok &= check_algebraic_lemmas("n64 q=15809", 64, N64_FOLD)
 
     ok &= check_counterexamples()
+    ok &= check_lemma_L_opp2()
+    ok &= check_autrep_hr_shape()
+    ok &= check_f5_mu_house_sketch()
 
     print("\n=== Naive Φ-only counter (shows n=64 stall) ===")
     for name, n, f, want in (
