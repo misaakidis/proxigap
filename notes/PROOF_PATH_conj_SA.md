@@ -366,6 +366,77 @@ resolved — the data jumps `32 → 64` straight over `n_c = 52.1`. The clusteri
 
 ---
 
+## 4e. What the transition is — and what it is not `[INTERPRETIVE, fenced]`
+
+### Why `n = 64` is special: it isn't, intrinsically
+
+With control parameter `C(n) = typ|Res(Φ_{n/2},f)| / q = exp(0.152n)/n²`, criticality is `C = 1`:
+
+| `n` | 8 | 16 | 32 | **64** | 128 | 256 |
+|---|---|---|---|---|---|---|
+| `C(n)` | 0.053 | 0.045 | 0.127 | **4.1** | `1.7×10⁴` | `1.2×10¹²` |
+| `\|ln C\|` | 2.94 | 3.11 | 2.07 | **1.41** | 9.75 | 27.8 |
+
+> **`n = 64` is simply the power of two nearest `C = 1`, from above.** Nothing about 64 matters;
+> the specialness is an artifact of sampling `n = 2^v` across a threshold at `n_c = 52.1`. Were
+> `n` free to range, the transition would sit at 52 and 64 would be unremarkable.
+
+(The constant checks out: `α` is six unit vectors, `σα` is approximately 2-D Gaussian, `|σα|` is
+Rayleigh with `E[R²]=6`, so `E[ln R] = ln√3 + (ln2−γ)/2 = 0.6073`.)
+
+### What "criticality" means here — precisely, and it is a crossover not a phase transition
+
+Two quantities compete: the **typical size of an algebraic norm** (exponential in `n`) and the
+**size of the primes required to divide it** (polynomial in `n`). Three regimes:
+
+| regime | `C` | what controls the count |
+|---|---|---|
+| **subcritical** | `≪1` | **forbidden by size.** `|Res| < q` almost always, so `q ∤ Res` for arithmetic-free reasons. `W_both(16) = 0`; one slot under the ceiling (§2f) |
+| **critical** | `≈1` | **the upper tail only.** Just the atypically large `\|Res\|` participate, so counts are governed by **extreme-value statistics**, not by the mean |
+| **supercritical** | `≫1` | **equidistribution.** Size is no obstacle; frequency follows the Poisson/birthday baseline |
+
+The enhanced fluctuation at `n = 64` is the middle regime: the count is carried by the few `f`
+whose `|Res|` is atypically large, so one prime dominates (leader/runner-up `4.6`) — and by
+`n = 128` the bulk participates and the lead collapses to `1.4`.
+
+> **It is a crossover, not a phase transition.** There is no non-analyticity and no thermodynamic
+> limit; the sharpness comes entirely from exponential-versus-polynomial. Calling it a phase
+> transition would overclaim. `[DERIV]`
+
+### What physical phenomenon does it point to? — none that transfers
+
+`[PUN GUARD, RESEARCH_METHODOLOGY.md §3]` The honest answer is that the question presupposes a
+transfer that is not licensed. The mechanism is arithmetic: an **archimedean height ceiling
+crossing a prime window**. "Exponential beats polynomial at a crossing, and near the crossing the
+tail dominates" is generic — which is exactly why it is *not* evidence for any particular physical
+system.
+
+The one correspondence that is more than a word:
+
+> **Condensation in sums of heavy-tailed random variables** — the regime where a sum stops being
+> carried by its bulk and is carried by its largest term. That is a real, defined statistical
+> transition (random-allocation / zero-range-process condensation), and it matches the observed
+> behaviour of `Σ_p Exc(p)` over the window: one term dominating at `n=64`, bulk-dominated at
+> `n=128`. `[ANALOGY — statistical, not physical]`
+
+Three fences on that:
+
+1. **Terminology collision.** The corpus already uses **condensate** for the `μ_d`-coset structure
+   (`Λ_max = Λ₀ + gas`), a *decomposition at fixed `n`*. This is a different object — a
+   *tail-domination regime in `n`*. Do not merge the two names.
+2. **Nothing transfers.** No theorem from the heavy-tail literature applies here without proof;
+   the correspondence describes a shape, not a mechanism.
+3. **Not thermodynamics.** No temperature, no free energy, no order parameter that is non-analytic.
+   The retracted BCS-gap and freezing-transition puns (`ENTROPY_ROUND2_CORRECTIONS.md`) are the
+   precedent for why this stays labelled.
+
+**The defensible one-liner:** *the window-`both` phenomenon switches on where an exponential
+archimedean ceiling crosses a polynomial prime window, at `n_c ≈ 52`; `n = 64` is the nearest
+sample above it, and every "`n=64` anomaly" in this note is one tail-dominated crossover, not five
+findings.*
+
+---
+
 ## 5. The lens table — what each reaches, and what it cannot
 
 | lens | reaches | verdict |
