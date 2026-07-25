@@ -325,6 +325,70 @@ rate question; the *rate* claims remain the corpus's, measured on the `w=4`, `m=
 
 ---
 
+## 2f. The `n=16` zero is a size artifact — the height ceiling explains it
+
+Run on the **corpus's own window stratum** (`iter_orbit_reps` + `classify` from
+`c1_chebotarev_oddpart.py`; 3-multiset pairs *with replacement*, no power-sum condition — **not**
+the `w=4, m=8` exceptional-prime census, which an earlier draft of this note misnamed). Pipeline
+validated by exact reproduction of the corpus's `n=16` figures:
+
+| quantity | this run | `c1_fold_sieve.md` |
+|---|---|---|
+| Aut-reps | 43 222 | 43 222 ✓ |
+| window monoprime | 5 432 | 5 432 ✓ |
+| window-`both` | 5 408 | 5 408 ✓ |
+| `q \| Nβ` | **0** | 0 ✓ |
+
+### Fold OK ⟺ the gas has an element of order exactly `n/2` `[MEASURED, 5408/5408]`
+
+Gas order-multisets at `n=16` (roots outside the condensate `μ_d`):
+
+| gas orders | count | contains order `8 = n/2`? |
+|---|---|---|
+| `(16)` | 5264 | no |
+| `(4, 4, 16)` | 144 | no |
+
+Condensate degrees `d ∈ {1: 4432, 2: 864, 4: 112}`. The predicate
+"gas contains an element of order `n/2`" agreed with `q | Nβ` on **all 5408** reps, **0
+mismatches** — confirming §2e's mechanism on the real stratum.
+
+### Why order `n/2` never appears: an elementary ceiling `[THM, elementary]`
+
+`Res(Φ_m, f) = ∏_{j \text{ prim}} f(ζ^j)` and `|f(ζ^j)| ≤ Σ_e |f_e| =: H ≤ 6`, so
+
+```text
+|Res(Φ_{n/2}, f)|  ≤  H^{φ(n/2)}  =  6^{n/4} .
+```
+
+Fold OK needs `q | Res(Φ_{n/2}, f)` with `q ∈ [n², 4n²]`, which **requires** `|Res| ≥ q`. Slots
+available below the ceiling:
+
+| `n` | `φ(n/2)` | ceiling `6^{φ(n/2)}` | window max `4n²` | slots |
+|---|---|---|---|---|
+| **16** | 4 | 1 296 | 1 024 | **1** |
+| 32 | 8 | 1 679 616 | 4 096 | 410 |
+| 64 | 16 | 2.8 × 10¹² | 16 384 | 1.7 × 10⁸ |
+| 128 | 32 | 8.0 × 10²⁴ | 65 536 | 1.2 × 10²⁰ |
+
+`[MEASURED]` at `n=16`, only **80 / 5408 (1.5%)** of window-`both` reps even clear `|Res| ≥ q`;
+the median ratio `|Res(Φ_8,f)| / q` is **0.061**, i.e. `|Res|` is typically ~16× *smaller* than the
+prime it would have to be divisible by. Max ratio 1.86.
+
+> **Consequence — and it is a correction to the strength of the evidence.** `c1_fold_sieve.md`
+> §2.1 Emp A′ reports the `n=16` result as *"**exact** emp rejection: 0/5408"* and §6 lists it as a
+> *"strongest input today"*. It is neither: at `n=16` there is **exactly one slot**, so `q | Nβ` is
+> essentially arithmetically impossible on size grounds alone. **The zero is a finite-size artifact
+> and carries no information about the `P(q|Nβ) ≪ 1/q` target.**
+
+The ceiling also explains the observed progression `W_both`: **0** (`n=16`) → **384** (`n=32`) →
+**≥832** (`n=64`) — slots grow exponentially in `n` while the window grows only as `n²`. So the
+`both`-branch rejection is **not a stable phenomenon**; it is strongest exactly where it is
+vacuous, and it weakens fast. Asymptotically `1/q` may well be the right density (the multiples of
+`q` below the ceiling are a `1/q` fraction of the range), but the `n=16` datum cannot be evidence
+for it, and `n=32`'s `0.327%` with its 7×/10–20× excess is the **first** real data point.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
