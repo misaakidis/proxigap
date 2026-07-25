@@ -70,7 +70,7 @@ plus `NC` (no cancellation) and `L` (`v_𝔭(hr̃) = v₂(|N_{n/4}(hr)|)`), and 
 
 | §4.2.3 ingredient | Under Theorem N |
 |---|---|
-| `L` (`v_𝔭(hr̃) = 2^{v₂(b−a)}` on opp2) | **the 2-sparse case.** For `hr̃ = ε(ζ^a−ζ^b)`, `S_k` is odd iff `k` submasks exactly one of `a,b`, so `k₀ = lowbit(a ⊕ b) = 2^{v₂(b−a)}`. `[MEASURED]` all opp2 pairs on `n/4`, `n = 16…128`: **1136/1136 agree** |
+| `L` (`v_𝔭(hr̃) = 2^{v₂(b−a)}` on opp2) | **the 2-sparse case.** For `hr̃ = ε(ζ^a−ζ^b)`, `S_k` is odd iff `k` submasks exactly one of `a,b`, so `k₀ = lowbit(a ⊕ b) = 2^{v₂(b−a)}`. `[MEASURED]` all opp2 pairs on `n/4`, `n = 16…128`: **650/650 agree** (6+28+120+496) |
 | `NC` (no cancellation vs `2ũ`) | subsumed — the polygon's uniqueness criterion *is* the no-cancellation condition, stated once for all `k` instead of for one split |
 | Aut-rep 3+3 hypothesis | **not needed** |
 | the four ★' counterexamples | all four computed correctly, `#argmin = 1` each, at `n = 16, 32, 64` `[MEASURED]` |
@@ -108,7 +108,7 @@ Spot check against the known window-ready rep: `α = 2(1−ζ^8)+(ζ−ζ^9) = 4
 
 ## 2a. Lemma D — folding acts on the submask lattice as a bit-shift `[THM]`
 
-The first §6 test, answered affirmatively and provably. Let `g = f ∘ (×2 \bmod n)`, i.e.
+The first §6 test, answered affirmatively and provably. Let `g = f ∘ (×2 mod n)`, i.e.
 `g_{e'} = Σ_{2e ≡ e'} f_e` — their `double_exponents`, whose collision `g_{2e} = f_e + f_{e+n/2}`
 is the map `A`.
 
