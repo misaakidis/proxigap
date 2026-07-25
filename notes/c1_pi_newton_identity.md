@@ -815,6 +815,61 @@ only, is the measurement that matters most** — more than any further work on t
 
 ---
 
+## 2o. Full-window `Exc` census: the `n=64` doubling was a spike, not a trend
+
+§2n flagged `Exc/n³ = 9/64, 9/64, 9/32` as a possible drift, on a census covering **30 of 49**
+window primes at `n=64`. Resolved: `R3_excess` is numpy over `n³` keys and costs ~0.04 s per prime
+at `n=64`, so the *complete* window is a two-second job — the budget was never necessary.
+Script: `experiments/c1_exc_full_window.py`.
+
+| `n` | window primes | hot (`Exc>0`) | **max `Exc/n³`** | at `p` | mean `Exc/n³` |
+|---|---|---|---|---|---|
+| 16 | 15 | 2 | **0.1406** = 9/64 | 337 | 0.0117 |
+| 32 | 23 | 9 | **0.1406** = 9/64 | 1217 | 0.0290 |
+| 64 | **49** (was 30) | 17 | **0.2812** = 9/32 | **7937** | 0.0135 |
+| **128** | **68** | 30 | **0.0396** | 33409 | 0.0041 |
+
+Two findings:
+
+1. **Widening `n=64` from 30 to 49 primes does not move the max.** `7937` was already in the
+   sampled 30; the other 19 primes contribute nothing above `9/512`. So the `9/32` is real, not a
+   sampling gap.
+2. **`n=128` drops to 0.0396** — the *lowest* of all four, and 7× below `n=64`. The sequence
+   `0.141, 0.141, 0.281, 0.040` is not a drift. **`n=64` is a spike.**
+
+### The spike is an exceptional prime, which is what C1 predicts
+
+At `n=64`, `Exc(7937) = 73 728` against the next-largest `Exc(15809) = 16 128` — a **4.6× outlier**
+in its own window. And `7937` is the subject of `p7937_reexamined.md`; it is also one of the three
+saturated primes of §2m. At `n=128` the top values are smooth by comparison
+(`82944, 59904, 41472, 41472, 32256, …`), with the leader only 1.4× the runner-up.
+
+So the `n=64` constant is driven by a **single classified exceptional prime** — precisely the
+sparse exceptional family C1 asserts exists, causing a spike against a well-behaved background,
+rather than a systematic growth in the constant.
+
+`[CORRECTION to §2n]` — the caution there ("if the constant keeps doubling, Conj:SA as stated
+fails", "the measurement that matters most") is **discharged**. It doesn't keep doubling. The
+measurement was worth running and took two seconds; the alarm was mine, and it was wrong.
+
+### Where this leaves Conj:SA
+
+`max_p Exc(p)/n³ ≤ 0.29` across `n = 16…128`, with the extreme attributable to a known
+exceptional. Combined with §2n's structure — `Exc ≍ n³` with `K ≍ n²/4` being one Aut-orbit —
+the conjecture looks **healthy and tight**: the order is right, the constant is bounded in the
+measured range, and the fluctuation is exceptional-prime-driven.
+
+The proof route of §2n is unchanged and now better supported: `K(p) ≤ (#v₂ values at p) × (max
+orbit ≤ n²/4)`, needing `#v₂ = O(1)`. What §2o adds is that the target constant is real — there is
+a conjecture to prove, not a drifting quantity.
+
+**Still open, and now the honest frontier:** four points (`n = 16…128`) with one spike is thin
+evidence for a bounded constant, and `n = 256` is cheap by the same script
+(`R3_excess` scales as `n³` in memory: `16.7M` int64 ≈ 134 MB — feasible). That is the next
+measurement, and unlike everything else in this note it costs minutes, not hours.
+
+---
+
 ## 3. The forward direction: `v₂ ≥ a` is a decreasing-monomial code
 
 `{k : k < a}` is a **downset** in the submask partial order (a submask never has larger integer
