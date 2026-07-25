@@ -70,6 +70,9 @@ Most mass sits at odd `/n² < 1` (`97,193,257,289,…`). Window hits in-sample
 are only the four known `W_both` packages (`2^a·q` with those `q`). Composite
 odds in `[n²,4n²]` (`47²,7⁴`) occur but are not monoprime / not carrying-ready.
 
+**Closed forms for the 4 window packages:** see `c1_wboth_n32.md` §1.1
+(e.g. `|N(1+ζ+ζ²−ζ³)|=2³·2113`, `|N(1+ζ+ζ²+ζ⁴+ζ⁵)|=1409`).
+
 ---
 
 ## 3. Lemma I (target)

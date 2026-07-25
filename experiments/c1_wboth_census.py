@@ -118,9 +118,43 @@ def print_report(r: dict, t0: float) -> None:
               f"{d.get('both',0):6d} {d.get('q_div_Nb',0):6d} {1/q:10.6f}")
 
 
+def verify_forms() -> bool:
+    """Closed forms for the 4 n=32 window-both packages (c1_wboth_n32.md §1.1)."""
+    from norm_rung_check import norm_fD
+
+    forms = [
+        (1217, 4868, "1+ζ+ζ²−ζ⁹", {0: 1, 1: 1, 2: 1, 9: -1},
+         "1+ζ−ζ³+ζ⁵−ζ⁷", {0: 1, 1: 1, 3: -1, 5: 1, 7: -1}),
+        (1249, 4996, "1+ζ+ζ³+ζ⁸", {0: 1, 1: 1, 3: 1, 8: 1},
+         "1−ζ+ζ²+ζ⁴+ζ⁶", {0: 1, 1: -1, 2: 1, 4: 1, 6: 1}),
+        (1409, 2818, "1+ζ−ζ²+ζ⁶", {0: 1, 1: 1, 2: -1, 6: 1},
+         "1+ζ+ζ²+ζ⁴+ζ⁵", {0: 1, 1: 1, 2: 1, 4: 1, 5: 1}),
+        (2113, 16904, "1+ζ+ζ²−ζ³", {0: 1, 1: 1, 2: 1, 3: -1},
+         "1−ζ−ζ³−ζ⁵−ζ⁹", {0: 1, 1: -1, 3: -1, 5: -1, 9: -1}),
+    ]
+    print("=== verify n=32 window-both closed forms ===")
+    ok = True
+    for q, Na, n1, f1, n2, f2 in forms:
+        N1 = abs(norm_fD(f1, 32))
+        N2 = abs(norm_fD(f2, 32))
+        s1 = "OK" if N1 == Na else "FAIL"
+        s2 = "OK" if N2 == q else "FAIL"
+        if N1 != Na or N2 != q:
+            ok = False
+        print(f"  q={q}: N({n1})={factor_int(N1)} {s1}; "
+              f"N({n2})={factor_int(N2)} {s2}")
+    print("VERIFY", "OK" if ok else "FAIL")
+    return ok
+
+
 def main() -> None:
-    v = int(sys.argv[1]) if len(sys.argv) > 1 else 5
-    max_reps = int(sys.argv[2]) if len(sys.argv) > 2 else 0
+    if "--verify-forms" in sys.argv:
+        if not verify_forms():
+            sys.exit(1)
+        return
+    args = [a for a in sys.argv[1:] if a != "--verify-forms"]
+    v = int(args[0]) if args else 5
+    max_reps = int(args[1]) if len(args) > 1 else 0
     n = 1 << v
     t0 = time.time()
     r = census(n, max_reps)

@@ -64,7 +64,8 @@ annealed scale and a sparse-family shape.
   only **~0.5%** pass (`q|Nβ` on `both`; `auto2`/`fold_char0` automatic);
   at `n=16`, **0/5408** window-`both` have `q|Nβ`; at **n=32 full census**
   (`1.15M` reps): **`W(32)=608`** (`W_auto=224`, **`W_both=384`** from 4
-  square-linked types at `q∈{1217,1249,1409,2113}`); `P(q|Nβ|both)=0.33%`.
+  square-linked types at `q∈{1217,1249,1409,2113}` with **closed forms**
+  `c1_wboth_n32.md` §1.1); `P(q|Nβ|both)=0.33%`.
   **Square-link:** Thm H `|Nβ|=M_{n/2}²`; fold OK ⟺
   `|Norm(N_rel)|=|Norm(α_η)|` (Ker of half-field Norm) —
   `c1_square_link.md` §§6–7. Equality is common (5–16%); rarity is the

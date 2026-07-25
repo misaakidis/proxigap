@@ -406,6 +406,7 @@ Full census: `notes/c1_wboth_n32.md`. Square identity: `notes/c1_square_link.md`
 | fold OK ⟺ `|Norm(N_rel)|=|Norm(α_η)|` (Ker Norm) | **[THM]** `c1_square_link.md` §7 |
 | equality common (5–16%); window cut rare | [EMP] §7 |
 | **n=16 equality closed forms (14/14)** | **[THM/EMP]** `c1_equality_norms.md` |
+| **n=32 window-both closed forms (4/4)** | **[THM/EMP]** `c1_wboth_n32.md` §1.1 |
 | Lemma I (equality Norm list / window) | [OPEN] general bound |
 | unconditional fold-sieve inequality | [OPEN] |
 

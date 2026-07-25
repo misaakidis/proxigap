@@ -50,6 +50,34 @@ Sample at `q=1217`: char0 collision census finds `|Nα|=4868=2²·1217 kind=both
 at hot prime 1217; full sweep confirms 128 Aut-reps (8× the 16-pair collision
 slice) all with `|Nβ|=2⁴·1217²`.
 
+### 1.1 Closed forms [THM/EMP]
+
+Reduce digit vectors via `ζ₁₆ = −1` (fold support into `[0,16)`). Each package
+is the Aut-orbit of a **4-sparse** cyclotomic integer; each `q` also arises as a
+**pure** Norm `N(β)=q`:
+
+| `q` | `|Nα|` | package template | pure atom `N(β)=q` |
+|---:|---|---|---|
+| 1217 | `2²·1217` | `1+ζ+ζ²−ζ⁹` | `1+ζ−ζ³+ζ⁵−ζ⁷` |
+| 1249 | `2²·1249` | `1+ζ+ζ³+ζ⁸` | `1−ζ+ζ²+ζ⁴+ζ⁶` |
+| 1409 | `2·1409` | `1+ζ−ζ²+ζ⁶` | `1+ζ+ζ²+ζ⁴+ζ⁵` |
+| 2113 | `2³·2113` | `1+ζ+ζ²−ζ³` | `1−ζ−ζ³−ζ⁵−ζ⁹` |
+
+Algebraic factorizations (same Norms):
+
+```text
+1+ζ+ζ²−ζ⁹     = −(1+ζ²)·(−1−ζ+ζ³−ζ⁵+ζ⁷)     →  N = 4 · 1217
+1+ζ+ζ³+ζ⁸     = (1+ζ)·(1+ζ³−ζ⁴+ζ⁵−ζ⁶+ζ⁷)     →  N = 2 · (2·1249)
+1+ζ+ζ²−ζ³−ζ⁷−ζ⁸ = −(1−ζ)(1+ζ+ζ²)(1+ζ+ζ²+ζ⁴+ζ⁵)
+                  (unit · 2 · 1409; 4-sparse form above is cleaner)
+```
+
+So `W_both(32)` is not a diffuse 0.33% lottery — it is **four explicit
+cyclotomic Norm atoms** whose odd parts land in the carrying window. Same shape
+as Lemma F / Lemma I at `n=16`.
+
+Verify: `python3 experiments/c1_wboth_census.py --verify-forms`.
+
 ---
 
 ## 2. Per-window-prime table
@@ -110,8 +138,9 @@ in absolute terms, but `W/n` may grow slowly; orbit mass per ready type is ≤16
 
 1. **Prove or refute `|Nβ|=|Nα|²` ⟺ `q|Nβ`** on window-both (Lemma G —
    `notes/c1_square_link.md`); emp 384/384 on window, 99.96% globally.
-2. **Per-q sparsity:** why only 4/23 window primes host any Norm-square hit?
-3. **Bound target:** rephrase as `P(|Nβ|=|Nα|²) ≪ 1/n` on window-both;
-   naive `1/q` is the wrong comparison once the identity is algebraic.
+2. **Per-q sparsity:** why only these 4 cyclotomic atoms (among 23 window primes)
+   appear — list all sparse Norms with odd part in `[n²,4n²]` (Lemma I at n=32).
+3. **Bound target:** `W_both(n) ≤ (#window atoms) · (max orb)`; atoms from
+   sparse cyclotomic list, not Bernoulli `1/q`.
 4. **n=64 census:** ~30× rep growth expected; feasible with optimized scan.
-5. **Classify the 4 Norm-square both types** — digit-vector locus.
+5. ~~Classify the 4 Norm-square both types~~ — **done** §1.1.
