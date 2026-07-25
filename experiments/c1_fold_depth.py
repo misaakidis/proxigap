@@ -859,8 +859,8 @@ def check_f5_reduction() -> bool:
         "4.25→3.24→2.56↘2). Weaker alone: total #N/b grows (3→9→25→57)."
     )
     print(
-        "  Fold-half of F7 [THM via Wb]; F7 remainder = auto2 + coeff-2 𝒫 "
-        "(n=16’s 337 ∉ Fold_33)."
+        "  Fold-half of F7 [THM via Wb]; F7-b pure±1 auto2 closed; "
+        "F7-c 337-class open at n≥64 (c1_f7_remainder.py)."
     )
     return ok
 
@@ -1373,7 +1373,7 @@ def check_f5_wb_reduction() -> bool:
     )
     print(
         "  [THM] F5♯-Wb = Wna + Wa; fold-half of #P≪n / F7 closed. "
-        "F7 remainder = auto2 + coeff-2 𝒫."
+        "F7-b pure±1 closed; F7-c 337-class open n≥64."
     )
     return ok
 
