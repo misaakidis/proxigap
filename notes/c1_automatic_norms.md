@@ -273,13 +273,50 @@ Also `|N|=2^8·15809` from e.g. `{0:1, 1:−1, 8:2, 9:−1, 16:1}`. Carrying
 collisions exist at all three sparse hits (`carrying_pairs`: 7937→1088,
 14657→160, 15809→224).
 
-**Clean `W_auto` analogue?** Not yet as a multi-package equality like `n=32`.
-The high-`v₂` cut collapses to the singleton `{15809}` inside ≤5-sparse.
-Proposed `V(64)={17,18,32}` (§4.1) is **empty** on this class — tension with
-the `{n/4+1, n/4+2, n/2}` formula. Either (i) fold packages at 64 need
-support >5 / larger coeffs, (ii) `V_fold` grows differently (emp top is
-`n/2−8=24`, not `n/4+O(1)`), or (iii) `W_auto(64)` is tiny (≤1 package in
-sparse class). No Aut-rep `W_auto(64)` ground truth yet.
+**Clean `W_auto` analogue?** Carrying GT (§3.5) shows ≤5-sparse **missed
+auto2** (`v₂=n/2=32`): antipodal vectors are 6-sparse on the full circle.
+The fold hit `15809` at `v₂=24=3n/8` **is** genuine `fold_char0`. Proposed
+`V(64)={17,18,32}` was half-right — `32` is populated; `{17,18}` empty; fold
+sits at `24` instead.
+
+### 3.5 Carrying ground truth at `n=64` [EMP]
+
+Sweep: `carrying_pairs` + `classify_pair` on all **49** window primes (~70s).
+Only **3** primes host monoprime packages — the same three sparse hits.
+
+#### `W_auto(64)` (carrying-complete)
+
+| `q` | kind | `v₂` | `|N|` | `#pairs` | sample `f_D` |
+|---:|---|---:|---|---:|---|
+| 7937 | `auto2` | **32** | `2^{32}·7937` | 64 | `{0:1,9:1,28:1,32:−1,41:−1,60:−1}` |
+| 14657 | `auto2` | **32** | `2^{32}·14657` | 32 | `{0:1,19:1,41:1,9:−1,32:−1,51:−1}` |
+| 15809 | `fold_char0` | **24** | `2^{24}·15809` | 64 | `{0:1,11:1,27:1,3:−1,32:−1,51:−1}` |
+| 15809 | `auto2` | **32** | `2^{32}·15809` | 32 | `{0:1,11:1,40:1,8:−1,32:−1,43:−1}` |
+
+```text
+W_auto(64) ≥ 192
+V_auto2 = {32} = {n/2}          # all three auto2 samples antipodal
+V_fold  = {24} = {3n/8}         # Φ_n | g on the fold sample
+```
+
+#### `W_both(64)` (all equality / Ker(Norm) in carrying)
+
+| `q` | `v₂` | `|Nα|` | `#pairs` | `|N|=M_{n/2}` | `|Nβ|=|Nα|²` |
+|---:|---:|---|---:|:---:|:---:|
+| 7937 | 1 | `2·7937` | 128 | yes | yes |
+| 7937 | 2 | `2²·7937` | 320 | yes | yes |
+| 7937 | 3 | `2³·7937` | 128 | yes | yes |
+| 14657 | 1 | `2·14657` | 128 | yes | yes |
+| 15809 | 4 | `2⁴·15809` | 128 | yes | yes |
+
+```text
+W_both(64) ≥ 832
+W(64)      ≥ 1024
+W(64)/n    ≥ 16     # comparable to W(32)/n = 19
+```
+
+Same three primes host both branches. Sparse filter for Lemma F must include
+antipodal/`β` search for `V_auto2={n/2}`.
 
 ---
 
@@ -293,83 +330,52 @@ W_auto(n) ≤ (# distinct |N| with odd ∈ [n²,4n²]) · max Aut-orbit  ≪ n
 
 | component | `n=16` | `n=32` | `n=64` | status |
 |---|---|---|---|---|
-| `#P(n)` (= `#` window packages) | **2** | **7** | ≥1 sparse (`15809`) | **[THM/EMP]** 16/32; 64 open |
-| max Aut-orbit | 16 | 32 | — | **[EMP]** ≤32 |
-| `W_auto` | 24 | 224 | — | **[EMP]** exact at ≤32 |
-| sparse `v₂`-filter = `W_auto` | **`{5,8}` → `{257,337}`** | **7=7** | **`{24}` → `{15809}`** (no GT) | **[EMP]** §3.3–3.4 |
-| proposed `V(n)` | `{5,6,8}` ⊇ emp | `{9,10,16}` ⊇ emp | `{17,18,32}` **empty** ≤5-sp. | **[EMP→conj]** §4.1; 64 tension |
-| house / shell band (F1–F2) | — | — | — | **[THM]** §4.2 |
-| `#` window primes ≡1 mod n |  — | 23 | **49** | |
-| `#` sparse monoprime hits | — | 23/23 | **3/49** | §3.4 |
-| General `#P(n) ≪ n` (F5/F7) | — | — | — | **[OPEN]** §4.2 |
-| Fold selector F4 (`{+1,+2}`) | — | — | stress at 64 | **[COND/OPEN]** §4.2.3 |
+| `#P(n)` auto packages | **2** | **7** | **4** (3 primes) | **[EMP]** §3.5 carrying |
+| `W_auto` | 24 | 224 | **≥192** | **[EMP]** |
+| `W_both` | 0 | 384 | **≥832** (all eq) | **[EMP]** §3.5 |
+| `W` / `W/n` | 24 / 1.5 | 608 / 19 | **≥1024 / 16** | carrying LB at 64 |
+| `V_auto2={n/2}` | 8 ✓ | (no win) | **32 ✓** | **[THM/EMP]** |
+| `V_fold` | `{5}` | `{9,10}` | **`{24}=3n/8`** | shallow vs deep §4.1 |
+| sparse raw filter | OK | OK | misses auto2 | need antipodal/`β` |
+| house / shell (F1–F2) | — | — | — | **[THM]** §4.2 |
+| General `#P(n) ≪ n` | — | — | — | **[OPEN]** |
+| Fold selector F4 | shallow OK | shallow OK | deep `3n/8` | **[COND/OPEN]** |
 
-**Net:** Lemma F is **closed at the window** for `n∈{16,32}`: `W_auto` is a
-finite list of explicit cyclotomic Norms times orbit size. At `n=32` the list
-is recovered by a **sparse + high-`v₂` Norm census** with no reference to
-Aut-reps. At `n=64` the same census is thin (3/49 hits) and the lone high
-valuation is `v₂=24` at `q=15809`, not the extrapolated `{17,18,32}`. The
-general `W_auto(n)≪n` reduces to `#P(n)≪n` via the house/shell sketch (§4.2);
-hardest gap is F4+F5 (and correcting `V` if 64 forces it).
+**Net:** Carrying GT at `n=64` repairs the sparse-only scare: `V_auto2={n/2}`
+holds; fold is **deep** (`3n/8`) not `n/4+O(1)`. Still `O(1)` packages and
+`W/n` of the same order as n=32.
 
-### 4.1 `v₂(n)` conjecture — selector `V(n)` [EMP → target THM]
+### 4.1 `v₂(n)` selector — revised [EMP → target THM]
 
-Write `n = 2^v`. Empirically the `W_auto` packages are exactly the sparse
-monoprime Norms whose 2-adic valuation lands in a short set `V(n)`:
-
-| `n` | `V(n)` emp | `#packages` | kinds | source |
-|---:|---|---:|---|---|
-| 16 | `{5, 8}` | 2 | fold `5` + auto2 `8` | §2; targeted check below |
-| 32 | `{9, 10}` | 7 | fold only | §3.3 |
-| 64 | **`{24}`** (≤5-sparse) | ≥1 | high-`v₂` singleton `15809` | §3.4; proposed `{17,18,32}` empty |
-
-**Proposed formula** (split by kind; **n=64 stress-test**):
+| `n` | `V_auto2` | `V_fold` | `#auto packages` | source |
+|---:|---|---|---:|---|
+| 16 | `{8}` | `{5}` | 2 | §2 |
+| 32 | ∅ | `{9,10}` | 7 | §3.3 |
+| 64 | `{32}` | `{24}` | 4 | §3.5 carrying |
 
 ```text
-V_auto2(n)  = { n/2 }                         # antipodal: |N(α)| = 2^{n/2} |N(β)|, N(β) odd
-V_fold(n)   = { n/4 + 1, n/4 + 2 }            # emp window for fold_char0 at 16/32
-V(n)        = V_auto2(n) ∪ V_fold(n)
-            = { n/4 + 1, n/4 + 2, n/2 }
+V_auto2(n) = { n/2 }                         # [THM] antipodal §1.1
+
+V_fold^shallow(n) = { n/4 + 1, n/4 + 2 }     # period-n/4 templates (n≤32)
+V_fold^deep(n)    = { 3n/8 }                 # period-n/8 templates (n=64)
+V_fold(n)         = regime(s) present in 𝒫
+V(n)              = V_auto2(n) ∪ V_fold(n)
 ```
 
-Consistency:
-
-| hypothesis | n=16 | n=32 | n=64 ≤5-sparse | verdict |
+| regime | n=16 | n=32 | n=64 | note |
 |---|---|---|---|---|
-| `n/2` (auto2, `N(β)` odd) | 8 ✓ | 16 (no window auto2) | 32 ✗ empty | **structural** §1.1 |
-| `n/4+1` (fold) | 5 ✓ | 9 ✓ | 17 ✗ empty | **emp ≤32**; fails at 64 sparse |
-| `n/4+2` (fold) | 6 (unpopulated) | 10 ✓ | 18 ✗ empty | **emp ≥32**; fails at 64 sparse |
-| `n/2−8` | — | — | **24 ✓** (`15809`) | **new emp at 64** |
-| `n/2−1` | 7 ✗ | 15 ✗ | 31 ✗ | reject |
-| `φ(n)/2 = n/4` | 4 ✗ | 8 ✗ | 16 ✗ | reject as lone selector |
+| shallow `n/4+{1,2}` | 5 ✓ | 9,10 ✓ | 17,18 empty | F4 residual `{1,2}` |
+| deep `3n/8` | 6 unpop. | 12 unpop. | **24 ✓** | uses `ζ^{n/8}` |
+| auto2 `n/2` | 8 ✓ | 16 no-win | **32 ✓** | antipodal / `β` |
 
-So `V(n) = {n/4+1, n/4+2, n/2}` matches both windows at 16/32, but the
-≤5-sparse census at `n=64` finds **no** hits in that set. The only high
-valuation is `v₂=24=n/2−8` at `q=15809` (witness `1−2ζ−ζ⁸−ζ¹⁶+ζ²⁴`). Either
-the fold window formula needs a 64-correction, or package-class forms at 64
-lie outside ≤5-sparse / `±1,±2`.
+Old formula `V={n/4+1,n/4+2,n/2}` = shallow+auto2 only; n=64 adds **deep fold**.
 
-**n=16 sparse filter check [EMP].** Naive half-field census
-(`support ⊂ [0,8)`, `c1_sparse_window_census.py`) sees `257,337` only at
-**low** `v₂` (e.g. `v₂∈{0,1,2,3}`) — it evaluates the half-polynomial in
-`ℚ(ζ_16)`, not the automatic lift. With the correct package class:
+**n=16 package-class check.** Antipodal lifts + fold through `n/4`:
+`v₂∈{5,8}` → exactly `{257,337}`.
 
-- **auto2:** antipodal lifts of ≤3-sparse `β` on `[0,8)` → window hits include
-  `2^8·257` (and `2^9·257`, `2^9·337` non-monoprime-package noise at higher
-  `v₂`, not in `V`);
-- **fold:** 5-sparse support in `[0,8]` **including** the half index `8`,
-  ≤1 coeff of size 2 → window hits include `2^5·337`.
-
-Filter `v₂ ∈ {5,8}` on that class returns **exactly** `{257,337}` (= `W_auto`
-package set). No `C(15,4)` sweep needed.
-
-**Structural reading.** Fold templates carry a visible quarter-period:
-`ζ^{n/4}` (`ζ^4` at 16; `ζ^8` at 32), shape `1 − 2ζ ± ζ^{n/4} + ⋯`. The
-fold valuations sit at `n/4 + O(1)`; auto2 sits exactly at `n/2` by §1.1.
-Why the fold window is `{+1,+2}` rather than a singleton: conditional Lemma F4
-(§4.2.3) — residual `v_𝔭(α/λ^{n/4}) ∈ {1,2}` after the forced `n/4` block from
-`(2)=𝔭^{n/4}`.
-
+**Structural reading.** Auto2 valuation is exactly `n/2` when `N(β)` odd.
+Fold valuation tracks dyadic depth: forced `v_λ`-block `n/4` (shallow) or
+`3n/8` (deep), plus residual. F4 must be per-depth (§4.2.3).
 ### 4.2 Lemma F attack plan — quantitative sketch
 
 #### 4.2.0 Definitions
@@ -500,17 +506,17 @@ window auto2 at 32).
 factors as `α = λ^{n/4} · u` with `u ∈ ℤ[ζ]` and `v_𝔭(u) ∈ {1,2}`. Then
 `v₂(|N(α)|) ∈ {n/4+1, n/4+2}`.
 
-**n=64 tension.** Raw ≤5-sparse finds no hits in `{17,18,32}`; high hit is
-`v₂=24=n/2−8` at `15809` with witness still of shape
-`1−2ζ−ζ^{n/8}−ζ^{n/4}+ζ^{3n/8}` (quarter *and* eighth periods). So either:
-(i) F4’s residual `{1,2}` is wrong at 64 and the forced block is larger
-(`n/2−O(1)`), (ii) true fold packages need support >5, or (iii) `{15809}`
-*is* `W_auto(64)` and `V_*` simply changes. F4 must be stated relative to
-the actual package shape, not extrapolated from 16/32 alone.
+**n=64 carrying GT [EMP §3.5].** Fold package at `v₂=24=3n/8` (not
+`n/4+{1,2}`); auto2 at `v₂=32=n/2`. Depth-dependent F4:
 
-**Hardest gap.** Prove a uniform formula for `v_𝔭(α)` on fold package-class
-`α` (residual confined to a short set), then prove the shell→few-odds
-collision (F5). House/shell (F1–F2) are already proof-shaped.
+```text
+shallow (period n/4):  v_λ = n/4 + r,  r∈{1,2}
+deep    (period n/8):  v_λ = 3n/8      (emp)
+auto2:                 v_λ = n/2       [THM]
+```
+
+**Hardest gap.** Prove uniform `v_λ` formula per dyadic depth on fold
+package-class, then shell→few-odds (F5). House/shell (F1–F2) already OK.
 
 #### 4.2.4 Lemmas to prove (numbered) + tags
 

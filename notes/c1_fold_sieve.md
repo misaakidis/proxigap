@@ -291,21 +291,13 @@ inequality** is proved yet. The fold sieve is the correct engine (not Soft Wick)
 
 ## 7. Blockers / next
 
-1. **Prove `W_auto(n) ≪ n`** — Lemma F attack plan now quantitative
-   (`c1_automatic_norms.md` §4.2): `#P(n)` formalized; house `|N|≤C^{n/2}` and
-   thin `M`-shell are [THM] (F1–F2); weakest Conj:SA inequality is
-   `#P ≪ n`. Hardest gap: F4 (`λ`-adic fold selector) + F5 (shell → few
-   odds). Emp: `#P(16)=2`, `#P(32)=7`. **n=64 stress:** raw ≤5-sparse finds
-   `V(64)={17,18,32}` empty; high hit is `v₂=24` at `q=15809` only (§3.4).
-2. **Prove `q|Nβ` sparsity** for window `both` — at `n=16` exact zero; at
-   `n=32` only 4/23 window primes active, rate 0.33% (7× naive `1/q`).
-   Emp selector: sparse low-`v₂` 22→4 via exact packages / Ker Norm lifts
-   (`c1_wboth_n32.md` §6).
-3. **Square-linked pattern** — all 4 window-ready `both` types have `q²|Nβ`;
-   prove or classify.
-4. **n=64 census** — sparse `v₂` done (§3.4: 49 window primes, 3/49 sparse
-   hits, high filter `{24}→{15809}`); Aut-rep / package-class GT still open.
-   Do not disturb running half-field jobs.
+1. **Prove `W_auto(n) ≪ n`** — Lemma F §4.2; `V_auto2={n/2}` [THM];
+   fold shallow `{n/4+1,n/4+2}` / deep `{3n/8}` (§3.5). Emp `#P`: 2, 7, **4**.
+2. **Prove `q|Nβ` sparsity** for window `both` — n=16 zero; n=32 four
+   packages; n=64 carrying `W_both≥832` on 3 primes (all equality).
+3. **Square-linked pattern** — prove Ker(Norm) classification.
+4. **n=64** — carrying GT done (`c1_n64_carrying_census.py`); full Aut-rep
+   optional (`W≥1024`, `W/n≥16`).
 5. **Orbit mass bound** — window-ready types have `|Orb| ≤ n` (emp OK).
 6. **Formal link** `K_class` vs `K_orb` — constant `{9/8,9/4}` already bounded.
 
