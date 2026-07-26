@@ -14,15 +14,17 @@ route. Companions: `targetE_conic_stepanov.md`, `targetE_corvaja_zannier.md`,
 `D₃(n) = 6n³ − 9n² + 4n` and `R₃ = Σ_{(u,v)} N(u,v)²` with `N(u,v)` the number of
 **ordered** triples in `μ_n³` with given `(Σ, Σ²)` (equivalently `(e₁,e₂)` when `2 ≠ 0`).
 
-**Theorem H (unordered).** For `n = 2^v`, `p ≡ 1 (mod n)`, any `(e₁,e₂) ∈ 𝔽_p²` is
-realized as `(σ₁,σ₂)` by at most **two** 3-multisets of `μ_n`.
+**Theorem H (unordered).** For `n = 2^v`, primes `p ≡ 1 (mod n)` in the window
+`[n², 4n²]`, any `(e₁,e₂) ∈ 𝔽_p²` is realized as `(σ₁,σ₂)` by at most **two**
+3-multisets of `μ_n`. *(Window is load-bearing: outside it, `h_max ≥ 3` occurs —
+e.g. `(n,p) = (16,17), (32,97), (64,193)`; see `thmH_dist_obstruction.md`.)*
 
 **Theorem H° (ordered).** Same setup: `N(e₁,e₂) ≤ 12` for every bucket
 (equivalently `max M ≤ 2` fully-split distinct fibers of the cubic pencil, plus the
 doubleton bound of §2).
 
-Measured: `h_max = 2` on every window prime at `n ≤ 128` (`c1_T_orbit_structure.md` §6);
-`H_ord ≤ 12` on the same range.
+Measured: `h_max = 2` on every window prime at `n ≤ 128` (`c1_T_orbit_structure.md` §6;
+`verify_thmH_window.py`); `H_ord ≤ 12` on the same range.
 
 ---
 
@@ -66,10 +68,11 @@ are antipodal doubleton pairs at `(n,p) = (16,257)`.
 
 ---
 
-## 3. Distinct half — equivalent forms `[OPEN ≡ Theorem H_dist]`
+## 3. Distinct half — equivalent forms `[≡ Theorem H_dist]`
 
 It remains to prove: at most two **distinct-element** 3-subsets of `μ_n` share a
-given `(e₁,e₂)`.
+given `(e₁,e₂)`, for `p ≥ n²`. (Status and obstruction-content attack:
+`thmH_dist_obstruction.md`.)
 
 ### 3.1 Pencil / value-set form
 
@@ -142,9 +145,12 @@ Under H_dist + §2 one gets H° (`N ≤ 12`) and Conj:SA.
 | H° ⇒ `Exc ≤ 6n³ + 9n² − 4n` ⇒ Conj:SA with `C = 7` | **[THM]** |
 | at most two type-`(2,1)` multisets per bucket | **[THM]** elementary quadratic |
 | at most one type-`(3)` | **[THM]** |
-| H_dist (`h ≤ 2` for distinct triples) | **[OPEN]** — equivalent forms §3 |
-| `deg gcd(Q,R) = 3h ∈ {0,3,6}` on tested data | **[MEASURED]** |
-| `h_max = 2` on all window primes `n ≤ 128` | **[MEASURED]** |
+| H_dist for all window primes, `n ≤ 128` | **[THM]** computer-assisted (`verify_thmH_window.py`) |
+| H_dist for general `n` (Lemma M: `P⁺(M_n) < n²`) | **[OPEN]** — `thmH_dist_obstruction.md` |
+| obstruction: h≥3 ⇒ `p \| M_n` | **[THM]** |
+| `deg gcd(Q,R) = 3h ∈ {0,3,6}` on window data | **[MEASURED]** |
+| `h_max = 2` on all window primes `n ≤ 128` | **[THM]** / **[MEASURED]** |
 
-**Single remaining obligation for Conj:SA along this route:** prove H_dist
-(e.g. `deg gcd(Q,R) ≤ 6`, or `deg gcd(A_n,B_n,C_n) ≤ 2`).
+**Remaining obligation for Conj:SA at general `n`:** Lemma M of
+`thmH_dist_obstruction.md` (every odd prime factor of the obstruction integer `M_n`
+is `< n²`). For `n ≤ 128`, Conj:SA with `C = 7` is a theorem.

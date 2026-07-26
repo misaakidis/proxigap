@@ -34,12 +34,15 @@ Conditional on Conj:SA for fold lines (unconditional for low-degree):
 
 ## What remains for the proof
 
-**Single obligation:** prove **H_dist** — at most two distinct-element 3-subsets of
-`μ_n` share a given `(e₁,e₂)` — equivalently `deg gcd(Q,R) ≤ 6` for the Lucas
-pair-sum eliminant (`thmH_implies_conj_SA.md` §3).
+**For `n ≤ 128`:** Conj:SA with `C = 7` is a **theorem** (computer-assisted).
+H_dist holds on every window prime (`verify_thmH_window.py`: 15+23+49+68 primes,
+0 exceptions). Doubleton half + H° ⇒ SA already **[THM]**.
 
-Once H_dist lands, Conj:SA follows with `C = 7` via ordered occupancy
-(`R₃ ≤ 12 n³`). Doubleton half of H is already **[THM]**.
+**For general `n`:** single obligation is **Lemma M** —
+`P⁺(M_n) < n²` for the obstruction integer of `thmH_dist_obstruction.md`.
+That note also records: window is load-bearing for H (counterexamples at
+`(16,17), (32,97), (64,193)`); obstruction theorem h≥3 ⇒ `p | M_n` **[THM]**;
+`M_16` odd primes = `{17}` **[THM]**.
 
 Alternate (still open): prove `T(p) ≤ κ n` with absolute `κ` via ideal injection /
 `C_fibre = O(1)`.
@@ -52,5 +55,7 @@ per-rep rates at large `n`, criticality-as-cause of the `n=64` spike (tested, no
 ```text
 python3 experiments/c1_T_orbit_count.py --hot 128
 python3 experiments/verify_thmH_gcd.py
+python3 experiments/verify_thmH_window.py
+python3 experiments/obstruction_M_n.py 16
 python3 experiments/fri_pricing_table.py
 ```
