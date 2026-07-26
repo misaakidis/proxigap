@@ -89,12 +89,14 @@ which is far weaker than a pointwise bound (correctly, since pointwise is measur
 | any route needing a **uniform** char-0 energy gap | gap is exactly `Θ(n⁻⁶)`, `C = 1.59975e7` | `trig_theorems_on_the_crystal.md` |
 | Stepanov tuning for `O(1)` | density-blind ceiling `n^{2/3}` | `targetE_stepanov_ceiling.md` |
 | fermionic twist, Ising-criticality varying `n` | `Exc^χ = Exc`; wrong variable (`γ = w/n`) | main |
+| Hamming / Delsarte / dual-BCH on collision code `C` | `C` is MDS `[n,n−2,3]`; wt≤6 overcounts by `10¹²–10²⁰` | `collision_code_MDS.md` |
+| Formula 11 × Theorem N′ coset prediction | no `v_{(x+1)}` correlation; size-6 non-affine | `formula11_Surv_affine.md` |
 
 ---
 
 ## 2. Live directions, ranked
 
-### D1. Formula 11 lifts × the closed `2`-adic coordinate `[best structural]`
+### D1. Formula 11 lifts × bounded `|Surv|` `[best structural; N′ route killed]`
 
 `Exc = O(n²) + #{surviving sign-lifts}`, and the lift condition is **pure 2-torsion**: given
 `w ∈ μ_{n/2}⁶` with `Σ_{123}w = Σ_{456}w`, count `ε ∈ {±1}⁶` with `Σ ε_i √w_i = 0`. Identity:
@@ -103,14 +105,17 @@ which is far weaker than a pointwise bound (correctly, since pointwise is measur
 ```
 so Formula 11's lift count **is** Formula 6's cosine sum — the two routes are one object.
 
-**The unattempted synthesis.** The `2`-adic coordinate `v₂` is *closed*, five equivalent ways
-(Theorem N′ / `𝔽₂` root multiplicity / submask / bit-automaton / Reed–Müller). The sign pattern `ε`
-is exactly a point of `𝔽₂⁶`. Nobody has fed N′ into the lift condition.
+**`[2026-07-26]` First step run** (`formula11_Surv_affine.md`, full windows `n≤64`):
+- `Surv` is always closed under `ε ↦ ε+1⁶` (`[THM]`, global flip).
+- `|Surv| ∈ {2,4,6}` — **never larger** in-window; max 6 at `n=64`.
+- Affine coset iff `|Surv|∈{2,4}`; size-6 is three `⟨1⁶⟩`-orbits, not a flat.
+- Theorem N′ / `v_{(x+1)}` does **not** predict size or dimension — **N′ synthesis killed**.
+- Hamming/Delsarte on the MDS collision code is blind (`collision_code_MDS.md`).
 
-*First step (cheap):* for fixed level-`(n/2)` sum-collisions `w`, enumerate the surviving `ε` and
-test whether the surviving set is a **coset / downset in `𝔽₂⁶`** predicted by `v₂(N(α))` via N′. If
-it is, the lift count becomes a `𝔽₂`-linear-algebra count and the factor `n` may fall out.
-*Kill condition:* surviving `ε` sets are unstructured (not affine, no `v₂` correlation).
+*Live gate:* prove `|Surv| ≤ C` (target `C=8`) unconditionally, then bound the number of
+level-`(n/2)` sum-collisions at `p ≥ 4(n/2)²` by `O(n²)`.
+*Kill condition:* some window prime with `|Surv| → ∞` as `n` grows (would force a different
+decomposition).
 
 ### D2. Moderate-deviation level-set bound for `|S|` `[best analytic; now precisely specified]`
 
