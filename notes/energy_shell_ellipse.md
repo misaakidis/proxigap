@@ -92,6 +92,12 @@ is `≪_ε N^ε`, giving `h ≪_ε N^ε`. Finally, with `N(e₁,e₂)` the order
 So `R₃^{dist}([1,N]) = (2.13 + o(1))·N³ log N` — the `ε` in Theorem A is exactly one log, the
 average order of the divisor function.
 
+> **`[2026-07-26, later]` The log is exactly the fibre tail.** Splitting `Σ h²` by fibre size,
+> the `h ≤ 2` part is flat in `log N` (slope `−0.008`) and the `h ≥ 3` part carries the whole log
+> (slope `+0.062`). Since Theorem H gives `h_max = 2` on the crystal, **Conj:SA is the statement
+> that the harmonic factor is absent, and Theorem H is the mechanism that removes it** — Theorem A
+> and Theorem H are the same statement from two sides. See `ultrametric_lattice_harmonic.md` §1.
+
 ---
 
 ## 2. What this buys, precisely
