@@ -231,8 +231,19 @@ degree-`≤6` equation on `u` (resultant of the quadratic against `T^n−1`, aft
 single-root locus), hence `≤ 6` valid `u`, hence `≤ 2` multisets (3 `u`'s per distinct-element
 triple). `[OPEN — the degree bound needs to be written carefully]`
 
-If Theorem H lands, it does not by itself prove Conj:SA, but it removes all higher-multiplicity
-bookkeeping from the `T` count and confirms that `K_class` is a pure orbit-size sum.
+**`[CORRECTION 2026-07-26 evening+]`** Theorem H **does** prove Conj:SA, but through the
+ordered-occupancy route rather than the `T`-orbit route:
+
+```text
+H° (N ≤ 12)  ⟹  R₃ ≤ 12 n³  ⟹  Exc ≤ 6n³ + 9n² − 4n  ⟹  Conj:SA with C = 7.
+```
+
+See `thmH_implies_conj_SA.md`. (Along the Aut-orbit route, H still only removes
+higher-multiplicity bookkeeping; that route continues to need independent `T = O(n)`.)
+
+Doubleton half of H is elementary (`3x² − 2e₁x + e₂ = 0`). The remaining obligation is
+**H_dist**: at most two distinct-element realizing triples — equivalently
+`deg gcd(Q,R) ≤ 6` for the Lucas/pair-sum eliminant of §3 of that note.
 
 | item | tag |
 |---|---|
