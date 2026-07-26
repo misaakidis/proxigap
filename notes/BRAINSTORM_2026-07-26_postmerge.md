@@ -86,6 +86,7 @@ which is far weaker than a pointwise bound (correctly, since pointwise is measur
 | reducing Lemma M◦ to same-embedding ("alignment") | tested: `align_no ≫ align_yes` at `n=16,32` | this session |
 | pointwise Gauss-sum bounds (`η ≥ 1/4`) | `max|S| ≈ 0.8n` | main |
 | unrestricted Lemma M | `65537 \| G_△`, `n=64` | `thmH_dist_obstruction.md` |
+| any route needing a **uniform** char-0 energy gap | gap is exactly `Θ(n⁻⁶)`, `C = 1.59975e7` | `trig_theorems_on_the_crystal.md` |
 | Stepanov tuning for `O(1)` | density-blind ceiling `n^{2/3}` | `targetE_stepanov_ceiling.md` |
 | fermionic twist, Ising-criticality varying `n` | `Exc^χ = Exc`; wrong variable (`γ = w/n`) | main |
 
