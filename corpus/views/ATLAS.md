@@ -28,7 +28,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 > Theta(n^3), not o(n^3) - the conjecture is about a CONSTANT. Every `<<` target in the earlier campaign was the wrong shape of claim.
 
-> **5 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+> **6 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
@@ -55,6 +55,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **the degenerate class** | COMPONENT | Theorem D: for odd p != 3, a 3-multiset of mu_n has e_1 = p_2 = 0 iff it is {t, tw, tw^2} with w of order 3; hence z=(0,0) is attained IFF 3\|n, its fibre is exactly the n/3 cube-root triples, and Exc(0,0) = 4n^2 - 12n exactly | = `LADDER.MU3.EXACT`; = `OBJ.HMAX.SPEC3` | ■ THM | `notes/conj_SA_reduced_form.md` | `experiments/c1_ladder_diagnostics.py` |
 | **the conjecture, multiplier-uniform** | LENS | Conj:SA-reduced: there is an absolute C, independent of n and of the ODD PART of n, with Exc0(p) <= C*n^3 for all n and all p = 1 mod n in [n^2, 4n^2], where Exc0 := Exc - Exc(0,0) = sum over z != (0,0) | ≅ `SA.TARGET` | □ OPEN | `notes/conj_SA_reduced_form.md` | — |
 | **minimality of the reduction** | COMPONENT | Removing the single point (0,0) is the COMPLETE reduction: max h is 64 on all z, and 4 on each of z != (0,0), e_1 != 0, and (e_1 != 0 and e_2 != 0). Removing the line e_1 = 0 adds nothing over removing the point | — | ■ THM | `notes/conj_SA_reduced_form.md` | `experiments/c1_ladder_diagnostics.py` |
+| **cross-m exceptionality** | LENS | p=7937 leads N_8(0) by 4.7x over the runner-up (23.5n vs 5n) and 21.4x over the counting mean - the same prime that maximises Exc/n^3, T and clustering at m=3. The exceptionality survives changing m from 3 to 8 | — | ▨ MEASURED | `notes/N8_rung_run.md` | — |
 
 ## `Lambda_max` — worst-case list size past the Johnson radius
 
@@ -80,6 +81,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **identification** | COMPONENT | HOLE 1 - the identification \|Gamma\| = N_{4j}(z) is asserted, not proved | — | □ OPEN | `notes/STATUS_high_degree_line_sector.md` | — |
 | **m-uniformity** | COMPONENT | HOLE 2 - m-uniformity: Conj:SA is m=3 and C1 needs m = 4j up to Theta(n). There is NO transport theorem in m anywhere in the corpus; monotonicity in w and complement duality m <-> n-m both fail to move m upward | — | □ OPEN | `notes/THE_RESIDUE.md` | — |
 | **rung j=2 of (N)** | SPECIALISATION | THE CORRECTLY-TYPED NEXT TARGET: max_z N_8(z) <= poly(n) - block-free 8-subsets of mu_{2^v} with prescribed (e_1, p_2). Same field, same domain, SAME syndrome map as Conj:SA, but max_z not sum_z(.)^2 and \|S\| = 4j not 3 | — | □ OPEN | `notes/STATUS_convolution_residual_inequality.md` | — |
+| **N_8 at z=0** | SPECIALISATION | At m=8, n=32, N_8(0) is in {0, n} at every one of the 23 window primes: the block-free fibre over the degenerate syndrome is either EMPTY or exactly one free dilation orbit, and when nonempty it is the global max; otherwise max_z tracks the Poisson max to within 1.0-1.6x | — | ▨ MEASURED | `notes/N8_rung_run.md` | `experiments/c1_N8_block_free.py` |
 
 ## `R_3` — third signed energy on mu_n
 
@@ -106,6 +108,8 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **obligation, v1** | COMPONENT | (superseded) The obligation is T = O(1) Aut-orbits per hot prime | — | ▧ DERIV ↦ superseded by `SA.RED.ORBIT` | `notes/PROOF_PATH_conj_SA.md` | — |
 | **free torus quotient** | LENS | At n = 2^v the dilation action (weight (1,2) on (e_1,e_2), weight 3 on e_3) has gcd(3,n)=1 so lambda -> lambda^3 is a bijection and no lambda != 1 stabilises a syndrome with e_1e_2 != 0; combined with inversion (weight (1,1), transverse) the two generate a 2-torus acting FREELY on the non-degenerate syndrome locus. '3 does not divide n' is exactly 'the dilation stabiliser vanishes' | — | ▧ DERIV | `notes/hmax_matching_reformulation.md` | — |
 | **the obligation, corrected** | COMPONENT | Conj:SA <=> T_trans = O(n^2), equivalently sum_z C(h,2) = O(n^3) - 'O(1) collision partners per multiset ON AVERAGE'. Provable today: <= n^4/12 by e_3-indexing. Measured: ~0.27 n^2. The gap is the factor n and nothing else | — | ■ THM | `notes/c1_T_orbit_structure.md` | — |
+| **short orbits at m=8** | COMPONENT | N_8(0)/n is NOT always an integer: 4.5 at p=4993 and 23.5 at p=7937 (n=64). So sporadic orbits at m=8 have nontrivial dilation stabiliser, and G(0) = Lambda_0 + n*N_sp FAILS at m=8 as it does at m=6 - moving up the ladder does not repair it | — | ▨ MEASURED | `notes/N8_rung_run.md` | `experiments/c1_N8_block_free.py` |
+| **orbit separator** | LENS | v_2(delta) with delta = sum(beta) - sum(alpha) mod n is Aut-INVARIANT but NOT a complete invariant of the Aut-orbit: at n=64, p=7937 there are T=18 orbits collapsing onto only 5 distinct v_2 classes (8,5,2,1,2 orbits per class) | — | ✗ REFUTED ✗ **do not retry** | `COORDINATION.md` | — |
 
 ## `f` — residue degree ord_n(p) - the type stratum's spine
 

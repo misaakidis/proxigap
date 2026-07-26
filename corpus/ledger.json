@@ -1410,6 +1410,88 @@
           "kind": "measures"
         }
       ]
+    },
+    "N8.ORBIT": {
+      "id": "N8.ORBIT",
+      "statement": "At m=8, n=32, N_8(0) is in {0, n} at every one of the 23 window primes: the block-free fibre over the degenerate syndrome is either EMPTY or exactly one free dilation orbit, and when nonempty it is the global max; otherwise max_z tracks the Poisson max to within 1.0-1.6x",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "N_8 at z=0",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/N8_rung_run.md",
+      "home_anchor": "one orbit or nothing",
+      "track": "conjecture",
+      "cluster": "the (N) ladder",
+      "scale": "full windows: n=16 (15 primes, N_8(0)=0 always), n=32 (23 primes, full histogram over 10,354,528 block-free 8-subsets), n=64 (49 primes, z=0 only)",
+      "null": "Poisson max of p^2 bins at the counting mean",
+      "code": [
+        "experiments/c1_N8_block_free.py"
+      ],
+      "edges": [
+        {
+          "to": "TARGET.N8",
+          "kind": "measures"
+        }
+      ]
+    },
+    "N8.SHORT.ORBITS": {
+      "id": "N8.SHORT.ORBITS",
+      "statement": "N_8(0)/n is NOT always an integer: 4.5 at p=4993 and 23.5 at p=7937 (n=64). So sporadic orbits at m=8 have nontrivial dilation stabiliser, and G(0) = Lambda_0 + n*N_sp FAILS at m=8 as it does at m=6 - moving up the ladder does not repair it",
+      "status": "MEASURED",
+      "object": "T",
+      "form": "short orbits at m=8",
+      "form_kind": "COMPONENT",
+      "home": "notes/N8_rung_run.md",
+      "home_anchor": "short orbits",
+      "track": "conjecture",
+      "cluster": "the (N) ladder",
+      "scale": "full window at n=64, 49 primes",
+      "code": [
+        "experiments/c1_N8_block_free.py"
+      ],
+      "note": "Independently reproduces THE_RESIDUE.md's 2026-07-21 correction (n=64, m=6, p=193 gives 33.5) at a different m, prime and route.",
+      "edges": [
+        {
+          "to": "N8.ORBIT",
+          "kind": "measures"
+        }
+      ]
+    },
+    "N8.P7937": {
+      "id": "N8.P7937",
+      "statement": "p=7937 leads N_8(0) by 4.7x over the runner-up (23.5n vs 5n) and 21.4x over the counting mean - the same prime that maximises Exc/n^3, T and clustering at m=3. The exceptionality survives changing m from 3 to 8",
+      "status": "MEASURED",
+      "object": "Exc",
+      "form": "cross-m exceptionality",
+      "form_kind": "LENS",
+      "home": "notes/N8_rung_run.md",
+      "home_anchor": "7937",
+      "track": "conjecture",
+      "cluster": "the (N) ladder",
+      "scale": "n=64 full window, 49 primes",
+      "null": "the two previously RETRACTED exceptional-prime patterns were both density/window artifacts; m=3 and m=8 share the window but not the density, so a lead surviving the change of m is not that kind of artifact",
+      "note": "MEASURED, not a mechanism. One prime, two statistics.",
+      "edges": [
+        {
+          "to": "N8.ORBIT",
+          "kind": "measures"
+        }
+      ]
+    },
+    "NEG.V2DELTA": {
+      "id": "NEG.V2DELTA",
+      "statement": "v_2(delta) with delta = sum(beta) - sum(alpha) mod n is Aut-INVARIANT but NOT a complete invariant of the Aut-orbit: at n=64, p=7937 there are T=18 orbits collapsing onto only 5 distinct v_2 classes (8,5,2,1,2 orbits per class)",
+      "status": "REFUTED",
+      "object": "T",
+      "form": "orbit separator",
+      "form_kind": "LENS",
+      "home": "COORDINATION.md",
+      "home_anchor": "complete invariant",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "v_2(delta) as an Aut-orbit invariant for bounding T",
+      "why_closed": "The invariance is correct (translations shift both index sums by 3t; scaling by odd c preserves v_2). COMPLETENESS fails badly. Read as complete it gives T <= log_2 n, which would close the T-route; what the partition actually gives is T >= #classes, the wrong direction. Verified by computing Aut-orbits directly under e -> ce+t and reproducing the banked T=18 with orbit sizes {64x16, 32x2}. SALVAGE: the orbit set is partitioned into <= log_2 n classes, so the sharper open target is max_j T_j = O(1), with measured within-class counts 8,5,2,1,2.",
+      "edges": []
     }
   }
 }

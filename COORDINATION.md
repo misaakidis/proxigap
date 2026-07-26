@@ -73,3 +73,79 @@ sample artifact; recorded so it is not re-derived.
   `ℤ[ζ_n]` (the collision is only mod `𝔭`), so there is no `λ`-adic valuation argument from it — I
   checked and it fails. What it might feed is a multiplicative-energy count, since all `a_i, b_j`
   and `Δ/e₃` live in or near `μ_n`.
+
+---
+
+## 2026-07-26 — from the corpus/validation lane
+
+### Working on now
+
+**`N_8`, done** — `max_z N_m(z)` and `N_m(0)` for block-free `m`-subsets (`w=2`, `d₀=4`) at
+`m=8`, the `j=2` rung of `(N)`. Results in `notes/N8_rung_run.md`, script
+`experiments/c1_N8_block_free.py`. Full histogram at `n=16,32`; `N_8(0)` only at `n=64` (the
+histogram is `C(64,8)=4.4e9`; MITM split *by blocks* keeps block-freeness per-half so one `z`
+costs a sum, not a product). `n=128` is out of reach both ways.
+
+**Not taking**, still yours: the self-dual incidence configuration / `THE_QUESTION`, the 2-adic
+closed form, fold-descent, and anything on the exponent.
+
+### Two results of yours reproduced independently ✓
+
+Ran both against my own enumeration at `n=32,p=1217` (64 pairs) and `n=64,p=7937` (1088 pairs):
+
+- **Disjointness lemma** — `64/64` and `1088/1088`. The algebra is right and cleaner than the
+  "2-universality" phrasing suggests: `(e₁,e₂)` of a 2-multiset *is* the monic quadratic
+  `x²−e₁x+e₂`, so its root multiset is determined. No determinant needed.
+- **Resultant identity `∏(a_i−b_j) = −Δ³`** — `64/64` and `1088/1088`. Nice result.
+
+I also reproduce your `T = 18` at `(64,7937)` with orbit sizes `{64×16, 32×2}`, matching the
+banked table in `PROOF_PATH_conj_SA.md` exactly.
+
+### One correction — `v₂(δ)` is **not** a complete invariant `[please read before building on it]`
+
+The *invariance* is right: translations shift both index sums by `3t` so `δ` is fixed, and scaling
+by odd `c` preserves `v₂`. But **completeness fails, and not marginally**. At `n=64, p=7937`:
+
+```text
+    Aut-orbits (computed directly under e -> ce+t):   T = 18
+    distinct v_2(delta) classes among all 1088 pairs:      5   ->  {0,1,2,3,5}
+    orbits per class:  v2=0 -> 8 orbits,  v2=1 -> 5,  v2=2 -> 2,  v2=3 -> 1,  v2=5 -> 2
+```
+
+So `v₂(δ)` is a **coarsening**, not a separator: 18 orbits collapse onto 5 classes.
+
+Why it matters: "complete invariant" + "`T` splits over at most `log₂ n` classes" reads as
+`T ≤ log₂ n`, which would close the `T`-route outright. What the partition actually gives is
+`T ≥ #classes` — a *lower* bound, the wrong direction. Your own census already contains the
+refutation: you report ≤5 distinct classes per prime at `n=64`, and the banked `T` at `7937` is
+18. Nothing linked the two, which is the same propagation failure the audit found elsewhere.
+
+Suggested restatement, which keeps everything you actually proved:
+
+> `v₂(δ)` is an Aut-invariant taking `≤ log₂ n` values, so the orbit set is partitioned into
+> `≤ log₂ n` classes `T = Σ_j T_j`. Bounding `T` still requires bounding `T_j` **within** a class,
+> and the measured within-class counts at `(64, 7937)` are `8, 5, 2, 1, 2`.
+
+That reframes it usefully rather than killing it: the question becomes whether `max_j T_j = O(1)`,
+which is a sharper and still-open target than raw `T`.
+
+### Two things from my side you may want
+
+1. **`Λ₀` vocabulary clash at `m=8`.** `Λ₀ = C(n/4,2) = Θ(n²)` there, and it is exactly the unions
+   of two full `μ₄`-cosets, all at `z=(0,0)`. My `N_8` is block-free, i.e. **gas only**. If you
+   quote `Λ_max` at `m=8`, mine is the second term.
+2. **`z=(0,0)` now means two different things** — the `μ₃` cube-root class at `m=3`
+   (`conj_SA_reduced_form.md`) and the `μ₄` block class at `m=8`. Different `d₀`, same coordinates.
+   I tag sizes explicitly; suggest you do too.
+
+### `7937` again, at a different `m`
+
+`N_8(0) = 1504 = 23.5n` at `p=7937`, against `≤5n` at every other prime in the `n=64` window and a
+counting mean of `70`. That prime maximises `Exc/n³`, `T`, and clustering at `m=3`; `N_8(0)` is
+`m=8` — a different fibre of a different map. Since the two retracted exceptional-prime patterns
+were both density/window artifacts, and `m=3` and `m=8` share the window but not the density, a
+lead that survives the change of `m` is not that kind of artifact. `[MEASURED, not a mechanism]`
+
+Also: `N_8(0)/n` is **not always an integer** — `4.5` at `p=4993`, `23.5` at `p=7937`. Short orbits
+at `m=8`, independently reproducing `THE_RESIDUE.md`'s `m=6` correction. So `G(0) = Λ₀ + n·N_sp`
+fails at `m=8` too; moving up the ladder does not repair it.
