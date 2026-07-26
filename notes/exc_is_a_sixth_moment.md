@@ -160,6 +160,40 @@ That is a standard-shaped exponential-sum cancellation problem over an explicit 
 and it is the entire content of the conjecture — no arithmetic geometry, no unit lattices, no
 gauge-fixing.
 
+### Formula 6 — the phase factorises into a product of cosines `[THM, VERIFIED 3/3]`
+
+In `Q_C` write `y_i = u x_i` with `x_i ∈ μ_n`. Since `x ↦ x²` is 2-to-1 onto `μ_{n/2}`, parametrise
+`x_i = ε_i √w_i` with `w_i ∈ μ_{n/2}`, `ε_i = ±1`. The quadratic constraint becomes
+`Σ_{123} w = Σ_{456} w`, and the **linear phase factorises over `ε`**:
+
+```text
+Σ_{ε ∈ {±1}⁶} e_p( u Σ_i σ_i ε_i x_i )  =  ∏_{i=1}^{6} 2cos(2π u x_i / p) ,      σ = (+,+,+,−,−,−) ,
+```
+the signs `σ_i` dropping out because cosine is even (which also makes the choice of square root
+immaterial). Hence
+
+```text
+Σ_{t∈F_p} |S_C(t)|⁶  =  64 p · Σ_{w ∈ W} ∏_{i=1}^{6} cos(2π u x_i / p) ,
+        W = { w ∈ μ_{n/2}⁶ : w₁+w₂+w₃ = w₄+w₅+w₆ } ,      x_i² = w_i .
+```
+
+`[VERIFIED]` exact agreement at `(n,p,u) = (8,73,1), (16,337,1), (16,257,1)`.
+
+> **The conjecture is now elementary to state.** With `|W| = E₃(μ_{n/2})` (measured
+> `≈ 1.25·(n/2)⁴`), and the target `Σ_t|S_C|⁶ = O(n³p)`:
+>
+> **Conj:SA ⟺ `Σ_{w ∈ W} ∏_{i=1}^{6} cos(2π u x_i / p) = O(n³)`** — a sum of **products of six
+> cosines over the additive-energy set of `μ_{n/2}`**.
+
+**There is slack.** Square-root cancellation over `|W| ≈ 0.09 n⁴` points would give `O(n²)` — a
+factor `n` *better* than required. So the conjecture does not need full square-root cancellation;
+it needs only that the structured (non-cancelling) part of `W` contribute `O(n³)`.
+
+`[NOT ESTABLISHED]` I tried to identify the `w`-diagonal (`{w₁,w₂,w₃} = {w₄,w₅,w₆}`) with the `D₃`
+term. It agrees to 0.5% at `(16,337)` (`8.32×10⁶` vs `6pn³ = 8.28×10⁶`) but is off by `1.8×` at
+`(8,73)` and `3×` at `(16,257)`. The `w`-diagonal is **not** the `y`-diagonal — the `ε`-multiplicities
+and multiset collapses differ — so that decomposition is not clean and is not claimed.
+
 ---
 
 ## 4. Status and the next question
