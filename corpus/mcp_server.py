@@ -366,7 +366,16 @@ TOOLS = [
             "home": {"type": "string"}, "track": {"type": "string"},
             "cluster": {"type": "string"}, "scale": {"type": "string"},
             "null": {"type": "string"}, "terminal": {"type": "boolean"},
-            "technique": {"type": "string"}, "payoff": {"type": "string"}},
+            "technique": {"type": "string"}, "payoff": {"type": "string"},
+            "home_anchor": {"type": "string",
+                            "description": "verbatim substring that must appear "
+                                           "in the home file"},
+            "why_closed": {"type": "string"}, "note": {"type": "string"},
+            "code": {"type": "array", "items": {"type": "string"}},
+            "spine": {"type": "boolean"}, "rank": {"type": "integer"},
+            "volatility": {"type": "integer"}, "emp_flag": {"type": "boolean"},
+            "fence": {"type": "string"},
+            "used_by": {"type": "array", "items": {"type": "string"}}},
         "required": ["id", "statement", "status", "home"]}, t_add_claim),
     ("add_link", "Link two claims. Refuses analogy edges without a fence, edges onto "
      "refuted claims, and edges onto superseded ids.", {

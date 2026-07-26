@@ -1492,6 +1492,54 @@
       "technique": "v_2(delta) as an Aut-orbit invariant for bounding T",
       "why_closed": "The invariance is correct (translations shift both index sums by 3t; scaling by odd c preserves v_2). COMPLETENESS fails badly. Read as complete it gives T <= log_2 n, which would close the T-route; what the partition actually gives is T >= #classes, the wrong direction. Verified by computing Aut-orbits directly under e -> ce+t and reproducing the banked T=18 with orbit sizes {64x16, 32x2}. SALVAGE: the orbit set is partitioned into <= log_2 n classes, so the sharper open target is max_j T_j = O(1), with measured within-class counts 8,5,2,1,2.",
       "edges": []
+    },
+    "NEG.MAXTJ": {
+      "id": "NEG.MAXTJ",
+      "statement": "max_j T_j = O(1) is REFUTED: measured 1, 1, 8, 3, 7 over full windows at n = 16..256. It tracks T/#classes to within a factor 2.33 at every scale, so the v_2(delta) partition splits T near-uniformly and buys at most log_2 n",
+      "status": "REFUTED",
+      "object": "T",
+      "form": "within-class orbit count",
+      "form_kind": "COMPONENT",
+      "home": "notes/Tj_within_class_run.md",
+      "home_anchor": "max_j T_j",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "v_2(delta) partition / bounding T within a class",
+      "why_closed": "Measured across five full windows. max_j T_j / (T/#classes) is in [1.00, 2.33] at every scale, with #classes measured 1,2,5,5,8 (<= log_2 n). The classes do not concentrate T into one bucket - they split it roughly evenly - so bounding max_j T_j is bounding T up to a factor of at most log_2 n, and against the corrected obligation T_trans = O(n^2) a log_2 n saving changes nothing. Whatever bounds T must bound it within a single class anyway, and that sub-problem has the same shape as the whole. NOTE: this refutes the salvage I proposed myself when correcting the other lane's completeness claim.",
+      "scale": "full windows n = 16,32,64,128,256, every prime; classes computed as full G-orbits intersected with the collision set, never by |G|/|Stab| since scalings do not preserve collisions",
+      "null": "a uniform split would give max_j T_j = T/#classes exactly; measured ratio 1.00-2.33",
+      "code": [
+        "experiments/c1_Tj_within_class.py"
+      ],
+      "edges": [
+        {
+          "to": "NEG.V2DELTA",
+          "kind": "measures"
+        }
+      ]
+    },
+    "P7937.FOURTH": {
+      "id": "P7937.FOURTH",
+      "statement": "p=7937 leads max_j T_j by 4x (8 against <=2 at every other n=64 prime) and is NOT the smallest window prime, so it is not a p_min bias artifact. Fourth statistic it leads, after Exc/n^3, T, and N_8(0) at m=8",
+      "status": "MEASURED",
+      "object": "Exc",
+      "form": "cross-statistic exceptionality",
+      "form_kind": "LENS",
+      "home": "notes/Tj_within_class_run.md",
+      "home_anchor": "fourth statistic",
+      "track": "conjecture",
+      "cluster": "the frontier",
+      "scale": "full window n=64, 49 primes; p_min there is 4289",
+      "null": "the raw max over a window is biased toward p_min (PROOF_PATH section 0); two of the five maximisers here ARE p_min (257 at n=16, 65537 at n=256) and are discounted, 7937 is not",
+      "code": [
+        "experiments/c1_Tj_within_class.py"
+      ],
+      "edges": [
+        {
+          "to": "N8.P7937",
+          "kind": "measures"
+        }
+      ]
     }
   }
 }

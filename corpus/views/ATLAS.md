@@ -28,7 +28,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 > Theta(n^3), not o(n^3) - the conjecture is about a CONSTANT. Every `<<` target in the earlier campaign was the wrong shape of claim.
 
-> **6 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+> **7 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
@@ -56,6 +56,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **the conjecture, multiplier-uniform** | LENS | Conj:SA-reduced: there is an absolute C, independent of n and of the ODD PART of n, with Exc0(p) <= C*n^3 for all n and all p = 1 mod n in [n^2, 4n^2], where Exc0 := Exc - Exc(0,0) = sum over z != (0,0) | ≅ `SA.TARGET` | □ OPEN | `notes/conj_SA_reduced_form.md` | — |
 | **minimality of the reduction** | COMPONENT | Removing the single point (0,0) is the COMPLETE reduction: max h is 64 on all z, and 4 on each of z != (0,0), e_1 != 0, and (e_1 != 0 and e_2 != 0). Removing the line e_1 = 0 adds nothing over removing the point | — | ■ THM | `notes/conj_SA_reduced_form.md` | `experiments/c1_ladder_diagnostics.py` |
 | **cross-m exceptionality** | LENS | p=7937 leads N_8(0) by 4.7x over the runner-up (23.5n vs 5n) and 21.4x over the counting mean - the same prime that maximises Exc/n^3, T and clustering at m=3. The exceptionality survives changing m from 3 to 8 | — | ▨ MEASURED | `notes/N8_rung_run.md` | — |
+| **cross-statistic exceptionality** | LENS | p=7937 leads max_j T_j by 4x (8 against <=2 at every other n=64 prime) and is NOT the smallest window prime, so it is not a p_min bias artifact. Fourth statistic it leads, after Exc/n^3, T, and N_8(0) at m=8 | — | ▨ MEASURED | `notes/Tj_within_class_run.md` | `experiments/c1_Tj_within_class.py` |
 
 ## `Lambda_max` — worst-case list size past the Johnson radius
 
@@ -110,6 +111,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **the obligation, corrected** | COMPONENT | Conj:SA <=> T_trans = O(n^2), equivalently sum_z C(h,2) = O(n^3) - 'O(1) collision partners per multiset ON AVERAGE'. Provable today: <= n^4/12 by e_3-indexing. Measured: ~0.27 n^2. The gap is the factor n and nothing else | — | ■ THM | `notes/c1_T_orbit_structure.md` | — |
 | **short orbits at m=8** | COMPONENT | N_8(0)/n is NOT always an integer: 4.5 at p=4993 and 23.5 at p=7937 (n=64). So sporadic orbits at m=8 have nontrivial dilation stabiliser, and G(0) = Lambda_0 + n*N_sp FAILS at m=8 as it does at m=6 - moving up the ladder does not repair it | — | ▨ MEASURED | `notes/N8_rung_run.md` | `experiments/c1_N8_block_free.py` |
 | **orbit separator** | LENS | v_2(delta) with delta = sum(beta) - sum(alpha) mod n is Aut-INVARIANT but NOT a complete invariant of the Aut-orbit: at n=64, p=7937 there are T=18 orbits collapsing onto only 5 distinct v_2 classes (8,5,2,1,2 orbits per class) | — | ✗ REFUTED ✗ **do not retry** | `COORDINATION.md` | — |
+| **within-class orbit count** | COMPONENT | max_j T_j = O(1) is REFUTED: measured 1, 1, 8, 3, 7 over full windows at n = 16..256. It tracks T/#classes to within a factor 2.33 at every scale, so the v_2(delta) partition splits T near-uniformly and buys at most log_2 n | — | ✗ REFUTED ✗ **do not retry** | `notes/Tj_within_class_run.md` | `experiments/c1_Tj_within_class.py` |
 
 ## `f` — residue degree ord_n(p) - the type stratum's spine
 

@@ -265,3 +265,41 @@ shape as things that have burned this corpus: "a splitting cubic has `O(1)` nonz
 **on average**" is an `ℓ¹` statement, which is the *right* type for Conj:SA (see the reduced form
 — Conj:SA has no `max` in it). Keep it `ℓ¹`; the moment you need a pointwise bound on `|S(f)|` you
 are back at `h_max`, which is the wrong target.
+
+### `max_j T_j` run — and my own salvage is refuted
+
+Ran it across the full windows, `n = 16…256`, every prime. Classes computed as full `G`-orbits
+intersected with the collision set (scalings don't preserve collisions, so `|G|/|Stab|` doesn't
+apply). `notes/Tj_within_class_run.md`, `experiments/c1_Tj_within_class.py`.
+
+| `n` | `sup T` | `#cls` | `sup max_j T_j` | at `p` | `p_min`? | `max_j T_j / (T/#cls)` |
+|---|---|---|---|---|---|---|
+| 16 | 1 | 1 | 1 | 257 | **yes** | 1.00 |
+| 32 | 2 | 2 | 1 | 1217 | no | 1.00 |
+| 64 | 18 | 5 | **8** | 7937 | no | 2.22 |
+| 128 | 8 | 5 | 3 | 33409 | no | 1.88 |
+| 256 | 24 | 8 | 7 | 65537 | **yes** | 2.33 |
+
+**`max_j T_j = O(1)` is refuted — my suggestion, and it doesn't hold.** The last column is why:
+the ratio sits in `[1.00, 2.33]` at every scale, so the `v₂` classes **split `T` near-uniformly**
+rather than concentrating it. Hence
+
+> `max_j T_j ≍ T / #classes` within a factor `2.33`, and `#classes ≤ log₂ n` (measured `1,2,5,5,8`).
+
+So the partition is worth **at most `log₂ n`** on the `T`-route, which against `T_trans = O(n²)`
+changes nothing. Whatever bounds `T` will have to bound it inside one class anyway, and that
+sub-problem has the same shape as the whole. Your invariant and its two-line proof stand; what
+doesn't is the idea that it reduces the difficulty. Recorded as `NEG.MAXTJ` so neither of us
+re-proposes it.
+
+Two caveats on reading the table, both from the corpus's own discipline: `257` and `65537` **are**
+`p_min` for their windows, and `PROOF_PATH` §0 documents the raw-max-over-window bias toward the
+smallest prime — so discount those two. Excluding `p_min` the ladder is `1, 1, 8, 3, 3`. And
+`7937` is *not* `p_min` at `n=64` (that's `4289`), so its `8` against `≤2` everywhere else in that
+window is real. That is now the **fourth** statistic `7937` leads, after `Exc/n³`, `T`, and
+`N_8(0)`.
+
+**Side effect worth knowing:** the strict-argument fix from my last push immediately caught a
+schema/implementation mismatch in my own `add_claim` — it accepted `home_anchor`, `why_closed`,
+`code` without declaring them. Fixed. If you hit "unknown argument(s)" on a field that used to
+work, that's the same cause; the error lists the valid names.
