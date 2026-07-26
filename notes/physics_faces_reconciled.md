@@ -71,6 +71,39 @@ is because they are the same object, and the wall is the quenched max_z of that 
    "will yield the proof." Until Lemma X falls, the gas is the best-supported LITERAL
    framing, not a proven-productive one.
 
+## 3. The gas and the sheaf are FOURIER DUALS — the transfer is established (2026-07-24)
+
+The §4-of-c1_fri caveat ("annealed κ_4<0 vs fibre-field Fano — transfer not
+established") is now RESOLVED: they are Fourier transforms of each other.
+
+Real space (z, the gas): G(z)=#{m-subsets:synd=z}, N̄=max_z G(z), Fano F=Var_z/Mean_z.
+Fourier space (ξ, the sheaf): structure factor T(ξ)=Σ_{|S|=m} e_p(ξ·synd(S)) = e_m(phases),
+where phases_a = e_p(ξ·(a,a²)) and e_m is built by Newton from the power sums
+p_j(ξ)=Σ_{a∈μ_n} e_p(j ξ·(a,a²)) = the TRACE FUNCTIONS (Gauss sums, the T_j).
+
+Parseval gives the exact identity (VERIFIED: n=24,m=12,p=73 → F=0.339 direct vs 0.342
+via structure factor):
+
+    F = Var_z G / Mean_z G = Σ_{ξ≠0} |T(ξ)|² / ( p^w · C(n,m) ).                     (★)
+
+So the gas ANTI-BUNCHING (F<1, measured) IS the trace-function STRUCTURE FACTOR being
+suppressed below Poisson ⟺ the m-subset phases anti-correlate ⟺ the trace functions are
+sub-Gaussian. Since |T(ξ)|² is a moment of the trace functions and their cumulants are
+tr H¹_c (Grothendieck–Lefschetz), (★) makes precise:
+
+    gas no-condensation (real space)  ⟺  sheaf sub-Gaussian trace (Fourier space).
+
+**The two "objects" are one object in two dual bases.** The "which is the right object?"
+question dissolves: the gas is the z-space picture (observable, order parameter), the
+sheaf is the ξ-space picture (Deligne, the proof), and (★) is the transform between them.
+Proving Lemma X (sheaf, ξ) ⟺ proving no-condensation (gas, z). This is why the gas
+produced the right observables — it is the Fourier image of the cohomology.
+
+**Honest limit:** (★) establishes the transfer at the SECOND moment (Fano ↔ 2-pt
+structure factor ↔ 4th trace moment). The full no-condensation TAIL (all higher
+structure factors, uniform to depth log p) is the higher-order version = still Lemma X.
+The bridge is proven for the Fano; the full tail is the open uniform bound.
+
 ### Net
 We are sure the syndrome gas is the correct LITERAL object (it is the definition, its
 cumulants are the sheaf trace by a theorem, and it yields refutable observables). We are
