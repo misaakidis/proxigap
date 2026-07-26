@@ -14,6 +14,8 @@ census, measures STARK gains, and re-routes the open obligation. Read
 | Corollary O′ — `Exc ≤ (9/2) T n²`, Conj:SA ⟺ `T/n` bounded | same | **[THM]/[EMP]** |
 | `T` on **all 30** hot primes at `n=128` | `c1_T_orbit_count.py --hot 128` | **[MEASURED]** `max T/n = 1/16` |
 | `T` on top-5 at `n=256` | same | **[MEASURED]** `max T/n = 0.094` at `65537` |
+| **`h_max = 2`** on all window primes `n≤128` | `c1_T_orbit_structure.md` §6 | **[MEASURED]** 0 exceptions; candidate THM H |
+| All collisions accidental; fibre-by-`v₂` ≤ 8 | same | **[MEASURED]** |
 | Fibre census `n=16` | `c1_fibre_census.py` | **[MEASURED]** `Fib_window=992` (≠ `T`) |
 | STARK bit/query gains | `stark_improvements_measured.md` | **[MEASURED]** |
 | Corpus hygiene (`W≪n`, `0/5408`, `≪1/q`) | `c1_fold_sieve.md` §2.1/§2.4/§5/§6 | corrected |
@@ -38,9 +40,12 @@ everywhere tested; `κ = 1/16` works except `7937`).
 Best attack shape now:
 
 > **Ideal injection.** Each Aut-orbit at the fixed embedding lands in the single prime ideal
-> `𝔭₀ = ker(ζ↦ω)`. Prove at most `O(1)` orbits per valuation `a = v₂`, or overall
-> `T ≤ #\{𝔭 | p\} = n/2`. Measured `T ≤ n/2` with room. Weber `h⁺=1` makes the unit fibre
-> explicit; `(E5′)` is false, but a coarser per-ideal orbit bound would still close.
+> `𝔭₀ = ker(ζ↦ω)`. Prove `C_fibre(p,a) ≤ C` absolute (measured `≤ 8`) with `#\{a\}` bounded,
+> using Weber `h⁺=1` + 3+3 sparsity. Character sums are Weil-vacuous here
+> (`global_fourier_pincer.md`).
+>
+> **Also open:** write out Theorem H (`h_max=2`) via the degree-≤6 resultant on the pair-sum
+> parameter `u` (empirically `≤ 6` valid `u` per bucket).
 
 Do **not** reopen: automata/`𝔽₂` on the odd coordinate, AD/Lehmer, ESS, unit-rigidity,
 per-rep rates at large `n`, criticality-as-cause of the `n=64` spike (tested, not confirmed).
