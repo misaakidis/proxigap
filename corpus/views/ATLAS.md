@@ -60,6 +60,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **tail-mass reduction** | COMPONENT | Tail split: for any H, sum_z C(h,2) <= ((H-1)/2)M + ((h_max-1)/2)T_H with T_H = sum over fibres with h>H of h. At H=2 this gives Conj:SA <== (h_max-1)*T_2 = O(n^3), with M/2 = C(n+2,3)/2 ~ n^3/12 FREE and unconditional | = `OBJ.HMAX.WRONGTARGET` | ■ THM | `notes/THE_CLEAN_THEOREM.md` | `experiments/tail_mass_reduction.py` |
 | **the 3\|n case** | SPECIALISATION | At 3\|n the tail term is 7x below the free term across the full window: (h_max-1)T_2/2 <= 0.0122 n^3 against M/2 = 0.0846 n^3, so sum_z C(h,2) <= 0.10 n^3 at n <= 192. Theorem D classifies the h_max = n/3 fibre exactly and it IS the tail | — | ▨ MEASURED | `notes/THE_CLEAN_THEOREM.md` | — |
 | **tail localisation** | LENS | T_2 = n/3 EXACTLY at every 3\|n is FALSE. It holds over full windows at n = 12, 24, 48, 96 (tail entirely at (0,0)) and breaks at n = 192, where sup_p T_2 = 2752 against n/3 = 64, with 2688 of it OFF (0,0), at 2 of 143 primes | — | ✗ REFUTED ✗ **do not retry** | `notes/THE_CLEAN_THEOREM.md` | — |
+| **tail mass at 2-power n** | SPECIALISATION | T_2 = 0 at every n = 2^v tested, over full windows: n = 64 (49 primes), 256 (133 primes). Equivalently h_max = 2. Hence sum_z C(h,2) <= M/2 = 0.084 n^3 UNCONDITIONALLY at those n - Conj:SA holds from the free term alone, with no tail contribution at all | — | ▨ MEASURED | `notes/THE_CLEAN_THEOREM.md` | `experiments/c1_T2_census.py` |
 
 ## `Lambda_max` — worst-case list size past the Johnson radius
 
