@@ -236,9 +236,19 @@ and is not foreclosed** — `c1_inspiration_menu.md:145` says so in the corpus's
 > ("*If* increments are uniformly bounded"). **Nobody has measured them.** (ii) The measured
 > wrong-index result is against `Exc`; whether it also blocks the `|S|`-law target is untested.
 >
-> **So the honest status of this vehicle: not new, tool measured, scope-clear of the foreclosure,
-> but its filtration carries a measured negative that must be answered first. The cheapest next
-> step is the one the menu already names and nobody ran — measure the increments.**
+> **`[RESOLVED, same day — the increments were measured and the hypothesis is FALSE.]`**
+> `tower_increments_measured.md`: below the window the increment is exactly `6 log 2 = 4.159` (pure
+> birthday, `Exc ∼ n⁶` at fixed `p`; measured `3.85–4.34`), but at the **ignition rung — the
+> in-window one, the only one with arithmetic content — the increment is `≈ log2 + 2log n`** and
+> grows without bound (measured `8.44–11.77` at five ignition scales, matching `Exc ≈ 2n²`). Azuma
+> on this filtration therefore pins `Exc` only to within `n^{O(1)}`.
+>
+> **And retargeting to the `|S|` law does not repair it**: the defect is a property of the
+> *filtration*, not the statistic — all the content enters at one rung, so any martingale on the
+> fold tower has one unbounded increment there. This corroborates
+> `partial_c1_dispersion_route.md:41–44`'s wrong-index measurement from the other side. **Vehicle
+> closed as stated**; what would revive it is a different filtration that splits the ignition, and
+> none is known.
 
 ---
 
@@ -260,4 +270,5 @@ and is not foreclosed** — `c1_inspiration_menu.md:145` says so in the corpus's
 | martingale CLT along the fold filtration + hypercontractivity | **[NOT NEW]** `c1_inspiration_menu.md:145–158`; tool measured in `c1_hypercontractive.md` |
 | the concentration foreclosure does **not** cover a distributional CLT | **[RESOLVED in our favour]** |
 | **the fold filtration is carry-coupled and MEASURED to factor the wrong index** | **[CONTRADICTION]** `partial_c1_dispersion_route.md:41–44` — answer before pursuing |
-| cheapest next step: **measure the tower increments** `F_v − F_{v−1}` | **[QUEUED]** — named in the menu, never run |
+| tower increments **measured**: `6 log 2` below the window, **`≈ 2 log n` at ignition** | **[MEASURED — hypothesis FALSE]** `tower_increments_measured.md` |
+| the `\|S\|`-law retarget does **not** repair it (defect is in the filtration) | **[DERIV]** — vehicle §5 closed as stated |
