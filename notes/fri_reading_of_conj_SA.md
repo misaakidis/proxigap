@@ -10,6 +10,15 @@ deployment arithmetic from a single line (§1–2), one practical reclassificati
 
 ---
 
+> ### `[CORRECTION, 2026-07-26 later — propagated from `entropy_clt_reading.md` §3]`
+> This note says "capacity" throughout as the top of the ladder. **The original capacity conjectures
+> are refuted** (`proximity_prize_report.md:16`; `proximity_prize_note.md:9` — first-moment
+> counterexamples of Diamond–Gruen 2025/2010, Crites–Stewart 2025/2046, BCHKS 2025/2055, with
+> failure already `O(1/log n)` *below* capacity for some prime-field families). The correct endpoint
+> is **`δ_LDC = H_q^{-1}(1−ρ)`**, which is `h₂(ρ)/log₂q` below capacity — `≤ 0.016` at `q = 2^61`,
+> so every number in §2 is unaffected to three digits, but the **wording must change**: read
+> "capacity" as "`δ_LDC`" throughout, and `t = 2` as the `δ_LDC` rung.
+
 ## 1. Folding squares the agreement `[DERIV]`
 
 Work in **relative agreement** `e = 1 − δ`. The FRI fold sends `f` on `μ_N` to `f'` on `μ_{N/2}`
