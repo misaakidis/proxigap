@@ -91,6 +91,7 @@ which is far weaker than a pointwise bound (correctly, since pointwise is measur
 | fermionic twist, Ising-criticality varying `n` | `Exc^χ = Exc`; wrong variable (`γ = w/n`) | main |
 | Hamming / Delsarte / dual-BCH on collision code `C` | `C` is MDS `[n,n−2,3]`; wt≤6 overcounts by `10¹²–10²⁰` | `collision_code_MDS.md` |
 | Formula 11 × Theorem N′ coset prediction | no `v_{(x+1)}` correlation; size-6 non-affine | `formula11_Surv_affine.md` |
+| prime-gas thermodynamics / Riemann ζ moments as Exc route | wrong object; no identity for `W⁺`/`Exc(p)` | `prime_thermo_zeta_fence.md` |
 
 ---
 
