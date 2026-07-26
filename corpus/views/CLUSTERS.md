@@ -59,11 +59,11 @@ mindmap
     reframe
       shortcuts
         ▨ CALIB.INTERVAL
+        ■ LADDER.MU3.EXACT
         ■ REFRAME.NOMAX
         ▧ REFRAME.SUBFIELD
         ▧ REFRAME.TORUS
         ✗ REFRAME.YJ
-        □ TARGET.N8
     the bridge
       compressor reading
         ✗ OBJ.SIGMA.HASH
@@ -71,10 +71,12 @@ mindmap
         ■ OBJ.R3.FOLDID
         ■ OBJ.R3.TRIVIAL
       h_max
+        ▨ LADDER.HMAX.DECOUPLED
+        ▨ LADDER.HMAX.DICHOTOMY
+        ▨ LADDER.TRIPLE112
         ■ OBJ.HMAX.SPEC3
         ▧ OBJ.HMAX.THREE
         ▨ OBJ.HMAX.TRIPLE88
-        ■ OBJ.HMAX.WRONGTARGET
       the frontier
         □ GAP.IDENT
         □ GAP.MUNIFORM
@@ -125,7 +127,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| shortcuts | `REFRAME.YJ`, `REFRAME.NOMAX`, `REFRAME.TORUS`, `REFRAME.SUBFIELD`, `TARGET.N8`, `CALIB.INTERVAL` | `notes/PENDING_INSIGHTS_2026-07-26.md`, `notes/STATUS_convolution_residual_inequality.md`, `notes/anchored_ladder_field_design.md`, `notes/hmax_matching_reformulation.md`, `notes/injectivity_inequality.md` | — |
+| shortcuts | `REFRAME.YJ`, `REFRAME.NOMAX`, `REFRAME.TORUS`, `REFRAME.SUBFIELD`, `TARGET.N8`, `CALIB.INTERVAL`, `LADDER.MU3.EXACT` | `notes/STATUS_convolution_residual_inequality.md`, `notes/anchored_ladder_field_design.md`, `notes/hmax_matching_reformulation.md`, `notes/injectivity_inequality.md`, `notes/interval_vs_mu_ladder_run.md` | `experiments/c1_ladder_diagnostics.py` |
 
 ### the bridge
 
@@ -133,7 +135,7 @@ mindmap
 |---|---|---|---|
 | compressor reading | `OBJ.SIGMA.HASH` | `notes/round_synthesis_fri_compressor_transformations.md` | — |
 | fold descent | `OBJ.R3.FOLDID`, `OBJ.R3.TRIVIAL` | `fold_descent.md`, `notes/littlewood_offord_sweep_closed.md` | — |
-| h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88`, `OBJ.HMAX.WRONGTARGET` | `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md`, `notes/thmH_implies_conj_SA.md` | — |
+| h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88`, `OBJ.HMAX.WRONGTARGET`, `LADDER.HMAX.DICHOTOMY`, `LADDER.HMAX.DECOUPLED`, `LADDER.TRIPLE112` | `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md`, `notes/interval_vs_mu_ladder_run.md`, `notes/thmH_implies_conj_SA.md` | `experiments/c1_interval_vs_mu_ladder.py`, `experiments/c1_ladder_diagnostics.py` |
 | the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM` | `notes/GAP_LEDGER.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md` | — |
 
 ### type stratum

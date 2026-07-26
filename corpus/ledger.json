@@ -1166,11 +1166,11 @@
       "object": "Exc",
       "form": "interval control",
       "form_kind": "SPECIALISATION",
-      "home": "notes/PENDING_INSIGHTS_2026-07-26.md",
-      "home_anchor": "P1",
+      "home": "notes/interval_vs_mu_ladder_run.md",
+      "home_anchor": "Blomer",
       "track": "reframe",
       "cluster": "shortcuts",
-      "scale": "N = 20, 80, 320; slope ~1.24/doubling; matches the classical Rogovskaya / Blomer-Brudern asymptotic for exactly this system",
+      "scale": "N = 20..640, exact integers; Exc/N^3 linear in ln N with slope 1.716 (all six points) / 1.794 (last three) against the predicted 18/pi^2 = 1.8238; local log-log slopes track 3 + 1/ln N",
       "null": "the same functional on an interval rather than on mu_n - a control the corpus never ran",
       "payoff": "Gives Conj:SA a MECHANISM rather than a Poisson heuristic: 'restricting to mu_{2^v} in F_p destroys the divisor structure that produces the interval's log'. Simultaneously explains 3 does not divide n, why 3|n implies h_max = n/3 (the form's automorphism group <-omega> realised in mu_n), and why the missing ingredient must be 2^v-specific.",
       "edges": [
@@ -1178,7 +1178,8 @@
           "to": "SA.TARGET",
           "kind": "measures"
         }
-      ]
+      ],
+      "note": "RUN 2026-07-26. Confirms the Blomer-Brudern constant to 2%. Prior state was a literature citation tagged [VERIFIED src], never computed here and never run side-by-side against mu_n with the same code."
     },
     "NEG.DELSARTE": {
       "id": "NEG.DELSARTE",
@@ -1211,6 +1212,99 @@
         {
           "to": "SA.OBLIG.CORRECTED",
           "kind": "needs"
+        }
+      ]
+    },
+    "LADDER.HMAX.DICHOTOMY": {
+      "id": "LADDER.HMAX.DICHOTOMY",
+      "statement": "h_max = n/3 exactly when 3|n, and h_max = 2 at every n coprime to 3 - verified across q in {1,3,5,7}, 20 sizes, full prime windows, with one exception (n = 112 gives h_max = 3)",
+      "status": "MEASURED",
+      "object": "h_max",
+      "form": "the q-ladder",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/interval_vs_mu_ladder_run.md",
+      "home_anchor": "h_max = n/3",
+      "track": "the bridge",
+      "cluster": "h_max",
+      "scale": "q = 1 (n <= 256), q = 3 (n <= 192), q = 5 (n <= 160), q = 7 (n <= 224); every prime in each window",
+      "null": "the converse direction (3 does not divide n implies h_max small) had never been tested before this run",
+      "code": [
+        "experiments/c1_interval_vs_mu_ladder.py"
+      ],
+      "edges": [
+        {
+          "to": "CALIB.INTERVAL",
+          "kind": "measures"
+        }
+      ]
+    },
+    "LADDER.HMAX.DECOUPLED": {
+      "id": "LADDER.HMAX.DECOUPLED",
+      "statement": "Unbounded h_max does NOT produce the interval's log. mu_n with 3|n has a LARGER h_max blow-up than the interval (linear n/3 versus ~N^0.41) and its Exc stays O(n^3), while the interval's Exc carries a log. So the two quantities the corpus treated as linked come apart, and closing h_max would not have addressed the mechanism the fourth constraint is about",
+      "status": "MEASURED",
+      "object": "h_max",
+      "form": "decoupling witness",
+      "form_kind": "LENS",
+      "home": "notes/interval_vs_mu_ladder_run.md",
+      "home_anchor": "does not produce the log",
+      "track": "the bridge",
+      "cluster": "h_max",
+      "scale": "interval N <= 640 versus mu_n full windows to n = 192",
+      "payoff": "Concrete counterexample to the h_max programme: at n = 192 with h_max = 64 the window sum is 3.59, of which 2.93 is one closed-form class. Anyone tracking h_max <= K would read this as Conj:SA failing. It does not fail.",
+      "edges": [
+        {
+          "to": "OBJ.HMAX.WRONGTARGET",
+          "kind": "measures"
+        },
+        {
+          "to": "LADDER.MU3.EXACT",
+          "kind": "needs"
+        }
+      ]
+    },
+    "LADDER.TRIPLE112": {
+      "id": "LADDER.TRIPLE112",
+      "statement": "A second exotic-triple family at n = 112 = 7*16, coprime to 3: at p = 48049 there are at least three distinct fibres of size 3, none antipodally matched, so genuine mod-p triples rather than Z-relations",
+      "status": "MEASURED",
+      "object": "h_max",
+      "form": "counterexample at n=112",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/interval_vs_mu_ladder_run.md",
+      "home_anchor": "48049",
+      "track": "the bridge",
+      "cluster": "h_max",
+      "scale": "full window at n=112; antipodal test negative on all three pairs of all three fibres",
+      "code": [
+        "experiments/c1_ladder_diagnostics.py"
+      ],
+      "note": "Strengthens the pattern that exotic triples appear at n = q*2^v with q odd and > 1 (88 = 8*11, 112 = 16*7), while q=1 shows none through n=256 and q=5 none through n=160.",
+      "edges": [
+        {
+          "to": "LADDER.HMAX.DICHOTOMY",
+          "kind": "measures"
+        }
+      ]
+    },
+    "LADDER.MU3.EXACT": {
+      "id": "LADDER.MU3.EXACT",
+      "statement": "When 3|n the ENTIRE excess anomaly is one algebraic family: the mu_3 orbit {x, xw, xw^2} has e_1 = e_2 = 0, so all n/3 such multisets land on the single syndrome (0,0), giving Exc(0,0) = 4n^2 - 12n per prime EXACTLY. Remove that one class and 3|n is statistically indistinguishable from 3 not dividing n",
+      "status": "THM",
+      "object": "Exc",
+      "form": "the 3|n carve-out, in closed form",
+      "form_kind": "COMPONENT",
+      "home": "notes/interval_vs_mu_ladder_run.md",
+      "home_anchor": "Exc(0,0)",
+      "track": "reframe",
+      "cluster": "shortcuts",
+      "scale": "closed form reproduces measured Exc(0,0) to every digit at n = 12,24,48,96,192 over full windows (16..143 primes each), zero fitted parameters; BULK residual 0.615-0.656 against 0.18-0.67 for q = 1,5,7",
+      "code": [
+        "experiments/c1_ladder_diagnostics.py"
+      ],
+      "payoff": "Conj:SA should be stated on Exc - Exc(0,0) (equivalently on non-degenerate syndromes), which makes it multiplier-uniform and drops the 3|n carve-out from every downstream statement that currently carries it.",
+      "edges": [
+        {
+          "to": "OBJ.HMAX.SPEC3",
+          "kind": "identity"
         }
       ]
     }

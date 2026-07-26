@@ -49,8 +49,9 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **window sum** | LENS | The WINDOW SUM sum_p Exc/n^3 = 0.176, 0.668, 0.659, 0.281, 0.220 is the only stable statistic - bounded and non-monotone across five octaves. The max and mean are too noisy: the max's pairwise log-log exponents swing 3.00, 4.00, 0.17 and the data cannot separate n^{5/2} from n^3 | — | ▨ MEASURED | `notes/GAP_LEDGER.md` | `experiments/c1_exc_full_window.py` |
 | **growth rate** | LENS | Exc = Theta(n^3), not o(n^3) | — | ✗ REFUTED ✗ **do not retry** | `notes/PROOF_PATH_conj_SA.md` | — |
 | **corrected reduction constant** | COMPONENT | Exc = 2 * sum over colliding pairs of o(A)o(B), hence 2*K_class <= Exc <= 72*K_class - there is NO factor n. The banked Exc = c*n*K_class with c in {9/8, 9/4} is FALSE; c = 72/n | — | ■ THM | `notes/c1_chebotarev_exc.md` | — |
-| **interval control** | SPECIALISATION | EXTERNAL CALIBRATION: run the identical functional over an interval [1,N] instead of mu_n and Conj:SA is FALSE by exactly one log - Exc ~ (18/pi^2) N^3 log N - with h_max UNBOUNDED (3, 6, 12 at N = 20, 80, 320). Eliminating x_3 gives the Eisenstein form x_1^2 + x_1x_2 + x_2^2 (disc -3), G(z) is a representation number by it, and sum_{m<=X} r(m)^2 ~ X log X: the log is the second moment of a divisor/class-number sum | — | ▨ MEASURED | `notes/PENDING_INSIGHTS_2026-07-26.md` | — |
+| **interval control** | SPECIALISATION | EXTERNAL CALIBRATION: run the identical functional over an interval [1,N] instead of mu_n and Conj:SA is FALSE by exactly one log - Exc ~ (18/pi^2) N^3 log N - with h_max UNBOUNDED (3, 6, 12 at N = 20, 80, 320). Eliminating x_3 gives the Eisenstein form x_1^2 + x_1x_2 + x_2^2 (disc -3), G(z) is a representation number by it, and sum_{m<=X} r(m)^2 ~ X log X: the log is the second moment of a divisor/class-number sum | — | ▨ MEASURED | `notes/interval_vs_mu_ladder_run.md` | — |
 | **LP bound** | LENS | Delsarte / Cohn-Elkies with a 2-adic majorant cannot help: R_3 = p^{-2} sum \|S\|^6 EXACTLY, so the LP is tight at Fhat = p^{-2} and strictly lossy for every other admissible F | — | ✗ REFUTED ✗ **do not retry** | `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md` | — |
+| **the 3\|n carve-out, in closed form** | COMPONENT | When 3\|n the ENTIRE excess anomaly is one algebraic family: the mu_3 orbit {x, xw, xw^2} has e_1 = e_2 = 0, so all n/3 such multisets land on the single syndrome (0,0), giving Exc(0,0) = 4n^2 - 12n per prime EXACTLY. Remove that one class and 3\|n is statistically indistinguishable from 3 not dividing n | = `OBJ.HMAX.SPEC3` | ■ THM | `notes/interval_vs_mu_ladder_run.md` | `experiments/c1_ladder_diagnostics.py` |
 
 ## `Lambda_max` — worst-case list size past the Johnson radius
 
@@ -116,7 +117,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 > The most volatile quantity in the corpus - its target has moved four times. Do not build on it yet.
 
-> **2 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+> **3 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
@@ -125,6 +126,9 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **3 \| n specialisation** | SPECIALISATION | h_max = n/3 exactly when 3 \| n, via the orbit {x, x*w, x*w^2} | — | ■ THM | `notes/hmax_matching_reformulation.md` | — |
 | **counterexample at n=88** | SPECIALISATION | An exotic mod-p TRIPLE exists at n=88, p=19273/29921, verifiably not a Z-relation (no antipodal matching); 88 fibres form one dilation orbit | — | ▨ MEASURED | `notes/exotic_triple_exhibited_n88.md` | — |
 | **target mis-pricing** | LENS | h_max <= 3 is the WRONG target - over-strong by a factor n. Conj:SA needs only sum_z C(h,2) = O(n^3), and Poisson gives ~n^2/72, so the l^1 target has a full factor n of cushion nobody is aiming at. Swapping the l^infinity statement h<=2 for the l^infinity statement h<=3 misses this entirely | — | ■ THM | `notes/thmH_implies_conj_SA.md` | — |
+| **the q-ladder** | SPECIALISATION | h_max = n/3 exactly when 3\|n, and h_max = 2 at every n coprime to 3 - verified across q in {1,3,5,7}, 20 sizes, full prime windows, with one exception (n = 112 gives h_max = 3) | — | ▨ MEASURED | `notes/interval_vs_mu_ladder_run.md` | `experiments/c1_interval_vs_mu_ladder.py` |
+| **decoupling witness** | LENS | Unbounded h_max does NOT produce the interval's log. mu_n with 3\|n has a LARGER h_max blow-up than the interval (linear n/3 versus ~N^0.41) and its Exc stays O(n^3), while the interval's Exc carries a log. So the two quantities the corpus treated as linked come apart, and closing h_max would not have addressed the mechanism the fourth constraint is about | — | ▨ MEASURED | `notes/interval_vs_mu_ladder_run.md` | — |
+| **counterexample at n=112** | SPECIALISATION | A second exotic-triple family at n = 112 = 7*16, coprime to 3: at p = 48049 there are at least three distinct fibres of size 3, none antipodally matched, so genuine mod-p triples rather than Z-relations | — | ▨ MEASURED | `notes/interval_vs_mu_ladder_run.md` | `experiments/c1_ladder_diagnostics.py` |
 
 ## `v_2` — 2-adic coordinate of a window-ready norm
 
