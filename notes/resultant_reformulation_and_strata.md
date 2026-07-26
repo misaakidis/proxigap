@@ -171,4 +171,4 @@ from a known open problem rather than from a new one.]`
 | the CZ **gcd** papers have not been swept (only the subgroup-equation ones) | **[ACTION]** |
 | we need Elias-type *average* list size, not Johnson-type *max*; slack ≈ 250× | **[DERIV]** |
 | Conj:SA = "`Σ` has `O(1)` bits of redundancy uniformly in `p`" = the universal-coding contract | **[FRAMING]** |
-| Kraft + Boyd–Lawton + Lehmer as a route to `Σ_f log gcd` | **[SPECULATIVE — highest-prior new lead]** |
+| ~~Kraft + Boyd–Lawton + Lehmer as a route to `Σ_f log gcd`~~ | **[DEAD — tested same day]** see `depletion_refuted_mahler_is_the_wrong_invariant.md`: collisions have ordinary Mahler measure, the size route is off by `n⁴/log n`, and Lehmer pushes the wrong way |
