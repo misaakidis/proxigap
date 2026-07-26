@@ -250,6 +250,14 @@ the other three and is also where `Re G(2u)` is near-maximal (`P₁ = 6.31` agai
 `257 = 2⁸+1` invites exactly the Fermat-maximiser reading that was already retracted once as a
 `1/p²` artifact. Four points is not a distribution.
 
+### Formula 9 — the exponential sums can be dropped entirely
+
+Formulas 1–8 stay inside harmonic analysis. Applying **Newton's identities** to the collision
+condition instead leaves it: `p₁=p₁', p₂=p₂'` ⟺ `e₁=e₁', e₂=e₂'`, and a `k`-multiset is determined
+by `(e₁,…,e_k)`. This gives `Exc₂ = 0` unconditionally and reduces `Exc` to a fibre count for
+`Sym³(μ_n) → 𝔸²`, `A ↦ (e₁,e₂)`. Written up separately in
+**`exc_as_a_newton_fibre_count.md`** — same factor-`n` slack, no exponential sums.
+
 ---
 
 ## 4. Status and the next question
