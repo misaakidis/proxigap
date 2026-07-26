@@ -184,8 +184,20 @@ Vinogradov mean value theorem at `k = 2`, where `J ≍ N^s log N`.
 | 110 | 13 572 200 | 7 877 540 | 5 694 660 | 4.279 | 0.910 |
 | 150 | 36 324 744 | 20 048 100 | 16 276 644 | 4.823 | **0.963** |
 
-`Exc_ℤ/N³` **grows without bound**; `Exc_ℤ/(N³ log N)` converges to `≈ 1`. Against the corpus's own
-full-window censuses:
+`Exc_ℤ/N³` **grows without bound**.
+
+> `[CORRECTION — the limit is not 1]` My first draft read the last column as "converging to `≈1`".
+> It is **pre-asymptotic**: the true constant is `18/π² = 1.8238`, and the column is dragged down by
+> the diagonal, `Exc_ℤ/(N³log N) = J/(N³log N) − D/(N³log N)` with `D ≈ 5.94N³`. At `N = 150`:
+> `1.8238 + 1.61/ln150 − 5.94/ln150 = 0.959` against the measured `0.963`. **The fit is exact.**
+> Source: Blomer–Brüdern, *The number of integer points on Vinogradov's quadric*, Monatsh. Math.
+> **160** (2010) 243–256, giving `Ṽ₂(N) = (12/π)²N³log N + c̃N³ + O(N^{5/2}log N)`; on `[1,N]` this
+> is `J(N) = (18/π²)N³log N + O(N³)`. **They use the same reduction**: Michigan Math. J. **59**
+> (2010) 231–240, eqs. (9)–(12), substitute `q(3x₁−a, 3x₂−a) = ½(9b−3a²)` with `q = x²+xy+y²` —
+> Theorem R over `ℤ`, verbatim, published. So §1 is not new over `ℤ` either; what is new is
+> Theorem T (§2).
+
+Against the corpus's own full-window censuses:
 
 | | `n = 16` | 32 | 64 | 128 | 256 |
 |---|---|---|---|---|---|
@@ -317,26 +329,43 @@ Ramanujan bound  |S| ≤ 2√n   ⟹   Σ|S|⁶ ≤ 64 n³ p²   ⟹   Conj:SA w
 > `(8,73), (16,337), (16,257)`. So the ratio to the Ramanujan value `2√n` is
 > `1.32, 1.64, 1.53` — **growing like `√log p`, not like `√n`.**
 
-The corrected statement is therefore *stronger*, not weaker:
+The corrected statement is therefore *stronger*, not weaker — and the loss is **exactly one log**,
+not three. Interpolate against the **exact** 4th moment `R₂ = 2n²−n` (`[THM]`, banked) rather than
+against the trivial `L²`:
 
-> **The graph is almost-Ramanujan in `L^∞`, off by a single `√log`.** Conj:SA asks for Ramanujan
-> in `L⁶` **with a constant**; the pointwise truth delivers it only up to `(log p)³ ≍ (log n)³`.
+```text
+Σ_{u,v}|S|⁶  ≤  (max|S|)² · Σ_{u,v}|S|⁴  =  (max|S|)² · p²(2n²−n) ,
+max|S|² ≈ n ln(p²/n) ≈ 2n ln p        ⟹        Σ|S|⁶  ≲  4 ln p · n³p² .
+```
 
-So the pointwise route is not dead by a *power* — it is dead by exactly one **polylog**. That
-recalibrates the difficulty: `Conj:SA` up to `(log n)³` would follow from the (unproved, and far
-beyond Weil at `n ≍ √p`) Gaussian pointwise bound; the whole open content is the last polylog. This
-is consistent with, and sharper than, `exc_is_a_sixth_moment.md` §3's "`η ≥ 1/4` is false" and
-`review_referee.md` m37's "the `L^∞ ⇒ L⁶` implication is lossy and false at the needed strength".
+> **The Gaussian pointwise truth buys Conj:SA up to exactly ONE logarithm, and not one iota more.**
 
-> ### `[DERIV, speculative — flagged as a question, not a claim]` The same log, three times?
-> The `ℤ`-model overshoots by `log N` (§3). The pointwise route overshoots by `(log n)³`. The
-> corpus's standing wall across four unrelated threads is "**the one factor `log n`**"
-> (`FLAGSHIP_PROOF_LEDGER.md` §6, T3, T4). Whether these are one phenomenon or three coincidences
-> is **open and worth one cheap test**: the `(log)³` is a *cube of the same log* the `ℤ`-model
-> contributes once, which is what one would expect if the `6`th moment is three independent copies
-> of a 2nd-moment log. If they are the same, then the mechanism of §3 — *the finite field has no
-> divisor function* — is the reason the truth is a constant, and the remaining task is to make
-> that mechanism quantitative rather than to find a new estimate.
+This reproduces the corpus's own bookkeeping (`c1_remaining_lemmas.md` P0-SA4: "proves Conj only up
+to 1-log via interp"; `maxX_resolution.md` §121–127: "`R₃ = O(n³ log n)` … **This does not prove
+it**"), and it **corrects my first draft's `(log n)³`**, which came from using the trivial `L²` norm
+instead of the exact `R₂`.
+
+> ### `[DERIV]` Where the last log actually sits — it is a union bound
+> Dyadic decomposition of the moment: `Σ|S|⁶ ≈ Σ_λ (λ√n)⁶ · #{|S| ≈ λ√n}`. If the level-set bound
+> is exactly `#{|S| ≥ λ√n} ≪ p²/λ⁶` — the target of `BRAINSTORM` D2 — then **every dyadic band
+> contributes equally** and the sum is `n³p² · #{bands} = n³p²·log(max λ)`. So *even D2, proved
+> exactly as stated, yields the log and not the constant.*
+>
+> The constant requires a **strictly sub-critical tail**: `#{|S| ≥ λ√n} ≪ p²e^{-cλ²}` (Gaussian),
+> for which `Σ_λ λ⁶e^{-cλ²}` converges. And that is precisely what the measured bulk-domination
+> says is true (`BRAINSTORM` §0.3: half the moment below `2√n`, ~39% in `[2√n,4√n)`, largest single
+> value `<1%` — an `O(1)` number of effective bands, not `log`-many).
+>
+> **This is the cleanest statement of the open problem I can find.** The log is a *union bound over
+> the `(u,v)`-plane*; removing it means never taking a maximum, and controlling the whole tail
+> shape instead. It also explains, in one line, the corpus's `[THM negative]` that bounded-order
+> moments cannot work: a sub-Gaussian tail is a statement about **all** moments at once.
+>
+> `[CORRECTION]` My first draft speculated that this log is the corpus's recurring "one factor
+> `log n`". **It is not.** That phrase (`audit_norm_per_rung_PROMOTED.md` §153–155,
+> `exponent_race.md` §59–63) means a log in the **exponent of the field size** — `p` vs `p^{log n}`
+> — which is exponentially larger and orthogonal to a multiplicative log on `Exc`. The two must not
+> be conflated.
 
 Either way, the target constant is not arbitrary: `C = 64` is the **Ramanujan** constant, and the
 measured `max Exc/n³ ≤ 0.281` says the truth is ~200× better. There is a very large margin to
