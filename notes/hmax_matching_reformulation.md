@@ -31,6 +31,15 @@ octaves up — **273 primes across four octaves, no fibre anywhere with three mu
 collision *rate* rises (39 %, 35 %, 44 %, 60 % of window primes carry at least one
 collision). **Collisions become common; triples never appear.** That contrast is the content.
 
+> ### `[CORRECTION 2026-07-26, same day — see exotic_triple_exhibited_n88.md]`
+> **"Triples never appear" overstates what this census shows.** An exotic mod-`p` triple has since
+> been exhibited at `n = 88`, `p ∈ {19273, 29921}` — verifiably *not* a `ℤ`-relation. Base rate over
+> everything measured: `≈ 0.35 %` of primes. At that rate the expected number of triples in these 273
+> `n = 2^v` primes is `≈ 0.96`, so **observing zero is consistent with the ordinary rate**
+> (`P ≈ 0.38`). The census rules out *large* fibres at `n = 2^v`; it does **not** establish
+> `h_max ⩽ 2`. Everything below is unaffected as an *implication*; only the evidence for `K = 2`
+> shrinks.
+
 > ### `[CORRECTION to crypto_sweep_verdict.md §3]`
 > **"The fibre genuinely can be large" is unsupported for `n = 2^v`, and is measurably false in every
 > window tested.** The sentence should not have been asserted. What follows in §2 is the reason it

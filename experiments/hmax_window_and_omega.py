@@ -63,12 +63,26 @@ def hmax_fast(n, p, U=None):
     return int(cnt.max()), int((cnt > 1).sum())
 
 
+def prime_divisors(n):
+    ps, d, m = set(), 2, n
+    while d * d <= m:
+        while m % d == 0:
+            ps.add(d)
+            m //= d
+        d += 1
+    if m > 1:
+        ps.add(m)
+    return ps
+
+
 def mu_general(n, p):
     """mu() in window_sum_numpy assumes n = 2^v (its primitivity test is order-not-| n/2).
-    For 3 | n we need a genuine primitive n-th root."""
+    For general n we must test EVERY prime divisor -- testing only {2,3} silently returns a
+    non-primitive root whenever n has a larger odd prime factor, which inflates h_max to q^3."""
+    ps = prime_divisors(n)
     for a in range(2, p):
         g = pow(a, (p - 1) // n, p)
-        if all(pow(g, n // q, p) != 1 for q in {2, 3} if n % q == 0):
+        if all(pow(g, n // q, p) != 1 for q in ps):
             return np.array([pow(g, i, p) for i in range(n)], dtype=np.int64)
 
 
