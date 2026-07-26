@@ -1,10 +1,11 @@
-# The collision variety and its torsion cosets — Conj:SA's *order* is a theorem
+# The collision variety and its torsion cosets — and why `Exc` is pure gas
 
 *2026-07-26. The direction the algebraic-group/gauge framing pointed to, worked out with the
 literature. Two research sweeps this session (quantitative Manin–Mumford; finite-field subgroup
-counting). **Main outcome: the char-0 half of Conj:SA — the condensate — is `Θ(n³)` by cited
-theorems, with the constant bounded independently of `n`. The gas is exactly the part with no
-theory.** Tags: `[THM cited]` = published theorem, `[VERIFIED src]` = read at source by the sweep,
+counting). **Main outcome, after §3b: for the `Exc` configuration the characteristic-0 condensate
+is provably EMPTY (Proposition D), so the torsion-coset machinery of §§2–3 bounds nothing here and
+`Exc = Θ(n³)` is carried entirely by non-liftable mod-`p` coincidences.** §§2–3 are kept because
+the machinery is correct and applies to other configurations; §3b is the result for ours. Tags: `[THM cited]` = published theorem, `[VERIFIED src]` = read at source by the sweep,
 `[SUMM]` = consistent secondary citation only, `[DERIV]` = assembled here, `[MEASURED]`.*
 
 ---
