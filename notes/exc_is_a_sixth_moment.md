@@ -94,6 +94,74 @@ That is the right shape: moment bounds are the natural home of additive-combinat
 
 ---
 
+## 3b. Reducing the moment: three exact formulas and the crux
+
+### Formula 1 — the `μ_n` symmetry `[THM, VERIFIED 600/600]`
+
+Substituting `x → λx` for `λ ∈ μ_n`:
+
+```text
+S(λu, λ²v) = S(u,v)          for all λ ∈ μ_n .
+```
+
+So `|S|` is a function of the coset `uμ_n` and the **invariant** `t = v/u²`, and the `p²`-term
+moment collapses to `≈ p²/n` orbits (free for `u ≠ 0`, since `λu = u ⟹ λ = 1`).
+
+### Formula 2 — the `u=0` slice is a classical Gauss period `[THM, VERIFIED exactly]`
+
+`x ↦ x²` is 2-to-1 from `μ_n` onto `μ_{n/2}`, so
+
+```text
+S(0,v) = Σ_{x∈μ_n} e_p(vx²) = 2·T(v) ,      T(v) = Σ_{z∈μ_{n/2}} e_p(vz) .
+```
+
+Verified to machine zero (`≤ 7·10⁻¹⁵`) at `(n,p) = (8,73), (16,337), (32,1217)`. The slice
+contributes `64·E₃(μ_{n/2})/p ≈ O(n²)` to `Exc` — **harmless**; all the content is at `u ≠ 0`.
+
+### Formula 3 — dropping the quadratic constraint costs exactly the factor at issue
+
+```text
+R₃  ≤  E₃(μ_n) := #{y ∈ μ_n⁶ : y₁+y₂+y₃ = y₄+y₅+y₆} = (1/p) Σ_v |T_n(v)|⁶ .
+```
+`[MEASURED]` `E₃ = 1.52 n⁴` at `(16,337)` and `1.36 n⁴` at `(32,1217)`. Since the target is `O(n³)`,
+**the second (quadratic) constraint must supply a factor `n`** — it cannot be dropped.
+
+### Formula 4 — the coset reduction
+
+For `u ≠ 0` put `y = ux`, `C = uμ_n`, `t = v/u²`; each `(C,t)` is hit by exactly `n` pairs `(u,v)`:
+
+```text
+S_C(t) := Σ_{y∈C} e_p( y + t y² ) ,        M₆ = n · Σ_{C,t} |S_C(t)|⁶  +  (u=0 slice) .
+```
+
+### Formula 5 — and here is the crux `[MEASURED]`
+
+Summing over `t` kills the quadratic phase but **leaves the linear one**:
+
+```text
+Σ_{t∈F_p} |S_C(t)|⁶  =  p · Σ_{y ∈ Q_C}  e_p( y₁+y₂+y₃ − y₄−y₅−y₆ ) ,
+     Q_C = { y ∈ C⁶ : y₁²+y₂²+y₃² = y₄²+y₅²+y₆² } ,     |Q_C| = 64·E₃(μ_{n/2}) .
+```
+
+Measured `|Q_C| = 5.00 n⁴` (both test primes). Taking absolute values inside:
+
+| `(n,p)` | `Σ_t \|S_C(t)\|⁶` | triangle bound `p·\|Q_C\|` | **loss factor** |
+|---|---|---|---|
+| (16, 337) | `8.00×10⁶` | `1.10×10⁸` | **13.8** |
+| (16, 257) | `1.48×10⁷` | `8.42×10⁷` | **5.7** |
+
+> **The triangle inequality loses a factor of order `n`** (13.8 and 5.7 against `n = 16`) — precisely
+> the factor Conj:SA needs. So:
+>
+> **Conj:SA ⟺ the linear phase `e_p(Σ_{123}y − Σ_{456}y)` exhibits `Θ(n)` cancellation when summed
+> over the quadratic-constraint set `Q_C`.**
+
+That is a standard-shaped exponential-sum cancellation problem over an explicit set of size `≈5n⁴`,
+and it is the entire content of the conjecture — no arithmetic geometry, no unit lattices, no
+gauge-fixing.
+
+---
+
 ## 4. Status and the next question
 
 | item | status |
