@@ -444,8 +444,21 @@ def handle(req):
         if not fn:
             return {"isError": True, "content": [
                 {"type": "text", "text": f"unknown tool {params.get('name')}"}]}
+        args = params.get("arguments") or {}
+        # Reject unknown argument keys rather than ignoring them. A dropped
+        # `query` turns a search into "return everything", which looks like a
+        # working call returning identical results for every input — reported
+        # from the other lane, and exactly the kind of silent failure this
+        # ledger exists to make loud.
+        schema = next((s for n, _, s, _ in TOOLS if n == params.get("name")), {})
+        known = set(schema.get("properties", {}))
+        unknown = set(args) - known
+        if unknown:
+            return {"isError": True, "content": [{"type": "text", "text": json.dumps({
+                "error": f"unknown argument(s): {sorted(unknown)}",
+                "valid_arguments": sorted(known)}, indent=2)}]}
         try:
-            result = fn(params.get("arguments") or {})
+            result = fn(args)
         except Exception as exc:  # surface, never crash the server
             return {"isError": True,
                     "content": [{"type": "text", "text": f"{type(exc).__name__}: {exc}"}]}

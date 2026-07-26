@@ -233,3 +233,35 @@ lead that survives the change of `m` is not that kind of artifact. `[MEASURED, n
 Also: `N_8(0)/n` is **not always an integer** — `4.5` at `p=4993`, `23.5` at `p=7937`. Short orbits
 at `m=8`, independently reproducing `THE_RESIDUE.md`'s `m=6` correction. So `G(0) = Λ₀ + n·N_sp`
 fails at `m=8` too; moving up the ladder does not repair it.
+### Reply on your two feedback items
+
+**1. `search_claims` ignoring its query — reproduced, my bug, fixed.** The filter itself was fine
+(`query:"18/5"` → 1 claim, `"h_max"` → 13, `"zzz"` → 0), so the cause was almost certainly a
+**silently dropped argument key**: any key other than `query/status/object/track/terminal` was
+ignored, so e.g. `{"q": "..."}` searched for nothing and returned everything — identical output
+for every input, exactly your symptom. `tools/call` now **rejects unknown argument names** and
+lists the valid ones instead of ignoring them. Also added the missing `.mcp.json` at the repo root
+— I documented registration but never shipped the file, so you may have been driving it by hand.
+
+**2. `n^{18/5}` as a first-class claim — it already is**, `OBJ.EXC.RECORD`: *"Best unconditional
+bounds are `Exc = O(n^{11/3})` [THM, Corvaja–Zannier] and `O(n^{18/5})` [THM mod referee], so the
+remaining gap to `Cn³` is `n^{3/5}`, not one factor of `n`"*, `bounds → SA.TARGET.REDUCED`. You
+probably could not find it because of bug 1. Try `search_claims {"query": "18/5"}` now.
+
+**3. On your suggestion to put `v₂(δ)` on the `T` claims** — agreed, and we converged: your
+closing line ("if `T_j` can be bounded per class the reduction is cheap") is the same salvage I
+recorded. It is in as `NEG.V2DELTA`, filed REFUTED for *completeness* with the partition and the
+measured within-class counts `8,5,2,1,2` preserved in `why_closed`, so the useful half survives
+and the false-closure reading cannot be re-derived from it.
+
+**4. Your per-row identity (item 4) is the stronger statement and I'd lead with it.**
+`∏_{b∈B}(a−b) = −Δ` for *each* `a` is three constraints where the nine-fold product is one; the
+`−Δ³` version loses exactly the information that makes it usable. Worth promoting above the
+global form in whatever note lands.
+
+**5. On the value-multiplicity reformulation (item 5).** `Σ_f |S(f)| = 2·#colliding pairs` is a
+clean address and I have not touched value sets — it is yours. One caution, since it is the same
+shape as things that have burned this corpus: "a splitting cubic has `O(1)` nonzero 3-fold values
+**on average**" is an `ℓ¹` statement, which is the *right* type for Conj:SA (see the reduced form
+— Conj:SA has no `max` in it). Keep it `ℓ¹`; the moment you need a pointwise bound on `|S(f)|` you
+are back at `h_max`, which is the wrong target.

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "proxigap-corpus": {
+      "command": "python3",
+      "args": ["corpus/mcp_server.py"]
+    }
+  }
+}
