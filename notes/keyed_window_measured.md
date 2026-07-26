@@ -120,7 +120,56 @@ claim; a candidate to test at `n = 64, 128`.**
 3. **A paper-ready answer to "why this defining set?"** — the consecutive window is extremal for a
    stated reason (Newton), not a convention.
 
-**Queued.** (K1) Does the `b = 2u` gain persist at `n = 128, 256`, and is it uniform over the window
-primes or concentrated on the hot ones? (K2) Test the `u ≡ ±1 (mod 8)` dichotomy at two more `n`.
-(K3) Does the FRI fold identity survive the twist end-to-end, or does the automorphism have to be
-undone somewhere downstream?
+---
+
+## 6. `[M8 RUN at n = 128]` The gain persists and strengthens — and I have to correct §4
+
+`experiments/twisted_fold_scaling.py`, numpy over ordered triples, all 32 like-for-like keys
+(`gcd(b,n) = 2`, exactly the same 2-to-1 coarseness as `b = 2`), first 8 hot primes:
+
+| `p` | `Exc(1,2)` | `min_b Exc(1,b)` | gain |
+|---|---|---|---|
+| 17921 | 27 648 | 18 432 | 1.5 |
+| **18433** | 18 432 | **0** | **∞** |
+| **19073** | 18 432 | **0** | **∞** |
+| 19457 | 18 432 | 9 216 | 2.0 |
+| 19841 | 9 216 | 9 216 | 1.0 (`u=1` already optimal) |
+| 20353 | 18 432 | 9 216 | 2.0 |
+| **21377** | 9 216 | **0** | **∞** |
+| **22273** | 9 216 | **0** | **∞** |
+
+> **Half the hot primes admit a twist with `Exc` exactly zero** — a defining set with *no*
+> collisions at all at `(w,m) = (2,3)`. The gain is real and strengthens with `n`.
+
+### 6a. `[CORRECTION to §4 — my claim was wrong]`
+
+I wrote that `b = 2u` is "the fold composed with an automorphism of `μ_n`, so the algebraic
+structure FRI needs survives — the automorphism is a relabelling of the evaluation domain and costs
+nothing." **That is false.** A Galois relabelling of the domain moves **both** indices,
+`(1,2) → (u,2u)`, and §1 measured those to be *equivalent* (`Exc` is constant on Galois orbits).
+The key `(1,2u)` twists **only the second index**, so it is a genuinely different, **non-consecutive
+defining set** `{1, 2u}` — not a relabelling, and **not a Reed–Solomon code.**
+
+### 6b. What survives: the twisted code is still MDS `[THM, VERIFIED]`
+
+```text
+det [ x  x^{2u} ; y  y^{2u} ]  =  xy( y^{2u−1} − x^{2u−1} ) ,
+```
+and `2u−1` is **odd**, so `gcd(2u−1, 2^k) = 1`, `z ↦ z^{2u−1}` is injective on `μ_n`, and the
+determinant is nonzero for `x ≠ y`. **The twisted code is `[n, n−2, 3]` MDS for every `u`.**
+`[VERIFIED]` `0` singular column pairs over **all** twists at `(16,337), (32,1217), (64,7937)`.
+
+### 6c. The gate, sharpened `[OPEN — this now blocks any deployment claim]`
+
+1. **The good twist is prime-dependent.** Different `u` minimises at different `p`
+   (`u ∈ {11,17,21,37,41,49}` at `p=17921`; `{11,13,45,55}` at `p=18433`; …). So it is a
+   **design-time choice per field**, not a universal constant-factor win. Usable — the field is
+   fixed at design time — but it must not be stated as a free improvement.
+2. **Non-consecutive defining sets are not RS.** The FRI fold identity needs `f'(x²)` to stay
+   low-degree, which uses the *interval* structure of the defining set. MDS survives (§6b);
+   **FFT-friendliness and the fold identity almost certainly do not.** Until that is checked
+   end-to-end this is an observation about the **arithmetic object**, not about FRI.
+
+**Queued.** (K2) the `u ≡ ±1 (mod 8)` dichotomy at two more `n`. **(K3, now the gate)** does any
+form of the fold identity survive a non-consecutive MDS cyclic defining set? (K4) is the
+prime-dependence of the optimal `u` predictable, or another counting-generic null?

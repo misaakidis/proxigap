@@ -272,21 +272,30 @@ constants.
  32    23    0.1406    0.0000      0.929     61%              0.668
  64    49    0.2812    0.0000      0.861     65%              0.659
 128    68    0.0396    0.0000      0.529     56%              0.281
+256   133    0.0282    0.0000        ---     40%              0.220     <- M1' (numpy)
 ```
+`n = 256` reproduces the corpus's `max/n³ = 0.0282` exactly (`p = 65537`, `Exc = 472 320`).
 
 **The median is `0` at every scale** (56–87 % of window primes have no collisions at all), so both
 the max and the mean are carried by a handful of primes and have enormous variance — pairwise
 log-log exponents for the max are `3.00, 4.00, 0.17`. **No statistic based on max or mean can
 separate `n^{5/2}` from `n³` at `n ≤ 128`.**
 
-> **The window sum is the only stable statistic**: `0.18, 0.67, 0.66, 0.28` — bounded by `0.67n³`
-> at every scale, non-monotone, no trend. Combined with `max ≤ Σ` this is the corpus's cleanest
-> empirical evidence for Conj:SA, and it is *better* evidence than the max-based table in
-> `PROOF_PATH` §0. **Recommend the paper quote the window sum.**
+> **The window sum is the only stable statistic**: `0.176, 0.668, 0.659, 0.281, 0.220` — bounded by
+> `0.67n³` across **five octaves**, non-monotone, and *decreasing* over the last three. Combined
+> with the trivial `max ≤ Σ` this is the corpus's cleanest empirical evidence for Conj:SA — and it
+> is *better* evidence than the max-based table in `PROOF_PATH` §0, which is built on the biased
+> statistic. **Recommend the paper quote the window sum.**
+>
+> The zero fraction falls monotonically — `87 %, 61 %, 65 %, 56 %, 40 %` — as expected (more
+> multisets ⟹ more birthday collisions), so the estimator's variance improves with `n` and the
+> statistic should get *cleaner*, not noisier, at `n = 512`.
 
 | # | measurement | decides |
 |---|---|---|
-| **M1′** | Extend the window sum to `n = 256, 512`. `n=256` costs `~376M` multiset ops — needs the pair-convolution formulation, not `combinations_with_replacement`. | Whether `Σ_p Exc/n³` stays bounded at two more octaves. The only statistic worth the compute. |
+| ~~**M1′**~~ | **`[RUN at n = 256]`** `experiments/window_sum_numpy.py` (numpy over ordered triples; the multiset loop was `~376M` ops). | **Done: `Σ_p Exc/n³ = 0.220`.** Bounded across five octaves. `n = 512` (`~5×10⁹` ops) still open. |
+| **M8** | ~~Twisted-fold gain at `n = 128, 256`.~~ **`[RUN at n = 128]`** | **Done — gain persists and strengthens: 4 of 8 hot primes reach `Exc = 0` exactly.** But it forced a correction: `{1,2u}` is **not** a Galois relabelling (that moves *both* indices), so it is a **non-consecutive defining set** — MDS survives (`det = xy(y^{2u−1}−x^{2u−1})`, `2u−1` odd), **RS does not**. See `keyed_window_measured.md` §6. |
+| **K3** | Does any form of the FRI fold identity survive a **non-consecutive MDS cyclic** defining set? | **Now the gate on any deployment claim from M8.** The fold needs `f'(x²)` low-degree, which uses the *interval* structure. Until this is answered, M8 is a fact about the arithmetic object, not about FRI. |
 | **M2** | Re-run the zero-fraction on **both** window conventions. | Resolves I5; unblocks quoting either number. |
 | **M3** | Can `torsion_coset_formulation.md`'s Martínez bound be re-run with `δ = 1` plus a dynamical condition, using `V = H ∩ [2]⁻¹H`? | Would deflate its `c₆ = 232210^{24}`; the `[2]`-pullback structure is *lost* in its `δ = 2` treatment. Concrete payoff target. |
 | **M4** | Distribution of `N(λ)` over the torus `T` against the `≈4n` transposition background. | Whether `Exc` is carried by a few resonant rotations or a smooth surplus — must agree with the `(u,v)` level-set picture, and a disagreement is a genuine anomaly. |
