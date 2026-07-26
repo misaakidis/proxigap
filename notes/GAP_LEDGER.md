@@ -233,7 +233,7 @@ constants.
 | I1 | `NAME.md:22` / `NAME_v2_assessment.md:11` state C1 as quenched = annealed with the max over **primes 𝔭**; `self_averaging_gate_after_two_tracks.md:13,42–47` states it over **syndromes `z`** (`~p²` fibres). | **`z` is correct.** The disorder average over `p` costs `2.4×` (measured); the extremal over `z` is the whole problem. |
 | I2 | "list-decodable to **capacity**" is used throughout, but `proximity_prize_report.md:16` records that the **original capacity conjectures are false** (first-moment counterexamples: Diamond–Gruen 2025/2010, Crites–Stewart 2025/2046, BCHKS 2025/2055). | Endpoint is **`δ_LDC = H_q^{-1}(1−ρ)`**, `h₂(ρ)/log₂q` below capacity (`≤ 0.016` at `q = 2^61`). Say `δ_LDC`. |
 | I3 | `THE_ROOT.md:71` writes `Λ_max = 2^{−H_∞}` on one line and `2^{H_∞}` on another; `johnson_landauer:41` uses `2^{H_∞}`. | Sign slip. `2^{H_∞}` is right. |
-| I4 | `PROOF_PATH_conj_SA.md` §0 asserts `Exc = Θ(n³)`. The corpus's own maxima give log-log slope **2.42** over `16→256`, and window sizes grow (`15→133`), biasing the max *upward*. | **Unsupported.** Refit needed — see M1. |
+| I4 | `PROOF_PATH_conj_SA.md` §0 asserts `Exc = Θ(n³)`. | **`[M1 RUN, `n ≤ 128` full windows]` Unsupported — and unrefutable at this scale.** See the table below: the max's pairwise log-log exponents swing `3.00, 4.00, 0.17` (dominated by the `n=64` outlier `p=7937`) for an overall `2.39`; the mean's swing `4.31, 1.89, 1.30` for an overall `2.50`. **The data cannot separate `n^{5/2}` from `n³`.** What *is* stable is the **window sum**, `Σ_p Exc/n³ = 0.18, 0.67, 0.66, 0.28` — bounded and non-monotone across four scales. **Track the window sum, not the max.** |
 | I5 | `targetE_excess.md` reports 27 % zero-`Exc` at `n=64`; I measure **65 %**. Windows differ (`[0.5n²,2n²]` vs `[n²,4n²]`). | **Unresolved.** Re-run on both windows before either number is quoted. |
 
 ---
@@ -264,7 +264,29 @@ constants.
 
 | # | measurement | decides |
 |---|---|---|
-| **M1** | Refit full-window `max`, **median** and **mean** `Exc` at `n ≤ 512`. | Whether `Exc = Θ(n³)` (I4) — if the truth is `n^{8/3}` or `n^{5/2}`, every target in the corpus is mis-set. **Run this first.** |
+| **M1** | ~~Refit full-window `max`, median, mean at `n ≤ 512`.~~ **`[RUN at n ≤ 128]`** | **Done, verdict: inconclusive, and the reason is instructive.** `experiments/exc_window_statistics.py`: |
+
+```text
+  n   |W|   max/n^3   med/n^3   mean/n^2   zero%        Sum_p Exc / n^3
+ 16    15    0.1406    0.0000      0.188     87%              0.176
+ 32    23    0.1406    0.0000      0.929     61%              0.668
+ 64    49    0.2812    0.0000      0.861     65%              0.659
+128    68    0.0396    0.0000      0.529     56%              0.281
+```
+
+**The median is `0` at every scale** (56–87 % of window primes have no collisions at all), so both
+the max and the mean are carried by a handful of primes and have enormous variance — pairwise
+log-log exponents for the max are `3.00, 4.00, 0.17`. **No statistic based on max or mean can
+separate `n^{5/2}` from `n³` at `n ≤ 128`.**
+
+> **The window sum is the only stable statistic**: `0.18, 0.67, 0.66, 0.28` — bounded by `0.67n³`
+> at every scale, non-monotone, no trend. Combined with `max ≤ Σ` this is the corpus's cleanest
+> empirical evidence for Conj:SA, and it is *better* evidence than the max-based table in
+> `PROOF_PATH` §0. **Recommend the paper quote the window sum.**
+
+| # | measurement | decides |
+|---|---|---|
+| **M1′** | Extend the window sum to `n = 256, 512`. `n=256` costs `~376M` multiset ops — needs the pair-convolution formulation, not `combinations_with_replacement`. | Whether `Σ_p Exc/n³` stays bounded at two more octaves. The only statistic worth the compute. |
 | **M2** | Re-run the zero-fraction on **both** window conventions. | Resolves I5; unblocks quoting either number. |
 | **M3** | Can `torsion_coset_formulation.md`'s Martínez bound be re-run with `δ = 1` plus a dynamical condition, using `V = H ∩ [2]⁻¹H`? | Would deflate its `c₆ = 232210^{24}`; the `[2]`-pullback structure is *lost* in its `δ = 2` treatment. Concrete payoff target. |
 | **M4** | Distribution of `N(λ)` over the torus `T` against the `≈4n` transposition background. | Whether `Exc` is carried by a few resonant rotations or a smooth surplus — must agree with the `(u,v)` level-set picture, and a disagreement is a genuine anomaly. |
