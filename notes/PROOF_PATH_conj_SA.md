@@ -451,6 +451,17 @@ Three fences on that:
    The retracted BCS-gap and freezing-transition puns (`ENTROPY_ROUND2_CORRECTIONS.md`) are the
    precedent for why this stays labelled.
 
+> ### `[SUPERSEDED 2026-07-26 — wrong variable. See physics_transfers_with_the_hamiltonian.md §3]`
+>
+> This whole subsection varies **`n`**. With `our_hamiltonian.md`'s Hamiltonian in hand, the
+> order parameter must vary the **coupling** at fixed system size, and our coupling is
+> **`γ = w/n`**, whose critical value `γ_c = H(μ)/(2C log₂ n)` is already banked — crossing it is
+> what the corpus calls **melting**. So the transition in this problem already exists and is named;
+> §4d/§4e reinvented a worse, unconfirmed version by varying the system size instead. That also
+> explains the window-exponent failure structurally: varying `n` moves size and coupling together,
+> so no clean onset could appear. Keep the arithmetic below (the ceiling, `φ`); discard the
+> criticality framing.
+
 ### `[TEST RUN 2026-07-26 — the controlled test FAILS to confirm the crossover]`
 
 The window-exponent test was proposed as the decisive check: scanning primes in `[n^k, 4n^k]`
