@@ -205,7 +205,34 @@ does not force large `T`.
 
 ---
 
-## 5. Status ledger (this note)
+## 6. Bonus structure: `h_max = 2` `[MEASURED → candidate THM]`
+
+Every `(σ₁, σ₂)`-bucket contains **at most two** 3-multisets, on every window prime at
+`n = 16, 32, 64` (complete) and every tested prime at `n = 128, 256`:
+
+```text
+h_max = 2 ,   and every hot bucket has h = 2 exactly (so K_class = # hot buckets).
+```
+
+Zero exceptions on `15 + 23 + 49 = 87` complete window primes (`n ≤ 64`). So each colliding
+pair is the *unique* partner of each of its triples: the relation “same `(σ₁,σ₂)`” has
+equivalence classes of size `≤ 2`.
+
+Combined with Theorem O: each Aut-orbit of pairs visits a translation-orbit of buckets of
+length `∈ {n/2, n}`, one pair per bucket. In particular `K_class = Σ_orbits |orb|` with no
+bucket contributing more than one pair.
+
+**Candidate Theorem H.** For `n = 2^v`, `p ≡ 1 (mod n)`, any `(e₁,e₂) ∈ 𝔽_p²` is realized as
+`(σ₁,σ₂)` by at most two 3-multisets of `μ_n`.
+
+*Proof strategy.* Parametrize by `u = x+y`, `z = e₁−u ∈ μ_n` (so `≤ n` candidate `u`); the
+quadratic `T² − uT + (u²−e₁u+e₂) = 0` must split in `μ_n`. Show this cutting condition is a
+degree-`≤6` equation on `u` (resultant of the quadratic against `T^n−1`, after removing the
+single-root locus), hence `≤ 6` valid `u`, hence `≤ 2` multisets (3 `u`'s per distinct-element
+triple). `[OPEN — the degree bound needs to be written carefully]`
+
+If Theorem H lands, it does not by itself prove Conj:SA, but it removes all higher-multiplicity
+bookkeeping from the `T` count and confirms that `K_class` is a pure orbit-size sum.
 
 | item | tag |
 |---|---|
