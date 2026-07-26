@@ -116,19 +116,39 @@ conjugate — conjugates would change the embedding). Translation multiplies `α
 so stays inside the same ideal. Hence every **translation-orbit** lands in a single ideal
 `𝔭₂^a · 𝔭₀`.
 
+All measured collisions are **accidental** (none hold over `ℂ` — checked at every hot prime
+in the table above), so `α ≠ 0` and `N(α) = ±2^a·p·(possibly 1)`.
+
+**Measured carrying-fibre by `v₂`** (Aut-orbits of colliding pairs, grouped by `a = v₂(|N(α)|)`):
+
+| `n` | `p` | `T` | by `a` | max per `a` |
+|---|---|---|---|---|
+| 16 | 337 | 1 | `{5: 1}` | 1 |
+| 16 | 257 | 1 | `{8: 1}` | 1 |
+| 32 | 1217 | 2 | `{10: 1, 2: 1}` | 1 |
+| 64 | **7937** | **18** | `{1: 8, 2: 5, 3: 3, 32: 2}` | **8** |
+| 64 | 15809 | 4 | `{4: 2, 24: 1, 32: 1}` | 2 |
+| 128 | 33409 | 8 | `{4: 4, 1: 2, 6: 1, 64: 1}` | 4 |
+
+So the per-ideal carrying fibre `C_fibre(p,a)` is `O(1)` measured (max `8`), and the number of
+active `a` is also `O(1)` (max `4`). Either bound as a theorem closes Conj:SA with room:
+
+```text
+T  ≤  (max_a C_fibre) · (# active a) .
+```
+
 The map
 ```text
 {translation-orbits at this embedding}  →  { a : ∃ α ∈ S ∩ (𝔭₂^a · 𝔭₀) }
 ```
-has fibres equal to the unit-orbits of `S` inside that ideal. If each fibre has size `≤ 1`
+has fibres equal to the unit-orbits of carrying `S` inside that ideal. If each fibre has size `≤ 1`
 (the false `(E5′)`), then `T_trans ≤ #\{a\} ≤ n`. The measured repair: fibres have size
-`O(1)` (at most `6`–`18` total orbits across all `a` at the worst prime), which is the same
-statement as `T = O(1)` per ideal and would give `T = O(#a) = O(log n)` under Theorem N's
-bound on attainable `k₀` — strictly stronger than `O(n)`.
+`≤ 8`, which with `#\{a\} ≤ 4` recovers `T ≤ 32` (and in fact `T ≤ 18`).
 
-**Gap to close:** bound the number of translation-orbits of `S`-elements inside a fixed
-principal ideal `𝔭₂^a · 𝔭₀`, using Weber `h⁺=1` (units = `±ζ^j ×` cyclotomic) without
-requiring the fibre to be exactly the torsion units.
+**Gap to close:** bound `C_fibre(p,a)` by an absolute constant (or `≤ n/(2·#a)`), using Weber
+`h⁺=1` (units = `±ζ^j ×` cyclotomic) together with the 3+3 sparsity, without requiring the
+fibre to be exactly the torsion units. Character-sum / 6th-moment attacks on `K_class` are
+**Weil-vacuous** in this window (`n ∼ √p`; `global_fourier_pincer.md`).
 
 ---
 
