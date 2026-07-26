@@ -29,6 +29,7 @@ no framings. Supersedes the scattered statements in `GAP_LEDGER.md` §5 and
 | 6 | `Exc = Σ_{(z,z') ∈ A(n/2)} κ(z,z')`, `κ ⩽ 64`; **`D₃` is exactly the diagonal** of the folded additive-energy variety | `fold_descent_identity_and_the_math_to_invent.md` |
 | 7 | count the failures of **Kronecker's theorem mod `p`**: root set closed under `x↦x²` ⟹ cyclotomic | `gcd_sweep_and_kronecker_mod_p.md` |
 | 8 | `H(e₃ \| e₁, e₂) = O(1)` bits — the truncation is information-free | `compressor_reading_truncation_is_almost_free.md` |
+| 9 | **`I(Q_G, L(Q_G)) = O(N)`** for the self-dual point–line configuration `Q_G = {(u+u',uu')}`, `N = n(n+1)/2` — the only relaxation in the corpus that loses a **constant** (1.13) rather than a factor `n` | `THE_QUESTION_curve_energy_as_a_self_dual_incidence.md` |
 
 ### 1b. What is measured
 
