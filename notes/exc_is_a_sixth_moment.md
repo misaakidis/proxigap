@@ -194,6 +194,62 @@ term. It agrees to 0.5% at `(16,337)` (`8.32×10⁶` vs `6pn³ = 8.28×10⁶`) b
 `(8,73)` and `3×` at `(16,257)`. The `w`-diagonal is **not** the `y`-diagonal — the `ε`-multiplicities
 and multiset collapses differ — so that decomposition is not clean and is not claimed.
 
+### Formula 7 — the diagonal, exactly `[THM, VERIFIED 4/4]`
+
+Split `W` by the permutation-diagonal `W_perm = { w ∈ W : (w₄,w₅,w₆) is a permutation of (w₁,w₂,w₃) }`.
+There the product **collapses to a square**, `∏_i c(w_i) = (c(w₁)c(w₂)c(w₃))² ≥ 0` — no cancellation
+is available. Summing over multisets `M` with `o(M)` orderings and weight `o(M)²`, and writing
+`a_w = c(w)²`, `P_j = Σ_{w∈μ_{n/2}} c(w)^{2j}`:
+
+```text
+Σ_{w ∈ W_perm} ∏_i c(w_i)  =  36 e₃(a) + 9 Σ_{w≠w'} a_w² a_{w'} + Σ_w a_w³
+                           =  6 P₁³ − 9 P₁P₂ + 4 P₃ .
+```
+
+**That is the `D₃` polynomial** `6X³ − 9X² + 4X`. So the shape of `D₃ = 6n³ − 9n² + 4n` is not a
+coincidence of the diagonal count — it is the `o(M)²` multiset weighting, with `P_j ↦ n`.
+
+### Formula 8 — the diagonal in closed form, via Gauss periods `[THM, VERIFIED 4/4]`
+
+Each `P_j` is an explicit polynomial in **Gauss periods** `G(v) = Σ_{x∈μ_n} e_p(vx)`:
+
+```text
+P₁ = n/4  + (1/4)·Re G(2u)
+P₂ = 3n/16 + (1/4)·Re G(2u) + (1/16)·Re G(4u)
+P₃ = 5n/32 + (15/64)·Re G(2u) + (3/32)·Re G(4u) + (1/64)·Re G(6u)
+```
+
+`[VERIFIED]` Formulas 7 and 8 both exact at `(n,p,u) = (8,73,1), (16,337,1), (16,257,1), (16,193,3)`.
+
+> **Corollary `[THM]` — the diagonal is unconditionally within budget.** Since `|c| ≤ 1` and
+> `|μ_{n/2}| = n/2`, we have `0 ≤ P_j ≤ n/2`, hence
+> `|6P₁³ − 9P₁P₂ + 4P₃| ≤ 6(n/2)³ + 9(n/2)² + 4(n/2) = O(n³)`, with constant at most **48**.
+> **No cancellation is needed on the diagonal, and none is available there.**
+
+Hence the conjecture is now entirely the complement:
+
+> **Conj:SA ⟺ `Σ_{w ∈ W_off} ∏_{i=1}^{6} cos(2π u x_i / p) = O(n³)`**, where
+> `W_off = W \ W_perm`, `|W_off| ≈ 5n⁴`.
+
+This is progress of a definite kind: the *forced* part is closed in exact form and bounded with no
+hypothesis, and the remaining set is one on which the summand genuinely oscillates rather than being
+a square.
+
+**And the off-diagonal is measured well inside budget** `[MEASURED]`:
+
+| `(n,p,u)` | `Σ_{W_off} ∏cos` | `√\|W_off\|` | budget `n³` |
+|---|---|---|---|
+| (8,73,1) | `+10.1` | ≈143 | 512 |
+| (16,337,1) | `−14.9` | ≈572 | 4096 |
+| (16,193,3) | `+31.1` | ≈572 | 4096 |
+| (16,257,1) | `−296.3` | ≈572 | 4096 |
+
+Square-root-size or better, and a factor `≥14` below the `n³` needed. `[CAUTION]` `p=257` is `20×`
+the other three and is also where `Re G(2u)` is near-maximal (`P₁ = 6.31` against `n/4 = 4`) — but
+`337` is equally hot with a small off-diagonal, so this is **not** a hot-prime signature, and
+`257 = 2⁸+1` invites exactly the Fermat-maximiser reading that was already retracted once as a
+`1/p²` artifact. Four points is not a distribution.
+
 ---
 
 ## 4. Status and the next question
