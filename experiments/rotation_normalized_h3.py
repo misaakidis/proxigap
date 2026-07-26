@@ -93,7 +93,10 @@ def h_of_z(U, lut, p, e1, e2):
     phi_z'(x) = 3x^2 - 2 e_1 x + e_2 = 0, and a triple root also needs phi_z''(x) = 6x - 2e_1 = 0.
     v splits over mu_n  <=>  sum of multiplicities of its mu_n-preimages = 3.
     """
-    V = (U * ((U - e1) * U + e2)) % p           # x^3 - e1 x^2 + e2 x  =  x(x(x-e1)+e2)
+    # NB the inner reduction is REQUIRED: without it (U-e1)*U*U overflows int64 once p^3 > 2^63,
+    # i.e. from p ~ 2.1e6 -- which is n = 1024 onward, silently.  Caught at n = 2048 only because
+    # the exact-orbit-weight sum then failed to be an integer (60416/3).
+    V = (U * (((U - e1) * U + e2) % p)) % p     # x^3 - e1 x^2 + e2 x  =  x(x(x-e1)+e2)
     m = lut[V]
     W, X = V[m], U[m]
     if W.size == 0:
