@@ -89,6 +89,10 @@ Three constraints, each independently derived:
    argument is circular with the thing being proved. (`gcd_sweep_and_kronecker_mod_p.md` §4.)
 3. **It must use `n = 2^v`, not just `n` large** ⟹ the `n`-uniform truth is `h_max ≍ n` and it is
    attained. (`littlewood_offord_sweep_closed.md` §4a.)
+4. **It must distinguish `μ_n` from an interval** ⟹ `R₃` is the *critical* Vinogradov system
+   `J_{3,2}`, and over `[1,N]` the truth is `≍ N³ log N` — **the interval analogue of Conj:SA is
+   false.** Any argument that would also apply to an interval cannot work.
+   (`incidence_sweep_and_the_vinogradov_identification.md` §1.)
 
 `[CLEAN UNKNOWN]` Nothing satisfying all three is known. Four independent literature sweeps
 (cryptographic hashing, Corvaja–Zannier gcd, vanishing sums of roots of unity, Littlewood–Offord)
@@ -141,6 +145,7 @@ the missing ingredient of §4 would have to exclude.
 | **the gap is exactly one factor `n`**: `h(z) ⩽ n` provable, `h(z) ⩽ 2` true | **[DERIV + MEASURED]** |
 | the `e₃` bound is **attained** (`h_max = n/3` at `3 │ n`) ⟹ no `n`-uniform route can win | **[MEASURED + DERIV]** |
 | eight independent routes all stop at `O(n⁴)` | **[DERIV — the convergence]** |
-| the missing ingredient must be: constant-producing, non-classificatory, `2^v`-specific | **[DERIV — three independent constraints]** |
+| the missing ingredient must be: constant-producing, non-classificatory, `2^v`-specific, **and interval-distinguishing** | **[DERIV — four independent constraints]** |
+| **`R₃` = critical Vinogradov `J_{3,2}`; over `[1,N]` it is `≍N³log N`, so the interval analogue is FALSE** | **[DERIV — decisive]** |
 | **the `n = 88` triples run at `≈1600×` birthday; that mechanism is excluded at `n = 2^v`** | **[MEASURED — reverses my earlier over-correction]** |
 | nothing satisfying all three constraints is known; four sweeps, one absence | **[CLEAN UNKNOWN]** |
