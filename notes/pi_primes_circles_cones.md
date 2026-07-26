@@ -121,6 +121,30 @@ FRI agreement    :    e   ·   e     =   e²          (fri_reading_of_conj_SA.md
 
 Raw values, `n = 64`: `0×32, 2304, 4608×11, 9216×2, 11520, 16128, 73728`.
 
+> ### `[NOVELTY CHECK — three of the four items below are ALREADY BANKED. Credit corrected.]`
+> `PROOF_PATH_conj_SA.md` §0 reports only the max, which is what sent me looking — but
+> **`targetE_excess.md` carries the distribution and had all three facts first**:
+> - **zero-majority:** `:60–66`, "**Most primes in the window have excess exactly zero; a few carry
+>   all of it**" — fractions `0.77, 0.62, 0.68, 0.22, 0.39, 0.27` at `s = 24…64`. Corroborated in
+>   `avg_over_p_gcd_attempt.md:36`, `paper_background_pre_session.md:708`,
+>   `anchored_ladder_field_design.md:155`. Only the word *median* is new.
+> - **mean `≍ n²`:** `:39–57`, and with the **mechanism** — `E_p[excess] ≍ N₃ = n⁶/p²`, the corpus's
+>   own annealed term, 12 measured values. My `0.9n²` matches; but the ratios there swing `0.46–2.67`,
+>   so the honest relation is **`≍`, not `∼`** — I should not have written `≈ 0.9n²` as if it were an
+>   asymptotic.
+> - **quantisation:** `:68–72` **`[THM]`**, modulus `72n` from the `μ_n`-orbit action, cross-validated
+>   independently in `excess_reconciliation.md:9–19`, **with the sub-integer values already explained
+>   as a stabiliser effect**. My "`36n`" is exactly `72n/2` — the stabiliser-halved case, not a new
+>   modulus. Corrected.
+>
+> `[DISCREPANCY — unresolved, do not quote either number until settled]` At `n = 64` I measure **65 %**
+> zero, the corpus reports **27 %**. The windows differ: mine `[n², 4n²]`, `targetE_excess.md:43` uses
+> `[0.5n², 2n²]`. A direct re-run on both windows is needed.
+>
+> `[BURNED WORD]` `route1_character_attack.md:82–86` retracts an earlier reading that called the
+> excess "**sporadic**" — it was a sampling artifact from primes far above `n²`. Say "median zero on
+> the window", never "sporadic".
+
 Three facts, none of which the max-only table shows:
 
 1. **The median is zero.** Most window primes have **no collisions at all**. `Exc` is a *rare,
@@ -144,29 +168,47 @@ Three facts, none of which the max-only table shows:
 > So the proximity-gap *intuition* transfers at the `p` level after all; what does not transfer is
 > the *mechanism* applied to the `(u,v)` integral. Two levels, two verdicts.
 
-### 3a. The consequence: a reduction with **no maximum in it** `[DERIV — flagged for novelty check]`
+### 3a. Removing the max over `p` is free — and that is a **diagnostic, not a shortcut** `[DERIV; novelty checked]`
 
-Trivially `max_{p∈W} Exc(p) ≤ Σ_{p∈W} Exc(p)`. The window sum is a **purely annealed, combinatorial
-object** — no `max`, no worst case, no quenched average. And it is already measured at `0.66 n³`.
+Trivially `max_{p∈W} Exc(p) ≤ Σ_{p∈W} Exc(p)`, so
 
-> ```text
-> Conj:SA   ⟸   Σ_{p ∈ W} Exc(p)  =  O(n³) .
-> ```
-> Heuristic check that this is the right order and not a coincidence: a pair `(A,B)` of 3-multisets
-> collides at `p` iff `p` divides the norms of **both** `e₁(A)−e₁(B)` and `e₂(A)−e₂(B)`;
-> "probability" `≈ p^{-2} ≈ n^{-4}` each side, `≈ n^{6}/36` pairs, `≈ 3n/ln n` primes, giving
-> `≈ n³/(12 ln n)` — **exactly `O(n³)`, with a log to spare.**
+```text
+Conj:SA   ⟸   Σ_{p ∈ W} Exc(p)  =  O(n³) ,
+```
+an object with **no maximum in it** — purely annealed. `[NOVELTY: the step is ABSENT from the
+corpus and is not contradicted by anything.]` The corpus's only average→pointwise move is Markov,
+which gives *almost all* primes, not all (`avg_over_p_gcd_attempt.md:111`). Also confirmed: the
+standing "the mean→max gap is THE obstacle" line (`self_averaging_gate_after_two_tracks.md:13,42–47`)
+is about **`max_z` inside one prime** (`~p²` syndrome fibres at fixed `p`) — it does **not** block
+the max-over-`p` direction.
 
-This reframes the target: `Σ_p Exc(p)` asks **how often two sparse cyclotomic integers share a
-window prime** — a *common-prime-divisor* question, which is precisely Corvaja–Zannier's
-`gcd(u−1, v−1)` territory (JEMS **15** (2013) 1927–1942), the same paper supplying the `n^{2/3}`
-conic bound of `what_math_must_be_invented.md` §2b.
+> ### But it buys almost nothing, and that is the finding `[MEASURED]`
+> At `n = 64`: `Σ_p Exc = 0.66n³` against `max_p Exc = 0.28n³` — **a ratio of 2.4**. One prime
+> carries ~40 % of the whole window sum. (Independently recorded as heavy-tail condensation:
+> `PROOF_PATH_conj_SA.md:454–456`, "one term dominating at `n=64`, bulk-dominated at `n=128`".)
+> So bounding the sum is the *same* target with a constant of order 2, **not an easier one.**
+>
+> **What that actually tells us is worth more than a shortcut would have been:** there is **no
+> meaningful quenched-vs-annealed gap over the primes.** The worst case over `p` costs a factor
+> `≈ 2.4`, not a factor `n` and not a factor `log n`. So the difficulty of C1 is **not** in the
+> quantifier over `p` at all — it is entirely inside a single prime's annealed value. The name
+> "arithmetic self-averaging / no glass phase" points at the wrong coordinate.
 
-`[STATUS: unverified for novelty]` The corpus repeatedly names the mean→max gap as *the* obstacle
-(`self_averaging_gate_after_two_tracks.md`), but that statement is about `max_z` **inside** one
-prime. Whether the max **over `p`** is free by summing is being checked; **do not build on §3a until
-that check lands.** If it is new, it removes a max the programme has treated as unavoidable; if the
-corpus already has it, this is a re-derivation with a fresh measurement attached.
+`[RETRACTION of my own suggestion]` I proposed reading `Σ_p Exc(p)` as "how often two sparse
+cyclotomic integers share a window prime" and pointing it at Corvaja–Zannier. **That is already
+done, and exhausted** — `avg_over_p_gcd_attempt.md` is exactly that note: `p | gcd(N₁,N₂)` with
+`N_i = Norm(F_i(ζ))`, BCZ/CZ/Levin swept. It fails for a specific reason worth remembering: the
+measured gcd smallness (`log gcd / log|N| → 0`, ratios `0.416 … 0.030` for `n=16…256`) is about
+**small** primes, whereas the accident primes sit at `p ≍ n²`; the tail actually needed is
+`Σ_ζ log gcd ≤ Cn⁴` and it is measured at `≈ 1.6n⁶`. The note's own verdict is **CIRCULAR**: the
+bound reduces to `Σ_p excess ≤ φ(n)·Σ_p excess`.
+
+The other known route to the window sum is also dead: double counting
+(`targetE_resultant_and_fold.md:31–35`) gives `Σ_p excess ≲ n⁷/log n`, **vacuous** against the
+measured `0.66n³`.
+
+> **Net.** The step is new and free; the object it reduces to is old, measured, only `2.4×` above
+> the max, and has two dead routes. Bank it as a **localisation of the difficulty**, not as a lead.
 
 ---
 
@@ -197,9 +239,10 @@ physicist will recognise: **the residual entropy of the 3-particle gas is `O(1)`
 | `18/π² = 3/ζ(2)`; CSL density `= √3/(2π)`; both residues of `ζ_{ℚ(ω)}(s)/ζ(2s)` | **[VERIFIED]** — the `ℤ` side only |
 | `D₃ = 3!n³` is the complex-Gaussian Wick moment; Conj:SA = "Gaussian in `L⁶`" | **[DERIV]** |
 | `\|W\| ≈ 3n/ln n`, matching the corpus's `15/23/49/68/133` exactly | **[VERIFIED]** |
-| **median `Exc = 0`; 61–87 % of window primes have no collisions** | **[MEASURED, exhaustive]** |
-| **`Exc(p) = 36n·T(p)`, `T ∈ {0,1,2,4,5,7,32}`** | **[MEASURED]** |
-| **mean `Exc ≈ 0.9 n²`, flat — a full factor `n` of slack on average** | **[MEASURED]** |
-| **`Σ_{p∈W}Exc(p) ≈ 0.66n³`, and `max ≤ Σ` ⟹ Conj:SA from a max-free bound** | **[DERIV — NOVELTY CHECK PENDING]** |
+| median `Exc = 0`; 61–87 % of window primes have no collisions | **[MEASURED — but ALREADY BANKED**, `targetE_excess.md:60–66`; `n=64` fraction conflicts 65 % vs 27 %, different windows, **unresolved]** |
+| `Exc(p) = 36n·T(p)` | **[ALREADY THM]** as modulus `72n` (`targetE_excess.md:68–72`); my `36n` is the known stabiliser-halved case |
+| mean `Exc ≍ n²` — a full factor `n` of slack on average | **[ALREADY MEASURED + MECHANISM]** `= N₃ = n⁶/p²` (`targetE_excess.md:39–57`); relation is `≍`, not `∼` |
+| `max_p ≤ Σ_p` removes the max quantifier | **[NEW step, ABSENT from corpus]** — but the ratio is only `2.4`, and both routes to `Σ_p` are dead (double-count **vacuous**, norm-GCD **circular**) |
+| **the worst case over `p` costs a factor `2.4`, not `n` — so C1's difficulty is NOT in the `p` quantifier** | **[DERIV + MEASURED]** — the useful finding |
 | the `p`-level bad set is **sparse**, correcting my §4a over-extension | **[CORRECTION, MEASURED]** |
 | `ζ`/prime-thermodynamics remains **fenced** — it appears only on the `ℤ` side of the contrast | **[FENCE respected]** |
