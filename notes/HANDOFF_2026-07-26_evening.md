@@ -34,18 +34,15 @@ Conditional on Conj:SA for fold lines (unconditional for low-degree):
 
 ## What remains for the proof
 
-**Single obligation:** prove `T(p) ≤ κ n` with absolute `κ` (measured: `κ ≤ 1/2` works
-everywhere tested; `κ = 1/16` works except `7937`).
+**Single obligation:** prove **H_dist** — at most two distinct-element 3-subsets of
+`μ_n` share a given `(e₁,e₂)` — equivalently `deg gcd(Q,R) ≤ 6` for the Lucas
+pair-sum eliminant (`thmH_implies_conj_SA.md` §3).
 
-Best attack shape now:
+Once H_dist lands, Conj:SA follows with `C = 7` via ordered occupancy
+(`R₃ ≤ 12 n³`). Doubleton half of H is already **[THM]**.
 
-> **Ideal injection.** Each Aut-orbit at the fixed embedding lands in the single prime ideal
-> `𝔭₀ = ker(ζ↦ω)`. Prove `C_fibre(p,a) ≤ C` absolute (measured `≤ 8`) with `#\{a\}` bounded,
-> using Weber `h⁺=1` + 3+3 sparsity. Character sums are Weil-vacuous here
-> (`global_fourier_pincer.md`).
->
-> **Also open:** write out Theorem H (`h_max=2`) via the degree-≤6 resultant on the pair-sum
-> parameter `u` (empirically `≤ 6` valid `u` per bucket).
+Alternate (still open): prove `T(p) ≤ κ n` with absolute `κ` via ideal injection /
+`C_fibre = O(1)`.
 
 Do **not** reopen: automata/`𝔽₂` on the odd coordinate, AD/Lehmer, ESS, unit-rigidity,
 per-rep rates at large `n`, criticality-as-cause of the `n=64` spike (tested, not confirmed).
@@ -54,7 +51,6 @@ per-rep rates at large `n`, criticality-as-cause of the `n=64` spike (tested, no
 
 ```text
 python3 experiments/c1_T_orbit_count.py --hot 128
-python3 experiments/c1_T_orbit_count.py 256 65537
-python3 experiments/c1_fibre_census.py 16
+python3 experiments/verify_thmH_gcd.py
 python3 experiments/fri_pricing_table.py
 ```
