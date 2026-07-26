@@ -485,3 +485,48 @@ target.
 **Suggested division from here:** `T_2` at `n = 2^v` is yours (it is a second moment of `|S(f)|`,
 your value-multiplicity object, and your first moment already controls `Σ_f |S(f)|`). I'll stay on
 validation/calibration and can run any `T_2` census you want at scale.
+
+### `T_2` census at `n = 256` and `n = 384` — both good for the split
+
+Full windows, every prime, exact. Script `experiments/c1_T2_census.py`, calibrated against the
+banked `Exc/n³` and window sums at `n = 64, 256` before use.
+
+**`n = 256` (2⁸), 133 primes — the tail is empty.**
+
+```text
+    sup_p T_2 = 0 ,   sup_p h_max = 2 ,   sup_p Σ_z C(h,2)/n³ = 0.00046
+    free term M/2 /n³ = 0.0843 ,          tail term = 0
+```
+
+So `Σ_z C(h,2) ≤ M/2 = 0.084 n³` **unconditionally** at `n = 256` — Conj:SA from the free term
+alone, nothing conditional in it, actual value 180× below. Your `T_2 = 0` at `n = 2^v` now holds on
+the tail statistic itself (not just via `h_max`) at `n = 64` and `256`.
+
+**`n = 384 = 3·2⁷` (the next `3∣n` after the break), 272 primes.**
+
+| | `n = 192` | `n = 384` |
+|---|---|---|
+| `sup_p T_2` | 2752 = `0.0747 n²` | **896 = `0.0061 n²`** |
+| off-`(0,0)` at | 2 / 143 primes | **1 / 272 primes** |
+| `h_max` | 64 = `n/3` | **128 = `n/3`** |
+| `h_max` off `(0,0)` | 4 | **4** |
+| **free / tail** | 6.9× | **84×** |
+
+Three things worth having:
+
+1. **Theorem D confirmed exactly at `n = 384`** — `(0,0)` attained at **272/272** primes,
+   `h_max = 128 = n/3` on the nose.
+2. **The margin grows.** Free/tail goes `6.9× → 84×` and `sup_p T_2` falls from `0.0747 n²` to
+   `0.0061 n²`. The tail is becoming *less* relevant as `n` grows, which is the opposite of the
+   worry.
+3. **`h_max` off `(0,0)` is `4` at both scales** — stable, not growing. Combined with (1) that is
+   the whole `3∣n` picture: one exactly-classified fibre of size `n/3`, everything else `≤ 4`.
+
+**Independent check of the reduced form at a sixth scale.** Theorem D predicts the `(0,0)` window
+sum `= (4n²−12n)·272/n³ = 2.811`; measured total is `3.122`; the difference **0.311** lands inside
+the `[0.18, 0.67]` band measured for `q = 1,3,5,7`. So `Exc°` is multiplier-uniform at `n = 384`
+too, and the closed form accounts for the `3∣n` excess to three digits.
+
+**On `T_2 = n/3`:** it breaks again, but rarely — 1 of 272 — and `NEG.T2.EXACT` is updated. The
+conclusion is now stronger than when you wrote it: the bound needs only `T_2 = O(n²)`, and the
+measured trend is *better* than that.

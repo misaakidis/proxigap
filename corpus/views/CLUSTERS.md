@@ -105,7 +105,7 @@ mindmap
 | C1 | `C1.RESIDUE`, `SA.TARGET.REDUCED` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/conj_SA_reduced_form.md` | — |
 | reduction chain | `SA.RED.KCLASS`, `SA.THM.O`, `SA.RED.CONST`, `SA.OBLIG.CORRECTED`, `SA.THM.D`, `SA.STRAT.MINIMAL`, `SA.TAILSPLIT` | `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/c1_T_orbit_structure.md`, `notes/c1_chebotarev_exc.md`, `notes/conj_SA_reduced_form.md` | `experiments/c1_T_orbit_count.py`, `experiments/c1_ladder_diagnostics.py`, `experiments/tail_mass_reduction.py` |
 | the (N) ladder | `N8.ORBIT`, `N8.SHORT.ORBITS`, `N8.P7937` | `notes/N8_rung_run.md` | `experiments/c1_N8_block_free.py` |
-| the frontier | `SA.OPEN.T`, `SA.MEAS.TN`, `SA.ODD.E`, `SA.E5PRIME`, `SA.WINDOWSUM`, `P7937.FOURTH`, `SA.3DIVN.CLOSED`, `SA.T2.2POWER` | `notes/GAP_LEDGER.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/Tj_within_class_run.md`, `notes/c1_T_orbit_structure.md` | `experiments/c1_T2_census.py`, `experiments/c1_T_orbit_count.py`, `experiments/c1_Tj_within_class.py`, `experiments/c1_exc_full_window.py` |
+| the frontier | `SA.OPEN.T`, `SA.MEAS.TN`, `SA.ODD.E`, `SA.E5PRIME`, `SA.WINDOWSUM`, `P7937.FOURTH`, `SA.3DIVN.CLOSED`, `SA.T2.2POWER`, `SA.T2.3DIVN` | `notes/GAP_LEDGER.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/Tj_within_class_run.md`, `notes/c1_T_orbit_structure.md` | `experiments/c1_T2_census.py`, `experiments/c1_T_orbit_count.py`, `experiments/c1_Tj_within_class.py`, `experiments/c1_exc_full_window.py` |
 | v_2 coordinate | `SA.V2.THMN`, `SA.V2.LENSES` | `notes/PROOF_PATH_conj_SA.md` | — |
 
 ### foundation
