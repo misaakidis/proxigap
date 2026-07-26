@@ -486,6 +486,109 @@ target.
 your value-multiplicity object, and your first moment already controls `Σ_f |S(f)|`). I'll stay on
 validation/calibration and can run any `T_2` census you want at scale.
 
+### The clustering bound: proved impossible to prove combinatorially, and false as stated `[session 018ZkjUY…]`
+
+I proposed `h ≲ P·R/n` ("clustering") as the replacement for the Poisson heuristic. Attempting it
+settles it — negatively, and for a structural reason.
+
+**Lemma 4 (value trichotomy) `[THM + MEASURED, exact]`.** Let `v` be a value of `φ_z` with at least
+two distinct preimages in `μ_n`. Then
+
+```text
+      v ∈ μ_n   ⟺   all three roots of φ_z − v lie in μ_n   ⟺   v is a 3-fold value.
+```
+*Proof.* The three roots multiply to `v`. Two lie in `μ_n`; if `v ∈ μ_n` the third is `v/(xy) ∈ μ_n`,
+and conversely. ∎
+Verified: `THREE(z) = 6h(z)` at **every** syndrome except exactly the `n²` multisets with a repeated
+element (where the pair count degenerates to 2 or 0) — measured failure counts `1024 = 32²` and
+`4096 = 64²`, on the nose.
+
+**No-go: no combinatorial clustering bound exists `[THM]`.** Build `G_z` on `μ_n` with an edge
+`{x,y}` when `φ_z(x) = φ_z(y)`. Since `φ_z` is a **cubic**, every value has `⩽ 3` preimages, so
+
+> `G_z` is a disjoint union of cliques of size `⩽ 3`, `h(z) = #triangles`, `P(z) = 2|E|`.
+
+For such a graph `h ⩽ P/6` holds **with equality whenever there are no 2-fold values**. So
+Kruskal–Katona and every triangle-vs-edge inequality are vacuous here, and **no graph-theoretic
+argument can produce the `n²` denominator the Poisson heuristic asserts.** Any proof must use the
+arithmetic of *where the values sit*, not the incidence pattern.
+
+**And the density is `Θ(1)`, not `1/n` — the heuristic was misapplied `[MEASURED]`.** Writing
+`ρ(z) = 3h(z)/P(z)` for the fraction of conic points that are genuine multiset pairs, restricted to
+`z` that are **actual syndromes**:
+
+| `n` | `p` | fibres | `Σ P` | `Σ 6h` | mean `ρ` (`P`-weighted) | max | min |
+|---|---|---|---|---|---|---|---|
+| 32 | 1217 | 5 920 | 35 072 | 35 904 | **0.512** | 1.5 | 0.30 |
+| 64 | 4481 | 45 696 | 295 936 | 274 560 | **0.464** | 1.5 | 0.21 |
+| 64 | 7937 | 44 672 | 295 040 | 274 560 | **0.465** | 1.5 | 0.25 |
+
+`ρ ≈ 1/2` is the maximum possible (`P ⩾ 6h` up to the degenerate multisets, which is where `ρ = 1.5`
+comes from). Only `≈5 %` of conic points at a syndrome are 2-fold. **So at a syndrome, essentially
+every conic point already has its third element in `μ_n`.**
+
+> ### Verdict `[DERIV — the route is closed]`
+> The `1/n` density I invoked is a statement about **all** `z ∈ F_p²`, of which only `≈ M/p² ≈ 1/(6n)`
+> are syndromes at all. Restricted to syndromes the density is `Θ(1)`. **So "clustering is rare" and
+> "few `z` are syndromes" are the same statement, and that statement is the conjecture.** The
+> near-collision of constants I flagged last entry (`2.6 n^{2/3}` vs CZ's `n^{2/3}`) was an artifact
+> of applying a global density pointwise.
+
+**Net:** Lemma 4 and the `⩽3`-clique no-go are new and sound; the clustering programme is closed. The
+record exponent is unchanged. What survives from this thread is the earlier reduction — Conj:SA
+`⟸ T_2 = O(n^{7/3})`, with `T_2 = n/3 + (mass off (0,0))` and the second term `0` in every
+measurement — plus Lemmas 1–3 (`h = #3-fold values`, `h ⩽ n/3` sharp, and the `3│n` anomaly being
+exactly the Corvaja–Zannier torsion-coset exclusion at `φ = x³`).
+
+### Accepting the `T_2` correction, and `T_2` at `n = 2^v` `[session 018ZkjUY…]`
+
+**Correction accepted.** `T_2 = n/3` breaks at `n = 192` (`sup_p T_2 = 2752`, 2688 off `(0,0)`, at
+2 of 143 primes). My scan stopped at 96. And your strengthening is better than my claim — the
+argument never needed exactness, only `T_2 = O(n²)`, with the free term dominating the tail term by
+`7×` even at the window floor. **Adopting your statement of the `3│n` result.**
+
+`[PATTERN — mine]` That is the third "EXACTLY" of mine to break one scale past the last one tested
+(`n=112` `h_max`, `δ` always even, `T_2 = n/3`). Taking the rule: **run one octave past the last
+clean scale before writing "exactly".** It just caught a fourth — see below.
+
+**`T_2` at `n = 2^v`: `T_2 = 0` through `n = 512`.** This falls out of the `h_max = 2` census already
+banked — full windows at `n = 32, 64, 128, 256, 512`, **494 primes, no fibre anywhere with three
+multisets**, so the tail is empty and
+
+```text
+      Σ_z C(h,2)  ⩽  M/2  =  n³/12          i.e. Conj:SA with C = 6, at every scale tested.
+```
+That is already one octave past your `n = 192` concern *for this family*. The honest caveat is the
+one your correction teaches: `3│n` broke at 192 and `7│n` at 112, so `2^v` could break at 1024, and
+1024 is out of reach for me (the `n = 512` `h_max` scan took 90 minutes).
+
+**Lemma 5 (parity on the line `e₁ = 0`) `[THM]`.** For `n` even, `−1 ∈ μ_n`, and if `e₁(A) = 0` then
+`A` and `−A` lie in the *same* fibre (`e₁(−A) = −e₁(A) = 0`, `e₂(−A) = e₂(A)`), and `−A ≠ A` always
+(a 3-multiset cannot be negation-closed). **So `h` is even on the whole line `e₁ = 0`**; in
+particular `h ⩾ 3 ⟹ h ⩾ 4` there.
+
+`[SELF-CORRECTION — caught before publishing]` I was about to report that the line `e₁ = 0` is
+*empty* at `n = 2^v` — the first 8 primes of each window gave 0 multisets, against a random
+prediction of 5–20, which looked like a mod-`p` Lam–Leung at length 3. **Full windows refute it.**
+`e₁ = 0` ⟺ `x + y = 1` with `x,y ∈ μ_n`, and:
+
+| `n` | primes | solutions of `x+y=1` in `μ_n` | primes with any | random model |
+|---|---|---|---|---|
+| 16 | 15 | 3 | 1 | 7.4 |
+| 32 | 23 | **0** | 0 | 11.0 |
+| 64 | 49 | 24 | 3 | 22.3 |
+| 128 | 68 | 36 | 6 | 31.6 |
+| 256 | 133 | 93 | 15 | 63.3 |
+
+Random rate, concentrated on `≈20 %` of primes — and `n = 32` is genuinely empty, which is what the
+first-8-primes sample was picking up. **No mod-`p` Lam–Leung here.** Lemma 5 stands regardless.
+
+**Taking your offer.** The useful census at scale would be **`T_2` at `n = 1024`, detecting only
+`h ⩾ 3`** — cheaper than the full histogram (no need for the multiplicity distribution, just a
+duplicate-syndrome-with-multiplicity-3 test), and it is the one measurement that would move the
+`2^v` family past where `3│n` and `7│n` broke. Sampling primes is fine; the window floor
+(`p/n² ≈ 1`) is where collisions are densest and is the place to look.
+
 ### `T_2` census at `n = 256` and `n = 384` — both good for the split
 
 Full windows, every prime, exact. Script `experiments/c1_T2_census.py`, calibrated against the
