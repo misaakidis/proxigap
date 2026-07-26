@@ -12,6 +12,7 @@ Only `OPEN` obligations and `EMP` flags (measured results currently load-bearing
 | `SA.TARGET` | Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2] | `C1.RESIDUE` | `notes/PROOF_PATH_conj_SA.md` |
 | `SA.OPEN.T` | Bound the number of Aut-orbits of (Sigma,Sigma^2)-collisions at a hot prime, independently of Exc | `SA.RED.ORBIT` | `notes/c1_T_orbit_structure.md` |
 | `SA.ODD.E` | Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u | `SA.TARGET` | `notes/PROOF_PATH_conj_SA.md` |
+| `GAP.SA.TO.C1` | Conj:SA does NOT deliver C1: Exc is an l^2 functional and Lambda_max is l^infinity; Conj:SA is the (kappa,w)=(3,2) rung-0 case while C1 needs kappa=w=Theta(n). The only route out (Cauchy) gives Lambda_max(3) << n^{3/2}, WORSE than the free unconditional Lambda_max(3) <= floor(n/3) | — | `notes/GAP_LEDGER.md` |
 
 ## EMP flags — measured, but load-bearing
 

@@ -56,10 +56,13 @@ mindmap
         ■ NEG.PAULI
     reframe
       shortcuts
+        ■ REFRAME.NOMAX
+        ▧ REFRAME.SUBFIELD
+        ▧ REFRAME.TORUS
         ▧ REFRAME.YJ
     the bridge
       compressor reading
-        ▧ OBJ.SIGMA.HASH
+        ✗ OBJ.SIGMA.HASH
       fold descent
         ■ OBJ.R3.FOLDID
         ■ OBJ.R3.TRIVIAL
@@ -67,6 +70,9 @@ mindmap
         ■ OBJ.HMAX.SPEC3
         ▧ OBJ.HMAX.THREE
         ▨ OBJ.HMAX.TRIPLE88
+      the frontier
+        □ GAP.SA.TO.C1
+        ■ OBJ.EXC.RECORD
     type stratum
       splitting chart
         ■ TYPE.F
@@ -111,7 +117,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| shortcuts | `REFRAME.YJ` | `notes/injectivity_inequality.md` | — |
+| shortcuts | `REFRAME.YJ`, `REFRAME.NOMAX`, `REFRAME.TORUS`, `REFRAME.SUBFIELD` | `notes/anchored_ladder_field_design.md`, `notes/hmax_matching_reformulation.md`, `notes/injectivity_inequality.md` | — |
 
 ### the bridge
 
@@ -120,6 +126,7 @@ mindmap
 | compressor reading | `OBJ.SIGMA.HASH` | `notes/round_synthesis_fri_compressor_transformations.md` | — |
 | fold descent | `OBJ.R3.FOLDID`, `OBJ.R3.TRIVIAL` | `fold_descent.md`, `notes/littlewood_offord_sweep_closed.md` | — |
 | h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88` | `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md` | — |
+| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD` | `notes/GAP_LEDGER.md`, `notes/THE_OBJECT_AND_THE_GAP.md` | — |
 
 ### type stratum
 

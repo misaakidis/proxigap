@@ -94,6 +94,11 @@ TRACK = [
 ]
 
 
+def md(text):
+    """Escape a markdown table cell; claims contain literal `|` (divisibility)."""
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
 def norm_status(raw):
     """Normalise a scanner's free-form status onto the ledger vocabulary.
 
@@ -171,8 +176,10 @@ def main():
     dead = status_ct["REFUTED"] + status_ct["SUPERSEDED"]
     out += ["",
             f"**{dead} files ({100*dead//len(rows)}%) carry a claim that was later "
-            "corrected.** Those rows are listed below under *Corrected — excluded from "
-            "the live map*, and are the ones a reader must not cite forward.", "",
+            "corrected.** They are listed below under *Closed — tried, and settled*, "
+            "and marked in place in the per-track catalogue. They stay on the map: a "
+            "closed route is a result, and the record of it is what stops the next "
+            "person rediscovering it. Read them; never cite them forward.", "",
             "## Tracks", "", "| track | files |", "|---|---|"]
     for tr in sorted(by_track, key=lambda t: -len(by_track[t])):
         out.append(f"| {tr} | {len(by_track[tr])} |")
@@ -188,26 +195,40 @@ def main():
             out.append(f"      {st} {ct}")
     out += ["```", ""]
 
-    out += ["---", "", "## Corrected — excluded from the live map", "",
-            "These carried a claim that was later found wrong. Kept so the correction "
-            "is discoverable; **never cite forward**.", "",
-            "| file | what was corrected | by |", "|---|---|---|"]
+    out += ["---", "", "## Closed — tried, and settled", "",
+            "These carried a claim later found wrong or replaced. **They stay on the "
+            "map deliberately.** A refuted route is a result: it is the record that "
+            "stops the next person spending a week rediscovering it. The rule is "
+            "*visible everywhere, citable nowhere* — read them, never cite them "
+            "forward as support.", "",
+            "| file | the claim as it stood | what happened |", "|---|---|---|"]
     for r in sorted(rows, key=lambda r: r["file"]):
         if r["status"] not in ("REFUTED", "SUPERSEDED"):
             continue
-        out.append(f'| `{r["file"]}` | {r["claim"]} | {r["supersession"]} |')
+        tag = "✗ REFUTED" if r["status"] == "REFUTED" else "↦ SUPERSEDED"
+        fate = r["supersession"] if r["supersession"] not in ("-", "") else "—"
+        out.append(f'| `{r["file"]}` | {md(r["claim"])} | {tag} — {md(fate)} |')
     out.append("")
 
-    out += ["---", "", "## Full catalogue by track", ""]
+    out += ["---", "", "## Full catalogue by track", "",
+            "Closed rows are marked in place rather than removed, so the dead ends "
+            "sit next to the live work they were an attempt at.", ""]
     for tr in sorted(by_track, key=lambda t: -len(by_track[t])):
+        n_closed = sum(1 for r in by_track[tr]
+                       if r["status"] in ("REFUTED", "SUPERSEDED"))
         out += [f"### {tr}", "",
+                f"{len(by_track[tr])} files, {n_closed} closed.", "",
                 "| file | claim | status | objects | code |", "|---|---|---|---|---|"]
         for r in sorted(by_track[tr], key=lambda r: r["file"]):
-            if r["status"] in ("REFUTED", "SUPERSEDED"):
-                continue
             code = r["code"] if r["code"] not in ("-", "") else "—"
-            out.append(f'| `{r["file"]}` | {r["claim"]} | {r["status"]} | '
-                       f'{r["objects"]} | {code} |')
+            if r["status"] == "REFUTED":
+                st = "✗ REFUTED — do not retry"
+            elif r["status"] == "SUPERSEDED":
+                st = "↦ SUPERSEDED"
+            else:
+                st = r["status"]
+            out.append(f'| `{r["file"]}` | {md(r["claim"])} | {st} | '
+                       f'{md(r["objects"])} | {code} |')
         out.append("")
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)

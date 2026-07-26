@@ -4,6 +4,8 @@
 
 Nodes are claims, not notes. A dashed edge is conditional: the implication holds only under the stated hypothesis, and that hypothesis is where the chain is actually load-bearing.
 
+Red hexagons are **closed branches** — refuted or superseded. They stay on the map on purpose: the point of drawing them is that nobody walks down them twice. They may be read, never cited forward.
+
 ```mermaid
 flowchart TD
   OBJ_CODE["OBJ.CODE<br/>C = {(f(x))_{x in mu_n} : deg f < rho*n} over F_p, n | p-1, n = 2^k"]:::thm
@@ -23,6 +25,9 @@ flowchart TD
   SA_V2_THMN["SA.V2.THMN<br/>Theorem N/N' — v_2 equals the multiplicity of x=1 in f mod 2, i.e. v_{(x+1)}(f mod 2)"]:::thm
   SA_ODD_E["SA.ODD.E<br/>Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u"]:::open
   OBJ_R3_FOLDID["OBJ.R3.FOLDID<br/>Fold-descent identity — R_3 = sum over E_3(mu_{n/2}) of a lifting number kappa <= 64, and the DIAGONAL of the folded additive-energy variety is exactly D_3"]:::thm
+  FENCE_ENTROPY{{"REFUTED: FENCE.ENTROPY<br/>Min-entropy chain rules yield only the trivial bound Lambda_max >= A; no inequality in (H(M), |supp Z|, H(Z)) alone excludes concentration"}}:::closed
+  OBJ_HMAX_MATCHING{{"SUPERSEDED: OBJ.HMAX.MATCHING<br/>h_max = 2 across all window primes measured, i.e. the collision graph is a MATCHING, giving C = 6"}}:::closed
+  OBJ_SIGMA_HASH{{"REFUTED: OBJ.SIGMA.HASH<br/>Sigma(A) = (e_1(A), e_1(A^2)) is the same universal hash at two consecutive tower levels, so 2-universality gives R_2 exactly and R_3 needs a third moment row a degree-2 map cannot have"}}:::closed
 
   TYPE_F -->|"≡"| STRATA_THREE
   T1_RIGIDITY -->|"?"| STRATA_THREE
@@ -40,19 +45,23 @@ flowchart TD
   SA_V2_THMN -->|"?"| SA_TARGET
   SA_ODD_E -->|"⟹"| SA_TARGET
   OBJ_R3_FOLDID -->|"≤"| SA_TARGET
+  FENCE_ENTROPY -->|"≡"| OBJ_CODE
+  OBJ_HMAX_MATCHING -->|"≤"| SA_TARGET
+  OBJ_SIGMA_HASH -->|"~"| OBJ_R3_FOLDID
 
   classDef thm fill:#1b5e20,stroke:#0b3d0f,color:#fff
   classDef meas fill:#e65100,stroke:#7f2c00,color:#fff
   classDef emp fill:#b71c1c,stroke:#5d0e0e,color:#fff
   classDef deriv fill:#4a148c,stroke:#25084a,color:#fff
   classDef open fill:#263238,stroke:#0d1417,color:#fff
+  classDef closed fill:#7f0000,stroke:#3d0000,color:#fff,stroke-dasharray: 4 3
 ```
 
 ## The chain as a table
 
 | # | id | claim | status | home |
 |---|---|---|---|---|
-| 1 | `OBJ.CODE` | C = {(f(x))_{x in mu_n} : deg f < rho*n} over F_p, n | p-1, n = 2^k | ■ THM | `notes/NARRATIVE_part_I_information_crystals.md` |
+| 1 | `OBJ.CODE` | C = {(f(x))_{x in mu_n} : deg f < rho*n} over F_p, n \| p-1, n = 2^k | ■ THM | `notes/NARRATIVE_part_I_information_crystals.md` |
 | 2 | `STRATA.THREE` | Host-prime dependence factors into type (p mod 2^k), scale (log p), and residue (Z[zeta_n] only) | ▧ DERIV | `notes/NARRATIVE_part_I_information_crystals.md` |
 | 3 | `TYPE.F` | f = ord_n(p); the whole-tower trajectory is ord_{2^k}(p) = 1 for k <= a, else 2^max(1, k-t+1), with a = v2(p-1), t = v2(p^2-1) | ■ THM | `notes/NARRATIVE_information_crystal_periodicities.md` |
 | 4 | `T1.RIGIDITY` | Each decimation step contributes a full log p of norm rigidity; Lambda_max = Lambda_0 inside the box | ■ THM | `notes/FLAGSHIP_PROOF_LEDGER.md` |
@@ -69,3 +78,13 @@ flowchart TD
 | 15 | `SA.V2.THMN` | Theorem N/N' — v_2 equals the multiplicity of x=1 in f mod 2, i.e. v_{(x+1)}(f mod 2) | ■ THM | `notes/PROOF_PATH_conj_SA.md` |
 | 16 | `SA.ODD.E` | Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u | □ OPEN | `notes/PROOF_PATH_conj_SA.md` |
 | 17 | `OBJ.R3.FOLDID` | Fold-descent identity — R_3 = sum over E_3(mu_{n/2}) of a lifting number kappa <= 64, and the DIAGONAL of the folded additive-energy variety is exactly D_3 | ■ THM | `fold_descent.md` |
+
+## Closed branches — do not walk these again
+
+Once part of this chain; now refuted or superseded. Listed so the effort is not repeated, and so a reader who meets the old claim in an unrevised note can find out what happened to it.
+
+| id | the claim as it stood | why it closed | cite instead |
+|---|---|---|---|
+| `FENCE.ENTROPY` | Min-entropy chain rules yield only the trivial bound Lambda_max >= A; no inequality in (H(M), \|supp Z\|, H(Z)) alone excludes concentration | False as written under both readings of H(Z). Min-entropy: Lambda_max = C(n,m)*2^{-H_inf(Z)} exactly, so the tuple IS the answer. Shannon: Pinsker gives Lambda_max <= A + C(n,m)*sqrt(ln2*D/2) with D = KL(P_Z\|\|Unif), a genuine upper bound from exactly those three quantities. The tightness witness offered (everything to one syndrome) has H(Z)=0, \|supp Z\|=1 and does not share E_w's profile. Directly contradicted by the corpus's own IT.INJECTIVITY. | — nothing |
+| `OBJ.HMAX.MATCHING` | h_max = 2 across all window primes measured, i.e. the collision graph is a MATCHING, giving C = 6 | superseded | `OBJ.HMAX.THREE` |
+| `OBJ.SIGMA.HASH` | Sigma(A) = (e_1(A), e_1(A^2)) is the same universal hash at two consecutive tower levels, so 2-universality gives R_2 exactly and R_3 needs a third moment row a degree-2 map cannot have | The dimension count is a restatement, not an obstruction. (i) R_2 exact is Newton triviality (w >= kappa implies R = D), already banked with a one-line proof - the hashing language is a relabel. (ii) Absence of 3-wise independence kills one technique and gives NO lower bound on R_3; that IS a technique gap, so 'not a technique gap' inverts the logic. (iii) The model is wrong anyway: a 3-wise independent hash predicts R_3 ~ n^2, truth is 6n^3, diagonal-dominated. | — nothing |

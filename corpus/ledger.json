@@ -635,7 +635,7 @@
     "OBJ.SIGMA.HASH": {
       "id": "OBJ.SIGMA.HASH",
       "statement": "Sigma(A) = (e_1(A), e_1(A^2)) is the same universal hash at two consecutive tower levels, so 2-universality gives R_2 exactly and R_3 needs a third moment row a degree-2 map cannot have",
-      "status": "DERIV",
+      "status": "REFUTED",
       "object": "R_3",
       "form": "compressor / universal hash",
       "form_kind": "DUAL",
@@ -652,7 +652,10 @@
         }
       ],
       "fence": "ANALOGY",
-      "note": "Claimed as a dimension count rather than a technique gap. Dropping e_3 discards log_2 n = 8 bits of ADDRESS but almost no INFORMATION."
+      "note": "Claimed as a dimension count rather than a technique gap. Dropping e_3 discards log_2 n = 8 bits of ADDRESS but almost no INFORMATION.",
+      "why_closed": "The dimension count is a restatement, not an obstruction. (i) R_2 exact is Newton triviality (w >= kappa implies R = D), already banked with a one-line proof - the hashing language is a relabel. (ii) Absence of 3-wise independence kills one technique and gives NO lower bound on R_3; that IS a technique gap, so 'not a technique gap' inverts the logic. (iii) The model is wrong anyway: a 3-wise independent hash predicts R_3 ~ n^2, truth is 6n^3, diagonal-dominated.",
+      "technique": "universal hashing / dimension count on moment rows",
+      "volatility": 1
     },
     "NEG.LO": {
       "id": "NEG.LO",
@@ -898,6 +901,95 @@
           "to": "C1.RESIDUE",
           "kind": "implies",
           "under": "Y_1..Y_{B-1} lack additive structure"
+        }
+      ]
+    },
+    "GAP.SA.TO.C1": {
+      "id": "GAP.SA.TO.C1",
+      "statement": "Conj:SA does NOT deliver C1: Exc is an l^2 functional and Lambda_max is l^infinity; Conj:SA is the (kappa,w)=(3,2) rung-0 case while C1 needs kappa=w=Theta(n). The only route out (Cauchy) gives Lambda_max(3) << n^{3/2}, WORSE than the free unconditional Lambda_max(3) <= floor(n/3)",
+      "status": "OPEN",
+      "object": "Lambda_max",
+      "form": "the missing implication",
+      "form_kind": "COMPONENT",
+      "home": "notes/GAP_LEDGER.md",
+      "track": "the bridge",
+      "cluster": "the frontier",
+      "scale": "banked four times (GAP_LEDGER G4, fibre_max_sharpening, degree_capacity_dichotomy, what_math_must_be_invented); disputed nowhere",
+      "edges": [
+        {
+          "to": "C1.RESIDUE",
+          "kind": "needs"
+        }
+      ]
+    },
+    "OBJ.EXC.RECORD": {
+      "id": "OBJ.EXC.RECORD",
+      "statement": "Best unconditional bounds are Exc = O(n^{11/3}) [THM, Corvaja-Zannier] and O(n^{18/5}) [THM mod referee], so the remaining gap to Cn^3 is n^{3/5}, NOT one factor of n",
+      "status": "THM",
+      "object": "Exc",
+      "form": "the banked record",
+      "form_kind": "COMPONENT",
+      "home": "notes/THE_OBJECT_AND_THE_GAP.md",
+      "track": "the bridge",
+      "cluster": "the frontier",
+      "edges": [
+        {
+          "to": "SA.TARGET",
+          "kind": "bounds"
+        }
+      ]
+    },
+    "REFRAME.NOMAX": {
+      "id": "REFRAME.NOMAX",
+      "statement": "Conj:SA contains no max: since sum_z h = M, Conj:SA <=> sum_z h(z)^2 = O(M) <=> E_{A ~ Unif(3-multisets)}[h(Sigma(A))] = O(1). The l^infinity/max-over-fibres difficulty is real for Lambda_max and ABSENT here, so h_max <= K is a pointwise strengthening the target does not need",
+      "status": "THM",
+      "object": "Exc",
+      "form": "second-moment form",
+      "form_kind": "LENS",
+      "home": "notes/hmax_matching_reformulation.md",
+      "track": "reframe",
+      "cluster": "shortcuts",
+      "edges": [
+        {
+          "to": "SA.TARGET",
+          "kind": "identity"
+        }
+      ]
+    },
+    "REFRAME.TORUS": {
+      "id": "REFRAME.TORUS",
+      "statement": "At n = 2^v the dilation action (weight (1,2) on (e_1,e_2), weight 3 on e_3) has gcd(3,n)=1 so lambda -> lambda^3 is a bijection and no lambda != 1 stabilises a syndrome with e_1e_2 != 0; combined with inversion (weight (1,1), transverse) the two generate a 2-torus acting FREELY on the non-degenerate syndrome locus. '3 does not divide n' is exactly 'the dilation stabiliser vanishes'",
+      "status": "DERIV",
+      "object": "T",
+      "form": "free torus quotient",
+      "form_kind": "LENS",
+      "home": "notes/hmax_matching_reformulation.md",
+      "track": "reframe",
+      "cluster": "shortcuts",
+      "edges": [
+        {
+          "to": "SA.OPEN.T",
+          "kind": "implies",
+          "under": "the free quotient count closes"
+        }
+      ]
+    },
+    "REFRAME.SUBFIELD": {
+      "id": "REFRAME.SUBFIELD",
+      "statement": "Subfield confinement: for c in RS[F_q], f_1,f_2 in F_p^n, gamma in F_q, expanding in an F_p-basis gives c_i = gamma_i*f_2 on T for i>=1, so gamma not in F_p forces |T| <= m_2. Hence a > m_2 implies Gamma subset F_p, i.e. |Gamma| <= p = q^{1/e}",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "subfield confinement of Gamma",
+      "form_kind": "LENS",
+      "home": "notes/anchored_ladder_field_design.md",
+      "track": "reframe",
+      "cluster": "shortcuts",
+      "payoff": "At KoalaBear p~2^31, n=2^21, e=6: eps_mca ~ 2^-131, clearing 128 bits with NO C1 at all. Bites only in band (delta, 1-rho]; the middle gap is untouched. Falsifiable in an afternoon at n=8..16, p=17 or 1153, q=p^2.",
+      "edges": [
+        {
+          "to": "C1.RESIDUE",
+          "kind": "implies",
+          "under": "a > m_2, base-field f_1,f_2, band (delta,1-rho]"
         }
       ]
     }

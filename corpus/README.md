@@ -10,14 +10,18 @@ This directory holds the claim graph instead, plus the code that keeps it honest
 |---|---|
 | `SCHEMA.md` | the design: what a claim is, the three buckets, typed links, the fields and why each exists |
 | `ledger.json` | **the single source of truth.** One record per claim |
-| `build.py` | regenerates the five views; `--lint` runs the invariants |
+| `build.py` | regenerates the claim views; `--lint` runs the invariants |
+| `inventory.py` | regenerates `views/INVENTORY.md` from `inventory.psv` — the exhaustive file layer |
+| `timeline.py` | regenerates `views/TIMELINE.md` from git history — the process axis |
 | `mcp_server.py` | MCP server exposing the graph as tools, with the invariants enforced at write time |
-| `views/` | **generated — never edit.** `SPINE`, `ATLAS`, `CLUSTERS`, `NEGATIVE`, `FRONTIER` |
+| `views/` | **generated — never edit.** `SPINE`, `ATLAS`, `CLUSTERS`, `NEGATIVE`, `FRONTIER`, `INVENTORY`, `TIMELINE` |
 
 ## Use
 
 ```bash
-python3 corpus/build.py            # regenerate views/
+python3 corpus/build.py            # regenerate the claim views
+python3 corpus/inventory.py        # regenerate the file inventory
+python3 corpus/timeline.py         # regenerate the process timeline
 python3 corpus/build.py --lint     # invariants only; exit 1 on violation
 ```
 
@@ -53,6 +57,27 @@ The server makes the graph the authority instead of the model's reading of it:
 
 The invariants live in `build.lint()` and both the server and the CLI run the same code, so
 there is one definition of well-formed rather than a convention.
+
+## Closed routes stay on the map
+
+Refuted and superseded claims are **not** removed. A closed route is a result —
+it is the record that stops the next person spending a week rediscovering it —
+so it appears in `SPINE` as a dashed dead-end branch, in `ATLAS` marked
+`✗ do not retry`, and in `INVENTORY` marked in place beside the live work it was
+an attempt at.
+
+The rule is **visible everywhere, citable nowhere**: the linter refuses any
+support edge onto a refuted claim, and `add_link` rejects the write. Deleting a
+dead formulation is how it gets rediscovered; marking it is how it stays dead.
+
+## Why the timeline is a view and not a footnote
+
+`timeline.py` measures the working rhythm from git: a correction lands every
+**2 commits**, and the rate roughly doubles in the second half of the run. That
+is not trivia — it is the empirical case for everything above. At any moment a
+large fraction of the newest claims are about to be revised, so a hand-written
+"current state" note is stale on arrival, and the newest results are the *least*
+settled rather than the most.
 
 ## Scope
 
