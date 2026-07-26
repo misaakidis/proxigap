@@ -16,6 +16,21 @@ enter via an explicit formula as a spectrum.
 **Riemann ζ on the critical line:** value-distribution / moments-of-moments (Fyodorov–Keating),
 pair correlation (Montgomery), and random-matrix models for `ζ(1/2+it)`.
 
+### Specific source checked: Wolf / Watkins “wolfgas”
+
+`https://empslocal.ex.ac.uk/people/staff/mrwatkin/zeta/wolfgas.htm` (Watkins summary of
+M. Wolf, *Applications of statistical mechanics in prime number theory*, Physica A 1999 /
+Budapest notes).  Contents: Julia’s free Riemann gas (`Z = ζ`), Knauf spin systems,
+Lee–Yang ↔ RH, Hilbert–Pólya, Möbius as `(−1)^F`, Wolf’s variant gas with energy = prime gap
+and `T ∼ log N` yielding a harmonic-oscillator partition function at leading order, Mussardo
+semiclassical potential for primes.
+
+**Verdict for Conj:SA / W⁺:** same fence.  These constructions are about the **global** set of
+rational primes (gaps, `π(N)`, zeros of `ζ`).  Our count is `|W⁺(n,p)|` / `Exc(n,p)` at fixed
+window primes `p ≡ 1 (mod n)` inside `𝔽_p`.  No identity in Wolf (or Julia/Knauf) expresses
+that local fibre count.  The Ising/Kramers–Wannier analogy for the functional equation is
+pedagogy for RH, not a tool for subgroup-sum collisions.
+
 ---
 
 ## Contact with this corpus
