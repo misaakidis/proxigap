@@ -123,7 +123,14 @@ truth is exactly Chebyshev-sharp or has room; then target the constant.
 *Kill condition:* measured level-set counts exceed `p²/λ⁶` at some constant `λ` (would mean the
 moment bound must come from cancellation between bands, not a level-set bound).
 
-### D3. Lemma M◦ non-extension `[sharpens the constant; narrower]`
+### D3. Lemma M◦ non-extension `[DOWNGRADED — target predicted false for large n]`
+
+> `[2026-07-26, later]` The occupancy model says `E[#(h≥3)] ≈ n/1296` at the window floor, so
+> **Theorem H / H_dist is predicted false for `n ≳ 2¹¹`**, and the `n ≤ 128` verification carries
+> only `1.22` expected exceptions (so `0` observed is a `P=0.295` coincidence). See
+> `reciprocals_occupancy_fermat_catalan.md` §2. This route still gives the sharp constant in the
+> verified range, but it should **not** be treated as the general-`n` path. D1 and D2 are unaffected.
+
 
 `P⁺(M_n^◦) < n²` on pairwise-disjoint triangles ⇒ H_dist ⇒ `C = 6+o(1)`. Alignment is dead (§1), so
 the live content is the measured **non-extension**: large edge-primes (`≥ n²`) never complete a

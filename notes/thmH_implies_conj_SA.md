@@ -26,6 +26,16 @@ doubleton bound of §2).
 Measured: `h_max = 2` on every window prime at `n ≤ 128` (`c1_T_orbit_structure.md` §6;
 `verify_thmH_window.py`); `H_ord ≤ 12` on the same range.
 
+> ### `[CAUTION 2026-07-26 — the measured basis is weak. See reciprocals_occupancy_fermat_catalan.md §2]`
+>
+> Under the balls-in-bins occupancy model (`M = C(n+2,3)` multisets into `p²` buckets), the
+> **expected** number of `h ≥ 3` buckets across *all* 155 window primes at `n ≤ 128` is only
+> **1.22**, so observing `0` is a `P = 0.295` coincidence — **not** evidence of a mechanism.
+> Worse, `E[#(h≥3)] ≈ n/1296` at the window floor `p = n²`, so the model predicts Theorem H is
+> **false for `n ≳ 2¹¹`**. H is still formally open, but this route should not be treated as the
+> general-`n` path. **Conj:SA is unaffected**: the fibre-count route needs only
+> `Σ h(h−1) = O(n³)`, and Poisson gives `≈ n²/36`.
+
 ---
 
 ## 1. Theorem H° ⇒ Conj:SA `[THM]`
