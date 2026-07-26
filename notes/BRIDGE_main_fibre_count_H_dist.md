@@ -71,7 +71,16 @@ The first term is unconditional. Conj:SA ⟺ the lift count is `O(n³)`.
 
 4. **Do not chase:** unrestricted Lemma M; Ising/criticality framings that vary `n`
    instead of `γ=w/n` (superseded on main); fermionic twist (`Exc^χ=Exc`, empty);
-   pointwise Gauss-sum `η≥1/4`.
+   pointwise Gauss-sum `η≥1/4`; **definite-form / Gauss-circle geometry as a route to
+   Theorem H** (`energy_shell_ellipse.md` §3.2 — `h_max` grows in the archimedean model,
+   so the mechanism cannot give `h_max ≤ 2`).
+
+**New geometric anchor.** `energy_shell_ellipse.md`: fixing `(e₁,e₂)` fixes the moment of
+inertia `I`, the configuration sits on a circle (plane `ΣX=0` ∩ sphere), and each triple
+gives three representations of `m = 6I` by the definite form `X²+3Y²`. Over `ℤ` this proves
+`R₃ ≍ N³ log N` — Conj:SA's shape is the subgroup analogue of a theorem, asked one log
+sharper. Mod `p` the shell becomes a torus of order `p − χ(−3)`; positivity is the only
+thing lost, and its replacement is the density `n²/p ≍ 1`.
 
 ---
 
