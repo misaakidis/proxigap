@@ -88,6 +88,10 @@ one that builds the large fibre — **is unavailable**. The `[3|s]·(4s² − 12
 
 ---
 
+
+> ### `[CORRECTED 2026-07-26 — see RECONCILIATION_with_the_validation_audit.md]`
+> **The `h_max` programme targets the wrong object.** At `3│n` the ladder run gives `h_max = n/3` (`4,8,16,32,64`) **and Conj:SA still holds** — the whole anomaly is one class, `Exc(0,0) = 4n²−12n` exactly. `h_max ⩽ K ⟹ Exc ⩽ 6(K−1)n³` is correct but vacuous once `K` grows. Conj:SA needs only the `ℓ¹` statement `Σ_z\binom{h}{2} = O(n³)`, which has a factor-`n` cushion.
+
 ## 3. The reformulation that survives
 
 Let `h(z)` be the number of multisets in fibre `z`, `M = \binom{n+2}{3}` the number of multisets, and

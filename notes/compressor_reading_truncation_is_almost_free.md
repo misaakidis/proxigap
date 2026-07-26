@@ -99,6 +99,10 @@ The framing is valid and it is sharp — but the direction of the ceiling matter
 
 ---
 
+
+> ### `[CORRECTED 2026-07-26 — see RECONCILIATION_with_the_validation_audit.md]`
+> **Form 8 is `⟹`, not `⟺`.** The converse fails: put a fraction `ε = 1/log h` of multisets in fibres of size `h`; then `H = ε log h = O(1)` while `Exc ≈ ε n³ h = n³h/log h → ∞`. Only `Conj:SA ⟹ H(e₃|e₁,e₂) = O(1)` holds (Jensen).
+
 ## 4. Status
 
 | item | tag |

@@ -56,6 +56,10 @@ false description of the limit.
 
 ---
 
+
+> ### `[CORRECTED 2026-07-26 — see RECONCILIATION_with_the_validation_audit.md]`
+> **§1's verdict is withdrawn.** "Calibrated at `k=2` to 6 %" misattributes the `κ` lifting rate to the `k`-fold model, which was never calibrated; conditional on observed pair counts `E[triples] ≈ 0.04` at `n = 512`, so **the census is uninformative, not the statement false**. And `h_max` is the wrong target entirely — at `3│n`, `h_max = n/3` while Conj:SA holds (window sums `4.00…3.59`).
+
 ## 2. The tail mechanism is a matching, and that is a separate fact `[MEASURED — new]`
 
 The mean model badly undercounts the hot primes, so one must ask whether their enhancement creates

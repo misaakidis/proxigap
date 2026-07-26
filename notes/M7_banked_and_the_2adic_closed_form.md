@@ -57,6 +57,10 @@ treat 512 as indicative.**
 
 ---
 
+
+> ### `[CORRECTED 2026-07-26 — see RECONCILIATION_with_the_validation_audit.md]`
+> **M7 is not a free win.** `RESULTS.md:395` already banks `R₃ = 6s³ + O(s^{18/5})` `[THM mod referee]`, a *better* exponent (`3.6 < 3.667`). What survives here is an explicit-constant derivation of `11/3` with its hypothesis gap closed by measurement.
+
 ## 2. Family B opened: the 2-adic valuation in closed form `[DERIV + MEASURED 100 %]`
 
 ### 2a. The derivation

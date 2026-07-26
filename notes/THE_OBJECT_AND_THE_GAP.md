@@ -61,6 +61,10 @@ in the difference between `n = 2^v` and every other `n`.**
 
 ---
 
+
+> ### `[CORRECTED 2026-07-26 — see RECONCILIATION_with_the_validation_audit.md]`
+> **§2 and §3 are corrected.** "Eight/nine routes stop at `O(n⁴)`" is **false**: `n^{11/3}` (Corvaja–Zannier) and `n^{18/5}` (VS-ladder, `RESULTS.md:395`) go provably below, so **the gap is `n^{3/5}`, not one factor `n`**. "Eight exactly-equivalent forms" is also wrong — at most five are exact and they collapse to three distinct statements (`core_object.md:166–196`); Form 8 is strictly weaker. And **Conj:SA ≠ C1**: T3 excludes fixed moments from controlling `Λ_max`.
+
 ## 3. Why every known route dies at exactly that factor
 
 | route | where it stops | why |
