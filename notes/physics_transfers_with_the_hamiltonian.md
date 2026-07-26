@@ -142,3 +142,94 @@ coding. `H` has no binding scale; its ground states are exact zeros. `[NO-BRIDGE
 Two of four verdicts reversed by reading the corpus's own Hamiltonian note first. The lesson is
 the one already banked: *check whether the correspondence is exact before dismissing it, as well
 as before believing it.*
+
+---
+
+# 8. `[REVISIT 2026-07-26]` Ising again, with Formulas 1–12 in hand
+
+*The Ising pointer was re-given. §1 corrected my reference class once (nearest-neighbour → long-range
+`α=1`). Four things have changed since, and one of them corrects the scope of §1 and §3.*
+
+## 8.1 The reference class is a lattice gas at fixed density — and it is doubly dilute `[CORRECTION of scope]`
+
+Our configuration space has **fixed particle number and fixed magnetisation**: `Σ|δ_i| = 6` and
+`Σδ_i = 0`. That is a **lattice gas in the canonical (fixed-density) ensemble**, not an Ising
+ferromagnet in a field. And for **Conj:SA specifically** both intensive parameters are pinned and
+vanishing:
+
+```text
+density  =  6/n  → 0 ,        coupling  γ = w/n = 2/n  → 0 .
+```
+
+A phase transition needs at least one intensive parameter held **finite**. Both of ours go to zero.
+
+> **So there is no transition to find in C1's own parameters.** This explains the window-exponent
+> test's dissolution structurally rather than as a sampling artifact: the experiment varied `n`, and
+> for this problem `γ` is not free — it is `2/n`.
+
+§3 remains correct for the **general-`w` family** (proximity gaps with a growing window), where
+`γ_c` and the melting curve live. It does not apply to Conj:SA, where `w = 2` and the multiset size
+`3` are both fixed. That is a scope correction to my own §3, not a reversal.
+
+## 8.2 `G1` *is* the uncertainty principle `[EXACT]`
+
+The problem is: `δ` supported on `≤ 6` sites of `ℤ/n` with `δ̂` vanishing on the window `{1,2}` — a
+**support-versus-spectrum tradeoff**, exactly the Donoho–Stark/Tao setting. In characteristic zero it
+is impossible (Proposition D), and that impossibility **is** `G1`/Lam–Leung: for `n = 2^k` the minimal
+vanishing sum of `n`-th roots of unity has length `2`, so a `δ` with `δ̂(1)=0` must be built from
+antipodal pairs.
+
+> **Collisions are the characteristic-`p` failures of an uncertainty principle.** `Exc` counts them.
+
+## 8.3 New measurement: the char-0 gap **closes** `[MEASURED]`
+
+The scattering note left an explicit gap — closing `T = O(1)` wanted a separation lower bound on the
+energy. Minimising `H(δ) = |α(ζ)|² + |α(ζ²)|²` over all `A ≠ B` (translation gauge-fixed by
+`min A = 0`):
+
+| `n` | 8 | 16 | 32 | 64 | 128 |
+|---|---|---|---|---|---|
+| `min H` | 0.686 | 0.1089 | 8.86e−3 | 2.28e−4 | **3.62e−6** |
+| local exponent | — | `n^{−2.7}` | `n^{−3.6}` | `n^{−5.3}` | `n^{−6.0}` |
+
+The minimisers are **near-coincident clusters** — `A=(0,125,125)`, `B=(124,127,127)` at `n=128` —
+i.e. finite-difference cancellations that become available as `μ_n` densifies on the circle.
+
+> **Proposition D's obstruction is quantitatively fragile:** no exact char-0 solutions, but
+> near-solutions at energy `→ 0` faster than `n^{-4}`. **Any argument requiring a uniform energy gap
+> over the configuration space will fail.**
+
+`[CAUTION — two different quantities]` This is the **global** configuration-space gap. It is *not* the
+separation between `E`-values of actual collision orbits at a hot prime, which measured `1.44…16.24`
+and are well separated. This measurement does **not** settle the scattering note's §4; it rules out
+one family of arguments for it.
+
+## 8.4 Spin-1, so no free-fermion solution `[DERIV]` + `[NO-BRIDGE]`
+
+Ising's exact solvability rests on `±1` spins: Jordan–Wigner maps a spin-½ chain to free fermions.
+Ours is `δ ∈ {−1,0,1}` — **spin-1** — and spin-1 chains are not free-fermion solvable in general. The
+transfer-matrix/fermionisation route to an exact answer is closed for a structural reason, which
+agrees with `spin_statistics_no_fermionic_sector.md` §2 reaching the same conclusion by a different
+argument.
+
+`[NO-BRIDGE]` **Haldane's** integer-vs-half-integer gap dichotomy is tempting given §8.3's gap
+question, but it is a theorem about nearest-neighbour antiferromagnetic Heisenberg chains; ours is
+long-range and frustrated, so the classification does not apply — and §8.3 measures the gap
+*closing*, the opposite of Haldane-gapped.
+
+`[NO-BRIDGE]` **Kramers–Wannier duality**: the natural duality here is Fourier (position ↔ frequency),
+which is already the content of §8.2. But the two constraints are of different types — a *support
+size* and a *vanishing set* — so there is no `β ↔ β*` involution and no self-dual point to locate a
+critical value.
+
+## 8.5 Updated scorecard
+
+| item | status after this revisit |
+|---|---|
+| long-range `α=1`, marginal Thouless (§1) | stands for the general-`w` family |
+| melting curve `γ_c` (§3) | stands for general `w`; **out of scope for Conj:SA**, where `γ = 2/n` is pinned |
+| reference class | **lattice gas at fixed density, doubly dilute** — no transition in C1's parameters |
+| uncertainty principle | **exact** — `G1` is it; collisions are its char-`p` failures |
+| energy gap | **measured, and it closes** faster than `n^{-4}`; kills uniform-gap arguments |
+| free-fermion / transfer matrix | closed — spin-1, not spin-½ |
+| Haldane gap, Kramers–Wannier | `[NO-BRIDGE]` |
