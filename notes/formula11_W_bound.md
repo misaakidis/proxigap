@@ -106,8 +106,27 @@ needs is the remaining analytic step — essentially packaging Formula 11 so the
 
 ---
 
-## Translation structure (unchanged)
+## Translation structure `[THM + MEASURED]`
 
-`W⁺` is a union of translation orbits of size `m = n/2` with `#orbits ∈ {1,2}` in all window
-samples (`|W⁺| ∈ {n/2, n, …, 4.5 n}`).  Strong form W⁺′ (`O(1)` orbits) remains plausible and
-would give `|W⁺| = O(n)` unconditionally.
+**Lemma (translation).** Index `μ_m = {ω^{2i} : i ∈ ℤ/m}`.  For `t ∈ ℤ/m`,
+```text
+Σ(U+t) = ω^{2t} Σ U,    im L_{U+t} = ω^t · im L_U.
+```
+Hence `{U,V} ∈ W⁺` iff `{U+t, V+t} ∈ W⁺`.  Stabilizers are size `∈{1,2}` by the same
+3-multiset argument as Theorem O, so every translation-orbit has size `∈ {m, m/2}`.
+
+**Measurement (cyclic indexing — not value-sorted):** `|W⁺|` is a union of full orbits of size
+`m = n/2` with `#orbits ∈ {1,2}`:
+
+| n | `|W⁺|` | `#orbits` | orbit size |
+|---|---|---|---|
+| 16 | 8 | 1 | 8 |
+| 32 | 16–32 | 1–2 | 16 |
+| 64 | 32–64 | 1–2 | 32 |
+| 64 (`p=7937`) | 288 | 9 | 32 |
+
+So typically `|W⁺| ∈ {n/2, n}`; the outlier `288 = 9·32` at `p=7937` still has orbit size 32
+with 9 orbits.  **Conjecture W⁺′:** `#orbits = O(1)` (or `O(n^ε)`), giving `|W⁺| = O(n)`.
+
+*(Experiment caveat: indexing `μ_m` by sorted field values breaks the cyclic action; scripts must
+use `μ_m[i] = ω^{2i}`.)*
