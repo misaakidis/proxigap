@@ -61,8 +61,26 @@ collision pairs in the whole window**:
 | `Res(Φ_16, f) = 0` — the **`p₂` condition is a `ℤ`-identity** | **256** | **80 %** |
 | `Res(Φ_16, f) ≠ 0` — both conditions genuinely mod `p` | 64 | 20 % |
 
-> ### `[NEW STRUCTURE]` **Four collisions in five are only half-exotic.**
-> In 80 % of colliding pairs the degree-2 equation `p₂(A) = p₂(B)` holds **identically in
+> ### `[CORRECTION — the 80 % is an `n = 32` artifact]`
+> Extended to full windows at `n = 64` and `n = 128` (a cheap test: `Φ_{n/2} = T^{n/4}+1`, so
+> divisibility is a linear reduction, no determinant needed):
+>
+> | `n` | primes | collision pairs | **`p₂` integral** | share |
+> |---|---|---|---|---|
+> | 32 | 23 | 320 | 256 | **80.0 %** |
+> | 64 | 49 | 2 496 | 512 | **20.5 %** |
+> | 128 | 68 | 8 320 | 2 048 | **24.6 %** |
+>
+> **"Four in five" does not survive.** The stable statement is that the stratum is a substantial but
+> minority share — **about a quarter** — and its absolute size is a power of two (`2⁸, 2⁹, 2¹¹`) while
+> the total grows like the window sum. `[CONSISTENCY ✓]` total pairs × 72 / n³ = `0.703, 0.685, 0.285`
+> reproduces the corpus's window-sum sequence `0.668, 0.659, 0.281` at `n = 32, 64, 128`.
+>
+> `[ALSO MEASURED]` **No collision pair is fully integral** (`0` of 11 136, all three scales) — as
+> Lam–Leung requires, since a fully-`ℤ` pair would be a `D₃` torsion coset, not an excess.
+
+> ### `[NEW STRUCTURE — corrected]` **About a quarter of collisions are only half-exotic.**
+> In about a quarter of colliding pairs the degree-2 equation `p₂(A) = p₂(B)` holds **identically in
 > `ℤ[ζ_{n/2}]`** — it is not a `p`-coincidence at all. Only `e₁(A) = e₁(B)` is genuinely mod `p`.
 > **The collision set stratifies by *how much of the relation is characteristic zero*, and the
 > dominant stratum has exactly one mod-`p` condition instead of two.**
@@ -144,7 +162,9 @@ from a known open problem rather than from a new one.]`
 | `collision at p ⟺ p │ gcd(Res(Φ_n,f), Res(Φ_{n/2},f))` | **[DERIV — exact]** |
 | the two conditions are consecutive **FRI-tower levels** of the same `f` | **[DERIV]** |
 | `Σ_{p∈W} Exc(p) ≤ (1/2log n)·Σ_f log gcd(...)` | **[DERIV]** — targets the window sum, gets the max free |
-| **80 % of collision pairs at `n = 32` have `Res(Φ_{n/2}, f) = 0` — `p₂` is a `ℤ`-identity** | **[MEASURED, 320/320 pairs]** — new stratification |
+| **`≈25 %` of collision pairs have `Res(Φ_{n/2}, f) = 0` — `p₂` is a `ℤ`-identity** | **[MEASURED, 11 136 pairs, n = 32/64/128]** — the `n=32` figure of 80 % was an artifact |
+| no collision pair is **fully** integral (0 / 11 136) | **[MEASURED — as Lam–Leung requires]** |
+| total pairs × 72 / n³ = 0.703, 0.685, 0.285 reproduces the corpus window sum | **[CONSISTENCY ✓]** |
 | mechanism of that stratum: an antipodal pair **after** the fold | **[DERIV + worked example]** |
 | `gcd = 2^a·p` with odd cofactor 1 in 32/36 samples, vs a priori `6^16` | **[MEASURED]** |
 | BCZ / Ailon–Rudnick `gcd(aⁿ−1,bⁿ−1)` is the same shape | **[LEAD — shape only; BCZ ineffective, AR is polynomial]** |
