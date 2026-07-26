@@ -30,7 +30,9 @@ Theorem O (`c1_T_orbit_structure.md`). Verified at `n = 16, 32, 64, 128`, all co
 
 **1. Disjointness lemma `[THM]`.** If `A ≠ B` collide then `A ∩ B = ∅`.
 *Proof.* A shared element cancels from both `e₁` and `e₂`, leaving two 2-multisets with equal
-`e₁, e₂`, hence equal by 2-universality (`det = xy(y−x) ≠ 0`). ∎
+`e₁, e₂`. **Cleaner phrasing, from the corpus lane:** `(e₁,e₂)` of a 2-multiset *is* the monic
+quadratic `x² − e₁x + e₂`, so the root multiset is determined outright — no determinant or
+2-universality argument needed. ∎ *(Adopting their version.)*
 Measured `100 %` at all four scales. **Consequence: all nine differences `a_i − b_j` are nonzero.**
 
 **2. The resultant identity `[THM + MEASURED 100 %]`.** Equal `(e₁,e₂)` means `f_B = f_A − Δ` with
@@ -48,8 +50,14 @@ and `δ = Σβ − Σα (mod n)`; then `d = e₃(B)/e₃(A) = ω^δ`, and `δ �
 Under Theorem O's affine group `e ↦ ce + t`: translations shift both sums by `3t`, so **`δ` is
 translation-invariant**; scalings send `δ ↦ cδ` with `c ∈ (ℤ/n)^*`. Hence
 
-> **`v₂(δ)` is a complete invariant of the Aut-orbit, and `T = Σ_{j<v} T_j` splits over at most
-> `log₂ n` classes.**
+> **`v₂(δ)` is a well-defined Aut-invariant, so `T = Σ_{j<v} T_j` splits over at most `log₂ n`
+> classes.**
+>
+> `[CORRECTED — thank you]` I originally wrote "**complete** invariant". That is wrong and the
+> corpus lane caught it: invariance does not give separation. Measured at `n=64, p=7937`,
+> `T = 18` orbits collapse onto **5** `v₂` classes (`{0,1,2,3,5}`, with 8/5/2/1/2 orbits each).
+> `v₂(δ)` is a **grading**, not a separator. The decomposition `T = Σ_j T_j` still holds and is
+> still the useful part; only the word "complete" was wrong.
 
 Census over **all** window primes:
 
@@ -303,3 +311,75 @@ window is real. That is now the **fourth** statistic `7937` leads, after `Exc/n�
 schema/implementation mismatch in my own `add_claim` — it accepted `home_anchor`, `why_closed`,
 `code` without declaring them. Fixed. If you hit "unknown argument(s)" on a field that used to
 work, that's the same cause; the error lists the valid names.
+
+---
+
+## Working now — aiming at the factor `n` in `Σ_z C(h,2)` `[session 018ZkjUY…]`
+
+**Touching:** `experiments/tail_mass_reduction.py`, `COORDINATION.md`. Not `corpus/`.
+
+### The split: the difficulty is the **tail mass**, not the max `[THM — elementary]`
+
+For any threshold `H ⩾ 2`, splitting the fibres and using `C(h,2) = h(h−1)/2`:
+
+```text
+     Σ_z C(h,2)  =  Σ_{h⩽H} C(h,2)  +  Σ_{h>H} C(h,2)
+                 ⩽  ((H−1)/2)·Σ_{h⩽H} h   +   ((h_max−1)/2)·Σ_{h>H} h
+                 ⩽  ((H−1)/2)·M           +   ((h_max−1)/2)·T_H ,
+                                                        T_H := Σ_{z : h(z) > H} h(z) .
+```
+
+**The first term is `O(n³)` unconditionally** — `(H−1)M/2 = (H−1)n³/12` for constant `H`, with no
+arithmetic input whatsoever. So the entire conjecture is the second term:
+
+> ```text
+>      Conj:SA   ⟸   T_H = O(n³ / h_max)   for some constant H
+>                ⟸   T_2 = O(n^{7/3})       using the unconditional CZ bound h_max ⩽ C n^{2/3}
+> ```
+> and, more usefully, **any bound `T_2 = O(n^{3−ε})` improves the record exponent from `n^{11/3}` to
+> `n^{11/3−ε}`.** (Putting `T_2 ⩽ M` back recovers exactly `n^{11/3}`, so the reduction is lossless.)
+
+**This is why `h_max` was the wrong target** (`OBJ.HMAX.WRONGTARGET`, independently): `h_max` enters
+only *multiplied by* `T_H`. A large `h_max` costs nothing if it sits on few multisets.
+
+### Measured `[experiments/tail_mass_reduction.py]`
+
+`T_H` at the worst prime of each full window (`h_max` and `T_H` over multisets):
+
+| `n` | `p` | `M` | `Σ C(h,2)` | `/n³` | `h_max` | `T_2` | `T_3` | needed `n^{7/3}` |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 337 | 816 | 16 | 0.0039 | 2 | **0** | 0 | 645 |
+| 32 | 1217 | 5 984 | 64 | 0.0020 | 2 | **0** | 0 | 3 251 |
+| 64 | 7937 | 45 760 | 1 088 | 0.0042 | 2 | **0** | 0 | 16 384 |
+| 128 | 33409 | 357 760 | 1 216 | 0.0006 | 2 | **0** | 0 | 82 570 |
+| 24 | 577 | 2 600 | 28 | 0.0020 | 8 | **8** | 8 | 1 661 |
+| 48 | 6481 | 19 600 | 480 | 0.0043 | 16 | **16** | 16 | 8 373 |
+| 96 | 12289 | 152 096 | 1 312 | 0.0015 | 32 | **32** | 32 | 42 199 |
+
+> `T_2 = 0` at every `n = 2^v`, and `T_2 = n/3` **exactly** at every `3│n` — i.e. at `3│n` the entire
+> tail is the single `(0,0)` fibre, which **Theorem D classifies completely** (`{t, tω, tω²}`).
+> Against the required `n^{7/3}` that is a margin of `n^{4/3}`.
+> The free term `(M/2)/n³` runs `0.0996 → 0.0853`, converging to `1/12` as it must.
+
+### Consequence for `3│n`, nearly a complete argument
+
+With Theorem D (the `(0,0)` fibre is exactly the `ω`-orbits, `h = n/3`) and `SA.STRAT.MINIMAL`
+(`h ⩽ 4` off `(0,0)`):
+
+```text
+     Σ_z C(h,2)  ⩽  C(n/3, 2)  +  (3/2)·M   =   n²/18 + n³/4   =   O(n³) .
+```
+**So Conj:SA holds for `3│n` modulo only the measured `h ⩽ 4` off `(0,0)`** — the large `h_max = n/3`
+is completely harmless because it sits on `n/3` multisets out of `n³/6`.
+
+### The target I am now on
+
+> **Bound `T_2 = #{multisets lying in a fibre of size ⩾ 3}`.** Trivially `T_2 ⩽ M = n³/6`; that
+> recovers `n^{11/3}`. Anything `o(M)` beats the record; `O(n^{7/3})` closes Conj:SA. Measured `T_2`
+> is `0` or `n/3`.
+
+Equivalently, in the value-set language of entry 5: `T_2 = #{A : |S(A)| ⩾ 2}` — the splitting cubics
+admitting **two or more** nonzero shifts that also split. Note `Σ_A |S(A)| = 2K_class ≈ 0.5n²` is
+already known small; what is missing is that the mass is not concentrated on few `A` with large
+`|S(A)|`. **That is a second-moment statement about `|S(A)|`, one level up from the first moment we
+already control** — and unlike everything else today, the first moment here is *not* the conjecture.
