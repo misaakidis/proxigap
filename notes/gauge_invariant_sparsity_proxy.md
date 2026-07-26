@@ -80,7 +80,8 @@ fetch CDPR and CDW before relying on the exponents.
 
 ## 4. What this buys, and what it does not
 
-**Buys.** `P` is (i) gauge-invariant, (ii) necessary for sparsity, (iii) **decidable** in our field
+**Buys** *(as claimed before the §4b measurement; the discrimination claim did not survive)*.
+`P` is (i) gauge-invariant, (ii) necessary for sparsity, (iii) **decidable** in our field
 by CDPR rounding — so `T` becomes computable *without enumerating `S`*. Every method that worked
 this session was explicit gauge-fixing (canonical representatives, direct orbit counts); this is
 the first handle that does not require it.
@@ -93,6 +94,33 @@ and that is unmeasured.
 **Also unmeasured:** `P` for ideals *without* a sparse generator, at the same norm. The contrast in
 §2 is within one orbit; the count in §1 needs the contrast *across* orbits. That is the next
 measurement, and it is the one that decides whether the bound is tight or vacuous.
+
+---
+
+## 4b. `[RESULT 2026-07-26 — the across-orbit contrast says VACUOUS at n=16]`
+
+Ran exactly the measurement §4 said would decide it (`experiments/c1_sgp_contrast.py`): for every
+window prime at `n=16`, build `𝔮 = ker(𝒪 → F_q, ζ ↦ ω)` as a lattice, LLL-reduce, take a generator
+of norm `2^a·q`, and minimise the log-spread over cyclotomic-unit multiples (`h = 1` at `n=16`, so
+these are all the units).
+
+| | `P` values |
+|---|---|
+| **HOT** (`257`, `337`) | `0.949`, `0.637` |
+| **NON-HOT** (13 primes) | min `0.318`, median `0.641`, max `1.008` |
+
+> **`P` does not separate them.** The hot values sit in the middle of the non-hot distribution, and
+> **6 of 13 non-hot ideals are *more* balanced than the best hot one.** At `n=16` the proxy is
+> vacuous.
+
+**Why, and what it does not rule out.** At `n=16` the degree is `φ(16)=8` and the unit lattice has
+rank `3`; its covering radius is tiny, so *every* ideal of that norm has a well-balanced generator
+(all `P < 1.01`) and "`P ≤ c`" selects nothing. CDW's covering radius grows with degree, so the
+proxy could still discriminate at larger `n` — but **there is now no evidence that it does**, and
+at larger `n` computing `P` needs genuine SGP solving rather than an 8-dimensional LLL.
+
+`n=32` (degree 16, unit rank 7) is running. If it also fails to separate, the proxy should be
+abandoned rather than scaled.
 
 ---
 
