@@ -117,7 +117,97 @@ prime, clustering `30.8` — is the only **mixed** one at `n = 64` (`256 / 832`,
 
 ---
 
-## 3. Status
+## 3. Is the defect-2 fraction predictable from `p`? — **No** `[MEASURED, 155 primes]`
+
+`experiments/defect2_predictors.py`. The question is answerable much more cheaply than the full
+census, because defect-2 collisions have closed-form invariants.
+
+### 3a. Exact structure — `n/2` candidates per prime, `O(n²)` to decide
+
+`A = {x,−x,z}` gives `e₁(A) = z` and `e₂(A) = −x² + xz − xz = **−x²**` — `e₁` depends only on `z`,
+`e₂` only on `x²`, **completely decoupled**. Scaling by `λ ∈ μ_n` sends `(e₁,e₂) ↦ (λe₁, λ²e₂)`, so
+normalise `z = 1` and set `w = (x/z)² ∈ μ_{n/2}`:
+
+> ```text
+> defect-2 orbits  ⟷  { w ∈ μ_{n/2} : the fibre over (e₁,e₂) = (1, −w) contains a
+>                        triple other than {√w, −√w, 1} } .
+> ```
+> Equivalently: the cubic pencil `g_w(Y) = Y³ − Y² − wY` has a **second** totally-`μ_n`-split fibre
+> beyond the guaranteed antipodal one `g_w^{-1}(−w) = {1, √w, −√w}`.
+
+That is `n/2` candidates per prime at `O(n²)` cost — so **full windows to `n = 128`, 155 primes**,
+against the 28 of §1.
+
+### 3b. The census: 12 orbits in 155 primes, and **flat in `n`**
+
+| `n` | 16 | 32 | 64 | 128 | all |
+|---|---|---|---|---|---|
+| window primes | 15 | 23 | 49 | 68 | 155 |
+| primes with ≥1 defect-2 orbit | 0 | 2 | 3 | 4 | **9** |
+| defect-2 **orbits** per prime | 0.000 | 0.087 | 0.122 | 0.059 | 0.077 |
+
+**No growth.** `O(1)` orbits per prime, i.e. `O(n)` collisions — so the defect-2 stratum is ~15 % of
+the gas by collision count at `n = 64` and is *not* where `Exc` lives.
+
+### 3c. `[RETRACTION of my own would-be finding]` The "lower half of the window" signal is an artifact
+
+9 of 9 hit primes lie in the lower half `[n², 2.5n²)`. Against a **uniform** null that is
+`P = 0.00024` and looks decisive. **The uniform null is wrong.** `Exc ∼ baseline/p²`
+(`PROOF_PATH_conj_SA.md` §0, the documented window bias), so the `1/p²`-weighted null predicts a
+lower-half share of **0.807**, giving
+
+```text
+P(all 12 orbits in the lower half)  =  0.807^12  =  0.076 .
+```
+**Not significant.** This is precisely the trap `PROOF_PATH` §0 records ("the raw max over a window
+is biased toward the smallest prime in it"), and it caught me. Any window-position statistic here
+must be tested against the `1/p²` null, never a uniform one.
+
+### 3d. Predictor tests — all null
+
+Base rate over all 155 window primes vs rate among the 9 hit primes:
+
+| predictor | base | among hits | `P(≥obs)` |
+|---|---|---|---|
+| `p ≡ 1 (3)` | 0.46 | 0.44 (4/9) | 0.66 |
+| `p ≡ 1 (2n)` | 0.48 | 0.67 (6/9) | 0.22 |
+| `(3\|p) = +1` | 0.46 | 0.44 | 0.66 |
+| `(5\|p) = +1` | 0.49 | 0.11 | 1.00 |
+| `(7\|p) = +1` | 0.50 | 0.44 | 0.74 |
+| **2 is a cube mod `p`** | 0.14 | **0.44 (4/9)** | **0.028** |
+| 3 is a cube mod `p` | 0.14 | 0.00 | 1.00 |
+
+The only survivor is "2 is a cubic residue" — and restricted to `p ≡ 1 (3)` it is **4/4** against a
+base of `0.31`, `P = 0.0092`. **This is not a signal:** it rests on 4 points, and 8 predictors were
+tested, so the family-wise rate is `≈ 1 − (1−0.0092)^8 ≈ 0.07`. Recorded as a *candidate to re-test
+at `n = 256, 512`*, not as structure. `[FENCE]` this corpus has retracted four patterns of exactly
+this shape.
+
+The `w`-exponent `j` is also structureless: `gcd(j, n/2) ∈ {1,1,1,1,4,1,1,2,16,8}` and `j mod 2` is
+mixed.
+
+### 3e. Enrichment over the naive model, and why it is not evidence
+
+Poisson baseline `= M₁·(n/2)/p` summed over the window (`M₁` = non-antipodal multisets with
+`e₁ = 1`): predicted **2.63**, observed **12** — a `4.56×` enrichment, consistent across `n`
+(`4.29 / 7.48 / 3.34`). **The naive model is known-wrong**, so this is not a finding: the source
+(`p₂` = a sum of three elements of `μ_{n/2}`) and the target (`p₂ ∈ 1 + 2μ_{n/2}`) are built from the
+*same* subgroup, so a constant-order correlation is expected. What matters is that the ratio is
+**flat in `n`**, not that it exceeds 1.
+
+### 3f. Verdict — and a retraction of §2d's optimism
+
+> **The defect-2 stratum is counting-generic.** `O(1)` orbits per prime, no arithmetic predictor
+> among eight tested, no structure in the `w`-exponent, flat enrichment. It joins the pile.
+
+§2d suggested that bounding defect-2 separately "peels a named piece off `Exc`". **Retracted**: the
+piece is `O(n)` collisions per prime against a mean `Exc ≍ n²`, so even a perfect bound on it changes
+nothing. The `p = 7937` observation that motivated it (the only mixed prime at `n = 64`) survives
+only as a restatement of that prime's already-known exceptionality, not as a new handle.
+
+---
+
+## 4. Status
 
 | item | tag |
 |---|---|
@@ -128,4 +218,9 @@ prime, clustering `30.8` — is the only **mixed** one at `n = 64` (`256 / 832`,
 | (G2) at most one antipodal pair — `antiA + antiB = #d2` in every row | **[MEASURED]** |
 | **T1 is a mod-`p` Lam–Leung; at `w=2` it reaches only `n ≤ 8`** | **[DERIV]** — reframes the open problem as a threshold, not a classification |
 | gas stratifies into defect-2 / defect-3, split is prime-dependent | **[MEASURED]** — `p=4673, 7873` all-d2; `p=7937` uniquely mixed |
-| defect-2 stratum bounded separately | **[OPEN]** — the one constructive lead here |
+| defect-2 orbits: 12 in 155 window primes, rate `0.000/0.087/0.122/0.059` — **flat in `n`** | **[MEASURED, full windows `n ≤ 128`]** |
+| defect-2 ⟺ the cubic pencil `Y³−Y²−wY` has a second totally-`μ_n`-split fibre | **[THM]** — `n/2` candidates, `O(n²)` to decide |
+| **"lower half of window" signal** | **[RETRACTED]** — artifact of a uniform null; `1/p²` null gives `P = 0.076` |
+| eight arithmetic predictors tested | **[all NULL]**; best is "2 a cubic residue", `P = 0.0092` on 4 points, family-wise `≈ 0.07` |
+| **defect-2 stratum is counting-generic** | **[MEASURED]** — joins the pile |
+| §2d's "peel a named piece off `Exc`" | **[RETRACTED]** — the piece is `O(n)` against a mean `≍ n²` |
