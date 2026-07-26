@@ -39,6 +39,10 @@ mindmap
         ■ IT.INJECTIVITY
       the frontier
         □ CAP.WINDOW
+        ■ JOHNSON.B4
+        □ JOHNSON.MILESTONE
+        ■ JOHNSON.THREE.CONSTRAINTS
+        ▧ JOHNSON.V.REGIME
       the object
         ■ OBJ.CODE
       the strata
@@ -118,7 +122,7 @@ mindmap
 |---|---|---|---|
 | G1-G4 | `NEG.G3.RESIDUAL` | `notes/no_fibre_structure.md` | — |
 | the fence | `FENCE.ENTROPY`, `IT.INJECTIVITY`, `FENCE.PRECISION` | `notes/INFORMATION_THEORY_LENS.md`, `notes/injectivity_inequality.md` | — |
-| the frontier | `CAP.WINDOW` | `notes/WHERE_THE_GAPS_ARE.md` | — |
+| the frontier | `CAP.WINDOW`, `JOHNSON.MILESTONE`, `JOHNSON.B4`, `JOHNSON.THREE.CONSTRAINTS`, `JOHNSON.V.REGIME` | `notes/CRACKING_JOHNSON.md`, `notes/WHERE_THE_GAPS_ARE.md` | — |
 | the object | `OBJ.CODE` | `notes/NARRATIVE_part_I_information_crystals.md` | — |
 | the strata | `STRATA.THREE`, `CAP.FALSE` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/WHERE_THE_GAPS_ARE.md` | — |
 

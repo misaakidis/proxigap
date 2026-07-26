@@ -1721,6 +1721,84 @@
           "kind": "identity"
         }
       ]
+    },
+    "JOHNSON.MILESTONE": {
+      "id": "JOHNSON.MILESTONE",
+      "statement": "THE CHEAPEST REAL TARGET: prove Lambda_max <= poly(n) unconditionally at ONE gamma below sqrt(rho)-rho (e.g. gamma=0.20 at rho=1/2). Monotonicity then gives every larger gamma. It would be the FIRST unconditional past-Johnson result for any specific RS evaluation set - folded/PV are a different code and generic-RS results have the wrong quantifier, with mu_n provably in the excluded bad locus",
+      "status": "OPEN",
+      "object": "Lambda_max",
+      "form": "the Johnson milestone",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/CRACKING_JOHNSON.md",
+      "home_anchor": "first unconditional improvement",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "Correction 19 (milestone_calibrated.md) stress-tested and downgraded it from 'modest' to major",
+      "payoff": "Its real value is as a FILTER: test any candidate mechanism at gamma just below sqrt(rho)-rho first, where B=4, Lambda_0 = O(1) and monotonicity is maximally favourable. Failure there means it cannot reach gamma ~ 0.032 where B=16.",
+      "edges": [
+        {
+          "to": "CAP.WINDOW",
+          "kind": "needs"
+        }
+      ]
+    },
+    "JOHNSON.B4": {
+      "id": "JOHNSON.B4",
+      "statement": "The milestone strip gamma in (0.125, 0.207) is entirely B = 4, with Lambda_0 = C(B, m/d_0) = O(1) - so the condensate is trivial there and the whole question is whether the GAS is poly(n). B = 2 lies entirely ABOVE Johnson, in proved territory, so the two-set intersection is not a stepping stone",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "block structure across the window",
+      "form_kind": "COMPONENT",
+      "home": "notes/CRACKING_JOHNSON.md",
+      "home_anchor": "B = 4",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "B = n/d_0 is a step function of gamma: B=2 above 1/4, B=4 on (0.125,0.207), B=16 at the residue",
+      "payoff": "The smallest non-trivial case anywhere in the open region: a four-fold sumset question, and in block coordinates a family of CUBICS (splitting_advice_circular.md got P_i(X) of degree < B, VERIFIED 3/3, logged as 'recorded and not pursued').",
+      "edges": [
+        {
+          "to": "JOHNSON.MILESTONE",
+          "kind": "needs"
+        }
+      ]
+    },
+    "JOHNSON.THREE.CONSTRAINTS": {
+      "id": "JOHNSON.THREE.CONSTRAINTS",
+      "statement": "Any method that cracks Johnson must be (i) ARITHMETIC not metric, since GV = Johnson caps every distance-only argument exactly at sqrt(rho)-rho; (ii) NOT a bounded moment, by the moment-to-max barrier; (iii) NOT the Delsarte LP as used, which is circular since eps = poly(n) was proved equivalent to the residue",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "the gate",
+      "form_kind": "COMPONENT",
+      "home": "notes/CRACKING_JOHNSON.md",
+      "home_anchor": "three hard constraints",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "payoff": "A narrow gate, and it explains why the threshold has stood. It also disqualifies the entire Exc / R_3 line twice over - by the dichotomy (wrong regime) and by (ii).",
+      "edges": [
+        {
+          "to": "JOHNSON.MILESTONE",
+          "kind": "bounds"
+        }
+      ]
+    },
+    "JOHNSON.V.REGIME": {
+      "id": "JOHNSON.V.REGIME",
+      "statement": "The ENTIRE open window is w = Theta(n), i.e. (V)'s growing-w regime - since gamma = Theta(1) gives w = gamma*n. The campaign identified this originally (STATE.md: 'Prize (w = Theta(s)) = one statement = (V)') with a concrete next action - pin the k=3 twist-isotypic H^bullet_c weights to p^{5/2} - which was never run before the frontier moved to Target-E and then Conj:SA at gamma = 2/n",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "strategic reading",
+      "form_kind": "LENS",
+      "home": "notes/CRACKING_JOHNSON.md",
+      "home_anchor": "migrated from the right end",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "note": "The machinery built at the low-gamma end (R_3, Exc, h_max, fold-descent) is excluded from the window by the degree-capacity dichotomy AND by the moment barrier. The near-Johnson end has had almost no work since the monodromy thread was set down.",
+      "edges": [
+        {
+          "to": "CAP.DICHOTOMY",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }

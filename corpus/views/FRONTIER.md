@@ -17,6 +17,7 @@ Only `OPEN` obligations and `EMP` flags (measured results currently load-bearing
 | `TARGET.N8` | THE CORRECTLY-TYPED NEXT TARGET: max_z N_8(z) <= poly(n) - block-free 8-subsets of mu_{2^v} with prescribed (e_1, p_2). Same field, same domain, SAME syndrome map as Conj:SA, but max_z not sum_z(.)^2 and \|S\| = 4j not 3 | `GAP.MUNIFORM` | `notes/STATUS_convolution_residual_inequality.md` |
 | `SA.TARGET.REDUCED` | Conj:SA-reduced: there is an absolute C, independent of n and of the ODD PART of n, with Exc0(p) <= C*n^3 for all n and all p = 1 mod n in [n^2, 4n^2], where Exc0 := Exc - Exc(0,0) = sum over z != (0,0) | `C1.RESIDUE` | `notes/conj_SA_reduced_form.md` |
 | `CAP.WINDOW` | The open window is gamma in (0.032, 0.207) at deployed parameters - between max(H/log_2 p, H/(2 log_2 n)) and Johnson sqrt(rho)-rho. Width factor 6-8x, and the true unconditional frontier is STILL JOHNSON: the 'one octave past Johnson via Delsarte LP' row is VACUOUS because eps = poly(n) was proved equivalent to the residue itself | — | `notes/WHERE_THE_GAPS_ARE.md` |
+| `JOHNSON.MILESTONE` | THE CHEAPEST REAL TARGET: prove Lambda_max <= poly(n) unconditionally at ONE gamma below sqrt(rho)-rho (e.g. gamma=0.20 at rho=1/2). Monotonicity then gives every larger gamma. It would be the FIRST unconditional past-Johnson result for any specific RS evaluation set - folded/PV are a different code and generic-RS results have the wrong quantifier, with mu_n provably in the excluded bad locus | — | `notes/CRACKING_JOHNSON.md` |
 
 ## EMP flags — measured, but load-bearing
 

@@ -67,7 +67,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 > The security-relevant quantity. Reads as equivocation of the syndrome channel in the IT lens.
 
-> **6 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+> **7 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
@@ -91,6 +91,10 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **the capacity boundary** | COMPONENT | Capacity is DISPROVED, not open: Lambda_max <= poly(n) is FALSE for gamma = o(1/log n), i.e. within Theta(1/log n) of capacity. The corpus re-derives it from its OWN classification, since the condensate Lambda_0 = 2^{(H(rho)/2)(1/gamma)} blows up exponentially as gamma -> 0 | — | ■ THM | `notes/WHERE_THE_GAPS_ARE.md` | — |
 | **the open window** | LENS | The open window is gamma in (0.032, 0.207) at deployed parameters - between max(H/log_2 p, H/(2 log_2 n)) and Johnson sqrt(rho)-rho. Width factor 6-8x, and the true unconditional frontier is STILL JOHNSON: the 'one octave past Johnson via Delsarte LP' row is VACUOUS because eps = poly(n) was proved equivalent to the residue itself | = `C1.RESIDUE` | □ OPEN | `notes/WHERE_THE_GAPS_ARE.md` | — |
 | **regime mismatch** | COMPONENT | Degree-capacity dichotomy: the domain where subgroup-exponential-sum technology says anything (w = O(1), delta = capacity - O(1/n)) and the domain where the list statement is open and true (gamma in (0.032, 0.207)) are DISJOINT, and the former lies strictly inside the refuted strip. So Conj:SA is not a weak version of the target - it is on the wrong side of a boundary where the target is FALSE | = `GAP.SA.TO.C1` | ■ THM | `notes/WHERE_THE_GAPS_ARE.md` | — |
+| **the Johnson milestone** | SPECIALISATION | THE CHEAPEST REAL TARGET: prove Lambda_max <= poly(n) unconditionally at ONE gamma below sqrt(rho)-rho (e.g. gamma=0.20 at rho=1/2). Monotonicity then gives every larger gamma. It would be the FIRST unconditional past-Johnson result for any specific RS evaluation set - folded/PV are a different code and generic-RS results have the wrong quantifier, with mu_n provably in the excluded bad locus | — | □ OPEN | `notes/CRACKING_JOHNSON.md` | — |
+| **block structure across the window** | COMPONENT | The milestone strip gamma in (0.125, 0.207) is entirely B = 4, with Lambda_0 = C(B, m/d_0) = O(1) - so the condensate is trivial there and the whole question is whether the GAS is poly(n). B = 2 lies entirely ABOVE Johnson, in proved territory, so the two-set intersection is not a stepping stone | — | ■ THM | `notes/CRACKING_JOHNSON.md` | — |
+| **the gate** | COMPONENT | Any method that cracks Johnson must be (i) ARITHMETIC not metric, since GV = Johnson caps every distance-only argument exactly at sqrt(rho)-rho; (ii) NOT a bounded moment, by the moment-to-max barrier; (iii) NOT the Delsarte LP as used, which is circular since eps = poly(n) was proved equivalent to the residue | — | ■ THM | `notes/CRACKING_JOHNSON.md` | — |
+| **strategic reading** | LENS | The ENTIRE open window is w = Theta(n), i.e. (V)'s growing-w regime - since gamma = Theta(1) gives w = gamma*n. The campaign identified this originally (STATE.md: 'Prize (w = Theta(s)) = one statement = (V)') with a concrete next action - pin the k=3 twist-isotypic H^bullet_c weights to p^{5/2} - which was never run before the frontier moved to Target-E and then Conj:SA at gamma = 2/n | — | ▧ DERIV | `notes/CRACKING_JOHNSON.md` | — |
 
 ## `R_3` — third signed energy on mu_n
 
