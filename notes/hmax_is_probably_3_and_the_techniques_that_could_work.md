@@ -173,5 +173,5 @@ classification; **(C3)** uses `n = 2^v` specifically.
 | `h_max = O(1)` is the char-`p` shadow of **Beukers–Smyth** (`⩽ 22d²` torsion points), a theorem | **[VERIFIED src]** |
 | **the missing engine is the Galois orbit**, trivial here since `μ_n ⊂ F_p` | **[DERIV — sharpens the Northcott diagnosis]** |
 | **inversion `A ↦ A^{-1}` sends a `k`-collision to `k` syndromes collinear through the origin** | **[DERIV + MEASURED]** — new; transverse to the dilation foliation |
-| Delsarte/Cohn–Elkies with a 2-adic majorant scores on all three constraints, untried | **[RECOMMENDATION]** |
+| ~~Delsarte/Cohn–Elkies with a 2-adic majorant~~ | **[TRIED AND WITHDRAWN — same day]** see `orbits_glossary_and_LP_majorant_attempt.md`: a majorant reweights frequencies but supplies no new information; the moment-only LP gives `≫n³`, and the true `max\|S\|² ≈ 2n ln p` (a Gaussian maximum over `p²` frequencies) lands Hölder exactly on `8n³ ln n`. **Replaced by:** `R₃ = E₃(Γ)`, the additive energy of the `μ_n`-points of the parabola — an incidence-geometry address, unswept. |
 | tropical / `p`-adic valuation methods for sparse polynomials, unswept | **[ACTION]** |
