@@ -1,0 +1,905 @@
+{
+  "_comment": "Claim ledger for the Proxigap corpus, scope = paper sections 00-13 (through self-averaging). Views are GENERATED from this file by corpus/build.py; never edit corpus/views/ by hand. Mutate this file through corpus/mcp_server.py so the invariants in SCHEMA.md section 8 are enforced at write time.",
+  "scope": "sections 00-13 (the part until SA); post-SA content recorded opportunistically, not swept",
+  "objects": {
+    "C": {
+      "gloss": "the Reed-Solomon evaluation code on the smooth multiplicative domain",
+      "note": "The object every theorem is actually about. `information crystal` is the class it instantiates and, by Amendment 8, never appears in a theorem hypothesis."
+    },
+    "Lambda_max": {
+      "gloss": "worst-case list size past the Johnson radius",
+      "note": "The security-relevant quantity. Reads as equivocation of the syndrome channel in the IT lens."
+    },
+    "Exc": {
+      "gloss": "the off-diagonal excess of the third signed energy",
+      "note": "Theta(n^3), not o(n^3) - the conjecture is about a CONSTANT. Every `<<` target in the earlier campaign was the wrong shape of claim."
+    },
+    "R_3": {
+      "gloss": "third signed energy on mu_n",
+      "note": "R_3 = D_3 + Exc is a diagonal/off-diagonal split, not a definition: the diagonal of the folded additive-energy variety is exactly D_3."
+    },
+    "v_2": {
+      "gloss": "2-adic coordinate of a window-ready norm",
+      "note": "Closed. Five LENSES on one theorem - not five results."
+    },
+    "T": {
+      "gloss": "number of Aut-orbits of (Sigma,Sigma^2)-collisions at a hot prime",
+      "note": "The order parameter. Conj:SA reduces to sup T/n < infinity."
+    },
+    "h_max": {
+      "gloss": "maximum fibre size of the syndrome map / collision multiplicity",
+      "note": "The most volatile quantity in the corpus - its target has moved four times. Do not build on it yet."
+    },
+    "f": {
+      "gloss": "residue degree ord_n(p) - the type stratum's spine",
+      "note": "The one invariant that provably crosses from congruence data into the melting boundary, via T3."
+    }
+  },
+  "collisions": {
+    "condensate": [
+      "the mu_d-coset structure in Lambda_max = Lambda_0 + gas, a decomposition at fixed n",
+      "tail-domination regime in n, from the heavy-tailed-sum analogy (PROOF_PATH_conj_SA.md section 4e)"
+    ],
+    "fold depth": [
+      "depth f = ord_n(p) as Frobenius depth",
+      "number of FRI decimation rounds"
+    ],
+    "capacity": [
+      "Shannon capacity term nH(mu) - gamma*n*log2(p)",
+      "list-decoding capacity radius - REFUTED usage, say delta_LDC instead"
+    ]
+  },
+  "claims": {
+    "OBJ.CODE": {
+      "id": "OBJ.CODE",
+      "statement": "C = {(f(x))_{x in mu_n} : deg f < rho*n} over F_p, n | p-1, n = 2^k",
+      "status": "THM",
+      "object": "C",
+      "form": "definition",
+      "form_kind": "LENS",
+      "home": "notes/NARRATIVE_part_I_information_crystals.md",
+      "track": "foundation",
+      "cluster": "the object",
+      "spine": true,
+      "rank": 1,
+      "scale": "-",
+      "edges": []
+    },
+    "FENCE.ENTROPY": {
+      "id": "FENCE.ENTROPY",
+      "statement": "Min-entropy chain rules yield only the trivial bound Lambda_max >= A; no inequality in (H(M), |supp Z|, H(Z)) alone excludes concentration",
+      "status": "REFUTED",
+      "object": "Lambda_max",
+      "form": "impossibility",
+      "form_kind": "LENS",
+      "home": "notes/INFORMATION_THEORY_LENS.md",
+      "track": "foundation",
+      "cluster": "the fence",
+      "spine": false,
+      "rank": 2,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "OBJ.CODE",
+          "kind": "definition"
+        }
+      ],
+      "payoff": "Forces the arithmetic route. This is the paper's organising theorem: entropy sees only the scale stratum.",
+      "why_closed": "False as written under both readings of H(Z). Min-entropy: Lambda_max = C(n,m)*2^{-H_inf(Z)} exactly, so the tuple IS the answer. Shannon: Pinsker gives Lambda_max <= A + C(n,m)*sqrt(ln2*D/2) with D = KL(P_Z||Unif), a genuine upper bound from exactly those three quantities. The tightness witness offered (everything to one syndrome) has H(Z)=0, |supp Z|=1 and does not share E_w's profile. Directly contradicted by the corpus's own IT.INJECTIVITY.",
+      "technique": "min-entropy chain rule fence / 'entropy cannot bound Lambda_max'",
+      "volatility": 1
+    },
+    "STRATA.THREE": {
+      "id": "STRATA.THREE",
+      "statement": "Host-prime dependence factors into type (p mod 2^k), scale (log p), and residue (Z[zeta_n] only)",
+      "status": "DERIV",
+      "object": "C",
+      "form": "decomposition",
+      "form_kind": "COMPONENT",
+      "home": "notes/NARRATIVE_part_I_information_crystals.md",
+      "track": "foundation",
+      "cluster": "the strata",
+      "spine": true,
+      "rank": 3,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "FENCE.PRECISION",
+          "kind": "needs"
+        }
+      ],
+      "volatility": 1,
+      "note": "The two-way type/scale split was retired in rev 3 - it implied soundness is a function of p mod 2^k, which is false."
+    },
+    "TYPE.F": {
+      "id": "TYPE.F",
+      "statement": "f = ord_n(p); the whole-tower trajectory is ord_{2^k}(p) = 1 for k <= a, else 2^max(1, k-t+1), with a = v2(p-1), t = v2(p^2-1)",
+      "status": "THM",
+      "object": "f",
+      "form": "epsilon-t fingerprint",
+      "form_kind": "LENS",
+      "home": "notes/NARRATIVE_information_crystal_periodicities.md",
+      "track": "type stratum",
+      "cluster": "splitting chart",
+      "spine": true,
+      "rank": 4,
+      "scale": "0 mismatches, all odd p < 10^5, k = 3..20",
+      "edges": [
+        {
+          "to": "STRATA.THREE",
+          "kind": "definition"
+        }
+      ],
+      "note": "Non-injective - 168 primes < 10^5 share (1,3). A fingerprint, not an atomic number."
+    },
+    "T1.RIGIDITY": {
+      "id": "T1.RIGIDITY",
+      "statement": "Each decimation step contributes a full log p of norm rigidity; Lambda_max = Lambda_0 inside the box",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "norm rigidity",
+      "form_kind": "COMPONENT",
+      "home": "notes/FLAGSHIP_PROOF_LEDGER.md",
+      "track": "melting",
+      "cluster": "T1-T5",
+      "spine": true,
+      "rank": 5,
+      "scale": "-",
+      "emp_flag": true,
+      "edges": [
+        {
+          "to": "STRATA.THREE",
+          "kind": "needs"
+        }
+      ],
+      "note": "Per-decimation Lean statement is proof_wanted, not proved."
+    },
+    "T3.DELINEATION": {
+      "id": "T3.DELINEATION",
+      "statement": "The corpus's missing log n factor equals f = ord_n(p), and the melting boundary scales as 1/(f*gamma)",
+      "status": "THM",
+      "object": "f",
+      "form": "boundary scaling",
+      "form_kind": "COMPONENT",
+      "home": "notes/NARRATIVE_part_I_information_crystals.md",
+      "track": "melting",
+      "cluster": "T1-T5",
+      "spine": true,
+      "rank": 6,
+      "scale": "exact over F_81 (n=16, p=3, f=4); 271,960 evaluations, 0 violations",
+      "edges": [
+        {
+          "to": "TYPE.F",
+          "kind": "identity"
+        }
+      ],
+      "payoff": "The one deployed place the f lever pays: M31-circle gets a 62-bit effective budget on a 31-bit base. List-size only."
+    },
+    "T4.CLUSTER": {
+      "id": "T4.CLUSTER",
+      "statement": "Unconditional proximity/MCA past Johnson in the low-degree sector; the high-degree fold line is gated on C1",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "degree-stratified cluster",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/STATUS_high_degree_line_sector.md",
+      "track": "melting",
+      "cluster": "T1-T5",
+      "spine": true,
+      "rank": 7,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "T1.RIGIDITY",
+          "kind": "needs"
+        }
+      ],
+      "note": "The cluster lemma is FALSE on raw lines - the scalar / near-codeword carve-outs are load-bearing, not cosmetic."
+    },
+    "DEPLOY.INVERSION": {
+      "id": "DEPLOY.INVERSION",
+      "statement": "At the deployed prize box (p ~ 2^199.9, above both the ~146-bit injectivity threshold and the ~172-175-bit list-size constraint) fixed-word Lambda_max = Lambda_0 is a theorem, not gated on C1",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "deployment inversion",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/FLAGSHIP_PROOF_LEDGER.md",
+      "track": "melting",
+      "cluster": "deployment",
+      "spine": true,
+      "rank": 8,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "T1.RIGIDITY",
+          "kind": "needs"
+        }
+      ],
+      "payoff": "104 -> 74 queries at 100 bits in ethSTARK units (~30%); recovery fraction of the factor 2 is 15-27%, NOT the pre-correction 25-30%.",
+      "note": "This is the claim that makes C1's scope small. Raising the field turns every part of the problem into a theorem except one object."
+    },
+    "C1.RESIDUE": {
+      "id": "C1.RESIDUE",
+      "statement": "C1 / arithmetic self-averaging: quenched Lambda_max tracks annealed over a Dirichlet class, with no glass phase beyond a sparse exceptional set",
+      "status": "OPEN",
+      "object": "Lambda_max",
+      "form": "self-averaging",
+      "form_kind": "LENS",
+      "home": "notes/NARRATIVE_part_I_information_crystals.md",
+      "track": "conjecture",
+      "cluster": "C1",
+      "spine": true,
+      "rank": 9,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "T4.CLUSTER",
+          "kind": "implies"
+        }
+      ],
+      "note": "C1 is the NAME of the residue stratum, not a stray hypothesis. Its residual scope is exactly the T4 high-degree fold line."
+    },
+    "SA.TARGET": {
+      "id": "SA.TARGET",
+      "statement": "Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2]",
+      "status": "OPEN",
+      "object": "Exc",
+      "form": "the conjecture",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "conjecture",
+      "cluster": "C1",
+      "spine": true,
+      "rank": 10,
+      "scale": "full windows n = 16..256; max Exc/n^3 = 0.281 at n=64, p=7937",
+      "edges": [
+        {
+          "to": "C1.RESIDUE",
+          "kind": "implies"
+        }
+      ],
+      "code": [
+        "experiments/c1_exc_full_window.py"
+      ]
+    },
+    "SA.RED.EXC": {
+      "id": "SA.RED.EXC",
+      "statement": "Exc(p) = n * K_orb(p)",
+      "status": "THM",
+      "object": "Exc",
+      "form": "orbit factorisation",
+      "form_kind": "COMPONENT",
+      "home": "notes/c1_chebotarev_exc.md",
+      "track": "conjecture",
+      "cluster": "reduction chain",
+      "spine": true,
+      "rank": 11,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "SA.TARGET",
+          "kind": "bounds"
+        }
+      ]
+    },
+    "SA.RED.KCLASS": {
+      "id": "SA.RED.KCLASS",
+      "statement": "K_class(p) is the number of colliding pairs, and T is the number of Aut-orbits among them",
+      "status": "THM",
+      "object": "T",
+      "form": "normalisation",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "conjecture",
+      "cluster": "reduction chain",
+      "spine": true,
+      "rank": 12,
+      "scale": "reproduces published K_class at n=16/337, 32/1217, 64/7937 exactly",
+      "code": [
+        "experiments/c1_T_orbit_count.py"
+      ],
+      "edges": [
+        {
+          "to": "SA.RED.EXC",
+          "kind": "identity"
+        }
+      ],
+      "volatility": 2,
+      "note": "Two earlier readings (K_class ~ |Aut-orbit|, hence T ~ 1 or T ~ 72) were both wrong; the direct count settles it."
+    },
+    "SA.THM.O": {
+      "id": "SA.THM.O",
+      "statement": "Theorem O — Aut-orbit sizes lie in {n/2, n, 2n}; translations always preserve collisions and the translation-stabiliser has size 1 or 2",
+      "status": "THM",
+      "object": "T",
+      "form": "orbit structure",
+      "form_kind": "COMPONENT",
+      "home": "notes/c1_T_orbit_structure.md",
+      "track": "conjecture",
+      "cluster": "reduction chain",
+      "spine": true,
+      "rank": 13,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "SA.RED.KCLASS",
+          "kind": "needs"
+        }
+      ]
+    },
+    "SA.RED.ORBIT": {
+      "id": "SA.RED.ORBIT",
+      "statement": "Exc(p) <= (9/2)*T(p)*n^2, hence Conj:SA <=> sup T/n < infinity",
+      "status": "THM",
+      "object": "Exc",
+      "form": "orbit-count reduction",
+      "form_kind": "COMPONENT",
+      "home": "notes/c1_T_orbit_structure.md",
+      "track": "conjecture",
+      "cluster": "reduction chain",
+      "spine": true,
+      "rank": 14,
+      "scale": "-",
+      "supersedes": [
+        "SA.RED.T1OBLIG"
+      ],
+      "code": [
+        "experiments/c1_T_orbit_count.py"
+      ],
+      "edges": [
+        {
+          "to": "SA.THM.O",
+          "kind": "needs"
+        },
+        {
+          "to": "SA.TARGET",
+          "kind": "implies",
+          "under": "sup T/n < infinity"
+        }
+      ],
+      "note": "A restatement, not yet a bound: it is only as good as an INDEPENDENT bound on T."
+    },
+    "SA.RED.T1OBLIG": {
+      "id": "SA.RED.T1OBLIG",
+      "statement": "(superseded) The obligation is T = O(1) Aut-orbits per hot prime",
+      "status": "DERIV",
+      "object": "T",
+      "form": "obligation, v1",
+      "form_kind": "COMPONENT",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "conjecture",
+      "cluster": "reduction chain",
+      "spine": false,
+      "rank": 90,
+      "scale": "-",
+      "volatility": 2,
+      "edges": [],
+      "note": "Superseded: T = O(n) suffices, and measured values sit far below it (T <= 18 against n = 64)."
+    },
+    "SA.OPEN.T": {
+      "id": "SA.OPEN.T",
+      "statement": "Bound the number of Aut-orbits of (Sigma,Sigma^2)-collisions at a hot prime, independently of Exc",
+      "status": "OPEN",
+      "object": "T",
+      "form": "the obligation",
+      "form_kind": "LENS",
+      "home": "notes/c1_T_orbit_structure.md",
+      "track": "conjecture",
+      "cluster": "the frontier",
+      "spine": true,
+      "rank": 15,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "SA.RED.ORBIT",
+          "kind": "implies"
+        }
+      ],
+      "note": "The cleanest open form the thread has produced, with no normalisation ambiguity left, and directly computable at any (n,p)."
+    },
+    "SA.MEAS.TN": {
+      "id": "SA.MEAS.TN",
+      "statement": "T <= n/2 on every hot prime measured (n <= 256); complete n=128 census 30/30 gives max T/n = 1/16, mean T = 2.13",
+      "status": "EMP",
+      "object": "T",
+      "form": "census",
+      "form_kind": "LENS",
+      "home": "notes/c1_T_orbit_structure.md",
+      "track": "conjecture",
+      "cluster": "the frontier",
+      "spine": false,
+      "rank": 16,
+      "scale": "complete hot-prime census at n=128 (30/30); top-5 at n=256; global max T/n = 0.281 at p=7937",
+      "null": "none declared - this is a census, not a comparison",
+      "code": [
+        "experiments/c1_T_orbit_count.py"
+      ],
+      "used_by": [
+        "SA.RED.ORBIT"
+      ],
+      "edges": [
+        {
+          "to": "SA.OPEN.T",
+          "kind": "measures"
+        }
+      ],
+      "note": "Would close Conj:SA with C = 9/4 if proved. This is the single largest EMP exposure in the chain."
+    },
+    "SA.V2.THMN": {
+      "id": "SA.V2.THMN",
+      "statement": "Theorem N/N' — v_2 equals the multiplicity of x=1 in f mod 2, i.e. v_{(x+1)}(f mod 2)",
+      "status": "THM",
+      "object": "v_2",
+      "form": "F_2 root multiplicity",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "conjecture",
+      "cluster": "v_2 coordinate",
+      "spine": true,
+      "rank": 17,
+      "scale": "6162 cases, 0 false",
+      "edges": [
+        {
+          "to": "SA.TARGET",
+          "kind": "needs"
+        }
+      ],
+      "note": "Collapses because over F_2 the superset transform IS x -> 1+x, and n = 2^v makes x^n - 1 = (x+1)^n."
+    },
+    "SA.V2.LENSES": {
+      "id": "SA.V2.LENSES",
+      "statement": "The pi-adic Newton polygon, Lucas submask, bit-automaton and Reed-Muller downset formulations are the SAME theorem as Theorem N, not four further results",
+      "status": "THM",
+      "object": "v_2",
+      "form": "four alternate lenses",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "conjecture",
+      "cluster": "v_2 coordinate",
+      "spine": false,
+      "rank": 18,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "SA.V2.THMN",
+          "kind": "identity"
+        }
+      ],
+      "note": "Counting these as independent support is double-counting. See SCHEMA.md section 7.1."
+    },
+    "SA.ODD.E": {
+      "id": "SA.ODD.E",
+      "statement": "Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u",
+      "status": "OPEN",
+      "object": "Exc",
+      "form": "odd coordinate",
+      "form_kind": "COMPONENT",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "conjecture",
+      "cluster": "the frontier",
+      "spine": true,
+      "rank": 19,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "SA.TARGET",
+          "kind": "implies"
+        }
+      ],
+      "note": "At u = 1 this is a vanishing sum of 12 roots of unity, which G1 settles for n = 2^k. The gap is exactly a unit-twisted RdBS."
+    },
+    "SA.E5PRIME": {
+      "id": "SA.E5PRIME",
+      "statement": "(E5') On the window-monoprime stratum the only units u with alpha, u*alpha in S are torsion",
+      "status": "REFUTED",
+      "object": "Exc",
+      "form": "unit rigidity",
+      "form_kind": "COMPONENT",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "conjecture",
+      "cluster": "the frontier",
+      "spine": false,
+      "rank": 91,
+      "scale": "448 of 5632 window-monoprime members at n=16 (8%) admit a non-torsion cyclotomic-unit multiple back in S",
+      "technique": "unit rigidity / unit-twisted RdBS",
+      "why_closed": "Attempting to prove it disproved its premise. Unit-rigidity on the window stratum simply fails; 257 -> 192 hits, and 257 is n=16's extremal prime.",
+      "edges": []
+    },
+    "OBJ.R3.FOLDID": {
+      "id": "OBJ.R3.FOLDID",
+      "statement": "Fold-descent identity — R_3 = sum over E_3(mu_{n/2}) of a lifting number kappa <= 64, and the DIAGONAL of the folded additive-energy variety is exactly D_3",
+      "status": "THM",
+      "object": "R_3",
+      "form": "fold descent",
+      "form_kind": "COMPONENT",
+      "home": "fold_descent.md",
+      "track": "the bridge",
+      "cluster": "fold descent",
+      "spine": true,
+      "rank": 20,
+      "scale": "two independent derivations (combinatorial + spectral via S(u,v)); heuristic verified to 6%",
+      "edges": [
+        {
+          "to": "SA.TARGET",
+          "kind": "bounds"
+        }
+      ],
+      "note": "Makes R_3 = D_3 + Exc a diagonal/off-diagonal split rather than a definition. Gives Exc <= 64*A(n/2) ~ n^4 unconditionally - too weak by exactly one factor n."
+    },
+    "OBJ.R3.TRIVIAL": {
+      "id": "OBJ.R3.TRIVIAL",
+      "statement": "Exc <= 64*A(n/2) ~ n^4 IS the trivial bound, since h(z) <= n by e_3-indexing",
+      "status": "THM",
+      "object": "R_3",
+      "form": "triviality of the n^4 bound",
+      "form_kind": "LENS",
+      "home": "notes/littlewood_offord_sweep_closed.md",
+      "track": "the bridge",
+      "cluster": "fold descent",
+      "spine": false,
+      "rank": 21,
+      "scale": "-",
+      "edges": [
+        {
+          "to": "OBJ.R3.FOLDID",
+          "kind": "identity"
+        }
+      ],
+      "note": "Downgrades the fold-descent bound's apparent strength. But h(z) <= n is new and essentially ATTAINED (h_max = n/3 when 3|n), so h_max = O(1) at n = 2^v is no soft consequence."
+    },
+    "OBJ.HMAX.MATCHING": {
+      "id": "OBJ.HMAX.MATCHING",
+      "statement": "h_max = 2 across all window primes measured, i.e. the collision graph is a MATCHING, giving C = 6",
+      "status": "EMP",
+      "object": "h_max",
+      "form": "matching",
+      "form_kind": "LENS",
+      "home": "notes/hmax_matching_reformulation.md",
+      "track": "the bridge",
+      "cluster": "h_max",
+      "spine": false,
+      "rank": 22,
+      "scale": "221 window primes at n=512; 494 primes over five octaves; no exception",
+      "null": "birthday/Poisson collision baseline",
+      "volatility": 4,
+      "used_by": [
+        "SA.TARGET"
+      ],
+      "edges": [
+        {
+          "to": "SA.TARGET",
+          "kind": "bounds"
+        }
+      ],
+      "note": "HIGHEST-VOLATILITY CLAIM IN THE CORPUS. Target moved 2 -> n/3 when 3|n -> 2 -> probably 3. Do not build on it."
+    },
+    "OBJ.HMAX.THREE": {
+      "id": "OBJ.HMAX.THREE",
+      "statement": "h_max <= 2 is probably FALSE; the right target is h_max <= 3 (C = 12). The k-fold rate model calibrated at k=2 to 6% gives an n-INDEPENDENT k=3 rate, so the first triple is expected at n ~ 2^15",
+      "status": "DERIV",
+      "object": "h_max",
+      "form": "rate model",
+      "form_kind": "LENS",
+      "home": "notes/hmax_matching_reformulation.md",
+      "track": "the bridge",
+      "cluster": "h_max",
+      "spine": false,
+      "rank": 23,
+      "scale": "census reaches n=512, six octaves short of the predicted first triple",
+      "null": "k-fold birthday rate model calibrated at k=2",
+      "volatility": 4,
+      "supersedes": [
+        "OBJ.HMAX.MATCHING"
+      ],
+      "edges": [],
+      "note": "The census cannot distinguish h_max <= 2 from h_max <= 3: the predicted first triple sits six octaves past it. p=7937 has 17n pairs at 72x enhancement and ZERO triples."
+    },
+    "OBJ.HMAX.SPEC3": {
+      "id": "OBJ.HMAX.SPEC3",
+      "statement": "h_max = n/3 exactly when 3 | n, via the orbit {x, x*w, x*w^2}",
+      "status": "THM",
+      "object": "h_max",
+      "form": "3 | n specialisation",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/hmax_matching_reformulation.md",
+      "track": "the bridge",
+      "cluster": "h_max",
+      "spine": false,
+      "rank": 24,
+      "scale": "-",
+      "edges": [],
+      "note": "Corrects crypto_sweep section 3's 'the fibre can be large' to an n-uniformity statement. Not in tension with h_max = 2 at n = 2^v - different n."
+    },
+    "OBJ.HMAX.TRIPLE88": {
+      "id": "OBJ.HMAX.TRIPLE88",
+      "statement": "An exotic mod-p TRIPLE exists at n=88, p=19273/29921, verifiably not a Z-relation (no antipodal matching); 88 fibres form one dilation orbit",
+      "status": "MEASURED",
+      "object": "h_max",
+      "form": "counterexample at n=88",
+      "form_kind": "SPECIALISATION",
+      "home": "notes/exotic_triple_exhibited_n88.md",
+      "track": "the bridge",
+      "cluster": "h_max",
+      "spine": false,
+      "rank": 25,
+      "scale": "base rate 0.35%/prime; 0-in-273 at n=2^v is statistically uninformative (P = 0.38)",
+      "null": "0.35% per-prime base rate",
+      "edges": [
+        {
+          "to": "OBJ.HMAX.THREE",
+          "kind": "measures"
+        }
+      ],
+      "note": "Refutes the sharp 3|n dichotomy and corrects the corpus's own 'triples never appear'."
+    },
+    "OBJ.SIGMA.HASH": {
+      "id": "OBJ.SIGMA.HASH",
+      "statement": "Sigma(A) = (e_1(A), e_1(A^2)) is the same universal hash at two consecutive tower levels, so 2-universality gives R_2 exactly and R_3 needs a third moment row a degree-2 map cannot have",
+      "status": "DERIV",
+      "object": "R_3",
+      "form": "compressor / universal hash",
+      "form_kind": "DUAL",
+      "home": "notes/round_synthesis_fri_compressor_transformations.md",
+      "track": "the bridge",
+      "cluster": "compressor reading",
+      "spine": false,
+      "rank": 26,
+      "scale": "H(e_3 | e_1, e_2) = 0.0054 bits at n=256; measured worst case 0.047 bits",
+      "edges": [
+        {
+          "to": "OBJ.R3.FOLDID",
+          "kind": "analogy"
+        }
+      ],
+      "fence": "ANALOGY",
+      "note": "Claimed as a dimension count rather than a technique gap. Dropping e_3 discards log_2 n = 8 bits of ADDRESS but almost no INFORMATION."
+    },
+    "NEG.LO": {
+      "id": "NEG.LO",
+      "statement": "Littlewood-Offord / inverse-LO cannot apply: it is asymptotic in k while ours is frozen at k=6, where Erdos's bound is weaker than the trivial 2^6 and fails over F_p",
+      "status": "REFUTED",
+      "object": "Exc",
+      "form": "-",
+      "form_kind": "LENS",
+      "home": "notes/littlewood_offord_sweep_closed.md",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "spine": false,
+      "rank": 80,
+      "technique": "Littlewood-Offord / inverse Littlewood-Offord",
+      "why_closed": "Asymptotic in k; ours is frozen at k=6. At k=6 Erdos's bound is weaker than the trivial 2^6, and it fails over F_p anyway.",
+      "edges": []
+    },
+    "NEG.GCD": {
+      "id": "NEG.GCD",
+      "statement": "The gcd/Bugeaud-Corvaja-Zannier route is closed: BCZ is ineffective, the 2026 effective paper has the quantifiers backwards, and Bi-Cheng-Rojas is n^{8/5} in the wrong direction",
+      "status": "REFUTED",
+      "object": "Exc",
+      "form": "-",
+      "form_kind": "LENS",
+      "home": "notes/gcd_sweep_and_kronecker_mod_p.md",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "spine": false,
+      "rank": 81,
+      "technique": "gcd bounds / Bugeaud-Corvaja-Zannier",
+      "why_closed": "Rank of apparition needs single elements; we have a 6-parameter family. Lam-Leung's own char-p paper confirms the corpus's gap verbatim.",
+      "edges": [],
+      "payoff": "The salvage is real: Conj:SA = a QUANTITATIVE KRONECKER THEOREM MOD p, and the missing ingredient is Northcott finiteness - which retires every classification route on principle."
+    },
+    "NEG.DEPLETION": {
+      "id": "NEG.DEPLETION",
+      "statement": "Height/Mahler depletion is refuted: collision polynomials have ordinary Mahler measure (+1.07 sd at n=32, -0.26 sd at n=64; sign flips are noise)",
+      "status": "REFUTED",
+      "object": "Exc",
+      "form": "-",
+      "form_kind": "LENS",
+      "home": "notes/paper_background_pre_session.md",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "spine": false,
+      "rank": 82,
+      "technique": "Mahler measure / Lehmer / height depletion",
+      "why_closed": "Divisibility by p is a factorisation event, not a size event: log|Res| ~ 0.3n against log p ~ 2 log n. The route is off by n^4/log n and Lehmer pushes the WRONG way.",
+      "null": "sign of the standardised deviation across n",
+      "edges": []
+    },
+    "NEG.PAULI": {
+      "id": "NEG.PAULI",
+      "statement": "The Pauli-exclusion / spin-1/2 mapping onto the gas is EXACT, and it cannot help",
+      "status": "THM",
+      "object": "Exc",
+      "form": "fermionic sector",
+      "form_kind": "DUAL",
+      "home": "notes/pauli_and_spin_half.md",
+      "track": "negative",
+      "cluster": "true dead ends",
+      "spine": false,
+      "rank": 83,
+      "terminal": true,
+      "technique": "Pauli exclusion / spin-1/2 / fermionic statistics",
+      "why_closed": "TRUE and exact, but both diagonals share the leading 6n^3 and the gas already lives in the fermionic sector, so nothing is gained.",
+      "edges": []
+    },
+    "NEG.HOMOGENEITY": {
+      "id": "NEG.HOMOGENEITY",
+      "statement": "Homogeneity is soft — weighted homogeneity (weights 1,2) substitutes exactly, but the obstruction relocates to the coset cap h <= (p-1)/|G| ~ n",
+      "status": "THM",
+      "object": "Exc",
+      "form": "weighted homogeneity",
+      "form_kind": "LENS",
+      "home": "notes/VM_homogeneity_and_coset_cap.md",
+      "track": "negative",
+      "cluster": "true dead ends",
+      "spine": false,
+      "rank": 84,
+      "terminal": true,
+      "technique": "homogeneity / Makarychev-Vyugin range constraint",
+      "why_closed": "TRUE: the substitution is exact. But summed over orbits VM is dominated by sum R = n^3 unless R > n^{8/9}, and observed max R is 6, 12, 12.",
+      "scale": "observed max R = 6, 12, 12",
+      "edges": []
+    },
+    "NEG.CRITICALITY": {
+      "id": "NEG.CRITICALITY",
+      "statement": "The n_c ~ 52 eligibility crossover does NOT demonstrably cause the n=64 peak in Exc/n^3 and T",
+      "status": "REFUTED",
+      "object": "Exc",
+      "form": "criticality story",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "spine": false,
+      "rank": 85,
+      "technique": "criticality / phase transition in n",
+      "why_closed": "The controlled window-exponent test FAILED. At 30 primes/cell it looked like a clean on/off; at 400 primes/cell the pattern dissolved into a flat background rate. Also the wrong variable: the coupling is gamma = w/n, not n.",
+      "null": "30 primes/cell gave a false threshold; 400 primes/cell dissolved it",
+      "scale": "400 primes per cell, n = 32, 64, 128",
+      "code": [
+        "experiments/c1_window_exponent.py"
+      ],
+      "volatility": 2,
+      "edges": [],
+      "note": "What SURVIVES: the ceiling arithmetic and the phi progression 0.015 -> 0.138 -> 0.43 -> 1 both hold, and max Exc/n^3 peaking at n=64 holds as a measurement. Only the causal story fails."
+    },
+    "NEG.CERTIFY": {
+      "id": "NEG.CERTIFY",
+      "statement": "Per-prime certification is NOT a computational escape from Conj:SA",
+      "status": "THM",
+      "object": "Exc",
+      "form": "bypass, priced",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "negative",
+      "cluster": "bypasses",
+      "spine": false,
+      "rank": 86,
+      "terminal": true,
+      "technique": "per-prime certification / computational bypass",
+      "why_closed": "Exc(p) is Theta(n^3) - that is its OUTPUT SIZE, measured - so no algorithm computes it faster. At a deployed n = 2^20 that is 2^60 operations. Certification therefore requires BOUNDING Exc(p), which is the same mathematics.",
+      "edges": []
+    },
+    "NEG.AUTOMATA": {
+      "id": "NEG.AUTOMATA",
+      "statement": "No finite automaton (nor Reed-Muller, BDD, transfer-matrix or Christol-style attack) can decide the odd coordinate",
+      "status": "PROVED",
+      "object": "v_2",
+      "form": "structural exclusion",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "negative",
+      "cluster": "true dead ends",
+      "spine": false,
+      "rank": 87,
+      "terminal": true,
+      "technique": "automata / BDD / Christol / transfer matrix",
+      "why_closed": "TRUE and structural, not case-by-case: automata are exactly matched to the 2-adic coordinate (fixed alphabet, <= 2^|E| states, n-independent) and structurally unsuited to the odd one, which asks whether a number of size ~n^2 is prime - needing Theta(log n) bits to name.",
+      "edges": []
+    },
+    "BYPASS.SCOPE": {
+      "id": "BYPASS.SCOPE",
+      "statement": "Scoping the paper to the unconditional sector is a real bypass, but it surrenders the headline number",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "bypass, priced",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "negative",
+      "cluster": "bypasses",
+      "spine": false,
+      "rank": 88,
+      "scale": "-",
+      "volatility": 1,
+      "payoff": "Yields the unconditional subset (base code at deployed sizes, low-degree sector, frozen strip) and surrenders precisely the 104 -> 74 number. The deployment payoff IS the fold line, and the fold line is exactly what C1 gates.",
+      "edges": [
+        {
+          "to": "C1.RESIDUE",
+          "kind": "needs"
+        }
+      ],
+      "note": "An earlier version of this called scoping a free bypass. That was wrong."
+    },
+    "BYPASS.JO": {
+      "id": "BYPASS.JO",
+      "statement": "Jo's general past-Johnson route (ePrint 2026/1432) never mentions Lambda_max and bypasses C1 completely",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "bypass, priced",
+      "form_kind": "LENS",
+      "home": "notes/PROOF_PATH_conj_SA.md",
+      "track": "negative",
+      "cluster": "bypasses",
+      "spine": false,
+      "rank": 89,
+      "scale": "-",
+      "payoff": "Costs precisely the arithmetic surplus that is this work's contribution. Available, not free.",
+      "edges": []
+    },
+    "IT.INJECTIVITY": {
+      "id": "IT.INJECTIVITY",
+      "statement": "Lambda_max <= 2^{n-d_0} unconditionally at every z in the open window - a non-trivial IT upper bound saving Theta(n) bits",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "within-block injectivity",
+      "form_kind": "COMPONENT",
+      "home": "notes/injectivity_inequality.md",
+      "track": "foundation",
+      "cluster": "the fence",
+      "edges": []
+    },
+    "FENCE.PRECISION": {
+      "id": "FENCE.PRECISION",
+      "statement": "Repaired fence: generic entropy functionals are uninformative at the REQUIRED PRECISION - certifying Lambda_max = poly(n) via near-uniformity needs KL(P_Z||Unif) <~ (Lambda_max/C(n,m))^2, which no entropy inequality certifies without computing the arithmetic",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "no-free-lunch",
+      "form_kind": "LENS",
+      "home": "notes/INFORMATION_THEORY_LENS.md",
+      "track": "foundation",
+      "cluster": "the fence",
+      "edges": [
+        {
+          "to": "IT.INJECTIVITY",
+          "kind": "needs"
+        }
+      ]
+    },
+    "NEG.G3.RESIDUAL": {
+      "id": "NEG.G3.RESIDUAL",
+      "statement": "G3's fibre-intrinsic residual is closed 0/800 at n=32 - but ALL of it sits at w=2, the degenerate corner",
+      "status": "EMP",
+      "object": "C",
+      "form": "residual symmetry census",
+      "form_kind": "LENS",
+      "home": "notes/no_fibre_structure.md",
+      "track": "foundation",
+      "cluster": "G1-G4",
+      "scale": "0/800 at n=32, w=2 only, three candidate relations",
+      "null": "three candidate relations enumerated, not an exhaustive class",
+      "edges": []
+    },
+    "REFRAME.YJ": {
+      "id": "REFRAME.YJ",
+      "statement": "Bounding Lambda_max <=> exhibiting a decoder with O(log n) bits of advice; one block eliminates unconditionally, k blocks eliminate to O(1) IFF the block syndrome sets Y_j subset F_p^w lack additive structure, and iterating to all B blocks IS (R*)",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "B-fold additive energy of explicit sets",
+      "form_kind": "LENS",
+      "home": "notes/injectivity_inequality.md",
+      "track": "reframe",
+      "cluster": "shortcuts",
+      "scale": "Y_0 verified maximally dissociated, exactly one 0/1 relation",
+      "edges": [
+        {
+          "to": "IT.INJECTIVITY",
+          "kind": "needs"
+        },
+        {
+          "to": "C1.RESIDUE",
+          "kind": "implies",
+          "under": "Y_1..Y_{B-1} lack additive structure"
+        }
+      ]
+    }
+  }
+}
