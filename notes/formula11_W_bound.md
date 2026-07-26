@@ -62,4 +62,23 @@ With both the ambient `μ_m`-structure and `p ≥ 4m²`, measured `#w ∼ c·n =
 `#w > 0`.  So Conjecture W may be as strong as `#w ≤ n`, with the ratio governed by an
 orbit index (cf. Theorem O / `#fibres ≡ 0 (mod n/2)`).
 
+### Translation structure `[MEASURED]`
+
+Identifying `μ_{n/2} ≅ ℤ/(n/2)ℤ`, the circle acts by translation on 3-multisets.  Empirically
+every nonempty `#w` set is a union of **full translation orbits of size `m = n/2`**:
+
+| n | p | `#w` | `#orbits` | orbit size |
+|---|---|---|---|---|
+| 16 | 337 | 8 | 1 | 8 |
+| 32 | 1217 | 32 | 2 | 16, 16 |
+| 32 | 1249 | 16 | 1 | 16 |
+| 64 | 4481 | 32 | 1 | 32 |
+| 64 | 5441 | 64 | 2 | 32, 32 |
+
+So `#w = (#orbits)·(n/2)` with `#orbits ∈ {1, 2}` in all samples — equivalently
+`#w ∈ {n/2, n}`.
+
+**Conjecture W′ (strong).** The number of translation orbits of level-`(n/2)` sum-collisions
+is `O(1)` (perhaps `≤ 2`) for window primes.  This implies `#w = O(n)` and Conj:SA with room.
+
 No window prime with `#w > n` in the census so far.
