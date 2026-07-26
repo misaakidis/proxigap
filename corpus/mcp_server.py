@@ -207,6 +207,47 @@ def t_remove_link(args):
     return {"ok": True, "removed": len(before) - len(kept), "from": src, "to": dst}
 
 
+SUPPORT_KINDS = {"implies", "bounds", "needs", "identity", "definition",
+                 "equivalence"}
+
+
+def _retarget(claims, old_id, new_id):
+    """Move every support edge pointing at old_id onto new_id.
+
+    Called automatically by supersede(). Without this, replacing a claim leaves
+    its dependents silently pointing at a tombstone — which is the propagation
+    failure the whole ledger exists to prevent, so it is the default rather than
+    an option. The superseding claim keeps its own edge back to its predecessor:
+    that edge is how the replacement is recorded.
+    """
+    moved = []
+    for c in claims.values():
+        if c["id"] == new_id:
+            continue
+        for e in c.get("edges", []):
+            if e["to"] == old_id and e.get("kind") in SUPPORT_KINDS:
+                e["to"] = new_id
+                moved.append(f"{c['id']} --{e['kind']}--> {new_id}")
+    return moved
+
+
+def t_retarget(args):
+    """Repair edges left pointing at a superseded claim."""
+    data = load()
+    claims = data["claims"]
+    old_id = args["old_id"]
+    if old_id not in claims:
+        return {"error": f"unknown claim {old_id}"}
+    new_id = args.get("new_id") or resolve_head(claims, old_id)
+    if new_id == old_id:
+        return {"error": f"{old_id} is not superseded and no new_id was given"}
+    moved = _retarget(claims, old_id, new_id)
+    save(data)
+    regenerate(data)
+    return {"ok": True, "from": old_id, "to": new_id,
+            "edges_moved": len(moved), "detail": moved}
+
+
 def t_supersede(args):
     """Record that new_id replaces old_id. This is how 'keep the latest' stays mechanical."""
     data = load()
@@ -220,10 +261,12 @@ def t_supersede(args):
     claims[old_id]["volatility"] = claims[old_id].get("volatility", 0) + 1
     claims[new_id]["volatility"] = claims[new_id].get("volatility", 0) + 1
     claims[old_id]["spine"] = False
+    moved = _retarget(claims, old_id, new_id)
     save(data)
     regenerate(data)
     return {"ok": True, "cite_now": new_id, "tombstoned": old_id,
-            "volatility": claims[new_id]["volatility"]}
+            "volatility": claims[new_id]["volatility"],
+            "edges_retargeted": len(moved), "detail": moved}
 
 
 def t_refute(args):
@@ -353,7 +396,14 @@ TOOLS = [
             "from_id": {"type": "string"}, "to_id": {"type": "string"},
             "kind": {"type": "string"}},
         "required": ["from_id", "to_id"]}, t_remove_link),
-    ("supersede", "Record that new_id replaces old_id, bumping both volatilities.", {
+    ("retarget", "Move support edges pointing at a superseded claim onto its "
+     "successor. supersede does this automatically; use this to repair edges "
+     "stranded before that was the default.", {
+         "type": "object", "properties": {
+             "old_id": {"type": "string"}, "new_id": {"type": "string"}},
+         "required": ["old_id"]}, t_retarget),
+    ("supersede", "Record that new_id replaces old_id, bumping both volatilities "
+     "and retargeting every support edge from old to new.", {
         "type": "object", "properties": {
             "new_id": {"type": "string"}, "old_id": {"type": "string"}},
         "required": ["new_id", "old_id"]}, t_supersede),

@@ -176,3 +176,95 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def q3_reduced_statistics(qs=(1, 3, 5, 7), vmax=8, cap=3_000_000):
+    """The reduced excess Exc0 = Exc - Exc(0,0), and h_max OFF the degenerate
+    syndrome.
+
+    Theorem (elementary). For p odd, p != 3, a 3-multiset {a,b,c} of mu_n has
+    e_1 = p_2 = 0 iff e_1 = e_2 = 0 iff a,b,c are the roots of x^3 - e_3, i.e.
+    {a,b,c} = {t, t*w, t*w^2} with w a primitive cube root of 1. Those lie in
+    mu_n iff w in mu_n iff 3 | n. Hence:
+
+        z = (0,0) is attained  <=>  3 | n,
+        its fibre is exactly the n/3 multisets {t, tw, tw^2},  each o = 6,
+        G(0,0) = 2n,  sum o^2 = 12n,  Exc(0,0) = 4n^2 - 12n.
+
+    So define the REDUCED excess and the REDUCED fibre max
+
+        Exc0(p) := Exc(p) - [3|n](4n^2 - 12n),      h0_max := max_{z != (0,0)} h(z)
+
+    and ask whether the h_max = n/3 carve-out survives the reduction.
+    """
+    print()
+    print("=" * 78)
+    print("Q3 — the reduced excess Exc0 = Exc - Exc(0,0), and h_max off (0,0)")
+    print("=" * 78)
+    print("Theorem: z=(0,0) is attained iff 3|n, with fibre exactly the n/3")
+    print("cube-root triples {t,tw,tw^2}, so Exc(0,0) = 4n^2 - 12n identically.")
+    print("Question: does the h_max = n/3 carve-out survive removing that class?")
+    print()
+    print(f"{'q':>3} {'n':>5} {'#p':>4} {'sum Exc/n^3':>12} {'sum Exc0/n^3':>13} "
+          f"{'h_max':>6} {'h0_max':>7} {'(0,0) hit':>10}")
+    nmax = max(q * (1 << vmax) for q in qs)
+    primes = sieve(4 * nmax * nmax + 10)
+    rows = []
+    for q in qs:
+        for v in range(2, vmax + 1):
+            n = q * (1 << v)
+            if math.comb(n + 2, 3) > cap:
+                continue
+            ps = window_primes(n, primes)
+            if not ps:
+                continue
+            i_a, j_a, k_a, o = multiset_indices(n)
+            tot = 0
+            hmax = h0max = 0
+            hits = 0
+            for p in ps:
+                x = mu_elements(n, p)
+                x2 = x * x % p
+                s1 = (x[i_a] + x[j_a] + x[k_a]) % p
+                s2 = (x2[i_a] + x2[j_a] + x2[k_a]) % p
+                codes = s1 * p + s2
+                order = np.argsort(codes, kind="stable")
+                c, ow = codes[order], o[order]
+                newg = np.r_[True, c[1:] != c[:-1]]
+                gid = np.cumsum(newg) - 1
+                G = np.bincount(gid, weights=ow)
+                h = np.bincount(gid).astype(np.int64)
+                tot += int(np.rint(np.dot(G, G))) - d3_exact(n)
+                hmax = max(hmax, int(h.max()))
+                if (c == 0).any():
+                    zg = gid[np.searchsorted(c, 0)]
+                    hits += 1
+                    h = np.delete(h, zg)
+                h0max = max(h0max, int(h.max()))
+            n3 = n ** 3
+            corr = (4 * n * n - 12 * n) * len(ps) if n % 3 == 0 else 0
+            rows.append({"q": q, "n": n, "exc": tot / n3,
+                         "exc0": (tot - corr) / n3, "h": hmax, "h0": h0max})
+            print(f"{q:>3} {n:>5} {len(ps):>4} {tot/n3:>12.4f} "
+                  f"{(tot-corr)/n3:>13.4f} {hmax:>6} {h0max:>7} "
+                  f"{str(hits)+'/'+str(len(ps)):>10}")
+            sys.stdout.flush()
+
+    print()
+    bad = [r for r in rows if r["h0"] > 2]
+    print(f"h0_max over ALL {len(rows)} sizes and every prime: "
+          f"max = {max(r['h0'] for r in rows)}")
+    if bad:
+        print("  sizes with h0_max > 2:",
+              ", ".join(f"n={r['n']}(h0={r['h0']})" for r in bad))
+    else:
+        print("  h0_max = 2 UNIFORMLY — the 3|n carve-out does not survive "
+              "the reduction.")
+    print()
+    print("Reduced window sums by q (this is the multiplier-uniform statistic):")
+    for q in qs:
+        rs = [r for r in rows if r["q"] == q]
+        if rs:
+            print(f"  q={q}: n={[r['n'] for r in rs]}  "
+                  f"sum Exc0/n^3 = {[round(r['exc0'], 4) for r in rs]}")
+    return rows

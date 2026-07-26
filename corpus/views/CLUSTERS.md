@@ -8,11 +8,13 @@ mindmap
     conjecture
       C1
         □ C1.RESIDUE
-        □ SA.TARGET
+        □ SA.TARGET.REDUCED
       reduction chain
         ■ SA.OBLIG.CORRECTED
         ■ SA.RED.CONST
         ■ SA.RED.KCLASS
+        ■ SA.STRAT.MINIMAL
+        ■ SA.THM.D
         ■ SA.THM.O
       the frontier
         ✗ SA.E5PRIME
@@ -94,8 +96,8 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| C1 | `C1.RESIDUE`, `SA.TARGET` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/PROOF_PATH_conj_SA.md` | `experiments/c1_exc_full_window.py` |
-| reduction chain | `SA.RED.KCLASS`, `SA.THM.O`, `SA.RED.CONST`, `SA.OBLIG.CORRECTED` | `notes/PROOF_PATH_conj_SA.md`, `notes/c1_T_orbit_structure.md`, `notes/c1_chebotarev_exc.md` | `experiments/c1_T_orbit_count.py` |
+| C1 | `C1.RESIDUE`, `SA.TARGET.REDUCED` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/conj_SA_reduced_form.md` | — |
+| reduction chain | `SA.RED.KCLASS`, `SA.THM.O`, `SA.RED.CONST`, `SA.OBLIG.CORRECTED`, `SA.THM.D`, `SA.STRAT.MINIMAL` | `notes/PROOF_PATH_conj_SA.md`, `notes/c1_T_orbit_structure.md`, `notes/c1_chebotarev_exc.md`, `notes/conj_SA_reduced_form.md` | `experiments/c1_T_orbit_count.py`, `experiments/c1_ladder_diagnostics.py` |
 | the frontier | `SA.OPEN.T`, `SA.MEAS.TN`, `SA.ODD.E`, `SA.E5PRIME`, `SA.WINDOWSUM` | `notes/GAP_LEDGER.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py`, `experiments/c1_exc_full_window.py` |
 | v_2 coordinate | `SA.V2.THMN`, `SA.V2.LENSES` | `notes/PROOF_PATH_conj_SA.md` | — |
 
@@ -135,7 +137,7 @@ mindmap
 |---|---|---|---|
 | compressor reading | `OBJ.SIGMA.HASH` | `notes/round_synthesis_fri_compressor_transformations.md` | — |
 | fold descent | `OBJ.R3.FOLDID`, `OBJ.R3.TRIVIAL` | `fold_descent.md`, `notes/littlewood_offord_sweep_closed.md` | — |
-| h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88`, `OBJ.HMAX.WRONGTARGET`, `LADDER.HMAX.DICHOTOMY`, `LADDER.HMAX.DECOUPLED`, `LADDER.TRIPLE112` | `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md`, `notes/interval_vs_mu_ladder_run.md`, `notes/thmH_implies_conj_SA.md` | `experiments/c1_interval_vs_mu_ladder.py`, `experiments/c1_ladder_diagnostics.py` |
+| h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88`, `OBJ.HMAX.WRONGTARGET`, `LADDER.HMAX.DICHOTOMY`, `LADDER.HMAX.DECOUPLED`, `LADDER.TRIPLE112`, `SA.HMAX0.NOT2` | `notes/conj_SA_reduced_form.md`, `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md`, `notes/interval_vs_mu_ladder_run.md`, `notes/thmH_implies_conj_SA.md` | `experiments/c1_interval_vs_mu_ladder.py`, `experiments/c1_ladder_diagnostics.py` |
 | the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM` | `notes/GAP_LEDGER.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md` | — |
 
 ### type stratum

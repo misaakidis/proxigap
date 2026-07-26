@@ -94,6 +94,23 @@ def lint(data):
                 problems.append(
                     f"{cid}: supports itself on REFUTED {e['to']}")
 
+        # (2b) a live claim must not lean on a SUPERSEDED one. add_link refuses
+        # to create such an edge, but supersede() can strand edges that already
+        # exist — which is precisely the propagation failure this ledger exists
+        # to catch. The superseding claim itself is exempt: its edge back to its
+        # predecessor is how the replacement is recorded.
+        if cid not in dead and c["status"] != "REFUTED":
+            for e in c.get("edges", []):
+                if (e["to"] in dead
+                        and e["to"] not in c.get("supersedes", [])
+                        and e.get("kind") in (
+                            "implies", "bounds", "needs", "identity",
+                            "definition", "equivalence")):
+                    succ = next((o["id"] for o in claims.values()
+                                 if e["to"] in o.get("supersedes", [])), "?")
+                    problems.append(
+                        f"{cid}: edge -> SUPERSEDED {e['to']}; retarget to {succ}")
+
         # (3) a THM resting on a MEASURED premise must be flagged EMP
         if st in ("THM", "PROVED"):
             for e in c.get("edges", []):

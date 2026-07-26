@@ -249,7 +249,7 @@
       "home": "notes/PROOF_PATH_conj_SA.md",
       "track": "conjecture",
       "cluster": "C1",
-      "spine": true,
+      "spine": false,
       "rank": 10,
       "scale": "full windows n = 16..256; max Exc/n^3 = 0.281 at n=64, p=7937",
       "edges": [
@@ -260,7 +260,8 @@
       ],
       "code": [
         "experiments/c1_exc_full_window.py"
-      ]
+      ],
+      "volatility": 1
     },
     "SA.RED.EXC": {
       "id": "SA.RED.EXC",
@@ -277,7 +278,7 @@
       "scale": "-",
       "edges": [
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "bounds"
         }
       ],
@@ -301,7 +302,7 @@
       ],
       "edges": [
         {
-          "to": "SA.RED.EXC",
+          "to": "SA.RED.CONST",
           "kind": "identity"
         }
       ],
@@ -353,7 +354,7 @@
           "kind": "needs"
         },
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "implies",
           "under": "sup T/n < infinity"
         }
@@ -393,7 +394,7 @@
       "scale": "-",
       "edges": [
         {
-          "to": "SA.RED.ORBIT",
+          "to": "SA.OBLIG.CORRECTED",
           "kind": "implies"
         }
       ],
@@ -442,7 +443,7 @@
       "scale": "6162 cases, 0 false",
       "edges": [
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "needs"
         }
       ],
@@ -484,7 +485,7 @@
       "scale": "-",
       "edges": [
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "implies"
         }
       ],
@@ -522,7 +523,7 @@
       "scale": "two independent derivations (combinatorial + spectral via S(u,v)); heuristic verified to 6%",
       "edges": [
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "bounds"
         }
       ],
@@ -569,7 +570,7 @@
       ],
       "edges": [
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "bounds"
         }
       ],
@@ -943,7 +944,7 @@
       "cluster": "the frontier",
       "edges": [
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "bounds"
         }
       ]
@@ -960,7 +961,7 @@
       "cluster": "shortcuts",
       "edges": [
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "identity"
         }
       ]
@@ -1149,7 +1150,7 @@
           "kind": "needs"
         },
         {
-          "to": "SA.TARGET",
+          "to": "SA.TARGET.REDUCED",
           "kind": "implies",
           "under": "T_trans = O(n^2)"
         }
@@ -1305,6 +1306,108 @@
         {
           "to": "OBJ.HMAX.SPEC3",
           "kind": "identity"
+        }
+      ]
+    },
+    "SA.THM.D": {
+      "id": "SA.THM.D",
+      "statement": "Theorem D: for odd p != 3, a 3-multiset of mu_n has e_1 = p_2 = 0 iff it is {t, tw, tw^2} with w of order 3; hence z=(0,0) is attained IFF 3|n, its fibre is exactly the n/3 cube-root triples, and Exc(0,0) = 4n^2 - 12n exactly",
+      "status": "THM",
+      "object": "Exc",
+      "form": "the degenerate class",
+      "form_kind": "COMPONENT",
+      "home": "notes/conj_SA_reduced_form.md",
+      "home_anchor": "Theorem D",
+      "track": "conjecture",
+      "cluster": "reduction chain",
+      "scale": "closed form reproduces measured sum_p Exc(0,0)/n^3 to every digit at n = 12,24,48,96,192 over full windows (16-143 primes each); h(0,0) = n/3 exactly",
+      "code": [
+        "experiments/c1_ladder_diagnostics.py"
+      ],
+      "edges": [
+        {
+          "to": "LADDER.MU3.EXACT",
+          "kind": "identity"
+        },
+        {
+          "to": "OBJ.HMAX.SPEC3",
+          "kind": "identity"
+        }
+      ]
+    },
+    "SA.TARGET.REDUCED": {
+      "id": "SA.TARGET.REDUCED",
+      "statement": "Conj:SA-reduced: there is an absolute C, independent of n and of the ODD PART of n, with Exc0(p) <= C*n^3 for all n and all p = 1 mod n in [n^2, 4n^2], where Exc0 := Exc - Exc(0,0) = sum over z != (0,0)",
+      "status": "OPEN",
+      "object": "Exc",
+      "form": "the conjecture, multiplier-uniform",
+      "form_kind": "LENS",
+      "home": "notes/conj_SA_reduced_form.md",
+      "home_anchor": "Conj:SA",
+      "track": "conjecture",
+      "cluster": "C1",
+      "scale": "reduced window sums lie in ONE band [0.18, 0.67] across q in {1,3,5,7}, 20 sizes, full windows - against two disjoint bands [0.18,0.67] and [3.59,4.29] a factor ~15 apart for the raw Exc",
+      "payoff": "Removes the 3|n carve-out from every downstream statement, replacing it with the single closed-form term [3|n](4n^2-12n). Drops h_max from n/3 to <= 4.",
+      "note": "EQUIVALENT to Conj:SA with the same constant - the correction is O(n^2) = o(n^3). This is a normalisation, not a weakening or a strengthening.",
+      "edges": [
+        {
+          "to": "SA.THM.D",
+          "kind": "needs"
+        },
+        {
+          "to": "SA.TARGET",
+          "kind": "equivalence"
+        },
+        {
+          "to": "C1.RESIDUE",
+          "kind": "implies"
+        }
+      ],
+      "supersedes": [
+        "SA.TARGET"
+      ],
+      "volatility": 1
+    },
+    "SA.STRAT.MINIMAL": {
+      "id": "SA.STRAT.MINIMAL",
+      "statement": "Removing the single point (0,0) is the COMPLETE reduction: max h is 64 on all z, and 4 on each of z != (0,0), e_1 != 0, and (e_1 != 0 and e_2 != 0). Removing the line e_1 = 0 adds nothing over removing the point",
+      "status": "THM",
+      "object": "Exc",
+      "form": "minimality of the reduction",
+      "form_kind": "COMPONENT",
+      "home": "notes/conj_SA_reduced_form.md",
+      "home_anchor": "complete reduction",
+      "track": "conjecture",
+      "cluster": "reduction chain",
+      "scale": "full ladder, q in {1,3,5,7}, 20 sizes, every prime in every window",
+      "code": [
+        "experiments/c1_ladder_diagnostics.py"
+      ],
+      "note": "Exhibited n=192 fibres at p=37633 all sat on e_1 = 0, which suggested removing that whole line; the measurement shows the max is unchanged. So Exc0 is the right object AND the minimal one - a one-point correction, not a stratification.",
+      "edges": [
+        {
+          "to": "SA.TARGET.REDUCED",
+          "kind": "needs"
+        }
+      ]
+    },
+    "SA.HMAX0.NOT2": {
+      "id": "SA.HMAX0.NOT2",
+      "statement": "h_max off the degenerate syndrome is NOT 2 uniformly: it is 2 at 17 of 20 sizes but 3 at n=112 and 4 at n=192",
+      "status": "REFUTED",
+      "object": "h_max",
+      "form": "reduced matching claim",
+      "form_kind": "LENS",
+      "home": "notes/conj_SA_reduced_form.md",
+      "home_anchor": "three honest limits",
+      "track": "the bridge",
+      "cluster": "h_max",
+      "technique": "expecting the (0,0) reduction to make the matching statement multiplier-uniform",
+      "why_closed": "Measured false. The n=192 size-4 fibres are TWO ANTIPODAL Z-PAIRS sharing a syndrome - of the six pairs within each fibre exactly two are antipodally matched and four are mod-p coincidences - so this is 'matching plus an accidental collision between two matching edges', consistent with the matching picture but not an instance of it. The n=112 case is the exotic triple family.",
+      "edges": [
+        {
+          "to": "SA.STRAT.MINIMAL",
+          "kind": "measures"
         }
       ]
     }

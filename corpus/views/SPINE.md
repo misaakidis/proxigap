@@ -16,7 +16,6 @@ flowchart TD
   T4_CLUSTER["T4.CLUSTER<br/>Unconditional proximity/MCA past Johnson in the low-degree sector; the high-degree fold line is gated on C1"]:::thm
   DEPLOY_INVERSION["DEPLOY.INVERSION<br/>At the deployed prize box (p ~ 2^199.9, above both the ~146-bit injectivity threshold and the ~172-175-bit list-size constraint) fixed-word Lambda_max = Lambda_0 is a theorem, not gated on C1"]:::thm
   C1_RESIDUE["C1.RESIDUE<br/>C1 / arithmetic self-averaging: quenched Lambda_max tracks annealed over a Dirichlet class, with no glass phase beyond a sparse exceptional set"]:::open
-  SA_TARGET["SA.TARGET<br/>Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2]"]:::open
   SA_RED_KCLASS["SA.RED.KCLASS<br/>K_class(p) is the number of colliding pairs, and T is the number of Aut-orbits among them"]:::thm
   SA_THM_O["SA.THM.O<br/>Theorem O — Aut-orbit sizes lie in {n/2, n, 2n}; translations always preserve collisions and the translation-stabiliser has size 1 or 2"]:::thm
   SA_OPEN_T["SA.OPEN.T<br/>Bound the number of Aut-orbits of (Sigma,Sigma^2)-collisions at a hot prime, independently of Exc"]:::open
@@ -24,6 +23,7 @@ flowchart TD
   SA_ODD_E["SA.ODD.E<br/>Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u"]:::open
   OBJ_R3_FOLDID["OBJ.R3.FOLDID<br/>Fold-descent identity — R_3 = sum over E_3(mu_{n/2}) of a lifting number kappa <= 64, and the DIAGONAL of the folded additive-energy variety is exactly D_3"]:::thm
   FENCE_ENTROPY{{"REFUTED: FENCE.ENTROPY<br/>Min-entropy chain rules yield only the trivial bound Lambda_max >= A; no inequality in (H(M), |supp Z|, H(Z)) alone excludes concentration"}}:::closed
+  SA_TARGET{{"SUPERSEDED: SA.TARGET<br/>Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2]"}}:::closed
   SA_RED_EXC{{"SUPERSEDED: SA.RED.EXC<br/>Exc(p) = n * K_orb(p)"}}:::closed
   SA_RED_ORBIT{{"SUPERSEDED: SA.RED.ORBIT<br/>Exc(p) <= (9/2)*T(p)*n^2, hence Conj:SA <=> sup T/n < infinity"}}:::closed
   OBJ_HMAX_MATCHING{{"SUPERSEDED: OBJ.HMAX.MATCHING<br/>h_max = 2 across all window primes measured, i.e. the collision graph is a MATCHING, giving C = 6"}}:::closed
@@ -35,18 +35,10 @@ flowchart TD
   T4_CLUSTER -->|"?"| T1_RIGIDITY
   DEPLOY_INVERSION -->|"?"| T1_RIGIDITY
   C1_RESIDUE -->|"⟹"| T4_CLUSTER
-  SA_TARGET -->|"⟹"| C1_RESIDUE
-  SA_RED_KCLASS -->|"="| SA_RED_EXC
   SA_THM_O -->|"?"| SA_RED_KCLASS
-  SA_OPEN_T -->|"⟹"| SA_RED_ORBIT
-  SA_V2_THMN -->|"?"| SA_TARGET
-  SA_ODD_E -->|"⟹"| SA_TARGET
-  OBJ_R3_FOLDID -->|"≤"| SA_TARGET
   FENCE_ENTROPY -->|"≡"| OBJ_CODE
-  SA_RED_EXC -->|"≤"| SA_TARGET
+  SA_TARGET -->|"⟹"| C1_RESIDUE
   SA_RED_ORBIT -->|"?"| SA_THM_O
-  SA_RED_ORBIT -.->|"sup T/n < infinity"| SA_TARGET
-  OBJ_HMAX_MATCHING -->|"≤"| SA_TARGET
   OBJ_SIGMA_HASH -->|"~"| OBJ_R3_FOLDID
 
   classDef thm fill:#1b5e20,stroke:#0b3d0f,color:#fff
@@ -69,13 +61,12 @@ flowchart TD
 | 6 | `T4.CLUSTER` | Unconditional proximity/MCA past Johnson in the low-degree sector; the high-degree fold line is gated on C1 | ■ THM | `notes/STATUS_high_degree_line_sector.md` |
 | 7 | `DEPLOY.INVERSION` | At the deployed prize box (p ~ 2^199.9, above both the ~146-bit injectivity threshold and the ~172-175-bit list-size constraint) fixed-word Lambda_max = Lambda_0 is a theorem, not gated on C1 | ■ THM | `notes/FLAGSHIP_PROOF_LEDGER.md` |
 | 8 | `C1.RESIDUE` | C1 / arithmetic self-averaging: quenched Lambda_max tracks annealed over a Dirichlet class, with no glass phase beyond a sparse exceptional set | □ OPEN | `notes/NARRATIVE_part_I_information_crystals.md` |
-| 9 | `SA.TARGET` | Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2] | □ OPEN | `notes/PROOF_PATH_conj_SA.md` |
-| 10 | `SA.RED.KCLASS` | K_class(p) is the number of colliding pairs, and T is the number of Aut-orbits among them | ■ THM | `notes/PROOF_PATH_conj_SA.md` |
-| 11 | `SA.THM.O` | Theorem O — Aut-orbit sizes lie in {n/2, n, 2n}; translations always preserve collisions and the translation-stabiliser has size 1 or 2 | ■ THM | `notes/c1_T_orbit_structure.md` |
-| 12 | `SA.OPEN.T` | Bound the number of Aut-orbits of (Sigma,Sigma^2)-collisions at a hot prime, independently of Exc | □ OPEN | `notes/c1_T_orbit_structure.md` |
-| 13 | `SA.V2.THMN` | Theorem N/N' — v_2 equals the multiplicity of x=1 in f mod 2, i.e. v_{(x+1)}(f mod 2) | ■ THM | `notes/PROOF_PATH_conj_SA.md` |
-| 14 | `SA.ODD.E` | Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u | □ OPEN | `notes/PROOF_PATH_conj_SA.md` |
-| 15 | `OBJ.R3.FOLDID` | Fold-descent identity — R_3 = sum over E_3(mu_{n/2}) of a lifting number kappa <= 64, and the DIAGONAL of the folded additive-energy variety is exactly D_3 | ■ THM | `fold_descent.md` |
+| 9 | `SA.RED.KCLASS` | K_class(p) is the number of colliding pairs, and T is the number of Aut-orbits among them | ■ THM | `notes/PROOF_PATH_conj_SA.md` |
+| 10 | `SA.THM.O` | Theorem O — Aut-orbit sizes lie in {n/2, n, 2n}; translations always preserve collisions and the translation-stabiliser has size 1 or 2 | ■ THM | `notes/c1_T_orbit_structure.md` |
+| 11 | `SA.OPEN.T` | Bound the number of Aut-orbits of (Sigma,Sigma^2)-collisions at a hot prime, independently of Exc | □ OPEN | `notes/c1_T_orbit_structure.md` |
+| 12 | `SA.V2.THMN` | Theorem N/N' — v_2 equals the multiplicity of x=1 in f mod 2, i.e. v_{(x+1)}(f mod 2) | ■ THM | `notes/PROOF_PATH_conj_SA.md` |
+| 13 | `SA.ODD.E` | Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u | □ OPEN | `notes/PROOF_PATH_conj_SA.md` |
+| 14 | `OBJ.R3.FOLDID` | Fold-descent identity — R_3 = sum over E_3(mu_{n/2}) of a lifting number kappa <= 64, and the DIAGONAL of the folded additive-energy variety is exactly D_3 | ■ THM | `fold_descent.md` |
 
 ## Closed branches — do not walk these again
 
@@ -84,6 +75,7 @@ Once part of this chain; now refuted or superseded. Listed so the effort is not 
 | id | the claim as it stood | why it closed | cite instead |
 |---|---|---|---|
 | `FENCE.ENTROPY` | Min-entropy chain rules yield only the trivial bound Lambda_max >= A; no inequality in (H(M), \|supp Z\|, H(Z)) alone excludes concentration | False as written under both readings of H(Z). Min-entropy: Lambda_max = C(n,m)*2^{-H_inf(Z)} exactly, so the tuple IS the answer. Shannon: Pinsker gives Lambda_max <= A + C(n,m)*sqrt(ln2*D/2) with D = KL(P_Z\|\|Unif), a genuine upper bound from exactly those three quantities. The tightness witness offered (everything to one syndrome) has H(Z)=0, \|supp Z\|=1 and does not share E_w's profile. Directly contradicted by the corpus's own IT.INJECTIVITY. | — nothing |
+| `SA.TARGET` | Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2] | superseded | `SA.TARGET.REDUCED` |
 | `SA.RED.EXC` | Exc(p) = n * K_orb(p) | superseded | `SA.RED.CONST` |
 | `SA.RED.ORBIT` | Exc(p) <= (9/2)*T(p)*n^2, hence Conj:SA <=> sup T/n < infinity | superseded | `SA.OBLIG.CORRECTED` |
 | `OBJ.HMAX.MATCHING` | h_max = 2 across all window primes measured, i.e. the collision graph is a MATCHING, giving C = 6 | superseded | `OBJ.HMAX.THREE` |

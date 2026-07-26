@@ -228,6 +228,16 @@ query, the verdict, and the date, and joins to the claim it was searching on beh
 4. Every claim has a `home` that exists, and every `code` path resolves.
 5. Supersession chains are acyclic and every non-head has a successor.
 6. Terminology collisions are not silently reused.
+7. No **live** claim leans on a `SUPERSEDED` one. `add_link` refuses to create such an edge, but
+   `supersede` can strand edges that already exist — so `supersede` retargets them automatically
+   and reports what it moved, and the linter catches any that predate that behaviour. This is the
+   single invariant that most directly attacks the corpus's observed failure mode: a correction
+   recorded in one place that never reaches what depended on it. When it was first switched on it
+   found **eight** stranded edges immediately.
+8. A claim's `home` must **contain** it, not merely exist. `home_anchor` stores a verbatim
+   substring checked against the file. Path-existence alone is too weak — a row can point at a
+   real note that says nothing about the claim, and this check caught exactly that on its first
+   use.
 
 Invariant 3 is the important one. It is exactly the check that catches "measured on 30 hot
 primes at one `n`" being carried downstream as though it were proved.

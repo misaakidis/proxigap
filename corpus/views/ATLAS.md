@@ -32,7 +32,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
-| **the conjecture** | LENS | Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2] | — | □ OPEN | `notes/PROOF_PATH_conj_SA.md` | `experiments/c1_exc_full_window.py` |
+| **the conjecture** | LENS | Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2] | — | □ OPEN ↦ superseded by `SA.TARGET.REDUCED` | `notes/PROOF_PATH_conj_SA.md` | `experiments/c1_exc_full_window.py` |
 | **orbit factorisation** | COMPONENT | Exc(p) = n * K_orb(p) | — | ■ THM ↦ superseded by `SA.RED.CONST` | `notes/c1_chebotarev_exc.md` | — |
 | **orbit-count reduction** | COMPONENT | Exc(p) <= (9/2)*T(p)*n^2, hence Conj:SA <=> sup T/n < infinity | — | ■ THM ↦ superseded by `SA.OBLIG.CORRECTED` | `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py` |
 | **odd coordinate** | COMPONENT | Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u | — | □ OPEN | `notes/PROOF_PATH_conj_SA.md` | — |
@@ -45,13 +45,16 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **bypass, priced** | LENS | Per-prime certification is NOT a computational escape from Conj:SA | — | ■ THM ▨ terminal | `notes/PROOF_PATH_conj_SA.md` | — |
 | **unit rigidity** | COMPONENT | (E5') On the window-monoprime stratum the only units u with alpha, u*alpha in S are torsion | — | ✗ REFUTED ✗ **do not retry** | `notes/PROOF_PATH_conj_SA.md` | — |
 | **the banked record** | COMPONENT | Best unconditional bounds are Exc = O(n^{11/3}) [THM, Corvaja-Zannier] and O(n^{18/5}) [THM mod referee], so the remaining gap to Cn^3 is n^{3/5}, NOT one factor of n | — | ■ THM | `notes/THE_OBJECT_AND_THE_GAP.md` | — |
-| **second-moment form** | LENS | Conj:SA contains no max: since sum_z h = M, Conj:SA <=> sum_z h(z)^2 = O(M) <=> E_{A ~ Unif(3-multisets)}[h(Sigma(A))] = O(1). The l^infinity/max-over-fibres difficulty is real for Lambda_max and ABSENT here, so h_max <= K is a pointwise strengthening the target does not need | = `SA.TARGET` | ■ THM | `notes/hmax_matching_reformulation.md` | — |
+| **second-moment form** | LENS | Conj:SA contains no max: since sum_z h = M, Conj:SA <=> sum_z h(z)^2 = O(M) <=> E_{A ~ Unif(3-multisets)}[h(Sigma(A))] = O(1). The l^infinity/max-over-fibres difficulty is real for Lambda_max and ABSENT here, so h_max <= K is a pointwise strengthening the target does not need | = `SA.TARGET.REDUCED` | ■ THM | `notes/hmax_matching_reformulation.md` | — |
 | **window sum** | LENS | The WINDOW SUM sum_p Exc/n^3 = 0.176, 0.668, 0.659, 0.281, 0.220 is the only stable statistic - bounded and non-monotone across five octaves. The max and mean are too noisy: the max's pairwise log-log exponents swing 3.00, 4.00, 0.17 and the data cannot separate n^{5/2} from n^3 | — | ▨ MEASURED | `notes/GAP_LEDGER.md` | `experiments/c1_exc_full_window.py` |
 | **growth rate** | LENS | Exc = Theta(n^3), not o(n^3) | — | ✗ REFUTED ✗ **do not retry** | `notes/PROOF_PATH_conj_SA.md` | — |
 | **corrected reduction constant** | COMPONENT | Exc = 2 * sum over colliding pairs of o(A)o(B), hence 2*K_class <= Exc <= 72*K_class - there is NO factor n. The banked Exc = c*n*K_class with c in {9/8, 9/4} is FALSE; c = 72/n | — | ■ THM | `notes/c1_chebotarev_exc.md` | — |
 | **interval control** | SPECIALISATION | EXTERNAL CALIBRATION: run the identical functional over an interval [1,N] instead of mu_n and Conj:SA is FALSE by exactly one log - Exc ~ (18/pi^2) N^3 log N - with h_max UNBOUNDED (3, 6, 12 at N = 20, 80, 320). Eliminating x_3 gives the Eisenstein form x_1^2 + x_1x_2 + x_2^2 (disc -3), G(z) is a representation number by it, and sum_{m<=X} r(m)^2 ~ X log X: the log is the second moment of a divisor/class-number sum | — | ▨ MEASURED | `notes/interval_vs_mu_ladder_run.md` | — |
 | **LP bound** | LENS | Delsarte / Cohn-Elkies with a 2-adic majorant cannot help: R_3 = p^{-2} sum \|S\|^6 EXACTLY, so the LP is tight at Fhat = p^{-2} and strictly lossy for every other admissible F | — | ✗ REFUTED ✗ **do not retry** | `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md` | — |
 | **the 3\|n carve-out, in closed form** | COMPONENT | When 3\|n the ENTIRE excess anomaly is one algebraic family: the mu_3 orbit {x, xw, xw^2} has e_1 = e_2 = 0, so all n/3 such multisets land on the single syndrome (0,0), giving Exc(0,0) = 4n^2 - 12n per prime EXACTLY. Remove that one class and 3\|n is statistically indistinguishable from 3 not dividing n | = `OBJ.HMAX.SPEC3` | ■ THM | `notes/interval_vs_mu_ladder_run.md` | `experiments/c1_ladder_diagnostics.py` |
+| **the degenerate class** | COMPONENT | Theorem D: for odd p != 3, a 3-multiset of mu_n has e_1 = p_2 = 0 iff it is {t, tw, tw^2} with w of order 3; hence z=(0,0) is attained IFF 3\|n, its fibre is exactly the n/3 cube-root triples, and Exc(0,0) = 4n^2 - 12n exactly | = `LADDER.MU3.EXACT`; = `OBJ.HMAX.SPEC3` | ■ THM | `notes/conj_SA_reduced_form.md` | `experiments/c1_ladder_diagnostics.py` |
+| **the conjecture, multiplier-uniform** | LENS | Conj:SA-reduced: there is an absolute C, independent of n and of the ODD PART of n, with Exc0(p) <= C*n^3 for all n and all p = 1 mod n in [n^2, 4n^2], where Exc0 := Exc - Exc(0,0) = sum over z != (0,0) | ≅ `SA.TARGET` | □ OPEN | `notes/conj_SA_reduced_form.md` | — |
+| **minimality of the reduction** | COMPONENT | Removing the single point (0,0) is the COMPLETE reduction: max h is 64 on all z, and 4 on each of z != (0,0), e_1 != 0, and (e_1 != 0 and e_2 != 0). Removing the line e_1 = 0 adds nothing over removing the point | — | ■ THM | `notes/conj_SA_reduced_form.md` | `experiments/c1_ladder_diagnostics.py` |
 
 ## `Lambda_max` — worst-case list size past the Johnson radius
 
@@ -96,7 +99,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
-| **normalisation** | LENS | K_class(p) is the number of colliding pairs, and T is the number of Aut-orbits among them | = `SA.RED.EXC` | ■ THM | `notes/PROOF_PATH_conj_SA.md` | `experiments/c1_T_orbit_count.py` |
+| **normalisation** | LENS | K_class(p) is the number of colliding pairs, and T is the number of Aut-orbits among them | = `SA.RED.CONST` | ■ THM | `notes/PROOF_PATH_conj_SA.md` | `experiments/c1_T_orbit_count.py` |
 | **orbit structure** | COMPONENT | Theorem O — Aut-orbit sizes lie in {n/2, n, 2n}; translations always preserve collisions and the translation-stabiliser has size 1 or 2 | — | ■ THM | `notes/c1_T_orbit_structure.md` | — |
 | **the obligation** | LENS | Bound the number of Aut-orbits of (Sigma,Sigma^2)-collisions at a hot prime, independently of Exc | — | □ OPEN | `notes/c1_T_orbit_structure.md` | — |
 | **census** | LENS | T <= n/2 on every hot prime measured (n <= 256); complete n=128 census 30/30 gives max T/n = 1/16, mean T = 2.13 | — | ▨! EMP | `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py` |
@@ -129,6 +132,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **the q-ladder** | SPECIALISATION | h_max = n/3 exactly when 3\|n, and h_max = 2 at every n coprime to 3 - verified across q in {1,3,5,7}, 20 sizes, full prime windows, with one exception (n = 112 gives h_max = 3) | — | ▨ MEASURED | `notes/interval_vs_mu_ladder_run.md` | `experiments/c1_interval_vs_mu_ladder.py` |
 | **decoupling witness** | LENS | Unbounded h_max does NOT produce the interval's log. mu_n with 3\|n has a LARGER h_max blow-up than the interval (linear n/3 versus ~N^0.41) and its Exc stays O(n^3), while the interval's Exc carries a log. So the two quantities the corpus treated as linked come apart, and closing h_max would not have addressed the mechanism the fourth constraint is about | — | ▨ MEASURED | `notes/interval_vs_mu_ladder_run.md` | — |
 | **counterexample at n=112** | SPECIALISATION | A second exotic-triple family at n = 112 = 7*16, coprime to 3: at p = 48049 there are at least three distinct fibres of size 3, none antipodally matched, so genuine mod-p triples rather than Z-relations | — | ▨ MEASURED | `notes/interval_vs_mu_ladder_run.md` | `experiments/c1_ladder_diagnostics.py` |
+| **reduced matching claim** | LENS | h_max off the degenerate syndrome is NOT 2 uniformly: it is 2 at 17 of 20 sizes but 3 at n=112 and 4 at n=192 | — | ✗ REFUTED ✗ **do not retry** | `notes/conj_SA_reduced_form.md` | — |
 
 ## `v_2` — 2-adic coordinate of a window-ready norm
 
