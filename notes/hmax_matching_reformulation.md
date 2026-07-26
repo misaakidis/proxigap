@@ -35,10 +35,14 @@ collision). **Collisions become common; triples never appear.** That contrast is
 > **"Triples never appear" overstates what this census shows.** An exotic mod-`p` triple has since
 > been exhibited at `n = 88`, `p ∈ {19273, 29921}` — verifiably *not* a `ℤ`-relation. Base rate over
 > everything measured: `≈ 0.35 %` of primes. At that rate the expected number of triples in these 273
-> `n = 2^v` primes is `≈ 0.96`, so **observing zero is consistent with the ordinary rate**
-> (`P ≈ 0.38`). The census rules out *large* fibres at `n = 2^v`; it does **not** establish
-> `h_max ⩽ 2`. Everything below is unaffected as an *implication*; only the evidence for `K = 2`
-> shrinks.
+> `n = 2^v` primes is `≈ 0.96`, so observing zero looked consistent with an ordinary rate.
+>
+> **`[THIS CORRECTION IS ITSELF CORRECTED — see THE_OBJECT_AND_THE_GAP.md §5.]`** The base-rate
+> transfer assumed the triple rate is `n`-independent; it is not. Orbit-corrected, the `n = 88`
+> triples run at `≈1600×` the birthday rate (structural), and that enhancement at `n = 512` would
+> predict a triple at essentially every one of the 221 window primes. **Measured: zero.** So the
+> census does not merely fail to see rare events — it **excludes the `n = 88` mechanism**. `h_max = 2`
+> now rests on 494 primes across five octaves with a quantified alternative ruled out.
 
 > ### `[CORRECTION to crypto_sweep_verdict.md §3]`
 > **"The fibre genuinely can be large" is unsupported for `n = 2^v`, and is measurably false in every
