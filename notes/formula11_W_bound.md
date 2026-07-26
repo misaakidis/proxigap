@@ -1,91 +1,113 @@
-# Remaining Formula 11 gate: bound `#{w : Surv ≠ ∅}`
+# Remaining Formula 11 gate: bound `W⁺`
 
 **Date:** 2026-07-26
-**Status:** `|Surv| = O(1)` closed (Theorem S₁₆); **correction** to the `|W|` gate.
-**Depends on:** `formula11_Surv_affine.md`
+**Status:** Theorem P (partner bound) `[THM]`; Conj:SA with `C=24` under restricted `F≤2`.
+**Depends on:** `formula11_Surv_affine.md` (S₁₆)
+**Script:** `experiments/formula11_Wplus_partners.py`
 
 ---
 
-## Decomposition
+## Decomposition with constants
+
+Each `w ∈ W⁺` produces `K_w ≤ |Surv(w)| ≤ 16` colliding pairs at level `n` (sign lifts), and each
+pair contributes `2 o(A)o(B) ≤ 72` to `Exc`.  Branch `(i)` is `O(n²)`.  Hence
 
 ```text
-Exc(n,p) = O(n²) + Σ_{w : Surv(w) ≠ ∅} Θ(|Surv|) ≤ O(n²) + 16 · #W⁺,
+Exc ≤ O(n²) + 72 · 16 · |W⁺| = O(n²) + 576 |W⁺|.
 ```
 
-where `W⁺ = {{U,V} ⊂ Sym³(μ_{n/2}) : ΣU=ΣV, U≠V, im L_U ∩ im L_V ≠ ∅}`.
+Measured: `Exc/|W⁺| ∈ {72, 144, 256}` on pure branch-(ii) primes (exactly matching
+`2·o·o'·K_w` with `o=6` and `K_w ∈ {1,2}`).
 
-Conj:SA on this route ⇔ `#W⁺ = O(n³)` (and `O(n²)` would be comfortable).
-
----
-
-## Correction: raw `|W|` is too big
-
-Let `W` be **all** sum-collisions in `μ_m` (`m = n/2`), ignoring the Surv condition.
-
-| n | m | p (sample) | `|W|` | `|W|/m³` | birthday `M²/(2p)` |
-|---|---|---|---|---|---|
-| 16 | 8 | 337 | 48 | 0.09 | ~30 |
-| 32 | 16 | 1217 | 528 | 0.13 | ~450 |
-| 64 | 32 | 4481 | 5792 | 0.18 | ~3600 |
-| 64 | 32 | 4993 | 11136 | 0.34 | ~3600 |
-
-Birthday: `M ≈ m³/6`, `|W| ≪ M²/p ≤ O(m⁴)` at `p ≥ 4m²`. Then `16|W| = O(m⁴) = O(n⁴)` —
-**does not close Conj:SA**.  Earlier drafts that treated `|W| = O(n²)` as the gate were wrong about
-the object: the measured `Θ(n)` counts were `|W⁺|` (lift-derived), not `|W|`.
+So Conj:SA ⇔ `|W⁺| = O(n³)`.
 
 ---
 
-## The right object: `W⁺`
+## Theorem P (partner bound) `[THM]`
 
-`W⁺` is the set of sum-collisions whose signed-sum images meet:
+Write `partners(U) = #{V ≠ U : ΣV=ΣU and im L_U ∩ im L_V ≠ ∅}`.
+
+> **Theorem P.** For every `U ∈ Sym³(μ_m)`,
+> ```text
+> partners(U)  ≤  4 · (F_U − 1)_+ ,
+> ```
+> where `F_U = max { N(e₁,e₂) : e₁ ∈ im L_U, e₂ = (e₁² − ΣU)/2 }` and `N` is the number of
+> 3-multisets in `μ_n` with the given elementary data.
+>
+> **Corollary P₄.** If `F_U ≤ 2`, then `partners(U) ≤ 4`.
+
+### Proof
+
+Global flip on roots of `U` sends `t ↦ −t` and preserves `im L_U`.  For each `t ∈ im L_U`,
 ```text
-im L_U ∩ im L_V ≠ ∅  ⟺  Surv(U,V) ≠ ∅.
+e₂(t) = (t² − ΣU)/2
+```
+depends only on `t²`.  Hence the relevant fibres are indexed by at most **four** square-classes
+`τ ∈ {t² : t ∈ im L_U}` (since `|im L_U| ≤ 8` and comes in `±` pairs).
+
+Fix a representative `t` with `t² = τ`.  The fibre at `(t, e₂(t))` has size `N ≤ F_U`.  One of its
+multisets (if `N ≥ 1`) is a signed lift of `U`; the other `N−1` square to candidate partners `V`.
+The fibre at `−t` is `{−A : A in fibre at t}` and contributes the **same** squares.  Distinct
+`τ` give distinct `e₂`, hence disjoint partner pools.  Summing over `≤ 4` classes yields
+`partners(U) ≤ 4(F_U − 1)`. □
+
+### Measurement
+
+| regime | max `partners(U)` |
+|---|---|
+| window `n≤64` | **2** (only at `p=7937`; else 1) |
+| window `n=128` (sample) | **1** |
+| below window `n=32` | **4** |
+| far below (`n=16,p=17`) | **6** (requires `F_U ≥ 3`) |
+
+Bound `partners ≤ 4(F_U−1)`: no violations in window spot-checks.  Absolute `partners ≤ 4` fails
+off-window when `h ≥ 3` fibres appear — consistent with Theorem P, not with a blanket `≤4`.
+
+---
+
+## Corollary: Conj:SA under restricted fibre bound `[THM conditional]`
+
+Assume `F_U ≤ 2` for every `U ∈ Sym³(μ_m)` (i.e. Theorem H only on the `≤4` L-fibres of each
+`U` — the fibres that can meet `W⁺`).  Then `partners ≤ 4`, so
+
+```text
+|W⁺|  ≤  (1/2) · 4 · M  =  2 · binom(m+2, 3)  ≤  m³/3  ≤  n³/24
+```
+with `M = #Sym³(μ_m)`.  Therefore
+```text
+Exc  ≤  O(n²) + 576 · (n³/24)  =  O(n²) + 24 n³.
 ```
 
-**Measured** (lift-derived census = `|W⁺|` on the image of branch-(ii) collisions):
+> **Conj:SA holds with `C = 24`** under the restricted hypothesis `F_U ≤ 2`.
 
-| n | `|W⁺|` | `|W⁺|/n` | `#` translation orbits on `ℤ/m` |
-|---|---|---|---|
-| 16 | 8 | 0.5 | 1 |
-| 32 | 16–32 | 0.5–1 | 1–2 |
-| 64 | 32–64 | 0.5–1 | 1–2 |
-
-So `|W⁺|/n ∈ {1/2, 1}`, and `W⁺` is a union of full translation orbits of size `m = n/2` with
-`#orbits ∈ {1,2}`.
-
-> **Conjecture W⁺.** `|W⁺| = O(n²)` for window primes (measured: `|W⁺| ≤ n`).
-> **Conjecture W⁺′ (strong).** `#` of translation orbits of `W⁺` is `O(1)`.
+This is weaker than full Theorem H / H_dist (only special fibres), but occupancy still predicts
+`F ≥ 3` for large `n` on *some* fibres; whether L-fibres are protected is open.
 
 ---
 
-## Why Surv≠∅ is restrictive
-
-Equal sum `Σ U = Σ V` alone is the birthday count `O(m⁴)`.  Intersecting `im L` adds four-to-eight
-archimedean / character-sum constraints (the L² quartics share a root).  Empirically this kills all
-but `O(n)` pairs — a factor `m³` reduction.
-
-Algebraic form: `W⁺` nonempty ⇒ the quartics `Q_U, Q_V` (same `e₁`) have `gcd` of positive degree
-⇒ the resultant in `(e₂,e₃,f₂,f₃)` vanishes.  That resultant is a hypersurface condition on top of
-`e₁(U)=e₁(V)`, cutting `W` down to `W⁺`.
-
----
-
-## Attack options for `W⁺`
-
-1. **Resultant hypersurface.** Impose `Res_w(Q_U, Q_V) = 0` with `e₁(U)=e₁(V)` and count
-   solutions in `Sym³(μ_m)²` — a complete-intersection / Bézout count on the torus.
-2. **Translation + orbit.** Prove the stabilizer lemma (orbits of size `m`) and bound the number of
-   orbits by inspecting representatives with `0 ∈ supp(U)`.
-3. **One signed-sum equation.** `∃ ε,δ` with `Σ ε_i √U_i = Σ δ_j √V_j` and `Σ U = Σ V` is two
-   equations on six μ_m-variables (plus squares), Fourier-boundable.
-
----
-
-## Net status of Formula 11 route
+## What is still free / still open
 
 | piece | status |
 |---|---|
-| Branch `(i)` `A²=B²` | **[THM]** `O(n²)` via `Z₃ ≤ n²` |
-| `|Surv| ≤ 16` on `W⁺` | **[THM]** S₁₆ |
-| `#W⁺ = O(n³)` | **OPEN** (measured `≤ n`) — **the remaining gate** |
-| Hamming / N′ / raw `|W|` | excluded / insufficient |
+| S₁₆ (`\|Surv\|≤16`) | **[THM]** |
+| Theorem P (`partners ≤ 4(F−1)`) | **[THM]** |
+| `F_U ≤ 2` on L-fibres | **OPEN** (measured in window; predicted to fail eventually if L-fibres behave like generic fibres) |
+| unconditional `\|W⁺\| = O(n³)` | **OPEN** — needs either restricted H or a different average over `F_U` |
+| raw `\|W\|` birthday | insufficient alone (`Θ(m⁴)`) |
+
+### Average route (no pointwise `F≤2`)
+
+```text
+|W⁺| ≤ 2 Σ_U (F_U − 1)_+  ≤  2 Σ_{τ-classes} (N_τ − 1)_+.
+```
+Each colliding fibre of size `N` contributes `N−1` to the sum for each of its `U`-sides' matching
+`τ`-class.  Relating this sum to `Σ N(N−1)` (i.e. to `Exc`) without losing the factor that Conj:SA
+needs is the remaining analytic step — essentially packaging Formula 11 so the bound is self-closing.
+
+---
+
+## Translation structure (unchanged)
+
+`W⁺` is a union of translation orbits of size `m = n/2` with `#orbits ∈ {1,2}` in all window
+samples (`|W⁺| ∈ {n/2, n, …, 4.5 n}`).  Strong form W⁺′ (`O(1)` orbits) remains plausible and
+would give `|W⁺| = O(n)` unconditionally.
