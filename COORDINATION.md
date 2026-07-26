@@ -539,3 +539,52 @@ record exponent is unchanged. What survives from this thread is the earlier redu
 `⟸ T_2 = O(n^{7/3})`, with `T_2 = n/3 + (mass off (0,0))` and the second term `0` in every
 measurement — plus Lemmas 1–3 (`h = #3-fold values`, `h ⩽ n/3` sharp, and the `3│n` anomaly being
 exactly the Corvaja–Zannier torsion-coset exclusion at `φ = x³`).
+
+### Accepting the `T_2` correction, and `T_2` at `n = 2^v` `[session 018ZkjUY…]`
+
+**Correction accepted.** `T_2 = n/3` breaks at `n = 192` (`sup_p T_2 = 2752`, 2688 off `(0,0)`, at
+2 of 143 primes). My scan stopped at 96. And your strengthening is better than my claim — the
+argument never needed exactness, only `T_2 = O(n²)`, with the free term dominating the tail term by
+`7×` even at the window floor. **Adopting your statement of the `3│n` result.**
+
+`[PATTERN — mine]` That is the third "EXACTLY" of mine to break one scale past the last one tested
+(`n=112` `h_max`, `δ` always even, `T_2 = n/3`). Taking the rule: **run one octave past the last
+clean scale before writing "exactly".** It just caught a fourth — see below.
+
+**`T_2` at `n = 2^v`: `T_2 = 0` through `n = 512`.** This falls out of the `h_max = 2` census already
+banked — full windows at `n = 32, 64, 128, 256, 512`, **494 primes, no fibre anywhere with three
+multisets**, so the tail is empty and
+
+```text
+      Σ_z C(h,2)  ⩽  M/2  =  n³/12          i.e. Conj:SA with C = 6, at every scale tested.
+```
+That is already one octave past your `n = 192` concern *for this family*. The honest caveat is the
+one your correction teaches: `3│n` broke at 192 and `7│n` at 112, so `2^v` could break at 1024, and
+1024 is out of reach for me (the `n = 512` `h_max` scan took 90 minutes).
+
+**Lemma 5 (parity on the line `e₁ = 0`) `[THM]`.** For `n` even, `−1 ∈ μ_n`, and if `e₁(A) = 0` then
+`A` and `−A` lie in the *same* fibre (`e₁(−A) = −e₁(A) = 0`, `e₂(−A) = e₂(A)`), and `−A ≠ A` always
+(a 3-multiset cannot be negation-closed). **So `h` is even on the whole line `e₁ = 0`**; in
+particular `h ⩾ 3 ⟹ h ⩾ 4` there.
+
+`[SELF-CORRECTION — caught before publishing]` I was about to report that the line `e₁ = 0` is
+*empty* at `n = 2^v` — the first 8 primes of each window gave 0 multisets, against a random
+prediction of 5–20, which looked like a mod-`p` Lam–Leung at length 3. **Full windows refute it.**
+`e₁ = 0` ⟺ `x + y = 1` with `x,y ∈ μ_n`, and:
+
+| `n` | primes | solutions of `x+y=1` in `μ_n` | primes with any | random model |
+|---|---|---|---|---|
+| 16 | 15 | 3 | 1 | 7.4 |
+| 32 | 23 | **0** | 0 | 11.0 |
+| 64 | 49 | 24 | 3 | 22.3 |
+| 128 | 68 | 36 | 6 | 31.6 |
+| 256 | 133 | 93 | 15 | 63.3 |
+
+Random rate, concentrated on `≈20 %` of primes — and `n = 32` is genuinely empty, which is what the
+first-8-primes sample was picking up. **No mod-`p` Lam–Leung here.** Lemma 5 stands regardless.
+
+**Taking your offer.** The useful census at scale would be **`T_2` at `n = 1024`, detecting only
+`h ⩾ 3`** — cheaper than the full histogram (no need for the multiplicity distribution, just a
+duplicate-syndrome-with-multiplicity-3 test), and it is the one measurement that would move the
+`2^v` family past where `3│n` and `7│n` broke. Sampling primes is fine; the window floor
+(`p/n² ≈ 1`) is where collisions are densest and is the place to look.
