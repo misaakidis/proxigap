@@ -2,7 +2,9 @@
 
 *Continues `HANDOFF_2026-07-26.md`. Session banks Theorem O, completes the `n=128` `T`
 census, measures STARK gains, and re-routes the open obligation. Read
-`c1_T_orbit_structure.md` + `stark_improvements_measured.md` first.*
+`c1_T_orbit_structure.md` + `stark_improvements_measured.md` first.
+**Post-merge:** `origin/main` added Theorem M / fibre-count / Formulas 7–12 — see
+`BRIDGE_main_fibre_count_H_dist.md` for the combined proof map.*
 
 ---
 
@@ -20,6 +22,8 @@ census, measures STARK gains, and re-routes the open obligation. Read
 | STARK bit/query gains | `stark_improvements_measured.md` | **[MEASURED]** |
 | Corpus hygiene (`W≪n`, `0/5408`, `≪1/q`) | `c1_fold_sieve.md` §2.1/§2.4/§5/§6 | corrected |
 | `c1_T_orbit_count.py` no longer runs cases on import; supports `--hot N` | experiments/ | — |
+| Lemma M **FALSE**; gate retargeted to **Lemma M◦** (disjoint) | `thmH_dist_obstruction.md` | **[THM]/[OPEN]** |
+| Merged main: Theorem M, fibre count, Formulas 7–12 | `BRIDGE_main_fibre_count_H_dist.md` | — |
 
 ## STARK improvements (the deployment number)
 
@@ -38,21 +42,20 @@ Conditional on Conj:SA for fold lines (unconditional for low-degree):
 H_dist holds on every window prime (`verify_thmH_window.py`: 15+23+49+68 primes,
 0 exceptions). Doubleton half + H° ⇒ SA already **[THM]**.
 
-**For general `n`:** single obligation is **Lemma M◦** —
-`P⁺(M_n^◦) < n²` for the *pairwise-disjoint* obstruction integer of
-`thmH_dist_obstruction.md`. Unrestricted Lemma M is **FALSE** (counterexample:
-`65537 | G_△` at overlapping `n=64` triangle `(0,1,2),(0,17,35),(2,16,34)`).
-H≥3 fibres are automatically disjoint, so M◦ is the correct gate.
-Also banked: window is load-bearing for H; obstruction h≥3 ⇒ `p | M_n^◦` **[THM]**;
-`M_16^◦ = {17}` **[THM]** complete disjoint census; large edge-primes do not extend
-to a disjoint third leg (`[MEASURED]`).
+**For general `n` — two live gates (either closes Conj:SA):**
 
-Alternate (still open): prove `T(p) ≤ κ n` with absolute `κ` via ideal injection /
-`C_fibre = O(1)`.
+1. **Formula 11 lifts** (`exc_as_a_newton_fibre_count.md`): bound surviving
+   sign-lifts of level-`n/2` sum-collisions by `O(n³)`. Preferred: avoids M◦;
+   branch `A²=B²` already `O(n²)` unconditional.
+2. **Lemma M◦** (`thmH_dist_obstruction.md`): `P⁺(M_n^◦) < n²` on pairwise-disjoint
+   triangles ⇒ H_dist ⇒ occupancy form with `C=7`. Unrestricted Lemma M is **FALSE**
+   (`65537 | G_△` at overlapping `n=64` triangle).
+
+Also equivalent (main): Cor M′ sixth-moment bound; off-diagonal cosine sum over `W_off`.
 
 Do **not** reopen: automata/`𝔽₂` on the odd coordinate, AD/Lehmer, ESS, unit-rigidity,
-per-rep rates at large `n`, criticality-as-cause of the `n=64` spike (tested, not confirmed),
-unrestricted Lemma M.
+per-rep rates at large `n`, criticality-as-cause of the `n=64` spike, unrestricted
+Lemma M, Ising framings that vary `n` instead of `γ=w/n`, fermionic twist.
 
 ## Scripts
 
