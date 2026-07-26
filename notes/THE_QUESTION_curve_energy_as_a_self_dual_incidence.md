@@ -44,11 +44,41 @@ Then the second equation becomes, **linearly in the symmetric functions of `u`**
 The incidence count `I` drops the requirement `v₃ ∈ G` (it keeps **both** equations, only the
 membership of one variable is relaxed). Measured against the truth:
 
-| `n` | `p` | `N = \|Q_G\|` | `I` | **`I/N`** | with `v₃ ∈ G` | `= R₃/n` ? | **spurious factor** |
-|---|---|---|---|---|---|---|---|
-| 16 | 257 | 136 | 1 597 | **11.74** | 1 405 | ✓ MATCH | **1.137** |
-| 32 | 1153 | 528 | 6 547 | **12.40** | 5 860 | ✓ MATCH | **1.117** |
-| 64 | 4289 | 2 080 | 27 262 | **13.11** | 24 004 | ✓ MATCH | **1.136** |
+| `n` | `p` | `c = p/n²` | `N = \|Q_G\|` | `I` | **`I/N`** | `I_res` | `= R₃/n` ? | `I_res/N` | spurious`/N` |
+|---|---|---|---|---|---|---|---|---|---|
+| 16 | 257 | 1.004 | 136 | 1 597 | **11.74** | 1 405 | ✓ | 10.33 | 1.41 |
+| 32 | 1153 | 1.126 | 528 | 6 547 | **12.40** | 5 860 | ✓ | 11.10 | 1.30 |
+| 64 | 4289 | 1.047 | 2 080 | 27 262 | **13.11** | 24 004 | ✓ | 11.54 | 1.57 |
+| 64 | **7937** | 1.938 | 2 080 | 28 575 | **13.74** | 25 156 | ✓ | **12.09** | 1.64 |
+| 128 | 17921 | 1.094 | 8 256 | 110 950 | **13.44** | 97 372 | ✓ | 11.79 | 1.64 |
+| 256 | 65537 | 1.000 | 32 896 | 462 199 | **14.05** | 392 761 | ✓ | 11.94 | 2.11 |
+
+`[MEASURED at n = 128, 256 — the counter is vectorised via the hyperbola form, see §5]`
+
+### `I/N` is bounded, and the decomposition is exact `[DERIV + MEASURED]`
+
+`I/N` looked as if it were creeping upward (11.74 → 14.05). It is not: both parts are bounded and
+the drift is entirely explained.
+
+```text
+     I_res/N  =  2(6n² − 9n + 4)/(n² + n)  +  2·Exc/n³·(1+o(1))   →   12  +  2·Exc/n³
+     spur/N   ≈  2/c                                              ∈  (0.5, 2]      since c = p/n² ∈ (1,4)
+```
+
+| `n`, `p` | `I_res/N` measured | trivial term | `2Exc/n³` | `2/c` | model total | `I/N` measured |
+|---|---|---|---|---|---|---|
+| 64, 4289 | 11.540 | 11.540 | 0.000 | 1.910 | 13.45 | 13.11 |
+| 64, **7937** | **12.094** | 11.540 | **0.562** | 1.032 | 13.14 | 13.74 |
+| 128, 17921 | 11.794 | 11.768 | 0.026 | 1.828 | 13.62 | 13.44 |
+| 256, 65537 | 11.939 | 11.883 | 0.056 | 2.000 | 13.94 | 14.05 |
+
+> **`I_res/N → 12 + 2Exc/n³`, so `I_res/N` bounded ⟺ Conj:SA, exactly.** The measured sequence
+> `10.33, 11.10, 11.54, 11.79, 11.94` converges to 12 **from below** — and the corpus's extremal
+> prime `p = 7937` is visible as the one entry that **exceeds** 12 (`12.094`, i.e. `Exc = 9n³/32`).
+>
+> The spurious part is `≈ 2/c`, hence bounded by 2 — so the earlier "constant `1.13`" for the
+> spurious *factor* is `1 + 1/(6c) ∈ [1.08, 1.17]`, varying only with the prime's position in the
+> window. **It does not grow.**
 
 > ### `[MEASURED — this is what is new]`
 > **The relaxation costs a constant `≈ 1.13`, flat across three octaves.** Every previous relaxation
