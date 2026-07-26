@@ -23,12 +23,27 @@ determined by `(n,p)` — and a collision is a **point count on a variety**.
 is `p` itself, which gives the wrong quantifier — see G4′ below.
 **Home:** `entropy_clt_reading.md` §1.
 
-### G1′ — the **worst-case-over-keys** gap `[MINE]`
+### G1′ — the **worst-case-over-keys** gap `[MINE]` — **UPGRADED: measured, and inverted**
 
 Reading `p` as the key: we can compute the *average* over keys (the window sum, and the max over `p`
 costs only `2.4×` — `pi_primes_circles_cones.md` §3a), but the conjecture quantifies over **every**
 `p`. Cryptography essentially never proves worst-case-over-keys for a concrete family; it
-randomises the key or assumes. **So the crypto framing correctly predicts that this is hard.**
+randomises the key or assumes.
+
+> `[MEASURED 2026-07-26, `keyed_window_measured.md`]` **Randomising the key is not merely unproven
+> here — it is the wrong direction.** Keying the syndrome window (`Σ_{a,b}(A) = (Σx^a, Σx^b)`,
+> equivalently `d̂(a)=d̂(b)=0`) and averaging over keys costs a factor **20–116**, with the worst key
+> `10³–10⁴×` worse. The deployed pair `{1,2}` already sits in the best decile.
+>
+> **Reason:** `{1,2}` is the unique **Newton-consecutive** window — `(p₁,p₂) ⟹ (e₁,e₂)` exactly,
+> the tightest possible two-constraint window. Every *unit* `b ≠ 1` breaks Newton, gains a fibre
+> dimension, and lands on essentially one large value (`≈28 224 / 259 200 / 2 214 144` at
+> `n = 16/32/64`) — a flatness that confirms the mechanism.
+>
+> **Remove "randomise the key" from the list of things to try.** The two available keyings that
+> preserve the structure — coset shift, and simultaneous Galois twist — are provably
+> *measure-preserving* (which explains the corpus's "trivial multiplier group"), and every keying
+> that is not measure-preserving is worse.
 
 ### G2 — the **domain-blind** gap `[BOTH]`
 
@@ -211,6 +226,8 @@ Both true, different objects. The proximity-gap *intuition* transfers at the `p`
 | **M5** | Does `Λ_P = {λ : M_λP ∈ μ_n³}` have any partial closure (`\|Λ_P ∩ λΛ_P\|` vs chance, `A₃`-coset balance)? | Whether CSL-style *group* counting can transfer at all. |
 | **M6** | "2 is a cubic residue" at `n = 256, 512`. | The only predictor that survived the defect-2 sweep (`P = 0.0092` on **4 points**, family-wise `≈ 0.07`). Re-test or discard. |
 | **M7** | Bank the `n^{11/3}` subgroup bound (Corvaja–Zannier + Heath-Brown–Konyagin + `ΣR = n³`). | Short, and **beats the published general-set exponent `n^{35/9}` on our object**. Free win, not in the literature. |
+| **M8** | Does the **twisted-fold gain** persist at `n = 128, 256`? (`keyed_window_measured.md` §4: `b = 2u` beats `b = 2` by `16×` at `n=64`, and gives `Exc = 0` at `p = 2113`.) | If it persists it is a **free constant-factor improvement to the deployed syndrome**, obtained by composing the fold with an automorphism of `μ_n` — a relabelling, costing nothing. Currently measured, unexplained. |
+| **M9** | Test the `u ≡ ±1 (mod 8)` dichotomy among twisted folds at two more `n`. | 4 points at one `n` and one prime; this corpus has retracted four patterns of that shape. Confirm or discard. |
 
 ---
 

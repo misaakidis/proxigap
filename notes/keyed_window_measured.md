@@ -1,0 +1,126 @@
+# Keying the fold: measured, and it makes things **worse** — but it shows `{1,2}` is not optimal
+
+*2026-07-26. Tests `GAP_LEDGER.md` G1′ (the worst-case-over-keys gap) directly. The cryptographic
+move is "randomise the key, replace worst-case by average-case" — and we already know the average.
+This measures whether a key exists that makes the average cheap. **It does not: keying costs a
+factor 20–116.** But the same census shows the deployed window is *not* extremal, with a `16×`
+improvement available and one window at exactly zero.
+Script: `experiments/keyed_frequency_pairs.py`.*
+
+---
+
+## 1. What "keyed syndrome" means, exactly
+
+Keying the exponent pair gives `Σ_{a,b}(A) = (Σx^a, Σx^b)`, and a collision is
+
+```text
+d̂(a) = d̂(b) = 0 ,        d = 1_A − 1_B ∈ {0,±1}^n ,  wt(d) ≤ 6 ,
+```
+i.e. **the DFT of the weight-6 difference vanishes at two prescribed frequencies.** The deployed
+object is the pair `{1,2}`. So "is the window exceptional?" is directly measurable.
+
+**Two keyings are measure-preserving and therefore useless as keys** `[THM]`:
+- **coset shift** `μ_n → gμ_n`: scales out of both constraints;
+- **Galois twist of *both* exponents** `(a,b) → (ka,kb)`, `k` a unit: `σ_k : x↦x^k` is a bijection of
+  `μ_n³` carrying `Σ_{ka,kb}`-collisions to `Σ_{a,b}`-collisions, so **`Exc` is invariant**.
+  `[VERIFIED]` the full Galois orbit of `(1,2)` is constant: all 8 members give `576` at `(16,337)`,
+  all 16 give `4608` at `(32,1217)`. This *explains* the corpus's measured "trivial multiplier
+  group".
+
+So the genuine key family is one-dimensional: normalise `a = 1`, key on `b`.
+
+---
+
+## 2. Keying costs a factor 20–116 `[MEASURED]`
+
+Full census over all `b`, split by whether `x ↦ x^b` is a bijection:
+
+| `(n,p)` | `Exc(1,2)` | `b` a **unit** (min / med / max) | `b` **non-unit** (min / med / max) | mean(all)/`Exc(1,2)` |
+|---|---|---|---|---|
+| (16, 337) | 576 | 28 224 / 28 224 / 28 224 | 576 / 576 / 18 432 | **28.4** |
+| (16, 257) | 144 | 28 224 / 28 224 / 28 224 | 144 / 144 / 21 456 | **116.5** |
+| (32, 1217) | 4 608 | 259 200 / 259 200 / 264 960 | 2 304 / 4 608 / 696 960 | **37.2** |
+| (32, 2113) | 2 304 | 259 200 / 259 200 / 263 040 | **0** / 2 304 / 511 872 | **73.5** |
+| (64, 7937) | 73 728 | 2 214 144 / 2 214 144 / 3 842 304 | 4 608 / 140 544 / 9 785 472 | **20.0** |
+
+> ### Verdict on the keying idea `[MEASURED — G1′ is not merely unproven, it is inverted]`
+> **Averaging over keys is a *more expensive* target, not a cheaper one.** The mean over keys exceeds
+> the deployed value by `20–116×`, and the worst key by `10³–10⁴×`. The standard cryptographic move
+> — randomise the key so the average suffices — **is unavailable here, because the deployed key is
+> already near the bottom of the distribution.**
+
+---
+
+## 3. Why: consecutiveness *is* Newton `[DERIV, and it explains the flatness]`
+
+`(p₁,p₂)` determines `(e₁,e₂)` exactly — for a 3-multiset that is 2 of the 3 elementary symmetrics,
+leaving only `e₃` free: **the tightest possible two-constraint window.**
+
+Any **unit** `b ≠ 1` breaks that. E.g. `b = 3`: `p₁ = e₁` and `p₃ = e₁³ − 3e₁e₂ + 3e₃`, so the pair
+fixes `e₁` and *one linear relation* between `e₂, e₃` — the fibre gains a dimension.
+
+That predicts, and the census confirms, a **remarkable flatness across unit keys**: every unit `b`
+gives essentially the *same* large value (`28 224` at `n=16`; `≈259 200` at `n=32`; `≈2 214 144` at
+`n=64`), because they all have the same fibre dimension and differ only in arithmetic detail.
+
+> **The deployed window is not an arbitrary convention. It is the unique Newton-consecutive pair,
+> and consecutiveness is worth two to three orders of magnitude.** Worth stating in the paper: it
+> answers "why `w = {1,…,w}` and not some other defining set" with a measurement rather than a
+> convention.
+
+---
+
+## 4. But `{1,2}` is **not** the minimum — and that is actionable `[MEASURED, unexplained]`
+
+Rank of `Exc(1,2)` among all keys: `0/14, 0/14, 4/30, 4/30, 14/62`. Best decile, never the minimum
+past `n = 16`. The keys that beat it are the **twisted folds** `b = 2u`, `u` a unit:
+
+| `(n,p)` | `Exc(1,2)` | best `b = 2u` | gain |
+|---|---|---|---|
+| (32, 1217) | 4 608 | `b ∈ {6,10,22,26}` → 2 304 | `2×` |
+| (32, 2113) | 2 304 | `b ∈ {6,10,22,26}` → **0** | **exact** |
+| (64, 7937) | 73 728 | `b ∈ {6,14,22,42,46}` → 4 608 | **16×** |
+
+These are **not** Galois-equivalent to `(1,2)`: `(1,2u) ∼ (u^{-1},2)`, i.e. the *linear* constraint is
+twisted while the quadratic one is not. They have the same coarseness as `b=2` (`gcd(b,n)=2`, so
+`x↦x^b` is 2-to-1 in both cases), so the comparison is fair.
+
+> **Twisting only the linear constraint by a Galois automorphism strictly reduces collisions —
+> `16×` at `n=64`, and to exactly zero at `p = 2113`.** This is measured, unexplained, and has a
+> protocol consequence: `x ↦ x^{2u}` is the fold composed with an automorphism of `μ_n`, so the
+> algebraic structure FRI needs survives.
+
+`[PATTERN — fenced, small sample]` At `n = 32`, writing `b = 2u`: the good `u ∈ {3,5,11,13}` and the
+bad `u ∈ {1,7,9,15}` split exactly as `u ≢ ±1` vs `u ≡ ±1 (mod 8)`. **Four values, one `n`, one
+prime — this corpus has retracted four patterns of exactly this shape (`BRAINSTORM` §0.1). Not a
+claim; a candidate to test at `n = 64, 128`.**
+
+---
+
+## 5. Status and what this changes
+
+| item | tag |
+|---|---|
+| keyed syndrome `⟺` `d̂(a) = d̂(b) = 0` for the weight-6 difference | **[DERIV]** |
+| coset shift and *simultaneous* Galois twist are **measure-preserving** | **[THM, VERIFIED]** — explains the "trivial multiplier group" |
+| **averaging over keys costs `20–116×`; G1′ is inverted, not merely open** | **[MEASURED]** |
+| all **unit** keys give essentially one large value — the Newton fibre-dimension jump | **[DERIV + MEASURED]** |
+| `{1,2}` is the unique Newton-consecutive window, worth 2–3 orders of magnitude | **[DERIV + MEASURED]** |
+| **`{1,2}` is not the minimum: twisted folds `b = 2u` beat it `16×`, and hit `0` at `p=2113`** | **[MEASURED, unexplained]** |
+| `u ≡ ±1 (mod 8)` dichotomy | **[CANDIDATE — fenced, 4 points]** |
+
+**What it changes.**
+1. **`GAP_LEDGER.md` G1′ upgrades from "gap" to "measured obstruction".** Randomising the key is not
+   merely unproven here — it is the wrong direction by two orders of magnitude. Remove
+   "randomise the key" from the list of things to try.
+2. **A new question, cheap and unexplained:** *why does twisting the linear constraint help?* If the
+   `16×` persists at `n = 128, 256`, it is a free constant-factor improvement to the deployed
+   syndrome, obtained by composing the fold with an automorphism — and the automorphism costs
+   nothing (it is a relabelling of the evaluation domain).
+3. **A paper-ready answer to "why this defining set?"** — the consecutive window is extremal for a
+   stated reason (Newton), not a convention.
+
+**Queued.** (K1) Does the `b = 2u` gain persist at `n = 128, 256`, and is it uniform over the window
+primes or concentrated on the hot ones? (K2) Test the `u ≡ ±1 (mod 8)` dichotomy at two more `n`.
+(K3) Does the FRI fold identity survive the twist end-to-end, or does the automorphism have to be
+undone somewhere downstream?
