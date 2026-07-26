@@ -97,11 +97,13 @@ by **4** square-linked Norm types at `q ∈ {1217,1249,1409,2113}` with
 **Target [OPEN].** Prove: for `kind=both` and window monoprime `q`,
 
 ```text
-P( q | N(β)  |  odd_part(Nα)=q, kind=both ) ≪ 1/q
+P( q | N(β)  |  odd_part(Nα)=q, kind=both ) ≪ C/q
 ```
 
 (hence `≪ 1/n²` since `q ≍ n²`). Naive independent-heuristic density is `1/q`;
-emp at `n=32` gives ratio ~7× mean `1/q` globally, ~10–20× on the 4 active primes.
+emp at `n=32` gives ratio **~7×** mean `1/q` globally, **~10–20×** on the 4 active primes
+— and conditioned on eligibility (`|Res|≥q`) the excess is **~45×**
+(`c1_pi_newton_identity.md` §2h). The target needs the constant `C` (empirically `≲50`).
 
 ---
 
@@ -160,7 +162,7 @@ P(window-ready) = P(win mono) · P(fold OK | win mono)
 
 The fold step compresses window monoprime by factor **~230×** (99.56% rejected).
 
-**Target [OPEN — load-bearing for Conj:SA].**
+**Target [OPEN — load-bearing for Conj:SA on this route].**
 
 ```text
 W(n) := #{window-ready Aut-reps} ≪ n
@@ -169,6 +171,12 @@ W(n) := #{window-ready Aut-reps} ≪ n
 Emp: `W(16)=24`, `W(32)=608` full census (`W_auto=224`, `W_both=384`). If proved with
 `max_{p hot} K(p) ≪ n` (orbit mass per hot prime), then
 `Exc(p) = c · n · K(p) ≪ n³` since `c ∈ {9/8, 9/4}` [EMP §8.1].
+
+> **`[CORRECTION 2026-07-26]`** — `W(n)/n ∈ {1.5, 19, ≥16}` at `n=16,32,64` is
+> **`Θ(n)` scaling with constant ≈16–19**, not a refutation of `≪ n` (the `n=16` dip is the
+> ceiling artifact `W_both(16)=0`; see `c1_pi_newton_identity.md` §2f/§2l). The safer
+> load-bearing reduction is the **per-prime** form in §9 / `PROOF_PATH_conj_SA.md`:
+> `T = O(n)` Aut-orbits of `(Σ,Σ²)`-collisions (`c1_T_orbit_structure.md`).
 
 ---
 
@@ -253,6 +261,11 @@ Conj:SA: Exc(p) ≤ C·n³  for p ≡ 1 (mod n), p ∈ [n²,4n²]
 
 then `Exc(p) ≪ n³` since `Exc = c·n·K` with `c ∈ {9/8, 9/4}` bounded [EMP].
 
+> **Forward pointer (2026-07-26).** Item (1) is the global route; measured `W=Θ(n)` with
+> constant ≈16–19, so the *shape* is fine and only the constant is open. The cleaner
+> equivalent obligation is **`T = O(n)`** on Aut-orbits of `(Σ,Σ²)`-collisions — see §9 and
+> `notes/c1_T_orbit_structure.md` / `PROOF_PATH_conj_SA.md` §4c.
+
 **Reduction of (1).**
 
 ```text
@@ -276,12 +289,12 @@ sizes for ready types are `≤ n` in all observed cases. `[OPEN]` prove
 | result | strength | tag |
 |---|---|---|
 | Fold OK ⟺ `q|Nβ` on `both` branch | **exact char-0 lemma** | [THM] §2.1 |
-| `n=16`: 0/5408 window-`both` have `q|Nβ` | **exact emp rejection** | [EMP] |
+| `n=16`: 0/5408 window-`both` have `q|Nβ` | **size artifact** (one slot under `6^{n/4}`; 1.5% of reps clear `|Res|≥q`) — **not** a strongest input | [EMP, demoted 2026-07-26] |
 | `P(ready\|win mono) ≈ 0.0044` | ~230× compression | [EMP] |
 | `P(ready\|all) ≈ 5.5×10⁻⁴` stable `n=16,32` | annealed tail rate | [EMP] |
 | Hot detector exact at `n=16` | TP=2, FP=0 | [EMP] §7 |
-| `W(n) ≪ n` | **not proved**; emp 24 vs n=16 | [OPEN] |
-| `q|Nβ` density `≪ 1/q` | suggested, not proved | [OPEN] |
+| `W(n) ≪ n` | **Θ(n) with const ≈16–19** (not refuted); prefer per-prime `T=O(n)` (§9, `c1_T_orbit_structure.md`) | [OPEN / re-routed] |
+| `q|Nβ` density `≪ 1/q` | measured **7× / 45×** excess; target is `≪ C/q` | [OPEN] |
 
 **Net:** Conj:SA is **closer in formulation** — the load-bearing obstruction is
 isolated to **`W(n)`** and **`q|Nβ`** on the `both` tail — but **no unconditional

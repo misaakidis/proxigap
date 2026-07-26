@@ -307,6 +307,22 @@ form the thread has produced:
 
 That is `T` with no normalization ambiguity left, and it is directly computable at any `(n,p)`.
 
+### `[CONTINUATION 2026-07-26]` Theorem O — orbit sizes are 2-powers `[THM]`
+
+See `c1_T_orbit_structure.md`. Translations always preserve collisions; the translation-stabilizer
+of a 3-multiset pair has size `∈ {1,2}`; hence translation-orbits have size `∈ {n, n/2}`. Extra
+scalings (`c = 1+n/2`, …) may merge orbits, producing Aut-orbit sizes `∈ {n/2, n, 2n}`. Sharp
+reduction:
+
+```text
+Exc(p) ≤ (9/2)·T(p)·n²    and    Conj:SA  ⟺  sup T/n < ∞.
+```
+
+**Complete hot-prime census at `n=128` (30/30):** `max T/n = 1/16`, mean `T = 2.13`, bulk at
+`T=1`. **Not scattered.** At `n=256` top-5: `max T/n = 0.094` (at Fermat `65537`). Global max
+remains `T/n = 0.281` at `7937`. **Measured `T ≤ n/2` on every hot prime tested** — the
+ideal-count shaped bound that would close Conj:SA with `C = 9/4`, still unproved.
+
 ### The spike is exceptional again
 
 At `n=64`: `T = 18` for `7937` against `3` and `4` for `14657`, `15809`. Typical `T` runs
@@ -542,10 +558,14 @@ Worth as much as the positives — each is effort no one needs to spend again.
 | `Exc/n³ ≤ 0.29`, `n = 16…256` | **[MEASURED]** full windows |
 | fold OK ⟺ gas element at order `n/2` | **[MEASURED]** 5408/5408 + 1490/1490 |
 | **(E5′) unit-rigidity on the window stratum** | **[FALSE]** — 448/5632 at `n=16` (§4 correction) |
-| **`T = O(1)` orbits per hot prime** | **[OPEN] — the actual obligation** |
+| **`T = O(1)` orbits per hot prime** | **superseded** — obligation is `T = O(n)` (§4c) |
+| **Theorem O: orbit sizes `∈ {n/2,n,2n}`** | **[THM]** `c1_T_orbit_structure.md` |
+| **`T/n ≤ 1/16` on all 30 hot primes at `n=128`** | **[MEASURED]`** complete census |
+| **`T ≤ n/2` on every measured hot prime (`n≤256`)** | **[MEASURED]`** — closes Conj:SA if proved |
 | Weber `h⁺ = 1` ⟹ units are cyclotomic | **[THM]** for `n ≤ 256`; conjectural beyond |
 | orbit-size / one-type-per-`v₂` package | **[EMP]** `c1_chebotarev_exc.md` §6, not theorem |
-| Conj:SA | **[COND on `T = O(1)` + the EMP package]** |
+| STARK query/bit gains under covered strip | **[MEASURED]`** `stark_improvements_measured.md` |
+| Conj:SA | **[COND on `T = O(n)` + the EMP package]** |
 
 ---
 

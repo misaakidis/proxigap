@@ -1,16 +1,15 @@
 # HANDOFF — Information Crystals / Proximity Prize work
 
-*2026-07-22 (updated 2026-07-23). Orientation for a parallel agent, a future session, or the
+*2026-07-22 (updated 2026-07-26). Orientation for a parallel agent, a future session, or the
 user. Read this first. The discipline of this whole effort: state exactly what is PROVED, what is
 MEASURED, what is CONJECTURAL, and what is ANALOGY — and never let the (beautiful) physical framing
 masquerade as the contribution.*
 
-> **⭐ FOR C1 CONTINUATION, READ FIRST: `CAMPAIGN_STATE_AND_NEWMATH_INTUITION.md`** — the durable
-> distillation of where C1 stands (= Elliott–Halberstam for the Class-C monodromy family; ONE named
-> open lemma; the `C=4` moment-wall is now a two-sided theorem; the `w=2` case is d⁴-forced) and,
-> crucially, the **new-math intuition** (attack the TRACE not the dimension; it's a PERIOD problem not
-> a statistics one; the fixed-κ dodge; believe the self-averaging). That note + FLAGSHIP §6 are the
-> C1 spine.
+> **⭐ FOR C1 / Conj:SA CONTINUATION (2026-07-26): read `HANDOFF_2026-07-26.md` then
+> `HANDOFF_2026-07-26_evening.md`.** Orbit-structure Theorem O is banked
+> (`c1_T_orbit_structure.md`); obligation is `T=O(n)`; STARK gains measured in
+> `stark_improvements_measured.md`. For the older C1 spine also see
+> `CAMPAIGN_STATE_AND_NEWMATH_INTUITION.md` + FLAGSHIP §6.
 
 ## 1. THE PROJECT AND THE REAL CONTRIBUTION
 Context: Ethereum Foundation Proximity Prize; ePrint 2026/680 (worst-case Reed-Solomon list
