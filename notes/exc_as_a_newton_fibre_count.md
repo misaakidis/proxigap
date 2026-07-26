@@ -88,7 +88,82 @@ warning: a clean on/off at 30 primes dissolved at 400. This should be re-run at 
 2-adic structure is claimed — but if it holds it is a strong constraint, since `Exc = O(n³)` with
 `Exc ∈ 9·2^ℤ` would bound the exponent range to `O(log n)` values.
 
-## 6. Next
+## 6. Formula 10 — a shifted-divisor problem `[THM]`
+
+Both cubics have the same `e₁, e₂`, so they differ only in the constant term:
+
+```text
+f(X) = X³ − e₁X² + e₂X − e₃(A) ,   g(X) = X³ − e₁X² + e₂X − e₃(B)
+        ⟹   f − g  =  e₃(B) − e₃(A)  =  c ∈ F_p^× .
+```
+
+> **A collision is a pair of monic cubics, each totally split over `μ_n`, differing by a nonzero
+> constant.** When `A, B` are multiplicity-free this reads: **two monic cubic divisors of `X^n − 1`
+> over `F_p` whose difference is a nonzero constant.** (With repeats, `f_A ∤ X^n−1` since `X^n−1` is
+> squarefree — only the radical divides it, so the divisor phrasing needs the `o(A)=6` case.)
+
+Since `f − c` is monic cubic, it splits over `μ_n` iff `f` attains `c` at three points of `μ_n`. So
+with `N_c = |f^{-1}(c) ∩ μ_n| ∈ {0,1,2,3}` (bounded by 3 because `f` is cubic), and
+`n_k = #{c : N_c = k}`:
+
+```text
+n₁ + 2n₂ + 3n₃ = n
+n₁ + 4n₂ + 9n₃ = P₂(f) := #{(a,b) ∈ μ_n² : f(a)=f(b)}
+n₁ + 8n₂ + 27n₃ = P₃(f) := #{(a,b,c) ∈ μ_n³ : f(a)=f(b)=f(c)}
+```
+
+Three equations, three unknowns — solving for the only one that matters:
+
+```text
+n₃(f) = [ P₃(f) − 3P₂(f) + 2n ] / 6 ,     collisions at f  =  n₃(f) − 1
+```
+
+(the `−1` removes `c = 0`, which is `A` itself). So `Exc` is a **third moment of fibre sizes** of the
+map `f : μ_n → F_p`. Consistency check on the algebra: for distinct `a,b,c`, subtracting the pairwise
+conditions gives `(a−c)(a+b+c−e₁) = 0`, hence `a+b+c = e₁`, and back-substituting gives
+`ab+bc+ca = e₂` — the collision condition recovered exactly.
+
+---
+
+## 7. Formula 11 — fold descent, and it meets the cosine route `[THM + MEASURED 11/11]`
+
+The second condition says the 3-multisets `A², B² ⊂ μ_{n/2}` have equal sum. Split on whether they
+are **equal as multisets**:
+
+**(i) `A² = B²`.** Then `A, B` are different square-root choices of one `w`-multiset, so
+`Σ_i(ε_i − ε′_i)√w_i = 0` with coefficients in `{0,±2}`; halving gives a vanishing sub-sum.
+`|S|=2` forces `w₁=w₂`; `|S|=3` is a **3-term vanishing sum** `x₁+x₂+x₃ = 0` in `μ_n` — which `G1`
+kills in characteristic zero for `n` a 2-power, so this branch is purely char-`p`. Writing
+`Z₃(n,p) = #{(x₁,x₂,x₃) ∈ μ_n³ : Σx = 0} = n·#{u ∈ μ_n : 1+u ∈ μ_n}`, the branch is **trivially
+`O(n²)`** — `(x₁,x₂)` determines `x₃`, so `Z₃ ≤ n²`, no Weil needed. **Within budget unconditionally.**
+
+**(ii) `A² ≠ B²`.** Then `(A², B²)` is a nontrivial **sum-collision one level down**, in `μ_{n/2}`,
+together with a sign-lifting condition `Σ_A = Σ_B`.
+
+`[MEASURED 11/11, both full windows]` The branches separate perfectly, and branch (i) is empty
+exactly when `Z₃ = 0`:
+
+| `n` | `p` | collisions | `A²=B²` | `A²≠B²` | `Z₃` |
+|---|---|---|---|---|---|
+| 16 | 257 | 8 | **8** | 0 | **48** |
+| 16 | 337 | 16 | 0 | 16 | 0 |
+| 32 | 1217 | 64 | 0 | 64 | 0 |
+| 32 | 1249…4001 (8 primes) | 32 | 0 | 32 | 0 |
+
+At `p=257` the whole excess is branch (i), and `Z₃/6 = 8` matches the collision count exactly — one
+collision per unordered vanishing triple. At the other 10 primes `Z₃ = 0` and branch (i) is empty.
+
+> **The two routes converge.** Branch (ii) is exactly the set `W = {w ∈ μ_{n/2}⁶ : Σ_{123}w = Σ_{456}w}`
+> of `exc_is_a_sixth_moment.md` Formula 6, and the `2⁶` sign choices are that formula's `ε`-sum. So
+> the fold descent and the cosine reduction are **the same decomposition**, reached independently:
+> `≈5n⁴` candidate lifts of which `O(n³)` may survive — the same factor `n`.
+
+**Net:** `Exc = O(n²) + #{surviving lifts}`, with the first term unconditional. All difficulty is the
+lifting condition on level-`n/2` sum-collisions.
+
+---
+
+## 8. Next
 
 1. Re-run §3–§5 at `n=64` (feasible: `n³/6 ≈ 43k` multisets per prime) — does the "exactly two per
    fibre" structure and the `9·2^b` quantisation survive?
