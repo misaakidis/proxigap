@@ -104,10 +104,24 @@ def lint(data):
                             f"{cid}: {st} rests on MEASURED {e['to']} "
                             f"without emp_flag")
 
-        # (4) homes and code resolve
+        # (4) homes and code resolve — and the home actually contains the claim.
+        # Path-existence alone is too weak: a home can point at a real file that
+        # says nothing about the claim, which is how a row ends up sourced to the
+        # wrong note and nobody notices.
         home = (c.get("home") or "").split("#")[0]
-        if home and home != "-" and not os.path.exists(os.path.join(ROOT, home)):
-            problems.append(f"{cid}: home not found: {home}")
+        if home and home != "-":
+            if not os.path.exists(os.path.join(ROOT, home)):
+                problems.append(f"{cid}: home not found: {home}")
+            elif c.get("home_anchor"):
+                try:
+                    with open(os.path.join(ROOT, home), errors="replace") as fh:
+                        body = fh.read()
+                    if c["home_anchor"] not in body:
+                        problems.append(
+                            f"{cid}: home {home} does not contain anchor "
+                            f"{c['home_anchor']!r}")
+                except OSError as exc:
+                    problems.append(f"{cid}: cannot read home {home}: {exc}")
         for path in c.get("code", []):
             if not os.path.exists(os.path.join(ROOT, path)):
                 problems.append(f"{cid}: code not found: {path}")

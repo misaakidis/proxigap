@@ -28,17 +28,17 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 > Theta(n^3), not o(n^3) - the conjecture is about a CONSTANT. Every `<<` target in the earlier campaign was the wrong shape of claim.
 
-> **4 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+> **5 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
 | **the conjecture** | LENS | Conj:SA — Exc(p) <= C*n^3 for p = 1 mod n, p in [n^2, 4n^2] | — | □ OPEN | `notes/PROOF_PATH_conj_SA.md` | `experiments/c1_exc_full_window.py` |
-| **orbit factorisation** | COMPONENT | Exc(p) = n * K_orb(p) | — | ■ THM | `notes/c1_chebotarev_exc.md` | — |
-| **orbit-count reduction** | COMPONENT | Exc(p) <= (9/2)*T(p)*n^2, hence Conj:SA <=> sup T/n < infinity | — | ■ THM | `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py` |
+| **orbit factorisation** | COMPONENT | Exc(p) = n * K_orb(p) | — | ■ THM ↦ superseded by `SA.RED.CONST` | `notes/c1_chebotarev_exc.md` | — |
+| **orbit-count reduction** | COMPONENT | Exc(p) <= (9/2)*T(p)*n^2, hence Conj:SA <=> sup T/n < infinity | — | ■ THM ↦ superseded by `SA.OBLIG.CORRECTED` | `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py` |
 | **odd coordinate** | COMPONENT | Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u | — | □ OPEN | `notes/PROOF_PATH_conj_SA.md` | — |
 | **-** | LENS | Littlewood-Offord / inverse-LO cannot apply: it is asymptotic in k while ours is frozen at k=6, where Erdos's bound is weaker than the trivial 2^6 and fails over F_p | — | ✗ REFUTED ✗ **do not retry** | `notes/littlewood_offord_sweep_closed.md` | — |
 | **-** | LENS | The gcd/Bugeaud-Corvaja-Zannier route is closed: BCZ is ineffective, the 2026 effective paper has the quantifiers backwards, and Bi-Cheng-Rojas is n^{8/5} in the wrong direction | — | ✗ REFUTED ✗ **do not retry** | `notes/gcd_sweep_and_kronecker_mod_p.md` | — |
-| **-** | LENS | Height/Mahler depletion is refuted: collision polynomials have ordinary Mahler measure (+1.07 sd at n=32, -0.26 sd at n=64; sign flips are noise) | — | ✗ REFUTED ✗ **do not retry** | `notes/paper_background_pre_session.md` | — |
+| **-** | LENS | Height/Mahler depletion is refuted: collision polynomials have ordinary Mahler measure (+1.07 sd at n=32, -0.26 sd at n=64; sign flips are noise) | — | ✗ REFUTED ✗ **do not retry** | `notes/depletion_refuted_mahler_is_the_wrong_invariant.md` | — |
 | **fermionic sector** | DUAL | The Pauli-exclusion / spin-1/2 mapping onto the gas is EXACT, and it cannot help | — | ■ THM ▨ terminal | `notes/pauli_and_spin_half.md` | — |
 | **weighted homogeneity** | LENS | Homogeneity is soft — weighted homogeneity (weights 1,2) substitutes exactly, but the obstruction relocates to the coset cap h <= (p-1)/\|G\| ~ n | — | ■ THM ▨ terminal | `notes/VM_homogeneity_and_coset_cap.md` | — |
 | **criticality story** | LENS | The n_c ~ 52 eligibility crossover does NOT demonstrably cause the n=64 peak in Exc/n^3 and T | — | ✗ REFUTED ✗ **do not retry** | `notes/PROOF_PATH_conj_SA.md` | `experiments/c1_window_exponent.py` |
@@ -46,12 +46,17 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **unit rigidity** | COMPONENT | (E5') On the window-monoprime stratum the only units u with alpha, u*alpha in S are torsion | — | ✗ REFUTED ✗ **do not retry** | `notes/PROOF_PATH_conj_SA.md` | — |
 | **the banked record** | COMPONENT | Best unconditional bounds are Exc = O(n^{11/3}) [THM, Corvaja-Zannier] and O(n^{18/5}) [THM mod referee], so the remaining gap to Cn^3 is n^{3/5}, NOT one factor of n | — | ■ THM | `notes/THE_OBJECT_AND_THE_GAP.md` | — |
 | **second-moment form** | LENS | Conj:SA contains no max: since sum_z h = M, Conj:SA <=> sum_z h(z)^2 = O(M) <=> E_{A ~ Unif(3-multisets)}[h(Sigma(A))] = O(1). The l^infinity/max-over-fibres difficulty is real for Lambda_max and ABSENT here, so h_max <= K is a pointwise strengthening the target does not need | = `SA.TARGET` | ■ THM | `notes/hmax_matching_reformulation.md` | — |
+| **window sum** | LENS | The WINDOW SUM sum_p Exc/n^3 = 0.176, 0.668, 0.659, 0.281, 0.220 is the only stable statistic - bounded and non-monotone across five octaves. The max and mean are too noisy: the max's pairwise log-log exponents swing 3.00, 4.00, 0.17 and the data cannot separate n^{5/2} from n^3 | — | ▨ MEASURED | `notes/GAP_LEDGER.md` | `experiments/c1_exc_full_window.py` |
+| **growth rate** | LENS | Exc = Theta(n^3), not o(n^3) | — | ✗ REFUTED ✗ **do not retry** | `notes/PROOF_PATH_conj_SA.md` | — |
+| **corrected reduction constant** | COMPONENT | Exc = 2 * sum over colliding pairs of o(A)o(B), hence 2*K_class <= Exc <= 72*K_class - there is NO factor n. The banked Exc = c*n*K_class with c in {9/8, 9/4} is FALSE; c = 72/n | — | ■ THM | `notes/c1_chebotarev_exc.md` | — |
+| **interval control** | SPECIALISATION | EXTERNAL CALIBRATION: run the identical functional over an interval [1,N] instead of mu_n and Conj:SA is FALSE by exactly one log - Exc ~ (18/pi^2) N^3 log N - with h_max UNBOUNDED (3, 6, 12 at N = 20, 80, 320). Eliminating x_3 gives the Eisenstein form x_1^2 + x_1x_2 + x_2^2 (disc -3), G(z) is a representation number by it, and sum_{m<=X} r(m)^2 ~ X log X: the log is the second moment of a divisor/class-number sum | — | ▨ MEASURED | `notes/PENDING_INSIGHTS_2026-07-26.md` | — |
+| **LP bound** | LENS | Delsarte / Cohn-Elkies with a 2-adic majorant cannot help: R_3 = p^{-2} sum \|S\|^6 EXACTLY, so the LP is tight at Fhat = p^{-2} and strictly lossy for every other admissible F | — | ✗ REFUTED ✗ **do not retry** | `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md` | — |
 
 ## `Lambda_max` — worst-case list size past the Johnson radius
 
 > The security-relevant quantity. Reads as equivocation of the syndrome channel in the IT lens.
 
-> **6 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+> **5 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
@@ -64,9 +69,13 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **bypass, priced** | LENS | Jo's general past-Johnson route (ePrint 2026/1432) never mentions Lambda_max and bypasses C1 completely | — | ▧ DERIV | `notes/PROOF_PATH_conj_SA.md` | — |
 | **within-block injectivity** | COMPONENT | Lambda_max <= 2^{n-d_0} unconditionally at every z in the open window - a non-trivial IT upper bound saving Theta(n) bits | — | ■ THM | `notes/injectivity_inequality.md` | — |
 | **no-free-lunch** | LENS | Repaired fence: generic entropy functionals are uninformative at the REQUIRED PRECISION - certifying Lambda_max = poly(n) via near-uniformity needs KL(P_Z\|\|Unif) <~ (Lambda_max/C(n,m))^2, which no entropy inequality certifies without computing the arithmetic | — | ▧ DERIV | `notes/INFORMATION_THEORY_LENS.md` | — |
-| **B-fold additive energy of explicit sets** | LENS | Bounding Lambda_max <=> exhibiting a decoder with O(log n) bits of advice; one block eliminates unconditionally, k blocks eliminate to O(1) IFF the block syndrome sets Y_j subset F_p^w lack additive structure, and iterating to all B blocks IS (R*) | — | ▧ DERIV | `notes/injectivity_inequality.md` | — |
+| **B-fold additive energy of explicit sets** | LENS | Bounding Lambda_max <=> exhibiting a decoder with O(log n) bits of advice; one block eliminates unconditionally, k blocks eliminate to O(1) IFF the block syndrome sets Y_j subset F_p^w lack additive structure, and iterating to all B blocks IS (R*) | — | ✗ REFUTED ✗ **do not retry** | `notes/injectivity_inequality.md` | — |
 | **the missing implication** | COMPONENT | Conj:SA does NOT deliver C1: Exc is an l^2 functional and Lambda_max is l^infinity; Conj:SA is the (kappa,w)=(3,2) rung-0 case while C1 needs kappa=w=Theta(n). The only route out (Cauchy) gives Lambda_max(3) << n^{3/2}, WORSE than the free unconditional Lambda_max(3) <= floor(n/3) | — | □ OPEN | `notes/GAP_LEDGER.md` | — |
 | **subfield confinement of Gamma** | LENS | Subfield confinement: for c in RS[F_q], f_1,f_2 in F_p^n, gamma in F_q, expanding in an F_p-basis gives c_i = gamma_i*f_2 on T for i>=1, so gamma not in F_p forces \|T\| <= m_2. Hence a > m_2 implies Gamma subset F_p, i.e. \|Gamma\| <= p = q^{1/e} | — | ▧ DERIV | `notes/anchored_ladder_field_design.md` | — |
+| **moment-order barrier** | COMPONENT | Theorem T3 (elementary, unconditional): max_{f_2} X <= (\|F\|*E[X^r])^{1/r} with \|F\| = Theta(q^{n-k}) and mu = A(a) = q^{-Theta(n)} loses q^{(n-a+1)/r}, EXPONENTIAL for any bounded r. Poly requires r = Omega(n) moments, so NO bounded-order moment - including the second - can control worst-case \|Gamma\|, even with exact Poisson concentration | — | ■ THM | `notes/STATUS_high_degree_line_sector.md` | — |
+| **identification** | COMPONENT | HOLE 1 - the identification \|Gamma\| = N_{4j}(z) is asserted, not proved | — | □ OPEN | `notes/STATUS_high_degree_line_sector.md` | — |
+| **m-uniformity** | COMPONENT | HOLE 2 - m-uniformity: Conj:SA is m=3 and C1 needs m = 4j up to Theta(n). There is NO transport theorem in m anywhere in the corpus; monotonicity in w and complement duality m <-> n-m both fail to move m upward | — | □ OPEN | `notes/THE_RESIDUE.md` | — |
+| **rung j=2 of (N)** | SPECIALISATION | THE CORRECTLY-TYPED NEXT TARGET: max_z N_8(z) <= poly(n) - block-free 8-subsets of mu_{2^v} with prescribed (e_1, p_2). Same field, same domain, SAME syndrome map as Conj:SA, but max_z not sum_z(.)^2 and \|S\| = 4j not 3 | — | □ OPEN | `notes/STATUS_convolution_residual_inequality.md` | — |
 
 ## `R_3` — third signed energy on mu_n
 
@@ -92,6 +101,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **census** | LENS | T <= n/2 on every hot prime measured (n <= 256); complete n=128 census 30/30 gives max T/n = 1/16, mean T = 2.13 | — | ▨! EMP | `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py` |
 | **obligation, v1** | COMPONENT | (superseded) The obligation is T = O(1) Aut-orbits per hot prime | — | ▧ DERIV ↦ superseded by `SA.RED.ORBIT` | `notes/PROOF_PATH_conj_SA.md` | — |
 | **free torus quotient** | LENS | At n = 2^v the dilation action (weight (1,2) on (e_1,e_2), weight 3 on e_3) has gcd(3,n)=1 so lambda -> lambda^3 is a bijection and no lambda != 1 stabilises a syndrome with e_1e_2 != 0; combined with inversion (weight (1,1), transverse) the two generate a 2-torus acting FREELY on the non-degenerate syndrome locus. '3 does not divide n' is exactly 'the dilation stabiliser vanishes' | — | ▧ DERIV | `notes/hmax_matching_reformulation.md` | — |
+| **the obligation, corrected** | COMPONENT | Conj:SA <=> T_trans = O(n^2), equivalently sum_z C(h,2) = O(n^3) - 'O(1) collision partners per multiset ON AVERAGE'. Provable today: <= n^4/12 by e_3-indexing. Measured: ~0.27 n^2. The gap is the factor n and nothing else | — | ■ THM | `notes/c1_T_orbit_structure.md` | — |
 
 ## `f` — residue degree ord_n(p) - the type stratum's spine
 
@@ -106,12 +116,15 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 > The most volatile quantity in the corpus - its target has moved four times. Do not build on it yet.
 
+> **2 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
 | **matching** | LENS | h_max = 2 across all window primes measured, i.e. the collision graph is a MATCHING, giving C = 6 | — | ▨! EMP ↦ superseded by `OBJ.HMAX.THREE` | `notes/hmax_matching_reformulation.md` | — |
 | **rate model** | LENS | h_max <= 2 is probably FALSE; the right target is h_max <= 3 (C = 12). The k-fold rate model calibrated at k=2 to 6% gives an n-INDEPENDENT k=3 rate, so the first triple is expected at n ~ 2^15 | — | ▧ DERIV | `notes/hmax_matching_reformulation.md` | — |
 | **3 \| n specialisation** | SPECIALISATION | h_max = n/3 exactly when 3 \| n, via the orbit {x, x*w, x*w^2} | — | ■ THM | `notes/hmax_matching_reformulation.md` | — |
 | **counterexample at n=88** | SPECIALISATION | An exotic mod-p TRIPLE exists at n=88, p=19273/29921, verifiably not a Z-relation (no antipodal matching); 88 fibres form one dilation orbit | — | ▨ MEASURED | `notes/exotic_triple_exhibited_n88.md` | — |
+| **target mis-pricing** | LENS | h_max <= 3 is the WRONG target - over-strong by a factor n. Conj:SA needs only sum_z C(h,2) = O(n^3), and Poisson gives ~n^2/72, so the l^1 target has a full factor n of cushion nobody is aiming at. Swapping the l^infinity statement h<=2 for the l^infinity statement h<=3 misses this entirely | — | ■ THM | `notes/thmH_implies_conj_SA.md` | — |
 
 ## `v_2` — 2-adic coordinate of a window-ready norm
 

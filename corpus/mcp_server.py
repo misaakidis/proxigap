@@ -170,6 +170,24 @@ def t_add_link(args):
     return {"ok": True, "edge": edge, "from": src}
 
 
+def t_update_claim(args):
+    """Patch fields on an existing claim. Rejected if the result fails lint."""
+    data = load()
+    cid = args.pop("id")
+    claims = data["claims"]
+    if cid not in claims:
+        return {"error": f"unknown claim {cid}"}
+    before = dict(claims[cid])
+    claims[cid].update({k: v for k, v in args.items() if v is not None})
+    problems = [p for p in build.lint(data) if p.startswith(cid)]
+    if problems:
+        claims[cid] = before
+        return {"error": "rejected, would violate invariants", "problems": problems}
+    save(data)
+    regenerate(data)
+    return {"ok": True, "id": cid, "changed": sorted(args)}
+
+
 def t_remove_link(args):
     """Drop an edge — needed after a refutation orphans the claims that rested on it."""
     data = load()
@@ -317,6 +335,19 @@ TOOLS = [
                        "description": "hypothesis, for a conditional implication"},
              "fence": {"type": "string"}},
          "required": ["from_id", "to_id", "kind"]}, t_add_link),
+    ("update_claim", "Patch fields on an existing claim; rejected if lint would fail.", {
+        "type": "object", "properties": {
+            "id": {"type": "string"}, "statement": {"type": "string"},
+            "status": {"type": "string"}, "home": {"type": "string"},
+            "home_anchor": {"type": "string",
+                            "description": "verbatim substring that must appear in "
+                                           "the home file — guards against a row "
+                                           "sourced to the wrong note"},
+            "why_closed": {"type": "string"}, "scale": {"type": "string"},
+            "null": {"type": "string"}, "technique": {"type": "string"},
+            "payoff": {"type": "string"}, "note": {"type": "string"},
+            "volatility": {"type": "integer"}},
+        "required": ["id"]}, t_update_claim),
     ("remove_link", "Drop an edge. Needed after a refutation orphans its dependents.", {
         "type": "object", "properties": {
             "from_id": {"type": "string"}, "to_id": {"type": "string"},

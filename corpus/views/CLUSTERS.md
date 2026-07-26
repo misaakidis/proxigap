@@ -10,15 +10,16 @@ mindmap
         □ C1.RESIDUE
         □ SA.TARGET
       reduction chain
-        ■ SA.RED.EXC
+        ■ SA.OBLIG.CORRECTED
+        ■ SA.RED.CONST
         ■ SA.RED.KCLASS
-        ■ SA.RED.ORBIT
         ■ SA.THM.O
       the frontier
         ✗ SA.E5PRIME
         ▨! SA.MEAS.TN
         □ SA.ODD.E
         □ SA.OPEN.T
+        ▨ SA.WINDOWSUM
       v_2 coordinate
         ■ SA.V2.LENSES
         ■ SA.V2.THMN
@@ -47,6 +48,7 @@ mindmap
         ■ NEG.CERTIFY
       closed techniques
         ✗ NEG.CRITICALITY
+        ✗ NEG.DELSARTE
         ✗ NEG.DEPLETION
         ✗ NEG.GCD
         ✗ NEG.LO
@@ -56,10 +58,12 @@ mindmap
         ■ NEG.PAULI
     reframe
       shortcuts
+        ▨ CALIB.INTERVAL
         ■ REFRAME.NOMAX
         ▧ REFRAME.SUBFIELD
         ▧ REFRAME.TORUS
-        ▧ REFRAME.YJ
+        ✗ REFRAME.YJ
+        □ TARGET.N8
     the bridge
       compressor reading
         ✗ OBJ.SIGMA.HASH
@@ -70,9 +74,13 @@ mindmap
         ■ OBJ.HMAX.SPEC3
         ▧ OBJ.HMAX.THREE
         ▨ OBJ.HMAX.TRIPLE88
+        ■ OBJ.HMAX.WRONGTARGET
       the frontier
+        □ GAP.IDENT
+        □ GAP.MUNIFORM
         □ GAP.SA.TO.C1
         ■ OBJ.EXC.RECORD
+        ■ T3.MOMENT.BAR
     type stratum
       splitting chart
         ■ TYPE.F
@@ -85,8 +93,8 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | C1 | `C1.RESIDUE`, `SA.TARGET` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/PROOF_PATH_conj_SA.md` | `experiments/c1_exc_full_window.py` |
-| reduction chain | `SA.RED.EXC`, `SA.RED.KCLASS`, `SA.THM.O`, `SA.RED.ORBIT` | `notes/PROOF_PATH_conj_SA.md`, `notes/c1_T_orbit_structure.md`, `notes/c1_chebotarev_exc.md` | `experiments/c1_T_orbit_count.py` |
-| the frontier | `SA.OPEN.T`, `SA.MEAS.TN`, `SA.ODD.E`, `SA.E5PRIME` | `notes/PROOF_PATH_conj_SA.md`, `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py` |
+| reduction chain | `SA.RED.KCLASS`, `SA.THM.O`, `SA.RED.CONST`, `SA.OBLIG.CORRECTED` | `notes/PROOF_PATH_conj_SA.md`, `notes/c1_T_orbit_structure.md`, `notes/c1_chebotarev_exc.md` | `experiments/c1_T_orbit_count.py` |
+| the frontier | `SA.OPEN.T`, `SA.MEAS.TN`, `SA.ODD.E`, `SA.E5PRIME`, `SA.WINDOWSUM` | `notes/GAP_LEDGER.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py`, `experiments/c1_exc_full_window.py` |
 | v_2 coordinate | `SA.V2.THMN`, `SA.V2.LENSES` | `notes/PROOF_PATH_conj_SA.md` | — |
 
 ### foundation
@@ -110,14 +118,14 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | bypasses | `NEG.CERTIFY`, `BYPASS.SCOPE`, `BYPASS.JO` | `notes/PROOF_PATH_conj_SA.md` | — |
-| closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY` | `notes/PROOF_PATH_conj_SA.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/littlewood_offord_sweep_closed.md`, `notes/paper_background_pre_session.md` | `experiments/c1_window_exponent.py` |
+| closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE` | `notes/PROOF_PATH_conj_SA.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md` | `experiments/c1_window_exponent.py` |
 | true dead ends | `NEG.PAULI`, `NEG.HOMOGENEITY`, `NEG.AUTOMATA` | `notes/PROOF_PATH_conj_SA.md`, `notes/VM_homogeneity_and_coset_cap.md`, `notes/pauli_and_spin_half.md` | — |
 
 ### reframe
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| shortcuts | `REFRAME.YJ`, `REFRAME.NOMAX`, `REFRAME.TORUS`, `REFRAME.SUBFIELD` | `notes/anchored_ladder_field_design.md`, `notes/hmax_matching_reformulation.md`, `notes/injectivity_inequality.md` | — |
+| shortcuts | `REFRAME.YJ`, `REFRAME.NOMAX`, `REFRAME.TORUS`, `REFRAME.SUBFIELD`, `TARGET.N8`, `CALIB.INTERVAL` | `notes/PENDING_INSIGHTS_2026-07-26.md`, `notes/STATUS_convolution_residual_inequality.md`, `notes/anchored_ladder_field_design.md`, `notes/hmax_matching_reformulation.md`, `notes/injectivity_inequality.md` | — |
 
 ### the bridge
 
@@ -125,8 +133,8 @@ mindmap
 |---|---|---|---|
 | compressor reading | `OBJ.SIGMA.HASH` | `notes/round_synthesis_fri_compressor_transformations.md` | — |
 | fold descent | `OBJ.R3.FOLDID`, `OBJ.R3.TRIVIAL` | `fold_descent.md`, `notes/littlewood_offord_sweep_closed.md` | — |
-| h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88` | `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md` | — |
-| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD` | `notes/GAP_LEDGER.md`, `notes/THE_OBJECT_AND_THE_GAP.md` | — |
+| h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88`, `OBJ.HMAX.WRONGTARGET` | `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md`, `notes/thmH_implies_conj_SA.md` | — |
+| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM` | `notes/GAP_LEDGER.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md` | — |
 
 ### type stratum
 

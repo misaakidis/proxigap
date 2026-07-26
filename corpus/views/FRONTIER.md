@@ -13,6 +13,9 @@ Only `OPEN` obligations and `EMP` flags (measured results currently load-bearing
 | `SA.OPEN.T` | Bound the number of Aut-orbits of (Sigma,Sigma^2)-collisions at a hot prime, independently of Exc | `SA.RED.ORBIT` | `notes/c1_T_orbit_structure.md` |
 | `SA.ODD.E` | Lemma E — control the odd coordinate: classify sum_{A'} zeta^{a'} - sum_{B'} zeta^{b'} = u*(sum_A zeta^a - sum_B zeta^b) for a unit u | `SA.TARGET` | `notes/PROOF_PATH_conj_SA.md` |
 | `GAP.SA.TO.C1` | Conj:SA does NOT deliver C1: Exc is an l^2 functional and Lambda_max is l^infinity; Conj:SA is the (kappa,w)=(3,2) rung-0 case while C1 needs kappa=w=Theta(n). The only route out (Cauchy) gives Lambda_max(3) << n^{3/2}, WORSE than the free unconditional Lambda_max(3) <= floor(n/3) | — | `notes/GAP_LEDGER.md` |
+| `GAP.IDENT` | HOLE 1 - the identification \|Gamma\| = N_{4j}(z) is asserted, not proved | — | `notes/STATUS_high_degree_line_sector.md` |
+| `GAP.MUNIFORM` | HOLE 2 - m-uniformity: Conj:SA is m=3 and C1 needs m = 4j up to Theta(n). There is NO transport theorem in m anywhere in the corpus; monotonicity in w and complement duality m <-> n-m both fail to move m upward | — | `notes/THE_RESIDUE.md` |
+| `TARGET.N8` | THE CORRECTLY-TYPED NEXT TARGET: max_z N_8(z) <= poly(n) - block-free 8-subsets of mu_{2^v} with prescribed (e_1, p_2). Same field, same domain, SAME syndrome map as Conj:SA, but max_z not sum_z(.)^2 and \|S\| = 4j not 3 | `GAP.MUNIFORM` | `notes/STATUS_convolution_residual_inequality.md` |
 
 ## EMP flags — measured, but load-bearing
 
