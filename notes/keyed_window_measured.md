@@ -173,3 +173,59 @@ determinant is nonzero for `x ≠ y`. **The twisted code is `[n, n−2, 3]` MDS 
 **Queued.** (K2) the `u ≡ ±1 (mod 8)` dichotomy at two more `n`. **(K3, now the gate)** does any
 form of the fold identity survive a non-consecutive MDS cyclic defining set? (K4) is the
 prime-dependence of the optimal `u` predictable, or another counting-generic null?
+
+---
+
+## 7. `[RUN]` Half the "hot primes" are artifacts of the `{1,2}` window — and this is **not** a new FRI
+
+### 7a. The monotonicity that makes the twist legitimate — *at deployed `w`, not at `w=2`*
+
+A **coarser** syndrome upper-bounds a finer one: `T ⊆ T' ⟹ Exc_{T'} ≤ Exc_T`. The deployed RS code
+has `w = (1−ρ)n` parity checks, and the reduction **truncates to two**. So *any* 2-subset
+`{a,b} ⊆ {1,…,w}` gives a valid bound, and one may take
+
+```text
+Exc_full  ≤  min over 2-subsets T of  Exc_T .
+```
+At `ρ = 1/4`, `w = 0.75n`, so `{1,2u}` qualifies for every `u ≤ 0.375n`.
+
+> `[FENCE — this does not apply at `w = 2` in isolation]` The `w=2` code has *only* the two checks
+> `{1,2}`; using `{1,6}` there is a **different code**, not a sub-syndrome. The reading above is
+> valid only because `w=2` is a **truncation of the deployed syndrome**, and the claim is
+> "truncate to a better pair". **Whether the reduction is free to choose the pair is exactly the
+> untraced gate (K3′).**
+
+### 7b. Measured: `min over twists`, all hot primes `[MEASURED]`
+
+| `n` | hot through `{1,2}` | **certify `Exc = 0`** via some twist | worst `Exc(1,2)/n³` | worst `min_T/n³` | gain |
+|---|---|---|---|---|---|
+| 32 | 9 | 1 (11 %) | 0.1406 | 0.0703 | `2.0×` |
+| 64 | 17 | **9 (53 %)** | 0.2812 | **0.0264** | **`10.7×`** |
+
+At `n = 64`, nine of seventeen "hot" primes — `4481, 4673, 4801, 6337, 6977, 7873, 8641, 12289,
+14401` — have a 2-subset certifying **zero** excess. **They were never hot; the `{1,2}` window was.**
+
+### 7c. `p = 7937` survives, and that is the useful part
+
+| `p` | `Exc(1,2)` | `min_T` |
+|---|---|---|
+| **7937** (the corpus's exceptional prime) | 73 728 | **4 608** — `16×` down, **not zero** |
+| 15809 | 16 128 | 6 912 |
+| 14657 | 11 520 | 2 304 |
+
+> **The twist is a *discriminator*.** It separates window artifacts from genuine exceptionality, and
+> `p = 7937` is the one that survives it — corroborating the clustering-ratio verdict by an
+> independent route. **Recommend: re-run the exceptional-prime census under `min_T`, not `Exc(1,2)`.**
+> Half the corpus's hot-prime list is probably window artifact.
+
+### 7d. So: is this a new FRI? **No.**
+
+| could we change… | verdict |
+|---|---|
+| the **fold map** `x ↦ x²` | **No** — it is the unique 2-to-1 homomorphism `μ_n → μ_{n/2}`; every higher radix overshoots *more* (`GAP_LEDGER` G10, `t ↦ dt`) |
+| the **code's exponent set** | **No** — doubly constrained: Newton-consecutive for syndrome tightness, dyadic-block-aligned for fold rate (`fold_stability_exponent_sets.md`). RS's interval is the canonical set meeting both |
+| the **syndrome pair the analysis truncates to** | **Possibly — and this is not a protocol change at all.** Same FRI, same bytes on the wire, better accounting. |
+
+> **The honest claim is: a free strengthening of the *bound*, not a new protocol** — worth `10.7×`
+> in the constant at `n = 64` and certifying zero at 53 % of nominally hot primes, **conditional on
+> the untraced gate K3′.** No FRI change is being proposed, and none is available.
