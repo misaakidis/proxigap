@@ -20,8 +20,20 @@ becomes a *root count* on a line. `Σ : A ↦ (Σa, Σa²)` has **no key** — i
 determined by `(n,p)` — and a collision is a **point count on a variety**.
 
 **What would have to change:** a keying under which collisions become roots. The one key that exists
-is `p` itself, which gives the wrong quantifier — see G4′ below.
-**Home:** `entropy_clt_reading.md` §1.
+is `p` itself, which gives the wrong quantifier — see G1′.
+
+> `[SWEPT 2026-07-26, `crypto_sweep_verdict.md`]` **Two sharpenings.** (i) Carter–Wegman does not
+> merely fail, it **does not typecheck**: `ε`-AU averages over keys, and `Σ` has a one-element key
+> space — there is no probability space for the degree bound to live in. (ii) **Cryptography has
+> explicitly given up on this question**: Rogaway, *Formalizing Human Ignorance* (ePrint 2006/281),
+> "there is always a simple and compact algorithm that outputs a collision… what is meant is that
+> there is no efficient algorithm **known to man**", with a *theorem-statement convention* as the
+> remedy rather than a technique. **So G1 is a statement about the field's scope, not about our
+> difficulty.** And `Σ` is literally **AdHASH** with `h(x)=(x,x²)`: every theorem in that family
+> (Bellare–Micciancio, Clarke et al., ECMH, Meta's LtHash) programs a random oracle to manufacture a
+> uniform instance, then assumes knapsack/DL/SIS. Wagner (CRYPTO 2002) *breaks* AdHash outright.
+
+**Home:** `entropy_clt_reading.md` §1, `crypto_sweep_verdict.md`.
 
 ### G1′ — the **worst-case-over-keys** gap `[MINE]` — **UPGRADED: measured, and inverted**
 
@@ -181,6 +193,39 @@ Both true, different objects. The proximity-gap *intuition* transfers at the `p`
 
 ---
 
+### G15 — the **pointwise-vs-second-moment** gap in the Corvaja–Zannier line `[MINE]`
+
+CZ/KSV bound the count **per fibre**: `|C ∩ (g₁G × g₂G)| ≪ |G|^θ`, `θ = 2/3` for CZ. With the exact
+`Σ_{(e₁,e₂)}R(e₁,e₂) = n³`:
+
+```text
+R₃ = ΣR² ≤ (max R)(ΣR) ≪ n^{3+θ} .
+```
+**Closing Conj:SA this way needs `θ = 0`** — a pointwise `O(1)` fibre bound, which is false. So
+**no improvement of the CZ/KSV exponent can close it**; it only moves `n^{11/3}` to `n^{3+θ}`.
+
+Same `ℓ^∞`-vs-`ℓ²` obstruction as G4 and G6. **And this is why G12 is the right target:
+Vyugin–Makarychev's averaged Stepanov is the averaged version of exactly this line.**
+
+---
+
+## 1b. Bridges — the three literatures that prove statements of our form `[VERIFIED src]`
+
+Not gaps. Each proves an **unconditional, keyless, worst-case count for a fixed algebraic map**, and
+all three do it by the same move: *exhibit a low-degree auxiliary polynomial vanishing on the
+solution set and read off a degree bound.*
+
+| literature | why it matters |
+|---|---|
+| **Nyberg, differential uniformity / APN** (EUROCRYPT'93) | the only place mainstream crypto routinely proves our kind of statement about our kind of object |
+| **Guruswami–Umans–Vadhan lossless condensers** (JACM 56(4)) | unconditional near-injectivity for an explicit algebraic map **in the expanding regime** — which is ours. **Proof of concept that the target is provable at all.** |
+| **Corvaja–Zannier → Konyagin–Shparlinski–Vyugin** (arXiv:2005.05315) | closest actual match; but pointwise — see G15 |
+
+**Fourth independent arrival at G5's verdict:** only algebraic degree/order counting produces
+constants.
+
+---
+
 ## 2. Live inconsistencies in the corpus (not mine — flag for repair)
 
 | # | inconsistency | resolution |
@@ -249,6 +294,12 @@ Collecting G5, G6, G12 and the crypto audit:
 Everything else on the board is either a gap with no known bridge (G1, G3, G7, G8), a scope problem
 on an existing theorem (G11), or a technique of the wrong type (G5).
 
-`[PENDING]` a cryptography-side literature sweep (incremental/multiset hashing — `Σ` **is** AdHASH
-with `h(x) = (x,x²)`; the `k`-sum counting literature; unkeyed almost-universality) is in flight. It
-may add a gap or, less likely, a bridge. **G1 and G1′ are provisional until it lands.**
+`[SWEEP LANDED — `crypto_sweep_verdict.md`]` The cryptographic toolkit contains **nothing** that
+closes this, and the reason is that the field has structurally exempted itself from asking (Rogaway).
+G1 and G1′ are confirmed and sharpened. But the sweep produced **three bridges** (§1b) and a
+**decisive negative on the CZ/KSV line** (G15) — and both point at the same place:
+
+> **G12 is now reached from two independent directions**: the dyadic analysis of the moment, and the
+> crypto sweep's convergence on the auxiliary-polynomial move plus the pointwise/second-moment
+> obstruction. **Chasing the KSV exponent is off the board; G12 is confirmed as the single
+> candidate.**
