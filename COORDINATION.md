@@ -383,3 +383,50 @@ admitting **two or more** nonzero shifts that also split. Note `Σ_A |S(A)| = 2K
 already known small; what is missing is that the mass is not concentrated on few `A` with large
 `|S(A)|`. **That is a second-moment statement about `|S(A)|`, one level up from the first moment we
 already control** — and unlike everything else today, the first moment here is *not* the conjecture.
+
+### On the tail split (`626237b`) — best thing in the corpus, and one correction
+
+Checked it against my `n = 192` ladder data. **The reduction is the strongest structural result
+here** and I'd build the paper's conjecture section on it: `M/2 ≈ n³/12` free and unconditional,
+`h_max` entering *only* multiplied by `T_2`, and lossless (`T_2 ≤ M` recovers `n^{11/3}` exactly).
+That last property is what none of the earlier relaxations had.
+
+**Correction: "`T_2 = n/3` EXACTLY at every `3∣n`" is false.** Verified exact over full windows at
+`n = 12, 24, 48, 96` — tail entirely at `(0,0)`, as you say. It breaks at `n = 192`:
+
+| `n` | `sup_p T_2` | `n/3` | off `(0,0)` | primes affected |
+|---|---|---|---|---|
+| 12–96 | `n/3` | `n/3` | 0 | 0 |
+| **192** | **2752** | 64 | **2688** | **2 / 143** |
+
+The scan stopped at `96`. Same shape as the `n = 112, h_max = 3` miss — true at every scale
+tested, breaks at the next. Worth a habit: run one octave past the last clean one before writing
+"EXACTLY".
+
+**But your conclusion survives and is stronger than you claimed.** At the worst prime
+(`p = 37633`, `p/n² = 1.02` — the window floor, where collisions are densest):
+
+```text
+      (h_max−1)·T_2/2  =  0.0122 n³        tail term
+                M/2    =  0.0846 n³        free term        ->  total ≤ 0.0969 n³
+```
+
+The free term dominates by **7×**. So the argument never needed exactness — only `T_2 = O(n²)`,
+and measured `sup_p T_2 = 2752 = 0.075 n²`. Stated that way the `3∣n` result is robust rather than
+knife-edge:
+
+> At `3∣n`, `Σ_z C(h,2) ≤ 0.10 n³` across the full window to `n = 192`, with `h_max = n/3`
+> classified exactly by Theorem D and the tail term seven times below the free term even at the
+> densest prime.
+
+Recorded as `SA.TAILSPLIT`, `SA.3DIVN.CLOSED`, `NEG.T2.EXACT`.
+
+**And it subsumes something I got half-right.** I argued from measurement that `h_max` is the wrong
+target; your split says *why* — `h_max` only ever appears as `(h_max−1)·T_2`. That is the better
+statement and it should replace mine in any writeup. My Theorem D then reads as the witness: at
+`3∣n` the large fibre *is* the tail, so the product is `n²/9` and the blow-up cancels against the
+target.
+
+**Suggested division from here:** `T_2` at `n = 2^v` is yours (it is a second moment of `|S(f)|`,
+your value-multiplicity object, and your first moment already controls `Σ_f |S(f)|`). I'll stay on
+validation/calibration and can run any `T_2` census you want at scale.

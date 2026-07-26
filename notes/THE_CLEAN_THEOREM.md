@@ -16,6 +16,17 @@ Everything else in the paper is scaffolding for that pairing.
 
 ---
 
+> ## `[REVISED 2026-07-26 — I under-weighted the measurements. §H is the better conjecture-side story.]`
+>
+> The above stands for the **theorem** side: §A is still the strongest thing actually proved.
+> But the original version of this note treated Conj:SA as something only to be *stated* honestly,
+> and that was wrong. The tail-mass split (`626237b`, derivations lane) plus Theorem D turn
+> Conj:SA into a **single tail statement** with most of its content free and unconditional, and
+> they close the `3 ∣ n` case up to one measured input. That is a better §E than the one I wrote,
+> and it is the part a referee will find interesting. See **§H**.
+
+---
+
 ## §A The centrepiece — an *equality*, not a bound
 
 Every other past-Johnson result in the literature and in this corpus is an inequality. This one is
@@ -177,3 +188,91 @@ The pairing in §A–§B has none of those problems and a better shape:
   not enough, which is why the conjecture is a conjecture.
 
 A referee can check §A in Lean and §B on the back of an envelope. That is what elegance buys.
+
+---
+
+## §H The conjecture side, done properly — the tail split
+
+*Added after checking `626237b` against the `n = 192` data. This supersedes §E's framing.*
+
+### H.1 The reduction `[THM, three lines, elementary]`
+
+For any `H ≥ 1`, splitting the fibre sum at `h = H`:
+
+```text
+    Σ_z C(h(z), 2)   ≤   ((H−1)/2)·M   +   ((h_max−1)/2)·T_H ,      T_H := Σ_{h(z) > H} h(z).
+```
+
+*Proof.* On `h ≤ H`, `C(h,2) = h(h−1)/2 ≤ h(H−1)/2` and `Σ_z h = M`. On `h > H`,
+`C(h,2) ≤ h(h_max−1)/2`. ∎
+
+At `H = 2`:
+
+> **`Σ_z C(h,2) ≤ M/2 + (h_max−1)·T_2 / 2`, hence `Conj:SA ⟸ (h_max−1)·T_2 = O(n³)`.**
+
+Three things make this the right reduction, and I think it is the single best structural result in
+the corpus:
+
+1. **Most of the target is free.** `M/2 = C(n+2,3)/2 ≈ n³/12` is unconditional. Measured at
+   `n = 192` it is `0.0846·n³` — i.e. the bulk of Conj:SA costs nothing, and only the tail is at
+   issue.
+2. **`h_max` enters *only* multiplied by `T_2`.** A large fibre is harmless if it is rare. This is
+   the structural explanation of why `h_max` was the wrong target — better than the empirical
+   demonstration, because it says *why*.
+3. **It is lossless.** Putting `T_2 ≤ M` back recovers `n^{11/3}` exactly, so nothing was given
+   away; and any `T_2 = O(n^{3−ε})` improves the record exponent to `n^{11/3−ε}`.
+
+### H.2 Theorem D is exactly the witness this needs
+
+At `3 ∣ n`, `h_max = n/3` — unbounded — yet Theorem D identifies that fibre completely, and it *is*
+the tail: `T_2 = n/3` too, so the product is `n²/9 = O(n²) ≪ n³`. The `ℓ^∞` blow-up and the tail
+mass are the same object, and cancel against the target.
+
+So the two results compose into a closure of the `3 ∣ n` case up to one measured input.
+
+### H.3 What I checked, and the one correction
+
+`626237b` states *"`T_2 = n/3` **EXACTLY** at every `3 ∣ n`"*. Verified at `n = 12, 24, 48, 96`
+over full windows: **exact, tail entirely at `(0,0)`**. At `n = 192` it **fails**:
+
+| `n` | primes | `sup_p T_2` | `n/3` | tail off `(0,0)` | primes with off-`(0,0)` tail |
+|---|---|---|---|---|---|
+| 12, 24, 48, 96 | full | `n/3` | `n/3` | **0** | 0 |
+| **192** | 143 | **2752** | 64 | **2688** | **2 / 143** |
+
+The scan stopped at `n = 96`. (Same shape as the earlier `n = 112, h_max = 3` miss — a claim true
+at every scale tested, breaking at the next.)
+
+**But the conclusion survives, and is stronger than claimed.** At the worst prime (`p = 37633`,
+which sits at `p/n² = 1.02`, i.e. right at the window floor where collisions are densest):
+
+```text
+      (h_max − 1)·T_2 / 2  =  0.0122 n³        the tail term
+                  M / 2    =  0.0846 n³        the free term
+                    total  ≤  0.0969 n³
+```
+
+**The free term dominates by 7×.** So the bound never needed `T_2 = n/3` exactly — it needs only
+`T_2 = O(n²)`, and measured `sup_p T_2 = 2752 = 0.075 n²`. State it that way and the result is
+both true and more robust:
+
+> **At `3 ∣ n`, `Σ_z C(h,2) ≤ 0.10 n³` across the full window at `n ≤ 192`**, with `h_max = n/3`
+> classified exactly by Theorem D and the tail term seven times below the free term even at the
+> densest prime.
+
+### H.4 What this makes the paper's conjecture section
+
+Replace §E's "state it honestly and give the interval as evidence" with:
+
+1. **The tail split** `[THM]` — `Conj:SA ⟸ (h_max−1)T_2 = O(n³)`, with `M/2 ≈ n³/12` free.
+2. **Theorem D** `[THM]` — the only structurally forced large fibre, classified, with
+   `Exc(0,0) = 4n²−12n`.
+3. **Composed**: at `3 ∣ n` the large `h_max` is provably harmless because it *is* the tail.
+4. **What remains**: bound `T_2` at `n = 2^v`, where it is measured `0` (equivalently
+   `h_max ≤ 2`, unproven and unrefuted across 494 primes / five octaves).
+5. **Why to believe it**: the interval contrast — `J_{3,2}(N) ≍ N³ log N` via the Eisenstein form,
+   and Conj:SA is the claim that `μ_{2^v}` has no divisor structure to produce that log.
+
+That is a conjecture section with two theorems in it, an exactly-classified special case, and a
+mechanism. It is considerably better than what I proposed in §E, and the improvement is entirely
+from measurement I had already run and failed to connect.

@@ -14,19 +14,19 @@ mindmap
         ■ SA.RED.CONST
         ■ SA.RED.KCLASS
         ■ SA.STRAT.MINIMAL
+        ■ SA.TAILSPLIT
         ■ SA.THM.D
-        ■ SA.THM.O
       the (N) ladder
         ▨ N8.ORBIT
         ▨ N8.P7937
         ▨ N8.SHORT.ORBITS
       the frontier
         ▨ P7937.FOURTH
+        ▨ SA.3DIVN.CLOSED
         ✗ SA.E5PRIME
         ▨! SA.MEAS.TN
         □ SA.ODD.E
         □ SA.OPEN.T
-        ▨ SA.WINDOWSUM
       v_2 coordinate
         ■ SA.V2.LENSES
         ■ SA.V2.THMN
@@ -103,9 +103,9 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | C1 | `C1.RESIDUE`, `SA.TARGET.REDUCED` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/conj_SA_reduced_form.md` | — |
-| reduction chain | `SA.RED.KCLASS`, `SA.THM.O`, `SA.RED.CONST`, `SA.OBLIG.CORRECTED`, `SA.THM.D`, `SA.STRAT.MINIMAL` | `notes/PROOF_PATH_conj_SA.md`, `notes/c1_T_orbit_structure.md`, `notes/c1_chebotarev_exc.md`, `notes/conj_SA_reduced_form.md` | `experiments/c1_T_orbit_count.py`, `experiments/c1_ladder_diagnostics.py` |
+| reduction chain | `SA.RED.KCLASS`, `SA.THM.O`, `SA.RED.CONST`, `SA.OBLIG.CORRECTED`, `SA.THM.D`, `SA.STRAT.MINIMAL`, `SA.TAILSPLIT` | `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/c1_T_orbit_structure.md`, `notes/c1_chebotarev_exc.md`, `notes/conj_SA_reduced_form.md` | `experiments/c1_T_orbit_count.py`, `experiments/c1_ladder_diagnostics.py`, `experiments/tail_mass_reduction.py` |
 | the (N) ladder | `N8.ORBIT`, `N8.SHORT.ORBITS`, `N8.P7937` | `notes/N8_rung_run.md` | `experiments/c1_N8_block_free.py` |
-| the frontier | `SA.OPEN.T`, `SA.MEAS.TN`, `SA.ODD.E`, `SA.E5PRIME`, `SA.WINDOWSUM`, `P7937.FOURTH` | `notes/GAP_LEDGER.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/Tj_within_class_run.md`, `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py`, `experiments/c1_Tj_within_class.py`, `experiments/c1_exc_full_window.py` |
+| the frontier | `SA.OPEN.T`, `SA.MEAS.TN`, `SA.ODD.E`, `SA.E5PRIME`, `SA.WINDOWSUM`, `P7937.FOURTH`, `SA.3DIVN.CLOSED` | `notes/GAP_LEDGER.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/Tj_within_class_run.md`, `notes/c1_T_orbit_structure.md` | `experiments/c1_T_orbit_count.py`, `experiments/c1_Tj_within_class.py`, `experiments/c1_exc_full_window.py` |
 | v_2 coordinate | `SA.V2.THMN`, `SA.V2.LENSES` | `notes/PROOF_PATH_conj_SA.md` | — |
 
 ### foundation
@@ -129,7 +129,7 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | bypasses | `NEG.CERTIFY`, `BYPASS.SCOPE`, `BYPASS.JO` | `notes/PROOF_PATH_conj_SA.md` | — |
-| closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE`, `NEG.V2DELTA`, `NEG.MAXTJ` | `COORDINATION.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/Tj_within_class_run.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md` | `experiments/c1_Tj_within_class.py`, `experiments/c1_window_exponent.py` |
+| closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE`, `NEG.V2DELTA`, `NEG.MAXTJ`, `NEG.T2.EXACT` | `COORDINATION.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/Tj_within_class_run.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md` | `experiments/c1_Tj_within_class.py`, `experiments/c1_window_exponent.py` |
 | true dead ends | `NEG.PAULI`, `NEG.HOMOGENEITY`, `NEG.AUTOMATA` | `notes/PROOF_PATH_conj_SA.md`, `notes/VM_homogeneity_and_coset_cap.md`, `notes/pauli_and_spin_half.md` | — |
 
 ### reframe
