@@ -28,7 +28,12 @@ On every window prime `p ∈ [n², 4n²]`, `p ≡ 1 (mod n)`, measured `h_max = 
 
 **Fibres are disjoint.** Distinct realizing triples for a fixed `(e₁,e₂)` are pairwise
 disjoint: they are distinct fibres of `φ(X) = X³ − e₁ X² + e₂ X`, hence share no root.
-So every `h ≥ 3` configuration uses a pairwise-disjoint triangle. (`[THM]`, elementary.)
+So every `h ≥ 3` configuration uses a pairwise-disjoint triangle. (`[THM]`, elementary;
+also (G1) of `ghost_dichotomy.md`, via `k=2` rigidity.)
+
+**Free constraint on `h ≥ 3`.** Among any three pairwise-colliding triples, **at most one is
+antipodal-type** `{u,−u,s}` — apply (G2) of `ghost_dichotomy.md` to each pair. `[THM]`,
+characteristic-free.
 
 ---
 
