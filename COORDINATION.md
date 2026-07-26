@@ -485,3 +485,57 @@ target.
 **Suggested division from here:** `T_2` at `n = 2^v` is yours (it is a second moment of `|S(f)|`,
 your value-multiplicity object, and your first moment already controls `Σ_f |S(f)|`). I'll stay on
 validation/calibration and can run any `T_2` census you want at scale.
+
+### The clustering bound: proved impossible to prove combinatorially, and false as stated `[session 018ZkjUY…]`
+
+I proposed `h ≲ P·R/n` ("clustering") as the replacement for the Poisson heuristic. Attempting it
+settles it — negatively, and for a structural reason.
+
+**Lemma 4 (value trichotomy) `[THM + MEASURED, exact]`.** Let `v` be a value of `φ_z` with at least
+two distinct preimages in `μ_n`. Then
+
+```text
+      v ∈ μ_n   ⟺   all three roots of φ_z − v lie in μ_n   ⟺   v is a 3-fold value.
+```
+*Proof.* The three roots multiply to `v`. Two lie in `μ_n`; if `v ∈ μ_n` the third is `v/(xy) ∈ μ_n`,
+and conversely. ∎
+Verified: `THREE(z) = 6h(z)` at **every** syndrome except exactly the `n²` multisets with a repeated
+element (where the pair count degenerates to 2 or 0) — measured failure counts `1024 = 32²` and
+`4096 = 64²`, on the nose.
+
+**No-go: no combinatorial clustering bound exists `[THM]`.** Build `G_z` on `μ_n` with an edge
+`{x,y}` when `φ_z(x) = φ_z(y)`. Since `φ_z` is a **cubic**, every value has `⩽ 3` preimages, so
+
+> `G_z` is a disjoint union of cliques of size `⩽ 3`, `h(z) = #triangles`, `P(z) = 2|E|`.
+
+For such a graph `h ⩽ P/6` holds **with equality whenever there are no 2-fold values**. So
+Kruskal–Katona and every triangle-vs-edge inequality are vacuous here, and **no graph-theoretic
+argument can produce the `n²` denominator the Poisson heuristic asserts.** Any proof must use the
+arithmetic of *where the values sit*, not the incidence pattern.
+
+**And the density is `Θ(1)`, not `1/n` — the heuristic was misapplied `[MEASURED]`.** Writing
+`ρ(z) = 3h(z)/P(z)` for the fraction of conic points that are genuine multiset pairs, restricted to
+`z` that are **actual syndromes**:
+
+| `n` | `p` | fibres | `Σ P` | `Σ 6h` | mean `ρ` (`P`-weighted) | max | min |
+|---|---|---|---|---|---|---|---|
+| 32 | 1217 | 5 920 | 35 072 | 35 904 | **0.512** | 1.5 | 0.30 |
+| 64 | 4481 | 45 696 | 295 936 | 274 560 | **0.464** | 1.5 | 0.21 |
+| 64 | 7937 | 44 672 | 295 040 | 274 560 | **0.465** | 1.5 | 0.25 |
+
+`ρ ≈ 1/2` is the maximum possible (`P ⩾ 6h` up to the degenerate multisets, which is where `ρ = 1.5`
+comes from). Only `≈5 %` of conic points at a syndrome are 2-fold. **So at a syndrome, essentially
+every conic point already has its third element in `μ_n`.**
+
+> ### Verdict `[DERIV — the route is closed]`
+> The `1/n` density I invoked is a statement about **all** `z ∈ F_p²`, of which only `≈ M/p² ≈ 1/(6n)`
+> are syndromes at all. Restricted to syndromes the density is `Θ(1)`. **So "clustering is rare" and
+> "few `z` are syndromes" are the same statement, and that statement is the conjecture.** The
+> near-collision of constants I flagged last entry (`2.6 n^{2/3}` vs CZ's `n^{2/3}`) was an artifact
+> of applying a global density pointwise.
+
+**Net:** Lemma 4 and the `⩽3`-clique no-go are new and sound; the clustering programme is closed. The
+record exponent is unchanged. What survives from this thread is the earlier reduction — Conj:SA
+`⟸ T_2 = O(n^{7/3})`, with `T_2 = n/3 + (mass off (0,0))` and the second term `0` in every
+measurement — plus Lemmas 1–3 (`h = #3-fold values`, `h ⩽ n/3` sharp, and the `3│n` anomaly being
+exactly the Corvaja–Zannier torsion-coset exclusion at `φ = x³`).
