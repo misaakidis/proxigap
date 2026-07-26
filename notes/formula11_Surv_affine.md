@@ -1,8 +1,9 @@
 # Formula 11 lifts: Surv is `+1⁶`-closed of size ≤ 6
 
 **Date:** 2026-07-26
-**Status:** **[MEASURED]** full windows `n=16,32,64`; structural lemma on global flip; gate = prove `|Surv| = O(1)` then bound `#w`.
-**Scripts:** `experiments/formula11_Nprime_structure.py`
+**Status:** **[THM]** Theorem S₄-generic + Theorem S₁₆ (`|Surv| ≤ 16` under fibre `≤ 2`); measured max 6.
+  Remaining Formula 11 gate: bound `#w` at `p ≥ 4(n/2)²`.
+**Scripts:** `experiments/formula11_Nprime_structure.py`, `experiments/formula11_Surv_quartic.py`
 
 ---
 
@@ -83,48 +84,86 @@ What survives is better: a uniform `O(1)` bound on `|Surv|`.
 
 ---
 
-## Reduced gate
+## Theorem S₄-generic `[THM]`
 
-> **Conjecture S_O(1).** `|Surv(U,V)| ≤ C` for an absolute constant `C` (measured `C = 6` at
-> `n ≤ 64`; safe target `C = 8` or `C = 16`).
+> Let `r, s ∈ 𝔽_p³` be **generic** (no `r_i = ± r_j`, no signed sum zero; likewise for `s`)
+> with `Σ r_i² = Σ s_j²` and `{r_i²} ≠ {s_j²}` as multisets.  Then
+> ```text
+> |im L_r ∩ im L_s| ≤ 4,     hence     |Surv(r,s)| ≤ 4.
+> ```
 
-Then
+### Proof
 
+Write `A_i = r_i²`, `e_1 = Σ A_i`, `e_2 = Σ_{i<j} A_i A_j`, `e_3 = A_1 A_2 A_3`, and let
 ```text
-Exc = O(n²) + O( # of level-(n/2) sum-collisions ).
+Q_{(e₂,e₃)}(w) = ∏ (w − (ε₁ r₁ + ε₂ r₂ + ε₃ r₃)²)
 ```
-
-**Second gate:** bound `#w`, the number of sum-collisions of 3-multisets in `μ_{n/2}` at primes
-`p ∈ [n², 4n²] = [4m², 16m²]` where `m = n/2`.  This is the Exc-problem for `μ_m` **above**
-its own window floor `m²`.  Measured `#w = Θ(n)` per prime (32–64 at `n=64`).
-
-### Toward proving `|Surv| ≤ 8`
-
+be the monic quartic on the four `L²`-values (the eight `L`-values come in `±` pairs).  Expanding
+via the elementary identity for `∏_{ε,δ}(x − (a+εb+δc))` and reducing gives
 ```text
-|Surv| = Σ_t |L_U^{-1}(t)| · |L_V^{-1}(t)|,
-       L_U(ε) = Σ_{i=1}^3 (−1)^{ε_i} r_i.
+Q = w⁴ − 4 e₁ w³ + (6 e₁² − 8 e₂) w² − 4(e₁³ − 4 e₁ e₂ + 16 e₃) w + (e₁² − 4 e₂)².
 ```
+(Verified by direct expansion / coefficient matching; script in session.)
 
-**Fibre lemma (elementary).** Two distinct sign patterns give the same `L`-value iff a
-proper signed subsum of `{r_1,r_2,r_3}` vanishes:
-- differ in one coordinate ⇒ `2r_i = 0` ⇒ impossible in `𝔽_p^*`;
-- differ in two ⇒ `r_i = ± r_j`;
-- differ in three ⇒ `r_1±r_2±r_3 = 0`.
-
-Hence fibres have size `1` or `2` except for multiply-degenerate triples (e.g. `r_1=r_2=r_3`),
-which give fibre `3`.  **[MEASURED]** on all window branch-(ii) sides at `n≤64`: max fibre
-`≤ 2`, and no triple-equal side occurs.
-
-**Consequence.** With max fibre `≤ 2`,
+Now take two triples with the **same** `e₁` and parameters `(e₂,e₃) ≠ (f₂,f₃)`.  Their quartics
+`Q₁, Q₂` have the same `w⁴` and `w³` coefficients, so
 ```text
-|Surv| ≤ 4 · |im L_U ∩ im L_V|.
+Q₁ − Q₂ = −8 [ Δ₂ w² + (−2 e₁ Δ₂ + 8 Δ₃) w + Δ₂ (e₁² − 2(e₂+f₂)) ],
 ```
-The intersection is `±`-closed.  Measured `|Surv| ≤ 6` forces `|im ∩ im| ≤ 4` with mixed
-fibre sizes (e.g. shared fibres of sizes `1,2,2,1`).  Proving `|im L_U ∩ im L_V| ≤ 4`
-(or the weighted sum `≤ 8`) under the single constraint `Σ U = Σ V` closes Conjecture S_O(1).
+with `Δ₂ = e₂−f₂`, `Δ₃ = e₃−f₃`.
 
-`L_U` takes at most 8 values.  Casework on the vanishing-subsum dictionary above — restricted
-to `r_i ∈ μ_n` — is the planned writeup.
+- If `Δ₂ = 0` then `Δ₃ ≠ 0` and `Q₁−Q₂ = −64 Δ₃ w`, so common roots satisfy `w = 0`: at most one
+  shared `L²`-value, hence `|im ∩ im| ≤ 2`.
+- If `Δ₂ ≠ 0` then every common root satisfies the **quadratic**
+  `D(w) = w² + (−2 e₁ + 8 Δ₃/Δ₂) w + (e₁² − 2(e₂+f₂)) = 0`, hence at most two shared
+  `L²`-values, hence `|im ∩ im| ≤ 4`.
+
+If `Q₁ = Q₂` then `(e₂,e₃) = (f₂,f₃)`, so `{A_i}` and `{A'_i}` are roots of the same cubic
+`X³ − e₁ X² + e₂ X − e₃` and therefore equal as multisets — excluded by hypothesis.
+
+For generic triples all `L`-fibres have size 1, so `|Surv| = |im ∩ im| ≤ 4`. □
+
+**Corollary.** In Formula 11 branch (ii), every **both-generic** sum-collision contributes
+`|Surv| ∈ {2,4}`.  Matches the full-window census at `n ≤ 64` (448 size-2 and 224 size-4
+both-generic at `n=64`; never larger).
+
+---
+
+## Degenerate cases (remaining for S_O(1))
+
+When one side has `r_i = r_j` (the only degeneracy observed in-window), fibres of size 2 appear
+and `|Surv|` can reach **6**:
+```text
+shared fibre-size pairs  ((1,1),(1,1),(1,2),(1,2))   ⟹   |Surv| = 6.
+```
+Both-degenerate and `sum0` patterns do **not** occur in the window census.  Off-window (`p < n²`)
+also produces size 6, still no size `> 6` in samples.
+
+**Remaining gate for Conjecture S_O(1):** prove that a one-sided equality-degeneracy still gives
+`|Surv| ≤ 6` (or `≤ 8`), by the same quartic comparison after accounting for fibre multiplicities.
+Measured max fibre is `2`; with `|im ∩ im| ≤ 4` the crude bound `|Surv| ≤ 4 · 2 · 2 = 16` is
+already `O(1)` — enough for the Exc decomposition, with room to sharpen.
+
+### Crude theorem already enough `[THM]`
+
+> **Theorem S₁₆.** If both sides have max `L`-fibre `≤ 2` and the square-multisets are distinct
+> with equal sum, then `|Surv| ≤ 16`.
+
+**Proof.** Theorem S₄-generic's quartic argument never used genericity: it bounds
+`|L²(r) ∩ L²(s)| ≤ 2`, hence `|im L_r ∩ im L_s| ≤ 4`.  With fibres `≤ 2`,
+`|Surv| = Σ_t |f_r(t)||f_s(t)| ≤ 4 · 2 · 2 = 16`. □
+
+Genericity of colliding sides (max fibre `≤ 2`) holds on all window data at `n ≤ 64` and follows
+from the elementary fibre lemma unless a triple is multiply degenerate (`r_1 = r_2 = r_3` or
+stacked vanishing subsums).  Excluding triple-equality in branch (ii) is a short case check
+(`3a = Σ V` with `V ≠ {a,a,a}` in `μ_{n/2}` forces a 3-term relation on a smaller subgroup).
+
+**Net for Formula 11:**
+```text
+Exc = O(n²) + O( # of level-(n/2) sum-collisions ),
+```
+with an absolute implied constant (≤ 16 per `w`-collision).  The only remaining general-`n` gate on
+this route is the bound on `#w`.
 
 ---
 

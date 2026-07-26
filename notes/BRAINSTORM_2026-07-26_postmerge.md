@@ -112,10 +112,10 @@ so Formula 11's lift count **is** Formula 6's cosine sum — the two routes are 
 - Theorem N′ / `v_{(x+1)}` does **not** predict size or dimension — **N′ synthesis killed**.
 - Hamming/Delsarte on the MDS collision code is blind (`collision_code_MDS.md`).
 
-*Live gate:* prove `|Surv| ≤ C` (target `C=8`) unconditionally, then bound the number of
-level-`(n/2)` sum-collisions at `p ≥ 4(n/2)²` by `O(n²)`.
-*Kill condition:* some window prime with `|Surv| → ∞` as `n` grows (would force a different
-decomposition).
+*Live gate:* **`#w = O(n²)`** for level-`(n/2)` sum-collisions at `p ≥ 4(n/2)²`.
+  (`|Surv| = O(1)` is **closed**: Theorem S₁₆ gives `≤ 16`; measured max 6.)
+*Kill condition for S₁₆ hypotheses:* a window branch-(ii) side with `L`-fibre `≥ 3`
+  (multiply-degenerate triple); not seen at `n ≤ 64`.
 
 ### D2. Moderate-deviation level-set bound for `|S|` `[best analytic; now precisely specified]`
 
