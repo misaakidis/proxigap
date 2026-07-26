@@ -76,6 +76,15 @@ vanishing on the solution set and read off a degree bound.**
 KSV was flagged as "the single reference most worth chasing — it might already contain the theorem."
 It does not, and the reason is structural rather than about its exponent.
 
+> ### `[CORRECTION 2026-07-26 — see hmax_matching_reformulation.md]`
+> The sentence below, "**That is false: the fibre genuinely can be large**", is **wrong for
+> `n = 2^v`** and was asserted without measurement. Over *entire windows* at `n = 32, 64, 128, 256`
+> (273 primes) the max fibre is **`h_max = 2` multisets**, flat. The fibre *is* large — `h_max = n/3`
+> exactly — but **only when `3 | n`**, via `{x, xω, xω²}` at `(e₁,p₂) = (0,0)`; for `n = 2^v`
+> Lam–Leung forbids the length-3 relation. What survives of §3 is the *n*-uniform statement: no
+> method uniform in `n` can give `θ = 0`, so **CZ/KSV cannot deliver it** — but the target itself is
+> open, and `h_max = O(1)` remains a live sufficient route (`C = 6(K−1)`).
+
 CZ/KSV bound the count **per fibre**: `|C ∩ (g₁G × g₂G)| ≪ |G|^θ`, with `θ = 2/3` for CZ. Combined
 with the exact `Σ_{(e₁,e₂)} R(e₁,e₂) = n³`:
 
