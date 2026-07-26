@@ -169,10 +169,36 @@ Vyugin–Makarychev (arXiv:1504.01354) prove Stepanov **averaged over cosets** w
 The dyadic computation shows Conj:SA follows once `α ≤ 3δ`, and with Corvaja–Zannier's `α = 2/3`
 the requirement is **`δ ≥ 2/9 = 0.222`** — so `1/4` clears it, landing at `n^{8/3}`, *below* target.
 
-**The gap is a hypothesis range, not a missing idea:** their theorem needs `P` homogeneous in one
-value (ours is indexed by the pair `(s,q)`) and `h < (1/81)|G|^{4/3} ≈ n^{4/3}`, where we need
-`h ≈ n⁴`. **Binding gap: `n^{8/3}` in the admissible range.** Extending an existing Stepanov
-argument's range is normal mathematics.
+> ### `[CORRECTION 2026-07-26 — my stated gap was wrong by a factor `n`, and Theorem H removes the dyadic step]`
+>
+> **(a) The fibre family is `≈ n³/6`, not `p² ≈ n⁴`.** I indexed it by all `z ∈ F_p²`. Almost all
+> are **empty**. `[VERIFIED]` nonempty fibre counts against `n³/6`:
+> `800/682` `(16,337)`, `5 920/5 461` `(32,1217)`, `44 672/43 690` `(64,7937)` — a factor `1.02–1.17`.
+>
+> **(b) The hypothesis is only ever applied to the *doubled* fibres.** `[VERIFIED]` the weighted
+> fibre levels are `F ∈ {1,3,6,9,12}` (the `o(A)` multiplicities: `9 = 3+6`, `12 = 6+6`), so the
+> level structure is **two-valued in the multiset sense** — exactly Theorem H's `h_max = 2`. Hence
+> `S` = the doubled fibres, with
+> ```text
+> |S| = h₂ = Exc / (2·o·o') ,   2oo' ∈ {18, 36, 72} .
+> ```
+> **Theorem H therefore collapses the dyadic decomposition to a *single* application** — no dyadic
+> sum, and **no `δ < 1/2` convergence condition**. Apply the hypothesis once to `S`:
+> `12h₂ ≪ h₂^{1−δ}n^α ⟹ h₂ ≪ n^{α/δ}`, and `Exc ≪ n³` needs `h₂ ≪ n³/72`. **Requirement unchanged:
+> `α ≤ 3δ`, cleared by CZ's `α = 2/3` against VM's `δ = 1/4`.**
+>
+> **(c) The range gap, corrected.**
+> ```text
+> VM admissible:   h < (1/81) n^{4/3}      = 3.2, 8.0, 20.1, 50.6      at n = 64,128,256,512
+> needed, typical: h₂ ≈ n²/72              = 57,  228,  910,  3641
+> needed, worst:   h₂ ≈ n³/72              = 3641, 29127, 233017, 1.9e6
+> ```
+> **Gap: `n^{2/3}` in the typical regime, `n^{5/3}` in the worst — not `n^{8/3}`.** A full factor
+> `n` better than I first stated, and the typical-regime gap is only `18–71×` at `n = 64–512`.
+
+**The residual gap is a hypothesis range, not a missing idea:** VM's theorem needs `P` homogeneous
+in one value (ours is indexed by the pair `(s,q)`) and `h < (1/81)|G|^{4/3}`, where we need
+`h ≈ n²`–`n³`. Extending an existing Stepanov argument's range is normal mathematics.
 
 ### G13 — the **correlated-agreement** gap `[BOTH]`
 
