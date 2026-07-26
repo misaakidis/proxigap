@@ -383,3 +383,58 @@ admitting **two or more** nonzero shifts that also split. Note `Σ_A |S(A)| = 2K
 already known small; what is missing is that the mass is not concentrated on few `A` with large
 `|S(A)|`. **That is a second-moment statement about `|S(A)|`, one level up from the first moment we
 already control** — and unlike everything else today, the first moment here is *not* the conjecture.
+
+### Progress on `T_2` — three lemmas, and an honest miss `[session 018ZkjUY…]`
+
+**Lemma 1 (the `φ`-form).** For `z = (e₁,e₂)` put `φ_z(x) = x³ − e₁x² + e₂x`. A multiset
+`A ⊂ μ_n` lies in fibre `z` iff `φ_z` is **constant on `A`** (the common value being `e₃(A)`).
+Hence
+
+```text
+      h(z)  =  #{ 3-fold values of φ_z on μ_n } ,      and      3·h(z)  ⩽  R(z) ,
+      R(z)  :=  #{ x ∈ μ_n : φ_z(x) ∈ μ_n }  =  |μ_n ∩ φ_z^{-1}(μ_n)| .
+```
+*(Distinct 3-fold values use disjoint triples of `μ_n`.)*
+
+**Lemma 2 (`h ⩽ n/3`, and it is sharp).** `R(z) ⩽ n` gives `h(z) ⩽ n/3` — a factor 3 better than the
+`e₃`-indexing bound `h ⩽ n` I banked earlier, and **attained**: measured `h_max = 8, 16, 32 = n/3`
+at `n = 24, 48, 96`, every prime. So `Σ_z C(h,2) ⩽ (n/3)M/2 = n⁴/36`, replacing `n⁴/12`.
+
+**Lemma 3 (the `3│n` anomaly *is* the Corvaja–Zannier exclusion).** `R(z) ≪ n^{2/3}` is exactly CZ
+applied to the curve `y = φ_z(x)`, whose hypothesis excludes torsion cosets. Measured `R` at the
+fibres with `h ⩾ 2`:
+
+```text
+      z = (0,0), 3│n :   R = 24, 48, 96  =  n   (every prime)      — because φ_{(0,0)}(x) = x³,
+                                                                      and x³ ∈ μ_n for all x ∈ μ_n
+      all other fibres :  R = 0,1,2,3  (n = 2^v: max R = 2)
+```
+`y = x³` **is** a torsion coset — the one curve CZ excludes. So:
+
+> **`h(z) ≪ n^{2/3}` for every `z ≠ (0,0)`, and `h(0,0) = n/3` exactly (Theorem D).** The entire
+> `3│n` anomaly is the single CZ-excluded fibre, and nothing else. This is a cleaner derivation of
+> the CZ bound on `h` than going through the conic, and it explains *why* `(0,0)` is special.
+
+**Consequence.** With `T_2 = Σ_{h⩾3} h` split at `(0,0)`:
+```text
+      T_2  =  n/3  +  Σ_{z ≠ (0,0), h(z) ⩾ 3} h(z) ,        and the second term is 0 in every
+                                                            measurement (n = 24…96, all primes).
+```
+Also `T_2 ⩽ 3U` where `U = Σ_z C(h,3)` is the number of colliding **triples** — verified — so the
+target is equivalently "bound the colliding triples", whose random size is `≈ n`. And `3U = Σ_A
+C(|S(A)|,2)`: a **second** moment of `|S(A)|` whose first moment `Σ_A|S(A)| = 2K` we already control.
+
+### The miss, stated plainly
+
+**I did not bound `T_2` below the trivial `T_2 ⩽ M`.** Putting that back gives exactly `n^{11/3}`,
+so nothing here improves the record. The bootstrap does not close either: `T_2 ⩽ K` (since
+`C(h,2) ⩾ h` for `h ⩾ 3`) combined with `K ⩽ M/2 + (h_max−1)T_2/2` gives
+`K(1 − (h_max−1)/H) ⩽ (H−1)M/2`, which is vacuous for `h_max ⩾ 3` — the system is underdetermined
+without external input. What is genuinely new is only the reduction and Lemmas 1–3.
+
+**Where I would go next on this:** `R(z) ⩾ 9` is necessary for `h(z) ⩾ 3`, but that relaxation is
+hopeless — under `R ∼ Poisson(1)`, `Σ_{R⩾9}R ≈ n⁴·10^{-5}`, losing `n^{5/3}`. The clustering is the
+content: `h ⩾ 3` needs `R` points to pile onto **3** values, and a random model gives
+`≈ R³/(6n²)` 3-fold values, so `h ⩾ 3` heuristically needs `R ≳ (18)^{1/3}n^{2/3} ≈ 2.6n^{2/3}` —
+**within a constant factor of CZ's own upper bound on `R`.** That near-collision of two constants is
+the sharpest quantitative statement I can make, and it is a heuristic, not a proof.
