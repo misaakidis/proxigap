@@ -88,7 +88,12 @@ log₂(1.048)  =  0.068  bits .
 
 > **Conj:SA asks the syndrome to waste at most a constant number of bits. Measured, it wastes under
 > a tenth of one bit, at the worst prime known.** In crypto terms: `(e₁,e₂)` is a **good universal
-> hash on 3-multisets of `μ_n`, with collision probability at the birthday bound.** That is the
+> hash on 3-multisets of `μ_n`.** `[CORRECTION]` I first wrote "at the birthday bound" — wrong.
+> The output space `p² ≈ n⁴` is **larger** than the input space `N ≈ n³/6`, so we are input-limited,
+> not output-limited: the ideal is `cp = 1/N`, and `cp(Σ) = R₃/n⁶ ≈ 6/n³ = 1/N`. The correct phrase
+> is **"as close to injective as counting allows"** — `Σ` is `ε`-almost-universal with `ε` within
+> `O(1)` of the information-theoretic optimum. That is a *stronger* statement than the birthday
+> bound, and the right one. That is the
 > framing to use for a STARK audience — it makes the conjecture sound like something one expects.
 
 > ### `[NOVELTY: new, and *better-typed* than what the corpus uses]`
