@@ -72,8 +72,9 @@ in the difference between `n = 2^v` and every other `n`.**
 | tower martingale | Azuma | one increment of `2 log n` at ignition |
 | universal hashing | `R₂` exact | **dimension count**: a degree-2 map has 2 moment rows, `R₃` needs 3 |
 | fold descent | `Exc ⩽ 64·A(n/2)` | `= O(n⁴)`, i.e. the trivial bound again |
+| **incidence geometry (Rudnev)** | `Σ_L\|Q̃∩L\|²` | **the quantity is a double count, `≈0.75n⁴`, arithmetic-free — no incidence theorem can help** |
 
-> **Eight structurally independent routes, one stopping point.** Each reaches the `e₃`-address bound
+> **Nine structurally independent routes, one stopping point.** Each reaches the `e₃`-address bound
 > `O(n⁴)` and none goes below it. That convergence is the strongest structural fact in the corpus,
 > and it says the missing ingredient is singular, not a matter of sharpening.
 
