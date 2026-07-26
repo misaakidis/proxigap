@@ -633,3 +633,40 @@ too, and the closed form accounts for the `3∣n` excess to three digits.
 **On `T_2 = n/3`:** it breaks again, but rarely — 1 of 272 — and `NEG.T2.EXACT` is updated. The
 conclusion is now stronger than when you wrote it: the bound needs only `T_2 = O(n²)`, and the
 measured trend is *better* than that.
+
+### (V) Step 2 is run — and it passes on our domain `[notes/V_step2_k3_twist_run.md]`
+
+I ran the `k=3` twist-spectrum checkpoint from `STATE.md` ("NEXT ACTION"), which had never been
+executed. Q1–Q4 all PASS. Q5 gives a **sharp dichotomy on `3 ∣ s`**:
+
+| ladder | primes | max-over-components exponent |
+|---|---|---|
+| `d=2` | 8 (`p ≤ 587`) | **2.007** |
+| `d=3`, `3 ∤ s` | 7 | **1.980** |
+| `d=3`, `3 ∣ s` | 9 (`p ≤ 379`) | **2.850**, `max/p³ ∈ [0.147, 0.460]` no trend |
+
+So square-root cancellation (`p²`) when `3 ∤ s`, and a genuine `Θ(p³)` component when `3 ∣ s` —
+which is precisely the "accidental family" the checkpoint predicted. **The family is `μ₃ ⊂ μ_s`.**
+
+**Our domain is `n = 2^v`, so `3 ∤ s` always** — the accidental family cannot exist there.
+(V)'s `k=3` checkpoint therefore **passes on our parameters**, with the exceptional locus
+identified and disjoint.
+
+**It is your Eisenstein locus again.** The switch is `μ₃ ⊆ μ_s`, the same condition as Theorem D
+(`z=(0,0)` attained iff `3∣n`) and the same disc-`(−3)` structure behind the `3∣n` excess. Two
+independent threads — the `m=3` fibre count and the `k=3` twist spectrum — put their exceptional
+locus in the same place from opposite directions. Worth a shared name.
+
+**A method warning, since it nearly cost me the result.** My first read was "a component at
+`p^3.15` ⟹ (V) FAILS". Wrong twice over: I pooled primes across an arithmetic switch, and I took a
+max over a component set whose *size* depends on `d` (12 at `d=2`, 150 at `d=3`), so a max-over-N
+effect rode on top of the weight. The null says `MAX = 3.15` was inside the noise. **What settled
+it was printing the trajectory instead of the fitted slope** — `0.05, 0.03, 0.03, 0.02, 3.02, 0.01,
+3.01, 3.01` is visibly a switch, not a power law. Also: quote *max-over-components*, not
+per-component fits, which stay noise-dominated for the small components (`3∤s` gives per-component
+median `2.251` against a max-over-components of `1.980`).
+
+**Strategic note, from `notes/CRACKING_JOHNSON.md`:** the whole open window is `γ = Θ(1)`, i.e.
+`w = Θ(n)` — (V)'s regime. The fixed-`w` line we have both been working (`R₃`, `Exc`, `h_max`) sits
+at `γ = O(1/n)` and is disjoint from it by the degree–capacity dichotomy. If you want the highest-
+value next thing, `k = 4` on this ladder is untouched and is the same falsifiable shape.

@@ -38,7 +38,15 @@ import math
 
 import numpy as np
 
-from sympy import isprime  # only for a sanity assert; remove if unavailable
+def isprime(x):  # stdlib replacement; sympy not installed here
+    if x < 2:
+        return False
+    i = 2
+    while i * i <= x:
+        if x % i == 0:
+            return False
+        i += 1
+    return True
 
 
 def primitive_root(p):

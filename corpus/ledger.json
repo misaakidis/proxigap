@@ -1799,6 +1799,56 @@
           "kind": "needs"
         }
       ]
+    },
+    "V.K3.DICHOTOMY": {
+      "id": "V.K3.DICHOTOMY",
+      "statement": "(V) Step 2 RUN for the first time: the k=3 non-paired sum-resonant twist components show square-root cancellation Theta(p^2) whenever 3 does not divide s, and a component sits at Theta(p^3) when 3 | s. The accidental family the checkpoint predicted is mu_3 inside mu_s",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "k=3 twist spectrum",
+      "form_kind": "COMPONENT",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "sharp dichotomy",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "d=2: 8 primes to 587, exponent 2.007; d=3 with 3 not dividing s: 7 primes, exponent 1.980; d=3 with 3|s: 9 primes to 379, max/p^3 in [0.147,0.460] with no trend",
+      "null": "log-residual sd 0.65 gives 8-point fits of a true exponent 2 scattering with sd 0.45 and a max over 150 components near 3.12",
+      "code": [
+        "experiments/v_k3_twist_exponent.py",
+        "notes/verify_monodromy_w2_twist.py"
+      ],
+      "payoff": "Our domain is n = 2^v, so 3 does not divide s ALWAYS - the accidental family needs mu_3 inside mu_s, which 2-power domains cannot host. So (V)'s k=3 checkpoint PASSES on our parameters and the exceptional locus is identified and disjoint from them.",
+      "edges": [
+        {
+          "to": "JOHNSON.V.REGIME",
+          "kind": "measures"
+        },
+        {
+          "to": "SA.THM.D",
+          "kind": "analogy"
+        }
+      ],
+      "fence": "RHYME"
+    },
+    "V.K3.ARTIFACT": {
+      "id": "V.K3.ARTIFACT",
+      "statement": "The first reading of the k=3 run - 'a component at p^3.15, so (V) FAILS' - is an artifact of log-log fitting an arithmetic ON/OFF switch. The worst component's trajectory is |F|/p^2 = 0.05, 0.03, 0.03, 0.02, 3.02, 0.01, 3.01, 3.01: bimodal, with the nonzero primes exactly those with 3|s",
+      "status": "REFUTED",
+      "object": "Lambda_max",
+      "form": "the false alarm",
+      "form_kind": "LENS",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "on/off switch",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "fitting an exponent to a pooled twist spectrum",
+      "why_closed": "Two compounding errors: pooling primes across an arithmetic switch, and taking a max over a component set whose SIZE depends on d (12 at d=2 versus 150 at d=3), so the max-over-N effect rides on top of the weight. The null shows MAX = 3.15 was inside the noise. What settled it was printing the trajectory instead of the fitted slope. Quote max-over-components, not per-component fits, which stay noise-dominated for small components.",
+      "edges": [
+        {
+          "to": "V.K3.DICHOTOMY",
+          "kind": "measures"
+        }
+      ]
     }
   }
 }
