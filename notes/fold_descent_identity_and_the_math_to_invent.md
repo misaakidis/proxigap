@@ -110,7 +110,17 @@ The measured lifting rate is `≈ 64/p ≈ 64/(cn²)` — which is `O(1/n²)`, *
 
 ---
 
-## 4. The math to invent, named `[the deliverable]`
+> ### `[CORRECTION — same day, see littlewood_offord_sweep_closed.md]`
+> **§4 below is closed, negatively.** Two decisive reasons: (i) LO/inverse-LO theory is asymptotic in
+> the number of terms `k`, and ours is frozen at `k = 6` — Erdős's bound there is *weaker* than the
+> trivial `2⁶ = 64` and fails over `F_p` anyway; (ii) `Exc ⩽ 64·A(n/2) ≈ n⁴` **is** the trivial bound,
+> since `h(z) ⩽ n` by `e₃`-indexing already gives `R₃ ⩽ 6n⁴` — so §3's "too weak by exactly one factor
+> of `n`" understated it: the route is not weak by a factor, it is **not an improvement at all**. The
+> "honest residue" flagged in §4 (the 64 sign systems partition `R₃`) is fatal, not cosmetic.
+> **What survives is §§1–2: the identity, the exact diagonal `= D₃` theorem, and the signless folding
+> of the level-1 condition — structural, not quantitative.**
+
+## 4. The math to invent, named `[CLOSED — see the correction box above]`
 
 > ### Conjecture (Littlewood–Offord over a multiplicative subgroup)
 > Let `p ≡ 1 (mod n)`, `n = 2^v`, `n² < p < 4n²`, and let `μ_{n/2} ⊂ F_p^*`. Among the
