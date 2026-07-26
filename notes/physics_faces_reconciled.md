@@ -100,9 +100,30 @@ Proving Lemma X (sheaf, ξ) ⟺ proving no-condensation (gas, z). This is why th
 produced the right observables — it is the Fourier image of the cohomology.
 
 **Honest limit:** (★) establishes the transfer at the SECOND moment (Fano ↔ 2-pt
-structure factor ↔ 4th trace moment). The full no-condensation TAIL (all higher
-structure factors, uniform to depth log p) is the higher-order version = still Lemma X.
-The bridge is proven for the Fano; the full tail is the open uniform bound.
+structure factor). The full no-condensation TAIL (all higher structure factors, uniform
+to depth log p) is the higher-order version = still Lemma X. The bridge is proven for the
+Fano; the full tail is the open uniform bound.
+
+**CORRECTION (behavior probe `syndrome_gas_behavior_probe.md` §3, 2026-07-24) — two
+over-reaches in the above, retracted:**
+1. (★) is EXACT and stands (F = the ξ-space structure factor). But the further step
+   "F<1 ⟺ annealed κ_4<0" is WRONG off the true-liquid regime: the Kloosterman κ_4 ≈ −1
+   on EVERY tested prime, yet the fibre Fano F>1 whenever the density ratio λ/(2log p) ≲ 4
+   (e.g. p=241 dens 4.2 F=1.41; p=1217 dens 0.50 F=1.87). So the annealed single-trace
+   κ_4 does NOT determine the fibre Fano; F is the FULL ξ-distribution of |T(ξ)|², a
+   dense-regime joint moment, not the annealed κ_4. **Drop "κ_4<0 ⇒ F<1" as a proof
+   step.** The gas↔sheaf duality holds at the structure-factor level (★); it does not
+   reduce to the annealed cumulant.
+2. "Determinantal / DPP" is TOO STRONG: nearest-neighbour correlation g2_nn > 0 in every
+   cell (≈0.06–0.77), so sub-Poisson here is an OCCUPATION-HISTOGRAM statement, not
+   spatial anti-bunching on the syndrome torus. Use "sub-Poisson gas (in the dense
+   regime)", NOT "determinantal/lattice DPP", absent a kernel-level test.
+Also from the probe: true liquid needs λ/(2log p) ≳ 6 (not ≳1.5); and the classified
+Exc set is NOT a clean w=2 condensation locus (they sit in the sparse band and look like
+matched smooth controls) — Exc condensation is a w=4 claim (`syndrome_gas_w4_exc_probe.md`
+supports Exc = the forced-PAIR/collision locus, not macroscopic BEC). These refine, and
+in two places retract, the physical-object claims of §1–2 above; the LITERAL object and
+the (★) structure-factor duality survive; the annealed-κ_4 and DPP embellishments do not.
 
 ### Net
 We are sure the syndrome gas is the correct LITERAL object (it is the definition, its
