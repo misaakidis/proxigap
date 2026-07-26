@@ -84,6 +84,16 @@ thing lost, and its replacement is the density `n²/p ≍ 1`.
 
 ---
 
+## 3b. Post-merge corrections `[MEASURED]`
+
+Main's §5 quantisation ask was executed: **`Exc ∈ 9·2^ℤ` is FALSE at `n=64`**
+(`p=14657 → 9·2⁸·5`, `p=15809 → 9·2⁸·7`). Do not build on the 2-adic reading.
+What survives at `n=64` on all 49 window primes: the fibre-count identity (49/49),
+every colliding fibre of size exactly 2, and `#fibres ≡ 0 (mod n/2)`. See
+`BRAINSTORM_2026-07-26_postmerge.md` for the ranked directions and two new
+attack exclusions (no sparse-spike route to the 6th moment; no geometric route to
+Theorem H).
+
 ## 4. Immediate next checks
 
 - Re-run fibre-size-2 + `Exc∈9·2^ℤ` at `n=64` (main’s §8 ask; we already have
