@@ -229,3 +229,60 @@ At `n = 64`, nine of seventeen "hot" primes — `4481, 4673, 4801, 6337, 6977, 7
 > **The honest claim is: a free strengthening of the *bound*, not a new protocol** — worth `10.7×`
 > in the constant at `n = 64` and certifying zero at 53 % of nominally hot primes, **conditional on
 > the untraced gate K3′.** No FRI change is being proposed, and none is available.
+
+---
+
+## 8. `[K3′ TRACED — RESOLVED]` The pair is free for the *number* and forbidden for the *structure*
+
+Traced where the window `{1,…,w}` enters. Two answers, and they point opposite ways.
+
+### 8a. Free, for the numerical bound `[CONFIRMED]`
+
+For RS`_{<k}` on `μ_n`, `c ∈ C ⟺ Σ_a c_a x_a^j = 0` for `j = 1,…,n−k` — the parity checks **are** a
+consecutive run, and `w = n−k`. So `{1,2u} ⊆ {1,…,w}` whenever `2u ≤ n−k`, and the monotonicity of
+§7a applies verbatim: **any 2-subset gives a valid upper bound, and `min_T Exc_T` is legitimate.**
+The `10.7×` gain and the 53 % zero-certification stand as *numbers*.
+
+### 8b. Forbidden, for the structure — **two named mechanisms break** `[TRACED]`
+
+> **(i) THE_MECHANISM's Newton step.** `THE_MECHANISM.md:9–17`: *"Fixing the syndrome fixes the
+> first `w` power sums, hence (Newton, `p > w`) the top `w` elementary symmetric functions — the top
+> `w` coefficients of the locator `σ_M`. So: **a fibre is the set of monic degree-`m` polynomials
+> with prescribed top `w` coefficients that split completely over `μ_n`** … an affine subspace of
+> dimension `m − w` meeting the totally-split locus."*
+>
+> **Newton needs the power sums consecutive.** From `p₁` and `p_{2u}` you do *not* get `e₁, e₂`. So
+> with a twisted window the fibre is **not** an affine subspace in locator-coefficient space, and
+> the entire **forced/accident (condensate/gas) decomposition built on that picture evaporates.**
+
+> **(ii) The fold descent.** `heights_and_the_window.md:382–388` `[VERIFIED, 19 200 checks, 0
+> failures]`: the rung-`r` collision `{S_j(f) ≡ 0, j = 1..w_r}` is equivalent to
+> `{S_{j'}(f̄) ≡ 0, j' = 1..⌊w_r/2⌋}` — **a consecutive window descends to a consecutive window.**
+>
+> A twisted window does not. Odd `j` vanish by symmetry, so `{1, 2u}` descends to `{u}` — a single
+> non-consecutive index, not a window. **The descent, and with it Formula 11 and the whole tower,
+> breaks at the first rung.** This is the same phenomenon as the fold-stability theorem
+> (`fold_stability_exponent_sets.md`), now on the syndrome side rather than the code side.
+
+### 8c. Verdict `[K3′ CLOSED]`
+
+> **The twist buys a better number and loses the theory.** The corpus's route to Conj:SA is
+> *structural* — the split-locus picture and the fold descent — and both require consecutiveness.
+> So the twist **cannot feed the proof**; it can only feed the empirics.
+
+**What survives, and it is worth having:**
+
+1. **Measurement hygiene.** Re-run the exceptional-prime census under `min_T`, not `Exc(1,2)`.
+   ~Half the corpus's hot-prime list is window artifact (53 % at `n = 64`), and that list has been
+   feeding pattern-hunting that has been retracted four times.
+2. **A discriminator.** `p = 7937` survives the twist (`16×` down, not zero) while nine others go to
+   zero — an independent corroboration of the clustering-ratio verdict.
+3. **RS is now *triply* forced**, each leg measured or traced:
+
+| requirement | needs | source |
+|---|---|---|
+| syndrome tightness | Newton-**consecutive** | §3, worth 2–3 orders of magnitude |
+| fold rate preserved | dyadic **block-aligned** | `fold_stability_exponent_sets.md` |
+| descent to the next rung | **consecutive** window ↦ consecutive window | `heights_and_the_window.md` (3) |
+
+**No protocol change is proposed, and the analysis change is confined to empirics.** K3′ is closed.
