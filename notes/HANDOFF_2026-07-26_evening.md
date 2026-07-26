@@ -38,17 +38,21 @@ Conditional on Conj:SA for fold lines (unconditional for low-degree):
 H_dist holds on every window prime (`verify_thmH_window.py`: 15+23+49+68 primes,
 0 exceptions). Doubleton half + H° ⇒ SA already **[THM]**.
 
-**For general `n`:** single obligation is **Lemma M** —
-`P⁺(M_n) < n²` for the obstruction integer of `thmH_dist_obstruction.md`.
-That note also records: window is load-bearing for H (counterexamples at
-`(16,17), (32,97), (64,193)`); obstruction theorem h≥3 ⇒ `p | M_n` **[THM]**;
-`M_16` odd primes = `{17}` **[THM]**.
+**For general `n`:** single obligation is **Lemma M◦** —
+`P⁺(M_n^◦) < n²` for the *pairwise-disjoint* obstruction integer of
+`thmH_dist_obstruction.md`. Unrestricted Lemma M is **FALSE** (counterexample:
+`65537 | G_△` at overlapping `n=64` triangle `(0,1,2),(0,17,35),(2,16,34)`).
+H≥3 fibres are automatically disjoint, so M◦ is the correct gate.
+Also banked: window is load-bearing for H; obstruction h≥3 ⇒ `p | M_n^◦` **[THM]**;
+`M_16^◦ = {17}` **[THM]** complete disjoint census; large edge-primes do not extend
+to a disjoint third leg (`[MEASURED]`).
 
 Alternate (still open): prove `T(p) ≤ κ n` with absolute `κ` via ideal injection /
 `C_fibre = O(1)`.
 
 Do **not** reopen: automata/`𝔽₂` on the odd coordinate, AD/Lehmer, ESS, unit-rigidity,
-per-rep rates at large `n`, criticality-as-cause of the `n=64` spike (tested, not confirmed).
+per-rep rates at large `n`, criticality-as-cause of the `n=64` spike (tested, not confirmed),
+unrestricted Lemma M.
 
 ## Scripts
 
@@ -57,5 +61,7 @@ python3 experiments/c1_T_orbit_count.py --hot 128
 python3 experiments/verify_thmH_gcd.py
 python3 experiments/verify_thmH_window.py
 python3 experiments/obstruction_M_n.py 16
+python3 experiments/verify_lemma_M_circ.py refute
+python3 experiments/verify_lemma_M_circ.py
 python3 experiments/fri_pricing_table.py
 ```

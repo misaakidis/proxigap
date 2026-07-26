@@ -146,11 +146,13 @@ Under H_dist + §2 one gets H° (`N ≤ 12`) and Conj:SA.
 | at most two type-`(2,1)` multisets per bucket | **[THM]** elementary quadratic |
 | at most one type-`(3)` | **[THM]** |
 | H_dist for all window primes, `n ≤ 128` | **[THM]** computer-assisted (`verify_thmH_window.py`) |
-| H_dist for general `n` (Lemma M: `P⁺(M_n) < n²`) | **[OPEN]** — `thmH_dist_obstruction.md` |
-| obstruction: h≥3 ⇒ `p \| M_n` | **[THM]** |
+| H_dist for general `n` (Lemma M◦: `P⁺(M_n^◦) < n²`) | **[OPEN]** — `thmH_dist_obstruction.md` |
+| obstruction: h≥3 ⇒ `p \| M_n^◦` (disjoint triangles) | **[THM]** |
+| unrestricted Lemma M (`P⁺(M_n) < n²`) | **[FALSE]** — `65537 \| G_△` at `n=64` |
 | `deg gcd(Q,R) = 3h ∈ {0,3,6}` on window data | **[MEASURED]** |
 | `h_max = 2` on all window primes `n ≤ 128` | **[THM]** / **[MEASURED]** |
 
-**Remaining obligation for Conj:SA at general `n`:** Lemma M of
-`thmH_dist_obstruction.md` (every odd prime factor of the obstruction integer `M_n`
-is `< n²`). For `n ≤ 128`, Conj:SA with `C = 7` is a theorem.
+**Remaining obligation for Conj:SA at general `n`:** Lemma M◦ of
+`thmH_dist_obstruction.md` (every odd prime factor of the *disjoint-triangle*
+obstruction integer `M_n^◦` is `< n²`). For `n ≤ 128`, Conj:SA with `C = 7` is a
+theorem.
