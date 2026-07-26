@@ -67,7 +67,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 > The security-relevant quantity. Reads as equivocation of the syndrome channel in the IT lens.
 
-> **5 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+> **6 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
@@ -88,6 +88,9 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **m-uniformity** | COMPONENT | HOLE 2 - m-uniformity: Conj:SA is m=3 and C1 needs m = 4j up to Theta(n). There is NO transport theorem in m anywhere in the corpus; monotonicity in w and complement duality m <-> n-m both fail to move m upward | — | □ OPEN | `notes/THE_RESIDUE.md` | — |
 | **rung j=2 of (N)** | SPECIALISATION | THE CORRECTLY-TYPED NEXT TARGET: max_z N_8(z) <= poly(n) - block-free 8-subsets of mu_{2^v} with prescribed (e_1, p_2). Same field, same domain, SAME syndrome map as Conj:SA, but max_z not sum_z(.)^2 and \|S\| = 4j not 3 | — | □ OPEN | `notes/STATUS_convolution_residual_inequality.md` | — |
 | **N_8 at z=0** | SPECIALISATION | At m=8, n=32, N_8(0) is in {0, n} at every one of the 23 window primes: the block-free fibre over the degenerate syndrome is either EMPTY or exactly one free dilation orbit, and when nonempty it is the global max; otherwise max_z tracks the Poisson max to within 1.0-1.6x | — | ▨ MEASURED | `notes/N8_rung_run.md` | `experiments/c1_N8_block_free.py` |
+| **the capacity boundary** | COMPONENT | Capacity is DISPROVED, not open: Lambda_max <= poly(n) is FALSE for gamma = o(1/log n), i.e. within Theta(1/log n) of capacity. The corpus re-derives it from its OWN classification, since the condensate Lambda_0 = 2^{(H(rho)/2)(1/gamma)} blows up exponentially as gamma -> 0 | — | ■ THM | `notes/WHERE_THE_GAPS_ARE.md` | — |
+| **the open window** | LENS | The open window is gamma in (0.032, 0.207) at deployed parameters - between max(H/log_2 p, H/(2 log_2 n)) and Johnson sqrt(rho)-rho. Width factor 6-8x, and the true unconditional frontier is STILL JOHNSON: the 'one octave past Johnson via Delsarte LP' row is VACUOUS because eps = poly(n) was proved equivalent to the residue itself | = `C1.RESIDUE` | □ OPEN | `notes/WHERE_THE_GAPS_ARE.md` | — |
+| **regime mismatch** | COMPONENT | Degree-capacity dichotomy: the domain where subgroup-exponential-sum technology says anything (w = O(1), delta = capacity - O(1/n)) and the domain where the list statement is open and true (gamma in (0.032, 0.207)) are DISJOINT, and the former lies strictly inside the refuted strip. So Conj:SA is not a weak version of the target - it is on the wrong side of a boundary where the target is FALSE | = `GAP.SA.TO.C1` | ■ THM | `notes/WHERE_THE_GAPS_ARE.md` | — |
 
 ## `R_3` — third signed energy on mu_n
 

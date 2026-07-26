@@ -1659,6 +1659,68 @@
           "kind": "measures"
         }
       ]
+    },
+    "CAP.FALSE": {
+      "id": "CAP.FALSE",
+      "statement": "Capacity is DISPROVED, not open: Lambda_max <= poly(n) is FALSE for gamma = o(1/log n), i.e. within Theta(1/log n) of capacity. The corpus re-derives it from its OWN classification, since the condensate Lambda_0 = 2^{(H(rho)/2)(1/gamma)} blows up exponentially as gamma -> 0",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "the capacity boundary",
+      "form_kind": "COMPONENT",
+      "home": "notes/WHERE_THE_GAPS_ARE.md",
+      "home_anchor": "FALSE",
+      "track": "foundation",
+      "cluster": "the strata",
+      "scale": "KKH, plus independent re-derivation from the machine-checked char-0 classification",
+      "edges": []
+    },
+    "CAP.WINDOW": {
+      "id": "CAP.WINDOW",
+      "statement": "The open window is gamma in (0.032, 0.207) at deployed parameters - between max(H/log_2 p, H/(2 log_2 n)) and Johnson sqrt(rho)-rho. Width factor 6-8x, and the true unconditional frontier is STILL JOHNSON: the 'one octave past Johnson via Delsarte LP' row is VACUOUS because eps = poly(n) was proved equivalent to the residue itself",
+      "status": "OPEN",
+      "object": "Lambda_max",
+      "form": "the open window",
+      "form_kind": "LENS",
+      "home": "notes/WHERE_THE_GAPS_ARE.md",
+      "home_anchor": "width factor",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "THE_RESIDUE Corrections 17 and 18; the window is 3x wider than the corpus had been claiming, wrong in BOTH directions",
+      "payoff": "An unconditional bound at ANY gamma below sqrt(rho)-rho would be the first crack in the Johnson threshold - a far more modest target than the residue at gamma ~ 0.032.",
+      "edges": [
+        {
+          "to": "CAP.FALSE",
+          "kind": "needs"
+        },
+        {
+          "to": "C1.RESIDUE",
+          "kind": "identity"
+        }
+      ]
+    },
+    "CAP.DICHOTOMY": {
+      "id": "CAP.DICHOTOMY",
+      "statement": "Degree-capacity dichotomy: the domain where subgroup-exponential-sum technology says anything (w = O(1), delta = capacity - O(1/n)) and the domain where the list statement is open and true (gamma in (0.032, 0.207)) are DISJOINT, and the former lies strictly inside the refuted strip. So Conj:SA is not a weak version of the target - it is on the wrong side of a boundary where the target is FALSE",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "regime mismatch",
+      "form_kind": "COMPONENT",
+      "home": "notes/WHERE_THE_GAPS_ARE.md",
+      "home_anchor": "DISJOINT",
+      "track": "the bridge",
+      "cluster": "the frontier",
+      "scale": "degree_capacity_dichotomy.md, Fourier lemma verified 5/5 exactly",
+      "payoff": "Upgrades 'Conj:SA does not deliver C1' from a method gap to a REGIME MISMATCH: at gamma = 2/n the list is exponential (Lambda_0 = C(n/4,m/4) alone), and Conj:SA bounds only the off-diagonal excess over that exponential diagonal. Both can be true at once.",
+      "edges": [
+        {
+          "to": "CAP.FALSE",
+          "kind": "needs"
+        },
+        {
+          "to": "GAP.SA.TO.C1",
+          "kind": "identity"
+        }
+      ]
     }
   }
 }

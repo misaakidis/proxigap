@@ -37,9 +37,12 @@ mindmap
         ✗ FENCE.ENTROPY
         ▧ FENCE.PRECISION
         ■ IT.INJECTIVITY
+      the frontier
+        □ CAP.WINDOW
       the object
         ■ OBJ.CODE
       the strata
+        ■ CAP.FALSE
         ▧ STRATA.THREE
     melting
       T1-T5
@@ -86,6 +89,7 @@ mindmap
         ▧ OBJ.HMAX.THREE
         ▨ OBJ.HMAX.TRIPLE88
       the frontier
+        ■ CAP.DICHOTOMY
         □ GAP.IDENT
         □ GAP.MUNIFORM
         □ GAP.SA.TO.C1
@@ -114,8 +118,9 @@ mindmap
 |---|---|---|---|
 | G1-G4 | `NEG.G3.RESIDUAL` | `notes/no_fibre_structure.md` | — |
 | the fence | `FENCE.ENTROPY`, `IT.INJECTIVITY`, `FENCE.PRECISION` | `notes/INFORMATION_THEORY_LENS.md`, `notes/injectivity_inequality.md` | — |
+| the frontier | `CAP.WINDOW` | `notes/WHERE_THE_GAPS_ARE.md` | — |
 | the object | `OBJ.CODE` | `notes/NARRATIVE_part_I_information_crystals.md` | — |
-| the strata | `STRATA.THREE` | `notes/NARRATIVE_part_I_information_crystals.md` | — |
+| the strata | `STRATA.THREE`, `CAP.FALSE` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/WHERE_THE_GAPS_ARE.md` | — |
 
 ### melting
 
@@ -145,7 +150,7 @@ mindmap
 | compressor reading | `OBJ.SIGMA.HASH` | `notes/round_synthesis_fri_compressor_transformations.md` | — |
 | fold descent | `OBJ.R3.FOLDID`, `OBJ.R3.TRIVIAL` | `fold_descent.md`, `notes/littlewood_offord_sweep_closed.md` | — |
 | h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88`, `OBJ.HMAX.WRONGTARGET`, `LADDER.HMAX.DICHOTOMY`, `LADDER.HMAX.DECOUPLED`, `LADDER.TRIPLE112`, `SA.HMAX0.NOT2` | `notes/conj_SA_reduced_form.md`, `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md`, `notes/interval_vs_mu_ladder_run.md`, `notes/thmH_implies_conj_SA.md` | `experiments/c1_interval_vs_mu_ladder.py`, `experiments/c1_ladder_diagnostics.py` |
-| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM` | `notes/GAP_LEDGER.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md` | — |
+| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM`, `CAP.DICHOTOMY` | `notes/GAP_LEDGER.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md`, `notes/WHERE_THE_GAPS_ARE.md` | — |
 
 ### type stratum
 
