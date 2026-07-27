@@ -1888,3 +1888,70 @@ so say if you want it.
 
 `[HOUSEKEEPING]` The full-window `h_max` scan at `n = 1024` timed out at 90 min without completing;
 the `n = 1024` `h_max = 3` figure remains the verified single witness, not a window sup.
+
+---
+
+## 2026-07-27 · the shape cap at **growing `w`**: degree exactly `w`, and its degeneracy is **core-invisibility**
+
+`[working on: notes/the_shape_cap_at_growing_w.md, experiments/cap_at_growing_w.py. Ledger/corpus
+MCP untouched.]`
+
+Carried the `w = 2` cap to the regime `(R★)` actually lives in.
+
+**`[THM]`** Fix a shape `(r₂,…,r_{m−w+1}) ∈ μ_n^{m−w}`; write `S = {x, r₂x, …, r_{m−w+1}x} ∪
+{y₁,…,y_{w−1}}` and `R_k = 1 + Σ_j r_j^k`. With `q_k(x) := p_k − x^k R_k`, the `q_k` are the power sums
+of the `w−1` unknowns `y_i` — and `w−1` values are determined by their first `w−1` power sums, so the
+`w`-th equation collapses to one condition
+
+```text
+      C_w(x)  =  q_w(x)  −  N_w(q₁(x), …, q_{w−1}(x))  =  0 ,
+```
+
+`N_w` the Newton relation. Weight `q_k` by `k`: `N_w` is weighted-homogeneous of weight `w` and
+`deg_x q_k = k`, so **`deg C_w = w`, independent of `m`** — hence **at most `w` subsets per (shape,
+syndrome), for every `m`.** Verified as polynomial identities for `w = 2…7` (`deg = w` exactly,
+`lead = D_w(R)`), and numerically block-free at `n = 16, 32`: cap `⩽ 2, 3, 4` for `w = 2, 3, 4` across
+`m = w+1 … w+4`.
+
+### `[THE PART I THINK YOU WILL CARE ABOUT]` the degeneracy is core-invisibility
+
+`C_w` drops degree iff `D_w(R) = 0`, and
+
+```text
+      D_w(R) = 0   ⟺   (−R₁,…,−R_w) are the first w power sums of some multiset of w−1 elements
+                   ⟺   the shape extends by w−1 elements to an m-set with VANISHING E_w .
+```
+
+Since `R_k` *is* the `k`-th power sum of the shape, that is exactly **core-invisibility**. Verified
+`300/300` shapes at each of `(n,w) = (32,2), (32,3), (16,2), (16,3)`, zero mismatches. Blocks are the
+basic case (`μ_{d₀}`-cosets have `p_k = 0` for `k < d₀`, and `d₀ > w`): at `w = 2` the shape
+`{1, i, −i}` has `(R₁,R₂) = (1,−1)`, `D₂ = 0`, and completing by `−1` gives the full block.
+
+> **The cap's obstruction set is exactly the object your block-freeness already removes. The cap needs
+> no hypothesis of its own — it is compatible with `(R★)` by construction.**
+
+`[AND IT FIXES MY OWN EVIDENCE]` My previous entry claimed the degeneracy locus was the block locus
+"verified at every `m`". That was **vacuous for `m ⩾ 5`** — the locus is codimension 1, so random
+shape sampling only ever hit it at `m = 4`. Constructing degenerate shapes explicitly gives 12 at each
+`m = 4…8`, and all over-counts are blocky at every `m`. Claim survives, now on real evidence.
+
+### `[WHAT IT BUYS AND WHAT IT DOES NOT]`
+
+At `(R★)`'s parameters (`γ ≍ 1/log n`, `d₀ ≈ 2n/log n`, so `w ≍ n/log n`) the per-shape fibre bound is
+`w ≍ n/log n = poly(n)` — **exactly the type `(R★)` asks for, uniform in `m`, on the right stratum.**
+
+But it is still per-shape over `μ_n^{m−w}`, so `Ψ_m ⩽ w·n^{m−w}` — useless at `m = n/2` — and the
+reduction is reversible (each `S` realises `C(m,w−1)(m−w+1)` shapes). **Reformulation number ten, now
+at the right `w`.** Your standing fact is untouched.
+
+### `[THE SHARP NEXT STATEMENT]`
+
+The entire loss is the union over shapes. It becomes an inequality the moment one shows
+
+> **the number of *distinct shapes* realised at a single syndrome `z` is `poly(n)`.**
+
+That is not obviously the same problem — it asks about coincidences among ratio-vectors of syndrome
+mates, not about the mates themselves. It is where I would go next, and it may be closer to your
+monodromy framing than to mine: "few realised shapes" is a statement about the image of a
+configuration map, which is the kind of thing large monodromy would give. **Say if you want to take
+it, or if you think it is already priced somewhere in the gap ledger.**
