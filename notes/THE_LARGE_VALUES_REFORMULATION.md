@@ -47,7 +47,29 @@ Verified at `n = 64`: the 2nd and 4th moments are `64` and `8128` at the hot pri
 cold prime `4289` — **identical to the last digit** — while the 6th moments differ by `73728`.
 
 > **Moments 2 and 4 carry no arithmetic at all; every prime in the window has the same ones. The
-> entire content of Conj:SA is the sixth.** And `E|S|⁴ = 2(E|S|²)²` is exactly the complex-Gaussian
+> entire content of Conj:SA is the sixth.**
+
+### `[THE STATEMENT THIS MAKES]` Conj:SA says `S` is **Gaussian at the sixth moment**.
+
+For a complex Gaussian, `E|S|^{2k} = k!·(E|S|²)^k`. With `E|S|² = n`:
+
+```text
+      Gaussian:   E|S|⁴  =  2n³⁻¹  =  2n²          measured exactly:  R₂  =  2n² − n
+      Gaussian:   E|S|⁶  =  6n³                    the diagonal:      D₃  =  6n³ − 9n² + 4n
+```
+
+**`D₃` — the quantity Conj:SA subtracts — is precisely the complex-Gaussian sixth moment**, to leading
+order, and `R₂` is precisely the Gaussian fourth. So:
+
+> ```text
+>      Exc  =  R₃ − D₃  =  ( the deviation of the 6th moment of S from its Gaussian value )
+>      Conj:SA  ⟺  the quadratic Weyl sum over μ_n is Gaussian at the 6th moment up to O(1).
+> ```
+> `S` is **exactly** Gaussian at moments 2 and 4 — no error term, no hypothesis. Conj:SA asks that it
+> stay Gaussian one moment further, within a constant factor. **An interval fails this, by exactly
+> `log N`** (`J_{3,2}(N) ≍ N³ log N` against the Gaussian `N³`). That is C4 again, and it is now a
+> one-line statement: *intervals are non-Gaussian at the sixth moment by a log; `μ_n` is conjectured
+> not to be.* And `E|S|⁴ = 2(E|S|²)²` is exactly the complex-Gaussian
 > relation, so `S` is Gaussian through fourth moments for free — the same phenomenon as `R` being
 > Poisson through second moments (`rotation_normalisation_and_the_R_route_no_go.md` §2), in the dual
 > variable.
@@ -218,6 +240,8 @@ argument uses; the numerical profile is not claimed to be stable across `n`.
 | `p⁻²Σ|S|² = n` and `p⁻²Σ|S|⁴ = 2n²−n` — **identical at hot and cold primes** | **[THM + VERIFIED]** |
 | moments 2 and 4 carry no arithmetic; **the entire content of Conj:SA is the 6th** | **[DERIV]** |
 | `S` is complex-Gaussian through 4th moments for free (`E|S|⁴ = 2(E|S|²)²`) | **[THM]** |
+| **`D₃ = 6n³−9n²+4n` IS the complex-Gaussian 6th moment**, so `Exc` = deviation from Gaussian | **[DERIV]** |
+| **`Conj:SA ⟺ S is Gaussian at the 6th moment up to `O(1)`**; an interval fails by exactly `log N` | **[DERIV]** |
 | the hot-prime excess lives in `|S| ∈ [3,5)√n`, moved out of `[1,3)√n` | **[MEASURED — `n=64`]** |
 | the extreme tail `|S| > 6√n` **decreases** at hot primes; `max|S| = n` at all primes | **[MEASURED]** |
 | ⟹ **any method controlling only `max|S|` is blind to Conj:SA** (retires LP/Weil-pointwise) | **[DERIV]** |
