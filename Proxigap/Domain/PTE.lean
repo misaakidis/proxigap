@@ -73,6 +73,39 @@ theorem Ew_eq_iff_isPTE {w : ℕ} {M M' : Finset F} (hcard : M.card = M'.card) :
   · intro h r h1 h2
     exact (psum_eq_iff_sdiff M M' r).mpr (h.psum_eq r h1 h2)
 
+/-- **The collision decomposition** (`MILE.PTE.RIGID`;
+`notes/THE_PTE_NULL_WAS_WRONG.md` §1.2, identity `(*)`).  Two equinumerous sets
+collide **iff** they are a PTE pair with a common part glued on:
+
+```text
+    E_w(M) = E_w(M')   ⟺   M = A ⊔ S,  M' = B ⊔ S,  (A,B) a PTE pair of degree w
+```
+
+and the decomposition is the canonical one, `A = M ∖ M'`, `B = M' ∖ M`,
+`S = M ∩ M'`.  This is the structural content of the corpus's census identity
+
+```text
+        #colliding(a)  =  Σ_{a' ≤ a}  #disjointPTE(a') · C(n − 2a', a − a') ,
+```
+
+the multiplier being the free choice of `S` among the untouched points.  It is
+why one *small* disjoint solution dominates a census: at `n = 32, w = 4` a
+single disjoint `5`-pair carries `C(22,5) = 26334` collisions by itself. -/
+theorem Ew_eq_iff_exists_decomposition {w : ℕ} {M M' : Finset F}
+    (hcard : M.card = M'.card) :
+    Rigidity.Ew w M = Rigidity.Ew w M' ↔
+      ∃ A B S : Finset F, IsPTE w A B ∧ Disjoint A S ∧ Disjoint B S ∧
+        M = A ∪ S ∧ M' = B ∪ S := by
+  constructor
+  · intro h
+    refine ⟨M \ M', M' \ M, M ∩ M', (Ew_eq_iff_isPTE hcard).mp h,
+      Finset.disjoint_sdiff_inter M M', ?_, (Finset.sdiff_union_inter M M').symm, ?_⟩
+    · rw [Finset.inter_comm]; exact Finset.disjoint_sdiff_inter M' M
+    · rw [Finset.inter_comm]; exact (Finset.sdiff_union_inter M' M).symm
+  · rintro ⟨A, B, S, hpte, hAS, hBS, rfl, rfl⟩
+    refine (Ew_eq_iff _ _).mpr fun r h1 h2 => ?_
+    rw [psum_union hAS, psum_union hBS, hpte.psum_eq r h1 h2]
+
 /-! ## 2. The floor `a ≥ w + 1` — the Newton route -/
 
 omit [DecidableEq F] in

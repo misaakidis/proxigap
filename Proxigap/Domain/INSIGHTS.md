@@ -80,8 +80,12 @@ against the PTE floor `a ≥ w + 1`:
 The blocks are a structured family sitting at most a factor two above the
 smallest size any collision can have. This is why "are there other structured
 families?" is a sharp question rather than a vague one: there is almost no
-room between the floor and the blocks for a second family to hide, and the
-census confirms the first non-block pair appears at `d₀ + 2`.
+room between the floor and the blocks for a second family to hide.
+
+*(Correction, 2026-07-27: this entry originally added "and the census confirms
+the first non-block pair appears at `d₀+2`". It does not —
+`notes/THE_PTE_NULL_WAS_WRONG.md` §4.2 finds 32 non-block pairs at exactly
+`d₀ = 8` at two primes. See entry 11.)*
 
 ## 6. The ℓ²/ℓ^∞ gap is exactly two inequalities, with nothing between them
 
@@ -209,3 +213,66 @@ sweep. It needs `p ≥ 257`, because at `p = 97` the capacity bound
 arithmetic — the point is inside the refuted capacity strip there and says
 nothing. `C(32,16) = 6.0×10⁸`, so it is a real but affordable computation, and
 it is the cheapest place a `B = 4` gas above the condensate could still show up.
+
+## 11. What `THE_PTE_NULL_WAS_WRONG` does to the Lean — and what it does not
+
+`notes/THE_PTE_NULL_WAS_WRONG.md` (2026-07-27) rederives the PTE census null
+and lands five corrections. Checked against `Proxigap/Domain/PTE.lean` line by
+line:
+
+### Confirmed, independently
+
+* Its **Lemma (rigidity)** — *disjoint matching `m`-sets need `m ≥ w+1`*, by
+  Newton — is `IsPTE.card_ge` verbatim, with the same proof. The note derives
+  it in prose; the Lean is the machine-checked copy. Two independent arrivals
+  at the same lemma.
+* Its **Lemma (cosets)** — *`d ∣ n`, `d > w` ⟹ every coset of `μ_d` has
+  `p_1 = … = p_w = 0`* — is `Smooth.psum_block_eq_zero`, and its
+  `D(d) ≥ C(n/d, 2)` is `Smooth.block_isPTE` plus `Condensate.choose_le_lambdaMax`.
+* Its `§7` derivation of the condensate as `C(B − occ, t)` is the seed-extended
+  `Λ₀^gen` this directory already carries.
+
+### Refuted, and I had inherited it
+
+The note's `§4.2` measures the disjoint-pair counts `D(a')` at `n = 32, w = 4`
+across primes and finds `D(8) = 6 + 32` at `p = 1217` and `p = 2113`: **32
+accidental non-block PTE pairs at exactly the block size `d₀ = 8`.** The older
+census reading — "only blocks up to `d₀+1`, first non-block at `d₀+2`" — was
+true at `p = 1153` and nowhere established beyond it. I had copied it into four
+places (entry 5 here, `Targets.OnlyBlocksBelow`, and twice in `Instances.lean`);
+all four are corrected.
+
+**`Targets.OnlyBlocksBelow` itself survives** — accidents at size exactly `d`
+satisfy `d ≤ |A|`, and `D(5) = D(6) = D(7) = 0` at every prime measured. The
+gloss died, not the statement. That is the second time in this directory a
+`MEASURED` gloss attached to a `Prop` turned out to be prime-specific while the
+`Prop` held (`G-STRIP` was the first), which is an argument for stating targets
+as `Prop`s over families and keeping the measurements in the docstring where
+they can be corrected without touching the mathematics.
+
+### Newly formalizable, now done
+
+The note's identity `(*)`,
+`M = Σ_{a'} D(a')·C(n − 2a', a − a')`, has structural content that is one lemma:
+a collision **is** a PTE pair with an arbitrary common part glued on. That is
+now `Ew_eq_iff_exists_decomposition`. It explains the note's most striking
+number — a single disjoint `5`-pair at `n = 32` contributes `C(22,5) = 26334`
+collisions — as the multiplier on one term.
+
+### A caveat that my parameterization already covered
+
+The note's `§1.3` caveat: the relevant block size is the least **divisor of
+`n`** exceeding `w`, not the least *power of two* — they coincide only for
+2-power `n`. Every theorem here takes `d` as a **parameter** with hypothesis
+`d ∣ n`, so all of them already state the general fact; `d0` is a convenience
+definition used in no theorem's hypotheses. `Smooth.d0_dvd` now records the
+2-power specialization explicitly (`d₀ ≤ n ⟹ d₀ ∣ n`), with the caveat in its
+docstring.
+
+### The one that does not touch the Lean at all
+
+`PTE.EXCESS.IS.WEYL` (§1.1b): `E_a(ξ)` is a polynomial in `P(ξ), P(2ξ), …`,
+so the PTE excess *is* a measurement of the large values of the Weyl sum `P`.
+That is an identity over ℂ with additive characters — a different formalization
+project (mathlib has the character theory, but the `R_a = p^{−w} Σ_ξ |E_a(ξ)|²`
+orthogonality would need building). Recorded as a candidate, not attempted.

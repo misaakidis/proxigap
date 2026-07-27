@@ -185,6 +185,24 @@ about a sample, and the sample was not chosen to include the extremal points.
 
 ---
 
+## `G-WEYL` **[L]** — the Fourier side of the census is not formalized
+
+`notes/THE_PTE_NULL_WAS_WRONG.md` `(1)`/`(2)` give the exact orthogonality
+identity `R_a = p^{−w} Σ_{ξ} |E_a(ξ)|²`, and `§1.1b` shows `E_a(ξ)` is a
+polynomial in the Weyl sums `P(ξ), P(2ξ), …, P(aξ)` — so the PTE excess *is* a
+measurement of the large values of `P`, the object `Λ_max`, `R₃` and `Conj:SA`
+are all about. **This directory has none of that.** Everything here is
+`Finset`-combinatorial over an abstract field; nothing touches additive
+characters, `e_p(·)`, or `ℂ`-valued sums.
+
+Consequence: the two halves of the corpus — the combinatorial half formalized
+here and the analytic half where every actual bound lives — are not connected
+in Lean, and the identity that connects them on paper is the natural bridge.
+Building it needs the `p^{−w} Σ_ξ` orthogonality over `ZMod p` characters,
+which mathlib supports but which nothing here sets up.
+
+---
+
 ## `G-ARKLIB` **[L]** — no connection to ArkLib
 
 [Verified-zkEVM/ArkLib](https://github.com/Verified-zkEVM/ArkLib) formalizes

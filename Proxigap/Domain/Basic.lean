@@ -317,6 +317,27 @@ theorem block_disjoint {d j j' : ℕ} (hd : d ∣ D.n) (hj : j < D.blockCount d)
   rw [Nat.mod_eq_of_lt hj', Nat.mod_eq_of_lt hj] at hmod
   exact hne hmod.symm
 
+omit [DecidableEq F] in
+/-- **Any power-of-two block size that fits, divides.**  On a 2-power domain
+every divisor of `n` is a power of two, so `d₀(w) ∣ n` as soon as `d₀(w) ≤ n` —
+the block hypotheses need only a size check.
+
+This is also why `d₀` is adequate *here* and not in general: for arbitrary `n`
+the relevant block size is the least **divisor of `n`** exceeding `w`, which
+need not be a power of two (`notes/THE_PTE_NULL_WAS_WRONG.md` §1.3 caveat).
+Every theorem in this directory takes the block size `d` as a *parameter* with
+hypothesis `d ∣ n`, so they already cover that general statement; `d₀` is only
+the 2-power convenience. -/
+theorem d0_dvd {w : ℕ} (h : d0 w ≤ D.n) : d0 w ∣ D.n := by
+  have hle : Nat.log 2 w + 1 ≤ D.v := by
+    by_contra hcon
+    have : D.n < d0 w := by
+      have : (2 : ℕ) ^ D.v < 2 ^ (Nat.log 2 w + 1) :=
+        Nat.pow_lt_pow_right (by norm_num) (by omega)
+      simpa [Smooth.n, d0] using this
+    omega
+  simpa [Smooth.n, d0] using pow_dvd_pow 2 hle
+
 /-- **A set is block-free** if it contains no full block of size `d`.  The
 *seed* of a set is its block-free part; `Λ_max` is a sum over seeds
 (`notes/MILESTONE_B4_FIRST_MEASUREMENT.md` `[THM S]`). -/

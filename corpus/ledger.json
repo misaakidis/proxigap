@@ -2342,7 +2342,7 @@
       "edges": [],
       "note": "CORRECTION to my first framing, which said Lambda_max = Lambda_0^gen IFF every realisable PTE pair is block-generated. That is false in the easy direction: 32 non-block pairs exist at n=32, w=4, a=10 and Lambda_max is still Lambda_0^gen there, because Lambda_0^gen &gt;= 3 while a lone pair contributes 2. Caught by running the census two sizes past the block size instead of stopping at d_0+1.",
       "lean": [
-        "Proxigap/Domain/PTE.lean: psum_eq_iff_sdiff, Ew_eq_iff_isPTE (collision = PTE pair), IsPTE.card_ge (the floor a >= w+1), Smooth.block_isPTE (blocks are the trivial solutions)"
+        "Proxigap/Domain/PTE.lean: psum_eq_iff_sdiff, Ew_eq_iff_isPTE (collision = PTE pair), IsPTE.card_ge (the floor a >= w+1), Smooth.block_isPTE (blocks are the trivial solutions); Ew_eq_iff_exists_decomposition (the common-part decomposition)"
       ]
     },
     "MILE.PTE.FOURIER": {
@@ -2404,7 +2404,10 @@
       "used_by": [
         "MILE.PTE.CENSUS"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/PTE.lean: Ew_eq_iff_exists_decomposition -- the structural content of (*), that a collision IS a PTE pair with an arbitrary common part glued on. The counting formula #colliding(a) = Sum_{a'} D(a') C(n-2a', a-a') follows from it by a bijection that is NOT formalised."
+      ]
     },
     "MILE.GAS.INDEX": {
       "id": "MILE.GAS.INDEX",
@@ -2842,7 +2845,10 @@
       "scale": "verified at n=12 (w=2), n=16 (w=3), n=20 (w=2) over three primes each, and at n=32 (w=4) over six window primes via the exact collision floor",
       "null": "A one-line proof, not a measurement; the control is that the predicted counts C(n/d,2) are matched EXACTLY and stably across primes at n=12 and n=16, while at n=20 the measured D exceeds the coset prediction and is p-dependent (D(4) = 10, 50, 50 and D(5) = 216, 146, 76 at p = 401, 421, 461) - so the lemma is a lower bound, and the test can and does detect when it is not tight",
       "note": "The n=20 gap has a visible mechanism worth passing to the other lane: at w=2 a negation-closed set (a union of mu_2-cosets {x,-x}) has p_1 = 0 automatically and p_2 = 2 sum x^2, so two conditions on mu_20 collapse to ONE condition on mu_10 - the same collapse as their B = -A type-I stratum. It does not apply at n=32, w=4",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Vanishing.lean: Smooth.psum_block_eq_zero (any coset of mu_d with d|n, d not dividing r, has p_r = 0); Proxigap/Domain/PTE.lean: Smooth.block_isPTE (two distinct cosets are a PTE pair); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (D(d) >= C(n/d, t) fed through to Lambda_max). All three take d as a PARAMETER with hypothesis d | n, so they state the general least-divisor form, not the 2-power d_0 specialisation; Smooth.d0_dvd records the 2-power case."
+      ]
     },
     "PTE.CENSUS.IS.LAMBDA": {
       "id": "PTE.CENSUS.IS.LAMBDA",

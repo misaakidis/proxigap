@@ -132,11 +132,20 @@ def CondensateExact {K : ℕ → Type} [∀ v, Field (K v)] [∀ v, DecidableEq 
     [∀ v, Fintype (K v)] (D : ∀ v, Smooth (K v)) (d m w : ℕ → ℕ) : Prop :=
   ∀ v, (D v).lambdaMax (m v) (w v) = (D v).condensate (d v) (m v)
 
-/-- **"The blocks are the only structured family, below their own size."**  The
-census (`notes/THE_MILESTONE_IS_A_PTE_PROBLEM.md` §3) found no non-block PTE
-pair of size `≤ d₀ + 1`, and a first one at `d₀ + 2`.  This is that statement:
-every PTE pair strictly smaller than a block is a *pair of blocks* — vacuously,
-since a block has size `d`. -/
+/-- **"There is no PTE pair below the block size."**  Every nontrivial PTE pair
+of degree `w` has at least `d` elements a side.
+
+**Corrected 2026-07-27.** An earlier version of this docstring said the census
+found "no non-block pair of size `≤ d₀+1`, and a first one at `d₀+2`". That
+reading was one prime wide: `notes/THE_PTE_NULL_WAS_WRONG.md` §4.2 measures the
+disjoint-pair counts `D(a')` at `n = 32, w = 4` across many primes and finds
+`D(8) = 6 + 32` at `p = 1217` and `p = 2113` — **32 accidental, non-block pairs
+at exactly the block size `d₀ = 8`.** Non-block pairs are not confined above
+`d₀`; what is stable is only the coset floor `D(d₀) ⊇ C(B,2) = 6`.
+
+The `Prop` below survives that correction unchanged — accidents at size exactly
+`d` still satisfy `d ≤ |A|`, and `D(5) = D(6) = D(7) = 0` at every prime
+measured. What died is the gloss, not the statement. -/
 def OnlyBlocksBelow (D : Smooth F) (d w : ℕ) : Prop :=
   ∀ A B : Finset F, A ⊆ D.pts → B ⊆ D.pts → IsPTE w A B → A.Nonempty →
     d ≤ A.card
