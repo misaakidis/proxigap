@@ -3371,6 +3371,57 @@
         "Not yet formalized in general. Present as native_decide instances: Proxigap/Cartography.lean. Template: Proxigap/KKH.lean (Lemma C.1). Target module: Proxigap/Domain/PerCode.lean or a new Proxigap/Domain/Tower.lean."
       ],
       "edges": []
+    },
+    "KKH.C6.GENERAL": {
+      "id": "KKH.C6.GENERAL",
+      "statement": "[ABF26] Lemma C.5 (restating [KKH26]) is formalized in general, with no native_decide: if psi(x) = x^m is exactly m-to-1 from L onto G with |G| = s, and F is a family of r-subsets of G whose locators all agree with a common head polynomial P down to degree e, with e*m < k, then |Lambda(RS[F,L,k], (n - m*r)/n, x -> P(x^m))| >= |F_family|. The (G,r,q)-useful condition of Definition C.3 is stated WHERE IT BITES - as deg(P - sigma_S) <= e, with e = r-q-1 - rather than as q common elementary symmetric functions, which is the same content and removes the Newton/Vieta layer entirely. Two facts do all the work: the degree cancellation happens BEFORE the substitution Y = x^m (so composing multiplies e by m, not r by m), and f(x) = u_S(x) iff sigma_S(x^m) = 0 iff x^m in S. Corollary C.6 (q=0, family = all r-subsets, list C(s,r)) is discharged, and Corollary C.7's EVEN branch follows by reindexing (m,s,r) -> (2m, s/2, r/2) since a union of antipodal pairs has locator prod (Y^2 - alpha^2). Smooth instantiation: the fibres of x -> x^m on mu_n are exactly the blocks g^j mu_m already in Basic.lean",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "general near-capacity list-decoding lower bound",
+      "form_kind": "INEQUALITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-WORSTCASE",
+      "track": "attack",
+      "cluster": "the fence",
+      "payoff": "Replaces Cartography.lean's four native_decide instances over F_193 with the general theorem, and turns any useful family into a per-code ceiling via not_listBoundHoldsFor_head / isDeltaStarGrid_lt_head. The block machinery built for the seed/gas arguments turned out to be exactly the fibre machinery KKH needs, so the smooth instantiation was nearly free",
+      "lean": [
+        "Proxigap/Domain/Tower.lean: headCodeword_mem, headWord_eq_iff, card_le_listSize_head, choose_le_listSize_kkh, choose_le_listSize_kkh_antipodal, not_listBoundHoldsFor_head, isDeltaStarGrid_lt_head, Smooth.filter_pow_eq_block, Smooth.card_powImage, choose_le_listSize_kkh_smooth, isDeltaStarGrid_lt_kkh_smooth. Standard axioms; zero sorry; NO native_decide."
+      ],
+      "edges": []
+    },
+    "KKH.C6.VACUOUS.AT.PRIZE.RATES": {
+      "id": "KKH.C6.VACUOUS.AT.PRIZE.RATES",
+      "statement": "Corollary C.6 (q = 0) gains NOTHING over the Singleton/capacity bound at the prize's own parameters. The gain over PerCode.isDeltaStarGrid_lt_capacity (which gives delta* < (n-k)/n) is m*r - k grid steps; the q=0 constraint (r-1)*m < k caps r at ceil(k/m); and at a prize rate rho in {1/2,1/4,1/8,1/16} with n = 2^v, both k = rho*n and m are powers of two, so m divides k, forcing r = k/m and m*r - k = 0 exactly. Cartography.lean's certified tower avoids this only because it uses rho = 15/32, which is not a prize rate. The gain lives entirely in q = 1 and specifically in C.7's ODD branch: e = r-2 makes r = k/m + 1 usable, the gain is exactly m, and at rho = 1/2 that r = s/2 + 1 is odd - so the EVEN antipodal branch, which Tower.lean obtains for free by reindexing (m,s,r) -> (2m,s/2,r/2), lands right back on m*r = k and is the useless half",
+      "status": "MEASURED",
+      "object": "delta_star",
+      "form": "numerical calibration of the KKH ceiling",
+      "form_kind": "OBSERVATION",
+      "home": "Proxigap/Domain/INSIGHTS.md",
+      "home_anchor": "30",
+      "track": "attack",
+      "cluster": "the fence",
+      "payoff": "Prevents a false claim of progress: C.6 reads like a strict improvement on Singleton and is not one on the target parameters. It also locates the value precisely - the measured optimum is independent of n and of rho, because the only binding constraint is that the list beat the budget: at |F| = 2^256 and eps* = 2^-128 the optimum is s ~ 512, gain m = n/512, giving delta*_C < (1 - rho) - 1/512, which at rho = 1/2 is delta*_C < 0.498, inside the Johnson-capacity window (0.293, 0.5)",
+      "lean": [
+        "Measured by experiments/kkh_ceiling_gain.py; the formalized ceiling is Proxigap/Domain/Tower.lean isDeltaStarGrid_lt_kkh_smooth."
+      ],
+      "edges": []
+    },
+    "KKH.C7.ODD.GAP": {
+      "id": "KKH.C7.ODD.GAP",
+      "statement": "The remaining step to a per-code list-decoding ceiling strictly inside the Johnson-capacity window is ONE polynomial identity: discharging [ABF26] Corollary C.7's odd antipodal family in card_le_listSize_head. For r = 2t+1 and S = {alpha_0} union t antipodal pairs {alpha,-alpha} not containing alpha_0, the locator factors as sigma_S = (Y - alpha_0) * prod_{alpha in T}(Y^2 - alpha^2), so with head P = Y^r - alpha_0*Y^{r-1} the remainder sigma_S - P has degree <= r-2 = 2t-1, which is exactly the e = r-2 the socket asks for. The family has size C(s/2 - 1, t) and every member has common sum alpha_0. On mu_n the antipodal partner of g^{jm} is g^{(j+B/2)m}, so the pairs are indexed by exponents and no choice of coset representatives is needed",
+      "status": "OPEN",
+      "object": "delta_star",
+      "form": "polynomial identity discharging an explicit family",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-WORSTCASE",
+      "track": "attack",
+      "cluster": "the fence",
+      "payoff": "The cheapest open item in the directory and the only one that moves the ceiling into the open window. It needs NO analytic input - unlike every other route in the corpus (see PROGRAMME.SAME.MISSING.INPUT), the family is explicit and the count is a binomial coefficient. Delivering it gives delta*_C < (1 - rho) - 1/512 per code at |F| = 2^256, i.e. delta*_C < 0.498 at rho = 1/2, which is what G-WORSTCASE asks for on the ceiling side",
+      "lean": [
+        "Socket ready: Proxigap/Domain/Tower.lean card_le_listSize_head, not_listBoundHoldsFor_head, isDeltaStarGrid_lt_head. Even branch already obtained by reindexing (choose_le_listSize_kkh_antipodal). Needed: the odd family and its head."
+      ],
+      "edges": []
     }
   }
 }

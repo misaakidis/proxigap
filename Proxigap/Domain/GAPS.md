@@ -580,6 +580,63 @@ than nothing, and it is on the right object. **A `poly(n)` bound on
 `max_f |Λ|` above Johnson remains completely open**, and by
 `JOHNSON.THREE.CONSTRAINTS` no metric argument can supply one.
 
+### The ceiling side, 2026-07-27: [ABF26] Lemma C.5 formalized in general
+
+`Proxigap/Domain/Tower.lean`. `Cartography.lean` had Corollary C.7 as four
+`native_decide` instances over 𝔽₁₉₃; this is the general theorem, with no
+`native_decide` anywhere in the chain:
+
+```text
+  headCodeword_mem          deg(P − σ_S) ≤ e, e·m < k ⟹ P(x^m) − σ_S(x^m) ∈ C
+  card_le_listSize_head     Lemma C.5: |Λ(C, (n−mr)/n, P(x^m))| ≥ |𝓕|
+  choose_le_listSize_kkh    Corollary C.6 (q = 0, 𝓕 = all r-subsets, list C(s,r))
+  not_listBoundHoldsFor_head / isDeltaStarGrid_lt_head    the per-code ceiling
+  Smooth.filter_pow_eq_block  the fibres of x ↦ x^m on μ_n ARE the blocks
+  isDeltaStarGrid_lt_kkh_smooth   the ceiling for RS[F, μ_n, k]
+```
+
+The `(G,r,q)`-useful condition of Definition C.3 is stated where it bites — as
+`deg(P − σ_S) ≤ e` — rather than as `q` common elementary symmetric functions,
+which is the same content and avoids Newton/Vieta bookkeeping entirely. The two
+moving parts separate cleanly: `e` decides whether `u_S` is a codeword, `r`
+decides the radius.
+
+**And the discharged instance gains nothing at the prize rates.** Measured
+(`experiments/kkh_ceiling_gain.py`), not guessed. The gain over
+`PerCode.isDeltaStarGrid_lt_capacity` is `m·r − k` grid steps; with `q = 0` the
+constraint `(r−1)·m < k` caps `r` at `⌈k/m⌉`; and at a prize rate with `n = 2^v`
+both `k = ρn` and `m` are powers of two, so `m ∣ k`, `r = k/m`, and
+
+```text
+        m·r − k  =  0 .
+```
+
+So **Corollary C.6 is exactly as strong as the Singleton bound on the prize's own
+parameters** — a fact the paper does not state and which is easy to miss, since
+C.6 looks like a strict improvement.
+
+**The gain lives entirely in `q = 1`, and in its odd branch.** With `e = r−2`,
+`r = k/m + 1` becomes usable and the gain is exactly `m`. At `ρ = 1/2` that `r`
+is `s/2 + 1`, which is **odd**, so it is C.7's odd family (`{α₀}` plus `t`
+antipodal pairs, common sum `α₀`, head `X^r − α₀X^{r−1}`) — *not* the even
+family, which this module gets for free by reindexing `(m,s,r) ↦ (2m, s/2, r/2)`
+and which lands back on `m·r = k`. Measured optimum, independent of `n` and `ρ`:
+
+```text
+   |F| = 2^256, ε* = 2^{−128}  ⟹  s ≈ 512,  gain = m = n/512,
+                                   δ*_C  <  (1 − ρ) − 1/512 .
+```
+
+At `ρ = 1/2` that is `δ*_C < 0.498`, inside the window `(0.293, 0.5)`.
+
+**What remains is one polynomial identity.** `card_le_listSize_head` accepts the
+odd family; discharging it needs
+`σ_S = (Y − α₀)·∏_{α∈T}(Y² − α²)` and the resulting head `Y^r − α₀Y^{r−1}` with
+remainder of degree `≤ r−2`. No analytic input on either side — the family is
+explicit and the count is a binomial coefficient. That makes it the cheapest
+open item in the directory, and the only one that moves the ceiling into the
+window.
+
 ---
 
 ## `G-SANDWICH` **[L, was M]** — ~~only the lower half of the seed sandwich is proved~~ **CLOSED — and the reduction needs two hypotheses the prose omits**

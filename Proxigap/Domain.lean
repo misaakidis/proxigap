@@ -16,6 +16,7 @@ Aggregator.  The dependency order is the mathematical order:
       │                       └── Sandwich  Λ_max ≤ 2^B·Ψ — the seed sandwich   [G-SANDWICH]
       ├── Capacity    ¬ListBoundHolds above 1−ρ — the NEGATIVE half   [the prize]
       │     └── MCA   the OTHER challenge: counting cap + spike attack  [G-MCA]
+      ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
       ├── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
@@ -46,6 +47,7 @@ import Proxigap.Domain.Targets
 import Proxigap.Domain.Sandwich
 import Proxigap.Domain.DualSweep
 import Proxigap.Domain.PerCode
+import Proxigap.Domain.Tower
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Capacity
 import Proxigap.Domain.MCA

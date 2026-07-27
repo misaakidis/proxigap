@@ -1456,3 +1456,76 @@ C.7, but only as `native_decide` instances at 𝔽₁₉₃. **Stating Corollary
 general theorem and deriving the per-code ceiling from it is the highest-value
 Lean target now visible**, and unlike the Weil wall it needs no analytic input —
 the family is explicit and the count is a binomial coefficient.
+
+---
+
+## 30. Formalizing KKH: the general lemma is easy, and the corollary is empty
+
+`Proxigap/Domain/Tower.lean` proves [ABF26] Lemma C.5 in general and derives the
+per-code ceiling. Two things came out of it that I did not expect.
+
+### The `(G,r,q)`-useful condition should be stated where it bites
+
+Definition C.3 says a family is useful if its members share their first `q`
+elementary symmetric functions. Formalizing *that* means Newton/Vieta
+bookkeeping. But the proof only ever uses the consequence — that
+`σ_S` agrees with a common head `P` down to degree `r−q−1`. Stating the
+hypothesis as
+
+```text
+        deg(P − σ_S)  ≤  e
+```
+
+removes the symmetric-function layer entirely and separates the two moving
+parts: **`e` decides whether `u_S` is a codeword; `r` decides the radius.** The
+whole lemma is then two facts — a degree cancellation *before* the substitution
+`Y = x^m`, and `f(x) = u_S(x) ⟺ σ_S(x^m) = 0 ⟺ x^m ∈ S`.
+
+The smooth instantiation was also free once looked at properly: **the fibres of
+`x ↦ x^m` on `μ_n` are exactly the blocks `g^j·μ_m`** already in `Basic.lean`
+(`Smooth.filter_pow_eq_block`). The block machinery built for the seed/gas
+arguments turned out to be the fibre machinery for KKH.
+
+### Corollary C.6 is worth nothing at the prize rates
+
+This is the part I would have got wrong without measuring. The gain over
+`PerCode.isDeltaStarGrid_lt_capacity` is `m·r − k` grid steps. With `q = 0` the
+constraint `(r−1)·m < k` caps `r` at `⌈k/m⌉`. And at a prize rate with `n = 2^v`,
+**both `k = ρn` and `m` are powers of two, so `m ∣ k`**, forcing `r = k/m` and
+
+```text
+        m·r − k  =  0 .
+```
+
+So C.6 — which reads like a strict improvement on the Singleton bound, and which
+is what I would naturally have formalized and stopped at — is *exactly* the
+Singleton bound on the parameters the prize asks about. `Cartography.lean`'s
+tower avoids this only because it uses `ρ = 15/32`, not a prize rate.
+
+The gain lives entirely in `q = 1`, and specifically in C.7's **odd** branch:
+`e = r−2` makes `r = k/m + 1` usable, the gain is exactly `m`, and at `ρ = 1/2`
+that `r = s/2 + 1` is odd. The even branch — the one this module gets for free by
+reindexing `(m,s,r) ↦ (2m, s/2, r/2)`, which is a genuinely pretty simplification
+— lands right back on `m·r = k`. **The pretty simplification is the useless
+half.**
+
+Measured optimum (`experiments/kkh_ceiling_gain.py`), and it is independent of
+`n` and of `ρ`, because the binding constraint is only that the list beat the
+budget:
+
+```text
+        |F| = 2^256, ε* = 2^{−128}  ⟹  s ≈ 512,   δ*_C  <  (1 − ρ) − 1/512 .
+```
+
+At `ρ = 1/2`: `δ*_C < 0.498`, inside the window `(0.293, 0.5)`.
+
+### The lesson
+
+Formalizing a corollary is not the same as formalizing what the corollary is
+*for*. I read C.6 and C.7 as "the same theorem, C.7 slightly better", formalized
+the general lemma plus C.6, found a clean reindexing that gave me C.7's even
+case, and only on checking the arithmetic discovered that everything I had
+discharged was numerically vacuous on the target parameters. The general lemma
+is the right object and it is done; what is left is one polynomial identity for
+the odd family, and it is now the cheapest open item in the directory — the only
+one that moves the ceiling into the window, and it needs no analytic input.
