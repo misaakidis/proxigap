@@ -45,14 +45,17 @@ the tower* — the same phenomenon as Conj:SA at `k = 4` instead of `k = 6`.
 
 ## 3. `[THE POINT]` the residue is enriched on a **syndrome** condition
 
-| | `n = 64` | `n = 128` |
-|---|---|---|
-| residue collisions | 768 | 2944 |
-| residue **rotation orbits** | **12** | **23** |
-| residue with `p₂ ∈ μ_{n/2}` | **0 (0.0 %)** | **0 (0.0 %)** |
-| residue with **`e₁ ∈ μ_n`** | **256 (33.3 %)** | **640 (21.7 %)** |
-| random rate for `e₁ ∈ μ_n` (`n/p ≈ 1/n`) | 1.6 % | 0.8 % |
-| **enrichment** | **≈21×** | **≈27×** |
+| | `n = 64` | `n = 128` | `n = 256` |
+|---|---|---|---|
+| residue collisions | 768 | 2944 | 26112 |
+| residue **rotation orbits** | **12** | **23** | **102** |
+| residue with `p₂ ∈ μ_{n/2}` | **0 (0.0 %)** | **0 (0.0 %)** | **0 (0.0 %)** |
+| residue with **`e₁ ∈ μ_n`** | **256 (33.3 %)** | **640 (21.7 %)** | **3840 (14.7 %)** |
+| random rate `≈ 1/(2n)` | 0.78 % | 0.39 % | 0.195 % |
+| **enrichment** | **43×** | **56×** | **75×** |
+
+**The residue's enrichment on `e₁ ∈ μ_n` GROWS across three scales — `43× → 56× → 75×` — on `12`, `23`
+and `102` orbits.** That is the strongest and best-supported signal in this note.
 
 > ### The residue is **not** relation-free. It concentrates on `e₁ ∈ μ_n` — the *first* syndrome
 > coordinate landing back in `μ_n`, exactly as the quadrature family is the *second* coordinate
@@ -84,10 +87,11 @@ signed ratio, negation, quadrature — is a multiplicative condition on the four
 was never the generic stratum I called it — it is the part of the structure my coordinates could not
 represent.**
 
-`[UNEXPLAINED OBSERVATION]` `λ ∈ μ_n` and `e₁ ∈ μ_n` returned **identical counts** — `256/256` at
-`n = 64`, `640/640` at `n = 128`. From `e₁ + λ = α + β` (with `α, β ∈ μ_n`) the two are not obviously
-equivalent. Either they coincide for a reason I have not found, or it is a coincidence at two scales.
-**Not claimed either way.**
+`[RESOLVED — and in the usual direction]` `λ ∈ μ_n` and `e₁ ∈ μ_n` returned **identical counts** at two
+scales (`256/256` at `n = 64`, `640/640` at `n = 128`), which looked like a hidden equivalence. **`n = 256`
+breaks it: `3840` against `5120`.** They are *not* equivalent, and `e₁ + λ = α + β` never implied they
+should be. **That is the sixth two-scale coincidence this session to break at the third scale** — the
+rule earns its keep again.
 
 `[SAMPLE-SIZE CAVEAT, and it is severe]` The residue comprises **12 and 23 rotation orbits**. The
 `33.3 %` and `21.7 %` are `4/12` and `5/23` orbits. The enrichment is large enough that 4 orbits is
