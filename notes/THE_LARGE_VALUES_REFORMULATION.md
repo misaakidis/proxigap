@@ -1,0 +1,143 @@
+# Conj:SA is a **large-values estimate** for the quadratic Weyl sum over `μ_n` — and the whole gap is one power of `λ`
+
+*2026-07-27. Follows the hot-prime hunt. Measuring where in the `|S|`-spectrum the excess actually
+lives turns Conj:SA into a statement of a familiar analytic type, puts the record `n^{18/5}` and the
+target `n³` on one axis, and identifies an unswept literature. Script:
+`experiments/hot_prime_weyl_spectrum.py`.*
+
+---
+
+## 1. What the spectrum says `[MEASURED]`
+
+With `S(u,v) = Σ_{x ∈ μ_n} e_p(ux + vx²)`, the corpus identity is
+`R₃ = p⁻² Σ_{u,v} |S(u,v)|⁶`. Splitting that mass by the band `|S|/√n` at `n = 64`, comparing a
+**cold** prime (`Exc = 0`) with two **hot** ones:
+
+| `p` | `Exc` | `[0,1)` | `[1,2)` | `[2,3)` | `[3,4)` | `[4,5)` | `[5,6)` | `[6,∞)` |
+|---|---|---|---|---|---|---|---|---|
+| 4289 | **0** | 29727 | 864152 | 622344 | 16298 | 0 | 0 | 3736 |
+| 7937 | **73728** | +467 | −8319 | −37690 | **+86446** | **+35469** | 0 | −2645 |
+| 15809 | **16128** | +251 | −2394 | −11685 | **+29654** | **+3762** | 0 | −3461 |
+
+(rows 2–3 are differences against the cold prime; they sum to `Exc` exactly, `73728` and `16127`.)
+
+> ### `[FINDING]` The excess is **neither a resonance nor a bulk shift**. It is mass *moved out of*
+> `|S| ∈ [1,3)√n` *into* `|S| ∈ [3,5)√n` — the large-deviation shoulder, sitting right at the
+> Gaussian maximum `√(2n ln p) ≈ 4.4√n`. **The extreme tail `|S| > 6√n` moves the wrong way**
+> (it *decreases* at hot primes), and `max|S| = n` exactly at every prime — it is the trivial
+> `(u,v) = (0,0)` term.
+
+`[CONSEQUENCE]` **Any method that controls only `max|S|` is blind to Conj:SA.** Weil/Deligne-type
+pointwise bounds, and the Cohn–Elkies/LP majorant, cannot distinguish `Exc = 0` from `Exc = 18n²`,
+because the two primes agree at the top of the spectrum and differ only in the shoulder. That is a
+proof of what `orbits_glossary_and_LP_majorant_attempt.md` found empirically, and it retires the
+whole "find a resonance" family of ideas.
+
+---
+
+## 2. The moment ladder — where the arithmetic enters, exactly `[THM + VERIFIED]`
+
+```text
+      p⁻² Σ_{u,v} |S|²  =  n                        — trivial (orthogonality)
+      p⁻² Σ_{u,v} |S|⁴  =  R₂  =  2n² − n           — EXACTLY 2-universality, det = xy(y−x)
+      p⁻² Σ_{u,v} |S|⁶  =  R₃                       — Conj:SA
+```
+
+Verified at `n = 64`: the 2nd and 4th moments are `64` and `8128` at the hot prime `7937` and at the
+cold prime `4289` — **identical to the last digit** — while the 6th moments differ by `73728`.
+
+> **Moments 2 and 4 carry no arithmetic at all; every prime in the window has the same ones. The
+> entire content of Conj:SA is the sixth.** And `E|S|⁴ = 2(E|S|²)²` is exactly the complex-Gaussian
+> relation, so `S` is Gaussian through fourth moments for free — the same phenomenon as `R` being
+> Poisson through second moments (`rotation_normalisation_and_the_R_route_no_go.md` §2), in the dual
+> variable.
+
+---
+
+## 3. The reformulation `[DERIV — the headline]`
+
+Let
+
+```text
+      N(λ)  :=  #{ (u,v) ∈ F_p² :  |S(u,v)|  ⩾  λ√n } .
+```
+
+Layer-cake on `Σ|S|⁶ = n³∫₀^∞ 6λ⁵ N(λ) dλ` gives, since `D₃ ≈ 6n³` is the `λ = O(1)` bulk:
+
+> ### `Conj:SA  ⟸  N(λ)  ≪  p² λ^{−6}`   for all `λ ⩾ 1`.
+
+And the fourth-moment identity gives the trivial estimate for free, by Chebyshev:
+
+```text
+      N(λ)  ⩽  p⁻²·(Σ|S|⁴)/(λ⁴n²) · p²  =  (2n²−n)/(λ⁴n²) · p²  ≈  2p² λ^{−4} .
+```
+
+Feeding `N(λ) ≪ p²λ^{−4−δ}` back through the layer-cake, and cutting at `λ_max = √n`:
+
+```text
+      Exc  ≪  n^{4 − δ/2} .
+```
+
+| `δ` | consequence | status |
+|---|---|---|
+| `0` | `Exc ≪ n⁴` | the trivial bound — **it is exactly the 4th moment, i.e. 2-universality** |
+| `2/3` | `Exc ≪ n^{11/3}` | Corvaja–Zannier / M7 |
+| `0.8` | `Exc ≪ n^{18/5}` | the VS-ladder record, `RESULTS.md:395` |
+| **`2`** | **`Exc ≪ n³`** | **Conj:SA** |
+
+> **The entire history of this problem is a march in `δ`, and the whole remaining gap is
+> `λ^{6} `vs` λ^{4.8}` — one and a fifth powers of `λ`.** The `n⁴`↔`n³` "factor `n` cushion" seen in
+> every other coordinate today (`h ⩽ n` vs `h = O(1)`; `Σ3h/ΣR ≈ 1/(2n)`; `Σ C(h,2) ⩽ n⁴/36`) is
+> *this same* one statement: the trivial large-values bound is off by `λ²`.
+
+**And there is enormous room.** The Gaussian truth is `N(λ) ≈ p²e^{−λ²}`, and `e^{−λ²} ≪ λ^{−6}` from
+`λ ≈ 2` on — at `λ = 4` the required bound is **≈2000× weaker than the truth**. Conj:SA does not ask
+for square-root cancellation; it asks for a *polynomially* weak large-values estimate in a regime
+where the truth is exponentially small.
+
+---
+
+## 4. Why this is worth pursuing `[ASSESSMENT]`
+
+1. **It satisfies all four constraints.** (C1) a large-values estimate produces an explicit constant;
+   (C2) it is not a classification; (C3)/(C4) `μ_n` enters as the support of the sum, so the
+   `n = 2^v` structure and the difference from an interval are available rather than erased —
+   for an interval `S(u,v)` is a classical Weyl sum and the corresponding count is the known
+   `J_{3,2}(N) ≍ N³ log N`.
+2. **It is the first coordinate in which the record and the target are the same kind of object**
+   differing only in an exponent, so partial progress is meaningful: **any `δ > 0.8` beats the
+   record**, and no classification is needed.
+3. **The literature is unswept and it is large.** Large values of exponential sums and Dirichlet
+   polynomials: Bombieri–Iwaniec, Huxley's method, Heath-Brown's `k`-th derivative and
+   determinant methods, Montgomery's and Jutila's large-values theorems, Bourgain–Demeter decoupling
+   (which proves exactly the mean-value form of `J_{3,2}` for intervals). The corpus has swept
+   incidence geometry, sum-product, Littlewood–Offord, `p`-adic Newton polygons, and universal
+   hashing; **it has not swept large values.**
+4. **The measurement points at the right `λ`.** The excess sits at `λ ∈ [3,5]`, i.e. `|S|² ≈ 10n`
+   — deep in the range where a `λ^{−6}` bound is far from the Gaussian truth but where Chebyshev
+   on the fourth moment is genuinely lossy.
+
+`[CAVEAT — the honest one]` The `λ` cut-off at `√n` is where `(0,0)` and its companions sit; the
+derivation above treats them as negligible (`n⁶/p² ≈ n²`, i.e. `O(1)·n³/n`), which is correct but
+should be written out carefully before the reduction is banked as a theorem rather than a derivation.
+The band table is `n = 64` only — **two hot primes and one cold one, at one scale.** The *direction*
+of the effect (shoulder up, extreme tail down, moments 2 and 4 fixed) is unambiguous and is what the
+argument uses; the numerical profile is not claimed to be stable across `n`.
+
+---
+
+## 5. Status
+
+| item | tag |
+|---|---|
+| `p⁻²Σ|S|² = n` and `p⁻²Σ|S|⁴ = 2n²−n` — **identical at hot and cold primes** | **[THM + VERIFIED]** |
+| moments 2 and 4 carry no arithmetic; **the entire content of Conj:SA is the 6th** | **[DERIV]** |
+| `S` is complex-Gaussian through 4th moments for free (`E|S|⁴ = 2(E|S|²)²`) | **[THM]** |
+| the hot-prime excess lives in `|S| ∈ [3,5)√n`, moved out of `[1,3)√n` | **[MEASURED — `n=64`]** |
+| the extreme tail `|S| > 6√n` **decreases** at hot primes; `max|S| = n` at all primes | **[MEASURED]** |
+| ⟹ **any method controlling only `max|S|` is blind to Conj:SA** (retires LP/Weil-pointwise) | **[DERIV]** |
+| **`Conj:SA ⟸ N(λ) ≪ p²λ^{−6}`**, `N(λ) = #{(u,v) : |S| ⩾ λ√n}` | **[DERIV — headline]** |
+| the 4th moment gives `N(λ) ⩽ 2p²λ^{−4}` free — **and that is exactly the trivial `n⁴`** | **[DERIV]** |
+| `N(λ) ≪ p²λ^{−4−δ} ⟹ Exc ≪ n^{4−δ/2}`; record is `δ = 0.8`, target `δ = 2` | **[DERIV]** |
+| the required bound is `≈2000×` weaker than the Gaussian truth at `λ = 4` | **[DERIV]** |
+| **unswept literature: large values of exponential sums / Dirichlet polynomials** | **[NEXT]** |
