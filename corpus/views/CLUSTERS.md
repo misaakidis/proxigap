@@ -43,7 +43,7 @@ mindmap
         □ JOHNSON.MILESTONE
         ■ JOHNSON.THREE.CONSTRAINTS
         ▧ JOHNSON.V.REGIME
-        ■ SA.CORR.BOUND
+        ■ MILE.DUALITY
       the object
         ■ OBJ.CODE
       the strata
@@ -123,7 +123,7 @@ mindmap
 |---|---|---|---|
 | G1-G4 | `NEG.G3.RESIDUAL` | `notes/no_fibre_structure.md` | — |
 | the fence | `FENCE.ENTROPY`, `IT.INJECTIVITY`, `FENCE.PRECISION` | `notes/INFORMATION_THEORY_LENS.md`, `notes/injectivity_inequality.md` | — |
-| the frontier | `CAP.WINDOW`, `JOHNSON.MILESTONE`, `JOHNSON.B4`, `JOHNSON.THREE.CONSTRAINTS`, `JOHNSON.V.REGIME`, `V.K34.PASS`, `V.UNIFORM.D`, `V.K.LAW`, `V.MATCHING.VARIETY`, `V.SCALING.ORBIT`, `V.THRESHOLD.WRONG`, `SA.TWIST.MOMENT`, `SA.DIAG.CLOSED`, `SA.DEGEN.LEMMA`, `SA.THREE.PIECES`, `SA.CORR.BOUND`, `SA.WEIL.LEMMAS` | `notes/CRACKING_JOHNSON.md`, `notes/V_step2_k3_twist_run.md`, `notes/WHERE_THE_GAPS_ARE.md`, `notes/twist_decomposition_of_Exc.md` | `experiments/sa_twist_decomposition.py`, `experiments/sa_twist_diag_closed_form.py`, `experiments/sa_twist_pairing_identity.py`, `experiments/v_k_high_twist.py`, `experiments/v_k_twist_exponent.py`, `experiments/v_matching_variety_identity.py`, `experiments/v_scaling_orbit_law.py`, `experiments/v_twist_uniformity_in_d.py` |
+| the frontier | `CAP.WINDOW`, `JOHNSON.MILESTONE`, `JOHNSON.B4`, `JOHNSON.THREE.CONSTRAINTS`, `JOHNSON.V.REGIME`, `V.K34.PASS`, `V.UNIFORM.D`, `V.K.LAW`, `V.MATCHING.VARIETY`, `V.SCALING.ORBIT`, `V.THRESHOLD.WRONG`, `SA.TWIST.MOMENT`, `SA.DIAG.CLOSED`, `SA.DEGEN.LEMMA`, `SA.THREE.PIECES`, `SA.CORR.BOUND`, `SA.WEIL.LEMMAS`, `MILE.DUALITY`, `MILE.SEED.SANDWICH`, `MILE.TBLOCK`, `MILE.GAS.EMPTY` | `notes/CRACKING_JOHNSON.md`, `notes/MILESTONE_B4_FIRST_MEASUREMENT.md`, `notes/V_step2_k3_twist_run.md`, `notes/WHERE_THE_GAPS_ARE.md`, `notes/twist_decomposition_of_Exc.md` | `experiments/milestone_B4_lambda_max.py`, `experiments/sa_twist_decomposition.py`, `experiments/sa_twist_diag_closed_form.py`, `experiments/sa_twist_pairing_identity.py`, `experiments/t_block_elimination.py`, `experiments/v_k_high_twist.py`, `experiments/v_k_twist_exponent.py`, `experiments/v_matching_variety_identity.py`, `experiments/v_scaling_orbit_law.py`, `experiments/v_twist_uniformity_in_d.py` |
 | the object | `OBJ.CODE` | `notes/NARRATIVE_part_I_information_crystals.md` | — |
 | the strata | `STRATA.THREE`, `CAP.FALSE` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/WHERE_THE_GAPS_ARE.md` | — |
 

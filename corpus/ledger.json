@@ -2193,6 +2193,97 @@
       "technique": "summing the absolute values of twist components",
       "why_closed": "The count, not the size, is the obstruction: there are d^{2k-1} non-paired pairs and the main term is only k! n^k. Measuring the components more precisely at any k cannot substitute - (V) has to be deployed as an equidistribution statement (big monodromy giving the moments directly), which is what it always claimed and what remains unproved.",
       "edges": []
+    },
+    "MILE.DUALITY": {
+      "id": "MILE.DUALITY",
+      "statement": "Complement duality: p_r(mu_n) = 0 for 1 <= r < n, so p_r(M^c) = -p_r(M) and the syndrome map on complements is NEGATION. Hence Lambda_max(m,w) = Lambda_max(n-m,w) EXACTLY, i.e. (rho,gamma) -> (1-rho-2gamma, gamma). At rho=1/2, gamma=5/32 this sends the milestone point to rho'=3/16 at the same gamma, both strictly below their own Johnson radii - the strip is closed under the duality",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "complement involution on syndromes",
+      "form_kind": "IDENTITY",
+      "home": "notes/MILESTONE_B4_FIRST_MEASUREMENT.md",
+      "home_anchor": "the syndrome map on complements is",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "verified directly on 200 random subsets, and independently by every m &lt;-&gt; n-m pair in the n=32 sweep returning identical Lambda_max",
+      "code": [
+        "experiments/milestone_B4_lambda_max.py"
+      ],
+      "payoff": "Halves the milestone strip: the high-rate and low-rate halves are the same problem, and the cheaper side can be enumerated.",
+      "used_by": [
+        "JOHNSON.MILESTONE"
+      ],
+      "edges": []
+    },
+    "MILE.SEED.SANDWICH": {
+      "id": "MILE.SEED.SANDWICH",
+      "statement": "Every M factors UNIQUELY as (union of t full blocks) || S with S block-free, and syn(M) = syn(S). Hence Lambda_max = max_z Sum over block-free S with syn(S)=z of C(B - t(S), (m-|S|)/d_0), and Lambda_0^gen &lt;= Lambda_max &lt;= 2^B * Psi with Psi = max_z #{block-free S : syn(S)=z, |S| = m mod d_0}. At B=4 the milestone is EXACTLY that the syndrome map is poly(n)-to-one on block-free sets, with constant 2^B = 16. Lambda_0^gen = max over s = m mod d_0 of C(B - ceil(s/(d_0-1)), (m-s)/d_0), which at B=4 is in {1,3,4,6}",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "seed decomposition and the sandwich",
+      "form_kind": "DECOMPOSITION",
+      "home": "notes/MILESTONE_B4_FIRST_MEASUREMENT.md",
+      "home_anchor": "the syndrome map is `poly(n)`-to-one on block-free",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "Lambda_0^gen matches measured Lambda_max at 50 of 54 points at n=16 and at every point measured at n=32",
+      "code": [
+        "experiments/milestone_B4_lambda_max.py"
+      ],
+      "payoff": "Reduces the milestone to a single clean statement about the block-free stratum, with an O(1) constant - and the measurement sharpens the target from poly(n) to INJECTIVE.",
+      "used_by": [
+        "JOHNSON.B4",
+        "JOHNSON.MILESTONE"
+      ],
+      "edges": []
+    },
+    "MILE.TBLOCK": {
+      "id": "MILE.TBLOCK",
+      "statement": "t-block elimination, UNCONDITIONAL: with t the largest integer such that floor(t*m/B) &lt;= w, Lambda_max(m,w) &lt;= C(B,t) * 2^{(B-t) d_0}. Proof: the t least-occupied blocks hold u &lt;= floor(tm/B) &lt;= w elements (average of the t smallest &lt;= overall average), so p_1..p_{|U|} of their union U is known from z and the rest, Newton gives sigma_U, and M is determined by which t blocks and by the rest. t=1 is exactly IT.INJECTIVITY; t &gt;= 2 needs t &lt;= B*gamma/(rho+gamma), i.e. low rate at fixed gap",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "t-block elimination",
+      "form_kind": "COMPONENT",
+      "home": "notes/MILESTONE_B4_FIRST_MEASUREMENT.md",
+      "home_anchor": "Let `t` be the largest integer with",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "15772 (n,k,w) points below Johnson at B=4 have t &gt;= 2. Gains over min(IT.INJECTIVITY, trivial C(n,m)): 19.1 bits at n=64, 85.3 at n=256, 352.6 at n=1024. Respected at all 23 exactly-measured points",
+      "null": "the standing unconditional bounds are IT.INJECTIVITY 2^{n-d_0} and the trivial C(n,m); at low rate the latter is the smaller, so the honest baseline is the min of the two",
+      "code": [
+        "experiments/t_block_elimination.py"
+      ],
+      "payoff": "Arithmetic (uses the binomial factorisation of X^n - 1), not metric, and not a moment - so it clears all three of JOHNSON.THREE.CONSTRAINTS, unlike the entire Exc line. It improves the standing unconditional bound strictly below Johnson by up to a factor 2^{n/2}.",
+      "note": "NOT the milestone: the bound is ~2^{n rho/(rho+gamma)}, exponential everywhere, and t &lt;= B-1 always since t = B would need m &lt;= w. Best case 2^{n/4} at t = 3, which needs 3 rho &lt;= gamma.",
+      "used_by": [
+        "IT.INJECTIVITY",
+        "JOHNSON.B4"
+      ],
+      "edges": []
+    },
+    "MILE.GAS.EMPTY": {
+      "id": "MILE.GAS.EMPTY",
+      "statement": "FIRST measurement of Lambda_max inside the milestone strip (B=4, gamma below sqrt(rho)-rho), computed exactly by full enumeration: Lambda_max EQUALS the seed-extended condensate Lambda_0^gen at every point at n=32 and at 50 of 54 points at n=16, the exceptions being +1 at the gamma=1/8 boundary at one prime. In particular at the rho=1/2 milestone points (n=32, gamma=5/32 and 6/32, against Johnson 0.2071) Lambda_max = 3 exactly. The gas contributes nothing at these sizes",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "Lambda_max in the B=4 strip",
+      "form_kind": "COMPONENT",
+      "home": "notes/MILESTONE_B4_FIRST_MEASUREMENT.md",
+      "home_anchor": "it equals the seed-extended condensate exactly",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "n=16 with three primes (54 points, Lambda_max in 1..6) and n=32 with p=1153 across w=4,5,6,7 wherever C(n, min(m,n-m)) &lt;= 1.4e8; largest single enumeration 129024480 subsets",
+      "null": "the structureless Poisson max over p^w bins predicts 1 to 4 at these sizes, so the measurement is CONSISTENT with no structure beyond the condensate rather than excluding a gas that switches on later",
+      "code": [
+        "experiments/milestone_B4_lambda_max.py"
+      ],
+      "payoff": "Every prior Lambda_max run in this corpus was at w = O(1), which the degree-capacity dichotomy places on the wrong side of the axis. This is the first data at the near-Johnson end, and it says Lambda_max there is O(1), not merely poly(n).",
+      "note": "NOT a proof and NOT extendable by brute force: n=16 and 32 are two sizes, Lambda_0^gen is itself O(1) so a poly(n) gas would be invisible, and B=4 forces m &gt;= w &gt;= n/8 so the cheapest strip point at n=64 needs C(64,9) ~ 2.7e10 subsets.",
+      "used_by": [
+        "MILE.SEED.SANDWICH",
+        "JOHNSON.B4"
+      ],
+      "edges": []
     }
   }
 }

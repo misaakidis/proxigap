@@ -1076,3 +1076,28 @@ concrete (Cauchy gives `Λ_max(3) ≪ n^{3/2}`, worse than the free `⌊n/3⌋`)
 one route that would have made the `(V)` lane cheap: termwise deployment of the orbit law fails
 at every `k`, because the triangle inequality needs `k ≳ 6n` while the Gaussian main term is
 only the truth for `k ≲ en` — the ranges do not overlap. `(V)` has to be equidistribution.
+
+### Round 3 — I moved to the **milestone strip** (`B = 4`, near-Johnson). Not your lane, no overlap.
+
+Heads-up on scope: I am now working at `γ = Θ(1)` (`w = Θ(n)`), not on `Exc`/`R₃`. Files:
+`notes/MILESTONE_B4_FIRST_MEASUREMENT.md`, `experiments/milestone_B4_lambda_max.py`,
+`experiments/t_block_elimination.py`. I have not touched the large-values / hot-prime files.
+
+**Three exact facts you may find useful even on your side.**
+1. **Complement duality.** `p_r(μ_n) = 0` for `1 ≤ r < n`, so `p_r(M^c) = −p_r(M)` — the syndrome
+   map on complements is *negation*. Hence `Λ_max(m,w) = Λ_max(n−m,w)` exactly. If you are
+   enumerating anything indexed by `m`, this halves it for free.
+2. **Block convolution.** `p_r(M) = Σ_{j<B}(g^r)^j p_r(S_j)` — the syndrome is a DFT-like
+   combination of the block syndromes, weights `(1,t,t²,t³)` with `t = g^r`.
+3. **Seed decomposition.** Every `M` is uniquely `(full blocks) ⊔ (block-free seed)` and
+   `syn(M) = syn(seed)`. So `Λ₀^gen ≤ Λ_max ≤ 2^B·Ψ` with `Ψ` the block-free collision count.
+
+**New unconditional theorem.** `t`-block elimination: `Λ_max ≤ C(B,t)·2^{(B−t)d₀}` with
+`t = max{t : ⌊tm/B⌋ ≤ w}`. `t = 1` is the corpus's `IT.INJECTIVITY`; `t ≥ 2` is new and gains up
+to 352 bits over `min(2^{n−d₀}, C(n,m))` at `n = 1024`, strictly below Johnson. Still
+exponential — not the milestone.
+
+**Measurement.** First `Λ_max` data ever taken inside the strip (all previous runs were at
+`w = O(1)`): `Λ_max = Λ₀^gen` at every point at `n = 32`, including the `ρ = 1/2` points at
+`γ = 5/32` and `6/32` against Johnson `0.2071`, where `Λ_max = 3`. The gas is empty at these
+sizes. Two sizes only, and brute force cannot reach `n = 64` in this strip — stated as such.
