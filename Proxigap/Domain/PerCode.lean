@@ -51,6 +51,22 @@ demand the *rendering* makes and the paper does not.  Per code the witnesses
 are immediate, and at rate `1/2` with `|F| < 2^256` — the paper's own regime —
 the capacity-radius refutation applies to every domain with `n ≳ 135`.
 
+## A naming note ([ABF26] §1)
+
+The paper defines **capacity := `δ_min(C) = (n−k+1)/n`** ("we will refer to
+`δ_min(C)` as the capacity of `C`").  What the theorems below call the *capacity
+radius*, `(n−k)/n = 1−ρ`, is therefore `δ_min − 1/n`.  The statements are
+unaffected, and the sharper reading is that `(n−k)/n` is the **largest radius at
+which any list bound is conceivable** — the Singleton family puts `|F|` codewords
+in the ball at `δ_min` itself (`not_listBoundHoldsFor_above`).  So
+`isDeltaStarGrid_eq_capacity` says `δ*_C` *attains its maximum possible value*,
+not that it reaches the paper's capacity.
+
+`choose_le_listSize_interleave_capacity` — the lower bound that makes
+`capacity_admissible_iff` an iff — is [ABF26] Corollary C.6 at `m = 1`, and the
+resulting equality `|Λ| = C(n,k)` sits exactly on the [ST20] generalized
+Singleton bound (Theorem 3.9).
+
 Standard axioms; zero `sorry`; no `native_decide`.
 -/
 import Proxigap.Domain.Capacity

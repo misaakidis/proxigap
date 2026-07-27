@@ -8,6 +8,14 @@ repository is about the list-decoding one; `MCABoundHolds` and
 `GrandMCAChallengeAnswer` were **stated and never used** — no theorem anywhere
 asserted or refuted MCA admissibility.  This module opens that side.
 
+**Calibration against the source (2026-07-27 re-reading of [ABF26]).**  Two of
+the three results below turn out to be weaker versions of things the paper
+already has: the counting cap is dominated by Table 1 everywhere except `δ = 0`,
+and the spike attack is dominated by Lemma 4.16, which the repository had already
+formalized.  The docstrings below say so at each point.  The per-code predicate,
+the `δ = 0` equality in Lean, and the `|F| < 2^128` corollary stand; the claim to
+novelty does not.
+
 ## The structural cap: one bad challenge per witness set
 
 The MCA bad event at challenge `γ` needs a set `S` with `|S| ≥ (1−δ)n` on which
@@ -22,8 +30,12 @@ so such an `S` is not a witness.  Hence
 ```
 
 `mcaBadFrac_le_card_witnessSets`, and it holds for every linear code at every
-radius — no Johnson hypothesis, no proximity gap, no list bound.  It is the MCA
-analogue of `WorstCase`'s packing bound: a **field-free count over `|F|`**.
+radius — no Johnson hypothesis, no proximity gap, no list bound.  **It is also
+weak**: `#{S : |S| ≥ (1−δ)n} ≈ 2^{H(δ)n}`, so the bound is non-vacuous only when
+`H(δ)·n < log₂|F| ≤ 256`, and [ABF26] Table 1 already gives `O(n)/|F|` below
+`δ_min/2` and `n·poly(1/η)/|F|` near Johnson.  Its one tight point is `δ = 0`.
+What it does supply is a cap on *any* attack: no line can produce more bad
+challenges than there are witness sets.
 `mcaErrorLE_of_card_witnessSets` turns it into an admissibility criterion, and
 `mcaBoundHoldsFor_of_card_witnessSets` into a per-code one.
 
@@ -60,11 +72,22 @@ the last multiplies a fixed nonzero constant by the `n − k` distinct values
         ε_mca(RS[F,L,k], δ)  ≥  (n − k)/|F|        for  δ ≥ 1 − (k+1)/n ,
 ```
 
-`mcaErrorGE_spike`, hence `not_mcaBoundHoldsFor_spike`: **the radius
-`1 − (k+1)/n` — one grid step below the Singleton radius — is inadmissible for
-every code with `ε*·|F| < n − k`.**  At `ε* = 2^{−128}` that covers every field
-below `2^128·(n−k)`, so every deployed STARK field, and at `n = 2^30, ρ = 1/2`
-every field up to `2^157` — well inside the paper's `|F| < 2^256`.
+`mcaErrorGE_spike`, hence `not_mcaBoundHoldsFor_spike`.
+
+**This is dominated by [ABF26] Lemma 4.16, which the repository already had**
+(`Agreement.mcaError_ge_of_linear`).  That proof uses a *multi-point* spike
+`f₂ = 1_D` with **freely chosen** bad challenges `γ_x`, one per point of `D`, and
+gets `ε_mca ≥ min(⌊δn⌋/|F|, 1)` at *every* `δ < δ_min` — where the construction
+here gets `n − k` only at `δ ≥ 1 − (k+1)/n`.  `not_mcaBoundHoldsFor_of_minDist`
+(§9) states the ceiling that follows from the paper's bound, and it dominates
+`not_mcaBoundHoldsFor_spike`.
+
+What survives as genuinely different is the *shape*: `mcaErrorGE_of_spikeChallenges`
+is limited by a subset-**product** image, which can in principle exceed `n`,
+whereas Lemma 4.16's one-challenge-per-point construction caps at `n`.  It buys
+nothing until that image is bounded below — and the additive analogue
+([ABF26] Lemma C.1, subset **sums**) is the tractable side, since
+Erdős–Heilbronn / Dias da Silva–Hamidoune bounds `r`-subset sums below.
 
 ## The bottom end, decided exactly — the quantifier fix
 
@@ -81,16 +104,13 @@ cannot be explained.  The two meet:
         δ = 0 admissible   ⟺   1 ≤ ε·|F|   ⟺   |F| ≥ 2^128  at ε*.
 ```
 
-`mcaError_zero_eq`, `mcaBoundHoldsFor_zero_iff`.  Since the bad fraction is
-monotone in `δ` (`mcaBadFrac_mono`), this decides the whole range at once:
-**below `2^128` no radius at all is admissible** (`no_mca_admissible_of_field_lt`),
-which is the paper's own "assuming `|F|` is sufficiently large so that such a
-`δ*_C` exists" with the threshold named.  It subsumes
-`not_mcaBoundHoldsFor_small_field`, which needed `δ ≥ 1 − (k+1)/n`.
-
-This is the MCA counterpart of `PerCode.capacity_admissible_iff` and it is
-cheaper — no packing bound, no capacity word, one comparison between a
-field-free `1` and a field-scaled budget.
+**The value is [ABF26] Table 1's first row, where it is marked "trivial".**  What
+is new is only the Lean: `mcaError_zero_eq` proves it, `mcaBoundHoldsFor_zero_iff`
+turns it into an admissibility criterion, and — since the bad fraction is monotone
+in `δ` (`mcaBadFrac_mono`) — `no_mca_admissible_of_field_lt` decides the whole
+range at once: **below `2^128` no radius at all is admissible**.  That is the
+paper's own "assuming `|F|` is sufficiently large so that such a `δ*_C` exists"
+with the threshold named, and it also follows from Lemma 4.16.
 
 ## Where it stops, precisely
 
@@ -700,6 +720,28 @@ theorem no_mca_admissible_of_field_lt (L : Finset F) (k : ℕ) (hk : 1 ≤ k)
   unfold Proxigap.εstar
   rw [div_mul_eq_mul_div, one_mul, div_lt_one hpos]
   exact hF
+
+/-- **The strongest per-code MCA ceiling available here — and it is the paper's,
+not this module's.**
+
+[ABF26] Lemma 4.16, already formalized as `Agreement.mcaError_ge_of_linear`,
+gives `ε_mca(C,δ) ≥ min(⌊δn⌋/|F|, 1)` at **every** `δ` below the minimum
+distance, using a multi-point spike `f₂ = 1_D` together with *freely chosen*
+bad challenges `γ_x`.  That dominates §5–6 of this module: the spike attack
+there reaches `n − k` only at `δ ≥ 1 − (k+1)/n`, while this reaches `⌊δn⌋`
+everywhere below `δ_min`.
+
+Recorded here so the module points at the better bound rather than at its own. -/
+theorem not_mcaBoundHoldsFor_of_minDist (L : Finset F) (k : ℕ) (hL : 0 < L.card)
+    {δ ε : ℚ} (hδ0 : 0 < δ) (hδ1 : δ ≤ 1)
+    (hδmin : δ < 1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ))
+    (hbudget : ε < min ((⌊δ * (Fintype.card ↥L : ℚ)⌋ : ℚ) / (Fintype.card F : ℚ)) 1) :
+    ¬ MCABoundHoldsFor F L k δ ε := by
+  intro h
+  obtain ⟨f₁, f₂, hge⟩ := Proxigap.mcaError_ge_of_linear (rsSubmodule L k) δ hδ0 hδ1
+    (fun c₁ hc₁ c₂ hc₂ hne =>
+      lt_of_lt_of_le hδmin (Proxigap.RSCode_relDist_ge L k hL c₁ c₂ hc₁ hc₂ hne))
+  exact absurd (le_trans hge (h f₁ f₂)) (not_le.mpr hbudget)
 
 /-- **The rendering implies the per-code reading** — and not conversely, exactly
 as on the list side (`PerCode.listBoundHoldsFor_of_listBoundHolds`). -/

@@ -1355,3 +1355,104 @@ is the diagnostic rather than the trick — **when a bound and a target are
 measured in different units (field-free count vs field-scaled budget), check
 whether a quantifier is letting the adversary move the exchange rate.** That is
 what both wins were, and it is worth checking first because it costs nothing.
+
+---
+
+## 29. Re-reading the source: what checks out, what was over-claimed, and one real target
+
+Extracted 2026-680.pdf again (hand-rolled zlib/regex extractor — `pypdf` is still
+broken in this container) and read it against the repository rather than against
+my memory of it. Also `etr058.pdf`, which turns out to be **Cassuto–Bruck, *A
+Combinatorial Bound on the List Size*** — a Johnson-type worst-case list-size
+bound, i.e. the same family as `WorstCase`'s packing bound; worth knowing it is
+sitting in the repo root. Ben-Sasson et al. [BCIKS20] checked against its ePrint
+abstract: proximity gaps up to the Johnson/Guruswami–Sudan bound over fields of
+size polynomial in the dimension, and error `n/q` below unique decoding —
+`ProximityGap.lean`'s scope note is accurate.
+
+### Definitions: the repository is faithful
+
+All exact, no drift:
+
+| repo | source |
+|---|---|
+| `Code.IsSmoothDomain` | Definition 2.12 — "a multiplicative **coset** of a subgroup `H ⊆ F*` whose order is a power of two". The intro's looser "multiplicative subgroup" is prose; the repo follows the definition. |
+| `Agreement.mcaBadFrac` / `MCAErrorLE` | Definition 4.3, term for term |
+| `Code.interleave` | Definition 2.9 (alphabet `Σ^m`, block length `n`) |
+| `Code.listSize` | Definition 2.8 |
+| `Challenges.ListBoundHolds` budget `ε*·\|F\|`; `MCABoundHolds` budget `ε*` | the paper's own asymmetry — Lemma 6.8 gives protocol error `ε_mca(C,δ) + \|Λ(C^{≡2},δ)\|/\|F\|` |
+
+One scope note: Definition 4.3 is for `F`-additive `C ⊆ (F^s)^n`; the repo
+formalizes `s = 1`, which is `F`-linear and is the right case for `RS[F,L,k]`.
+
+### A naming error of mine
+
+The paper defines **capacity := `δ_min(C) = (n−k+1)/n`**, explicitly: "we will
+refer to `δ_min(C)` as the capacity of `C`". I have been calling `(n−k)/n = 1−ρ`
+the "capacity radius" throughout `PerCode` and `Capacity`. It is `δ_min − 1/n`.
+The theorems are unaffected — and the right description is sharper anyway:
+`(n−k)/n` is the **largest radius at which any list bound is conceivable**, since
+the Singleton family puts `\|F\|` codewords in the ball at `δ_min`. So
+`isDeltaStarGrid_eq_capacity` should be read as *`δ*_C attains its maximum
+possible value*, not *`δ*_C` reaches capacity*.
+
+### Two cross-checks that passed
+
+* **`choose_le_listSize_interleave_capacity` is Corollary C.6 at `m = 1`.**
+  The paper's Appendix C, with `s = n`, `r = k`, `m = 1`, gives
+  `\|Λ(C, δ_min − 1/n)\| ≥ C(n,k)` — literally the lower bound I proved, derived
+  there from [KKH26]. Independent confirmation of the harder half of
+  `capacity_admissible_iff`.
+* **Theorem 3.9 ([ST20] generalized Singleton) is exactly tight at that
+  configuration.** `\|Λ(C,δ)\| ≤ ℓ ⟹ \|C\| ≤ \|F\|^{n−⌊(ℓ+1)/ℓ·δn⌋}`; at
+  `δ = (n−k)/n` and `ℓ = C(n,k)` it reads `\|F\|^k ≤ \|F\|^k`. So the equality
+  `\|Λ\| = C(n,k)` sits exactly on the ST20 bound rather than violating it.
+
+### Three over-claims in yesterday's MCA module, now corrected
+
+1. **`ε_mca(C,0) = 1/\|F\|` is Table 1's first row, marked "trivial".** I wrote it
+   up as "the MCA counterpart of `capacity_admissible_iff`, at a fraction of the
+   cost". The Lean is new; the mathematics is the paper's trivial entry.
+2. **The counting cap is weak.** `#{S : \|S\| ≥ (1−δ)n} ≈ 2^{H(δ)n}`, so it is
+   non-vacuous only when `H(δ)·n < log₂\|F\| ≤ 256`. Table 1 gives `O(n)/\|F\|`
+   below `δ_min/2` and `n·poly(1/η)/\|F\|` near Johnson. Its only tight point is
+   `δ = 0`. It is a cap on any attack, not a competitive bound.
+3. **The spike attack is Lemma 4.16 done worse — and Lemma 4.16 was already in
+   the repository** as `Agreement.mcaError_ge_of_linear`. The paper's proof uses
+   a *multi-point* spike `f₂ = 1_D` with **freely chosen** bad challenges `γ_x`,
+   one per point of `D`, giving `⌊δn⌋/\|F\|` at every `δ < δ_min` against my
+   `n − k` at one radius. Added `not_mcaBoundHoldsFor_of_minDist` so the module
+   points at the better bound.
+
+   The instructive part is *why* mine is weaker. Lemma 4.16 chooses the bad
+   challenges; my construction reads them off a subset-**product** image. And
+   [ABF26] Lemma C.1 — the KKH template, already in `KKH.lean` — uses subset
+   **sums**, where `r`-subset sums of an `s`-set have the classical lower bound
+   `≥ min(p, r(s−r)+1)` (Erdős–Heilbronn / Dias da Silva–Hamidoune). **Products
+   are sum–product territory; sums are a solved classical problem.** I picked the
+   hard side of a choice the paper had already made correctly.
+
+### The real target the re-reading turned up
+
+**Corollary C.7.** For smooth `L` with `n = m·s`, `s` even, `1 ≤ r < s`,
+`(r−2)m < k ≤ rm`:
+
+```text
+        |Λ(C, δ_min(C) − (rm−k+1)/n)|  ≥  C(s/2, r/2) .
+```
+
+`log₂(list) ≈ s/2` while the gap below `δ_min` is `≈ 2m/n = 2/s`, so
+`gap ≈ 2/log₂(list)`. To beat `ε*·|F|` with `|F| < 2^256` needs `list > 2^128`,
+i.e. `s > 256`, giving
+
+```text
+        δ*_C  ≤  δ_min(C) − ~1/128
+```
+
+— a **concrete per-code ceiling strictly inside the Johnson–capacity window**,
+which is exactly what `G-WORSTCASE` says is missing and far stronger than
+`isDeltaStarGrid_lt_capacity`'s one grid step. `Cartography.lean` already has
+C.7, but only as `native_decide` instances at 𝔽₁₉₃. **Stating Corollary C.7 as a
+general theorem and deriving the per-code ceiling from it is the highest-value
+Lean target now visible**, and unlike the Weil wall it needs no analytic input —
+the family is explicit and the count is a binomial coefficient.

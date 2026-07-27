@@ -306,8 +306,17 @@ all of it — and "all of it" forces `PairAgreesOn`, which disqualifies `S`. So
 each witness set carries **at most one** bad challenge.
 
 It needs only that the code is a subspace: no minimum distance, no Johnson
-radius, no list bound, no restriction on `δ`. It is the MCA analogue of
-`WorstCase`'s packing bound, and like it, a **field-free count over `|F|`**.
+radius, no list bound, no restriction on `δ`.
+
+**But it is weak, and the re-reading of [ABF26] on 2026-07-27 says how weak.**
+`#{S : |S| ≥ (1−δ)n} ≈ 2^{H(δ)n}`, so the bound is non-vacuous only when
+`H(δ)·n < log₂|F| ≤ 256` — tiny `δ` or tiny `n`. Table 1 of the paper already
+gives `O(n)/|F|` below `δ_min/2` [ACFY25; BCIKS20] and `n·poly(1/η)/|F|` near
+Johnson [BCHKS25; Hab25; BCGM25], both far better wherever they apply, and the
+cap's only tight point is `δ = 0`. Calling it "the MCA analogue of the packing
+bound" was an over-claim. What it genuinely supplies is a *cap on any attack*:
+no line can produce more bad challenges than there are witness sets.
+
 Paired with `Agreement.mcaError_ge_of_linear` it sandwiches every linear code:
 
 ```text
@@ -329,7 +338,30 @@ vanish on `S ∖ {x₀}`, at least `k` points, while being nonzero
   not_mcaBoundHoldsFor_small_field   |F| < 2^128 ⟹ inadmissible outright
 ```
 
-at every `δ ≥ 1 − (k+1)/n` — **one grid step below the Singleton radius**.
+at every `δ ≥ 1 − (k+1)/n` — one grid step below the Singleton radius.
+
+**This is dominated by [ABF26] Lemma 4.16, which the repository already had.**
+`Agreement.mcaError_ge_of_linear` *is* Lemma 4.16, and its proof is the same
+idea done better: a **multi-point** spike `f₂ = 1_D` on a set `D` disjoint from
+an information set, paired with `f₁(x) = −γ_x` for **freely chosen** distinct
+`γ_x`. Every `γ_x` is bad, so `ε_mca ≥ min(⌊δn⌋/|F|, 1)` at *every* `δ < δ_min`
+— against `n − k` at the single radius `1 − (k+1)/n` here.
+`not_mcaBoundHoldsFor_of_minDist` states the ceiling that follows from the
+paper's bound; it dominates `not_mcaBoundHoldsFor_spike`, and
+`no_mca_admissible_of_field_lt` was derivable from it in a few lines without any
+of the spike machinery.
+
+What survives as genuinely different is the *shape*. Lemma 4.16 gets one bad
+challenge per point of `D`, so it caps at `n/|F|`;
+`mcaErrorGE_of_spikeChallenges` is limited instead by the subset-**product**
+image `{∏_{x∈T}(x₀−x)}`, which can in principle reach `C(n,k)`. It buys nothing
+until that image is bounded below — and here the re-reading gives a second
+correction: the **additive** analogue is the tractable side. [ABF26] Lemma C.1
+(the KKH template, `Proxigap/KKH.lean`) uses subset *sums* of a multiplicative
+subgroup, and `r`-subset sums have a classical lower bound
+(Erdős–Heilbronn / Dias da Silva–Hamidoune, `≥ min(p, r(s−r)+1)`), whereas
+subset products are genuine sum–product territory. **The construction here picked
+the hard side of a choice the paper had already made correctly.**
 
 ### What it settles and what it does not
 
@@ -368,6 +400,7 @@ range from a bound into a computation:
   mcaBadFrac_zero_le          ⟹ ε_mca(C,0) ≤ 1/|F|                (counting cap)
   mcaBadFrac_zero_ge          the line (0, w) for any non-codeword w is bad at γ = 0
   mcaError_zero_eq            ε_mca(C, 0) = 1/|F|   EXACTLY, every proper linear code
+                              ↑ this value is [ABF26] Table 1 row 1, marked "trivial"
   mcaBoundHoldsFor_zero_iff   δ = 0 admissible ⟺ 1 ≤ ε·|F| ⟺ |F| ≥ 2^128 at ε*
   mcaBadFrac_mono             the bad fraction is monotone in δ
   no_mca_admissible_of_field_lt   |F| < 2^128 ⟹ NO radius is admissible
@@ -379,12 +412,17 @@ explained because `w ∉ C`. One bad challenge, always, for every proper linear
 code. The counting cap says there is never a second one at `δ = 0`.
 
 **`no_mca_admissible_of_field_lt` is the sharp statement of the paper's own
-caveat.** "Assuming `|F|` is sufficiently large so that such a `δ*_C` exists" is,
-on the MCA side, exactly `|F| ≥ 2^128` — and below that the challenge has no
-answer at any radius. It subsumes `not_mcaBoundHoldsFor_small_field` above, which
-needed `δ ≥ 1 − (k+1)/n`, and it is the MCA counterpart of
-`PerCode.capacity_admissible_iff` at a fraction of the cost: no packing bound, no
-capacity word, one comparison between a field-free `1` and a field-scaled budget.
+caveat**: "assuming `|F|` is sufficiently large so that such a `δ*_C` exists" is,
+on the MCA side, exactly `|F| ≥ 2^128`, and below that the challenge has no
+answer at any radius. It subsumes `not_mcaBoundHoldsFor_small_field` above.
+
+**But the `δ = 0` value is not a find.** It is the first row of [ABF26] Table 1,
+where the paper writes `ε_mca(C,δ) = 1/|F|` and labels the reference "trivial".
+An earlier version of this entry called it "the MCA counterpart of
+`PerCode.capacity_admissible_iff`, at a fraction of the cost". The *Lean* is new
+— `mcaError_zero_eq` and the admissibility iff did not exist here — but the
+mathematics is the paper's own trivial row, and the `|F| < 2^128` corollary also
+follows from Lemma 4.16.
 
 **Severity [M], not [CLOSED].** The MCA challenge above `2^157` is untouched,
 and nothing here is stated against the *rendering* `MCABoundHolds` — refuting

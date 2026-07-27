@@ -3255,7 +3255,7 @@
     },
     "MCA.COUNTING.CAP": {
       "id": "MCA.COUNTING.CAP",
-      "statement": "For EVERY linear code, every line and every radius, eps_mca(C, delta) <= #{S : |S| >= (1-delta)n} / |F|. Mechanism: for a fixed S the map gamma -> f1|_S + gamma*f2|_S is affine, so the challenges landing in C|_S form an affine subspace of the line - empty, a point, or all of it - and 'all of it' forces f1|_S and f2|_S both into C|_S, which is exactly PairAgreesOn and disqualifies S as a witness. Hence each witness set carries AT MOST ONE bad challenge, and the bad challenges inject into the witness sets. Needs only that the code is a subspace: no minimum distance, no Johnson radius, no list bound, no restriction on delta. Combined with ABF Lemma 4.16 (eps_mca >= floor(delta*n)/|F|) it sandwiches the MCA error of every linear code between two combinatorial counts over |F|",
+      "statement": "For EVERY linear code, every line and every radius, eps_mca(C, delta) <= #{S : |S| >= (1-delta)n} / |F|. Mechanism: for a fixed S the map gamma -> f1|_S + gamma*f2|_S is affine, so the challenges landing in C|_S form an affine subspace of the line - empty, a point, or all of it - and 'all of it' forces f1|_S and f2|_S both into C|_S, which is exactly PairAgreesOn and disqualifies S as a witness. Hence each witness set carries AT MOST ONE bad challenge, and the bad challenges inject into the witness sets. Needs only that the code is a subspace: no minimum distance, no Johnson radius, no list bound, no restriction on delta. Combined with ABF Lemma 4.16 (eps_mca >= floor(delta*n)/|F|) it sandwiches the MCA error of every linear code between two combinatorial counts over |F|. CALIBRATION (2026-07-27 re-reading of 680): this bound is WEAK. #{S : |S| >= (1-delta)n} is about 2^(H(delta)n), so it is non-vacuous only when H(delta)*n < log2|F| <= 256, i.e. tiny delta or tiny n. Table 1 of [ABF26] already gives O(n)/|F| below delta_min/2 [ACFY25;BCIKS20] and n*poly(1/eta)/|F| near Johnson [BCHKS25;Hab25;BCGM25], both far better wherever they apply. Its only tight point is delta = 0",
       "status": "THM",
       "object": "mca_error",
       "form": "unconditional counting upper bound on MCA error",
@@ -3264,7 +3264,7 @@
       "home_anchor": "G-MCA",
       "track": "foundation",
       "cluster": "the fence",
-      "payoff": "The first MCA admissibility result in the corpus, and the MCA analogue of the WorstCase packing bound - a field-free count divided by |F|. The corpus's existing MCA upper-bound route (LineDecoding) goes through LineKernel, an UNPROVED per-line hypothesis; this is weaker but unconditional, and nobody had written the weak version down. It also caps every possible MCA attack: no line can produce more bad challenges than there are witness sets",
+      "payoff": "A cap on ANY MCA attack - no line can produce more bad challenges than there are witness sets - and the upper half of the exact value at delta = 0. CORRECTION: an earlier version of this entry called it 'the MCA analogue of the WorstCase packing bound'. That was an over-claim; it is dominated by [ABF26] Table 1 everywhere the known bounds apply. It remains the only unconditional MCA upper bound in the corpus stated at every radius - the existing route (LineDecoding) goes through LineKernel, an unproved per-line hypothesis",
       "lean": [
         "Proxigap/Domain/MCA.lean: card_agreeChallenges_le_one, mcaBadFrac_le_card_witnessSets, mcaErrorLE_of_card_witnessSets, mcaBoundHoldsFor_of_card_witnessSets. Standard axioms; no native_decide."
       ],
@@ -3272,7 +3272,7 @@
     },
     "MCA.SPIKE.CEILING": {
       "id": "MCA.SPIKE.CEILING",
-      "statement": "The spike attack: with f1 = (x -> x^k) and f2 = the indicator of a single point x0 in L, the line is bad at gamma = -sigma_T(x0) = -prod_{x in T}(x0 - x) for EVERY k-subset T of L minus x0, at every radius delta >= 1 - (k+1)/n. Validity needs no computation: a codeword equal to a spike on a (k+1)-set would vanish on k points while being nonzero, which degree < k forbids. Hence eps_mca(RS[F,L,k], delta) >= |{prod_{x in T}(x0-x)}| / |F|, and the free lower bound on that image is n - k (the one-element orbit: fix k-1 points, vary the last, giving a fixed nonzero constant times n-k distinct values x0-y). Consequence: delta = 1-(k+1)/n, one grid step below the Singleton radius, is MCA-inadmissible for every code with eps*|F| < n-k. Sharpest corollary: for |F| < 2^128 the budget eps*|F| is below 1, so ONE bad challenge is one too many and every deployed STARK field fails outright",
+      "statement": "The spike attack: with f1 = (x -> x^k) and f2 = the indicator of a single point x0 in L, the line is bad at gamma = -sigma_T(x0) = -prod_{x in T}(x0 - x) for EVERY k-subset T of L minus x0, at every radius delta >= 1 - (k+1)/n. Validity needs no computation: a codeword equal to a spike on a (k+1)-set would vanish on k points while being nonzero, which degree < k forbids. Hence eps_mca(RS[F,L,k], delta) >= |{prod_{x in T}(x0-x)}| / |F|, and the free lower bound on that image is n - k (the one-element orbit: fix k-1 points, vary the last, giving a fixed nonzero constant times n-k distinct values x0-y). Consequence: delta = 1-(k+1)/n, one grid step below the Singleton radius, is MCA-inadmissible for every code with eps*|F| < n-k. Sharpest corollary: for |F| < 2^128 the budget eps*|F| is below 1, so ONE bad challenge is one too many and every deployed STARK field fails outright. CALIBRATION (2026-07-27 re-reading of 680): DOMINATED by [ABF26] Lemma 4.16, which the repository already had as Agreement.mcaError_ge_of_linear. The paper's proof is the same idea done better - a MULTI-POINT spike f2 = 1_D on a set D disjoint from an information set, paired with f1(x) = -gamma_x for FREELY CHOSEN distinct gamma_x, so every gamma_x is bad and eps_mca >= min(floor(delta*n)/|F|, 1) at EVERY delta < delta_min, against n-k at the single radius 1-(k+1)/n here. not_mcaBoundHoldsFor_of_minDist states the ceiling that follows from the paper's bound and dominates not_mcaBoundHoldsFor_spike",
       "status": "THM",
       "object": "mca_error",
       "form": "per-code MCA inadmissibility above 1-(k+1)/n",
@@ -3281,7 +3281,7 @@
       "home_anchor": "G-MCA",
       "track": "attack",
       "cluster": "the fence",
-      "payoff": "The first negative result against MCA admissibility anywhere in the corpus. Before this, MCABoundHolds and GrandMCAChallengeAnswer were defined in Challenges.lean and never appeared in another file; the MCA machinery that existed (ListToMCA, mcaError_ge_of_linear, LineDecoding) was stated about mcaBadFrac, never about admissibility. The attack is stated at FULL strength against the whole subset-product image, so its limitation is isolated to one named quantity: a lower bound on |{prod_{x in T}(x0-x) : |T|=k}|, which is a multiplicative sum-product question about {x0-y : y in mu_n}, not a coding-theoretic one. MCA.COUNTING.CAP bounds how far that can ever go, so the true answer is bracketed and the gap between the brackets IS that one number",
+      "payoff": "What survives as genuinely different is the SHAPE. Lemma 4.16 gets one bad challenge per point of D, so it caps at n/|F|; mcaErrorGE_of_spikeChallenges is limited instead by the subset-PRODUCT image {prod_{x in T}(x0-x)}, which can in principle reach C(n,k). It buys nothing until that image is bounded below, and the re-reading gives a second correction: the ADDITIVE analogue is the tractable side. [ABF26] Lemma C.1 (the KKH template, already in Proxigap/KKH.lean) uses subset SUMS of a multiplicative subgroup, and r-subset sums have a classical lower bound (Erdos-Heilbronn / Dias da Silva-Hamidoune, >= min(p, r(s-r)+1)), whereas subset products are genuine sum-product territory. The construction here picked the hard side of a choice the paper had already made correctly. The first negative result against MCA admissibility in the corpus stands as a formalization; the claim to being a new attack does not",
       "lean": [
         "Proxigap/Domain/MCA.lean: not_agreesOn_spike, spike_witness, spikeChallenges, mcaErrorGE_of_spikeChallenges, card_spikeChallenges_ge, mcaErrorGE_spike, not_mcaBoundHoldsFor_of_spikeChallenges, not_mcaBoundHoldsFor_spike, not_mcaBoundHoldsFor_small_field. Standard axioms; no native_decide."
       ],
@@ -3306,7 +3306,7 @@
     },
     "MCA.ZERO.EXACT": {
       "id": "MCA.ZERO.EXACT",
-      "statement": "For EVERY proper linear code, eps_mca(C, 0) = 1/|F| exactly. Upper half: at delta = 0 the only witness set is the whole domain, so MCA.COUNTING.CAP counts one set. Lower half: take the line through the origin in the direction of any non-codeword w; at gamma = 0 the line IS the zero codeword, so it agrees with C everywhere, while the pair (0, w) cannot be explained because w is not in C - one bad challenge, always. Consequently, per code, delta = 0 is MCA-admissible IFF 1 <= eps*|F|, which at eps* = 2^-128 is |F| >= 2^128. Since the bad fraction is monotone in delta, this decides the whole radius range at once: for |F| < 2^128 NO radius is admissible",
+      "statement": "For EVERY proper linear code, eps_mca(C, 0) = 1/|F| exactly. Upper half: at delta = 0 the only witness set is the whole domain, so MCA.COUNTING.CAP counts one set. Lower half: take the line through the origin in the direction of any non-codeword w; at gamma = 0 the line IS the zero codeword, so it agrees with C everywhere, while the pair (0, w) cannot be explained because w is not in C - one bad challenge, always. Consequently, per code, delta = 0 is MCA-admissible IFF 1 <= eps*|F|, which at eps* = 2^-128 is |F| >= 2^128. Since the bad fraction is monotone in delta, this decides the whole radius range at once: for |F| < 2^128 NO radius is admissible. CALIBRATION (2026-07-27 re-reading of 680): the VALUE eps_mca(C,0) = 1/|F| is the first row of [ABF26] Table 1, where the paper marks the reference 'trivial'. The Lean is new - mcaError_zero_eq and the admissibility iff did not exist in the corpus - but the mathematics is the paper's own trivial entry, and the |F| < 2^128 corollary also follows from Lemma 4.16",
       "status": "THM",
       "object": "mca_error",
       "form": "exact value of the MCA error at radius zero",
@@ -3315,7 +3315,7 @@
       "home_anchor": "G-MCA",
       "track": "foundation",
       "cluster": "the fence",
-      "payoff": "The sharp statement of the paper's own existence caveat ('assuming |F| is sufficiently large so that such a delta*_C exists') on the MCA side, with the threshold named: |F| >= 2^128, and below it the MCA challenge has no answer at any radius. Subsumes MCA.SPIKE.CEILING's small-field corollary, which needed delta >= 1-(k+1)/n. It is the MCA counterpart of PRIZE.CAPACITY.DICHOTOMY at a fraction of the cost - no packing bound, no capacity word, one comparison between a field-free 1 and a field-scaled budget",
+      "payoff": "The formalization of the paper's existence caveat with the threshold named: |F| >= 2^128, and below it the MCA challenge has no answer at any radius. CORRECTION: an earlier version called this 'the MCA counterpart of PRIZE.CAPACITY.DICHOTOMY at a fraction of the cost'. It is not a discovery - it is Table 1 row 1",
       "lean": [
         "Proxigap/Domain/MCA.lean: witnessSets_zero, mcaBadFrac_zero_le, mcaBadFrac_zero_ge, mcaError_zero_eq, mcaBadFrac_mono, mcaErrorLE_antitone, mcaBoundHoldsFor_zero_iff, not_mcaBoundHoldsFor_of_budget_lt_one, no_mca_admissible_of_field_lt, mcaBoundHoldsFor_of_mcaBoundHolds. Standard axioms; no native_decide."
       ],
@@ -3335,6 +3335,40 @@
       "payoff": "Closes off a search rather than opening one, which is worth recording so it is not re-run. The transferable part is the DIAGNOSTIC, not the trick: when a proved bound and a target are measured in different units - a field-free count against a field-scaled budget - check first whether a quantifier is letting the adversary move the exchange rate. Both wins were exactly that, and the check costs nothing. What remains after this sweep is the analytic-input wall of PROGRAMME.SAME.MISSING.INPUT",
       "lean": [
         "Not a theorem. The two fixes: Proxigap/Domain/PerCode.lean (capacity_admissible_iff), Proxigap/Domain/MCA.lean (mcaBoundHoldsFor_zero_iff, no_mca_admissible_of_field_lt). The three non-unlocks: Proxigap/Domain/Targets.lean (CondensateExact, PolySeedMultiplicity), Proxigap/Challenges.lean (ListBoundHolds's forall L)."
+      ],
+      "edges": []
+    },
+    "SOURCE.CALIBRATION.680": {
+      "id": "SOURCE.CALIBRATION.680",
+      "statement": "Re-reading 2026-680 against the formalization (2026-07-27) confirms the DEFINITIONS are faithful and corrects the NAMING and three novelty claims. Faithful, term for term: Code.IsSmoothDomain = Definition 2.12 ('a multiplicative COSET of a subgroup H of F* whose order is a power of two' - the intro's looser 'multiplicative subgroup' is prose, the repo follows the definition); Agreement.mcaBadFrac/MCAErrorLE = Definition 4.3; Code.interleave = Definition 2.9 (alphabet Sigma^m, block length n); Code.listSize = Definition 2.8; and the budget asymmetry is the paper's own - the list challenge asks |Lambda(C^{=m},delta)| <= eps*|F| while the MCA challenge asks eps_mca(C,delta) <= eps*, because Lemma 6.8 gives protocol error eps_mca(C,delta) + |Lambda(C^{=2},delta)|/|F|. Scope note: Definition 4.3 is for F-additive C in (F^s)^n and the repo formalizes s = 1, which is F-linear and the right case for RS[F,L,k]. NAMING ERROR CORRECTED: the paper defines capacity := delta_min(C) = (n-k+1)/n explicitly ('we will refer to delta_min(C) as the capacity of C'), so the (n-k)/n = 1-rho that PerCode and Capacity call 'the capacity radius' is delta_min - 1/n. The theorems are unaffected and the sharper description is that (n-k)/n is the LARGEST RADIUS AT WHICH ANY LIST BOUND IS CONCEIVABLE, since the Singleton family puts |F| codewords in the ball at delta_min",
+      "status": "MEASURED",
+      "object": "programme",
+      "form": "verification of the formalization against the source",
+      "form_kind": "OBSERVATION",
+      "home": "Proxigap/Domain/INSIGHTS.md",
+      "home_anchor": "29",
+      "track": "meta",
+      "cluster": "the fence",
+      "payoff": "Two cross-checks passed and are worth recording. (1) choose_le_listSize_interleave_capacity IS Corollary C.6 at m = 1: with s = n, r = k, m = 1 the paper's Appendix C gives |Lambda(C, delta_min - 1/n)| >= C(n,k), literally the lower bound proved in Capacity.lean, derived there from [KKH26] - independent confirmation of the harder half of PRIZE.CAPACITY.DICHOTOMY. (2) Theorem 3.9 ([ST20] generalized Singleton) is exactly tight at that configuration: |Lambda(C,delta)| <= l implies |C| <= |F|^(n - floor((l+1)/l * delta*n)), and at delta = (n-k)/n with l = C(n,k) it reads |F|^k <= |F|^k, so the equality |Lambda| = C(n,k) sits ON the ST20 bound rather than violating it. Also identified: etr058.pdf in the repo root is Cassuto-Bruck 'A Combinatorial Bound on the List Size', the same family as the WorstCase packing bound; and [BCIKS20] gives proximity gaps up to Johnson over poly-size fields with error n/q below unique decoding, so ProximityGap.lean's scope note is accurate",
+      "lean": [
+        "Not a theorem. Verified against: Proxigap/Code.lean (IsSmoothDomain, interleave, listSize), Proxigap/Agreement.lean (mcaBadFrac, MCAErrorLE, mcaError_ge_of_linear), Proxigap/Challenges.lean, Proxigap/Domain/Capacity.lean, Proxigap/Domain/PerCode.lean, Proxigap/Domain/MCA.lean."
+      ],
+      "edges": []
+    },
+    "KKH.C7.CEILING.TARGET": {
+      "id": "KKH.C7.CEILING.TARGET",
+      "statement": "[ABF26] Corollary C.7 (restating [KKH26]) is a per-code list-decoding ceiling strictly inside the Johnson-capacity window, and it is not formalized in general. For smooth L with n = m*s, s even, 1 <= r < s and (r-2)m < k <= rm: |Lambda(C, delta_min(C) - (rm-k+1)/n)| >= C(s/2, r/2). Since log2(list) is about s/2 while the gap below delta_min is about 2m/n = 2/s, we get gap ~ 2/log2(list). To beat the challenge budget eps*|F| with |F| < 2^256 needs list > 2^128, i.e. s > 256, which gives delta*_C <= delta_min(C) - about 1/128",
+      "status": "OPEN",
+      "object": "delta_star",
+      "form": "per-code list-decoding ceiling from an explicit family",
+      "form_kind": "INEQUALITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-WORSTCASE",
+      "track": "attack",
+      "cluster": "the fence",
+      "payoff": "A concrete per-code ceiling STRICTLY INSIDE the open window - exactly what G-WORSTCASE says is missing, and far stronger than isDeltaStarGrid_lt_capacity's one grid step below (n-k)/n. Cartography.lean already has Corollary C.7 but only as native_decide instances at the single field F_193; stating it as a general theorem and deriving the per-code ceiling is the highest-value Lean target now visible. Unlike the Weil/Deligne wall of PROGRAMME.SAME.MISSING.INPUT it needs NO analytic input: the family is explicit (antipodal pairs in the image subgroup) and the count is a binomial coefficient",
+      "lean": [
+        "Not yet formalized in general. Present as native_decide instances: Proxigap/Cartography.lean. Template: Proxigap/KKH.lean (Lemma C.1). Target module: Proxigap/Domain/PerCode.lean or a new Proxigap/Domain/Tower.lean."
       ],
       "edges": []
     }
