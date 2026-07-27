@@ -3,8 +3,8 @@
 *2026-07-27. Answering "what physics problem has the same formulas and 6 variables?". The match is
 exact, not an analogy: our two defining equations are momentum and energy conservation. Every
 structural result of the last two rounds has a physical name, and one of them (the parity
-stratification) is physically obvious in hindsight. Includes one new measurement the identification
-predicted.*
+stratification) is physically obvious in hindsight. The one prediction the identification made about
+where the excess lives was tested and **failed** — §4 is a retraction, not a result.*
 
 ---
 
@@ -82,31 +82,48 @@ the frequencies are a multiplicative subgroup instead of an interval.** Constrai
 
 ---
 
-## 4. `[NEW MEASUREMENT]` The identification predicted where the large values sit — and it is right
+## 4. `[RETRACTED — the revival prediction does not survive its own test]`
 
-If `S(u,v)` is a propagator, its large values should sit at **revivals**, where the phase degenerates.
-Measured at `n = 64`, `p = 7937`, all `(u,v)` with `|S| ⩾ 4√n`:
-
-```text
-      1057 frequencies      against a Gaussian prediction of  p² e^{−16} = 7.1      — 149× above
-      19 orbits under the symmetry (u,v) ↦ (uw, vw²), w ∈ μ_n
-      the largest values, excluding the trivial (0,0), all sit on the line  u = 0
-```
-
-On `u = 0` the propagator degenerates: since `x²` runs twice over `μ_{n/2}`,
+The identification predicts that the large values of `S` sit at **revivals**, where the phase
+degenerates. On the line `u = 0` the propagator does degenerate, and that part is a true identity:
 
 ```text
-      S(0,v)  =  Σ_{x∈μ_n} e_p(v x²)  =  2 Σ_{y ∈ μ_{n/2}} e_p(v y)   —   a GAUSS PERIOD.
+      S(0,v)  =  Σ_{x∈μ_n} e_p(v x²)  =  2 Σ_{y ∈ μ_{n/2}} e_p(v y)     —   a GAUSS PERIOD.   [TRUE]
 ```
 
-**So the biggest non-trivial values of the propagator are Gauss periods over the half-subgroup**, at
-`|S| = 4.88√n`, with the relevant `v` of order `(p−1)/4`. That is the revival line: `u = 0` is the
-return amplitude, exactly where Talbot peaks live. `[ONE PRIME — the qualitative location is clear,
-no exponent claimed.]`
+I first measured the `(u,v)` with `|S| ⩾ 4√n` at `n = 64, p = 7937`, sorted by `|S|`, saw that the
+**top twelve** all had `u = 0`, and published the claim that the large values sit on the revival line
+— calling it an actionable narrowing of the large-values problem to Gauss periods. **That was wrong,
+and looking past the top twelve refutes it:**
 
-This matters beyond the analogy: it says the large-values problem of
-`THE_LARGE_VALUES_REFORMULATION.md` is, at least in part, a question about **Gauss periods over
-subgroups** — for which bounds do exist.
+| `n = 64` | `Exc` | `max|S|` on `u=0, v≠0` | `max|S|` over `u≠0` | `#{|S| ⩾ 4√n}` on `u=0` | off `u=0` |
+|---|---|---|---|---|---|
+| `p = 4289` | **0** | 3.89`√n` | 3.42`√n` | **0** | **0** |
+| `p = 7937` | **73 728** | 4.88`√n` | 4.74`√n` | 96 | **960** |
+
+**90 % of the large values lie OFF the revival line.** The top twelve sit on it only because `u = 0`
+is very slightly higher (`4.88` vs `4.74√n`) — a sampling artefact of sorting and truncating.
+
+A second test confirms the retraction independently. If the Gauss-period line carried the excess, its
+sixth-moment mass should track `Exc`. It does not — it **anti**-tracks it:
+
+```text
+      Σ_v |S(0,v)|⁶ / p²  =  9244 (Exc = 0) ,  7194 (Exc = 73728) ,  2127 (Exc = 16128) ,  7174 (Exc = 9216)
+```
+
+The **cold** prime has the *most* mass on the line. The line is structurally hot at every prime
+(`Σ_v|S(0,v)|² = 2pn`, twice the global average) and that has nothing to do with `Exc`. My first pass
+compared the line against a `6n³·p` baseline and read off "9.5 %, 12.6 %, 74.7 % of `Exc`"; the same
+computation at the cold prime returns a large positive "excess" where `Exc = 0`, which is how I caught
+it. **The baseline was wrong and the numbers were meaningless.**
+
+`[WHAT SURVIVES, and it is worth having]` The cold prime has **zero** frequencies with `|S| ⩾ 4√n`
+while the hot prime has 1056 — so the large-value *count* at `λ = 4` is a sharp hot/cold
+discriminator, even though `max|S| = n` at both (the trivial `(0,0)`) and the two maxima over
+non-trivial frequencies differ by only `3.89` vs `4.88`. **That re-confirms, by a third route, that
+the shoulder and not the extreme is what separates hot from cold** — the finding of
+`THE_LARGE_VALUES_REFORMULATION.md` §1. The counts `96 = 3(n/2)` and `960 = 30(n/2)` are multiples of
+the orbit size, as the symmetry `(u,v) ↦ (uw, vw²)` requires.
 
 ---
 
@@ -127,7 +144,9 @@ they charge for the **diameter** and `μ_n` has diameter `≈ p`.
    Berry–Tabor; our "hot primes" are the arithmetic degeneracies that are the standard exception to
    it (as `r₂(k)` spoils Poisson statistics for the square torus). That reframes the hot-prime
    question as: *which arithmetic degeneracies survive at `n ≍ √p`?*
-3. **Gauss periods.** §4 is a genuinely actionable narrowing of the large-values question.
+3. ~~**Gauss periods.**~~ **Retracted** — see §4. The revival line is structurally hot at *every*
+   prime and does not carry `Exc`. The physics correctly predicted *a* degeneracy at `u = 0`; it did
+   not predict where the excess lives, and I over-read it.
 
 **What it does not buy.** No physics result bounds a sixth moment on a multiplicative subgroup at the
 critical size. The `L⁶` question on the torus is settled *negatively* for intervals and open in our
@@ -148,6 +167,9 @@ setting; the physics tells us what the answer means, not how to get it.
 | type-I collisions are **parity conjugation on the zero-momentum shell** — obvious in hindsight | **[DERIV]** |
 | Theorem L: never exactly two parity partners | **[DERIV]** |
 | `h` Poisson ↔ **Berry–Tabor**; hot primes ↔ arithmetic degeneracies | **[DERIV]** |
-| **`[NEW]` large values sit on `u = 0`, where `S(0,v) = 2Σ_{μ_{n/2}}e_p(vy)` is a GAUSS PERIOD** | **[MEASURED — one prime]** |
-| 1057 frequencies with `|S| ⩾ 4√n` against Gaussian `7.1` — `149×`; 19 symmetry orbits | **[MEASURED]** |
+| `S(0,v) = 2Σ_{μ_{n/2}}e_p(vy)` is a Gauss period | **[THM — identity, still true]** |
+| **`[RETRACTED]` "large values sit on `u=0`" — 90 % lie OFF it (960 of 1056)** | **[REFUTED by my own test]** |
+| the Gauss-period line **anti**-tracks `Exc`: cold prime has the *most* line mass | **[MEASURED]** |
+| **surviving:** cold prime has **0** frequencies with `|S| ⩾ 4√n`, hot has 1056 — the count discriminates | **[MEASURED]** |
+| ⟹ third independent confirmation that the **shoulder, not the extreme**, separates hot from cold | **[MEASURED]** |
 | no physics result bounds the sixth moment on a subgroup at `n ≍ √p` | **[HONEST]** |
