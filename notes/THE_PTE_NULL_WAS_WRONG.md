@@ -315,19 +315,142 @@ Measuring every `D(a′)` independently at more primes:
 |---|---|---|---|---|---|---|---|---|
 | 1153 | 0 | 0 | 0 | **6** | 0 | 32 | 752 | 752 |
 | 1217 | 0 | 0 | 0 | **6**+32 | 32 | 32 | 5040 | 5040 |
+| 1601 | 0 | 0 | 0 | **6** | 0 | 0 | **720** | **720** |
 | 2113 | 0 | 0 | 0 | **6**+32 | 0 | **0** | 4560 | 4560 |
 
-The bolded `6` is the coset floor, present at every prime. Everything else is accidents — and they
-occur at **whatever size they occur at**. The decisive row is `p = 2113`: the original sweep recorded
-it as one of the six primes with *no* non-block pair, and that is true **at `a = 10`** — while there
-are `32` accidental `8`-pairs sitting right there.
+The bolded `6` is the coset floor, present at every prime. Everything else is accidents, and they
+occur at whatever size they occur at. Two rows carry the content, and they point different ways:
 
-> ### `[FINDING]` `PTE.SIZE.SLICE`
-> The `8/14` of the original sweep is the `a′ = 10` slice of `(*)`, and the "six primes with none"
-> are primes whose accidents happen to live at another size. There was never a `p`-condition to find;
-> there was a size-graded family of accidents observed through a single-size window. Both routes
-> agree exactly at every prime measured (`752`, `5040`, `4560`), so this is arithmetic, not
-> interpretation.
+* **`p = 2113`** was recorded by the sweep as one of the six primes with *no* non-block pair. That is
+  true **at `a = 10`** — and `32` accidental `8`-pairs are sitting right there. So absence at one
+  size is not absence.
+* **`p = 1601`** has `D(a′) = 0` at *every* size `5…10` bar the coset floor. Its `M` is exactly `720`.
+  So some of the "absent" primes really are empty.
+
+> ### `[FINDING]` `PTE.SIZE.SLICE` — *stated at the strength the data supports, no more*
+> The `8/14` of the original sweep is the `a′ = 10` slice of `(*)`: the term with multiplier `1`.
+> Absence at `a = 10` does **not** imply absence — `p = 2113` proves that. But it is **not** true that
+> the six "absent" primes all have accidents elsewhere: reading `M` against the floor of `720`, four
+> of them (`1601, 1697, 2017, 2081`) have no accident at any size, and `p = 1601` is confirmed
+> directly. Counting accidents at *any* size gives `8` of the `12` primes measured, against `7` of
+> `12` at `a = 10` alone — the slice effect is real and **partial**, one prime's worth.
+>
+> So the size-graded reading corrects the observable without dissolving the count. What dissolves the
+> count is §1.2: the uniform null it was compared against is the wrong model. The residual, properly
+> posed, is §4.3.
+
+### 4.3 `[OPEN]` The residual, properly posed — and it survives
+
+Fixing the null (§1.2) removes the *framing* error but not the *phenomenon*. Here is the comparison
+done right: accidents at **every** size, each against its own uniform null, weighted by the `(*)`
+multipliers. `M` is exact at all fourteen primes; the coset floor is `720`.
+
+| `p` | `M` | accidents `M−720` | `E`[accident orbits, all sizes] | observed |
+|---|---|---|---|---|
+| 1153 | 752 | 32 | 0.656 | 1 |
+| 1217 | 5040 | 4320 | 0.529 | 1 |
+| 1249 | 31152 | 30432 | 0.477 | 1 |
+| 1409 | 960 | 240 | 0.294 | 1 |
+| 1601 | **720** | **0** | 0.177 | 0 |
+| 1697 | **720** | **0** | 0.140 | 0 |
+| 1889 | 736 | 16 | 0.091 | 1 |
+| 2017 | **720** | **0** | 0.070 | 0 |
+| 2081 | **720** | **0** | 0.062 | 0 |
+| 2113 | 4560 | 3840 | 0.058 | 1 |
+| 2273 | 4592 | 3872 | 0.043 | 1 |
+| 2593 | 752 | 32 | 0.026 | 1 |
+| 2657 | 1168 | 448 | 0.023 | 1 |
+| 2689 | 752 | 32 | 0.022 | 1 |
+
+```text
+   E[# primes with an accident at ANY size]  =  2.20 of 14        observed  10
+   P(X >= 10) under the all-sizes uniform null            =  1.9e-7
+   accidents at the 7 smallest primes:  5/7 nonzero       null E[orbits] 0.656 -> 0.091
+   accidents at the 7 largest  primes:  5/7 nonzero       null E[orbits] 0.070 -> 0.022
+```
+
+So the corrected comparison is **stronger** than the one it replaces (`10/14` against `2.20`, versus
+`8/14` against `1.34`), and the decay test is stark: the null falls by `31×` across the range while
+the observed hit rate is **exactly `5/7` in both halves**.
+
+> ### `[OPEN]` `PTE.ACCIDENT.RESIDUAL`
+> Accidental (non-coset) PTE solutions on `μ_32` at `w=4` occur at `10` of `14` window primes against
+> a properly-weighted all-sizes uniform expectation of `2.20`, and their rate shows **no decay in `p`**
+> where the null decays as `p^{−4}`. This is not the "conditional family" of the original note — it
+> is a *rate*, not a shared object (§3 rules out any shared object) — and it is not explained.
+>
+> **What I am not doing is naming a mechanism.** The candidates that suggest themselves — negation
+> closure reducing `w=4` conditions on `μ_32` to `w=2` on `μ_16`, or unions of `μ_4`-cosets reducing
+> to a single condition — are *testable*, and the `p=1153` solution already fails the negation test.
+> The next step is to stratify the measured accidents and see which locus they occupy, not to pick
+> the mechanism that would explain the number.
+>
+> A non-decaying rate under a `p^{−4}` null is the signature of solutions living on a locus of
+> **lower codimension than `w`** — i.e. a subvariety on which some of the four conditions are
+> automatic. Which subvariety is an empirical question with a cheap answer.
+
+### 4.4 `[MEASURED]` The mechanism found — and a third null falsified
+
+§4.3 predicted that a non-decaying rate under a `p^{−4}` null is *the signature of solutions living
+on a locus of lower codimension*. Computing the object rather than guessing which locus: for a pair
+`(A,B)` the `r`-th condition is `f_r(X) := Σ_{i∈A} X^{ri} − Σ_{i∈B} X^{ri} = 0` in
+`Z[ζ_32] = Z[X]/(X^16+1)`. Taking the exact norms of the solutions actually found:
+
+```text
+   found at p=1153, |A|=10 :  f_2 == 0  AND  f_4 == 0  IDENTICALLY   -> only r=1,3 are mod-p
+   found at p=1217, |A|= 8 :  f_2 == 0  AND  f_4 == 0  IDENTICALLY
+   found at p=1217, |A|= 9 :  f_4 == 0  IDENTICALLY
+   found at p=2113, |A|= 8 :  f_4 == 0  IDENTICALLY
+```
+
+> ### `[FINDING]` `PTE.VANISHING.STRATUM`
+> The accidental solutions are **not codimension-`w` accidents**. They sit on a `p`-independent
+> combinatorial locus where the even conditions are **cyclotomic identities**, so only `2` or `3`
+> conditions are genuinely mod-`p`.
+
+**The locus, identified.** `f_2 = 0` asks `Σ_{i∈A} ζ_16^i = Σ_{i∈B} ζ_16^i` in `Z[ζ_16]`, where
+`ζ_16^8 = −1` — so it is *not* plain multiset equality mod `16`; the relation folds with a sign.
+Grouping the `32` exponents into `8` classes, class `j` being `{j, j+16}` with weight `+1` and
+`{j+8, j+24}` with weight `−1`, and writing `a_j(S)` for the signed count:
+
+```text
+   f_2 ≡ 0   ⟺   a_j(A) = a_j(B)  for all j = 0..7          (and this implies f_4 ≡ 0)
+```
+
+The `p=1153` solution satisfies it class by class (`a = 0,0,+1,0,0,0,−1,0` on both sides). Because
+the classes are disjoint blocks the count factors, and a small DP gives it exactly — no enumeration
+of `C(32,10)`:
+
+```text
+    size      all disjoint pairs    |L4| (f_4 free)   |L2| (f_2,f_4 free)   |L2|/all
+       5              8128542240           50155200               1772960   2.18e-04
+       8           3867952309650         9755960310             150352658   3.89e-05
+      10          20858290973520        34171236432             334551392   1.60e-05
+```
+
+corroborated independently by rejection sampling (`1.15e-5` from `46` hits in `4×10⁶` draws).
+
+**And the null built on it is also wrong.** Assigning the surviving conditions probability `p^{−2}`
+on `L2` and `p^{−3}` on `L4` predicts, at `p = 1153`, `251` disjoint `10`-pairs (observed `32`),
+`207` `9`-pairs (observed `0`), `113` accidental `8`-pairs (observed `0`). It **overshoots by one to
+two orders of magnitude at every size** — the opposite failure to the `p^{−4}` null.
+
+The reason is visible in the objects: for random pairs on `L2`, `gcd(N(f_1), N(f_3))` has only
+`6–12` digits (median `10`), and `6` of `46` sampled pairs are divisible by *some* window prime —
+against `5×10⁻⁶` under independent `1/p` heuristics. **The residual conditions are not independent
+mod-`p` events**; they are divisibility questions about small cyclotomic norms whose factorisations
+are neither random nor smooth.
+
+> ### `[OPEN]` `PTE.NORM.FACTORISATION`
+> Three nulls have now been tried and all three are refuted by measurement: uniform `p^{−4}`
+> (undershoots — `10/14` against `2.20`), stratum-corrected `p^{−2}/p^{−3}` (overshoots by `10–100×`),
+> and independent-`1/p` on the norms (undershoots by `~10⁴`). What is **established** is the
+> mechanism — solutions concentrate where cyclotomic identities cut the codimension — and what is
+> **open** is the rate, which is a question about the prime factorisation of `N(f_r)` for small
+> cyclotomic integers, not about `μ_n` combinatorics.
+>
+> I am recording this as open rather than fitting a fourth model. The sample behind the last line is
+> `46` pairs, which fixes an order of magnitude and nothing finer.
 
 > ### `[FINDING]` `PTE.BLOCK.FLOOR`
 > At `n=32, w=4, a=10` the collision count is `M = 720 + (accidents)`, where `720` is the `μ_8`-coset

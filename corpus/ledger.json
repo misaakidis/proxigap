@@ -2863,6 +2863,64 @@
       "null": "The condensate formula predicts 3 from the coset construction ALONE, before any census is run; the census could have returned any value &gt;= 3 (a fourth subset on some syndrome would have shown as maxN = 4). It returned exactly 3 at all eight primes. The uniform-syndrome model, by contrast, predicts maxN = 2 with overwhelming probability, since it expects only ~10^3 colliding pairs among 6.45e7 subsets in 10^12 cells - so the observation separates the two models",
       "note": "Does not by itself prove Lambda_max = Lambda_0^gen in the strip - it is one row (w=4 at n=32 is gamma = 1/8, the strip EDGE) measured at eight primes. What it does is identify the observable: further PTE censuses are measurements of Lambda_max, so they should be reported as such rather than as a separate family question",
       "edges": []
+    },
+    "PTE.VANISHING.STRATUM": {
+      "id": "PTE.VANISHING.STRATUM",
+      "statement": "The accidental (non-coset) PTE solutions on mu_32 at w=4 are NOT codimension-w accidents: they sit on a p-independent combinatorial locus where some conditions are CYCLOTOMIC IDENTITIES. Measured by exact norms in Z[zeta_32] = Z[X]/(X^16+1) on the solutions actually found: at p=1153 (size 10) and p=1217 (size 8) both f_2 and f_4 vanish IDENTICALLY, leaving only r=1,3 as mod-p conditions; at p=1217 (size 9) and p=2113 (size 8) f_4 vanishes identically, leaving three. Here f_r(X) := sum_{i in A} X^{ri} - sum_{i in B} X^{ri}. THE LOCUS IDENTIFIED: f_2 = 0 asks sum_{i in A} zeta_16^i = sum_{i in B} zeta_16^i in Z[zeta_16] where zeta_16^8 = -1, so it is NOT plain multiset equality mod 16 - the relation folds with a sign. Grouping the 32 exponents into 8 classes, class j being {j, j+16} with weight +1 and {j+8, j+24} with weight -1, f_2 = 0 iff the signed counts agree class by class (which implies f_4 = 0). The p=1153 solution satisfies it with signed profile 0,0,+1,0,0,0,-1,0 on both sides. Because the classes are disjoint blocks the count factors and a DP gives it exactly: |L2|/ALL = 1.60e-5 at size 10, corroborated by rejection sampling at 1.15e-5. This is the derived answer to why the accident rate does not decay as p^-w: the effective codimension is 2 or 3, not 4",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "the locus carrying the accidental solutions",
+      "form_kind": "COMPONENT",
+      "home": "notes/THE_PTE_NULL_WAS_WRONG.md",
+      "home_anchor": "The mechanism found",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "code": [
+        "experiments/pte_vanishing_stratum.py"
+      ],
+      "scale": "four solution representatives at three primes (1153, 1217, 2113) at sizes 8, 9, 10; the locus counts are exact DP values at every size 5..10, cross-checked by rejection sampling",
+      "null": "The prediction was made before the computation: PTE.ACCIDENT.RESIDUAL states that a non-decaying rate under a p^-w null is the signature of a lower-codimension locus, and names finding WHICH locus as the empirical question. The obvious candidates were tested and REFUTED first - the representatives are not negation-closed, not unions of mu_d cosets, do not satisfy B = -A, have nonzero syndrome and trivial dilation stabiliser - so the stratum found is not the first guess that fit",
+      "note": "Identifies the mechanism, NOT the rate. See PTE.NORM.FACTORISATION: assigning the surviving conditions probability p^-2 on L2 and p^-3 on L4 overshoots by one to two orders of magnitude at every size (251 predicted 10-pairs at p=1153 against 32 observed, 207 9-pairs against 0). Does not move Lambda_max - max_s N(s) = 3 at all fourteen primes regardless",
+      "edges": []
+    },
+    "PTE.NORM.FACTORISATION": {
+      "id": "PTE.NORM.FACTORISATION",
+      "statement": "OPEN: the RATE of accidental PTE solutions on mu_n is a question about the prime factorisation of norms of small cyclotomic integers, and three successive nulls for it have been refuted by measurement. (i) Uniform p^-w UNDERSHOOTS: 10 of 14 window primes carry an accident at some size against an all-sizes expectation of 2.20, P = 1.9e-7, with no decay - the observed hit rate is exactly 5/7 in each half of the prime range while the null falls 31x. (ii) The stratum-corrected null, assigning the surviving conditions p^-2 on L2 and p^-3 on L4 after PTE.VANISHING.STRATUM cuts the codimension, OVERSHOOTS by one to two orders of magnitude at every size: at p=1153 it predicts 251 disjoint 10-pairs (observed 32), 207 9-pairs (observed 0), 113 accidental 8-pairs (observed 0). (iii) Independent 1/p heuristics on the norms UNDERSHOOT by about 1e4: for random pairs on L2 the gcd of N(f_1) and N(f_3) has only 6 to 12 digits (median 10) and 6 of 46 sampled pairs are divisible by some window prime, against 5e-6 predicted. The mechanism is established (solutions concentrate where cyclotomic identities cut the codimension); the rate is not. What is needed is the distribution of prime factors of N(f_r) for cyclotomic integers with coefficients in a bounded range - which is a question in algebraic number theory, not in mu_n combinatorics",
+      "status": "OPEN",
+      "object": "Lambda_max",
+      "form": "the rate of accidental solutions",
+      "form_kind": "COMPONENT",
+      "home": "notes/THE_PTE_NULL_WAS_WRONG.md",
+      "home_anchor": "Three nulls have now been tried",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "code": [
+        "experiments/pte_vanishing_stratum.py",
+        "experiments/pte_collision_decomposition.py"
+      ],
+      "scale": "14 window primes for (i); exact DP locus counts plus per-size D(a') measurements at p=1153, 1217, 1601, 2113 for (ii); 46 sampled L2 pairs for (iii), which fixes an order of magnitude and nothing finer",
+      "null": "Each of the three nulls IS the null under test, and each was written down before the comparison. The claim recorded here is precisely that all three fail, in known directions and by measured amounts - not that a fourth should be fitted",
+      "note": "Does NOT bear on the milestone as posed. Per MILE.PTE the question is accumulation, and PTE.CENSUS.IS.LAMBDA measures max_s N(s) = 3 at all fourteen primes, equal to the condensate value, regardless of how many accidental PAIRS exist. This is a question about the rate of existence, which the milestone does not depend on",
+      "edges": []
+    },
+    "PTE.ACCIDENT.RESIDUAL": {
+      "id": "PTE.ACCIDENT.RESIDUAL",
+      "statement": "MEASURED, and it survives the corrected null. Accidental (non-coset) PTE solutions on mu_32 at w=4 occur at 10 of 14 window primes against a properly weighted all-sizes uniform expectation of 2.20 (Poisson-binomial P(X &gt;= 10) = 1.9e-7), and their rate shows NO decay in p where the null decays as p^-4: the observed hit rate is exactly 5/7 in both halves of the prime range while the null E[orbits] falls from 0.656 to 0.022, a factor 31. The exact collision counts M at the fourteen primes are 752, 5040, 31152, 960, 720, 720, 736, 720, 720, 4560, 4592, 752, 1168, 752, against the p-independent coset floor 720 = 6 C(16,2). This is NOT the 'conditional family' of the original sweep - PTE.AFFINE.SYMMETRY plus the cross-prime tests rule out any shared object, since seven primes give seven distinct affine classes and each solution passes only at its own prime. It is a RATE, not an object. Its mechanism is PTE.VANISHING.STRATUM (the even conditions are cyclotomic identities, cutting the effective codimension to 2 or 3); its magnitude is PTE.NORM.FACTORISATION and remains open",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "the non-decaying accident rate",
+      "form_kind": "COMPONENT",
+      "home": "notes/THE_PTE_NULL_WAS_WRONG.md",
+      "home_anchor": "The residual, properly posed",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "code": [
+        "experiments/pte_syndrome_variance.py"
+      ],
+      "scale": "exact collision counts at all 14 window primes 1153..2689 at n=32, w=4, a=10, each a full census of C(32,10) = 6.45e7 subsets",
+      "null": "The all-sizes uniform null, derived and weighted by the (*) multipliers of NEG.PTE.UNIFORM.NULL before the comparison: E[# primes with an accident at any size] = 2.20 of 14, exact Poisson-binomial tail P(X &gt;= 10) = 1.9e-7. This is the CORRECTED null - the original a=10-only null gave 1.34 against 8 - so the residual is stronger, not weaker, after the correction",
+      "note": "Does not move Lambda_max: max_s N(s) = 3 at all fourteen primes, equal to the condensate value (PTE.CENSUS.IS.LAMBDA), and w=4 at n=32 is gamma = 1/8, the strip edge",
+      "edges": []
     }
   }
 }
