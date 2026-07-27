@@ -307,6 +307,28 @@ the `32` at `a′ = 10` are the accidents the original sweep saw. `6·120 + 32·
 routes agree exactly**, so the collision count at `n=32, w=4, a=10, p=1153` is completely accounted
 for: blocks plus one orbit of accidents, with no unexplained residue.
 
+### 4.2 `[MEASURED]` And the `8/14` was one slice of a size-graded phenomenon
+
+Measuring every `D(a′)` independently at more primes:
+
+| `p` | `D(5)` | `D(6)` | `D(7)` | `D(8)` | `D(9)` | `D(10)` | `M` from `(*)` | `M` measured |
+|---|---|---|---|---|---|---|---|---|
+| 1153 | 0 | 0 | 0 | **6** | 0 | 32 | 752 | 752 |
+| 1217 | 0 | 0 | 0 | **6**+32 | 32 | 32 | 5040 | 5040 |
+| 2113 | 0 | 0 | 0 | **6**+32 | 0 | **0** | 4560 | 4560 |
+
+The bolded `6` is the coset floor, present at every prime. Everything else is accidents — and they
+occur at **whatever size they occur at**. The decisive row is `p = 2113`: the original sweep recorded
+it as one of the six primes with *no* non-block pair, and that is true **at `a = 10`** — while there
+are `32` accidental `8`-pairs sitting right there.
+
+> ### `[FINDING]` `PTE.SIZE.SLICE`
+> The `8/14` of the original sweep is the `a′ = 10` slice of `(*)`, and the "six primes with none"
+> are primes whose accidents happen to live at another size. There was never a `p`-condition to find;
+> there was a size-graded family of accidents observed through a single-size window. Both routes
+> agree exactly at every prime measured (`752`, `5040`, `4560`), so this is arithmetic, not
+> interpretation.
+
 > ### `[FINDING]` `PTE.BLOCK.FLOOR`
 > At `n=32, w=4, a=10` the collision count is `M = 720 + (accidents)`, where `720` is the `μ_8`-coset
 > family through the size decomposition, and the accidents are dominated by whichever *smallest*
@@ -362,3 +384,56 @@ the milestone is about **accumulation** (four or more members on one syndrome), 
 >
 > The check that would have caught it in one line: **is my null an equality or an inequality?**
 > If the "expected value" is really a lower bound, an excess is not a finding.
+
+---
+
+## 7. `[FINDING]` The census *is* a `Λ_max` measurement — and the condensate is the coset count
+
+The last column of §4.1 is the one that matters, and it is derivable.
+
+By `PTE.COSET.FAMILY` all `B = n/d₀` cosets of `μ_{d₀}` have `p_1 = … = p_w = 0`. So for any seed
+`S`, the sets `S ⊔ C_j` over the *free* cosets `C_j` (those disjoint from `S`) all carry **the same
+syndrome as `S`**. With `|S| = s` occupying `occ` cosets and `t = (a−s)/d₀` full cosets to be chosen
+from the `B − occ` free ones, exactly
+
+```text
+        C(B − occ,  t)        subsets sit on one syndrome
+```
+
+which is verbatim the `condensate()` function of `experiments/milestone_B4_lambda_max.py`. At
+`n=32, w=4, a=10`: `s = 10 mod 8 = 2`, `occ = ⌈2/7⌉ = 1`, `t = 1`, giving `C(3,1) = 3`.
+
+**Measured `max_s N(s) = 3` at all eight primes** — equality, not a bound. The uniform-syndrome model
+would predict `max N = 2` with overwhelming probability (`~10³` colliding pairs among `6.45×10⁷`
+subsets in `10¹²` cells), so this observation separates the two models cleanly.
+
+> ### `[FINDING]` `PTE.CENSUS.IS.LAMBDA`
+> The PTE census and `Λ_max` are the **same measurement**, and the corpus's condensate function is
+> the coset construction counted. Accumulation to `4` at `a = 10` cannot come from cosets — it needs
+> `occ = 0`, i.e. `d₀ | a` — so it would require a genuinely different mechanism, and none appeared
+> at any prime.
+
+This is what the side-quest was actually about. `MILE.PTE` said the milestone is **accumulation**,
+not existence; the accumulation is pinned at the condensate value across the entire sweep; and the
+"second family" that started this was, in the decomposition `(*)`, the `a′ = a` term — the one with
+multiplier `1`.
+
+## 8. `[METHOD]` Two rules, the second new
+
+`METHOD.NULL.FIRST` — *compute the null before looking at the observable* — is necessary and was not
+sufficient. Two refinements this note earned the hard way:
+
+> **(i) Deriving a null is not the same as assuming one.** "Uniform syndromes" was an assumption
+> dressed as a derivation. Three verdicts (sporadic → construction → conditional family) all tried
+> to explain a discrepancy that existed only because the baseline was mis-derived.
+>
+> **(ii) A repair to a null needs its own test.** The repair I reached for — *Cauchy–Schwarz makes
+> the null a lower bound* — was itself stated before being checked, and was false within one
+> measurement. The check that would have caught it in one line: **is the bound non-vacuous?** Here
+> the diagonal `A = B` alone exceeds `C(n,a)²/p^w` by four orders of magnitude, so the inequality was
+> true and empty. An inequality that the trivial part of the object already satisfies constrains
+> nothing.
+
+The general shape of the error, all four times, is the same: **a statement about the data was made
+before the corresponding statement about the model was derived.** The fix is not more caution; it is
+to write the model's prediction, as a number, before reading the data's.

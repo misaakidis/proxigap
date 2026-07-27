@@ -2710,17 +2710,17 @@
     },
     "MILE.NONBLOCK.SPORADIC": {
       "id": "MILE.NONBLOCK.SPORADIC",
-      "statement": "Non-block PTE solutions at n=32, w=4, a=10: RESOLVED against BOTH earlier verdicts by a 14-prime sweep whose null was derived and written down first. Null: dilation acts on solutions so E[orbits] = C(n,a)C(n-a,a)/(2 p^w n) per prime; summing over the 14 window primes gives 1.499 expected orbits and 1.342 expected primes-with-an-orbit, Poisson-binomial P(X&gt;=8) = 1.39e-6 and likelihood of the exact observed pattern 4.5e-10. Observed: 8 of 14 primes carry a non-block orbit (1153, 1217, 1249, 1409, 1889, 2273, 2593, 2689 yes; 1601, 1697, 2017, 2081, 2113, 2657 no), always EXACTLY one dilation orbit, of size n or n/2. So chance is refuted at 1.4e-6, and a universal construction is refuted by the 6 absent primes. The surviving reading is a CONDITIONAL family, present iff some arithmetic condition on p holds - the same shape as the other lane's k_1 (zero at some primes) and their swap family (empty at p=5441). Crucially the excess does NOT decay: chance gives the last four primes E[orbits] = 0.024, 0.014, 0.013, 0.013 and orbits appear at three of them. What the condition IS remains open and must NOT be fitted: 1875 of the 1998 moduli m &lt;= 2000 separate the 8 from the 6 by pure combinatorics (smallest m = 23), so a congruence hypothesis is unfalsifiable at this sample size",
+      "statement": "RESOLVED, and the original framing was an artefact. History: a 14-prime sweep at n=32, w=4, a=10 found disjoint PTE pairs at 8 of 14 primes against a uniform-syndrome null of 1.34, and three successive readings - sporadic, construction, conditional-family - were all wrong. What is actually true, all verified exactly. (i) The solutions are ACCIDENTS: seven primes give seven distinct affine-canonical classes (birthday null for any coincidence 3e-10), and each solution tested at all fourteen primes over all 16 relabellings i -&gt; u i passes ONLY at its own prime (an identity would pass every prime; an accident passes an unrelated one with probability ~1e-13). (ii) The uniform null is wrong in both directions - see NEG.PTE.UNIFORM.NULL - so the 8-vs-1.34 comparison was never well posed. (iii) Collisions decompose exactly as M = sum_{a'} D(a') C(n-2a', a-a'), and measuring every D(a') shows the 8/14 is the a'=10 SLICE. Decisive case p=2113: recorded by the sweep as one of the six primes with no pair, which is true at a=10, while it carries 32 accidental 8-pairs. So the six 'absent' primes are primes whose accidents live at another size, and there was never a p-condition to find. (iv) The p-independent part is the coset floor 6*C(16,2) = 720, attained exactly at p = 1601, 1697, 2017, 2081. (v) max_s N(s) = 3 at all eight primes, equal to the condensate value C(B-occ,t) = C(3,1) - see PTE.CENSUS.IS.LAMBDA - so the accumulation that MILE.PTE says would move Lambda_max never occurs",
       "status": "MEASURED",
       "object": "Lambda_max",
       "form": "structure of the non-block solutions",
       "form_kind": "COMPONENT",
-      "home": "notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md",
-      "home_anchor": "The fourteen-prime sweep",
+      "home": "notes/THE_PTE_NULL_WAS_WRONG.md",
+      "home_anchor": "one slice of a size-graded phenomenon",
       "track": "foundation",
       "cluster": "the frontier",
-      "scale": "14 window primes 1153..2689 at n=32, w=4, a=10; C(32,10) = 6.45e7 combinations per prime",
-      "null": "Derived BEFORE the data (METHOD.NULL.FIRST): random syndromes give E[pairs] = C(n,a)C(n-a,a)/(2p^w) and, since dilation acts freely on generic solutions, E[orbits] = that over n. Sum over the 14 primes 1.499; E[#primes with an orbit] 1.342; exact Poisson-binomial tails P(X&gt;=4) = 2.9e-2, P(X&gt;=6) = 4.2e-4, P(X&gt;=8) = 1.4e-6. Separately, the null for congruence-fitting: with 14 points almost any modulus &gt;= 23 separates, so no congruence read off this sample is evidence",
+      "scale": "14 window primes 1153..2689 at n=32, w=4, a=10; plus D(a') for a' = 5..10 at p = 1153, 1217, 2113; plus the exact collision count at ten primes",
+      "null": "Derived before each test, per METHOD.NULL.FIRST, and in two cases the null itself then had to be corrected. The surviving controls: the cross-prime birthday null 3e-10 and the identity-vs-accident null 1e-13 (both clean, both decisive); the decomposition (*) checked against an independently computed M at every prime (752, 5040, 4560 - exact agreement); and the condensate prediction maxN = 3 made before the census, against a uniform model predicting maxN = 2",
       "code": [
         "experiments/decode_nonblock_pte.py"
       ],
@@ -2842,6 +2842,26 @@
       "scale": "verified at n=12 (w=2), n=16 (w=3), n=20 (w=2) over three primes each, and at n=32 (w=4) over six window primes via the exact collision floor",
       "null": "A one-line proof, not a measurement; the control is that the predicted counts C(n/d,2) are matched EXACTLY and stably across primes at n=12 and n=16, while at n=20 the measured D exceeds the coset prediction and is p-dependent (D(4) = 10, 50, 50 and D(5) = 216, 146, 76 at p = 401, 421, 461) - so the lemma is a lower bound, and the test can and does detect when it is not tight",
       "note": "The n=20 gap has a visible mechanism worth passing to the other lane: at w=2 a negation-closed set (a union of mu_2-cosets {x,-x}) has p_1 = 0 automatically and p_2 = 2 sum x^2, so two conditions on mu_20 collapse to ONE condition on mu_10 - the same collapse as their B = -A type-I stratum. It does not apply at n=32, w=4",
+      "edges": []
+    },
+    "PTE.CENSUS.IS.LAMBDA": {
+      "id": "PTE.CENSUS.IS.LAMBDA",
+      "statement": "The PTE census and Lambda_max are the SAME measurement, and the corpus's condensate function is the coset construction counted. Derivation: by PTE.COSET.FAMILY all B = n/d_0 cosets of mu_{d_0} have p_1..p_w = 0, so for any seed S the sets S u C_j over free cosets C_j all carry the SAME syndrome as S. With |S| = s occupying occ cosets and t = (a-s)/d_0 full cosets to choose from the B - occ free ones, exactly C(B-occ, t) subsets sit on one syndrome - which is verbatim the condensate() function in experiments/milestone_B4_lambda_max.py. At n=32, w=4, a=10: s = 10 mod 8 = 2, occ = 1, t = 1, giving C(3,1) = 3. MEASURED max_s N(s) = 3 at all eight window primes 1153, 1217, 1249, 1409, 1601, 1697, 1889, 2017 - equality, not merely a bound. So the observed accumulation is exactly the condensate and nothing exceeds it. Consequence for the milestone: accumulation to 4 at a=10 cannot come from the coset construction (it would need occ = 0, i.e. 8 | a), so it would require a genuinely different mechanism, and none appeared at any prime. This closes the loop MILE.PTE opened - existence of extra disjoint pairs was never the question, and the accumulation that IS the question is pinned at the condensate value across the whole sweep",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "syndrome accumulation as the condensate",
+      "form_kind": "IDENTITY",
+      "home": "notes/THE_PTE_NULL_WAS_WRONG.md",
+      "home_anchor": "no syndrome carries four subsets",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "code": [
+        "experiments/pte_syndrome_variance.py",
+        "experiments/milestone_B4_lambda_max.py"
+      ],
+      "scale": "eight window primes 1153..2017 at n=32, w=4, a=10; the full census C(32,10) = 6.45e7 subsets per prime, max group size read exactly off the sorted syndrome keys",
+      "null": "The condensate formula predicts 3 from the coset construction ALONE, before any census is run; the census could have returned any value &gt;= 3 (a fourth subset on some syndrome would have shown as maxN = 4). It returned exactly 3 at all eight primes. The uniform-syndrome model, by contrast, predicts maxN = 2 with overwhelming probability, since it expects only ~10^3 colliding pairs among 6.45e7 subsets in 10^12 cells - so the observation separates the two models",
+      "note": "Does not by itself prove Lambda_max = Lambda_0^gen in the strip - it is one row (w=4 at n=32 is gamma = 1/8, the strip EDGE) measured at eight primes. What it does is identify the observable: further PTE censuses are measurements of Lambda_max, so they should be reported as such rather than as a separate family question",
       "edges": []
     }
   }
