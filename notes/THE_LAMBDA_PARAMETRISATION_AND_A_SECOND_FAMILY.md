@@ -140,6 +140,58 @@ enrichment rises as the `1/n` baseline falls: equal product `4.74 → 6.35 → 1
 
 ---
 
+## 4c. Exponent `±3`: **nothing new**, for a structural reason — and the classification is 2-adic
+
+> ### At `n = 2^v`, `3` is a **unit** mod `n`. So `t ↦ t³` is a bijection of `μ_n`, and `m` and `3m`
+> define **literally the same family** (with coset `c ↦ 3c`).
+
+The measurement confirms it to the last digit — the cubes reproduce their originals exactly:
+
+| `m` | excess `n=64` | excess `n=128` | equals |
+|---|---|---|---|
+| `(−3,−3,3,3)` | **4.74×** | **6.35×** | `(−1,−1,1,1)` — product, identical |
+| `(−3,3,−3,3)` | — | **4.70×** | `(−1,1,−1,1)` — ratio, identical |
+| `(−3,0,0,3)` | **2.27×** | **5.03×** | `(−1,0,0,1)` — negation, identical |
+
+And every `|m| = 3` entry that is *not* an odd multiple decodes as a **composition** of known families.
+Parametrise a `P`-versus-`Q` relation by `(u,v,c)`, meaning `x^u y^v / (z^u w^v) = c`:
+
+| observed `m` | reorders to | `(u,v,c)` | decomposition |
+|---|---|---|---|
+| `(−2,−1,1,2)` | `(−2,−1,2,1)` | `(2,1,−1)` | `(1,1,1) + (1,0,−1)` = **product ∘ negation** |
+| `(−3,1,−1,3)` | `(−3,1,3,−1)` | `(3,−1,·)` | `(1,1) + 2(1,−1)` = **product ∘ ratio²** |
+
+> ### `[CLASSIFICATION]` The enriched relations form a **lattice with three generators**:
+> ```text
+>       product   (u,v) = (1, 1) ,  c =  1
+>       ratio     (u,v) = (1,−1) ,  c = ±1        (c = −1 is the signed ratio)
+>       negation  (u,v) = (1, 0) ,  c = −1        (Theorem L's k ⩾ 1; c = +1 is disjointness-excluded)
+> ```
+> **Everything observed at `|m| ⩽ 3` is an odd multiple or an integer combination of these. `±3`
+> contributes no new generator.**
+
+`[CORRECTION to §4b]` I wrote that `±2` contributes "exactly one new family". It contributes exactly
+one new **generator** — the signed ratio — but I overlooked the *composite* `(2,1,−1)`, which measures
+`2.05×` at `n = 64` and `3.94×` at `n = 128`. It is product-composed-with-negation, not a new
+mechanism, but it should have been decoded rather than left out.
+
+> ### `[THE CLASSIFICATION IS 2-ADIC — a prediction]`
+> Since `m ~ km` for every **odd** `k`, the classification is over `m` **modulo odd scaling**, i.e. it
+> is governed entirely by 2-adic structure. Level `±2` added something precisely because
+> `gcd(2,n) = 2` (squaring is 2-to-1, admitting the sign coset); level `±3` adds nothing precisely
+> because `gcd(3,n) = 1`. **So levels `3, 5, 6, 7, …` are all empty of new generators, and the only
+> levels that can contribute are powers of two.** The next one that could is `±4`, where the natural
+> candidate is a coset `c` of order 4 — standing in relation to `±2` as the sign did to `±1`.
+
+`[UNCONFIRMED]` A `P`-only signal (`m₃ = m₄ = 0`, i.e. a fixed ratio `y/x` **within** a pair) appears at
+`3.17×` / `4.46×`. But its top coset is **inconsistent** across scales — `c = 27` at `n = 64` for the
+simple relation against `c = 32 = n/2` for its double, which are incompatible (`2·27 ≠ 32`). At
+`n = 128` both point to `y/x` of order 4. Two scales disagreeing is how noise looks here, and these
+relations are rotation-invariant so their effective sample is the number of **orbits** (≈39 at
+`n = 64`), not collisions. **Not claimed.**
+
+---
+
 ## 5. Coverage `[MEASURED — full windows]`
 
 | `n` | primes | collisions | swap | ratio | **union** | ratio-only |
