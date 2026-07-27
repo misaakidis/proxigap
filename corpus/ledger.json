@@ -63,7 +63,10 @@
       "spine": true,
       "rank": 1,
       "scale": "-",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Basic.lean: Proxigap.Domain.Smooth"
+      ]
     },
     "FENCE.ENTROPY": {
       "id": "FENCE.ENTROPY",
@@ -854,7 +857,10 @@
       "home": "notes/injectivity_inequality.md",
       "track": "foundation",
       "cluster": "the fence",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Elimination.lean: Smooth.lambdaMax_le_injectivity, Smooth.exists_light_block"
+      ]
     },
     "FENCE.PRECISION": {
       "id": "FENCE.PRECISION",
@@ -930,6 +936,9 @@
           "to": "C1.RESIDUE",
           "kind": "needs"
         }
+      ],
+      "lean": [
+        "Proxigap/Domain/Energy.lean: Smooth.lambdaMax_pow_le_moment together with Smooth.moment_le_lambdaMax_mul - the two directions are all the information the l^2 and l^infinity functionals carry about each other"
       ]
     },
     "OBJ.EXC.RECORD": {
@@ -966,6 +975,9 @@
           "to": "SA.TARGET.REDUCED",
           "kind": "identity"
         }
+      ],
+      "lean": [
+        "Proxigap/Domain/Energy.lean: Smooth.sum_fibreCard"
       ]
     },
     "REFRAME.TORUS": {
@@ -1057,6 +1069,9 @@
           "to": "GAP.SA.TO.C1",
           "kind": "bounds"
         }
+      ],
+      "lean": [
+        "Proxigap/Domain/Energy.lean: Smooth.lambdaMax_pow_le_moment"
       ]
     },
     "GAP.IDENT": {
@@ -1569,6 +1584,9 @@
           "to": "OBJ.HMAX.WRONGTARGET",
           "kind": "identity"
         }
+      ],
+      "lean": [
+        "Proxigap/Domain/Energy.lean: Smooth.tail_split"
       ]
     },
     "SA.3DIVN.CLOSED": {
@@ -1674,7 +1692,10 @@
       "track": "foundation",
       "cluster": "the strata",
       "scale": "KKH, plus independent re-derivation from the machine-checked char-0 classification",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Condensate.lean: Smooth.lambdaMax_exp_lower (4^t < t * Lambda_max at B = 2t)"
+      ]
     },
     "CAP.WINDOW": {
       "id": "CAP.WINDOW",
@@ -1742,6 +1763,9 @@
           "to": "CAP.WINDOW",
           "kind": "needs"
         }
+      ],
+      "lean": [
+        "Proxigap/Domain/Targets.lean: PolyLambdaMax (statement only, OPEN); Smooth.lambdaMax_antitone_w proves the monotonicity the milestone relies on; polyLambdaMax_compl proves it is closed under the duality"
       ]
     },
     "JOHNSON.B4": {
@@ -2215,7 +2239,10 @@
       "used_by": [
         "JOHNSON.MILESTONE"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Duality.lean: Smooth.psum_compl, Smooth.Ew_compl, Smooth.card_fibre_compl, Smooth.lambdaMax_compl"
+      ]
     },
     "MILE.SEED.SANDWICH": {
       "id": "MILE.SEED.SANDWICH",
@@ -2237,7 +2264,10 @@
         "JOHNSON.B4",
         "JOHNSON.MILESTONE"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Vanishing.lean: Smooth.Ew_union_blocks (seed invariance); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (the Lambda_0 <= Lambda_max half). Upper half (Lambda_max <= 2^B Psi) NOT formalised"
+      ]
     },
     "MILE.TBLOCK": {
       "id": "MILE.TBLOCK",
@@ -2261,7 +2291,10 @@
         "IT.INJECTIVITY",
         "JOHNSON.B4"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Elimination.lean: Ew_inj_of_card_le (the crux), Smooth.card_fibre_le_of_selector (general t, occupancy via an explicit selector)"
+      ]
     },
     "MILE.GAS.EMPTY": {
       "id": "MILE.GAS.EMPTY",
@@ -2307,7 +2340,10 @@
         "JOHNSON.B4"
       ],
       "edges": [],
-      "note": "CORRECTION to my first framing, which said Lambda_max = Lambda_0^gen IFF every realisable PTE pair is block-generated. That is false in the easy direction: 32 non-block pairs exist at n=32, w=4, a=10 and Lambda_max is still Lambda_0^gen there, because Lambda_0^gen &gt;= 3 while a lone pair contributes 2. Caught by running the census two sizes past the block size instead of stopping at d_0+1."
+      "note": "CORRECTION to my first framing, which said Lambda_max = Lambda_0^gen IFF every realisable PTE pair is block-generated. That is false in the easy direction: 32 non-block pairs exist at n=32, w=4, a=10 and Lambda_max is still Lambda_0^gen there, because Lambda_0^gen &gt;= 3 while a lone pair contributes 2. Caught by running the census two sizes past the block size instead of stopping at d_0+1.",
+      "lean": [
+        "Proxigap/Domain/PTE.lean: psum_eq_iff_sdiff, Ew_eq_iff_isPTE (collision = PTE pair), IsPTE.card_ge (the floor a >= w+1), Smooth.block_isPTE (blocks are the trivial solutions)"
+      ]
     },
     "MILE.PTE.FOURIER": {
       "id": "MILE.PTE.FOURIER",
@@ -2324,7 +2360,10 @@
       "used_by": [
         "MILE.PTE"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/PTE.lean: eq_zero_of_moments_vanish (RS/BCH minimum distance), IsPTE.bch_bound (2a >= w+2), pte_floor_beats_bch (the balanced {-1,0,1} constraint doubles it)"
+      ]
     },
     "MILE.PTE.CENSUS": {
       "id": "MILE.PTE.CENSUS",
@@ -2407,7 +2446,10 @@
         "MILE.GAS.INDEX",
         "JOHNSON.THREE.CONSTRAINTS"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Targets.lean: OnlyBlocksBelow (statement), onlyBlocksBelow_floor (the unconditional a >= w+1 half)"
+      ]
     },
     "V.MELLIN": {
       "id": "V.MELLIN",

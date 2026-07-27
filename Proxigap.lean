@@ -34,3 +34,5 @@ import Proxigap.TiltedDecoupling
 import Proxigap.FiberInjective
 import Proxigap.Locator
 import Proxigap.TwoTierMCA
+
+import Proxigap.Domain

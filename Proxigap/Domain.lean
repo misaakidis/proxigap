@@ -1,0 +1,30 @@
+/-
+# Proxigap.Domain — the smooth-domain list-decoding formalization
+
+Aggregator.  The dependency order is the mathematical order:
+
+```text
+    Basic        the domain definition — μ_n, E_w, Λ_max, blocks, PTE pairs
+      │
+      ├── Vanishing   p_r(g^j μ_d) = 0 for d ∤ r; full blocks are invisible
+      │     ├── Duality      Λ_max(m,w) = Λ_max(n−m,w)                [MILE.DUALITY]
+      │     ├── PTE          collisions ⟺ PTE pairs; the floor; BCH   [MILE.PTE]
+      │     └── Condensate   C(B,t) ≤ Λ_max; exponential near capacity [CAP.FALSE]
+      │           └── Elimination   E_w injective on small sets        [IT.INJECTIVITY]
+      │                 └── Targets  the open problems as Props
+      └── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
+```
+
+Start at `Proxigap/Domain/Basic.lean`; `Proxigap/Domain/Targets.lean` is where
+the open problems live.  See `Proxigap/Domain/README.md` for the claim-by-claim
+map onto `corpus/ledger.json`.
+-/
+import Proxigap.Domain.Basic
+import Proxigap.Domain.Vanishing
+import Proxigap.Domain.Duality
+import Proxigap.Domain.PTE
+import Proxigap.Domain.Condensate
+import Proxigap.Domain.Elimination
+import Proxigap.Domain.Energy
+import Proxigap.Domain.Targets
+import Proxigap.Domain.Instances
