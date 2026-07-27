@@ -67,7 +67,7 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 
 > The security-relevant quantity. Reads as equivocation of the syndrome channel in the IT lens.
 
-> **7 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
+> **8 of the rows below are `LENS`es** — the same content in different vocabulary. Counting them as independent support is double-counting.
 
 | form | kind | statement | link | status | home | code |
 |---|---|---|---|---|---|---|
@@ -99,6 +99,8 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **the false alarm** | LENS | The first reading of the k=3 run - 'a component at p^3.15, so (V) FAILS' - is an artifact of log-log fitting an arithmetic ON/OFF switch. The worst component's trajectory is \|F\|/p^2 = 0.05, 0.03, 0.03, 0.02, 3.02, 0.01, 3.01, 3.01: bimodal, with the nonzero primes exactly those with 3\|s | — | ✗ REFUTED ✗ **do not retry** | `notes/V_step2_k3_twist_run.md` | — |
 | **k=3,4 twist spectrum** | COMPONENT | (V) checkpoint PASSES at k=3 and EXTENDS to k=4: non-paired twist components sit at p^{k-1+1/2} - p^{5/2} at k=3, p^{7/2} at k=4 - with the +1/2 offset stable across d = 3..8 and both k. Paired main term measured at p^{2k-2} (exponents 4.05-4.06 and 6.05-6.10), validating the method | — | ▨ MEASURED | `notes/V_step2_k3_twist_run.md` | `experiments/v_k_twist_exponent.py` |
 | **the 3\|s dichotomy** | LENS | My reading that 3 not dividing s gives clean p^2 while 3\|s carries a p^3 accidental family is FALSE. It rested on a 7-prime ladder giving 1.980; extending the same ladder moves it to 2.478. Both classes sit at ~p^{5/2}; 3\|s is enhanced only modestly (+0.6 vs +0.5); the 'clean p^2' was the d=2 DEGENERATE case (4 non-paired pairs), not a property of 3 not dividing s | — | ✗ REFUTED ✗ **do not retry** | `notes/V_step2_k3_twist_run.md` | — |
+| **uniformity in d** | COMPONENT | The p^{k-1+1/2} twist law shows NO d-dependence over d = 3..70: fixing p and varying d over the divisors of p-1, the median \|F\|/p^{5/2} is flat-to-decaying (d^{-0.090} at p=421, d^{-0.135} at p=601) and a fixed-size sampled max stays bounded in [3.05, 6.74] with no upward trend, while the paired main term stays pinned at p^{2k-2} | — | ▨ MEASURED | `notes/V_step2_k3_twist_run.md` | `experiments/v_twist_uniformity_in_d.py` |
+| **the degenerate ladder** | LENS | d = 2 is degenerate in the twist spectrum - only C(4,3) = 4 multisets and 2 samplable non-paired pairs - and it sits far below every other d (0.178 and 0.068 against ~0.9). Including it flips the d-fit sign from -0.09/-0.14 to +0.09/+0.19 | — | ■ THM ▨ terminal | `notes/V_step2_k3_twist_run.md` | — |
 
 ## `R_3` — third signed energy on mu_n
 

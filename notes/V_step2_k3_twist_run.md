@@ -181,3 +181,53 @@ Our regime has `d = (p−1)/n ∈ [n, 4n]` — `d` is **large**, of order `n`. T
 | **checkpoint passes at `k=3` and extends to `k=4`** | **[MEASURED]** — `≤ p^{5/2}`, `≤ p^{7/2}`, both well below the pointwise Weil bound |
 | "(V) fails / accidental family at `3∣s`" | **[REFUTED]** — my own reading, twice; `3∣s` is `+0.6` against `+0.5` |
 | uniformity in `d` up to `d ≈ n` | **[NOT ESTABLISHED]** — ladders reach `d = 8` |
+
+---
+
+## `[d PUSHED — uniformity in d, the limit the fixed-d ladders left open]`
+
+The fixed-`d` runs reached `d ≤ 8` while our regime has `d = (p−1)/n ∈ [n, 4n]` and `s = n`, i.e.
+`s ~ d ~ √p`. So the question is whether the `p^{k−1+1/2}` law is **uniform in `d`**.
+
+**Design change, deliberately.** Instead of fitting another exponent on another short ladder — the
+move that produced two wrong readings above — **fix `p` and vary `d` over the divisors of `p−1`**.
+Then `p^{k−1+1/2}` is a constant, and any trend in `|F| / p^{k−1+1/2}` is *pure `d`-dependence with
+no exponent fitted anywhere*. Script: `experiments/v_twist_uniformity_in_d.py`.
+
+| | `p = 421` (`d = 3…70`) | `p = 601` (`d = 3…60`) |
+|---|---|---|
+| median `\|F\|/p^{5/2}` | `0.922 → 0.742`, scales **`d^{−0.090}`** | `1.130 → 0.668`, scales **`d^{−0.135}`** |
+| sampled max `\|F\|/p^{5/2}` | range **`[3.05, 4.94]`**, `d^{−0.076}` | range **`[3.11, 6.74]`**, `d^{−0.202}` |
+| paired `/p^{2k−2}` | `0.988` flat | `0.992` flat |
+
+> **No growth in `d`. The normalised spectrum is flat-to-mildly-decaying across `d = 3…70`, at
+> both primes, on the median and on a fixed-size sample of the max. The `p^{k−1+1/2}` law shows no
+> `d`-dependence over a 23-fold range of `d`.**
+
+The paired main term stays pinned at `p^{2k−2}` (`0.988`, `0.992`) throughout — the instrument is
+stable across the whole sweep.
+
+### `d = 2` is degenerate and it set the sign
+
+At `d = 2` there are only `C(4,3) = 4` multisets and **2** samplable non-paired pairs, and it sits
+far below every other `d` (`0.178` and `0.068` against `≈0.9`). Including it flips both fits
+positive (`+0.093`, `+0.187` — which is what the raw run printed); excluding it gives `−0.090`,
+`−0.135`. **The exclusion is now in the script with the reason stated**, not applied silently.
+This is also the third time in this thread that one degenerate point drove a headline, and it is
+the same point (`d=2`) that produced the false "clean `p²`" reading earlier.
+
+### Honest limit of this sweep
+
+At large `d` only **300** pairs are sampled out of up to `≈5×10⁷`, so **the true max over all
+components at large `d` is not measured** — only the median (unbiased) and a fixed-sample max.
+A max over exponentially more components can grow even when the distribution does not. What is
+established is that the *distribution* of `|F|/p^{5/2}` does not drift with `d`.
+
+| claim | tag |
+|---|---|
+| median `\|F\|/p^{k−1+1/2}` flat-to-decaying over `d = 3…70`, two primes | **[MEASURED]** `d^{−0.09}`, `d^{−0.135}` |
+| fixed-sample max bounded in `[3.05, 6.74]`, no upward trend | **[MEASURED]** |
+| paired main term pinned at `p^{2k−2}` across the sweep | **[MEASURED]** `0.988`, `0.992` |
+| `d = 2` is degenerate and sign-setting | **[MEASURED]** 4 multisets, 2 pairs |
+| true max over all components at large `d` | **[NOT MEASURED]** — 300 of `~5×10⁷` sampled |
+| uniformity in `d` at `d ≈ n` for deployed `n` | **[NOT ESTABLISHED]** — sweep reaches `d = 70` |

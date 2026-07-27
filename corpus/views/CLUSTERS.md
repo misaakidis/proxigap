@@ -63,11 +63,11 @@ mindmap
         ■ NEG.CERTIFY
       closed techniques
         ✗ NEG.CRITICALITY
+        ■ NEG.D2.DEGENERATE
         ✗ NEG.DELSARTE
         ✗ NEG.DEPLETION
         ✗ NEG.GCD
         ✗ NEG.LO
-        ✗ NEG.MAXTJ
       true dead ends
         ■ NEG.AUTOMATA
         ■ NEG.HOMOGENEITY
@@ -123,7 +123,7 @@ mindmap
 |---|---|---|---|
 | G1-G4 | `NEG.G3.RESIDUAL` | `notes/no_fibre_structure.md` | — |
 | the fence | `FENCE.ENTROPY`, `IT.INJECTIVITY`, `FENCE.PRECISION` | `notes/INFORMATION_THEORY_LENS.md`, `notes/injectivity_inequality.md` | — |
-| the frontier | `CAP.WINDOW`, `JOHNSON.MILESTONE`, `JOHNSON.B4`, `JOHNSON.THREE.CONSTRAINTS`, `JOHNSON.V.REGIME`, `V.K34.PASS` | `notes/CRACKING_JOHNSON.md`, `notes/V_step2_k3_twist_run.md`, `notes/WHERE_THE_GAPS_ARE.md` | `experiments/v_k_twist_exponent.py` |
+| the frontier | `CAP.WINDOW`, `JOHNSON.MILESTONE`, `JOHNSON.B4`, `JOHNSON.THREE.CONSTRAINTS`, `JOHNSON.V.REGIME`, `V.K34.PASS`, `V.UNIFORM.D` | `notes/CRACKING_JOHNSON.md`, `notes/V_step2_k3_twist_run.md`, `notes/WHERE_THE_GAPS_ARE.md` | `experiments/v_k_twist_exponent.py`, `experiments/v_twist_uniformity_in_d.py` |
 | the object | `OBJ.CODE` | `notes/NARRATIVE_part_I_information_crystals.md` | — |
 | the strata | `STRATA.THREE`, `CAP.FALSE` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/WHERE_THE_GAPS_ARE.md` | — |
 
@@ -139,7 +139,7 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | bypasses | `NEG.CERTIFY`, `BYPASS.SCOPE`, `BYPASS.JO` | `notes/PROOF_PATH_conj_SA.md` | — |
-| closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE`, `NEG.V2DELTA`, `NEG.MAXTJ`, `NEG.T2.EXACT`, `V.K3.ARTIFACT`, `V.K3.DICHOTOMY.WRONG` | `COORDINATION.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/Tj_within_class_run.md`, `notes/V_step2_k3_twist_run.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md` | `experiments/c1_Tj_within_class.py`, `experiments/c1_window_exponent.py` |
+| closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE`, `NEG.V2DELTA`, `NEG.MAXTJ`, `NEG.T2.EXACT`, `V.K3.ARTIFACT`, `V.K3.DICHOTOMY.WRONG`, `NEG.D2.DEGENERATE` | `COORDINATION.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/Tj_within_class_run.md`, `notes/V_step2_k3_twist_run.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md` | `experiments/c1_Tj_within_class.py`, `experiments/c1_window_exponent.py` |
 | true dead ends | `NEG.PAULI`, `NEG.HOMOGENEITY`, `NEG.AUTOMATA` | `notes/PROOF_PATH_conj_SA.md`, `notes/VM_homogeneity_and_coset_cap.md`, `notes/pauli_and_spin_half.md` | — |
 
 ### reframe

@@ -1899,6 +1899,51 @@
           "kind": "measures"
         }
       ]
+    },
+    "V.UNIFORM.D": {
+      "id": "V.UNIFORM.D",
+      "statement": "The p^{k-1+1/2} twist law shows NO d-dependence over d = 3..70: fixing p and varying d over the divisors of p-1, the median |F|/p^{5/2} is flat-to-decaying (d^{-0.090} at p=421, d^{-0.135} at p=601) and a fixed-size sampled max stays bounded in [3.05, 6.74] with no upward trend, while the paired main term stays pinned at p^{2k-2}",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "uniformity in d",
+      "form_kind": "COMPONENT",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "uniformity in d",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "p = 421 (d = 3..70, 17 divisors) and p = 601 (d = 3..60, 15 divisors); 300 sampled non-paired multiset pairs per (p,d)",
+      "null": "fixing p makes p^{k-1+1/2} a constant, so any trend in the ratio is pure d-dependence and NO exponent is fitted anywhere - deliberately, since exponent-fitting on short ladders produced two wrong readings earlier in this thread",
+      "code": [
+        "experiments/v_twist_uniformity_in_d.py"
+      ],
+      "payoff": "Addresses the scoping limit the fixed-d ladders left open: our regime has d = (p-1)/n in [n,4n], so d grows with p and d <= 8 ladders were toys. Over a 23-fold range of d the law does not drift.",
+      "edges": [
+        {
+          "to": "V.K34.PASS",
+          "kind": "measures"
+        }
+      ]
+    },
+    "NEG.D2.DEGENERATE": {
+      "id": "NEG.D2.DEGENERATE",
+      "statement": "d = 2 is degenerate in the twist spectrum - only C(4,3) = 4 multisets and 2 samplable non-paired pairs - and it sits far below every other d (0.178 and 0.068 against ~0.9). Including it flips the d-fit sign from -0.09/-0.14 to +0.09/+0.19",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "the degenerate ladder",
+      "form_kind": "LENS",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "degenerate",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "terminal": true,
+      "technique": "using d=2 as a twist-spectrum ladder",
+      "why_closed": "TRUE and worth keeping: d=2 is not a small case of the phenomenon, it is a different regime with too few components to carry it. It drove a headline three times in this thread - the false 'clean p^2 off 3|s' reading came from it, and it sets the SIGN of the d-uniformity fit. Exclude it explicitly, never silently.",
+      "edges": [
+        {
+          "to": "V.UNIFORM.D",
+          "kind": "measures"
+        }
+      ]
     }
   }
 }

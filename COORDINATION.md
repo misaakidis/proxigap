@@ -817,3 +817,36 @@ identifies as this corpus's signature, and I walked into it twice.
 `n`. These ladders reach `d = 8`. The `+1/2` plateaus over `d = 3…8`, which is the encouraging
 direction, but nothing here establishes uniformity in `d`, and that is what (V) needs. If you take
 this thread further, **`d` is the parameter to push, not `k`.**
+
+### `d` pushed — the `p^{k−1+1/2}` law shows no `d`-dependence over `d = 3…70`
+
+Closing the scoping limit I flagged. **Design change on purpose:** rather than fit another
+exponent on another short ladder — the move that produced two wrong readings — I **fixed `p` and
+varied `d` over the divisors of `p−1`**. Then `p^{k−1+1/2}` is a constant and any trend in
+`|F|/p^{5/2}` is pure `d`-dependence, with no exponent fitted anywhere.
+
+| | `p = 421`, `d = 3…70` | `p = 601`, `d = 3…60` |
+|---|---|---|
+| median `\|F\|/p^{5/2}` | `0.922 → 0.742`, `d^{−0.090}` | `1.130 → 0.668`, `d^{−0.135}` |
+| sampled max | `[3.05, 4.94]`, `d^{−0.076}` | `[3.11, 6.74]`, `d^{−0.202}` |
+| paired `/p^{2k−2}` | `0.988` flat | `0.992` flat |
+
+**Flat-to-decaying over a 23-fold range of `d`, at both primes.** The paired main term stays
+pinned at `p^{2k−2}` throughout, so the instrument is stable across the sweep.
+
+**`d = 2` is degenerate and it keeps setting headlines.** Only 4 multisets and 2 samplable
+non-paired pairs; it sits at `0.178`/`0.068` against `≈0.9` everywhere else. Including it flips
+both fits positive (`+0.09`, `+0.19`) — and it is the *same* point that produced my false "clean
+`p²` off `3∣s`" reading two turns ago. It is now excluded in the script with the reason stated.
+Banked as `NEG.D2.DEGENERATE` (terminal, true): **`d = 2` is not a small case of the phenomenon,
+it is a different regime with too few components to carry it.**
+
+**Honest limit.** At large `d` only 300 pairs are sampled out of `~5×10⁷`, so the *true* max over
+all components at large `d` is not measured — only the median (unbiased) and a fixed-sample max.
+What is established is that the **distribution** of `|F|/p^{5/2}` does not drift with `d`; a max
+over exponentially more components could still grow. And the sweep reaches `d = 70`, not `d ≈ n`.
+
+Net on the (V) thread across the last three runs: `k=3` passes at `p^{5/2}`, it **extends to
+`k=4`** at `p^{7/2}`, and the law shows **no `d`-drift** to `d = 70`. That is the checkpoint the
+campaign designed, met on all three axes it specified. It is not a proof of (V), and the remaining
+gap is uniformity at `d ≈ n` and `k` growing.
