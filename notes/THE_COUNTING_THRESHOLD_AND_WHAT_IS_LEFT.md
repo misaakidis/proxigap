@@ -42,13 +42,24 @@ recorded and not chased. In aggregate the index is never wrong about the regime.
 
 ## 2. `[THM]` The threshold, and it is the KKH boundary
 
-`Σ_a C(n,a)C(n−a,a) = 3^n` (each point is in `A`, in `B`, or in neither), and `p ≥ n²` gives
+`Σ_{a,b} C(n,a)C(n−a,b) = 3^n` (each point is in `A`, in `B`, or in neither), and `p ≥ n²` gives
 `p^w ≥ n^{2γn}`. So
 
 ```text
         Sum_a G   <=   3^n / ( 2 n^{2 gamma n} )   <  1     as soon as
 
               2 gamma log_2 n  >  log_2 3  =  1.585 ,    i.e.    gamma  >  0.7925 / log_2 n .
+```
+
+> ### `[CORRECTION]` `NEG.THREEN.IDENTITY`
+> This line previously read `Σ_a C(n,a)C(n−a,a) = 3^n`. The parenthetical is right but the formula
+> was not: the three-way choice gives the **unequal-size** sum `Σ_{a,b}`. The equal-size sum is the
+> central trinomial coefficient `T_n ≈ 3^n√(3/4πn)` — `141` vs `729` at `n=6`, `1107` vs `6561` at
+> `n=8`. **The threshold value is unaffected** (the discrepancy is `−(log n)/(2n)` in the exponent),
+> and `3^n` is in any case the right object for an upper bound, since `p_r(A) = p_r(B)` for `r ≥ 1`
+> does not force `|A| = |B|`. See `notes/PARTITION_FUNCTION_AND_THE_THREE_LENSES.md` §1.1.
+
+```text
 ```
 
 | `n` | counting threshold `γ` |

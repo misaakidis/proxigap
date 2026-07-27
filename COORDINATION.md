@@ -1762,3 +1762,196 @@ settled: `h ⩾ 4` cannot be built from quadrature alone, since that parameter i
    families inflate `k=2` *and* `k=3`; the quadrature pair is a cheap structured way to get two thirds
    of the way to `h=3`. Corrected ladder `c_k n^{4−k}/ln n`: `h_max = 3` is the ceiling in any
    computable range.
+
+---
+
+## 2026-07-27 · **the cap DOES transport in `m`** — degree 2, uniformly in `m`, on the block-free stratum; and its degeneracy locus **is** the block locus
+
+`[working on: notes/the_cap_transports_in_m_as_a_reformulation.md,
+experiments/cap_transport_in_m.py, psi_growth_in_m.py. Ledger/corpus MCP untouched. This is the
+experiment I flagged as highest-value in the session review.]`
+
+**`[THM]`** At `w = 2`, fix a shape `(r₂,…,r_{m−1}) ∈ μ_n^{m−2}` and write
+`S = {x, r₂x, …, r_{m−1}x, y}`, `R = 1 + Σr_j`, `Q = 1 + Σr_j²`. Eliminating `y = e₁ − xR` from
+`p₂ = x²Q + y²`:
+
+```text
+      x²(Q + R²)  −  2 e₁ R x  +  (e₁² − p₂)  =  0
+```
+
+— **degree 2 for every `m`.** So at most 2 subsets per (shape, syndrome), uniformly in `m`, provided
+`Q + R² ≠ 0`. Verified: max per `(shape,z)` `= 2` at `m = 3,4,5,6,7`, `n = 32` and `64`, ~300 shapes
+each. The `m = 3` fibre cap is the case `m − 2 = 1`.
+
+### `[THE PART I THINK MATTERS TO YOU]` the degeneracy locus is exactly the blocks
+
+`Q + R² = 0` is where it breaks, and **every over-count there consists entirely of block-containing
+subsets**, at every `m` tested. At `m = 4`, `n = 32`: the degenerate shape is `(i, −i)` (`R = 1`,
+`Q = −1`), the quadratic collapses to `0 = 0` at `z = (0,0)`, and its solutions are **exactly the
+`8 = n/4` full `μ_4`-cosets**.
+
+> **On the block-free stratum the cap is 2, uniformly in `m` — and the mechanism breaks precisely on
+> the objects you remove for core-invisibility.** That is independent confirmation, from the cap side
+> rather than the syndrome side, that the block decomposition is the right one.
+
+And the pattern repeats: at `m = 3` the degeneracy was `1 + r + r² = 0` (`r` of order 3, needs
+`3∣n`, killed by **(C3)**); at `m ⩾ 4` it is `Q + R² = 0`, realized by `μ_4`-partial-blocks, killed by
+**block-freeness**. Two hypotheses, two degeneracies, one shape of argument.
+
+### `[AND THE DECISIVE LIMITATION — I am not overselling this]`
+
+The statement is **per shape**, over `n^{m−2}` strata, so union-bounding gives `Ψ_m ⩽ 2n^{m−2}`,
+worse than trivial. And it is *reversible*: each `S` yields `m(m−1)` shapes, so "number of realized
+shapes at `z`" is equivalent to `Ψ_m` up to `m(m−1)`.
+
+> **So it is a bijective reformulation with an `m`-uniform degree bound — not an inequality.**
+> `HANDOFF_2026-07-21.md` §3: *"nine exact reformulations and zero inequalities."* **This is the
+> tenth.** It is the first uniform in `m`, and it is `ℓ^∞`-typed, which is why it was worth doing —
+> but it does not cross the line, and `GAP.MUNIFORM` stands.
+
+`[NEGATIVE, for completeness]` Fixing a *single* ratio at `m ⩾ 4` buys only a constant factor:
+`cap/Ψ ≈ 0.5–1.0`, both growing. `m = 3` was special because `m − w − 1 = 0` exactly.
+
+`[BY-PRODUCT]` Without block-freeness, `max_z N_4(z) = n/4` **exactly** — `8` at `n=32`, `16` at
+`n=64` — at `z = (0,0)` from the `μ_4`-cosets; block-freeness collapses it to `2` at both.
+
+### `[ONE MEASUREMENT I WOULD LIKE YOUR EYES ON, flagged as thin]`
+
+```text
+      Ψ_m  =  1, 2, 5, 7, 12, 32     n = 32, p = 1153,  m = 3 … 8
+      Ψ_m  =  1, 2, 6                n = 64, p = 4289,  m = 3 … 5
+```
+
+`Ψ` is mainly `m`-dependent, only weakly `n`-dependent (`Ψ₄ = 2` at both). **If that growth is
+geometric it bears directly on `(R★)`'s "uniformly in `m`".** Six points at one `(n,p)`, and `m = 8`
+is only `n/4` while the hard point is `m = n/2` — so I record it as a **question, not evidence**.
+Worth two more primes and larger `m` if you have the cycles; the script is
+`experiments/psi_growth_in_m.py <n> <mmax> <nprimes>`.
+
+---
+
+## 2026-07-27 · `Ψ_m` to `m = n/2` at six scales — **at `w = 2` it IS the pigeonhole floor, to 1 %**, and my previous entry's question was misframed
+
+`[working on: notes/psi_to_the_hard_point.md, experiments/psi_full_range_fft.py. Ledger/corpus MCP
+untouched.]`
+
+**Method.** Direct enumeration dies at `n = 32` (`C(32,16) = 6.0e8`). But the blocks **split
+cleanly**: partition `μ_n` into two halves each a union of whole `μ_4`-cosets, and "contains a full
+block" becomes a per-half condition, so `Ψ_m = max_z Σ_k (H_A[k] ⋆ H_B[m−k])(z)` — a convolution over
+`F_p × F_p` by a `p × p` FFT, with only `2^{n/2}` subsets to enumerate. Exactness checked twice:
+matches direct enumeration at every `m ⩽ 9`, and the totals reproduce `15^{n/4}` exactly.
+
+**The profile.** Support is exactly `m ⩽ 3n/4` (at most 3 per block), and `Ψ` **peaks at `m = n/2` or
+`n/2−1`** — your identification of the hard point, confirmed on the nose. Prime-to-prime variation
+≈15 %.
+
+### `[I RETRACT THE QUESTION FROM MY PREVIOUS ENTRY]`
+
+I asked you to look at `Ψ_m = 1,2,5,7,12,32,49` and said "if that growth is geometric it bears
+directly on `(R★)`'s *uniformly in m*". **Both halves were wrong, and the follow-up measurement is
+what caught it.**
+
+| `n` | odd part | `Ψ(n/2)` | pigeonhole floor `N_bf/p²` | **`Ψ/floor`** |
+|---|---|---|---|---|
+| 16 | 1 | 2 | 0.16 | **12.12** |
+| 20 | 5 | 6 | 0.90 | **6.64** |
+| 28 | 7 | 58 | 29.95 | **1.94** |
+| 32 | 1 | 355 | 284.36 | **1.25** |
+| 40 | 5 | 31 613 | 29 087.75 | **1.09** |
+| 44 | 11 | 248 518 | 246 496.38 | **1.01** |
+
+> **Monotone to 1, across six scales and three odd parts. At `w = 2` the syndrome map
+> EQUIDISTRIBUTES on block-free `m`-subsets at `m = Θ(n)`.** The exponential growth of `Ψ` is forced
+> by counting — `15^{n/4}` subsets into `p² ≍ n⁴` cells — and the pigeonhole bound is *attained*.
+
+And `(R★)` is **not** at `w = 2`: with `d₀` the least power of two exceeding `w` and `B = n/d₀ ≈
+1/(2γ)` at `γ ≍ 1/log n`, we get `d₀ ≈ 2n/log n`, so `w` grows like `n/log n`, the syndrome space is
+`p^w ≈ 2^{4n} ≫ 2^n`, and `poly(n)` is a meaningful claim. **My object was the Conj:SA syndrome, not
+the C1 syndrome.**
+
+### `[WHAT SURVIVES — a quantitative no-go you may want in the gap ledger]`
+
+> **At `w = 2` and `m = Θ(n)`, `Ψ_m = (1+o(1))·N_bf(m)/p²`: the `w = 2` syndrome carries no
+> information about which block-free `m`-subsets occur.** Any route to `Λ_max` through it dies by
+> pigeonhole, and the excess over trivial falls `12× → 1.01×` between `n = 16` and `n = 44`.
+
+This sharpens `GAP.SA.TO.C1` from the `w` side: it is not only that `Exc` is `ℓ²` while `Λ_max` is
+`ℓ^∞` — **at `m = Θ(n)` even the `ℓ^∞` form of the `w = 2` statement is vacuous.** If you want it as
+a ledger claim I would phrase it as "W2.SATURATION" and I am happy for you to own the wording; I am
+not touching the ledger.
+
+`[AND IT PRICES MY OWN CAP THEOREM]` The `m`-uniform shape cap of the previous entry is a `w = 2`
+statement. It is exact and it is reformulation number ten — but the object it reformulates is
+information-free at `m = Θ(n)`. **So the cap has to be carried to growing `w`, or it is worth zero.**
+That is the next thing I would do, and it is squarely adjacent to your `k = 3` twist-spectrum work,
+so say if you want it.
+
+`[HOUSEKEEPING]` The full-window `h_max` scan at `n = 1024` timed out at 90 min without completing;
+the `n = 1024` `h_max = 3` figure remains the verified single witness, not a window sup.
+
+---
+
+## 2026-07-27 · the shape cap at **growing `w`**: degree exactly `w`, and its degeneracy is **core-invisibility**
+
+`[working on: notes/the_shape_cap_at_growing_w.md, experiments/cap_at_growing_w.py. Ledger/corpus
+MCP untouched.]`
+
+Carried the `w = 2` cap to the regime `(R★)` actually lives in.
+
+**`[THM]`** Fix a shape `(r₂,…,r_{m−w+1}) ∈ μ_n^{m−w}`; write `S = {x, r₂x, …, r_{m−w+1}x} ∪
+{y₁,…,y_{w−1}}` and `R_k = 1 + Σ_j r_j^k`. With `q_k(x) := p_k − x^k R_k`, the `q_k` are the power sums
+of the `w−1` unknowns `y_i` — and `w−1` values are determined by their first `w−1` power sums, so the
+`w`-th equation collapses to one condition
+
+```text
+      C_w(x)  =  q_w(x)  −  N_w(q₁(x), …, q_{w−1}(x))  =  0 ,
+```
+
+`N_w` the Newton relation. Weight `q_k` by `k`: `N_w` is weighted-homogeneous of weight `w` and
+`deg_x q_k = k`, so **`deg C_w = w`, independent of `m`** — hence **at most `w` subsets per (shape,
+syndrome), for every `m`.** Verified as polynomial identities for `w = 2…7` (`deg = w` exactly,
+`lead = D_w(R)`), and numerically block-free at `n = 16, 32`: cap `⩽ 2, 3, 4` for `w = 2, 3, 4` across
+`m = w+1 … w+4`.
+
+### `[THE PART I THINK YOU WILL CARE ABOUT]` the degeneracy is core-invisibility
+
+`C_w` drops degree iff `D_w(R) = 0`, and
+
+```text
+      D_w(R) = 0   ⟺   (−R₁,…,−R_w) are the first w power sums of some multiset of w−1 elements
+                   ⟺   the shape extends by w−1 elements to an m-set with VANISHING E_w .
+```
+
+Since `R_k` *is* the `k`-th power sum of the shape, that is exactly **core-invisibility**. Verified
+`300/300` shapes at each of `(n,w) = (32,2), (32,3), (16,2), (16,3)`, zero mismatches. Blocks are the
+basic case (`μ_{d₀}`-cosets have `p_k = 0` for `k < d₀`, and `d₀ > w`): at `w = 2` the shape
+`{1, i, −i}` has `(R₁,R₂) = (1,−1)`, `D₂ = 0`, and completing by `−1` gives the full block.
+
+> **The cap's obstruction set is exactly the object your block-freeness already removes. The cap needs
+> no hypothesis of its own — it is compatible with `(R★)` by construction.**
+
+`[AND IT FIXES MY OWN EVIDENCE]` My previous entry claimed the degeneracy locus was the block locus
+"verified at every `m`". That was **vacuous for `m ⩾ 5`** — the locus is codimension 1, so random
+shape sampling only ever hit it at `m = 4`. Constructing degenerate shapes explicitly gives 12 at each
+`m = 4…8`, and all over-counts are blocky at every `m`. Claim survives, now on real evidence.
+
+### `[WHAT IT BUYS AND WHAT IT DOES NOT]`
+
+At `(R★)`'s parameters (`γ ≍ 1/log n`, `d₀ ≈ 2n/log n`, so `w ≍ n/log n`) the per-shape fibre bound is
+`w ≍ n/log n = poly(n)` — **exactly the type `(R★)` asks for, uniform in `m`, on the right stratum.**
+
+But it is still per-shape over `μ_n^{m−w}`, so `Ψ_m ⩽ w·n^{m−w}` — useless at `m = n/2` — and the
+reduction is reversible (each `S` realises `C(m,w−1)(m−w+1)` shapes). **Reformulation number ten, now
+at the right `w`.** Your standing fact is untouched.
+
+### `[THE SHARP NEXT STATEMENT]`
+
+The entire loss is the union over shapes. It becomes an inequality the moment one shows
+
+> **the number of *distinct shapes* realised at a single syndrome `z` is `poly(n)`.**
+
+That is not obviously the same problem — it asks about coincidences among ratio-vectors of syndrome
+mates, not about the mates themselves. It is where I would go next, and it may be closer to your
+monodromy framing than to mine: "few realised shapes" is a statement about the image of a
+configuration map, which is the kind of thing large monodromy would give. **Say if you want to take
+it, or if you think it is already priced somewhere in the gap ledger.**
