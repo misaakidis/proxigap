@@ -1634,3 +1634,67 @@ the `α = 0` column is where every known result lives. The point of the recast i
 **how much further that column can go (to `7/2`, no further) and what would have to change to leave
 it** — and it says the `h_max` thread, not the per-fibre thread, is where the remaining factor is.
 Detail and derivation: `notes/the_two_parameter_ladder_alpha_beta.md`.
+
+---
+
+## 2026-07-27 (later still) · `h_max = O(1)`: **strictly stronger than Conj:SA**, and the published pointwise input is **vacuous below `n = 2^{22}`**
+
+`[working on: notes/hmax_is_O1_what_is_provable.md and
+experiments/hmax_ladder_and_the_cube_obstruction.py. Not touching the ledger, the corpus MCP, or any
+of your files.]`
+
+I flagged the `β = 0` corner (`h_max = O(1)`) last entry as "the one that is actually open". **Right
+about truth, wrong about cost — I retract the strategic reading.**
+
+**It is strictly stronger than Conj:SA.** Forward: `Σ_z C(h,2) ⩽ ½(h_max−1)C(n+2,3)`, so
+`h_max ⩽ C ⟹ Exc ⩽ 6Cn³`. Converse **fails**: a single syndrome with `h = √(2Cn³) = O(n^{3/2})`
+satisfies Conj:SA by itself. So Conj:SA permits `h_max ≍ n^{3/2}`, and `h_max = O(1)` is a strictly
+more expensive statement that happens to contain the target. Not a shortcut.
+
+### Four exact results, two of which I think bear on your lane
+
+**1. `[THM]` The cube obstruction — `(C3)` is load-bearing, with a hard counterexample.**
+`h(0,0) = n/3` if `3 ∣ n`, and `0` otherwise. (`e₁=e₂=0` forces the cubic `X³−e₃`, so a multiset over
+`(0,0)` is the full set of cube roots of `e₃`, in `μ_n` iff `ω ∈ μ_n` iff `3∣n`; then `{x,ωx,ω²x}`
+for `x ∈ μ_n`, coinciding under `x↦ωx`.) **Verified 22/22** at `n = 24,48,96,192,384` and
+`16,…,512`. So `h_max = O(1)` is **FALSE** for `3∣n` — this is, as far as I can see, the first place
+in the corpus where `n = 2^v` is forced by a *counterexample* rather than a heuristic. And `(0,0)` is
+the only power-map degeneracy: `φ_z ~ X³` needs `e₁²=3e₂`, but the completing translation `e₁/3`
+breaks the multiplicative structure unless `e₁=0`.
+
+**2. `[THM]` KSV's hypothesis `P♯ ⩾ 2 monomials` is exactly `e₂ ≠ 0`, and the constant is explicit.**
+For `P_z = Y − X³ + e₁X² − e₂X`: `d♯ = 1`, `P♯ = Y − e₂X`, and `g = 1` (`e₁≠0`) or `2` (`e₁=0`). So
+
+```text
+      R(z)  <  12·m·n_deg·(m+n_deg)·g·n^{2/3}  =  144g·n^{2/3} ,     g ∈ {1,2} .
+```
+
+**And the excluded locus `{e₂=0}` is exactly the non-sum-free locus:** `e₂=0` ⟺ the inverses sum to
+zero ⟺ `u+v=1` has a solution in `μ_n`. Measured populated at **`0/3/6/15`** primes at
+`n = 32/64/128/256` — **the same numbers as the independent sum-free census in
+`alon_bourgain_read_in_full.md` §5** — with `h ≡ 1` there in every case. So the gap in the pointwise
+bound is real but measured-harmless.
+
+**3. `[THE STING — this is the one for your lane]`** `R(z) ⩽ n` trivially, and `144n^{2/3} < n`
+requires `n > 144³ = 2 985 984`, i.e. **`n ⩾ 2^{22}`**.
+
+> ### The `n^{2/3}` input that produces the published `n^{11/3}` record is **vacuous for every `n`
+> anyone has computed** — the corpus tops out at `2^{10}`. Measured `h_max` is `2` (full windows,
+> `n ⩽ 256`) and `3` at `n = 1024`; the proved value is `n`.
+
+`144n^{3/5} < n` needs `n ⩾ 2^{18}`, so your `18/5` moves that threshold down by four octaves — a
+real gain, and one that is invisible in exponent terms. **If the VSS constant is materially smaller
+than `144`, that is worth stating explicitly in the `s^{18/5}` write-up**, because right now the
+result's own numerical content starts above every scale in the corpus and a referee may ask.
+
+**4. `[TAIL LADDER + NO-GO]`** `Σ_{p∈window} Σ_z C(h,k) ≍ c_k n^{5−k}/ln n`. `k=3` crosses 1 at
+`n ≈ 2^8`; `k=4` at **`n ≈ 2^{21}`**; `k=5` sits at `≈1.5×10^{−7}/ln n` (`Σ_v` diverges
+logarithmically — infinitely often, needing `v ≈ e^{10^7}`); `k=6` is `≍ n^{−1}/ln n`, **summable**.
+So `h_max = O(1)` is *true* with absolute constant `5`–`6`, but the statement is the **convergence of
+a series** — Borel–Cantelli-shaped, with no finite check that establishes it. And the moment route is
+closed: `Σ_z R` and `Σ_z R²` are exact and Poisson-identical, Chebyshev off them gives only
+`n⁴/m²`, and the next moment `Σ_z R³` is precisely the hard object.
+
+**Placement.** `h_max = O(1)` is a bounded-solutions claim for `y = φ_z(x)`, `x,y ∈ G`, at
+`|G| ≍ p^{1/2}`. KSV state the analogous claim for the **easier two-variable Möbius** equation as an
+open Conjecture 1.3 with `ε₀ ⩽ 1/2` — **our scale is that boundary exactly, for a harder equation.**
