@@ -283,4 +283,100 @@ theorem isDeltaStarGrid_lt_capacity {L : Finset F} {k m j : ℕ}
 
 end Negative
 
+/-! ## 6. The positive side, per code and sharp -/
+
+section Positive
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+/-- **Below Johnson, per code, with an explicit field threshold.**
+
+`ParameterCard.listSize_interleave_below_johnson_le` bounds the interleaved list
+by the *field-independent* constant `(1−δ)/((1−δ)² − ρ)`.  So `δ` is admissible
+for this code exactly when that constant fits the budget:
+
+```text
+        |F|  ≥  (1 − δ) / (ε · ((1−δ)² − ρ))        ⟹        δ admissible.
+```
+
+This is the paper's "assuming `|F|` is sufficiently large", made quantitative
+and attached to one code rather than hidden behind an `∃ Q₀`. -/
+theorem listBoundHoldsFor_below_johnson {L : Finset F} {k m : ℕ} {δ ε : ℚ}
+    (hk1 : 1 ≤ k) (hkL : k ≤ L.card) (hδ0 : 0 ≤ δ) (hδ1 : δ ≤ 1)
+    (hJ : (k : ℚ) / (L.card : ℚ) < (1 - δ) ^ 2)
+    (hF : 1 - δ ≤ ε * (Fintype.card F : ℚ) * ((1 - δ) ^ 2 - (k : ℚ) / (L.card : ℚ))) :
+    ListBoundHoldsFor F L k m δ ε := by
+  intro f
+  have h := Proxigap.listSize_interleave_below_johnson_le L k m hk1 hkL f δ hδ0 hδ1 hJ
+  have hD : (0 : ℚ) < (1 - δ) ^ 2 - (k : ℚ) / (L.card : ℚ) := by linarith
+  exact le_of_mul_le_mul_right (le_trans h hF) hD
+
+/-- **Above Johnson, per code: packing certifies admissibility.**
+
+`WorstCase.listSize_mul_choose_le_interleave` bounds the interleaved list at the
+capacity radius by `C(n,k)` — field-free, and with no `m`-th power.  So if that
+fits the budget, the capacity radius is admissible.
+
+This is the first admissibility statement in the directory that is *not* below
+the Johnson radius. -/
+theorem listBoundHoldsFor_at_capacity_of_le (D : Smooth F) {k m : ℕ} {ε : ℚ}
+    (hk : k ≤ D.n)
+    (hbudget : ((D.n.choose k : ℕ) : ℚ) ≤ ε * (Fintype.card F : ℚ)) :
+    ListBoundHoldsFor F D.pts k m (((D.n - k : ℕ) : ℚ) / (D.n : ℚ)) ε := by
+  intro f
+  have h := D.listSize_mul_choose_le_interleave (k := k) (m := m) (mm := k) hk f
+  rw [Nat.choose_self, mul_one] at h
+  refine le_trans ?_ hbudget
+  exact_mod_cast h
+
+/-- **The capacity radius is decided outright, per code.**
+
+```text
+        δ = (n−k)/n  is admissible     ⟺     C(n, k)  ≤  ε*·|F| .
+```
+
+Both directions are already proved: `choose_le_listSize_interleave_capacity`
+gives the list is *at least* `C(n,k)` there, and
+`listSize_mul_choose_le_interleave` gives it is *at most* `C(n,k)`.  So the
+capacity-radius list is exactly `C(n,k)` and admissibility is one explicit
+inequality between a **field-free** quantity and a **field-scaled** budget.
+
+In the rendering that mismatch looked like an obstruction, because `∀ L` lets
+`n` grow with `|F|`.  Per code it is not an obstruction at all — it is the
+*criterion*. -/
+theorem capacity_admissible_iff (D : Smooth F) {k m : ℕ} {ε : ℚ}
+    (hm : 0 < m) (hk : k ≤ D.n) (hn : 0 < D.n) :
+    ListBoundHoldsFor F D.pts k m (((D.n - k : ℕ) : ℚ) / (D.n : ℚ)) ε
+      ↔ ((D.n.choose k : ℕ) : ℚ) ≤ ε * (Fintype.card F : ℚ) := by
+  have hcards : D.pts.card = D.n := D.card_pts
+  refine ⟨fun h => ?_, listBoundHoldsFor_at_capacity_of_le D hk⟩
+  have hlow := choose_le_listSize_interleave_capacity (F := F) (L := D.pts) (k := k)
+    (m := m) (δ := ((D.n - k : ℕ) : ℚ) / (D.n : ℚ)) hm (by rw [hcards]; exact hn)
+    (by rw [hcards])
+  have := h (fun i _ => capacityWord D.pts k i)
+  rw [hcards] at hlow
+  exact le_trans (by exact_mod_cast hlow) this
+
+/-- **Where the grid answer sits relative to capacity, decided by one
+inequality.**  `C(n,k) ≤ ε*·|F|` iff the answer reaches the capacity radius. -/
+theorem isDeltaStarGrid_capacity_iff (D : Smooth F) {k m j : ℕ}
+    (hm : 0 < m) (hk : k ≤ D.n) (hn : 0 < D.n)
+    (h : IsDeltaStarGrid F D.pts k m j) :
+    D.n - k ≤ j ↔ ((D.n.choose k : ℕ) : ℚ) ≤ Proxigap.εstar * (Fintype.card F : ℚ) := by
+  have hcards : D.pts.card = D.n := D.card_pts
+  have hnQ : (0 : ℚ) < (D.n : ℚ) := by exact_mod_cast hn
+  constructor
+  · intro hle
+    refine (capacity_admissible_iff D hm hk hn).mp ?_
+    refine listBoundHoldsFor_antitone ?_ h.1
+    rw [hcards]
+    gcongr
+  · intro hbudget
+    by_contra hcon
+    refine h.2 (D.n - k) (by omega) ?_
+    rw [hcards]
+    exact (capacity_admissible_iff D hm hk hn).mpr hbudget
+
+end Positive
+
 end Proxigap.Domain

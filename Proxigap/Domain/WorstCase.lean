@@ -60,13 +60,17 @@ namespace Smooth
 
 variable (D : Smooth F) [Fintype F]
 
-/-- The agreement set of a received word with a codeword. -/
-def agreementSet (f c : ↥D.pts → F) : Finset ↥D.pts :=
+variable {α : Type*} [DecidableEq α]
+
+/-- The agreement set of a received word with a codeword.  Stated for an
+arbitrary symbol alphabet so that the packing bound below applies to the
+interleaved code as well as the base one. -/
+def agreementSet (f c : ↥D.pts → α) : Finset ↥D.pts :=
   univ.filter (fun i => f i = c i)
 
 omit [Fintype F] in
 /-- Distance `≤ (n−m)/n` means agreement `≥ m`. -/
-theorem card_agreementSet_ge {m : ℕ} (hm : m ≤ D.n) {f c : ↥D.pts → F}
+theorem card_agreementSet_ge {m : ℕ} (hm : m ≤ D.n) {f c : ↥D.pts → α}
     (h : Proxigap.relDist f c ≤ ((D.n - m : ℕ) : ℚ) / (D.n : ℚ)) :
     m ≤ (D.agreementSet f c).card := by
   classical
@@ -133,17 +137,18 @@ degree-`<k` polynomials agree on `< k` points.
 
 The `k`-subsets contained in the agreement sets of distinct codewords are
 disjoint families, and each agreement set has at least `C(m,k)` of them. -/
-theorem listSize_mul_choose_le {k m : ℕ} (hm : m ≤ D.n)
-    (f : ↥D.pts → F) :
-    Proxigap.listSize (Proxigap.RSCode F D.pts k) (((D.n - m : ℕ) : ℚ) / (D.n : ℚ)) f
-        * m.choose k
+theorem listSize_mul_choose_le_of_agreement [Fintype α] (C : Set (↥D.pts → α))
+    {k m : ℕ} (hm : m ≤ D.n) (f : ↥D.pts → α)
+    (hag : ∀ c ∈ C, ∀ c' ∈ C, c ≠ c' →
+      (D.agreementSet f c ∩ D.agreementSet f c').card < k) :
+    Proxigap.listSize C (((D.n - m : ℕ) : ℚ) / (D.n : ℚ)) f * m.choose k
       ≤ D.n.choose k := by
   classical
   set δ : ℚ := ((D.n - m : ℕ) : ℚ) / (D.n : ℚ) with hδ
-  set S : Set (↥D.pts → F) := {c ∈ Proxigap.RSCode F D.pts k | Proxigap.relDist f c ≤ δ} with hS
+  set S : Set (↥D.pts → α) := {c ∈ C | Proxigap.relDist f c ≤ δ} with hS
   have hfin : S.Finite := Set.toFinite _
-  set L : Finset (↥D.pts → F) := hfin.toFinset with hL
-  have hmemL : ∀ c ∈ L, c ∈ Proxigap.RSCode F D.pts k ∧ Proxigap.relDist f c ≤ δ := by
+  set L : Finset (↥D.pts → α) := hfin.toFinset with hL
+  have hmemL : ∀ c ∈ L, c ∈ C ∧ Proxigap.relDist f c ≤ δ := by
     intro c hc
     have := (Set.Finite.mem_toFinset hfin).mp hc
     exact this
@@ -157,7 +162,7 @@ theorem listSize_mul_choose_le {k m : ℕ} (hm : m ≤ D.n)
     rw [Finset.mem_powersetCard] at hT hT'
     have hsub : T ⊆ D.agreementSet f c ∩ D.agreementSet f c' :=
       Finset.subset_inter hT.1 hT'.1
-    have := D.card_inter_agreementSet_lt f (hmemL c hc).1 (hmemL c' hc').1 hne
+    have := hag c (hmemL c hc).1 c' (hmemL c' hc').1 hne
     have hcard := Finset.card_le_card hsub
     rw [hT.2] at hcard
     omega
@@ -183,12 +188,56 @@ theorem listSize_mul_choose_le {k m : ℕ} (hm : m ≤ D.n)
           (Finset.card_biUnion hdisj).symm
       _ ≤ ((univ : Finset ↥D.pts).powersetCard k).card := Finset.card_le_card htop
       _ = D.n.choose k := hcardtop
-  have hls : Proxigap.listSize (Proxigap.RSCode F D.pts k) δ f = L.card := by
+  have hls : Proxigap.listSize C δ f = L.card := by
     show S.ncard = L.card
     rw [hL]
     exact Set.ncard_eq_toFinset_card S hfin
   rw [hls]
   exact hchain
+
+/-- The packing bound for the base Reed–Solomon code. -/
+theorem listSize_mul_choose_le {k m : ℕ} (hm : m ≤ D.n) (f : ↥D.pts → F) :
+    Proxigap.listSize (Proxigap.RSCode F D.pts k) (((D.n - m : ℕ) : ℚ) / (D.n : ℚ)) f
+        * m.choose k
+      ≤ D.n.choose k :=
+  D.listSize_mul_choose_le_of_agreement _ hm f
+    fun _ hc _ hc' hne => D.card_inter_agreementSet_lt f hc hc' hne
+
+omit [Fintype F] in
+/-- **Two distinct interleaved codewords also agree on `< k` points.**  They
+differ in some slot, and agreement of the tuples implies agreement in every
+slot, so the interleaved agreement sets sit inside the base ones. -/
+theorem card_inter_agreementSet_lt_interleave {k m : ℕ} (f : ↥D.pts → Fin m → F)
+    {c c' : ↥D.pts → Fin m → F}
+    (hc : c ∈ Proxigap.interleave (Proxigap.RSCode F D.pts k) m)
+    (hc' : c' ∈ Proxigap.interleave (Proxigap.RSCode F D.pts k) m) (hne : c ≠ c') :
+    (D.agreementSet f c ∩ D.agreementSet f c').card < k := by
+  classical
+  obtain ⟨i₀, hi₀⟩ := Function.ne_iff.mp hne
+  obtain ⟨j, hj⟩ := Function.ne_iff.mp hi₀
+  have hrow : (fun i => c i j) ≠ (fun i => c' i j) := fun h => hj (congrFun h i₀)
+  have hsub : D.agreementSet f c ∩ D.agreementSet f c'
+      ⊆ D.agreementSet (fun i => f i j) (fun i => c i j)
+        ∩ D.agreementSet (fun i => f i j) (fun i => c' i j) := by
+    intro i hi
+    obtain ⟨h1, h2⟩ := Finset.mem_inter.mp hi
+    refine Finset.mem_inter.mpr ⟨?_, ?_⟩
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        congrFun (Finset.mem_filter.mp h1).2 j⟩
+    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        congrFun (Finset.mem_filter.mp h2).2 j⟩
+  exact lt_of_le_of_lt (Finset.card_le_card hsub)
+    (D.card_inter_agreementSet_lt _ (hc j) (hc' j) hrow)
+
+/-- **The packing bound for the interleaved code**, with no `m`-th power: the
+same count, because distinct interleaved codewords still agree on `< k` points. -/
+theorem listSize_mul_choose_le_interleave {k m mm : ℕ} (hmm : mm ≤ D.n)
+    (f : ↥D.pts → Fin m → F) :
+    Proxigap.listSize (Proxigap.interleave (Proxigap.RSCode F D.pts k) m)
+        (((D.n - mm : ℕ) : ℚ) / (D.n : ℚ)) f * mm.choose k
+      ≤ D.n.choose k :=
+  D.listSize_mul_choose_le_of_agreement _ hmm f
+    fun _ hc _ hc' hne => D.card_inter_agreementSet_lt_interleave f hc hc' hne
 
 /-- **The bracket.**  Combining `Dictionary.card_fibre_le_listSize` with the
 packing bound: the corpus's `Λ_max` sits below the challenge quantity, and the

@@ -1122,3 +1122,60 @@ capacity-radius refutation applies to every domain with `n ≳ 135`, because
 
 Worth stating plainly: **a chunk of this session's hardest Lean was work created
 by a mis-transcription, not by the problem.**
+
+---
+
+## 25. The mismatch that looked like the obstruction is the criterion
+
+Closing the two items `G-TRANSCRIPTION` left open produced the cleanest
+statement in the directory and killed two of my own conclusions.
+
+### Packing works for interleaved codes with no loss
+
+Two distinct codewords of `C^{≡m}` differ in some slot, and agreement of the
+tuples implies agreement in every slot — so the interleaved agreement sets sit
+inside the base ones and still meet in `< k` points. The packing proof therefore
+goes through verbatim: `listSize_mul_choose_le_interleave`, **no `m`-th power**,
+unlike the generic `Interleaving.interleave_listBound` route which costs `L^m`.
+Refactoring `listSize_mul_choose_le` through an abstract agreement hypothesis
+(`listSize_mul_choose_le_of_agreement`) made both instances one proof.
+
+### And then the capacity radius is decided outright
+
+```text
+    capacity_admissible_iff :   δ = (n−k)/n admissible   ⟺   C(n,k) ≤ ε*·|F|
+```
+
+An **iff**, because the two sides meet: `choose_le_listSize_interleave_capacity`
+says the list there is at least `C(n,k)`, packing says at most, so it *is*
+`C(n,k)`. `isDeltaStarGrid_capacity_iff` lifts it to the answer: `n − k ≤ j*`
+iff the same inequality. And `listBoundHoldsFor_at_capacity_of_le` is the first
+admissibility result in this directory that is not below Johnson.
+
+### Two of my conclusions do not survive
+
+I argued, twice and at length, that
+
+1. *every proved upper bound is field-free while the target is field-scaled, and
+   that mismatch is why the bounds are stuck*, and
+2. *sharpening the ceiling past the endpoint is equivalent to solving the prize.*
+
+**Per code, (1) is false and (2) is vacuous.** The field-free-versus-field-scaled
+comparison is not an obstruction — it is exactly the quantity that decides the
+capacity radius. And there is no sharpening to do at the endpoint, because one
+explicit inequality settles it.
+
+Both were sound *about `ListBoundHolds`*. Both were artifacts of divergence (3):
+the rendering's `∀ L` lets `n` grow with `|F|`, so no single comparison between a
+field-free bound and a field-scaled budget ever settles anything — you can always
+push `n` up. Fix the quantifier and the same two quantities become a decision
+procedure.
+
+### What this says about the session
+
+Three conclusions I stated with confidence have now been overturned or narrowed,
+and every one of them by the same root cause: reasoning about the prize through
+a transcription instead of the source. The theorems were never wrong — the
+witnesses, the bracket, the tower identification are all per-code statements that
+were merely packaged universally, and they survive intact. What was wrong was
+every claim of the form *"and therefore the problem is like this"*.

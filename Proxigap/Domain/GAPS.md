@@ -112,7 +112,7 @@ certified-instance layer.
 
 ---
 
-## `G-TRANSCRIPTION` **[M, was S]** — ~~`Challenges.lean` renders a per-code question as a uniform asymptotic one~~ **FAITHFUL VERSION STATED AND RE-DERIVED**
+## `G-TRANSCRIPTION` **[CLOSED]** — ~~`Challenges.lean` renders a per-code question as a uniform asymptotic one~~ **FAITHFUL VERSION STATED, RE-DERIVED, AND THE DIVERGENCES ASSESSED**
 
 **Found 2026-07-27, by reading `2026-680.pdf` page 5 instead of the rendering.**
 
@@ -213,13 +213,47 @@ manufacture unboundedly large fields, which the rendering demands and the paper
 does not. At rate `1/2` in the paper's regime (`|F| < 2^256`) the second applies
 to every domain with `n ≳ 135`, since `C(n,n/2) ≥ 2^n/(n+1)` beats `ε*·|F|`.
 
-**Still open.** The positive side is only available through the rendering
-(`listBoundHoldsFor_of_listBoundHolds` applied to
-`ParameterCard.listChallenge_holds_interleaved`), so the per-code Johnson bound
-carries the rendering's field threshold rather than a sharp per-code one. And
-divergence (3) — the rendering's `∀ L` decoupling `n` from `|F|` — still has not
-been re-examined; `G-NEGATIVE`'s sharpest conclusions remain proved about
-`ListBoundHolds` and unchecked against `δ*_C`.
+### Both open items closed 2026-07-27
+
+**The positive side, sharp and per code.** `listBoundHoldsFor_below_johnson`
+uses `ParameterCard.listSize_interleave_below_johnson_le` — a *field-independent*
+constant `(1−δ)/((1−δ)²−ρ)` — so `δ` is admissible for this code exactly when
+`|F| ≥ (1−δ)/(ε·((1−δ)²−ρ))`. The paper's "assuming `|F|` is sufficiently large"
+is now a number attached to one code, not an `∃ Q₀`.
+
+**And there is admissibility *above* Johnson.**
+`WorstCase.listSize_mul_choose_le_interleave` extends the packing bound to the
+interleaved code with **no `m`-th power** — distinct interleaved codewords still
+agree on `< k` points, because they differ in some slot and tuple-agreement
+implies slot-agreement. At the capacity radius that bound is `C(n,k)`, so:
+
+```text
+   capacity_admissible_iff :   δ = (n−k)/n admissible   ⟺   C(n,k) ≤ ε*·|F|
+```
+
+an **iff**: the lower bound is `choose_le_listSize_interleave_capacity`, the
+upper is the packing bound, and they meet. `isDeltaStarGrid_capacity_iff` turns
+it into a statement about the answer itself — `n − k ≤ j*` iff the same
+inequality. This is the first admissibility result in the directory that is not
+below the Johnson radius.
+
+**Divergence (3), re-examined — and the conclusions do *not* survive.**
+
+* *"Every proved upper bound is field-free while the target is field-scaled, and
+  that mismatch is why the bounds are stuck."* **False per code.** The mismatch
+  is not an obstruction, it is the *criterion*: `C(n,k)` (field-free) against
+  `ε*·|F|` (field-scaled) decides the capacity radius outright, by
+  `capacity_admissible_iff`. It only looked like an obstruction because `∀ L`
+  lets `n` grow with `|F|`, so no single comparison ever settles.
+* *"Sharpening the ceiling past the endpoint is equivalent to solving the
+  prize."* **Vacuous per code.** There is no sharpening to do: the endpoint is
+  decided by one explicit inequality. The claim was a statement about the
+  rendering, and it is now labelled as such wherever it appears.
+
+Both were sound about `ListBoundHolds` and both were artifacts of divergence (3).
+`G-NEGATIVE`'s remaining content — the witnesses, the bracket, the tower
+identification — is unaffected, because those are per-code statements that were
+merely packaged universally.
 
 ---
 
