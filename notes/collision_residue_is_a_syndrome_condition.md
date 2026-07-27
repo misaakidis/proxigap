@@ -58,6 +58,25 @@ the tower* — the same phenomenon as Conj:SA at `k = 4` instead of `k = 6`.
 > coordinate landing back in `μ_n`, exactly as the quadrature family is the *second* coordinate
 > landing back in `μ_{n/2}`.
 
+**Over ALL collisions, both syndrome conditions are strongly and stably enriched:**
+
+| `n` | collisions | `e₁ ∈ μ_n` | `p₂ ∈ μ_{n/2}` | either |
+|---|---|---|---|---|
+| 64 | 2496 | 384 (15.4 %) **×19.7** | 768 (30.8 %) ×78.8 | 1152 (46.2 %) |
+| 128 | 8320 | 640 (7.7 %) **×19.7** | 1792 (21.5 %) ×110.3 | 2432 (29.2 %) |
+
+**`e₁ ∈ μ_n` is enriched `19.7×` at both scales — identical to three digits.** That stability, across a
+doubling of `n`, is stronger evidence than any single-scale excess in this note. And the condition is
+*largely disjoint from the relation families*: two thirds of the `e₁ ∈ μ_n` collisions (`256` of `384`
+at `n = 64`; `640` of `640` at `n = 128`) lie in the residue.
+
+**Adding it to the relation families lifts coverage substantially:**
+
+```text
+      n = 64 :   69.2 %  →  79.5 %      (residue 768 → 512)
+      n = 128:   64.6 %  →  72.3 %      (residue 2944 → 2304)
+```
+
 **This is why the relation classification missed it.** Every relation classified — product, ratio,
 signed ratio, negation, quadrature — is a multiplicative condition on the four pair-variables
 `(x,y,z,w)`. `e₁ ∈ μ_n` is a condition on `α + σ_P`, i.e. on the **syndrome**, and no monomial in
