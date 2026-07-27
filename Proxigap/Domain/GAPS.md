@@ -671,10 +671,56 @@ At `ρ = 1/2`: `δ*_C < 0.498`, **strictly inside the Johnson–capacity window
 analytic input anywhere in the chain: the family is explicit, the count is a
 binomial coefficient, and there is no `native_decide`.
 
-**What this does not do.** It moves the ceiling by `Θ(1/512)`, a constant fixed
-by `ε*` and `|F|`, not by `n`. The window `(1−√ρ, 1−ρ)` has width `≈ 0.207` at
-`ρ = 1/2`, so `1/512` closes about 1% of it. The remaining `G-WORSTCASE` content
-— a `poly(n)` upper bound on `max_f |Λ|` above Johnson — is untouched.
+### The stronger family: cosets of `μ_c` (`Tower.lean` §10), and the optimum
+
+The antipodal family is the `c = 2` case of a general construction. Pairing `α`
+with `−α` makes `σ_S` a polynomial in `Y²`; grouping the domain into **cosets of
+`μ_c`** makes it a polynomial in `Y^c`. A full block `g^j·μ_c` has locator
+`X^c − (g^j)^c` (`Smooth.locator_block`, via mathlib's `X_pow_sub_C_eq_prod`), so
+`t` blocks contribute `σ_Γ(X^c)`, and a fixed **tail** of `c−1` points — here
+`μ_c ∖ {1}` — lifts `r` to `tc + c − 1` without changing `e`:
+
+```text
+        r = tc + (c−1) ,    e = tc − 1 ,    q = r − e − 1 = c − 1 .
+```
+
+```text
+  Smooth.locator_block          σ(g^j·μ_c) = X^c − (g^j)^c
+  Smooth.locator_cosetSet       σ_S = σ_tail · σ_Γ(X^c)
+  Smooth.natDegree_coset_head_sub   deg(σ_tail·X^{tc} − σ_S) ≤ tc − 1
+  Smooth.card_cosetFamily       |𝓕| = C(n/c − 1, t)
+  isDeltaStarGrid_lt_coset_of_eq    k = t·c  ⟹  j < n − k − (c−1)
+```
+
+**This is exactly twice as strong, and it is the optimum of the family type.**
+Writing the two knobs together, the gain is `q·m` grid steps and the list is
+`C(u − 1, u/2)` with `u = n/(mc)` the number of free blocks. Beating
+`ε*·|F| = 2^128` needs `u ≥ 256` (`C(127,64) ≈ 2^123` is just short), so
+`mc = n/256` and
+
+```text
+        gain = (c−1)·m = mc − m = n/256 − m ,     maximised at  m = 1 .
+```
+
+So the antipodal family (`q = 1`, all the leverage in `m`) gives `n/512`, the
+coset family at `m = 1` (`q = c−1`, all the leverage in `q`) gives `n/256 − 1`,
+and nothing in between does better. Measured
+(`experiments/kkh_ceiling_gain.py`): best `c = n/256`, `u = 256`, list `≈ 2^251`,
+
+```text
+        δ*_C  <  (1 − ρ) − 1/256 + 1/n ,     independently of n and of ρ.
+```
+
+At `ρ = 1/2`: `δ*_C < 0.4961`.
+
+**What this does not do.** It moves the ceiling by `Θ(1/256)`, a constant fixed
+by `ε*` and `|F|`, not by `n` — the `Θ(1/log(list))` shape of [ABF26] Table 1,
+with the log pinned at the budget `128`. The window `(1−√ρ, 1−ρ)` has width
+`≈ 0.207` at `ρ = 1/2`, so `1/256` closes about **2%** of it. Going further needs
+a family with `q` large *relative to* `log₂|𝓕|`, and for every construction here
+`q ≈ log₂|𝓕| · (c−1)/(c·u) ≈ 1/u`: the two are locked together. The remaining
+`G-WORSTCASE` content — a `poly(n)` upper bound on `max_f |Λ|` above Johnson —
+is untouched.
 
 ---
 

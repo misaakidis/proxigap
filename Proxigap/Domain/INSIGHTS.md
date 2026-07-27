@@ -1586,3 +1586,67 @@ problem. What it does settle is that the ceiling side of `G-WORSTCASE` is
 reachable without any analytic input at all: explicit family, binomial count, no
 `native_decide` anywhere in the chain. Everything still missing is on the *upper*
 bound side.
+
+---
+
+## 32. The stronger family, and where the family type runs out
+
+`Tower.lean` §10 replaces the antipodal pairs of §9 by **cosets of `μ_c`**. The
+gain doubles, from `1/512` to `1/256`, and — more usefully — the two-parameter
+picture makes it clear that this is the end of the road for this construction.
+
+### The generalization is exactly the same idea, one letter changed
+
+Pairing `α` with `−α` makes `σ_S` a polynomial in `Y²`. Grouping into cosets of
+`μ_c` makes it a polynomial in `Y^c`. A full block `g^j·μ_c` is the root set of
+`X^c − (g^j)^c` — mathlib's `X_pow_sub_C_eq_prod` gives this directly once the
+block generator is recognised as a primitive `c`-th root — so `t` blocks
+contribute `σ_Γ(X^c)`, and a fixed tail of `c−1` points lifts `r` without
+changing `e`:
+
+```text
+        r = tc + (c−1),   e = tc − 1,   q = r − e − 1 = c − 1 .
+```
+
+Everything else — the head, the degree bound, the family count — is §9 with `2`
+replaced by `c`. The tail is what produces the gain: without it `c ∣ r` and the
+constraint `e < k` snaps `r` back down to `k`.
+
+### The two knobs are the same knob
+
+Writing the power map `m` and the coset size `c` together, the gain is `q·m`
+grid steps and the list is `C(u−1, u/2)` with `u = n/(mc)` the number of free
+blocks. The budget forces `u ≥ 256`, hence `mc = n/256`, hence
+
+```text
+        gain = (c−1)·m = mc − m = n/256 − m ,      maximised at  m = 1 .
+```
+
+So `m` is *pure loss*: every factor spent on the power map is a factor not spent
+on `q`. §9 put all the leverage in `m` (`q = 1`) and got `n/512`; §10 puts all of
+it in `q` (`m = 1`) and gets `n/256 − 1`; nothing in between beats either
+endpoint. That is a small, clean optimization result about the construction, and
+it is the kind of thing that is invisible until both parameters are formalized
+in the same statement.
+
+### Where it stops, and why that is structural
+
+`gap = q/n` while `log₂|𝓕| ≈ u = n/(mc)`, and the budget pins `log₂|𝓕| ≥ 128`.
+For every family here `q` and `log₂|𝓕|` are locked: raising `q` means larger
+blocks, which means fewer of them, which means a smaller family. The product is
+fixed at `n/256`. So
+
+```text
+        gap  ≈  1/log₂(list)  ≈  1/256 ,
+```
+
+the `Θ(1/log)` shape of [ABF26] Table 1 with the log pinned at the budget rather
+than at `n`. Beating it needs a family whose `q` is large *relative to* its size
+— i.e. many `r`-subsets sharing many symmetric functions without being a coset
+union. That is a genuine combinatorial question and I have no candidate.
+
+Honest accounting, again: the window has width `≈ 0.207` at `ρ = 1/2`, so
+`1/256` closes about **2%** of it. Doubling 1% to 2% is worth having and is not
+progress on the open problem. What the exercise does establish is that the
+ceiling side is fully mined at this level of technique: the construction is
+formalized in general, its optimum is computed, and the barrier past it is named.

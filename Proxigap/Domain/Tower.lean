@@ -119,6 +119,7 @@ exactly `m` grid steps below `PerCode.isDeltaStarGrid_lt_capacity`.
 Standard axioms; zero `sorry`; **no `native_decide`**, unlike `Cartography`.
 -/
 import Proxigap.Domain.PerCode
+import Mathlib.FieldTheory.KummerExtension
 
 namespace Proxigap.Domain
 
@@ -1152,5 +1153,321 @@ theorem isDeltaStarGrid_lt_antipodal_of_eq (D : Smooth F) {m t k mm j : ℕ}
   omega
 
 end Antipodal
+
+/-! ## 10. A stronger family: cosets of `μ_c`
+
+The antipodal family of §9 is the `c = 2` case of a general construction, and
+the general one is a factor two better.
+
+Pairing `α` with `−α` makes `σ_S` a polynomial in `Y²`, which buys one degree.
+Grouping the domain into **cosets of `μ_c`** makes `σ_S` a polynomial in `Y^c`,
+which buys `c − 1`: a full block `g^j·μ_c` has locator `X^c − (g^j)^c`
+(`Smooth.locator_block`), so `t` blocks contribute `σ_Γ(X^c)` and the head is
+common down to degree `tc − c`.
+
+Adding a fixed **tail** of `c − 1` points — here `μ_c ∖ {1}`, the block through
+`1` with `1` removed — lifts `r` to `tc + c − 1` without changing `e`, and it is
+the tail that produces the gain:
+
+```text
+        r = tc + (c−1) ,    e = tc − 1 ,    q = r − e − 1 = c − 1 .
+```
+
+With `e < k` forcing `tc ≤ k`, the answer drops `c − 1` grid steps below
+`(n−k)/n` — against `1` for the antipodal family at `m = 1`.
+
+**Where it saturates.**  The list is `C(n/c − 1, t)` with `t = k/c`, so at
+`ρ = 1/2` it is `C(u − 1, u/2)` with `u = n/c`; beating `ε*·|F| = 2^128` needs
+`u ≥ 256` (`C(127,64) ≈ 2^123` is just short).  So `c ≤ n/256` and
+
+```text
+        gap  =  (c − 1)/n  ≤  1/256 − 1/n .
+```
+
+That is **twice** §9's `1/512`, and it is the ceiling of this family type: the
+gap is `(c−1)/n` while the list is `2^{n/c}`, so `gap ≈ 1/log₂(list)` — the
+`Θ(1/log)` shape of [ABF26] Table 1, with the constant pinned by `ε*` and `|F|`
+rather than by `n`. -/
+
+section Coset
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+namespace Smooth
+
+variable (D : Smooth F)
+
+omit [Fintype F] [DecidableEq F] in
+theorem isPrimitiveRoot_blockGen {c : ℕ} (hc : c ∣ D.n) :
+    IsPrimitiveRoot (D.g ^ D.blockCount c) c :=
+  D.isRoot'.pow D.n_pos (D.blockCount_mul hc).symm
+
+omit [Fintype F] in
+/-- **A block's locator is a binomial.**  `g^j·μ_c` is exactly the root set of
+`X^c − (g^j)^c`. -/
+theorem locator_block {c j : ℕ} (hc : c ∣ D.n) (hc0 : 0 < c)
+    (hj : j < D.blockCount c) :
+    Proxigap.locator (D.block c j)
+      = Polynomial.X ^ c - Polynomial.C ((D.g ^ j) ^ c) := by
+  classical
+  rw [X_pow_sub_C_eq_prod (D.isPrimitiveRoot_blockGen hc) hc0 rfl]
+  unfold Proxigap.locator block
+  rw [Finset.prod_image (fun a ha b hb hab => by
+    have := D.isRoot'.pow_inj (D.block_exp_lt hc hj (Finset.mem_range.mp ha))
+      (D.block_exp_lt hc hj (Finset.mem_range.mp hb)) hab
+    have hB : 0 < D.blockCount c := D.blockCount_pos hc hc0
+    exact Nat.eq_of_mul_eq_mul_left hB (by omega))]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  congr 2
+  rw [← pow_mul, ← pow_add]
+  congr 1
+  ring
+
+/-- The tail: the block through `1`, with `1` removed — `c − 1` points. -/
+def cosetTail (c : ℕ) : Finset F := (D.block c 0).erase 1
+
+/-- A member of the coset family: the tail together with `t` full blocks. -/
+def cosetSet (c : ℕ) (T : Finset ℕ) : Finset F :=
+  D.cosetTail c ∪ T.biUnion (D.block c)
+
+/-- The coset family: `C(n/c − 1, t)` sets, all of size `tc + c − 1`, all with
+locator head `σ_tail · X^{tc}`. -/
+def cosetFamily (c t : ℕ) : Finset (Finset F) :=
+  (((range (D.blockCount c)).erase 0).powersetCard t).image (D.cosetSet c)
+
+omit [Fintype F] in
+theorem one_mem_block_zero {c : ℕ} (hc0 : 0 < c) : (1 : F) ∈ D.block c 0 :=
+  Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr hc0, by simp⟩
+
+omit [Fintype F] in
+theorem card_cosetTail {c : ℕ} (hc : c ∣ D.n) (hc0 : 0 < c)
+    (hB : 0 < D.blockCount c) : (D.cosetTail c).card = c - 1 := by
+  rw [cosetTail, Finset.card_erase_of_mem (D.one_mem_block_zero hc0), D.card_block hc hB]
+
+omit [Fintype F] in
+theorem cosetSet_subset_pts {c : ℕ} {T : Finset ℕ} :
+    D.cosetSet c T ⊆ D.pts := by
+  intro x hx
+  rcases Finset.mem_union.mp hx with h | h
+  · exact D.block_subset_pts c 0 (Finset.mem_of_mem_erase h)
+  · obtain ⟨j, -, hj⟩ := Finset.mem_biUnion.mp h
+    exact D.block_subset_pts c j hj
+
+omit [Fintype F] in
+/-- The tail and the chosen blocks are pairwise disjoint. -/
+theorem cosetSet_disjoint {c : ℕ} {T : Finset ℕ} (hc : c ∣ D.n) (hc0 : 0 < c)
+    (hT : T ⊆ (range (D.blockCount c)).erase 0) :
+    Disjoint (D.cosetTail c) (T.biUnion (D.block c)) ∧
+      ∀ a ∈ T, ∀ b ∈ T, a ≠ b → Disjoint (D.block c a) (D.block c b) := by
+  have hmem : ∀ j ∈ T, j < D.blockCount c ∧ j ≠ 0 := fun j hj =>
+    ⟨Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hj)), Finset.ne_of_mem_erase (hT hj)⟩
+  have hB : 0 < D.blockCount c := by
+    rcases T.eq_empty_or_nonempty with rfl | ⟨j, hj⟩
+    · exact D.blockCount_pos hc hc0
+    · exact lt_of_le_of_lt (Nat.zero_le _) (hmem j hj).1
+  refine ⟨?_, fun a ha b hb hne =>
+    D.block_disjoint hc (hmem a ha).1 (hmem b hb).1 hne⟩
+  rw [Finset.disjoint_right]
+  intro x hx hx'
+  obtain ⟨j, hj, hjx⟩ := Finset.mem_biUnion.mp hx
+  exact (Finset.disjoint_left.mp
+    (D.block_disjoint hc (hmem j hj).1 hB (hmem j hj).2) hjx)
+    (Finset.mem_of_mem_erase hx')
+
+omit [Fintype F] in
+theorem card_cosetSet {c : ℕ} {t : ℕ} {T : Finset ℕ} (hc : c ∣ D.n) (hc0 : 0 < c)
+    (hB : 0 < D.blockCount c)
+    (hT : T ⊆ (range (D.blockCount c)).erase 0) (hTcard : T.card = t) :
+    (D.cosetSet c T).card = t * c + (c - 1) := by
+  obtain ⟨hd1, hd2⟩ := D.cosetSet_disjoint hc hc0 hT
+  have hmem : ∀ j ∈ T, j < D.blockCount c := fun j hj =>
+    Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hj))
+  rw [cosetSet, Finset.card_union_of_disjoint hd1, Finset.card_biUnion hd2,
+    Finset.sum_congr rfl (fun j hj => D.card_block hc (hmem j hj)),
+    Finset.sum_const, hTcard, smul_eq_mul, D.card_cosetTail hc hc0 hB]
+  omega
+
+omit [Fintype F] in
+/-- **The coset locator factors**: tail times a polynomial in `X^c`. -/
+theorem locator_cosetSet {c : ℕ} {T : Finset ℕ} (hc : c ∣ D.n) (hc0 : 0 < c)
+    (hT : T ⊆ (range (D.blockCount c)).erase 0) :
+    Proxigap.locator (D.cosetSet c T)
+      = Proxigap.locator (D.cosetTail c)
+        * (Proxigap.locator (T.image fun j => (D.g ^ j) ^ c)).comp
+            (Polynomial.X ^ c) := by
+  classical
+  obtain ⟨hd1, hd2⟩ := D.cosetSet_disjoint hc hc0 hT
+  have hmem : ∀ j ∈ T, j < D.blockCount c := fun j hj =>
+    Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hj))
+  have hinj : ∀ a ∈ T, ∀ b ∈ T, (D.g ^ a) ^ c = (D.g ^ b) ^ c → a = b := by
+    intro a ha b hb h
+    have hBm := D.blockCount_mul hc
+    have h' : D.g ^ (a * c) = D.g ^ (b * c) := by rw [pow_mul, pow_mul]; exact h
+    have hlt : ∀ x, x < D.blockCount c → x * c < D.n := fun x hx => by
+      calc x * c < D.blockCount c * c := (Nat.mul_lt_mul_right hc0).mpr hx
+        _ = D.n := hBm
+    exact Nat.eq_of_mul_eq_mul_right hc0
+      (D.isRoot'.pow_inj (hlt a (hmem a ha)) (hlt b (hmem b hb)) h')
+  unfold Proxigap.locator
+  rw [cosetSet, Finset.prod_union hd1, Finset.prod_biUnion hd2]
+  congr 1
+  rw [Polynomial.prod_comp, Finset.prod_image hinj]
+  refine Finset.prod_congr rfl fun j hj => ?_
+  rw [← Proxigap.locator, D.locator_block hc hc0 (hmem j hj)]
+  simp [Polynomial.sub_comp, Polynomial.X_comp, Polynomial.C_comp]
+
+omit [Fintype F] [DecidableEq F] in
+theorem natDegree_tail_mul_comp {c t : ℕ} (A : Finset F) (W : Polynomial F)
+    (hA : A.card = c - 1) (hc0 : 0 < c) (ht : 0 < t) (hW : W.natDegree ≤ t - 1) :
+    (Proxigap.locator A * W.comp (Polynomial.X ^ c)).natDegree ≤ t * c - 1 := by
+  refine le_trans Polynomial.natDegree_mul_le ?_
+  have h1 : (Proxigap.locator A).natDegree = c - 1 := by
+    rw [Proxigap.Domain.natDegree_locator, hA]
+  have h2 : (W.comp (Polynomial.X ^ c : Polynomial F)).natDegree ≤ (t - 1) * c := by
+    refine le_trans Polynomial.natDegree_comp_le ?_
+    rw [Polynomial.natDegree_X_pow]
+    exact Nat.mul_le_mul_right _ hW
+  obtain ⟨u, rfl⟩ : ∃ u, t = u + 1 := ⟨t - 1, by omega⟩
+  have e1 : u + 1 - 1 = u := by omega
+  rw [e1] at h2
+  have e2 : (u + 1) * c = u * c + c := by ring
+  omega
+
+omit [Fintype F] in
+/-- **The coset head.**  `σ_S` agrees with `σ_tail · X^{tc}` down to degree
+`tc − 1 = r − c`: the family is `(G, r, c−1)`-useful, so `q = c − 1`. -/
+theorem natDegree_coset_head_sub {c t : ℕ} {T : Finset ℕ} (hc : c ∣ D.n)
+    (hc0 : 0 < c) (ht : 0 < t) (hT : T ⊆ (range (D.blockCount c)).erase 0)
+    (hTcard : T.card = t) (hB : 0 < D.blockCount c) :
+    ((Proxigap.locator (D.cosetTail c) * Polynomial.X ^ (t * c) : Polynomial F)
+      - Proxigap.locator (D.cosetSet c T)).natDegree ≤ t * c - 1 := by
+  classical
+  have hmem : ∀ j ∈ T, j < D.blockCount c := fun j hj =>
+    Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hj))
+  have hinj : ∀ a ∈ T, ∀ b ∈ T, (D.g ^ a) ^ c = (D.g ^ b) ^ c → a = b := by
+    intro a ha b hb h
+    have hBm := D.blockCount_mul hc
+    have h' : D.g ^ (a * c) = D.g ^ (b * c) := by rw [pow_mul, pow_mul]; exact h
+    have hlt : ∀ x, x < D.blockCount c → x * c < D.n := fun x hx => by
+      calc x * c < D.blockCount c * c := (Nat.mul_lt_mul_right hc0).mpr hx
+        _ = D.n := hBm
+    exact Nat.eq_of_mul_eq_mul_right hc0
+      (D.isRoot'.pow_inj (hlt a (hmem a ha)) (hlt b (hmem b hb)) h')
+  have hΓcard : (T.image fun j => (D.g ^ j) ^ c).card = t := by
+    rw [Finset.card_image_of_injOn (fun a ha b hb h => hinj a ha b hb h), hTcard]
+  have hXcomp : ((Polynomial.X : Polynomial F) ^ t).comp (Polynomial.X ^ c)
+      = Polynomial.X ^ (t * c) := by
+    rw [Polynomial.pow_comp, Polynomial.X_comp, ← pow_mul, Nat.mul_comm c t]
+  rw [D.locator_cosetSet hc hc0 hT, ← mul_sub, ← hXcomp, ← Polynomial.sub_comp]
+  exact natDegree_tail_mul_comp (c := c) (t := t) (D.cosetTail c)
+    (Polynomial.X ^ t - Proxigap.locator (Finset.image (fun j => (D.g ^ j) ^ c) T))
+    (D.card_cosetTail hc hc0 hB) hc0 ht (natDegree_X_pow_sub_locator_le ht hΓcard)
+
+omit [Fintype F] in
+theorem card_cosetFamily {c t : ℕ} (hc : c ∣ D.n) (hc0 : 0 < c)
+    (hB : 0 < D.blockCount c) :
+    (D.cosetFamily c t).card = (D.blockCount c - 1).choose t := by
+  classical
+  have hinj : ∀ T ∈ (((range (D.blockCount c)).erase 0).powersetCard t),
+      ∀ T' ∈ (((range (D.blockCount c)).erase 0).powersetCard t),
+      D.cosetSet c T = D.cosetSet c T' → T = T' := by
+    intro T hT T' hT' heq
+    obtain ⟨hTsub, -⟩ := Finset.mem_powersetCard.mp hT
+    obtain ⟨hT'sub, -⟩ := Finset.mem_powersetCard.mp hT'
+    have key : ∀ A₁ ⊆ (range (D.blockCount c)).erase 0,
+        ∀ A₂ ⊆ (range (D.blockCount c)).erase 0,
+        D.cosetSet c A₁ = D.cosetSet c A₂ → A₁ ⊆ A₂ := by
+      intro A₁ h₁ A₂ h₂ hAB j hj
+      have hjr := Finset.mem_range.mp (Finset.mem_of_mem_erase (h₁ hj))
+      have hj0 := Finset.ne_of_mem_erase (h₁ hj)
+      have hgj : D.g ^ j ∈ D.block c j :=
+        Finset.mem_image.mpr ⟨0, Finset.mem_range.mpr hc0, by simp⟩
+      have hmm2 : D.g ^ j ∈ D.cosetSet c A₂ := by
+        rw [← hAB, cosetSet]
+        exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨j, hj, hgj⟩)
+      rcases Finset.mem_union.mp hmm2 with h | h
+      · exact absurd (Finset.mem_of_mem_erase h)
+          (Finset.disjoint_left.mp (D.block_disjoint hc hjr hB hj0) hgj)
+      · obtain ⟨j', hj', hj'x⟩ := Finset.mem_biUnion.mp h
+        have hj'r := Finset.mem_range.mp (Finset.mem_of_mem_erase (h₂ hj'))
+        by_cases hEq : j = j'
+        · exact hEq ▸ hj'
+        · exact absurd hj'x (Finset.disjoint_left.mp
+            (D.block_disjoint hc hjr hj'r hEq) hgj)
+    exact Finset.Subset.antisymm (key T hTsub T' hT'sub heq) (key T' hT'sub T hTsub heq.symm)
+  rw [cosetFamily, Finset.card_image_of_injOn hinj, Finset.card_powersetCard,
+    Finset.card_erase_of_mem (Finset.mem_range.mpr hB), Finset.card_range]
+
+end Smooth
+
+/-- **The stronger ceiling.**  With `t·c ≤ k`, the coset family pushes the answer
+`c − 1` grid steps below `(n−k)/n`:
+
+```text
+        j  <  n − t·c − (c − 1) .
+```
+
+Compare §9's antipodal family, which is the `c = 2` case and moves it by `1`
+(at `m = 1`).  Everything else is the same shape; the only change is that
+`σ_S` is now a polynomial in `X^c` rather than in `X²`. -/
+theorem isDeltaStarGrid_lt_coset (D : Smooth F) {c t k mm j : ℕ}
+    (hc : c ∣ D.n) (hc0 : 0 < c) (ht : 0 < t) (hmm : 0 < mm)
+    (hB : 0 < D.blockCount c) (hk : t * c ≤ k)
+    (hbig : Proxigap.εstar * (Fintype.card F : ℚ)
+      < ((D.blockCount c - 1).choose t : ℚ))
+    (h : IsDeltaStarGrid F D.pts k mm j) :
+    j < D.n - (t * c + (c - 1)) := by
+  classical
+  have htc : 0 < t * c := Nat.mul_pos ht hc0
+  have hcp : D.pts.card = D.n := D.card_pts
+  have hfib : ∀ α ∈ D.pts, (D.pts.filter fun x => x ^ 1 = α).card = 1 := by
+    intro α hα
+    have : (D.pts.filter fun x => x ^ 1 = α) = {α} := by
+      ext x; simp only [Finset.mem_filter, Finset.mem_singleton, pow_one]
+      exact ⟨fun h => h.2, fun h => ⟨h ▸ hα, h⟩⟩
+    rw [this, Finset.card_singleton]
+  have hfam : ∀ S ∈ D.cosetFamily c t, S ⊆ D.pts ∧ S.card = t * c + (c - 1) ∧
+      ((Proxigap.locator (D.cosetTail c) * Polynomial.X ^ (t * c) : Polynomial F)
+        - Proxigap.locator S).natDegree ≤ t * c - 1 := by
+    intro S hS
+    obtain ⟨T, hT, rfl⟩ := Finset.mem_image.mp hS
+    obtain ⟨hTsub, hTcard⟩ := Finset.mem_powersetCard.mp hT
+    exact ⟨D.cosetSet_subset_pts, D.card_cosetSet hc hc0 hB hTsub hTcard,
+      D.natDegree_coset_head_sub hc hc0 ht hTsub hTcard hB⟩
+  have hlt := isDeltaStarGrid_lt_head (L := D.pts) (G := D.pts) (m := 1)
+    (r := t * c + (c - 1)) (e := t * c - 1) (k := k) (mm := mm) (j := j)
+    (P := (Proxigap.locator (D.cosetTail c) * Polynomial.X ^ (t * c) : Polynomial F))
+    (𝓕 := D.cosetFamily c t)
+    one_pos hmm hfam hfib (by omega) (by rw [hcp]; exact D.n_pos)
+    (by rw [D.card_cosetFamily hc hc0 hB]; exact hbig) h
+  rw [hcp, one_mul] at hlt
+  exact hlt
+
+/-- **The gain, stated cleanly.**  With `k = t·c`,
+
+```text
+        j  <  n − k − (c − 1) ,
+```
+
+`c − 1` grid steps below `PerCode.isDeltaStarGrid_lt_capacity`, against `1` for
+the antipodal family.  The list is `C(n/c − 1, t)`, so at `ρ = 1/2`
+(`t = k/c = n/(2c)`) it is `C(u−1, u/2)` with `u = n/c`, and beating
+`ε*·|F| = 2^128` needs `u ≥ 256`.  Hence `c ≤ n/256` and
+
+```text
+        δ*_C  <  (1 − ρ) − (c−1)/n  ≤  (1 − ρ) − 1/256 + 1/n .
+```
+-/
+theorem isDeltaStarGrid_lt_coset_of_eq (D : Smooth F) {c t k mm j : ℕ}
+    (hc : c ∣ D.n) (hc0 : 0 < c) (ht : 0 < t) (hmm : 0 < mm)
+    (hB : 0 < D.blockCount c) (hk : k = t * c)
+    (hbig : Proxigap.εstar * (Fintype.card F : ℚ)
+      < ((D.blockCount c - 1).choose t : ℚ))
+    (h : IsDeltaStarGrid F D.pts k mm j) :
+    j < D.n - k - (c - 1) := by
+  have hlt := isDeltaStarGrid_lt_coset D hc hc0 ht hmm hB (le_of_eq hk.symm) hbig h
+  omega
+
+end Coset
 
 end Proxigap.Domain

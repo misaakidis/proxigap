@@ -65,6 +65,38 @@ for v in (20, 30):
             print(f"       => delta*_C < {1/rho_den} - {gap:.6g}  (= 1/{round(1/gap)} below 1-rho)")
         print()
 
+# --- coset family (Tower.lean section 10): q = c-1, m = 1 ---------------------
+print("=" * 72)
+print("COSET FAMILY (Tower.lean section 10): m = 1, blocks = cosets of mu_c.")
+print("  r = t*c + (c-1),  e = t*c - 1,  q = c-1;  gain = c-1 grid steps.")
+print("  list = C(n/c - 1, t) with t = k/c.\n")
+for v in (20, 30):
+    for rho_den in (2, 4):
+        n = 2 ** v
+        k = n // rho_den
+        budget = 128.0
+        best = None
+        a = 1
+        while 2 ** a <= n:
+            c = 2 ** a
+            if k % c == 0:
+                t = k // c
+                u = n // c                      # number of cosets
+                l = lchoose(u - 1, t)
+                if l > budget and (best is None or c - 1 > best[0]):
+                    best = (c - 1, c, t, u, l)
+            a += 1
+        if best:
+            gain, c, t, u, l = best
+            print(f"n = 2^{v}, rho = 1/{rho_den}: best c = {c} (= 2^{int(log2(c))}), "
+                  f"t = {t}, cosets u = {u}, log2 list = {l:.0f}")
+            print(f"    gain = c-1 = {gain}  =>  delta*_C < {1/rho_den} - {gain/n:.6g} "
+                  f"(= 1/{round(n/gain)} below 1-rho)")
+        print()
+print("Antipodal (section 9) gives 1/512; the coset family gives 1/256 -- a")
+print("factor 2, and it saturates there because the list C(u-1, u/2) must beat")
+print("2^128, which needs u >= 256 (C(127,64) is about 2^123, just short).\n")
+
 print("Conclusion: at the prize rates n, k and m are all powers of two, so m | k,")
 print("hence q=0 forces r = k/m and the gain is exactly 0 -- Cor. C.6 is no")
 print("stronger than the Singleton/capacity bound there.  Only q=1 (the ODD")

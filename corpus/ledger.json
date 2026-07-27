@@ -3422,6 +3422,23 @@
         "Proxigap/Domain/Tower.lean: Smooth.g_pow_half, Smooth.pow_add_half, Smooth.antiExp, Smooth.antiSet, Smooth.antiExp_subset, Smooth.card_antiExp, Smooth.locator_antiSet, Smooth.prod_eq_locator_comp, Smooth.natDegree_head_sub_locator, Smooth.antiSet_subset_powImage, Smooth.card_antiSet, Smooth.antiFamily, Smooth.card_antiFamily, isDeltaStarGrid_lt_antipodal, isDeltaStarGrid_lt_antipodal_of_eq. Standard axioms; zero sorry; NO native_decide."
       ],
       "edges": []
+    },
+    "KKH.COSET.FAMILY": {
+      "id": "KKH.COSET.FAMILY",
+      "statement": "The antipodal family of ABF26 Corollary C.7 is the c = 2 case of a general construction, and the general one is exactly twice as strong. Grouping the smooth domain into COSETS OF mu_c makes sigma_S a polynomial in Y^c rather than in Y^2: a full block g^j mu_c is the root set of X^c - (g^j)^c (mathlib's X_pow_sub_C_eq_prod, once the block generator is recognised as a primitive c-th root), so t blocks contribute sigma_Gamma(X^c), and a fixed TAIL of c-1 points (here mu_c minus {1}) lifts r to t*c + c - 1 without changing e. Hence r = tc + (c-1), e = tc - 1, q = r - e - 1 = c - 1, and the family has size C(n/c - 1, t). Clean form: k = t*c implies j < n - k - (c-1). The tail is what produces the gain - without it c divides r and the constraint e < k snaps r back down to k. WHERE IT STOPS, STRUCTURALLY: gap = q/n while log2|family| is about u = n/(mc), and the budget pins log2|family| >= 128. For every family here q and log2|family| are LOCKED - raising q means larger blocks, hence fewer of them, hence a smaller family - and the product is fixed at n/256. So gap ~ 1/log2(list) ~ 1/256, the Theta(1/log) shape of ABF26 Table 1 with the log pinned at the BUDGET rather than at n. Beating it needs a family whose q is large RELATIVE TO its size, i.e. many r-subsets sharing many symmetric functions without being a coset union; no candidate is known",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "per-code list-decoding ceiling, twice the antipodal one",
+      "form_kind": "INEQUALITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-WORSTCASE",
+      "track": "attack",
+      "cluster": "the fence",
+      "payoff": "delta*_C < (1-rho) - 1/256 + 1/n independently of n and of rho, against 1/512 for the antipodal family; at rho = 1/2 that is delta*_C < 0.4961. AND IT IS THE OPTIMUM OF THE FAMILY TYPE: writing the power map m and the coset size c together, the gain is q*m grid steps while the list is C(u-1, u/2) with u = n/(mc) the number of free blocks; the budget forces u >= 256 (C(127,64) is about 2^123, just short), hence mc = n/256 and gain = (c-1)m = mc - m = n/256 - m, MAXIMISED AT m = 1. So m is pure loss - every factor spent on the power map is a factor not spent on q - and nothing between the two endpoints beats either. That optimization is invisible until both parameters sit in the same formal statement. Honest accounting: the window has width about 0.207 at rho = 1/2, so 1/256 closes about 2% of it",
+      "lean": [
+        "Proxigap/Domain/Tower.lean: Smooth.isPrimitiveRoot_blockGen, Smooth.locator_block, Smooth.cosetTail, Smooth.cosetSet, Smooth.cosetFamily, Smooth.card_cosetTail, Smooth.cosetSet_disjoint, Smooth.card_cosetSet, Smooth.locator_cosetSet, Smooth.natDegree_tail_mul_comp, Smooth.natDegree_coset_head_sub, Smooth.card_cosetFamily, isDeltaStarGrid_lt_coset, isDeltaStarGrid_lt_coset_of_eq. Standard axioms; zero sorry; NO native_decide."
+      ],
+      "edges": []
     }
   }
 }

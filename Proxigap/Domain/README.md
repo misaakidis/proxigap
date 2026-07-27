@@ -53,7 +53,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
 | `Capacity` | `¬ ListBoundHolds` at and above `1 − ρ` — the **negative half** of the prize; the bracket; attainment; the tower **is** the condensate | `G-NEGATIVE`, `CAP.FALSE` |
 | `MCA` | the **other** grand challenge: `ε_mca ≤ #{S}/\|F\|` for every linear code; the spike attack refuting `δ ≥ 1 − (k+1)/n`; and **`ε_mca(C,0) = 1/\|F\|` exactly**, so below `2^128` no radius is admissible | `MCA.COUNTING.CAP`, `MCA.SPIKE.CEILING`, `MCA.ZERO.EXACT`, `G-MCA` |
-| `Tower` | [ABF26] Lemma C.5 / Cor. C.6–C.7 in general, no `native_decide`; `q=0` gains **nothing** at the prize rates, and the odd antipodal family gives **`δ*_C < (1−ρ) − 1/512`** — the first ceiling strictly inside the window | `KKH.C6.GENERAL`, `KKH.C6.VACUOUS.AT.PRIZE.RATES`, `KKH.C7.ODD.GAP`, `G-WORSTCASE` |
+| `Tower` | [ABF26] Lemma C.5 / Cor. C.6–C.7 in general, no `native_decide`; `q=0` gains **nothing** at the prize rates, and the odd antipodal family gives `δ*_C < (1−ρ) − 1/512`, and the **coset family** doubles it to **`(1−ρ) − 1/256`** — the first ceilings strictly inside the window | `KKH.C6.GENERAL`, `KKH.C6.VACUOUS.AT.PRIZE.RATES`, `KKH.C7.ODD.GAP`, `G-WORSTCASE` |
 | `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, the condensate realised, and a closed numeric bracket | — |
 
 ## The four results worth naming
