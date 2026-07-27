@@ -1,0 +1,130 @@
+# The collision residue is **not** relation-free — it carries a *syndrome* condition the relation search could not see
+
+*2026-07-27. The five relation-generators cover `69.2 / 64.6 / 51.0 %` at `n = 64/128/256`, leaving a
+residue that **grows**. Characterising it shows the residue is not structureless: it is enriched
+`20–27×` on `e₁ ∈ μ_n`, a condition on the **syndrome** rather than on the four pair-variables — which
+is exactly the class of structure a search over relations in `(x,y,z,w)` is blind to by construction.
+(Unrelated to `notes/THE_RESIDUE.md`, which is the 2026-07-21 canonical statement of `(R)`.)*
+
+---
+
+## 1. Coverage and residue `[MEASURED — full windows]`
+
+| `n` | primes | collisions | product | ratio | signed ratio | negation | quadrature | **union** | **residue** |
+|---|---|---|---|---|---|---|---|---|---|
+| 64 | 49 | 2496 | 1280 | 1088 | 832 | 512 | 768 | **1728 (69.2 %)** | 768 (30.8 %) |
+| 128 | 68 | 8320 | 2944 | 4608 | 2176 | 2176 | 1792 | **5376 (64.6 %)** | 2944 (35.4 %) |
+| 256 | 133 | 53248 | 15360 | 19712 | 9856 | 10752 | 9344 | **27136 (51.0 %)** | 26112 (49.0 %) |
+
+Union decays `≈ n^{−0.22}` — slower than the two-family `n^{−0.34}`, but still losing ground. **The
+residue is half the collision set at `n = 256` and growing.**
+
+---
+
+## 2. `[FINDING]` quadrature `⟺` `p₂ ∈ μ_{n/2}` — an equivalence, not an implication
+
+The algebra gives one direction: a quadrature pair (`x² + y² = 0`) forces `p₂(A) = α² ∈ μ_{n/2}`.
+Over **full windows** the two counts are **equal**:
+
+```text
+      n = 64 :   quadrature 768  =  768  with p₂ ∈ μ_{n/2}
+      n = 128:   quadrature 1792 = 1792  with p₂ ∈ μ_{n/2}
+```
+
+So among collisions the converse holds too. `[The single-prime check at (256, 65537) gave 2688 against
+3200, i.e. the converse failing there — so this is an equivalence over the window, not prime-by-prime.]`
+
+**Why the degenerate solutions dominate.** `p₂ = e₁(A²)` is a sum of three elements of `μ_{n/2}`, so
+`p₂ ∈ μ_{n/2}` is the 4-term equation `s₁+s₂+s₃ = s₄` in `μ_{n/2}`. Its *degenerate* solutions — two
+terms cancelling, `s_i + s_j = 0`, possible since `−1 ∈ μ_{n/2}` — number `≈ 3m²` (`m = n/2`), against
+a random count `≈ m⁴/p ≈ m²/4`. **The degenerate solutions outnumber the random ones by `≈12×`**, which
+is why the quadrature pair captures the whole condition. *That is a paucity statement one level down
+the tower* — the same phenomenon as Conj:SA at `k = 4` instead of `k = 6`.
+
+---
+
+## 3. `[THE POINT]` the residue is enriched on a **syndrome** condition
+
+| | `n = 64` | `n = 128` |
+|---|---|---|
+| residue collisions | 768 | 2944 |
+| residue **rotation orbits** | **12** | **23** |
+| residue with `p₂ ∈ μ_{n/2}` | **0 (0.0 %)** | **0 (0.0 %)** |
+| residue with **`e₁ ∈ μ_n`** | **256 (33.3 %)** | **640 (21.7 %)** |
+| random rate for `e₁ ∈ μ_n` (`n/p ≈ 1/n`) | 1.6 % | 0.8 % |
+| **enrichment** | **≈21×** | **≈27×** |
+
+> ### The residue is **not** relation-free. It concentrates on `e₁ ∈ μ_n` — the *first* syndrome
+> coordinate landing back in `μ_n`, exactly as the quadrature family is the *second* coordinate
+> landing back in `μ_{n/2}`.
+
+**Over ALL collisions, both syndrome conditions are strongly and stably enriched:**
+
+| `n` | collisions | `e₁ ∈ μ_n` | `p₂ ∈ μ_{n/2}` | either |
+|---|---|---|---|---|
+| 64 | 2496 | 384 (15.4 %) **×19.7** | 768 (30.8 %) ×78.8 | 1152 (46.2 %) |
+| 128 | 8320 | 640 (7.7 %) **×19.7** | 1792 (21.5 %) ×110.3 | 2432 (29.2 %) |
+
+**`e₁ ∈ μ_n` is enriched `19.7×` at both scales — identical to three digits.** That stability, across a
+doubling of `n`, is stronger evidence than any single-scale excess in this note. And the condition is
+*largely disjoint from the relation families*: two thirds of the `e₁ ∈ μ_n` collisions (`256` of `384`
+at `n = 64`; `640` of `640` at `n = 128`) lie in the residue.
+
+**Adding it to the relation families lifts coverage substantially:**
+
+```text
+      n = 64 :   69.2 %  →  79.5 %      (residue 768 → 512)
+      n = 128:   64.6 %  →  72.3 %      (residue 2944 → 2304)
+```
+
+**This is why the relation classification missed it.** Every relation classified — product, ratio,
+signed ratio, negation, quadrature — is a multiplicative condition on the four pair-variables
+`(x,y,z,w)`. `e₁ ∈ μ_n` is a condition on `α + σ_P`, i.e. on the **syndrome**, and no monomial in
+`x,y,z,w` expresses it. A search over `Πx^{m_i} = c` is structurally blind to it. **So the "residue"
+was never the generic stratum I called it — it is the part of the structure my coordinates could not
+represent.**
+
+`[UNEXPLAINED OBSERVATION]` `λ ∈ μ_n` and `e₁ ∈ μ_n` returned **identical counts** — `256/256` at
+`n = 64`, `640/640` at `n = 128`. From `e₁ + λ = α + β` (with `α, β ∈ μ_n`) the two are not obviously
+equivalent. Either they coincide for a reason I have not found, or it is a coincidence at two scales.
+**Not claimed either way.**
+
+`[SAMPLE-SIZE CAVEAT, and it is severe]` The residue comprises **12 and 23 rotation orbits**. The
+`33.3 %` and `21.7 %` are `4/12` and `5/23` orbits. The enrichment is large enough that 4 orbits is
+significant against a `1/n` rate (expected `0.19` orbits), but the *percentages* carry no precision and
+I would not read a trend from them. This is the same effective-sample trap that made the first two
+versions of the relation search vacuous.
+
+---
+
+## 4. What this changes
+
+1. **The classification is incomplete by construction, not by exhaustion.** The proof that only new
+   primitive patterns `m` can contribute, and that `|m_i| ⩽ 3` exhausts them, still stands — but it is
+   now revealed as a statement about a *proper subclass*. There is at least one more axis: conditions
+   on the syndrome.
+2. **The two known syndrome conditions form a tower.** `e₁ ∈ μ_n` (level 0) and `p₂ ∈ μ_{n/2}`
+   (level 1). The fold `Σ(A) = (e₁(A), e₁(A²))` says these are **the same condition applied at two
+   consecutive levels of the 2-tower** — which is the corpus's oldest structural observation,
+   reappearing as the organising principle of the collision set.
+3. **The level-1 mechanism is paucity** (§2). At level 0 the analogous object is the 3-term equation
+   `a₁+a₂+a₃ = e₁` with everything in `μ_n`, whose count is the `k = 3` case — one below `R₂` and two
+   below Conj:SA. Whether *its* solutions are dominated by a degenerate family is the direct next
+   question, and it is a smaller problem than Conj:SA.
+
+---
+
+## 5. Status
+
+| item | tag |
+|---|---|
+| coverage of five generators: `69.2 / 64.6 / 51.0 %`, decaying `n^{−0.22}` | **[MEASURED]** |
+| residue is `49 %` at `n = 256` and **growing** | **[MEASURED]** |
+| **quadrature `⟺` `p₂ ∈ μ_{n/2}`** over full windows (`768=768`, `1792=1792`) | **[THM one way + MEASURED converse]** |
+| degenerate solutions of `s₁+s₂+s₃ = s₄` in `μ_{n/2}` outnumber random `≈12×` | **[DERIV]** |
+| **residue has `p₂ ∈ μ_{n/2}` exactly `0 %`** | **[MEASURED]** |
+| **residue is `≈21–27×` enriched on `e₁ ∈ μ_n` — a SYNDROME condition** | **[MEASURED]** |
+| ⟹ **the relation search was blind to this class by construction** | **[DERIV — the point]** |
+| `e₁ ∈ μ_n` and `p₂ ∈ μ_{n/2}` are the same condition at two levels of the fold | **[DERIV]** |
+| `λ ∈ μ_n` and `e₁ ∈ μ_n` gave identical counts — unexplained | **[OBSERVED — not claimed]** |
+| residue = **12 and 23 orbits**; percentages carry no precision | **[CAVEAT]** |
