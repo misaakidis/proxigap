@@ -223,3 +223,56 @@ So the shape matches the book's subject: a nonnegative symmetric tensor, an `ℓ
 > `ℓ^∞` target — but the corpus has both (i) the reason interpolation cannot close it and (ii) the
 > SDP hierarchy that would be the alternative, with its first two levels already measured vacuous.
 > Recorded so the direction is not re-proposed.
+
+
+---
+
+## 8. `[THM]` The zero mode has four specialisations — and two of them are on the binomial list
+
+Prompted by a list of binomial-coefficient topics. Of ~35 items, two have real contact:
+**central binomial coefficient** and **Chu–Vandermonde**. They fill in a table the corpus had only
+one corner of. The local weight per site is `1 + z·ε + w·ε̄`; setting `ξ = 0` (so `ε = 1`) and
+specialising gives the zero mode `Z(0)` under four different restrictions:
+
+| | **any sizes** | **equal sizes `\|A\|=\|B\|`** |
+|---|---|---|
+| **`A, B` disjoint** | `3^n` | `T_n` — central **trinomial** |
+| **`A, B` arbitrary** | `4^n` = `\|det(I+U_0)\|²` | `C(2n,n)` — central **binomial**, by Chu–Vandermonde |
+
+Verified by brute force for `n = 1..8`, all four corners. The bottom-right is `Σ_a C(n,a)² = C(2n,n)`,
+which is Chu–Vandermonde; the top-right is `Σ_a C(n,a)C(n−a,a) = T_n`.
+
+This is the cleanest statement of §1.1's correction: the corpus wrote the **top-right** quantity and
+set it equal to the **top-left** value. The two differ by `√(4πn/3)`.
+
+> ### `[NOTE]` The rest of the binomial list has no contact.
+> Apéry numbers, ballot problem, Bernoulli triangle, Christmas-stocking, star-of-David, Klee,
+> Stanley, Strehl, Székely, Lah, fibonomial, `q`-binomial, Roman coefficients, Wolstenholme,
+> Sárkőzy, Erdős squarefree, kings problem: none touches a live object here. `q`-binomials count
+> subspaces, not subsets; Wolstenholme and Sárkőzy are congruence/divisibility statements about
+> `C(2n,n)`, and our counts are real-valued densities, not residues.
+
+### 8.1 `[CORRECTION]` And the transport-in-`m` idea this suggests is already retracted
+
+Chu–Vandermonde is a convolution identity, and the natural thought is that the size decomposition
+`M = Σ_{a′} D(a′)·C(n−2a′, a−a′)` is a **transport theorem in `m`** — the thing `GAP.MUNIFORM`
+names as *the* binding difficulty. **It is not, and the corpus already knows why.**
+`C1_convergence_and_bounds_map.md` §B.5 records:
+
+```text
+   [RETRACTION]  Naive convolution inequality  Sum C(n/4,·) <= Lambda_0  is FALSE
+                 -- the condensate reoccupies touched cosets.
+                 Witness n=16, m=12, p=1153:  LHS = 15  >  Lambda_0 = 4,  true G = 1.
+                 Reduced-domain repair also false.  Found by 3 independent angles.
+```
+
+So the coset construction transports **lower** bounds in `m` for free, and the convolution route to
+an **upper** bound is dead. `(*)` is an exact identity for the collision count `M`, not for
+`max_z N_m(z)`, and the two are what `GAP.SA.TO.C1` separates.
+
+### 8.2 `[CORRECTION]` `N8.CONDENSATE.TIGHT` partly reproduces a known result
+
+`ENTROPY_AND_CRITICAL_TEMPERATURE.md:65` already records *"`m = 8` (`4 | m`, so `Λ₀ = 28 = Λ_max`, a
+real condensate)"*. So the equality at `n=32, m=8` was known. **New here** are the `p`-dependence
+(the `60 → 28` transition near `p^w ≈ C(n,m)/4`) and the block-free column; **not new** is the
+equality itself. Downgraded in the ledger accordingly.
