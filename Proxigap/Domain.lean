@@ -27,6 +27,7 @@ Start at `Proxigap/Domain/Basic.lean`; `Proxigap/Domain/Targets.lean` is where
 the open problems live.  See `Proxigap/Domain/README.md` for the claim-by-claim
 map onto `corpus/ledger.json`.
 -/
+import Proxigap.Hamming
 import Proxigap.Domain.Basic
 import Proxigap.Domain.Vanishing
 import Proxigap.Domain.Locator
