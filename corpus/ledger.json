@@ -2668,22 +2668,22 @@
     },
     "MILE.NONBLOCK.SPORADIC": {
       "id": "MILE.NONBLOCK.SPORADIC",
-      "statement": "Non-block PTE solutions at n=32, w=4, a=10: STATUS OPEN, and both of my verdicts were premature. Measured: 32, 32, 32, 16 pairs at p = 1153, 1217, 1249, 1409, always exactly one dilation orbit (stabiliser 1,1,1,2). The DERIVED null, which I should have computed first: dilation acts on solutions so orbits have size n/|stab| ALWAYS, hence 'one orbit' carries no information; and under chance E[orbits] = G/n = 0.17 to 0.37 per prime, giving P(&gt;=1 orbit) = 0.15 to 0.31 and P(4/4) = 0.003 - suggestive of a construction but not decisive, under a null itself accurate only to a factor 3 here. Computing the object rather than theorising about it points the OTHER way: sigma_A - sigma_B has degree exactly 5, the maximum the PTE bound a-w-1 permits, with one root in F_p not in mu_n - a generic element of the constraint set. The two readings are in tension; a 14-prime sweep resolves them (chance predicts 70-75 percent with zero orbits, a construction predicts 100 percent)",
-      "status": "OPEN",
+      "statement": "Non-block PTE solutions at n=32, w=4, a=10: RESOLVED against BOTH earlier verdicts by a 14-prime sweep whose null was derived and written down first. Null: dilation acts on solutions so E[orbits] = C(n,a)C(n-a,a)/(2 p^w n) per prime; summing over the 14 window primes gives 1.499 expected orbits and 1.342 expected primes-with-an-orbit, Poisson-binomial P(X&gt;=8) = 1.39e-6 and likelihood of the exact observed pattern 4.5e-10. Observed: 8 of 14 primes carry a non-block orbit (1153, 1217, 1249, 1409, 1889, 2273, 2593, 2689 yes; 1601, 1697, 2017, 2081, 2113, 2657 no), always EXACTLY one dilation orbit, of size n or n/2. So chance is refuted at 1.4e-6, and a universal construction is refuted by the 6 absent primes. The surviving reading is a CONDITIONAL family, present iff some arithmetic condition on p holds - the same shape as the other lane's k_1 (zero at some primes) and their swap family (empty at p=5441). Crucially the excess does NOT decay: chance gives the last four primes E[orbits] = 0.024, 0.014, 0.013, 0.013 and orbits appear at three of them. What the condition IS remains open and must NOT be fitted: 1875 of the 1998 moduli m &lt;= 2000 separate the 8 from the 6 by pure combinatorics (smallest m = 23), so a congruence hypothesis is unfalsifiable at this sample size",
+      "status": "MEASURED",
       "object": "Lambda_max",
       "form": "structure of the non-block solutions",
       "form_kind": "COMPONENT",
       "home": "notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md",
-      "home_anchor": "One orbit, trivial stabiliser",
+      "home_anchor": "The fourteen-prime sweep",
       "track": "foundation",
       "cluster": "the frontier",
-      "scale": "one prime, p = 1153; the enumeration is C(32,10) = 6.45e7 per prime",
-      "null": "any single solution has SOME block-occupancy profile, so the observed '0,2-balanced / 1,3-swapped' shape is not evidence of a mechanism on its own; recurrence across primes is the discriminator",
+      "scale": "14 window primes 1153..2689 at n=32, w=4, a=10; C(32,10) = 6.45e7 combinations per prime",
+      "null": "Derived BEFORE the data (METHOD.NULL.FIRST): random syndromes give E[pairs] = C(n,a)C(n-a,a)/(2p^w) and, since dilation acts freely on generic solutions, E[orbits] = that over n. Sum over the 14 primes 1.499; E[#primes with an orbit] 1.342; exact Poisson-binomial tails P(X&gt;=4) = 2.9e-2, P(X&gt;=6) = 4.2e-4, P(X&gt;=8) = 1.4e-6. Separately, the null for congruence-fitting: with 14 points almost any modulus &gt;= 23 separates, so no congruence read off this sample is evidence",
       "code": [
         "experiments/decode_nonblock_pte.py"
       ],
       "payoff": "Bears directly on 'the blocks are the only structured family'. Note also that even a genuine second family would not move Lambda_max unless it ACCUMULATES four or more members on one syndrome, and Lambda_max = Lambda_0^gen was measured at all 32 points at n=32 including w=4.",
-      "note": "TWO premature verdicts in one session on this one object: 'trivial stabiliser =&gt; sporadic' (the discriminator is vacuous - every solution has an orbit of size n/|stab|) and then 'recurs 4/4 =&gt; construction' (P = 0.003 under a factor-3 null is suggestive, not decisive). Both were inferences invented ahead of the derivation that would have tested them. The rule that would have caught both: compute the null distribution of the observable BEFORE looking at the observable.",
+      "note": "Does NOT move Lambda_max. w=4 at n=32 is gamma=1/8, the strip EDGE, not the open interior (1/8, sqrt(rho)-rho); the census finds zero non-block pairs at w=5,6,7; and Lambda_max = Lambda_0^gen was measured at all 32 points at n=32 including w=4. Per MILE.PTE the milestone is about ACCUMULATION (four or more members on one syndrome), not existence, and a lone pair contributes a fibre of 2 against a condensate of 3. So the milestone slogan is restated as 'no structured family ACCUMULATES on the strip interior', and 'the blocks are the only structured family' is now known FALSE at the edge",
       "used_by": [
         "MILE.PTE.CENSUS",
         "MILE.PTE"
@@ -2706,6 +2706,24 @@
       "used_by": [
         "SESSION.CORRECTIONS"
       ],
+      "edges": []
+    },
+    "PTE.AFFINE.SYMMETRY": {
+      "id": "PTE.AFFINE.SYMMETRY",
+      "statement": "The symmetry group of the PTE-on-mu_n problem in EXPONENT coordinates is the affine group i -&gt; u i + t with u in (Z/n)^* and t in Z/n, of order phi(n) n = 512 at n = 32 - not the translation group of order n=32 that every orbit count in this corpus has used. Derivation: the intrinsic object is a pair of SUBSETS of mu_n; exponents exist only after choosing a primitive n-th root h, and a different choice h^u relabels every exponent by i -&gt; u i, so the exponent description is well defined only modulo the u-action. Consequence: translation-only orbit counts are harmless WITHIN one prime (they overcount classes by at most phi(n)) but make cross-prime comparison of orbit REPRESENTATIVES meaningless, because primitive_root() hands each prime a different h. This is what made the earlier 'one orbit, trivial stabiliser' and 'same solution at every prime?' questions unanswerable as posed",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "the symmetry group of the exponent description",
+      "form_kind": "LENS",
+      "home": "notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md",
+      "home_anchor": "The symmetry group this corpus had been under-quotienting",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "code": [
+        "experiments/nonblock_pte_cross_prime.py"
+      ],
+      "null": "Not applicable - this is a derivation from the definition of exponent coordinates, not a measurement. The control that it is not vacuous: at n=32 the affine group is 16x larger than the translation group, so classes can merge, and the affine and translation orbit counts are reported side by side in the script",
+      "note": "Affects only the presentation of solutions, not any count of them: the SET of non-block pairs is intrinsic and unchanged. Nothing that depends on |pairs| or on Lambda_max moves",
       "edges": []
     }
   }
