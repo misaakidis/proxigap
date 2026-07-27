@@ -64,7 +64,7 @@ Let
 
 Layer-cake on `Σ|S|⁶ = n³∫₀^∞ 6λ⁵ N(λ) dλ` gives, since `D₃ ≈ 6n³` is the `λ = O(1)` bulk:
 
-> ### `Conj:SA  ⟸  N(λ)  ≪  p² λ^{−6}`   for all `λ ⩾ 1`.
+> ### `Conj:SA  ⟺  ∫ 6λ⁵ N(λ) dλ  =  O(p²)`  over the shoulder `λ ⩾ λ₀`.
 
 And the fourth-moment identity gives the trivial estimate for free, by Chebyshev:
 
@@ -83,10 +83,23 @@ Feeding `N(λ) ≪ p²λ^{−4−δ}` back through the layer-cake, and cutting a
 | `0` | `Exc ≪ n⁴` | the trivial bound — **it is exactly the 4th moment, i.e. 2-universality** |
 | `2/3` | `Exc ≪ n^{11/3}` | Corvaja–Zannier / M7 |
 | `0.8` | `Exc ≪ n^{18/5}` | the VS-ladder record, `RESULTS.md:395` |
-| **`2`** | **`Exc ≪ n³`** | **Conj:SA** |
+| **`2`** | **`Exc ≪ n³ log n`** | **one log short — see below** |
+| `2+ε` | `Exc ≪ n³` | **Conj:SA** |
 
 > **The entire history of this problem is a march in `δ`, and the whole remaining gap is
-> `λ^{6} `vs` λ^{4.8}` — one and a fifth powers of `λ`.** The `n⁴`↔`n³` "factor `n` cushion" seen in
+> `λ^{6}` vs `λ^{4.8}` — one and a fifth powers of `λ`.**
+
+`[CORRECTION to my first pass, and it sharpens the target]` At exactly `δ = 2` the layer-cake integral
+is `∫6λ⁵·p²λ^{−6}dλ = 6p²∫dλ/λ = 3p² ln n`, **logarithmically divergent** — so `N(λ) ≪ p²λ^{−6}`
+gives `Exc ≪ n³ log n`, not `n³`. That is not a defect of the reformulation; it is the whole point:
+
+> ### `n³ log n` is exactly the **interval** answer `J_{3,2}(N) ≍ N³ log N`.
+> So **the profile `N(λ) ≍ p²λ^{−6}` *is* the interval, and the `log` in Vinogradov's `J_{3,2}` is
+> precisely the divergence of `∫dλ/λ`.** Conj:SA says `μ_n` beats an interval by removing that log,
+> i.e. that its large-values profile is *strictly steeper* than `λ^{−6}`. Constraint (C4) — "any proof
+> must distinguish `μ_n` from an interval" — is, in this coordinate, the single statement
+> `δ > 2` rather than `δ = 2`. Every other coordinate stated C4 as a side condition to remember; here
+> it *is* the conjecture. The `n⁴`↔`n³` "factor `n` cushion" seen in
 > every other coordinate today (`h ⩽ n` vs `h = O(1)`; `Σ3h/ΣR ≈ 1/(2n)`; `Σ C(h,2) ⩽ n⁴/36`) is
 > *this same* one statement: the trivial large-values bound is off by `λ²`.
 
@@ -136,7 +149,9 @@ argument uses; the numerical profile is not claimed to be stable across `n`.
 | the hot-prime excess lives in `|S| ∈ [3,5)√n`, moved out of `[1,3)√n` | **[MEASURED — `n=64`]** |
 | the extreme tail `|S| > 6√n` **decreases** at hot primes; `max|S| = n` at all primes | **[MEASURED]** |
 | ⟹ **any method controlling only `max|S|` is blind to Conj:SA** (retires LP/Weil-pointwise) | **[DERIV]** |
-| **`Conj:SA ⟸ N(λ) ≪ p²λ^{−6}`**, `N(λ) = #{(u,v) : |S| ⩾ λ√n}` | **[DERIV — headline]** |
+| **`Conj:SA ⟺ ∫6λ⁵N(λ)dλ = O(p²)`**, `N(λ) = #{(u,v) : |S| ⩾ λ√n}` | **[DERIV — headline]** |
+| `N(λ) ≪ p²λ^{−6}` gives `Exc ≪ n³ log n` — **exactly the interval answer `J_{3,2} ≍ N³log N`** | **[DERIV]** |
+| so **C4 ("distinguish `μ_n` from an interval") is, here, exactly `δ > 2` vs `δ = 2`** | **[DERIV]** |
 | the 4th moment gives `N(λ) ⩽ 2p²λ^{−4}` free — **and that is exactly the trivial `n⁴`** | **[DERIV]** |
 | `N(λ) ≪ p²λ^{−4−δ} ⟹ Exc ≪ n^{4−δ/2}`; record is `δ = 0.8`, target `δ = 2` | **[DERIV]** |
 | the required bound is `≈2000×` weaker than the Gaussian truth at `λ = 4` | **[DERIV]** |
