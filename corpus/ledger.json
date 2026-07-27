@@ -2263,7 +2263,7 @@
     },
     "MILE.GAS.EMPTY": {
       "id": "MILE.GAS.EMPTY",
-      "statement": "FIRST measurement of Lambda_max inside the milestone strip (B=4, gamma below sqrt(rho)-rho), computed exactly by full enumeration: Lambda_max EQUALS the seed-extended condensate Lambda_0^gen at every point at n=32 and at 50 of 54 points at n=16, the exceptions being +1 at the gamma=1/8 boundary at one prime. In particular at the rho=1/2 milestone points (n=32, gamma=5/32 and 6/32, against Johnson 0.2071) Lambda_max = 3 exactly. The gas contributes nothing at these sizes",
+      "statement": "FIRST measurement of Lambda_max inside the milestone strip (B=4, gamma below sqrt(rho)-rho), computed exactly by full enumeration: Lambda_max EQUALS the seed-extended condensate Lambda_0^gen at ALL 32 points at n=32 (zero exceptions) and at 50 of 54 points at n=16, the exceptions being +1 at the gamma=1/8 boundary at one prime. At the rho=1/2 milestone points (n=32, gamma=5/32 and 6/32 against Johnson 0.2071) Lambda_max = 3, and at gamma=7/32=0.2188 - only 0.005 below Johnson 0.2239 - it is still 3. The gas contributes nothing at these sizes",
       "status": "MEASURED",
       "object": "Lambda_max",
       "form": "Lambda_max in the B=4 strip",
@@ -2272,7 +2272,7 @@
       "home_anchor": "it equals the seed-extended condensate exactly",
       "track": "foundation",
       "cluster": "the frontier",
-      "scale": "n=16 with three primes (54 points, Lambda_max in 1..6) and n=32 with p=1153 across w=4,5,6,7 wherever C(n, min(m,n-m)) &lt;= 1.4e8; largest single enumeration 129024480 subsets",
+      "scale": "n=16 with three primes (54 points, Lambda_max in 1..6) and n=32 with p=1153 across w=4,5,6,7 (32 points: eight 1s, twenty 3s, four 4s) wherever C(n, min(m,n-m)) &lt;= 1.4e8; largest single enumeration 129024480 subsets",
       "null": "the structureless Poisson max over p^w bins predicts 1 to 4 at these sizes, so the measurement is CONSISTENT with no structure beyond the condensate rather than excluding a gas that switches on later",
       "code": [
         "experiments/milestone_B4_lambda_max.py"

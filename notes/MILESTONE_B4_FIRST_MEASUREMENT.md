@@ -70,16 +70,21 @@ At `B = 4` this is `C(4, m/d₀)` when `d₀ | m` and `C(3, ⌊m/d₀⌋)` other
 | `n` | points in strip | `Λ_max` range | `Λ_max = Λ₀^gen` | exceptions |
 |---|---|---|---|---|
 | 16 | 54 (3 primes) | `1 … 6` | 50 / 54 | `+1` at `w=2` (the `γ=1/8` edge), `p=257` only |
-| 32 | see below | `1 … 4` | all so far | none |
+| 32 | **32** (`p=1153`, `w=4,5,6,7`) | `1 … 4` (8×`1`, 20×`3`, 4×`4`) | **32 / 32** | **none** |
 
-The headline row — the `ρ = 1/2` milestone point itself:
+The rows that matter — the `ρ = 1/2` milestone points, and the point closest to Johnson:
 
 ```
      p   k   w   m    rho   gamma  Johnson  d0  B    #subsets  Lam_max  Lam_0^gen  gas
   1153  16   5  21  0.500  0.1562   0.2071   8  4   129024480        3          3   OK
+  1153  16   6  22  0.500  0.1875   0.2071   8  4    64512240        3          3   OK
+  1153  14   7  21  0.438  0.2188   0.2239   8  4   129024480        3          3   OK
 ```
 
-`Λ_max = 3` at `γ = 0.156`, a full `0.05` below the Johnson radius `0.207`, at `n = 32`.
+`Λ_max = 3` at `ρ = 1/2` for both `γ = 0.156` and `γ = 0.188` against a Johnson radius of
+`0.207`; and at `γ = 0.2188` — only `0.005` below Johnson, the tightest point reachable — still
+`3`. Every `m ↔ n−m` pair in the sweep returns the identical value, which is `[THM D]` confirmed
+32 times over.
 
 > ### `[FINDING]` Inside the milestone strip, `Λ_max` is not merely `poly(n)` — it is **`O(1)`,
 > and it equals the seed-extended condensate exactly.** The gas contributes **nothing** at
