@@ -377,6 +377,53 @@ theorem isDeltaStarGrid_capacity_iff (D : Smooth F) {k m j : ℕ}
     rw [hcards]
     exact (capacity_admissible_iff D hm hk hn).mpr hbudget
 
+/-! ## 7. A complete resolution, for the codes where one is available -/
+
+/-- **The grand list-decoding challenge, resolved.**
+
+For any smooth-domain Reed–Solomon code whose capacity-radius list fits the
+budget,
+
+```text
+        C(n, k)  ≤  ε*·|F|        ⟹        δ*_C  =  (n − k)/n  =  1 − ρ .
+```
+
+Both halves of the paper's resolution requirement, at one code:
+
+* `j = n − k` is admissible — `listBoundHoldsFor_at_capacity_of_le`, the packing
+  bound for `C^{≡m}`;
+* every larger grid radius fails — `not_listBoundHoldsFor_above` with the
+  Singleton family at `d = n − k + 1`.
+
+So `δ*_C` sits exactly *at* the Singleton/capacity radius: not below it, because
+packing certifies the whole way up; not at or above the next grid point, because
+`|F|` codewords already sit there.  This is the first complete answer to a grand
+challenge in the repository.
+
+**When it applies.**  The hypothesis is one explicit inequality between a
+field-free quantity and a field-scaled budget.  At rate `1/2` in the paper's own
+regime (`ε* = 2^{−128}`, `|F| < 2^256`) the budget is `2^128` and
+`C(n, n/2) ≤ 2^128` holds exactly for `n ≤ 130`; on a smooth domain `n = 2^v`
+that is `n ≤ 128` (`C(128,64) = 2^124`), and it fails from `n = 256` on
+(`C(256,128) ≈ 2^252`).  Past the threshold `isDeltaStarGrid_lt_capacity` takes
+over: the answer drops strictly below capacity, into the window this directory
+cannot yet see into. -/
+theorem isDeltaStarGrid_eq_capacity (D : Smooth F) {k m : ℕ}
+    (hm : 0 < m) (hk1 : 0 < k) (hk : k ≤ D.n) (hn : 0 < D.n)
+    (hbudget : ((D.n.choose k : ℕ) : ℚ) ≤ Proxigap.εstar * (Fintype.card F : ℚ)) :
+    IsDeltaStarGrid F D.pts k m (D.n - k) := by
+  have hcards : D.pts.card = D.n := D.card_pts
+  have hnQ : (0 : ℚ) < (D.n : ℚ) := by exact_mod_cast hn
+  refine ⟨?_, ?_⟩
+  · rw [hcards]
+    exact listBoundHoldsFor_at_capacity_of_le D hk hbudget
+  · intro i hi
+    refine not_listBoundHoldsFor_above (d := D.n - k + 1) hm (by omega)
+      (by rw [hcards]; omega) (by omega) ?_
+    rw [hcards]
+    gcongr
+    exact_mod_cast hi
+
 end Positive
 
 end Proxigap.Domain

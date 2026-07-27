@@ -3235,6 +3235,23 @@
         "Proxigap/Domain/PerCode.lean: capacity_admissible_iff, isDeltaStarGrid_capacity_iff, listBoundHoldsFor_at_capacity_of_le, listBoundHoldsFor_below_johnson. Proxigap/Domain/WorstCase.lean: Smooth.listSize_mul_choose_le_of_agreement, Smooth.card_inter_agreementSet_lt_interleave, Smooth.listSize_mul_choose_le_interleave. Standard axioms; no native_decide."
       ],
       "edges": []
+    },
+    "PRIZE.SMALL.N.RESOLVED": {
+      "id": "PRIZE.SMALL.N.RESOLVED",
+      "statement": "The grand list-decoding challenge is COMPLETELY RESOLVED for every smooth-domain Reed-Solomon code whose capacity-radius list fits the budget: if C(n,k) <= eps* |F| then delta*_C = (n-k)/n = 1 - rho exactly, both halves of the paper's own requirement discharged. Admissible at the capacity radius by the interleaved packing bound (PRIZE.CAPACITY.DICHOTOMY); refuted at every strictly larger grid radius by the Singleton family lambda * prod_{x in S}(X - x) with |S| = n - d, d = n - k + 1, which puts |F| codewords inside the ball around the zero word. At rate 1/2 in the paper's regime (eps* = 2^-128, |F| < 2^256) the budget is 2^128 and C(n,n/2) <= 2^128 holds iff n <= 130, so on a smooth domain n = 2^v it applies for n <= 128 (C(128,64) = 2^124) and fails from n = 256 (C(256,128) ~ 2^252)",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "complete determination of delta*_C on a bounded family of codes",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TRANSCRIPTION",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "The first complete answer to a grand challenge anywhere in the corpus - a delta*_C specified together with a proof that every larger delta fails, which is literally what the paper asks a resolution to be. Its value is a SHAPE statement rather than the prize: for small domains the Singleton bound is the entire answer, with no Johnson radius, no list-decoding capacity and no Theta(1/log q) deficit, because all of those phenomena require C(n,k) to exceed the budget, i.e. require the domain to be large compared with log|F|. It also LOCATES the open problem exactly - the window (1 - sqrt(rho), 1 - rho) is empty for n <= 128 and opens at n = 256, precisely where the packing certificate stops, so the first unresolved code is explicit and the open question is max_f |Lambda| for n >= 256 (G-WORSTCASE). Deployed parameters have n <= 2^30, far above the resolved family. Both ingredients pre-existed; nobody had composed them",
+      "lean": [
+        "Proxigap/Domain/PerCode.lean: isDeltaStarGrid_eq_capacity (with listBoundHoldsFor_at_capacity_of_le and not_listBoundHoldsFor_above as the two halves, and isDeltaStarGrid_lt_capacity for the complementary regime). Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": []
     }
   }
 }

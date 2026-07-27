@@ -1179,3 +1179,43 @@ a transcription instead of the source. The theorems were never wrong — the
 witnesses, the bracket, the tower identification are all per-code statements that
 were merely packaged universally, and they survive intact. What was wrong was
 every claim of the form *"and therefore the problem is like this"*.
+
+---
+
+## 26. The first complete answer, and it is a small one
+
+Asked where the full proof stands, I went looking for what the pieces already
+compose to — and they compose to a resolution.
+
+```text
+    isDeltaStarGrid_eq_capacity :
+        C(n,k) ≤ ε*·|F|      ⟹      δ*_C = (n − k)/n = 1 − ρ
+```
+
+Both halves of the paper's own requirement, discharged at one code: admissible at
+the capacity radius by packing, refuted at every larger grid radius by the
+Singleton family at `d = n−k+1`. Ten lines, and neither ingredient was new — the
+positive half is `listBoundHoldsFor_at_capacity_of_le` (§25), the negative half
+is `not_listBoundHoldsFor_above`, and nobody had put them next to each other.
+
+**The lesson is about auditing, not about mathematics.** `capacity_admissible_iff`
+was stated as a *criterion* — "the answer reaches capacity iff …" — and phrased
+that way it reads as partial information. It is not: paired with the refutation
+above capacity it pins the answer exactly. A directory accumulates results
+faster than it accumulates compositions of them, and the compositions are where
+the headline statements are.
+
+### What it is worth, honestly
+
+At rate `1/2` in the paper's regime the hypothesis holds for `n ≤ 130`, so for a
+smooth domain `n ≤ 128`; it fails from `n = 256`. Deployed parameters have
+`n ≤ 2^30`. So the resolved family is far below the interesting one, and the
+content is a shape statement: **for small domains the Singleton bound is the
+entire answer.** No Johnson, no list-decoding capacity, no `Θ(1/log q)` — those
+phenomena need `C(n,k)` to exceed the budget, which is to say they need the
+domain to be large compared with `log|F|`.
+
+That also locates the prize precisely. The window `(1−√ρ, 1−ρ)` is empty for
+`n ≤ 128` and opens at `n = 256`, exactly where packing stops certifying and
+`G-WORSTCASE` starts. The open problem is not "somewhere above Johnson"; it is
+`max_f |Λ|` for `n ≥ 256`, and the first unresolved code is explicit.

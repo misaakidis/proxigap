@@ -255,6 +255,28 @@ Both were sound about `ListBoundHolds` and both were artifacts of divergence (3)
 identification — is unaffected, because those are per-code statements that were
 merely packaged universally.
 
+### And the two halves compose into a complete answer
+
+`isDeltaStarGrid_eq_capacity`: whenever `C(n,k) ≤ ε*·|F|`,
+
+```text
+        δ*_C  =  (n − k)/n  =  1 − ρ ,       both halves proved.
+```
+
+Admissibility from packing, refutation above from the Singleton family at
+`d = n−k+1`. **This is the first complete resolution of a grand challenge in the
+repository** — the paper's own requirement ("specify a `δ*_C`, with a proof that
+every `δ > δ*_C` fails"), discharged, for a nonempty family of codes.
+
+The family is small and the boundary is explicit. At rate `1/2` with
+`|F| < 2^256` the budget is `2^128`, and `C(n,n/2) ≤ 2^128` iff `n ≤ 130` — on a
+smooth domain, `n ≤ 128`. It fails from `n = 256` on. So the resolved regime is
+*below* deployed parameters (`n ≤ 2^30`), and what it settles is the shape of the
+answer rather than the prize: **for small domains the Singleton bound is the
+whole story, and `δ*_C` is exactly capacity.** The interesting behaviour — `δ*_C`
+strictly inside `(1−√ρ, 1−ρ)` — begins precisely where this argument stops, at
+`n = 256`, and that is where `G-WORSTCASE` lives.
+
 ---
 
 ## `G-DICT` **[S]** — ~~the list-decoding dictionary is asserted, not proved~~ **RESOLVED, AND THE CORPUS'S CLAIM IS FALSE**
