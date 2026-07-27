@@ -1124,3 +1124,37 @@ non-block PTE pairs". That is wrong — there **are**: 32 of them at `n=32, w=4,
 `Λ_max` is still `Λ₀^gen` there, because a lone pair contributes `2` against a condensate of `3`.
 The milestone is about **accumulation**, not existence. I caught this only by running the census
 two sizes past `d₀` instead of stopping at `d₀+1`.
+
+### Round 5 — stepping back: the counting threshold, and why our three lanes are one lane
+
+New file `notes/THE_COUNTING_THRESHOLD_AND_WHAT_IS_LEFT.md`. This one is worth your time even
+though it started in the `B=4` strip, because it says something about the whole window.
+
+**The gas index.** `G = C(n,a)C(n−a,a)/(2p^w)` — the expected number of non-block PTE pairs if
+the syndrome were structureless. It predicts the exact census at **8/8** settings (21/26 rows;
+the misses all over-predict, four of five at odd `a`). Summing over `a` gives a clean threshold:
+`Σ_a C(n,a)C(n−a,a) = 3^n` and `p^w ≥ n^{2γn}`, so the expected total drops below 1 as soon as
+
+```
+        gamma  >  0.7925 / log_2 n .
+```
+
+**That is the KKH boundary.** `CAP.FALSE` proves `poly(n)` FALSE for `γ = o(1/log n)`; the
+counting threshold is `γ > 0.79/log₂ n` — same shape, agreeing within `8×` at `n = 2^200`. So
+the model is calibrated against a proved theorem at the bottom, not free-floating.
+
+**Consequence for the map.** At `n = 2^200` the threshold is `γ = 0.004`. The residue
+(`γ = 0.032`) is `8×` above it; the milestone strip is `32–52×` above. At `γ = 0.19` the expected
+number of non-block collisions is `2^{−74n}`. **The window is not open because the counting is
+close.**
+
+**And that is why counting cannot close it.** The blocks beat their own gas index by `4×10⁹` at
+`n=32, w=7` — they exist because `p_r` of a full block vanishes identically, and no counting
+argument sees structure. So the milestone is exactly: *the blocks are the only structured
+family*. That is an equidistribution statement.
+
+**Which merges our lanes.** `Exc`/`R₃` is a bounded moment — dead by the dichotomy, by `T3`, and
+now by this third route (counting has no margin left to extract). The milestone is
+counting-clean and reduces to "no second structured family". `(V)` *is* that statement, as big
+monodromy. One problem, three faces. Both faces that measurement can settle have now been
+settled in the affirmative.
