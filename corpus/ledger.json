@@ -1767,7 +1767,8 @@
         }
       ],
       "lean": [
-        "Proxigap/Domain/Targets.lean: PolyLambdaMax (statement only, OPEN); Smooth.lambdaMax_antitone_w proves the monotonicity the milestone relies on; polyLambdaMax_compl proves it is closed under the duality"
+        "Proxigap/Domain/Targets.lean: PolyLambdaMax (statement only, OPEN); Smooth.lambdaMax_antitone_w proves the monotonicity the milestone relies on; polyLambdaMax_compl proves it is closed under the duality",
+        "Proxigap/Domain/Capacity.lean: the CEILING side of the same bracket - answer_le_capacity gives delta* <= 1 - rho and johnson_le_answer gives delta* >= every Johnson-admissible delta, so any answer to GrandListChallengeAnswer lies in 1 - sqrt(rho) <= delta* <= 1 - rho. The milestone lives strictly inside that bracket and is untouched by it."
       ]
     },
     "JOHNSON.B4": {
@@ -3059,6 +3060,24 @@
       "technique": "reaching for tensor eigenvalue or Perron-Frobenius machinery to bound Lambda_max from the moment ladder",
       "why_closed": "The tensor is diagonal in the domain where the target lives, so its spectral radius is the target restated rather than a handle on it; and the l^p to l^infinity step it would supply is GAP.SA.TO.C1, where interpolation is already known to lose against the free bound. The SOS or SDP alternative is a lane the corpus has already measured vacuous at levels 1 and 2",
       "null": "Not applicable - a literature and technique assessment, checked against the corpus's own records rather than asserted. The specific checks: GAP.SA.TO.C1 for the interpolation loss, and a search of notes/ which returned sos6_sdp_levels12_vacuous.md, sdp3_interpretation_and_controls.md and GAP_LEDGER.md section G5 for the SOS lane",
+      "edges": []
+    },
+    "PRIZE.NEGATIVE.HALF": {
+      "id": "PRIZE.NEGATIVE.HALF",
+      "statement": "The 680 grand list challenge is a CONJUNCTION - GrandListChallengeAnswer rho m delta* = ListBoundHolds rho m delta* eps* AND (for all delta > delta*, NOT ListBoundHolds rho m delta eps*) - and only the positive conjunct had ever been proved. The negative conjunct holds above Shannon capacity, by an elementary Reed-Solomon witness: fix S subset mu_n with |S| = n - d; the polynomials lambda * prod_{x in S}(X - x), lambda in F, have degree n - d so they lie in RS[F, mu_n, k] once n - d < k, they vanish on S so each is within relative distance d/n of the ZERO WORD, and they are pairwise distinct because they differ at any point of mu_n minus S. So the list around 0 has at least |F| members against a budget of eps* |F| = 2^-128 |F| - a failure by a factor 2^128, not marginally. Interleaving m copies of one codeword carries the family into C^{=m} unchanged. The condition n - d < k with d/n <= delta is rho + delta > 1, i.e. the Singleton obstruction. Hence delta*(rho) <= 1 - rho, and with the Johnson half delta*(rho) >= 1 - sqrt(rho) the prize quantity is bracketed on BOTH sides by theorems in the paper's own predicate: 1 - sqrt(rho) <= delta*(rho) <= 1 - rho, i.e. 0.293 <= delta* <= 0.5 at rho = 1/2",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "refutation of the challenge bound above capacity",
+      "form_kind": "COMPONENT",
+      "home": "Proxigap/Domain/Capacity.lean",
+      "track": "foundation",
+      "cluster": "the fence",
+      "scale": "The key formalisation obstacle is that ListBoundHolds opens with 'exists Q0, for all F with Q0 <= |F|', so a refutation needs fields of UNBOUNDED size - which is exactly why Proxigap.Cartography's certified near-capacity tower cannot supply one: it lives at the single field F_193. The fix keeps the DOMAIN fixed at n = 2^v and grows the FIELD: primes p = 1 mod 2^v (Nat.exists_prime_gt_modEq_one), the element of order 2^v in the cyclic group (ZMod p)^x, and Smooth (ZMod p) with Bridge.isSmoothDomain discharging 680 Definition 2.12. Closing G-SMOOTH - recorded at the time as a tidiness gap - turned out to be the load-bearing step",
+      "payoff": "Turns the prize from 'proved floor, no ceiling' into a two-sided bracket, and does it on standard axioms with NO native_decide, unlike the certified-instance layer. answer_le_capacity and johnson_le_answer state the bracket directly about GrandListChallengeAnswer: any answer to the prize lies in it",
+      "note": "COARSE, and says nothing inside the open window (1 - sqrt(rho), 1 - rho) which is the actual prize. 1 - rho is SHANNON capacity; the corrected conjecture (Crites-Stewart, ePrint 2025/2046) puts delta* at LIST-DECODING capacity H_q^{-1}(1-rho), strictly below, with the gap Theta(1/log q) that Proxigap.Cartography already measures. Sharpening the ceiling to that needs Cartography's towers promoted to a family over growing fields - now the ONLY missing part of the ceiling rather than the whole of it",
+      "lean": [
+        "Proxigap/Domain/Capacity.lean: not_listBoundHolds_of_params (explicit n, k, d), not_listBoundHolds_of_capacity (delta >= 1 - rho + 1/n), not_listBoundHolds_of_gt_capacity (delta > 1 - 2^-s, every prize rate, every interleaving m >= 1), answer_le_capacity, johnson_le_answer, listBoundHolds_bracket. Supporting: card_le_listSize_interleave_zero (the list around the zero word has at least |F| members), scaledLocator / scaledLocator_mem / card_ne_scaledLocator_le / scaledLocator_injective, exists_large_prime_smooth. Standard axioms; no native_decide."
+      ],
       "edges": []
     }
   }

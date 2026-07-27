@@ -651,3 +651,77 @@ four lines, running the elimination at `min(m, n−m)`; that is what having both
 statements in one vocabulary is for. And `tblock_step_le` makes the `t`-trade-off
 exact — raising `t` pays precisely while `B − t ≤ (t+1)·2^d` — which is what let
 the optimum be computed rather than guessed.
+
+---
+
+## 18. The prize is a conjunction, and half of it was never attempted
+
+`GrandListChallengeAnswer ρ m δ*` is
+
+```text
+    ListBoundHolds ρ m δ* ε*    ∧    ∀ δ > δ*, ¬ ListBoundHolds ρ m δ ε* .
+```
+
+Everything in this repository — the Johnson bound, the parameter cards, the
+certified attack instances, all of `Domain/` — served the **first** conjunct or
+the arithmetic behind it. Grepping for `¬ ListBoundHolds` returned exactly two
+hits, both inside the *definition* in `Challenges.lean`. The second conjunct had
+never been touched.
+
+That is not because it is hard. It is because the campaign's mental model was
+"prove a bound", and the second conjunct asks to *refute* one — a different
+verb, on the same predicate, needing none of the machinery.
+
+### The refutation is one line of Reed–Solomon
+
+Fix `S ⊆ μ_n` with `|S| = n − d` and take
+
+```text
+        P_λ  =  λ · ∏_{x ∈ S} (X − x) ,        λ ∈ F .
+```
+
+Degree `n − d`, so `P_λ ∈ RS[F, μ_n, k]` once `n − d < k`. Vanishes on `S`, so
+within relative distance `d/n` of the **zero word**. Distinct for distinct `λ`
+because they differ at any point of `μ_n ∖ S`. So the list around `0` has `≥ |F|`
+members, against a challenge budget of `ε*·|F| = 2^{-128}|F|`.
+
+No counting argument, no ball-volume estimate, no near-capacity tower — and the
+failure is by a factor `2^{128}`, not marginally. `n − d < k` with `d/n ≤ δ` is
+`ρ + δ > 1`: the Singleton obstruction, which any coding theorist would name in
+a second. It took four sessions of arithmetic machinery before anyone wrote it
+down in Lean.
+
+### What made it *formalizable* was `G-SMOOTH`
+
+`ListBoundHolds` opens with `∃ Q₀, ∀ F, Q₀ ≤ |F| → …`, so a refutation must
+produce fields of **unbounded** size. That is why `Cartography`'s certified
+tower — the obvious candidate, and much deeper mathematics — cannot do it: it
+lives at 𝔽₁₉₃, and no amount of tower depth makes `193 ≥ Q₀`.
+
+The fix is to keep the *domain* fixed and grow the *field*: primes `p ≡ 1 mod
+2^v`, the element of order `2^v` in `(ZMod p)ˣ`, and `Smooth (ZMod p)`. That
+last step is `Bridge.isSmoothDomain`, closed two sessions ago as a tidiness gap
+("without this the arithmetic layer and the definitions layer were formally
+unrelated even where they visibly coincide"). It turned out to be the load-
+bearing step of a result about the prize predicate. Housekeeping gaps are not
+reliably distinguishable from structural ones in advance.
+
+### The scoreboard changes shape
+
+```text
+    before:   δ*(ρ) ≥ 1 − √ρ        (theorem)
+              δ*(ρ) ≤ ?             (nothing)
+
+    after:    1 − √ρ  ≤  δ*(ρ)  ≤  1 − ρ        both theorems, same predicate
+```
+
+`answer_le_capacity` and `johnson_le_answer` state it directly about
+`GrandListChallengeAnswer`: *any* answer to the prize lies in the bracket. And
+the negative side is on standard axioms with **no `native_decide`**, unlike the
+certified-instance layer it replaces for this purpose.
+
+The ceiling is coarse — `1 − ρ` is Shannon capacity, and the corrected
+conjecture puts `δ*` at list-decoding capacity `H_q^{-1}(1−ρ)`, strictly below.
+But the shape of the remaining work has changed from "no ceiling exists" to
+"the ceiling is off by the `Θ(1/log q)` that `Cartography` already measures",
+and that is a target rather than a void.

@@ -49,6 +49,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f` — the first bound on the actual challenge quantity | `G-WORSTCASE` |
 | `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
+| `Capacity` | `¬ ListBoundHolds` above `1 − ρ` — the **negative half** of the prize; the two-sided bracket | `G-NEGATIVE` |
 | `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, the condensate realised, and a closed numeric bracket | — |
 
 ## The four results worth naming
@@ -109,6 +110,15 @@ With the dictionary that gives
 `4 ≤ 7 ≤ 20`. The upper bound is exponential (`≈ 2^{0.48n}` at the milestone
 parameters) because packing is metric-only; improving it needs arithmetic
 input, which is what `Weyl.lean` is a socket for.
+
+**The grand challenge is bracketed on both sides** (`Capacity.lean`). The prize
+predicate `GrandListChallengeAnswer` is a conjunction, and only its positive
+half had ever been proved. `not_listBoundHolds_of_gt_capacity` supplies the
+first `¬ ListBoundHolds` in the repository: above Shannon capacity the list
+around the **zero word** already contains the `|F|` codewords `λ·∏_{x∈S}(X−x)`,
+against a budget of `2^{-128}|F|`. With the Johnson half that gives
+`1 − √ρ ≤ δ*(ρ) ≤ 1 − ρ` — `0.293 ≤ δ* ≤ 0.5` at rate `1/2` — in the
+challenge's own vocabulary, on standard axioms, with no `native_decide`.
 
 **`t`-block elimination is unconditional, and its ceiling is one block**
 (`Averaging.lean`). The missing averaging step is a double count over

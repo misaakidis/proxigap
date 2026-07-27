@@ -14,6 +14,7 @@ Aggregator.  The dependency order is the mathematical order:
       │                 ├── Averaging  t-block elimination, all t        [G-AVERAGING]
       │                 └── Targets  the open problems as Props
       │                       └── Sandwich  Λ_max ≤ 2^B·Ψ — the seed sandwich   [G-SANDWICH]
+      ├── Capacity    ¬ListBoundHolds above 1−ρ — the NEGATIVE half   [the prize]
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
       ├── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
@@ -42,4 +43,5 @@ import Proxigap.Domain.Moment
 import Proxigap.Domain.Targets
 import Proxigap.Domain.Sandwich
 import Proxigap.Domain.Bridge
+import Proxigap.Domain.Capacity
 import Proxigap.Domain.Instances

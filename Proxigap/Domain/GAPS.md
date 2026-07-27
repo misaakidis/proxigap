@@ -12,6 +12,66 @@ Severity: **S** = seam (breaks the connection to the stated problem),
 
 ---
 
+## `G-NEGATIVE` **[CLOSED]** — ~~the challenge had a proved floor and no proved ceiling~~ **THE NEGATIVE HALF IS PROVED**
+
+`GrandListChallengeAnswer ρ m δ*` is a **conjunction**: `ListBoundHolds ρ m δ* ε*`
+*and* `∀ δ > δ*, ¬ ListBoundHolds ρ m δ ε*`.
+`ParameterCard.listChallenge_holds_interleaved` proved the positive half below
+Johnson. **No `¬ ListBoundHolds` existed anywhere in the repository**, so `δ*`
+had a proved floor and no proved ceiling. `Cartography`'s certified tower
+witnesses the *shape* of the ceiling but lives at a single fixed field (𝔽₁₉₃)
+while `ListBoundHolds` quantifies over arbitrarily large fields, so it cannot
+refute the predicate.
+
+**Closed 2026-07-27** by `Proxigap/Domain/Capacity.lean`:
+
+```text
+  not_listBoundHolds_of_gt_capacity   δ > 1 − 2^{-s} ⟹ ¬ ListBoundHolds (2^{-s}) m δ ε*
+  answer_le_capacity                  any answer satisfies δ* ≤ 1 − ρ
+  johnson_le_answer                   any answer satisfies δ* ≥ every Johnson-admissible δ
+  listBoundHolds_bracket              both halves in one statement
+```
+
+for every interleaving `m ≥ 1` and every prize rate `ρ = 1/2, 1/4, 1/8, 1/16`.
+The prize quantity is now **bracketed on both sides by theorems in the
+challenge's own predicate**:
+
+```text
+        1 − √ρ   ≤   δ*(ρ)   ≤   1 − ρ ,       at ρ = 1/2:  0.293 ≤ δ* ≤ 0.5 .
+```
+
+**The witness is one line of Reed–Solomon, not a tower.** Fix `S ⊆ μ_n` with
+`|S| = n − d`. The polynomials `λ·∏_{x∈S}(X − x)`, `λ ∈ F`, have degree `n − d`,
+so they lie in `RS[F, μ_n, k]` once `n − d < k`; they vanish on `S`, so each is
+within relative distance `d/n` of the **zero word**; and they are pairwise
+distinct because they differ at any point of `μ_n ∖ S`. The list around `0`
+therefore has `≥ |F|` members while the challenge allows `ε*·|F| = 2^{-128}|F|`.
+Interleaving `m` copies of one codeword carries the family into `C^{≡m}`
+unchanged. The condition `n − d < k` with `d/n ≤ δ` is `ρ + δ > 1` up to the
+`1/n` rounding: it is the Singleton obstruction, and the failure is by a factor
+`2^{128}`, not marginally.
+
+**Arbitrarily large fields come from the Domain layer's own constructor.** The
+domain size `n = 2^v` stays *fixed*; for each `Q₀` take a prime `p > Q₀` with
+`p ≡ 1 (mod 2^v)` (`Nat.exists_prime_gt_modEq_one`), the element of order `2^v`
+in the cyclic group `(ZMod p)ˣ`, and `Smooth (ZMod p)` — with
+`Bridge.isSmoothDomain` discharging 680 Definition 2.12
+(`exists_large_prime_smooth`). Without `G-SMOOTH` having been closed first this
+step would have had to be redone by hand.
+
+**What it does not do.** It says nothing inside the open window
+`(1 − √ρ, 1 − ρ)`, which is the actual prize, and the ceiling is *coarse*: the
+corrected conjecture ([Crites–Stewart, ePrint 2025/2046]) puts `δ*` at the
+list-decoding capacity `H_q^{-1}(1−ρ)`, strictly below `1 − ρ`. Refuting there
+needs `Cartography`'s near-capacity towers promoted to a family over growing
+fields — that is the next negative-side target, and it is now the *only* part of
+the ceiling that is missing rather than the whole of it.
+
+Standard axioms throughout; **no `native_decide` in the chain**, unlike the
+certified-instance layer.
+
+---
+
 ## `G-DICT` **[S]** — ~~the list-decoding dictionary is asserted, not proved~~ **RESOLVED, AND THE CORPUS'S CLAIM IS FALSE**
 
 **The gap.** Everything in this directory is about
