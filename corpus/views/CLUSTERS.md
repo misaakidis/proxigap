@@ -95,11 +95,11 @@ mindmap
         ▨ OBJ.HMAX.TRIPLE88
       the frontier
         ■ CAP.DICHOTOMY
+        ▧ CZ.BINOMIAL.FORM
         ■ CZ.EXCHANGE.RATE
         ■ CZ.LADDER.UNIFIED
         □ GAP.IDENT
         □ GAP.MUNIFORM
-        □ GAP.SA.TO.C1
     type stratum
       splitting chart
         ■ TYPE.F
@@ -155,7 +155,7 @@ mindmap
 | compressor reading | `OBJ.SIGMA.HASH` | `notes/round_synthesis_fri_compressor_transformations.md` | — |
 | fold descent | `OBJ.R3.FOLDID`, `OBJ.R3.TRIVIAL` | `fold_descent.md`, `notes/littlewood_offord_sweep_closed.md` | — |
 | h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88`, `OBJ.HMAX.WRONGTARGET`, `LADDER.HMAX.DICHOTOMY`, `LADDER.HMAX.DECOUPLED`, `LADDER.TRIPLE112`, `SA.HMAX0.NOT2` | `notes/conj_SA_reduced_form.md`, `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md`, `notes/interval_vs_mu_ladder_run.md`, `notes/thmH_implies_conj_SA.md` | `experiments/c1_interval_vs_mu_ladder.py`, `experiments/c1_ladder_diagnostics.py` |
-| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM`, `CAP.DICHOTOMY`, `CZ.LADDER.UNIFIED`, `CZ.EXCHANGE.RATE` | `notes/GAP_LEDGER.md`, `notes/IMPROVING_CZ_AT_THE_CRITICAL_EXPONENT.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md`, `notes/WHERE_THE_GAPS_ARE.md` | `experiments/large_values_exponent.py` |
+| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM`, `CAP.DICHOTOMY`, `CZ.LADDER.UNIFIED`, `CZ.EXCHANGE.RATE`, `CZ.BINOMIAL.FORM` | `notes/GAP_LEDGER.md`, `notes/IMPROVING_CZ_AT_THE_CRITICAL_EXPONENT.md`, `notes/LITERATURE_POINTWISE_SUBGROUP_BOUNDS.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md`, `notes/WHERE_THE_GAPS_ARE.md` | `experiments/large_values_exponent.py` |
 
 ### type stratum
 

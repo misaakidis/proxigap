@@ -2647,6 +2647,24 @@
       "technique": "citing a file that is not in the repository",
       "why_closed": "OBJ.EXC.RECORD now names the real source and carries a home_anchor so the linter guards it. Worth noting the class of failure: the home_anchor invariant only guards a claim's OWN home, not the citations inside the note it points at, so a four-place dangling reference survived every lint.",
       "edges": []
+    },
+    "CZ.BINOMIAL.FORM": {
+      "id": "CZ.BINOMIAL.FORM",
+      "statement": "Our object IS a sparse binomial exponential sum over the full field: with d = (p-1)/n, Sum_{x in F_p^x} e_p(a x^d + b x^{2d}) = d * P(a,b), so P is the binomial sum with exponents (k,l) = (2d, d) and d ~ sqrt p. LITERATURE VERDICT at our parameters: (i) Di Benedetto-Garaev-Garcia-Gonzalez-Sanchez-Shparlinski-Trujillo give a genuine saving delta = 31/2880 for the LINEAR phase at |H| &gt; p^{1/4}, which covers |H| = sqrt p - but only on the line xi_2 = 0, which the scaling action sigma_c(xi) = (c xi_1, c^2 xi_2) can never reach, so it does not apply; (ii) Cochrane-Pinner's Stepanov bound for binomials APPLIES in range at deployed p (needs p &gt; 64^6, deployed is 2^200) and returns exactly 2^{1/4} n - trivial. No nontrivial pointwise bound for the binomial phase at d ~ sqrt p was found",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "P as a binomial exponential sum",
+      "form_kind": "IDENTITY",
+      "home": "notes/LITERATURE_POINTWISE_SUBGROUP_BOUNDS.md",
+      "home_anchor": "sparse binomial sum",
+      "track": "the bridge",
+      "cluster": "the frontier",
+      "payoff": "Names the right literature for the pointwise target - Cochrane-Pinner 2003/2011, Shparlinski-Wang sparse polynomials, Macourt-Shkredov-Shparlinski trinomials - rather than the list-decoding or moment literature. And it isolates the single most specific open door in the corpus: extending the BGK/sum-product machinery from a linear to a binomial phase over a subgroup would give delta = 31/2880 and hence n^{3.587}, beating n^{18/5}, immediately via the exchange rate.",
+      "note": "The n = sqrt p coincidence now has FOUR independent witnesses, each trivial for its own reason: Weil, Deligne/Katz equidistribution, the Jacobi-sum bound on k_1, and Cochrane-Pinner. The parameter shape is the obstruction, not any one method. CAVEAT: the constant 31/2880 is taken from a search summary and has NOT been verified against the paper; the near-miss rests on it.",
+      "used_by": [
+        "CZ.EXCHANGE.RATE"
+      ],
+      "edges": []
     }
   }
 }
