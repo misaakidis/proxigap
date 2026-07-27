@@ -138,3 +138,74 @@ The remaining step — from "coset of `RS_k` in locator space" to
 about a different object (agreement of *values*, not splitting of *locators*),
 and it is the load-bearing seam of the whole programme. It has no proof in the
 corpus.
+
+## 9. The two proved lower bounds on `Λ_max` are exactly `THE_FORMULA`'s two terms
+
+`notes/THE_FORMULA.md` posits
+
+```text
+    log₂ Λ_max  ≈  max( source entropy − constraint capacity ,  invisible entropy )
+              =  max( log₂ C(n,m) − w·log₂ p ,  B·H(μ) ) .
+```
+
+Both terms are now theorems, and they are proved by completely disjoint means:
+
+| term | theorem | uses |
+|---|---|---|
+| capacity deficit | `Energy.choose_le_lambdaMax_mul`: `C(n,m) ≤ Λ_max·\|F\|^w` | pigeonhole. **Nothing about the domain** — true for any map to `F^w`. |
+| invisible entropy | `Condensate.choose_le_lambdaMax`: `C(B,t) ≤ Λ_max(t·d,w)` | the block structure. **Nothing about the field** — no characteristic hypothesis at all. |
+
+That is a sharper statement than "the formula has two terms": the terms are
+*independent* in the strongest sense, each provable while knowing nothing about
+what the other one depends on. It also explains why `THE_FORMULA` takes a
+`max` rather than a sum — the two bounds are separate lower bounds on the same
+quantity, and there is no proved interaction between them.
+
+The capacity bound cost fifteen lines and follows from the census identity
+`Σ_z h_z = C(n,m)` that was already there. It had not been written down.
+
+## 10. The maximal-condensate points are `d₀ | m`, and the sweep is missing the biggest one
+
+The condensate `C(B, m/d₀)` is largest when `d₀ | m` — the *aligned* points —
+and largest of all at `m = n/2`, which is also the fixed point of complement
+duality (`Duality.lambdaMax_compl`). At `B = 4` that maximum is `C(4,2) = 6`;
+the non-aligned points only reach `C(3, ⌊m/d₀⌋) ∈ {1,3}`.
+
+`notes/MILESTONE_B4_FIRST_MEASUREMENT.md`'s `n = 32` rows are `m = 21, 22, 21`
+— none aligned, so the maximal-condensate point was never measured. Its
+reported `Λ_max ∈ {1,3,4}` is consistent with that: `4 = C(4,1)` comes from the
+aligned `m = 8`, and `6` never appears because `m = 16` is absent.
+
+**Measured** (`experiments/aligned_condensate_sweep.py`):
+
+```text
+  n=16, w=2, m=8 aligned, Λ₀ = C(4,2) = 6
+      p= 97 → 8  (+2)      p=113 → 7  (+1)      p ≥ 193 → 6  (+0)
+  n=16, w=2, m=7 non-aligned, Λ₀ = 3
+      p= 97 → 6  (+3)                       ← a factor two over the condensate
+  n=32, w=4, m=8 aligned, Λ₀ = C(4,1) = 4
+      p ∈ {97, 193, 257, 353} → 4  (+0)     at every prime
+```
+
+Three things follow.
+
+1. **The `w = 2` gas is prime-dependent and decreasing in `p`**, not "a `+1` at
+   one prime". The note's exception is a statement about the three primes it
+   sampled; at the smallest admissible prime the excess is `+2` at the aligned
+   point and `+3` (a factor two) at `m = 7`.
+2. **It does not survive to `w = 4`.** At `n = 32, w = 4` the aligned point is
+   exactly the condensate at every prime tested, including `p = 97 ≪ n²`. This
+   is `NEG.D2.DEGENERATE` confirmed from a direction that could have refuted
+   it, and it is reassuring for the milestone rather than threatening.
+3. **`CondensateExact` is false as an unrestricted statement.** The `Prop` in
+   `Targets.lean` is parameterized by a family precisely so it can carry the
+   strip and large-`p` conditions; the data above is what those conditions are
+   for. Recorded in the Lean docstring.
+
+**The open check this suggests**, stated so nobody re-derives it: `n = 32`,
+`w = 4`, `m = 16` — aligned, self-dual, `Λ₀ = C(4,2) = 6`, absent from the
+sweep. It needs `p ≥ 257`, because at `p = 97` the capacity bound
+`C(32,16) ≤ Λ_max·p⁴` already forces `Λ_max ≥ 6.8 > 6` for free, with no
+arithmetic — the point is inside the refuted capacity strip there and says
+nothing. `C(32,16) = 6.0×10⁸`, so it is a real but affordable computation, and
+it is the cheapest place a `B = 4` gas above the condensate could still show up.

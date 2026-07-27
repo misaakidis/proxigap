@@ -18,7 +18,8 @@ same domain structure at a cost `decide` can pay.
 
 Standard axioms; zero `sorry`.
 -/
-import Proxigap.Domain.Condensate
+import Proxigap.Domain.Elimination
+import Proxigap.Domain.Bridge
 
 namespace Proxigap.Domain
 
@@ -96,5 +97,34 @@ pairs of blocks of `notes/THE_MILESTONE_IS_A_PTE_PROBLEM.md` §3. -/
 theorem F17_condensate : 6 ≤ F17.lambdaMax (2 * 4) 3 := by
   have h := F17.choose_le_lambdaMax (d := 4) (w := 3) (t := 2) (by decide) (by norm_num)
   rwa [F17_blockCount] at h
+
+/-! ## Both instances satisfy 680 Definition 2.12 -/
+
+theorem F17_isSmoothDomain : Proxigap.IsSmoothDomain (ZMod 17) F17.pts :=
+  F17.isSmoothDomain
+
+theorem F97_isSmoothDomain : Proxigap.IsSmoothDomain (ZMod 97) F97.pts :=
+  F97.isSmoothDomain
+
+/-! ## A concrete two-sided bracket, assuming nothing
+
+At `n = 32`, `w = 4`, `m = 16` over `F₉₇` (`d = 8`, `B = 4`): the condensate
+forces `Λ_max ≥ 6` (six pairs of blocks, all with syndrome `0`), and block
+elimination caps it at `B·2^{(B−1)d} = 4·2^{24}`.
+
+Both hypotheses are discharged — the divisibility by `decide`, the Newton
+characteristic condition by `charCond_zmod` since `4 < 97`.  This is the first
+statement in the directory that is a closed numeric fact about a named object
+rather than a theorem with hypotheses, and it is the check that the two halves
+of the sandwich are consistent. -/
+theorem F97_bracket :
+    6 ≤ F97.lambdaMax 16 4 ∧ F97.lambdaMax 16 4 ≤ 4 * 2 ^ 24 := by
+  refine ⟨by simpa using F97_condensate, ?_⟩
+  have h := F97.lambdaMax_le_injectivity (d := 8) (w := 4) (m := 16)
+    (by decide) (by norm_num) (charCond_zmod (by norm_num))
+    (by rw [F97_blockCount]; norm_num)
+  rw [F97_blockCount] at h
+  norm_num at h
+  exact h
 
 end Proxigap.Domain
