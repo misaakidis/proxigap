@@ -133,8 +133,20 @@ Their Theorem 1.1 produces sum-free subgroups of size `Ω(p^{1/3})`; their metho
 
 **Konyagin–Shparlinski–Vyugin** (arXiv:2005.05315) §6 proves `ε₀ ⩽ 1/2`: above `|G| = p^{1/2}` a
 pigeonhole forces `≥ p^{2ε₀−1+o(1)} → ∞` solutions, so a bounded-solution Mann theorem is **provably
-false just above our range** and can hold at best up to exactly `|G| = p^{1/2}`. **That is the one
-genuine `√p` threshold in the literature, and our window sits on the wall.**
+false just above our range** and can hold at best up to exactly `|G| = p^{1/2}`. ~~**That is the one
+genuine `√p` threshold in the literature, and our window sits on the wall.**~~
+
+`[RETRACTED — see notes/ksv_read_in_full.md, read from the PDF]` **Both halves of that sentence are
+wrong.** KSV's Conjecture 1.3 is a *Möbius* equation `(α₁,₁u − α₁,₂)/(α₂,₁u − α₂,₂) = v` in **two**
+subgroup variables — clearing denominators gives a *weighted* relation in `u, v, uv, 1`, not our
+unweighted 4-term sum in three free variables. And running their §6 pigeonhole on *our* equation gives
+`≳ t⁴/p ≈ t²` at `t ≍ √p`, which is exactly what we measure: we already sit **at** the pigeonhole floor,
+so "boundedly many solutions" was never a possible property of our equation at any size and there is no
+wall to violate. What survives is the coincidence itself — at `|G| ≍ √p` the pigeonhole floor `t⁴/p` and
+the degenerate count `3t²` are the same order, which is the precise sense in which our regime is
+constant-factor rather than asymptotic. **What KSV *does* give us is Theorem 1.2: Corvaja–Zannier
+`t^{2/3}` for systems of `h` equations at cost `h^{2/3}`, with explicit constants, valid for
+`½p^{3/4}h^{−1/4} ⩾ t ⩾ max{h², c₀}` — which contains our `t ≍ √p`.**
 
 ---
 
@@ -161,5 +173,7 @@ genuine `√p` threshold in the literature, and our window sits on the wall.**
 | Dvornicich–Zannier is mod the *rational* prime, not the residue field — **does not reach us** | **[LIT]** |
 | unit equations (ESS, Voloch, Koymans–Pagano, Derksen–Masser) **transfer not at all** — rank 0 | **[LIT]** |
 | **no paucity theorem exists**; Alon–Bourgain need `p ≫ |G|³`; threshold open, maybe `q^{2/3}` | **[LIT]** |
-| **KSV prove `ε₀ ⩽ 1/2`** — bounded-solution Mann is false above `p^{1/2}`; we sit on the wall | **[LIT]** |
-| read in full: **Alon–Bourgain GAFA 24 (2014) 721–739**, then **KSV arXiv:2005.05315 §6** | **[NEXT]** |
+| ~~**KSV prove `ε₀ ⩽ 1/2`** — bounded-solution Mann is false above `p^{1/2}`; we sit on the wall~~ | **[RETRACTED — §5]** |
+| KSV Conj. 1.3 is a **Möbius equation in 2 variables**, not our 4-term sum; the wall does not apply | **[LIT — `ksv_read_in_full.md`]** |
+| **KSV Thm 1.2 = Corvaja–Zannier `t^{2/3}` for systems, `h^{2/3}` cost, explicit constants, valid at `√p`** | **[LIT — the usable lever]** |
+| read in full: **Alon–Bourgain GAFA 24 (2014) 721–739** → `alon_bourgain_read_in_full.md`; **KSV arXiv:2005.05315** → `ksv_read_in_full.md` | **[DONE]** |
