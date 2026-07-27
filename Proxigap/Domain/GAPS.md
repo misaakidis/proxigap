@@ -91,12 +91,13 @@ radius strictly below capacity over unboundedly large fields — the exact
 negation of the challenge's positive half. **Sharpening past the endpoint is
 not progress toward the prize; it is the prize.**
 
-**Correction to the repository's framing.** `Proxigap.Bracket` and
-`Proxigap.Cartography` describe the certified tower as witnessing
-`δ* ≤ capacity − Θ(1/log|𝔽|)`. That is real mathematics about a *per-field*
-quantity, but it does not bound the `δ*` of `Proxigap.Challenges`, which is a
-single field-independent rational. Read against that definition the envelope
-degenerates to `δ* ≤ 1 − ρ` — proved here, now with the endpoint excluded.
+**Correction, 2026-07-27.** An earlier version of this entry blamed
+`Proxigap.Bracket` and `Proxigap.Cartography` for describing the envelope as
+`δ* ≤ capacity − Θ(1/log|𝔽|)`. **That was aimed at the wrong target.** The paper
+states the challenge *per code* (`δ*_C`, quantified over choices of `F`, `L`,
+`k`), so its `δ*` is field-dependent, `Bracket` and `Cartography` are correct
+about it, and the envelope bounds the right object. The outlier is
+`Challenges.ListBoundHolds`. See `G-TRANSCRIPTION`.
 
 **What it does not do.** It says nothing inside the open window
 `(1 − √ρ, 1 − ρ)`, which is the actual prize, and the ceiling is *coarse*: the
@@ -108,6 +109,69 @@ far as it can be closed without a resolution of the challenge itself.
 
 Standard axioms throughout; **no `native_decide` in the chain**, unlike the
 certified-instance layer.
+
+---
+
+## `G-TRANSCRIPTION` **[S]** — `Challenges.lean` renders a per-code question as a uniform asymptotic one
+
+**Found 2026-07-27, by reading `2026-680.pdf` page 5 instead of the rendering.**
+
+The paper states the grand list-decoding challenge like this:
+
+> We are given a Reed–Solomon code `C` as in the grand MCA challenge. For a
+> given `ε*`, say `ε* = 2^{−128}`, and a constant `m`, determine the largest
+> `δ*_C ∈ [0,1]` such that `|Λ(C^{≡m}, δ*_C)| ≤ ε*·|F|`, **assuming `|F|` is
+> sufficiently large so that such a `δ*_C` exists.**
+
+and, for the MCA challenge it inherits from:
+
+> Ideally we could determine this `δ*_C` for **every** Reed–Solomon code
+> `RS[F,L,k]`, namely, for every choice of `F`, `L`, and `k`. However, we are
+> mostly interested in determining `δ*_C` when `L ⊆ F` is a smooth domain,
+> `k ≤ 2^40`, and **`|F| < 2^256`**.
+
+`Proxigap/Challenges.lean` renders this as
+
+```text
+    ListBoundHolds ρ m δ ε  :=  ∃ Q₀, ∀ F, Q₀ ≤ |F| → ∀ L smooth, ∀ k = ρ|L|,
+                                  ∀ f, |Λ(C^{≡m}, δ, f)| ≤ ε·|F|
+```
+
+Three divergences, in increasing severity:
+
+1. **`δ*_C` is per code; `δ*` here is universal.** The paper's subscript is not
+   decoration — it explicitly asks for the value *for every choice of `F, L, k`*.
+   The rendering collapses that to one rational valid for all large fields.
+2. **The paper's regime is bounded (`|F| < 2^256`, `k ≤ 2^40`); the rendering
+   takes `|F| → ∞`.** The interesting phenomenon is `Θ(1/log|F|)` below
+   capacity, and a limit in `|F|` erases exactly it.
+3. **The rendering's `∀ L` lets the adversary decouple `n` from `|F|`.** Given
+   `F`, it may pick any smooth `L`, including `n ≈ |F|`. Nothing in the paper
+   suggests that pairing; deployed parameters have `n ≤ 2^30` against
+   `|F| ≈ 2^{31}`–`2^{256}`.
+
+**Consequences already visible in this directory.**
+
+* The paper's "assuming `|F|` is sufficiently large so that such a `δ*_C`
+  exists" is about the **bottom** end — for `|F| < 2^128` even `δ = 0` fails,
+  since `ε*·|F| < 1`. They flagged existence and gave the right reason.
+* The **non-attainment** finding (`G-NEGATIVE`, `PRIZE.NO.MAXIMUM`) is an
+  artifact of the rendering, not a defect of the paper. For a fixed code the
+  list size is a step function with jumps only at multiples of `1/n`, so "the
+  largest `δ`" has an obvious grid reading and exists. Taking `|F| → ∞` smears
+  the grid away and opens the set at the top.
+* Conversely the results **get stronger** per code. The endpoint refutation
+  needed the Fermat family only to manufacture unboundedly large fields; per
+  code it is immediate: any smooth-domain RS code with `C(n,k) > ε*·|F|` has
+  `δ*_C < 1 − ρ`, and at rate `1/2` with `|F| < 2^256` that holds for every
+  `n ≳ 135`. No number theory required.
+
+**What to do.** State the faithful per-code predicate alongside the existing one
+and relate them (the universal one implies the per-code one for every
+sufficiently large field, not conversely). The per-code content of every result
+in `Capacity.lean` is already there — `card_le_listSize_interleave_zero` and
+`choose_le_listSize_interleave_capacity` are both per-code statements; only the
+packaging is universal. **Not done.**
 
 ---
 

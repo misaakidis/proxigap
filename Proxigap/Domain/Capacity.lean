@@ -95,11 +95,23 @@ fields** — which is exactly the negation of the challenge's positive half.
 **Sharpening the ceiling past the endpoint is not a step toward solving the
 prize; it is solving it.**
 
-Consequence for the repository's own framing: a bound of the shape
-`δ* ≤ capacity − Θ(1/log|F|)` (`Proxigap.Bracket`, `Proxigap.Cartography`) is
-real mathematics about a *per-field* quantity, but it does not bound the `δ*` of
-`Proxigap.Challenges`.  Read against that definition it degenerates to
-`δ* ≤ 1 − ρ`, which is what is proved here — now with the endpoint excluded.
+**Where the mismatch actually lies (corrected 2026-07-27).**  An earlier version
+of this docstring blamed `Proxigap.Bracket` and `Proxigap.Cartography` for
+describing the envelope as `δ* ≤ capacity − Θ(1/log|𝔽|)`.  That was aimed at the
+wrong target.  [ABF26] page 5 states the challenge **per code**:
+
+> *determine the largest `δ*_C ∈ [0,1]` such that `|Λ(C^{≡m}, δ*_C)| ≤ ε*·|F|`,
+> assuming `|F|` is sufficiently large so that such a `δ*_C` exists* …
+> *Ideally we could determine this `δ*_C` for every Reed–Solomon code
+> `RS[F,L,k]`, namely, for every choice of `F`, `L`, and `k`.*
+
+So the paper's `δ*_C` **is** field-dependent, `Bracket` and `Cartography` are
+correct about it, and the `Θ(1/log|𝔽|)` envelope is a bound on the right object.
+It is `Proxigap.Challenges.ListBoundHolds` — with its `∃ Q₀, ∀ F, Q₀ ≤ |F|`
+prefix — that is the outlier: it renders a per-code question as a uniform
+asymptotic one.  Everything above about the quantifier is a fact about *that
+rendering*, not about the prize.  See `G-TRANSCRIPTION` in
+`Proxigap/Domain/GAPS.md`.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 -/

@@ -995,3 +995,75 @@ Three different kinds of gain came out of one symmetry: a better *value*
 (sandwich). Only the first is what one expects from "apply the symmetry", and
 the second is the one that would be missed by inspection, since the bound's
 statement does not change at all.
+
+---
+
+## 23. Read the paper, not the rendering
+
+Asked whether the prize's authors knew about the attainment problem, I opened
+`2026-680.pdf` — which has been sitting in the repo root all along — instead of
+reasoning from `Challenges.lean`. The answer is more interesting than either
+"yes" or "no", and it cost me a published claim.
+
+### They flagged existence, for the right reason, and it isn't my issue
+
+Page 5, verbatim:
+
+> determine the largest `δ*_C ∈ [0,1]` such that `|Λ(C^{≡m}, δ*_C)| ≤ ε*·|F|`,
+> **assuming `|F|` is sufficiently large so that such a `δ*_C` exists**
+
+They anticipated non-existence explicitly. Their reason is the **bottom** end:
+if `|F| < 2^128` then `ε*·|F| < 1`, so no radius admits any list at all and
+`δ*_C` does not exist. That is a different phenomenon from the half-open set I
+found at the top.
+
+### And the top-end problem is ours, not theirs
+
+The subscript in `δ*_C` is not decoration:
+
+> Ideally we could determine this `δ*_C` for **every** Reed–Solomon code
+> `RS[F,L,k]`, namely, for every choice of `F`, `L`, and `k`. However, we are
+> mostly interested in … `k ≤ 2^40`, and **`|F| < 2^256`**.
+
+**The paper's quantity is per-code and its regime is bounded.**
+`Challenges.ListBoundHolds` renders it as `∃ Q₀, ∀ F, Q₀ ≤ |F| → ∀ L, …` — one
+rational, all large fields. For a *fixed* code the list size is a step function
+with jumps only at multiples of `1/n`, so "the largest `δ`" has an obvious grid
+reading and exists. Taking `|F| → ∞` smears the grid away and opens the set at
+the top. **The non-attainment is an artifact of the transcription.**
+
+### The claim I got wrong
+
+I wrote, in `G-NEGATIVE`, `Capacity.lean` and the ledger, that
+`Proxigap.Bracket` and `Proxigap.Cartography` were mis-framing the tower as
+bounding `δ*`, because `δ* ≤ capacity − Θ(1/log|𝔽|)` is field-dependent and
+`δ*` is not. **That was aimed at the wrong target.** The paper's `δ*_C` *is*
+field-dependent, so `Bracket` and `Cartography` bound exactly the right object
+and the `Θ(1/log|𝔽|)` envelope is correct. `Challenges.lean` is the outlier.
+All three files now say so.
+
+### What it changes downstream
+
+*The results get simpler, not weaker.* Per code, the endpoint refutation needs
+no number theory at all: any smooth-domain RS code with `C(n,k) > ε*·|F|` has
+`δ*_C < 1 − ρ`, and at rate `1/2` with `|F| < 2^256` that holds for every
+`n ≳ 135`. The Fermat family existed only to manufacture unboundedly large
+fields, which is a demand the transcription makes and the paper does not.
+`card_le_listSize_interleave_zero` and `choose_le_listSize_interleave_capacity`
+are already per-code statements; only the packaging was universal.
+
+*And the third divergence is the one to watch.* The rendering's `∀ L` lets an
+adversary pick `n ≈ |F|` after seeing `F`. That decoupling drove several of this
+session's conclusions — the "field-free bound versus field-scaled target"
+framing, and the claim that sharpening past the endpoint is equivalent to
+solving the prize. Those arguments are sound *about the rendering*. Whether they
+survive the per-code reading is now an open question, and the honest status of
+`G-NEGATIVE`'s sharpest conclusions is "proved about `ListBoundHolds`, not yet
+checked against `δ*_C`".
+
+### The lesson, which is not subtle
+
+The source document was in the repository for the entire session. Four rounds of
+theorems were proved against a transcription of it, and one published criticism
+pointed at the wrong file, because I read the Lean and inferred the paper.
+Formalizations are evidence about the formalizer.
