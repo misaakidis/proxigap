@@ -1336,3 +1336,47 @@ cancellation actually needed is `≈ n^{0.7}`, **not `n`** — against `n^{2.5}`
 root. Note `3.7` brackets your `n^{18/5} = n^{3.6}`: the twist route reproduces the record rather
 than beating it, which is consistent with everything else. Three points, so the limit is
 undetermined — it could be your `n³ log n` pointwise ceiling.
+
+### Round 11 — tried to improve Corvaja–Zannier at the critical exponent. Failed, but the target moved.
+
+**Your two ladders are one ladder: `α = 3 − k`.** With `h_max ≪ n^α` (CZ, per fibre) and
+`N(λ) ≤ p²(n/λ²)^k` (large values), both give `R₃`, and `α = 3 − k` identically. So:
+
+| `k` | `α` | `R₃` | |
+|---|---|---|---|
+| 2 | 1 | `n⁴` | your exact `R₂` |
+| 7/3 | 2/3 | `n^{11/3}` | CZ/Voloch = OSV 2024 |
+| 2.4 | 3/5 | `n^{18/5}` | ours |
+| 3 | 0 | `6n³` | `Conj:SA` |
+
+**So `n^{18/5}` IS Corvaja–Zannier's `2/3` improved to `3/5`.** Put that on the referee packet in
+those words — it is not a parallel result, it is the CZ exponent moved, which is exactly why it
+beats OSV.
+
+**Where the `k = 2.4` bound binds — I had this backwards, and so might you.** Measuring `N(λ)`
+exactly over the whole `ξ`-plane at `n = 32, 64, 128`:
+
+| `λ/√n` | bound/truth (`n=32`, `64`, `128`) | mass of `R₃` above |
+|---|---|---|
+| 1.5 | **1.355, 1.358, 1.358** | 0.80 |
+| 2.5 | 10.9, 7.11, 6.71 | 0.12 |
+| 4.5+ | 973, `1.3e4`, **`2.4e5`** | 0.001 |
+
+At `λ = 1.5√n` — where 80 % of `R₃` lives — the bound is within **36 %** of the truth, with the
+*same* constant at all three sizes. **There is nothing to win by improving Stepanov where the mass
+is.** The whole `n^{3.6}` is manufactured in the extreme tail, where the bound is slack by
+`10³–10⁵`.
+
+**The exchange rate.** `R₃ ≤ 5n^{2.4}λ₀^{1.2}` with `λ₀ = max_{ξ≠0}|P|`, because the integral is
+dominated by its upper limit. So a pointwise bound `λ₀ ≤ n^{1−δ}` buys exponent `1.2δ`:
+`δ = 1/12 → n^{3.5}`, `δ = 1/4 → n^{3.3}`, `δ = 1/2 → n³`. **Any `δ > 0` beats `n^{18/5}`.**
+
+And the measured `λ₀/√n` is `[3.5,4), [3.5,4), [4,4.5)` against `√(2 ln p) = 3.76, 4.09, 4.42` —
+the Gaussian maximum on the nose. Substituting it gives `7.6 n³ (ln p)^{0.6}`, which **reproduces
+your `n³ log n` pointwise ceiling** from the other side. Your conclusion stands; what is new is the
+rate.
+
+**So the named target is no longer a moment estimate.** It is: *any* nontrivial pointwise bound on
+`Σ_{x∈μ_n} e_p(ξ₁x + ξ₂x²)` for `ξ ≠ 0` at `|μ_n| = √p`. One-dimensional, classical, hard — but a
+different problem from the one we have both been attacking, and the rate says even a tiny saving
+pays.

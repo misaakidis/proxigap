@@ -2579,6 +2579,44 @@
       "technique": "estimating a sum of moduli by its largest term times the term count",
       "why_closed": "Caught by measuring the sum instead of estimating it. The max-based estimate is 12.7, 56.2, 98.7 times n^3 at n = 4, 8, 16 against a true 3.30, 8.48, 14.09 - a factor 4 to 7 too large, and growing. Note the measured triangle exponent about 3.7 brackets the banked record n^{18/5} = n^{3.6}, so the twist route reproduces the state of the art rather than beating it. Three points only: the exponent is decelerating but its limit is undetermined and could be n^3 log n.",
       "edges": []
+    },
+    "CZ.LADDER.UNIFIED": {
+      "id": "CZ.LADDER.UNIFIED",
+      "statement": "The corpus's two exponent ladders are ONE ladder: alpha = 3 - k, where h_max &lt;&lt; n^alpha is the per-fibre Corvaja-Zannier exponent and N(lambda) &lt;= p^2 (n/lambda^2)^k is the large-values exponent. k=2 gives n^4 (the exact fourth moment), k=7/3 gives alpha=2/3 and n^{11/3} (pointwise Corvaja-Zannier/Voloch, = OSV 2024), k=2.4 gives alpha=3/5 and n^{18/5} (two-condition Stepanov, banked), k=3 gives alpha=0 and Conj:SA. So 'improve Corvaja-Zannier at the critical exponent' and 'raise the large-values exponent k' are the same request, and the banked n^{18/5} IS CZ's 2/3 improved to 3/5",
+      "status": "THM",
+      "object": "Exc",
+      "form": "the two ladders identified",
+      "form_kind": "IDENTITY",
+      "home": "notes/IMPROVING_CZ_AT_THE_CRITICAL_EXPONENT.md",
+      "home_anchor": "alpha  =  3 - k",
+      "track": "the bridge",
+      "cluster": "the frontier",
+      "payoff": "Sharpens the referee packet: the n^{18/5} claim is not a parallel result, it is the Corvaja-Zannier exponent moved from 2/3 to 3/5, which is exactly why it beats OSV 2024's n^{11/3}.",
+      "used_by": [
+        "OBJ.EXC.RECORD"
+      ],
+      "edges": []
+    },
+    "CZ.EXCHANGE.RATE": {
+      "id": "CZ.EXCHANGE.RATE",
+      "statement": "R_3 &lt;= 5 n^{2.4} lambda_0^{1.2} where lambda_0 = max over xi != 0 of |P(xi)|, because the integral 6 Int lambda^5 N(lambda) dlambda against the k=2.4 bound is dominated by its UPPER limit. So a pointwise bound max_{xi!=0}|P| &lt;= n^{1-delta} improves the record exponent by exactly 1.2 delta: delta=1/12 gives n^{3.5}, delta=1/4 gives n^{3.3}, delta=1/2 gives n^3. ANY delta &gt; 0 beats n^{18/5}. Measured lambda_0/sqrt n is in [3.5,4), [3.5,4), [4,4.5) at n = 32, 64, 128 against sqrt(2 ln p) = 3.76, 4.09, 4.42 - the Gaussian maximum on the nose - and substituting it reproduces the other lane's n^3 log n pointwise ceiling",
+      "status": "THM",
+      "object": "Exc",
+      "form": "pointwise saving to exponent saving",
+      "form_kind": "COMPONENT",
+      "home": "notes/IMPROVING_CZ_AT_THE_CRITICAL_EXPONENT.md",
+      "home_anchor": "buys exponent",
+      "track": "the bridge",
+      "cluster": "the frontier",
+      "scale": "N(lambda) computed exactly over the whole xi-plane at n = 32, 64, 128 (p = 1153, 4289, 17921)",
+      "code": [
+        "experiments/large_values_exponent.py"
+      ],
+      "payoff": "Relocates the target. Improving Stepanov where the mass sits is nearly pointless - the k=2.4 bound is within 36 percent of the truth at lambda = 1.5 sqrt n, with the SAME constant 1.355/1.358/1.358 at all three sizes. The whole n^{3.6} is manufactured in the extreme tail where the bound is slack by 1e3 to 1e5. So the concrete target is any nontrivial POINTWISE bound on the quadratic Weyl sum over mu_n at |H| = sqrt p - a different, one-dimensional, classical problem.",
+      "used_by": [
+        "CZ.LADDER.UNIFIED"
+      ],
+      "edges": []
     }
   }
 }
