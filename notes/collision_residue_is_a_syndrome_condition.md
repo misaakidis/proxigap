@@ -65,11 +65,19 @@ and `102` orbits.** That is the strongest and best-supported signal in this note
 
 | `n` | collisions | `e₁ ∈ μ_n` | `p₂ ∈ μ_{n/2}` | either |
 |---|---|---|---|---|
-| 64 | 2496 | 384 (15.4 %) **×19.7** | 768 (30.8 %) ×78.8 | 1152 (46.2 %) |
-| 128 | 8320 | 640 (7.7 %) **×19.7** | 1792 (21.5 %) ×110.3 | 2432 (29.2 %) |
+| 64 | 2496 | 384 (15.4 %) ×19.7 | 768 (30.8 %) ×78.8 | 1152 (46.2 %) |
+| 128 | 8320 | 640 (7.7 %) ×19.7 | 1792 (21.5 %) ×110.3 | 2432 (29.2 %) |
+| 256 | 53248 | 4096 (7.7 %) **×39.4** | 9856 (18.5 %) ×189.5 | 13952 (26.2 %) |
 
-**`e₁ ∈ μ_n` is enriched `19.7×` at both scales — identical to three digits.** That stability, across a
-doubling of `n`, is stronger evidence than any single-scale excess in this note. And the condition is
+`[CORRECTED — I claimed the wrong thing here]` I wrote that `e₁ ∈ μ_n` is "enriched `19.7×` at both
+scales, identical to three digits", and called that stability "stronger evidence than any single-scale
+excess in this note". **`n = 256` breaks it: `×39.4`.** The rate went `15.4 → 7.7 → 7.7 %` while the
+random rate halved at each step, so the two equal `19.7`s were an artifact of the rate happening to
+halve once and then not. **The enrichment does not plateau — it grows**, which agrees with the residue
+ladder (`43 → 56 → 75×`) and is the honest form of the claim. This is the **seventh** two-scale
+coincidence this session to break at the third scale.
+
+And the condition is
 *largely disjoint from the relation families*: two thirds of the `e₁ ∈ μ_n` collisions (`256` of `384`
 at `n = 64`; `640` of `640` at `n = 128`) lie in the residue.
 
