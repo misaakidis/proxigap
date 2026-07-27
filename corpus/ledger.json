@@ -2788,7 +2788,10 @@
       "scale": "verified at n=12, w=2, a=4, p=37: brute-force subset enumeration and the xi-sum both give R_a = 597, difference 0.000e+00 (integer agreement); the Newton route rebuilding E_a from P(xi)..P(a xi) alone agrees to 4.97e-14 over 200 random xi. The false Cauchy-Schwarz reading was caught by the very next measurement, M/M_null = 0.639 at n=32, p=1153",
       "null": "Not a measurement - an identity proved by orthogonality over F_p^w, then verified by two independent computational routes. The control that it is not vacuous: the two routes share no code path (subset enumeration with syndrome hashing vs a chunked xi-grid with an elementary-symmetric convolution)",
       "payoff": "Replaces the uniform-syndrome null used by every PTE census in this corpus with an exact formula, and shows that bounding the PTE surplus and bounding the large values of P are the same problem - so PTE questions cannot be settled independently of Conj:SA-type input",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Weyl.lean: char_Ew_eq_prod (the bridge -- additivity of E_w gives multiplicativity of chi o E_w), Smooth.Ea / Ea_eq_esymm (E_a(chi) is the a-th elementary symmetric function of the character weights), Smooth.newton_Ea (E_a is an explicit polynomial in the Weyl sums P_chi(1..a)), Smooth.sum_fibreCard_mul_char (the Fourier transform of the fibre census IS E_a), Smooth.census_plancherel (identity (1): Sum_chi E_a E_a^- = |F|^w Sum_z h_z^2), Smooth.norm_Ea_newton_le (the transfer inequality). NO Weyl-sum bound is formalised -- these are the sockets, see G-BOUNDS in Proxigap/Domain/GAPS.md."
+      ]
     },
     "PTE.IDENTITY.REGIME": {
       "id": "PTE.IDENTITY.REGIME",

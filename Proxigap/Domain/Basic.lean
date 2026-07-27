@@ -165,6 +165,26 @@ theorem psum_biUnion {ι : Type*} [DecidableEq ι] {T : Finset ι} {b : ι → F
     (h : (T : Set ι).PairwiseDisjoint b) (r : ℕ) :
     psum (T.biUnion b) r = ∑ j ∈ T, psum (b j) r := Finset.sum_biUnion h
 
+/-- **`E_w` is additive over disjoint unions.**  This is the structural fact
+that makes the analytic half possible: because the syndrome is *additive*, any
+character of the syndrome group pulls back to a *multiplicative* weight on the
+domain (`Proxigap.Domain.Weyl`). -/
+theorem Ew_union {w : ℕ} {A B : Finset F} (h : Disjoint A B) :
+    Rigidity.Ew w (A ∪ B) = Rigidity.Ew w A + Rigidity.Ew w B := by
+  funext i
+  simpa [Rigidity.Ew, psum] using psum_union h ((i : ℕ) + 1)
+
+omit [DecidableEq F] in
+/-- `E_w` of the empty set is the zero syndrome. -/
+@[simp] theorem Ew_empty (w : ℕ) : Rigidity.Ew w (∅ : Finset F) = 0 := by
+  funext i; simp [Rigidity.Ew]
+
+omit [DecidableEq F] in
+/-- `E_w` of a singleton is the vector of its powers. -/
+theorem Ew_singleton (w : ℕ) (x : F) :
+    Rigidity.Ew w ({x} : Finset F) = fun j : Fin w => x ^ ((j : ℕ) + 1) := by
+  funext i; simp [Rigidity.Ew]
+
 omit [DecidableEq F] in
 /-- The syndrome map `E_w(M) = (p_1(M), …, p_w(M))` of `Proxigap.Rigidity`,
 expressed in `psum`. -/

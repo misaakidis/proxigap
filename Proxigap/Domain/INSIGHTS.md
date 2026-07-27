@@ -276,3 +276,56 @@ so the PTE excess *is* a measurement of the large values of the Weyl sum `P`.
 That is an identity over ℂ with additive characters — a different formalization
 project (mathlib has the character theory, but the `R_a = p^{−w} Σ_ξ |E_a(ξ)|²`
 orthogonality would need building). Recorded as a candidate, not attempted.
+
+## 12. The two halves are joined by one fact, and it is `E_w(A ⊔ B) = E_w(A) + E_w(B)`
+
+`G-WEYL` asked to connect the combinatorial half of this directory to the
+analytic half where every corpus bound lives. The whole connection turns out to
+be a single structural observation:
+
+> **The syndrome map is additive. Therefore any additive character of the
+> syndrome group pulls back along it to a multiplicative weight on the domain.**
+
+`χ(E_w M) = ∏_{x ∈ M} χ(E_w{x})` (`char_Ew_eq_prod`) is `Ew_union` plus
+`χ(a+b) = χ(a)χ(b)`, run over an induction — eight lines. Everything analytic
+is downstream of it *mechanically*:
+
+* the character sum over `a`-subsets is an **elementary symmetric function** of
+  the pointwise weights, because a sum over subsets of a product over elements
+  is what `e_a` is;
+* so **Newton applies**, and `E_a` is a polynomial in the power sums of those
+  weights — which are exactly the Weyl sums `P(ξ), P(2ξ), …, P(aξ)`;
+* and the Fourier transform of the fibre census **is** that same `E_a`
+  (`sum_fibreCard_mul_char`), because summing `χ(E_w M)` fibrewise is summing
+  `h_z χ(z)`.
+
+`notes/THE_PTE_NULL_WAS_WRONG.md` calls this `PTE.EXCESS.IS.WEYL` and phrases
+it as a discovery — *"the PTE side-quest and the main object are one object"*.
+It is not a coincidence to be discovered; it is forced by additivity, and once
+stated that way there is nowhere else it could have gone.
+
+**The reusable form of the observation:** *the analytic half exists because the
+combinatorial invariant is a group homomorphism.* Any statistic that is
+additive over disjoint unions has a Fourier theory attached to it for free, and
+any that is not, does not. That is a triage rule for proposing new invariants —
+check additivity first, because it decides whether the analytic toolkit is
+available at all.
+
+### What the chain does and does not buy
+
+Composing `norm_Ea_newton_le` → `census_plancherel` →
+`Energy.lambdaMax_pow_le_moment` gives, in Lean:
+
+```text
+    bound the Weyl sums  ⟹  bound Σ_z h_z²  ⟹  bound Λ_max ,
+```
+
+with the loss being **exactly** the square root that entry 6 identified and
+`GAP.SA.TO.C1` records. So the corpus's ℓ²/ℓ^∞ complaint and its
+"bound the Weyl sums" programme are now visibly the *same* chain, and the
+square root is visibly its only leak.
+
+What is *not* bought: any actual bound. `newton_Ea` is a socket. Nothing is
+plugged into it, and nothing will be until an exponential-sum estimate is
+formalized (`G-BOUNDS`). The bridge was missing infrastructure; what is left is
+missing mathematics, and it is worth being clear which is which.

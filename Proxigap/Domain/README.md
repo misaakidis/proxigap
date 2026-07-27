@@ -41,6 +41,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Elimination` | `E_w` injective on sets of size `≤ w`; `Λ_max ≤ B·2^{(B−1)d}` | `IT.INJECTIVITY`, `MILE.TBLOCK` |
 | `Energy` | `Σ_z h_z = C(n,m)`; `Λ_max^r ≤ Σ h_z^r`; the tail split | `REFRAME.NOMAX`, `T3.MOMENT.BAR`, `SA.TAILSPLIT`, `GAP.SA.TO.C1` |
 | `Locator` | `E_w(M) = E_w(M') ⟺ deg(σ_M − σ_{M'}) < k` — a fibre is a coset of `RS_k`; and `e ⇒ p` unconditionally | `notes/THE_MECHANISM.md` |
+| `Weyl` | `χ(E_w M) = ∏ ε_χ(x)`; `Σ_z h_z χ(z) = E_a(χ)`; Newton in the Weyl sums; Plancherel | `PTE.EXCESS.IS.WEYL`, `G-WEYL` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
 | `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, the condensate realised, and a closed numeric bracket | — |

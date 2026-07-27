@@ -185,7 +185,7 @@ about a sample, and the sample was not chosen to include the extremal points.
 
 ---
 
-## `G-WEYL` **[L]** — the Fourier side of the census is not formalized
+## `G-WEYL` **[L]** — ~~the Fourier side of the census is not formalized~~ **CLOSED**
 
 `notes/THE_PTE_NULL_WAS_WRONG.md` `(1)`/`(2)` give the exact orthogonality
 identity `R_a = p^{−w} Σ_{ξ} |E_a(ξ)|²`, and `§1.1b` shows `E_a(ξ)` is a
@@ -200,6 +200,42 @@ here and the analytic half where every actual bound lives — are not connected
 in Lean, and the identity that connects them on paper is the natural bridge.
 Building it needs the `p^{−w} Σ_ξ` orthogonality over `ZMod p` characters,
 which mathlib supports but which nothing here sets up.
+
+**Closed 2026-07-27** by `Proxigap/Domain/Weyl.lean`. The chain is:
+
+```text
+  char_Ew_eq_prod          χ(E_w M) = ∏_{x∈M} ε_χ(x)         additivity ⇒ multiplicativity
+  sum_fibreCard_mul_char   Σ_z h_z·χ(z) = E_a(χ)             census = Fourier object
+  newton_Ea                a·E_a = Σ (−1)^{i} E_i · P_χ(j)   E_a is a polynomial in Weyl sums
+  norm_Ea_newton_le        a‖E_a‖ ≤ Σ ‖E_i‖·‖P_χ(j)‖         the transfer inequality
+  census_plancherel        Σ_χ E_a·E_a⁻ = |F|^w · Σ_z h_z²   the note's identity (1)
+```
+
+and it composes with `Energy.lambdaMax_pow_le_moment` (`Λ_max² ≤ Σ_z h_z²`) to
+give the full statement the corpus always argued informally: **a bound on the
+Weyl sums bounds `Λ_max`, losing exactly one square root and nothing else.**
+
+**What remains open is not the bridge but the input.** No Weyl-sum bound is
+formalized — not Weil, not Deligne, not the tilted-Halász route. `newton_Ea`
+and `norm_Ea_newton_le` are the sockets those plug into; nothing is plugged in.
+That is now `G-BOUNDS` below, and it is a different kind of gap: the bridge was
+missing infrastructure, this is missing mathematics.
+
+---
+
+## `G-BOUNDS` **[L]** — no analytic bound is formalized, only the socket for one
+
+`Weyl.lean` says exactly what a Weyl-sum bound buys. It supplies none. The
+corpus's actual analytic inputs — Weil's `|T_j(ξ)| ≤ 2√p` (`SA.WEIL.LEMMAS`),
+the exact fourth moment `Σ_ξ |T_j|⁴ = p²(2(p−1)²−(p−1))` (Lemma M4), Deligne's
+generic saving behind `V.FIXED.D` — are all `[THM]` on paper and absent here.
+
+Formalizing any of them is a substantial project in its own right (Weil needs
+algebraic geometry mathlib does not have in usable form). The honest reading:
+this directory can now *state* conditional theorems of the form "if the Weyl
+sums are bounded by `Λ` then `Λ_max` is bounded by `f(Λ)`", and every such
+theorem will remain conditional until someone formalizes an exponential-sum
+bound.
 
 ---
 

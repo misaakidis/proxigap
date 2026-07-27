@@ -13,7 +13,8 @@ Aggregator.  The dependency order is the mathematical order:
       │           └── Elimination   E_w injective on small sets        [IT.INJECTIVITY]
       │                 └── Targets  the open problems as Props
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
-      └── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
+      ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
+      └── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
 ```
 
 Start at `Proxigap/Domain/Basic.lean`; `Proxigap/Domain/Targets.lean` is where
@@ -28,6 +29,7 @@ import Proxigap.Domain.PTE
 import Proxigap.Domain.Condensate
 import Proxigap.Domain.Elimination
 import Proxigap.Domain.Energy
+import Proxigap.Domain.Weyl
 import Proxigap.Domain.Targets
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Instances
