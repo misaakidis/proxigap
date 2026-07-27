@@ -1,11 +1,19 @@
 # The PTE null was wrong — the excess is the **syndrome variance**, and the syndrome variance is **Weyl mass**
 
 *2026-07-27. This note closes the non-block-PTE side-quest by doing what should have been done at the
-start: deriving the null instead of assuming it. The uniform-syndrome null used throughout
-`notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md` is **provably a strict lower bound**, and the exact
-correction term is a Weyl-sum functional of the very object the milestone is about. Scripts:*
-`experiments/pte_excess_is_weyl_mass.py`, `experiments/pte_syndrome_variance.py`,
+start: deriving the null instead of assuming it. The uniform-syndrome null used throughout*
+`notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md` *is wrong in **both** directions — it credits overlaps
+that rigidity forbids, and it misses the combinatorial multipliers that make one small solution
+worth tens of thousands of collisions. What replaces it is exact: a size decomposition whose leading
+term is a `p`-independent coset floor, and a remainder that is a Weyl-sum functional of the very
+object the milestone is about. Scripts:* `experiments/pte_excess_is_weyl_mass.py`,
+`experiments/pte_collision_decomposition.py`, `experiments/pte_syndrome_variance.py`,
 `experiments/nonblock_pte_cross_prime.py`.
+
+> **A correction lives inside this note (§1.1).** Its first version claimed Cauchy–Schwarz makes the
+> uniform null a strict *lower* bound. That was published and is false; the next measurement gave
+> `M/M_null = 0.639`. §1.1 states what is true instead. The identities `(1)` and `(2)` were never at
+> issue — they are exact and verified — only the reading of them.
 
 ---
 
@@ -16,10 +24,11 @@ correction term is a Weyl-sum functional of the very object the milestone is abo
 | 1 | non-block disjoint PTE pairs at `8/14` window primes vs a uniform null of `1.34` | `[MEASURED]` |
 | 2 | so it is a **construction** | **wrong** — the pairs at different primes are different objects (§3) |
 | 3 | so it is a **conditional family**, present iff `p` satisfies some arithmetic condition | **wrong** — §4 |
-| 4 | the **null** was wrong; the excess is forced, exact, and equal to the syndrome variance | `[THM]` §1–2 |
+| 4 | the **null** was wrong; Cauchy–Schwarz makes the surplus forced | **wrong** — §1.1, my own error, caught by measurement |
+| 5 | the null is wrong in both directions; `M` decomposes by size with a coset floor | `[THM]` §1.2–1.3, verified exactly |
 
-Steps 2 and 3 were both theories advanced before the derivation that tests them. Step 4 is the
-derivation. It takes half a page and it dissolves the question.
+Steps 2, 3 and 4 were all theories advanced before the derivation that tests them — including step 4,
+which was the *correction* to steps 2 and 3. Step 5 is the derivation. It dissolves the question.
 
 ## 1. `[THM]` The exact identity
 
@@ -47,20 +56,27 @@ and, splitting off `ξ = 0` where every `ε` is `1` and `E_a(0) = C(n,a)`,
 **Verified**, two independent routes (subset enumeration vs. the `ξ`-sum), at `n=12, w=2, a=4,
 p=37`: both give `R_a = 597`, integer agreement, difference `0.000e+00`.
 
-### 1.1 Two consequences, neither of them guessed
+### 1.1 `[CORRECTION]` What Cauchy–Schwarz does **not** give
 
-**(a) The uniform null is a strict lower bound.** The second term of `(2)` is a sum of
-non-negative terms. Equivalently and more transparently: `R_a = Σ_s N(s)²` where `N(s)` counts
-`a`-subsets with syndrome `s`, and by Cauchy–Schwarz *any* non-uniformity of the syndrome
-distribution **increases** collisions. So
+> **This subsection replaces a false claim.** I wrote, and committed, that `(2)` makes the uniform
+> null *a strict lower bound on the collision count*, "so an observed surplus is forced". **That is
+> wrong, and the very next measurement said so**: at `n=32, w=4, a=10, p=1153` the true collision
+> count is `M = 752` against a uniform null of `1177` — a ratio of `0.639`, i.e. **below**.
+
+The bound `R_a ≥ C(n,a)²/p^w` is real but **vacuous** whenever `p^w ≫ C(n,a)`, because the
+*diagonal* `A = B` alone already contributes `C(n,a)`, which is far larger. Writing
+`R_a = C(n,a) + 2M` with `M` the off-diagonal (unordered, `A ≠ B`) count, `(2)` says
 
 ```text
-   R_a  ≥  C(n,a)² / p^w      always,   with equality iff the syndrome distribution is exactly flat.
+   2M  =  C(n,a)²/p^w  −  C(n,a)(1 − p^{−w})  +  Exc ,     Exc := p^{−w} Σ_{ξ≠0} |E_a(ξ)|² ≥ 0
 ```
 
-**An observed surplus of PTE solutions over the random-syndrome count is therefore not evidence of
-anything. It is forced.** Every PTE census in this corpus has been compared against a null that is
-provably too small.
+so `M ≥ M_null` **iff** `Exc ≥ C(n,a)(1 − p^{−w})`. And since `R_a ≥ C(n,a)` already forces
+`Exc ≳ C(n,a)`, the comparison is a **second-order** question that Cauchy–Schwarz cannot settle in
+either direction. `(1)` and `(2)` are exact and stand; the *interpretation* did not.
+
+What replaces it is §1.2, which is a derivation rather than an inequality — and which shows the
+uniform null is wrong in **both** directions at once.
 
 **(b) The excess is a Weyl functional — the same Weyl sums as the milestone.** Newton's identities
 give `a·E_a = Σ_{j=1}^{a} (−1)^{j−1} E_{a−j} · p_j` with power sums
@@ -78,6 +94,75 @@ where `P` is **the** Weyl sum over `μ_n` whose large values `Λ_max`, `R₃` an
 > The PTE side-quest and the main object are **one object**. The PTE excess over the uniform null
 > *is* a measurement of the non-randomness of `P` on `μ_n`. There was never a separate "second
 > family" question to answer — the surplus is the milestone's own object seen from the other side.
+
+## 1.2 `[THM]` Why the uniform null fails, derived — rigidity and the size decomposition
+
+**Lemma (rigidity).** *Two **disjoint** `m`-subsets of `μ_n` with equal power sums `p_1,…,p_w`
+satisfy `m ≥ w+1`.*
+
+*Proof.* If `m ≤ w` then equality of `p_1,…,p_m` gives, by Newton's identities (char `p > m`),
+equality of `e_1,…,e_m`; the monic locator polynomials `∏_{x∈A}(X−x)` and `∏_{x∈B}(X−x)` therefore
+coincide, so `A = B`, contradicting disjointness. `∎`
+
+**Decomposition.** Every colliding pair `{A,B}` of `a`-sets splits as `A = S ⊔ A′`, `B = S ⊔ B′`
+with `S = A ∩ B`, and `A′, B′` **disjoint** `(a−t)`-sets with equal power sums, `t = |S|`.
+Conversely a disjoint matching pair of `a′`-sets occupies `2a′` elements and admits `C(n−2a′, a−a′)`
+choices of `S`. Hence, with `D(m) :=` # unordered disjoint matching pairs of `m`-subsets of `μ_n`,
+
+> ### `(*)`   `M  =  Σ_{a′ = w+1}^{a}  D(a′) · C(n − 2a′,  a − a′)`
+
+the sum starting at `w+1` by the lemma. **Verified exactly** at `n=12, w=2, a=4`:
+`D(3)=6`, `D(4)=3`, multipliers `C(6,1)=6` and `C(4,0)=1`, so `(*)` gives `6·6 + 3·1 = 39` — the
+independently computed `M`.
+
+### The two directions in which the uniform null is wrong
+
+| | mechanism | direction |
+|---|---|---|
+| **forbidden overlaps** | every overlap `t > a−w−1` is structurally impossible, yet the flat model gives it positive mass — at `n=12,w=2,a=4` that is `2.01` of the null's `4.96`, against `0` observed | null **too high** |
+| **combinatorial multipliers** | one small solution carries a multiplier: a single disjoint `5`-pair at `n=32, w=4` contributes `C(22,5) = 26334` collisions by itself | null **too low** |
+
+Measured at `n=12, w=2, a=4, p=157`, null share against observation by overlap `t`:
+
+```text
+     t = 0 :  null 0.70   observed  3        t = 2 :  null 1.68   observed 0   [forbidden]
+     t = 1 :  null 2.25   observed 36        t = 3 :  null 0.32   observed 0   [forbidden]
+                                             t = 4 :  null 0.01   observed 0   [forbidden]
+```
+
+Neither direction is a small correction, and they do not cancel. **The uniform null is not a bound
+of either sign — it is simply the wrong model**, and the ratio `M/M_null` is not a meaningful
+statistic. At `n=32, w=4, a=10` it measures `0.639` at `p=1153` and `5.313` at `p=1217`: it is not
+even stable, so "the family appears at 6× the chance rate" was never a well-defined statement.
+
+## 1.3 `[THM]` The coset construction — which *derives* the block family and generalises it
+
+**Lemma (cosets).** *If `d | n` and `d > w`, then for any coset `C` of `μ_d ⊂ μ_n` and any
+`1 ≤ r ≤ w`, `Σ_{x∈C} x^r = 0`.* *Proof.* `Σ_{x∈cμ_d} x^r = c^r Σ_{ζ∈μ_d} ζ^r`, and the inner sum
+vanishes unless `d | r`, which is impossible for `1 ≤ r ≤ w < d`. `∎`
+
+Hence **any two distinct cosets of `μ_d` match**, giving `D(d) ≥ C(n/d, 2)` — and more generally any
+two disjoint unions of `k` cosets match, giving solutions at every size `kd`. Verified:
+
+```text
+   n=12, w=2 :  D(3) = 6 = C(4,2)     D(4) = 3 = C(3,2)     D(5) = 0     D(6) = 3
+   n=16, w=3 :  D(4) = 6 = C(4,2)     D(5) = D(6) = D(7) = 0             D(8) = 3
+   n=32, w=4 :  d = 8 is the least divisor of n exceeding w  ->  D(8) ⊇ C(4,2) = 6 blocks
+```
+
+each stable across primes. So the corpus's "block family, `C(B,2)` of them" is the `d = d₀` case of
+this lemma, and `PTE.IDENTITY.REGIME` §2.1 identifies it as the whole `p → ∞` limit at `n=12`.
+
+> ### `[CAVEAT for non-2-power `n`]` The relevant `d` is the **least divisor of `n` exceeding `w`**,
+> not the least *power of two* exceeding `w`. For `n` a power of two these coincide, which is why
+> `d₀` has been adequate. They differ in general: at `n=20, w=2` the divisor `d=5` gives a second
+> coset family `D(5) ≥ C(4,2) = 6` alongside `d=4`'s `C(5,2) = 10`, and the measured `D` there is
+> larger still and **`p`-dependent** (`D(4) = 10, 50, 50` and `D(5) = 216, 146, 76` at
+> `p = 401, 421, 461`) — a genuinely conditional family, of the kind wrongly hypothesised at `n=32`.
+> Its mechanism is visible: at `n=20, w=2` a negation-closed set (a union of `μ_2`-cosets `{x,−x}`)
+> has `p_1 = 0` automatically and `p_2 = 2Σx²`, so `w=2` conditions on `μ_20` collapse to **one**
+> condition on `μ_10` — the same collapse as the other lane's `B = −A` type-I stratum. This is a
+> lead for the other lane, not for `n=32` (`w=4` there does not collapse the same way).
 
 ## 2. `[MEASURED]` What `p → ∞` actually does: the count tends to the BLOCKS
 
@@ -181,11 +266,53 @@ regardless of the number:
 * the only thing shared across those primes is a *rate*, and `(2)` says the rate is the syndrome
   variance, which is a property of `μ_n` and `w` — **not** of `p`.
 
-### 4.1 `[PENDING]` The inflation factor
+### 4.1 `[MEASURED]` The collision count at `n = 32`, and the block floor
 
-`M/M_null` at each of the fourteen primes, including the six with no disjoint pair. If it is a smooth
-factor of the same size everywhere, `8/14` is ordinary fluctuation around a correctly normalised
-mean and nothing is left to explain. If it spikes at exactly the eight, it is not.
+Exact `Σ_s N(s)²` off the census sort, `M = (Σ_s N(s)² − C(n,a))/2`:
+
+| `p` | `M` (true) | `M_null` (uniform) | `M/M_null` | `M − 720` | max `N(s)` |
+|---|---|---|---|---|---|
+| 1153 | 752 | 1177.4 | 0.639 | 32 | 3 |
+| 1217 | 5040 | 948.6 | 5.313 | 4320 | 3 |
+| 1249 | 31152 | 855.1 | 36.432 | 30432 | 3 |
+| 1409 | 960 | 528.0 | 1.818 | 240 | 3 |
+| 1601 | **720** | 316.7 | 2.273 | **0** | 3 |
+| 1697 | **720** | 250.9 | 2.869 | **0** | 3 |
+| 1889 | 736 | 163.4 | 4.504 | 16 | 3 |
+
+Three things are visible at once and none of them is the uniform null:
+
+1. **There is an exact floor at `M = 720`,** attained at `p = 1601` and `p = 1697`. And
+   `720 = 6 · C(16,2) = C(4,2) · C(n−2·8, 10−8)` — the `d = 8` coset family of §1.3 fed through the
+   decomposition `(*)`. The floor is `p`-independent and **derived**, while `M_null` falls from
+   `1177` to `163` across the same range. So `M/M_null → ∞` by construction; the ratio measures the
+   null's decay, not the data.
+2. **The `M/M_null` column is not a statistic.** It ranges over `0.64 … 36.4` with no trend. The
+   `36.4` at `p = 1249` is one small solution: `M − 720 = 30432`, and a single disjoint `5`-pair
+   carries the multiplier `C(22,5) = 26334`.
+3. **`max N(s) = 3` at every prime.** No syndrome carries four subsets. Per `MILE.PTE` the milestone
+   is accumulation, and accumulation to `4` is what would move `Λ_max`. It does not happen anywhere
+   in this sweep.
+
+And the decomposition `(*)` is confirmed directly at the deployed parameters. Measuring every `D(a′)`
+independently at `p = 1153`:
+
+```text
+      p     D(5)  D(6)  D(7)  D(8)  D(9)  D(10)     M from (*)      M measured
+   1153        0     0     0     6     0     32            752             752
+```
+
+`D(8) = 6` is exactly the `μ_8`-coset family and nothing else; `D(5) … D(7)` and `D(9)` are empty;
+the `32` at `a′ = 10` are the accidents the original sweep saw. `6·120 + 32·1 = 752`. **The two
+routes agree exactly**, so the collision count at `n=32, w=4, a=10, p=1153` is completely accounted
+for: blocks plus one orbit of accidents, with no unexplained residue.
+
+> ### `[FINDING]` `PTE.BLOCK.FLOOR`
+> At `n=32, w=4, a=10` the collision count is `M = 720 + (accidents)`, where `720` is the `μ_8`-coset
+> family through the size decomposition, and the accidents are dominated by whichever *smallest*
+> solution happens to exist at that prime, because the multipliers `C(n−2a′, a−a′)` grow so fast.
+> The "`8/14` primes" of the original sweep is the `a′ = 10` term of `(*)` — the term with
+> multiplier `1`, i.e. the **least** consequential one.
 
 ## 5. What this does and does not do to the milestone
 
@@ -208,7 +335,13 @@ the milestone is about **accumulation** (four or more members on one syndrome), 
 | claim | tag |
 |---|---|
 | `R_a = p^{−w} Σ_ξ \|E_a(ξ)\|²` | **[THM]** — verified exactly, two routes |
-| the uniform null `C(n,a)²/p^w` is a strict lower bound on `R_a` | **[THM]** — Cauchy–Schwarz |
+| the uniform null is a strict lower bound on the collision count | **[FALSE]** — §1.1; measured `M/M_null = 0.639` at `p=1153` |
+| rigidity: disjoint matching `m`-sets need `m ≥ w+1` | **[THM]** — Newton |
+| `M = Σ_{a′} D(a′)·C(n−2a′, a−a′)` | **[THM]** — verified exactly, `n=12` |
+| cosets of `μ_d`, `d\|n`, `d>w` match; `D(d) ≥ C(n/d,2)` | **[THM]** — derives the block family |
+| the relevant `d` is the least **divisor** of `n` above `w`, not the least power of two | **[THM]** — equal for 2-power `n` |
+| `M` has the exact `p`-independent floor `720 = 6·C(16,2)` at `n=32,w=4,a=10` | **[MEASURED]** attained at `p=1601,1697` |
+| `max N(s) = 3` at all seven primes measured — no syndrome carries four subsets | **[MEASURED]** |
 | `E_a(ξ)` is a polynomial in `P(ξ),…,P(aξ)` | **[THM]** — Newton; verified to `5×10⁻¹⁴` |
 | `R_a(p)` stabilises past a threshold to the count of `Z[ζ_n]` identities | **[MEASURED]** `n=12`, 13 primes |
 | among disjoint pairs that stable set is exactly the blocks, `C(B,2)` of them | **[MEASURED]** `n=12` |
