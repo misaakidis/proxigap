@@ -3055,6 +3055,22 @@
       "why_closed": "The tensor is diagonal in the domain where the target lives, so its spectral radius is the target restated rather than a handle on it; and the l^p to l^infinity step it would supply is GAP.SA.TO.C1, where interpolation is already known to lose against the free bound. The SOS or SDP alternative is a lane the corpus has already measured vacuous at levels 1 and 2",
       "null": "Not applicable - a literature and technique assessment, checked against the corpus's own records rather than asserted. The specific checks: GAP.SA.TO.C1 for the interpolation loss, and a search of notes/ which returned sos6_sdp_levels12_vacuous.md, sdp3_interpretation_and_controls.md and GAP_LEDGER.md section G5 for the SOS lane",
       "edges": []
+    },
+    "NEG.PARTITION.CANCELLATION": {
+      "id": "NEG.PARTITION.CANCELLATION",
+      "statement": "CLOSED / NO ROUTE: bounding the PTE count by exhibiting cancellation in sum_{xi != 0} Z(xi), where Z(xi) = prod_{x in mu_n}(1 + 2 cos(2 pi Q_xi(x)/p)). Ranked most promising, taken, and closed on three counts. (1) CIRCULAR: sum_{xi != 0} Z(xi) = p^w T - 3^n is an IDENTITY, so asking how much cancellation there is is asking for T - the same failure mode as NEG.LARGESIEVE.TJ. (2) THE REGIME IS UNREACHABLE: past the counting threshold T is O(1) (the coset floor) while sum|Z|/p^w ~ c^n, so the cancellation factor is FORCED to be about T/c^n, derived rather than discovered; and being past the threshold needs w &gt; 0.79 n / log_2 n, making the xi-grid astronomical (at n=24 it needs w &gt;= 5, i.e. 577^5 = 6.4e13 points). Every measurement obtained is therefore in the GAS regime, where T is huge and positive and no cancellation is expected - the null was tested where it could never apply, and duly gave |sum Z|/sum|Z| = 0.3 to 0.75 against a predicted c^-n falling to 1.7e-4. (3) max_{xi != 0}|Z(xi)| IS A SAMPLING MAXIMUM, not an arithmetic invariant: at fixed n and growing p it rises steadily (n=16: 0.45, 0.58, 1.50, 1.66, 2.48 times 10^6 at p = 257, 337, 353, 401, 433) with no p-stable value, so a union bound on it has no content uniform in p. KEPT FROM THE ATTEMPT, all exact: E[Z] = 1 under iid uniform phases (so the null predicts T = 1 + 3^n/p^w, the 1 being the trivial pair); E[log|Z|] = 0 because the Mahler measure of 1 + x + x^2 is 1, both roots lying on the unit circle, so a typical Z is e^{o(n)} with no energetic bias; and E|1 + 2 cos| = 1/3 + 2 sqrt(3)/pi = 1.435991, giving sum_{xi != 0}|Z| ~ p^w c^n, verified within a factor 16 over n = 8 to 24",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "cancellation in the partition-function sum",
+      "form_kind": "LENS",
+      "home": "notes/PARTITION_FUNCTION_AND_THE_THREE_LENSES.md",
+      "home_anchor": "The \"pure cancellation\" direction, taken and closed",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "seeking cancellation in the xi-sum of the partition function as a route to bounding the PTE count",
+      "why_closed": "The xi-sum is an exact rewriting of the count, so the cancellation is the answer restated; past the counting threshold its magnitude is forced by T being O(1) rather than being an independent fact; and the regime is not reachable by direct summation because w &gt; 0.79 n/log_2 n makes p^w astronomical. The one quantity a union bound could use, max|Z| over xi != 0, is a sampling maximum with no p-uniform value",
+      "null": "Three constants were derived and fixed BEFORE the measurement - E[Z] = 1, E[log|Z|] = 0, E|V| = 1/3 + 2 sqrt(3)/pi - and the measurement adjudicated them: the absolute-sum prediction sum|Z| ~ p^w c^n held within 16x, and the cancellation prediction c^-n failed by three orders of magnitude. The failure is explained rather than merely recorded: all reachable parameters are below the counting threshold",
+      "edges": []
     }
   }
 }
