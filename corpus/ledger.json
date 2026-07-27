@@ -2665,6 +2665,30 @@
         "CZ.EXCHANGE.RATE"
       ],
       "edges": []
+    },
+    "MILE.NONBLOCK.SPORADIC": {
+      "id": "MILE.NONBLOCK.SPORADIC",
+      "statement": "The 32 non-block disjoint PTE pairs at n=32, p=1153, w=4, a=10 form exactly ONE dilation orbit of size 32 = n, i.e. their stabiliser is TRIVIAL - the signature of a single sporadic solution replicated by dilation, not of a second structured family. The discriminator is stabiliser size, not orbit count: the blocks have stabiliser mu_{d_0} of order 8 and hence orbits of sizes 4 and 2 (C(4,2) = 6 = 4+2), while a structured family with free parameters (like the other lane's swap family) gives many orbits. The representative A = {0,1,2,5,6,12,20,24,25,29}, B = {3,4,7,8,16,18,22,27,28,31} fails every structural test: neither side negation-closed, B is not -A, B is not a translate of A, neither lies in a coset of any mu_{n/2^j}",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "structure of the non-block solutions",
+      "form_kind": "COMPONENT",
+      "home": "notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md",
+      "home_anchor": "One orbit, trivial stabiliser",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "one prime, p = 1153; the enumeration is C(32,10) = 6.45e7 per prime",
+      "null": "any single solution has SOME block-occupancy profile, so the observed '0,2-balanced / 1,3-swapped' shape is not evidence of a mechanism on its own; recurrence across primes is the discriminator",
+      "code": [
+        "experiments/decode_nonblock_pte.py"
+      ],
+      "payoff": "Bears directly on 'the blocks are the only structured family' and on the Kurlberg-Rudnick precedent that a second symmetry is how random-wave statistics fail. On the evidence available these are accidents, which is consistent with the milestone.",
+      "note": "ONE PRIME ONLY, and the recurrence test across window primes was still running when this was recorded - that test is the decisive datum and is the cheapest open item on the milestone. Also note the milestone is about ACCUMULATION not existence: even a genuine second family of pairs would raise Lambda_max only if it piled four or more members onto one syndrome.",
+      "used_by": [
+        "MILE.PTE.CENSUS",
+        "MILE.PTE"
+      ],
+      "edges": []
     }
   }
 }
