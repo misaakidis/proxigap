@@ -56,12 +56,17 @@ shrinking:**
 |---|---|---|---|---|
 | 64 | 49 | 2496 | 1280 (**51.3 %**) | 1216 (48.7 %) |
 | 128 | 68 | 8320 | 2944 (**35.4 %**) | 5376 (64.6 %) |
+| 256 | 133 | 53248 | 15360 (**28.8 %**) | 37888 (71.2 %) |
 
-So the swap family is roughly **half** the collision set at `n = 64` and **a third** at `n = 128`, not
-the 68–88 % the hot primes suggested. Worse for the headline: there are primes where the family is
-**empty and every collision is non-swap** — `p = 5441` at `n = 64` (all 128), `p = 17921` at `n = 128`
-(all 384). **I titled this note "the dominant family" on three hand-picked primes; that was wrong,
-and the trend is against it.** `[n = 256 full window still running.]`
+So the swap family is **half, then a third, then under 30 %** — and the share is decaying, fitted
+`≈ n^{−0.42}`. Per prime the family grows like `n^{1.13}` while the total grows like `n^{1.55}`.
+Worse for the headline: there are primes where the family is **empty and every collision is non-swap**
+— `p = 5441` at `n = 64` (all 128), `p = 17921` at `n = 128` (all 384). And the hot prime `65537` is
+70 % swap, which is exactly why my hand-picked sample misled me.
+
+> **I titled this note "the dominant family" on three hot primes. It is not dominant, it is a
+> shrinking minority, and on this trend Theorem N asymptotically disposes of a vanishing fraction of
+> the collision set.**
 
 At `3∣n` the family is small (4.8 %) because there the count is dominated by Theorem D's torsion
 coset — a different mechanism, as expected.
@@ -100,17 +105,21 @@ stuck behind all along.
 
 ## 4. What this does and does not do
 
-**Does.** It is the second stratum bounded unconditionally, after Theorem K's type-I, and a
-substantial one — a third to a half of the collision set over full windows. It also explains, in one line, why the trivial
+**Does.** It is the second stratum bounded unconditionally, after Theorem K's type-I. It also explains, in one line, why the trivial
 bound is `n⁴` and the truth is not: the parameter count. And it gives the corpus its **first explicit
 construction of collisions** at `n = 2^v`; everything previously banked was either a classification
 (Theorem D) or an involution (Lemma 5), both of which are special cases or neighbours of this one.
 
-**Does not.** The residue is a positive proportion, so Conj:SA is not closed. The honest statement is
-that we have moved from "bound all collisions" to "bound the collisions that are *not* of swap type",
-having disposed of the majority. Whether the residue is genuinely harder or merely un-analysed is the
-open question, and the measurement in §2 is at three primes — the full-window residue fractions are
-being computed.
+**Does not.** The residue is not merely a positive proportion, it is a **growing** one — 71 % at
+`n = 256` and rising. So Conj:SA is untouched in the limit: we have disposed of a stratum that is
+itself vanishing. The honest accounting is that Theorems K and N together handle the families with
+`⩽ 3` free parameters, and the whole conjecture lives in the 4-parameter generic stratum, whose
+trivial bound is `n⁴` and whose truth is `n²`.
+
+**The transferable part is the parameter count, not the family.** `3` parameters gives `n³` for free;
+`4` gives the `n⁴` wall. That is the cleanest statement of what the factor `n` *is*, and it converts
+the search into a concrete one: **find further sub-families with at most three free parameters, or
+show the generic stratum secretly has three.** Theorem M is one such family; type I is inside it.
 
 `[WHERE IT CAME FROM — a note on method]` The relation search that produced this was **twice
 underpowered before it worked**: first the 72-orderings-per-collision inflation made every relation
@@ -128,7 +137,7 @@ than to the anomalous subtorus family I was looking for.
 |---|---|
 | **Thm M: `A = {x, c/x, τ}`, `B = {y, c/y, σ}` collide, `σ = x+c/x`, `τ = y+c/y`** | **[THM + verified, 0 failures]** |
 | every constructed pair appears in the independent census | **[MEASURED]** |
-| `[CORRECTED]` full windows: **51.3 % at `n=64`, 35.4 % at `n=128`** — not the 68–88 % of hot primes | **[MEASURED — full windows]** |
+| `[CORRECTED]` full windows: **51.3 / 35.4 / 28.8 %** at `n = 64/128/256`, decaying `≈ n^{−0.42}` | **[MEASURED — full windows]** |
 | some primes have **no** swap collisions at all (`p=5441`, `p=17921`) | **[MEASURED]** |
 | type-I (`B = −A`) is **contained** in the swap family | **[THM]** |
 | **Thm N: `#{swap pairs} ⩽ n³/2` unconditionally — Conj:SA order, by counting alone** | **[THM]** |
