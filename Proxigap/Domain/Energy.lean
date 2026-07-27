@@ -77,6 +77,31 @@ theorem sum_fibreCard (m w : ℕ) :
     fun _ => rfl
   exact (Finset.sum_congr rfl fun z _ => hz z).trans hpart.symm
 
+/-- **The capacity lower bound** — pigeonhole, no arithmetic.  There are
+`C(n,m)` subsets and only `|F|^w` syndromes, so
+
+```text
+        C(n, m)  ≤  Λ_max(m, w) · |F|^w .
+```
+
+This is the **first term of `THE_FORMULA`** (`notes/THE_FORMULA.md`):
+`log₂ Λ_max ≳ source entropy − constraint capacity = log₂ C(n,m) − w·log₂ p`.
+Together with `Condensate.choose_le_lambdaMax` — the *second* term, the
+block-invisible entropy — both of `THE_FORMULA`'s leak modes are now theorems,
+and they are genuinely independent: this one is pure counting and uses nothing
+about the domain, that one is pure domain structure and uses nothing about the
+field. -/
+theorem choose_le_lambdaMax_mul (m w : ℕ) :
+    D.n.choose m ≤ D.lambdaMax m w * (Fintype.card F) ^ w := by
+  classical
+  have hsum := D.sum_fibreCard m w
+  have hle : ∑ z : Fin w → F, D.fibreCard m w z
+      ≤ ∑ _z : Fin w → F, D.lambdaMax m w :=
+    Finset.sum_le_sum fun z _ => D.fibreCard_le_lambdaMax m w z
+  rw [hsum, Finset.sum_const, smul_eq_mul, Finset.card_univ] at hle
+  rw [Fintype.card_fun, Fintype.card_fin] at hle
+  rwa [Nat.mul_comm] at hle
+
 /-! ## 2. The moment-to-max barrier -/
 
 /-- **`Λ_max^r ≤ Σ_z h_z^r`** (`T3.MOMENT.BAR`).  A moment bound controls the

@@ -29,4 +29,5 @@ import Proxigap.Domain.Condensate
 import Proxigap.Domain.Elimination
 import Proxigap.Domain.Energy
 import Proxigap.Domain.Targets
+import Proxigap.Domain.Bridge
 import Proxigap.Domain.Instances

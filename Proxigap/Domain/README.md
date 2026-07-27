@@ -42,7 +42,8 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Energy` | `Σ_z h_z = C(n,m)`; `Λ_max^r ≤ Σ h_z^r`; the tail split | `REFRAME.NOMAX`, `T3.MOMENT.BAR`, `SA.TAILSPLIT`, `GAP.SA.TO.C1` |
 | `Locator` | `E_w(M) = E_w(M') ⟺ deg(σ_M − σ_{M'}) < k` — a fibre is a coset of `RS_k`; and `e ⇒ p` unconditionally | `notes/THE_MECHANISM.md` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
-| `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, and the condensate realised on both | — |
+| `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
+| `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, the condensate realised, and a closed numeric bracket | — |
 
 ## The four results worth naming
 
@@ -67,6 +68,13 @@ fibre over `0` in *every* instance, with no arithmetic input. At the middle
 `t = B/2` that is `> 2^B/B`. This is the unconditional shadow of `CAP.FALSE`:
 the grand challenge is not open up to capacity — it is open in a *window*,
 whose upper end this closes.
+
+**Both terms of `THE_FORMULA` are theorems, and they are independent**
+(`Energy.choose_le_lambdaMax_mul`, `Condensate.choose_le_lambdaMax`).
+`C(n,m) ≤ Λ_max·|F|^w` is pure pigeonhole and uses nothing about the domain;
+`C(B,t) ≤ Λ_max(t·d,w)` is pure block structure and uses nothing about the
+field. That is why `notes/THE_FORMULA.md` takes a `max` and not a sum: they are
+two separate lower bounds with no proved interaction.
 
 **The ℓ²/ℓ^∞ gap is exactly two inequalities** (`lambdaMax_pow_le_moment`,
 `moment_le_lambdaMax_mul`). `Λ_max^r ≤ Σ_z h_z^r ≤ Λ_max^{r−1}·C(n,m)`, and

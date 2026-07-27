@@ -117,7 +117,17 @@ def PolySeedMultiplicity {K : ℕ → Type} [∀ v, Field (K v)] [∀ v, Decidab
 /-- **`Λ_max = Λ₀^gen`** — the measured statement of
 `notes/MILESTONE_B4_FIRST_MEASUREMENT.md`: no syndrome accumulates more
 seed-mass than a single best seed carries.  Strictly stronger than
-`PolySeedMultiplicity`, and strictly weaker than `Ψ = 1`. -/
+`PolySeedMultiplicity`, and strictly weaker than `Ψ = 1`.
+
+**It is false without conditions on `p` and on the strip**, which is why this
+is a predicate on a *family* rather than a pointwise statement.  Measured at
+the aligned points `d₀ ∣ m` that the published sweep omits
+(`experiments/aligned_condensate_sweep.py`): at `n = 16, w = 2, m = 8` the
+condensate is `C(4,2) = 6` but `Λ_max` is `8` at `p = 97` and `7` at
+`p = 113`, reaching `6` only from `p = 193` on; at `m = 7` the excess is a
+factor two.  The effect vanishes at `w = 4` (`n = 32`, aligned `m = 8`, every
+prime tested), so it is a `w = 2` artifact — but any family instantiating this
+`Prop` must exclude it.  See `G-STRIP` in `Proxigap/Domain/GAPS.md`. -/
 def CondensateExact {K : ℕ → Type} [∀ v, Field (K v)] [∀ v, DecidableEq (K v)]
     [∀ v, Fintype (K v)] (D : ∀ v, Smooth (K v)) (d m w : ℕ → ℕ) : Prop :=
   ∀ v, (D v).lambdaMax (m v) (w v) = (D v).condensate (d v) (m v)

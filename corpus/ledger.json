@@ -65,7 +65,7 @@
       "scale": "-",
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Basic.lean: Proxigap.Domain.Smooth"
+        "Proxigap/Domain/Basic.lean: Proxigap.Domain.Smooth; Proxigap/Domain/Bridge.lean: Smooth.isSmoothDomain proves it satisfies 680 Def 2.12 (Proxigap.IsSmoothDomain); Proxigap/Domain/Locator.lean: Ew_eq_iff_degree_sub_lt shows a syndrome fibre is one coset of RS_k in locator space (notes/THE_MECHANISM.md)"
       ]
     },
     "FENCE.ENTROPY": {
@@ -1694,7 +1694,7 @@
       "scale": "KKH, plus independent re-derivation from the machine-checked char-0 classification",
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Condensate.lean: Smooth.lambdaMax_exp_lower (4^t < t * Lambda_max at B = 2t)"
+        "Proxigap/Domain/Condensate.lean: Smooth.lambdaMax_exp_lower (4^t < t * Lambda_max at B = 2t) ALSO Proxigap/Domain/Energy.lean: Smooth.choose_le_lambdaMax_mul"
       ]
     },
     "CAP.WINDOW": {
@@ -2266,7 +2266,7 @@
       ],
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Vanishing.lean: Smooth.Ew_union_blocks (seed invariance); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (the Lambda_0 <= Lambda_max half). Upper half (Lambda_max <= 2^B Psi) NOT formalised"
+        "Proxigap/Domain/Vanishing.lean: Smooth.Ew_union_blocks (seed invariance); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (the Lambda_0 <= Lambda_max half). Upper half (Lambda_max <= 2^B Psi) NOT formalised ALSO Proxigap/Domain/Energy.lean: Smooth.choose_le_lambdaMax_mul -- the capacity lower bound C(n,m) <= Lambda_max * |F|^w, THE_FORMULA's first term, pure pigeonhole"
       ]
     },
     "MILE.TBLOCK": {

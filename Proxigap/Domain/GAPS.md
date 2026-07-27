@@ -105,7 +105,7 @@ the object those claims are about.
 
 ---
 
-## `G-CHAR` **[L]** — the characteristic hypothesis is never discharged
+## `G-CHAR` **[L]** — ~~the characteristic hypothesis is never discharged~~ **CLOSED**
 
 Every upper bound carries `∀ k, 1 ≤ k → k ≤ w → (k : F) ≠ 0`. For the prize
 parameters (`p ≈ 2^{200}`, `w ≤ n ≤ 2^{30}`) it is free, but no instance in
@@ -113,15 +113,27 @@ parameters (`p ≈ 2^{200}`, `w ≤ n ≤ 2^{30}`) it is free, but no instance i
 end-to-end. A `Fact (p.Prime)` + `w < p` instance would close this in a few
 lines and is worth doing before any headline claim cites a numeric bound.
 
+**Closed 2026-07-27.** `Bridge.charCond_of_charZero` and `Bridge.charCond_zmod`
+discharge it in the two cases that occur, and `Instances.F97_bracket` is the
+first fully closed numeric statement in the directory:
+`6 ≤ Λ_max(16,4) ≤ 4·2^{24}` over `F₉₇`, no hypotheses. The bracket also makes
+the slack visible: the condensate lower bound is tight (the measured value at
+aligned `B = 4` points is exactly `Λ₀`), and the block-elimination upper bound
+is off by ~10⁷ at `n = 32` — **all the slack is in the upper bound**, and it is
+exponential by construction, so tightening its constants cannot help.
+
 ---
 
-## `G-SMOOTH` **[M]** — `Smooth` is not connected to `IsSmoothDomain`
+## `G-SMOOTH` **[M]** — ~~`Smooth` is not connected to `IsSmoothDomain`~~ **CLOSED**
 
 `Proxigap.Code.IsSmoothDomain` is 680 Definition 2.12 (a multiplicative coset
 of a 2-power subgroup). `Proxigap.Domain.Smooth` is the same object with a
 named generator. There is no theorem `Smooth F → IsSmoothDomain F D.pts`, so
 the Domain layer and the 680 definitions layer are formally unrelated even
-where they agree. Cheap to fix.
+where they agree.
+
+**Closed 2026-07-27.** `Bridge.Smooth.isSmoothDomain`, with
+`Instances.F17_isSmoothDomain` / `F97_isSmoothDomain` as concrete witnesses.
 
 ---
 
@@ -153,6 +165,23 @@ that gets read as "so this is all proved now". It is not. The open problem is
 open, at the same place it was, and this directory has changed nothing about
 its difficulty — it has changed what is available to build on and what is
 known to be a dead end.
+
+---
+
+## `G-STRIP` **[L]** — `CondensateExact` needs conditions the notes leave implicit
+
+`Λ_max = Λ₀^gen` is reported as holding "throughout the strip" at `n ∈ {16,32}`
+with a single `+1` exception. Measured here
+(`experiments/aligned_condensate_sweep.py`) at the **aligned** points `d₀ | m`,
+which the published sweep does not contain: at `n = 16, w = 2` the excess is
+`+2` at `p = 97` and `+3` at `m = 7`, decreasing to `0` for `p ≥ 193`.
+
+So the statement is not unconditional in `p`, and the `Targets.CondensateExact`
+`Prop` must carry the strip and large-`p` conditions — which its family
+parameterization allows but which no note states. The effect vanishes at
+`w = 4` (`n = 32`, aligned `m = 8`, all four primes), so it is a `w = 2`
+artifact, but it is a reminder that "measured throughout the strip" is a claim
+about a sample, and the sample was not chosen to include the extremal points.
 
 ---
 
