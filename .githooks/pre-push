@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Proxigap pre-push guard.
+#
+# Blocks the two operations that can destroy other agents' work on a shared
+# remote: FORCE PUSHES (non-fast-forward updates) and REF DELETIONS.
+#
+# Enable in a fresh clone with:
+#     git config core.hooksPath .githooks
+#
+# Deliberate override (must be a human decision, never an agent's):
+#     PROXIGAP_ALLOW_FORCE=1 git push ...
+#
+# git feeds this hook one line per ref on stdin:
+#     <local ref> <local sha> <remote ref> <remote sha>
+# A deletion has an all-zero LOCAL sha.  A force is a push whose REMOTE sha is
+# not an ancestor of the local sha -- which is what we test, rather than
+# scanning argv, because --force, -f, --force-with-lease and a +refspec all
+# look different on the command line and identical here.
+
+set -uo pipefail
+
+zero='0000000000000000000000000000000000000000'
+status=0
+
+if [ "${PROXIGAP_ALLOW_FORCE:-}" = "1" ]; then
+  echo "pre-push: PROXIGAP_ALLOW_FORCE=1 set -- guard bypassed deliberately." >&2
+  exit 0
+fi
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "${local_ref:-}" ] && continue
+
+  # --- deletion -------------------------------------------------------------
+  if [ "$local_sha" = "$zero" ]; then
+    echo "BLOCKED: deleting '$remote_ref' on the remote." >&2
+    echo "         Branches and tags on this remote are shared state; other" >&2
+    echo "         agents may have work based on them. Do not delete refs." >&2
+    status=1
+    continue
+  fi
+
+  # --- new branch: always a fast-forward, nothing to check ------------------
+  [ "$remote_sha" = "$zero" ] && continue
+
+  # --- non-fast-forward = force --------------------------------------------
+  if ! git merge-base --is-ancestor "$remote_sha" "$local_sha" 2>/dev/null; then
+    if [ -f "$(git rev-parse --git-dir)/shallow" ]; then
+      echo "BLOCKED: '$remote_ref' looks non-fast-forward, but this is a" >&2
+      echo "         SHALLOW clone, so that may be a false alarm -- git cannot" >&2
+      echo "         connect the histories inside the truncated boundary." >&2
+      echo "         Run 'git fetch --unshallow origin' and push again." >&2
+    else
+      echo "BLOCKED: force push to '$remote_ref'." >&2
+      echo "         The remote tip $remote_sha is not an ancestor of what you" >&2
+      echo "         are pushing. This would DISCARD commits other agents have" >&2
+      echo "         already pushed. Integrate instead:" >&2
+      echo "             git fetch origin && git merge origin/<branch>" >&2
+    fi
+    status=1
+  fi
+done
+
+exit $status
