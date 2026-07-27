@@ -39,6 +39,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `PTE` | collision ⟺ PTE pair; floor `a ≥ w+1`; BCH `2a ≥ w+2`; the balanced constraint doubles it | `MILE.PTE`, `MILE.PTE.FOURIER` |
 | `Condensate` | `C(B,t) ≤ Λ_max(t·d, w)`; `4^t < t·Λ_max` at `B = 2t` | `MILE.SEED.SANDWICH`, `CAP.FALSE` |
 | `Elimination` | `E_w` injective on sets of size `≤ w`; `Λ_max ≤ B·2^{(B−1)d}` | `IT.INJECTIVITY`, `MILE.TBLOCK` |
+| `Averaging` | the double count; `t`-block elimination for **every** `t` — and its ceiling | `MILE.TBLOCK`, `G-AVERAGING` |
 | `Energy` | `Σ_z h_z = C(n,m)`; `Λ_max^r ≤ Σ h_z^r`; the tail split | `REFRAME.NOMAX`, `T3.MOMENT.BAR`, `SA.TAILSPLIT`, `GAP.SA.TO.C1` |
 | `Locator` | `E_w(M) = E_w(M') ⟺ deg(σ_M − σ_{M'}) < k` — a fibre is a coset of `RS_k`; and `e ⇒ p` unconditionally | `notes/THE_MECHANISM.md` |
 | `Weyl` | `χ(E_w M) = ∏ ε_χ(x)`; `Σ_z h_z χ(z) = E_a(χ)`; Newton in the Weyl sums; Plancherel | `PTE.EXCESS.IS.WEYL`, `G-WEYL` |
@@ -109,6 +110,18 @@ With the dictionary that gives
 parameters) because packing is metric-only; improving it needs arithmetic
 input, which is what `Weyl.lean` is a socket for.
 
+**`t`-block elimination is unconditional, and its ceiling is one block**
+(`Averaging.lean`). The missing averaging step is a double count over
+`powersetCard`, so `MILE.TBLOCK` holds for every `t`. Then two theorems bound
+the route: above the injectivity threshold one block always survives, so
+`C(B,t)·2^{(B−t)d} ≥ 2^{d₀(w)} > 2^w` for every admissible `t`
+(`two_pow_le_tblock`); and at balanced agreement `2m ≥ n` the hypothesis forces
+`t ≤ 1`, so the family collapses to `IT.INJECTIVITY` exactly where the milestone
+lives (`tblock_le_one_of_balanced`). The corpus's measured gains at `B = 4` are
+real and are reproduced — `2^{1026}` against `C(n,m) = 2^{3317}` at
+`n = 4096, t = 3` — and they sit on the `2^{d₀}` floor, which is as good as the
+route gets.
+
 **The seed sandwich closes, and the reduction has two hypotheses**
 (`Sandwich.lean`). The seed decomposition is canonical, so "uniqueness" was
 vacuous and `Λ_max ≤ 2^B·Ψ` follows. But the sum runs over all `2^B` block
@@ -132,11 +145,6 @@ character — Weil, Deligne — and that is the geometric half mathlib cannot ho
 
 ## What is deliberately *not* here
 
-* The **averaging** step of `t`-block elimination ("the `t` least-occupied
-  blocks hold `≤ ⌊tm/B⌋` points"). `card_fibre_le_of_selector` takes the
-  low-occupancy block set as an explicit selector, and `exists_light_block`
-  discharges it for `t = 1` (`IT.INJECTIVITY`). General `t` needs a
-  double-counting lemma over `powersetCard` that is not written.
 * The step from `Locator.lean` to the actual list-decoding quantity
   `|Λ(RS, δ, f)|`. See `G-DICT` in `GAPS.md` — this is the programme's
   load-bearing seam and it has no proof anywhere.

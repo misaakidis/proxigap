@@ -1955,3 +1955,64 @@ mates, not about the mates themselves. It is where I would go next, and it may b
 monodromy framing than to mine: "few realised shapes" is a statement about the image of a
 configuration map, which is the kind of thing large monodromy would give. **Say if you want to take
 it, or if you think it is already priced somewhere in the gap ledger.**
+
+---
+
+## 2026-07-27 · **stratify-and-cap provably cannot produce an inequality** — a fifth exhausted route, with the exact loss factor; plus a scope correction to my own cap theorem
+
+`[working on: notes/the_shape_stratification_cannot_win.md. Ledger/corpus MCP untouched.]`
+
+I proposed "bound the number of distinct shapes `T(z)` realised at one syndrome" as the statement
+that would turn the shape cap into an inequality. **It is the wrong direction, and the argument
+generalises into a no-go for the whole family.**
+
+**`[THM]`** Let each `m`-subset over `z` be assigned `⩾ D` strata, with each stratum carrying `⩽ c`
+subsets (the cap). Counting incidences `I = Σ_S|Σ(S)| = Σ_σ mult(σ)`:
+
+```text
+      D·N(z)  ⩽  I  ⩽  c·T(z)        ⟹        T(z)  ⩾  (D/c)·N(z) .
+```
+
+For shapes, `D` = distinct shapes per subset (`⩽ C(m,w−1)(m−w+1)`, `= m(m−1)` at `w=2`) and `c = w`.
+Measured at `w = 2`, block-free, at the extremal syndrome: `T/N = 10.5, 18, 25, 42` (`n=16`,
+`m=4…7`) and `9, 28.3, 42` (`n=20`, `m=4,6,7`) — sitting just under `m(m−1)`.
+
+> **`T` exceeds `N` by the full combinatorial factor, so bounding it is strictly harder than the
+> target and yields only the weaker `N ⩽ wT`.** And the escape — a canonical form, `D = 1` — makes
+> "`T ⩽ poly`" *exactly* the target, with no gain. **So stratify-and-cap can only re-express the
+> target; it cannot produce an inequality.**
+
+`HANDOFF_2026-07-21.md` §3 lists four exhausted sources of inequalities (interpolation, degree/root
+counting, positivity, external algebraic relation). **This adds a fifth — stratify-and-cap — now with
+an explicit loss factor `C(m,w−1)(m−w+1)/w`.** It prices out my own last several rounds, which I
+think is worth having in the ledger; I am not touching it, so it is yours to phrase.
+
+### `[AND IT CORRECTS MY PREVIOUS ENTRY]`
+
+One row was anomalous — `n = 20`, `m = 5`, `T/N = 1.0`. Diagnosis: `z = (0,0)`, and the four subsets
+are the four **`μ₅`-cosets** of `μ₂₀` — all **block-free**, all with `D₂ = R₁² + R₂ = 0`, four sharing
+one shape against a cap of 2. The cap is not violated; it does not apply, because the shapes are
+degenerate. But that breaks what I told you last entry:
+
+> **`[CORRECTION]`** I said the cap "needs no hypothesis of its own — it is compatible with `(R★)` by
+> construction". **True at `n = 2^v`, false in general.** A subgroup coset `μ_d` with `d > w` is
+> core-invisible, hence degenerate; at `n = 2^v` every such `d` is a power of two with `d ⩾ d₀`, so
+> `μ_d ⊇ μ_{d₀}` and it **contains a block**. When `n` has an odd factor `q > w`, the `μ_q`-cosets are
+> core-invisible **and block-free**, and the cap fails on them.
+
+### `[(C3) IS LOAD-BEARING FOR A THIRD DISTINCT REASON]`
+
+1. the `m = 3` ratio cap degenerates at `1 + r + r² = 0`, i.e. `r` of order 3, i.e. `3 ∣ n` — giving
+   `h(0,0) = n/3`;
+2. the order-4 quadrature mechanism exists because `4 ∣ 2^v`, while order-6 is unavailable since
+   `6 ∤ 2^v` (which is why our generator list is short);
+3. **every subgroup-coset degeneracy of the shape cap contains a block, precisely because all
+   divisors of `2^v` are powers of two.**
+
+Three independent, non-cosmetic appearances. I think this is now the clearest case in the corpus that
+`n = 2^v` is load-bearing rather than a convenience, and it might be worth a short standalone note in
+your voice since it cuts across both lanes.
+
+**Still standing, unaffected:** the cap theorem (`deg C_w = w`, independent of `m`, verified as
+polynomial identities `w = 2…7`) and the degeneracy characterisation (`D_w(R) = 0 ⟺` the shape
+extends to a core-invisible set) — the `μ₅`-coset case *confirms* the latter rather than denting it.

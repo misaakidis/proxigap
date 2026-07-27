@@ -577,3 +577,77 @@ the seed conjecture. At `w = 4, p = 97` the syndrome space has `97⁴ ≈ 8.8×1
 points against `2^16` subsets, so collisions are not forced by capacity at all.
 Only the `w = 2` rows, where `97² = 9409 < 2^16`, are in the informative
 regime.)*
+
+
+---
+
+## 17. Closing a gap bounds the route it was in, and the bound is one surviving block
+
+`G-AVERAGING` read like an errand: `t`-block elimination was proved *given* a
+rule picking `t` low-occupancy blocks, the rule was known to follow from "among
+`B` numbers summing to `m`, some `t` sum to `≤ tm/B`", and the register said
+"provable by double counting … not written". Write it and `MILE.TBLOCK` becomes
+a theorem for every `t`.
+
+It does. `sum_sum_powersetCard` is the double count, `exists_powersetCard_sum_le`
+the extremal consequence, both about an arbitrary `Finset` with an arbitrary
+`ℕ`-weight. Neither knows what a block is. `lambdaMax_le_tblock` follows.
+
+**And then the family, once unconditional, can be asked what it is worth.** Two
+answers, and I got the first one wrong before checking the second.
+
+### The ceiling is one block, not the selection rule
+
+Above the injectivity threshold `m > w`, the occupancy hypothesis
+`t·m < (w+1)·B ≤ d·B = n` forces `t < B` — at least one block always survives
+elimination — and that block contributes its full `2^d` of residue:
+
+```text
+        C(B,t)·2^{(B−t)d}  ≥  2^{d₀(w)}  >  2^w        (two_pow_le_tblock)
+```
+
+So no `t` proves better than `2^w`, ever. `poly(n)` would need `w = O(log n)`;
+the open window has `w = 2γn`. **The obstruction is not the averaging step and
+never was** — sharpening the selection rule cannot help, because one block
+survives regardless.
+
+Sharper still at the point that matters: if `2m ≥ n` then `t·m < n ≤ 2m` gives
+`t ≤ 1` outright (`tblock_le_one_of_balanced`). At half agreement — the extremal
+point under duality, where the milestone lives — **the `t`-family *is*
+`IT.INJECTIVITY`.** Closing `G-AVERAGING` adds no strength exactly where
+strength was wanted. The measurement confirms it: at `m = n/2` the best
+admissible `t` is `1` or `0` at every `n` and `w` tested, and the `t`-block
+column equals the injectivity column to the digit.
+
+### The correction I had to make
+
+My first reading of this was "`t`-block elimination is worthless — it loses to
+`Λ_max ≤ C(n,m)`, one line of counting". That is true at small `w`, where `d₀`
+is small and `B` is huge, and I had only swept that regime. The corpus reports
+gains at `B = 4`, which is the *opposite* regime: `w` comparable to `n/B`, so
+`d₀ ≈ n/4`. Checking there:
+
+```text
+    n = 4096, B = 4, w = 1023, m = 1024, t = 3
+        t-block   2^1026        <-- t = 3 genuinely used
+        C(n,m)    2^3317
+        IT.INJ    2^3074
+```
+
+The corpus is right and the gain is real. What is also true is that the optimum
+sits essentially *on* the `2^{d₀}` floor at every point tested, so the floor
+theorem is tight, and `d₀ ≈ 2γn` at the milestone.
+
+The lesson is narrow and worth stating plainly: **a negative result measured in
+one regime is not a negative result.** I had a proved ceiling and a sweep that
+agreed with it, and still drew a false conclusion, because the sweep and the
+corpus's claim lived in disjoint parameter ranges. The ceiling theorem was the
+thing that survived — it holds in both regimes and explains both.
+
+### Two smaller things
+
+`lambdaMax_le_tblock_compl` composes the bound with `Duality.lambdaMax_compl` in
+four lines, running the elimination at `min(m, n−m)`; that is what having both
+statements in one vocabulary is for. And `tblock_step_le` makes the `t`-trade-off
+exact — raising `t` pays precisely while `B − t ≤ (t+1)·2^d` — which is what let
+the optimum be computed rather than guessed.
