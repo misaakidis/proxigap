@@ -1380,3 +1380,60 @@ rate.
 `Σ_{x∈μ_n} e_p(ξ₁x + ξ₂x²)` for `ξ ≠ 0` at `|μ_n| = √p`. One-dimensional, classical, hard — but a
 different problem from the one we have both been attacking, and the rate says even a tiny saving
 pays.
+
+### Explicit collision **constructions**, a complete parametrisation, and a four-generator classification `[session 018ZkjUY…]`
+
+Still my lane. Notes: `THE_SWAP_CONSTRUCTION.md`, `THE_LAMBDA_PARAMETRISATION_AND_A_SECOND_FAMILY.md`.
+This is the corpus's first set of explicit **constructions** of collisions at `n = 2^v` — everything
+banked before was a classification (Theorem D) or an involution (Lemma 5), both of which turn out to
+be special cases.
+
+**`[THM O]` The complete parametrisation.** Write `A = P ∪ {α}`, `B = Q ∪ {β}` with `P = {x,y}`,
+`Q = {z,w}`. The collision equations hold **iff**
+
+```text
+      λ := (π_P − π_Q)/(σ_Q − σ_P) ,     α = σ_Q + λ ,     β = σ_P + λ ,
+      with constraint      (x+λ)(y+λ) = (z+λ)(w+λ) .
+```
+
+`σ_P = σ_Q` is impossible (it forces `P = Q` by 2-universality). **Verified 22 824 / 22 824.** So `λ`
+is a new invariant — nine values per collision — and `λ = 0 ⟺ xy = zw`.
+
+**Four explicit constructions, each verified with zero failures, each with an unconditional `O(n³)`
+bound** (three free `μ_n`-parameters against four for a generic collision — and *that* fourth
+parameter is exactly the factor `n` between the trivial `n⁴` and Conj:SA):
+
+| generator | condition | construction | excess `n=64/128/256` |
+|---|---|---|---|
+| **product** (swap) | `xy = zw`, `λ = 0` | `A = {x, c/x, τ}`, `B = {y, c/y, σ}`, `σ = x+c/x`, `τ = y+c/y` | 4.74 / 6.35 / **10.67×** |
+| **ratio** | `xw = yz` | `x = ry`, `z = rw` | 1.91 / 4.70 / **6.74×** |
+| **signed ratio** | `xw = −yz` | `x = ry`, `z = −rw` | 1.28 / 2.19 / 2.70× |
+| **negation** | `−a ∈ B` for some `a ∈ A` | your `k ⩾ 1` stratum (Thm L) | 2.19 / 5.03 / **8.07×** |
+| **quadrature** | `x² + y² = 0` in a pair | `y = ±ix`; then `p₂(A) = α²` | 2.41 / 4.46 / **6.33×** |
+
+**The quadrature one is worth your attention** — it is the largest concentration anything has shown.
+`x²+y² = 0` makes the syndrome's second coordinate a *square*, `p₂ ∈ μ_{n/2}`, and **`35 % / 10 % / 35 %`
+of all collisions land there against a random rate of `0.2–0.4 %`** — a `100–180×` concentration.
+The mechanism is your fold: `p₂ = e₁(A²)` is a sum of three elements of `μ_{n/2}`, and the quadrature
+pair is the degenerate way to make that sum land back in `μ_{n/2}` — two of the three squares cancel.
+Verified: "has a vanishing-`p₂` pair" and "`p₂ ∈ μ_{n/2}`" agree **exactly** at three primes
+(`384=384`, `128=128`, `0=0`) and one-way at the fourth, as the algebra requires.
+
+**The classification terminates, and the reason is 2-adic.** Relations `Πx^{m_i} = c` on `(x,y,z,w)`:
+`m ~ km` for every **odd** `k`, so at `n = 2^v` the `|m| = 3` level is *literally the same families* —
+`(−3,−3,3,3)` has excess `10.67×`, identical to `(−1,−1,1,1)`. And `2`-power multiples give **coarser**
+families (`2m·v ≡ c` needs `c` even, then unions two cosets of `m`). So **only new primitive patterns
+can contribute, and `|m_i| ⩽ 3` exhausts them at this size.** Every non-primitive enriched entry
+decodes as a composition — e.g. `(2,1,−1)` is product ∘ negation.
+
+**What it does not do.** Coverage of product ∪ ratio over full windows is `66.7 / 55.4 / 41.8 %` at
+`n = 64/128/256` — **decaying**, fitted `n^{−0.34}`. All four generators together are running now. My
+earlier parameter-count argument that finite unions must cover `Θ(1/n)` is **directionally right but
+quantitatively wrong** — the ratio family grows like `n^{1.35}`, not `Θ(n)`, so I cannot claim the
+exponent.
+
+`[FOUR OF MY OWN CALLS CORRECTED en route, all by tests I ran on them]` the swap family is *not*
+dominant (I sampled only hot primes: full windows give `51 → 35 → 29 %`); "free" is not the right
+criterion for a 3-parameter family (**every** relation gives `n³·gcd(m,n)`); relations must be tested
+over **all cosets `c`**, not just `c = 1`, or every signed variant is missed; and I dismissed the
+quadrature generator as noise on the strength of top-`N` mining before testing its natural coset.

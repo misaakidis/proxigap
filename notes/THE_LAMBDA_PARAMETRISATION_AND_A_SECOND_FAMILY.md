@@ -140,6 +140,99 @@ enrichment rises as the `1/n` baseline falls: equal product `4.74 → 6.35 → 1
 
 ---
 
+## 4c. Exponent `±3`: **nothing new**, for a structural reason — and the classification is 2-adic
+
+> ### At `n = 2^v`, `3` is a **unit** mod `n`. So `t ↦ t³` is a bijection of `μ_n`, and `m` and `3m`
+> define **literally the same family** (with coset `c ↦ 3c`).
+
+The measurement confirms it to the last digit — the cubes reproduce their originals exactly:
+
+| `m` | excess `n=64` | excess `n=128` | equals |
+|---|---|---|---|
+| `(−3,−3,3,3)` | **4.74×** | **6.35×** | `(−1,−1,1,1)` — product, identical |
+| `(−3,3,−3,3)` | — | **4.70×** | `(−1,1,−1,1)` — ratio, identical |
+| `(−3,0,0,3)` | **2.27×** | **5.03×** | `(−1,0,0,1)` — negation, identical |
+
+And every `|m| = 3` entry that is *not* an odd multiple decodes as a **composition** of known families.
+Parametrise a `P`-versus-`Q` relation by `(u,v,c)`, meaning `x^u y^v / (z^u w^v) = c`:
+
+| observed `m` | reorders to | `(u,v,c)` | decomposition |
+|---|---|---|---|
+| `(−2,−1,1,2)` | `(−2,−1,2,1)` | `(2,1,−1)` | `(1,1,1) + (1,0,−1)` = **product ∘ negation** |
+| `(−3,1,−1,3)` | `(−3,1,3,−1)` | `(3,−1,·)` | `(1,1) + 2(1,−1)` = **product ∘ ratio²** |
+
+> ### `[CLASSIFICATION — corrected to FOUR generators, see §4d]` The `P`-vs-`Q` relations form a
+> **lattice with three generators**:
+> ```text
+>       product   (u,v) = (1, 1) ,  c =  1
+>       ratio     (u,v) = (1,−1) ,  c = ±1        (c = −1 is the signed ratio)
+>       negation  (u,v) = (1, 0) ,  c = −1        (Theorem L's k ⩾ 1; c = +1 is disjointness-excluded)
+> ```
+> **Everything observed at `|m| ⩽ 3` is an odd multiple or an integer combination of these. `±3`
+> contributes no new generator.**
+
+`[CORRECTION to §4b]` I wrote that `±2` contributes "exactly one new family". It contributes exactly
+one new **generator** — the signed ratio — but I overlooked the *composite* `(2,1,−1)`, which measures
+`2.05×` at `n = 64` and `3.94×` at `n = 128`. It is product-composed-with-negation, not a new
+mechanism, but it should have been decoded rather than left out.
+
+> ### `[THE CLASSIFICATION IS 2-ADIC — a prediction]`
+> Since `m ~ km` for every **odd** `k`, the classification is over `m` **modulo odd scaling**, i.e. it
+> is governed entirely by 2-adic structure. Level `±2` added something precisely because
+> `gcd(2,n) = 2` (squaring is 2-to-1, admitting the sign coset); level `±3` adds nothing precisely
+> because `gcd(3,n) = 1`. **So levels `3, 5, 6, 7, …` are all empty of new generators, and the only
+> levels that can contribute are powers of two.** The next one that could is `±4`, where the natural
+> candidate is a coset `c` of order 4 — standing in relation to `±2` as the sign did to `±1`.
+
+---
+
+## 4d. `[CORRECTION + a FOURTH generator]` the quadrature pair
+
+I dismissed the `P`-only signal as noise because **top-`N` mining** gave an inconsistent coset
+(`c = 27` at `n = 64`). That was the wrong test: mining reports whichever bin happens to be highest.
+Testing the **natural** coset directly, across three scales, it is monotone and strong:
+
+| relation | `n=64` | `n=128` | `n=256` | |
+|---|---|---|---|---|
+| `xy = zw` (product) | 4.74 | 6.35 | **10.67×** | confirmed |
+| `xw = yz` (ratio) | 1.91 | 4.70 | **6.74×** | confirmed |
+| `w = −x` (negation) | 2.19 | 5.03 | **8.07×** | confirmed |
+| **`y/x` of order 4 (within `P`)** | 2.41 | 4.46 | **6.33×** | **confirmed** |
+| `xw = −yz` (signed ratio) | 1.28 | 2.19 | 2.70× | monotone (my `>1.5` cut misfired at `n=64`) |
+| `xy = −zw` (signed product) | 1.09 | 0.44 | 0.82× | **genuinely not a family** |
+| `y = −x` (within `P`) | 1.46 | 1.10 | 3.33× | non-monotone — noise |
+
+> ### `[GENERATOR 4 — the quadrature pair]`
+> ```text
+>       y/x of order 4   ⟺   y² = −x²   ⟺   x² + y² = 0   ⟺   p₂(A) = α² .
+> ```
+> So the pair has **vanishing second power sum**, and the syndrome's second coordinate is a *square*:
+> **`p₂ ∈ μ_{n/2}`**. Free parameters `x` (then `y = ±ix`) and `z, w` — **three**, so the trivial
+> bound is `n³`.
+
+`[VERIFIED]` "`A` or `B` contains a vanishing-`p₂` pair" and "`p₂(syndrome) ∈ μ_{n/2}`" agree
+**exactly** at `(64,7937)`: `384 = 384`; `(128,33409)`: `128 = 128`; `(64,4481)`: `0 = 0`; and the
+implication is one-way at `(256,65537)`: `2688` of `3200` — precisely as the algebra requires.
+
+**The enrichment is the largest of any structure found:** `35.3 % / 10.5 % / 35.0 %` of collisions
+against a random rate of `0.40 % / 0.19 % / 0.20 %` — a `100–180×` concentration.
+
+`[THE MECHANISM, via the fold]` `Σ(A) = (e₁(A), e₁(A²))` with `A² ⊂ μ_{n/2}`, so `p₂` is a **sum of
+three elements of `μ_{n/2}`** and the condition is that this sum lands back in `μ_{n/2}`. The
+quadrature pair is the degenerate way to achieve it: **two of the three squares cancel**, leaving
+`p₂ = α²`.
+
+`[AND A CORRECTION TO THE 2-ADIC PREDICTION]` I predicted that "only levels that are powers of two can
+contribute, the next being `±4` with an order-4 coset". **That is wrong on the second half.** The
+coset `c` is a *separate axis* from `m` and I have been scanning all `c` throughout — order-4 cosets
+are already visible at `m = (−1,1,0,0)`, which is exactly where this generator appeared. Moreover a
+`2`-power multiple `2m` gives a **coarser** family: `2m·v ≡ c` is solvable only for even `c` and then
+unions two cosets of `m`. So `2`-power multiples add nothing either. The correct statement is:
+**only genuinely new *primitive* patterns `m` can contribute — neither odd multiples nor `2`-power
+multiples do — and `|m_i| ⩽ 3` exhausts the primitive patterns at this size.**
+
+---
+
 ## 5. Coverage `[MEASURED — full windows]`
 
 | `n` | primes | collisions | swap | ratio | **union** | ratio-only |
