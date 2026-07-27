@@ -933,3 +933,65 @@ was already done for `t`-block elimination (`lambdaMax_le_tblock_compl`) and is
 now done for packing; `IT.INJECTIVITY` and the seed sandwich are the remaining
 candidates. That is a cheap, mechanical sweep over the whole directory, and it
 costs nothing but the composition.
+
+---
+
+## 22. The duality sweep, completed — and it has a dichotomy
+
+Every upper bound in this directory is proved *at a parameter point*, and
+`lambdaMax_compl` is a free symmetry of that parameter space. Sweeping it across
+the directory (`DualSweep.lean`) took one rewrite per bound and turned up a
+clean rule.
+
+**A bound gains from duality exactly when it is not already symmetric under
+`m ↦ n − m`.** Three of the directory's bounds are symmetric, and provably so —
+all three by `Nat.choose_symm`:
+
+```text
+    Λ_max ≤ C(n,m)                     dual C(n, n−m) = C(n,m)      no gain
+    C(n,m) ≤ Λ_max·|F|^w               same identity                 no gain
+    C(B,t) ≤ Λ_max(t·d,w)              dual C(B,B−t) at (B−t)d       no gain
+```
+
+`choose_self_dual` and `condensate_self_dual` check them. This is *why* packing
+gained and counting did not: the counting bound is a binomial coefficient in
+`m`; the packing bound is a **ratio** of two, and a ratio of symmetric things
+need not be symmetric. That is the whole content of the dichotomy, and it is
+worth knowing before dualising anything else.
+
+### The one worth naming
+
+`lambdaMax_le_one_of_min_le`:
+
+```text
+        min(m, n − m) ≤ w        ⟹        Λ_max(m, w) ≤ 1 .
+```
+
+**Syndrome fibres are singletons at both ends of the range.** `IT.INJECTIVITY`'s
+core fact — `E_w` separates sets of size `≤ w` — was only ever stated at the
+bottom end, in this corpus and in the notes it came from. The top end is the
+same theorem read through complementation and costs one rewrite. It had been sitting
+there since `Duality.lean` was written and nobody, including me, had looked.
+
+### The rest of the sweep
+
+* **`IT.INJECTIVITY`** (`lambdaMax_le_injectivity_compl`): the *value* `B·2^{(B−1)d}`
+  does not depend on `m` at all — only the occupancy hypothesis does. So duality
+  does not improve the bound, it **opens a second window** for it, at high
+  agreement, where it previously said nothing. Gains of this shape are invisible
+  if you only look at the right-hand side.
+* **The seed sandwich** (`lambdaMax_le_seedMaxOn_compl`): the complement lands in
+  the residue class `s ≡ −m (mod d)`, a *different* class unless `2m ≡ 0`. So it
+  is a genuinely different bound — and, unlike packing, **neither form
+  dominates**. Measured at `n = 16, w = 2`: at `p = 97, 193` the dual wins at
+  `m ∈ {3,7,11,15}` (`64` against `80`) and loses at `m ∈ {1,5,9,13}`; at
+  `p = 113` and at `w = 4` they tie. A genuine `min`, which is a less tidy
+  outcome than packing's and worth recording as such.
+
+### The methodological residue
+
+Three different kinds of gain came out of one symmetry: a better *value*
+(packing), a wider *hypothesis* (injectivity), and an incomparable *alternative*
+(sandwich). Only the first is what one expects from "apply the symmetry", and
+the second is the one that would be missed by inspection, since the bound's
+statement does not change at all.

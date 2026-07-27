@@ -860,7 +860,8 @@
       "edges": [],
       "lean": [
         "Proxigap/Domain/Elimination.lean: Smooth.lambdaMax_le_injectivity, Smooth.exists_light_block",
-        "Proxigap/Domain/Averaging.lean: Smooth.tblock_le_one_of_balanced shows this is not merely the t=1 case of MILE.TBLOCK but the ONLY case at balanced agreement -- 2m >= n forces t <= 1."
+        "Proxigap/Domain/Averaging.lean: Smooth.tblock_le_one_of_balanced shows this is not merely the t=1 case of MILE.TBLOCK but the ONLY case at balanced agreement -- 2m >= n forces t <= 1.",
+        "Proxigap/Domain/DualSweep.lean: Smooth.lambdaMax_le_one_of_min_le extends the core injectivity fact to BOTH ends of the range (min(m, n-m) <= w, not merely m <= w), and Smooth.lambdaMax_le_injectivity_compl opens a second window for the bound at high agreement."
       ]
     },
     "FENCE.PRECISION": {
@@ -3165,6 +3166,32 @@
       "note": "The composition needed one small lemma: WorstCase.lambdaMax_mul_choose_le bounded the fibre over a syndrome REALISED by some M_0, not Lambda_max. lambdaMax_mul_choose_le' closes that (the worst fibre is either empty, so Lambda_max = 0, or realised by any of its members) and is what lets the bound chain at all - a statement about 'the fibre over E_w(M_0)' does not compose, a statement about Lambda_max does",
       "lean": [
         "Proxigap/Domain/WorstCase.lean: Smooth.lambdaMax_mul_choose_le' (fibre -> Lambda_max), Smooth.lambdaMax_mul_choose_le_compl (the duality-composed form). Standard axioms; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "MILE.DUALITY",
+          "kind": "uses"
+        }
+      ]
+    },
+    "DUALITY.SWEEP": {
+      "id": "DUALITY.SWEEP",
+      "statement": "Every upper bound on Lambda_max is proved AT a parameter point and MILE.DUALITY is a free symmetry of that parameter space, so each has a complementary form obtained by one rewrite. Sweeping the whole directory gives a DICHOTOMY: a bound gains from duality exactly when it is not already symmetric under m -> n-m. Three bounds are symmetric and provably so, all three by Nat.choose_symm: the counting bound Lambda_max <= C(n,m) (dual C(n,n-m) = C(n,m)), the capacity lower bound C(n,m) <= Lambda_max |F|^w (same identity), and the condensate C(B,t) <= Lambda_max(t d, w) (dual C(B,B-t) at (B-t)d). That is WHY packing gained and counting did not: the counting bound is a binomial coefficient in m, the packing bound is a RATIO of two, and a ratio of symmetric things need not be symmetric. The asymmetric bounds gain in three different ways: a better VALUE (packing, 828 bits at the Johnson edge), a wider HYPOTHESIS (IT.INJECTIVITY - the value B 2^{(B-1)d} does not depend on m at all, only the occupancy hypothesis does, so duality opens a SECOND WINDOW at high agreement rather than improving the bound), and an INCOMPARABLE ALTERNATIVE (the seed sandwich - the complement lands in the residue class s = -m mod d, a different class unless 2m = 0 mod d, and neither form dominates). THE ONE WORTH NAMING: Lambda_max(m,w) <= 1 whenever min(m, n-m) <= w, not merely m <= w - syndrome fibres are singletons at BOTH ends of the range. IT.INJECTIVITY's core fact was only ever stated at the bottom end, here and in the notes it came from",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "complementary form of every upper bound",
+      "form_kind": "TRANSFORMATION",
+      "home": "Proxigap/Domain/DualSweep.lean",
+      "track": "foundation",
+      "cluster": "the fence",
+      "scale": "Seed-sandwich duals measured at n=16, w in {2,4}, p in {97,113,193}: at p=97 and p=193 the dual is strictly better at m in {3,7,11,15} (64 against 80) and strictly worse at m in {1,5,9,13}; at p=113 and at w=4 the two residue classes tie everywhere",
+      "code": [
+        "experiments/seed_sandwich_slack.py",
+        "experiments/dual_packing_gain.py"
+      ],
+      "payoff": "A mechanical sweep costing one rewrite per bound, which improved the standing best bound on the challenge quantity by more than a factor two in the exponent and extended syndrome injectivity to the top of the range. Three different kinds of gain came out of one symmetry, and the hypothesis-widening kind is invisible to inspection because the bound's statement does not change at all",
+      "lean": [
+        "Proxigap/Domain/DualSweep.lean: Smooth.choose_self_dual, Smooth.condensate_self_dual (the no-gain cases, checked), Smooth.lambdaMax_le_one_compl, Smooth.lambdaMax_le_one_of_min_le (fibres are singletons at both ends), Smooth.lambdaMax_le_injectivity_compl (the second window), Smooth.lambdaMax_le_seedMaxOn_compl (the other residue class). Also Proxigap/Domain/WorstCase.lean: lambdaMax_mul_choose_le_compl, and Proxigap/Domain/Averaging.lean: lambdaMax_le_tblock_compl. Standard axioms; no native_decide."
       ],
       "edges": [
         {

@@ -127,8 +127,12 @@ def report(p, v, w):
           + ", ".join(f"{s}:{r['psi_at'][s]}" for s in sorted(r['psi_at'])))
     print(f"  Psi_max = {r['psi_max']}   ->   crude bound 2^B * Psi_max = "
           f"{2 ** B * r['psi_max']}")
+    def psi_on_class(res):
+        """max Psi(d, s, w) over seed sizes s = res (mod d) -- Sandwich.seedMaxOn."""
+        return max((v for k, v in r["psi_at"].items() if k % d == res), default=0)
+
     print(f"  {'m':>3} {'Lam_max':>8} {'exact?':>7} {'sharp':>8} {'crude':>8} "
-          f"{'1-size':>7} {'sharp/Lam':>10} {'crude/Lam':>10}")
+          f"{'1-size':>7} {'onCls':>6} {'dual':>6} {'sharp/Lam':>10} {'crude/Lam':>10}")
     bad_exact, bad_1size = [], []
     for m in range(1, n + 1):
         lm = r["lam_max"].get(m, 0)
@@ -145,10 +149,18 @@ def report(p, v, w):
             bad_1size.append(m)
         if lm == 0:
             continue
+        # Sandwich.lambdaMax_le_seedMaxOn vs DualSweep.lambdaMax_le_seedMaxOn_compl
+        oncls = 2 ** B * psi_on_class(m % d)
+        dual = 2 ** B * psi_on_class((n - m) % d)
         print(f"  {m:>3} {lm:>8} {ok:>7} {sharp:>8} {crude:>8} {one:>7} "
-              f"{sharp / lm:>10.2f} {crude / lm:>10.2f}")
+              f"{oncls:>6} {dual:>6} {sharp / lm:>10.2f} {crude / lm:>10.2f}")
+    wins = [m for m in range(1, n + 1)
+            if r["lam_max"].get(m, 0)
+            and 2 ** B * psi_on_class((n - m) % d) < 2 ** B * psi_on_class(m % d)]
     print(f"  exact formula fails at m in {bad_exact or 'none'}; "
           f"single-size 2^B*Psi(m mod d) violated at m in {bad_1size or 'none'}")
+    print(f"  duality (DualSweep.lambdaMax_le_seedMaxOn_compl) strictly wins at "
+          f"m in {wins or 'none'}")
 
 
 if __name__ == "__main__":
