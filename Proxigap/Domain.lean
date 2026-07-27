@@ -12,7 +12,8 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── Condensate   C(B,t) ≤ Λ_max; exponential near capacity [CAP.FALSE]
       │           └── Elimination   E_w injective on small sets        [IT.INJECTIVITY]
       │                 └── Targets  the open problems as Props
-      └── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
+      ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
+      └── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
 ```
 
 Start at `Proxigap/Domain/Basic.lean`; `Proxigap/Domain/Targets.lean` is where
@@ -21,6 +22,7 @@ map onto `corpus/ledger.json`.
 -/
 import Proxigap.Domain.Basic
 import Proxigap.Domain.Vanishing
+import Proxigap.Domain.Locator
 import Proxigap.Domain.Duality
 import Proxigap.Domain.PTE
 import Proxigap.Domain.Condensate

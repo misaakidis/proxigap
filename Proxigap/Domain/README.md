@@ -40,6 +40,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Condensate` | `C(B,t) ≤ Λ_max(t·d, w)`; `4^t < t·Λ_max` at `B = 2t` | `MILE.SEED.SANDWICH`, `CAP.FALSE` |
 | `Elimination` | `E_w` injective on sets of size `≤ w`; `Λ_max ≤ B·2^{(B−1)d}` | `IT.INJECTIVITY`, `MILE.TBLOCK` |
 | `Energy` | `Σ_z h_z = C(n,m)`; `Λ_max^r ≤ Σ h_z^r`; the tail split | `REFRAME.NOMAX`, `T3.MOMENT.BAR`, `SA.TAILSPLIT`, `GAP.SA.TO.C1` |
+| `Locator` | `E_w(M) = E_w(M') ⟺ deg(σ_M − σ_{M'}) < k` — a fibre is a coset of `RS_k`; and `e ⇒ p` unconditionally | `notes/THE_MECHANISM.md` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
 | `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, and the condensate realised on both | — |
 
@@ -72,6 +73,14 @@ whose upper end this closes.
 nothing else. `GAP.SA.TO.C1` — the record that an ℓ² programme cannot deliver
 an ℓ^∞ target — is that pair of statements and the `r`-th root between them.
 
+**A fibre is a coset of the Reed–Solomon code** (`Ew_eq_iff_degree_sub_lt`).
+Two `m`-subsets share a syndrome iff their locators differ by a polynomial of
+degree `< k = m − w`. So the fibre is a `k`-dimensional affine family of monic
+degree-`m` polynomials intersected with the completely-split-over-`μ_n` locus —
+`notes/THE_MECHANISM.md` as a theorem. The proof needed the *unconditional*
+half of Newton–Girard (`psum_eq_of_esymm_eq`), which the corpus asserts and had
+never proved.
+
 ## What is deliberately *not* here
 
 * The **upper** half of the seed sandwich, `Λ_max ≤ 2^B·Ψ`. It needs
@@ -82,6 +91,9 @@ an ℓ^∞ target — is that pair of statements and the `r`-th root between the
   low-occupancy block set as an explicit selector, and `exists_light_block`
   discharges it for `t = 1` (`IT.INJECTIVITY`). General `t` needs a
   double-counting lemma over `powersetCard` that is not written.
+* The step from `Locator.lean` to the actual list-decoding quantity
+  `|Λ(RS, δ, f)|`. See `G-DICT` in `GAPS.md` — this is the programme's
+  load-bearing seam and it has no proof anywhere.
 * Anything `MEASURED`. `CondensateExact` and `OnlyBlocksBelow` are
   **definitions** in `Targets.lean`, not theorems — the census that supports
   them is `experiments/pte_on_mu_n.py`, and it is evidence, not a proof.
@@ -96,6 +108,11 @@ consume a bound on `|Λ(C, δ, f)|`, which is exactly what `Λ_max` here is. The
 `Proxigap.Challenges` / `Proxigap.ProximityGap` layer already states the 680
 challenge predicate in that consumable form; this directory is the arithmetic
 that would supply it above Johnson.
+
+## Registers
+
+`INSIGHTS.md` — what formalizing taught us that the prose did not say.
+`GAPS.md` — what this directory does *not* establish, by severity.
 
 ## Building
 
