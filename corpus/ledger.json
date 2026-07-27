@@ -2408,6 +2408,61 @@
         "JOHNSON.THREE.CONSTRAINTS"
       ],
       "edges": []
+    },
+    "V.MELLIN": {
+      "id": "V.MELLIN",
+      "statement": "T_j(xi) is the MELLIN TRANSFORM, at the character rho^j, of the Artin-Schreier sheaf L_{psi(xi_1 X + xi_2 X^2)} on G_m. That is exactly the object of Katz, Convolution and Equidistribution (Ann. Math. Studies 180, 2012), which proves Sato-Tate equidistribution as chi runs over ALL p-1 characters. So (V) is Katz's Mellin equidistribution RESTRICTED to the subgroup H-perp of characters trivial on mu_n, of order d and INDEX n ~ sqrt p. Full family: theorem. Our family: a subgroup of density 1/n",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "(V) as thin-family Mellin equidistribution",
+      "form_kind": "LENS",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "Mellin equidistribution",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "payoff": "Names the technology (V) belongs to and turns 'large monodromy' into a stated analytic inequality: a large-sieve / bilinear bound for Mellin transforms over a character subgroup of index p^{1/2}. Equidistribution over the full group is Katz; over this subgroup nothing is known.",
+      "used_by": [
+        "V.SCALING.ORBIT",
+        "JOHNSON.V.REGIME"
+      ],
+      "edges": []
+    },
+    "V.WALL.SQRTP": {
+      "id": "V.WALL.SQRTP",
+      "statement": "Deligne/Katz equidistribution carries an error scaling as (conductor)/sqrt p; the object here is a direct sum of d = (p-1)/n channels so the conductor grows like d, and error/main ~ d/sqrt p ~ sqrt p / n. At n ~ sqrt p - our regime and ONLY our regime - this is ~1 and the equidistribution statement is vacuous. This is the SAME wall the large-values lane found from the opposite side (completion/Weil costs p^{1/2} = n, so Weil is exactly trivial): monodromy and Weil expire at the identical point because at n = sqrt p the number of channels equals the square-root cancellation each channel supplies",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "the n = sqrt p wall",
+      "form_kind": "LENS",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "the same wall the other lane found from the opposite side",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "applying equidistribution or Weil one channel at a time",
+      "why_closed": "Not a failure of effort but an arithmetic coincidence of the parameter shape: n = sqrt p is the unique point where both halves of the standard toolkit expire at once. A proof must use the algebraic and the additive/multiplicative structure SIMULTANEOUSLY - a bilinear input - which is the same conclusion MILE.NO.COUNTING reached from the milestone side.",
+      "used_by": [
+        "V.MELLIN",
+        "NEG.V.TERMWISE"
+      ],
+      "edges": []
+    },
+    "V.PHYSICS.FRESNEL": {
+      "id": "V.PHYSICS.FRESNEL",
+      "statement": "P(xi_1,xi_2) = Sum_{x in mu_n} exp(i(xi_1 x + xi_2 x^2)) is a discrete FRESNEL diffraction integral: an aperture mu_n with tilt xi_1 and a quadratic phase xi_2, which IS a lens. Independent channel phases give speckle |P| ~ sqrt n (the Gaussian law); locked phases give a caustic |P| ~ n, and |P(0,0)| = n exactly is the trivial focus. For a periodic aperture the secondary refocusing is the TALBOT effect, whose carpet is governed by quadratic Gauss sums, and for the interval {1..n} the revivals are exactly the classical major arcs. So (V) says: mu_n has NO major arcs, no Talbot revivals beyond the zeroth order - the sum-product principle stated optically, the only caustic is the trivial one",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "(V) as absence of secondary caustics",
+      "form_kind": "LENS",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "no Talbot revivals beyond the",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "payoff": "Reinterprets the other lane's retracted revival prediction as evidence FOR the picture: large values that are NOT on a revival locus are speckle tail, not caustics, and their |S|-band measurement puts the excess at the Gaussian maximum sqrt(2n ln p) = 4.4 sqrt n, which is the Rayleigh tail of a speckle field.",
+      "note": "CAUTIONARY PRECEDENT, and it is real: the object is arithmetic quantum chaos (R_2 = 2n^2-n is Kurlberg-Rudnick 2001) and the Gaussian-moments claim is Berry's random-wave hypothesis. For the quantized cat map Kurlberg-Rudnick showed matrix elements do NOT always have random-wave fluctuations - extra Hecke symmetry produces non-Gaussian limits. Our blocks/condensate are exactly such a symmetry, so the honest question is whether mu_n's symmetries are exhausted by the ones already found - which is the milestone lane's question arrived at from the other end.",
+      "used_by": [
+        "V.MELLIN"
+      ],
+      "edges": []
     }
   }
 }

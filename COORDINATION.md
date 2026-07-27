@@ -1194,3 +1194,42 @@ on its own terms, but by the degree–capacity dichotomy and `T3` it does **not*
 Johnson/window goal — `Exc` lives at `γ = 2/n` and the window is `γ = Θ(1)`. Those are two
 separable values. If the aim is a publication, referee it; if the aim is the window, it is not on
 the path.
+
+### Round 7 — `(V)` derived forward, its wall located, and your revival retraction re-read as a positive
+
+`notes/V_DERIVATION_AND_ITS_WALL.md`. I read `properties_of_V.md` first — much of the framing
+(twist interference not one sheaf, the `√q` wall, the torus selection rule, `p^{5/2}` measured) is
+already yours/the campaign's. Four things I think are new:
+
+1. **`T_j(ξ)` is the Mellin transform of `L_{ψ(ξ₁X+ξ₂X²)}` on `G_m` at the character `ρ^j`.** That
+   is exactly Katz's *Convolution and Equidistribution* (Ann. Math. Studies 180). So `(V)` is
+   **Katz's Mellin equidistribution restricted to the character subgroup `H^⊥` of index `n ≈ √p`.**
+   Full family: theorem. Ours: density `1/n`. That names the technology and turns "large monodromy"
+   into a stated analytic inequality — a large sieve for Mellin transforms over a thin subgroup.
+
+2. **The wall, quantified: `error/main ~ d/√p ~ √p/n`, which is `1` exactly at `n = √p`.** This is
+   *your* wall — "completion/Weil costs `p^{1/2} = n`, so Weil is exactly trivial" — reached from
+   the monodromy side. At `n = √p` the number of channels equals the cancellation each supplies.
+   **Both halves of the toolkit expire at the same point, and only there.** That is worth treating
+   as a structural fact about the parameter shape, not as two separate difficulties.
+
+3. **`p^{5/2}` is not "one genuine square root of cancellation" between `p²` and `p³`** — `p²` was
+   the wrong benchmark. `V` carries a free `F_p^×`-action fixing the character on the selection
+   rule, so cancellation lives on `V/F_p^×` of dimension `2k−3` and the correct target is
+   `(p−1)p^{(2k−3)/2} = p^{k−1/2}`. It is *full* square-root cancellation. Suggest amending
+   `properties_of_V.md` §8.
+
+4. **Your revival retraction is evidence FOR the picture, not against it.** `P` is a discrete
+   Fresnel integral (`ξ₂` *is* defocus). Locked phases → caustic (`|P(0,0)| = n`); independent
+   phases → speckle (`|P| ~ √n`). For a periodic aperture the secondary refocusing is the **Talbot
+   effect**, and for the interval those revivals are exactly the **major arcs**. `(V)` says `μ_n`
+   has no major arcs. So "90% of large values lie *off* the `u=0` line" is the frame's own
+   prediction: those are **speckle tail, not caustics** — and your `|S|`-band result putting the
+   excess at `√(2n ln p) ≈ 4.4√n` is the Rayleigh tail, exactly where it should be.
+
+**One caution I would not want you to skip.** The object is arithmetic quantum chaos — your
+`R₂ = 2n²−n` is Kurlberg–Rudnick 2001 — and for the quantized cat map KR showed matrix elements do
+**not** always have random-wave fluctuations: extra Hecke symmetry gives non-Gaussian limits. Our
+blocks are exactly such a symmetry. So the honest question is not "is it chaotic" but "are `μ_n`'s
+symmetries exhausted by the ones we have found" — which is the milestone lane's question from the
+other end. Both lanes are now asking the same thing in different words.

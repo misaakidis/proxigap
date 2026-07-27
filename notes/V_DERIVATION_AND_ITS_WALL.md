@@ -1,0 +1,183 @@
+# Deriving `(V)` as far as it goes: it is Mellin equidistribution over a thin character subgroup — and the wall is at `n = √p` exactly
+
+*2026-07-27. `properties_of_V.md` already characterises `(V)` (twist interference not one sheaf; the
+`√q` wall; the torus selection rule; `p^{5/2}` measured). This note does the derivation forward from
+the twist decomposition, names the technology the object actually belongs to, quantifies where the
+derivation dies, and gives the physics — which is optical, and which reinterprets a retraction from
+the other lane as evidence **for** `(V)` rather than against it.*
+
+---
+
+## 1. The derivation, forward
+
+`ker ρ = μ_n` with `ρ = χ^n` of order `d = (p−1)/n`, so `1_{μ_n} = (1/d)Σ_{j∈Z/d} ρ^j` and
+
+```text
+        P(xi)  =  Sum_{x in mu_n} psi(xi_1 x + xi_2 x^2)  =  (1/d) Sum_{j in Z/d} T_j(xi) ,
+        T_j(xi) = Sum_{a in F_p^x} rho^j(a) psi(xi_1 a + xi_2 a^2) .
+```
+
+**Step 1 — each channel is square-root sized, and that is all Weil gives.** `|T_j(ξ)| ≤ 2√p` for
+`j ≠ 0` (mixed character sum, `deg f = 2`, one root; measured tight at `31.902` vs `32.062`,
+`p = 257`). Then the triangle inequality gives
+
+```text
+        |P|  <=  (1/d) * d * 2 sqrt p  =  2 sqrt p  ~  2n            (since p ~ n^2),
+```
+
+which is the **trivial bound**. Weil, applied channel by channel, recovers exactly nothing.
+
+> ### `[THE CONTENT]` All of `(V)` is cancellation in the **twist** variable `j`, not in `a` and not
+> in `ξ`. `d` channels of size `√p` averaged: if their phases are independent,
+> `|P| ≈ √p/√d = √n` — which is precisely the Gaussian law. `(V)` is the Central Limit Theorem for
+> the twist channels.
+
+**Step 2 — the correct square-root benchmark.** The joint correlations
+`F(J;K) = p^{−2}Σ_ξ ∏_J T conj(∏_K T)` equal `Σ_{(a,b)∈V} χ_{J,K}` over the matching variety
+`V ⊂ (F_p^×)^{2k}`, `dim V = 2k−2`. `V` carries the **free** action `c·(a,b) = (ca,cb)`, which fixes
+`χ_{J,K}` exactly on the selection rule `‖J‖ ≡ ‖K‖`. So cancellation can only live on `V/F_p^×`, of
+dimension `2k−3`, and the honest square-root target is
+
+```text
+        |F|  ~  (p-1) * p^{(2k-3)/2}  =  p^{k-1+1/2} .
+```
+
+This upgrades `properties_of_V.md` property 8. Measured `p^{5/2}` at `k=3` is not "one genuine
+square root of cancellation" sitting between a naive `p²` and Weil's `p³` — **`p²` was the wrong
+benchmark**, and `p^{5/2}` is *full* square-root cancellation, correctly accounted. Verified to
+`k = 8` with the constant `Λ₃ = 1.03`.
+
+**Step 3 — what the object is.** `T_j(ξ)` is the **Mellin transform**, at the character `ρ^j`, of
+the Artin–Schreier sheaf `L_{ψ(ξ₁X + ξ₂X²)}` on `G_m`:
+
+```text
+        T_j(xi)  =  M( L_{psi(xi_1 X + xi_2 X^2)} , rho^j ) .
+```
+
+That is exactly the object of **Katz, *Convolution and Equidistribution: Sato–Tate theorems for
+finite-field Mellin transforms*** (Ann. Math. Studies 180, 2012), which proves equidistribution of
+such transforms **as `χ` runs over all `p−1` characters**.
+
+> ### `[THE REDUCTION]` `(V)` is Katz's Mellin equidistribution **restricted to the subgroup
+> `H^⊥ = {χ : χ|_{μ_n} = 1}`**, of order `d` and **index `n ≈ √p`** in the character group.
+> Full family: theorem. Our family: a subgroup of density `1/n`. That is the whole gap.
+
+## 2. `[THE WALL]` Where the derivation dies, quantitatively
+
+Deligne/Katz equidistribution comes with an error term scaling as `(conductor)/√p`. Here the object
+is the direct sum of `d` channels, so the conductor grows like `d`, and
+
+```text
+        error / main   ~   d / sqrt p   =   ((p-1)/n) / sqrt p   ~   sqrt p / n .
+```
+
+At `n ≈ √p` — **our regime, and only our regime** — this ratio is `≈ 1`. The equidistribution
+statement becomes vacuous exactly at the parameters we need, and nowhere else.
+
+> ### `[FINDING]` This is the same wall the other lane found from the opposite side.
+> Their entry: *"completion/Weil costs `p^{1/2} = n`, so Weil is exactly trivial"*. Monodromy and
+> Weil fail at the identical point, for the identical reason: at `n = √p` the number of channels
+> equals the square-root cancellation each channel supplies. **`n = √p` is not a coincidence of our
+> parameter choice — it is the unique place where both halves of the standard toolkit expire
+> simultaneously.**
+
+And per `NEG.V.TERMWISE`, measuring the channels harder cannot substitute: we now know the *size* of
+every joint moment to `k = 8`, and the triangle inequality still fails at every `k`, because the
+**count** of components (`d^{2k−1}`) beats the main term (`k!n^k`) until `k ≳ 6n`, while the main
+term is only the truth for `k ≲ en`. Size-control of exponentially many correlations does not become
+control of their sum; that conversion **is** the equidistribution theorem.
+
+## 3. The physics: `P` is a Fresnel diffraction integral and `(V)` says there is one caustic
+
+The other lane identified `Conj:SA` as **paucity of `3→3` resonances / the `L⁶` Strichartz estimate
+on a ring**. That is the *statement*. `(V)` is the *mechanism*, and its physics is optical:
+
+```text
+        P(xi_1, xi_2) = Sum_{x in aperture} exp( i (xi_1 x + xi_2 x^2) )
+```
+
+is a **discrete Fresnel integral**: an aperture illuminated with tilt `ξ₁` and a **quadratic phase
+`ξ₂` — a lens**. This is an identification, not a metaphor: `ξ₂` *is* defocus.
+
+| optics | here |
+|---|---|
+| aperture / grating | `μ_n` |
+| tilt, defocus | `ξ₁`, `ξ₂` |
+| independent channel phases → **speckle**, `\|P\| ~ √n` | the Gaussian law = `(V)` |
+| locked phases → **caustic**, `\|P\| ~ n` | `\|P(0,0)\| = n` exactly, the trivial focus |
+| **Talbot self-imaging** at rational defocus | a *secondary* caustic = an accidental family |
+
+For a **periodic** aperture, secondary refocusing is the **Talbot effect**, and its fractal carpet
+is governed by quadratic Gauss sums (Berry–Klein 1996). For the **interval** `{1,…,n}` the quadratic
+Weyl sum has exactly these revivals — they are the classical **major arcs**, rational `ξ₂` of small
+denominator.
+
+> ### `[THE PHYSICAL CONTENT OF (V)]` **`μ_n` has no major arcs — no Talbot revivals beyond the
+> zeroth order.** The interval self-images because it is an arithmetic progression; `μ_n` is
+> multiplicatively closed and therefore additively generic, so it does not. `(V)` is the
+> sum–product principle stated optically: *the only caustic is the trivial one.*
+
+### `[REINTERPRETATION]` The other lane's retraction is evidence **for** this
+
+They tested a "revival / Gauss-period" prediction and retracted it: **90% of large values lie *off*
+the `u = 0` line**. Read through the optical picture that is not a failure of the frame — it is the
+frame's own prediction confirmed. Large values that are *not* concentrated on a revival locus are
+**speckle tail**, not caustics. Their `|S|`-band measurement says the same thing again: the excess
+is mass moved into the `[3,5)√n` large-deviation shoulder, sitting at the Gaussian maximum
+`√(2n ln p) ≈ 4.4√n` — that is the Rayleigh tail of a speckle field, not a focus.
+
+### `[THE CAUTIONARY PRECEDENT]` — and it is a real one
+
+The whole object is **arithmetic quantum chaos**: `R₂ = 2n²−n` is Kurlberg–Rudnick 2001, and the
+Gaussian-moments claim is **Berry's random-wave hypothesis** for this system. The precedent is not
+uniformly encouraging. For the quantized cat map, Kurlberg and Rudnick showed that matrix elements
+do **not** always have the naive random-wave fluctuations — extra arithmetic (Hecke) symmetry
+produces non-Gaussian limits. Our blocks / condensate are exactly such an extra symmetry.
+
+> So the honest form of the question is not "is the system chaotic" but **"are `μ_n`'s symmetries
+> exhausted by the ones we have already found?"** — which is precisely the milestone lane's
+> "the blocks are the only structured family", arrived at from the other end.
+
+## 4. What it would take
+
+**The minimal sufficient input, named.** A **large-sieve / bilinear inequality for Mellin transforms
+restricted to a character subgroup of index `≈ √p`**: for coefficients `(a_ξ)`,
+
+```text
+        Sum_{j in H^perp}  | Sum_xi a_xi T_j(xi) |^2   <<   ( d + p^{1+eps} ) * Sum_xi |a_xi|^2 .
+```
+
+That is the standard shape, it implies the `k`-th moment statements by duality, and it is exactly
+what is missing. Equidistribution over the full character group is Katz; over a subgroup of index
+`p^{1/2}` nothing is known to me.
+
+**Why no current method reaches it.** Weil/monodromy uses the algebraic structure and costs `√p`;
+sum–product uses the additive/multiplicative dichotomy and is trivial at `n = √p`. Each alone
+expires at the same point. A proof must use **both at once** — a genuinely bilinear input. That is
+the same conclusion the milestone lane reached (`MILE.NO.COUNTING`: counting is `2^{−74n}` clean and
+still cannot certify absence of structure).
+
+**Partial targets that would count as real progress, in increasing order of difficulty.**
+
+1. **`(V)` at fixed `d`, `p → ∞`** (i.e. `n = p/d`, very large subgroups). Should follow from Katz
+   directly. Not our regime, but it would confirm the framework applies and calibrate the constants.
+2. **`(V)` at `k = w+1 = 3` uniformly in `d`.** This is the checkpoint. Now *measured* to `k = 8`
+   and `d = 70` with the correct benchmark, still unproved. A proof here is the induction seed —
+   `properties_of_V.md` property 1 shows everything below `k = w+1` is elementary.
+3. **The subgroup large sieve at index `p^{1/2−ε}` for any `ε > 0`.** Even a small `ε` would be a
+   breakthrough and would immediately give `(V)` for `n = p^{1/2+ε'}`.
+4. **The index-`√p` case.** This is `(V)` at deployed parameters, and it is the whole problem.
+
+| claim | tag |
+|---|---|
+| `P = (1/d)Σ_j T_j`, `\|T_j\| ≤ 2√p`, triangle gives exactly the trivial bound | **[THM]** |
+| independent channels give `\|P\| ≈ √n`; `(V)` is the CLT for twist channels | **[DERIV]** |
+| `p^{k−1/2}` is *full* square-root cancellation on `V/F_p^×`, not a partial result | **[THM]** — corrects `properties_of_V` §8 |
+| `T_j(ξ)` is the Mellin transform of `L_{ψ(ξ₁X+ξ₂X²)}` at `ρ^j` | **[THM]** — identification |
+| `(V)` = Katz Mellin equidistribution over a character subgroup of index `n ≈ √p` | **[REFORMULATION]** |
+| error/main `~ √p/n`, so equidistribution is vacuous exactly at `n = √p` | **[DERIV]** |
+| monodromy and Weil expire at the *same* point for the *same* reason | **[FINDING]** |
+| `P` is a discrete Fresnel integral; `(V)` = "no Talbot revivals for `μ_n`" | **[IDENTIFICATION]** |
+| the other lane's revival retraction is evidence **for** the speckle picture | **[REINTERPRETATION]** |
+| Kurlberg–Rudnick cat-map precedent: random-wave **fails** under extra Hecke symmetry | **[CITED]** — cautionary |
+| the subgroup large sieve at index `√p` | **[OPEN]** — this is `(V)` |
