@@ -126,6 +126,24 @@ makes degenerate solutions unavoidable, which is precisely what excludes us from
 > not a simplification — it is a *change of degeneracy set*, chosen so that the set left behind is
 > exactly the one the block decomposition already handles.
 
+**(d) `[SCOPE LIMIT — the natural sixth instance was tested and came back NEGATIVE]`** The obvious
+extension of §1 is to the monodromy side: the `k = 3` twist spectrum of `(V)` was reported with a
+sharp dichotomy on `3 ∣ s` (`p²` when `3 ∤ s`, `Θ(p³)` when `3 ∣ s`), which would have been the
+`q = 3` case of §1(c) appearing a sixth time — and it was explicitly offered as "your Eisenstein
+locus again … two independent threads, same exceptional locus, worth a shared name."
+
+**That dichotomy has since been withdrawn by the lane that produced it.** The corrected result is
+that non-paired twist components sit at `p^{k−1+1/2}` — `p^{5/2}` at `k=3`, `p^{7/2}` at `k=4` —
+**for both `3 ∣ s` and `3 ∤ s`**, with `3 ∣ s` enhanced by only `+0.6` against `+0.5`; the apparent
+`p²` came from `d = 2`, a degenerate outlier with four multisets (`NEG.D2.DEGENERATE`). Pushing `d`
+to 70 at fixed `p` shows the law flat-to-decaying with no `d`-dependence.
+
+> **So the closure property does *not* explain the twist spectrum.** §1 is a statement about
+> subgroup-coset degeneracies of the **syndrome/fibre** picture, and it does not transport to the
+> `ℓ`-adic side. Recorded because it is a genuine failed prediction of the thesis, not an untested
+> extension — and because `(V)`'s `k=3` checkpoint **passes on our parameters for a different reason
+> than `3 ∤ s`.**
+
 ---
 
 ## 4. `[THE CORRECT STATEMENT OF (C3)]`
@@ -165,3 +183,4 @@ Two consequences worth carrying:
 | `THRESH.STRATIFIED.TIGHT`, Lemma 6, the `R`-moments, the cap algebra: all valid at every `n` | **[LIT + DERIV]** |
 | **`(C3)` supplies the quadrature family — the driver of every observed `h ⩾ 3` event** | **[MEASURED — it cuts both ways]** |
 | **`(C3′)`: it is the closure property, load-bearing exactly for pointwise statements, and cannot be weakened** | **[DERIV — the correct statement]** |
+| **`[SCOPE LIMIT]` the thesis does NOT extend to the `(V)` twist spectrum — the `3∣s` dichotomy was withdrawn** | **[NEGATIVE — a failed prediction, recorded]** |
