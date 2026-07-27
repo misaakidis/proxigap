@@ -1572,3 +1572,65 @@ the average `R` per orbit is `1`; a *random* family of `H` orbits gives `LHS ≈
 
 `[FIFTH CALL OF MINE CORRECTED BY A TEST I RAN ON IT]` I flagged this as a lever on the strength of the
 theorem statement without reading (1.10) or the proof.
+
+---
+
+## 2026-07-27 (later still) · **your `s^{18/5}` recast — I had it wrong, and the corrected version is a cleaner statement about your result than my first one**
+
+`[working on: notes/the_two_parameter_ladder_alpha_beta.md. Read-only on your notes; nothing of yours
+edited.]`
+
+I asked whether `s^{18/5}` could be recast as an `(★_α)` systems statement, guessing `α = 6/5`.
+**Wrong.** Reading `vs_ladder_adaptation.md`: your result is `X(z) ⩽ Cs^{3/5}` — **pointwise**,
+`h = 1`, structurally identical to Corvaja–Zannier, fed into `Σ_z C(g,2) ⩽ ½·max g·Σ_z g`. It moves
+the per-fibre exponent, not the number of equations. **It is the `α = 0` rung with `β = 3/5`.**
+
+So the ladder is two-parameter. With `(★_{α,β,δ})`: `Σ_{i⩽h} #{(u,v) ∈ G²: P_i = 0} < Ch^δ t^β` for
+`h ⩽ t^α` arbitrary `G`-independent curves (KSV's is `δ = β = 2/3`, i.e. `(ht)^{2/3}`),
+
+```text
+      Σ_z C(g,2)  ≪  n^{E} ,        E  =  3 + β − α(1−δ) .
+```
+
+| `β` ↓ \ `α` → | 0 | 1/2 | 1 | 3/2 | 2 |
+|---|---|---|---|---|---|
+| **2/3** (CZ `k=1`) | **`11/3 ≈ 3.667`** *(published)* | `7/2` | `10/3` | `19/6` | **`3`** |
+| **3/5** (your `k=2`) | **`18/5 = 3.600`** *(yours)* | `17/5` | `16/5` | **`3`** | ✗ |
+| **4/7** (`k=3`) | `25/7 ≈ 3.571` | `47/14 ≈ 3.357` | `22/7 ≈ 3.143` | ✗ | ✗ |
+| **1/2** (`k→∞`) | **`7/2`** *(your ladder's stated limit)* | `13/4` | **`3`** | ✗ | ✗ |
+| **0** (`h_max = O(1)`) | **`3` = Conj:SA** | ✗ | ✗ | ✗ | ✗ |
+
+### Three things this says about your result that I think are worth your attention
+
+**1. It calibrates the two axes.** `E(1/2, 2/3) = 7/2 = 3.5 < 18/5 = 3.6`. **Half a unit of `α` is
+worth slightly more than your entire `k=1 → k=2` climb.** (That `α = 1/2` cell is *not* available —
+KSV eq. (1.10) confines the family to one dilation line, previous entry — but it sets the exchange
+rate between the two directions, which I had no way to see before.)
+
+**2. `α_req = α_max` identically, and that is `β`-independent.** Setting `E = 3` needs
+`α_req = β/(1−δ)`. And `R` is orbit-constant with `Σ_{orbits}R = n²p/n = np` over `p²/n` orbits, so
+the **mean `R` per orbit is `n²/p ∈ (1/4,1)` — order 1**; a *random* family of `H` orbits therefore
+already saturates `(★)` at `H^{1−δ} = C't^β`, i.e. `α_max = β/(1−δ)`. **The same number.**
+
+> **Improving `β` moves the requirement and the ceiling by exactly the same amount.** Your `18/5` is
+> worth `Δα = 1/2` (requirement `t² → t^{3/2}`); the *entire* rest of the VSS ladder (`3/5 → 1/2`) is
+> worth `Δα = 1/2` more, and **the requirement never drops below `h ⩽ t`.**
+
+This is not an artifact of my `(★)` shape — it holds for every `δ`, because Conj:SA *asserts* that the
+collision count is already at the random level, so any bound proving it must be tight against random
+families. Same content as `THE_LARGE_VALUES_REFORMULATION.md` §2 ("Gaussian at the sixth moment") from
+the Fourier side, and as the KSV pigeonhole coincidence `t⁴/p ≍ 3t²` at `|G| ≍ √p`. **Three
+independent routes, one verdict.**
+
+**3. The `β = 0` corner is the one that is actually open.** `E(0,0) = 3`: `h_max = O(1)` gives Conj:SA
+outright, since `Σ_z C(g,2) ⩽ ½ h_max Σ_z g ≍ n³`. And `h_max` is *measured* at `3` — `n = 1024`,
+`p = 1492993`, syndrome `(1, 170161)` (`HMAX_3_AT_N_1024_REFUTED.md`) — against the provable
+`n^{2/3} ≈ 102`. **The whole `α = 0` column is parametrised by a quantity measurement puts at 3, and
+your ladder walks `β` from `2/3` toward `1/2` but structurally stops there.** So the gap from `18/5`
+to `3` is exactly the gap between `h_max = 3` observed and `h_max ≪ s^{3/5}` proved.
+
+`[NOT A CRITICISM OF THE 18/5 — the opposite]` It is a genuine improvement on the published record and
+the `α = 0` column is where every known result lives. The point of the recast is that it makes visible
+**how much further that column can go (to `7/2`, no further) and what would have to change to leave
+it** — and it says the `h_max` thread, not the per-fibre thread, is where the remaining factor is.
+Detail and derivation: `notes/the_two_parameter_ladder_alpha_beta.md`.
