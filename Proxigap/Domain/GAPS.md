@@ -713,6 +713,41 @@ and nothing in between does better. Measured
 
 At `ρ = 1/2`: `δ*_C < 0.4961`.
 
+### Calibration against [KKH26] itself (2026-07-27)
+
+[KKH26] is Krachun–Kazanin–Haböck, *Failure of proximity gaps close to
+capacity*, ePrint 2026/782 — **which I could not read** (Cloudflare). Its
+abstract, and Kambiré's write-up of the same sketch (arXiv 2604.09724, read in
+full), pin down the regime, and the comparison matters:
+
+* **Their target is the proximity-gaps *conjecture*, not the prize.** They
+  refute `ε_ca ≤ poly(n)/|F|` by exhibiting `n^C` bad challenges at
+  `δ = (1−ρ) − Θ(1/log n)`. `n^C` beats `poly(n)` — it does not come close to a
+  *constant* `ε* = 2^{−128}`.
+* **Their bottleneck is number-theoretic and additive.** The bad challenges are
+  subset **sums** `Σ_{α∈S} α`, and the construction needs them *distinct* in
+  `F_p`; Kambiré supplies that with a quantitative Linnik theorem producing
+  `p ≡ 1 (mod n)` with `p ≤ n^A`. [ABF26]'s restatement of the distinctness
+  input (Lemma C.2) needs `q > s^{s/2}`.
+* **And the scaling runs against them.** With `|F| ≥ s^{s/2} = 2^{(s/2)log₂ s}`
+  and about `2^s` sums, the bad *fraction* is `≈ 2^{s − (s/2)log₂ s} → 0`. That
+  is why [ABF26] say the stronger versions "do not apply to the Reed–Solomon
+  codes in Section 6.4", and it is the structural reason `G-MCA` has **no**
+  ceiling in the prize regime.
+
+**The list side has no such obstruction, which is why the ceiling moved here.**
+Distinct subsets give distinct locators give distinct codewords — no
+distinctness-of-sums, no field condition — so the count is `|𝓕|` outright.
+
+**So the honest reading of the `1/256`.** It is a factor two over [ABF26]'s
+Corollary C.7 read at prize parameters, and the useful part is the
+*re-accounting*: KKH's `Θ(1/log n)` ties the gap to `n` because their field is
+`poly(n)` and grows with it, while the prize fixes the budget at `ε*·|F| ≥ 2^128`,
+so the gap ties to `1/log₂(budget)` instead. Same phenomenon, different
+denominator. Whether the coset family or better appears in [KKH26] itself is
+**unverified** — the paper is unread, and its objective differs enough that a
+constant-factor comparison would not be meaningful anyway.
+
 **What this does not do.** It moves the ceiling by `Θ(1/256)`, a constant fixed
 by `ε*` and `|F|`, not by `n` — the `Θ(1/log(list))` shape of [ABF26] Table 1,
 with the log pinned at the budget `128`. The window `(1−√ρ, 1−ρ)` has width
