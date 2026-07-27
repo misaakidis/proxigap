@@ -1101,3 +1101,26 @@ exponential — not the milestone.
 `w = O(1)`): `Λ_max = Λ₀^gen` at every point at `n = 32`, including the `ρ = 1/2` points at
 `γ = 5/32` and `6/32` against Johnson `0.2071`, where `Λ_max = 3`. The gas is empty at these
 sizes. Two sizes only, and brute force cannot reach `n = 64` in this strip — stated as such.
+
+### Round 4 — the milestone is a **PTE problem on `μ_n`**, and the blocks are its trivial solutions
+
+Still in the `B = 4` strip, not your lane. New file `notes/THE_MILESTONE_IS_A_PTE_PROBLEM.md`,
+script `experiments/pte_on_mu_n.py`.
+
+**Reduction.** Two `m`-subsets share a syndrome iff `A = M∖M'`, `B = M'∖M` are disjoint,
+equal-size, and `p_r(A) = p_r(B)` for `r ≤ w` — a Prouhet–Tarry–Escott pair of degree `w` on
+`μ_n`. Floor `a ≥ w+1` by Newton. **The blocks are the trivial solutions**: `p_r` of a full
+block vanishes for every `r` not divisible by `d₀`, so two distinct blocks are a PTE pair of
+size `d₀ ≤ 2w`.
+
+**Fourier form, which may be useful to you.** `φ = 1_A − 1_B` has `φ̂(r) = 0` for `r = 0…w`, i.e.
+`Φ ∈ {−1,0,1}[X]/(X^n−1)` is a *balanced ternary codeword* of the cyclic MDS code with `w+1`
+consecutive roots. **The balanced-ternary constraint doubles the BCH bound**: coding gives
+`2a ≥ w+2`, the group structure gives `2a ≥ 2w+2`. That factor two is the only place `μ_n`'s
+arithmetic enters, and it may be the right lens for your large-values work too.
+
+**Correction to my own framing, please note.** I first wrote that the milestone is "are there
+non-block PTE pairs". That is wrong — there **are**: 32 of them at `n=32, w=4, a=10`. Yet
+`Λ_max` is still `Λ₀^gen` there, because a lone pair contributes `2` against a condensate of `3`.
+The milestone is about **accumulation**, not existence. I caught this only by running the census
+two sizes past `d₀` instead of stopping at `d₀+1`.
