@@ -236,16 +236,70 @@ reading of the slack), not a missing proof.
 
 ---
 
-## `G-AVERAGING` **[M]** — general-`t` block elimination is conditional
+## `G-AVERAGING` **[CLOSED]** — ~~general-`t` block elimination is conditional~~ **PROVED, WITH ITS CEILING**
 
-`card_fibre_le_of_selector` proves `Λ_max ≤ C(B,t)·2^{(B−t)d}` **given** a
-rule that picks, for each `M`, a set of `t` blocks meeting `M` in `≤ w`
-points. `exists_light_block` discharges that for `t = 1` (`IT.INJECTIVITY`).
+`card_fibre_le_of_selector` proved `Λ_max ≤ C(B,t)·2^{(B−t)d}` **given** a rule
+picking, for each `M`, a set of `t` blocks meeting `M` in `≤ w` points.
+`exists_light_block` discharged that for `t = 1` only, so `MILE.TBLOCK` was an
+implication.
 
-General `t` needs: *among `B` numbers summing to `m`, some `t` of them sum to
-`≤ ⌊tm/B⌋`.* Provable by double counting over `powersetCard` (each index lies
-in `C(B−1,t−1)` of the `C(B,t)` subsets) or by induction on the minimum. Not
-written. So `MILE.TBLOCK` is formalized as an implication, not as the theorem.
+**Closed 2026-07-27** by `Proxigap/Domain/Averaging.lean`. The missing step was
+exactly the one recorded — *among `B` numbers summing to `m`, some `t` of them
+sum to `≤ tm/B`* — and it is the double count, division-free:
+
+```text
+  sum_sum_powersetCard      Σ_{T ∈ powersetCard (t+1) s} Σ_{j∈T} f j
+                              = C(|s|−1, t) · Σ_{j∈s} f j
+  exists_powersetCard_sum_le  ∃ T, |T| = t ∧ |s|·Σ_{j∈T} f j ≤ t·Σ_{j∈s} f j
+  exists_light_blocks         the same, for block occupancies
+  lambdaMax_le_tblock         t·m < (w+1)·B ⟹ Λ_max ≤ C(B,t)·2^{(B−t)d}
+  lambdaMax_le_tblock_compl   the same via duality, at min(m, n−m)
+  tblock_step_le              raising t pays exactly while B−t ≤ (t+1)·2^d
+```
+
+Both counting lemmas are about an arbitrary `Finset` with an arbitrary
+`ℕ`-valued weight; neither knows what a block is.
+
+### The ceiling, also proved
+
+**`tblock_le_one_of_balanced`.** If `2m ≥ n` then `t·m < (w+1)·B ≤ d·B = n`
+forces `t ≤ 1`. At half agreement or above — the extremal point under
+`Duality.lambdaMax_compl`, and where the milestone lives — the `t`-family *is*
+`IT.INJECTIVITY`. **General `t` adds nothing exactly where strength was
+wanted.** Measured: at `m = n/2` the best admissible `t` is `1` or `0` at every
+`n` and `w` tested, and the `t`-block column equals the `IT.INJECTIVITY` column
+to the digit.
+
+**`two_pow_le_tblock`.** For any `m > w` and any admissible `t`,
+`C(B,t)·2^{(B−t)d} ≥ 2^{d₀(w)}` — one block always survives elimination
+(`tblock_lt_blockCount`) and contributes its full `2^d`. Since `d₀(w) > w`, no
+`t` proves better than `2^w` above the injectivity threshold. `poly(n)` would
+need `w = O(log n)`; the open window has `w = 2γn`.
+
+### Where the route *is* real — the corpus's gains are not refuted
+
+When `w` is comparable to `n/B` (the `B = 4` framing) the bound sits essentially
+*on* the `2^{d₀}` floor and beats both standing baselines
+(`experiments/tblock_optimal_t.py`, best admissible `t`, duality applied,
+`min(m,n−m) > w` enforced so no row is injectivity in disguise):
+
+| n | B | d₀ | w | best `m` | `t` | `t`-block | `C(n,m)` | `IT.INJECTIVITY` |
+|---|---|---|---|---|---|---|---|---|
+| 4096 | 4 | 1024 | 1023 | 1024 | 3 | `2^1026` | `2^3317` | `2^3074` |
+| 4096 | 8 | 512 | 511 | 585 | 7 | `2^515` | `2^2417` | `2^3587` |
+| 1024 | 4 | 256 | 255 | 256 | 3 | `2^258` | `2^826` | `2^770` |
+
+`t = 3 > 1` is genuinely used and the gain is genuinely there. The floor theorem
+explains why the value is `2^{d₀}`-shaped, and says that is as good as it gets.
+
+At fixed milestone-shaped agreement `m = n/2` the picture inverts: `t` collapses
+to `≤ 1`, and for small `w` the bound is worse than `Λ_max ≤ C(n,m)`
+(`lambdaMax_le_choose`) — e.g. `n = 4096, w = 7`: `2^4096` against `2^4090`.
+
+So `MILE.TBLOCK` is a theorem for every `t`, its measured gains stand, and its
+ceiling is `2^{d₀(w)}`. Recorded as closed rather than deleted: the entry read
+as an unfinished promising route, and the useful record is "done, and here is
+exactly how far it goes".
 
 ---
 

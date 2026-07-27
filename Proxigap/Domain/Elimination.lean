@@ -164,18 +164,14 @@ theorem card_fibre_le_of_selector [Fintype F] {d w m t : ℕ} {z : Fin w → F}
 
 /-! ## 3. `IT.INJECTIVITY` — the `t = 1` instance -/
 
-/-- **Pigeonhole on block occupancy.**  Among the `B` blocks, which hold `m`
-points of `M` between them, some block holds at most `m/B` — precisely,
-`B · |M ∩ block j| ≤ m`. -/
-theorem exists_light_block {d m : ℕ} {M : Finset F} (hd : d ∣ D.n)
-    (hd0 : 0 < d) (hM : M ⊆ D.pts) (hcard : M.card = m) :
-    ∃ j < D.blockCount d, (M ∩ D.block d j).card * D.blockCount d ≤ m := by
+/-- The blocks partition the domain, so a subset's occupancies sum to its
+size. -/
+theorem sum_occupancy {d m : ℕ} {M : Finset F} (hd : d ∣ D.n) (hd0 : 0 < d)
+    (hM : M ⊆ D.pts) (hcard : M.card = m) :
+    ∑ j ∈ range (D.blockCount d), (M ∩ D.block d j).card = m := by
   classical
   set B := D.blockCount d with hB
   have hBpos : 0 < B := D.blockCount_pos hd hd0
-  by_contra hcon
-  simp only [not_exists, not_and, Nat.not_le] at hcon
-  -- the blocks partition `μ_n`, so the occupancies sum to `m`
   have hpts : (range B).biUnion (D.block d) = D.pts := by
     apply Finset.Subset.antisymm
     · intro x hx
@@ -192,15 +188,28 @@ theorem exists_light_block {d m : ℕ} {M : Finset F} (hd : d ∣ D.n)
       · congr 1
         rw [← hB]
         exact Nat.mod_add_div i B
-  have hsum : ∑ j ∈ range B, (M ∩ D.block d j).card = m := by
-    have hdisj : ∀ a ∈ range B, ∀ b ∈ range B, a ≠ b →
-        Disjoint (M ∩ D.block d a) (M ∩ D.block d b) := by
-      intro a ha b hb hab
-      exact Finset.disjoint_of_subset_left Finset.inter_subset_right
-        (Finset.disjoint_of_subset_right Finset.inter_subset_right
-          (D.block_disjoint hd (mem_range.mp ha) (mem_range.mp hb) hab))
-    rw [← Finset.card_biUnion hdisj, ← Finset.inter_biUnion, hpts,
-      Finset.inter_eq_left.mpr hM, hcard]
+  have hdisj : ∀ a ∈ range B, ∀ b ∈ range B, a ≠ b →
+      Disjoint (M ∩ D.block d a) (M ∩ D.block d b) := by
+    intro a ha b hb hab
+    exact Finset.disjoint_of_subset_left Finset.inter_subset_right
+      (Finset.disjoint_of_subset_right Finset.inter_subset_right
+        (D.block_disjoint hd (mem_range.mp ha) (mem_range.mp hb) hab))
+  rw [← Finset.card_biUnion hdisj, ← Finset.inter_biUnion, hpts,
+    Finset.inter_eq_left.mpr hM, hcard]
+
+/-- **Pigeonhole on block occupancy.**  Among the `B` blocks, which hold `m`
+points of `M` between them, some block holds at most `m/B` — precisely,
+`B · |M ∩ block j| ≤ m`. -/
+theorem exists_light_block {d m : ℕ} {M : Finset F} (hd : d ∣ D.n)
+    (hd0 : 0 < d) (hM : M ⊆ D.pts) (hcard : M.card = m) :
+    ∃ j < D.blockCount d, (M ∩ D.block d j).card * D.blockCount d ≤ m := by
+  classical
+  set B := D.blockCount d with hB
+  have hBpos : 0 < B := D.blockCount_pos hd hd0
+  by_contra hcon
+  simp only [not_exists, not_and, Nat.not_le] at hcon
+  have hsum : ∑ j ∈ range B, (M ∩ D.block d j).card = m :=
+    D.sum_occupancy hd hd0 hM hcard
   -- but every occupancy is `> m/B`, so the sum exceeds `m`
   have hlow : ∀ j ∈ range B, m + 1 ≤ (M ∩ D.block d j).card * B := fun j hj =>
     hcon j (mem_range.mp hj)

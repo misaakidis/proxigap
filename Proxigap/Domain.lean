@@ -11,6 +11,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     ├── PTE          collisions ⟺ PTE pairs; the floor; BCH   [MILE.PTE]
       │     └── Condensate   C(B,t) ≤ Λ_max; exponential near capacity [CAP.FALSE]
       │           └── Elimination   E_w injective on small sets        [IT.INJECTIVITY]
+      │                 ├── Averaging  t-block elimination, all t        [G-AVERAGING]
       │                 └── Targets  the open problems as Props
       │                       └── Sandwich  Λ_max ≤ 2^B·Ψ — the seed sandwich   [G-SANDWICH]
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
@@ -34,6 +35,7 @@ import Proxigap.Domain.Duality
 import Proxigap.Domain.PTE
 import Proxigap.Domain.Condensate
 import Proxigap.Domain.Elimination
+import Proxigap.Domain.Averaging
 import Proxigap.Domain.Energy
 import Proxigap.Domain.Weyl
 import Proxigap.Domain.Moment

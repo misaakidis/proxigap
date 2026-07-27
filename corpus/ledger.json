@@ -859,7 +859,8 @@
       "cluster": "the fence",
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Elimination.lean: Smooth.lambdaMax_le_injectivity, Smooth.exists_light_block"
+        "Proxigap/Domain/Elimination.lean: Smooth.lambdaMax_le_injectivity, Smooth.exists_light_block",
+        "Proxigap/Domain/Averaging.lean: Smooth.tblock_le_one_of_balanced shows this is not merely the t=1 case of MILE.TBLOCK but the ONLY case at balanced agreement -- 2m >= n forces t <= 1."
       ]
     },
     "FENCE.PRECISION": {
@@ -2290,7 +2291,8 @@
       "scale": "15772 (n,k,w) points below Johnson at B=4 have t &gt;= 2. Gains over min(IT.INJECTIVITY, trivial C(n,m)): 19.1 bits at n=64, 85.3 at n=256, 352.6 at n=1024. Respected at all 23 exactly-measured points",
       "null": "the standing unconditional bounds are IT.INJECTIVITY 2^{n-d_0} and the trivial C(n,m); at low rate the latter is the smaller, so the honest baseline is the min of the two",
       "code": [
-        "experiments/t_block_elimination.py"
+        "experiments/t_block_elimination.py",
+        "experiments/tblock_optimal_t.py"
       ],
       "payoff": "Arithmetic (uses the binomial factorisation of X^n - 1), not metric, and not a moment - so it clears all three of JOHNSON.THREE.CONSTRAINTS, unlike the entire Exc line. It improves the standing unconditional bound strictly below Johnson by up to a factor 2^{n/2}.",
       "note": "NOT the milestone: the bound is ~2^{n rho/(rho+gamma)}, exponential everywhere, and t &lt;= B-1 always since t = B would need m &lt;= w. Best case 2^{n/4} at t = 3, which needs 3 rho &lt;= gamma.",
@@ -2300,7 +2302,10 @@
       ],
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Elimination.lean: Ew_inj_of_card_le (the crux), Smooth.card_fibre_le_of_selector (general t, occupancy via an explicit selector)"
+        "Proxigap/Domain/Averaging.lean: the averaging step is PROVED, so MILE.TBLOCK is a theorem for every t rather than an implication. sum_sum_powersetCard (double count: sum over (t+1)-subsets of sum over members = C(|s|-1,t) * total), exists_powersetCard_sum_le (some t of |s| weights carry at most a t/|s| share, division-free), Smooth.sum_occupancy, Smooth.exists_light_blocks, Smooth.lambdaMax_le_tblock (t*m < (w+1)*B => Lambda_max <= C(B,t) 2^{(B-t)d}), Smooth.lambdaMax_le_tblock_compl (the same at min(m,n-m), via Duality.lambdaMax_compl), tblock_step_le (raising t pays exactly while B-t <= (t+1) 2^d).",
+        "CEILING, also proved. Smooth.two_pow_le_tblock: for m > w and any admissible t, C(B,t) 2^{(B-t)d} >= 2^{d_0(w)} -- at least one block always survives elimination (Smooth.tblock_lt_blockCount) and contributes its full 2^d. Since d_0(w) > w, no t proves better than 2^w above the injectivity threshold, so poly(n) would need w = O(log n) while the open window has w = 2 gamma n. Smooth.tblock_le_one_of_balanced: if 2m >= n then t*m < (w+1)B <= dB = n <= 2m forces t <= 1, so at half agreement -- the extremal point under duality, where the milestone lives -- the t-family IS IT.INJECTIVITY and general t adds nothing. The obstruction is one surviving block, not the selection rule.",
+        "The measured gains are REPRODUCED and stand (experiments/tblock_optimal_t.py, best admissible t, duality applied, min(m,n-m) > w enforced so no row is injectivity in disguise): n=4096 B=4 w=1023 m=1024 t=3 gives 2^1026 against trivial C(n,m)=2^3317 and IT.INJECTIVITY 2^3074; n=1024 B=4 w=255 m=256 t=3 gives 2^258 against 2^826 and 2^770. The optimum sits essentially ON the 2^{d_0} floor at every point tested, so the ceiling is tight. At fixed m = n/2 the picture inverts: t collapses to <= 1 and for small w the bound is beaten by the trivial C(n,m) (Smooth.lambdaMax_le_choose).",
+        "Proxigap/Domain/Averaging.lean: Smooth.lambdaMax_le_choose is the trivial counting baseline Lambda_max(m,w) <= C(n,m), stated so the comparison in the 'null' field is between theorems."
       ]
     },
     "MILE.GAS.EMPTY": {
