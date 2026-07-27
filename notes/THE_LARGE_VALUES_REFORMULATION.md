@@ -47,7 +47,29 @@ Verified at `n = 64`: the 2nd and 4th moments are `64` and `8128` at the hot pri
 cold prime `4289` — **identical to the last digit** — while the 6th moments differ by `73728`.
 
 > **Moments 2 and 4 carry no arithmetic at all; every prime in the window has the same ones. The
-> entire content of Conj:SA is the sixth.** And `E|S|⁴ = 2(E|S|²)²` is exactly the complex-Gaussian
+> entire content of Conj:SA is the sixth.**
+
+### `[THE STATEMENT THIS MAKES]` Conj:SA says `S` is **Gaussian at the sixth moment**.
+
+For a complex Gaussian, `E|S|^{2k} = k!·(E|S|²)^k`. With `E|S|² = n`:
+
+```text
+      Gaussian:   E|S|⁴  =  2n³⁻¹  =  2n²          measured exactly:  R₂  =  2n² − n
+      Gaussian:   E|S|⁶  =  6n³                    the diagonal:      D₃  =  6n³ − 9n² + 4n
+```
+
+**`D₃` — the quantity Conj:SA subtracts — is precisely the complex-Gaussian sixth moment**, to leading
+order, and `R₂` is precisely the Gaussian fourth. So:
+
+> ```text
+>      Exc  =  R₃ − D₃  =  ( the deviation of the 6th moment of S from its Gaussian value )
+>      Conj:SA  ⟺  the quadratic Weyl sum over μ_n is Gaussian at the 6th moment up to O(1).
+> ```
+> `S` is **exactly** Gaussian at moments 2 and 4 — no error term, no hypothesis. Conj:SA asks that it
+> stay Gaussian one moment further, within a constant factor. **An interval fails this, by exactly
+> `log N`** (`J_{3,2}(N) ≍ N³ log N` against the Gaussian `N³`). That is C4 again, and it is now a
+> one-line statement: *intervals are non-Gaussian at the sixth moment by a log; `μ_n` is conjectured
+> not to be.* And `E|S|⁴ = 2(E|S|²)²` is exactly the complex-Gaussian
 > relation, so `S` is Gaussian through fourth moments for free — the same phenomenon as `R` being
 > Poisson through second moments (`rotation_normalisation_and_the_R_route_no_go.md` §2), in the dual
 > variable.
@@ -110,6 +132,78 @@ where the truth is exponentially small.
 
 ---
 
+## 3a. The profile, measured `[MEASURED — `n = 64`]`
+
+`N(λ)/p²` at the hot prime `7937` (`Exc = 18n²`) and the cold prime `4289` (`Exc = 0`), against the
+three reference profiles. `δ` is fitted from `N/p² = λ^{−4−δ}`:
+
+| `λ` | hot `N/p²` | hot `δ` | cold `N/p²` | cold `δ` | free `2λ⁻⁴` | interval `λ⁻⁶` | Gaussian `e^{−λ²}` |
+|---|---|---|---|---|---|---|---|
+| 1.5 | 1.03e−1 | 1.61 | 1.05e−1 | 1.56 | 3.95e−1 | 8.78e−2 | 1.05e−1 |
+| 2.0 | 1.65e−2 | 1.93 | 1.77e−2 | 1.82 | 1.25e−1 | 1.56e−2 | 1.83e−2 |
+| 2.5 | 1.97e−3 | **2.80** | 1.73e−3 | **2.94** | 5.12e−2 | 4.10e−3 | 1.93e−3 |
+| 3.0 | 3.13e−4 | **3.35** | 5.22e−5 | 4.97 | 2.47e−2 | 1.37e−3 | 1.23e−4 |
+| 3.5 | 7.16e−5 | **3.62** | 3.53e−6 | 6.02 | 1.33e−2 | 5.44e−4 | 4.79e−6 |
+| 4.0 | 1.68e−5 | **3.93** | 5.44e−8 | 8.07 | 7.81e−3 | 2.44e−4 | 1.13e−7 |
+| 4.5 | 6.11e−6 | **3.98** | — | — | 4.88e−3 | 1.20e−4 | 1.61e−9 |
+
+Three things, and they are the point of the whole note:
+
+1. **The measured `δ` exceeds `2` throughout the range that matters.** For `λ ⩾ 2.5` the hot prime
+   gives `δ ≈ 2.8 → 4.0` and the cold prime `≈ 2.9 → 8.1`. Conj:SA needs `δ > 2`. **The truth is
+   comfortably on the right side of the target, and by a margin that is visible rather than
+   asymptotic.**
+2. **The cold prime is Gaussian to two digits** (`1.05e−1` vs `1.05e−1`, `1.77e−2` vs `1.83e−2`,
+   `1.73e−3` vs `1.93e−3`); the hot prime is **up to `150×` above Gaussian at `λ = 4`** — yet still
+   `15×` *below* the interval profile `λ^{−6}`. So even a hot prime beats an interval, which is
+   exactly the content of C4.
+3. **The free Chebyshev bound is lossy by `4×` at `λ = 1.5` and `460×` at `λ = 4`.** That is the room
+   available, in the coordinate where it needs to be exploited.
+
+`[DUAL QUANTISATION — a consistency check]` `S(u,v) = S(uw, vw²)` for every `w ∈ μ_n` (substitute
+`x → wx`), so the level sets of `|S|` are unions of orbits of size `n` — or `n/2` on `u = 0`, whose
+stabiliser is `{±1}`. The measured counts obey it: `385 = 1 + 6n`, `1057 = 1 + 16n + n/2`, with the
+isolated `1` being the trivial frequency `(0,0)`. This is **Lemma 6's quantisation in the dual
+variable** — the same `{0} ∪ [·, ∞)` phenomenon as `T₂`.
+
+---
+
+## 3b. What the best conceivable *pointwise* bound buys — and why it is still one log short `[DERIV]`
+
+The exact 4th moment also lets one run the pointwise route to its ceiling. Peel the trivial frequency
+(`|S(0,0)| = n`, contributing `n⁶/p² ≈ n²`), then use `|S|⁶ = |S|²·|S|⁴`:
+
+```text
+      R₃  ⩽  n⁶/p²  +  ( max_{(u,v) ≠ (0,0)} |S| )² · p⁻² Σ|S|⁴
+          =  O(n²)  +  ( max_{≠0} |S| )² · (2n² − n) .
+```
+
+So the whole pointwise route is governed by one quantity, and the arithmetic is entirely in it:
+
+| assume | get |
+|---|---|
+| `max_{≠0}|S| ⩽ n` (trivial — Weil is *no better* at `|G| ≍ √p`) | `Exc ≪ n⁴` |
+| `max_{≠0}|S| ≪ √(n log p)` (full square-root cancellation, the Gaussian truth) | **`Exc ≪ n³ log n`** |
+| `max_{≠0}|S| ≪ √n` (no log — false) | `Exc ≪ n³` |
+
+> ### `[CONSEQUENCE]` **Even a perfect pointwise square-root-cancellation bound only reaches the
+> interval answer `n³ log n`.** Conj:SA is *strictly* beyond every pointwise estimate, because the
+> Gaussian maximum genuinely is `√(2n ln p)` — measured `4.9√n` at `n = 64, p = 7937` against
+> `√(2 ln p) = 4.24`. The missing log cannot come from a bound on `max|S|`; it can only come from the
+> **distribution** of `|S|`, i.e. from `δ > 2` in §3.
+
+`[AND THE POINTWISE INPUT IS ITSELF OPEN]` For a multiplicative subgroup `G ⩽ F_p^*` at exactly
+`|G| ≍ √p`, Weil gives only `|Σ_{x∈G} e_p(ux)| ⩽ √p ≈ n` — the trivial bound — because the sum
+decomposes into `m = (p−1)/n` Gauss sums each of modulus `√p`. `|G| ≍ p^{1/2}` is the classical
+barrier for subgroup exponential sums. So the pointwise route needs an open theorem to reach a bound
+that is *still* one log short of the target.
+
+**That is the cleanest statement of the shape of this problem I have:** the pointwise ceiling is
+`n³ log n` = the interval, and Conj:SA is exactly the claim that `μ_n` beats the interval — which
+by §3 is a statement about the large-values profile and nothing else.
+
+---
+
 ## 4. Why this is worth pursuing `[ASSESSMENT]`
 
 1. **It satisfies all four constraints.** (C1) a large-values estimate produces an explicit constant;
@@ -146,6 +240,8 @@ argument uses; the numerical profile is not claimed to be stable across `n`.
 | `p⁻²Σ|S|² = n` and `p⁻²Σ|S|⁴ = 2n²−n` — **identical at hot and cold primes** | **[THM + VERIFIED]** |
 | moments 2 and 4 carry no arithmetic; **the entire content of Conj:SA is the 6th** | **[DERIV]** |
 | `S` is complex-Gaussian through 4th moments for free (`E|S|⁴ = 2(E|S|²)²`) | **[THM]** |
+| **`D₃ = 6n³−9n²+4n` IS the complex-Gaussian 6th moment**, so `Exc` = deviation from Gaussian | **[DERIV]** |
+| **`Conj:SA ⟺ S is Gaussian at the 6th moment up to `O(1)`**; an interval fails by exactly `log N` | **[DERIV]** |
 | the hot-prime excess lives in `|S| ∈ [3,5)√n`, moved out of `[1,3)√n` | **[MEASURED — `n=64`]** |
 | the extreme tail `|S| > 6√n` **decreases** at hot primes; `max|S| = n` at all primes | **[MEASURED]** |
 | ⟹ **any method controlling only `max|S|` is blind to Conj:SA** (retires LP/Weil-pointwise) | **[DERIV]** |
@@ -155,4 +251,11 @@ argument uses; the numerical profile is not claimed to be stable across `n`.
 | the 4th moment gives `N(λ) ⩽ 2p²λ^{−4}` free — **and that is exactly the trivial `n⁴`** | **[DERIV]** |
 | `N(λ) ≪ p²λ^{−4−δ} ⟹ Exc ≪ n^{4−δ/2}`; record is `δ = 0.8`, target `δ = 2` | **[DERIV]** |
 | the required bound is `≈2000×` weaker than the Gaussian truth at `λ = 4` | **[DERIV]** |
+| **measured `δ ≈ 2.8–4.0` (hot) and `2.9–8.1` (cold) for `λ ⩾ 2.5` — both exceed the needed `δ > 2`** | **[MEASURED]** |
+| cold prime is Gaussian to two digits; hot prime is `150×` above Gaussian but `15×` **below** `λ^{−6}` | **[MEASURED]** |
+| the free Chebyshev bound is lossy by `4×` (`λ=1.5`) to `460×` (`λ=4`) | **[MEASURED]** |
+| dual quantisation `S(u,v) = S(uw,vw²)` ⟹ `N(λ) ≡ 1 mod n/2`; verified `385 = 1+6n`, `1057 = 1+16n+n/2` | **[THM + MEASURED]** |
+| pointwise ceiling: `max_{≠0}|S| ≪ √(n log p)` + exact 4th moment ⟹ `Exc ≪ n³ log n` only | **[DERIV]** |
+| ⟹ **Conj:SA is strictly beyond every pointwise bound**; the missing log is distributional | **[DERIV]** |
+| and the pointwise input is itself open — Weil is trivial at `|G| ≍ √p`, the classical barrier | **[DERIV]** |
 | **unswept literature: large values of exponential sums / Dirichlet polynomials** | **[NEXT]** |

@@ -48,6 +48,8 @@ def spectrum(n, p):
     top = []
     band = np.zeros(len(BINS) - 1)
     cnt = np.zeros(len(BINS) - 1)
+    LAM = np.array([1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5])
+    N = np.zeros(len(LAM))
     edges = np.array(BINS, dtype=float) * n ** 0.5
     for v in range(p):
         a = np.zeros(p, dtype=complex)
@@ -58,6 +60,7 @@ def spectrum(n, p):
         A6 = A2 * A2 * A2
         m2 += float(A2.sum()); m4 += float((A2 * A2).sum())
         m6 += float(A6.sum())
+        N += (A[None, :] >= (LAM[:, None] * n ** 0.5)).sum(axis=1)
         k = np.clip(np.searchsorted(edges, A, side='right') - 1, 0, len(BINS) - 2)
         band += np.bincount(k, weights=A6, minlength=len(BINS) - 1)
         cnt += np.bincount(k, minlength=len(BINS) - 1)
@@ -66,7 +69,7 @@ def spectrum(n, p):
             mx = float(A[j])
         top.append((float(A[j]), v, j))
     top.sort(reverse=True)
-    return m6 / p ** 2, mx, top[:3], band / p ** 2, cnt, m2 / p ** 2, m4 / p ** 2
+    return m6 / p ** 2, mx, top[:3], band / p ** 2, cnt, m2 / p ** 2, m4 / p ** 2, (LAM, N)
 
 
 def main(n, ps):
@@ -78,13 +81,22 @@ def main(n, ps):
     print(f"{'p':>8} {'Exc':>10} {'Exc/n^2':>8} {'max|S|/sqrt n':>13} | {hdr}")
     base = None
     for p in ps:
-        R3, mx, top, band, cnt, m2, m4 = spectrum(n, p)
+        R3, mx, top, band, cnt, m2, m4, (LAM, N) = spectrum(n, p)
         Exc = R3 - D3
         prof = "  ".join(f"{b:9.0f}" for b in band)
         print(f"{p:8d} {Exc:10.0f} {Exc/n**2:8.2f} {mx/n**0.5:13.2f} | {prof}")
         # the moment ladder: 2nd is trivial, 4th is EXACTLY 2-universality (R_2), 6th is Conj:SA
         print(f"{'':8} moments: p^-2 Sum|S|^2 = {m2:.1f} (=n={n}) ;  p^-2 Sum|S|^4 = {m4:.1f} "
               f"(= R_2 = 2n^2-n = {2*n*n-n}) ;  p^-2 Sum|S|^6 = {R3:.1f} (= R_3)")
+        # the large-values profile N(lambda) = #{|S| >= lambda sqrt n}, against the free Chebyshev
+        # bound 2 p^2 lambda^-4, the interval profile p^2 lambda^-6, and the Gaussian p^2 e^-lambda^2
+        print(f"{'':8} {'lambda':>7} {'N(lam)':>10} {'N/p^2':>10} {'lam^-4 (free)':>13} "
+              f"{'lam^-6 (interval)':>17} {'e^-lam^2 (truth)':>16} {'fitted delta':>12}")
+        for i, lam in enumerate(LAM):
+            r = N[i] / p ** 2
+            dl = (-np.log(r) / np.log(lam) - 4) if r > 0 else float('nan')
+            print(f"{'':8} {lam:7.1f} {N[i]:10.0f} {r:10.2e} {2*lam**-4.:13.2e} "
+                  f"{lam**-6.:17.2e} {np.exp(-lam*lam):16.2e} {dl:12.2f}")
         if base is None:
             base = band
         else:
