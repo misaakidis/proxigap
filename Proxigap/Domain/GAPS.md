@@ -112,7 +112,7 @@ certified-instance layer.
 
 ---
 
-## `G-TRANSCRIPTION` **[S]** — `Challenges.lean` renders a per-code question as a uniform asymptotic one
+## `G-TRANSCRIPTION` **[M, was S]** — ~~`Challenges.lean` renders a per-code question as a uniform asymptotic one~~ **FAITHFUL VERSION STATED AND RE-DERIVED**
 
 **Found 2026-07-27, by reading `2026-680.pdf` page 5 instead of the rendering.**
 
@@ -166,12 +166,60 @@ Three divergences, in increasing severity:
   `δ*_C < 1 − ρ`, and at rate `1/2` with `|F| < 2^256` that holds for every
   `n ≳ 135`. No number theory required.
 
-**What to do.** State the faithful per-code predicate alongside the existing one
-and relate them (the universal one implies the per-code one for every
-sufficiently large field, not conversely). The per-code content of every result
-in `Capacity.lean` is already there — `card_le_listSize_interleave_zero` and
-`choose_le_listSize_interleave_capacity` are both per-code statements; only the
-packaging is universal. **Not done.**
+**Done 2026-07-27** in `Proxigap/Domain/PerCode.lean`:
+
+```text
+  ListBoundHoldsFor F L k m δ ε          the paper's per-code predicate
+  IsDeltaStar F L k m δ*                 the paper's resolution requirement
+  listBoundHoldsFor_of_listBoundHolds    the rendering ⟹ per-code (not conversely)
+  listSize_eq_of_grid                    the list sees only the grid {i/n}
+  no_isDeltaStar                         ← the finding
+  IsDeltaStarGrid / exists_isDeltaStarGrid   the repair, and it exists
+  not_listBoundHoldsFor_above            above capacity, no number theory
+  not_listBoundHoldsFor_at_capacity      at capacity, given C(n,k) > ε*·|F|
+  isDeltaStarGrid_lt_capacity            the per-code ceiling
+```
+
+### The finding, and a correction to what this entry said yesterday
+
+`no_isDeltaStar`: **for every code and every `δ* ≥ 0`, the paper's resolution
+requirement fails.** `relDist` takes values in `{i/n}`, so `listSize` depends on
+`δ` only through its grid interval (`listSize_eq_of_grid`, which is where the
+`Proxigap.Hamming` bridge earns its keep). The admissible set is a union of
+half-open intervals `[j/n, (j+1)/n)` and has no maximum in `ℚ`: whatever `δ*` is
+proposed, a slightly larger `δ` in the same interval has the identical list.
+
+So the earlier reading here — that non-attainment is *purely* an artifact of the
+rendering — was too strong. The literal `max`-over-`ℚ` statement fails in **both**
+readings. What differs is whether a repair is available:
+
+* **Per code** there is one grid, `{j/n}` with `n = |L|` fixed, and restricting
+  `δ` to it makes the requirement satisfiable — `IsDeltaStarGrid`, and
+  `exists_isDeltaStarGrid` proves an answer exists as soon as `δ = 0` is
+  admissible and some radius is not. That side condition is exactly the paper's
+  own "assuming `|F|` is sufficiently large so that such a `δ*_C` exists".
+* **In the rendering** `δ` must serve every smooth `L` at once, and the grids
+  `{j/2^v}` are dense in `[0,1]`. There is no grid to restrict to, so no repair
+  of this kind exists.
+
+That is the sharp version of the divergence, and it is now machine-checked.
+
+### What the per-code reading buys
+
+The negative results lose their number theory. `not_listBoundHoldsFor_above` and
+`not_listBoundHoldsFor_at_capacity` are direct consequences of the witnesses in
+`Capacity.lean`, with no Fermat family: that construction existed only to
+manufacture unboundedly large fields, which the rendering demands and the paper
+does not. At rate `1/2` in the paper's regime (`|F| < 2^256`) the second applies
+to every domain with `n ≳ 135`, since `C(n,n/2) ≥ 2^n/(n+1)` beats `ε*·|F|`.
+
+**Still open.** The positive side is only available through the rendering
+(`listBoundHoldsFor_of_listBoundHolds` applied to
+`ParameterCard.listChallenge_holds_interleaved`), so the per-code Johnson bound
+carries the rendering's field threshold rather than a sharp per-code one. And
+divergence (3) — the rendering's `∀ L` decoupling `n` from `|F|` — still has not
+been re-examined; `G-NEGATIVE`'s sharpest conclusions remain proved about
+`ListBoundHolds` and unchecked against `δ*_C`.
 
 ---
 

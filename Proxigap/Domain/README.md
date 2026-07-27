@@ -46,6 +46,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Moment` | `Σ_χ ‖E_a(χ)‖² = \|F\|^w·Σ_z h_z²`, exactly `\|F\|^w·C(n,a)` for `a ≤ w`; large values | `SA.WEIL.LEMMAS` (M4), `CZ.LADDER.UNIFIED`, `G-BOUNDS` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
 | `Sandwich` | the canonical seed decomposition; `Λ_max ≤ 2^B·Ψ`; `PolySeedMax → PolyLambdaMax` | `MILE.SEED.SANDWICH` (upper half), `G-SANDWICH` |
+| `PerCode` | the paper's own per-code predicate; the resolution requirement is unsatisfiable as written; the grid repair | `G-TRANSCRIPTION` |
 | `DualSweep` | every bound run at `min(m, n−m)`; which are self-dual and why; `Λ_max ≤ 1` at **both** ends | `MILE.DUALITY`, `IT.INJECTIVITY` |
 | `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f`; and the same bound run at `n−m` via duality, better by 828 bits at the Johnson edge | `G-WORSTCASE`, `MILE.DUALITY` |
 | `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |

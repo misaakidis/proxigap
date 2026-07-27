@@ -44,6 +44,7 @@ import Proxigap.Domain.Moment
 import Proxigap.Domain.Targets
 import Proxigap.Domain.Sandwich
 import Proxigap.Domain.DualSweep
+import Proxigap.Domain.PerCode
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Capacity
 import Proxigap.Domain.Instances

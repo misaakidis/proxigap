@@ -1067,3 +1067,58 @@ The source document was in the repository for the entire session. Four rounds of
 theorems were proved against a transcription of it, and one published criticism
 pointed at the wrong file, because I read the Lean and inferred the paper.
 Formalizations are evidence about the formalizer.
+
+---
+
+## 24. The prize's resolution requirement is unsatisfiable, per code, for a boring reason
+
+`PerCode.lean` states the challenge the way [ABF26] does — one code `RS[F,L,k]`,
+one interleaving, `ListBoundHoldsFor` and `IsDeltaStar` — and re-derives against
+it. The headline is `no_isDeltaStar`:
+
+> **For every code and every `δ* ≥ 0`, the paper's resolution requirement fails.**
+
+The reason is arithmetic, not mathematics. `relDist` takes values in `{i/n}`, so
+`listSize` depends on `δ` only through which interval `[j/n, (j+1)/n)` it lies
+in (`listSize_eq_of_grid`). The admissible set is a union of such intervals and
+has no maximum in `ℚ`: propose any `δ*`, and a slightly larger `δ` in the same
+interval has the *identical* list, violating "for all `δ > δ*_C` we have
+`|Λ| > ε*·|F|`".
+
+That lemma is the first real use of `Proxigap.Hamming` — `relDist f c =
+hammingDist f c / n` is exactly what makes "the list only sees the grid"
+provable in three lines. A dedup found by a loogle query two turns ago turned
+out to be load-bearing.
+
+### Correcting myself again, one notch
+
+Last turn I said the non-attainment was *an artifact of the rendering* because
+per code the list is a step function with an obvious grid reading. The grid
+reading part is right; the "artifact" part was too strong. **The literal
+`max`-over-`ℚ` statement fails in both readings.** What differs is whether a
+repair exists:
+
+* per code there is *one* grid `{j/n}`, and restricting `δ` to it makes the
+  requirement satisfiable — `IsDeltaStarGrid`, with `exists_isDeltaStarGrid`
+  proving an answer exists as soon as `δ = 0` is admissible and some radius is
+  not, which is precisely the paper's own side condition;
+* in the rendering `δ` must serve every smooth `L` at once and the grids
+  `{j/2^v}` are dense in `[0,1]`, so there is no grid to restrict to and no
+  repair of this kind.
+
+That is the sharp statement, it is machine-checked, and it is the third time
+this session that being more careful about a claim made it *more* interesting
+rather than less.
+
+### The number theory was load imposed by the transcription
+
+`not_listBoundHoldsFor_above` and `not_listBoundHoldsFor_at_capacity` follow
+directly from the witnesses already in `Capacity.lean` — no primes, no Fermat
+numbers, no `exists_large_prime_smooth`. That whole construction existed to
+manufacture unboundedly large fields, which `∃ Q₀, ∀ F` demands and the paper
+does not. At rate `1/2` in the paper's stated regime (`|F| < 2^256`) the
+capacity-radius refutation applies to every domain with `n ≳ 135`, because
+`C(n, n/2) ≥ 2^n/(n+1)` beats `ε*·|F| < 2^128`.
+
+Worth stating plainly: **a chunk of this session's hardest Lean was work created
+by a mis-transcription, not by the problem.**
