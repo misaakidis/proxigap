@@ -107,9 +107,18 @@ def PolyLambdaMax {K : ℕ → Type} [∀ v, Field (K v)] [∀ v, DecidableEq (K
     [∀ v, Fintype (K v)] (D : ∀ v, Smooth (K v)) (m w : ℕ → ℕ) : Prop :=
   ∃ C k : ℕ, ∀ v, (D v).lambdaMax (m v) (w v) ≤ C * ((D v).n) ^ k
 
-/-- **`Ψ ≤ poly(n)`** — the reduced milestone (`MILE.SEED.SANDWICH`): at
-`B = 4` the syndrome map being `poly(n)`-to-one on block-free sets is the whole
-of the open problem, with the loss a constant `2^B = 16`. -/
+/-- **`Ψ ≤ poly(n)`** at a **single seed size** per depth.
+
+**This is not the version that reduces.** `Sandwich.lambdaMax_le_seedMax` sums
+over all `2^B` subsets of blocks, so seeds of every size `m − t·d` occur; a
+bound at one size `s v` says nothing about the others.
+`Sandwich.PolySeedMax` — the same bound on `seedMax`, the sup over `s ≤ n` — is
+what implies `PolyLambdaMax` (`Sandwich.polyLambdaMax_of_polySeedMax`, at fixed
+block count `B`).
+
+Kept because it is the literal reading of the corpus's "at `B = 4` the
+milestone is exactly `Ψ ≤ poly(n)`", and because the discrepancy is worth
+having in the file rather than in a changelog. See `G-SANDWICH`. -/
 def PolySeedMultiplicity {K : ℕ → Type} [∀ v, Field (K v)] [∀ v, DecidableEq (K v)]
     [∀ v, Fintype (K v)] (D : ∀ v, Smooth (K v)) (d s w : ℕ → ℕ) : Prop :=
   ∃ C k : ℕ, ∀ v, (D v).seedMultiplicity (d v) (s v) (w v) ≤ C * ((D v).n) ^ k

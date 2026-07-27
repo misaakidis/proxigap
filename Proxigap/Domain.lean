@@ -12,6 +12,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── Condensate   C(B,t) ≤ Λ_max; exponential near capacity [CAP.FALSE]
       │           └── Elimination   E_w injective on small sets        [IT.INJECTIVITY]
       │                 └── Targets  the open problems as Props
+      │                       └── Sandwich  Λ_max ≤ 2^B·Ψ — the seed sandwich   [G-SANDWICH]
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
       ├── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
@@ -37,5 +38,6 @@ import Proxigap.Domain.Energy
 import Proxigap.Domain.Weyl
 import Proxigap.Domain.Moment
 import Proxigap.Domain.Targets
+import Proxigap.Domain.Sandwich
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Instances

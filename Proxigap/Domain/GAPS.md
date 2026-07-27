@@ -161,17 +161,78 @@ than nothing, and it is on the right object. **A `poly(n)` bound on
 
 ---
 
-## `G-SANDWICH` **[M]** — only the lower half of the seed sandwich is proved
+## `G-SANDWICH` **[L, was M]** — ~~only the lower half of the seed sandwich is proved~~ **CLOSED — and the reduction needs two hypotheses the prose omits**
 
 `MILE.SEED.SANDWICH` claims `Λ₀^gen ≤ Λ_max ≤ 2^B · Ψ`. Only
-`Λ₀ ≤ Λ_max` is formalized (`Condensate.choose_le_lambdaMax`). The upper half
-needs **uniqueness of the seed decomposition** — that every `M` factors
-uniquely as (union of full blocks) ⊔ (block-free seed) — which is a Finset
-partition argument that is not written. Believed routine.
+`Λ₀ ≤ Λ_max` was formalized (`Condensate.choose_le_lambdaMax`). The upper half
+was recorded as needing "uniqueness of the seed decomposition … believed
+routine".
 
-Consequence: `Targets.PolySeedMultiplicity` is currently a *definition* with
-no proved implication to `PolyLambdaMax`. The reduction "the milestone at
-`B = 4` is exactly `Ψ ≤ poly(n)`" is therefore **not** available in Lean.
+**Closed 2026-07-27** by `Proxigap/Domain/Sandwich.lean`. Uniqueness turned out
+not to be a lemma at all: `J(M) = {j < B : block j ⊆ M}` and
+`S(M) = M ∖ ⋃_{j∈J(M)} block j` are *functions of `M`*, and
+`M = ⋃_{j∈J(M)} block j ⊔ S(M)` recovers `M`, so `M ↦ (J(M), S(M))` is
+injective on the nose. With `Vanishing.Ew_blockUnion` (`E_w(S(M)) = E_w(M)` for
+`w < d`) and `seed_blockFree`:
+
+```text
+  card_fibre_le_sum       #fibre(m,w,z) ≤ Σ_{J ⊆ range B, |J|d ≤ m} Ψ(d, m−|J|d, w)
+  lambdaMax_le_seedMaxOn  Λ_max(m,w) ≤ 2^B · Ψ(d,w; · ≡ m mod d)
+  lambdaMax_le_seedMax    Λ_max(m,w) ≤ 2^B · Ψ_max(d,w)
+  polyLambdaMax_of_polySeedMax   PolySeedMax → PolyLambdaMax
+```
+
+**Two hypotheses the prose statement hides, both load-bearing.**
+
+*(1) `Ψ` ranges over a residue class of seed sizes, not one size.* The sum runs
+over every `J` with `|J|·d ≤ m`, so seeds of every size `m − t·d` occur; they
+are all `≡ m (mod d)` (`sub_mod_eq`), and nothing narrower is true. The corpus
+writes `Ψ = max_z #{block-free S : syn(S)=z, |S| = m mod d₀}`. Read as
+`|S| ≡ m (mod d₀)` that is exactly `seedMaxOn` and the claim is **correct**;
+read literally as the single size `m mod d₀` it is not what the sum ranges over
+and does not follow. `Targets.PolySeedMultiplicity` took the literal reading
+and therefore does **not** imply `PolyLambdaMax`; the new `PolySeedMax` does.
+The single-size bound is not refuted — `experiments/seed_sandwich_slack.py`
+finds no violation at `n = 16` — it simply is not what the argument gives. The
+literal-reading definition stays in `Targets.lean`, now documented as the wrong
+one; that is a residual gap in *that* `Prop`, not in the sandwich.
+
+*(1a) The corpus's exact formula checks out.* `MILE.SEED.SANDWICH` also states
+`Λ_max(m) = max_z Σ_{block-free S, syn(S)=z} C(B − t(S), (m−|S|)/d₀)` with
+`t(S)` the number of blocks `S` meets. The same script verifies it as an
+**equality at every `m` and every prime tested** (`n = 16`, `w ∈ {2,4}`,
+`p ∈ {97,113,193}`). It is not formalized — the `C(B − t(S), ·)` bookkeeping
+needs the "addable blocks are those `S` misses" argument — but it is the sharp
+statement, and the `2^B · Ψ` form is what you get by discarding it.
+
+*(2) `2^B` is a constant only if `B` is.* `polyLambdaMax_of_polySeedMax`
+carries `∀ v, blockCount = B` for a single `B`. At fixed `d` and growing `n`,
+`B = n/d → ∞` and `2^B` is not `poly(n)` — which is precisely the regime
+`Condensate.lambdaMax_exp_lower` shows `Λ_max` genuinely *is* exponential in.
+The sandwich and `CAP.FALSE` are consistent **because of** this hypothesis, and
+the corpus's `B = 4` framing is the only one in which the reduction reduces.
+
+**Measured slack** (`experiments/seed_sandwich_slack.py`, exhaustive over all
+`2^16` subsets). At `n = 16, w = 2, d₀ = 4, B = 4`:
+
+| p | `Ψ_max` | peak `Λ_max` (at `m=8`) | sharp bound | crude `2^B·Ψ_max` |
+|---|---|---|---|---|
+| 97 | 5 | 8 | 23 (×2.9) | 80 (×10.0) |
+| 113 | 5 | 7 | 19 (×2.7) | 80 (×11.4) |
+| 193 | 4 | 6 | 18 (×3.0) | 64 (×10.7) |
+
+So the **sharp** form is a real bound — within a factor 3 at the peak — while
+the crude `2^B·Ψ` form, which is the one the target statement uses, loses an
+order of magnitude already at `B = 4`.
+
+**And the reduction strips less than advertised.** At the peak the condensate
+is `C(4,2) = 6` and `Λ_max` is `8`, but `Ψ(8) = 5`: passing to block-free sets
+divides by ≈ 1.6, not by ≈ 6. The blocks are not a separable bulk of the fibre
+at these parameters — the gas is already comparable. Whether that survives to
+large `n` is unmeasured, but "reduce to the block-free problem" buys a small
+constant here, not a structural simplification. Severity drops to [L]: what
+remains is scope (one `Prop` in `Targets.lean` unreduced, and no asymptotic
+reading of the slack), not a missing proof.
 
 ---
 

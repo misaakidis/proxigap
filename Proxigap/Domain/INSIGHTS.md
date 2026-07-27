@@ -485,3 +485,95 @@ argument but the true size of the moment.
 What that leaves for `G-BOUNDS` is only the genuinely geometric half: a bound
 that beats `‖E_a(χ)‖ ≤ C(n,a)` pointwise, off the trivial character. That is
 Weil and Deligne, and mathlib cannot yet host them.
+
+---
+
+## 16. "Believed routine" hid two hypotheses, and the reduction buys a constant
+
+`G-SANDWICH` said the upper half of `MILE.SEED.SANDWICH` needed *uniqueness of
+the seed decomposition*, "believed routine". It is not routine — it is
+**vacuous**. There is nothing to prove: `J(M) = {j < B : block j ⊆ M}` and
+`S(M) = M ∖ ⋃_{j∈J(M)} block j` are functions of `M`, and
+`M = ⋃_{j∈J(M)} block j ⊔ S(M)`, so `M ↦ (J(M), S(M))` is injective by
+`congrArg`. The prose called it uniqueness because it was thinking of the
+decomposition as *existing* and then asking whether it is unique; writing it
+down canonically removes the question. `Sandwich.lean` is 200 lines and none of
+them is a partition argument.
+
+**What the formalization actually cost was two hypotheses the prose omits.**
+
+### (1) `Ψ` lives on a residue class of seed sizes, and an ASCII ambiguity decides it
+
+The bound is a sum over every `J ⊆ range B` with `|J|·d ≤ m`, so seeds of every
+size `m − t·d` appear — all congruent to `m` mod `d₀`, and nothing narrower.
+The corpus writes
+
+```text
+    Psi = max_z #{block-free S : syn(S) = z, |S| = m mod d_0}
+```
+
+and in ASCII `|S| = m mod d_0` is genuinely two statements. Read as
+`|S| ≡ m (mod d₀)` it is `seedMaxOn` and the corpus is **right**. Read as the
+single size `m mod d₀` it is not what the sum ranges over and does not follow.
+`Targets.PolySeedMultiplicity` had taken the literal reading — one seed size
+`s v` per depth — and it **does not imply** `PolyLambdaMax`.
+
+Two things worth separating here. The formalization did not catch an error in
+the corpus; it caught an *ambiguity*, and forced the choice. And the wrong
+choice had already propagated into our own Lean `Prop` before anyone noticed,
+which is the more useful warning: a `Prop` that "states the target" is a place
+where a misreading can sit silently, because nothing type-checks against it.
+
+For completeness the single-size bound is **not refuted** — the script finds no
+violation at `n = 16`. It just is not what this argument gives.
+
+### (2) `2^B` is a constant only if `B` is one
+
+`polyLambdaMax_of_polySeedMax` needs `∀ v, blockCount = B` for a *fixed* `B`.
+Drop it and the theorem is false in the direction that matters: at fixed `d`
+and growing `n`, `B = n/d → ∞`, `2^B` is not `poly(n)`, and
+`Condensate.lambdaMax_exp_lower` proves `Λ_max` really is exponential there.
+So the sandwich upper half and `CAP.FALSE` are not in tension — they are
+consistent *because* the reduction is confined to fixed `B`. The corpus's
+"`B = 4`" is not a convenient special case; it is the hypothesis.
+
+### And the seed reduction buys a constant, not a structure
+
+`experiments/seed_sandwich_slack.py` computes `Ψ` exhaustively over all `2^16`
+subsets at `n = 16, w = 2, d₀ = 4, B = 4`:
+
+```text
+    p = 97:   Lambda_max(8,2) = 8    condensate C(4,2) = 6    Psi(8) = 5
+    p = 113:  Lambda_max(8,2) = 7    condensate      = 6      Psi(8) = 5
+    p = 193:  Lambda_max(8,2) = 6    condensate      = 6      Psi(8) = 4
+```
+
+The picture the corpus works from is that the condensate is the structured bulk
+and `Ψ` is the residual hard part, so passing to block-free sets should divide
+`Λ_max` by roughly `C(B,t)`. It divides it by **≈ 1.6**. At `n = 16` the "gas"
+is already comparable to the blocks, and stripping the blocks is a small
+constant saving rather than a change of object.
+
+The *sharp* form of the bound — `Σ_J Ψ(d, m−|J|d, w)`, which keeps the size
+bookkeeping — is within a factor 3 of the truth at the peak. The crude
+`2^B · Ψ_max` form, which is the one the target `Prop` uses, loses a factor 10
+at `B = 4` and is what any future reduction will actually be graded against.
+Worth knowing before someone spends effort proving `Ψ ≤ poly(n)` expecting the
+constant to be benign.
+
+### The corpus's exact formula is right
+
+`MILE.SEED.SANDWICH` also gives the exact count,
+`Λ_max(m) = max_z Σ_{block-free S, syn(S)=z} C(B − t(S), (m−|S|)/d₀)` with
+`t(S)` the number of blocks `S` meets. The script verifies it as an **equality
+at every `m`, every `w`, every prime tested**. That is the sharp statement, and
+`2^B · Ψ` is what remains after throwing the `C(B − t(S), ·)` weights away —
+which is exactly where the factor 10 goes.
+
+*(Caveat, recorded because it looks like a stronger result than it is: at
+`n = 16, w = 4` the same script finds `Ψ(s) = 1` for every seed size — the
+syndrome map is injective on block-free sets outright. That is not evidence for
+the seed conjecture. At `w = 4, p = 97` the syndrome space has `97⁴ ≈ 8.8×10⁷`
+points against `2^16` subsets, so collisions are not forced by capacity at all.
+Only the `w = 2` rows, where `97² = 9409 < 2^16`, are in the informative
+regime.)*

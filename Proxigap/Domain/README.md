@@ -44,6 +44,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Weyl` | `χ(E_w M) = ∏ ε_χ(x)`; `Σ_z h_z χ(z) = E_a(χ)`; Newton in the Weyl sums; Plancherel | `PTE.EXCESS.IS.WEYL`, `G-WEYL` |
 | `Moment` | `Σ_χ ‖E_a(χ)‖² = \|F\|^w·Σ_z h_z²`, exactly `\|F\|^w·C(n,a)` for `a ≤ w`; large values | `SA.WEIL.LEMMAS` (M4), `CZ.LADDER.UNIFIED`, `G-BOUNDS` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
+| `Sandwich` | the canonical seed decomposition; `Λ_max ≤ 2^B·Ψ`; `PolySeedMax → PolyLambdaMax` | `MILE.SEED.SANDWICH` (upper half), `G-SANDWICH` |
 | `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f` — the first bound on the actual challenge quantity | `G-WORSTCASE` |
 | `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
@@ -108,6 +109,17 @@ With the dictionary that gives
 parameters) because packing is metric-only; improving it needs arithmetic
 input, which is what `Weyl.lean` is a socket for.
 
+**The seed sandwich closes, and the reduction has two hypotheses**
+(`Sandwich.lean`). The seed decomposition is canonical, so "uniqueness" was
+vacuous and `Λ_max ≤ 2^B·Ψ` follows. But the sum runs over all `2^B` block
+subsets, so `Ψ` must range over the whole residue class `s ≡ m (mod d₀)` — the
+corpus's `|S| = m mod d₀` read literally, as a single size, does not reduce —
+and `2^B` is a constant only at fixed `B`, which is exactly why the bound does
+not contradict `lambdaMax_exp_lower`. Measured at
+`n = 16, w = 2, B = 4`: the sharp form is within ×3 of the truth, the crude
+`2^B·Ψ_max` form within ×10, and passing to block-free sets divides `Λ_max` by
+only ≈ 1.6 — not by the condensate `C(4,2) = 6`.
+
 **The second moment is exact, and it is not enough** (`Moment.lean`). For
 `a ≤ w`, `Σ_χ ‖E_a(χ)‖² = |F|^w·C(n,a)` — an identity, no estimation — against
 the trivial `‖E_a(χ)‖ ≤ C(n,a)`. So the syndrome transform has exactly
@@ -120,9 +132,6 @@ character — Weil, Deligne — and that is the geometric half mathlib cannot ho
 
 ## What is deliberately *not* here
 
-* The **upper** half of the seed sandwich, `Λ_max ≤ 2^B·Ψ`. It needs
-  uniqueness of the seed decomposition, which is not formalized. Only the
-  `Λ₀ ≤ Λ_max` half is proved.
 * The **averaging** step of `t`-block elimination ("the `t` least-occupied
   blocks hold `≤ ⌊tm/B⌋` points"). `card_fibre_le_of_selector` takes the
   low-occupancy block set as an explicit selector, and `exists_light_block`

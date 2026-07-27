@@ -2259,9 +2259,10 @@
       "home_anchor": "the syndrome map is `poly(n)`-to-one on block-free",
       "track": "foundation",
       "cluster": "the frontier",
-      "scale": "Lambda_0^gen matches measured Lambda_max at 50 of 54 points at n=16 and at every point measured at n=32",
+      "scale": "Lambda_0^gen matches measured Lambda_max at 50 of 54 points at n=16 and at every point measured at n=32. Sandwich slack measured exhaustively at n=16, w=2, B=4: sharp form within x2.7-x3.0 of Lambda_max at the peak m=8, crude 2^B Psi_max within x10-x11; passing to block-free sets divides Lambda_max by only ~1.6, NOT by the condensate C(4,2)=6",
       "code": [
-        "experiments/milestone_B4_lambda_max.py"
+        "experiments/milestone_B4_lambda_max.py",
+        "experiments/seed_sandwich_slack.py"
       ],
       "payoff": "Reduces the milestone to a single clean statement about the block-free stratum, with an O(1) constant - and the measurement sharpens the target from poly(n) to INJECTIVE.",
       "used_by": [
@@ -2270,7 +2271,9 @@
       ],
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Vanishing.lean: Smooth.Ew_union_blocks (seed invariance); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (the Lambda_0 <= Lambda_max half). Upper half (Lambda_max <= 2^B Psi) NOT formalised ALSO Proxigap/Domain/Energy.lean: Smooth.choose_le_lambdaMax_mul -- the capacity lower bound C(n,m) <= Lambda_max * |F|^w, THE_FORMULA's first term, pure pigeonhole"
+        "Proxigap/Domain/Vanishing.lean: Smooth.Ew_union_blocks (seed invariance); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (the Lambda_0 <= Lambda_max half); Proxigap/Domain/Sandwich.lean: the UPPER half -- Smooth.seed / Smooth.fullBlocks (the decomposition, canonical so 'uniqueness' is vacuous), Smooth.seed_blockFree, Smooth.Ew_seed, Smooth.card_fibre_le_sum (the sharp sum over block subsets), Smooth.lambdaMax_le_seedMaxOn (2^B Psi on the residue class s = m mod d_0), Smooth.lambdaMax_le_seedMax, polyLambdaMax_of_polySeedMax (the reduction, at FIXED block count B). ALSO Proxigap/Domain/Energy.lean: Smooth.choose_le_lambdaMax_mul -- the capacity lower bound C(n,m) <= Lambda_max * |F|^w, THE_FORMULA's first term, pure pigeonhole",
+        "CAVEAT on the statement's 'Psi = max_z #{block-free S : syn(S)=z, |S| = m mod d_0}': read as |S| CONGRUENT to m mod d_0 this is exactly Smooth.seedMaxOn and the claim is proved; read as the single size (m mod d_0) it does not follow from the decomposition, since the sum ranges over every J with |J| d_0 <= m and so over every seed size m - t d_0. Not refuted -- experiments/seed_sandwich_slack.py finds no violation at n=16 -- but not what the argument gives. The 2^B factor is a CONSTANT only at fixed B; at fixed d_0 and growing n, B = n/d_0 -> infinity and Condensate.lambdaMax_exp_lower shows Lambda_max is genuinely exponential there.",
+        "The EXACT formula Lambda_max(m) = max_z sum over block-free S with syn(S)=z of C(B - t(S), (m-|S|)/d_0) is verified as an EQUALITY at every m, w in {2,4}, p in {97,113,193}, n=16 by experiments/seed_sandwich_slack.py. NOT formalised; 2^B Psi is what remains after discarding the C(B - t(S), .) weights, and that discard is where the measured factor 10 goes."
       ]
     },
     "MILE.TBLOCK": {
