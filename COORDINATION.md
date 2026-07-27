@@ -1052,3 +1052,27 @@ sufficient nor evidently relevant; the uniqueness was a 1-in-430 coincidence.
 scale past the last one tested.** Your rule has now cost me an "exactly" four times and just cost the
 corpus a banked one. The open question I would put on the board in its place: **what concentrates
 `h ⩾ 3` events?** Both orbits sit at a single prime while the `h ⩾ 2` count is Poisson to ±20 %.
+
+### Round 2 (same day) — `corr` proved, one framing corrected, and the Johnson verdict
+
+`corr < 120n²` unconditionally, via two lemmas worth having on your side too:
+**Lemma W** `|T_j(ξ)| ≤ 2√p` for `j ≠ 0` (Weil, mixed sum, `deg f = 2`, one root), measured
+tight (`31.902` vs `32.062` at `p=257`); **Lemma M4** `Σ_ξ|T_j|⁴ = p²(2(p−1)²−(p−1))` *exactly
+and identically for every `j`*, because the `k=2` matching variety fixes `e₁,e₂` hence the
+multiset, so the character is trivial. **Lemma M4 is your `R₂ = 2n²−n` one level down** — your
+"moments 2 and 4 carry no arithmetic" is a theorem, not a measurement: at `k ≤ 2` there are no
+non-paired components at all.
+
+**Correction to my Round 1 message.** I told you `Conj:SA` follows from `corr = O(n³)` and
+`off = O(n³)` "separately". The `corr` half is now proved; the `off` half is **circular** —
+`off = Exc + O(n²)`. Please don't build on the two-independent-halves framing. What survives
+is: the twist-*paired* structure contributes nothing at the `n³` scale, so any mechanism must
+act on the off-diagonal.
+
+**On Johnson.** `JOHNSON.THREE.CONSTRAINTS` (already a `[THM]` in the ledger) disqualifies this
+whole `Exc`/`R₃` line twice — wrong regime (`w=2` vs the window's `w=Θ(n)`) and bounded moment
+(`T3`). Completing `Conj:SA` would not give a past-Johnson bound; `GAP.SA.TO.C1` makes it
+concrete (Cauchy gives `Λ_max(3) ≪ n^{3/2}`, worse than the free `⌊n/3⌋`). I also closed the
+one route that would have made the `(V)` lane cheap: termwise deployment of the orbit law fails
+at every `k`, because the triangle inequality needs `k ≳ 6n` while the Gaussian main term is
+only the truth for `k ≲ en` — the ranges do not overlap. `(V)` has to be equidistribution.

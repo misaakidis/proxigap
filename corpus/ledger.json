@@ -2090,7 +2090,7 @@
     },
     "SA.THREE.PIECES": {
       "id": "SA.THREE.PIECES",
-      "statement": "Exc = (diag* - D_3) - corr + off, exactly. Piece 1 is PROVED O(n^2). Piece 2, corr = d^{-6}[5 Sum_{m(J)=1} F(J;J) + 9 Sum_{m(J)=3} F(J;J)], is a sum of NON-NEGATIVE terms over only O(d^2) multisets - a counting problem on subgroup-constrained subvarieties of V, no cancellation needed. Piece 3, off, is the non-paired sum and is the only piece needing cancellation. All three measure Theta(n^2) at n = 4, 8, 16, a full power of n below what Conj:SA allows",
+      "statement": "Exc = (diag* - D_3) - corr + off, exactly. Pieces 1 and 2 are PROVED O(n^2): diag* - D_3 <= 39n^2 + 6n and corr < 120n^2. Piece 3, off, is NOT an independent condition - off = Exc + O(n^2), so 'off = O(n^3)' IS Conj:SA restated. What the decomposition establishes is that the twist-PAIRED structure contributes nothing at the n^3 scale: up to a proved O(n^2), Exc IS the non-paired twist mass",
       "status": "MEASURED",
       "object": "Exc",
       "form": "three-piece decomposition",
@@ -2104,12 +2104,13 @@
       "code": [
         "experiments/sa_twist_pairing_identity.py"
       ],
-      "payoff": "Conj:SA (Exc = O(n^3)) follows from corr = O(n^3) AND off = O(n^3) SEPARATELY - no cancellation between pieces, a whole power of n of slack in each, and one of the three already done. The first reduction of Conj:SA to sub-problems that need not be solved simultaneously.",
+      "payoff": "A negative structural fact rather than a reduction: any mechanism for Conj:SA must act on the OFF-DIAGONAL of the twist Gram, since nothing in the diagonal can produce or cancel an n^3. It does NOT split Conj:SA into independent halves - my first framing of it did, and that was wrong.",
       "used_by": [
         "SA.DIAG.CLOSED",
         "SA.TWIST.MOMENT"
       ],
-      "edges": []
+      "edges": [],
+      "note": "CORRECTION to the first version of this claim, which asserted Conj:SA follows from corr = O(n^3) AND off = O(n^3) 'separately, with a whole power of n of slack in each'. The corr half is now a theorem; the off half is circular. Caught by writing out off = Exc - (diag* - D_3) + corr."
     },
     "NEG.EXC.IS.OFFDIAG": {
       "id": "NEG.EXC.IS.OFFDIAG",
@@ -2139,6 +2140,58 @@
       "cluster": "closed techniques",
       "technique": "summing over a symmetry group without dividing by the stabiliser",
       "why_closed": "Caught because two independently written scripts disagreed (450.24 versus 370.21 at n=4, p=61) and the gap matched 5*Sum_{m=1} + 9*Sum_{m=3} exactly. The error was recoverable: the sigma-sum identity itself is correct and is the one with the closed form, it just computes diag*, not diag.",
+      "edges": []
+    },
+    "SA.CORR.BOUND": {
+      "id": "SA.CORR.BOUND",
+      "statement": "corr = 9 W_2/d^4 - 4 W_1/d^5 where W_1 = #{(a,b) in V : (a1a2a3)/(b1b2b3) in mu_n} and W_2 = #{(a,b) in V : a1a2/(b1b2) in mu_n and a3/b3 in mu_n}; and corr < 120 n^2 UNCONDITIONALLY for p in (n^2, 4n^2] with n | p-1. Proof by splitting d^2 W_2 into four twist blocks and applying Lemma W (|T_j| <= 2 sqrt p for j != 0, |T_0| <= sqrt p + 1 off the origin) and Lemma M4 (Sum_xi |T_j|^4 = p^2 (2(p-1)^2 - (p-1)) exactly, for every j)",
+      "status": "THM",
+      "object": "Exc",
+      "form": "the multiplicity correction",
+      "form_kind": "COMPONENT",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "corr ≤ 120 n²",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "closed form verified to 1e-16 at 11 (n,p) pairs; measured corr/n^2 = 19.3 at n=8 and 22.7 at n=16, against the proved ceiling 120, so the constant is loose by about a factor 5",
+      "code": [
+        "experiments/sa_twist_pairing_identity.py"
+      ],
+      "payoff": "The second of the three pieces of Exc bounded unconditionally, and again at n^2. Together with SA.DIAG.CLOSED it proves that the twist-PAIRED structure contributes nothing at the n^3 scale.",
+      "used_by": [
+        "SA.THREE.PIECES",
+        "SA.WEIL.LEMMAS"
+      ],
+      "edges": []
+    },
+    "SA.WEIL.LEMMAS": {
+      "id": "SA.WEIL.LEMMAS",
+      "statement": "Lemma W: |T_j(xi)| <= 2 sqrt p for every j != 0 and every xi (Weil for a mixed character sum with deg f = 2 and one root), |T_0(xi)| <= sqrt p + 1 for xi != 0, T_j(0,0) = 0 for j != 0. Lemma M4: Sum_xi |T_j(xi)|^4 = p^2 (2(p-1)^2 - (p-1)) EXACTLY, the same for every j, because the k=2 matching variety fixes e_1 and e_2 hence the multiset, so the character is identically 1. Lemma M4 is the twist-level R_2 = 2n^2 - n",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "pointwise and fourth-moment bounds on the twists",
+      "form_kind": "COMPONENT",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "Lemma M4 (exact fourth moment)",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "Lemma W measured tight: max |T_j| = 31.902 against 2 sqrt p = 32.062 at p = 257, holds at every point tested. Lemma M4 verified exact and j-independent to 1e-10 at p = 31..257",
+      "payoff": "Explains the other lane's 'moments 2 and 4 carry no arithmetic' as a theorem one level down rather than a measurement: at k <= 2 the matching variety IS the permutation locus, so there are no non-paired components at all.",
+      "edges": []
+    },
+    "NEG.V.TERMWISE": {
+      "id": "NEG.V.TERMWISE",
+      "statement": "Deploying (V) termwise - summing |F(J;K)| inside R_k = d^{-2k} Sum m m F(J;K) - fails at EVERY k, and not because of the constant. With Lambda_k := max |F| / ((p-1) p^{(2k-3)/2}) measured at median ~2^k (and Lambda_3 = 1.03, the orbit law with constant one), the triangle inequality needs k! > Lambda_k n^{k-2}, i.e. k >~ 6n to 8n; but the paired main term k! n^k is only the truth for k <~ e n. The two ranges do not overlap",
+      "status": "REFUTED",
+      "object": "Lambda_max",
+      "form": "termwise deployment of the orbit law",
+      "form_kind": "LENS",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "The two ranges do not overlap",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "summing the absolute values of twist components",
+      "why_closed": "The count, not the size, is the obstruction: there are d^{2k-1} non-paired pairs and the main term is only k! n^k. Measuring the components more precisely at any k cannot substitute - (V) has to be deployed as an equidistribution statement (big monodromy giving the moments directly), which is what it always claimed and what remains unproved.",
       "edges": []
     }
   }
