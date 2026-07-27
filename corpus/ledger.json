@@ -2767,6 +2767,63 @@
       "null": "Not applicable - this is a derivation from the definition of exponent coordinates, not a measurement. The control that it is not vacuous: at n=32 the affine group is 16x larger than the translation group, so classes can merge, and the affine and translation orbit counts are reported side by side in the script",
       "note": "Affects only the presentation of solutions, not any count of them: the SET of non-block pairs is intrinsic and unchanged. Nothing that depends on |pairs| or on Lambda_max moves",
       "edges": []
+    },
+    "PTE.EXCESS.IS.WEYL": {
+      "id": "PTE.EXCESS.IS.WEYL",
+      "statement": "EXACT IDENTITY. Let E_a(xi) := e_a(e_p(Q_xi(x)) : x in mu_n) with Q_xi(x) = sum_{r=1..w} xi_r x^r. Then the number R_a of ORDERED pairs (A,B) of a-subsets of mu_n with matching power sums p_1..p_w equals p^{-w} sum_{xi in F_p^w} |E_a(xi)|^2, and splitting off xi=0 where E_a(0)=C(n,a) gives R_a = C(n,a)^2/p^w + p^{-w} sum_{xi != 0} |E_a(xi)|^2. Two consequences. (a) The second term is a sum of nonnegative terms, so the uniform-syndrome null C(n,a)^2/p^w is a STRICT LOWER BOUND on R_a - equivalently R_a = sum_s N(s)^2 and Cauchy-Schwarz says any non-uniformity of the syndrome distribution increases collisions. An observed PTE surplus over the random-syndrome count is therefore forced, not evidence of a construction. (b) By Newton, a E_a = sum_{j=1..a} (-1)^{j-1} E_{a-j} p_j with p_j(xi) = sum_x e_p(Q_{j xi}(x)) = P(j xi), so E_a(xi) is an explicit polynomial in P(xi), P(2xi), ..., P(a xi) - the SAME Weyl sums over mu_n whose large values Lambda_max, R_3 and Conj:SA are about. The PTE excess IS a measurement of the non-randomness of P; the side-quest and the main object are one object",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "the PTE count as a Weyl-sum moment",
+      "form_kind": "IDENTITY",
+      "home": "notes/THE_PTE_NULL_WAS_WRONG.md",
+      "home_anchor": "The exact identity",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "code": [
+        "experiments/pte_excess_is_weyl_mass.py"
+      ],
+      "scale": "verified at n=12, w=2, a=4, p=37: brute-force subset enumeration and the xi-sum both give R_a = 597, difference 0.000e+00 (integer agreement); the Newton route rebuilding E_a from P(xi)..P(a xi) alone agrees to 4.97e-14 over 200 random xi",
+      "null": "Not a measurement - an identity proved by orthogonality over F_p^w, then verified by two independent computational routes. The control that it is not vacuous: the two routes share no code path (subset enumeration with syndrome hashing vs a chunked xi-grid with an elementary-symmetric convolution)",
+      "payoff": "Replaces the uniform-syndrome null used by every PTE census in this corpus with an exact formula, and shows that bounding the PTE surplus and bounding the large values of P are the same problem - so PTE questions cannot be settled independently of Conj:SA-type input",
+      "edges": []
+    },
+    "PTE.IDENTITY.REGIME": {
+      "id": "PTE.IDENTITY.REGIME",
+      "statement": "At fixed (n,w,a) the PTE count R_a(p) does NOT tend to the uniform null (which tends to 0); it stabilises past a threshold in p to the number of PTE identities in Z[zeta_n]. Measured at n=12, w=2, a=4: R_a = 573 at every one of thirteen primes from 61 to 349, while the uniform null falls from 65.8 to 2.0 across that range. Intersecting the solution sets over eight primes leaves exactly 39 stable pairs, of which exactly 3 are DISJOINT, and those 3 are A={0,3,6,9}, {1,4,7,10}, {2,5,8,11} pairwise - i.e. the cosets of mu_4 in mu_12, with d_0 = 4 the least power of two exceeding w=2, B = n/d_0 = 3 and C(B,2) = 3. So the identity regime among disjoint pairs is EXACTLY the block construction with the corpus's own C(B,2) count. Consequence: 'the blocks are the only structured family' is TRUE as a statement about the p -&gt; infinity limit and was never a statement about finite p, where accidents sit on top at the rate given by PTE.EXCESS.IS.WEYL. Corollary at the deployed parameters: at n=32, w=4 one has d_0=8 and B=4, so a block-generated set is a union of full residue classes mod 4 of size 8 each, impossible at a=10 since 8 does not divide 10 - the identity regime at (32,4,10) is EMPTY, and the blockgen filter in decode_nonblock_pte.py is vacuous there (the block family lives at a=8)",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "the p to infinity limit of the PTE count",
+      "form_kind": "COMPONENT",
+      "home": "notes/THE_PTE_NULL_WAS_WRONG.md",
+      "home_anchor": "the stable set is exactly the block family",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "code": [
+        "experiments/pte_excess_is_weyl_mass.py"
+      ],
+      "scale": "n=12, w=2, a=4, thirteen primes 37..349; the stable set computed as the intersection over eight of them",
+      "null": "The uniform-syndrome null predicts R_a -&gt; 0 as p -&gt; infinity (it is C(n,a)^2/p^w). Observed: constant 573 over a range in which the null falls by a factor 33. The prediction and the observation differ in their p-dependence, not merely in scale, so the test is not a fit",
+      "note": "The threshold in p is where p exceeds the resultants Res(Phi_n, gcd(f_1..f_w)) of the accidental pairs; it grows with n, which is why n=32 at p ~ 10^3 is still deep in the accident regime",
+      "edges": []
+    },
+    "NEG.PTE.UNIFORM.NULL": {
+      "id": "NEG.PTE.UNIFORM.NULL",
+      "statement": "CLOSED / FALSE: 'the expected number of PTE pairs on mu_n is C(n,a)^2/p^w (or C(n,a)C(n-a,a)/(2p^w) for disjoint unordered), so an observed surplus is evidence of structure'. This uniform-syndrome model is not an expectation, it is a STRICT LOWER BOUND: R_a = sum_s N(s)^2 and Cauchy-Schwarz forces R_a &gt;= C(n,a)^2/p^w with equality only if the syndrome distribution is exactly flat, which it never is (PTE.EXCESS.IS.WEYL gives the exact gap as p^{-w} sum_{xi != 0} |E_a(xi)|^2). Three successive verdicts on the non-block family - 'sporadic', then 'construction', then 'conditional family' - were all attempts to explain a discrepancy that existed only because the baseline was mis-derived. The one-line check that catches this class of error: ask whether the 'expected value' is an equality or an inequality; if it is really a lower bound, an excess is not a finding",
+      "status": "THM",
+      "object": "C",
+      "form": "the uniform-syndrome null for PTE counts",
+      "form_kind": "LENS",
+      "home": "notes/THE_PTE_NULL_WAS_WRONG.md",
+      "home_anchor": "Deriving the null is not the same as assuming one",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "comparing a PTE census against the uniform-syndrome count and reading the surplus as structure",
+      "why_closed": "The uniform count is provably a lower bound, so the surplus it reports is forced by Cauchy-Schwarz and carries no information about structure. Replaced by the exact identity PTE.EXCESS.IS.WEYL, whose correction term is a Weyl-sum functional of P and therefore not separately estimable without Conj:SA-type input",
+      "null": "Not applicable - this records the failure of a null, not a measurement. Its own control is the n=12 scaling, where the uniform model predicts R_a -&gt; 0 and the truth is constant at 573",
+      "used_by": [
+        "METHOD.NULL.FIRST"
+      ],
+      "edges": []
     }
   }
 }
