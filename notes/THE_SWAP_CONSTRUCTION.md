@@ -1,10 +1,11 @@
-# An **explicit construction** of collisions — it is the dominant family, and it satisfies Conj:SA unconditionally
+# An **explicit construction** of collisions, and an unconditional `O(n³)` bound on the family it generates
 
 *2026-07-27. Came out of asking whether the collision variety `W` has anomalous subvarieties beyond
 the known ones. The search found an excess at the relation `a_ia_j = b_kb_l`; decoding it produced not
-an anomalous family but a **construction**. Verified with zero failures, it accounts for 68–88 % of
-all collisions at `n = 2^v`, and it is provably `O(n³)` for an elementary reason — it has one free
-parameter fewer than a general collision, and that one parameter is the whole factor `n`.*
+an anomalous family but a **construction**. Verified with zero failures, and provably `O(n³)` for an
+elementary reason — it has one free parameter fewer than a general collision, and that one parameter is
+the whole factor `n`. My first claim that it is the dominant family came from three hot primes and is
+**corrected in §2**: over full windows it is about half at `n = 64` and a third at `n = 128`.*
 
 ---
 
@@ -37,17 +38,33 @@ is a genuine collision — 0 failures — and every one appears in the independe
 
 ---
 
-## 2. It is the dominant family `[MEASURED]`
+## 2. How large is it? `[CORRECTED — I first measured only hot primes]`
 
-| `n, p` | constructed pairs | total collisions | share |
+At the three **hot** primes I first tried, the family looked dominant:
+
+| `n, p` | constructed | total | share |
 |---|---|---|---|
-| 64, 7937 | 960 | 1088 | **88.2 %** |
-| 128, 33409 | 832 | 1216 | **68.4 %** |
-| 256, 65537 | 5376 | 7680 | **70.0 %** |
+| 64, 7937 | 960 | 1088 | 88.2 % |
+| 128, 33409 | 832 | 1216 | 68.4 % |
+| 256, 65537 | 5376 | 7680 | 70.0 % |
 | 48, 2593 (`3∣n`) | 8 | 168 | 4.8 % |
 
-At `n = 2^v` the swap construction is **most of the collision set**. At `3∣n` it is not, because there
-the count is dominated by Theorem D's torsion coset — a different mechanism, as expected.
+**Those primes are not representative, and over full windows the share is much smaller — and
+shrinking:**
+
+| `n` | primes | total collisions | swap-family | **non-swap** |
+|---|---|---|---|---|
+| 64 | 49 | 2496 | 1280 (**51.3 %**) | 1216 (48.7 %) |
+| 128 | 68 | 8320 | 2944 (**35.4 %**) | 5376 (64.6 %) |
+
+So the swap family is roughly **half** the collision set at `n = 64` and **a third** at `n = 128`, not
+the 68–88 % the hot primes suggested. Worse for the headline: there are primes where the family is
+**empty and every collision is non-swap** — `p = 5441` at `n = 64` (all 128), `p = 17921` at `n = 128`
+(all 384). **I titled this note "the dominant family" on three hand-picked primes; that was wrong,
+and the trend is against it.** `[n = 256 full window still running.]`
+
+At `3∣n` the family is small (4.8 %) because there the count is dominated by Theorem D's torsion
+coset — a different mechanism, as expected.
 
 `[RELATION TO THE STRATIFICATION]` Type-I collisions (`B = −A`, `e₁ = 0`) are **contained** in the
 swap family: `b_i = −a_i` gives `b₁b₂ = a₁a₂ = c`, and `e₁ = 0` says exactly `a₃ = −a₁−a₂ = b₁+b₂`,
@@ -83,8 +100,8 @@ stuck behind all along.
 
 ## 4. What this does and does not do
 
-**Does.** It is the second stratum bounded unconditionally, after Theorem K's type-I — and unlike
-type I it is the *dominant* one, empirically 68–88 %. It also explains, in one line, why the trivial
+**Does.** It is the second stratum bounded unconditionally, after Theorem K's type-I, and a
+substantial one — a third to a half of the collision set over full windows. It also explains, in one line, why the trivial
 bound is `n⁴` and the truth is not: the parameter count. And it gives the corpus its **first explicit
 construction of collisions** at `n = 2^v`; everything previously banked was either a classification
 (Theorem D) or an involution (Lemma 5), both of which are special cases or neighbours of this one.
@@ -111,7 +128,8 @@ than to the anomalous subtorus family I was looking for.
 |---|---|
 | **Thm M: `A = {x, c/x, τ}`, `B = {y, c/y, σ}` collide, `σ = x+c/x`, `τ = y+c/y`** | **[THM + verified, 0 failures]** |
 | every constructed pair appears in the independent census | **[MEASURED]** |
-| the family is **68–88 % of all collisions** at `n = 2^v`; 4.8 % at `3∣n` | **[MEASURED — 3 primes]** |
+| `[CORRECTED]` full windows: **51.3 % at `n=64`, 35.4 % at `n=128`** — not the 68–88 % of hot primes | **[MEASURED — full windows]** |
+| some primes have **no** swap collisions at all (`p=5441`, `p=17921`) | **[MEASURED]** |
 | type-I (`B = −A`) is **contained** in the swap family | **[THM]** |
 | **Thm N: `#{swap pairs} ⩽ n³/2` unconditionally — Conj:SA order, by counting alone** | **[THM]** |
 | the reason: 3 free parameters vs 4 for a general collision | **[THM — explains the `n⁴` wall]** |
