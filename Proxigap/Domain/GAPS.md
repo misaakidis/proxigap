@@ -920,6 +920,39 @@ distinctness — but the transfer is not written, so `SA.TAILSPLIT` and
 `REFRAME.NOMAX` are formalized *for the subset census*, which is not literally
 the object those claims are about.
 
+**The barrier itself is now formalized (2026-07-27), on subsets.**
+`Proxigap/Domain/SABarrier.lean` turns `GAP.SA.TO.C1`'s first clause from a
+paragraph into a theorem:
+
+```text
+  eval_zero_locator         σ_M(0) = (−1)^{|M|}·∏_{x∈M} x
+  Smooth.prod_mem_pts       μ_n is a group, so that product lands back in μ_n
+  eq_of_Ew_eq_of_prod_eq    equal syndrome + equal product ⟹ equal set  (w = m−1)
+  Smooth.lambdaMax_le_card  Λ_max(m, m−1) ≤ n                     FREE
+  Smooth.moment_route_redundant   n² ≤ B ⟹ Λ_max(m,m−1)² ≤ B
+  Smooth.sa_route_redundant       Λ_max(m,m−1)² ≤ C·n³, no hypothesis
+```
+
+The mechanism is one line. At `w = m−1` the syndrome pins every locator
+coefficient but the constant one (`Locator.Ew_eq_iff_degree_sub_lt` at `k = 1`),
+the constant one *is* the product `∏_{x∈M} x`, and on a multiplicative domain
+that product lies back in `μ_n`. So `M ↦ ∏_{x∈M} x` injects each fibre into the
+domain, giving `Λ_max(m, m−1) ≤ n` with **no analytic input and no hypothesis on
+`p`** beyond Newton invertibility.
+
+Then `sa_route_redundant` is the point: `Conj:SA`'s ℓ² budget `C·n³` fed through
+Cauchy–Schwarz yields `Λ_max ≤ √(C·n³)`, and the free bound already yields that
+conclusion **with no hypothesis at all**. At `Conj:SA`'s own parameters the ℓ²
+route is not a weaker version of the target — it is weaker than what is free.
+
+Two honest notes. The corpus quotes the free bound as `⌊n/3⌋`; what is proved
+here is `n`, weaker by a factor 3 and more than enough for the comparison. And
+`Λ_max(m, m−1) ≤ n` is a **`k = 1` phenomenon**: at general `k = m − w` the same
+injection only reaches `F^{k−1} × μ_n`, vacuous for `k ≥ 2`, while the prize has
+`k = ρ·n`. That is `CAP.DICHOTOMY` from the other side — `Conj:SA` sits at the
+one place where the target is free — and it is *not* formalized, because it is a
+statement about where a bound fails to exist rather than a bound.
+
 ---
 
 ## `G-CHAR` **[L]** — ~~the characteristic hypothesis is never discharged~~ **CLOSED**

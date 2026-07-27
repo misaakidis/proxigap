@@ -924,8 +924,8 @@
     },
     "GAP.SA.TO.C1": {
       "id": "GAP.SA.TO.C1",
-      "statement": "Conj:SA does NOT deliver C1: Exc is an l^2 functional and Lambda_max is l^infinity; Conj:SA is the (kappa,w)=(3,2) rung-0 case while C1 needs kappa=w=Theta(n). The only route out (Cauchy) gives Lambda_max(3) << n^{3/2}, WORSE than the free unconditional Lambda_max(3) <= floor(n/3)",
-      "status": "OPEN",
+      "statement": "Conj:SA does NOT deliver C1: Exc is an l^2 functional and Lambda_max is l^infinity; Conj:SA is the (kappa,w)=(3,2) rung-0 case while C1 needs kappa=w=Theta(n). The only route out (Cauchy) gives Lambda_max(3) << n^{3/2}, WORSE than the free unconditional Lambda_max(3) <= floor(n/3). FORMALIZED 2026-07-27 (Proxigap/Domain/SABarrier.lean), and in a sharper form than the corpus's own phrasing: instead of comparing exponents, sa_route_redundant proves Lambda_max(m, m-1)^2 <= C*n^3 WITH NO HYPOTHESIS AT ALL, for every C >= 1. Conj:SA's entire l^2 conclusion is a theorem of the free bound SA.FREE.BOUND - not weaker by a factor, not asymptotically dominated, but derivable with the conjecture deleted. What is formalized is the first clause (the l^2 route at w = m-1, which is Conj:SA's own parameters); the second clause (the prize needs kappa = w = Theta(n)) is CAP.DICHOTOMY and GAP.MUNIFORM and remains unformalized, since it is a statement about where a bound fails to exist rather than a bound",
+      "status": "THM",
       "object": "Lambda_max",
       "form": "the missing implication",
       "form_kind": "COMPONENT",
@@ -940,7 +940,7 @@
         }
       ],
       "lean": [
-        "Proxigap/Domain/Energy.lean: Smooth.lambdaMax_pow_le_moment together with Smooth.moment_le_lambdaMax_mul - the two directions are all the information the l^2 and l^infinity functionals carry about each other"
+        "Proxigap/Domain/SABarrier.lean: Smooth.moment_route_redundant, Smooth.sa_route_redundant (the barrier), Smooth.lambdaMax_le_card (the free bound it is redundant against). Proxigap/Domain/Energy.lean: Smooth.lambdaMax_pow_le_moment and Smooth.moment_le_lambdaMax_mul are the two directions of the l^2 / l^infinity relation. Standard axioms; no native_decide."
       ]
     },
     "OBJ.EXC.RECORD": {
@@ -3437,6 +3437,23 @@
       "payoff": "delta*_C < (1-rho) - 1/256 + 1/n independently of n and of rho, against 1/512 for the antipodal family; at rho = 1/2 that is delta*_C < 0.4961. AND IT IS THE OPTIMUM OF THE FAMILY TYPE: writing the power map m and the coset size c together, the gain is q*m grid steps while the list is C(u-1, u/2) with u = n/(mc) the number of free blocks; the budget forces u >= 256 (C(127,64) is about 2^123, just short), hence mc = n/256 and gain = (c-1)m = mc - m = n/256 - m, MAXIMISED AT m = 1. So m is pure loss - every factor spent on the power map is a factor not spent on q - and nothing between the two endpoints beats either. That optimization is invisible until both parameters sit in the same formal statement. Honest accounting: the window has width about 0.207 at rho = 1/2, so 1/256 closes about 2% of it. CALIBRATION AGAINST [KKH26] ITSELF (ePrint 2026/782, UNREAD - Cloudflare-blocked; regime read off its abstract and off Kambire arXiv 2604.09724, which writes up the same Krachun-Kazanin sketch in full): their target is the proximity-gaps CONJECTURE, not the prize - they refute eps_ca <= poly(n)/|F| with n^C bad challenges at delta = (1-rho) - Theta(1/log n), and n^C beats poly(n) but is nowhere near a CONSTANT 2^-128. Their bottleneck is number-theoretic and additive: the bad challenges are subset SUMS, which must be distinct in F_p, supplied by a quantitative Linnik theorem giving p = 1 mod n with p <= n^A; ABF's restatement of that input (Lemma C.2) needs q > s^{s/2}. The scaling runs against them - with |F| >= s^{s/2} and about 2^s sums the bad FRACTION is about 2^{s - (s/2)log2 s} -> 0 - which is why ABF say the stronger versions do not apply in Section 6.4, and is the structural reason G-MCA has no ceiling in the prize regime. The LIST side has no such obstruction (distinct subsets give distinct locators give distinct codewords; no distinctness of sums, no field condition), which is why the ceiling moved here. So the honest reading of 1/256 is: a factor two over ABF Corollary C.7 read at prize parameters, plus a RE-ACCOUNTING - KKH's Theta(1/log n) ties the gap to n because their field is poly(n) and grows with it, while the prize fixes the budget at eps*|F| >= 2^128 so the gap ties to 1/log2(budget). Same phenomenon, different denominator. Whether the coset family or better appears in [KKH26] is UNVERIFIED",
       "lean": [
         "Proxigap/Domain/Tower.lean: Smooth.isPrimitiveRoot_blockGen, Smooth.locator_block, Smooth.cosetTail, Smooth.cosetSet, Smooth.cosetFamily, Smooth.card_cosetTail, Smooth.cosetSet_disjoint, Smooth.card_cosetSet, Smooth.locator_cosetSet, Smooth.natDegree_tail_mul_comp, Smooth.natDegree_coset_head_sub, Smooth.card_cosetFamily, isDeltaStarGrid_lt_coset, isDeltaStarGrid_lt_coset_of_eq. Standard axioms; zero sorry; NO native_decide."
+      ],
+      "edges": []
+    },
+    "SA.FREE.BOUND": {
+      "id": "SA.FREE.BOUND",
+      "statement": "Lambda_max(m, m-1) <= n, FREE and unconditional: no analytic input, no primality, no hypothesis on p beyond Newton invertibility of 1..m-1. Three steps. (i) At w = m-1 the syndrome pins every coefficient of the locator except the constant one - that is Locator.Ew_eq_iff_degree_sub_lt at k = 1, already in the directory. (ii) The constant coefficient IS (-1)^m prod_{x in M} x. (iii) mu_n is a GROUP, so that product lands back in mu_n. Hence M -> prod_{x in M} x injects each syndrome fibre into the domain. At (m,w) = (3,2) - Conj:SA's own parameters - this reads Lambda_max(3,2) <= n. The corpus quotes the free bound as floor(n/3); what is proved is n, weaker by a factor 3 and more than enough for the comparison it is used for",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "free unconditional bound at w = m-1",
+      "form_kind": "INEQUALITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-MULTISET",
+      "track": "foundation",
+      "cluster": "the bridge",
+      "payoff": "Nothing in the directory had this despite it being cited as known - the closest was Averaging.lambdaMax_le_choose, which gives C(n,3) ~ n^3/6 at these parameters, off by a factor n^2. It is also a k = 1 PHENOMENON: at general k = m - w the same injection reaches only F^{k-1} x mu_n, vacuous for k >= 2, while the prize has k = rho*n. So the free bound exists exactly where Conj:SA lives and nowhere near where the prize lives, which is CAP.DICHOTOMY seen from the other side and made concrete - you can see the k in the proof",
+      "lean": [
+        "Proxigap/Domain/SABarrier.lean: eval_zero_locator, Smooth.one_mem_pts, Smooth.mul_mem_pts, Smooth.prod_mem_pts, eq_of_Ew_eq_of_prod_eq, Smooth.lambdaMax_le_card. Standard axioms; zero sorry; no native_decide."
       ],
       "edges": []
     }

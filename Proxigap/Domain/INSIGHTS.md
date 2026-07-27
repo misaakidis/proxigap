@@ -1650,3 +1650,68 @@ Honest accounting, again: the window has width `≈ 0.207` at `ρ = 1/2`, so
 progress on the open problem. What the exercise does establish is that the
 ceiling side is fully mined at this level of technique: the construction is
 formalized in general, its optimum is computed, and the barrier past it is named.
+
+---
+
+## 33. The SA barrier is one line, and it is a `k = 1` accident
+
+Asked to think about the `Conj:SA` lane in Lean rather than in prose, and the
+prose turned out to be hiding a short proof.
+
+### The free bound
+
+`GAP.SA.TO.C1` says the ℓ²→ℓ^∞ route "gives `Λ_max(3) ≪ n^{3/2}`, worse than the
+free unconditional `Λ_max(3) ≤ ⌊n/3⌋`". I had been treating that free bound as
+folklore. It is three steps:
+
+* at `w = m−1` the syndrome pins every locator coefficient except the constant
+  one — that is `Locator.Ew_eq_iff_degree_sub_lt` at `k = 1`, already in the
+  directory;
+* the constant coefficient **is** `(−1)^m ∏_{x∈M} x`;
+* `μ_n` is a *group*, so that product lands back in `μ_n`.
+
+Hence `M ↦ ∏_{x∈M} x` injects each fibre into the domain and
+`Λ_max(m, m−1) ≤ n`, with no analytic input, no primality, and no hypothesis on
+`p` beyond Newton invertibility. Fifteen lines of Lean
+(`Smooth.lambdaMax_le_card`), and nothing in the directory had it — the closest
+was `Averaging.lambdaMax_le_choose`, which gives `C(n,3) ≈ n³/6` at these
+parameters, off by `n²`.
+
+### The barrier, phrased so it cannot be argued with
+
+The natural way to state "the ℓ² route is lossy" is a comparison of exponents,
+which invites quibbling about constants. The formal version avoids that
+entirely:
+
+```text
+    sa_route_redundant :   Λ_max(m, m−1)²  ≤  C·n³ ,     no hypothesis.
+```
+
+`Conj:SA`'s *entire ℓ² conclusion* is a theorem of the free bound. Not "weaker
+by a factor", not "asymptotically dominated" — **derivable with the conjecture
+deleted.** That is the sharpest form of `GAP.SA.TO.C1`, and it is sharper than
+the corpus's own phrasing.
+
+### And why it is an accident of `k = 1`
+
+The injection needs the fibre pinned by a *single* free coefficient. At general
+`k = m − w` the same argument reaches only `F^{k−1} × μ_n`, i.e. `|F|^{k−1}·n`,
+which is vacuous for `k ≥ 2`. The prize has `k = ρ·n`.
+
+So the free bound exists exactly where `Conj:SA` lives and nowhere near where the
+prize lives — which is `CAP.DICHOTOMY` seen from the other side. **`Conj:SA` is
+not a weak form of the target; it sits at the one place where the target is
+free.** Formalizing the free bound made that concrete in a way the regime
+argument did not: you can see the `k` in the proof.
+
+### The methodological point
+
+Two things came out of writing this down that reading would not have produced.
+The free bound was not in the directory despite being cited as known, and the
+barrier has a hypothesis-free formulation that is strictly stronger than the
+comparison-of-exponents version everyone had been quoting. Both were invisible
+while the statement lived in prose.
+
+Residual, unchanged: `G-MULTISET`. All of this is proved for `m`-**subsets**;
+`Exc` and `Conj:SA` are about 3-**multisets**. Nothing in the proofs uses
+distinctness, so the transfer should be routine — and it is still not written.

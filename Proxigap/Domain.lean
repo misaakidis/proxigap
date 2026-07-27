@@ -18,6 +18,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── MCA   the OTHER challenge: counting cap + spike attack  [G-MCA]
       ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
+      │     └── SABarrier  Λ_max(m,m−1) ≤ n free, so the ℓ² route is redundant
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
       ├── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
       │     └── Moment  the exact second moment; large values           [G-BOUNDS]
@@ -41,6 +42,7 @@ import Proxigap.Domain.Condensate
 import Proxigap.Domain.Elimination
 import Proxigap.Domain.Averaging
 import Proxigap.Domain.Energy
+import Proxigap.Domain.SABarrier
 import Proxigap.Domain.Weyl
 import Proxigap.Domain.Moment
 import Proxigap.Domain.Targets
