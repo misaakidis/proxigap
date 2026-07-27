@@ -329,3 +329,61 @@ What is *not* bought: any actual bound. `newton_Ea` is a socket. Nothing is
 plugged into it, and nothing will be until an exponential-sum estimate is
 formalized (`G-BOUNDS`). The bridge was missing infrastructure; what is left is
 missing mathematics, and it is worth being clear which is which.
+
+## 13. `Λ_max` is **not** the list size — the corpus's `[exact]` is false
+
+`objects.md` line 18 records `Λ_max` as a "reparameterization of the list face
+**[exact]**", sourced to an "interpolation/Prony bijection" in
+`notes/core_object.md` that is written down nowhere. Writing it down settles it
+in both directions, and the second answer is not the recorded one.
+
+**The bijection is real, and one-directional.** Take as received word
+`f = −σ_{M₀}|_{μ_n}` — minus the locator of any `m`-subset. Then the fibre over
+`E_w(M₀)` is *exactly* the set of agreement sets of `f` with codewords of
+`RS[F,μ_n,k]` (`Dictionary.mem_fibre_iff_agreement`). Numerically: at
+`p=97, n=16, k=w=2`, `Λ_max = 4` and the max over **all** locator words is
+exactly `4`.
+
+**And it is strict.** One explicit word at the same parameters has **seven**
+codewords in its list:
+
+```text
+    Λ_max = 4          max over locator words = 4          one word: 7
+```
+
+Their seven agreement sets carry **seven distinct syndromes**, so no fibre
+contains them. The mechanism falls out of the proof: for a locator word the
+prefix is monic of degree exactly `m`, so the cofactor in `f + R = σ_M·Q` is
+`Q = 1` and the agreement set *determines* the syndrome. For a general word `Q`
+varies with the codeword, and the condition on `M` becomes `w` **`f`-dependent
+linear functionals** of the locator coefficients. `Λ_max` is the one sub-family
+where those functionals are "the top `w` coefficients".
+
+### The consequence, stated plainly
+
+* Every **lower** bound on `Λ_max` is a lower bound on the challenge quantity.
+  The corpus's negative results — `CAP.FALSE`, the capacity deficit — are
+  *strengthened*: they now provably speak about `|Λ(C,δ,f)|`.
+* Every **upper** bound on `Λ_max` is not. `IT.INJECTIVITY`, block elimination,
+  and the `B = 4` milestone all bound `Λ_max`. **`JOHNSON.MILESTONE` as stated
+  is not the grand challenge.** It is still hard, still new mathematics if
+  proved — but it is a weaker statement, and the corpus has been reading it as
+  the prize.
+
+### The methodological reading
+
+This is the third `[exact]`/`[THM]`-tagged claim this session that turned out
+to be a statement about a *sub-family* (`MILE.DUALITY` needed `m ≤ n`;
+`CondensateExact` needed large `p`; now the dictionary needs locator words).
+All three were tagged with the strength of the special case and used with the
+strength of the general one.
+
+The common cause is worth naming: **each was verified on the family where it is
+true.** The duality was checked on `m ↔ n−m` pairs from a sweep; the condensate
+on non-aligned points; the dictionary — never checked at all, but the object it
+was checked *against* was the fibre itself. Verification inside the class where
+a claim is definitionally true is not verification.
+
+The check that catches all three in one line: *what is the largest family the
+statement could be about, and did I sample outside the one that makes it
+trivial?* Here the sample outside took twenty minutes of hill-climbing.

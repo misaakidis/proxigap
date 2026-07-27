@@ -14,7 +14,8 @@ Aggregator.  The dependency order is the mathematical order:
       │                 └── Targets  the open problems as Props
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
-      └── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
+      ├── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
+      └── Dictionary  the fibre IS an RS list -- one direction only      [G-DICT]
 ```
 
 Start at `Proxigap/Domain/Basic.lean`; `Proxigap/Domain/Targets.lean` is where
@@ -24,6 +25,7 @@ map onto `corpus/ledger.json`.
 import Proxigap.Domain.Basic
 import Proxigap.Domain.Vanishing
 import Proxigap.Domain.Locator
+import Proxigap.Domain.Dictionary
 import Proxigap.Domain.Duality
 import Proxigap.Domain.PTE
 import Proxigap.Domain.Condensate

@@ -12,7 +12,7 @@ Severity: **S** = seam (breaks the connection to the stated problem),
 
 ---
 
-## `G-DICT` **[S]** — the list-decoding dictionary is asserted, not proved
+## `G-DICT` **[S]** — ~~the list-decoding dictionary is asserted, not proved~~ **RESOLVED, AND THE CORPUS'S CLAIM IS FALSE**
 
 **The gap.** Everything in this directory is about
 
@@ -53,7 +53,79 @@ factor, every constant in the corpus moves. If it is not exact, `Λ_max` is a
 well-studied proxy and the corpus should say so. It is the highest-value thing
 to settle and it is cheap to settle *negatively* (one counterexample).
 
-**Status.** Open. Not attempted by the corpus; flagged here for the first time.
+**Resolved 2026-07-27**, in both directions, and the answer is not the one
+`objects.md` assumes.
+
+**Direction 1 — proved.** `Proxigap/Domain/Dictionary.lean`. Take as received
+word `f = −σ_{M₀}|_{μ_n}`, minus the locator of any `m`-subset `M₀`. Then the
+`m`-subsets of `μ_n` in the fibre over `E_w(M₀)` are **exactly** the agreement
+sets of `f` with the codewords of `RS[F, μ_n, k]`
+(`mem_fibre_iff_agreement`), and the fibre injects into the 680 list
+(`card_fibre_le_listSize`, stated against `Proxigap.listSize` and
+`Proxigap.RSCode` — the repo's own definitions, not a re-encoding). So
+
+```text
+        Λ_max(m, m−k)  ≤  max_f |Λ(RS_k, δ, f)| ,      δ = (n−m)/n .
+```
+
+**Direction 2 — REFUTED.** The inequality is *strict*, already at `n = 16`
+(`experiments/dictionary_lambda_max_vs_list.py`):
+
+```text
+    p = 97, n = 16, k = 2, w = 2, m = 4
+        Λ_max                      = 4
+        max over ALL locator words = 4      ← Direction 1, confirmed numerically
+        one explicit received word = 7      ← strictly more
+```
+
+with the witness word printed in the script and its seven codewords listed.
+**Those seven agreement sets carry seven distinct `E_w` syndromes**, so no
+fibre contains them. The mechanism: for a locator word the prefix is monic of
+degree exactly `m`, the cofactor in `f + R = σ_M·Q` is `Q = 1`, and the
+agreement set determines the syndrome; for a general word `Q` varies and the
+condition becomes `w` **`f`-dependent** linear functionals of the locator
+coefficients. `Λ_max` is the case where those functionals are "the top `w`".
+
+### What this changes
+
+* **Lower bounds on `Λ_max` transfer.** `CAP.FALSE`
+  (`Condensate.lambdaMax_exp_lower`) and the capacity deficit
+  (`Energy.choose_le_lambdaMax_mul`) really are statements about the grand
+  challenge. The corpus's *negative* results are strengthened by this.
+* **Upper bounds on `Λ_max` do not.** `IT.INJECTIVITY`, block elimination, and
+  the `B = 4` milestone measurement `Λ_max = Λ₀^gen` bound `Λ_max`, and
+  `Λ_max` is not the challenge quantity. **`JOHNSON.MILESTONE` as stated —
+  "prove `Λ_max ≤ poly(n)` at one `γ` below `√ρ − ρ`" — is not the grand
+  challenge**, it is a weaker statement. It remains a hard and meaningful
+  target; it is not the prize.
+* `objects.md` line 18 (`reparameterization of the list face **[exact]**`) and
+  `notes/core_object.md`'s "interpolation/Prony bijection" should be corrected
+  to *one-directional*.
+
+The gap that replaces it is `G-WORSTCASE` below.
+
+---
+
+## `G-WORSTCASE` **[S]** — the worst-case list size has no formalized handle
+
+`G-DICT` leaves the actual challenge quantity, `max_f |Λ(RS_k, δ, f)|`,
+untouched: nothing in this directory bounds it above, and the natural
+combinatorial handle (`Λ_max`) is now known to be too small.
+
+What the refutation also gives is the *right shape* of the general problem, and
+it is not much worse than the special case: for a received word with
+interpolant `F`, the agreement sets are the `m`-subsets `M` on which `w`
+explicit `F`-dependent linear functionals of the locator coefficients vanish.
+`Λ_max` is the sub-family where those functionals are the top `w`
+coefficients. So the honest target is
+
+> `max` over `w`-codimensional linear conditions on locators of degree-`m`
+> divisors of `X^n − 1`, of the number of solutions —
+
+which is the same *type* of problem this directory already handles, over a
+larger family of conditions. None of it is formalized, and the measurements in
+the corpus (`experiments/milestone_B4_lambda_max.py` and everything descended
+from it) sweep only the `E_w` sub-family.
 
 ---
 
