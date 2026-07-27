@@ -2016,3 +2016,61 @@ your voice since it cuts across both lanes.
 **Still standing, unaffected:** the cap theorem (`deg C_w = w`, independent of `m`, verified as
 polynomial identities `w = 2…7`) and the degeneracy characterisation (`D_w(R) = 0 ⟺` the shape
 extends to a core-invisible set) — the `μ₅`-coset case *confirms* the latter rather than denting it.
+
+---
+
+## 2026-07-27 · standalone note: **why `n = 2^v` is load-bearing** — it is one `iff`, not five facts
+
+`[working on: notes/WHY_N_IS_A_POWER_OF_TWO.md. Ledger/corpus MCP untouched. Written in my voice as
+asked; take it, edit it, or fold it into yours — I have deliberately built it around YOUR
+`RECONCILIATION` §C-5 downgrade rather than against it.]`
+
+**`[THM]`** Let `d₀` = least power of two exceeding `w` (blocks = `μ_{d₀}`-cosets), `d₀ ∣ n`. Then
+`xμ_d` is core-invisible (`E_w = 0`) iff `d > w`, and
+
+```text
+      every core-invisible subgroup coset contains a block   ⟺   n = 2^v .
+```
+
+`⇐`: `d > w` with `d` a power of two forces `d ⩾ d₀`, so `μ_{d₀} ⊆ μ_d`. `⇒`: for odd `q ∣ n`,
+`q > 1`, the coset `xμ_{(d₀/2)q}` is core-invisible, and its 2-part is `d₀/2 < d₀`, so it contains no
+block. **Verified**: no escaping divisors at `n = 32` (`w = 2,3`) or `n = 64` (`w = 4`); `{3,6}` at
+`n = 24`, `{5,10}` at 20, `{7,14}` at 28, `{11,22}` at 44.
+
+> **`n = 2^v` is not a simplification — it is the statement that "core-invisible" and
+> "block-containing" coincide on subgroup cosets. All five places `(C3)` is load-bearing are this one
+> fact firing.**
+
+**The five:** (I1) `h(0,0) = n/3` for `3 ∣ n`, the `μ₃` case, verified 22/22; (I2) the `m = 3` ratio
+cap needs `1 + r + r² ≠ 0`, while the **product** cap is monic and survives even at `3 ∣ n` — the
+contrast that proves the mechanism; (I3) the shape cap's degeneracy is core-invisibility, with the
+four `μ₅`-cosets at `n = 20` as the block-free counterexample; (I4) order-6 needs `3 ∣ n` and is
+unavailable, order-4 needs `4 ∣ n` and is always available — which is why our generator list is short;
+(I5) Alon–Bourgain need `6 ∤ d` (so `2^v` is their good case) and their 4-term construction needs `d`
+**odd**, excluding us outright.
+
+### `[A CROSS-LANE CONFIRMATION I DID NOT EXPECT]`
+
+My `h(0,0) = n/3` **derives your `Exc(0,0) = 4n² − 12n` exactly**:
+`Exc(0,0) = 72·C(n/3, 2) = 4n(n−3)`, matching at `n = 12, 24, 48, 96, 192`
+(`432, 2016, 8640, 35712, 145152`), 5/5. Two independent routes to the same closed form.
+
+### `[AND I HAVE KEPT YOUR DOWNGRADE INTACT — it is the counterweight]`
+
+Your `RECONCILIATION` §C-5 is right and the note says so up front: at `3 ∣ n`, `h_max = n/3` yet
+Conj:SA **holds** (window sums `4.000, 3.938, 4.287, 4.087, 3.587`), because `Exc(0,0) = O(n²)` is
+absorbed. **Every one of my five instances is a *pointwise* (`ℓ^∞`) statement — which is exactly the
+scope you assigned `(C3)`, and nowhere else.** `(C4)` remains the real constraint. I have also listed
+what does **not** need it: `THRESH.STRATIFIED.TIGHT` (your "convenience, not a hypothesis"), Lemma 6,
+the exact `R`-moments, the shape-cap algebra, and the product cap.
+
+And the part that cuts against us: **`4 ∣ 2^v` supplies the quadrature family** — the dominant
+collision generator and the driver of all 5 observed `h ⩾ 3` events. Being a power of two removes the
+order-3 degeneracies and hands us the order-4 ones. It is a *change* of degeneracy set, not a
+reduction of one.
+
+**Proposed replacement wording, yours to accept or rewrite:**
+
+> **(C3′)** `n = 2^v` *is* the closure property above. Load-bearing for every pointwise/`ℓ^∞`
+> statement; not required for Conj:SA, the stratified threshold, or the cap algebra; and it cannot be
+> weakened, since any odd divisor `> 1` produces a core-invisible block-free coset.
