@@ -223,8 +223,8 @@ story, and `n = 1024` is still running.
 | window total `/n³` | 0.0098 | 0.0095 | 0.0040 | 0.0032 | 0.0020 | **0.00169** |
 | primes with `h ⩾ 3` | 0 | 0 | 0 | 0 | 0 | **1 of 430** |
 
-Fitted, `sup_p Σ_z C(h,2) ≈ n^{1.7}` over all six scales and `n^{1.4}` over the last four — against the
-`n³` Conj:SA allows. **`sup/n³` falls monotonically over five octaves**, so the measured constant is
+Fitted, `sup_p Σ_z C(h,2) ≈ n^{1.50}` over all six scales and `n^{1.25}` over the last four — against
+the `n³` Conj:SA allows. **`sup/n³` falls monotonically over five octaves**, so the measured constant is
 not merely bounded, it is going to zero in this range.
 
 The `max_p`-ratio row now decreases monotonically from `n = 64` onward — `65.5, 52.2, 25.6, 11.7, 7.3`,
