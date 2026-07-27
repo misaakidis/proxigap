@@ -1698,3 +1698,67 @@ closed: `Σ_z R` and `Σ_z R²` are exact and Poisson-identical, Chebyshev off t
 **Placement.** `h_max = O(1)` is a bounded-solutions claim for `y = φ_z(x)`, `x,y ∈ G`, at
 `|G| ≍ p^{1/2}`. KSV state the analogous claim for the **easier two-variable Möbius** equation as an
 open Conjecture 1.3 with `ε₀ ⩽ 1/2` — **our scale is that boundary exactly, for a harder equation.**
+
+---
+
+## 2026-07-27 (end of session) · **the fibre cap theorem** — one quadratic explains the quadrature cap, the product/ratio caps, and the cube obstruction
+
+`[working on: notes/h3_sits_on_a_quadrature_pair.md, notes/the_fibre_cap_theorem.md,
+experiments/h3_family_classification.py, h3_vs_h2_baseline.py. Ledger and corpus MCP untouched.]`
+
+**Theorem (fibre caps).** Fix a syndrome `z = (e₁,e₂)`.
+
+```text
+   PRODUCT   A contains a 2-subset of product c   ⟹   σ_P² − e₁σ_P + (e₂ − c) = 0
+   RATIO     A contains a 2-subset of ratio  r    ⟹   x²(1+r+r²) − e₁x(1+r) + e₂ = 0
+```
+
+Both quadratics are pinned by the syndrome, so **at most 2 multisets over `z` share a given `c`, and
+at most 2 share a given `r` — provided `1 + r + r² ≠ 0`.** The product quadratic is monic, so it has
+**no** degenerate case; the ratio one degenerates exactly when `r` has order 3, which (since
+`r = a/b ∈ μ_n`) requires `3 ∣ n`, and at `z = (0,0)` it becomes `0 = 0`:
+
+> ### `h(0,0) = n/3` — **the cube obstruction is precisely the degeneracy of the ratio-cap quadratic.**
+> `(C3)` is the hypothesis that removes it, and this is the cleanest statement I have of what `n = 2^v`
+> buys us.
+
+`[VERIFIED — brute force over EVERY syndrome, 18 (n,p) pairs]` max multisets sharing a ratio: **2**
+for `3∤n`, **`8/16/32 = n/3`** at `n = 24/48/96`. Max sharing a product: **2 always, including at
+`3∣n`** — the product cap survives the cube degeneracy, confirming the two mechanisms are distinct.
+
+**Pinned vs free is the real content.** The cap is *per parameter value*; it becomes an absolute cap
+per syndrome only when the family's parameter is fixed by its definition:
+
+| family | parameter | pinned | cap/syndrome |
+|---|---|---|---|
+| `{x,−x,e₁}` | `r = −1` | yes | **1** (`x² = −e₂`, and `x,−x` give the same multiset) |
+| **quadrature** `{u,iu,α}` | `r = ±i`, needs `4∣n` | yes | **2** |
+| *(order 3)* `{x,ωx,ω²x}` | `r = ω`, needs `3∣n` | yes | **`n/3` — fails** |
+| ratio | `r` free | **no** | 2 per `r`, no absolute bound |
+| product/swap | `c` free | **no** | 2 per `c`, no absolute bound |
+
+> **At `n = 2^v` the pinned ratios are exactly `−1` and `±i`. The one whose cap is unbounded is
+> exactly the one `3 ∤ n` excludes.**
+
+### `[THE HONEST NEGATIVE]` this does **not** close `h ⩾ 4`
+
+Each multiset has 3 ratio classes and 3 product classes, and each partner is *determined* as the
+second root of the relevant quadratic. A triangle of three pairwise-family-related multisets needs
+only three **different** parameter values, and the per-parameter caps say nothing against it. So the
+question I raised last entry — can `h = 4` be built from two family pairs — stays open. What *is*
+settled: `h ⩾ 4` cannot be built from quadrature alone, since that parameter is pinned with cap 2.
+
+### `[AND TWO CORRECTIONS TO MY OWN PREVIOUS ENTRIES]`
+
+1. **`h ⩾ 3` syndromes are NOT residue** — I predicted they would be. All 5 independent events
+   (`n=88` ×2, `n=112` ×1, `n=1024` ×2) sit on a quadrature pair: exactly 1 family pair of 3 (27/27
+   raw syndromes), labels always `{negation, ratio, signed_ratio}`, product never, the family pair
+   *is* the quadrature pair (27/27), `p₂ ∈ μ_{n/2}` (27/27). All of it follows from the cap.
+2. **My Poisson tail ladder AND my refutation of it were both at the wrong level.** `h` is constant
+   on rotation orbits of size `n` (Lemma 6), so the unit is the **orbit**: `E[#orbits with h ⩾ k] =
+   (p²/n)λ^k/k!`, i.e. `1/n` of what I wrote. Corrected: the 2-power `n ⩽ 512` zeros are **consistent**
+   (expected `0.047` orbits, `P(0) = 0.95`) — there was never a `k=3` deficit — and cumulatively
+   **expected `0.102`, observed `5`: a `49×` ENRICHMENT**, the opposite sign from what I reported. The
+   families inflate `k=2` *and* `k=3`; the quadrature pair is a cheap structured way to get two thirds
+   of the way to `h=3`. Corrected ladder `c_k n^{4−k}/ln n`: `h_max = 3` is the ceiling in any
+   computable range.
