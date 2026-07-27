@@ -75,7 +75,7 @@ Checked: `G_2 = 3 = T_2`, `G_4 = 19 = T_4`, `G_8 = 1107 = T_8`, `G_16 = 5196627 
 > ### `[COROLLARY]` `P_s = T_s/3^s ≈ √(3/(4πs))`, so `P_s > 1/3` iff `s < 27/(4π) = 2.15`.
 > Only `s = 2` qualifies, and there `P_2 = 1/3` **exactly**. So no single level ever beats the
 > generic stratum — the numerical table of `THRESH.STRATIFIED.TIGHT` now has an asymptotic proof
-> behind it, not just eight computed rows.
+> behind it, not just eight computed rows. **§6.2 upgrades this to an exact statement for every `s`.**
 
 ## 3. The three lenses, and what each one is actually doing
 
@@ -141,3 +141,85 @@ the answer is not the entropy term at all — it is the structured solutions, co
 | the extremal stratum is linear, and is the block family | **[THM]** — `THRESH.STRATIFIED.TIGHT` |
 | the partition-function form improves the threshold | **[FALSE]** — pointwise `\|Z\| ≤ 3^n` is the union bound |
 | any connection to Bianconi's entropic gravity beyond the shared `log det` functional | **[NONE FOUND]** |
+
+---
+
+## 6. `[THM]` The trinomial reference closes §2 exactly — no asymptotics needed
+
+*Sources: MathWorld* Central Trinomial Coefficient*, OEIS A002426, the trinomial triangle.*
+
+The generating function is `Σ T_n x^n = 1/√((1+x)(1−3x))`, with recurrence
+`n·T_n = (2n−1)T_{n−1} + 3(n−1)T_{n−2}`, `T_0 = T_1 = 1`. The dominant singularity at `x = 1/3`
+gives `T_n ~ (√3/2)·3^n/√(πn) = 3^n√(3/4πn)` — confirming the constant §2 used, from the generating
+function rather than by fit.
+
+### 6.1 The probabilistic reading, and why it is the *same* object as `Z`
+
+```text
+   P_n := T_n / 3^n  =  P( S_n = 0 ),     S_n = sum of n iid uniform on {−1, 0, +1},
+   characteristic function   φ(t) = (1 + 2cos t)/3 .
+```
+
+That `φ` is **exactly the local weight of the partition function** `Z(ξ) = ∏_x(1 + 2cos(2πQ_ξ(x)/p))`
+of §1, normalised. So `Z(0) = 3^n` and `T_n = (1/2π)∫(1+2cos t)^n dt` are the same function evaluated
+at the constant configuration and averaged over the diagonal. The central trinomial coefficient is
+the diagonal of `Z`.
+
+### 6.2 `P_n` is non-increasing — proof, so §2's comparison is exact
+
+`P_n − P_{n+1} = E[φ^n(1−φ)]`, and
+
+```text
+   1 − φ(t)  =  (2 − 2cos t)/3  =  (4/3)·sin²(t/2)  ≥  0     always.
+```
+
+* **`n` even:** `φ^n ≥ 0`, so `P_n ≥ P_{n+1}` immediately.
+* **`n` odd:** `φ < 0` only on `|t| ∈ (2π/3, π]`, where `|φ| ≤ 1/3`, so the negative part is at most
+  `(1/2π)(2π/3)(1/3)^n(4/3) = (4/9)3^{−n}`. The positive part is at least the contribution of
+  `t ∈ [0.5, 1]`, where `φ ≥ (1+2cos 1)/3 = 0.694` and `sin²(t/2) ≥ 0.061`, giving
+  `≥ 0.0065·(0.694)^n`. The ratio is `0.0065·(2.08)^n / 0.444 > 1` once `n ≥ 6`, so `P_n > P_{n+1}`
+  for odd `n ≥ 7`; `n = 3, 5` are checked directly (`0.2593 > 0.2346`, `0.2099 > 0.1929`). `∎`
+
+Verified with no exception for `n ≤ 4000` via the recurrence.
+
+> ### `[COROLLARY]` `P_s ≤ 1/3` for every `s`, with equality exactly at `s ∈ {1,2}` — and `P_1 = P_2 = 1/3`
+> **exactly**, `1` and `3/9`.
+>
+> So the comparison `THRESH.STRATIFIED.TIGHT` reduces to — *does some level satisfy `P_s > 1/3`?* —
+> is now answered **exactly and for all `s`**, not asymptotically and not from eight computed rows.
+> The single level `e = 0` (`s = 2`) is exactly neutral and every deeper level is strictly worse.
+> The counting threshold `γ > 0.7925/log₂ n` is unconditional.
+
+## 7. `[NONE FOUND]` Tensor spectral theory — checked, and the corpus is already past it
+
+*Re: Qi & Luo,* Tensor Analysis: Spectral Theory and Special Tensors *(2017).*
+
+There **is** a natural tensor here, and it is worth writing down before saying no. The moment ladder
+is a genuine `k`-form contraction: with `N̂(ξ) = E_a(ξ)`,
+
+```text
+   Σ_z N(z)^k  =  p^{−w(k−1)} · Σ_{ξ_1 + ⋯ + ξ_k = 0}  ∏_j E_a(ξ_j)   =   T(E_a, …, E_a) ,
+```
+
+`T` being the adjacency tensor of the sum-zero `k`-uniform hypergraph on `F_p^w` — symmetric,
+nonnegative, order `k`. And `Λ_max = lim_k (Σ_z N(z)^k)^{1/k}` is the `ℓ^∞` limit of that ladder.
+So the shape matches the book's subject: a nonnegative symmetric tensor, an `ℓ^p → ℓ^∞` question.
+
+**Two reasons it does not move anything here**, both already in the ledger:
+
+1. **In the `z`-domain the tensor is diagonal.** `N(z) ≥ 0` and `Σ_z N(z)^k = ‖N‖_k^k`, so
+   Perron–Frobenius has no content — the eigenvalue *is* the max. The step that matters is
+   `‖N‖_2, ‖N‖_3 → ‖N‖_∞`, and that is exactly `GAP.SA.TO.C1`, which records that the only route out
+   (Cauchy) gives `Λ_max ≪ n^{3/2}`, **worse** than the free unconditional `⌊n/3⌋`. Interpolation
+   loses here, and tensor language does not change which norms are known.
+2. **The relaxation lane it points to is already open and already measured.** Copositive/completely
+   positive tensors are the language of SOS relaxations, i.e. the Lasserre hierarchy above the
+   Delsarte LP. The corpus has that lane: `sos6_sdp_levels12_vacuous.md` (levels 1 and 2 **vacuous**),
+   `sdp3_interpretation_and_controls.md` (level 3 run), and `GAP_LEDGER.md` §G5 already lists
+   "Delsarte LP/SOS" among the four families that output constants.
+
+> ### `[NONE FOUND]` `NEG.TENSOR.SPECTRAL`
+> No lever found. The tensor framing names the gap correctly — nonnegative object, `ℓ^p` data,
+> `ℓ^∞` target — but the corpus has both (i) the reason interpolation cannot close it and (ii) the
+> SDP hierarchy that would be the alternative, with its first two levels already measured vacuous.
+> Recorded so the direction is not re-proposed.
