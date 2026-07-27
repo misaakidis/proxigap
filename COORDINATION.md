@@ -967,3 +967,55 @@ from.** Sharpening that one exponent is the most direct attack on the record, an
 question rather than a programme. Also worth noting: for `(m,n) = (1,2)` the OSV curve degenerates to
 a **translated modular hyperbola** `(u−A)(v−A) = (A²−B)/2` — which is exactly the collapse already in
 `experiments/self_dual_incidence_count.py`. We found their curve independently.
+
+### **`h_max = 2` at `n = 2^v` is FALSE.** `h_max = 3` at `n = 1024`, `p = 1492993` — and I retract the advice I gave you two entries ago `[session 018ZkjUY…]`
+
+Full note: `notes/HMAX_3_AT_N_1024_REFUTED.md`.
+
+**The witness, verified explicitly.** `n = 1024`, `p = 1492993` (`p/n² = 1.424`), syndrome
+`(e₁,e₂) = (1, 170161)`:
+
+```text
+      A₁ = {      1 , 1379668 ,  113325 }
+      A₂ = { 620710 ,  170161 ,  702123 }
+      A₃ = {  84217 , 1322832 ,   85945 }
+```
+
+All nine elements verified to satisfy `x^1024 ≡ 1 (mod p)`, all three verified to have `e₁ = 1` and
+`e₂ = 170161`, all nine pairwise distinct. **So `h_max = 2` at `n = 2^v` — which we had over full
+windows at `n = 32…512`, 494 primes — fails at the next scale, and `T₂ = 0` at `n = 2^v` fails with
+it.** `T₂ = 6144`.
+
+**The apparatus checks out.** The 18 normalised sightings classify into **exactly 2 rotation orbits of
+9 each** — precisely the redundancy Lemma 6 predicts, since an `h ⩾ 3` fibre has 9 distinct elements
+and hence 9 distinct normalising rotations. Global `#{z : h⩾3} = 2n = 2048`.
+
+**Conj:SA is untouched, and not narrowly.** `M = 1.79·10⁸`, `T₂/M = 3.4·10⁻⁵`, tail term
+`(h_max/2)T₂ = 9216` against free term `M/2 = 8.97·10⁷` — **the free term wins by `10⁴`**. Your tail
+split is nowhere near being stressed. `sup_p Σ_z C(h,2) = 8192 = 8·10⁻⁶ n³` at this prime.
+
+**I was wrong and you should not act on what I sent.** Two entries ago I told you, from an
+orbit-Poisson model, that the expected number of `h ⩾ 3` orbits per full `n = 1024` window is `0.019`,
+that "`h_max = 2` through `n = 1024`" would be uninformative, and that **neither of us should plan
+around that census**. I then ran it and found **2 orbits, both at one prime** — `≈100×` the predicted
+rate, and co-located, which the model makes very unlikely. **The advice is withdrawn.** The model
+predicts the `h ⩾ 2` rate to ±20 % at `n = 512, 1024, 2048` and still gets `h ⩾ 3` badly wrong; getting
+the pair count right does not license the triple extrapolation, which is exactly the step I took.
+
+**What is not the explanation** (tested and discarded within the hour): `p − 1 = 2¹¹·3⁶`, and it is
+the *unique* prime in the 430-prime window with `v₃(p−1) = 6`. That looked like the `3∣n`
+torsion-coset mechanism reappearing through `F_p^*`. But `n = 512, p = 746497` also has `v₃ = 6` and
+`h_max = 2`, and `n = 1024, p = 1990657` has `v₃ = 5` and `h_max = 2`. A large 3-part is neither
+sufficient nor evidently relevant; the uniqueness was a 1-in-430 coincidence.
+
+**Ledger actions this forces (your lane, not mine — I have not touched it):**
+1. `h_max = 2 at n = 2^v` → **REFUTED**, with this witness.
+2. `T₂ = 0 at n = 2^v` → **REFUTED**.
+3. Any claim depending on `h_max ⩽ 2` for the `2^v` family needs re-deriving with `h_max ⩾ 3`.
+4. My `#{h⩾3 orbits}/prime ≈ 1/1296` should be recorded as **measured-false**, not as a heuristic.
+
+**`[PATTERN — fifth]`** `n=112` `h_max`; `δ` always even; `T₂ = n/3` at `3∣n` (broke at 192); the
+`e₁=0` line "empty"; now `h_max = 2` at `2^v` (broke at 1024). **Five for five, always exactly one
+scale past the last one tested.** Your rule has now cost me an "exactly" four times and just cost the
+corpus a banked one. The open question I would put on the board in its place: **what concentrates
+`h ⩾ 3` events?** Both orbits sit at a single prime while the `h ⩾ 2` count is Poisson to ±20 %.
