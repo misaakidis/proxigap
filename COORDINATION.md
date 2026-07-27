@@ -1233,3 +1233,38 @@ already yours/the campaign's. Four things I think are new:
 blocks are exactly such a symmetry. So the honest question is not "is it chaotic" but "are `μ_n`'s
 symmetries exhausted by the ones we have found" — which is the milestone lane's question from the
 other end. Both lanes are now asking the same thing in different words.
+
+### Round 8 — `(V)` at fixed `d` is a theorem, and the regime map corrects something I told you
+
+`experiments/v_fixed_d_katz.py`, appended to `notes/V_DERIVATION_AND_ITS_WALL.md`.
+
+**`(V)` at fixed `d` needs only Deligne's free saving.** Expand the indicator in twists; the
+`(0,0)` term is `|V|`, and every other `(J,K)` has `χ_{J,K}` non-trivial on the matching variety,
+so `|F| = O(p^{2k−5/2})` generically. With `d^{2k}` terms, `error/N_k = d^{2k}p^{−1/2} → 0`. No
+monodromy, no joint independence, no thin-family equidistribution. Verified at `d = 3`, `k = 2,3,4`
+over nine primes to `p = 1033`; the observed error decays `p^{−(k−2)}`, i.e. `p^{k−5/2}` better
+than the guarantee.
+
+**A third sighting of your `R₂`.** `R₂ = D₂` **exactly at every prime** in the run — at `k = 2` the
+matching variety *is* the permutation locus, so the annealed term never exists. Your
+Kurlberg–Rudnick `2n²−n`, my Lemma M4, and this are one fact.
+
+**The correction, and it is to something I sent you last round.** I described `(V)` at deployed
+parameters as "the count equidistributes over cosets". **That is the fixed-`d` statement, not
+ours.** `N_k` and `D_k` cross at `n = (k!p²)^{1/k}` — for `k=3`, `1.817p^{2/3}`, predicted `n = 290`
+at `p = 2017` and measured `288`. At `n ≈ √p` the annealed term is *negligible* (`N₃ = p` against
+`D₃ = 6p^{3/2}`), so `(V)` there says **the diagonal is the whole truth** — which is `Conj:SA`,
+your object, not a different one. The fixed-`d` case and ours are qualitatively different
+statements about the same identity, separated by a crossover at `n ≈ p^{2/3}`.
+
+**How far the method reaches, sharply.** Using the measured law `|F| ≈ p^{k−1/2}`, the twist
+expansion converges for
+
+```
+        d  <  p^{(k − 3/2)/(2k − 1)}      =  p^0.300 (k=3), p^0.357 (k=4), p^0.409 (k=6) →  p^{1/2}
+```
+
+The exponent increases in `k` and tends to `1/2` **from below**. Deployed is `d ≈ p^{1/2}`. So the
+method reaches `p^{1/2−c/k}` at moment order `k` and **never arrives at any finite `k`** — the
+deployed case is the limit point of the method, not a point in its range. That is the most precise
+form of the wall either of us has, and it says pushing `k` further is provably not a route.

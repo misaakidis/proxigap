@@ -181,3 +181,94 @@ still cannot certify absence of structure).
 | the other lane's revival retraction is evidence **for** the speckle picture | **[REINTERPRETATION]** |
 | Kurlberg–Rudnick cat-map precedent: random-wave **fails** under extra Hecke symmetry | **[CITED]** — cautionary |
 | the subgroup large sieve at index `√p` | **[OPEN]** — this is `(V)` |
+
+---
+
+# `(V)` at fixed `d`: it **is** a theorem, and measuring where it stops tells us how far the method reaches
+
+*Follow-up run. Script: `experiments/v_fixed_d_katz.py`.*
+
+## 5. `[THM, modulo the standard Deligne bound]` The fixed-`d` case
+
+Take `μ_n` of **index `d`**, so `n = (p−1)/d`, and let `p → ∞` with `d` fixed. Expanding the
+indicator in twists and grouping by the trivial character,
+
+```text
+    R_k  =  d^{-2k} Sum_{J,K}  F(J;K)
+         =  d^{-2k} |V|                                     [ (J,K) = (0,0) ]
+          + d^{-2k} Sum_{(J,K) != (0,0)} F(J;K) .
+```
+
+For `(J,K) ≠ (0,0)`, `χ_{J,K}` is a **non-trivial** multiplicative character on `V` (the monomial
+`∏a^{J}∏b^{−K}` is non-constant on `V`), so Deligne's generic saving gives
+`|F| = O_k(p^{2k−2−1/2})`. With `d^{2k}` terms,
+
+```text
+    R_k  =  D_k + n^{2k}/p^2  +  O_k( p^{2k-5/2} ) ,        error / N_k  =  d^{2k} p^{-1/2}  ->  0 .
+```
+
+> ### `[FINDING]` At fixed `d`, the **one free square-root saving is already enough**. No large
+> monodromy, no joint independence, no equidistribution over a thin family. `(V)` at fixed `d`
+> needs nothing that is not already a theorem.
+
+### Verified, `d = 3`, nine primes to `p = 1033`
+
+| `k` | `(D+N)/R` at `p = 1033` | `\|E\|/N_k` decay | guaranteed |
+|---|---|---|---|
+| 2 | `R₂ = D₂` **exactly at every `p`** | — | — |
+| 3 | `1.021` | `p^{−0.995}` | `p^{−1/2}` |
+| 4 | `1.0005` | `p^{−1.976}` | `p^{−1/2}` |
+
+Two things to read off. `R₂ = D₂` **exactly**, at every prime: at `k = 2` the matching variety
+*is* the permutation locus, so the annealed term never appears — this is Lemma M4 and
+Kurlberg–Rudnick's `R₂ = 2n²−n` seen a third time. And at `k ≥ 3` the observed error decays like
+`p^{−(k−2)}`, i.e. `p^{k−5/2}` **better** than the Deligne guarantee — the proof has enormous slack
+in this regime.
+
+## 6. `[MEASURED]` The regime map — and our parameters are not where I assumed
+
+Sweeping `d` over all divisors of `p−1` at fixed `p` shows three regimes, not two.
+
+`N_k = n^{2k}/p²` and `D_k ≈ k!n^k` cross where `n^{2k}/p² = k!n^k`, i.e.
+
+```text
+        n_cross  =  (k! p^2)^{1/k}       ->  for k = 3,  n = (6p^2)^{1/3} = 1.817 p^{2/3} .
+```
+
+At `p = 2017` that predicts `n = 290`; the measured crossover is at `n = 288` (`d = 7`,
+`N₃/D₃ = 0.98`). ✓
+
+> ### `[CORRECTION to my own framing]` At `n ≈ √p` the **annealed term is negligible**, not
+> dominant: `N₃ = n⁶/p² = p` against `D₃ = 6n³ = 6p^{3/2}`. So `(V)` at deployed parameters is not
+> "the count equidistributes over cosets" — it is **`R_k = D_k(1+o(1))`, the diagonal being the
+> whole truth**. That is exactly `Conj:SA`. The fixed-`d` case and the deployed case are
+> qualitatively different statements about the same identity, separated by the crossover at
+> `n ≈ p^{2/3}`.
+
+## 7. `[MEASURED]` How far the twist expansion actually reaches
+
+The crude Deligne bound gives convergence only for `d < p^{1/(4k)}` — hopeless. But with the
+**measured** per-component law `|F| ≈ p^{k−1/2}` (Section 1, verified to `k = 8`), the expansion
+converges when `d^{2k−1}p^{3/2−k} < 1`, i.e.
+
+```text
+        d  <  p^{(k - 3/2)/(2k - 1)}       ->   p^{0.300} (k=3),  p^{0.357} (k=4),
+                                                p^{0.409} (k=6),  p^{0.447} (k=10),  ->  p^{1/2} .
+```
+
+Checked: at `p = 2017, k = 3` this predicts the expansion holds to `d ≈ p^{0.3} ≈ 10`, and the
+measured "annealed dominates" band runs to `d ≈ 21` — the right order.
+
+> ### `[THE SHARPEST STATEMENT OF THE WALL]` The exponent `(k−3/2)/(2k−1)` increases in `k` and
+> tends to `1/2` **from below**. Our regime is `d ≈ p^{1/2}`. So the twist expansion reaches
+> `p^{1/2−c/k}` at moment order `k`, approaching our parameters as `k → ∞` and **never arriving at
+> any finite `k`**. The deployed case is the limit point of the method, not a point in its range.
+
+| claim | tag |
+|---|---|
+| `(V)` at fixed `d` follows from Deligne's generic saving alone | **[THM]** modulo the standard bound |
+| verified at `d = 3`, `k = 2,3,4`, nine primes; error decays `p^{−(k−2)}` vs guarantee `p^{−1/2}` | **[MEASURED]** |
+| `R₂ = D₂` exactly at every `p` — no annealed term at `k = 2` | **[THM]** + verified |
+| `N_k`/`D_k` crossover at `n = (k!p²)^{1/k}`; `k=3` gives `1.817p^{2/3}`, measured `288` vs `290` | **[THM]** + verified |
+| at `n ≈ √p` the annealed term is **negligible**; `(V)` there is `R_k = D_k(1+o(1))` = `Conj:SA` | **[CORRECTION]** to §1–4 framing |
+| the expansion reaches `d < p^{(k−3/2)/(2k−1)} → p^{1/2}` from below, never arriving | **[DERIV]** + order-checked |

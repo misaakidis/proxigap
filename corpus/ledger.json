@@ -2463,6 +2463,49 @@
         "V.MELLIN"
       ],
       "edges": []
+    },
+    "V.FIXED.D": {
+      "id": "V.FIXED.D",
+      "statement": "(V) at FIXED d, p -> infinity is a theorem modulo the standard Deligne bound, and needs nothing beyond it. Expanding the subgroup indicator in twists, R_k = d^{-2k}|V| + d^{-2k} Sum_{(J,K) != 0} F(J;K); for (J,K) != (0,0) the character chi_{J,K} is nontrivial on the matching variety V, so Deligne's generic saving gives |F| = O(p^{2k-2-1/2}), and with d^{2k} terms the error over the annealed main term is d^{2k} p^{-1/2} -> 0. No large monodromy, no joint independence, no thin-family equidistribution required. VERIFIED at d=3, k=2,3,4 over nine primes to p=1033: the observed error decays as p^{-(k-2)}, a factor p^{k-5/2} better than the guarantee",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "(V) in the large-subgroup regime",
+      "form_kind": "COMPONENT",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "one free square-root saving is already enough",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "d=3, nine primes 31..1033, k=2,3,4; (D+N)/R = 1.021 at k=3 and 1.0005 at k=4 by p=1033; R_2 = D_2 EXACTLY at every prime",
+      "code": [
+        "experiments/v_fixed_d_katz.py"
+      ],
+      "payoff": "Confirms the framework applies and calibrates it, and isolates exactly what is special about the deployed regime: the fixed-d case is easy because d is small, not because the object is tame.",
+      "used_by": [
+        "V.MELLIN"
+      ],
+      "edges": []
+    },
+    "V.REGIME.MAP": {
+      "id": "V.REGIME.MAP",
+      "statement": "Three regimes, not two. The annealed term N_k = n^{2k}/p^2 and the diagonal D_k ~ k! n^k cross at n = (k! p^2)^{1/k}, which for k=3 is 1.817 p^{2/3} - predicted n = 290 at p = 2017, measured crossover at n = 288. At the deployed n ~ sqrt p the annealed term is NEGLIGIBLE (N_3 = p against D_3 = 6 p^{3/2}), so (V) there is R_k = D_k(1+o(1)) - which IS Conj:SA. Furthermore, using the measured per-component law |F| ~ p^{k-1/2}, the twist expansion converges for d &lt; p^{(k-3/2)/(2k-1)}, an exponent that increases in k and tends to 1/2 FROM BELOW: the method reaches p^{1/2 - c/k} at moment order k and never arrives at the deployed d ~ p^{1/2} for any finite k",
+      "status": "DERIV",
+      "object": "Lambda_max",
+      "form": "where each regime sits",
+      "form_kind": "LENS",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "the limit point of the method, not a point in its range",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "d swept over all divisors of p-1 at p = 1009 and 2017; crossover n = 288 against the predicted 290",
+      "code": [
+        "experiments/v_fixed_d_katz.py"
+      ],
+      "note": "CORRECTION to my own first framing of this note: I described (V) at deployed parameters as 'the count equidistributes over cosets'. That is the fixed-d statement. At n ~ sqrt p the annealed term is negligible and the content is that the DIAGONAL is the whole truth.",
+      "used_by": [
+        "V.FIXED.D",
+        "V.WALL.SQRTP"
+      ],
+      "edges": []
     }
   }
 }
