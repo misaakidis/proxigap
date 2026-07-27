@@ -10,10 +10,15 @@ object the milestone is about. Scripts:* `experiments/pte_excess_is_weyl_mass.py
 `experiments/pte_collision_decomposition.py`, `experiments/pte_syndrome_variance.py`,
 `experiments/nonblock_pte_cross_prime.py`.
 
-> **A correction lives inside this note (§1.1).** Its first version claimed Cauchy–Schwarz makes the
-> uniform null a strict *lower* bound. That was published and is false; the next measurement gave
-> `M/M_null = 0.639`. §1.1 states what is true instead. The identities `(1)` and `(2)` were never at
-> issue — they are exact and verified — only the reading of them.
+> **Two corrections live inside this note.** §1.1: the first version claimed Cauchy–Schwarz makes the
+> uniform null a strict *lower* bound — false, and the next measurement gave `M/M_null = 0.639`.
+> §4.5: §4.4 then asserted `f_2 ≡ 0 ⟹ f_4 ≡ 0` and built a null on that nesting — also false, since
+> `Φ_16` and `Φ_8` are coprime, and it made the repaired null overshoot by `10–100×`. The identities
+> `(1)` and `(2)` were never at issue; only the readings of them.
+>
+> **The end state (§4.5):** the apparent `8/14` phenomenon is `P = 0.057` once the strata are counted
+> correctly — ordinary fluctuation. It looked like `1.9×10⁻⁷` only because the null assumed
+> codimension `4` for solutions that mostly live at codimension `3`.
 
 ---
 
@@ -26,9 +31,14 @@ object the milestone is about. Scripts:* `experiments/pte_excess_is_weyl_mass.py
 | 3 | so it is a **conditional family**, present iff `p` satisfies some arithmetic condition | **wrong** — §4 |
 | 4 | the **null** was wrong; Cauchy–Schwarz makes the surplus forced | **wrong** — §1.1, my own error, caught by measurement |
 | 5 | the null is wrong in both directions; `M` decomposes by size with a coset floor | `[THM]` §1.2–1.3, verified exactly |
+| 6 | the residual survives the corrected null (`10/14` vs `2.20`, `P = 1.9×10⁻⁷`) | `[MEASURED]` §4.3 |
+| 7 | it survives because the solutions sit where `f_2`, `f_4` are cyclotomic identities — codim `3`, not `4` | `[MEASURED]` §4.4 |
+| 8 | stratify correctly (`L2 ⊄ L4` — §4.4's nesting was false) and `P = 0.057` | `[RESOLVED]` §4.5 |
 
 Steps 2, 3 and 4 were all theories advanced before the derivation that tests them — including step 4,
-which was the *correction* to steps 2 and 3. Step 5 is the derivation. It dissolves the question.
+which was the *correction* to steps 2 and 3, and step 7, which asserted a nesting that step 8 had to
+undo. **Five wrong readings, each caught by the next measurement.** The final answer needed no
+number theory and no free parameters: count the codimension of the locus the solutions occupy.
 
 ## 1. `[THM]` The exact identity
 
@@ -414,7 +424,7 @@ Grouping the `32` exponents into `8` classes, class `j` being `{j, j+16}` with w
 `{j+8, j+24}` with weight `−1`, and writing `a_j(S)` for the signed count:
 
 ```text
-   f_2 ≡ 0   ⟺   a_j(A) = a_j(B)  for all j = 0..7          (and this implies f_4 ≡ 0)
+   f_2 ≡ 0   ⟺   a_j(A) = a_j(B)  for all j = 0..7          [and this does NOT imply f_4 ≡ 0]
 ```
 
 The `p=1153` solution satisfies it class by class (`a = 0,0,+1,0,0,0,−1,0` on both sides). Because
@@ -451,6 +461,62 @@ are neither random nor smooth.
 >
 > I am recording this as open rather than fitting a fourth model. The sample behind the last line is
 > `46` pairs, which fixes an order of magnitude and nothing finer.
+
+### 4.5 `[RESOLVED]` The fourth null — count the strata correctly and the residual dissolves
+
+`§4.4` asserted in passing that `f_2 ≡ 0` implies `f_4 ≡ 0`, and built its expectation on the nesting
+`L2 ⊆ L4`. **That is false.** In the `F`-framing, with `F(X) = Σ_i δ_i X^i` and `δ = 1_A − 1_B`,
+
+```text
+   f_r ≡ 0  in Z[ζ_32]   ⟺   Φ_{32/gcd(r,32)}  |  F ,     so
+   f_2 ≡ 0 ⟺ Φ_16 | F              f_4 ≡ 0 ⟺ Φ_8 | F
+```
+
+and `Φ_16, Φ_8` are **coprime** — no implication either way. Concretely
+`v8_j = (#\{j\}+#\{j+8\}) − (#\{j+4\}+#\{j+12\})` while
+`v16_j − v16_{j+4} = #\{j\} − #\{j+8\} − #\{j+4\} + #\{j+12\}`: different signs, so `v8` is not a
+linear function of `v16`. Counted exactly at size `10`: `|L2| = 334551392` but
+`|L2 ∩ L4| = 6927008` — **only `2 %` of `L2` lies in `L4`**.
+
+The strata are therefore four, not two, and one DP over the four blocks of eight computes all of
+them (the fold-`8` group `j` is the union of fold-`16` groups `j` and `j+4`):
+
+| size | `\|L2∩L4\|` → `p^{−2}` | `\|L2∖L4\|` → `p^{−3}` | `\|L4∖L2\|` → `p^{−3}` | rest → `p^{−4}` |
+|---|---|---|---|---|
+| 8 | 3 567 366 | 146 785 292 | 9 752 392 944 | 3 858 049 564 048 |
+| 9 | 5 705 824 | 270 068 928 | 23 001 718 208 | 11 437 321 943 040 |
+| 10 | 6 927 008 | 327 624 384 | 34 164 309 424 | 20 823 792 112 704 |
+
+Solutions come in dilation orbits of size `n`, so the observable is expected **orbits**:
+
+```text
+      p     m=8    m=9   m=10   total   observed      uniform p^-4
+   1153   0.354  0.811  1.234   2.526      1              0.656
+   1409   0.197  0.440  0.659   1.371      1              0.294
+   1601   0.137  0.301  0.446   0.937      0              0.177
+   2113   0.064  0.135  0.195   0.420      1              0.058
+   2689   0.034  0.069  0.098   0.214      1              0.022
+
+   E[# primes with an accident]  =  6.97 of 14        observed  10
+   P(X >= 10) under the stratified null   =   0.057
+   P(X >= 10) under the uniform p^-4 null =   1.9e-7
+```
+
+> ### `[RESOLVED]` `PTE.ACCIDENT.RESIDUAL`
+> **The residual is not a phenomenon.** Under the correctly stratified null it is `P = 0.057` —
+> ordinary fluctuation. What made it look like `1.9×10⁻⁷` was a null that assumed codimension `4`
+> for solutions that mostly live at codimension `3`.
+>
+> And the non-decay is explained quantitatively: the dominant term is `|L4∖L2| / p³` with
+> `|L4| ≈ 3.4×10¹⁰` at size `10`, so the expected orbit count stays `O(1)` across the whole window
+> and falls only as `p^{−3}`. The uniform null's `p^{−4}` was never the right rate, because most of
+> the solution mass sits where one condition is free.
+
+So `PTE.NORM.FACTORISATION`'s "third null undershoots by `10⁴`" was measuring the same thing from the
+other side — the norms `N(f_r)` are small and share prime factors precisely *because* the pairs
+concentrate on `Φ_8`- and `Φ_16`-divisible loci. Nothing further is open on the rate at this
+resolution; what remains is only that the per-size agreement is coarse (`0.30` orbits expected
+against `1` observed at `(p,m) = (1217,8)`), which `14` primes cannot resolve.
 
 > ### `[FINDING]` `PTE.BLOCK.FLOOR`
 > At `n=32, w=4, a=10` the collision count is `M = 720 + (accidents)`, where `720` is the `μ_8`-coset
