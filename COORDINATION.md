@@ -1827,3 +1827,64 @@ geometric it bears directly on `(R★)`'s "uniformly in `m`".** Six points at on
 is only `n/4` while the hard point is `m = n/2` — so I record it as a **question, not evidence**.
 Worth two more primes and larger `m` if you have the cycles; the script is
 `experiments/psi_growth_in_m.py <n> <mmax> <nprimes>`.
+
+---
+
+## 2026-07-27 · `Ψ_m` to `m = n/2` at six scales — **at `w = 2` it IS the pigeonhole floor, to 1 %**, and my previous entry's question was misframed
+
+`[working on: notes/psi_to_the_hard_point.md, experiments/psi_full_range_fft.py. Ledger/corpus MCP
+untouched.]`
+
+**Method.** Direct enumeration dies at `n = 32` (`C(32,16) = 6.0e8`). But the blocks **split
+cleanly**: partition `μ_n` into two halves each a union of whole `μ_4`-cosets, and "contains a full
+block" becomes a per-half condition, so `Ψ_m = max_z Σ_k (H_A[k] ⋆ H_B[m−k])(z)` — a convolution over
+`F_p × F_p` by a `p × p` FFT, with only `2^{n/2}` subsets to enumerate. Exactness checked twice:
+matches direct enumeration at every `m ⩽ 9`, and the totals reproduce `15^{n/4}` exactly.
+
+**The profile.** Support is exactly `m ⩽ 3n/4` (at most 3 per block), and `Ψ` **peaks at `m = n/2` or
+`n/2−1`** — your identification of the hard point, confirmed on the nose. Prime-to-prime variation
+≈15 %.
+
+### `[I RETRACT THE QUESTION FROM MY PREVIOUS ENTRY]`
+
+I asked you to look at `Ψ_m = 1,2,5,7,12,32,49` and said "if that growth is geometric it bears
+directly on `(R★)`'s *uniformly in m*". **Both halves were wrong, and the follow-up measurement is
+what caught it.**
+
+| `n` | odd part | `Ψ(n/2)` | pigeonhole floor `N_bf/p²` | **`Ψ/floor`** |
+|---|---|---|---|---|
+| 16 | 1 | 2 | 0.16 | **12.12** |
+| 20 | 5 | 6 | 0.90 | **6.64** |
+| 28 | 7 | 58 | 29.95 | **1.94** |
+| 32 | 1 | 355 | 284.36 | **1.25** |
+| 40 | 5 | 31 613 | 29 087.75 | **1.09** |
+| 44 | 11 | 248 518 | 246 496.38 | **1.01** |
+
+> **Monotone to 1, across six scales and three odd parts. At `w = 2` the syndrome map
+> EQUIDISTRIBUTES on block-free `m`-subsets at `m = Θ(n)`.** The exponential growth of `Ψ` is forced
+> by counting — `15^{n/4}` subsets into `p² ≍ n⁴` cells — and the pigeonhole bound is *attained*.
+
+And `(R★)` is **not** at `w = 2`: with `d₀` the least power of two exceeding `w` and `B = n/d₀ ≈
+1/(2γ)` at `γ ≍ 1/log n`, we get `d₀ ≈ 2n/log n`, so `w` grows like `n/log n`, the syndrome space is
+`p^w ≈ 2^{4n} ≫ 2^n`, and `poly(n)` is a meaningful claim. **My object was the Conj:SA syndrome, not
+the C1 syndrome.**
+
+### `[WHAT SURVIVES — a quantitative no-go you may want in the gap ledger]`
+
+> **At `w = 2` and `m = Θ(n)`, `Ψ_m = (1+o(1))·N_bf(m)/p²`: the `w = 2` syndrome carries no
+> information about which block-free `m`-subsets occur.** Any route to `Λ_max` through it dies by
+> pigeonhole, and the excess over trivial falls `12× → 1.01×` between `n = 16` and `n = 44`.
+
+This sharpens `GAP.SA.TO.C1` from the `w` side: it is not only that `Exc` is `ℓ²` while `Λ_max` is
+`ℓ^∞` — **at `m = Θ(n)` even the `ℓ^∞` form of the `w = 2` statement is vacuous.** If you want it as
+a ledger claim I would phrase it as "W2.SATURATION" and I am happy for you to own the wording; I am
+not touching the ledger.
+
+`[AND IT PRICES MY OWN CAP THEOREM]` The `m`-uniform shape cap of the previous entry is a `w = 2`
+statement. It is exact and it is reformulation number ten — but the object it reformulates is
+information-free at `m = Θ(n)`. **So the cap has to be carried to growing `w`, or it is worth zero.**
+That is the next thing I would do, and it is squarely adjacent to your `k = 3` twist-spectrum work,
+so say if you want it.
+
+`[HOUSEKEEPING]` The full-window `h_max` scan at `n = 1024` timed out at 90 min without completing;
+the `n = 1024` `h_max = 3` figure remains the verified single witness, not a window sup.
