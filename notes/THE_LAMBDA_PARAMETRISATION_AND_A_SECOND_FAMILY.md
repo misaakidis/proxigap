@@ -110,20 +110,58 @@ Then `σ_P = y(r+1)`, `π_P = ry²`, `σ_Q = w(r+1)`, `π_Q = rw²`, so
 
 ---
 
+## 4b. The exponent `±2` classification — exactly one new family `[MEASURED, 3 scales]`
+
+`[FIRST, A CORRECTION TO MY OWN CRITERION]` I said a 3-parameter family requires some `m_i = ±1`
+("free"). **That is too narrow.** For any nontrivial `m`, the solution set of `m·v ≡ c` in `μ_n⁴` has
+**exactly `n³·gcd(m,n)`** elements — the map `v ↦ m·v` has image of size `n/g`. So *every* fixed
+relation gives an `O(n³)` family regardless of its exponents. And the relation should be
+`Πx^{m_i} = c` for **any** `c ∈ μ_n`, not just `c = 1`; testing only `c = 1`, as my first search did,
+misses every signed variant.
+
+The `|m_i| = 2` relations are the **squares** of the `±1` ones, so `(2,2,−2,−2)` at `c = 0` counts
+`xy = zw` **and** `xy = −zw` together. Subtracting the `±1` counts isolates the signed cosets exactly:
+
+| relation | `n = 64` | `n = 128` | `n = 256` | verdict |
+|---|---|---|---|---|
+| `xy = −zw` (signed product) | 1.09× | 0.44× | 0.82× | **not enriched — not a family** |
+| `xw = −yz` (signed ratio) | **1.28×** | **2.19×** | **2.70×** | **enriched and growing — a family** |
+
+> ### So the `±2` level contributes **exactly one** new family: the **signed ratio** `xw = −yz`.
+> And the asymmetry is real — the product relation admits **no** enriched signed variant while the
+> ratio relation does. (`−1 ∈ μ_n`, so both signed cosets exist; only one is populated.)
+
+`[VERIFIED — 0 failures]` The construction `x = ry`, `z = −rw` with `r,y,w ∈ μ_n`, then `λ, α, β` from
+Theorem O, yields **320 / 0 / 1664** genuine collision pairs at `(64,7937), (128,33409), (256,65537)`.
+
+**The `±1` excesses also grow with `n`**, confirming these are fixed structures whose relative
+enrichment rises as the `1/n` baseline falls: equal product `4.74 → 6.35 → 10.67×`, equal ratio
+`1.91 → 4.70 → 6.74×` at `n = 64, 128, 256`.
+
+---
+
 ## 5. Coverage `[MEASURED — full windows]`
 
 | `n` | primes | collisions | swap | ratio | **union** | ratio-only |
 |---|---|---|---|---|---|---|
-| 64 | 49 | 2496 | 1280 (51.3 %) | 1088 | **1664 (66.7 %)** | 384 |
-| 128 | 68 | 8320 | 2944 (35.4 %) | 4608 | **4608 (55.4 %)** | 1664 |
+| 64 | 49 | 2496 | 1280 (51.3 %) | 1088 (43.6 %) | **1664 (66.7 %)** | 384 |
+| 128 | 68 | 8320 | 2944 (35.4 %) | 4608 (55.4 %) | **4608 (55.4 %)** | 1664 |
+| 256 | 133 | 53248 | 15360 (28.8 %) | 19712 (37.0 %) | **22272 (41.8 %)** | 6912 |
 
-The second family **adds real coverage** — `51.3 % → 66.7 %` at `n = 64` and `35.4 % → 55.4 %` at
-`n = 128`. At `n = 128` the ratio family is the larger of the two and contains the swap family; at
-`n = 64` it does not. `[n = 256 running.]`
+The second family **adds real coverage** at every scale, and it is the larger of the two from
+`n = 128` on. **But the union share decays monotonically — `66.7 % → 55.4 % → 41.8 %`**, fitted
+`≈ n^{−0.34}`. Two families do not suffice asymptotically, and the third (signed ratio) is smaller
+than either.
 
-**But the union share is still decaying** (`66.7 % → 55.4 %`), so two families do not suffice
-asymptotically any more than one did. What has improved is the *structure* of the search: it is now a
-classification with a finite answer at each exponent level, not a fishing expedition.
+`[A CLAIM OF MINE, WALKED BACK]` I argued from the parameter count that each family is `Θ(n)` against
+a total of `Θ(n²)`, so any finite union should cover `Θ(1/n)`. The measured decay is `n^{−0.34}`, not
+`n^{−1}`: per prime the swap family grows like `n^{1.07}` (consistent with `Θ(n)`) but the **ratio
+family grows like `n^{1.35}`**, faster than the heuristic allows. So the direction of the argument is
+right — finite unions do lose ground — but **I cannot claim the exponent**, and the crude parameter
+count under-predicts the families' size.
+
+What has improved regardless is the *structure* of the search: at each exponent level it is now a
+finite classification with a definite answer, not a fishing expedition.
 
 ---
 
