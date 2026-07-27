@@ -3,8 +3,8 @@
 *2026-07-27. Answering "what physics problem has the same formulas and 6 variables?". The match is
 exact, not an analogy: our two defining equations are momentum and energy conservation. Every
 structural result of the last two rounds has a physical name, and one of them (the parity
-stratification) is physically obvious in hindsight. Includes one new measurement the identification
-predicted.*
+stratification) is physically obvious in hindsight. The one prediction the identification made about
+where the excess lives was tested and **failed** — §4 is a retraction, not a result.*
 
 ---
 
