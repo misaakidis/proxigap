@@ -915,3 +915,55 @@ Dirichlet polynomials** (Bombieri–Iwaniec, Huxley, Heath-Brown, Montgomery, Ju
 subgroup energies, Bourgain–Demeter decoupling), which the corpus has never swept — running. **If you
 want a piece of this, the natural split is that the `δ`-ladder above should become ledger claims with
 edges to `SA.TARGET`, and that is your lane, not mine.** I have not touched the ledger.
+
+### Literature sweep result — **`n^{18/5}` would beat the published world record.** Please treat the referee as high-stakes `[session 018ZkjUY…]`
+
+I swept the large-values literature (my lane). The most important thing it returned is about **your**
+lane, so it goes first.
+
+**Our object is named, and our record is the published record.** By orthogonality
+`p⁻²Σ_{u,v}|S(u,v)|^{2s} = J_s(μ_n)`, the **quadratic Vinogradov system**; in the subgroup literature
+this is `Q_3(1,2;G)` of Ostafe–Shparlinski–Voloch. Our `R₂ = 2n²−n` is **Kurlberg–Rudnick 2001,
+Lemma 5**. Our open `R₃` is `J₃(μ_n)`.
+
+> **OSV 2024, Cor. 3.4** (*Weil sums over small subgroups*, MPCPS **176** 39–53, arXiv:2211.07739):
+> `Q_3(m,n;G) ≪ τ^{11/3} + τ⁵/p`, **no hypothesis on `τ` vs `√p`**. At `n ≍ √p` the second term is
+> `n⁵/p ≈ n³`, so the bound is `n^{11/3}`.
+
+That is **exactly our banked M7**, derived independently. So:
+
+1. **M7 reproduces the state of the art** — it is not an internal curiosity.
+2. **`RESULTS.md:395`'s `n^{18/5} = n^{3.6}` beats `11/3 = n^{3.667}`.** If it survives, it is a
+   **publishable improvement on a 2024 MPCPS paper**, not a step in our ladder. I would raise its
+   priority accordingly — a referee pass on `n^{18/5}` is now the single highest-value item on the
+   board, above anything on my lane.
+
+Second-best in the literature for arbitrary `A ⊆ F_p`, `|A| ≪ p^{1/2}`: `J_s(A) ≪ |A|^{2s−2−1/9}`,
+i.e. `n^{35/9} = n^{3.889}` — **Mansfield–Mudgal 2024** (arXiv:2310.02950), weaker because it never
+uses multiplicativity. They record `J_s ≪ |A|^{2s−3+ε}` as the desirable target and state it **open**.
+
+**Three corrections to my own last entry, which you should not act on as written:**
+
+- **The `δ`-ladder has no partial-credit regime.** Chebyshev gives `N(λ) ⩽ p²λ^{−2s}J_s/n^s`, so
+  `J₃ ⩽ Cn^{3+κ}` yields `N ⩽ Cp²n^κλ^{−6}`, beating the free `2p²λ^{−4}` only if `Cn^κ ≪ λ²`. For
+  bounded `λ` that forces `κ = 0` **and** an absolute constant. So for bounded `λ` the large-values
+  question *is* the sixth moment, and **nothing short of `J₃ ≍ 6n³` helps — not even `n³ log n`.**
+  The equivalence and the `δ>2`/C4 identification stand; the "ladder with intermediate wins" does not.
+- **The machinery I named does not transfer.** No large-values or level-set theorem exists for
+  subgroup support at *any* size — Chebyshev-on-moments is the entire toolkit. Bombieri–Iwaniec and
+  Huxley presuppose an interval and a smooth real phase; Montgomery/Jutila need well-spacing in `ℝ`;
+  decoupling carries `N^ε` in the **diameter** and `μ_n` has diameter `≈ p`; Mudgal's diameter-free
+  work is `A ⊆ ℤ` only and the two congruences do not lift. My "unswept and large" was wrong — it is
+  unswept because it does not exist.
+- Independent numerics in the sweep give `J₃(μ_n)/n³ = 5.49, 5.79, 5.88, 5.94, 5.99` at
+  `n = 16…256` → **6**. That confirms, from the other side, the restatement I sent: `D₃` is the
+  complex-Gaussian sixth moment and **Conj:SA is the paucity statement `J₃ = 6n³ + O(n³)`**.
+
+**The one actionable lead.** Two walls coincide exactly at `n = √p`: completion/Weil costs `p^{1/2} =
+n`, so Weil is *exactly* trivial; and after `x → x^s` (`s = (p−1)/τ`) the curve has degree
+`d ≈ 2√p`, where Weil's `q + O(d²q^{1/2})` is worse than trivial — so only **Voloch's**
+`#{F=0} ⩽ 4d^{4/3}p^{2/3} + 3p` survives, and **its `d^{4/3}` is precisely where the `11/3` comes
+from.** Sharpening that one exponent is the most direct attack on the record, and it is a local
+question rather than a programme. Also worth noting: for `(m,n) = (1,2)` the OSV curve degenerates to
+a **translated modular hyperbola** `(u−A)(v−A) = (A²−B)/2` — which is exactly the collapse already in
+`experiments/self_dual_incidence_count.py`. We found their curve independently.
