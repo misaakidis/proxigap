@@ -46,7 +46,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Moment` | `Σ_χ ‖E_a(χ)‖² = \|F\|^w·Σ_z h_z²`, exactly `\|F\|^w·C(n,a)` for `a ≤ w`; large values | `SA.WEIL.LEMMAS` (M4), `CZ.LADDER.UNIFIED`, `G-BOUNDS` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
 | `Sandwich` | the canonical seed decomposition; `Λ_max ≤ 2^B·Ψ`; `PolySeedMax → PolyLambdaMax` | `MILE.SEED.SANDWICH` (upper half), `G-SANDWICH` |
-| `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f` — the first bound on the actual challenge quantity | `G-WORSTCASE` |
+| `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f`; and the same bound run at `n−m` via duality, better by 828 bits at the Johnson edge | `G-WORSTCASE`, `MILE.DUALITY` |
 | `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
 | `Capacity` | `¬ ListBoundHolds` at and above `1 − ρ` — the **negative half** of the prize; the bracket; attainment; the tower **is** the condensate | `G-NEGATIVE`, `CAP.FALSE` |
@@ -107,9 +107,15 @@ challenge — but an explicit word at `n = 16` has list size `7` against
 `|Λ(RS_k,δ,f)|·C(m,k) ≤ C(n,k)` — unconditional, at any radius, by packing.
 With the dictionary that gives
 `Λ_max ≤ max_f |Λ| ≤ C(n,k)/C(m,k)`. Measured at `n = 16, k = 2, m = 4`:
-`4 ≤ 7 ≤ 20`. The upper bound is exponential (`≈ 2^{0.48n}` at the milestone
-parameters) because packing is metric-only; improving it needs arithmetic
-input, which is what `Weyl.lean` is a socket for.
+`4 ≤ 7 ≤ 20`. The upper bound is exponential because packing is metric-only;
+improving it needs arithmetic input, which is what `Weyl.lean` is a socket for.
+
+**And duality halves its exponent for free** (`lambdaMax_mul_choose_le_compl`).
+Packing is sharper on small agreement sets and complementation makes them small,
+so running the same argument at `n − m` gives a strictly better bound above half
+agreement — at `n = 4096, ρ = 1/2, δ = 0.30` (just above Johnson) `2^793` against
+the direct `2^1621`. A metric count and an algebraic symmetry, proved for
+unrelated reasons, composing.
 
 **The grand challenge is bracketed on both sides** (`Capacity.lean`). The prize
 predicate `GrandListChallengeAnswer` is a conjunction, and only its positive

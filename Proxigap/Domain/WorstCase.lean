@@ -48,6 +48,7 @@ worst case is `7`, and `Λ_max` is `4`.
 Standard axioms; zero `sorry`.
 -/
 import Proxigap.Domain.Dictionary
+import Proxigap.Domain.Duality
 
 namespace Proxigap.Domain
 
@@ -199,6 +200,70 @@ theorem lambdaMax_mul_choose_le {k w : ℕ} {M₀ : Finset F}
       ≤ D.n.choose k :=
   le_trans (Nat.mul_le_mul_right _ (D.card_fibre_le_listSize hchar hM₀ hkw))
     (D.listSize_mul_choose_le hkw _)
+
+/-! ## The packing bound on `Λ_max` itself, and what duality does to it -/
+
+/-- **From one fibre to `Λ_max`.**  `lambdaMax_mul_choose_le` bounds the fibre
+over a syndrome that is *realised* by some `M₀`.  The worst fibre is either
+empty (so `Λ_max = 0`) or realised, so the same bound holds for `Λ_max`. -/
+theorem lambdaMax_mul_choose_le' {k w : ℕ}
+    (hchar : ∀ j : ℕ, 1 ≤ j → j ≤ w → (j : F) ≠ 0) (hkw : k + w ≤ D.n) :
+    D.lambdaMax (k + w) w * (k + w).choose k ≤ D.n.choose k := by
+  classical
+  have hne : (univ : Finset (Fin w → F)).Nonempty := Finset.univ_nonempty
+  obtain ⟨z₀, -, hmax⟩ := Finset.exists_mem_eq_sup' hne
+    (fun z : Fin w → F => (D.fibre (k + w) w z).card)
+  have hlam : D.lambdaMax (k + w) w = (D.fibre (k + w) w z₀).card := by
+    rw [lambdaMax, ← Finset.sup'_eq_sup hne]
+    exact hmax
+  rcases Finset.eq_empty_or_nonempty (D.fibre (k + w) w z₀) with hemp | ⟨M₀, hM₀⟩
+  · rw [hlam, hemp]; simp
+  · rw [mem_fibre] at hM₀
+    obtain ⟨⟨-, hM₀card⟩, hM₀z⟩ := hM₀
+    rw [hlam, ← hM₀z]
+    exact D.lambdaMax_mul_choose_le hchar hM₀card hkw
+
+/-- **Duality improves the packing bound.**
+
+`WorstCase` packs `k`-subsets inside agreement sets of size `m`, giving
+`Λ_max(m,w)·C(m,k) ≤ C(n,k)` with `k = m − w`.  But `Λ_max(m,w) =
+Λ_max(n−m,w)` (`Duality.lambdaMax_compl`), so the *same* packing argument may be
+run at the complementary size, with `k' = n − m − w`:
+
+```text
+        Λ_max(m, w) · C(n−m, k')  ≤  C(n, k') ,        k' = n − m − w .
+```
+
+The two bounds are genuinely different, and above half agreement the
+complementary one is far stronger — packing is sharper when the agreement set
+is small, and complementation makes it small.  Measured
+(`experiments/dual_packing_gain.py`) at `n = 4096, ρ = 1/2`:
+
+```text
+    δ      direct     complementary     gain
+   0.30    2^1621        2^793         828 bits
+   0.34    2^1936       2^1397         539
+   0.40    2^2499       2^2282         217
+   0.48    2^3598       2^3589           9
+   0.50    (equal — the self-dual point)
+```
+
+**The gain is largest exactly at the Johnson edge**, i.e. at the bottom of the
+open window where the bound matters most: there the exponent is more than
+halved.
+
+This is the composition the directory was built for: two theorems proved for
+unrelated reasons — a metric packing count and an algebraic syndrome symmetry —
+compose into a strictly better bound than either. -/
+theorem lambdaMax_mul_choose_le_compl {m w : ℕ}
+    (hchar : ∀ j : ℕ, 1 ≤ j → j ≤ w → (j : F) ≠ 0)
+    (hw : w < D.n) (hm : m ≤ D.n) (hwm : w ≤ D.n - m) :
+    D.lambdaMax m w * (D.n - m).choose (D.n - m - w) ≤ D.n.choose (D.n - m - w) := by
+  have hsplit : D.n - m - w + w = D.n - m := by omega
+  have hle : D.n - m - w + w ≤ D.n := by omega
+  have h := D.lambdaMax_mul_choose_le' (k := D.n - m - w) (w := w) hchar hle
+  rw [hsplit] at h
+  rwa [D.lambdaMax_compl hw hm] at h
 
 end Smooth
 

@@ -874,3 +874,62 @@ certainty is `G-DICT`: every measurement supporting "blocks are the only
 mechanism" is about `Λ_max`, which is a **strict** lower bound on `max_f |Λ|`
 (7 vs 4 at `n = 16`). The general-`f` family has never been swept, and it is the
 only place a different mechanism can hide.
+
+---
+
+## 21. Two theorems proved for unrelated reasons halve an exponent
+
+The directory was built to compose. This is the clearest instance so far, and it
+improves the standing best bound on the challenge quantity by more than a factor
+two in the exponent — with no new mathematics at all.
+
+`WorstCase.listSize_mul_choose_le` is **metric**: two distinct degree-`<k`
+polynomials agree on `< k` points, so the `k`-subsets inside distinct agreement
+sets are disjoint families, giving `|Λ|·C(m,k) ≤ C(n,k)`.
+`Duality.lambdaMax_compl` is **algebraic**: `p_r(μ_n) = 0` for `1 ≤ r < n`, so
+complementation negates syndromes and `Λ_max(m,w) = Λ_max(n−m,w)`. Nothing in
+either proof mentions the other.
+
+Packing is sharper when the agreement set is small. Complementation makes it
+small. So run the packing argument at `n − m` instead of `m`:
+
+```text
+    direct         Λ_max(m,w) · C(m, k)   ≤ C(n, k)      k  = m − w
+    complementary  Λ_max(m,w) · C(n−m, k') ≤ C(n, k')    k' = n − m − w
+```
+
+Both are now theorems (`lambdaMax_mul_choose_le'`,
+`lambdaMax_mul_choose_le_compl`). Measured at `n = 4096, ρ = 1/2`
+(`experiments/dual_packing_gain.py`):
+
+```text
+    δ = 0.30   direct 2^1621   complementary 2^793    gain 828 bits
+    δ = 0.34          2^1936                 2^1397        539
+    δ = 0.40          2^2499                 2^2282        217
+    δ = 0.48          2^3598                 2^3589          9
+    δ = 0.50   equal — the self-dual point
+```
+
+**The gain is largest exactly at the Johnson edge** — the bottom of the open
+window, where the bound matters most — and vanishes at capacity, where `m` is
+already self-dual. The earlier session scoreboard quoted `2^506` as the best
+proved bound at `n = 1024, δ = 0.35`; the correct figure is now about `2^390`.
+
+### One lemma the composition needed
+
+`WorstCase.lambdaMax_mul_choose_le` bounded the fibre over a syndrome *realised*
+by some `M₀`, not `Λ_max`. `lambdaMax_mul_choose_le'` closes that: the worst
+fibre is either empty (so `Λ_max = 0`, done) or realised by any of its members.
+Three lines, and it is what let the bound be composed with anything at all —
+a statement about "the fibre over `E_w(M₀)`" does not chain, a statement about
+`Λ_max` does.
+
+### The general shape
+
+Every upper bound in this directory is proved *at* a parameter point. Duality is
+a free symmetry of that parameter space. So **every** upper bound here has a
+complementary form, and one should always be evaluated at `min(m, n−m)`. This
+was already done for `t`-block elimination (`lambdaMax_le_tblock_compl`) and is
+now done for packing; `IT.INJECTIVITY` and the seed sandwich are the remaining
+candidates. That is a cheap, mechanical sweep over the whole directory, and it
+costs nothing but the composition.

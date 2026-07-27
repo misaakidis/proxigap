@@ -3146,6 +3146,32 @@
         "Proxigap/Domain/Capacity.lean: cartography_tower_is_condensate (C(2a,a) <= Lambda_max(4a,2) on any domain with n = 8a, i.e. Condensate.choose_le_lambdaMax at d = 4, w = 2, t = a), plus the numeric check of the four rows."
       ],
       "edges": []
+    },
+    "PACKING.DUAL": {
+      "id": "PACKING.DUAL",
+      "statement": "The packing bound and complement duality compose into a strictly better bound, with no new mathematics. WorstCase's packing count is METRIC (two distinct degree-<k polynomials agree on < k points, so the k-subsets inside distinct agreement sets are disjoint families, giving |Lambda| C(m,k) <= C(n,k)); MILE.DUALITY is ALGEBRAIC (p_r(mu_n) = 0 for 1 <= r < n, so complementation negates syndromes and Lambda_max(m,w) = Lambda_max(n-m,w)). Nothing in either proof mentions the other. Packing is sharper when the agreement set is small and complementation makes it small, so the same argument run at n-m gives Lambda_max(m,w) C(n-m,k') <= C(n,k') with k' = n-m-w, strictly better than the direct form above half agreement. Measured at n=4096, rho=1/2: delta=0.30 gives 2^793 against the direct 2^1621 (828 bits), delta=0.34 gives 2^1397 against 2^1936, delta=0.48 gives 2^3589 against 2^3598, and the two coincide at delta=0.50 where m is self-dual. THE GAIN IS LARGEST EXACTLY AT THE JOHNSON EDGE - the bottom of the open window, where the bound matters most - and there the exponent is more than halved",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "duality-composed packing bound",
+      "form_kind": "COMPONENT",
+      "home": "Proxigap/Domain/WorstCase.lean",
+      "track": "foundation",
+      "cluster": "the fence",
+      "scale": "Measured at n = 256, 1024, 4096 and rho = 1/2, 1/4 across delta from the Johnson edge to capacity",
+      "code": [
+        "experiments/dual_packing_gain.py"
+      ],
+      "payoff": "Improves the standing best proved upper bound on the actual challenge quantity by more than a factor two in the exponent at the Johnson edge, purely by composition. GENERAL SHAPE: every upper bound in Proxigap/Domain is proved AT a parameter point and duality is a free symmetry of that parameter space, so every one of them has a complementary form and should be evaluated at min(m, n-m). Already done for t-block elimination (lambdaMax_le_tblock_compl) and now for packing; IT.INJECTIVITY and the seed sandwich are the remaining candidates",
+      "note": "The composition needed one small lemma: WorstCase.lambdaMax_mul_choose_le bounded the fibre over a syndrome REALISED by some M_0, not Lambda_max. lambdaMax_mul_choose_le' closes that (the worst fibre is either empty, so Lambda_max = 0, or realised by any of its members) and is what lets the bound chain at all - a statement about 'the fibre over E_w(M_0)' does not compose, a statement about Lambda_max does",
+      "lean": [
+        "Proxigap/Domain/WorstCase.lean: Smooth.lambdaMax_mul_choose_le' (fibre -> Lambda_max), Smooth.lambdaMax_mul_choose_le_compl (the duality-composed form). Standard axioms; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "MILE.DUALITY",
+          "kind": "uses"
+        }
+      ]
     }
   }
 }
