@@ -204,7 +204,102 @@ by §3 is a statement about the large-values profile and nothing else.
 
 ---
 
-## 4. Why this is worth pursuing `[ASSESSMENT]`
+## 4. Literature verdict — I was wrong about the route, right about the object `[SWEPT]`
+
+A full sweep of the large-values literature came back. **Three of the four reasons I gave below for
+pursuing this are refuted.** Recording that before anything else.
+
+### 4.0 The object is named, and our record IS the published record
+
+By orthogonality, `p⁻²Σ_{u,v}|S(u,v)|^{2s} = J_s(μ_n)`, the **quadratic Vinogradov system** —
+in the subgroup literature, `Q_3(1,2;G)` of Ostafe–Shparlinski–Voloch. So:
+
+| | |
+|---|---|
+| our 2nd moment `= n` | `J_1` |
+| our 4th moment `= 2n²−n` | `J_2` — the literature source is **Kurlberg–Rudnick 2001, Lemma 5** |
+| **our open 6th moment** | **`J_3(μ_n)` = `Q_3(1,2;G)`** |
+
+> **`[OSV 2024, Cor. 3.4]`** `Q_3(m,n;G) ≪ τ^{11/3} + τ⁵/p` for `G ⩽ F_p^*`, `τ = |G|`, with no
+> hypothesis on `τ` vs `√p`.
+> *Ostafe–Shparlinski–Voloch, "Weil sums over small subgroups", Math. Proc. Camb. Phil. Soc. 176
+> (2024) 39–53, arXiv:2211.07739.*
+
+At `n ≍ √p` the second term is `n⁵/p ≈ n³` — already harmless — so the bound is `n^{11/3}`.
+**That is exactly our banked M7**, arrived at independently. Two consequences worth flagging loudly:
+
+1. **`n^{11/3}` is the published world record for our exact quantity.** M7 is not a curiosity; it
+   reproduces the state of the art.
+2. **`RESULTS.md:395`'s `n^{18/5} = n^{3.6}` would *beat* it** (`11/3 = 3.667`). If that claim
+   survives, it is a publishable improvement on OSV 2024, not merely an internal step. `[FOR THE
+   CORPUS LANE — this raises the stakes on refereeing `n^{18/5}` considerably.]`
+
+Second-best for arbitrary `A ⊆ F_p` with `|A| ≪ p^{1/2}`: `J_s(A) ≪ |A|^{2s−2−1/9}`, i.e. `n^{35/9} =
+n^{3.889}` at `s=3` — **Mansfield–Mudgal 2024, Thm 1.3** (arXiv:2310.02950), weaker because it never
+uses multiplicativity. They state `J_s ≪ |A|^{2s−3+ε}` as the desirable target and record it **open**.
+
+### 4.1 `[CORRECTION]` The `δ`-ladder has no partial-credit regime
+
+My §3 table presented `δ` as a dial with intermediate progress meaningful. **For bounded `λ` that is
+false.** Chebyshev on the `2s`-th moment gives `N(λ) ⩽ p²λ^{−2s}J_s/n^s`, so any `J₃ ⩽ Cn^{3+κ}`
+yields `N(λ) ⩽ Cp²n^{κ}λ^{−6}` — which beats the free `2p²λ^{−4}` **only if `Cn^κ ≪ λ²`**. For `λ` in
+a bounded range that forces `κ = 0` *and* an absolute constant.
+
+> **So for bounded `λ`, the large-values question and the sixth moment are literally the same problem,
+> and nothing short of `J₃ ≍ 6n³` with an absolute constant helps at all — not even `n³ log n`.**
+> The ladder in §3 is a correct *equivalence*, and it correctly identifies `δ > 2` as the target and
+> `μ_n`-beats-interval as the content. It is **not** a route with intermediate wins. I oversold it.
+
+This also **confirms** the paucity reading: an independent computation of `J₃(μ_n)/n³` gives
+`5.49, 5.79, 5.88, 5.94, 5.99` at `n = 16, 32, 64, 128, 256` → `6`. That is exactly §2's "`S` is
+Gaussian at the sixth moment", verified from the other side, and it says Conj:SA is a **paucity**
+statement — only the permutation solutions survive — which is strictly stronger than the
+Vinogradov-type exponent conjecture.
+
+### 4.2 `[CORRECTION]` The machinery I pointed at does not transfer
+
+- **No large-values / level-set theorem exists for subgroup support, at any size of `μ_n`.** The
+  literature is uniformly pointwise maxima or full moments; **Chebyshev-on-moments is the entire
+  toolkit**. There is no intermediate "how many frequencies are large" theorem to borrow.
+- **Bombieri–Iwaniec / Huxley**: presuppose an interval and a smooth real phase (Poisson, Farey
+  dissection, double large sieve). No finite-field or subgroup analogue exists.
+- **Montgomery / Jutila large values for Dirichlet polynomials**: input is well-spacing of points in
+  `ℝ` plus the Dirichlet mean value theorem. Nothing to transfer.
+- **Decoupling / efficient congruencing**: Bourgain–Demeter–Guth and Wooley carry an `N^ε` in the
+  **diameter**; `μ_n` has diameter `≈ p` with `|μ_n| ≈ p^{1/2}`, so `p^ε` swamps everything. Mudgal's
+  diameter-free programme exists **only for `A ⊆ ℤ`** and cannot transfer, since the two congruences
+  do not lift to equations over `ℤ`. This is why Mansfield–Mudgal wrote a separate finite-field paper.
+- **Chen–Shparlinski "On large values of Weyl sums"**: despite the title, Hausdorff-dimension metric
+  theory for real coefficients over `[1,N]`. Not applicable.
+
+So my "unswept and large literature" claim was wrong: it is unswept because **it does not exist**.
+
+### 4.3 `[NEW LEAD]` The `√p` barrier has a specific pressure point
+
+Two walls coincide exactly at `n = √p`:
+- **completion/Weil**: completing `S(G;f)` to a full sum costs `p^{1/2}`, which *equals* `n` — so
+  Weil is exactly trivial here. (This is §3b's observation, confirmed: OSV eq. (1.3) says nontrivial
+  only for `τ ⩾ p^{1/2+ε}`.)
+- **Stepanov/point-count**: after `x → x^s` with `s = (p−1)/τ`, the curve has degree `d ≈ 2s ≈ 2√p`,
+  and Weil's `q + O(d²q^{1/2})` is worse than trivial once `d ⩾ q^{1/2}` — OSV say "which is exactly
+  the range of our interest". Only **Voloch's** `#{F=0} ⩽ 4d^{4/3}p^{2/3} + 3p` survives.
+
+> **The `d^{4/3}` in Voloch's bound is where the `11/3` comes from.** Sharpening that single exponent
+> is the most direct attack on `n^{11/3}`, and it is a concrete, local question rather than a
+> programme.
+
+And for `(m,n) = (1,2)` the OSV curve degenerates to a **translated modular hyperbola**
+`(u−A)(v−A) = (A²−B)/2`. **That is exactly the hyperbola collapse already in
+`experiments/self_dual_incidence_count.py`** (`(u₂−c)(u₃−c) = D`, `c = v₁+v₂−1`,
+`D = (v₁−1)(v₂−1)`) — arrived at independently, and it is the real content of the problem.
+
+**Read in full:** OSV arXiv:2211.07739 §1.2, §2.2 (Lemma 2.2), §3.1–3.2 (Lemma 3.3, Cor. 3.4) — 8
+pages. Then Mansfield–Mudgal §1 and Lemma 3.1 for the independent hyperbola-incidence technique,
+which does *not* use multiplicativity and could plausibly be combined with subgroup structure.
+
+---
+
+## 4x. Why I thought this was worth pursuing `[SUPERSEDED by §4 — kept for the record]`
 
 1. **It satisfies all four constraints.** (C1) a large-values estimate produces an explicit constant;
    (C2) it is not a classification; (C3)/(C4) `μ_n` enters as the support of the sum, so the
@@ -258,4 +353,13 @@ argument uses; the numerical profile is not claimed to be stable across `n`.
 | pointwise ceiling: `max_{≠0}|S| ≪ √(n log p)` + exact 4th moment ⟹ `Exc ≪ n³ log n` only | **[DERIV]** |
 | ⟹ **Conj:SA is strictly beyond every pointwise bound**; the missing log is distributional | **[DERIV]** |
 | and the pointwise input is itself open — Weil is trivial at `|G| ≍ √p`, the classical barrier | **[DERIV]** |
-| **unswept literature: large values of exponential sums / Dirichlet polynomials** | **[NEXT]** |
+| the object is `J₃(μ_n) = Q_3(1,2;G)`, the **quadratic Vinogradov system** | **[LIT]** |
+| **`n^{11/3}` = OSV 2024 Cor. 3.4 is the published record — our M7 reproduces it independently** | **[LIT]** |
+| **⟹ `RESULTS.md:395`'s `n^{18/5}` would *beat* the published record** | **[FOR THE CORPUS LANE]** |
+| our 4th moment `2n²−n` is Kurlberg–Rudnick 2001 Lemma 5 | **[LIT]** |
+| independent numerics `J₃/n³ = 5.49, 5.79, 5.88, 5.94, 5.99 → 6` confirm the Gaussian/paucity reading | **[LIT — confirms §2]** |
+| `[CORRECTION]` for bounded `λ` the `δ`-ladder has **no partial credit**: `Cn^κ ≪ λ²` forces `κ=0` | **[LIT — I oversold §3]** |
+| `[CORRECTION]` Bombieri–Iwaniec, Huxley, Montgomery, Jutila, decoupling **do not transfer** | **[LIT]** |
+| **no large-values theorem exists for subgroup support at any size** — Chebyshev is the whole toolkit | **[LIT]** |
+| `[LEAD]` Voloch's `d^{4/3}` is where `11/3` comes from — sharpening it is the direct attack | **[LIT — actionable]** |
+| the OSV curve at `(m,n)=(1,2)` **is** our translated modular hyperbola | **[LIT — independent confirmation]** |
