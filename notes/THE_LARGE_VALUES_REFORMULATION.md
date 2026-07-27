@@ -293,6 +293,35 @@ And for `(m,n) = (1,2)` the OSV curve degenerates to a **translated modular hype
 `experiments/self_dual_incidence_count.py`** (`(u₂−c)(u₃−c) = D`, `c = v₁+v₂−1`,
 `D = (v₁−1)(v₂−1)`) — arrived at independently, and it is the real content of the problem.
 
+### 4.4 `[LOOP CLOSED]` Voloch's `d^{4/3}` **is** Corvaja–Zannier's `n^{2/3}`, and we have measured its lossiness
+
+OSV substitute `x → x^s` (`s = (p−1)/τ ≈ n`) to convert "`x ∈ μ_n`" into "`x` is an `s`-th power",
+raising the curve degree to `d ≈ 2s ≈ 2√p`. Voloch then gives `4d^{4/3}p^{2/3} + 3p`. In the original
+variables that same curve is the conic `Σx_i = A, Σx_i² = B` intersected with `μ_n` — **which is
+`R(z)`**, and the bound it yields pointwise is exactly Corvaja–Zannier's `R(z) ≪ n^{2/3}`.
+
+So the three routes we have been treating as distinct — OSV's `n^{11/3}`, CZ/M7's `n^{11/3}`, and the
+`3h ⩽ R` route — all lose **the same `n^{2/3}`**, and it is the same `n^{2/3}` as `11/3 − 3`.
+
+**And we have measured how lossy that pointwise input is.** From the rotation-normalised scans,
+`max_z R(z)` over the whole window:
+
+| `n` | measured `max_z R` | CZ/Voloch allows `n^{2/3}` | Poisson prediction `≈ ln(p²)/ln ln(p²)` | lossiness |
+|---|---|---|---|---|
+| 64 | 10 | 16 | 8.5 | 1.6× |
+| 128 | 12 | 25 | 9.3 | 2.1× |
+| 256 | 18 | 40 | 10.1 | 2.2× |
+| 512 | 15 | 64 | 10.8 | 4.3× |
+| 1024 | 14 | 102 | 11.5 | 7.3× |
+
+> **The truth is `max_z R ≍ log p / log log p`, not `n^{2/3}`** — it is a Poisson maximum, matching the
+> exact first-and-second-moment computation of §2 of the companion note. The pointwise input every
+> known route uses is lossy by `n^{2/3}/log n`, and **that is the entire exponent gap.**
+
+This is a *coherent* picture rather than a new route: it says improving Voloch's `d^{4/3}` for our
+specific curve is not a side quest — it is the same target as everything else on the board. It also
+says why it is hard: the truth is logarithmic and the tool is polynomial.
+
 **Read in full:** OSV arXiv:2211.07739 §1.2, §2.2 (Lemma 2.2), §3.1–3.2 (Lemma 3.3, Cor. 3.4) — 8
 pages. Then Mansfield–Mudgal §1 and Lemma 3.1 for the independent hyperbola-incidence technique,
 which does *not* use multiplicativity and could plausibly be combined with subgroup structure.
