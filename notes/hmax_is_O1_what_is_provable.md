@@ -134,10 +134,11 @@ Measured `h_max`, exact, **full windows** (`experiments/hmax_ladder_and_the_cube
 | 64 | 49 | **2** | 1 143 (vacuous) |
 | 128 | 68 | **2** | 1 814 (vacuous) |
 | 256 | 133 | **2** | 2 880 (vacuous) |
+| 512 | 221 | **2** | 4 572 (vacuous) |
 | 1024 | — | **3**, verified witness at `p = 1492993` | 7 258 (vacuous) |
 
-`[n = 512 and the full-window n = 1024 scan are still running at time of writing; the n = 1024 entry
-is the verified single witness of `HMAX_3_AT_N_1024_REFUTED.md`, not a full-window sup.]`
+`[The full-window n = 1024 scan is still running at time of writing; the n = 1024 entry is the
+verified single witness of `HMAX_3_AT_N_1024_REFUTED.md`, not a full-window sup.]`
 
 **The measured value is `2`–`3`; the proved value is `n`.** That is the entire gap, and no published
 result narrows it at any `n` anyone has computed.
@@ -161,14 +162,54 @@ Summed over the window (`≈ 1/(n ln n)` density of primes `≡ 1 mod n`):
 | 5 | `≍ 1.5×10^{−7}/ln n` | `Σ_v` diverges **logarithmically** — infinitely often, but needs `v ≈ e^{10^7}` |
 | 6 | `≍ n^{−1}/ln n` | `Σ_v` **converges** ⟹ finitely often |
 
-> ### Prediction. `h_max = 2` up to `n ≈ 2^8`, `3` from there to `n ≈ 2^{21}`, `4` from `n ≈ 2^{21}`,
-> and `h_max ⩾ 5` for no `n` anyone will ever compute. `sup_v h_max(2^v)` is **finite** — so
-> `h_max = O(1)` is **true, with absolute constant `5` or `6`.**
+### `[REFUTED — by my own full-window scan, and decisively]` the tail is **sub-Poisson**
 
-`[AND THIS IS WHY IT IS NOT PROVABLE BY COUNTING]` The statement is the **convergence of a series**
-(`k = 6` summable, `k = 5` not), i.e. Borel–Cantelli-shaped. It is not a structural fact about any
-single `n`, and there is no finite check that establishes it. The `k = 5` row is the exact reason the
-constant cannot be pinned: the heuristic says `h = 5` occurs infinitely often and never in reach.
+The `n = 512` full-window scan (**221 primes, exact**) returned `h_max = 2`: **zero** syndromes with
+`h ⩾ 3`, against a Poisson expectation of `10.8`.
+
+| `n` | primes | Poisson `E[#{h ⩾ 3}]` | **observed** | `P(0)` |
+|---|---|---|---|---|
+| 32 | 23 | 0.098 | 0 | 0.91 |
+| 64 | 49 | 0.286 | 0 | 0.75 |
+| 128 | 68 | 0.917 | 0 | 0.40 |
+| 256 | 133 | 3.099 | 0 | 0.045 |
+| **512** | **221** | **10.827** | **0** | **2.0 × 10⁻⁵** |
+| | | **cumulative 15.23** | **0** | **2.4 × 10⁻⁷** |
+
+> **The Poisson tail model is rejected at `k = 3`.** So the crossings above — in particular
+> "`h_max = 4` from `n ≈ 2^{21}`" — are **retracted as quantitative predictions.** They are upper
+> bounds on the true rate, nothing more.
+
+`[AND THE DIRECTION IS INFORMATIVE]` The `k = 2` column goes the *other* way — `Σ_z C(h,2)` is
+**above** Poisson at every scale:
+
+| `n` | 32 | 64 | 128 | 256 | 512 | 1024 |
+|---|---|---|---|---|---|---|
+| measured sup / Poisson | 4.50 | 19.12 | 5.34 | 8.44 | **1.48** | **1.69** |
+
+> ### Pairs are **inflated**; triples are **deflated**. That is the signature of collisions arriving
+> as **structured pairs.**
+
+The product / ratio / signed-ratio / negation / quadrature families cover `51–69 %` of collisions
+(`collision_residue_is_a_syndrome_condition.md`). A family relation pairs *two* multisets over a
+syndrome, so it inflates the `h = 2` atom and contributes **nothing** to `h ⩾ 3`. Under a
+Poisson-plus-pairs mixture, mass moved into the pair atom is mass removed from the Poisson part, and
+`E[C(h,3)]` falls faster than `E[C(h,2)]` rises. **So the same structure that pushes `Σ_z C(h,2)`
+above random pushes `h_max` below it.**
+
+> ### What survives, and it points the same way as before: the tail is **sub**-Poisson, so
+> `h_max = O(1)` is *more* likely true and with a *smaller* constant than the Poisson ladder
+> suggests — and the first `h = 4` lies well beyond `n = 2^{21}`.
+> What does **not** survive is any numerical crossing.
+
+`[AND THIS IS WHY IT IS STILL NOT PROVABLE BY COUNTING]` The qualitative shape — `Σ_z C(h,k)` decaying
+geometrically in `k`, with the `k = 6` window-sum **summable** over `v` and `k = 5` not — is
+unaffected by a constant-factor suppression. The statement remains the **convergence of a series**,
+Borel–Cantelli-shaped: not a structural fact about any single `n`, and no finite check establishes it.
+
+`[TESTABLE]` If the mechanism above is right, the `h = 3` syndromes that *do* occur should sit in the
+**residue**, not in the relation families. The `n = 1024` witness `(1, 170161)` is one data point;
+the full-window `n = 1024` scan will give more.
 
 ---
 
@@ -222,7 +263,12 @@ So the moment ladder is exact up to order 2 and stops one step before it could s
 | `h ≡ 1` on the excluded locus at every prime tested | **[MEASURED — unproved but unthreatening]** |
 | **`144n^{2/3} < n` only for `n ⩾ 2^{22}` — the record's pointwise input is vacuous below that** | **[DERIV — the sting]** |
 | measured `h_max = 2` (full windows, `n ⩽ 256`), `3` at `n = 1024` | **[MEASURED]** |
-| tail ladder `Σ_p Σ_z C(h,k) ≍ c_k n^{5−k}/ln n`; `k=4` crosses at `n ≈ 2^{21}`, `k=6` summable | **[DERIV]** |
-| ⟹ **`h_max = O(1)` is true with constant `5`–`6`, but Borel–Cantelli-shaped — no finite check** | **[DERIV — why it is not provable by counting]** |
+| tail ladder `Σ_p Σ_z C(h,k) ≍ c_k n^{5−k}/ln n`; `k=6` window-sum summable over `v`, `k=5` not | **[DERIV — shape only]** |
+| ~~`k=4` crosses at `n ≈ 2^{21}`; constant `5`–`6`~~ | **[RETRACTED — §5]** |
+| **Poisson tail REJECTED at `k=3`: expected `15.2` over `n=32…512`, observed `0`, `P = 2.4×10⁻⁷`** | **[MEASURED — full windows, 494 primes]** |
+| `Σ_z C(h,2)` is **above** Poisson (`1.48–19×`) while `h ⩾ 3` is far **below** — the structured-pairs signature | **[MEASURED]** |
+| ⟹ **the same families that inflate `Σ_z C(h,2)` deflate `h_max`** | **[DERIV — mechanism, testable]** |
+| ⟹ `h_max = O(1)` *more* likely true, smaller constant, first `h=4` well beyond `2^{21}`; **no crossing predictable** | **[DERIV]** |
+| still Borel–Cantelli-shaped — no finite check establishes it | **[DERIV]** |
 | moment route bottoms out at `Σ_z R³`, the hard object | **[NO-GO]** |
 | the statement is KSV Conjecture 1.3's harder cousin at exactly the `ε₀ = 1/2` boundary | **[LIT]** |
