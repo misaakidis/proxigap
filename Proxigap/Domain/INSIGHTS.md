@@ -1295,3 +1295,63 @@ that the binding constraint is a class of inputs mathlib does not have. The one
 counterexample to the pattern is `Domain/PerCode.lean`, where the capacity
 dichotomy needed *no* analytic input at all — because fixing the quantifier
 turned a comparison that could never settle into one that settles outright.
+
+---
+
+## 28. The quantifier-fixing route, swept — and it is now exhausted
+
+Asked to find more cheap wins of the `PerCode` kind, I swept the repository for
+the pattern instead of guessing at it. The result is worth recording because it
+is negative in a useful way.
+
+### The sweep
+
+The `PerCode` win came from one specific over-generality: the `∃ Q₀, ∀ F,
+Q₀ ≤ |F| →` prefix, which lets the adversary grow the domain with the field so
+that no comparison between a field-free bound and a field-scaled budget ever
+settles. Grepping for it returns **exactly two occurrences in the repository**,
+both in `Challenges.lean`: `ListBoundHolds` and `MCABoundHolds`. `PerCode.lean`
+fixed the first. `Domain/MCA.lean` §8–9 now fixes the second. **That pattern is
+used up.**
+
+### What the second one bought
+
+More than I expected, and for less work. Per code, at `δ = 0` the only witness
+set is the whole domain, so the counting cap of §1 reads `ε_mca ≤ 1/|F|`. And the
+matching lower bound is trivial once looked at: take the line through the origin
+in the direction of *any* non-codeword `w`. At `γ = 0` the line **is** the zero
+codeword, so it agrees with `C` everywhere, while the pair `(0, w)` cannot be
+explained. One bad challenge, always. So
+
+```text
+        ε_mca(C, 0)  =  1/|F|        exactly, for every proper linear code.
+```
+
+With monotonicity in `δ` that decides the entire range at once: **below `2^128`
+no radius is admissible at all.** That is the paper's caveat "assuming `|F|` is
+sufficiently large so that such a `δ*_C` exists" with the threshold named, and it
+subsumes the spike ceiling of §6, which needed `δ ≥ 1 − (k+1)/n` to say anything.
+
+Cheaper than `capacity_admissible_iff`, too: no packing bound, no capacity word,
+one comparison between a field-free `1` and a field-scaled budget.
+
+### The other quantifier defects are bookkeeping, not unlocks
+
+Three remain, and none of them is a `PerCode`-style win:
+
+* `Targets.CondensateExact` quantifies over a family of fields with no
+  large-`p` condition, and `G-STRIP` measured it **false** at aligned points over
+  `𝔽₉₇`. Fixing the quantifier makes a false `Prop` true; it does not decide
+  anything that was previously undecidable.
+* `Targets.PolySeedMultiplicity` takes the literal single-size reading of `Ψ`
+  where the argument gives a residue class. `G-SANDWICH` already found this and
+  introduced `PolySeedMax`; the defective `Prop` is kept and documented.
+* `ListBoundHolds`'s `∀ L` — divergence (3) of `G-TRANSCRIPTION` — is the *same*
+  defect as the `∃ Q₀` one, and was analysed with it.
+
+So the honest report is: the route existed twice, both instances are now taken,
+and what is left is the analytic-input wall of insight #26. The lesson to carry
+is the diagnostic rather than the trick — **when a bound and a target are
+measured in different units (field-free count vs field-scaled budget), check
+whether a quantifier is letting the adversary move the exchange rate.** That is
+what both wins were, and it is worth checking first because it costs nothing.

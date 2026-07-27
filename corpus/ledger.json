@@ -3303,6 +3303,40 @@
         "Not a theorem. Supporting modules: Proxigap/InteriorBound.lean, Proxigap/TowerInduction.lean, Proxigap/LineDecoding.lean, Proxigap/NormPerRung.lean, Proxigap/KKH.lean, Proxigap/Domain/Weyl.lean, Proxigap/Domain/MCA.lean; counterexample Proxigap/Domain/PerCode.lean."
       ],
       "edges": []
+    },
+    "MCA.ZERO.EXACT": {
+      "id": "MCA.ZERO.EXACT",
+      "statement": "For EVERY proper linear code, eps_mca(C, 0) = 1/|F| exactly. Upper half: at delta = 0 the only witness set is the whole domain, so MCA.COUNTING.CAP counts one set. Lower half: take the line through the origin in the direction of any non-codeword w; at gamma = 0 the line IS the zero codeword, so it agrees with C everywhere, while the pair (0, w) cannot be explained because w is not in C - one bad challenge, always. Consequently, per code, delta = 0 is MCA-admissible IFF 1 <= eps*|F|, which at eps* = 2^-128 is |F| >= 2^128. Since the bad fraction is monotone in delta, this decides the whole radius range at once: for |F| < 2^128 NO radius is admissible",
+      "status": "THM",
+      "object": "mca_error",
+      "form": "exact value of the MCA error at radius zero",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-MCA",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "The sharp statement of the paper's own existence caveat ('assuming |F| is sufficiently large so that such a delta*_C exists') on the MCA side, with the threshold named: |F| >= 2^128, and below it the MCA challenge has no answer at any radius. Subsumes MCA.SPIKE.CEILING's small-field corollary, which needed delta >= 1-(k+1)/n. It is the MCA counterpart of PRIZE.CAPACITY.DICHOTOMY at a fraction of the cost - no packing bound, no capacity word, one comparison between a field-free 1 and a field-scaled budget",
+      "lean": [
+        "Proxigap/Domain/MCA.lean: witnessSets_zero, mcaBadFrac_zero_le, mcaBadFrac_zero_ge, mcaError_zero_eq, mcaBadFrac_mono, mcaErrorLE_antitone, mcaBoundHoldsFor_zero_iff, not_mcaBoundHoldsFor_of_budget_lt_one, no_mca_admissible_of_field_lt, mcaBoundHoldsFor_of_mcaBoundHolds. Standard axioms; no native_decide."
+      ],
+      "edges": []
+    },
+    "QUANTIFIER.ROUTE.EXHAUSTED": {
+      "id": "QUANTIFIER.ROUTE.EXHAUSTED",
+      "statement": "The cheap route that produced PRIZE.CAPACITY.DICHOTOMY - fixing an over-general quantifier so that a field-free bound and a field-scaled budget can actually be compared - came from ONE specific defect: the 'exists Q0, for all F with Q0 <= |F|' prefix, which lets the adversary grow the domain with the field so that no such comparison ever settles. That prefix occurs in exactly TWO places in the repository, both in Challenges.lean: ListBoundHolds (fixed by Domain/PerCode.lean) and MCABoundHolds (fixed by Domain/MCA.lean sections 8-9). The route is now used up. The three remaining quantifier defects are bookkeeping rather than unlocks: Targets.CondensateExact lacks a large-p condition and is MEASURED FALSE at aligned points over F_97 (G-STRIP), so fixing it makes a false Prop true rather than deciding anything; Targets.PolySeedMultiplicity takes the literal single-size reading where the argument gives a residue class (G-SANDWICH, superseded by PolySeedMax); and ListBoundHolds's 'for all L' is the same defect as the Q0 one and was analysed with it",
+      "status": "MEASURED",
+      "object": "programme",
+      "form": "survey of over-general quantifiers in the repository",
+      "form_kind": "OBSERVATION",
+      "home": "Proxigap/Domain/INSIGHTS.md",
+      "home_anchor": "28",
+      "track": "meta",
+      "cluster": "the fence",
+      "payoff": "Closes off a search rather than opening one, which is worth recording so it is not re-run. The transferable part is the DIAGNOSTIC, not the trick: when a proved bound and a target are measured in different units - a field-free count against a field-scaled budget - check first whether a quantifier is letting the adversary move the exchange rate. Both wins were exactly that, and the check costs nothing. What remains after this sweep is the analytic-input wall of PROGRAMME.SAME.MISSING.INPUT",
+      "lean": [
+        "Not a theorem. The two fixes: Proxigap/Domain/PerCode.lean (capacity_admissible_iff), Proxigap/Domain/MCA.lean (mcaBoundHoldsFor_zero_iff, no_mca_admissible_of_field_lt). The three non-unlocks: Proxigap/Domain/Targets.lean (CondensateExact, PolySeedMultiplicity), Proxigap/Challenges.lean (ListBoundHolds's forall L)."
+      ],
+      "edges": []
     }
   }
 }

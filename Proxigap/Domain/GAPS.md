@@ -355,6 +355,37 @@ territory, not coding theory, and not available in mathlib. The counting cap of
 §1 says no attack of any kind can exceed `#{S : |S| ≥ (1−δ)n}`, so the true
 answer is bracketed and the gap between the brackets is that one number.
 
+### The quantifier fix, applied here too — and the bottom end is *exact*
+
+`MCABoundHolds` carries the same `∃ Q₀, ∀ F, Q₀ ≤ |F|` prefix `G-TRANSCRIPTION`
+found on the list side. It is the **only other occurrence in the repository** —
+a grep for the pattern returns exactly two hits, both in `Challenges.lean`, and
+`PerCode.lean` fixed the first. Fixing this one turns the bottom of the radius
+range from a bound into a computation:
+
+```text
+  witnessSets_zero            at δ = 0 the only witness set is the whole domain
+  mcaBadFrac_zero_le          ⟹ ε_mca(C,0) ≤ 1/|F|                (counting cap)
+  mcaBadFrac_zero_ge          the line (0, w) for any non-codeword w is bad at γ = 0
+  mcaError_zero_eq            ε_mca(C, 0) = 1/|F|   EXACTLY, every proper linear code
+  mcaBoundHoldsFor_zero_iff   δ = 0 admissible ⟺ 1 ≤ ε·|F| ⟺ |F| ≥ 2^128 at ε*
+  mcaBadFrac_mono             the bad fraction is monotone in δ
+  no_mca_admissible_of_field_lt   |F| < 2^128 ⟹ NO radius is admissible
+```
+
+The lower half is trivial once looked at: at `γ = 0` the line *is* the zero
+codeword, so it agrees with `C` on everything, while the pair `(0, w)` cannot be
+explained because `w ∉ C`. One bad challenge, always, for every proper linear
+code. The counting cap says there is never a second one at `δ = 0`.
+
+**`no_mca_admissible_of_field_lt` is the sharp statement of the paper's own
+caveat.** "Assuming `|F|` is sufficiently large so that such a `δ*_C` exists" is,
+on the MCA side, exactly `|F| ≥ 2^128` — and below that the challenge has no
+answer at any radius. It subsumes `not_mcaBoundHoldsFor_small_field` above, which
+needed `δ ≥ 1 − (k+1)/n`, and it is the MCA counterpart of
+`PerCode.capacity_admissible_iff` at a fraction of the cost: no packing bound, no
+capacity word, one comparison between a field-free `1` and a field-scaled budget.
+
 **Severity [M], not [CLOSED].** The MCA challenge above `2^157` is untouched,
 and nothing here is stated against the *rendering* `MCABoundHolds` — refuting
 that needs primes `p` with `p − 1 = 2^v·c` and `c` bounded, which is a

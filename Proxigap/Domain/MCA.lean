@@ -66,6 +66,32 @@ every code with `ε*·|F| < n − k`.**  At `ε* = 2^{−128}` that covers every
 below `2^128·(n−k)`, so every deployed STARK field, and at `n = 2^30, ρ = 1/2`
 every field up to `2^157` — well inside the paper's `|F| < 2^256`.
 
+## The bottom end, decided exactly — the quantifier fix
+
+`Challenges.MCABoundHolds` carries the same `∃ Q₀, ∀ F, Q₀ ≤ |F|` prefix that
+`G-TRANSCRIPTION` found on the list side.  Fixing it to one code turns the
+*bottom* of the radius range from a bound into a computation.  At `δ = 0` the
+only witness set is the whole domain, so the counting cap reads `ε_mca ≤ 1/|F|`;
+and the line through the origin in the direction of any non-codeword `w` is bad
+at `γ = 0` — the line *is* the zero codeword there, while the pair `(0, w)`
+cannot be explained.  The two meet:
+
+```text
+        ε_mca(C, 0)  =  1/|F|        for every proper linear code,
+        δ = 0 admissible   ⟺   1 ≤ ε·|F|   ⟺   |F| ≥ 2^128  at ε*.
+```
+
+`mcaError_zero_eq`, `mcaBoundHoldsFor_zero_iff`.  Since the bad fraction is
+monotone in `δ` (`mcaBadFrac_mono`), this decides the whole range at once:
+**below `2^128` no radius at all is admissible** (`no_mca_admissible_of_field_lt`),
+which is the paper's own "assuming `|F|` is sufficiently large so that such a
+`δ*_C` exists" with the threshold named.  It subsumes
+`not_mcaBoundHoldsFor_small_field`, which needed `δ ≥ 1 − (k+1)/n`.
+
+This is the MCA counterpart of `PerCode.capacity_admissible_iff` and it is
+cheaper — no packing bound, no capacity word, one comparison between a
+field-free `1` and a field-scaled budget.
+
 ## Where it stops, precisely
 
 `n − k` is the *one-element* orbit of the map `T ↦ ∏_{x∈T}(x₀ − x)`.  The attack
@@ -518,5 +544,171 @@ theorem not_mcaBoundHoldsFor_small_field (L : Finset F) (k : ℕ) (hk : 1 ≤ k)
   linarith
 
 end RS
+
+/-! ## 8. Fixing the quantifier: the bottom end, determined exactly
+
+`Challenges.MCABoundHolds` carries the same `∃ Q₀, ∀ F, Q₀ ≤ |F|` prefix that
+`G-TRANSCRIPTION` found on the list side, and the same repair applies.  Per code
+the bottom of the radius range is not merely bounded — it is **computed**. -/
+
+section Bottom
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+omit [DecidableEq ι] [DecidableEq F] in
+/-- The bad fraction is monotone in the radius: a witness at `δ'` is a witness at
+any larger `δ`, because the size constraint only loosens. -/
+theorem mcaBadFrac_mono (C : Set (ι → F)) {δ' δ : ℚ} (h : δ' ≤ δ) (f₁ f₂ : ι → F) :
+    Proxigap.mcaBadFrac C δ' f₁ f₂ ≤ Proxigap.mcaBadFrac C δ f₁ f₂ := by
+  classical
+  have hq : (0 : ℚ) < (Fintype.card F : ℚ) := by
+    exact_mod_cast Fintype.card_pos (α := F)
+  unfold Proxigap.mcaBadFrac
+  gcongr
+
+omit [DecidableEq ι] [DecidableEq F] in
+/-- MCA admissibility is antitone in the radius. -/
+theorem mcaErrorLE_antitone (C : Set (ι → F)) {δ' δ ε : ℚ} (h : δ' ≤ δ)
+    (H : Proxigap.MCAErrorLE C δ ε) : Proxigap.MCAErrorLE C δ' ε :=
+  fun f₁ f₂ => le_trans (mcaBadFrac_mono C h f₁ f₂) (H f₁ f₂)
+
+/-- At radius `0` the only witness set is the whole domain. -/
+theorem witnessSets_zero : witnessSets ι 0 = {(univ : Finset ι)} := by
+  classical
+  ext S
+  simp only [witnessSets, Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_singleton]
+  constructor
+  · intro h
+    have h1 : Fintype.card ι ≤ S.card := by
+      have : ((Fintype.card ι : ℕ) : ℚ) ≤ (S.card : ℚ) := by linarith
+      exact_mod_cast this
+    have h2 : S.card ≤ Fintype.card ι := by
+      simpa [Finset.card_univ] using Finset.card_le_univ S
+    exact Finset.eq_univ_of_card S (le_antisymm h2 h1)
+  · rintro rfl
+    simp [Finset.card_univ]
+
+/-- **Upper half of the bottom end.**  `ε_mca(C, 0) ≤ 1/|F|` for every linear
+code — the counting cap at `δ = 0`, where it counts one set. -/
+theorem mcaBadFrac_zero_le (C : Submodule F (ι → F)) (f₁ f₂ : ι → F) :
+    Proxigap.mcaBadFrac (C : Set (ι → F)) 0 f₁ f₂ ≤ 1 / (Fintype.card F : ℚ) := by
+  have h := mcaBadFrac_le_card_witnessSets C 0 f₁ f₂
+  rwa [witnessSets_zero, Finset.card_singleton, Nat.cast_one] at h
+
+omit [DecidableEq ι] [DecidableEq F] in
+/-- **Lower half of the bottom end, and it is trivial.**  Take the line through
+the origin in the direction of any non-codeword `w`.  At `γ = 0` the line *is*
+the zero codeword, so it agrees with `C` on the whole domain — while the pair
+`(0, w)` cannot, because `w ∉ C`.  One bad challenge, always. -/
+theorem mcaBadFrac_zero_ge (C : Set (ι → F)) (h0 : (0 : ι → F) ∈ C)
+    {w : ι → F} (hw : w ∉ C) :
+    1 / (Fintype.card F : ℚ) ≤ Proxigap.mcaBadFrac C 0 (0 : ι → F) w := by
+  classical
+  refine le_trans (le_of_eq ?_)
+    (Proxigap.le_mcaBadFrac C 0 (0 : ι → F) w {(0 : F)} ?_)
+  · rw [Finset.card_singleton]; norm_num
+  · intro γ hγ
+    rw [Finset.mem_singleton] at hγ
+    subst hγ
+    refine ⟨univ, by simp [Finset.card_univ], ⟨0, h0, fun i _ => by simp⟩, ?_⟩
+    rintro ⟨c₁, hc₁, c₂, hc₂, hboth⟩
+    have : w = c₂ := funext fun i => (hboth i (Finset.mem_univ i)).2
+    exact hw (this ▸ hc₂)
+
+/-- **`ε_mca(C, 0) = 1/|F|` exactly**, for every linear code that is not
+everything.  Both halves meet: the counting cap gives `≤`, the line through the
+origin gives `≥`. -/
+theorem mcaError_zero_eq (C : Submodule F (ι → F))
+    (hne : ∃ w : ι → F, w ∉ (C : Set (ι → F))) :
+    Proxigap.MCAErrorLE (C : Set (ι → F)) 0 (1 / (Fintype.card F : ℚ)) ∧
+      Proxigap.MCAErrorGE (C : Set (ι → F)) 0 (1 / (Fintype.card F : ℚ)) := by
+  obtain ⟨w, hw⟩ := hne
+  exact ⟨fun f₁ f₂ => mcaBadFrac_zero_le C f₁ f₂,
+    ⟨0, w, mcaBadFrac_zero_ge _ C.zero_mem hw⟩⟩
+
+end Bottom
+
+/-! ## 9. What that buys, per code -/
+
+section BottomRS
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+set_option linter.unusedSectionVars false in
+/-- The spike is not a codeword, as soon as the code is proper. -/
+theorem spike_not_mem (L : Finset F) (k : ℕ) (hk : 1 ≤ k) (hkL : k < L.card) (x₀ : ↥L) :
+    spike L x₀ ∉ Proxigap.RSCode F L k := fun h =>
+  not_agreesOn_spike (L := L) (k := k) (S := univ) (x₀ := x₀) hk (Finset.mem_univ _)
+    (by rw [Finset.card_univ, Fintype.card_coe]; exact hkL) ⟨_, h, fun _ _ => rfl⟩
+
+/-- **The MCA challenge at radius `0`, decided outright.**
+
+```text
+        δ = 0  is MCA-admissible for RS[F,L,k]      ⟺      1 ≤ ε·|F| .
+```
+
+An **iff**, because `ε_mca(C, 0) = 1/|F|` exactly (`mcaError_zero_eq`).  At the
+prize's own `ε* = 2^{−128}` the condition reads `|F| ≥ 2^128`.
+
+This is the MCA counterpart of `PerCode.capacity_admissible_iff`, and it is
+cheaper: no packing bound, no capacity word.  One explicit inequality between a
+field-free quantity (`1`) and a field-scaled budget. -/
+theorem mcaBoundHoldsFor_zero_iff (L : Finset F) (k : ℕ) (hk : 1 ≤ k)
+    (hkL : k < L.card) (ε : ℚ) :
+    MCABoundHoldsFor F L k 0 ε ↔ 1 ≤ ε * (Fintype.card F : ℚ) := by
+  have hq : (0 : ℚ) < (Fintype.card F : ℚ) := by
+    exact_mod_cast Fintype.card_pos (α := F)
+  obtain ⟨x₀, hx₀⟩ : L.Nonempty := Finset.card_pos.mp (lt_of_le_of_lt (Nat.zero_le k) hkL)
+  have hw : spike L ⟨x₀, hx₀⟩ ∉ Proxigap.RSCode F L k := spike_not_mem L k hk hkL _
+  constructor
+  · intro h
+    have hlow := mcaBadFrac_zero_ge (Proxigap.RSCode F L k) (zero_mem_RSCode L k) hw
+    have := le_trans hlow (h 0 _)
+    rw [div_le_iff₀ hq] at this
+    linarith
+  · intro h f₁ f₂
+    refine le_trans (mcaBadFrac_zero_le (rsSubmodule L k) f₁ f₂) ?_
+    rw [div_le_iff₀ hq]
+    exact h
+
+/-- **Below `2^128` the MCA challenge has no answer at all.**
+
+If `ε·|F| < 1` then *no* radius is admissible — not even `δ = 0`, and hence by
+monotonicity none above it.  At `ε* = 2^{−128}` that is every field smaller than
+`2^128`, which is every deployed STARK field.
+
+This is exactly the paper's caveat "assuming `|F|` is sufficiently large so that
+such a `δ*_C` exists", proved on the MCA side and with the threshold named. -/
+theorem not_mcaBoundHoldsFor_of_budget_lt_one (L : Finset F) (k : ℕ) (hk : 1 ≤ k)
+    (hkL : k < L.card) {δ ε : ℚ} (hδ : 0 ≤ δ)
+    (hF : ε * (Fintype.card F : ℚ) < 1) :
+    ¬ MCABoundHoldsFor F L k δ ε := by
+  intro h
+  have h0 : MCABoundHoldsFor F L k 0 ε :=
+    mcaErrorLE_antitone (Proxigap.RSCode F L k) hδ h
+  exact absurd ((mcaBoundHoldsFor_zero_iff L k hk hkL ε).mp h0) (not_le.mpr hF)
+
+/-- The same at the prize's error target: `|F| < 2^128` ⟹ no radius is
+admissible. -/
+theorem no_mca_admissible_of_field_lt (L : Finset F) (k : ℕ) (hk : 1 ≤ k)
+    (hkL : k < L.card) (hF : (Fintype.card F : ℚ) < 2 ^ 128) :
+    ∀ δ : ℚ, 0 ≤ δ → ¬ MCABoundHoldsFor F L k δ Proxigap.εstar := by
+  intro δ hδ
+  refine not_mcaBoundHoldsFor_of_budget_lt_one L k hk hkL hδ ?_
+  have hpos : (0 : ℚ) < 2 ^ 128 := by positivity
+  unfold Proxigap.εstar
+  rw [div_mul_eq_mul_div, one_mul, div_lt_one hpos]
+  exact hF
+
+/-- **The rendering implies the per-code reading** — and not conversely, exactly
+as on the list side (`PerCode.listBoundHoldsFor_of_listBoundHolds`). -/
+theorem mcaBoundHoldsFor_of_mcaBoundHolds {ρ δ ε : ℚ}
+    (h : Proxigap.MCABoundHolds ρ δ ε) :
+    ∃ Q₀ : ℕ, ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],
+      Q₀ ≤ Fintype.card F → ∀ L : Finset F, Proxigap.IsSmoothDomain F L →
+        ∀ k : ℕ, (k : ℚ) = ρ * (L.card : ℚ) → MCABoundHoldsFor F L k δ ε := h
+
+end BottomRS
 
 end Proxigap.Domain
