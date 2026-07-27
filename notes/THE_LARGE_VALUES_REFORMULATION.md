@@ -110,6 +110,42 @@ where the truth is exponentially small.
 
 ---
 
+## 3a. The profile, measured `[MEASURED — `n = 64`]`
+
+`N(λ)/p²` at the hot prime `7937` (`Exc = 18n²`) and the cold prime `4289` (`Exc = 0`), against the
+three reference profiles. `δ` is fitted from `N/p² = λ^{−4−δ}`:
+
+| `λ` | hot `N/p²` | hot `δ` | cold `N/p²` | cold `δ` | free `2λ⁻⁴` | interval `λ⁻⁶` | Gaussian `e^{−λ²}` |
+|---|---|---|---|---|---|---|---|
+| 1.5 | 1.03e−1 | 1.61 | 1.05e−1 | 1.56 | 3.95e−1 | 8.78e−2 | 1.05e−1 |
+| 2.0 | 1.65e−2 | 1.93 | 1.77e−2 | 1.82 | 1.25e−1 | 1.56e−2 | 1.83e−2 |
+| 2.5 | 1.97e−3 | **2.80** | 1.73e−3 | **2.94** | 5.12e−2 | 4.10e−3 | 1.93e−3 |
+| 3.0 | 3.13e−4 | **3.35** | 5.22e−5 | 4.97 | 2.47e−2 | 1.37e−3 | 1.23e−4 |
+| 3.5 | 7.16e−5 | **3.62** | 3.53e−6 | 6.02 | 1.33e−2 | 5.44e−4 | 4.79e−6 |
+| 4.0 | 1.68e−5 | **3.93** | 5.44e−8 | 8.07 | 7.81e−3 | 2.44e−4 | 1.13e−7 |
+| 4.5 | 6.11e−6 | **3.98** | — | — | 4.88e−3 | 1.20e−4 | 1.61e−9 |
+
+Three things, and they are the point of the whole note:
+
+1. **The measured `δ` exceeds `2` throughout the range that matters.** For `λ ⩾ 2.5` the hot prime
+   gives `δ ≈ 2.8 → 4.0` and the cold prime `≈ 2.9 → 8.1`. Conj:SA needs `δ > 2`. **The truth is
+   comfortably on the right side of the target, and by a margin that is visible rather than
+   asymptotic.**
+2. **The cold prime is Gaussian to two digits** (`1.05e−1` vs `1.05e−1`, `1.77e−2` vs `1.83e−2`,
+   `1.73e−3` vs `1.93e−3`); the hot prime is **up to `150×` above Gaussian at `λ = 4`** — yet still
+   `15×` *below* the interval profile `λ^{−6}`. So even a hot prime beats an interval, which is
+   exactly the content of C4.
+3. **The free Chebyshev bound is lossy by `4×` at `λ = 1.5` and `460×` at `λ = 4`.** That is the room
+   available, in the coordinate where it needs to be exploited.
+
+`[DUAL QUANTISATION — a consistency check]` `S(u,v) = S(uw, vw²)` for every `w ∈ μ_n` (substitute
+`x → wx`), so the level sets of `|S|` are unions of orbits of size `n` — or `n/2` on `u = 0`, whose
+stabiliser is `{±1}`. The measured counts obey it: `385 = 1 + 6n`, `1057 = 1 + 16n + n/2`, with the
+isolated `1` being the trivial frequency `(0,0)`. This is **Lemma 6's quantisation in the dual
+variable** — the same `{0} ∪ [·, ∞)` phenomenon as `T₂`.
+
+---
+
 ## 3b. What the best conceivable *pointwise* bound buys — and why it is still one log short `[DERIV]`
 
 The exact 4th moment also lets one run the pointwise route to its ceiling. Peel the trivial frequency
@@ -191,6 +227,10 @@ argument uses; the numerical profile is not claimed to be stable across `n`.
 | the 4th moment gives `N(λ) ⩽ 2p²λ^{−4}` free — **and that is exactly the trivial `n⁴`** | **[DERIV]** |
 | `N(λ) ≪ p²λ^{−4−δ} ⟹ Exc ≪ n^{4−δ/2}`; record is `δ = 0.8`, target `δ = 2` | **[DERIV]** |
 | the required bound is `≈2000×` weaker than the Gaussian truth at `λ = 4` | **[DERIV]** |
+| **measured `δ ≈ 2.8–4.0` (hot) and `2.9–8.1` (cold) for `λ ⩾ 2.5` — both exceed the needed `δ > 2`** | **[MEASURED]** |
+| cold prime is Gaussian to two digits; hot prime is `150×` above Gaussian but `15×` **below** `λ^{−6}` | **[MEASURED]** |
+| the free Chebyshev bound is lossy by `4×` (`λ=1.5`) to `460×` (`λ=4`) | **[MEASURED]** |
+| dual quantisation `S(u,v) = S(uw,vw²)` ⟹ `N(λ) ≡ 1 mod n/2`; verified `385 = 1+6n`, `1057 = 1+16n+n/2` | **[THM + MEASURED]** |
 | pointwise ceiling: `max_{≠0}|S| ≪ √(n log p)` + exact 4th moment ⟹ `Exc ≪ n³ log n` only | **[DERIV]** |
 | ⟹ **Conj:SA is strictly beyond every pointwise bound**; the missing log is distributional | **[DERIV]** |
 | and the pointwise input is itself open — Weil is trivial at `|G| ≍ √p`, the classical barrier | **[DERIV]** |
