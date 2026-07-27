@@ -1784,3 +1784,67 @@ in some regimes.
 Def 2.13's `IRS[F,L,k,s] := (RS[F,L,k/s])^{≡s}` carries **total** message length
 `k`, a different convention from the repo's `interleave (RSCode F L k) m`. The
 repo never uses `IRS`, so nothing is affected — but the two must not be equated.
+
+---
+
+## 35. The `m` was free all along, and the paper's regime says so
+
+Asked to rethink in Lean and find something *elegant*, I went looking for
+structure to remove rather than bounds to improve. [ABF26] Theorem 4.7 ([Jo26])
+was the hint: `ε_mca(C^{≡t}, δ) = ε_mca(C, δ)` — MCA simply does not see
+interleaving. The list challenge is stated for `C^{≡m}` and has no such theorem.
+It should.
+
+### The argument
+
+Collapse the slots by a random linear combination, `⟨γ,c⟩ = Σ_j γ_j c_j`. It
+lands in `C` because `C` is a subspace, and it preserves agreement because
+agreement of the *tuples* at a point is agreement of every slot. So the entire
+content is injectivity on the list, and for a fixed pair the bad `γ` kill one
+fixed nonzero vector — a hyperplane, `|F|^{m−1}` out of `|F|^m`. Fewer than
+`N(N−1)` ordered pairs, so:
+
+```text
+        N(N−1) < |F|   ⟹   the interleaved list collapses to a base list.
+```
+
+Three lines of mathematics; the Lean is mostly the hyperplane count, done by an
+explicit injection (restrict `γ` off the pivot coordinate) rather than
+rank–nullity.
+
+### The side condition is the prize's regime, on the nose
+
+Breaking the challenge needs `N > ε*·|F|`, so run at `N = ⌊ε*·|F|⌋ + 1` and the
+condition becomes `ε*²·|F| < 1`. I estimated `|F| < 2^257`; measured
+(`experiments/interleave_regime.py`) the exact cutoff is **`2^256 − 1`** — which
+is [ABF26]'s stated regime `|F| < 2^256`, exactly.
+
+And it is not a coincidence:
+
+```text
+        ε²·|F| < 1     ⟺     ε·|F| < √|F| .
+```
+
+"The budget sits below the square root of the field" and "a pairwise union bound
+closes" are the *same inequality*. So the regime the paper chose for other
+reasons — deployed field sizes — is precisely the regime in which interleaving
+is invisible to the list challenge. That is the sort of thing worth formalizing:
+the constant is not tuned, it is forced.
+
+### What it changes
+
+`m` may be **deleted from the grand list-decoding challenge** throughout the
+prize's regime. Positive results now only need proving for the base code
+(`listBoundHoldsFor_interleave_of_base` transports them up); negative results
+already went the other way (`listSize_le_interleave`). It also explains a small
+mystery: no bound anywhere in [ABF26] depends on `m`, despite the challenge
+being stated with it.
+
+### The methodological note
+
+Every previous round in this session improved a *bound*. This one removed a
+*parameter*, and it was cheaper than any of the bound work — the whole module is
+smaller than the coset-family section that bought a factor two. Looking for
+structure to delete seems to be a better-value move than looking for constants to
+sharpen, at least while the parameters are still carrying weight they need not
+carry.

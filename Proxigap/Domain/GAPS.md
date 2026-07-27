@@ -433,6 +433,58 @@ on the list side.
 
 ---
 
+## `G-INTERLEAVE` **[CLOSED]** — the `m` in the grand list challenge is free
+
+[ABF26] Theorem 4.7 ([Jo26]) says MCA does not see interleaving at all:
+`ε_mca(C^{≡t}, δ) = ε_mca(C, δ)`. The grand **list** challenge is stated for
+`C^{≡m}` and the paper gives no such theorem, so every list result in this
+directory carried an `m` it could not discharge.
+
+**Closed 2026-07-27** by `Proxigap/Domain/Interleave.lean`:
+
+```text
+  combine                        ⟨γ,c⟩ = Σ_j γ_j c_j, the slot combination
+  combine_mem                    it lands in C, because C is a subspace
+  card_filter_combine_eq_le      a pair's bad γ form a hyperplane: ≤ |F|^{m−1}
+  exists_injOn_combine           N(N−1) < |F| ⟹ some γ separates N codewords
+  exists_base_of_le_listSize_interleave   the interleaved list collapses
+  listSize_le_interleave         the free direction (repeat the base word)
+  listBoundHoldsFor_iff_base     the two challenges COINCIDE
+```
+
+The mechanism is a **random linear combination of the slots**. `⟨γ,·⟩` maps
+`C^{≡m}` into `C` and preserves agreement, because agreement of the *tuples* at
+a point is agreement of every slot. So the only thing to arrange is injectivity
+on the `N` codewords of the list, and for a fixed pair the bad `γ` are those
+killing one fixed nonzero vector — a hyperplane. Fewer than `N(N−1)` ordered
+pairs, each ruling out `|F|^{m−1}` of the `|F|^m` combinations.
+
+### The side condition is the prize's regime, exactly
+
+Breaking the challenge needs `N > ε*·|F|`, so it suffices to run at
+`N = ⌊ε*·|F|⌋ + 1`, and `N(N−1) < |F|` becomes `ε*²·|F| < 1`. Measured
+(`experiments/interleave_regime.py`) the largest admissible `|F|` is
+**`2^256 − 1`** — not approximately, exactly [ABF26]'s stated `|F| < 2^256`.
+
+That is not a coincidence: `ε²|F| < 1 ⟺ ε·|F| < √|F|`. "The budget sits below
+the square root of the field" and "a pairwise union bound closes" are the *same
+inequality*. The paper's regime is precisely the regime in which interleaving is
+invisible to the list challenge.
+
+### What it buys
+
+Every positive result in the directory may now be proved for the base code and
+transported: `listBoundHoldsFor_interleave_of_base` upgrades any base list bound
+to `C^{≡m}` for free. And the negative side already went the other way
+(`listSize_le_interleave`). So `m` can be **deleted from the statement of the
+grand list-decoding challenge** throughout the prize's regime — which is what
+the paper's "and a constant `m`" was always doing informally, and it explains
+why no bound anywhere in [ABF26] depends on `m`.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
+---
+
 ## `G-DICT` **[S]** — ~~the list-decoding dictionary is asserted, not proved~~ **RESOLVED, AND THE CORPUS'S CLAIM IS FALSE**
 
 **The gap.** Everything in this directory is about

@@ -3473,6 +3473,23 @@
         "Not a theorem. Audited: Proxigap/Code.lean, Proxigap/Basic.lean, Proxigap/Agreement.lean, Proxigap/Johnson.lean, Proxigap/Challenges.lean, Proxigap/Bracket.lean, Proxigap/Cartography.lean, Proxigap/ProximityGap.lean, Proxigap/Attack.lean, Proxigap/Interface.lean, Proxigap/ParameterCard.lean, Proxigap/LineDecoding.lean, Proxigap/ListToMCA.lean, Proxigap/Domain/Capacity.lean, Proxigap/Domain/PerCode.lean."
       ],
       "edges": []
+    },
+    "LIST.INTERLEAVE.FREE": {
+      "id": "LIST.INTERLEAVE.FREE",
+      "statement": "THE m IN THE GRAND LIST-DECODING CHALLENGE IS FREE, and the paper's own regime is exactly where. [ABF26] Theorem 4.7 ([Jo26]) gives eps_mca(C^{=t}, delta) = eps_mca(C, delta) - MCA does not see interleaving - and the list challenge, stated for C^{=m}, had no such theorem. It does now: collapse the slots by a linear combination <gamma,c> = sum_j gamma_j c_j. It lands in C because C is a subspace, and it preserves agreement because agreement of the TUPLES at a point is agreement of every slot, so the entire content is injectivity on the list. For a fixed pair the bad gamma kill one fixed nonzero vector - a hyperplane, |F|^{m-1} out of |F|^m - and there are fewer than N(N-1) ordered pairs, so N(N-1) < |F| suffices. One direction is free (repeat the base word m times), so the two challenges COINCIDE",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "equivalence of the interleaved and base list challenges",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-INTERLEAVE",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "THE SIDE CONDITION IS THE PRIZE'S REGIME ON THE NOSE. Breaking the challenge needs N > eps*|F|, so it suffices to run at N = floor(eps*|F|)+1, and N(N-1) < |F| becomes eps*^2 |F| < 1. MEASURED (experiments/interleave_regime.py): the exact cutoff is |F| = 2^256 - 1, i.e. precisely [ABF26]'s stated |F| < 2^256. Not a coincidence - eps^2|F| < 1 iff eps|F| < sqrt(|F|), so 'the budget sits below the square root of the field' and 'a pairwise union bound closes' are the SAME inequality; the regime the paper chose for deployment reasons is exactly the regime in which interleaving is invisible. Consequence: m may be DELETED from the statement of the challenge throughout the prize's regime. Positive results need proving only for the base code and transport up (listBoundHoldsFor_interleave_of_base); negative results already went the other way (listSize_le_interleave). It also explains why no bound anywhere in [ABF26] depends on m despite the challenge being stated with it. Methodological note: this removed a PARAMETER rather than improving a BOUND, and was cheaper than any of the bound work in the same session",
+      "lean": [
+        "Proxigap/Domain/Interleave.lean: combine, combine_mem, combine_apply_eq, card_filter_combine_eq_le, exists_injOn_combine, exists_base_of_le_listSize_interleave, listSize_le_interleave, listBoundHoldsFor_interleave_of_base, listBoundHoldsFor_base_of_interleave, listBoundHoldsFor_iff_base. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": []
     }
   }
 }
