@@ -431,3 +431,57 @@ dictionary is one-directional, the second because packing ignores everything
 arithmetic. Improving the upper end needs arithmetic input the packing
 argument does not use — which is exactly what `Weyl.lean` is a socket for, and
 what `G-BOUNDS` says is missing.
+
+---
+
+## 15. The corpus's two "analytic inputs" are not the same kind of thing, and one of them was already ours
+
+`G-BOUNDS` was written as a single gap: *no analytic bound is formalized*. It
+listed three inputs — Weil's `|T_j(ξ)| ≤ 2√p`, the exact fourth moment
+(Lemma M4), Deligne's generic saving — as if they were three items on one
+shopping list. They are not. Two of them are algebraic geometry. **The moment
+is not an estimate at all.**
+
+The corpus says so itself, in passing: Lemma M4 "is the twist-level
+`R_2 = 2n² − n`". Read the other way, that sentence says the moment is a
+consequence of Newton rigidity — of `E_w` being injective on small sets — which
+`Elimination.Ew_inj_of_card_le` has had all along. So the moment was formalizable
+from material already in this directory, and `Moment.lean` is ~200 lines of
+bookkeeping over `census_plancherel` and `Ew_inj_of_card_le`. No new mathematics
+entered.
+
+**This is a triage lesson, not a technical one.** A gap register that lists
+"missing inputs" by *name* hides the distinction between an input that is deep
+and an input that is a restatement of something you already proved. The right
+axis is not "is it a `[THM]` on paper" but "what does it need that we do not
+have". Sorted that way, `G-BOUNDS` was never one gap.
+
+### And the moment, once exact, closes its own programme
+
+The reason to want a second moment was `census_plancherel`: bound
+`Σ_χ ‖E_a(χ)‖²` and you bound `Λ_max`. In the diagonal range `a ≤ w` we can now
+*compute* that sum rather than bound it:
+
+```text
+        Σ_χ ‖E_a(χ)‖²  =  |F|^w · C(n,a)              (exactly)
+        ‖E_a(χ)‖       ≤  C(n,a)                      (trivially, attained at χ = 1)
+```
+
+So `E_a` has **exactly square-root cancellation on average**, with no arithmetic
+input. Feed the exact value into `lambdaMax_sq_mul_le` and it returns
+
+```text
+        Λ_max(a,w)  ≤  √C(n,a)
+```
+
+— which is exponential. The second moment is *sharp here* and still cannot see a
+polynomial bound. `T3.MOMENT.BAR` was a heuristic ("bounding the `r`-th moment
+controls the max only after an `r`-th root"); this is the same statement with the
+root taken against an exact value, in the one range where both sides are known.
+A bounded-order moment programme is not merely unpromising — in the range we can
+check, it is *provably* insufficient, and the obstruction is not slack in the
+argument but the true size of the moment.
+
+What that leaves for `G-BOUNDS` is only the genuinely geometric half: a bound
+that beats `‖E_a(χ)‖ ≤ C(n,a)` pointwise, off the trivial character. That is
+Weil and Deligne, and mathlib cannot yet host them.

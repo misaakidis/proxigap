@@ -42,6 +42,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Energy` | `Σ_z h_z = C(n,m)`; `Λ_max^r ≤ Σ h_z^r`; the tail split | `REFRAME.NOMAX`, `T3.MOMENT.BAR`, `SA.TAILSPLIT`, `GAP.SA.TO.C1` |
 | `Locator` | `E_w(M) = E_w(M') ⟺ deg(σ_M − σ_{M'}) < k` — a fibre is a coset of `RS_k`; and `e ⇒ p` unconditionally | `notes/THE_MECHANISM.md` |
 | `Weyl` | `χ(E_w M) = ∏ ε_χ(x)`; `Σ_z h_z χ(z) = E_a(χ)`; Newton in the Weyl sums; Plancherel | `PTE.EXCESS.IS.WEYL`, `G-WEYL` |
+| `Moment` | `Σ_χ ‖E_a(χ)‖² = \|F\|^w·Σ_z h_z²`, exactly `\|F\|^w·C(n,a)` for `a ≤ w`; large values | `SA.WEIL.LEMMAS` (M4), `CZ.LADDER.UNIFIED`, `G-BOUNDS` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
 | `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f` — the first bound on the actual challenge quantity | `G-WORSTCASE` |
 | `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |
@@ -106,6 +107,16 @@ With the dictionary that gives
 `4 ≤ 7 ≤ 20`. The upper bound is exponential (`≈ 2^{0.48n}` at the milestone
 parameters) because packing is metric-only; improving it needs arithmetic
 input, which is what `Weyl.lean` is a socket for.
+
+**The second moment is exact, and it is not enough** (`Moment.lean`). For
+`a ≤ w`, `Σ_χ ‖E_a(χ)‖² = |F|^w·C(n,a)` — an identity, no estimation — against
+the trivial `‖E_a(χ)‖ ≤ C(n,a)`. So the syndrome transform has exactly
+square-root cancellation on average with no arithmetic input. Fed through
+`lambdaMax_sq_mul_le` that yields `Λ_max ≤ √C(n,a)`: exponential. The moment is
+*sharp* in the range where it can be computed and still cannot see a polynomial
+bound, which turns `T3.MOMENT.BAR` from a heuristic into a witnessed
+obstruction. What `G-BOUNDS` still wants is a *pointwise* bound off the trivial
+character — Weil, Deligne — and that is the geometric half mathlib cannot host.
 
 ## What is deliberately *not* here
 

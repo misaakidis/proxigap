@@ -15,6 +15,7 @@ Aggregator.  The dependency order is the mathematical order:
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
       ├── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
+      │     └── Moment  the exact second moment; large values           [G-BOUNDS]
       └── Dictionary  the fibre IS an RS list -- one direction only      [G-DICT]
             └── WorstCase   the packing bound on the ACTUAL list size    [G-WORSTCASE]
 ```
@@ -34,6 +35,7 @@ import Proxigap.Domain.Condensate
 import Proxigap.Domain.Elimination
 import Proxigap.Domain.Energy
 import Proxigap.Domain.Weyl
+import Proxigap.Domain.Moment
 import Proxigap.Domain.Targets
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Instances

@@ -1071,7 +1071,8 @@
         }
       ],
       "lean": [
-        "Proxigap/Domain/Energy.lean: Smooth.lambdaMax_pow_le_moment"
+        "Proxigap/Domain/Energy.lean: Smooth.lambdaMax_pow_le_moment",
+        "Proxigap/Domain/Moment.lean: Ea_second_moment_of_le composed with lambdaMax_sq_mul_le gives Lambda_max(a,w) <= sqrt(C(n,a)) for a <= w -- the moment is EXACT there and the bound is still exponential, so the barrier now has a witness rather than a heuristic."
       ]
     },
     "GAP.IDENT": {
@@ -2203,7 +2204,10 @@
       "cluster": "the frontier",
       "scale": "Lemma W measured tight: max |T_j| = 31.902 against 2 sqrt p = 32.062 at p = 257, holds at every point tested. Lemma M4 verified exact and j-independent to 1e-10 at p = 31..257",
       "payoff": "Explains the other lane's 'moments 2 and 4 carry no arithmetic' as a theorem one level down rather than a measurement: at k <= 2 the matching variety IS the permutation locus, so there are no non-paired components at all.",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Moment.lean: Smooth.Ea_second_moment_of_le -- Lemma M4's KIND, formalised. The corpus notes M4 'is the twist-level R_2 = 2n^2 - n'; read the other way that says the exact moment is a consequence of Newton rigidity (E_w injective on sets of size <= w), not of Weil. Sum_chi ||E_a(chi)||^2 = |F|^w C(n,a) exactly for a <= w, from Smooth.census_plancherel plus Ew_inj_of_card_le. Lemma W (|T_j| <= 2 sqrt p) is NOT formalised and needs algebraic geometry mathlib does not have -- see G-BOUNDS in Proxigap/Domain/GAPS.md."
+      ]
     },
     "NEG.V.TERMWISE": {
       "id": "NEG.V.TERMWISE",
@@ -2640,7 +2644,10 @@
       "used_by": [
         "OBJ.EXC.RECORD"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Moment.lean: Smooth.card_large_values_of_le -- the k=2 rung, N(lambda) lambda^2 <= |F|^w C(n,a) for a <= w, unconditionally and with no Weyl-sum input. Smooth.card_large_values_mul_sq_le is the same statement against the true second moment Sum_z h_z^2 at any a. Higher rungs (k > 2) need the pointwise bounds that are absent."
+      ]
     },
     "CZ.EXCHANGE.RATE": {
       "id": "CZ.EXCHANGE.RATE",
@@ -2790,7 +2797,7 @@
       "payoff": "Replaces the uniform-syndrome null used by every PTE census in this corpus with an exact formula, and shows that bounding the PTE surplus and bounding the large values of P are the same problem - so PTE questions cannot be settled independently of Conj:SA-type input",
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Weyl.lean: char_Ew_eq_prod (the bridge -- additivity of E_w gives multiplicativity of chi o E_w), Smooth.Ea / Ea_eq_esymm (E_a(chi) is the a-th elementary symmetric function of the character weights), Smooth.newton_Ea (E_a is an explicit polynomial in the Weyl sums P_chi(1..a)), Smooth.sum_fibreCard_mul_char (the Fourier transform of the fibre census IS E_a), Smooth.census_plancherel (identity (1): Sum_chi E_a E_a^- = |F|^w Sum_z h_z^2), Smooth.norm_Ea_newton_le (the transfer inequality). NO Weyl-sum bound is formalised -- these are the sockets, see G-BOUNDS in Proxigap/Domain/GAPS.md."
+        "Proxigap/Domain/Weyl.lean: char_Ew_eq_prod (the bridge -- additivity of E_w gives multiplicativity of chi o E_w), Smooth.Ea / Ea_eq_esymm (E_a(chi) is the a-th elementary symmetric function of the character weights), Smooth.newton_Ea (E_a is an explicit polynomial in the Weyl sums P_chi(1..a)), Smooth.sum_fibreCard_mul_char (the Fourier transform of the fibre census IS E_a), Smooth.census_plancherel (identity (1): Sum_chi E_a E_a^- = |F|^w Sum_z h_z^2), Smooth.norm_Ea_newton_le (the transfer inequality). Proxigap/Domain/Moment.lean: Smooth.census_norm_sq puts identity (1) in norm form and Smooth.lambdaMax_sq_mul_le closes the chain to Lambda_max. NO POINTWISE Weyl-sum bound is formalised -- newton_Ea and norm_Ea_newton_le are the sockets, see G-BOUNDS in Proxigap/Domain/GAPS.md."
       ]
     },
     "PTE.IDENTITY.REGIME": {

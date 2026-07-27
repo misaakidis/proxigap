@@ -327,19 +327,47 @@ missing infrastructure, this is missing mathematics.
 
 ---
 
-## `G-BOUNDS` **[L]** — no analytic bound is formalized, only the socket for one
+## `G-BOUNDS` **[M, was L]** — the moment input is in; Weil and Deligne are not
 
-`Weyl.lean` says exactly what a Weyl-sum bound buys. It supplies none. The
-corpus's actual analytic inputs — Weil's `|T_j(ξ)| ≤ 2√p` (`SA.WEIL.LEMMAS`),
-the exact fourth moment `Σ_ξ |T_j|⁴ = p²(2(p−1)²−(p−1))` (Lemma M4), Deligne's
-generic saving behind `V.FIXED.D` — are all `[THM]` on paper and absent here.
+`Weyl.lean` said exactly what a Weyl-sum bound buys and supplied none. The
+corpus's analytic inputs are of two distinct kinds, and lumping them together
+is what made this look like one gap:
 
-Formalizing any of them is a substantial project in its own right (Weil needs
-algebraic geometry mathlib does not have in usable form). The honest reading:
-this directory can now *state* conditional theorems of the form "if the Weyl
-sums are bounded by `Λ` then `Λ_max` is bounded by `f(Λ)`", and every such
-theorem will remain conditional until someone formalizes an exponential-sum
-bound.
+| input | kind | status |
+|---|---|---|
+| exact second/fourth moment (Lemma M4, `R_2 = 2n²−n`) | **Newton rigidity** | **formalized** `Moment.lean` |
+| Weil `\|T_j(ξ)\| ≤ 2√p` (`SA.WEIL.LEMMAS`) | algebraic geometry | absent |
+| Deligne generic saving (`V.FIXED.D`) | algebraic geometry | absent |
+
+**Downgraded 2026-07-27** by `Proxigap/Domain/Moment.lean`. The moment input is
+not an estimate at all — the corpus itself calls it "the twist-level
+`R_2 = 2n²−n`", i.e. a consequence of `E_w` being injective below the
+threshold, which `Elimination.Ew_inj_of_card_le` already had. So it costs
+nothing beyond bookkeeping and it is now exact:
+
+```text
+  census_norm_sq            Σ_χ ‖E_a(χ)‖² = |F|^w · Σ_z h_z²      Plancherel, in norms
+  lambdaMax_sq_mul_le       Λ_max(a,w)²·|F|^w ≤ Σ_χ ‖E_a(χ)‖²      the socket, end to end
+  card_large_values_...     N(λ)·λ² ≤ |F|^w · Σ_z h_z²             Chebyshev
+  norm_Ea_le                ‖E_a(χ)‖ ≤ C(n,a)                      the trivial bound
+  sum_fibreCard_sq_of_le    Σ_z h_z² = C(n,a)          for a ≤ w
+  Ea_second_moment_of_le    Σ_χ ‖E_a(χ)‖² = |F|^w·C(n,a)  for a ≤ w
+  card_large_values_of_le   N(λ)·λ² ≤ |F|^w·C(n,a)        for a ≤ w   [CZ.LADDER k=2]
+```
+
+**And the exact value settles what the second moment can do — negatively.**
+Feed `Ea_second_moment_of_le` into `lambdaMax_sq_mul_le` and it returns
+`Λ_max(a,w)² ≤ C(n,a)`, i.e. `Λ_max ≤ √C(n,a)`: exponential. The moment is
+*sharp* in the range where we can compute it and it still cannot see a
+polynomial bound. `T3.MOMENT.BAR` now has a witness rather than a heuristic,
+and the case for a bounded-order-moment programme is closed from the inside.
+
+**What remains** is only the genuinely geometric half. Weil and Deligne need
+étale cohomology / curve-point counts that mathlib does not have in usable
+form; formalizing either is a project on the scale of this whole directory.
+`newton_Ea` and `norm_Ea_newton_le` remain the sockets, and remain empty. The
+severity drops from [L] to [M] because the gap is no longer "no analytic input
+at all" — it is "the input that would beat the trivial bound".
 
 ---
 
