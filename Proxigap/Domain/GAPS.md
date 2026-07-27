@@ -59,13 +59,52 @@ in the cyclic group `(ZMod p)ˣ`, and `Smooth (ZMod p)` — with
 (`exists_large_prime_smooth`). Without `G-SMOOTH` having been closed first this
 step would have had to be redone by hand.
 
+**Sharpened 2026-07-27 — the endpoint, and the proof that that is the end.**
+`not_listBoundHolds_at_half_capacity` closes `δ = 1 − ρ` itself at rate `1/2`,
+so `δ*(1/2) < 1/2` **strictly** (`answer_lt_capacity`). The mechanism is sharper
+than the Singleton family: at the capacity radius the list around `x ↦ x^k` is
+`C(n,k)` — for every `k`-subset `T`, `X^k − σ_T` is a codeword agreeing with
+`x^k` exactly on `T` — and `listSize_at_capacity_le` (the `WorstCase` packing
+bound at `m = k`) matches it, so `C(n,k)` is the true worst case there.
+
+Because `C(n,k)` depends on the **domain** and not the field, the refutation
+needs a family with `n` large relative to `log|F|`. Fermat numbers supply one:
+every odd prime factor of `F_j = 2^{2^j}+1` is `≡ 1 (mod 2^{j+1})`
+(`Nat.pow_pow_add_primeFactors_one_lt`), so `p = minFac F_j` carries a smooth
+domain of size `n = 2^{j+1}` while `p ≤ 2^{n/2}+1`; then `C(n, n/2) > p` by
+`Nat.four_pow_lt_mul_centralBinom`, and the list beats the *whole field*.
+
+**And the ceiling cannot move below the endpoint.** The obstruction is the
+quantifier, and it is decisive. `ListBoundHolds` is `∃ Q₀, ∀ F, Q₀ ≤ |F| → …`,
+so `δ*` is one rational valid for arbitrarily large fields, whereas the
+corrected conjecture's `H_q^{-1}(1−ρ)` is **field-dependent** and tends to
+`1 − ρ` as `q → ∞` (the gap is `Θ(1/log q)`). Both available mechanisms hit the
+same wall:
+
+| mechanism | refutes at `δ = 1−ρ−θ` only when |
+|---|---|
+| counting / covering (average list `≈ q^{n(ρ+H_q(δ)−1)}`) | `θ·log₂ q < H₂(δ)`, i.e. `q` **bounded** |
+| near-capacity towers (`Cartography`) | fixed gap `θ` ⟹ depth `n ≈ 1/θ` ⟹ **constant** list, loses to `ε*·\|F\|` |
+
+So a refutation at any fixed `δ < 1 − ρ` needs super-constant lists at a fixed
+radius strictly below capacity over unboundedly large fields — the exact
+negation of the challenge's positive half. **Sharpening past the endpoint is
+not progress toward the prize; it is the prize.**
+
+**Correction to the repository's framing.** `Proxigap.Bracket` and
+`Proxigap.Cartography` describe the certified tower as witnessing
+`δ* ≤ capacity − Θ(1/log|𝔽|)`. That is real mathematics about a *per-field*
+quantity, but it does not bound the `δ*` of `Proxigap.Challenges`, which is a
+single field-independent rational. Read against that definition the envelope
+degenerates to `δ* ≤ 1 − ρ` — proved here, now with the endpoint excluded.
+
 **What it does not do.** It says nothing inside the open window
 `(1 − √ρ, 1 − ρ)`, which is the actual prize, and the ceiling is *coarse*: the
 corrected conjecture ([Crites–Stewart, ePrint 2025/2046]) puts `δ*` at the
 list-decoding capacity `H_q^{-1}(1−ρ)`, strictly below `1 − ρ`. Refuting there
-needs `Cartography`'s near-capacity towers promoted to a family over growing
-fields — that is the next negative-side target, and it is now the *only* part of
-the ceiling that is missing rather than the whole of it.
+is, by the analysis above, **equivalent to solving the prize negatively** — not
+a cheaper intermediate target. The negative side of `δ*` is therefore closed as
+far as it can be closed without a resolution of the challenge itself.
 
 Standard axioms throughout; **no `native_decide` in the chain**, unlike the
 certified-instance layer.

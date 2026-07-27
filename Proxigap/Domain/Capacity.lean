@@ -61,21 +61,55 @@ take the element of order `2^v` in the cyclic group `(ZMod p)ˣ`, and feed it to
 Definition 2.12.  The arithmetic layer's own domain constructor is what makes
 the family available.
 
-## What this does not do
+## Sharpening: the endpoint, and why that is the end
 
-It does not touch the open window `(1 − √ρ, 1 − ρ)`, which is the actual prize.
-The corrected conjecture ([Crites–Stewart, ePrint 2025/2046]) puts `δ*` at the
-*list-decoding* capacity `H_q^{-1}(1−ρ)`, strictly below `1 − ρ`; refuting there
-needs the near-capacity towers of `Proxigap.Cartography` promoted to a family
-over growing fields, which is not done here.
+`not_listBoundHolds_at_half_capacity` closes the endpoint at rate `1/2`: the
+bound fails **at** `δ = 1 − ρ`, not merely above it, so `δ*(1/2) < 1/2`
+strictly (`answer_lt_capacity`).  The mechanism is different and sharper — at
+the capacity radius the list around `x ↦ x^k` is `C(n, k)`, matching the packing
+upper bound `listSize_at_capacity_le`, so it is the true worst case.
+
+**Below the endpoint the ceiling cannot move, and the obstruction is the
+quantifier.**  `ListBoundHolds` is `∃ Q₀, ∀ F, Q₀ ≤ |F| → …`, so `δ*` is a
+single rational valid for **arbitrarily large fields**.  The corrected
+conjecture ([Crites–Stewart, ePrint 2025/2046]) puts `δ*` at the *list-decoding*
+capacity `H_q^{-1}(1−ρ)`, but that quantity is **field-dependent** and
+`H_q^{-1}(1−ρ) → 1 − ρ` as `q → ∞`: the gap is `Θ(1/log q)`.  A field-dependent
+radius cannot bound a field-independent `δ*`.
+
+Both available mechanisms hit the same wall, for the same reason:
+
+* *Counting / covering.*  The average list over all received words is
+  `≈ q^{n(ρ + H_q(δ) − 1)}`, so a refutation at `δ = 1 − ρ − θ` needs
+  `θ·log₂ q < H₂(δ)` — i.e. `q` **bounded** in terms of `θ`.  It cannot supply
+  arbitrarily large fields.
+* *Near-capacity towers* (`Proxigap.Cartography`).  Lists of size `2^{Θ(n)}` at
+  gap `Θ(1/n)` to capacity.  At a *fixed* gap `θ` the tower has fixed depth
+  `n ≈ 1/θ`, hence a **constant** list, which loses to the `ε*·|F|` budget once
+  `|F|` is large.  This is also why the tower over the single field 𝔽₁₉₃ cannot
+  refute the predicate at all.
+
+So a refutation at any fixed `δ < 1 − ρ` requires a family with **super-constant
+lists at a fixed radius strictly below capacity, over unboundedly large
+fields** — which is exactly the negation of the challenge's positive half.
+**Sharpening the ceiling past the endpoint is not a step toward solving the
+prize; it is solving it.**
+
+Consequence for the repository's own framing: a bound of the shape
+`δ* ≤ capacity − Θ(1/log|F|)` (`Proxigap.Bracket`, `Proxigap.Cartography`) is
+real mathematics about a *per-field* quantity, but it does not bound the `δ*` of
+`Proxigap.Challenges`.  Read against that definition it degenerates to
+`δ* ≤ 1 − ρ`, which is what is proved here — now with the endpoint excluded.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 -/
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Locator
+import Proxigap.Domain.WorstCase
 import Proxigap.Challenges
 import Proxigap.ParameterCard
 import Mathlib.NumberTheory.PrimesCongruentOne
+import Mathlib.NumberTheory.Fermat
 
 namespace Proxigap.Domain
 
@@ -235,14 +269,10 @@ end List
 of unity in `ZMod p` — hence a `Smooth (ZMod p)` domain of size `2^v` inside a
 field of size `> Q`.  This is what makes the refutation survive the
 `∃ Q₀, ∀ F, Q₀ ≤ |F|` prefix of `ListBoundHolds`. -/
-theorem exists_large_prime_smooth (v Q : ℕ) :
-    ∃ p : ℕ, ∃ hp : p.Prime, Q < p ∧
-      ∃ g : ZMod p, letI := Fact.mk hp; IsPrimitiveRoot g (2 ^ v) := by
-  obtain ⟨p, hp, hpQ, hpmod⟩ :=
-    Nat.exists_prime_gt_modEq_one (k := 2 ^ v) (max Q 1) (by positivity)
-  refine ⟨p, hp, lt_of_le_of_lt (le_max_left _ _) hpQ, ?_⟩
+theorem exists_primitiveRoot_of_dvd {p : ℕ} (hp : p.Prime) {v : ℕ}
+    (hdvd : 2 ^ v ∣ p - 1) :
+    ∃ g : ZMod p, letI := Fact.mk hp; IsPrimitiveRoot g (2 ^ v) := by
   haveI : Fact p.Prime := ⟨hp⟩
-  have hdvd : 2 ^ v ∣ p - 1 := (Nat.modEq_iff_dvd' hp.one_lt.le).mp hpmod.symm
   obtain ⟨g, hg⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := (ZMod p)ˣ)
   have hcard : Nat.card (ZMod p)ˣ = p - 1 := by
     rw [Nat.card_eq_fintype_card, ZMod.card_units p]
@@ -254,6 +284,14 @@ theorem exists_large_prime_smooth (v Q : ℕ) :
     rwa [orderOf_pow_orderOf_div hne hdvd'] at h
   exact ⟨((g ^ (orderOf g / 2 ^ v) : (ZMod p)ˣ) : ZMod p),
     IsPrimitiveRoot.coe_units_iff.mpr hprim⟩
+
+theorem exists_large_prime_smooth (v Q : ℕ) :
+    ∃ p : ℕ, ∃ hp : p.Prime, Q < p ∧
+      ∃ g : ZMod p, letI := Fact.mk hp; IsPrimitiveRoot g (2 ^ v) := by
+  obtain ⟨p, hp, hpQ, hpmod⟩ :=
+    Nat.exists_prime_gt_modEq_one (k := 2 ^ v) (max Q 1) (by positivity)
+  exact ⟨p, hp, lt_of_le_of_lt (le_max_left _ _) hpQ,
+    exists_primitiveRoot_of_dvd hp ((Nat.modEq_iff_dvd' hp.one_lt.le).mp hpmod.symm)⟩
 
 /-! ## 4. The negative half -/
 
@@ -390,5 +428,300 @@ theorem listBoundHolds_bracket (s m : ℕ) (hm : 0 < m) (δ : ℚ)
     hδ0 hδ1 hJ
   rw [div_le_one (by positivity)]
   exact one_le_pow₀ (by norm_num)
+
+/-! ## 6. At the capacity radius exactly: the list is `C(n, k)` -/
+
+section AtCapacity
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+/-- The received word `x ↦ x^k` — one degree above the code. -/
+def capacityWord (L : Finset F) (k : ℕ) : ↥L → F := fun i => (i : F) ^ k
+
+/-- For a `k`-subset `T`, the codeword `X^k − σ_T`.  Both terms are monic of
+degree `k`, so the difference has degree `< k` and lies in `RS[F, L, k]`; and it
+agrees with `x^k` exactly on `T`. -/
+noncomputable def capacityCodeword (L : Finset F) (k : ℕ) (T : Finset F) : ↥L → F :=
+  fun i => ((Polynomial.X ^ k - Proxigap.locator T : Polynomial F)).eval (i : F)
+
+omit [Fintype F] [DecidableEq F] in
+theorem capacityCodeword_mem {L T : Finset F} {k : ℕ} (hT : T.card = k) :
+    capacityCodeword L k T ∈ Proxigap.RSCode F L k := by
+  refine ⟨Polynomial.X ^ k - Proxigap.locator T, ?_, fun _ => rfl⟩
+  have hX : (Polynomial.X ^ k : Polynomial F).degree = (k : WithBot ℕ) :=
+    Polynomial.degree_X_pow k
+  have hL : (Proxigap.locator T).degree = (k : WithBot ℕ) := by rw [degree_locator, hT]
+  have hlc : (Polynomial.X ^ k : Polynomial F).leadingCoeff
+      = (Proxigap.locator T).leadingCoeff := by
+    rw [(Polynomial.monic_X_pow k : (Polynomial.X ^ k : Polynomial F).Monic),
+      (Proxigap.Domain.locator_monic T)]
+  have h := Polynomial.degree_sub_lt (hX.trans hL.symm)
+    (Polynomial.monic_X_pow (R := F) k).ne_zero hlc
+  rwa [hX] at h
+
+omit [Fintype F] [DecidableEq F] in
+/-- **The agreement set is `T` on the nose.** -/
+theorem capacityWord_eq_iff {L T : Finset F} {k : ℕ} (i : ↥L) :
+    capacityWord L k i = capacityCodeword L k T i ↔ (i : F) ∈ T := by
+  rw [capacityWord, capacityCodeword]
+  simp only [Polynomial.eval_sub, Polynomial.eval_pow, Polynomial.eval_X]
+  rw [eq_comm, sub_eq_self]
+  exact Proxigap.locator_eval_eq_zero_iff T _
+
+omit [Fintype F] in
+theorem card_ne_capacityCodeword {L T : Finset F} {k : ℕ} (hTL : T ⊆ L) (hT : T.card = k) :
+    ((univ : Finset ↥L).filter
+        fun i : ↥L => capacityWord L k i ≠ capacityCodeword L k T i).card = L.card - k := by
+  classical
+  have hcong : ((univ : Finset ↥L).filter
+      fun i : ↥L => capacityWord L k i = capacityCodeword L k T i)
+      = (univ : Finset ↥L).filter fun i : ↥L => (i : F) ∈ T :=
+    Finset.filter_congr fun i _ => by rw [capacityWord_eq_iff i]
+  have hsplit := Finset.card_filter_add_card_filter_not
+    (s := (univ : Finset ↥L))
+    (p := fun i : ↥L => capacityWord L k i = capacityCodeword L k T i)
+  rw [hcong, card_univ_filter_mem hTL, hT, Finset.card_univ, Fintype.card_coe] at hsplit
+  have hle : k ≤ L.card := hT ▸ Finset.card_le_card hTL
+  have : ((univ : Finset ↥L).filter
+      fun i : ↥L => ¬ capacityWord L k i = capacityCodeword L k T i).card = L.card - k := by
+    omega
+  simpa [ne_eq] using this
+
+omit [Fintype F] [DecidableEq F] in
+/-- Distinct `k`-subsets give distinct codewords: `T` is recovered as the
+agreement set. -/
+theorem capacityCodeword_injOn {L : Finset F} {k : ℕ} {T T' : Finset F}
+    (hTL : T ⊆ L) (hTL' : T' ⊆ L)
+    (h : capacityCodeword L k T = capacityCodeword L k T') : T = T' := by
+  ext x
+  constructor
+  · intro hx
+    have := (capacityWord_eq_iff (L := L) (T := T) (k := k) ⟨x, hTL hx⟩).mpr hx
+    rw [h] at this
+    exact (capacityWord_eq_iff (L := L) (T := T') (k := k) ⟨x, hTL hx⟩).mp this
+  · intro hx
+    have := (capacityWord_eq_iff (L := L) (T := T') (k := k) ⟨x, hTL' hx⟩).mpr hx
+    rw [← h] at this
+    exact (capacityWord_eq_iff (L := L) (T := T) (k := k) ⟨x, hTL' hx⟩).mp this
+
+/-- **The list at the capacity radius has `C(n, k)` members.**
+
+Take the received word `x ↦ x^k`.  For *every* `k`-subset `T` of the domain,
+`X^k − σ_T` is a codeword agreeing with it exactly on `T`, hence at relative
+distance exactly `(n−k)/n = 1 − ρ`.  Distinct `T` give distinct codewords, so
+
+```text
+        |Λ(RS[F, L, k], (n−k)/n, x^k)|  ≥  C(n, k) .
+```
+
+`listSize_at_capacity_le` below gives the matching upper bound `|Λ| ≤ C(n,k)`
+for *every* received word (the packing bound of `WorstCase` at `m = k`), so on
+the base code the capacity-radius worst case is exactly `C(n,k)`, attained by
+`x^k`.
+
+**The value depends only on `n` and `k` — not on the field.**  That is precisely
+why this construction closes the endpoint `δ = 1 − ρ` and cannot be pushed below
+it: a refutation at a *fixed* `δ < 1 − ρ` would need lists growing with `|F|` at
+a fixed radius strictly inside the window, which is the grand challenge itself. -/
+theorem choose_le_listSize_interleave_capacity {L : Finset F} {k m : ℕ} {δ : ℚ}
+    (hm : 0 < m) (hLpos : 0 < L.card)
+    (hδ : ((L.card - k : ℕ) : ℚ) / (L.card : ℚ) ≤ δ) :
+    L.card.choose k
+      ≤ Proxigap.listSize (Proxigap.interleave (Proxigap.RSCode F L k) m) δ
+          (fun i _ => capacityWord L k i) := by
+  classical
+  set u : Finset F → (↥L → Fin m → F) :=
+    fun T _i _j => capacityCodeword L k T _i with hu
+  set P : Finset (Finset F) := L.powersetCard k with hP
+  have hmemP : ∀ T ∈ P, T ⊆ L ∧ T.card = k := by
+    intro T hT; exact Finset.mem_powersetCard.mp hT
+  have hmem : ∀ T ∈ P, u T ∈ Proxigap.interleave (Proxigap.RSCode F L k) m := by
+    intro T hT _j
+    exact capacityCodeword_mem (hmemP T hT).2
+  have hdist : ∀ T ∈ P,
+      Proxigap.relDist (fun i _ => capacityWord L k i) (u T) ≤ δ := by
+    intro T hT
+    obtain ⟨hTL, hTcard⟩ := hmemP T hT
+    have hcardι : Fintype.card ↥L = L.card := Fintype.card_coe L
+    have hfe : ((univ : Finset ↥L).filter
+        fun i : ↥L => (fun i : ↥L => fun _ : Fin m => capacityWord L k i) i ≠ u T i)
+        = (univ : Finset ↥L).filter
+            fun i : ↥L => capacityWord L k i ≠ capacityCodeword L k T i := by
+      refine Finset.filter_congr fun i _ => ?_
+      constructor
+      · intro hne heq; exact hne (funext fun _ => heq)
+      · intro hne heq; exact hne (congrFun heq ⟨0, hm⟩)
+    have hcount : ((univ : Finset ↥L).filter
+        fun i : ↥L => (fun i : ↥L => fun _ : Fin m => capacityWord L k i) i ≠ u T i).card
+        ≤ L.card - k := by
+      rw [hfe, card_ne_capacityCodeword hTL hTcard]
+    rw [Proxigap.relDist_eq_div, hcardι]
+    have hLQ : (0 : ℚ) < (L.card : ℚ) := by exact_mod_cast hLpos
+    have hnum : ((((univ : Finset ↥L).filter
+        fun i : ↥L => (fun i : ↥L => fun _ : Fin m => capacityWord L k i) i ≠ u T i).card : ℕ) : ℚ)
+        ≤ ((L.card - k : ℕ) : ℚ) := by exact_mod_cast hcount
+    calc ((((univ : Finset ↥L).filter
+          fun i : ↥L => (fun i : ↥L => fun _ : Fin m => capacityWord L k i) i ≠ u T i).card : ℕ) : ℚ)
+            / (L.card : ℚ)
+        ≤ ((L.card - k : ℕ) : ℚ) / (L.card : ℚ) := by gcongr
+      _ ≤ δ := hδ
+  set T₀ : Finset (↥L → Fin m → F) := P.image u with hT₀
+  have hT₀card : T₀.card = L.card.choose k := by
+    rw [hT₀, Finset.card_image_of_injOn, hP, Finset.card_powersetCard]
+    intro T hT T' hT' heq
+    exact capacityCodeword_injOn (hmemP T hT).1 (hmemP T' hT').1 (funext fun i =>
+      congrFun (congrFun heq i) ⟨0, hm⟩)
+  have hsub : (↑T₀ : Set (↥L → Fin m → F))
+      ⊆ {c ∈ Proxigap.interleave (Proxigap.RSCode F L k) m |
+          Proxigap.relDist (fun i _ => capacityWord L k i) c ≤ δ} := by
+    intro c hc
+    obtain ⟨T, hT, rfl⟩ := Finset.mem_image.mp (Finset.mem_coe.mp hc)
+    exact ⟨hmem T hT, hdist T hT⟩
+  calc L.card.choose k = (↑T₀ : Set (↥L → Fin m → F)).ncard := by
+        rw [Set.ncard_coe_finset, hT₀card]
+    _ ≤ _ := Set.ncard_le_ncard hsub (Set.toFinite _)
+
+/-- **The matching upper bound.**  `WorstCase.listSize_mul_choose_le` at `m = k`:
+at the capacity radius every received word has `|Λ| ≤ C(n,k)`.  Together with
+`choose_le_listSize_interleave_capacity` this pins the capacity-radius worst
+case at `C(n,k)` exactly. -/
+theorem listSize_at_capacity_le (D : Smooth F) {k : ℕ} (hk : k ≤ D.n)
+    (f : ↥D.pts → F) :
+    Proxigap.listSize (Proxigap.RSCode F D.pts k)
+        (((D.n - k : ℕ) : ℚ) / (D.n : ℚ)) f ≤ D.n.choose k := by
+  have h := D.listSize_mul_choose_le (k := k) (m := k) hk f
+  rwa [Nat.choose_self, mul_one] at h
+
+end AtCapacity
+
+/-! ## 7. The endpoint: the bound fails *at* Shannon capacity -/
+
+/-- **The bound fails at `δ = 1 − ρ` itself**, at rate `ρ = 1/2` and every
+interleaving `m ≥ 1`.  Hence `δ*(1/2) < 1/2` **strictly**, sharpening
+`answer_le_capacity`.
+
+The mechanism is `choose_le_listSize_interleave_capacity`: the list is `C(n,k)`,
+which depends on the domain and **not** on the field, so a refutation needs a
+family in which the domain is large relative to the field.  Fermat numbers
+supply one: every odd prime factor of `F_j = 2^{2^j} + 1` is `≡ 1 (mod 2^{j+1})`
+(`Nat.pow_pow_add_primeFactors_one_lt`), so `p = minFac F_j` carries a smooth
+domain of size `n = 2^{j+1}` while `p ≤ 2^{2^j} + 1 = 2^{n/2} + 1`.  Then
+`C(n, n/2) > 2^{n − j} > p` by `Nat.four_pow_lt_mul_centralBinom`, and the list
+beats the whole field, let alone `ε*·|F|`. -/
+theorem not_listBoundHolds_at_half_capacity (m : ℕ) (hm : 0 < m) :
+    ¬ Proxigap.ListBoundHolds (1 / 2 : ℚ) m (1 / 2 : ℚ) Proxigap.εstar := by
+  rintro ⟨Q₀, hQ⟩
+  -- a Fermat index large enough that the prime factor exceeds `Q₀`
+  obtain ⟨j, hj⟩ : ∃ j : ℕ, Q₀ < 2 ^ (j + 1) ∧ 2 ≤ j := by
+    refine ⟨max Q₀ 2, ?_, le_max_right _ _⟩
+    exact lt_of_le_of_lt (le_max_left Q₀ 2) (Nat.lt_two_pow_self.trans_le
+      (Nat.pow_le_pow_right (by norm_num) (Nat.le_succ _)))
+  obtain ⟨hjQ, hj2⟩ := hj
+  set p := (Nat.fermatNumber j).minFac with hpdef
+  have hFpos : 0 < Nat.fermatNumber j :=
+    lt_of_lt_of_le (by norm_num) (Nat.three_le_fermatNumber j)
+  have hp : p.Prime := Nat.minFac_prime (Nat.fermatNumber_ne_one j)
+  have hpdvd : p ∣ 2 ^ 2 ^ j + 1 := Nat.minFac_dvd _
+  have hp2 : p ≠ 2 := by
+    intro h
+    have : (2 : ℕ) ∣ Nat.fermatNumber j := h ▸ Nat.minFac_dvd _
+    exact (Nat.not_even_iff_odd.mpr (Nat.odd_fermatNumber j)) (even_iff_two_dvd.mpr this)
+  have hple : p ≤ 2 ^ 2 ^ j + 1 := Nat.minFac_le hFpos
+  clear_value p
+  obtain ⟨c, hc⟩ := Nat.pow_pow_add_primeFactors_one_lt hp hp2 hpdvd
+  have hcpos : 0 < c := by
+    rcases Nat.eq_zero_or_pos c with rfl | h
+    · simp at hc; exact absurd hc hp.one_lt.ne'
+    · exact h
+  have hdvd : 2 ^ (j + 1) ∣ p - 1 := ⟨c, by rw [hc, Nat.add_sub_cancel]; ring⟩
+  have hpgt : Q₀ < p := by
+    have h1 : 1 * 2 ^ (j + 1) ≤ c * 2 ^ (j + 1) := Nat.mul_le_mul (by omega) (le_refl _)
+    rw [one_mul] at h1
+    omega
+  -- the field and the domain
+  haveI : Fact p.Prime := ⟨hp⟩
+  haveI : NeZero p := ⟨hp.ne_zero⟩
+  obtain ⟨g, hg⟩ := exists_primitiveRoot_of_dvd hp hdvd
+  set D : Smooth (ZMod p) := ⟨j + 1, g, hg⟩ with hD
+  have hcardL : D.pts.card = 2 ^ (j + 1) := by rw [D.card_pts]; rfl
+  have hcardF : Fintype.card (ZMod p) = p := ZMod.card p
+  -- the list is the central binomial coefficient, and it beats the field
+  have hlist := choose_le_listSize_interleave_capacity (F := ZMod p) (L := D.pts)
+    (k := 2 ^ j) (m := m) (δ := (1 / 2 : ℚ)) hm
+    (by rw [hcardL]; positivity)
+    (by rw [hcardL]
+        have h1 : (2 : ℕ) ^ (j + 1) - 2 ^ j = 2 ^ j := by
+          rw [pow_succ]; omega
+        rw [h1, pow_succ]
+        push_cast
+        have key : ((2 : ℚ) ^ j) / ((2 : ℚ) ^ j * 2) = 1 / 2 := by
+          field_simp
+        exact le_of_eq key)
+  -- `C(2^{j+1}, 2^j) > p`
+  have hbinom : p < (2 ^ (j + 1)).choose (2 ^ j) := by
+    have hbig : (4 : ℕ) ≤ 2 ^ j := by
+      calc (4 : ℕ) = 2 ^ 2 := by norm_num
+        _ ≤ 2 ^ j := Nat.pow_le_pow_right (by norm_num) hj2
+    have h4 := Nat.four_pow_lt_mul_centralBinom (2 ^ j) hbig
+    have hcb : Nat.centralBinom (2 ^ j) = (2 ^ (j + 1)).choose (2 ^ j) := by
+      rw [Nat.centralBinom]
+      congr 1
+      rw [pow_succ]
+      ring
+    rw [hcb] at h4
+    have h44 : (4 : ℕ) ^ 2 ^ j = 2 ^ 2 ^ j * 2 ^ 2 ^ j := by
+      rw [show (4 : ℕ) = 2 * 2 by norm_num, mul_pow]
+    have hjlt : 2 ^ j * 2 ≤ 2 ^ 2 ^ j := by
+      have : j + 1 ≤ 2 ^ j := Nat.lt_two_pow_self
+      calc 2 ^ j * 2 = 2 ^ (j + 1) := by rw [pow_succ]
+        _ ≤ 2 ^ 2 ^ j := Nat.pow_le_pow_right (by norm_num) this
+    -- `2^j * C > 4^{2^j} = 2^{2^j} * 2^{2^j} ≥ 2^{2^j} * (2^j * 2)`
+    have hstep : 2 ^ 2 ^ j * (2 ^ j * 2) ≤ (4 : ℕ) ^ 2 ^ j := by
+      rw [h44]
+      exact Nat.mul_le_mul (le_refl (2 ^ 2 ^ j)) hjlt
+    have hchain : 2 ^ 2 ^ j * (2 ^ j * 2) < 2 ^ j * (2 ^ (j + 1)).choose (2 ^ j) :=
+      lt_of_le_of_lt hstep h4
+    have hkey : 2 ^ 2 ^ j * 2 < (2 ^ (j + 1)).choose (2 ^ j) := by
+      by_contra hcon
+      rw [not_lt] at hcon
+      have h5 : 2 ^ j * (2 ^ (j + 1)).choose (2 ^ j) ≤ 2 ^ j * (2 ^ 2 ^ j * 2) :=
+        Nat.mul_le_mul (le_refl (2 ^ j)) hcon
+      have heq : 2 ^ 2 ^ j * (2 ^ j * 2) = 2 ^ j * (2 ^ 2 ^ j * 2) := by ring
+      omega
+    have hdbl : 2 ^ 2 ^ j * 2 = 2 ^ 2 ^ j + 2 ^ 2 ^ j := by ring
+    have hone : 1 ≤ 2 ^ 2 ^ j := Nat.one_le_two_pow
+    omega
+  -- and the challenge would cap it at `ε*·p < p`
+  have hle := hQ (ZMod p) (by rw [hcardF]; exact hpgt.le) D.pts D.isSmoothDomain (2 ^ j)
+    (by rw [hcardL]; push_cast; rw [pow_succ]; ring)
+    (fun i _ => capacityWord D.pts (2 ^ j) i)
+  rw [hcardL] at hlist
+  have hbinomQ : (((2 ^ (j + 1)).choose (2 ^ j) : ℕ) : ℚ)
+      ≤ (Proxigap.listSize (Proxigap.interleave (Proxigap.RSCode (ZMod p) D.pts (2 ^ j)) m)
+          (1 / 2 : ℚ) (fun i _ => capacityWord D.pts (2 ^ j) i) : ℚ) := by
+    exact_mod_cast hlist
+  have hpQ : (p : ℚ) < (((2 ^ (j + 1)).choose (2 ^ j) : ℕ) : ℚ) := by exact_mod_cast hbinom
+  have hFQ : (0 : ℚ) < (Fintype.card (ZMod p) : ℚ) := by
+    rw [hcardF]; exact_mod_cast hp.pos
+  have hε1 : Proxigap.εstar < 1 := by unfold Proxigap.εstar; norm_num
+  have hεlt : Proxigap.εstar * (Fintype.card (ZMod p) : ℚ)
+      < (Fintype.card (ZMod p) : ℚ) := by nlinarith [hFQ, hε1]
+  rw [hcardF] at hεlt hFQ hle
+  linarith [hbinomQ, hle, hεlt, hpQ]
+
+/-- **`δ*(1/2) < 1/2` strictly.**  Sharpens `answer_le_capacity` at rate `1/2`
+from `≤` to `<`: the challenge bound already fails *at* Shannon capacity. -/
+theorem answer_lt_capacity (m : ℕ) (hm : 0 < m) {δstar : ℚ}
+    (h : Proxigap.GrandListChallengeAnswer (1 / 2 : ℚ) m δstar) :
+    δstar < 1 / 2 := by
+  rcases lt_or_ge δstar (1 / 2 : ℚ) with hlt | hge
+  · exact hlt
+  · exfalso
+    rcases eq_or_lt_of_le hge with heq | hgt
+    · exact not_listBoundHolds_at_half_capacity m hm (heq ▸ h.1)
+    · exact not_listBoundHolds_at_half_capacity m hm
+        (absurd h.1 (by
+          have : (1 : ℚ) - 1 / 2 ^ 1 < δstar := by norm_num; linarith
+          exact not_listBoundHolds_of_gt_capacity 1 m δstar hm (by norm_num; linarith)))
 
 end Proxigap.Domain

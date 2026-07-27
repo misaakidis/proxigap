@@ -49,7 +49,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f` — the first bound on the actual challenge quantity | `G-WORSTCASE` |
 | `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
-| `Capacity` | `¬ ListBoundHolds` above `1 − ρ` — the **negative half** of the prize; the two-sided bracket | `G-NEGATIVE` |
+| `Capacity` | `¬ ListBoundHolds` at and above `1 − ρ` — the **negative half** of the prize; the two-sided bracket | `G-NEGATIVE` |
 | `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, the condensate realised, and a closed numeric bracket | — |
 
 ## The four results worth naming
@@ -118,7 +118,14 @@ first `¬ ListBoundHolds` in the repository: above Shannon capacity the list
 around the **zero word** already contains the `|F|` codewords `λ·∏_{x∈S}(X−x)`,
 against a budget of `2^{-128}|F|`. With the Johnson half that gives
 `1 − √ρ ≤ δ*(ρ) ≤ 1 − ρ` — `0.293 ≤ δ* ≤ 0.5` at rate `1/2` — in the
-challenge's own vocabulary, on standard axioms, with no `native_decide`.
+challenge's own vocabulary, on standard axioms, with no `native_decide`. The
+endpoint is excluded too: at the capacity radius the list around `x ↦ x^k` is
+exactly `C(n,k)` (`choose_le_listSize_interleave_capacity` and
+`listSize_at_capacity_le`), and Fermat prime factors give a family where that
+beats the whole field, so `δ*(1/2) < 1/2` **strictly**. Below the endpoint the
+ceiling cannot move: `δ*` is field-independent while list-decoding capacity
+`H_q^{-1}(1−ρ)` is not, and sharpening past `1 − ρ` is equivalent to solving the
+prize. See `G-NEGATIVE`.
 
 **`t`-block elimination is unconditional, and its ceiling is one block**
 (`Averaging.lean`). The missing averaging step is a double count over

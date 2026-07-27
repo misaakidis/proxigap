@@ -725,3 +725,82 @@ conjecture puts `δ*` at list-decoding capacity `H_q^{-1}(1−ρ)`, strictly bel
 But the shape of the remaining work has changed from "no ceiling exists" to
 "the ceiling is off by the `Θ(1/log q)` that `Cartography` already measures",
 and that is a target rather than a void.
+
+---
+
+## 19. The ceiling has an endpoint and a wall, and the wall is the quantifier
+
+The obvious next move after `δ* ≤ 1 − ρ` was to sharpen it to the *list-decoding*
+capacity `H_q^{-1}(1−ρ)`, which the corrected conjecture ([Crites–Stewart,
+ePrint 2025/2046]) names and which `Proxigap.Cartography`'s certified tower
+already measures at `Θ(1/log q)` below Shannon. Attempting it produced one
+genuine sharpening and one hard no.
+
+### The sharpening: the endpoint is not admissible either
+
+At the capacity radius exactly, take the received word `x ↦ x^k`. For **every**
+`k`-subset `T` of the domain, `X^k − σ_T` has degree `< k` (both terms are monic
+of degree `k`) and agrees with `x^k` exactly on `T`. So
+
+```text
+        |Λ(RS_k, (n−k)/n, x^k)|  ≥  C(n, k) ,
+```
+
+and `WorstCase`'s packing bound at `m = k` gives `≤ C(n,k)` for every received
+word, so `C(n,k)` is the exact worst case there. Hence `δ*(1/2) < 1/2` strictly.
+
+The construction needed a family with the **domain large relative to the field**,
+because `C(n,k)` knows nothing about `|F|`. Fermat numbers give it: every odd
+prime factor of `2^{2^j}+1` is `≡ 1 mod 2^{j+1}`, so `minFac F_j` carries a
+smooth domain of size `n = 2^{j+1}` while the field is at most `2^{n/2}+1`, and
+`C(n,n/2) > 2^{n−j} > |F|`. The list beats the entire field, never mind
+`2^{-128}|F|`.
+
+### The wall: `δ*` is field-independent and `H_q^{-1}(1−ρ)` is not
+
+`ListBoundHolds` reads `∃ Q₀, ∀ F, Q₀ ≤ |F| → …`. So `δ*` is **one rational**
+that must work for arbitrarily large fields. But `H_q^{-1}(1−ρ) → 1−ρ` as
+`q → ∞`; the whole gap is `Θ(1/log q)`. **A field-dependent radius cannot bound
+a field-independent constant.**
+
+Both mechanisms available hit it identically:
+
+```text
+   counting / covering   avg list ≈ q^{n(ρ + H_q(δ) − 1)}
+                         refutes at δ = 1−ρ−θ only if θ·log₂ q < H₂(δ)
+                         ⟹ q is BOUNDED in terms of θ
+
+   Cartography towers    lists 2^{Θ(n)} at gap Θ(1/n)
+                         at fixed gap θ the depth is n ≈ 1/θ, so the list is a
+                         CONSTANT — and loses to ε*·|F| once |F| is large
+```
+
+The second line also explains, in one sentence, why the certified tower over
+𝔽₁₉₃ was never going to refute the predicate: not because 193 is small, but
+because a fixed gap forces a fixed depth forces a fixed list.
+
+So a refutation at any fixed `δ < 1 − ρ` needs **super-constant lists at a fixed
+radius strictly below capacity over unboundedly large fields** — which is
+verbatim the negation of the challenge's positive half. Sharpening the ceiling
+past the endpoint is not a step toward the prize. It *is* the prize.
+
+### A correction to the repository's own framing
+
+`Proxigap.Bracket` and `Proxigap.Cartography` both describe the tower as
+witnessing `δ*(ρ) ≤ capacity(ρ) − Θ(1/log|𝔽|)`, and `Bracket`'s docstring
+presents that as one side of a bracket on the open `δ*`. Against the repo's own
+`Challenges.lean` definition it is not: `δ*` there is a single rational and the
+envelope degenerates to `δ* ≤ 1 − ρ` as the field grows. The `Θ(1/log|𝔽|)`
+statement is true and interesting about a per-field quantity; it is not a bound
+on the prize's `δ*`. Worth stating plainly, because the two readings differ by
+exactly the amount everyone cares about.
+
+### The methodological point
+
+Three sessions running, the useful move has been to take the formal statement
+literally and see what its quantifiers actually permit. `G-SMOOTH` looked like
+housekeeping and was load-bearing; `G-AVERAGING` looked like an errand and
+retired a route; here the `∀ F` prefix — a detail of how the prize was
+formalized — turns out to determine what can be proved about `δ*` at all. The
+formal statement is not a transcription of the informal one, and the differences
+are where the content is.
