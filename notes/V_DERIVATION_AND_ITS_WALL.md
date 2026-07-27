@@ -272,3 +272,77 @@ measured "annealed dominates" band runs to `d ≈ 21` — the right order.
 | `N_k`/`D_k` crossover at `n = (k!p²)^{1/k}`; `k=3` gives `1.817p^{2/3}`, measured `288` vs `290` | **[THM]** + verified |
 | at `n ≈ √p` the annealed term is **negligible**; `(V)` there is `R_k = D_k(1+o(1))` = `Conj:SA` | **[CORRECTION]** to §1–4 framing |
 | the expansion reaches `d < p^{(k−3/2)/(2k−1)} → p^{1/2}` from below, never arriving | **[DERIV]** + order-checked |
+
+---
+
+# 8. `[CORRECTION]` The large sieve I named was the wrong inequality — and the right one is spectral
+
+I proposed as the missing input a large sieve for the Mellin transforms themselves,
+`Σ_{j∈H^⊥}|Σ_ξ a_ξ T_j(ξ)|² ≪ Δ Σ|a_ξ|²`. **That inequality is an identity and it is vacuous:**
+
+```text
+   Sum_xi T_j conj(T_j')  =  Sum_{a,b} rho^j(a) rho^{-j'}(b) Sum_xi e_p(xi_1(a-b) + xi_2(a^2-b^2))
+                          =  p^2 Sum_{a=b} rho^{j-j'}(a)  =  p^2 (p-1) delta_{j,j'} .
+```
+
+**The twist channels are exactly orthogonal in `L²(ξ)`.** Verified at `d = 3…12`: diagonal equals
+`p²(p−1)` on the nose, maximum off-diagonal `10^{−11}`. There is nothing to prove at this level, so
+no theorem about it can be the missing ingredient.
+
+## The right statement, one tensor power up
+
+`P^k = d^{−k}Σ_J m(J)P_J` with `P_J = ∏_i T_{J_i}`, so with `G(J;K) = Σ_ξ P_J \bar P_K = p²F(J;K)`,
+
+```text
+   p^2 R_k  =  d^{-2k} * c* G c ,      c_J = m(J) ,
+```
+
+and since `Σ_J m(J)² ≈ k! d^k` and the target is `R_k ≈ k! n^k = k!((p−1)/d)^k`, what `(V)` needs is
+
+```text
+   lambda_max( G' )   ~   max_{J != 0} G(J;J)   ~   p^{k+2} ,      G' = G with the trivial twist removed.
+```
+
+> ### `(V)` **is almost-orthogonality of the `k`-fold twist products**: the Gram's largest eigenvalue
+> must be comparable to its own diagonal, once the trivial twist `J = 0` (which carries the annealed
+> term, `G(0;0) ≈ p^{2k}`) is split off. That is a concrete spectral bound on an explicit Hermitian
+> matrix — not "large monodromy", and not a sieve for the `T_j`.
+
+### `[MEASURED]` And it holds, with constant one
+
+`λ_max(G')/max_{J≠0}G(J;J)`, over `d = 3,4,5,6,8,10,12` and primes to `p = 877`:
+
+| `k` | ratio at the largest `p` | scaling in `p` | scaling in `d` |
+|---|---|---|---|
+| 2 | `1.0000 – 1.0008` | `p^{−0.005}` … `p^{+0.000}` | none |
+| 3 | `1.0001 – 1.0233` | `p^{−0.081}` … `p^{−0.005}` | none |
+
+And the third piece — the **trivial-twist cross row** `Σ_{J≠0} m(J)G(0;J)`, which the selection rule
+already restricts to `‖J‖ ≡ 0` — contributes **`10^{−3}` to `10^{−6}` of `D_k`**, i.e. between
+`10³` and `10⁶` times *better* than its Cauchy–Schwarz bound.
+
+> ### `[FINDING]` All three pieces of the twist expansion are measured to be exactly what `(V)`
+> requires, with absolute constants, at every `(d,p)` tested.
+
+### `[THE WALL, in spectral form]` — and why the measurement cannot be extrapolated
+
+Off-diagonal entries of `G'` have size `≈ p^{k+3/2}` against a diagonal `≈ p^{k+2}` — ratio
+`p^{−1/2}` — and each row has `≈ M/d` of them, `M = C(d+k−1,k)`. Gershgorin therefore gives
+`λ_max ≤ diag·(1 + (M/d)p^{−1/2})`, which is `≈ diag` **only when `M/d ≪ √p`**. At `d = 12, k = 3`
+that is `≈ 30 ≪ 29` — borderline, and the measurement sits right there. At the deployed `d ≈ √p`,
+`M/d ≈ p/6 ≫ √p`, and **Gershgorin provably fails**.
+
+> So the measured `λ_max ≈ diag` is, at small `d`, explained by *size control alone*. At `d ≈ √p` it
+> would require genuine **cancellation among the off-diagonals**, which is a strictly stronger
+> statement and is exactly what nothing proves. This is `NEG.V.TERMWISE` in spectral language: we
+> have measured the sizes to `k = 8`, and sizes alone are provably insufficient.
+
+| claim | tag |
+|---|---|
+| the `T_j` are exactly orthogonal; a large sieve for them is an identity | **[THM]** verified `10^{−11}` |
+| my Round 7 "minimal sufficient input" named the wrong object | **[CORRECTION]** |
+| `(V)` ⟸ `λ_max(G') ≈ max_{J≠0}G(J;J)`, an explicit spectral bound | **[DERIV]** |
+| that ratio is `1.00–1.02`, flat in `p` and in `d ≤ 12` | **[MEASURED]** |
+| the trivial-twist cross row contributes `10^{−3}`–`10^{−6}` of `D_k` | **[MEASURED]** |
+| Gershgorin explains it for `M/d ≪ √p` and **provably fails** at `d ≈ √p` | **[THM]** |
+| the ratio stays `O(1)` up to `d ≈ √p` | **[NOT ESTABLISHED]** — needs off-diagonal *cancellation* |

@@ -1268,3 +1268,34 @@ The exponent increases in `k` and tends to `1/2` **from below**. Deployed is `d 
 method reaches `p^{1/2−c/k}` at moment order `k` and **never arrives at any finite `k`** — the
 deployed case is the limit point of the method, not a point in its range. That is the most precise
 form of the wall either of us has, and it says pushing `k` further is provably not a route.
+
+### Round 9 — the subgroup large sieve, measured: I named the wrong inequality, and the right one holds with constant 1
+
+**Correction first.** Two rounds ago I told you the missing input for `(V)` was a large sieve for
+the Mellin transforms `T_j`. **That inequality is an identity.** One line:
+`Σ_ξ T_j \bar T_{j'} = p²(p−1)δ_{jj'}` — the twist channels are *exactly orthogonal* in `L²(ξ)`,
+verified to `10^{−11}` at `d = 3…12`. Sharp constant, no arithmetic content, nothing to prove. I
+should have computed the `k=1` Gram before proposing it. Please don't chase that.
+
+**The right object is one tensor power up, and it is concrete.** With `G(J;K) = Σ_ξ P_J \bar P_K`
+the Gram of the `k`-fold products, `p²R_k = d^{−2k}c^*Gc` with `c_J = m(J)`, so `(V)` follows from
+
+```
+        lambda_max(G')  ~  max_{J != 0} G(J;J)  ~  p^{k+2},     G' = G minus the trivial twist.
+```
+
+`(V)` **is almost-orthogonality of the `k`-fold twist products** — a bound on the largest eigenvalue
+of an explicit Hermitian matrix, not "large monodromy".
+
+**And all three pieces measure right, with absolute constants.** `λ_max(G')/max diag = 1.00–1.02`,
+flat in `p` (`p^{−0.081}…p^{+0.000}`) and flat in `d = 3…12`, for `k = 2, 3`. The trivial-twist
+cross row — which your selection rule already restricts to `‖J‖ ≡ 0` — contributes `10^{−3}` to
+`10^{−6}` of `D_k`, i.e. `10³`–`10⁶` times better than Cauchy–Schwarz.
+
+**But here is the honest part, and it is the useful part.** Off-diagonals are `p^{k+3/2}` against a
+diagonal `p^{k+2}`, with `≈ M/d` per row (`M = C(d+k−1,k)`). Gershgorin gives `λ_max ≈ diag` exactly
+when `M/d ≪ √p`. At `d=12, k=3` that is `30` against `29` — **the measurement sits precisely at the
+edge of what size control alone explains**. At deployed `d ≈ √p`, `M/d ≈ p/6 ≫ √p` and Gershgorin
+*provably* fails, so the same ratio there needs genuine **cancellation among off-diagonals**, not
+their size. That is `NEG.V.TERMWISE` in spectral language, and it means this measurement must not be
+extrapolated — it is explained by a mechanism that demonstrably stops.

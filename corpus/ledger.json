@@ -2506,6 +2506,45 @@
         "V.WALL.SQRTP"
       ],
       "edges": []
+    },
+    "V.SPECTRAL": {
+      "id": "V.SPECTRAL",
+      "statement": "(V) is ALMOST-ORTHOGONALITY OF THE k-FOLD TWIST PRODUCTS, an explicit spectral bound: with G(J;K) = Sum_xi P_J conj(P_K) the Gram of the products P_J = prod T_{J_i}, and G' the Gram with the trivial twist J=0 removed, (V) follows from lambda_max(G') ~ max_{J != 0} G(J;J) ~ p^{k+2}. MEASURED at 1.00 to 1.02, flat in p (exponents -0.081 to +0.000) and flat in d = 3..12, for k = 2 and 3. The trivial-twist cross row contributes only 1e-3 to 1e-6 of D_k, i.e. 1e3 to 1e6 times better than its Cauchy-Schwarz bound. So all three pieces of the twist expansion are measured to be exactly what (V) needs, with absolute constants",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "(V) as a Gram eigenvalue bound",
+      "form_kind": "LENS",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "almost-orthogonality of the `k`-fold twist products",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "d = 3,4,5,6,8,10,12 and primes to p = 877; k = 2 and 3; ratio 1.0000-1.0233",
+      "null": "Gershgorin explains the measurement whenever M/d &lt;&lt; sqrt p with M = C(d+k-1,k): off-diagonals are p^{k+3/2} against a diagonal p^{k+2}, so size control alone suffices at small d. At d = 12, k = 3 that is 30 against 29 - the measurement sits exactly at the edge of what size control explains",
+      "code": [
+        "experiments/subgroup_large_sieve.py"
+      ],
+      "payoff": "Replaces 'large monodromy' and 'Katz over a thin subgroup' with a concrete bound on the largest eigenvalue of an explicit Hermitian matrix - a far better-posed target.",
+      "note": "At the deployed d ~ sqrt p, M/d ~ p/6 &gt;&gt; sqrt p and Gershgorin PROVABLY fails, so the same ratio there would require genuine CANCELLATION among the off-diagonals, not merely their size. That is NEG.V.TERMWISE in spectral language and it is why the measurement cannot be extrapolated.",
+      "used_by": [
+        "V.MELLIN",
+        "V.WALL.SQRTP"
+      ],
+      "edges": []
+    },
+    "NEG.LARGESIEVE.TJ": {
+      "id": "NEG.LARGESIEVE.TJ",
+      "statement": "My proposed 'minimal sufficient input' for (V) - a large sieve for the Mellin transforms T_j themselves - is the WRONG object and is vacuous. Sum_xi T_j conj(T_j') = p^2 (p-1) delta_{j,j'} identically: the twist channels are EXACTLY orthogonal in L^2(xi), verified to 1e-11 at d = 3..12. The sharp constant is p^2(p-1) with no arithmetic input, so no theorem about that inequality can be the missing ingredient. The content lives one tensor power up, in the Gram of the k-fold products",
+      "status": "REFUTED",
+      "object": "Lambda_max",
+      "form": "a large sieve for the twist channels",
+      "form_kind": "LENS",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "the wrong inequality",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "naming a missing inequality without computing the trivial case first",
+      "why_closed": "Caught by computing the k=1 Gram, which takes one line and which I should have done before proposing the inequality. The salvage is V.SPECTRAL: the same statement at k-fold tensor power is exactly what (V) needs and is non-trivial.",
+      "edges": []
     }
   }
 }
