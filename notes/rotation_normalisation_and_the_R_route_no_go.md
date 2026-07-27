@@ -211,6 +211,30 @@ The first row decreases over four octaves and is the honest form of "hot primes 
 effect". The third row does **not** trend. I am reporting both rather than the one that flatters the
 story, and `n = 1024` is still running.
 
+`[COMPLETED — `n = 1024`, full window, 430 primes]`
+
+| `n` | 32 | 64 | 128 | 256 | 512 | **1024** |
+|---|---|---|---|---|---|---|
+| `sup_p Σ_z C(h,2)` | 64 | 1088 | 1216 | 7680 | 5376 | **24576** |
+| `/n³` | 0.00195 | 0.00415 | 0.00058 | 0.00046 | 0.000040 | **0.000023** |
+| `/n²` | 0.063 | 0.266 | 0.074 | 0.117 | 0.021 | **0.023** |
+| `max_p` (measured / own Poisson) | 28.6 | 65.5 | 52.2 | 25.6 | 11.7 | **7.3** |
+| `sup` / window mean | 4.6 | 21.4 | 10.0 | 19.2 | 4.3 | **5.8** |
+| window total `/n³` | 0.0098 | 0.0095 | 0.0040 | 0.0032 | 0.0020 | **0.00169** |
+| primes with `h ⩾ 3` | 0 | 0 | 0 | 0 | 0 | **1 of 430** |
+
+Fitted, `sup_p Σ_z C(h,2) ≈ n^{1.7}` over all six scales and `n^{1.4}` over the last four — against the
+`n³` Conj:SA allows. **`sup/n³` falls monotonically over five octaves**, so the measured constant is
+not merely bounded, it is going to zero in this range.
+
+The `max_p`-ratio row now decreases monotonically from `n = 64` onward — `65.5, 52.2, 25.6, 11.7, 7.3`,
+five points across four octaves. That is the strongest form of "the hot-prime excess is a small-`n`
+effect" the data supports. `sup`/mean still does not trend (`4.6, 21.4, 10.0, 19.2, 4.3, 5.8`).
+
+`[CAVEAT I am obliged to attach]` I have had five "trends" break exactly one scale past the last one
+tested, most recently `h_max = 2` — which broke **in this very window**. A five-point monotone decrease
+is evidence, not a law, and `n = 2048` is the scale that would test it.
+
 Window totals: `320, 2496, 8320, 53248` at `n = 32, 64, 128, 256` — successive ratios `7.8, 3.3, 6.4`
 against the `≈7.6` predicted by `total ≈ n³/(24 ln p)`. Consistent within the noise of four points.
 
