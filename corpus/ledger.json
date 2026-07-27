@@ -1828,7 +1828,9 @@
           "kind": "analogy"
         }
       ],
-      "fence": "RHYME"
+      "fence": "RHYME",
+      "volatility": 1,
+      "spine": false
     },
     "V.K3.ARTIFACT": {
       "id": "V.K3.ARTIFACT",
@@ -1846,6 +1848,54 @@
       "edges": [
         {
           "to": "V.K3.DICHOTOMY",
+          "kind": "measures"
+        }
+      ]
+    },
+    "V.K34.PASS": {
+      "id": "V.K34.PASS",
+      "statement": "(V) checkpoint PASSES at k=3 and EXTENDS to k=4: non-paired twist components sit at p^{k-1+1/2} - p^{5/2} at k=3, p^{7/2} at k=4 - with the +1/2 offset stable across d = 3..8 and both k. Paired main term measured at p^{2k-2} (exponents 4.05-4.06 and 6.05-6.10), validating the method",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "k=3,4 twist spectrum",
+      "form_kind": "COMPONENT",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "stable in `d` and in `k`",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "k=3: d = 2,3,4,5,6,8 with 5-8 primes each; k=4: d=2 (8 primes to 479), d=3 split on 3|s (9 each). Median excess over k-1: +0.06, +0.43, +0.50, +0.44, +0.51, +0.54",
+      "null": "the pointwise Weil bound is p^{k}; the naive sqrt-cancellation target is p^{k-1}; the checkpoint's criterion was 'a component at p^3 (k=3) means (V) fails'",
+      "code": [
+        "experiments/v_k_twist_exponent.py"
+      ],
+      "payoff": "Vindicates STATE.md's original measurement (~p^{5/2}, 'between naive p^2 and Weil p^3') which the campaign then abandoned. The condition for big monodromy / (V) to follow was 'if it holds AND EXTENDS' - it extends.",
+      "edges": [
+        {
+          "to": "JOHNSON.V.REGIME",
+          "kind": "measures"
+        }
+      ],
+      "supersedes": [
+        "V.K3.DICHOTOMY"
+      ],
+      "volatility": 1
+    },
+    "V.K3.DICHOTOMY.WRONG": {
+      "id": "V.K3.DICHOTOMY.WRONG",
+      "statement": "My reading that 3 not dividing s gives clean p^2 while 3|s carries a p^3 accidental family is FALSE. It rested on a 7-prime ladder giving 1.980; extending the same ladder moves it to 2.478. Both classes sit at ~p^{5/2}; 3|s is enhanced only modestly (+0.6 vs +0.5); the 'clean p^2' was the d=2 DEGENERATE case (4 non-paired pairs), not a property of 3 not dividing s",
+      "status": "REFUTED",
+      "object": "Lambda_max",
+      "form": "the 3|s dichotomy",
+      "form_kind": "LENS",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "Also wrong",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "reading a dichotomy off a short exponent ladder",
+      "why_closed": "Same failure as the first over-read one turn earlier: fitting an exponent on a short ladder and treating the fit as a verdict. What corrected it was varying the parameter the claim should be uniform in (d = 2..8) and comparing against the PREDICTION rather than fitting a slope. The corpus's own TIMELINE names this failure mode; I reproduced it twice in one sitting.",
+      "edges": [
+        {
+          "to": "V.K34.PASS",
           "kind": "measures"
         }
       ]

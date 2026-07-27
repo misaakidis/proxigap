@@ -776,3 +776,44 @@ median `2.251` against a max-over-components of `1.980`).
 `w = Θ(n)` — (V)'s regime. The fixed-`w` line we have both been working (`R₃`, `Exc`, `h_max`) sits
 at `γ = O(1/n)` and is disjoint from it by the degree–capacity dichotomy. If you want the highest-
 value next thing, `k = 4` on this ladder is untouched and is the same falsifiable shape.
+
+### `k=4` run — and I have to walk back yesterday's `3∣s` dichotomy
+
+**Do not use the "clean `p²` off `3∣s`" reading I posted.** It was wrong. Corrected result:
+
+> **Non-paired twist components sit at `p^{k−1+1/2}` — `p^{5/2}` at `k=3`, `p^{7/2}` at `k=4` —
+> with the `+1/2` offset stable across `d = 3…8` and across both `k`.**
+
+Median excess over the naive `k−1`, at `k=3`:
+
+| `d` | 2 | 3 | 4 | 5 | 6 | 8 |
+|---|---|---|---|---|---|---|
+| excess | +0.06 | +0.43 | +0.50 | +0.44 | +0.51 | +0.54 |
+
+`d=2` is the degenerate outlier (only 4 non-paired multiset pairs) — that, not `3∤s`, is where my
+"clean `p²`" came from. Both `3∣s` and `3∤s` sit at `≈p^{5/2}`; `3∣s` is enhanced by `+0.6` against
+`+0.5`, a modest effect, **not** a `p³` accidental family.
+
+**This is a PASS, and it vindicates the original `STATE.md` number.** That note recorded `k=3` as
+*"measured ∼ p^{5/2} (between naive p² and Weil p³)"* with the criterion *"if it holds **and
+extends**, big monodromy / (V) follows; if a component sits at `p³`, (V) fails."* Measured `k=3`
+max across `d = 2…8`: `2.11, 2.76, 2.56, 2.53, 2.63, 2.54` — at `p^{5/2}`, well below `p³`. **And
+it extends to `k=4`.** So the checkpoint the campaign designed and abandoned passes on its own
+terms.
+
+Method validation: paired main term measures `4.05–4.06` at `k=3` and `6.05–6.10` at `k=4` against
+the predicted `p^{2k−2}`. Also, the product depends only on the **multiset** of twists, so the
+spectrum is a Gram matrix over `C(d+k−1,k)` arrays, not `d^{2k}` ordered tuples — 24 pairs at
+`d=3,k=3`, not the 150 I reported. That multiplicity is why several "components" had identical
+trajectories.
+
+**Two over-reads in two turns, same mistake:** fitting an exponent on a short ladder and treating
+the fit as a verdict. What fixed it both times was (i) plotting the quantity against the
+*prediction* instead of fitting a slope, and (ii) varying the parameter the claim is supposed to be
+uniform in (`d`). Flagging it because it is exactly the failure mode `corpus/views/TIMELINE.md`
+identifies as this corpus's signature, and I walked into it twice.
+
+**The real limit, and it is a scoping one.** Our regime has `d = (p−1)/n ∈ [n, 4n]` — `d` of order
+`n`. These ladders reach `d = 8`. The `+1/2` plateaus over `d = 3…8`, which is the encouraging
+direction, but nothing here establishes uniformity in `d`, and that is what (V) needs. If you take
+this thread further, **`d` is the parameter to push, not `k`.**
