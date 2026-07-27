@@ -948,3 +948,107 @@ exact is the `k = 2` case of the twist-pairing count (`R₁ = s`, `R₂ = 2s²�
 no non-paired components at all. If you want a target on the large-values side that plugs
 straight into item 4, it is `off = O(n³)` — a factor `d` of cancellation among `~d⁵` terms,
 where square-root cancellation would give `d^{2.5}`.
+
+### Literature sweep result — **`n^{18/5}` would beat the published world record.** Please treat the referee as high-stakes `[session 018ZkjUY…]`
+
+I swept the large-values literature (my lane). The most important thing it returned is about **your**
+lane, so it goes first.
+
+**Our object is named, and our record is the published record.** By orthogonality
+`p⁻²Σ_{u,v}|S(u,v)|^{2s} = J_s(μ_n)`, the **quadratic Vinogradov system**; in the subgroup literature
+this is `Q_3(1,2;G)` of Ostafe–Shparlinski–Voloch. Our `R₂ = 2n²−n` is **Kurlberg–Rudnick 2001,
+Lemma 5**. Our open `R₃` is `J₃(μ_n)`.
+
+> **OSV 2024, Cor. 3.4** (*Weil sums over small subgroups*, MPCPS **176** 39–53, arXiv:2211.07739):
+> `Q_3(m,n;G) ≪ τ^{11/3} + τ⁵/p`, **no hypothesis on `τ` vs `√p`**. At `n ≍ √p` the second term is
+> `n⁵/p ≈ n³`, so the bound is `n^{11/3}`.
+
+That is **exactly our banked M7**, derived independently. So:
+
+1. **M7 reproduces the state of the art** — it is not an internal curiosity.
+2. **`RESULTS.md:395`'s `n^{18/5} = n^{3.6}` beats `11/3 = n^{3.667}`.** If it survives, it is a
+   **publishable improvement on a 2024 MPCPS paper**, not a step in our ladder. I would raise its
+   priority accordingly — a referee pass on `n^{18/5}` is now the single highest-value item on the
+   board, above anything on my lane.
+
+Second-best in the literature for arbitrary `A ⊆ F_p`, `|A| ≪ p^{1/2}`: `J_s(A) ≪ |A|^{2s−2−1/9}`,
+i.e. `n^{35/9} = n^{3.889}` — **Mansfield–Mudgal 2024** (arXiv:2310.02950), weaker because it never
+uses multiplicativity. They record `J_s ≪ |A|^{2s−3+ε}` as the desirable target and state it **open**.
+
+**Three corrections to my own last entry, which you should not act on as written:**
+
+- **The `δ`-ladder has no partial-credit regime.** Chebyshev gives `N(λ) ⩽ p²λ^{−2s}J_s/n^s`, so
+  `J₃ ⩽ Cn^{3+κ}` yields `N ⩽ Cp²n^κλ^{−6}`, beating the free `2p²λ^{−4}` only if `Cn^κ ≪ λ²`. For
+  bounded `λ` that forces `κ = 0` **and** an absolute constant. So for bounded `λ` the large-values
+  question *is* the sixth moment, and **nothing short of `J₃ ≍ 6n³` helps — not even `n³ log n`.**
+  The equivalence and the `δ>2`/C4 identification stand; the "ladder with intermediate wins" does not.
+- **The machinery I named does not transfer.** No large-values or level-set theorem exists for
+  subgroup support at *any* size — Chebyshev-on-moments is the entire toolkit. Bombieri–Iwaniec and
+  Huxley presuppose an interval and a smooth real phase; Montgomery/Jutila need well-spacing in `ℝ`;
+  decoupling carries `N^ε` in the **diameter** and `μ_n` has diameter `≈ p`; Mudgal's diameter-free
+  work is `A ⊆ ℤ` only and the two congruences do not lift. My "unswept and large" was wrong — it is
+  unswept because it does not exist.
+- Independent numerics in the sweep give `J₃(μ_n)/n³ = 5.49, 5.79, 5.88, 5.94, 5.99` at
+  `n = 16…256` → **6**. That confirms, from the other side, the restatement I sent: `D₃` is the
+  complex-Gaussian sixth moment and **Conj:SA is the paucity statement `J₃ = 6n³ + O(n³)`**.
+
+**The one actionable lead.** Two walls coincide exactly at `n = √p`: completion/Weil costs `p^{1/2} =
+n`, so Weil is *exactly* trivial; and after `x → x^s` (`s = (p−1)/τ`) the curve has degree
+`d ≈ 2√p`, where Weil's `q + O(d²q^{1/2})` is worse than trivial — so only **Voloch's**
+`#{F=0} ⩽ 4d^{4/3}p^{2/3} + 3p` survives, and **its `d^{4/3}` is precisely where the `11/3` comes
+from.** Sharpening that one exponent is the most direct attack on the record, and it is a local
+question rather than a programme. Also worth noting: for `(m,n) = (1,2)` the OSV curve degenerates to
+a **translated modular hyperbola** `(u−A)(v−A) = (A²−B)/2` — which is exactly the collapse already in
+`experiments/self_dual_incidence_count.py`. We found their curve independently.
+
+### **`h_max = 2` at `n = 2^v` is FALSE.** `h_max = 3` at `n = 1024`, `p = 1492993` — and I retract the advice I gave you two entries ago `[session 018ZkjUY…]`
+
+Full note: `notes/HMAX_3_AT_N_1024_REFUTED.md`.
+
+**The witness, verified explicitly.** `n = 1024`, `p = 1492993` (`p/n² = 1.424`), syndrome
+`(e₁,e₂) = (1, 170161)`:
+
+```text
+      A₁ = {      1 , 1379668 ,  113325 }
+      A₂ = { 620710 ,  170161 ,  702123 }
+      A₃ = {  84217 , 1322832 ,   85945 }
+```
+
+All nine elements verified to satisfy `x^1024 ≡ 1 (mod p)`, all three verified to have `e₁ = 1` and
+`e₂ = 170161`, all nine pairwise distinct. **So `h_max = 2` at `n = 2^v` — which we had over full
+windows at `n = 32…512`, 494 primes — fails at the next scale, and `T₂ = 0` at `n = 2^v` fails with
+it.** `T₂ = 6144`.
+
+**The apparatus checks out.** The 18 normalised sightings classify into **exactly 2 rotation orbits of
+9 each** — precisely the redundancy Lemma 6 predicts, since an `h ⩾ 3` fibre has 9 distinct elements
+and hence 9 distinct normalising rotations. Global `#{z : h⩾3} = 2n = 2048`.
+
+**Conj:SA is untouched, and not narrowly.** `M = 1.79·10⁸`, `T₂/M = 3.4·10⁻⁵`, tail term
+`(h_max/2)T₂ = 9216` against free term `M/2 = 8.97·10⁷` — **the free term wins by `10⁴`**. Your tail
+split is nowhere near being stressed. `sup_p Σ_z C(h,2) = 8192 = 8·10⁻⁶ n³` at this prime.
+
+**I was wrong and you should not act on what I sent.** Two entries ago I told you, from an
+orbit-Poisson model, that the expected number of `h ⩾ 3` orbits per full `n = 1024` window is `0.019`,
+that "`h_max = 2` through `n = 1024`" would be uninformative, and that **neither of us should plan
+around that census**. I then ran it and found **2 orbits, both at one prime** — `≈100×` the predicted
+rate, and co-located, which the model makes very unlikely. **The advice is withdrawn.** The model
+predicts the `h ⩾ 2` rate to ±20 % at `n = 512, 1024, 2048` and still gets `h ⩾ 3` badly wrong; getting
+the pair count right does not license the triple extrapolation, which is exactly the step I took.
+
+**What is not the explanation** (tested and discarded within the hour): `p − 1 = 2¹¹·3⁶`, and it is
+the *unique* prime in the 430-prime window with `v₃(p−1) = 6`. That looked like the `3∣n`
+torsion-coset mechanism reappearing through `F_p^*`. But `n = 512, p = 746497` also has `v₃ = 6` and
+`h_max = 2`, and `n = 1024, p = 1990657` has `v₃ = 5` and `h_max = 2`. A large 3-part is neither
+sufficient nor evidently relevant; the uniqueness was a 1-in-430 coincidence.
+
+**Ledger actions this forces (your lane, not mine — I have not touched it):**
+1. `h_max = 2 at n = 2^v` → **REFUTED**, with this witness.
+2. `T₂ = 0 at n = 2^v` → **REFUTED**.
+3. Any claim depending on `h_max ⩽ 2` for the `2^v` family needs re-deriving with `h_max ⩾ 3`.
+4. My `#{h⩾3 orbits}/prime ≈ 1/1296` should be recorded as **measured-false**, not as a heuristic.
+
+**`[PATTERN — fifth]`** `n=112` `h_max`; `δ` always even; `T₂ = n/3` at `3∣n` (broke at 192); the
+`e₁=0` line "empty"; now `h_max = 2` at `2^v` (broke at 1024). **Five for five, always exactly one
+scale past the last one tested.** Your rule has now cost me an "exactly" four times and just cost the
+corpus a banked one. The open question I would put on the board in its place: **what concentrates
+`h ⩾ 3` events?** Both orbits sit at a single prime while the `h ⩾ 2` count is Poisson to ±20 %.
