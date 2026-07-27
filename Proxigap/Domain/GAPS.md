@@ -106,7 +106,7 @@ The gap that replaces it is `G-WORSTCASE` below.
 
 ---
 
-## `G-WORSTCASE` **[S]** — the worst-case list size has no formalized handle
+## `G-WORSTCASE` **[S]** — ~~the worst-case list size has no formalized handle~~ **HANDLE ADDED; the target is unchanged**
 
 `G-DICT` leaves the actual challenge quantity, `max_f |Λ(RS_k, δ, f)|`,
 untouched: nothing in this directory bounds it above, and the natural
@@ -126,6 +126,38 @@ which is the same *type* of problem this directory already handles, over a
 larger family of conditions. None of it is formalized, and the measurements in
 the corpus (`experiments/milestone_B4_lambda_max.py` and everything descended
 from it) sweep only the `E_w` sub-family.
+
+**First handle, 2026-07-27.** `Proxigap/Domain/WorstCase.lean`:
+
+```text
+        |Λ(RS[F,μ_n,k], δ, f)| · C(m,k)  ≤  C(n,k) ,     δ = (n−m)/n
+```
+
+**for every received word `f`** (`listSize_mul_choose_le`) — no characteristic
+hypothesis, no primality, and *no restriction to radii below Johnson*. The
+only input is that two distinct degree-`<k` polynomials agree on `< k` points,
+so the `k`-subsets inside distinct agreement sets are disjoint families.
+Chained with `Dictionary.card_fibre_le_listSize` this brackets the challenge
+(`lambdaMax_mul_choose_le`):
+
+```text
+        Λ_max(m, m−k)   ≤   max_f |Λ(RS_k, δ, f)|   ≤   C(n,k)/C(m,k) .
+```
+
+**What it is not.** It is a *packing* bound — classical (constant-weight /
+Fisher-type), not new mathematics — and it uses only the metric structure,
+which `JOHNSON.THREE.CONSTRAINTS` says is capped at `√ρ − ρ`. It is therefore
+exponential, `≈ 2^{n(H(ρ) − μH(ρ/μ))}` with `μ = m/n`: at `ρ = 1/2, μ = 21/32`
+the exponent is `0.48n`. It happens to read `29538 < 32^3` at `n = 32`, which
+is a coincidence of small `n` and should not be quoted as a poly bound.
+
+Measured slack: at `p=97, n=16, k=2, m=4` the bound is `20`, the true worst
+case is `7`, and `Λ_max` is `4`.
+
+So the gap is downgraded, not closed: there is now something to improve rather
+than nothing, and it is on the right object. **A `poly(n)` bound on
+`max_f |Λ|` above Johnson remains completely open**, and by
+`JOHNSON.THREE.CONSTRAINTS` no metric argument can supply one.
 
 ---
 

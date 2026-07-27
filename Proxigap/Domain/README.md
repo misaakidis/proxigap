@@ -43,6 +43,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Locator` | `E_w(M) = E_w(M') ⟺ deg(σ_M − σ_{M'}) < k` — a fibre is a coset of `RS_k`; and `e ⇒ p` unconditionally | `notes/THE_MECHANISM.md` |
 | `Weyl` | `χ(E_w M) = ∏ ε_χ(x)`; `Σ_z h_z χ(z) = E_a(χ)`; Newton in the Weyl sums; Plancherel | `PTE.EXCESS.IS.WEYL`, `G-WEYL` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
+| `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f` — the first bound on the actual challenge quantity | `G-WORSTCASE` |
 | `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
 | `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, the condensate realised, and a closed numeric bracket | — |
@@ -97,6 +98,14 @@ received word `−σ_{M₀}|_{μ_n}`, so lower bounds transfer to the grand
 challenge — but an explicit word at `n = 16` has list size `7` against
 `Λ_max = 4`, so **upper** bounds do not. `objects.md`'s "[exact]" is false;
 `JOHNSON.MILESTONE` as stated is not the prize. See `G-DICT`.
+
+**And it is bracketed** (`WorstCase.lean`). For every received word,
+`|Λ(RS_k,δ,f)|·C(m,k) ≤ C(n,k)` — unconditional, at any radius, by packing.
+With the dictionary that gives
+`Λ_max ≤ max_f |Λ| ≤ C(n,k)/C(m,k)`. Measured at `n = 16, k = 2, m = 4`:
+`4 ≤ 7 ≤ 20`. The upper bound is exponential (`≈ 2^{0.48n}` at the milestone
+parameters) because packing is metric-only; improving it needs arithmetic
+input, which is what `Weyl.lean` is a socket for.
 
 ## What is deliberately *not* here
 

@@ -16,6 +16,7 @@ Aggregator.  The dependency order is the mathematical order:
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
       ├── Weyl        the census IS the Fourier object; Plancherel      [G-WEYL]
       └── Dictionary  the fibre IS an RS list -- one direction only      [G-DICT]
+            └── WorstCase   the packing bound on the ACTUAL list size    [G-WORSTCASE]
 ```
 
 Start at `Proxigap/Domain/Basic.lean`; `Proxigap/Domain/Targets.lean` is where
@@ -26,6 +27,7 @@ import Proxigap.Domain.Basic
 import Proxigap.Domain.Vanishing
 import Proxigap.Domain.Locator
 import Proxigap.Domain.Dictionary
+import Proxigap.Domain.WorstCase
 import Proxigap.Domain.Duality
 import Proxigap.Domain.PTE
 import Proxigap.Domain.Condensate

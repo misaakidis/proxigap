@@ -387,3 +387,47 @@ a claim is definitionally true is not verification.
 The check that catches all three in one line: *what is the largest family the
 statement could be about, and did I sample outside the one that makes it
 trivial?* Here the sample outside took twenty minutes of hill-climbing.
+
+## 14. The refutation handed over the right object, and the right object was easier
+
+`G-DICT` ended with `Λ_max` demoted to a strict lower bound and the challenge
+quantity `max_f |Λ(RS_k, δ, f)|` left with nothing proved about it. The
+expectation was that the real object would be harder. It was not: the first
+unconditional upper bound on it took an afternoon and is *shorter* than
+`IT.INJECTIVITY`, which bounds the wrong thing.
+
+```text
+        |Λ(RS_k, δ, f)| · C(m,k)  ≤  C(n,k)        for every f
+```
+
+The proof is one metric fact — two distinct degree-`<k` polynomials agree on
+`< k` points — plus a packing argument: the `k`-subsets inside distinct
+agreement sets are disjoint families. No characteristic hypothesis, no
+primality, no Johnson-radius restriction.
+
+**Why it was easier is the point.** `Λ_max` is defined by an *algebraic*
+condition (a prescribed syndrome), and algebraic conditions are hard to bound
+above — that is the whole difficulty of the corpus. The list is defined by a
+*metric* condition (closeness to one word), and metric conditions come with
+packing arguments for free. The corpus traded a metric problem for an
+algebraic one at the very first step, via a dictionary that turned out to hold
+in only one direction, and then spent the programme on the harder object.
+
+That is not a wasted trade — the algebraic object is where any *poly* bound
+would have to come from, since `JOHNSON.THREE.CONSTRAINTS` proves the metric
+route caps at `√ρ − ρ` and the packing bound here is duly exponential
+(`≈ 2^{0.48n}` at the milestone parameters). But it is worth naming: **the two
+objects have different difficulty for a structural reason, and the corpus's
+`Λ_max` is the hard one.**
+
+### The bracket, and where the slack is
+
+```text
+    n=16, k=2, m=4:     Λ_max = 4    ≤    true worst case = 7    ≤    bound = 20
+```
+
+Both inequalities are strict, and both gaps are real: the first because the
+dictionary is one-directional, the second because packing ignores everything
+arithmetic. Improving the upper end needs arithmetic input the packing
+argument does not use — which is exactly what `Weyl.lean` is a socket for, and
+what `G-BOUNDS` says is missing.
