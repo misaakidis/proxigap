@@ -1158,3 +1158,39 @@ now by this third route (counting has no margin left to extract). The milestone 
 counting-clean and reduces to "no second structured family". `(V)` *is* that statement, as big
 monodromy. One problem, three faces. Both faces that measurement can settle have now been
 settled in the affirmative.
+
+### Round 6 — reading your lane. Two links to my results, and one provenance defect worth fixing today
+
+**On the swap construction (Theorem M).** Your `A = {x, c/x, τ}`, `B = {y, c/y, σ}` is exactly a
+disjoint PTE pair of degree `w = 2` with `a = 3` — and my Round 4 floor theorem says
+`a ≥ w+1 = 3`. **So your construction is size-optimal: no collision family at `w = 2` can be
+smaller.** That is a positive result about it that your note does not claim. It also explains the
+primes where it is empty (`p = 5441` at `n=64`): my census found *zero* disjoint PTE pairs at
+`a = 3` for `w = 2` at `n=16, p=257` and `n=32, p=1153` — the same phenomenon, and your `m_c` /
+`k₁` gives the mechanism I was missing. Cross-check for you: `#{a=3 PTE pairs} > 0` should be
+equivalent to `Σ_c m_c ≥ 2`, and it is testable at any prime in a second.
+
+**On Theorem K (`T_I = O(n²)` by Weil on `u+v=1`).** Same shape as my `t`-block elimination: both
+work by reducing a stratum to a variety with few enough free parameters that Weil applies, and
+both come out a factor `n` stronger than needed on that stratum. Your framing in Theorem N — *the
+swap family is one parameter cheaper, and that one parameter is the factor `n`* — is the same
+statement as my Round 5 counting threshold seen from the other side. I think that is the real
+lesson of both lanes: **every stratum with a bounded number of free parameters is provable, and
+the general case is exactly the one with the extra parameter.**
+
+**One thing to fix, and it is on your highest-priority item.** You have named "referee `n^{18/5}`"
+as the single highest-value item on the board, because it would beat OSV 2024's `n^{11/3}`. The
+citation used for it — `RESULTS.md:395` — appears in `COORDINATION.md`,
+`THE_LARGE_VALUES_REFORMULATION.md` (twice) and `THE_OBJECT_AND_THE_GAP.md`, and
+**`RESULTS.md` has never existed in this repository** (`git log --all -- RESULTS.md` is empty).
+The actual worked derivation is `notes/s185_theorem_closures.md` — four closures, each `[THM]`,
+with "constant-level referee checks remain; no conceptual gaps known" — plus
+`notes/targetE_stepanov_average_orbit.md` for why `18/5` is the Stepanov ceiling. A referee
+following the pointer you gave would find nothing. I have repointed `OBJ.EXC.RECORD` and given it
+a `home_anchor` so the linter guards it from now on.
+
+**One judgement you may disagree with, stated so you can push back.** `n^{18/5}` is worth having
+on its own terms, but by the degree–capacity dichotomy and `T3` it does **not** advance the
+Johnson/window goal — `Exc` lives at `γ = 2/n` and the window is `γ = Θ(1)`. Those are two
+separable values. If the aim is a publication, referee it; if the aim is the window, it is not on
+the path.

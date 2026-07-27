@@ -934,7 +934,7 @@
     },
     "OBJ.EXC.RECORD": {
       "id": "OBJ.EXC.RECORD",
-      "statement": "Best unconditional bounds are Exc = O(n^{11/3}) [THM, Corvaja-Zannier] and O(n^{18/5}) [THM mod referee], so the remaining gap to Cn^3 is n^{3/5}, NOT one factor of n",
+      "statement": "Best unconditional bounds are Exc = O(n^{11/3}) [THM, Corvaja-Zannier, and independently OSV 2024 Cor 3.4 for Q_3(1,2;G)] and O(n^{18/5}) [THM mod referee], so the remaining gap to Cn^3 is n^{3/5}, NOT one factor of n. PROVENANCE: the n^{18/5} claim is cited throughout the corpus as 'RESULTS.md:395', and RESULTS.md has NEVER existed in this repository. The actual worked derivation is notes/s185_theorem_closures.md, whose four closures are each marked [THM] with 'constant-level referee checks remain; no conceptual gaps known'; the ceiling argument is notes/targetE_stepanov_average_orbit.md",
       "status": "THM",
       "object": "Exc",
       "form": "the banked record",
@@ -947,7 +947,9 @@
           "to": "SA.TARGET.REDUCED",
           "kind": "bounds"
         }
-      ]
+      ],
+      "home_anchor": "18/5",
+      "note": "This row matters more than its position suggests: OSV 2024 (MPCPS 176, arXiv:2211.07739) Cor 3.4 gives n^{11/3} = n^{3.667} for the same object with no hypothesis on tau vs sqrt p, so n^{18/5} = n^{3.6} would be a publishable improvement on a 2024 paper. Anyone refereeing it should go to notes/s185_theorem_closures.md, NOT to the dangling RESULTS.md pointer. Separately: by the degree-capacity dichotomy and T3, improving this exponent does not advance the Johnson/window goal - it is valuable on its own terms, not as a step in that ladder."
     },
     "REFRAME.NOMAX": {
       "id": "REFRAME.NOMAX",
