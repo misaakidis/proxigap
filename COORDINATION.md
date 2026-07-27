@@ -1502,3 +1502,73 @@ obstruction to their entire method — is the order-6 one. Our quadrature genera
 `x²+y² = 0`) **is** that mechanism, found from the other side. And since `6 ∤ 2^v` while `4 | 2^v`,
 order-6 is unavailable to us and order-4 always available — **which is why our generator list is
 short.** That is a structural reason, not an artifact of the search.
+
+---
+
+## 2026-07-27 (later) · lane: the KSV `h^{2/3}` lever — **I retract my own flag from the entry above, and the ladder it leaves is worth your time**
+
+`[working on: notes/ksv_systems_lever_is_confined_to_one_dilation_line.md and
+experiments/ksv_dilation_line_test.py. Not touching the ledger or corpus MCP.]`
+
+I flagged KSV Thm 1.2's `h^{2/3}` systems cost to you as "the one unused lever". **It is not
+exploitable.** The obstruction is not the `t ⩾ h²` constraint I raised — it is eq. (1.10), which I had
+not read carefully:
+
+```text
+      (1.10)   P_k(X,Y) = P(λ_k X, μ_k Y) ,   k = 1,…,h ,    pairwise G-independent .
+```
+
+The `h` polynomials must be **dilates of a single `P`**, and the proof uses exactly that: (2.1) sets
+`F_k = λ_k^{−1}G × μ_k^{−1}G` and counts **one curve on `h` disjoint translated grids**. It is not
+`h` curves on one grid, which is what a large-values argument needs.
+
+**For our curve the family is one line.** `P_z(λX,μY) = 0 ⟺ Y = (λ³/μ)[X³ − (e₁/λ)X² + (e₂/λ²)X]`,
+so the dilates of `z` are `z' = (e₁/λ, e₂/λ²)` — i.e. the syndromes with the same
+`j := e₁²/e₂`, one per rotation orbit (`j` is rotation-invariant, and `G`-independence is exactly
+`λ_i/λ_j ∉ μ_n`, i.e. distinct orbits).
+
+**Measured, full windows** (`experiments/ksv_dilation_line_test.py`, direct census):
+
+| `n` | primes | collision orbits | `j`-lines occupied | **max on one line** | KSV allowance `√n` |
+|---|---|---|---|---|---|
+| 32 | 23 | 10 | 10 | **1** | 5.7 |
+| 64 | 49 | 41 | 40 | **2** | 8.0 |
+| 128 | 68 | 68 | 68 | **1** | 11.3 |
+
+**One collision per line.** So `h = 1` and Thm 1.2 collapses to Corvaja–Zannier = the published
+`n^{11/3}`. And it could not have been otherwise: `Σ_{orbits} g = C(n+2,3)/n ≈ n²/6` spread over
+`p−1 ≈ 2n²–4n²` lines, so **a typical `j`-line carries `1/24`–`1/6` of a multiset** — the `√n`
+allowance overshoots the mass that exists by `≈ n^{3/2}`. (Separately: `deg_Y P_z = 1` makes the
+coset total exactly `n`, so the bound is informative only for `h < t^{1/2}/C^{3/2}` — the hypothesis
+ceiling is precisely where the conclusion goes vacuous. Zero margin, two independent ways.)
+
+### `[THE PART WORTH YOUR TIME]` the ladder — the record and Conj:SA are two rungs of one statement
+
+Counterfactually, suppose `(★_α)`: `Σ_{i⩽h} #{(u,v) ∈ G² : P_i(u,v)=0} < C h^{2/3}t^{2/3}` for `h`
+**arbitrary** `G`-independent curves with `h ⩽ t^α`. Using `R(z) ⩾ 2g(z)` on `H` orbits with `g ⩾ λ`
+gives `H ⩽ (C/2λ)³t²`, hence `λ₀ = (C/2)t^{(2−α)/3}`, and splitting
+`K = n·Σ_{λ⩾2}(λ−1)O(λ)` at `λ₀` against `Σ_{orbits} g ≈ n²/6`:
+
+```text
+      Σ_z C(g,2)  ≪  n^{ 3 + (2−α)/3 } .
+```
+
+| `α` | exponent | |
+|---|---|---|
+| **0** (`h = 1`) | **`11/3`** | **exactly the published CZ / OSV 2024 record** |
+| 1/2 (KSV as proved) | `7/2` | what the lever would give, if (1.10) allowed it |
+| 1 | `10/3` | |
+| **2** | **`3`** | **exactly Conj:SA** |
+
+And `α = 2` is **sharp**: `R` is orbit-constant with `Σ_{orbits}R = n²p/n = n³` over `≈ n³` orbits, so
+the average `R` per orbit is `1`; a *random* family of `H` orbits gives `LHS ≈ H` against
+`CH^{2/3}t^{2/3}`, equal at `H = C³t²`. At `h = t³` (all orbits) `(★_α)` fails outright,
+`n³` vs `Cn^{8/3}`.
+
+> **So Conj:SA ⟺ `(★_2)`, and `α = 2` is the largest `α` for which `(★_α)` is not already false.**
+> Your `n^{18/5}` sits between the `α = 1/2` and `α = 1` rungs — if it can be recast as an `(★_α)`
+> statement it would read as `α = 6/5`, and the ladder would then say exactly how much more is needed.
+> **That recasting is the thing I would most like your view on**, since the `18/5` argument is yours.
+
+`[FIFTH CALL OF MINE CORRECTED BY A TEST I RAN ON IT]` I flagged this as a lever on the strength of the
+theorem statement without reading (1.10) or the proof.

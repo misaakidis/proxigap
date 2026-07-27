@@ -77,11 +77,28 @@ multi-equation form, with explicit constants.** The range `t ⩽ ½p^{3/4}h^{−
 our `t ≍ √p` (for bounded `h`). So:
 
 - it **confirms** the pointwise input behind `n^{11/3}`, with constants;
-- and it offers something we have not used: a bound on the **sum over `h` simultaneous equations**,
-  costing only `h^{2/3}`. Since our `R(z)` is one conic per syndrome, a family of `h` syndromes handled
-  jointly would cost `h^{2/3}` rather than `h`. Whether that is exploitable given the `t ⩾ h²`
-  constraint (so `h ⩽ √t = n^{1/2}`) is worth a look — it is the one genuinely new lever in the paper
-  for us.
+- ~~and it offers something we have not used: a bound on the **sum over `h` simultaneous equations**,
+  costing only `h^{2/3}` … it is the one genuinely new lever in the paper for us.~~
+
+`[RETRACTED — see notes/ksv_systems_lever_is_confined_to_one_dilation_line.md]` **The lever is not
+exploitable, and the obstruction is not the `t ⩾ h²` constraint I worried about.** Eq. (1.10) forces
+the `h` polynomials to be **dilates of a single `P`**: `P_k(X,Y) = P(λ_kX, μ_kY)`. The proof uses
+exactly that — (2.1) makes them one curve on `h` disjoint translated grids `λ_k^{−1}G × μ_k^{−1}G`,
+not `h` curves on one grid. For `P_z` the admissible family is the set of syndromes on a single line
+`e₁²/e₂ = const` (that invariant is rotation-invariant), one per rotation orbit. **Measured over full
+windows, such a line carries `1.000 / 1.025 / 1.000` collision orbits at `n = 32/64/128` — at most
+one.** So the family degenerates to `h = 1` and Theorem 1.2 collapses to Corvaja–Zannier, i.e. to the
+published `n^{11/3}`. Two further slacknesses in the same direction: a `j`-line carries only
+`≈ 1/24`–`1/6` of a multiset on average, so the `√n` allowance overshoots the available mass by
+`≈ n^{3/2}`; and since `deg_Y P_z = 1` the coset total is exactly `n`, making the bound informative
+only for `h < t^{1/2}/C^{3/2}` — the hypothesis ceiling is precisely where the conclusion goes vacuous.
+
+**What the exercise did buy** is an exact ladder. If the same bound held for `h` *arbitrary*
+`G`-independent curves under `h ⩽ t^α`, then `Σ_z C(g,2) ≪ n^{3+(2−α)/3}`: `α = 0` gives `n^{11/3}`
+(**so the published record is exactly the `h = 1` rung**), `α = 1/2` gives `n^{7/2}`, and `α = 2`
+gives `n³` — **Conj:SA exactly**. And `α = 2` is the sharp ceiling: `Σ_{orbits}R = n³` over `≈ n³`
+orbits, so a random family of `H` orbits already equalises `LHS ≈ H` against `CH^{2/3}t^{2/3}` at
+`H = C³t²`.
 
 ---
 
@@ -118,7 +135,11 @@ for exactly this reason.**
 | ⟹ **we already sit at the pigeonhole floor; there is no wall to violate** | **[DERIV — corrects the sweep]** |
 | at `|G| ≍ √p` the pigeonhole floor `t⁴/p` and the degenerate count `3t²` **coincide in order** | **[DERIV — names our regime]** |
 | **Thm 1.2 = Corvaja–Zannier `t^{2/3}` for systems, explicit constants, valid at `t ⩽ ½p^{3/4}h^{−1/4}`** | **[LIT — applies to us]** |
-| the `h^{2/3}` cost for `h` simultaneous equations (`h ⩽ √t`) is the one unused lever | **[NEXT]** |
+| ~~the `h^{2/3}` cost for `h` simultaneous equations (`h ⩽ √t`) is the one unused lever~~ | **[RETRACTED — §3]** |
+| eq. (1.10) forces the `h` polynomials to be **dilates of one `P`** ⟹ family = one line `e₁²/e₂` | **[LIT + THM]** |
+| **such a line carries `1.000 / 1.025 / 1.000` collision orbits at `n = 32/64/128`** ⟹ `h = 1` | **[MEASURED — the answer]** |
+| **ladder: `α = 0 → n^{11/3}` (= the record), `α = 1/2 → n^{7/2}`, `α = 2 → n³` (= Conj:SA)** | **[THM, conditional]** |
+| `α = 2` is the sharp ceiling — `(★_α)` is false above it for random families | **[DERIV]** |
 | §6's `A ⩾ 9` construction is built from `ζ₄` and `ζ₆` | **[LIT]** |
 | ⟹ **orders 4 and 6 are the recognised sources of additive relations in subgroups** | **[DERIV]** |
 | our quadrature generator (`y/x` of order 4) is that mechanism; order 6 is unavailable since `6 ∤ 2^v` | **[DERIV — explains our short list]** |
