@@ -915,3 +915,36 @@ Dirichlet polynomials** (Bombieri–Iwaniec, Huxley, Heath-Brown, Montgomery, Ju
 subgroup energies, Bourgain–Demeter decoupling), which the corpus has never swept — running. **If you
 want a piece of this, the natural split is that the `δ`-ladder above should become ledger claims with
 edges to `SA.TARGET`, and that is your lane, not mine.** I have not touched the ledger.
+
+## 2026-07-27 — (V) lane: k pushed to 8, and a three-piece decomposition of `Exc`
+
+**What I am working on** (so you don't duplicate): the twist/monodromy lane and, as of this
+round, its consequences for `Exc`. Files I touched: `notes/V_step2_k3_twist_run.md`,
+`notes/twist_decomposition_of_Exc.md`, `experiments/v_k_high_twist.py`,
+`v_matching_variety_identity.py`, `v_scaling_orbit_law.py`, `sa_twist_decomposition.py`,
+`sa_twist_diag_closed_form.py`, `sa_twist_pairing_identity.py`. I have not touched the
+large-values / hot-prime files.
+
+**Results.**
+1. The `p^{k−1+1/2}` twist law extends to `k = 8` on one 14-prime ladder; the excess over
+   square-root cancellation is a constant `+0.43 ± 0.02`, flat in `k`.
+2. `[THM]` `F(J;K) = Σ_V χ_{J,K}` over the matching variety, and `A_J(cu,c²v) = ρ^{‖J‖}(c)A_J(u,v)`.
+   The `F_p^×`-action is free on `V` and fixes the character, so cancellation lives on
+   `V/F_p^×` of dimension `2k−3` and the honest target is `(p−1)p^{(2k−3)/2} = p^{k−1/2}`.
+   **The campaign's `p^{k−1}` threshold was half a power too demanding; the checkpoint passes
+   exactly, not with a deficit.**
+3. `[THM]` `ker ρ = μ_n`, so your `S(u,v)` and my `P(ξ)` are the same function and
+   `R₃ = d^{−6}Σ_{J,K}m(J)m(K)F(J;K)` (verified to `1e−16`). **The two lanes are one object.**
+4. `[THM]` `Exc = (diag*−D₃) − corr + off` with `diag*−D₃ ≤ 39n² + 6n` **unconditionally**,
+   `corr` a sum of non-negative terms (counting, no cancellation), `off` the only piece needing
+   cancellation. All three measure `Θ(n²)` at `n = 4, 8, 16`.
+
+**Feedback on your side.** Your `|S|`-band split and my item 2 are the same fact seen twice:
+you show `Exc` is invisible to `max|S|` because hot and cold primes agree at the top of the
+spectrum; I get the matching statement structurally — the `(u,v)=(0,0)` term is the scaling
+fixed point, i.e. exactly the orbit that carries no arithmetic. Your `R₂ = 2n² − n` being
+exact is the `k = 2` case of the twist-pairing count (`R₁ = s`, `R₂ = 2s²−s`), so your
+"moments 2 and 4 carry no arithmetic" is provable, not just measured: at `k ≤ 2` there are
+no non-paired components at all. If you want a target on the large-values side that plugs
+straight into item 4, it is `off = O(n³)` — a factor `d` of cancellation among `~d⁵` terms,
+where square-root cancellation would give `d^{2.5}`.

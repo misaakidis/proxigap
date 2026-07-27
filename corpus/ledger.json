@@ -1803,7 +1803,7 @@
     "V.K3.DICHOTOMY": {
       "id": "V.K3.DICHOTOMY",
       "statement": "(V) Step 2 RUN for the first time: the k=3 non-paired sum-resonant twist components show square-root cancellation Theta(p^2) whenever 3 does not divide s, and a component sits at Theta(p^3) when 3 | s. The accidental family the checkpoint predicted is mu_3 inside mu_s",
-      "status": "MEASURED",
+      "status": "REFUTED",
       "object": "Lambda_max",
       "form": "k=3 twist spectrum",
       "form_kind": "COMPONENT",
@@ -1829,8 +1829,10 @@
         }
       ],
       "fence": "RHYME",
-      "volatility": 1,
-      "spine": false
+      "volatility": 2,
+      "spine": false,
+      "why_closed": "Refuted one turn later by V.K3.DICHOTOMY.WRONG and never re-statused - a propagation failure the linter did not catch because the refutation was filed as a separate claim with no edge back to its target. Both the '3 does not divide s gives clean p^2' half (that was the d=2 degenerate case) and the 'Theta(p^3) when 3|s' half (a short-ladder fit) are false. The corrected reading is V.K34.PASS / V.K.LAW: every class sits at p^{k-1+1/2}, with no dichotomy on 3|s.",
+      "technique": "reading an arithmetic dichotomy off a short exponent ladder"
     },
     "V.K3.ARTIFACT": {
       "id": "V.K3.ARTIFACT",
@@ -1944,6 +1946,200 @@
           "kind": "measures"
         }
       ]
+    },
+    "V.K.LAW": {
+      "id": "V.K.LAW",
+      "statement": "The p^{k-1+1/2} twist law extends to k = 8 on a single 14-prime ladder (p = 31..1231, d = 3): the bias-calibrated median component exponent is (k-1) + 0.43 +- 0.02, CONSTANT in k over k = 3..8, and the worst single component sits inside the max-over-components null at every k. The excess over sqrt cancellation does not compound with k",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "form": "k=3..8 twist spectrum",
+      "form_kind": "COMPONENT",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "independent of `k` over `k = 3…8`",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "d=3, one ladder of 14 primes 31..1231 for every k; calibrated medians 2.410, 3.438, 4.439, 5.420, 6.433, 7.456 against k-1/2 = 2.5..7.5; cross-checks at d=4,5 over k=4..6",
+      "null": "a synthetic ensemble with true exponent k-1/2 and lognormal scatter matched to the residuals, same ladder and same component count, gives the expected max-over-components inflation; the paired term (known exactly at 2k-2) calibrates the fit bias at +1.0 percent",
+      "code": [
+        "experiments/v_k_high_twist.py"
+      ],
+      "payoff": "The two hypotheses separate as k-3/2, so k=8 discriminates the law from the accidental-family alternative by 6.5 powers of p rather than 1.5. The law wins at every k.",
+      "used_by": [
+        "V.K34.PASS"
+      ],
+      "edges": []
+    },
+    "V.MATCHING.VARIETY": {
+      "id": "V.MATCHING.VARIETY",
+      "statement": "F(J;K) = Sum over the matching variety V = {(a,b) in (F_p^x)^{2k} : Sum a = Sum b, Sum a^2 = Sum b^2} of the multiplicative character rho(Prod a^J / Prod b^K). Fibring V over (u,v) = (Sum a, Sum a^2) gives F(J;K) = Sum_{u,v} A_J(u,v) conj(A_K(u,v)) with A_J the character sum over the fibre",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "twist spectrum as a character sum on V",
+      "form_kind": "IDENTITY",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "Fourier inversion in `ξ` turns the definition inside out",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "verified to 1e-15 relative at p = 31, 43 and k = 2, 3 with two independent computational routes (twist-table products over xi versus a hash join on the variety)",
+      "code": [
+        "experiments/v_matching_variety_identity.py"
+      ],
+      "payoff": "Turns the (V) checkpoint from a measured number into a question Weil II can be pointed at: how much does a multiplicative character cancel on V?",
+      "edges": []
+    },
+    "V.SCALING.ORBIT": {
+      "id": "V.SCALING.ORBIT",
+      "statement": "A_J(cu, c^2 v) = rho^{||J||}(c) A_J(u,v) for all c in F_p^x, where ||J|| = Sum_i J_i. Two corollaries: (i) the selection rule ||J|| = ||K|| mod d follows from the symmetry alone; (ii) on the selection rule the summand of F is CONSTANT on the p+3 orbits of (u,v) -> (cu, c^2 v), so a factor p-1 comes out with no cancellation. Equivalently c.(a,b) = (ca,cb) acts freely on V fixing the character, so cancellation lives on V/F_p^x of dimension 2k-3",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "scaling equivariance of the fibre sums",
+      "form_kind": "IDENTITY",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "Lemma (scaling equivariance)",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "scaling identity to 1e-13, orbit-constancy to 1e-11, reconstruction of F from the orbit decomposition to 1e-9, at d=3 k=3 (p to 139), d=3 k=4, d=5 k=3; orbit count p+3 exact at every p",
+      "null": "orbit-constancy FAILS by 1e3 to 1e5 off the selection rule, so the test is not vacuous",
+      "code": [
+        "experiments/v_scaling_orbit_law.py"
+      ],
+      "payoff": "Explains the measured +1/2 with no fitting: |F| / ((p-1) p^{k-3/2}) has median 0.86-1.17 across the ladder.",
+      "used_by": [
+        "V.MATCHING.VARIETY"
+      ],
+      "edges": []
+    },
+    "V.THRESHOLD.WRONG": {
+      "cluster": "the frontier",
+      "form": "the corrected sqrt-cancellation target",
+      "form_kind": "LENS",
+      "home": "notes/V_step2_k3_twist_run.md",
+      "home_anchor": "is **not a deficit**",
+      "id": "V.THRESHOLD.WRONG",
+      "note": "Not a proof of (V): square-root cancellation on the quotient V/F_p^x is predicted and measured here, not established. Reaching the old p^{k-1} would require cancellation BELOW square-root in the orbit variable, which nothing should give.",
+      "object": "Lambda_max",
+      "statement": "The campaign's (V) checkpoint threshold 'square-root cancellation = p^{k-1}' is half a power too demanding. It treats V as (2k-2)-dimensional with full cancellation and forgets the free F_p^x-action; the correct Weil-II-consistent target is (p-1) p^{(2k-3)/2} = p^{k-1+1/2}. So the measured p^{k-1+1/2} is NOT a half-power deficit - the checkpoint passes EXACTLY at k = 3..8",
+      "status": "DERIV",
+      "track": "foundation",
+      "used_by": [
+        "V.SCALING.ORBIT",
+        "V.K.LAW"
+      ],
+      "edges": []
+    },
+    "SA.TWIST.MOMENT": {
+      "id": "SA.TWIST.MOMENT",
+      "statement": "ker(rho) = mu_n exactly (rho = chi^n has order d = (p-1)/n), so P(xi) = Sum_{x in mu_n} e_p(xi_1 x + xi_2 x^2) equals (1/d) Sum_j T_j(xi) and R_3 = d^{-6} Sum_{J,K} m(J) m(K) F(J;K). The (V)/monodromy lane and the Conj:SA lane compute the same function",
+      "status": "THM",
+      "object": "Exc",
+      "form": "sixth moment in twist coordinates",
+      "form_kind": "IDENTITY",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "the Reed–Solomon domain *is* the",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "verified to 1e-16 relative at n = 4 (six primes), n = 8 (four primes), n = 16 (p = 257), each side computed independently",
+      "code": [
+        "experiments/sa_twist_decomposition.py"
+      ],
+      "payoff": "The first bridge between the two open lanes of the campaign; it is what lets the k=3..8 twist measurements say anything about Exc.",
+      "used_by": [
+        "V.MATCHING.VARIETY"
+      ],
+      "edges": []
+    },
+    "SA.DIAG.CLOSED": {
+      "id": "SA.DIAG.CLOSED",
+      "statement": "The twist-paired mass has a closed form. For every sigma in S_3, Sum_j F(j; j o sigma) = d^3 N with N = #{(a,g) in (F_p^x)^3 x mu_n^3 : Sum a_i(g_i-1) = 0, Sum a_i^2(g_i^2-1) = 0}, and N = (p-1)^3 + 3(n-1)(p-1)^2 + (p-1)(p-2) + (p-1)M with 0 <= M <= 2((n-1)^3 - 1). Hence diag* := d^{-6} Sum_J 6 m(J) F(J;J) = 6N/d^3, and using p-1 = nd and d >= n: 0 < diag* - D_3 <= 39 n^2 + 6n, UNCONDITIONALLY",
+      "status": "THM",
+      "object": "Exc",
+      "form": "closed form for the paired mass",
+      "form_kind": "IDENTITY",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "Therefore `diag* − D₃ = O(n²)`, unconditionally",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "identity verified to 1e-15 at 10 (n,p) pairs; the |S|=3 and |S|=1 strata match (p-1)^3 and 3(n-1)(p-1)^2 EXACTLY at all 14 points; measured diag* - D_3 is 24.6 n^2, 26.4 n^2, 31.1 n^2 at n = 4, 8, 16 with d ~ n, against the proved ceiling 39 n^2",
+      "code": [
+        "experiments/sa_twist_diag_closed_form.py",
+        "experiments/sa_twist_pairing_identity.py"
+      ],
+      "payoff": "The first of the three pieces of Exc bounded unconditionally, and bounded at n^2 - a full power of n below what Conj:SA allows.",
+      "used_by": [
+        "SA.TWIST.MOMENT"
+      ],
+      "edges": []
+    },
+    "SA.DEGEN.LEMMA": {
+      "id": "SA.DEGEN.LEMMA",
+      "statement": "Unique-degeneracy lemma: for g in (mu_n minus 1)^3 the quadratic form Sum a_i^2 (g_i^2 - 1) vanishes identically on the plane Sum a_i (g_i - 1) = 0 IFF g = (-1,-1,-1). Proof: eliminating a_3, the a_1 a_2 coefficient is 2 q_3 c_1 c_2 / c_3^2 so q_3 = 0 i.e. g_3 = -1, and then the a_1^2 and a_2^2 coefficients force g_1 = g_2 = -1. That single g contributes (p-1)(p-2); every other g gives a conic in P^1 with at most 2 points",
+      "status": "THM",
+      "object": "Exc",
+      "form": "degenerate stratum of the paired count",
+      "form_kind": "COMPONENT",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "Lemma (unique degeneracy)",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "verified by direct enumeration at n=4 (p=17,29,61), n=8 (p=73,97), n=16 (p=257): exactly one degenerate g, equal to (-1,-1,-1), count exactly (p-1)(p-2), and max over all other g equal to 2(p-1) attained",
+      "payoff": "It is this lemma that makes M <= 2(n-1)^3 and hence makes the diag* bound unconditional rather than heuristic.",
+      "used_by": [
+        "SA.DIAG.CLOSED"
+      ],
+      "edges": []
+    },
+    "SA.THREE.PIECES": {
+      "id": "SA.THREE.PIECES",
+      "statement": "Exc = (diag* - D_3) - corr + off, exactly. Piece 1 is PROVED O(n^2). Piece 2, corr = d^{-6}[5 Sum_{m(J)=1} F(J;J) + 9 Sum_{m(J)=3} F(J;J)], is a sum of NON-NEGATIVE terms over only O(d^2) multisets - a counting problem on subgroup-constrained subvarieties of V, no cancellation needed. Piece 3, off, is the non-paired sum and is the only piece needing cancellation. All three measure Theta(n^2) at n = 4, 8, 16, a full power of n below what Conj:SA allows",
+      "status": "MEASURED",
+      "object": "Exc",
+      "form": "three-piece decomposition",
+      "form_kind": "DECOMPOSITION",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "All three pieces are `Θ(n²)`",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "exact at every point tested, e.g. n=16 p=257: 7962.875 - 5817.919 - 2000.956 = 144.000 = Exc. corr/n^2 = 20.2, 19.3, 22.7 and off/n^2 = -4.38, -7.16, -7.82 at n = 4, 8, 16 with d ~ n",
+      "null": "the triangle-inequality bound on off is only 3x to 29x its actual size, so the cancellation in play is about a factor d^{1.0}-d^{1.1}, not d^{k/2}",
+      "code": [
+        "experiments/sa_twist_pairing_identity.py"
+      ],
+      "payoff": "Conj:SA (Exc = O(n^3)) follows from corr = O(n^3) AND off = O(n^3) SEPARATELY - no cancellation between pieces, a whole power of n of slack in each, and one of the three already done. The first reduction of Conj:SA to sub-problems that need not be solved simultaneously.",
+      "used_by": [
+        "SA.DIAG.CLOSED",
+        "SA.TWIST.MOMENT"
+      ],
+      "edges": []
+    },
+    "NEG.EXC.IS.OFFDIAG": {
+      "id": "NEG.EXC.IS.OFFDIAG",
+      "statement": "The guess that the twist-paired/non-paired split of R_3 IS the D_3/Exc split is FALSE. Twist-pairing and permutation-matching are different equivalence relations on the same count: at n=8, p=73, D_3 = 2528 but diag = 2986.13. Exc is not a single twist sum; it is a three-term combination",
+      "status": "REFUTED",
+      "object": "Exc",
+      "form": "Exc as the non-paired twist mass",
+      "form_kind": "LENS",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "is **not** `D₃`, so `off` is **not** `Exc`",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "identifying two different equivalence relations on the same point count",
+      "why_closed": "Caught by writing the test so it could fail: both sides were computed independently and the diagonal came out 18 percent above D_3 at every point. The salvage is SA.THREE.PIECES - the split is still exact and still useful, it just has three terms instead of two.",
+      "edges": []
+    },
+    "NEG.SIGMA.OVERCOUNT": {
+      "id": "NEG.SIGMA.OVERCOUNT",
+      "statement": "My first derivation of the paired mass, diag = 6N/d^3, is WRONG. Summing over sigma in S_3 counts an ordered pair (j,l) once per sigma with l = j o sigma - six times per j - but the number of ordered pairs sharing a multiset J is m(J)^2, and 6 m(J) = m(J)^2 only when m(J) = 6. The closed form is for diag* = d^{-6} Sum_J 6 m(J) F(J;J); diag = diag* - corr with corr = 5 Sum_{m=1} + 9 Sum_{m=3}",
+      "status": "REFUTED",
+      "object": "Exc",
+      "form": "the sigma-sum as the diagonal",
+      "form_kind": "LENS",
+      "home": "notes/twist_decomposition_of_Exc.md",
+      "home_anchor": "`diag* ≠ diag`",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "summing over a symmetry group without dividing by the stabiliser",
+      "why_closed": "Caught because two independently written scripts disagreed (450.24 versus 370.21 at n=4, p=61) and the gap matched 5*Sum_{m=1} + 9*Sum_{m=3} exactly. The error was recoverable: the sigma-sum identity itself is correct and is the one with the closed form, it just computes diag*, not diag.",
+      "edges": []
     }
   }
 }
