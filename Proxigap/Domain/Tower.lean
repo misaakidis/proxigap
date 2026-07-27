@@ -93,16 +93,28 @@ is `m = 2^21` (`s = 2^9`, list `C(2^8−1, 2^7) ≈ 2^251`), giving
 
 a ceiling strictly inside the Johnson–capacity window `(0.293, 0.5)`.
 
-**What is here and what is not.**  `card_le_listSize_head` is Lemma C.5 in full
-generality — arbitrary head `P`, arbitrary family, the `(G,r,q)`-useful condition
-stated where it bites (as `deg(P − σ_S) ≤ e`).  `not_listBoundHoldsFor_head` and
+**Both are here.**  `card_le_listSize_head` is Lemma C.5 in full generality —
+arbitrary head `P`, arbitrary family, the `(G,r,q)`-useful condition stated where
+it bites (as `deg(P − σ_S) ≤ e`).  `not_listBoundHoldsFor_head` and
 `isDeltaStarGrid_lt_head` turn any such family into a per-code ceiling.  The
-`q = 0` family is discharged (`choose_le_listSize_kkh`) and instantiated on smooth
-domains.  **The odd antipodal family is not discharged** — that is the remaining
-step, and it is pure polynomial bookkeeping:
-`σ_S = (Y − α₀)·∏_{α∈T}(Y² − α²)` for the odd branch, whose head is
-`Y^r − α₀Y^{r−1}` with remainder of degree `≤ r−2`.  No analytic input either
-way: the family is explicit and the count is a binomial coefficient.
+`q = 0` family is discharged (`choose_le_listSize_kkh`), and **so is the odd
+antipodal family** (§9): on `μ_n` the antipodal partner of `g^{jm}` is
+`g^{(j+B/2)m}`, so everything is indexed by exponents and no choice of coset
+representatives is needed, and
+
+```text
+        σ_S  =  (X − 1) · σ_Γ(X²) ,       Γ = { (g^{jm})² : j ∈ T } ,
+```
+
+giving head `X^{2t+1} − X^{2t}` and remainder `(X−1)·(X^t − σ_Γ)(X²)` of degree
+`≤ 2t−1 = r−2` (`natDegree_head_sub_locator`).  The payoff is
+`isDeltaStarGrid_lt_antipodal_of_eq`: whenever `k = 2tm`,
+
+```text
+        j  <  n − k − m ,
+```
+
+exactly `m` grid steps below `PerCode.isDeltaStarGrid_lt_capacity`.
 
 Standard axioms; zero `sorry`; **no `native_decide`**, unlike `Cartography`.
 -/
@@ -125,6 +137,29 @@ def kkhWord (L : Finset F) (m r : ℕ) : ↥L → F := fun i => (i : F) ^ (m * r
 `x ↦ x^{m·r} − σ_S(x^m)`. -/
 noncomputable def kkhCodeword (L : Finset F) (m r : ℕ) (S : Finset F) : ↥L → F :=
   fun i => (i : F) ^ (m * r) - (Proxigap.locator S).eval ((i : F) ^ m)
+
+omit [Fintype F] [DecidableEq F] in
+/-- `X^t − σ_Γ` drops a degree: both are monic of degree `t`. -/
+theorem natDegree_X_pow_sub_locator_le {Γ : Finset F} {t : ℕ} (ht : 0 < t)
+    (hΓ : Γ.card = t) :
+    (Polynomial.X ^ t - Proxigap.locator Γ).natDegree ≤ t - 1 := by
+  classical
+  have hXdeg : (Polynomial.X ^ t : Polynomial F).degree = (t : WithBot ℕ) :=
+    Polynomial.degree_X_pow t
+  have hLdeg : (Proxigap.locator Γ).degree = (t : WithBot ℕ) := by
+    rw [degree_locator, hΓ]
+  have hlc : (Polynomial.X ^ t : Polynomial F).leadingCoeff
+      = (Proxigap.locator Γ).leadingCoeff := by
+    rw [(Polynomial.monic_X_pow t : (Polynomial.X ^ t : Polynomial F).Monic),
+      (Proxigap.Domain.locator_monic Γ)]
+  have hpdeg : (Polynomial.X ^ t - Proxigap.locator Γ).degree < (t : WithBot ℕ) := by
+    have h := Polynomial.degree_sub_lt (hXdeg.trans hLdeg.symm)
+      (Polynomial.monic_X_pow (R := F) t).ne_zero hlc
+    rwa [hXdeg] at h
+  rcases eq_or_ne (Polynomial.X ^ t - Proxigap.locator Γ) 0 with h0 | h0
+  · rw [h0, Polynomial.natDegree_zero]; omega
+  · have := (Polynomial.natDegree_lt_iff_degree_lt h0 (n := t)).mpr hpdeg
+    omega
 
 omit [Fintype F] [DecidableEq F] in
 /-- **The degree cancellation.**  `X^r − σ_S` has degree `< r` because both terms
@@ -706,5 +741,416 @@ theorem isDeltaStarGrid_lt_kkh_smooth (D : Smooth F) {m r k mm j : ℕ}
   rwa [hc] at hlt
 
 end SmoothCeiling
+
+/-! ## 9. [ABF26] Corollary C.7, odd branch — the family that actually moves the
+ceiling
+
+By §8 the `q = 0` instance is numerically vacuous at the prize rates.  The gain
+lives in `e = r − 2`, and at `ρ = 1/2` the usable `r = k/m + 1` is **odd**, so
+the family needed is C.7's odd one: `{α₀}` together with `t` antipodal pairs.
+
+Everything is indexed by exponents, which removes any need to choose coset
+representatives: on `μ_n` the antipodal partner of `g^{j·m}` is
+`g^{(j + B/2)·m}`, because `g^{n/2} = −1` and `(B/2)·m = n/2`.  Taking `α₀ = 1`
+(exponent `0`), the locator factors as
+
+```text
+        σ_S  =  (X − 1) · ∏_{j ∈ T} (X² − g^{2jm})  =  (X − 1) · σ_Γ(X²) ,
+```
+
+whose head is `X^{2t+1} − X^{2t}` with remainder `(X − 1)·(X^t − σ_Γ)(X²)` of
+degree `≤ 1 + 2(t−1) = 2t − 1 = r − 2`.  That is exactly the `e` the socket of
+§3 asks for. -/
+
+section Antipodal
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+namespace Smooth
+
+variable (D : Smooth F)
+
+omit [Fintype F] [DecidableEq F] in
+/-- `g^{n/2} = −1`: the unique element of order two in `μ_n`. -/
+theorem g_pow_half (hn : 2 ≤ D.n) : D.g ^ (D.n / 2) = -1 := by
+  have hhalf : D.n / 2 * 2 = D.n := Nat.div_mul_cancel (by
+    obtain ⟨u, hu⟩ : ∃ u, D.n = 2 ^ u := ⟨D.v, rfl⟩
+    exact hu ▸ dvd_pow_self 2 (by rintro rfl; simp at hu; omega))
+  have hsq : D.g ^ (D.n / 2) * D.g ^ (D.n / 2) = 1 := by
+    rw [← pow_add]
+    have : D.n / 2 + D.n / 2 = D.n := by omega
+    rw [this, D.pow_n]
+  rcases mul_self_eq_one_iff.mp hsq with h | h
+  · exact absurd h (D.isRoot'.pow_ne_one_of_pos_of_lt (by omega) (by omega))
+  · exact h
+
+omit [Fintype F] [DecidableEq F] in
+/-- The antipodal shift, in exponents. -/
+theorem pow_add_half (hm : 2 * m ∣ D.n) (hm0 : 0 < m) (j : ℕ) :
+    D.g ^ ((j + D.blockCount m / 2) * m) = -(D.g ^ (j * m)) := by
+  have hmn : m ∣ D.n := (dvd_mul_left m 2).trans hm
+  have hBm : D.blockCount m * m = D.n := D.blockCount_mul hmn
+  obtain ⟨c, hc⟩ := hm
+  have hB : D.blockCount m = 2 * c := by
+    have : (2 * c) * m = D.blockCount m * m := by rw [hBm, hc]; ring
+    exact (Nat.eq_of_mul_eq_mul_right hm0 this).symm
+  have hhalf : D.blockCount m / 2 * m = D.n / 2 := by
+    have h1 : D.blockCount m / 2 = c := by rw [hB]; omega
+    rw [h1, hc, show 2 * m * c = 2 * (c * m) from by ring]
+    omega
+  have hn2 : 2 ≤ D.n := by
+    rw [hc]
+    have : 0 < c := by
+      rcases Nat.eq_zero_or_pos c with h | h
+      · exact absurd (by rw [hc, h]; ring : D.n = 0) D.n_ne_zero
+      · exact h
+    nlinarith
+  rw [Nat.add_mul, pow_add, hhalf, D.g_pow_half hn2, mul_neg_one]
+
+/-- The exponent set of the odd antipodal family: `0`, `T`, and `T + B/2`. -/
+def antiExp (m : ℕ) (T : Finset ℕ) : Finset ℕ :=
+  insert 0 (T ∪ T.image (· + D.blockCount m / 2))
+
+/-- The odd antipodal set `{1} ∪ ⋃_{j ∈ T} {g^{jm}, −g^{jm}}`. -/
+def antiSet (m : ℕ) (T : Finset ℕ) : Finset F :=
+  (D.antiExp m T).image (fun j => D.g ^ (j * m))
+
+omit [Fintype F] [DecidableEq F] in
+theorem blockCount_even (hm : 2 * m ∣ D.n) (hm0 : 0 < m) :
+    2 * (D.blockCount m / 2) = D.blockCount m := by
+  have hmn : m ∣ D.n := (dvd_mul_left m 2).trans hm
+  have hBm : D.blockCount m * m = D.n := D.blockCount_mul hmn
+  obtain ⟨c, hc⟩ := hm
+  have hB : D.blockCount m = 2 * c := by
+    have : (2 * c) * m = D.blockCount m * m := by rw [hBm, hc]; ring
+    exact (Nat.eq_of_mul_eq_mul_right hm0 this).symm
+  rw [hB]; omega
+
+omit [Fintype F] [DecidableEq F] in
+/-- Exponents of `μ_n` are separated by `g^{·}` below `n`. -/
+theorem pow_mul_inj (hm : m ∣ D.n) (hm0 : 0 < m) {a b : ℕ}
+    (ha : a < D.blockCount m) (hb : b < D.blockCount m)
+    (h : D.g ^ (a * m) = D.g ^ (b * m)) : a = b := by
+  have hBm : D.blockCount m * m = D.n := D.blockCount_mul hm
+  have hlt : ∀ c, c < D.blockCount m → c * m < D.n := by
+    intro c hc
+    calc c * m < D.blockCount m * m := (Nat.mul_lt_mul_right hm0).mpr hc
+      _ = D.n := hBm
+  exact Nat.eq_of_mul_eq_mul_right hm0
+    (D.isRoot'.pow_inj (hlt a ha) (hlt b hb) h)
+
+variable {m t : ℕ} {T : Finset ℕ}
+
+omit [Fintype F] [DecidableEq F] in
+theorem antiExp_subset (hm : 2 * m ∣ D.n) (hm0 : 0 < m)
+    (hT : T ⊆ (range (D.blockCount m / 2)).erase 0) :
+    D.antiExp m T ⊆ range (D.blockCount m) := by
+  have hB2 := D.blockCount_even hm hm0
+  have hBpos : 0 < D.blockCount m := D.blockCount_pos (dvd_mul_left m 2 |>.trans hm) hm0
+  intro j hj
+  rw [antiExp, Finset.mem_insert, Finset.mem_union, Finset.mem_image] at hj
+  rw [Finset.mem_range]
+  rcases hj with rfl | hj | ⟨i, hi, rfl⟩
+  · omega
+  · have := Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hj)); omega
+  · have := Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hi)); omega
+
+omit [Fintype F] [DecidableEq F] in
+theorem card_antiExp (hm : 2 * m ∣ D.n) (hm0 : 0 < m)
+    (hT : T ⊆ (range (D.blockCount m / 2)).erase 0) (hTcard : T.card = t) :
+    (D.antiExp m T).card = 2 * t + 1 := by
+  classical
+  have hH : ∀ j ∈ T, j < D.blockCount m / 2 ∧ j ≠ 0 := fun j hj =>
+    ⟨Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hj)), Finset.ne_of_mem_erase (hT hj)⟩
+  have hdisj : Disjoint T (T.image (· + D.blockCount m / 2)) := by
+    rw [Finset.disjoint_right]
+    rintro j hj hj'
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hj
+    have := (hH _ hj').1
+    omega
+  have himg : (T.image (· + D.blockCount m / 2)).card = t := by
+    rw [Finset.card_image_of_injective _ (fun a b h => by omega), hTcard]
+  have h0 : (0 : ℕ) ∉ T ∪ T.image (· + D.blockCount m / 2) := by
+    rw [Finset.mem_union, Finset.mem_image]
+    rintro (h | ⟨i, hi, hz⟩)
+    · exact (hH 0 h).2 rfl
+    · have := (hH i hi).1
+      have hB2 := D.blockCount_even hm hm0
+      have hBpos : 0 < D.blockCount m := D.blockCount_pos ((dvd_mul_left m 2).trans hm) hm0
+      omega
+  rw [antiExp, Finset.card_insert_of_notMem h0, Finset.card_union_of_disjoint hdisj,
+    hTcard, himg]
+  omega
+
+omit [Fintype F] in
+/-- **The odd antipodal locator factors.**
+
+```text
+        σ_S  =  (X − 1) · ∏_{j ∈ T} (X² − (g^{jm})²) .
+```
+
+The `t` antipodal pairs `{g^{jm}, −g^{jm}}` each contribute `X² − (g^{jm})²`, and
+`α₀ = 1` contributes `X − 1`. -/
+theorem locator_antiSet (hm : 2 * m ∣ D.n) (hm0 : 0 < m)
+    (hT : T ⊆ (range (D.blockCount m / 2)).erase 0) :
+    Proxigap.locator (D.antiSet m T)
+      = (Polynomial.X - Polynomial.C (1 : F))
+        * ∏ j ∈ T, (Polynomial.X ^ 2 - Polynomial.C ((D.g ^ (j * m)) ^ 2)) := by
+  classical
+  have hmn : m ∣ D.n := (dvd_mul_left m 2).trans hm
+  have hB2 := D.blockCount_even hm hm0
+  have hsub := D.antiExp_subset hm hm0 hT
+  have hH : ∀ j ∈ T, j < D.blockCount m / 2 ∧ j ≠ 0 := fun j hj =>
+    ⟨Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hj)), Finset.ne_of_mem_erase (hT hj)⟩
+  have hinj : ∀ x ∈ D.antiExp m T, ∀ y ∈ D.antiExp m T,
+      D.g ^ (x * m) = D.g ^ (y * m) → x = y := fun x hx y hy h =>
+    D.pow_mul_inj hmn hm0 (Finset.mem_range.mp (hsub hx)) (Finset.mem_range.mp (hsub hy)) h
+  have hdisj : Disjoint T (T.image (· + D.blockCount m / 2)) := by
+    rw [Finset.disjoint_right]
+    rintro j hj hj'
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hj
+    have := (hH _ hj').1
+    omega
+  have h0 : (0 : ℕ) ∉ T ∪ T.image (· + D.blockCount m / 2) := by
+    rw [Finset.mem_union, Finset.mem_image]
+    rintro (h | ⟨i, hi, hz⟩)
+    · exact (hH 0 h).2 rfl
+    · have := (hH i hi).1
+      have hBpos : 0 < D.blockCount m := D.blockCount_pos hmn hm0
+      omega
+  unfold Proxigap.locator antiSet
+  rw [Finset.prod_image hinj, antiExp, Finset.prod_insert h0,
+    Finset.prod_union hdisj,
+    Finset.prod_image (fun a _ b _ h => by omega : ∀ a ∈ T, ∀ b ∈ T,
+      a + D.blockCount m / 2 = b + D.blockCount m / 2 → a = b),
+    ← Finset.prod_mul_distrib]
+  simp only [Nat.zero_mul, pow_zero]
+  refine congrArg _ (Finset.prod_congr rfl fun j _ => ?_)
+  rw [D.pow_add_half hm hm0 j, map_neg,
+    show ((D.g ^ (j * m)) ^ 2 : F) = D.g ^ (j * m) * D.g ^ (j * m) from by ring, map_mul]
+  ring
+
+omit [Fintype F] in
+theorem prod_eq_locator_comp (hm : 2 * m ∣ D.n) (hm0 : 0 < m)
+    (hT : T ⊆ (range (D.blockCount m / 2)).erase 0) :
+    ∏ j ∈ T, (Polynomial.X ^ 2 - Polynomial.C ((D.g ^ (j * m)) ^ 2))
+      = (Proxigap.locator (T.image fun j => (D.g ^ (j * m)) ^ 2)).comp
+          (Polynomial.X ^ 2 : Polynomial F) := by
+  classical
+  have hmn : m ∣ D.n := (dvd_mul_left m 2).trans hm
+  have hB2 := D.blockCount_even hm hm0
+  have hinj : ∀ a ∈ T, ∀ b ∈ T,
+      (D.g ^ (a * m)) ^ 2 = (D.g ^ (b * m)) ^ 2 → a = b := by
+    intro a ha b hb h
+    have hra := Finset.mem_range.mp (Finset.mem_of_mem_erase (hT ha))
+    have hrb := Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hb))
+    have e1 : D.g ^ ((2 * a) * m) = (D.g ^ (a * m)) ^ 2 := by
+      rw [← pow_mul]; congr 1; ring
+    have e2 : D.g ^ ((2 * b) * m) = (D.g ^ (b * m)) ^ 2 := by
+      rw [← pow_mul]; congr 1; ring
+    have h2 : D.g ^ ((2 * a) * m) = D.g ^ ((2 * b) * m) := by rw [e1, e2]; exact h
+    have := D.pow_mul_inj hmn hm0 (by omega) (by omega) h2
+    omega
+  unfold Proxigap.locator
+  rw [Polynomial.prod_comp, Finset.prod_image hinj]
+  exact Finset.prod_congr rfl fun j _ => by
+    simp [Polynomial.sub_comp, Polynomial.X_comp, Polynomial.C_comp]
+
+omit [Fintype F] in
+/-- **The odd antipodal head.**  `σ_S` agrees with `X^{2t+1} − X^{2t}` down to
+degree `2t − 1 = r − 2`: exactly the `e` that `card_le_listSize_head` asks for,
+and one better than the `r − 1` a generic family gives. -/
+theorem natDegree_head_sub_locator (hm : 2 * m ∣ D.n) (hm0 : 0 < m) (ht : 0 < t)
+    (hT : T ⊆ (range (D.blockCount m / 2)).erase 0) (hTcard : T.card = t) :
+    ((Polynomial.X ^ (2 * t + 1) - Polynomial.X ^ (2 * t) : Polynomial F)
+      - Proxigap.locator (D.antiSet m T)).natDegree ≤ 2 * t - 1 := by
+  classical
+  have hmn : m ∣ D.n := (dvd_mul_left m 2).trans hm
+  have hB2 := D.blockCount_even hm hm0
+  set Γ : Finset F := T.image (fun j => (D.g ^ (j * m)) ^ 2) with hΓdef
+  have hinj : ∀ a ∈ T, ∀ b ∈ T,
+      (D.g ^ (a * m)) ^ 2 = (D.g ^ (b * m)) ^ 2 → a = b := by
+    intro a ha b hb h
+    have hra := Finset.mem_range.mp (Finset.mem_of_mem_erase (hT ha))
+    have hrb := Finset.mem_range.mp (Finset.mem_of_mem_erase (hT hb))
+    have e1 : D.g ^ ((2 * a) * m) = (D.g ^ (a * m)) ^ 2 := by
+      rw [← pow_mul]; congr 1; ring
+    have e2 : D.g ^ ((2 * b) * m) = (D.g ^ (b * m)) ^ 2 := by
+      rw [← pow_mul]; congr 1; ring
+    have h2 : D.g ^ ((2 * a) * m) = D.g ^ ((2 * b) * m) := by rw [e1, e2]; exact h
+    have := D.pow_mul_inj hmn hm0 (by omega) (by omega) h2
+    omega
+  have hΓcard : Γ.card = t := by
+    rw [hΓdef, Finset.card_image_of_injOn (fun a ha b hb h => hinj a ha b hb h), hTcard]
+  have hloc : Proxigap.locator (D.antiSet m T)
+      = (Polynomial.X - Polynomial.C (1 : F)) * (Proxigap.locator Γ).comp
+          (Polynomial.X ^ 2) := by
+    rw [D.locator_antiSet hm hm0 hT, D.prod_eq_locator_comp hm hm0 hT]
+  have hXcomp : ((Polynomial.X : Polynomial F) ^ t).comp (Polynomial.X ^ 2)
+      = Polynomial.X ^ (2 * t) := by
+    rw [Polynomial.pow_comp, Polynomial.X_comp, ← pow_mul]
+  have hfac : ((Polynomial.X ^ (2 * t + 1) - Polynomial.X ^ (2 * t) : Polynomial F)
+      - Proxigap.locator (D.antiSet m T))
+      = (Polynomial.X - 1) * ((Polynomial.X ^ t - Proxigap.locator Γ).comp
+          (Polynomial.X ^ 2)) := by
+    rw [hloc, Polynomial.sub_comp, hXcomp, Polynomial.C_1]
+    ring
+  rw [hfac]
+  refine le_trans Polynomial.natDegree_mul_le ?_
+  have h1 : ((Polynomial.X - 1 : Polynomial F)).natDegree = 1 := by
+    rw [← Polynomial.C_1]; exact Polynomial.natDegree_X_sub_C 1
+  have h2 : ((Polynomial.X ^ t - Proxigap.locator Γ).comp
+      (Polynomial.X ^ 2 : Polynomial F)).natDegree ≤ (t - 1) * 2 := by
+    refine le_trans Polynomial.natDegree_comp_le ?_
+    rw [Polynomial.natDegree_X_pow]
+    exact Nat.mul_le_mul_right _ (natDegree_X_pow_sub_locator_le ht hΓcard)
+  omega
+
+omit [Fintype F] in
+theorem antiSet_subset_powImage (hm : 2 * m ∣ D.n) (hm0 : 0 < m)
+    (hT : T ⊆ (range (D.blockCount m / 2)).erase 0) :
+    D.antiSet m T ⊆ D.powImage m := by
+  classical
+  intro x hx
+  obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hx
+  exact Finset.mem_image.mpr ⟨j, D.antiExp_subset hm hm0 hT hj, rfl⟩
+
+omit [Fintype F] in
+theorem card_antiSet (hm : 2 * m ∣ D.n) (hm0 : 0 < m)
+    (hT : T ⊆ (range (D.blockCount m / 2)).erase 0) (hTcard : T.card = t) :
+    (D.antiSet m T).card = 2 * t + 1 := by
+  classical
+  have hmn : m ∣ D.n := (dvd_mul_left m 2).trans hm
+  have hsub := D.antiExp_subset hm hm0 hT
+  rw [antiSet, Finset.card_image_of_injOn (fun x hx y hy h =>
+    D.pow_mul_inj hmn hm0 (Finset.mem_range.mp (hsub hx)) (Finset.mem_range.mp (hsub hy)) h),
+    D.card_antiExp hm hm0 hT hTcard]
+
+/-- The odd antipodal family: `C(B/2 − 1, t)` sets, all of size `2t+1`, all with
+locator head `X^{2t+1} − X^{2t}`. -/
+def antiFamily (m t : ℕ) : Finset (Finset F) :=
+  (((range (D.blockCount m / 2)).erase 0).powersetCard t).image (D.antiSet m)
+
+omit [Fintype F] in
+theorem card_antiFamily (hm : 2 * m ∣ D.n) (hm0 : 0 < m) :
+    (D.antiFamily m t).card = (D.blockCount m / 2 - 1).choose t := by
+  classical
+  have hmn : m ∣ D.n := (dvd_mul_left m 2).trans hm
+  have hB2 := D.blockCount_even hm hm0
+  have hBpos : 0 < D.blockCount m := D.blockCount_pos hmn hm0
+  have hinj : ∀ T ∈ (((range (D.blockCount m / 2)).erase 0).powersetCard t),
+      ∀ T' ∈ (((range (D.blockCount m / 2)).erase 0).powersetCard t),
+      D.antiSet m T = D.antiSet m T' → T = T' := by
+    intro T hT T' hT' heq
+    obtain ⟨hTsub, -⟩ := Finset.mem_powersetCard.mp hT
+    obtain ⟨hT'sub, -⟩ := Finset.mem_powersetCard.mp hT'
+    have key : ∀ A ⊆ (range (D.blockCount m / 2)).erase 0,
+        ∀ B ⊆ (range (D.blockCount m / 2)).erase 0,
+        D.antiSet m A = D.antiSet m B → A ⊆ B := by
+      intro A hA B hB hAB j hj
+      have hjr := Finset.mem_range.mp (Finset.mem_of_mem_erase (hA hj))
+      have hj0 := Finset.ne_of_mem_erase (hA hj)
+      have hmem : D.g ^ (j * m) ∈ D.antiSet m B := by
+        rw [← hAB]
+        exact Finset.mem_image.mpr ⟨j, by
+          rw [antiExp]
+          exact Finset.mem_insert_of_mem (Finset.mem_union_left _ hj), rfl⟩
+      obtain ⟨j', hj', hval⟩ := Finset.mem_image.mp hmem
+      have : j' = j := D.pow_mul_inj hmn hm0
+        (Finset.mem_range.mp (D.antiExp_subset hm hm0 hB hj'))
+        (by omega) hval
+      subst this
+      rw [antiExp, Finset.mem_insert, Finset.mem_union, Finset.mem_image] at hj'
+      rcases hj' with rfl | h | ⟨i, hi, hie⟩
+      · exact absurd rfl hj0
+      · exact h
+      · have := Finset.mem_range.mp (Finset.mem_of_mem_erase (hB hi)); omega
+    exact Finset.Subset.antisymm (key T hTsub T' hT'sub heq) (key T' hT'sub T hTsub heq.symm)
+  rw [antiFamily, Finset.card_image_of_injOn hinj, Finset.card_powersetCard,
+    Finset.card_erase_of_mem (Finset.mem_range.mpr (by omega)), Finset.card_range]
+
+end Smooth
+
+/-! ### The ceiling from the odd antipodal family -/
+
+/-- **[ABF26] Corollary C.7, odd branch, discharged.**
+
+```text
+        |Λ(RS[F, μ_n, k], (n − m(2t+1))/n, x ↦ x^{m(2t+1)} − x^{2tm})|
+                                                     ≥  C(B/2 − 1, t)
+```
+
+for `(2t−1)·m < k`, with `B = n/m`.  This is the `e = r − 2` instance the `q = 0`
+family cannot reach, and it is what makes the ceiling move: at a prize rate the
+usable `r` becomes `k/m + 1` instead of `k/m`, so the answer drops a further `m`
+grid steps below `(n−k)/n`. -/
+theorem isDeltaStarGrid_lt_antipodal (D : Smooth F) {m t k mm j : ℕ}
+    (hm : 2 * m ∣ D.n) (hm0 : 0 < m) (ht : 0 < t) (hmm : 0 < mm)
+    (hk : (2 * t - 1) * m < k)
+    (hbig : Proxigap.εstar * (Fintype.card F : ℚ)
+      < ((D.blockCount m / 2 - 1).choose t : ℚ))
+    (h : IsDeltaStarGrid F D.pts k mm j) :
+    j < D.n - m * (2 * t + 1) := by
+  classical
+  have hmn : m ∣ D.n := (dvd_mul_left m 2).trans hm
+  have hc : D.pts.card = D.n := D.card_pts
+  have hfam : ∀ S ∈ D.antiFamily m t, S ⊆ D.powImage m ∧ S.card = 2 * t + 1 ∧
+      ((Polynomial.X ^ (2 * t + 1) - Polynomial.X ^ (2 * t) : Polynomial F)
+        - Proxigap.locator S).natDegree ≤ 2 * t - 1 := by
+    intro S hS
+    obtain ⟨T, hT, rfl⟩ := Finset.mem_image.mp hS
+    obtain ⟨hTsub, hTcard⟩ := Finset.mem_powersetCard.mp hT
+    exact ⟨D.antiSet_subset_powImage hm hm0 hTsub, D.card_antiSet hm hm0 hTsub hTcard,
+      D.natDegree_head_sub_locator hm hm0 ht hTsub hTcard⟩
+  have hlt := isDeltaStarGrid_lt_head (L := D.pts) (G := D.powImage m) (m := m)
+    (r := 2 * t + 1) (e := 2 * t - 1) (k := k) (mm := mm) (j := j)
+    (P := (Polynomial.X ^ (2 * t + 1) - Polynomial.X ^ (2 * t) : Polynomial F))
+    (𝓕 := D.antiFamily m t)
+    hm0 hmm hfam (D.card_fibre_powImage hmn hm0) hk (by rw [hc]; exact D.n_pos)
+    (by rw [D.card_antiFamily hm hm0]; exact hbig) h
+  rwa [hc] at hlt
+
+/-- **The gain, stated cleanly.**
+
+Whenever `k = 2·t·m` the degree hypothesis is automatic and the conclusion is
+
+```text
+        j  <  n − k − m ,
+```
+
+**exactly `m` grid steps below `PerCode.isDeltaStarGrid_lt_capacity`.**
+
+Every prize rate is of this form: at `ρ = 1/2` with `n = 2^v`, take any `m = 2^a`
+and `t = k/(2m) = n/(4m)`.  The only real constraint is that the list beat the
+budget, `C(n/(2m) − 1, t) > ε*·|F|`, which at `ε* = 2^{−128}` and `|F| < 2^256`
+forces `n/(2m) ≳ 136`; the best choice is `n/(2m) = 256`, i.e. `m = n/512`,
+giving
+
+```text
+        δ*_C  <  (1 − ρ) − 1/512 ,
+```
+
+independently of `n` and of `ρ`.  At `ρ = 1/2` that is `δ*_C < 0.498`, inside the
+Johnson–capacity window `(0.293, 0.5)`.  Measured in
+`experiments/kkh_ceiling_gain.py`. -/
+theorem isDeltaStarGrid_lt_antipodal_of_eq (D : Smooth F) {m t k mm j : ℕ}
+    (hm : 2 * m ∣ D.n) (hm0 : 0 < m) (ht : 0 < t) (hmm : 0 < mm)
+    (hk : k = 2 * t * m)
+    (hbig : Proxigap.εstar * (Fintype.card F : ℚ)
+      < ((D.blockCount m / 2 - 1).choose t : ℚ))
+    (h : IsDeltaStarGrid F D.pts k mm j) :
+    j < D.n - k - m := by
+  have hklt : (2 * t - 1) * m < k := by
+    obtain ⟨u, rfl⟩ : ∃ u, t = u + 1 := ⟨t - 1, by omega⟩
+    have he : 2 * (u + 1) - 1 = 2 * u + 1 := by omega
+    have h1 : (2 * (u + 1) - 1) * m = (2 * u + 1) * m := by rw [he]
+    have h2 : 2 * (u + 1) * m = (2 * u + 2) * m := by ring
+    rw [h1, hk, h2]
+    exact (Nat.mul_lt_mul_right hm0).mpr (by omega)
+  have hprod : m * (2 * t + 1) = k + m := by rw [hk]; ring
+  have hlt := isDeltaStarGrid_lt_antipodal D hm hm0 ht hmm hklt hbig h
+  omega
+
+end Antipodal
 
 end Proxigap.Domain

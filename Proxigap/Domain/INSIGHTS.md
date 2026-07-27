@@ -1529,3 +1529,60 @@ discharged was numerically vacuous on the target parameters. The general lemma
 is the right object and it is done; what is left is one polynomial identity for
 the odd family, and it is now the cheapest open item in the directory — the only
 one that moves the ceiling into the window, and it needs no analytic input.
+
+---
+
+## 31. The odd antipodal family, and why the exponent picture made it easy
+
+`Tower.lean` §9 discharges [ABF26] Corollary C.7's odd branch, so the ceiling
+now actually moves: `isDeltaStarGrid_lt_antipodal_of_eq` gives
+
+```text
+        k = 2·t·m    ⟹    j  <  n − k − m ,
+```
+
+exactly `m` grid steps below `PerCode.isDeltaStarGrid_lt_capacity`, and at the
+best `m` that keeps the list above the budget, `δ*_C < (1 − ρ) − 1/512`.
+
+### Two choices made the proof short
+
+**Index by exponents, not by elements.** The paper's proof partitions `G` into
+antipodal pairs and fixes a set of representatives. In Lean that means choosing
+a transversal, which is unpleasant. But on `μ_n` the antipodal partner of
+`g^{jm}` is `g^{(j+B/2)m}` — because `g^{n/2} = −1` and `(B/2)·m = n/2` — so the
+pairs are `{j, j + B/2}` in exponent space and the representatives are just
+`range(B/2)`. No choice, no transversal, and the disjointness/counting facts all
+become `omega` goals about naturals.
+
+**Factor the locator instead of computing coefficients.** Definition C.3 is about
+elementary symmetric functions; the `q = 1` condition says `Σ_{α∈S} α` is
+constant. Extracting that as a coefficient of `σ_S` needs Vieta. But the family
+is built from antipodal pairs, so `σ_S` *factors*:
+
+```text
+        σ_S  =  (X − 1) · ∏_{j∈T} (X² − (g^{jm})²)  =  (X − 1) · σ_Γ(X²) .
+```
+
+and the head is read off the factorization rather than from any coefficient. The
+degree bound is then one line of composition arithmetic:
+`σ_S − (X^{2t+1} − X^{2t}) = (X − 1)·(X^t − σ_Γ)(X²)`, of degree
+`≤ 1 + 2(t−1) = 2t−1 = r−2`.
+
+That last step is the *same move* as Lemma C.5's own: the monic difference
+`X^t − σ_Γ` drops a degree **before** the substitution `Y = X²` doubles it. The
+whole KKH construction is that trick used twice, at two levels.
+
+### What it is worth, and what it is not
+
+The gain is `m` grid steps, and the binding constraint is only that
+`C(n/(2m) − 1, t)` beat `ε*·|F|`. That forces `n/(2m) ≳ 136`, so the best `m` is
+`n/512` and the gap is `1/512` — **independent of `n` and of `ρ`**, because `n`
+cancels. At `ρ = 1/2` that is `δ*_C < 0.498`.
+
+Honest accounting: the window `(1−√ρ, 1−ρ)` has width `≈ 0.207` at `ρ = 1/2`, so
+`1/512 ≈ 0.002` closes about **1%** of it. This is a real ceiling strictly inside
+the window — the first one in the directory — and it is not a dent in the open
+problem. What it does settle is that the ceiling side of `G-WORSTCASE` is
+reachable without any analytic input at all: explicit family, binomial count, no
+`native_decide` anywhere in the chain. Everything still missing is on the *upper*
+bound side.

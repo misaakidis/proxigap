@@ -629,13 +629,52 @@ and which lands back on `m·r = k`. Measured optimum, independent of `n` and `ρ
 
 At `ρ = 1/2` that is `δ*_C < 0.498`, inside the window `(0.293, 0.5)`.
 
-**What remains is one polynomial identity.** `card_le_listSize_head` accepts the
-odd family; discharging it needs
-`σ_S = (Y − α₀)·∏_{α∈T}(Y² − α²)` and the resulting head `Y^r − α₀Y^{r−1}` with
-remainder of degree `≤ r−2`. No analytic input on either side — the family is
-explicit and the count is a binomial coefficient. That makes it the cheapest
-open item in the directory, and the only one that moves the ceiling into the
-window.
+**The odd family is discharged** (`Tower.lean` §9, same day). Everything is
+indexed by exponents, which removes the need to choose coset representatives:
+on `μ_n` the antipodal partner of `g^{jm}` is `g^{(j+B/2)m}`, because
+`g^{n/2} = −1` (`Smooth.g_pow_half`) and `(B/2)·m = n/2`. Taking `α₀ = 1`,
+
+```text
+  Smooth.locator_antiSet        σ_S = (X − 1)·∏_{j∈T}(X² − (g^{jm})²)
+  Smooth.prod_eq_locator_comp   that product IS σ_Γ(X²),  Γ = {(g^{jm})²}
+  Smooth.natDegree_head_sub_locator
+        deg( (X^{2t+1} − X^{2t}) − σ_S ) ≤ 2t − 1 = r − 2
+  Smooth.card_antiFamily        |𝓕| = C(B/2 − 1, t)
+  isDeltaStarGrid_lt_antipodal        j < n − m(2t+1)
+  isDeltaStarGrid_lt_antipodal_of_eq  k = 2tm  ⟹  j < n − k − m
+```
+
+The degree bound is the whole content and it factors: `σ_S − head` is
+`(X−1)·(X^t − σ_Γ)(X²)`, whose degree is `≤ 1 + 2(t−1) = 2t−1` because the
+monic difference `X^t − σ_Γ` drops one degree *before* the substitution `Y = X²`
+doubles it. That is the same "cancel before composing" move as in Lemma C.5
+itself, applied one level down.
+
+**So the ceiling now moves.** `isDeltaStarGrid_lt_antipodal_of_eq` is the clean
+form: whenever `k = 2tm` — which every prize rate is, by choosing `m` — the
+answer sits `m` grid steps below `PerCode.isDeltaStarGrid_lt_capacity`:
+
+```text
+        j  <  n − k − m .
+```
+
+The only real constraint is that the list beat the budget,
+`C(n/(2m) − 1, t) > ε*·|F|`, which at `ε* = 2^{−128}` and `|F| < 2^256` forces
+`n/(2m) ≳ 136`. Best choice `n/(2m) = 256`, i.e. `m = n/512`:
+
+```text
+        δ*_C  <  (1 − ρ) − 1/512 ,      independently of n and of ρ.
+```
+
+At `ρ = 1/2`: `δ*_C < 0.498`, **strictly inside the Johnson–capacity window
+`(0.293, 0.5)`** — which is what this gap asks for on the ceiling side. No
+analytic input anywhere in the chain: the family is explicit, the count is a
+binomial coefficient, and there is no `native_decide`.
+
+**What this does not do.** It moves the ceiling by `Θ(1/512)`, a constant fixed
+by `ε*` and `|F|`, not by `n`. The window `(1−√ρ, 1−ρ)` has width `≈ 0.207` at
+`ρ = 1/2`, so `1/512` closes about 1% of it. The remaining `G-WORSTCASE` content
+— a `poly(n)` upper bound on `max_f |Λ|` above Johnson — is untouched.
 
 ---
 

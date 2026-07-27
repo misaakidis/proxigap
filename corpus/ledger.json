@@ -3408,18 +3408,18 @@
     },
     "KKH.C7.ODD.GAP": {
       "id": "KKH.C7.ODD.GAP",
-      "statement": "The remaining step to a per-code list-decoding ceiling strictly inside the Johnson-capacity window is ONE polynomial identity: discharging [ABF26] Corollary C.7's odd antipodal family in card_le_listSize_head. For r = 2t+1 and S = {alpha_0} union t antipodal pairs {alpha,-alpha} not containing alpha_0, the locator factors as sigma_S = (Y - alpha_0) * prod_{alpha in T}(Y^2 - alpha^2), so with head P = Y^r - alpha_0*Y^{r-1} the remainder sigma_S - P has degree <= r-2 = 2t-1, which is exactly the e = r-2 the socket asks for. The family has size C(s/2 - 1, t) and every member has common sum alpha_0. On mu_n the antipodal partner of g^{jm} is g^{(j+B/2)m}, so the pairs are indexed by exponents and no choice of coset representatives is needed",
-      "status": "OPEN",
+      "statement": "DISCHARGED 2026-07-27 (Proxigap/Domain/Tower.lean section 9). [ABF26] Corollary C.7's odd antipodal family is formalized, so the per-code ceiling now moves strictly inside the Johnson-capacity window. Two choices made it short. (1) INDEX BY EXPONENTS: on mu_n the antipodal partner of g^{jm} is g^{(j+B/2)m}, because g^{n/2} = -1 and (B/2)*m = n/2, so the pairs are {j, j+B/2} in exponent space and the representatives are just range(B/2) - no transversal to choose, and the disjointness and counting facts become omega goals about naturals. (2) FACTOR THE LOCATOR instead of computing coefficients: the family is built from antipodal pairs, so sigma_S = (X-1) * prod_{j in T}(X^2 - (g^{jm})^2) = (X-1) * sigma_Gamma(X^2), and the head X^{2t+1} - X^{2t} is read off the factorization rather than from a Vieta coefficient. The degree bound is then one line: sigma_S - head = (X-1)*(X^t - sigma_Gamma)(X^2), of degree <= 1 + 2(t-1) = 2t-1 = r-2 - the SAME 'cancel before composing' move as Lemma C.5 itself, applied one level down. Clean form: k = 2*t*m implies j < n - k - m, exactly m grid steps below PerCode.isDeltaStarGrid_lt_capacity",
+      "status": "THM",
       "object": "delta_star",
-      "form": "polynomial identity discharging an explicit family",
+      "form": "per-code list-decoding ceiling strictly inside the window",
       "form_kind": "IDENTITY",
       "home": "Proxigap/Domain/GAPS.md",
       "home_anchor": "G-WORSTCASE",
       "track": "attack",
       "cluster": "the fence",
-      "payoff": "The cheapest open item in the directory and the only one that moves the ceiling into the open window. It needs NO analytic input - unlike every other route in the corpus (see PROGRAMME.SAME.MISSING.INPUT), the family is explicit and the count is a binomial coefficient. Delivering it gives delta*_C < (1 - rho) - 1/512 per code at |F| = 2^256, i.e. delta*_C < 0.498 at rho = 1/2, which is what G-WORSTCASE asks for on the ceiling side",
+      "payoff": "The first ceiling in the directory that is strictly inside the Johnson-capacity window, and it needs NO analytic input - unlike every other route in the corpus (PROGRAMME.SAME.MISSING.INPUT), the family is explicit, the count is a binomial coefficient, and there is no native_decide anywhere in the chain. The binding constraint is only that the list C(n/(2m)-1, t) beat eps*|F|, which at eps* = 2^-128 and |F| < 2^256 forces n/(2m) >~ 136; the best choice n/(2m) = 256, i.e. m = n/512, gives delta*_C < (1-rho) - 1/512 INDEPENDENTLY of n and of rho, since n cancels. At rho = 1/2 that is delta*_C < 0.498. HONEST ACCOUNTING: the window (1-sqrt(rho), 1-rho) has width about 0.207 at rho = 1/2, so 1/512 closes about 1% of it. Everything still missing in G-WORSTCASE is on the UPPER bound side - a poly(n) bound on max_f |Lambda| above Johnson is untouched",
       "lean": [
-        "Socket ready: Proxigap/Domain/Tower.lean card_le_listSize_head, not_listBoundHoldsFor_head, isDeltaStarGrid_lt_head. Even branch already obtained by reindexing (choose_le_listSize_kkh_antipodal). Needed: the odd family and its head."
+        "Proxigap/Domain/Tower.lean: Smooth.g_pow_half, Smooth.pow_add_half, Smooth.antiExp, Smooth.antiSet, Smooth.antiExp_subset, Smooth.card_antiExp, Smooth.locator_antiSet, Smooth.prod_eq_locator_comp, Smooth.natDegree_head_sub_locator, Smooth.antiSet_subset_powImage, Smooth.card_antiSet, Smooth.antiFamily, Smooth.card_antiFamily, isDeltaStarGrid_lt_antipodal, isDeltaStarGrid_lt_antipodal_of_eq. Standard axioms; zero sorry; NO native_decide."
       ],
       "edges": []
     }
