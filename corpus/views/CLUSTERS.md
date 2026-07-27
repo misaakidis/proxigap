@@ -62,12 +62,12 @@ mindmap
         ▧ BYPASS.SCOPE
         ■ NEG.CERTIFY
       closed techniques
+        ■ METHOD.NULL.FIRST
         ■ MILE.NO.COUNTING
         ✗ NEG.CRITICALITY
         ■ NEG.D2.DEGENERATE
         ✗ NEG.DELSARTE
         ✗ NEG.DEPLETION
-        ✗ NEG.EXC.IS.OFFDIAG
       true dead ends
         ■ NEG.AUTOMATA
         ■ NEG.HOMOGENEITY
@@ -139,7 +139,7 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | bypasses | `NEG.CERTIFY`, `BYPASS.SCOPE`, `BYPASS.JO` | `notes/PROOF_PATH_conj_SA.md` | — |
-| closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE`, `NEG.V2DELTA`, `NEG.MAXTJ`, `NEG.T2.EXACT`, `V.K3.ARTIFACT`, `V.K3.DICHOTOMY.WRONG`, `NEG.D2.DEGENERATE`, `NEG.EXC.IS.OFFDIAG`, `NEG.SIGMA.OVERCOUNT`, `NEG.V.TERMWISE`, `MILE.NO.COUNTING`, `V.WALL.SQRTP`, `NEG.LARGESIEVE.TJ`, `V.FIRSTSTEP`, `NEG.TRIANGLE.N4`, `SESSION.CORRECTIONS`, `NEG.RESULTS.MD` | `COORDINATION.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/SESSION_2026-07-27_WHAT_CHANGED.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/THE_COUNTING_THRESHOLD_AND_WHAT_IS_LEFT.md`, `notes/Tj_within_class_run.md`, `notes/V_DERIVATION_AND_ITS_WALL.md`, `notes/V_step2_k3_twist_run.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md`, `notes/twist_decomposition_of_Exc.md` | `experiments/c1_Tj_within_class.py`, `experiments/c1_window_exponent.py` |
+| closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE`, `NEG.V2DELTA`, `NEG.MAXTJ`, `NEG.T2.EXACT`, `V.K3.ARTIFACT`, `V.K3.DICHOTOMY.WRONG`, `NEG.D2.DEGENERATE`, `NEG.EXC.IS.OFFDIAG`, `NEG.SIGMA.OVERCOUNT`, `NEG.V.TERMWISE`, `MILE.NO.COUNTING`, `V.WALL.SQRTP`, `NEG.LARGESIEVE.TJ`, `V.FIRSTSTEP`, `NEG.TRIANGLE.N4`, `SESSION.CORRECTIONS`, `NEG.RESULTS.MD`, `METHOD.NULL.FIRST` | `COORDINATION.md`, `notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/SESSION_2026-07-27_WHAT_CHANGED.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/THE_COUNTING_THRESHOLD_AND_WHAT_IS_LEFT.md`, `notes/Tj_within_class_run.md`, `notes/V_DERIVATION_AND_ITS_WALL.md`, `notes/V_step2_k3_twist_run.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md`, `notes/twist_decomposition_of_Exc.md` | `experiments/c1_Tj_within_class.py`, `experiments/c1_window_exponent.py` |
 | true dead ends | `NEG.PAULI`, `NEG.HOMOGENEITY`, `NEG.AUTOMATA` | `notes/PROOF_PATH_conj_SA.md`, `notes/VM_homogeneity_and_coset_cap.md`, `notes/pauli_and_spin_half.md` | — |
 
 ### reframe

@@ -2668,8 +2668,8 @@
     },
     "MILE.NONBLOCK.SPORADIC": {
       "id": "MILE.NONBLOCK.SPORADIC",
-      "statement": "The 32 non-block disjoint PTE pairs at n=32, p=1153, w=4, a=10 form exactly ONE dilation orbit of size 32 = n, i.e. their stabiliser is TRIVIAL - the signature of a single sporadic solution replicated by dilation, not of a second structured family. The discriminator is stabiliser size, not orbit count: the blocks have stabiliser mu_{d_0} of order 8 and hence orbits of sizes 4 and 2 (C(4,2) = 6 = 4+2), while a structured family with free parameters (like the other lane's swap family) gives many orbits. The representative A = {0,1,2,5,6,12,20,24,25,29}, B = {3,4,7,8,16,18,22,27,28,31} fails every structural test: neither side negation-closed, B is not -A, B is not a translate of A, neither lies in a coset of any mu_{n/2^j}",
-      "status": "MEASURED",
+      "statement": "Non-block PTE solutions at n=32, w=4, a=10: STATUS OPEN, and both of my verdicts were premature. Measured: 32, 32, 32, 16 pairs at p = 1153, 1217, 1249, 1409, always exactly one dilation orbit (stabiliser 1,1,1,2). The DERIVED null, which I should have computed first: dilation acts on solutions so orbits have size n/|stab| ALWAYS, hence 'one orbit' carries no information; and under chance E[orbits] = G/n = 0.17 to 0.37 per prime, giving P(&gt;=1 orbit) = 0.15 to 0.31 and P(4/4) = 0.003 - suggestive of a construction but not decisive, under a null itself accurate only to a factor 3 here. Computing the object rather than theorising about it points the OTHER way: sigma_A - sigma_B has degree exactly 5, the maximum the PTE bound a-w-1 permits, with one root in F_p not in mu_n - a generic element of the constraint set. The two readings are in tension; a 14-prime sweep resolves them (chance predicts 70-75 percent with zero orbits, a construction predicts 100 percent)",
+      "status": "OPEN",
       "object": "Lambda_max",
       "form": "structure of the non-block solutions",
       "form_kind": "COMPONENT",
@@ -2682,11 +2682,29 @@
       "code": [
         "experiments/decode_nonblock_pte.py"
       ],
-      "payoff": "Bears directly on 'the blocks are the only structured family' and on the Kurlberg-Rudnick precedent that a second symmetry is how random-wave statistics fail. On the evidence available these are accidents, which is consistent with the milestone.",
-      "note": "ONE PRIME ONLY, and the recurrence test across window primes was still running when this was recorded - that test is the decisive datum and is the cheapest open item on the milestone. Also note the milestone is about ACCUMULATION not existence: even a genuine second family of pairs would raise Lambda_max only if it piled four or more members onto one syndrome.",
+      "payoff": "Bears directly on 'the blocks are the only structured family'. Note also that even a genuine second family would not move Lambda_max unless it ACCUMULATES four or more members on one syndrome, and Lambda_max = Lambda_0^gen was measured at all 32 points at n=32 including w=4.",
+      "note": "TWO premature verdicts in one session on this one object: 'trivial stabiliser =&gt; sporadic' (the discriminator is vacuous - every solution has an orbit of size n/|stab|) and then 'recurs 4/4 =&gt; construction' (P = 0.003 under a factor-3 null is suggestive, not decisive). Both were inferences invented ahead of the derivation that would have tested them. The rule that would have caught both: compute the null distribution of the observable BEFORE looking at the observable.",
       "used_by": [
         "MILE.PTE.CENSUS",
         "MILE.PTE"
+      ],
+      "edges": []
+    },
+    "METHOD.NULL.FIRST": {
+      "id": "METHOD.NULL.FIRST",
+      "statement": "Method rule, derived from four instances in one session: COMPUTE THE NULL DISTRIBUTION OF THE OBSERVABLE BEFORE LOOKING AT THE OBSERVABLE. The four: (i) V.K3.ARTIFACT - a max over a d-dependent component set fitted as an exponent, where the null was a scatter of sd 0.45 giving max 3.12; (ii) NEG.TRIANGLE.N4 - a sum of moduli estimated as max times count, off by a factor 4 to 7; (iii) 'trivial stabiliser implies sporadic' - vacuous, since dilation gives EVERY solution an orbit of size n/|stab|; (iv) 'recurs at 4/4 implies construction' - P = 0.003 under a null itself accurate only to a factor 3. In every case the data was fine and the inference was invented ahead of the one-line derivation that would have tested it",
+      "status": "THM",
+      "object": "C",
+      "form": "the null-first rule",
+      "form_kind": "LENS",
+      "home": "notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md",
+      "home_anchor": "compute the null distribution",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "stating a verdict before deriving what the observable would look like under chance",
+      "why_closed": "The corpus's own schema already provides a 'null' field on every claim, and three of these four claims were written WITHOUT one. Enforcing a null on any claim whose status is MEASURED or EMP would have caught all four at write time - a candidate lint invariant, not yet implemented.",
+      "used_by": [
+        "SESSION.CORRECTIONS"
       ],
       "edges": []
     }
