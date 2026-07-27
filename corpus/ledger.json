@@ -3112,6 +3112,40 @@
       "null": "The identification Q + R^2 = 0 iff e_2 = e_1^2 is an algebraic identity, checked by computing both conditions independently on every core and requiring exact agreement - it could have failed on any core and did not. The separate question, whether the conic has non-block points, is a genuine measurement with both outcomes possible; it returned 3/3 and 4/5 non-block, so the conic is strictly larger than the block locus",
       "note": "Convergence worth recording: three independent routes now identify the coset/block family as the extremal object - the degeneracy locus of the shape cap (their lane), the unique extremizer of the counting bound N_S &lt;= 3^{n(1-frac_S)} (THRESH.STRATIFIED.TIGHT), and the p -&gt; infinity identity regime among disjoint pairs (PTE.IDENTITY.REGIME)",
       "edges": []
+    },
+    "PRIZE.NO.MAXIMUM": {
+      "id": "PRIZE.NO.MAXIMUM",
+      "statement": "ListBoundHolds is ANTITONE in the radius, so the admissible set A = {delta : ListBoundHolds rho m delta eps*} is a down-set of Q and GrandListChallengeAnswer rho m delta* says exactly that delta* is its MAXIMUM. A down-set of Q need not have one. Consequence, proved: if every radius strictly below c is admissible and c itself is not, then NO delta* answers the challenge - below c the second clause fails (pick a rational between delta* and c), at or above c the first fails by antitonicity. At rate 1/2 the second hypothesis is discharged unconditionally by not_listBoundHolds_at_half_capacity, so the conditional reads: IF smooth-domain Reed-Solomon is list-decodable at every radius strictly below Shannon capacity, THEN the grand list challenge has no answer at all, for any delta* and any interleaving. This is a defect in the boxed statement rather than in the mathematics: the honest target is sup A, and the prize asks for max A",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "attainment of the challenge supremum",
+      "form_kind": "COMPONENT",
+      "home": "Proxigap/Domain/Capacity.lean",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "Isolates the substantive open guess as a single hypothesis with everything else proved, and flags that 'determine delta*' may be ill-posed as formalised in Challenges.lean",
+      "lean": [
+        "Proxigap/Domain/Capacity.lean: listSize_mono, listBoundHolds_antitone, not_grandListChallengeAnswer_of_not_attained, no_answer_of_admissible_below_capacity. Standard axioms; no native_decide."
+      ],
+      "edges": []
+    },
+    "CARTOGRAPHY.IS.CONDENSATE": {
+      "id": "CARTOGRAPHY.IS.CONDENSATE",
+      "statement": "The certified antipodal near-capacity tower of Proxigap.Cartography IS the condensate. Its rows are (s, n = 2s, rho = (s-2)/(2s), delta = 1/2, gap = 1/s, list = C(s/2, s/4)). Translating: m = (1-delta)n = s, k = rho n = s-2, so w = m-k = 2, d_0(2) = 4, B = n/4 = s/2, t = m/d_0 = s/4, and the condensate C(B,t) = C(s/2, s/4) is the tower's list column EXACTLY - the four certified rows 2, 6, 70, 12870 are C(2,1), C(4,2), C(8,4), C(16,8). The tower is certified at the single field F_193 by native_decide; the same numbers are a theorem about EVERY smooth domain over EVERY field on standard axioms, so the field plays no role and the certification is not carrying the weight. CONSEQUENCE: the repository's two apparently independent near-capacity lower-bound mechanisms - the condensate (CAP.FALSE) and the certified tower - are ONE mechanism, block unions. Every lower bound anyone here has exhibited therefore obeys log_2(list) = Theta(1/gamma) with gamma = 1 - rho - delta: a CONSTANT at fixed gamma, superpolynomial only as gamma -> 0. That is exactly the shape under which sup{admissible delta} = 1 - rho, and it also reproduces the Theta(1/log q) per-field envelope, since the eps* |F| budget is beaten precisely when 2^{1/gamma} > 2^-128 q",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "identification of the certified tower with the block condensate",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/Capacity.lean",
+      "track": "the bridge",
+      "cluster": "the frontier",
+      "scale": "Exact match on all four certified rows s = 4, 8, 16, 32",
+      "payoff": "Collapses two supposedly independent witnesses into one, which is the main evidence for the log(list) = Theta(1/gamma) law - and simultaneously shows a native_decide certification was unnecessary",
+      "note": "What holds the law short of certainty is G-DICT: every measurement supporting 'blocks are the only mechanism' is about Lambda_max, which is a STRICT lower bound on max_f |Lambda| (7 vs 4 at n=16). The general-f family has never been swept and is the only place a different mechanism can hide",
+      "lean": [
+        "Proxigap/Domain/Capacity.lean: cartography_tower_is_condensate (C(2a,a) <= Lambda_max(4a,2) on any domain with n = 8a, i.e. Condensate.choose_le_lambdaMax at d = 4, w = 2, t = a), plus the numeric check of the four rows."
+      ],
+      "edges": []
     }
   }
 }

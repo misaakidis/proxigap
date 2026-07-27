@@ -49,7 +49,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f` — the first bound on the actual challenge quantity | `G-WORSTCASE` |
 | `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
-| `Capacity` | `¬ ListBoundHolds` at and above `1 − ρ` — the **negative half** of the prize; the two-sided bracket | `G-NEGATIVE` |
+| `Capacity` | `¬ ListBoundHolds` at and above `1 − ρ` — the **negative half** of the prize; the bracket; attainment; the tower **is** the condensate | `G-NEGATIVE`, `CAP.FALSE` |
 | `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, the condensate realised, and a closed numeric bracket | — |
 
 ## The four results worth naming

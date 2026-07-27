@@ -804,3 +804,73 @@ retired a route; here the `∀ F` prefix — a detail of how the prize was
 formalized — turns out to determine what can be proved about `δ*` at all. The
 formal statement is not a transcription of the informal one, and the differences
 are where the content is.
+
+---
+
+## 20. Two halves of an intuition, made into theorems
+
+Asked what `δ*` actually is, I gave two structural claims. Both turned out to be
+Lean-shaped, and formalizing them changed how much I believe each.
+
+### (a) The prize predicate asks for a maximum, and may not have one
+
+`ListBoundHolds` is **antitone** in the radius (`listBoundHolds_antitone`, from
+`listSize_mono`), so the admissible set `A = {δ | ListBoundHolds ρ m δ ε*}` is a
+down-set of `ℚ`, and `GrandListChallengeAnswer ρ m δ*` says exactly that `δ*` is
+its **maximum**. A down-set of `ℚ` need not have one.
+
+`not_grandListChallengeAnswer_of_not_attained` makes the consequence exact: if
+every radius strictly below `c` is admissible and `c` is not, then **no `δ*`
+answers the challenge** — below `c` the second clause fails (pick a rational in
+between), at or above `c` the first fails by antitonicity.
+
+At rate `1/2` the second hypothesis is already discharged unconditionally by
+`not_listBoundHolds_at_half_capacity`. So `no_answer_of_admissible_below_capacity`
+reads: *if smooth-domain RS is list-decodable at every radius strictly below
+Shannon capacity, the prize has no answer at all.* The substantive guess is
+isolated as the single remaining hypothesis; everything else is proved.
+
+This is a defect in the boxed statement, not in the mathematics. The honest
+target is `sup A`, and the prize asks for `max A`.
+
+### (b) `Cartography`'s certified tower is the condensate
+
+The tower's rows are `(s, n = 2s, ρ = (s−2)/(2s), δ = 1/2, gap = 1/s,
+list = C(s/2, s/4))`. Translating into this directory's vocabulary:
+
+```text
+    m = (1−δ)n = s ,   k = ρn = s − 2 ,   w = m − k = 2 ,
+    d₀(2) = 4 ,        B = n/4 = s/2 ,    t = m/d₀ = s/4 ,
+    condensate C(B,t) = C(s/2, s/4)          ← the tower's list column, exactly
+```
+
+and `cartography_tower_is_condensate` proves `C(2a,a) ≤ Λ_max(4a,2)` on any
+domain with `n = 8a`, which is `Condensate.choose_le_lambdaMax` at `d = 4`,
+`w = 2`, `t = a`. The four certified rows `2, 6, 70, 12870` are
+`C(2,1), C(4,2), C(8,4), C(16,8)`.
+
+**The tower is certified at the single field 𝔽₁₉₃ by `native_decide`; the same
+numbers are a theorem about every smooth domain over every field, on standard
+axioms.** The field plays no role and the certification is not carrying the
+weight. The mechanism is block unions — nothing else.
+
+### Why that matters for the guess
+
+The repository has two apparently independent near-capacity lower-bound
+mechanisms: the condensate (`CAP.FALSE`) and the certified tower. They are one
+mechanism. So *every* lower bound anyone here has exhibited has the same law,
+
+```text
+        log₂(list)  =  Θ(1/γ) ,        γ = 1 − ρ − δ ,
+```
+
+which is a **constant at fixed `γ`** and superpolynomial only as `γ → 0`. That
+is exactly the shape under which `A ⊇ [0, 1−ρ)` and `sup A = 1 − ρ`, and it also
+reproduces the `Θ(1/log q)` per-field envelope of `Bracket`/`Cartography`, since
+the budget `ε*·|F|` is beaten precisely when `2^{1/γ} > 2^{−128}q`.
+
+The convergence raised my confidence in `sup A = 1 − ρ`. What holds it below
+certainty is `G-DICT`: every measurement supporting "blocks are the only
+mechanism" is about `Λ_max`, which is a **strict** lower bound on `max_f |Λ|`
+(7 vs 4 at `n = 16`). The general-`f` family has never been swept, and it is the
+only place a different mechanism can hide.

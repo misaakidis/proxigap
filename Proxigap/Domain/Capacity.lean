@@ -106,6 +106,7 @@ Standard axioms; zero `sorry`; no `native_decide`.
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Locator
 import Proxigap.Domain.WorstCase
+import Proxigap.Domain.Condensate
 import Proxigap.Challenges
 import Proxigap.ParameterCard
 import Mathlib.NumberTheory.PrimesCongruentOne
@@ -723,5 +724,105 @@ theorem answer_lt_capacity (m : ℕ) (hm : 0 < m) {δstar : ℚ}
         (absurd h.1 (by
           have : (1 : ℚ) - 1 / 2 ^ 1 < δstar := by norm_num; linarith
           exact not_listBoundHolds_of_gt_capacity 1 m δstar hm (by norm_num; linarith)))
+
+/-! ## 8. Attainment: the prize predicate asks for a maximum -/
+
+section Attainment
+
+/-- The list only grows with the radius. -/
+theorem listSize_mono {ι : Type*} [Fintype ι] [DecidableEq ι] {α : Type*}
+    [Fintype α] [DecidableEq α] (C : Set (ι → α)) {δ δ' : ℚ} (h : δ' ≤ δ) (f : ι → α) :
+    Proxigap.listSize C δ' f ≤ Proxigap.listSize C δ f := by
+  refine Set.ncard_le_ncard ?_ (Set.toFinite _)
+  exact fun c hc => ⟨hc.1, le_trans hc.2 h⟩
+
+/-- **`ListBoundHolds` is antitone in the radius.**  So the admissible set
+`A = {δ | ListBoundHolds ρ m δ ε*}` is a down-set, and
+`GrandListChallengeAnswer ρ m δ*` says exactly that `δ*` is its **maximum**. -/
+theorem listBoundHolds_antitone {ρ ε : ℚ} {m : ℕ} {δ δ' : ℚ} (h : δ' ≤ δ)
+    (H : Proxigap.ListBoundHolds ρ m δ ε) : Proxigap.ListBoundHolds ρ m δ' ε := by
+  obtain ⟨Q₀, hQ⟩ := H
+  refine ⟨Q₀, fun F _ _ _ hcard L hL k hk f => ?_⟩
+  refine le_trans ?_ (hQ F hcard L hL k hk f)
+  exact_mod_cast listSize_mono _ h f
+
+/-- **If the supremum is not attained, the prize has no answer at all.**
+
+Suppose every radius strictly below `c` is admissible and `c` itself is not.
+Then no `δ*` satisfies `GrandListChallengeAnswer`: below `c` the second clause
+fails (pick a rational between `δ*` and `c`), and at or above `c` the first
+clause fails by `listBoundHolds_antitone`.
+
+This is a statement about the *formalization*, not about codes: the boxed
+challenge asks for a maximum of a down-set of `ℚ`, and a down-set need not have
+one. -/
+theorem not_grandListChallengeAnswer_of_not_attained {ρ : ℚ} {m : ℕ} {c : ℚ}
+    (hbelow : ∀ δ : ℚ, δ < c → Proxigap.ListBoundHolds ρ m δ Proxigap.εstar)
+    (hat : ¬ Proxigap.ListBoundHolds ρ m c Proxigap.εstar) (δstar : ℚ) :
+    ¬ Proxigap.GrandListChallengeAnswer ρ m δstar := by
+  rintro ⟨h1, h2⟩
+  rcases lt_or_ge δstar c with hlt | hge
+  · obtain ⟨δ, hδ1, hδ2⟩ := exists_between hlt
+    exact h2 δ hδ1 (hbelow δ hδ2)
+  · exact hat (listBoundHolds_antitone hge h1)
+
+/-- **The intuition, as a conditional theorem.**  *If* smooth-domain Reed–Solomon
+codes are list-decodable at every radius strictly below Shannon capacity — the
+substantive open guess — then at rate `1/2` the grand list challenge has **no
+answer**, for any `δ*` and any interleaving.
+
+The second hypothesis of `not_grandListChallengeAnswer_of_not_attained` is
+discharged unconditionally by `not_listBoundHolds_at_half_capacity`, so the only
+input is the guess itself. -/
+theorem no_answer_of_admissible_below_capacity (m : ℕ) (hm : 0 < m)
+    (h : ∀ δ : ℚ, δ < 1 / 2 → Proxigap.ListBoundHolds (1 / 2 : ℚ) m δ Proxigap.εstar)
+    (δstar : ℚ) : ¬ Proxigap.GrandListChallengeAnswer (1 / 2 : ℚ) m δstar :=
+  not_grandListChallengeAnswer_of_not_attained h
+    (not_listBoundHolds_at_half_capacity m hm) δstar
+
+end Attainment
+
+/-! ## 9. The certified near-capacity tower is the condensate -/
+
+section Tower
+
+variable {F : Type*} [Field F] [DecidableEq F] [Fintype F]
+
+/-- **`Proxigap.Cartography`'s certified antipodal tower is
+`Condensate.choose_le_lambdaMax` in disguise.**
+
+The tower's rows are `(s, n = 2s, ρ = (s−2)/(2s), δ = 1/2, gap = 1/s,
+list = C(s/2, s/4))`.  Translate into this directory's vocabulary:
+`m = (1−δ)n = s`, `k = ρn = s − 2`, so `w = m − k = 2`, `d₀(2) = 4`,
+`B = n/4 = s/2`, and `t = m/d₀ = s/4`.  The condensate is `C(B,t) = C(s/2, s/4)`
+— **the tower's list column, exactly**.
+
+Writing `s = 4a` this is `C(2a, a) ≤ Λ_max(4a, 2)` on any domain with `n = 8a`,
+which is `choose_le_lambdaMax` at `d = 4`, `w = 2`, `t = a`.
+
+The point is what drops out: the tower is certified at the single field `𝔽₁₉₃`
+by `native_decide`, and the same numbers are a theorem about **every** smooth
+domain over **every** field, on standard axioms.  The field plays no role and
+the certification is not carrying the weight — the mechanism is block unions.
+Since `Dictionary.card_fibre_le_listSize` transports `Λ_max` into the 680 list,
+the lower bound transfers; matching Cartography's individual codewords is not
+formalized and is not needed for the count. -/
+theorem cartography_tower_is_condensate (D : Smooth F) {a : ℕ}
+    (hn : D.n = 8 * a) :
+    (2 * a).choose a ≤ D.lambdaMax (4 * a) 2 := by
+  have hd : (4 : ℕ) ∣ D.n := ⟨2 * a, by rw [hn]; ring⟩
+  have hB : D.blockCount 4 = 2 * a := by
+    rw [Smooth.blockCount, hn]
+    omega
+  have h := D.choose_le_lambdaMax (d := 4) (w := 2) (t := a) hd (by norm_num)
+  rwa [hB, show a * 4 = 4 * a from by ring] at h
+
+/-- The tower's four certified rows, against the condensate `C(s/2, s/4)`:
+`s = 4, 8, 16, 32` give `2, 6, 70, 12870` — the list column of
+`Proxigap.Cartography`'s table, on the nose. -/
+example : ((2 : ℕ).choose 1, (4 : ℕ).choose 2, (8 : ℕ).choose 4, (16 : ℕ).choose 8)
+    = (2, 6, 70, 12870) := by decide
+
+end Tower
 
 end Proxigap.Domain
