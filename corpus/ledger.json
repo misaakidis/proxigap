@@ -3456,6 +3456,23 @@
         "Proxigap/Domain/SABarrier.lean: eval_zero_locator, Smooth.one_mem_pts, Smooth.mul_mem_pts, Smooth.prod_mem_pts, eq_of_Ew_eq_of_prod_eq, Smooth.lambdaMax_le_card. Standard axioms; zero sorry; no native_decide."
       ],
       "edges": []
+    },
+    "SOURCE.DEFINITIONS.AUDIT": {
+      "id": "SOURCE.DEFINITIONS.AUDIT",
+      "statement": "Full definitional audit of the formalization against 2026-680 (2026-07-27), item by numbered item. VERIFIED FAITHFUL, no changes needed: Code.RSCode = Definition 2.11; Code.IsSmoothDomain = Definition 2.12 (multiplicative COSET of a 2-power subgroup); Code.interleave = Definition 2.9; Code.listSize = Definition 2.8; Basic.relDist = Definition 2.3 (Delta, the fractional Hamming distance); Agreement.caBadFrac/CAErrorLE = Definition 4.1 (with delta_gd = the repo's delta_fld); Agreement.mcaBadFrac/MCAErrorLE = Definition 4.3; Agreement.mcaError_ge_of_linear = Lemma 4.16; Johnson's J_{q,l}, J_q, J = Definition 3.1 and Corollary 3.3; delta_min(C) = (n-k+1)/n = 1-rho+1/n with capacity DEFINED as delta_min. The Construction 6.9 citations in ProximityGap, Attack, Interface and ParameterCard are correct: 6.9 is the batching protocol (verifier samples gamma, outputs y* = f1 + gamma f2) and Lemma 6.13 lower-bounds its soundness by eps_ca, which is what Attack.lean uses; Construction 6.2 is the separate toy protocol whose round-by-round error is Lemma 6.8's eps_mca + |Lambda(C^{=2},delta)|/|F|. LineDecoding's citations check out: [GG25] Definition 3.1 = ABF Definition 4.21, [GG25] Theorem 3.5 = ABF Theorem 4.22, and the (n+1)/|F| constant is the paper's. ListToMCA's reference (Gao-Yang-Xu-Kan, arXiv 2607.10572) was verified to exist with exactly those authors, and is a DIFFERENT paper from ABF's Theorem 5.1 source [GCXK25] = Gao-Cai-Xu-Kan, ePrint 2025/870 - the two must not be conflated, one is list-counterexamples-to-MCA-lower-bounds and the other is list-decodability-to-proximity-gaps. Scope note: Definition 2.13's IRS[F,L,k,s] = (RS[F,L,k/s])^{=s} carries TOTAL message length k, a different convention from the repo's interleave (RSCode F L k) m; the repo never uses IRS so nothing is affected",
+      "status": "MEASURED",
+      "object": "programme",
+      "form": "definitional audit against the source",
+      "form_kind": "OBSERVATION",
+      "home": "Proxigap/Domain/INSIGHTS.md",
+      "home_anchor": "34",
+      "track": "meta",
+      "cluster": "the fence",
+      "payoff": "Three findings changed text. (1) ABF26 Remark 4.2 STATES THE GRID EXPLICITLY - Delta(f,g) in {0, 1/n, ..., 1} - and Remark 4.10 uses it to collapse a proximity loss below 1/n, so the discreteness PerCode.no_isDeltaStar turns on is the paper's own observation and quantifying delta over the grid is the paper's own idiom; recorded in PerCode's docstring. (2) Theorem 3.15's proof USES Corollary C.6 productively (m = 2^{floor(s/C - log2 s)}, r = ceil(k/m), radius loss (rm-k+1)/n = O(1/log n)), so C.6 is not weak in general - its gain rm-k is nonzero exactly when m does not divide k, and the prize rates are the degenerate case because rho = 2^-i with n = 2^v makes k a power of two. Power-of-two arithmetic, not a weakness of C.6; the KKH.C6.VACUOUS.AT.PRIZE.RATES finding is correct but now correctly scoped. (3) The Crites-Stewart attribution was OVERSTATED: the abstract disproves three up-to-capacity conjectures and proposes minimal modifications 'up to the list-decoding capacity bound' without stating a replacement formula, so 'the corrected conjecture is delta* = H_q^{-1}(1-rho)' is this repository's interpretation and is now labelled as such in Bracket.lean, Cartography.lean and Domain/Capacity.lean. Also sharpened: Section 5 is more populated than 'the collapse is open' suggests - Theorem 5.1 [GCXK25] does give list => MCA but only at the Johnson-transformed radius 1-sqrt(1-delta)+eta with error O(L^2 n/(eta |F|)), Theorems 5.2 and 5.3 go the other way, and Theorem 5.4 [BGKS20] is evidence the two notions are genuinely separate in some regimes",
+      "lean": [
+        "Not a theorem. Audited: Proxigap/Code.lean, Proxigap/Basic.lean, Proxigap/Agreement.lean, Proxigap/Johnson.lean, Proxigap/Challenges.lean, Proxigap/Bracket.lean, Proxigap/Cartography.lean, Proxigap/ProximityGap.lean, Proxigap/Attack.lean, Proxigap/Interface.lean, Proxigap/ParameterCard.lean, Proxigap/LineDecoding.lean, Proxigap/ListToMCA.lean, Proxigap/Domain/Capacity.lean, Proxigap/Domain/PerCode.lean."
+      ],
+      "edges": []
     }
   }
 }

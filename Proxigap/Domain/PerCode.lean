@@ -31,7 +31,11 @@ in the same interval has the identical list.
 
 This is not a defect of the mathematics and not really one of the paper either:
 "the largest `δ` such that …" is idiomatic for the threshold, and the only
-radii anyone means are the achievable ones.  It *is* a defect of any literal
+radii anyone means are the achievable ones.  **[ABF26] Remark 4.2 states the
+grid explicitly** — `Δ(f,g) ∈ {0, 1/n, …, 1}` — and Remark 4.10 *uses* it to
+collapse a proximity loss below `1/n`.  So the discreteness `no_isDeltaStar`
+turns on is the paper's own observation, and quantifying `δ` over the grid is the
+paper's own idiom.  It *is* a defect of any literal
 formalization, and the fix is to quantify `δ` over the grid.
 
 ## The repair, and it works

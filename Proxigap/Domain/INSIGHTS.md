@@ -1715,3 +1715,72 @@ while the statement lived in prose.
 Residual, unchanged: `G-MULTISET`. All of this is proved for `m`-**subsets**;
 `Exc` and `Conj:SA` are about 3-**multisets**. Nothing in the proofs uses
 distinctness, so the transfer should be routine — and it is still not written.
+
+---
+
+## 34. Definitional audit against the source, item by numbered item
+
+Extracted every `Definition/Lemma/Theorem/Corollary/Construction/Fact/Remark`
+header from 2026-680 and checked each repository definition that cites one.
+
+### Faithful, no changes
+
+`RSCode` = Def 2.11 · `IsSmoothDomain` = Def 2.12 (a multiplicative **coset**) ·
+`interleave` = Def 2.9 · `listSize` = Def 2.8 · `relDist` = Def 2.3 (`Δ`) ·
+`caBadFrac`/`CAErrorLE` = Def 4.1 (`δ_fld` is the paper's `δ_gd`) ·
+`mcaBadFrac`/`MCAErrorLE` = Def 4.3 · `mcaError_ge_of_linear` = Lemma 4.16 ·
+`Johnson`'s three functions = Def 3.1, and `Corollary 3.3`'s constant ·
+`δ_min(C) = (n−k+1)/n`, with **capacity defined as `δ_min`**.
+
+Two citation checks that could have gone wrong and didn't. The **Construction
+6.9** references in `ProximityGap`, `Attack`, `Interface` and `ParameterCard` are
+right: 6.9 *is* the batching protocol (the verifier samples `γ` and outputs
+`y* = f₁ + γ·f₂`), and Lemma 6.13 lower-bounds its soundness by `ε_ca`, which is
+what `Attack.lean` uses. Construction 6.2 is the separate toy protocol, whose
+round-by-round error is Lemma 6.8's `ε_mca + |Λ(C^{≡2},δ)|/|F|`. And
+`ListToMCA`'s reference (Gao–Yang–Xu–Kan, arXiv 2607.10572) exists with exactly
+those authors — and is a **different paper** from ABF's Theorem 5.1 source
+[GCXK25] = Gao–**Cai**–Xu–Kan, ePrint 2025/870. Easy to conflate; they are
+opposite directions.
+
+### Three things that changed text
+
+**(1) The paper already states the grid.** Remark 4.2: `Δ(f,g) ∈ {0,1/n,…,1}`,
+and Remark 4.10 *uses* it to collapse a proximity loss below `1/n`. So the
+discreteness `PerCode.no_isDeltaStar` turns on is the paper's own observation,
+and quantifying `δ` over the grid is the paper's own idiom — which settles the
+earlier back-and-forth about whether non-attainment says anything. It does not.
+
+**(2) Corollary C.6 is not weak in general — the prize rates are degenerate.**
+Theorem 3.15's proof *uses* C.6 productively, with
+`m := 2^{⌊s/C − log₂ s⌋}`, `r := ⌈k/m⌉`, radius loss
+`(rm − k + 1)/n ≤ 1/s + 1/n`. The gain `rm − k` is nonzero precisely because
+`m ∤ k` at a general rate. The prize's rates force `k = ρn = 2^{v−i}`, a power of
+two, so every 2-power `m ≤ k` divides it and the gain collapses to `0`.
+`KKH.C6.VACUOUS.AT.PRIZE.RATES` stands, but the cause is **power-of-two
+arithmetic**, not a defect of C.6 — and I can now point at the paper's own proof
+for the mechanism instead of inferring it.
+
+**(3) The Crites–Stewart attribution was overstated.** CS25's abstract disproves
+three up-to-capacity conjectures (CA, MCA-from-WHIR, list-decodability-from-
+DEEP-FRI) and proposes minimal modifications "up to the list-decoding capacity
+bound" — **without stating the replacement formula**. So "the corrected
+conjecture is `δ* = H_q^{-1}(1−ρ)`" is this repository's *interpretation*, and it
+is now labelled as such in `Bracket.lean`, `Cartography.lean` and
+`Domain/Capacity.lean`. It may well be right; it is not quoted.
+
+### And one thing I said in conversation that was under-specified
+
+I described "does a good list bound imply a good MCA bound" as Section 5's open
+problem. Sharper: Theorem 5.1 ([GCXK25]) **does** give list ⟹ MCA — but only at
+the *Johnson-transformed* radius `1 − √(1−δ) + η`, with error
+`O_δ(L²·n/(η|F|))`, so it loses a Johnson step and does not collapse the
+challenges. Theorems 5.2 and 5.3 run the other way (CA ⟹ list), and Theorem 5.4
+([BGKS20], char 2, `ρ = 1/8`) is evidence the two notions are genuinely separate
+in some regimes.
+
+### Scope note
+
+Def 2.13's `IRS[F,L,k,s] := (RS[F,L,k/s])^{≡s}` carries **total** message length
+`k`, a different convention from the repo's `interleave (RSCode F L k) m`. The
+repo never uses `IRS`, so nothing is affected — but the two must not be equated.

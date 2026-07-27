@@ -17,8 +17,10 @@ the open `δ*`:  `J(δ_min) ≤ δ*(ρ) ≤ capacity(ρ) − Θ(1/log|𝔽|)`.
 
 The upper edge `capacity − Θ(1/log|𝔽|)` is the **list-decoding capacity**
 `δ_LDC = H_q⁻¹(1−ρ)` (the radius where the q-ary entropy `H_q(δ) = 1−ρ`):
-the corrected conjecture ([Crites–Stewart, ePrint 2025/2046]) is
-`δ* = δ_LDC`, and `(1−ρ) − δ_LDC = Θ(1/log q)` (→ `ln 2 / log q` at `ρ=1/2`;
+[Crites–Stewart, ePrint 2025/2046] **disprove** the up-to-capacity
+conjectures (CA, MCA-from-WHIR, list-decodability-from-DEEP-FRI) and propose
+minimal modifications "up to the list-decoding capacity bound"; reading that as
+exactly `δ* = δ_LDC` is this file's interpretation, not a verified quotation, and `(1−ρ) − δ_LDC = Θ(1/log q)` (→ `ln 2 / log q` at `ρ=1/2`;
 see `notes/verify_plan.py`).  The lower edge `J(δ_min)` is the classical
 Johnson floor formalized here, and it remains the best proven lower bound
 **for the smooth-domain plain Reed–Solomon codes of the prize**.  Curve-

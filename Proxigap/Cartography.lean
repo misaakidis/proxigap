@@ -25,8 +25,10 @@ prize, and `|𝔽|` is polynomial in `n` in these families, this is a
       δ*(ρ)  ≤  capacity(ρ) − Θ(1/log|𝔽|).
 
 **The `Θ(1/log|𝔽|)` term is exactly the list-decoding-capacity gap.**  The
-corrected conjecture ([Crites–Stewart, ePrint 2025/2046]) replaces Shannon
-capacity `1−ρ` by *list-decoding capacity* `δ_LDC = H_q⁻¹(1−ρ)` (the radius
+corrected conjecture ([Crites–Stewart, ePrint 2025/2046]) — which disproves the
+up-to-capacity conjectures and proposes modifications "up to the list-decoding
+capacity bound", read here as replacing Shannon capacity `1−ρ` by *list-decoding
+capacity* `δ_LDC = H_q⁻¹(1−ρ)`, an interpretation not verified against the paper (the radius
 where the q-ary entropy `H_q(δ) = 1−ρ`).  Numerically (see
 `notes/verify_plan.py`), the Shannon-to-list-decoding gap is
 

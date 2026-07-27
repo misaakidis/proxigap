@@ -615,6 +615,15 @@ So **Corollary C.6 is exactly as strong as the Singleton bound on the prize's ow
 parameters** — a fact the paper does not state and which is easy to miss, since
 C.6 looks like a strict improvement.
 
+**And it is specific to the prize rates, for a reason visible in [ABF26]'s own
+proof.** Theorem 3.15 (their restatement of [KKH26]'s list bound) *uses* C.6
+productively: it takes `m := 2^{⌊s/C − log₂ s⌋}`, `r := ⌈k/m⌉`, and gets radius
+loss `(rm − k + 1)/n ≤ 1/s + 1/n = O(1/log n)`. The gain there is `rm − k`, which
+is nonzero precisely because `m ∤ k` at a general rate. The prize's rates are the
+degenerate case: `ρ = 2^{−i}` with `n = 2^v` makes `k = ρn` a power of two, so
+every 2-power `m ≤ k` divides it and the gain collapses to `0`. It is
+power-of-two arithmetic, not a weakness of C.6.
+
 **The gain lives entirely in `q = 1`, and in its odd branch.** With `e = r−2`,
 `r = k/m + 1` becomes usable and the gain is exactly `m`. At `ρ = 1/2` that `r`
 is `s/2 + 1`, which is **odd**, so it is C.7's odd family (`{α₀}` plus `t`

@@ -72,7 +72,8 @@ upper bound `listSize_at_capacity_le`, so it is the true worst case.
 **Below the endpoint the ceiling cannot move, and the obstruction is the
 quantifier.**  `ListBoundHolds` is `∃ Q₀, ∀ F, Q₀ ≤ |F| → …`, so `δ*` is a
 single rational valid for **arbitrarily large fields**.  The corrected
-conjecture ([Crites–Stewart, ePrint 2025/2046]) puts `δ*` at the *list-decoding*
+conjecture ([Crites–Stewart, ePrint 2025/2046] — as interpreted here; see
+`Bracket.lean`) puts `δ*` at the *list-decoding*
 capacity `H_q^{-1}(1−ρ)`, but that quantity is **field-dependent** and
 `H_q^{-1}(1−ρ) → 1 − ρ` as `q → ∞`: the gap is `Θ(1/log q)`.  A field-dependent
 radius cannot bound a field-independent `δ*`.
