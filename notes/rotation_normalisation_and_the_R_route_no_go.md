@@ -188,8 +188,28 @@ Full windows, every prime, exact. Mean `Σ_z C(h,2)` against the prediction `M²
 `[CAVEAT — and it applies to my own floor samples]` The `n = 1024` (40 primes) and `n = 2048`
 (10 primes) runs above sample only `p/n² ⩽ 1.03`, exactly the region where the law is accurate. Their
 per-prime ratios (`1.69 … 0.84` and `1.25 … 0.64`) therefore confirm the law **at the floor** and say
-nothing about the sup. Full windows are running; the `sup/mean` ladder `4.5, 19.1, 5.3, 8.4, 1.48`
-across `n = 32…512` is not yet a trend and I am not treating it as one.
+nothing about the sup.
+
+`[SELF-CORRECTION — the `n = 512` full window is now in, and it kills a number I published]` I quoted
+`sup/mean = 1.48` at `n = 512`. **That was wrong**: I divided the sup by the *floor* Poisson value
+`n²/72`, which is the largest value the prediction takes anywhere in the window, not by the window
+mean. Full window, 221 primes, 174 nonzero, total `274432 = 0.0020 n³`, mean `1242`, sup `5376` at
+`p = 288257`. So `sup/mean = 4.3`, not `1.48`, and my inference "by `n = 512` the sup is
+Poisson-consistent" does not follow.
+
+The statistic that *does* trend is the sup over the window of each prime's ratio to **its own**
+prediction:
+
+| `n` | 32 | 64 | 128 | 256 | 512 |
+|---|---|---|---|---|---|
+| `max_p` (measured / own Poisson) | 28.6 | **65.5** | 52.2 | 25.6 | **11.7** |
+| `sup_p Σ_zC(h,2) / n²` | 0.063 | 0.266 | 0.074 | 0.117 | **0.021** |
+| `sup / window mean` | 4.6 | 21.4 | 10.0 | 19.2 | 4.3 |
+| window total `/n³` | 0.0098 | 0.0095 | 0.0040 | 0.0032 | 0.0020 |
+
+The first row decreases over four octaves and is the honest form of "hot primes are a small-`n`
+effect". The third row does **not** trend. I am reporting both rather than the one that flatters the
+story, and `n = 1024` is still running.
 
 Window totals: `320, 2496, 8320, 53248` at `n = 32, 64, 128, 256` — successive ratios `7.8, 3.3, 6.4`
 against the `≈7.6` predicted by `total ≈ n³/(24 ln p)`. Consistent within the noise of four points.

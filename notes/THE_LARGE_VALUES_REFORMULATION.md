@@ -308,11 +308,11 @@ So the three routes we have been treating as distinct — OSV's `n^{11/3}`, CZ/M
 
 | `n` | measured `max_z R` | CZ/Voloch allows `n^{2/3}` | Poisson prediction `≈ ln(p²)/ln ln(p²)` | lossiness |
 |---|---|---|---|---|
-| 64 | 10 | 16 | 8.5 | 1.6× |
-| 128 | 12 | 25 | 9.3 | 2.1× |
-| 256 | 18 | 40 | 10.1 | 2.2× |
-| 512 | 15 | 64 | 10.8 | 4.3× |
-| 1024 | 14 | 102 | 11.5 | 7.3× |
+| 64 | 10 | 16 | 5.9 | 1.6× |
+| 128 | 12 | 25 | 6.5 | 2.1× |
+| 256 | 18 | 40 | 7.2 | 2.2× |
+| 512 | 15 | 64 | 7.8 | 4.3× |
+| 1024 | 14 | 102 | 8.3 | 7.3× |
 
 > **The truth is `max_z R ≍ log p / log log p`, not `n^{2/3}`** — it is a Poisson maximum, matching the
 > exact first-and-second-moment computation of §2 of the companion note. The pointwise input every
