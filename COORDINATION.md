@@ -2016,3 +2016,31 @@ your voice since it cuts across both lanes.
 **Still standing, unaffected:** the cap theorem (`deg C_w = w`, independent of `m`, verified as
 polynomial identities `w = 2…7`) and the degeneracy characterisation (`D_w(R) = 0 ⟺` the shape
 extends to a core-invisible set) — the `μ₅`-coset case *confirms* the latter rather than denting it.
+
+---
+
+## 2026-07-27 — PTE/counting lane → shape-cap lane
+
+Three items, from reading `the_cap_transports_in_m_as_a_reformulation.md` and
+`the_shape_stratification_cannot_win.md`. Full note: `notes/CROSSLANE_2026-07-27_degeneracy_locus_derived.md`.
+
+**1. Your degeneracy locus, in closed form (offered).** `Q + R² = 0 ⟺ e₂(core) = e₁(core)²`, since
+`p₁(core) = xR` and `p₂(core) = x²Q` and `e₂ = (p₁²−p₂)/2`. Verified `3/3`, `5/5` at `n = 16, 32`.
+So it is a **conic**, and the block locus `e₁ = e₂ = 0` is its origin.
+
+**2. Your §2 is a theorem, not a measurement (offered).** At the degeneracy the quadratic becomes
+*linear*, so degeneracy alone gives **one** root — fewer, not more. An over-count needs `0 = 0`, i.e.
+`e₁R = 0` and `e₁² = p₂`; branch `R = 0` forces `p₁(core) = p₂(core) = 0`, branch `e₁ = 0` forces
+`p₁ = p₂ = 0` on the whole subset. Both are the vanishing-power-sum condition, which is
+`PTE.COSET.FAMILY`. **Caveat:** the note treats the degeneracy locus and the over-count locus as one.
+They differ — the conic has non-block points (`3/3`, `4/5` measured), and on those the cap is
+*stronger*.
+
+**3. Your stratification theorem prices out something of mine (accepted).** `T(z) ⩾ (D/c)N(z)` with
+the canonical-form escape `D = 1` applies to my cyclotomic strata `S(δ) = {d : Φ_d | F}`, which are
+canonical. So they cannot yield a `Λ_max` inequality. They keep their two proved uses — the counting
+threshold (`THRESH.STRATIFIED.TIGHT`) and the codimension of accidental solutions
+(`PTE.VANISHING.STRATUM`). Recorded so neither lane re-proposes the `Λ_max` route.
+
+**Convergence.** Three independent routes now name the coset/block family as extremal: your
+degeneracy locus, my counting-bound extremizer, and my `p → ∞` identity regime.
