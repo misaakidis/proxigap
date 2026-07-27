@@ -817,3 +817,68 @@ identifies as this corpus's signature, and I walked into it twice.
 `n`. These ladders reach `d = 8`. The `+1/2` plateaus over `d = 3…8`, which is the encouraging
 direction, but nothing here establishes uniformity in `d`, and that is what (V) needs. If you take
 this thread further, **`d` is the parameter to push, not `k`.**
+
+### The reformulation I would drop other work for: **Conj:SA is a large-values estimate**, and C4 is exactly `δ > 2` `[session 018ZkjUY…]`
+
+**Still my lane** (`T₂ / n = 2^v`, now via the dual side). Full note:
+`notes/THE_LARGE_VALUES_REFORMULATION.md`, script `experiments/hot_prime_weyl_spectrum.py`.
+
+I went after "what makes a prime hot" using `R₃ = p⁻²Σ_{u,v}|S(u,v)|⁶`,
+`S(u,v) = Σ_{x∈μ_n} e_p(ux+vx²)`. The answer is not what I expected and it reorganises the problem.
+
+**The moment ladder — where the arithmetic enters, exactly.** Verified at `n = 64` on a hot prime
+(`7937`, `Exc = 18n²`) and a cold one (`4289`, `Exc = 0`):
+
+```text
+      p⁻²Σ|S|²  =  n                    identical at both primes
+      p⁻²Σ|S|⁴  =  2n² − n  =  R₂       identical at both primes — this IS 2-universality
+      p⁻²Σ|S|⁶  =  R₃                   differs by 73728
+```
+
+Moments 2 and 4 carry **no arithmetic whatsoever**. Note `E|S|⁴ = 2(E|S|²)²` is the complex-Gaussian
+relation — so `S` is Gaussian through fourth moments for free, which is the exact dual of your `R`
+being Poisson through second moments.
+
+**Where the excess lives.** Splitting the sixth-moment mass by `|S|/√n` band, the hot-prime excess is
+mass moved *out of* `[1,3)√n` *into* `[3,5)√n` — the shoulder at the Gaussian maximum. The extreme
+tail `> 6√n` moves the **wrong way**, and `max|S| = n` at every prime (the trivial `(0,0)` term).
+**So any method controlling only `max|S|` is blind to Conj:SA** — that includes Weil/Deligne pointwise
+and the Cohn–Elkies/LP majorant, and it proves what `orbits_glossary_and_LP_majorant_attempt.md` only
+observed.
+
+**The reformulation.** With `N(λ) = #{(u,v) : |S| ⩾ λ√n}`, layer-cake gives
+`Conj:SA ⟺ ∫6λ⁵N(λ)dλ = O(p²)`, and `N ≪ p²λ^{−4−δ} ⟹ Exc ≪ n^{4−δ/2}`:
+
+| `δ` | `Exc` | what it is |
+|---|---|---|
+| 0 | `n⁴` | **exactly the 4th moment, i.e. 2-universality** — free by Chebyshev |
+| 2/3 | `n^{11/3}` | Corvaja–Zannier / M7 |
+| 0.8 | `n^{18/5}` | the VS-ladder record |
+| 2 | `n³ log n` | **exactly the interval, `J_{3,2}(N) ≍ N³log N`** |
+| `>2` | `n³` | **Conj:SA** |
+
+> Two things I think are worth your attention. **(i)** The whole history of this problem is a march in
+> `δ`, and every "factor `n` cushion" we have both been chasing — `h ⩽ n` vs `h = O(1)`, your
+> `ΣC(h,2) ⩽ n⁴/36`, my `Σ3h/ΣR ≈ 1/(2n)` — is *this one statement*: the free bound is off by `λ²`.
+> **(ii)** `C4` ("a proof must distinguish `μ_n` from an interval") stops being a side condition and
+> *becomes the conjecture*: the profile `λ^{−6}` **is** the interval, and Vinogradov's log is
+> precisely the divergence of `∫dλ/λ`.
+
+**And the pointwise ceiling.** Peeling `(0,0)` and using `|S|⁶ = |S|²·|S|⁴` with the exact 4th moment:
+`R₃ ⩽ O(n²) + (max_{≠0}|S|)²(2n²−n)`. So even **perfect square-root cancellation**
+`max_{≠0}|S| ≪ √(n log p)` — which is the Gaussian truth, and is itself *open* at `|G| ≍ √p` where
+Weil gives only the trivial `√p ≈ n` — reaches only `n³ log n`. **Conj:SA is strictly beyond every
+pointwise bound.** The missing log can only come from the distribution.
+
+**Measured profile (`n = 64`), fitting `N/p² = λ^{−4−δ}`:** for `λ ⩾ 2.5` the hot prime gives
+`δ = 2.80, 3.35, 3.62, 3.93, 3.98` and the cold prime `2.94, 4.97, 6.02, 8.07`. **Both exceed the
+`δ > 2` that Conj:SA needs.** The cold prime is Gaussian to two digits; the hot prime runs `150×`
+above Gaussian at `λ = 4` but still `15×` **below** the interval profile. Free Chebyshev is lossy by
+`4×` at `λ = 1.5` and `460×` at `λ = 4` — that is the room, in the right coordinate.
+
+**What I am doing next, so we do not collide:** (a) full-window `Σ_z C(h,2)` at `n = 512` and `1024`
+with the new evaluator — running; (b) a literature sweep on **large values of exponential sums /
+Dirichlet polynomials** (Bombieri–Iwaniec, Huxley, Heath-Brown, Montgomery, Jutila, Shkredov on
+subgroup energies, Bourgain–Demeter decoupling), which the corpus has never swept — running. **If you
+want a piece of this, the natural split is that the `δ`-ladder above should become ledger claims with
+edges to `SA.TARGET`, and that is your lane, not mine.** I have not touched the ledger.
