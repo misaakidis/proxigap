@@ -485,6 +485,65 @@ Standard axioms; zero `sorry`; no `native_decide`.
 
 ---
 
+## `G-QUANT` **[CLOSED]** — the `∀ f` in the grand list challenge is a `∀ f mod C`
+
+**The gap.** `ListBoundHoldsFor` quantifies over every received word. At the
+prize parameters that is `|F|^{nm}` words — a quantifier with no handle: nothing
+in the directory could induct on it, search it, or reduce it, and `G-DICT`
+already refuted the obvious guess that a single structured `f` (a locator word)
+attains the maximum (measured 4 vs 7 at `n = 16`).
+
+**Closed 2026-07-27** by `Proxigap/Domain/Coset.lean`:
+
+```text
+  listSize_add_right            |Λ(C,δ,f+c₀)| = |Λ(C,δ,f)| for c₀ ∈ C
+  listSize_smul                 and under scaling by a ≠ 0
+  listSize_comp_perm            and under any permutation stabilising C
+  Smooth.listSize_comp_rotate   — e.g. every rotation x ↦ g·x of μ_n
+  interpWord / interpWord_mem   Lagrange through f|_I IS a codeword when |I| ≤ k
+  exists_vanishing_repr         every f ≡ (a word vanishing on I)  mod C
+  listBoundHoldsFor_iff_vanishing        the challenge only needs those words
+  listBoundHoldsFor_iff_base_vanishing   composed with G-INTERLEAVE's iff
+  card_vanishing                there are |F|^{(n−|I|)·m} of them
+```
+
+**The mechanism.** `Λ(C, δ, f)` is a set of codewords near `f`; translating both
+`f` and the codeword by a fixed `c₀ ∈ C` is a distance-preserving bijection of
+the code. So the list size is a function of the **coset** `f + C`, i.e. of the
+syndrome of `f` — a fact the challenge statement never uses. An information set
+gives an explicit transversal of those cosets: for `RS[F,L,k]` and any `I ⊆ L`
+with `|I| ≤ k`, Lagrange interpolation through `f|_I` has degree `< |I| ≤ k`, so
+it *is* a codeword, and subtracting it kills `f` on `I`.
+
+**What it buys.** Composed with `G-INTERLEAVE`'s `listBoundHoldsFor_iff_base`
+(valid in the same regime `|F| < 2^256`), the grand list-decoding challenge
+
+```text
+        ∀ f : L → F^m,   |Λ(RS_k^{≡m}, δ, f)| ≤ ε*·|F|
+```
+
+is **equivalent** to
+
+```text
+        ∀ f₀ : L → F  vanishing on a fixed k-subset,  |Λ(RS_k, δ, f₀)| ≤ ε*·|F| ,
+```
+
+`|F|^{n−k}` words instead of `|F|^{nm}` — at `n = 128, ρ = 1/2` that is `|F|^{64}`
+rather than `|F|^{128m}`. Still astronomical, but the statement is now about a
+single coset representative, which is the form Johnson, Guruswami–Sudan and KKH's
+own families all take. `G-DICT`'s refutation is no obstacle: we never needed a
+single worst `f`, only a small transversal, and linear algebra supplies one.
+
+**What it does not buy.** It is a reduction of the quantifier, not of the
+radius: it says nothing about `δ*_C` on its own. The remaining `|F|^{n−k}` is
+still out of reach of any search, and the third symmetry (rotation) only divides
+by `n`. The open problem `G-WORSTCASE` — a `poly(n)` bound on `max_f |Λ|` above
+Johnson — is untouched.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
+---
+
 ## `G-DICT` **[S]** — ~~the list-decoding dictionary is asserted, not proved~~ **RESOLVED, AND THE CORPUS'S CLAIM IS FALSE**
 
 **The gap.** Everything in this directory is about

@@ -18,6 +18,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── MCA   the OTHER challenge: counting cap + spike attack  [G-MCA]
       ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
       ├── Interleave  the `m` in the list challenge is FREE — Thm 4.7's analogue
+      │     └── Coset  and so is the `∀ f`: only an information set's kernel matters
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       │     └── SABarrier  Λ_max(m,m−1) ≤ n free, so the ℓ² route is redundant
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
@@ -55,4 +56,5 @@ import Proxigap.Domain.Bridge
 import Proxigap.Domain.Capacity
 import Proxigap.Domain.MCA
 import Proxigap.Domain.Interleave
+import Proxigap.Domain.Coset
 import Proxigap.Domain.Instances

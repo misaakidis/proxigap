@@ -3490,6 +3490,28 @@
         "Proxigap/Domain/Interleave.lean: combine, combine_mem, combine_apply_eq, card_filter_combine_eq_le, exists_injOn_combine, exists_base_of_le_listSize_interleave, listSize_le_interleave, listBoundHoldsFor_interleave_of_base, listBoundHoldsFor_base_of_interleave, listBoundHoldsFor_iff_base. Standard axioms; zero sorry; no native_decide."
       ],
       "edges": []
+    },
+    "LIST.COSET.QUANTIFIER": {
+      "id": "LIST.COSET.QUANTIFIER",
+      "statement": "THE FORALL-f IN THE GRAND LIST-DECODING CHALLENGE IS A FORALL-f-MOD-C. The list size |Lambda(C, delta, f)| is a function of the COSET f + C, not of f: translating f and the codeword together by a fixed c_0 in C preserves Hamming distance and permutes C, so |Lambda(C,delta,f+c_0)| = |Lambda(C,delta,f)|. The same argument gives the other two symmetries of a linear code - scaling by a nonzero a, and any permutation of the domain stabilising C, which on a smooth domain includes EVERY rotation x -> g.x since p(gX) has the degree of p. For RS[F,L,k] the cosets have an explicit transversal: for any I subset L with |I| <= k, the Lagrange interpolant through f restricted to I has degree < |I| <= k, hence IS a codeword, so every word is congruent mod C to one vanishing on I. Therefore the challenge need only be checked on the words vanishing on a fixed information set",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "reduction of the challenge's universal quantifier to a coset transversal",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-QUANT",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "COMPOSED WITH LIST.INTERLEAVE.FREE THE CHALLENGE SHRINKS FROM |F|^{nm} WORDS TO |F|^{n-k}. Both reductions hold in the same regime (|F| < 2^256), and listBoundHoldsFor_iff_base_vanishing states the composite as an IFF: the grand list challenge for RS_k^{=m} is EQUIVALENT to 'for every f_0 : L -> F vanishing on a fixed k-subset, |Lambda(RS_k, delta, f_0)| <= eps*|F|'. At the prize parameters n=128, rho=1/2 that is |F|^{64} words instead of |F|^{128m}. G-DICT's refutation of the 'worst f is a locator word' guess is no obstacle - a single worst word was never needed, only a small transversal, and linear algebra supplies one with no combinatorics. What it does NOT buy: nothing about delta_star itself; the remaining |F|^{n-k} is still unsearchable and the rotation symmetry only divides by n; G-WORSTCASE (a poly(n) bound on max_f |Lambda| above Johnson) is untouched. Methodological note: second consecutive round where deleting a parameter via a symmetry the problem statement did not exploit cost less and bought more than sharpening a constant",
+      "lean": [
+        "Proxigap/Domain/Coset.lean: relDist_add_right, listSize_add_right, listSize_add_mem, relDist_smul, listSize_smul, relDist_comp_perm, listSize_comp_perm, interpWord, interpWord_mem, interpWord_eq, exists_vanishing_repr, interpWordM, interpWordM_mem, listBoundHoldsFor_iff_vanishing, base_iff_vanishing, listBoundHoldsFor_iff_base_vanishing, dilate, RSCode_comp_dilate, RSCode_comp_dilate_iff, listSize_comp_dilate, Smooth.listSize_comp_rotate, vanishingEquiv, card_vanishing. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "LIST.INTERLEAVE.FREE",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

@@ -1848,3 +1848,63 @@ smaller than the coset-family section that bought a factor two. Looking for
 structure to delete seems to be a better-value move than looking for constants to
 sharpen, at least while the parameters are still carrying weight they need not
 carry.
+
+---
+
+## 36. The challenge's `∀ f` is a `∀ f mod C`, and an information set gives the transversal
+
+Last round deleted the `m` from the grand list challenge. This one deletes most
+of the `f`.
+
+### The observation the statement never uses
+
+`Λ(C, δ, f)` is the set of codewords near `f`. Translate `f` and the codeword
+together by a fixed `c₀ ∈ C`: Hamming distance is unchanged, and `u ↦ u + c₀` is
+a bijection of `C`. Hence
+
+```text
+        |Λ(C, δ, f + c₀)|  =  |Λ(C, δ, f)|         for every c₀ ∈ C ,
+```
+
+so the list size is a function of the **coset** `f + C` — of the *syndrome* of
+`f`, not of `f`. Three lines of mathematics, and the challenge as stated in
+[ABF26] never mentions it.
+
+The same argument gives the other two symmetries of a linear code for free:
+scaling (`listSize_smul`) and any domain permutation stabilising `C`
+(`listSize_comp_perm`). The last one is not vacuous on a smooth domain — `p(gX)`
+has the degree of `p`, so every rotation `x ↦ g·x` of `μ_n` is a code
+automorphism (`Smooth.listSize_comp_rotate`).
+
+### The transversal is Lagrange interpolation
+
+For `RS[F,L,k]` the cosets have an explicit set of representatives. Pick any
+`I ⊆ L` with `|I| ≤ k`. The Lagrange interpolant through `f|_I` has degree
+`< |I| ≤ k`, so it **is a codeword**, and subtracting it makes `f` vanish on `I`.
+Every word is therefore congruent mod `C` to one vanishing on `I`, and
+
+```text
+        ListBoundHoldsFor F L k m δ ε
+          ↔  ∀ f vanishing on I,  |Λ(C^{≡m}, δ, f)| ≤ ε·|F| .
+```
+
+Composed with `listBoundHoldsFor_iff_base` from the previous round, the whole
+grand challenge becomes a statement about `|F|^{n−k}` words instead of `|F|^{nm}`
+— at the prize parameters, `|F|^{64}` instead of `|F|^{128m}`.
+
+### Why `G-DICT` does not bite
+
+`G-DICT` measured that the worst `f` is *not* a locator word (4 vs 7 at `n = 16`),
+which killed the hope of pinning the maximum at one explicit word. That hope was
+too strong. We never needed a single worst `f` — only a small **transversal** of
+the cosets, and linear algebra hands one over with no combinatorics at all. The
+failed guess and the successful reduction are asking different questions.
+
+### The pattern, again
+
+Second round in a row where deleting a parameter cost less than sharpening a
+constant, and bought more. Both times the deletion came from a symmetry the
+statement of the problem had simply not been written to exploit: interleaving
+(random slot combination), then translation (coset invariance). Worth asking, of
+any remaining parameter in a target statement, *which group acts on it* before
+asking how to bound it.
