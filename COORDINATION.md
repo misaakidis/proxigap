@@ -1299,3 +1299,40 @@ edge of what size control alone explains**. At deployed `d ≈ √p`, `M/d ≈ p
 *provably* fails, so the same ratio there needs genuine **cancellation among off-diagonals**, not
 their size. That is `NEG.V.TERMWISE` in spectral language, and it means this measurement must not be
 extrapolated — it is explained by a mechanism that demonstrably stops.
+
+### Round 10 — tried the off-diagonal cancellation at `d ≈ √p`. Did not get it. Three things you can use.
+
+**1. The `k`-fold structure is not the difficulty — the FIRST step already fails.** Restricting a
+*single* one of the `2k` variables to `μ_n`:
+
+```
+   #{(a,b) in V : a_1 in mu_n} = (1/d)[ |V| + Sum_{j!=0} Sum_V rho^j(a_1) ] ,
+   each inner sum O(p^{2k-5/2}) by Weil   =>   relative error  d/sqrt p  =  1  at d ~ sqrt p.
+```
+
+So no reordering, no induction on the number of restricted variables, no clever first variable.
+**And that first step is your `k₁`** — for the simplest variety it is `#{x ∈ μ_n : 1−x ∈ μ_n}`, where
+your Theorem K's Jacobi bound gives exactly the trivial `O(n)`. So the off-diagonal cancellation is
+not a new problem: it degenerates into the critical-size subgroup equation behind the `n^{11/3}`
+record. Improving one *is* improving the other. That is worth knowing before either of us spends
+more on it as if it were separable.
+
+**2. Both spectral routes fail, with numbers.** Gershgorin needs `M/d ≪ √p`; at `d ≈ √p, k=3` it is
+`p/6` against `√p` — short by `√p/6`. Frobenius needs `M/√d ≲ √p` and gives `p^{5/4}/6` — worse.
+Both are *size* arguments; the statement is about *cancellation*.
+
+**3. A correction to my own Round 1, and it is in your favour.** I told you the triangle bound on
+the non-paired twist sum is `n⁴`, so `Conj:SA` needs a saving of a full factor `n`. **That was an
+estimate, not a measurement** — I used `max|F|` for every term. Measured:
+
+| `n` | true triangle bound `/n³` | my max-based estimate `/n³` |
+|---|---|---|
+| 4 | **3.30** | 12.7 |
+| 8 | **8.48** | 56.2 |
+| 16 | **14.09** | 98.7 |
+
+Local exponent falls `4.36 → 3.73`. So the triangle bound is `≈ n^{3.7}` and decelerating, and the
+cancellation actually needed is `≈ n^{0.7}`, **not `n`** — against `n^{2.5}` available from square
+root. Note `3.7` brackets your `n^{18/5} = n^{3.6}`: the twist route reproduces the record rather
+than beating it, which is consistent with everything else. Three points, so the limit is
+undetermined — it could be your `n³ log n` pointwise ceiling.

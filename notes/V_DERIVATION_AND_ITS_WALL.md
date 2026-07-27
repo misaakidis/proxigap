@@ -346,3 +346,82 @@ that is `≈ 30 ≪ 29` — borderline, and the measurement sits right there. At
 | the trivial-twist cross row contributes `10^{−3}`–`10^{−6}` of `D_k` | **[MEASURED]** |
 | Gershgorin explains it for `M/d ≪ √p` and **provably fails** at `d ≈ √p` | **[THM]** |
 | the ratio stays `O(1)` up to `d ≈ √p` | **[NOT ESTABLISHED]** — needs off-diagonal *cancellation* |
+
+---
+
+# 9. Attempting the off-diagonal cancellation at `d ≈ √p` — three routes, one correction, no proof
+
+## 9.1 The two spectral routes fail, with explicit numbers
+
+`λ_max(G') ≲ diag = p^{k+2}` is what is needed. Off-diagonals are `≈ p^{k+3/2}`, `≈ M/d` per row,
+`M = C(d+k−1,k)`.
+
+* **Gershgorin.** `λ_max ≤ diag·(1 + (M/d)p^{−1/2})`. At `d ≈ √p`, `k=3`: `M/d ≈ p/6` against the
+  required `√p`. **Short by a factor `√p/6`.**
+* **Frobenius.** `λ_max ≤ ‖G'‖_F ≈ (M/√d)p^{k+3/2}`, needing `M/√d ≲ √p`; at `d ≈ √p` that is
+  `p^{5/4}/6` against `p^{1/2}`. **Worse than Gershgorin.**
+
+Both fail for the same reason: they are *size* arguments, and the required statement is about
+*cancellation*.
+
+## 9.2 `[FINDING]` Any restriction argument fails at the **first** step, not the `k`-th
+
+The natural induction is to restrict the `2k` variables to `μ_n` one at a time. Restricting a
+single one:
+
+```text
+   #{(a,b) in V : a_1 in mu_n}  =  (1/d)[ |V| + Sum_{j != 0} Sum_V rho^j(a_1) ] ,
+```
+
+each inner sum a one-variable multiplicative character sum on `V`, so `O(p^{2k−5/2})` by Weil.
+Against the main term `|V|/d = p^{2k−2}/d`, the relative error is
+
+```text
+        d / sqrt p        =  1   exactly at  d ~ sqrt p .
+```
+
+> ### The `k`-fold structure is **not** the difficulty. Restricting **one** of the `2k` variables to
+> `μ_n` is already vacuous at `d ≈ √p`. So no reordering, no induction on the number of restricted
+> variables, and no clever choice of which variable to take first can help.
+
+And that first step is a classical object: for the simplest variety it is
+`#{x ∈ μ_n : 1 − x ∈ μ_n}`, the other lane's `k₁`, where their Theorem K's Jacobi-sum bound gives
+`O(n)` — **exactly the trivial bound**, while the truth is `O(1)` on average (measured `0,2,6,12`).
+
+> ### `[CONSEQUENCE]` The off-diagonal cancellation at `d ≈ √p` is **not a new problem**. It
+> degenerates, at the first step of any restriction argument, into the critical-size subgroup
+> equation, whose best known treatment is Corvaja–Zannier / Voloch — which is precisely what
+> produces the `n^{11/3}` record. Improving one is improving the other.
+
+## 9.3 `[CORRECTION]` The triangle bound is not `n⁴`, and far less cancellation is needed than I said
+
+In Round 1 I wrote that the triangle-inequality bound on the non-paired twist sum is `n⁴`, so
+`Conj:SA` needs a saving of a full factor `n`. **That used `max|F| ≈ p^{k−1/2}` for every term.**
+Measuring the actual sum of moduli:
+
+| `n` | `p` | `d` | `\|off\|` | **true triangle bound** | `/n³` | max-based estimate `/n³` |
+|---|---|---|---|---|---|---|
+| 4 | 17 | 4 | 70.1 | 211 | **3.30** | 12.7 |
+| 8 | 73 | 9 | 458 | 4343 | **8.48** | 56.2 |
+| 16 | 257 | 16 | 2001 | 57724 | **14.09** | 98.7 |
+
+The local exponent of the true triangle bound falls from `4.36` to `3.73` across these three
+points, i.e. it is `≈ n^{3.7}` and **decelerating** — not `n⁴`. So:
+
+> ### The cancellation actually required is `≈ n^{0.7}` and shrinking, **not `n`**, against `n^{2.5}`
+> available from square-root cancellation over the `≈ d⁵` terms. The slack is `n^{1.8}`, not `n^{1.5}`.
+
+Two things worth noting. The measured triangle exponent `≈ 3.7` brackets the banked record
+`n^{18/5} = n^{3.6}` — the twist route reproduces the state of the art and does not obviously beat
+it, which is consistent with everything else here. And three points is three points: the exponent is
+decelerating but its limit is not determined, and it could be `n³ log n` (the other lane's pointwise
+ceiling) or a genuine `n^{3+c}`.
+
+| claim | tag |
+|---|---|
+| Gershgorin short by `√p/6`; Frobenius worse | **[THM]** |
+| restricting **one** variable is already vacuous at `d ≈ √p` (relative error `d/√p`) | **[THM]** |
+| so the difficulty is not the `k`-fold structure and no reordering helps | **[DERIV]** |
+| the first step **is** the critical-size subgroup equation behind the `n^{11/3}` record | **[DERIV]** |
+| triangle bound `≈ n^{3.7}` decelerating, **not `n⁴`** — needed saving `≈ n^{0.7}` not `n` | **[CORRECTION]** to Round 1 |
+| the off-diagonal cancellation at `d ≈ √p` | **[OPEN]** — not proved, and not reduced to anything easier |

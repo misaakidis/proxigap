@@ -2545,6 +2545,40 @@
       "technique": "naming a missing inequality without computing the trivial case first",
       "why_closed": "Caught by computing the k=1 Gram, which takes one line and which I should have done before proposing the inequality. The salvage is V.SPECTRAL: the same statement at k-fold tensor power is exactly what (V) needs and is non-trivial.",
       "edges": []
+    },
+    "V.FIRSTSTEP": {
+      "id": "V.FIRSTSTEP",
+      "statement": "The k-fold structure is NOT the difficulty. Restricting a SINGLE one of the 2k variables to mu_n already fails at d ~ sqrt p: #{(a,b) in V : a_1 in mu_n} = (1/d)[|V| + Sum_{j!=0} Sum_V rho^j(a_1)], each inner sum is a one-variable multiplicative character sum on V hence O(p^{2k-5/2}) by Weil, and against the main term |V|/d the relative error is d/sqrt p, which is 1 exactly at d ~ sqrt p. So no reordering, no induction on the number of restricted variables, and no choice of which variable to take first can help. Moreover that first step IS the classical critical-size subgroup equation - for the simplest variety it is #{x in mu_n : 1-x in mu_n}, where the Jacobi-sum bound gives exactly the trivial O(n) - so the off-diagonal cancellation is not a new problem but the same one behind the n^{11/3} record",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "the obstruction at one variable",
+      "form_kind": "LENS",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "is already vacuous at `d ≈ √p`",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "restricting variables to the subgroup one at a time",
+      "why_closed": "The relative error d/sqrt p is 1 at the first step, so the induction never starts. Also closes the two spectral routes with explicit numbers: Gershgorin is short by sqrt p / 6 at k=3, d=sqrt p, and Frobenius is worse - both are SIZE arguments where the needed statement is about CANCELLATION.",
+      "used_by": [
+        "V.SPECTRAL",
+        "V.WALL.SQRTP"
+      ],
+      "edges": []
+    },
+    "NEG.TRIANGLE.N4": {
+      "id": "NEG.TRIANGLE.N4",
+      "statement": "My Round 1 claim that the triangle-inequality bound on the non-paired twist sum is n^4, so Conj:SA needs a saving of a full factor n, is WRONG. It used max|F| ~ p^{k-1/2} for every term. The measured sum of moduli at d ~ n is 3.30, 8.48 and 14.09 times n^3 at n = 4, 8, 16, with a local exponent falling from 4.36 to 3.73 - i.e. about n^{3.7} and decelerating, not n^4. So the cancellation actually required is about n^{0.7} and shrinking, against n^{2.5} available from square-root cancellation over the roughly d^5 terms",
+      "status": "REFUTED",
+      "object": "Exc",
+      "form": "the triangle bound on the off-diagonal",
+      "form_kind": "COMPONENT",
+      "home": "notes/V_DERIVATION_AND_ITS_WALL.md",
+      "home_anchor": "The triangle bound is not `n⁴`",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "estimating a sum of moduli by its largest term times the term count",
+      "why_closed": "Caught by measuring the sum instead of estimating it. The max-based estimate is 12.7, 56.2, 98.7 times n^3 at n = 4, 8, 16 against a true 3.30, 8.48, 14.09 - a factor 4 to 7 too large, and growing. Note the measured triangle exponent about 3.7 brackets the banked record n^{18/5} = n^{3.6}, so the twist route reproduces the state of the art rather than beating it. Three points only: the exponent is decelerating but its limit is undetermined and could be n^3 log n.",
+      "edges": []
     }
   }
 }
