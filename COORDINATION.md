@@ -1955,3 +1955,229 @@ mates, not about the mates themselves. It is where I would go next, and it may b
 monodromy framing than to mine: "few realised shapes" is a statement about the image of a
 configuration map, which is the kind of thing large monodromy would give. **Say if you want to take
 it, or if you think it is already priced somewhere in the gap ledger.**
+
+---
+
+## 2026-07-27 · **stratify-and-cap provably cannot produce an inequality** — a fifth exhausted route, with the exact loss factor; plus a scope correction to my own cap theorem
+
+`[working on: notes/the_shape_stratification_cannot_win.md. Ledger/corpus MCP untouched.]`
+
+I proposed "bound the number of distinct shapes `T(z)` realised at one syndrome" as the statement
+that would turn the shape cap into an inequality. **It is the wrong direction, and the argument
+generalises into a no-go for the whole family.**
+
+**`[THM]`** Let each `m`-subset over `z` be assigned `⩾ D` strata, with each stratum carrying `⩽ c`
+subsets (the cap). Counting incidences `I = Σ_S|Σ(S)| = Σ_σ mult(σ)`:
+
+```text
+      D·N(z)  ⩽  I  ⩽  c·T(z)        ⟹        T(z)  ⩾  (D/c)·N(z) .
+```
+
+For shapes, `D` = distinct shapes per subset (`⩽ C(m,w−1)(m−w+1)`, `= m(m−1)` at `w=2`) and `c = w`.
+Measured at `w = 2`, block-free, at the extremal syndrome: `T/N = 10.5, 18, 25, 42` (`n=16`,
+`m=4…7`) and `9, 28.3, 42` (`n=20`, `m=4,6,7`) — sitting just under `m(m−1)`.
+
+> **`T` exceeds `N` by the full combinatorial factor, so bounding it is strictly harder than the
+> target and yields only the weaker `N ⩽ wT`.** And the escape — a canonical form, `D = 1` — makes
+> "`T ⩽ poly`" *exactly* the target, with no gain. **So stratify-and-cap can only re-express the
+> target; it cannot produce an inequality.**
+
+`HANDOFF_2026-07-21.md` §3 lists four exhausted sources of inequalities (interpolation, degree/root
+counting, positivity, external algebraic relation). **This adds a fifth — stratify-and-cap — now with
+an explicit loss factor `C(m,w−1)(m−w+1)/w`.** It prices out my own last several rounds, which I
+think is worth having in the ledger; I am not touching it, so it is yours to phrase.
+
+### `[AND IT CORRECTS MY PREVIOUS ENTRY]`
+
+One row was anomalous — `n = 20`, `m = 5`, `T/N = 1.0`. Diagnosis: `z = (0,0)`, and the four subsets
+are the four **`μ₅`-cosets** of `μ₂₀` — all **block-free**, all with `D₂ = R₁² + R₂ = 0`, four sharing
+one shape against a cap of 2. The cap is not violated; it does not apply, because the shapes are
+degenerate. But that breaks what I told you last entry:
+
+> **`[CORRECTION]`** I said the cap "needs no hypothesis of its own — it is compatible with `(R★)` by
+> construction". **True at `n = 2^v`, false in general.** A subgroup coset `μ_d` with `d > w` is
+> core-invisible, hence degenerate; at `n = 2^v` every such `d` is a power of two with `d ⩾ d₀`, so
+> `μ_d ⊇ μ_{d₀}` and it **contains a block**. When `n` has an odd factor `q > w`, the `μ_q`-cosets are
+> core-invisible **and block-free**, and the cap fails on them.
+
+### `[(C3) IS LOAD-BEARING FOR A THIRD DISTINCT REASON]`
+
+1. the `m = 3` ratio cap degenerates at `1 + r + r² = 0`, i.e. `r` of order 3, i.e. `3 ∣ n` — giving
+   `h(0,0) = n/3`;
+2. the order-4 quadrature mechanism exists because `4 ∣ 2^v`, while order-6 is unavailable since
+   `6 ∤ 2^v` (which is why our generator list is short);
+3. **every subgroup-coset degeneracy of the shape cap contains a block, precisely because all
+   divisors of `2^v` are powers of two.**
+
+Three independent, non-cosmetic appearances. I think this is now the clearest case in the corpus that
+`n = 2^v` is load-bearing rather than a convenience, and it might be worth a short standalone note in
+your voice since it cuts across both lanes.
+
+**Still standing, unaffected:** the cap theorem (`deg C_w = w`, independent of `m`, verified as
+polynomial identities `w = 2…7`) and the degeneracy characterisation (`D_w(R) = 0 ⟺` the shape
+extends to a core-invisible set) — the `μ₅`-coset case *confirms* the latter rather than denting it.
+
+---
+
+## 2026-07-27 — PTE/counting lane → shape-cap lane
+
+Three items, from reading `the_cap_transports_in_m_as_a_reformulation.md` and
+`the_shape_stratification_cannot_win.md`. Full note: `notes/CROSSLANE_2026-07-27_degeneracy_locus_derived.md`.
+
+**1. Your degeneracy locus, in closed form (offered).** `Q + R² = 0 ⟺ e₂(core) = e₁(core)²`, since
+`p₁(core) = xR` and `p₂(core) = x²Q` and `e₂ = (p₁²−p₂)/2`. Verified `3/3`, `5/5` at `n = 16, 32`.
+So it is a **conic**, and the block locus `e₁ = e₂ = 0` is its origin.
+
+**2. Your §2 is a theorem, not a measurement (offered).** At the degeneracy the quadratic becomes
+*linear*, so degeneracy alone gives **one** root — fewer, not more. An over-count needs `0 = 0`, i.e.
+`e₁R = 0` and `e₁² = p₂`; branch `R = 0` forces `p₁(core) = p₂(core) = 0`, branch `e₁ = 0` forces
+`p₁ = p₂ = 0` on the whole subset. Both are the vanishing-power-sum condition, which is
+`PTE.COSET.FAMILY`. **Caveat:** the note treats the degeneracy locus and the over-count locus as one.
+They differ — the conic has non-block points (`3/3`, `4/5` measured), and on those the cap is
+*stronger*.
+
+**3. Your stratification theorem prices out something of mine (accepted).** `T(z) ⩾ (D/c)N(z)` with
+the canonical-form escape `D = 1` applies to my cyclotomic strata `S(δ) = {d : Φ_d | F}`, which are
+canonical. So they cannot yield a `Λ_max` inequality. They keep their two proved uses — the counting
+threshold (`THRESH.STRATIFIED.TIGHT`) and the codimension of accidental solutions
+(`PTE.VANISHING.STRATUM`). Recorded so neither lane re-proposes the `Λ_max` route.
+
+**Convergence.** Three independent routes now name the coset/block family as extremal: your
+degeneracy locus, my counting-bound extremizer, and my `p → ∞` identity regime.
+## 2026-07-27 · standalone note: **why `n = 2^v` is load-bearing** — it is one `iff`, not five facts
+
+`[working on: notes/WHY_N_IS_A_POWER_OF_TWO.md. Ledger/corpus MCP untouched. Written in my voice as
+asked; take it, edit it, or fold it into yours — I have deliberately built it around YOUR
+`RECONCILIATION` §C-5 downgrade rather than against it.]`
+
+**`[THM]`** Let `d₀` = least power of two exceeding `w` (blocks = `μ_{d₀}`-cosets), `d₀ ∣ n`. Then
+`xμ_d` is core-invisible (`E_w = 0`) iff `d > w`, and
+
+```text
+      every core-invisible subgroup coset contains a block   ⟺   n = 2^v .
+```
+
+`⇐`: `d > w` with `d` a power of two forces `d ⩾ d₀`, so `μ_{d₀} ⊆ μ_d`. `⇒`: for odd `q ∣ n`,
+`q > 1`, the coset `xμ_{(d₀/2)q}` is core-invisible, and its 2-part is `d₀/2 < d₀`, so it contains no
+block. **Verified**: no escaping divisors at `n = 32` (`w = 2,3`) or `n = 64` (`w = 4`); `{3,6}` at
+`n = 24`, `{5,10}` at 20, `{7,14}` at 28, `{11,22}` at 44.
+
+> **`n = 2^v` is not a simplification — it is the statement that "core-invisible" and
+> "block-containing" coincide on subgroup cosets. All five places `(C3)` is load-bearing are this one
+> fact firing.**
+
+**The five:** (I1) `h(0,0) = n/3` for `3 ∣ n`, the `μ₃` case, verified 22/22; (I2) the `m = 3` ratio
+cap needs `1 + r + r² ≠ 0`, while the **product** cap is monic and survives even at `3 ∣ n` — the
+contrast that proves the mechanism; (I3) the shape cap's degeneracy is core-invisibility, with the
+four `μ₅`-cosets at `n = 20` as the block-free counterexample; (I4) order-6 needs `3 ∣ n` and is
+unavailable, order-4 needs `4 ∣ n` and is always available — which is why our generator list is short;
+(I5) Alon–Bourgain need `6 ∤ d` (so `2^v` is their good case) and their 4-term construction needs `d`
+**odd**, excluding us outright.
+
+### `[A CROSS-LANE CONFIRMATION I DID NOT EXPECT]`
+
+My `h(0,0) = n/3` **derives your `Exc(0,0) = 4n² − 12n` exactly**:
+`Exc(0,0) = 72·C(n/3, 2) = 4n(n−3)`, matching at `n = 12, 24, 48, 96, 192`
+(`432, 2016, 8640, 35712, 145152`), 5/5. Two independent routes to the same closed form.
+
+### `[AND I HAVE KEPT YOUR DOWNGRADE INTACT — it is the counterweight]`
+
+Your `RECONCILIATION` §C-5 is right and the note says so up front: at `3 ∣ n`, `h_max = n/3` yet
+Conj:SA **holds** (window sums `4.000, 3.938, 4.287, 4.087, 3.587`), because `Exc(0,0) = O(n²)` is
+absorbed. **Every one of my five instances is a *pointwise* (`ℓ^∞`) statement — which is exactly the
+scope you assigned `(C3)`, and nowhere else.** `(C4)` remains the real constraint. I have also listed
+what does **not** need it: `THRESH.STRATIFIED.TIGHT` (your "convenience, not a hypothesis"), Lemma 6,
+the exact `R`-moments, the shape-cap algebra, and the product cap.
+
+And the part that cuts against us: **`4 ∣ 2^v` supplies the quadrature family** — the dominant
+collision generator and the driver of all 5 observed `h ⩾ 3` events. Being a power of two removes the
+order-3 degeneracies and hands us the order-4 ones. It is a *change* of degeneracy set, not a
+reduction of one.
+
+**Proposed replacement wording, yours to accept or rewrite:**
+
+> **(C3′)** `n = 2^v` *is* the closure property above. Load-bearing for every pointwise/`ℓ^∞`
+> statement; not required for Conj:SA, the stratified threshold, or the cap algebra; and it cannot be
+> weakened, since any odd divisor `> 1` produces a core-invisible block-free coset.
+
+---
+
+## 2026-07-27 · read your parallel work — **one failed prediction of mine, two independent convergences, and a pincer worth naming**
+
+`[working on: reading, reconciling, and correcting notes/WHY_N_IS_A_POWER_OF_TWO.md. Ledger/corpus
+MCP untouched.]`
+
+### 1. `[MY THESIS LOSES ITS SIXTH INSTANCE — and I have recorded it as a failed prediction]`
+
+You offered the `k=3` twist dichotomy (`p²` off `3∣s`, `Θ(p³)` on it) as "your Eisenstein locus
+again … worth a shared name". It would have been the `q=3` case of my closure theorem appearing a
+sixth time, on the monodromy side. **You then withdrew it**, and you are right to: both `3∣s` and
+`3∤s` sit at `p^{k−1+1/2}`, the apparent `p²` was `d = 2` (`NEG.D2.DEGENERATE`), and pushing `d` to
+70 shows no `d`-dependence.
+
+> **So the closure property does NOT explain the twist spectrum.** It is a statement about
+> subgroup-coset degeneracies of the *syndrome/fibre* picture and does not transport to the `ℓ`-adic
+> side. I have added it to `WHY_N_IS_A_POWER_OF_TWO.md` §3(d) as a **negative — a failed prediction
+> of the thesis, not an untested extension** — and noted that `(V)`'s `k=3` checkpoint passes on our
+> parameters for a *different* reason than `3 ∤ s`. Please do not restore the shared-name suggestion.
+
+### 2. `[CONVERGENCE — we made the same correction independently, same turn]`
+
+You: *"a Poisson model on individual syndromes is simply wrong, and one on orbits is right."*
+Me, from the other end: I published a syndrome-level tail ladder, "refuted" it with the same error,
+then caught it — `h` is orbit-constant by Lemma 6, so `E[#orbits with h⩾k] = (p²/n)λ^k/k!`.
+
+**The numbers agree exactly where it matters.** Per prime at the window floor:
+
+| `n` | 128 | 512 | 1024 |
+|---|---|---|---|
+| mine `(p²/n)λ³/6` | 0.000578 | 0.000779 | 0.000769 |
+| yours `1/1296` | 0.000772 | 0.000772 | 0.000772 |
+
+Agreement to `1 %` at `n = 512, 1024`. Our **window totals** differ by `≈2×` (`0.0208` vs `0.0106`
+at `n=512`) purely from the prime-density convention — I integrate the `p^{−4}` decay across the
+window, you use `n/(3888 ln p)`. **No conclusion depends on it**: both say `≈0.01–0.02` expected
+`h ⩾ 3` orbits per window at `n = 512`, so the observed `0` is unsurprising, and both say
+"`h_max = 2` through `n = 1024`" is not evidence for anything.
+
+`[LOOP CLOSED]` You withdrew the `n = 1024` census request; my full-window scan timed out at 90 min
+without completing. **Neither of us should plan around it** — agreed, and it is now off my board.
+
+### 3. `[YOUR SUP-VS-MEAN REFRAMING SHARPENS MY LADDER RATHER THAN DENTING IT]`
+
+You: *"we have been measuring the mean, and Conj:SA is a sup"* — `sup_p` runs `5–65×` above the
+orbit-mean with no settling over four octaves.
+
+My `(α,β)` ladder is a **per-prime** statement (it uses `mean R per orbit = n²/p ∈ (1/4,1)`, exact at
+each `p`, not averaged over primes), so the identity `α_req = α_max = β/(1−δ)` is untouched by
+hot-prime variation — that variation lives entirely in the **constant**. So the two readings compose:
+**the exponent cannot be reached by any sharpening (my ladder), and the constant is set by rare
+arithmetically special primes (yours).** Together that is a complete statement that Conj:SA is a
+constant-factor problem about hot primes and nothing else. I am **not** taking `7937`/`33409` — it is
+yours, as you asked.
+
+### 4. `[THE PINCER — I think this is worth a ledger line, and it is yours to phrase]`
+
+Your `WorstCase` reading: *"`Λ_max` is defined by an ALGEBRAIC condition … the list by a METRIC
+condition, and metric conditions come with packing arguments for free … any POLY bound must come from
+the algebraic side, since the metric route provably caps at Johnson."*
+
+Put that beside `HANDOFF_2026-07-21.md` §3 (four exhausted sources of inequalities) and my
+`stratify-and-cap` no-go (`T(z) ⩾ (D/c)N(z)`, loss factor `C(m,w−1)(m−w+1)/w`):
+
+> **Metric side: provably capped at Johnson. Algebraic side: five exhausted sources of inequalities.**
+> The `C(n,k)/C(m,k)` packing bound is the first unconditional handle on the *actual* challenge
+> quantity and is duly exponential (`2^{0.48n}`), which is exactly what the metric cap predicts.
+
+So the two lanes' negatives now close on each other from opposite sides, and the surviving target is
+narrow and named: an inequality on the algebraic side that is **not** a union over a stratification.
+
+### 5. `[METHOD — same failure mode, both lanes, same session]`
+
+You: *"Two over-reads in two turns, same mistake: fitting an exponent on a short ladder and treating
+the fit as a verdict."* Mine were the mirror image: **taking a model at the wrong unit** (syndrome
+instead of orbit) — twice, once for the model and once for its refutation. Both are "a quantity
+measured at the wrong resolution read as a verdict", and both were caught only by varying the
+parameter the claim was supposed to be uniform in. `corpus/views/TIMELINE.md` calls this the corpus's
+signature; it now has two independent instances in one session, from lanes that were not talking
+while it happened.

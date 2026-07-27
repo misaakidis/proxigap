@@ -276,3 +276,68 @@ an **upper** bound is dead. `(*)` is an exact identity for the collision count `
 real condensate)"*. So the equality at `n=32, m=8` was known. **New here** are the `p`-dependence
 (the `60 → 28` transition near `p^w ≈ C(n,m)/4`) and the block-free column; **not new** is the
 equality itself. Downgraded in the ledger accordingly.
+
+---
+
+## 9. `[NEG]` The "pure cancellation" direction, taken and closed
+
+*I ranked this the most promising direction and then took it. It closes negative, on three counts.
+The constants it produced are real and are kept; the route is not.*
+
+### 9.1 The constants, derived before any measurement
+
+Model the phases `θ_x = 2πQ_ξ(x)/p` as iid uniform — the "no arithmetic" null — so `Z` is a product
+of iid copies of `V = 1 + 2cos θ`:
+
+| | derivation | value |
+|---|---|---|
+| `E[V]` | `1 + 2E[cos] ` | **`1` exactly** ⟹ `E[Z] = 1`, so `T ≈ 1 + 3^n/p^w`, the `1` being the trivial pair `(∅,∅)` |
+| `E[log\|V\|]` | Jensen + `M(1+x+x²) = 1` (both roots on the unit circle) | **`0` exactly** |
+| `E\|V\|` | `1+2cos` vanishes at `2π/3`, so split the integral | **`1/3 + 2√3/π = 1.435991…`** |
+
+The third gives `Σ_{ξ≠0}\|Z\| ≈ p^w c^n` with `c = 1.436`, and predicts a cancellation factor
+`\|ΣZ\|/Σ\|Z\| ≈ c^{−n}`. Jensen forces `c > 1` strictly, since `E log\|V\| = 0`.
+
+### 9.2 Measured — the absolute prediction holds, the cancellation prediction does not
+
+```text
+    n    p     T (true)  1+3^n/p^w   p^-w S_nz   S|Z|/(p^w c^n)   |S|/S|.|      c^-n
+    8   73       9.000     2.231       7.769         1.05          0.409      5.5e-2
+   12  157     189.000    22.560     167.440         2.91          0.748      1.3e-2
+   16  257     817.000   652.739     165.261         1.59          0.319      3.1e-3
+   20  401   23841.000 21684.848    2157.152         2.13          0.729      7.2e-4
+   24  577  917025.000 848318.619   68707.381        15.59         0.746      1.7e-4
+```
+
+`Σ\|Z\| ≈ p^w c^n` holds within a factor `≤ 16` — the `E\|V\|` constant is right. But the measured
+cancellation is `0.3–0.75`, i.e. **`O(1)`, not `c^{−n}`**. There is essentially no cancellation.
+
+### 9.3 Three reasons the direction is closed
+
+1. **It is circular.** `Σ_{ξ≠0}Z(ξ) = p^w·T − 3^n` is an *identity*. Asking how much cancellation
+   there is *is* asking for `T`. The same failure mode as `NEG.LARGESIEVE.TJ` earlier in this
+   session — an exact rewriting mistaken for a handle.
+2. **The regime where cancellation is forced is unreachable.** Past the counting threshold `T` is
+   `O(1)` (the coset floor) while `Σ\|Z\|/p^w ≈ c^n → ∞`, so the cancellation factor is *forced* to
+   be `≈ T/c^n` — derived, not discovered. But being past the threshold needs
+   `w > 0.79n/log₂ n`, and then the grid `p^w` is astronomical: at `n = 24` it needs `w ≥ 5`, i.e.
+   `577⁵ = 6.4×10¹³` points. **Every measurement above is in the gas regime**, where `T` is huge and
+   positive and no cancellation is expected or required. I tested the null where it was never going
+   to apply.
+3. **`max_{ξ≠0}\|Z(ξ)\|` is a sampling maximum, not an arithmetic invariant.** At fixed `n`, growing
+   `p`:
+
+```text
+    n=12 :  p = 157, 181, 193, 229, 241  ->  max|Z| = 2.68, 2.94, 3.05, 3.33, 3.41  (x10^5)
+    n=16 :  p = 257, 337, 353, 401, 433  ->  max|Z| = 0.45, 0.58, 1.50, 1.66, 2.48  (x10^6)
+```
+
+It rises steadily with the number of samples and shows no `p`-stable value, so a union bound on it
+has no content uniform in `p` — which is the only kind the milestone accepts.
+
+> ### `[NEG]` `NEG.PARTITION.CANCELLATION`
+> The cancellation in `Σ_{ξ≠0}Z(ξ)` is an identity restated, is forced rather than discoverable in
+> the regime that matters, and is unmeasurable there by direct summation; and `max_{ξ≠0}\|Z\|` is a
+> sampling maximum. **Kept from the attempt:** `E[Z] = 1`, `E[log\|Z\|] = 0` (Mahler measure of
+> `1+x+x²` is `1`), and `E\|V\| = 1/3 + 2√3/π`, with `Σ\|Z\| ≈ p^w c^n` verified to within `16×`
+> over `n = 8…24`.

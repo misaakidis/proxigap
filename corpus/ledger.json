@@ -3079,6 +3079,38 @@
         "Proxigap/Domain/Capacity.lean: not_listBoundHolds_of_params (explicit n, k, d), not_listBoundHolds_of_capacity (delta >= 1 - rho + 1/n), not_listBoundHolds_of_gt_capacity (delta > 1 - 2^-s, every prize rate, every interleaving m >= 1), answer_le_capacity, johnson_le_answer, listBoundHolds_bracket. Supporting: card_le_listSize_interleave_zero (the list around the zero word has at least |F| members), scaledLocator / scaledLocator_mem / card_ne_scaledLocator_le / scaledLocator_injective, exists_large_prime_smooth. Standard axioms; no native_decide."
       ],
       "edges": []
+    },
+    "NEG.PARTITION.CANCELLATION": {
+      "id": "NEG.PARTITION.CANCELLATION",
+      "statement": "CLOSED / NO ROUTE: bounding the PTE count by exhibiting cancellation in sum_{xi != 0} Z(xi), where Z(xi) = prod_{x in mu_n}(1 + 2 cos(2 pi Q_xi(x)/p)). Ranked most promising, taken, and closed on three counts. (1) CIRCULAR: sum_{xi != 0} Z(xi) = p^w T - 3^n is an IDENTITY, so asking how much cancellation there is is asking for T - the same failure mode as NEG.LARGESIEVE.TJ. (2) THE REGIME IS UNREACHABLE: past the counting threshold T is O(1) (the coset floor) while sum|Z|/p^w ~ c^n, so the cancellation factor is FORCED to be about T/c^n, derived rather than discovered; and being past the threshold needs w &gt; 0.79 n / log_2 n, making the xi-grid astronomical (at n=24 it needs w &gt;= 5, i.e. 577^5 = 6.4e13 points). Every measurement obtained is therefore in the GAS regime, where T is huge and positive and no cancellation is expected - the null was tested where it could never apply, and duly gave |sum Z|/sum|Z| = 0.3 to 0.75 against a predicted c^-n falling to 1.7e-4. (3) max_{xi != 0}|Z(xi)| IS A SAMPLING MAXIMUM, not an arithmetic invariant: at fixed n and growing p it rises steadily (n=16: 0.45, 0.58, 1.50, 1.66, 2.48 times 10^6 at p = 257, 337, 353, 401, 433) with no p-stable value, so a union bound on it has no content uniform in p. KEPT FROM THE ATTEMPT, all exact: E[Z] = 1 under iid uniform phases (so the null predicts T = 1 + 3^n/p^w, the 1 being the trivial pair); E[log|Z|] = 0 because the Mahler measure of 1 + x + x^2 is 1, both roots lying on the unit circle, so a typical Z is e^{o(n)} with no energetic bias; and E|1 + 2 cos| = 1/3 + 2 sqrt(3)/pi = 1.435991, giving sum_{xi != 0}|Z| ~ p^w c^n, verified within a factor 16 over n = 8 to 24",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "cancellation in the partition-function sum",
+      "form_kind": "LENS",
+      "home": "notes/PARTITION_FUNCTION_AND_THE_THREE_LENSES.md",
+      "home_anchor": "The \"pure cancellation\" direction, taken and closed",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "seeking cancellation in the xi-sum of the partition function as a route to bounding the PTE count",
+      "why_closed": "The xi-sum is an exact rewriting of the count, so the cancellation is the answer restated; past the counting threshold its magnitude is forced by T being O(1) rather than being an independent fact; and the regime is not reachable by direct summation because w &gt; 0.79 n/log_2 n makes p^w astronomical. The one quantity a union bound could use, max|Z| over xi != 0, is a sampling maximum with no p-uniform value",
+      "null": "Three constants were derived and fixed BEFORE the measurement - E[Z] = 1, E[log|Z|] = 0, E|V| = 1/3 + 2 sqrt(3)/pi - and the measurement adjudicated them: the absolute-sum prediction sum|Z| ~ p^w c^n held within 16x, and the cancellation prediction c^-n failed by three orders of magnitude. The failure is explained rather than merely recorded: all reachable parameters are below the counting threshold",
+      "edges": []
+    },
+    "XLANE.DEGENERACY.CONIC": {
+      "id": "XLANE.DEGENERACY.CONIC",
+      "statement": "CROSS-LANE THEOREM. The other lane's m-uniform shape cap (the_cap_transports_in_m_as_a_reformulation.md) degenerates iff Q + R^2 = 0 with R = 1 + sum_{j&gt;=2} r_j and Q = 1 + sum r_j^2. Identified in closed form: for the core A = {x, r_2 x, ..., r_{m-1} x} one has p_1(A) = xR and p_2(A) = x^2 Q, so Q + R^2 = 0 iff p_2(A) + p_1(A)^2 = 0 iff e_2(A) = e_1(A)^2, using e_2 = (p_1^2 - p_2)/2. Verified: 3/3 and 5/5 of the cores on Q+R^2 = 0 satisfy e_2 = e_1^2, at both n = 16 and n = 32, core sizes 3 and 4. So the degeneracy locus is the CONIC e_2 = e_1^2 in the core's own syndrome coordinates, and the block locus e_1 = e_2 = 0 is its ORIGIN. FURTHER, their measured claim that every over-count at the degeneracy is block-containing is FORCED, not empirical: at Q + R^2 = 0 the quadratic becomes LINEAR, -2 e_1 R x + (e_1^2 - p_2) = 0, with a unique root, so degeneracy alone gives FEWER solutions; an over-count needs 0 = 0, i.e. e_1 R = 0 and e_1^2 = p_2. Branch R = 0 gives p_1(core) = 0 and, with Q + R^2 = 0, also Q = 0 hence p_2(core) = 0; branch e_1 = 0 gives p_2 = 0 for the whole subset. Either way the over-counting configurations have vanishing first w=2 power sums, which by PTE.COSET.FAMILY is exactly what unions of mu_d cosets give. SHARPENING: the two loci are not the same and the note treats them as one - the conic has many non-block points (measured 3/3 and 4/5 non-block at n = 16, 32), and on those degeneracy makes the cap STRONGER, one root rather than two",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "the degeneracy locus of the shape cap",
+      "form_kind": "IDENTITY",
+      "home": "notes/CROSSLANE_2026-07-27_degeneracy_locus_derived.md",
+      "home_anchor": "Their degeneracy locus, in closed form",
+      "track": "the bridge",
+      "cluster": "the frontier",
+      "scale": "cores of size 3 and 4 at n = 16 (p=257) and n = 32 (p=1153), exhaustive over shapes with x fixed to 1 by scaling",
+      "null": "The identification Q + R^2 = 0 iff e_2 = e_1^2 is an algebraic identity, checked by computing both conditions independently on every core and requiring exact agreement - it could have failed on any core and did not. The separate question, whether the conic has non-block points, is a genuine measurement with both outcomes possible; it returned 3/3 and 4/5 non-block, so the conic is strictly larger than the block locus",
+      "note": "Convergence worth recording: three independent routes now identify the coset/block family as the extremal object - the degeneracy locus of the shape cap (their lane), the unique extremizer of the counting bound N_S &lt;= 3^{n(1-frac_S)} (THRESH.STRATIFIED.TIGHT), and the p -&gt; infinity identity regime among disjoint pairs (PTE.IDENTITY.REGIME)",
+      "edges": []
     }
   }
 }
