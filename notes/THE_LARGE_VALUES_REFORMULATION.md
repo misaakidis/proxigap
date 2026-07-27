@@ -110,6 +110,42 @@ where the truth is exponentially small.
 
 ---
 
+## 3b. What the best conceivable *pointwise* bound buys — and why it is still one log short `[DERIV]`
+
+The exact 4th moment also lets one run the pointwise route to its ceiling. Peel the trivial frequency
+(`|S(0,0)| = n`, contributing `n⁶/p² ≈ n²`), then use `|S|⁶ = |S|²·|S|⁴`:
+
+```text
+      R₃  ⩽  n⁶/p²  +  ( max_{(u,v) ≠ (0,0)} |S| )² · p⁻² Σ|S|⁴
+          =  O(n²)  +  ( max_{≠0} |S| )² · (2n² − n) .
+```
+
+So the whole pointwise route is governed by one quantity, and the arithmetic is entirely in it:
+
+| assume | get |
+|---|---|
+| `max_{≠0}|S| ⩽ n` (trivial — Weil is *no better* at `|G| ≍ √p`) | `Exc ≪ n⁴` |
+| `max_{≠0}|S| ≪ √(n log p)` (full square-root cancellation, the Gaussian truth) | **`Exc ≪ n³ log n`** |
+| `max_{≠0}|S| ≪ √n` (no log — false) | `Exc ≪ n³` |
+
+> ### `[CONSEQUENCE]` **Even a perfect pointwise square-root-cancellation bound only reaches the
+> interval answer `n³ log n`.** Conj:SA is *strictly* beyond every pointwise estimate, because the
+> Gaussian maximum genuinely is `√(2n ln p)` — measured `4.9√n` at `n = 64, p = 7937` against
+> `√(2 ln p) = 4.24`. The missing log cannot come from a bound on `max|S|`; it can only come from the
+> **distribution** of `|S|`, i.e. from `δ > 2` in §3.
+
+`[AND THE POINTWISE INPUT IS ITSELF OPEN]` For a multiplicative subgroup `G ⩽ F_p^*` at exactly
+`|G| ≍ √p`, Weil gives only `|Σ_{x∈G} e_p(ux)| ⩽ √p ≈ n` — the trivial bound — because the sum
+decomposes into `m = (p−1)/n` Gauss sums each of modulus `√p`. `|G| ≍ p^{1/2}` is the classical
+barrier for subgroup exponential sums. So the pointwise route needs an open theorem to reach a bound
+that is *still* one log short of the target.
+
+**That is the cleanest statement of the shape of this problem I have:** the pointwise ceiling is
+`n³ log n` = the interval, and Conj:SA is exactly the claim that `μ_n` beats the interval — which
+by §3 is a statement about the large-values profile and nothing else.
+
+---
+
 ## 4. Why this is worth pursuing `[ASSESSMENT]`
 
 1. **It satisfies all four constraints.** (C1) a large-values estimate produces an explicit constant;
@@ -155,4 +191,7 @@ argument uses; the numerical profile is not claimed to be stable across `n`.
 | the 4th moment gives `N(λ) ⩽ 2p²λ^{−4}` free — **and that is exactly the trivial `n⁴`** | **[DERIV]** |
 | `N(λ) ≪ p²λ^{−4−δ} ⟹ Exc ≪ n^{4−δ/2}`; record is `δ = 0.8`, target `δ = 2` | **[DERIV]** |
 | the required bound is `≈2000×` weaker than the Gaussian truth at `λ = 4` | **[DERIV]** |
+| pointwise ceiling: `max_{≠0}|S| ≪ √(n log p)` + exact 4th moment ⟹ `Exc ≪ n³ log n` only | **[DERIV]** |
+| ⟹ **Conj:SA is strictly beyond every pointwise bound**; the missing log is distributional | **[DERIV]** |
+| and the pointwise input is itself open — Weil is trivial at `|G| ≍ √p`, the classical barrier | **[DERIV]** |
 | **unswept literature: large values of exponential sums / Dirichlet polynomials** | **[NEXT]** |
