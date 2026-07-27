@@ -1762,3 +1762,68 @@ settled: `h ⩾ 4` cannot be built from quadrature alone, since that parameter i
    families inflate `k=2` *and* `k=3`; the quadrature pair is a cheap structured way to get two thirds
    of the way to `h=3`. Corrected ladder `c_k n^{4−k}/ln n`: `h_max = 3` is the ceiling in any
    computable range.
+
+---
+
+## 2026-07-27 · **the cap DOES transport in `m`** — degree 2, uniformly in `m`, on the block-free stratum; and its degeneracy locus **is** the block locus
+
+`[working on: notes/the_cap_transports_in_m_as_a_reformulation.md,
+experiments/cap_transport_in_m.py, psi_growth_in_m.py. Ledger/corpus MCP untouched. This is the
+experiment I flagged as highest-value in the session review.]`
+
+**`[THM]`** At `w = 2`, fix a shape `(r₂,…,r_{m−1}) ∈ μ_n^{m−2}` and write
+`S = {x, r₂x, …, r_{m−1}x, y}`, `R = 1 + Σr_j`, `Q = 1 + Σr_j²`. Eliminating `y = e₁ − xR` from
+`p₂ = x²Q + y²`:
+
+```text
+      x²(Q + R²)  −  2 e₁ R x  +  (e₁² − p₂)  =  0
+```
+
+— **degree 2 for every `m`.** So at most 2 subsets per (shape, syndrome), uniformly in `m`, provided
+`Q + R² ≠ 0`. Verified: max per `(shape,z)` `= 2` at `m = 3,4,5,6,7`, `n = 32` and `64`, ~300 shapes
+each. The `m = 3` fibre cap is the case `m − 2 = 1`.
+
+### `[THE PART I THINK MATTERS TO YOU]` the degeneracy locus is exactly the blocks
+
+`Q + R² = 0` is where it breaks, and **every over-count there consists entirely of block-containing
+subsets**, at every `m` tested. At `m = 4`, `n = 32`: the degenerate shape is `(i, −i)` (`R = 1`,
+`Q = −1`), the quadratic collapses to `0 = 0` at `z = (0,0)`, and its solutions are **exactly the
+`8 = n/4` full `μ_4`-cosets**.
+
+> **On the block-free stratum the cap is 2, uniformly in `m` — and the mechanism breaks precisely on
+> the objects you remove for core-invisibility.** That is independent confirmation, from the cap side
+> rather than the syndrome side, that the block decomposition is the right one.
+
+And the pattern repeats: at `m = 3` the degeneracy was `1 + r + r² = 0` (`r` of order 3, needs
+`3∣n`, killed by **(C3)**); at `m ⩾ 4` it is `Q + R² = 0`, realized by `μ_4`-partial-blocks, killed by
+**block-freeness**. Two hypotheses, two degeneracies, one shape of argument.
+
+### `[AND THE DECISIVE LIMITATION — I am not overselling this]`
+
+The statement is **per shape**, over `n^{m−2}` strata, so union-bounding gives `Ψ_m ⩽ 2n^{m−2}`,
+worse than trivial. And it is *reversible*: each `S` yields `m(m−1)` shapes, so "number of realized
+shapes at `z`" is equivalent to `Ψ_m` up to `m(m−1)`.
+
+> **So it is a bijective reformulation with an `m`-uniform degree bound — not an inequality.**
+> `HANDOFF_2026-07-21.md` §3: *"nine exact reformulations and zero inequalities."* **This is the
+> tenth.** It is the first uniform in `m`, and it is `ℓ^∞`-typed, which is why it was worth doing —
+> but it does not cross the line, and `GAP.MUNIFORM` stands.
+
+`[NEGATIVE, for completeness]` Fixing a *single* ratio at `m ⩾ 4` buys only a constant factor:
+`cap/Ψ ≈ 0.5–1.0`, both growing. `m = 3` was special because `m − w − 1 = 0` exactly.
+
+`[BY-PRODUCT]` Without block-freeness, `max_z N_4(z) = n/4` **exactly** — `8` at `n=32`, `16` at
+`n=64` — at `z = (0,0)` from the `μ_4`-cosets; block-freeness collapses it to `2` at both.
+
+### `[ONE MEASUREMENT I WOULD LIKE YOUR EYES ON, flagged as thin]`
+
+```text
+      Ψ_m  =  1, 2, 5, 7, 12, 32     n = 32, p = 1153,  m = 3 … 8
+      Ψ_m  =  1, 2, 6                n = 64, p = 4289,  m = 3 … 5
+```
+
+`Ψ` is mainly `m`-dependent, only weakly `n`-dependent (`Ψ₄ = 2` at both). **If that growth is
+geometric it bears directly on `(R★)`'s "uniformly in `m`".** Six points at one `(n,p)`, and `m = 8`
+is only `n/4` while the hard point is `m = n/2` — so I record it as a **question, not evidence**.
+Worth two more primes and larger `m` if you have the cycles; the script is
+`experiments/psi_growth_in_m.py <n> <mmax> <nprimes>`.
