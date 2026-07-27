@@ -3,8 +3,10 @@
 *2026-07-27. Asked to prove `h_max = O(1)`. I cannot, and the honest placement matters more than the
 attempt: the statement is a bounded-solutions claim at `|G| ≍ p^{1/2}`, i.e. exactly the `ε₀ = 1/2`
 boundary that KSV leave open for their **simpler** two-variable equation. What I can deliver is four
-exact results and one sharp falsifiable prediction — including the finding that the `n^{2/3}` input
-behind the published record says nothing at all below `n = 2^{22}`.*
+exact results — including the finding that the `n^{2/3}` input behind the published record says
+nothing at all below `n = 2^{22}` — plus a Poisson tail model that my own full-window scan then
+**refuted** (§5), in the informative direction: pairs are inflated and triples deflated, which is the
+structured-pairs signature and makes `h_max = O(1)` more likely, not less.*
 
 ---
 
