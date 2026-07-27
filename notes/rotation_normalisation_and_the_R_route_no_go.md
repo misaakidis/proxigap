@@ -168,6 +168,34 @@ empty, and why that emptiness is uninformative about the general conjecture.
 
 ---
 
+## 4b. Where the orbit-Poisson law holds, and where it does not `[MEASURED]`
+
+Full windows, every prime, exact. Mean `Σ_z C(h,2)` against the prediction `M²/(2p²)`, binned by
+`p/n²` (bins include the zero primes, so this is not conditioned):
+
+| `p/n²` | `n = 128` ratio | `n = 256` ratio |
+|---|---|---|
+| `[1, 1.5)` | 1.15 | 1.86 |
+| `[1.5, 2)` | 2.64 | 1.08 |
+| `[2, 3)` | **3.03** | 1.39 |
+| `[3, 4)` | 2.75 | **2.79** |
+
+> **The law is accurate at the window floor and underestimates by `2–3×` in the upper window** —
+> `Σ_z C(h,2)` decays in `p` distinctly slower than the independence model's `p^{−2}`. This matters
+> because Conj:SA is a `sup_p` statement and **the sup is often attained in the upper window**: the
+> hot prime at `n = 128` is `p = 33409`, at `p/n² = 2.04`.
+
+`[CAVEAT — and it applies to my own floor samples]` The `n = 1024` (40 primes) and `n = 2048`
+(10 primes) runs above sample only `p/n² ⩽ 1.03`, exactly the region where the law is accurate. Their
+per-prime ratios (`1.69 … 0.84` and `1.25 … 0.64`) therefore confirm the law **at the floor** and say
+nothing about the sup. Full windows are running; the `sup/mean` ladder `4.5, 19.1, 5.3, 8.4, 1.48`
+across `n = 32…512` is not yet a trend and I am not treating it as one.
+
+Window totals: `320, 2496, 8320, 53248` at `n = 32, 64, 128, 256` — successive ratios `7.8, 3.3, 6.4`
+against the `≈7.6` predicted by `total ≈ n³/(24 ln p)`. Consistent within the noise of four points.
+
+---
+
 ## 5. Status
 
 | item | tag |
