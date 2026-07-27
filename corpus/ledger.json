@@ -2975,6 +2975,38 @@
       "null": "Stated before looking, and it was the parity-independence null: neither the coset family (which occupies sizes that are multiples of a power of two but is EXCLUDED from the census) nor the near-coset construction (which by rigidity needs |S| &gt;= w+1 and so reaches every size of either parity) predicts any parity effect. Separately, 4 of 5 misses at odd a has probability 5/16 = 0.31 under a fair coin, so it was never evidence on its own",
       "note": "Resolves an item the corpus carried as [UNEXPLAINED]. Does not bear on Lambda_max; it is about when the gas index may be quoted per-cell",
       "edges": []
+    },
+    "PTE.PARTITION.FUNCTION": {
+      "id": "PTE.PARTITION.FUNCTION",
+      "statement": "EXACT IDENTITIES putting the PTE count in transfer-operator form. With eps_xi(x) = e_p(Q_xi(x)) for x in mu_n, Q_xi(x) = sum_{r&lt;=w} xi_r x^r, and U_xi = diag(eps_xi): (P) the number of DISJOINT ordered pairs (A,B) with p_r(A) = p_r(B) for r &lt;= w equals p^-w sum_xi Z(xi) with Z(xi) = prod_{x in mu_n} (1 + 2 cos(2 pi Q_xi(x)/p)); and (D) dropping disjointness, the count equals p^-w sum_xi |det(I + U_xi)|^2. Verified brute-force against the xi-sum at (n,w,p) = (6,2,37), (8,2,73), (8,3,73) to 5e-14, 1e-13, 5e-13 for (P) and 1e-14, 9e-13, 2e-11 for (D). (D) is a SECOND MOMENT OF A CHARACTERISTIC POLYNOMIAL - the Keating-Snaith object - for the diagonal unitary built from the Weyl polynomial; (P) is its ternary analogue, a partition function whose sites are the points of mu_n and whose local weight is 1 + 2cos. Z(0) = 3^n, so the counting-threshold numerator is exactly the ZERO MODE. IMPORTANT NEGATIVE: this buys nothing by itself, since |Z(xi)| &lt;= 3^n pointwise is the union bound already in hand; any gain requires cancellation in sum_{xi != 0} Z(xi), i.e. equidistribution of Q_xi on mu_n, which is Conj:SA-type input. And the xi != 0 part is not a small correction - it carries 94, 86 and 99.8 percent of the count at the three settings measured",
+      "status": "THM",
+      "object": "Lambda_max",
+      "form": "the PTE count as a partition function",
+      "form_kind": "IDENTITY",
+      "home": "notes/PARTITION_FUNCTION_AND_THE_THREE_LENSES.md",
+      "home_anchor": "The count is a partition function",
+      "track": "foundation",
+      "cluster": "the frontier",
+      "scale": "three settings verified exactly by brute-force enumeration of all 3^n ternary labellings and of all 2^n subsets, against a full p^w xi-grid",
+      "null": "Not a measurement - identities proved by orthogonality and checked by two independent computational routes sharing no code path. The control that they are not vacuous is the negative half of the claim: the identity is exact but pointwise-trivial, and the note records the zero-mode share explicitly (5.9, 13.7, 0.2 percent) so it cannot be mistaken for a main-term-plus-small-error decomposition",
+      "note": "Arrived from a suggestion to read Bianconi, Gravity from Entropy (arXiv:2408.14391v7), and to view the problem through topology, geometry and dynamics. NO technical connection to that paper was found and none is claimed; what transferred was only the log-determinant functional. The three lenses map onto things already load-bearing: the strata are the layers of the pro-2 covering tower of mu_n; the threshold is a codimension-versus-entropy trade whose extremizer is the linear (coset) stratum; and the mu_n-dilation action sets the resolution of every count (GAS.INDEX.RESOLUTION)",
+      "edges": []
+    },
+    "NEG.THREEN.IDENTITY": {
+      "id": "NEG.THREEN.IDENTITY",
+      "statement": "CORRECTION to a [THM]-tagged line. THE_COUNTING_THRESHOLD_AND_WHAT_IS_LEFT.md:45 states 'sum_a C(n,a) C(n-a,a) = 3^n (each point is in A, in B, or in neither)'. The parenthetical is right but the formula is not: the trinomial identity sum over UNEQUAL sizes, sum_{a,b} C(n,a) C(n-a,b) = 3^n, is what the three-way choice gives, whereas the EQUAL-size sum written is the central trinomial coefficient T_n. Measured: at n=6, sum_a C(6,a)C(6-a,a) = 141 against 3^6 = 729; at n=8, 1107 against 6561. Asymptotically T_n ~ 3^n sqrt(3/(4 pi n)). The THRESHOLD VALUE IS UNAFFECTED - taking logs and dividing by n turns the discrepancy into -(log n)/(2n), a relative correction of order 1/(n log 3) - so gamma &gt; 0.7925/log_2 n stands, as does THRESH.STRATIFIED.TIGHT which bounds ternary vectors (a genuine 3^n set) rather than equal-size pairs. Recorded because the line carries a [THM] tag and the identity as written is false. The same central trinomial reappears as a closed form for the stratified threshold: G_s = T_s by swapping labels on the negative-weight points, so P_s = T_s/3^s ~ sqrt(3/(4 pi s)) and P_s &gt; 1/3 iff s &lt; 27/(4 pi) = 2.148 - only s = 2, where P_2 = 1/3 exactly. That turns the eight computed rows of THRESH.STRATIFIED.TIGHT into an asymptotic proof",
+      "status": "THM",
+      "object": "C",
+      "form": "the 3^n numerator of the counting threshold",
+      "form_kind": "LENS",
+      "home": "notes/PARTITION_FUNCTION_AND_THE_THREE_LENSES.md",
+      "home_anchor": "the corpus's `3^n` identity is stated wrongly",
+      "track": "negative",
+      "cluster": "closed techniques",
+      "technique": "quoting sum_a C(n,a)C(n-a,a) as 3^n",
+      "why_closed": "The equal-size sum is the central trinomial coefficient, smaller by a factor ~sqrt(4 pi n/3). The correct 3^n identity allows unequal sizes, which is the right object for an upper bound anyway since the PTE conditions p_r(A) = p_r(B) for r &gt;= 1 do not force |A| = |B|. Threshold value unchanged",
+      "null": "Not applicable - an identity check. Verified numerically at n = 6 and n = 8 against direct summation, and the asymptotic sqrt(3/(4 pi n)) matches the measured ratios 0.1934 and 0.1687 to within 3 percent",
+      "edges": []
     }
   }
 }
