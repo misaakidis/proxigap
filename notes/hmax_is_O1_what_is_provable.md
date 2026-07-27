@@ -5,8 +5,9 @@ attempt: the statement is a bounded-solutions claim at `|G| ≍ p^{1/2}`, i.e. e
 boundary that KSV leave open for their **simpler** two-variable equation. What I can deliver is four
 exact results — including the finding that the `n^{2/3}` input behind the published record says
 nothing at all below `n = 2^{22}` — plus a Poisson tail model that my own full-window scan then
-**refuted** (§5), in the informative direction: pairs are inflated and triples deflated, which is the
-structured-pairs signature and makes `h_max = O(1)` more likely, not less.*
+**corrected twice** (§5): it must be counted in rotation orbits, not syndromes, and once it is, the
+`h ⩾ 3` events are `49×` **enriched** over Poisson rather than deficient — every one of them sitting
+on a quadrature pair.*
 
 ---
 
@@ -164,54 +165,36 @@ Summed over the window (`≈ 1/(n ln n)` density of primes `≡ 1 mod n`):
 | 5 | `≍ 1.5×10^{−7}/ln n` | `Σ_v` diverges **logarithmically** — infinitely often, but needs `v ≈ e^{10^7}` |
 | 6 | `≍ n^{−1}/ln n` | `Σ_v` **converges** ⟹ finitely often |
 
-### `[REFUTED — by my own full-window scan, and decisively]` the tail is **sub-Poisson**
+### `[BOTH THE LADDER ABOVE AND MY "REFUTATION" OF IT ARE WRONG — see notes/h3_sits_on_a_quadrature_pair.md §3]`
 
-The `n = 512` full-window scan (**221 primes, exact**) returned `h_max = 2`: **zero** syndromes with
-`h ⩾ 3`, against a Poisson expectation of `10.8`.
+`h` is **constant on rotation orbits** of size `n` (Lemma 6, established earlier in this session), so
+the independent unit is the **orbit**, not the syndrome — a single `h ⩾ 3` event occupies `n`
+syndromes at once. The correct statement is `E[#orbits with h ⩾ k] = (p²/n)·λ^k/k!`, i.e. **`1/n`
+times** the figures above. I first published the syndrome-level ladder, then "refuted" it by
+exponentiating a syndrome count against an orbit-level observation. Both steps were invalid.
 
-| `n` | primes | Poisson `E[#{h ⩾ 3}]` | **observed** | `P(0)` |
-|---|---|---|---|---|
-| 32 | 23 | 0.098 | 0 | 0.91 |
-| 64 | 49 | 0.286 | 0 | 0.75 |
-| 128 | 68 | 0.917 | 0 | 0.40 |
-| 256 | 133 | 3.099 | 0 | 0.045 |
-| **512** | **221** | **10.827** | **0** | **2.0 × 10⁻⁵** |
-| | | **cumulative 15.23** | **0** | **2.4 × 10⁻⁷** |
+Corrected, at orbit level over full windows:
 
-> **The Poisson tail model is rejected at `k = 3`.** So the crossings above — in particular
-> "`h_max = 4` from `n ≈ 2^{21}`" — are **retracted as quantitative predictions.** They are upper
-> bounds on the true rate, nothing more.
+| `n` | 32 | 64 | **88** | **112** | 128 | 256 | 512 | **1024** |
+|---|---|---|---|---|---|---|---|---|
+| expected **orbits** with `h ⩾ 3` | 0.0027 | 0.0047 | 0.0055 | 0.0072 | 0.0061 | 0.0122 | 0.0208 | 0.0429 |
+| observed | 0 | 0 | **2** | **1** | 0 | 0 | 0 | **2** |
 
-`[AND THE DIRECTION IS INFORMATIVE]` The `k = 2` column goes the *other* way — `Σ_z C(h,2)` is
-**above** Poisson at every scale:
+- **2-power `n = 32…512`: expected `0.047` orbits, observed `0`, `P(0) = 0.95` — entirely consistent.**
+  There was never a `k = 3` deficit; my `P = 2.4×10⁻⁷` was an artifact.
+- **Cumulative: expected `0.102`, observed `5` — a `49×` ENRICHMENT, `P(⩾5) = 1.6×10⁻⁴.`**
+  `h ⩾ 3` is **super**-Poisson.
 
-| `n` | 32 | 64 | 128 | 256 | 512 | 1024 |
-|---|---|---|---|---|---|---|
-| measured sup / Poisson | 4.50 | 19.12 | 5.34 | 8.44 | **1.48** | **1.69** |
+And the enrichment has a proved cause: **every one of the 5 events sits on a *quadrature pair*,**
+which §1 of that note shows is capped at exactly 2 multisets per syndrome and is automatically
+ratio/signed-ratio/negation-related. So `h ⩾ 3` = a cheap structured pair + one residue arrival.
 
-> ### Pairs are **inflated**; triples are **deflated**. That is the signature of collisions arriving
-> as **structured pairs.**
+**Corrected orbit-level ladder** `Σ_{p} E[#orbits with h ⩾ k] ≍ c_k n^{4−k}/ln n`: `k = 3` crosses 1
+near `n = 2^{16}`; `k = 4` sits at `≈10^{−6}` decaying like `1/ln n`, so `Σ_v` diverges only
+logarithmically (infinitely often, but needing `v ≈ e^{7×10⁵}`); `k = 5, 6` are summable.
 
-The product / ratio / signed-ratio / negation / quadrature families cover `51–69 %` of collisions
-(`collision_residue_is_a_syndrome_condition.md`). A family relation pairs *two* multisets over a
-syndrome, so it inflates the `h = 2` atom and contributes **nothing** to `h ⩾ 3`. Under a
-Poisson-plus-pairs mixture, mass moved into the pair atom is mass removed from the Poisson part, and
-`E[C(h,3)]` falls faster than `E[C(h,2)]` rises. **So the same structure that pushes `Σ_z C(h,2)`
-above random pushes `h_max` below it.**
-
-> ### What survives, and it points the same way as before: the tail is **sub**-Poisson, so
-> `h_max = O(1)` is *more* likely true and with a *smaller* constant than the Poisson ladder
-> suggests — and the first `h = 4` lies well beyond `n = 2^{21}`.
-> What does **not** survive is any numerical crossing.
-
-`[AND THIS IS WHY IT IS STILL NOT PROVABLE BY COUNTING]` The qualitative shape — `Σ_z C(h,k)` decaying
-geometrically in `k`, with the `k = 6` window-sum **summable** over `v` and `k = 5` not — is
-unaffected by a constant-factor suppression. The statement remains the **convergence of a series**,
-Borel–Cantelli-shaped: not a structural fact about any single `n`, and no finite check establishes it.
-
-`[TESTABLE]` If the mechanism above is right, the `h = 3` syndromes that *do* occur should sit in the
-**residue**, not in the relation families. The `n = 1024` witness `(1, 170161)` is one data point;
-the full-window `n = 1024` scan will give more.
+> ### `h_max = 3` is the ceiling in any computable range. `h_max = O(1)` remains true and
+> Borel–Cantelli-shaped, with a **smaller** predicted constant than I first wrote.
 
 ---
 
