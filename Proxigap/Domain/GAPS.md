@@ -279,6 +279,91 @@ strictly inside `(1−√ρ, 1−ρ)` — begins precisely where this argument s
 
 ---
 
+## `G-MCA` **[M]** — ~~the other grand challenge had no theorem at all~~ **BOTH SIDES OPENED; the ceiling is isolated to one sum–product input**
+
+`Proxigap.Challenges` states **two** grand challenges. Every theorem in this
+repository was about the list-decoding one: `MCABoundHolds` and
+`GrandMCAChallengeAnswer` were defined in `Challenges.lean` and **never appeared
+in another file**. The MCA machinery that does exist (`ListToMCA.lean`'s
+`mcaErrorGE_of_rs_append`, `Agreement.mcaError_ge_of_linear`,
+`LineDecoding.lean`'s kernel reduction) is stated about `mcaBadFrac` and
+`MCAErrorLE`/`GE`, never about admissibility.
+
+**Opened 2026-07-27** by `Proxigap/Domain/MCA.lean`, from both sides.
+
+### The counting cap — the positive side, and it is unconditional
+
+```text
+  card_agreeChallenges_le_one     one bad challenge per witness set
+  mcaBadFrac_le_card_witnessSets  ε_mca(C,δ) ≤ #{S : |S| ≥ (1−δ)n} / |F|
+  mcaErrorLE_of_card_witnessSets  ⟹ MCAErrorLE, from counting alone
+  mcaBoundHoldsFor_of_card_witnessSets   the per-code form
+```
+
+The mechanism is one line: for a fixed `S`, `γ ↦ f₁|_S + γ·f₂|_S` is affine, so
+the agreeing challenges are an affine subspace of the line — empty, a point, or
+all of it — and "all of it" forces `PairAgreesOn`, which disqualifies `S`. So
+each witness set carries **at most one** bad challenge.
+
+It needs only that the code is a subspace: no minimum distance, no Johnson
+radius, no list bound, no restriction on `δ`. It is the MCA analogue of
+`WorstCase`'s packing bound, and like it, a **field-free count over `|F|`**.
+Paired with `Agreement.mcaError_ge_of_linear` it sandwiches every linear code:
+
+```text
+        ⌊δn⌋ / |F|   ≤   ε_mca(C, δ)   ≤   #{S : |S| ≥ (1−δ)n} / |F| .
+```
+
+### The spike attack — the ceiling
+
+`f₁ = (x ↦ x^k)`, `f₂ = 1_{x₀}`. For each `k`-subset `T ⊆ L ∖ {x₀}` the codeword
+`X^k − σ_T` meets the line on `T ∪ {x₀}` at the single challenge `−σ_T(x₀)`, and
+the pair can never explain that set — a codeword equal to a spike on `S` would
+vanish on `S ∖ {x₀}`, at least `k` points, while being nonzero
+(`not_agreesOn_spike`; no computation in it).
+
+```text
+  mcaErrorGE_of_spikeChallenges   ε_mca ≥ |spikeChallenges L k x₀| / |F|
+  card_spikeChallenges_ge         |spikeChallenges| ≥ n − k       (free)
+  not_mcaBoundHoldsFor_spike      ε*·|F| < n − k ⟹ δ inadmissible
+  not_mcaBoundHoldsFor_small_field   |F| < 2^128 ⟹ inadmissible outright
+```
+
+at every `δ ≥ 1 − (k+1)/n` — **one grid step below the Singleton radius**.
+
+### What it settles and what it does not
+
+`not_mcaBoundHoldsFor_small_field` is the sharp practical statement: for
+`|F| < 2^128` the budget `ε*·|F|` is below `1`, so one bad challenge is one too
+many, and **every deployed STARK field is broken at this radius outright**. That
+is not a weakness of the attack — it is the paper's own observation that `|F|`
+must be large for `δ*_C` to exist, made into a theorem on the MCA side.
+
+The general form covers `|F| < 2^128·(n−k)`: at `n = 2^30, ρ = 1/2` every field
+up to `2^157`, inside the paper's `|F| < 2^256`. Above that it says nothing, and
+**the reason is isolated to a single quantity**: `n − k` is only the
+*one-element orbit* of `T ↦ ∏_{x∈T}(x₀ − x)` (fix `k−1` points, vary the last).
+The attack is stated at full strength against the whole image, so the missing
+input is exactly
+
+```text
+        |{ ∏_{x∈T}(x₀ − x)  :  T ⊆ L ∖ {x₀}, |T| = k }|  ≥  ?
+```
+
+a multiplicative subset-product bound for `{x₀ − y : y ∈ μ_n}` — sum–product
+territory, not coding theory, and not available in mathlib. The counting cap of
+§1 says no attack of any kind can exceed `#{S : |S| ≥ (1−δ)n}`, so the true
+answer is bracketed and the gap between the brackets is that one number.
+
+**Severity [M], not [CLOSED].** The MCA challenge above `2^157` is untouched,
+and nothing here is stated against the *rendering* `MCABoundHolds` — refuting
+that needs primes `p` with `p − 1 = 2^v·c` and `c` bounded, which is a
+Sierpiński-type question with no proof. Per code the ceiling is real; uniformly
+it is not available, and that is the same divergence `G-TRANSCRIPTION` records
+on the list side.
+
+---
+
 ## `G-DICT` **[S]** — ~~the list-decoding dictionary is asserted, not proved~~ **RESOLVED, AND THE CORPUS'S CLAIM IS FALSE**
 
 **The gap.** Everything in this directory is about

@@ -3252,6 +3252,57 @@
         "Proxigap/Domain/PerCode.lean: isDeltaStarGrid_eq_capacity (with listBoundHoldsFor_at_capacity_of_le and not_listBoundHoldsFor_above as the two halves, and isDeltaStarGrid_lt_capacity for the complementary regime). Standard axioms; zero sorry; no native_decide."
       ],
       "edges": []
+    },
+    "MCA.COUNTING.CAP": {
+      "id": "MCA.COUNTING.CAP",
+      "statement": "For EVERY linear code, every line and every radius, eps_mca(C, delta) <= #{S : |S| >= (1-delta)n} / |F|. Mechanism: for a fixed S the map gamma -> f1|_S + gamma*f2|_S is affine, so the challenges landing in C|_S form an affine subspace of the line - empty, a point, or all of it - and 'all of it' forces f1|_S and f2|_S both into C|_S, which is exactly PairAgreesOn and disqualifies S as a witness. Hence each witness set carries AT MOST ONE bad challenge, and the bad challenges inject into the witness sets. Needs only that the code is a subspace: no minimum distance, no Johnson radius, no list bound, no restriction on delta. Combined with ABF Lemma 4.16 (eps_mca >= floor(delta*n)/|F|) it sandwiches the MCA error of every linear code between two combinatorial counts over |F|",
+      "status": "THM",
+      "object": "mca_error",
+      "form": "unconditional counting upper bound on MCA error",
+      "form_kind": "INEQUALITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-MCA",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "The first MCA admissibility result in the corpus, and the MCA analogue of the WorstCase packing bound - a field-free count divided by |F|. The corpus's existing MCA upper-bound route (LineDecoding) goes through LineKernel, an UNPROVED per-line hypothesis; this is weaker but unconditional, and nobody had written the weak version down. It also caps every possible MCA attack: no line can produce more bad challenges than there are witness sets",
+      "lean": [
+        "Proxigap/Domain/MCA.lean: card_agreeChallenges_le_one, mcaBadFrac_le_card_witnessSets, mcaErrorLE_of_card_witnessSets, mcaBoundHoldsFor_of_card_witnessSets. Standard axioms; no native_decide."
+      ],
+      "edges": []
+    },
+    "MCA.SPIKE.CEILING": {
+      "id": "MCA.SPIKE.CEILING",
+      "statement": "The spike attack: with f1 = (x -> x^k) and f2 = the indicator of a single point x0 in L, the line is bad at gamma = -sigma_T(x0) = -prod_{x in T}(x0 - x) for EVERY k-subset T of L minus x0, at every radius delta >= 1 - (k+1)/n. Validity needs no computation: a codeword equal to a spike on a (k+1)-set would vanish on k points while being nonzero, which degree < k forbids. Hence eps_mca(RS[F,L,k], delta) >= |{prod_{x in T}(x0-x)}| / |F|, and the free lower bound on that image is n - k (the one-element orbit: fix k-1 points, vary the last, giving a fixed nonzero constant times n-k distinct values x0-y). Consequence: delta = 1-(k+1)/n, one grid step below the Singleton radius, is MCA-inadmissible for every code with eps*|F| < n-k. Sharpest corollary: for |F| < 2^128 the budget eps*|F| is below 1, so ONE bad challenge is one too many and every deployed STARK field fails outright",
+      "status": "THM",
+      "object": "mca_error",
+      "form": "per-code MCA inadmissibility above 1-(k+1)/n",
+      "form_kind": "INEQUALITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-MCA",
+      "track": "attack",
+      "cluster": "the fence",
+      "payoff": "The first negative result against MCA admissibility anywhere in the corpus. Before this, MCABoundHolds and GrandMCAChallengeAnswer were defined in Challenges.lean and never appeared in another file; the MCA machinery that existed (ListToMCA, mcaError_ge_of_linear, LineDecoding) was stated about mcaBadFrac, never about admissibility. The attack is stated at FULL strength against the whole subset-product image, so its limitation is isolated to one named quantity: a lower bound on |{prod_{x in T}(x0-x) : |T|=k}|, which is a multiplicative sum-product question about {x0-y : y in mu_n}, not a coding-theoretic one. MCA.COUNTING.CAP bounds how far that can ever go, so the true answer is bracketed and the gap between the brackets IS that one number",
+      "lean": [
+        "Proxigap/Domain/MCA.lean: not_agreesOn_spike, spike_witness, spikeChallenges, mcaErrorGE_of_spikeChallenges, card_spikeChallenges_ge, mcaErrorGE_spike, not_mcaBoundHoldsFor_of_spikeChallenges, not_mcaBoundHoldsFor_spike, not_mcaBoundHoldsFor_small_field. Standard axioms; no native_decide."
+      ],
+      "edges": []
+    },
+    "PROGRAMME.SAME.MISSING.INPUT": {
+      "id": "PROGRAMME.SAME.MISSING.INPUT",
+      "statement": "Across the repository the reductions are complete and the inputs are not, and it is the SAME kind of input every time - a uniform-in-p analytic estimate. InteriorBound carries Weil as a named hypothesis; TowerInduction carries the per-level step lemma as a hypothesis; LineDecoding carries LineKernel as a hypothesis; NormPerRung records two theorems as proof_wanted statements only; KKH/Cartography discharge their subgroup facts by native_decide at the single field F_193; Domain/Weyl builds the bridge from Weyl sums to Lambda_max and leaves the socket empty; and Domain/MCA now adds a seventh instance, where the input is sum-product rather than Weil. The one counterexample is Domain/PerCode, whose capacity dichotomy needed no analytic input at all",
+      "status": "MEASURED",
+      "object": "programme",
+      "form": "structural observation about the formalization",
+      "form_kind": "OBSERVATION",
+      "home": "Proxigap/Domain/INSIGHTS.md",
+      "home_anchor": "27",
+      "track": "meta",
+      "cluster": "the fence",
+      "payoff": "Corrects the description of what remains. It is not one missing brick but a class of missing inputs, appearing at the terminus of every reduction in the repository - which means the marginal value of building another reduction is low, and the binding constraint is analytic machinery mathlib does not have. The PerCode counterexample shows the one cheap way out that has actually worked: fixing an over-general quantifier turned a comparison that could never settle into one that settles outright",
+      "lean": [
+        "Not a theorem. Supporting modules: Proxigap/InteriorBound.lean, Proxigap/TowerInduction.lean, Proxigap/LineDecoding.lean, Proxigap/NormPerRung.lean, Proxigap/KKH.lean, Proxigap/Domain/Weyl.lean, Proxigap/Domain/MCA.lean; counterexample Proxigap/Domain/PerCode.lean."
+      ],
+      "edges": []
     }
   }
 }

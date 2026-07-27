@@ -1219,3 +1219,79 @@ That also locates the prize precisely. The window `(1−√ρ, 1−ρ)` is empty
 `n ≤ 128` and opens at `n = 256`, exactly where packing stops certifying and
 `G-WORSTCASE` starts. The open problem is not "somewhere above Johnson"; it is
 `max_f |Λ|` for `n ≥ 256`, and the first unresolved code is explicit.
+
+---
+
+## 27. The MCA side, and what "we've already done lots of work" actually means
+
+Two things came out of opening the second grand challenge. One is the theorems;
+the other is a correction to how I had been describing the repository.
+
+### The counting cap was sitting there the whole time
+
+For a fixed set `S`, the map `γ ↦ f₁|_S + γ·f₂|_S` is **affine**. So the
+challenges at which the line lands in `C|_S` form an affine subspace of a
+one-dimensional space: empty, a point, or everything. And "everything" means
+`f₁|_S` and `f₂|_S` are both in `C|_S`, which is `PairAgreesOn` — precisely the
+condition that disqualifies `S` as a witness. Therefore **each witness set
+carries at most one bad challenge**, and
+
+```text
+        ε_mca(C, δ)  ≤  #{S : |S| ≥ (1−δ)n} / |F|
+```
+
+for every linear code, every line, every radius. No minimum distance, no Johnson
+radius, no list bound. It is the exact MCA analogue of the packing bound — a
+field-free count over `|F|` — and paired with ABF Lemma 4.16 it sandwiches
+`ε_mca` between two combinatorial counts.
+
+That this had no formalization is not an accident of effort. The corpus's MCA
+work is all *lower* bounds (attacks); the upper-bound side went through
+`LineDecoding.LineKernel`, an unproved per-line hypothesis. The cap is weaker
+than the kernel but unconditional, and nobody had written down the weak version.
+
+### The attack, and where it stops — stated so the boundary is a theorem
+
+The spike line `(x^k, 1_{x₀})` is bad at `−σ_T(x₀)` for **every** `k`-subset `T`
+of `L ∖ {x₀}`, because a codeword that looks like a spike on a `(k+1)`-set would
+vanish at `k` points while being nonzero. So the attack's strength is exactly the
+size of the subset-product image `{∏_{x∈T}(x₀ − x)}`.
+
+I stated the attack against the whole image rather than against the sub-family I
+could count, which turns the limitation into a single named quantity instead of a
+paragraph of prose. What is free is the *one-element orbit*: fix `k−1` points and
+vary the last, giving `n − k`. Everything past that is a sum–product bound for
+`{x₀ − y : y ∈ μ_n}`.
+
+Practical consequence, sharp: for `|F| < 2^128` the budget `ε*·|F|` is below `1`,
+so one bad challenge is one too many and **every deployed STARK field fails at
+this radius outright**. That is the paper's own "assuming `|F|` is sufficiently
+large", proved on the MCA side.
+
+### The correction: "the remaining route" is not untouched work
+
+I had described the remaining route as needing Weil/Deligne, as though that were
+one missing brick. Looking across the repository, the same brick is missing in
+**five** places, and in each one the surrounding structure is fully proved:
+
+| module | structure proved | the input, and how it is carried |
+|---|---|---|
+| `InteriorBound` | all of it | Weil, as a **named hypothesis** |
+| `TowerInduction` | all of it | the per-level step lemma, as a **hypothesis** |
+| `LineDecoding` | the whole MCA reduction | `LineKernel`, as a **hypothesis** |
+| `NormPerRung` | — | two theorems as `proof_wanted` **statements only** |
+| `KKH` / `Cartography` | the attack template | subgroup facts by **`native_decide` at 𝔽₁₉₃** |
+| `Domain/Weyl` | the bridge | the Weyl-sum bound: **socket, empty** |
+
+So the honest description is not "one thing left to do". It is: **the repository
+is a large, carefully assembled set of reductions, and every one of them
+terminates in the same kind of missing input — a uniform-in-`p` analytic
+estimate.** `Domain/MCA.lean` adds a seventh instance of the pattern, with the
+input this time being sum–product rather than Weil.
+
+That is a real result about the programme, and it is more useful than any
+individual bound: it says the marginal value of another reduction is low, and
+that the binding constraint is a class of inputs mathlib does not have. The one
+counterexample to the pattern is `Domain/PerCode.lean`, where the capacity
+dichotomy needed *no* analytic input at all — because fixing the quantifier
+turned a comparison that could never settle into one that settles outright.
