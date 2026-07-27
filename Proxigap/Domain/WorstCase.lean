@@ -1,0 +1,205 @@
+/-
+# Proxigap.Domain.WorstCase — an unconditional bound on the *actual* challenge quantity
+
+Gap `G-WORSTCASE` of `Proxigap/Domain/GAPS.md`.
+
+`Proxigap.Domain.Dictionary` showed that `Λ_max` is a **strict** lower bound on
+`max_f |Λ(RS_k, δ, f)|` — the quantity the grand challenge is about — so every
+upper bound in this directory was, until now, about the wrong object.  This
+module gives one about the right object.
+
+## The bound
+
+Two distinct codewords of `RS[F, μ_n, k]` agree with each other on at most
+`k − 1` points, so their agreement sets with a common received word meet in at
+most `k − 1` points.  Hence no `k`-subset of the domain lies in two of them,
+the `k`-subsets they contain are disjoint families, and
+
+```text
+        |Λ(RS_k, δ, f)|  ·  C(m, k)   ≤   C(n, k) ,        m = (1−δ)n .
+```
+
+`listSize_mul_choose_le` — **for every received word `f`**, with no
+characteristic hypothesis, no primality, and no restriction to radii below
+Johnson.
+
+Chained with `Dictionary.card_fibre_le_listSize` this brackets the challenge:
+
+```text
+        Λ_max(m, m−k)   ≤   max_f |Λ(RS_k, δ, f)|   ≤   C(n,k) / C(m,k) .
+```
+
+## Honest accounting
+
+The bound is a **packing** bound: it uses only that the code has minimum
+distance `> n − k`, i.e. only the metric structure, which is exactly the
+information `JOHNSON.THREE.CONSTRAINTS` says is capped at `√ρ − ρ`.  It is
+therefore *unconditional and exponential* — `C(n,k)/C(m,k) ≈ 2^{n(H(ρ) −
+μH(ρ/μ))}` with `μ = m/n` — in the same way `IT.INJECTIVITY` is, and it does
+not answer the challenge.
+
+What it does is put a first proved ceiling on the object that matters, in the
+same vocabulary as the rest of the directory, so that later work has something
+to improve rather than nothing.  Measured slack at the smallest interesting
+point (`experiments/dictionary_lambda_max_vs_list.py`): at
+`p = 97, n = 16, k = 2, m = 4` the bound is `C(16,2)/C(4,2) = 20`, the true
+worst case is `7`, and `Λ_max` is `4`.
+
+Standard axioms; zero `sorry`.
+-/
+import Proxigap.Domain.Dictionary
+
+namespace Proxigap.Domain
+
+open Finset Polynomial
+
+variable {F : Type*} [Field F] [DecidableEq F]
+
+namespace Smooth
+
+variable (D : Smooth F) [Fintype F]
+
+/-- The agreement set of a received word with a codeword. -/
+def agreementSet (f c : ↥D.pts → F) : Finset ↥D.pts :=
+  univ.filter (fun i => f i = c i)
+
+omit [Fintype F] in
+/-- Distance `≤ (n−m)/n` means agreement `≥ m`. -/
+theorem card_agreementSet_ge {m : ℕ} (hm : m ≤ D.n) {f c : ↥D.pts → F}
+    (h : Proxigap.relDist f c ≤ ((D.n - m : ℕ) : ℚ) / (D.n : ℚ)) :
+    m ≤ (D.agreementSet f c).card := by
+  classical
+  have hcardι : Fintype.card ↥D.pts = D.n := by rw [Fintype.card_coe, card_pts]
+  have hn : (0 : ℚ) < (D.n : ℚ) := by exact_mod_cast D.n_pos
+  have hsum := Proxigap.card_ne_add_card_eq f c
+  rw [hcardι] at hsum
+  rw [Proxigap.relDist_eq_div, hcardι, div_le_div_iff_of_pos_right hn] at h
+  have hne : (univ.filter fun i => f i ≠ c i).card ≤ D.n - m := by exact_mod_cast h
+  have : (D.agreementSet f c).card = (univ.filter fun i : ↥D.pts => f i = c i).card := rfl
+  rw [this]
+  omega
+
+omit [Fintype F] in
+/-- **The metric fact, and the only one.**  Two *distinct* codewords agree with
+a common received word on sets meeting in fewer than `k` points, because two
+distinct polynomials of degree `< k` agree on at most `k − 1` points. -/
+theorem card_inter_agreementSet_lt {k : ℕ} (f : ↥D.pts → F) {c c' : ↥D.pts → F}
+    (hc : c ∈ Proxigap.RSCode F D.pts k) (hc' : c' ∈ Proxigap.RSCode F D.pts k)
+    (hne : c ≠ c') :
+    (D.agreementSet f c ∩ D.agreementSet f c').card < k := by
+  classical
+  obtain ⟨R, hRdeg, hR⟩ := hc
+  obtain ⟨R', hR'deg, hR'⟩ := hc'
+  have hRne : R - R' ≠ 0 := by
+    intro h0
+    exact hne (funext fun i => by rw [hR i, hR' i, sub_eq_zero.mp h0])
+  have hdlt : (R - R').degree < (k : WithBot ℕ) :=
+    lt_of_le_of_lt (degree_sub_le R R') (max_lt hRdeg hR'deg)
+  have hnd : (R - R').natDegree < k := by
+    have := degree_eq_natDegree hRne ▸ hdlt
+    exact_mod_cast this
+  -- the intersection injects into the roots of `R − R'`
+  have hsub : (D.agreementSet f c ∩ D.agreementSet f c').image (fun i : ↥D.pts => (i : F))
+      ⊆ (R - R').roots.toFinset := by
+    intro x hx
+    obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hx
+    have h1 : f i = c i := (Finset.mem_filter.mp (Finset.mem_inter.mp hi).1).2
+    have h2 : f i = c' i := (Finset.mem_filter.mp (Finset.mem_inter.mp hi).2).2
+    have : (R - R').eval (i : F) = 0 := by
+      rw [eval_sub, ← hR i, ← hR' i, ← h1, ← h2, sub_self]
+    simpa [Multiset.mem_toFinset, mem_roots, hRne] using this
+  have hinj : ((D.agreementSet f c ∩ D.agreementSet f c').image
+      (fun i : ↥D.pts => (i : F))).card
+      = (D.agreementSet f c ∩ D.agreementSet f c').card :=
+    Finset.card_image_of_injective _ Subtype.val_injective
+  calc (D.agreementSet f c ∩ D.agreementSet f c').card
+      = ((D.agreementSet f c ∩ D.agreementSet f c').image
+          (fun i : ↥D.pts => (i : F))).card := hinj.symm
+    _ ≤ (R - R').roots.toFinset.card := Finset.card_le_card hsub
+    _ ≤ Multiset.card (R - R').roots := (R - R').roots.toFinset_card_le
+    _ ≤ (R - R').natDegree := (R - R').card_roots'
+    _ < k := hnd
+
+/-- **The packing bound on the worst-case list size** (`G-WORSTCASE`).
+
+```text
+        |Λ(RS[F, μ_n, k], δ, f)| · C(m, k)  ≤  C(n, k) ,     δ = (n−m)/n
+```
+
+for **every** received word `f`.  No characteristic hypothesis, no primality,
+and no restriction to radii below Johnson: the only input is that two distinct
+degree-`<k` polynomials agree on `< k` points.
+
+The `k`-subsets contained in the agreement sets of distinct codewords are
+disjoint families, and each agreement set has at least `C(m,k)` of them. -/
+theorem listSize_mul_choose_le {k m : ℕ} (hm : m ≤ D.n)
+    (f : ↥D.pts → F) :
+    Proxigap.listSize (Proxigap.RSCode F D.pts k) (((D.n - m : ℕ) : ℚ) / (D.n : ℚ)) f
+        * m.choose k
+      ≤ D.n.choose k := by
+  classical
+  set δ : ℚ := ((D.n - m : ℕ) : ℚ) / (D.n : ℚ) with hδ
+  set S : Set (↥D.pts → F) := {c ∈ Proxigap.RSCode F D.pts k | Proxigap.relDist f c ≤ δ} with hS
+  have hfin : S.Finite := Set.toFinite _
+  set L : Finset (↥D.pts → F) := hfin.toFinset with hL
+  have hmemL : ∀ c ∈ L, c ∈ Proxigap.RSCode F D.pts k ∧ Proxigap.relDist f c ≤ δ := by
+    intro c hc
+    have := (Set.Finite.mem_toFinset hfin).mp hc
+    exact this
+  -- the `k`-subsets of the agreement sets are pairwise disjoint families
+  have hdisj : ∀ c ∈ L, ∀ c' ∈ L, c ≠ c' →
+      Disjoint ((D.agreementSet f c).powersetCard k)
+        ((D.agreementSet f c').powersetCard k) := by
+    intro c hc c' hc' hne
+    rw [Finset.disjoint_left]
+    intro T hT hT'
+    rw [Finset.mem_powersetCard] at hT hT'
+    have hsub : T ⊆ D.agreementSet f c ∩ D.agreementSet f c' :=
+      Finset.subset_inter hT.1 hT'.1
+    have := D.card_inter_agreementSet_lt f (hmemL c hc).1 (hmemL c' hc').1 hne
+    have hcard := Finset.card_le_card hsub
+    rw [hT.2] at hcard
+    omega
+  -- each family has at least `C(m,k)` members
+  have hlow : ∀ c ∈ L, m.choose k ≤ ((D.agreementSet f c).powersetCard k).card := by
+    intro c hc
+    rw [Finset.card_powersetCard]
+    exact Nat.choose_le_choose k (D.card_agreementSet_ge hm (hmemL c hc).2)
+  -- and they all sit inside the `k`-subsets of the domain
+  have htop : L.biUnion (fun c => (D.agreementSet f c).powersetCard k)
+      ⊆ (univ : Finset ↥D.pts).powersetCard k := by
+    intro T hT
+    obtain ⟨c, _, hTc⟩ := Finset.mem_biUnion.mp hT
+    rw [Finset.mem_powersetCard] at hTc ⊢
+    exact ⟨Finset.subset_univ _, hTc.2⟩
+  have hcardtop : ((univ : Finset ↥D.pts).powersetCard k).card = D.n.choose k := by
+    rw [Finset.card_powersetCard, Finset.card_univ, Fintype.card_coe, card_pts]
+  have hchain : L.card * m.choose k ≤ D.n.choose k := by
+    calc L.card * m.choose k
+        = ∑ _c ∈ L, m.choose k := by rw [Finset.sum_const, smul_eq_mul]
+      _ ≤ ∑ c ∈ L, ((D.agreementSet f c).powersetCard k).card := Finset.sum_le_sum hlow
+      _ = (L.biUnion (fun c => (D.agreementSet f c).powersetCard k)).card :=
+          (Finset.card_biUnion hdisj).symm
+      _ ≤ ((univ : Finset ↥D.pts).powersetCard k).card := Finset.card_le_card htop
+      _ = D.n.choose k := hcardtop
+  have hls : Proxigap.listSize (Proxigap.RSCode F D.pts k) δ f = L.card := by
+    show S.ncard = L.card
+    rw [hL]
+    exact Set.ncard_eq_toFinset_card S hfin
+  rw [hls]
+  exact hchain
+
+/-- **The bracket.**  Combining `Dictionary.card_fibre_le_listSize` with the
+packing bound: the corpus's `Λ_max` sits below the challenge quantity, and the
+challenge quantity sits below `C(n,k)/C(m,k)` — both unconditionally. -/
+theorem lambdaMax_mul_choose_le {k w : ℕ} {M₀ : Finset F}
+    (hchar : ∀ j : ℕ, 1 ≤ j → j ≤ w → (j : F) ≠ 0)
+    (hM₀ : M₀.card = k + w) (hkw : k + w ≤ D.n) :
+    (D.fibre (k + w) w (Rigidity.Ew w M₀)).card * (k + w).choose k
+      ≤ D.n.choose k :=
+  le_trans (Nat.mul_le_mul_right _ (D.card_fibre_le_listSize hchar hM₀ hkw))
+    (D.listSize_mul_choose_le hkw _)
+
+end Smooth
+
+end Proxigap.Domain

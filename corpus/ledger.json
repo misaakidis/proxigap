@@ -65,7 +65,7 @@
       "scale": "-",
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Basic.lean: Proxigap.Domain.Smooth; Proxigap/Domain/Bridge.lean: Smooth.isSmoothDomain proves it satisfies 680 Def 2.12 (Proxigap.IsSmoothDomain); Proxigap/Domain/Locator.lean: Ew_eq_iff_degree_sub_lt shows a syndrome fibre is one coset of RS_k in locator space (notes/THE_MECHANISM.md)"
+        "Proxigap/Domain/Basic.lean: Proxigap.Domain.Smooth; Proxigap/Domain/Bridge.lean: Smooth.isSmoothDomain proves it satisfies 680 Def 2.12 (Proxigap.IsSmoothDomain); Proxigap/Domain/Locator.lean: Ew_eq_iff_degree_sub_lt shows a syndrome fibre is one coset of RS_k in locator space (notes/THE_MECHANISM.md); Proxigap/Domain/Dictionary.lean: mem_fibre_iff_agreement + card_fibre_le_listSize prove Lambda_max <= max_f |Lambda(RS_k,delta,f)| via the locator word f = -sigma_{M0}|mu_n. THE REVERSE IS REFUTED: objects.md line 18's 'reparameterization of the list face [exact]' is FALSE -- at p=97,n=16,k=w=2 Lambda_max=4 but an explicit word has list size 7 (experiments/dictionary_lambda_max_vs_list.py). Lower bounds on Lambda_max transfer to the challenge; upper bounds do NOT. Proxigap/Domain/WorstCase.lean: listSize_mul_choose_le gives the FIRST unconditional bound on the actual challenge quantity, |Lambda(RS_k,delta,f)| * C(m,k) <= C(n,k) for EVERY f, at any radius (a classical packing bound; exponential, ~2^{0.48n} at the milestone parameters). lambdaMax_mul_choose_le chains it with the dictionary to bracket Lambda_max <= max_f |Lambda| <= C(n,k)/C(m,k)."
       ]
     },
     "FENCE.ENTROPY": {
@@ -1071,7 +1071,8 @@
         }
       ],
       "lean": [
-        "Proxigap/Domain/Energy.lean: Smooth.lambdaMax_pow_le_moment"
+        "Proxigap/Domain/Energy.lean: Smooth.lambdaMax_pow_le_moment",
+        "Proxigap/Domain/Moment.lean: Ea_second_moment_of_le composed with lambdaMax_sq_mul_le gives Lambda_max(a,w) <= sqrt(C(n,a)) for a <= w -- the moment is EXACT there and the bound is still exponential, so the barrier now has a witness rather than a heuristic."
       ]
     },
     "GAP.IDENT": {
@@ -2203,7 +2204,10 @@
       "cluster": "the frontier",
       "scale": "Lemma W measured tight: max |T_j| = 31.902 against 2 sqrt p = 32.062 at p = 257, holds at every point tested. Lemma M4 verified exact and j-independent to 1e-10 at p = 31..257",
       "payoff": "Explains the other lane's 'moments 2 and 4 carry no arithmetic' as a theorem one level down rather than a measurement: at k <= 2 the matching variety IS the permutation locus, so there are no non-paired components at all.",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Moment.lean: Smooth.Ea_second_moment_of_le -- Lemma M4's KIND, formalised. The corpus notes M4 'is the twist-level R_2 = 2n^2 - n'; read the other way that says the exact moment is a consequence of Newton rigidity (E_w injective on sets of size <= w), not of Weil. Sum_chi ||E_a(chi)||^2 = |F|^w C(n,a) exactly for a <= w, from Smooth.census_plancherel plus Ew_inj_of_card_le. Lemma W (|T_j| <= 2 sqrt p) is NOT formalised and needs algebraic geometry mathlib does not have -- see G-BOUNDS in Proxigap/Domain/GAPS.md."
+      ]
     },
     "NEG.V.TERMWISE": {
       "id": "NEG.V.TERMWISE",
@@ -2255,9 +2259,10 @@
       "home_anchor": "the syndrome map is `poly(n)`-to-one on block-free",
       "track": "foundation",
       "cluster": "the frontier",
-      "scale": "Lambda_0^gen matches measured Lambda_max at 50 of 54 points at n=16 and at every point measured at n=32",
+      "scale": "Lambda_0^gen matches measured Lambda_max at 50 of 54 points at n=16 and at every point measured at n=32. Sandwich slack measured exhaustively at n=16, w=2, B=4: sharp form within x2.7-x3.0 of Lambda_max at the peak m=8, crude 2^B Psi_max within x10-x11; passing to block-free sets divides Lambda_max by only ~1.6, NOT by the condensate C(4,2)=6",
       "code": [
-        "experiments/milestone_B4_lambda_max.py"
+        "experiments/milestone_B4_lambda_max.py",
+        "experiments/seed_sandwich_slack.py"
       ],
       "payoff": "Reduces the milestone to a single clean statement about the block-free stratum, with an O(1) constant - and the measurement sharpens the target from poly(n) to INJECTIVE.",
       "used_by": [
@@ -2266,7 +2271,9 @@
       ],
       "edges": [],
       "lean": [
-        "Proxigap/Domain/Vanishing.lean: Smooth.Ew_union_blocks (seed invariance); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (the Lambda_0 <= Lambda_max half). Upper half (Lambda_max <= 2^B Psi) NOT formalised ALSO Proxigap/Domain/Energy.lean: Smooth.choose_le_lambdaMax_mul -- the capacity lower bound C(n,m) <= Lambda_max * |F|^w, THE_FORMULA's first term, pure pigeonhole"
+        "Proxigap/Domain/Vanishing.lean: Smooth.Ew_union_blocks (seed invariance); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (the Lambda_0 <= Lambda_max half); Proxigap/Domain/Sandwich.lean: the UPPER half -- Smooth.seed / Smooth.fullBlocks (the decomposition, canonical so 'uniqueness' is vacuous), Smooth.seed_blockFree, Smooth.Ew_seed, Smooth.card_fibre_le_sum (the sharp sum over block subsets), Smooth.lambdaMax_le_seedMaxOn (2^B Psi on the residue class s = m mod d_0), Smooth.lambdaMax_le_seedMax, polyLambdaMax_of_polySeedMax (the reduction, at FIXED block count B). ALSO Proxigap/Domain/Energy.lean: Smooth.choose_le_lambdaMax_mul -- the capacity lower bound C(n,m) <= Lambda_max * |F|^w, THE_FORMULA's first term, pure pigeonhole",
+        "CAVEAT on the statement's 'Psi = max_z #{block-free S : syn(S)=z, |S| = m mod d_0}': read as |S| CONGRUENT to m mod d_0 this is exactly Smooth.seedMaxOn and the claim is proved; read as the single size (m mod d_0) it does not follow from the decomposition, since the sum ranges over every J with |J| d_0 <= m and so over every seed size m - t d_0. Not refuted -- experiments/seed_sandwich_slack.py finds no violation at n=16 -- but not what the argument gives. The 2^B factor is a CONSTANT only at fixed B; at fixed d_0 and growing n, B = n/d_0 -> infinity and Condensate.lambdaMax_exp_lower shows Lambda_max is genuinely exponential there.",
+        "The EXACT formula Lambda_max(m) = max_z sum over block-free S with syn(S)=z of C(B - t(S), (m-|S|)/d_0) is verified as an EQUALITY at every m, w in {2,4}, p in {97,113,193}, n=16 by experiments/seed_sandwich_slack.py. NOT formalised; 2^B Psi is what remains after discarding the C(B - t(S), .) weights, and that discard is where the measured factor 10 goes."
       ]
     },
     "MILE.TBLOCK": {
@@ -2342,7 +2349,7 @@
       "edges": [],
       "note": "CORRECTION to my first framing, which said Lambda_max = Lambda_0^gen IFF every realisable PTE pair is block-generated. That is false in the easy direction: 32 non-block pairs exist at n=32, w=4, a=10 and Lambda_max is still Lambda_0^gen there, because Lambda_0^gen &gt;= 3 while a lone pair contributes 2. Caught by running the census two sizes past the block size instead of stopping at d_0+1.",
       "lean": [
-        "Proxigap/Domain/PTE.lean: psum_eq_iff_sdiff, Ew_eq_iff_isPTE (collision = PTE pair), IsPTE.card_ge (the floor a >= w+1), Smooth.block_isPTE (blocks are the trivial solutions)"
+        "Proxigap/Domain/PTE.lean: psum_eq_iff_sdiff, Ew_eq_iff_isPTE (collision = PTE pair), IsPTE.card_ge (the floor a >= w+1), Smooth.block_isPTE (blocks are the trivial solutions); Ew_eq_iff_exists_decomposition (the common-part decomposition)"
       ]
     },
     "MILE.PTE.FOURIER": {
@@ -2404,7 +2411,10 @@
       "used_by": [
         "MILE.PTE.CENSUS"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/PTE.lean: Ew_eq_iff_exists_decomposition -- the structural content of (*), that a collision IS a PTE pair with an arbitrary common part glued on. The counting formula #colliding(a) = Sum_{a'} D(a') C(n-2a', a-a') follows from it by a bijection that is NOT formalised."
+      ]
     },
     "MILE.GAS.INDEX": {
       "id": "MILE.GAS.INDEX",
@@ -2637,7 +2647,10 @@
       "used_by": [
         "OBJ.EXC.RECORD"
       ],
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Moment.lean: Smooth.card_large_values_of_le -- the k=2 rung, N(lambda) lambda^2 <= |F|^w C(n,a) for a <= w, unconditionally and with no Weyl-sum input. Smooth.card_large_values_mul_sq_le is the same statement against the true second moment Sum_z h_z^2 at any a. Higher rungs (k > 2) need the pointwise bounds that are absent."
+      ]
     },
     "CZ.EXCHANGE.RATE": {
       "id": "CZ.EXCHANGE.RATE",
@@ -2785,7 +2798,10 @@
       "scale": "verified at n=12, w=2, a=4, p=37: brute-force subset enumeration and the xi-sum both give R_a = 597, difference 0.000e+00 (integer agreement); the Newton route rebuilding E_a from P(xi)..P(a xi) alone agrees to 4.97e-14 over 200 random xi. The false Cauchy-Schwarz reading was caught by the very next measurement, M/M_null = 0.639 at n=32, p=1153",
       "null": "Not a measurement - an identity proved by orthogonality over F_p^w, then verified by two independent computational routes. The control that it is not vacuous: the two routes share no code path (subset enumeration with syndrome hashing vs a chunked xi-grid with an elementary-symmetric convolution)",
       "payoff": "Replaces the uniform-syndrome null used by every PTE census in this corpus with an exact formula, and shows that bounding the PTE surplus and bounding the large values of P are the same problem - so PTE questions cannot be settled independently of Conj:SA-type input",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Weyl.lean: char_Ew_eq_prod (the bridge -- additivity of E_w gives multiplicativity of chi o E_w), Smooth.Ea / Ea_eq_esymm (E_a(chi) is the a-th elementary symmetric function of the character weights), Smooth.newton_Ea (E_a is an explicit polynomial in the Weyl sums P_chi(1..a)), Smooth.sum_fibreCard_mul_char (the Fourier transform of the fibre census IS E_a), Smooth.census_plancherel (identity (1): Sum_chi E_a E_a^- = |F|^w Sum_z h_z^2), Smooth.norm_Ea_newton_le (the transfer inequality). Proxigap/Domain/Moment.lean: Smooth.census_norm_sq puts identity (1) in norm form and Smooth.lambdaMax_sq_mul_le closes the chain to Lambda_max. NO POINTWISE Weyl-sum bound is formalised -- newton_Ea and norm_Ea_newton_le are the sockets, see G-BOUNDS in Proxigap/Domain/GAPS.md."
+      ]
     },
     "PTE.IDENTITY.REGIME": {
       "id": "PTE.IDENTITY.REGIME",
@@ -2842,7 +2858,10 @@
       "scale": "verified at n=12 (w=2), n=16 (w=3), n=20 (w=2) over three primes each, and at n=32 (w=4) over six window primes via the exact collision floor",
       "null": "A one-line proof, not a measurement; the control is that the predicted counts C(n/d,2) are matched EXACTLY and stably across primes at n=12 and n=16, while at n=20 the measured D exceeds the coset prediction and is p-dependent (D(4) = 10, 50, 50 and D(5) = 216, 146, 76 at p = 401, 421, 461) - so the lemma is a lower bound, and the test can and does detect when it is not tight",
       "note": "The n=20 gap has a visible mechanism worth passing to the other lane: at w=2 a negation-closed set (a union of mu_2-cosets {x,-x}) has p_1 = 0 automatically and p_2 = 2 sum x^2, so two conditions on mu_20 collapse to ONE condition on mu_10 - the same collapse as their B = -A type-I stratum. It does not apply at n=32, w=4",
-      "edges": []
+      "edges": [],
+      "lean": [
+        "Proxigap/Domain/Vanishing.lean: Smooth.psum_block_eq_zero (any coset of mu_d with d|n, d not dividing r, has p_r = 0); Proxigap/Domain/PTE.lean: Smooth.block_isPTE (two distinct cosets are a PTE pair); Proxigap/Domain/Condensate.lean: Smooth.choose_le_lambdaMax (D(d) >= C(n/d, t) fed through to Lambda_max). All three take d as a PARAMETER with hypothesis d | n, so they state the general least-divisor form, not the 2-power d_0 specialisation; Smooth.d0_dvd records the 2-power case."
+      ]
     },
     "PTE.CENSUS.IS.LAMBDA": {
       "id": "PTE.CENSUS.IS.LAMBDA",

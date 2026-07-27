@@ -41,7 +41,12 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Elimination` | `E_w` injective on sets of size `≤ w`; `Λ_max ≤ B·2^{(B−1)d}` | `IT.INJECTIVITY`, `MILE.TBLOCK` |
 | `Energy` | `Σ_z h_z = C(n,m)`; `Λ_max^r ≤ Σ h_z^r`; the tail split | `REFRAME.NOMAX`, `T3.MOMENT.BAR`, `SA.TAILSPLIT`, `GAP.SA.TO.C1` |
 | `Locator` | `E_w(M) = E_w(M') ⟺ deg(σ_M − σ_{M'}) < k` — a fibre is a coset of `RS_k`; and `e ⇒ p` unconditionally | `notes/THE_MECHANISM.md` |
+| `Weyl` | `χ(E_w M) = ∏ ε_χ(x)`; `Σ_z h_z χ(z) = E_a(χ)`; Newton in the Weyl sums; Plancherel | `PTE.EXCESS.IS.WEYL`, `G-WEYL` |
+| `Moment` | `Σ_χ ‖E_a(χ)‖² = \|F\|^w·Σ_z h_z²`, exactly `\|F\|^w·C(n,a)` for `a ≤ w`; large values | `SA.WEIL.LEMMAS` (M4), `CZ.LADDER.UNIFIED`, `G-BOUNDS` |
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
+| `Sandwich` | the canonical seed decomposition; `Λ_max ≤ 2^B·Ψ`; `PolySeedMax → PolyLambdaMax` | `MILE.SEED.SANDWICH` (upper half), `G-SANDWICH` |
+| `WorstCase` | `\|Λ(RS_k,δ,f)\|·C(m,k) ≤ C(n,k)` for **every** `f` — the first bound on the actual challenge quantity | `G-WORSTCASE` |
+| `Dictionary` | the fibre **is** an RS list for locator words — and strictly smaller than the worst case | `G-DICT` |
 | `Bridge` | `Smooth → IsSmoothDomain` (680 Def. 2.12); the Newton hypothesis discharged | `G-SMOOTH`, `G-CHAR` |
 | `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, the condensate realised, and a closed numeric bracket | — |
 
@@ -89,11 +94,44 @@ degree-`m` polynomials intersected with the completely-split-over-`μ_n` locus �
 half of Newton–Girard (`psum_eq_of_esymm_eq`), which the corpus asserts and had
 never proved.
 
+**`Λ_max` is a strict lower bound on the Reed–Solomon list size**
+(`Dictionary.lean`). The fibre over `E_w(M₀)` is exactly the list for the
+received word `−σ_{M₀}|_{μ_n}`, so lower bounds transfer to the grand
+challenge — but an explicit word at `n = 16` has list size `7` against
+`Λ_max = 4`, so **upper** bounds do not. `objects.md`'s "[exact]" is false;
+`JOHNSON.MILESTONE` as stated is not the prize. See `G-DICT`.
+
+**And it is bracketed** (`WorstCase.lean`). For every received word,
+`|Λ(RS_k,δ,f)|·C(m,k) ≤ C(n,k)` — unconditional, at any radius, by packing.
+With the dictionary that gives
+`Λ_max ≤ max_f |Λ| ≤ C(n,k)/C(m,k)`. Measured at `n = 16, k = 2, m = 4`:
+`4 ≤ 7 ≤ 20`. The upper bound is exponential (`≈ 2^{0.48n}` at the milestone
+parameters) because packing is metric-only; improving it needs arithmetic
+input, which is what `Weyl.lean` is a socket for.
+
+**The seed sandwich closes, and the reduction has two hypotheses**
+(`Sandwich.lean`). The seed decomposition is canonical, so "uniqueness" was
+vacuous and `Λ_max ≤ 2^B·Ψ` follows. But the sum runs over all `2^B` block
+subsets, so `Ψ` must range over the whole residue class `s ≡ m (mod d₀)` — the
+corpus's `|S| = m mod d₀` read literally, as a single size, does not reduce —
+and `2^B` is a constant only at fixed `B`, which is exactly why the bound does
+not contradict `lambdaMax_exp_lower`. Measured at
+`n = 16, w = 2, B = 4`: the sharp form is within ×3 of the truth, the crude
+`2^B·Ψ_max` form within ×10, and passing to block-free sets divides `Λ_max` by
+only ≈ 1.6 — not by the condensate `C(4,2) = 6`.
+
+**The second moment is exact, and it is not enough** (`Moment.lean`). For
+`a ≤ w`, `Σ_χ ‖E_a(χ)‖² = |F|^w·C(n,a)` — an identity, no estimation — against
+the trivial `‖E_a(χ)‖ ≤ C(n,a)`. So the syndrome transform has exactly
+square-root cancellation on average with no arithmetic input. Fed through
+`lambdaMax_sq_mul_le` that yields `Λ_max ≤ √C(n,a)`: exponential. The moment is
+*sharp* in the range where it can be computed and still cannot see a polynomial
+bound, which turns `T3.MOMENT.BAR` from a heuristic into a witnessed
+obstruction. What `G-BOUNDS` still wants is a *pointwise* bound off the trivial
+character — Weil, Deligne — and that is the geometric half mathlib cannot host.
+
 ## What is deliberately *not* here
 
-* The **upper** half of the seed sandwich, `Λ_max ≤ 2^B·Ψ`. It needs
-  uniqueness of the seed decomposition, which is not formalized. Only the
-  `Λ₀ ≤ Λ_max` half is proved.
 * The **averaging** step of `t`-block elimination ("the `t` least-occupied
   blocks hold `≤ ⌊tm/B⌋` points"). `card_fibre_le_of_selector` takes the
   low-occupancy block set as an explicit selector, and `exists_light_block`

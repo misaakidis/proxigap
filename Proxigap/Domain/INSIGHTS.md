@@ -80,8 +80,12 @@ against the PTE floor `a ≥ w + 1`:
 The blocks are a structured family sitting at most a factor two above the
 smallest size any collision can have. This is why "are there other structured
 families?" is a sharp question rather than a vague one: there is almost no
-room between the floor and the blocks for a second family to hide, and the
-census confirms the first non-block pair appears at `d₀ + 2`.
+room between the floor and the blocks for a second family to hide.
+
+*(Correction, 2026-07-27: this entry originally added "and the census confirms
+the first non-block pair appears at `d₀+2`". It does not —
+`notes/THE_PTE_NULL_WAS_WRONG.md` §4.2 finds 32 non-block pairs at exactly
+`d₀ = 8` at two primes. See entry 11.)*
 
 ## 6. The ℓ²/ℓ^∞ gap is exactly two inequalities, with nothing between them
 
@@ -209,3 +213,367 @@ sweep. It needs `p ≥ 257`, because at `p = 97` the capacity bound
 arithmetic — the point is inside the refuted capacity strip there and says
 nothing. `C(32,16) = 6.0×10⁸`, so it is a real but affordable computation, and
 it is the cheapest place a `B = 4` gas above the condensate could still show up.
+
+## 11. What `THE_PTE_NULL_WAS_WRONG` does to the Lean — and what it does not
+
+`notes/THE_PTE_NULL_WAS_WRONG.md` (2026-07-27) rederives the PTE census null
+and lands five corrections. Checked against `Proxigap/Domain/PTE.lean` line by
+line:
+
+### Confirmed, independently
+
+* Its **Lemma (rigidity)** — *disjoint matching `m`-sets need `m ≥ w+1`*, by
+  Newton — is `IsPTE.card_ge` verbatim, with the same proof. The note derives
+  it in prose; the Lean is the machine-checked copy. Two independent arrivals
+  at the same lemma.
+* Its **Lemma (cosets)** — *`d ∣ n`, `d > w` ⟹ every coset of `μ_d` has
+  `p_1 = … = p_w = 0`* — is `Smooth.psum_block_eq_zero`, and its
+  `D(d) ≥ C(n/d, 2)` is `Smooth.block_isPTE` plus `Condensate.choose_le_lambdaMax`.
+* Its `§7` derivation of the condensate as `C(B − occ, t)` is the seed-extended
+  `Λ₀^gen` this directory already carries.
+
+### Refuted, and I had inherited it
+
+The note's `§4.2` measures the disjoint-pair counts `D(a')` at `n = 32, w = 4`
+across primes and finds `D(8) = 6 + 32` at `p = 1217` and `p = 2113`: **32
+accidental non-block PTE pairs at exactly the block size `d₀ = 8`.** The older
+census reading — "only blocks up to `d₀+1`, first non-block at `d₀+2`" — was
+true at `p = 1153` and nowhere established beyond it. I had copied it into four
+places (entry 5 here, `Targets.OnlyBlocksBelow`, and twice in `Instances.lean`);
+all four are corrected.
+
+**`Targets.OnlyBlocksBelow` itself survives** — accidents at size exactly `d`
+satisfy `d ≤ |A|`, and `D(5) = D(6) = D(7) = 0` at every prime measured. The
+gloss died, not the statement. That is the second time in this directory a
+`MEASURED` gloss attached to a `Prop` turned out to be prime-specific while the
+`Prop` held (`G-STRIP` was the first), which is an argument for stating targets
+as `Prop`s over families and keeping the measurements in the docstring where
+they can be corrected without touching the mathematics.
+
+### Newly formalizable, now done
+
+The note's identity `(*)`,
+`M = Σ_{a'} D(a')·C(n − 2a', a − a')`, has structural content that is one lemma:
+a collision **is** a PTE pair with an arbitrary common part glued on. That is
+now `Ew_eq_iff_exists_decomposition`. It explains the note's most striking
+number — a single disjoint `5`-pair at `n = 32` contributes `C(22,5) = 26334`
+collisions — as the multiplier on one term.
+
+### A caveat that my parameterization already covered
+
+The note's `§1.3` caveat: the relevant block size is the least **divisor of
+`n`** exceeding `w`, not the least *power of two* — they coincide only for
+2-power `n`. Every theorem here takes `d` as a **parameter** with hypothesis
+`d ∣ n`, so all of them already state the general fact; `d0` is a convenience
+definition used in no theorem's hypotheses. `Smooth.d0_dvd` now records the
+2-power specialization explicitly (`d₀ ≤ n ⟹ d₀ ∣ n`), with the caveat in its
+docstring.
+
+### The one that does not touch the Lean at all
+
+`PTE.EXCESS.IS.WEYL` (§1.1b): `E_a(ξ)` is a polynomial in `P(ξ), P(2ξ), …`,
+so the PTE excess *is* a measurement of the large values of the Weyl sum `P`.
+That is an identity over ℂ with additive characters — a different formalization
+project (mathlib has the character theory, but the `R_a = p^{−w} Σ_ξ |E_a(ξ)|²`
+orthogonality would need building). Recorded as a candidate, not attempted.
+
+## 12. The two halves are joined by one fact, and it is `E_w(A ⊔ B) = E_w(A) + E_w(B)`
+
+`G-WEYL` asked to connect the combinatorial half of this directory to the
+analytic half where every corpus bound lives. The whole connection turns out to
+be a single structural observation:
+
+> **The syndrome map is additive. Therefore any additive character of the
+> syndrome group pulls back along it to a multiplicative weight on the domain.**
+
+`χ(E_w M) = ∏_{x ∈ M} χ(E_w{x})` (`char_Ew_eq_prod`) is `Ew_union` plus
+`χ(a+b) = χ(a)χ(b)`, run over an induction — eight lines. Everything analytic
+is downstream of it *mechanically*:
+
+* the character sum over `a`-subsets is an **elementary symmetric function** of
+  the pointwise weights, because a sum over subsets of a product over elements
+  is what `e_a` is;
+* so **Newton applies**, and `E_a` is a polynomial in the power sums of those
+  weights — which are exactly the Weyl sums `P(ξ), P(2ξ), …, P(aξ)`;
+* and the Fourier transform of the fibre census **is** that same `E_a`
+  (`sum_fibreCard_mul_char`), because summing `χ(E_w M)` fibrewise is summing
+  `h_z χ(z)`.
+
+`notes/THE_PTE_NULL_WAS_WRONG.md` calls this `PTE.EXCESS.IS.WEYL` and phrases
+it as a discovery — *"the PTE side-quest and the main object are one object"*.
+It is not a coincidence to be discovered; it is forced by additivity, and once
+stated that way there is nowhere else it could have gone.
+
+**The reusable form of the observation:** *the analytic half exists because the
+combinatorial invariant is a group homomorphism.* Any statistic that is
+additive over disjoint unions has a Fourier theory attached to it for free, and
+any that is not, does not. That is a triage rule for proposing new invariants —
+check additivity first, because it decides whether the analytic toolkit is
+available at all.
+
+### What the chain does and does not buy
+
+Composing `norm_Ea_newton_le` → `census_plancherel` →
+`Energy.lambdaMax_pow_le_moment` gives, in Lean:
+
+```text
+    bound the Weyl sums  ⟹  bound Σ_z h_z²  ⟹  bound Λ_max ,
+```
+
+with the loss being **exactly** the square root that entry 6 identified and
+`GAP.SA.TO.C1` records. So the corpus's ℓ²/ℓ^∞ complaint and its
+"bound the Weyl sums" programme are now visibly the *same* chain, and the
+square root is visibly its only leak.
+
+What is *not* bought: any actual bound. `newton_Ea` is a socket. Nothing is
+plugged into it, and nothing will be until an exponential-sum estimate is
+formalized (`G-BOUNDS`). The bridge was missing infrastructure; what is left is
+missing mathematics, and it is worth being clear which is which.
+
+## 13. `Λ_max` is **not** the list size — the corpus's `[exact]` is false
+
+`objects.md` line 18 records `Λ_max` as a "reparameterization of the list face
+**[exact]**", sourced to an "interpolation/Prony bijection" in
+`notes/core_object.md` that is written down nowhere. Writing it down settles it
+in both directions, and the second answer is not the recorded one.
+
+**The bijection is real, and one-directional.** Take as received word
+`f = −σ_{M₀}|_{μ_n}` — minus the locator of any `m`-subset. Then the fibre over
+`E_w(M₀)` is *exactly* the set of agreement sets of `f` with codewords of
+`RS[F,μ_n,k]` (`Dictionary.mem_fibre_iff_agreement`). Numerically: at
+`p=97, n=16, k=w=2`, `Λ_max = 4` and the max over **all** locator words is
+exactly `4`.
+
+**And it is strict.** One explicit word at the same parameters has **seven**
+codewords in its list:
+
+```text
+    Λ_max = 4          max over locator words = 4          one word: 7
+```
+
+Their seven agreement sets carry **seven distinct syndromes**, so no fibre
+contains them. The mechanism falls out of the proof: for a locator word the
+prefix is monic of degree exactly `m`, so the cofactor in `f + R = σ_M·Q` is
+`Q = 1` and the agreement set *determines* the syndrome. For a general word `Q`
+varies with the codeword, and the condition on `M` becomes `w` **`f`-dependent
+linear functionals** of the locator coefficients. `Λ_max` is the one sub-family
+where those functionals are "the top `w` coefficients".
+
+### The consequence, stated plainly
+
+* Every **lower** bound on `Λ_max` is a lower bound on the challenge quantity.
+  The corpus's negative results — `CAP.FALSE`, the capacity deficit — are
+  *strengthened*: they now provably speak about `|Λ(C,δ,f)|`.
+* Every **upper** bound on `Λ_max` is not. `IT.INJECTIVITY`, block elimination,
+  and the `B = 4` milestone all bound `Λ_max`. **`JOHNSON.MILESTONE` as stated
+  is not the grand challenge.** It is still hard, still new mathematics if
+  proved — but it is a weaker statement, and the corpus has been reading it as
+  the prize.
+
+### The methodological reading
+
+This is the third `[exact]`/`[THM]`-tagged claim this session that turned out
+to be a statement about a *sub-family* (`MILE.DUALITY` needed `m ≤ n`;
+`CondensateExact` needed large `p`; now the dictionary needs locator words).
+All three were tagged with the strength of the special case and used with the
+strength of the general one.
+
+The common cause is worth naming: **each was verified on the family where it is
+true.** The duality was checked on `m ↔ n−m` pairs from a sweep; the condensate
+on non-aligned points; the dictionary — never checked at all, but the object it
+was checked *against* was the fibre itself. Verification inside the class where
+a claim is definitionally true is not verification.
+
+The check that catches all three in one line: *what is the largest family the
+statement could be about, and did I sample outside the one that makes it
+trivial?* Here the sample outside took twenty minutes of hill-climbing.
+
+## 14. The refutation handed over the right object, and the right object was easier
+
+`G-DICT` ended with `Λ_max` demoted to a strict lower bound and the challenge
+quantity `max_f |Λ(RS_k, δ, f)|` left with nothing proved about it. The
+expectation was that the real object would be harder. It was not: the first
+unconditional upper bound on it took an afternoon and is *shorter* than
+`IT.INJECTIVITY`, which bounds the wrong thing.
+
+```text
+        |Λ(RS_k, δ, f)| · C(m,k)  ≤  C(n,k)        for every f
+```
+
+The proof is one metric fact — two distinct degree-`<k` polynomials agree on
+`< k` points — plus a packing argument: the `k`-subsets inside distinct
+agreement sets are disjoint families. No characteristic hypothesis, no
+primality, no Johnson-radius restriction.
+
+**Why it was easier is the point.** `Λ_max` is defined by an *algebraic*
+condition (a prescribed syndrome), and algebraic conditions are hard to bound
+above — that is the whole difficulty of the corpus. The list is defined by a
+*metric* condition (closeness to one word), and metric conditions come with
+packing arguments for free. The corpus traded a metric problem for an
+algebraic one at the very first step, via a dictionary that turned out to hold
+in only one direction, and then spent the programme on the harder object.
+
+That is not a wasted trade — the algebraic object is where any *poly* bound
+would have to come from, since `JOHNSON.THREE.CONSTRAINTS` proves the metric
+route caps at `√ρ − ρ` and the packing bound here is duly exponential
+(`≈ 2^{0.48n}` at the milestone parameters). But it is worth naming: **the two
+objects have different difficulty for a structural reason, and the corpus's
+`Λ_max` is the hard one.**
+
+### The bracket, and where the slack is
+
+```text
+    n=16, k=2, m=4:     Λ_max = 4    ≤    true worst case = 7    ≤    bound = 20
+```
+
+Both inequalities are strict, and both gaps are real: the first because the
+dictionary is one-directional, the second because packing ignores everything
+arithmetic. Improving the upper end needs arithmetic input the packing
+argument does not use — which is exactly what `Weyl.lean` is a socket for, and
+what `G-BOUNDS` says is missing.
+
+---
+
+## 15. The corpus's two "analytic inputs" are not the same kind of thing, and one of them was already ours
+
+`G-BOUNDS` was written as a single gap: *no analytic bound is formalized*. It
+listed three inputs — Weil's `|T_j(ξ)| ≤ 2√p`, the exact fourth moment
+(Lemma M4), Deligne's generic saving — as if they were three items on one
+shopping list. They are not. Two of them are algebraic geometry. **The moment
+is not an estimate at all.**
+
+The corpus says so itself, in passing: Lemma M4 "is the twist-level
+`R_2 = 2n² − n`". Read the other way, that sentence says the moment is a
+consequence of Newton rigidity — of `E_w` being injective on small sets — which
+`Elimination.Ew_inj_of_card_le` has had all along. So the moment was formalizable
+from material already in this directory, and `Moment.lean` is ~200 lines of
+bookkeeping over `census_plancherel` and `Ew_inj_of_card_le`. No new mathematics
+entered.
+
+**This is a triage lesson, not a technical one.** A gap register that lists
+"missing inputs" by *name* hides the distinction between an input that is deep
+and an input that is a restatement of something you already proved. The right
+axis is not "is it a `[THM]` on paper" but "what does it need that we do not
+have". Sorted that way, `G-BOUNDS` was never one gap.
+
+### And the moment, once exact, closes its own programme
+
+The reason to want a second moment was `census_plancherel`: bound
+`Σ_χ ‖E_a(χ)‖²` and you bound `Λ_max`. In the diagonal range `a ≤ w` we can now
+*compute* that sum rather than bound it:
+
+```text
+        Σ_χ ‖E_a(χ)‖²  =  |F|^w · C(n,a)              (exactly)
+        ‖E_a(χ)‖       ≤  C(n,a)                      (trivially, attained at χ = 1)
+```
+
+So `E_a` has **exactly square-root cancellation on average**, with no arithmetic
+input. Feed the exact value into `lambdaMax_sq_mul_le` and it returns
+
+```text
+        Λ_max(a,w)  ≤  √C(n,a)
+```
+
+— which is exponential. The second moment is *sharp here* and still cannot see a
+polynomial bound. `T3.MOMENT.BAR` was a heuristic ("bounding the `r`-th moment
+controls the max only after an `r`-th root"); this is the same statement with the
+root taken against an exact value, in the one range where both sides are known.
+A bounded-order moment programme is not merely unpromising — in the range we can
+check, it is *provably* insufficient, and the obstruction is not slack in the
+argument but the true size of the moment.
+
+What that leaves for `G-BOUNDS` is only the genuinely geometric half: a bound
+that beats `‖E_a(χ)‖ ≤ C(n,a)` pointwise, off the trivial character. That is
+Weil and Deligne, and mathlib cannot yet host them.
+
+---
+
+## 16. "Believed routine" hid two hypotheses, and the reduction buys a constant
+
+`G-SANDWICH` said the upper half of `MILE.SEED.SANDWICH` needed *uniqueness of
+the seed decomposition*, "believed routine". It is not routine — it is
+**vacuous**. There is nothing to prove: `J(M) = {j < B : block j ⊆ M}` and
+`S(M) = M ∖ ⋃_{j∈J(M)} block j` are functions of `M`, and
+`M = ⋃_{j∈J(M)} block j ⊔ S(M)`, so `M ↦ (J(M), S(M))` is injective by
+`congrArg`. The prose called it uniqueness because it was thinking of the
+decomposition as *existing* and then asking whether it is unique; writing it
+down canonically removes the question. `Sandwich.lean` is 200 lines and none of
+them is a partition argument.
+
+**What the formalization actually cost was two hypotheses the prose omits.**
+
+### (1) `Ψ` lives on a residue class of seed sizes, and an ASCII ambiguity decides it
+
+The bound is a sum over every `J ⊆ range B` with `|J|·d ≤ m`, so seeds of every
+size `m − t·d` appear — all congruent to `m` mod `d₀`, and nothing narrower.
+The corpus writes
+
+```text
+    Psi = max_z #{block-free S : syn(S) = z, |S| = m mod d_0}
+```
+
+and in ASCII `|S| = m mod d_0` is genuinely two statements. Read as
+`|S| ≡ m (mod d₀)` it is `seedMaxOn` and the corpus is **right**. Read as the
+single size `m mod d₀` it is not what the sum ranges over and does not follow.
+`Targets.PolySeedMultiplicity` had taken the literal reading — one seed size
+`s v` per depth — and it **does not imply** `PolyLambdaMax`.
+
+Two things worth separating here. The formalization did not catch an error in
+the corpus; it caught an *ambiguity*, and forced the choice. And the wrong
+choice had already propagated into our own Lean `Prop` before anyone noticed,
+which is the more useful warning: a `Prop` that "states the target" is a place
+where a misreading can sit silently, because nothing type-checks against it.
+
+For completeness the single-size bound is **not refuted** — the script finds no
+violation at `n = 16`. It just is not what this argument gives.
+
+### (2) `2^B` is a constant only if `B` is one
+
+`polyLambdaMax_of_polySeedMax` needs `∀ v, blockCount = B` for a *fixed* `B`.
+Drop it and the theorem is false in the direction that matters: at fixed `d`
+and growing `n`, `B = n/d → ∞`, `2^B` is not `poly(n)`, and
+`Condensate.lambdaMax_exp_lower` proves `Λ_max` really is exponential there.
+So the sandwich upper half and `CAP.FALSE` are not in tension — they are
+consistent *because* the reduction is confined to fixed `B`. The corpus's
+"`B = 4`" is not a convenient special case; it is the hypothesis.
+
+### And the seed reduction buys a constant, not a structure
+
+`experiments/seed_sandwich_slack.py` computes `Ψ` exhaustively over all `2^16`
+subsets at `n = 16, w = 2, d₀ = 4, B = 4`:
+
+```text
+    p = 97:   Lambda_max(8,2) = 8    condensate C(4,2) = 6    Psi(8) = 5
+    p = 113:  Lambda_max(8,2) = 7    condensate      = 6      Psi(8) = 5
+    p = 193:  Lambda_max(8,2) = 6    condensate      = 6      Psi(8) = 4
+```
+
+The picture the corpus works from is that the condensate is the structured bulk
+and `Ψ` is the residual hard part, so passing to block-free sets should divide
+`Λ_max` by roughly `C(B,t)`. It divides it by **≈ 1.6**. At `n = 16` the "gas"
+is already comparable to the blocks, and stripping the blocks is a small
+constant saving rather than a change of object.
+
+The *sharp* form of the bound — `Σ_J Ψ(d, m−|J|d, w)`, which keeps the size
+bookkeeping — is within a factor 3 of the truth at the peak. The crude
+`2^B · Ψ_max` form, which is the one the target `Prop` uses, loses a factor 10
+at `B = 4` and is what any future reduction will actually be graded against.
+Worth knowing before someone spends effort proving `Ψ ≤ poly(n)` expecting the
+constant to be benign.
+
+### The corpus's exact formula is right
+
+`MILE.SEED.SANDWICH` also gives the exact count,
+`Λ_max(m) = max_z Σ_{block-free S, syn(S)=z} C(B − t(S), (m−|S|)/d₀)` with
+`t(S)` the number of blocks `S` meets. The script verifies it as an **equality
+at every `m`, every `w`, every prime tested**. That is the sharp statement, and
+`2^B · Ψ` is what remains after throwing the `C(B − t(S), ·)` weights away —
+which is exactly where the factor 10 goes.
+
+*(Caveat, recorded because it looks like a stronger result than it is: at
+`n = 16, w = 4` the same script finds `Ψ(s) = 1` for every seed size — the
+syndrome map is injective on block-free sets outright. That is not evidence for
+the seed conjecture. At `w = 4, p = 97` the syndrome space has `97⁴ ≈ 8.8×10⁷`
+points against `2^16` subsets, so collisions are not forced by capacity at all.
+Only the `w = 2` rows, where `97² = 9409 < 2^16`, are in the informative
+regime.)*

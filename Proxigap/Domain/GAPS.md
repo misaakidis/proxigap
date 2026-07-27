@@ -12,7 +12,7 @@ Severity: **S** = seam (breaks the connection to the stated problem),
 
 ---
 
-## `G-DICT` **[S]** — the list-decoding dictionary is asserted, not proved
+## `G-DICT` **[S]** — ~~the list-decoding dictionary is asserted, not proved~~ **RESOLVED, AND THE CORPUS'S CLAIM IS FALSE**
 
 **The gap.** Everything in this directory is about
 
@@ -53,21 +53,186 @@ factor, every constant in the corpus moves. If it is not exact, `Λ_max` is a
 well-studied proxy and the corpus should say so. It is the highest-value thing
 to settle and it is cheap to settle *negatively* (one counterexample).
 
-**Status.** Open. Not attempted by the corpus; flagged here for the first time.
+**Resolved 2026-07-27**, in both directions, and the answer is not the one
+`objects.md` assumes.
+
+**Direction 1 — proved.** `Proxigap/Domain/Dictionary.lean`. Take as received
+word `f = −σ_{M₀}|_{μ_n}`, minus the locator of any `m`-subset `M₀`. Then the
+`m`-subsets of `μ_n` in the fibre over `E_w(M₀)` are **exactly** the agreement
+sets of `f` with the codewords of `RS[F, μ_n, k]`
+(`mem_fibre_iff_agreement`), and the fibre injects into the 680 list
+(`card_fibre_le_listSize`, stated against `Proxigap.listSize` and
+`Proxigap.RSCode` — the repo's own definitions, not a re-encoding). So
+
+```text
+        Λ_max(m, m−k)  ≤  max_f |Λ(RS_k, δ, f)| ,      δ = (n−m)/n .
+```
+
+**Direction 2 — REFUTED.** The inequality is *strict*, already at `n = 16`
+(`experiments/dictionary_lambda_max_vs_list.py`):
+
+```text
+    p = 97, n = 16, k = 2, w = 2, m = 4
+        Λ_max                      = 4
+        max over ALL locator words = 4      ← Direction 1, confirmed numerically
+        one explicit received word = 7      ← strictly more
+```
+
+with the witness word printed in the script and its seven codewords listed.
+**Those seven agreement sets carry seven distinct `E_w` syndromes**, so no
+fibre contains them. The mechanism: for a locator word the prefix is monic of
+degree exactly `m`, the cofactor in `f + R = σ_M·Q` is `Q = 1`, and the
+agreement set determines the syndrome; for a general word `Q` varies and the
+condition becomes `w` **`f`-dependent** linear functionals of the locator
+coefficients. `Λ_max` is the case where those functionals are "the top `w`".
+
+### What this changes
+
+* **Lower bounds on `Λ_max` transfer.** `CAP.FALSE`
+  (`Condensate.lambdaMax_exp_lower`) and the capacity deficit
+  (`Energy.choose_le_lambdaMax_mul`) really are statements about the grand
+  challenge. The corpus's *negative* results are strengthened by this.
+* **Upper bounds on `Λ_max` do not.** `IT.INJECTIVITY`, block elimination, and
+  the `B = 4` milestone measurement `Λ_max = Λ₀^gen` bound `Λ_max`, and
+  `Λ_max` is not the challenge quantity. **`JOHNSON.MILESTONE` as stated —
+  "prove `Λ_max ≤ poly(n)` at one `γ` below `√ρ − ρ`" — is not the grand
+  challenge**, it is a weaker statement. It remains a hard and meaningful
+  target; it is not the prize.
+* `objects.md` line 18 (`reparameterization of the list face **[exact]**`) and
+  `notes/core_object.md`'s "interpolation/Prony bijection" should be corrected
+  to *one-directional*.
+
+The gap that replaces it is `G-WORSTCASE` below.
 
 ---
 
-## `G-SANDWICH` **[M]** — only the lower half of the seed sandwich is proved
+## `G-WORSTCASE` **[S]** — ~~the worst-case list size has no formalized handle~~ **HANDLE ADDED; the target is unchanged**
+
+`G-DICT` leaves the actual challenge quantity, `max_f |Λ(RS_k, δ, f)|`,
+untouched: nothing in this directory bounds it above, and the natural
+combinatorial handle (`Λ_max`) is now known to be too small.
+
+What the refutation also gives is the *right shape* of the general problem, and
+it is not much worse than the special case: for a received word with
+interpolant `F`, the agreement sets are the `m`-subsets `M` on which `w`
+explicit `F`-dependent linear functionals of the locator coefficients vanish.
+`Λ_max` is the sub-family where those functionals are the top `w`
+coefficients. So the honest target is
+
+> `max` over `w`-codimensional linear conditions on locators of degree-`m`
+> divisors of `X^n − 1`, of the number of solutions —
+
+which is the same *type* of problem this directory already handles, over a
+larger family of conditions. None of it is formalized, and the measurements in
+the corpus (`experiments/milestone_B4_lambda_max.py` and everything descended
+from it) sweep only the `E_w` sub-family.
+
+**First handle, 2026-07-27.** `Proxigap/Domain/WorstCase.lean`:
+
+```text
+        |Λ(RS[F,μ_n,k], δ, f)| · C(m,k)  ≤  C(n,k) ,     δ = (n−m)/n
+```
+
+**for every received word `f`** (`listSize_mul_choose_le`) — no characteristic
+hypothesis, no primality, and *no restriction to radii below Johnson*. The
+only input is that two distinct degree-`<k` polynomials agree on `< k` points,
+so the `k`-subsets inside distinct agreement sets are disjoint families.
+Chained with `Dictionary.card_fibre_le_listSize` this brackets the challenge
+(`lambdaMax_mul_choose_le`):
+
+```text
+        Λ_max(m, m−k)   ≤   max_f |Λ(RS_k, δ, f)|   ≤   C(n,k)/C(m,k) .
+```
+
+**What it is not.** It is a *packing* bound — classical (constant-weight /
+Fisher-type), not new mathematics — and it uses only the metric structure,
+which `JOHNSON.THREE.CONSTRAINTS` says is capped at `√ρ − ρ`. It is therefore
+exponential, `≈ 2^{n(H(ρ) − μH(ρ/μ))}` with `μ = m/n`: at `ρ = 1/2, μ = 21/32`
+the exponent is `0.48n`. It happens to read `29538 < 32^3` at `n = 32`, which
+is a coincidence of small `n` and should not be quoted as a poly bound.
+
+Measured slack: at `p=97, n=16, k=2, m=4` the bound is `20`, the true worst
+case is `7`, and `Λ_max` is `4`.
+
+So the gap is downgraded, not closed: there is now something to improve rather
+than nothing, and it is on the right object. **A `poly(n)` bound on
+`max_f |Λ|` above Johnson remains completely open**, and by
+`JOHNSON.THREE.CONSTRAINTS` no metric argument can supply one.
+
+---
+
+## `G-SANDWICH` **[L, was M]** — ~~only the lower half of the seed sandwich is proved~~ **CLOSED — and the reduction needs two hypotheses the prose omits**
 
 `MILE.SEED.SANDWICH` claims `Λ₀^gen ≤ Λ_max ≤ 2^B · Ψ`. Only
-`Λ₀ ≤ Λ_max` is formalized (`Condensate.choose_le_lambdaMax`). The upper half
-needs **uniqueness of the seed decomposition** — that every `M` factors
-uniquely as (union of full blocks) ⊔ (block-free seed) — which is a Finset
-partition argument that is not written. Believed routine.
+`Λ₀ ≤ Λ_max` was formalized (`Condensate.choose_le_lambdaMax`). The upper half
+was recorded as needing "uniqueness of the seed decomposition … believed
+routine".
 
-Consequence: `Targets.PolySeedMultiplicity` is currently a *definition* with
-no proved implication to `PolyLambdaMax`. The reduction "the milestone at
-`B = 4` is exactly `Ψ ≤ poly(n)`" is therefore **not** available in Lean.
+**Closed 2026-07-27** by `Proxigap/Domain/Sandwich.lean`. Uniqueness turned out
+not to be a lemma at all: `J(M) = {j < B : block j ⊆ M}` and
+`S(M) = M ∖ ⋃_{j∈J(M)} block j` are *functions of `M`*, and
+`M = ⋃_{j∈J(M)} block j ⊔ S(M)` recovers `M`, so `M ↦ (J(M), S(M))` is
+injective on the nose. With `Vanishing.Ew_blockUnion` (`E_w(S(M)) = E_w(M)` for
+`w < d`) and `seed_blockFree`:
+
+```text
+  card_fibre_le_sum       #fibre(m,w,z) ≤ Σ_{J ⊆ range B, |J|d ≤ m} Ψ(d, m−|J|d, w)
+  lambdaMax_le_seedMaxOn  Λ_max(m,w) ≤ 2^B · Ψ(d,w; · ≡ m mod d)
+  lambdaMax_le_seedMax    Λ_max(m,w) ≤ 2^B · Ψ_max(d,w)
+  polyLambdaMax_of_polySeedMax   PolySeedMax → PolyLambdaMax
+```
+
+**Two hypotheses the prose statement hides, both load-bearing.**
+
+*(1) `Ψ` ranges over a residue class of seed sizes, not one size.* The sum runs
+over every `J` with `|J|·d ≤ m`, so seeds of every size `m − t·d` occur; they
+are all `≡ m (mod d)` (`sub_mod_eq`), and nothing narrower is true. The corpus
+writes `Ψ = max_z #{block-free S : syn(S)=z, |S| = m mod d₀}`. Read as
+`|S| ≡ m (mod d₀)` that is exactly `seedMaxOn` and the claim is **correct**;
+read literally as the single size `m mod d₀` it is not what the sum ranges over
+and does not follow. `Targets.PolySeedMultiplicity` took the literal reading
+and therefore does **not** imply `PolyLambdaMax`; the new `PolySeedMax` does.
+The single-size bound is not refuted — `experiments/seed_sandwich_slack.py`
+finds no violation at `n = 16` — it simply is not what the argument gives. The
+literal-reading definition stays in `Targets.lean`, now documented as the wrong
+one; that is a residual gap in *that* `Prop`, not in the sandwich.
+
+*(1a) The corpus's exact formula checks out.* `MILE.SEED.SANDWICH` also states
+`Λ_max(m) = max_z Σ_{block-free S, syn(S)=z} C(B − t(S), (m−|S|)/d₀)` with
+`t(S)` the number of blocks `S` meets. The same script verifies it as an
+**equality at every `m` and every prime tested** (`n = 16`, `w ∈ {2,4}`,
+`p ∈ {97,113,193}`). It is not formalized — the `C(B − t(S), ·)` bookkeeping
+needs the "addable blocks are those `S` misses" argument — but it is the sharp
+statement, and the `2^B · Ψ` form is what you get by discarding it.
+
+*(2) `2^B` is a constant only if `B` is.* `polyLambdaMax_of_polySeedMax`
+carries `∀ v, blockCount = B` for a single `B`. At fixed `d` and growing `n`,
+`B = n/d → ∞` and `2^B` is not `poly(n)` — which is precisely the regime
+`Condensate.lambdaMax_exp_lower` shows `Λ_max` genuinely *is* exponential in.
+The sandwich and `CAP.FALSE` are consistent **because of** this hypothesis, and
+the corpus's `B = 4` framing is the only one in which the reduction reduces.
+
+**Measured slack** (`experiments/seed_sandwich_slack.py`, exhaustive over all
+`2^16` subsets). At `n = 16, w = 2, d₀ = 4, B = 4`:
+
+| p | `Ψ_max` | peak `Λ_max` (at `m=8`) | sharp bound | crude `2^B·Ψ_max` |
+|---|---|---|---|---|
+| 97 | 5 | 8 | 23 (×2.9) | 80 (×10.0) |
+| 113 | 5 | 7 | 19 (×2.7) | 80 (×11.4) |
+| 193 | 4 | 6 | 18 (×3.0) | 64 (×10.7) |
+
+So the **sharp** form is a real bound — within a factor 3 at the peak — while
+the crude `2^B·Ψ` form, which is the one the target statement uses, loses an
+order of magnitude already at `B = 4`.
+
+**And the reduction strips less than advertised.** At the peak the condensate
+is `C(4,2) = 6` and `Λ_max` is `8`, but `Ψ(8) = 5`: passing to block-free sets
+divides by ≈ 1.6, not by ≈ 6. The blocks are not a separable bulk of the fibre
+at these parameters — the gas is already comparable. Whether that survives to
+large `n` is unmeasured, but "reduce to the block-free problem" buys a small
+constant here, not a structural simplification. Severity drops to [L]: what
+remains is scope (one `Prop` in `Targets.lean` unreduced, and no asymptotic
+reading of the slack), not a missing proof.
 
 ---
 
@@ -182,6 +347,88 @@ parameterization allows but which no note states. The effect vanishes at
 `w = 4` (`n = 32`, aligned `m = 8`, all four primes), so it is a `w = 2`
 artifact, but it is a reminder that "measured throughout the strip" is a claim
 about a sample, and the sample was not chosen to include the extremal points.
+
+---
+
+## `G-WEYL` **[L]** — ~~the Fourier side of the census is not formalized~~ **CLOSED**
+
+`notes/THE_PTE_NULL_WAS_WRONG.md` `(1)`/`(2)` give the exact orthogonality
+identity `R_a = p^{−w} Σ_{ξ} |E_a(ξ)|²`, and `§1.1b` shows `E_a(ξ)` is a
+polynomial in the Weyl sums `P(ξ), P(2ξ), …, P(aξ)` — so the PTE excess *is* a
+measurement of the large values of `P`, the object `Λ_max`, `R₃` and `Conj:SA`
+are all about. **This directory has none of that.** Everything here is
+`Finset`-combinatorial over an abstract field; nothing touches additive
+characters, `e_p(·)`, or `ℂ`-valued sums.
+
+Consequence: the two halves of the corpus — the combinatorial half formalized
+here and the analytic half where every actual bound lives — are not connected
+in Lean, and the identity that connects them on paper is the natural bridge.
+Building it needs the `p^{−w} Σ_ξ` orthogonality over `ZMod p` characters,
+which mathlib supports but which nothing here sets up.
+
+**Closed 2026-07-27** by `Proxigap/Domain/Weyl.lean`. The chain is:
+
+```text
+  char_Ew_eq_prod          χ(E_w M) = ∏_{x∈M} ε_χ(x)         additivity ⇒ multiplicativity
+  sum_fibreCard_mul_char   Σ_z h_z·χ(z) = E_a(χ)             census = Fourier object
+  newton_Ea                a·E_a = Σ (−1)^{i} E_i · P_χ(j)   E_a is a polynomial in Weyl sums
+  norm_Ea_newton_le        a‖E_a‖ ≤ Σ ‖E_i‖·‖P_χ(j)‖         the transfer inequality
+  census_plancherel        Σ_χ E_a·E_a⁻ = |F|^w · Σ_z h_z²   the note's identity (1)
+```
+
+and it composes with `Energy.lambdaMax_pow_le_moment` (`Λ_max² ≤ Σ_z h_z²`) to
+give the full statement the corpus always argued informally: **a bound on the
+Weyl sums bounds `Λ_max`, losing exactly one square root and nothing else.**
+
+**What remains open is not the bridge but the input.** No Weyl-sum bound is
+formalized — not Weil, not Deligne, not the tilted-Halász route. `newton_Ea`
+and `norm_Ea_newton_le` are the sockets those plug into; nothing is plugged in.
+That is now `G-BOUNDS` below, and it is a different kind of gap: the bridge was
+missing infrastructure, this is missing mathematics.
+
+---
+
+## `G-BOUNDS` **[M, was L]** — the moment input is in; Weil and Deligne are not
+
+`Weyl.lean` said exactly what a Weyl-sum bound buys and supplied none. The
+corpus's analytic inputs are of two distinct kinds, and lumping them together
+is what made this look like one gap:
+
+| input | kind | status |
+|---|---|---|
+| exact second/fourth moment (Lemma M4, `R_2 = 2n²−n`) | **Newton rigidity** | **formalized** `Moment.lean` |
+| Weil `\|T_j(ξ)\| ≤ 2√p` (`SA.WEIL.LEMMAS`) | algebraic geometry | absent |
+| Deligne generic saving (`V.FIXED.D`) | algebraic geometry | absent |
+
+**Downgraded 2026-07-27** by `Proxigap/Domain/Moment.lean`. The moment input is
+not an estimate at all — the corpus itself calls it "the twist-level
+`R_2 = 2n²−n`", i.e. a consequence of `E_w` being injective below the
+threshold, which `Elimination.Ew_inj_of_card_le` already had. So it costs
+nothing beyond bookkeeping and it is now exact:
+
+```text
+  census_norm_sq            Σ_χ ‖E_a(χ)‖² = |F|^w · Σ_z h_z²      Plancherel, in norms
+  lambdaMax_sq_mul_le       Λ_max(a,w)²·|F|^w ≤ Σ_χ ‖E_a(χ)‖²      the socket, end to end
+  card_large_values_...     N(λ)·λ² ≤ |F|^w · Σ_z h_z²             Chebyshev
+  norm_Ea_le                ‖E_a(χ)‖ ≤ C(n,a)                      the trivial bound
+  sum_fibreCard_sq_of_le    Σ_z h_z² = C(n,a)          for a ≤ w
+  Ea_second_moment_of_le    Σ_χ ‖E_a(χ)‖² = |F|^w·C(n,a)  for a ≤ w
+  card_large_values_of_le   N(λ)·λ² ≤ |F|^w·C(n,a)        for a ≤ w   [CZ.LADDER k=2]
+```
+
+**And the exact value settles what the second moment can do — negatively.**
+Feed `Ea_second_moment_of_le` into `lambdaMax_sq_mul_le` and it returns
+`Λ_max(a,w)² ≤ C(n,a)`, i.e. `Λ_max ≤ √C(n,a)`: exponential. The moment is
+*sharp* in the range where we can compute it and it still cannot see a
+polynomial bound. `T3.MOMENT.BAR` now has a witness rather than a heuristic,
+and the case for a bounded-order-moment programme is closed from the inside.
+
+**What remains** is only the genuinely geometric half. Weil and Deligne need
+étale cohomology / curve-point counts that mathlib does not have in usable
+form; formalizing either is a project on the scale of this whole directory.
+`newton_Ea` and `norm_Ea_newton_le` remain the sockets, and remain empty. The
+severity drops from [L] to [M] because the gap is no longer "no analytic input
+at all" — it is "the input that would beat the trivial bound".
 
 ---
 

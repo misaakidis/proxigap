@@ -107,9 +107,18 @@ def PolyLambdaMax {K : ℕ → Type} [∀ v, Field (K v)] [∀ v, DecidableEq (K
     [∀ v, Fintype (K v)] (D : ∀ v, Smooth (K v)) (m w : ℕ → ℕ) : Prop :=
   ∃ C k : ℕ, ∀ v, (D v).lambdaMax (m v) (w v) ≤ C * ((D v).n) ^ k
 
-/-- **`Ψ ≤ poly(n)`** — the reduced milestone (`MILE.SEED.SANDWICH`): at
-`B = 4` the syndrome map being `poly(n)`-to-one on block-free sets is the whole
-of the open problem, with the loss a constant `2^B = 16`. -/
+/-- **`Ψ ≤ poly(n)`** at a **single seed size** per depth.
+
+**This is not the version that reduces.** `Sandwich.lambdaMax_le_seedMax` sums
+over all `2^B` subsets of blocks, so seeds of every size `m − t·d` occur; a
+bound at one size `s v` says nothing about the others.
+`Sandwich.PolySeedMax` — the same bound on `seedMax`, the sup over `s ≤ n` — is
+what implies `PolyLambdaMax` (`Sandwich.polyLambdaMax_of_polySeedMax`, at fixed
+block count `B`).
+
+Kept because it is the literal reading of the corpus's "at `B = 4` the
+milestone is exactly `Ψ ≤ poly(n)`", and because the discrepancy is worth
+having in the file rather than in a changelog. See `G-SANDWICH`. -/
 def PolySeedMultiplicity {K : ℕ → Type} [∀ v, Field (K v)] [∀ v, DecidableEq (K v)]
     [∀ v, Fintype (K v)] (D : ∀ v, Smooth (K v)) (d s w : ℕ → ℕ) : Prop :=
   ∃ C k : ℕ, ∀ v, (D v).seedMultiplicity (d v) (s v) (w v) ≤ C * ((D v).n) ^ k
@@ -132,11 +141,20 @@ def CondensateExact {K : ℕ → Type} [∀ v, Field (K v)] [∀ v, DecidableEq 
     [∀ v, Fintype (K v)] (D : ∀ v, Smooth (K v)) (d m w : ℕ → ℕ) : Prop :=
   ∀ v, (D v).lambdaMax (m v) (w v) = (D v).condensate (d v) (m v)
 
-/-- **"The blocks are the only structured family, below their own size."**  The
-census (`notes/THE_MILESTONE_IS_A_PTE_PROBLEM.md` §3) found no non-block PTE
-pair of size `≤ d₀ + 1`, and a first one at `d₀ + 2`.  This is that statement:
-every PTE pair strictly smaller than a block is a *pair of blocks* — vacuously,
-since a block has size `d`. -/
+/-- **"There is no PTE pair below the block size."**  Every nontrivial PTE pair
+of degree `w` has at least `d` elements a side.
+
+**Corrected 2026-07-27.** An earlier version of this docstring said the census
+found "no non-block pair of size `≤ d₀+1`, and a first one at `d₀+2`". That
+reading was one prime wide: `notes/THE_PTE_NULL_WAS_WRONG.md` §4.2 measures the
+disjoint-pair counts `D(a')` at `n = 32, w = 4` across many primes and finds
+`D(8) = 6 + 32` at `p = 1217` and `p = 2113` — **32 accidental, non-block pairs
+at exactly the block size `d₀ = 8`.** Non-block pairs are not confined above
+`d₀`; what is stable is only the coset floor `D(d₀) ⊇ C(B,2) = 6`.
+
+The `Prop` below survives that correction unchanged — accidents at size exactly
+`d` still satisfy `d ≤ |A|`, and `D(5) = D(6) = D(7) = 0` at every prime
+measured. What died is the gloss, not the statement. -/
 def OnlyBlocksBelow (D : Smooth F) (d w : ℕ) : Prop :=
   ∀ A B : Finset F, A ⊆ D.pts → B ⊆ D.pts → IsPTE w A B → A.Nonempty →
     d ≤ A.card

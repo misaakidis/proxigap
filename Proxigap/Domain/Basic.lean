@@ -165,6 +165,26 @@ theorem psum_biUnion {ι : Type*} [DecidableEq ι] {T : Finset ι} {b : ι → F
     (h : (T : Set ι).PairwiseDisjoint b) (r : ℕ) :
     psum (T.biUnion b) r = ∑ j ∈ T, psum (b j) r := Finset.sum_biUnion h
 
+/-- **`E_w` is additive over disjoint unions.**  This is the structural fact
+that makes the analytic half possible: because the syndrome is *additive*, any
+character of the syndrome group pulls back to a *multiplicative* weight on the
+domain (`Proxigap.Domain.Weyl`). -/
+theorem Ew_union {w : ℕ} {A B : Finset F} (h : Disjoint A B) :
+    Rigidity.Ew w (A ∪ B) = Rigidity.Ew w A + Rigidity.Ew w B := by
+  funext i
+  simpa [Rigidity.Ew, psum] using psum_union h ((i : ℕ) + 1)
+
+omit [DecidableEq F] in
+/-- `E_w` of the empty set is the zero syndrome. -/
+@[simp] theorem Ew_empty (w : ℕ) : Rigidity.Ew w (∅ : Finset F) = 0 := by
+  funext i; simp [Rigidity.Ew]
+
+omit [DecidableEq F] in
+/-- `E_w` of a singleton is the vector of its powers. -/
+theorem Ew_singleton (w : ℕ) (x : F) :
+    Rigidity.Ew w ({x} : Finset F) = fun j : Fin w => x ^ ((j : ℕ) + 1) := by
+  funext i; simp [Rigidity.Ew]
+
 omit [DecidableEq F] in
 /-- The syndrome map `E_w(M) = (p_1(M), …, p_w(M))` of `Proxigap.Rigidity`,
 expressed in `psum`. -/
@@ -316,6 +336,27 @@ theorem block_disjoint {d j j' : ℕ} (hd : d ∣ D.n) (hj : j < D.blockCount d)
         ← Nat.add_mul_mod_self_left j (D.blockCount d) i, this]
   rw [Nat.mod_eq_of_lt hj', Nat.mod_eq_of_lt hj] at hmod
   exact hne hmod.symm
+
+omit [DecidableEq F] in
+/-- **Any power-of-two block size that fits, divides.**  On a 2-power domain
+every divisor of `n` is a power of two, so `d₀(w) ∣ n` as soon as `d₀(w) ≤ n` —
+the block hypotheses need only a size check.
+
+This is also why `d₀` is adequate *here* and not in general: for arbitrary `n`
+the relevant block size is the least **divisor of `n`** exceeding `w`, which
+need not be a power of two (`notes/THE_PTE_NULL_WAS_WRONG.md` §1.3 caveat).
+Every theorem in this directory takes the block size `d` as a *parameter* with
+hypothesis `d ∣ n`, so they already cover that general statement; `d₀` is only
+the 2-power convenience. -/
+theorem d0_dvd {w : ℕ} (h : d0 w ≤ D.n) : d0 w ∣ D.n := by
+  have hle : Nat.log 2 w + 1 ≤ D.v := by
+    by_contra hcon
+    have : D.n < d0 w := by
+      have : (2 : ℕ) ^ D.v < 2 ^ (Nat.log 2 w + 1) :=
+        Nat.pow_lt_pow_right (by norm_num) (by omega)
+      simpa [Smooth.n, d0] using this
+    omega
+  simpa [Smooth.n, d0] using pow_dvd_pow 2 hle
 
 /-- **A set is block-free** if it contains no full block of size `d`.  The
 *seed* of a set is its block-free part; `Λ_max` is a sum over seeds

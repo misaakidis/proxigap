@@ -46,3 +46,67 @@ Standard build/run commands live in `README.md` (Lean), `rust/README.md`, and
   it is intentionally not in the startup update script since experiments are optional.
 - **The `flake.nix` / `nix develop` CAS shell (Sage, PARI/GP) is optional** and only needed
   for heavy computer-algebra empirics. Nix is not installed by default.
+
+## Git rules — the remote is shared state
+
+Several agents push to this repository concurrently. Two operations can
+destroy another agent's work and neither is ever needed here.
+
+### Forbidden
+
+- **No force pushes.** Not `--force`, not `-f`, not `--force-with-lease`, not a
+  `+refspec`. If your push is rejected as non-fast-forward, the remote has
+  commits you do not; integrate them (`git fetch origin && git merge origin/<branch>`)
+  and push again.
+- **No ref deletions.** Do not delete remote branches or tags, and do not
+  `git branch -D` a branch another session may be using. A finished branch
+  costs nothing to leave in place.
+- **No history rewriting on shared branches** — `filter-branch`, `filter-repo`,
+  rebasing something already pushed, `reflog expire`, `gc --prune=now`.
+
+`git reset --hard` is local and sometimes legitimate, but it is the usual first
+step toward a force push. If you find yourself reaching for it on a branch you
+have already pushed, stop and integrate instead.
+
+### Always
+
+- **Pull immediately before you commit and again before you push.** Between
+  reading a file and pushing, the remote will often have moved.
+- Prefer merge over rebase for anything already pushed.
+
+### Enforcement
+
+Two layers, neither of which is a substitute for the rule above.
+
+1. `.githooks/pre-push` blocks deletions and any non-fast-forward update. It
+   tests ancestry rather than scanning the command line, so it catches every
+   spelling of "force". Enable it once per clone:
+
+   ```bash
+   git config core.hooksPath .githooks
+   ```
+
+   A human who genuinely needs to override can set `PROXIGAP_ALLOW_FORCE=1`
+   for a single push. **Agents must not set it.**
+
+2. `.claude/settings.json` denies the dangerous commands at the harness level
+   for Claude Code sessions. This is prefix matching, so it is *leaky* — 
+   `git push origin main --force` does not match a rule keyed on
+   `git push --force`. The hook is the layer that actually holds.
+
+### A false alarm to know about: shallow clones
+
+This repository is often cloned shallow. In a shallow clone git cannot connect
+histories across the truncated boundary, so it will report things that look
+alarming and are not:
+
+- `git fetch` printing `+ abc123...def456 main -> origin/main (forced update)`
+  when the update was an ordinary fast-forward;
+- `git merge-base` finding no common ancestor between two branches that share
+  most of their history;
+- "have N and M different commits each" against a graph that is simply missing.
+
+**Do not conclude that history was rewritten until you have run
+`git fetch --unshallow origin` and re-checked** with
+`git merge-base --is-ancestor <old-tip> origin/main`. This has already produced
+one wrong incident report.

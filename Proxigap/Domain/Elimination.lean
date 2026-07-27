@@ -44,13 +44,7 @@ open Finset
 
 variable {F : Type*} [Field F] [DecidableEq F]
 
-/-! ## 1. The syndrome is additive, and injective on small sets -/
-
-/-- `E_w` is additive over disjoint unions. -/
-theorem Ew_union {w : ℕ} {A B : Finset F} (h : Disjoint A B) :
-    Rigidity.Ew w (A ∪ B) = Rigidity.Ew w A + Rigidity.Ew w B := by
-  funext i
-  simpa [Ew_apply] using psum_union h ((i : ℕ) + 1)
+/-! ## 1. `E_w` is injective on small sets -/
 
 /-- **`E_w` is injective on equinumerous sets of size at most `w`.**
 

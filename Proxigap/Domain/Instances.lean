@@ -10,7 +10,7 @@ vacuously true.
 | instance | field | `n` | generator | used for |
 |---|---|---|---|---|
 | `F17` | `ZMod 17` | `16` | `3` | `n = 16`, the size of the corpus's first PTE census |
-| `F97` | `ZMod 97` | `32` | `5` | `n = 32`, the size where the first non-block PTE pair appears |
+| `F97` | `ZMod 97` | `32` | `5` | `n = 32`, the size of the corpus's deployed PTE census |
 
 `n = 16, p = 257` and `n = 32, p = 1153` are the census parameters of
 `notes/THE_MILESTONE_IS_A_PTE_PROBLEM.md`; the smaller primes here carry the
@@ -66,8 +66,8 @@ theorem nineteen_isPrimitiveRoot_97 : IsPrimitiveRoot (19 : ZMod 97) (2 ^ 5) := 
   exact IsPrimitiveRoot.mk_of_lt _ (by norm_num) (by decide)
     (fun l hl0 hlk => key l hlk hl0)
 
-/-- The smooth domain `μ₃₂ ⊂ F₉₇ˣ` — the size at which the census finds its
-first non-block PTE pair (`a = 10 = d₀ + 2` at `w = 4`). -/
+/-- The smooth domain `μ₃₂ ⊂ F₉₇ˣ` — the size of the corpus's deployed PTE
+census (`w = 4`, `d₀ = 8`, `B = 4`). -/
 def F97 : Smooth (ZMod 97) where
   v := 5
   g := 19

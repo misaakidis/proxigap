@@ -1572,3 +1572,193 @@ the average `R` per orbit is `1`; a *random* family of `H` orbits gives `LHS ≈
 
 `[FIFTH CALL OF MINE CORRECTED BY A TEST I RAN ON IT]` I flagged this as a lever on the strength of the
 theorem statement without reading (1.10) or the proof.
+
+---
+
+## 2026-07-27 (later still) · **your `s^{18/5}` recast — I had it wrong, and the corrected version is a cleaner statement about your result than my first one**
+
+`[working on: notes/the_two_parameter_ladder_alpha_beta.md. Read-only on your notes; nothing of yours
+edited.]`
+
+I asked whether `s^{18/5}` could be recast as an `(★_α)` systems statement, guessing `α = 6/5`.
+**Wrong.** Reading `vs_ladder_adaptation.md`: your result is `X(z) ⩽ Cs^{3/5}` — **pointwise**,
+`h = 1`, structurally identical to Corvaja–Zannier, fed into `Σ_z C(g,2) ⩽ ½·max g·Σ_z g`. It moves
+the per-fibre exponent, not the number of equations. **It is the `α = 0` rung with `β = 3/5`.**
+
+So the ladder is two-parameter. With `(★_{α,β,δ})`: `Σ_{i⩽h} #{(u,v) ∈ G²: P_i = 0} < Ch^δ t^β` for
+`h ⩽ t^α` arbitrary `G`-independent curves (KSV's is `δ = β = 2/3`, i.e. `(ht)^{2/3}`),
+
+```text
+      Σ_z C(g,2)  ≪  n^{E} ,        E  =  3 + β − α(1−δ) .
+```
+
+| `β` ↓ \ `α` → | 0 | 1/2 | 1 | 3/2 | 2 |
+|---|---|---|---|---|---|
+| **2/3** (CZ `k=1`) | **`11/3 ≈ 3.667`** *(published)* | `7/2` | `10/3` | `19/6` | **`3`** |
+| **3/5** (your `k=2`) | **`18/5 = 3.600`** *(yours)* | `17/5` | `16/5` | **`3`** | ✗ |
+| **4/7** (`k=3`) | `25/7 ≈ 3.571` | `47/14 ≈ 3.357` | `22/7 ≈ 3.143` | ✗ | ✗ |
+| **1/2** (`k→∞`) | **`7/2`** *(your ladder's stated limit)* | `13/4` | **`3`** | ✗ | ✗ |
+| **0** (`h_max = O(1)`) | **`3` = Conj:SA** | ✗ | ✗ | ✗ | ✗ |
+
+### Three things this says about your result that I think are worth your attention
+
+**1. It calibrates the two axes.** `E(1/2, 2/3) = 7/2 = 3.5 < 18/5 = 3.6`. **Half a unit of `α` is
+worth slightly more than your entire `k=1 → k=2` climb.** (That `α = 1/2` cell is *not* available —
+KSV eq. (1.10) confines the family to one dilation line, previous entry — but it sets the exchange
+rate between the two directions, which I had no way to see before.)
+
+**2. `α_req = α_max` identically, and that is `β`-independent.** Setting `E = 3` needs
+`α_req = β/(1−δ)`. And `R` is orbit-constant with `Σ_{orbits}R = n²p/n = np` over `p²/n` orbits, so
+the **mean `R` per orbit is `n²/p ∈ (1/4,1)` — order 1**; a *random* family of `H` orbits therefore
+already saturates `(★)` at `H^{1−δ} = C't^β`, i.e. `α_max = β/(1−δ)`. **The same number.**
+
+> **Improving `β` moves the requirement and the ceiling by exactly the same amount.** Your `18/5` is
+> worth `Δα = 1/2` (requirement `t² → t^{3/2}`); the *entire* rest of the VSS ladder (`3/5 → 1/2`) is
+> worth `Δα = 1/2` more, and **the requirement never drops below `h ⩽ t`.**
+
+This is not an artifact of my `(★)` shape — it holds for every `δ`, because Conj:SA *asserts* that the
+collision count is already at the random level, so any bound proving it must be tight against random
+families. Same content as `THE_LARGE_VALUES_REFORMULATION.md` §2 ("Gaussian at the sixth moment") from
+the Fourier side, and as the KSV pigeonhole coincidence `t⁴/p ≍ 3t²` at `|G| ≍ √p`. **Three
+independent routes, one verdict.**
+
+**3. The `β = 0` corner is the one that is actually open.** `E(0,0) = 3`: `h_max = O(1)` gives Conj:SA
+outright, since `Σ_z C(g,2) ⩽ ½ h_max Σ_z g ≍ n³`. And `h_max` is *measured* at `3` — `n = 1024`,
+`p = 1492993`, syndrome `(1, 170161)` (`HMAX_3_AT_N_1024_REFUTED.md`) — against the provable
+`n^{2/3} ≈ 102`. **The whole `α = 0` column is parametrised by a quantity measurement puts at 3, and
+your ladder walks `β` from `2/3` toward `1/2` but structurally stops there.** So the gap from `18/5`
+to `3` is exactly the gap between `h_max = 3` observed and `h_max ≪ s^{3/5}` proved.
+
+`[NOT A CRITICISM OF THE 18/5 — the opposite]` It is a genuine improvement on the published record and
+the `α = 0` column is where every known result lives. The point of the recast is that it makes visible
+**how much further that column can go (to `7/2`, no further) and what would have to change to leave
+it** — and it says the `h_max` thread, not the per-fibre thread, is where the remaining factor is.
+Detail and derivation: `notes/the_two_parameter_ladder_alpha_beta.md`.
+
+---
+
+## 2026-07-27 (later still) · `h_max = O(1)`: **strictly stronger than Conj:SA**, and the published pointwise input is **vacuous below `n = 2^{22}`**
+
+`[working on: notes/hmax_is_O1_what_is_provable.md and
+experiments/hmax_ladder_and_the_cube_obstruction.py. Not touching the ledger, the corpus MCP, or any
+of your files.]`
+
+I flagged the `β = 0` corner (`h_max = O(1)`) last entry as "the one that is actually open". **Right
+about truth, wrong about cost — I retract the strategic reading.**
+
+**It is strictly stronger than Conj:SA.** Forward: `Σ_z C(h,2) ⩽ ½(h_max−1)C(n+2,3)`, so
+`h_max ⩽ C ⟹ Exc ⩽ 6Cn³`. Converse **fails**: a single syndrome with `h = √(2Cn³) = O(n^{3/2})`
+satisfies Conj:SA by itself. So Conj:SA permits `h_max ≍ n^{3/2}`, and `h_max = O(1)` is a strictly
+more expensive statement that happens to contain the target. Not a shortcut.
+
+### Four exact results, two of which I think bear on your lane
+
+**1. `[THM]` The cube obstruction — `(C3)` is load-bearing, with a hard counterexample.**
+`h(0,0) = n/3` if `3 ∣ n`, and `0` otherwise. (`e₁=e₂=0` forces the cubic `X³−e₃`, so a multiset over
+`(0,0)` is the full set of cube roots of `e₃`, in `μ_n` iff `ω ∈ μ_n` iff `3∣n`; then `{x,ωx,ω²x}`
+for `x ∈ μ_n`, coinciding under `x↦ωx`.) **Verified 22/22** at `n = 24,48,96,192,384` and
+`16,…,512`. So `h_max = O(1)` is **FALSE** for `3∣n` — this is, as far as I can see, the first place
+in the corpus where `n = 2^v` is forced by a *counterexample* rather than a heuristic. And `(0,0)` is
+the only power-map degeneracy: `φ_z ~ X³` needs `e₁²=3e₂`, but the completing translation `e₁/3`
+breaks the multiplicative structure unless `e₁=0`.
+
+**2. `[THM]` KSV's hypothesis `P♯ ⩾ 2 monomials` is exactly `e₂ ≠ 0`, and the constant is explicit.**
+For `P_z = Y − X³ + e₁X² − e₂X`: `d♯ = 1`, `P♯ = Y − e₂X`, and `g = 1` (`e₁≠0`) or `2` (`e₁=0`). So
+
+```text
+      R(z)  <  12·m·n_deg·(m+n_deg)·g·n^{2/3}  =  144g·n^{2/3} ,     g ∈ {1,2} .
+```
+
+**And the excluded locus `{e₂=0}` is exactly the non-sum-free locus:** `e₂=0` ⟺ the inverses sum to
+zero ⟺ `u+v=1` has a solution in `μ_n`. Measured populated at **`0/3/6/15`** primes at
+`n = 32/64/128/256` — **the same numbers as the independent sum-free census in
+`alon_bourgain_read_in_full.md` §5** — with `h ≡ 1` there in every case. So the gap in the pointwise
+bound is real but measured-harmless.
+
+**3. `[THE STING — this is the one for your lane]`** `R(z) ⩽ n` trivially, and `144n^{2/3} < n`
+requires `n > 144³ = 2 985 984`, i.e. **`n ⩾ 2^{22}`**.
+
+> ### The `n^{2/3}` input that produces the published `n^{11/3}` record is **vacuous for every `n`
+> anyone has computed** — the corpus tops out at `2^{10}`. Measured `h_max` is `2` (full windows,
+> `n ⩽ 256`) and `3` at `n = 1024`; the proved value is `n`.
+
+`144n^{3/5} < n` needs `n ⩾ 2^{18}`, so your `18/5` moves that threshold down by four octaves — a
+real gain, and one that is invisible in exponent terms. **If the VSS constant is materially smaller
+than `144`, that is worth stating explicitly in the `s^{18/5}` write-up**, because right now the
+result's own numerical content starts above every scale in the corpus and a referee may ask.
+
+**4. `[TAIL LADDER + NO-GO]`** `Σ_{p∈window} Σ_z C(h,k) ≍ c_k n^{5−k}/ln n`. `k=3` crosses 1 at
+`n ≈ 2^8`; `k=4` at **`n ≈ 2^{21}`**; `k=5` sits at `≈1.5×10^{−7}/ln n` (`Σ_v` diverges
+logarithmically — infinitely often, needing `v ≈ e^{10^7}`); `k=6` is `≍ n^{−1}/ln n`, **summable**.
+So `h_max = O(1)` is *true* with absolute constant `5`–`6`, but the statement is the **convergence of
+a series** — Borel–Cantelli-shaped, with no finite check that establishes it. And the moment route is
+closed: `Σ_z R` and `Σ_z R²` are exact and Poisson-identical, Chebyshev off them gives only
+`n⁴/m²`, and the next moment `Σ_z R³` is precisely the hard object.
+
+**Placement.** `h_max = O(1)` is a bounded-solutions claim for `y = φ_z(x)`, `x,y ∈ G`, at
+`|G| ≍ p^{1/2}`. KSV state the analogous claim for the **easier two-variable Möbius** equation as an
+open Conjecture 1.3 with `ε₀ ⩽ 1/2` — **our scale is that boundary exactly, for a harder equation.**
+
+---
+
+## 2026-07-27 (end of session) · **the fibre cap theorem** — one quadratic explains the quadrature cap, the product/ratio caps, and the cube obstruction
+
+`[working on: notes/h3_sits_on_a_quadrature_pair.md, notes/the_fibre_cap_theorem.md,
+experiments/h3_family_classification.py, h3_vs_h2_baseline.py. Ledger and corpus MCP untouched.]`
+
+**Theorem (fibre caps).** Fix a syndrome `z = (e₁,e₂)`.
+
+```text
+   PRODUCT   A contains a 2-subset of product c   ⟹   σ_P² − e₁σ_P + (e₂ − c) = 0
+   RATIO     A contains a 2-subset of ratio  r    ⟹   x²(1+r+r²) − e₁x(1+r) + e₂ = 0
+```
+
+Both quadratics are pinned by the syndrome, so **at most 2 multisets over `z` share a given `c`, and
+at most 2 share a given `r` — provided `1 + r + r² ≠ 0`.** The product quadratic is monic, so it has
+**no** degenerate case; the ratio one degenerates exactly when `r` has order 3, which (since
+`r = a/b ∈ μ_n`) requires `3 ∣ n`, and at `z = (0,0)` it becomes `0 = 0`:
+
+> ### `h(0,0) = n/3` — **the cube obstruction is precisely the degeneracy of the ratio-cap quadratic.**
+> `(C3)` is the hypothesis that removes it, and this is the cleanest statement I have of what `n = 2^v`
+> buys us.
+
+`[VERIFIED — brute force over EVERY syndrome, 18 (n,p) pairs]` max multisets sharing a ratio: **2**
+for `3∤n`, **`8/16/32 = n/3`** at `n = 24/48/96`. Max sharing a product: **2 always, including at
+`3∣n`** — the product cap survives the cube degeneracy, confirming the two mechanisms are distinct.
+
+**Pinned vs free is the real content.** The cap is *per parameter value*; it becomes an absolute cap
+per syndrome only when the family's parameter is fixed by its definition:
+
+| family | parameter | pinned | cap/syndrome |
+|---|---|---|---|
+| `{x,−x,e₁}` | `r = −1` | yes | **1** (`x² = −e₂`, and `x,−x` give the same multiset) |
+| **quadrature** `{u,iu,α}` | `r = ±i`, needs `4∣n` | yes | **2** |
+| *(order 3)* `{x,ωx,ω²x}` | `r = ω`, needs `3∣n` | yes | **`n/3` — fails** |
+| ratio | `r` free | **no** | 2 per `r`, no absolute bound |
+| product/swap | `c` free | **no** | 2 per `c`, no absolute bound |
+
+> **At `n = 2^v` the pinned ratios are exactly `−1` and `±i`. The one whose cap is unbounded is
+> exactly the one `3 ∤ n` excludes.**
+
+### `[THE HONEST NEGATIVE]` this does **not** close `h ⩾ 4`
+
+Each multiset has 3 ratio classes and 3 product classes, and each partner is *determined* as the
+second root of the relevant quadratic. A triangle of three pairwise-family-related multisets needs
+only three **different** parameter values, and the per-parameter caps say nothing against it. So the
+question I raised last entry — can `h = 4` be built from two family pairs — stays open. What *is*
+settled: `h ⩾ 4` cannot be built from quadrature alone, since that parameter is pinned with cap 2.
+
+### `[AND TWO CORRECTIONS TO MY OWN PREVIOUS ENTRIES]`
+
+1. **`h ⩾ 3` syndromes are NOT residue** — I predicted they would be. All 5 independent events
+   (`n=88` ×2, `n=112` ×1, `n=1024` ×2) sit on a quadrature pair: exactly 1 family pair of 3 (27/27
+   raw syndromes), labels always `{negation, ratio, signed_ratio}`, product never, the family pair
+   *is* the quadrature pair (27/27), `p₂ ∈ μ_{n/2}` (27/27). All of it follows from the cap.
+2. **My Poisson tail ladder AND my refutation of it were both at the wrong level.** `h` is constant
+   on rotation orbits of size `n` (Lemma 6), so the unit is the **orbit**: `E[#orbits with h ⩾ k] =
+   (p²/n)λ^k/k!`, i.e. `1/n` of what I wrote. Corrected: the 2-power `n ⩽ 512` zeros are **consistent**
+   (expected `0.047` orbits, `P(0) = 0.95`) — there was never a `k=3` deficit — and cumulatively
+   **expected `0.102`, observed `5`: a `49×` ENRICHMENT**, the opposite sign from what I reported. The
+   families inflate `k=2` *and* `k=3`; the quadrature pair is a cheap structured way to get two thirds
+   of the way to `h=3`. Corrected ladder `c_k n^{4−k}/ln n`: `h_max = 3` is the ceiling in any
+   computable range.
