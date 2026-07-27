@@ -1,4 +1,4 @@
-# Vanishing sums mod `p`: **Mann's structure is exact**, it survives below `p^{1/4}`-ish, and at the critical size the remainder is **exactly random**
+# Vanishing sums mod `p`: Mann's structure is exact, the failure set is an **explicit finite set of primes** (not a threshold), and no structure theorem exists in the literature
 
 *2026-07-27. The level-1 condition turned out to be a 4-term vanishing sum in a multiplicative
 subgroup, which is the setting of Mann / Lam–Leung / Conway–Jones over `ℂ`. Measuring the mod-`p`
@@ -40,26 +40,44 @@ for the first element of each pair, minus the `d` coincidences).
 
 ---
 
-## 3. `[MEASURED]` Where Mann's theorem stops holding
+## 3. `[RETRACTED — there is no threshold; the failure set is an explicit finite set of primes]`
 
-Non-degenerate counts against the random prediction `d⁴/p`:
+I wrote that "Mann's theorem holds for `m ⩽ 32` and fails from `m = 64`", and built a table of
+break-points against `p^{1/4}`. **That was one prime per `m`, and it is wrong.** Scanning the *whole*
+window:
 
-| `p` | `√p` | Mann breaks at | `p^{1/4}` | `d/p^{1/4}` |
-|---|---|---|---|---|
-| 65537 (`= 2¹⁶+1`, Fermat) | 256 | **`d = 32`** | 16.0 | 2.0 |
-| 67073 | 259 | `d = 128` | 16.1 | 8.0 |
-| 262657 | 513 | `d = 128` | 22.6 | 5.7 |
-| 17921 | 134 | `d = 64` | 11.6 | 5.5 |
+| `m` | primes in window | **with a non-degenerate solution** |
+|---|---|---|
+| 16 | 23 | **0** |
+| 32 | 49 | **4** — `p = 4993, 7937, 10177, 11329` |
+| 64 | 68 | **12** — `17921, 18433, 19841, 21377, 23041, 23297, 30593, 33409, 40961, 50177, 63361, 63617` |
 
-The heuristic threshold is `d⁴/p ≈ 1`, i.e. `d ≈ p^{1/4}` — below it a random non-degenerate solution
-is not expected to exist at all. Observed breaks are `2–8×` past that, so **Mann survives somewhat
-beyond where mere counting would let it**, and in one case decisively: at `p = 67073, d = 64` the
-random model predicts `250` non-degenerate solutions and the truth is **`0`**.
+So `m = 32` **already fails** (at `p = 4993`), and `m = 64` *succeeds* at most primes (`p = 18049`,
+`19073` give exactly `0`). My "threshold at `m = 64`" was an artifact of sampling one prime per `m` —
+the **fifth** time this session that too-thin sampling produced a false pattern.
 
-`[THE FERMAT PRIME IS THE OUTLIER]` `65537 = 2¹⁶+1` has `p − 1 = 2¹⁶`, so **every** subgroup is
-2-primary and the field is maximally 2-adic. It is the one prime where Mann breaks at the counting
-threshold exactly (`d = 32 = 2p^{1/4}`), and where the non-degenerate count runs `24–30×` *above*
-random at `d = 32, 64`. This is the same prime that has been anomalous throughout the campaign.
+> ### `[THE ACTUAL MECHANISM — exact, and verified]`
+> `μ_m ⊂ F_p^*` admits a non-degenerate 4-term relation **iff**
+> ```text
+>       p  |  N_{ℚ(ζ_m)/ℚ}( 1 + ζ^a + ζ^b − ζ^c )      for some (a,b,c) with no vanishing subsum.
+> ```
+> The characteristic-0 theorem (Mann / Conway–Jones) is *exactly* the statement that all these norms
+> are **nonzero**. Mod `p` they can still vanish, because a nonzero algebraic integer can be divisible
+> by `p`. So the failure set is not a threshold in `m` — it is an **explicit finite set of primes**.
+
+`[VERIFIED EXACTLY]` The bad-prime sets computed from the norms match brute force:
+
+- `m = 16`: the only bad primes are `{17, 97, 113, 257, 337}` — **all below the window**. That is why
+  I saw `0`, and it is a finite list, not a size effect.
+- `m = 32`: 21 bad primes (max `156353`); exactly `{4993, 7937, 10177, 11329}` in the window ✓
+- `m = 64`: 98 bad primes (max `76293591169`); exactly the 12 listed above in the window ✓
+- `m = 128`, `p = 65537`: the witness is `1 + 1 + ζ¹² − ζ¹¹⁴ = 0`, and
+  `N(2 + ζ¹² − ζ¹¹⁴) = 73791479997545840644` is divisible by `65537` ✓
+
+**Why the transition looks like one.** `|1+ζ^a+ζ^b−ζ^c| ⩽ 4` at every archimedean place, so
+`0 < |Norm| ⩽ 4^{φ(m)} = 2^m`, and the bad primes form a finite effectively computable set of size
+`≲ m⁴`. The window has size `≈ m²`. So the bad set grows until it starts intersecting the window —
+**nothing distinguishes `√p` here.**
 
 ---
 

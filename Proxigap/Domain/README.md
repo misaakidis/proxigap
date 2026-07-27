@@ -1,0 +1,123 @@
+# `Proxigap/Domain/` — the smooth-domain formalization
+
+*The domain definition and everything the corpus has established about
+`Λ_max`, machine-checked. Standard axioms, zero `sorry`, green under
+`lake build`.*
+
+The rest of `Proxigap/` formalizes the **protocol** layer of ePrint 2026/680 —
+proximity gaps, correlated agreement, the Johnson bound, the certified attack
+instances. This directory formalizes the **arithmetic** layer underneath it:
+the object the grand challenge is actually about, and the structure the corpus
+has found in it.
+
+## Start here
+
+`Basic.lean` is the domain definition; nothing else in this directory
+introduces an object. It fixes
+
+```text
+    μ_n = {1, g, …, g^{n−1}} ⊂ F ,          n = 2^v,  g a primitive n-th root
+    p_r(M) = Σ_{a ∈ M} a^r ,   E_w(M) = (p_1(M), …, p_w(M))
+    Λ_max(m, w) = max_z #{ M ⊆ μ_n : |M| = m, E_w(M) = z }
+    block d j = g^j · μ_d ,    B = n/d ,    d₀(w) = least power of 2 > w
+    IsPTE w A B : A, B disjoint, equinumerous, p_r(A) = p_r(B) for r ≤ w
+```
+
+Two design commitments make the downstream proofs work: the domain is a
+`structure` carrying a **named generator** (the block decomposition is a
+statement about `g`, not about "some subgroup"), and the characteristic
+hypothesis `∀ k ≤ w, (k : F) ≠ 0` is carried **explicitly where used** rather
+than assumed globally, so char 0 and char > w are one theorem.
+
+## Module map
+
+| module | theorem | corpus claim |
+|---|---|---|
+| `Basic` | the domain, `E_w`, `Λ_max`, blocks, PTE pairs | `OBJ.CODE` |
+| `Vanishing` | `p_r(g^j μ_d) = 0` for `d ∤ r`; `E_w(block) = 0`; seed invariance | `MILE.SEED.SANDWICH` |
+| `Duality` | `Λ_max(m,w) = Λ_max(n−m,w)` **exactly** | `MILE.DUALITY` |
+| `PTE` | collision ⟺ PTE pair; floor `a ≥ w+1`; BCH `2a ≥ w+2`; the balanced constraint doubles it | `MILE.PTE`, `MILE.PTE.FOURIER` |
+| `Condensate` | `C(B,t) ≤ Λ_max(t·d, w)`; `4^t < t·Λ_max` at `B = 2t` | `MILE.SEED.SANDWICH`, `CAP.FALSE` |
+| `Elimination` | `E_w` injective on sets of size `≤ w`; `Λ_max ≤ B·2^{(B−1)d}` | `IT.INJECTIVITY`, `MILE.TBLOCK` |
+| `Energy` | `Σ_z h_z = C(n,m)`; `Λ_max^r ≤ Σ h_z^r`; the tail split | `REFRAME.NOMAX`, `T3.MOMENT.BAR`, `SA.TAILSPLIT`, `GAP.SA.TO.C1` |
+| `Locator` | `E_w(M) = E_w(M') ⟺ deg(σ_M − σ_{M'}) < k` — a fibre is a coset of `RS_k`; and `e ⇒ p` unconditionally | `notes/THE_MECHANISM.md` |
+| `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
+| `Instances` | `μ₁₆ ⊂ F₁₇`, `μ₃₂ ⊂ F₉₇`, and the condensate realised on both | — |
+
+## The four results worth naming
+
+**Complement duality is exact** (`Smooth.lambdaMax_compl`). Because
+`p_r(μ_n) = 0` for `1 ≤ r < n`, complementation is a syndrome-negating
+bijection of fibres. So the list problem at rate `ρ` *is* the list problem at
+`1 − ρ − 2γ`. The corpus had this as a measured coincidence over 32 sweep
+points; it is now a theorem with no hypothesis beyond `w < n`.
+
+**The collision problem is a PTE problem, and its floor is Newton's**
+(`Ew_eq_iff_isPTE`, `IsPTE.card_ge`). Two `m`-subsets collide iff their
+symmetric difference is a Prouhet–Tarry–Escott pair of degree `w` on `μ_n`, and
+any such pair has size `≥ w + 1`. `pte_floor_beats_bch` states the corpus's
+`[FINDING]` as a theorem: the coding bound (`eq_zero_of_moments_vanish`, the
+RS/BCH minimum distance, proved directly by a locator-polynomial argument)
+gives only `2a ≥ w + 2`, so the balanced `{−1,0,1}` constraint is worth exactly
+a factor two — and it is the only place the group structure of `μ_n` enters.
+
+**The condensate is free, and exponential** (`choose_le_lambdaMax`,
+`lambdaMax_exp_lower`). Unions of full blocks give `C(B,t)` members of the
+fibre over `0` in *every* instance, with no arithmetic input. At the middle
+`t = B/2` that is `> 2^B/B`. This is the unconditional shadow of `CAP.FALSE`:
+the grand challenge is not open up to capacity — it is open in a *window*,
+whose upper end this closes.
+
+**The ℓ²/ℓ^∞ gap is exactly two inequalities** (`lambdaMax_pow_le_moment`,
+`moment_le_lambdaMax_mul`). `Λ_max^r ≤ Σ_z h_z^r ≤ Λ_max^{r−1}·C(n,m)`, and
+nothing else. `GAP.SA.TO.C1` — the record that an ℓ² programme cannot deliver
+an ℓ^∞ target — is that pair of statements and the `r`-th root between them.
+
+**A fibre is a coset of the Reed–Solomon code** (`Ew_eq_iff_degree_sub_lt`).
+Two `m`-subsets share a syndrome iff their locators differ by a polynomial of
+degree `< k = m − w`. So the fibre is a `k`-dimensional affine family of monic
+degree-`m` polynomials intersected with the completely-split-over-`μ_n` locus —
+`notes/THE_MECHANISM.md` as a theorem. The proof needed the *unconditional*
+half of Newton–Girard (`psum_eq_of_esymm_eq`), which the corpus asserts and had
+never proved.
+
+## What is deliberately *not* here
+
+* The **upper** half of the seed sandwich, `Λ_max ≤ 2^B·Ψ`. It needs
+  uniqueness of the seed decomposition, which is not formalized. Only the
+  `Λ₀ ≤ Λ_max` half is proved.
+* The **averaging** step of `t`-block elimination ("the `t` least-occupied
+  blocks hold `≤ ⌊tm/B⌋` points"). `card_fibre_le_of_selector` takes the
+  low-occupancy block set as an explicit selector, and `exists_light_block`
+  discharges it for `t = 1` (`IT.INJECTIVITY`). General `t` needs a
+  double-counting lemma over `powersetCard` that is not written.
+* The step from `Locator.lean` to the actual list-decoding quantity
+  `|Λ(RS, δ, f)|`. See `G-DICT` in `GAPS.md` — this is the programme's
+  load-bearing seam and it has no proof anywhere.
+* Anything `MEASURED`. `CondensateExact` and `OnlyBlocksBelow` are
+  **definitions** in `Targets.lean`, not theorems — the census that supports
+  them is `experiments/pte_on_mu_n.py`, and it is evidence, not a proof.
+
+## Relation to ArkLib
+
+[Verified-zkEVM/ArkLib](https://github.com/Verified-zkEVM/ArkLib) formalizes
+the *protocol* side — IOPs, oracle reductions, the FRI/STIR machinery and its
+soundness arguments — over the same Lean 4 / mathlib base. The two are
+complementary and meet at the list-size bound: ArkLib's soundness statements
+consume a bound on `|Λ(C, δ, f)|`, which is exactly what `Λ_max` here is. The
+`Proxigap.Challenges` / `Proxigap.ProximityGap` layer already states the 680
+challenge predicate in that consumable form; this directory is the arithmetic
+that would supply it above Johnson.
+
+## Registers
+
+`INSIGHTS.md` — what formalizing taught us that the prose did not say.
+`GAPS.md` — what this directory does *not* establish, by severity.
+
+## Building
+
+```bash
+source "$HOME/.elan/env"
+lake exe cache get      # mathlib oleans; required before the first build
+lake build              # builds everything, including this directory
+```

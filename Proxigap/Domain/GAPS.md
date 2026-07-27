@@ -1,0 +1,166 @@
+# Gap register — what `Proxigap/Domain/` does *not* establish
+
+*Running register of the limitations of this formalization, and of the
+approach it embodies. A green `lake build` proves the theorems; it says
+nothing about whether the theorems are the ones that matter. This file is the
+list of places where they might not be. Companion log of what was learned:
+`INSIGHTS.md`.*
+
+Severity: **S** = seam (breaks the connection to the stated problem),
+**M** = missing proof of something believed true and provable,
+**L** = limitation of scope, recorded so it is not mistaken for coverage.
+
+---
+
+## `G-DICT` **[S]** — the list-decoding dictionary is asserted, not proved
+
+**The gap.** Everything in this directory is about
+
+```text
+    Λ_max(m, w) = max_z #{ M ⊆ μ_n : |M| = m, E_w(M) = z } ,
+```
+
+and the 680 grand challenge is about `|Λ(C, δ, f)|`, the number of codewords
+within distance `δ` of a received word. `objects.md` line 18 calls `Λ_max` a
+"reparameterization of the list face **[exact]**"; `notes/core_object.md`
+attributes the identification to "the interpolation/Prony bijection". **No
+proof of that bijection exists in the corpus, and none exists here.**
+
+**What is proved.** `Locator.lean` establishes the step the corpus's
+`notes/THE_MECHANISM.md` actually argues:
+
+```text
+    E_w(M) = E_w(M')   ⟺   deg(σ_M − σ_{M'}) < k ,        k = m − w ,
+```
+
+so a syndrome fibre is exactly a coset of `RS_k` inside the monic degree-`m`
+polynomials, intersected with the completely-split-over-`μ_n` locus. This is a
+real Reed–Solomon statement, and it makes the "linear family meets the
+totally-split locus" picture precise.
+
+**What is not proved.** The step from that to a list of codewords near a
+*received word*. These are different combinatorial objects: the fibre is about
+**splitting of locators**, the list is about **agreement of values**. The
+natural route is coset weight distribution — `|Λ(C,δ,f)|` counts low-weight
+vectors in the coset `f + C`, and for a `0/1` vector supported on `M` the RS
+syndrome is exactly `(p_j(M))_j` — but that route delivers the *`0/1`-support
+sub-count* of the coset weight distribution, not the full list size, and the
+gap between them is not addressed anywhere.
+
+**Why it matters.** This is the single load-bearing seam of the programme. If
+it is exact, everything here is about the prize. If it is exact only up to a
+factor, every constant in the corpus moves. If it is not exact, `Λ_max` is a
+well-studied proxy and the corpus should say so. It is the highest-value thing
+to settle and it is cheap to settle *negatively* (one counterexample).
+
+**Status.** Open. Not attempted by the corpus; flagged here for the first time.
+
+---
+
+## `G-SANDWICH` **[M]** — only the lower half of the seed sandwich is proved
+
+`MILE.SEED.SANDWICH` claims `Λ₀^gen ≤ Λ_max ≤ 2^B · Ψ`. Only
+`Λ₀ ≤ Λ_max` is formalized (`Condensate.choose_le_lambdaMax`). The upper half
+needs **uniqueness of the seed decomposition** — that every `M` factors
+uniquely as (union of full blocks) ⊔ (block-free seed) — which is a Finset
+partition argument that is not written. Believed routine.
+
+Consequence: `Targets.PolySeedMultiplicity` is currently a *definition* with
+no proved implication to `PolyLambdaMax`. The reduction "the milestone at
+`B = 4` is exactly `Ψ ≤ poly(n)`" is therefore **not** available in Lean.
+
+---
+
+## `G-AVERAGING` **[M]** — general-`t` block elimination is conditional
+
+`card_fibre_le_of_selector` proves `Λ_max ≤ C(B,t)·2^{(B−t)d}` **given** a
+rule that picks, for each `M`, a set of `t` blocks meeting `M` in `≤ w`
+points. `exists_light_block` discharges that for `t = 1` (`IT.INJECTIVITY`).
+
+General `t` needs: *among `B` numbers summing to `m`, some `t` of them sum to
+`≤ ⌊tm/B⌋`.* Provable by double counting over `powersetCard` (each index lies
+in `C(B−1,t−1)` of the `C(B,t)` subsets) or by induction on the minimum. Not
+written. So `MILE.TBLOCK` is formalized as an implication, not as the theorem.
+
+---
+
+## `G-ASYMPTOTIC` **[L]** — `CAP.FALSE` is proved as an inequality, not a separation
+
+`lambdaMax_exp_lower` proves `4^t < t · Λ_max(t·d, w)` when `B = 2t`. Reading
+that as "`Λ_max` is not `poly(n)` near capacity" needs `2^{n/d} > C·n^k`
+eventually, which is not formalized. The theorem is exactly as strong as
+stated and no stronger; the asymptotic reading is a human step.
+
+---
+
+## `G-MULTISET` **[L]** — `Exc` and `Conj:SA` are about multisets, this is about sets
+
+`Energy.lean` proves the census identity, the moment barrier and the tail
+split for the fibres of `E_w` on **`m`-subsets**. The corpus's `Exc`, `T`,
+`h_max` and `Conj:SA` live on **3-multisets of `μ_n`** with syndrome
+`(e_1, p_2)`. The statements transfer — nothing in the proofs uses
+distinctness — but the transfer is not written, so `SA.TAILSPLIT` and
+`REFRAME.NOMAX` are formalized *for the subset census*, which is not literally
+the object those claims are about.
+
+---
+
+## `G-CHAR` **[L]** — the characteristic hypothesis is never discharged
+
+Every upper bound carries `∀ k, 1 ≤ k → k ≤ w → (k : F) ≠ 0`. For the prize
+parameters (`p ≈ 2^{200}`, `w ≤ n ≤ 2^{30}`) it is free, but no instance in
+`Instances.lean` discharges it, so no *concrete* upper bound is derived
+end-to-end. A `Fact (p.Prime)` + `w < p` instance would close this in a few
+lines and is worth doing before any headline claim cites a numeric bound.
+
+---
+
+## `G-SMOOTH` **[M]** — `Smooth` is not connected to `IsSmoothDomain`
+
+`Proxigap.Code.IsSmoothDomain` is 680 Definition 2.12 (a multiplicative coset
+of a 2-power subgroup). `Proxigap.Domain.Smooth` is the same object with a
+named generator. There is no theorem `Smooth F → IsSmoothDomain F D.pts`, so
+the Domain layer and the 680 definitions layer are formally unrelated even
+where they agree. Cheap to fix.
+
+---
+
+## `G-FOURIER` **[L]** — the PTE Fourier form is in moment coordinates only
+
+`MILE.PTE.FOURIER` describes `Φ = 1_A − 1_B` as a balanced `{−1,0,1}` codeword
+of the cyclic code over `Z/n` with roots `h^0…h^w`. What is proved
+(`eq_zero_of_moments_vanish`) is the equivalent *moment* statement over `F`.
+The literal cyclic-code picture — `F[X]/(X^n − 1)`, exponent coordinates,
+`Φ_{j,j'}(X) = (X^j − X^{j'})(1 + X^B + …)` — is not formalized, so the
+"balanced constraint doubles the BCH bound" theorem is about the moment form.
+Equivalent, but a reader wanting the coding-theoretic statement will not find
+it.
+
+---
+
+## `G-MEASURED` **[L]** — nothing `MEASURED` became a theorem, and that is not an accident
+
+`CondensateExact` (`Λ_max = Λ₀^gen` throughout the strip) and
+`OnlyBlocksBelow` (no non-block PTE pair below the block size) are
+**definitions** in `Targets.lean`. The evidence for them is
+`experiments/pte_on_mu_n.py` and `experiments/milestone_B4_lambda_max.py` at
+`n ∈ {16, 32}` — and `notes/MILESTONE_B4_FIRST_MEASUREMENT.md` states plainly
+that the measurement **cannot be extended by brute force** (`n = 64` needs
+`C(64,9) ≈ 2.7×10^{10}` at the cheapest strip point).
+
+Recorded here because a formalization directory is exactly the kind of artifact
+that gets read as "so this is all proved now". It is not. The open problem is
+open, at the same place it was, and this directory has changed nothing about
+its difficulty — it has changed what is available to build on and what is
+known to be a dead end.
+
+---
+
+## `G-ARKLIB` **[L]** — no connection to ArkLib
+
+[Verified-zkEVM/ArkLib](https://github.com/Verified-zkEVM/ArkLib) formalizes
+the protocol side (IOPs, oracle reductions, FRI/STIR soundness) on the same
+mathlib base, and consumes list-size bounds of exactly the shape
+`Proxigap.Challenges` states. Nothing here imports it, and no compatibility of
+the two `ReedSolomon` definitions has been checked. Until that is done, "this
+plugs into ArkLib" is an aspiration.

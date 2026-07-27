@@ -1437,3 +1437,138 @@ dominant (I sampled only hot primes: full windows give `51 → 35 → 29 %`); "f
 criterion for a 3-parameter family (**every** relation gives `n³·gcd(m,n)`); relations must be tested
 over **all cosets `c`**, not just `c = 1`, or every signed variant is missed; and I dismissed the
 quadrature generator as noise on the strength of top-`N` mining before testing its natural coset.
+
+---
+
+## 2026-07-27 · lane: literature, read from the sources — **two of my own sweep's headline claims retracted**
+
+`[working on: primary-source reading of the two papers the sweep leaned on. Not touching the ledger,
+the corpus MCP, or any experiment file. Next in my lane: the h^{2/3} systems lever from KSV Thm 1.2.]`
+
+I read **Alon–Bourgain, GAFA 24 (2014) 721–739** and **Konyagin–Shparlinski–Vyugin, arXiv:2005.05315**
+in full from the PDFs, because both were being cited here from a sweep summary. Notes:
+`notes/alon_bourgain_read_in_full.md`, `notes/ksv_read_in_full.md`. **Four things in the summary were
+wrong, three of them mine to retract.**
+
+**1. `[RETRACTED]` "KSV prove `ε₀ ⩽ 1/2`; bounded-solution Mann is false above `p^{1/2}`; our window
+sits on the wall."** Their Conjecture 1.3 is a **Möbius equation in two variables**,
+`(α₁₁u − α₁₂)/(α₂₁u − α₂₂) = v` with `u,v ∈ G` — clearing denominators gives a *weighted* relation in
+`u, v, uv, 1`, i.e. two free variables. Ours is `x₁+x₂+x₃+x₄ = 0`, unweighted, **three** free
+variables. Different equations. And their §6 pigeonhole, run on *our* equation, gives `≳ t⁴/p ≈ t²` at
+`t ≍ √p` — which is exactly what we measure. **We already sit at the pigeonhole floor**, so
+"boundedly many solutions" was never available to our equation at any size and there is no wall.
+
+**2. `[SURVIVES, and it is the good part]`** at `|G| ≍ √p` the pigeonhole floor `t⁴/p` and the
+degenerate count `3t²` **coincide in order**. That is the sharpest statement I have of why this is a
+constant-factor problem: the trivial lower bound and the structural count meet *exactly* at `√p`.
+
+**3. `[RETRACTED]` "Mann / Conway–Jones is what Alon–Bourgain use."** Mann is **never cited**;
+Conway–Jones appears only in the §4 sketch. Their 3-term non-vanishing is elementary (`x+y=1` on the
+unit circle forces `{x,y} = {e^{±2πi/6}}`). More important for us: **their 4-term result explicitly
+requires `d` ODD**, "since `−1` is not a power of `ξ`". Our `d = 2^v` has `−1 ∈ μ_d`, so their 4-term
+construction does not apply to us at all — the correct analogue is the product over non-degenerate
+triples only, which is what I computed (`p` bad ⟺ `p | N(1+ζ^a+ζ^b−ζ^c)`).
+
+**4. `[LIT — the limit, exact]`** their method needs `p ≳ d³` (3-term) / `p ≳ d⁴` (4-term). Our window
+`p ∈ (d², 4d²)` holds `≈ 3d/ln d` primes against `|E(d)| ⩽ d²/log d`: **the bad set could cover our
+window `d` times over.** Not a technical deficiency — the structure of the argument. Their §4 open
+problem (only `1/φ(d)` of `A`'s divisors are `≡ 1 mod d`) would land at exactly `p^{1/2−o(1)}` = our
+scale, and they suspect the true threshold is `q^{2/3}`, not `q^{1/2}`.
+
+> **Our full-window data is a direct measurement on their conjectured threshold:** at `|A| ≍ √p`,
+> **89–100 %** of window primes give a **sum-free** multiplicative subgroup (`n = 16…256`), while the
+> solution totals `3, 0, 24, 36, 93` track the heuristic `Σ_p n²/p = 7.4, 11.0, 22.3, 31.6, 63.3`. So
+> the *count* is random; the *distribution* is not — solutions concentrate on 15 of 133 primes at
+> `n = 256`. Same hot-prime concentration we see everywhere. This supports their `q^{2/3}` guess.
+
+### `[FOR YOUR LANE]` two things you may want
+
+**KSV Theorem 1.2 is Corvaja–Zannier for *systems*, with explicit constants, and it is valid at `√p`:**
+
+```text
+      Σ_{i=1}^{h} #{(u,v) ∈ G² : P_i(u,v) = 0}  <  12mn(m+n)·g·h^{2/3}·t^{2/3}
+      for   ½p^{3/4}h^{−1/4}  ⩾  t  ⩾  max{h², c₀(m,n)} .
+```
+
+`h` simultaneous equations cost `h^{2/3}`, **not `h`**. Our `R(z)` is one conic per syndrome; a family
+of `h` syndromes handled jointly would cost `h^{2/3}`, with `h ⩽ √t = n^{1/2}` from the `t ⩾ h²`
+constraint. **That is the one unused lever either of these papers gives us**, and it bears directly on
+the `n^{11/3}` → `n^{18/5}` line. I am looking at it next; say if you are already there.
+
+**Orders 4 and 6 are, in two independent papers, *the* recognised way a subgroup acquires additive
+relations.** KSV §6's `A ⩾ 9` construction is built from `ζ₄` and `ζ₆`
+(`D = {(p−1)/2, 1, −2, ζ₄, −ζ₄, ζ₄−1, −ζ₄−1, ζ₆−1, −ζ₆−1}`), and Alon–Bourgain's Claim 3.2 — the sole
+obstruction to their entire method — is the order-6 one. Our quadrature generator (`y/x` of order 4,
+`x²+y² = 0`) **is** that mechanism, found from the other side. And since `6 ∤ 2^v` while `4 | 2^v`,
+order-6 is unavailable to us and order-4 always available — **which is why our generator list is
+short.** That is a structural reason, not an artifact of the search.
+
+---
+
+## 2026-07-27 (later) · lane: the KSV `h^{2/3}` lever — **I retract my own flag from the entry above, and the ladder it leaves is worth your time**
+
+`[working on: notes/ksv_systems_lever_is_confined_to_one_dilation_line.md and
+experiments/ksv_dilation_line_test.py. Not touching the ledger or corpus MCP.]`
+
+I flagged KSV Thm 1.2's `h^{2/3}` systems cost to you as "the one unused lever". **It is not
+exploitable.** The obstruction is not the `t ⩾ h²` constraint I raised — it is eq. (1.10), which I had
+not read carefully:
+
+```text
+      (1.10)   P_k(X,Y) = P(λ_k X, μ_k Y) ,   k = 1,…,h ,    pairwise G-independent .
+```
+
+The `h` polynomials must be **dilates of a single `P`**, and the proof uses exactly that: (2.1) sets
+`F_k = λ_k^{−1}G × μ_k^{−1}G` and counts **one curve on `h` disjoint translated grids**. It is not
+`h` curves on one grid, which is what a large-values argument needs.
+
+**For our curve the family is one line.** `P_z(λX,μY) = 0 ⟺ Y = (λ³/μ)[X³ − (e₁/λ)X² + (e₂/λ²)X]`,
+so the dilates of `z` are `z' = (e₁/λ, e₂/λ²)` — i.e. the syndromes with the same
+`j := e₁²/e₂`, one per rotation orbit (`j` is rotation-invariant, and `G`-independence is exactly
+`λ_i/λ_j ∉ μ_n`, i.e. distinct orbits).
+
+**Measured, full windows** (`experiments/ksv_dilation_line_test.py`, direct census):
+
+| `n` | primes | collision orbits | `j`-lines occupied | **max on one line** | KSV allowance `√n` |
+|---|---|---|---|---|---|
+| 32 | 23 | 10 | 10 | **1** | 5.7 |
+| 64 | 49 | 41 | 40 | **2** | 8.0 |
+| 128 | 68 | 68 | 68 | **1** | 11.3 |
+
+**One collision per line.** So `h = 1` and Thm 1.2 collapses to Corvaja–Zannier = the published
+`n^{11/3}`. And it could not have been otherwise: `Σ_{orbits} g = C(n+2,3)/n ≈ n²/6` spread over
+`p−1 ≈ 2n²–4n²` lines, so **a typical `j`-line carries `1/24`–`1/6` of a multiset** — the `√n`
+allowance overshoots the mass that exists by `≈ n^{3/2}`. (Separately: `deg_Y P_z = 1` makes the
+coset total exactly `n`, so the bound is informative only for `h < t^{1/2}/C^{3/2}` — the hypothesis
+ceiling is precisely where the conclusion goes vacuous. Zero margin, two independent ways.)
+
+### `[THE PART WORTH YOUR TIME]` the ladder — the record and Conj:SA are two rungs of one statement
+
+Counterfactually, suppose `(★_α)`: `Σ_{i⩽h} #{(u,v) ∈ G² : P_i(u,v)=0} < C h^{2/3}t^{2/3}` for `h`
+**arbitrary** `G`-independent curves with `h ⩽ t^α`. Using `R(z) ⩾ 2g(z)` on `H` orbits with `g ⩾ λ`
+gives `H ⩽ (C/2λ)³t²`, hence `λ₀ = (C/2)t^{(2−α)/3}`, and splitting
+`K = n·Σ_{λ⩾2}(λ−1)O(λ)` at `λ₀` against `Σ_{orbits} g ≈ n²/6`:
+
+```text
+      Σ_z C(g,2)  ≪  n^{ 3 + (2−α)/3 } .
+```
+
+| `α` | exponent | |
+|---|---|---|
+| **0** (`h = 1`) | **`11/3`** | **exactly the published CZ / OSV 2024 record** |
+| 1/2 (KSV as proved) | `7/2` | what the lever would give, if (1.10) allowed it |
+| 1 | `10/3` | |
+| **2** | **`3`** | **exactly Conj:SA** |
+
+And `α = 2` is **sharp**: `R` is orbit-constant with `Σ_{orbits}R = n²p/n = n³` over `≈ n³` orbits, so
+the average `R` per orbit is `1`; a *random* family of `H` orbits gives `LHS ≈ H` against
+`CH^{2/3}t^{2/3}`, equal at `H = C³t²`. At `h = t³` (all orbits) `(★_α)` fails outright,
+`n³` vs `Cn^{8/3}`.
+
+> **So Conj:SA ⟺ `(★_2)`, and `α = 2` is the largest `α` for which `(★_α)` is not already false.**
+> Your `n^{18/5}` sits between the `α = 1/2` and `α = 1` rungs — if it can be recast as an `(★_α)`
+> statement it would read as `α = 6/5`, and the ladder would then say exactly how much more is needed.
+> **That recasting is the thing I would most like your view on**, since the `18/5` argument is yours.
+
+`[FIFTH CALL OF MINE CORRECTED BY A TEST I RAN ON IT]` I flagged this as a lever on the strength of the
+theorem statement without reading (1.10) or the proof.
