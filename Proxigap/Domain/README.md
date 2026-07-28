@@ -59,6 +59,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Thin` | **beating the ghost**: an agreement class has its differences in a smaller space, so occupancy recurses on dimension — `\|Λ\|·(n−e−z)^d ≤ (n−z)^d`, past Johnson, one factor per dimension | `THIN.DIMENSION.RECURSION`, `G-TERWILLIGER` |
 | `Depth` | **the dimension bound `d + z ≤ k`**, sharp, proved combinatorially by peeling — and feeding it back reproduces `WorstCase`'s packing bound *exactly* | `DEPTH.DIMENSION.SHARP`, `G-TERWILLIGER` |
 | `Triple` | **the third moment** — the first constraint the sphere profile cannot see; the degenerate manifold splits at `t = K^{3/2}·n`, and generic triples reach `δ < 0.370` against Johnson's `0.293` | `TRIPLE.MOMENT.SPLIT`, `G-TERWILLIGER` |
+| `Variance` | every bound here is a contraction of **one** incidence tensor `M[x,c]`; contracting over *positions* gives Johnson, over *codewords* gives packing — and the metric relating the two indices is the DFT | `VARIANCE.TWO.CONTRACTIONS`, `G-TERWILLIGER` |
 | `FirstMoment` | the **`w = 0` Fourier term**: `Σ_f \|Λ\| = \|C\|·V`, a refutation with no construction | `FOURIER.FIRST.MOMENT`, `G-FOURIER` |
 | `Lower` | **Johnson as the real lower end** — per code, interleaved — and why the budget cannot move it | `LOWER.JOHNSON.SATURATED` |
 | `Ladder` | the **ST20 rungs** as the shape of the open window; rung `L = 2` is **false** wherever the field is small relative to `C(n,r)` — by counting, no search | `ST20.LADDER.L2.UNTESTABLE`, `ST20.LADDER.L2.FALSE.SMALLQ` |

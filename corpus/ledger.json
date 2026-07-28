@@ -4145,6 +4145,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "VARIANCE.TWO.CONTRACTIONS": {
+      "id": "VARIANCE.TWO.CONTRACTIONS",
+      "statement": "EVERY BOUND IN THIS DIRECTORY IS A CONTRACTION OF ONE INCIDENCE TENSOR, AND WHICH INDEX YOU CONTRACT DECIDES WHICH BOUND YOU GET. The object is M[x,c] = [c(x) = f(x)] with x in mu_n and c in Lambda. It carries TWO INDEX TYPES: the POSITION index x, living in the codeword space F^{mu_n}, and the CODEWORD index c, living in the message space P_{<k}. In the vocabulary of variance a codeword is a vector and pushes forward, a parity check is a covector and pulls back; M is mixed, one index of each kind. THE TWO CONTRACTIONS. Coupling.sum_covMult_sq contracts over POSITIONS: sum_x N(x)^2 = sum_{c,c'} |A_c cap A_c'|, which is M^T M summed. Variance.sum_agreement_sq contracts over CODEWORDS: sum_c |A_c|^2 = sum_{x,x'} #{c : c(x) = f(x) and c(x') = f(x')}, which is M M^T summed. Same tensor, two traces, and neither identity is deeper than the other. WHAT DIFFERS IS WHAT CAN THEN BE BOUNDED: contracting over positions leaves pairs of CODEWORDS, bounded by the metric fact |A_c cap A_c'| <= k-1 - the Johnson route (COUPLING.FACET.NOGO, EXTREMAL.BALANCED, EMBEDDING.PSD.FAMILY, TRIPLE.MOMENT.SPLIT); contracting over codewords leaves k-subsets of POSITIONS, bounded by 'k points determine a codeword' - the packing route (G-WORSTCASE, DEPTH.DIMENSION.SHARP)",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "index-variance dictionary for the directory's bounds, with the missing codeword-side contraction proved",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT EXPLAINS WHY TWO FAMILIES OF BOUNDS COEXIST WITHOUT EITHER DOMINATING, AND IT SAYS WHICH ONE IS CLOSED. At rho = 1/2 and delta = 0.2 Johnson gives a constant while packing is exponential; at delta = 0.4 Johnson is vacuous while packing gives 2^{0.61n}. They are different because they contract DIFFERENT INDICES, not because one is weaker - so no amount of refining one will subsume the other. AND ONE SIDE IS FINISHED: DEPTH.DIMENSION.SHARP proved the peeling recursion telescopes to C(n,k)/C(n-e,k) exactly, so the position-side route has one answer and we have it; the codeword-side route is the open one, which is where TRIPLE.MOMENT.SPLIT now sits. THE METRIC THAT WOULD RELATE THEM: variance becomes index-raising only with a metric, and here the map between the two index types is the evaluation map P_{<k} -> F^{mu_n}, the Vandermonde on mu_n, which IS the DFT. So raising an index is the Fourier transform and Domain/Weyl.lean's Plancherel identity is exactly the statement that this metric is an isometry - which is why FirstMoment.lean and Delsarte.lean sit on the position side, Coupling.lean on the codeword side, and they still talk to each other. CAUTION RECORDED IN THE MODULE: Domain/Duality.lean's Lambda_max(m,w) = Lambda_max(n-m,w) is a THIRD pairing, code against dual code, and is NOT the covariant/contravariant duality of this module; the two must not be run together",
+      "lean": [
+        "Proxigap/Domain/Variance.lean: sum_agreement_sq (the codeword-side contraction). Its mirror is Proxigap/Domain/Coupling.lean: sum_covMult_sq. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "DEPTH.DIMENSION.SHARP",
+          "kind": "builds-on"
+        },
+        {
+          "to": "COUPLING.FACET.NOGO",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

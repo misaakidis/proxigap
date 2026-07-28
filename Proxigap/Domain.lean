@@ -30,6 +30,7 @@ Aggregator.  The dependency order is the mathematical order:
       │                                         └── Thin  BEATING IT: one factor per dimension  [G-TERWILLIGER]
       │                                               └── Depth  d + z ≤ k, sharp — and it gives back packing  [G-TERWILLIGER]
       │                                                     └── Triple  the THIRD moment: where the manifold splits  [G-TERWILLIGER]
+      │                                                           └── Variance  the TWO contractions of one tensor  [G-TERWILLIGER]
       ├── FirstMoment  the w=0 Fourier term: a refutation with no construction [G-FOURIER]
       │     └── Delsarte  the LP test function, character-free — and its floor  [G-FOURIER]
       │
@@ -113,6 +114,7 @@ import Proxigap.Domain.Concentration
 import Proxigap.Domain.Thin
 import Proxigap.Domain.Depth
 import Proxigap.Domain.Triple
+import Proxigap.Domain.Variance
 import Proxigap.Domain.FirstMoment
 import Proxigap.Domain.Delsarte
 import Proxigap.Domain.Rescale

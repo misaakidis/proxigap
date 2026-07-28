@@ -1082,6 +1082,46 @@ a prediction to be checked.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
+### Variance: the two contractions of one tensor
+
+**Answered 2026-07-28** by `Proxigap/Domain/Variance.lean`. Every bound here is a
+contraction of a single object — the incidence matrix of the list,
+`M[x,c] = [c(x) = f(x)]` — which carries **two index types**: the *position*
+`x ∈ μ_n` (codeword space, pushes forward) and the *codeword* `c ∈ Λ` (message
+space, pulls back). `M` is mixed, one of each.
+
+```text
+  Coupling.sum_covMult_sq   Σ_x N(x)² = Σ_{c,c'} |A_c ∩ A_{c'}|          (MᵀM)
+  Variance.sum_agreement_sq Σ_c |A_c|² = Σ_{x,x'} #{c : agrees at x, x'}  (MMᵀ)
+```
+
+Same tensor, two traces. What differs is what can then be bounded:
+
+* contract over **positions** → pairs of *codewords*, bounded by
+  `|A_c ∩ A_{c'}| ≤ k−1` — the **Johnson** route;
+* contract over **codewords** → `k`-subsets of *positions*, bounded by "`k` points
+  determine a codeword" — the **packing** route.
+
+**Neither dominates, and now we know why.** At `ρ = 1/2`, `δ = 0.2` Johnson gives
+a constant and packing is exponential; at `δ = 0.4` Johnson is vacuous and packing
+gives `2^{0.61n}`. They contract different indices — refining one will never
+subsume the other.
+
+**And one side is finished.** `DEPTH.DIMENSION.SHARP` proved the peeling recursion
+telescopes to `C(n,k)/C(n−e,k)` exactly, so the position side has one answer and
+we have it. The codeword side is the open one, which is where `Triple.lean` sits.
+
+**The metric.** Variance becomes index-raising only with a metric, and here the
+map between the index types is the evaluation map `P_{<k} → F^{μ_n}` — the
+Vandermonde on `μ_n`, i.e. the **DFT**. Raising an index *is* the Fourier
+transform, and `Weyl.lean`'s Plancherel identity says the metric is an isometry.
+That is why `FirstMoment` and `Delsarte` sit on the position side, `Coupling` on
+the codeword side, and they still talk to each other.
+
+**Caution.** `Duality.lean`'s `Λ_max(m,w) = Λ_max(n−m,w)` is a *third* pairing —
+code against dual code — **not** the covariant/contravariant duality here. The two
+must not be run together.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,

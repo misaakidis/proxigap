@@ -2671,6 +2671,31 @@ The habit: when many bounds agree on a number, ask what statistic they all
 factor through. The agreement is evidence about the *method*, and the way out is
 a quantity the statistic does not see.
 
+### Two families of bounds, two indices, and I had only written one contraction
+
+For a dozen modules I computed `Σ_x N(x)²` and its refinements without noticing
+that it is one of *two* traces of the same matrix. The incidence matrix
+`M[x,c] = [c(x) = f(x)]` has a position index and a codeword index, and they are
+not interchangeable: contracting over positions leaves pairs of codewords (bounded
+by the minimum distance — Johnson), contracting over codewords leaves subsets of
+positions (bounded by "`k` points determine a codeword" — packing).
+
+That is why the two families coexist without either dominating. At `δ = 0.2`
+Johnson is a constant and packing is exponential; at `δ = 0.4` it is the reverse.
+I had been treating that as an accident of the parameters. It is a consequence of
+contracting different indices, and no refinement of one will ever subsume the
+other.
+
+Writing the missing contraction took twenty lines and changed the map: the
+position side is **closed** (`Depth` proved peeling telescopes to the packing
+bound exactly), so all remaining freedom is on the codeword side, which is exactly
+where `Triple` sits. That is a much better statement of where to work than "beat
+Johnson".
+
+The habit: when a quantity is a sum over pairs, ask which index the sum is over
+and write down the other one. If both exist, they are different bounds, and you
+have probably only been using one.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*
