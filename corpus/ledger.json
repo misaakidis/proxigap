@@ -3884,6 +3884,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "COCYCLE.VACUOUS": {
+      "id": "COCYCLE.VACUOUS",
+      "statement": "THE COCYCLE IS REAL STRUCTURE ON THE Z's AND VACUOUS FOR THE BOUND, BECAUSE A COMMON BASE POINT MAKES TRANSITIVITY FREE. COUPLING.FACET.NOGO named the only surviving target at the lower end: improve the COEFFICIENT kappa in sum_{c != c'} |A_c cap A_c'| <= L(L-1) kappa, since no additive change can move a sign change. The structure proposed to reach it was the cocycle: the sets Z_{cc'} = {x : c(x) = c'(x)} satisfy Z_{cc'} cap Z_{c'c''} subset Z_{cc''}, and sharper, all three pairwise intersections of a triple are the SAME set (agreementSet_trans, agreementSet_inter_eq). That is transitivity of equality and it is genuinely not formal. BUT the coefficient multiplies |A_c cap A_c'| where A_c = agree(f,c) are agreements with a COMMON BASE POINT, and for those the cocycle says nothing: cocycle_of_basePoint proves (B1 cap B2) cap (B2 cap B3) = B1 cap B2 cap B3 for an ARBITRARY family of finite sets, with no code, no field and no transitivity in its proof. So every consequence the cocycle has for the A's it has for any three sets whatever. The reason is structural: at each point x, 'takes the same value at x' is an equivalence relation on the code, and the A_c for c in Lambda are all subsets of the SINGLE class containing f(x) - transitivity within one class is free. The cocycle bites only between different classes, i.e. only for codewords not all near a common word, which is exactly what the base-pointed bound never looks at",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "no-go: the transitivity structure carries no information about the base-pointed coefficient",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT CLOSES THE SUCCESSOR TARGET I NAMED ONE TURN EARLIER AND REPLACES IT WITH AN EXACT QUESTION. sum_covMult_sq_eq shows there is no slack to look for: the off-diagonal sum is an IDENTITY in the covering multiplicity, sum_{c != c'} |A_c cap A_c'| + sum_c |A_c| = sum_x N(x)^2, so any constraint expressible in the A's is a constraint on the distribution of N, and the cocycle imposes none. AXIOM EVIDENCE FOR THE VACUITY: cocycle_of_basePoint needs only [propext, Quot.sound] - NO Classical.choice - while every code-theoretic statement in the module needs all three; the identity is strictly cheaper than anything that could depend on the code. WHAT REPLACES IT: offdiag_le_of_pairwise_le restates the bound with kappa as an explicit parameter and offdiag_le_of_slack prices one unit - a SINGLE pair falling short of kappa improves the sum by 2 (counted in both orders), a uniform improvement to kappa-1 improves it by L(L-1). So the residual question is now completely explicit: can L codewords of RS[F, mu_n, k] have EVERY pair agreeing on exactly k-1 points of mu_n? That is a higher-order MDS question about mu_n - the same one Ladder.lean reaches from the ST20 side - and it is not a counting question. The counting is finished",
+      "lean": [
+        "Proxigap/Domain/Cocycle.lean: cocycle_of_basePoint, mem_agreementSet, agreementSet_trans, agreementSet_inter_eq, card_common_lt, sum_covMult_sq_eq, pairwise_le_of_lt_succ, row_le, row_le_slack, offdiag_le_of_pairwise_le, offdiag_le_of_slack. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "COUPLING.FACET.NOGO",
+          "kind": "builds-on"
+        },
+        {
+          "to": "ST20.LADDER.L2.UNTESTABLE",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

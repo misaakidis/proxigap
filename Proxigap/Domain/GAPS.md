@@ -696,6 +696,44 @@ point sets, so an improvement must use the arithmetic of `μ_n`: that
 subgroup**, which `Vanishing.lean` knows things about and `Coupling.lean` does
 not use. That is what is left of `G-TERWILLIGER`.
 
+### The cocycle, walked — and it is vacuous where the bound lives
+
+**Answered 2026-07-28** by `Proxigap/Domain/Cocycle.lean`. The structure is real:
+`Z_{cc'} ∩ Z_{c'c''} ⊆ Z_{cc''}`, and sharper, all three pairwise intersections of
+a triple are the *same* set (`agreementSet_trans`, `agreementSet_inter_eq`). It is
+transitivity of equality and it is not formal.
+
+**But the coefficient multiplies `|A_c ∩ A_{c'}|`, and those share a base point.**
+`cocycle_of_basePoint` proves `(B₁ ∩ B₂) ∩ (B₂ ∩ B₃) = B₁ ∩ B₂ ∩ B₃` for an
+**arbitrary** family of finite sets — no code, no field, no transitivity in the
+proof. So every consequence the cocycle has for the `A`'s it has for any three
+sets whatever. The reason is structural: at each `x`, "takes the same value at
+`x`" is an equivalence relation on the code, and the `A_c` are all subsets of the
+**single class** containing `f(x)`. Transitivity inside one class is free. The
+cocycle bites only *between* classes — codewords not all near a common word —
+which is exactly what a base-pointed bound never looks at.
+
+The axiom check corroborates it: `cocycle_of_basePoint` needs only
+`[propext, Quot.sound]`, **no `Classical.choice`**, while every code-theoretic
+statement in the module needs all three.
+
+And `sum_covMult_sq_eq` shows there was no slack to look for — the off-diagonal
+sum is an **identity**, `Σ_{c≠c'}|A_c ∩ A_{c'}| + Σ_c |A_c| = Σ_x N(x)²`, so any
+constraint expressible in the `A`'s is a constraint on the `N`-distribution.
+
+**What replaces it.** `offdiag_le_of_pairwise_le` restates the bound with `κ` as
+an explicit parameter, and `offdiag_le_of_slack` prices one unit: a **single**
+pair falling short improves the sum by `2`, a uniform improvement to `κ − 1` by
+`L(L−1)`. So the residual question is now exact —
+
+> can `L` codewords of `RS[F, μ_n, k]` have **every** pair agreeing on exactly
+> `k − 1` points of `μ_n`?
+
+That is a higher-order MDS question about `μ_n` — the same one `Ladder.lean`
+reaches from the [ST20] side. **The counting is finished.**
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
 **Two further bridges recorded but not walked** (`LIE.THREE.BRIDGES`): the ST20
 ladder is the list-decoding form of *higher-order MDS*, which is generic Schubert
 intersection in `Gr(k,n)` — and `μ_n`, being `ℤ/n`-symmetric, sits at a **fixed

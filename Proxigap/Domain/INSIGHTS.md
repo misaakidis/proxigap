@@ -2431,6 +2431,36 @@ magnitude. If it is a coefficient, stop improving the numerator. Everything that
 sits additively is dead on arrival, and knowing that before building it would
 have saved me the module — though not the no-go, which is the part worth having.
 
+### A base point that makes your bound possible also makes your structure free
+
+I proposed the cocycle as the successor target one turn after proving the
+additive family dead, and it is genuinely real structure: transitivity of
+equality on the sets `Z_{cc'} = {x : c(x) = c'(x)}` is not a formal identity, and
+the sharp form — all three pairwise intersections of a triple coincide — is a
+theorem about the code.
+
+It is also useless where I wanted it, for a reason I should have seen before
+building. The bound's coefficient multiplies `|A_c ∩ A_{c'}|`, and every `A_c` is
+an agreement with the *same* `f`. At each point, "agrees with `f` here" picks out
+one class of an equivalence relation, and transitivity inside a single class is
+free. So the cocycle degenerates to `(B₁ ∩ B₂) ∩ (B₂ ∩ B₃) = B₁ ∩ B₂ ∩ B₃`, which
+holds for any three sets at all.
+
+The cheap test I now know to run: **state the structural fact for an arbitrary
+family and see whether it still holds.** If it does, it cannot constrain your
+object, whatever it says about it. Here the axiom check gave the same verdict
+mechanically — the base-pointed identity needs `[propext, Quot.sound]` and *not*
+`Classical.choice`, while every code-theoretic statement in the module needs all
+three. A structural claim that costs strictly fewer axioms than the objects it is
+supposed to constrain is not constraining them.
+
+The larger pattern across the last three turns is worth naming, because it is the
+same shape each time: the base point is what makes list decoding a different
+problem from `A(n,d)`, and it is *also* what trivializes the extra structure I
+keep reaching for. Terwilliger gave the frame, the coupling facet gave one
+codeword, the cocycle gave nothing — and each no-go was cheaper to obtain than
+the module that produced it, because the failure was visible in the statement.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*
