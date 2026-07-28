@@ -563,45 +563,44 @@ Standard axioms; zero `sorry`; no `native_decide`.
 
 ---
 
-## `G-HYGIENE` **[S]** — five review findings, open, cheap, and mostly self-inflicted
+## `G-HYGIENE` **[CLOSED]** — five review findings, all fixed 2026-07-28
 
-Found by a third statement-level review pass (2026-07-28) and **not fixed**.
-Listed in descending severity with the cost of the fix, so a later session can
-take them in order.
+Found by a third statement-level review pass and **all fixed the same day**.
+Listed in descending severity; each entry records what was done.
 
 **1. A ledger pointer broken by my own dedup.**  `SMOOTH.COSET.TRANSFER`'s
 `lean:` field lists `mem_RSCode_comp` under `Proxigap/Domain/Rescale.lean`.  It
 moved to `Coset.lean`; `Rescale` only uses it now.  The ledger is the artifact
 that maps claims to proofs, and this entry names a file that no longer contains
-the theorem.  *One line.*
+the theorem.  **Fixed**: `SMOOTH.COSET.TRANSFER` and `LIST.COSET.QUANTIFIER` now name the correct file for each moved lemma.
 
 **2. The duplication had a twin, left in place.**  `Coset.relDist_comp_perm`
 (`σ : Equiv.Perm ι`) is the special case `ι' = ι` of
 `Rescale.relDist_comp_equiv` (`e : ι ≃ ι'`).  The `RSCode_comp_dilate` /
 `mem_RSCode_comp` duplication was deduplicated across exactly these two files
-while this one, two declarations away, was missed.  *~10 lines: keep the general
-form, derive the special case.*
+while this one, two declarations away, was missed.  **Fixed**: `relDist_comp_equiv` moved into `Coset.lean`;
+`relDist_comp_perm` is a one-line corollary of it — the same treatment the dilation lemma got.
 
 **3. `delsarte_le` documents an improvement instead of containing it.**  Its
 docstring states that `hnn : ∀ x, 0 ≤ h x` is strictly stronger than the proof
 needs (which is `∀ u, 0 ≤ autocorr h u`), and that this — not the absence of
 Krawtchouk machinery — is what confines the module to the ball-indicator test
 function.  The hypothesis is still there.  Weakening it is the difference between
-a demonstration and a usable tool.  *~15 lines.*
+a demonstration and a usable tool.  **Fixed**: both `delsarte_le` and `average_le_sum_autocorr` now assume only `∀ u, 0 ≤ autocorr h u`, so signed test functions are admissible with no character theory; what is still missing is a construction of one.
 
 **4. A broken experiment committed as if it worked.**
 `experiments/past_johnson_exact.py` timed out (exit 124), produced no data above
 the Johnson radius — at `n = 8` the Johnson-to-capacity window is narrower than
 one grid step, so `j = 3` is still below Johnson and `j = 4` is capacity — and
 cites `FirstMoment.card_weight`, which does not exist (`card_weight_eq`).  The
-smallest informative point is `n = 12, j = 5`.  *Fix the parameters or mark it.*
+smallest informative point is `n = 12, j = 5`.  **Fixed**: it now runs to completion on the cases it can finish, says up front why `n = 8` is inconclusive, cites `card_weight_eq` by its real name, and no longer prints `1−√ρ` as the Johnson radius when the bound uses `(k−1)/n` (0.2929 against 0.3876 at `n = 8` — the discrepancy that made the original output look informative).
 
 **5. Two theorem names assert a false principle.**  `global_le_block_of_proportional` and
 `global_le_shrunk` state true binomial inequalities but are named for an
 interpretation the literature sweep refuted: the Johnson–Schönheim recursions are
 exactly those two moves and they *do* improve the counting bound, via
 integrality.  The docstrings were scoped; the names were not, and the ledger and
-aggregator index by name.  *Rename + update three references.*
+aggregator index by name.  **Fixed**: renamed to `global_le_block_of_proportional` and `global_le_shrunk`, for the inequalities they state.
 
 Findings 1 and 2 are regressions introduced *by* the cleanup round, both of the
 form "fixed one instance of a pattern, missed the adjacent one".  The remedy is
