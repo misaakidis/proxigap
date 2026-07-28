@@ -3032,3 +3032,238 @@ prize point the counting cone has empty interior (`98.6 %` of cells empty at
 `n=16`; occupancy `2^{−56.5}` at prize scale) and the distinguished cell is
 empty too. **The prize sits in the sparse regime, where every method that
 computes a mean — analytic or positive — is computing the wrong functional.**
+
+---
+
+## R11 — OPINIONS (not results): four seeds, and what I would actually do
+
+*Free-form, requested. Everything here is tagged `[OPINION]` unless it carries a
+computation, in which case the computation is tagged normally. Novelty claims are
+checked against the repo and the negative results are flagged where the repo got
+there first — in three of four cases it did.*
+
+### R11.0 One number that retires two of the four seeds
+
+```text
+        |μ_n| = 2^20        √|F| = 2^128        ratio = 2^−108
+```
+
+Every character-sum technology — Weil, Deligne, Kloosterman, Salié, Gauss/Jacobi,
+vertical Sato–Tate — is calibrated to sums of length `~p` or `~√p`. **Our sums have
+at most `2^20` terms in a field of size `2^256`: the trivial bound beats the Weil
+bound by 108 bits.** `gauss_jacobi_expansion_of_the_moment.md` §4 already says this
+in its own window ("Weil gives only `2√p` — trivial at `n ≈ √p`"); at the *prize*
+instance it is 108 bits worse than where that sentence was written. This is not a
+statement about the strength of any particular theorem; a **perfect** monodromy
+theorem would still output `√p`-scale information about an object of size `2^20`.
+[OPINION: this is the single fact that should gate all future analytic seeds.]
+
+### R11.1 Gaussian periods / the `U(ρ)` form — the scanner's best find, and my judgment is: **mean-computer, dies on the positivity R10.2 already priced**
+
+The scanner is right that this is the most unexploited overlap and right that
+`psum_block_eq_zero` is literally a period-vanishing statement. My judgment on
+`U(ρ)` specifically:
+
+1. **The non-negativity is the one we already have.** `Σ_{u,v}|S|⁶ = (p−1)/N⁶ ·
+   Σ_ρ |U(ρ)|²` is an *autocorrelation* positivity — structurally identical to
+   R10.2's `P := N ⋆ Ñ`, which has `max_z P = P(0)` unconditionally and
+   `P(0) = ‖N‖₂²`. In both cases the positivity is real, free, and delivers an
+   `L²`-type functional. R9.5 priced that functional at `524 288` bits short.
+   **Same positivity, same ceiling, different vocabulary.**
+2. **It is a sixth moment, and six is provably too few.** R9.6's exact `n = 16`
+   moment table: diagonal dominance survives to `t = 4`, dies at `t = 5`, and the
+   moment order that would deliver the budget is `t ≈ 8192`. A sixth moment
+   cannot see `‖N‖_∞`. (`THE_LARGE_VALUES_REFORMULATION.md` says the dual of
+   this for its own track: "any method that controls only `max|S|` is blind to
+   Conj:SA". Our problem is the mirror — any method that controls only low
+   moments is blind to `Λ_max`.)
+3. **Its own calibration is a small-`p` artefact.** §4 notes `N = (p−1)/n ≈ n`
+   "throughout our window" and concludes the route does not trade for a smaller
+   problem. At prize scale `N = (p−1)/n = 2^236` — the character group is `2^216`
+   times larger than `μ_n`. It trades for a **vastly larger** one.
+4. Its own §4 also flags the blocking step honestly (the quadratic phase gives
+   Salié, which Hasse–Davenport does not collapse). I have nothing to add there
+   except that even if it collapsed, (1)–(3) stand.
+
+> **[OPINION]** Do not spend on `U(ρ)` for the gas ceiling. The one narrow piece
+> I would endorse is the scanner's named gap — `psum_block_eq_zero` × Stickelberger
+> — and *not* for the analytic reason: because R10.2 turned the live crystal-side
+> question into a **valuation** statement, and Stickelberger computes valuations.
+> That is seed (4)'s territory, see next.
+
+### R11.2 Ramanujan — I **upgrade** this seed, agreeing with the scanner, and then bound how far the upgrade goes
+
+The old dismissal (`what_math_must_be_invented.md`: "wrong group — sums live in
+`F` not `ℤ/n`") was correct about *cancellation estimates* and is now aimed at a
+question that no longer exists. R10.2's live obstruction is
+
+```text
+        v₂(520192) = v₂(2^12·127) = 12   <   13 = log₂ d0(4096)
+```
+
+— a pure **divisibility/support** statement, which is exactly the Ramanujan-sum
+apparatus's home turf. And R10.2's classical-cousin criterion *is* a Ramanujan-sum
+sign: max-at-zero holds iff every `(−1)^{m+m/d}` is `+1`, i.e. iff `m` is odd.
+
+**But here is the ceiling on the upgrade, and I think it is decisive.** The
+apparatus is the theory of the **crystal atoms** — where they sit, what their
+counts are, when they cancel. At grid `520192` the crystal is **empty** (R10.2,
+theorem). So Ramanujan summation is now the right language for a question that has
+been *answered*, and it has no purchase on the gas, which is the entire remaining
+content. [OPINION: rank it 2nd for elegance of fit, last for reach. Worth one
+paragraph in the write-up, not a work item.]
+
+### R11.3 Kloosterman — dead, and the legacy stall is not where the death is
+
+The legacy track stalled at joint monodromy. [OPINION: that is a *proximate*
+blocker, not the real one.] The real one is R11.0: at `n/√p = 2^−108`, a
+completed monodromy theorem still yields nothing. "Vertical Sato–Tate" distributes
+*normalised* sums of length `~p`; ours have `≤ 2^20` terms, so the normalisation
+is meaningless. **I would retire the analytic half of the monodromy track and keep
+only its algebraic half (Galois/`G°_geom = SL₂`), which is dimension information,
+not size information, and therefore immune to R11.0.**
+
+### R11.4 Nevanlinna — virgin territory, and I can close it in a paragraph. **Do not build it.**
+
+The proposed analogy is correct and it is exactly why the theory is empty here.
+Nevanlinna's engine is the **truncated** counting function `N₁` (counting without
+multiplicity); the entire `O(1)`/defect sensitivity lives in the gap `N − N₁`,
+which is ramification. The function-field Second Main Theorem *is* Mason–Stothers:
+`max deg ≤ deg rad(abc) − 1`.
+
+```text
+   Our objects are the degree-m̄ divisors of X^n − 1.   p ∤ 2n  ⟹  X^n − 1 is squarefree
+   ⟹ rad = id ⟹ N₁ ≡ N ⟹ every deficiency δ(a) = 0 ⟹ SMT degenerates to Singleton.
+```
+
+Singleton is already in the repo and already known tight. **So "Mason–Stothers is
+empty on squarefree" was correctly aimed, not wrongly aimed** — and the reason is
+`R7.5-bis` in its third costume: `μ_n` is **étale**, so there is no ramification
+anywhere in the tower (the FRI fold `x ↦ x²` is étale too, `char ≠ 2`). The five-
+point theorem *is* list-decoding, and its degenerate form here is exactly "two
+polynomials of degree `< k` agreeing at `k` points are equal" — unique decoding.
+The only way to build a finite-field Nevanlinna with content is to manufacture
+ramification, i.e. wild ramification in characteristic 2 (Artin–Schreier, Swan
+conductor). Our setting forbids it: `p` odd, `n ∣ p−1`. [OPINION: verdict NO, and
+this closes the seed rather than deferring it.]
+
+**Answer to (a):** none of the four touches the gas ceiling, and (1),(3) share one
+kill (R11.0) while (2),(4) share another (they are crystal-side tools and the
+crystal is empty at the prize radius).
+**Answer to (b):** no. `N₁ ≡ N` identically; there is no `O(1)`-sensitive object to
+build a theory around.
+
+---
+
+### R11.5 What I would actually do — and I checked, most of the *framing* is already the repo's
+
+Before opinions, the honesty pass. **The reformulation I would have proposed is
+already the program's own**: power sums are *linear* in the indicator vector, so
+`H = (x^r)_{r≤q, x∈μ_n}` is a GRS parity-check matrix, `Λ` is a set of binary
+weight-`m̄` vectors in one coset, pairwise differences are `{−1,0,1}` codewords of
+an `[n, n−q, q+1]` code — i.e. **PTE pairs of order `q`** — so `Λ` is a
+constant-weight binary code with `d ≥ q+1`. All of this is in
+`coding_reframe.md`, `notes/collar_bound_and_collective_routes.md` §127,
+`notes/delsarte_lp.md`, and the PTE-clique horn is `notes/pte_bridge_and_pure_products.md`
+(finding X4: "per-pair in disguise; the clique horn needs a barred counting
+statement"). **I claim no novelty there.** What I think I can add is three numbers
+and one strategic reframing.
+
+**(i) The budget is exactly `√|F|`.** `ε* = 2^{−128}`, `|F| < 2^256`, so
+`ε*|F| = 2^128 = √|F|`. The prize asks for a list bound *at* the square-root-of-
+the-field scale. [OPINION: the "√-wall in eight costumes" narrative is therefore
+slightly mis-framed — the target sits *on* the √-line. What the costumes lose is
+one square root of the **search space** (`2^524260`, R9.5), not of the field. The
+whole game is getting the union bound onto the right space.]
+
+**(ii) The double-vacuity window — my one-sentence answer to "why is this hard".**
+Two transfer technologies, vacuous in opposite directions:
+
+```text
+   character sums need   |μ_n| ≳ √p :   2^20  vs  2^128            short by 108 bits
+   height / char-0 lift  needs log₂p ≳ 21·φ(n) = 1.1×10^7 :  we have 256
+                                       (p^{1/φ(n)} = 2^{0.000488} = 1.00034)
+```
+
+The second is the sharp form of `pte_bridge`'s X4. A `{−1,0,1}` difference
+polynomial `c` has `c(ζ^r) ∈ ℤ[ζ_n]` with every conjugate of modulus `≤ n = 2^20`
+and divisible by `𝔭`; forcing `c(ζ^r) = 0` needs `p > n^{φ(n)}`. **The prize's
+field is short by a factor of 43 000 in the exponent.** The instance sits precisely
+between: the field is too large for `ℂ`-combinatorics to transfer down, and too
+small for algebraic geometry to say anything up. [OPINION: I would put this
+sentence at the top of the paper.]
+
+**(iii) The reframing I would actually push: STOP BEING SHARP. Burn 114 bits.**
+
+Everyone has chased the sharp law. The right comparison is not max-vs-mean
+(184.5 bits) but **max-vs-annealed-max**. The `k`-tuple union bound:
+
+```text
+   log₂ E[#{k-tuples sharing a syndrome}] ≤ Q − 56.5k − log₂ k! ,  Q = q·log₂|F| = 1 048 576
+   zero at  k* ≈ 15 210     ⟹   annealed Λ_max ≈ 2^13.89 ,   budget 2^128
+                            ⟹   114 BITS OF SLACK.
+```
+
+`notes/rem_extreme_value.md` (2026-07-21) explored the EV route and killed it with
+two blockers. **I think both have expired, and this is my most actionable claim:**
+
+* Its kill was *"the Poisson tail model is unsound — errors up to `2e19`, in both
+  directions."* `2e19 = 2^64`. **The measured unsoundness is 50 bits smaller than
+  the available slack.** That measurement kills a *sharp* EV law in a regime with
+  `O(1)` slack; it does not kill a **lossy** one at prize scale. (Caveat, stated
+  plainly: extrapolating a measured error from `n ≤ 64` to `n = 2^20` is not
+  sound. The point is the *shape* of the argument, not the extrapolation.)
+* Its other blocker was *"a union bound over cells cannot see `z=0`; any EV proof
+  must treat `z=0` as a separate algebraic term."* **R10.2 discharges this at the
+  prize radius**: `v₂(m̄) = 12 < 13`, so there is no crystalline configuration at
+  grid `520192` at all — the separate algebraic term is provably absent, and the
+  note's own precondition for a clean EV argument is met for the first time.
+
+The concrete target I would chase:
+
+> **`Σ_z C(N(z), k) = 0` at grid 520192 for `k = 2^128`**, by any argument allowed
+> to lose `2^114`. Equivalently: no `2^128` distinct `m̄`-subsets of `μ_{2^20}`
+> pairwise related by PTE-order-4096 moves. Each move has support `≥ d0(4096) =
+> 8192` per side (`Domain/Basic.lean` `d0`), and the annealed count of even *one*
+> anchored such pair is `2^{−46}`, maximised at `s = m̄(n−m̄)/n = 262 128` — **the
+> same 262 128 as `QuantizedMoment.prize_threshold`.** Room per pair: 46 bits.
+> Pairs to kill: `2^128`. Lossy budget: enormous.
+
+**(iv) The variable I think the theorem is stated in.** At the prize,
+`q = 4096 = n/log₂|F|` exactly (R5's sliver law `n·H₂(δ_cap)/log₂|F| ≈ n/256`), and
+`d0(q) = 8192 = 2q`. The whole instance is parameterised by the single ratio
+`n/log₂|F|`. [OPINION: if a clean theorem exists it will read `Λ_max ≤ f(n/log₂|F|)`,
+not a two-variable statement in `n` and `|F|`. Nobody has looked for it in that
+variable.]
+
+### R11.6 What I think the answer is
+
+**`δ* = the capacity grid point 520192`; the conjecture is TRUE; and the true
+`Λ_max` there is around `2^14`, not `2^128`.** [OPINION, confidence: high on
+"true", moderate-high on the size.]
+
+Reasoning, in the order I actually weight it:
+
+1. The only known mechanism that beats the annealed count is the crystal, and it
+   is **arithmetically absent** at that radius (R10.2, theorem). Every measured
+   histogram is (chance bulk) ⊔ (one crystal atom) with a clean gap, `p`-independent
+   (`{1:12048, 2:408, 6:1}` at `n=16` for `p = 97,193,257`). Remove the atom and
+   what is left is the bulk.
+2. Gas coincidences require PTE-order-4096 moves; the annealed count of one is
+   `2^{−46}`; my char-0 2-power PTE rigidity says **no** non-coset 2-power PTE
+   family exists over `ℤ[ζ]`. The only door is a mod-`p` accident, and R11.5(ii)
+   is exactly why we cannot close that door — but "we cannot rule it out" is not
+   evidence that it happens.
+3. R2.12's `2^121` slack, R9.6's `t = 8192`, and R11.5(iii)'s `k* ≈ 15 210` are
+   three independent estimates all landing at `2^{13}–2^{14}`, from three unrelated
+   directions. That coherence is the strongest evidence on the board.
+
+**What would change my mind:** a non-crystalline PTE-order-`q` family in `μ_{2^v}`
+with more than the annealed number of members, at *any* scale. The `n = 16` census
+shows none. That is the one experiment I would run next if I could run only one —
+and it is cheap: enumerate PTE-order-`q` pairs in `μ_{2^v}` for `v = 5,6,7` and
+`q` just below `d0`, and check whether the count ever exceeds `C(n,s)²/|F|^q`
+by more than the crystal term. If it does, the whole `δ*_C` conjecture is in
+danger and we would have found the mechanism. If it does not — and I expect it
+does not — that is the first direct evidence for the gas ceiling itself rather
+than for the absence of a proof of it.
