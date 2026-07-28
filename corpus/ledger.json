@@ -4741,7 +4741,8 @@
       "home_anchor": "rung2_mu16_of_noShareSyzygy",
       "object": "delta_star",
       "payoff": "The positive-theorem pipeline is complete on the Lean side: enumeration (engine) -> NoShareSyzygy (this module) -> rung 2 for mu_16 (theorem). The first genericity statement of the program that a computation can PROVE rather than merely fail to refute - awaiting the run's verdict",
-      "edges": []
+      "edges": [],
+      "note": "RESOLVED NEGATIVELY 2026-07-28, WITH KERNEL BACKING (RungTwoRefute.lean): the complete n' = 16 run found 540 rank deficiencies in the s >= 1 strata (s = 0 clean), and the backward direction is now MACHINE-CHECKED SOUND (three_le_listSize_of_pair, three_le_listSize_of_shareWitness) - so NoShareSyzygy is FALSE at (16, 8, 5) and rung 2 is REFUTED at mu_16, the opposite of the hoped-for positive theorem. The sharp radius condition, found during formalization and independently matching R2.12's correction: exists a split s_1+s_2+s_3 = s with a_i + s - s_i <= j, equivalently Sum max(0, a_i + s - j) <= s; all five types satisfy it (shareTypes16_radius_feasible, axiom-free); the unsplit form fails exactly at types 4/5. The concrete type-2 witness verified exactly over Q(zeta_16) AND mod 97 (defect sets all size exactly 5, degrees all 7 < 8). The conditional theorem of this claim remains true and machine-checked - its hypothesis is simply false. See RUNG2.FALSE.PRIZE.SCALE for the prize-scale generalization"
     },
     "RUNG2.FALSE.PRIZE.SCALE": {
       "id": "RUNG2.FALSE.PRIZE.SCALE",
