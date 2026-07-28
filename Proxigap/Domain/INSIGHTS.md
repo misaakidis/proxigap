@@ -2793,6 +2793,29 @@ and *wrong regime*. Degenerate means you are already using it. Wrong regime mean
 there is a number to compute, and computing it is usually cheaper than the search
 that prompted the question.
 
+### The quantity I had been calling κ was two quantities
+
+Twelve modules aimed at "improve `κ`". Asked directly, the answer took one line
+and it is *no*: `κ = k−1` exactly, witnessed by `∏(X−ζ)` over any `k−1` points of
+`μ_n`. As a maximum it cannot move.
+
+But the bounds never used the maximum. They used `κ` as a **coefficient applied to
+every pair simultaneously**, and that is a different object with its own
+structure. Under triple-freeness the sets `A_c ∩ A_{c'}` for fixed `c` are
+pairwise disjoint — their pairwise intersections *are* the triple sets — so a
+whole row costs `n` rather than `(L−1)κ`, however large `κ` is. That is a saving
+that grows with `L`, and it gives `L ≤ 2/(1−δ)²`: a constant at every radius up to
+and beyond capacity, where Johnson has said nothing since `0.2929`.
+
+The lesson is about the shape of the question. "Improve `κ`" was unanswerable
+because it named a maximum; "improve the coefficient" was answerable because the
+coefficient is a sum. I spent a long time on the first phrasing without noticing
+they were different.
+
+And the two extremes now close from opposite sides: triple-saturated configurations
+are lines (`spread_triple_ge`) and `Occupancy`/`Thin` handle those to `δ_min`;
+triple-free ones get a constant. The adversary has been pushed into the interior.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

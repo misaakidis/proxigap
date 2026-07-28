@@ -238,6 +238,83 @@ theorem spread_triple_ge (Q : Polynomial F) (β l₀ l₁ l₂ l₃ : F) :
   refine Finset.mem_inter.mpr ⟨Finset.mem_inter.mpr ⟨?_, ?_⟩, ?_⟩ <;>
     exact D.mem_agreementSet.mpr (by rw [hval, hval])
 
+/-! ## 4. Attacking `κ` where it is attackable: triple-freeness -/
+
+/-- **No three list elements agree with `f` at a common point.** -/
+def TripleFree (Λ : Finset (↥D.pts → α)) (f : ↥D.pts → α) : Prop :=
+  ∀ c ∈ Λ, ∀ c' ∈ Λ, ∀ c'' ∈ Λ, c ≠ c' → c ≠ c'' → c' ≠ c'' →
+    D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'' = ∅
+
+omit [Fintype F] in
+/-- **One row costs `n`, not `(L−1)·κ`.**
+
+Under triple-freeness the sets `A_c ∩ A_{c'}`, for `c'` ranging over the rest of
+the list, are **pairwise disjoint** — their pairwise intersections are exactly the
+triple sets — and they all sit inside the domain.  So the row sums to at most `n`
+however large `κ` is. -/
+theorem row_le_n_of_tripleFree {Λ : Finset (↥D.pts → α)} {f : ↥D.pts → α}
+    (htf : D.TripleFree Λ f) {c : ↥D.pts → α} (hc : c ∈ Λ) :
+    ∑ c' ∈ Λ.erase c, (D.agreementSet f c ∩ D.agreementSet f c').card ≤ D.n := by
+  classical
+  have hcardι : Fintype.card ↥D.pts = D.n := by rw [Fintype.card_coe, card_pts]
+  have hdisj : ∀ a ∈ Λ.erase c, ∀ b ∈ Λ.erase c, a ≠ b →
+      Disjoint (D.agreementSet f c ∩ D.agreementSet f a)
+        (D.agreementSet f c ∩ D.agreementSet f b) := by
+    intro a ha b hb hab
+    rw [Finset.disjoint_left]
+    intro x hxa hxb
+    have hxc : x ∈ D.agreementSet f c ∩ D.agreementSet f a ∩ D.agreementSet f b :=
+      Finset.mem_inter.mpr ⟨hxa, (Finset.mem_inter.mp hxb).2⟩
+    have hca : c ≠ a := fun h => (Finset.mem_erase.mp ha).1 h.symm
+    have hcb : c ≠ b := fun h => (Finset.mem_erase.mp hb).1 h.symm
+    rw [htf c hc a (Finset.mem_of_mem_erase ha) b (Finset.mem_of_mem_erase hb)
+      hca hcb hab] at hxc
+    exact absurd hxc (Finset.notMem_empty x)
+  calc ∑ c' ∈ Λ.erase c, (D.agreementSet f c ∩ D.agreementSet f c').card
+      = ((Λ.erase c).biUnion fun c' =>
+          D.agreementSet f c ∩ D.agreementSet f c').card := (Finset.card_biUnion hdisj).symm
+    _ ≤ (univ : Finset ↥D.pts).card := Finset.card_le_card (Finset.subset_univ _)
+    _ = D.n := by rw [Finset.card_univ, hcardι]
+
+omit [Fintype F] in
+/-- **The coefficient collapses from `L·κ` to `n`.**
+
+```text
+        Σ_{c ≠ c'} |A_c ∩ A_{c'}|   ≤   L · n        (triple-free)
+```
+
+against `L(L−1)·κ` in general.  For `L` past `n/κ ≈ 1/ρ` this is a genuine
+saving, and it is a saving that grows with `L`.
+
+Fed into `Coupling`'s second moment it gives a **constant** bound at every radius:
+`Σ_x N² ≤ S + Ln`, Cauchy–Schwarz `S² ≤ n·Σ_x N²`, and `S ≥ L·μ·n` combine to
+`L·μ² ≤ 2`, i.e.
+
+```text
+        L ≤ 2/μ² = 2/(1−δ)² ,
+```
+
+which reads `L ≤ 5` at `δ = 0.40` and `L ≤ 8` at `δ = 0.50` — **at and beyond
+capacity, where Johnson has been vacuous since `0.2929`.**  (That last chain is
+arithmetic on the two-sided count; only the combinatorial collapse is formalized
+here.)
+
+So `κ` is not attackable as a maximum — it is exactly `k−1`, attained by any
+`k−1` points of `μ_n` — but it *is* attackable as a **coefficient applied to every
+pair at once**, and triple-freeness is precisely the hypothesis that removes it.
+Together with `spread_triple_ge`, whose triple-saturated witness is a line handled
+by `Occupancy`/`Thin`, the two extremes of the triple structure are now both
+controlled. -/
+theorem offdiag_le_of_tripleFree {Λ : Finset (↥D.pts → α)} {f : ↥D.pts → α}
+    (htf : D.TripleFree Λ f) :
+    ∑ c ∈ Λ, ∑ c' ∈ Λ.erase c, (D.agreementSet f c ∩ D.agreementSet f c').card
+      ≤ Λ.card * D.n := by
+  classical
+  calc ∑ c ∈ Λ, ∑ c' ∈ Λ.erase c, (D.agreementSet f c ∩ D.agreementSet f c').card
+      ≤ ∑ _c ∈ Λ, D.n :=
+        Finset.sum_le_sum fun c hc => D.row_le_n_of_tripleFree htf hc
+    _ = Λ.card * D.n := by rw [Finset.sum_const, smul_eq_mul]
+
 end Smooth
 
 end Proxigap.Domain

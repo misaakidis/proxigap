@@ -1333,6 +1333,43 @@ Running total: four puns retracted in this repository, one refused for
 nilmanifolds, one refused here — against `crystal`, `MDS`, `Weyl`, `Johnson`,
 `duality`, `floor`, `cyclic`, `ψ^k`, `2-adic`.
 
+### Attacking `κ` directly (`KAPPA.TRIPLEFREE.COLLAPSE`)
+
+**`κ` is not attackable as a maximum.** It is exactly `k−1`: take
+`P = ∏(X − ζ)` over any `k−1` points of `μ_n` — a nonzero polynomial of degree
+`k−1` with `k−1` roots in the domain. Every attempt to lower `κ` itself is dead
+on arrival.
+
+**But the bounds use `κ` on all `C(L,2)` pairs at once**, and that is a different
+quantity. `TripleFree`: no three list elements agree with `f` at a common point.
+Then for fixed `c` the sets `A_c ∩ A_{c'}` are **pairwise disjoint** — their
+pairwise intersections are exactly the triple sets — and all sit inside the
+domain:
+
+```text
+  row_le_n_of_tripleFree      Σ_{c'≠c} |A_c ∩ A_{c'}|  ≤  n
+  offdiag_le_of_tripleFree    Σ_{c≠c'} |A_c ∩ A_{c'}|  ≤  L·n
+```
+
+against `L(L−1)·κ` in general — a saving that **grows with `L`**.
+
+**And it gives a constant at every radius.** With `Σ_x N² ≤ S + Ln`,
+`S² ≤ n·Σ_x N²` and `S ≥ L·μ·n`: `L·μ² ≤ 2`, i.e.
+
+| `δ` | 0.30 | 0.35 | 0.40 | 0.45 | 0.50 |
+|---|---|---|---|---|---|
+| `L ≤ 2/(1−δ)²` | 4 | 4 | 5 | 6 | 8 |
+
+**at and beyond capacity**, where Johnson has been vacuous since `0.2929`. (Only
+the combinatorial collapse is formalized; the closing chain is arithmetic on the
+two-sided count and is stated, not proved.)
+
+**Both extremes of the triple structure are now controlled.** `spread_triple_ge`
+gives the triple-*saturated* witness and it is a line, handled to `δ_min` by
+`Occupancy` and `Thin`; this handles the triple-*free* extreme with a constant.
+What remains is the **interior** — triples neither empty nor maximal — which is
+strictly smaller than the target `G-TERWILLIGER` started with.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
