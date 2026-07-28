@@ -2490,6 +2490,32 @@ stronger. The extremal configuration is a description of the adversary, and it
 costs nothing when the proof was termwise — the equality case is already sitting
 in the proof you wrote.
 
+### Writing in a vocabulary is not the same as building the object
+
+`Extremal.lean` is written entirely in Gram-matrix and cosine language — "the
+list is a spherical code in a cone", "Rankin's `‖Σ vᵢ‖² ≥ 0`" — and I never built
+the embedding. The vocabulary was doing real work as *analogy* and no work as
+*mathematics*. Classical scaling is the construction that closes that gap, and it
+took twenty lines: send a word to its indicator, and squared Euclidean distance
+is twice Hamming. No analysis, no square roots, everything rational.
+
+Building it changed the accounting. Positive semidefiniteness is **one inequality
+per test vector**, and every bound at the lower end of this directory turns out to
+be the single instance `u ≡ 1`. That is a much sharper description of where we are
+than "Johnson is stuck": we have been standing on one point of an infinite family
+without noticing there was a family.
+
+It did not, in the end, break the wall — the nonnegative half of the family is
+maximised at constant `u` by Cauchy–Schwarz, so all-ones was already optimal, and
+that is the fourth independent route to the same place. But it is the first one
+phrased in terms of the *test vector* rather than the bound, and it says what is
+left with no hand-waving: the entries are nonnegative too, so the real constraint
+set is **doubly nonnegative**, not PSD, and that is not a spectral condition.
+
+The habit: when a docstring leans on a vocabulary, check whether the object in
+that vocabulary actually exists in the file. If it does not, building it is
+usually cheap and it always changes what you can say.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

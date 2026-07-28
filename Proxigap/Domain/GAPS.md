@@ -778,6 +778,44 @@ higher-order MDS question `Cocycle.lean` and `Ladder.lean` both arrive at.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
+### The embedding, built — and the family it reveals
+
+**Answered 2026-07-28** by `Proxigap/Domain/Embedding.lean`. `Extremal.lean`
+wrote the story in Gram-matrix language but never built the embedding. Classical
+(Torgerson) multidimensional scaling is that construction — double-centre `D⁽²⁾`,
+embed iff the result is PSD (Schoenberg) — and here the answer is *yes, always*:
+
+```text
+  sq_dist_emb            Σ_p (emb x p − emb y p)² = 2·d_H(x,y)
+  inner_centered         ⟨v_c, v_{c'}⟩ = d(f,c) + d(f,c') − d(c,c')
+  inner_centered_nonneg  … and it is ≥ 0 (the triangle inequality)
+  gram_psd               0 ≤ Σ_{c,c'} u_c u_{c'} ⟨v_c,v_{c'}⟩ for EVERY u
+  gram_psd_ones          the instance u ≡ 1 — which is Coupling.lean's step
+```
+
+`√d_H` is Euclidean with an explicit embedding, over `ℚ`, no square roots.
+
+**The point: PSD is one inequality per test vector, and we used one.** Everything
+proved at the lower end here is `u ≡ 1`. A `u` weighting codewords by distance to
+`f` couples different spheres — what `G-TERWILLIGER` asked for.
+
+**The nonnegative half still collapses** (worked on paper, *not* formalized,
+recorded so it is not re-attempted): for `u ≥ 0`, `gram_psd` with only
+`d(c,c') ≥ d_min` gives `U·Σ u_c d(f,c) ≥ d_min(U² − Σ u_c²)/2`. A subset
+indicator gives `2·Σ_{c∈T} d(f,c) ≥ (|T|−1)·d_min` — a real coupling family — but
+at radius `≤ e` it becomes `U²(d_min − 2e) ≤ d_min·Σ u_c²`, and Cauchy–Schwarz
+makes `U²/Σ u_c²` maximal at **constant `u`**. All-ones is already optimal.
+`Extremal.lean` put the adversary at the balanced configuration, which is exactly
+where every member agrees.
+
+**What survives is not PSD.** The entries are *also* nonnegative, so the true
+constraint set is **doubly nonnegative** — PSD and entrywise nonnegative — which
+is strictly smaller and is not a spectral condition. That is where Schrijver's
+SDP lives and where no sum of Rankin-type inequalities reaches. This module
+supplies the cone; it does not optimise over it.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
 **Two further bridges recorded but not walked** (`LIE.THREE.BRIDGES`): the ST20
 ladder is the list-decoding form of *higher-order MDS*, which is generic Schubert
 intersection in `Gr(k,n)` — and `μ_n`, being `ℤ/n`-symmetric, sits at a **fixed

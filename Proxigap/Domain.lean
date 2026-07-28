@@ -24,6 +24,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── Coupling  the facet that COUPLES spheres, and its no-go   [G-TERWILLIGER]
       │           └── Cocycle  transitivity: real for Z, VACUOUS for the bound  [G-TERWILLIGER]
       │                 └── Extremal  the SIMPLEX: a saturating list covers evenly  [G-TERWILLIGER]
+      │                       └── Embedding  Hamming IS Euclidean; the whole PSD family  [G-TERWILLIGER]
       ├── FirstMoment  the w=0 Fourier term: a refutation with no construction [G-FOURIER]
       │     └── Delsarte  the LP test function, character-free — and its floor  [G-FOURIER]
       │
@@ -101,6 +102,7 @@ import Proxigap.Domain.Terwilliger
 import Proxigap.Domain.Coupling
 import Proxigap.Domain.Cocycle
 import Proxigap.Domain.Extremal
+import Proxigap.Domain.Embedding
 import Proxigap.Domain.FirstMoment
 import Proxigap.Domain.Delsarte
 import Proxigap.Domain.Rescale

@@ -53,6 +53,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Coupling` | the facet that **couples spheres**: the second moment of the covering multiplicity, sharpened by integrality — and a no-go showing no additive gain can move the Johnson radius | `COUPLING.FACET.NOGO`, `G-TERWILLIGER` |
 | `Cocycle` | transitivity of agreement — **real structure for the `Z`'s, vacuous for the bound**, because a common base point makes it hold for arbitrary sets; and the coefficient `κ` as an explicit parameter | `COCYCLE.VACUOUS`, `G-TERWILLIGER` |
 | `Extremal` | the **spherical reading**: the list is a code in a cone, Johnson is Rankin, and the equality case forces the covering multiplicity into `{q, q+1}` — a saturating list covers `μ_n` as evenly as the integers allow | `EXTREMAL.BALANCED`, `G-TERWILLIGER` |
+| `Embedding` | classical scaling made explicit: `√d_H` **is** Euclidean over `ℚ`, the Gram matrix is PSD — one constraint per test vector — and `Coupling.lean` uses exactly one of them | `EMBEDDING.PSD.FAMILY`, `G-TERWILLIGER` |
 | `FirstMoment` | the **`w = 0` Fourier term**: `Σ_f \|Λ\| = \|C\|·V`, a refutation with no construction | `FOURIER.FIRST.MOMENT`, `G-FOURIER` |
 | `Lower` | **Johnson as the real lower end** — per code, interleaved — and why the budget cannot move it | `LOWER.JOHNSON.SATURATED` |
 | `Ladder` | the **ST20 rungs** as the shape of the open window; rung `L = 2` is **false** wherever the field is small relative to `C(n,r)` — by counting, no search | `ST20.LADDER.L2.UNTESTABLE`, `ST20.LADDER.L2.FALSE.SMALLQ` |

@@ -3936,6 +3936,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "EMBEDDING.PSD.FAMILY": {
+      "id": "EMBEDDING.PSD.FAMILY",
+      "statement": "CLASSICAL SCALING MADE EXPLICIT: HAMMING SPACE IS EUCLIDEAN OVER Q, AND THE GRAM MATRIX IS PSD - ONE CONSTRAINT PER TEST VECTOR, OF WHICH WE USED ONE. Classical (Torgerson) multidimensional scaling double-centres the squared-distance matrix, B = -1/2 J D2 J, and the configuration embeds in Euclidean space iff B is positive semidefinite (Schoenberg). Extremal.lean wrote the lower-end story in cosine and Gram language but never built the embedding; this module builds it. emb sends a word x to its indicator (i,a) -> [x i = a] in (iota x alpha) -> Q, and sq_dist_emb: sum_p (emb x p - emb y p)^2 = 2 d_H(x,y). So sqrt(d_H) is a Euclidean metric with an explicit embedding, no analysis and no square roots - everything stays rational. Centring at the received word, v_c = emb c - emb f, gives inner_centered: <v_c, v_c'> = d(f,c) + d(f,c') - d(c,c'), with no halves. gram_psd then proves 0 <= sum_{c,c'} u_c u_c' <v_c,v_c'> for EVERY test vector u, the honest way - it is a sum of squares. gram_psd_ones is the single instance u = 1, and that instance IS the Johnson/Rankin step of Coupling.lean. NAMING WARNING RECORDED IN THE MODULE: multidimensional scaling is abbreviated MDS and this repository already uses MDS for Maximum Distance Separable throughout Ladder.lean and the higher-order MDS story; the module is named Embedding for the construction, not the acronym",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "explicit rational Euclidean embedding of Hamming space, with the full PSD constraint family",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT LOCATES EVERY LOWER-END BOUND IN THIS DIRECTORY AS ONE POINT OF AN INFINITE FAMILY, AND SAYS WHAT IS AND IS NOT LEFT IN IT. Positive semidefiniteness is one inequality per test vector u; everything proved at the lower end of Proxigap/Domain/ is the single instance u = 1. A u weighting codewords by their distance to f genuinely couples different spheres - what TERWILLIGER.BASEPOINT.FRAME asked for and COCYCLE.VACUOUS failed to supply. THE NONNEGATIVE HALF OF THE FAMILY STILL COLLAPSES, worked on paper and NOT formalized, recorded so no one spends more on it: for u >= 0, expanding gram_psd with only d(c,c') >= dmin gives U sum u_c d(f,c) >= dmin (U^2 - sum u_c^2)/2 with U = sum u_c; restricting u to a subset indicator gives 2 sum_{c in T} d(f,c) >= (|T|-1) dmin, a real coupling family, but if every codeword sits at radius <= e this yields U^2 (dmin - 2e) <= dmin sum u_c^2, and Cauchy-Schwarz makes U^2/sum u_c^2 maximal at CONSTANT u. So all-ones is already optimal among nonnegative test vectors. EXTREMAL.BALANCED proved the adversary sits at the balanced configuration, which is exactly where every member of the family agrees - the fourth independent route to the same wall, and the first stated in terms of the test vector rather than the bound. WHAT SURVIVES AND IS NOT PSD: inner_centered_nonneg shows the Gram entries are also nonnegative (the triangle inequality), so the true constraint set is DOUBLY NONNEGATIVE - PSD and entrywise nonnegative - strictly smaller than PSD and not a spectral condition. That is where Schrijver's semidefinite bound lives and where no sum of Rankin-type inequalities reaches. This module supplies the cone; it does not optimise over it",
+      "lean": [
+        "Proxigap/Domain/Embedding.lean: emb, sq_dist_emb, centered, inner_centered, inner_centered_nonneg, gram_psd, gram_psd_ones. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "EXTREMAL.BALANCED",
+          "kind": "builds-on"
+        },
+        {
+          "to": "TERWILLIGER.BASEPOINT.FRAME",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
