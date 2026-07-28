@@ -44,6 +44,7 @@ Aggregator.  The dependency order is the mathematical order:
             └── Ladder  the ST20 rungs, and why L=2 is FALSE at small q   [G-LADDER]
       ├── Interleave  the `m` in the list challenge is FREE — Thm 4.7's analogue
       │     └── Coset  and so is the `∀ f`: only an information set's kernel matters
+      │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       │     └── SABarrier  Λ_max(m,m−1) ≤ n free, so the ℓ² route is redundant
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
@@ -110,6 +111,7 @@ import Proxigap.Domain.MCA
 import Proxigap.Domain.MCAGrid
 import Proxigap.Domain.Interleave
 import Proxigap.Domain.Coset
+import Proxigap.Domain.ClusterBound
 import Proxigap.Domain.BlockPacking
 import Proxigap.Domain.Terwilliger
 import Proxigap.Domain.Coupling

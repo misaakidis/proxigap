@@ -75,11 +75,51 @@ proof for random domains and name the one property of the domain it consumes;
 then either μ_n has it, or the character/Vanishing arithmetic substitutes, or
 the obstruction is precise and new. (b) The persistent class lives on Z(f₂),
 a fixed-locus-type object: feed the defect geometry (the session's corrected
-picture) into the persistent-class bound. Note the cluster class is
-pair-agreement territory (κ = k − 1, exact), so the cluster half may be
-provable today; the persistent half is where the structure sits.
-Milestone: the cluster-class bound N̄ ≤ poly(n) unconditionally, from
-κ = k−1 + the challenge-cap counting already in MCA.lean.
+picture) into the persistent-class bound.
+
+**CLUSTER HALF: RESOLVED — `Proxigap/Domain/ClusterBound.lean`** (zero `sorry`,
+standard axioms). The guess above — "the cluster half may be provable today from
+κ = k−1" — was **wrong**, and the correct answer is a complete unconditional
+dichotomy. Write `u := |univ \ Z(f₂)|` (the generator's weight). For `t + 1 ≤ k`:
+
+```text
+        u ≤ t      ⟹  the cluster class is EMPTY          (clusterClass_eq_empty)
+        t + 1 ≤ u  ⟹  |𝔽| ≤ |N|·⌊u/(t+1)⌋, so |N| ≥ |𝔽|/u  (card_clusterClass_ge)
+```
+
+The two regimes partition the range of `t` (`clusterClass_zero_or_large`), so
+**there is no poly(n) regime**: the cluster class is `0` or `≥ |𝔽|/n = 2^236`,
+against a budget of `2^128` — missed by 108 bits for every line and every `t < u`.
+The lower branch is forced by Reed–Solomon's own interpolation (`Coset.interpWord`
+supplies a cluster witness at *every* challenge, and `card_sporChallenges_le`
+caps each codeword at `⌊u/(t+1)⌋` challenges; pigeonhole does the rest), so no
+choice of `f₁, f₂, t` evades it.
+
+Why κ = k−1 cannot help, exactly: the Johnson consequence needs `(t+1)² > u·κ`;
+`t+1 ≤ u ≤ n−k` and `κ ≥ k−1` leave only the covering-radius corner at ρ = 1/2,
+and there the *distinct-challenge* overlap cap is `a₂ = max_v |agree(f₂,v) ∩ U|`,
+which is `= u` outright whenever `u ≤ k` (interpolate `f₂|_U`) — so the condition
+fails identically. Bounding `|N|` is not an independent lemma: it is the
+bad-challenge count, i.e. the MCA statement itself. **Circular, not merely hard.**
+
+**What survives, and it is the productive half.** `mcaBadFrac_le_of_persistent_only`:
+taking `t := u` at a *coset-leader* representative of the line (legitimate —
+`mcaBadFrac_translate`: `f₂ ↦ f₂ + w`, `w ∈ C`, shifts the line by the codeword
+`γ·w`, so `u ≤ n − k`) kills the cluster term outright and leaves
+
+```text
+        mcaBadFrac C δ f₁ f₂  ≤  n · L̄ / |𝔽| ,    L̄ = #{c : (1−δ)n − u ≤ persAgr}.
+```
+
+So **R3 is entirely the persistent half**, and at `t = u` that is a list-decoding
+statement for `f₁` on the sub-domain `Z(f₂)` — a *shortened* RS code of length
+`n − u`, dimension `k`, rate `k/(n−u)`. R3 therefore reduces to a family of list
+challenges indexed by the coset weight `u`: at `u = 0` it is the grand list
+challenge itself, and it degrades monotonically, becoming vacuous as
+`u → n − k` (rate → 1). Revised milestone: **the persistent bound `L̄ ≤ 2^108`
+for shortened RS at `u` up to the useful range** — and first, the measurement of
+how far in `u` any bound can survive. Attack (a) is unaffected and is now the
+only other live sub-route.
 
 ## R4 — The |Λ|/|F| bridge (collapse MCA into the list challenge)
 

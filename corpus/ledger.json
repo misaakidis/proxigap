@@ -4531,6 +4531,22 @@
           "under": "machine-checks the degenerate order-2 case: at gamma = -1 folding reduces to interleaving position-wise"
         }
       ]
+    },
+    "MCA.REDUCES.TO.SHORTENED.LIST": {
+      "id": "MCA.REDUCES.TO.SHORTENED.LIST",
+      "statement": "THE CLUSTER HALF OF LINEKERNEL IS RESOLVED BY AN UNCONDITIONAL DICHOTOMY - ZERO OR ASTRONOMICAL, NEVER poly(n) - AND THE MCA ROUTE REDUCES TO A FAMILY OF SHORTENED-RS LIST CHALLENGES. Machine-checked (Proxigap/Domain/ClusterBound.lean, 242 lines, standard axioms): with u = |univ \\ Z(f_2)| the generator's weight and t+1 <= k, EITHER u <= t and the cluster class N(f_1,f_2,t) is EMPTY (clusterClass_eq_empty), OR t+1 <= u and |F| <= |N| * floor(u/(t+1)), so |N| >= |F|/u >= |F|/n = 2^236 at prize parameters - 108 bits past the entire budget (card_clusterClass_ge; clusterClass_zero_or_large states the partition). Mechanism: RS interpolation (Coset.interpWord) supplies a cluster witness at EVERY challenge and card_sporChallenges_le caps each codeword at floor(u/(t+1)) challenges; pigeonhole forces |N| large - the code's own interpolation property, no choice of f_1, f_2, t evades it. WHY PAIRWISE MACHINERY CANNOT HELP, exactly: the Johnson consequence needs (t+1)^2 > u*kappa; t+1 <= u <= n-k = k at rho = 1/2 and kappa >= k-1 leaves only the covering-radius corner, where the distinct-challenge overlap cap a_2 equals u outright (f_2|_U is always interpolable). And bounding |N| is CIRCULAR: the union over challenges needs the count of nonempty N_gamma, which IS the MCA statement. THE PRODUCTIVE BRANCH: t := u at a coset-leader representative (legitimate by mcaBadFrac_translate - the line is invariant under f_2 -> f_2 + w) kills the cluster term outright, giving mcaBadFrac C delta f_1 f_2 <= n * Lb / |F| with Lb the persistent-class count (mcaBadFrac_le_of_persistent_only). At t = u the persistent half is a LIST-DECODING statement for f_1 on Z(f_2) - a SHORTENED RS code of length n-u, dimension k, rate k/(n-u). So the MCA challenge reduces to a family of list challenges indexed by coset weight u: at u = 0 the grand list challenge itself, degrading monotonically, vacuous as u -> n-k. Budget: Nb = 0, so Lb <= 2^108 suffices",
+      "status": "THM",
+      "home": "Proxigap/Domain/ClusterBound.lean",
+      "home_anchor": "the cluster class is zero or astronomical",
+      "object": "eps_mca",
+      "payoff": "BOTH GRAND CHALLENGES NOW FUNNEL INTO LIST-DECODING STATEMENTS: the list challenge is the equivariant genericity dichotomy, and the MCA challenge is (machine-checked) a weight-indexed family of shortened-RS list challenges with the entire budget on the persistent class. R4's dream (collapse MCA into list) is achieved in weakened form through the line-decoding machinery rather than a new bridge. The naive R3 milestone (cluster <= poly(n)) is proved FALSE - killed as a target before anyone spent months on it. Revised milestone: Lb <= 2^108 for shortened RS at small u, plus reverse-engineering GG25 Thm 5.15 as the only other live sub-route",
+      "edges": [
+        {
+          "to": "MCA.LINEKERNEL.ONLY.ROUTE",
+          "kind": "bounds",
+          "under": "resolves its cluster half: Nb <= poly(n) is false (dichotomy), Nb = 0 achievable at t = u, entire budget moves to the persistent class"
+        }
+      ]
     }
   }
 }
