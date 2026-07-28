@@ -1178,6 +1178,50 @@ Fenced. Consistent with `notes/prime_thermo_zeta_fence.md` and
 `notes/information_gravity_in_crystals.md`, which already record "almost
 everything NO-BRIDGE" for Riemann–Cartan readings.
 
+### Portrait of the object in the frustration zone
+
+The zone is `δ ∈ [0.2929, 0.4961)` at `ρ = 1/2`, `n = 2^20`, `|F| = 2^256` — from
+the Johnson radius to where the first moment refutes. Everything below is a
+consequence of proved theorems in this directory.
+
+| `δ` | ghost zero sets | packing `log₂ L ≤` | `Thin` needs `d >` | if a line, `L ≤` |
+|---|---|---|---|---|
+| 0.30 | `[0.40n, 0.50n]` | 415 043 | 97 | 2 |
+| 0.35 | `[0.30n, 0.50n]` | 517 391 | 74 | 3 |
+| 0.40 | `[0.20n, 0.50n]` | 639 617 | 56 | 4 |
+| 0.45 | `[0.10n, 0.50n]` | 795 111 | 39 | 9 |
+| 0.49 | `[0.02n, 0.50n]` | 974 118 | 23 | 49 |
+
+**The list is finite everywhere in the zone.** This is not a region where we lack
+a bound — `WorstCase`/`Depth` give one at every `δ < δ_min`. It is a region where
+the bound we have exceeds the budget `2^128` by a factor of about `2^{639000}`.
+
+**What a violating list must therefore be** — all forced:
+
+* **high-dimensional**: `d ≥ 56` at `δ = 0.40`, else `Thin.card_le_of_thin`
+  gives `L ≤ 5^d ≤ 2^128`;
+* **not a line**, and not close to one: `Occupancy.card_le_of_line` gives `L ≤ 4`;
+* **built from ghosts in a narrow band**: `Φ = c − c'` has
+  `n(1−2δ) ≤ |Z(Φ)| ≤ k−1`, i.e. `[0.20n, 0.50n]` at `δ = 0.40`;
+* **shallow in common agreement**: `d + z ≤ k` (`Depth`), so `d ≥ 56` forces
+  `z ≤ k − 56`;
+* **a perfect crystal, if it saturates**: `N(x) ∈ {q, q+1}` with exactly
+  `r = S − qn` defect sites, and `r = 0` iff `n ∣ S` (`Extremal`).
+
+**And it is frustrated in the exact sense**: the maximally ordered configuration
+is the one carrying the largest list. Symmetry creates degeneracy rather than
+removing it — ice, not diamond (`THERMO.FRUSTRATION.NOT.CRYSTAL`).
+
+**Why every bound stops at the boundary**: the Johnson radius is the first
+conjugate point — the Gram matrix loses definiteness at `μ² = K`
+(`RIEMANN.WE.ARE.THE.MODEL`), and `no_additive_gain_moves_johnson` proves nothing
+entering additively can move a sign change.
+
+**What is still live**: the position-side contraction is closed (`Depth`), so all
+freedom is codeword-side (`Variance`), where `Triple` predicts that generic
+triple intersections would certify to `δ < 0.370` — shrinking the zone by about
+28% if the crossover `τ = K^{3/2}` can be established.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
