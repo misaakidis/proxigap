@@ -3758,6 +3758,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "ST20.LADDER.L2.UNTESTABLE": {
+      "id": "ST20.LADDER.L2.UNTESTABLE",
+      "statement": "THE OPEN WINDOW IS THE ST20 LADDER, AND ITS FIRST RUNG IS NOT DECIDABLE BY BRUTE FORCE. [ST20]'s generalized Singleton bound says an (delta,L)-list-decodable code has delta <= L/(L+1) (n-k+1)/n, and generic RS codes attain it (BGM), so the window [Johnson, first moment] = [0.2929, 0.4961] at rho = 1/2 is exactly [Johnson, ST20 at L about 127]: each rung L gives radius L/(L+1)(1-rho), L = 2 gives 0.3333 which already beats Johnson's 0.2929, and the ladder terminates where the first moment and KKH agree. Rung L = 2 was tested exactly (experiments/st20_ladder_L2.py, max over all received words by syndrome bucketing) and FAILS at every feasible parameter set - but so would a random code, because at these field sizes the AVERAGE list is already about 28. Measured at n = 16, k = 12, q = 17, j = 3, the first grid point past Johnson: max = 35 against avg = 27.8, ratio 1.26",
+      "status": "MEASURED",
+      "object": "delta_star",
+      "form": "reframing of the open window as the ST20 ladder, plus a feasibility obstruction for testing it",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-CAPREACH",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "THE OBSTRUCTION IS PRECISE AND KILLS THE MEASUREMENT ROUTE. The ladder is a statement about codes whose average list is much less than 1; a list of 2 rather than 28 is a large-field phenomenon. Testing rung L needs avg = C(n,j) q^j / q^{n-k} << 1, i.e. C(n,j) << q^{n-k-j}, which at n = 16, k = 12, j = 3 reads 560 << q, so q >= 577 - whereupon syndrome bucketing costs q^{n-k} = 577^4 = 1.1e11 buckets. The two requirements are in direct opposition, so no feasible parameters decide the rung. This is the same field-size wall that G-MEASURED records for the Lambda_max track, reached from the delta* side. WHAT THE RUN DOES ESTABLISH: (i) the n = 8, k = 6 rows have n - k = 2, where L/(L+1) delta_min equals the capacity radius exactly, and the measured list is C(8,6) = 28 on the nose across q = 17, 41, 97 - an independent numerical confirmation of PerCode.capacity_admissible_iff; (ii) at the first grid point past Johnson the measured max is within a factor 1.26 of the average, i.e. the code is already random-like there, which is evidence that the max/average concentration the challenge needs may be mild rather than delicate. THE REFRAMING SURVIVES the failure of the measurement: the window decomposes into about 127 finite algebraic questions of the form 'are there L+1 codewords in a ball of radius L/(L+1)(1-rho)', each equivalent to a higher-order MDS property of mu_n, and KKH already forces the ladder to break below L about 128",
+      "lean": [
+        "Not formalized - this is a measurement and a reframing. experiments/st20_ladder_L2.py. The exactness of the max uses Coset.listSize_add_mem (the list depends only on the coset) and the capacity cross-check is PerCode.capacity_admissible_iff."
+      ],
+      "edges": [
+        {
+          "to": "PACKING.CAPACITY.REACH",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
