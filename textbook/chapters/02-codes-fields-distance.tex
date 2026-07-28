@@ -1,0 +1,128 @@
+\chapter{Codes, fields, and distance}
+\label{ch:codes}
+
+\emph{This chapter assumes only basic linear algebra. It builds finite
+fields and error-correcting codes from the definitions up.}
+
+\section{Finite fields, briefly}
+
+A \emph{field} is a set with $+$ and $\times$ obeying the usual arithmetic
+laws, where every nonzero element has a multiplicative inverse. The finite
+fields used throughout this book are $\Fp = \Z/p\Z$ for a prime $p$ —
+arithmetic modulo $p$ — and, later, extensions $\F_{p^m}$ of it. Two facts
+about finite fields do essentially all of the work in this book:
+
+\begin{proposition}[Root-counting]
+\label{prop:root-counting}
+A nonzero polynomial of degree $d$ over a field $\F$ has at most $d$ roots
+in $\F$.
+\end{proposition}
+
+\begin{proof}
+Induction on $d$. Degree $0$: a nonzero constant has no roots. If
+$p(\alpha)=0$ for some root $\alpha$, polynomial division gives
+$p(X) = (X-\alpha)q(X)$ with $\deg q = d-1$; any other root $\beta \ne \alpha$
+satisfies $(\beta-\alpha)q(\beta) = 0$, and since $\F$ has no zero divisors
+and $\beta - \alpha \ne 0$, $q(\beta) = 0$. So every root other than $\alpha$
+is a root of $q$, which by induction has at most $d-1$ of them.
+\end{proof}
+
+\begin{proposition}[Multiplicative group]
+\label{prop:mult-group}
+$\Fqx = \Fq \setminus \{0\}$, under multiplication, is a cyclic group of
+order $q-1$.
+\end{proposition}
+
+This is a standard fact (proved in Chapter~\ref{ch:characters}, where it
+becomes the geometric engine of Part~\ref{part:geometry}); for now, just
+know it means $\Fqx$ has a \emph{generator} $g$ with every nonzero element
+equal to some power $g^i$, and — crucially for later chapters — it has a
+unique subgroup of every order dividing $q-1$.
+
+\section{Codes and Hamming distance}
+
+\begin{definition}[Code, Hamming distance]
+Fix a finite alphabet $\Sigma$ (for us, always a finite field $\F$) and a
+length $n$. A \emph{code} is a subset $\mathcal C \subseteq \Sigma^n$. Its
+elements are \emph{codewords}. The \emph{Hamming distance} between
+$u, v \in \Sigma^n$ is
+\[
+  \Ham(u,v) = |\{\, i \in [n] : u_i \ne v_i \,\}|,
+\]
+the number of coordinates where they differ. The \emph{relative distance}
+is $\Ham(u,v)/n$.
+\end{definition}
+
+Hamming distance is a genuine metric: it is symmetric, it vanishes exactly
+when $u=v$, and it satisfies the triangle inequality
+$\Ham(u,w) \le \Ham(u,v) + \Ham(v,w)$ (a coordinate where $u$ and $w$ differ
+must be a coordinate where $u$ differs from $v$, or $v$ differs from $w$, or
+both).
+
+\begin{definition}[Minimum distance]
+The \emph{minimum distance} of a code $\mathcal C$ is
+\[
+  d(\mathcal C) = \min_{\substack{u,v \in \mathcal C \\ u \ne v}} \Ham(u,v),
+\]
+and its \emph{relative minimum distance} is $\dmin = d(\mathcal C)/n$.
+\end{definition}
+
+\begin{example}[Two toy codes over $\F_2$]
+The length-$3$ \emph{repetition code} $\{000, 111\}$ has minimum distance
+$3$ ($\dmin = 1$): the two codewords disagree everywhere. The length-$3$
+\emph{parity code} $\{000,110,101,011\}$ (all even-weight strings) has
+minimum distance $2$ ($\dmin = 2/3$): any two distinct even-weight strings
+differ in at least two places. Both are \emph{linear} — closed under
+addition — which is why every pairwise distance in a linear code equals the
+weight (number of nonzero coordinates) of some single nonzero codeword: for
+linear $\mathcal C$, $\Ham(u,v) = \mathrm{wt}(u-v)$ and $u - v \in \mathcal C$.
+This is why minimum distance of a linear code is just the minimum nonzero
+weight, and it is why Reed--Solomon codes (Chapter~\ref{ch:reed-solomon},
+which are linear) let us reason about a single codeword's weight instead of
+all $\binom{|\mathcal C|}{2}$ pairs.
+\end{example}
+
+\section{Why distance is the whole story: the packing picture}
+
+Distance controls error correction through a simple geometric fact: balls
+of radius less than $d(\mathcal C)/2$ around distinct codewords cannot
+overlap.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \filldraw[black] (0,0) circle (1.6pt) node[below=3pt] {$c_1$};
+  \filldraw[black] (4.6,0) circle (1.6pt) node[below=3pt] {$c_2$};
+  \draw[dashed] (0,0) circle (1.9cm);
+  \draw[dashed] (4.6,0) circle (1.9cm);
+  \draw[<->] (0,0.35) -- (4.6,0.35) node[midway,above,font=\footnotesize] {$\Ham(c_1,c_2)\ge d(\mathcal C)$};
+  \node[font=\footnotesize] at (0,-2.2) {radius $< d(\mathcal C)/2$};
+  \node[font=\footnotesize] at (4.6,-2.2) {radius $< d(\mathcal C)/2$};
+\end{tikzpicture}
+\end{center}
+
+If the balls do not overlap, a received word $f$ inside one of them is
+closer to that ball's codeword than to any other — decoding is unambiguous.
+This is why $d(\mathcal C)/2$ (equivalently, $\dmin/2$ in relative terms) is
+called the \emph{unique decoding radius}, made precise in
+Chapter~\ref{ch:list-decoding}. Push the radius past $d(\mathcal C)/2$ and
+the dashed balls start to overlap — a received word can fall inside more
+than one, and \emph{which} codeword it ``came from'' genuinely becomes
+ambiguous. That ambiguity, and how to bound it, is the subject of the rest
+of Part~\ref{part:coding}.
+
+\section{Rate: the other axis}
+
+A code of length $n$ over an alphabet of size $q$ that encodes $k$
+$q$-ary symbols of real information has \emph{rate} $\rate = k/n \in (0,1]$.
+There is an unavoidable trade-off between rate and distance — encoding more
+information per symbol leaves less room to spread codewords apart — made
+precise by the Singleton bound in the next chapter. Every code in this book
+is a \emph{trade-off point} on that rate–distance frontier, and Reed--Solomon
+codes are the family that sits exactly on the frontier's edge.
+
+\begin{takeaway}{Chapter 2}
+A code is just a chosen subset of $\Sigma^n$; its minimum distance controls
+everything about error correction, via a ball-packing argument. Finite
+fields contribute two facts we will use constantly: a nonzero degree-$d$
+polynomial has at most $d$ roots, and $\Fqx$ is cyclic.
+\end{takeaway}

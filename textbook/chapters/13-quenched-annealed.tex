@@ -1,0 +1,129 @@
+\chapter{Quenched versus annealed disorder}
+\label{ch:quenched-annealed}
+
+\emph{This chapter assumes Chapter~\ref{ch:capacity} and elementary
+probability (expectation, variance, Cauchy--Schwarz). It opens
+Part~\ref{part:physics}: from here on, every claim about the open frontier
+carries a \status{} tag.}
+
+\section{The physics}
+
+In a disordered magnet (a \emph{spin glass}), the couplings between
+neighboring spins are random but \emph{fixed} for a given physical sample —
+frozen in during manufacturing, not fluctuating with the thermal motion of
+the spins themselves. Computing a sample's free energy $\log Z$ and then
+averaging \emph{that} over the disorder is called the \emph{quenched}
+average, $\E_{\text{disorder}}[\log Z]$; it is the physically correct
+quantity (thermal fluctuations happen fast, disorder does not), and it is
+usually very hard. The easier substitute — averaging the partition function
+itself before taking the logarithm, $\log \E_{\text{disorder}}[Z]$ — is the
+\emph{annealed} average (as if the disorder itself were also thermalizing).
+By Jensen's inequality ($\log$ is concave), annealed always upper-bounds
+quenched: $\E[\log Z] \le \log \E[Z]$, and equality is the exception, not
+the rule (see~\cite{MezardParisiVirasoro1987} for the full theory, and
+\cite{AharonyHarris1996,WisemanDomany1995} for the closely related
+``self-averaging'' question the repository's working title borrows its
+vocabulary from).
+
+\section{The translation}
+
+\begin{center}
+\begin{tabular}{@{}p{2.5cm}p{4.6cm}p{6.1cm}@{}}
+\toprule
+Physics & This problem & Status here \\
+\midrule
+Quenched (hard) & worst case: $\max_f|\List{\mathcal C}{\rdist}{f}|$, i.e.\
+  $\dstar$ itself & \status{OPEN} in the bracket's interior \\
+Annealed (easy) & average: $\E_f\bigl[|\List{\mathcal C}{\rdist}{f}|\bigr]$ &
+  \status{proved} — first/second moment methods, this chapter \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The analogy is exact, not decorative: Theorem~\ref{thm:capacity}'s proof
+\emph{was} an annealed computation — it averaged list size over $f$ and
+used ``average $\le$ max'' to get a lower bound on the worst case. That
+direction is easy precisely because it only needs the annealed quantity to
+be \emph{large} to conclude something about the max. The direction the open
+problem actually needs — the interior of the bracket staying small in the
+\emph{worst} case, not just on average — is exactly the quenched direction,
+and it is hard for the same reason it is hard in spin glasses: a small
+average is fully consistent with a rare, large outlier.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (0,0) -- (9,0) node[right,font=\footnotesize] {$|\Lambda(\mathcal C,\rdist,f)|$};
+  \draw[->] (0,0) -- (0,3.0);
+  \draw[thick,blue!60!black,domain=0.3:3.2,samples=40]
+    plot ({\x},{2.6*exp(-((\x-1.4)^2)/0.5)});
+  \draw[thick,red!65!black,domain=6.6:8.4,samples=30]
+    plot ({\x},{0.9*exp(-((\x-7.5)^2)/0.25)});
+  \node[font=\scriptsize,blue!60!black,align=center] at (1.4,2.9)
+    {typical $f$: small list\\(annealed regime)};
+  \node[font=\scriptsize,red!65!black,align=center] at (7.5,1.25)
+    {rare $f$: could the list\\spike here? (quenched question)};
+  \draw[dashed,gray] (7.5,0) -- (7.5,1.3);
+\end{tikzpicture}
+\end{center}
+
+\section{The annealed toolkit}
+
+The repository's average-case results (\texttt{Proxigap.Moments}) use two
+classical inequalities, both provable in a few lines from
+Cauchy--Schwarz — the same tool, again, as the Johnson bound and Lemma 6.12.
+
+\begin{proposition}[Markov's inequality]
+For a nonnegative random variable $X$ and $a>0$: $\Pr[X\ge a] \le \E[X]/a$.
+\end{proposition}
+\begin{proof}
+$\E[X] \ge \E[X\cdot\mathbf 1_{X\ge a}] \ge a\cdot\Pr[X\ge a]$.
+\end{proof}
+
+\begin{proposition}[Paley--Zygmund / second moment]
+\label{prop:paley-zygmund}
+For a nonnegative random variable $X$ with $\E[X]>0$:
+$\Pr[X>0] \ge \E[X]^2/\E[X^2]$.
+\end{proposition}
+\begin{proof}
+By Cauchy--Schwarz, $\E[X] = \E[X\cdot\mathbf 1_{X>0}] \le \sqrt{\E[X^2]}\cdot\sqrt{\Pr[X>0]}$;
+square both sides and divide by $\E[X^2]$.
+\end{proof}
+
+Applied to $X=|\List{\mathcal C}{\rdist}{f}|-1$ over random $f$ (or a
+related count), Markov gives the \emph{upper} annealed bound used in
+Theorem~\ref{thm:capacity}'s style of argument, while
+Proposition~\ref{prop:paley-zygmund} gives a \emph{lower} bound on how often
+the list is nonempty/large — ruling out the opposite worry, that the
+average is driven entirely by one huge outlier while typical $f$ have list
+size $0$. Together they pin down the annealed picture reasonably tightly
+(\texttt{Proxigap.Moments}: \texttt{sum\_listCount}, \texttt{sum\_listCount\_sq},
+\texttt{paley\_zygmund}) — proved, unconditionally, no field-size caveats.
+
+\section{Why annealed control does not hand you quenched control}
+
+\status{measured} Suppose the average list size stays at $A$ (some
+manageable size) throughout the bracket's interior. This is genuinely
+useful — it rules out \emph{most} $f$ having a large list — but it says
+nothing on its own about a single structured $f$ whose list is, say,
+$100\times A$: a $100\times$ spike on a vanishing fraction of words barely
+moves the average. Distinguishing ``no such spike exists'' from ``such
+spikes exist but are individually rare'' is exactly the quenched-vs-annealed
+gap, and it is the reason Chapter~\ref{ch:condensate-gas} exists: the
+repository's approach is to isolate the \emph{specific}, symmetric
+structured words where a spike \emph{could} plausibly hide (the
+``condensate''), count that piece exactly, and control the remaining
+generic ``gas'' by annealed methods that are adequate for it. A finer
+intermediate quantifier the repository calls \emph{half-quenched}
+(``for every $f_1$, on average over $f_2$'') sits between the two extremes
+and is where several structural bounds (tagged B8 in the research notes)
+are actually proved — genuinely worst-case in one argument slot, averaged
+in the other.
+
+\begin{takeaway}{Chapter 13}
+``Annealed'' (average over received words) is provably tractable, by the
+same Cauchy--Schwarz-family tools used throughout this book. ``Quenched''
+(worst case) is the actually open question, and — exactly as in spin-glass
+physics — a small average does not, on its own, rule out a rare structured
+spike. Locating and exactly counting where such spikes \emph{could} occur
+is the subject of the next chapter.
+\end{takeaway}

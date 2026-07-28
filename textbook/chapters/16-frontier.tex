@@ -1,0 +1,126 @@
+\chapter{The state of the art}
+\label{ch:frontier}
+
+\emph{This closing chapter assumes the whole book. It is a snapshot, dated
+2026-07, of a genuinely moving research program — treat every unproved
+claim here as current only up to that snapshot, and see
+\S\ref{sec:further} for where to check for updates.}
+
+\section{The bracket, closed out}
+
+\begin{center}
+\begin{tabular}{@{}p{4.7cm}p{7.3cm}@{}}
+\toprule
+Result & Status \\
+\midrule
+Johnson radius: list $\le$ constant below $\Jrad(\dmin)$ &
+  \status{proved}, unconditional (Chapter~\ref{ch:johnson}) \\
+Capacity ceiling: list unbounded above $\LDC(\rate)$ & \status{proved},
+  unconditional (Chapter~\ref{ch:capacity}) \\
+KKH necessity: a genuine $\eca$ lower bound in a $\Theta(1/\log n)$ layer
+  below $\dmin$ & \status{proved (external)}, \cite{KKH2026} \\
+Interior of the bracket: does the list stay small all the way to
+  capacity? & \status{OPEN} — the Proximity Prize \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The two grand challenges are independent — do not conflate them}
+
+The repository's own notes flag this explicitly, and it is worth
+repeating here because it is easy to blur after a long read: the
+\emph{list} challenge (a property of a single word $f$: how large is
+$\List{\mathcal C}{\rdist}{f}$?) and the \emph{MCA} challenge (a property
+of a \emph{line}: how large is $\emca(\mathcal C,\rdist)$?) are related in
+only \emph{one} direction and only \emph{loosely}. A large list at a single
+word does not automatically give a large $\emca$ — a word can have an
+enormous list while being perfectly harmless to MCA, if that list arises
+from being \emph{near an actual codeword} (Chapter~\ref{ch:mca}'s
+$\emca$ counts \emph{joint} explanation failures, and a near-codeword word
+is trivially jointly explained). Conversely, a bound on one does not
+constitute a bound on the other. Both are open in the bracket's interior,
+independently; Chapter~\ref{ch:protocols}'s Lemma 6.13 gives a
+\emph{sufficient} bridge from a list/CA counterexample to a protocol break,
+not an equivalence.
+
+\section{What this book's Part V established, and what it did not}
+
+\begin{itemize}
+  \item \status{proved} The condensate — antipodal-symmetric structure on a
+    power-of-two smooth domain — has an exact closed-form count,
+    $3^{s/2}$, unconditionally.
+  \item \status{proved} The fixed-window ($w=O(1)$) case of the list
+    problem is fully closed, via the diagonal-exact fourth moment and a
+    large-deviation (tilted Halász) argument.
+  \item \status{measured} Small-domain exhaustive computation shows both
+    condensate and gas staying polynomially bounded throughout the interior
+    band, with no anomalous spike observed, on the cases checked.
+  \item \status{measured} A genuine, diagnosed monodromy anomaly exists at
+    the first nontrivial window ($w=2$): abelian twist interference, not
+    the generic big-monodromy behavior a naive model would predict — but
+    fully understood, not an obstruction.
+  \item \status{OPEN} The $\kappa=3$ cohomological stratum's weights, and
+    hence condition (V) — big monodromy of the family $\{P(\xi)\}$ — in
+    the regime $w=\Theta(s)$ that the actual prize needs.
+  \item \status{OPEN} A worst-case (quenched) upper bound on list size
+    anywhere past the fixed-window regime, matching the annealed (average)
+    control that already exists.
+\end{itemize}
+
+None of this touches the \emph{proved} floor: the Johnson bound alone
+already certifies that deployed FRI/STIR/WHIR-style systems are sound at
+their conservative, below-Johnson operating points
+(Chapter~\ref{ch:bracket}'s scope-discipline remark). What remains open is
+specifically the \emph{efficiency} question — how close to capacity a
+system can safely be pushed — not the safety of current deployments at
+their current, conservative parameters.
+
+\section{A methodological takeaway}
+
+Look back across Part~\ref{part:physics} and one pattern recurs at every
+turn: Cauchy--Schwarz double-counting (Johnson bound, Lemma 6.12,
+Paley--Zygmund), a large-deviation tilting argument (the capacity ceiling's
+volume lemma, the tilted-Halász closure of the fixed-$w$ case), and root
+counting (Singleton, $\Fqx$ cyclic, Weil's bound's shape) are not three
+separate toolkits — they are the same small number of ideas, reapplied at
+increasing sophistication to increasingly resistant versions of one
+question. That is, in miniature, why a $\$1{,}000{,}000$ prize can still be
+open on a question this concretely stated: not because no tools apply, but
+because the tools that work cleanly at fixed window width or below Johnson
+run out of room exactly where the interior begins, and what closes the gap
+— if the current research program's working hypothesis is right — is a
+genuinely new input (big monodromy of a specific arithmetic family), not a
+cleverer rearrangement of what is already in hand.
+
+\section{Where to go next}
+\label{sec:further}
+
+This book is a snapshot. For the living document:
+
+\begin{itemize}
+  \item \texttt{STATE.md} and \texttt{cover\_note.md} — the current
+    frontier and the very next planned computation, updated as the
+    research moves.
+  \item \texttt{objects.md} — the canonical glossary this chapter's
+    status table draws from, including explicit ``declared forks and
+    non-edges'' warning against exactly the conflations
+    \S 2 of this chapter warns about.
+  \item \texttt{notes/CORPUS.md} — a full index of primers, literature
+    sweeps, and experiments, for any claim in Part~\ref{part:physics} you
+    want traced back to its primary source.
+  \item \texttt{README.md}'s module map and axiom audit — every
+    \status{proved} claim in this book that originates in this repository
+    has a corresponding Lean theorem name; Appendix~\ref{app:lean} is a
+    guide to finding it.
+\end{itemize}
+
+\begin{takeaway}{Chapter 16}
+The bracket's two walls are closed, unconditionally, on both sides. The
+interior is open, genuinely and specifically: not \emph{everything} is
+unknown (the condensate is exact, the fixed-window case is closed, the
+$w=2$ anomaly is diagnosed), but the load-bearing question — big monodromy
+of a specific exponential-sum family at the window width the prize actually
+needs — does not yet have an answer. That single, precisely stated
+arithmetic question is, at the end of this whole book's chain of
+reductions, the Proximity Prize.
+\end{takeaway}

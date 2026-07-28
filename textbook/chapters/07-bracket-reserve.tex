@@ -1,0 +1,153 @@
+\chapter{The bracket and the reserve}
+\label{ch:bracket}
+
+\emph{This chapter assembles Chapters~\ref{ch:johnson} and~\ref{ch:capacity}
+into the precise open problem, then introduces the repository's own
+budget language for talking about it.}
+
+\section{Assembling the bracket}
+
+\begin{theorem}[The bracket]
+\label{thm:bracket}
+For $\RS{\F}{L}{k}$ with $n=|L|$, $\rate=k/n$, $\dmin=(n-k+1)/n$:
+\[
+  \Jrad(\dmin) \;\le\; \dstar \;\le\; (1-\rate) - \Theta\!\left(\frac1{\log|\F|}\right),
+\]
+where $\dstar$ is the worst-case list-decoding threshold of
+Chapter~\ref{ch:target}, $\Jrad(\dmin)=1-\sqrt{1-\dmin}$
+(Theorem~\ref{thm:johnson}), and the right side is $\LDC(\rate)=\Hq^{-1}(1-\rate)$
+(Theorem~\ref{thm:capacity} and the remark following it).
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}p{2.2cm}p{4.6cm}p{5.2cm}@{}}
+\toprule
+Wall & Statement & Status \\
+\midrule
+Left, $\Jrad(\dmin)$ & list size $\le$ a constant, field-independent &
+  \status{proved} — pure combinatorics (Chapter~\ref{ch:johnson}) \\
+Right, $\LDC(\rate)$ & list size cannot be polynomially bounded &
+  \status{proved} — pure counting (Chapter~\ref{ch:capacity}) \\
+Interior & does the list stay small, or blow up somewhere inside? &
+  \status{OPEN} — the Proximity Prize \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Both walls are proved for \emph{every} field size and \emph{every} rate;
+neither needs $\F$ to be ``sufficiently large'' or any unproven number-theoretic
+input. The gap between them is genuinely open — not merely because no one
+has found the right technique yet, but because, as Part~\ref{part:physics}
+will make precise, the interior behavior is governed by an arithmetic
+question (an equidistribution / large-monodromy property of a specific
+family of exponential sums) that is itself unresolved.
+
+\section{The grand list-decoding challenge}
+
+The Proximity Prize poses this bracket as a concrete, field-quantified
+target rather than an asymptotic statement. Fix $\eps^* = 2^{-128}$ (a
+cryptographic security parameter — the acceptable probability of a
+verifier being fooled) and an \emph{interleaving arity} $m \ge 1$: the
+$m$-interleaved code $\mathcal C^{\equiv m}$ packages $m$ codewords of
+$\mathcal C$ together as one object of length $mn$ (this is the
+book-keeping device batching protocols use to check several claims with one
+challenge; Chapter~\ref{ch:protocols} explains why).
+
+\begin{definition}[Grand list-decoding challenge, {\cite[p.~5]{ABF680}}]
+\label{def:grand-challenge}
+\[
+  \textbf{Find the largest } \rdist \textbf{ such that } \bigl|\List{\mathcal C^{\equiv m}}{\rdist}{}\bigr| \;\le\; \eps^*\cdot|\F| .
+\]
+\end{definition}
+
+This is Theorem~\ref{thm:bracket} with the asymptotic ``polynomially
+bounded'' replaced by a concrete numeric budget: not \emph{any} constant,
+but a list no larger than a $2^{-128}$ fraction of the field. Below
+$\Jrad(\dmin)$, this repository's Lean library proves the challenge holds —
+\emph{unconditionally, for every interleaving arity $m$}
+(\texttt{Proxigap.ParameterCard}, \texttt{listChallenge\_holds\_interleaved}).
+Above it, concrete certified instances (Chapter~\ref{ch:certified-attacks})
+exhibit lists that exceed the field size outright. The open interior is the
+same interior as Theorem~\ref{thm:bracket}, now posed as the literal prize
+question.
+
+\section{The reserve: a bits-per-symbol budget}
+\label{sec:reserve}
+
+\status{audited} \emph{The remainder of this section describes an internal
+accounting convention used throughout the repository's research notes
+(most explicitly \texttt{README.md} \S7.5 and \texttt{objects.md}), not a
+theorem proved in this book — it is flagged accordingly.}
+
+Theorem~\ref{thm:capacity}'s proof produced an explicit rate of blow-up: at
+radius $\rdist$, the average (hence some worst-case) list size is at least
+\[
+  q^{\,n(\rate+\Hq(\rdist)-1)}\big/(n+1).
+\]
+Read the exponent as a \emph{budget}: $n\bigl(\Hq(\rdist)-(1-\rate)\bigr)$ is,
+up to the polynomial factor, the base-$q$ logarithm of how far list size has
+overshot a trivial bound. Converting this to bits and dividing by $\log_2 q$
+(so the quantity is comparable across field sizes) gives what the notes call
+the \emph{reserve}:
+\[
+  \text{reserve}(\rate) \;\approx\; \frac{\Htwo(\rate)}{\log_2 q},
+\]
+informally: how many bits of ``room'' a proof system has, per coordinate,
+between the rate it is running at and the point where the counting argument
+of Theorem~\ref{thm:capacity} forces trouble. The reserve shrinks as $q$
+grows (more field elements per coordinate means each coordinate carries more
+budget before the log-scaled quantity matters) — this is the same
+$\Theta(1/\log q)$ appearing in Theorem~\ref{thm:bracket}'s right wall,
+repackaged as a per-symbol quantity that is easier to compare across the
+different concrete fields ($\F_{97}$, Koala Bear, M31, \dots) the
+repository's certified instances use.
+
+\begin{remark}[A necessity result on the CA side]
+\status{proved (external)} A companion fact, proved by Krachun, Kazanin, and
+Häböck~\cite{KKH2026} (cited throughout the repository as ``KKH,'' and as
+Theorem 4.17 of~\cite{ABF680}), shows the reserve's shrinkage is not merely
+a proof artifact: for the \emph{correlated-agreement} error rate $\eca$
+(defined precisely in Chapter~\ref{ch:mca}), there exist instances with
+$\eca \ge n^{c}/|\F|$ once $\rdist$ is within $\Theta(1/\log n)$ of $\dmin$
+— a genuine lower bound, not just an unproven upper wall. This is why the
+right-hand $\Theta(1/\log|\F|)$ correction in Theorem~\ref{thm:bracket}
+cannot simply be proved away by a cleverer argument: something real is
+happening in that window. What is \emph{not} yet known is whether the same
+necessity extends across the whole interior of the bracket, or is confined
+to a boundary layer near capacity — precisely the open question restated at
+the end of this chapter.
+\end{remark}
+
+\section{The open problem, restated precisely}
+
+Putting Theorem~\ref{thm:bracket} and Definition~\ref{def:grand-challenge}
+together, the target of this entire book is:
+
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{\centering
+Is $\bigl|\List{\mathcal C^{\equiv m}}{\rdist}{}\bigr| \le \eps^*\cdot|\F|$
+for \emph{every} $\rdist$ up to $(1-\rate)-\Theta(1/\log|\F|)$, for every
+interleaving arity $m$ — matching the right wall of
+Theorem~\ref{thm:bracket} — or does it fail somewhere strictly inside the
+open interval $\bigl(\Jrad(\dmin),\,(1-\rate)-\Theta(1/\log|\F|)\bigr)$?
+}}
+\end{center}
+
+The likely answer, per the repository's working hypothesis, is that the
+list \emph{does} stay small all the way to the right wall — but ``likely''
+is doing real work in that sentence, and a matching worst-case upper bound
+on the interior list size does not currently exist. Locating that proof (or
+a counterexample) is what the rest of this book's machinery — finite-field
+geometry in Part~\ref{part:geometry}, the cryptographic framing in
+Part~\ref{part:protocols}, and the physics-flavored techniques of
+Part~\ref{part:physics} — is all in service of.
+
+\begin{takeaway}{Chapter 7}
+The bracket $\Jrad(\dmin) \le \dstar \le (1-\rate)-\Theta(1/\log|\F|)$ is
+the whole problem, stated with both walls proved and field-quantified as
+the prize's grand list-decoding challenge. The ``reserve''
+$\Htwo(\rate)/\log_2 q$ repackages the size of that gap as a per-symbol
+budget, and a real (published, external) necessity result confines at
+least a boundary layer of trouble near the right wall — without resolving
+whether trouble reaches further into the interior.
+\end{takeaway}

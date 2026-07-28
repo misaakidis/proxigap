@@ -1,0 +1,144 @@
+\chapter{Reed--Solomon codes and the MDS property}
+\label{ch:reed-solomon}
+
+\emph{This chapter assumes Chapter~\ref{ch:codes}.}
+
+\section{The construction}
+
+\begin{definition}[Reed--Solomon code]
+Fix a finite field $\F$, a subset $L \subseteq \F$ of size $n$ (the
+\emph{evaluation domain}), and a degree bound $k \le n$. The Reed--Solomon
+code is
+\[
+  \RS{\F}{L}{k} \;=\; \bigl\{\, (p(x))_{x \in L} \;:\; p \in \F[X],\ \deg p < k \,\bigr\} \;\subseteq\; \F^{L}.
+\]
+\end{definition}
+
+Every codeword is the table of values of some low-degree polynomial at $n$
+fixed points — nothing more.
+
+\begin{center}
+\begin{tikzpicture}[scale=1]
+  \draw[->] (-0.3,0) -- (7.2,0) node[right,font=\footnotesize] {$x \in L$};
+  \draw[->] (0,-0.3) -- (0,3.2) node[above,font=\footnotesize] {$p(x)$};
+  \draw[thick,domain=0.2:6.7,samples=60,blue!70!black]
+    plot ({\x},{1.4+0.9*sin(38*\x)+0.15*\x});
+  \foreach \x in {0.8,1.9,2.7,3.6,4.4,5.3,6.1}
+    \filldraw[red!70!black] (\x,{1.4+0.9*sin(38*\x)+0.15*\x}) circle (1.6pt);
+  \foreach \x in {0.8,1.9,2.7,3.6,4.4,5.3,6.1}
+    \draw[dotted] (\x,0) -- (\x,{1.4+0.9*sin(38*\x)+0.15*\x});
+  \node[below,font=\scriptsize] at (0.8,0) {$x_1$};
+  \node[below,font=\scriptsize] at (6.1,0) {$x_n$};
+  \node[font=\scriptsize] at (3.5,-0.6) {$\cdots$};
+\end{tikzpicture}
+\end{center}
+
+The red dots — the $n$ sampled values — are the codeword; the blue curve is
+the low-degree polynomial that produced it (and is thrown away once you have
+the dots: the codeword is a string in $\F^n$, not a polynomial). Decoding
+means recovering the curve from a possibly-corrupted set of dots.
+
+The rate is $\rate = k/n$: a codeword carries $k$ field elements' worth of
+real information (the polynomial's coefficients) spread over $n$ symbols.
+
+\section{The Singleton bound: a ceiling for every code}
+
+\begin{theorem}[Singleton bound]
+\label{thm:singleton}
+Any code $\mathcal C \subseteq \F^n$ with $|\mathcal C| = q^k$ codewords
+(over an alphabet of size $q$) has minimum distance
+\[
+  d(\mathcal C) \;\le\; n - k + 1.
+\]
+\end{theorem}
+
+\begin{proof}
+Consider the projection $\pi : \F^n \to \F^{n-d+1}$ that keeps only the
+first $n-d+1$ coordinates, where $d = d(\mathcal C)$. If two codewords
+agreed on all $n - d + 1$ of these coordinates, they would differ in at
+most $d - 1$ of the remaining coordinates — contradicting
+$d(\mathcal C) = d$. So $\pi$ is injective on $\mathcal C$, hence
+$|\mathcal C| \le q^{\,n-d+1}$. With $|\mathcal C| = q^k$ this gives
+$k \le n - d + 1$, i.e.\ $d \le n-k+1$.
+\end{proof}
+
+A code that achieves equality, $d(\mathcal C) = n-k+1$, is called
+\emph{maximum distance separable} (MDS): it gets the best possible distance
+for its rate, with no slack at all.
+
+\section{Reed--Solomon codes are MDS}
+
+\begin{theorem}[RS codes are MDS]
+\label{thm:rs-mds}
+$\RS{\F}{L}{k}$ has minimum distance exactly $d = n-k+1$.
+\end{theorem}
+
+\begin{proof}
+\emph{At most $n-k+1$: apply Singleton}, since $\RS{\F}{L}{k}$ has $|\F|^k$
+codewords (the map $p \mapsto (p(x))_{x\in L}$ is injective on
+polynomials of degree $<k$, by Proposition~\ref{prop:root-counting} below).
+
+\emph{At least $n-k+1$: root-counting.} Let $p \ne q$ both have degree
+$< k$. Their difference $p - q$ is a nonzero polynomial of degree $< k$, so
+by Proposition~\ref{prop:root-counting} it has at most $k-1$ roots in $\F$,
+hence at most $k-1$ roots in $L$. So $p$ and $q$ agree on at most $k-1$ of
+the $n$ points of $L$ — they disagree on at least $n - (k-1) = n-k+1$ of
+them. This also shows $p \mapsto (p(x))_{x \in L}$ is injective (take $q=0$
+shifted appropriately — two equal-image polynomials differ by a
+degree-$<k$ polynomial vanishing on all of $L$, forced to be $0$ once
+$n \ge k$).
+\end{proof}
+
+This one-line argument — \emph{a low-degree polynomial cannot agree with
+another one too often, because their difference cannot have too many
+roots} — is the single most-used fact in this entire book. Every later
+chapter's ``how many codewords can be near this word'' question reduces, one
+way or another, to counting roots or their higher-dimensional analogues.
+
+\begin{example}[Reading the parameters]
+\label{ex:rs-params}
+Take $\F = \F_{97}$, evaluation domain $L$ of size $n=32$, degree bound
+$k=10$. Then $\rate = 10/32 = 0.3125$ and
+$\dmin = (n-k+1)/n = 23/32 = 0.71875$. This is exactly the ``pilot instance''
+used throughout this repository's certified attacks (Chapter~\ref{ch:certified-attacks}) —
+small enough to brute-force with a computer, large enough that every
+phenomenon of the general theory already shows up.
+\end{example}
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Domain size $n$ & Degree bound $k$ & Rate $\rate=k/n$ & $\dmin=(n-k+1)/n$ \\
+\midrule
+$32$  & $10$ & $0.3125$ & $0.71875$ \\
+$32$  & $16$ & $0.5$    & $0.53125$ \\
+$1024$ & $512$ & $0.5$  & $0.5000\ldots$ (approaches $1-\rate$ as $n\to\infty$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+As $n$ grows for fixed rate $\rate$, $\dmin = (n-k+1)/n \to 1-\rate$ — the
+$+1/n$ Singleton slack disappears, and from here on the book usually just
+writes $\dmin = 1-\rate$, restoring the exact term only where the
+distinction matters (it matters once, in Chapter~\ref{ch:johnson}'s worked
+numeric example).
+
+\section{Smooth domains: a preview}
+
+Nothing above required $L$ to be anything other than an arbitrary subset of
+$\F$. Everything that follows in Parts~\ref{part:coding}
+and~\ref{part:info} still holds for an arbitrary $L$. Part~\ref{part:geometry}
+specializes to $L$ a \emph{multiplicative subgroup} of $\F^\times$ — a
+\emph{smooth domain} — because that extra algebraic structure (closure
+under multiplication, roots of unity, an order-$2$ ``folding'' self-map) is
+exactly what deployed proof systems use to make evaluation and
+interpolation fast (via the FFT), and exactly what the deepest open
+questions in Part~\ref{part:physics} exploit.
+
+\begin{takeaway}{Chapter 3}
+Reed--Solomon codewords are tables of values of a low-degree polynomial.
+The Singleton bound $d \le n-k+1$ is a ceiling for \emph{every} code; RS
+codes hit it exactly, because two distinct low-degree polynomials cannot
+agree too often — their difference is a nonzero low-degree polynomial, and
+low-degree polynomials cannot have too many roots.
+\end{takeaway}

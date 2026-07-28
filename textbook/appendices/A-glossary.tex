@@ -1,0 +1,100 @@
+\chapter{Glossary and the 680 terminology map}
+\label{app:glossary}
+
+This repository has, over its research history, used several local and
+physics-imported names before settling on academic vocabulary matching
+\cite{ABF680} (``680''). This appendix is the same consolidation
+\texttt{map\_680.md} performs internally, reorganized for this book's
+readers: for each row, the \emph{academic default} is the term this book
+uses; the \emph{repository / physics name} is what you will find if you
+read the research notes directly; the \emph{here} column points back to
+where this book defines the object properly.
+
+\section{Core objects}
+
+\begin{center}
+\begin{tabular}{@{}p{4.0cm}p{4.0cm}p{4.5cm}@{}}
+\toprule
+Academic default & Repository / physics name & Defined here \\
+\midrule
+list $\List{\mathcal C}{\rdist}{f}$ & ``list'' (unchanged) &
+  Definition~\ref{def:list} \\
+line-decodable proximates / collinearity of proximates & $N_t$, ``cluster
+  count,'' ``sporadic'' & \S\ref{sec:not-covered} \\
+agreement set $S$ & ``adversarial $Z$,'' ``persistent sector'' &
+  Chapter~\ref{ch:mca} \\
+$\emca$ & $\eps_{\mathrm{ll}}$ (``line-annealed'' — retired) &
+  Chapter~\ref{ch:mca} \\
+worst-case / for every fixed $f$ (or line, or $S$) & ``quenched'' &
+  Chapter~\ref{ch:quenched-annealed} \\
+average / expectation / first--second moment & ``annealed'' &
+  Chapter~\ref{ch:quenched-annealed} \\
+structured sublist vs.\ generic remainder & condensate / gas &
+  Chapter~\ref{ch:condensate-gas} \\
+reserve, $\approx\Htwo(\rate)/\log_2 q$ & floor / cliff / minting
+  inequality & \S\ref{sec:reserve} \\
+interleaving / fold / IRS & ``rung'' & Chapter~\ref{ch:smooth-domains} \\
+line / $\Fline$ & ``pencil'' (retired) & Definition~\ref{def:line} \\
+big monodromy of $\{P(\xi)\}$ (condition (V)) & — (research-native) &
+  Chapter~\ref{ch:crystals} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Not covered by this book}
+\label{sec:not-covered}
+
+This book is an on-ramp, not a full replica of the research corpus.
+Several actively-tracked objects in the repository's notes are named in
+passing (Chapter~\ref{ch:frontier}) but not developed in full:
+
+\begin{itemize}
+  \item \textbf{Non-collinear proximates / cluster count $N_t$} — a
+    line-level count distinct from the single-word list of
+    Definition~\ref{def:list}; feeds the MCA route via a chain of bridging
+    lemmas (B1--B22 in the repository's numbering) this book does not
+    reproduce. See \texttt{bridging\_lemma.md}.
+  \item \textbf{Restricted lists on a fixed agreement set $S\subset\mus$}
+    (``persistent-sector list problem'') — the fiber-aligned case is
+    settled; the generic-representative case is open. See
+    \texttt{notes/lit\_sweep4\_restricted\_list\_Z.md}.
+  \item \textbf{Curve decoding} — the degree-$\ell$ generalization of lines
+    (Definition~\ref{def:line} is the $\ell=1$ case). See
+    \texttt{Proxigap/CurveDecoding.lean}.
+  \item \textbf{Multi-round soundness} — Chapter~\ref{ch:protocols} covers
+    a single round of Construction 6.9 only; composing the full FRI/WHIR
+    fold tower into one end-to-end error is a separate, larger target.
+\end{itemize}
+
+\section{Field and parameter names used throughout}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & First used \\
+\midrule
+$n$ & code length / evaluation domain size & Chapter~\ref{ch:codes} \\
+$k$ & degree bound / message length & Chapter~\ref{ch:reed-solomon} \\
+$\rate=k/n$ & rate & Chapter~\ref{ch:reed-solomon} \\
+$\dmin$ & relative minimum distance & Chapter~\ref{ch:codes} \\
+$\rdist$ & (generic) relative distance / radius & Chapter~\ref{ch:list-decoding} \\
+$\dstar$ & worst-case list-decoding threshold & Chapter~\ref{ch:target} \\
+$\Jrad(\dmin)$ & Johnson radius, $1-\sqrt{1-\dmin}$ & Chapter~\ref{ch:johnson} \\
+$\LDC(\rate)$ & list-decoding capacity radius, $\Hq^{-1}(1-\rate)$ &
+  Chapter~\ref{ch:capacity} \\
+$s$ & smooth-domain order (power of $2$) & Chapter~\ref{ch:smooth-domains} \\
+$\eps^*=2^{-128}$ & the prize's cryptographic security budget &
+  Chapter~\ref{ch:bracket} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Field bookkeeping — a standing warning}
+
+The research notes flag, as a recurring source of past errors, that
+\emph{every object's field must be stated explicitly}: a budget
+$\eps^*\cdot|\F|$, an annealed benchmark, or a protocol's base-field words
+versus its extension-field challenges can silently mean different things
+if the ambient field is left implicit. This book tries to name the field
+at each definition; when reading the primary research notes alongside it,
+carry that same discipline.

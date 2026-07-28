@@ -1,0 +1,149 @@
+\chapter{Condensate and gas}
+\label{ch:condensate-gas}
+
+\emph{This chapter assumes Chapter~\ref{ch:quenched-annealed} and the
+folding map of Chapter~\ref{ch:smooth-domains} (antipodal pairs
+$\{x,-x\}\subset\mus$).}
+
+\section{The physics}
+
+Cool a gas of bosons enough and something qualitatively different from
+ordinary condensation happens: a \emph{macroscopic} fraction of all the
+particles collapses into the \emph{single} lowest-energy quantum state,
+while the rest remain spread thermally across many excited states — a
+Bose--Einstein condensate sitting on top of a thermal \emph{gas}
+(\cite{PitaevskiiStringari2016}). The condensate is exactly describable (one
+quantum state, macroscopically occupied); the gas needs statistical
+mechanics, not exact enumeration.
+
+\section{The translation}
+
+\status{proved (instances)} Chapter~\ref{ch:quenched-annealed} ended by
+asking where a worst-case list-size spike could hide. The repository's
+answer: in words or subsets with extra \emph{algebraic symmetry} — and the
+cleanest example, already previewed in Chapter~\ref{ch:certified-attacks},
+is subsets of a smooth domain built from whole antipodal pairs.
+
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{4.6cm}p{6.0cm}@{}}
+\toprule
+Physics & This problem & Status \\
+\midrule
+Condensate (one exactly-describable mode) & structured sublist:
+  antipodal-symmetric subsets of $\mus$ & \status{proved} — exact closed
+  form (below) \\
+Thermal gas (statistical) & generic remainder: everything without the
+  extra symmetry & \status{proved (average)} + \status{measured (worst
+  case, interior)} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Counting the condensate exactly}
+
+Recall (Chapter~\ref{ch:smooth-domains}) that $\mus$, for $s$ a power of
+$2$, splits into $s/2$ antipodal pairs $\{\alpha,-\alpha\}$ under
+$x\mapsto -x$ (the kernel of the folding map $\psi(x)=x^2$: $\psi(\alpha)=\psi(-\alpha)$).
+Consider subset \emph{sums}: for $T\subseteq \mus$, its sum
+$\sum_{x\in T}x \in \F$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \foreach \i/\lbl in {0/{$\{\alpha_1,-\alpha_1\}$},1/{$\{\alpha_2,-\alpha_2\}$},2/{$\cdots$},3/{$\{\alpha_{s/2},-\alpha_{s/2}\}$}} {
+    \node[draw,rounded corners,minimum width=2.5cm,minimum height=0.9cm,font=\scriptsize,align=center]
+      (p\i) at (2.9*\i,0) {\lbl};
+  }
+  \foreach \i in {0,1,3} {
+    \node[font=\scriptsize,below=2pt of p\i,align=center] {contributes\\$-\alpha_i$, $0$, or $+\alpha_i$};
+  }
+  \draw[->,thick] (p0) -- ++(0,-1.6) -| (5.8,-2.3) node[midway,below,font=\scriptsize] {sum};
+  \draw[->,thick] (p1) -- ++(0,-1.0) -| (5.8,-2.3);
+  \draw[->,thick] (p3) -- ++(0,-1.6) -| (5.8,-2.3);
+\end{tikzpicture}
+\end{center}
+
+For each antipodal pair, a subset $T$ either contains neither element
+(contributing $0$ to the sum), just $+\alpha_i$, or just $-\alpha_i$ (it
+cannot contain \emph{both} and still be a generic subset under
+consideration in this count — the construction ranges over all $2^{s/2}\cdot\binom{\cdot}{\cdot}$-style
+subsets, but the \emph{sum} only ever depends on, per pair, which of these
+three contributions was made). So the number of distinct achievable subset
+sums is \emph{at most} $3^{s/2}$ — one factor of $3$ per pair — trivially,
+by this counting alone.
+
+\begin{theorem}[Exact subset-sum count]
+\label{thm:subset-sum}
+\status{proved} For $\mus$ a power-of-two-order subgroup, the number of
+\emph{distinct} subset sums of $\mus$ is exactly $3^{s/2}$: the trivial
+upper bound above is tight, with no collisions between different
+per-pair choice patterns.
+\end{theorem}
+
+This was found computationally first (verified exactly for $s=4,8,16$,
+giving $9,81,6561 = 3^{2},3^{4},3^{8}$) and only afterward given a structural
+proof; it is exactly the situation the repository calls a piece of
+research ``de-conjectured'' — what had been an open case of a published
+admissibility conjecture (Conjecture 1.12 in the literature the repository
+tracks) became, for the power-of-two case, an unconditional closed-form
+count. The mechanism is the same independence intuition the informal count
+above already suggests: the $s/2$ per-pair choices behave, for the purpose
+of the \emph{sum}, like $s/2$ independent ``trits'' — and no two distinct
+trit-patterns collide to the same field element, because doing so would
+force a nontrivial vanishing sum of roots of unity of a very restricted
+shape, ruled out at these orders. (This is the same family of questions —
+which patterns of roots of unity can sum to zero — studied classically
+by~\cite{ConwayJones1976,LamLeung2000}; the repository's contribution is
+pinning the exact count for this specific structured family, not the
+general vanishing-sums question.)
+
+\begin{remark}[Why this matters at capacity]
+Theorem~\ref{thm:subset-sum} converts the condensate from an
+order-of-magnitude estimate into an \emph{exact} count, letting the
+repository check precisely when it reaches the field's scale: solving
+$3^{s/2} \approx |\F|$ gives $s \approx 1.26\log_2|\F|$ — i.e.\ the
+condensate alone becomes ``as big as the field'' only once $s$ is
+logarithmic in $|\F|$, matching Chapter~\ref{ch:bracket}'s
+$\Theta(1/\log|\F|)$ reserve exactly. Below that scale, the condensate is
+provably small on its own; the open question is always about the
+\emph{gas}, or about whether the two interact.
+\end{remark}
+
+\section{The gas: controlled, not (yet) exactly counted}
+
+\status{measured} The ``generic remainder'' — everything without the
+antipodal or coset symmetry the condensate exploits — is controlled by the
+annealed toolkit of Chapter~\ref{ch:quenched-annealed}, anchored by an
+exact fourth-moment identity: for a smooth domain of size $s$, the diagonal
+part of the relevant moment sum satisfies $R_2 = 2s^2-s$ \emph{exactly}
+(machine-checked, \texttt{Proxigap.EnergyIdentity} — a Newton's-identity
+style bookkeeping fact, not a deep theorem), which pins down the gas's
+average behavior tightly enough to prove, at \emph{fixed} window width $w$,
+an unconditional bound
+$\Lambda_{\max} \le C_{w,\rate}\cdot(p^w/s^{3/2})\cdot\max(1,A)$ via a
+large-deviation (``tilted Halász'') argument in the style of
+Lemma~\ref{lem:ball-volume}'s Chernoff bound. This closes the fixed-$w$
+case completely. It does \emph{not} close the case the prize actually
+asks about, $w=\Theta(s)$ — there the prefactor $p^w$ overwhelms the
+saving, and the assembler (Cauchy--Schwarz, in its various guises) is
+understood to be the bottleneck of the \emph{proof technique}, not
+necessarily of the underlying arithmetic (Chapter~\ref{ch:frontier}
+returns to this).
+
+Direct computational evidence (full enumeration on small domains,
+$n=16$) across the interior band shows both pieces — condensate and gas —
+staying within a small constant of their expected sizes, with no anomalous
+spike, throughout the interior; the only place either piece is known to
+reach super-polynomial size is the excluded boundary layer near capacity
+that Chapter~\ref{ch:bracket}'s KKH remark already flagged. This is
+\emph{evidence} for the conjecture that the list stays small throughout the
+open interior — not a proof of it.
+
+\begin{takeaway}{Chapter 14}
+The ``condensate'' — antipodal-symmetric subsets of a smooth domain — has
+an exact closed-form count, $3^{s/2}$, proved (not just estimated) by
+exploiting the same folding symmetry that makes the domain smooth in the
+first place. The ``gas'' is controlled by annealed, large-deviation methods
+that fully close the fixed-window case but not the prize's $w=\Theta(s)$
+regime. Small-scale computation supports both pieces staying polynomially
+bounded throughout the bracket's interior — evidence, not yet a theorem.
+\end{takeaway}

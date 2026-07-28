@@ -1,0 +1,175 @@
+\chapter{Multiplicative structure, characters, and roots of unity}
+\label{ch:characters}
+
+\emph{This chapter assumes Chapter~\ref{ch:codes}'s Proposition~\ref{prop:root-counting}
+and basic group theory (order of an element, Euler's totient $\varphi$).}
+
+Part~\ref{part:geometry} specializes the evaluation domain $L$ of
+Chapter~\ref{ch:reed-solomon} to a multiplicative subgroup of $\F^\times$ —
+a choice that costs nothing (any subgroup is a perfectly good subset to
+build an RS code on) and buys a great deal of extra structure, both
+algorithmic (the domain supports a fast Fourier transform) and, as
+Part~\ref{part:physics} will show, arithmetic (the domain's symmetry is
+what the deepest open questions in this book are really about). This
+chapter builds that structure.
+
+\section{$\Fqx$ is cyclic}
+
+\begin{proof}[Proof of Proposition~\ref{prop:mult-group}]
+For each divisor $d \mid q-1$, let $N(d)$ be the number of elements of
+$\Fqx$ of \emph{exact} order $d$. If $N(d) > 0$, pick one such element
+$\alpha$. Every element of order dividing $d$ satisfies $x^d = 1$, and by
+Proposition~\ref{prop:root-counting} this equation has at most $d$
+solutions in the field — but the $d$ powers $\alpha^0,\dots,\alpha^{d-1}$
+are already $d$ distinct solutions, so they are \emph{all} of them. Among
+these, the ones of exact order $d$ are exactly the $\varphi(d)$ powers
+$\alpha^i$ with $\gcd(i,d)=1$ (standard cyclic-group fact). So
+$N(d) \in \{0,\varphi(d)\}$ for every $d \mid q-1$. Now sum:
+\[
+  q-1 \;=\; \sum_{d \mid q-1} N(d) \;\le\; \sum_{d\mid q-1} \varphi(d) \;=\; q-1,
+\]
+using the classical identity $\sum_{d\mid n}\varphi(d) = n$. Equality forces
+$N(d) = \varphi(d)$ for \emph{every} $d \mid q-1$ — in particular
+$N(q-1) = \varphi(q-1) \ge 1$, so an element of order $q-1$ exists: $\Fqx$
+is cyclic.
+\end{proof}
+
+This proof is worth pausing on: it is the \emph{same} root-counting fact
+from Chapter~\ref{ch:codes} — a degree-$d$ polynomial has at most $d$
+roots — doing all the work again, this time to pin down the entire
+multiplicative structure of the field rather than the distance of a code.
+That one fact is the load-bearing wall of this whole book.
+
+\section{Subgroups and roots of unity}
+
+Since $\Fqx$ is cyclic of order $q-1$, basic group theory gives:
+
+\begin{proposition}[Subgroup structure]
+\label{prop:subgroups}
+For every $s \mid q-1$, $\Fqx$ has a \emph{unique} subgroup of order $s$,
+called the group of \emph{$s$-th roots of unity},
+\[
+  \mus \;=\; \{\, x \in \Fqx : x^s = 1 \,\} .
+\]
+If $g$ generates $\Fqx$, then $\mus = \langle g^{(q-1)/s} \rangle$.
+\end{proposition}
+
+A \emph{smooth domain} (Chapter~\ref{ch:smooth-domains}) is simply
+$L = \mus$ for some $s$ — the evaluation domain of the code \emph{is} a
+root-of-unity subgroup. Nothing here has a geometric circle in it yet:
+$\mus$ is a purely arithmetic object, a subgroup of a finite field. The
+picture below is a \emph{mnemonic}, arranging the $s$ elements in cyclic
+order (as $g^{0(q-1)/s}, g^{1(q-1)/s},\dots$) the way you would draw a
+cyclic group of any kind — it does not assert any distance or angle
+relationship between field elements, only the group's cyclic structure:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+  \foreach \i in {0,...,7} {
+    \filldraw[blue!65!black] ({360/8*\i}:1.6) circle (1.6pt);
+  }
+  \node[font=\scriptsize] at (90:2.0) {$1$};
+  \node[font=\scriptsize] at (45:2.0) {$\alpha$};
+  \node[font=\scriptsize] at (0:2.0) {$\alpha^2$};
+  \node[font=\scriptsize] at (-45:2.0) {$\alpha^3$};
+  \node[font=\scriptsize] at (180+45:2.0) {$\alpha^{5}$};
+  \draw[gray,opacity=0.4] (0,0) circle (1.6);
+  \node[font=\scriptsize,gray,align=center] at (0,-2.7) {$\mu_8 = \langle\alpha\rangle$, drawn in cyclic order —\\ a mnemonic, not a geometric fact about $\F$};
+\end{tikzpicture}
+\end{center}
+
+\section{Characters: where an actual circle enters}
+
+A genuine geometric circle \emph{does} enter the story, but on the other
+side of a map: not in $\F$ itself, but in the complex numbers that
+\emph{characters} of $\F$ take their values in.
+
+\begin{definition}[Additive character]
+For $\F = \Fp$, the \emph{standard additive character} is
+$\add{x} = e^{2\pi i x/p}$ (reading $x$ as an integer mod $p$). It satisfies
+$\add{x+y} = \add{x}\add{y}$: a homomorphism $(\Fp,+) \to (\C^\times,\times)$
+landing exactly on the $p$-th roots of unity in $\C$.
+\end{definition}
+
+\begin{definition}[Multiplicative character]
+A \emph{multiplicative character} of $\Fqx$ is a homomorphism
+$\chi : \Fqx \to \C^\times$. Since $\Fqx$ is cyclic of order $q-1$
+(Proposition~\ref{prop:mult-group}), $\chi(g)$ must be a $(q-1)$-th root of
+unity for a fixed generator $g$, and this choice determines $\chi$
+entirely; there are exactly $q-1$ multiplicative characters.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.3]
+  \draw[gray] (0,0) circle (1.6);
+  \foreach \i in {0,...,7} {
+    \filldraw[red!65!black] ({360/8*\i}:1.6) circle (1.6pt);
+  }
+  \draw[->,thick] (-2.6,0) -- (-2.0,0);
+  \node[left,font=\scriptsize,align=right] at (-2.65,0) {$\chi$ or\\ $e_p(\,\cdot\,)$};
+  \node[font=\scriptsize,gray] at (0,-2.0) {unit circle in $\C$ — a real geometric object};
+\end{tikzpicture}
+\end{center}
+
+The two pictures look identical but say different things: the left-hand
+mnemonic organizes an \emph{abstract} finite group; the right-hand circle is
+the literal complex unit circle, and characters really do land exactly on
+it (every root of unity in $\C$ has absolute value $1$). Keeping this
+distinction straight matters once both objects appear in the same formula,
+which happens constantly from here on — a character sum like
+$\sum_{x\in\mus} e_p(x)$ sums \emph{genuine complex numbers on the unit
+circle}, indexed by elements of the \emph{arithmetic} object $\mus$.
+
+\section{Orthogonality and exponential sums}
+
+\begin{proposition}[Additive orthogonality]
+\label{prop:orthogonality}
+For $a \in \Fp$,
+\(
+  \sum_{x\in\Fp} \add{ax} = \begin{cases} p & a=0 \\ 0 & a\ne 0.\end{cases}
+\)
+\end{proposition}
+
+\begin{proof}
+$a=0$: every term is $\add 0 = 1$, sum $=p$. $a\ne0$: let $S=\sum_x\add{ax}$;
+substituting $x\mapsto x+1$ permutes the sum but multiplies it by
+$\add a\ne1$, so $S = \add a \cdot S$, forcing $S=0$.
+\end{proof}
+
+This innocuous identity is a full Fourier-analytic toolkit in one line: it
+lets you turn an indicator (``is this quantity $0$?'') into an average of
+exponentials, $\mathbf 1[y=0] = \tfrac1p\sum_a \add{ay}$, which is exactly
+how the counting arguments in Part~\ref{part:physics} convert ``count the
+codewords agreeing with $f$ on a subset'' into a sum of character values —
+an \emph{exponential sum}. Bounding such sums is, from here on, the
+technical heart of the open problem.
+
+\begin{theorem}[Weil bound, {\cite{Weil1948}}]
+\label{thm:weil}
+Let $\chi$ be a nontrivial multiplicative character of $\Fqx$ and
+$f \in \Fq[X]$ a polynomial of degree $d$ not of the form
+$c \cdot g(X)^{\ord \chi}$ for any $g$. Then
+\[
+  \left| \sum_{x\in\Fq} \chi(f(x)) \right| \;\le\; (d-1)\sqrt q.
+\]
+\end{theorem}
+
+We do not prove Theorem~\ref{thm:weil} here — it is a deep theorem (Weil
+proved it via the Riemann hypothesis for curves over finite fields; the
+modern proof uses étale cohomology, far beyond this book's scope) — but we
+use its \emph{shape} constantly: an exponential sum of $q$ roughly
+unit-modulus terms, with no cancellation, would be of size $q$; Weil's bound
+says the true size is $\sqrt q$ instead, a square root of the trivial bound.
+This ``square-root cancellation'' phenomenon, and exactly when it does or
+does not hold for the specific sums this problem needs, is the throughline
+of Part~\ref{part:physics}.
+
+\begin{takeaway}{Chapter 8}
+$\Fqx$ is cyclic — proved by the same root-counting fact that gave the
+Singleton bound. Its subgroups $\mus$ (roots of unity, an arithmetic object)
+become the smooth evaluation domains of the next chapter. Characters send
+$\F$ into the genuine unit circle in $\C$, and Weil's theorem says the
+resulting exponential sums cancel down to $\sqrt q$ instead of their
+trivial size $q$ — the square-root cancellation phenomenon that Part~\ref{part:physics}'s
+open questions are ultimately about.
+\end{takeaway}

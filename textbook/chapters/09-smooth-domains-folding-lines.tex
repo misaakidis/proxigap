@@ -1,0 +1,141 @@
+\chapter{Smooth domains, folding, and lines}
+\label{ch:smooth-domains}
+
+\emph{This chapter assumes Chapter~\ref{ch:characters}.}
+
+\section{Smooth domains}
+
+\begin{definition}[Smooth domain]
+An evaluation domain $L = \mus$ (Proposition~\ref{prop:subgroups}), with
+$s$ a power of $2$ (or more generally highly composite), is called a
+\emph{smooth domain}.
+\end{definition}
+
+The payoff is algorithmic, and it is the reason every deployed proof system
+in this book's orbit uses smooth domains rather than an arbitrary $L$: a
+polynomial of degree $<k$ can be evaluated at all $s=|L|$ points of a smooth
+domain in $O(s\log s)$ field operations, instead of the $\Theta(sk)$ that
+naive evaluation costs. Understanding \emph{why} unlocks a second, deeper
+payoff — the same structure is what the arithmetic questions in
+Part~\ref{part:physics} are actually about.
+
+\section{The folding map}
+
+\begin{definition}[Folding map]
+$\psi : \mus \to \mu_{s/2}$, $\psi(x) = x^2$ (for $s$ even).
+\end{definition}
+
+This is well defined: $x \in \mus$ means $x^s=1$, so
+$(x^2)^{s/2} = x^s = 1$, i.e.\ $\psi(x) \in \mu_{s/2}$. In characteristic
+$\ne 2$, $\psi$ is exactly $2$-to-$1$: $\psi(x)=\psi(y) \iff x^2=y^2 \iff
+x=\pm y$, and $x \ne -x$ whenever $x\ne0$. So $\mus$ splits into $s/2$
+\emph{antipodal pairs} $\{x,-x\}$, each collapsing to one point of
+$\mu_{s/2}$ under $\psi$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \begin{scope}
+    \foreach \i in {0,...,7} {
+      \filldraw[blue!65!black] ({360/8*\i}:1.5) circle (1.6pt);
+    }
+    \node[font=\scriptsize,gray] at (0,-2.0) {$\mu_8$ (8 points, cyclic order)};
+    \draw[gray,opacity=0.3] (0,0) circle (1.5);
+  \end{scope}
+  \begin{scope}[xshift=6.5cm]
+    \foreach \i in {0,...,3} {
+      \filldraw[red!65!black] ({360/4*\i}:1.1) circle (1.9pt);
+    }
+    \node[font=\scriptsize,gray] at (0,-2.0) {$\mu_4$ (4 points)};
+    \draw[gray,opacity=0.3] (0,0) circle (1.1);
+  \end{scope}
+  \draw[->,thick] (2.0,0.5) -- (4.6,0.5);
+  \draw[->,thick] (2.0,-0.3) -- (4.6,-0.3);
+  \node[above,font=\scriptsize] at (3.3,0.5) {$\psi(x)=x^2$};
+  \node[font=\scriptsize,gray] at (3.3,-1.4) {each pair $\{x,-x\}\subset\mu_8$};
+  \node[font=\scriptsize,gray] at (3.3,-1.7) {lands on one point of $\mu_4$};
+\end{tikzpicture}
+\end{center}
+
+Every deployed FRI/STIR/WHIR-style protocol iterates $\psi$: fold, halve the
+domain, fold again — and the same map, iterated, produces the tower of
+progressively smaller subgroups $\mus \supset \mu_{s/2} \supset \mu_{s/4} \supset \cdots$
+that both the fast evaluation algorithm and the protocol's soundness
+argument run on.
+
+\section{Folding a polynomial: the algebraic half of the picture}
+
+The domain folds; so, in lockstep, does the polynomial being evaluated.
+
+\begin{proposition}[Even--odd decomposition]
+\label{prop:even-odd}
+Every $p \in \F[X]$ of degree $<k$ can be written uniquely as
+\[
+  p(X) \;=\; p_0(X^2) \;+\; X\cdot p_1(X^2),
+\]
+with $\deg p_0, \deg p_1 < \lceil k/2\rceil$ ($p_0$ collects the
+even-degree coefficients of $p$, $p_1$ the odd-degree ones, each
+re-indexed).
+\end{proposition}
+
+This is immediate from grouping $p$'s monomials by parity of exponent. Its
+consequence is the entire algorithmic and cryptographic point of this
+chapter: evaluating $p$ at $x \in \mus$ only needs $p_0$ and $p_1$ evaluated
+at the \emph{single} point $\psi(x) = x^2 \in \mu_{s/2}$:
+\[
+  p(x) = p_0(x^2) + x\, p_1(x^2), \qquad p(-x) = p_0(x^2) - x\, p_1(x^2).
+\]
+Two evaluations of $p$ (at an antipodal pair $\{x,-x\}$) come from \emph{one}
+evaluation each of $p_0,p_1$ at the folded point $x^2$ — this is the radix-2
+FFT butterfly, and it is also, read as a cryptographic move rather than an
+algorithmic one, exactly the FRI/STIR/WHIR \emph{folding step}: a prover
+holding $p$ can be forced, by one random challenge combining $p_0,p_1$, to
+commit to a polynomial of half the degree on half the domain, and the
+process repeats until the polynomial is small enough to check directly.
+Chapter~\ref{ch:protocols} makes this cryptographic reading precise;
+Chapter~\ref{ch:condensate-gas} returns to the antipodal pairs
+$\{x,-x\}$ themselves, which turn out to be exactly the structure behind
+the ``condensate'' phenomenon in the open interior of the bracket.
+
+\section{Lines and pencils}
+
+\begin{definition}[Line / pencil]
+\label{def:line}
+For $f_1,f_2 \in \F^n$, the \emph{line} through them is the family
+\[
+  \Fline \;=\; \{\, f_1 + \gamma f_2 \;:\; \gamma \in \F \,\}.
+\]
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[fill=gray!8] (-2.6,-2.6) rectangle (2.6,2.6);
+  \node[font=\scriptsize,gray,align=center] at (0,2.9) {$\F^n$ (schematic — really $q^n$-dimensional)};
+  \filldraw[black] (0,0) circle (1.8pt) node[below left,font=\scriptsize] {$f_1$ ($\gamma=0$)};
+  \draw[thick,blue!60!black,->] (0,0) -- (1.9,1.9) node[above,font=\scriptsize] {direction $f_2$};
+  \draw[thick,blue!60!black] (-2.1,-2.1) -- (2.4,2.4);
+  \filldraw[red!70!black] (1.1,1.1) circle (1.6pt) node[right,font=\scriptsize] {$f_1+\gamma f_2$};
+  \draw[gray,dashed] (-1.3,1.3) circle (0.7);
+  \draw[gray,dashed] (0.6,-0.4) circle (0.7);
+  \node[font=\scriptsize,gray] at (-1.3,2.2) {codewords near this $\gamma$};
+\end{tikzpicture}
+\end{center}
+
+A line is a $1$-parameter family of received words, and it is the object a
+verifier actually samples: instead of checking $f_1$ and $f_2$ separately,
+sample one random $\gamma \in \F$ and check only $f_1+\gamma f_2$. If
+\emph{every} point of this line were close to the code whenever $f_1,f_2$
+individually were not, that would be a free lunch for a cheating prover —
+so the question of how a line's proximity to the code relates to its two
+generators' proximity is exactly the \emph{proximity gap} question, and it
+is where Part~\ref{part:protocols} begins.
+
+\begin{takeaway}{Chapter 9}
+The folding map $\psi(x)=x^2$ pairs up a smooth domain's points into
+antipodal pairs $\{x,-x\}$ and halves it; in lockstep, a polynomial splits
+into even/odd halves of half the degree. This one algebraic fact is
+simultaneously the fast-evaluation algorithm, the cryptographic folding
+step of FRI-family protocols, and (Part~\ref{part:physics}) the source of
+the antipodal symmetry behind the open problem's ``condensate.'' Lines
+$f_1+\gamma f_2$ are the $1$-parameter families a verifier actually samples
+from, motivating the proximity-gap definitions of the next chapter.
+\end{takeaway}

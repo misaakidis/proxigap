@@ -1,0 +1,156 @@
+\chapter{The problem and the target}
+\label{ch:target}
+
+\section{Why a coding-theory question is worth \$1{,}000{,}000}
+
+Modern blockchains and other systems that need to prove a large computation
+was done correctly (without re-executing it) use a family of cryptographic
+protocols called \emph{STARKs} — Scalable Transparent Arguments of
+Knowledge. Every STARK in production today (and its close relatives FRI,
+STIR, WHIR, BaseFold) reduces, at its arithmetic core, to one repeated
+subroutine: \emph{proximity testing for Reed--Solomon codes}. A prover claims
+that some string of field elements is close to a low-degree polynomial's
+evaluations; a verifier, who cannot afford to check every coordinate,
+samples a few positions and a few random linear combinations, and must
+conclude — with overwhelming probability — that the claim is either true or
+detectably false.
+
+Whether that inference is valid depends entirely on a purely combinatorial
+fact about Reed--Solomon codes: \emph{how many codewords can crowd around a
+single received string, once you allow the word to be somewhat corrupted?}
+If the answer is ``a small, bounded number,'' the verifier's sampling
+argument goes through and the protocol is sound. If the answer is ``it can
+blow up,'' the protocol can be attacked: an adversary exhibits many valid
+explanations for the same evidence, and the verifier's few samples cannot
+distinguish the prover's fraud from an honest coincidence.
+
+This is not a hypothetical concern. The introduction to the repository this
+book accompanies notes that three separate capacity conjectures underlying
+deployed proof systems — one each in the BCIKS, DEEP-FRI, and WHIR papers —
+were \emph{refuted} in 2025--2026, after systems had already cited them as
+settled. That history is why the Ethereum Foundation is offering \$1{,}000{,}000
+(the \emph{Proximity Prize}) for a rigorous resolution, and why this
+project's first line of defense is machine-checked (Lean 4) statements of
+the definitions, so that no future claim of resolution can quietly redefine
+its terms.
+
+\section{The target, previewed}
+
+Fix a Reed--Solomon code: evaluations of degree-$<k$ polynomials over $n$
+points, rate $\rate = k/n$. For a received word $f$ and a radius $\rdist$,
+let $\List{\mathcal C}{\rdist}{f}$ be the \emph{list} of codewords within
+relative Hamming distance $\rdist$ of $f$ (Chapters~\ref{ch:codes}--\ref{ch:list-decoding}
+make this precise). The central quantity of this entire book is:
+\[
+  \dstar \;=\; \text{the largest } \rdist \text{ below which } |\List{\mathcal C}{\rdist}{f}|
+  \text{ stays polynomially bounded, for \emph{every} word } f.
+\]
+Two facts about $\dstar$ are proved and machine-checked in this
+repository (Chapter~\ref{ch:johnson} and Chapter~\ref{ch:capacity} derive
+both from scratch):
+
+\begin{center}
+\begin{tikzpicture}[>=Latex, scale=1.0]
+  % axis
+  \draw[thick,->] (0,0) -- (11.3,0) node[right] {$\delta$};
+  \draw[thick] (0,-0.08) -- (0,0.08);
+  \node[below] at (0,-0.25) {$0$};
+
+  % tick: unique decoding
+  \draw (2.4,-0.08) -- (2.4,0.08);
+  \node[below,align=center,font=\footnotesize] at (2.4,-0.55)
+    {$\tfrac{1-\rho}{2}$\\[1pt]\scriptsize unique decoding};
+
+  % tick: Johnson radius
+  \draw (4.6,-0.08) -- (4.6,0.08);
+  \node[below,align=center,font=\footnotesize] at (4.6,-0.55)
+    {$J(\delta_{\min})$\\[1pt]\scriptsize Johnson radius};
+
+  % tick: capacity
+  \draw (8.6,-0.08) -- (8.6,0.08);
+  \node[below,align=center,font=\footnotesize] at (8.6,-0.55)
+    {$1-\rho$\\[1pt]\scriptsize capacity};
+
+  \draw (11,-0.08) -- (11,0.08);
+  \node[below] at (11,-0.25) {$1$};
+
+  % shaded open interval
+  \fill[gray!25] (4.6,-0.02) rectangle (8.6,0.28);
+  \draw[gray!60] (4.6,-0.02) rectangle (8.6,0.28);
+  \node[align=center,font=\bfseries] at (6.6,1.15) {open: where is $\delta^{*}$?};
+  \draw[->,gray!60] (6.6,0.95) -- (6.6,0.35);
+
+  % brace: proved small list
+  \draw[decorate,decoration={brace,amplitude=6pt,mirror}]
+    (0,-1.0) -- (4.6,-1.0) node[midway,yshift=-0.55cm,align=center,font=\scriptsize]
+    {\status{proved}: list size $\le$ a constant\\(Chapter~\ref{ch:johnson})};
+
+  % brace: proved blowup
+  \draw[decorate,decoration={brace,amplitude=6pt,mirror}]
+    (8.6,-1.0) -- (11,-1.0) node[midway,yshift=-0.55cm,align=center,font=\scriptsize]
+    {\status{proved}: list size\\must blow up (Chapter~\ref{ch:capacity})};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Below $J(\dmin)$} (the \emph{Johnson radius}), the list is
+    provably a small constant, by an elementary double-counting argument —
+    no assumption on the field size, nothing conjectural. This is
+    Chapter~\ref{ch:johnson}.
+  \item \textbf{Above capacity} $1-\rate$ (up to a $\Theta(1/\log n)$ correction),
+    the list is provably forced to be huge, by an information-theoretic
+    counting argument. This is Chapter~\ref{ch:capacity}.
+\end{itemize}
+
+Both walls are machine-checked in this repository's Lean library with zero
+outstanding proof obligations. \textbf{The prize is everything in between.}
+Does the list stay small essentially all the way to capacity (the answer
+every deployed proof system is implicitly betting on), or does it blow up
+partway through the gap — and if so, exactly where, and why? That single
+open interval is what the rest of this book, and the repository's research
+notes, are aimed at.
+
+\section{The three thrusts of the project}
+
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{9.6cm}@{}}
+\toprule
+Thrust & What it does \\
+\midrule
+Reference formalization & Machine-checked statements of the 680 definitions
+  ($\Ham$, $\Lambda$, $\epg \le \eca \le \emca$) and of the two boxed grand
+  challenges, so that claimed resolutions have one unambiguous target — the
+  antidote to the conjecture-drift history above. \\[4pt]
+Certified attack instances & The known limitations of the theory, at
+  concrete field parameters, are \emph{finite decidable statements};
+  verified with \texttt{native\_decide} certificates, from a toy field
+  ($\F_{97}$) up to production fields used by real proof systems. \\[4pt]
+Certified protocol attacks & The code-level certificates compose upward: a
+  certified list/agreement counterexample is turned into a machine-checked
+  \emph{soundness break} of an actual batching protocol — an invalid
+  instance the verifier is proved to accept. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Roadmap}
+
+The rest of this book builds, in order, everything used above:
+Part~\ref{part:coding} builds Reed--Solomon codes and proves the Johnson
+radius from first principles; Part~\ref{part:info} builds the entropy
+machinery behind the capacity wall and states the bracket precisely;
+Part~\ref{part:geometry} develops the finite-field geometry (roots of unity,
+the folding map, lines) that the attack machinery runs on;
+Part~\ref{part:protocols} gives the actual 680 definitions of proximity gaps
+and correlated agreement, connects them to real protocols, and explains the
+Lean certification method; Part~\ref{part:physics} takes you to the research
+frontier itself, translating the quenched/annealed, condensate/gas, and
+crystal/monodromy language of the current notes into precise mathematics,
+honestly tagged by how settled each piece is.
+
+\begin{takeaway}{Chapter 1}
+The whole project is one number, $\dstar$, bracketed between two proved
+walls (Johnson below, capacity above) with a genuinely open gap between
+them. Everything else — codes, entropy, finite-field geometry, protocols,
+physics metaphors — is machinery for locating that number.
+\end{takeaway}
