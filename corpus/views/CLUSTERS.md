@@ -5,6 +5,13 @@
 ```mermaid
 mindmap
   root((Proxigap<br/>to SA))
+    (untracked)
+      (unclustered)
+        ▧ DESCENT.DIVISOR.MONOTONE
+        ▧ GCXK25.BRIDGE.DEAD.TWICE
+        ▧ GEOMETRY.DEFECT.FIRST.ORDER
+        ▧ LIST.RANDOMLIKE.CLOSES.EXACT
+        ▧ MCA.LINEKERNEL.ONLY.ROUTE
     attack
       the fence
         ■ KKH.C6.GENERAL
@@ -125,6 +132,12 @@ mindmap
 ```
 
 ## Cluster index with homes and code
+
+### (untracked)
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| (unclustered) | `LIST.RANDOMLIKE.CLOSES.EXACT`, `GCXK25.BRIDGE.DEAD.TWICE`, `MCA.LINEKERNEL.ONLY.ROUTE`, `GEOMETRY.DEFECT.FIRST.ORDER`, `DESCENT.DIVISOR.MONOTONE` | `Proxigap/Domain/GENERICITY.md` | — |
 
 ### attack
 
