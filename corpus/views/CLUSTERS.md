@@ -12,6 +12,7 @@ mindmap
         ▧ GEOMETRY.DEFECT.FIRST.ORDER
         ▧ LIST.RANDOMLIKE.CLOSES.EXACT
         ▧ MCA.LINEKERNEL.ONLY.ROUTE
+        ▧ UMIN.NOGO.COSET.CLASS
     attack
       the fence
         ■ KKH.C6.GENERAL
@@ -137,7 +138,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `LIST.RANDOMLIKE.CLOSES.EXACT`, `GCXK25.BRIDGE.DEAD.TWICE`, `MCA.LINEKERNEL.ONLY.ROUTE`, `GEOMETRY.DEFECT.FIRST.ORDER`, `DESCENT.DIVISOR.MONOTONE` | `Proxigap/Domain/GENERICITY.md` | — |
+| (unclustered) | `LIST.RANDOMLIKE.CLOSES.EXACT`, `GCXK25.BRIDGE.DEAD.TWICE`, `MCA.LINEKERNEL.ONLY.ROUTE`, `GEOMETRY.DEFECT.FIRST.ORDER`, `DESCENT.DIVISOR.MONOTONE`, `UMIN.NOGO.COSET.CLASS` | `Proxigap/Domain/GENERICITY.md`, `Proxigap/Domain/ROUTES.md` | — |
 
 ### attack
 
