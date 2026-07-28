@@ -400,6 +400,45 @@ Dispatched: (A) swept exhaustively across every census instance (builder);
 the transfer-operator formulation made exact, with the recursion written
 down and its invariant structure and gap question stated (reasoner).
 
+## The superintegrability reading (2026-07-28, sixth follow-up)
+
+The seed: superintegrable Hamiltonian systems — more conserved quantities
+than degrees of freedom; consequences: closed orbits, separability in
+MULTIPLE coordinate systems, exactly solvable spectra with degeneracies
+explained by a hidden symmetry algebra (the harmonic oscillator, the
+session's recurring object, is THE maximally superintegrable system, its
+degeneracies explained by hidden SU(D)). Our system shows every signature:
+
+* **Degeneracies with exact combinatorial values**: the measured atom sizes
+  are exact (`N(0) = 6 = C(4,2)` by Newton/Vandermonde — R10), not
+  approximate — the "hidden symmetry algebra" explaining them is the
+  block/Vandermonde structure of the crystal.
+* **Multiple separations**: the transfer recursion separates along ANY
+  divisor chain `1|2|4|…|n` — the divisor lattice supplies more coordinate
+  systems than one solution needs, the superintegrable hallmark, and the
+  reason everything about the object keeps being *exact* (the fold, the
+  descent, the class counts, the recursion).
+* **The unexplained measurement it explains**: the fibre-size histograms are
+  **p-independent** (`{1: 12048, 2: 408, 6: 1}` identical at p = 97, 193,
+  257) — the counting spectrum does not depend on the prime. In
+  superintegrable language: the spectrum is determined by the symmetry
+  algebra, not the realization. In ours: **the histogram is a char-0
+  invariant**, realized identically at every good prime via Teichmüller.
+
+**The new theorem this exposes — HISTOGRAM STABILITY, provable at fixed n
+today**: for fixed `(n, m̄, q)`, there are finitely many pairs of subsets
+(`≤ C(n,m̄)²`), each with a nonzero char-0 norm obstruction (Crystal.lean's
+mechanism), so each coincidence-pattern change kills only finitely many
+primes — hence **the entire fibre-size histogram is constant for all
+`p > an explicit bound`, equal to its char-0 value.** The measured
+p-independence is a theorem within reach, and it formalizes "the gas
+ceiling at fixed n is a characteristic-0 quantity." At prize n the same
+statement is O1 again (the union is the 138k-bit wall) — consistent with
+everything — but the fixed-n version explains the measurements, gives the
+census runs a proven scope ("this histogram is THE histogram, for every
+large prime"), and is the precise sense in which the system is exactly
+solvable. Queued for Lean after the keepers.
+
 ## Honest ranking
 
 Candidate 1 is **true as stated** (the identities are checked) and its
