@@ -417,8 +417,16 @@ Both halves of the paper's resolution requirement, at one code:
 
 So `δ*_C` sits exactly *at* the Singleton/capacity radius: not below it, because
 packing certifies the whole way up; not at or above the next grid point, because
-`|F|` codewords already sit there.  This is the first complete answer to a grand
-challenge in the repository.
+`|F|` codewords already sit there.
+
+**What this is not.**  It answers the *per-code* question `IsDeltaStarGrid`, not
+the prize.  `Proxigap.GrandListChallengeAnswer` quantifies over *every* smooth
+domain at the rate, including arbitrarily large `n`, and only the uniform
+statement implies the per-code one (`listBoundHoldsFor_of_listBoundHolds`) — never
+the converse.  Since the hypothesis `C(n,k) ≤ ε*·|F|` confines this to `n ≤ 128`
+at `ρ = 1/2`, it settles a family of codes and contributes nothing to the prize.
+Its value is a shape statement: for small domains the Singleton bound is the whole
+answer, and the Johnson-to-capacity window is empty.
 
 **When it applies.**  The hypothesis is one explicit inequality between a
 field-free quantity and a field-scaled budget.  At rate `1/2` in the paper's own
