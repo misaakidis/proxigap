@@ -4513,6 +4513,22 @@
           "under": "the crystal spinodal is the class theorem's step function"
         }
       ]
+    },
+    "FOLD.PROJECTION.MACHINE.CHECKED": {
+      "id": "FOLD.PROJECTION.MACHINE.CHECKED",
+      "statement": "R1 MILESTONE 1 IS MACHINE-CHECKED: THE FOLD PROJECTION, ITS EXACT CORRELATED-AGREEMENT BOOKKEEPING, THE FOLDED=INTERLEAVED@2 BIJECTION, AND THE GAMMA-FOLD MCA HOOK. Proxigap/Domain/Fold.lean (844 lines, zero sorry, axioms propext/Classical.choice/Quot.sound): foldE/foldO/foldPair along x -> x^2 on Smooth domains with NO field-side hypothesis (two_ne_zero' is DERIVED: g^{n/2} = -1 from primitivity). Heart: card_dis_foldPair_le (disagreements do not increase under folding) and card_agr_le_add_card_both (agr(f,c) <= n/2 + |Both|) - the n/2 loss with the correlated set Both explicit; fold_agree_iff is the correlated-agreement kernel (both folded slots agree at y iff both fibre points agree). listSize_le_foldPair: listSize(RS[mu_n,k], delta, f) <= listSize(interleave(RS[mu_{n/2},k'],2), 2*delta, foldPair f); listBoundHoldsFor_fold closes the budget-level recursion via Interleave freeness (N(N-1) < |F| side condition carried explicitly). BONUS PROVED: foldPair_bijOn - at k = 2k' the fold is a BIJECTION from RS[mu_n,k] onto interleave(RS[mu_{n/2},k'],2), so at order 2 (gamma = zeta^{n/2} = -1) folding IS interleaving up to the position-wise iso (a,b) -> ((a+b)/2,(a-b)/(2x)) - the degenerate case of FOLDING.NOT.INTERLEAVING, machine-checked. MCA hook: card_both_le_card_agr_foldGamma - for EVERY gamma, agr(foldGamma f, foldGamma c) >= |Both|; the converse (recovering top proximity at random gamma without the factor 2) is exactly mutual correlated agreement. Adjointness: Descent.powDescend is the lift face (isometric, lower bounds lift), foldPair the projection face (pays factor 2, upper bounds descend) of the same map x -> x^d",
+      "status": "THM",
+      "home": "Proxigap/Domain/Fold.lean",
+      "home_anchor": "Folding is interleaving here",
+      "object": "eps_mca",
+      "payoff": "The 2-adic induction (R1) now has its unconditional step machine-checked: the recursion listSize(n, delta) <= interleaved-listSize(n/2, 2delta) with the loss localized to the explicit Both set, and the coupling term identified IN LEAN as the gamma-fold converse - the missing lemma is now a typed statement, not prose. Together with Descent.lean both faces of the 2-adic tower are formalized; with A1 (the fold is the unique real character over Q) this is also R6's entry point into the PSD frame",
+      "edges": [
+        {
+          "to": "FOLDING.NOT.INTERLEAVING",
+          "kind": "bounds",
+          "under": "machine-checks the degenerate order-2 case: at gamma = -1 folding reduces to interleaving position-wise"
+        }
+      ]
     }
   }
 }
