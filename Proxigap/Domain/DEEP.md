@@ -104,18 +104,21 @@ Two questions were posed — *why would our domain/fold be self-dual?* and
 non-self-duality, Stirling via the local CLT). Both questions now have exact
 answers, in three layers.
 
-**Layer (a): the code is isodual via the fold character — exactly.** Under
-the standard pairing on `F^{μ_n}`, orthogonality of monomial words is
-`Σ_{x∈μ_n} x^{i+j} = 0` unless `n | i+j` — Vanishing's own identity. Hence
-`RS[μ_n, k]^⊥ = x^k · RS[μ_n, n−k]`, and at the prize rate `k = n/2`:
-
-    RS[μ_n, n/2]^⊥ = χ · RS[μ_n, n/2],     χ(x) = x^{n/2} = the FOLD character.
-
-The unique nontrivial ℚ-rational character of `μ_{2^v}` (Seeds A1), the
-even/odd split of the fold, and the isoduality twist of the rate-1/2 code
-are **one object**. "Why is the fold self-dual": because the fold *is* the
-duality, at exactly the prize rate. (Lean target: a finite-Fourier lemma,
-dispatched.)
+**Layer (a): the code is isodual — with a pairing-dependence caught by
+formalization (catch seventeen, `Isodual.lean`).** Under the STANDARD
+pairing `⟨u,v⟩ = Σ u(x)v(x)`, orthogonality of monomials is `n | i+j`, and
+the machine-checked answer is `RS[μ_n, k]^⊥ = x · RS[μ_n, n−k]` — twist by
+the *coordinate* character, independent of `k` (`Smooth.dual_RSCode`; the
+`x^k` formula originally written here is FALSE, Lean counterexample
+`not_dual_twist_pow`). At `k = n/2` the code is still self-dual up to that
+twist (`isodual_half`). The fold-character identification survives under
+the CONVOLUTION pairing `⟨u,v⟩′ = Σ u(x)v(x⁻¹)` — the Pontryagin-natural
+one — where orthogonality is `n | i−j` and the dual is `x^k · RS[n−k]`,
+whose twist at `k = n/2` is `χ(x) = x^{n/2}` = the fold character. So the
+corrected sentence: **under the group-canonical pairing the fold is the
+isoduality twist at the prize rate; under the standard pairing the twist is
+the coordinate character.** Both are isodualities; which pairing the deeper
+structure prefers is now a real question, not an assumption.
 
 **Layer (b): the group is Pontryagin-self-dual with annihilator pairing
 `m ↔ n/m`.** The annihilator of `μ_m ⊂ μ_n` in the dual group is
@@ -137,7 +140,13 @@ other (triangle inequality — the ℓ¹/Hilbert side). Squeeze:
 For 2-power `n` the unique integer solution is `m = n/4`. **The rung-2
 family sits at the one lattice point where the triangle inequality and the
 degree bound meet** — the zero-slack of instance #4 is not a coincidence but
-the intersection of two independent walls, one metric, one algebraic. This
+the intersection of two independent walls, one metric, one algebraic.
+(Machine-checked as `squeeze_rs`, with two precision notes from the
+formalization: the squeeze needs only TWO codewords — the third member
+makes the configuration a violation but contributes nothing to pinning `m`
+— and the algebraic wall `4m ≤ n` is a hypothesis inherited from the
+syzygy construction, so the theorem is `metric ∧ algebraic ⟹ m = n/4`, not
+a standalone derivation.) This
 is Law 3's "two razors" made mechanical: the razors are the metric dual and
 the algebraic dual, and they meet where the annihilator pairing puts them.
 Note also the label count is forced the same way: three distinct labels plus
