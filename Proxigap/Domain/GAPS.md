@@ -734,6 +734,50 @@ reaches from the [ST20] side. **The counting is finished.**
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
+### The geometry, and the first positive result at the lower end
+
+**Answered 2026-07-28** by `Proxigap/Domain/Extremal.lean`. Read spherically, put
+`f` at the centre and normalise: `μ = (n−e)/n` is the cosine of the angle to `f`,
+`κ/n = (k−1)/n` the cosine between codewords. The list is a spherical code inside
+a **cone** of half-angle `arccos μ`. Then:
+
+* `Coupling.lean`'s `Σ_x N(x)² ≥ S²/n` **is** Rankin's `‖Σ vᵢ‖² ≥ 0` — the Gram
+  matrix being positive semidefinite;
+* `no_additive_gain_moves_johnson`'s sign change `m² = n·κ` **is** the cone-angle
+  condition `μ² = κ/n`, i.e. Rankin's `1 + 1/ε` blowing up as `ε → 0`.
+
+Rankin is attained by a **regular simplex**, and here the balance condition is
+visible with no inner-product space at all, because `sum_sq_add_le` was proved
+termwise from `(N − q)(N − q − 1) ≥ 0` for *integers*:
+
+```text
+  sum_sq_add_eq_iff       (2q+1)S = Σ N² + n·q(q+1)  ⟺  ∀x, N(x) ∈ {q, q+1}
+  card_covMult_succ       exactly r = S − qn points at q+1, the rest at q
+  covMult_constant_iff    N constant  ⟺  n ∣ S
+  covMult_of_saturating   … on the domain
+```
+
+**A saturating list covers `μ_n` as evenly as the integers allow.** The simplex,
+over the roots of unity.
+
+**This explains the measurement.** The integral facet was worth one codeword and
+zero grid steps because its gain over Cauchy–Schwarz is `r(1 − r/n)`, which
+**vanishes exactly at `r = 0`** — the perfectly balanced configuration. The
+sharpening is worth something everywhere except at the extremum. The adversary
+sits at the one point the floor cannot see.
+
+**And it is the first positive structural result at the lower end** — everything
+else in this gap is a no-go. To beat Johnson it now suffices to rule out balanced
+configurations, and balance is *arithmetic*: `n ∣ S`, covering multiplicity
+constant. That is also the shape of the known adversary — KKH's whole-coset
+agreement sets cover `μ_n` uniformly, so the family that defeats the geometric
+bound with equality is exactly the family this theorem predicts.
+
+Whether `RS[F, μ_n, k]` admits balanced configurations *beyond* those is the
+higher-order MDS question `Cocycle.lean` and `Ladder.lean` both arrive at.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
 **Two further bridges recorded but not walked** (`LIE.THREE.BRIDGES`): the ST20
 ladder is the list-decoding form of *higher-order MDS*, which is generic Schubert
 intersection in `Gr(k,n)` — and `μ_n`, being `ℤ/n`-symmetric, sits at a **fixed

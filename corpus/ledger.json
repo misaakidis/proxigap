@@ -3910,6 +3910,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "EXTREMAL.BALANCED": {
+      "id": "EXTREMAL.BALANCED",
+      "statement": "THE LIST IS A SPHERICAL CODE IN A CONE, JOHNSON IS RANKIN, AND A SATURATING LIST MUST COVER THE DOMAIN EVENLY. Normalise about the received word: mu = (n-e)/n is the cosine of the angle to f, kappa/n = (k-1)/n the cosine of the angle between codewords. The list is a set of points in a CONE of half-angle arccos mu about f, pairwise separated by the minimum-distance angle - a spherical code in a cap. The step sum_x N(x)^2 >= S^2/n of Coupling.lean IS Rankin's ||sum v_i||^2 >= 0, i.e. positive semidefiniteness of the Gram matrix, and no_additive_gain_moves_johnson's sign change m^2 = n kappa is the cone-angle condition mu^2 = kappa/n - the half-angle at which the cap stops forcing a bound, Rankin's 1 + 1/eps blowing up as eps -> 0. THE EQUALITY CASE: Rankin is attained by a regular simplex, ||sum v_i|| = 0, the balanced configuration. Here the balance is visible with no inner-product space at all, because sum_sq_add_le was proved TERMWISE from (N-q)(N-q-1) >= 0 for integers, so equality in the sum forces equality in every term: sum_sq_add_eq_iff is an IFF, (2q+1)S = sum N^2 + n q(q+1) <=> N(x) in {q, q+1} for every x. card_covMult_succ pins the split - exactly r = S - qn points are covered q+1 times and the rest q times. A saturating list covers the evaluation domain AS EVENLY AS THE INTEGERS ALLOW: the simplex, over mu_n",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "equality-case characterisation of the extremal list, from the spherical/Rankin reading",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT EXPLAINS THE MEASUREMENT AND IT IS THE FIRST POSITIVE STRUCTURAL STATEMENT ABOUT THE LOWER END. experiments/coupling_facet_gain.py found the integral facet worth one codeword and zero grid steps; this is the reason. The floor gain over Cauchy-Schwarz is r(1 - r/n), which VANISHES EXACTLY WHEN r = 0, and r = 0 is by covMult_constant_iff precisely the perfectly balanced configuration. So the sharpening is worth something everywhere except at the extremum, and nothing at it - the adversary sits at the one point the floor cannot see. WHAT IT BUYS: not a bound but a NECESSARY CONDITION ON THE EXTREMUM, which is the first non-no-go result at the lower end in Proxigap/Domain/ - COUPLING.FACET.NOGO and COCYCLE.VACUOUS are both negative. To beat Johnson it now suffices to rule out balanced configurations, and balance is ARITHMETIC: n divides S, with the covering multiplicity constant (covMult_constant_iff_dvd). CONSISTENT WITH THE KNOWN ADVERSARY: KKH's agreement sets are unions of WHOLE cosets g^j mu_d, which cover every point of mu_n the same number of times - constant N, r = 0. So the family that defeats the geometric bound (BlockPacking.global_le_block_of_proportional, with equality) is exactly the family this theorem predicts. WHAT IT DOES NOT DO: whether RS[F, mu_n, k] admits balanced configurations BEYOND those is the higher-order MDS question COCYCLE.VACUOUS and ST20.LADDER.L2.UNTESTABLE both arrive at, and this module does not answer it",
+      "lean": [
+        "Proxigap/Domain/Extremal.lean: slack_nonneg, slack_eq_zero_iff, sum_sq_add_eq_iff, card_covMult_succ, covMult_constant_iff, Smooth.covMult_of_saturating, Smooth.covMult_constant_iff_dvd. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "COUPLING.FACET.NOGO",
+          "kind": "builds-on"
+        },
+        {
+          "to": "COCYCLE.VACUOUS",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

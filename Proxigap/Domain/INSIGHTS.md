@@ -2461,6 +2461,35 @@ keep reaching for. Terwilliger gave the frame, the coupling facet gave one
 codeword, the cocycle gave nothing — and each no-go was cheaper to obtain than
 the module that produced it, because the failure was visible in the statement.
 
+### Read the bound as geometry and its equality case hands you the adversary
+
+Four turns of no-goes at the lower end, and the thing that finally produced a
+positive result was translating rather than generalising. Normalise about the
+received word: agreement is a cosine, the list is a spherical code in a cone, and
+Johnson is Rankin's bound for that cone. Every piece then lines up with something
+I had already proved without recognising it — `Σ N(x)² ≥ S²/n` is `‖Σ vᵢ‖² ≥ 0`,
+the Gram matrix being PSD; the sign change `m² = nκ` that kills every additive
+correction is the cone half-angle `μ² = κ/n`, Rankin's `1 + 1/ε` pole.
+
+And the translation pays where the generalisations did not, because Rankin's
+bound is **attained**, by a simplex. Asking what attains mine gave the equality
+case for free: `sum_sq_add_le` was proved termwise from `(N−q)(N−q−1) ≥ 0`, so
+equality in the sum is equality in every term, and a saturating list must have
+covering multiplicity in `{q, q+1}` — it covers the domain as evenly as integers
+permit.
+
+Two things fell out that I had not been looking for. The measurement is
+explained: the floor gain is `r(1 − r/n)` and vanishes exactly at `r = 0`, which
+is the balanced configuration — the sharpening is worth something everywhere
+*except* at the extremum. And balance is a divisibility condition, `n ∣ S`, which
+is arithmetic rather than metric, which is what `JOHNSON.THREE.CONSTRAINTS` has
+been asking for since the beginning.
+
+The habit: when a bound is stuck, ask what makes it **tight**, not what makes it
+stronger. The extremal configuration is a description of the adversary, and it
+costs nothing when the proof was termwise — the equality case is already sitting
+in the proof you wrote.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*
