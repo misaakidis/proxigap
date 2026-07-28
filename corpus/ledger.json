@@ -4731,6 +4731,16 @@
       "object": "delta_star",
       "payoff": "The rung-2 question now has its final form: one integer (the syzygy gap) against one budget, with the crystal exactly on the boundary at every scale. Three independent razor-thin recurrences (4.83 bits, one rung, budget zero) now demand a common explanation - if they are one theorem, it is THE theorem of the object (the boundary-tuning property of OBJECT.md made precise); if coincidence, the prize hangs on numerics. Lean targets: the syzygy-descent twin of powDescend; the gap invariant as the engine's per-pattern integer",
       "edges": []
+    },
+    "RUNG2.MU16.CONDITIONAL.THM": {
+      "id": "RUNG2.MU16.CONDITIONAL.THM",
+      "statement": "CLEAN RUN IMPLIES RUNG 2 FOR mu_16 IS NOW A LEAN STATEMENT, AND THE COMPLETE SPACE IS MACHINE-CHECKED FORWARD. Proxigap/Domain/RungTwoComplete.lean (418 lines, standard axioms): Smooth.exists_shareWitness_of_violation - EVERY rung-2 violation yields a ShareWitness (private parts A_i, W, cofactors P_i, syzygy), NO side conditions, via the R2.10 division chain formalized (sigma_W cancels in a domain); NoShareSyzygy P k j := IsEmpty (ShareWitness P k j); Smooth.rung2_mu16_of_noShareSyzygy: NoShareSyzygy D.pts 8 5 implies every f has listSize(RSCode F D.pts 8, 5/16, f) <= 2 at D.v = 4. mem_shareVectors16 proves the type enumeration: exactly nine ordered share vectors (five up to S_3), with R2.10's (a)/(d)/|W|/E table independently re-derived and confirmed. TWO MORE FORMALIZATION CATCHES (streak fourteen): (1) R2.10's budget formula d_i = k - n' + Sum a + s - a_i is a Z-identity FALSE in N (k < n' truncates the prefix to 0); ShareWitness carries the truncation-free form deg(sigma_W sigma_{A_i} P_i) < k; (2) share vectors are ENUMERATION DATA ONLY - the certificate needs just (A_i, W, P_i); engines need not record shares. NOT claimed: the backward direction for general share types (the s = 0 stratum has it via RungTwo; the general construction is not needed for the positive theorem, which runs entirely forward). Together with the engine: a verified clean enumeration instantiates NoShareSyzygy modulo the finite decidable check, making the mu_16 positive theorem (every char > 2^236, no exceptional primes) one verified computation away from fully machine-checked",
+      "status": "THM",
+      "home": "Proxigap/Domain/RungTwoComplete.lean",
+      "home_anchor": "rung2_mu16_of_noShareSyzygy",
+      "object": "delta_star",
+      "payoff": "The positive-theorem pipeline is complete on the Lean side: enumeration (engine) -> NoShareSyzygy (this module) -> rung 2 for mu_16 (theorem). The first genericity statement of the program that a computation can PROVE rather than merely fail to refute - awaiting the run's verdict",
+      "edges": []
     }
   }
 }

@@ -24,6 +24,7 @@ Aggregator.  The dependency order is the mathematical order:
       ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
       │     └── Descent  the DIVISOR LATTICE: lists monotone along x ↦ x^d  [DESCENT.DIVISOR.MONOTONE]
       │           ├── RungTwo  the rung-2 certificate checker: a syzygy IS a violation  [ROUTES R2.9]
+      │           │     └── RungTwoComplete  R2.10's complete space: violation ⟹ share witness; μ₁₆ positive theorem  [ROUTES R2.10]
       │           └── Fold  the PROJECTION face of the same map: even/odd, and the factor 2  [MCA.LINEKERNEL.ONLY.ROUTE]
       │                 └── FoldCoupling  R1's keystone as a Prop; the induction CLOSES given it; coupling = crystallinity  [R1]
       ├── BlockPacking  packing on any sub-arena, and why blocks lose      [G-CAPREACH]
@@ -113,6 +114,7 @@ import Proxigap.Domain.PerCode
 import Proxigap.Domain.Tower
 import Proxigap.Domain.Descent
 import Proxigap.Domain.RungTwo
+import Proxigap.Domain.RungTwoComplete
 import Proxigap.Domain.Fold
 import Proxigap.Domain.FoldCoupling
 import Proxigap.Domain.Bridge
