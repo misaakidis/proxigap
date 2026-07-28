@@ -371,11 +371,14 @@ omit [DecidableEq F] in
     ((dilate L ha hL x : ↥L) : F) = a * (x : F) := rfl
 
 omit [DecidableEq F] in
-/-- **A dilation is a code automorphism of `RS[F, L, k]`.**  `p(aX)` has the same
-degree as `p`, so precomposing a codeword with `x ↦ a·x` gives a codeword. -/
-theorem RSCode_comp_dilate {a : F} (ha : a ≠ 0) (hL : ∀ x ∈ L, a * x ∈ L)
-    {c : ↥L → F} (hc : c ∈ Proxigap.RSCode F L k) :
-    c ∘ dilate L ha hL ∈ Proxigap.RSCode F L k := by
+/-- **`p(aX)` has the degree of `p`.**  The general form: if a bijection of
+evaluation domains is multiplication by `a`, it pulls Reed–Solomon codewords back
+to Reed–Solomon codewords.  `Rescale` uses this across two different domains;
+`RSCode_comp_dilate` below is the self-map case. -/
+theorem mem_RSCode_comp {L M : Finset F} {a : F}
+    (e : ↥L ≃ ↥M) (he : ∀ x : ↥L, ((e x : ↥M) : F) = a * (x : F))
+    {k : ℕ} {c : ↥M → F} (hc : c ∈ Proxigap.RSCode F M k) :
+    c ∘ e ∈ Proxigap.RSCode F L k := by
   obtain ⟨p, hdeg, hval⟩ := hc
   refine ⟨p.comp (Polynomial.C a * Polynomial.X), ?_, fun x => ?_⟩
   · rcases eq_or_ne (p.comp (Polynomial.C a * Polynomial.X)) 0 with h | h
@@ -390,9 +393,17 @@ theorem RSCode_comp_dilate {a : F} (ha : a ≠ 0) (hL : ∀ x ∈ L, a * x ∈ L
           (by simpa using Nat.mul_le_mul_left p.natDegree hq)
       have h2 : p.natDegree < k := (Polynomial.natDegree_lt_iff_degree_lt hp).mpr hdeg
       exact_mod_cast lt_of_le_of_lt h1 h2
-  · show c (dilate L ha hL x) = _
-    rw [hval (dilate L ha hL x), dilate_apply]
+  · show c (e x) = _
+    rw [hval (e x), he x]
     simp [Polynomial.eval_comp]
+
+omit [DecidableEq F] in
+/-- **A dilation is a code automorphism of `RS[F, L, k]`** — the self-map case of
+`mem_RSCode_comp`. -/
+theorem RSCode_comp_dilate {a : F} (ha : a ≠ 0) (hL : ∀ x ∈ L, a * x ∈ L)
+    {c : ↥L → F} (hc : c ∈ Proxigap.RSCode F L k) :
+    c ∘ dilate L ha hL ∈ Proxigap.RSCode F L k :=
+  mem_RSCode_comp (a := a) (dilate L ha hL) (fun x => dilate_apply L ha hL x) hc
 
 omit [DecidableEq F] in
 /-- The inverse dilation also maps `L` into itself. -/

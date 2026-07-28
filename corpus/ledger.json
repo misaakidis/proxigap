@@ -3714,6 +3714,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "REVIEW.VACUITY.SCOPE": {
+      "id": "REVIEW.VACUITY.SCOPE",
+      "statement": "THE NON-VACUITY CERTIFICATE COVERED ONLY HALF THE DIRECTORY, AND SAID OTHERWISE. Domain/Instances.lean opened 'a formalization of a class of objects is worth exactly as much as the certificate that the class is inhabited' and then claimed 'every theorem in Proxigap.Domain has a witnessed instance and none of them is vacuously true'. That was true when Domain was the Lambda_max track; it became false as the delta* track grew to 13 modules, and it cannot be repaired with F17/F97: those have eps*|F| < 1 (F17_budget_lt_one, F97_budget_lt_one, both proved), so by the budget theorems NO radius is admissible there and every positive delta* statement is vacuous at those instances - witnessing them needs |F| >= 2^128. Corrected, and replaced with what IS certifiable without such a field: prize_capacity_arith proves C(128,64) <= eps* 2^256, so the capacity hypothesis is not arithmetically contradictory, and isDeltaStarGrid_prize_params proves that any smooth domain of size 128 over a field with at least 2^256 elements has delta*_C = 1/2 exactly",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "non-vacuity certificate for the delta* track, and the scope correction",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/Instances.lean",
+      "home_anchor": "Instances",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "THREE MAINTENANCE DEFECTS FOUND BY A SECOND STATEMENT-LEVEL REVIEW, ALL OF THE SAME KIND: a claim true when written, left standing while what it quantified over grew. (1) The non-vacuity claim above. (2) The dilation lemma p(aX) has the degree of p was proved TWICE - Coset.RSCode_comp_dilate as a self-map and Rescale.mem_RSCode_comp across two domains - the second added while building on the first without noticing; deduplicated by moving the general cross-domain form into Coset and deriving the self-map case from it in one line. (3) 'No native_decide' is true of Proxigap/Domain/ and FALSE of the repository, which uses it in Cartography.lean, Instances/F97.lean and Instances/KoalaBear.lean, the last two reachable from the root import, so theorems there depend on Lean.ofReduceBool; the Domain aggregator now scopes both the axiom claim and the non-vacuity claim explicitly. A fourth candidate checked and cleared: NormPerRung's seven proof_wanted statements are labelled as such and cited by exactly one ledger claim, PROGRAMME.SAME.MISSING.INPUT, which exists to record them as missing inputs. WHAT REMAINS: constructing a field of at least 2^128 elements in Lean, which is the only thing between the delta* track and a fully witnessed instance",
+      "lean": [
+        "Proxigap/Domain/Instances.lean: F17_budget_lt_one, F97_budget_lt_one, F17_no_mca_admissible, prize_capacity_arith, isDeltaStarGrid_prize_params. Proxigap/Domain/Coset.lean: mem_RSCode_comp (general), RSCode_comp_dilate (now a corollary). Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "PRIZE.TARGET.THRESHOLD",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

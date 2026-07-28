@@ -3,9 +3,21 @@
 
 A formalization of a class of objects is worth exactly as much as the
 certificate that the class is inhabited.  This file builds two concrete smooth
-domains and evaluates the headline quantities on them, by `decide` — so every
-theorem in `Proxigap.Domain` has a witnessed instance and none of them is
-vacuously true.
+domains and evaluates the headline quantities on them, by `decide`.
+
+**Scope — corrected 2026-07-28.**  This certificate covers the `Λ_max` track
+(`lambdaMax`, `blockCount`, `block`, the condensate and elimination bounds).  It
+does **not** cover the `δ*` track (`PerCode`, `Tower`, `Interleave`, `Coset`,
+`BlockPacking`, `FirstMoment`, `Delsarte`, `DeltaStar`, `Lower`, `Rescale`,
+`MCAGrid`, `Threshold`), and cannot: those results need `ε*·|F| ≥ 1`, i.e.
+`|F| ≥ 2^128`, whereas `F17` and `F97` have `ε*·|F| < 1`
+(`F17_budget_lt_one`, `F97_budget_lt_one`) — so *no* radius is admissible there
+and the positive statements are vacuous at these instances.  §4 supplies what can
+be certified without a `2^128`-element field: the prize parameters satisfy the
+capacity hypothesis arithmetically (`prize_capacity_arith`), and any smooth domain
+of size `128` over a field of at least `2^256` elements resolves the grand
+challenge (`isDeltaStarGrid_prize_params`).  Building such a field in Lean is the
+outstanding half.
 
 | instance | field | `n` | generator | used for |
 |---|---|---|---|---|
@@ -20,6 +32,8 @@ Standard axioms; zero `sorry`.
 -/
 import Proxigap.Domain.Elimination
 import Proxigap.Domain.Bridge
+import Proxigap.Domain.PerCode
+import Proxigap.Domain.MCA
 
 namespace Proxigap.Domain
 
@@ -126,5 +140,53 @@ theorem F97_bracket :
   rw [F97_blockCount] at h
   norm_num at h
   exact h
+
+/-! ## 4. The `δ*` track: what these instances can and cannot witness -/
+
+/-- **`F17` cannot witness any positive `δ*`-track result.**  The budget is below
+`1`, so not even radius `0` is admissible. -/
+theorem F17_budget_lt_one : Proxigap.εstar * (Fintype.card (ZMod 17) : ℚ) < 1 := by
+  unfold Proxigap.εstar; norm_num [ZMod.card]
+
+/-- Likewise for `F97`. -/
+theorem F97_budget_lt_one : Proxigap.εstar * (Fintype.card (ZMod 97) : ℚ) < 1 := by
+  unfold Proxigap.εstar; norm_num [ZMod.card]
+
+/-- Concretely, on the MCA side the failure is an iff: nothing is admissible. -/
+theorem F17_no_mca_admissible {k : ℕ} (hk : 1 ≤ k) (hkL : k < F17.pts.card) :
+    ¬ MCABoundHoldsFor (ZMod 17) F17.pts k 0 Proxigap.εstar := by
+  intro h
+  exact absurd ((mcaBoundHoldsFor_zero_iff F17.pts k hk hkL _).mp h)
+    (not_le.mpr F17_budget_lt_one)
+
+/-- **The capacity hypothesis is satisfiable at the prize parameters.**
+
+`C(128, 64) ≈ 2^124` and `ε*·2^256 = 2^128`, so the hypothesis of
+`PerCode.isDeltaStarGrid_eq_capacity` is not arithmetically contradictory — which
+is otherwise visible only in `experiments/capacity_reach.py`. -/
+theorem prize_capacity_arith :
+    ((Nat.choose 128 64 : ℕ) : ℚ) ≤ Proxigap.εstar * 2 ^ 256 := by
+  unfold Proxigap.εstar; norm_num [Nat.choose]
+
+/-- **The grand challenge, resolved at the prize parameters, modulo a field.**
+
+Any smooth domain of size `128` over a field with at least `2^256` elements has
+`δ*_C = 64/128 = 1/2` exactly.  This is `isDeltaStarGrid_eq_capacity` with its
+numeric hypothesis discharged, so the only thing still standing between the
+`δ*` track and a witnessed instance is a Lean construction of a field that
+large. -/
+theorem isDeltaStarGrid_prize_params {F : Type*} [Field F] [Fintype F]
+    [DecidableEq F] (D : Smooth F) (hn : D.n = 128)
+    (hF : (2 : ℚ) ^ 256 ≤ (Fintype.card F : ℚ)) {m : ℕ} (hm : 0 < m) :
+    IsDeltaStarGrid F D.pts 64 m 64 := by
+  have hbudget : ((D.n.choose 64 : ℕ) : ℚ)
+      ≤ Proxigap.εstar * (Fintype.card F : ℚ) := by
+    rw [hn]
+    refine le_trans prize_capacity_arith ?_
+    have hε : (0 : ℚ) < Proxigap.εstar := by unfold Proxigap.εstar; norm_num
+    exact mul_le_mul_of_nonneg_left hF (le_of_lt hε)
+  have h := isDeltaStarGrid_eq_capacity D (k := 64) (m := m) hm (by norm_num)
+    (by rw [hn]; norm_num) (by rw [hn]; norm_num) hbudget
+  rwa [hn] at h
 
 end Proxigap.Domain

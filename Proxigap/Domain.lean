@@ -40,6 +40,29 @@ Aggregator.  The dependency order is the mathematical order:
 Start at `Proxigap/Domain/Basic.lean`; `Proxigap/Domain/Targets.lean` is where
 the open problems live.  See `Proxigap/Domain/README.md` for the claim-by-claim
 map onto `corpus/ledger.json`.
+
+## Axiom scope
+
+Every theorem in **this directory** is on the standard axioms
+`[propext, Classical.choice, Quot.sound]` — no `native_decide`, hence no
+dependence on `Lean.ofReduceBool`.  The per-module docstrings say so, and they
+mean this directory only.  **Elsewhere in the repository** `native_decide` is
+used in proofs, in exactly three modules — `Proxigap/Cartography.lean`,
+`Proxigap/Instances/F97.lean`, `Proxigap/Instances/KoalaBear.lean` — and the last
+two are reachable from the root `Proxigap` import, so theorems there do depend on
+`ofReduceBool`.  A repository-wide "no `native_decide`" claim would be false;
+scope it to `Proxigap/Domain/`.
+
+## Non-vacuity scope
+
+`Domain/Instances.lean` witnesses the `Λ_max` track concretely (`F17`, `F97`).
+It does **not** witness the `δ*` track and cannot: those results need
+`ε*·|F| ≥ 1`, i.e. `|F| ≥ 2^128`, while both instances have `ε*·|F| < 1`.  What is
+certified instead is `Instances.prize_capacity_arith` (the prize parameters
+satisfy the capacity hypothesis arithmetically) and
+`Instances.isDeltaStarGrid_prize_params` (any smooth domain of size `128` over a
+field of `≥ 2^256` elements resolves the grand challenge).  Constructing such a
+field in Lean is the outstanding half.
 -/
 import Proxigap.Hamming
 import Proxigap.Domain.Basic

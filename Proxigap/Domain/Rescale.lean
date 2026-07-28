@@ -14,7 +14,7 @@ isomorphism of the whole situation:
 
 * Hamming distance is a relabelling invariant (`relDist_comp_equiv`);
 * `RS[F, a·L, k]` pulls back to `RS[F, L, k]`, because `p(aX)` has the degree of
-  `p` (`mem_RSCode_comp`, `pullback_RSCode`);
+  `p` (`Coset.mem_RSCode_comp`, `pullback_RSCode`);
 * interleaving commutes with the pullback (`pullback_interleave`).
 
 Hence the list sizes agree word for word (`listSize_scale`), and therefore so do
@@ -41,7 +41,7 @@ a domain we can build, rather than to one.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 -/
-import Proxigap.Domain.PerCode
+import Proxigap.Domain.Coset
 
 namespace Proxigap.Domain
 
@@ -163,32 +163,6 @@ theorem scaleEquiv_symm_apply (L : Finset F) {a : F} (ha : a ≠ 0)
 
 /-! ## 3. Reed–Solomon transfers along a dilation -/
 
-omit [Fintype F] [DecidableEq F] in
-/-- **`p(aX)` has the degree of `p`.**  If a relabelling of domains is
-multiplication by `a`, it pulls Reed–Solomon codewords back to Reed–Solomon
-codewords. -/
-theorem mem_RSCode_comp {L M : Finset F} {a : F} (_ha : a ≠ 0)
-    (e : ↥L ≃ ↥M) (he : ∀ x : ↥L, ((e x : ↥M) : F) = a * (x : F))
-    {k : ℕ} {c : ↥M → F} (hc : c ∈ Proxigap.RSCode F M k) :
-    c ∘ e ∈ Proxigap.RSCode F L k := by
-  obtain ⟨p, hdeg, hval⟩ := hc
-  refine ⟨p.comp (Polynomial.C a * Polynomial.X), ?_, fun x => ?_⟩
-  · rcases eq_or_ne (p.comp (Polynomial.C a * Polynomial.X)) 0 with h | h
-    · rw [h, Polynomial.degree_zero]
-      exact bot_lt_iff_ne_bot.mpr (by simp)
-    · have hp : p ≠ 0 := by rintro rfl; simp at h
-      rw [Polynomial.degree_eq_natDegree h]
-      have hq : (Polynomial.C a * Polynomial.X).natDegree ≤ 1 :=
-        le_trans Polynomial.natDegree_mul_le (by simp)
-      have h1 : (p.comp (Polynomial.C a * Polynomial.X)).natDegree ≤ p.natDegree :=
-        le_trans Polynomial.natDegree_comp_le
-          (by simpa using Nat.mul_le_mul_left p.natDegree hq)
-      have h2 : p.natDegree < k := (Polynomial.natDegree_lt_iff_degree_lt hp).mpr hdeg
-      exact_mod_cast lt_of_le_of_lt h1 h2
-  · show c (e x) = _
-    rw [hval (e x), he x]
-    simp [Polynomial.eval_comp]
-
 omit [Fintype F] in
 /-- The pullback of `RS[F, a·L, k]` along the dilation **is** `RS[F, L, k]`. -/
 theorem pullback_RSCode (L : Finset F) {a : F} (ha : a ≠ 0) (k : ℕ) :
@@ -201,9 +175,9 @@ theorem pullback_RSCode (L : Finset F) {a : F} (ha : a ≠ 0) (k : ℕ) :
     have : d = (d ∘ (scaleEquiv L ha).symm) ∘ (scaleEquiv L ha) := by
       funext x; simp
     rw [this]
-    exact mem_RSCode_comp ha (scaleEquiv L ha) (fun x => rfl) h
+    exact mem_RSCode_comp (a := a) (scaleEquiv L ha) (fun x => rfl) h
   · intro h
-    exact mem_RSCode_comp (inv_ne_zero ha) (scaleEquiv L ha).symm
+    exact mem_RSCode_comp (a := a⁻¹) (scaleEquiv L ha).symm
       (fun y => scaleEquiv_symm_apply L ha y) h
 
 /-! ## 4. The challenge does not see the coset representative -/
