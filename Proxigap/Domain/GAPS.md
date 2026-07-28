@@ -559,6 +559,40 @@ blocks, so the density is exactly `a/n` in every block and `global_le_block_of_p
 applies with equality. The adversary's optimum is the configuration that defeats
 the geometric bound.
 
+### The window, reframed as a ladder — and its first rung, in Lean
+
+`ST20.LADDER.L2.UNTESTABLE` recast the open window `[Johnson, first moment]` as
+the [ST20] ladder: at `ρ = 1/2` the rungs `L/(L+1)·(1−ρ)` run `0.3333` (`L = 2`)
+to `0.4961` (`L ≈ 127`), each a higher-order MDS property of `μ_n`.  The rung
+`L = 2` was *measured* to fail, and the measurement was recorded as unable to
+decide the rung — the field must be large for the rung to be plausible and small
+for the search to terminate.
+
+`Proxigap/Domain/Ladder.lean` turns both halves into theorems:
+
+```text
+  IsRung                      every received word has ≤ Lst codewords within δ
+  st20Radius                  L/(L+1)·(n−k+1)/n, the rung
+  not_isRung_of_firstMoment   Lst·|F|^n < |F|^k·C(n,r)(|F|−1)^r  ⟹  ¬IsRung
+  card_le_of_isRung           contrapositive: a rung FORCES a large field
+  three_sixteenths_in_window  1 − √(11/16) < 3/16 < st20Radius 2 16 12 = 5/24
+  F17_not_isRung_two          ¬IsRung (ZMod 17) μ₁₆ 12 2 (3/16)
+```
+
+`F17_not_isRung_two` is the brute-force run's own parameters (`n = 16`, `k = 12`,
+`q = 17`, `δ = 3/16`, measured max `35`), now settled by arithmetic:
+`2·17^16 = 167042·17^12` against `17^12·C(16,3)·16^3 = 2293760·17^12`.  No search,
+no adversarial word, no `native_decide` — the average list already exceeds `2` by
+a factor `13.7`, and the maximum is at least the average.
+
+`card_le_of_isRung` is the same statement as the feasibility obstruction: a rung
+can hold only if `C(n,r)·(|F|−1)^r ≤ Lst·|F|^{n−k}`.  So the regime where a rung
+is testable is exactly the regime where counting already refutes it.  **What this
+does not touch** is the large-field regime the prize lives in, where the average
+list is far below `1` and the first moment is silent; the rung is open there, and
+the refutation is uniform in `Lst`, so the lemma retires every rung at small `q`
+at once and none at large `q`.
+
 Standard axioms; zero `sorry`; no `native_decide`.
 
 ---

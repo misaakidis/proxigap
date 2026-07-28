@@ -5,6 +5,14 @@
 ```mermaid
 mindmap
   root((Proxigap<br/>to SA))
+    attack
+      the fence
+        ■ KKH.C6.GENERAL
+        ▨ KKH.C6.VACUOUS.AT.PRIZE.RATES
+        □ KKH.C7.CEILING.TARGET
+        ■ KKH.C7.ODD.GAP
+        ■ KKH.COSET.FAMILY
+        ■ MCA.SPIKE.CEILING
     conjecture
       C1
         □ C1.RESIDUE
@@ -33,10 +41,15 @@ mindmap
     foundation
       G1-G4
         ▨! NEG.G3.RESIDUAL
+      the bridge
+        ■ SA.FREE.BOUND
       the fence
+        ■ CHALLENGE.TRANSCRIPTION.GAP
+        ■ DELSARTE.FLOOR
+        ■ DELTASTAR.BRACKET
+        ■ DUALITY.SWEEP
         ✗ FENCE.ENTROPY
         ▧ FENCE.PRECISION
-        ■ IT.INJECTIVITY
       the frontier
         □ CAP.WINDOW
         ▨ GAS.INDEX.RESOLUTION
@@ -56,6 +69,12 @@ mindmap
         ■ T4.CLUSTER
       deployment
         ■ DEPLOY.INVERSION
+    meta
+      the fence
+        ▨ PROGRAMME.SAME.MISSING.INPUT
+        ▨ QUANTIFIER.ROUTE.EXHAUSTED
+        ▨ SOURCE.CALIBRATION.680
+        ▨ SOURCE.DEFINITIONS.AUDIT
     negative
       bypasses
         ▧ BYPASS.JO
@@ -95,17 +114,23 @@ mindmap
         ▨ OBJ.HMAX.TRIPLE88
       the frontier
         ■ CAP.DICHOTOMY
+        ■ CARTOGRAPHY.IS.CONDENSATE
         ▧ CZ.BINOMIAL.FORM
         ■ CZ.EXCHANGE.RATE
         ■ CZ.LADDER.UNIFIED
         □ GAP.IDENT
-        □ GAP.MUNIFORM
     type stratum
       splitting chart
         ■ TYPE.F
 ```
 
 ## Cluster index with homes and code
+
+### attack
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| the fence | `MCA.SPIKE.CEILING`, `KKH.C7.CEILING.TARGET`, `KKH.C6.GENERAL`, `KKH.C6.VACUOUS.AT.PRIZE.RATES`, `KKH.C7.ODD.GAP`, `KKH.COSET.FAMILY` | `Proxigap/Domain/GAPS.md`, `Proxigap/Domain/INSIGHTS.md` | — |
 
 ### conjecture
 
@@ -122,7 +147,8 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | G1-G4 | `NEG.G3.RESIDUAL` | `notes/no_fibre_structure.md` | — |
-| the fence | `FENCE.ENTROPY`, `IT.INJECTIVITY`, `FENCE.PRECISION` | `notes/INFORMATION_THEORY_LENS.md`, `notes/injectivity_inequality.md` | — |
+| the bridge | `SA.FREE.BOUND` | `Proxigap/Domain/GAPS.md` | — |
+| the fence | `FENCE.ENTROPY`, `IT.INJECTIVITY`, `FENCE.PRECISION`, `PRIZE.NEGATIVE.HALF`, `PRIZE.NO.MAXIMUM`, `PACKING.DUAL`, `DUALITY.SWEEP`, `CHALLENGE.TRANSCRIPTION.GAP`, `PRIZE.CAPACITY.DICHOTOMY`, `PRIZE.SMALL.N.RESOLVED`, `MCA.COUNTING.CAP`, `MCA.ZERO.EXACT`, `LIST.INTERLEAVE.FREE`, `LIST.COSET.QUANTIFIER`, `PACKING.CAPACITY.REACH`, `GEOMETRY.NOT.PROVER.SIDE`, `FOURIER.FIRST.MOMENT`, `DELSARTE.FLOOR`, `DELTASTAR.BRACKET`, `LOWER.JOHNSON.SATURATED`, `SMOOTH.COSET.TRANSFER`, `MCA.GRID.REPAIR`, `PRIZE.TARGET.THRESHOLD`, `REVIEW.VACUITY.SCOPE`, `REVIEW.OPEN.FINDINGS`, `ST20.LADDER.L2.UNTESTABLE`, `ST20.LADDER.L2.FALSE.SMALLQ` | `Proxigap/Domain/Capacity.lean`, `Proxigap/Domain/DualSweep.lean`, `Proxigap/Domain/GAPS.md`, `Proxigap/Domain/Instances.lean`, `Proxigap/Domain/README.md`, `Proxigap/Domain/WorstCase.lean`, `notes/INFORMATION_THEORY_LENS.md`, `notes/injectivity_inequality.md` | `experiments/dual_packing_gain.py`, `experiments/seed_sandwich_slack.py` |
 | the frontier | `CAP.WINDOW`, `JOHNSON.MILESTONE`, `JOHNSON.B4`, `JOHNSON.THREE.CONSTRAINTS`, `JOHNSON.V.REGIME`, `V.K34.PASS`, `V.UNIFORM.D`, `V.K.LAW`, `V.MATCHING.VARIETY`, `V.SCALING.ORBIT`, `V.THRESHOLD.WRONG`, `SA.TWIST.MOMENT`, `SA.DIAG.CLOSED`, `SA.DEGEN.LEMMA`, `SA.THREE.PIECES`, `SA.CORR.BOUND`, `SA.WEIL.LEMMAS`, `MILE.DUALITY`, `MILE.SEED.SANDWICH`, `MILE.TBLOCK`, `MILE.GAS.EMPTY`, `MILE.PTE`, `MILE.PTE.FOURIER`, `MILE.PTE.CENSUS`, `MILE.PTE.RIGID`, `MILE.GAS.INDEX`, `V.MELLIN`, `V.PHYSICS.FRESNEL`, `V.FIXED.D`, `V.REGIME.MAP`, `V.SPECTRAL`, `MILE.NONBLOCK.SPORADIC`, `PTE.AFFINE.SYMMETRY`, `PTE.EXCESS.IS.WEYL`, `PTE.IDENTITY.REGIME`, `PTE.COSET.FAMILY`, `PTE.CENSUS.IS.LAMBDA`, `PTE.VANISHING.STRATUM`, `PTE.NORM.FACTORISATION`, `PTE.ACCIDENT.RESIDUAL`, `THRESH.STRATIFIED.TIGHT`, `GAS.INDEX.RESOLUTION`, `PTE.PARTITION.FUNCTION`, `N8.CONDENSATE.TIGHT` | `notes/CRACKING_JOHNSON.md`, `notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md`, `notes/GENERAL_N_STRATA_AND_TARGET_N8.md`, `notes/MILESTONE_B4_FIRST_MEASUREMENT.md`, `notes/PARTITION_FUNCTION_AND_THE_THREE_LENSES.md`, `notes/THE_COUNTING_THRESHOLD_AND_WHAT_IS_LEFT.md`, `notes/THE_COUNTING_THRESHOLD_IS_TIGHT.md`, `notes/THE_MILESTONE_IS_A_PTE_PROBLEM.md`, `notes/THE_PTE_NULL_WAS_WRONG.md`, `notes/V_DERIVATION_AND_ITS_WALL.md`, `notes/V_step2_k3_twist_run.md`, `notes/WHERE_THE_GAPS_ARE.md`, `notes/twist_decomposition_of_Exc.md` | `experiments/decode_nonblock_pte.py`, `experiments/milestone_B4_lambda_max.py`, `experiments/nonblock_pte_cross_prime.py`, `experiments/pte_collision_decomposition.py`, `experiments/pte_excess_is_weyl_mass.py`, `experiments/pte_on_mu_n.py`, `experiments/pte_syndrome_variance.py`, `experiments/pte_vanishing_stratum.py`, `experiments/sa_twist_decomposition.py`, `experiments/sa_twist_diag_closed_form.py`, `experiments/sa_twist_pairing_identity.py`, `experiments/seed_sandwich_slack.py`, `experiments/subgroup_large_sieve.py`, `experiments/t_block_elimination.py`, `experiments/tblock_optimal_t.py`, `experiments/v_fixed_d_katz.py`, `experiments/v_k_high_twist.py`, `experiments/v_k_twist_exponent.py`, `experiments/v_matching_variety_identity.py`, `experiments/v_scaling_orbit_law.py`, `experiments/v_twist_uniformity_in_d.py` |
 | the object | `OBJ.CODE` | `notes/NARRATIVE_part_I_information_crystals.md` | — |
 | the strata | `STRATA.THREE`, `CAP.FALSE` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/WHERE_THE_GAPS_ARE.md` | — |
@@ -133,6 +159,12 @@ mindmap
 |---|---|---|---|
 | T1-T5 | `T1.RIGIDITY`, `T3.DELINEATION`, `T4.CLUSTER` | `notes/FLAGSHIP_PROOF_LEDGER.md`, `notes/NARRATIVE_part_I_information_crystals.md`, `notes/STATUS_high_degree_line_sector.md` | — |
 | deployment | `DEPLOY.INVERSION` | `notes/FLAGSHIP_PROOF_LEDGER.md` | — |
+
+### meta
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| the fence | `PROGRAMME.SAME.MISSING.INPUT`, `QUANTIFIER.ROUTE.EXHAUSTED`, `SOURCE.CALIBRATION.680`, `SOURCE.DEFINITIONS.AUDIT` | `Proxigap/Domain/INSIGHTS.md` | — |
 
 ### negative
 
@@ -155,7 +187,7 @@ mindmap
 | compressor reading | `OBJ.SIGMA.HASH` | `notes/round_synthesis_fri_compressor_transformations.md` | — |
 | fold descent | `OBJ.R3.FOLDID`, `OBJ.R3.TRIVIAL` | `fold_descent.md`, `notes/littlewood_offord_sweep_closed.md` | — |
 | h_max | `OBJ.HMAX.THREE`, `OBJ.HMAX.SPEC3`, `OBJ.HMAX.TRIPLE88`, `OBJ.HMAX.WRONGTARGET`, `LADDER.HMAX.DICHOTOMY`, `LADDER.HMAX.DECOUPLED`, `LADDER.TRIPLE112`, `SA.HMAX0.NOT2` | `notes/conj_SA_reduced_form.md`, `notes/exotic_triple_exhibited_n88.md`, `notes/hmax_matching_reformulation.md`, `notes/interval_vs_mu_ladder_run.md`, `notes/thmH_implies_conj_SA.md` | `experiments/c1_interval_vs_mu_ladder.py`, `experiments/c1_ladder_diagnostics.py` |
-| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM`, `CAP.DICHOTOMY`, `CZ.LADDER.UNIFIED`, `CZ.EXCHANGE.RATE`, `CZ.BINOMIAL.FORM`, `XLANE.DEGENERACY.CONIC` | `notes/CROSSLANE_2026-07-27_degeneracy_locus_derived.md`, `notes/GAP_LEDGER.md`, `notes/IMPROVING_CZ_AT_THE_CRITICAL_EXPONENT.md`, `notes/LITERATURE_POINTWISE_SUBGROUP_BOUNDS.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md`, `notes/WHERE_THE_GAPS_ARE.md` | `experiments/large_values_exponent.py` |
+| the frontier | `GAP.SA.TO.C1`, `OBJ.EXC.RECORD`, `T3.MOMENT.BAR`, `GAP.IDENT`, `GAP.MUNIFORM`, `CAP.DICHOTOMY`, `CZ.LADDER.UNIFIED`, `CZ.EXCHANGE.RATE`, `CZ.BINOMIAL.FORM`, `XLANE.DEGENERACY.CONIC`, `CARTOGRAPHY.IS.CONDENSATE` | `Proxigap/Domain/Capacity.lean`, `notes/CROSSLANE_2026-07-27_degeneracy_locus_derived.md`, `notes/GAP_LEDGER.md`, `notes/IMPROVING_CZ_AT_THE_CRITICAL_EXPONENT.md`, `notes/LITERATURE_POINTWISE_SUBGROUP_BOUNDS.md`, `notes/STATUS_high_degree_line_sector.md`, `notes/THE_OBJECT_AND_THE_GAP.md`, `notes/THE_RESIDUE.md`, `notes/WHERE_THE_GAPS_ARE.md` | `experiments/large_values_exponent.py` |
 
 ### type stratum
 

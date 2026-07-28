@@ -2352,6 +2352,28 @@ as `ε_mca + |Λ(C^{≡2},δ)|/|F|` — the same budget on the two summands.
 
 All three are places where I closed a door that was not shut.
 
+### A measurement that refutes is a theorem waiting to be written
+
+The `L = 2` rung run was filed as inconclusive — it *failed*, but so would a
+random code at those field sizes, so the failure looked like an artifact of the
+parameters rather than a fact. That reading was half right. The rung as stated
+carries no field-size hypothesis, so a single parameter set where it fails
+**refutes it**, artifact or not; and the reason it fails there is the first
+moment, which is already formalized. `Ladder.not_isRung_of_firstMoment` took
+about twenty lines on top of `exists_listSize_gt_of_firstMoment`.
+
+The general shape: when a brute force *confirms* a bound, it has told you about
+one parameter set and you need a proof. When it *refutes* one, look for the
+counting reason first — an existential over `|F|^n` words is discharged by an
+average, and averages are cheap to formalize. I ran a search where an inequality
+would have done.
+
+The contrapositive is the better half. `card_le_of_isRung` says a rung *forces*
+`C(n,r)(|F|−1)^r ≤ Lst·|F|^{n−k}`, which is verbatim the feasibility criterion
+that made the measurement undecidable. Two facts I had recorded separately —
+"the rung fails at small `q`" and "the rung can only be tested at large `q`" —
+are one theorem read in two directions.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

@@ -3772,11 +3772,37 @@
       "cluster": "the fence",
       "payoff": "THE OBSTRUCTION IS PRECISE AND KILLS THE MEASUREMENT ROUTE. The ladder is a statement about codes whose average list is much less than 1; a list of 2 rather than 28 is a large-field phenomenon. Testing rung L needs avg = C(n,j) q^j / q^{n-k} << 1, i.e. C(n,j) << q^{n-k-j}, which at n = 16, k = 12, j = 3 reads 560 << q, so q >= 577 - whereupon syndrome bucketing costs q^{n-k} = 577^4 = 1.1e11 buckets. The two requirements are in direct opposition, so no feasible parameters decide the rung. This is the same field-size wall that G-MEASURED records for the Lambda_max track, reached from the delta* side. WHAT THE RUN DOES ESTABLISH: (i) the n = 8, k = 6 rows have n - k = 2, where L/(L+1) delta_min equals the capacity radius exactly, and the measured list is C(8,6) = 28 on the nose across q = 17, 41, 97 - an independent numerical confirmation of PerCode.capacity_admissible_iff; (ii) at the first grid point past Johnson the measured max is within a factor 1.26 of the average, i.e. the code is already random-like there, which is evidence that the max/average concentration the challenge needs may be mild rather than delicate. THE REFRAMING SURVIVES the failure of the measurement: the window decomposes into about 127 finite algebraic questions of the form 'are there L+1 codewords in a ball of radius L/(L+1)(1-rho)', each equivalent to a higher-order MDS property of mu_n, and KKH already forces the ladder to break below L about 128",
       "lean": [
-        "Not formalized - this is a measurement and a reframing. experiments/st20_ladder_L2.py. The exactness of the max uses Coset.listSize_add_mem (the list depends only on the coset) and the capacity cross-check is PerCode.capacity_admissible_iff."
+        "Proxigap/Domain/Ladder.lean: IsRung, st20Radius, st20Radius_two, three_sixteenths_in_window. The reframing is now a definition (st20Radius) and the measured point is certified to lie strictly inside the open window. experiments/st20_ladder_L2.py holds the measurement; the exactness of the max uses Coset.listSize_add_mem and the capacity cross-check is PerCode.capacity_admissible_iff. Standard axioms; zero sorry; no native_decide."
       ],
       "edges": [
         {
           "to": "PACKING.CAPACITY.REACH",
+          "kind": "builds-on"
+        }
+      ]
+    },
+    "ST20.LADDER.L2.FALSE.SMALLQ": {
+      "id": "ST20.LADDER.L2.FALSE.SMALLQ",
+      "statement": "RUNG L = 2 OF THE ST20 LADDER IS FALSE WHEREVER THE FIELD IS SMALL RELATIVE TO C(n,r) - PROVED BY COUNTING, NOT BY SEARCH. Define IsRung F L k Lst delta as 'every received word has at most Lst codewords of RS[F,L,k] within delta'. Then not_isRung_of_firstMoment: if Lst |F|^n < |F|^k C(n,r) (|F|-1)^r for some r with r/n <= delta, the rung is false. The mechanism is the w = 0 Fourier term already formalized as FirstMoment.exists_listSize_gt_of_firstMoment at M = Lst - the average list over all |F|^n received words is |F|^k V_r / |F|^n, and the maximum is at least the average - so the refutation needs no adversarial word, no construction, and no brute force. Concretely F17_not_isRung_two: rung L = 2 is FALSE for RS[F_17, mu_16, 12] at radius 3/16, since 2 * 17^16 = 167042 * 17^12 while 17^12 C(16,3) 16^3 = 2293760 * 17^12, a factor 13.7. And three_sixteenths_in_window certifies that 3/16 is a genuine point of the open window: strictly above the Johnson radius 1 - sqrt(11/16) = 0.1708 and strictly below the rung st20Radius 2 16 12 = 5/24 = 0.2083. This replaces the brute-force run of experiments/st20_ladder_L2.py (measured max 35 at exactly these parameters) with a theorem",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "refutation of a ladder rung by the first moment, with the necessary condition it imposes",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-CAPREACH",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT CONVERTS THE FEASIBILITY OBSTRUCTION INTO A THEOREM AND SHOWS THE OBSTRUCTION IS THE ONLY THING IN THE WAY. card_le_of_isRung is the contrapositive and it is exactly the wall ST20.LADDER.L2.UNTESTABLE measured: rung Lst at radius r/n can hold only if C(n,r)(|F|-1)^r <= Lst |F|^{n-k}, i.e. only if the field is large. So the two facts are one fact - the parameter regime where a rung is computationally testable is precisely the regime where counting already refutes it, and the regime where the rung is plausible is precisely the regime where nothing can be searched. WHAT THIS DOES NOT DO: it says nothing about the large-field regime the prize lives in, where the average list is far below 1 and the first moment is silent - there the rung is still open and still equivalent to a higher-order MDS property of mu_n. WHAT IT DOES BUY: any future claim that a rung holds must now come with a field-size hypothesis, since the unqualified statement is refuted; and the refutation is uniform in Lst, so the same lemma retires every rung of the ladder at small q at once",
+      "lean": [
+        "Proxigap/Domain/Ladder.lean: IsRung, not_isRung_of_firstMoment, card_le_of_isRung, F17_not_isRung_two. Builds on FirstMoment.exists_listSize_gt_of_firstMoment and DeltaStar.exists_infoSet. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "ST20.LADDER.L2.UNTESTABLE",
+          "kind": "builds-on"
+        },
+        {
+          "to": "FOURIER.FIRST.MOMENT",
           "kind": "builds-on"
         }
       ]

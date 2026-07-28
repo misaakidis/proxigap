@@ -51,6 +51,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `BlockPacking` | packing on **any** sub-arena; blocks and deletions both make it worse, termwise | `GEOMETRY.NOT.PROVER.SIDE`, `G-CAPREACH` |
 | `FirstMoment` | the **`w = 0` Fourier term**: `Σ_f \|Λ\| = \|C\|·V`, a refutation with no construction | `FOURIER.FIRST.MOMENT`, `G-FOURIER` |
 | `Lower` | **Johnson as the real lower end** — per code, interleaved — and why the budget cannot move it | `LOWER.JOHNSON.SATURATED` |
+| `Ladder` | the **ST20 rungs** as the shape of the open window; rung `L = 2` is **false** wherever the field is small relative to `C(n,r)` — by counting, no search | `ST20.LADDER.L2.UNTESTABLE`, `ST20.LADDER.L2.FALSE.SMALLQ` |
 | `Threshold` | **the prize target repaired**: the threshold exists in `ℝ`, is unique, and Johnson ≤ it ≤ capacity unconditionally | `PRIZE.TARGET.THRESHOLD` |
 | `MCAGrid` | the **grid repair on the MCA side**: the literal MCA requirement is unsatisfiable, `IsMCADeltaStarGrid` replaces it | `MCA.GRID.REPAIR`, `G-TRANSCRIPTION` |
 | `Rescale` | every theorem transfers from the subgroup `μ_n` to **any coset** `a·μ_n` — Def 2.12's actual object | `SMOOTH.COSET.TRANSFER`, `G-SMOOTH` |
