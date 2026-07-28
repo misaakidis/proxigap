@@ -1007,6 +1007,41 @@ the higher-order MDS question again, now with a fully explicit exchange rate:
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
+### Thermodynamics: this is ice, not diamond (`THERMO.FRUSTRATION.NOT.CRYSTAL`)
+
+Write `S(δ) = log_{|F|} max_f |Λ(C,δ,f)|` — a genuine residual entropy, the log of
+a ground-state count. Four **proved** theorems line up with crystallography
+exactly:
+
+| crystallography | our theorem |
+|---|---|
+| third law: non-degenerate ground state at `T = 0` | `Terwilliger.card_close_le_one` — at most one codeword within half `d_min`, so `S = 0` below `δ_min/2` |
+| commensuration | `Extremal.covMult_constant_iff` — `N(x)` constant **iff** `n ∣ S` |
+| forced defect population | `Extremal.card_covMult_succ` — when `n ∤ S`, exactly `r = S − qn` sites carry `q+1` |
+| defect energy | `Coupling`'s integral gain over Cauchy–Schwarz is exactly `r(1 − r/n)` — zero at `r = 0`, maximal at `r = n/2` |
+
+**The arithmetic gain of `COUPLING.FACET.NOGO` *is* the defect energy.**
+
+**And the third law is inverted here, which is the point.** In physics a perfect
+crystal has zero residual entropy; `EXTREMAL.BALANCED` proves the perfectly
+ordered configuration — uniform covering multiplicity — is precisely the one that
+**saturates** the bound, where the list is *largest*. The symmetric configuration
+carries the entropy. That is **frustration**, not crystallisation: the right
+comparison is Pauling's spin ice, where the symmetric ground-state manifold is
+extensively degenerate *because* of the symmetry — not diamond, where symmetry
+gives uniqueness.
+
+**The machinery provably does not transfer**, established independently:
+`lit_sweep33` searched for exact ground-state counting methods and found every one
+(ice rules, dimers, Pauling) needs **local** constraints, while ours is global and
+Fourier — `[NOT FOUND]`. So the vocabulary is exact and the tools are unavailable,
+which is why this is a reading and not a route.
+
+Fenced as an analogy. The repository has retracted three physics puns already
+(`CORRECTION_only_math_certifies.md`, `time_crystal_direction.md`,
+`exceptional_primes_residual_entropy.md`) and carries `FENCE.ENTROPY`; nothing
+above is claimed beyond the four cited theorems.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,

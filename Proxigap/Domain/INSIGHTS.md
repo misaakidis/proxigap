@@ -2617,6 +2617,32 @@ coincidence as a check — treat it as a theorem about the route, and record whi
 resource both routes are spending. Here it is the dimension `k`, and every
 unconditional bound in this directory pays it in full.
 
+### The symmetric configuration is the one carrying the entropy
+
+I answered a thermodynamics question early in this session by pointing at the
+third law and stopping. Several proofs later the reading is much tighter, and it
+inverts.
+
+`Extremal.covMult_constant_iff` says the covering multiplicity is constant exactly
+when `n ∣ S` — commensuration. `card_covMult_succ` says that when it isn't, `r =
+S mod n` sites are forced to carry an extra codeword — a defect population you
+cannot remove. And `Coupling`'s integral gain over Cauchy–Schwarz is exactly
+`r(1 − r/n)`: zero for the commensurate configuration, maximal at half filling.
+**The arithmetic gain is the defect energy.** That was sitting in two docstrings
+for several commits before I noticed they were the same quantity.
+
+The inversion is the useful part. A perfect crystal has *zero* residual entropy;
+our perfectly ordered configuration is the one that **saturates** the bound — the
+largest list. Symmetry here creates degeneracy rather than removing it, which is
+frustration, and the honest comparison is spin ice rather than diamond. It also
+explains, after the fact, why `lit_sweep33` found no transferable technique: ice
+counting is local and our constraint is global.
+
+The habit: when a physical analogy inverts, that is information, not a reason to
+drop it. The inversion told me which object the adversary is — the commensurate,
+defect-free, maximally ordered one — and that is the same object seven modules
+have now stalled on.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

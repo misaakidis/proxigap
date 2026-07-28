@@ -4092,6 +4092,33 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "THERMO.FRUSTRATION.NOT.CRYSTAL": {
+      "id": "THERMO.FRUSTRATION.NOT.CRYSTAL",
+      "statement": "THE THERMODYNAMIC READING, ON PROVED THEOREMS ONLY - AND THE THIRD LAW IS INVERTED HERE. Write S(delta) = log_|F| max_f |Lambda(C, delta, f)| for the log-degeneracy of the decoding problem; it is a genuine residual entropy, the log of a ground-state count. FOUR PROVED FACTS LINE UP WITH CRYSTALLOGRAPHY EXACTLY. (1) THE THIRD LAW HOLDS AT THE BOTTOM: Terwilliger.card_close_le_one proves at most one codeword lies within half the minimum distance, so S = 0 below delta_min/2 - a non-degenerate ground state, proved rather than analogised. (2) COMMENSURATION: Extremal.covMult_constant_iff proves the covering multiplicity N(x) is CONSTANT if and only if n divides S = sum_c |agree(f,c)|. Perfect uniform order exists exactly when the total agreement is commensurate with the domain size. (3) DEFECTS ARE FORCED AND COUNTED: when n does not divide S, Extremal.card_covMult_succ proves exactly r = S - qn sites carry q+1 and the remaining n - r carry q. The incommensurate configuration has a forced defect population of size r; it cannot be perfectly ordered. (4) THE DEFECT ENERGY IS THE FLOOR GAIN: Coupling's integral sharpening beats Cauchy-Schwarz by exactly r(1 - r/n), which vanishes at r = 0 (commensurate, perfectly ordered) and is maximal at r = n/2. The arithmetic gain of COUPLING.FACET.NOGO IS the defect energy of the configuration",
+      "status": "DERIV",
+      "object": "delta_star",
+      "form": "crystallographic reading of proved theorems, with the dis-analogy stated",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "fence": "ANALOGY. This is a reading of already-proved theorems in crystallographic vocabulary, not a transfer of technique. The repository has retracted three physics puns already (CORRECTION_only_math_certifies.md, time_crystal_direction.md, exceptional_primes_residual_entropy.md) and carries FENCE.ENTROPY; nothing here is claimed beyond the four cited Lean theorems.",
+      "payoff": "THE THIRD LAW IS INVERTED, AND THAT IS THE POINT - THIS IS ICE, NOT DIAMOND. In physics a perfect crystal has ZERO residual entropy at T = 0; here EXTREMAL.BALANCED proves the perfectly ordered configuration - uniform covering multiplicity - is precisely the one that SATURATES the bound, i.e. where the list is LARGEST. The symmetric configuration carries the residual entropy. That is the signature of FRUSTRATION rather than crystallisation: the right physical comparison is Pauling's spin ice, where the symmetric ground-state manifold is extensively degenerate BECAUSE of the symmetry, not diamond, where symmetry gives uniqueness. AND THE TECHNIQUE PROVABLY DOES NOT TRANSFER, which the repository established independently: lit_sweep33 searched for exact ground-state counting methods and found that every one of them (ice rules, dimers, Pauling) requires LOCAL constraints, while ours is global and Fourier - [NOT FOUND]. So the vocabulary is exact and the machinery is unavailable, which is why this is recorded as a reading rather than a route. WHAT IT IS GOOD FOR: it makes the two tracks commensurable, since notes/johnson_landauer_residual_entropy.md reads log2 Lambda_max the same way with its own pun guard; and it names the adversary's optimum in one word - the commensurate, defect-free, maximally ordered configuration, which is the same object BlockPacking, Coupling, Extremal, Cocycle, Embedding, Concentration and Depth all stall on",
+      "lean": [
+        "Not a Lean result. The four facts it reads are Proxigap/Domain/Terwilliger.lean (card_close_le_one), Proxigap/Domain/Extremal.lean (covMult_constant_iff, card_covMult_succ) and Proxigap/Domain/Coupling.lean (sum_sq_add_le, whose gain over Cauchy-Schwarz is r(1-r/n))."
+      ],
+      "edges": [
+        {
+          "to": "EXTREMAL.BALANCED",
+          "kind": "builds-on"
+        },
+        {
+          "to": "COUPLING.FACET.NOGO",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
