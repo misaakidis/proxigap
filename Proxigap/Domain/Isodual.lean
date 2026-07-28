@@ -118,6 +118,43 @@ participation ratio.  Diagonal contributes `Y` at agreement `1`, every
 off-diagonal pair is capped at `ρ` by the pair bound.  The expression is
 symmetric in `ρ ↔ Y`.
 
+## 10. Comb self-duality — the crystal is the DFT-self-dual family
+
+Finite Poisson summation, as one geometric sum.  Writing `1_{μ_m}` for the
+indicator of the exponent set `{i : (n/m) ∣ i}` of the subgroup `μ_m ≤ μ_n`
+(`combExp`, support `m`):
+
+```text
+        (F 1_{μ_m})(l)  =  m · [m ∣ l]  =  m · 1_{μ_{n/m}}(l)      (dft_combExp_eq)
+```
+
+— the condition `m ∣ l` is exactly membership in the **annihilator** of `μ_m`.
+So the comb family is **closed under the DFT with `m ↔ n/m`**, the annihilator
+involution of `DEEP.md` Layer (b).  This is the machine-checked form of "the
+crystal is the DFT-self-dual family", and the discrete twin of the Fourier
+self-duality of the Gaussian.  The coset comb picks up a phase and nothing else
+(`dft_combCoset`): `(F 1_{g^s μ_m})(l) = g^{sl}·m·[m ∣ l]`.
+
+**Support arithmetic** (`comb_support_product`):
+
+```text
+        |supp 1_{μ_m}| · |supp F 1_{μ_m}|  =  m · (n/m)  =  n ,
+```
+
+so the combs sit exactly on the Donoho–Stark product `|supp u|·|supp û| = n`.
+
+**The Donoho–Stark *inequality* is not available here, and this is not a gap in
+the formalization but in the statement.**  Its proof is analytic —
+`‖û‖_∞ ≤ ‖u‖_1 ≤ √|supp u|·‖u‖_2` and Parseval — and needs an absolute value on
+the coefficient field plus an inner-product norm.  `Smooth F` is a bare field
+with a primitive `2^v`-th root of unity: no order, no absolute value, no
+Cauchy–Schwarz.  Over such an `F` there is no route from this machinery to
+`|supp u|·|supp û| ≥ n`; what generalizes to arbitrary fields is the
+Chebotarev/Tao line (`|supp u| + |supp û| ≥ n + 1`), and only for **prime** `n`,
+which `n = 2^v` never is.  The equality witnesses are formalized; the inequality
+they saturate would have to be stated over `ℂ` (or an ordered/valued field) in a
+different module.
+
 Standard axioms; zero `sorry`; no `native_decide`.
 
 *corpus: `DEEP.BIRTHDAY.PREFACTOR` (the structure note), `RUNG2.FALSE.PRIZE.SCALE`.*
@@ -1027,6 +1064,189 @@ theorem dft_iterate_four (c : ℕ → F) {l : ℕ} (hl : l < D.n) :
     D.dft (D.dft (D.dft (D.dft c))) l = (D.n : F) ^ 2 * c l := by
   rw [D.dft_dft _ hl, D.dft_dft _ (D.refl_lt (l := l)), D.refl_refl hl]
   ring
+
+/-! ### The comb is DFT-self-dual -/
+
+omit [DecidableEq F] in
+/-- The geometric sum over a primitive `m`-th root: `Σ_{t<m} ζ^{tr} = m·[m ∣ r]`.
+This is `psum_pts_of_dvd`/`psum_pts_of_not_dvd` for the subgroup `μ_m`, proved
+directly so that no auxiliary `Smooth` structure has to be built. -/
+theorem geom_sum_primitiveRoot {ζ : F} {m : ℕ} (hζ : IsPrimitiveRoot ζ m) (r : ℕ) :
+    ∑ t ∈ Finset.range m, ζ ^ (t * r) = if m ∣ r then (m : F) else 0 := by
+  have hpow : ∀ t : ℕ, ζ ^ (t * r) = (ζ ^ r) ^ t := fun t => by
+    rw [← pow_mul, Nat.mul_comm]
+  rw [Finset.sum_congr rfl fun t _ => hpow t]
+  by_cases hdvd : m ∣ r
+  · rw [if_pos hdvd, (hζ.pow_eq_one_iff_dvd r).mpr hdvd, Finset.sum_congr rfl
+      (fun t _ => one_pow t), Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
+  · rw [if_neg hdvd]
+    have hne : ζ ^ r - 1 ≠ 0 := by
+      rw [sub_ne_zero]
+      exact fun h => hdvd ((hζ.pow_eq_one_iff_dvd r).mp h)
+    have hgs := geom_sum_mul (ζ ^ r) m
+    have hzero : (ζ ^ r) ^ m - 1 = 0 := by
+      rw [← pow_mul, Nat.mul_comm, pow_mul, hζ.pow_eq_one, one_pow, sub_self]
+    rw [hzero] at hgs
+    exact (mul_eq_zero.mp hgs).resolve_right hne
+
+/-- The **comb of `μ_m`**, as a coefficient function: the indicator of the
+exponent set `{i : (n/m) ∣ i}` of the subgroup `μ_m ≤ μ_n`.  Its support inside
+`range n` has exactly `m` elements. -/
+def combExp (m : ℕ) : ℕ → F := fun i => if D.blockCount m ∣ i then 1 else 0
+
+omit [DecidableEq F] in
+/-- The exponent support of the `μ_m`-comb is the arithmetic progression
+`{(n/m)·t : t < m}`. -/
+theorem comb_support {m : ℕ} (hm : m ∣ D.n) (hm0 : 0 < m) :
+    ((Finset.range D.n).filter fun i => D.blockCount m ∣ i)
+      = (Finset.range m).image fun t => D.blockCount m * t := by
+  have hB0 : 0 < D.blockCount m := D.blockCount_pos hm hm0
+  have hBm : D.blockCount m * m = D.n := D.blockCount_mul hm
+  ext i
+  simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+  constructor
+  · rintro ⟨hin, c, rfl⟩
+    refine ⟨c, ?_, rfl⟩
+    by_contra hcon
+    have h1 : D.blockCount m * m ≤ D.blockCount m * c := Nat.mul_le_mul_left _ (by omega)
+    omega
+  · rintro ⟨t, ht, rfl⟩
+    refine ⟨?_, ⟨t, rfl⟩⟩
+    have h1 : D.blockCount m * (t + 1) ≤ D.blockCount m * m := Nat.mul_le_mul_left _ ht
+    rw [Nat.mul_succ] at h1
+    omega
+
+omit [DecidableEq F] in
+/-- **COMB SELF-DUALITY (finite Poisson summation).**  The DFT of the `μ_m`-comb
+is the `μ_{n/m}`-comb, scaled by `m`:
+
+```text
+        (F 1_{μ_m})(l)  =  m · [m ∣ l] .
+```
+
+The condition `m ∣ l` is precisely membership in the **annihilator** of `μ_m`,
+i.e. the exponent set of `μ_{n/m}`.  Everything is the geometric sum over the
+subgroup. -/
+theorem dft_combExp {m : ℕ} (hm : m ∣ D.n) (hm0 : 0 < m) (l : ℕ) :
+    D.dft (D.combExp m) l = if m ∣ l then (m : F) else 0 := by
+  have hrw : D.dft (D.combExp m) l
+      = ∑ i ∈ (Finset.range D.n).filter fun i => D.blockCount m ∣ i, D.g ^ (i * l) := by
+    rw [Smooth.dft, Finset.sum_filter]
+    exact Finset.sum_congr rfl fun i _ => by simp [Smooth.combExp]
+  rw [hrw, D.comb_support hm hm0, Finset.sum_image]
+  · rw [← geom_sum_primitiveRoot (D.blockGen_isPrimitiveRoot hm hm0) l]
+    exact Finset.sum_congr rfl fun t _ => by rw [← pow_mul]; ring_nf
+  · intro a _ b _ hab
+    exact Nat.eq_of_mul_eq_mul_left (D.blockCount_pos hm hm0) hab
+
+omit [DecidableEq F] in
+/-- **The comb family is closed under the DFT, with `m ↔ n/m`** — the
+annihilator involution of the divisor lattice.  This is the machine-checked form
+of "the crystal is the DFT-self-dual family", and the discrete twin of the
+Fourier self-duality of the Gaussian. -/
+theorem dft_combExp_eq {m : ℕ} (hm : m ∣ D.n) (hm0 : 0 < m) :
+    D.dft (D.combExp m) = fun l => (m : F) * D.combExp (D.blockCount m) l := by
+  have hBB : D.blockCount (D.blockCount m) = m := by
+    rw [Smooth.blockCount, Smooth.blockCount, Nat.div_div_self hm D.n_ne_zero]
+  funext l
+  rw [D.dft_combExp hm hm0, Smooth.combExp, hBB]
+  by_cases h : m ∣ l <;> simp [h]
+
+/-- The **coset comb**: the indicator of the exponent set of the coset
+`g^s · μ_m`, i.e. `{i : i ≡ s mod (n/m)}`. -/
+def combCoset (m s : ℕ) : ℕ → F :=
+  fun i => if i % D.blockCount m = s % D.blockCount m then 1 else 0
+
+omit [DecidableEq F] in
+theorem combCoset_support {m : ℕ} (hm : m ∣ D.n) (hm0 : 0 < m) (s : ℕ) :
+    ((Finset.range D.n).filter fun i => i % D.blockCount m = s % D.blockCount m)
+      = (Finset.range m).image fun t => s % D.blockCount m + D.blockCount m * t := by
+  have hB0 : 0 < D.blockCount m := D.blockCount_pos hm hm0
+  have hBm : D.blockCount m * m = D.n := D.blockCount_mul hm
+  have hs : s % D.blockCount m < D.blockCount m := Nat.mod_lt _ hB0
+  ext i
+  simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+  constructor
+  · rintro ⟨hin, hmod⟩
+    have hdm : D.blockCount m * (i / D.blockCount m) + i % D.blockCount m = i :=
+      Nat.div_add_mod i (D.blockCount m)
+    refine ⟨i / D.blockCount m, ?_, ?_⟩
+    · by_contra hcon
+      have h1 : D.blockCount m * m ≤ D.blockCount m * (i / D.blockCount m) :=
+        Nat.mul_le_mul_left _ (by omega)
+      omega
+    · omega
+  · rintro ⟨t, ht, rfl⟩
+    have h1 : D.blockCount m * (t + 1) ≤ D.blockCount m * m := Nat.mul_le_mul_left _ ht
+    rw [Nat.mul_succ] at h1
+    refine ⟨by omega, ?_⟩
+    rw [Nat.add_mul_mod_self_left, Nat.mod_mod_of_dvd _ dvd_rfl]
+
+omit [DecidableEq F] in
+/-- **The coset comb transforms with a phase.**  Translating the comb by `g^s`
+multiplies its transform by the character `g^{sl}`; off the annihilator it is
+still zero.  (On the annihilator `m ∣ l` the phase `g^{sl}` is well defined
+independently of the representative, since `g^{(n/m)l} = 1` there.) -/
+theorem dft_combCoset {m : ℕ} (hm : m ∣ D.n) (hm0 : 0 < m) (s l : ℕ) :
+    D.dft (D.combCoset m s) l = if m ∣ l then D.g ^ (s * l) * (m : F) else 0 := by
+  have hB0 : 0 < D.blockCount m := D.blockCount_pos hm hm0
+  have hrw : D.dft (D.combCoset m s) l
+      = ∑ i ∈ (Finset.range D.n).filter
+          (fun i => i % D.blockCount m = s % D.blockCount m), D.g ^ (i * l) := by
+    rw [Smooth.dft, Finset.sum_filter]
+    exact Finset.sum_congr rfl fun i _ => by simp [Smooth.combCoset]
+  rw [hrw, D.combCoset_support hm hm0 s, Finset.sum_image]
+  · have hsplit : ∀ t ∈ Finset.range m,
+        D.g ^ ((s % D.blockCount m + D.blockCount m * t) * l)
+          = D.g ^ ((s % D.blockCount m) * l) * (D.g ^ D.blockCount m) ^ (t * l) := by
+      intro t _
+      rw [← pow_mul, ← pow_add]
+      congr 1
+      ring
+    rw [Finset.sum_congr rfl hsplit, ← Finset.mul_sum,
+      geom_sum_primitiveRoot (D.blockGen_isPrimitiveRoot hm hm0) l]
+    by_cases hdvd : m ∣ l
+    · -- the phase does not see the representative: `g^{(n/m)·l} = 1` when `m ∣ l`
+      have hone : (D.g ^ D.blockCount m) ^ l = 1 :=
+        (D.blockGen_isPrimitiveRoot hm hm0).pow_eq_one_iff_dvd l |>.mpr hdvd
+      have hdec : s * l
+          = D.blockCount m * l * (s / D.blockCount m) + s % D.blockCount m * l := by
+        conv_lhs => rw [← Nat.div_add_mod s (D.blockCount m)]
+        ring
+      have h1 : D.g ^ (D.blockCount m * l * (s / D.blockCount m)) = 1 := by
+        rw [pow_mul, pow_mul, hone, one_pow]
+      have hphase : D.g ^ (s * l) = D.g ^ (s % D.blockCount m * l) := by
+        rw [hdec, pow_add, h1, one_mul]
+      rw [if_pos hdvd, if_pos hdvd, hphase]
+    · rw [if_neg hdvd, if_neg hdvd, mul_zero]
+  · intro a _ b _ hab
+    simp only [Nat.add_right_inj] at hab
+    exact Nat.eq_of_mul_eq_mul_left hB0 hab
+
+/-! ### Support arithmetic: the combs saturate `|supp u|·|supp û| = n` -/
+
+omit [DecidableEq F] in
+theorem card_comb_support {m : ℕ} (hm : m ∣ D.n) (hm0 : 0 < m) :
+    ((Finset.range D.n).filter fun i => D.blockCount m ∣ i).card = m := by
+  rw [D.comb_support hm hm0, Finset.card_image_of_injective _ ?_, Finset.card_range]
+  intro a b hab
+  exact Nat.eq_of_mul_eq_mul_left (D.blockCount_pos hm hm0) hab
+
+omit [DecidableEq F] in
+/-- **The comb saturates the Donoho–Stark product.**  The `μ_m`-comb has `m`
+nonzero coefficients and its transform has `n/m`; the product is exactly `n`. -/
+theorem comb_support_product {m : ℕ} (hm : m ∣ D.n) (hm0 : 0 < m) :
+    ((Finset.range D.n).filter fun i => D.blockCount m ∣ i).card
+        * ((Finset.range D.n).filter fun l => m ∣ l).card = D.n := by
+  have hBdvd : D.blockCount m ∣ D.n := ⟨m, (D.blockCount_mul hm).symm⟩
+  have hB0 : 0 < D.blockCount m := D.blockCount_pos hm hm0
+  have hBB : D.blockCount (D.blockCount m) = m := by
+    rw [Smooth.blockCount, Smooth.blockCount, Nat.div_div_self hm D.n_ne_zero]
+  have h2 : ((Finset.range D.n).filter fun l => m ∣ l).card = D.blockCount m := by
+    have := D.card_comb_support hBdvd hB0
+    rwa [hBB] at this
+  rw [D.card_comb_support hm hm0, h2, Nat.mul_comm]
+  exact D.blockCount_mul hm
 
 end Smooth
 

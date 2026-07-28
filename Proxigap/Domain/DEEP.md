@@ -315,6 +315,19 @@ measurement found the counting extremes exactly on the discrete saturation
 family. Law 3's "the crystal is Fourier-self-dual up to sign" is now a
 classical theorem shape, not a conjecture.
 
+**(ii′) Machine-checked, with a structural insight** (`Isodual.lean`,
+catch eighteen: the support count in (ii) reads `m · (n/m) = n` with `μ_m`'s
+exponent comb of size `m`). `dft_combExp_eq` proves the comb family is
+DFT-stable under the annihilator involution; `comb_support_product` proves
+the saturation identity. And the formalization boundary is itself the
+lesson: **the equality family is algebraic; the inequality it saturates is
+not** — Donoho–Stark's proof needs a norm and Cauchy–Schwarz, undefinable
+over a bare field with a root of unity, while the Chebotarev/Tao route
+needs prime `n`, and `n = 2^v` is composite precisely because the combs
+exist. The uncertainty inequality lives on the analytic side of the same
+line as everything that breaks the square: the crystal's extremality is
+field algebra; the absence of anything beyond it is analysis.
+
 **(iii) The prize, restated one more time, at its sharpest.** The grand
 challenge counts codewords near the *equality case of the uncertainty
 principle*: agreement sets are large-support objects, their locator spectra
