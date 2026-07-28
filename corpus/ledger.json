@@ -3736,6 +3736,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "REVIEW.OPEN.FINDINGS": {
+      "id": "REVIEW.OPEN.FINDINGS",
+      "statement": "FIVE REVIEW FINDINGS RECORDED AND NOT FIXED, from a third statement-level pass. (1) SMOOTH.COSET.TRANSFER's lean field still lists mem_RSCode_comp under Rescale.lean, which no longer defines it - the lemma moved to Coset.lean during deduplication. (2) Coset.relDist_comp_perm is the special case of Rescale.relDist_comp_equiv; the RSCode dilation duplication was fixed across exactly these two files and this twin, two declarations away, was missed. (3) Delsarte.delsarte_le's docstring states that its hypothesis h >= 0 pointwise is strictly stronger than the proof needs and is what confines the module to the ball indicator, but the hypothesis is still there. (4) experiments/past_johnson_exact.py timed out, produced no data above the Johnson radius because at n = 8 that window is narrower than one grid step, and cites a lemma name that does not exist; the smallest informative point is n = 12, j = 5. (5) blocks_never_help and shrink_never_helps are named for an interpretation the literature sweep refuted - the Johnson-Schoenheim recursions are exactly those moves and they DO improve the counting bound via integrality - and while the docstrings were scoped the names were not",
+      "status": "OPEN",
+      "object": "programme",
+      "form": "register of known, unfixed formalization defects",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-HYGIENE",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "FINDINGS 1 AND 2 ARE REGRESSIONS INTRODUCED BY THE CLEANUP ROUND ITSELF, both of the form 'fixed one instance of a pattern, missed the adjacent one' - a ledger pointer broken while fixing ledger-adjacent defects, and a duplication deduplicated in one lemma while its twin sat two declarations away in the same pair of files. The remedy is mechanical rather than attentional: after any move or rename grep the ledger, and after deduplicating a lemma read its neighbours in both files. Recorded rather than fixed because the session ran out of context; each is cheap, and they are ordered by severity with the fix cost stated in G-HYGIENE. Finding 3 is the one with mathematical content: weakening delsarte_le's hypothesis from pointwise nonnegativity of h to nonnegativity of its autocorrelation is what would admit signed test functions - the Levenshtein/MRRW direction - without any character theory, and is therefore the difference between a demonstration and a usable tool",
+      "lean": [
+        "Not applicable - this claim records defects rather than theorems. Targets: Proxigap/Domain/Coset.lean, Proxigap/Domain/Rescale.lean, Proxigap/Domain/Delsarte.lean, Proxigap/Domain/BlockPacking.lean, experiments/past_johnson_exact.py, corpus/ledger.json (SMOOTH.COSET.TRANSFER)."
+      ],
+      "edges": [
+        {
+          "to": "REVIEW.VACUITY.SCOPE",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

@@ -2256,3 +2256,105 @@ distance-only argument exactly there — and the two cheapest arithmetic-flavour
 candidates are now formally closed: coset localisation (#38) and the LP test
 function (#40). That is a narrower target than it was four rounds ago, and it is
 still the whole problem.
+
+---
+
+## 43. Session close: what auditing found that building did not
+
+Four rounds of this session built new technique (BlockPacking, FirstMoment,
+Delsarte, Lower). Three rounds audited what was already written. The audit rounds
+produced more.
+
+### The literature sweeps
+
+Three adversarial sweeps over everything built after `SABarrier.lean` came back
+against almost every novelty claim:
+
+```text
+  FOURIER.FIRST.MOMENT     [ABF26] Lemma 3.7 = [Eli57], page 13 of our own source
+  LIST.INTERLEAVE.FREE     [ABF26] Lemma 2.10 = [GGR11], four lines after Def 2.9
+  LIST.COSET.QUANTIFIER    Huffman–Pless §7.5; listSize_smul is Lemma 7.5.1(i)
+  PACKING.CAPACITY.REACH   GHSZ02 Lemma 19 (2002), same proof
+  DELSARTE.FLOOR           the "floor" is soundness, not a fact about Delsarte
+  GEOMETRY.NOT.PROVER.SIDE the general principle is FALSE (Johnson–Schönheim)
+```
+
+**Twice the contradicting citation was already inside this repository.**
+`Proxigap/Interleaving.lean:21` cited "GGR11 / Lemma 2.10 of [ABF26]".
+`lines_above_johnson.md:103` cited "Eli57 Lem. 3.7–3.8". Both were written by
+earlier work in this same project, and both said exactly what my docstrings
+denied. The cheapest literature search available was `grep`, and I did not run
+it.
+
+Two of the six were substantive errors rather than attribution slips.
+`DELSARTE.FLOOR` proved a triviality and drew a conclusion it cannot support.
+`GEOMETRY.NOT.PROVER.SIDE` asserted a general principle that classical coding
+theory contradicts — and the counterexample, integrality, is the thing my proof
+dropped.
+
+### The statement-level reviews
+
+Reading the Lean against the paper — not the proofs, the *statements* — found
+three defects in three turns, all closed:
+
+* every theorem in the directory silently covered only the `a = 1` coset, while
+  Definition 2.12's object is `a·H` (`Rescale.lean`);
+* `G-TRANSCRIPTION` had been closed on the list side only, leaving the MCA target
+  with the identical unrepaired pathology (`MCAGrid.lean`);
+* the prize target itself had no well-posed form, so two headline bracket
+  theorems were conditional on a hypothesis that may hold for nothing
+  (`Threshold.lean`).
+
+The third is the one that mattered: `johnson_le_answer` and `answer_le_capacity`
+were possibly vacuous, and restating them for the threshold made them
+unconditional. A bracket attached to an object not known to exist is not a
+bracket.
+
+### The regression pattern
+
+The cleanup round introduced two defects of its own, both "fixed one instance,
+missed the adjacent one": deduplicating `RSCode_comp_dilate` while leaving
+`relDist_comp_perm` duplicated two declarations away, and moving a lemma between
+files without updating the ledger pointer that names its location. The fix for
+this class is mechanical, not attentional — after any move or rename, grep the
+ledger; after deduplicating, look at the neighbours in both files.
+
+### Where the mathematics actually stands
+
+```text
+        0.2929  ─────────  ???  ─────────  0.4961    0.5
+        Johnson         98.1% open      proven dead  capacity
+```
+
+at `n = 2^20`, `ρ = 1/2`, `|F| = 2^256`. The upper end is settled by three
+independent routes that agree — explicit construction (KKH), pure counting
+(Elias), and the LP relaxation's floor. The lower end is Johnson, and the budget
+buys **exactly nothing** there: measured with exact rationals, the certified grid
+index equals the ideal Johnson index at every `n` from `2^4` to `2^20`, and stays
+saturated down to `ε*·|F| = 2^32`. So the two ends answer to different
+parameters — `1/log₂|F|` at the top, zero at the bottom — and no amount of tuning
+`ε*` or `|F|` brings them together. That is why the window has not moved.
+
+One thing I got wrong for several rounds and corrected: the budget asymmetry
+between the two grand challenges is **notation**, not structure. `|Λ| ≤ ε·|F|`
+and `|Λ|/|F| ≤ ε` are the same condition, and Lemma 6.8 writes the protocol error
+as `ε_mca + |Λ(C^{≡2},δ)|/|F|` — the same budget on the two summands.
+
+### The leads I opened and did not walk
+
+* **Integrality.** Johnson–Schönheim beats the counting bound by floors. My
+  `BlockPacking` result holds only floor-free, and I generalized from it.
+* **`Aut(RS)` is much larger than the rotation subgroup** (Dür 1987). `Coset`
+  exploits a group of order `n` where the known automorphism group is far bigger,
+  so the quantifier reduction's factor `n` is a floor, not a ceiling.
+* **`delsarte_le`'s hypothesis.** `h ≥ 0` pointwise is strictly stronger than the
+  proof needs, and it is what confines the module to the ball indicator.
+
+All three are places where I closed a door that was not shut.
+
+### The habit worth keeping
+
+Run the literature check — including `grep` over the repository — *before*
+writing the docstring, not after. Every over-claim in this session was written
+into a docstring first and refuted later, and the refutation was cheap in every
+single case.

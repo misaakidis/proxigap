@@ -563,6 +563,53 @@ Standard axioms; zero `sorry`; no `native_decide`.
 
 ---
 
+## `G-HYGIENE` **[S]** — five review findings, open, cheap, and mostly self-inflicted
+
+Found by a third statement-level review pass (2026-07-28) and **not fixed**.
+Listed in descending severity with the cost of the fix, so a later session can
+take them in order.
+
+**1. A ledger pointer broken by my own dedup.**  `SMOOTH.COSET.TRANSFER`'s
+`lean:` field lists `mem_RSCode_comp` under `Proxigap/Domain/Rescale.lean`.  It
+moved to `Coset.lean`; `Rescale` only uses it now.  The ledger is the artifact
+that maps claims to proofs, and this entry names a file that no longer contains
+the theorem.  *One line.*
+
+**2. The duplication had a twin, left in place.**  `Coset.relDist_comp_perm`
+(`σ : Equiv.Perm ι`) is the special case `ι' = ι` of
+`Rescale.relDist_comp_equiv` (`e : ι ≃ ι'`).  The `RSCode_comp_dilate` /
+`mem_RSCode_comp` duplication was deduplicated across exactly these two files
+while this one, two declarations away, was missed.  *~10 lines: keep the general
+form, derive the special case.*
+
+**3. `delsarte_le` documents an improvement instead of containing it.**  Its
+docstring states that `hnn : ∀ x, 0 ≤ h x` is strictly stronger than the proof
+needs (which is `∀ u, 0 ≤ autocorr h u`), and that this — not the absence of
+Krawtchouk machinery — is what confines the module to the ball-indicator test
+function.  The hypothesis is still there.  Weakening it is the difference between
+a demonstration and a usable tool.  *~15 lines.*
+
+**4. A broken experiment committed as if it worked.**
+`experiments/past_johnson_exact.py` timed out (exit 124), produced no data above
+the Johnson radius — at `n = 8` the Johnson-to-capacity window is narrower than
+one grid step, so `j = 3` is still below Johnson and `j = 4` is capacity — and
+cites `FirstMoment.card_weight`, which does not exist (`card_weight_eq`).  The
+smallest informative point is `n = 12, j = 5`.  *Fix the parameters or mark it.*
+
+**5. Two theorem names assert a false principle.**  `blocks_never_help` and
+`shrink_never_helps` state true binomial inequalities but are named for an
+interpretation the literature sweep refuted: the Johnson–Schönheim recursions are
+exactly those two moves and they *do* improve the counting bound, via
+integrality.  The docstrings were scoped; the names were not, and the ledger and
+aggregator index by name.  *Rename + update three references.*
+
+Findings 1 and 2 are regressions introduced *by* the cleanup round, both of the
+form "fixed one instance of a pattern, missed the adjacent one".  The remedy is
+mechanical rather than attentional: after any move or rename, grep the ledger;
+after deduplicating a lemma, read its neighbours in both files.
+
+---
+
 ## `G-QUANT` **[CLOSED]** — the `∀ f` in the grand list challenge is a `∀ f mod C`
 
 **The gap.** `ListBoundHoldsFor` quantifies over every received word. At the
