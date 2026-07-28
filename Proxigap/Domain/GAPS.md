@@ -1309,6 +1309,30 @@ constant-curvature model, comparison collapses to equality). *Degenerate plus
 wrong regime* (nilmanifolds — we are the 1-step abelian case, and the higher theory
 needs bounded degree). *Foreign* (homotopy — the invariants forget the quantity).
 
+### The J-homomorphism: foreign a fortiori, and five traps (`JHOM.FIVE.FALSE.FRIENDS`)
+
+`J : π_i(SO) → π_i^s` is stable homotopy theory, already ruled **foreign** by
+`HOMOTOPY.FORGETS.CARDINALITY` for a definitional reason. Going deeper into the
+same subject inherits the verdict, and a literature search found no bridge to
+coding theory. The entry exists for the traps, each individually plausible:
+
+| trap | why it is not a bridge |
+|---|---|
+| **cyclic** — `im J` in `π_{4k−1}^s` is cyclic, `μ_n` is cyclic | coincidence of the word |
+| **`ψ^k`** — Adams operations vs the `k`-th power map on `μ_n` | coincidence of notation |
+| **2-adic** — Bott's 8-fold 2-primary periodicity vs our `μ_{2^s}` tower | shared *filtration type*, not mechanism |
+| **`e`-invariant** lands in `ℚ/ℤ` vs our `⌊S/n⌋`, defect fraction `r/n` | same pun class refused for nilmanifolds one turn earlier |
+| **Bernoulli denominators** order `im J`; Bernoulli controls power sums | ours vanish by *character orthogonality* (`Vanishing.lean`), a different mechanism |
+
+**The cheap test that has caught all of them**: name the *mechanism* on each side
+and check whether it is the same operation, not whether it is the same symbol.
+Cyclic groups arise here from `μ_n ⊆ F^×` and there from Bott periodicity of the
+orthogonal group. Different mechanisms, no transfer.
+
+Running total: four puns retracted in this repository, one refused for
+nilmanifolds, one refused here — against `crystal`, `MDS`, `Weyl`, `Johnson`,
+`duality`, `floor`, `cyclic`, `ψ^k`, `2-adic`.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,

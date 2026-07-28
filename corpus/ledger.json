@@ -4252,6 +4252,33 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "JHOM.FIVE.FALSE.FRIENDS": {
+      "id": "JHOM.FIVE.FALSE.FRIENDS",
+      "statement": "THE J-HOMOMORPHISM IS FOREIGN A FORTIORI, AND ITS VALUE HERE IS THE FIVE TRAPS IT NAMES. J : pi_i(SO) -> pi_i^s is stable homotopy theory, and HOMOTOPY.FORGETS.CARDINALITY already ruled that subject foreign for a definitional reason: its invariants are unchanged by maps that change cardinality, and |Lambda| is a cardinality. Going deeper into the same subject inherits the verdict. A literature search for any bridge between the J-homomorphism and coding theory or list decoding returned nothing; what it did surface is ordinary coding theory already in this repository (Shangguan-Tamo, arXiv 1911.01502, our ST20) plus one item not yet read, Improved List-Decodability of Reed-Solomon Codes via Tree Packings (SICOMP). THE ENTRY EXISTS FOR THE TRAPS, EACH INDIVIDUALLY PLAUSIBLE: (1) CYCLIC - the image of J in pi_{4k-1}^s is cyclic and mu_n is cyclic; a coincidence of the word. (2) psi^k - Adams operations are written psi^k and the k-th power map on mu_n could be too; a coincidence of notation. (3) 2-ADIC - Bott periodicity is 8-fold and 2-primary, and our tower mu_{2^s} (Tower.lean) is 2-adic; 2-adic filtrations are ubiquitous and shared filtration type is not a bridge. (4) THE e-INVARIANT lands in Q/Z, i.e. fractional parts, and Extremal.lean is full of them - floor(S/n), the defect fraction r/n; this is the SAME pun class refused one turn earlier for nilmanifolds and the bracket-polynomial floor. (5) BERNOULLI DENOMINATORS control the order of im J, and Bernoulli numbers control power sums of consecutive integers - but our power sums are over ROOTS OF UNITY and vanish by character orthogonality (Vanishing.lean), a different mechanism entirely",
+      "status": "DERIV",
+      "object": "delta_star",
+      "form": "no-bridge inherited, with five named false friends",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "fence": "NO-BRIDGE, foreign, inherited from HOMOTOPY.FORGETS.CARDINALITY. Recorded for the five false friends, not for any content.",
+      "payoff": "IT KEEPS THE PUN COUNT HONEST. The repository has retracted four physics-and-geometry puns (CORRECTION_only_math_certifies.md, time_crystal_direction.md, exceptional_primes_residual_entropy.md, and the Kashiwara-crystal reading corrected in this session), refused a fifth one turn ago (the nilmanifold floor function), and refuses a sixth here. Every one of them was a shared WORD or a shared FILTRATION TYPE rather than a shared mechanism - crystal, MDS, Weyl, Johnson, duality, floor, cyclic, psi^k, 2-adic. The cheap test that has caught all of them: name the MECHANISM on each side and check whether it is the same operation, not whether it is the same symbol. Cyclic groups arise here from mu_n being a subgroup of F^x and there from Bott periodicity of the orthogonal group; power sums vanish here by character orthogonality and there by Bernoulli denominators. Different mechanisms, no transfer. The one actionable item the search produced is a paper not yet read - Improved List-Decodability and List-Recoverability of Reed-Solomon Codes via Tree Packings, SICOMP - which is ordinary coding theory and belongs on the literature list rather than in a bridge",
+      "lean": [
+        "Not a Lean result. The objects the traps would attach to are Proxigap/Domain/Tower.lean (the 2-adic tower), Proxigap/Domain/Vanishing.lean (power sums) and Proxigap/Domain/Extremal.lean (floors and defect fractions)."
+      ],
+      "edges": [
+        {
+          "to": "HOMOTOPY.FORGETS.CARDINALITY",
+          "kind": "builds-on"
+        },
+        {
+          "to": "NILMANIFOLD.WE.ARE.ONE.STEP",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
