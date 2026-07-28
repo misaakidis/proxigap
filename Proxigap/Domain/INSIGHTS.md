@@ -1908,3 +1908,57 @@ statement of the problem had simply not been written to exploit: interleaving
 (random slot combination), then translation (coset invariance). Worth asking, of
 any remaining parameter in a target statement, *which group acts on it* before
 asking how to bound it.
+
+---
+
+## 37. "Up to capacity" is true for `n ≤ 128`, approximately true to `n ≈ 200`, and refuted beyond
+
+The suspicion was that the smooth-domain geometry lets us certify essentially the
+capacity radius. Testing it turned up a sharper answer than either yes or no —
+and one that does not mention the geometry at all.
+
+### The packing bound at every agreement level
+
+`WorstCase.listSize_mul_choose_le` gives `|Λ| · C(a,k) ≤ C(n,k)` at agreement
+`a`, so `(n−a)/n` is admissible once `C(n,k) ≤ ε·|F|·C(a,k)`. The existing
+capacity theorem is the case `a = k`, where `C(k,k) = 1`. Writing the certified
+radius as `capacity − t/n`, each step down buys exactly a factor `C(k+t,k)`
+(`listBoundHoldsFor_capacity_sub`).
+
+Measured (`experiments/capacity_reach.py`) at `ρ = 1/2`, `|F| = 2^256`:
+
+```text
+        n     certified δ     capacity     gap        vs Johnson
+       128       0.5000        0.5000     0.0000      AT CAPACITY
+       132       0.4924        0.5000     0.0076      past Johnson
+       160       0.4625        0.5000     0.0375      past Johnson
+       256       0.3516        0.5000     0.1484      past Johnson
+       332       ——            0.5000     ——          Johnson takes over
+      2^20       0.0001        0.5000     0.4999      hopeless
+```
+
+So the suspicion is **right, and proved, up to `n = 128`**; still nearly right to
+`n ≈ 200`; and by deployed block lengths the packing route certifies nothing.
+The threshold moves with the field: `|F| = 2^192` holds capacity only to `n = 64`,
+`|F| = 2^160` only to `n = 32`.
+
+### The part that is not merely unproven
+
+`capacity_admissible_iff` is an **iff**. So for `C(n,k) > ε*·|F|` the capacity
+radius is *refuted*, not open: `isDeltaStarGrid_lt_capacity_of_budget_lt` puts
+`δ*_C` strictly below it. No cleverer argument can recover the radius, because
+the obstruction is one explicit word — `x ↦ x^k`, with exactly `C(n,k)` codewords
+around it.
+
+### And the geometry is on the other side
+
+Neither bound in the sandwich uses the multiplicative structure. The packing
+bound needs only minimum distance; the refuting word `x ↦ x^k` is the same word
+on any evaluation set. Meanwhile the one place the group structure *does* enter
+this directory — Tower.lean's KKH coset families, built out of the blocks
+`g^j·μ_d` — works for the **adversary**, pushing `δ*_C` down by `(c−1)/n`.
+
+That asymmetry is worth stating plainly: in everything formalised here, smoothness
+has never once helped the prover. If the geometry is going to buy a radius, it
+has to buy it strictly between the packing reach and the KKH ceiling, and nothing
+in the literature or the repo currently occupies that window.

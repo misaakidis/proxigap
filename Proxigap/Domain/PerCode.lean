@@ -444,6 +444,107 @@ theorem isDeltaStarGrid_eq_capacity (D : Smooth F) {k m : ℕ}
     gcongr
     exact_mod_cast hi
 
+/-! ## 8. How far below capacity the packing route actually reaches -/
+
+/-- **The packing bound at every agreement level**, not just at `a = k`.
+
+`WorstCase.listSize_mul_choose_le_interleave` says `|Λ| · C(a,k) ≤ C(n,k)` at
+agreement `a`, so the radius `(n−a)/n` is admissible as soon as
+
+```text
+        C(n, k)  ≤  ε·|F| · C(a, k) .
+```
+
+`listBoundHoldsFor_at_capacity_of_le` is the case `a = k`, where `C(k,k) = 1`.
+Every step of agreement above `k` multiplies the budget by a binomial, which is
+how a code whose capacity radius is *out* of budget still certifies a radius
+close to it. -/
+theorem listBoundHoldsFor_of_packing (D : Smooth F) {k m a : ℕ} {ε : ℚ}
+    (hka : k ≤ a) (ha : a ≤ D.n)
+    (hbudget : ((D.n.choose k : ℕ) : ℚ)
+      ≤ ε * (Fintype.card F : ℚ) * ((a.choose k : ℕ) : ℚ)) :
+    ListBoundHoldsFor F D.pts k m (((D.n - a : ℕ) : ℚ) / (D.n : ℚ)) ε := by
+  intro f
+  have h := D.listSize_mul_choose_le_interleave (k := k) (m := m) (mm := a) ha f
+  have hpos : (0 : ℚ) < ((a.choose k : ℕ) : ℚ) := by
+    exact_mod_cast Nat.choose_pos hka
+  have hq : (Proxigap.listSize (Proxigap.interleave (Proxigap.RSCode F D.pts k) m)
+      (((D.n - a : ℕ) : ℚ) / (D.n : ℚ)) f : ℚ) * ((a.choose k : ℕ) : ℚ)
+      ≤ ((D.n.choose k : ℕ) : ℚ) := by exact_mod_cast h
+  exact le_of_mul_le_mul_right (le_trans hq hbudget) hpos
+
+/-- **The gap to capacity, parameterised.**
+
+Write the certified radius as `capacity − t/n`.  Dropping `t` grid steps below
+the capacity radius buys exactly a factor `C(k+t, k)` of budget:
+
+```text
+        C(n, k)  ≤  ε·|F| · C(k+t, k)      ⟹      (n − k − t)/n  admissible .
+```
+
+So the reach of the packing route is governed by the least `t` solving that
+inequality — `t = 0` is `capacity_admissible_iff`, and `t` grows only as fast as
+the binomial needs it to.  Measured (`experiments/capacity_reach.py`) at
+`ρ = 1/2`, `|F| = 2^256`: `t/n = 0` up to `n = 128`, then `0.0076` at `n = 132`,
+`0.038` at `n = 160`, `0.148` at `n = 256` — and the route stops beating Johnson
+at `n = 332`. -/
+theorem listBoundHoldsFor_capacity_sub (D : Smooth F) {k m t : ℕ} {ε : ℚ}
+    (ht : k + t ≤ D.n)
+    (hbudget : ((D.n.choose k : ℕ) : ℚ)
+      ≤ ε * (Fintype.card F : ℚ) * (((k + t).choose k : ℕ) : ℚ)) :
+    ListBoundHoldsFor F D.pts k m (((D.n - k - t : ℕ) : ℚ) / (D.n : ℚ)) ε := by
+  have h := listBoundHoldsFor_of_packing D (k := k) (m := m) (a := k + t)
+    (Nat.le_add_right k t) ht hbudget
+  rwa [show D.n - (k + t) = D.n - k - t from by omega] at h
+
+/-- **The packing reach is a lower bound on the grid answer.**  Whatever `δ*_C`
+is, it is at least the radius the packing bound certifies. -/
+theorem isDeltaStarGrid_ge_packing (D : Smooth F) {k m a j : ℕ}
+    (hka : k ≤ a) (ha : a ≤ D.n)
+    (hbudget : ((D.n.choose k : ℕ) : ℚ)
+      ≤ Proxigap.εstar * (Fintype.card F : ℚ) * ((a.choose k : ℕ) : ℚ))
+    (h : IsDeltaStarGrid F D.pts k m j) :
+    D.n - a ≤ j := by
+  by_contra hcon
+  refine h.2 (D.n - a) (by omega) ?_
+  rw [D.card_pts]
+  exact listBoundHoldsFor_of_packing D hka ha hbudget
+
+/-- **Above the threshold the capacity radius is not merely unproven — it is
+refuted.**
+
+`capacity_admissible_iff` is an *iff*, so once `C(n,k) > ε*·|F|` no argument of
+any kind can certify the capacity radius for this code: the explicit word
+`x ↦ x^k` already has `C(n,k)` codewords around it
+(`choose_le_listSize_interleave_capacity`).  In particular no appeal to the
+multiplicative structure of the domain can help — the obstruction is a single
+word, and it is the same word on every domain. -/
+theorem not_listBoundHoldsFor_at_capacity_of_budget_lt (D : Smooth F) {k m : ℕ} {ε : ℚ}
+    (hm : 0 < m) (hk : k ≤ D.n) (hn : 0 < D.n)
+    (hbudget : ε * (Fintype.card F : ℚ) < ((D.n.choose k : ℕ) : ℚ)) :
+    ¬ ListBoundHoldsFor F D.pts k m (((D.n - k : ℕ) : ℚ) / (D.n : ℚ)) ε := fun h =>
+  absurd ((capacity_admissible_iff D hm hk hn).mp h) (not_le.mpr hbudget)
+
+/-- **The dichotomy at the capacity radius, per code.**  Either the binomial fits
+the budget and `δ*_C` *is* the capacity radius, or it does not and `δ*_C` is
+strictly below it.  There is no third case and no room for a cleverer argument at
+that radius. -/
+theorem isDeltaStarGrid_lt_capacity_of_budget_lt (D : Smooth F) {k m j : ℕ}
+    (hm : 0 < m) (hk : k ≤ D.n) (hn : 0 < D.n)
+    (hbudget : Proxigap.εstar * (Fintype.card F : ℚ) < ((D.n.choose k : ℕ) : ℚ))
+    (h : IsDeltaStarGrid F D.pts k m j) :
+    j < D.n - k := by
+  by_contra hcon
+  refine not_listBoundHoldsFor_at_capacity_of_budget_lt D hm hk hn hbudget ?_
+  have := listBoundHoldsFor_antitone (F := F) (L := D.pts) (k := k) (m := m)
+    (δ := ((j : ℚ) / (D.pts.card : ℚ)))
+    (δ' := (((D.n - k : ℕ) : ℚ) / (D.n : ℚ))) ?_ h.1
+  · exact this
+  · rw [D.card_pts]
+    have hnQ : (0 : ℚ) < (D.n : ℚ) := by exact_mod_cast hn
+    gcongr
+    exact_mod_cast Nat.not_lt.mp hcon
+
 end Positive
 
 end Proxigap.Domain

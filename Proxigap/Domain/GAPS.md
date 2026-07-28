@@ -485,6 +485,43 @@ Standard axioms; zero `sorry`; no `native_decide`.
 
 ---
 
+## `G-CAPREACH` **[M]** — how far below capacity the packing route reaches
+
+**The question.** `isDeltaStarGrid_eq_capacity` settles `δ*_C` at the capacity
+radius exactly when `C(n,k) ≤ ε*·|F|`. What about the codes where it does not?
+
+**Answered 2026-07-28** by `Proxigap/Domain/PerCode.lean` §8 and
+`experiments/capacity_reach.py`:
+
+```text
+  listBoundHoldsFor_of_packing            C(n,k) ≤ ε|F|·C(a,k) ⟹ (n−a)/n ok
+  listBoundHoldsFor_capacity_sub          the same, as capacity − t/n
+  isDeltaStarGrid_ge_packing              so δ*_C is at least the packing reach
+  not_listBoundHoldsFor_at_capacity_of_budget_lt   and at most, at the top
+  isDeltaStarGrid_lt_capacity_of_budget_lt         δ*_C < capacity, strictly
+```
+
+At `ρ = 1/2`, `|F| = 2^256`: **at** capacity for `n ≤ 128`; gap `0.0076` at
+`n = 132`, `0.038` at `n = 160`, `0.148` at `n = 256`; the route stops beating
+Johnson at `n = 332`; at `n = 2^20` it certifies `δ = 0.0001` against capacity
+`0.5`. `|F| = 2^192` holds capacity only to `n = 64`, `|F| = 2^160` only to
+`n = 32`.
+
+**Not merely unproven above the threshold.** `capacity_admissible_iff` is an iff,
+so `C(n,k) > ε*·|F|` *refutes* the capacity radius — the obstruction is the single
+word `x ↦ x^k` with exactly `C(n,k)` codewords around it.
+
+**What stays open.** Neither side of the sandwich uses the domain geometry: the
+packing bound needs only minimum distance, and the refuting word is the same on
+every evaluation set. The window between the packing reach and Tower.lean's KKH
+ceiling `(1−ρ) − (c−1)/n` is wide for `n ≥ 256` and nothing occupies it. If
+smoothness is ever going to help the *prover* — it has not yet, anywhere in this
+directory — that window is where it must show up.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
+---
+
 ## `G-QUANT` **[CLOSED]** — the `∀ f` in the grand list challenge is a `∀ f mod C`
 
 **The gap.** `ListBoundHoldsFor` quantifies over every received word. At the

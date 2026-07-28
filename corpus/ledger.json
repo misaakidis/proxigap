@@ -3512,6 +3512,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "PACKING.CAPACITY.REACH": {
+      "id": "PACKING.CAPACITY.REACH",
+      "statement": "HOW CLOSE TO THE CAPACITY RADIUS THE PACKING ROUTE ACTUALLY REACHES, AND WHY IT CANNOT REACH FURTHER. The packing bound |Lambda| * C(a,k) <= C(n,k) at agreement a makes the radius (n-a)/n admissible as soon as C(n,k) <= eps|F| C(a,k); the capacity radius is the case a = k, where C(k,k) = 1. Parameterised as capacity minus t/n, dropping t grid steps below capacity buys exactly a factor C(k+t,k) of budget. Above the threshold the capacity radius is not merely unproven but REFUTED: capacity_admissible_iff is an iff, so C(n,k) > eps*|F| forces delta*_C strictly below capacity, and the obstruction is the single explicit word x -> x^k which carries exactly C(n,k) codewords on EVERY domain",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "admissibility at every agreement level, with the capacity dichotomy",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-WORSTCASE",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "MEASURED (experiments/capacity_reach.py) at rho = 1/2, eps* = 2^-128, |F| = 2^256: the packing route sits AT capacity for n <= 128, misses by 0.0076 at n = 132, by 0.038 at n = 160, by 0.148 at n = 256, and STOPS BEATING JOHNSON AT n = 332; by n = 2^20 it certifies delta = 0.0001 against capacity 0.5. Same shape at other rates and field sizes - at |F| = 2^192 capacity is held only to n = 64, at |F| = 2^160 only to n = 32. So 'we can write pretty much up to capacity' is TRUE and fully proved for n <= 128 (isDeltaStarGrid_eq_capacity), approximately true to n ~ 200, and FALSE beyond: not open, refuted at the capacity radius itself. Crucially NONE of this uses the multiplicative structure of the domain - the packing bound needs only minimum distance, and the refuting word x -> x^k is the same on every evaluation set. In this directory the domain geometry so far helps only the ADVERSARY (Tower.lean's KKH coset families push delta*_C down by (c-1)/n); no prover-side geometric bound is known",
+      "lean": [
+        "Proxigap/Domain/PerCode.lean: listBoundHoldsFor_of_packing, listBoundHoldsFor_capacity_sub, isDeltaStarGrid_ge_packing, not_listBoundHoldsFor_at_capacity_of_budget_lt, isDeltaStarGrid_lt_capacity_of_budget_lt. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "PRIZE.SMALL.N.RESOLVED",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
