@@ -4559,6 +4559,26 @@
       "object": "delta_star",
       "payoff": "First empirical contact with O1: at the cheapest decisive scale the fibre structure is EXACTLY crystalline - no non-coset PTE configurations exist at all, not merely none above the predicted count. Strengthens the no-glass picture at char p where Crystal.lean cannot speak. The coupling-margin finding redirects R1's typed target before anyone tries to prove a false statement: the gamma-fold coupling lemma must exclude the exact-threshold boundary. Next scale up when wanted: n = 64 or a second prime at n = 32",
       "edges": []
+    },
+    "BACKUP.STATISTICAL.PRIME.TRANSFER": {
+      "id": "BACKUP.STATISTICAL.PRIME.TRANSFER",
+      "statement": "PARKED BACKUP (user-flagged, deliberately not pursued): TRANSFER THE MOD-p RIGIDITY DEFECT TO A STATISTICAL STATEMENT OVER THE PRIMES. If worst-case mod-p rigidity (the O1/O2 escape) resists proof, make the FIELD the random object. Well-posedness is already machine-checked: Crystal.lean's char-0 theorem guarantees the vanishing-sum norm N(A,B) of any fixed non-crystalline pair is a NONZERO integer, so each configuration defeats at most log2|N| <= (n/2) log2(2t) ~ 2^23 primes, unconditionally. ACCOUNTING AT PARKING TIME: the naive union bound fails by ~138k bits (config count C(n,t)^2 ~ 2^138000 at t = 8192 vs ~2^248 prize-legal primes); the honest target is a second-moment-over-fields statement - for a random prize-legal prime the per-prime annealed pricing (-910466 bits, PTE.TWOPOWER.RIGIDITY's C2 margin) holds with the syndrome count concentrated. A statistical theorem does NOT win the prize (which quantifies over all |F| < 2^256) but would isolate the obstruction to an explicit exceptional set of fields",
+      "status": "OPEN",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "P1 — Statistical transfer of rigidity",
+      "object": "delta_star",
+      "payoff": "Backup route recorded with its exact entry point (the norm argument, powered by the already-formalized Crystal.lean) and its exact obstacle (the 138k-bit union-bound gap), so a future session starts at the second-moment-over-fields formulation rather than rediscovering the dead naive version. User preference on record: prove, don't randomize - this activates only if O1 resists everything else",
+      "edges": []
+    },
+    "BACKUP.TENSOR.EIGENCONFIG": {
+      "id": "BACKUP.TENSOR.EIGENCONFIG",
+      "statement": "PARKED BACKUP (user-flagged): THE FOLD TOWER IS THE TENSOR DECOMPOSITION F^{mu_n} = (F^2)^{tensor v}, AND THREE TENSOR-LANGUAGE HOOKS ARE UNSCANNED. Fold.foldPair already machine-checks one contraction of the iterated even/odd tensor factorization. Hooks: (i) folding = tensor contraction, so the 2-adic induction (R1) is a statement about list-decoding under contraction of one factor - the tensor-code proximity/robustness literature (tensor product robustness, BaseFold-style protocols) speaks this language and has not been scanned against R1; (ii) the PSD frame's missing nontrivial test vectors (the factor-32 target of NOGLASS.DEFICIT.THIRTYTWO) live naturally in tensor powers of the character basis - the block-weight LP is degree 1 of a Lasserre-style hierarchy whose higher levels are symmetric tensors; (iii) eigenconfigurations of symmetric tensors (Abo-Seigal-Sturmfels) as a candidate language for extremal/crystal configurations: subsets of mu_n with prescribed power sums are moment-tensor data, and 'which configurations are extremal for the list bound' may share structure with 'which configurations arise as eigenconfigurations'. Speculative; no claim beyond the parking",
+      "status": "OPEN",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "P2 — Tensor structure and eigenconfigurations",
+      "object": "delta_star",
+      "payoff": "Parks the tensor seed where it connects to already-formalized objects (foldPair = contraction; the factor-32 PSD target as Lasserre level 1) so the eventual scan starts from the repo's own tensor structure rather than from the literature cold. Most concrete first step when activated: scan tensor-code robustness results against R1's coupling lemma",
+      "edges": []
     }
   }
 }

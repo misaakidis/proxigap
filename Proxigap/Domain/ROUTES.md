@@ -619,6 +619,48 @@ Lean target (R1's `Fold.lean`, already in flight): state the inequality as
 ultrametricity would require `|Both|` to vanish, and
 `CONCENTRATION.GHOST.WITNESS`'s spread family has `|Both|` maximal).
 
+## Parked (user-flagged backups — recorded, deliberately not acted on)
+
+Two ideas parked 2026-07-28 at the user's direction ("I prefer we prove, but
+as backup, don't act on it now"). Logged with their immediate accounting so
+whoever picks them up starts where we stopped.
+
+**P1 — Statistical transfer of rigidity over the primes.** If worst-case
+mod-`p` rigidity (the O1/O2 escape) is unprovable, transfer the defect to a
+statistical statement: make the FIELD the random object. The ingredient that
+makes this well-posed is already machine-checked — `Crystal.lean`'s char-0
+theorem guarantees that for any fixed non-crystalline pair `(A,B)` the
+vanishing-sum norm `N(A,B)` is a NONZERO integer, so `(A,B)` can defeat only
+primes dividing `N(A,B)`: at most `log₂|N| ≤ (n/2)·log₂(2t)` ≈ `2^19·(1 +
+log₂ t)` ≈ `2^23` bad primes per configuration, unconditionally. CAVEAT,
+computed at parking time: the naive union bound over configurations fails —
+at `t = 8192` the configuration count `~C(n,t)² ≈ 2^{138 000}` swamps the
+`≈ 2^248` prize-legal primes by ~138k bits. The honest target is therefore
+NOT "few bad primes" but "for a random prize-legal prime, the annealed
+per-prime pricing (§C2's −910 466 bits) holds with the syndrome count
+concentrated" — a second-moment-over-fields statement. Worth attempting only
+if O1 resists everything else; a statistical theorem does not win the prize
+(which quantifies over ALL `|F| < 2^256`) but would isolate the obstruction
+to an explicit measure-zero set of fields.
+
+**P2 — Tensor structure and eigenconfigurations.** The fold tower IS a
+tensor decomposition: `F^{μ_n} ≅ (F²)^{⊗v}` via iterated even/odd, and
+`Fold.foldPair` machine-checks one contraction of it. Parking three hooks:
+(i) folding = tensor contraction, so the 2-adic induction is a statement
+about how list-decoding behaves under contracting one factor of `(F²)^{⊗v}`
+— the tensor-code proximity literature (robustness of tensor products,
+BaseFold-style protocols) speaks exactly this language and has not been
+scanned against R1; (ii) the PSD frame's missing nontrivial test vectors
+(the factor-32 target) live naturally in tensor powers of the character
+basis — the LP over block weights is degree-1 in a hierarchy whose higher
+levels are symmetric tensors (a Lasserre-style ladder for the Delsarte LP);
+(iii) eigenconfigurations of symmetric tensors (Abo–Seigal–Sturmfels) as a
+candidate language for the extremal/crystal configurations: subsets of `μ_n`
+with prescribed power sums are moment-tensor data, and the question "which
+configurations are extremal for the list bound" may have the same structure
+as "which configurations arise as tensor eigenconfigurations." Speculative;
+no claim beyond the parking.
+
 ### The two strongest new statements
 
 1. **2-power PTE rigidity (C1)** — over `ℤ`/`ℂ`, *every* PTE-`q` move on
