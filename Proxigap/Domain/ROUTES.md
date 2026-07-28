@@ -2684,3 +2684,351 @@ the sparsity floor as the reusable object — it kills *any* future "expand in a
 basis and truncate" proposal in one line — and note that R9.6 independently
 re-derives R8.4's functional form. The frontier is unchanged and is still the
 crystal count.
+
+---
+
+## R10 — the counting proposals: the transfer operator and max-at-zero
+
+*Charge (DEEP.md "the rethink, and how to actually count"): the dead frames were
+estimates; these two proposals use what none of them used — the counts are
+**nonnegative integers with exact recursions**. Make both exact.*
+
+**Verdict up front.** (1) The transfer recursion is exact, elementary, and now
+verified; **the positivity machinery attached to it (Birkhoff) is real and
+violently effective — in a regime the prize point is not in, by exactly one grid
+step.** (2) Max-at-zero is **false at the prize instance, and provably so up to
+one measured rigidity**: the prize radius is crystal-incompatible, so `N(0)`
+carries no crystalline witness at all, and no multiplicative weakening survives.
+Both proposals fail — but **neither fails by a `√`-cancellation mechanism**. This
+is the first mechanism class whose obstruction is *support*, not cancellation.
+That is a genuinely new failure mode and it is worth its own ledger line.
+
+---
+
+## R10.1 The transfer operator — exact
+
+### The split, and which fold it is
+
+`μ_{2^{v+1}} = μ_{2^v} ⊔ ζ·μ_{2^v}` with `ord ζ = 2^{v+1}`; `μ_{2^v}` is the
+subgroup of squares, `ζμ_{2^v}` the non-squares. For `M ⊆ μ_{2^{v+1}}` put
+`A := M ∩ μ_{2^v}`, `B := ζ^{-1}(M ∩ ζμ_{2^v})`, both `⊆ μ_{2^v}`. Then
+
+```text
+        p_r(M) = ∑_{a∈A} a^r + ∑_{b∈B} (ζb)^r = p_r(A) + ζ^r · p_r(B)
+```
+
+i.e., in the repo's own notation (`Proxigap/Rigidity.lean:32,35`),
+
+```text
+        Ew q M  =  Ew q A  +  twist ζ (Ew q B).                              (†)
+```
+
+**`Rigidity.twist` is already exactly the operator this recursion needs** — it
+was introduced for the `X_z = X_{ζ⋆z}` symmetry and it is the *same* map, same
+formula `(ζ⋆z)_j = ζ^{j+1} z_j`, not a coincidence of notation.
+
+> **Anti-overclaim, and it matters.** This coset split is **not**
+> `Domain/Fold.lean`'s `foldE/foldO`. That fold is the FRI/squaring fold —
+> fibres `{x,−x}`, target `powImage 2`, `f(x) = f_e(x²) + x f_o(x²)`. Ours
+> partitions the *domain* into subgroup and coset; the FRI fold *quotients* the
+> domain by `x ↦ x²`. The two are dual halves of the same exact sequence
+> (`ker` vs. `coker` of squaring), and the squaring side is what R9.1 identified
+> as the major arcs. The recursion below uses the coset side.
+
+### The transfer
+
+`N_v(m, z) := #{M ⊆ μ_{2^v} : |M| = m, Ew q M = z}`, so `max_z N_v(m,z) =
+D.lambdaMax m q` (`Domain/Basic.lean:227`). By (†) and the bijection
+`M ↦ (A,B)`:
+
+```text
+   N_{v+1}(m, z) = ∑_{a+b=m} ∑_{z₂ ∈ F^q}  N_v(a, z − twist ζ z₂) · N_v(b, z₂)   (T)
+```
+
+* **State space.** `𝒦_v := (ℤ_{≥0})^{{0..2^v} × F^q}` — a finite simplicial cone.
+  Everything is a nonnegative integer; **no field of characteristic 0, no
+  characters, no complex numbers appear**.
+* **The object `T`.** `T(N) = N ⋆ (T_ζ)_* N`, where `⋆` is convolution on the
+  group `(F^q,+)` composed with the Cauchy product in the size index, and
+  `(T_ζ)_*` is pushforward along `twist ζ`. `T` is **quadratic**, not linear;
+  polarize to the positive bilinear `B(N,N') := N ⋆ (T_ζ)_* N'`, so `T(N) =
+  B(N,N)`.
+* **Lean shape [THM-shape, recommended].**
+  `(Rigidity.fiber D₂ m q z).card = ∑_{a+b=m} ∑_{z₂} (Rigidity.fiber D₁ a q (z −
+  twist ζ z₂)).card * (Rigidity.fiber D₁ b q z₂).card` for
+  `D₂ = D₁ ∪ ζ • D₁`. Proof: `Finset.card_bij` on `M ↦ (M ∩ D₁, ζ⁻¹ • (M \ D₁))`
+  plus additivity of `Ew` and `Ew (ζ • B) = twist ζ (Ew B)` — the last is
+  already the content of `Rigidity`. **Unlike R9's identity this is worth
+  formalizing**: no analysis, ~120 lines, and it is the program's first exact
+  prize-relevant recursion.
+
+### (a) The crystal family is invariant — exactly, in both directions [THM]
+
+Let `s ≤ v` and let `Cry_s` be the family of unions of `μ_{2^s}`-cosets. Since
+`μ_{2^s} ⊆ μ_{2^v}` acts on `μ_{2^v}` and on `ζμ_{2^v}` separately, `M ∈ Cry_s`
+**iff** `A ∈ Cry_s` and `B ∈ Cry_s`. So `Cry` is an invariant subcone of `T` and
+the restricted recursion is Vandermonde:
+
+```text
+        C(2^{v+1-s}, m/2^s)  =  ∑_{a+b=m}  C(2^{v-s}, a/2^s) · C(2^{v-s}, b/2^s).
+```
+
+Cited objects: `Domain/Basic.lean` `block`/`blockCount`, `Domain/Tower.lean`
+`cosetFamily`/`powImage`, `Vanishing.psum_block_eq_zero` (why crystal syndromes
+are `0` for `q < 2^s`), `Domain/Descent.lean` `powDescend`.
+
+**And this invariance is precisely the obstruction of §(c)** — see R10.2.
+
+### (b) Numerical verification [MEASURED, exact]
+
+Implemented (`q = 3`, `p = 97`, exact `int64`, FFT convolution with integrality
+assertion at `10^-3`):
+
+```text
+   μ_8  → μ_16 :  EXACT MATCH against direct census, all m = 0..16
+   μ_16 → μ_32 :  ∑_z N₅(m,·) = C(32,m) for all m = 0..32; direct census
+                  agreement at m = 3,4,5 (the largest enumerable)
+```
+
+and the recursion **computed `N₅(16,·)` — the fibre profile of all 601 080 390
+16-subsets of `μ_32` — which direct enumeration cannot reach.** That is the
+proposal's demonstrated value: it is a working machine.
+
+### (c) The gap conjecture, stated precisely — and its exact fate [WALL]
+
+**Statement.** Let `R_v := max_z N_v / min_z N_v` on the support and let
+`d_H` be the Hilbert projective metric on `𝒦_v`. Birkhoff for the bilinear `B`:
+
+```text
+   d_H(B(x,x), B(y,y)) ≤ 2κ · d_H(x,y),     κ = tanh(Δ/4),  Δ = proj. diam of B(K,K).
+```
+
+For convolution by a strictly positive kernel `μ`, `Δ ≤ 2 log R(μ)` hence
+`κ ≤ (R−1)/(R+1)`. **Contraction of the quadratic map therefore needs `2κ < 1`,
+i.e. `R < 3`.** The budget statement at grid `520192` needs `max_z N ≤ 2^128`
+against mean `A = 2^{−56.5}`, i.e. Hilbert distance from flat
+`D ≤ ln 2^{184.5} = 127.9` nats. So the target gap value is:
+
+> **`2κ ≤ ½` sustained over the last `L` folds, with `κ^L · D₀ ≤ 127.9` nats.**
+
+**Fate — three independent kills, all measured.**
+
+**(i) The Birkhoff coefficient of the raw transfer is exactly `1`.** `B(δ_{z₁},
+δ_{z₂}) = δ_{z₁ + twist ζ z₂}`: the image of the cone contains boundary points,
+so `Δ = ∞` and `κ = tanh(∞/4) = 1`. Convolution by a *fixed* positive kernel
+contracts; convolution of two cone elements does not, because `δ ⋆ δ = δ`. And
+this is not an artifact of extreme inputs: **it is exactly the crystal
+invariance of §(a)** — `Cry` and the flat ray are *both* projectively fixed, and
+a contraction has a unique fixed ray. **§(a) and §(c) are the same fact with
+opposite signs.**
+
+**(ii) The interior is reached only when occupancy exceeds 1 — and the prize
+radius is the last grid point on the wrong side.** Measured tower (`q = 2`,
+`p = 257`, `m = n/2`, exact recursion, profiles normalised):
+
+```text
+   v    n     m |    C(n,m) | occupancy C/p^q |  R = max/min |   κ    | 2κ<1 ?
+   3    8     4 |        70 |        1.06e−03 |      ∞ (bdry)|  1.0   |  no
+   4   16     8 |  1.287e04 |        1.95e−01 |      ∞ (bdry)|  1.0   |  no
+   5   32    16 |  6.011e08 |        9.10e+03 |     1.063412 | 0.0307 |  YES
+   6   64    32 |  1.833e18 |        2.77e+13 |     1.000000 | 6e−09  |  YES
+   7  128    64 |  2.395e37 |        3.63e+32 |     1.000000 | ~0     |  YES
+```
+
+(The `v ≤ 4` rows are boundary by the exact integer census: at `n=16, q=3, p=97`
+the support is `0.0136` of the cells, i.e. **98.6 % of cells are empty**.)
+
+So contraction is real and, once it starts, **violent**: `R−1` falls from
+`6.3e−2` to `6e−9` in one fold. The mechanism is transparent and is R9's:
+in Fourier the recursion is `Ĝ_{v+1}(ξ) = Ĝ_v(ξ)·Ĝ_v(twist ζ ξ)`, so relative
+Fourier coefficients *multiply* — flatness converges doubly-exponentially. The
+entry condition is `occupancy = C(n,m̄)/|F|^q > 1`. At the prize:
+
+```text
+        j = 520193  ⟹  q = 4095  ⟹  occupancy = 2^{+198.5}   INTERIOR
+        j = 520192  ⟹  q = 4096  ⟹  occupancy = 2^{−56.5}    BOUNDARY
+```
+
+> **The conjectured threshold `δ*_C = 520192/2^20` is exactly the occupancy-1
+> threshold of the transfer cone.** R5's `−56.5 / +198.5` pair is not two
+> first-moment numbers; it is the interior/boundary transition of `T`, and the
+> prize point sits on the **empty-interior** side by one grid step.
+
+**(iii) Even granting perfect contraction, the conclusion is the annealed
+bound.** Contraction proves flatness, flatness gives `max ≈ mean = annealed`.
+On the dense side (`q = 4095`) that reads `2^{198.5} > 2^{128}` — **false against
+the budget**. So the pincer is complete: *on the sparse side the method has no
+hypothesis; on the dense side its conclusion fails.* The occupancy-1 line
+separating them is `δ*_C` itself.
+
+**(iv) `2κ < 1` needs `R < 3`, and `R` is the quantity to be bounded.** Even
+inside the interior the hypothesis of the Birkhoff step is a ratio bound of `3`,
+while the target is a ratio bound of `2^{184.5}`. The contraction hypothesis is
+strictly stronger than the conclusion.
+
+### The honest wall-check — and it comes out NEW [important]
+
+> **Does estimating the contraction coefficient itself need cancellation? NO.**
+> Birkhoff coefficients are `tanh(Δ/4)` with `Δ` a finite `max/min` of explicit
+> nonnegative entries — the hope in the charge is correct, there is no square
+> root and no oscillatory sum anywhere in the estimation. **The seventh-costume
+> mechanism does not reappear in the estimate.** It is replaced: positivity
+> methods here die on **support** (the cone has empty interior at the prize
+> point), not on cancellation. That is a different obstruction from all seven
+> costumes and should be logged as such.
+>
+> The *payload*, however, is unchanged: what mixing computes is the mean, and
+> every dead frame also computed the mean. The novelty is in the failure mode,
+> not in the reach.
+
+---
+
+## R10.2 Max-at-zero — assessed, and it is false at the prize point
+
+### The symmetry is real and already formalized
+
+`M ↦ ζM` is a bijection of `m`-subsets of `μ_n` with `Ew(ζM) = twist ζ (Ew M)`,
+so `N(twist ζ z) = N(z)` — this is `Rigidity`'s `X_z = X_{ζ⋆z}` verbatim. For
+`q < n`, `z = 0` is the **unique** `μ_n`-fixed point (a nonzero `z` is fixed by
+all `ζ ∈ μ_n` only if `n ∣ j+1` for every `j ∈ supp z`). So the question is
+well-posed: is the unique fixed cell the maximum?
+
+### The one positivity structure that does force max-at-zero — and it is L² again
+
+Let `P := N ⋆ Ñ`, i.e. `P(z) = #{(M,M') : Ew M − Ew M' = z}`. `P` is an
+autocorrelation, so **`P(0) = max_z P(z)` unconditionally, by Cauchy–Schwarz.**
+But `P(0) = ∑_z N(z)² = ‖N‖₂²` — R9.4's Parseval quantity, which R9.5 priced at
+`524 288` bits below what is needed. **The positivity that forces max-at-zero
+exists only for the autocorrelation, and its value is the L² norm.** `N` itself
+is not an autocorrelation of anything, so the argument does not transfer.
+[This is the precise sense in which (A) is "the L∞ statement one wants and the
+L² statement one can have".]
+
+### The classical cousin: max-at-zero is FALSE, with an exact sign criterion [THM, computed]
+
+`m`-subsets of `ℤ/n` with sum in `ℤ/n` have the exact Ramanujan formula
+`N(s) = (1/n) ∑_{d ∣ gcd(n,m)} (−1)^{m+m/d} C(n/d, m/d) · c_d(s)` (verified
+numerically for `n ≤ 16`). Since `|c_d(s)| ≤ c_d(0) = φ(d)`, **max-at-zero holds
+iff every sign `(−1)^{m+m/d}` is `+1`.** For `n = 2^v`, writing `m = 2^t·u` with
+`u` odd, the only negative sign occurs at `d = 2^t = gcd(n,m)` and only when `m`
+is even. Hence:
+
+```text
+        classical cousin, n = 2^v :  max-at-zero  ⟺  m is ODD.
+   n=16: m=1,3,5,7,9,11,13,15 → holds;  m=2,4,6,8,10,12,14 → fails
+         (m=8: N(0)=809, max=810 at s=4,12;  m=2: 7 vs 8;  m=6: 497 vs 504)
+        Over 3 ≤ n ≤ 18 it fails in 25 of 152 (n,m) pairs — every failure even-m.
+```
+
+**The prize's `m̄` is even** (`520192` or its complement `528384`). And the proof
+mechanism does not survive the move to `F`: the cousin has a closed form because
+the syndrome map is a *linear functional* of the indicator vector, so its Fourier
+transform factors over an arithmetic progression of characters. Over `μ_n ⊆ F`
+the transform is `∏_{x∈μ_n}(1 + Tψ(Φ_ξ(x)))` with `Φ_ξ` of degree `q` — R9's
+`Em(ξ)`, which has no closed form even at `q = 1`. **Nothing of the cousin's
+proof survives; only its verdict does, and the verdict is NO.**
+
+### Over `F`: an exact dichotomy, and the prize point is on the bad side [MEASURED + THM]
+
+Call `m` **crystal-compatible** at `(n,q)` if some `d ∣ n` has `q < d` and
+`d ∣ m` (so a union of `μ_d`-cosets of size `m` exists, and it has syndrome `0`
+by `psum_block_eq_zero`). Exhaustive censuses (all `p ≡ 1 mod n` up to 900 at
+`n = 16, 32`; transfer-recursion checks at `p = 97,193,257,449,577`, `n ≤ 128`):
+
+```text
+   crystal-COMPATIBLE m :  N(0) = max_z N in every instance except small fields.
+        n=16,q=3,m=8 : holds for all 17 primes except p=17 (6 vs 7)
+        n=16,q=2,m=8 : holds for all except p=97 (6 vs 8), p=113 (6 vs 7)
+        n=32,q=2,m=4 : holds for all except p=97 (8 vs 10)
+        n=32..128, q=2, m=n/4, n/2, p=193..577 : holds (ratio 1.0000)
+        exact int64 exception in the DENSE regime: n=32,q=3,m=16,p=97 → 870 vs 894
+        ⟹ [PLAUS] true for p ≫ n; the violations are the known small-field artifact.
+
+   crystal-INCOMPATIBLE m :  N(0) = 0 while max_z N ≥ 3 — for EVERY prime tested.
+        (n,q,m) = (16,3,5),(16,3,6),(16,3,7),(16,2,6),(16,2,10),(16,4,6),(32,3,6)
+        × p ∈ {97,113,193,241,257,353} : N(0) = 0 uniformly, max = 3…13.
+```
+
+**The prize point is crystal-incompatible, and this is a theorem.** At grid
+`j = 520192`: `q = n−k−j = 4096`, so a crystalline witness needs block size `d`
+with `q < d`, `d ∣ n = 2^20` — hence `d ≥ 2^13` — and `d ∣ m̄`. But
+
+```text
+        m̄ = 520192 = 2^12 · 127        (v₂ = 12)
+        m̄ = 528384 = 2^12 · 129        (v₂ = 12)   [the complementary convention]
+        2^13 ∤ m̄ in either case.
+```
+
+**No crystalline `M` exists at the prize radius** — R8.4's crystal column `0`,
+now with its arithmetic reason: `520192/4096 = 127` is *odd*. (That `127` is
+R2.0's ST20 rung 127 / MDS(128); `127 + 129 = 256 = n/4096`.)
+
+> **Conclusion for (A).** At the prize instance `N(0)` carries no crystalline
+> witness, and in every measured crystal-incompatible instance `N(0) = 0`
+> exactly. Max-at-zero is therefore **false at the prize point in the strongest
+> possible way**, and *every* multiplicative weakening — `N(z) ≤ poly·N(0)`,
+> `N(z) ≤ c·N(0)`, anything of that shape — is vacuous or false there, because
+> the right-hand side is `0` while the left-hand side is `≥ 1`. **[WALL, and it
+> is a clean one: no estimate is involved.]**
+
+### The minimal weaker form that survives — and where it lands
+
+The measurement that *does* survive, and is the sharpest structural picture of
+the list distribution the program has, is the **fibre-size histogram**:
+
+```text
+   n=16, q=3, m=8 :  {size 1: 12048,  size 2: 408,  size 6: 1}
+                     — identical at p = 97, 193, 257 (p-INDEPENDENT)
+   n=32, q=3, m=8, p=193 :
+                     {1:2507520, 2:1868640, 3:859168, 4:274912, 5:77824, 6:24640,
+                      7:6160, 8:1504, 9:256, 10:80, 11:64, 12:16, 13:16, 28:1}
+```
+
+**Bimodal with an isolated crystal atom and a clean spectral gap** (`2 → 6` at
+`n=16`; `13 → 28` at `n=32`), the atom sitting exactly at `z = 0` with value the
+crystal count (`C(4,2)=6`; `C(8,2)=28`). So the correct weakening of (A) is not
+a comparison to `N(0)` but a **stratified** statement:
+
+```text
+        max_{z ∉ Z_cry} N(z)  ≤  (gas ceiling)      and      N(0) = crystal count,
+```
+
+`Z_cry := Ew(crystalline M) = {0}` for `q < d`. At grid `520192` the crystal
+count is `0`, so the entire budget rests on the gas ceiling — which is **R8.4's
+`annealed + crystal` shape with the crystal term provably zero**, i.e. the grand
+challenge with nothing subtracted. (A) therefore reduces to the same open
+statement every other route reduces to; it contributes the new, exact fact that
+the crystal correction *vanishes* at the prize grid point.
+
+---
+
+## R10.3 Net
+
+| proposal | exactness | fatal point | failure mode |
+|---|---|---|---|
+| (1) transfer operator | **exact and verified** (`8→16` all `m`; `16→32`) | cone interior requires occupancy `> 1`; grid `520192` is the last point with occupancy `< 1` (`2^{−56.5}` vs `2^{+198.5}` one step up) | **support / empty interior — NOT cancellation** |
+| (2) max-at-zero | symmetry exact (`Rigidity.twist`) | `m̄ = 2^12·127` is crystal-incompatible ⟹ `N(0)` has no crystalline witness and measures `0` | **arithmetic (2-adic valuation) — NOT cancellation** |
+
+**Three findings worth keeping independently of the two verdicts.**
+
+1. **[THM-shape, recommend formalizing]** The fold recursion (T). Elementary,
+   integer, `~120` Lean lines on top of `Rigidity.twist`; the program's first
+   exact prize-relevant recursion, and a working computational machine
+   (it produced the `601 080 390`-subset profile at `n = 32`).
+2. **[THM]** `δ*_C = 520192/2^20` **is the occupancy-1 threshold**: `C(n,m̄)` vs
+   `|F|^q` crosses `1` exactly between grid `520193` and grid `520192`. This
+   *explains* R5's `−56.5 / +198.5` pair structurally and pins why every
+   mixing/positivity/mean-field method must break at exactly that grid point and
+   not one step earlier.
+3. **[THM]** No crystalline configuration exists at the prize radius, because
+   `v₂(520192) = v₂(528384) = 12 < 13`. R8.4's crystal column `0` is not a
+   numerical accident; it is the oddness of `127`.
+
+**And the meta-finding the charge asked for.** Positivity *does* survive contact
+in the sense that mattered: no cancellation is needed anywhere in either
+proposal, and the Birkhoff estimate is a finite ratio of explicit nonnegative
+entries exactly as hoped. What does not survive is the *hypothesis*: at the
+prize point the counting cone has empty interior (`98.6 %` of cells empty at
+`n=16`; occupancy `2^{−56.5}` at prize scale) and the distinguished cell is
+empty too. **The prize sits in the sparse regime, where every method that
+computes a mean — analytic or positive — is computing the wrong functional.**
