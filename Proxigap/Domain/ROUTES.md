@@ -1221,3 +1221,395 @@ live Lean target generated here is `spread_moment_ge` — `spread_triple_ge` for
 all `j` — which converts "the moment ladder is capped by the line witness at
 every order" from **[PLAUS]** to **[THM]** and would close the moment reading of
 the genericity question permanently.
+
+## R2, extended — the monodromy/maximality attack (design, 2026-07-28)
+
+Appended rather than spliced (append-only instruction); this is R2's continuation
+and supersedes its "Milestone" paragraph. Everything mechanical is dead as of
+`e2fe0c4`; three measurements say the domain is maximally random; the task is to
+**prove** it. Designed from own knowledge + the current board; the scanner's
+legacy-notes report is not folded in yet.
+
+### R2.0 — THE HEADLINE: the challenge *is* one ST20 rung, and the budget is irrelevant
+
+`Ladder.st20Radius L n k = (L/(L+1))·(n−k+1)/n`. At the prize parameters
+(`n = 2^20`, `k = 2^19`), computed exactly:
+
+| rung `L` | `δ_L` | largest grid `j` with `δ ≤ δ_L` |
+|---|---|---|
+| 1 | 0.250000477 | 262 144 |
+| 2 | 0.333333969 | 349 526 |
+| 126 | 0.496063938 | 520 160 |
+| **127** | **0.496094696** | **520 192** |
+| 128 | 0.496124977 | 520 224 |
+
+`524289·127/128 = 520192.9921875`, so rung 127 permits **exactly** the grid points
+`j ≤ 520192` — *precisely the prize's answer*. Three consequences, all exact:
+
+1. **The grand list challenge at `ρ = 1/2` IS the single statement "ST20 rung 127
+   holds for `μ_{2^20}`"**, i.e. `RS[F, μ_{2^20}, 2^19]` is `(520192/2^20, 127)`-
+   list-decodable — equivalently, in Brakensiek–Gopi–Makam's language, that the
+   `μ_n` evaluation configuration is **higher-order MDS of order 128**,
+   `MDS(128)`. All lower rungs are implied.
+2. **Rung 128 is already known FALSE**, by a machine-checked in-repo theorem:
+   rung 128 would permit `j ≤ 520224`, and `Tower.isDeltaStarGrid_lt_coset_of_eq`
+   puts `C(255,128) = 2^{250.67}` codewords in the ball at `j = 520193`. So the
+   ladder is **exactly one rung from being settled in both directions**, and 127
+   is the last conceivably-true rung.
+3. **The budget `2^128` is irrelevant.** Rung 127 delivers `|Λ| ≤ 127`, a slack of
+   `2^121` over the budget; and 127 is the *minimum* `L` whose radius reaches
+   `520192/2^20`, so no weaker rung suffices. **The prize is a radius question,
+   not a counting question** — every bit of the `2^128` budget is unused. This
+   also explains R5's four-way coincidence: capacity, the first-moment crossing,
+   the coset ceiling and `δ_127` are one point because the ladder's granularity
+   near the top is `n/L² ≈ 32` grid steps, finer than the `4096`-step quantum
+   everything else moves in.
+
+**[THM-shape]** — statement fully pinned, Lean-stateable today (see R2.4).
+
+### R2.1 — Adjudicating the three candidate maximality objects
+
+**(a) The legacy `w = 2` syndrome sheaf (Katz–Tiep family) — WRONG DIRECTION.
+[KILLED for the budget; retained for the ceiling.]** The notes track's object is
+`P(ξ) = Σ_{a∈μ_s} ψ(ξ·(a,…,a^w))` and conjecture (V) `R_k ≤ poly(D_k+N_k)`,
+controlling `Λ_max(m,w)` = the **syndrome fibre**. The dictionary
+`Dictionary.card_fibre_le_listSize` runs fibre → list: the fibre is a **lower**
+bound on `max_f |Λ|` (`STATE.md`: measured 4 vs 7 at `n = 16`, a 1.75× gap at tiny
+`n`, asymptotically unquantified). So even a complete solution of (V) yields a
+*ceiling* statement — of exactly the kind `UMIN.NOGO.COSET.CLASS` already
+delivers, and the upper end is closed. **Maximal fibre monodromy cannot bound the
+budget; it can only witness that the fibre is at chance.** Katz's rigidity and
+classification methods, and Tiep's finite-group results, apply to *this* object
+and to nothing else on the board. That is the exact gap, and it should stop the
+recurring temptation to treat (V) as the prize's lemma.
+
+**(b) The incidence variety / constructible stratification — SAME STATEMENT AS
+(c), less sharply phrased.** `I_L = {(f, c_1,…,c_L) : c_i distinct, |agree(f,c_i)|
+≥ a}`, target `I_{128} = ∅` at `a = n − 520192 = 528384`. Because
+`a > k`, each agreement set pins its codeword, so the fibre over `f` is discrete
+and the emptiness is governed by which *intersection patterns* `(|S_i ∩ S_j|)` are
+realizable — a Schubert-type transversality question. That is (c). Merge them.
+
+**(c) THE RUNG = HIGHER-ORDER MDS = SCHUBERT TRANSVERSALITY AT THE CYCLOTOMIC
+POINT — the primary target. [PLAUS, and it is a research programme, not a
+lemma.]** BGM: a code meets the generalized Singleton bound at list size `L` iff
+its column configuration is `MDS(L+1)`, a genericity condition asserting that
+certain intersections of spans have their **expected dimension**. Generic points
+are `MDS(ℓ)` for all `ℓ`; random points over a field of size `poly(n)` suffice
+(Brakensiek–Dhar–Gopi, Guo–Zhang, Alrabiah–Guruswami–Li). **`μ_n` is not
+generic** — it is the maximally `ℤ/n`-symmetric configuration, and `KKH26` plus
+our own coset family are explicit `MDS(ℓ)` failures at the next radius up.
+
+Available technology, honestly matched:
+* **MTV / Shapiro conjecture** (Mukhin–Tarasov–Varchenko): Schubert calculus with
+  respect to **osculating flags at real points** is transversal, proved via the
+  Bethe ansatz for the Gaudin model (simplicity of the spectrum). This is the
+  *right shape* — RS list decoding is exactly Schubert w.r.t. osculating flags —
+  but the theorem is for **real** points and `μ_n` is a cyclic configuration on
+  the unit circle. The relevant analogue is the **cyclotomic Gaudin model**
+  (Vicedo–Young), a studied but far less developed object; simplicity of spectrum
+  at cyclotomic points is, to my knowledge, **not known**. **[SCAN target #1.]**
+* **Katz rigidity / classification**: applies to local systems on `𝔾_m` — i.e. to
+  (a), not to (c). Does not transfer.
+* **Tiep**: finite-group image results, again about (a)'s monodromy groups.
+
+**Honest hardness.** (c) is a genuine open problem in enumerative geometry, not a
+gap in our bookkeeping. Its saving grace is that it is *one statement* (R2.0) with
+a known-false successor, so progress is visible.
+
+### R2.2 — Rung 2 as the concrete opening, reduced to three polynomials
+
+At prize parameters `δ_2 = 0.333333969`, grid `j ≤ 349 526`, agreement
+`a = n − 349 526 = 699 050`. Statement: **no `f` and no three distinct codewords
+`c_1,c_2,c_3` each agreeing with `f` on `≥ 699 050` points of `μ_{2^20}`.**
+
+Put `Q_{ij} := c_i − c_j` (as polynomials of degree `< k`). Then
+`Q_{12} + Q_{23} + Q_{31} = 0`, and `S_i ∩ S_j ⊆ Z(Q_{ij})` with
+`|S_i ∩ S_j| ≥ 2a − n = 349 524`. Hence:
+
+> **Rung 2 ⟺ there do not exist three nonzero polynomials over `F` with
+> `Q_{12} + Q_{23} + Q_{31} = 0`, each of degree `< 2^19`, each vanishing at
+> `≥ 349 524` points of `μ_{2^20}`.**
+
+Clean, elementary to state, Lean-stateable, and **genuinely open**. What is
+already known to fail on it:
+* **Metric/counting fails, verified here.** Inclusion–exclusion gives only
+  `|A_1∩A_2∩A_3| ≤ n − 3a + 3(k−1) = 524 284`, against the free bound
+  `k−1 = 524 287` — no contradiction. (Expected: `δ_2 = 0.3333 > 0.2929 =`
+  Johnson.)
+* **Mason–Stothers is empty**, and the repo already knew why
+  (`collar_bound_and_collective_routes.md:141`): the `Q_{ij}` are squarefree on
+  `μ_n`, so `rad = deg` and the `abc` inequality is vacuous.
+* What is *not* yet tried: the char-0 cyclotomic machinery of `Crystal.lean` on
+  the three-term relation. It does not apply verbatim (the `Q_{ij}` have arbitrary
+  coefficients, not `{−1,0,1}`), but the three-term vanishing structure over
+  `μ_n` is the same genre, and R7.5's verdict says any mod-`p` version must avoid
+  Galois orbits.
+
+**Recommended first move:** decide rung 2 at *small* `v` over the prize field by
+structure (not brute force), using `Descent.listSize_le_powDescend` — a rung-2
+failure at any `μ_{2^{v'}}` lifts to `v = 20` within one field. Packing says no
+rung-2 failure can exist below `n' ≈ 2^7`, so the search starts at `n' = 128`.
+
+### R2.3 — The leftover-hash twist: **DEAD**, and instructively so
+
+`gamma_unique_of_foldGamma_eq` does prove `{foldGamma γ}_{γ∈𝔽}` is a **universal
+hash family** (collision probability `≤ 1/|𝔽|` per pair). But:
+
+1. **The source has no min-entropy.** `f` is adversarial and *fixed*; LHL needs a
+   high-min-entropy source. Min-entropy `0` ⟹ no conclusion. **Fatal on its own.**
+2. **The output is a line, not a compression of a source.** `{foldGamma γ f : γ}`
+   has support `|𝔽| = q` inside `𝔽^{μ_{n/2}}` of size `q^{n/2}`; statistical
+   distance from uniform is `1 − q^{1−n/2}`, i.e. essentially `1`. There is no
+   regime in which a folded instance is statistically close to a random instance.
+3. **Universality's only usable content here is pairwise injectivity**, which is
+   exactly the `O(L²)/|𝔽|` term already in `FoldCoupling` (`card_badGamma_le`'s
+   typed target). Nothing new.
+4. **The irony worth recording:** the conclusion LHL *would* have wanted —
+   "folded instances behave like random instances" — has already been **measured
+   TRUE** (`ANTIPODAL.EXCESS.AT.CHANCE`, 1–3 % of the hypergeometric baseline).
+   And that is precisely what kills the route: chance behaviour *is* the `√`-law
+   `1 − δ_f = (1−δ)²`, so granting the hypothesis yields the dead coupling. The
+   coordinator's own warning is exactly right, and the collapse is complete.
+
+**Verdict: DEAD.** Do not retry. It fails on quantifiers (fixed `f`), on the
+metric (a line is not near-uniform), and — even granted — on the arithmetic.
+
+### R2.4 — Function-field degree bookkeeping: VOCAB-ONLY, now with the reason
+
+`[F(T) : F(T^2)] = 2`, the tower `F(T) ⊃ F(T^2) ⊃ … ⊃ F(T^{2^v})` has total
+degree `n`, and the degree **is** the metric factor 2 — but that identification is
+literally `Tower.card_fibre_powImage` ("fibres have `d` points"), already proved
+and already generalized to every `d` by `Descent.powDescend`. Riemann–Hurwitz
+settles the rest: all fields here are rational (`g = 0`), so
+`−2 = 2·(−2) + Σ(e_P − 1)` forces the ramification divisor to have degree `2` —
+**supported exactly at `T = 0` and `T = ∞`, both outside `μ_n`**, and tame
+(`p ≠ 2`). So the cover is unramified over the domain, the different is trivial
+there, and **there is no genus, no ramification and no conductor to accumulate
+along the tower.** This is R7.1's "no degeneration" computed rather than asserted.
+**[VOCAB-ONLY — prior confirmed.]**
+
+### R2.5 — What to do, in order
+
+1. **[Lean, today]** State R2.0 as a `Prop` in the repo's vocabulary and prove the
+   two facts that pin it: `Ladder.st20Radius 127 (2^20) (2^19)` has floor-grid
+   `520192`, and rung 128 is refuted by `Tower.isDeltaStarGrid_lt_coset_of_eq`.
+   This turns "the grand challenge" into one named rung and records that the
+   ladder is one rung from settled. Cheap, high documentary value.
+2. **[Lean, today]** State rung 2 in its three-polynomial form (R2.2) — a clean
+   `Prop` over `Polynomial F` with no analysis in it.
+3. **[SCAN #1]** Cyclotomic Gaudin models (Vicedo–Young and successors): is
+   simplicity of the spectrum known at `μ_n`? This is the single literature
+   question that could open (c).
+4. **[SCAN #2]** BGM / Brakensiek–Dhar–Gopi and Alrabiah–Guruswami–Li: does any
+   of the random-evaluation-point machinery survive de-randomization to a *cyclic*
+   configuration, or is there a stated obstruction? (R7.4's prediction: their
+   input is deletion-closed genericity, which `μ_n` structurally lacks.)
+5. **[Measurement]** Rung 2 at `n' = 128, 256` over the prize field, structurally
+   (per R2.2's last paragraph). A failure lifts to `n = 2^20` by `Descent`.
+
+**Honest summary.** R2 is now a *single named open problem* — `MDS(128)` for
+`μ_{2^20}`, equivalently ST20 rung 127 — with its predecessor rungs implied, its
+successor rung already refuted in-repo, and a `2^121` budget slack showing the
+prize is purely a radius question. The technology that fits it (MTV/Gaudin,
+higher-order MDS) is real but developed only at real points and at random points,
+never at cyclotomic ones. That is the frontier, stated exactly.
+
+### R2.6 — Integration of the scanner's legacy-program report (round 2)
+
+The report changes one verdict, sharpens two, and settles the outreach question.
+All numbers below computed here at prize parameters.
+
+**Correction to R2.1(a): I over-killed it.** I wrote "wrong direction — the fibre
+is a *lower* bound on `max_f|Λ|`, so upper bounds on `Λ_max` say nothing". The
+first clause is right; the conclusion was too strong, because the report supplies
+a machine-checked **upper** bound on `Λ_max` (`Proxigap/Majorization.lean`,
+`Λ_max ≤ A + C(w√p + m − 1, m)`, Newton majorization + tilted Halász, standard
+axioms). So (a) is not mis-oriented; it has **three** named open ingredients, and
+I had mis-stated one of them as fatal:
+
+* **A2′** — joint monodromy of the twist family `{T_j}` (the "joint Larsen
+  alternative"), stalled at a Jacobi-sum restatement. **A0 is DONE by citation**
+  (`G°_geom = SL₂` unconditionally for `p > 5`, KT Thm 10.1.5/Rmk 10.2.5).
+* **A4** — `w`-uniformity out to `w = Θ(s)`, blocked on a `poly(w)^{O(k)}`
+  blow-up that is `[NOT FOUND]`.
+* **the reverse dictionary** — `max_f |Λ| ≤ G(Λ_max)` for controlled `G`.
+  `Dictionary.card_fibre_le_listSize` only gives `Λ_max ≤ max_f|Λ|`; the gap is
+  measured (4 vs 7 at `n = 16`) and asymptotically unquantified. Plausibly a
+  stratification over the `n` possible exact-agreement values, i.e. `poly(n)`;
+  **unproved, and it is the ingredient nobody has named before.**
+
+**But the bridge does not reach, and by an exactly computable margin. [WALL-
+CONFIRMED, fifth costume.]** Evaluate `Majorization` at the prize point
+(`j = 520192`, so `w = q = 4096`, `m = k + q = 528384`, `√p = 2^128`):
+
+```text
+        log₂ C(w√p + m − 1, m)  ≈  64 690 829 bits ,
+        annealed log₂ Λ_max      =  −56.5 bits ,
+        budget                    =  128 bits .
+```
+
+The bridge overshoots the budget by **64 690 701 bits** and the truth by
+**64 690 885 bits**. The reason is structural and is R7.2 again: the bound costs
+`½·log₂ p = 128` bits **per agreement point**, and there are `m ≈ n/2` of them —
+`m·(½log₂ p) = 67 633 152`, matching the binomial to first order. **The bridge's
+loss is exactly one square root of the field per point: the `√`-wall in its fifth
+costume.** So the coordinator's question — "can the Majorization bridge be
+re-derived at `w = Θ(s)` with *any* loss profile compatible with the budget?" —
+has a definite answer: **no; a compatible bridge must lose `O(1)` bits over
+annealed, i.e. be tight in the worst case, which is the conjecture itself.** This
+is a replacement, not a re-derivation.
+
+**Rung 2 makes (a) HARDER, not easier — the difficulty gradients are opposite.
+[computed, and it is a genuinely useful finding]** In fibre language the relevant
+`w` is the number of prescribed syndrome coordinates, `w = q(δ) = n − k − j`,
+which *decreases* with the radius:
+
+```text
+        prize radius  j = 520192  ⟹  w = 4096   = n/256 = n/log₂|𝔽|
+        rung 2        j = 349526  ⟹  w = 174762 = 42.7× larger,
+```
+
+and the bridge there is worse still (89 088 813 bits). So **rung 2 is a smaller
+target for the Schubert/MDS route (c) and a larger one for the monodromy route
+(a)**; conversely **the prize's own radius is the *easiest* point of the whole
+window for (a)** — `w = 4096` is the minimum of `w` over the open window, and it
+is again the ubiquitous `n/log₂|𝔽|`. A2′ should therefore *not* be re-aimed at
+rung 2. If A2′ is to be given a smaller first target, the right one is smaller
+`n` at the prize radius (`Descent` lifts failures), not a smaller radius.
+
+**Net for (a): [PLAUS, but off the critical path].** Even a complete A2′ + A4 does
+not reach the prize while the bridge loses `n·log₂p/4` bits; and the reverse
+dictionary is a third unproved ingredient. (a) remains the right home for the
+*ceiling* (where `UMIN.NOGO.COSET.CLASS` already sits) and for the Gaussian
+measurements (kurtosis `−0.08/+0.06`, `R_k/s^k → k!` within `[0.84, 1.02]` — a
+sixth confirmation that the object is at chance). **(c) — `MDS(128)` for
+`μ_{2^20}`, R2.0 — stays the primary.**
+
+### R2.7 — Outreach recommendation (user-gated; this is my honest read)
+
+**Recommend: send — but re-scoped, and with a second question added.**
+
+* **Send A2′ as an independent question, not as "help us win the prize."**
+  `notes/monodromy_w2_problem.md` is ready and A0 is already resolved by
+  citation, so the ask is narrow, self-contained, and plausibly a one-email
+  answer for Sawin / Katz / Kowalski–Fresán–Forey: *is there a joint Larsen
+  alternative for the twist family `{T_j}`, and does the measured `p^{5/2}`
+  first-cohomological-stratum scaling follow?* Framing it honestly (an
+  interesting question about a hypergeometric twist family) rather than as a
+  prize dependency is both accurate — the bridge gap means A2′ is **not** on the
+  prize's critical path — and far likelier to get a reply.
+* **Add the question that IS on the critical path**, to the same audience, whose
+  expertise covers it equally: *is anything known about simplicity of the
+  spectrum of the **cyclotomic** Gaudin model, equivalently transversality of
+  Schubert conditions with respect to osculating flags at the `n`-th roots of
+  unity — the higher-order-MDS property `MDS(ℓ)` for `μ_n`?* (R2.1(c),
+  SCAN #1/#2.) That is R2.0 stated in their language, and a negative or a
+  pointer would be worth more than anything else currently obtainable.
+* **Do not send** the `w = Θ(s)` / A4 question yet: it is blocked on a
+  literature `[NOT FOUND]` that the outreach itself would be trying to resolve,
+  and it is downstream of a bridge we now know is off by 6.5×10⁷ bits.
+
+**One-line summary of R2 after integration.** The prize reduces to one rung —
+`MDS(128)` for `μ_{2^20}` — whose successor is refuted in-repo and whose
+technology exists only at real and at random points; the legacy monodromy
+programme is a genuine, partly-resolved research line that measures the same
+chance behaviour six ways but whose only proved bridge to list sizes loses a
+square root of the field per point, i.e. the wall, again.
+
+### R7.5-bis — the deformation twin: **the domain is étale where we would need smooth**
+
+**CONFIRMED, with one correction to the framing.** Worked through here; the
+Jacobian and the trichotomy check out exactly.
+
+**The smoothness half is right, and the hypothesis is literally ours.** On the
+free configuration space `𝔾_m^{2t}` with equations `p_r(a) = p_r(b)`, `r ≤ q`,
+the Jacobian row `r` is `(r·a_i^{r−1}, −r·b_i^{r−1})`. Factoring `r` out of each
+row is legitimate **iff `char > q`** — *exactly* `Defect.lean`'s hypothesis — and
+what remains is Vandermonde in distinct coordinates, of full rank `q` for
+`q ≤ t`. So the syndrome map is **smooth** there, of relative dimension `2t − q`,
+hence formally smooth, hence an `𝔽_p`-point lifts to `ℤ_p` by the nilpotent
+lifting property. ✓
+
+**But constrained to `μ_n` the scheme is finite étale, and that is fatal.**
+`μ_n` is finite étale over `ℤ[1/n]` (the derivative `nX^{n−1}` of `X^n − 1` is a
+unit), so each `𝔽_p`-point has a **unique** lift — the Teichmüller lift — and
+**zero deformation freedom**. A mod-`p` PTE-`q` pair therefore lifts uniquely to
+genuine `n`-th roots of unity in `ℤ_p`, where the syndrome equations survive only
+as **congruences mod `p`** and cannot be corrected: there is nothing to correct
+them with. Relaxing to `𝔾_m` restores the freedom but moves the lift off `μ_n`,
+where `Crystal.lean`'s hypothesis (`A, B ⊆ μ_n`) is destroyed and the theorem says
+nothing. The trichotomy, exactly:
+
+```text
+   ambient 𝔾_m^{2t}   SMOOTH   lifts exist, freedom = 2t − q   lift leaves μ_n     ⟹ Crystal.lean inapplicable
+   ambient μ_n^{2t}   ÉTALE    lift unique (Teichmüller), freedom = 0              ⟹ equations stay congruences
+   what is needed     smooth AND μ_n-constrained — INCOMPATIBLE: constraining to μ_n étale-ifies.
+```
+
+**Correction to the proposed framing.** This is *not* a second independent frame
+agreeing with R7.5. It is the **same structural fact read twice**: `n ∣ |𝔽| − 1`
+forces `μ_n` to be split finite étale over `ℤ_p` with **trivial Frobenius** —
+which is simultaneously "no Galois orbits to descend along" (R7.5) and "no
+deformations to lift along" (here). One fact, two vocabularies. That is a
+*stronger* statement than two coincidences: the obstruction is a single
+structural property of the prize's own domain, forced by the domain's existence.
+
+**And it has a real payoff — it makes P1 the unique remaining mechanism.** With
+no Galois action and no deformation freedom, the only invariant the geometry
+leaves is the **size** of the nonzero integer `N(A,B) = ∏(p_r(Ã) − p_r(B̃))` — its
+height. That is precisely `Crystal.lean`'s norm and precisely P1's route. So P1's
+second-moment-over-fields is not one backup among several: **it is the only
+handle either frame permits**, and its 137 992-bit union-bound gap is the honest
+price of that uniqueness. P1 should be re-valued upward accordingly.
+**[THM-shape for the trichotomy; PLAUS for the "unique mechanism" reading.]**
+
+**(b) Smooth base change — KILLED as proposed, prior confirmed.** The maps acting
+on the received-word space are translation by a codeword, scaling by `a ∈ 𝔽^×`,
+and the dihedral `μ_n`-action — all **isomorphisms** of `𝔸^n`, hence smooth, so
+smooth base change applies and says the R7.3 stratification is stable under them.
+But the repo already proves the *stronger* elementary statement — the list size is
+literally **invariant**, as equalities: `Coset.listSize_add_mem`,
+`Rescale.listSize_smul`, `Coset.listSize_comp_perm`. Smooth base change would
+have content only if the symmetry acted through non-isomorphisms (a genuine
+positive-dimensional family of received words); it does not. **[VOCAB-ONLY.]**
+
+### R2.8 — Outreach withdrawn: what WE do about A2′ instead
+
+Outreach is off the table by user decision. Re-scoping R2.7's two questions as
+in-house work, and re-prioritising them by the R2.6 arithmetic:
+
+* **A2′ — demote to the ceiling track, do not fund from the prize budget.** The
+  bridge gap is decisive: even a complete A2′ + A4 leaves `Majorization` losing
+  `½log₂p = 128` bits per agreement point, `64 690 701` bits over budget at the
+  prize point. So A2′ cannot be on the prize's critical path *whatever its
+  answer*. What it is still worth: it is the natural home of the ceiling and of
+  the six chance-measurements (kurtosis `−0.08/+0.06`, `R_k/s^k → k!` in
+  `[0.84, 1.02]`). **In-house next step, cheap and already scoped:** execute the
+  stalled Jacobi-sum restatement *numerically first* — `STATE.md`'s own NEXT
+  ACTION, the `k = 3` twist spectrum, with `notes/verify_monodromy_w2_twist.py`
+  as the base. Measurement, not theory; it either exhibits a `p^3` component
+  (killing (V) and the accidental-family question with it) or confirms `p^{5/2}`
+  and leaves A2′ where it is. Either outcome is worth one run; neither is worth a
+  campaign.
+* **`MDS(128)` for `μ_{2^20}` (R2.0/R2.1(c)) — this is where the effort goes.**
+  Without outreach, the literature sweep is the substitute for a pointer, and it
+  should be run with the exact terms: *cyclotomic Gaudin model*, *Bethe ansatz
+  cyclic/Z_n-equivariant*, *osculating flags at roots of unity*, *higher-order
+  MDS / MDS(ℓ) / GM-MDS for structured evaluation sets*, *Shapiro conjecture
+  beyond real points*. Expected outcome (R7.4's prediction): the random-point
+  machinery consumes deletion-closed genericity, which `μ_n` structurally lacks,
+  and nothing exists at cyclotomic points. A confirmed `[NOT FOUND]` here is
+  itself a result — it would say the primary route needs new mathematics rather
+  than a citation, and that is worth knowing before more design.
+* **Rung 2 at small `n` over the prize field (R2.2/R2.5) — the one in-house item
+  that can actually move.** Its three-polynomial form is elementary to state,
+  `Descent` lifts any failure to `n = 2^20`, and packing puts the floor at
+  `n' = 128`. This is the only concrete computation on the board whose *positive*
+  outcome would start the ladder and whose *negative* outcome would refute the
+  primary route. Run it.
+
+**Priority after both addenda:** (1) rung 2 at `n' ∈ {128, 256}`; (2) the
+`MDS(ℓ)`/cyclotomic-Gaudin sweep; (3) the `k = 3` twist spectrum as a single
+measurement; (4) P1 re-valued upward as the unique arithmetic handle, but still
+gated behind (1)–(3).
