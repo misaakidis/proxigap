@@ -2696,6 +2696,27 @@ The habit: when a quantity is a sum over pairs, ask which index the sum is over
 and write down the other one. If both exist, they are different bounds, and you
 have probably only been using one.
 
+### The decomposition was already inside the proof, as a `have`
+
+`Coupling.sum_covMult_sq` and `Triple.sum_covMult_cube` both begin by proving an
+intermediate step: `|A_c ∩ A_{c'}| = Σ_x u_x(c)u_x(c')`, with `u_x(c) = [c(x) =
+f(x)]`. I wrote that twice as a nameless `have` on the way to the contracted
+identity, and both times it was the stronger statement.
+
+Named, it is a **symmetric nonnegative CP decomposition of length `n`**: the
+order-`j` intersection tensor is `Σ_x u_x^{⊗j}`, the *same* `n` vectors at every
+order. So every moment tensor in this directory has CP-rank `≤ n`, and the
+identities I had been proving are that fact contracted.
+
+It states the method's budget in one line — **the evaluation points are the
+rank-one terms** — and it explains a number I had derived without understanding:
+`Depth` found the position side closed at `k`, not `n`, because the code cuts the
+effective rank, which is exactly `d + z ≤ k`.
+
+The habit: when the same unnamed `have` shows up in two proofs, it is usually the
+theorem and the things around it are corollaries. Promote it and see what it says
+on its own.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

@@ -1118,6 +1118,22 @@ transform, and `Weyl.lean`'s Plancherel identity says the metric is an isometry.
 That is why `FirstMoment` and `Delsarte` sit on the position side, `Coupling` on
 the codeword side, and they still talk to each other.
 
+**Rank — the other half of the tensor structure.** The order-`j` intersection
+tensor decomposes into rank-one terms, and it is the *same* family at every order:
+
+```text
+  inter_eq_sum    |A_c ∩ A_{c'}|            = Σ_x u_x(c)·u_x(c')        = Σ_x u_x^{⊗2}
+  inter3_eq_sum   |A_c ∩ A_{c'} ∩ A_{c''}|  = Σ_x u_x(c)u_x(c')u_x(c'') = Σ_x u_x^{⊗3}
+```
+
+with `u_x(c) = [c(x) = f(x)]`. These are **symmetric nonnegative CP decompositions
+of length `n`**, so every moment tensor here has CP-rank `≤ n`, and the moment
+identities are these entrywise statements *contracted* — the entrywise form is
+strictly stronger. In one line: **the evaluation points are the rank-one terms**,
+there are `n` of them, and every contraction-derived bound spends against that one
+decomposition. It is also why `Depth` found the position side closed at `k` rather
+than `n`: the code cuts the effective rank, which is exactly `d + z ≤ k`.
+
 **Caution.** `Duality.lean`'s `Λ_max(m,w) = Λ_max(n−m,w)` is a *third* pairing —
 code against dual code — **not** the covariant/contravariant duality here. The two
 must not be run together.
