@@ -647,6 +647,55 @@ rediscovered: Schrijver's SDP is numerical and binary, so at `n = 2^20`,
 `JOHNSON.THREE.CONSTRAINTS` this frame is itself capped at Johnson unless the
 arithmetic of `μ_n` enters through the coefficients.
 
+### The coupling facet, found — and why it does not move the answer
+
+**Answered 2026-07-28** by `Proxigap/Domain/Coupling.lean`. The coupling comes
+from the **covering multiplicity** `N(x) = #{c ∈ Λ : c(x) = f(x)}`, because
+`Σ_x N(x) = Σ_i a_i·(n−i) = S` weights each sphere by its own radius where
+`L = Σ_i a_i` does not:
+
+```text
+  sum_covMult_sq        Σ_x N(x)² = Σ_{c,c'} |A_c ∩ A_{c'}|
+  sum_covMult_sq_le     … ≤ S + L(L−1)(k−1)
+  sum_sq_add_le         Σ_x N(x)² ≥ (2q+1)·S − n·q(q+1),  every q : ℕ
+  coupling_facet        the resulting constraint, coupling S and L
+  coupling_facet_profile … written on the sphere profile
+```
+
+`sum_sq_add_le` is the termwise fact that `(N − q)(N − q − 1) ≥ 0` **for
+integers**, summed. At `q = ⌊S/n⌋` it beats Cauchy–Schwarz by `r(1 − r/n)` with
+`r = S − qn` — the Johnson–Schönheim floor, arithmetic and not metric, which is
+what `JOHNSON.THREE.CONSTRAINTS` demands.
+
+**It is worth one codeword and zero grid steps.** Measured with exact integers
+(`experiments/coupling_facet_gain.py`; the effect is `O(1)` against `L ≈ 2^128`
+and floats cannot see it): at `ρ = 1/2`, `ε*|F| = 2^128`, the gain in radius is
+**zero at every `n` from `2^4` to `2^20`**, and the gain in `L` is at most one.
+
+`no_additive_gain_moves_johnson` proves why, structurally. The constraint is
+
+```text
+        L²·m²  +  n·G   ≤   n·L·m  +  n·L(L−1)·κ ,     m = n−e,  κ = k−1,
+```
+
+and the gain `G` enters the **constant** term, while the radius at which the
+method dies is where the coefficient of `L²` changes sign, `m² = n·κ`. Once
+`m² ≤ n·κ` the constraint holds for arbitrarily large `L` — **for every `G`**.
+An additive correction cannot move a sign change.
+
+That also explains `LOWER.JOHNSON.SATURATED` from a second direction: the
+certified list size does not creep up to the budget and cross it, it **jumps**,
+from `302 930` to unbounded in one grid step at `n = 2^20`. A budget is an
+additive change too, which is why it was measured to be worth exactly zero.
+
+**The surviving target, now named.** Moving the lower end requires improving the
+**coefficient of `L²`** — the pairwise bound `|A_c ∩ A_{c'}| ≤ k−1` itself, not
+the moment inequality wrapped around it. That bound is exact for *arbitrary*
+point sets, so an improvement must use the arithmetic of `μ_n`: that
+`A_c ∩ A_{c'}` is the zero set of a low-degree polynomial **on a multiplicative
+subgroup**, which `Vanishing.lean` knows things about and `Coupling.lean` does
+not use. That is what is left of `G-TERWILLIGER`.
+
 **Two further bridges recorded but not walked** (`LIE.THREE.BRIDGES`): the ST20
 ladder is the list-decoding form of *higher-order MDS*, which is generic Schubert
 intersection in `Gr(k,n)` — and `μ_n`, being `ℤ/n`-symmetric, sits at a **fixed

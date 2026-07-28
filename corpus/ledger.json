@@ -3858,6 +3858,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "COUPLING.FACET.NOGO": {
+      "id": "COUPLING.FACET.NOGO",
+      "statement": "THE FACET THAT COUPLES SPHERES IS THE SECOND MOMENT OF THE COVERING MULTIPLICITY, AND NO ADDITIVE SHARPENING OF IT CAN MOVE THE JOHNSON RADIUS. G-TERWILLIGER asked for a facet of the base-pointed polytope joining different spheres of the profile a_i. It is the covering multiplicity N(x) = #{c in Lambda : c(x) = f(x)}: sum_x N(x) = sum_c |agree(f,c)| = sum_i a_i (n-i) = S weights each sphere by its own radius where L = sum_i a_i does not, and double counting gives sum_x N(x)^2 = sum_{c,c'} |A_c cap A_c'| <= S + L(L-1)(k-1) (sum_covMult_sq, sum_covMult_sq_le). Any lower bound on sum_x N(x)^2 closes the loop. Cauchy-Schwarz gives S^2/n and the Johnson bound; INTEGRALITY gives (2q+1)S - n q(q+1) for EVERY natural q, which is the termwise fact that (N-q)(N-q-1) >= 0 for integers, summed (sum_sq_add_le). At q = floor(S/n) it beats Cauchy-Schwarz by exactly r(1 - r/n) with r = S - qn - the Johnson-Schoenheim floor, arithmetic rather than metric. THE NO-GO: written out the constraint is L^2 m^2 + n G <= n L m + n L(L-1) kappa with m = n-e and kappa = k-1, and the gain G enters the CONSTANT term while the radius at which the method dies is where the coefficient of L^2 changes sign, m^2 = n kappa. no_additive_gain_moves_johnson: once m^2 <= n kappa the constraint is satisfied by arbitrarily large L for EVERY G, however large. An additive correction cannot move a sign change",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "second-moment coupling facet with an integral sharpening, plus a no-go on additive sharpenings",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "MEASURED AT ONE CODEWORD AND ZERO GRID STEPS, AND THE NO-GO SAYS WHY. experiments/coupling_facet_gain.py, exact integers since the effect is O(1) against L about 2^128 and floats cannot see it: at rho = 1/2 and eps*|F| = 2^128 the integral facet buys ZERO grid steps at every n from 2^4 to 2^20, and removes at most ONE codeword from the certified list size. The reason is visible in the same table: the certified list size does not creep up to the budget and cross it, it JUMPS - from 302930 to unbounded in one grid step at n = 2^20 - because the denominator (n-e)^2 - n(k-1) crosses zero. THIS EXPLAINS THE BUDGET-INSENSITIVITY MEASUREMENT FROM A SECOND DIRECTION: LOWER.JOHNSON.SATURATED measured the budget to be worth exactly zero grid steps at the lower end, and the reason is the same one - a budget is an additive change to the numerator and cannot move a sign change either. WHAT IS LEFT, AND IT IS SHARPER THAN THE GAP STARTED: moving the lower end requires improving the COEFFICIENT of L^2, i.e. the pairwise bound |A_c cap A_c'| <= k-1 itself, not the moment inequality wrapped around it. That bound is exact for arbitrary point sets, so any improvement must use the arithmetic of mu_n - that A_c cap A_c' is the zero set of a low-degree polynomial ON A MULTIPLICATIVE SUBGROUP, which Proxigap/Domain/Vanishing.lean knows things about and this module does not use. Consistent with JOHNSON.THREE.CONSTRAINTS, now with the surviving target named",
+      "lean": [
+        "Proxigap/Domain/Coupling.lean: sum_sq_add_le (the integrality lemma), covMult, sum_covMult, sum_covMult_sq, sum_covMult_sq_le, coupling_facet, sum_agreement_eq_profile, coupling_facet_profile, no_additive_gain_moves_johnson. experiments/coupling_facet_gain.py holds the measurement. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "TERWILLIGER.BASEPOINT.FRAME",
+          "kind": "builds-on"
+        },
+        {
+          "to": "LOWER.JOHNSON.SATURATED",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

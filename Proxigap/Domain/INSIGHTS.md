@@ -2403,6 +2403,34 @@ value is that it changes the question from "beat Johnson" to "find a facet
 coupling two spheres" — which is a specific, falsifiable object. A frame that
 buys no numbers is worth building only if you say so in the frame.
 
+### A sign change is not a magnitude, and additive gains only move magnitudes
+
+I went looking for a facet coupling different spheres and found one — the second
+moment of the covering multiplicity, sharpened by integrality, which is a real
+strengthening of Johnson and exactly the arithmetic-not-metric kind
+`JOHNSON.THREE.CONSTRAINTS` asks for. Then I measured it: **one codeword, zero
+grid steps**, at every `n`.
+
+The reason turned out to be worth more than the facet. The certified list size
+near the Johnson radius is not creeping toward `ε*|F|` and crossing it — it is
+diverging, because the coefficient of `L²` in the constraint,
+`(n−e)² − n(k−1)`, crosses zero. The radius is set by a **sign change**. Every
+improvement I have tried at the lower end — a bigger budget, a floor correction,
+a graded profile — is an *additive* change to the constant term, and no additive
+change of any size whatever can move a sign change.
+
+That retroactively explains a measurement I had recorded without an explanation:
+`johnson_budget_insensitive.py` found the budget worth exactly zero grid steps
+at the lower end, saturated down to `ε*|F| = 2^32`. I had filed that as "the two
+ends answer to different parameters." The sharper statement is that the lower end
+answers to a *sign*, and budgets do not have signs.
+
+The generalizable habit: when a bound diverges at the boundary of its range,
+find out whether the boundary is a zero of a coefficient or a crossing of a
+magnitude. If it is a coefficient, stop improving the numerator. Everything that
+sits additively is dead on arrival, and knowing that before building it would
+have saved me the module — though not the no-go, which is the part worth having.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

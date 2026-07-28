@@ -50,6 +50,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Interleave` | the **`m` is free**: `⟨γ,·⟩` collapses `C^{≡m}` to `C`, so the two list challenges coincide — exactly for `\|F\| < 2^256` | `LIST.INTERLEAVE.FREE`, `G-INTERLEAVE` |
 | `BlockPacking` | packing on **any** sub-arena; blocks and deletions both make it worse, termwise | `GEOMETRY.NOT.PROVER.SIDE`, `G-CAPREACH` |
 | `Terwilliger` | the **base-pointed frame**: the sphere profile `a_i` of the list, the graded packing facet, the unique-decoding facet, and why neither improves the bound alone | `TERWILLIGER.BASEPOINT.FRAME`, `G-TERWILLIGER` |
+| `Coupling` | the facet that **couples spheres**: the second moment of the covering multiplicity, sharpened by integrality — and a no-go showing no additive gain can move the Johnson radius | `COUPLING.FACET.NOGO`, `G-TERWILLIGER` |
 | `FirstMoment` | the **`w = 0` Fourier term**: `Σ_f \|Λ\| = \|C\|·V`, a refutation with no construction | `FOURIER.FIRST.MOMENT`, `G-FOURIER` |
 | `Lower` | **Johnson as the real lower end** — per code, interleaved — and why the budget cannot move it | `LOWER.JOHNSON.SATURATED` |
 | `Ladder` | the **ST20 rungs** as the shape of the open window; rung `L = 2` is **false** wherever the field is small relative to `C(n,r)` — by counting, no search | `ST20.LADDER.L2.UNTESTABLE`, `ST20.LADDER.L2.FALSE.SMALLQ` |

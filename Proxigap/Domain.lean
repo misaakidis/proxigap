@@ -21,6 +21,7 @@ Aggregator.  The dependency order is the mathematical order:
       ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
       ├── BlockPacking  packing on any sub-arena, and why blocks lose      [G-CAPREACH]
       ├── Terwilliger  the BASE-POINTED frame: sphere profile, two facets  [G-TERWILLIGER]
+      │     └── Coupling  the facet that COUPLES spheres, and its no-go   [G-TERWILLIGER]
       ├── FirstMoment  the w=0 Fourier term: a refutation with no construction [G-FOURIER]
       │     └── Delsarte  the LP test function, character-free — and its floor  [G-FOURIER]
       │
@@ -95,6 +96,7 @@ import Proxigap.Domain.Interleave
 import Proxigap.Domain.Coset
 import Proxigap.Domain.BlockPacking
 import Proxigap.Domain.Terwilliger
+import Proxigap.Domain.Coupling
 import Proxigap.Domain.FirstMoment
 import Proxigap.Domain.Delsarte
 import Proxigap.Domain.Rescale
