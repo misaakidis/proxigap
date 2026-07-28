@@ -2569,6 +2569,29 @@ first effort on a lower-bound construction, not an upper-bound proof. A witness
 is usually cheaper than a theorem, and if the witness exists the theorem was
 never there.
 
+### The adversary's own move is the induction step
+
+The block-ghost family collapses an entire agreement class at a point of `μ_j`.
+I read that as the construction defeating the occupancy route. It is the opposite:
+**a class that collapses has all its differences vanishing at that point**, so the
+class lives in a hyperplane of the difference space. The adversary's move costs
+him a dimension.
+
+That turns the obstruction into a recursion — occupancy at `x` is bounded by the
+list size one dimension down — and unrolling it gives `|Λ|·(n−e−z)^d ≤ (n−z)^d`,
+past Johnson, with `d = 1` recovering the line bound I already had. At `ρ = 1/2`,
+`δ = 0.4` that is `L ≤ 5^d`, so the challenge budget holds for every configuration
+of dimension `≤ 55` at a radius where Johnson says nothing.
+
+It does not close, because `d ≤ |Λ|−1` makes the recursion self-referential at
+large `L`. But the residue is no longer vague: **one factor of `(n−z)/(n−e−z)` per
+dimension**, and "bound the dimension" is the higher-order MDS question that
+`Ladder` and `Cocycle` reach independently.
+
+The habit: when a construction defeats your bound, look at what the construction
+*spends*. Here the collapse buys the adversary a large class and costs him a
+dimension, and the bound that survives is the one graded by what he spent.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

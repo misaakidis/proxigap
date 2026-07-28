@@ -4040,6 +4040,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "THIN.DIMENSION.RECURSION": {
+      "id": "THIN.DIMENSION.RECURSION",
+      "statement": "BEATING THE GHOST: THE OCCUPANCY RECURSES ON DIMENSION, ONE FACTOR PER STEP. CONCENTRATION.GHOST.WITNESS built the block-ghost family c_lam = lam + (beta - lam) X^j and showed its agreement class at a point of mu_j is everything - but that family is a LINE, and OCCUPANCY.PAST.JOHNSON already handles lines to delta_min, so one ghost was already beaten. What was not beaten is a configuration built from SEVERAL ghosts, with difference space of dimension > 1. THE RECURSION: at a point x outside the common zero set, an agreement class consists of codewords all taking the same value at x, so ALL THEIR DIFFERENCES VANISH AT x and the class's difference space sits inside a hyperplane of the original. A class is therefore a configuration of one lower dimension, and the occupancy at x is bounded by the maximum list size one dimension down. Thin Lambda Z d makes this combinatorial with no linear algebra: Thin at 0 is |Lambda| <= 1, and Thin at d+1 says every class off Z is Thin at d. A line is Thin at 1 (thin_one_of_line, via Occupancy.classBounded_line). card_le_of_thin then gives, by induction on d, |Lambda| (n - e - z)^d <= (n - z)^d with z = |Z| - unrolling L_d (n-e-z) <= (n-z) L_{d-1} from L_0 = 1. NO JOHNSON RADIUS: finite whenever e + z < n, i.e. with z <= k-1 for every e < d_min. At d = 1 it IS the line bound (card_le_of_thin_line)",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "dimension-graded occupancy recursion; list bound conditional on the dimension of the difference space",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT BEATS THE BLOCK-GHOST ADVERSARY AT BOUNDED DIMENSION, WELL PAST JOHNSON, WITH AN EXPLICIT CONVERSION RATE. At rho = 1/2, delta = 0.4 and z = k-1 the ratio (n-z)/(n-e-z) is 5, so L <= 5^d, and the grand challenge's budget L <= 2^128 is met for EVERY configuration of dimension d <= 55 - at a radius where Johnson (0.2929) is vacuous. THE COST, STATED: d is unbounded in general since d <= min(|Lambda|-1, k), so this is a bound CONDITIONAL ON DIMENSION and not a bound on the challenge; because d <= |Lambda|-1 the recursion is self-referential at large L and does not close on its own. BUT THE CONDITIONAL IS THE HIGHER-ORDER MDS QUESTION: ST20.LADDER.L2.UNTESTABLE and COCYCLE.VACUOUS both arrive at 'can L codewords be in general position for Schubert-type intersections', and here the same parameter reappears as the dimension of the difference space. Bounding d for lists of RS[F, mu_n, k] closes the lower end, and it is the same open problem now with a stated exchange rate: ONE FACTOR OF (n-z)/(n-e-z) PER DIMENSION. This is the first bound in the directory that is both past Johnson and applies to configurations that are not lines",
+      "lean": [
+        "Proxigap/Domain/Thin.lean: Thin, thin_one_of_line, card_le_of_thin, card_le_of_thin_line. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "OCCUPANCY.PAST.JOHNSON",
+          "kind": "builds-on"
+        },
+        {
+          "to": "CONCENTRATION.GHOST.WITNESS",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

@@ -919,6 +919,47 @@ evaluation on `μ_n` is `B` evaluations on `μ_d` twisted by `x^a`. That twist i
 precisely why the block structure resists being used as a product, and why the
 folding recursion loses a factor of two in the radius rather than being exact.
 
+### Beating the ghost: the occupancy recurses on dimension
+
+**Answered 2026-07-28** by `Proxigap/Domain/Thin.lean`. One ghost was already
+beaten — the spread family is a line, and `card_le_of_line` handles lines to
+`δ_min`. What was open is configurations built from *several* ghosts.
+
+The recursion: at a point `x` outside the common zero set, an agreement class
+consists of codewords all taking the same value at `x`, so **all their differences
+vanish at `x`** — the class's difference space sits inside a hyperplane of the
+original. A class is a configuration of *one lower dimension*, and the occupancy
+at `x` is bounded by the maximum list size one dimension down.
+
+```text
+  Thin Λ Z 0        =  |Λ| ≤ 1
+  Thin Λ Z (d+1)    =  every class off Z is Thin … d
+  thin_one_of_line     a line is Thin … 1
+  card_le_of_thin      |Λ|·(n − e − z)^d ≤ (n − z)^d
+  card_le_of_thin_line d = 1 recovers the line bound
+```
+
+Purely combinatorial — no linear algebra in the definition — and **no Johnson
+radius**: finite whenever `e + z < n`, i.e. with `z ≤ k−1` for every `e < d_min`.
+
+**What it buys.** At `ρ = 1/2`, `δ = 0.4`, `z = k−1` the ratio is `5`, so `L ≤ 5^d`
+and the challenge budget `2^128` is met for every configuration of **dimension
+`d ≤ 55`** — at a radius where Johnson is vacuous. This is the first bound here
+that is both past Johnson *and* applies to configurations that are not lines.
+
+**What it costs.** `d ≤ min(|Λ|−1, k)` is unbounded in general, so the recursion
+is self-referential at large `L` and does not close on its own. The bound is
+conditional on dimension.
+
+**And the conditional is the higher-order MDS question.** `Ladder.lean` and
+`Cocycle.lean` both arrive at "can `L` codewords be in general position for
+Schubert-type intersections"; the same parameter reappears here as the dimension
+of the difference space. Bounding `d` closes the lower end — the same open
+problem, now with a stated exchange rate: **one factor of `(n−z)/(n−e−z)` per
+dimension.**
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
