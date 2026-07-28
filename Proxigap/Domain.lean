@@ -19,6 +19,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── MCA   the OTHER challenge: counting cap + spike attack  [G-MCA]
       │           └── MCAGrid  the grid repair on the MCA side    [G-TRANSCRIPTION]
       ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
+      │     └── Descent  the DIVISOR LATTICE: lists monotone along x ↦ x^d  [DESCENT.DIVISOR.MONOTONE]
       ├── BlockPacking  packing on any sub-arena, and why blocks lose      [G-CAPREACH]
       ├── Terwilliger  the BASE-POINTED frame: sphere profile, two facets  [G-TERWILLIGER]
       │     └── Coupling  the facet that COUPLES spheres, and its no-go   [G-TERWILLIGER]
@@ -96,6 +97,7 @@ import Proxigap.Domain.Sandwich
 import Proxigap.Domain.DualSweep
 import Proxigap.Domain.PerCode
 import Proxigap.Domain.Tower
+import Proxigap.Domain.Descent
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Capacity
 import Proxigap.Domain.Threshold
