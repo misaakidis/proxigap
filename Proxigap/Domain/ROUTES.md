@@ -113,6 +113,32 @@ adversarial sets, `jf < j` is true and the proof must consume crystallinity; if
 it is `O(1)`, R1 dies here and the death is the same one `fold_descent.md`
 recorded for the fibre object.
 
+**MEASURED VERDICT (2026-07-28, `experiments/antipodal_excess.py`): the
+crystallinity is ABSENT — R1 as a crystallinity route is dead.** The
+measurement upgraded the criterion honestly: literal `Θ(n)` is vacuous (any
+`agr = Θ(n)` set gives it); the true null is the exact hypergeometric
+expectation `E[X]_random = agr(agr−1)/(2(n−1)) − max(0, agr − n/2)` for a
+uniformly random subset of the same size. Result: real RS agreement sets
+match chance to within **1–3 % at every scale (n = 8, 16 exhaustive; 32
+sampled), every category (random, codeword+noise, coset, and — decisively —
+antipodally symmetric and antisymmetric received words), and every anchor**.
+`X/X_max` sits flat at 0.42–0.48, never approaching the crystalline ceiling.
+Real RS lists carry zero measurable antipodal clustering beyond coin-flip.
+
+What survives, exactly: chance-level `X` gives `|Both| ≈ agr²/2n`, i.e.
+**relative agreement SQUARES per fold level** — `1−δ_f = (1−δ)²`. That is
+the √-loss law again: the same degradation that killed the [GCXK25] bridge
+(`GCXK25.BRIDGE.DEAD.TWICE`) reappears as the *typical* behavior of the
+fold. Three costumes, one wall: the naive product bound (fibre object), the
+√-bridge (GCXK25), and now the chance-level fold — everything sub-capacity
+meets the square. The one unexamined thread: the per-level gain over the
+trivial bound is `j²/2n` (folded error `j(1 − j/2n)` vs `j`), and whether
+compounding that gain down the 2-adic tower buys anything at all is a
+five-line exact computation nobody has run — but no measured mechanism
+supports better-than-chance coupling, so expectations should be low. The
+2-adic induction machinery (Fold.lean, FoldCoupling.lean) remains sound and
+PROVED; what died is the hypothesis that would have fed it.
+
 ## R2 — Equivariant genericity by rungs (list challenge, upper half)
 
 The ST20 ladder decomposes the window into ~127 rung statements; each rung is
