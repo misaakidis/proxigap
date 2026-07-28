@@ -4066,6 +4066,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "DEPTH.DIMENSION.SHARP": {
+      "id": "DEPTH.DIMENSION.SHARP",
+      "statement": "THE DIMENSION IS BOUNDED BY d + z <= k, SHARPLY, AND FEEDING IT BACK REPRODUCES THE PACKING BOUND EXACTLY. THIN.DIMENSION.RECURSION left one parameter, the dimension d of the list's difference space W, at one factor of (n-z)/(n-e-z) per dimension. THE BOUND AND ITS ONE-LINE REASON: every element of W vanishes on the common zero set Z(W), so W is contained in the degree-<k polynomials divisible by prod_{x in Z(W)} (X - x), a space of dimension k - z with z = |Z(W)|. Hence d + z <= k: the dimension and the exceptional set trade off exactly and their sum is the code's dimension. COMBINATORIALLY, WITH NO LINEAR ALGEBRA: formalising dim would need submodules and finrank, and the same content is available by peeling PROVIDED THE PEELED POINT JOINS THE EXCEPTIONAL SET - otherwise the recursion stalls, since after peeling at x every survivor already agrees at x and peeling there again does nothing. ThinI is Thin with that fix, and thinI_of_agree is the dimension bound: if Lambda is a set of codewords all agreeing on Z then ThinI Lambda Z (k - |Z|), by induction on k - |Z| with base case |Z| >= k where two codewords agreeing on k points are equal (Concentration.eq_of_agree_on_block). thinI_of_rsCode is the case Z empty: EVERY list of codewords is k-thin, with no hypothesis beyond membership in the code",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "sharp bound on the dimension of the difference space, in peeling form",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "THE ANSWER IS SHARP AND IT GIVES BACK EXACTLY WHAT WE ALREADY HAD - A NEGATIVE RESULT ABOUT THE ROUTE AND A POSITIVE ONE ABOUT THE PICTURE. Running the recursion at depth k - z with the exceptional set growing by one per level gives |Lambda| <= prod_{i=0}^{k-z-1} (n - z - i)/(n - e - z - i), and at z = 0 that telescopes to |Lambda| <= C(n,k)/C(n-e,k), which is EXACTLY WorstCase.listSize_mul_choose_le, the packing bound this directory started from. Numerically at rho = 1/2 and delta = 0.4 both read 2^{0.61n}. So the occupancy recursion and the packing bound are THE SAME BOUND reached from two sides - one peeling coordinates, the other counting k-subsets - and the unconditional dimension bound d <= k is exactly strong enough to return what we had and no more. WHAT SURVIVES: THIN.DIMENSION.RECURSION's conditional L <= 5^d at delta = 0.4 is genuinely past Johnson (0.2929) and applies to configurations that are not lines; to gain unconditionally one needs d much smaller than k for the SPECIFIC configurations that arise, which is the higher-order MDS question that ST20.LADDER.L2.UNTESTABLE and COCYCLE.VACUOUS reach independently. The exchange rate is now fully explicit: one factor of (n-z)/(n-e-z) per dimension, and k - z dimensions available",
+      "lean": [
+        "Proxigap/Domain/Depth.lean: ThinI, thinI_of_agree, thinI_of_rsCode. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "THIN.DIMENSION.RECURSION",
+          "kind": "builds-on"
+        },
+        {
+          "to": "CONCENTRATION.GHOST.WITNESS",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

@@ -2592,6 +2592,31 @@ The habit: when a construction defeats your bound, look at what the construction
 *spends*. Here the collapse buys the adversary a large class and costs him a
 dimension, and the bound that survives is the one graded by what he spent.
 
+### Two bounds that looked different were the same bound
+
+I chased the occupancy route for four modules — separation, thinness, dimension —
+and when I finally bounded the last free parameter (`d + z ≤ k`, sharp, one line:
+everything in the difference space vanishes on the common zero set) and fed it
+back, the recursion telescoped to `C(n,k)/C(n−e,k)`. That is `WorstCase`, the
+packing bound this directory opened with. Same number, `2^{0.61n}` at `ρ = 1/2`,
+`δ = 0.4`.
+
+The two derivations look nothing alike: one peels coordinates one at a time and
+tracks a growing exceptional set; the other counts `k`-subsets of agreement sets
+and uses disjointness. They are the same bound.
+
+That is worth more than another failed improvement, because it says where the
+slack *isn't*. Both routes spend exactly `k` units of information — the code's
+dimension — and neither can spend less without extra hypotheses. The conditional
+version (`L ≤ 5^d` at `δ = 0.4`, past Johnson) is real and survives; what is
+refuted is the hope that the occupancy framing was a *different* bound rather
+than a different derivation.
+
+The habit: when a new route reproduces an old number exactly, do not treat the
+coincidence as a check — treat it as a theorem about the route, and record which
+resource both routes are spending. Here it is the dimension `k`, and every
+unconditional bound in this directory pays it in full.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

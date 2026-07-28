@@ -960,6 +960,53 @@ dimension.**
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
+### Bounding the dimension: `d + z ≤ k`, sharp — and it gives back packing
+
+**Answered 2026-07-28** by `Proxigap/Domain/Depth.lean`. Every element of the
+difference space `W` vanishes on `Z(W)`, so `W` lies in the degree-`<k`
+polynomials divisible by `∏_{x∈Z(W)}(X−x)` — dimension `k − z`. Hence
+
+```text
+        d + z  ≤  k .
+```
+
+Dimension and exceptional set trade off exactly, and their sum is the code's
+dimension.
+
+**Combinatorially**, with no `finrank`: peel, but let the peeled point **join**
+the exceptional set — otherwise the recursion stalls, since every survivor of a
+peel at `x` already agrees at `x`.
+
+```text
+  ThinI Λ Z d          Thin, with the peeled point retained
+  thinI_of_agree       codewords agreeing on Z are ThinI Λ Z (k − |Z|)
+  thinI_of_rsCode      every list of codewords is ThinI Λ ∅ k
+```
+
+**And feeding it back gives exactly what we already had.** At depth `k − z` with
+the exceptional set growing by one per level,
+
+```text
+        |Λ| ≤ ∏_{i=0}^{k−z−1} (n − z − i)/(n − e − z − i) ,
+```
+
+which at `z = 0` telescopes to `|Λ| ≤ C(n,k)/C(n−e,k)` — **exactly**
+`WorstCase.listSize_mul_choose_le`. Numerically at `ρ = 1/2`, `δ = 0.4` both read
+`2^{0.61n}`.
+
+So the occupancy recursion and the packing bound are **the same bound**, reached
+from two sides: one peels coordinates, the other counts `k`-subsets. The
+unconditional dimension bound is exactly strong enough to return what we had and
+no more.
+
+**What survives.** `Thin.lean`'s conditional `L ≤ 5^d` at `δ = 0.4` is genuinely
+past Johnson and applies to configurations that are not lines. Gaining
+*unconditionally* needs `d ≪ k` for the specific configurations that arise —
+the higher-order MDS question again, now with a fully explicit exchange rate:
+**one factor of `(n−z)/(n−e−z)` per dimension, and `k − z` dimensions available.**
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
