@@ -56,6 +56,68 @@ For `4 ∣ n` the only integer in `[(n−1)/4, n/4]` compatible with both is
 squeeze needs only **two** codewords, not three — the third member of the rung-2
 family is what makes the configuration a *violation*, not what pins `m`.
 
+## 3. The convolution pairing — which pairing carries the fold
+
+The `x^k` twist is not wrong, it belongs to a different pairing.  Under the
+**group-canonical** pairing `⟨u,v⟩' = Σ_x u(x)·v(x⁻¹)` (`convPairing`, with
+inversion `x ↦ x^{n−1}` supplied by `Smooth.invPt`), monomial orthogonality reads
+`n ∣ i − j` instead of `n ∣ i + j`, and
+
+```text
+        RS[μ_n, k]^{⊥'}  =  x^k · RS[μ_n, n − k]     (conv_dual_RSCode)
+```
+
+whose `k = n/2` case (`conv_isodual_half`) twists by exactly the **fold
+character** `χ(x) = x^{n/2}`.  So Law 3's "the fold is the duality" is a theorem
+**with its pairing named**: the fold character is the group-canonical isoduality
+twist, and the coordinate character `x` is the standard-bilinear one.  The two
+are machine-checked side by side, and `not_dual_twist_pow` certifies that they
+are genuinely different.
+
+## 4. The Fourier operator has order 4
+
+`dft c j = Σ_{i<n} c_i g^{ij}` satisfies `F² = n·(reflection)` (`dft_dft`) and
+`F⁴ = n²·id` (`dft_iterate_four`), so its eigenvalues lie in `√n · μ_4`.  The
+proof is nothing but `psum_pts_of_dvd`/`psum_pts_of_not_dvd` — the same
+geometric-sum identity as the duality.  This is the "why 4" resonance: the
+self-dual point of the transform carries a `μ_4`, and the rung-2 family is
+labelled by exactly that `μ_4`.
+
+## 5. The sliver, pinned to its bit
+
+`2^123 < C(127,64) < 2^124` (`two_pow_123_lt_choose`, `choose_lt_two_pow_124`),
+hence
+
+```text
+        2^4 · C(127,64)  <  2^128  <  2^5 · C(127,64)     (sliver_between_four_and_five_bits)
+```
+
+— the prize budget shortfall is strictly between **4 and 5 bits**, kernel-checked,
+with no 39-digit numeral ever evaluated.  The route is two Wallis-type induction
+bounds on the central binomial:
+
+```text
+        (2n+1)·C(2n,n)²  ≤  16^n            (centralBinom_sq_le)
+        5·16^n  ≤  4(4n+1)·C(2n,n)²         (five_mul_le_centralBinom_sq)
+```
+
+together with `C(128,64) = 2·C(127,64)`.  **The sharpening matters**: the
+textbook `16^n ≤ (4n+1)·C(2n,n)²` — which is the *best* bound of the whole family
+`(an+b)·C² ≥ 16^n`, since the induction forces `a ≥ 4b` and `b ≥ 1` — gives only
+`C(127,64) > 2^122.997`, missing `2^123` by three thousandths of a bit.  The
+factor `5/4` is the `n = 1` slack of the same induction, and it closes the gap.
+That near-miss is itself the sliver: the gap between the inductive constant `4`
+and the true Gaussian constant `π`.
+
+## 6. The participation-ratio pin
+
+`overlap_le_participation`: for a list of `RS[F,L,k]` codewords carrying a
+probability weighting `μ`, the position-averaged two-replica overlap obeys
+`E_x Q_x ≤ ρ + (1 − ρ)·Y` with `ρ = (k−1)/|L|` and `Y = Σ_c μ(c)²` the
+participation ratio.  Diagonal contributes `Y` at agreement `1`, every
+off-diagonal pair is capped at `ρ` by the pair bound.  The expression is
+symmetric in `ρ ↔ Y`.
+
 Standard axioms; zero `sorry`; no `native_decide`.
 
 *corpus: `DEEP.BIRTHDAY.PREFACTOR` (the structure note), `RUNG2.FALSE.PRIZE.SCALE`.*
@@ -85,6 +147,20 @@ def twistCode (χ : ↥L → F) (C : Set (↥L → F)) : Set (↥L → F) :=
 
 /-- The coordinate character `x ↦ x`, the twist that realizes isoduality. -/
 def coordChar : ↥L → F := fun x => (x : F)
+
+/-- The character `x ↦ x^k`.  At `k = n/2` on a smooth domain this is the **fold
+character**, the unique nontrivial ℚ-rational character of `μ_{2^v}`. -/
+def powChar (k : ℕ) : ↥L → F := fun x => (x : F) ^ k
+
+/-- The **group-canonical (convolution) pairing** `⟨u,v⟩' = Σ_x u(x)·v(x⁻¹)`,
+taking the inversion of the index group as a parameter.  This is the pairing
+that makes `F^{μ_n}` the group algebra of `μ_n`: it is the one under which
+convolution is adjoint to pointwise multiplication. -/
+def convPairing (inv : ↥L → ↥L) (u v : ↥L → F) : F := ∑ x : ↥L, u x * v (inv x)
+
+/-- The dual with respect to the convolution pairing. -/
+def convDualCode (inv : ↥L → ↥L) (C : Set (↥L → F)) : Set (↥L → F) :=
+  {v | ∀ u ∈ C, convPairing inv u v = 0}
 
 end Proxigap
 
@@ -345,9 +421,174 @@ theorem isodual_half (hv : 1 ≤ D.v) :
   have h := D.dual_RSCode (k := D.n / 2) (by omega) (by omega)
   rwa [hhalf] at h
 
+/-! ## 5. The convolution pairing: the fold character is the group-canonical twist -/
+
+/-- The domain is closed under taking powers (it is a group). -/
+theorem pow_mem_of_mem {x : F} (hx : x ∈ D.pts) (r : ℕ) : x ^ r ∈ D.pts := by
+  obtain ⟨j, -, rfl⟩ := Finset.mem_image.mp hx
+  rw [← pow_mul]
+  exact D.pow_mem_pts _
+
+/-- Inversion on the domain, `x⁻¹ = x^{n−1}`, as a map of `μ_n` to itself. -/
+def invPt (x : ↥D.pts) : ↥D.pts := ⟨(x : F) ^ (D.n - 1), D.pow_mem_of_mem x.2 _⟩
+
+@[simp] theorem coe_invPt (x : ↥D.pts) :
+    ((D.invPt x : ↥D.pts) : F) = (x : F) ^ (D.n - 1) := rfl
+
+/-- `x^{i(n−1)} = x^{n−i}`: the exponent `n − 1` really is `−1` on `μ_n`. -/
+theorem pow_inv_pow {x : F} (hx : x ∈ D.pts) {i : ℕ} (hi : i ≤ D.n) :
+    x ^ ((D.n - 1) * i) = x ^ (D.n - i) := by
+  have hx0 : x ≠ 0 := D.ne_zero_of_mem hx
+  have hn1 : D.n - 1 + 1 = D.n := Nat.succ_pred_eq_of_pos D.n_pos
+  have h1 : x ^ ((D.n - 1) * i) * x ^ i = 1 := by
+    rw [← pow_add]
+    have he : (D.n - 1) * i + i = D.n * i := by
+      calc (D.n - 1) * i + i = (D.n - 1 + 1) * i := by ring
+        _ = D.n * i := by rw [hn1]
+    rw [he, pow_mul, D.pow_eq_one_of_mem hx, one_pow]
+  have h2 : x ^ (D.n - i) * x ^ i = 1 := by
+    rw [← pow_add, Nat.sub_add_cancel hi, D.pow_eq_one_of_mem hx]
+  exact mul_right_cancel₀ (pow_ne_zero i hx0) (h1.trans h2.symm)
+
+/-- Inversion is an involution of the domain. -/
+theorem invPt_invPt (x : ↥D.pts) : D.invPt (D.invPt x) = x := by
+  refine Subtype.ext ?_
+  rw [coe_invPt, coe_invPt, ← pow_mul, D.pow_inv_pow x.2 (Nat.sub_le _ _)]
+  have : D.n - (D.n - 1) = 1 := by have := D.n_pos; omega
+  rw [this, pow_one]
+
+theorem invPt_bijective : Function.Bijective D.invPt :=
+  Function.Involutive.bijective D.invPt_invPt
+
+/-- The convolution pairing, with the inversion moved onto `u`. -/
+theorem convPairing_swap (u v : ↥D.pts → F) :
+    Proxigap.convPairing D.invPt u v = ∑ y : ↥D.pts, u (D.invPt y) * v y :=
+  (Fintype.sum_bijective D.invPt D.invPt_bijective _ _
+    (fun y => by rw [D.invPt_invPt y])).symm
+
+/-- **The convolution pairing with the monomial `x^i` reads off the coefficient
+`i` itself** — the mirror of `sum_pow_mul_eval_eq`, and the whole reason the
+`x^k` twist is the group-canonical one. -/
+theorem conv_monomial {i : ℕ} (hi : i < D.n) {P : Polynomial F}
+    (hP : P.degree < (D.n : WithBot ℕ)) {v : ↥D.pts → F}
+    (hv : ∀ x : ↥D.pts, v x = P.eval (x : F)) :
+    ∑ y : ↥D.pts, ((D.invPt y : ↥D.pts) : F) ^ i * v y = (D.n : F) * P.coeff i := by
+  have hstep : ∀ y : ↥D.pts,
+      ((D.invPt y : ↥D.pts) : F) ^ i * v y = (y : F) ^ (D.n - i) * v y := by
+    intro y
+    rw [coe_invPt, ← pow_mul, D.pow_inv_pow y.2 (le_of_lt hi)]
+  rw [Finset.sum_congr rfl fun y _ => hstep y,
+    show (∑ y : ↥D.pts, (y : F) ^ (D.n - i) * v y)
+        = ∑ z ∈ D.pts, z ^ (D.n - i) * P.eval z from
+      D.pairing_eq_sum (u := fun y : ↥D.pts => (y : F) ^ (D.n - i)) (v := v)
+        (G := fun z => z ^ (D.n - i) * P.eval z) (fun y => by rw [hv y])]
+  rcases Nat.eq_zero_or_pos i with rfl | hipos
+  · rw [Nat.sub_zero, Finset.sum_congr rfl fun y hy => by
+      rw [D.pow_eq_one_of_mem hy, one_mul]]
+    exact D.sum_eval hP
+  · rw [D.sum_pow_mul_eval_eq (by omega) (by omega) hP]
+    congr 2
+    omega
+
+/-- **ISODUALITY VIA THE FOLD CHARACTER.**  Under the group-canonical pairing
+`⟨u,v⟩' = Σ_x u(x)·v(x⁻¹)`, monomials are orthogonal exactly when `n ∤ i − j`, so
+
+```text
+        RS[F, μ_n, k]^{⊥'}  =  x^k · RS[F, μ_n, n − k] .
+```
+
+This is the `x^k` twist that **fails** for the standard pairing
+(`not_dual_twist_pow`): the two isodualities are genuinely different, and the
+`x^k` form belongs to the convolution pairing — the one that makes `F^{μ_n}` the
+group algebra of `μ_n`. -/
+theorem conv_dual_RSCode {k : ℕ} (hk0 : 0 < k) (hk : k ≤ D.n) :
+    Proxigap.convDualCode D.invPt (Proxigap.RSCode F D.pts k)
+      = Proxigap.twistCode (Proxigap.powChar k) (Proxigap.RSCode F D.pts (D.n - k)) := by
+  ext v
+  constructor
+  · -- `⊆`
+    intro hv
+    obtain ⟨p, hdeg, hpv⟩ := D.exists_poly v
+    have hlow : ∀ i : ℕ, i < k → p.coeff i = 0 := by
+      intro i hik
+      have hmem : (fun x : ↥D.pts => (x : F) ^ i) ∈ Proxigap.RSCode F D.pts k :=
+        ⟨Polynomial.X ^ i, by rw [Polynomial.degree_X_pow]; exact_mod_cast hik,
+          fun x => by simp⟩
+      have h := hv _ hmem
+      rw [D.convPairing_swap, D.conv_monomial (by omega) hdeg hpv] at h
+      exact (mul_eq_zero.mp h).resolve_left D.natCast_n_ne_zero
+    obtain ⟨q, hq⟩ : Polynomial.X ^ k ∣ p := Polynomial.X_pow_dvd_iff.mpr hlow
+    have hqdeg : q.degree < ((D.n - k : ℕ) : WithBot ℕ) := by
+      rw [Polynomial.degree_lt_iff_coeff_zero]
+      intro j hj
+      have hjk : D.n ≤ j + k := by
+        have : D.n - k ≤ j := by exact_mod_cast hj
+        omega
+      have hz := Polynomial.coeff_eq_zero_of_degree_lt
+        (lt_of_lt_of_le hdeg (by exact_mod_cast hjk) : p.degree < ((j + k : ℕ) : WithBot ℕ))
+      rwa [hq, Polynomial.coeff_X_pow_mul] at hz
+    refine ⟨fun x => q.eval (x : F), ⟨q, hqdeg, fun x => rfl⟩, ?_⟩
+    funext x
+    show Proxigap.powChar k x * q.eval (x : F) = v x
+    rw [Proxigap.powChar, hpv x, hq, Polynomial.eval_mul, Polynomial.eval_pow,
+      Polynomial.eval_X]
+  · -- `⊇`
+    rintro ⟨w, ⟨q, hq, hwq⟩, rfl⟩ u ⟨p, hp, hpu⟩
+    set P : Polynomial F := Polynomial.X ^ k * q with hPdef
+    have hPlow : ∀ i : ℕ, i < k → P.coeff i = 0 :=
+      fun i hik => Polynomial.X_pow_dvd_iff.mp ⟨q, hPdef⟩ i hik
+    have hPdeg : P.degree < (D.n : WithBot ℕ) := by
+      rw [Polynomial.degree_lt_iff_coeff_zero]
+      intro j hj
+      have hjn : D.n ≤ j := by exact_mod_cast hj
+      rcases lt_or_ge j k with hjk | hjk
+      · exact hPlow j hjk
+      · obtain ⟨d, rfl⟩ : ∃ d, j = d + k := ⟨j - k, by omega⟩
+        rw [hPdef, Polynomial.coeff_X_pow_mul]
+        exact Polynomial.coeff_eq_zero_of_degree_lt
+          (lt_of_lt_of_le hq (by exact_mod_cast (by omega : D.n - k ≤ d)))
+    have hPv : ∀ x : ↥D.pts, Proxigap.powChar k x * w x = P.eval (x : F) := by
+      intro x
+      rw [Proxigap.powChar, hwq x, hPdef, Polynomial.eval_mul, Polynomial.eval_pow,
+        Polynomial.eval_X]
+    have hnat : p.natDegree < k := by
+      rcases eq_or_ne p 0 with rfl | hp0
+      · simpa using hk0
+      · exact (Polynomial.natDegree_lt_iff_degree_lt hp0).mpr hp
+    rw [D.convPairing_swap]
+    have hexp : ∀ y : ↥D.pts,
+        u (D.invPt y) * (Proxigap.powChar k y * w y)
+          = ∑ i ∈ Finset.range k,
+              p.coeff i * (((D.invPt y : ↥D.pts) : F) ^ i
+                * (Proxigap.powChar k y * w y)) := by
+      intro y
+      rw [hpu (D.invPt y), Polynomial.eval_eq_sum_range' hnat, Finset.sum_mul]
+      exact Finset.sum_congr rfl fun i _ => by ring
+    rw [Finset.sum_congr rfl fun y _ => hexp y, Finset.sum_comm]
+    refine Finset.sum_eq_zero fun i hi => ?_
+    rw [← Finset.mul_sum, D.conv_monomial (by have := Finset.mem_range.mp hi; omega) hPdeg hPv,
+      hPlow i (Finset.mem_range.mp hi), mul_zero, mul_zero]
+
+/-- **The prize code is isodual for the fold character.**  At `k = n/2` on a
+smooth domain of depth `v ≥ 1`, the convolution dual of `RS[F, μ_n, n/2]` is
+`χ · RS[F, μ_n, n/2]` with `χ(x) = x^{n/2}` — the **fold character**.  Together
+with `isodual_half` this is Law 3's "the fold is the duality", with its pairing
+named: it is the group-canonical one, not the standard bilinear one. -/
+theorem conv_isodual_half (hv : 1 ≤ D.v) :
+    Proxigap.convDualCode D.invPt (Proxigap.RSCode F D.pts (D.n / 2))
+      = Proxigap.twistCode (Proxigap.powChar (D.n / 2)) (Proxigap.RSCode F D.pts (D.n / 2)) := by
+  have heven : 2 ∣ D.n := by
+    rw [Smooth.n]; exact dvd_pow_self 2 (by omega)
+  have hn2 : 2 ≤ D.n := by
+    rw [Smooth.n]
+    calc (2 : ℕ) = 2 ^ 1 := (pow_one 2).symm
+      _ ≤ 2 ^ D.v := Nat.pow_le_pow_right (by norm_num) hv
+  have h := D.conv_dual_RSCode (k := D.n / 2) (by omega) (by omega)
+  rwa [show D.n - D.n / 2 = D.n / 2 by omega] at h
+
 end Smooth
 
-/-! ## 5. The squeeze: metric wall meets algebraic wall -/
+/-! ## 6. The squeeze: metric wall meets algebraic wall -/
 
 section Squeeze
 
@@ -463,5 +704,332 @@ theorem squeeze_rs {m : ℕ} (hm : 0 < m) (h4 : 4 ∣ L.card) (halg : 4 * m ≤ 
   exact squeeze_m_eq h4 (squeeze_metric hm hQ hne hdeg hdc hdc') halg
 
 end Squeeze
+
+/-! ## 7. The participation-ratio pin -/
+
+section Participation
+
+variable {F : Type*} [Field F] [DecidableEq F] {L : Finset F}
+
+/-- Two distinct codewords of `RS[F, L, k]` agree in at most `k − 1` positions. -/
+theorem card_agree_le_of_mem_rs {k : ℕ} {c c' : ↥L → F}
+    (hc : c ∈ Proxigap.RSCode F L k) (hc' : c' ∈ Proxigap.RSCode F L k) (hne : c ≠ c') :
+    (Finset.univ.filter fun x : ↥L => c x = c' x).card ≤ k - 1 := by
+  obtain ⟨p, hp, hpc⟩ := hc
+  obtain ⟨p', hp', hpc'⟩ := hc'
+  have hQ : ∀ x : ↥L, c x - c' x = (p - p').eval (x : F) := by
+    intro x; rw [Polynomial.eval_sub, ← hpc x, ← hpc' x]
+  have hQ0 : p - p' ≠ 0 := by
+    intro h
+    refine hne (funext fun x => ?_)
+    have hx := hQ x
+    rw [h, Polynomial.eval_zero, sub_eq_zero] at hx
+    exact hx
+  refine card_agree_le_of_degree hQ hne ?_
+  refine le_trans Polynomial.degree_le_natDegree ?_
+  have hlt : (p - p').natDegree < k :=
+    (Polynomial.natDegree_lt_iff_degree_lt hQ0).mpr
+      (lt_of_le_of_lt (Polynomial.degree_sub_le _ _) (max_lt hp hp'))
+  exact_mod_cast Nat.le_sub_one_of_lt hlt
+
+/-- **THE PARTICIPATION-RATIO PIN.**  Let `Λ` be a list of codewords of
+`RS[F, L, k]` carrying a probability weighting `μ`.  The position-averaged
+two-replica overlap is pinned by the pair bound `κ = k − 1` and by the
+**participation ratio** `Y = Σ_c μ(c)²` alone:
+
+```text
+        E_x Q_x  ≤  ρ + (1 − ρ)·Y ,        ρ = (k − 1)/|L| ,
+```
+
+where `Q_x = Σ_{c,c'} μ(c)μ(c')·[c(x) = c'(x)]`.  (Equivalently
+`Y + (1 − Y)·ρ` — the expression is symmetric in `ρ ↔ Y`.)  The whole content is
+the diagonal/off-diagonal split: the diagonal contributes `Y` at agreement `1`,
+and every off-diagonal pair is capped at `ρ` by `card_agree_le_of_mem_rs`.  In
+particular a list with no dominant codeword (`Y → 0`) has overlap `≤ ρ`, and the
+overlap can only approach `1` by concentrating the weight. -/
+theorem overlap_le_participation {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ L.card) (hL : 0 < L.card)
+    {Λ : Finset (↥L → F)} (hΛ : ∀ c ∈ Λ, c ∈ Proxigap.RSCode F L k)
+    {μ : (↥L → F) → ℚ} (hμ0 : ∀ c, 0 ≤ μ c) (hμ1 : ∑ c ∈ Λ, μ c = 1) :
+    (∑ x : ↥L, ∑ c ∈ Λ, ∑ c' ∈ Λ, (if c x = c' x then μ c * μ c' else 0))
+        / (L.card : ℚ)
+      ≤ ((k - 1 : ℕ) : ℚ) / (L.card : ℚ)
+        + (1 - ((k - 1 : ℕ) : ℚ) / (L.card : ℚ)) * ∑ c ∈ Λ, (μ c) ^ 2 := by
+  classical
+  set n : ℚ := (L.card : ℚ) with hn
+  set κ : ℚ := ((k - 1 : ℕ) : ℚ) with hκ
+  set Y : ℚ := ∑ c ∈ Λ, (μ c) ^ 2 with hY
+  have hn0 : (0 : ℚ) < n := by rw [hn]; exact_mod_cast hL
+  have hκn : κ ≤ n := by
+    rw [hκ, hn]; exact_mod_cast (by omega : k - 1 ≤ L.card)
+  -- reorganize the triple sum by pairs
+  have hswap : (∑ x : ↥L, ∑ c ∈ Λ, ∑ c' ∈ Λ, (if c x = c' x then μ c * μ c' else 0))
+      = ∑ c ∈ Λ, ∑ c' ∈ Λ,
+          (μ c * μ c') * ((Finset.univ.filter fun x : ↥L => c x = c' x).card : ℚ) := by
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [Finset.sum_comm]
+    refine Finset.sum_congr rfl fun c' _ => ?_
+    rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+    ring
+  -- termwise: diagonal is exact, off-diagonal is capped by `κ`
+  have hterm : ∀ c ∈ Λ, ∀ c' ∈ Λ,
+      (μ c * μ c') * ((Finset.univ.filter fun x : ↥L => c x = c' x).card : ℚ)
+        ≤ (μ c * μ c') * κ + (if c = c' then (μ c) ^ 2 * (n - κ) else 0) := by
+    intro c hc c' hc'
+    by_cases hcc : c = c'
+    · subst hcc
+      have hall : (Finset.univ.filter fun x : ↥L => c x = c x) = Finset.univ := by simp
+      rw [if_pos rfl, hall, Finset.card_univ, Fintype.card_coe, ← hn]
+      exact le_of_eq (by ring)
+    · rw [if_neg hcc, add_zero]
+      have hagr : ((Finset.univ.filter fun x : ↥L => c x = c' x).card : ℚ) ≤ κ := by
+        rw [hκ]
+        exact_mod_cast card_agree_le_of_mem_rs (hΛ c hc) (hΛ c' hc') hcc
+      exact mul_le_mul_of_nonneg_left hagr (mul_nonneg (hμ0 c) (hμ0 c'))
+  -- evaluate the majorant
+  have hdouble : ∑ c ∈ Λ, ∑ c' ∈ Λ, μ c * μ c' = 1 := by
+    rw [← Finset.sum_mul_sum, hμ1]; ring
+  have hmaj : ∑ c ∈ Λ, ∑ c' ∈ Λ,
+      ((μ c * μ c') * κ + (if c = c' then (μ c) ^ 2 * (n - κ) else 0)) = κ + (n - κ) * Y := by
+    have hsplit : ∀ c ∈ Λ, ∑ c' ∈ Λ,
+        ((μ c * μ c') * κ + (if c = c' then (μ c) ^ 2 * (n - κ) else 0))
+          = (∑ c' ∈ Λ, (μ c * μ c') * κ) + (μ c) ^ 2 * (n - κ) := by
+      intro c hc
+      rw [Finset.sum_add_distrib, Finset.sum_ite_eq Λ c (fun _ => (μ c) ^ 2 * (n - κ)),
+        if_pos hc]
+    rw [Finset.sum_congr rfl hsplit, Finset.sum_add_distrib]
+    have hfac : (∑ c ∈ Λ, ∑ c' ∈ Λ, (μ c * μ c') * κ)
+        = (∑ c ∈ Λ, ∑ c' ∈ Λ, μ c * μ c') * κ := by
+      rw [Finset.sum_mul]
+      exact Finset.sum_congr rfl fun c _ => (Finset.sum_mul _ _ _).symm
+    have h1 : ∑ c ∈ Λ, ∑ c' ∈ Λ, (μ c * μ c') * κ = κ := by
+      rw [hfac, hdouble, one_mul]
+    rw [h1, ← Finset.sum_mul, ← hY, mul_comm Y]
+  -- assemble
+  rw [hswap, div_le_iff₀ hn0]
+  have hgoal : (κ / n + (1 - κ / n) * Y) * n = κ + (n - κ) * Y := by
+    field_simp
+  rw [hgoal, ← hmaj]
+  exact Finset.sum_le_sum fun c hc => Finset.sum_le_sum fun c' hc' => hterm c hc c' hc'
+
+end Participation
+
+/-! ## 8. The sliver: the prize budget shortfall, to the bit -/
+
+section Sliver
+
+/-- **Wallis, upper half.**  `(2n+1)·C(2n,n)² ≤ 16^n`, i.e. `C(2n,n) ≤ 4^n/√(2n+1)`.
+Proved by induction from `Nat.succ_mul_centralBinom_succ`; the step is
+`4(2n+3)(2n+1) ≤ 16(n+1)²`, which holds with slack exactly `4`. -/
+theorem centralBinom_sq_le : ∀ n : ℕ, (2 * n + 1) * (Nat.centralBinom n) ^ 2 ≤ 16 ^ n
+  | 0 => by norm_num [Nat.centralBinom]
+  | (n + 1) => by
+    have IH := centralBinom_sq_le n
+    have hrec := Nat.succ_mul_centralBinom_succ n
+    have key : ((n + 1) ^ 2) * ((2 * (n + 1) + 1) * (Nat.centralBinom (n + 1)) ^ 2)
+        ≤ ((n + 1) ^ 2) * 16 ^ (n + 1) := by
+      have e1 : ((n + 1) ^ 2) * ((2 * (n + 1) + 1) * (Nat.centralBinom (n + 1)) ^ 2)
+          = (2 * n + 3) * ((n + 1) * Nat.centralBinom (n + 1)) ^ 2 := by ring
+      rw [e1, hrec]
+      calc (2 * n + 3) * (2 * (2 * n + 1) * Nat.centralBinom n) ^ 2
+          = (4 * (2 * n + 3) * (2 * n + 1)) * ((2 * n + 1) * (Nat.centralBinom n) ^ 2) := by
+            ring
+        _ ≤ (4 * (2 * n + 3) * (2 * n + 1)) * 16 ^ n := Nat.mul_le_mul_left _ IH
+        _ ≤ ((n + 1) ^ 2 * 16) * 16 ^ n := by
+            refine Nat.mul_le_mul_right _ ?_
+            nlinarith
+        _ = ((n + 1) ^ 2) * 16 ^ (n + 1) := by ring
+    exact Nat.le_of_mul_le_mul_left key (by positivity)
+
+/-- **Wallis, lower half, sharpened.**  `5·16^n ≤ 4(4n+1)·C(2n,n)²` for `n ≥ 1`,
+i.e. `C(2n,n) ≥ (√5/2)·4^n/√(4n+1)`.  The unsharpened `16^n ≤ (4n+1)·C(2n,n)²`
+is the best of the family `(an+b)`, and it is **0.003 bits too weak** to place
+`C(127,64)` above `2^123`; the factor `5/4` is the `n = 1` slack of the same
+induction, and it is exactly enough. -/
+theorem five_mul_le_centralBinom_sq {n : ℕ} (hn : 1 ≤ n) :
+    5 * 16 ^ n ≤ 4 * (4 * n + 1) * (Nat.centralBinom n) ^ 2 := by
+  induction n, hn using Nat.le_induction with
+  | base => norm_num [Nat.centralBinom]
+  | succ n hn IH =>
+    have hrec := Nat.succ_mul_centralBinom_succ n
+    have key : ((4 * n + 1) * (n + 1) ^ 2) * (5 * 16 ^ (n + 1))
+        ≤ ((4 * n + 1) * (n + 1) ^ 2)
+            * (4 * (4 * (n + 1) + 1) * (Nat.centralBinom (n + 1)) ^ 2) := by
+      have e1 : ((4 * n + 1) * (n + 1) ^ 2)
+            * (4 * (4 * (n + 1) + 1) * (Nat.centralBinom (n + 1)) ^ 2)
+          = (4 * (4 * n + 5) * (4 * n + 1)) * ((n + 1) * Nat.centralBinom (n + 1)) ^ 2 := by
+        ring
+      rw [e1, hrec]
+      calc ((4 * n + 1) * (n + 1) ^ 2) * (5 * 16 ^ (n + 1))
+          = (80 * (4 * n + 1) * (n + 1) ^ 2) * 16 ^ n := by ring
+        _ ≤ (20 * (4 * n + 5) * (2 * n + 1) ^ 2) * 16 ^ n := by
+            refine Nat.mul_le_mul_right _ ?_
+            nlinarith
+        _ = (4 * (4 * n + 5) * (2 * n + 1) ^ 2) * (5 * 16 ^ n) := by ring
+        _ ≤ (4 * (4 * n + 5) * (2 * n + 1) ^ 2)
+              * (4 * (4 * n + 1) * (Nat.centralBinom n) ^ 2) := Nat.mul_le_mul_left _ IH
+        _ = (4 * (4 * n + 5) * (4 * n + 1))
+              * (2 * (2 * n + 1) * Nat.centralBinom n) ^ 2 := by ring
+    exact Nat.le_of_mul_le_mul_left key (by positivity)
+
+/-- `C(128,64) = 2·C(127,64)`: Pascal plus the symmetry `C(127,63) = C(127,64)`. -/
+theorem centralBinom_sixtyFour : Nat.centralBinom 64 = 2 * Nat.choose 127 64 := by
+  have hmul : (2 * 64 : ℕ) = 128 := by norm_num
+  have h1 : Nat.centralBinom 64 = Nat.choose 128 64 := by rw [Nat.centralBinom, hmul]
+  have h2 : Nat.choose 128 64 = Nat.choose 127 63 + Nat.choose 127 64 := by
+    rw [show (128 : ℕ) = 127 + 1 from rfl, show (64 : ℕ) = 63 + 1 from rfl]
+    exact Nat.choose_succ_succ' 127 63
+  have h3 : Nat.choose 127 63 = Nat.choose 127 64 := by
+    have h := Nat.choose_symm (n := 127) (k := 64) (by norm_num)
+    norm_num at h
+    exact h
+  omega
+
+/-- **The sliver, lower end.**  `2^123 < C(127,64)`, without evaluating the
+39-digit numeral. -/
+theorem two_pow_123_lt_choose : 2 ^ 123 < Nat.choose 127 64 := by
+  rcases Nat.lt_or_ge (2 ^ 123) (Nat.choose 127 64) with h | h
+  · exact h
+  · exfalso
+    have hlow := five_mul_le_centralBinom_sq (n := 64) (by norm_num)
+    rw [centralBinom_sixtyFour] at hlow
+    have hsq : (Nat.choose 127 64) ^ 2 ≤ (2 ^ 123) ^ 2 := Nat.pow_le_pow_left h 2
+    have h1 : 4 * (4 * 64 + 1) * (2 * Nat.choose 127 64) ^ 2 ≤ 4112 * 2 ^ 246 := by
+      calc 4 * (4 * 64 + 1) * (2 * Nat.choose 127 64) ^ 2
+          = 4112 * (Nat.choose 127 64) ^ 2 := by ring
+        _ ≤ 4112 * (2 ^ 123) ^ 2 := Nat.mul_le_mul_left _ hsq
+        _ = 4112 * 2 ^ 246 := by norm_num
+    have h2 : (4112 : ℕ) * 2 ^ 246 < 5 * 16 ^ 64 := by norm_num
+    omega
+
+/-- **The sliver, upper end.**  `C(127,64) < 2^124`. -/
+theorem choose_lt_two_pow_124 : Nat.choose 127 64 < 2 ^ 124 := by
+  rcases Nat.lt_or_ge (Nat.choose 127 64) (2 ^ 124) with h | h
+  · exact h
+  · exfalso
+    have hup := centralBinom_sq_le 64
+    rw [centralBinom_sixtyFour] at hup
+    have hsq : (2 ^ 124) ^ 2 ≤ (Nat.choose 127 64) ^ 2 := Nat.pow_le_pow_left h 2
+    have h1 : (516 : ℕ) * 2 ^ 248 ≤ (2 * 64 + 1) * (2 * Nat.choose 127 64) ^ 2 := by
+      calc (516 : ℕ) * 2 ^ 248 = 516 * (2 ^ 124) ^ 2 := by norm_num
+        _ ≤ 516 * (Nat.choose 127 64) ^ 2 := Nat.mul_le_mul_left _ hsq
+        _ = (2 * 64 + 1) * (2 * Nat.choose 127 64) ^ 2 := by ring
+    have h2 : (16 : ℕ) ^ 64 < 516 * 2 ^ 248 := by norm_num
+    omega
+
+/-- **THE 4.83-BIT SLIVER, PINNED TO ITS BIT.**  The coset family's count at the
+prize grid is `C(127,64)`, and the rung-128 budget is `2^128`; the shortfall
+
+```text
+        2^4 · C(127,64)  <  2^128  <  2^5 · C(127,64)
+```
+
+is strictly between **4 and 5 bits** — the first kernel-checked appearance of the
+Stirling sliver.  Its true value is `128 − log₂ C(127,64) = 4.83…`; the `4.83`
+itself is `log₂ √(π·64/2)`-shaped, i.e. the Gaussian/local-CLT prefactor, which
+is why no exponent-blind tool sees it. -/
+theorem sliver_between_four_and_five_bits :
+    2 ^ 4 * Nat.choose 127 64 < 2 ^ 128 ∧ (2 : ℕ) ^ 128 < 2 ^ 5 * Nat.choose 127 64 := by
+  constructor
+  · calc 2 ^ 4 * Nat.choose 127 64 < 2 ^ 4 * 2 ^ 124 :=
+        mul_lt_mul_of_pos_left choose_lt_two_pow_124 (by norm_num)
+      _ = 2 ^ 128 := by norm_num
+  · calc (2 : ℕ) ^ 128 = 2 ^ 5 * 2 ^ 123 := by norm_num
+      _ < 2 ^ 5 * Nat.choose 127 64 :=
+        mul_lt_mul_of_pos_left two_pow_123_lt_choose (by norm_num)
+
+end Sliver
+
+/-! ## 9. The Fourier operator has order 4 -/
+
+section DFT
+
+variable {F : Type*} [Field F] [DecidableEq F] (D : Smooth F)
+
+namespace Smooth
+
+/-- The domain, summed as an exponent range: `Σ_{j<n} g^{jr} = Σ_{x ∈ μ_n} x^r`. -/
+theorem sum_range_pow_mul (r : ℕ) :
+    ∑ j ∈ Finset.range D.n, D.g ^ (j * r) = psum D.pts r := by
+  rw [psum, Smooth.pts, Finset.sum_image fun a ha b hb h => D.injOn_pow ha hb h]
+  exact Finset.sum_congr rfl fun j _ => by rw [← pow_mul]
+
+/-- Reflection `l ↦ −l` on the index group `ℤ/n`. -/
+def refl (l : ℕ) : ℕ := (D.n - l) % D.n
+
+omit [DecidableEq F] in
+theorem refl_lt {l : ℕ} : D.refl l < D.n := Nat.mod_lt _ D.n_pos
+
+omit [DecidableEq F] in
+@[simp] theorem refl_zero : D.refl 0 = 0 := by simp [Smooth.refl]
+
+omit [DecidableEq F] in
+theorem refl_of_pos {l : ℕ} (hlp : 0 < l) (hl : l < D.n) : D.refl l = D.n - l := by
+  rw [Smooth.refl, Nat.mod_eq_of_lt (by omega)]
+
+omit [DecidableEq F] in
+theorem n_dvd_refl_add {l : ℕ} (hl : l < D.n) : D.n ∣ D.refl l + l := by
+  rcases Nat.eq_zero_or_pos l with rfl | hlp
+  · simp
+  · rw [D.refl_of_pos hlp hl]; exact ⟨1, by omega⟩
+
+omit [DecidableEq F] in
+theorem refl_refl {l : ℕ} (hl : l < D.n) : D.refl (D.refl l) = l := by
+  rcases Nat.eq_zero_or_pos l with rfl | hlp
+  · simp
+  · rw [D.refl_of_pos hlp hl, D.refl_of_pos (by omega) (by omega)]
+    omega
+
+/-- The **discrete Fourier transform** on coefficient vectors, `(Fc)_j = Σ_{i<n} c_i g^{ij}`.
+Only the entries `c_i` with `i < n` are read, so this is the DFT of `ℤ/n`. -/
+noncomputable def dft (c : ℕ → F) : ℕ → F :=
+  fun j => ∑ i ∈ Finset.range D.n, c i * D.g ^ (i * j)
+
+/-- **`F² = n · (reflection)`.**  The whole content is the geometric-sum identity
+`Σ_{j<n} g^{j(i+l)} = n·[n ∣ i+l]`, i.e. `psum_pts_of_dvd`/`psum_pts_of_not_dvd`. -/
+theorem dft_dft (c : ℕ → F) {l : ℕ} (hl : l < D.n) :
+    D.dft (D.dft c) l = (D.n : F) * c (D.refl l) := by
+  have step : ∀ j ∈ Finset.range D.n, D.dft c j * D.g ^ (j * l)
+      = ∑ i ∈ Finset.range D.n, c i * D.g ^ (j * (i + l)) := by
+    intro j _
+    rw [Smooth.dft, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [mul_assoc, ← pow_add]
+    congr 2
+    ring
+  have inner : ∀ i : ℕ, ∑ j ∈ Finset.range D.n, c i * D.g ^ (j * (i + l))
+      = c i * psum D.pts (i + l) := fun i => by
+    rw [← Finset.mul_sum, D.sum_range_pow_mul]
+  rw [Smooth.dft, Finset.sum_congr rfl step, Finset.sum_comm,
+    Finset.sum_congr rfl fun i _ => inner i, Finset.sum_eq_single (D.refl l)]
+  · rw [D.psum_pts_of_dvd (D.n_dvd_refl_add hl)]; ring
+  · intro i hi hne
+    have hin : i < D.n := Finset.mem_range.mp hi
+    have hnd : ¬ D.n ∣ (i + l) := by
+      rintro ⟨d, hd⟩
+      rcases d with _ | _ | d
+      · have hl0 : l = 0 := by omega
+        subst hl0
+        exact hne (by simp; omega)
+      · refine hne ?_
+        rw [D.refl_of_pos (by omega) hl]
+        omega
+      · have h2 : D.n * 2 ≤ D.n * (d + 1 + 1) := Nat.mul_le_mul_left _ (by omega)
+        omega
+    rw [D.psum_pts_of_not_dvd hnd, mul_zero]
+  · intro hnm; exact absurd (Finset.mem_range.mpr D.refl_lt) hnm
+
+/-- **`F⁴ = n²·id`.**  The Fourier operator on `ℤ/n` has order 4 up to the scale
+`n²`; its eigenvalues lie in `√n · μ_4`.  This is the "why 4" behind the rung-2
+family's four cosets: the self-dual point of the transform is a `μ_4`-torsor, and
+the family is labelled by exactly that `μ_4` (`DEEP.md` Layer (b)). -/
+theorem dft_iterate_four (c : ℕ → F) {l : ℕ} (hl : l < D.n) :
+    D.dft (D.dft (D.dft (D.dft c))) l = (D.n : F) ^ 2 * c l := by
+  rw [D.dft_dft _ hl, D.dft_dft _ (D.refl_lt (l := l)), D.refl_refl hl]
+  ring
+
+end Smooth
+
+end DFT
 
 end Proxigap.Domain

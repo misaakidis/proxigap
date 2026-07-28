@@ -51,7 +51,7 @@ Aggregator.  The dependency order is the mathematical order:
                   └── GDCeiling  gd ≤ 127: the ST20 ladder fails at rung 128 (and 127)  [R2.MDS128.ONE.RUNG]
       ├── Interleave  the `m` in the list challenge is FREE — Thm 4.7's analogue
       │     └── Coset  and so is the `∀ f`: only an information set's kernel matters
-      │           └── Isodual  RS^⊥ = x·RS[n−k]: isoduality at rate ½, and the m = n/4 squeeze  [DEEP Law 3]
+      │           └── Isodual  RS^⊥ = x·RS[n−k] and RS^{⊥'} = x^{n/2}·RS: both isodualities, the m = n/4 squeeze, DFT⁴ = n², and the 4.83-bit sliver in [4,5]  [DEEP Law 3]
       │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
       │                 └── Shortened  R3's u-ladder: the route survives only at u = 0, where it is free  [MCA.REDUCES.TO.SHORTENED.LIST]
       │                       └── SubJohnson  Johnson supplies L̄ on Z(f₂): an UNCONDITIONAL mcaBadFrac bound  [MCA.REDUCES.TO.SHORTENED.LIST]
