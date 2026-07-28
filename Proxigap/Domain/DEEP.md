@@ -283,6 +283,48 @@ whole program keeps asking for; if the organization itself needs a
 √-cancellation input, the wall has a seventh costume and the circle is
 closed the other way.
 
+## The harmonic-entropy frame (2026-07-28, fourth follow-up: Toranzo–Dehesa's exact Shannon entropies)
+
+The user supplied a worked example from mathematical physics — exact Shannon
+entropies for all D-dimensional harmonic-oscillator states (Toranzo–Dehesa),
+computed via logarithmic potentials of Hermite polynomials at their own
+roots, with the ground state saturating the Bialynicki-Birula–Mycielski
+uncertainty relation at exactly `D log(eπ)`. Three transfers to our board:
+
+**(i) It is an existence proof for the missing genre.** The paper computes
+*exact constant-order entropy corrections at the self-dual (harmonic) point*
+— `eπ`-type constants, the same family as our `√π` sliver — and the
+technology is potential theory at polynomial roots. Our objects ARE
+polynomial-root configurations (agreement sets = locator root sets); the
+equilibrium measure of μ_n is uniform on the circle, and the syndrome
+constraints are deviations from equilibrium. The log-potential-at-roots
+machine is the continuous limit of the repo's root-counting arguments, run
+at exactly the resolution we need.
+
+**(ii) The discrete twin of BBM saturation names the crystal a third time.**
+The finite entropic uncertainty principle for the DFT (Maassen–Uffink:
+`S(u) + S(û) ≥ log n`; support form Donoho–Stark: `|supp u|·|supp û| ≥ n`)
+has its equality case at **subgroup-coset indicator combs** — and for
+`n = 2^v` those are exactly our crystal. The comb of `μ_m` maps under DFT to
+the comb of `μ_{n/m}` — the annihilator duality `m ↔ n/m` again, now as the
+statement that **the crystal is the DFT-self-dual family**, elementary by
+finite Poisson summation (Lean target dispatched). So: the Gaussian
+saturates the continuous entropic UP; the crystal saturates the discrete
+one; both are the Fourier-fixed families of their worlds; and the theta
+measurement found the counting extremes exactly on the discrete saturation
+family. Law 3's "the crystal is Fourier-self-dual up to sign" is now a
+classical theorem shape, not a conjecture.
+
+**(iii) The prize, restated one more time, at its sharpest.** The grand
+challenge counts codewords near the *equality case of the uncertainty
+principle*: agreement sets are large-support objects, their locator spectra
+are constrained, and the extremal families live at UP-saturation. In the
+continuous world, everything about the saturation point is exactly
+computable (this paper). The finite-field world has the saturation FAMILY
+exactly characterized (Crystal.lean) but not the COUNTING near it — that
+gap is the prize, and the harmonic-entropy literature is the closest
+existing genre to what filling it would look like.
+
 ## Honest ranking
 
 Candidate 1 is **true as stated** (the identities are checked) and its
