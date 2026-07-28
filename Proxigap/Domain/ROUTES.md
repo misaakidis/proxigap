@@ -1613,3 +1613,167 @@ in-house work, and re-prioritising them by the R2.6 arithmetic:
 `MDS(ℓ)`/cyclotomic-Gaudin sweep; (3) the `k = 3` twist spectrum as a single
 measurement; (4) P1 re-valued upward as the unique arithmetic handle, but still
 gated behind (1)–(3).
+
+### R2.9 — The rung-2 decision procedure: executable spec
+
+Designed 2026-07-28 on the q-sweep Part B insight (*realizability is a rank
+question, and rank transfers*). All arithmetic below computed and verified.
+**One correction to R2.2 first**, and it matters.
+
+**Correction: the rung-2 target is `j = ⌈n/3⌉ − 1`, not the ST20-permitted
+maximum.** Parameter-counting the configuration variety gives, for `L+1`
+codewords with agreement sets of size `a = n − j`,
+
+```text
+        unknowns   = L·k                    (the difference polys modulo the syzygy)
+        conditions = (L+1)a − |∪Sᵢ| ≥ (L+1)a − n
+        EXCESS  E  = L·n(1−ρ) − (L+1)·j .
+```
+
+`E > 0` ⟺ `δ < (L/(L+1))(1−ρ)` — **the parameter count reproduces the
+ST20/BGM achievability radius exactly, from nothing but counting.** At `L = 2`,
+`ρ = 1/2`: `E = n − 3j`. So at the prize the correct rung-2 target is
+`j = 349 525` (`E = 1`), **not** `349 526`, where `E = −2` and the system is
+*underdetermined* — meaning solutions exist for **every** configuration by pure
+linear algebra, generic or not. R2.2's `349 526` was the ST20 converse bound; the
+achievability radius is one grid step lower. **[Corrects R2.2.]**
+
+| `n'` | `k'` | target `j` | `δ` | `\|Dᵢ\|` | `deg R <` | unknowns | eqs | **E** |
+|---|---|---|---|---|---|---|---|---|
+| 16 | 8 | 5 | 0.312500 | 5 | 2 | 6 | 7 | 1 |
+| 32 | 16 | 10 | 0.312500 | 10 | 4 | 12 | 14 | 2 |
+| **128** | 64 | **42** | 0.328125 | 42 | 20 | 60 | 62 | **2** |
+| 256 | 128 | 85 | 0.332031 | 85 | 42 | 126 | 127 | 1 |
+| 2²⁰ | 2¹⁹ | 349 525 | 0.333333 | 349 525 | 174 762 | 524 286 | 524 287 | 1 |
+
+**DEFAULT = rung 2 HOLDS** (`E > 0`, overdetermined). A violation is the surprise.
+
+#### The reduction chain (exact, an ⟺ at every step)
+
+1. Rung-2 violation at `(n',k',j)` ⟺ ∃ `f`, ∃ distinct `c₁,c₂,c₃` with
+   `|agree(f,cᵢ)| ≥ a`. Given sets `Sᵢ` with `Sᵢ∩Sⱼ ⊆ Z(cᵢ−cⱼ)`, such an `f`
+   **always exists** (define `f = cᵢ` on `Sᵢ`, free elsewhere) — so `f` is
+   eliminable and the object is the triple plus the pattern.
+2. Work with **complements** `Dᵢ = μ_{n'} ∖ Sᵢ`, `|Dᵢ| = j`. Minimal (hardest to
+   satisfy ⇒ the only ones that can violate) patterns have the `Dᵢ` **pairwise
+   disjoint**, leaving `Rest = μ_{n'} ∖ (D₁⊔D₂⊔D₃)`, `|Rest| = n' − 3j = E`.
+   Then `Sᵢ∩Sⱼ = D_k ⊔ Rest`.
+3. `Q_{ij} = cᵢ − cⱼ` vanishes on `Sᵢ∩Sⱼ`, so `Q_{ij} = σ_{D_k}·σ_{Rest}·R_k`
+   with `deg R_k < 2j − n'/2`. The syzygy `Q₁₂+Q₂₃+Q₃₁ = 0` divides through by
+   the common `σ_{Rest}`:
+
+> **RUNG 2 FAILS at `(D₁,D₂,D₃)` ⟺ `σ_{D₁}R₁ + σ_{D₂}R₂ + σ_{D₃}R₃ = 0` has a
+> nonzero solution with `deg Rᵢ < 2j − n'/2` ⟺ the `(3j − n'/2) × 3(2j − n'/2)`
+> matrix `M(D₁,D₂,D₃)` (columns `Xᵈ·σ_{Dᵢ}`) is rank-deficient.**
+
+4. **Non-degeneracy is automatic — no side conditions to check.** If a kernel
+   element had `R₁ = 0`, then `σ_{D₂}R₂ = −σ_{D₃}R₃` with `D₂∩D₃ = ∅` forces
+   `σ_{D₂} ∣ R₃`, impossible since `deg σ_{D₂} = j > deg R₃`. So **every nonzero
+   kernel element has all three `Rᵢ ≠ 0`**, hence all three `Q_{ij} ≠ 0`, hence
+   `c₁,c₂,c₃` distinct. **[Lemma, 3 lines, Lean-ready.]**
+
+#### The per-pattern test: one extended Euclidean algorithm
+
+Because `gcd(σ_{D₁},σ_{D₂}) = 1` (disjoint), put `A ≡ −σ_{D₃}σ_{D₁}^{-1} mod
+σ_{D₂}`. The syzygy is `R₁ ≡ A·R₃ (mod σ_{D₂})` with `deg R₁, deg R₃ < d :=
+2j − n'/2` and `deg σ_{D₂} = j`. Since `2d < j` fails only marginally
+(`2·20 = 40 < 42` at `n'=128`), this is **rational reconstruction**: the solution
+is unique up to scalar if it exists, and it exists iff the EEA on `(σ_{D₂}, A)`
+has a step with `deg r_{i−1} > j − d` and `deg r_i < d` — i.e. **iff the
+continued-fraction expansion of `A/σ_{D₂}` has a partial quotient of degree
+`≥ j − 2d + 1`** (`≥ 4` at `n' = 128`) straddling the balance point `j/2`.
+
+So the test is: *does this pattern's continued fraction have a large partial
+quotient?* Generically no (a positive-codimension condition, matching `E = 2`),
+and a violation is a genuine arithmetic coincidence in `μ_{n'}`'s special
+position. Cost: one EEA on degree-`j` polynomials.
+
+#### Transfer to the prize field — **the union bound CLOSES here** (this is the point)
+
+`M` is `62 × 60` over `ℤ[ζ_128]`; full rank ⟺ some `60×60` minor `≠ 0`, an
+algebraic integer whose norm to `ℤ` is a nonzero rational integer. Entries are
+elementary symmetric functions of 42 roots of unity, `|e_r| ≤ C(42,21) = 2^{80.5}`:
+
+```text
+   |minor| ≤ 60!·(2^{80.5})^{60} = 2^{5101} per embedding
+   |Norm|  ≤ 2^{5101·64} = 2^{326 436}
+   ⟹ ≤ 1275 prize-legal (256-bit) primes are bad PER PATTERN
+   union over 2^{205.4} patterns:      2^{215.8} bad primes
+   prize-legal primes p ≡ 1 (128), p < 2^{256}:  ≈ 2^{242.5}
+   ────────────────────────────────────────────────────────
+   MARGIN: 26.8 bits.  The union bound CLOSES.
+```
+
+**This is the first union-bound over configurations that has closed all session**,
+and the reason is exactly the coordinator's structural fact: the pattern count is
+`2^{205}` because `n'` is *fixed*, versus O1's `2^{138 000}` because there the
+object scales with `n`. Contrast with P1's 137 992-bit deficit is the whole story.
+Consequence: **a char-0 rung-2 answer at `n' = 128` decides rung 2 for all but a
+`2^{−26.8}` fraction of prize-legal fields**, with an explicit exceptional set; a
+*specific* field is settled by re-running the rank computation mod that `p`
+directly, which is cheaper than char 0.
+
+#### The honest asymmetry — this is a REFUTATION engine
+
+`Descent.listSize_le_powDescend` lifts violations upward and preserves the radius
+exactly. So a violating triple at `μ_{n'}` lifts to `μ_{2^{20}}` **within the
+prize field**, at radius `δ = j/n'`, and since `j/n' ≤ 1/3` this refutes rung 2 at
+the prize (lists are monotone in `δ`). **But a clean run proves nothing upward**:
+`Λ_max(2^{20}) ≥ Λ_max(n')`, so no-violation at `n'` says nothing at `n = 2^{20}`.
+The coordinator's "rung 2 holding starts the ladder" is therefore **only true if
+rung 2 is proved by a theorem covering all patterns at `n = 2^{20}`**, not by
+enumeration. State that up front to whoever runs this.
+
+#### Enumeration strategy, with justified scope
+
+Pattern counts (triples of pairwise-disjoint `j`-sets; symmetry group =
+`n'` translations × `φ(n')` power maps × `S₃`):
+
+| `n'` | raw | after symmetry | verdict |
+|---|---|---|---|
+| 16 | 2^{23.5} (1.2·10⁷) | 2^{13.9} | **complete, seconds** |
+| 32 | 2^{51.3} | 2^{39.7} (≈10¹²) | **complete, 10–40 core-days** |
+| 128 | 2^{205.4} | 2^{189.9} | impossible — partial only |
+| 256 | 2^{403.9} | 2^{386.3} | impossible |
+
+**Screening trick that makes it fast: work mod a prime, not in char 0.** A char-0
+rank drop forces a rank drop mod *every* `p`, so screening mod `p ≡ 1 (mod n')`
+is a **complete filter with no false negatives**; there `μ_{n'} ⊂ 𝔽_p` and the
+whole EEA is scalar arithmetic in `𝔽_p`. Spurious hits are exactly the p=17-style
+full-group artifacts the q-sweep already characterised; separate them with a
+second prime, then verify survivors exactly over `ℤ[ζ_{n'}]`. Throughput
+≈ 10⁶ patterns/core/second with a 64-bit prime.
+
+Scoped plan, in order:
+1. **`n' = 16` complete** (seconds). Any hit refutes rung 2 at the prize outright.
+2. **`n' = 32` complete** (10–40 core-days, symmetry-reduced by fixing `D₁` to
+   orbit representatives). The largest complete decision available.
+3. **`n' = 128` structured strata** — enumerate only where extra algebra could
+   create a large partial quotient: (a) `Dᵢ` unions of `μ₂`-cosets (the syzygy
+   then splits by parity into two `31×30` systems — a descent, and note
+   `j = 42 = 2·3·7` admits only `m ∈ {1,2}` among 2-power block sizes);
+   (b) `Dᵢ` exponent-intervals / arithmetic progressions; (c) `D₂ = gD₁`,
+   `D₃ = g²D₁` (cyclically related triples) with `D₁` itself structured;
+   (d) uniform random sampling, 10⁸–10⁹ patterns, giving a density bound on
+   violating patterns rather than a decision.
+4. **Do not attempt `n' = 256`.**
+
+#### What Crystal/Vanishing can rule out a priori — check before enumerating
+
+The `σ_{Dᵢ}` are squarefree divisors of `X^{n'} − 1`, so a syzygy with low-degree
+cofactors is a three-term relation among such divisors. Two a-priori filters
+worth implementing (both cheap, both may prune heavily):
+* If `D₁,D₂,D₃` are all unions of `μ_E`-cosets with `E > deg Rᵢ`, then
+  `Vanishing.psum_block_eq_zero` forces the syzygy to descend to `μ_{n'/E}`
+  (`Descent.powDescend` on the syzygy) — so those strata are decided by a much
+  smaller computation. Since `E ∣ n'` is a 2-power and `E ∣ j` is needed,
+  `j = 42` at `n' = 128` allows only `E ∈ {1,2}`.
+* `Crystal.lean`'s cyclotomic descent applies verbatim to any candidate whose
+  cofactors have `{−1,0,1}` coefficients; those are excluded outright in char 0.
+
+#### Compute budget summary
+
+`n'=16`: < 1 core-minute. `n'=32`: 10–40 core-days. `n'=128` structured strata +
+10⁹ samples: ~1 core-day. Exact char-0 re-verification of any hit: minutes.
+**Total: one core-month, dominated by `n' = 32`, with the decisive cheap step
+(`n' = 16`) runnable immediately.**
