@@ -221,6 +221,68 @@ a concrete, novel question — the first genuinely new proof-technology
 candidate since the death certificate closed. Feasibility assessment
 dispatched.
 
+## The sampling frame completed (2026-07-28, third follow-up: Nyquist → Slepian → Szegő → the circle method)
+
+Pushing the Nyquist reading to its classical depth produces a chain with a
+concrete machine at the end.
+
+**Step 1 — where the classical delicacy lives, and where ours moved.** In
+the continuous theory, critical-sampling delicacy appears in the *spectrum*
+of the time–band limiting operator: Slepian–Landau–Pollak eigenvalues
+cluster at 0 and 1 with a transition region whose width and constants are
+the Landau–Widom asymptotics — the classical example of an exactly-computed
+`O(1)` correction at a critical point. Over `F_q` the spectral transition
+**collapses**: `dim{c ∈ RS_k : c vanishes off T} = max(0, k − (n−|T|))`
+exactly (Singleton) — dimensions jump integrally, transition width zero.
+The delicacy did not disappear; it moved from *dimensions* to *point
+counts* — the lists. So the finite-field analogue of Landau–Widom is
+precisely "the `O(1)` term of `log #{codewords with agreement ≥ a}`" — the
+LDP-with-constant that R8 identified as sufficient. The sampling frame
+names the missing theory from the analysis side and supplies the template:
+those classical constants were computed via **Szegő-type strong limit
+theorems** for Toeplitz operators.
+
+**Step 2 — over μ_n, Toeplitz is circulant, and exact.** Translation-
+invariant kernels on ℤ/n are circulants, diagonalized *exactly* by the
+DFT — no asymptotics. The counting generating functions (fibres, agreement
+sets) are coefficient extractions from products over μ_n of character
+exponentials — evaluated by integrating over the dual: **the circle
+method.** And here the session's measurements snap into place:
+
+> **Major arcs = the crystal. Minor arcs = the chance bulk.** The theta
+> falsifier measured exactly this decomposition: deviations from the flat
+> null concentrate precisely on coset-union (lattice-rational) syndromes —
+> the major arcs of the divisor lattice — while everything else tracks the
+> Gaussian/equidistributed prediction. `THETA.PREFACTOR.REAL` is a measured
+> Hardy–Littlewood arc structure.
+
+**Step 2½ — the ISI criterion names the central dichotomy** (user's
+follow-up seed). Nyquist's zero-ISI condition is that the FOLDED spectrum
+is flat: `Σ_k P(f + k/T) = const` — spectral mass equidistributed across
+alias classes. In our language the alias classes are the fold/coset
+frequency classes, and: **generic words are zero-ISI objects** (spectrum
+flat across classes — this is exactly what `ANTIPODAL.EXCESS.AT.CHANCE`
+measured on real lists), while **the crystal is the maximal-ISI object**
+(all spectral mass on one alias class — `Vanishing.psum_block_eq_zero`).
+List-decoding ambiguity IS intersymbol interference: multiple band-limited
+interpolants through the same samples. The dichotomy the whole program
+keeps meeting — flat/chance/liquid vs concentrated/lattice/crystal — is the
+ISI dichotomy, and the prize asks for the interference count exactly at the
+Nyquist point, where the classical criterion sits at equality.
+
+**Step 3 — the honest wall-check, stated in advance.** Classical minor-arc
+bounds (Weyl) are square-root/exponent-level — costume territory. The
+difference here: over μ_n the "integral" is a finite sum over an exactly
+diagonalized circulant structure, so the minor-arc contribution is a finite
+exact object, not an estimate target. Whether it can be *organized* (not
+bounded) at `O(1)` resolution — major-arc terms = the exactly-counted
+crystal contributions (ClassCeiling), minor-arc remainder = an exact
+alternating sum with the measured Gaussian bulk — is the concrete question,
+dispatched. If yes, this is the finite-field Landau–Widom/Szegő theory the
+whole program keeps asking for; if the organization itself needs a
+√-cancellation input, the wall has a seventh costume and the circle is
+closed the other way.
+
 ## Honest ranking
 
 Candidate 1 is **true as stated** (the identities are checked) and its
