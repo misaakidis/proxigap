@@ -425,6 +425,25 @@ degeneracies explained by hidden SU(D)). Our system shows every signature:
   algebra, not the realization. In ours: **the histogram is a char-0
   invariant**, realized identically at every good prime via Teichmüller.
 
+**The Poisson/moment-map capstone** (user's seventh follow-up: holomorphic
+Poisson structures, Poisson (co)homology, unimodularity). The
+integrable-systems language completes the reading: power sums are the
+classical Hamiltonians-in-involution, so the syndrome map
+`E_q = (p_1,…,p_q)` is a **moment map**; generic fibres are the
+Liouville-torus analogues — flat, equidistributed, the gas; **the crystal
+atoms are the singular fibres**, the lower-dimensional strata where the
+fibration degenerates — exactly where every measurement found the mass.
+Unimodularity (the Xu / Evans–Lu–Weinstein duality between Poisson homology
+and cohomology) is the geometric name for the bulk's measure-like behavior:
+the modular obstruction vanishes on the generic stratum and the counting
+equidistributes there, while the singular locus carries the atoms. Status:
+vocabulary that consolidates the superintegrable picture — the candidate
+content is that singular-fibre theory (how fibre volumes jump on the
+singular locus of an integrable fibration) is a developed subject whose
+finite-field shadow would be exactly the gas/atom histogram. Tagged
+[VOCAB, one content candidate]; no dispatch while the critical path
+(N_sp, census, keepers) is loaded.
+
 **The new theorem this exposes — HISTOGRAM STABILITY, provable at fixed n
 today**: for fixed `(n, m̄, q)`, there are finitely many pairs of subsets
 (`≤ C(n,m̄)²`), each with a nonzero char-0 norm obstruction (Crystal.lean's
