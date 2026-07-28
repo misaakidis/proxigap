@@ -816,6 +816,47 @@ supplies the cone; it does not optimise over it.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
+### Past the Johnson radius, by dropping the metric hypothesis
+
+**Answered 2026-07-28** by `Proxigap/Domain/Occupancy.lean`. Four modules had
+confirmed that metric arguments stop at `1 − √((k−1)/n)`. This one is not metric.
+
+The list's differences span a subspace. With `u_c = c − c₀` and `W = span{u_c}`,
+the condition `c(x) = f(x)` reads `u_c(x) = f(x) − c₀(x)` — which says `u_c` lies
+in a **coset of the hyperplane `ker(ev_x)`**. That is a *linear* condition, and no
+distance appears in it. So `N(x)` is controlled by hyperplane-coset occupancy, an
+anticoncentration quantity:
+
+```text
+  SeparatedOff Λ f Z h       N(x) ≤ h off an exceptional set Z
+  card_le_of_separated       L·(n − e − z) ≤ (n − z)·h,   z = |Z|
+  line_separated             a line has h = 1, off its direction's zeros
+  card_le_of_line            L·(n − e − z) ≤ n − z
+  card_le_of_line_rs         L·(n − e − (k−1)) ≤ n, for RS
+```
+
+**No square root, no Johnson radius.** The bound is finite whenever `e + z < n`;
+with `z ≤ k−1` that is `e < d_min`. Measured
+(`experiments/occupancy_line_bound.py`): **11 662 brute-force cases** over
+`F₁₇, μ₁₆, k = 12` — every line through two codewords, every received word on the
+line, every radius — **zero violations**; and at `ρ = 1/2` from `n = 2^4` to
+`2^20`, Johnson certifies nothing above `δ = 0.2929` while the line bound is
+finite to `δ_min = 0.5000`, at every `n`. At `δ = 0.4` it reads `L ≤ 10`.
+
+**The honest scope.** `h ≤ L − 1` always — the configuration contains `0` and
+spans `W`, so it cannot sit inside one hyperplane coset — and at `h = L − 1` the
+bound degenerates to `L·e ≥ n − z`, a *lower* bound saying nothing. So this is
+**not** a bound on the grand challenge: the adversary may choose a
+high-dimensional configuration where `h` grows with `L`.
+
+What it is: the first result here that says anything above Johnson, and a
+reduction of the whole remaining difficulty to one quantity `h` that is **linear
+rather than metric** — precisely what `JOHNSON.THREE.CONSTRAINTS` demands of any
+real improvement. Bounding `h` for `RS[F, μ_n, k]` is a Littlewood–Offord
+question about the differences, and it is open.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
 **Two further bridges recorded but not walked** (`LIE.THREE.BRIDGES`): the ST20
 ladder is the list-decoding form of *higher-order MDS*, which is generic Schubert
 intersection in `Gr(k,n)` — and `μ_n`, being `ℤ/n`-symmetric, sits at a **fixed

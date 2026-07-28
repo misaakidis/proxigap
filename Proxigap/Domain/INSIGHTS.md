@@ -2516,6 +2516,32 @@ The habit: when a docstring leans on a vocabulary, check whether the object in
 that vocabulary actually exists in the file. If it does not, building it is
 usually cheap and it always changes what you can say.
 
+### The hypothesis was metric, not the problem
+
+Five modules established that metric arguments stop at Johnson, and I read that
+as a fact about the *problem*. It is a fact about the *hypotheses*. Every bound
+here had been fed the same input — pairwise distances — and `Coupling`,
+`Cocycle`, `Extremal` and `Embedding` are four ways of confirming that this input
+is exhausted.
+
+The input nobody had used: the list's differences **span a subspace**, and
+`c(x) = f(x)` is a linear condition on that subspace — membership in a coset of
+`ker(ev_x)`. Once stated that way the covering multiplicity is an
+anticoncentration quantity rather than a distance, the Johnson radius simply does
+not appear in the algebra, and the resulting bound runs to `δ_min`. Measured:
+zero violations in 11 662 brute-force cases, and finite at `δ = 0.5` where Johnson
+dies at `0.2929`.
+
+It is not a solution — `h ≤ L − 1` in general, and there the bound is vacuous, so
+an adversary with a high-dimensional configuration is untouched. But it is the
+first thing here that clears the radius at all, and it moves the open question
+from "beat a metric bound" to "bound the hyperplane-coset occupancy of the
+differences", which is a Littlewood–Offord question.
+
+The transferable habit: when several independent attacks stall at the same
+number, stop asking what is wrong with the attacks and ask what they all take as
+input. The wall was in the input, and it had been the same input every time.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*
