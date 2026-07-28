@@ -2374,6 +2374,35 @@ that made the measurement undecidable. Two facts I had recorded separately —
 "the rung fails at small `q`" and "the rung can only be tested at large `q`" —
 are one theorem read in two directions.
 
+### Every bound in this directory throws away the base point
+
+This one was hiding in plain sight for the whole session. `Delsarte.lean` works
+through `autocorr h u = Σ_x h(x)h(x+u)`, which depends only on the *difference* —
+so it is translation invariant, so it cannot see a distinguished word. And the
+challenge is `max_f |Λ(C, δ, f)|`: it has a distinguished word. Every bound here
+inherits that blindness, and I never noticed because the collapse is invisible if
+you only ever write the collapsed form.
+
+The fix cost almost nothing. `WorstCase`'s disjointness argument bounds each
+codeword's contribution below by the *worst* agreement set the radius allows —
+but the `k`-subsets it counts are disjoint families of size **exactly**
+`C(|agree|, k)`, so the honest statement is a sum, not a product, and the sum
+remembers each codeword's own distance. `Terwilliger.lean` is that sum plus one
+more base-pointed constraint, and it proves the collapse gives `WorstCase` back.
+
+The discipline this suggests: when a bound is stated as `|Λ| · X ≤ Y`, check
+whether the proof actually produced `Σ_c x_c ≤ Y` and the product came from a
+uniform lower bound on `x_c`. If so, the graded form is free and strictly more
+informative — even when, as here, the LP over it has the same optimum.
+
+Which is the other half of the lesson, and the part I nearly got wrong. The
+graded frame **improves nothing numerically**, and I checked that before writing
+the docstring rather than after: `C(n−i,k)` decreases in `i`, so the optimum
+piles all mass at the largest radius and returns the bound we already had. The
+value is that it changes the question from "beat Johnson" to "find a facet
+coupling two spheres" — which is a specific, falsifiable object. A frame that
+buys no numbers is worth building only if you say so in the frame.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

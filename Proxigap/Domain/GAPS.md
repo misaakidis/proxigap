@@ -597,6 +597,70 @@ Standard axioms; zero `sorry`; no `native_decide`.
 
 ---
 
+## `G-TERWILLIGER` **[OPEN]** — the base point every bound throws away
+
+**The observation.** `Delsarte.lean` bounds through `autocorr h u = Σ_x h(x)h(x+u)`
+— a function of the *difference* only. That is the Bose–Mesner algebra of the
+Hamming scheme: translation invariant, commutative, blind to any distinguished
+word. But the grand list challenge asks for `max_f |Λ(C, δ, f)|`, which **has a
+base point**, and every bound in this directory discards it before it starts.
+
+The algebra that keeps it is the **Terwilliger (subconstituent) algebra**: the
+adjacency relations together with the projections onto the spheres `S_i(f)`. For
+the hypercube it is a homomorphic image of `U(sl₂)` — the sphere projections are
+the weight spaces, the raising/lowering operators the `sl₂` triple (Go, *European
+J. Combin.* 23 (2002) 399–429). That decomposition block-diagonalizes Schrijver's
+semidefinite program (IEEE-IT 51(8), 2005), which **strictly improves** the
+Delsarte LP bound for `A(n,d)`.
+
+**Done 2026-07-28** by `Proxigap/Domain/Terwilliger.lean` — the frame, not the
+`sl₂` action:
+
+```text
+  sum_choose_agreement_le          Σ_c C(|agree(f,c)|,k) ≤ C(n,k)      (F1)
+  sphereCount / sum_sphereCount    the profile a_i, and Σ a_i = |Λ|
+  sum_sphereCount_mul_choose_le    Σ_i a_i·C(n−i,k) ≤ C(n,k)           (F1)
+  sphereCount_mul_choose_le        …and every single term separately
+  card_close_le_one                Σ_{2i ≤ n−k} a_i ≤ 1                (F2)
+  listSize_mul_choose_le_of_graded the collapse recovers WorstCase exactly
+```
+
+`WorstCase`'s disjointness argument never needed the worst case: the `k`-subsets
+of each agreement set are disjoint families of size **exactly** `C(|agree|, k)`.
+(F2) is unique decoding, restated as a constraint on the profile — invisible to
+any bound that collapses the grading, because the collapsed bound never knows
+which sphere a codeword came from.
+
+**No numerical improvement, and that is proved rather than hoped.** `C(n−i,k)` is
+decreasing in `i`, so the LP `max Σ a_i` subject to (F1) puts all mass at the
+largest admissible `i` and returns exactly `C(n,k)/C(m,k)` — what `WorstCase`
+already had. (F2) constrains only small `i`, where the optimum puts nothing.
+
+**What stays open — and it is now a sharp question.** "Beat Johnson" becomes
+**find a facet of this polytope that couples different spheres**: a joint
+constraint on `a_i` and `a_j` that no sum of single-sphere constraints can
+express. That is exactly the shape of the Terwilliger constraints — PSD
+conditions on the *triple* counts `(d(f,c), d(f,c'), d(c,c'))` — and it is why
+the SDP beats the LP. Two obstacles are known in advance and should not be
+rediscovered: Schrijver's SDP is numerical and binary, so at `n = 2^20`,
+`q = 2^256` it cannot be run; and a triple constraint is **metric**, so by
+`JOHNSON.THREE.CONSTRAINTS` this frame is itself capped at Johnson unless the
+arithmetic of `μ_n` enters through the coefficients.
+
+**Two further bridges recorded but not walked** (`LIE.THREE.BRIDGES`): the ST20
+ladder is the list-decoding form of *higher-order MDS*, which is generic Schubert
+intersection in `Gr(k,n)` — and `μ_n`, being `ℤ/n`-symmetric, sits at a **fixed
+locus**, which is where equivariant intersection theory predicts degeneracy, and
+which is exactly where KKH's whole-block families live. And the founding example
+of the *cyclic sieving phenomenon* is `k`-subsets of `[n]` under `ℤ/n` rotation
+with the `q`-binomial as sieving polynomial — closed-form orbit structure for the
+packing bound's own index set, under the group `Coset.Smooth.listSize_comp_rotate`
+already uses. That is the unwalked integrality lead.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
+---
+
 ## `G-HYGIENE` **[CLOSED]** — five review findings, all fixed 2026-07-28
 
 Found by a third statement-level review pass and **all fixed the same day**.
