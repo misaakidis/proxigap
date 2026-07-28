@@ -1397,6 +1397,43 @@ higher-order MDS question that `Ladder`, `Cocycle` and `Thin` all reach
 independently. BGM proved *generic* RS achieves capacity; `μ_n` is the opposite of
 generic, carrying the `ℤ/n` symmetry `Concentration` shows the adversary using.
 
+### Folding is not interleaving (`FOLDING.NOT.INTERLEAVING`)
+
+**Capacity is already achieved on essentially our domain.** Guruswami–Rudra's
+*folded* Reed–Solomon codes list-decode to `1 − R − ε` with polynomial lists,
+using evaluation points `1, γ, γ², …` — a multiplicative subgroup, our `μ_n`. So
+the barrier here is not a barrier for algebraic codes in general; it is specific
+to the code the prize fixes.
+
+**The two operations differ**, and `Proxigap/Code.lean` settles it:
+
+```text
+  interleave C m = {u : ι → Fin m → α | ∀ j, the j-th column is in C}
+```
+
+— `m` **independent** codewords, one per column, length still `n`. Folding bundles
+`m` **consecutive evaluations of one** codeword, dropping length to `n/m` over
+alphabet `F^m`. Interleaving keeps the metric; folding **coarsens** it — only
+`n/m` blocks, a block wrong if any of its `m` evaluations is — amplifying relative
+distance by up to `m`, which is exactly what buys the capacity result.
+
+**And the prize's operation is provably inert**: `Interleave.lean`, following
+[GGR11] Thm 2.5 / [ABF26] Lemma 2.10, shows interleaving does not change
+list-decodability at all.
+
+So the difficulty is not that capacity is unreachable algebraically. It is that
+the prize fixes the *unfolded* code and then offers a parameter `m` that changes
+nothing — worth knowing before designing any attack that hopes to use `m`.
+
+**Singleton ties the ends together.** RS is MDS, `d_min = n−k+1`, so
+`δ_min → 1−ρ` — which is why capacity is `1−ρ` at large alphabet, the same
+identification `CAPACITY.IS.OUR.UPPER.END` made numerically at `0.4961`. It also
+places the conditional bounds proved here: `Occupancy.card_le_of_line` and
+`Thin.card_le_of_thin` are finite for every `e < d_min`, i.e. **they run to the
+Singleton bound**, which for large alphabet is capacity. The conditional results
+already reach the end of the window; what is missing is removing their
+hypotheses, not extending their range.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,

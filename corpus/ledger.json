@@ -4357,6 +4357,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "FOLDING.NOT.INTERLEAVING": {
+      "id": "FOLDING.NOT.INTERLEAVING",
+      "statement": "CAPACITY IS ALREADY ACHIEVED BY AN EXPLICIT ALGEBRAIC CODE ON ESSENTIALLY OUR DOMAIN - BY FOLDING - AND FOLDING IS NOT THE OPERATION THE PRIZE ALLOWS. Guruswami-Rudra's folded Reed-Solomon codes list-decode up to capacity 1 - R - eps with polynomial lists, using evaluation points 1, gamma, gamma^2, ... - a multiplicative subgroup, our mu_n. So the barrier this repository studies is not a barrier for algebraic codes in general; it is specific to the code the prize fixes. THE TWO OPERATIONS ARE DIFFERENT, and Proxigap/Code.lean settles it: interleave C m = {u : iota -> Fin m -> alpha | for all j, the j-th column is in C} - m INDEPENDENT codewords, one per column, length still n. Folding bundles m CONSECUTIVE EVALUATIONS OF ONE codeword, dropping the length to n/m over alphabet F^m. Interleaving keeps the metric (still n positions, a position wrong if any component is); folding COARSENS it (only n/m blocks, a block wrong if any of its m evaluations is), which amplifies relative distance by up to m and is exactly what buys the capacity result. AND THE PRIZE'S OPERATION IS PROVABLY FREE: Domain/Interleave.lean, following [GGR11] Thm 2.5 and [ABF26] Lemma 2.10, shows interleaving does not change list-decodability at all",
+      "status": "DERIV",
+      "object": "delta_star",
+      "form": "scoping: the capacity-achieving operation is unavailable and the available one is inert",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-INTERLEAVE",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT EXPLAINS THE SHAPE OF THE PRIZE. The one operation known to reach capacity on this domain - folding - is not in the problem statement, and the one operation the problem does provide - interleaving - provably does nothing (LIST.INTERLEAVE.FREE). So the difficulty is not that capacity is unreachable by algebraic means; it is that the prize fixes the unfolded code and then offers a parameter m that changes nothing. That is worth knowing before designing any attack that hopes to use m. AND THE SINGLETON BOUND TIES THE ENDS TOGETHER: d_min = n - k + 1 for RS, which is MDS, so delta_min = (n-k+1)/n tends to 1 - rho, which is why capacity equals 1 - rho at large alphabet - the same identification CAPACITY.IS.OUR.UPPER.END made numerically at 0.4961 with the 1/256 q-ary correction. It also places the conditional bounds proved here: OCCUPANCY.PAST.JOHNSON and THIN.DIMENSION.RECURSION are finite for every e < d_min, i.e. they run all the way TO THE SINGLETON BOUND, which for large alphabet is capacity. The conditional results already reach the end of the window; what is missing is removing their hypotheses, not extending their range",
+      "lean": [
+        "Not a new Lean result. The interleaving definition is Proxigap/Code.lean (interleave); the freeness is Proxigap/Domain/Interleave.lean; the generalized Singleton radius is Proxigap/Domain/Ladder.lean (st20Radius); the bounds that run to d_min are Proxigap/Domain/Occupancy.lean and Proxigap/Domain/Thin.lean."
+      ],
+      "edges": [
+        {
+          "to": "CAPACITY.IS.OUR.UPPER.END",
+          "kind": "builds-on"
+        },
+        {
+          "to": "OCCUPANCY.PAST.JOHNSON",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
