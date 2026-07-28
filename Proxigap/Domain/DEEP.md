@@ -338,6 +338,68 @@ exactly characterized (Crystal.lean) but not the COUNTING near it — that
 gap is the prize, and the harmonic-entropy literature is the closest
 existing genre to what filling it would look like.
 
+## The rethink, and how to actually count (2026-07-28, fifth follow-up)
+
+**Rethinking every user-provided seed at once** — tensors, étale/Galois,
+Hilbert/Banach, formal smoothness, thermodynamics/Hamiltonian, Nyquist/ISI,
+harmonic entropies, function-field degrees — the pattern is exact: every
+frame independently identified the same self-dual critical structure
+(the fold as duality, the crystal as its fixed family, the prize at the
+critical normalization), and every frame's *proof mechanism* died at the
+same L¹→L∞ gap (seven costumes, all `√(#targets)`). The frames were not
+wrong; they were all *estimates*, and estimates average. What none of them
+used: the counting functions are **nonnegative integers with exact
+recursions**. The two proposals below are the first that do.
+
+**Proposal 1 — the max-at-zero decomposition.** The measured fact (R9,
+census): `Λ_max = max_z N(z)` is attained at `z = 0` — the trivial
+syndrome, the crystal's cell — at every accessible scale. Decompose the
+prize-shaped fibre statement into:
+
+    (A) MAX-AT-ZERO: max_z N(z) = N(0)      [symmetry/rearrangement, measured true]
+    (B) O1 AT SCALE: the z = 0 fibre is exactly the crystal  [the existing frontier]
+
+Together: `Λ_max` = the exactly-counted crystal. (B) is the known frontier
+(Defect/Crystal bracket it). **(A) is new as an attack surface**: it is a
+finite rearrangement statement — "the fibre at the symmetric point is
+maximal" — with the μ_n-action structure (N is constant on μ_n-orbits of
+z, and z = 0 is the unique fixed point) as the obvious lever, and a
+classical cousin: for subsets of ℤ/n with sums taken IN ℤ/n, the fibre
+counts have exact Ramanujan-sum formulas (cycle lemma / q-binomials). Our
+sums live in F, not the index group — the hard part — but (A) is well-posed,
+measured-true, and *not* an estimate: it compares two exact integers.
+
+**Proposal 2 — the transfer operator on the tower, where positivity
+finally exists.** Count fibres recursively along the fold: the even/odd
+split expresses level-(v+1) syndromes through level-v data, giving an
+EXACT convolution recursion `N_{v+1} = T(N_v ⊗ N_v)`-shape for the
+syndrome-count vectors — a dynamic program the census already implicitly
+runs. The structural observation: **the transfer object is a nonnegative
+operator on counting vectors, and Perron–Frobenius theory applies.** Every
+dead frame lacked positivity (character sums oscillate, overlaps signed,
+moments average); the counting recursion is the one place the problem is
+literally a positive dynamical system. The crystal is visibly an invariant
+family of the recursion (block unions fold to block unions — machine-checked
+as `Descent`/`Fold`); the conjecture becomes: *the crystal spans the
+dominant eigenspace, and the spectral gap of the (finite, explicit,
+nonnegative) transfer operator forces every other cell to the flat bulk.*
+A spectral-gap estimate for an explicit nonnegative finite operator is an
+analytic statement of exactly the kind that IS provable at O(1) resolution
+— gaps of positive operators are computable and stable. This is the first
+proposed mechanism of the session that is neither an estimate nor an
+average, and the first where the needed inequality concerns a positive
+object.
+
+**Proposal 3 (fallback, collapses into 1+2)**: the fixed-`t` moment route —
+`t = 8192` replicas suffice for the budget, and the census shows the
+`t`-th moment is crystal-dominated from `t = 6`; proving dominance at fixed
+`t` is implied by (A)-type max statements or the transfer gap, and by
+nothing weaker that survives the seven costumes.
+
+Dispatched: (A) swept exhaustively across every census instance (builder);
+the transfer-operator formulation made exact, with the recursion written
+down and its invariant structure and gap question stated (reasoner).
+
 ## Honest ranking
 
 Candidate 1 is **true as stated** (the identities are checked) and its
