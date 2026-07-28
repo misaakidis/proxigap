@@ -80,6 +80,31 @@ small enough to be assumed.  `inter3_le_codeword_agree` says why in one line: `t
 is bounded by a pairwise agreement of two **codewords**, and that is exactly the
 quantity `κ` the whole directory has been unable to move.
 
+## The cap is at every order (§5, §6)
+
+`spread_triple_ge` refuted the crossover at `j = 3`.  The containment it uses is
+**pairwise** — on the collapse locus every member of the line family takes the
+same value — so it is insensitive to how many sets are intersected.  Isolating
+that containment (`locus_subset_agreementSet`) generalizes the refutation to
+every order at once (`spread_moment_ge`): against the line witness `τ_j ≥ K` for
+**all** `j`, not merely `j = 3`.
+
+§6 supplies the other half, which is pure arithmetic: the `j`-th moment bites
+only where `K < μ^j` with `μ = 1 − δ ≤ 1`, and that condition is *antitone* in
+`j` (`moment_ladder_antitone`), so every rung is weaker than the one below and
+the whole ladder is capped by `j = 2` — which is Johnson
+(`moment_ladder_capped`).  The `ρ = 1/2` thresholds are bracketed to five
+decimals in `moment_bracket_two` … `moment_bracket_six`:
+
+```text
+        j = 2   0.29289      j = 3   0.20629      j = 4   0.15910
+        j = 5   0.12944      j = 6   0.10910                       — strictly decreasing
+```
+
+Together these close the **moment reading** of the genericity question: no rung
+of the moment ladder can beat Johnson against this witness, at any order.
+(`ROUTES.md` §P2.1; corpus `BACKUP.TENSOR.EIGENCONFIG`.)
+
 Standard axioms; zero `sorry`; no `native_decide`.
 -/
 import Proxigap.Domain.Depth
@@ -365,6 +390,128 @@ theorem tripleFree_iff_covMult_le_two {Λ : Finset (↥D.pts → α)} {f : ↥D.
     rw [covMult] at hNx
     omega
 
+/-! ## 5. The cap is at every order, not just the third
+
+The containment `spread_triple_ge` uses is pairwise, so it does not care how many
+sets are intersected.  Isolated as `locus_subset_agreementSet`, it generalizes to
+every order in one line. -/
+
+omit [Fintype F] in
+/-- **The atom.**  On the collapse locus `{x : Q(x) = 1}` every member of the
+line family takes the same value `β`, so the locus lies inside the agreement set
+of *any two* of them.  This is the whole content of `spread_triple_ge`, with the
+arity removed. -/
+theorem locus_subset_agreementSet (Q : Polynomial F) (β l₀ l : F) :
+    (univ.filter fun x : ↥D.pts => Q.eval (x : F) = 1)
+      ⊆ D.agreementSet (D.spreadWord Q β l₀) (D.spreadWord Q β l) := by
+  classical
+  intro x hx
+  have hQ : Q.eval (x : F) = 1 := (Finset.mem_filter.mp hx).2
+  have hval : ∀ l : F, D.spreadWord Q β l x = β :=
+    fun l => D.spreadWord_eq_of_eval_one hQ β l
+  exact D.mem_agreementSet.mpr (by rw [hval, hval])
+
+omit [Fintype F] in
+/-- **`τ_j ≥ K` at every order `j`.**
+
+The `j`-wise intersection of the line family's agreement sets contains the whole
+collapse locus, for **every** `j` — `spread_triple_ge` is the case `j = 3`.  With
+`Q = X^r` the locus is `μ_r`, of size `r ≤ k − 1`, so the normalized `j`-wise
+intersection parameter `τ_j` reaches `K = (k−1)/n` at every order.
+
+Combined with `moment_ladder_antitone` (§6) this caps the whole moment ladder at
+`j = 2`: no higher moment improves on Johnson against this witness. -/
+theorem spread_moment_ge (Q : Polynomial F) (β l₀ : F) {j : ℕ} (ℓ : Fin j → F) :
+    (univ.filter fun x : ↥D.pts => Q.eval (x : F) = 1).card
+      ≤ (univ.filter fun x : ↥D.pts =>
+          ∀ i : Fin j, x ∈ D.agreementSet (D.spreadWord Q β l₀)
+            (D.spreadWord Q β (ℓ i))).card := by
+  classical
+  refine Finset.card_le_card fun x hx => ?_
+  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+    fun i => D.locus_subset_agreementSet Q β l₀ (ℓ i) hx⟩
+
+omit [Fintype F] in
+/-- Faithfulness check: `spread_triple_ge` is the case `j = 3`, re-derived from
+the atom alone. -/
+example (Q : Polynomial F) (β l₀ l₁ l₂ l₃ : F) :
+    (univ.filter fun x : ↥D.pts => Q.eval (x : F) = 1).card
+      ≤ (D.agreementSet (D.spreadWord Q β l₀) (D.spreadWord Q β l₁)
+          ∩ D.agreementSet (D.spreadWord Q β l₀) (D.spreadWord Q β l₂)
+          ∩ D.agreementSet (D.spreadWord Q β l₀) (D.spreadWord Q β l₃)).card :=
+  Finset.card_le_card (Finset.subset_inter
+    (Finset.subset_inter (D.locus_subset_agreementSet Q β l₀ l₁)
+      (D.locus_subset_agreementSet Q β l₀ l₂))
+    (D.locus_subset_agreementSet Q β l₀ l₃))
+
 end Smooth
+
+/-! ## 6. The ladder runs the wrong way
+
+`spread_moment_ge` pins `τ_j ≥ K` at every order.  The `j`-th moment then bites
+only where `K < μ^j`, `μ = 1 − δ`.  Since `μ ≤ 1`, that is **antitone** in `j`:
+every rung is weaker than the one below, and the ladder is capped by `j = 2`,
+which is Johnson.  Nothing here is about the domain — it is the arithmetic half
+of the cap. -/
+
+/-- **One rung down is at least as strong.**  `μ ≤ 1` makes `μ^{j+1} ≤ μ^j`, so
+whatever radius the `(j+1)`-th moment reaches, the `j`-th already reached. -/
+theorem moment_ladder_antitone {μ K : ℚ} (h0 : 0 ≤ μ) (h1 : μ ≤ 1) {j : ℕ}
+    (h : K < μ ^ (j + 1)) : K < μ ^ j :=
+  lt_of_lt_of_le h (pow_le_pow_of_le_one h0 h1 (Nat.le_succ j))
+
+/-- **THE LADDER IS CAPPED AT `j = 2`.**  If the `j`-th moment bites at radius
+`δ = 1 − μ` for some `j ≥ 2`, then so does the second — which is Johnson.  So no
+rung of the moment ladder reaches a radius Johnson does not already reach, and
+`spread_moment_ge` says the hypothesis `τ_j ≥ K` under which this is the relevant
+comparison holds at every order. -/
+theorem moment_ladder_capped {μ K : ℚ} (h0 : 0 ≤ μ) (h1 : μ ≤ 1) :
+    ∀ j, 2 ≤ j → K < μ ^ j → K < μ ^ 2 := by
+  intro j
+  induction j with
+  | zero => intro hj _; exact absurd hj (by omega)
+  | succ j ih =>
+      intro hj h
+      rcases Nat.lt_or_ge j 2 with hlt | hge
+      · have hj1 : j = 1 := by omega
+        subst hj1
+        exact h
+      · exact ih hge (moment_ladder_antitone h0 h1 h)
+
+/-! ### The `ρ = 1/2` table
+
+`K = 1/2`.  Each rung's threshold `1 − K^{1/j}` is irrational, so it is bracketed
+between two consecutive five-decimal rationals: the `j`-th moment still bites at
+the lower one and already fails at the upper one.  The thresholds are strictly
+decreasing — the ladder runs the wrong way. -/
+
+theorem moment_bracket_two :
+    (1 : ℚ) / 2 < (1 - 29289 / 100000) ^ 2 ∧ ((1 : ℚ) - 29290 / 100000) ^ 2 < 1 / 2 := by
+  norm_num
+
+theorem moment_bracket_three :
+    (1 : ℚ) / 2 < (1 - 20629 / 100000) ^ 3 ∧ ((1 : ℚ) - 20630 / 100000) ^ 3 < 1 / 2 := by
+  norm_num
+
+theorem moment_bracket_four :
+    (1 : ℚ) / 2 < (1 - 15910 / 100000) ^ 4 ∧ ((1 : ℚ) - 15911 / 100000) ^ 4 < 1 / 2 := by
+  norm_num
+
+theorem moment_bracket_five :
+    (1 : ℚ) / 2 < (1 - 12944 / 100000) ^ 5 ∧ ((1 : ℚ) - 12945 / 100000) ^ 5 < 1 / 2 := by
+  norm_num
+
+theorem moment_bracket_six :
+    (1 : ℚ) / 2 < (1 - 10910 / 100000) ^ 6 ∧ ((1 : ℚ) - 10911 / 100000) ^ 6 < 1 / 2 := by
+  norm_num
+
+/-- **The table is strictly decreasing**: every higher moment reaches a strictly
+smaller radius.  This is the numerical face of `moment_ladder_antitone`. -/
+theorem moment_thresholds_strictAnti :
+    (29289 : ℚ) / 100000 > 20629 / 100000 ∧
+      (20629 : ℚ) / 100000 > 15910 / 100000 ∧
+      (15910 : ℚ) / 100000 > 12944 / 100000 ∧
+      (12944 : ℚ) / 100000 > 10910 / 100000 := by
+  norm_num
 
 end Proxigap.Domain

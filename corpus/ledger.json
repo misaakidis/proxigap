@@ -4654,7 +4654,8 @@
       "home_anchor": "P2 activated — the tensor composition",
       "object": "delta_star",
       "payoff": "Combined with CHARACTER.PSD.DEAD.EIGENVECTOR (level-1 PSD dead in all test vectors, same day), the bound side is now maximally clarified: every mechanical route - moments to all orders, PSD level 1 in any vector, Lasserre level 2 in both senses, RW/FW, tensor robustness - is dead with its exact reason, and the sole survivors are the Delsarte LP over block weights (now with its extreme ray named: the crystal) and R2's monodromy maximality. The program knows precisely what remains: prove the domain is as random as every measurement says it is",
-      "edges": []
+      "edges": [],
+      "note": "LIVE LEAN TARGET LANDED 2026-07-28: spread_moment_ge formalized as a pure extension of Proxigap/Domain/Triple.lean (147 insertions, ten results, standard axioms). THE PROOF SHORTENED ITSELF: the containment in spread_triple_ge is PAIRWISE (locus_subset_agreementSet, three lines) - the arity was never used - so the j-fold case is a one-liner and j = 3 is certified as a special case by an example re-deriving the old statement. Plus the arithmetic half: moment_ladder_capped proves K < mu^j implies K < mu^2 (downward induction from mu <= 1) - WHATEVER RADIUS THE j-TH MOMENT REACHES, THE SECOND ALREADY REACHED IT. The moment ladder is capped by the line witness at every order: PLAUS -> THM. Rounding discipline enforced again: the j = 3 and j = 5 thresholds are irrational and the 5-decimal roundings sit ABOVE the true values - the file brackets each between consecutive rationals (moment_bracket_two..six, moment_thresholds_strictAnti) rather than asserting a false equality. Honest residue unchanged: the falling-factorial expansion tying the moment inequality to RS list counts remains unformalized (pre-existing note in Triple.lean)"
     }
   }
 }
