@@ -4225,6 +4225,33 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "HOMOTOPY.FORGETS.CARDINALITY": {
+      "id": "HOMOTOPY.FORGETS.CARDINALITY",
+      "statement": "HOMOTOPY THEORY IS FOREIGN TO THIS OBJECT, FOR A REASON THAT IS DEFINITIONAL. Our spaces are finite and discrete - mu_n has n points, the list Lambda is a finite set of words - so every classical homotopy invariant is trivial: pi_0 is the set itself and all higher groups vanish. The standard bridges from combinatorics (nerve of a cover, order complex of a poset, neighbourhood complex) CONSTRUCT a space from combinatorial data rather than finding one, so they are a method to be justified, not an identification. And the justification fails here for a definitional reason: HOMOTOPY INVARIANTS ARE INVARIANT UNDER HOMOTOPY EQUIVALENCE, WHICH DOES NOT PRESERVE CARDINALITY, and the quantity the grand challenge asks us to bound - |Lambda| - IS a cardinality. Homotopy theory is precisely the theory that forgets it. This is a different failure from the two preceding frameworks: RIEMANN.WE.ARE.THE.MODEL is DEGENERATE (we are the constant-curvature model, so comparison collapses to equality) and NILMANIFOLD.WE.ARE.ONE.STEP is DEGENERATE-AND-WRONG-REGIME (we are the 1-step abelian case, and the higher theory needs bounded degree); this one is FOREIGN",
+      "status": "DERIV",
+      "object": "delta_star",
+      "form": "no-bridge with a definitional obstruction, plus the one candidate invariant measured",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "fence": "NO-BRIDGE, foreign. Homotopy invariants cannot bound a cardinality because they are invariant under maps that change it. The single cardinality-flavoured invariant, Euler characteristic, is measured vacuous below.",
+      "payoff": "THE ONE CANDIDATE WAS COMPUTED, NOT ASSERTED, AND IT IS VACUOUS. Euler characteristic is the only homotopy invariant with cardinality flavour - an alternating sum of face counts - and its combinatorial shadow for the cover {A_c} is inclusion-exclusion, whose truncation is Bonferroni: n >= |union A_c| >= sum_c |A_c| - sum_{pairs} |A_c cap A_c'| >= L(n-e) - C(L,2)(k-1). MEASURED at rho = 1/2 across the whole frustration zone (delta = 0.30, 0.35, 0.40, 0.45): NO value of L is excluded at any of them. The second-order term is negative and quadratic in L, so it swamps the first for every L past a small constant and the lower bound on the union goes negative. The inclusion-exclusion route is dead, and this is the reason - not that the sums are hard to estimate, but that the alternating structure has the wrong sign at the order where our pairwise bound lives. WHAT THIS LEAVES: nothing new. The entry is recorded so that the nerve/Euler-characteristic idea is not re-attempted, and so that the taxonomy of the three no-gos is on record: DEGENERATE (Riemannian - we are the model), DEGENERATE PLUS WRONG REGIME (nilmanifolds - 1-step, and bounded degree needed), FOREIGN (homotopy - the invariants forget cardinality)",
+      "lean": [
+        "Not a Lean result. The agreement sets are Proxigap/Domain/WorstCase.lean (agreementSet) and the pairwise bound is card_inter_agreementSet_lt."
+      ],
+      "edges": [
+        {
+          "to": "RIEMANN.WE.ARE.THE.MODEL",
+          "kind": "builds-on"
+        },
+        {
+          "to": "NILMANIFOLD.WE.ARE.ONE.STEP",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

@@ -1276,6 +1276,39 @@ integrality of a counting quantity — a fractional part of a *scalar*, not a
 generalised polynomial on a nilmanifold orbit. Four such puns have been retracted
 here already; this is the fifth candidate and it is refused.
 
+### Homotopy theory: foreign, and definitionally so (`HOMOTOPY.FORGETS.CARDINALITY`)
+
+Our spaces are finite and discrete — `μ_n` is `n` points, `Λ` a finite set of
+words — so every classical homotopy invariant is trivial. The standard bridges
+from combinatorics (nerve of a cover, order complex, neighbourhood complex)
+*construct* a space rather than finding one, so they are a method to justify, not
+an identification.
+
+**And the justification fails definitionally.** Homotopy invariants are invariant
+under homotopy equivalence, which does not preserve cardinality — and the quantity
+the challenge asks us to bound, `|Λ|`, **is** a cardinality. Homotopy theory is
+precisely the theory that forgets it.
+
+**The one candidate, computed.** Euler characteristic is the only homotopy
+invariant with cardinality flavour, and its combinatorial shadow for the cover
+`{A_c}` is inclusion–exclusion, truncated to Bonferroni:
+
+```text
+        n ≥ |⋃ A_c| ≥ Σ_c |A_c| − Σ_{pairs} |A_c ∩ A_{c'}| ≥ L(n−e) − C(L,2)(k−1)
+```
+
+Measured at `ρ = 1/2` across the whole zone (`δ = 0.30, 0.35, 0.40, 0.45`):
+**no value of `L` is excluded at any of them.** The second-order term is negative
+and quadratic, so it swamps the first for every `L` past a small constant and the
+union lower bound goes negative. Dead — not because the sums are hard to estimate
+but because the alternating structure has the wrong sign at the order where our
+pairwise bound lives.
+
+**The taxonomy of the three, now on record.** *Degenerate* (Riemannian — we are the
+constant-curvature model, comparison collapses to equality). *Degenerate plus
+wrong regime* (nilmanifolds — we are the 1-step abelian case, and the higher theory
+needs bounded degree). *Foreign* (homotopy — the invariants forget the quantity).
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
