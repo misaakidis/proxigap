@@ -101,14 +101,15 @@ one point from the fourth coset is what buys the degree: with the full coset the
 degree would be exactly `k`, and the certificate would fail.  At `v = 20` the
 radius sits far below rung 2's (`prize_radius_lt`): `0.2500010 < 0.3333340`.
 
-**What is formalized here**: the syzygy identity and the radius comparison.  The
-remaining step is the coset-locator identity `locator {x ∈ μ_n : x^m = α}
-= X^m − C α` (both monic of degree `m`, and `X^m − Cα` vanishes on the `m`-point
-coset, so `locator_dvd_of_forall_eval_eq_zero` plus a degree count gives it) and
-the polynomial `σ_W = (X^m − C α₄) /ₘ (X − C x₀)`.  With those two, the theorem
-is `three_le_listSize_of_shareWitness` applied at the parameters above — the
-hypotheses are all verified in the display.  **[Not assembled here; see the
-report.]**
+**The assembly is complete** (§4).  `Smooth.locator_coset` supplies the
+coset-locator identity `locator {x ∈ μ_n : x^m = α} = X^m − C α` — both sides are
+monic of degree `m` (the fibre has `m` points, `Tower.card_fibre_powImage`) and
+the left divides the right (`locator_dvd_of_forall_eval_eq_zero`), so
+`eq_of_monic_dvd_of_natDegree_eq` closes it.  No separate identity for `σ_W` is
+needed: only `|W| = m − 1` enters, through the degree count.  Feeding those into
+`three_le_listSize_of_shareWitness` gives `Smooth.rung2_false_prize`, its 2-adic
+form `Smooth.rung2_false_prize_pow`, and the numeric corollary
+`rung2_false_prize_radius` at `v = 20`.
 
 ## A correction from the adversarial pass, incorporated
 
@@ -128,7 +129,10 @@ The construction is sound at every one of the five types, so a rank deficiency
 at any of them is a genuine violation.  **The `n' = 16` run's 540 deficiencies
 refute rung 2 at `μ₁₆`.**  The `s = 0` stratum being clean is consistent: R2.9's
 equal-size space is exactly that stratum, and it is the one where nothing was
-found.
+found.  And §4 makes this unconditional at every depth: **rung 2 is false for
+`RS[F, μ_{2^v}, 2^{v−1}]` at every `v ≥ 2`, on every smooth domain**, at a radius
+`(2^{v−2} + 1)/2^v ≈ 1/4` that is well inside rung 2's own window
+`st20Radius 2 ≈ 1/3`.
 
 corpus: `ROUTES.md` §R2.9, §R2.10.
 
@@ -446,5 +450,190 @@ theorem three_le_listSize_of_shareWitness {L : Finset F} {k j : ℕ}
     exact hq₂
 
 end Structural
+
+/-! ## 4. The coset locator, and the prize-scale theorem -/
+
+section Assembly
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+omit [Fintype F] [DecidableEq F] in
+/-- Monic divisor of a monic polynomial of the same degree: they are equal. -/
+theorem eq_of_monic_dvd_of_natDegree_eq {p q : Polynomial F} (hp : p.Monic) (hq : q.Monic)
+    (hdvd : p ∣ q) (hdeg : p.natDegree = q.natDegree) : p = q := by
+  obtain ⟨r, rfl⟩ := hdvd
+  have hp0 : p ≠ 0 := hp.ne_zero
+  have hr0 : r ≠ 0 := by
+    rintro rfl
+    rw [mul_zero] at hq
+    exact hq.ne_zero rfl
+  have hdm : (p * r).natDegree = p.natDegree + r.natDegree :=
+    Polynomial.natDegree_mul hp0 hr0
+  have hr : r.natDegree = 0 := by omega
+  have hlc : r.leadingCoeff = 1 := by
+    have := hq.leadingCoeff
+    rw [Polynomial.leadingCoeff_mul, hp.leadingCoeff, one_mul] at this
+    exact this
+  have hr1 : r = 1 := Polynomial.eq_one_of_monic_natDegree_zero (hlc : r.Monic) hr
+  rw [hr1, mul_one]
+
+namespace Smooth
+
+variable (D : Smooth F)
+
+omit [Fintype F] in
+/-- **The coset locator.**  For `α ∈ μ_{n/m}` the fibre `{x ∈ μ_n : x^m = α}` is an
+`m`-point coset whose locator is `X^m − α`: it divides `X^m − C α` (every point is
+a root) and both are monic of degree `m`. -/
+theorem locator_coset {m : ℕ} (hm : m ∣ D.n) (hm0 : 0 < m) {α : F}
+    (hα : α ∈ D.powImage m) :
+    Proxigap.locator (D.pts.filter fun x => x ^ m = α)
+      = Polynomial.X ^ m - Polynomial.C α := by
+  classical
+  have hcard : (D.pts.filter fun x => x ^ m = α).card = m :=
+    D.card_fibre_powImage hm hm0 α hα
+  have hmonic : (Polynomial.X ^ m - Polynomial.C α : Polynomial F).Monic :=
+    Polynomial.monic_X_pow_sub_C α hm0.ne'
+  have hdvd : Proxigap.locator (D.pts.filter fun x => x ^ m = α)
+      ∣ Polynomial.X ^ m - Polynomial.C α := by
+    refine locator_dvd_of_forall_eval_eq_zero fun a ha => ?_
+    have := (Finset.mem_filter.mp ha).2
+    simp [this]
+  refine eq_of_monic_dvd_of_natDegree_eq (locator_monic _) hmonic hdvd ?_
+  rw [natDegree_locator, hcard, Polynomial.natDegree_X_pow_sub_C]
+
+/-- **RUNG 2 IS FALSE AT THE PRIZE INSTANCE.**
+
+For every smooth domain with `n = 4m`, the code `RS[F, μ_n, 2m]` (rate `1/2`) has
+a received word with **three** codewords inside relative radius `(m+1)/n` — well
+below rung 2's `st20Radius 2 = (2/3)·((n−k+1)/n) ≈ 1/3`.
+
+The construction: `μ_n` splits into the four `μ_m`-cosets `C_{ι^t}`, `ι = g^m` a
+primitive 4th root; the locators `X^m − ι^t` satisfy the closed-form syzygy
+`prize_syzygy` with the **constant** cofactors `c = (α₂−α₃, α₃−α₁, α₁−α₂)`; and
+`W` is the fourth coset minus one point, which is exactly what pulls the degree
+from `k` down to `k − 1`. -/
+theorem rung2_false_prize {m : ℕ} (hn : D.n = 4 * m) (hm0 : 0 < m) :
+    ∃ f : ↥D.pts → F,
+      3 ≤ Proxigap.listSize (Proxigap.RSCode F D.pts (2 * m))
+        (((m + 1 : ℕ) : ℚ) / (D.n : ℚ)) f := by
+  classical
+  -- put the denominator in the form the structural lemma produces (`|L|`, not `n`),
+  -- so that no unification has to unfold `D.pts.card`
+  rw [← D.card_pts]
+  have hmdvd : m ∣ D.n := ⟨4, by omega⟩
+  have hn4 : D.n = m * 4 := by omega
+  have hnpos : 0 < D.n := D.n_pos
+  -- the primitive 4th root and the four cosets
+  set ι : F := D.g ^ m with hι
+  have hιroot : IsPrimitiveRoot ι 4 := IsPrimitiveRoot.pow hnpos D.isRoot' hn4
+  have hbc : D.blockCount m = 4 := by
+    rw [Smooth.blockCount, hn, Nat.mul_div_assoc _ (dvd_refl m), Nat.div_self hm0, mul_one]
+  have hmem : ∀ t : ℕ, t < 4 → ι ^ t ∈ D.powImage m := by
+    intro t ht
+    refine Finset.mem_image.mpr ⟨t, Finset.mem_range.mpr (by rw [hbc]; exact ht), ?_⟩
+    rw [hι, ← pow_mul, Nat.mul_comm]
+  set A : ℕ → Finset F := fun t => D.pts.filter (fun x => x ^ m = ι ^ t) with hA
+  have hAcard : ∀ t : ℕ, t < 4 → (A t).card = m := fun t ht =>
+    D.card_fibre_powImage hmdvd hm0 _ (hmem t ht)
+  have hAsub : ∀ t, A t ⊆ D.pts := fun t => Finset.filter_subset _ _
+  have hAloc : ∀ t : ℕ, t < 4 →
+      Proxigap.locator (A t) = Polynomial.X ^ m - Polynomial.C (ι ^ t) :=
+    fun t ht => D.locator_coset hmdvd hm0 (hmem t ht)
+  have hAdisj : ∀ t u : ℕ, t < 4 → u < 4 → t ≠ u → Disjoint (A t) (A u) := by
+    intro t u ht hu htu
+    rw [Finset.disjoint_left]
+    intro x hx hx'
+    exact htu (hιroot.pow_inj ht hu
+      (((Finset.mem_filter.mp hx).2).symm.trans (Finset.mem_filter.mp hx').2))
+  -- the fourth coset, minus a point
+  obtain ⟨x₀, hx₀⟩ : (A 3).Nonempty := by
+    rw [← Finset.card_pos, hAcard 3 (by norm_num)]; exact hm0
+  set W : Finset F := (A 3).erase x₀ with hW
+  have hWcard : W.card = m - 1 := by
+    rw [hW, Finset.card_erase_of_mem hx₀, hAcard 3 (by norm_num)]
+  have hWsub : W ⊆ D.pts := le_trans (Finset.erase_subset _ _) (hAsub 3)
+  have hWdisj : ∀ t : ℕ, t < 4 → t ≠ 3 → Disjoint W (A t) := fun t ht htne =>
+    Disjoint.mono_left (Finset.erase_subset _ _) (hAdisj 3 t (by norm_num) ht (by omega))
+  -- the constant cofactors
+  set c₁ : F := ι ^ 1 - ι ^ 2 with hc₁
+  set c₂ : F := ι ^ 2 - ι ^ 0 with hc₂
+  set c₃ : F := ι ^ 0 - ι ^ 1 with hc₃
+  have hne : ∀ t u : ℕ, t < 4 → u < 4 → t ≠ u → ι ^ t - ι ^ u ≠ 0 := by
+    intro t u ht hu htu h
+    exact htu (hιroot.pow_inj ht hu (sub_eq_zero.mp h))
+  have hP₁ : (Polynomial.C c₁ : Polynomial F) ≠ 0 :=
+    Polynomial.C_ne_zero.mpr (hne 1 2 (by norm_num) (by norm_num) (by norm_num))
+  have hP₂ : (Polynomial.C c₂ : Polynomial F) ≠ 0 :=
+    Polynomial.C_ne_zero.mpr (hne 2 0 (by norm_num) (by norm_num) (by norm_num))
+  have hP₃ : (Polynomial.C c₃ : Polynomial F) ≠ 0 :=
+    Polynomial.C_ne_zero.mpr (hne 0 1 (by norm_num) (by norm_num) (by norm_num))
+  -- degrees
+  have hdegW : (Proxigap.locator W).natDegree = m - 1 := by
+    rw [natDegree_locator, hWcard]
+  have hdeg : ∀ (t : ℕ) (c : F), t < 4 →
+      (Proxigap.locator W * Proxigap.locator (A t) * Polynomial.C c).degree
+        < ((2 * m : ℕ) : WithBot ℕ) := by
+    intro t c ht
+    have h1 : (Proxigap.locator W * Proxigap.locator (A t) * Polynomial.C c).natDegree
+        ≤ (Proxigap.locator W * Proxigap.locator (A t)).natDegree
+            + (Polynomial.C c).natDegree := Polynomial.natDegree_mul_le
+    have h2 : (Proxigap.locator W * Proxigap.locator (A t)).natDegree
+        ≤ (Proxigap.locator W).natDegree + (Proxigap.locator (A t)).natDegree :=
+      Polynomial.natDegree_mul_le
+    have h3 : (Proxigap.locator (A t)).natDegree = m := by
+      rw [natDegree_locator, hAcard t ht]
+    rw [Polynomial.natDegree_C] at h1
+    rw [hdegW, h3] at h2
+    refine lt_of_le_of_lt Polynomial.degree_le_natDegree ?_
+    have : (Proxigap.locator W * Proxigap.locator (A t) * Polynomial.C c).natDegree
+        < 2 * m := by omega
+    exact_mod_cast this
+  -- apply the structural backward lemma
+  refine three_le_listSize_of_shareWitness (L := D.pts) (k := 2 * m) (j := m + 1)
+    (A₁ := A 0) (A₂ := A 1) (A₃ := A 2) (W := W)
+    (P₁ := Polynomial.C c₁) (P₂ := Polynomial.C c₂) (P₃ := Polynomial.C c₃)
+    ?_ (hAsub 0) (hAsub 1) (hAsub 2) hWsub
+    (hAdisj 0 1 (by norm_num) (by norm_num) (by norm_num))
+    (hAdisj 0 2 (by norm_num) (by norm_num) (by norm_num))
+    (hAdisj 1 2 (by norm_num) (by norm_num) (by norm_num))
+    (hWdisj 0 (by norm_num) (by norm_num))
+    (hWdisj 1 (by norm_num) (by norm_num))
+    (hWdisj 2 (by norm_num) (by norm_num))
+    hP₁ hP₂ hP₃ ?_
+    (hdeg 0 c₁ (by norm_num)) (hdeg 1 c₂ (by norm_num)) (hdeg 2 c₃ (by norm_num))
+    ?_ ?_ ?_
+  · rw [D.card_pts]; omega
+  · rw [hAloc 0 (by norm_num), hAloc 1 (by norm_num), hAloc 2 (by norm_num), hc₁, hc₂, hc₃,
+      mul_comm (Polynomial.X ^ m - Polynomial.C (ι ^ 0)),
+      mul_comm (Polynomial.X ^ m - Polynomial.C (ι ^ 1)),
+      mul_comm (Polynomial.X ^ m - Polynomial.C (ι ^ 2))]
+    exact prize_syzygy (ι ^ 0) (ι ^ 1) (ι ^ 2) m
+  · rw [hAcard 0 (by norm_num)]; omega
+  · rw [D.card_pts, hAcard 0 (by norm_num), hAcard 2 (by norm_num), hWcard]; omega
+  · rw [D.card_pts, hAcard 0 (by norm_num), hAcard 1 (by norm_num), hWcard]; omega
+
+/-- The 2-adic form: at depth `v ≥ 2`, rung 2 fails for `RS[F, μ_{2^v}, 2^{v−1}]`
+at radius `(2^{v−2} + 1)/2^v`. -/
+theorem rung2_false_prize_pow (hv : 2 ≤ D.v) :
+    ∃ f : ↥D.pts → F,
+      3 ≤ Proxigap.listSize (Proxigap.RSCode F D.pts (2 * 2 ^ (D.v - 2)))
+        (((2 ^ (D.v - 2) + 1 : ℕ) : ℚ) / (D.n : ℚ)) f := by
+  refine D.rung2_false_prize (m := 2 ^ (D.v - 2)) ?_ (pow_pos (by norm_num) _)
+  rw [Smooth.n, show (4 : ℕ) = 2 ^ 2 from rfl, ← pow_add]
+  congr 1
+  omega
+
+end Smooth
+
+/-- **At the prize depth `v = 20`**: `k = 2^19`, radius `(2^18 + 1)/2^20`, which
+is strictly below rung 2's `st20Radius 2 = (2/3)·(524289/2^20)`.  So rung 2 is
+false at the prize instance, comfortably inside its own window. -/
+theorem rung2_false_prize_radius :
+    ((2 ^ 18 + 1 : ℕ) : ℚ) / (2 ^ 20 : ℕ) < st20Radius 2 (2 ^ 20) (2 ^ 19) := by
+  unfold st20Radius
+  norm_num
+
+end Assembly
 
 end Proxigap.Domain
