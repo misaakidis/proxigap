@@ -3600,6 +3600,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "DELTASTAR.BRACKET": {
+      "id": "DELTASTAR.BRACKET",
+      "statement": "EVERY CONSTRAINT THE DIRECTORY PROVES ABOUT delta*_C, COMPOSED INTO ONE BRACKET. IsDeltaStarGrid F L k m j is the paper's resolution requirement repaired onto the grid ABF26 Remark 4.2 states explicitly, so j IS the answer for one code, as an integer. Every negative result in the directory has the same shape - 'this grid radius is not admissible' - and each bounds j through one two-line argument (isDeltaStarGrid_lt_of_not: if r <= j then admissibility at j/n descends to r/n). Four instances compose: Singleton j < n-k+1, the capacity iff j < n-k, the KKH coset family j < n-k-(c-1), and the first moment j < n-k-t with no construction at all. From below the packing bound certifies outright: n-a <= j whenever C(n,k) <= eps*|F| C(a,k). isDeltaStarGrid_bracket puts the two sides together; exists_isDeltaStarGrid_bracket also supplies existence, using delta = 0 admissibility (listBoundHoldsFor_zero: packing at full agreement, valid as soon as eps|F| >= 1 - the paper's own side condition) and the first moment as the failing radius",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "two-sided bracket on the grid answer, composed from every proven constraint",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/README.md",
+      "home_anchor": "DeltaStar",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT NAMES THE SHAPE A RESOLUTION MUST TAKE. isDeltaStarGrid_eq_of_adjacent: when the two ends of the bracket are ADJACENT (r = (n-a)+1) the answer is forced, j = n-a. That is not hypothetical - it is exactly what happens for n <= 128, where packing reaches the capacity radius and the capacity iff refutes the next one, so PerCode.isDeltaStarGrid_eq_capacity is the degenerate case of the bracket. For every other code the bracket is wide: at rho=1/2, |F|=2^256, n=2^20 it is [0.0001, 0.4961), or [0.2929, 0.4961) taking Johnson for the lower end, i.e. 98.1 percent of the Johnson-to-capacity window is still open. SEPARATELY listBudget_iff_fraction explains the budget asymmetry between the two grand challenges: |Lambda| <= eps|F| and |Lambda|/|F| <= eps are the same condition, and ABF26 Lemma 6.8 writes the protocol error as eps_mca + |Lambda(C^{=2},delta)|/|F|, so the list challenge's apparently generous 2^128 and the MCA challenge's apparently brutal 2^-128 are the SAME budget applied to the two summands - the asymmetry is an artifact of which side of the division each quantity is stated on. Lemma 6.8 itself is not formalized, only the arithmetic that explains the shape",
+      "lean": [
+        "Proxigap/Domain/DeltaStar.lean: isDeltaStarGrid_lt_of_not, exists_infoSet, isDeltaStarGrid_lt_firstMoment, listBoundHoldsFor_zero, isDeltaStarGrid_bracket, isDeltaStarGrid_eq_of_adjacent, isDeltaStarGrid_eq_of_bracket, exists_isDeltaStarGrid_bracket, listBudget_iff_fraction, sum_budget. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "PACKING.CAPACITY.REACH",
+          "kind": "builds-on"
+        },
+        {
+          "to": "FOURIER.FIRST.MOMENT",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

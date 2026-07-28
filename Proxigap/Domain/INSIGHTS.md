@@ -2145,3 +2145,61 @@ floor. When three independent methods stop at one line, the line is probably not
 an artifact of any of them. The remaining work is not another upper-bound
 technique — it is the **lower** side, where packing and Johnson are still an
 order of magnitude away, and where nothing yet uses the domain at all.
+
+---
+
+## 41. Composing the directory: the answer is an integer in a bracket
+
+Seven modules prove things about `δ*_C` and none of them says what the others
+jointly pin down. `Proxigap/Domain/DeltaStar.lean` is that statement.
+
+### Every refutation has one shape
+
+`IsDeltaStarGrid F L k m j` makes the answer an **integer** — the largest
+admissible grid index. Every negative result in the directory says "radius `r/n`
+is not admissible", and each converts to a bound on `j` by the same two lines: if
+`r ≤ j`, admissibility at `j/n` would descend to `r/n`
+(`isDeltaStarGrid_lt_of_not`). Four instances plug in unchanged:
+
+```text
+  Singleton        j <  n − k + 1
+  capacity iff     j <  n − k                 when C(n,k) > ε*·|F|
+  KKH coset        j <  n − k − (c−1)         an explicit construction
+  first moment     j <  n − k − t             no construction at all
+```
+
+Writing the helper first and the instances second is the right order; I had been
+re-deriving the descent inline in each module.
+
+### The bracket, and what closes it
+
+With packing from below (`n − a ≤ j`), `isDeltaStarGrid_bracket` gives
+`j ∈ [n−a, r)`. The useful corollary is the trivial one:
+**`r = (n−a) + 1` forces `j = n−a`.** A resolution of the grand challenge *is* a
+proof that the two ends are adjacent — nothing more exotic. And that already
+happens once: at `n ≤ 128` packing reaches the capacity radius and the capacity
+iff refutes the next one, so `isDeltaStarGrid_eq_capacity` is not a separate
+theorem but the degenerate case of the bracket.
+
+Existence comes along for free: `δ = 0` is admissible as soon as `ε·|F| ≥ 1`
+(packing at full agreement — the paper's own side condition, now a theorem), and
+the first moment supplies a failing radius, so `exists_isDeltaStarGrid_bracket`
+gives an answer *and* locates it, for every code in the regime.
+
+### The budget asymmetry was never real
+
+`|Λ| ≤ ε·|F|` and `|Λ|/|F| ≤ ε` are the same condition. [ABF26] Lemma 6.8 writes
+a protocol error as `ε_mca(C,δ) + |Λ(C^{≡2},δ)|/|F|`. So the list challenge's
+apparently lavish budget `2^128` and the MCA challenge's apparently brutal
+`2^{−128}` are **the same budget on the two summands** — the asymmetry is an
+artifact of which side of the division each quantity is quoted on. I had been
+treating it as a structural difference between the two challenges for several
+rounds; it is a difference in notation.
+
+### The methodological note
+
+This round added no new mathematics and is probably the most useful thing built
+in a while. Composition is where the over-claims surface: writing the bracket
+forced `isDeltaStarGrid_eq_capacity` to reveal itself as a special case, and
+forced the budget asymmetry to reveal itself as nothing. Both had been carried as
+independent facts.
