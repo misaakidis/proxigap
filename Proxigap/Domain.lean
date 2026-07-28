@@ -22,6 +22,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── Delsarte  the LP test function, character-free — and its floor  [G-FOURIER]
       │
       └── DeltaStar   THE COMPOSITION: every constraint on δ*_C in one bracket
+            └── Lower  Johnson as the real lower end, and why the budget cannot move it
       ├── Interleave  the `m` in the list challenge is FREE — Thm 4.7's analogue
       │     └── Coset  and so is the `∀ f`: only an information set's kernel matters
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
@@ -66,4 +67,5 @@ import Proxigap.Domain.BlockPacking
 import Proxigap.Domain.FirstMoment
 import Proxigap.Domain.Delsarte
 import Proxigap.Domain.DeltaStar
+import Proxigap.Domain.Lower
 import Proxigap.Domain.Instances

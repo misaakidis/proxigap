@@ -2203,3 +2203,56 @@ in a while. Composition is where the over-claims surface: writing the bracket
 forced `isDeltaStarGrid_eq_capacity` to reveal itself as a special case, and
 forced the budget asymmetry to reveal itself as nothing. Both had been carried as
 independent facts.
+
+---
+
+## 42. The lower end is Johnson, and the budget is worth exactly nothing there
+
+Told to close the lower side, I found it was already half-built: Johnson is
+proved in this repository (`Proxigap/Johnson.lean`, `Bracket.johnson_RS_listBound`)
+but only for the base code and only in the uniform track, so the per-code bracket
+had been running on packing — which at `n = 2^20` certifies `δ = 0.0001` against
+a capacity of `0.5`. Wiring Johnson in was cheap: `C^{≡m}` has the *same* relative
+minimum distance as `C` (two distinct interleaved codewords differ in some slot,
+and interleaved distance dominates row distance), so Johnson applies verbatim to
+the interleaved code. The bracket goes from `[0.0001, 0.4961)` to
+`[0.2929, 0.4961)`.
+
+### The obstruction is in the certificate itself
+
+The method needs `(1 − K) − δ ≤ ε·|F|·((1−δ)² − K)` with `K = (k−1)/n`. Below
+the minimum distance the left side is positive and the budget is positive, so the
+certificate **forces `(1−δ)² > K` outright**. Whatever `ε` and `|F|` are, the
+Johnson route certifies only radii strictly below `1 − √((k−1)/n)`. The budget
+cannot reach the Johnson radius, let alone pass it — that is a theorem, not an
+observation.
+
+### And quantitatively it buys nothing at all
+
+Measured with exact rationals (`experiments/johnson_budget_insensitive.py` — the
+effect is around `2^{−128}` and floats cannot see it): at `ρ = 1/2` and
+`ε*·|F| = 2^128`, the certified **grid index** equals the ideal Johnson-radius
+index at every `n` from `2^4` to `2^20`. Zero difference. It stays saturated all
+the way down to `ε*·|F| = 2^32`, and only starts to bite at `2^16` — a deficit of
+2 out of 307121.
+
+### The asymmetry that keeps the gap open
+
+```text
+        upper end    budget-determined       worth  1/log₂|F| = 1/256
+        lower end    budget-saturated        worth  0
+```
+
+I had been thinking of the gap as one quantity to be squeezed from both sides.
+It is two quantities that answer to different parameters. Doubling the field, or
+loosening `ε*`, moves the top of the bracket and leaves the bottom exactly where
+it is. No amount of parameter tuning brings them together.
+
+### What that leaves
+
+Closing the lower side means beating Johnson. `JOHNSON.THREE.CONSTRAINTS` says
+that has to be arithmetic rather than metric — GV = Johnson caps every
+distance-only argument exactly there — and the two cheapest arithmetic-flavoured
+candidates are now formally closed: coset localisation (#38) and the LP test
+function (#40). That is a narrower target than it was four rounds ago, and it is
+still the whole problem.

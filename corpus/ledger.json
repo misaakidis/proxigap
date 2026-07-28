@@ -3626,6 +3626,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "LOWER.JOHNSON.SATURATED": {
+      "id": "LOWER.JOHNSON.SATURATED",
+      "statement": "THE LOWER END OF THE BRACKET IS JOHNSON, AND THE BUDGET CANNOT MOVE IT. Johnson was already proved in the repository (Proxigap/Johnson.lean, Bracket.johnson_RS_listBound) for the base code in the uniform track; it lifts to the per-code interleaved challenge because C^{=m} has the SAME relative minimum distance as C - two distinct interleaved codewords differ in some slot and interleaved distance dominates row distance (interleave_relDist_ge, from Interleaving.relDist_row_le_of_interleave). So johnson_interleave_listBound gives |Lambda(C^{=m},delta,f)| ((1-delta)^2 - (k-1)/n) <= (1 - (k-1)/n) - delta for every received word, listBoundHoldsFor_of_johnson turns it into the challenge's own predicate, and isDeltaStarGrid_ge_johnson into a lower bound on the grid answer. THE OBSTRUCTION: the certificate the method needs, (1-K) - delta <= eps|F| ((1-delta)^2 - K) with K = (k-1)/n, has a positive left side below the minimum distance and a positive budget, so it FORCES (1-delta)^2 > K outright (johnson_certifies_lt_radius). Whatever the budget, the Johnson route certifies only radii strictly below 1 - sqrt((k-1)/n); johnson_excess_ge bounds the shortfall in the square below by ((1-K)-delta)/(eps|F|)",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "per-code interleaved Johnson admissibility, with a budget-insensitivity obstruction",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-CAPREACH",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "THE TWO ENDS OF THE BRACKET ANSWER TO DIFFERENT PARAMETERS, WHICH IS WHY THE GAP CANNOT BE TUNED SHUT. MEASURED (experiments/johnson_budget_insensitive.py, exact rational arithmetic since the effect is around 2^-128 and floats cannot see it): at rho = 1/2 and eps*|F| = 2^128 the certified GRID INDEX equals the ideal Johnson-radius index at every n from 2^4 to 2^20 - the budget moves it by zero. It stays saturated down to eps*|F| = 2^32 and only starts to bite at 2^16 (deficit 2 out of 307121 at n = 2^20). On the UPPER end the same budget is worth 1/log2|F| = 1/256 of radius and determines the answer completely. So the bracket is [0.2929, 0.4961) at n = 2^20 - 98.1 percent of the Johnson-to-capacity window - with the lower end pinned by a method the budget cannot help and the upper end pinned by three methods that agree. Closing the lower side requires BEATING Johnson, which JOHNSON.THREE.CONSTRAINTS says must be arithmetic rather than metric, and the two cheapest candidates are now closed: GEOMETRY.NOT.PROVER.SIDE (coset localisation) and DELSARTE.FLOOR (the LP test function)",
+      "lean": [
+        "Proxigap/Domain/Lower.lean: interleave_relDist_ge, johnson_interleave_listBound, listBoundHoldsFor_of_johnson, isDeltaStarGrid_ge_johnson, johnson_certifies_lt_radius, johnson_excess_ge, isDeltaStarGrid_bracket_johnson. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "DELTASTAR.BRACKET",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
