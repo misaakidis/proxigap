@@ -116,10 +116,112 @@ statement for `f₁` on the sub-domain `Z(f₂)` — a *shortened* RS code of le
 `n − u`, dimension `k`, rate `k/(n−u)`. R3 therefore reduces to a family of list
 challenges indexed by the coset weight `u`: at `u = 0` it is the grand list
 challenge itself, and it degrades monotonically, becoming vacuous as
-`u → n − k` (rate → 1). Revised milestone: **the persistent bound `L̄ ≤ 2^108`
-for shortened RS at `u` up to the useful range** — and first, the measurement of
-how far in `u` any bound can survive. Attack (a) is unaffected and is now the
-only other live sub-route.
+`u → n − k` (rate → 1).
+
+### R3, the `u`-analysis — `Proxigap/Domain/Shortened.lean`
+
+"How far in `u` can any bound survive" has now been computed, and the answer at
+the prize radius is **`u = 0`**. Two exact quantities decide it.
+
+**Effective radius** (`shortenedRadius_eq`, `shortenedRadius_le/_mono`):
+
+```text
+        δ'(u) = 1 − ((1−δ)n − u)/(n−u) = δ·n/(n−u) = δ/(1 − u/n) ,
+        ρ'(u) = k/(n−u) = ρ/(1 − u/n)               (shortenedRate_eq)
+```
+
+The error *count* `δn` is preserved while the domain shrinks: the radius
+**loosens** and the rate **rises**, both strictly monotone in `u`. Consequence
+for item 3's hoped-for unconditional corner: `δ' < J(ρ')` forces
+`δ ≤ δ' < J(ρ') ≤ J(ρ)`, so
+
+```text
+        u*(δ)  =  n·(1 − [(√ρ + √(ρ+4δ))/2]²)  for δ < J(ρ),   and  u*(δ) = 0 for δ ≥ J(ρ).
+```
+
+At ρ = 1/2: `u*(0.05) = 423830`, `u*(0.20) = 154022`, `u*(0.25) = 70241`,
+`u*(0.29) = 4696`, `u*(0.2928) = 151`, `u*(J) = 0`. **So the Johnson corner is
+real but strictly sub-Johnson — `u* = 0` at and above `1−√ρ`, hence `u* = 0` at
+every prize radius.** It is a genuine unconditional MCA statement for the
+*deployed* (sub-Johnson) regime and worth recording; it is not prize-relevant, so
+it is left as a typed target rather than formalized (it needs a `T`-restricted
+version of `Proxigap.johnson_card_bound` plus the restriction transport).
+
+**Excess redundancy** `r(u) := (n−u−k) − δn = (1−ρ−δ)n − u`. Each deleted
+coordinate removes one redundant coordinate — worth `log₂|𝔽| = 256` bits of
+first-moment suppression — and returns only `−log₂(1−δ') ≈ 1` bit of ball
+entropy, so **the annealed persistent count rises by ≈ 255 bits per unit of `u`**.
+Annealed `log₂ E[L̄] = log₂C(n−u, δn) − 256·r(u)`. The budget ladder
+(`L̄ ≤ 2^108`, prize parameters):
+
+| δ | `log₂E[L̄]` at u=0 | at u=1 | cost/unit | `u_max` |
+|---|---|---|---|---|
+| 0.30 | −52 762 950 | −52 762 694 | 255.49 | 206 579 |
+| 0.40 | −25 825 543 | −25 825 288 | 255.26 | 101 192 |
+| 0.47 | −7 007 151 | −7 006 896 | 255.08 | 27 472 |
+| 0.49 | −1 636 153 | −1 635 898 | 255.03 | 6 416 |
+| 0.4921875 | −1 048 771 | −1 048 516 | 255.02 | 4 112 |
+| **0.49609375 = δ\*_C** | **−56.5** | **+198.5** | 255.01 | **0** |
+
+and the law behind the last column is exact:
+
+```text
+        u_max^{annealed}(δ)      = n·(δ_cap − δ)          [the distance to q-ary capacity]
+        u_max^{constructive}(δ)  = n·(1 − ρ − δ) = r(0)   [Singleton family, PerCode.not_listBoundHoldsFor_above]
+```
+
+because `n(1−ρ−δ) − n(δ_cap−δ) = n(1−ρ−δ_cap) = n·H₂(δ_cap)/log₂|𝔽| ≈ n/256 =
+**4096**, *independently of δ*. So the inconclusive sliver is always 4096 wide,
+and at `δ*_C` — the largest grid point below capacity — the annealed tolerance is
+`n(δ_cap − δ*_C) = 0.18 < 1` (`prize_annealed_tolerance_lt_one`).
+
+**The ladder at the prize radius, therefore:**
+
+```text
+   u = 0            mcaBadFrac = 0 outright     (mcaBadFrac_eq_zero_of_generator_mem)
+   1 ≤ u ≤ 4095     annealed L̄ ≥ 2^198 — the route cannot certify; no witness yet
+   u ≥ 4096         L̄ ≥ C(n−u, k) ≈ 2^{10^6} — constructively dead
+```
+
+and `u = 0` means `f₂ ∈ C`, where the bad fraction is **zero for free** — proved
+inline (`Shortened.mcaBadFrac_eq_zero_of_generator_mem`: subtract `γ·f₂` from the
+witness codeword and pair it with `f₂` itself). **At the prize radius the `t = u`
+reduction certifies nothing that was not already free.** MCA is not refuted for
+`u ≥ 1` — this *route* to certifying it is inconclusive there.
+
+**Survival map of the machinery under puncturing.** (a) metric / Johnson /
+packing / second moment: survives verbatim with `n → n−u`;
+`Proxigap.johnson_card_bound` and `johnson_listBound` are stated for an arbitrary
+index type, so they apply on `↥Z(f₂)` unchanged. (b) first moment: survives and is
+what produces the ladder. (c) crystal / coset ceiling (`Tower`,
+`UMIN.NOGO.COSET.CLASS`): survives with `n/E − #{blocks meeting Z(f₂)ᶜ}` usable
+blocks, so a generator supported inside one `μ_E`-block costs one block and
+nothing else — the defect geometry does *not* bite here, because the deleted set
+is chosen with the line and can be put inside a block. (d) group structure:
+`Z(f₂)` is not a group, but codewords are still restrictions of degree-`<k`
+polynomials on `μ_n`, so locators and syndromes over `μ_n` still speak; the loss
+is in block *availability*, not in `Vanishing.psum_block_eq_zero`.
+
+**GG25 cross-check (from memory, to be scanned — do not cite).** [GG25] Thm 5.15
+proves MCA near capacity for *random* evaluation domains. The random-domain
+list-decoding line (Brakensiek–Gopi–Makam, Guo–Zhang, Alrabiah–Guruswami–Li)
+consumes a *genericity* property of the evaluation points (higher-order MDS /
+reduced intersection matrices), and **that property is closed under deletion — a
+punctured random domain is again random.** If GG25 runs the same persistent/
+cluster split, its persistent half is therefore `u`-insensitive, which is exactly
+what fails for `μ_n`: the group structure is *not* preserved under puncturing.
+That is a sharp, checkable prediction and the thing to look for. **Scan target:**
+GG25 §5 — (i) is there a persistent/collinear split at all, (ii) is the domain
+property it consumes closed under coordinate deletion, (iii) does the proof fix a
+threshold `t` per line the way `LineKernel` does.
+
+**Revised milestone.** The `t = u` composite is exhausted at the prize radius.
+Either (i) sharpen the composite itself — bound the *bad-challenge count* directly
+rather than routing through `|N|` and `L̄` separately (this is where the 4096-wide
+sliver would be attacked), or (ii) pursue attack (a), reverse-engineering [GG25]
+Thm 5.15 and naming the domain property it consumes. Attack (a) is now the more
+likely of the two to produce something, and the `u`-insensitivity prediction above
+gives it a concrete first question.
 
 ## R4 — The |Λ|/|F| bridge (collapse MCA into the list challenge)
 

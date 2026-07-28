@@ -11,6 +11,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     ├── Crystal      PTE ⟹ coset union: the CONVERSE of Ew_union_blocks (char 0)  [ROUTES C1]
       │     ├── PTE          collisions ⟺ PTE pairs; the floor; BCH   [MILE.PTE]
       │     │     └── Defect  defect rigidity: |M △ M'| ≥ 2q+2 — and it HOLDS AT char p  [UMIN.NOGO.COSET.CLASS]
+      │     │           └── ClassCeiling  the 𝔊_E ceiling: fibre ∩ class ≤ C(u−1, m/E), at char p  [UMIN.NOGO.COSET.CLASS]
       │     └── Condensate   C(B,t) ≤ Λ_max; exponential near capacity [CAP.FALSE]
       │           └── Elimination   E_w injective on small sets        [IT.INJECTIVITY]
       │                 ├── Averaging  t-block elimination, all t        [G-AVERAGING]
@@ -46,6 +47,7 @@ Aggregator.  The dependency order is the mathematical order:
       ├── Interleave  the `m` in the list challenge is FREE — Thm 4.7's analogue
       │     └── Coset  and so is the `∀ f`: only an information set's kernel matters
       │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
+      │                 └── Shortened  R3's u-ladder: the route survives only at u = 0, where it is free  [MCA.REDUCES.TO.SHORTENED.LIST]
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       │     └── SABarrier  Λ_max(m,m−1) ≤ n free, so the ℓ² route is redundant
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
@@ -92,6 +94,7 @@ import Proxigap.Domain.WorstCase
 import Proxigap.Domain.Duality
 import Proxigap.Domain.PTE
 import Proxigap.Domain.Defect
+import Proxigap.Domain.ClassCeiling
 import Proxigap.Domain.Condensate
 import Proxigap.Domain.Elimination
 import Proxigap.Domain.Averaging
@@ -114,6 +117,7 @@ import Proxigap.Domain.MCAGrid
 import Proxigap.Domain.Interleave
 import Proxigap.Domain.Coset
 import Proxigap.Domain.ClusterBound
+import Proxigap.Domain.Shortened
 import Proxigap.Domain.BlockPacking
 import Proxigap.Domain.Terwilliger
 import Proxigap.Domain.Coupling
