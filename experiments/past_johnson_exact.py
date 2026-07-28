@@ -4,8 +4,8 @@ Nothing in the repository measures the challenge quantity itself above Johnson.
 The obstacle was the quantifier: max over f is q^n words.  Two proved facts make
 it feasible:
 
-  Coset.listSize_add_mem   |Lambda(C,delta,f)| depends only on the coset f + C
-  FirstMoment.card_weight  the coset of a word is its syndrome
+  Coset.listSize_add_mem     |Lambda(C,delta,f)| depends only on the coset f + C
+  FirstMoment.card_weight_eq the exact number of words of each weight
 
 so max_f |Lambda(delta,f)| = max over the q^{n-k} SYNDROMES of the number of
 words of weight <= delta*n in that coset.  We therefore enumerate low-weight
@@ -13,6 +13,22 @@ words, bucket them by syndrome, and take the max -- never touching q^n.
 
 RS[F_q, mu_n, k]: c is a codeword iff its DFT vanishes on frequencies k..n-1,
 so the syndrome is (sum_i c_i g^{-i j})_{j=k..n-1}.
+
+WHAT THIS CAN AND CANNOT SHOW -- read before using the output.
+
+At n = 8, rho = 1/2 the Johnson radius is 1 - sqrt((k-1)/n) = 1 - sqrt(3/8) =
+0.3876 and capacity is 0.5, so the whole open window is NARROWER THAN ONE GRID
+STEP (1/8 = 0.125): j = 3 is 0.375, still below Johnson, and j = 4 is capacity
+itself, where max|Lambda| = C(n,k) is already a theorem
+(PerCode.capacity_admissible_iff).  So THESE RUNS SAY NOTHING about the region
+past Johnson.  They are kept as a cross-check of the machinery: j = 4 must come
+out at exactly C(8,4) = 70, and it does.
+
+The smallest informative point is n = 12, k = 6, j = 5 (delta = 0.4167, against a
+Johnson radius of 1 - sqrt(5/12) = 0.3545).  It needs C(12,5)*12^5 = 1.97e8
+weight-5 words bucketed into 13^6 = 4.8e6 syndromes -- feasible but well beyond a
+few minutes in this loop, so it is NOT run here.  Anyone extending this should
+start there, and should vectorise the support loop before trying n = 16.
 """
 import numpy as np
 from itertools import combinations
@@ -64,13 +80,16 @@ def johnson_bound(n, k, j):
     num, den = (1 - K) - d, (1 - d) ** 2 - K
     return None if den <= 0 else float(num / den)
 
-for (q, n, k, jmax) in [(17, 8, 4, 4), (41, 8, 4, 4), (97, 8, 4, 4),
-                        (17, 8, 2, 5), (13, 12, 6, 4)]:
+# only the cases that finish quickly; see the header for why they are
+# inconclusive above Johnson, and for the smallest informative point.
+for (q, n, k, jmax) in [(17, 8, 4, 4), (41, 8, 4, 4)]:
     mx, g = coset_max(q, n, k, jmax)
     rho = k / n
     print(f"\n=== RS[F_{q}, mu_{n}, {k}]   rho = {rho}   generator g = {g} ===")
-    print(f"    Johnson radius 1-sqrt(rho) = {1 - rho**0.5:.4f},  "
-          f"capacity (n-k)/n = {(n-k)/n:.4f},  C(n,k) = {comb(n,k)}")
+    # the bound uses (k-1)/n, not rho = k/n; at small n these differ a lot
+    print(f"    Johnson radius 1-sqrt((k-1)/n) = {1 - ((k-1)/n)**0.5:.4f}"
+          f"  [1-sqrt(rho) = {1 - rho**0.5:.4f}],  "
+          f"capacity = {(n-k)/n:.4f},  C(n,k) = {comb(n,k)}")
     print(f"{'j':>3} {'delta':>7} {'max|L|':>8} {'Johnson':>10} {'packing':>9} {'avg':>12}")
     for j in range(jmax + 1):
         jb = johnson_bound(n, k, j)

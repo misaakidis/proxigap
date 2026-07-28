@@ -53,13 +53,13 @@ Tillich, *Smoothing Codes and Lattices* (arXiv:2205.10552), Def. 2.2 / Cor. 2.4.
 Delsarte LP has already been applied to **list decoding**: Ashikhmin–Barg–Litsyn
 (list size 2, 2000) and Polyanskiy (all odd list sizes, arXiv:1409.7765).
 
-**Scope.** `delsarte_le` assumes `h ≥ 0` *pointwise*, which is strictly stronger
-than `ĝ ≥ 0` with `g ≥ 0`.  Over a finite abelian group every `g` with `ĝ ≥ 0` is
-an autocorrelation, so that restriction is free — but `h ≥ 0` is not, and it is
-`h ≥ 0`, not the absence of Krawtchouk machinery, that leaves the ball indicator
-as the only test function reachable here.  Weakening the hypothesis to
-`∀ u, 0 ≤ autocorr h u` (what the proof actually uses) would admit signed test
-functions with no character theory at all.
+**Scope.**  The hypothesis is `∀ u, 0 ≤ autocorr h u` — nonnegativity of `g`,
+not of `h`.  An earlier version assumed `h ≥ 0` *pointwise*, which is strictly
+stronger and is what confined the module to the ball indicator; **signed** test
+functions (the Levenshtein/MRRW direction) are admissible here, with no character
+theory.  What is still missing is a construction of one: `g ≥ 1` on the ball with
+`g` an autocorrelation is easy to state and hard to meet without the Krawtchouk
+machinery this module avoids.
 
 ## The floor is trivial, and it is not a fact about Delsarte
 
@@ -260,7 +260,7 @@ The right-hand side does not mention `f` — that is the whole point of the
 method, and here it comes from Cauchy–Schwarz rather than from positivity of a
 Fourier transform. -/
 theorem delsarte_le (C : Finset (ι → F)) {δ : ℚ} (h : (ι → F) → ℚ)
-    (hnn : ∀ x, 0 ≤ h x)
+    (hnn : ∀ u, 0 ≤ autocorr h u)
     (hdom : ∀ u : ι → F, Proxigap.relDist u 0 ≤ δ → 1 ≤ autocorr h u)
     (hzero : (0 : ι → F) ∈ C) (hsub : ∀ a ∈ C, ∀ b ∈ C, a - b ∈ C)
     (hC : 0 < C.card) (f : ι → F) :
@@ -293,7 +293,7 @@ theorem delsarte_le (C : Finset (ι → F)) {δ : ℚ} (h : (ι → F) → ℚ)
         Finset.sum_le_sum hlow
     _ ≤ ∑ c ∈ C, autocorr h (f - c) :=
         Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
-          (fun c _ _ => autocorr_nonneg hnn _)
+          (fun c _ _ => hnn _)
 
 /-! ## 3. The floor: the method cannot beat the first moment -/
 
@@ -306,7 +306,7 @@ Chebyshev gives `Σ_x H² ≥ (Σ_x H)²/|F|^n`.  Together the bound is at least
 So the test-function method has a hard floor, and the floor is the bound already
 proved by counting.  No choice of `h` escapes it. -/
 theorem average_le_sum_autocorr (C : Finset (ι → F)) {δ : ℚ} (h : (ι → F) → ℚ)
-    (hnn : ∀ x, 0 ≤ h x)
+    (hnn : ∀ u, 0 ≤ autocorr h u)
     (hdom : ∀ u : ι → F, Proxigap.relDist u 0 ≤ δ → 1 ≤ autocorr h u)
     (hzero : (0 : ι → F) ∈ C) (hsub : ∀ a ∈ C, ∀ b ∈ C, a - b ∈ C)
     (hC : 0 < C.card) :
@@ -329,7 +329,7 @@ theorem average_le_sum_autocorr (C : Finset (ι → F)) {δ : ℚ} (h : (ι → 
           Finset.sum_le_sum fun u hu => hdom u (Finset.mem_filter.mp hu).2
       _ ≤ ∑ u : ι → F, autocorr h u :=
           Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _)
-            (fun u _ _ => autocorr_nonneg hnn _)
+            (fun u _ _ => hnn _)
   -- the periodization has `|C|` times the mass
   have hper : ∑ x : ι → F, periodize C h x = (C.card : ℚ) * ∑ x : ι → F, h x := by
     simp only [periodize]

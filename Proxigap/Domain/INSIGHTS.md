@@ -2011,7 +2011,7 @@ would then give. So the obligation is no longer vague.
 
 And now the uncomfortable part. KKH's families are built to deny exactly that:
 their agreement sets are unions of *whole* blocks, so the density is exactly
-`a/n` in every block and `blocks_never_help` applies with equality. The
+`a/n` in every block and `global_le_block_of_proportional` applies with equality. The
 adversary's optimal configuration is precisely the one that defeats the
 geometric bound. That is not a coincidence to be worked around — it is what
 "the extremal example is block-structured" means.

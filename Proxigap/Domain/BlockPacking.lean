@@ -42,11 +42,15 @@ as you shrink the arena; localisation costs more than it saves.
 
 ## Prior art, and the scope this needs
 
-`shrink_never_helps` is a restatement of the classical **log-concavity of the
+`global_le_shrunk` is a restatement of the classical **log-concavity of the
 binomial coefficient in its upper index**, `C(n,k)² ≥ C(n−1,k)·C(n+1,k)`.
 `choose_mul_choose_le` is the *multiplicative* strengthening — concavity of
 `x ↦ log C(eˣ,k)` — which does not follow from log-concavity; it appears to be
 folklore and no reference was located.
+
+The two consequences are named `global_le_block_of_proportional` and
+`global_le_shrunk` — for the inequalities they state, not for the reading
+"localisation never helps", which the next paragraph shows is false in general.
 
 **The general principle is false, and the conclusion below must be read
 narrowly.**  In classical coding theory the *same two moves* — pass to the link
@@ -75,7 +79,7 @@ This does not close the window — a genuine prover-side use of the geometry wou
 have to *prove* concentration, not assume it, and `listSize_le_of_concentration`
 records exactly what such a proof would then deliver.  What it does close is the
 two cheapest guesses about how to occupy the window: shrinking the arena to a
-block (`blocks_never_help`) and deleting points from it (`shrink_never_helps`)
+block (`global_le_block_of_proportional`) and deleting points from it (`global_le_shrunk`)
 both make the bound *worse*, termwise, for the same reason.  At the prize rate
 `ρ = 1/2` the block route is not even weaker — it is **vacuous** for every
 `B ≥ 2` (`block_rate_bound`).
@@ -195,7 +199,7 @@ Inside `T` the guaranteed agreement drops by at most `s`, and
 
 so again the global bound is at least as strong.  Stated subtraction-free with
 `|T| = b + e`, `n = s + b + e`, `a = s + b`. -/
-theorem shrink_never_helps {s b e k : ℕ} (hkb : k ≤ b) :
+theorem global_le_shrunk {s b e k : ℕ} (hkb : k ≤ b) :
     (s + b + e).choose k * b.choose k ≤ (b + e).choose k * (s + b).choose k := by
   have h := descFactorial_sub_mul_le (s := s) (b := b) (e := e) k hkb
   rw [Nat.descFactorial_eq_factorial_mul_choose, Nat.descFactorial_eq_factorial_mul_choose,
@@ -227,7 +231,7 @@ arena they are counted in.  Counted inside `T`,
 where `b` is any lower bound on the agreement of a list element *inside* `T`.
 The global bound is the case `T = μ_n`, `b = m`.
 
-Taking `T = g^j·μ_d` a block is the geometric instance; `blocks_never_help`
+Taking `T = g^j·μ_d` a block is the geometric instance; `global_le_block_of_proportional`
 below says that instance never wins on its own. -/
 theorem listSize_mul_choose_le_on [Fintype α] (C : Set (↥D.pts → α))
     {k b : ℕ} (T : Finset ↥D.pts) {δ : ℚ} (f : ↥D.pts → α)
@@ -341,7 +345,7 @@ is `choose_mul_choose_le` plus monotonicity of `C(·,k)`.
 
 So the coset decomposition `μ_n = ⨆_j g^j·μ_d` — the geometric object every other
 argument in this directory runs on — buys the prover **nothing** by itself. -/
-theorem blocks_never_help {B d k a b : ℕ} (hB : 1 ≤ B) (hkb : k ≤ b) (hbd : b ≤ d)
+theorem global_le_block_of_proportional {B d k a b : ℕ} (hB : 1 ≤ B) (hkb : k ≤ b) (hbd : b ≤ d)
     (hprop : B * b ≤ a) :
     (B * d).choose k * b.choose k ≤ d.choose k * a.choose k :=
   le_trans (choose_mul_choose_le hB hkb hbd)
@@ -363,7 +367,7 @@ theorem block_rate_bound {B k a b n : ℕ} (hkb : k ≤ b) (hprop : B * b ≤ a)
 
 /-- **Concentration is necessary.**
 
-Contrapositive of `blocks_never_help`: if localising to a part of size `d` in a
+Contrapositive of `global_le_block_of_proportional`: if localising to a part of size `d` in a
 `B`-fold decomposition ever *strictly* beats the global bound, the agreement
 inside that part must exceed its proportional share, `a < B·b`.
 
@@ -376,7 +380,7 @@ theorem concentration_necessary {B d k a b : ℕ} (hB : 1 ≤ B) (hkb : k ≤ b)
     (hwin : d.choose k * a.choose k < (B * d).choose k * b.choose k) :
     a < B * b := by
   by_contra hcon
-  exact absurd (blocks_never_help hB hkb hbd (by omega)) (not_le.mpr hwin)
+  exact absurd (global_le_block_of_proportional hB hkb hbd (by omega)) (not_le.mpr hwin)
 
 end Blocks
 

@@ -175,13 +175,25 @@ theorem listSize_smul {F : Type*} [Field F] [DecidableEq F]
     Set.ncard_image_of_injective _ (smul_right_injective (ι → F) ha)]
 
 omit [DecidableEq ι] in
-/-- **Hamming distance is invariant under relabelling the domain.** -/
+/-- **Hamming distance does not see a relabelling of the domain**, even one that
+changes the index type.  `Rescale` uses this across two different evaluation
+domains; `relDist_comp_perm` below is the self-map case. -/
+theorem relDist_comp_equiv {ι' : Type*} [Fintype ι'] {α : Type*} [DecidableEq α]
+    (e : ι ≃ ι') (f g : ι' → α) :
+    Proxigap.relDist (f ∘ e) (g ∘ e) = Proxigap.relDist f g := by
+  classical
+  have hcard : ((univ : Finset ι).filter fun i : ι => (f ∘ e) i ≠ (g ∘ e) i).card
+      = ((univ : Finset ι').filter fun i' : ι' => f i' ≠ g i').card :=
+    Finset.card_equiv e (by simp)
+  have hn : Fintype.card ι = Fintype.card ι' := Fintype.card_congr e
+  rw [Proxigap.relDist_eq_div, Proxigap.relDist_eq_div, hcard, hn]
+
+omit [DecidableEq ι] in
+/-- **Hamming distance is invariant under relabelling the domain** — the self-map
+case of `relDist_comp_equiv`. -/
 theorem relDist_comp_perm {α : Type*} [DecidableEq α] (σ : Equiv.Perm ι) (f g : ι → α) :
-    Proxigap.relDist (f ∘ σ) (g ∘ σ) = Proxigap.relDist f g := by
-  have hfe : ((univ : Finset ι).filter fun i : ι => (f ∘ σ) i ≠ (g ∘ σ) i).card
-      = ((univ : Finset ι).filter fun i : ι => f i ≠ g i).card :=
-    Finset.card_equiv σ (by simp)
-  rw [Proxigap.relDist_eq_div, Proxigap.relDist_eq_div, hfe]
+    Proxigap.relDist (f ∘ σ) (g ∘ σ) = Proxigap.relDist f g :=
+  relDist_comp_equiv σ f g
 
 omit [DecidableEq ι] in
 /-- **The list is invariant under any automorphism of the code.**

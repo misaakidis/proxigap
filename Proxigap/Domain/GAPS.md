@@ -535,8 +535,8 @@ on — to the prover, and the answer is **no, not by localisation**:
 ```text
   listSize_mul_choose_le_on   packing inside any T ⊆ μ_n:  |Λ|·C(b,k) ≤ C(|T|,k)
   choose_mul_choose_le        C(B·N,k)·C(M,k) ≤ C(N,k)·C(B·M,k),  k ≤ M ≤ N
-  shrink_never_helps          C(s+b+e,k)·C(b,k) ≤ C(b+e,k)·C(s+b,k)
-  blocks_never_help           so the block bound is never better than global
+  global_le_shrunk          C(s+b+e,k)·C(b,k) ≤ C(b+e,k)·C(s+b,k)
+  global_le_block_of_proportional           so the block bound is never better than global
   block_rate_bound            and needs ρ ≤ 1/B even to be non-vacuous
   concentration_necessary     localisation wins only if a < B·b, strictly
   listSize_le_of_concentration ... and this is what it would then give
@@ -555,7 +555,7 @@ So the window survives, and the obligation is now explicit: a geometric
 prover-side bound must prove **concentration** — some block where *every* list
 element agrees on more than its proportional share. That is precisely what the
 KKH families deny by construction: their agreement sets are unions of *whole*
-blocks, so the density is exactly `a/n` in every block and `blocks_never_help`
+blocks, so the density is exactly `a/n` in every block and `global_le_block_of_proportional`
 applies with equality. The adversary's optimum is the configuration that defeats
 the geometric bound.
 
@@ -596,8 +596,8 @@ one grid step, so `j = 3` is still below Johnson and `j = 4` is capacity — and
 cites `FirstMoment.card_weight`, which does not exist (`card_weight_eq`).  The
 smallest informative point is `n = 12, j = 5`.  *Fix the parameters or mark it.*
 
-**5. Two theorem names assert a false principle.**  `blocks_never_help` and
-`shrink_never_helps` state true binomial inequalities but are named for an
+**5. Two theorem names assert a false principle.**  `global_le_block_of_proportional` and
+`global_le_shrunk` state true binomial inequalities but are named for an
 interpretation the literature sweep refuted: the Johnson–Schönheim recursions are
 exactly those two moves and they *do* improve the counting bound, via
 integrality.  The docstrings were scoped; the names were not, and the ledger and

@@ -12,7 +12,7 @@ module removes it.
 Scaling by `a ≠ 0` is a bijection `L → a·L` of evaluation domains, and it is an
 isomorphism of the whole situation:
 
-* Hamming distance is a relabelling invariant (`relDist_comp_equiv`);
+* Hamming distance is a relabelling invariant (`Coset.relDist_comp_equiv`);
 * `RS[F, a·L, k]` pulls back to `RS[F, L, k]`, because `p(aX)` has the degree of
   `p` (`Coset.mem_RSCode_comp`, `pullback_RSCode`);
 * interleaving commutes with the pullback (`pullback_interleave`).
@@ -53,17 +53,6 @@ section Relabel
 
 variable {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 variable {α : Type*} [DecidableEq α]
-
-omit [DecidableEq ι] [DecidableEq ι'] in
-/-- **Hamming distance does not see a relabelling of the domain.** -/
-theorem relDist_comp_equiv (e : ι ≃ ι') (f g : ι' → α) :
-    Proxigap.relDist (f ∘ e) (g ∘ e) = Proxigap.relDist f g := by
-  classical
-  have hcard : ((univ : Finset ι).filter fun i : ι => (f ∘ e) i ≠ (g ∘ e) i).card
-      = ((univ : Finset ι').filter fun i' : ι' => f i' ≠ g i').card :=
-    Finset.card_equiv e (by simp)
-  have hn : Fintype.card ι = Fintype.card ι' := Fintype.card_congr e
-  rw [Proxigap.relDist_eq_div, Proxigap.relDist_eq_div, hcard, hn]
 
 /-- The pullback of a code along a relabelling. -/
 def pullback (e : ι ≃ ι') (C : Set (ι' → α)) : Set (ι → α) :=
