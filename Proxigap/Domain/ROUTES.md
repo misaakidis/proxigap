@@ -2415,3 +2415,272 @@ controls it exactly, and the conjectured answer has the correct thermodynamic
 form (R8.4). But the method computes the extensive free energy of an *averaged*
 model, and the prize is an `O(1)` worst-case correction at the critical point.
 The impression of assembly does not survive the derivative.
+
+---
+
+## R9 — the circle method over `μ_n`: exact, and exactly unorganizable
+
+*Charge (DEEP.md "sampling frame completed", `SAMPLING.CIRCLE.METHOD`): can the
+circle-method sum be **organized** — not bounded — at `O(1)` resolution, with the
+major-arc terms equal to the exactly-counted crystal contributions? Failure = a
+seventh costume of the `√`-wall.*
+
+**Verdict up front. The sum is exact and lands on repo objects; the organization
+fails, and it fails for a reason that is one line long and prize-scale
+quantifiable. [WALL-CONFIRMED, seventh costume.]** Two corrections to the frame
+are required first, and one of them reverses a stated identification.
+
+### R9.0 The counting problem and the exact identity  [THM-shape]
+
+Take the object the charge names: `N(z) := #{M ⊆ μ_n : |M| = m̄, E_q(M) = z}`.
+This is **already in the repo**: `Rigidity.Ew w M = fun j => ∑_{a∈M} a^{j+1}`,
+`Rigidity.fiber D.pts m w z`, `Smooth.fibre`, and
+
+```text
+        max_z N(z)  =  D.lambdaMax m̄ q          (Domain/Basic.lean:227)
+```
+
+so the circle method is, precisely, *a formula for `lambdaMax`* — the program's
+central order parameter. Let `F` be the field, `ψ : F → ℂ*` a nontrivial additive
+character, and for `ξ : Fin q → F` put `Φ_ξ(x) := ∑_j ξ_j x^{j+1}`. Character
+orthogonality plus the generating identity for elementary symmetric functions
+(`Finset.esymm_map_val`: `esymm m = ∑_{t ∈ powersetCard m} ∏ f`) give the finite,
+integral-free statement
+
+```text
+   N(z)  =  |F|^{-q} · ∑_{ξ ∈ F^q}  ψ(−⟨ξ,z⟩) · e_{m̄}( (ψ(Φ_ξ(x)))_{x ∈ μ_n} )   (★)
+```
+
+with `Em(ξ) := e_{m̄}((ψ(Φ_ξ(x)))_x)` the **arc amplitude**. `Em(0) = C(n,m̄)`,
+so the `ξ = 0` term is exactly the annealed density `A := C(n,m̄)/|F|^q` — R5's
+first-moment row, recovered as the trivial arc. Verified numerically to `10^-14`
+at `n=16, q=3, m̄=8, p=97` (`N(0,0,0) = 6.000000000000001`).
+
+*Lean feasibility of (★):* needs `AddChar F ℂ` + orthogonality + `esymm_map_val`;
+all three are in Mathlib. Cost is the `ℂ`-valued character layer, not the
+combinatorics. **Formalizable, ~150 lines, but see R9.5 — it would formalize a
+route already known dead, so it is not recommended.**
+
+### R9.1 The arcs: what a "major arc" is here, and what it computes  [THM-shape]
+
+The dual group is `F^q`; the analogue of "rational with small denominator" is
+the divisor lattice of `n`. For `d ∣ n` set `V_d := {ξ : ξ_j = 0 unless d ∣ j+1}`.
+`Φ_ξ` is `μ_d`-invariant exactly on `V_d`, and `V_1 = F^q ⊃ V_2 ⊃ V_4 ⊃ …`.
+Summing (★) over `V_d` collapses by orthogonality in the free coordinates:
+
+```text
+   |F|^{-q} ∑_{ξ ∈ V_d} ψ(−⟨ξ,z⟩) Em(ξ)
+        =  |F|^{dim V_d − q} · #{ M : |M| = m̄,  p_{sd}(M) = z_{sd} ∀ sd ≤ q }
+```
+
+and `p_{sd}(M) = p_s(ψ_d(M))` for `ψ_d : x ↦ x^d`. **So the major arcs are exactly
+the divisor-lattice descent** — the partial sum over `V_d` is the count of `M`
+conditioned only on the syndrome of its image under `powDescend`
+(`Domain/Descent.lean`). That dictionary entry is right, mechanism-for-mechanism:
+the same operation `x ↦ x^d` on both sides, not the same symbol.
+
+### R9.2 **Correction: major arcs are NOT the crystal.** [refutation of a stated identification]
+
+`SAMPLING.CIRCLE.METHOD` asserts "MAJOR ARCS = THE CRYSTAL (lattice-rational
+**syndromes**)". The parenthetical gives the error away: syndromes are `z`; arcs
+are `ξ`. These are the primal and dual variables of (★), and the Fourier
+transform does not exchange them.
+
+* **Primal side (what was measured, and it is correct).** The theta falsifier's
+  finding — deviations from the flat null concentrate on coset-union syndromes —
+  is a statement about *which `z` are anomalous*, and the census confirms it
+  exactly. At `n = 16, q = 3`: `Λ_max` is attained at `z = 0`, and
+  `N(0) = 6 = C(4,2)` = the number of unions of two `μ_4`-cosets; at `m̄ = 4`,
+  `N(0) = n/4` (4 at `n=16`, 8 at `n=32`) = the number of `μ_4`-cosets, which is
+  forced: `p_1=p_2=p_3=0 ⟹ e_1=e_2=e_3=0` (Newton, `char > 3`) `⟹ X^4 − e_4`.
+  Pure `Crystal.lean` rigidity, reproduced from the fibre side.
+* **Dual side (what was claimed, and it is false).** The crystal count does *not*
+  live on the major arcs. Measured at `n=16, q=3, m̄=8, p=97` (912 673 arcs):
+
+```text
+        crystal count           N(0)                    = 6.000000
+        all major arcs (V_2, 97 arcs)                   = 0.048252   (0.80 %)
+        best 2-dim coord. subspace (supp ⊆ {1,3}, 9409) = 0.721650   (12.0 %)
+        ξ = 0 alone (annealed)                          = 0.014101   (0.24 %)
+        L¹ mass carried by V_2                          = 0.125 % of ∑|Em|
+        conductor d(ξ) of the 199 largest |Em|          = 1  (i.e. all MINOR)
+```
+
+  The largest arc amplitudes are minor arcs: `max_{ξ≠0}|Em| = 4153.3`, attained
+  on full-support `ξ`, versus `2526.5` over all of `V_2`. Reproduced at `p = 113`
+  (where all 199 largest are `d = 1`), at `m̄ = 4`, and at `n = 32`.
+
+**Mechanism of the failure, named.** "Crystalline" is a symmetry of the *subset*
+`M` (`M` is a union of `μ_d`-cosets); "major" is a symmetry of the *phase* `Φ_ξ`.
+The indicator of `μ_d`-invariance of `M` is not a function of `z` at all, so it
+has no Fourier localization in `ξ`. In the classical circle method the two
+coincide because the primal object is a single integer with no symmetry of its
+own; over `μ_n` the primal object carries its own divisor tower, and the analogy
+breaks exactly there.
+
+### R9.3 The arc-sparsity floor — the whole obstruction in one line  [THM-shape]
+
+`|Em(ξ)| ≤ ∑_M 1 = C(n,m̄) = Em(0)`, with equality only at `ξ = 0`. Hence for
+**any** `S ⊆ F^q`,
+
+```text
+        | |F|^{-q} ∑_{ξ∈S} ψ(−⟨ξ,z⟩) Em(ξ) |  ≤  |S| · C(n,m̄)/|F|^q  =  |S| · A.
+```
+
+> **Any truncation of (★) to `|S|` arcs produces a quantity of magnitude at most
+> `|S|` times the annealed density. Therefore an arc family that reproduces
+> `Λ_max` to within a constant must have `|S| ≥ Λ_max / A` arcs — the required
+> resolution is the very enhancement factor one is trying to bound.**
+
+That is the exact point where "organize at `O(1)` resolution" is *equivalent to
+the original problem*, and it is not a heuristic: it is the triangle inequality
+plus a one-line `esymm` bound. `O(1)` arcs give `O(A)` — i.e. the annealed bound,
+which is already known and already insufficient at the neighbouring grid point
+(R5: `+198.5` at `j = 520193`).
+
+Checked: at `n=16,q=3,m̄=8,p=97` the floor is `6/0.014101 = 425.5`, so `≥ 426`
+arcs; empirically 4010 arcs (0.44 %) recover 50 %, 34 876 arcs (3.82 %) recover
+90 %, and the top 28.7 % by amplitude still give only `5.896` of `6`. The answer
+is delocalized over a positive fraction of the dual group.
+
+### R9.4 The remainder: Parseval is an identity, and it is the wrong norm  [WALL]
+
+Question (b) was whether the minor-arc remainder has a sign or an exact
+evaluation. It has an exact evaluation — and that is precisely why it is useless.
+Parseval on (★) is
+
+```text
+        |F|^{-q} ∑_ξ |Em(ξ)|²  =  ∑_z N(z)²  =  #{(M,M') : E_q(M) = E_q(M')}
+```
+
+i.e. **the two-replica overlap of R8**, available for free. Consequences, all
+measured and all matching to 4 digits:
+
+```text
+   n=16,q=3,m̄=8,p=97 :  ∑_z N² = 13716,  C = 12870,   RMS_z N = 0.12259
+   remainder R(z) := N(z) − (major-arc prediction) :  RMS R = 0.121505
+   predicted RMS  = √A = √(C/|F|^q) = 0.118749        ratio 1.0232
+   (p=113: 1.0265;  m̄=5: 1.0073;  m̄=4: 1.0015;  q=4,5,6,8: 0.998–1.000)
+```
+
+So "square-root cancellation on average" holds **exactly and trivially**: it is
+nothing but the statement that `N` is a sum of `C(n,m̄)` unit spikes, `‖N‖₂ ≈
+√‖N‖₁`. It delivers `‖N‖₂`; the prize needs `‖N‖_∞`. And the two available
+regimes bracket the truth **on the wrong sides**:
+
+```text
+   triangle inequality   Λ_max ≤ mean_ξ|Em|                   :  38.69   (6.4× too big)
+   Parseval / L²         Λ_max ≤ √(∑_z N²) = 117.1 ; RMS_z N  :   0.1226 (48.9× too small)
+   perfect √-cancellation prediction  √A                      :   0.1187
+   TRUTH                              Λ_max                   :   6
+```
+
+> **Weyl-type square-root cancellation over the arcs is not merely insufficient
+> here — it is FALSE, unconditionally.** `Λ_max ≥ 1` always (every `M` has a
+> syndrome), while `√A < 1` whenever `C(n,m̄) < |F|^q`, which is the entire prize
+> regime. So the classical minor-arc technology cannot even be *true* in this
+> range, let alone sharp. That is a stronger negative than "the wall wears a
+> seventh costume": the seventh costume does not fit.
+
+### R9.5 Prize-scale arithmetic: the 524 288-bit window  [WALL]
+
+Prize point, R5's row at `δ*_C = 0.49609375`: `n = 2^20`, `w = q = 4096`,
+`m̄ = 520192` (or the complement `k + q = 528384` — same binomial),
+`log₂|F| = 256`.
+
+```text
+   #arcs = |F|^q                     = 2^1 048 576
+   log₂ C(n, m̄)                      = 1 048 519.51
+   annealed  A = C/|F|^q             = 2^−56.49                    (R5's −56.5 ✓)
+
+   L¹ / triangle:  Λ_max ≤ mean_ξ|Em| ≤ √(∑_z N²),  and ∑_z N² ≥ ∑_z N = C
+                   ⟹ this bound is ≥ √C = 2^524 259.75
+                   ⟹ ≥ 524 131.75 bits over the 128-bit budget, UNCONDITIONALLY
+   L² / Parseval:  RMS_z N = √(∑_z N²/|F|^q) ≥ √A = 2^−28.25
+                   the "perfect √-cancellation" prediction √A is < 1 ≤ Λ_max,
+                   so that heuristic is provably an UNDER-estimate
+   window:         √C / √A = |F|^{q/2} = 2^524 288 = ½·log₂(#arcs)  — an identity
+   sparsity floor: |S| ≥ Λ_max/A ≥ 1/A = 2^56.49 arcs
+```
+
+**The window between the two bounds is identically `|F|^{q/2}` — the square root
+of the number of targets, i.e. the union bound over the syndrome space.** This is
+the same object as the fifth costume (Majorization's `½log₂ p` per agreement
+point, 64 690 701 bits over budget) and the same object as R8's `max_f` vs `E_f`
+gap: *one square root of the ambient search space*. The circle method does not
+supply a new estimate; it re-derives the union bound in the dual basis and
+charges the same `½log₂` per degree of freedom.
+
+**And the wall is basis-free.** (★) is the expansion of `N` in the character
+basis of `F^q`; the argument of R9.3–R9.4 uses only that `N ≥ 0`,
+`‖N‖₁ = C(n,m̄)`, and `#cells = |F|^q`. For *any* orthonormal basis, cheap
+linear analysis yields `‖N‖_p` for `p ≤ 2` (these are moments) and the prize asks
+for `‖N‖_∞`. No linear transform closes an `L¹ → L^∞` gap. **The circle method
+is therefore not a new route; it is the union bound with a Fourier accent.**
+
+### R9.6 The one residue: the moment order is 8192, and it collapses into R8.4  [PLAUS]
+
+The honest constructive content of (★) is the moment ladder
+`Λ_max ≤ (∑_z N(z)^t)^{1/t}`, whose `t = 2` case is the free Parseval identity.
+Under diagonal dominance `∑_z N^t ≈ C(n,m̄)` this gives `Λ_max ≤ C^{1/t}`, and
+
+```text
+        C^{1/t} ≤ 2^128   ⟺   t ≥ 1 048 519.51/128 = 8191.6   ⟹   t = 8192 replicas.
+```
+
+So the prize follows from an **8192-replica** diagonal-dominance statement —
+not a `2^128`-fold one. That is a genuine exponent reduction and the only door
+(★) opens. It shuts on inspection: the `n = 16` census shows exactly where.
+
+```text
+   t  | ∑_z N^t  |   C   | (∑N^t)^{1/t} | Λ_max^t | diagonal-dominated?
+   1  |    12870 | 12870 |   12870.0    |       6 | yes
+   2  |    13716 | 12870 |     117.1    |      36 | yes
+   4  |    19872 | 12870 |      11.87   |    1296 | yes
+   5  |    32880 | 12870 |       8.01   |    7776 | NO
+   6  |    84816 | 12870 |       6.63   |   46656 | NO
+   8  |  1796112 | 12870 |       6.05   | 1679616 | NO  (∑N^8/Λ_max^8 = 1.07)
+```
+
+Diagonal dominance survives to `t = 4` and dies at `t = 5`; from `t = 6` the
+moment is dominated by the single crystalline cell. The bound does converge —
+`(∑N^8)^{1/8} = 6.05` against the truth 6 — but **the moment at the order that
+suffices is itself the crystal count**, so "estimate the 8192-th moment" =
+"count the crystal at the prize instance". That is R8.4's shape verbatim
+(`annealed + explicit crystal correction`), reached from the dual side. The
+circle method contributes **no new ingredient**; it contributes an independent
+confirmation that `annealed + crystal` is the right functional form and that the
+missing lemma is the crystal count, not an analytic estimate.
+
+### R9.7 Net, and the honest sentence the charge asked for
+
+1. **(a) NO.** The major arcs reproduce the *descent-conditioned* counts exactly
+   (`Descent.powDescend`, R9.1) — a real dictionary hit — but **not** the crystal
+   counts: 0.80 % of the answer at `n = 16`, with every one of the 199 largest
+   amplitudes on minor arcs. `SAMPLING.CIRCLE.METHOD`'s "major arcs = the
+   crystal" conflates the syndrome variable `z` with the frequency variable `ξ`
+   and **should be corrected in the ledger**. The theta-falsifier measurement it
+   rests on is correct and is a primal-side statement.
+2. **(b) The remainder is exactly evaluable and the evaluation is Parseval**,
+   which returns `‖N‖₂ = √A` — free, exact, and 48.9× below the truth at
+   `n = 16`, 28.25 bits below the trivial floor `Λ_max ≥ 1` at prize scale.
+   Bounding the minor arcs does not "require" `√`-cancellation input: at prize
+   parameters `√`-cancellation over the arcs is **false**. The costume does not
+   fit; the wall is wearing the union bound again, at `½ q log₂|F| = 524 288`
+   bits.
+3. **(c) Checked exactly** at `n = 16, q = 3` (and `p = 97, 113`; `m̄ = 4, 5, 8`;
+   `q = 2,3,4,5,6,8`; `n = 32`). Cross-validates the repo's own census:
+   `Λ_max(n=16,w=2,m=8,p=97) = 8` reproduces `aligned_condensate_sweep.py`
+   exactly, and `Λ_max(n=16,w=3,m=8) = 6` = condensate, gas 0.
+4. **Where the equivalence bites, stated exactly:** *at the triangle inequality
+   in R9.3.* The only lossless step in the arc decomposition is summation over
+   all `|F|^q` arcs; every truncation to `|S|` arcs is bounded by `|S|·A`, so
+   reproducing `Λ_max` needs `|S| ≥ Λ_max/A` — you must already know the answer
+   to choose the resolution. `O(1)` resolution yields precisely the annealed
+   bound and nothing more.
+
+**Recommendation.** Do not formalize (★). Log the ledger correction (R9.2), log
+the sparsity floor as the reusable object — it kills *any* future "expand in a
+basis and truncate" proposal in one line — and note that R9.6 independently
+re-derives R8.4's functional form. The frontier is unchanged and is still the
+crystal count.
