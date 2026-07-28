@@ -166,6 +166,61 @@ is the right dichotomy name: the ℓ² (self-dual) structure is where all our
 walls live; a proof mechanism that breaks the square must be genuinely
 non-ℓ² — which is exactly what "beyond purity/second-moment" always meant.
 
+## The thermodynamic dictionary (2026-07-28, second follow-up: Hamiltonian, spectral, harmonics)
+
+**(i) The canonical Hamiltonian exists and the repo already proved its
+ground-state theorem.** Since `p_r(M) = 1̂_M(r)`, define
+
+    H(M) := Σ_{1 ≤ r ≤ q} |1̂_M(r)|²   — the LOW-FREQUENCY SPECTRAL ENERGY.
+
+Then: the syndrome fibre at `z = 0` is the zero-energy manifold; **the
+crystal is the ground-state set, and `Crystal.lean` is literally a
+ground-state classification theorem** (char 0: ground states = block
+unions); defect rigidity is the tunneling barrier (minimum move `2q+2`
+between ground states, machine-checked at char p); the no-glass results say
+there are no metastable states between ground states and the bulk; the
+measured Gaussian moments are the high-temperature regime; and the
+prefactor question is the sub-leading term of the microcanonical entropy —
+exactly the Gaussian-fluctuation correction the theta falsifier measures.
+The names the program chose by instinct (crystal, liquid, glass, spinodal)
+were the right physics all along.
+
+**(ii) Harmonics: rate 1/2 is the Nyquist point, and the prize is a
+critical-sampling question.** `RS[μ_n, n/2]` = band-limited signals at
+exactly half band; the prize asks how many band-limited interpolants can
+agree with one signal on `50.39 %` of samples — **0.4 % above critical
+sampling density**. In the continuous theory (Landau density,
+Beurling–Malliavin) the strictly-oversampled case is controlled by density
+alone and the critical case is notoriously delicate, decided by
+prefactor-level structure — the same shape as our exponent/prefactor split.
+The finite-field Landau theory does not exist as a subject; it is the
+missing theory in a fourth costume. Bonus resonance for "why 4": the DFT
+itself has order 4 with eigenvalues `μ_4` (its eigenspaces are the discrete
+harmonic-oscillator/Hermite spaces, whose ground state is the self-dual
+Gaussian of Layer (d)) — the `μ_4` labelling the rung-2 family, the
+annihilator dual of `m = n/4`, and the eigenvalue group of the duality are
+plausibly one occurrence, not three.
+
+**(iii) Statistical thermodynamics proper: the prize IS a replica-symmetry
+statement, and Guerra interpolation is the untried technology.** Dictionary:
+received word `f` = quenched disorder; `log₂|Λ(f, δ)|` = quenched
+microcanonical entropy at energy density `δ`; the first-moment table =
+annealed entropy; the budget = a 128-bit entropy threshold. The grand
+challenge asserts: **quenched = annealed (to within 4.83 bits) at
+`δ = δ*_C`, for every disorder realization** — replica symmetry at the
+prize radius. The session's death certificate maps exactly: second-moment
+methods prove annealed = quenched only in high-temperature regimes (dead
+here, factor 32); moment ladders likewise (dead, all orders). What the
+physics toolbox has beyond moments and was never tried on this problem:
+**Guerra-style interpolation** — a Hamiltonian path `H_t` between the μ_n
+model and the random-code model, with the free-energy derivative along the
+path controlled by overlap correlations. The repo already owns exact
+overlap control (`κ = k−1`, the Cocycle/Coupling machinery, the quantized
+overlap structure); whether those suffice to sign the Guerra derivative is
+a concrete, novel question — the first genuinely new proof-technology
+candidate since the death certificate closed. Feasibility assessment
+dispatched.
+
 ## Honest ranking
 
 Candidate 1 is **true as stated** (the identities are checked) and its
