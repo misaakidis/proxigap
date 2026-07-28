@@ -784,3 +784,440 @@ Runners-up worth logging: the **divisor-window** statement (C5 — a divisor in
 quantization is what protects the prize's parameters), and the **unique real
 character** statement (A1 — over `ℚ` the fold is the *only* arithmetic that can
 enter the PSD frame, which fuses R6 into R1).
+
+## R7 — the étale/Galois frame
+
+Built 2026-07-28 on request. **Sourcing note, up front:** the two Wikipedia pages
+fetched (Étale cohomology, Galois cohomology) contain *none* of the technical
+statements this section needs — no ULA, no base change, no Weil II, no Kummer
+sequence detail. Everything below is from standard theory as I hold it, and is
+marked accordingly; **nothing here is a verified citation** and no claim in this
+section should be promoted past `PLAUS` without a real source check. The
+arithmetic, by contrast, is computed and exact.
+
+### R7.1 The fold is a Kummer cover — identification true, ULA hope dead
+
+`x ↦ x²` on `𝔾_m` is the Kummer isogeny `[2]`, a finite étale `μ₂`-torsor
+wherever `2` is invertible; our `ψ₂ : μ_n → μ_{n/2}` is its restriction to
+torsion. The even/odd split `P = P_e(X²) + X·P_o(X²)` **is** the decomposition of
+`π_*𝒪` into the two `μ₂`-eigenspaces (trivial and sign characters), and
+`Fold.foldPair` is that decomposition on words. `foldPair_injective` /
+`foldPair_bijOn` are Galois descent: `π_*` is exact (π finite) and
+`QCoh(μ_{n/2})^{μ₂} ≃ QCoh(μ_n)`, the descent datum being exactly the pair.
+`FoldCoupling` asks whether one *non-equivariant* projection
+`foldE + γ·foldO` retains the pair — i.e. whether the descent datum is free.
+**[THM-shape]** — but note it adds no theorem: `Fold.lean` already proves all of
+it, in elementary form.
+
+**The `smooth ⟹ ULA` hope is empty here. [WALL-CONFIRMED]** `ψ₂` is finite
+étale, hence smooth of relative dimension `0`, hence ULA *trivially*: there are
+no vanishing cycles to control because there is no ramification and no positive
+-dimensional fibre. ULA/nearby-cycle technology only bites on families with
+degeneration, and the fold has none. Where a base-change statement *could* bite
+is the family of agreement varieties over the received-word space — that is
+R7.4, and it is where the arithmetic kills it.
+
+### R7.2 The √-wall IS purity, and the three costumes are literally one map
+
+`ANTIPODAL.EXCESS.AT.CHANCE` measured the fold at chance: agreement fraction
+`a = 1−δ` upstairs gives `a²` downstairs (both fibre points must agree
+independently), to 1–3 % at every scale. Computed here, exactly:
+
+```text
+        δ_fold(δ) = 1 − (1−δ)²        and        J(δ_fold) = 1 − √(1−δ_fold) = δ ,
+```
+
+**identically in δ** (verified to machine precision at δ = 0.1, Johnson, 0.4,
+δ*_C). So:
+
+> **The fold's chance law and [GCXK25]'s Johnson transform are inverse maps. The
+> Johnson radius `1−√ρ`, GCXK25's radius loss `1−√(1−δ)`, the fold's per-level
+> loss, and the fibre-object product bound's measured slack are ONE map in four
+> costumes — the square root.** And the fixed structural point is exact:
+> `δ = 1−√ρ = 0.2928932 ↦ δ_fold = 0.5 = 1−ρ`. **Folding a word at the Johnson
+> radius lands it exactly at the Singleton radius one level down**, which is why
+> no fold-based induction can start above Johnson.
+
+Étale reading **[PLAUS, explanatory]**: Deligne (Weil II) gives weights
+`≤ w+i` on `H^i_c`, i.e. *exactly* square-root cancellation for a character sum
+in `N` variables (`≤ B·q^{N−1/2}`), and no better without extra input. Every
+route we have run is a second-moment / trace-of-Frobenius argument, so purity is
+the honest ceiling for all of them simultaneously. **Beating it needs exact
+weights, not bounds** — the assertion that the relevant Frobenius eigenvalues are
+*below* the pure weight, which is a monodromy statement. Our measurements say the
+opposite: `ANTIPODAL.EXCESS.AT.CHANCE` (1–3 % of chance) and the notes track's
+`P/√s` complex-Gaussian with kurtosis 0 both say the monodromy is **maximal**,
+i.e. the weights are maximal. **[WALL-CONFIRMED, third independent
+confirmation]** — and note this is not a new frame: the repo's parallel
+monodromy programme (`STATE.md` §4–5, "structured code = random code = maximal
+monodromy", the Katz program) *is* the étale frame, already instantiated, with
+its own open conjecture (V).
+
+### R7.3 What grid 520192 would be, cohomologically — the localization, and its kill
+
+The naive localization fails, and the reason is worth stating. At our radius
+`(1−δ)n = 528384 > k = 524288`, each agreement set `S` pins a *unique* codeword,
+so `Λ(C,δ,f)` is the `F`-point set of a **zero-dimensional** scheme. Étale
+cohomology of a 0-dimensional scheme is its function algebra: `H^0` = the points,
+`H^i = 0` for `i > 0`. **There is no cancellation, no purity, no monodromy to
+exploit: `Σ_i b_i` IS the list size.** Any "cohomological bound on `|Λ|`" is
+therefore circular. **[VOCAB-ONLY / KILLED]**
+
+The corrected localization, which is real: fibre over the received-word space.
+`𝒱 → 𝔸^n`, fibre `Λ(C, δ, f)`. Constructibility of higher direct images makes
+`f ↦ |Λ_f|` a **constructible function** — finitely many values on a
+constructible stratification — and generic base change makes the value on the
+dense open stratum the annealed one (`−56.5` bits at `q = 4096`, R5's table).
+
+> **The genericity target is then exactly: no stratum of that stratification
+> carries a fibre above `2^128`.** Grid 520192 is the largest `j` for which that
+> holds. The invariant is the **number and complexity of the strata** — a Betti
+> sum, not a weight. **[THM-shape, and this is the honest translation of R2's
+> equivariant genericity into the étale frame.]** R7.4 prices it.
+
+### R7.4 O1 via constructibility — same wall, and now a third exponent
+
+Katz, *Sums of Betti numbers in arbitrary characteristic*: for `V ⊆ 𝔸^N` cut by
+`r` equations of degree `≤ D`, `Σ_i b_i(V) ≤ 3·2^r·(2 + rD)^{N+1}`. The PTE
+scheme at the live parameters (`t = 8192`, `q = 4096`) has `N = 2t = 16384`
+variables, `r = q = 4096` equations, degrees `1..q`:
+
+```text
+        log₂ Σ b_i  ≤  r + (N+1)·log₂(2 + rD)  =  4096 + 16385·24  =  397 336 bits.
+```
+
+Against `log₂|𝔽| = 256`, over by **397 080 bits**; against P1's union-bound
+accounting (`2·log₂C(2^20,8192) = 138 217` config bits `+ 22.81` bits of primes
+per config `= 138 240`, versus `2^248` prize-legal primes, **deficit 137 992
+bits**), the cohomological route is **2.87× worse**. Effective generic base
+change goes through resultant heights of the same exponential shape, so it does
+not improve P1. **[WALL-CONFIRMED — a third independent measurement of the same
+wall, and the first to over-shoot it.]**
+
+**The equivariance escape does not exist here. [KILLED, computed]** The scheme is
+`S_t × S_t × μ_n`-symmetric, but `𝔸^t/S_t ≅ 𝔸^t` (elementary symmetric
+coordinates) — the symmetric-group quotient saves **zero** dimensions — and the
+`μ_n` rotation saves one out of 16384, worth **24 bits** of the 397 336. Nothing
+survives. The deeper reason is R7.3's: the honest object is
+`F = 1_A − 1_B ∈ {−1,0,1}^n`, a finite set, and finite sets have no cohomology.
+
+### R7.5 Frobenius is trivial on our domain — and this is exactly why O1 is open
+
+`μ_n ⊂ 𝔽^×` requires `n ∣ |𝔽| − 1`, so every point of `μ_n` is `𝔽`-rational and
+Frobenius `x ↦ x^{p}` acts on `μ_n` as multiplication by `p mod n = 1` on
+exponents: **Frobenius fixes `μ_n` pointwise, and `Gal(𝔽̄/𝔽)` acts trivially.**
+This is structural, not accidental — it is forced by the existence of the domain.
+Consequences, both sharp:
+
+* **R2's "equivariant genericity" cannot be a Galois-representation statement.**
+  There is no nontrivial Galois action on the domain to be equivariant for. The
+  symmetry that *is* present is the geometric `ℤ/n` rotation (the group law),
+  which is what every theorem in this directory already uses.
+  **[WALL-CONFIRMED / VOCAB-ONLY]**
+* **It explains the char-0 / char-`p` gap in O1 in one line. [THM-shape, the
+  best entry in this section.]** `Crystal.lean`'s rigidity proof *is* Galois
+  descent: a `{−1,0,1}` polynomial vanishing at `ζ^r` must be divisible by the
+  **minimal polynomial** of `ζ^r`, because the Galois conjugates are also roots —
+  and `Gal(ℚ(ζ_n)/ℚ) = (ℤ/n)^×` acts faithfully. Mod `p` that group collapses to
+  `1`; there are no conjugates; **there is nothing to descend along.** So the
+  failure of transfer is not a quantitative shortfall to be improved (the norm
+  bound `p > 2^{7 340 032}`) but the collapse of the mechanism itself. Any proof
+  of O1 mod `p` must use something other than Galois orbits.
+
+That last point retires a whole family of hopes and should be recorded as such:
+**the char-0 proof will never transfer by sharpening constants.**
+
+### R7.6 Exact functors and the derived vocabulary — ruthlessly, one true instance
+
+`powDescend` (precomposition with a finite flat surjection), `foldPair` (`π_*`
+into eigenspaces), `interleave` (direct sum) are all exact functors of
+`𝔽`-modules, and they do compose into a category of list problems. **But
+exactness is about kernels and cokernels, and list size is an `ℓ^∞` counting
+invariant, not a homological one.** No exact sequence computes a maximum. So the
+category exists and is inert. **[VOCAB-ONLY]**
+
+The one instance with content: the fold tower **is** a filtration of `𝔽^{μ_n}` by
+the `μ_{2^j}`-invariant subspaces, and its associated graded **is** the character
+decomposition — which is precisely the Seeds §A1 identification
+`Smooth.psum M r = \widehat{1_M}(r)` and `Vanishing.psum_block_eq_zero`
+("blocks are supported on the frequency sublattice `E·ℤ`"). True, already
+formalized, and adds no new statement. **[THM-shape but already in the repo.]**
+
+### R7.7 "Prove the challenge by using the challenge", in this frame
+
+It means **Galois descent along the code's own Kummer tower**: R1's induction is
+descent along `μ_n → μ_{n/2} → … → μ_1`, with the descent datum at each step the
+correlated pair `(foldE f, foldO f)` — so "list at level `v` from list at level
+`v−1` plus MCA at level `v−1`" is literally "an étale-local statement plus
+descent data glues". `FoldCoupling.foldGamma_eq_linePoint` and
+`listBoundHoldsFor_of_foldCoupling` are that gluing, machine-checked.
+
+And the frame tells us the price: forgetting the descent datum costs exactly the
+`μ₂`-coinvariants, and `ANTIPODAL.EXCESS.AT.CHANCE` measured that cost at
+**exactly chance** — the square root that purity predicts. So the answer to
+"can the challenge prove itself?" is: **yes structurally, no quantitatively** —
+the descent closes the induction (proved), and the descent datum is not free
+(measured, at the purity bound).
+
+### Scan targets and status
+
+* **[SCAN]** Katz, *Sums of Betti numbers in arbitrary characteristic* — confirm
+  the constant `3·2^r·(2+rD)^{N+1}`; the 397 336-bit figure moves only by a
+  constant factor under any variant, so the verdict is robust.
+* **[SCAN]** Effective generic base change / bad-prime bounds for a family over
+  `Spec ℤ[ζ_n]`: is there any bound not exponential in the number of variables?
+  If yes it is the only thing in this section that could move P1's 137 992 bits.
+  Expected: no.
+* **[SCAN, low priority]** Whether GG25's random-domain argument is secretly a
+  monodromy/equidistribution statement — this would connect R3's scan target to
+  R7.2's maximal-monodromy verdict.
+* **[NO LEAN]** Nothing in R7 is Lean-ready. The one statement that would be —
+  R7.5's Galois explanation — is a statement *about* `Crystal.lean`'s proof, not
+  a new theorem.
+
+**Net verdict for R7.** The étale/Galois frame is *explanatory, not
+productive*: it correctly predicts the √-wall (R7.2), correctly predicts the
+measured chance behaviour, correctly locates why O1's char-0 proof cannot
+transfer (R7.5, the one genuinely new insight), and its two candidate
+productive mechanisms — ULA (R7.1) and Betti/constructibility (R7.4) — are dead,
+the first for lack of ramification, the second by 397 080 bits. It should be read
+as a *fourth independent confirmation* that the wall sits where three
+measurements already put it, plus one sharp new negative about mechanism
+transfer.
+
+## P2 activated — the tensor composition
+
+User-activated backup track, conditional on composing with the live board.
+Corpus tag `BACKUP.TENSOR.EIGENCONFIG`. It composes with **R6**, now the primary
+surviving bound-side route. Three work items, developed at design level only;
+status tags as in the seeds section (**[THM]** proved here or in-repo · **[NUM]**
+verified arithmetic · **[PLAUS]** argued · **[SPEC]** vocabulary · **[KILL]**
+killed on contact).
+
+Headline: **P2's Lasserre reading is dead, in both of its two possible senses,
+and the tensor-robustness reading is the √-wall by construction.** The one piece
+that survives is a re-reading of the crystal as a spectral object, which is not
+new mathematics but does hand R6 its extreme ray by name.
+
+### P2.1 — The Lasserre ladder for the list problem **[KILL]**
+
+"Level 2" is ambiguous here, and the two readings die for different reasons.
+Both must be killed, because the repo's level 1 (`Embedding.gram_psd` tested at
+`u ≡ 1`, which *is* Johnson) sits in the first reading while the coordinator's
+description — "moment matrix indexed by pairs, entries from triple/quadruple
+statistics" — is the second.
+
+**Reading (i): the geometric hierarchy — the tensor square of the Gram matrix.**
+Level 1 is the `L × L` matrix `G_{cc'} = d(f,c) + d(f,c') − d(c,c') = ⟨v_c, v_{c'}⟩`
+with `v_c = emb c − emb f`. Its level 2 is the Gram matrix of the pair tensors
+`v_c ⊗ v_{c'}`, with entries `G_{c c''} · G_{c' c'''}` — i.e. exactly `G ⊗ G`.
+For any test matrix `U`, writing `G = B²`,
+
+```text
+        vec(U)ᵀ (G ⊗ G) vec(U)  =  tr(Uᵀ G U G)  =  ‖B U B‖_F²  ≥ 0 ,
+```
+
+so **`G ⊗ G ⪰ 0` is a consequence of `G ⪰ 0`, not a strengthening.** Every higher
+tensor power is likewise implied. The geometric ladder is empty at *every* level,
+not merely at level 2 — and this was already visible in `Embedding.lean`, whose
+Schoenberg content is that the configuration embeds in Euclidean space *always*.
+An always-satisfiable constraint has no levels. The only content ever available
+in that frame is the choice of test vector, and `Embedding.lean` already records
+(on paper) that among **nonnegative** `u` the all-ones vector is optimal by
+Cauchy–Schwarz. So reading (i) contributes nothing and is not a Lean target: the
+theorem `G ⊗ G ⪰ 0` is provable in five lines and is worthless.
+
+**Reading (ii): the Lasserre hierarchy on the selection variables.** Variables
+`y_c ∈ {0,1}` selecting codewords; level-`t` moment matrix indexed by subsets of
+size `≤ t`, entries `Ẽ[y_S y_T] = λ_{|S ∪ T|}` (using `y² = y`). Level 1 —
+indices `∅` and singletons — is precisely the **second moment method**, which is
+`Coupling.sum_covMult_sq_le` and again Johnson. Level 2 indexes pairs, and its
+entries are the triple and quadruple statistics `λ₃, λ₄`. This is the object the
+assignment names.
+
+*(a) Closed form at the extremal simplex.* The simplex is `S_L`-invariant, so the
+moment matrix is determined by `(1, λ₁, λ₂, λ₃, λ₄)` and block-diagonalizes under
+`S_M` into the three two-row isotypic components:
+
+| partition | dimension | where it appears | block |
+|---|---|---|---|
+| `(M)` | `1` | `∅`, singletons, pairs | `3 × 3` |
+| `(M−1,1)` | `M − 1` | singletons, pairs | `2 × 2` |
+| `(M−2,2)` | `M(M−3)/2` | pairs only | `1 × 1` |
+
+The `3 × 3` and `2 × 2` blocks are the level-1 data re-expressed. The genuinely
+new constraint is the last block, whose Johnson-scheme eigenvalue is the second
+finite difference of the pair-pair entries `(a₂, a₁, a₀) = (λ₂, λ₃, λ₄)`:
+
+```text
+        E_{(M−2,2)}  =  a₂ − 2a₁ + a₀  =  λ₂ − 2λ₃ + λ₄
+                     =  Ẽ[ y_i y_j (1 − y_k)(1 − y_l) ]  ≥  0 ,
+```
+
+for distinct `i,j,k,l`. *(b) Verdict: it contains no code parameter.* Neither
+`n`, nor `k`, nor `κ`, nor `δ` appears. It is a positivity statement about the
+selection pseudo-distribution alone. The code geometry enters the relaxation only
+through the **linear** moment identities `Σ_x N(x)^j = Σ_{c₁…c_j} |A_{c₁} ∩ ⋯ ∩ A_{c_j}|`,
+and those are constraints on `λ_j`, not on the new block. So the new block can
+always be satisfied with slack by an exchangeable distribution, and **level 2
+imposes nothing that level 1 does not.** The same argument applies verbatim at
+every higher level: the new isotypic blocks are always code-free.
+
+There is a second, blunter reason, worth recording because it applies to any
+hierarchy: **Lasserre relaxations are exact on realizable configurations.**
+`Extremal.lean` proves the adversary sits at the balanced configuration
+(covering multiplicity pinned to `{q, q+1}`, `sum_sq_add_eq_iff`). If that
+configuration is realizable above Johnson, its integral moment matrix is a
+genuine Gram matrix, hence feasible at every level, and no level can refute it.
+Asking the hierarchy to kill the extremal simplex is asking it to refute a point
+that satisfies every symmetric inequality with equality — the perfectly balanced
+configuration makes **every** power-mean inequality `Σ_x N^j ≥ (Σ_x N)^j / n^{j−1}`
+an equality simultaneously. This is the same failure mode `Triple.lean` named
+"order by disorder", now seen to be structural rather than accidental.
+
+**The distinction from the third moment, stated precisely so
+`NOGLASS.DEFICIT.THIRTYTWO` is not over-read.** `Triple.spread_triple_ge`
+refutes *one linear functional* of the level-2 data — the all-ones contraction
+`Σ_x N³` — by exhibiting configurations where the triple-intersection parameter
+`t` reaches `κ`. It does **not**, by itself, refute the level-2 PSD constraint,
+which is an `M(M−3)/2`-dimensional family of which the third moment is a single
+member. "Third moment refuted" and "level-2 PSD refuted" are different claims and
+the ledger should keep them apart. What the analysis above adds is that the
+*other* members of that family are code-free, so the level-2 PSD constraint is
+refuted for a **different and stronger reason** than the third moment was: not
+"the contraction is saturated" but "the remaining constraints do not mention the
+code".
+
+**The moment ladder is capped at every order by the same witness [PLAUS → Lean
+target].** `spread_triple_ge`'s witness is the line family `c_i = f + β_i·(1 − Q)`,
+whose pairwise *and* triple agreement sets all contain the collapse locus
+`{x : Q(x) = 1} = μ_j`. That containment is insensitive to how many codewords are
+intersected: for **every** `j`, the `j`-wise intersection of the line family
+contains `μ_j`, so `τ_j ≥ K`. The `j`-th moment then bites only for
+`δ < 1 − τ_j^{1/j} ≤ 1 − K^{1/j}`, and at `ρ = 1/2` **[NUM]**:
+
+```text
+        j = 2      δ < 0.29289      Johnson
+        j = 3      δ < 0.20630
+        j = 4      δ < 0.15910
+        j = 5      δ < 0.12945
+        j = 6      δ < 0.10910
+```
+
+— monotonically **worse**. Every rung of the moment ladder is strictly weaker
+than Johnson against the line witness. The one live Lean target from P2.1 is the
+generalization of `spread_triple_ge` from `j = 3` to all `j`
+(`spread_moment_ge`), which would make "the ladder is capped" a theorem rather
+than an extrapolation; it should be a short induction over the same polynomial
+witness.
+
+*(c) Amplification accounting.* `NOGLASS.DEFICIT.THIRTYTWO` names the target: the
+overlap lower bound must be amplified by
+
+```text
+        m(n−m)/(n·E)  =  262128 / 8192  =  31.998046875        [NUM, re-verified]
+```
+
+Level 2 delivers a factor of **1** — no improvement at any rung, by the table
+above. The deficit is unchanged. **P2's Lasserre reading does not approach the
+target and is killed.**
+
+### P2.2 — Tensor robustness vs the √-wall **[KILL]**
+
+The fold makes `F^{μ_n} ≅ (F²)^{⊗v}`, and `Fold.foldPair_bijOn` machine-checks
+the one-step form: folded RS *is* the 2-interleaving of the half-code, exactly,
+via the position-wise isomorphism. So the transport of tensor-code results is
+available. Three reasons it yields nothing here, in increasing order of finality.
+
+**1. Wrong side of the ledger.** Robustness theorems are *distance*-side: a word
+whose rows and columns are close to the base codes is close to the tensor code,
+with a robustness constant `α`, `dist(w, C⊗C) ≤ α⁻¹·(avg row dist + avg col dist)`.
+They bound a distance, never a list size. The grand challenge is a **counting**
+statement, `|Λ(C,δ)| ≤ ε*·|𝔽|`. There is no counting content to transport; the
+session's measured chance-level fold law `(1 − δ_f) = (1 − δ)²` is the list-side
+analogue and was obtained here, not from that literature.
+
+**2. Constant-factor loss is fatal at our sharpness.** Inverting the fold law
+means `δ = 1 − √(1 − δ_f)` — the √ is intrinsic, and any robustness constant
+enters *inside* the root, where it is amplified. Our margins are a factor of
+`31.998` (P2.1) and, on the radius, the few percent between Johnson `0.29289` and
+capacity `0.5` at `ρ = 1/2`. A robustness parameter bounded away from `1` — and
+in every construction I can recall it is — destroys the statement before it
+starts.
+
+**3. The decisive one: at `m = 2` the tensor structure is interleaving, and
+interleaving is provably free.** `FOLDING.NOT.INTERLEAVING` plus
+`Fold.foldPair_bijOn` say the 2-adic tensor factors of `μ_n` are interleavings up
+to position-wise isomorphism, and `Interleave.lean` proves interleaving is
+**loss-free** for the list problem in the small-list regime — the `m` may be
+deleted from the challenge. So the tensor decomposition that robustness would
+exploit is a decomposition into a structure the repo has already proved carries
+zero list information. Robustness cannot extract content from an inert object.
+
+And the sharpest way to see that this is the √-wall *by construction* rather than
+by coincidence: **FRI's own soundness analysis is tensor robustness transported
+to the μ_n fold.** That is what FRI is. Its analysis stalls at `1 − √ρ`
+(proximity gaps), which is the √-wall. The literature does not have to be fetched
+to know what transporting it gives — the transported result is already the
+deployed protocol's soundness bound, and it is exactly where the wall is.
+
+*Scan targets, flagged from memory and NOT verified — do not cite without
+fetching:* Ben-Sasson–Sudan (robust LTCs and products of codes, ~2006);
+Dinur–Sudan–Wigderson and Valiant (robustness **fails** for general tensor
+products); Coppersmith–Rudra; Ben-Sasson–Viderman; Meir (combinatorial LTCs);
+Polishchuk–Spielman (bivariate low-degree test — closest classical analogue to RS
+tensor robustness); Kalachev–Panteleev and Dinur–Evra–Livne–Lubotzky–Mozes
+(robust tensor products in good qLDPC); the agreement-testing line
+(Dinur–Kaufman, Dinur–Livni Navon). The one worth a fetch if anyone insists is
+Polishchuk–Spielman, because it is the only one whose base code is RS; the
+prediction is that it reproduces `1 − √ρ`.
+
+### P2.3 — Eigenconfigurations **[THM for the crystal, SPEC for the rest]**
+
+The speculative third item resolves better than expected on one side and not at
+all on the other. **The coset crystal is an eigenconfiguration in a precise,
+already-proved sense.** `Vanishing.psum_block_eq_zero` says a full `μ_E`-coset
+has vanishing power sums `p_r` for `E ∤ r` — the block indicators lie in the
+**kernel** of the truncated syndrome map `E_q`. `Crystal.lean` proves the
+converse in characteristic zero: among `{−1,0,1}`-vectors of degree `< n`, the
+kernel of `E_q` is *exactly* the span of block indicators, `E = d₀(q)`. In
+character language this reads as a spectral support condition — the indicator of
+a `μ_E`-coset has Fourier support inside the annihilator `E·ℤ/n`, i.e. avoiding
+the low-frequency window `{1,…,q}` — so:
+
+> **The crystal is exactly the set of `{−1,0,1}` configurations spectrally
+> supported off the low-frequency window.** Kernel = eigenvalue-zero eigenspace;
+> `Crystal.coeff_eq_coeff_of_tilePoly_dvd` is the statement that this eigenspace
+> is spanned by block indicators.
+
+That composes directly with **R6**: the Delsarte/character LP's feasible cone is
+described by the same Fourier-support data, so this identifies the crystal as the
+**extreme ray R6 must beat**, by name and with a proof behind it. That is the
+whole payoff of P2.3, and it is a re-reading rather than new mathematics — but it
+tells R6 what its dual certificate has to be tight against.
+
+The simplex side is **[SPEC]** and honestly so: "balanced" means `Σ_c v_c = 0`,
+i.e. the all-ones vector is in the kernel of the Gram matrix, which is the
+*definition* of the Rankin equality case rather than a discovery. No natural
+tensor has been identified whose eigenconfigurations are the extremal lists in a
+sense stronger than "kernel of the operator whose equality case defines them".
+**Vocabulary only** for the tensor-eigenvector reading; the crystal statement
+above is the only content, and it was already in the repo under a different name.
+
+### What P2 leaves
+
+```text
+        P2.1 Lasserre ladder      KILL — level 2 code-free (ii), tautological (i);
+                                         amplification delivered 1 vs 31.998 needed
+        P2.2 tensor robustness    KILL — distance-side, constant-lossy, and the
+                                         tensor factors are interleavings, proved inert
+        P2.3 eigenconfigurations  one THM re-reading that names R6's extreme ray;
+                                         the rest vocabulary
+```
+
+Net: P2 does **not** supply a second bound-side mechanism. R6 remains the unique
+surviving one, and P2.3 sharpens its target rather than replacing it. The single
+live Lean target generated here is `spread_moment_ge` — `spread_triple_ge` for
+all `j` — which converts "the moment ladder is capped by the line witness at
+every order" from **[PLAUS]** to **[THM]** and would close the moment reading of
+the genericity question permanently.
