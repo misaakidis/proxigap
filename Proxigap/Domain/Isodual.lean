@@ -74,10 +74,10 @@ open Finset
 variable {F : Type*} [Field F] {L : Finset F}
 
 /-- The standard bilinear pairing on words, `⟨u,v⟩ = Σ_{x ∈ L} u(x)·v(x)`. -/
-def pairing (u v : ↥L → F) : F := ∑ x : ↥L, u x * v x
+def wordPairing (u v : ↥L → F) : F := ∑ x : ↥L, u x * v x
 
 /-- The dual code `C^⊥ = {v : ⟨u,v⟩ = 0 for all u ∈ C}`. -/
-def dualCode (C : Set (↥L → F)) : Set (↥L → F) := {v | ∀ u ∈ C, pairing u v = 0}
+def dualCode (C : Set (↥L → F)) : Set (↥L → F) := {v | ∀ u ∈ C, wordPairing u v = 0}
 
 /-- The twist of a code by a coordinate function `χ`, `χ · C`. -/
 def twistCode (χ : ↥L → F) (C : Set (↥L → F)) : Set (↥L → F) :=
@@ -172,8 +172,8 @@ theorem sum_pow_mul_eval_eq {i : ℕ} (hi : 0 < i) (hin : i < D.n)
 restriction of a function `G` to the domain, the pairing is `Σ_{x ∈ μ_n} G x`. -/
 theorem pairing_eq_sum {u v : ↥D.pts → F} {G : F → F}
     (h : ∀ x : ↥D.pts, u x * v x = G (x : F)) :
-    Proxigap.pairing u v = ∑ x ∈ D.pts, G x := by
-  rw [Proxigap.pairing, ← Finset.sum_coe_sort D.pts G]
+    Proxigap.wordPairing u v = ∑ x ∈ D.pts, G x := by
+  rw [Proxigap.wordPairing, ← Finset.sum_coe_sort D.pts G]
   exact Finset.sum_congr rfl fun x _ => h x
 
 /-! ## 3. `n` is invertible, and every word interpolates -/
