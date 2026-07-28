@@ -3988,6 +3988,58 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "CONCENTRATION.GHOST.WITNESS": {
+      "id": "CONCENTRATION.GHOST.WITNESS",
+      "statement": "h IS NOT BOUNDABLE, AND THE WITNESS IS THE SIMPLEST GHOST. Occupancy.lean reduced the lower end to one quantity, the agreement-class size h, with the received word already eliminated (ClassBounded). This refutes the possibility of bounding it. Fix any Q of degree < k and any value beta and take the family c_lam = lam + (beta - lam) Q for lam in F. Every member has degree < k so every member is a codeword (spreadWord_mem_RSCode); distinct lam give distinct codewords whenever 1 - Q does not vanish identically (spreadWord_injOn). But wherever Q(x) = 1 the family COLLAPSES: c_lam(x) = lam + (beta - lam) = beta for every lam (spreadWord_eq_of_eval_one). So the agreement class at such a point is the entire family and not_classBounded_spread shows ClassBounded fails for every h below the family size, which is free up to |F|. THE DOMAIN SUPPLIES THE COLLAPSE POINTS: take Q = X^j with j a power of two dividing n and j < k; then Q(x) = 1 iff x^j = 1 iff x in mu_j, so the family collapses on ALL j points of the subgroup mu_j - an entire block of the coset decomposition mu_n = union of g^i mu_j that Basic.lean starts from. The largest available block is j = 2^floor(log2(k-1)), so at rate rho the collapse covers about a rho fraction of the domain. Pairwise differences are (lam - lam')(1 - X^j), vanishing exactly on mu_j, so any two members agree on exactly j points and sit at distance n - j",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "refutation by construction: the occupancy quantity admits no bound in terms of the code parameters",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT CLOSES THE OCCUPANCY ROUTE AND IDENTIFIES THE ADVERSARY AS A GHOST. Substituting h = L into Occupancy.card_le_of_classBounded gives L(n - e - z) <= (n - z)L, i.e. e >= 0 - vacuous, exactly as it must be. So OCCUPANCY.PAST.JOHNSON is a bound on anticoncentrated configurations and cannot be promoted to a general one. THE OBSTRUCTION IS THE BLOCK, FOR THE FIFTH TIME: BlockPacking showed the geometric bound gives nothing on whole-coset agreement sets with equality; EXTREMAL.BALANCED showed a saturating list covers mu_n uniformly, which is what whole-coset families do; the KKH ceiling is built from them; COUPLING.FACET.NOGO and COCYCLE.VACUOUS both stall there. Now the occupancy route fails on them too and for the same reason - on a block the code degenerates to a code on the quotient, and every bound that measures how far codewords spread apart measures nothing there. WHAT IS NEW IS THAT THE WITNESS IS NAMED: the difference generating the family is 1 - X^j, which in the vocabulary of notes/THREE_NAMES_FOR_ONE_OBJECT.md is the SIMPLEST GHOST - a {-1,0,1} element of F[X]/(X^n - 1) supported on two points. That note's claim 'the blocks are the known ghosts' is confirmed here from the delta* side, independently of the Lambda_max track that produced it. What remains open is not 'bound h', which is refuted, but whether a bound can use the block structure POSITIVELY, which GEOMETRY.NOT.PROVER.SIDE records as unresolved",
+      "lean": [
+        "Proxigap/Domain/Concentration.lean: spread, spread_degree_lt, spread_eval_of_eval_one, spreadWord, spreadWord_mem_RSCode, spreadWord_eq_of_eval_one, not_classBounded_spread, spreadWord_injOn. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "OCCUPANCY.PAST.JOHNSON",
+          "kind": "builds-on"
+        },
+        {
+          "to": "GEOMETRY.NOT.PROVER.SIDE",
+          "kind": "builds-on"
+        }
+      ]
+    },
+    "GHOST.IS.THE.COEFFICIENT": {
+      "id": "GHOST.IS.THE.COEFFICIENT",
+      "statement": "THE GHOST DICTIONARY, AND WHY delta AND kappa ARE THE SAME QUESTION ABOUT IT. A GHOST, in the vocabulary of notes/THREE_NAMES_FOR_ONE_OBJECT.md, is a {-1,0,1}-coefficient element Phi = sum_{i in A} X^i - sum_{i in B} X^i of F[X]/(X^n - 1) with A, B disjoint of equal size - a band-limited difference, invisible to a diffractometer measuring only low frequencies. SHAPE: a ghost is a signed pair of equal-size subsets of Z/n, and its size is |A| = |B|; that note records 'the ghost is a codeword' and 'the blocks are the known ghosts'. HOW IT FOLDS ON THE FIELD: a ghost is evaluated on mu_n, and its ZERO SET in mu_n is the locus where the two subsets' contributions cancel. For the block ghost 1 - X^j the zero set is exactly mu_{gcd(j,n)}, a subgroup - so a block ghost folds onto a whole block. RELATION TO delta: if c, c' are two codewords then Phi = c - c' is (up to scaling) a ghost, and |supp Phi| = d(c,c') = n - |Z(Phi)|. Two codewords within delta n of a common received word are at distance <= 2 delta n, so THE LIST IS A SET OF CODEWORDS WHOSE PAIRWISE DIFFERENCES ARE LOW-WEIGHT GHOSTS, and |Z(Phi)| >= n(1 - 2 delta). RELATION TO kappa: the coefficient kappa of COUPLING.FACET.NOGO, the single live target at the lower end, is the maximum zero-set size of a ghost of degree < k. So 'improve kappa' and 'how far can a low-degree ghost fold onto mu_n' are the same question, and Concentration.lean's witness is the extreme case: the ghost 1 - X^j folds onto the full subgroup mu_j",
+      "status": "DERIV",
+      "object": "delta_star",
+      "form": "dictionary between the Lambda_max track's ghost vocabulary and the delta* track's coefficient",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT MAKES THE TWO TRACKS COMMENSURABLE AT THE ONE PLACE THAT IS STILL OPEN. G-DICT proved the two central objects differ - Lambda_max is a STRICT lower bound on max_f |Lambda| - so results do not transfer wholesale. But the ghost dictionary transfers the OBSTRUCTION: the delta* track's surviving target (the coefficient kappa = max pairwise agreement of low-degree codewords) is exactly the Lambda_max track's question of how large a low-degree ghost's zero set on mu_n can be. Concentration.lean supplies the extremal answer for the block ghosts and confirms THREE_NAMES's claim that the blocks are the known ghosts, from the delta* side and by an independent construction. WHAT IS NOT CLAIMED: no numerical result transfers, the milestone 'there are no ghosts beyond the superlattice' is the Lambda_max track's and remains theirs, and this entry is a dictionary rather than a theorem - status DERIV, not THM. The Lean content is Concentration.lean's construction; the vocabulary is notes/ and is not formalized",
+      "lean": [
+        "Partially formalized. The block-ghost witness is Proxigap/Domain/Concentration.lean (spread, not_classBounded_spread). The ghost vocabulary itself lives in notes/THREE_NAMES_FOR_ONE_OBJECT.md and notes/ghost_dichotomy.md and is not formalized."
+      ],
+      "edges": [
+        {
+          "to": "CONCENTRATION.GHOST.WITNESS",
+          "kind": "builds-on"
+        },
+        {
+          "to": "COUPLING.FACET.NOGO",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

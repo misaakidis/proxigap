@@ -865,6 +865,59 @@ question about the differences, and it is open.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
+### `h` is not boundable — and the witness is the simplest ghost
+
+**Answered 2026-07-28** by `Proxigap/Domain/Concentration.lean`, negatively. Fix
+any `Q` of degree `< k` and take
+
+```text
+        c_λ  =  λ + (β − λ)·Q ,        λ ∈ F .
+```
+
+Every member is a codeword, distinct `λ` give distinct codewords — and wherever
+`Q(x) = 1` the family **collapses**: `c_λ(x) = β` for every `λ`. So the agreement
+class there is the whole family, and `not_classBounded_spread` refutes
+`ClassBounded Λ x h` for every `h` below the family size, which is free up to
+`|F|`.
+
+**The domain supplies the collapse points.** Take `Q = X^j`, `j` a power of two
+dividing `n` with `j < k`. Then `Q(x) = 1 ⟺ x ∈ μ_j`, so the collapse covers an
+**entire block** of `μ_n = ⨆ g^i·μ_j`. Pairwise differences are
+`(λ−λ')(1 − X^j)`, vanishing exactly on `μ_j`.
+
+So substituting `h = L` into `card_le_of_classBounded` gives `e ≥ 0` — vacuous,
+as it must be. `OCCUPANCY.PAST.JOHNSON` is a bound on *anticoncentrated*
+configurations and cannot be promoted.
+
+**The obstruction is the block, for the fifth time**, and now the witness has a
+name: `1 − X^j` is the simplest **ghost** in the sense of
+`notes/THREE_NAMES_FOR_ONE_OBJECT.md` — a `{−1,0,1}` element of `F[X]/(X^n−1)`
+supported on two points. That note's claim *"the blocks are the known ghosts"* is
+confirmed here from the `δ*` side, by an independent construction.
+
+### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
+
+* **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
+  `Φ = Σ_A X^i − Σ_B X^i`, band-limited — invisible to a diffractometer reading
+  only low frequencies.
+* **How it folds on the field.** `Φ` is evaluated on `μ_n`; its **zero set** is
+  where the two subsets cancel. The block ghost `1 − X^j` folds onto the subgroup
+  `μ_{gcd(j,n)}` exactly.
+* **Relation to `δ`.** For codewords `c, c'`, `Φ = c − c'` has
+  `|supp Φ| = d(c,c') = n − |Z(Φ)|`. Two codewords in a `δ`-ball are at distance
+  `≤ 2δn`, so **the list is a set of codewords whose pairwise differences are
+  low-weight ghosts**, with `|Z(Φ)| ≥ n(1−2δ)`.
+* **Relation to `κ`.** The coefficient `κ` — the one live target at the lower end
+  — is the **maximum zero-set size of a ghost of degree `< k`**. So "improve `κ`"
+  and "how far can a low-degree ghost fold onto `μ_n`" are one question, and
+  `Concentration.lean` gives the extremal answer for block ghosts.
+
+`G-DICT` proved the two tracks' central objects differ (`Λ_max` is a *strict*
+lower bound on `max_f |Λ|`), so no numbers transfer. What transfers is the
+**obstruction**, and that is what this dictionary records. Status `DERIV`.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
 **Two further bridges recorded but not walked** (`LIE.THREE.BRIDGES`): the ST20
 ladder is the list-decoding form of *higher-order MDS*, which is generic Schubert
 intersection in `Gr(k,n)` — and `μ_n`, being `ℤ/n`-symmetric, sits at a **fixed

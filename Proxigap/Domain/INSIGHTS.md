@@ -2542,6 +2542,33 @@ The transferable habit: when several independent attacks stall at the same
 number, stop asking what is wrong with the attacks and ask what they all take as
 input. The wall was in the input, and it had been the same input every time.
 
+### Ask whether the quantity can be bounded before trying to bound it
+
+I isolated `h`, made it `f`-free, and then set out to bound it. The right first
+move was the opposite: try to make it large. It took one family —
+`c_λ = λ + (β−λ)Q` — to see that wherever `Q(x) = 1` the whole family collapses
+to a single value, so `h` is as large as you like. Half an hour of construction
+would have saved the search.
+
+The pattern across this session is now unmistakable and I should name it once:
+**every route stalls on the same object.** `BlockPacking` (localisation gains
+nothing on whole cosets, with equality), `Coupling` (no additive gain moves the
+sign change), `Extremal` (the saturating list covers `μ_n` uniformly — which is
+what whole-coset families do), `Cocycle` (transitivity is free at a base point),
+`Embedding` (all-ones is already the optimal test vector), and now `Concentration`
+(the occupancy collapses on a block). Six attacks, one adversary.
+
+And this time the adversary has a name from the other track: the difference
+generating my family is `1 − X^j`, the simplest **ghost**. `THREE_NAMES` says
+"the blocks are the known ghosts"; I arrived at the same sentence from the `δ*`
+side without knowing it, which is the first genuine confirmation between the two
+tracks — `G-DICT` having already proved their central *objects* differ.
+
+The transferable habit: when a reduction hands you a single quantity, spend the
+first effort on a lower-bound construction, not an upper-bound proof. A witness
+is usually cheaper than a theorem, and if the witness exists the theorem was
+never there.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*
