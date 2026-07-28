@@ -185,3 +185,307 @@ Per-route Lean targets (the think-in-Lean ledger):
 * R5 residue: defect rigidity (`E_q(M) = E_q(M′) ∧ |M ∖ M′| ≤ q → M = M′`,
   char > q) and the 𝔊_E class ceiling.
 * R6: none yet — measurement gate first (a Gram matrix instance at n = 16).
+
+## Seeds: diagonals, triangle inequality, crystal graphs, no glass
+
+Four idea-seeds developed against the full board (2026-07-28, same session).
+Status tags: **[THM-ℤ]** proved here over ℤ/ℂ · **[NUM]** verified arithmetic ·
+**[PLAUS]** argued, not proved · **[SPEC]** framing only · **[KILL]** killed on
+contact with the arithmetic. Standing rule applies: every surviving reading
+ends in a statement that could typecheck against the repo's definitions.
+
+**The frame.** Three candidate phases for the list landscape at gain `q`
+(agreement `k+q`, fibre `{M ⊆ μ_n : |M| = 2^19 − q, E_q(M) = z}`):
+**LIQUID** = the annealed/first-moment population (R5's table);
+**CRYSTAL** = the coset-aligned families, exactly counted by R5's class theorem;
+**GLASS** = a hypothetical family far above the annealed mean with no coset
+structure. R5's no-go is "no glass inside `𝔊_E`"; O1 is "does the move graph
+have non-crystalline edges at all". Seeds C and D are taken first because they
+compose, and because C settles most of O1.
+
+### C1 — The configuration graph, and the disconnection theorem **[THM-ℤ]**
+
+Vertices: fibre members. Edges: PTE-`q` moves — `Basic.IsPTE q A B` with
+`A = M ∖ M′`, `B = M′ ∖ M`, half-size `t := |A| = |B|`, so `|M △ M′| = 2t`.
+Known before: the floor `t ≥ q+1` (defect rigidity / `IsPTE`'s own
+`a ≥ w+1`), and crystalline moves at `t ∈ E·ℤ`, `E := d0 q`. The coordinator
+asked whether the window `t ∈ [q+1, E−1]` is empty. **It is, and far more:**
+
+> **Theorem (2-power PTE rigidity).** Let `n = 2^v`, `μ_n ⊂ ℂ`, `A, B ⊆ μ_n`
+> disjoint, `|A| = |B| = t ≥ 1`, `p_r(A) = p_r(B)` for `1 ≤ r ≤ q`, and
+> `E := d0 q ≤ n`. Then **`A` and `B` are unions of cosets of `μ_E`**; in
+> particular **`E ∣ t`**.
+
+*Proof (two lines, and it is 2-power-specific).* Put
+`F(X) = Σ_{i∈I_A}X^i − Σ_{i∈I_B}X^i ∈ {−1,0,1}[X]`, `deg F < n`, `F ≠ 0`, and
+`F(ζ^r) = 0` for `r = 0,…,q` (`r=0` is `|A|=|B|`). For `r ≥ 1`, `ζ^r` is a
+primitive `2^{v−ν₂(r)}`-th root, so `Φ_{2^{v−ν₂(r)}} ∣ F`; as `r` runs over
+`1..q`, `ν₂(r)` runs over `0..⌊log₂ q⌋`, and the product telescopes:
+`∏_{t=v−L}^{v} Φ_{2^t} = (X^n−1)/(X^{n/E}−1) = Σ_{i<E} X^{i·n/E}` divides `F`.
+So `F = (Σ_{i<E}X^{i·n/E})·V` with `deg V < n/E`; the `E` shifted copies of
+`supp V` do not overlap, hence `V ∈ {−1,0,1}` and
+`supp F = supp V + (n/E)·{0,…,E−1}` — a union of cosets of the order-`E`
+subgroup of `ℤ/n`, i.e. of `μ_E`. ∎
+
+Three consequences. (a) It **strictly strengthens the in-repo floor**: `E > q`
+and `E ∣ t` give `t ≥ E ≥ q+1`. (b) The requested gap `[q+1, E−1]` is empty,
+and so is every `(jE, (j+1)E)` — **the move graph is crystalline outright, not
+merely disconnected below `E`.** (c) At `q = 4095` we have `E = q+1 = 4096`:
+the record family sits at the **unique `q` in its `E`-block where the PTE floor
+is tight and met by the crystal**. The telescoping is why 2-power domains are
+rigid; for general `n` the lcm of the `Φ_{n_r}` does not collapse to a single
+`(X^n−1)/(X^{n/E}−1)`.
+
+Sanity check at `n = 8, q = 1, E = 2` **[NUM]**: `t = 2` admits only the
+antipodal-coset swap (`{1,−1}` vs `{i,−i}`); `A = {1,i}` has no disjoint
+partner (modulus of a 2-term 8th-root sum is `2|cos(θ/2)| ∈ {1.848, √2, 0.765,
+0}`, and `√2` is realised only by `{1,i}` itself); `t = 3` is empty, as `2 ∤ 3`
+predicts.
+
+**Lean target — a clean three-part decomposition.**
+1. `Polynomial`-only: `(∑ i in range E, X^(i*(n/E))) ∣ F → deg F < n →
+   (∀ j, F.coeff j ∈ ({-1,0,1} : Set ℤ)) → ∃ V, F = (∑ …) * V ∧ ∀ j, V.coeff j ∈ {-1,0,1}`.
+2. The cyclotomic step over `ℚ`: `Polynomial.cyclotomic`, `minpoly`,
+   `IsPrimitiveRoot.pow`, and `Φ_{2^t} = X^{2^{t-1}}+1`.
+3. The conclusion in the repo's vocabulary:
+   `IsPTE q A B → A ⊆ D.pts → ∃ J : Finset ℕ, A = J.biUnion (fun j => D.block (d0 q) j)`
+   — the exact converse of `Vanishing.Ew_union_blocks`, which supplies the ⟸
+   direction already. This pair would make `PTE.IDENTITY.REGIME` a theorem
+   rather than a limit statement, on 2-power domains.
+
+### C2 — The mod-`p` half: transfer fails, but the margin is ~10^6 bits **[NUM]**
+
+The char-0 argument does **not** transfer at `|F| = 2^256`: `F(ζ_ℂ)` is an
+algebraic integer of modulus `≤ 2t` in a field of degree `n/2 = 2^19`, so
+killing it needs `p > (2t)^{2^19} ≈ 2^{7 340 032}`. This is the honest reason O1
+stays open, and it is why the repo's own exotic mod-`p` triple at `n = 88` is
+the right warning. What replaces the proof is a margin:
+
+| half-size `t` | `log₂ #{(A,B)} − 256·q` at `q = 4096`, `\|F\|=2^256` |
+|---|---|
+| 4097 (floor) | **−971 266** |
+| 8191 (top of the gap) | **−910 466** |
+| 8192 (first crystal) | −910 452 |
+| 100 000 | −111 440 |
+| **≈ 119 066** | **0 — the annealed crossover** |
+| 262 144 (`≈ n/4`) | +524 268 |
+
+So **the entire non-crystalline region below `t ≈ 119 066` is annealed-dead by
+910 000 + bits** — against the 184.5-bit structural deficit the *family* would
+need. O1's cheapest region is not merely unresolved, it is 5 000× further from
+feasibility than the target it would serve. Combined with C1 this is as close
+to "no glass" as one gets without the transfer theorem.
+
+### C3 — The overlap composition, and the exact missing inequality **[NUM]**
+
+The suggested composition — `Cocycle`'s `κ = k−1` capping overlaps from above,
+defect rigidity quantizing differences from below — was run with exact
+exponents at `n = 2^20`, `k = 2^19`, `q = 4096`, `m = k+q = 528 384`.
+
+Second moment (`Cocycle.sum_covMult_sq_eq` + Cauchy–Schwarz on
+`Coupling.covMult`) gives `L·(m²/n − κ) ≤ m − κ`. With `κ = k−1`:
+`m²/n − (k−1) = 266 256 − 524 287 = −258 031 < 0` — vacuous, which **is**
+Johnson above its radius. Replacing `κ` by the quantized cap `m − E` (every
+move at least one whole block) gives `L·(m²/n − m + E) ≤ E`, and non-vacuity
+needs
+
+```
+        E  >  m(n−m)/n  =  262 128 ,        available E = d0 q = 8192 .
+```
+
+> **The missing inequality, named exactly: the deficit is a factor
+> `m(n−m)/(n·E) = 32.00`.** Second-moment machinery needs the typical move to be
+> `≈ n/4`; the crystal quantum is `≈ n/128`. Quantization at the block scale is
+> **five binary orders of magnitude too fine to be seen by any second-moment
+> argument.** This is a sharp, numeric restatement of
+> `JOHNSON.THREE.CONSTRAINTS`, and it hands **R6 a target instead of a hope**:
+> a character-PSD or third-moment constraint must amplify
+> `Σ_{c≠c'}|A_c ∩ A_{c'}|`'s lower bound by ≥ 32×. `TRIPLE.MOMENT.SPLIT`
+> already refutes the third moment (`Triple.spread_triple_ge`), so the PSD
+> family is the only door left.
+
+**[KILL] Ray-Chaudhuri–Wilson / Frankl–Wilson.** Overlaps take
+`s = m̄/E = 63` values, and `RW` gives `|𝓕| ≤ C(n,63) = 2^{974.6}` — vacuous,
+and it *worsens* as `E` shrinks. Modular FW needs `|M| mod p ∉ L`; here
+`t ≡ 0 (E)` forces `|M ∩ M′| ≡ |M| (mod 2)`, so the hypothesis fails at every
+prime. Both are dead; do not retry.
+
+Lean shape for the surviving half (this one is provable today):
+`L * (m^2 / n - (m - E)) ≤ E` from `Cocycle.sum_covMult_sq_eq`,
+`Cocycle.offdiag_le_of_pairwise_le` and a `quantizedOverlap` hypothesis
+`∀ c c' ∈ Λ, c ≠ c' → (D.agreementSet f c ∩ D.agreementSet f c').card ≤ m - E`.
+Stating it is worth doing precisely because it makes the factor 32 a
+machine-checked number rather than an estimate.
+
+### C4 — "No glass" = "no RSB cascade" = the multi-level collapse **[THM in class]**
+
+The physics reading, with the mechanisms named on both sides. Coarse-grain by
+the block map `ψ_E : μ_n → μ_{n/E}` (syndrome-side twin of `Descent.powDescend`;
+`Tower.card_fibre_powImage` is the `E`-to-1 statement). Then:
+
+* **below block resolution** the family is *rigid* — the defect is unique by
+  Newton, entropy exactly zero;
+* **at block resolution** the family is *everything* — the crystal maps
+  bijectively onto **all** `C(u−1, u/2)` subsets of the available blocks.
+
+So the crystal is **maximally entropic in its own variable and frozen below
+it**. Its overlap distribution in the block variable is the Johnson-scheme
+(random) one — verified: with `E = 8192` the family ranges over `63`-subsets of
+`127` blocks, mean symmetric difference `63.50` blocks, hence mean move
+**half-size `31.75` blocks `= 260 080` points**, against the unconditional
+maximum `m̄(n−m̄)/n = 262 128` **[NUM]** — the crystal sits *at* the random
+overlap value, within 0.8%. **A glass would have to be a third thing: correlated at block
+resolution, or structured below it. R5's class theorem forbids both.**
+
+The hierarchical (replica-symmetry-breaking) construction is exactly a
+multi-level divisor tower `E₁ ∣ E₂ ∣ … ∣ E_j`, and R5's **multi-level
+collapse** shows every such tower is equivalent to the single level
+`E_tot = ∏E_i`. Hence:
+
+> **No-glass, stated structurally: define the 2-adic depth
+> `ν(M,M′) := max { a : M △ M′ is a union of μ_{2^a}-cosets }`. C1 forces
+> `ν ≥ log₂ d0 q` for every pair, and the multi-level collapse forces `ν` to be
+> *constant* on a fibre. A `j`-step hierarchy would need `ν` to take `j` values.
+> The 2-adic tower admits hierarchies; the syndrome constraint collapses them
+> to one step.** Equivalently: the landscape is 1-RSB with a single overlap
+> value — a crystal — and never a cascade.
+
+### C5 — "Proving a transition is not possible": coincident spinodals **[NUM]**
+
+The liquid and the crystal die at the *same* `q`:
+
+* liquid spinodal: `log₂ E_f|Λ| = log₂C(n, 2^19−q) − 256q` crosses `2^128` at
+  `q = 4095.28` and crosses **1** at `q = 4095.8` (`+199.53 → −56.49`);
+* crystal spinodal: `C(u−1,u/2) > 2^128` needs `u ≥ 133`, i.e. `E ≤ 7884`,
+  and 2-power quantization rounds `E` down from 7884 to **4096**, giving
+  `q ≤ 4095`;
+* and `q = 4096` is one grid step below the q-ary capacity (grid 520192).
+
+**Three spinodals, one point.** There is no third phase available to take over,
+which is exactly "the transition is not possible" — and it is why
+`δ*_C = 520192/2^20` is the answer rather than something else.
+
+And the coincidence has a cause worth quoting: **2-power quantization is what
+saves the prize's parameters.** Unquantized, `u_min = 133` and the usable
+`E` would be 7884, giving `q = 7883` and
+`δ*_C < 0.49248219` — **3787 grid steps below capacity**. `n = 2^20` has no
+divisor in `[7884, 8192)`; 8192 overshoots by 3.76%. So on a smooth-ish domain
+with a divisor in that window — not a 2-power domain — the *already
+machine-checked* `Tower.isDeltaStarGrid_lt_coset_of_eq` would close the window
+from above. The FFT-friendliness of the domain is the thing protecting the
+open window. **[NUM]**
+
+### A — Diagonals
+
+**A1 (the one that survives, and it is structural) [THM, trivial-but-unifying].**
+`μ_n` is a group, so every `μ_n`-invariant kernel on `μ_n × μ_n` is a class
+function of `x/y` — the diagonal quotient — with eigenbasis the characters
+`x ↦ x^j`. Under that transform `Smooth.psum M r = Σ_{x∈M}x^r = \widehat{1_M}(r)`:
+**power sums *are* the Fourier coefficients, and the syndrome `Rigidity.Ew q M`
+is precisely the low-frequency band of `1_M`.** So `Vanishing.lean` and the
+Terwilliger/PSD frame are one object seen on the diagonal quotient, and
+`Vanishing.psum_block_eq_zero` is "blocks are supported on the frequency
+sublattice `E·ℤ`".
+
+The sharp consequence, and it is new: `Embedding.gram_psd` lives over `ℚ`, so a
+character twist `⟨v,w⟩_χ = Σ_{i,a} χ(i)v(i,a)w(i,a)` is `ℚ`-valued only for a
+**real** character of `μ_{2^v}` — and there is exactly one nontrivial such:
+`χ(x) = x^{n/2} ∈ {±1}` (`Tower.g_pow_half`: `g^{n/2} = −1`). That character is
+the **fold**. Twisting is not PSD (χ is signed), but it *splits*:
+`⟨,⟩ = ⟨,⟩_even + ⟨,⟩_odd` with both halves PSD, and iterating gives one PSD
+block per `μ_{2^a}`-coset.
+
+> **So the only arithmetic that can enter the PSD frame over `ℚ` is the 2-adic
+> tower, i.e. R1.** The naive use — one PSD constraint per block, termwise — is
+> **[KILL]ed** by `GEOMETRY.NOT.PROVER.SIDE` (53 298 cases, 0 failures, strictly
+> worse). The *unkilled* variant is the weighted sum `Σ_j λ_j ·
+> (block-`j` PSD constraint)`, i.e. an LP over `blockCount d` weights —
+> `Delsarte.lean` territory, finite and computable at small `n`. Lean target:
+> `0 ≤ ∑ c c' ∈ Λ, u c * u c' * ((D.agreementSet f c ∩ D.agreementSet f c' ∩ D.block d j).card : ℚ)`
+> as a `block`-localized `Embedding.gram_psd`, then the LP over `(λ_j)`.
+> This is R6's concrete instantiation, and C3 tells it what to beat: 32×.
+
+**A2 [PLAUS, rank 2].** The line `{f₁+γf₂}` as the diagonal of the
+two-received-word problem, with the incidence variety `{(γ,c) : c ∈ Λ(f₁+γf₂)}`
+as the object: correct, but it is R3/R4 restated —
+`LineDecoding.persAgr`/`sporAgr` already decompose it. Keep as vocabulary, not
+as a new route.
+
+**A3 [KILL].** Diagonalization across tower levels (an adversary building one
+`f` that defeats every level) is **vacuous by the descent**: levels are nested,
+not independent — `Descent.listSize_le_powDescend` says a level-`v` violation
+*is* a level-20 violation, and the base case is capped by packing (`n′ ≥ 256`).
+There is nothing to diagonalize against.
+
+### B — Triangle inequality
+
+**B1 — a correction to the framing [THM].** The triangle inequality is *not*
+the binding constraint. `Embedding.sq_dist_emb` embeds Hamming isometrically in
+Euclidean space, so the configuration `(f; c₁,…,c_L)` is a Euclidean point set
+and the operative constraint is **PSD-ness of the Gram**
+(`Embedding.gram_psd`); the triangle inequality is only its 2×2 minors.
+`JOHNSON.THREE.CONSTRAINTS` is therefore best read as: *Johnson is exactly the
+PSD relaxation evaluated at the single test vector `u ≡ 1`*
+(`Embedding.gram_psd_ones`), and nothing "evades" the triangle inequality —
+the unexploited freedom is the other `u`'s (Rankin/Delsarte), which is A1/R6.
+The genuinely non-metric results — `Occupancy.card_le_of_separated`,
+`Thin.card_le_of_thin`, `Depth.ThinI` — go past Johnson because they use the
+*linear-algebraic* structure of the code, not a better metric axiom. That is
+the real dichotomy on the board: **metric/PSD ⟹ Johnson; linear algebra ⟹ past
+Johnson under hypotheses that cannot be removed** (`CONCENTRATION.GHOST.WITNESS`,
+`DEPTH.DIMENSION.SHARP`).
+
+**B2 — ultrametricity, inverted [THM in class].** The guess was that crystal
+overlaps are ultrametric. **They are not, and the inversion is the point.** In
+the block variable the crystal ranges over *all* `j`-subsets, so its overlaps
+are the Johnson-scheme ones — take `T₁={1,2}, T₂={1,3}, T₃={3,4}`: overlaps
+`1,0,1`, the two smallest unequal. That is the *replica-symmetric* (liquid)
+overlap structure. **Ultrametricity is the signature of a glass, not of a
+crystal**, and C4 is exactly the statement that the only variable in which the
+family is hierarchical — the 2-adic depth `ν` — is *constant*. So the
+falsifiable structural dichotomy the seed asked for exists, with the sign
+flipped:
+
+> **A glass ⟺ a fibre on which the depth `ν(·,·)` takes ≥ 2 values ⟺ a family
+> whose moves live at two different divisor scales.** C1 (char 0) and R5's
+> multi-level collapse both forbid it; O1 mod `p` is the only opening, and C2
+> prices it at −910 466 bits in the region where it would be cheapest.
+
+**B3 — the per-level distance inequality [PLAUS, feeds R1].** The honest
+recast of the fold bookkeeping `agr_top ≤ n/2 + |Both|` is a per-level distance
+inequality
+`relDist f c ≥ ½·(relDist f_even c_even + relDist f_odd c_odd) − |Both|/n`,
+i.e. **folding can only decrease relative distance, and the defect is exactly
+the correlated-agreement term** — which is `FOLDING.NOT.INTERLEAVING`'s
+mechanism restated on the metric side: folding *coarsens* the metric, and at
+`m = 2, γ = −1` the fold is position-wise the even/odd interleave, the
+degenerate case where the coarsening is invisible and MCA is what compensates
+along the tower. So R1's coupling term is not an artifact of the recursion; it
+is the exact amount by which the fold's metric coarsening must be paid back.
+Lean target (R1's `Fold.lean`, already in flight): state the inequality as
+`ℚ`-valued `relDist` at each level and check whether the level-wise chain is
+*sub-additive* (it is, by the above) versus *ultrametric* (it is **not** —
+ultrametricity would require `|Both|` to vanish, and
+`CONCENTRATION.GHOST.WITNESS`'s spread family has `|Both|` maximal).
+
+### The two strongest new statements
+
+1. **2-power PTE rigidity (C1)** — over `ℤ`/`ℂ`, *every* PTE-`q` move on
+   `μ_{2^v}` is a swap of unions of `d0 q`-blocks, so `d0 q ∣ t` and the move
+   graph is crystalline outright. This strictly strengthens the in-repo floor
+   `t ≥ q+1`, converts `PTE.IDENTITY.REGIME` from a limit statement into a
+   theorem on 2-power domains, subsumes the requested disconnection gap, and
+   has a three-part Lean decomposition whose only unproved ingredient is the
+   mod-`p` transfer — which C2 prices at a 910 466-bit annealed margin.
+
+2. **The factor-32 deficit (C3)** — the `κ = k−1` × quantization composition is
+   vacuous by *exactly* `m(n−m)/(n·d0 q) = 32.00`. That single number is the
+   genericity target in its sharpest form, it is what R6 must buy, and the
+   third moment is already known not to supply it. Stating
+   `L·(m²/n − m + E) ≤ E` in Lean makes the 32 machine-checked.
+
+Runners-up worth logging: the **divisor-window** statement (C5 — a divisor in
+`[7884, 8192)` would close the window from above by 3787 grid steps, so 2-power
+quantization is what protects the prize's parameters), and the **unique real
+character** statement (A1 — over `ℚ` the fold is the *only* arithmetic that can
+enter the PSD frame, which fuses R6 into R1).

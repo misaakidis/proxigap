@@ -4465,6 +4465,54 @@
           "under": "resolves the open target named in DESCENT.DIVISOR.MONOTONE's sensitivity clause: the 28.4x family does not exist within the coset-aligned class"
         }
       ]
+    },
+    "PTE.TWOPOWER.RIGIDITY": {
+      "id": "PTE.TWOPOWER.RIGIDITY",
+      "statement": "EVERY PTE-q MOVE ON A 2-POWER DOMAIN IS A SWAP OF UNIONS OF FULL BLOCKS - THE MOVE GRAPH IS CRYSTALLINE OUTRIGHT, OVER Z/C. Theorem (proved in ROUTES.md C1, two lines, 2-power-specific): A, B subset mu_{2^v} disjoint, |A| = |B| = t >= 1, p_r(A) = p_r(B) for 1 <= r <= q, E = d0 q <= n. Then A and B are unions of cosets of mu_E; in particular E | t. Proof: F = 1_A - 1_B in {-1,0,1}[X] vanishes at zeta^0..zeta^q; the 2-power cyclotomics telescope to (X^n-1)/(X^{n/E}-1) = sum_{i<E} X^{i n/E} dividing F; its E shifted copies of supp V do not overlap, so V in {-1,0,1} and supp F is a union of order-E cosets. Consequences: (a) strictly strengthens the in-repo floor t >= q+1 to E | t with t >= E; (b) every window (jE, (j+1)E) of half-sizes is empty, not just [q+1, E-1] - the disconnection is total; (c) at q = 4095, E = 4096 = q+1: the record family sits at the unique q in its E-block where the PTE floor is tight and met by the crystal. The telescoping is 2-power-specific: for general n the lcm of cyclotomics does not collapse. MOD-p TRANSFER FAILS HONESTLY: F(zeta) is an algebraic integer of modulus <= 2t in degree n/2, so killing it needs p > (2t)^{2^19} ~ 2^7340032 - this is why O1 stays open and the n = 88 exotic triple is the right warning. Replacement: the annealed price of a non-crystalline mod-p move is -910466 bits at the top of the cheapest gap (t = 8191), crossing zero only at t ~ 119066 - the entire cheap region is annealed-dead by ~10^6 bits against the 184.5-bit structural deficit the family would need. Lean decomposition in three parts (ROUTES.md C1), only unproved ingredient the mod-p transfer, isolated as an explicit hypothesis; the conclusion is the exact converse of Vanishing.Ew_union_blocks",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "2-power PTE rigidity",
+      "object": "delta_star",
+      "payoff": "Settles the crystal-graph seed with a theorem: the transition is not possible over char 0 - there are no non-crystalline moves at ANY half-size not divisible by E, subsuming the requested disconnection gap. Converts PTE.IDENTITY.REGIME from a p to infinity limit into a theorem on 2-power domains. Closes O1's cheapest region up to the mod-p transfer hypothesis, now priced at a 910466-bit annealed margin. Lean target three-part, mostly mathlib cyclotomic API",
+      "edges": [
+        {
+          "to": "UMIN.NOGO.COSET.CLASS",
+          "kind": "bounds",
+          "under": "closes O1's cheapest region over char 0 and prices the mod-p remainder at -910466 bits"
+        }
+      ]
+    },
+    "NOGLASS.DEFICIT.THIRTYTWO": {
+      "id": "NOGLASS.DEFICIT.THIRTYTWO",
+      "statement": "NO GLASS = NO RSB CASCADE = THE MULTI-LEVEL COLLAPSE, AND THE MISSING SECOND-MOMENT INEQUALITY IS A FACTOR OF EXACTLY 32.00. Structural no-glass (ROUTES.md C4/B2): the crystal is maximally entropic in the block variable (ALL C(u-1,u/2) subsets, overlap distribution = Johnson-scheme/replica-symmetric, mean move half-size 260083 points vs unconditional maximum 262128, within 0.8 percent) and frozen below it (Newton, zero entropy). ULTRAMETRICITY IS INVERTED from the naive guess: crystal overlaps are NOT ultrametric (explicit 3-subset counterexample); ultrametricity is the GLASS signature. A glass iff the 2-adic depth nu(M,M') = max{a : M symdiff M' is a union of mu_{2^a}-cosets} takes >= 2 values on a fibre iff moves at two divisor scales - which PTE.TWOPOWER.RIGIDITY (char 0) and the multi-level collapse (in class) both forbid; O1 mod p is the only opening, priced at -910466 bits. THE QUANTITATIVE HALF (C3): running the kappa = k-1 x Newton-quantization composition with exact exponents at n = 2^20, k = 2^19, q = 4096, m = k+q = 528384: the second moment L(m^2/n - kappa) <= m - kappa is vacuous since m^2/n - (k-1) = 266256 - 524287 < 0 (this IS Johnson above its radius); replacing kappa by the quantized cap m - E gives non-vacuity iff E > m(n-m)/n = 262128, against available E = 8192 - deficit m(n-m)/(nE) = 32.00 exactly. Second-moment machinery needs the typical move ~ n/4; the crystal quantum is ~ n/128 - five binary orders of magnitude too fine to be seen. Ray-Chaudhuri-Wilson vacuous at 2^974.6 and worsening as E shrinks; modular Frankl-Wilson hypothesis fails at every prime (t = 0 mod E forces |M cap M'| = |M| mod 2); third moment already refuted by Triple.spread_triple_ge. THE PSD FAMILY WITH NONTRIVIAL TEST VECTORS IS THE ONLY DOOR LEFT, AND ITS TARGET IS NAMED: amplify the overlap lower bound by >= 32x. Lean target provable today: L*(m^2/n - (m - E)) <= E from Cocycle.sum_covMult_sq_eq + a quantizedOverlap hypothesis - makes the 32 machine-checked",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "factor\n> `m(n−m)/(n·E) = 32.00`",
+      "object": "delta_star",
+      "payoff": "The no-glass seed lands as the sharpest known form of the genericity target: one number, 32, separating every second-moment argument from the budget, with the third moment dead and the block-termwise PSD dead - so R6's character/Delsarte LP is the unique surviving bound-side mechanism and knows exactly what it must beat. The structural half identifies glass = multi-scale moves, forbidden by rigidity + collapse - so the physics reading and the algebra reading of the no-go coincide",
+      "edges": [
+        {
+          "to": "PTE.TWOPOWER.RIGIDITY",
+          "kind": "needs",
+          "under": "the structural no-glass statement (2-adic depth constant) uses crystalline moves as its char-0 input"
+        }
+      ]
+    },
+    "QUANTIZATION.PROTECTS.WINDOW": {
+      "id": "QUANTIZATION.PROTECTS.WINDOW",
+      "statement": "THE FFT-FRIENDLINESS OF THE DOMAIN IS WHAT PROTECTS THE OPEN WINDOW - THREE SPINODALS COINCIDE AT ONE GRID POINT BECAUSE 2-POWER QUANTIZATION OVERSHOOTS BY 3.76 PERCENT. At n = 2^20, rho = 1/2: the liquid spinodal (first moment log2 E|Lambda| = log2 C(n, 2^19 - q) - 256q crosses 2^128 at q = 4095.28 and crosses 1 at q = 4095.8), the crystal spinodal (C(u-1, u/2) > 2^128 needs u >= 133, i.e. E <= 7884, and 2-power quantization rounds down to E = 4096, giving q <= 4095), and the q-ary capacity grid point (q = 4096 is one step below it) all land at the same place - no third phase is available to take over, which is 'the transition is not possible' and why delta*_C = 520192/2^20 is the answer rather than something else. THE COUNTERFACTUAL WITH TEETH: unquantized, u_min = 133 gives usable E = 7884 and q = 7883, hence delta*_C < 0.49248219 - 3787 GRID STEPS BELOW CAPACITY - and the proof would be the already-machine-checked Tower.isDeltaStarGrid_lt_coset_of_eq verbatim. n = 2^20 has no divisor in [7884, 8192); 8192 overshoots the second-moment-optimal block size by 3.76 percent. On any evaluation domain with a divisor in that window (not a 2-power domain) the constructive ceiling closes the window from above. Together with the 4.83-bit field-size sliver (DESCENT.DIVISOR.MONOTONE: |F| < 2^251.17 also closes it), the prize's exact parameter choices - 2-power n AND 256-bit field - are BOTH within a few percent of the boundary where the open problem would not exist",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "coincident spinodals",
+      "object": "delta_star",
+      "payoff": "Headline-grade scoping: the open window exists because of two near-coincidences (divisor structure within 3.76 percent, field size within 4.83 bits), both now exact. Tells anyone attacking the prize that the difficulty is not generic - it is pinned to the precise FFT-friendly parameter choice - and tells anyone GENERALIZING the prize that smooth-but-not-2-power domains are already closed from above by the existing machine-checked theorem",
+      "edges": [
+        {
+          "to": "UMIN.NOGO.COSET.CLASS",
+          "kind": "needs",
+          "under": "the crystal spinodal is the class theorem's step function"
+        }
+      ]
     }
   }
 }
