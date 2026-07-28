@@ -2088,3 +2088,60 @@ That is the real `G-FOURIER`, and nothing here touches it. What is now clear is
 the *price of admission*: the free term already gets you to
 `(1−ρ) − 1/log₂|F|`, so a character-sum argument only earns its keep past that
 line.
+
+---
+
+## 40. The Delsarte test function needs no characters — and its floor is last round's bound
+
+The LP method asks for `g ≥ 1` on the ball with `ĝ ≥ 0`, then uses Poisson
+summation to make `Σ_{u ∈ f+C} g(u)` independent of `f`. The positivity is
+what the characters are usually for. But `ĝ ≥ 0` is *automatic* for an
+autocorrelation `g(u) = Σ_x h(x)h(x+u)`, since `ĝ = |ĥ|²` — and for that class
+the whole argument runs with no character theory at all.
+
+Write `H(x) = Σ_{c∈C} h(x+c)` for the periodization. Then
+
+```text
+   (Fubini)          Σ_x H(x)·H(x+f)  =  |C| · Σ_{e ∈ C} g(f + e)
+   (Cauchy–Schwarz)  Σ_x H(x)·H(x+f)  ≤  Σ_x H(x)²  =  |C| · Σ_{e ∈ C} g(e)
+```
+
+the second because `Σ_x (H(x) − H(x+f))² ≥ 0` and `x ↦ x+f` is a bijection.
+Divide by `|C|`: `max_f |Λ(C,δ,f)| ≤ Σ_{e∈C} g(e)`. Finite sums of rationals
+throughout. Poisson summation, `AddChar`, Krawtchouk polynomials — none of it is
+needed once the test function is shaped right.
+
+### The floor is the first moment, exactly
+
+Sum the constraint over the ball: `(Σ_x h)² = Σ_u g(u) ≥ V(δ)`. Chebyshev:
+`Σ_x H² ≥ (Σ_x H)²/|F|^n`. Together
+
+```text
+        Σ_{e ∈ C} g(e)   ≥   |C| · V(δ) / |F|^n   =   the average list size .
+```
+
+So the method **cannot certify below the average** — which is precisely where
+insight #39's first moment already refutes, and (at `|F| = 2^256`) precisely
+where the KKH coset family refutes. Three routes, three arrivals at
+`(1−ρ) − 1/log₂|F|`.
+
+The floor is forced, not a defect: the maximum always exceeds the average. But
+it settles the question that was actually asked. **The LP route cannot improve on
+what counting already gives.**
+
+### In practice it does not come close
+
+The only test function available without Krawtchouk machinery is a scaled ball
+indicator; its `e = 0` term alone overshoots the floor by `|F|^{(n−k)/2}` — at
+`n = 2^20`, `2^66911809` against a budget of `2^128`. The useful test functions
+are Levenshtein/MRRW, built from Christoffel–Darboux kernels, and those need
+exactly the character theory this module was able to avoid.
+
+### What I take from four rounds of this
+
+Each route ended at the same number from a different direction: an explicit
+construction (KKH), pure counting (first moment), and now the LP relaxation's
+floor. When three independent methods stop at one line, the line is probably not
+an artifact of any of them. The remaining work is not another upper-bound
+technique — it is the **lower** side, where packing and Johnson are still an
+order of magnitude away, and where nothing yet uses the domain at all.

@@ -1235,9 +1235,56 @@ refutes nothing at `n = 128` — where capacity genuinely is admissible.
 **What stays open** is everything past `w = 0`. The character sum
 `Σ_{w ∈ C^⊥∖0} χ(−⟨w,f⟩)K_δ(w)` cannot be averaged away, because `f` is
 adversarial and chooses the phases. Bounding it needs either a Delsarte-style
-test function (`g ≥ 1_ball` with `ĝ ≥ 0`, giving
-`max_f |Λ| ≤ (|C|/|F|^n)Σ_{w∈C^⊥} ĝ(w)`) or Weil-type cancellation over `μ_n` —
-neither is formalized, and `G-BOUNDS` is where the second would live.
+test function or Weil-type cancellation over `μ_n`; `G-BOUNDS` is where the
+second would live, and the first is now settled — see below.
+
+### The test-function route, and why it stops where the first moment does
+
+`Proxigap/Domain/Delsarte.lean` runs the LP method **without characters**. The
+positivity condition `ĝ ≥ 0` is automatic for an autocorrelation
+`g(u) = Σ_x h(x)h(x+u)`, since `ĝ = |ĥ|²`, and for that class Poisson summation
+is replaced by two elementary steps on the periodization
+`H(x) = Σ_{c∈C} h(x+c)`:
+
+```text
+   (Fubini)          Σ_x H(x)·H(x+f)  =  |C| · Σ_{e ∈ C} g(f + e)
+   (Cauchy–Schwarz)  Σ_x H(x)·H(x+f)  ≤  Σ_x H(x)²  =  |C| · Σ_{e ∈ C} g(e)
+```
+
+giving `max_f |Λ(C,δ,f)| ≤ Σ_{e∈C} g(e)` (`delsarte_le`) — no `AddChar`, no
+Krawtchouk polynomials, all finite sums of rationals.
+
+**The floor.** Summing the constraint over the ball gives
+`(Σ_x h)² = Σ_u g(u) ≥ V(δ)`; Chebyshev gives `Σ_x H² ≥ (Σ_x H)²/|F|^n`. Hence
+
+```text
+        Σ_{e ∈ C} g(e)   ≥   |C|·V(δ)/|F|^n   =   the average list size
+```
+
+(`average_le_sum_autocorr`). So **no test function of this class can certify
+below the average** — exactly where the first moment already refutes, and (at
+`|F| = 2^256`) exactly where the KKH coset family refutes. The LP route's best
+conceivable outcome is `δ*_C = (1−ρ) − 1/log₂|F|`, matching both. The floor is
+forced rather than a defect (the max always exceeds the average), but it settles
+what the route is worth: **nothing beyond `FirstMoment.lean`.**
+
+**And in practice, far less.** The only test function available without
+Krawtchouk machinery is a scaled ball indicator of radius `r/2`; its `e = 0` term
+alone is `V_s/C(2s,s)`. Measured (`experiments/delsarte_ball.py`) at `ρ = 1/2`,
+`|F| = 2^256`, at the radius the first moment certifies:
+
+```text
+        n        floor        ball bound ≥      overshoot
+     1024      2^250.6         2^65343.3        2^65092.6
+     2^16      2^244.8       2^4181987.8      2^4181743.0
+     2^20      2^199.5      2^66911809.1     2^66911609.5
+```
+
+against a budget of `2^128`. The overshoot is of order `|F|^{(n−k)/2}`. Useful
+test functions are the Levenshtein/MRRW ones built from Christoffel–Darboux
+kernels of Krawtchouk polynomials — and those *do* need the character theory this
+module avoids. That, plus Weil cancellation over `μ_n`, is what is left of
+`G-FOURIER`.
 
 ---
 

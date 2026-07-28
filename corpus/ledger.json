@@ -3578,6 +3578,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "DELSARTE.FLOOR": {
+      "id": "DELSARTE.FLOOR",
+      "statement": "THE DELSARTE TEST-FUNCTION BOUND, WITHOUT CHARACTERS, AND ITS FLOOR IS THE FIRST MOMENT. The LP method needs g >= 1 on the ball with Fourier transform ghat >= 0; for an AUTOCORRELATION g(u) = sum_x h(x)h(x+u) the positivity is automatic (ghat = |hhat|^2), and the whole argument then runs with no characters at all. Writing H for the periodization H(x) = sum_{c in C} h(x+c), two elementary steps replace Poisson summation: Fubini gives sum_x H(x)H(x+f) = |C| sum_{e in C} g(f+e), and Cauchy-Schwarz (from sum_x (H(x)-H(x+f))^2 >= 0) gives sum_x H(x)H(x+f) <= sum_x H(x)^2 = |C| sum_{e in C} g(e). Hence max over f of |Lambda(C,delta,f)| <= sum_{e in C} g(e), uniformly in f. Separately the method has a HARD FLOOR: summing the constraint over the ball gives (sum_x h)^2 = sum_u g(u) >= V(delta), and Chebyshev gives sum_x H^2 >= (sum_x H)^2/|F|^n, so sum_{e in C} g(e) >= |C| V(delta)/|F|^n - exactly the average list size",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "character-free linear-programming bound, with a matching lower bound on what it can give",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-FOURIER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "THE LP ROUTE CANNOT IMPROVE ON FirstMoment.lean. The floor of the Delsarte method is exactly the first moment, so no test function of this class can certify a radius below where the average crosses the budget - which is where FOURIER.FIRST.MOMENT already refutes, and (at |F| = 2^256) also where Tower's KKH coset family refutes. The LP route's best conceivable outcome is therefore delta*_C = (1-rho) - 1/log2|F|, matching both. That is not a defect - the maximum always exceeds the average, so the floor is forced - but it settles what the route is worth. IN PRACTICE it is far worse: MEASURED (experiments/delsarte_ball.py) the only test function available without Krawtchouk machinery, a scaled ball indicator of radius r/2, has e=0 term V_s/C(2s,s) alone overshooting the floor by a factor of order |F|^{(n-k)/2} - at rho=1/2, |F|=2^256, n=2^20 the floor is 2^199.5 against the budget 2^128 while the ball bound is 2^66911809. Useful test functions are the Levenshtein/MRRW ones built from Christoffel-Darboux kernels of Krawtchouk polynomials, and those DO need the character theory this module avoids",
+      "lean": [
+        "Proxigap/Domain/Delsarte.lean: autocorr, periodize, autocorr_nonneg, sum_autocorr, neg_mem_of_sub, add_mem_of_sub, sum_periodize_mul, sum_periodize_mul_le, sum_autocorr_shift_le, delsarte_le, average_le_sum_autocorr. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "FOURIER.FIRST.MOMENT",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
