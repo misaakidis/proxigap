@@ -1364,6 +1364,28 @@ against `L(L−1)·κ` in general — a saving that **grows with `L`**.
 the combinatorial collapse is formalized; the closing chain is arithmetic on the
 two-sided count and is stated, not proved.)
 
+**Correction (same day).** `tripleFree_iff_covMult_le_two` proves `TripleFree` is
+*exactly* `N(x) ≤ 2`. So the hypothesis is a bound on the covering multiplicity,
+and the bound it gives is `Occupancy.card_le_of_separated` at `h = 2`, `Z = ∅` —
+the **same inequality by a different route**, not a new mechanism. The framing
+"the coefficient `κ` collapses" was wrong. What survives is the reading, and the
+honest general bound is `L ≤ h/μ`, which at `h = 2` gives `L ≤ 2/(1−δ)` —
+*better* than the `2/(1−δ)²` recorded before (`L ≤ 3` at `δ = 0.40`, not 5).
+
+**And neither hypothesis can be removed — both obstructions are proved.**
+`Concentration.not_classBounded_spread` exhibits the spread family with `h = L`,
+so the covering multiplicity is unbounded and `h ≤ 2` cannot be dropped.
+`Depth.thinI_of_agree` proved `d + z ≤ k` sharp, and feeding it back reproduces
+the packing bound exactly, so the dimension hypothesis cannot be dropped either.
+
+**K-theory does not help, and is degenerate twice over.** `K₀` of a field is `ℤ`
+via dimension — so the K-theory class of the difference space `W` **is** `d`, and
+using K-theory to bound `d` is circular. `K₁` of a field is its multiplicative
+group, which is exactly where `μ_n` already lives, so `μ_n ⊆ K₁(F)` is
+definitional. **The dual code is already exploited**: `Duality.lean` carries
+`Λ_max(m,w) = Λ_max(n−m,w)` and `WorstCase.lambdaMax_mul_choose_le_compl` already
+runs packing at `n−m`, better by 828 bits at the Johnson edge.
+
 **Both extremes of the triple structure are now controlled.** `spread_triple_ge`
 gives the triple-*saturated* witness and it is a line, handled to `δ_min` by
 `Occupancy` and `Thin`; this handles the triple-*free* extreme with a constant.

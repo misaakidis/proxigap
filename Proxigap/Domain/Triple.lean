@@ -315,6 +315,56 @@ theorem offdiag_le_of_tripleFree {Λ : Finset (↥D.pts → α)} {f : ↥D.pts �
         Finset.sum_le_sum fun c hc => D.row_le_n_of_tripleFree htf hc
     _ = Λ.card * D.n := by rw [Finset.sum_const, smul_eq_mul]
 
+omit [Fintype F] in
+/-- **Triple-freeness is exactly `N(x) ≤ 2`.**
+
+Three distinct list elements meeting at `x` is precisely `covMult ≥ 3`.  So the
+hypothesis of `offdiag_le_of_tripleFree` is a bound on the covering multiplicity,
+and the bound it yields is `Occupancy.card_le_of_separated` at `h = 2`, `Z = ∅` —
+the same inequality by a different route, not a new one.
+
+Stated because the previous framing ("the coefficient `κ` collapses") suggested a
+new mechanism.  The mechanism is the old one: `SeparatedOff Λ f ∅ 2`.  What is
+genuinely true is the *reading* — the pairwise coefficient is inert once the
+multiplicity is bounded — and the honest bound is `L ≤ h/μ`, which at `h = 2`
+gives `L ≤ 2/(1−δ)`, better than the `2/(1−δ)²` recorded before. -/
+theorem tripleFree_iff_covMult_le_two {Λ : Finset (↥D.pts → α)} {f : ↥D.pts → α} :
+    D.TripleFree Λ f ↔ ∀ x, D.covMult Λ f x ≤ 2 := by
+  classical
+  constructor
+  · intro htf x
+    by_contra hgt
+    rw [not_le] at hgt
+    obtain ⟨c, c', c'', hc, hc', hc'', h1, h2, h3⟩ :=
+      Finset.two_lt_card_iff.mp (by rw [covMult] at hgt; exact hgt)
+    rw [Finset.mem_filter] at hc hc' hc''
+    have hx : x ∈ D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'' :=
+      Finset.mem_inter.mpr ⟨Finset.mem_inter.mpr
+        ⟨D.mem_agreementSet.mpr hc.2, D.mem_agreementSet.mpr hc'.2⟩,
+        D.mem_agreementSet.mpr hc''.2⟩
+    rw [htf c hc.1 c' hc'.1 c'' hc''.1 h1 h2 h3] at hx
+    exact absurd hx (Finset.notMem_empty x)
+  · intro hN c hc c' hc' c'' hc'' h1 h2 h3
+    refine Finset.eq_empty_of_forall_notMem fun x hx => ?_
+    rw [Finset.mem_inter, Finset.mem_inter] at hx
+    have hmem : ∀ e ∈ ({c, c', c''} : Finset (↥D.pts → α)),
+        e ∈ Λ.filter fun e => f x = e x := by
+      intro e he
+      rcases Finset.mem_insert.mp he with rfl | he'
+      · exact Finset.mem_filter.mpr ⟨hc, D.mem_agreementSet.mp hx.1.1⟩
+      · rcases Finset.mem_insert.mp he' with rfl | he''
+        · exact Finset.mem_filter.mpr ⟨hc', D.mem_agreementSet.mp hx.1.2⟩
+        · rw [Finset.mem_singleton] at he''
+          exact he'' ▸ Finset.mem_filter.mpr ⟨hc'', D.mem_agreementSet.mp hx.2⟩
+    have hcard : ({c, c', c''} : Finset (↥D.pts → α)).card = 3 := by
+      rw [Finset.card_insert_of_notMem (by simp [h1, h2]),
+        Finset.card_insert_of_notMem (by simp [h3]), Finset.card_singleton]
+    have := Finset.card_le_card hmem
+    rw [hcard] at this
+    have hNx := hN x
+    rw [covMult] at hNx
+    omega
+
 end Smooth
 
 end Proxigap.Domain
