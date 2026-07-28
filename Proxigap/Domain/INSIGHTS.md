@@ -2768,6 +2768,31 @@ down meant testing took one calculation. And **test new parameters against the
 constructions already in the repository before looking for new ones**; the
 refuting family was three commits old.
 
+### The degenerate case is still the case, and it is worth saying which one
+
+Two frameworks in a row now resolve the same way. Riemannian geometry: we are the
+constant-curvature *model*, so comparison has nothing to compare. Nilmanifolds: we
+are the **1-step abelian** case, so the theory degenerates to ordinary Fourier
+analysis — which this directory already uses, in `Weyl` and `Delsarte`.
+
+That is a more useful answer than "no bridge." It says the framework is not
+foreign, it is *already applied*, and the extra structure it offers requires
+something our object does not have — variable curvature in one case, a
+non-abelian group in the other.
+
+The second half is sharper still. Nilmanifolds reach arithmetic through
+higher-order Fourier analysis, and RS codewords genuinely *are* polynomial
+phases, so the connection is real. It fails on **regime**: higher-order Fourier is
+a bounded-degree theory and our degree is `ρn`. And the repository had already
+found the same wall from the other track — at `n ≈ √p`, Weil's cancellation
+exactly equals the number of channels, so Weil is trivial and anything above it
+inherits that.
+
+The habit: when a framework does not apply, distinguish *foreign*, *degenerate*,
+and *wrong regime*. Degenerate means you are already using it. Wrong regime means
+there is a number to compute, and computing it is usually cheaper than the search
+that prompted the question.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

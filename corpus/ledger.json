@@ -4198,6 +4198,33 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "NILMANIFOLD.WE.ARE.ONE.STEP": {
+      "id": "NILMANIFOLD.WE.ARE.ONE.STEP",
+      "statement": "NILMANIFOLDS: WE ARE THE DEGENERATE CASE, AND THE HIGHER-ORDER THEORY EXPIRES AT OUR REGIME. The article's own abelian example is the answer to the first half: 'the group of real numbers under addition, and the discrete cocompact subgroup the integers - the resulting 1-STEP nilmanifold is the familiar circle R/Z'. Our mu_n is a finite subgroup of exactly that circle. Everything in Proxigap/Domain/ is abelian Fourier: mu_n is cyclic, its dual is cyclic, Weyl.lean's Plancherel is the abelian one. The structure that makes nilmanifolds interesting - Heisenberg, bracket polynomials, higher central-series steps - requires a NON-ABELIAN N, and there is nothing non-abelian anywhere in this object. SECOND HALF, THE GENUINE CONNECTION AND WHY IT FAILS: nilmanifolds enter arithmetic combinatorics through higher-order Fourier analysis (Green-Tao), whose subject is POLYNOMIAL PHASES - and Reed-Solomon codewords are exactly polynomial phases, x -> P(x) with deg P < k, so the list-decoding question 'how many degree-<k phases correlate with a fixed f' is formally an inverse/Bessel question for the Gowers norms. BUT HIGHER-ORDER FOURIER IS A BOUNDED-DEGREE THEORY and our degree is k = rho n, growing with the domain; inverse theorems degrade with degree and are vacuous at degree n/2. The regime is the opposite of the one the theory serves",
+      "status": "DERIV",
+      "object": "delta_star",
+      "form": "no-bridge with the degenerate case identified and the degree obstruction named",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-BOUNDS",
+      "track": "foundation",
+      "cluster": "the fence",
+      "fence": "NO-BRIDGE. mu_n is the 1-step (abelian) case, where nilmanifold theory degenerates to ordinary Fourier analysis, which this directory already uses. The higher-order theory needs bounded degree and ours grows with n. Consistent with the wall already recorded in notes/V_DERIVATION_AND_ITS_WALL.md. FALSE FRIEND NAMED BELOW: the floor function.",
+      "payoff": "THE REPOSITORY ALREADY HAS THE SHARP FORM OF THIS WALL, FROM THE OTHER TRACK. notes/V_DERIVATION_AND_ITS_WALL.md records that Deligne/Katz equidistribution carries error (conductor)/sqrt p, the object is a direct sum of d = (p-1)/n channels so the error over main scales as sqrt p / n, and at n about sqrt p - our regime and ONLY our regime - it is about 1 and the statement is vacuous; equivalently Weil's sqrt p equals n and is exactly trivial. Higher-order Fourier sits ABOVE Weil in the hierarchy and inherits that wall a fortiori. G-BOUNDS already records Weil and Deligne as absent inputs; nilmanifolds would be a further input of the same kind, needed at a place where the cheaper one is already trivial. AND notes/c1_gowers_wick.md already tried a Gowers/Wick attack on the parallel track and left it OPEN with the verdict 'phases are the obstruction' - so this is not untried, and the entry links it rather than duplicating it. FALSE FRIEND, NAMED SO IT IS NOT REDISCOVERED: the article observes that the floor function in the Heisenberg fundamental domain is 'a clue to the relevance of nilmanifolds to additive combinatorics'. Extremal.lean is full of floors - q = floor(S/n), the defect count r = S - qn, the integral gain r(1 - r/n). That is NOT a bracket polynomial: it is integrality of a counting quantity, a fractional part of a SCALAR, not a generalised polynomial on a nilmanifold orbit. The repository has retracted four physics-and-geometry puns already; this is the fifth candidate and it is refused here",
+      "lean": [
+        "Not a Lean result. The abelian Fourier structure it refers to is Proxigap/Domain/Weyl.lean (Plancherel) and Proxigap/Domain/Delsarte.lean; the floors are Proxigap/Domain/Extremal.lean and Proxigap/Domain/Coupling.lean."
+      ],
+      "edges": [
+        {
+          "to": "RIEMANN.WE.ARE.THE.MODEL",
+          "kind": "builds-on"
+        },
+        {
+          "to": "THERMO.FRUSTRATION.NOT.CRYSTAL",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

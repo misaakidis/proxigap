@@ -1237,6 +1237,45 @@ above the `K^{3/2}` the third moment needs. So the zone is unchanged at
 `Coupling`: the coefficient `κ`, which `inter3_le_codeword_agree` now shows also
 caps the triple parameter.
 
+### Nilmanifolds: we are the 1-step case (`NILMANIFOLD.WE.ARE.ONE.STEP`)
+
+**No-bridge, and the article supplies the reason itself.** Its abelian example:
+"the group of real numbers under addition, and the discrete cocompact subgroup the
+integers — the resulting **1-step** nilmanifold is the familiar circle `ℝ/ℤ`."
+Our `μ_n` is a finite subgroup of exactly that circle. Everything in this
+directory is abelian Fourier: `μ_n` is cyclic, its dual is cyclic, `Weyl.lean`'s
+Plancherel is the abelian one. Heisenberg, bracket polynomials, higher
+central-series steps all need a **non-abelian** `N`, and there is nothing
+non-abelian anywhere in this object.
+
+**The genuine connection, and why it fails.** Nilmanifolds enter arithmetic
+combinatorics through higher-order Fourier analysis, whose subject is *polynomial
+phases* — and RS codewords **are** polynomial phases, `x ↦ P(x)` with `deg P < k`.
+So "how many degree-`<k` phases correlate with a fixed `f`" is formally a
+Bessel/inverse question for the Gowers norms. But **higher-order Fourier is a
+bounded-degree theory** and our degree is `k = ρn`, growing with the domain.
+Inverse theorems degrade with degree and are vacuous at `n/2`. The regime is the
+opposite of the one the theory serves.
+
+**And the repository already has the sharp form of this wall**, from the other
+track: `notes/V_DERIVATION_AND_ITS_WALL.md` records that Deligne/Katz carries
+error `(conductor)/√p`, the object is a sum of `d = (p−1)/n` channels, so
+error/main `~ √p/n` — and at `n ≈ √p`, *our regime and only ours*, it is `≈ 1` and
+the statement is vacuous; equivalently Weil's `√p` equals `n` and is exactly
+trivial. **Higher-order Fourier sits above Weil and inherits that wall a
+fortiori.** `G-BOUNDS` already lists Weil and Deligne as absent inputs; this would
+be a further input of the same kind, needed where the cheaper one is already dead.
+`notes/c1_gowers_wick.md` also already tried a Gowers/Wick attack on the parallel
+track — status OPEN, verdict "phases are the obstruction."
+
+**False friend, named.** The article notes the floor function in the Heisenberg
+fundamental domain is "a clue to the relevance of nilmanifolds to additive
+combinatorics." `Extremal.lean` is full of floors — `q = ⌊S/n⌋`, the defect count
+`r = S − qn`, the gain `r(1 − r/n)`. **That is not a bracket polynomial.** It is
+integrality of a counting quantity — a fractional part of a *scalar*, not a
+generalised polynomial on a nilmanifold orbit. Four such puns have been retracted
+here already; this is the fifth candidate and it is refused.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
