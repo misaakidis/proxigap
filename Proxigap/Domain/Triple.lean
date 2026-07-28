@@ -1,0 +1,180 @@
+/-
+# Proxigap.Domain.Triple — breaking the frustration: the third moment and where it splits
+
+`THERMO.FRUSTRATION.NOT.CRYSTAL` identified the adversary as the commensurate,
+defect-free, maximally ordered configuration, and `EXTREMAL.BALANCED` proved that
+at saturation the covering multiplicity is pinned to `{q, q+1}`.  Everything in
+that description is a function of the **sphere profile**, and every bound in this
+directory that stalls at Johnson is a function of the profile too.
+
+The order-by-disorder move is to find a constraint the profile cannot see.  The
+first one is the **third moment**: pair intersections are already spent
+(`Coupling.sum_covMult_sq_le`), but *triple* intersections are a genuinely new
+parameter.
+
+## The identity
+
+`sum_covMult_cube` is the exact third moment, by the same Fubini as the second:
+
+```text
+        Σ_x N(x)³  =  Σ_{c,c',c'' ∈ Λ} |A_c ∩ A_{c'} ∩ A_{c''}| .
+```
+
+and `nested_triple_le` bounds the pairwise-distinct part by `L(L−1)(L−2)·t`, where
+`t` bounds triple intersections.
+
+## Where it splits — and it beats Johnson on one side
+
+Run the `j`-th moment with `τ_j` the normalised `j`-wise intersection bound.  The
+constraint bites when `μ^j > τ_j`, i.e. `δ < 1 − τ_j^{1/j}`.  At `ρ = 1/2`, so
+`K = (k−1)/n ≈ 1/2`:
+
+```text
+    j = 2,  τ = K            δ < 0.2929      the Johnson bound
+    j = 3,  τ = K            δ < 0.2063      worse — the line-like regime
+    j = 3,  τ = K^{3/2}      δ < 0.2929      the crossover, exactly Johnson
+    j = 3,  τ = K²           δ < 0.3700      generic triples — PAST JOHNSON
+```
+
+So the degenerate manifold **splits at `t = K^{3/2}·n`**:
+
+* **`t` small** (triples behave like independent pairs, `τ ≈ K²`): the third
+  moment reaches `δ < 0.370`, well past Johnson's `0.2929`.
+* **`t` large** (`τ ≈ K`, all triple intersections as big as pairs): by
+  `Cocycle.agreementSet_inter_eq` the three pairwise zero sets of a triple
+  coincide, which is the **line** configuration — and lines are exactly what
+  `Occupancy.card_le_of_line` and `Thin.card_le_of_thin` handle, to `δ_min`.
+
+The two regimes are complementary, and each is beaten by a different bound.  That
+is what breaking the frustration looks like: the degenerate manifold is not
+uniform, and the parameter that separates it is invisible to the profile.
+
+## What is and is not proved here
+
+Proved: the identity, and the bound on the pairwise-distinct triple sum.
+
+**Not proved**: that `Σ_x N(N−1)(N−2)` equals the pairwise-distinct triple sum —
+the falling-factorial expansion `x³ = x^{(3)} + 3x^{(2)} + x^{(1)}` applied under
+the sum.  That step is routine inclusion–exclusion and is what would turn the
+table above into a theorem.  **Also not proved**: that `t ≤ K^{3/2}·n` for any
+particular configuration, which is the whole content of the dichotomy.  The
+numbers above are arithmetic on the moment inequality, not bounds on `RS[F, μ_n, k]`.
+
+So this module supplies the object and locates the split; it does not close
+either half.  Recorded that way deliberately — the crossover `K^{3/2}` is a
+prediction to be checked, not a result.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+-/
+import Proxigap.Domain.Depth
+
+namespace Proxigap.Domain
+
+open Finset
+
+namespace Smooth
+
+variable {F : Type*} [Field F] [DecidableEq F]
+variable (D : Smooth F) [Fintype F]
+variable {α : Type*} [DecidableEq α]
+
+/-! ## 1. The third moment, exactly -/
+
+omit [Fintype F] in
+/-- **The third moment.**  `Σ_x N(x)³ = Σ_{c,c',c''} |A_c ∩ A_{c'} ∩ A_{c''}|` —
+the same double counting as `Coupling.sum_covMult_sq`, one level up.  Triple
+intersections are the first quantity in this directory that the sphere profile
+does not determine. -/
+theorem sum_covMult_cube (Λ : Finset (↥D.pts → α)) (f : ↥D.pts → α) :
+    ∑ x, D.covMult Λ f x ^ 3
+      = ∑ c ∈ Λ, ∑ c' ∈ Λ, ∑ c'' ∈ Λ,
+          (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card := by
+  classical
+  have hpt : ∀ x : ↥D.pts, D.covMult Λ f x ^ 3
+      = ∑ c ∈ Λ, ∑ c' ∈ Λ, ∑ c'' ∈ Λ,
+          (if f x = c x then 1 else 0) * (if f x = c' x then 1 else 0)
+            * (if f x = c'' x then (1 : ℕ) else 0) := by
+    intro x
+    rw [pow_succ, sq, covMult, Finset.card_filter, Finset.sum_mul_sum, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun c _ => ?_
+    rw [Finset.sum_mul]
+    refine Finset.sum_congr rfl fun c' _ => ?_
+    rw [Finset.mul_sum]
+  have hinner : ∀ c c' c'' : ↥D.pts → α,
+      ∑ x, (if f x = c x then 1 else 0) * (if f x = c' x then 1 else 0)
+          * (if f x = c'' x then (1 : ℕ) else 0)
+        = (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card := by
+    intro c c' c''
+    rw [agreementSet, agreementSet, agreementSet, ← Finset.filter_and, ← Finset.filter_and,
+      Finset.card_filter]
+    refine Finset.sum_congr rfl fun x _ => ?_
+    by_cases h1 : f x = c x <;> by_cases h2 : f x = c' x <;> by_cases h3 : f x = c'' x <;>
+      simp_all
+  calc ∑ x, D.covMult Λ f x ^ 3
+      = ∑ x, ∑ c ∈ Λ, ∑ c' ∈ Λ, ∑ c'' ∈ Λ,
+          (if f x = c x then 1 else 0) * (if f x = c' x then 1 else 0)
+            * (if f x = c'' x then (1 : ℕ) else 0) :=
+        Finset.sum_congr rfl fun x _ => hpt x
+    _ = ∑ c ∈ Λ, ∑ c' ∈ Λ, ∑ c'' ∈ Λ, ∑ x,
+          (if f x = c x then 1 else 0) * (if f x = c' x then 1 else 0)
+            * (if f x = c'' x then (1 : ℕ) else 0) := by
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun c _ => ?_
+        rw [Finset.sum_comm]
+        refine Finset.sum_congr rfl fun c' _ => ?_
+        rw [Finset.sum_comm]
+    _ = _ := Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun c' _ =>
+        Finset.sum_congr rfl fun c'' _ => hinner c c' c''
+
+/-! ## 2. The triple parameter -/
+
+omit [Fintype F] in
+/-- **The pairwise-distinct triple sum, in terms of the triple parameter `t`.**
+
+`t` is the analogue of `Cocycle`'s `κ` one level up, and the table in the module
+docstring is arithmetic on it: at `ρ = 1/2` the third moment beats Johnson exactly
+when `t < K^{3/2}·n`. -/
+theorem nested_triple_le {Λ : Finset (↥D.pts → α)} {t : ℕ} {f : ↥D.pts → α}
+    (hag : ∀ c ∈ Λ, ∀ c' ∈ Λ, ∀ c'' ∈ Λ, c ≠ c' → c ≠ c'' → c' ≠ c'' →
+      (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card ≤ t) :
+    ∑ c ∈ Λ, ∑ c' ∈ Λ.erase c, ∑ c'' ∈ (Λ.erase c).erase c',
+        (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card
+      ≤ Λ.card * (Λ.card - 1) * (Λ.card - 2) * t := by
+  classical
+  have hrow : ∀ c ∈ Λ, ∑ c' ∈ Λ.erase c, ∑ c'' ∈ (Λ.erase c).erase c',
+      (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card
+      ≤ (Λ.card - 1) * ((Λ.card - 2) * t) := by
+    intro c hc
+    have hin : ∀ c' ∈ Λ.erase c, ∑ c'' ∈ (Λ.erase c).erase c',
+        (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card
+        ≤ (Λ.card - 2) * t := by
+      intro c' hc'
+      have hcc' : c ≠ c' := fun h => (Finset.mem_erase.mp hc').1 h.symm
+      calc ∑ c'' ∈ (Λ.erase c).erase c',
+            (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card
+          ≤ ∑ _c'' ∈ (Λ.erase c).erase c', t := by
+            refine Finset.sum_le_sum fun c'' hc'' => ?_
+            have h2 := Finset.mem_of_mem_erase hc''
+            exact hag c hc c' (Finset.mem_of_mem_erase hc') c''
+              (Finset.mem_of_mem_erase h2) hcc'
+              (fun h => (Finset.mem_erase.mp h2).1 h.symm)
+              (fun h => (Finset.mem_erase.mp hc'').1 h.symm)
+        _ = ((Λ.erase c).erase c').card * t := by rw [Finset.sum_const, smul_eq_mul]
+        _ = (Λ.card - 2) * t := by
+            rw [Finset.card_erase_of_mem hc', Finset.card_erase_of_mem hc,
+              Nat.sub_sub]
+    calc ∑ c' ∈ Λ.erase c, ∑ c'' ∈ (Λ.erase c).erase c',
+          (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card
+        ≤ ∑ _c' ∈ Λ.erase c, (Λ.card - 2) * t := Finset.sum_le_sum hin
+      _ = (Λ.erase c).card * ((Λ.card - 2) * t) := by rw [Finset.sum_const, smul_eq_mul]
+      _ = (Λ.card - 1) * ((Λ.card - 2) * t) := by rw [Finset.card_erase_of_mem hc]
+  calc ∑ c ∈ Λ, ∑ c' ∈ Λ.erase c, ∑ c'' ∈ (Λ.erase c).erase c',
+        (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card
+      ≤ ∑ _c ∈ Λ, (Λ.card - 1) * ((Λ.card - 2) * t) := Finset.sum_le_sum hrow
+    _ = Λ.card * ((Λ.card - 1) * ((Λ.card - 2) * t)) := by
+        rw [Finset.sum_const, smul_eq_mul]
+    _ = Λ.card * (Λ.card - 1) * (Λ.card - 2) * t := by ring
+
+end Smooth
+
+end Proxigap.Domain

@@ -2643,6 +2643,34 @@ drop it. The inversion told me which object the adversary is — the commensurat
 defect-free, maximally ordered one — and that is the same object seven modules
 have now stalled on.
 
+### Everything that stalls at Johnson is a function of the same statistic
+
+Seven modules stalled at `0.2929`, and the thermodynamic reading finally told me
+why in one sentence: the frustrated adversary is described entirely by its
+**sphere profile**, and so is every bound I had written. Pair intersections,
+covering multiplicity, the balanced extremum, the defect count — all profile.
+Bounds computed from a statistic cannot separate configurations the statistic
+identifies.
+
+The order-by-disorder move is then forced: find something the profile does not
+determine. Triple intersections are the first such thing, and the arithmetic is
+encouraging — at `ρ = 1/2` the third moment certifies `δ < 0.370` when triples
+behave like independent pairs, against Johnson's `0.2929`, and it degrades to
+`0.2063` exactly when the triples are maximal. That degenerate case is the line,
+which `Occupancy` and `Thin` already handle to `δ_min`. The crossover sits at
+`τ = K^{3/2}`.
+
+I want to be precise about what that is: a **prediction**, not a result. The
+identity is proved and the parameter is defined, but neither half of the
+dichotomy is closed — I have not shown `t ≤ K^{3/2}n` for any configuration, and
+the falling-factorial step linking the moment to the distinct-triple sum is
+written down rather than formalized. Recording it as a theorem would be the same
+over-claim this session has caught three times.
+
+The habit: when many bounds agree on a number, ask what statistic they all
+factor through. The agreement is evidence about the *method*, and the way out is
+a quantity the statistic does not see.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

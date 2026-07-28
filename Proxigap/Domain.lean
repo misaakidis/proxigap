@@ -29,6 +29,7 @@ Aggregator.  The dependency order is the mathematical order:
       │                                   └── Concentration  and h is NOT boundable: the ghost 1−X^j  [G-TERWILLIGER]
       │                                         └── Thin  BEATING IT: one factor per dimension  [G-TERWILLIGER]
       │                                               └── Depth  d + z ≤ k, sharp — and it gives back packing  [G-TERWILLIGER]
+      │                                                     └── Triple  the THIRD moment: where the manifold splits  [G-TERWILLIGER]
       ├── FirstMoment  the w=0 Fourier term: a refutation with no construction [G-FOURIER]
       │     └── Delsarte  the LP test function, character-free — and its floor  [G-FOURIER]
       │
@@ -111,6 +112,7 @@ import Proxigap.Domain.Occupancy
 import Proxigap.Domain.Concentration
 import Proxigap.Domain.Thin
 import Proxigap.Domain.Depth
+import Proxigap.Domain.Triple
 import Proxigap.Domain.FirstMoment
 import Proxigap.Domain.Delsarte
 import Proxigap.Domain.Rescale

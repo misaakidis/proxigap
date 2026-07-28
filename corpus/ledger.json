@@ -4119,6 +4119,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "TRIPLE.MOMENT.SPLIT": {
+      "id": "TRIPLE.MOMENT.SPLIT",
+      "statement": "THE THIRD MOMENT IS THE FIRST CONSTRAINT THE SPHERE PROFILE CANNOT SEE, AND IT SPLITS THE DEGENERATE MANIFOLD AT t = K^{3/2} n. THERMO.FRUSTRATION.NOT.CRYSTAL identified the adversary as the commensurate, defect-free, maximally ordered configuration and EXTREMAL.BALANCED pinned its covering multiplicity to {q, q+1} - but everything in that description is a function of the sphere profile, and so is every bound that stalls at Johnson. The order-by-disorder move is a constraint the profile does not determine. Pair intersections are spent (COUPLING.FACET.NOGO); TRIPLE intersections are new. sum_covMult_cube is the exact third moment by the same Fubini as the second: sum_x N(x)^3 = sum over all triples c,c',c'' in Lambda of |A_c cap A_c' cap A_c''|. nested_triple_le bounds the pairwise-distinct part by L(L-1)(L-2) t, with t the triple parameter - the analogue of Cocycle's kappa one level up",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "third-moment identity and triple-intersection parameter, with the dichotomy it induces",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "THE MANIFOLD IS NOT UNIFORM AND THE SPLIT BEATS JOHNSON ON ONE SIDE. Running the j-th moment with tau_j the normalised j-wise intersection bound, the constraint bites when mu^j > tau_j, i.e. delta < 1 - tau_j^{1/j}. At rho = 1/2 (so K = (k-1)/n about 1/2): j=2 with tau=K gives delta < 0.2929, the Johnson bound; j=3 with tau=K gives 0.2063, WORSE; j=3 with tau = K^{3/2} gives exactly 0.2929, the crossover; j=3 with tau = K^2 (generic, triples behaving like independent pairs) gives 0.3700, PAST JOHNSON. So the degenerate manifold splits at t = K^{3/2} n, and the two sides are complementary: t SMALL and the third moment reaches 0.370; t LARGE means by Cocycle.agreementSet_inter_eq that the three pairwise zero sets of a triple coincide, which is the LINE configuration - handled to delta_min by OCCUPANCY.PAST.JOHNSON and THIN.DIMENSION.RECURSION. Each regime is beaten by a different bound. WHAT IS NOT PROVED, STATED IN THE MODULE: that sum_x N(N-1)(N-2) equals the pairwise-distinct triple sum (the falling-factorial expansion x^3 = x^(3) + 3x^(2) + x^(1) under the sum, routine inclusion-exclusion, not done); and that t <= K^{3/2} n for any particular configuration, which is the entire content of the dichotomy. The table is arithmetic on the moment inequality, not a bound on RS[F, mu_n, k]. The crossover K^{3/2} is a PREDICTION TO BE CHECKED, not a result",
+      "lean": [
+        "Proxigap/Domain/Triple.lean: sum_covMult_cube, nested_triple_le. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "THERMO.FRUSTRATION.NOT.CRYSTAL",
+          "kind": "builds-on"
+        },
+        {
+          "to": "COUPLING.FACET.NOGO",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

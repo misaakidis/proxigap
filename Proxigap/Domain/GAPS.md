@@ -1042,6 +1042,46 @@ Fenced as an analogy. The repository has retracted three physics puns already
 `exceptional_primes_residual_entropy.md`) and carries `FENCE.ENTROPY`; nothing
 above is claimed beyond the four cited theorems.
 
+### Breaking the frustration: the third moment, and where the manifold splits
+
+**Answered 2026-07-28** by `Proxigap/Domain/Triple.lean`. Everything in the
+description of the frustrated adversary — commensurate, uniform covering, `N(x) ∈
+{q,q+1}` — is a function of the **sphere profile**, and so is every bound that
+stalls at Johnson. Order-by-disorder means finding a constraint the profile does
+not determine. Pairs are spent; **triples are new**.
+
+```text
+  sum_covMult_cube   Σ_x N(x)³ = Σ_{c,c',c''} |A_c ∩ A_{c'} ∩ A_{c''}|
+  nested_triple_le   the pairwise-distinct part ≤ L(L−1)(L−2)·t
+```
+
+Running the `j`-th moment with `τ_j` the normalised `j`-wise intersection bound,
+the constraint bites when `μ^j > τ_j`, i.e. `δ < 1 − τ_j^{1/j}`. At `ρ = 1/2`:
+
+| `j` | `τ` | certified `δ <` | |
+|---|---|---|---|
+| 2 | `K` | **0.2929** | the Johnson bound |
+| 3 | `K` | 0.2063 | worse — the line-like regime |
+| 3 | `K^{3/2}` | 0.2929 | the crossover, exactly Johnson |
+| 3 | `K²` | **0.3700** | generic triples — **past Johnson** |
+
+**The manifold splits at `t = K^{3/2}·n`**, and the two sides are complementary:
+
+* `t` **small** (triples like independent pairs): the third moment reaches
+  `δ < 0.370`, well past Johnson.
+* `t` **large**: by `Cocycle.agreementSet_inter_eq` the three pairwise zero sets
+  of a triple coincide — the **line** configuration, handled to `δ_min` by
+  `Occupancy.card_le_of_line` and `Thin.card_le_of_thin`.
+
+**What is not proved, and it is the whole dichotomy.** That
+`Σ_x N(N−1)(N−2)` equals the pairwise-distinct triple sum (falling-factorial
+expansion under the sum — routine inclusion–exclusion, not done); and that
+`t ≤ K^{3/2}·n` for any actual configuration. The table is arithmetic on the
+moment inequality, **not** a bound on `RS[F, μ_n, k]`. The crossover `K^{3/2}` is
+a prediction to be checked.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
