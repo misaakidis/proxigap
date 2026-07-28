@@ -1934,3 +1934,172 @@ nothing. But be exact about the reach:
    explicitly partial.
 
 **Compute budget: minutes for the complete, theorem-producing `n' = 16` run.**
+
+### R2.11 — Attempting the structural completeness argument: one theorem, two kills, one correction
+
+Attempted as instructed. Outcome: **the right invariant is identified and one
+stratum is closed at all `n'` simultaneously; the general statement is not
+reachable by any machinery in this program, and I can now say exactly why.**
+
+#### R2.11.0 The right invariant: the syzygy gap
+
+For pairwise-disjoint `A₁,A₂,A₃ ⊆ μ_{n'}` the locators are coprime, so the graded
+syzygy module of `(σ_{A₁},σ_{A₂},σ_{A₃})` in `F[X]` is **free of rank 2** with
+generator degrees `δ₁ ≤ δ₂` satisfying (Hilbert–Burch / Euler characteristic)
+
+```text
+        δ₁ + δ₂  =  a₁ + a₂ + a₃  =  Σa .
+```
+
+Grading a syzygy `(P₁,P₂,P₃)` by `δ = maxᵢ deg(σ_{Aᵢ}Pᵢ)` — which is the *same*
+`δ` for all three terms in our setting, because `aᵢ + dᵢ = k−n'+Σa+s` is
+independent of `i` — R2.10's witness condition becomes a single inequality:
+
+> **Rung 2 fails at a pattern ⟺ `δ₁ ≤ k − n' + Σa + s − 1` ⟺ the syzygy gap
+> `δ₂ − δ₁ ≥ E + 2`, where `E = 2(n'−k) − Σa − 2s`.**
+
+Verified against R2.9's independently-derived EEA test at `n' = 128`
+(`Σa = 126`, `E = 2`): balanced `δ₁ = 63`, budget `61`, gap `≥ 4` — exactly
+R2.9's "partial quotient of degree `≥ 4`". **The continued-fraction partial
+quotient IS the syzygy gap.** This is the invariant everything below is about,
+and it replaces "rank of a matrix per pattern" with one integer per pattern.
+
+#### R2.11.1 Angle 1 — Crystal does NOT extend; the descent does
+
+**(a) Crystal-style rigidity is dead here, and the reason is exact. [KILLED]**
+`Crystal.lean`'s mechanism needs `F = 1_A − 1_B` to have coefficients in a
+*bounded integral* set: that is what forces divisibility by the cyclotomic
+minimal polynomials and lets the 2-power tower telescope. In the triple syzygy
+the cofactors `Pᵢ` are **arbitrary** elements of `F[X]` — no integrality, no
+bound, and a continuous parameter's worth of freedom (see R2.11.2). There is
+nothing for the telescoping to act on.
+
+The structural reason the *pair* case works and the *triple* case cannot: a
+two-term syzygy `σ_A R₁ = σ_B R₂` with `A ∩ B = ∅` is a **divisibility**
+statement — `σ_A ∣ R₂`, killed by root counting, exactly as
+`RungTwo.R_eq_zero_of_syzygy` does it, with no coefficient hypothesis at all.
+The three-term case has no ideal-theoretic obstruction: the third term absorbs
+any residue, and the syzygy module of three coprime polynomials is free of rank 2
+with generator degrees that are simply *not* determined by the ideal. **The pair
+case is about an ideal; the triple case is about a module, and modules have
+moduli.**
+
+**(b) But `Descent` extends to the syzygy, exactly. [THM-shape, Lean target]**
+If each `Aᵢ` is `μ_m`-block-aligned, `Aᵢ = ψ_m^{-1}(Bᵢ)` with `Bᵢ ⊆ μ_{n'/m}`
+pairwise disjoint, then `σ_{Aᵢ}(X) = σ_{Bᵢ}(X^m)`, and splitting
+`Pᵢ = Σ_{r<m} X^r P_{i,r}(X^m)` the syzygy separates by residue:
+
+```text
+        Σᵢ σ_{Bᵢ}(Y)·P_{i,r}(Y) = 0     for each r < m,   deg P_{i,r} ≤ ⌊(dᵢ−1−r)/m⌋ .
+```
+
+So **a block-aligned syzygy at level `n'` is exactly a syzygy at level `n'/m`**,
+and the descended instance is again of rung-2 shape with `s'' = s/m` and
+`E'' = E/m ≥ 1` (never underdetermined at the target radius, checked). Lean
+target, the syzygy-side twin of `Descent.powDescend`:
+
+```text
+    theorem syzygy_descend (D : Smooth F) {m : ℕ} (hm : m ∣ D.n)
+        {B₁ B₂ B₃ : Finset F} (hB : pairwise disjoint ⊆ D.powImage m) :
+      (∃ P, Σ (locator (ψ_m⁻¹ Bᵢ)) * Pᵢ = 0 ∧ deg Pᵢ < dᵢ)
+        ↔ (∃ r < m, ∃ P', Σ (locator Bᵢ) * P'ᵢ = 0 ∧ deg P'ᵢ ≤ ⌊(dᵢ−1−r)/m⌋)
+```
+
+**(c) Corollary, proved here — the pure-coset stratum is empty at EVERY `n'`, and
+by exactly one degree. [THM]** Take each `Aᵢ` a single `μ_m`-coset (`|Bᵢ| = 1`).
+Then `Σa = 3m`, `s = 0`, and
+
+```text
+        dᵢ  =  k − n' + Σa − aᵢ  =  2m − n'/2 .
+```
+
+`dᵢ ≥ 1` needs `m > n'/4`; but `m` must be a 2-power divisor of `n'` **and**
+`m ≤ j = ⌈n'/3⌉ − 1 < n'/3 < n'/2`, so the largest admissible `m` is `n'/4`,
+giving **`dᵢ = 0` exactly**. Computed for every `n' = 2^v`, `4 ≤ v ≤ 20`: the
+budget is `0` on the nose in every case, never `1`. So:
+
+> **The crystalline stratum carries no rung-2 witness at any 2-power `n'` — and it
+> misses by a single degree, uniformly.** Note the shape: three `μ_m`-cosets *do*
+> admit a constant-cofactor syzygy (`Σcᵢ(X^m − αᵢ) = 0` has a 1-dimensional
+> solution space, gap `= m`, maximally unbalanced) — the crystal is exactly where
+> the syzygy gap is largest. It fails only because the *budget* `dᵢ` closes to
+> zero at the same rate. The two razors cancel to `0` at every level.
+
+Combined with (b), **the whole block-aligned stratum is decided recursively by
+small instances** — a genuine all-`n'` completeness result, for that stratum.
+
+#### R2.11.2 Angle 2 — the `w`-legacy connection is real, clarifying, and not a route
+
+Take `dᵢ = 1` (constant cofactors), the extreme stratum. The syzygy becomes
+`Σᵢ cᵢ·e_r(Aᵢ) = 0` for every `r`, i.e. — after `Σcᵢ = 0` from the leading
+coefficient — **the elementary-symmetric vectors `(e_r(Aᵢ))_r ∈ F^{a}` are
+affinely collinear.** That is a *weighted* PTE condition, and the legacy `E_w`
+fibre object (`Basic.IsPTE`, `Rigidity.Ew`) is precisely its `c ∈ {+1,−1}` slice:
+`e_r(A) = e_r(B)` is collinearity with weights `(1,−1,0)`.
+
+> **The syzygy object strictly contains the PTE object, and the containment is by
+> a *continuous* parameter `λ ∈ F`** (`c = (1, λ, −1−λ)`). That is the precise
+> reason `Crystal.lean` and the no-go machinery do not import: they all live on
+> the bounded-integer-weight slice, which is measure zero in the syzygy space.
+
+Useful, but a kill: the legacy track cannot be pointed at this. **[KILLED as a
+route; retained as the correct dictionary entry.]**
+
+#### R2.11.3 Angle 3 — right object, WRONG technology: a correction to R2.1(c)
+
+The syzygy space *is* the smaller, better object: rung 2 asks whether the three
+subspaces `σ_{Aᵢ}·F[X]_{<dᵢ}` are in **direct sum** inside `F[X]_{<δ+1}`
+(dimensions `dᵢ` inside `Σdᵢ + E`) — a transversality question on a bounded
+Grassmannian rather than on the full configuration variety. So far so good.
+
+**But it is a BGM / higher-order-MDS question, not an MTV / Gaudin one.**
+MTV–Shapiro is transversality for **osculating** flags — the confluent limit where
+evaluation points collide, and the Wronskian/Bethe-ansatz machinery applies. Our
+conditions are vanishing at `aᵢ` *distinct* points of `μ_{n'}`: intersections of
+evaluation (coordinate-type) Schubert conditions, which is exactly `MDS(ℓ)`.
+**R2.1(c)'s cyclotomic-Gaudin lead is therefore aimed at the wrong degeneration,
+and SCAN #1 should be re-pointed**: the question to ask the literature is not
+"spectrum simplicity of the cyclotomic Gaudin model" but *"is `MDS(ℓ)` known, or
+known to fail, for the roots of unity / any cyclic evaluation set?"* — SCAN #2's
+question, which R7.4 already predicts is `[NOT FOUND]` because the random-point
+machinery consumes deletion-closed genericity. **[CORRECTION to R2.1(c).]**
+
+#### R2.11.4 The minimal sufficient statement, and the honest verdict
+
+> **(RUNG2-STRUCT)** For every `v`, `n' = 2^v`, `k = n'/2`, `j ≤ ⌈n'/3⌉−1`, every
+> share vector `(s₁₂,s₁₃,s₂₃,s₁₂₃)`, and every pairwise-disjoint
+> `A₁,A₂,A₃ ⊆ μ_{n'}` with the induced sizes: the minimal graded syzygy degree
+> satisfies `δ₁(σ_{A₁},σ_{A₂},σ_{A₃}) > k − n' + Σa + s − 1`.
+
+Everything in R2.10's enumeration is one instance of this. What would prove it is
+**a lower bound on `δ₁` for locators of disjoint subsets of `μ_n`** — equivalently
+an upper bound on the largest partial quotient in the Euclidean algorithm of two
+such locators. The available tools, and why each fails:
+
+| tool | verdict |
+|---|---|
+| root counting / divisibility | works for two terms, provably not for three (R2.11.1a) |
+| `Crystal` cyclotomic descent | needs bounded integer coefficients; cofactors are free (R2.11.1a) |
+| Mason–Stothers / `abc` | empty: the locators are squarefree, `rad = deg` (already in-repo) |
+| `Descent` | closes the block-aligned stratum only (R2.11.1b,c) |
+| PTE / `E_w` legacy | the `{±1}`-weight slice only (R2.11.2) |
+| MTV / Gaudin | wrong degeneration (R2.11.3) |
+| resultant heights | char-0 only; this is P1, priced at 137 992 bits |
+
+**Verdict: the program has no path to (RUNG2-STRUCT).** `δ₁` is a
+Euclidean-algorithm invariant of the specific triple, and no structural lower
+bound for roots-of-unity supports is known to me or derivable from anything
+proved here. The honest position: (i) the crystalline stratum is closed at all
+`n'` (R2.11.1c — a real, new, uniform theorem); (ii) the complement is decidable
+only by enumeration, feasible at `n' = 16` (R2.10) and not beyond; (iii) the
+gap between those is not a missing lemma but a missing *theory* — the balance of
+syzygy degrees for structured supports.
+
+One thing worth flagging as the only visible crack: **the pure-coset budget is
+`2m − n'/2`, which is `0` and not `−1`, at every level.** A rung-2 radius one
+grid step *coarser* (`j = ⌈n'/3⌉`, where `E ≤ 0`) makes it positive, and that is
+precisely the underdetermined regime where witnesses exist for free. So the
+crystal sits exactly on the boundary at every `n'` — the same "razor-thin" pattern
+as `UMIN.NOGO.COSET.CLASS`'s 4.83 bits and `MDS(128)`'s single rung. Whether that
+recurrence is a coincidence or a theorem is, at this point, the most interesting
+unanswered question in the program.
