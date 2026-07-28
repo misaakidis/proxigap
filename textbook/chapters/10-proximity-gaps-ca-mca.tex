@@ -1,0 +1,223 @@
+\chapter{Proximity gaps, correlated agreement, and mutual correlated agreement}
+\label{ch:mca}
+
+\emph{This chapter assumes Chapters~\ref{ch:list-decoding} and~\ref{ch:smooth-domains}
+(specifically, the definition of a line, Definition~\ref{def:line}). It
+states the precise definitions of~\cite{ABF680} that this entire book has
+been building toward, matching this repository's Lean formalization
+(\texttt{Proxigap.Basic}, \texttt{Proxigap.Agreement}) verbatim.}
+
+\section{Distance, refined}
+
+\begin{definition}[Restricted distance, {\cite[Def.~2.3]{ABF680}}]
+For $T \subseteq [n]$, $\Ham_T(f,g) = |\{i\in T: f_i\ne g_i\}|/|T|$ is the
+fractional Hamming distance restricted to $T$; $\Ham = \Ham_{[n]}$ recovers
+Chapter~\ref{ch:codes}'s distance. Say $f$ is \emph{$\rdist$-close} to a
+code $\mathcal C$ if some $c\in\mathcal C$ has $\Ham(f,c)\le\rdist$.
+\end{definition}
+
+\begin{definition}[$(S,\delta)$-close]
+$f$ is \emph{$(S,\rdist)$-close} to $\mathcal C$ if $|S| \ge (1-\rdist)n$
+and $f$ agrees \emph{exactly} with some codeword on all of $S$.
+\end{definition}
+
+These sound different — one allows small residual disagreement everywhere,
+the other demands a large region of \emph{exact} agreement — but they say
+the same thing:
+
+\begin{proposition}[Bridge lemma]
+\label{prop:bridge}
+$f$ is $\rdist$-close to $\mathcal C$ if and only if $f$ is
+$(S,\rdist)$-close to $\mathcal C$ for some $S$.
+\end{proposition}
+
+\begin{proof}
+($\Rightarrow$) If $\Ham(f,c)\le\rdist$ take $S$ to be exactly the
+agreement coordinates of $f$ and $c$: $|S| \ge (1-\rdist)n$ by definition of
+$\Ham$, and $f=c$ on $S$ by construction. ($\Leftarrow$) If $f$ agrees with
+$c$ exactly on $S$ with $|S|\ge(1-\rdist)n$, then $f$ and $c$ disagree only
+off $S$, on at most $n-|S|\le \rdist n$ coordinates, so $\Ham(f,c)\le\rdist$.
+\end{proof}
+
+The two phrasings will each be useful — $\rdist$-closeness for stating
+$\eca$ below, the agreement-set form for $\emca$ — and Proposition~\ref{prop:bridge}
+is exactly what lets the two match up in Fact 4.5.
+
+\section{The proximity gap: a dichotomy, not just a bound}
+
+Recall a line $\Fline = \{f_1+\gamma f_2\}_{\gamma\in\F}$
+(Definition~\ref{def:line}). Write $p(\Fline,\rdist)$ for the fraction of
+$\gamma\in\F$ with $f_1+\gamma f_2$ being $\rdist$-close to $\mathcal C$.
+
+\begin{definition}[Proximity gap error $\epg$]
+$\mathcal C$ has proximity gap error $\le\epg$ at radius $\rdist$ if
+\emph{every} line satisfies
+\[
+  p(\Fline,\rdist) \le \epg \qquad\text{\emph{or}}\qquad p(\Fline,\rdist)=1.
+\]
+\end{definition}
+
+This is a genuine \emph{dichotomy}: no line is allowed to have, say, exactly
+half its points close to the code. Either almost none of the line is close
+(at most an $\epg$ sliver) or the \emph{entire} line is. This is the
+phenomenon that gives the whole area its name — a ``gap'' in the possible
+values of $p(\Fline,\rdist)$, between $\epg$ and $1$, that no line can land
+inside. It is also, on its own, not quite strong enough for cryptography:
+knowing that a line is either almost-empty or entirely-close does not yet
+say \emph{why} it is entirely close, and a protocol needs the ``why'' —
+specifically, that a single pair of codewords explains it — to compose
+proofs about many rounds. That is what the next two definitions add.
+
+\section{Correlated agreement}
+
+\begin{definition}[CA error $\eca$, {\cite[Def.~4.1]{ABF680}}]
+Fix $\rdist_{\mathrm{fld}} \le \rdist_{\mathrm{int}}$ (the \emph{proximity
+loss} is $\rdist_{\mathrm{int}}-\rdist_{\mathrm{fld}}$). A challenge
+$\gamma$ is \emph{$\eca$-bad} for $(f_1,f_2)$ if $f_1+\gamma f_2$ is
+$\rdist_{\mathrm{fld}}$-close to $\mathcal C$ \emph{but the pair}
+$(f_1,f_2)$ is \emph{not} $\rdist_{\mathrm{int}}$-close to the interleaved
+code $\mathcal C^{\equiv2}$ (i.e.\ no single pair of codewords
+$(c_1,c_2)$ has $\Ham\bigl((f_1,f_2),(c_1,c_2)\bigr) \le \rdist_{\mathrm{int}}$,
+distance taken coordinatewise on pairs — so one shared bad coordinate
+counts once, not twice). $\eca(\mathcal C,\rdist_{\mathrm{fld}},\rdist_{\mathrm{int}})$
+is the largest, over all lines, fraction of $\gamma\in\F$ that are bad.
+\end{definition}
+
+The point of $\eca$: it is not enough for $f_1+\gamma f_2$ to individually
+look close to the code — that could happen ``by coincidence,'' for
+different reasons at different $\gamma$. $\eca$ demands that this closeness
+be \emph{jointly explained} — by one correlated pair $(c_1,c_2)$ that works
+simultaneously for the definition of pair-closeness (not one $c_1$ for some
+$\gamma$'s and an unrelated $c_2$ for others). That joint-explanation
+requirement is what ``correlated agreement'' names.
+
+\section{Mutual correlated agreement}
+
+\begin{definition}[MCA error $\emca$, {\cite[Def.~4.3]{ABF680}}]
+A challenge $\gamma$ is \emph{$\emca$-bad} for $(f_1,f_2)$ at radius
+$\rdist$ if \emph{some} agreement set $S$ with $|S|\ge(1-\rdist)n$ has
+$f_1+\gamma f_2$ agreeing \emph{exactly} with a codeword on $S$, while the
+pair $(f_1,f_2)$ does \emph{not} agree exactly with any codeword pair on
+that same $S$. $\emca(\mathcal C,\rdist)$ is the largest, over all lines,
+fraction of bad $\gamma$.
+\end{definition}
+
+$\emca$ sharpens $\eca$ in two ways at once: it uses the strict
+agreement-set form of closeness (Definition of $(S,\rdist)$-close, not just
+$\rdist$-close), and it existentially quantifies over \emph{which} set $S$
+witnesses the good behavior — a much more demanding, and much more
+protocol-realistic, notion of ``explained.''
+
+\begin{center}
+\begin{tabular}{@{}p{2.1cm}p{5.1cm}p{6.4cm}@{}}
+\toprule
+Quantity & Bad event on a challenge $\gamma$ & What it demands of the
+  explanation \\
+\midrule
+$\epg$ & line is neither almost-empty nor full & nothing — a dichotomy
+  about \emph{fractions} only \\
+$\eca$ & individually close, but no joint pair-codeword within
+  $\rdist_{\mathrm{int}}$ & one pair $(c_1,c_2)$, approximately, at a
+  possibly looser radius \\
+$\emca$ & agrees exactly on some large $S$, but no joint pair agrees
+  exactly on that same $S$ & one pair, exactly, on the very set that
+  witnessed the individual closeness \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Fact 4.5: the three errors are ordered}
+
+\begin{theorem}[Fact 4.5, {\cite{ABF680}}]
+\label{thm:fact45}
+For every code $\mathcal C$ and radius $\rdist$,
+$\epg(\mathcal C,\rdist) \le \eca(\mathcal C,\rdist,\rdist) \le \emca(\mathcal C,\rdist)$
+(and, for \emph{linear} $\mathcal C$, this chain extends to
+$\epg \le \eca \le \emca$ as stated).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+\emph{$\eca \le \emca$ (at $\rdist_{\mathrm{fld}}=\rdist_{\mathrm{int}}=\rdist$).}
+If $\gamma$ is $\eca$-bad, Proposition~\ref{prop:bridge} turns
+$f_1+\gamma f_2$'s $\rdist$-closeness into an explicit witness set $S$ with
+$f_1+\gamma f_2$ agreeing with some $c$ exactly on $S$; and
+``$(f_1,f_2)$ not $\rdist$-close to $\mathcal C^{\equiv2}$'' (again via
+Proposition~\ref{prop:bridge}, applied to pairs) rules out any codeword pair
+agreeing with $(f_1,f_2)$ exactly on \emph{that same} $S$. So $\gamma$ is
+also $\emca$-bad, with the same witness $S$: every $\eca$-bad $\gamma$ is
+$\emca$-bad, hence the bad fraction only grows.
+
+\emph{$\epg \le \eca$ (linear $\mathcal C$).} Fix a line. If the pair
+$(f_1,f_2)$ \emph{is} $\rdist$-close to $\mathcal C^{\equiv2}$: by
+Proposition~\ref{prop:bridge} there is one set $S$ (size $\ge(1-\rdist)n$)
+on which $f_1=c_1$ \emph{and} $f_2=c_2$ simultaneously, for some fixed
+codewords $c_1,c_2$. Because $\mathcal C$ is linear, $c_1+\gamma c_2 \in
+\mathcal C$ for \emph{every} $\gamma$, and $f_1+\gamma f_2 = c_1+\gamma c_2$
+on all of $S$ for every $\gamma$ too — so \emph{every} point of the line is
+$\rdist$-close to $\mathcal C$, via the very same $S$: $p(\Fline,\rdist)=1$,
+the dichotomy's second branch. If instead the pair is \emph{not}
+$\rdist$-close, then ``$f_1+\gamma f_2$ is $\rdist$-close'' and
+``$\eca$-bad'' become the \emph{same condition} on $\gamma$ (the pair-far
+clause is true unconditionally), so $p(\Fline,\rdist)$ literally equals the
+bad fraction counted by $\eca$ — bounded by $\eca(\mathcal C,\rdist,\rdist)$,
+the dichotomy's first branch.
+\end{proof}
+
+This is a faithful paraphrase of this repository's Lean proof
+(\texttt{caErrorLE\_of\_mcaErrorLE}, \texttt{pgErrorLE\_of\_caErrorLE}) —
+the elegant step is the linear case's first branch: pair-closeness is
+strictly stronger than ``both $f_1$ close to $c_1$ and $f_2$ close to
+$c_2$ separately'' precisely because it demands \emph{one shared} good set
+$S$, and that shared set is exactly what survives being combined with every
+$\gamma$ at once.
+
+\section{An unconditional lower bound}
+
+Fact~\ref{thm:fact45} bounds $\emca$ from below by weaker quantities; the
+next result bounds it from below by an absolute floor, with no comparison
+to anything else.
+
+\begin{theorem}[Lemma 4.16, {\cite{ABF680}}]
+\label{thm:lemma416}
+Let $\mathcal C$ be linear with every pair of distinct codewords farther
+apart than $\rdist$ (e.g.\ $\rdist<\dmin$). Then
+$\emca(\mathcal C,\rdist) \ge \min(\lfloor \rdist n\rfloor/|\F|,\,1)$.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Let $r=\min(\lfloor\rdist n\rfloor,|\F|)$, pick any $r$ coordinates $D$, and
+an injection $D \hookrightarrow \F$, $i \mapsto \gamma_i$ (possible since
+$r\le|\F|$). Set $f_2 = \mathbf 1_D$ (the indicator of $D$) and $f_1 = -\gamma_i$
+on each $i\in D$, $f_1=0$ off $D$. For each of the $r$ values
+$\gamma=\gamma_i$, $f_1+\gamma_i f_2$ vanishes at $i$ (by construction) and
+is already $0$ off $D$ — so it agrees with the zero codeword on
+$S_i = ([n]\setminus D)\cup\{i\}$, a set of size $n-r+1 \ge (1-\rdist)n$: a
+valid $(S_i,\rdist)$-closeness witness. But the pair $(f_1,f_2)$ cannot
+agree with any fixed codeword pair on $S_i$ for \emph{all} $r$ of these
+$\gamma_i$ at once — $f_1$ takes $r$ \emph{distinct} nonzero values on $D$
+(the injective $\gamma_i$'s), forcing any candidate codeword $c_1$ matching
+$f_1$ off a single point to itself be within distance $\rdist$ of the zero
+codeword, which contradicts the minimum-distance hypothesis unless
+$c_1 = 0$ too — and $f_1\ne 0$ on $D$. So every one of these $r$ challenges
+is $\emca$-bad, giving bad fraction $\ge r/|\F| = \min(\lfloor\rdist n\rfloor/|\F|,1)$.
+\end{proof}
+
+\begin{remark}
+This is a genuine floor: $\emca$ can never be pushed to zero once
+$\rdist>0$ — a small, unavoidable amount of ``mutual disagreement'' is
+built into every linear code by this construction, independent of anything
+about the code's rate or the field's arithmetic. It is a useful sanity
+check on the bracket of Chapter~\ref{ch:bracket}: whatever the true
+worst-case behavior in the open interior turns out to be, it can never beat
+this bound.
+\end{remark}
+
+\begin{takeaway}{Chapter 10}
+$\emca$ is the sharpest of three nested error quantities
+($\epg\le\eca\le\emca$), demanding that a line's closeness to the code be
+explained by one correlated pair of codewords on the very set that
+witnessed it — exactly what a cryptographic protocol needs to compose
+soundness across rounds. It has a proved, unconditional floor
+(Theorem~\ref{thm:lemma416}) and is exactly the quantity
+Chapter~\ref{ch:protocols} shows real protocols need bounded from above.
+\end{takeaway}

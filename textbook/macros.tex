@@ -1,0 +1,79 @@
+% textbook/macros.tex — notation for the Proxigap companion textbook.
+% Deliberately independent of ../tex/macros.tex (that file carries the research
+% paper's exponential-sum notation for the w=2 monodromy computation; this
+% textbook uses a cleaner, more classical coding-theory notation throughout,
+% introduced in prose the first time each symbol is used).
+
+% --- fields, groups ---
+\newcommand{\F}{\mathbb{F}}                    % generic field
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fpx}{\mathbb{F}_p^{\times}}
+\newcommand{\Fqx}{\mathbb{F}_q^{\times}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\mun}{\mu_n}                       % n-th roots of unity
+\newcommand{\mus}{\mu_s}
+
+% --- codes ---
+\newcommand{\Ham}{\Delta}                      % Hamming distance
+\newcommand{\rate}{\rho}                       % rate k/n
+\newcommand{\rdist}{\delta}                    % relative distance (generic)
+\newcommand{\dmin}{\delta_{\min}}              % relative minimum distance of a code
+\newcommand{\RS}[3]{\mathrm{RS}[#1,#2,#3]}     % RS[F, L, k]
+\newcommand{\List}[3]{\Lambda(#1,#2,#3)}       % Lambda(C, delta, f)
+\newcommand{\Jrad}{J}                          % Johnson radius function
+\newcommand{\LDC}{\delta_{\mathrm{LDC}}}       % list-decoding capacity radius
+\newcommand{\dstar}{\delta^{*}}                % the open worst-case threshold
+
+% --- information theory ---
+\DeclareMathOperator{\Hq}{H_q}                 % q-ary entropy function
+\DeclareMathOperator{\Htwo}{H_2}               % binary entropy function
+\newcommand{\eps}{\varepsilon}                 % generic error parameter
+
+% --- probability (Chapter 13) ---
+\newcommand{\E}{\mathbb{E}}                    % expectation
+% \Pr is already a standard LaTeX operator (like \deg, \gcd, \max) — not
+% redefined here; redeclaring it would error ("already defined").
+
+% --- agreement / proximity gap (680 objects) ---
+\newcommand{\epg}{\varepsilon_{\mathrm{pg}}}
+\newcommand{\eca}{\varepsilon_{\mathrm{ca}}}
+\newcommand{\emca}{\varepsilon_{\mathrm{mca}}}
+\newcommand{\Fline}{\mathcal{F}_{\mathrm{lines}}}
+
+% --- characters / exponential sums ---
+\newcommand{\add}[1]{e_p(#1)}                  % additive character e^{2 pi i (#1)/p}
+\DeclareMathOperator{\ord}{ord}
+
+% --- misc ---
+\newcommand{\ii}{\mathrm{i}}
+\DeclareMathOperator{\poly}{poly}
+
+% --- cleveref fallback (cleveref is not installed on the reference build
+% machine for this repo; see textbook/README.md and ../tex/README.md for the
+% same issue on the research paper). Provides \cref/\Cref as plain \ref
+% wrappers so the document compiles either way; write "Theorem~\cref{thm:x}"
+% explicitly rather than relying on cleveref's automatic name-printing. ---
+\providecommand{\cref}[1]{\ref{#1}}
+\providecommand{\Cref}[1]{\ref{#1}}
+\providecommand{\crefrange}[2]{\ref{#1}--\ref{#2}}
+
+% --- proof helper (amsthm is not installed on the reference build machine;
+% see textbook/README.md). \qedhere is an amsthm command; the hand-rolled
+% proof environment below emits its own end-of-proof box, so make it a no-op. ---
+\providecommand{\qedhere}{}
+
+% --- status tags, matching the corpus-wide convention (see ../notes/CANON.md
+% and ../tex/README.md): every claim in Parts IV-V is tagged so a reader can
+% tell a theorem from a measurement from a conjecture at a glance. ---
+\newcommand{\status}[1]{\textup{[\textsc{#1}]}}
+
+% --- small pedagogical boxes built from core LaTeX only (no tcolorbox/mdframed,
+% which are not confirmed present; see README) ---
+\newenvironment{takeaway}[1]{%
+  \par\medskip\noindent\rule{\linewidth}{0.6pt}\par\smallskip
+  \noindent\textbf{Takeaway (#1).}\ }%
+  {\par\smallskip\noindent\rule{\linewidth}{0.6pt}\par\medskip}

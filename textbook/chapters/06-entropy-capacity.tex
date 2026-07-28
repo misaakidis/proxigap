@@ -1,0 +1,170 @@
+\chapter{Entropy and list-decoding capacity}
+\label{ch:capacity}
+
+\emph{This chapter assumes Chapters~\ref{ch:list-decoding}--\ref{ch:johnson}
+and elementary probability (Markov's inequality in disguise, via an
+averaging argument).}
+
+Chapter~\ref{ch:johnson} proved the \emph{left} wall of the bracket from
+Chapter~\ref{ch:target}: below the Johnson radius, list size is a bounded
+constant. This chapter proves the \emph{right} wall: past a certain radius,
+list size cannot be polynomially bounded for \emph{any} code of a given
+rate. The tool is Shannon's entropy function~\cite{Shannon1948}, specialized
+to a $q$-ary alphabet.
+
+\section{The $q$-ary entropy function}
+
+\begin{definition}[$q$-ary entropy]
+For $x \in [0,1-\tfrac1q]$, define
+\[
+  \Hq(x) \;=\; x\log_q(q-1) \;-\; x\log_q x \;-\; (1-x)\log_q(1-x),
+\]
+with the convention $0 \log_q 0 = 0$. On this interval $\Hq$ is continuous,
+strictly increasing, $\Hq(0)=0$, and $\Hq(1-\tfrac1q)=1$.
+\end{definition}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (0,0) -- (6.6,0) node[right,font=\footnotesize] {$x$};
+  \draw[->] (0,0) -- (0,3.6) node[above,font=\footnotesize] {$\Hq(x)$};
+  \draw[thick,blue!70!black,domain=0:6,samples=50] plot ({\x},{3.3*sin(90*\x/6.4)});
+  \draw[dashed] (0,3.3) -- (6.4,3.3);
+  \node[left,font=\scriptsize] at (0,3.3) {$1$};
+  \draw[dashed] (6.4,0) -- (6.4,3.3);
+  \node[below,font=\scriptsize] at (6.4,0) {$1-\tfrac1q$};
+  \node[font=\scriptsize,gray] at (4.6,3.6) {schematic — not to scale};
+\end{tikzpicture}
+\end{center}
+
+$\Hq(x)$ measures, up to the polynomial factors made precise below, how
+many $q$-ary strings of length $n$ have relative weight $x$: there are
+$\binom nx \cdot(q-1)^{xn}$ ways to choose which $xn$ of the $n$ coordinates
+are nonzero and what each nonzero value is, and this count is, on the
+exponential scale, $q^{nH_q(x)}$.
+
+\begin{lemma}[Hamming ball volume]
+\label{lem:ball-volume}
+Let $\mathrm{Vol}_q(xn) = \sum_{i=0}^{xn}\binom ni (q-1)^i$ be the size of a
+Hamming ball of radius $xn$ in $\Fq^n$, for $x \in [0,1-\tfrac1q]$ and $xn$
+an integer. Then
+\[
+  \frac{q^{nH_q(x)}}{n+1} \;\le\; \mathrm{Vol}_q(xn) \;\le\; q^{nH_q(x)}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Upper bound (a tilting / large-deviation argument).} For any
+$t\in(0,1]$ and $i \le xn$, $t^{\,i-xn}\ge 1$, so
+$\binom ni(q-1)^i \le \binom ni(q-1)^it^{\,i-xn}$. Summing $i=0,\dots,xn$
+and then enlarging the sum to $i=0,\dots,n$ (all terms nonnegative):
+\[
+  \mathrm{Vol}_q(xn) \;\le\; t^{-xn}\sum_{i=0}^n \binom ni\bigl((q-1)t\bigr)^i \;=\; t^{-xn}\bigl(1+(q-1)t\bigr)^n .
+\]
+This holds for every $t \in (0,1]$, so minimize the right side. Calculus
+gives the minimizer $t^{*} = x/\bigl((q-1)(1-x)\bigr)$, and $x\le 1-\tfrac1q$
+is exactly the condition $t^{*}\le 1$, so $t^*$ is an admissible choice.
+Substituting $t^*$ (using $1+(q-1)t^{*} = 1/(1-x)$) gives right side
+$= \left(\frac{q-1}{x}\right)^{xn}\left(\frac{1}{1-x}\right)^{(1-x)n} = q^{nH_q(x)}$,
+matching the definition of $\Hq$ term by term.
+
+\emph{Lower bound (pigeonhole on a probability distribution).} Let
+$p_i = \binom ni x^i(1-x)^{n-i}$ be the Binomial$(n,x)$ probabilities; they
+sum to $1$ over the $n+1$ values $i=0,\dots,n$, so $\max_i p_i \ge 1/(n+1)$,
+and (by the same ratio-of-consecutive-terms computation as the upper bound,
+run in reverse) the maximum occurs at $i=xn$ exactly when $x \le 1-\tfrac1q$.
+So $\binom n{xn}x^{xn}(1-x)^{n-xn} \ge 1/(n+1)$, i.e.
+\[
+  \binom{n}{xn}(q-1)^{xn} \;\ge\; \frac{1}{n+1}\left(\frac{q-1}{x}\right)^{xn}\left(\frac1{1-x}\right)^{(1-x)n} \;=\; \frac{q^{nH_q(x)}}{n+1}.
+\]
+The single term $i=xn$ is itself the largest term of $\mathrm{Vol}_q(xn)$
+(same monotonicity fact), hence a valid lower bound on the whole sum.
+\end{proof}
+
+\begin{remark}
+The upper-bound argument — bound a sum by re-weighting every term with a
+free parameter $t$, then optimize $t$ to make the bound as tight as
+possible — is a \emph{Chernoff bound} in probabilistic language, and it
+reappears, in a much harder setting (bounding an exponential sum instead of
+a binomial sum), as the ``tilted Halász'' technique this repository's
+research notes use to attack the fixed-window case of the open problem
+(Chapter~\ref{ch:frontier}). The idea is the same idea both times: don't
+bound a sum term-by-term, \emph{tilt the whole distribution} so the region
+you care about becomes typical instead of rare, then pay for the tilt.
+\end{remark}
+
+\section{The capacity ceiling}
+
+\begin{theorem}[List-decoding capacity ceiling]
+\label{thm:capacity}
+Let $\mathcal C \subseteq \Fq^n$ be \emph{any} code of rate $\rate$ (so
+$|\mathcal C| = q^{\rate n}$), and let $\rdist \in (0,1-\tfrac1q]$ satisfy
+$\Hq(\rdist) > 1-\rate$. Then some word $f \in \Fq^n$ has
+\[
+  \bigl|\List{\mathcal C}{\rdist}{f}\bigr| \;\ge\; \frac{q^{\,n(\rate+\Hq(\rdist)-1)}}{n+1},
+\]
+which grows exponentially in $n$ — in particular, is not bounded by any
+polynomial in $n$.
+\end{theorem}
+
+\begin{proof}
+Average the list size over a \emph{uniformly random} $f \in \Fq^n$:
+\[
+  \frac{1}{q^n}\sum_{f\in\Fq^n} \bigl|\List{\mathcal C}{\rdist}{f}\bigr|
+  \;=\; \frac{1}{q^n}\sum_{f} \sum_{c\in\mathcal C} \mathbf 1[\Ham(c,f)\le \rdist n]
+  \;=\; \frac{1}{q^n}\sum_{c\in\mathcal C} \mathrm{Vol}_q(\rdist n)
+  \;=\; \frac{|\mathcal C|\cdot\mathrm{Vol}_q(\rdist n)}{q^n},
+\]
+swapping the order of summation (for each fixed $c$, sum over $f$ within
+$\rdist n$ of it — that is exactly $\mathrm{Vol}_q(\rdist n)$ many $f$'s,
+regardless of which $c$). By Lemma~\ref{lem:ball-volume}'s lower bound and
+$|\mathcal C| = q^{\rate n}$,
+\[
+  \frac{1}{q^n}\sum_f \bigl|\List{\mathcal C}{\rdist}{f}\bigr|
+  \;\ge\; \frac{q^{\rate n}\cdot q^{nH_q(\rdist)}/(n+1)}{q^n}
+  \;=\; \frac{q^{\,n(\rate+H_q(\rdist)-1)}}{n+1}.
+\]
+An average cannot exceed the maximum, so some particular $f$ achieves list
+size at least this average.
+\end{proof}
+
+\begin{definition}[List-decoding capacity radius]
+$\LDC(\rate) := \Hq^{-1}(1-\rate)$, the unique radius solving
+$\Hq(\LDC) = 1-\rate$ (well-defined since $\Hq$ is a continuous strictly
+increasing bijection $[0,1-\tfrac1q]\to[0,1]$).
+\end{definition}
+
+Theorem~\ref{thm:capacity} says: for \emph{any} rate-$\rate$ code, worst-case
+list size cannot be polynomially bounded past $\LDC(\rate)$. Combined with
+Chapter~\ref{ch:johnson}'s Johnson radius, this is exactly the right wall of
+the bracket pictured in Chapter~\ref{ch:target}.
+
+\begin{remark}[Why $\LDC(\rate) \to 1-\rate$ as $q\to\infty$]
+Fix $x\in(0,1)$. As $q\to\infty$, $\log_q(q-1)\to 1$ and both
+$\log_q x, \log_q(1-x) \to 0$ (a fixed logarithm divided by $\ln q \to
+\infty$), so $\Hq(x) \to x$ pointwise. Since $\Hq$ is continuous and
+monotonic, this pointwise convergence carries over to its inverse:
+$\Hq^{-1}(y) \to y$, i.e.\ $\LDC(\rate) \to 1-\rate$. This is exactly the
+``capacity $\approx 1-\rate$'' language used throughout the repository; the
+\emph{rate} of convergence is $\Theta(1/\log q)$ (visible already in the
+proof: the correction terms in $\Hq(x)$ are literally logarithms base $q$),
+which is exactly the $\Theta(1/\log|\F|)$ correction term in the bracket
+statement of Chapter~\ref{ch:target} and Chapter~\ref{ch:bracket}.
+\end{remark}
+
+\begin{example}[The classical binary number]
+At $q=2$, $\rate=1/2$: solving $H_2(x) = 1/2$ numerically gives
+$x \approx 0.110$ — the well-known fact that a binary code of rate $1/2$
+cannot have polynomially bounded worst-case list size past relative
+distance $\approx 11\%$, no matter how the code is designed. This is the
+oldest and most-cited instance of Theorem~\ref{thm:capacity}, predating its
+use in this repository's Reed--Solomon setting by decades.
+\end{example}
+
+\begin{takeaway}{Chapter 6}
+The $q$-ary entropy function $\Hq$ measures Hamming ball volume on the
+exponential scale ($q^{nH_q(x)}$, up to a polynomial factor). Averaging list
+size over all received words shows that once $\Hq(\rdist)$ exceeds $1-\rate$,
+\emph{some} word must have an exponentially large list — a hard ceiling for
+every code of rate $\rate$, proved by nothing more than a counting argument
+and Lemma~\ref{lem:ball-volume}.
+\end{takeaway}

@@ -1,0 +1,147 @@
+\chapter{Crystals, characters, and monodromy}
+\label{ch:crystals}
+
+\emph{This chapter assumes Chapter~\ref{ch:characters} (characters, Weil's
+bound) and Chapter~\ref{ch:condensate-gas}.}
+
+\section{The physics}
+
+A crystal's atoms sit at the points of a periodic lattice, and shining a
+beam of X-rays at it produces a diffraction pattern: at almost every angle,
+the waves scattered from different atoms interfere \emph{destructively} and
+cancel; at a discrete set of special angles — determined entirely by the
+lattice's symmetry group — they interfere \emph{constructively}, producing
+sharp \emph{Bragg peaks}. The pattern of peaks is, mathematically, the
+Fourier transform of the atomic arrangement, and it reveals the crystal's
+symmetry group without ever ``seeing'' an individual atom
+(\cite{AshcroftMermin1976}).
+
+\section{The translation: sums as diffraction patterns}
+
+The exponential sums of Chapter~\ref{ch:characters},
+$\sum_{x\in\mus}\chi(x)e_p(f(x))$, are the arithmetic analogue of a
+structure factor: $\mus$ is the ``lattice'' (Chapter~\ref{ch:characters}'s
+mnemonic circle, now doing real work), and the sum measures how coherently
+a character ``resonates'' with it.
+
+\begin{center}
+\begin{tabular}{@{}p{3.0cm}p{4.6cm}p{5.5cm}@{}}
+\toprule
+Crystallography & Arithmetic & In this book \\
+\midrule
+Lattice of atoms & multiplicative subgroup $\mus$ & Chapter~\ref{ch:characters} \\
+Diffraction / structure factor & exponential sum $\sum_{x\in\mus}\chi(x)e_p(f(x))$
+  & this chapter \\
+Generic destructive interference & Weil's $\sqrt q$ cancellation &
+  Theorem~\ref{thm:weil} \\
+Bragg peak (unexpected constructive interference) & an anomalously large
+  sum at special parameters & \S\ref{sec:w2-anomaly} below \\
+Space group (the lattice's full symmetry) & monodromy group of the family
+  of sums & \S\ref{sec:monodromy} below \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Weil's bound (Theorem~\ref{thm:weil}) says: for a \emph{generic} exponential
+sum over $\mus$, the terms interfere down to $\sqrt q$ — the arithmetic
+analogue of an amorphous, disordered material, which scatters weakly and
+uniformly because it has no periodic structure for waves to lock onto. The
+whole difficulty of the open interior of the bracket is that the relevant
+sums are \emph{not} generic in this sense: $\mus$ \emph{is} a crystal (it
+has real symmetry — the folding map, the antipodal pairs of
+Chapter~\ref{ch:condensate-gas}), and the question is exactly whether that
+symmetry produces a detectable Bragg peak in the sums controlling the list
+size, or whether — despite the symmetry — the relevant sums still behave
+as if generic.
+
+\section{Monodromy: how ``generic'' gets made precise}
+\label{sec:monodromy}
+
+A single exponential sum is just a number; the tool that decides
+\emph{generic vs.\ resonant} operates on a whole \emph{family} of them,
+varying over a parameter $\xi$: $P(\xi) = \sum_{a\in\mus}\psi\bigl(\xi\cdot(a,a^2,\dots,a^w)\bigr)$
+in the repository's notation. Modern analytic number theory
+(Deligne's work following Weil, systematized by
+Katz~\cite{KatzCE2012,KatzSarnak1999}) attaches to such a family a
+\emph{monodromy group}: roughly, the group of symmetries that acts on the
+family as $\xi$ varies, in a precise cohomological sense. The central
+dichotomy:
+
+\begin{itemize}
+  \item \textbf{Big monodromy}: the symmetry group is as large as the
+    family's shape allows. Consequence (via equidistribution theorems in
+    the Katz--Sarnak circle of ideas): the values $P(\xi)/\sqrt s$, as
+    $\xi$ varies, behave statistically like \emph{independent} draws from a
+    specific random-matrix ensemble — for this family, a complex Gaussian.
+    No exploitable extra structure; the crystal ``looks amorphous'' to this
+    particular probe, and the list size is well-behaved.
+  \item \textbf{Small (accidental) monodromy}: some subfamily has extra,
+    unexpected symmetry — a genuine Bragg peak, a coincidence not explained
+    by the obvious structure. Consequence: the corresponding sums are
+    \emph{not} independent, they correlate, and — depending on exactly how —
+    this could be exactly the mechanism that pushes the list size up
+    somewhere in the bracket's interior.
+\end{itemize}
+
+Condition (V) in the repository's notes — \emph{``big monodromy of
+$\{P(\xi)\}$''} — is, quite literally, the arithmetic restatement of
+Chapter~\ref{ch:bracket}'s open question: does the crystal's diffraction
+pattern, at the specific resolution this problem probes, show any
+unexplained peaks?
+
+\section{A genuine anomaly, found and being chased}
+\label{sec:w2-anomaly}
+
+\status{measured} This is not a rhetorical question with an obviously
+reassuring answer — the repository's own computation has already found a
+real anomaly, at the first case complex enough to show one. At window
+width $w=2$, decomposing the relevant sum by ``twist,'' the leading term
+$T_0(\xi)$ turns out to be \emph{rank one} — an \emph{abelian} phenomenon,
+literally \emph{not} the big, non-abelian monodromy the generic heuristic
+would predict. In crystallographic language: at this specific resolution,
+there \emph{is} a detectable extra reflection — the naive ``it's basically
+random'' model is wrong, in a way that is precisely diagnosable rather than
+just empirically observed. The good news is that this particular anomaly
+is \emph{understood}: it is twist interference (an abelian, essentially
+combinatorial effect — the same exact-pairing structure as the $R_2=2s^2-s$
+identity of Chapter~\ref{ch:condensate-gas}), not a sign that the whole
+program is doomed.
+
+The next stratum up, $\kappa=w+1=3$, is where the genuinely cohomological
+content starts — measured (by explicit computation, not yet proved in
+general) at $\sim p^{5/2}$, one square root below the pointwise Weil
+ceiling of $p^3$. Whether this holds up, and generalizes, is the sharp
+open checkpoint the repository's research notes are currently working:
+
+\begin{center}
+\fbox{\parbox{0.82\linewidth}{\centering
+Do the twist-isotypic cohomological weights at the $\kappa=3$ stratum stay
+at $\le p^{5/2}$ across the sum-resonant twist tuples that matter? If yes
+(and the pattern extends), big monodromy — and hence condition (V) —
+follows; if some component instead sits at the full $p^3$, an
+\emph{accidental family} exists there, and (V) fails.
+}}
+\end{center}
+
+\begin{remark}
+Two honest caveats belong here, both already flagged in the research
+notes. First, condition (V) is a \emph{list-track} object; it is not known
+to be necessary for the deployed cryptographic soundness question — a
+weaker fact could suffice for MCA even if (V) itself turned out to be
+delicate. Second, (V) is about the specific window regime $w=\Theta(s)$;
+the fixed-$w$ case is already closed unconditionally
+(Chapter~\ref{ch:condensate-gas}), independent of how the monodromy
+question resolves.
+\end{remark}
+
+\begin{takeaway}{Chapter 15}
+An exponential sum over a smooth domain is the arithmetic analogue of a
+crystal's diffraction pattern; Weil's bound is generic destructive
+interference, and a large, unexplained sum would be a Bragg peak — a real
+symmetry the naive model missed. The monodromy group of the relevant family
+decides which regime you are in, and the repository has already found a
+genuine, diagnosed anomaly at the first nontrivial case ($w=2$, an abelian
+twist effect) while the next stratum's cohomological weights — the sharp
+open computation — decide whether the deeper prize-relevant condition (V)
+holds.
+\end{takeaway}

@@ -1,0 +1,108 @@
+\documentclass[11pt]{book}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage{lmodern} % Latin Modern: outline fonts in every encoding; the reference
+                      % build machine for this repo has no metafont binary, so bitmap
+                      % CM fonts (e.g. TS1/tcrm) fail to build on demand. lmodern
+                      % sidesteps that entirely — see ../tex/README.md for the same
+                      % issue on the research paper, and textbook/README.md here.
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,decorations.pathreplacing,calc}
+\usepackage{xcolor}
+\usepackage{hyperref}
+% Bibliography: biblatex+biber, not natbib+bibtex — the reference build machine
+% for this repo ships biber but no bibtex binary (see ../tex/README.md); mirrored
+% here for consistency even though this textbook's bibliography is short.
+\usepackage[style=numeric-comp,backend=biber,sorting=nyt]{biblatex}
+\addbibresource{refs.bib}
+% NOTE (see textbook/README.md, mirroring ../tex/README.md): amsthm, mathtools,
+% and cleveref are not confirmed installed on every build machine this repo has
+% used. Theorem environments below use plain kernel \newtheorem (no
+% \theoremstyle distinctions) and a hand-rolled proof environment; macros.tex
+% shims \cref/\Cref as plain \ref. If amsthm/mathtools/cleveref ARE available
+% where you build this, these shims are harmless no-ops / overridable.
+
+\input{macros}
+
+% --- theorem environments (kernel \newtheorem; one shared counter per chapter) ---
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{exercise}[theorem]{Exercise}
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\hfill$\square$\par\medskip}
+
+\title{\textbf{The Proxigap Companion}\\[0.3em]
+\Large A Textbook Introduction to List Decoding, Proximity Gaps,\\
+and the Reed--Solomon Threshold Problem}
+\author{A companion to the \texttt{proxigap} repository\\
+and Arnon--Boneh--Fenzi, \emph{ePrint 2026/680}}
+\date{Draft of \today}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  citecolor=blue!50!black,
+  urlcolor=blue!50!black,
+  pdftitle={The Proxigap Companion},
+  pdfauthor={Proxigap project}
+}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+
+\input{chapters/00-preface}
+
+\tableofcontents
+
+\mainmatter
+
+\part{Coding theory foundations}
+\label{part:coding}
+\input{chapters/01-problem-and-target}
+\input{chapters/02-codes-fields-distance}
+\input{chapters/03-reed-solomon-mds}
+\input{chapters/04-unique-list-decoding}
+\input{chapters/05-johnson-bound}
+
+\part{Information theory}
+\label{part:info}
+\input{chapters/06-entropy-capacity}
+\input{chapters/07-bracket-reserve}
+
+\part{Geometry over finite fields}
+\label{part:geometry}
+\input{chapters/08-characters-roots-of-unity}
+\input{chapters/09-smooth-domains-folding-lines}
+
+\part{Proximity gaps and cryptographic protocols}
+\label{part:protocols}
+\input{chapters/10-proximity-gaps-ca-mca}
+\input{chapters/11-protocols-fri-stir-whir}
+\input{chapters/12-certified-attacks-lean}
+
+\part{Physics on the frontier}
+\label{part:physics}
+\input{chapters/13-quenched-annealed}
+\input{chapters/14-condensate-gas}
+\input{chapters/15-crystals-monodromy}
+\input{chapters/16-frontier}
+
+\appendix
+\input{appendices/A-glossary}
+\input{appendices/B-lean-library}
+
+\backmatter
+\printbibliography
+
+\end{document}

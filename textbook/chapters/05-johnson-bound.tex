@@ -1,0 +1,161 @@
+\chapter{The Johnson bound}
+\label{ch:johnson}
+
+\emph{This chapter assumes Chapter~\ref{ch:list-decoding}. It proves, from
+scratch, the first of the two proved walls bracketing $\dstar$.}
+
+\section{Setting up the count}
+
+Fix a code $\mathcal C \subseteq \F^n$ with relative minimum distance
+$\dmin$, a radius $\rdist$, and a received word $f$. Let
+$c_1,\dots,c_M \in \List{\mathcal C}{\rdist}{f}$ be \emph{any} $M$ codewords
+in the list — we will derive an upper bound on $M$ that holds for every
+such list, which is exactly a bound on $|\List{\mathcal C}{\rdist}{f}|$
+itself. Write $t = (1-\rdist)n$ for the \emph{agreement} threshold ($\le
+\rdist n$ disagreements is the same as $\ge t$ agreements), and let
+\[
+  A_i \;=\; \{\, j \in [n] : (c_i)_j = f_j \,\} , \qquad |A_i| \ge t .
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  % n positions as a horizontal strip; two agreement sets A_i, A_j as intervals
+  % with overlap shown, illustrating Step 1's pairwise-overlap bound.
+  \draw[fill=gray!8] (0,0) rectangle (10,0.9);
+  \node[left] at (-0.1,0.45) {\footnotesize $[n]$};
+  \draw[fill=blue!25,draw=blue!60!black] (0.4,0) rectangle (6.4,0.9);
+  \draw[fill=red!25,draw=red!60!black,opacity=0.55] (3.6,0) rectangle (9.6,0.9);
+  \node[font=\scriptsize] at (2.0,1.25) {$A_i = \mathrm{agr}(c_i,f)$, $|A_i|\ge t$};
+  \node[font=\scriptsize] at (8.0,1.25) {$A_j = \mathrm{agr}(c_j,f)$, $|A_j|\ge t$};
+  \node[font=\scriptsize,align=center] at (5.0,0.45) {$A_i\cap A_j$\\ \scriptsize $\le n-d$};
+\end{tikzpicture}
+\end{center}
+
+On the overlap $A_i \cap A_j$, both $c_i$ and $c_j$ equal $f$ — so they
+equal \emph{each other} there. Since $c_i \ne c_j$ agree in at most
+$n - d$ places (where $d = \dmin n$ is the minimum distance), this pins down
+the one fact the whole argument runs on:
+\[
+  |A_i \cap A_j| \;\le\; n-d \qquad \text{for every } i \ne j. \tag{$\ast$}
+\]
+
+\section{The double-counting argument}
+
+\begin{theorem}[Johnson bound, sqrt-free form]
+\label{thm:johnson}
+Let $\dmin$ be the relative minimum distance of $\mathcal C$ and let
+$\rdist < J(\dmin) := 1 - \sqrt{1-\dmin}$. Then for every word $f$,
+\[
+  \bigl|\List{\mathcal C}{\rdist}{f}\bigr| \;\le\; \frac{\dmin - \rdist}{(1-\rdist)^2 - (1-\dmin)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $M = |\List{\mathcal C}{\rdist}{f}|$ and $A_1,\dots,A_M$ as above. For
+each position $p \in [n]$, let $x_p = |\{\, i : p \in A_i \,\}|$ count how
+many of the $M$ codewords agree with $f$ at $p$. Two identities:
+\[
+  \sum_{p} x_p \;=\; \sum_i |A_i| \;\ge\; Mt,
+  \qquad
+  \sum_p x_p(x_p-1) \;=\; \sum_{i \ne j} |A_i \cap A_j| \;\overset{(\ast)}{\le}\; M(M-1)(n-d).
+\]
+(The first just sums agreement-set sizes two ways; the second counts
+\emph{ordered} pairs $(i,j)$, $i\ne j$, sharing position $p$ — each
+contributes $1$ to $x_p(x_p-1)$ for exactly the $|A_i \cap A_j|$ positions
+they share.) By Cauchy--Schwarz, since $x_p$ is spread over only $n$
+positions,
+\[
+  \sum_p x_p^2 \;\ge\; \frac{\left(\sum_p x_p\right)^2}{n} \;\ge\; \frac{M^2t^2}{n}.
+\]
+Combine $\sum_p x_p^2 = \sum_p x_p(x_p-1) + \sum_p x_p$ with the three
+displays above:
+\[
+  \frac{M^2t^2}{n} \;\le\; M(M-1)(n-d) + Mt .
+\]
+Divide by $M>0$ and rearrange:
+\[
+  M\left(\frac{t^2}{n} - (n-d)\right) \;\le\; t - (n-d).
+\]
+Substituting $t=(1-\rdist)n$, $d = \dmin n$, $n-d = (1-\dmin)n$, and
+dividing through by $n$:
+\[
+  M\Bigl(\bigl(1-\rdist\bigr)^2 - (1-\dmin)\Bigr) \;\le\; \dmin - \rdist.
+\]
+The coefficient of $M$ is positive exactly when $(1-\rdist)^2 > 1-\dmin$,
+i.e.\ $\rdist < 1-\sqrt{1-\dmin} = J(\dmin)$ — precisely the hypothesis —
+so we may divide by it to get the claimed bound.
+\end{proof}
+
+\begin{remark}
+Nothing in this argument mentions the field size $q$ or the code's algebraic
+structure — only its length $n$ and minimum distance $\dmin$. It applies
+verbatim to \emph{any} code, not just Reed--Solomon. This is why
+Theorem~\ref{thm:johnson} is called a \emph{combinatorial} bound: it is pure
+Cauchy--Schwarz double-counting (essentially the form given by Cassuto and
+Bruck~\cite{CassutoBruck2004}), with no algebraic geometry or
+polynomial-root-counting beyond what already went into computing $\dmin$
+itself in Chapter~\ref{ch:reed-solomon}.
+\end{remark}
+
+The threshold $\Jrad(\dmin) = 1-\sqrt{1-\dmin}$ is the \emph{Johnson radius}.
+For a Reed--Solomon code with $\dmin \approx 1-\rate$, this is
+$\Jrad \approx 1 - \sqrt{\rate}$ — strictly larger than the unique-decoding
+radius $(1-\rate)/2$ for every rate $\rate \in (0,1)$ (Exercise~\ref{ex:johnson-vs-unique}
+below), so list decoding genuinely buys reach beyond unique decoding, with
+a list size that costs nothing asymptotically: it is a constant, independent
+of $n$ and $q$.
+
+\section{A worked, certified example}
+
+\begin{example}[The $\F_{97}$ pilot instance]
+\label{ex:f97-johnson}
+Recall Example~\ref{ex:rs-params}: $\RS{\F_{97}}{L}{10}$ with $n=32$,
+$\dmin = 23/32 = 0.71875$. Then
+\[
+  \Jrad(\dmin) \;=\; 1-\sqrt{1-0.71875} \;=\; 1-\sqrt{0.28125} \;\approx\; 0.4697 .
+\]
+This repository's Lean formalization proves both sides of the story at this
+exact instance:
+\begin{center}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Radius $\rdist$ & Region & Certified fact \\
+\midrule
+$2/5 = 0.4$ & below $\Jrad \approx 0.4697$ & $|\List{}{}{}| \le 12$ \\
+$5/8 = 0.625$ & above $\Jrad \approx 0.4697$ & $|\List{}{}{}| \ge 136 > 97 = |\F_{97}|$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row is not a hypothetical: it is a machine-checked witness (via
+Lean's \texttt{native\_decide}, Chapter~\ref{ch:certified-attacks}) that at a
+radius above the Johnson threshold, the list can outgrow the \emph{entire
+field}. Theorem~\ref{thm:johnson} makes no promise past $\Jrad(\dmin)$ — and
+this instance shows the promise really does end there, not just that the
+proof technique runs out.
+\end{example}
+
+\begin{exercise}
+\label{ex:johnson-vs-unique}
+Show $\Jrad(\dmin) > \dmin/2$ for every $\dmin \in (0,1)$, i.e.\ that the
+Johnson radius always exceeds the unique-decoding radius. (Hint: compare
+$1-\sqrt{1-\dmin}$ against $\dmin/2$ by substituting $u = 1-\dmin \in (0,1)$
+and checking $1-\sqrt u > (1-u)/2 \iff 2-2\sqrt u > 1-u \iff (1-\sqrt u)^2 > 0$.)
+\end{exercise}
+
+\begin{exercise}
+Rework Theorem~\ref{thm:johnson}'s proof keeping $n$, $d$, $t$ symbolic
+throughout (rather than substituting relative quantities at the end) and
+confirm the bound is exactly the repository's stated form
+$|\Lambda| \le (\dmin-\rdist)/((1-\rdist)^2-(1-\dmin))$ used in
+Chapter~\ref{ch:target}'s bracket diagram.
+\end{exercise}
+
+\begin{takeaway}{Chapter 5}
+Below the Johnson radius $\Jrad(\dmin) = 1-\sqrt{1-\dmin}$, the list size is
+bounded by a constant depending only on $\rdist$ and $\dmin$ — proved by
+double-counting agreement sets and Cauchy--Schwarz, with no dependence on
+$q$ or $n$. This is the left wall of the bracket from
+Chapter~\ref{ch:target}, and above it, concrete certified instances (like
+$\F_{97}$ at $\rdist=5/8$) show the list genuinely can exceed the field
+size — the theorem's boundary is not an artifact of the proof technique.
+\end{takeaway}

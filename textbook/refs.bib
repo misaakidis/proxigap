@@ -1,0 +1,257 @@
+% textbook/refs.bib — curated bibliography for the Proxigap companion textbook.
+% Entries shared with ../tex/refs.bib are copied verbatim (kept in sync by hand);
+% classical textbook references (Shannon, Reed--Solomon, Singleton, Johnson,
+% Elias, list decoding, solid-state physics, spin glasses, monodromy) are added
+% here since the research paper's bibliography does not need them.
+
+% --- the target ---
+@misc{ABF680,
+  author       = {Arnon, Gal and Boneh, Dan and Fenzi, Giacomo},
+  title        = {Open Problems in List Decoding and Correlated Agreement},
+  howpublished = {Cryptology ePrint Archive, Paper 2026/680},
+  year         = {2026},
+  url          = {https://eprint.iacr.org/2026/680}
+}
+
+@article{BCIKS20,
+  author  = {Ben-Sasson, Eli and Carmon, Dan and Ishai, Yuval and Kopparty, Swastik and Saraf, Shubhangi},
+  title   = {Proximity Gaps for Reed--Solomon Codes},
+  journal = {IEEE FOCS 2020 / J.\ ACM},
+  volume  = {70},
+  number  = {5},
+  pages   = {31},
+  year    = {2023}
+}
+
+@misc{KKH2026,
+  author       = {Krachun, Dmitry and Kazanin, Stepan and Hab\"ock, Ulrich},
+  title        = {Failure of Proximity Gaps Close to Capacity},
+  howpublished = {Cryptology ePrint Archive, Paper 2026/782},
+  year         = {2026}
+}
+
+% --- classical coding theory ---
+@article{Shannon1948,
+  author  = {Shannon, Claude E.},
+  title   = {A Mathematical Theory of Communication},
+  journal = {Bell System Technical Journal},
+  volume  = {27},
+  pages   = {379--423, 623--656},
+  year    = {1948}
+}
+
+@article{ReedSolomon1960,
+  author  = {Reed, Irving S. and Solomon, Gustave},
+  title   = {Polynomial Codes over Certain Finite Fields},
+  journal = {Journal of the Society for Industrial and Applied Mathematics},
+  volume  = {8},
+  number  = {2},
+  pages   = {300--304},
+  year    = {1960}
+}
+
+@article{Singleton1964,
+  author  = {Singleton, Richard C.},
+  title   = {Maximum Distance $q$-Nary Codes},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {10},
+  number  = {2},
+  pages   = {116--118},
+  year    = {1964}
+}
+
+@article{Johnson1962,
+  author  = {Johnson, Selmer M.},
+  title   = {A New Upper Bound for Error-Correcting Codes},
+  journal = {IRE Transactions on Information Theory},
+  volume  = {8},
+  number  = {3},
+  pages   = {203--207},
+  year    = {1962}
+}
+
+@article{Elias1957,
+  author  = {Elias, Peter},
+  title   = {List Decoding for Noisy Channels},
+  journal = {MIT Research Laboratory of Electronics, Technical Report 335},
+  year    = {1957}
+}
+
+@article{Wozencraft1958,
+  author  = {Wozencraft, John M.},
+  title   = {List Decoding},
+  journal = {MIT Research Laboratory of Electronics, Quarterly Progress Report 48},
+  pages   = {90--95},
+  year    = {1958}
+}
+
+@article{GuruswamiSudan1999,
+  author  = {Guruswami, Venkatesan and Sudan, Madhu},
+  title   = {Improved Decoding of Reed--Solomon and Algebraic-Geometry Codes},
+  journal = {IEEE Transactions on Information Theory},
+  volume  = {45},
+  number  = {6},
+  pages   = {1757--1767},
+  year    = {1999}
+}
+
+@book{GuruswamiLD2004,
+  author    = {Guruswami, Venkatesan},
+  title     = {List Decoding of Error-Correcting Codes},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {3282},
+  publisher = {Springer},
+  year      = {2004}
+}
+
+@book{MacWilliamsSloane1977,
+  author    = {MacWilliams, F. Jessie and Sloane, Neil J. A.},
+  title     = {The Theory of Error-Correcting Codes},
+  publisher = {North-Holland},
+  year      = {1977}
+}
+
+@article{CassutoBruck2004,
+  author  = {Cassuto, Yuval and Bruck, Jehoshua},
+  title   = {A Combinatorial Bound on the List Size},
+  journal = {California Institute of Technology, Technical Report},
+  year    = {2004}
+}
+
+% --- protocols built on RS proximity ---
+@inproceedings{BBHR2018,
+  author    = {Ben-Sasson, Eli and Bentov, Iddo and Horesh, Yinon and Riabzev, Michael},
+  title     = {Fast Reed--Solomon Interactive Oracle Proofs of Proximity},
+  booktitle = {45th International Colloquium on Automata, Languages, and Programming (ICALP)},
+  year      = {2018}
+}
+
+@inproceedings{AHIV2017,
+  author    = {Ames, Scott and Hazay, Carmit and Ishai, Yuval and Venkitasubramaniam, Muthuramakrishnan},
+  title     = {Ligero: Lightweight Sublinear Arguments Without a Trusted Setup},
+  booktitle = {ACM Conference on Computer and Communications Security (CCS)},
+  year      = {2017}
+}
+
+@misc{STIR2024,
+  author       = {Arnon, Gal and Chiesa, Alessandro and Fenzi, Giacomo and Yogev, Eylon},
+  title        = {STIR: Reed--Solomon Proximity Testing with Fewer Queries},
+  howpublished = {Cryptology ePrint Archive},
+  year         = {2024}
+}
+
+@misc{WHIR2024,
+  author       = {Arnon, Gal and Chiesa, Alessandro and Fenzi, Giacomo and Yogev, Eylon},
+  title        = {WHIR: Reed--Solomon Proximity Testing with Super-Fast Verification},
+  howpublished = {Cryptology ePrint Archive},
+  year         = {2024}
+}
+
+% --- exponential sums, characters, monodromy ---
+@article{Weil1948,
+  author  = {Weil, Andr\'e},
+  title   = {On Some Exponential Sums},
+  journal = {Proceedings of the National Academy of Sciences},
+  volume  = {34},
+  number  = {5},
+  pages   = {204--207},
+  year    = {1948}
+}
+
+@book{KatzSarnak1999,
+  author    = {Katz, Nicholas M. and Sarnak, Peter},
+  title     = {Random Matrices, Frobenius Eigenvalues, and Monodromy},
+  series    = {AMS Colloquium Publications},
+  volume    = {45},
+  publisher = {American Mathematical Society},
+  year      = {1999}
+}
+
+@book{KatzCE2012,
+  author    = {Katz, Nicholas M.},
+  title     = {Convolution and Equidistribution: Sato--Tate Theorems for Finite-Field Mellin Transforms},
+  series    = {Annals of Mathematics Studies},
+  volume    = {180},
+  publisher = {Princeton University Press},
+  year      = {2012}
+}
+
+@article{KatzTiep2021,
+  author  = {Katz, Nicholas M. and Tiep, Pham Huu},
+  title   = {Monodromy Groups of Kloosterman and Hypergeometric Sheaves},
+  journal = {Geometric and Functional Analysis},
+  volume  = {31},
+  pages   = {562--662},
+  year    = {2021}
+}
+
+% --- statistical mechanics: quenched/annealed disorder, condensates, crystals ---
+@book{MezardParisiVirasoro1987,
+  author    = {M\'ezard, Marc and Parisi, Giorgio and Virasoro, Miguel Angel},
+  title     = {Spin Glass Theory and Beyond},
+  series    = {World Scientific Lecture Notes in Physics},
+  volume    = {9},
+  publisher = {World Scientific},
+  year      = {1987}
+}
+
+@book{AshcroftMermin1976,
+  author    = {Ashcroft, Neil W. and Mermin, N. David},
+  title     = {Solid State Physics},
+  publisher = {Saunders College Publishing},
+  year      = {1976}
+}
+
+@article{PitaevskiiStringari2016,
+  author  = {Pitaevskii, Lev and Stringari, Sandro},
+  title   = {Bose--Einstein Condensation and Superfluidity},
+  journal = {International Series of Monographs on Physics},
+  volume  = {164},
+  publisher = {Oxford University Press},
+  year    = {2016}
+}
+
+% --- vanishing sums of roots of unity (condensate mechanism, Chapter 14) ---
+@article{ConwayJones1976,
+  author  = {Conway, John H. and Jones, A. J.},
+  title   = {Trigonometric Diophantine Equations (On Vanishing Sums of Roots of Unity)},
+  journal = {Acta Arithmetica},
+  volume  = {30},
+  number  = {3},
+  pages   = {229--240},
+  year    = {1976}
+}
+
+@article{LamLeung2000,
+  author  = {Lam, T. Y. and Leung, K. H.},
+  title   = {On Vanishing Sums of Roots of Unity},
+  journal = {Journal of Algebra},
+  volume  = {224},
+  number  = {1},
+  pages   = {91--109},
+  year    = {2000}
+}
+
+% --- self-averaging in disordered systems (Chapter 13) ---
+@article{AharonyHarris1996,
+  author  = {Aharony, Amnon and Harris, A. Brooks},
+  title   = {Absence of Self-Averaging and Universal Fluctuations in Random Systems near Critical Points},
+  journal = {Physical Review Letters},
+  volume  = {77},
+  number  = {18},
+  pages   = {3700--3703},
+  year    = {1996}
+}
+
+@article{WisemanDomany1995,
+  author  = {Wiseman, Shai and Domany, Eytan},
+  title   = {Lack of Self-Averaging in Critical Disordered Systems},
+  journal = {Physical Review E},
+  volume  = {52},
+  number  = {4},
+  pages   = {3469--3484},
+  year    = {1995}
+}
+
+% TODO (mirrors ../tex/refs.bib): tighten STIR/WHIR to exact ePrint numbers and
+% add the July-2026 ABF680 revision once its diff against this draft is checked.

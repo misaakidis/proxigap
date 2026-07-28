@@ -1,0 +1,142 @@
+\chapter{Certified attacks and the Lean method}
+\label{ch:certified-attacks}
+
+\emph{This chapter assumes Chapters~\ref{ch:johnson} and~\ref{ch:protocols};
+it explains \emph{how} this repository knows its claims are true, not just
+what they are.}
+
+\section{Why machine-checking, specifically}
+
+A textbook proof, however carefully written, is checked by human referees —
+fallible, and slower than the field moves. This repository's introduction
+records a concrete reason not to trust prose alone here: \emph{three}
+capacity conjectures underlying deployed proof systems — one each cited by
+the BCIKS, DEEP-FRI, and WHIR papers — were refuted in 2025--2026, after
+systems had already built on them as settled facts. The failure mode was
+not bad mathematics so much as \emph{drift}: a conjecture stated one way in
+paper A gets cited slightly differently in paper B, a system built on B's
+version turns out to rest on something false, and no single document ever
+stated a wrong claim outright. Formalizing definitions in Lean 4 (the
+`Proxigap.Basic`/`Proxigap.Agreement` modules behind Chapter~\ref{ch:mca})
+removes the drift: there is exactly one $\emca$, checked by a type-checker
+with no room for a citation to quietly mean something slightly different
+downstream.
+
+\section{What \texttt{native\_decide} is (and is not)}
+
+Most of this repository's theorems (the Johnson bound, Fact 4.5, Lemma 4.16
+and 6.12) are ordinary proofs — the same kind you have read in this book,
+just also checked by Lean's kernel. A different category, the
+\emph{certified instances} (this chapter's subject), are existence claims
+about a specific, finite, concrete object: ``\emph{this} field, \emph{this}
+code, \emph{this} radius — the list has \emph{at least 136} elements.''
+Such a claim is, in principle, checkable by exhaustive computation, and
+Lean's \texttt{native\_decide} tactic does exactly that: it compiles the
+decision procedure to native machine code, runs it, and — if the answer is
+\texttt{true} — emits a proof term the kernel accepts on the strength of
+\emph{trusting that compiled computation}, rather than replaying every step
+inside the (much slower) trusted kernel.
+
+\begin{center}
+\begin{tabular}{@{}p{3.1cm}p{4.3cm}p{4.3cm}@{}}
+\toprule
+& Kernel \texttt{decide} & \texttt{native\_decide} \\
+\midrule
+Trusts & only the kernel's own reduction rules & the kernel \emph{and} the
+  Lean compiler's correctness \\
+Speed on this repository's instances & too slow at production field sizes
+  (memory cost noted in the repository's build notes) & fast enough to
+  certify $\F_{97}$, $\F_{193}$, and Koala Bear instances directly \\
+Trust model & the gold standard & standard in practice; the compiled code
+  path is itself extensively tested, but is a strictly larger trusted base
+  than the kernel alone \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is an honest trade-off, not a shortcut: every \texttt{native\_decide}
+certificate in this repository is flagged as such in its axiom audit (the
+`\#print axioms` output), so a reader always knows exactly which claims rest
+on ``the kernel checked a proof term'' versus ``the kernel checked a proof
+term produced by trusting the compiled evaluator.'' Everything else —
+Fact 4.5, Lemma 4.16, the Johnson bound, Lemma 6.12 — uses only
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}: the
+three standard axioms of essentially all of modern formalized mathematics,
+nothing repository-specific.
+
+\section{The $\F_{97}$ pilot, end to end}
+
+Chapter~\ref{ch:johnson}'s worked example was not chosen for round numbers —
+it is the repository's fully certified pilot instance,
+$\RS{\F_{97}}{L}{10}$, $|L|=32$, and every numeric claim about it is a Lean
+theorem name you can look up directly:
+
+\begin{center}
+\begin{tabular}{@{}p{4.7cm}p{7.3cm}@{}}
+\toprule
+Claim & Lean theorem \\
+\midrule
+The $6$-subset sums of the domain's order-$16$ subgroup cover all of
+  $\F_{97}$, hence $\eca(\mathcal C,5/8)=1$ & \texttt{badSums\_eq\_univ}
+  (via Lemma C.1, Theorem~\ref{thm:weil}'s combinatorial cousin) \\
+$5/8$ is strictly above the Johnson radius $\approx0.4697$
+  (Example~\ref{ex:f97-johnson}) & \texttt{johnson\_lt\_delta} — ordinary
+  real-arithmetic reasoning, not \texttt{native\_decide} \\
+$136$ subsets share a sum, so $\ge136>97$ codewords lie within $5/8$ of one
+  word & \texttt{listSize\_ge\_136} \\
+An invalid instance is accepted on \emph{every} challenge — soundness error
+  exactly $1$, via Chapter~\ref{ch:protocols}'s Lemma 6.13 & \texttt{F97.batch\_soundness\_one} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The chain from the second row to the fourth is precisely
+Chapter~\ref{ch:protocols}'s certificate pipeline, run concretely: a
+combinatorial fact about subset sums of a $16$-element multiplicative
+subgroup of $\F_{97}$ becomes, four short lemmas later, a machine-checked
+soundness break of an actual batching protocol.
+
+\section{Scaling up: a production field}
+
+$\F_{97}$ is deliberately toy-sized (small enough to brute-force, so no
+``sufficiently large field'' asymptotic is smuggled in), but the certificate
+\emph{skeleton} is parameter-generic, and the repository carries it to a
+field real systems use: the Koala Bear prime $q=2^{31}-2^{24}+1$, at rate
+$1/2$. There, $\binom{128}{64}\approx2^{124}$ codewords are certified to lie
+at relative distance $\delta=1/2$ around a single word — and
+$\texttt{exceeds\_challenge\_budget}$ checks this against the actual
+cryptographic security target: $q^6 < 2^{128}\cdot\binom{128}{64}$, i.e.\
+the list is too large for even a $2^{-128}$-secure protocol's challenge
+budget to rule out by chance, via a certified central-binomial-coefficient
+bound. This is Chapter~\ref{ch:bracket}'s grand list-decoding challenge
+(Definition~\ref{def:grand-challenge}), checked not asymptotically but at
+parameters a deployed system might actually use.
+
+\section{A byproduct: de-conjecturing a subset-sum count}
+
+Certified computation is not only for checking predictions — it can
+\emph{discover} exact formulas. Investigating the $\F_{97}$-style attacks on
+power-of-two domains, the repository found (and verified for $s=4,8,16$,
+giving $9,81,6561$) that the number of \emph{distinct subset sums} of an
+order-$s$ subgroup $\mus$ is exactly $3^{s/2}$ — no error term, no
+asymptotic caveat. Chapter~\ref{ch:condensate-gas} explains why: $\mus$
+splits into $s/2$ antipodal pairs $\{\alpha,-\alpha\}$
+(Chapter~\ref{ch:smooth-domains}'s folding map again), and each pair
+contributes independently one of three values $\{-\alpha,0,+\alpha\}$ to any
+subset sum — a clean structural reason, found by first noticing the pattern
+computationally and only then proving it. This turns what had been a
+conjectural piece of the ``admissibility'' question (Conjecture 1.12 of the
+BCHKS literature the repository tracks) into an unconditional fact for the
+power-of-two case — an instance of certified computation feeding back into
+the open problem itself, not just checking claims about it.
+
+\begin{takeaway}{Chapter 12}
+\texttt{native\_decide} certificates trade kernel-only checking for
+compiler-trusted, exhaustive computation on concrete finite instances —
+clearly flagged, not hidden — and let this repository certify facts from a
+toy field ($\F_{97}$, list $\ge136$, protocol soundness error exactly $1$)
+up to a real production field (Koala Bear, $2^{124}$ codewords exceeding a
+$2^{-128}$-secure challenge budget). The same computational method
+discovered, and then proved, an exact $3^{s/2}$ subset-sum count that
+Chapter~\ref{ch:condensate-gas} will need.
+\end{takeaway}

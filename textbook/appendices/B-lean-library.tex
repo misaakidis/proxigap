@@ -1,0 +1,92 @@
+\chapter{Reading the Lean library}
+\label{app:lean}
+
+Every \status{proved} claim in this book that originates in the
+\texttt{proxigap} repository (as opposed to classical textbook material —
+Shannon, Reed--Solomon, Singleton, Weil) corresponds to a theorem in its
+Lean~4 / mathlib library, \texttt{Proxigap/}. This appendix is a map from
+this book's chapters to that library, and a short guide to building and
+reading it.
+
+\section{Chapter-to-module map}
+
+\begin{center}
+\begin{tabular}{@{}p{3.6cm}p{4.2cm}p{4.7cm}@{}}
+\toprule
+This book & Lean module & Key names \\
+\midrule
+Ch.~\ref{ch:codes}--\ref{ch:reed-solomon} & \texttt{Proxigap.Code} & code
+  definitions, \texttt{RSCode} \\
+Ch.~\ref{ch:johnson} & \texttt{Proxigap.Johnson} & \texttt{johnson\_card\_bound},
+  \texttt{johnson\_listBound} \\
+Ch.~\ref{ch:reed-solomon}--\ref{ch:johnson} (RS bracket) &
+  \texttt{Proxigap.Bracket} & \texttt{johnson\_RS\_listBound} \\
+Ch.~\ref{ch:bracket} (upper envelope) & \texttt{Proxigap.Cartography} &
+  certified near-capacity tower over $\F_{193}$ \\
+Ch.~\ref{ch:mca} & \texttt{Proxigap.Basic}, \texttt{Proxigap.Agreement} &
+  \texttt{relDist}, \texttt{SCloseTo}, \texttt{MCAErrorLE},
+  \texttt{mcaError\_ge\_of\_linear} \\
+Ch.~\ref{ch:smooth-domains} (fold identity) & \texttt{Proxigap.Rung} &
+  \texttt{rung\_agr} \\
+Ch.~\ref{ch:protocols} & \texttt{Proxigap.Attack}, \texttt{Proxigap.Protocol} &
+  \texttt{winning\_set\_lower\_bound}, \texttt{batchSoundnessGE\_of\_line},
+  \texttt{batchSoundnessGE\_of\_pairList}, \texttt{RSEnc} \\
+Ch.~\ref{ch:certified-attacks} ($\F_{97}$) & \texttt{Proxigap.Instances.F97} &
+  \texttt{badSums\_eq\_univ}, \texttt{johnson\_lt\_delta},
+  \texttt{listSize\_ge\_136}, \texttt{batch\_soundness\_one} \\
+Ch.~\ref{ch:certified-attacks} (Koala Bear) &
+  \texttt{Proxigap.Instances.KoalaBear} & central-binomial list bound,
+  \texttt{exceeds\_challenge\_budget} \\
+Ch.~\ref{ch:quenched-annealed} & \texttt{Proxigap.Moments} &
+  \texttt{sum\_listCount}, \texttt{sum\_listCount\_sq}, \texttt{paley\_zygmund} \\
+Ch.~\ref{ch:condensate-gas} & \texttt{Proxigap.EnergyIdentity},
+  \texttt{Proxigap.EnergySumset} & exact identity $E^+(\mu_s)=3s^2-3s+24sV_4$,
+  \texttt{Finset.addEnergy} bridge \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Chapter~\ref{ch:crystals} and most of Chapter~\ref{ch:frontier} describe
+the \emph{open} frontier and correspond to research notes under
+\texttt{notes/} (see Appendix~\ref{app:glossary}), not to completed Lean
+modules — that is precisely what makes them open.
+
+\section{Building the library}
+
+\begin{verbatim}
+elan default stable   # or the toolchain in lean-toolchain
+lake exe cache get    # fetch prebuilt mathlib
+lake build
+\end{verbatim}
+
+\section{Reading an axiom audit}
+
+Lean's \texttt{\#print axioms \textit{theorem\_name}} lists everything a
+proof ultimately depends on beyond the kernel's built-in rules. For nearly
+every theorem in this book's Part~\ref{part:protocols} lineage, that list
+is exactly
+\begin{center}
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}
+\end{center}
+— the three standard axioms used throughout ordinary formalized
+mathematics (classical logic, function/propositional extensionality,
+quotient types), nothing repository-specific. The $\F_{97}$ headline
+(\texttt{batch\_soundness\_one}), the Koala Bear instance, and any other
+theorem built on a \texttt{native\_decide} certificate additionally trust
+the Lean compiler's correctness on the specific decision procedure being
+run (Chapter~\ref{ch:certified-attacks} explains the trade-off this
+represents).
+
+\section{A worked pointer: finding Lemma 6.12 yourself}
+
+As a concrete example of how to use this appendix: Theorem~\ref{thm:lemma612}
+of this book is \texttt{Proxigap.Protocol.batchSoundnessGE\_of\_pairList},
+which repackages \texttt{Proxigap.Attack.winning\_set\_lower\_bound} — and
+that file's header comment names its two Cauchy--Schwarz applications
+(\texttt{card\_dotProduct\_eq\_mul}, \texttt{card\_double\_kernel\_mul\_le},
+and the shared engine \texttt{exists\_large\_image}, ``Claim B.1'') in the
+same order this book's proof sketch describes them. Every proof sketch in
+Part~\ref{part:protocols} and Part~\ref{part:physics} was written by
+reading the corresponding Lean file first; following the same names back
+into the source is the fastest way to recover the detail this book
+necessarily compresses.

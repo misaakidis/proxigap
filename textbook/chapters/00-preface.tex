@@ -1,0 +1,71 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+This book exists to answer one question properly: \emph{what, exactly, is the
+Proxigap project trying to prove, and what do you need to know to follow it?}
+
+The short answer is that it is chasing a single unknown number, $\dstar$, that
+controls how much a modern cryptographic proof system (a STARK, in the
+FRI/STIR/WHIR family) can be pushed before an adversary can cheat. The long
+answer is this book: $\dstar$ sits at the intersection of coding theory,
+information theory, the arithmetic geometry of finite fields, and — at the
+research frontier — a set of statistical-mechanics metaphors (quenched vs.\
+annealed disorder, condensates, crystals) that turn out to correspond to real
+theorems once translated correctly. Translating them correctly, honestly, and
+without skipping steps is the point of this book.
+
+\section*{Who this is for}
+
+Someone comfortable with basic linear algebra, modular arithmetic, and
+undergraduate probability, who has \emph{not} necessarily seen coding theory,
+information theory, or algebraic number theory before. Every object is built
+from scratch: what a finite field is used for here, what a code is, what
+entropy measures, what a character sum is. If you already know some of this,
+skip ahead — each chapter starts with a one-paragraph summary of what it
+assumes.
+
+\section*{How this book is organized}
+
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Part & Chapters & What it builds \\
+\midrule
+I   & 1--5   & Codes, Reed--Solomon, list decoding, the Johnson bound \\
+II  & 6--7   & Entropy, list-decoding capacity, the open bracket for $\dstar$ \\
+III & 8--9   & Finite-field geometry: characters, roots of unity, folding, lines \\
+IV  & 10--12 & The cryptographic objects: proximity gaps, CA/MCA, certified attacks \\
+V   & 13--16 & The research frontier: quenched/annealed, condensate/gas, crystals \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Parts I--III are ordinary, settled mathematics — theorems with complete
+proofs, most of them decades old. Part IV states the definitions of the
+target problem exactly as posed by Arnon, Boneh, and Fenzi (\emph{ePrint
+2026/680}, cited throughout as \cite{ABF680} and called ``680'' in the
+repository's own convention). Part V is different in kind: it is a guided
+reading of an \emph{active} research program, and every claim there carries an
+explicit tag — \status{proved}, \status{measured}, \status{conjectured},
+\status{outlined}, or \status{conditional} — so you always know how much
+weight a statement can bear. Nothing in Part V should be read as more settled
+than its tag says.
+
+\section*{A word on the physics}
+
+You will meet ``quenched disorder,'' ``condensates,'' and ``crystals'' in
+Part V, imported from statistical mechanics and solid-state physics. These
+are not decorations. Each one names a real mathematical phenomenon that
+recurs in this problem, and each has a precise translation back into coding
+theory and arithmetic that this book gives in full — the physics vocabulary
+survives in the research notes because it is often the \emph{fastest} route
+to correct intuition, not because the problem is secretly physical. Chapters
+13 through 15 do the translation work explicitly, both directions.
+
+\section*{Provenance}
+
+This book was written as a teaching companion to the \texttt{proxigap}
+repository, distilling its research notes, its Lean 4 formalization, and its
+reading of \cite{ABF680} into one linear narrative. Where it summarizes a
+research note, it names the note, so you can go straight to the primary
+source for the technical detail a textbook necessarily compresses away.

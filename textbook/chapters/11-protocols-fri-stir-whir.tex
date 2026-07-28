@@ -1,0 +1,185 @@
+\chapter{From MCA to protocols}
+\label{ch:protocols}
+
+\emph{This chapter assumes Chapter~\ref{ch:mca} and the encoder viewpoint of
+Chapter~\ref{ch:reed-solomon} (a codeword as the image of a linear
+\emph{encoder} $\mathrm{enc}$ applied to a message).}
+
+\section{The batching protocol (Construction 6.9)}
+
+Here is the concrete protocol every abstract definition in
+Chapter~\ref{ch:mca} was built to analyze. A prover holds two messages
+$m_1,m_2$ and claims two linear values of them, $\mu_1 = \langle v,m_1\rangle$,
+$\mu_2 = \langle v,m_2\rangle$, for a functional $v$ known to the verifier
+(think: $v$ evaluates a polynomial at a public point, or extracts a
+specific output). Sending both encoded messages $f_1=\mathrm{enc}(m_1)$,
+$f_2=\mathrm{enc}(m_2)$ in full would double the verifier's work; instead:
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0,>=Latex]
+  \node[draw,rounded corners,align=center,font=\footnotesize] (P) at (0,0)
+    {Prover: committed to $f_1,f_2$\\ claims $\mu_1,\mu_2$};
+  \node[draw,rounded corners,align=center,font=\footnotesize] (V) at (7.4,0)
+    {Verifier: samples $\gamma\gets\F$};
+  \draw[->] (P) -- (V) node[midway,above,font=\scriptsize] {commit};
+  \node[draw,rounded corners,align=center,font=\footnotesize] (C) at (3.7,-1.8)
+    {check: is $f_1+\gamma f_2$\\ close to $\mathrm{enc}(m)$ for some $m$\\
+     with $\langle v,m\rangle=\mu_1+\gamma\mu_2$?};
+  \draw[->] (V) -- (C);
+  \draw[->] (C) -- (P) node[midway,below,font=\scriptsize] {accept / reject};
+\end{tikzpicture}
+\end{center}
+
+\begin{definition}[Construction 6.9 relations, {\cite[\S6.3]{ABF680}}]
+$f$ is \emph{valid} for $(v,\mu)$ at radius $\rdist$
+($f \in \widetilde{\mathcal R}^1_{\mathcal C,\rdist}[v,\mu]$) if some message
+$m$ has $\Ham(f,\mathrm{enc}(m))\le\rdist$ and $\langle v,m\rangle=\mu$. The
+pair $(f_1,f_2)$ is \emph{pair-valid} for $(v,\mu_1,\mu_2)$ if some
+$(m_1,m_2)$ has interleaved distance $\le\rdist$ from $(\mathrm{enc}(m_1),\mathrm{enc}(m_2))$
+and both dot products match. The \emph{winning fraction} is the fraction of
+$\gamma\in\F$ for which $f_1+\gamma f_2 \in \widetilde{\mathcal R}^1_{\mathcal C,\rdist}[v,\mu_1+\gamma\mu_2]$.
+\end{definition}
+
+\begin{definition}[Soundness attack, {Def.~6.11}]
+$\mathrm{BatchSoundnessGE}(\mathrm{enc},\rdist,\eps)$: there is an instance
+$(f_1,f_2,v,\mu_1,\mu_2)$ that is \emph{not} pair-valid, yet whose winning
+fraction is $\ge\eps$.
+\end{definition}
+
+This is exactly the cryptographic reading of Chapter~\ref{ch:mca}'s
+apparatus: an invalid instance is a cheating prover's claim, and the
+winning fraction is the probability the verifier is fooled. Bounding
+$\eps$ from above is the protocol's soundness guarantee; the repository's
+attacks instead exhibit instances forcing $\eps$ to be \emph{large} —
+soundness \emph{breaks}.
+
+\section{Lemma 6.13: a CA attack is a free protocol break}
+
+\begin{theorem}[Lemma 6.13]
+\label{thm:lemma613}
+If a line $\{f_1+\gamma f_2\}$ has, for every $\gamma$ in some set $T$,
+$f_1+\gamma f_2$ close to some encoding, while the pair $(f_1,f_2)$ is far
+from every encoded pair, then $\mathrm{BatchSoundnessGE}(\mathrm{enc},\rdist,|T|/|\F|)$
+holds.
+\end{theorem}
+
+\begin{proof}
+Take the \emph{trivial} instance $v=0$, $\mu_1=\mu_2=0$. It is not
+pair-valid: pair-validity for $(0,0,0)$ only requires \emph{some} nearby
+encoded pair to exist (the linear conditions $\langle 0,m_i\rangle=0$ are
+vacuous) — but by hypothesis no encoded pair is close to $(f_1,f_2)$ at
+all. Yet for $\gamma\in T$, $f_1+\gamma f_2$ is close to an encoding $m$,
+and $\langle 0,m\rangle = 0 = \mu_1+\gamma\mu_2$ trivially: every $\gamma\in T$
+wins.
+\end{proof}
+
+This is almost too simple to call an attack — it is really Fact~\ref{thm:fact45}
+($\eca\le\emca$) wearing a protocol costume. It says: \emph{any} CA/MCA
+counterexample from Chapter~\ref{ch:mca} — a line individually close
+everywhere but not jointly explained — is \emph{automatically} a protocol
+soundness break, with no extra work, once you plug in an honest-looking
+but empty claim. This is why the repository treats Chapter~\ref{ch:mca}'s
+combinatorics as the load-bearing content and the protocol layer as (mostly)
+free once that combinatorics is in hand.
+
+\section{Lemma 6.12: turning a list into a targeted attack}
+
+Theorem~\ref{thm:lemma613} needs the pair to be \emph{completely} far from
+the code — a strong hypothesis. Lemma 6.12 removes it, at the cost of a
+worse success probability, using only the raw \emph{size} of a list.
+
+\begin{theorem}[Lemma 6.12]
+\label{thm:lemma612}
+Let $\Lambda$ be the full pair-list of $(f_1,f_2)$ in message space at
+radius $\rdist$ (Definition~\ref{def:list}, on pairs), with
+$0<|\Lambda|<|\F|$. Then
+\[
+  \mathrm{BatchSoundnessGE}\Bigl(\mathrm{enc},\rdist,\ \frac{|\Lambda|}{|\F|+2|\Lambda|}\Bigr).
+\]
+\end{theorem}
+
+\begin{proof}[Proof idea]
+The construction is two applications of the same averaging-plus-Cauchy--Schwarz
+engine that proved the Johnson bound (Theorem~\ref{thm:johnson}) — literally
+the same lemma, reused: a family of maps with low pairwise collision
+probability has \emph{some} member with a large image.
+\begin{enumerate}
+  \item Apply it to the maps $v \mapsto (\langle v,m_1\rangle,\langle v,m_2\rangle)$,
+    for $v$ ranging over $\F^\kappa$, restricted to $\Lambda$: two distinct
+    pairs collide under a random $v$ with probability $\le 1/|\F|$ (a
+    nonzero linear condition kills a $1/|\F|$ fraction of functionals), so
+    some \emph{single} functional $v$ already separates most of $\Lambda$
+    into distinct $(\langle v,m_1\rangle,\langle v,m_2\rangle)$ values.
+  \item Pick $\mu_2$ outside the (small) set of second coordinates this $v$
+    produces — so no list member matches the claim $\mu_2$, which is
+    exactly \emph{invalidity}. Then apply the same collision-counting
+    lemma a second time, to a family of maps indexed by candidate $\mu_1$
+    values, to show many challenges $\gamma$ nonetheless \emph{win} (the
+    combined check passes) even though no single close pair matches
+    $(\mu_1,\mu_2)$ on the nose.
+\end{enumerate}
+Both steps are the exact same double-counting move as
+Theorem~\ref{thm:johnson}'s proof — bound a collision count by an average,
+then Cauchy--Schwarz to force some instance of the average to be large —
+run on a different object (functionals and challenge values, instead of
+agreement-set overlaps). It is worth noticing this: one combinatorial
+engine, introduced in Chapter~\ref{ch:johnson} to bound a list size,
+reappears here to \emph{exploit} one.
+\end{proof}
+
+\section{The certificate chain, end to end}
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.55cm and 0.9cm,>=Latex]
+  \node[draw,rounded corners,align=center,font=\scriptsize,fill=blue!6] (a)
+    {code-level list bound\\(Ch.~\ref{ch:johnson}, \texttt{native\_decide})};
+  \node[draw,rounded corners,align=center,font=\scriptsize,fill=blue!6,right=of a] (b)
+    {CA/MCA bad line\\(Ch.~\ref{ch:mca})};
+  \node[draw,rounded corners,align=center,font=\scriptsize,fill=blue!6,right=of b] (c)
+    {\texttt{BatchSoundnessGE}\\(Lemma 6.12 or 6.13)};
+  \node[draw,rounded corners,align=center,font=\scriptsize,fill=red!8,right=of c] (d)
+    {certified protocol break\\ soundness error $\ge\eps$};
+  \draw[->] (a) -- (b);
+  \draw[->] (b) -- (c);
+  \draw[->] (c) -- (d);
+\end{tikzpicture}
+\end{center}
+
+The headline instance of this chain, $\texttt{F97.batch\_soundness\_one}$
+(Chapter~\ref{ch:certified-attacks}), runs it at
+$\RS{\F_{97}}{L}{10}$, $\rdist=5/8$ (above the Johnson radius,
+Example~\ref{ex:f97-johnson}): the code-level fact ``136 codewords share a
+list'' becomes, via Lemma 6.13, a soundness error of exactly $1$ — an
+invalid instance the verifier accepts on \emph{every} challenge. This is
+the concrete, protocol-level meaning of Chapter~\ref{ch:target}'s abstract
+bracket: past the right radius, ``the list is big'' is not just a
+combinatorial curiosity, it is a machine-checked cryptographic exploit.
+
+\section{Why this is FRI/STIR/WHIR, not a toy}
+
+Construction 6.9's single round — commit to $f_1,f_2$, fold by a random
+$\gamma$, recurse on the combined claim — is exactly the batching primitive
+inside real deployed systems (BaseFold, WHIR, and the family descending
+from FRI~\cite{BBHR2018} and Ligero~\cite{AHIV2017}), iterated: fold once,
+you have one claim about one word of half the messages (recall
+Chapter~\ref{ch:smooth-domains}'s even/odd decomposition — the encoder
+$\mathrm{enc}$ in a real system is literally the Reed--Solomon encoder of
+Chapter~\ref{ch:reed-solomon}, and folding the claim is the algebraic mirror of
+folding the domain by $\psi(x)=x^2$); fold again, and again, down a tower
+of shrinking domains, until the remaining claim is small enough to check
+by hand. Soundness of the whole tower needs soundness of \emph{each} fold —
+which is exactly $\emca$, at each rung, bounded away from $1$. This is why
+the single-round analysis of this chapter, however modest it looks, is the
+entire cryptographic content of the multi-round protocols that motivate the
+Proximity Prize.
+
+\begin{takeaway}{Chapter 11}
+Construction 6.9 is the batching primitive inside every FRI-family proof
+system: fold two claims into one via a random linear combination. A CA/MCA
+counterexample becomes a soundness break for free (Lemma 6.13); a raw list
+bound becomes a targeted attack via the same Cauchy--Schwarz engine that
+proved the Johnson bound (Lemma 6.12). The certificate chain from
+Chapter~\ref{ch:johnson}'s code-level facts to a machine-checked protocol
+break is short, mechanical, and — at $\rdist=5/8$ over $\F_{97}$ —
+already fully carried out in this repository's Lean library.
+\end{takeaway}
