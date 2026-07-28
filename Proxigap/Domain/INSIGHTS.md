@@ -2717,6 +2717,32 @@ The habit: when the same unnamed `have` shows up in two proofs, it is usually th
 theorem and the things around it are corollaries. Promote it and see what it says
 on its own.
 
+### Being the model space is why comparison has nothing to say
+
+Four frameworks in a row turned out to be exact for this object — scaling,
+tensors, variance, thermodynamics-as-vocabulary. Riemannian geometry is where the
+chain stops, and the reason is worth stating because it is not "the analogy is
+loose."
+
+The geometry is real: `Embedding.sq_dist_emb` proves `√d_H` is Euclidean and puts
+the list on a round sphere. But that sphere has **constant** curvature, and every
+comparison theorem in the subject compares a variable-curvature manifold *to* a
+constant-curvature model. We are the model. There is nothing to compare, so
+Bishop–Gromov, Toponogov and the sphere theorem all degenerate to equalities.
+
+What survives is one exact correspondence, and it explains rather than relabels.
+A conjugate point is where the index form loses positive definiteness, and beyond
+it comparison arguments stop working. `no_additive_gain_moves_johnson` proves our
+radius is set by the sign change of the coefficient of `L²` — a quadratic form
+losing definiteness. **The Johnson radius is the first conjugate point.** And the
+classical cure is to leave the comparison framework, which is what `Occupancy`
+did when it swapped the metric hypothesis for a linear one.
+
+The habit: when a framework fails to transfer, check whether the failure is
+"analogy too loose" or "we are already the extremal case." The second is
+informative — it tells you the obstruction is sharp and names the class of
+arguments that cannot pass it.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*

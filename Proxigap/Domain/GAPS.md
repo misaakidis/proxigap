@@ -1138,6 +1138,46 @@ than `n`: the code cuts the effective rank, which is exactly `d + z ≤ k`.
 code against dual code — **not** the covariant/contravariant duality here. The two
 must not be run together.
 
+### Riemannian geometry: we are the model space (`RIEMANN.WE.ARE.THE.MODEL`)
+
+**No-bridge for the machinery, one exact correspondence.**
+
+Every global theorem of the subject — Bonnet–Myers, Cartan–Hadamard,
+Bishop–Gromov, the sphere theorem — has *complete Riemannian manifold* in its
+hypothesis. Our spaces are finite: `μ_n` has `n` points, Hamming space `|F|^n`.
+No smooth structure, no tangent bundle, no sectional curvature.
+
+But the geometry is not absent — `Embedding.sq_dist_emb` puts the list on a
+genuine round sphere (`√d_H` **is** Euclidean, explicitly and rationally), and
+`Extremal` reads it as a spherical code in a cone. **That sphere has constant
+curvature**, and that is exactly why comparison gives nothing: every one of those
+theorems *compares* a variable-curvature manifold to a constant-curvature model.
+We are the model. Comparison degenerates to equality.
+
+Discrete curvature (Ollivier–Ricci, Bakry–Émery) does apply — the Hamming graph
+has positive Ricci — but Bonnet–Myers there returns diameter `≤ n`, the exact
+diameter, and the concentration it implies is the concentration already in use.
+
+**The one exact correspondence, and it explains a theorem we have.** A *conjugate
+point* is where the index form — the second variation of arc length — stops being
+positive definite; beyond the first one, geodesics stop minimising and comparison
+arguments fail. Our bound comes from the Gram matrix being PSD
+(`Embedding.gram_psd`), and `no_additive_gain_moves_johnson` proves the radius is
+set by the **sign change** of the coefficient of `L²` — `m² = nκ`, which in the
+spherical reading is `cos²θ_f = cos θ_pair`. That is a quadratic form losing
+definiteness.
+
+**So the Johnson radius is the first conjugate point of the configuration**, and
+the theorem that no additive correction of any size can move it is the discrete
+counterpart of "beyond the first conjugate point, comparison gives nothing." That
+is an explanation of the obstruction, not a route past it — and it says the known
+cure is to leave the comparison framework, which is exactly what
+`Occupancy.lean` did by replacing the metric hypothesis with a linear one.
+
+Fenced. Consistent with `notes/prime_thermo_zeta_fence.md` and
+`notes/information_gravity_in_crystals.md`, which already record "almost
+everything NO-BRIDGE" for Riemann–Cartan readings.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,

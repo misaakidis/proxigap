@@ -4171,6 +4171,33 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "RIEMANN.WE.ARE.THE.MODEL": {
+      "id": "RIEMANN.WE.ARE.THE.MODEL",
+      "statement": "RIEMANNIAN GEOMETRY DOES NOT APPLY, AND THE REASON IS SHARP: WE ARE THE MODEL SPACE. Every global theorem of the subject - Bonnet-Myers, Cartan-Hadamard, Bishop-Gromov, the sphere theorem - has 'complete Riemannian manifold' in its hypothesis, and our spaces are finite: mu_n has n points and Hamming space |F|^n. There is no smooth structure, no tangent bundle, no sectional curvature. BUT THE GEOMETRY IS NOT ABSENT - EMBEDDING.PSD.FAMILY put the list on a genuine round sphere, since sq_dist_emb proves sqrt(d_H) is Euclidean with an explicit rational embedding, and EXTREMAL.BALANCED reads the list as a spherical code in a cone. THAT SPHERE HAS CONSTANT CURVATURE, and that is exactly why the comparison theorems give nothing: every one of them COMPARES a manifold of variable curvature to a constant-curvature model - Bishop-Gromov compares ball volume to the model, the sphere theorem needs pinching strictly between 1/4 and 1, Toponogov compares triangles. We are the model. Comparison degenerates to equality; there is no curvature to bound because it does not vary. Discrete curvature (Ollivier-Ricci, Bakry-Emery) does apply to the Hamming graph, which has positive Ricci - but Bonnet-Myers there returns diameter <= n, the exact diameter, and the concentration it implies is the concentration already in use",
+      "status": "DERIV",
+      "object": "delta_star",
+      "form": "no-go on a framework, with the one exact correspondence extracted",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TERWILLIGER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "fence": "NO-BRIDGE for the machinery. Riemannian comparison theorems require a smooth manifold of variable curvature; our object is finite and its Euclidean model has constant curvature. Consistent with notes/prime_thermo_zeta_fence.md and notes/information_gravity_in_crystals.md, which already record 'almost everything NO-BRIDGE' for Riemann-Cartan readings. Only the conjugate-point correspondence below is claimed, and it is an explanation of an existing theorem, not a new one.",
+      "payoff": "ONE CORRESPONDENCE IS EXACT AND IT EXPLAINS A THEOREM WE ALREADY HAVE. A CONJUGATE POINT is where the index form - the second variation of arc length - stops being positive definite; beyond the first conjugate point geodesics stop minimising and every comparison argument fails. In our setting the bound comes from the Gram matrix being positive semidefinite (Embedding.gram_psd), and COUPLING.FACET.NOGO's no_additive_gain_moves_johnson proves the certified radius is set by the SIGN CHANGE of the coefficient of L^2, i.e. by m^2 = n kappa, which in the spherical reading of EXTREMAL.BALANCED is the cone-angle condition cos^2(theta_f) = cos(theta_pair). That is precisely a quadratic form losing definiteness. SO THE JOHNSON RADIUS IS THE FIRST CONJUGATE POINT OF THE CONFIGURATION, and the theorem that no additive correction of any size can move it is the discrete counterpart of 'beyond the first conjugate point, comparison gives nothing'. This is an explanation of no_additive_gain_moves_johnson rather than a route past it: it says the obstruction is of a known type, and that the known cure - leaving the comparison framework entirely - is what OCCUPANCY.PAST.JOHNSON actually did by replacing the metric hypothesis with a linear one",
+      "lean": [
+        "Not a Lean result. The facts it reads are Proxigap/Domain/Embedding.lean (sq_dist_emb, gram_psd), Proxigap/Domain/Extremal.lean (the spherical/cone reading) and Proxigap/Domain/Coupling.lean (no_additive_gain_moves_johnson)."
+      ],
+      "edges": [
+        {
+          "to": "EMBEDDING.PSD.FAMILY",
+          "kind": "builds-on"
+        },
+        {
+          "to": "COUPLING.FACET.NOGO",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
