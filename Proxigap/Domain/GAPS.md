@@ -1073,12 +1073,24 @@ the constraint bites when `μ^j > τ_j`, i.e. `δ < 1 − τ_j^{1/j}`. At `ρ = 
   of a triple coincide — the **line** configuration, handled to `δ_min` by
   `Occupancy.card_le_of_line` and `Thin.card_le_of_thin`.
 
-**What is not proved, and it is the whole dichotomy.** That
-`Σ_x N(N−1)(N−2)` equals the pairwise-distinct triple sum (falling-factorial
-expansion under the sum — routine inclusion–exclusion, not done); and that
-`t ≤ K^{3/2}·n` for any actual configuration. The table is arithmetic on the
-moment inequality, **not** a bound on `RS[F, μ_n, k]`. The crossover `K^{3/2}` is
-a prediction to be checked.
+**The crossover was checked, and it is REFUTED.** `spread_triple_ge`: take the
+received word to be a member of `Concentration.spread` itself; then every other
+member's agreement set contains the whole collapse locus `{x : Q(x) = 1}`, so
+every triple intersection does. With `Q = X^j` that is `μ_j`, size `j`, and `j`
+may be taken up to `k−1` — so **`t/n` reaches `K`, well above the crossover
+`K^{3/2} = 0.354`.** The `δ < 0.370` row is unreachable without an extra
+hypothesis, and the third moment does not improve on Johnson in general.
+
+`inter3_le_codeword_agree` says why in one line: `t` is bounded by a pairwise
+agreement of two **codewords** — exactly the `κ` this directory cannot move.
+
+The witness is, again, a **line**. So the dichotomy survives only in its
+defensible form: `t` large means line-like, and lines are handled to `δ_min` by
+`Occupancy` and `Thin`. What is refuted is the hope that `t` is *generically*
+small enough to assume.
+
+(Still not proved: that `Σ_x N(N−1)(N−2)` equals the pairwise-distinct triple sum
+— routine inclusion–exclusion. Moot now that the crossover is gone.)
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
@@ -1218,9 +1230,12 @@ conjugate point — the Gram matrix loses definiteness at `μ² = K`
 entering additively can move a sign change.
 
 **What is still live**: the position-side contraction is closed (`Depth`), so all
-freedom is codeword-side (`Variance`), where `Triple` predicts that generic
-triple intersections would certify to `δ < 0.370` — shrinking the zone by about
-28% if the crossover `τ = K^{3/2}` can be established.
+freedom is codeword-side (`Variance`). The third moment was the candidate there
+and its crossover is now **refuted** (`spread_triple_ge`): `t/n` reaches `K`,
+above the `K^{3/2}` the third moment needs. So the zone is unchanged at
+`[0.2929, 0.4961)`, and the surviving target is the one it has been since
+`Coupling`: the coefficient `κ`, which `inter3_le_codeword_agree` now shows also
+caps the triple parameter.
 
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 

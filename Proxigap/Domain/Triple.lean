@@ -60,9 +60,25 @@ table above into a theorem.  **Also not proved**: that `t ≤ K^{3/2}·n` for an
 particular configuration, which is the whole content of the dichotomy.  The
 numbers above are arithmetic on the moment inequality, not bounds on `RS[F, μ_n, k]`.
 
-So this module supplies the object and locates the split; it does not close
-either half.  Recorded that way deliberately — the crossover `K^{3/2}` is a
-prediction to be checked, not a result.
+## The crossover, checked — and REFUTED
+
+§3 settles it, negatively.  `spread_triple_ge`: take the received word to be a
+member of `Concentration.spread` itself; then every other member's agreement set
+contains the whole collapse locus `{x : Q(x) = 1}`, so every triple intersection
+does.  With `Q = X^j` that is `μ_j`, of size `j`, and `j` may be taken up to
+`k − 1`.  **So `t/n` reaches `K`, well above the crossover `K^{3/2} = 0.354`.**
+
+The third moment therefore does **not** improve on Johnson in general, and the
+`δ < 0.370` row of the table above is unreachable without an extra hypothesis.
+The prediction was wrong, and it was wrong for the reason everything else here is:
+the witness is a **line**, all differences proportional to `1 − Q`.
+
+What survives is the dichotomy in its only defensible form — `t` large means
+line-like, and lines are handled to `δ_min` by `Occupancy.card_le_of_line` and
+`Thin.card_le_of_thin`.  What is refuted is the hope that `t` is *generically*
+small enough to be assumed.  `inter3_le_codeword_agree` says why in one line: `t`
+is bounded by a pairwise agreement of two **codewords**, and that is exactly the
+quantity `κ` the whole directory has been unable to move.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 -/
@@ -174,6 +190,53 @@ theorem nested_triple_le {Λ : Finset (↥D.pts → α)} {t : ℕ} {f : ↥D.pts
     _ = Λ.card * ((Λ.card - 1) * ((Λ.card - 2) * t)) := by
         rw [Finset.sum_const, smul_eq_mul]
     _ = Λ.card * (Λ.card - 1) * (Λ.card - 2) * t := by ring
+
+/-! ## 3. The crossover is refuted — and the witness is the line again -/
+
+omit [Fintype F] in
+/-- **The triple parameter is bounded by pairwise *codeword* agreement.**
+
+`A_c ∩ A_{c'} ⊆ {x : c(x) = c'(x)}`, since both equal `f(x)` there.  So `t` is
+never larger than a pairwise agreement of two codewords — and never smaller than
+it either, on the family below. -/
+theorem inter3_le_codeword_agree (f c c' c'' : ↥D.pts → α) :
+    (D.agreementSet f c ∩ D.agreementSet f c' ∩ D.agreementSet f c'').card
+      ≤ (D.agreementSet c c').card := by
+  classical
+  refine Finset.card_le_card fun x hx => ?_
+  rw [Finset.mem_inter, Finset.mem_inter] at hx
+  rw [D.mem_agreementSet]
+  have h1 := (D.mem_agreementSet).mp hx.1.1
+  have h2 := (D.mem_agreementSet).mp hx.1.2
+  exact h1.symm.trans h2
+
+/-- **The crossover `t < K^{3/2}·n` is false as a universal bound.**
+
+Take the received word to be a member of `Concentration.spread` itself.  Then for
+every other member, the agreement set contains the whole collapse locus
+`{x : Q(x) = 1}` — so **every** triple intersection does too.  With `Q = X^j` that
+locus is `μ_j`, of size `j`, and `j` may be taken up to `k − 1`.
+
+Hence `t/n` reaches `K`, well above the crossover `K^{3/2} = 0.354` at `ρ = 1/2`.
+The third moment therefore does **not** improve on Johnson in general.
+
+The witness is, once again, a **line**: all differences are proportional to
+`1 − Q`.  So the dichotomy of §2 survives in the only form it can — `t` large
+means line-like, and lines are handled to `δ_min` by `Occupancy.card_le_of_line`
+and `Thin.card_le_of_thin`. What is refuted is the hope that `t` is *generically*
+small enough to be assumed. -/
+theorem spread_triple_ge (Q : Polynomial F) (β l₀ l₁ l₂ l₃ : F) :
+    (univ.filter fun x : ↥D.pts => Q.eval (x : F) = 1).card
+      ≤ (D.agreementSet (D.spreadWord Q β l₀) (D.spreadWord Q β l₁)
+          ∩ D.agreementSet (D.spreadWord Q β l₀) (D.spreadWord Q β l₂)
+          ∩ D.agreementSet (D.spreadWord Q β l₀) (D.spreadWord Q β l₃)).card := by
+  classical
+  refine Finset.card_le_card fun x hx => ?_
+  have hQ : Q.eval (x : F) = 1 := (Finset.mem_filter.mp hx).2
+  have hval : ∀ l : F, D.spreadWord Q β l x = β :=
+    fun l => D.spreadWord_eq_of_eval_one hQ β l
+  refine Finset.mem_inter.mpr ⟨Finset.mem_inter.mpr ⟨?_, ?_⟩, ?_⟩ <;>
+    exact D.mem_agreementSet.mpr (by rw [hval, hval])
 
 end Smooth
 

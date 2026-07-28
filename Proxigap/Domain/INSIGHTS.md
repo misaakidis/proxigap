@@ -2743,6 +2743,31 @@ The habit: when a framework fails to transfer, check whether the failure is
 informative — it tells you the obstruction is sharp and names the class of
 arguments that cannot pass it.
 
+### Stating it as a prediction is what let me kill it in one step
+
+I recorded the `K^{3/2}` crossover as a prediction rather than a theorem — the
+third moment beats Johnson iff the triple parameter `t` is below `K^{3/2}n`. One
+turn later it is refuted, and by a family already sitting in the repository.
+
+Take the received word to be a member of `Concentration.spread` itself. Every
+other member's agreement set then contains the entire collapse locus
+`{x : Q(x) = 1}`, so every triple intersection does too. With `Q = X^j` that is
+`μ_j`, of size `j`, and `j` runs up to `k−1`. So `t/n` reaches `K ≈ 0.5`, well
+above the `0.354` the third moment needs. The `δ < 0.370` row is unreachable.
+
+`inter3_le_codeword_agree` explains it in one line: `t` is bounded by a pairwise
+agreement of two *codewords* — which is exactly `κ`, the quantity nine modules
+have failed to move. The third moment was never a new resource; it was `κ` again
+with an extra index.
+
+And the witness is a line, for the eighth time.
+
+Two habits, both cheap. **Record speculative numbers as predictions with the
+falsifying condition attached** — mine was "`t < K^{3/2}n`", and having it written
+down meant testing took one calculation. And **test new parameters against the
+constructions already in the repository before looking for new ones**; the
+refuting family was three commits old.
+
 ### The habit worth keeping
 
 Run the literature check — including `grep` over the repository — *before*
