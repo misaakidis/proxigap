@@ -8,6 +8,7 @@ Aggregator.  The dependency order is the mathematical order:
       │
       ├── Vanishing   p_r(g^j μ_d) = 0 for d ∤ r; full blocks are invisible
       │     ├── Duality      Λ_max(m,w) = Λ_max(n−m,w)                [MILE.DUALITY]
+      │     ├── Crystal      PTE ⟹ coset union: the CONVERSE of Ew_union_blocks (char 0)  [ROUTES C1]
       │     ├── PTE          collisions ⟺ PTE pairs; the floor; BCH   [MILE.PTE]
       │     └── Condensate   C(B,t) ≤ Λ_max; exponential near capacity [CAP.FALSE]
       │           └── Elimination   E_w injective on small sets        [IT.INJECTIVITY]
@@ -82,6 +83,7 @@ field in Lean is the outstanding half.
 import Proxigap.Hamming
 import Proxigap.Domain.Basic
 import Proxigap.Domain.Vanishing
+import Proxigap.Domain.Crystal
 import Proxigap.Domain.Locator
 import Proxigap.Domain.Dictionary
 import Proxigap.Domain.WorstCase

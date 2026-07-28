@@ -4469,7 +4469,7 @@
     "PTE.TWOPOWER.RIGIDITY": {
       "id": "PTE.TWOPOWER.RIGIDITY",
       "statement": "EVERY PTE-q MOVE ON A 2-POWER DOMAIN IS A SWAP OF UNIONS OF FULL BLOCKS - THE MOVE GRAPH IS CRYSTALLINE OUTRIGHT, OVER Z/C. Theorem (proved in ROUTES.md C1, two lines, 2-power-specific): A, B subset mu_{2^v} disjoint, |A| = |B| = t >= 1, p_r(A) = p_r(B) for 1 <= r <= q, E = d0 q <= n. Then A and B are unions of cosets of mu_E; in particular E | t. Proof: F = 1_A - 1_B in {-1,0,1}[X] vanishes at zeta^0..zeta^q; the 2-power cyclotomics telescope to (X^n-1)/(X^{n/E}-1) = sum_{i<E} X^{i n/E} dividing F; its E shifted copies of supp V do not overlap, so V in {-1,0,1} and supp F is a union of order-E cosets. Consequences: (a) strictly strengthens the in-repo floor t >= q+1 to E | t with t >= E; (b) every window (jE, (j+1)E) of half-sizes is empty, not just [q+1, E-1] - the disconnection is total; (c) at q = 4095, E = 4096 = q+1: the record family sits at the unique q in its E-block where the PTE floor is tight and met by the crystal. The telescoping is 2-power-specific: for general n the lcm of cyclotomics does not collapse. MOD-p TRANSFER FAILS HONESTLY: F(zeta) is an algebraic integer of modulus <= 2t in degree n/2, so killing it needs p > (2t)^{2^19} ~ 2^7340032 - this is why O1 stays open and the n = 88 exotic triple is the right warning. Replacement: the annealed price of a non-crystalline mod-p move is -910466 bits at the top of the cheapest gap (t = 8191), crossing zero only at t ~ 119066 - the entire cheap region is annealed-dead by ~10^6 bits against the 184.5-bit structural deficit the family would need. Lean decomposition in three parts (ROUTES.md C1), only unproved ingredient the mod-p transfer, isolated as an explicit hypothesis; the conclusion is the exact converse of Vanishing.Ew_union_blocks",
-      "status": "DERIV",
+      "status": "THM",
       "home": "Proxigap/Domain/ROUTES.md",
       "home_anchor": "2-power PTE rigidity",
       "object": "delta_star",
@@ -4480,7 +4480,8 @@
           "kind": "bounds",
           "under": "closes O1's cheapest region over char 0 and prices the mod-p remainder at -910466 bits"
         }
-      ]
+      ],
+      "note": "Char-0 half machine-checked 2026-07-28: Proxigap/Domain/Crystal.lean (673 lines, standard axioms, zero sorry). Five-part structure: tilePoly tiling combinatorics over Z[X]; cyclotomic descent over any CharZero field (tilePoly_dvd_of_vanishing, telescoping by peeling one factor per induction step - no coprimality/UFD needed); index-set statement (pte_index_biUnion, pte_index_card_dvd); repo bridge (Smooth.pte_eq_biUnion_block = the exact converse of Vanishing.Ew_union_blocks, d0_dvd_card_of_isPTE, d0_le_card_of_isPTE); non-vacuity witness complexSmooth (mu_{2^v} in C). TWO STRENGTHENINGS FOUND DURING FORMALIZATION: (1) the {-1,0,1} coefficient hypothesis is NOT needed for the tiling - the degree bound alone forces coefficient periodicity; (2) |A| = |B| is NOT used - only the log2(q)+1 power sums at r = 2^l, and r = 0 never enters (r = 1 already pins the top cyclotomic factor); IsPTE.card_eq is inert. CHAR p REMAINS EXPLICITLY OPEN: every statement carries CharZero; the module docstring forbids application to the prize field; the mod-p transfer (O2/O1 escape) stays priced at the annealed margin, prose only"
     },
     "NOGLASS.DEFICIT.THIRTYTWO": {
       "id": "NOGLASS.DEFICIT.THIRTYTWO",
