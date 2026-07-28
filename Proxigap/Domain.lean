@@ -46,6 +46,7 @@ Aggregator.  The dependency order is the mathematical order:
       └── DeltaStar   THE COMPOSITION: every constraint on δ*_C in one bracket
             ├── Lower  Johnson as the real lower end, and why the budget cannot move it
             └── Ladder  the ST20 rungs, and why L=2 is FALSE at small q   [G-LADDER]
+                  └── GDCeiling  gd ≤ 127: the ST20 ladder fails at rung 128 (and 127)  [R2.MDS128.ONE.RUNG]
       ├── Interleave  the `m` in the list challenge is FREE — Thm 4.7's analogue
       │     └── Coset  and so is the `∀ f`: only an information set's kernel matters
       │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
@@ -143,4 +144,5 @@ import Proxigap.Domain.Rescale
 import Proxigap.Domain.DeltaStar
 import Proxigap.Domain.Lower
 import Proxigap.Domain.Ladder
+import Proxigap.Domain.GDCeiling
 import Proxigap.Domain.Instances

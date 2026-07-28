@@ -603,4 +603,154 @@ theorem rung2_refuted_of_witness (D : Smooth F) {k j d : ℕ}
 
 end Interface
 
+/-! ## 6. The forward shell: a violation yields a *general* witness
+
+The provable half of R2.9 step 2.  `Rung2WitnessGeneral` is weaker than
+`Rung2Witness` in exactly the two ways the completeness gap requires: the defect
+sets are only **bounded** in size (`≤ j`, not `= j`) and are **not** assumed
+pairwise disjoint.  Everything else — three nonzero differences of degree `< k`,
+the syzygy `Q₁₂ + Q₂₃ + Q₃₁ = 0`, and divisibility of each `Qᵢⱼ` by the locator
+of the common agreement set `μ_{n'} ∖ (Dᵢ ∪ Dⱼ)` — is extracted unconditionally
+from any rung-2 violation (`exists_witnessGeneral_of_violation`).
+
+**The gap between the two structures is precisely the enumeration-completeness
+question.**  `Rung2Witness` (§3) is what the engine enumerates and what §4
+certifies; `Rung2WitnessGeneral` is what a violation is *guaranteed* to produce.
+Closing the gap means showing every general witness yields an equal-size
+pairwise-disjoint one — which, as the module docstring records, fails for the
+obvious padding argument because padding raises the degrees of the other two
+coefficients.  R2.10 is the reasoner's design of the exact intermediate space;
+this shell is deliberately looser than that, so that the extraction below is
+provable with no side conditions at all. -/
+
+section Forward
+
+variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
+
+/-- **The forward shell.**  What a rung-2 violation always gives. -/
+structure Rung2WitnessGeneral (P : Finset F) (k j : ℕ) where
+  /-- First defect set (size `≤ j`, not necessarily disjoint from the others). -/
+  D₁ : Finset F
+  /-- Second defect set. -/
+  D₂ : Finset F
+  /-- Third defect set. -/
+  D₃ : Finset F
+  sub₁ : D₁ ⊆ P
+  sub₂ : D₂ ⊆ P
+  sub₃ : D₃ ⊆ P
+  card_le₁ : D₁.card ≤ j
+  card_le₂ : D₂.card ≤ j
+  card_le₃ : D₃.card ≤ j
+  /-- `c₁ − c₂`. -/
+  Q₁₂ : Polynomial F
+  /-- `c₂ − c₃`. -/
+  Q₂₃ : Polynomial F
+  /-- `c₃ − c₁`. -/
+  Q₃₁ : Polynomial F
+  ne₁₂ : Q₁₂ ≠ 0
+  ne₂₃ : Q₂₃ ≠ 0
+  ne₃₁ : Q₃₁ ≠ 0
+  deg₁₂ : Q₁₂.degree < (k : WithBot ℕ)
+  deg₂₃ : Q₂₃.degree < (k : WithBot ℕ)
+  deg₃₁ : Q₃₁.degree < (k : WithBot ℕ)
+  syzygy : Q₁₂ + Q₂₃ + Q₃₁ = 0
+  dvd₁₂ : Proxigap.locator (P \ (D₁ ∪ D₂)) ∣ Q₁₂
+  dvd₂₃ : Proxigap.locator (P \ (D₂ ∪ D₃)) ∣ Q₂₃
+  dvd₃₁ : Proxigap.locator (P \ (D₃ ∪ D₁)) ∣ Q₃₁
+
+namespace Smooth
+
+variable (D : Smooth F)
+
+omit [Fintype F] in
+/-- **FORWARD EXTRACTION.**  Three pairwise-distinct codewords each within
+relative distance `j/n'` of a common received word produce a general witness.
+No hypothesis beyond the violation itself. -/
+theorem exists_witnessGeneral_of_violation {k j : ℕ} (f c₁ c₂ c₃ : ↥D.pts → F)
+    (hm₁ : c₁ ∈ Proxigap.RSCode F D.pts k) (hm₂ : c₂ ∈ Proxigap.RSCode F D.pts k)
+    (hm₃ : c₃ ∈ Proxigap.RSCode F D.pts k)
+    (h₁₂ : c₁ ≠ c₂) (h₂₃ : c₂ ≠ c₃) (h₃₁ : c₃ ≠ c₁)
+    (hd₁ : Proxigap.relDist f c₁ ≤ (j : ℚ) / (D.n : ℚ))
+    (hd₂ : Proxigap.relDist f c₂ ≤ (j : ℚ) / (D.n : ℚ))
+    (hd₃ : Proxigap.relDist f c₃ ≤ (j : ℚ) / (D.n : ℚ)) :
+    Nonempty (Rung2WitnessGeneral D.pts k j) := by
+  classical
+  obtain ⟨P₁, hP₁deg, hP₁⟩ := hm₁
+  obtain ⟨P₂, hP₂deg, hP₂⟩ := hm₂
+  obtain ⟨P₃, hP₃deg, hP₃⟩ := hm₃
+  have hcardι : Fintype.card ↥D.pts = D.n := by rw [Fintype.card_coe, D.card_pts]
+  have hn : (0 : ℚ) < (D.n : ℚ) := by exact_mod_cast D.n_pos
+  -- the defect sets
+  set dset : (↥D.pts → F) → Finset F := fun c =>
+    ((univ : Finset ↥D.pts).filter fun x => f x ≠ c x).image
+      (fun x : ↥D.pts => (x : F)) with hdset
+  have hsub : ∀ c, dset c ⊆ D.pts := by
+    intro c a ha
+    obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp ha
+    exact x.2
+  have hagr : ∀ (c : ↥D.pts → F) (a : F) (ha : a ∈ D.pts), a ∉ dset c →
+      f ⟨a, ha⟩ = c ⟨a, ha⟩ := by
+    intro c a ha hnot
+    by_contra hne
+    exact hnot (Finset.mem_image.mpr
+      ⟨⟨a, ha⟩, Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩, rfl⟩)
+  have hcard : ∀ c : ↥D.pts → F, Proxigap.relDist f c ≤ (j : ℚ) / (D.n : ℚ) →
+      (dset c).card ≤ j := by
+    intro c hrel
+    rw [hdset]
+    rw [Finset.card_image_of_injective _ Subtype.val_injective]
+    have hjn : (j : ℚ) / (D.n : ℚ) * (D.n : ℚ) = (j : ℚ) := by field_simp
+    rw [Proxigap.relDist_eq_div, hcardι, div_le_iff₀ hn, hjn] at hrel
+    exact_mod_cast hrel
+  -- the differences
+  have hPne : ∀ (Q R : Polynomial F) (u v : ↥D.pts → F),
+      (∀ x : ↥D.pts, u x = Q.eval (x : F)) → (∀ x : ↥D.pts, v x = R.eval (x : F)) →
+      u ≠ v → Q - R ≠ 0 := by
+    intro Q R u v hu hv huv hQR
+    exact huv (funext fun x => by rw [hu x, hv x, ← sub_eq_zero, ← Polynomial.eval_sub, hQR,
+      Polynomial.eval_zero])
+  have hdegsub : ∀ Q R : Polynomial F, Q.degree < (k : WithBot ℕ) →
+      R.degree < (k : WithBot ℕ) → (Q - R).degree < (k : WithBot ℕ) := by
+    intro Q R hQ hR
+    exact lt_of_le_of_lt (Polynomial.degree_sub_le _ _) (max_lt hQ hR)
+  -- divisibility on the common agreement set
+  have hdvd : ∀ (Q R : Polynomial F) (u v : ↥D.pts → F),
+      (∀ x : ↥D.pts, u x = Q.eval (x : F)) → (∀ x : ↥D.pts, v x = R.eval (x : F)) →
+      Proxigap.locator (D.pts \ (dset u ∪ dset v)) ∣ Q - R := by
+    intro Q R u v hu hv
+    refine locator_dvd_of_forall_eval_eq_zero fun a ha => ?_
+    rw [Finset.mem_sdiff, Finset.mem_union, not_or] at ha
+    obtain ⟨haP, hau, hav⟩ := ha
+    have h1 : f ⟨a, haP⟩ = u ⟨a, haP⟩ := hagr u a haP hau
+    have h2 : f ⟨a, haP⟩ = v ⟨a, haP⟩ := hagr v a haP hav
+    have : u ⟨a, haP⟩ = v ⟨a, haP⟩ := h1.symm.trans h2
+    rw [hu, hv] at this
+    rw [Polynomial.eval_sub, this, sub_self]
+  exact ⟨{
+    D₁ := dset c₁, D₂ := dset c₂, D₃ := dset c₃
+    sub₁ := hsub c₁, sub₂ := hsub c₂, sub₃ := hsub c₃
+    card_le₁ := hcard c₁ hd₁, card_le₂ := hcard c₂ hd₂, card_le₃ := hcard c₃ hd₃
+    Q₁₂ := P₁ - P₂, Q₂₃ := P₂ - P₃, Q₃₁ := P₃ - P₁
+    ne₁₂ := hPne _ _ _ _ hP₁ hP₂ h₁₂
+    ne₂₃ := hPne _ _ _ _ hP₂ hP₃ h₂₃
+    ne₃₁ := hPne _ _ _ _ hP₃ hP₁ h₃₁
+    deg₁₂ := hdegsub _ _ hP₁deg hP₂deg
+    deg₂₃ := hdegsub _ _ hP₂deg hP₃deg
+    deg₃₁ := hdegsub _ _ hP₃deg hP₁deg
+    syzygy := by ring
+    dvd₁₂ := hdvd _ _ _ _ hP₁ hP₂
+    dvd₂₃ := hdvd _ _ _ _ hP₂ hP₃
+    dvd₃₁ := hdvd _ _ _ _ hP₃ hP₁ }⟩
+
+omit [Fintype F] in
+/-- The general witness's private parts are pairwise disjoint — the surviving
+half of R2.9 step 2, now attached to the object it is about. -/
+theorem WitnessGeneral_private_disjoint {k j : ℕ} (W : Rung2WitnessGeneral D.pts k j) :
+    Disjoint (W.D₁ \ (W.D₂ ∪ W.D₃)) (W.D₂ \ (W.D₁ ∪ W.D₃)) :=
+  private_pairwise_disjoint _ _ _
+
+end Smooth
+
+end Forward
+
 end Proxigap.Domain

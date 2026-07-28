@@ -4666,7 +4666,8 @@
       "home_anchor": "MDS(128)",
       "object": "delta_star",
       "payoff": "The sharpest form the problem has ever taken: one rung, refuted one step above, proof technology existing only at real and random points, and the exact reason every counting mechanism fails (2^121 of slack means counting was never the constraint). Everything the session built - the descent, the no-gos, the death certificate - is the fence around this one statement",
-      "edges": []
+      "edges": [],
+      "note": "TWO CORRECTIONS FROM FORMALIZATION (GDCeiling.lean, 2026-07-28) - the conclusion reshapes: (1) the refuting family was conflated - C(255,128) = 2^250.67 is the antiFamily at m = 2048, radius j = 522240, OUTSIDE rung 128's permitted 520224 (it drives the separate delta* ceiling); the family actually inside is m = 4096 at j = 520192 EXACTLY (not 520193), count C(127,64) = 2^123.17 - 127 bits smaller than claimed. (2) THE SAME FAMILY ALSO FELLS RUNG 127: C(127,64) > 127 and 520192/2^20 <= st20Radius 127 (520192*128 = 66584576 <= 66584703 = 127*524289), so not_isRung_127 is machine-checked and COUNT-SENSE gd <= 126. The claim's sentence 'rung 127 delivers |Lambda| <= 127 with 2^121 slack' is FALSE - at j = 520192 the list is already 2^123.17. WHAT SURVIVES: the radius arithmetic (rung 127's radius IS grid 520192) and the prize AS A BUDGET STATEMENT - no ball at j = 520192 holds 2^128 codewords, with the known family 4.83 bits short (the same sliver as UMIN.NOGO). The prize is NOT equivalent to any count-rung; the ST20 count-ladder is the wrong rendering; the budget-ladder at the ST20 radii is the right one. Machine-checked: Smooth.not_isRung_128, not_isRung_127, choose_le_listSize_prize, card_antiFamily_le_listSize; 128 < C(127,64) via choose_le_middle with no big-numeral evaluation. Twelfth formalization catch of the session"
     },
     "RUNG2.EXCESS.SMALLFIELD": {
       "id": "RUNG2.EXCESS.SMALLFIELD",
@@ -4687,7 +4688,8 @@
       "home_anchor": "exactly as generic as its subgroup lattice permits",
       "object": "delta_star",
       "payoff": "Names the thing. Every future attack can be classified in one move: does it engage the subgroup lattice (the only known source of obstructions) or a non-lattice direction (where everything measures generic)? The Gauss-sum analogy gives the program its identity: proving gd = 127 is proving that a group orbit on the moment curve is the configuration-level analogue of exact sqrt-cancellation - maximal symmetry producing maximal pseudo-randomness, with the lattice as the sole exception",
-      "edges": []
+      "edges": [],
+      "note": "CORRECTION 2026-07-28 (GDCeiling.lean): the gd definition must be read in the BUDGET sense, not the count sense - count-sense gd <= 126 is now machine-checked (not_isRung_127: the m = 4096 coset family puts C(127,64) > 127 codewords at j = 520192, inside rung 127's radius), so 'PRIZE iff gd = 127' is false for count-rungs. The prize is the budget statement at grid 520192 (no ball holds 2^128 codewords), where the known family is 4.83 bits short. OBJECT.md updated in place. The one-sentence conjecture is untouched - the obstruction remains lattice-derived and the sliver remains the sliver - but the ladder rendering of the prize is now precise: budget-rungs, not count-rungs"
     },
     "RUNG2.DECISION.ENGINE": {
       "id": "RUNG2.DECISION.ENGINE",
@@ -4708,6 +4710,16 @@
       "home_anchor": "The interface",
       "object": "delta_star",
       "payoff": "The prize's primary route now has a machine-checked refutation pipeline with a decidable certificate format: if the running engine ever reports a double-confirmed hit, the path from that concrete witness to 'the prize answer moves' is entirely Lean. The formalization also corrected R2.9's completeness overbilling (recorded on RUNG2.DECISION.ENGINE) - the tenth instance this session of formalization-as-review catching real imprecision",
+      "edges": []
+    },
+    "GDCEILING.COUNT.SENSE.126": {
+      "id": "GDCEILING.COUNT.SENSE.126",
+      "statement": "COUNT-SENSE GENERICITY DEPTH <= 126 IS MACHINE-CHECKED, AND THE PRIZE IS A BUDGET-RUNG, NOT A COUNT-RUNG. Proxigap/Domain/GDCeiling.lean (237 lines, standard axioms): Smooth.not_isRung_128 AND Smooth.not_isRung_127 - the ST20 count-ladder fails at both rungs for mu_{2^20}, k = 2^19, because the m = 4096 coset family sits at j = 520192 exactly (n - 4096*129) with C(127,64) > 127 codewords in one ball, and 520192/2^20 <= st20Radius 127 (520192*128 = 66584576 <= 66584703 = 127*524289, norm_num). Supporting: card_antiFamily_le_listSize (the list-size form of the antipodal grid theorem), choose_le_listSize_prize, and 128 < C(127,64) via Nat.choose_le_middle from C(127,2) = 8001 - no 39-digit numeral evaluated. THE CORRECTED PICTURE: the C(255,128) = 2^250.67 family (m = 2048) sits at j = 522240, OUTSIDE rung 128's radius - it drives the delta* ceiling, not the rung refutation; the two families were conflated in R2.MDS128.ONE.RUNG. The prize survives as the BUDGET statement at grid 520192: no ball holds 2^128 codewords, known family 4.83 bits short. ALSO IN THIS DELIVERY (appended to RungTwo.lean): Rung2WitnessGeneral - the provable forward shell (bounded not-necessarily-disjoint defect sets, three nonzero Q_ij, syzygy, locator divisibility) with Smooth.exists_witnessGeneral_of_violation extracting it from any violation with NO side conditions; the gap between the shell and the enumerable certificate class IS the completeness question (R2.10's exact space sits between)",
+      "status": "THM",
+      "home": "Proxigap/Domain/GDCeiling.lean",
+      "home_anchor": "not_isRung_127",
+      "object": "delta_star",
+      "payoff": "The proved half of the prize's ladder rendering, now in its correct form: both nearby count-rungs fail (machine-checked), so the open problem is exactly the budget-rung at grid 520192 - which is the original delta* question, closing a circle: the ladder detour ends where the session began, but with the radius pinned, the families sorted, the count/budget distinction precise, and the forward extraction shell formalized. Twelfth formalization catch",
       "edges": []
     }
   }

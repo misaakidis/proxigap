@@ -25,10 +25,18 @@ statement of the prize is a statement about this configuration:
   the same question on punctured sub-configurations.
 
 Define the **genericity depth** `gd(V)` = the largest `ℓ` such that `V` is
-MDS(ℓ). The session's sharpest results, in this language:
+MDS(ℓ). CORRECTED (2026-07-28, `GDCeiling.lean` — formalization caught a
+conflation of two families): in the COUNT sense (list ≤ ℓ at the ST20
+radius), the coset family at `m = 4096` sits at `j = 520192` with
+`C(127,64) > 127` codewords, so **count-sense `gd(V) ≤ 126` is machine-checked**
+(`not_isRung_128` AND `not_isRung_127`), and the prize is NOT equivalent to a
+count-rung. The prize is the **BUDGET-sense** statement at the same radius:
 
-    gd(V) ≤ 127            (rung 128 refuted in-repo: the coset family),
-    PRIZE  ⟺  gd(V) = 127  (rung 127 permits exactly grid 520192).
+    no ball at j = 520192 holds ε*·|F| = 2^128 codewords,
+
+and the known family reaches `2^123.17` there — 4.83 bits short, the same
+sliver as everywhere. The radius arithmetic of the rung-127 framing survives
+(rung 127's radius IS grid 520192); its count conclusion does not.
 
 ## The one-sentence conjecture
 
