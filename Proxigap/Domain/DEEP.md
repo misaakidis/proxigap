@@ -97,6 +97,66 @@ fixed locus of duality composed with the fold. Speculative; but it is the
 only candidate that would *explain* rather than *name* the zero-slack
 pattern.
 
+## Law candidate 3, explored (2026-07-28, follow-up session)
+
+Two questions were posed — *why would our domain/fold be self-dual?* and
+*why m = n/4?* — with three pointers (Hilbert-space self-duality, Banach
+non-self-duality, Stirling via the local CLT). Both questions now have exact
+answers, in three layers.
+
+**Layer (a): the code is isodual via the fold character — exactly.** Under
+the standard pairing on `F^{μ_n}`, orthogonality of monomial words is
+`Σ_{x∈μ_n} x^{i+j} = 0` unless `n | i+j` — Vanishing's own identity. Hence
+`RS[μ_n, k]^⊥ = x^k · RS[μ_n, n−k]`, and at the prize rate `k = n/2`:
+
+    RS[μ_n, n/2]^⊥ = χ · RS[μ_n, n/2],     χ(x) = x^{n/2} = the FOLD character.
+
+The unique nontrivial ℚ-rational character of `μ_{2^v}` (Seeds A1), the
+even/odd split of the fold, and the isoduality twist of the rate-1/2 code
+are **one object**. "Why is the fold self-dual": because the fold *is* the
+duality, at exactly the prize rate. (Lean target: a finite-Fourier lemma,
+dispatched.)
+
+**Layer (b): the group is Pontryagin-self-dual with annihilator pairing
+`m ↔ n/m`.** The annihilator of `μ_m ⊂ μ_n` in the dual group is
+`μ_{n/m}` — the divisor lattice is self-dual under `m ↔ n/m`. The rung-2
+family is literally an **annihilator-dual pair**: cosets of `μ_{n/4}`
+labelled by `μ_4`. The construction's data lives half in the group, half in
+its dual, glued by the annihilator pairing.
+
+**Layer (c): why m = n/4 — the metric–algebra squeeze, now a theorem.**
+Derived at exploration time, verifiable in four lines. The pairwise
+difference of two family codewords is `Q_ij` of degree `2m−1`, so pairwise
+agreement `≤ 2m−1`, i.e. pairwise distance `≥ n−2m+1`. But two codewords
+within Hamming distance `m+1` of a common `f` are within `2(m+1)` of each
+other (triangle inequality — the ℓ¹/Hilbert side). Squeeze:
+
+    n − 2m + 1 ≤ 2m + 2   ⟹   m ≥ (n−1)/4        (metric/packing side)
+    deg Q = 2m − 1 ≤ k − 1 = n/2 − 1  ⟹  m ≤ n/4  (algebraic/Singleton side)
+
+For 2-power `n` the unique integer solution is `m = n/4`. **The rung-2
+family sits at the one lattice point where the triangle inequality and the
+degree bound meet** — the zero-slack of instance #4 is not a coincidence but
+the intersection of two independent walls, one metric, one algebraic. This
+is Law 3's "two razors" made mechanical: the razors are the metric dual and
+the algebraic dual, and they meet where the annihilator pairing puts them.
+Note also the label count is forced the same way: three distinct labels plus
+a spare coset for `W` needs `n/m ≥ 4`; the squeeze delivers exactly 4.
+
+**Layer (d): the Stirling pointer closes the loop with candidate 1.** The
+Gaussian is the unique self-dual state of the Fourier transform, and
+Stirling's `√(2πn)` prefactor is exactly the local-CLT normalization of that
+Gaussian (the linked derivation). So at the self-dual point — rate 1/2,
+isodual code, fold-as-duality — the counting functions are pulled toward the
+Fourier-fixed Gaussian, and **the 4.83-bit sliver is the gap between the
+discrete lattice theta and its self-dual Gaussian limit**. The index
+conjecture sharpens to: *the crystal is Fourier-self-dual up to the sign
+character, which pins its counting theta to the critical normalization; the
+prize asks whether anything escapes the self-dual class.* Hilbert vs Banach
+is the right dichotomy name: the ℓ² (self-dual) structure is where all our
+walls live; a proof mechanism that breaks the square must be genuinely
+non-ℓ² — which is exactly what "beyond purity/second-moment" always meant.
+
 ## Honest ranking
 
 Candidate 1 is **true as stated** (the identities are checked) and its
