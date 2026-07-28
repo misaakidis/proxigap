@@ -3670,6 +3670,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "MCA.GRID.REPAIR": {
+      "id": "MCA.GRID.REPAIR",
+      "statement": "THE GRID REPAIR, ON THE MCA SIDE. G-TRANSCRIPTION was closed on the LIST side only: PerCode proved the paper's resolution requirement has no solution as literally written and repaired it onto the grid ABF26 Remark 4.2 states explicitly, while the MCA side kept MCABoundHoldsFor and nothing else - no analogue of IsDeltaStarGrid, and GrandMCAChallengeAnswer stated and never used. The pathology is identical and for the identical reason: eps_mca(C,delta) sees delta only through the constraint |S| >= (1-delta)n on witness sets, and |S| is an integer, so the bad-challenge set is constant on each grid interval [j/n,(j+1)/n) (mcaBadFrac_congr with threshold_grid). Hence no_isMCADeltaStar: no delta* satisfies the per-code MCA requirement, for any code. IsMCADeltaStarGrid is the repair, matching PerCode.IsDeltaStarGrid term for term, and exists_isMCADeltaStarGrid supplies existence from delta = 0 admissibility (MCA.mcaBoundHoldsFor_zero_iff: exactly eps|F| >= 1) plus one failing radius",
+      "status": "THM",
+      "object": "mca_error",
+      "form": "unsatisfiability of the literal MCA requirement, plus the grid repair and its existence",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TRANSCRIPTION",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "FOUND BY A STATEMENT-LEVEL REVIEW OF THE LEAN AGAINST THE PAPER, NOT BY LOOKING FOR NEW MATHEMATICS. The MCA half of G-TRANSCRIPTION had been left open for a round while the list half was treated as closed, so every MCA statement in the directory was about a predicate whose target was known-defective on the list side and unexamined here. Also closes the 'stated and never used' status of the uniform MCA target: not_grandMCAChallengeAnswer_of_not_attained is the twin of Capacity.not_grandListChallengeAnswer_of_not_attained, refuting GrandMCAChallengeAnswer whenever the supremum of the admissible set is not attained - a statement about the formalization rather than about codes, since the challenge asks for the maximum of a down-set of Q and a down-set need not have one. Note the asymmetry that remains: on the list side the down-set is always a union of grid intervals so the literal requirement is UNCONDITIONALLY unsatisfiable per code, whereas the uniform targets (list and MCA alike) quantify over all n, so their refutations stay conditional on non-attainment",
+      "lean": [
+        "Proxigap/Domain/MCAGrid.lean: mcaBadFrac_congr, threshold_grid, mcaBoundHoldsFor_iff_grid, IsMCADeltaStar, no_isMCADeltaStar, IsMCADeltaStarGrid, mcaBoundHoldsFor_antitone, exists_isMCADeltaStarGrid, mcaBoundHolds_antitone, not_grandMCAChallengeAnswer_of_not_attained. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "SMOOTH.COSET.TRANSFER",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

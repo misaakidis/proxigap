@@ -51,6 +51,7 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `BlockPacking` | packing on **any** sub-arena; blocks and deletions both make it worse, termwise | `GEOMETRY.NOT.PROVER.SIDE`, `G-CAPREACH` |
 | `FirstMoment` | the **`w = 0` Fourier term**: `Σ_f \|Λ\| = \|C\|·V`, a refutation with no construction | `FOURIER.FIRST.MOMENT`, `G-FOURIER` |
 | `Lower` | **Johnson as the real lower end** — per code, interleaved — and why the budget cannot move it | `LOWER.JOHNSON.SATURATED` |
+| `MCAGrid` | the **grid repair on the MCA side**: the literal MCA requirement is unsatisfiable, `IsMCADeltaStarGrid` replaces it | `MCA.GRID.REPAIR`, `G-TRANSCRIPTION` |
 | `Rescale` | every theorem transfers from the subgroup `μ_n` to **any coset** `a·μ_n` — Def 2.12's actual object | `SMOOTH.COSET.TRANSFER`, `G-SMOOTH` |
 | `DeltaStar` | **the composition**: every proven constraint on `δ*_C` as one bracket, plus what would close it | `DELTASTAR.BRACKET` |
 | `Delsarte` | the **LP test function without characters** — and its floor is the first moment | `DELSARTE.FLOOR`, `G-FOURIER` |

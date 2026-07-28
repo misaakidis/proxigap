@@ -16,6 +16,7 @@ Aggregator.  The dependency order is the mathematical order:
       │                       └── Sandwich  Λ_max ≤ 2^B·Ψ — the seed sandwich   [G-SANDWICH]
       ├── Capacity    ¬ListBoundHolds above 1−ρ — the NEGATIVE half   [the prize]
       │     └── MCA   the OTHER challenge: counting cap + spike attack  [G-MCA]
+      │           └── MCAGrid  the grid repair on the MCA side    [G-TRANSCRIPTION]
       ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
       ├── BlockPacking  packing on any sub-arena, and why blocks lose      [G-CAPREACH]
       ├── FirstMoment  the w=0 Fourier term: a refutation with no construction [G-FOURIER]
@@ -62,6 +63,7 @@ import Proxigap.Domain.Tower
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Capacity
 import Proxigap.Domain.MCA
+import Proxigap.Domain.MCAGrid
 import Proxigap.Domain.Interleave
 import Proxigap.Domain.Coset
 import Proxigap.Domain.BlockPacking
