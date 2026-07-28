@@ -3692,6 +3692,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "PRIZE.TARGET.THRESHOLD": {
+      "id": "PRIZE.TARGET.THRESHOLD",
+      "statement": "THE PRIZE TARGET, REPAIRED AND WELL-POSED. GrandListChallengeAnswer asks for the MAXIMUM of the admissible set A = {delta : Q | ListBoundHolds rho m delta eps*}, which is a down-set, and a down-set need not have a maximum - so the target may be unsatisfiable, and Capacity.not_grandListChallengeAnswer_of_not_attained refutes it only CONDITIONALLY on non-attainment. The grid repair used per code does not transfer, because the uniform statement quantifies over every smooth domain at the rate so delta is not confined to any one grid. The repair is to ask for the THRESHOLD instead: IsListThreshold rho eps m c says every rational radius strictly below c is admissible and every one strictly above is not, saying nothing about c itself - exactly the ill-posed part. It must live in R, since the threshold is a supremum of rationals and the known lower end 1 - sqrt(rho) is irrational at rho = 1/2. isListThreshold_sSup plus IsListThreshold.unique give exists_unique_isListThreshold: the threshold exists and is unique as soon as some radius is admissible and some radius is not",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "well-posed replacement for the boxed prize target, with existence and uniqueness",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-TRANSCRIPTION",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT CONVERTS TWO POSSIBLY-VACUOUS THEOREMS INTO REAL ONES. Capacity.johnson_le_answer and Capacity.answer_le_capacity are both conditional on GrandListChallengeAnswer rho m deltastar - a hypothesis that may hold for no deltastar at all, in which case those theorems say nothing. Restated for the threshold they become UNCONDITIONAL: johnson_le_threshold and threshold_le_capacity give 1 - sqrt(rho) <= c <= 1 - rho at every prize rate rho = 2^-s with s >= 1 and every interleaving, and exists_unique_isListThreshold_prizeRate proves the object they bound actually exists. So the repository's standard bracket is now attached to something known to exist. Two further consequences: grandListChallengeAnswer_unique (an answer, if any, is unique, since it IS the threshold), and not_grandListChallengeAnswer_of_irrational - if the threshold is irrational the boxed challenge has NO answer, with no non-attainment hypothesis, which is sharper than the existing conditional refutation and is the expected situation given that the bracket's lower end is irrational. Found by a statement-level review of the Lean against the paper, the third such finding in a row",
+      "lean": [
+        "Proxigap/Domain/Threshold.lean: admissibleSet, IsListThreshold, admissibleSet_nonempty, admissibleSet_bddAbove, isListThreshold_sSup, IsListThreshold.unique, exists_unique_isListThreshold, isListThreshold_of_answer, grandListChallengeAnswer_unique, not_grandListChallengeAnswer_of_irrational, threshold_le_capacity, prizeRate_lt_one, johnson_le_threshold, exists_unique_isListThreshold_prizeRate, threshold_bracket. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "MCA.GRID.REPAIR",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }
