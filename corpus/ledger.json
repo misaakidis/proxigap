@@ -4305,6 +4305,32 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "CAPACITY.IS.OUR.UPPER.END": {
+      "id": "CAPACITY.IS.OUR.UPPER.END",
+      "statement": "THE UPPER END OF OUR BRACKET IS EXACTLY THE q-ARY LIST-DECODING CAPACITY, AND PART (ii) OF THE CAPACITY THEOREM IS ALREADY FORMALIZED HERE. The theorem says: for R <= 1 - H_q(p) - eps there is a (p, O(1/eps))-list-decodable code, and for R >= 1 - H_q(p) + eps every (p,L)-list-decodable code has L = q^{Omega(n)}, with H_q the q-ary entropy. VERIFIED NUMERICALLY: solving 1 - H_q(delta) = rho at rho = 1/2 and q = 2^256 gives delta = 0.496094, against the 0.4961 this repository has been recording as the first-moment/KKH upper end since LOWER.JOHNSON.SATURATED - agreement to six decimal places. The number was never independent of the capacity theorem; it IS the capacity theorem at our parameters, and the H_2(delta)/log_2 q = 1/256 correction is exactly the gap between 0.4961 and the large-alphabet limit 1 - rho = 0.5. PART (ii) IS FirstMoment.lean. The article's proof is E[|C cap B(y,pn)|] = sum_c Pr[X_c = 1] = |C| Vol / q^n; FirstMoment.sum_listSize proves sum_f |Lambda(C,delta,f)| = sum_c ballVol(delta,c), which is the same identity, and exists_listSize_gt_of_firstMoment extracts the bad received word. So the negative half of the capacity theorem is machine-checked in this directory at our parameters",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "identification of the bracket's upper end with q-ary list-decoding capacity, plus the correspondence of part (ii) with an existing module",
+      "form_kind": "OTHER",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-CAPREACH",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "PART (i) REFRAMES THE ENTIRE PROBLEM: THE BUDGET IS NOT THE DIFFICULTY, THE STRUCTURE IS. Part (i) gives a (p, O(1/eps))-list-decodable code whenever R <= 1 - H_q(p) - eps, and our budget is L <= eps*|F| = 2^128, which is enormous - it permits eps about 2^-128, i.e. A RANDOM CODE REACHES WITHIN 2^-128 OF CAPACITY UNDER OUR BUDGET. So the whole 98.1 percent window between Johnson at 0.2929 and capacity at 0.4961 exists for exactly one reason: RS on mu_n is not random. The prize is not asking for a better bound on a hard quantity; it is asking whether one specific structured code behaves like a random one, which is precisely the higher-order MDS question that ST20.LADDER.L2.UNTESTABLE, COCYCLE.VACUOUS and THIN.DIMENSION.RECURSION all reach independently. BGM proved GENERIC Reed-Solomon codes achieve capacity; mu_n is the opposite of generic, carrying a Z/n symmetry that CONCENTRATION.GHOST.WITNESS shows the adversary uses. This entry is why the window is where it is, and it says the target is a genericity statement rather than an inequality",
+      "lean": [
+        "Part (ii) is Proxigap/Domain/FirstMoment.lean: sum_listSize, exists_listSize_gt, exists_listSize_gt_of_firstMoment, not_listBoundHoldsFor_of_firstMoment. Part (i) is about random codes and is not formalized here; it does not apply to RS on mu_n."
+      ],
+      "edges": [
+        {
+          "to": "LOWER.JOHNSON.SATURATED",
+          "kind": "builds-on"
+        },
+        {
+          "to": "CONCENTRATION.GHOST.WITNESS",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

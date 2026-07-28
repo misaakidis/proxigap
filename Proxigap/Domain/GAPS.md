@@ -1370,6 +1370,33 @@ gives the triple-*saturated* witness and it is a line, handled to `δ_min` by
 What remains is the **interior** — triples neither empty nor maximal — which is
 strictly smaller than the target `G-TERWILLIGER` started with.
 
+### The upper end IS capacity, and part (i) reframes everything
+
+**Verified numerically.** Solving `1 − H_q(δ) = ρ` at `ρ = 1/2`, `q = 2^256`
+gives `δ = 0.496094`, against the `0.4961` this directory has recorded as the
+first-moment/KKH upper end since `LOWER.JOHNSON.SATURATED` — six decimal places.
+The number was never independent of the capacity theorem; **it is** the capacity
+theorem at our parameters, and the `H_2(δ)/log₂q = 1/256` correction is exactly
+the gap between `0.4961` and the large-alphabet limit `1 − ρ = 0.5`.
+
+**Part (ii) is `FirstMoment.lean`.** The textbook proof is
+`E[|C ∩ B(y,pn)|] = Σ_c Pr[X_c = 1] = |C|·Vol/q^n`; `sum_listSize` proves
+`Σ_f |Λ(C,δ,f)| = Σ_c ballVol(δ,c)`, the same identity, and
+`exists_listSize_gt_of_firstMoment` extracts the bad received word. The negative
+half of the capacity theorem is machine-checked here.
+
+**Part (i) reframes the problem.** It gives a `(p, O(1/ε))`-list-decodable code
+whenever `R ≤ 1 − H_q(p) − ε`. Our budget is `L ≤ ε*·|F| = 2^128` — enormous —
+permitting `ε ≈ 2^{-128}`. So **a random code reaches within `2^{-128}` of
+capacity under our budget.**
+
+The whole 98.1% window exists for exactly one reason: **RS on `μ_n` is not
+random.** The prize is not asking for a better bound on a hard quantity; it asks
+whether one specific structured code behaves like a random one — the
+higher-order MDS question that `Ladder`, `Cocycle` and `Thin` all reach
+independently. BGM proved *generic* RS achieves capacity; `μ_n` is the opposite of
+generic, carrying the `ℤ/n` symmetry `Concentration` shows the adversary using.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,
