@@ -220,6 +220,8 @@ that would supply it above Johnson.
 
 ## Registers
 
+`HANDOFF.md` — **start here**: the problem, the object, the target, what is
+proved dead, what survives with its exact obstruction, and directions ranked.
 `INSIGHTS.md` — what formalizing taught us that the prose did not say.
 `GAPS.md` — what this directory does *not* establish, by severity.
 
