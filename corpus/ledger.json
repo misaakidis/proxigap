@@ -4579,6 +4579,41 @@
       "object": "delta_star",
       "payoff": "Parks the tensor seed where it connects to already-formalized objects (foldPair = contraction; the factor-32 PSD target as Lasserre level 1) so the eventual scan starts from the repo's own tensor structure rather than from the literature cold. Most concrete first step when activated: scan tensor-code robustness results against R1's coupling lemma",
       "edges": []
+    },
+    "FOLDCOUPLING.IS.CRYSTALLINITY": {
+      "id": "FOLDCOUPLING.IS.CRYSTALLINITY",
+      "statement": "R1'S KEYSTONE IS STATED, ITS CONSEQUENCE IS PROVED, AND THE COUPLING IS IDENTIFIED AS A CRYSTALLINITY HYPOTHESIS - THE MASTER CHAIN FUSES THE WHOLE BOARD. Proxigap/Domain/FoldCoupling.lean (293 lines, standard axioms): Smooth.FoldCoupling (margin, jf, bound) - for every f, at most `bound` challenges gamma have the folded list at grid jf smaller than the top list at grid j - margin. Margin is MANDATORY (margin = 0 is the census-refuted form; margin = 1 supported). PROVED: (1) listBoundHoldsFor_of_foldCoupling - FoldCoupling with bound < |F| plus a budget bound one level down CLOSES the 2-adic induction, in precisely this form and no other; (2) foldGamma_eq_linePoint (rfl): the gamma-fold IS LineDecoding's line f_1 + gamma f_2 with f_1 = foldE f, f_2 = foldO f - so R1's coupling at level v IS correlated agreement for the fold pair at level v-1, R3 is the analysis of THIS line (ClusterBound dichotomy and Shortened u-ladder apply verbatim), and Z(foldO f) is the antipodal-symmetry locus of f; (3) the trivial value jf = j unconditionally (listSize_le_foldGamma_of_injOn), so the entire open content is jf < j (ideally ceil(j/2)); (4) gamma_unique_of_foldGamma_eq - at most one gamma collapses any pair. THE OBSTRUCTION, NAMED: |Both| >= agr - n/2 is TIGHT, attained when the agreement set meets each antipodal pair at most once, and sporadic hits contribute O(n/|F|) per gamma (eq_and_zero_of_two_challenges) - SO THE COUPLING IS FALSE FOR ARBITRARY AGREEMENT SETS. It can hold only because real RS agreement sets are antipodally structured: the coupling is a crystallinity hypothesis about mu_2-blocks, the same object UMIN.NOGO.COSET.CLASS and PTE.TWOPOWER.RIGIDITY describe. This explains the census boundary failures (antipodally thin words). MASTER CHAIN: MCA(v) <= list(v) <= coupling(v) = MCA-for-fold-lines(v-1) <= list(v-1) <= ... - the prize's own FRI recursion as proof structure",
+      "status": "THM",
+      "home": "Proxigap/Domain/FoldCoupling.lean",
+      "home_anchor": "FoldCoupling",
+      "object": "eps_mca",
+      "payoff": "The deepest structural finding of the session: every route on the board meets here. R1 needs crystallinity (the R5/Seeds object) at every fold level; R3's machinery analyzes R1's own line; the census's failure mode is explained, not just measured. Decisive next measurement (ROUTES R1 revised milestone 2): |Both| vs agr - n/2 excess on ACTUAL RS lists at n = 16, 32 - Theta(n) excess means jf < j is true and the proof must consume crystallinity; O(1) excess kills R1 the same death as the fibre object",
+      "edges": [
+        {
+          "to": "FOLD.PROJECTION.MACHINE.CHECKED",
+          "kind": "needs"
+        },
+        {
+          "to": "MCA.REDUCES.TO.SHORTENED.LIST",
+          "kind": "equivalence",
+          "under": "foldGamma_eq_linePoint: R1's coupling at level v is exactly R3's line object at level v-1 with f_1 = foldE f, f_2 = foldO f"
+        }
+      ]
+    },
+    "MCA.SUBJOHNSON.UNCONDITIONAL": {
+      "id": "MCA.SUBJOHNSON.UNCONDITIONAL",
+      "statement": "THE REPO'S FIRST UNCONDITIONAL NONVACUOUS MCA BOUND, MACHINE-CHECKED: IN THE SUB-JOHNSON WINDOW THE SHORTENED-LIST REDUCTION BECOMES A THEOREM. Proxigap/Domain/SubJohnson.lean (365 lines, standard axioms): the restriction transport is one lemma (card_filter_subtype - persAgr already counts inside Z(f_2)), then johnson_card_bound applies verbatim on the punctured domain (arbitrary-iota, as Shortened predicted). ncard_persistent_le bounds the persistent class by Johnson; mcaBadFrac_le_subJohnson assembles through mcaBadFrac_le_of_persistent_only with t = wt(f_2) EXACTLY (a slack t silently degrades the threshold since larger N makes Johnson harder - correction found during formalization). HEADLINE (mcaBadFrac_le_deployed): at n = 2^20, rho = 1/2, delta = 1/8, for ANY line whose generator has support <= n/4: mcaBadFrac <= 5n/|F| = 5*2^-236 at |F| = 2^256 - no hypothesis on the code, the line, or the list size. Integer cutoff proved exactly: the Johnson condition holds at u = 284633 and fails at 284634 (real root n(5/8 - sqrt2/4) = 284632.4). Johnson list bounds: Lb = 1 at u = 2^17, Lb = 5 at u = 2^18. HONESTY SCOPE: sub-Johnson, worthless at the prize radius (above capacity, where Johnson is silent); real for the deployed FRI window delta ~ 0.05-0.25; does not improve the ladder above the Johnson threshold where Shortened's first moment closes the route negatively",
+      "status": "THM",
+      "home": "Proxigap/Domain/SubJohnson.lean",
+      "home_anchor": "UNCONDITIONAL",
+      "object": "eps_mca",
+      "payoff": "Converts the t = u reduction from conditional to theorem in the deployed regime - a citable unconditional correlated-agreement-style bound for FRI-scale radii on the prize code, from the session's own reduction chain (ClusterBound -> Shortened -> SubJohnson). Also fixes a real trap for future users: mcaBadFrac_le_of_persistent_only must be instantiated at exact weight, not slack",
+      "edges": [
+        {
+          "to": "MCA.REDUCES.TO.SHORTENED.LIST",
+          "kind": "needs"
+        }
+      ]
     }
   }
 }

@@ -47,6 +47,72 @@ Falsifier: if the list-object coupling term is as large as the trivial bound
 at one level, the recursion never closes and the route dies the same death
 the fiber-object product bound did.
 
+### R1's keystone, stated — `Proxigap/Domain/FoldCoupling.lean`
+
+Milestone 1 is done (`Fold.lean`). The coupling is now a named `Prop` with three
+corrections forced by measurement and by arithmetic.
+
+**(i) The margin is mandatory.** `O1.CENSUS.N32.CRYSTALLINE`: the naive form is
+**FALSE at the agreement boundary** — at `n = 16` the failures sit in `2` of `150`
+words, both at agreement *exactly* `(1−δ)n`, with bad-`γ` fraction `76–88 %`, not
+`O(1/q)`; `0` failures in the other `148`. So `Smooth.FoldCoupling` carries an
+explicit `margin : ℕ` and takes the hypothesis list at grid index `j − margin`.
+`margin = 0` is the refuted form; `margin = 1` is what the census supports.
+
+**(ii) The folded radius is a separate parameter, and the trivial value is
+proved.** The fold preserves the *absolute* error count, not the relative one:
+agreement `n−j` upstairs gives `|Both| ≥ n/2 − j` out of `n/2`, i.e. folded index
+`jf = j` on half the domain — that *is* the factor 2.
+`listSize_le_foldGamma_of_injOn` proves the coupling unconditionally at `jf = j`
+for every injective challenge, so the entire open content is `jf < j`
+(ideally `jf = ⌈j/2⌉`).
+
+**(iii) THE CONSEQUENCE IS PROVED — this is the piece that pins the conjecture.**
+`listSize_le_of_foldCoupling` and `listBoundHoldsFor_of_foldCoupling`:
+`FoldCoupling` with `bound < |𝔽|`, plus a budget bound one level down at the
+folded radius, gives `ListBoundHoldsFor F D.pts k m ((j−margin)/n) ε` — through
+`Interleave.listBoundHoldsFor_interleave_of_base`, exactly as
+`Fold.listBoundHoldsFor_fold` does. So the 2-adic induction *closes* the moment
+the coupling is supplied, in precisely this form and no other.
+
+**The master chain (the identification that reorganises the board).**
+`foldGamma_eq_linePoint`: `foldγ f = foldE f + γ • foldO f` — literally
+`LineDecoding`'s line `f₁ + γ·f₂` with `f₁ = foldE f`, `f₂ = foldO f`, on
+`μ_{n/2}`. Therefore
+
+```text
+   MCA(v) ⟸ list(v) ⟸ coupling(v) = MCA-for-fold-lines(v−1) ⟸ list(v−1) ⟸ …
+```
+
+**R1's coupling at level `v` IS correlated agreement for the pair
+`(foldE f, foldO f)` at level `v−1`** — the recursion the prize's own FRI
+protocol runs, used as proof structure. Consequences: R3 is not a side branch but
+the analysis of *this very line*, so `ClusterBound`'s dichotomy and `Shortened`'s
+`u`-ladder apply to the coupling verbatim; and `Z(f₂) = Z(foldO f)` is the
+**antipodal-symmetry locus of `f`**, which is where the coset weight `u` of
+`Shortened` comes from on this route.
+
+**The obstruction, named.** The trivial case shows why `jf < j` is hard rather
+than merely unproved. Folded agreement equals `|Both|` up to `O(n/|𝔽|)` sporadic
+hits — each position off `Z(foldO f)` is explained by exactly *one* `γ`
+(`LineDecoding.eq_and_zero_of_two_challenges`), so a random `γ` collects
+essentially none of them — and `|Both| ≥ agr − n/2` is **tight**, attained
+whenever the agreement set meets each antipodal pair at most once. **So the
+coupling is FALSE for arbitrary agreement sets.** It can hold only because the
+agreement sets of a genuine RS list are antipodally structured — i.e. the
+coupling is a *crystallinity* hypothesis about `μ_2`-blocks, the same object
+`UMIN.NOGO.COSET.CLASS` and the 2-power PTE rigidity of the Seeds section
+describe. That is the sharpest available statement of what R1 needs, and it
+explains the census: the boundary words are exactly those whose agreement set is
+antipodally *thin*.
+
+Revised milestone 2: measure `|Both|` versus `agr − n/2` on actual RS lists (not
+arbitrary sets) at `n = 16, 32` — i.e. measure the antipodal structure of real
+agreement sets. If the excess over `agr − n/2` is `Θ(n)` on lists but `0` on
+adversarial sets, `jf < j` is true and the proof must consume crystallinity; if
+it is `O(1)`, R1 dies here and the death is the same one `fold_descent.md`
+recorded for the fibre object.
+
 ## R2 — Equivariant genericity by rungs (list challenge, upper half)
 
 The ST20 ladder decomposes the window into ~127 rung statements; each rung is

@@ -24,6 +24,7 @@ Aggregator.  The dependency order is the mathematical order:
       ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
       │     └── Descent  the DIVISOR LATTICE: lists monotone along x ↦ x^d  [DESCENT.DIVISOR.MONOTONE]
       │           └── Fold  the PROJECTION face of the same map: even/odd, and the factor 2  [MCA.LINEKERNEL.ONLY.ROUTE]
+      │                 └── FoldCoupling  R1's keystone as a Prop; the induction CLOSES given it; coupling = crystallinity  [R1]
       ├── BlockPacking  packing on any sub-arena, and why blocks lose      [G-CAPREACH]
       ├── Terwilliger  the BASE-POINTED frame: sphere profile, two facets  [G-TERWILLIGER]
       │     └── Coupling  the facet that COUPLES spheres, and its no-go   [G-TERWILLIGER]
@@ -48,6 +49,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── Coset  and so is the `∀ f`: only an information set's kernel matters
       │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
       │                 └── Shortened  R3's u-ladder: the route survives only at u = 0, where it is free  [MCA.REDUCES.TO.SHORTENED.LIST]
+      │                       └── SubJohnson  Johnson supplies L̄ on Z(f₂): an UNCONDITIONAL mcaBadFrac bound  [MCA.REDUCES.TO.SHORTENED.LIST]
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
       │     └── SABarrier  Λ_max(m,m−1) ≤ n free, so the ℓ² route is redundant
       ├── Locator     a fibre is a coset of RS_k in locator space       [THE_MECHANISM]
@@ -109,6 +111,7 @@ import Proxigap.Domain.PerCode
 import Proxigap.Domain.Tower
 import Proxigap.Domain.Descent
 import Proxigap.Domain.Fold
+import Proxigap.Domain.FoldCoupling
 import Proxigap.Domain.Bridge
 import Proxigap.Domain.Capacity
 import Proxigap.Domain.Threshold
@@ -118,6 +121,7 @@ import Proxigap.Domain.Interleave
 import Proxigap.Domain.Coset
 import Proxigap.Domain.ClusterBound
 import Proxigap.Domain.Shortened
+import Proxigap.Domain.SubJohnson
 import Proxigap.Domain.BlockPacking
 import Proxigap.Domain.Terwilliger
 import Proxigap.Domain.Coupling
