@@ -1777,3 +1777,160 @@ worth implementing (both cheap, both may prune heavily):
 10⁹ samples: ~1 core-day. Exact char-0 re-verification of any hit: minutes.
 **Total: one core-month, dominated by `n' = 32`, with the decisive cheap step
 (`n' = 16`) runnable immediately.**
+
+### R2.10 — Completeness repaired: the generalized witness space, and a positive theorem at `n' = 16`
+
+The formalizer is right: R2.9 step 2 is false as an `⟺`. Disjointification via
+private parts preserves the syzygy but not the cardinalities, and padding costs
+degrees. Here is the exact repair, with the cost of padding computed — it turns
+out to be **exactly `s`, the number of shared positions**, which both explains the
+failure and hands back a complete space small enough to enumerate at `n' = 16`.
+
+#### (1) The generalized witness — per-index budgets, derived
+
+Let `Dᵢ` be the actual disagreement sets, `|Dᵢ| ≤ j`, arbitrary overlaps. Put
+`Aᵢ = Dᵢ ∖ (Dⱼ∪D_k)` (private parts, pairwise disjoint, `aᵢ := |Aᵢ|`),
+`U = D₁∪D₂∪D₃`, `W = μ_{n'} ∖ U`, and `s = |U| − Σaᵢ` (positions in ≥ 2 of the
+`Dᵢ`). Since `μ ∖ (Dᵢ∪Dⱼ) = W ⊔ A_k`, the locator `σ_W` is a common factor of all
+three terms and divides out:
+
+> **`σ_{A₁}P₁ + σ_{A₂}P₂ + σ_{A₃}P₃ = 0`,  `Aᵢ` pairwise disjoint,
+> `deg Pᵢ < dᵢ := k − |W| − aᵢ = k − n' + Σa + s − aᵢ`.**
+
+Writing the overlap counts as `s₁₂,s₁₃,s₂₃` (pairwise-only) and `s₁₂₃` (triple),
+and using `|Dᵢ| = aᵢ + sᵢⱼ + sᵢ_k + s₁₂₃`, this collapses to a clean form:
+
+```text
+        dᵢ  =  d₀ − s_{jk} − s₁₂₃ ,        d₀ := 2j − (n' − k)   (R2.9's budget)
+        aᵢ  =  j − sᵢⱼ − sᵢ_k − s₁₂₃      (at maximal patterns, |Dᵢ| = j)
+        E   =  2(n'−k) − 2s − Σa  =  2(n'−k) − 3j + s₁₂₃ .
+```
+
+**The budget for `Pᵢ` is reduced by exactly the shares not involving `i`.** That
+is the mechanism the formalizer hit, quantified.
+
+**The padding lemma (and why R2.9 was right for `s = 0`).** Pad `Aᵢ → Aᵢ ⊔ Bᵢ`
+with `|Bᵢ| = tᵢ`, all disjoint and fresh, and multiply the syzygy by
+`σ_{B₁}σ_{B₂}σ_{B₃}`. The new cofactor `Pᵢ∏_{l≠i}σ_{B_l}` has degree
+`< dᵢ + Σ_{l≠i}t_l`, and the new budget is `dᵢ^{new} = dᵢ + Σ_{l≠i}t_l` —
+**an exact match, no slack lost.** So *within a fixed share vector* every pattern
+reduces to the maximal one (`|Dᵢ| = j` for all `i`). In particular:
+
+* **`s = 0` ⟹ everything reduces to R2.9's `(j,j,j)`** (room: `3j ≤ n'` ✓). R2.9
+  is therefore complete on the `s = 0` stratum — its claim was right there and
+  wrong only for `s ≥ 1`.
+* **Padding across `s` fails by exactly `s`**: the transformed cofactor overshoots
+  `d₀`-type budgets by `s`. That is the formalizer's "padding costs degrees",
+  with the price named.
+
+> **COMPLETE WITNESS SPACE:** `{(s₁₂,s₁₃,s₂₃,s₁₂₃) ∈ ℤ⁴_{≥0} : dᵢ ≥ 1, aᵢ ≥ 0,
+> Σa + s ≤ n'}` × `{pairwise-disjoint triples (A₁,A₂,A₃) of sizes (a₁,a₂,a₃)}` ×
+> `{rank test of the (k−n'+Σa+s) × Σdᵢ matrix with columns Xᵉ·σ_{Aᵢ}, e < dᵢ}`.
+
+**Backward still holds** (checked): from any such syzygy with all `Pᵢ ≠ 0`, set
+`Q_{ij} = σ_W σ_{A_k} P_k` — each has `deg = |W| + a_k + deg P_k < k` on the nose —
+take `c₁ = 0, c₂ = −Q₁₂, c₃ = Q₃₁`, choose the `s` shared positions and `W`
+anywhere compatible, and define `f = cᵢ` on `Sᵢ` (consistent because
+`Sᵢ∩Sⱼ = W ⊔ A_k ⊆ Z(Q_{ij})`). Sizes `|Sᵢ| = n' − |Dᵢ| ≥ a`. **So it is still a
+certificate class, just larger.** `RungTwo.lean`'s `Rung2Witness` generalizes by
+replacing the single `j`/`d` with per-index `aᵢ`/`dᵢ` and adding `Rest = W`
+together with the `s` shared positions; its non-degeneracy lemma
+(`R_eq_zero_of_syzygy`, root counting) goes through verbatim under
+`max_i dᵢ ≤ min_i aᵢ − 1`, **which holds for every type at `n' = 16`** (`d ≤ 2`,
+`a ≥ 3`), so no new hypothesis is needed there.
+
+#### (2) Feasibility — enumerable at `n' = 16`, NOT at `n' = 32`
+
+`n' = 16, k = 8, j = 5, d₀ = 2`. Condition `s_{jk} + s₁₂₃ ≤ 1` gives **exactly 5
+types up to `S₃`**:
+
+| `(a₁,a₂,a₃)` | `(d₁,d₂,d₃)` | `s` | matrix | `E` | ordered patterns |
+|---|---|---|---|---|---|
+| (5,5,5) | (2,2,2) | 0 | 7×6 | 1 | 12 108 096 |
+| (5,4,4) | (1,2,2) | 1 | 6×5 | 1 | 50 450 400 |
+| (4,4,4) | (1,1,1) | 1 (triple) | 5×3 | 2 | 63 063 000 |
+| (4,4,3) | (1,1,2) | 2 | 5×4 | 1 | 50 450 400 |
+| (3,3,3) | (1,1,1) | 3 | 4×3 | 1 | 19 219 200 |
+
+**Total 195 291 096 = 2^{27.5} ordered patterns; `2^{20.5}` after the
+`n'·φ(n') = 128`-element domain symmetry.** Matrices are at most `7×6`, so the
+per-pattern test is a tiny exact rank — **no EEA needed at this size** (R2.9's
+continued-fraction test was designed for `n' = 128`; at `n' = 16` direct rank is
+simpler and faster). At `10⁶–10⁷` patterns/core/second: **seconds to a couple of
+minutes for the complete space.** ✅
+
+`n' = 32, k = 16, j = 10, d₀ = 4`: **35 types**, total `2^{60.3}` ordered,
+`2^{51.3}` after symmetry ≈ `2.8×10^{15}`. At `10⁶/s` that is **~90 core-years**.
+❌ **The complete decision at `n' = 32` is out of reach** — R2.9's "complete,
+10–40 core-days" estimate was for the equal-size stratum only and does not
+survive generalization. Say so plainly.
+
+#### (3) The transfer, redone for the generalized space at `n' = 16`
+
+Largest minor is `6×6`; entries are elementary symmetric functions of ≤ 5 roots
+of unity, `|e_r| ≤ C(5,2) = 10`:
+
+```text
+   |minor| ≤ 6!·10⁶ = 2^{29.4} per embedding ;  [ℚ(ζ₁₆):ℚ] = 8
+   |Norm to ℤ| ≤ 2^{235.4} .
+```
+
+Two consequences, and the first is the good one:
+
+* **Every field of characteristic `p > 2^{236}` containing `μ₁₆` has NO
+  exceptional primes at all** — a prime that large cannot divide a nonzero
+  integer below `2^{235.4}`. **A 256-bit prize prime field (`p > 2^{255}`) is
+  therefore covered unconditionally.**
+* For `2^{128} ≤ p ≤ 2^{235}`: at most **1** bad prime per pattern, union
+  `≤ 2^{27.5}` out of `≈ 2^{245.5}` legal primes — **margin 218 bits**, and the
+  exceptional set is explicitly computable (the minors' norms).
+
+> **THE POSITIVE THEOREM (conditional only on the run coming back clean).** If the
+> complete `n' = 16` enumeration finds no syzygy, then
+> `RS[F, μ₁₆, 8]` is `(5/16, 2)`-list-decodable — **rung 2 holds at `μ₁₆` — for
+> every field `F ⊇ μ₁₆` of characteristic `> 2^{236}`, with no exceptions, and for
+> every prize-legal field outside an explicit set of `≤ 2^{27.5}` primes.**
+
+#### (4) Honest scope — what this does and does not start
+
+This would be the program's **first positive genericity theorem**, and it repairs
+the upward asymmetry *at fixed `n'`*: a clean run now proves something instead of
+nothing. But be exact about the reach:
+
+* It is a theorem about **`μ₁₆`**. `Descent` lifts *violations* upward, never
+  bounds, so it says nothing about `μ_{2^20}`. `MDS(128)` is not started in the
+  sense of being implied — what is started is the **method**: complete space +
+  exact norm transfer = a theorem generator at fixed small `n'`.
+* The method does not scale: `n' = 32` is already `90` core-years and `n' = 128`
+  is `2^{190}`-ish. So the ladder cannot be climbed by enumeration; a *structural*
+  completeness argument (one covering all share vectors and all `Aᵢ` at once)
+  is what would generalize, and none is in hand.
+* Value of a clean `n' = 16` run beyond the theorem: it is the first data point
+  on whether `μ_{n'}`'s special position ever drops the rank, and it validates
+  every piece of the pipeline (type enumeration, rank test, norm transfer,
+  `RungTwo.lean` certificate) end to end before anyone spends compute at 32.
+
+#### (5) Engine spec — deltas from R2.9 only
+
+1. **Outer loop is now over share vectors**, not just disjoint triples: enumerate
+   `(s₁₂,s₁₃,s₂₃,s₁₂₃)` with `s_{jk}+s₁₂₃ ≤ d₀−1`, derive `(aᵢ)` and `(dᵢ)`, then
+   enumerate disjoint triples of sizes `(a₁,a₂,a₃)`. 5 types at `n'=16`.
+2. **Columns have per-index degree budgets**: `Xᵉσ_{Aᵢ}` for `e < dᵢ`, not a
+   common `d`. Matrix is `(k−n'+Σa+s) × Σdᵢ`.
+3. **Drop the EEA test at `n' = 16`** — direct exact rank of a `≤7×6` matrix.
+   Keep EEA only if `n' = 128` structured strata are ever attempted (and note it
+   needs re-derivation for unequal budgets there).
+4. **Screen mod `p ≡ 1 (mod 16)`** exactly as before (complete filter, no false
+   negatives); at `n'=16` the whole space fits in one pass, so screen at two
+   primes and verify any survivor over `ℤ[ζ₁₆]`.
+5. **`RungTwo.lean` delta**: generalize `Rung2Witness` to per-index `(aᵢ, dᵢ)`
+   plus `Rest` and the shared positions; the non-degeneracy hypothesis becomes
+   `max dᵢ < min aᵢ`, automatic at `n'=16`. The four implicit hypotheses the
+   formalizer extracted all have per-index analogues (`dᵢ + n' ≤ aⱼ+a_k+s+k` is
+   the generalized `hd`).
+6. **`n' = 32` is descoped.** Do not attempt the complete space there; if a
+   partial run is wanted, run the `s = 0` stratum only (which R2.9's spec already
+   covers and which the padding lemma shows is self-contained) and label it
+   explicitly partial.
+
+**Compute budget: minutes for the complete, theorem-producing `n' = 16` run.**
