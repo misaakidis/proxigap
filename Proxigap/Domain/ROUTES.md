@@ -293,8 +293,10 @@ needs
         E  >  m(n−m)/n  =  262 128 ,        available E = d0 q = 8192 .
 ```
 
-> **The missing inequality, named exactly: the deficit is a factor
-> `m(n−m)/(n·E) = 32.00`.** Second-moment machinery needs the typical move to be
+> **The missing inequality, named exactly: the deficit is the exact rational
+> factor `m(n−m)/(n·E) = 262128/8192 = 16383/512 = 32 − 1/512 = 31.998046875`**
+> (an earlier draft rounded this to "32.00"; note `262128 = 32·8192 − 16`).
+> Second-moment machinery needs the typical move to be
 > `≈ n/4`; the crystal quantum is `≈ n/128`. Quantization at the block scale is
 > **five binary orders of magnitude too fine to be seen by any second-moment
 > argument.** This is a sharp, numeric restatement of
@@ -310,12 +312,19 @@ and it *worsens* as `E` shrinks. Modular FW needs `|M| mod p ∉ L`; here
 `t ≡ 0 (E)` forces `|M ∩ M′| ≡ |M| (mod 2)`, so the hypothesis fails at every
 prime. Both are dead; do not retry.
 
-Lean shape for the surviving half (this one is provable today):
-`L * (m^2 / n - (m - E)) ≤ E` from `Cocycle.sum_covMult_sq_eq`,
-`Cocycle.offdiag_le_of_pairwise_le` and a `quantizedOverlap` hypothesis
-`∀ c c' ∈ Λ, c ≠ c' → (D.agreementSet f c ∩ D.agreementSet f c').card ≤ m - E`.
-Stating it is worth doing precisely because it makes the factor 32 a
-machine-checked number rather than an estimate.
+**DONE, in Lean: `Proxigap/Domain/QuantizedMoment.lean`** (zero `sorry`, standard
+axioms). `Smooth.card_le_of_quantizedOverlap` is `L·(m²/n − (m−E)) ≤ E` from
+`Smooth.QuantizedOverlap`; deliverable 1 turned out to exist already as
+`Proxigap.johnson_card_bound` (Cassuto–Bruck), so the file transports it into the
+`agreementSet` vocabulary rather than reproving it. The numeric layer is
+machine-checked: `prize_threshold` (`= 262128`), `prize_quantized_vacuous`,
+`prize_deficit_from_params` (`= 16383/512`), `prize_deficit_eq` (`= 32 − 1/512`).
+And the file proves **more than the single instance**: `threshold_closed_form`
+gives the threshold as `n/4 − q²/n`, and `quantized_vacuous_of_small_gain` shows
+the route is vacuous for **every** gain `q ≤ 8192` with any quantum `E ≤ 2q`
+(which `Smooth.d0_le_two_mul` guarantees) — i.e. at every radius the budget can
+reach, not just at `q = 4096`. Non-vacuity would need `q ≈ (√5−2)n/2 ≈ 0.118n`,
+fifteen times past the budget's ceiling and far above capacity.
 
 ### C4 — "No glass" = "no RSB cascade" = the multi-level collapse **[THM in class]**
 
@@ -479,10 +488,12 @@ ultrametricity would require `|Both|` to vanish, and
    mod-`p` transfer — which C2 prices at a 910 466-bit annealed margin.
 
 2. **The factor-32 deficit (C3)** — the `κ = k−1` × quantization composition is
-   vacuous by *exactly* `m(n−m)/(n·d0 q) = 32.00`. That single number is the
-   genericity target in its sharpest form, it is what R6 must buy, and the
-   third moment is already known not to supply it. Stating
-   `L·(m²/n − m + E) ≤ E` in Lean makes the 32 machine-checked.
+   vacuous by *exactly* `m(n−m)/(n·d0 q) = 16383/512 = 32 − 1/512`. That single
+   number is the genericity target in its sharpest form, it is what R6 must buy,
+   and the third moment is already known not to supply it. **Now machine-checked**
+   (`Proxigap/Domain/QuantizedMoment.lean`), together with the stronger general
+   form: the route is vacuous at *every* gain `q ≤ 8192`, so it is not a
+   parameter accident but a property of the whole window.
 
 Runners-up worth logging: the **divisor-window** statement (C5 — a divisor in
 `[7884, 8192)` would close the window from above by 3787 grid steps, so 2-power

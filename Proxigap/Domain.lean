@@ -25,6 +25,7 @@ Aggregator.  The dependency order is the mathematical order:
       ├── Terwilliger  the BASE-POINTED frame: sphere profile, two facets  [G-TERWILLIGER]
       │     └── Coupling  the facet that COUPLES spheres, and its no-go   [G-TERWILLIGER]
       │           └── Cocycle  transitivity: real for Z, VACUOUS for the bound  [G-TERWILLIGER]
+      │                 ├── QuantizedMoment  the second moment cannot see block quantization: deficit 32 − 1/512  [NOGLASS.DEFICIT.THIRTYTWO]
       │                 └── Extremal  the SIMPLEX: a saturating list covers evenly  [G-TERWILLIGER]
       │                       └── Embedding  Hamming IS Euclidean; the whole PSD family  [G-TERWILLIGER]
       │                             └── Occupancy  PAST JOHNSON on lines: a LINEAR hypothesis  [G-TERWILLIGER]
@@ -111,6 +112,7 @@ import Proxigap.Domain.BlockPacking
 import Proxigap.Domain.Terwilliger
 import Proxigap.Domain.Coupling
 import Proxigap.Domain.Cocycle
+import Proxigap.Domain.QuantizedMoment
 import Proxigap.Domain.Extremal
 import Proxigap.Domain.Embedding
 import Proxigap.Domain.Occupancy
