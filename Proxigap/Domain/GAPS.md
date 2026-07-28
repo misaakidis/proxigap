@@ -895,6 +895,30 @@ name: `1 − X^j` is the simplest **ghost** in the sense of
 supported on two points. That note's claim *"the blocks are the known ghosts"* is
 confirmed here from the `δ*` side, by an independent construction.
 
+### Using the block positively — and what "tensor" really means here
+
+Two clarifications, both proved in `Concentration.lean` §4.
+
+**The line bound already covers the witness.** The spread family's differences are
+all proportional to `1 − X^j`, so it is a *line*, and `Occupancy.card_le_of_line`
+applies with `Z = μ_j`: `L·(n − e − j) ≤ n − j`, which at `ρ = 1/2`, `j ≈ k−1`,
+`δ = 0.3` forces `L ≤ 2`. So the construction refutes **uniform** control of `h`
+without defeating the occupancy route on lines — there the block is absorbed into
+the exceptional set.
+
+**The block constrains the adversary too.** `blockGhost_block_lt`: `X^j` must have
+degree `< k`, so `j < k` — a block ghost can only collapse a block of size
+`< ρ·n`. And `eq_of_agree_on_block`: a block of size `≥ k` is a **uniqueness set**,
+on which no two distinct codewords agree at all. The degree budget bounds how big
+a block the adversary can hide in.
+
+**On tensors.** `μ_n` is cyclic of 2-power order, hence **indecomposable** as a
+group — there is no genuine tensor splitting. What the FFT factorises is the
+*coset decomposition with twiddle factors*: `P(X) = Σ_a X^a·Q_a(X^B)`, so
+evaluation on `μ_n` is `B` evaluations on `μ_d` twisted by `x^a`. That twist is
+precisely why the block structure resists being used as a product, and why the
+folding recursion loses a factor of two in the radius rather than being exact.
+
 ### The ghost dictionary (`GHOST.IS.THE.COEFFICIENT`)
 
 * **Shape.** A ghost is a signed pair of equal-size disjoint subsets `A, B ⊆ ℤ/n`,

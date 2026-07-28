@@ -61,6 +61,19 @@ route fails on them too, and for the same reason: **on a block the code degenera
 to a code on the quotient**, and every bound that measures how far codewords
 spread apart measures nothing there.
 
+**The line bound already accounts for it.**  The family's differences are all
+proportional to `1 − X^j`, so it is a **line**, and `Occupancy.card_le_of_line`
+applies to it with `Z = μ_j` — giving `L·(n − e − j) ≤ n − j`, which is not
+vacuous.  So this construction refutes *uniform* control of `h`; it does not
+defeat the occupancy route on lines, where the block is absorbed into the
+exceptional set `Z`.  At `ρ = 1/2`, `j ≈ k−1` and `δ = 0.3` it forces `L ≤ 2`.
+
+**And the block cuts the other way too** (§4).  `X^j` must have degree `< k`, so
+`j < k`: a block ghost can only collapse a block of size `< ρ·n`.  And
+`eq_of_agree_on_block` says a block of size `≥ k` is a *uniqueness set* — two
+codewords cannot agree on one at all.  The degree budget of the code is a bound
+on how large a block the adversary can hide in.
+
 That is the fifth independent route to the same wall and the first that names the
 witness explicitly rather than the wall.  What remains open is not "bound `h`" —
 that is now refuted — but whether a bound can use the block structure *positively*,
@@ -162,6 +175,45 @@ theorem spreadWord_injOn {Q : Polynomial F} {β : F} {y : ↥D.pts}
   rcases mul_eq_zero.mp h' with h1 | h1
   · exact sub_eq_zero.mp h1
   · exact absurd (sub_eq_zero.mp h1).symm hy
+
+/-! ## 4. Using the block positively: it is expensive to agree on -/
+
+omit [Fintype F] in
+/-- **The tensor/decimation constraint on a block ghost.**
+
+The collapse needs `Q = X^j` to have degree `< k`, i.e. `j < k`.  Since the
+collapse locus is `μ_j`, of size `j`, this says:
+
+```text
+        a block ghost can only collapse a block of size  < k = ρ·n .
+```
+
+So the adversary's block is confined to a `< ρ` fraction of the domain — the
+degree budget of the code *is* a bound on how big a block it can hide in.  This
+is the block structure used **for** the bound rather than against it. -/
+theorem blockGhost_block_lt {j k : ℕ} (hj : 0 < j)
+    (hQ : (X ^ j : Polynomial F).degree < (k : WithBot ℕ)) : j < k := by
+  rw [degree_X_pow] at hQ
+  exact_mod_cast hQ
+
+omit [Fintype F] in
+/-- **Two codewords agreeing on a full block of size `≥ k` are equal.**
+
+The positive statement behind it: a nonzero polynomial of degree `< k` cannot
+vanish on `k` points, so a block of size `≥ k` is a *uniqueness set* for the code.
+Blocks larger than the dimension cannot be agreed on at all. -/
+theorem eq_of_agree_on_block {k : ℕ} {c c' : ↥D.pts → F}
+    (hc : c ∈ Proxigap.RSCode F D.pts k) (hc' : c' ∈ Proxigap.RSCode F D.pts k)
+    {S : Finset ↥D.pts} (hS : k ≤ S.card) (hagree : ∀ x ∈ S, c x = c' x) :
+    c = c' := by
+  by_contra hne
+  have hlt := D.card_inter_agreementSet_lt c hc hc' hne
+  rw [D.agreementSet_self, Finset.univ_inter] at hlt
+  have hsub : S ⊆ D.agreementSet c c' := by
+    intro x hx
+    exact D.mem_agreementSet.mpr (hagree x hx)
+  have := Finset.card_le_card hsub
+  omega
 
 end Smooth
 
