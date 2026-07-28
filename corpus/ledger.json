@@ -3648,6 +3648,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "SMOOTH.COSET.TRANSFER": {
+      "id": "SMOOTH.COSET.TRANSFER",
+      "statement": "EVERY THEOREM IN THE DOMAIN DIRECTORY TRANSFERS FROM THE SUBGROUP mu_n TO EVERY COSET a.mu_n. ABF26 Definition 2.12 defines a smooth domain as a multiplicative COSET a.H of a 2-power subgroup, but the Smooth structure of Domain/Basic.lean is the subgroup itself (pts = {g^i}, i.e. a = 1), so every theorem in the directory carried a silent restriction to one coset. Scaling by a nonzero a is a bijection L -> a.L of evaluation domains and an isomorphism of the whole situation: Hamming distance is a relabelling invariant (relDist_comp_equiv), RS[F, a.L, k] pulls back to RS[F, L, k] because p(aX) has the degree of p (mem_RSCode_comp, pullback_RSCode), and interleaving commutes with the pullback (pullback_interleave). Hence list sizes agree word for word (listSize_scale) and so do the challenge predicates: ListBoundHoldsFor F (a.L) k m delta eps iff ListBoundHoldsFor F L k m delta eps, and IsDeltaStarGrid F (a.L) k m j iff IsDeltaStarGrid F L k m j",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "transfer of the challenge predicates along a dilation of the evaluation domain",
+      "form_kind": "IDENTITY",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-SMOOTH",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "REMOVES A SILENT RESTRICTION FROM EVERY THEOREM IN THE DIRECTORY. Found by a statement-level review of the Lean against Definition 2.12: Bridge.isSmoothDomain proves Smooth -> IsSmoothDomain, but nothing covered the general coset, so results advertised for smooth domains held only for a = 1. The answer to the grand challenge is now proved to be a function of the SUBGROUP, not of the coset representative, so the restriction was harmless in substance and is now harmless in form. WHAT REMAINS of G-SMOOTH is the converse packaging - that every IsSmoothDomain arises from a Smooth structure - which needs a generator of the subgroup, i.e. cyclicity of finite subgroups of F-units; that is a completeness statement about the STRUCTURE rather than a restriction on the THEOREMS. Related review findings not yet addressed: the MCA side has no grid repair (MCABoundHoldsFor exists, no IsMCADeltaStarGrid, and GrandMCAChallengeAnswer is stated and never used), and the uniform prize target GrandListChallengeAnswer has no repaired form at all - no_answer_of_admissible_below_capacity refutes it only conditionally on the open guess",
+      "lean": [
+        "Proxigap/Domain/Rescale.lean: relDist_comp_equiv, pullback, mem_pullback, listSize_pullback, pullback_interleave, scale, card_scale, scaleEquiv, scaleEquiv_symm_apply, mem_RSCode_comp, pullback_RSCode, listSize_scale, listBoundHoldsFor_scale_iff, isDeltaStarGrid_scale_iff. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "DELTASTAR.BRACKET",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

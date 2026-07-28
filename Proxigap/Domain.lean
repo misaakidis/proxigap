@@ -21,6 +21,7 @@ Aggregator.  The dependency order is the mathematical order:
       ├── FirstMoment  the w=0 Fourier term: a refutation with no construction [G-FOURIER]
       │     └── Delsarte  the LP test function, character-free — and its floor  [G-FOURIER]
       │
+      ├── Rescale     every theorem transfers from μ_n to any COSET a·μ_n   [G-SMOOTH]
       └── DeltaStar   THE COMPOSITION: every constraint on δ*_C in one bracket
             └── Lower  Johnson as the real lower end, and why the budget cannot move it
       ├── Interleave  the `m` in the list challenge is FREE — Thm 4.7's analogue
@@ -66,6 +67,7 @@ import Proxigap.Domain.Coset
 import Proxigap.Domain.BlockPacking
 import Proxigap.Domain.FirstMoment
 import Proxigap.Domain.Delsarte
+import Proxigap.Domain.Rescale
 import Proxigap.Domain.DeltaStar
 import Proxigap.Domain.Lower
 import Proxigap.Domain.Instances
