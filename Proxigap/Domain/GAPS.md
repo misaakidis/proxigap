@@ -843,6 +843,14 @@ line, every radius — **zero violations**; and at `ρ = 1/2` from `n = 2^4` to
 `2^20`, Johnson certifies nothing above `δ = 0.2929` while the line bound is
 finite to `δ_min = 0.5000`, at every `n`. At `δ = 0.4` it reads `L ≤ 10`.
 
+**And the received word drops out.** `ClassBounded Λ x h` — every agreement class
+at `x` has size `≤ h`, over all values — does not mention `f`, and
+`covMult_le_of_classBounded` turns it into `N_f(x) ≤ h` for *every* `f`, since
+the codewords agreeing with `f` at `x` all take the single value `f(x)`. So
+`card_le_of_classBounded` holds for every received word at once: the open
+question is about the **codeword configuration alone**, with the `∀ f` of the
+grand challenge discharged by a second, independent route.
+
 **The honest scope.** `h ≤ L − 1` always — the configuration contains `0` and
 spans `W`, so it cannot sit inside one hyperplane coset — and at `h = L − 1` the
 bound degenerates to `L·e ≥ n − z`, a *lower* bound saying nothing. So this is

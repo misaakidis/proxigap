@@ -54,6 +54,16 @@ At `ρ = 1/2`, `δ = 0.4`, this gives `L ≤ 5` — a radius where Johnson says 
 at all.  `card_le_of_line_rs` specialises `P` to a difference of codewords, where
 `z < k` comes free from `Cocycle.hammingDist_gt_of_ne`.
 
+## The received word drops out
+
+`ClassBounded Λ x h` says every agreement class at `x` has size `≤ h`, over all
+values — **it does not mention `f`**.  `covMult_le_of_classBounded` then gives
+`N_f(x) ≤ h` for *every* received word, because the codewords agreeing with `f`
+at `x` all take the single value `f(x)` there and so form one class.  So
+`card_le_of_classBounded` holds for every `f` simultaneously, and the open
+question is about the code alone: the `∀ f` quantifier is already discharged, by
+a second route independent of `Coset.lean`'s.
+
 ## What it costs, stated plainly
 
 `h ≤ L − 1` always (the configuration contains `0` and spans `W`, so it cannot sit
@@ -248,6 +258,69 @@ theorem card_le_of_line_rs {Λ : Finset (↥D.pts → F)} {f c₀ c₁ : ↥D.pt
         Nat.mul_le_mul_left _ hmono
     _ ≤ D.n - (univ.filter fun x => c₁ x - c₀ x = 0).card := hmain
     _ ≤ D.n := Nat.sub_le _ _
+
+/-! ## 5. The occupancy is a property of the code, not of the received word -/
+
+/-- **The agreement classes at `x` are all of size `≤ h`.**  Over *every* value
+`β`, at most `h` list elements take value `β` at `x`.  Note this **does not
+mention the received word**: it is a statement about the codeword configuration
+alone. -/
+def ClassBounded (Λ : Finset (↥D.pts → α)) (x : ↥D.pts) (h : ℕ) : Prop :=
+  ∀ β : α, (Λ.filter fun c => c x = β).card ≤ h
+
+omit [Fintype F] [Fintype α] in
+/-- **`N_f(x) ≤ h` for every received word.**  The codewords agreeing with `f` at
+`x` all take the single value `f x` there, so they form *one* class — and the
+class bound was stated for every value. -/
+theorem covMult_le_of_classBounded {Λ : Finset (↥D.pts → α)} {x : ↥D.pts} {h : ℕ}
+    (hcb : D.ClassBounded Λ x h) (f : ↥D.pts → α) :
+    D.covMult Λ f x ≤ h := by
+  classical
+  have hfilt : (Λ.filter fun c => f x = c x) = (Λ.filter fun c => c x = f x) := by
+    ext c; simp [eq_comm]
+  rw [covMult, hfilt]
+  exact hcb (f x)
+
+omit [Fintype F] [Fintype α] in
+/-- **An `f`-free hypothesis separates every received word at once.** -/
+theorem separatedOff_of_classBounded {Λ : Finset (↥D.pts → α)} {Z : Finset ↥D.pts}
+    {h : ℕ} (hcb : ∀ x ∉ Z, D.ClassBounded Λ x h) (f : ↥D.pts → α) :
+    D.SeparatedOff Λ f Z h :=
+  fun x hx => D.covMult_le_of_classBounded (hcb x hx) f
+
+omit [Fintype α] in
+/-- **The bound with the received word eliminated.**
+
+The hypothesis is now purely about the codeword configuration: bound the
+agreement classes off a small set, and the list bound holds for **every `f`
+simultaneously**.  So the open question `Occupancy.lean` isolates — control `h`
+for `RS[F, μ_n, k]` — is a question about the code alone, with the `∀ f`
+quantifier already discharged.  That composes with `Coset.lean`, which discharged
+the same quantifier by a different route. -/
+theorem card_le_of_classBounded {Λ : Finset (↥D.pts → α)} {Z : Finset ↥D.pts}
+    {h e : ℕ} (hcb : ∀ x ∉ Z, D.ClassBounded Λ x h) (f : ↥D.pts → α)
+    (he : ∀ c ∈ Λ, hammingDist f c ≤ e) (hlt : e + Z.card ≤ D.n) :
+    Λ.card * (D.n - e - Z.card) ≤ (D.n - Z.card) * h :=
+  D.card_le_of_separated (D.separatedOff_of_classBounded hcb f) he hlt
+
+omit [Fintype F] [Fintype α] in
+/-- **A line has all classes of size `1` off its direction's zeros** — with no `f`
+in the statement.  Distinct `λ` give distinct values wherever `P(x) ≠ 0`. -/
+theorem classBounded_line {Λ : Finset (↥D.pts → F)} {c₀ P : ↥D.pts → F}
+    (hline : ∀ c ∈ Λ, ∃ lam : F, ∀ x, c x = c₀ x + lam * P x)
+    (x : ↥D.pts) (hPx : P x ≠ 0) :
+    D.ClassBounded Λ x 1 := by
+  classical
+  intro β
+  refine Finset.card_le_one.mpr fun c hc c' hc' => ?_
+  rw [Finset.mem_filter] at hc hc'
+  obtain ⟨lam, hlam⟩ := hline c hc.1
+  obtain ⟨lam', hlam'⟩ := hline c' hc'.1
+  have hval : c₀ x + lam * P x = c₀ x + lam' * P x := by
+    rw [← hlam x, ← hlam' x, hc.2, hc'.2]
+  have hll : lam = lam' := mul_right_cancel₀ hPx (add_left_cancel hval)
+  funext y
+  rw [hlam y, hlam' y, hll]
 
 end Smooth
 
