@@ -4464,7 +4464,8 @@
           "kind": "bounds",
           "under": "resolves the open target named in DESCENT.DIVISOR.MONOTONE's sensitivity clause: the 28.4x family does not exist within the coset-aligned class"
         }
-      ]
+      ],
+      "note": "Defect rigidity machine-checked 2026-07-28 INCLUDING AT char p: Proxigap/Domain/Defect.lean (291 lines, standard axioms). The Newton inversion was already in-repo (psum_determines_multiset -> IsPTE.card_ge); the module packages the defect reading (eq_of_card_sdiff_le: equal syndromes + defect <= q => equal; card_sdiff_add_card_sdiff_ge: min move 2q+2; Smooth.fibre_min_dist on the fibre) and closes the real gap: charCond_of_charP discharges the character hypothesis on ANY field of char p > w - the prize field is char p NON-PRIME at 2^256, which Bridge.charCond_zmod could not reach. Prize-parameter check verified: q = 4096, 2^128 < p gives 8194 <= |M symdiff M'| with ~116 bits of margin. Contrast pair: Defect.lean (char > q, prize field, minimum distance only) vs Crystal.lean (char 0, full coset structure) - the two modules bracket the prize field. The class-theorem count (<= C(u-1,u/2) inside G_E) remains DERIV - it needs G_E as new Smooth-level data plus the counting bijection, a module-sized Tower plumbing job, flagged in the docstring"
     },
     "PTE.TWOPOWER.RIGIDITY": {
       "id": "PTE.TWOPOWER.RIGIDITY",

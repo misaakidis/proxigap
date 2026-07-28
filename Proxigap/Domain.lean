@@ -10,6 +10,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     ├── Duality      Λ_max(m,w) = Λ_max(n−m,w)                [MILE.DUALITY]
       │     ├── Crystal      PTE ⟹ coset union: the CONVERSE of Ew_union_blocks (char 0)  [ROUTES C1]
       │     ├── PTE          collisions ⟺ PTE pairs; the floor; BCH   [MILE.PTE]
+      │     │     └── Defect  defect rigidity: |M △ M'| ≥ 2q+2 — and it HOLDS AT char p  [UMIN.NOGO.COSET.CLASS]
       │     └── Condensate   C(B,t) ≤ Λ_max; exponential near capacity [CAP.FALSE]
       │           └── Elimination   E_w injective on small sets        [IT.INJECTIVITY]
       │                 ├── Averaging  t-block elimination, all t        [G-AVERAGING]
@@ -90,6 +91,7 @@ import Proxigap.Domain.Dictionary
 import Proxigap.Domain.WorstCase
 import Proxigap.Domain.Duality
 import Proxigap.Domain.PTE
+import Proxigap.Domain.Defect
 import Proxigap.Domain.Condensate
 import Proxigap.Domain.Elimination
 import Proxigap.Domain.Averaging
