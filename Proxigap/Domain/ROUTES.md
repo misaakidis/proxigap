@@ -2103,3 +2103,147 @@ crystal sits exactly on the boundary at every `n'` — the same "razor-thin" pat
 as `UMIN.NOGO.COSET.CLASS`'s 4.83 bits and `MDS(128)`'s single rung. Whether that
 recurrence is a coincidence or a theorem is, at this point, the most interesting
 unanswered question in the program.
+
+### R2.12 — Adversarial scrutiny of the 540: the construction survives, one `f` is wrong, and the census hands us an explicit prize-scale counterexample
+
+Attacked on all four angles. **Verdict: the backward construction is sound for
+all five types — but the stated `f` is wrong for two of them, and the census's
+lattice diagnostic yields something far stronger than the census itself.**
+
+#### (ii)/(iv) The prime suspect is eliminated — it is an identity, not a coincidence
+
+`dᵢ` was *defined* in R2.10 as `dᵢ = k − |W| − aᵢ`. Hence
+
+```text
+        |W| + a_k + d_k  =  k    identically,   so   deg Q_{ij} ≤ k − 1 < k .
+```
+
+Computed for all five types: `|W| + a_k + d_k − 1 = 7 = k−1` in **all fifteen**
+(type, index) slots. **The backward degree condition is exactly the forward
+budget, never stricter.** The rank drops are not forward-shadows.
+
+#### (i) The agreement counts hold — but the ORCHESTRATOR'S `f` FAILS FOR TYPES 4 AND 5
+
+R2.10's maximal types have `|Dᵢ| = j = 5` for every `i` and every type (verified),
+so `|Sᵢ| = n' − j = 11` exactly. The *general* construction takes
+`Sᵢ = μ_{16} ∖ Dᵢ` and defines `f := cᵢ` on `Sᵢ`. Well-definedness is exact:
+
+```text
+        Sᵢ ∩ Sⱼ = μ ∖ (Dᵢ ∪ Dⱼ) = A_k ⊔ W        (every shared point lies in Dᵢ∪Dⱼ),
+        Q_{ij} = σ_W σ_{A_k} P_k  vanishes on  W ⊔ A_k .
+```
+
+So `f` is well defined, `agree(f,cᵢ) ⊇ Sᵢ`, `|Sᵢ| = 11`. ✓ for all five types.
+On a triple-shared point (type 3) `f` is *unconstrained* — it lies in no `Sᵢ`,
+disagrees with all three, and is already counted in each `|Dᵢ| = 5`. No break.
+
+**But the specific `f` in the derivation — "`f = c₁` off `A₁`, `= 0` on `A₁`" —
+needs `a₁+|W|+a₂ ≥ 11` and `a₁+|W|+a₃ ≥ 11`.** Best over all relabelings:
+
+| type | `(a)` | `\|W\|` | best | needed | |
+|---|---|---|---|---|---|
+| 1 | (5,5,5) | 1 | 11 | 11 | OK |
+| 2 | (5,4,4) | 2 | 11 | 11 | OK |
+| 3 | (4,4,4) | 3 | 11 | 11 | OK |
+| 4 | (4,4,3) | 3 | **10** | 11 | **FAILS** |
+| 5 | (3,3,3) | 4 | **10** | 11 | **FAILS** |
+
+> **Action for the formalizer: replace that `f` with the general one
+> (`f := cᵢ` on `Sᵢ = μ ∖ Dᵢ`, the `Dᵢ` reconstructed from the share vector).**
+> The `Z`-based `f` only sees the *forced* zeros of the `Q`s and loses the shared
+> positions; types 4 and 5 (216 of the 540 survivors) need the `Dᵢ`-based `f`.
+> This is a real defect in the stated derivation, not in the result.
+
+**(iii) Distinctness:** unchanged and automatic — `max dᵢ = 2 < 3 = min aᵢ` at
+`n' = 16`, so the root-counting argument (`RungTwo.R_eq_zero_of_syzygy`) forces
+all `Pᵢ ≠ 0`, hence all `Q_{ij} ≠ 0`, hence pairwise-distinct polynomials, hence
+distinct words (`deg < k = 8 ≤ 16`). No gap.
+
+#### The census diagnostic — and a correction to my own R2.11.1c
+
+540 survivors, by type: **type 1 `(5,5,5)`, `s = 0`: ZERO**; type 2: 270;
+type 3: 54; type 4: 180; type 5: 36. So R2.9's original space (`s = 0`) would
+have found **nothing** — the R2.10 completeness repair was not a technicality, it
+was the whole result.
+
+Lattice diagnostic (union-of-`μ_m`-cosets test on all three `Aᵢ`): **510
+non-lattice, 27 fully `μ₂`-aligned, 3 fully `μ₄`-aligned.** The sample witness
+`A₁ = {0,1,2,3,8}` is `{0,8} ⊔ {1,2,3}` — one `μ₂`-coset plus a non-aligned
+remainder, confirming non-lattice. So:
+
+* **`OBJECT.SUBGROUP.GENERICITY`'s "extremal configurations are lattice-derived"
+  is REFUTED at `n' = 16`** — 94 % of the witnesses are non-lattice.
+* **But my R2.11.1c headline was over-stated and must be scoped.** That theorem
+  assumed `s = 0`; the general budget is `dᵢ = 2m + s − n'/2`, so `s ≥ 1`
+  *reopens* the coset stratum. The 3 `μ₄`-aligned survivors are exactly
+  `m = n'/4 = 4`, `s = 1`, `dᵢ = 1`. **"The crystalline stratum carries no rung-2
+  witness at any 2-power `n'`" is true only for `s = 0`.** Correction on record.
+
+#### And that correction is the real prize: an EXPLICIT counterexample at `n' = 2^20`
+
+The 3 `μ₄`-aligned survivors are an instance of a closed-form family. Take
+`m = n/4`, three of the four cosets `A₁,A₂,A₃` of `μ_m` (labels `α₁,α₂,α₃ ∈ μ₄`
+distinct), one point `x₀` from the fourth coset shared by all three `Dᵢ`, and
+`W` = the fourth coset minus `x₀`:
+
+```text
+     σ_{Aᵢ} = X^m − αᵢ ,   Σᵢ cᵢ(X^m − αᵢ) = 0  ⟺  Σcᵢ = 0 and Σcᵢαᵢ = 0
+                                              ⟹ a 1-dimensional space of (cᵢ), nonzero.
+     c⁽²⁾ = 0 ,  c⁽¹⁾ = σ_W(X^m−α₃)c₃ ,  c⁽³⁾ = −σ_W(X^m−α₁)c₁ ,   deg = 2m−1 = k−1 < k
+     Dᵢ = Aᵢ ∪ {x₀} ,  |Dᵢ| = m+1 ,  f := cᵢ on μ ∖ Dᵢ  (well defined: μ∖(Dᵢ∪Dⱼ) = A_k ⊔ W)
+```
+
+Verified at `n' = 2^5, 2^8, 2^16, 2^20` — every condition on the nose. At the
+**prize instance** `n = 2^20`, `k = 2^19`:
+
+```text
+     m = 262 144 ,  |W| = 262 143 ,  deg Q = 524 287 = k−1 ,  |Dᵢ| = 262 145 ≤ j = 349 525
+     three distinct codewords at relative distance 262 145/2^20 = 0.2500010
+                                        against  δ₂ = 0.3333340 .
+```
+
+> **ST20 rung 2 is FALSE for `RS[F, μ_{2^20}, 2^19]` — the prize's own code — over
+> every field containing `μ_{2^20}` (i.e. `2^20 ∣ |𝔽|−1`), in every
+> characteristic ≠ 2, by a three-line explicit construction.** No census, no
+> descent, no exceptional primes: the syzygy has coefficients in `ℤ[ζ₄]` and
+> primitivity survives reduction mod every prime.
+
+Admissibility of the family: `|Dᵢ| = n/4 + 1 ≤ ⌈n/3⌉ − 1` holds for all
+`n' ≥ 32`, so **rung 2 fails at every `n' = 2^v ≥ 32` as well.** (`n' = 16` needs
+the census's non-lattice witnesses; `n' = 16` is the boundary case.)
+
+#### Implications — precise, and one of them corrects R2.0
+
+1. **`MDS(128)` is refuted.** `MDS(3) ⟹` rung 2, and `MDS(ℓ) ⟹ MDS(ℓ−1)`, so
+   rung-2 failure kills `MDS(ℓ)` for every `ℓ ≥ 3`. **R2.0's primary route — prove
+   `MDS(128)` for `μ_{2^20}` — is DEAD.** The `[SCAN]` targets on cyclotomic
+   Gaudin / higher-order MDS for cyclic sets are answered in the negative by
+   construction; retire them.
+2. **The grand challenge is UNTOUCHED, and R2.0 over-claimed.** R2.0 said "the
+   grand list challenge IS ST20 rung 127". Wrong: rung 127 gives `|Λ| ≤ 127`,
+   the challenge asks `|Λ| ≤ 2^128`, so rung 127 is **sufficient, not
+   necessary** — I flagged the `2^121` slack as a curiosity, and it is in fact
+   **load-bearing**. Our witness gives `|Λ(0.2500010)| ≥ 3`, entirely compatible
+   with `|Λ(0.4960938)| ≤ 2^128`. **The prize is a counting question after all**
+   — the exact inverse of R2.0's slogan, and R2.0's §1 should be read with that
+   correction.
+3. **`ST20.LADDER.L2.FALSE.SMALLQ` is superseded: "small q" was never the frame.**
+   The failure is characteristic-independent and structural — it comes from
+   `μ_n`'s coset lattice, not from field size — and now holds at *all* `q` with
+   `2^v ∣ q−1`, at the prize length, constructively.
+4. **R2.10's method is vindicated and becomes the template.** Its `s ≥ 1` strata
+   contained 100 % of the witnesses; R2.9's space contained none. Immediate next
+   computations: (a) **rung 3** — the same coset mechanism caps at `M = 4` cosets
+   (from `deg(c⁽ⁱ⁾−c⁽ʲ⁾) < k` one gets `2m + |X| > n/2`, i.e. `m > n/4`), so four
+   codewords is the natural next test and it may already follow from the 4-coset
+   syzygy (2 conditions, 4 unknowns, 2-dimensional kernel) — **check, do not
+   assume**; (b) re-run R2.10's complete `n' = 16` engine at rung 3's polytope.
+5. **What this does NOT do.** It does not bound `|Λ|` anywhere, does not touch
+   `δ*_C = 520192/2^20`, and does not refute the budget. The window
+   `[0.2929, 0.4961)` is unchanged. What died is the *ladder route to it*.
+
+**Net.** The adversarial pass confirms the result, finds one genuine defect (the
+`f` for types 4–5), corrects one of my own over-statements (R2.11.1c's scope),
+refutes a standing conjecture (`OBJECT.SUBGROUP.GENERICITY` at `n'=16`), kills
+R2.0's primary route by explicit construction at the prize instance, and inverts
+R2.0's headline slogan. The 540 were worth the compute.
