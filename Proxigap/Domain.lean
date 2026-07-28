@@ -18,6 +18,7 @@ Aggregator.  The dependency order is the mathematical order:
       │     └── MCA   the OTHER challenge: counting cap + spike attack  [G-MCA]
       ├── Tower       KKH C.6/C.7 in general; a ceiling INSIDE the window  [G-WORSTCASE]
       ├── BlockPacking  packing on any sub-arena, and why blocks lose      [G-CAPREACH]
+      ├── FirstMoment  the w=0 Fourier term: a refutation with no construction [G-FOURIER]
       ├── Interleave  the `m` in the list challenge is FREE — Thm 4.7's analogue
       │     └── Coset  and so is the `∀ f`: only an information set's kernel matters
       ├── Energy      the census identity and the ℓ² / ℓ^∞ gap         [GAP.SA.TO.C1]
@@ -59,4 +60,5 @@ import Proxigap.Domain.MCA
 import Proxigap.Domain.Interleave
 import Proxigap.Domain.Coset
 import Proxigap.Domain.BlockPacking
+import Proxigap.Domain.FirstMoment
 import Proxigap.Domain.Instances

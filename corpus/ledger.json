@@ -3556,6 +3556,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "FOURIER.FIRST.MOMENT": {
+      "id": "FOURIER.FIRST.MOMENT",
+      "statement": "THE w=0 FOURIER COEFFICIENT REFUTES RADII WITH NO CONSTRUCTION AT ALL, AND MATCHES THE BEST CONSTRUCTION IN THE REPO. |Lambda(C,delta,f)| is the number of weight-<=delta*n words in the coset f+C; Poisson summation splits it into V(delta)/|F|^{n-k} plus a character sum over C-perp. The w=0 term needs no characters - it is double counting: sum over f of |Lambda(C,delta,f)| = sum over c in C of vol(delta,c) = |C| * V(delta). With the exact weight count W_r = C(n,r)(|F|-1)^r and |F|^k <= |RS| (an information set injects, by Lagrange interpolation), the average list size is a closed form; and since average <= maximum it REFUTES: eps|F| * |F|^n < |F|^k * C(n,r) * (|F|-1)^r implies the radius r/n is inadmissible",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "first-moment refutation of a radius, with no adversarial construction",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-FOURIER",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "IT SUBSUMES THE CAPACITY REFUTATION AND EQUALS THE KKH FAMILY AT THE PRIZE FIELD SIZE. Writing q = 2^Q, M = eps*q, r = n-k-t, the condition is exactly C(n,k+t) > 2^{(Q-128)+Q t}, so delta*_C < (1-rho) - t_max/n with gain -> 1/Q = 1/log2|F|. At t=0 it IS the capacity criterion C(n,k) > eps*|F| - the failing half of capacity_admissible_iff, which is proved there from the explicit word x -> x^k; counting reproduces it and then keeps going for t >= 1. MEASURED (experiments/first_moment_vs_kkh.py) at rho=1/2, |F|=2^256: nothing refuted at n=128 (capacity really is admissible), t=0 at n=256, t=4095 at n=2^20 giving delta*_C < 0.496095. Against Tower's KKH coset family, whose block count u = n/c must be a POWER OF TWO on a smooth domain (C(u-1,u/2) > 2^128 needs u >= 133, hence u >= 256 - exactly the constant Tower quotes): |F|=2^192 KKH better (ratio 0.67), |F|=2^256 IDENTICAL (ratio 1.00 for every n from 2^9 to 2^20), |F|=2^384 FIRST MOMENT STRICTLY BETTER (ratio 1.33), |F|=2^512 identical. The first moment is quantization-free and the construction is not, which is the whole difference. What remains for G-FOURIER is everything beyond w=0: the character sum over C-perp cannot be averaged because f is adversarial",
+      "lean": [
+        "Proxigap/Domain/FirstMoment.lean: support, filter_support_eq, card_filter_support_eq, card_weight_eq, card_weight_le_ballVol, listSize_eq_card_filter, sum_listSize, exists_listSize_gt, pow_le_card_RSCode, exists_listSize_gt_of_firstMoment, not_listBoundHoldsFor_of_firstMoment. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "PACKING.CAPACITY.REACH",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

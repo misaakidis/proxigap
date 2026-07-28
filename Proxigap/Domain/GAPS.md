@@ -1188,6 +1188,57 @@ The literal cyclic-code picture — `F[X]/(X^n − 1)`, exponent coordinates,
 Equivalent, but a reader wanting the coding-theoretic statement will not find
 it.
 
+### The Fourier route to the *challenge*, opened 2026-07-28
+
+Separate from the PTE form above, the Fourier picture of the grand list
+challenge is the **coset weight enumerator**: `|Λ(C,δ,f)|` counts the words of
+weight `≤ δn` in `f + C`, and Poisson summation splits it as
+
+```text
+        |Λ(C, δ, f)|  =  V(δ)/|F|^{n−k}   +   (1/|F|^{n−k}) Σ_{w ∈ C^⊥∖0} χ(−⟨w,f⟩)·K_δ(w) .
+```
+
+`Proxigap/Domain/FirstMoment.lean` computes the `w = 0` term exactly — no
+characters needed, it is double counting — and turns it into a refutation:
+
+```text
+  sum_listSize                         Σ_f |Λ(C,δ,f)| = Σ_{c∈C} vol(δ,c)
+  card_weight_eq                       W_r = C(n,r)·(|F|−1)^r, exactly
+  pow_le_card_RSCode                   |F|^k ≤ |RS|, via an information set
+  not_listBoundHoldsFor_of_firstMoment ε|F|·|F|^n < |F|^k·C(n,r)·(|F|−1)^r ⟹ r/n dead
+```
+
+Because the average is a lower bound on the maximum, **this refutes radii with
+no adversarial construction at all**. Two things it turns out to decide:
+
+* **It subsumes the capacity refutation.** At `t = 0` (writing `r = n−k−t`) the
+  condition is `C(n,k) > ε*·|F|` — exactly the failing half of
+  `capacity_admissible_iff`, which is proved there from the explicit word
+  `x ↦ x^k`. Counting reproduces it and keeps going for `t ≥ 1`.
+* **It ties the best construction in the repository, and sometimes beats it.**
+  `Tower.isDeltaStarGrid_lt_coset_of_eq` needs a block count `u = n/c` with
+  `C(u−1,u/2) > ε*|F|`, i.e. `u ≥ 133` at `|F| = 2^256` — but on a smooth domain
+  `u` is a **power of two**, so `u ≥ 256`, which is exactly Tower's quoted
+  constant. The first moment has no such quantization. Measured
+  (`experiments/first_moment_vs_kkh.py`):
+
+```text
+        |F| = 2^192     KKH better          ratio 0.67
+        |F| = 2^256     IDENTICAL           ratio 1.00   (every n from 2^9 to 2^20)
+        |F| = 2^384     first moment wins   ratio 1.33
+        |F| = 2^512     identical           ratio 1.00
+```
+
+At `ρ = 1/2`, `|F| = 2^256` the bound reads `δ*_C < 0.496095` at `n = 2^20`, and
+refutes nothing at `n = 128` — where capacity genuinely is admissible.
+
+**What stays open** is everything past `w = 0`. The character sum
+`Σ_{w ∈ C^⊥∖0} χ(−⟨w,f⟩)K_δ(w)` cannot be averaged away, because `f` is
+adversarial and chooses the phases. Bounding it needs either a Delsarte-style
+test function (`g ≥ 1_ball` with `ĝ ≥ 0`, giving
+`max_f |Λ| ≤ (|C|/|F|^n)Σ_{w∈C^⊥} ĝ(w)`) or Weil-type cancellation over `μ_n` —
+neither is formalized, and `G-BOUNDS` is where the second would live.
+
 ---
 
 ## `G-MEASURED` **[L]** — nothing `MEASURED` became a theorem, and that is not an accident

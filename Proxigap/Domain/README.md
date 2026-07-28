@@ -48,6 +48,8 @@ than assumed globally, so char 0 and char > w are one theorem.
 | `Targets` | the open problems as `Prop`s; monotonicity in `w`; duality-invariance of the target | `JOHNSON.MILESTONE`, `MILE.NO.COUNTING` |
 | `Sandwich` | the canonical seed decomposition; `Λ_max ≤ 2^B·Ψ`; `PolySeedMax → PolyLambdaMax` | `MILE.SEED.SANDWICH` (upper half), `G-SANDWICH` |
 | `Interleave` | the **`m` is free**: `⟨γ,·⟩` collapses `C^{≡m}` to `C`, so the two list challenges coincide — exactly for `\|F\| < 2^256` | `LIST.INTERLEAVE.FREE`, `G-INTERLEAVE` |
+| `BlockPacking` | packing on **any** sub-arena; blocks and deletions both make it worse, termwise | `GEOMETRY.NOT.PROVER.SIDE`, `G-CAPREACH` |
+| `FirstMoment` | the **`w = 0` Fourier term**: `Σ_f \|Λ\| = \|C\|·V`, a refutation with no construction | `FOURIER.FIRST.MOMENT`, `G-FOURIER` |
 | `Coset` | the **`∀ f` is free too**: `\|Λ(C,δ,f)\|` depends only on `f + C`, and an information set is a transversal — `\|F\|^{n−k}` words, not `\|F\|^{nm}` | `LIST.COSET.QUANTIFIER`, `G-QUANT` |
 | `PerCode` | the paper's own per-code predicate; the resolution requirement is unsatisfiable as written; the grid repair; **`δ = (n−k)/n` admissible ⟺ `C(n,k) ≤ ε*·\|F\|`** | `G-TRANSCRIPTION` |
 | `DualSweep` | every bound run at `min(m, n−m)`; which are self-dual and why; `Λ_max ≤ 1` at **both** ends | `MILE.DUALITY`, `IT.INJECTIVITY` |

@@ -2023,3 +2023,68 @@ This round a structure the problem statement *emphasises* — the smooth
 decomposition — turned out to be the adversary's, not the prover's. Being
 handed a rich structure is not the same as being handed a tool: the question to
 ask first is *which side of the inequality it sits on*.
+
+---
+
+## 39. The zeroth Fourier coefficient already ties the best construction we have
+
+The Fourier picture of the challenge is the coset weight enumerator: `|Λ(C,δ,f)|`
+is the number of words of weight `≤ δn` in `f + C`, and Poisson summation splits
+it into a main term and a character sum over `C^⊥`. The main term is the `w = 0`
+coefficient, and it needs no character theory at all — it is double counting:
+
+```text
+        Σ_f |Λ(C, δ, f)|  =  Σ_{c ∈ C} vol(δ, c)  =  |C| · V(δ) .
+```
+
+Since the average bounds the maximum from below, that is a **refutation tool
+that needs no adversarial construction**. Made quantitative with the exact
+weight count `W_r = C(n,r)(|F|−1)^r` and `|F|^k ≤ |RS|` (an information set
+injects, via the Lagrange machinery from insight #36), it says: the radius `r/n`
+is dead as soon as `ε|F|·|F|^n < |F|^k·C(n,r)·(|F|−1)^r`.
+
+### It contains the capacity refutation
+
+Writing `r = n − k − t`, the condition is `C(n,k+t) > 2^{(Q−128)+Qt}` for
+`|F| = 2^Q`. At `t = 0` that is `C(n,k) > ε*·|F|` — *exactly* the failing half of
+`capacity_admissible_iff`, which the repo proves from the explicit word
+`x ↦ x^k`. So a construction that took a page is reproduced by counting, and the
+counting then keeps going for `t ≥ 1`.
+
+### And it ties KKH — because of a quantization the construction cannot avoid
+
+The KKH coset family needs a block count `u = n/c` with `C(u−1,u/2) > ε*|F|`,
+i.e. `u ≥ 133` at `|F| = 2^256`. But on a smooth domain `u` is a **power of
+two**, so `u ≥ 256`. That is where Tower's constant `1/256` comes from — I
+briefly took it for a loose estimate; it is exactly right, and the reason is
+2-adic. The first moment has no quantization at all, and the measured
+comparison is:
+
+```text
+        |F| = 2^192     KKH better          0.67
+        |F| = 2^256     IDENTICAL           1.00     (every n from 2^9 to 2^20)
+        |F| = 2^384     first moment wins   1.33
+        |F| = 2^512     identical           1.00
+```
+
+At the prize's own field size, pure counting equals the best construction in the
+repository. At `|F| = 2^384` it beats it, purely because the construction has to
+round its block count up to a power of two and counting does not.
+
+### What this says about the smooth domain, again
+
+Third time in a row the 2-power structure shows up on the wrong side. It gave
+the adversary the KKH families (#37 territory), it defeated the localised
+packing bound (#38), and here it *costs* the adversary a factor two whenever
+`log₂(ε*|F|)` is not near a power of two. Smoothness is not neutral in this
+problem; it is a strong constraint, and so far every place it has bitten, it has
+bitten someone's bound rather than helped one.
+
+### The honest boundary
+
+Everything past `w = 0` requires cancellation in
+`Σ_{w ∈ C^⊥∖0} χ(−⟨w,f⟩)K_δ(w)`, and `f` is adversarial — it chooses the phases.
+That is the real `G-FOURIER`, and nothing here touches it. What is now clear is
+the *price of admission*: the free term already gets you to
+`(1−ρ) − 1/log₂|F|`, so a character-sum argument only earns its keep past that
+line.
