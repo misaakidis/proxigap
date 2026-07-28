@@ -3534,6 +3534,28 @@
           "kind": "builds-on"
         }
       ]
+    },
+    "GEOMETRY.NOT.PROVER.SIDE": {
+      "id": "GEOMETRY.NOT.PROVER.SIDE",
+      "statement": "THE COSET GEOMETRY OF THE SMOOTH DOMAIN CANNOT BE FED TO THE PROVER BY LOCALISATION. The packing bound needs no ambient domain: run it inside any T subset mu_n and it gives |Lambda| * C(b,k) <= C(|T|,k) with b the guaranteed agreement inside T (listSize_mul_choose_le_on). Taking T a block g^j mu_d is the geometric move, and it PROVABLY loses. Two termwise inequalities settle it: C(B*N,k)*C(M,k) <= C(N,k)*C(B*M,k) for k <= M <= N (the ratio C(B*N,k)/C(N,k) is antitone in the arena size, difference of the i-th factors i*(B-1)*(N-M) >= 0), and C(s+b+e,k)*C(b,k) <= C(b+e,k)*C(s+b,k) (deleting s points, factor difference s*e >= 0). So shrinking the arena to a block, and deleting points from it, both make the bound WORSE. Localisation can only win by CONCENTRATION - an agreement set strictly denser on one block than on average (concentration_necessary)",
+      "status": "THM",
+      "object": "delta_star",
+      "form": "localised packing bound, plus a proof that proportional localisation is dominated",
+      "form_kind": "BOUND",
+      "home": "Proxigap/Domain/GAPS.md",
+      "home_anchor": "G-CAPREACH",
+      "track": "foundation",
+      "cluster": "the fence",
+      "payoff": "AT THE PRIZE RATE THE BLOCK ROUTE IS NOT MERELY WEAKER BUT VACUOUS. For the localised bound to say anything one needs k <= b, and proportional agreement B*b <= a <= n forces B*k <= n, i.e. rho <= 1/B (block_rate_bound). At rho = 1/2 that kills every B >= 2 outright - a block would need agreement a >= 2k = n, i.e. delta = 0. MEASURED (experiments/localisation_never_helps.py, 53298 brute-force cases, 0 failures): at rho = 1/2 and delta = 0.35 the block bound is vacuous for B = 2,4,8 at every n; at rho = 1/8 it is finite but 8.9x to 10^16x weaker than the global bound. This closes the two cheapest guesses about how to occupy the G-CAPREACH window and states precisely what a real geometric argument must deliver instead: listSize_le_of_concentration is the payoff shape, and its hypothesis hloc - a block carrying MORE than proportional agreement for EVERY list element - is exactly what KKH's families are built to deny, since their agreement sets are unions of WHOLE blocks and so have density exactly a/n in every block. The adversary's optimum is precisely the configuration that defeats the geometric bound",
+      "lean": [
+        "Proxigap/Domain/BlockPacking.lean: descFactorial_mul_le, choose_mul_choose_le, descFactorial_sub_mul_le, shrink_never_helps, Smooth.listSize_mul_choose_le_on, Smooth.listSize_mul_choose_le_on_rs, Smooth.listSize_le_of_concentration, blocks_never_help, block_rate_bound, concentration_necessary. Standard axioms; zero sorry; no native_decide."
+      ],
+      "edges": [
+        {
+          "to": "PACKING.CAPACITY.REACH",
+          "kind": "builds-on"
+        }
+      ]
     }
   }
 }

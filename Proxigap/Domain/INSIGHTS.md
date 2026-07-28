@@ -1962,3 +1962,64 @@ That asymmetry is worth stating plainly: in everything formalised here, smoothne
 has never once helped the prover. If the geometry is going to buy a radius, it
 has to buy it strictly between the packing reach and the KKH ceiling, and nothing
 in the literature or the repo currently occupies that window.
+
+---
+
+## 38. Feeding the coset geometry to the prover: it loses, termwise, and here is exactly why
+
+The instruction was to occupy the `G-CAPREACH` window with a prover-side bound
+that uses the geometry. The attempt failed, but it failed *informatively* — and
+the failure is now a theorem rather than a hunch.
+
+### The packing bound never needed the whole domain
+
+`WorstCase.listSize_mul_choose_le` counts `k`-subsets of agreement sets inside
+`μ_n`. Nothing in that argument cares about the arena: run it inside any
+`T ⊆ μ_n` and it gives `|Λ|·C(b,k) ≤ C(|T|,k)`, with `b` the agreement
+guaranteed inside `T` (`listSize_mul_choose_le_on`). Taking `T = g^j·μ_d` a
+block is exactly the geometric move this directory has been circling.
+
+### Shrinking the arena always costs more than it saves
+
+Two inequalities, both proved by comparing the `i`-th factors of the descending
+factorials:
+
+```text
+    C(B·N,k)·C(M,k) ≤ C(N,k)·C(B·M,k)     factors differ by  i·(B−1)·(N−M) ≥ 0
+    C(s+b+e,k)·C(b,k) ≤ C(b+e,k)·C(s+b,k)  factors differ by  s·e ≥ 0
+```
+
+The first says `N ↦ C(B·N,k)/C(N,k)` is antitone: the *ratio* the packing bound
+computes only gets worse in a smaller arena. The second says the same for
+deleting points. Between them they cover both natural localisations, and both
+lose. Brute-forced over 53 298 parameter tuples, zero failures.
+
+### At the prize rate it is not weaker — it is vacuous
+
+For the localised bound to say anything you need `k ≤ b`, and proportional
+agreement `B·b ≤ a ≤ n` forces `B·k ≤ n`, i.e. **`ρ ≤ 1/B`**. At `ρ = 1/2` that
+kills every `B ≥ 2` outright: a block would need agreement `a ≥ 2k = n`, i.e.
+`δ = 0`. Measured: vacuous at `ρ = 1/2`, and `8.9×` to `10^16×` weaker at
+`ρ = 1/8`.
+
+### What is left, stated precisely
+
+Localisation can only win by **concentration** — a block where *every* list
+element agrees on strictly more than its proportional share
+(`concentration_necessary`), and `listSize_le_of_concentration` is the bound it
+would then give. So the obligation is no longer vague.
+
+And now the uncomfortable part. KKH's families are built to deny exactly that:
+their agreement sets are unions of *whole* blocks, so the density is exactly
+`a/n` in every block and `blocks_never_help` applies with equality. The
+adversary's optimal configuration is precisely the one that defeats the
+geometric bound. That is not a coincidence to be worked around — it is what
+"the extremal example is block-structured" means.
+
+### The pattern worth remembering
+
+Three rounds ago a symmetry the problem statement ignored deleted a parameter.
+This round a structure the problem statement *emphasises* — the smooth
+decomposition — turned out to be the adversary's, not the prover's. Being
+handed a rich structure is not the same as being handed a tool: the question to
+ask first is *which side of the inequality it sits on*.

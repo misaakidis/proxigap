@@ -518,6 +518,39 @@ ceiling `(1−ρ) − (c−1)/n` is wide for `n ≥ 256` and nothing occupies it
 smoothness is ever going to help the *prover* — it has not yet, anywhere in this
 directory — that window is where it must show up.
 
+### The first attempt at occupying it, and what it settled
+
+`Proxigap/Domain/BlockPacking.lean` fed the coset decomposition
+`μ_n = ⨆_{j<B} g^j·μ_d` — the geometric object every other argument here runs
+on — to the prover, and the answer is **no, not by localisation**:
+
+```text
+  listSize_mul_choose_le_on   packing inside any T ⊆ μ_n:  |Λ|·C(b,k) ≤ C(|T|,k)
+  choose_mul_choose_le        C(B·N,k)·C(M,k) ≤ C(N,k)·C(B·M,k),  k ≤ M ≤ N
+  shrink_never_helps          C(s+b+e,k)·C(b,k) ≤ C(b+e,k)·C(s+b,k)
+  blocks_never_help           so the block bound is never better than global
+  block_rate_bound            and needs ρ ≤ 1/B even to be non-vacuous
+  concentration_necessary     localisation wins only if a < B·b, strictly
+  listSize_le_of_concentration ... and this is what it would then give
+```
+
+The packing bound never needed the ambient domain — run it inside any `T` and it
+counts `k`-subsets there. But **shrinking the arena always costs more than it
+saves**, by two termwise inequalities: the `i`-th factors differ by
+`i·(B−1)·(N−M) ≥ 0` for a block, and by `s·e ≥ 0` for a deletion. At `ρ = 1/2`
+the block route is not even weaker — it is *vacuous* for every `B ≥ 2`, since a
+block would need agreement `a ≥ 2k = n`. Measured
+(`experiments/localisation_never_helps.py`; 53 298 brute-force cases, 0
+failures): vacuous at `ρ = 1/2`, and `8.9×`–`10^16×` weaker at `ρ = 1/8`.
+
+So the window survives, and the obligation is now explicit: a geometric
+prover-side bound must prove **concentration** — some block where *every* list
+element agrees on more than its proportional share. That is precisely what the
+KKH families deny by construction: their agreement sets are unions of *whole*
+blocks, so the density is exactly `a/n` in every block and `blocks_never_help`
+applies with equality. The adversary's optimum is the configuration that defeats
+the geometric bound.
+
 Standard axioms; zero `sorry`; no `native_decide`.
 
 ---
