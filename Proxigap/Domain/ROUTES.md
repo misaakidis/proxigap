@@ -139,6 +139,14 @@ supports better-than-chance coupling, so expectations should be low. The
 2-adic induction machinery (Fold.lean, FoldCoupling.lean) remains sound and
 PROVED; what died is the hypothesis that would have fed it.
 
+*(The five lines, run at closing: `δf = 2δ − δ²`; at `δ* = 0.496094`,
+`δf = 0.746` — folded agreement `0.254 < ρ = 1/2`, i.e. ONE chance-level
+fold already exits the finite-list regime, and the budget is violated at
+level one. The compounding gain matters only at small `δ`, the deployed
+regime, where `SubJohnson.lean` already delivers unconditionally. R1's last
+thread is closed. The route's residue: the proved machinery, the line
+identification, and the √-wall unification.)*
+
 ## R2 — Equivariant genericity by rungs (list challenge, upper half)
 
 The ST20 ladder decomposes the window into ~127 rung statements; each rung is
