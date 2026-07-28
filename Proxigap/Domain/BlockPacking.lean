@@ -40,6 +40,27 @@ says `N ↦ C(B·N, k)/C(N, k)` is antitone, and which reduces termwise to
 whose difference is `i·(B−1)·(N−M) ≥ 0`.  So the packing bound only gets weaker
 as you shrink the arena; localisation costs more than it saves.
 
+## Prior art, and the scope this needs
+
+`shrink_never_helps` is a restatement of the classical **log-concavity of the
+binomial coefficient in its upper index**, `C(n,k)² ≥ C(n−1,k)·C(n+1,k)`.
+`choose_mul_choose_le` is the *multiplicative* strengthening — concavity of
+`x ↦ log C(eˣ,k)` — which does not follow from log-concavity; it appears to be
+folklore and no reference was located.
+
+**The general principle is false, and the conclusion below must be read
+narrowly.**  In classical coding theory the *same two moves* — pass to the link
+at a point, delete a point — are the Johnson recursions
+`A(n,d,w) ≤ ⌊(n/w)A(n−1,d,w−1)⌋` and `A(n,d,w) ≤ ⌊(n/(n−w))A(n−1,d,w)⌋`
+(Johnson 1962; Schönheim 1966), and iterating them gives the Johnson–Schönheim
+bound, which **strictly improves** the counting bound: at `v = 12, a = 4, k = 2`
+it gives `9` against the floor-free `C(12,2)/C(4,2) = 11`.  What defeats
+localisation below is the conjunction of (i) the **floor-free** bound, (ii) a
+*block* of an equipartition rather than an arbitrary link, and (iii) merely
+*proportional* agreement `B·b ≤ a`.  Under those three the statements are
+correct; without them classical theory says localisation **does** help, and
+**integrality is where its gain lives** — which this module drops.
+
 ## What that means
 
 The block route can only win by **concentration**: it needs

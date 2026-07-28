@@ -7,8 +7,24 @@
         ε_mca(C^{≡t}, δ)  =  ε_mca(C, δ) .
 ```
 
-The grand **list** challenge is stated for `C^{≡m}` and has no such theorem.
-This module supplies one, and it holds exactly in the paper's own regime.
+**Prior art, which this module originally failed to cite.**  Interleaving was
+already known not to change list-decodability: [GGR11] (Gopalan–Guruswami–
+Raghavendra, SIAM J. Comput. 40(5), 2011, Thm. 2.5) proves for *every* code, with
+*no* field-size hypothesis, a bound independent of `m`; [ABF26] restates it as
+**Lemma 2.10**, four lines after the Definition 2.9 this repository formalizes,
+and records `|Λ(C,δ)| ≤ |Λ(C^{≡m},δ)| ≤ |Λ(C,δ)|^m` as immediate — the second of
+which is `listSize_le_interleave` below.  `Proxigap/Interleaving.lean:21` in this
+repository already cited "GGR11 / Lemma 2.10 of [ABF26]".  For Reed–Solomon,
+WHIR (ePrint 2024/1586, Lem. 4.4) identifies `C^k` with `RS[K,L,m]` over a degree-
+`k` extension and inherits the Johnson list bound unchanged, again with no field
+condition.
+
+**What this module adds** is the *loss-free* version.  [GGR11]'s factor
+`binom(b+r,r)·ℓ^{r−1}` has `r = ⌈log(δ_min/η)⌉` and so blows up as `δ → δ_min` —
+useless at the near-capacity radii the prize cares about — and [ABF26]'s
+discussion "The effect of interleaving" explicitly asks whether Lemma 2.10 is
+tight.  For **F-linear** `C` the factor disappears entirely in the small-list
+regime.
 
 ## The reduction
 
@@ -39,9 +55,15 @@ at `N = ⌊ε*·|F|⌋ + 1`, and the condition becomes `≈ (ε*·|F|)² < |F|`,
         ε*² · |F|  <  1 ,       at ε* = 2^{−128}:      |F| < 2^256 .
 ```
 
-**Measured exactly** (`experiments/interleave_regime.py`): the largest `|F|` for
-which the condition holds is `2^256 − 1`.  Not approximately — exactly
-[ABF26]'s stated regime `|F| < 2^256`.  And not by accident:
+`ε*²·|F| < 1 ⟺ |F| < 2^256` is one line of arithmetic, not a measurement, and
+the agreement with [ABF26]'s deployment restriction `|F| < 2^256` is mostly that
+both are "128 doubled" — not evidence that the paper's regime was chosen for this
+reason.  At the *actual* prize parameters (`|F| ≈ 2^128`, so `ε*·|F| = 1`) one has
+`N = 2` and the side condition is vacuous, so the `2^256` boundary is one the
+prize never approaches.  The honest form of the result is a **dichotomy**: for
+F-linear `C`, either `|Λ(C^{≡m},δ)| ≤ |Λ(C,δ)|` or `|Λ(C^{≡m},δ)| ≥ √|F|`, and the
+challenge budget is far below `√|F|`, so the second branch already fails the
+challenge.  The remaining observation is only that
 `ε² |F| < 1 ⟺ ε·|F| < √|F|`, so "the budget is below the square root of the
 field" and "a pairwise union bound closes" are the same inequality.
 

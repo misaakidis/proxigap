@@ -24,6 +24,30 @@ the evaluation domain that stabilises `C`).  The last one is not vacuous here:
 `x ↦ g·x` **is** an automorphism of `RS[F, μ_n, k]` — `p(gX)` has the degree of
 `p` — so the list is constant along the orbit `f, f∘g, f∘g², …` as well.
 
+## Prior art — this is textbook
+
+`|Λ(C,δ,f)|` is a partial sum of the **coset weight distribution** `A_i(f + C)`,
+an object with chapter-level treatment: Huffman & Pless, *Fundamentals of
+Error-Correcting Codes* (CUP 2003) §7.5 and Ch. 11; MacWilliams & Sloane (1977)
+Ch. 1 §4 ("the possible error vectors are exactly the vectors in the coset
+containing `y`") and Ch. 6 §6; originally Delsarte, *Information and Control* 23
+(1973).  `listSize_smul` is **Huffman–Pless Lemma 7.5.1(i) verbatim**.
+`listSize_comp_perm` is the action of `Aut(C)` on cosets (H&P §§1.6–1.7), and for
+RS on a smooth domain the rotation subgroup used here is only a small part of the
+known automorphism group — Dür, *J. Combin. Theory Ser. A* 44 (1987) 69–82 — so
+the factor `n` is a **floor, not a ceiling**: a larger symmetry group would give
+a proportionally larger reduction, which is a live lead rather than a closed
+door.  `exists_vanishing_repr` is the standard-form fact (H&P §1.2), and "any `I`
+with `|I| ≤ k` is an information set for RS" is **Huffman–Pless Theorem 2.4.3**
+(MDS ⟺ every `k` coordinates form an information set).  Normalizing a received
+word by the low-degree part of its Lagrange interpolant is the standing
+convention of the deep-hole literature (Cheng–Murray, arXiv:cs/0509065; Li–Wan).
+
+What this module adds is the composition — a machine-checked `iff` against
+[ABF26]'s own `ListBoundHoldsFor` — not the mathematics.  [ABF26] never invokes
+cosets or information sets, so the reduction is new *to the challenge*, not to
+coding theory.
+
 ## The information set
 
 For `RS[F, L, k]` the coset structure is completely explicit: pick any `I ⊆ L`

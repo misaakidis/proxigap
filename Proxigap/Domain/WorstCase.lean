@@ -127,6 +127,18 @@ theorem card_inter_agreementSet_lt {k : ℕ} (f : ↥D.pts → F) {c c' : ↥D.p
 
 /-- **The packing bound on the worst-case list size** (`G-WORSTCASE`).
 
+**Prior art.**  This is the classical *counting/packing* bound of design theory —
+a family of `a`-subsets pairwise meeting in `< k` points has at most
+`C(n,k)/C(a,k)` members (Johnson 1962; Schönheim 1966) — and the classical
+floored Johnson–Schönheim form is **strictly sharper**.  The identical
+interpolation argument for MDS codes is Guruswami–Håstad–Sudan–Zuckerman,
+*Combinatorial Bounds for List Decoding*, IEEE-IT 48(5), 2002, **Lemma 19**, in
+the averaged form `E_x|B(x,n−a) ∩ C| ≤ C(n,a)q^{k−a}`; the same count underlies
+[JH01] and [CW07] = [ABF26] Thm 3.16.  New here is only the worst-case, per-code,
+interleaved, machine-checked rendering.  This is **not** a Johnson- or
+Bassalygo-type bound: those are second-moment bounds valid only below the Johnson
+radius (cf. `Proxigap/Johnson.lean`, Cassuto–Bruck).
+
 ```text
         |Λ(RS[F, μ_n, k], δ, f)| · C(m, k)  ≤  C(n, k) ,     δ = (n−m)/n
 ```

@@ -436,9 +436,17 @@ on the list side.
 ## `G-INTERLEAVE` **[CLOSED]** — the `m` in the grand list challenge is free
 
 [ABF26] Theorem 4.7 ([Jo26]) says MCA does not see interleaving at all:
-`ε_mca(C^{≡t}, δ) = ε_mca(C, δ)`. The grand **list** challenge is stated for
-`C^{≡m}` and the paper gives no such theorem, so every list result in this
-directory carried an `m` it could not discharge.
+`ε_mca(C^{≡t}, δ) = ε_mca(C, δ)`.
+
+**Correction (2026-07-28, literature sweep).** The claim that "the paper gives no
+such theorem" on the list side was **false**. [ABF26] **Lemma 2.10** ([GGR11])
+states it, four lines after Definition 2.9, and `Proxigap/Interleaving.lean:21`
+already cited it. The `m` could have been discharged from day one — at the cost
+of [GGR11]'s factor `binom(b+r,r)·ℓ^{r−1}`, which diverges as `δ → δ_min`. What
+this directory adds is the **loss-free** version for F-linear codes, answering in
+the small-list regime the tightness question [ABF26] poses in "The effect of
+interleaving". Read `[CLOSED]` below as "closed in the literature since 2011;
+sharpened and formalized here".
 
 **Closed 2026-07-27** by `Proxigap/Domain/Interleave.lean`:
 
@@ -558,10 +566,19 @@ Standard axioms; zero `sorry`; no `native_decide`.
 ## `G-QUANT` **[CLOSED]** — the `∀ f` in the grand list challenge is a `∀ f mod C`
 
 **The gap.** `ListBoundHoldsFor` quantifies over every received word. At the
-prize parameters that is `|F|^{nm}` words — a quantifier with no handle: nothing
-in the directory could induct on it, search it, or reduce it, and `G-DICT`
-already refuted the obvious guess that a single structured `f` (a locator word)
-attains the maximum (measured 4 vs 7 at `n = 16`).
+prize parameters that is `|F|^{nm}` words — a quantifier nothing *in this
+directory* could induct on, search, or reduce, and `G-DICT` already refuted the
+obvious guess that a single structured `f` (a locator word) attains the maximum
+(measured 4 vs 7 at `n = 16`).
+
+**Correction (2026-07-28, literature sweep).** The reduction below is
+**textbook**, not new: it is the coset weight distribution (Huffman–Pless §7.5;
+MacWilliams–Sloane Ch. 1 §4), `listSize_smul` is Huffman–Pless Lemma 7.5.1(i)
+verbatim, and the information-set transversal is Huffman–Pless Theorem 2.4.3.
+What is new is only that [ABF26] never invokes it, and the machine-checked `iff`
+against the paper's own predicate. One live lead the sweep surfaced: `Aut(RS)` on
+a smooth domain is much larger than the rotation subgroup used here (Dür 1987),
+so the factor `n` is a floor, not a ceiling.
 
 **Closed 2026-07-27** by `Proxigap/Domain/Coset.lean`:
 
@@ -1253,6 +1270,15 @@ is replaced by two elementary steps on the periodization
 
 giving `max_f |Λ(C,δ,f)| ≤ Σ_{e∈C} g(e)` (`delsarte_le`) — no `AddChar`, no
 Krawtchouk polynomials, all finite sums of rationals.
+
+**Correction (2026-07-28, literature sweep).** The "floor" below is the **trivial
+direction** — any sound upper bound on `max_f |Λ|` exceeds the max, which exceeds
+the average — so it holds for every valid bound and does **not** bound what the LP
+route can achieve. The claim that "the LP route's best conceivable outcome" is the
+first moment, and that it settles "what the route is worth: nothing beyond
+`FirstMoment.lean`", was **wrong**. The real theorem of this type is Samorodnitsky
+(JCTA 96(2):261–287, 2001). Separately, `FirstMoment` itself is [ABF26] Lemma 3.7
+= [Eli57], with [ABF26] Corollary 3.8 strictly stronger.
 
 **The floor.** Summing the constraint over the ball gives
 `(Σ_x h)² = Σ_u g(u) ≥ V(δ)`; Chebyshev gives `Σ_x H² ≥ (Σ_x H)²/|F|^n`. Hence

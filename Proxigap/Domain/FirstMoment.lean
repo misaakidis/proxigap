@@ -33,6 +33,40 @@ tool that needs no construction at all**:
 
 That is `not_listBoundHoldsFor_of_firstMoment`.
 
+## Attribution — this is not new
+
+The identity and the refutation it yields are **[ABF26] Lemma 3.7**, stated there
+for an arbitrary code and attributed to **[Eli57]**:
+`|Λ(C,δ)| ≥ Vol_q(δ,n)/q^{n−k}`, proved by exactly the double count below
+("there must exist `g` with `|Λ(C,δ,g)| ≥ E_f[|Λ(C,δ,f)|]`").  [ABF26]
+Corollary 3.8 turns it into a closed form using the [MS77] volume estimate and is
+therefore **stronger than what is proved here**, since this module lower-bounds
+the ball by the single shell of weight `r` rather than by the full volume.
+
+Specialised to Reed–Solomon it is **Justesen–Høholdt [JH01]** — some ball of
+radius `n − g` holds at least `C(n,g)/q^{g−k}` codewords — whose crossing point
+is [ABF26] Theorem 3.16 ([CW07]) verbatim: "the smallest `t` with
+`C(n,t)/q^{t−k} ≤ 1`".  Cheng–Wan record the asymptotics as
+`ĝ(n,k,q) = k + Θ(n/log n)`, i.e. the same `1/log₂|F|` gain computed below.  The
+averaging converse is textbook (Guruswami, CMU Coding Theory notes, Lemma 2).
+
+`lines_above_johnson.md` in this repository already cited "Eli57 Lem. 3.7–3.8".
+This module did not, and presented the bound as its own; that was an error.
+
+**What is this module's own**: the Lean formalization; the lift to `C^{≡m}`
+through `Interleave.listSize_le_interleave`, putting the classical bound inside
+the prize's `ListBoundHoldsFor` predicate; the identification of the `t = 0` case
+with `PerCode.capacity_admissible_iff`; and the measured comparison against
+Tower's KKH coset family, where the 2-power block quantization decides the ratio.
+Calling it "the `w = 0` Fourier coefficient" is a framing choice — neither
+[ABF26]'s proof nor the Lean proof mentions a character.
+
+    [Eli57] P. Elias, "List decoding for noisy channels", MIT RLE TR 335, 1957.
+    [JH01]  Justesen, Høholdt, "Bounds on list decoding of MDS codes",
+            IEEE Trans. Inform. Theory 47(4):1604-1609, 2001.
+    [CW07]  Cheng, Wan, "On the List and Bounded Distance Decodability of
+            Reed-Solomon Codes", SIAM J. Comput. 37(1):195-209, 2007.
+
 ## What it decides, numerically
 
 With `q = 2^Q`, `M = ε*·q = 2^{Q−128}` and `r = n − k − t`, the condition is

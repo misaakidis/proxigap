@@ -39,7 +39,29 @@ Everything is a finite sum of rationals.  No `AddChar`, no Poisson summation, no
 Krawtchouk polynomials — the positivity that those are usually needed for is
 built into the shape of `g`.
 
-## The floor: it can never beat the first moment
+## Attribution and scope
+
+None of the mechanism is new.  Delsarte's method [Del73] is standardly posed over
+the cone of **positive semidefinite** functions, and `ĝ = |ĥ|² ≥ 0` for an
+autocorrelation is Bochner's criterion; writing test functions as squares is how
+the classical LP polynomials are built — MRRW's and Levenshtein's are
+`c·(x−s)·K_k(x,s)²` (Barg–Nogin, arXiv:0809.0091, §2.2).  The inequality
+`Σ_{e∈C} g(f+e) ≤ Σ_{e∈C} g(e)` is "the periodization of a positive definite
+function is maximized at 0"; over lattices it is Banaszczyk's `ρ(Λ−t) ≤ ρ(Λ)`,
+and the code version on exactly this machinery is Debris-Alazard–Ducas–Resch–
+Tillich, *Smoothing Codes and Lattices* (arXiv:2205.10552), Def. 2.2 / Cor. 2.4.
+Delsarte LP has already been applied to **list decoding**: Ashikhmin–Barg–Litsyn
+(list size 2, 2000) and Polyanskiy (all odd list sizes, arXiv:1409.7765).
+
+**Scope.** `delsarte_le` assumes `h ≥ 0` *pointwise*, which is strictly stronger
+than `ĝ ≥ 0` with `g ≥ 0`.  Over a finite abelian group every `g` with `ĝ ≥ 0` is
+an autocorrelation, so that restriction is free — but `h ≥ 0` is not, and it is
+`h ≥ 0`, not the absence of Krawtchouk machinery, that leaves the ball indicator
+as the only test function reachable here.  Weakening the hypothesis to
+`∀ u, 0 ≤ autocorr h u` (what the proof actually uses) would admit signed test
+functions with no character theory at all.
+
+## The floor is trivial, and it is not a fact about Delsarte
 
 The method has a hard floor, and the floor is exactly last round's bound
 (`FirstMoment.lean`).  Summing the constraint over the ball gives
@@ -50,15 +72,20 @@ The method has a hard floor, and the floor is exactly last round's bound
         Σ_{e ∈ C} g(e)   ≥   |C| · V(δ) / |F|^n   =   the average list size .
 ```
 
-(`average_le_sum_autocorr`.)  So **no test function of this kind can certify a
-bound below the average**, which is where `FirstMoment.not_listBoundHoldsFor_of_firstMoment`
-already refutes.  The two rounds meet: the first moment is not merely *a* bound,
-it is the exact floor of the Delsarte method.
+(`average_le_sum_autocorr`.)  **This is the trivial direction and says nothing
+about the LP method.**  `delsarte_le` bounds `max_f |Λ|` from above and
+`FirstMoment.sum_listSize` bounds it from below by the average, so chaining the
+two gives the statement in two lines; the Chebyshev route below is a longer proof
+of something already implied by two imported theorems.  Every sound upper bound
+on the maximum exceeds the average — a Johnson bound, a Ramsey bound, anything.
+So it does **not** bound what test functions can achieve, and the earlier claim
+in this repository that "the LP route cannot improve on `FirstMoment.lean`" was
+wrong.
 
-That is not a defect — the maximum is always at least the average, so the floor
-is forced. What it means is that the LP route's best conceivable outcome is
-`δ*_C = (1−ρ) − 1/log₂|F|`, exactly the radius the first moment refutes above and
-exactly the radius the KKH coset family refutes above at `|F| = 2^256`.
+The genuine statement of that type is Samorodnitsky, *On the optimum of
+Delsarte's linear program*, J. Combin. Theory Ser. A 96(2):261–287 (2001): the LP
+optimum *strictly exceeds* Gilbert–Varshamov and is at least the average of GV
+and MRRW.  No analogue of that is proved here.
 
 ## And in practice it is far worse
 
