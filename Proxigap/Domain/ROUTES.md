@@ -2247,3 +2247,171 @@ the census's non-lattice witnesses; `n' = 16` is the boundary case.)
 refutes a standing conjecture (`OBJECT.SUBGROUP.GENERICITY` at `n'=16`), kills
 R2.0's primary route by explicit construction at the prize instance, and inverts
 R2.0's headline slogan. The 540 were worth the compute.
+
+## R8 — Guerra interpolation: the sign is real, the quantifier is fatal
+
+Assessed 2026-07-28 against the actual derivative. **The impression that the
+session's machinery is assembled for this is CORRECT at the level of the order
+parameter and WRONG at the level of the quantifier** — and the second is not a
+constant to improve, it is `2^21`.
+
+### R8.0 The quantifier mismatch, priced first
+
+Spin-glass free energy is `E_J log Z`; the grand challenge is `max_f log|Λ|`.
+Guerra–Toninelli controls averages, and **the challenge has no average in it**.
+Translating the max into moments,
+
+```text
+        max_f |Λ|  ≤  (q^n · E_f |Λ|^m)^{1/m}   ⟹   need  m ≳ n·log₂q / 128 = 2^{21} replicas.
+```
+
+So the challenge is not the quenched (`m → 0`) limit but the `m ≈ 2·10^6`
+moment. Equivalently, at the cavity level: the per-coordinate increment is
+`log(1 + λ·π_{f(x₀)})`, whose **average** over `f(x₀)` is `log(1+λ/q)` (annealed)
+but whose **maximum** is `log(1+λ)`. The gap is `log₂ q = 256` bits per position,
+`n·256 = 2^{28}` bits in total — **exactly the `q^n` union bound**. The whole
+difficulty of the problem is that one gap, and interpolation averages it away by
+construction.
+
+### R8.1 The one interpolation that exists here — and Guerra's sign DOES hold
+
+There is no `√t H₁ + √(1−t) H₀` in characteristic `p`: our Hamiltonian
+`agr(f,c) = Σ_x 1[f(x)=c(x)]` couples disorder to configuration through
+*equality in `𝔽`*, not a bilinear form, and admits no Gaussian split. The one
+legitimate path is the **position cavity**: turn positions on one at a time.
+With `Z_A = Σ_{c∈C} e^{β·agr_A(f,c)}`, `λ = e^β − 1`, and
+`π_v = ⟨1[c(x₀)=v]⟩_A` the Gibbs marginal at the new position,
+
+```text
+   log Z_{A∪x₀} − log Z_A = log(1 + λ π_{f(x₀)}) ,
+   E_{f(x₀)}[·] = λ/q − (λ²/2q)·Q(x₀) + O(λ³) ,   Q(x₀) := Σ_v π_v²  = ⟨1[c(x₀)=c'(x₀)]⟩ ,
+```
+
+and the annealed increment is `log(1+λ/q) = λ/q − λ²/(2q²) + …`. Hence
+
+> **`d(quenched − annealed) = −(λ²/2q)·Σ_v (π_v − 1/q)² + O(λ³) ≤ 0`.**
+
+The bracket is a **perfect square**, and `Q ≥ 1/q` is Cauchy–Schwarz. This is
+Guerra–Toninelli's shape exactly, in our setting, with the *two-replica
+single-position overlap* as the order parameter. **[THM-shape, and it is the one
+genuinely new positive finding here.]**
+
+But note what it proves: `E_f log|Λ| ≤ log E_f|Λ|` — **which is Jensen, free.**
+The sign is in the right direction and on the wrong object.
+
+### R8.2 The three candidate endpoint pairs, adjudicated
+
+**(a) `μ_n` → `n` i.i.d. random points. [DEAD, twice.]** In characteristic `p`
+there is no continuous path in the space of evaluation sets at all; and the
+endpoint theorem (random evaluation points achieve capacity —
+Brakensiek–Gopi–Makam, Guo–Zhang, Alrabiah–Guruswami–Li) is a statement about
+*most* point sets. Interpolating "most sets are good" to "**this** set is good"
+is precisely the de-randomization R7.4 priced at 397 080 bits.
+
+**(b) `C` → random linear code. [DEAD, but the path exists.]** A legitimate
+column-cavity path does exist (each generator column independently RS-or-random
+with probability `t`), and the derivative is again the single-position overlap.
+The endpoint is the known `L = O(1/ε)` random-code bound — which at our budget
+gives `δ` within `2^{−128}` of capacity (`HANDOFF` §3). What it would establish is
+`E_{codes} log|Λ| ≤ annealed`: **the known result, re-derived.** Same quantifier
+wall.
+
+**(c) Syndrome Hamiltonian with interpolated frequency set. [BEST SHAPE, same
+wall.]** `H_R(M) = Σ_{r∈R}|\widehat{1_M}(r)|²`, path `R_t` swapping consecutive
+frequencies `{1..q}` for uniform ones. This is the most natural path — the
+frequency set is *exactly* what distinguishes our problem — and its cavity
+derivative is, by Parseval,
+
+```text
+        E_{r₀ uniform}[ \widehat{1_M}(r₀)·\overline{\widehat{1_{M'}}(r₀)} ]
+              = (1/n)·Σ_r (…) = |M ∩ M'| / n ,
+```
+
+i.e. **the real-space overlap again**. The endpoint is a genuine random code.
+So all three paths have the *same* order parameter, which is a good sign about
+the dictionary — and all three deliver an average over the randomized object,
+never a statement about our one non-random realization.
+
+### R8.3 Overlap inventory — the repo does control the right quantity
+
+| quantity in the derivative | repo control |
+|---|---|
+| off-diagonal `\|agree(c,c')\|` | **exact**: `Cocycle.card_common_lt`, `κ = k−1` |
+| the same under crystallinity | sharper: `QuantizedMoment.QuantizedOverlap`, `≤ m − E` |
+| the overlap *distribution* | measured: `ANTIPODAL.EXCESS.AT.CHANCE` (Johnson-scheme), `O1.CENSUS.N32.CRYSTALLINE` |
+
+And a clean new identity falls straight out, worth a Lean target:
+
+> **`Q := Σ_{c,c'} μ(c)μ(c')·|agree(c,c')|/n  ≤  ρ + (1−ρ)·Y`,  `Y := Σ_c μ(c)²`,**
+
+by splitting diagonal from off-diagonal and applying `κ = k−1`. So the overlap
+order parameter is pinned by the **participation ratio** `Y = 1/|Λ_eff|`.
+`Cocycle.sum_covMult_sq_eq` + `Cocycle.offdiag_le_of_pairwise_le` give it
+directly. **[THM-shape, Lean target, ~30 lines.]**
+
+**And it inverts the physics reading.** Replica symmetry is `Y → 0` (large,
+spread list); the crystal is `Y = Θ(1)`. The challenge *wants the list small*,
+i.e. it wants the **condensed** phase — which is exactly the regime where the
+Parisi/Guerra scheme is hardest, not easiest. The dictionary's "grand challenge =
+replica symmetry" reading should be corrected: the challenge is a statement about
+the condensed side.
+
+### R8.4 The crystal as a ground-state correction — the arithmetic is encouraging
+
+Shape: `log|Λ| ≤ (annealed) + (explicit crystal count)`. Evaluated at the two grid
+points that matter, using `ClassCeiling`'s exact count `C(n/c − 1, n/2c)` with
+`c = n − k − j + 1`:
+
+| `j` | annealed | `c` | crystal | RS + crystal | budget 128 |
+|---|---|---|---|---|---|
+| **520 192** | −56.5 | 4097 (∤ `n`) | **0** | **−56.5** | **HOLDS** |
+| 520 193 | +199.5 | 4096 (∣ `n`) | 250.67 | 450.2 | FAILS |
+
+> **The "replica-symmetric bound + explicit crystal correction" shape gives
+> exactly the right answer at exactly the right grid point**, and fails one step
+> above — because `c = 4097` does not divide `2^20` and the crystal contributes
+> *nothing* at `520192`. The conjectured `δ*_C` therefore has the correct
+> *thermodynamic form*, and that is the strongest positive statement available.
+> **[PLAUS.]** The "IF" is total: proving `max_f log|Λ| ≤ annealed + crystal` is
+> the challenge restated, and Guerra supplies only `E_f ≤ annealed`.
+
+### R8.5 The wall — and it is sharper than the `√`-wall
+
+The interpolation derivative is **extensive**: `−(λ²/2q)Σ_{x}Σ_v(π_v(x)−1/q)²`,
+a `Θ(n)` object with resolution `Θ(n log q) = 2^{28}` bits. The challenge's target
+is `128` bits — and, worse, it sits **exactly at the zero of the extensive free
+energy**: `log₂E|Λ| = n(ρ+δ+h₂(δ)/256−1)·log₂q` is tuned to `−56.5`, an `O(1)`
+number, precisely because `δ*` is the capacity point where the extensive part
+cancels. So:
+
+> **Interpolation controls the exponent; the challenge lives in the prefactor, at
+> the point where the exponent vanishes. Off by `2^{21}`.** This is the same
+> phenomenon as R5's "the answer is one grid step" and R7.2's `√`-wall, in its
+> sixth costume — and it is the *sharpest* of them, because here the controlled
+> quantity is not merely lossy but of the wrong order.
+
+### R8.6 Verdict, and what would suffice
+
+**[DEAD for the grand challenge. THM-shape for two by-products.]**
+
+* Dead because: (i) Guerra controls `E_f`, the challenge is `max_f`, and the gap
+  is the full `q^n` union bound (`2^{28}` bits, `2^{21}` replicas); (ii) for
+  `m > 1` moments the interpolation sign **flips**, so the one-sided lemma is
+  unavailable in the regime the max requires; (iii) the resolution is `Θ(n)`
+  where the target is `O(1)` at the zero of the extensive term.
+* Survives as: the **cavity derivative with Guerra's sign** (R8.1) and the
+  **overlap/participation identity `Q ≤ ρ + (1−ρ)Y`** (R8.3) — both Lean-shaped,
+  both new, neither on the critical path.
+* What would suffice, stated so nobody re-derives it: **a large-deviation
+  principle for `log|Λ(f)|` at rate `n log q`** — i.e. `P_f[log|Λ| > 128] < q^{−n}`
+  — with the rate function's `O(1)` correction computed exactly. Concentration
+  (Azuma/Talagrand) reaches tails `e^{−t²/n}`, needing `t ≈ n√(log q) ≈ 2^{24}`
+  bits to hit `q^{−n}`, so it is off by `2^{17}` on its own. **No tool in the
+  physics toolbox operates at `O(1)` resolution at a critical point; that is what
+  the challenge asks for.**
+
+**Net.** The dictionary is faithful — the order parameter is right, the repo
+controls it exactly, and the conjectured answer has the correct thermodynamic
+form (R8.4). But the method computes the extensive free energy of an *averaged*
+model, and the prize is an `O(1)` worst-case correction at the critical point.
+The impression of assembly does not survive the derivative.
