@@ -5954,3 +5954,145 @@ census already lives.
 reformulation, no enumerators, no MacWilliams; its "fermionization" is
 continuum condensed-matter construction, unrelated in mechanism to our
 finite boson–fermion shadow. Motivation only; no transferable technique.
+
+---
+
+## R28 — the isodual dictionary: the two-polynomial system COLLAPSES, and the collapse is the finding
+
+*The unworked niche. **Question 1 answers YES and cleanly: our isoduality is
+MONOMIAL, hence weight-preserving, so `W_{C⊥} = W_C` verbatim and the rate-½ RS
+enumerator is a MacWilliams fixed point without the code being self-dual. But the
+collapse is a REDUCTION, not an extension: the isodual bootstrap is non-trivial
+only for NON-monomial isodualities, and the MDS caveat then makes the plain level
+vacuous identically. The round's value is the dictionary entry and the exact
+placement of the census inside it.***
+
+### R28.1 The functional equation, and the collapse [THM, Lean-ready two-liner]
+
+MacWilliams over `F_q`, for any linear `C ⊆ F_q^n`:
+
+```text
+        W_{C⊥}(X,Y)  =  |C|^{-1} · W_C(X + (q−1)Y, X − Y) .
+```
+
+`Isodual.isodual_half` machine-checks `C⊥ = x·C` at `k = n/2`, where the twist is
+`coordChar : x ↦ x`. **On `μ_n` every coordinate value is a unit**, so
+`twistCode coordChar` is a diagonal monomial map with all entries nonzero — hence
+**weight-preserving**, hence `W_{x·C} = W_C` **verbatim**. Therefore
+
+> ```text
+>        W_C(X,Y)  =  |C|^{-1} · W_C(X + (q−1)Y, X − Y)
+> ```
+> **The rate-½ Reed–Solomon enumerator on a smooth domain is a MacWilliams fixed
+> point — formally self-dual in the enumerator sense — although the code is not
+> self-dual.** The two-polynomial system `(W_C, W_{C⊥})` collapses to one.
+
+**Lean-ready, two lines on top of `Isodual.lean`:**
+
+```lean
+theorem hammingWeight_twistCode (χ : ↥L → F) (hχ : ∀ x, χ x ≠ 0) (v : ↥L → F) :
+    wt (fun x => χ x * v x) = wt v                       -- nowhere-zero ⟹ weight-preserving
+
+theorem weightEnum_dual_eq_self (hv : 1 ≤ D.v) :
+    weightEnum (dualCode (RSCode F D.pts (D.n/2))) = weightEnum (RSCode F D.pts (D.n/2))
+```
+
+### R28.2 The dictionary entry — and it is a reduction [the literature contribution]
+
+Dymarsky–Shapere require **self-duality** for modularity of
+`Z = W_C(θ)/2^n|η|^{2n}` (4.23). The correct general statement, which the isodual
+case makes visible:
+
+> **Modularity needs only that the enumerator be a MacWilliams fixed point — a
+> property of `W`, not of `C`.** An isodual code whose isoduality is realised by a
+> **monomial** map has it automatically, because monomial maps preserve weight.
+
+Hence the first isodual code–CFT dictionary entry is negative in a useful way:
+**in the monomial case there is no new bootstrap — it reduces to the
+formally-self-dual one-polynomial system.** The genuinely two-polynomial regime
+requires a **non-monomial** isoduality, and ours is monomial
+(`coordChar`, a unit on `μ_n`). That is a clean, correct, publishable remark, and
+it is smaller than the niche looked.
+
+### R28.3 The MDS caveat, head on: vacuous identically [MEASURED]
+
+`RS` is MDS, so `W_C` is the classical MDS enumerator
+`A_w = C(n,w)(q−1)Σ_{j=0}^{w−d}(−1)^jC(w−1,j)q^{w−d−j}`, `d = n−k+1`. The dual of
+an `[n,k]` MDS code is `[n, n−k]` MDS; **at `k = n/2` the parameters coincide**, so
+the fixed-point equation holds *identically*. Checked at
+`(n,k,q) = (4,2,5), (8,4,17), (16,8,17), (16,8,97), (32,16,97)` — `Σ A_w = |C|`
+and the functional equation holds at six independent `(X,Y)` in every case.
+
+> **The bootstrap's solution space at the plain level is a single point, already
+> known classically. The functional equation carries zero information.** The
+> caveat is confirmed at full strength.
+
+### R28.4 The refinement, and the exact restatement it buys [THM-shape]
+
+The right refined object is the family of **coset weight enumerators**, one per
+syndrome `z ∈ F^{n−k}`:
+
+```text
+        W_z(X,Y) := Σ_{v : σ(v) = z} X^{n − wt v} Y^{wt v} .
+```
+
+Then the grand list challenge is *exactly* a statement about their low-weight
+tails:
+
+> ```text
+>        Λ(f, δ)  =  Σ_{w ≤ δn} [Y^w] W_{σ(f)}(1, Y)
+>        GRAND LIST CHALLENGE  ⟺  max_z  Σ_{w ≤ δn} [Y^w] W_z(1,Y)  ≤  2^128 .
+> ```
+
+And MacWilliams for cosets makes the refined functional equation explicit:
+
+```text
+   W_{v+C}(X,Y) = |C⊥|^{-1} Σ_{u ∈ C⊥} ψ(⟨u,v⟩)·(X+(q−1)Y)^{n−wt u}(X−Y)^{wt u} .
+```
+
+> **This is R9's circle method in code-theoretic costume.** The "arcs" are the
+> dual codewords `u ∈ C⊥`, the arc amplitude is
+> `(X+(q−1)Y)^{n−wt u}(X−Y)^{wt u}`, and the `u = 0` term is the annealed main
+> term. The index set differs from R9's `F^q` (here `dim C⊥ = n−k = 2^19`), but
+> the mechanism is identical — **a fifth costume of the same sum.**
+
+### R28.5 The payoff test — honest NO, and the reason is already banked
+
+The refined bootstrap has exactly two inputs: **positivity** (the `W_z` have
+non-negative integer coefficients) and the **functional equation** of R28.4. That
+is precisely the *coset Delsarte LP*, and:
+
+* **R17.5 closed the LP route** — overshoot `50.4×` at `r = 4`, `137 923×` at
+  `r = 10`, diverging.
+* **R27.2**: the fake-enumerator gap is *intrinsic to LP methods*, not an
+  under-constraint.
+* **Refining does not escape**, and the reason is structural: refinement adds
+  variables and constraints together, so the polytope keeps admitting
+  non-realisable points. Positivity and modularity constrain a *polytope*; the
+  prize needs a *point*.
+
+**Where our objects sit inside the dictionary — the round's real deliverable:**
+
+```text
+    the census        =  the REALIZABLE set  (which W_z actually occur)
+    the annealed model=  the ENSEMBLE AVERAGE (random-coset W_z; DS's 5.4-analogue)
+    harith            =  "the low-weight coefficients of every W_z are exactly the
+                          block counts"  —  i.e. WHICH POINT of the LP polytope
+                          the true code occupies.
+```
+
+> **The bootstrap constrains the polytope; `harith` selects the point; and no
+> amount of refinement lets positivity select a point.** That is the cleanest
+> statement yet of why the entire code-CFT frame — plain or refined — cannot
+> reach the prize, and it is a *category* statement rather than a numerical one.
+
+### R28.6 Net
+
+| item | verdict |
+|---|---|
+| Q1: `W_{C⊥} = W_C`? | **YES, verbatim** — `coordChar` is nowhere zero on `μ_n`, hence weight-preserving. Two-polynomial system collapses to one |
+| the dictionary entry | **a reduction**: monomial isoduality ⟹ formally self-dual ⟹ known one-polynomial bootstrap. Non-trivial only for non-monomial isodualities |
+| Q2: MDS caveat | **confirmed, identically vacuous** — dual parameters coincide at `k = n/2`; verified at 5 instances × 6 evaluation points |
+| the refinement | coset enumerators; **exact restatement** `Λ(f,δ) = Σ_{w≤δn}[Y^w]W_{σ(f)}(1,Y)`; its MacWilliams identity is R9's arc sum, fifth costume |
+| Q3: payoff | **NO** — the refined bootstrap *is* the coset LP; R17.5 + R27.2 already closed it. Polytope vs point |
+| Q4: Lean | `hammingWeight_twistCode`, `weightEnum_dual_eq_self` — two lines on `Isodual.lean` |
