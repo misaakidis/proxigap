@@ -5043,6 +5043,17 @@
       "track": "census",
       "edges": [],
       "note": "GAP REASSESSED after direct review of Mathlib/NumberTheory/GaussSum.lean (user-pointed): confirmed no direct instance for classical quadratic sums over Z/2^k (the file is MulChar theory over finite fields — gaussSum_sq, Frobenius action, card_pow_card). BUT the gap is FILLABLE, two ways: (1) for ODD modulus the chi-trick #{x : x²=a} = 1 + chi(a) converts Sigma tau^{z²} into mathlib's gaussSum directly — not our case but worth recording; (2) for N = 2^k the value S(2^k) = (1+i)·2^{k/2} has a self-contained parity-splitting induction (z = 2w vs 2w+1; even part = S(2^{k-1}) after tau -> tau^4; odd part = tau · triangular-number sum via w(w+1) even), with every constant living in Z[zeta_8]: i = zeta_8², sqrt(2) = zeta_8 + zeta_8^{-1}, so the target is the EXACT ring identity S(2^k) = (1 + zeta_8²)·(zeta_8 + zeta_8^{-1})^k with zeta_8 = tau^{2^{k-2}} — no analysis, no new mathlib theory. Queued as the formalizer round after RigidityBridge; closing it upgrades (S·T_quad)³ = c·I from MEASURED to THM"
+    },
+    "RIGIDITY.BRIDGE.THM": {
+      "id": "RIGIDITY.BRIDGE.THM",
+      "statement": "THE ARITHMETIC HYPOTHESIS ⟹ THE PRIZE, MACHINE-CHECKED (RigidityBridge.lean, a79935d, wired, build 3366 green, standard axioms by print): (1) the DIVISIBILITY form of the certificate — eval_ne_zero_of_not_dvd: the Bezout evaluation's real hypothesis is p ∤ c, no size used (the |c| &lt; p form wasted a divisibility into an inequality; dropping size also drops c ≠ 0), so a prime FAR BELOW |c| separates as long as it misses c — the regime the census lives in, retroactively explaining why pairSep was the useful object: meant to be divided into, not compared against; (2) rigidity_of_pairSep: if every non-block band pair has a row r ≤ q with char-0 difference nonzero (Φ_n ∤ σ_r-difference) and p ∤ pairSep n r A B, then every char-p same-syndrome band pair is block-structured; (3) prize_of_rigid_band / fibre_lt_budget_of_rigid: composed through Anchored to Fib.card &lt; 2^128. Two links carried as NAMED hypotheses (scope section says so): the Crystal char-0 vocabulary bridge (psum/Ew vs expPoly) and the band-to-fibre coordinate change (exponent-pair blocks vs RigidPair on domain sets). ORCHESTRATOR ERROR CAUGHT by the formalizer in the same round (catch recorded): the queued Gauss-sum spec's exponent is k−1, NOT k — complete_square forces τ of order 2N (the HALF-INTEGRAL sum Σ ζ_{2N}^{z²}), differing from the classical Σ ζ_N^{z²} = (1+i)√N by exactly √2; verified numerically k=2..7; correct target S(2^k) = (1+ζ_8²)·(ζ_8+ζ_8⁻¹)^{k−1}",
+      "status": "THM",
+      "home": "Proxigap/Domain/RigidityBridge.lean",
+      "home_anchor": "rigidity_of_pairSep",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "spine": true,
+      "edges": []
     }
   }
 }

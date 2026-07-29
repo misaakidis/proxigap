@@ -119,6 +119,7 @@ mindmap
       (unclustered)
         ■ ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM
         ■ ANCHORED.TWOBRANCH.THM
+        ■ RIGIDITY.BRIDGE.THM
     the bridge
       compressor reading
         ✗ OBJ.SIGMA.HASH
@@ -216,7 +217,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM` | `Proxigap/Domain/Anchored.lean` | — |
+| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/RigidityBridge.lean` | — |
 
 ### the bridge
 
