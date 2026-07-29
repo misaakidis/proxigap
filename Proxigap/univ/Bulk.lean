@@ -124,4 +124,165 @@ theorem bulkHamiltonian_add_agr_eq (D : Smooth F) (hv : 1 ≤ D.v) (f c : ↥D.p
   unfold BulkHamiltonian
   omega
 
+/-! ## The zero locus
+
+The fibre lemmas below are `Fold.lean`-level facts about the squaring map
+`D.sqPt : μ_n → μ_{n/2}`; they are kept `private` here rather than exported from
+`Domain.Fold`, since nothing outside this file consumes them yet. -/
+
+/-- **Membership in the antipodal fibre.** `x` squares to `y` iff `x` is the
+chosen square root of `y` or its antipode. (`Fold.eq_or_eq_negPt` in `iff`
+form.) -/
+omit [Fintype F] in
+private theorem mem_fibre_iff (D : Smooth F) (hv : 1 ≤ D.v) (y : ↥(D.powImage 2))
+    (x : ↥D.pts) :
+    D.sqPt hv x = y ↔ (x = D.rep hv y ∨ x = D.negPt hv (D.rep hv y)) := by
+  constructor
+  · intro hx
+    have hxy : (x : F) ^ 2 = (y : F) := congrArg Subtype.val hx
+    have hsq : (x : F) ^ 2 = ((D.rep hv y : ↥D.pts) : F) ^ 2 := by
+      rw [hxy, D.rep_sq hv y]
+    exact D.eq_or_eq_negPt hv hsq
+  · rintro (rfl | rfl)
+    · exact D.sqPt_rep hv y
+    · rw [D.sqPt_negPt hv]; exact D.sqPt_rep hv y
+
+/-- **The fibre of the squaring map, as a `Finset`**: the antipodal pair
+`{x, −x}`. -/
+private theorem fibre_eq_pair (D : Smooth F) (hv : 1 ≤ D.v) (y : ↥(D.powImage 2)) :
+    ((univ : Finset ↥D.pts).filter fun x => D.sqPt hv x = y)
+      = {D.rep hv y, D.negPt hv (D.rep hv y)} := by
+  ext x
+  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+    Finset.mem_singleton]
+  exact mem_fibre_iff D hv y x
+
+/-- **The per-fibre balance**, the arithmetic heart of the zero-locus theorem.
+With `a_y ∈ {0, 1, 2}` the number of points of the antipodal fibre over `y` at
+which `f` and `c` agree:
+
+```text
+        1 + [a_y = 2]  =  a_y + [a_y = 0] ,
+```
+
+since the left side is `1, 1, 2` and the right side is `0+1, 1+0, 2+0` for
+`a_y = 0, 1, 2`. Summing this over `y` is the whole content of
+`bulkHamiltonian_eq_card_bothDisagree`. -/
+private theorem fibre_balance (D : Smooth F) (hv : 1 ≤ D.v) (f c : ↥D.pts → F)
+    (y : ↥(D.powImage 2)) :
+    1 + (if D.foldPair hv f y = D.foldPair hv c y then 1 else 0)
+      = (((univ : Finset ↥D.pts).filter fun i => f i = c i).filter
+            fun x => D.sqPt hv x = y).card
+        + (if ∀ x : ↥D.pts, D.sqPt hv x = y → f x ≠ c x then 1 else 0) := by
+  set r : ↥D.pts := D.rep hv y with hr
+  set r' : ↥D.pts := D.negPt hv r with hr'
+  have hne : r ≠ r' := fun h => D.negPt_ne hv r h.symm
+  -- the fold agrees at `y` iff `f` and `c` agree at both points of the fibre
+  have hfold : D.foldPair hv f y = D.foldPair hv c y ↔ (f r = c r ∧ f r' = c r') :=
+    D.foldPair_apply_eq_iff_fibre hv f c (D.rep_sq hv y)
+  -- the fibre is entirely inside the disagreement set iff both points disagree
+  have hdis : (∀ x : ↥D.pts, D.sqPt hv x = y → f x ≠ c x) ↔ (f r ≠ c r ∧ f r' ≠ c r') := by
+    constructor
+    · intro h
+      exact ⟨h r (D.sqPt_rep hv y), h r' (by rw [hr', D.sqPt_negPt hv]; exact D.sqPt_rep hv y)⟩
+    · rintro ⟨h1, h2⟩ x hx
+      rcases (mem_fibre_iff D hv y x).mp hx with rfl | rfl
+      · exact h1
+      · exact h2
+  -- the agreements inside the fibre over `y`
+  have hfil : (((univ : Finset ↥D.pts).filter fun i => f i = c i).filter
+      fun x => D.sqPt hv x = y)
+      = ({r, r'} : Finset ↥D.pts).filter fun i => f i = c i := by
+    ext x
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+      Finset.mem_singleton]
+    rw [mem_fibre_iff D hv y x, ← hr, ← hr']
+    tauto
+  rw [hfil]
+  by_cases h1 : f r = c r <;> by_cases h2 : f r' = c r'
+  · rw [if_pos (hfold.mpr ⟨h1, h2⟩), if_neg (fun h => (hdis.mp h).1 h1)]
+    rw [Finset.filter_insert, if_pos h1, Finset.filter_singleton, if_pos h2,
+      Finset.card_pair hne]
+  · rw [if_neg (fun h => h2 (hfold.mp h).2), if_neg (fun h => (hdis.mp h).1 h1)]
+    rw [Finset.filter_insert, if_pos h1, Finset.filter_singleton, if_neg h2]
+    simp
+  · rw [if_neg (fun h => h1 (hfold.mp h).1), if_neg (fun h => (hdis.mp h).2 h2)]
+    rw [Finset.filter_insert, if_neg h1, Finset.filter_singleton, if_pos h2]
+    simp
+  · rw [if_neg (fun h => h1 (hfold.mp h).1), if_pos (hdis.mpr ⟨h1, h2⟩)]
+    rw [Finset.filter_insert, if_neg h1, Finset.filter_singleton, if_neg h2]
+    simp
+
+/-- **The bulk Hamiltonian counts the fully-disagreeing antipodal fibres.**
+
+```text
+   BulkHamiltonian D hv f c  =  #{y : f and c disagree at BOTH points of the
+                                    antipodal fibre over y} .
+```
+
+The squaring map `x ↦ x²` is exactly `2`-to-1 with antipodal fibres `{x, −x}`,
+and `Fold.fold_agree_iff` says the folded words agree at `y` iff `f` and `c`
+agree at *both* points of the fibre over `y`. So, writing `a_y ∈ {0, 1, 2}` for
+the number of agreements in that fibre, `agr = Σ_y a_y`, `|Both| = #{y : a_y =
+2}` and `n/2 = #{y}`, whence the summand `1 + [a_y = 2] − a_y` is `1, 0, 0` for
+`a_y = 0, 1, 2` (`fibre_balance`) — i.e. only the fibres with *no* agreement at
+all are charged.
+
+Note the direction: a fibre on which `f` and `c` disagree in exactly one of the
+two places costs nothing, because the fold has already lost that position; the
+energy sits on the fibres the fold cannot see at all. -/
+theorem bulkHamiltonian_eq_card_bothDisagree (D : Smooth F) (hv : 1 ≤ D.v)
+    (f c : ↥D.pts → F) :
+    BulkHamiltonian D hv f c
+      = ((univ : Finset ↥(D.powImage 2)).filter
+          fun y => ∀ x : ↥D.pts, D.sqPt hv x = y → f x ≠ c x).card := by
+  have h1 : (D.powImage 2).card = ∑ _y : ↥(D.powImage 2), 1 := by simp
+  have h2 : ((univ : Finset ↥(D.powImage 2)).filter
+        fun y => D.foldPair hv f y = D.foldPair hv c y).card
+      = ∑ y : ↥(D.powImage 2),
+          (if D.foldPair hv f y = D.foldPair hv c y then 1 else 0) :=
+    Finset.card_filter _ _
+  have h3 : ((univ : Finset ↥D.pts).filter fun i => f i = c i).card
+      = ∑ y : ↥(D.powImage 2),
+          (((univ : Finset ↥D.pts).filter fun i => f i = c i).filter
+            fun x => D.sqPt hv x = y).card :=
+    Finset.card_eq_sum_card_fiberwise fun x _ => Finset.mem_univ _
+  have h4 : ((univ : Finset ↥(D.powImage 2)).filter
+        fun y => ∀ x : ↥D.pts, D.sqPt hv x = y → f x ≠ c x).card
+      = ∑ y : ↥(D.powImage 2),
+          (if ∀ x : ↥D.pts, D.sqPt hv x = y → f x ≠ c x then 1 else 0) :=
+    Finset.card_filter _ _
+  have key : (D.powImage 2).card +
+      ((univ : Finset ↥(D.powImage 2)).filter
+          fun y => D.foldPair hv f y = D.foldPair hv c y).card
+      = ((univ : Finset ↥D.pts).filter fun i => f i = c i).card
+        + ((univ : Finset ↥(D.powImage 2)).filter
+            fun y => ∀ x : ↥D.pts, D.sqPt hv x = y → f x ≠ c x).card := by
+    rw [h1, h2, h3, h4, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun y _ => fibre_balance D hv f c y
+  have hle := D.card_agr_le_add_card_both hv f c
+  unfold BulkHamiltonian
+  omega
+
+/-- **The zero locus of the bulk Hamiltonian.** The fold step is lossless
+exactly when *every* antipodal fibre carries at least one agreement — i.e. when
+the disagreement set of `f` and `c` contains no full fibre `{x, −x}`. This is
+the radial counterpart of `Hamiltonian.lean`'s `hamiltonian_eq_zero_iff`.
+
+Note that this is *weaker*, not stronger, than antipodal symmetry of the
+disagreement set: half-disagreeing fibres are free. -/
+theorem bulkHamiltonian_eq_zero_iff (D : Smooth F) (hv : 1 ≤ D.v)
+    (f c : ↥D.pts → F) :
+    BulkHamiltonian D hv f c = 0
+      ↔ ∀ y : ↥(D.powImage 2), ∃ x : ↥D.pts, D.sqPt hv x = y ∧ f x = c x := by
+  rw [bulkHamiltonian_eq_card_bothDisagree, Finset.card_eq_zero,
+    Finset.filter_eq_empty_iff]
+  constructor
+  · intro h y
+    by_contra hy
+    exact h (Finset.mem_univ y) fun x hx hfc => hy ⟨x, hx, hfc⟩
+  · intro h y _ hy
+    obtain ⟨x, hx, hfc⟩ := h y
+    exact hy x hx hfc
+
 end Proxigap.univ
