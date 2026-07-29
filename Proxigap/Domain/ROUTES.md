@@ -5044,3 +5044,18 @@ per-level statement about one convolution, which is the first form of the
 hypothesis that is *local in the tower*. Whether that is tractable is open — but
 it is the face to hand the Stone–von Neumann work, and it is strictly better
 posed than "no non-block kill at `n = 2^20`".
+
+### R12.7-CORRECTION (2026-07-29, Metaplectic.lean audit)
+
+Two convention errors in R12.7's S/T verdict, caught by the formalizer's
+audit of the harness itself and now theorems: (1) the "(S·T_quad)³ = c·I
+exact hit" was a MISREADING — the harness compares against c·S² = c·n·J,
+so the measured relation is scalar × PARITY, the standard SL₂
+normalization (`incompatible_of_scalar_and_parity`: for n ≥ 3 the two
+forms are mutually exclusive, not two normalizations of one fact). The
+anomaly scalar and its closed form stand; the "to the identity"
+interpretation (the orchestrator's) does not. (2) The harness's T_quad
+is ζ_n^{j²} = τ^{2j²} — the SQUARE of the Weil quadratic phase, a
+level-2 character to which complete_square_measured does not apply;
+re-run with τ of order 2n queued to the builder as the prerequisite for
+assembling the operator identity in Lean.

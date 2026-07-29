@@ -4970,7 +4970,8 @@
       "object": "Lambda_max",
       "track": "census",
       "emp_flag": true,
-      "edges": []
+      "edges": [],
+      "note": "CORRECTION (Metaplectic.lean, 468357a — formalizer audit of the harness): the '(S·T_quad)³ = c·I EXACT HIT' phrasing is a MISREADING of the harness's own comparand — st_modular_relations.py lines 511/543 compare against c·S², and S² = n·J, so the measured relation is scalar × PARITY, the STANDARD SL₂ normalization; incompatible_of_scalar_and_parity proves the two forms are not interchangeable for n ≥ 3. The closed-form anomaly scalar and its exactness stand — only the 'to the identity, not S²' interpretation was wrong (the orchestrator's, propagated into R12.7 and this claim). SECOND convention finding: the harness's T_quad uses ζ_n^{j²} = τ^{2j²} — the SQUARE of the Weil quadratic phase (a level-2 character); complete_square_measured does not apply to it without fixing τ; the harness re-run with τ of order 2n is queued to the builder before the operator identity can be assembled in Lean. Both corrections recorded in ROUTES R12.7's correction note"
     },
     "TWOBRANCH.FIBRE.LAW.MEASURED": {
       "id": "TWOBRANCH.FIBRE.LAW.MEASURED",
@@ -5241,6 +5242,17 @@
       "scale": "B=128, j=63 at the prize; AGL(1,Z/32) quotient tests at n=32",
       "null": "transitivity is EQUIVALENT to harith, not weaker; the induction breaks at the fold cross-terms, which are the sporadics",
       "why_closed": "the correct representation-theoretic form is identified and the naive Schur form refuted; the gain is locality in the tower, not strength",
+      "edges": []
+    },
+    "SVN.FINITE.THM": {
+      "id": "SVN.FINITE.THM",
+      "statement": "FINITE STONE–VON NEUMANN MACHINE-CHECKED FROM THE RELATIONS UP (StoneVonNeumann.lean, 468357a, wired, build 3372 green, standard axioms; mathlib has NO finite Heisenberg/Weyl-pair material — checked): IsWeylPair ζ n A B (A^n = B^n = 1, A·B = ζ•(B·A), ζ primitive) forces — apply_pow (the shift moves the clock eigenvalue by ζ; one induction, the entire mechanism); exists_eigenvector WITHOUT algebraic closure (minpoly ∣ X^n − 1 which splits over K precisely because ζ is primitive); exists_fixed_eigenvector (the eigenvalue NORMALIZES to 1 by sliding along the shift — why uniqueness needs no eigenvalue-matching hypothesis, which the orchestrator's suggested proof shape did not anticipate); linearIndependent_orbit + basisOrbit + finrank_eq_of_irred (dimension exactly n); exists_intertwiner (two irreducibles with the same central character are isomorphic, constructively). Schur (scalar-uniqueness of the intertwiner) deliberately NOT proved — it is a commutant statement, isolated in Commutant.lean. COMPANION: Commutant.lean's rigidPair_of_commutantBound — CommutantBound (every syndrome-invariant endomorphism lies in the closure of the known generators) + htrans (transitivity on fibres, R20's Schur-type step) + hgen (generators rigid, finite check) ⟹ RigidPair in RigidityBridge §4's exact coordinates: harith's representation-theoretic sufficient condition as a sorry-free implication with two named steps, sharing one vocabulary with R20's FOLD-TRANS_v",
+      "status": "THM",
+      "home": "Proxigap/Domain/StoneVonNeumann.lean",
+      "home_anchor": "IsWeylPair",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "spine": true,
       "edges": []
     }
   }
