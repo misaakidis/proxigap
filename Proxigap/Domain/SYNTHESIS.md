@@ -149,3 +149,42 @@ Twenty machine-checked modules fence every wrong door; the exact
 conditional answer sits waiting on the one right one.
 
 *corpus: `SYNTHESIS.HANDOFF` — this note.*
+
+## 8. Addendum (2026-07-29, post-census): the surface after R12.5/R13
+
+The ranked surface of §6 moved. Items 2 and 3 are DELIVERED: the census
+verdict is in (R12.5 — gas ceiling backed at every tested scale; anchored
+formula exact with the +1 in every clean cell; the one excess certified
+accidental by three independent diagnostics AND by the pairSep resultant
+certificate: it collides at no odd prime except 97, proven); histogram
+stability is machine-checked twice over (`smooth_histogram_stable`
+existential, then `pair_iff_of_lt_pairSep` per-instance — the certificate
+that turned the large-p trend into per-witness proof). Stationary.lean
+adds the dynamical crystal characterization (`crystal_eq_stationary`).
+
+R13 (row-simultaneity) then closed the sporadic phenomenology: the
+one-line law `A = C(n,t)C(n−t,t)p^{−q}` predicts the collapse dichotomy
+20/20 and the sporadic fractions to 3 decimals; its anchored form IS the
+capacity condition `q·log₂|F| > n·H₂(δ)` — the THIRD independent
+derivation of δ*_C = 127/256, first from the sporadic-partner side. At
+the prize point: global collapse FALSE (≈2^613357 sporadic PTE-4096 pairs
+exist), anchored collapse TRUE by 56.5 bits (Σ_t A_anch = 2^−56.49, R5's
+constant exactly), on a knife-edge margin of 0.016 in the exponent.
+
+**The live surface now has ONE new-shape item at the top.** The 4.83-bit
+budget is consumed entirely by the exact block term C(127,64); the
+anchored sporadic mean has 179.66 bits of headroom. So the remaining gap
+between mean and worst case is one-dimensional: **show no single m̄-set
+anchors more than 2^179.7 times the mean sporadic count.** That is a
+concentration statement about one random variable (the anchored sporadic
+count over m̄-sets), not a structure statement — modes 1–8 priced
+mean-computers, and this asks only for a worst-case-to-mean ratio. The
+honest wall stands: R13 is a heuristic count (predicts, proves nothing;
+the character-sum gate blocks the point count), same status as the
+annealed model. But the target it isolates is the sharpest yet: rigidity
+would give it outright; concentration would give it cheaply; and any
+proof of the 179.7-bit ratio bound closes the grand list challenge given
+the anchored classification (formalization in flight as Anchored.lean).
+
+*corpus: `R13` claim (reasoner), `CENSUS.GAS.VERDICT`,
+`PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`.*
