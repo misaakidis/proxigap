@@ -167,10 +167,18 @@ theorem ceiling_BJ : Nat.choose ((2 ^ 20 / d0 qBJ) - 1) (mBJ / d0 qBJ) + 1 = 643
 
 /-! ## The archimedean firing arithmetic
 
-`NormBound`'s `|sepRes|² ≤ (4t)^{φ(n)}` against `p^{q} ≈ 2^{256·q}`, at
-`(n, q, t) = (2^20, 42782, 481506)`.  The quantities compared are 10.9 million
-bits wide; the `2`-power routing `x^{2^19} = (x^{128})^{4096}` keeps every
-numeral a tactic actually evaluates under 2,700 bits. -/
+`NormBound`'s `|sepRes|² ≤ (4t)^{φ(n)}` against `p^q ≈ 2^{256·q}`, at
+`(n, q, t) = (2^20, 42782, 481506)`.  Two engineering points, both load-bearing:
+
+* the quantities compared are 10.9 million bits wide, so the `2`-power routing
+  `x^{2^19} = (x^{128})^{4096}` is used to keep every numeral a tactic actually
+  evaluates under 2,700 bits;
+* `φ(2^20)` is written **factored as `128 * 4096`, never as `Nat.totient (2^20)`**,
+  in every exponent.  In exponent position the `Nat.reducePow` simproc reaches
+  through and tries to evaluate `Nat.totient 1048576` by enumerating a million
+  residues — a multi-gigabyte trap of exactly the shape the `Nat.choose` rule
+  warns about.  `totient_two_pow_twenty` is the dictionary entry that lets
+  `NormBound`'s output be rewritten into the safe form immediately. -/
 
 /-- `φ(2^20) = 2^19`, factored the way the routing consumes it. -/
 theorem totient_two_pow_twenty : Nat.totient (2 ^ 20) = 128 * 4096 := by
@@ -188,31 +196,34 @@ theorem archBound_row_two_scaled : (2 : ℕ) ^ 2800 < 3852048 ^ 128 := by norm_n
 
 /-- **BREAK 1'S FIRING ARITHMETIC, ROW 1.**  `(4t)^{φ(n)} < 2^{256·q}` at the
 beyond-Johnson point: the archimedean bound clears the multiplicity budget, by
-3,584 bits out of 10,948,608. -/
-theorem archBound_row_one_BJ :
-    (4 * mBJ) ^ Nat.totient (2 ^ 20) < 2 ^ (256 * qBJ) := by
+3,584 bits out of 10,948,608 — a margin of `0.033%`. -/
+theorem archBound_row_one_BJ : (4 * mBJ) ^ (128 * 4096) < 2 ^ (256 * qBJ) := by
   have h4 : 4 * mBJ = 1926024 := by norm_num [mBJ]
-  have hone : (1 : ℕ) ≤ 2 := by norm_num
   have hexp : 2673 * 4096 ≤ 256 * qBJ := by norm_num [qBJ]
-  rw [h4, totient_two_pow_twenty, pow_mul]
-  exact lt_of_lt_of_le
-    (lt_of_lt_of_eq (Nat.pow_lt_pow_left archBound_row_one_scaled (by norm_num))
-      (pow_mul 2 2673 4096).symm)
-    (Nat.pow_le_pow_right hone hexp)
+  have hA : ((1926024 : ℕ) ^ 128) ^ 4096 < ((2 : ℕ) ^ 2673) ^ 4096 :=
+    Nat.pow_lt_pow_left archBound_row_one_scaled (by norm_num)
+  have hB : (2 : ℕ) ^ (2673 * 4096) ≤ 2 ^ (256 * qBJ) :=
+    Nat.pow_le_pow_right (by norm_num) hexp
+  rw [h4, pow_mul 1926024 128 4096]
+  calc ((1926024 : ℕ) ^ 128) ^ 4096 < ((2 : ℕ) ^ 2673) ^ 4096 := hA
+    _ = (2 : ℕ) ^ (2673 * 4096) := (pow_mul 2 2673 4096).symm
+    _ ≤ (2 : ℕ) ^ (256 * qBJ) := hB
 
 /-- **BREAK 1b, MACHINE-CHECKED.**  At the twisted row `2^1` the worst-case
 energy doubles, and `(8t)^{φ(n)} > 2^{256·q}`: the criterion *fails*, by 516,608
 bits.  The margin row 1 had was 3,584 — so the collision penalty overshoots by a
-factor of 144 already at the first twist, and there are fifteen of them. -/
-theorem archBound_row_two_fails_BJ :
-    2 ^ (256 * qBJ) < (8 * mBJ) ^ Nat.totient (2 ^ 20) := by
+factor of 144 already at the first twist, and there are fifteen twists to go. -/
+theorem archBound_row_two_fails_BJ : 2 ^ (256 * qBJ) < (8 * mBJ) ^ (128 * 4096) := by
   have h8 : 8 * mBJ = 3852048 := by norm_num [mBJ]
-  have hone : (1 : ℕ) ≤ 2 := by norm_num
   have hexp : 256 * qBJ ≤ 2800 * 4096 := by norm_num [qBJ]
-  rw [h8, totient_two_pow_twenty, pow_mul]
-  exact lt_of_le_of_lt
-    (le_of_le_of_eq (Nat.pow_le_pow_right hone hexp) (pow_mul 2 2800 4096))
-    (Nat.pow_lt_pow_left archBound_row_two_scaled (by norm_num))
+  have hA : (2 : ℕ) ^ (256 * qBJ) ≤ 2 ^ (2800 * 4096) :=
+    Nat.pow_le_pow_right (by norm_num) hexp
+  have hB : ((2 : ℕ) ^ 2800) ^ 4096 < ((3852048 : ℕ) ^ 128) ^ 4096 :=
+    Nat.pow_lt_pow_left archBound_row_two_scaled (by norm_num)
+  rw [h8, pow_mul 3852048 128 4096]
+  calc (2 : ℕ) ^ (256 * qBJ) ≤ (2 : ℕ) ^ (2800 * 4096) := hA
+    _ = ((2 : ℕ) ^ 2800) ^ 4096 := pow_mul 2 2800 4096
+    _ < ((3852048 : ℕ) ^ 128) ^ 4096 := hB
 
 /-- **BREAK 1, DISCHARGED AT ROW 1.**  For *every* disjoint pair of `t`-sets in
 `range (2^20)` with `t ≤ m = 481506`, the first-row separation resultant obeys
@@ -223,15 +234,17 @@ theorem archBound_row_two_fails_BJ :
 
 unconditionally — no rigidity, no primality, no `native_decide`.  This is the
 `hsize` input of `Rigidity15.orbit_rigid_of_mult_of_norm_lt` at `r = 1`, at R22's
-beyond-Johnson parameters. -/
+beyond-Johnson parameters, and it is the half of BREAK 1 that closes. -/
 theorem sepRes_sq_lt_BJ {t : ℕ} {A B : Finset ℕ}
     (hA : A ⊆ range (2 ^ 20)) (hB : B ⊆ range (2 ^ 20)) (hdisj : Disjoint A B)
     (hcA : A.card = t) (hcB : B.card = t) (ht : t ≤ mBJ) :
     (sepRes (2 ^ 20) (expPoly 1 A - expPoly 1 B)).natAbs ^ 2 < 2 ^ (256 * qBJ) := by
-  have hbound := natAbs_sepRes_expPoly_sq_le (n := 2 ^ 20) (t := t) (by norm_num) hA hB hdisj
+  have hb := natAbs_sepRes_expPoly_sq_le (n := 2 ^ 20) (t := t) (by norm_num) hA hB hdisj
     hcA hcB (by rw [totient_two_pow_twenty]; norm_num)
+  rw [totient_two_pow_twenty] at hb
   exact lt_of_le_of_lt
-    (hbound.trans (Nat.pow_le_pow_left (by omega) _)) archBound_row_one_BJ
+    (hb.trans (Nat.pow_le_pow_left (Nat.mul_le_mul_left 4 ht) (128 * 4096)))
+    archBound_row_one_BJ
 
 /-- **THE ANCHORED CEILING AT THE NEW POINT, conditional on rigidity.**
 
