@@ -3701,3 +3701,59 @@ SYMPLECTIC SPINOR representation (verify the term); ζ₈ = the
 double-cover phase; the even/odd Weil halves = the two chiralities with
 the fold as chirality selector; "Dirac spinor = the full Weil rep" to
 be adjudicated exact-or-vocabulary.
+
+---
+
+## Is time part of the crystal? Noether and time crystals (2026-07-29, handled by the orchestrator per user instruction; tags inline)
+
+**The answer: no — and the "no" is a theorem in three forms.**
+
+**1. The crystal is time's fixed-point set. [THEOREM]** crystal_eq_
+stationary: the crystal is exactly the stationary sector of the
+dynamics — invariant under the twist (kinematic clock) and transported
+losslessly by the fold (its modes live at depth ≥ 13, surviving every
+tick; the exact-height theorem). Time acts on the gas and on the
+excitations; on the crystal it acts trivially. Time is not a property
+the crystal has — the crystal is the part of the world on which time
+does nothing.
+
+**2. The finite Noether statement for time translation IS the vacuum
+theorem. [THEOREM]** Noether proper does not apply (discrete — the
+conservation catalog's standing decline). But the Noether PAIRING
+survives in degenerate, exact form: time-translation invariance ⟺
+zero energy ⟺ crystal — which is literally univ/Vacuum's zero-locus
+equivalence (H(M) = 0 ⟺ block union ⟺ stationary). Where continuous
+physics gets "time symmetry ⟹ energy conservation," the finite model
+gets the sharper collapsed version: the time-symmetric states ARE the
+zero-energy states ARE the crystal. Noether-for-time was already in
+the corpus under another name.
+
+**3. The ground state is provably NOT a time crystal — the finite
+Watanabe–Oshikawa no-go. [THEOREM-BACKED]** Wilczek's original time
+crystal (a ground state spontaneously breaking time translation) was
+ruled out for equilibrium ground states by the Watanabe–Oshikawa no-go
+theorem. Our vacuum theorem is the finite analogue: the ground sector
+is exactly time-invariant, so the model PROVES its vacuum cannot
+oscillate. The crystal is space-crystalline and time-trivial — the
+opposite of a time crystal, by theorem.
+
+**4. Where time-crystalline order DOES live in the model: the
+subharmonic tower. [CANDIDATE, tagged]** The time crystals actually
+realized in experiments are Floquet/discrete time crystals — PERIOD
+DOUBLING systems: driven at period T, responding at 2T. The model's
+entire radial structure is a period-doubling hierarchy: mode r survives
+exactly v₂(r) halvings — the v₂ filtration IS a subharmonic ladder,
+each shell responding at 2^l times the fundamental tick. So the
+model's time-crystalline sector is not the ground state (forbidden,
+item 3) but the DYADIC sector — the same modes R51's steer reads as
+the dark/bookkeeping sector. "Dark matter as subharmonic
+(time-crystalline) order" is the resulting one-line candidate — filed
+with a vocabulary-risk flag, for whichever round touches it next; the
+exact content underneath is just the filtration theorem again.
+
+One line: *time is not part of the crystal — the crystal is what time
+cannot touch (theorem), the finite Noether pairing collapses to the
+vacuum theorem itself, the ground state is provably not a time crystal
+— and the model's genuine time-crystalline structure is the dyadic
+subharmonic tower, where a mode's darkness and its subharmonic order
+are the same number v₂(r).*
