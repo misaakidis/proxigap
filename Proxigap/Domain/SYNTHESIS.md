@@ -274,3 +274,22 @@ probably-easier sibling, each with a machine-checked reduction to the
 prize, a complete impossibility fence, and unanimous empirical support.
 The program's asset is knowing exactly what must be invented and exactly
 what it must not look like.
+
+**§10 update (post-R20):** Prong A (elementary divisors) closed
+negatively with a mechanism: mod P the band map is the full-rank BCH
+parity check (no corank); the Fitting invariant IS pairSep's gcd (already
+swept, 94% all-ones valuation profiles on accidental killers); and the
+trade-off theorem — multiplicity q/2 exists only for single-row objects,
+whose archimedean GM R16 already pinned — shows mode 12 is the whole
+filtration, not an accident of the norm. Prong B corrected and landed:
+the naive Schur bound is FALSE (symmetry gives lower bounds on fibres,
+orbits ≠ irreps), and the true statement is an EQUIVALENCE —
+harith ⟺ the fibre-preserving char-p commutant acts TRANSITIVELY on
+every fibre ⟺ no hidden symmetry beyond char 0. The gain is locality:
+**FOLD-TRANS_v** (the fold convolution introduces no fibre element
+outside the product of level-v orbits) is equivalent to harith by
+induction up the tower but is local to ONE level and ONE operation — the
+first such form, and the face the finite Stone–von Neumann work engages
+(SvN = per-level representation uniqueness; FOLD-TRANS = uniqueness of
+the gluing). The dust results are the empirical form of transitivity.
+Obligation 1's sharpest face is now FOLD-TRANS_v.
