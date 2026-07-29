@@ -5020,6 +5020,17 @@
       "form_kind": "identity+bound",
       "null": "gives no bound on Lam by itself; it is an obstruction lemma",
       "edges": []
+    },
+    "ANCHORED.TWOBRANCH.THM": {
+      "id": "ANCHORED.TWOBRANCH.THM",
+      "statement": "THE TWO-BRANCH FIBRE LAW MACHINE-CHECKED, ALL ROUND-1 HYPOTHESES DISCHARGED (Anchored.lean round 2, 9021b3d, verified: build 3363 green, standard axioms by print): (1) hj discharged — card_fullBlocks_eq: the full-block count is constant on a fibre under RigidPair (blockwise trichotomy: a block not full in either member is met identically; full-in-one-not-other is full-vs-empty; |M| = |Fm|·D + R with the SAME remainder forces |Fm| = |Fm'|); (2) hpart replaced by card_fibre_le_branch: fibre ≤ C(B,j) always, AND one impure member decrements the whole fibre to ≤ C(B−1,j) — mechanism not_mem_fullBlocks_of_partial: a block partial in ONE member is full in NO member (saturation drags contradiction); branch selector is PURITY, not rigidity failure, exactly as R12.6 diagnosed; (3) prize_fibre_le_choose_pred: only rigidity + D = 2^13 + |M| = 520192 needed — the pure branch is empty because 2^13 ∤ 520192 (dvd_card_of_isPure + FoldRecursion.two_pow_thirteen_not_dvd; no_crystal_prize_radius and the branch law are the same arithmetic fact from two sides). CROSS-CONFIRMED EMPIRICALLY the same day: the deciding j=2 cell (n=32,q=1,t=4,p=12289) measured pure fibre = 120 = C(16,2) exact and max anchored fibre = 21 ≤ 105 = C(15,2) (TWOBRANCH.FIBRE.LAW.MEASURED). Judgment call recorded: the +1 kept in rigidity_implies_prize's hypothesis as strictly-more-general free headroom (chain survives to 16·C(127,64))",
+      "status": "THM",
+      "home": "Proxigap/Domain/Anchored.lean",
+      "home_anchor": "card_fibre_le_branch",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "spine": true,
+      "edges": []
     }
   }
 }

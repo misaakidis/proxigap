@@ -182,9 +182,29 @@ mean-computers, and this asks only for a worst-case-to-mean ratio. The
 honest wall stands: R13 is a heuristic count (predicts, proves nothing;
 the character-sum gate blocks the point count), same status as the
 annealed model. But the target it isolates is the sharpest yet: rigidity
-would give it outright; concentration would give it cheaply; and any
-proof of the 179.7-bit ratio bound closes the grand list challenge given
-the anchored classification (formalization in flight as Anchored.lean).
+would give it outright; and any proof of the 179.7-bit ratio bound closes
+the grand list challenge given the anchored classification (delivered:
+Anchored.lean, `rigidity_implies_prize`, factor-16 slack).
+
+**CORRECTION (R14, same day): "concentration would give it cheaply" is
+REFUTED.** All four concentration angles are priced and dead — the
+summands of Λ_sp have support 2t* ≈ n/2, so the local constant every
+concentration inequality consumes equals the answer up to a factor
+2.00012 (the locality double-count lemma, R14.1); McDiarmid is pure loss
+by 17.7 bits, Chen–Stein dead by 1,048,407 bits (TV distance can never
+certify a tail below itself), and Theorem P does not extend (the rooted
+incidence variety is positive-dimensional, dim 520,160; the mechanism
+needs dim 0; threshold q ≥ 2t, short by exactly B = 128 = 2t*/q). This is
+**mode 11: local–global degeneracy at linear degree** — distinct from
+support (8) and cancellation (1–7). The equivalent surviving
+reformulation is the ROOTED bound `D_max ≤ 2^104` (pairs through a point),
+one bit from the target and still behind the character-sum gate. The
+moment ladder needs replica order ≈ 2^12.5 — the same number from three
+independent routes (R9.6, R11.5, R14.7). Rigidity (or the rooted bound)
+remains THE statement, now with no concentration shortcut.
 
 *corpus: `R13` claim (reasoner), `CENSUS.GAS.VERDICT`,
-`PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`.*
+`PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`,
+`ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ST.WEIL.CENTRAL.MEASURED`,
+`TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`,
+`LOCALITY.LEMMA.DOUBLE.COUNT`.*
