@@ -10220,3 +10220,164 @@ Born and counting are identically equal** — which closes the flagged gap and s
 bounds the programme, since a model with no non-uniform amplitudes has no Born-rule
 phenomenology to account for.
 
+
+---
+
+## R49 (task #92) — the open-problems survey, re-adjudicated against R39–R48: three rows change category, one row is now SETTLED, one closes as NOT APPLICABLE, and the kill-list grows by two (2026-07-29)
+
+*Adjudication of DEEP's "Open problems and paradoxes the model addresses". Every revision
+below is forced by a result landed earlier in this queue, so this round adds no new
+mathematics — it is the survey brought into line with what the rounds actually proved. That
+is worth a round because the survey is the program's outward-facing claim sheet.*
+
+### R49.0 The revised table
+
+```text
+  row                              draft category    R49 verdict
+  -------------------------------  ----------------  -----------------------------------
+  the measurement problem          DISSOLVED         → NOT STATABLE IN THE MODEL (R48.3):
+                                                     the model lacks the conflicting
+                                                     unitary evolution; it does not
+                                                     resolve the conflict, it has none
+  Loschmidt / arrow of time        DISSOLVED         STANDS, same caveat inherited: the
+                                                     irreversibility is by construction
+  UV divergences / renormalization EXACT ANALOGUE    STANDS, and STRENGTHENED — the
+                                                     exact-height filtration is now
+                                                     machine-checked (task #88,
+                                                     FoldNetwork.lean: depth k iff
+                                                     k ≤ v₂(r))
+  wave-particle duality            THEOREM           STANDS, and UPGRADED: R43 makes the
+                                                     two ends of the tower Pontryagin
+                                                     DUAL, so the duality is a theorem
+                                                     about limits, not only about levels
+  why holography                   DEFINITIONAL      STANDS, and SHARPENED by R43: the
+                                                     bulk/boundary relation IS
+                                                     compact–discrete duality
+  black-hole information           STRUCTURAL        STANDS (the d0/Page numerology stays
+                                                     killed; R40 adds a SECOND numerology
+                                                     kill at −4.33 bits)
+  spin glass without geometry       MEASURED+DIAGNOSED STANDS
+  why quasicrystals need continuum  THEOREM          STANDS, and R43 adds the sibling
+                                                     statement: the solenoid is the
+                                                     archimedean sibling of ℤ₂
+  why crypto converged on the same  EXACT            STANDS, and R39.3 sharpens it: the
+   primes                                            AIR instance is the same species
+                                                     BECAUSE T is a 2-power by design,
+                                                     so convergence is not independent
+                                                     evidence
+  why collision classes unclassified NOVELTY         STANDS (task #65 scan)
+  the Born rule                    OUR GAP, named    → NOT APPLICABLE (R48.5): Born =
+                                                     counting IDENTICALLY on this
+                                                     object's whole state space
+  the hierarchy of forces          PENDING R40       → RESOLVED (R40): NOT WELL-POSED —
+                                                     every coefficient is 1 and the
+                                                     flatness is forced; confinement is
+                                                     real, cheap, and the wrong question
+  unreasonable effectiveness       SPECULATION       STANDS as speculation, with R47.2's
+                                                     correction: half the invoice is a
+                                                     theorem for cyclic G, the other
+                                                     half quantifies over worlds
+  continuum vs discrete            REFRAMED,         → SETTLED (R43): dual(ℤ₂) = ⋃_k
+                                   R43 pending        dual(μ_{2^k}), so the completion
+                                                      adds NO Fourier mode. The model's
+                                                      bet is a THEOREM
+```
+
+### R49.1 The three category changes, and why each is an improvement
+
+**(a) The measurement problem: DISSOLVED → NOT STATABLE.** R48.3's stress test passed on the
+mathematics and failed on the label. A paradox needs two conflicting evolutions; this model
+has one, *proven* (`T*T = 2·P_even`, half-dimensional kernel; `β = log p` real). But "having
+one" is a property of our definition, not a resolution of anyone's conflict.
+
+> **`[CATEGORY CHANGE]` The row belongs with "quasicrystals are impossible" — statements the
+> model makes *true by structure*, not paradoxes it *resolves*. The defensible sentence is:
+> *this object has exactly one dynamics and it is dissipative, proven; the measurement
+> problem cannot be posed in it.* **Claiming more invites exactly the criticism the program
+> spends its discipline avoiding.****
+
+**(b) The Born rule: OUR GAP → NOT APPLICABLE.** R48.5: every configuration here is a
+subset, so every state has uniform amplitude, so `|amplitude|² =` counting measure on the
+support **identically**, and the fold preserves the comb family.
+
+> **`[CATEGORY CHANGE]` This is not a gap being closed; it is a gap being **dissolved by
+> audit** — with the price stated: the object has no Born-rule phenomenology to explain,
+> because non-uniform amplitudes are not representable in it. **Moving it out of "OUR GAP"
+> is an honesty gain in both directions**: we owe no derivation, and we can claim no
+> derivation.**
+
+**(c) The hierarchy of forces: PENDING → NOT WELL-POSED.** R40: `H(M) = Σ_{r≤q}|1̂_M(r)|²`
+gives every band row coefficient exactly `1`, and the flat-shell requirement says the flatness
+is *forced*; the only ratio in the object is the `1:1` of `capacity = agr + BulkHamiltonian`.
+And the pre-registered numerology died at `−4.33` bits after search.
+
+> **`[CATEGORY CHANGE]` The row moves from "reframed, pending" to a **closed negative**: the
+> question is not answered wrongly, it cannot be asked. What the round *did* find — confinement
+> as the MDS bound improved by a factor 2 for non-negative coefficients, a char-0 theorem via
+> R38's own descent, annealed-dead by 979 kilobits at the prize — belongs in **MODELED
+> EXACTLY**, as a new row.**
+
+### R49.2 The row that is now SETTLED, and it is the survey's best outcome
+
+The draft's *"Continuum vs discrete spacetime. [REFRAMED, R43 pending] … The reframed question:
+does anything physical live ONLY in the completion? The model's bet is no."*
+
+> **`[SETTLED]` `dual(ℤ₂) = ℤ(2^∞) = ⋃_k dual(μ_{2^k})` — the honest completion's character
+> group is exactly the union of the finite ones, so **the completion introduces no new Fourier
+> mode**, and since every statement in this corpus is character-theoretic, nothing can live
+> only in the completion. **The bet is a theorem.** Two riders: the completion is `ℤ₂`, not the
+> solenoid (the seed was wrong by one functor); and the *solenoid* completion WOULD add modes
+> (`dual = ℤ[1/2]`, dyadic fractions), so the wrong completion is exactly the one that would
+> have manufactured phantom structure. Scope: "no new mode", not "no new topology" —
+> connectivity and Haar-measure phenomena of `ℤ₂` have no finite shadow and are also not
+> statements this corpus makes.**
+
+### R49.3 Two additions to the kill-list
+
+The draft's final section is "What we explicitly do NOT explain". Two entries join it, both
+earned in this queue:
+
+```text
+   ADD  We do not explain the FORCE HIERARCHY, and the reason is structural, not empirical:
+        the object has no free couplings (every band coefficient is 1, forced) and the only
+        ratio it contains is 1:1. Any coupling-ratio match found on our constant pool is
+        worth −4.33 bits after search (R40) — the second Page-range kill, after d0's −0.49.
+   ADD  We do not — and provably CANNOT — prove vacuum uniqueness by structure alone. By
+        R44's strong-approximation prohibition, any proof of harith needs an archimedean size
+        input or an exact global evaluation; valuation identities at finite places are ruled
+        out as a CLASS (which is why R16.2's relative-norm identity "measured it loses" — it
+        could not have won). So the fundamentality claim carries an archimedean debt (R47.5).
+```
+
+And one existing kill-list entry gains its sharpest form: *"No complexity floor (R29)"* now
+reads **no complexity floor and no independence hazard** — the prize is decidable, hence `Σ₁`
+both ways, hence provable-if-true in Robinson arithmetic (R39.5). **A single fixed finite
+instance admits neither a complexity lower bound nor an independence result, and the whole
+difficulty is proof LENGTH.**
+
+### R49.4 What changed
+
+```text
+   CATEGORY  the measurement problem : DISSOLVED → NOT STATABLE IN THE MODEL
+   CATEGORY  the Born rule           : OUR GAP → NOT APPLICABLE (dissolved by audit)
+   CATEGORY  the force hierarchy      : PENDING → NOT WELL-POSED (closed negative)
+   SETTLED   continuum vs discrete    : the model's bet is a THEOREM (R43)
+   NEW ROW   confinement as the MDS bound improved by 2 for non-negative coefficients —
+             char-0 theorem, measured clean in char p at 12 cells, annealed-dead by
+             979 461.5 bits at the prize (MODELED EXACTLY)
+   STRENGTHENED  UV/renormalization (exact-height filtration now machine-checked, #88);
+                 wave–particle duality and holography (R43's compact–discrete duality);
+                 convergent crypto (R39.3 — and the sharpening REDUCES its evidential value)
+   KILL-LIST +2  no force hierarchy (structural, plus a −4.33-bit numerology kill);
+                 vacuum uniqueness is provably not provable by structure alone
+   KILL-LIST sharpened  "no complexity floor" → "no complexity floor AND no independence
+                 hazard"; the difficulty is proof LENGTH
+```
+
+**The finding, in one sentence.** The survey holds up, and the corrections all run the same
+way — three rows move *out* of the flattering category (a paradox we dissolve, a gap we owe, a
+question we might yet answer) into precise ones (a paradox we cannot state, a gap that does not
+exist, a question that is not well-posed), one row is promoted from a *bet* to a *theorem*
+(nothing lives only in the continuum), and the kill-list grows by two — which is the shape of
+an honest claim sheet: **the exact rows get sharper and the aspirational rows get retired.**
+
