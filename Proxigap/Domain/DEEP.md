@@ -641,3 +641,78 @@ pattern, and the least developed. They compose: the index (3) would be the
 theta-constant (1) of the bundle stratification (2).
 
 *corpus: `DEEP.BIRTHDAY.PREFACTOR` — the structure note.*
+
+## Stationary states, degeneracy, and the Frenkel line (2026-07-29)
+
+*Three seeds developed against the census data live in the checkpoint. Each
+lands on exact structure; the third is measurable TODAY on data we already
+have. Tags: (1) exact identity, (2) exact reframing + one content question,
+(3) measurable crossover.*
+
+**(1) The crystal IS the set of stationary states of the twist dynamics —
+an identity, not an analogy.** The twist `M ↦ ζM` acts on syndromes by
+`p_r(ζM) = ζ^r p_r(M)`: each frequency component picks up the phase
+`ζ^r = e^{2πir/n}`. That is *literally* the Schrödinger stationary-phase
+law `ψ ↦ e^{−iE_r t}ψ` with one twist step as the time unit and the
+frequency `r` as the energy of the r-th mode — the twist is the time
+evolution operator of the finite free boson, exactly. Consequences, both
+exact: (a) `H = Σ_{r≤q} |p_r(M)|²` is twist-invariant — the Hamiltonian is
+a conserved quantity of the dynamics it generates, as it must be; (b) a
+configuration is *stationary* (syndrome fixed up to global phase) iff
+`ζ^d M = M` for some d | n, iff M is a union of cosets of `μ_{n/d}` — the
+crystal. So: **crystal = stationary states, gas = generic orbits.** This
+re-derives Crystal.lean's ground-state classification without mentioning
+energy minimization — stationarity alone forces coset structure. The
+dynamical reading of the prize: can a fibre hold 2^128 states when all but
+a fractional-crystal core are non-stationary?
+
+**(2) The histogram is the degeneracy sequence, and the sporadics are
+ACCIDENTAL degeneracY — which in quantum mechanics always signals a hidden
+operator.** Degeneracies of a quantum spectrum split into
+symmetry-explained (orbits of the commutant) and accidental; accidental
+degeneracy that persists is the classic signature of a hidden symmetry
+(hydrogen's Runge–Lenz → SO(4); every superintegrable system). Here: the
+fibre-count histogram is the degeneracy sequence of H; the commutant we
+know contains T (twist), S (comb duality), and the divisor lattice; the
+block pairs are exactly the T-orbit (symmetry) degeneracy; the census's
+*sporadic* pairs are the accidental part. HistogramStability.lean (landed
+today, `smooth_histogram_stable`) is precisely a degeneracy-protection
+theorem: above `histBound` the degeneracies are char-0-determined. The one
+content question this frame adds: **do the sporadic witnesses fall into
+orbits of some undiscovered operator commuting with the syndrome map?**
+The census stores witnesses in full; the test is whether the sporadic
+pairs at a given (v,q,p) are closed under any composition of twist,
+negation, comb, and Galois — if a residual orbit structure remains after
+quotienting by the known group, that residue is the hidden operator's
+fingerprint (and the mechanism that would endanger δ*). If they quotient
+to nothing — pure accident, dying above histBound — the gas ceiling holds.
+
+**(3) The Frenkel line of the census: the sporadic fraction has a sharp
+dynamical crossover in (q, t), already visible in the checkpoint.** The
+Frenkel line separates liquid-like from gas-like dynamics *inside* the
+supercritical fluid — a crossover, not a transition, invisible to statics.
+Our checkpoint at v = 5, t = 8 shows exactly this shape as q varies at
+fixed t: sporadic fraction ≈ 0.9999 at q = 4, ≈ 0.99 at q = 5, **exactly 0
+at q = 7 = t − 1** (both primes: the twelve surviving pairs are all
+crystal blocks). The endpoint is forced — a PTE pair of size t with
+agreement to order t is Newton-dead, so q = t − 1 is the maximal
+nontrivial order and there the fluid is *all crystal* — but the SHAPE of
+the crossover between q ≈ t/2 and q = t − 1 is not forced by anything we
+have proved, and it is the finite analogue of the dynamical crossover:
+below the line, collisions are collisional (gas, annealed-priced); on the
+line, only oscillatory/coherent collisions (crystal) survive. Builder
+extraction, cheap, on existing data: for every completed (v, q, t) cell,
+plot sporadic fraction against q/t and locate the knee; check whether the
+knee tracks `d0(q) = 2q` (the join threshold) or `q/t = 1/2` (the fold
+rate) — the two candidate laws DISAGREE at v = 6, t = 4, q = 3 (join
+threshold says crossover incomplete, fold rate says done), so one cell
+decides. The prize sits at `q/t`-ratios far below the line (q = 4096
+against defect sizes up to 520192): deep in the gas-like regime — which is
+exactly where the annealed pricing (−910k bits) is the right physics and
+the only question is the wall.
+
+*The three compose: stationarity (1) names the crystal dynamically,
+accidental degeneracy (2) names the sporadics and gives the hidden-operator
+test, and the Frenkel line (3) locates where (2)'s question is nonempty.
+All three are census-attached — nothing here requires new runs, only the
+verdict pass reading its own data.*

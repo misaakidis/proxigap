@@ -4841,6 +4841,23 @@
       "object": "delta_star",
       "payoff": "Context-loss insurance: the whole session's intellectual state - 20 machine-checked modules, 12 experiments, 10 failure modes, one reduction - compressed into one note a fresh session can start from, with the supersession list preventing re-derivation of retracted claims",
       "edges": []
+    },
+    "HISTOGRAM.STABILITY.THM": {
+      "id": "HISTOGRAM.STABILITY.THM",
+      "statement": "SUPERINTEGRABILITY MACHINE-CHECKED (existential-bound form): Proxigap/Domain/HistogramStability.lean proves smooth_histogram_stable — at fixed n, for every finite family S of exponent sets and every q, there is a bound histBound(n,q,S) such that for ALL primes p > histBound and every realization of mu_n in char p, the syndrome-collision relation and hence the ENTIRE fibre-count histogram equals its char-0 value (syn0 = residue vector mod cyclotomic n; the bridge is syn0_eq_iff). Mechanism: Bezout constant replaces the norm — A*Phi_n + B*f = C c with c nonzero (exists_bezout_cyclotomic, via cyclotomic.irreducible_rat + IsLocalization.integerNormalization), and p > |c| forbids eval-to-zero (eval_ne_zero_of_bezout); finite union over pairs (exists_bound_forall). Root build green (3359 jobs), zero sorry, standard axioms [propext, Classical.choice, Quot.sound] verified by print. SCOPE CAVEAT, honest: the bound is EXISTENTIAL (Bezout constants not height-controlled), and the crude explicit target normBound = (2t)^phi(n) is 2^48 at n=32,t=4 — far ABOVE both census primes 97 and 193, so this theorem does NOT yet adjudicate the flagged small-prime sporadics (v5_q2_t4 p=97 argmax with 62 sporadic pairs); those are PERMITTED below threshold. Follow-up target: per-instance norm bound computable from actual exponent sets (true norms of few-root-of-unity differences are much smaller than worst case), which could actually clear 97",
+      "status": "THM",
+      "home": "Proxigap/Domain/HistogramStability.lean",
+      "home_anchor": "smooth_histogram_stable",
+      "object": "Lambda_max",
+      "track": "census",
+      "note": "Converts every exhaustive census at fixed n into a statement about all sufficiently large p. The degeneracy-protection reading: the histogram is the degeneracy sequence of H = sum |1_M^(r)|^2, and this theorem says the degeneracies are char-0-protected for large p — accidental (sporadic) degeneracy can only live below histBound",
+      "edges": [
+        {
+          "to": "SYNTHESIS.HANDOFF",
+          "kind": "implies",
+          "under": "item 3 of the ranked live surface (histogram stability) is now delivered in existential-bound form"
+        }
+      ]
     }
   }
 }

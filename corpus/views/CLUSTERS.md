@@ -21,6 +21,9 @@ mindmap
         ■ KKH.C7.ODD.GAP
         ■ KKH.COSET.FAMILY
         ■ MCA.SPIKE.CEILING
+    census
+      (unclustered)
+        ■ HISTOGRAM.STABILITY.THM
     conjecture
       C1
         □ C1.RESIDUE
@@ -145,6 +148,12 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | the fence | `MCA.SPIKE.CEILING`, `KKH.C7.CEILING.TARGET`, `KKH.C6.GENERAL`, `KKH.C6.VACUOUS.AT.PRIZE.RATES`, `KKH.C7.ODD.GAP`, `KKH.COSET.FAMILY` | `Proxigap/Domain/GAPS.md`, `Proxigap/Domain/INSIGHTS.md` | — |
+
+### census
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| (unclustered) | `HISTOGRAM.STABILITY.THM` | `Proxigap/Domain/HistogramStability.lean` | — |
 
 ### conjecture
 
