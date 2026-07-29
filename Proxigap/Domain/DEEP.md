@@ -716,3 +716,69 @@ accidental degeneracy (2) names the sporadics and gives the hidden-operator
 test, and the Frenkel line (3) locates where (2)'s question is nonempty.
 All three are census-attached — nothing here requires new runs, only the
 verdict pass reading its own data.*
+
+## Density of states and spectral density (2026-07-29)
+
+*Two seeds. The first re-derives two owned objects and names a third; the
+second opens a genuine adjacent literature — phase retrieval / homometry —
+and yields one cheap new test on the stored sporadic witnesses.*
+
+**(1) Wiener–Khinchin is exact and finite here, and it says the crystal is
+a line spectrum.** For `1_M` on μ_n the power spectral density is
+`PSD_M(r) = |1̂_M(r)|²` and the finite Wiener–Khinchin identity holds with
+no limits: the inverse DFT of the PSD is the autocorrelation — the
+difference multiset `Δ(M) = {a−b : a,b ∈ M}` counted with multiplicity.
+So `H = Σ_{r≤q} PSD_M(r)` is the *band-limited power*, and the two phases
+have exact spectral types: the crystal's PSD is a comb (machine-checked:
+`dft_combExp_eq` — coherent line spectrum), the gas's PSD is flat at the
+white-noise level `m(n−m)/n` (measured: everything at chance off-lattice).
+The Lebesgue/Wold decomposition of spectra — discrete + absolutely
+continuous + singular continuous — names the phase diagram exactly:
+crystal atom = discrete part, gas = a.c. part, and **no-glass = the
+spectrum has no singular-continuous component.** That is the cleanest
+one-line statement of the no-glass result we have.
+
+**(2) The fibre is the failure set of band-limited phase retrieval, and
+homometry supplies the sporadics' mechanism taxonomy.** Retrieving M from
+its low band `(1̂_M(r))_{r≤q}` is a phase-retrieval-type problem on sparse
+supports; a fibre of size N is a point where retrieval fails N-fold, and
+Λ_max is the worst-case ambiguity count — the prize is a *uniqueness-of-
+reconstruction* statement (Elimination.lean's injectivity is the solved
+small-set case). Classical 1D phase retrieval is non-unique for exactly
+two reasons: reflection (`M ↦ −M`, always) and spectral factor swaps /
+zero-flipping. On μ_n zero-flipping is degenerate (all locator zeros lie
+ON the circle), so the surviving classical mechanism is **cyclic
+homometry** — non-congruent subsets with equal difference multisets
+(bracelet/beltway pairs, factor swaps in ℤ[X]/(Xⁿ−1)). Our sporadic
+equal-syndrome pairs are *stronger* than homometric (they match phases,
+not just the PSD, on the band) — but every factor-swap homometric pair
+that ALSO matches phases on the band is a structured, char-0, lattice-free
+collision: precisely the profile of a mechanism that would survive
+histBound and endanger δ*. **The cheap test, on witnesses already stored:
+for each sporadic pair (A,B), compare full difference multisets Δ(A) vs
+Δ(B).** Equal ⟹ homometric partner — mechanism identified, classical,
+and its census is the bracelet literature's; unequal ⟹ the collision is
+band-limited-only, hence accidental in the phase-retrieval sense too, and
+should die with growing p (consistent with the q=1 witnesses, which are
+visibly two-term birthday accidents mod p). Either answer is progress:
+one names the enemy, the other certifies the gas.
+
+**(3) The two-replica identity is the spectral form factor, so the census
+verdict is a form-factor measurement.** The density of states of H —
+`g(E) = #{M : H(M) = E}` — determines the partition function, and its
+standard probe, the form factor, is `Σ_z N(z)²` — which by the two-replica
+identity IS the PTE census. Poisson (uncorrelated) level statistics
+predict the annealed value; the crystal atom contributes the coherent
+plateau excess; anything beyond is level *attraction* — new physics. So
+the running census is, verbatim, a quantum-chaos diagnostic: annealed =
+Poisson, crystal = the deterministic atom, excess = correlations no
+random-matrix universality class produces. And the DOS/Legendre view of
+the wall is already owned: `occupancy_one_window` says the prize radius is
+where the microcanonical entropy exactly exhausts the field budget —
+occupancy 1 is the edge of the spectrum, one grid step wide.
+
+*Composition with the previous section: stationarity names the crystal,
+accidental degeneracy names the sporadics, the Frenkel line locates them,
+and homometry (2) is the FIRST candidate for what a hidden operator would
+actually be — a factor swap. The quotient test and the difference-multiset
+test together decide: symmetry, mechanism, or accident.*
