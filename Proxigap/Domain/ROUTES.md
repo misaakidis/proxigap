@@ -7733,3 +7733,151 @@ whose only transport is the Galois action. A different mechanism — one that re
 excluded by this round; R16.2 already measured that relative norms *strictly lose*,
 so I do not expect one, but the quantifier is "no Galois-transport route", not
 "no route".
+
+---
+
+## R37 (task #72) — the per-row multiplicity buys **+0.5000 bits**, not zero: my own R36 diagnostic mis-fired, and the sign question's premise is backwards (2026-07-29)
+
+*Short round, but **not** the expected negative close. The repair is real, small, and
+capped; the wall moves from `15.4943` to `14.9943` and the binding row from `l = 12`
+to `l = 11`. **And I got the pre-trace price wrong** — the diagnostic's verdict was
+right, my execution of it was not. The refined rule is at R37.5.*
+
+### R37.0 The four answers
+
+```text
+  Q1  per-row K_l instead of one uniform K?     0.0000 bits — a conjunction is
+                                                 governed by its worst term; max = max
+  Q2  per-row multiplicity M_l?                +0.5000 bits at the prize,
+                                                 capped at 1.0000 bit at ANY q
+  Q3  is M_12 ≈ 0 (budget vanishes on top)?     NO — BACKWARDS. M(12) = q = 4096,
+                                                 the LARGEST of the 13, twice q/2
+  Q4  does the top row contain the whole wall?  NO, twice: the binding row is 11
+                                                 after the correction; and the audit
+                                                 was ALREADY a one-number statement
+```
+
+### R37.1 The price, first — and it was wrong
+
+Per my own R36 diagnostic I priced before tracing. `Multiplicity15`'s docstring says
+the naive per-row count `M_l ≈ q/2^{l+1}` is an undercount by exactly `2^l`, and that
+*"R15.3's uniform `≥ q/2` for every `m` in the orbit is still right"*. **I read that
+prose as "`M_true(l) = q/2` uniformly, so the repair is worth at most 0 bits."**
+
+The formula the prose summarises is
+
+```text
+     M(l) = 2^l · #{odd u : 2^l·u ≤ q} = 2^l · ⌈ q / 2^{l+1} ⌉
+```
+
+and **the ceiling is the whole story.** For `l ≤ 11`, `2^{l+1} | q` and `M(l) = q/2`
+exactly. At `l = 12 = ⌊log₂q⌋`, `⌈4096/8192⌉ = ⌈0.5⌉ = 1`, **not** `0.5`, so
+
+> **`[EXACT]` `M(12) = 2^12 · 1 = 4096 = q` — TWICE the uniform bound.**
+
+Verified against the mechanism, not just the formula: `N(x_{2^l}) = ∏_{i<2^v} f(γ^{2^l(2i+1)})`;
+the exponents `2^l(2i+1) mod 2^{v+1}` take `2^{v−l}` distinct values, each `2^l` times;
+of the `2^{v−l}` values at level `l = 12` exactly **one** (`4096`) lies in the band,
+and it is hit `4096` times. Every occurrence is a separate factor lying in `(p)`.
+
+### R37.2 The ledger, exactly (root-units: `log₂GM = ½log₂K`)
+
+Budget `M_l·log₂p/φ(n)`; cost `1 + l/2 + ½log₂t`. **Quantifier: `t` is the
+worst-case per-side support `min(m̄, n−m̄) = 520,192`** (the typical `t* = 262,128`
+column shifts everything by `−0.4943`).
+
+| `l` | `M(l)` | budget | cost | deficit **A** (uniform `q/2`) | deficit **B** (per-row) |
+|---|---|---|---|---|---|
+| 0 | 2048 | 1.0000 | 10.4943 | 9.4943 | 9.4943 |
+| … | 2048 | 1.0000 | … | … | … |
+| **11** | 2048 | 1.0000 | 15.9943 | 14.9943 | **14.9943 ← binds** |
+| **12** | **4096** | **2.0000** | 16.4943 | **15.4943 ← binds** | 14.4943 |
+
+> **`[EXACT]` The repair buys `15.4943 − 14.9943 = +0.5000` bits and moves the
+> binding row from `l = 12` to `l = 11`.**
+
+**And it is capped, provably.** `M(l)/(q/2) = ⌈x⌉/x` with `x = q/2^{l+1}`; since
+`l ≤ ⌊log₂q⌋` forces `x ≥ ½`, and `⌈x⌉/x ≤ 2` on `[½,∞)` with equality only at
+`x = ½`:
+
+> **`[THM]` The per-row multiplicity can gain AT MOST 1.0000 bit, at any `q`** —
+> attained iff `q` is an exact power of two, at the top dyadic level. Sweep:
+> `q = 4097` → `+0.9996`; `q = 4096` → `+0.5000`; `q = 4095` → `+0.0004`;
+> `q = 3000` → `+0.4493`; `q = 1000` → `+0.0342`.
+
+**Mode 12 stands, with corrected numbers**: `+0.5000` bits (ceiling `1.0000`) against
+a wall of **`14.9943`**. The verdict my diagnostic was reaching for is unchanged; the
+number it reached for was off by half a bit.
+
+**Cross-validated against the corpus, not against itself**: the formula reproduces
+`10.4943` (R22.1, worst `t`), `9.4943` and `15.4943` (R36), and `10.0000`
+(R16, typical `t*`) — all four to `< 5·10⁻⁴`.
+
+### R37.3 Q1 and Q3/Q4, settled
+
+**Per-row `K_l` alone buys exactly zero.** A uniform `K` must satisfy
+`K ≥ 2·max_l E_l`, so every row is priced at the worst; per-row `K_l` prices each
+row separately, but the audit is a **conjunction** over `l`, so it fires iff every
+row fires iff the worst row fires. `max = max`. **The `12`-bits-per-root pressure at
+row 12 is real, but relaxing `K` row-wise does not touch it** — only the *budget*
+side (Q2) moves.
+
+**Q3's premise is backwards.** `M_naive(12) = 1`, not `0` — the row itself always
+qualifies, since `2^12·1 = 4096 ≤ q`. And after the wrap-around, `M(12) = 4096` is
+the **largest** multiplicity of any dyadic row. **The budget does not vanish at the
+top row; it doubles there.**
+
+**Q4: no one-row sharpening of the hoped-for kind — but the audit is already a
+one-number statement.** `hfire` quantifies a single `K`, so the 13 energies enter
+only through their maximum:
+
+```text
+   dyadic_energy_audit_implies_orbit_rigid   ⟺   max_{l ≤ 12} rowEnergy(f, 2^l)  <  2.0000
+```
+
+*Reality check that this is a wall and not a target:* any nonzero move has
+`rowEnergy ≥ 2t ≥ 2(q+1) = 8194`. **At the prize the audit is not merely
+undischarged — it is false, by `12.0004` bits in `K`-units** (`6.0002` root-units,
+the `l = 0` deficit at the minimum support `t = q+1`). Consistent with R16.4's
+measurement that `hsize` is false for generic pairs.
+
+### R37.4 Spec for the formalizer (small, and it is a genuine 0.5-bit tightening)
+
+`Multiplicity15.orbit_rigid_of_norm_lt_split` already carries an **abstract** `M`
+precisely so a caller can pass a better bound. It should be instantiated at
+
+```lean
+-- M l = 2^l * ⌈q / 2^(l+1)⌉,  in ℕ:
+def dyadicMult (q l : ℕ) : ℕ := 2 ^ l * ((q + 2 ^ (l + 1) - 1) / 2 ^ (l + 1))
+
+-- dyadicMult q l = q / 2   whenever 2^(l+1) ∣ q
+-- dyadicMult q (Nat.log 2 q) = q   whenever q is an exact power of two
+```
+
+not at the uniform `q / 2`. The justification is exactly the wrap-around count
+`Multiplicity15`'s docstring flags as *"mechanical … not formalized here"*: the
+fibres of `i ↦ 2^l(2i+1) mod 2^{v+1}` all have size `2^l`. **That is the one
+unformalized step, and it is now worth 0.5 bits rather than nothing** — which is a
+better reason to do it than "tidiness".
+
+### R37.5 The diagnostic, refined — and an amendment, not a retraction
+
+**R36's rule was right and my execution of it was wrong.** "Price the repair against
+the wall before tracing" gave the correct *verdict* (≤ 1 bit against ~15 bits) but the
+wrong *number* (0 instead of +0.5), because I priced from the docstring's **prose**
+rather than from the **formula** the prose summarises. Sharpened:
+
+> **Price from the formula, not from the sentence that summarises the formula — and
+> when the formula has a ceiling or a floor in it, evaluate it at the endpoint.**
+> Every bit of this round's content lived in `⌈0.5⌉ = 1`.
+
+This is the same species as R22.1's error (quoting a typical parameter where the
+theorem needs the worst) and R11's (estimating the gas instead of grepping for the
+witness): **a summary consulted in place of the thing it summarises.**
+
+**Amendment to R36 (`DYADIC.ROWS.FORCED.V2.IS.GALOIS.INVARIANT`), not a retraction.**
+R36's `15.4943 bits at orbit 12` is correct **for the hypothesis as stated in Lean**
+(uniform `p^{q/2}`), which is what it was measuring. With the best count available to
+the mechanism, the wall is **`14.9943` bits at orbit 11**. R36's two conclusions are
+untouched: `v₂` is still a Galois invariant, and the coprime re-basing is still both
+impossible and worth ≤ 6 bits against a wall that remains ≥ 14.99.
