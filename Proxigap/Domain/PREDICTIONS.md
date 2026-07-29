@@ -198,3 +198,110 @@ R54.5's status paragraph is the quotable summary of the validation
 position; the hunt for a new forced quantitative output returned NO,
 with a characterization (two integers generate every model constant,
 and their ring misses all six measured constants at 10⁻⁴).
+
+---
+
+## H. PHYSICAL-EXPERIMENT predictions (added 2026-07-29 on the user's clarification: "predict" = predict an experiment's outcome)
+
+Scope note: these are experiments on PHYSICAL systems whose outcome the
+theory constrains. Honesty clause: each prediction applies to systems
+that instantiate the chain condition (the type); the claim "our
+universe's substrate is such a system" is the token bridge, still open.
+Post-R54 discipline: no entry here may rest on the flatness row or the
+unrepaired form restriction.
+
+H1. **Floquet time-crystal subharmonics on chain platforms.** In driven
+    systems whose symmetry/drive group is cyclic of 2-power order
+    (2^k-qubit chains, period-2^k drives), the stabilizable subharmonic
+    responses are exactly the divisor ladder: periods 2^l, l ≤ k, and
+    no others. Odd-fraction subharmonics require leaving the chain
+    class. Source: the v₂/subharmonic identity; the divisor-lattice
+    structure. Test: existing DTC platforms (trapped ions, NV centers)
+    restricted to 2-power drives. Status: OPEN — and CHEAP (re-analysis
+    of published DTC data may suffice).
+
+H2. **Exact integer Landauer cost in 2^k registers.** Erasing an n-bit
+    chain register at the model's temperature costs EXACTLY q = n/log₂p
+    energy quanta — an integer, not an approximation (R52's bridge,
+    closed at exactly q; load-bearing input R48.5). Test: single-shot
+    erasure calorimetry on 2^k-bit registers (state of the art is
+    approaching single-kT resolution). Status: OPEN; the sharpest
+    quantitative physical prediction the theory currently owns.
+
+H3. **Exact-height mode death under engineered decimation.** In
+    experimentally realized hierarchical (Dyson-type) systems —
+    cold-atom or trapped-ion chains with engineered decimation
+    dynamics — a mode of label r survives exactly v₂(r) decimation
+    steps: death heights are exact integers, not exponential tails.
+    Source: the exact-height theorem (FoldNetwork.lean). Status: OPEN.
+
+H4. **Even/odd qudit anomaly structure.** Quantum platforms with qudit
+    dimension d = 2^k exhibit the parity/metaplectic anomaly (negativity
+    of discrete Wigner representations, magic-state structure) that
+    odd-prime-d platforms provably lack (Gross's theorem is the odd
+    side; our ζ₈ = signature-mod-8 invariant is the even side, now
+    identified — R55). Prediction: anomaly-sensitive protocols
+    (distillation thresholds, contextuality tests) differ between
+    d = 2^k and odd d in the specific pattern the ζ₈ invariant fixes.
+    Status: OPEN (partially post-dictive — the odd/even split is known;
+    the ζ₈-patterned quantitative form is ours).
+
+H5. **Ultrametric aging in chain-driven glassy dynamics.** Systems with
+    2-power hierarchical dynamics show temporal correlations organized
+    by 2-adic distance (no-common-past cone structure, R52): echo and
+    aging experiments see ultrametric, not metric, overlap statistics.
+    Source: R52's cone theorem; spin-glass ultrametricity as the known
+    adjacent phenomenon. Status: OPEN (vocabulary-risk: must be stated
+    as a chain-platform prediction, not a generic glass claim).
+
+H6. **Conditional (awaiting R62): dispersion nulls.** If the
+    absence-of-boosts theorem lands WITH the protected continuum limit,
+    the theory predicts NO Planck-scale photon dispersion from the
+    substrate (the filtration is exact, not approximate) — against
+    generic discrete-spacetime models which predict dispersion. A
+    clean discriminator: observed dispersion would falsify our
+    substrate reading; continued nulls (current data) are consistent.
+    Status: CONDITIONAL on R62.
+
+## I. PHYSICAL MYSTERIES the theory explains (added 2026-07-29; "explain" = a still-mysterious physical phenomenon given a mechanism)
+
+Type/token clause applies to all: the mechanism is exact in-model; its
+applicability to our universe is the standing token bridge.
+
+I1. **Why is the world quantum at all?** Finiteness + duality force
+    Weyl kinematics and SvN forces its uniqueness. Being quantum is not
+    an axiom but the only option for a finite self-dual system.
+I2. **Why does time have an arrow though microlaws look reversible?**
+    The only dynamics is the projection cascade; reversible kinematics
+    + irreversible dynamics coexist without contradiction; the arrow is
+    the tower direction.
+I3. **Why does measurement look like collapse?** Collapse IS the
+    dynamics; there is no second (unitary) evolution to conflict with.
+I4. **Why does renormalization work?** Because RG is EXACT in the
+    hierarchical shadow: modes die at exact heights; the continuum's
+    divergences are artifacts of completing the tower.
+I5. **Why confinement?** A band condition produces gapped,
+    neutral-cluster-only sectors with NO force carriers (harith_conf;
+    minimal cluster = min{d ∣ m, d > q}) — confinement as arithmetic
+    of the allowed move set, addressing the mechanism half of the
+    Clay-adjacent mystery.
+I6. **Why is the effective world chiral (parity-violating)?** Any
+    dissipative radial dynamics must choose a kernel; the fold discards
+    a definite parity; handedness is the price of having an arrow
+    (I2 and I6 are the same choice seen twice).
+I7. **Why holography (area laws, boundary-encodes-bulk)?** The bulk is
+    constructed from the boundary (fold tower); the question inverts to
+    "which bulk data is intrinsic" — answered: the v₂ filtration only.
+I8. **Why entanglement-geometry duality (ER=EPR)?** In-model the two
+    relations are one relation by definition (census = wormhole count),
+    pending R63's audit of the quantifier.
+I9. **Why can the vacuum's energy be exactly zero while empty space
+    still carries an energy-like term?** The model exhibits the split
+    consistently: zero-locus vacuum theorem + state-independent
+    capacity term — the STRUCTURE of the cosmological-constant paradox,
+    with no claim on the value (R53 priced the value claims at zero).
+
+NOT claimed (post-audit): flatness (R54: zero bits), dark matter/energy
+as substances (R51: artifacts), any coupling-constant value (R40/R54),
+fermion content (R50: the substrate has none; fermions are the
+dressing's problem).
