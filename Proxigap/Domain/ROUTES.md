@@ -10038,3 +10038,185 @@ soundness rather than on the mathematics, and its honest kernel gains one exact 
 **vacuum uniqueness is `harith`, and `harith` cannot be proved by structure alone, so no
 purely algebraic argument for the representation's fundamentality can ever exist.**
 
+
+---
+
+## R48 (task #90) — the observer draft stress-tested: Step 1's "forced" has a hidden postulate (which our object happens to discharge), Step 2 is ARCHIMEDEAN and that is the same debt as harith's, and the Born-rule gap CLOSES as "not applicable" (2026-07-29)
+
+*Adjudication of DEEP's "Quantum effects and the observer, from the crystal alone". The draft
+asked for two things explicitly: a circularity stress-test on Step 3, and either a
+counting-to-amplitude bridge or an explicit absence at Step 5. Both delivered.*
+
+### R48.0 Verdicts
+
+```text
+  step                              tag          verdict
+  --------------------------------  -----------  ----------------------------------
+  1. noncommutativity forced        CORRECTED    the phase IS forced (UV = ζ^{-1}VU,
+                                    then REPAIRED  a computation), but "forced, not
+                                                 postulated" hides a postulate: that
+                                                 MODULATION is an operation. For OUR
+                                                 object the postulate is discharged
+                                                 internally — the twist is structural
+  2. combs = minimum-uncertainty    CORRECTED    Donoho–Stark is ARCHIMEDEAN: its
+     states                                      proof uses ℓ¹/ℓ^∞ norms, which do not
+                                                 exist over 𝔽_p. So Step 2 describes
+                                                 the char-0 SHADOW, not the object at
+                                                 its working characteristic — and R44
+                                                 says why it must: it is a SIZE
+                                                 statement
+  3. measurement IS the dynamics    STRESS-      no circularity in the mathematics; a
+                                    TESTED       scope limit in the physics. The
+                                                 measurement problem is not solved,
+                                                 it is ABSENT
+  4. the observer's blind spot      COMPLETED    R35's complementary supports + R39.5's
+                                                 decidability: observation provably
+                                                 cannot reach those rows, and proof
+                                                 provably can
+  5. the Born rule                  CLOSED as    every configuration here is a SUBSET,
+                                    NOT          so every state has UNIFORM amplitude
+                                    APPLICABLE   and Born = counting IDENTICALLY. No
+                                                 bridge is needed and none is possible:
+                                                 the object has no Born-rule content
+```
+
+### R48.1 Step 1: the phase is forced, the operation is not — and our object supplies it anyway
+
+The computation is immediate and the draft is right about it: with `(Vf)(x) = ζ^x f(x)` and
+`(Uf)(x) = f(x−1)`, `UVf(x) = ζ^{x−1}f(x−1)` and `VUf(x) = ζ^x f(x−1)`, so
+`UV = ζ^{−1}·VU`. The phase is not chosen.
+
+> **`[CORRECTION]` But *"noncommutativity is forced, not postulated"* hides a postulate. A
+> classical probabilistic system on `ℤ/n` has a domain and a Fourier dual too, and its
+> observables — functions on `ℤ/n` — **commute**. The Fourier dual is a *tool* there, not an
+> operation. What is forced is the conditional: **IF both the domain shift and the dual shift
+> are operations of the system, THEN they cannot commute.** The postulate is that modulation
+> is an operation.**
+>
+> **`[REPAIR, and it is internal — a better argument than the draft's]` For *our* object the
+> postulate is discharged by the object itself: the twist (`Rigidity.twist`) is not an added
+> observable, it is a **structural map already required by the fold recursion** — the exact
+> bilinear convolution of `card_fiber_fold_recursion` is stated in terms of it. So modulation
+> is an operation of this system because the *transfer* needs it. **Noncommutativity is forced
+> for us, and the reason is the fold, not duality in the abstract.****
+
+### R48.2 Step 2 is archimedean, and that is the same debt harith carries
+
+The draft: *"The finite uncertainty principle (Donoho–Stark) says `|supp f|·|supp f̂| ≥ n`, and
+its EQUALITY cases are exactly the (translated, modulated) subgroup-coset indicators — OUR
+COMBS."*
+
+> **`[CORRECTION]` The standard proof is `‖f̂‖_∞ ≤ ‖f‖_1 ≤ |supp f|·‖f‖_∞` and
+> `‖f‖_∞ ≤ ‖f̂‖_1 ≤ |supp f̂|·‖f̂‖_∞`. **It uses `ℓ¹` and `ℓ^∞` norms, which do not exist over
+> `𝔽_p`.** SYNTHESIS §2 already flags exactly this (*"the inequality half is non-algebraic
+> (no norm over bare F)"*); the draft's Step 2 drops the flag. So "the crystal is precisely
+> the set of minimum-uncertainty states of the finite world" is a statement about the
+> **characteristic-zero shadow**, not about the object at its working characteristic.**
+>
+> **And R44 says why it *must* be archimedean, which turns the correction into a
+> structural point:** the uncertainty principle is a **size** statement, and size statements
+> live at `∞`. The MDS/Singleton bound — the algebraic statement available over `𝔽_p` — gives
+> only the *interval*-spectrum case, and comb spectra are arithmetic progressions of step `d`,
+> not intervals (a comb `1_H` has weight `d` against MDS's `n − n/d + 1`, so MDS does not
+> apply and does not need to). **The same wall appears twice: the object's uncertainty
+> principle and the object's rigidity statement both require the archimedean place.**
+
+**The formalizer item the draft banked stands, with its scope corrected**: the equality
+characterization is a `ℂ`-statement about the comb family, and `Isodual`'s already-banked
+"comb family DFT-stable under `m ↔ n/m` [THM]" is the algebraic half that *does* transfer.
+
+### R48.3 Step 3: no circularity in the mathematics, a scope limit in the physics
+
+The draft's Step 3 says the measurement problem dissolves because the fold is the only
+dynamics. Stress-test, as requested:
+
+```text
+   Is "there is no unitary clock" DERIVED or ASSUMED?
+      DERIVED, from the fold: T*T = 2·P_even has a half-dimensional kernel, and unitaries
+      do not (R35, machine-checked). Also derived: β = log p is REAL and already spent.
+   Is "the fold is the only dynamics" DERIVED or CHOSEN?
+      CHOSEN — it is the object's definition. Nothing forces a finite crystal to have no
+      other evolution; we simply built one that does not.
+```
+
+> **`[STRESS-TESTED]` **There is no circularity**: the non-unitarity is a theorem about the
+> fold, and the fold is a definition, so the argument is "definition ⟹ theorem", which is
+> sound. **But the physics claim is scoped wrongly.** The measurement problem is not
+> *dissolved*; it is **absent**, because the model lacks the second (unitary) evolution the
+> problem is a conflict between. Real physics has that evolution and this model does not
+> reproduce it. **Defensible: "this object has exactly one dynamics and it is dissipative,
+> proven." Not defensible: "the measurement problem is solved."** The draft's own R49 entry
+> lists this under DISSOLVED; it belongs under *not statable in the model*, which is the same
+> category the R49 draft uses for other items and is the honest label.**
+
+### R48.4 Step 4 completes, using this queue
+
+R35: the band is the exact complement of the abelian-HSP measurement support, so the rows
+where `harith` lives are rows a Fourier-sampling observer can never output. R39.5: the prize
+is **decidable**, hence `Σ₁` both ways, hence provable-if-true in Robinson arithmetic.
+
+> **`[EXACT — completed]` The two halves fit exactly: **observation provably cannot reach the
+> open problem's rows, and proof provably can.** The draft's "which is arguably why it is
+> open: it is the part of the object that observation cannot reach, only proof can" is upgraded
+> from *arguably* to a pair of theorems — one about measurement supports, one about
+> `Σ₁`-completeness.**
+
+### R48.5 Step 5: the Born-rule gap closes as NOT APPLICABLE
+
+The draft asks for a counting-to-amplitude bridge or an explicit absence. The honest answer is
+neither: the gap does not exist, and the reason is a one-line audit of the object's state
+space.
+
+```text
+   Every configuration in this corpus is a SUBSET  M ⊆ μ_n  (the census, the fibres, Λ_max,
+   the crystal members, the sporadics). Its state is 1_M normalised: amplitude |M|^{−1/2} on
+   M and 0 off M — UNIFORM. Hence |amplitude|² = 1/|M| on M and 0 off it, which IS the
+   uniform counting measure on the support. And the comb family is closed under the fold
+   (pushforward of 1_{aH} is 2·1_{image} if μ_2 ⊆ H, else 1_{image}), so the dynamics never
+   leaves the uniform-amplitude regime.
+```
+
+> **`[CLOSED — not applicable]` **Born = counting, identically, on the whole of this object's
+> state space.** There is nothing to derive: the object's states are exactly the equality
+> locus of the Born rule and counting measure. So the flagged "Born-rule gap" is not a gap in
+> the model — it is the observation that **the model contains no state on which the two
+> differ.**
+>
+> **And the price must be stated, because it is the real content:** since no non-uniform
+> amplitudes are representable, **the object has no Born-rule phenomenology to explain** — no
+> interference between unequal amplitudes, no non-trivial probability structure beyond
+> counting. The draft's Step 5 called this "the weakest step"; it is not weak, it is **empty**,
+> and empty for a reason that also bounds the whole observer programme: *a model whose states
+> are all uniform cannot be tested against the one quantum postulate that is about
+> non-uniformity.***
+
+### R48.6 What changed
+
+```text
+   ADDED  [EXACT] Born = counting identically on this object's entire state space (all
+                  configurations are subsets ⟹ uniform amplitude; the fold preserves this)
+                  ⟹ the Born-rule gap is NOT APPLICABLE, and the object has no Born-rule
+                  content to explain
+   ADDED  [EXACT] Donoho–Stark is ARCHIMEDEAN (its proof uses ℓ¹/ℓ^∞), so Step 2 describes
+                  the char-0 shadow; MDS does not substitute (comb spectra are progressions,
+                  not intervals) — the same archimedean debt harith carries (R44)
+   ADDED  [REPAIR] noncommutativity is forced FOR US because the twist is structural to the
+                   fold recursion — a stronger and internal argument
+   ADDED  [EXACT — completed] Step 4: observation provably cannot reach the open rows (R35)
+                  and proof provably can (R39.5)
+   CORRECTED      Step 1's "forced, not postulated" (hidden postulate: modulation is an
+                  operation); Step 3's category (the measurement problem is ABSENT, not
+                  dissolved — the model lacks the conflict, it does not resolve it)
+   NOTED          the formalizer's Donoho–Stark equality item stands with char-0 scope
+```
+
+**The finding, in one sentence.** The observer derivation survives with two labels corrected
+and one gap closed the other way: noncommutativity is forced for *this* object because the
+twist is structural to the fold (better than the draft's abstract-duality argument), the
+minimum-uncertainty characterisation is an **archimedean** statement and therefore carries the
+same debt as `harith` itself, the measurement problem is **absent** rather than dissolved, and
+the Born rule needs no bridge because **every state in this corpus has uniform amplitude, so
+Born and counting are identically equal** — which closes the flagged gap and simultaneously
+bounds the programme, since a model with no non-uniform amplitudes has no Born-rule
+phenomenology to account for.
+

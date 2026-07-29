@@ -95,6 +95,7 @@ variable (D : Smooth F)
 
 /-! ## 1. `2^k ∣ n`, and the `2^k`-power map -/
 
+omit [DecidableEq F] in
 /-- Every `2`-power up to the depth divides the block length, since `n = 2^v`. -/
 theorem two_pow_dvd_n {k : ℕ} (hk : k ≤ D.v) : 2 ^ k ∣ D.n :=
   pow_dvd_pow 2 hk
@@ -173,6 +174,7 @@ theorem mem_depthSector_iff_exists_pullback (k : ℕ) (hk : k ≤ D.v)
 
 /-! ## 3. The exact-height theorem -/
 
+omit [DecidableEq F] in
 /-- **The `2^k`-torsion generator**, `g^(n/2^k)`: a primitive `2^k`-th root of
 unity inside the domain. -/
 theorem isPrimitiveRoot_gen_pow {k : ℕ} (hk : k ≤ D.v) :
@@ -199,6 +201,7 @@ theorem monomial_mem_depthSector_iff {k : ℕ} (hk : k ≤ D.v) (r : ℕ) :
     simp only [one_pow] at h
     exact (D.isPrimitiveRoot_gen_pow hk).dvd_of_pow_eq_one r h
   · rintro ⟨c, rfl⟩ x y hxy
+    show (x : F) ^ (2 ^ k * c) = (y : F) ^ (2 ^ k * c)
     rw [pow_mul, pow_mul, hxy]
 
 /-- **THE EXACT HEIGHT.**  A boundary mode `χ_r` dies at height `v₂(r)`: it is
@@ -270,7 +273,7 @@ theorem monomial_not_mem_depthSector_of_band (hv : 13 ≤ D.v) :
     (fun x : ↥D.pts => (x : F) ^ (2 ^ 12)) ∉ D.DepthSector 13 := by
   rw [D.monomial_mem_depthSector_iff hv (2 ^ 12)]
   intro h
-  have := (Nat.pow_dvd_pow_iff_le_right (a := 2) one_lt_two).mp h
+  have := (Nat.pow_dvd_pow_iff_le_right one_lt_two).mp h
   omega
 
 end Smooth
