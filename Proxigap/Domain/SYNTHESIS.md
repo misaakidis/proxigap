@@ -530,3 +530,98 @@ still pending — the one unpriced frame). Realistic best outcomes
 unchanged: the machine-checked map (delivered, growing) and any
 row-1-complete unconditional fragment; the prize needs mathematics not
 yet on anyone's board, and the program now knows exactly which.
+
+---
+
+## §14 — The completion map: what is missing, exactly (2026-07-29)
+
+Two ledgers: (A) what completes the PROOFS, (B) what completes the UNIVERSAL
+THEORY of code crystals. They intersect in exactly one object.
+
+### (A) To complete the proofs
+
+The chain `harith → Λ_max < 2^128` is machine-checked with ONE open input.
+Everything below is ranked by what it would take.
+
+**A1. THE object: harith itself.** Post-R35–R37, its sharpest known form is
+the 13-shell energy audit (`dyadic_energy_audit_implies_orbit_rigid_perRow`)
+— which is PROVEN FALSE as an estimate route at the prize (overshoot 12.0004
+bits in K-units; refinements capped at 1 bit). So completing the proof
+requires a NON-ESTIMATE mechanism. The live candidates, in order:
+  1. **Shell descent / self-similarity** (R38, in flight): if the shell-l
+     statement of (n,q) is exactly the shell-0 statement of (n/2^l, ~q/2^l),
+     harith becomes an induction; the basis is computable ((512,2)-scale,
+     task #57) and the STEP becomes the single new open object. This is the
+     only currently-live route that could END the program.
+  2. **Exact algebraic evaluation at the dyadic rows**: sepRes at row 2^l is
+     ONE algebraic number per shell (singleton orbits at l=11,12);
+     gauss_two_pow_closed shows 2-power Gauss sums evaluate in closed form —
+     the analogous closed form for band-constrained sepRes is not known.
+  3. **The relative-norm identity** (formalizer queue, honest not-done):
+     R16.2 measured it loses, but a proof of impossibility was never given.
+  4. **The counting frame point (P)** — still the deepest formulation;
+     no mechanism attached.
+
+**A2. harith_line** (MCA side): same status one level down (R18/R19.1);
+whatever closes A1 is expected to transfer through FoldCoupling.
+
+**A3. Lean debts that are bookkeeping, not walls** (each ≤ a session):
+`hdom` derivation at the prize; Stabilizer.lean's dimension-1 eigenspace
+half; Bulk zero-locus (#76, in flight); corrected-τ harness re-run;
+listSize fibre decomposition. None gates A1.
+
+**A4. Computations outstanding**: #56 verdict (adversarial max-over-M);
+laptop census v7 tail; the (512,2) instance — promoted to load-bearing if
+R38's descent is exact; ε-biased census (#62) — the theory's falsifiable
+prediction.
+
+### (B) To support a universal theory over code crystals
+
+The theory exists as R33's (G, R, H) frame + a constellation of exact
+results. To make it UNIVERSAL (axioms → theorems → classification →
+transfer), four layers are missing:
+
+**B1. Axiomatize (G, R, H) in Lean.** Current theorems are μ_n-specific
+except Stabilizer.lean (already abstract over D·B = n — the template).
+Needed: the general object (finite abelian G, band R ⊂ Ĝ, subgroup H) with
+admissibility R ∩ H^⊥ = ∅, and the ported core: comb eigenbasis, vacuum
+classification (char 0), fold tower under the chain condition. Mostly
+refactoring, no new mathematics.
+
+**B2. Classification.** WHEN does the anchored two-branch law classify
+Λ_max? Conjecture: exactly under the chain condition (2-power / cyclic
+chain groups). Evidence: census 26/26 on chain instances; no-quasicrystal
+theorem; d0 = 2q iff q is a 2-power. The ε-biased census (#62) is the
+designed falsifier; the (G,R,H) instances with G non-chain are the missing
+experiments. A proved classification would turn "code crystals" from a
+family of examples into a THEORY.
+
+**B3. The universality identities, formalized.** (i) The invoice identity
+"explicitness + FFT ⟺ subgroup ⟺ crystal" — currently prose + examples;
+needs an honest formal statement (probably: every polynomial-size
+uniformity-family with an FFT factors through a chain subgroup — hard,
+possibly a paper-sized theorem). (ii) Vacuum uniqueness over 𝔽_p at the
+Schwarzschild tuning IS harith (univ/Vacuum.lean states this exactly) — so
+the universal theory's one unproven axiom IS the prize; the theory and the
+prize complete each other. (iii) Transfer: Circle-STARK/M31 (order 2^31
+chain — verbatim), clean-prime auditor (#64) as the deployment-facing
+instance check.
+
+**B4. The physics face, closed out.** Established as theorems: stabilizer
+registers, Weyl pairs/SvN, fold = partial isometry (heat, not Schrödinger),
+conserved order parameter (Model B + gap), flat shell requirement
+(equipartition), one-boundary phase diagram, vacuum = crystal (char 0).
+Remaining exact items: boson generating-function factorization (#79),
+Bruhat–Tits tree comparison (#80), the AIR/computation-surface dictionary
+(R39/#78 — the link that makes "holographic MACHINE" literal: AIR trace
+domains are crystal subdomains, FRI is the radial fold, harith is the
+soundness of the holography).
+
+### The intersection
+
+One object sits in both columns: **harith = vacuum uniqueness over 𝔽_p at
+the Schwarzschild point**. Complete the proofs and the universal theory
+gets its last axiom; complete the theory (B2's classification with the
+chain condition sharp) and the proofs get told exactly WHERE a proof must
+live — in what the chain condition forces that no estimate sees. The
+program's two goals are one goal stated twice.
