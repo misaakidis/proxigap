@@ -3267,3 +3267,269 @@ by more than the crystal term. If it does, the whole `δ*_C` conjecture is in
 danger and we would have found the mechanism. If it does not — and I expect it
 does not — that is the first direct evidence for the gas ceiling itself rather
 than for the absence of a proof of it.
+
+---
+
+## R12 — the anchored derivation, and a correction that voids my own R11
+
+**Read R12.0 before acting on anything in R11 or on the R12 brief.**
+
+### R12.0 RETRACTION: there is no 114-bit budget. The margin is **4.83 bits**. [CORRECTION]
+
+R11.5(iii) claimed the annealed extreme value gives `Λ_max ≈ 2^13.9` against a
+`2^128` budget, hence "114 bits of slack", and R11.6 predicted the truth is
+`≈ 2^14`. **Both are wrong, and the repo already contained the refutation.**
+
+`Proxigap/Domain/GDCeiling.lean` exhibits, machine-checked, a family at **exactly
+the prize radius `j = 520 192`** — `Smooth.antiFamily` at `m = 4096, t = 64,
+r = 2t+1 = 129`, agreement `528 384`, radius `n − m·r = 520 192` — of size
+
+```text
+        C(n/(2m) − 1, t)  =  C(127, 64)  ≈  2^123.17 .
+```
+
+So `Λ_max(520192) ≥ 2^123.17`, unconditionally and already proved. Against the
+`2^128` budget the true margin is
+
+```text
+        128 − 123.171  =  4.829 bits          (a factor of 28.4, not 2^114).
+```
+
+Consequences that must propagate:
+
+* **R11.5(iii) "burn 114 bits" is dead.** The strategy was predicated on an
+  arithmetic error of 109 bits.
+* **R11.6's prediction `Λ_max ≈ 2^14` is wrong by 109 bits.** The correct
+  conditional answer is `2^123.17` (R12.2). The three "independent" estimates I
+  cited as coherent (`2^121`, `t = 8192`, `k* ≈ 15 210`) were coherent with each
+  other and wrong together: they all estimate the *generic/gas* population and
+  none of them sees the block family.
+* **R10.2's conclusion was mis-drawn.** "No crystalline `M` at `j = 520192`
+  (`v₂(m̄) = 12 < 13`)" is *true* — no `M` of size `520192` is a **union** of
+  `μ_{8192}`-blocks. But the fibre count is governed by how many blocks `M`
+  **contains**, not by whether `M` *is* a union of them. `520192 = 8192·63 +
+  4096`: `M` holds 63 whole blocks and a `4096`-point defect. The crystal is not
+  absent at the prize radius; it is **fractional**, and `63.5` blocks is exactly
+  what produces `C(127,64)`.
+* **The R12 brief's instruction "the 114 bits as the total loss budget across all
+  three" must be re-issued with `4.83` bits.** Every method named in it —
+  Chen–Stein, Poisson/negative-association, stratified unions — has relative
+  error far exceeding a factor of 28. See R12.5.
+
+### R12.1 The anchor identity — exact, and it is the right handle [THM-shape]
+
+For `M` with `E_q(M) = z`, partners are `M' = (M∖A) ∪ B` with `A ⊆ M`,
+`B ⊆ M^c := μ_n ∖ M`, `|A| = |B| = t`, and `E_q(M') = z ⟺ E_q(A) = E_q(B)`.
+Hence exactly
+
+```text
+   Λ_max = 1 + max_{M ∈ layer} P(M),   P(M) = Σ_{t≥1} #{PTE_q pairs (A,B) : A ⊆ M, B ⊆ M^c}
+         = 1 + max_M Σ_t ⟨α_t^M , β_t^M⟩,   α_t^M(z)=#{A⊆M,|A|=t,E=z},  β likewise on M^c.
+```
+
+Two exact identities follow, both worth formalizing:
+
+```text
+   Σ_{M} P_t(M)  =  |Π_t| · C(n−2t, m̄−t)            (Π_t = all PTE_q pairs of half-size t)
+   Σ_z N(z)²     =  C(n,m̄) + Σ_t |Π_t| · C(n−2t, m̄−t)
+```
+
+The second says **the two-replica count *is* the PTE census, weighted** — so
+R11's "one experiment I would run" is not heuristic calibration, it measures
+`‖N‖₂²` exactly. And note `avg_M P(M) = ‖N‖₂²/‖N‖₁ − 1` while
+`max_M P(M) = ‖N‖_∞ − 1`: **the anchor relocates the L¹→L^∞ gap into a
+mean-vs-max gap over the layer; the mean is the L² datum Parseval hands us
+free.** That relocation is the whole content — it is not new information, but it
+is a *different* quantifier, and R12.2 exploits it.
+
+### R12.2 The anchored partner classification — Theorem P's mechanism, with the cyclotomic invariant [THM in char 0; conditional at char p]
+
+`notes/formula11_W_bound.md` Theorem P is the correct template: **anchor at one
+configuration, decompose the partner set by an algebraic invariant, bound each
+piece.** Its invariant is the square class (`≤ 4` pieces, `partners ≤ 4(F_U−1)`).
+The invariant for `m`-subsets — the brief's "open choice" — is **cyclotomic**, and
+it does not merely stratify the partner set, it *classifies it completely*.
+
+**Rigidity (char 0) [THM].** Let `c = 1_A − 1_B ∈ {−1,0,1}^{μ_n}` with
+`p_r(A) = p_r(B)` for `r = 1..q`, `n = 2^v`. Writing `c(Y) = Σ c_i Y^i`,
+`c(ζ^r) = 0` for `r ≤ q` forces `Φ_{2^s} ∣ c` for every
+`s ∈ {v − v₂(r) : r ≤ q}` `= {v−⌊log₂q⌋, …, v}`. Telescoping,
+
+```text
+   (Y^n − 1)/(Y^{D} − 1) ∣ c ,   D := d0(q) = 2^{⌊log₂ q⌋+1}     ⟹   c_i = c_{i mod D'},
+```
+
+with `D' = n/D` blocks — i.e. **`c` is constant on the `B := n/D` cosets of
+`μ_D`, so `A` and `B` are unions of `μ_D`-blocks.** This is the repo's
+`PTE.TWOPOWER.RIGIDITY` and the `d0` of `Domain/Basic.lean`.
+
+**Evaluation under rigidity [THM, given H].** Let `j_M` = number of whole
+`μ_D`-blocks inside `M`, `j_c` = number inside `M^c`. Every block-pair swap is a
+valid partner (`p_r(block) = 0` for `r < D`), and by Vandermonde
+
+```text
+   P(M) = Σ_{j≥1} C(j_M, j) C(j_c, j) = C(j_M + j_c, j_M) − 1 ,
+   Λ_max = max C(j_M + j_c, j_M) = C(B, ⌊m/D⌋) if D ∣ m,  else  C(B − 1, ⌊m/D⌋).
+```
+
+**This formula is already in the repo, machine-checked, as
+`ClassCeiling.card_le_choose_d0`: `#(fibre ∩ 𝔊_E) ≤ C(blockCount(d0 q) − 1,
+m / d0 q)`.** I claim no novelty for the formula. **What the anchored derivation
+adds is the quantifier**: `ClassCeiling` bounds the fibre *intersected with the
+class* `𝔊_E`; the anchored argument classifies the **moves** rather than the
+**members**, so under rigidity it bounds the **whole** fibre. That missing
+quantifier is exactly the open half of `R2.MDS128.ONE.RUNG` (`gd ≥ 127`).
+
+**Validation — the formula matches every large-`p` sparse-regime measurement I
+have** (R10's censuses), with no fitted parameter:
+
+```text
+   (n,q,m)      D=d0(q)  B    ⌊m/D⌋ s   predicted        measured Λ_max
+   (16,3,8)      4       4     2    0   C(4,2)=6         6   (p=97,193,257 — all)
+   (16,3,4)      4       4     1    0   C(4,1)=4         4
+   (16,3,5)      4       4     1    1   C(3,1)=3         3   (all 5 primes)
+   (16,2,6)      4       4     1    2   C(3,1)=3         3   (p=193,241)
+   (16,2,10)     4       4     2    2   C(3,2)=3         3   (p=193,241)
+   (16,4,8)      8       2     1    0   C(2,1)=2         2
+   (16,5,8)      8       2     1    0   C(2,1)=2         2
+   (32,3,4)      4       8     1    0   C(8,1)=8         8
+   (32,3,8)      4       8     2    0   C(8,2)=28        28  (p=193)
+   (32,3,6)      4       8     1    2   C(7,1)=7         7   (p=193,353)
+```
+
+Exceptions are exactly the known small-field gas (`p = 97, 113, 17`) and the
+dense regime (`n=32,q=3,m=16`, occupancy `658`). **Eleven exact hits at large `p`
+is strong evidence that rigidity survives mod `p` in the sparse regime** — i.e.
+evidence for H, which is the only remaining gap.
+
+**At the prize, and why `δ*_C` is where it is [the mechanism]:**
+
+```text
+   j = 520192 : q = 4096 = 2^12  ⟹ D = d0(q) = 8192, B = 128, 520192 = 8192·63+4096
+                ⟹ Λ_max = C(127,63) = C(127,64) = 2^123.171   ≤ 2^128   HOLDS (4.83 bits)
+   j = 520193 : q = 4095 < 2^12  ⟹ D = 4096,        B = 256, 520193 = 4096·127+1
+                ⟹ ceiling C(255,127) = 2^250.673            > 2^128   FAILS
+```
+
+> **`δ*_C = 127/256` is a 2-adic jump in `d0(q)`.** At `j = 520192` the syndrome
+> depth `q = n−k−j` is *exactly* `2^12`, so the smallest admissible block is
+> `2^13`; one step further and `q` drops below `2^12`, the block halves, the
+> block count doubles, and the ceiling squares. That is a **structural** reason
+> for the grid point, not a first-moment coincidence, and it reproduces R5's
+> `−56.5 / +198.5` pair and R8.4's `250.67` entry. (Honest: at `520193` this is a
+> *ceiling*; `GDCeiling.lean`'s attaining witness sits at `j = 522240`. Sharpness
+> strictly between `520193` and `522240` is not established.)
+
+**Correction to R8.4's table.** Its crystal column used `c = n−k−j+1 = 4097`,
+which does not divide `2^20`, and read `0`. The admissible block size is
+`d0(q) = 8192` — cyclotomic telescoping over a 2-group permits only 2-power
+periods — and the entry is `C(127,64) = 123.17`. R8.4's "annealed + crystal"
+shape is therefore right *and* nontrivial at the prize point: `−56.5` (annealed)
+`+ 123.17` (crystal) `≈ 123.2 < 128`, with the correct margin.
+
+### R12.3 The annealed anchored profile (brief item 1) [computed]
+
+`f(t) := log₂C(m̄,t) + log₂C(n−m̄,t) − q·log₂|F|`, and `avg_M P_t(M) = 2^{f(t)}`:
+
+```text
+   t* = m̄(n−m̄)/n = 262 128 = 2^18 − 16     (= QuantizedMoment.prize_threshold)
+   f(t*) = −65.818 ,  effective width 2^9.33 = 642 values of t
+   Σ_t 2^{f(t)} = 2^{−56.492}              — reproduces R5's annealed −56.49 EXACTLY
+   f(2049) = −1 009 908  (BCH floor 2t ≥ q+1) ;  f(8192) = −926 837
+```
+
+So the generic/anchored population is annealed-dead everywhere, the dominant
+half-size is the *typical* half-symmetric-difference `t*`, and the small-`t`
+(rigidity-floor) region contributes nothing. **The `2^123.17` therefore comes
+entirely from the block family, at `t = 8192j` — a measure-zero sliver of the
+`t`-profile that the annealed integral cannot see.** That is the precise sense in
+which every mean-computing method missed it.
+
+### R12.4 Where worst-case anchored is, and is not, the original problem (item 2)
+
+* **Cauchy–Schwarz on `⟨α,β⟩` reproduces the `√`-wall exactly.**
+  `⟨α,β⟩ ≤ ‖α‖₂‖β‖₂ ≈ √(C(a,t)C(b,t)) = 2^{524 255}` at `t*`. Costume one again.
+* **Alignment/`L^∞` bound is vacuous.** `⟨α,β⟩ ≤ C(a,t)·max_z β(z)` gives
+  `2^{520 159}` even at `max β = 1`.
+* **The needed statement is decorrelation**: `⟨α,β⟩ ≤ 2^{4.83}·ΣαΣβ/|F|^q`. With
+  the corrected margin this is nearly *exact* decorrelation — there is no lossy
+  version.
+* **It is NOT circular.** The feared circular term is `t = m̄` (`P_{m̄}(M)` is the
+  same problem on the punctured domain `M^c`); it is annealed-dead by
+  `987 514` bits. The genuine content is the block sliver, which rigidity
+  resolves exactly.
+* **So worst-case anchored = `N_sp` and nothing else.** Under rigidity the answer
+  is `C(127,64)` exactly; the entire residue is the *sporadic*, genuinely
+  characteristic-`p` partner population `N_sp` — the brief's item (1), and I
+  agree it is now the central object. **Its budget is `2^{4.83} = 28.4×` the
+  block count, not "poly vs exponential".** That is a far sharper target than
+  `rem_extreme_value.md` §15/§16/§19.3 could state, and the anchored framing
+  gives it a fixed-`M` form: `N_sp(M) = #{non-block PTE_q pairs anchored at M}`.
+
+At `w = Θ(n)` (item 2), the stratified short-orbit union collapses under
+rigidity: **every stratum is a `μ_D`-block stratum for a single `D = d0(q)`**, so
+the union over `d ∣ n` is one term, not a family. Without rigidity the union is
+`N_sp` again.
+
+### R12.5 Conservation, negative dependence, Chen–Stein (item 3) — dead on a 4.83-bit budget
+
+`Σ_z N = C(n,m̄)` gives `max ≤ Σ`: vacuous. Orbit constancy (`Rigidity.twist`)
+reduces the cell count by `log₂ n = 20` bits against `1 048 576`: negligible.
+Moment convexity up to order 2 gives at best `√(Σ N²)`: the wall.
+
+**Chen–Stein and every Poisson/negative-association device is now excluded by
+arithmetic, not by taste.** Their output is a total-variation or relative error;
+the budget admits a multiplicative factor of `28.4` on a quantity of size
+`2^{123}`. `rem_extreme_value.md` §8.2 measured plain-Poisson unsoundness at up
+to `2e19 = 2^64`; Chen–Stein improves the *dependence* handling, not by 59 bits.
+And `reciprocals_occupancy_fermat_catalan.md`'s warning is now exactly on point:
+**naive occupancy predicted `2^{13.9}` here and the truth is `2^{123.17}` — the
+documented mistake pattern reproduced at 109 bits.** I made it in R11; it should
+be logged as a second instance.
+
+**Conjecture C, formalized and evaluated.** "argmax is crystal-orbit" is not a
+lemma but a *definition* unless a gas ceiling is supplied — and R12.2 shows the
+useful form is different: **argmax is `block-rich`**, i.e. the extremal `M` is
+`63` whole `μ_{8192}`-blocks plus a `4096`-point defect confined to a single
+block (`4096 = q = n/log₂|F|` exactly — R5's sliver width). That is a sharp,
+falsifiable structural prediction and the census can test it directly.
+
+### R12.6 Ninth-failure-mode candidates, named in advance [WALL-CHECK]
+
+1. **Degree.** `P(M) = Σ_π 1[A(π) ⊆ M, B(π) ∩ M = ∅]` is a polynomial of degree
+   `2t ≈ n/2` in the layer variables. Every concentration technology on the
+   Johnson scheme (hypercontractivity, log-Sobolev, bounded differences) is
+   exponential in the degree. **Not cancellation (costumes 1–7), not support
+   (R10's eighth): DEGREE.** This is my ninth candidate.
+2. **Margin.** With `4.83` bits, any method whose error is a *relative* constant
+   worse than `28` is excluded a priori. This retires an entire class (all
+   probabilistic approximations) on arithmetic alone — a tenth mode: **the
+   problem is TIGHT, and tight problems admit no approximate method.**
+3. **Quantifier.** `ClassCeiling` bounds `fibre ∩ 𝔊_E`; removing `∩ 𝔊_E` is
+   exactly `N_sp = 0`. Any argument that silently drops the class restriction is
+   assuming the conclusion.
+
+### R12.7 What the census should record (requested)
+
+Priority order, all at `v = 5,6,7` and `q` straddling a power of two:
+
+1. **`Λ_max` vs `C(B−1, ⌊m/D⌋)` with `D = d0(q)`** — the R12.2 formula. Record
+   the *ratio*, not just the values; the prize needs it `≤ 2^{4.83}`.
+2. **`N_sp(M) := P(M) − (block-swap count)` for the argmax `M`** — the sporadic
+   partner count, anchored. This is now the central open quantity.
+3. **The block profile of the argmax `M`**: `j_M`, `j_c`, and whether the defect
+   is confined to one block (tests the R12.5 structural prediction).
+4. **`|Π_t|` split into block-pairs and sporadic pairs**, by half-size `t` — this
+   measures `Σ_z N²` exactly (R12.1) and isolates `N_sp` at the pair level.
+5. **The `p`-dependence of the sporadic fraction** — does `N_sp/block-count → 0`
+   as `p/n → ∞`? The `p = 97 → 193` transitions in my data say yes; a growth law
+   in `log p / log n` is what H needs.
+6. `Σ_z N³` (for `Var_M P`) — cheap once the census exists, and it prices the
+   degree-mode of R12.6.
+
+**Net.** The brief's target is right and its budget was wrong because I supplied
+the wrong number. The anchored route is live, it is Theorem P's mechanism with a
+cyclotomic invariant, it reproduces `ClassCeiling`'s formula with the class
+restriction *removed*, it explains `δ*_C` as a 2-adic jump in `d0(q)`, and it
+reduces the prize to a single statement: **PTE-order-`q` rigidity mod `p`, with
+`28.4×` of slack.**
