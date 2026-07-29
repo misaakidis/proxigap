@@ -915,3 +915,54 @@ crystal atoms are its zero modes (harmonic spinors), the index is the
 finite Atiyah–Singer invariant that DEEP's candidate 3 predicted ("the
 index would be the theta-constant of the bundle stratification"), and it
 is a builder-sized computation. [Queued behind the S/T job; not started.]
+
+## Azimuthal shells, Clebsch–Gordan, ladders, and gamma matrices (2026-07-29)
+
+*Seeds: azimuthal quantum number, Clebsch–Gordan, the Schrödinger
+harmonic oscillator, gamma matrices. One naming, one reframing, and —
+from the last two jointly — a concrete constructive job that repairs the
+S/T round's honest negative.*
+
+**(1) The azimuthal quantum number of a syndrome row is its 2-adic
+valuation.** ℓ labels orbits of the rotation group; our rows r are acted
+on by the Galois/unit group (ℤ/n)^× via r ↦ ur, and the complete
+invariant of that action is v₂(r). So the band {1..q} decomposes into
+valuation shells — R15's stratification, exactly — with shell
+multiplicities #{r ≤ q : v₂(r) = v} ≈ q/2^{v+1} as the "2ℓ+1" of the
+theory. R15's multiplicity prediction (v_p(N(x_1)) ≥ #odd rows) is a
+statement about the ℓ = 0 shell. [Naming; composes with R15 in flight.]
+
+**(2) The census is a Clebsch–Gordan problem.** Syndromes add:
+syn(A ⊔ B) = syn(A) + syn(B). So the fibre-count vector at size m is the
+m-fold convolution of the one-point distribution — the decomposition of
+the m-th tensor power of the fundamental object — and N(z) is its
+multiplicity function: fibre counts ARE Clebsch–Gordan multiplicities for
+the finite Heisenberg/Weil action, with Vanishing.lean's block
+invisibility (p_r(block) = 0 for d ∤ r) as the selection rule. The fold
+recursion's bilinearity is the CG rule along the tower. The finite Zhu
+question — do count vectors transform finitely — is the question of which
+isotypic components the tensor powers hit. [Reframing; exact at every
+joint.]
+
+**(3+4) Clock-and-shift are the finite gamma matrices, and the ladder
+operator constructs the true theta vectors.** The generalized Pauli pair
+X (shift) and Z (clock = our linear twist) with XZ = ζ·ZX generates the
+finite Heisenberg group — which the S/T round PROVED is exactly the
+⟨S, T_linear⟩ structure (S implements the metaplectic outer automorphism
+(X, Z) ↦ (Z, X⁻¹); for n = 2 this is literally the Pauli/Clifford
+algebra, so X, Z are the finite γ-matrices and the fold's even/odd split
+is the Clifford ℤ/2-grading). The harmonic-oscillator seed then says:
+build the finite ANNIHILATION operator a ~ (X − X⁻¹) + i·(Z − Z⁻¹) (the
+discrete Dirac/ladder operator; continuum limit x + d/dx). Its kernel is
+the finite Gaussian — the TRUE theta vector. This repairs the S/T round's
+honest negative constructively: raw crystal indicators failed to be
+S-eigenvectors because the correct Gaussians are ladder kernels, not
+indicators. THE BUILDER JOB, concrete: at n = 16, 32 (i) construct a and
+compute its kernel exactly; (ii) verify the kernel vectors ARE
+S-eigenvectors (they must be, up to the {±1, ±i} multiplicity
+subtleties); (iii) expand the crystal atoms and the census count vectors
+in the resulting eigenbasis — the isotypic/finite-Zhu decomposition done
+right; (iv) the graded (even/odd) index of the discrete Dirac operator —
+dim ker even − dim ker odd — is the Atiyah–Singer probe queued by the
+Dirac round, now with its operator specified. [Constructive; queued to
+the builder.]
