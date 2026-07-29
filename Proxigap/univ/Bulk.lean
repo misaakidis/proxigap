@@ -47,14 +47,17 @@ and what the bulk step loses (`BulkHamiltonian`) — nothing is unaccounted for,
 because the ℕ-subtraction in the definition never truncates (that is exactly
 what this theorem checks).
 
-What is **not** proved is the natural next question: a clean zero-locus
-characterization of `BulkHamiltonian`, analogous to `hamiltonian_eq_zero_iff`
-on the boundary side.
+## The zero locus (proved, 2026-07-29)
 
-**Review correction (2026-07-29).**  The sketch this docstring originally
-carried was self-contradictory and pointed the wrong way; here is the actual
-statement, computed from `fold_agree_iff`.  The squaring map is exactly `2`-to-1
-with antipodal fibres `{x, −x}` (`card_fibre_powImage` at `d = 2`), and
+The natural next question — a zero-locus characterization of
+`BulkHamiltonian`, analogous to `hamiltonian_eq_zero_iff` on the boundary
+side — is now `bulkHamiltonian_eq_card_bothDisagree` and
+`bulkHamiltonian_eq_zero_iff`.  The statement is the one recovered in the
+task-#73 review, *not* the sketch this docstring originally carried (that
+sketch was self-contradictory and pointed the wrong way; the corrected
+statement is what got formalized, unchanged).
+
+The squaring map is exactly `2`-to-1 with antipodal fibres `{x, −x}`, and
 `fold_agree_iff` says `foldPair f y = foldPair c y` holds **iff `f` and `c`
 agree at *both* points of the fibre over `y`**.  Writing `a_y ∈ {0,1,2}` for the
 number of agreements in the fibre over `y`:
@@ -65,7 +68,11 @@ number of agreements in the fibre over `y`:
         a_y = 0 ↦ 1 ,      a_y = 1 ↦ 0 ,      a_y = 2 ↦ 0 .
 ```
 
-So the honest theorem is
+(The `ℕ`-subtraction is never actually performed pointwise: the proof runs the
+balance `1 + [a_y = 2] = a_y + [a_y = 0]` in `ℕ` — `fibre_balance` — sums it
+with `Finset.card_eq_sum_card_fiberwise` along `x ↦ x²`, and only then hands
+the single global identity to `omega` together with
+`card_agr_le_add_card_both`.)  So the theorem is
 
 ```text
    BulkHamiltonian D hv f c  =  #{y : f and c disagree at BOTH points of the
@@ -75,14 +82,20 @@ So the honest theorem is
 and in particular `BulkHamiltonian = 0` **iff every antipodal fibre contains at
 least one point of agreement** — i.e. iff the disagreement set contains no full
 fibre.  That is the opposite of the original sketch's "the loss comes from
-fibres where the fold agrees".  Formalizing it needs the fibre partition of
-`univ : Finset ↥D.pts` along `x ↦ x²` (`Finset.card_eq_sum_card_fiberwise`)
-plus a three-case split per fibre — moderate, not one line, and left open
-deliberately rather than sketched wrongly again.
+fibres where the fold agrees", and it is also *weaker*, not stronger, than
+antipodal symmetry of the disagreement set: a fibre that disagrees in exactly
+one of its two places is free, because the fold has already lost that position.
 
-corpus pointers: `MCA.LINEKERNEL.ONLY.ROUTE`, `FOLDING.NOT.INTERLEAVING` (both
-already tracked in `Domain.Fold`'s own docstring; this file adds no new corpus
-claim, only a name for a quantity `Fold.lean` already computes with).
+One expectation from the review's proof sketch did **not** survive contact:
+`Fold.card_fibre_powImage` is not used here.  The size-`2` fact enters in the
+sharper form `Fold.eq_or_eq_negPt` (the fibre *is* `{x, −x}`) together with
+`Fold.negPt_ne` (`−x ≠ x`), which is what a `Finset.card_pair` needs;
+`card_fibre_powImage` reaches this file only indirectly, as the ingredient
+`Fold.exists_sqrt` uses to build the section `Fold.rep`.
+
+corpus pointers: `BULK.ZERO.LOCUS.THM`, `MCA.LINEKERNEL.ONLY.ROUTE`,
+`FOLDING.NOT.INTERLEAVING` (the latter two already tracked in `Domain.Fold`'s
+own docstring).
 
 Standard axioms; zero `sorry`; no `native_decide`.
 -/
@@ -109,6 +122,7 @@ noncomputable def BulkHamiltonian (D : Smooth F) (hv : 1 ≤ D.v)
           fun y => D.foldPair hv f y = D.foldPair hv c y).card)
     - ((univ : Finset ↥D.pts).filter fun i => f i = c i).card
 
+omit [Fintype F] in
 /-- **Energy conservation across the fold.** What the boundary keeps
 (`agr(f, c)`) plus what the bulk step loses (`BulkHamiltonian`) is exactly the
 fold's capacity `n/2 + |Both(f, c)|` — the ℕ-subtraction in the definition of
@@ -130,10 +144,10 @@ The fibre lemmas below are `Fold.lean`-level facts about the squaring map
 `D.sqPt : μ_n → μ_{n/2}`; they are kept `private` here rather than exported from
 `Domain.Fold`, since nothing outside this file consumes them yet. -/
 
+omit [Fintype F] in
 /-- **Membership in the antipodal fibre.** `x` squares to `y` iff `x` is the
 chosen square root of `y` or its antipode. (`Fold.eq_or_eq_negPt` in `iff`
 form.) -/
-omit [Fintype F] in
 private theorem mem_fibre_iff (D : Smooth F) (hv : 1 ≤ D.v) (y : ↥(D.powImage 2))
     (x : ↥D.pts) :
     D.sqPt hv x = y ↔ (x = D.rep hv y ∨ x = D.negPt hv (D.rep hv y)) := by
@@ -147,6 +161,7 @@ private theorem mem_fibre_iff (D : Smooth F) (hv : 1 ≤ D.v) (y : ↥(D.powImag
     · exact D.sqPt_rep hv y
     · rw [D.sqPt_negPt hv]; exact D.sqPt_rep hv y
 
+omit [Fintype F] in
 /-- **The fibre of the squaring map, as a `Finset`**: the antipodal pair
 `{x, −x}`. -/
 private theorem fibre_eq_pair (D : Smooth F) (hv : 1 ≤ D.v) (y : ↥(D.powImage 2)) :
@@ -157,6 +172,7 @@ private theorem fibre_eq_pair (D : Smooth F) (hv : 1 ≤ D.v) (y : ↥(D.powImag
     Finset.mem_singleton]
   exact mem_fibre_iff D hv y x
 
+omit [Fintype F] in
 /-- **The per-fibre balance**, the arithmetic heart of the zero-locus theorem.
 With `a_y ∈ {0, 1, 2}` the number of points of the antipodal fibre over `y` at
 which `f` and `c` agree:
@@ -193,11 +209,7 @@ private theorem fibre_balance (D : Smooth F) (hv : 1 ≤ D.v) (f c : ↥D.pts �
   have hfil : (((univ : Finset ↥D.pts).filter fun i => f i = c i).filter
       fun x => D.sqPt hv x = y)
       = ({r, r'} : Finset ↥D.pts).filter fun i => f i = c i := by
-    ext x
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
-      Finset.mem_singleton]
-    rw [mem_fibre_iff D hv y x, ← hr, ← hr']
-    tauto
+    rw [hr', hr, ← fibre_eq_pair D hv y, Finset.filter_comm]
   rw [hfil]
   by_cases h1 : f r = c r <;> by_cases h2 : f r' = c r'
   · rw [if_pos (hfold.mpr ⟨h1, h2⟩), if_neg (fun h => (hdis.mp h).1 h1)]
@@ -213,6 +225,7 @@ private theorem fibre_balance (D : Smooth F) (hv : 1 ≤ D.v) (f c : ↥D.pts �
     rw [Finset.filter_insert, if_neg h1, Finset.filter_singleton, if_neg h2]
     simp
 
+omit [Fintype F] in
 /-- **The bulk Hamiltonian counts the fully-disagreeing antipodal fibres.**
 
 ```text
@@ -264,6 +277,7 @@ theorem bulkHamiltonian_eq_card_bothDisagree (D : Smooth F) (hv : 1 ≤ D.v)
   unfold BulkHamiltonian
   omega
 
+omit [Fintype F] in
 /-- **The zero locus of the bulk Hamiltonian.** The fold step is lossless
 exactly when *every* antipodal fibre carries at least one agreement — i.e. when
 the disagreement set of `f` and `c` contains no full fibre `{x, −x}`. This is

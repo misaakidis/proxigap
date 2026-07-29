@@ -28,12 +28,13 @@ that is proved on one side and open on the other.
   Hamiltonian of a *state*. Reads `Domain.Fold.card_agr_le_add_card_both`
   (the exact loss of one fold step `μ_n → μ_{n/2}`) as an energy,
   `BulkHamiltonian`, and upgrades the inequality to an exact conservation law
-  `BulkHamiltonian + agr = capacity`. The natural zero-locus theorem (loss is
-  zero iff disagreement is antipodally symmetric) is sketched in the file's
-  docstring but not formalized — it needs `Fold.lean`'s fibre-counting API
-  composed with `fold_agree_iff`, a short but real proof, left open for the
-  same reason `Vacuum.lean`'s prize-characteristic direction is left open:
-  no local Lean toolchain to check it against.
+  `BulkHamiltonian + agr = capacity`. The zero-locus theorem is now proved
+  (task #76): `bulkHamiltonian_eq_card_bothDisagree` identifies the energy
+  with `#{y : f and c disagree at BOTH points of the antipodal fibre over
+  y}`, and `bulkHamiltonian_eq_zero_iff` reads off that the fold step is
+  lossless **iff every antipodal fibre carries at least one agreement** —
+  weaker, not stronger, than antipodal symmetry of the disagreement set,
+  since half-disagreeing fibres are free.
 
 ## The one-paragraph answer to "does our domain create a quantum universe?"
 
@@ -142,8 +143,10 @@ place, with the correction marked:
   ```
 
   and `BulkHamiltonian = 0` iff **every antipodal fibre contains at least one
-  agreement** — the opposite of the original sketch. The corrected statement is
-  now in `Bulk.lean`'s docstring as the precise open item.
+  agreement** — the opposite of the original sketch. *(Update, task #76: the
+  corrected statement has since been formalized verbatim as
+  `bulkHamiltonian_eq_card_bothDisagree` / `bulkHamiltonian_eq_zero_iff`; the
+  review's recomputation was right.)*
 * **`Vacuum.lean` overstated its own subtlety.** It claimed the proof needs
   `Crystal.lean`'s "`r = 0` is not used" remark in order to drop `IsPTE`'s
   `card_eq` field at the degenerate pair `(M, ∅)`. It does not. The proof calls

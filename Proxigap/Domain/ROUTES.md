@@ -7911,3 +7911,195 @@ it — one fewer named hypothesis than `orbit_rigid_of_mult_of_norm_lt`.
 Unchanged, both fences: at the prize the audit overshoots by 12.0004 bits in
 `K`-units against a refinement capped at 1 bit; still the honest wall, not a
 path through it.
+
+---
+
+## R38 (task #77) — orbit 11 attacked: the self-similarity is EXACT and worth EXACTLY ZERO, and the tower's basis is its hardest case (2026-07-29)
+
+*Programme framing, as asked and kept out of the math: this round is part of
+establishing that code crystals support the current quantum-physics model, worked
+from inside and on the surface of the holographic machine; the computation link via
+AIRs is queued as its own round and is **not** developed here. **What follows is the
+arithmetic, and it does not bend to the framing.***
+
+*Four angles. The main prize **verifies exactly** — and the verification is what
+kills it: the descent preserves the deficit to `10⁻⁹` at all thirteen shells, so it
+is a change of coordinates, not a reduction.*
+
+### R38.0 Verdicts
+
+```text
+  (a) self-similarity        EXACT — band width is ⌊q/2^l⌋, proved, 0 disagreements
+                             for q < 400 — and DEFICIT-INVARIANT, so worth 0.0000 bits
+  (a) induction down tower   KILLED, three ways: no contraction (deficit RISES),
+                             category change (‖c'‖_∞ ≤ 2^l, not 1), and
+                             non-separability (one row = 256 bits > the 56.49 margin)
+  (b) exact small-scale      KILLED on a category point — it closes CHAR 0, which
+                             Crystal.lean already has at every scale; and the
+                             "computable end" is a 2^3328 box
+  (c) singleton structure    ALREADY PAID, and can pay only once: exactly one shell
+                             can ever gain, and R37 already collected it
+  (d) compute                one spec, and it is a FALSIFIER, not a prover
+```
+
+### R38.1 (a) The descent, made exact
+
+**The band width, proved rather than hand-waved** (the R37-AMENDMENT's lesson
+applied on the way in). The band rows of index divisible by `2^l` are
+`{2^l r' : 1 ≤ r' ≤ q/2^l}`, and since `r'` is an integer,
+
+> **`[THM]` `2^l r' ≤ q ⟺ r' ≤ ⌊q/2^l⌋`. The descended band at level
+> `n' = n/2^l` is EXACTLY `{1, …, ⌊q/2^l⌋}` — not `q/2^l`, not `⌈q/2^l⌉`.**
+> Verified exhaustively for all `q < 400` and all `l ≤ ⌊log₂q⌋`: **0 disagreements.**
+
+At the prize (`2^l ∣ q` throughout) this gives shell `11 → (n', q') = (512, 2)` and
+shell `12 → (256, 1)`, confirming the coordinator's guess at the *scale*.
+
+**The descent itself.** With `ξ = ζ^{2^l}` primitive of order `n'`, the level-`n`
+row `2^l r'` reads `Σ_{x ∈ ℤ/n'} c'(x)·ξ^{r'x}` where `c'` is the **push-forward** of
+`1_A − 1_B`. So the shell-`l` statement of `(n,q)` *is* the shell-`0` statement of
+`(n/2^l, ⌊q/2^l⌋)` — **applied to `c'`, with `‖c'‖_∞ ≤ 2^l` and `‖c'‖_1 ≤ 2t`.**
+
+### R38.2 And it is worth exactly zero — the deficit is descent-invariant
+
+| `l` | cost @ `n` | budget @ `n` | deficit | `n'` | `q'` | cost @ `n'` | budget @ `n'` |
+|---|---|---|---|---|---|---|---|
+| 0 | 10.4943 | 1.0000 | 9.4943 | 1048576 | 4096 | 10.4943 | 1.0000 |
+| 1 | 10.9943 | 1.0000 | 9.9943 | 524288 | 2048 | 10.9943 | 1.0000 |
+| 10 | 15.4943 | 1.0000 | 14.4943 | 1024 | 4 | 15.4943 | 1.0000 |
+| **11** | 15.9943 | 1.0000 | **14.9943** | **512** | **2** | 15.9943 | 1.0000 |
+| 12 | 16.4943 | 2.0000 | 14.4943 | 256 | 1 | 16.4943 | 2.0000 |
+
+**Asserted equal to `10⁻⁹` at all thirteen shells**, and the two-line proof:
+
+```text
+   cost'   = ½log₂(2·(2^l·2t)) = 1 + l/2 + ½log₂t = cost
+   budget' = (M/2^l)·log₂p / φ(n')  and  φ(n') = φ(n)/2^l   ⟹  budget' = budget
+```
+
+> **`[THM]` The shell descent preserves both sides of the ledger exactly. It is a
+> change of coordinates, not a reduction, and it buys `0.0000` bits.** The `2^l`
+> that the raising divides out of the budget is the same `2^l` the push-forward
+> multiplies into the coefficients. R36's "information-neutral" now has its
+> converse: **neutral in both directions.**
+
+### R38.3 Why it cannot be an induction — three independent reasons
+
+**(i) No contraction: the basis case is the hardest case.** The deficit profile is
+`9.4943 + l/2`, **increasing** down the tower — max `14.9943` at `l = 11`, min
+`9.4943` at `l = 0`. An induction needs its step easier than its whole; here the
+innermost rungs are the *hardest*. **A tower whose basis is its hardest case does
+not bottom out.** (Residual wall if every deep shell closed by other means:
+`9.4943` bits at `l = 0` — so the whole dyadic apparatus is worth `5.5000` bits,
+inside R36's `≤ 6`.)
+
+**(ii) Category change — and the `(512,2)` coincidence is a coincidence of labels.**
+Shell 11 descends to `n' = 512, q' = 2`, the same label as the banked task-#57
+minimal-deficit instance. **The objects are not the same**: the descended `c'` has
+`‖c'‖_∞ ≤ 2^11 = 2048`, a set-pair instance has `‖c‖_∞ = 1`.
+
+> **`[EXACT]` #57 is the `‖c‖_∞ = 1` CORNER of the descended problem, not its basis
+> case, and the `l/2 = 5.5` bits between them IS that difference.** Solving #57
+> would not discharge shell 11. Recorded before anyone spends the compute.
+
+**(iii) Non-separability, and this is the deepest reason.** The prize's annealed
+margin is `−56.49` bits; one band row contributes `log₂p = 256` bits of constraint.
+
+> **`[EXACT]` `256 > 56.49`: dropping even ONE of the 4096 band rows flips the
+> annealed count positive.** Every row is load-bearing. Orbit 12 is a single row —
+> `0.02441%` of the constraint budget — so it can be at most `0.02441%` of the
+> theorem, **and it still cannot be dropped.** No shell is sufficient and no shell
+> is dispensable.
+
+### R38.4 (b) Exact small-scale methods close char 0, which was never open
+
+At `q' = 1`, `n' = 256`: `ξ^{x+128} = −ξ^x`, so
+`Σ_x c'(x)ξ^x = Σ_{x<128}(c'(x) − c'(x+128))ξ^x`, and those `128 = φ(256)` powers
+are a ℤ-basis of `ℤ[ξ]`. Hence **`c'(x) = c'(x+128)` for all `x` — exact, one line**,
+and Lam–Leung degenerates to precisely this.
+
+> **`[KILLED]` on a category point: this is CHARACTERISTIC ZERO, which `Crystal.lean`
+> already proves at every scale.** The open input is the char-`p` statement, and mod
+> `p` those `128` powers are **not** independent — that non-independence *is* the
+> problem. The classification transfers nothing.
+
+**And the "computable end" reading is false too.** The candidate boxes are
+`(2·2^{11}+1)^{512} = 2^6144` at shell 11 and `(2·2^{12}+1)^{256} = 2^3328` at shell
+12. **Small domain, astronomical object.** The shells are small in `n'` and not in
+anything that matters.
+
+### R38.5 (c) Singleton-ness has already paid, and can pay only once
+
+`x_{2048}` has `φ(512) = 256` conjugates, exactly one of which is a band row — the
+precise content of "no Galois companions". The candidate extra tool, the larger
+stabilizer, is `Gal(ℚ(ζ_n)/ℚ(ζ_512))` of order `2048` and index `256` — **which is
+the descent, restated.** No new tool; `x_{2048} ∈ ℤ[ζ_512]` is R36's `2^l`-th-power
+identity in other words.
+
+**The connection to R37's `M(12) = q` doubling closes the angle.** The doubling
+needs `2^l·1 > q/2`, i.e. `2^l > q/2`, i.e. `l > log₂q − 1`:
+
+> **`[THM]` Exactly one shell can ever gain from singleton-ness — `l = ⌊log₂q⌋`,
+> and only when `q` is an exact power of two — and R37 already collected it (+1 bit
+> at `l = 12`, which is what moved the binding row to 11).** At `l = 11` the count is
+> exact (`⌈2/2⌉ = 1`, `M = 2048 = q/2`) and there is nothing to round up. **The
+> singleton structure is spent.**
+
+### R38.6 (d) The one computation worth running — and it is a falsifier
+
+Nothing here reduces to a finite check (§R38.4). What *is* finite and decisive is a
+**refutation** search on the descended category, which no round has run:
+
+```text
+  experiments/r38_descended_falsifier.py   (spec; laptop or builder)
+
+  FOR n' in {16, 32, 64, 128}, q' in {1, 2, 3}, p a prime ≡ 1 mod n' (so μ_{n'} ⊆ F_p),
+      K in {1, 2, 4, 8, …} :
+    enumerate/lattice-reduce c' ∈ ℤ^{n'} with ‖c'‖_∞ ≤ K and Σc' = 0
+    keep those with  Σ_x c'(x)·g^{r x} ≡ 0 (mod p)  for all r ≤ q'
+    report: the smallest K at which a NON-(D'-periodic) solution appears, D' = d0(q')
+  OUTPUT the curve K*(n', q', p).  Use LLL on the (q'+1)-row constraint lattice;
+  brute force only for n' ≤ 20.  Exact integer arithmetic, no floats in the test.
+
+  WHAT IT DECIDES.  K* = 1 for all cells  ⟹  char-p rigidity fails already for set
+  pairs at small scale (would refute harith's small-n analogue outright — the
+  strongest possible outcome, and the census says expect otherwise).
+  1 < K* ≤ 2^l  ⟹  THE DESCENDED STATEMENT AT SHELL l IS FALSE, so the shell
+  decomposition is LOSSY as a proof route and not merely estimate-lossy — a real
+  kill of the whole radial programme, obtainable at n' = 32.
+  K* > 2^l for all reachable cells  ⟹  the descent is sound and the 5.5 bits are
+  genuinely estimate-only, which is what R38.2 predicts.
+```
+
+**Price it before running** (R36/R37 discipline): the outcome cannot move the wall
+— §R38.2 fixes that at `14.9943` regardless. Its value is *diagnostic*: it decides
+whether the radial frame is sound-but-useless (R38.2) or actually **false**, and it
+is cheap. That is worth running; a bit-gain is not on offer.
+
+### R38.7 What changed
+
+```text
+   ADDED  [THM]   descended band width = ⌊q/2^l⌋ exactly (0 disagreements, q < 400)
+   ADDED  [THM]   the shell descent is DEFICIT-INVARIANT (asserted to 1e-9, 13 shells)
+   ADDED  [EXACT] one band row = 256 bits > the 56.49-bit annealed margin ⟹ every
+                  one of the 4096 rows is load-bearing
+   ADDED  [EXACT] #57's (512,2) is the ‖c‖_∞ = 1 corner of shell 11, not its basis
+   ADDED  [THM]   exactly one shell can ever gain from singleton-ness; R37 took it
+   ADDED  [SPEC]  the descended-category falsifier (diagnostic, not a bit-gain)
+   KILLED         self-similarity as an INDUCTION (three independent reasons)
+   KILLED         exact small-scale classification as a route (char 0 ≠ char p)
+   KILLED         "the column's hard end is its computable end" (2^3328)
+   KILLED         singleton-ness as an unexploited tool (spent at R37)
+```
+
+**The finding, in one sentence.** The radial self-similarity the 13-shell column
+suggested is **real and exact**, and that is precisely why it is useless: the same
+`2^l` appears on both sides of the ledger, so descending the tower moves the
+statement without moving the number — **and the direction of the deficit profile
+means the tower has no floor to stand on.**
+
+**One honest scope note.** All of this is about the *estimate* route (Parseval/AM-GM
+norms). DEEP's reading stands and is reinforced: *whatever makes `harith` true is
+cancellation structure invisible to mass arguments.* R38 shows the radial
+decomposition does not make that structure visible either — it commutes with the
+mass argument exactly.
