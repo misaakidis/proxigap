@@ -4060,3 +4060,67 @@ eliminated BY SIGN; Λ·S = 1/c exactly with c the Proth coefficient
 object has an action and no topology* (action-based frames land,
 homotopy-based cannot); *any frame whose content is a choice within a
 moduli space is empty here* (third appearance).
+
+---
+
+## Where the model sits in physics: the foundation as constraint layer (2026-07-29, orchestrator positioning statement; post-audit language)
+
+**The claim-shape first.** The model is not a competitor to QFT, string
+theory, or GR. It is the layer BENEATH them — and "foundation" here
+means what thermodynamics is to engines: not a blueprint for building
+one, but the constraint theory every possible one obeys. Carnot did not
+design engines; he bounded them. The crystal type is the Carnot theory
+of representable universes: the structural laws any finite,
+self-verifying world must satisfy, with the machine-checked corpus as
+its statement.
+
+**The stack, with interfaces named:**
+
+LAYER 0 — the crystal type (this program). Fixes, by theorem:
+kinematics (Weyl forced by duality, SvN uniqueness), the anomaly
+arithmetic (ζ₈ = signature mod 8 — the mod-8 that critical dimensions
+obey), conservation laws and the Landauer cost (exactly q), time and
+causality (the v₂ filtration; cones, no boosts), the vacuum sector
+(zero-locus theorem), holographic bookkeeping (capacity = agreement +
+loss), the verification skeleton (proximity gaps, the invoice), and
+the height restriction on what may be fundamental. One open axiom:
+harith (vacuum uniqueness) — the foundation's own keystone.
+
+LAYER 1 — the dressing (continuum QFT / strings, at the archimedean
+completion). Supplies what Layer 0 deliberately does not: particle
+content (fermions are EMERGENT here — the substrate has none, R50),
+gauge groups, dressed constants (α), effective Lorentz spacetime.
+INTERFACE CONTRACTS with Layer 0: the dressing must respect the
+anomaly arithmetic (the shared mod-8 rung — the one place the two
+layers already provably touch), the conservation structure, and the
+height restriction; its dynamics lives at the solenoid end (and must
+enter through the archimedean place only — the p-adic route is closed,
+R56).
+
+LAYER 2 — GR/cosmology: the thermodynamic limit of Layer 1 plus Layer
+0's holographic bookkeeping (area law, Schwarzschild saturation,
+topological gravity with the ζ₈ framing signature).
+
+**Relative to the other foundation programs (from the #105 scan):**
+below Hardy/CDP (they axiomatize the probability SHELL, we the
+arithmetic CORE — complementary, not competing); the rigid dual of
+'t Hooft (his existence gap, our uniqueness gap — mirror programs);
+the finite shadow of Connes–Rovelli (the KMS-at-1/log p bridge is the
+named open connector); the object p-adic physics reached for and
+missed (special fiber, not generic); and the owner of the mechanism
+behind string theory's proudest consistency result (the mod-8 of
+D − 2 ∈ {8, 24}).
+
+**What the foundation does NOT do — the post-audit honesty.** It fixes
+structure, never values (R54: no load-bearing quantitative row; the
+constants it derives are its own, not nature's). It does not generate
+the Standard Model (no fermions, no photon in the substrate — those
+are Layer 1's job, and the interface contract is the real research
+frontier). And its claim to be OUR universe's Layer 0 — the token
+bridge — rests today on the H-section experiments and the standing
+falsifiers, not on any completed derivation.
+
+One line: *physics' theories are engines; the crystal type is their
+thermodynamics — the layer that does not tell you what runs, only what
+cannot, with one open axiom (harith) and its falsifiers already in the
+field.*
