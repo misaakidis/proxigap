@@ -13290,3 +13290,380 @@ needs no unification), and Oseledets is confirmed numerically and demoted mechan
 `l/2` slope and the fold's `½` bit per tick are the same `½`, both being half the log of the antipodal
 fibre, but the normalized Lyapunov spectrum is `{0, −∞}` and there is no chaos for the wall to be made
 of.
+
+
+---
+
+## R60 (task #104) — the axiom set audited: it is CONSISTENT (G9's inconsistency branch closes), it is NOT minimal (A3 and A4 are consequences of A1, so four data not five), C2 is not an axiom, A5's necessity witness runs backwards, and the sufficiency hole is PROVABLE — no axiom in the list is archimedean (2026-07-29)
+
+*Adjudication of DEEP's "The axioms: what is necessary and sufficient" (A1–A5 + C1–C2) and its Gödel
+addendum, with `notes/axiomatization_frameworks_scan.md` (task #105) as input. Arithmetic in
+`experiments/r60_axiom_audit.py`. Inputs: R44's prohibition, R54.1's C2 dichotomy, R56's Lubin–Tate
+correction, R59's reduction statement, R39.5's decidability.*
+
+### R60.0 Verdicts
+
+```text
+  item                              tag          verdict
+  --------------------------------  -----------  -----------------------------------------
+  CONSISTENCY (G9's kill branch)    CLOSED       A1, A2, A5, C1 are simultaneously
+                                                 satisfiable at every cell tested, and
+                                                 Dirichlet supplies a prime ≡ 1 mod n at
+                                                 every v, so the set is CONSISTENT with
+                                                 exhibited models (including R53's certified
+                                                 p = 3·2^408+1). G9's "inconsistent" branch
+                                                 is closed; only its circular-import branch
+                                                 remains, and §R60.4 audits it
+  A3 (pairing) independent?         NO           the draft's own parenthesis concedes it
+                                                 ("canonical given A1"), and it is: the dual
+                                                 of ℤ/n is canonically ℤ/n and all
+                                                 nondegenerate alternating forms on (ℤ/n)²
+                                                 differ by a unit scalar. So "MINIMAL
+                                                 generating set" is false as written
+  A4 (squaring) independent?        NO, up to    the endomorphisms of ℤ/2^v with kernel of
+                                    Galois       order 2 are EXACTLY m = 2u with u odd —
+                                                 squaring composed with an automorphism
+                                                 (verified v = 3..6). So A4 is canonical
+                                                 modulo a symmetry A1 already carries; what
+                                                 is axiomatic is the weaker clause "reduce
+                                                 by an isotropic ℤ/2" (R59)
+  ⟹ the minimal set                 FOUR DATA    A1 (domain), A2 (prime), A5 (band), C1
+                                                 (admissibility) — with A3 and A4 derived,
+                                                 and "reduce by ℤ/2" as A4's residue
+  C2 (zero-slack tuning) an axiom?  NO           R54.1's dichotomy applies verbatim, and the
+                                                 draft uses C2 BOTH as a binding constraint
+                                                 AND as the definition that counts free data
+                                                 (log₂p := n/q) — it cannot be both
+  A5's necessity witness            BACKWARDS    removing the band gives H ≡ 0, so EVERY
+                                                 subset is a ground state: the breakage is
+                                                 TOTAL DEGENERACY (65536/65536 at n = 16),
+                                                 not "pure vacuum, nothing to conserve"
+  SUFFICIENCY: "one hole, and it    UPGRADED     the hole is PROVABLE, not incidental: every
+   is harith"                       to PROVABLE  axiom in the list is finite/algebraic, and
+                                                 R44 proved harith requires an ARCHIMEDEAN
+                                                 size input or an exact global evaluation.
+                                                 So A1–A5+C1 are provably insufficient, and
+                                                 the missing axiom's TYPE is named
+  Gödel (i): proof length = the     KILLED       the speed-up theorem is asymptotic over an
+   speed-up theorem                              infinite FAMILY and two theories; the prize
+                                                 is ONE sentence. Single-instance quantifier,
+                                                 fourth appearance
+  Gödel (ii): the circularity       KILLED as    Löb concerns a theory's internal provability
+   hazard is Löb-flavored           a naming     predicate; the FRI hazard is a soundness
+                                                 dependency between two procedures, already
+                                                 resolved quantitatively (R39.4: 2× queries
+                                                 at every rate). Keep the informal fence
+  Gödel (iii): "cannot certify it   REPHRASED    the honest sentence uses R44, not Gödel:
+   is the only solution of itself"                vacuum-uniqueness is DECIDABLE (R39.5) and
+                                                 the axiom set is provably missing an
+                                                 archimedean datum. Not undecidable — under-
+                                                 axiomatised
+  't Hooft: existence vs uniqueness SHARPENED    the duality is real but ASYMMETRIC:
+   as dual open problems                         existence is settled by exhibition (and ours
+                                                 IS settled, §R60.1), uniqueness provably
+                                                 needs an analytic ingredient. The mirror
+                                                 reflects a cheap question onto an expensive
+                                                 one
+  Connes–Rovelli: "the KMS-at-      IMPOSSIBLE   a modular flow is a one-parameter group of
+   1/log-p realization of the fold  AS STATED,   AUTOMORPHISMS; the fold is not invertible
+   tower"                           RESTATED     (T*T = 2·P_even, half-dimensional kernel) and
+                                                 ×2 is a non-surjective endomorphism of ℤ₂
+                                                 too, so no modular flow can realize it. The
+                                                 named object must be restated as a crossed
+                                                 product by an ENDOMORPHISM
+```
+
+### R60.1 Consistency: exhibited models, and half of G9 closes
+
+```text
+   v      q    D = d0(q)   B = n/D   least admissible p    A1 A2 A5 C1    C2 ratio
+   4      2        4          4              17            ok ok ok yes     0.5109
+   8      4        8         32             257            ok ok ok yes     0.1251
+  20   4096     8192        128         7340033            ok ok ok yes     0.0891
+  20   2048     4096        256         7340033            ok ok ok yes     0.0445
+```
+
+> **`[CLOSED]` **The axiom set is CONSISTENT**, witnessed by exhibited models: `A1, A2, A5, C1` are
+> simultaneously satisfiable at every cell, Dirichlet guarantees an admissible prime at every `v`, and
+> R53 certified one at `v = 405`. **So the "R60 finds A1–A5+C1–C2 inconsistent" branch of the G9
+> falsifier is closed — that particular collapse cannot happen.** What remains of G9 is its second
+> branch, circular imports, audited at §R60.4.
+>
+> And the table makes R54.1 visible: the `C2` ratio is `1` only at *tuned* cells — at the least
+> admissible prime it is `0.089`, not `1` — so `C2` constrains the **size** of `p` given `(v, q)`,
+> which is exactly why it is a selection and not a structural axiom.**
+
+### R60.2 The set is not minimal: A3 and A4 are consequences of A1
+
+**A3.** The draft says *"Canonical given A1 — duality is not a choice; listed separately because its
+consequences are a separate stratum."* The second clause is good expository practice; the first
+settles the question.
+
+```text
+   dual(ℤ/n) ≅ ℤ/n canonically (r ↔ χ_r), and the alternating forms on (ℤ/n)² are
+   parametrised by c = ω(e₁,e₂): n of them, of which φ(n) are nondegenerate (c a unit)
+      n = 4 : 4 forms, 2 nondegenerate      n = 8 : 8 / 4      n = 16 : 16 / 8
+   all nondegenerate ones differ by a unit scalar = a rescaling of one generator
+```
+
+> **`[NOT INDEPENDENT]` `A3` is derivable from `A1`: the pairing is the determinant form, unique up to
+> an automorphism of `A1`'s data. **A "minimal generating set" therefore cannot contain it**, and the
+> word *minimal* must be dropped or `A3` demoted to a labelled stratum of consequences (which is what
+> it is).**
+
+**A4, and this is the sharper one.** The endomorphisms of `ℤ/2^v` are `x ↦ mx`, with kernel of order
+`gcd(m, 2^v)`. Those with kernel of order exactly 2:
+
+```text
+   v = 3 : m ∈ {2, 6}                      v = 5 : {2,6,10,14,18,22,26,30}
+   v = 4 : {2, 6, 10, 14}                  v = 6 : {2,6,10,…}
+   in every case: exactly m = 2u with u ODD                    (verified v = 3..6)
+```
+
+> **`[NOT INDEPENDENT, up to Galois]` **The maps with a two-element kernel are exactly squaring
+> composed with an automorphism** (`u` odd = a unit mod `2^v`), and the automorphism group is
+> `(ℤ/2^v)^×` — the Galois group, which R36 proved acts *within* shells and `rowEnergy_coprime` proves
+> preserves energy exactly. So `A4` is **canonical modulo a symmetry `A1` already carries**, and the
+> genuinely axiomatic residue is the weaker clause: *the dynamics reduces by an isotropic `ℤ/2`* —
+> which is **R59's reduction statement**, and which `A1` then completes to a unique-up-to-Galois map.
+>
+> Two consequences worth recording. (a) R56's correction is reinforced: `A4` should be named the
+> **Lubin–Tate `[2]`** of the formal multiplicative group at the place 2, not "the Frobenius axiom" —
+> and the audit shows the *choice* of `[2]` among `[2u]` is no choice at all. (b) The draft's necessity
+> witness for `A4` ("no fold, no clock — a kinematics-only world") stands, but it is a witness for
+> *the reduction clause*, not for the squaring map.**
+
+> **`[THE MINIMAL SET]` **Four data: `A1` (domain), `A2` (prime), `A5` (band), `C1` (admissibility)** —
+> with `A3` and `A4` derived, `A4`'s residue being "reduce by an isotropic `ℤ/2`", and `C2` demoted
+> (§R60.3). The draft's headline "FIVE data … with two constraints" becomes **four data with one
+> constraint and one instance selection.**
+
+### R60.3 C2 is not an axiom, and the draft uses it two incompatible ways
+
+R54.1 established the dichotomy: either `q` is an independent input (admissibility never relates `q` to
+`log₂p`; ratios `0.25/0.5/1/4` exhibited) and the tuning is a *fit*, or `q := n/log₂p` is the counting
+cone's grid index and the tuning is a *tautology*.
+
+> **`[NOT AN AXIOM]` And the draft commits to both at once: it lists `C2` as a **constraint binding the
+> axioms** and then uses it as the **definition** that counts free data (*"net free data after
+> constraints: essentially `(v, q)` with `p`'s class forced"* — which is `log₂p := n/q`). **A statement
+> cannot simultaneously be a nontrivial constraint and the definition used to eliminate a parameter.**
+> Pick: as a definition it is not an axiom; as a constraint its only justification is the
+> self-verification argument R47.2 ruled not-mathematics-as-stated, and R54 priced the resulting row at
+> zero bits. **Recommended: demote `C2` to "the instance selection", state it as a property of the
+> prize instance, and stop calling it a selection PRINCIPLE.****
+
+The draft's own free-data count survives the demotion unchanged — **two integers choose a universe** —
+because that count *is* the definitional reading. R54.4 established the same thing from the other end
+(the output ring is generated by `(v, log₂q)`), so the two rounds agree.
+
+### R60.4 The necessity table, tested — and A5's witness runs backwards
+
+Ground-state counts at `n = 16` over all `2^16` subsets:
+
+```text
+   q = 0 :  65536 ground states  (fraction 1.000000)   ← the band removed
+   q = 1 :    256                (0.003906)            = unions of the 8 antipodal pairs
+   q = 2 :     16                (0.000244)            = unions of the 4 cosets of μ_4
+   q = 3 :     16                (0.000244)
+```
+
+> **`[CORRECTION]` The draft's `A5` witness reads *"no band, no matter — pure vacuum, nothing to
+> conserve or confine."* With `q = 0` the Hamiltonian is identically zero, so **every** configuration is
+> a ground state: the breakage is **total degeneracy**, the opposite of "pure vacuum". The correct
+> witness: *without a band the vacuum sector is everything, so nothing is distinguished — no crystal,
+> no classification problem, no `Λ_max`.* A real breakage, stated the right way round. (The `q = 1` and
+> `q = 2` counts also re-confirm R40.1's char-0 descent from the other side: `2^8` and `2^4` = unions of
+> antipodal pairs and of `μ_4`-cosets respectively.)**
+
+**The circular-import audit (G9's remaining branch).** Every derived item was checked for which axioms
+it imports. Three import `C2`, and one of them is this reasoner's own result:
+
+```text
+   item                                        imports            needs C2?
+   ħ = 2π/n, c = 1, T = 1/log p, ε*, B/D/63.5/16√π, mass ladder,
+   m_l·e₂(l) = φ(n), σ = 1, entropy ½/tick, fold = reduction, 13 shells   no
+   e₂(l) = log₂p·dyadicMult(q,l)   (R42.2)     A1+A2+A5+C2         YES
+   Landauer total = q              (R52.3)     A4+A2+C2            YES
+   the flatness row                            C2                  YES (it IS C2)
+```
+
+> **`[SELF-CORRECTION of R52.3]` The Landauer chain splits, and only its first half is unconditional:
+>
+> ```text
+>    (i)  UNCONDITIONAL : erasing the n-bit boundary register at T = 1/log p costs
+>                         n·(T ln2) = n / log₂p  energy units
+>    (ii) THEN C2       : n / log₂p = q,  only because q·log₂p = n
+>    check: n/log₂p = 1048576/256 = 4096 = q  ✓ at the prize;  at q = 2048 (same n, p)
+>           the cost is still 4096 while q = 2048 — the identification FAILS
+> ```
+>
+> **So the honest statement is: the Landauer cost of erasing the boundary is exactly `n / log₂p`
+> (unconditional), and it equals `q` at zero-slack instances only.** R52.3's "eighth appearance of the
+> identity, first in energetic units" must carry that condition — the *unconditional* content is that
+> the cost is the boundary bit-count divided by the prime's bit-length, which is still a clean result
+> and still depends on R48.5's subset audit. The same condition applies to R42.2's per-shell identities;
+> **its `l = 12` defect is unaffected**, being a band-window rounding fact rather than a `C2`
+> consequence.
+>
+> **No circular import was found** — no derived item imports `harith`, and the three `C2`-importers are
+> now labelled. So G9's second branch is *audited clean*, with three conditionality labels added rather
+> than a collapse.**
+
+### R60.5 Sufficiency: the hole is provable, and the missing axiom's TYPE is named
+
+The draft: *"A1–A5 provably generate the phenomenology, but cannot yet prove their own vacuum is UNIQUE
+at the working characteristic: that is harith."* The word to fix is **yet**.
+
+> **`[UPGRADED to PROVABLE]` Every item in `A1–A5 + C1` is a statement about **finite algebraic data**:
+> a finite cyclic group, a prime congruence, a canonical pairing, an endomorphism, a set of characters,
+> a divisibility condition. R44 proved — from strong approximation — that **any** proof of `harith`
+> must contain an **archimedean size input or an exact global evaluation**, because finitely many
+> finite-place conditions never force an element to vanish.
+>
+> **Therefore `A1–A5 + C1` are PROVABLY insufficient for `harith`, and the deficiency is typed: the
+> axiom set contains no archimedean datum.** This is strictly stronger and more useful than "one hole":
+> it says the hole cannot be closed by adding more finite structure, and that any honest extension must
+> add a **norm, a height, or a size** — which is exactly the mechanism family R56.2 identified as the
+> program's fifth source of inequality (`notes/heights_and_the_window.md`, THM-promoted). **The axiom
+> set is under-axiomatised in a named direction.**
+>
+> And this is the round's cleanest sentence: *the universe these axioms define can compute everything
+> about itself except how big its own numbers are — and that is the one thing uniqueness needs.***
+
+### R60.6 The Gödel addendum: all three items resolve, none in Gödel's favour
+
+**(i) Proof length as Gödel's speed-up theorem — killed.**
+
+> **`[KILL]` The speed-up theorem is an **asymptotic** statement about an **infinite family** of
+> sentences and two theories: for cofinally many `φ` the shortest `T'`-proof is far shorter than the
+> shortest `T`-proof. The prize is **one sentence**. A single sentence has some shortest proof in each
+> theory and no asymptotic phenomenon applies to it. **Fourth appearance of the single-instance
+> quantifier** (R29 killed a complexity floor, R39.5 killed the diagonal, R49 sharpened "no
+> independence hazard", now this). What is true and banked: the brute-force space is `~2^{1048519.5}`,
+> and that number is not a speedup theorem.**
+
+**(ii) The circularity hazard as Löb — killed as a naming.**
+
+> **`[KILL]` Löb's theorem concerns a theory's own provability predicate: `T ⊢ (□φ → φ)` implies
+> `T ⊢ φ`. The FRI hazard is a **soundness dependency between two certification procedures** (a STARK
+> whose security assumes the proximity conjecture must not be used to certify that conjecture), which
+> R39.4 already resolved **quantitatively** — the escape costs exactly `2×` queries at every rate, by
+> BCHKS Thm 1.9. Naming it "Löb-flavored" adds no theorem and risks implying an incompleteness
+> obstruction where there is a priced, escapable dependency. **Keep the informal fence; R39.4's number
+> is the content.** R39.5 already located the one genuine Gödel II item: the sentence *"this proof
+> system is sound."***
+
+**(iii) The self-certification line — rephrased, using R60.5.**
+
+> **`[REPHRASED]` The draft's *"the universe defined by these axioms can do everything but certify that
+> it is the only solution of itself"* must lose its Gödel resonance, because the statement is
+> **decidable** (R39.5: `Δ₀`, hence provable-if-true in Robinson arithmetic) and there is no
+> independence hazard at all. The correct sentence is R60.5's: **the axioms' vacuum-uniqueness is open,
+> decidable, and provably requires an ingredient the axioms do not contain.** Not undecidable —
+> **under-axiomatised, in a named direction.** This is the phrasing the draft itself anticipated
+> ("open and expensive, not undecidable"), now with the *reason* attached.**
+
+### R60.7 The two closest relatives, sharpened
+
+**'t Hooft — the duality is real and asymmetric.** The scan's finding stands: his open problem is
+EXISTENCE (can a cellular automaton reproduce the Standard Model), ours is UNIQUENESS (`harith`).
+
+> **`[SHARPENED]` The mirror is **not** between two problems of comparable difficulty. **Existence
+> questions are settled by exhibition, and ours is settled** — §R60.1 exhibits models and R53 certifies
+> one — while **uniqueness in this family provably requires an analytic ingredient** (R60.5). So the
+> honest comparison: 't Hooft owes an existence proof and has no exhibited model; we have exhibited
+> models and owe a uniqueness proof that is provably not algebraic. **The mirror reflects a cheap
+> question onto an expensive one**, and the two programmes are complementary rather than symmetric.
+> (Also worth recording from the scan: his period-`N` cogwheel is `μ_n` with its Pontryagin dual, `N`
+> unconstrained where `A1` forces `n = 2^v`; and his "changeable" evolution is *any* permutation, where
+> §R60.2 shows ours is forced up to Galois once one asks for a two-element kernel. Our `A4` is his
+> axiom's unique arithmetically-forced special case.)**
+
+**Connes–Rovelli — the named open object is impossible as stated, and the restatement is the finding.**
+The scan named *"the KMS-at-`1/log p` realization of the fold tower"*: a von Neumann algebra whose
+automorphisms realize (a completion of) the Frobenius tower, with a state KMS at `β = log p`.
+
+> **`[IMPOSSIBLE AS STATED — and here is the obstruction]` A modular flow is a **one-parameter group of
+> AUTOMORPHISMS** `ℝ → Aut(A)`. The fold is **not invertible**: `T*T = 2·P_even` has a
+> half-dimensional kernel (R35), so it is a proper contraction and generates only a **monoid**. And
+> passing to the limit does not help in either direction: on `ℤ₂` multiplication by 2 is injective but
+> **not surjective** (`2ℤ₂` has index 2), and on the Prüfer group `ℤ(2^∞)` it is surjective but has
+> kernel `ℤ/2`. **At no level of the tower is the fold an automorphism**, so no modular flow can
+> realize it, and the object as named cannot exist.
+>
+> **The restatement, which is a usable research target:** what one can ask for is a von Neumann algebra
+> carrying an **endomorphism** `ρ` (not an automorphism) with a state KMS at `β = log p`, in which the
+> fold appears as a compression to a corner — i.e. a **crossed product by an endomorphism** (Stacey /
+> Exel-type semigroup crossed products, the Cuntz-algebra family), not a modular automorphism group.
+> **This changes which literature applies**, and it explains why "the bridge is unbuilt in both
+> corpora": the two sides were looking for a group where only a semigroup exists. The `ℤ₂` action *is*
+> available invertibly (R43's compact group acts by automorphisms on the boundary), so the natural
+> two-part target is: `ℤ₂`-action for the symmetry, endomorphism crossed product for the dynamics.**
+>
+> Scope, stated plainly: R60 does not construct anything. It converts an impossible target into a
+> possible one and names the construction type. That is the whole claim.
+
+### R60.8 What changed
+
+```text
+   ADDED  CLOSED   the axiom set is CONSISTENT (exhibited models at v = 4, 8, 20; Dirichlet at
+                   every v; R53's certificate at v = 405) — G9's "inconsistency" branch cannot
+                   fire, and the circular-import branch is audited clean with three
+                   conditionality labels added
+   ADDED  [EXACT]  A3 is DERIVABLE from A1 (dual(ℤ/n) ≅ ℤ/n canonically; nondegenerate
+                   alternating forms on (ℤ/n)² differ by a unit scalar) — "minimal" is false
+   ADDED  [EXACT]  A4 is canonical UP TO GALOIS: the endomorphisms of ℤ/2^v with kernel of
+                   order 2 are exactly m = 2u with u odd (v = 3..6), so squaring is forced
+                   modulo a symmetry A1 already carries; the axiomatic residue is "reduce by
+                   an isotropic ℤ/2" = R59's statement
+   ADDED  [EXACT]  ⟹ THE MINIMAL SET IS FOUR DATA: A1, A2, A5, C1 — not "five data and two
+                   constraints" but four data, one constraint, one instance selection
+   ADDED  [EXACT — the round's best finding] the SUFFICIENCY HOLE IS PROVABLE, and typed:
+                   every axiom is finite/algebraic, and R44 proved harith requires an
+                   ARCHIMEDEAN size input or an exact global evaluation, so A1–A5+C1 are
+                   PROVABLY insufficient and the missing datum is a norm/height/size — exactly
+                   R56.2's fifth source of inequality. Under-axiomatised in a NAMED direction
+   ADDED  [CORRECTION] A5's necessity witness runs BACKWARDS: q = 0 gives H ≡ 0 and ALL 65536
+                   subsets are ground states — total degeneracy, not "pure vacuum"
+   ADDED  [SELF-CORRECTION of R52.3] the Landauer result splits: the cost is UNCONDITIONALLY
+                   n/log₂p, and equals q only at zero-slack instances. R42.2's per-shell
+                   identities carry the same condition; its l = 12 defect does NOT (that is a
+                   band-window rounding fact)
+   ADDED  [SHARPENED] the 't Hooft duality is ASYMMETRIC: existence is settled by exhibition
+                   (ours is settled) while uniqueness provably needs an analytic ingredient —
+                   the mirror reflects a cheap question onto an expensive one
+   ADDED  [IMPOSSIBLE AS STATED, RESTATED] the Connes–Rovelli "KMS-at-1/log-p realization of
+                   the fold tower" cannot exist: a modular flow is a group of AUTOMORPHISMS and
+                   the fold is non-invertible at every level (T*T = 2P_even; ×2 is
+                   non-surjective on ℤ₂ and has kernel ℤ/2 on ℤ(2^∞)). Restated target: a
+                   crossed product by an ENDOMORPHISM with a KMS state at β = log p, plus the
+                   ℤ₂-action for the symmetry. Different literature applies
+   DEMOTED         C2 from axiom to INSTANCE SELECTION, and the draft's double use of it (both
+                   a binding constraint and the definition that counts free data) is flagged as
+                   incompatible; the two-integer free-data count survives unchanged
+   KILLED          Gödel's speed-up theorem as a name for the proof-length residual (asymptotic
+                   over a family; the prize is one sentence — single-instance quantifier, 4th
+                   appearance); Löb as a name for the circularity hazard (R39.4's 2× is the
+                   content)
+   REPHRASED       "cannot certify it is the only solution of itself" → vacuum-uniqueness is
+                   open, DECIDABLE, and provably requires an ingredient the axioms lack
+```
+
+**The finding, in one sentence.** The axiom set survives its audit as **consistent** — models are
+exhibited, so the loudest branch of the program's own `G9` falsifier cannot fire — but it survives as a
+*different* set than advertised: `A3` is a consequence of `A1` and `A4` is canonical up to Galois (the
+endomorphisms of `ℤ/2^v` with a two-element kernel are exactly squaring times an automorphism), so the
+minimal generating set is **four data, not five**, with `C2` demoted from selection *principle* to
+instance *selection* because the draft uses it simultaneously as a constraint and as the definition that
+eliminates a parameter; `A5`'s necessity witness runs backwards (removing the band makes **every**
+configuration a ground state, total degeneracy rather than pure vacuum); and the sufficiency caveat
+upgrades from a caveat to a theorem — **every axiom in the list is finite and algebraic, and R44 proved
+`harith` needs an archimedean input, so the set is *provably* insufficient and the missing datum's type
+is named**: a norm, a height, a size, which is precisely the mechanism family the corpus already runs.
+Along the way the Gödel addendum resolves entirely against Gödel (the speed-up theorem is asymptotic and
+the prize is one sentence; Löb is the wrong name for a priced dependency; and "cannot certify itself" is
+under-axiomatisation, not undecidability), the 't Hooft mirror turns out asymmetric (existence is settled
+by exhibition and ours *is* settled), and the Connes–Rovelli bridge is shown **impossible as named** —
+the fold is non-invertible at every level, so no modular flow can realize it — with a possible
+replacement target supplied: a crossed product by an endomorphism, carrying a KMS state at `β = log p`.
