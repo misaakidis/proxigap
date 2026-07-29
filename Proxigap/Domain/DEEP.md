@@ -3684,3 +3684,20 @@ more territory; ours validates by DESIGNED SELF-FALSIFIERS (six live,
 one already fired and sharpened the model — #91). A theory that ships
 its own refutation experiments and survives them is doing something
 the landscape cannot: putting uniqueness, not coverage, on the line.
+
+## Seed queue addition (2026-07-29, eighth batch): Lorentz transformations, Lorentz group, Dirac spinors (user links, R62 / task #108)
+
+Answers the TOE-mirror's flagged Lorentz gap. Pre-registered in two
+halves that may BOTH be theorems: THE ABSENCE HALF — boosts should have
+no analogue AS A THEOREM (time = the v₂ filtration is canonical and
+Galois-invariant, so no structure symmetry can mix it with angular
+directions; ultrametric spacetime forbids boosts because the filtration
+cannot be rotated) — upgrading "cannot formulate the Lorentz question"
+to "formulated, answered no, with the dispersion-falsifier question
+posed". THE PRESENCE HALF — the model's actual Lorentz-like sector is
+SL(2)/Sp(2) on phase space via the Weil/metaplectic representation,
+whose double cover IS the spin structure: the Weil rep is Kostant's
+SYMPLECTIC SPINOR representation (verify the term); ζ₈ = the
+double-cover phase; the even/odd Weil halves = the two chiralities with
+the fold as chirality selector; "Dirac spinor = the full Weil rep" to
+be adjudicated exact-or-vocabulary.
