@@ -5053,7 +5053,8 @@
       "object": "Lambda_max",
       "track": "rigidity",
       "spine": true,
-      "edges": []
+      "edges": [],
+      "note": "ROUND 2 (258f3bc): BOTH named hypotheses DISCHARGED — the spine now has exactly ONE substantive input. (1) The band-to-fibre transfer was definitional, not a gap: take the band to be the MOVES of the fibre; cancelling M ∩ M' (sum_sdiff_eq_of_sum_eq) turns member-level syndrome collision into move-level, and the abstract block predicate at (M∖M', M'∖M) IS Anchored.RigidPair definitionally. (2) Clause (a) — the Crystal psum/expPoly vocabulary bridge — is DEAD: its own proof discarded the binder, and it is redundant since Φ_n ∣ f forces pairSep = 0, and p ∣ 0 always, contradicting (b); the vocabulary bridge was never on the path. Net: prize_of_pairSep : (harith : every non-rigid move-pair in the fibre has a row r ≤ q with p ∤ pairSep of the move) → Fib.card &lt; 2^128 — verified, standard axioms, build 3366 green. THE STATEMENT is now literally one named hypothesis in one Lean theorem; R15's criterion discharges harith when (q/2)·log₂p ≥ φ(n)(1+½log₂t), which misses the prize by exactly 10×"
     },
     "GALOIS.BAND.ORBIT.UNGATED": {
       "id": "GALOIS.BAND.ORBIT.UNGATED",
@@ -5082,6 +5083,16 @@
       "home_anchor": "hamiltonian_eq_zero_iff_exists_biUnion_block",
       "object": "Lambda_max",
       "track": "rigidity",
+      "edges": []
+    },
+    "GAUSS.TWOPOW.CLOSED.THM": {
+      "id": "GAUSS.TWOPOW.CLOSED.THM",
+      "statement": "THE 2-POWER QUADRATIC GAUSS SUM IN CLOSED FORM, RING-AGNOSTIC (Weil.lean, 69e5640, build 3366 green, standard axioms by print): gauss_two_pow_closed — over ANY commutative ring with τ^{2^{j+2}} = −1, stated INVERSE-FREE (multiplied through by ζ^{k−1}): ζ^{k−1}·S(2^k) = (1+ζ²)^k with k = j+2, ζ = τ^{2^{k−2}} — equivalently S(2^k) = (1+ζ_8²)(ζ_8+ζ_8⁻¹)^{k−1}; no invertibility, no characteristic, no √2 as ring element; numerically verified k=2..8. Combined with complete_square into complete_square_measured: every entry of (S·T_quad)³ is now MEASURED — the constant is (1+ζ²)^k/ζ^{k−1} and nothing else. SECOND ORCHESTRATOR SPEC ERROR CAUGHT (recorded): the parity split does NOT leave a triangular sum — for k ≥ 3 the odd part VANISHES IDENTICALLY (involution w ↦ w+2^{k−2} negates each odd term, gauss_odd_vanishes), so the recursion steps TWO levels: S(4m)(τ) = 2·S(m)(τ⁴) (gauss_rec), with base cases S(2) = 1+τ, S(4) = 2τ and the two k-parities as separate branches unified by the closed form. SCOPE, honest: the OPERATOR identity (S·T_quad)³ = c·(something) is NOT formalized — needs the Isodual DFT vocabulary + matrix bookkeeping, AND a convention must be pinned first: in the usual SL₂ normalization (ST)³ is scalar × the PARITY operator J, not × I; the builder's measured c·I at n=16/32 used its own normalization — reconcile before formalizing. Odd-modulus docstring note in (χ-trick → mathlib gaussSum; the genuine gap was 2-power only)",
+      "status": "THM",
+      "home": "Proxigap/Domain/Weil.lean",
+      "home_anchor": "gauss_two_pow_closed",
+      "object": "Lambda_max",
+      "track": "census",
       "edges": []
     }
   }
