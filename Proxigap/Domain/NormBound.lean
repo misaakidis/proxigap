@@ -24,9 +24,9 @@ pins down — is the same estimate for the *twisted* rows.
 This is the first `Analysis`/`ℂ` import under `Domain/`, and it is deliberately
 confined here: the module's *outputs* (`natAbs_sepRes_le_of_prod_le`,
 `natAbs_sepRes_sq_le_of_dft`, `natAbs_sepRes_expPoly_sq_le`) are statements about
-`ℕ`/`ℤ`/`ℝ` bounds on `sepRes`, so downstream consumers —
-`Rigidity15`, `Multiplicity15`, `PhasePlane` — stay algebra-only.  Nothing in
-`Domain/` imports `ℂ` except this file.
+`ℕ`/`ℤ`/`ℝ` bounds on `sepRes`, with no `ℂ` in any of them.  `PhasePlane` now
+imports this module and its statements stay `ℕ`-only; no other file under
+`Domain/` mentions `ℂ` at all, and none needs to.
 
 ## The chain, complete for the first row
 
