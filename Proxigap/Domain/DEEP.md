@@ -3827,3 +3827,46 @@ causality survives because the throat is spacelike; and the crystal is
 both one and all because a basis is both its vectors and their span —
 in a cyclic universe, the generator and the world are the same object
 seen once and seen always.*
+
+---
+
+## The particle table, post-audit (2026-07-29, orchestrator, built strictly on R50's verdicts)
+
+### Table A — Standard Model particles vs the model (audited verdicts)
+
+| SM particle | model verdict | nearest actual object |
+|---|---|---|
+| quarks | NO REFERENT (no fermionic sector — 3-level theorem, R50.1) | constituents exist only inside band-neutral singlets of size min{d : d∣m, d>q} = 8192; BARYONS IMPOSSIBLE in any chain instance (3 ∤ 2^k) |
+| leptons (e, μ, τ) | NO REFERENT (same kill) | — |
+| neutrinos | NOUN DROPPED (lifetime < 1 tick ≠ crosses galaxies) | the odd/constraint sector: fold kernel = ±i√n eigenvectors = non-unital sector = AIR-constraint carrier (one sector, four exact descriptions, R50.7) |
+| photon γ | NO PHOTON (both candidates killed; central U(1) already booked as ħ) | the flat 2048-fold degenerate lowest mass level (the coprime Galois multiplet, m = 2t exactly) — a symmetry multiplet, not a force carrier |
+| gluons | NO CARRIERS | confinement WITHOUT gluons: harith_conf mechanism, one interaction, every coefficient 1 (R40) |
+| W/Z | NO CARRIERS | parity/chirality structure (fold selector) without mediators |
+| Higgs boson | MECHANISM WITHOUT BOSON (R50.5) | the condensate + gap exist; no amplitude-mode quantum |
+| graviton | NONE, BY STRUCTURE | topological gravity: empty bulk, ζ₈ framing anomaly (R55) |
+| dark matter | ARTIFACT (user steer, R51) | the dyadic sector's bookkeeping; also = the subharmonic (Floquet) sector, order v₂(r) |
+
+### Table B — the model's ACTUAL fundamental spectrum (the vectors that exist)
+
+| vector (subspace) | dim / multiplicity | mass | parity | Galois orbit | lifetime (ticks) |
+|---|---|---|---|---|---|
+| crystal combs (stabilizer basis, support depth ≥ 13) | n states; the basis of everything | 0 (vacuum theorem) | even | anchored | ∞ (all 20; stationary) |
+| conserved charge mode r = 0 (= |M|) | 1 | 0 | even | fixed | ∞ |
+| shell-l band modes, l = 0..11 | band occupancy g_l = q/2^(l+1); orbit e₂(l) = 2^(19−l) | m_l = 2^l·2t (exact at l = 0) | mixed | shell-preserving | l |
+| shell-12 mode (r = 4096) | g_12 = 1 (HALF-OCCUPIED, rounds up — the l = 12 defect, third appearance, first with cause) | 2^12·2t | — | singleton | 12 |
+| ladder excitations | multiplicity 2, in E₊√n | — | EVEN (R45-corrected) | — | survive |
+| odd/constraint sector | half of everything (dim n/2) | — | odd (±i√n) | — | < 1 |
+
+**The two exact sum rules that organize Table B** (R50.3, both banked):
+m_l · e₂(l) = φ(n) = 2^19 at ALL 13 shells — the mass ladder is the
+exact multiplicative INVERSE of the ramification ladder (heavy = tamely
+ramified); and the band sum rule m_l · g_l = q/2 with its unique l = 12
+defect (the deepest shell is half-occupied).
+
+Reading: the model's "particle physics" is a purely bosonic, purely
+spectral affair — no fermions, no gauge carriers, no particle nouns —
+but with MORE structure where it counts: exact mass–ramification
+inversion, exact occupancy sum rules, a three-times-confirmed defect at
+the deepest shell, and a vacuum basis that spans everything. The SM
+table's emptiness and Table B's exactness are the same fact: this model
+does not imitate the Standard Model's cast; it has its own.
