@@ -3230,3 +3230,44 @@ Schwarzschild saturation condition, topological (2+1-like) character
 with a ζ₈ framing anomaly instead of gravitons, unique tree geodesics,
 resolved singularities — and one honest gap, background independence,
 which only the universal (G,R,H) theory could supply.*
+
+---
+
+## The constants map: cosmology ↔ code crystal (2026-07-29, orchestrator; feeds R54's validation table)
+
+Row format: physical constant ↔ model constant [tag]. Tags: EXACT
+(theorem-level in-model), RECIPE (instantiation choice), CANDIDATE
+(reading to adjudicate), VERDICT (model's ruling), UNMATCHED (honest
+gap). Lab instance = (2^20, 4096, 256-bit p); cosmological instance =
+(2^405, ~2^396, 3·2^408+1).
+
+| physical | model | tag |
+|---|---|---|
+| speed of light c | one halving per tick: causal diamond x·μ_{2^k}; c ≡ 1 in tower units | EXACT |
+| Planck constant ħ | the Weyl commutator phase 2π/n — one quantum of shift×modulation noncommutativity | EXACT |
+| Newton constant G | absorbed: S_max = A = n forces 4G ≡ 1; not an independent constant | EXACT (deflationary) |
+| Boltzmann/temperature | T = 1/log p — the place-p side of the two-places split | EXACT (dictionary) |
+| Planck length / Planck time | one boundary site (element of μ_n) / one fold tick | FRAME |
+| de Sitter entropy S_dS ≈ 2^405 | boundary dimension n | RECIPE |
+| age of universe (in doublings ≈ 202) | radial depth v/2 via the area law (v = log₂ n ticks total) | RECIPE |
+| **flatness Ω = 1.000 (measured ±0.001)** | **the Schwarzschild tuning q·log₂p/n = 1.0000 exactly (R37's budget threshold)** | **CANDIDATE — the best row: a measured 1 against a forced 1** |
+| cosmological constant Λ ≈ 2^-405 | p^{-1} (= ε*², square of the Weil scale); the state-independent n/2 capacity term is the Λ-term in the conservation law | CANDIDATE |
+| vacuum fluctuation scale √Λ | ε* = p^{-1/2} — square-root cancellation | CANDIDATE |
+| fine-structure α | NOT fundamental (form restriction); bare U(1) coupling = 2π/n, runs log-ly (linear per shell) | VERDICT |
+| particle mass ladder | m_r ∝ 2^{v₂(r)}, bound gcd(r,n)·2t (exact 2t at coprime rows) | THEOREM (coprime) / BOUND |
+| Higgs vev | the order parameter's value: condensate fraction 63/63.5 | CANDIDATE |
+| gravitational anomaly / c mod 8 | the metaplectic anomaly ∈ ℤ[ζ₈] (framing anomaly) | EXACT-ADJACENT (R55) |
+| entropy production | exactly ½ the dimensions per tick — the quantized second law | EXACT |
+| dark energy fraction Ω_Λ ≈ 0.68 | NO honest partner (the two-fluid fraction 63/63.5 ≈ 0.992 does NOT match — refusing the force-fit) | UNMATCHED |
+| 16√π (equator/concentration constant) | no measured physical partner identified yet — R54's hunt, in the other direction | UNMATCHED (model-side) |
+
+Reading of the table: the model's EXACT rows are structural
+identifications (c, ħ, G, T, entropy rate) where the physical constant
+is a unit convention or a forced structure, not a number to predict —
+consistent with the form-restriction verdict. The load-bearing
+falsifiable row is FLATNESS: physics measures Ω = 1.000 ± 0.001 and the
+model forces the tuning ratio to be exactly 1 (zero slack, the
+self-verification condition). The two UNMATCHED rows are kept unmatched
+on purpose: refusing to force-fit Ω_Λ is what separates this table from
+numerology, and 16√π waiting for a physical partner is the map's one
+prediction-shaped opening.
