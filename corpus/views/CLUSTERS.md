@@ -92,6 +92,7 @@ mindmap
         ▧ STRATA.THREE
     main
       metaplectic
+        ■ ANGULAR.MOMENTUM.THM
         ■ FOLDNETWORK.FILTRATION.THM
         ■ UNCERTAINTY.EQUALITY.THM
     math
@@ -248,7 +249,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| metaplectic | `UNCERTAINTY.EQUALITY.THM`, `FOLDNETWORK.FILTRATION.THM` | `Proxigap/Domain/FoldNetwork.lean`, `Proxigap/Domain/Uncertainty.lean` | — |
+| metaplectic | `UNCERTAINTY.EQUALITY.THM`, `FOLDNETWORK.FILTRATION.THM`, `ANGULAR.MOMENTUM.THM` | `Proxigap/Domain/AngularMomentum.lean`, `Proxigap/Domain/FoldNetwork.lean`, `Proxigap/Domain/Uncertainty.lean` | — |
 
 ### math
 

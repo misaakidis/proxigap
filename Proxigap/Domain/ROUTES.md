@@ -10381,3 +10381,430 @@ exist, a question that is not well-posed), one row is promoted from a *bet* to a
 (nothing lives only in the continuum), and the kill-list grows by two — which is the shape of
 an honest claim sheet: **the exact rows get sharper and the aspirational rows get retired.**
 
+
+
+---
+
+## R50 (task #93) — the particle dictionary: the model has NO FERMIONS, so every matter row dies on one banked theorem; what survives is a purely bosonic spectrum whose mass ladder is the exact inverse of the ramification ladder (2026-07-29)
+
+*Adjudication of DEEP's orchestrator draft "The particle dictionary". Links fetched first:
+Wikipedia "Bosonization", "Higgs mechanism", "Gauge boson" (R40 already fetched "Color
+confinement" and "Weak interaction"). Arithmetic in `experiments/r50_particle_dictionary.py`
+(five cells, exact integer + exact cyclotomic, stdlib only). Inputs used as given per the
+handoff: R45's corrected ladder eigenvalue (`+√n`, multiplicity 2), R40's parity and
+`harith_conf` results, R42's `e₂(l) = 2^{19−l}`, R43's antichain, R48.5's uniform amplitudes.*
+
+### R50.0 Verdicts
+
+```text
+  draft row                      tag          verdict
+  -----------------------------  -----------  ------------------------------------------
+  Fermions [EXACT]               KILLED       THE ROUND'S FINDING. "Pauli exclusion is the
+                                              definition of the configuration space"
+                                              conflates HARD-CORE exclusion (multiplicity
+                                              ≤ 1, a counting constraint) with FERMI
+                                              statistics (an exchange SIGN). Every state
+                                              here is 1_M normalised — non-negative
+                                              (R48.5) — and the banked odd-sector
+                                              vanishing says no antisymmetric lift exists.
+                                              The model is hard-core BOSONIC throughout
+  → and the row was load-bearing  CASCADE     with no fermions there are no quarks and no
+                                              leptons, so the hadron and neutrino rows lose
+                                              their constituents and the photon loses the
+                                              thing a gauge boson is defined to act on
+  Newton identities = bosonization [VOCAB]    a LEVEL SHIFT: in the boson–fermion
+                                              correspondence p_r is an OPERATOR on Fock
+                                              space; here it is a COORDINATE on
+                                              configuration space. And the draft merges two
+                                              different maps — occupation↔modes is the DFT
+                                              (linear, banked), Newton relates power sums to
+                                              the LOCATOR (nonlinear)
+  → but one exact by-product      [EXACT]     admissibility ALONE makes the map
+                                              nondegenerate: p ≡ 1 mod n ⟹ p > n > q, so
+                                              1..q are invertible mod p at EVERY instance
+  → and its honest scope           [EXACT]     it inverts in the SPARSE regime (|M| = t ≤ q
+                                              is determined by p_1..p_t) and its band-regime
+                                              fibres ARE the prize. "Bosonization" names the
+                                              problem, it does not attack it
+  mass = gcd spectrum             CORRECTED    rowEnergy is a function of (r, A, B); the
+                                   + EXTENDED  mode-dependence factorises off as gcd(r,n)
+                                               and the configuration-dependence as 2t. NEW:
+                                               m_l · e₂(l) = φ(n) = 2^19 identically at all
+                                               13 shells — the mass ladder is the EXACT
+                                               INVERSE of R42's ramification ladder
+  → and the band version's defect  [EXACT]     m_l · g_l = q/2 at l = 0..11 and 2·(q/2) at
+                                               l = 12; the cause is that the pattern
+                                               g_l = q/2^{l+1} would need g_12 = ½ — the
+                                               band's deepest shell is HALF-OCCUPIED. Third
+                                               independent appearance of the l = 12 defect
+  hadrons = confined blocks        SPLIT       the MECHANISM stands (R40's harith_conf); the
+                                               NUMBER is wrong. Minimal singlet size is
+                                               min{d : d ∣ m, d > q} (22 cells, exhaustive)
+                                               = 8192 at the prize
+  → and a forced consequence       [EXACT]     under the chain condition minimal singlets
+                                               are 2-POWERS, so BARYONS (3 constituents) are
+                                               IMPOSSIBLE; a 3-element singlet occurs
+                                               exactly when 3 ∣ m and q = 2. Constituent
+                                               number = a residue characteristic of a place
+  Higgs = amplitude mode           KILLED      three independent reasons, any one fatal:
+                                               no continuous broken symmetry (discrete
+                                               vacuum manifold, R42) ⟹ no phase, hence no
+                                               amplitude; the order parameter is CONSERVED
+                                               (Model B) ⟹ no k = 0 oscillation; and no
+                                               non-uniform amplitude is representable (R48.5)
+  → what survives                  [EXACT]     a Higgs MECHANISM (the gap exists because the
+                                               condensate does) with NO Higgs BOSON
+  photon = free angular sector     KILLED      both candidates. (ii) double-books the central
+                                               U(1), already spent as ħ = 2π/n; (i) is a
+                                               Galois MULTIPLET (2048 states, energy 2t > 0),
+                                               i.e. a degenerate level, not a force carrier
+  → and a second double-booking    CORRECTED   R54's draft books 2π/n a THIRD time as "the
+                                               bare U(1) coupling". Only the ħ reading is
+                                               standard; the coupling reading is withdrawn
+  neutrino = the odd sector        REPAIRED     the draft's own tension is resolved and the
+                                   then VOCAB  resolution has a referent: R39 identified the
+                                               odd sector as EXACTLY the AIR constraint
+                                               sector at blowup 2, so it is radially sterile
+                                               and boundary-ACTIVE. But a mode annihilated
+                                               inside one tick does not propagate, and
+                                               neutrinos do — the name stays vocabulary
+```
+
+### R50.1 The row that fails, and it is the one the draft tagged `[EXACT]`
+
+Source, verbatim: *"A gauge boson is a bosonic elementary particle that acts as the force
+carrier for elementary fermions."* The dictionary's whole matter column rests on its
+fermion row, and the fermion row is wrong.
+
+The draft: *"The elementary objects are domain points with exclusion built in: our census
+objects are SETS (multiplicity ≤ 1). Pauli exclusion is not imposed — it is the definition
+of the configuration space."*
+
+> **`[KILL]` Two different things are being merged. **Hard-core exclusion** is a constraint
+> on *occupation numbers* (`n_x ∈ {0,1}`) and is indeed definitional here. **Fermi
+> statistics** is a property of the *state vector*: exchanging two occupied sites must flip a
+> sign. Our states carry no sign. Every configuration in this corpus is a subset `M ⊆ μ_n`
+> whose state is `1_M/√|M|` — entries in `{0, |M|^{−1/2}}`, **non-negative** (R48.5's audit,
+> banked). A non-negative vector cannot be antisymmetric. **`multiplicity ≤ 1` buys hard-core
+> BOSONS, not fermions.****
+
+And this is not a new fact needing a new check — the corpus proved it in another coordinate
+system a week earlier and did not connect it: `notes/spin_statistics_no_fermionic_sector.md`
+shows the odd component of the governing exponential sum is **identically zero**
+(`S(−u,v) = S(u,v)` because `−1 ∈ μ_n`), so *"the irreducibility of `D₃` is not a technical
+nuisance — it is the statistics"*. The fold's `ℤ/2`-grading is a **parity grading of
+functions**, not an exchange grading of particles: R40 proved the even sector is the one that
+is a function ring and R45 proved it is the one with real Fourier eigenvalues — both
+statements are about *which half of `F[μ_n]` survives a fold*, and neither is about swapping
+two occupied points.
+
+> **`[EXACT]` **The model has no fermionic sector, at three levels: the configuration space
+> (non-negative amplitudes), the analytic object (odd component identically 0), and the
+> composites (blocks are exact composite bosons, `(−1)^D = +1`, banked).** The right label for
+> the elementary objects is **hard-core bosons**, and the right label for the whole dictionary
+> is **a bosonic spectrum**.**
+
+**The cascade, stated once so the later sections are not re-litigating it.** With no
+fermions: there are no quarks for the hadron row to confine, no leptons for the neutrino row
+to be, and — by the source's own definition — nothing for a gauge boson to carry force
+between. Sections R50.4, R50.6 and R50.7 therefore adjudicate what those rows *do* contain,
+not whether the particle names apply; the names are gone at R50.1.
+
+### R50.2 Bosonization: two different maps, a level shift, and one exact by-product
+
+**Source first.** Bosonization *"is a mathematical procedure by which a system of interacting
+fermions in (1+1) dimensions can be transformed to a system of massless, non-interacting
+bosons"*, and *"this principle is only valid in one-dimensional systems"*. Our domain is one
+dimensional (R41.2: **one** circle with `2^20` points, twenty scales — the tower is a flag,
+not a product), so the dimension hypothesis is the one hypothesis we satisfy.
+
+**The draft merges two maps.** It says *"occupation … and modes … and the map between them is
+NEWTON'S IDENTITIES"*. There are three descriptions of a configuration, not two:
+
+```text
+   occupation      1_M ∈ {0,1}^n                       the set
+   modes           p_r(M) = Σ_{a∈M} a^r = 1̂_M(r)       the syndrome        [banked, LINEAR]
+   locator         e_k(M) = coefficients of ∏(X−a)      the error locator   [Locator.lean]
+```
+
+> **`[CORRECTION]` `occupation ↔ modes` is the **DFT** — `p_r(M) = 1̂_M(r)` is SYNTHESIS §2's
+> first banked identity, and it is **linear**. **Newton's identities relate `p` to `e`**, i.e.
+> modes ↔ locator, and they are **nonlinear**; in coding terms that step is
+> Berlekamp–Massey/Prony, not the Fourier transform. Both maps are real and the draft names
+> the wrong one.**
+
+**And the analogy is a level shift, which is why it cannot be a tool.** In the boson–fermion
+correspondence `p_r` is an **operator** on Fock space (the current `Σ_i ψ_i ψ*_{i+r}`); here
+`p_r` is a **coordinate** on a finite configuration space. `[VOCAB]`. The sharper statement is
+that the identification, taken seriously, returns the program's own open problem:
+
+```text
+   D(i)   all n modes r = 0..n−1      M ↦ (p_0,…,p_{n−1})   INJECTIVE on subsets
+                                      (= the DFT; 256/256 signatures at n = 8, p = 17)
+   D(ii)  sparse: |M| = t ≤ q         p_1..p_t determine M among size-t sets   TRUE, t = 1,2,3
+   D(iii) band only: r = 1..q         225 signatures for 256 subsets, max fibre 4 —
+                                      and the maximal fibre is {∅, μ_4, gμ_4, μ_8}: THE
+                                      CRYSTAL FAMILY
+```
+
+> **`[EXACT]` The bosonization map is **bijective at full mode count** (it is the DFT) and
+> **invertible in the sparse regime** (`t ≤ q` modes recover a `t`-set). Its fibres over the
+> band `r = 1..q` are exactly the list-decoding fibres, and at `n = 8` the maximal fibre *is*
+> the comb family. **So "the map between occupation and modes is bosonization" is a
+> restatement of the syndrome map, whose fibre sizes are `Λ_max`. The frame names the prize;
+> it supplies nothing to attack it with — and the smallest cell already shows the crystal
+> sitting in the maximal fibre.****
+
+**The one by-product that is exact, forced, and new.** Newton's identities carry the factor
+`k` (`k·e_k = Σ_{i<k}(−1)^i e_i p_{k−i}`), so inverting them needs `1,…,q` invertible in the
+coefficient field.
+
+> **`[EXACT]` **Admissibility alone guarantees it.** `p ≡ 1 mod n` with `p` prime forces
+> `p ≥ n+1 > n > q` for any band inside the domain, so every `k ≤ q` is invertible mod `p` at
+> **every instance of the family** — no cell can fail, and the check is a one-line consequence
+> of the domain condition rather than a numerical accident (verified at `v = 4, 8, 16, 20`
+> against the least admissible prime in each case). **The condition that makes the crystal
+> exist is the same condition that makes its bosonization nondegenerate.**
+
+### R50.3 The mass ladder is the exact inverse of the ramification ladder
+
+**First, a correction of type.** `NormBound.rowEnergy n r A B` is a function of the *row* and
+the *configuration*. R35.2 gives `rowEnergy(r) ≤ gcd(r,n)·2t` with equality at block
+configurations, and `rowEnergy_coprime` gives `= 2t` exactly at the 2048 coprime rows.
+
+> **`[CORRECTED]` So "mass = the gcd spectrum" is right about the mode-dependence and silent
+> about the rest: **the mass FACTORISES**, `m = gcd(r,n) · 2t`, into a **mode label**
+> `gcd(r,n) = 2^{v₂(r)}` and a **configuration weight** `2t`. Both factors are exact at the two
+> ends (coprime rows: `gcd = 1`; block configurations: equality in the bound). The draft's
+> `m_r ∝ 2^{v₂(r)}` is the mode factor, correctly identified, with the proportionality constant
+> named.**
+
+**And now the new identity.** Put the mass ladder next to R42.1's ramification ladder
+`e₂(l) = φ(n/2^l) = 2^{19−l}` (the number of conjugates of the shell-`l` dyadic row, = the
+ramification degree of the place 2 in that row's cyclotomic subfield):
+
+```text
+   l :  0      1      2   …    10     11     12
+  m_l :  1      2      4   …  1024   2048   4096          (= gcd(r,n) at r = 2^l)
+  e₂  : 524288 262144 131072 … 512   256    128          (= φ(n/2^l))
+  ---------------------------------------------------------------------------
+  m_l · e₂(l) = 2^19 = φ(n)   at EVERY one of the 13 shells, no exceptions
+```
+
+> **`[EXACT]` **`m_l · e₂(l) = φ(n)` identically, `l = 0..12`: the mass ladder is the exact
+> multiplicative inverse of the ramification ladder.** Heavy modes are the tamely ramified
+> ones; light modes are the wildly ramified ones. This is R42.1's *"the estimate is worst
+> exactly where the arithmetic is TAMEST"* with its mechanism supplied: **depth removes
+> ramification and adds mass at exactly the same rate**, because both are powers of 2 with
+> opposite signs of exponent and the total is pinned by `φ(n)`. It is defect-free, which the
+> band-count identity of R42.2 is not.**
+
+**Why the band version has a defect, resolved.** The band multiplicities are
+`g_l = #{r ≤ q : v₂(r) = l}` (`= dyadicMult(q,l)`), and `m_l·g_l = q/2 = 2048` at
+`l = 0..11` but `= 4096` at `l = 12`.
+
+> **`[EXACT]` The pattern is `g_l = q/2^{l+1}`, which at `l = 12` demands `g_12 = ½`. **The
+> band's deepest shell is HALF-OCCUPIED** — `r = 4096` is in the band and its next odd
+> multiple `3·4096 = 12288` is not — so the count rounds `½ ↑ 1` and the sum rule doubles.
+> This is the same single defect as R42.2's `e₂(12) = 128` against `256·g_12`, and the same
+> place R37 collected its `+1` bit; **the third independent appearance, and the first with a
+> stated cause: it is a rounding artifact of the band window, not an arithmetic fact.** Note
+> the honest scope: `l = 11` is *also* band-truncated (`3·2048 = 6144 > q`) yet shows no
+> defect, because there `m_l = 2048 = q/2` makes the product right by coincidence — so the
+> defect is specific to the last shell, and the `l = 11` singleton orbit is a different
+> phenomenon (R38.5).**
+
+**Priced against physics, once.** Thirteen levels spaced by powers of 2 span a ratio `2^12`;
+the observed fermion mass range spans `~10^12`. No match is claimed, and by R50.1 there are no
+fermions to match. **Bit-gain toward the prize: 0.0000** — the identity's value is internal
+(it explains R42's defect), not evidential.
+
+### R50.4 Hadrons: the confinement mechanism stands, the constituent NUMBER is forced, and 3 is impossible here
+
+R40 banked the mechanism: `harith_conf` says no nonempty band-neutral `S` has `|S| < D`, i.e.
+*no colour-neutral singlet smaller than a block* — the MDS/Singleton bound `q+1` improved to
+`2q` for non-negative coefficients, a char-0 theorem via R38's descent, 0 counterexamples in
+12 exhaustive char-`p` cells. R50 does not re-derive it. What R50 measures is the **size**.
+
+Exhaustive char-0 search (cyclotomic-polynomial divisibility, so exact), 22 cells:
+
+```text
+   minimal |S| with Σ_{a∈S} ζ_m^{ra} = 0 for all r = 1..q   =   min{ d : d ∣ m , d > q }
+   confirmed in 22/22 cells (m = 6..36, q = 1..4), no exceptions
+```
+
+| `m` | `q` | min singlet | | `m` | `q` | min singlet |
+|---|---|---|---|---|---|---|
+| 8 | 2 | 4 | | 12 | 2 | **3** |
+| 16 | 4 | 8 | | 6 | 2 | **3** |
+| 32 | 4 | 8 | | 9, 15, 18, 24 | 2 | **3** |
+| 12 | 4 | 6 | | 30 | 4 | 5 |
+
+> **`[EXACT]` Under the **chain condition** (`m` a 2-power) the minimal singlet is
+> `d0(q) =` the least 2-power exceeding `q` — **always a power of 2**, hence `8192` at the
+> prize. So the dictionary's minimal composite has **8192 constituents**, and "hadron" is the
+> wrong noun: physical hadrons have 2 or 3. The correct noun is R40's own — the **minimal
+> neutral cluster** — and its size is an instance parameter.**
+>
+> **`[EXACT — and this is the forced consequence]` A **3-constituent** minimal singlet exists
+> **exactly** when `3 ∣ m` and `q = 2` (all six witnesses found have `3 ∣ m`; none has
+> `q ≠ 2`). Since the chain condition forces `m` to be a prime power, **baryon-like singlets
+> are impossible in any chain-condition instance** and require a domain with a place at 3.
+> **The number of constituents of a minimal composite is a residue characteristic of a place
+> of the domain** — so R43's antichain (`m = 12, q = 2` → scales `{3,4}`) is exactly the
+> smallest instance with mesons *and* baryons in one domain. This is the first time R43's
+> multi-place structure has produced a statement about the object's composites rather than
+> about `d0`'s type.**
+
+`harith_conf` is unaffected and its char-`p` status is unchanged; the above is char-0
+combinatorics about sizes, and the annealed margin `−979 461.5` bits (R40.2) still says the
+whole angle is cheap.
+
+### R50.5 Higgs: the mechanism is there, the boson is not
+
+Source, verbatim: *"the field must have a phase (also referred to as 'to be charged'). In order
+for a scalar field Φ to have a phase, it must be complex"*; the vacuum manifold is *"the circle
+of points where the magnitude of ϕ is Φ"*; and *"Spontaneously broken continuous symmetries
+(normally) produce massless excitations."* An amplitude ("Higgs") mode is the **radial**
+direction of that circle. Three independent facts of this object each remove it:
+
+```text
+   (1) the vacuum manifold is FINITE and DISCRETE — C(127,64) members, π_k = 0 for k ≥ 1
+       (R42.4). There is no circle of minima, hence no radial direction, hence no
+       amplitude/phase split, hence also NO GOLDSTONE MODE
+   (2) the order parameter is CONSERVED (Model B, banked) — a conserved density has no
+       k = 0 oscillation at all; its fluctuations are diffusive
+   (3) no non-uniform amplitude is REPRESENTABLE (R48.5): every state is 1_M normalised,
+       so an "amplitude fluctuation" has no state to be
+```
+
+> **`[KILL]` **The Higgs boson of this model does not exist**, and the kill is triple —
+> geometric (no continuous symmetry to break), dynamical (conserved order parameter), and
+> kinematic (no non-uniform states). The draft's *"Condensed-matter physics calls the amplitude
+> oscillation of an order parameter the Higgs mode — literally"* is true of a complex order
+> parameter with a `U(1)`; ours is a **real, conserved, discretely-valued** condensate
+> fraction.**
+>
+> **`[EXACT — what survives]` The **mechanism** survives intact and is banked: the gap exists
+> *because* the condensate exists (the anchoring gap; the support gap of the condensed-matter
+> face). So the honest sentence is **"a Higgs mechanism without a Higgs boson"** — mass
+> generation by condensation, with no amplitude excitation to quantise. And the vev row of
+> DEEP's constants map (*"Higgs vev ↔ condensate fraction 63/63.5"*) is unaffected: a vev is
+> a value, not a mode.**
+
+### R50.6 Photon: both candidates die, and one constant is booked three times
+
+**Candidate (ii), the central `U(1)`.** DEEP's constants map already assigns it: *"Planck
+constant ħ | the Weyl commutator phase `2π/n`"* — which is the standard reading (the
+noncommutativity parameter `θ` of the quantum/fuzzy torus, `UV = e^{2πi/n}VU`, is the object
+that plays `ħ`).
+
+> **`[KILL]` The central `U(1)` is **already spent**. Assigning it to the photon as well is a
+> double-booking of one number in one model. And there is a third booking: R54's draft says
+> *"The model's bare `U(1)` coupling is forced: the elementary Weyl commutator phase `2π/n`"*.
+> **One phase cannot be `ħ`, the photon, and the coupling.** Only the `ħ` reading has a
+> standard referent; **the coupling reading is withdrawn** (a gauge coupling is the phase of a
+> Wilson line per unit flux, not the commutator of the two Weyl generators), which weakens
+> R54's row (c) — the *log running* argument there does not depend on it and stands.**
+
+**Candidate (i), the 2048 coprime rows.** They are the Galois orbit of row 1, with
+`rowEnergy = 2t` exactly (`rowEnergy_coprime`) and `gcd = 1` — the lightest rung of R50.3's
+ladder.
+
+> **`[KILL]` A single Galois orbit with exactly equal energies is a **degenerate level** — a
+> symmetry multiplet — and R40.3 already settled that Galois is a *symmetry*, not an
+> interaction: *"a symmetry has no coupling and cannot be one side of a hierarchy"*. Three
+> further mismatches, each fatal on its own: the sector is **not massless** (`2t > 0`; the only
+> zero mode is `r = 0`, which is `|M|` = the conserved charge, excluded from the band); it has
+> **2048 states**, not 2 polarisations; and the source defines a gauge boson as *"the force
+> carrier for elementary fermions"* — **R50.1 removed the fermions.** There is no connection,
+> no local gauge symmetry (R40.5: one interaction, one symmetry, every coefficient `1`), and
+> hence no gauge field.**
+>
+> **`[VERDICT]` **The model has no photon.** What it has is a flat 2048-fold degenerate lowest
+> mass level, which is a statement about the Galois action and is banked as such.**
+
+### R50.7 Neutrino: the tension is real, the repair has a theorem behind it, and the name still does not fit
+
+The draft flags its own problem: *"'killed by the fold' may be too sterile"*, and proposes
+boundary-only interaction. That proposal has an exact referent this queue produced.
+
+> **`[REPAIR]` The odd sector is **not** sterile. R39.7: *at blowup 2 the constraint sector =
+> the ODD sector R35's fold discards.* So the anti-symmetric half is precisely where a STARK's
+> **AIR constraints** live — it carries the computation's constraint content, is invisible to
+> the radial channel, and is exactly what boundary verification reads. The draft's guessed
+> resolution ("interacts only at the boundary") is the right one and it is a theorem-adjacent
+> statement, not a hope. Add R45's spectral coordinate: the odd sector is the span of the
+> Fourier operator's **imaginary** eigenvectors (`±i√n`), and R40's algebraic one: it is the
+> sector that is **not a function ring** (no unit). One sector, four exact descriptions.**
+>
+> **`[VOCAB]` The particle name still does not fit, for a reason the repair sharpens: this
+> sector is annihilated **within one tick** (`T*T = 2·P_even`, R35). A mode with a lifetime of
+> less than one fold does not propagate; neutrinos cross galaxies. And by R50.1 there is no
+> lepton to be. Keep the exact content, drop the noun.**
+
+Consistency check with R45's correction, since the handoff flagged it as a required input: the
+ladder kernel sits in `E_{+√n}` with multiplicity 2 (R45.3), i.e. **in the even sector** — so
+the ladder excitations are on the surviving side and are *not* in the "neutrino" sector. Had
+the kernel carried `−√n` as R15.4 originally recorded, it would still be even; had it carried
+`±i√n` it would have been odd and this section would contradict R45.2. It does not.
+
+### R50.8 What changed
+
+```text
+   ADDED  [EXACT] the model has NO FERMIONIC SECTOR, at three levels: non-negative
+                  amplitudes (R48.5), the odd component of the governing sum identically 0
+                  (banked note), composites are exact bosons ((−1)^D = +1). multiplicity ≤ 1
+                  is HARD-CORE exclusion, not Fermi statistics
+   ADDED  [EXACT] m_l · e₂(l) = φ(n) = 2^19 identically at all 13 shells — the mass ladder
+                  is the exact multiplicative INVERSE of R42's ramification ladder; heavy
+                  = tamely ramified, which supplies the mechanism for R42.1's observation
+   ADDED  [EXACT] the band sum rule m_l · g_l = q/2 and its UNIQUE defect at l = 12, with
+                  the cause named: the pattern demands g_12 = ½, so the band's deepest
+                  shell is HALF-OCCUPIED and the count rounds up. Third appearance of the
+                  l = 12 defect, first with a cause
+   ADDED  [EXACT] minimal band-neutral singlet size = min{d : d ∣ m, d > q}, exhaustive in
+                  22 cells; 2-power under the chain condition (8192 at the prize)
+   ADDED  [EXACT] 3-constituent singlets exist exactly when 3 ∣ m and q = 2 ⟹ BARYONS ARE
+                  IMPOSSIBLE in any chain-condition instance; constituent number is a
+                  residue characteristic of a place (first composite-level consequence of
+                  R43's antichain)
+   ADDED  [EXACT] admissibility alone makes Newton's identities invertible: p ≡ 1 mod n ⟹
+                  p > n > q, so 1..q are invertible mod p at every instance
+   ADDED  [EXACT] the bosonization map is bijective at full mode count (= the DFT) and
+                  invertible in the sparse regime (t ≤ q modes recover a t-set); its
+                  band-regime fibres ARE Λ_max, and at n = 8 the maximal fibre is the comb
+                  family. The frame names the prize and supplies no attack
+   ADDED  [EXACT] rowEnergy factorises: mass = gcd(r,n) · 2t = (mode label)(configuration
+                  weight), exact at both ends
+   KILLED         the fermion row (the draft's only [EXACT]-tagged matter row)
+   KILLED         Higgs = amplitude mode, on three independent grounds; what survives is a
+                  Higgs MECHANISM with no Higgs BOSON
+   KILLED         both photon candidates; the model has no photon (no connection, no local
+                  gauge symmetry, and by R50.1 no fermions for a carrier to serve)
+   CORRECTED      "occupation ↔ modes = Newton's identities": that map is the DFT (linear,
+                  banked); Newton relates modes ↔ LOCATOR (nonlinear = Berlekamp–Massey)
+   CORRECTED      2π/n is booked three times (ħ, photon, bare U(1) coupling) — only the ħ
+                  reading has a referent; the coupling reading is WITHDRAWN (weakens R54's
+                  row (c) premise; the log-running argument itself stands)
+   CORRECTED      "hadron" as a noun: the object is the minimal neutral cluster and its size
+                  is 8192 at the prize
+   REPAIRED       the neutrino tension: the odd sector is R39's AIR CONSTRAINT sector at
+                  blowup 2 — radially sterile, boundary-active — with the name kept [VOCAB]
+   [VOCAB]        bosonization: a level shift (operator vs coordinate); the 1-D hypothesis
+                  is the one hypothesis we satisfy (R41.2: one circle, twenty scales)
+```
+
+**The finding, in one sentence.** The particle dictionary has exactly one row tagged `[EXACT]`
+in the matter column and that row is the one that fails — `multiplicity ≤ 1` is hard-core
+exclusion, not Fermi statistics, and this object provably has **no fermionic sector** (its
+states are non-negative, its governing sum's odd part vanishes identically, its composites are
+exact bosons) — so the quark, lepton and force-carrier rows lose their referents at once; what
+is left is a purely bosonic spectrum, and it is sharper than the draft: the mass ladder is the
+**exact multiplicative inverse of the ramification ladder** (`m_l·e₂(l) = φ(n)` at all 13
+shells, which explains why the estimate is worst where the arithmetic is tamest), the band's
+version of that sum rule has its one defect at `l = 12` because **the band's deepest shell is
+half-occupied** (third sighting, first cause), the minimal neutral cluster has `min{d ∣ m,
+d > q}` constituents so **baryon-sized singlets require a place at 3** and are impossible under
+the chain condition, and the Higgs and photon rows close as *mechanism without boson* and *no
+photon at all*.
