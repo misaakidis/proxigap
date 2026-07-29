@@ -169,7 +169,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY`, `ST.WEIL.CENTRAL.MEASURED`, `TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`, `LOCALITY.LEMMA.DOUBLE.COUNT`, `WEIL.COMPLETE.SQUARE.THM`, `GAUSS.TWOPOW.CLOSED.THM`, `DELSARTE.LP.ROUTE.CLOSED`, `MCA.SEPARATE.RADII.VERBATIM` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/Locality.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `Proxigap/Domain/Weil.lean`, `experiments/delsarte_r_ladder.py`, `experiments/pte_pair_census.py`, `experiments/st_modular_relations.py` | `experiments/r13_collapse_criterion.py` |
+| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY`, `ST.WEIL.CENTRAL.MEASURED`, `TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`, `LOCALITY.LEMMA.DOUBLE.COUNT`, `WEIL.COMPLETE.SQUARE.THM`, `GAUSS.TWOPOW.CLOSED.THM`, `DELSARTE.LP.ROUTE.CLOSED`, `MCA.SEPARATE.RADII.VERBATIM`, `HARITH.LINE.NO.CRYSTAL.MEASURED` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/Locality.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `Proxigap/Domain/Weil.lean`, `experiments/delsarte_r_ladder.py`, `experiments/pte_pair_census.py`, `experiments/st_modular_relations.py`, `experiments/twisted_move_structured_v.py` | `experiments/r13_collapse_criterion.py` |
 
 ### conjecture
 

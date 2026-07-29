@@ -5324,6 +5324,17 @@
       "object": "Lambda_max",
       "track": "rigidity",
       "edges": []
+    },
+    "HARITH.LINE.NO.CRYSTAL.MEASURED": {
+      "id": "HARITH.LINE.NO.CRYSTAL.MEASURED",
+      "statement": "THE NO-CRYSTAL READING OF harith_line CONFIRMED UNDER ADVERSARIAL DIRECTION (R19.1, experiments/twisted_move_structured_v.py + results, checkpointed): at n = 16 and 32, primes 193 and 12289, for EVERY structured direction v = σ(f₂) tested (unions of μ_D-cosets, single coset, block+defect, random control, D ∈ {2,4,8}): the λ = 0 twisted-move fibre is EXACTLY B(B−1) = 12 in every cell, the λ ≠ 0 max never exceeds 6 and never exhibits block-orbit structure (verified as a fraction of the full fibre against the D₀ = d0(q) classification; an early false positive from using f₂'s own D instead of D₀ was caught and fixed pre-run), and the D = D₀ degeneracies are exactly as predicted. CONSEQUENCE: harith_line is a pure-gas statement even against adversarial f₂ — the list challenge budgets annealed + crystal (123.17 of 128 bits), the MCA challenge budgets annealed + log₂|F| with NO crystal term; the two grand challenges provably budget different mechanisms, upgrading R18.6's answer to the paper's §5 from arithmetic to mechanism with the adversarial case closed. ALSO recorded from the same round: the builder's walk-back (the Frenkel-puzzle framing was over-built; R13's p^{−q} already predicted the split; the deciding-cell measurement stands) and the identified unexplored residue — pairSep is necessary-not-sufficient (89/350 witnesses carry eligible primes with no actual collision; the governing constraint unexamined)",
+      "status": "MEASURED",
+      "home": "experiments/twisted_move_structured_v.py",
+      "home_anchor": "structured",
+      "object": "delta_star",
+      "track": "census",
+      "emp_flag": true,
+      "edges": []
     }
   }
 }

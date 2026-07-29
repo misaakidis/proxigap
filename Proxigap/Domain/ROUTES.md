@@ -5733,3 +5733,26 @@ program should pivot to refutation.
   the prize — and (ii) a complete machine-checked map of why the prize point is
   exactly one grid step past every known method. Both are worth having; neither
   is the prize.
+
+### R19.1 Structured-v verdict: the no-crystal reading of harith_line CONFIRMED (builder, 2026-07-29)
+
+experiments/twisted_move_structured_v.py, all cells checkpointed, n = 16
+and 32, primes 193 and 12289, every structured direction tested (unions
+of μ_D-cosets, single coset, block+defect, random control, D ∈ {2,4,8}):
+fibre(0) = 12 exactly in EVERY cell (the reasoner's B(B−1) reproduced);
+the λ ≠ 0 max never exceeds 6 and never shows block-orbit structure
+(checked as a fraction of the full fibre against the D₀ = d0(q)
+classification — an early false positive from using f₂'s own D was
+caught and fixed pre-run); the D = D₀ degeneracies are exactly as
+predicted. **harith_line is a pure-gas statement under adversarial
+direction: the two grand challenges provably budget different
+mechanisms.** Also: the v7_q2/q3 census process died at ~3h to a
+container-level interruption (not OOM); prior cells safely checkpointed;
+not restarted — the R13 falsifier for those two cells remains honestly
+undone. And a walk-back recorded: the builder's original Frenkel-puzzle
+framing was over-built — R13's p^{−q} scaling already predicted the
+v5_q7 vs v6_q3 split (the deciding-cell measurement stands; the
+'unresolved puzzle' framing does not). The genuinely underexplored
+residue: pairSep is necessary-not-sufficient (89/350 witnesses carry
+eligible primes where no collision occurs) — the further arithmetic
+constraint governing ACTUAL collision is unexamined.
