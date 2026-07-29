@@ -7881,3 +7881,33 @@ R36's `15.4943 bits at orbit 12` is correct **for the hypothesis as stated in Le
 the mechanism, the wall is **`14.9943` bits at orbit 11**. R36's two conclusions are
 untouched: `v₂` is still a Galois invariant, and the coprime re-basing is still both
 impossible and worth ≤ 6 bits against a wall that remains ≥ 14.99.
+
+---
+
+## R37-AMENDMENT — the band count as a theorem falsified R37's formula off the prize (2026-07-29, filed by orchestrator from the #75 formalization)
+
+Formalizing `card_band_dyadic_values` (commit `b6ab429`) falsified R37's
+per-row formula in general: the second factor is the number of **odd** `u`
+with `2^l·u ≤ q`, which is `⌈⌊q/2^l⌋/2⌉`, **not** `⌈q/2^{l+1}⌉`. Smallest
+counterexample `q = 5, l = 1` (formula says 2 admissible odd rows, truth is
+1); 419 disagreements for `q < 200`. The two agree exactly when `2^l ∣ q`
+(`dyadicMult_eq_ceil_of_dvd`) — which holds at every row of the prize band
+`q = 4096`, so **every number R37 banked stands where R37 used it**: the
++1 bit at `l = 12`, the +0.5000-bit wall move, 14.9943 at orbit 11.
+`dyadicMult` is redefined to the honest count in `Multiplicity15.lean` and
+its arithmetic re-proved.
+
+Diagnostic, third species in the family: R37's own rule was "price from the
+formula, not the prose" — and its formula was itself a hand count that a
+theorem falsified. The ladder is now explicit: **prose < formula < theorem;
+price from the highest rung available, and when a count gates Lean work,
+prove the count first** (which is exactly why #74/#75 refused to thread an
+unproved count, and why the error was caught at zero cost to the spine).
+
+Bonus from the threading: `orbit_rigid_of_norm_lt_dyadic` DROPS the old
+side condition `2^k(2·M k − 1) ≤ q` (it *was* the undercount), and the
+per-row audit discharges `hmult` from the band collision instead of assuming
+it — one fewer named hypothesis than `orbit_rigid_of_mult_of_norm_lt`.
+Unchanged, both fences: at the prize the audit overshoots by 12.0004 bits in
+`K`-units against a refinement capped at 1 bit; still the honest wall, not a
+path through it.
