@@ -125,7 +125,7 @@ mindmap
         ■ BEYOND.JOHNSON.TWO.LEMMAS.SHORT
         ■ COMMUTANT.GROUPOID.THM
         ▨ COUNTING.FRAME.UNGATED.LP.LIVE
-        ■ FOLDTRANS.INDUCTION.DEGENERATE
+        ■ CRYSTAL.FRACTION.NEVER.INTEGRAL
     the bridge
       compressor reading
         ✗ OBJ.SIGMA.HASH
@@ -229,7 +229,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM`, `GALOIS.BAND.ORBIT.UNGATED`, `VACUUM.CRYSTAL.CHAR0.THM`, `R15.CONFIRMED.FIRST.CONTACT`, `TIGHT.ESTIMATE.WALL.MODE12`, `COUNTING.FRAME.UNGATED.LP.LIVE`, `RIGIDITY15.THM`, `MULTIPLICITY15.THM`, `SINGLEROW.MULTIPLICITY.THEOREM`, `HARITH.IS.FIBRE.TRANSITIVITY`, `SVN.FINITE.THM`, `FOLDTRANS.INDUCTION.DEGENERATE`, `COMMUTANT.GROUPOID.THM`, `LIT.COSET.CONFIRMED.NO.PRIOR.ART`, `PHASE.PLANE.BEYOND.JOHNSON`, `BEYOND.JOHNSON.TWO.LEMMAS.SHORT`, `KSV.LEVER.RETRACTED.TWICE` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/Commutant.lean`, `Proxigap/Domain/Multiplicity15.lean`, `Proxigap/Domain/PhasePlane.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Rigidity15.lean`, `Proxigap/Domain/RigidityBridge.lean`, `Proxigap/Domain/StoneVonNeumann.lean`, `Proxigap/univ/Vacuum.lean` | `experiments/r15_galois_multiplicity.py`, `experiments/r16_flatness_audit.py`, `experiments/r20_valuation_profile.py`, `experiments/r21_fold_trans_ladder.py`, `experiments/r22_phase_plane.py` |
+| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM`, `GALOIS.BAND.ORBIT.UNGATED`, `VACUUM.CRYSTAL.CHAR0.THM`, `R15.CONFIRMED.FIRST.CONTACT`, `TIGHT.ESTIMATE.WALL.MODE12`, `COUNTING.FRAME.UNGATED.LP.LIVE`, `RIGIDITY15.THM`, `MULTIPLICITY15.THM`, `SINGLEROW.MULTIPLICITY.THEOREM`, `HARITH.IS.FIBRE.TRANSITIVITY`, `SVN.FINITE.THM`, `FOLDTRANS.INDUCTION.DEGENERATE`, `COMMUTANT.GROUPOID.THM`, `LIT.COSET.CONFIRMED.NO.PRIOR.ART`, `PHASE.PLANE.BEYOND.JOHNSON`, `BEYOND.JOHNSON.TWO.LEMMAS.SHORT`, `KSV.LEVER.RETRACTED.TWICE`, `CRYSTAL.FRACTION.NEVER.INTEGRAL` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/Commutant.lean`, `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/Multiplicity15.lean`, `Proxigap/Domain/PhasePlane.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Rigidity15.lean`, `Proxigap/Domain/RigidityBridge.lean`, `Proxigap/Domain/StoneVonNeumann.lean`, `Proxigap/univ/Vacuum.lean` | `experiments/r15_galois_multiplicity.py`, `experiments/r16_flatness_audit.py`, `experiments/r20_valuation_profile.py`, `experiments/r21_fold_trans_ladder.py`, `experiments/r22_phase_plane.py` |
 
 ### the bridge
 

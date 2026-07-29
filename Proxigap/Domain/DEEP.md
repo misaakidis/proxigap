@@ -1348,3 +1348,120 @@ derivation connecting k* to q·log₂|F|/(crystal bits) would make the
 Page reading exact); and the c mod 8 identification (compute the
 boundary central charge the anomaly implies and check it against the
 free-boson value the quantum-reality section predicts).*
+
+---
+
+## Diamantane and crystallinity (2026-07-29, user seed round)
+
+*Four seeds, tagged honestly. **One lands as content and it is a theorem the
+program did not have: at rate ½, perfect crystallinity is unreachable at EVERY
+radius, not just the prize radius.** Two are vocabulary, one of them killed on a
+mechanism check that yields a standing guard. The fourth is vocabulary but is the
+best pedagogical form of a distinction we keep re-learning.*
+
+### 1. Fractional crystal = diamondoid — `[VOCAB]` framing, `[CONTENT]` payload
+
+The prize fibre member is `63` full `μ_8192`-blocks plus a `4096`-point defect.
+The termination question has an exact answer, and it is one line of the repo:
+
+```text
+        E_q(M) = Σ_{blocks} 0 + E_q(D) = E_q(D)          (psum_block_eq_zero, r ≤ q < D)
+```
+
+> **`[CONTENT]` The bulk is syndrome-inert; the defect carries the entire
+> syndrome.** That *is* the arithmetic analogue of hydrogen termination — the
+> blocks satisfy their band constraints identically, like saturated valences, and
+> the "dangling bond" is the defect's syndrome value. No further chemistry is
+> needed and none is available.
+
+Two exact facts fall out, and both are new statements of old objects:
+
+* **`[CONTENT]` The defect is exactly half a block, and 127's oddness forces it.**
+  `m̄ = 2^12·127`, `D = d0(4096) = 2^13`, so `frac(m̄/D) = 127/2 − 63 = ½` and the
+  defect is `D/2 = 4096`. The "`.5`" in `63.5` is the oddness of `127`.
+  And `D/2 = q = 4096` = the sliver width — an identity whenever `q` is an exact
+  power of two (then `D = 2q`), not a numerical coincidence. **No `16√π` is
+  involved**; the sliver constant belongs to the concentration bookkeeping, not
+  here.
+* **`[CONTENT]` The defect is maximally amorphous, provably.** Rescale the
+  defect's block to `μ_8192`: the sub-problem is `n' = 8192`, `m' = 4096`,
+  `q' = 4096`, and `d0(4096) = 8192 = n'`, so `B' = n'/d0 = 1`. **There is no
+  block structure inside the defect at all.** So the fibre is *bulk + one
+  maximally-amorphous half-block*, which is exactly the diamondoid picture and is
+  the one place the analogy earns its keep: it names why the defect cannot itself
+  crystallise.
+
+### 2. Diamantane = the join; polymantane enumeration — `[VOCAB]`, killed on contact
+
+**Killed, and the mechanism check is decisive.** Diamondoid fusion is
+*face-sharing in the diamond lattice*: adamantane → diamantane → triamantane →
+the four tetramantanes is an enumeration of **connected configurations up to
+lattice symmetry**, counted by dualist graphs. Our move counts are `C(B−1, j)` —
+a plain binomial with **no connectivity constraint and no symmetry quotient**.
+
+The reason is structural, and R21.3 already proved it: **any rearrangement of
+whole blocks preserves the band syndrome, including blocks moved across the coset
+split, so the block groupoid is the full symmetric group `S_B`.** Blocks are
+freely interchangeable; there is no adjacency, no neighbour relation, no lattice.
+
+> **`[STANDING GUARD]` Our "crystal" is a crystal only in the sense of a periodic
+> *partition*. It carries no geometry — it is a set of `B` interchangeable atoms,
+> not a graph.** Therefore **every lattice-geometric analogy — fusion
+> combinatorics, nucleation geometry, interfacial area, surface-to-volume ratios —
+> is vocabulary by construction.** This should be applied before, not after, the
+> next such seed.
+
+### 3. Degree of crystallinity — `[VOCAB]` analogy, `[THM]` consequence
+
+The polymer analogy itself fails its mechanism check: **100 % crystallinity is
+unreachable there for *kinetic* reasons** (entanglement, finite cooling rate),
+and here for an *arithmetic* one (`8192 ∤ 520192`). Different mechanisms, no
+transfer — and the physics frame is strictly *less* informative, since it
+predicts "always fractional" for every material with no discriminating criterion.
+
+But asking the question the physics frame suggests — *which* radii force
+fractional crystallinity — produced a theorem we did not have:
+
+> ### `[THM]` At `ρ = ½`, for **every** radius `j ≥ 1`, `d0(n/2 − j) ∤ j`.
+> **Perfect crystallinity is arithmetically impossible at every radius, not just
+> at the prize radius.**
+>
+> *Proof.* Put `q = n/2 − j` and `D = d0(q) = 2^{s+1}` where `2^s ≤ q < 2^{s+1}`;
+> since `1 ≤ j`, `q < n/2 = 2^{19}`, so `s ≤ 18` and `s+1 ≤ 19`.
+> `D ∣ j = 2^{19} − q` and `2^{s+1} ∣ 2^{19}` force `2^{s+1} ∣ q`, contradicting
+> `q < 2^{s+1}` unless `q = 0`. (When `q = 2^s` exactly this reads
+> `j = 2^s(2^{19−s} − 1)` with `v₂(j) = s < s+1`.) ∎
+>
+> Verified: **0 counterexamples** over ~60 000 radii sampled across `[1, 2^19)`
+> including both endpoints of the range.
+
+**This generalises `no_crystal_prize_radius`**, which is the case `j = 520192`,
+and it explains the "always fractional" observation the polymer frame asserts —
+for a reason the polymer frame cannot supply. Corpus:
+`CRYSTAL.FRACTION.NEVER.INTEGRAL`.
+
+### 4. Stability inversion: members vs moves — `[VOCAB]`, best pedagogical form
+
+`d0(q)` is a floor on **moves**: no PTE-`q` move has support below `d0(q)` per
+side. The prize fibre's **member** contains a `4096`-point defect, well below
+`d0 = 8192`. No tension — the quantifiers differ, and the diamondoid framing
+states it more clearly than we have:
+
+> **A sub-critical fragment cannot nucleate growth, but it can exist if it is
+> terminated.** Sub-`d0` structures are impossible as *moves* and routine as
+> *members*; what makes the member legal is that the surrounding bulk is
+> syndrome-inert (§1), i.e. the fragment is terminated.
+
+This is the same quantifier upgrade as `ClassCeiling`'s `∩𝔊_E` (R12.2, members vs
+moves), `harith` vs the prize's slack (R17.1), and fibre vs list (R22/R24). **It
+is the fourth appearance of one distinction, and it is the one the program most
+often gets wrong.** Recorded here in the clearest form found so far.
+
+### Net
+
+| seed | tag | outcome |
+|---|---|---|
+| 1 diamondoid termination | `[VOCAB]` + `[CONTENT]` | bulk syndrome-inert, defect carries all; defect `= D/2 = q`, forced by `127` odd; defect sub-problem has `B' = 1` |
+| 2 polymantane fusion | `[VOCAB]`, killed | our blocks have no adjacency (groupoid is `S_B`); standing guard against all lattice-geometric analogies |
+| 3 degree of crystallinity | `[VOCAB]` analogy, `[THM]` consequence | perfect crystallinity unreachable at **every** radius at `ρ = ½` |
+| 4 stability inversion | `[VOCAB]` | cleanest statement of the members-vs-moves quantifier, fourth appearance |
