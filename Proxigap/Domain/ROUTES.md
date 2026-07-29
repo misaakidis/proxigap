@@ -8169,3 +8169,332 @@ shell-independent — one explanation owed, not thirteen.
                                                   annealed-accounting fact into a claim
                                                   about where the difficulty lives
 ```
+
+*(stub verdict table above; body follows)*
+
+### R39.1 What was already banked — and the one new corollary
+
+**Grep before the sweep (standing rule), and it paid.** The AIR↔crystal bridge is not
+new work: `notes/air_spacetime_crystal.md` (2026-07-22, five independent sources
+verified, plus a §7 self-correction) already establishes, at `[EXACT]`:
+
+```text
+   trace domain ⟨g⟩ of order T = a 1-D multiplicative lattice; clock index = exponent of g
+   "next row" = x ↦ g·x  = the unit translation          (source-verified)
+   w registers            = the motif inside one cell
+   uniform transition     = discrete translation invariance (UNBROKEN — so "time crystal"
+                            is a MISNOMER; the correct label is TEMPORAL LATTICE)
+   boundary/assertion     = surface termination (the two capped faces)
+   LDE to order n         = embedding into the code crystal μ_n, index n/T = 1/rate
+   ⟹ the STARK stack is TWO NESTED CRYSTALS, ⟨g⟩ ⊂ μ_n at index 1/rate
+```
+
+R39 claims **no credit** for any of that. What R39 adds is one corollary the note could
+not have seen (it predates the fold-tower column), and it is exact:
+
+> **`[EXACT]` At the prize's rate `1/2` the blowup is `2`, so `T = 2^19` and the trace
+> domain is the unique subgroup of that order — which is `μ_{n/2}`, i.e. **shell 1 of the
+> fold tower**, and set-theoretically the *image of the fold map* `x ↦ x²` (the squares of
+> `μ_n` are its index-2 subgroup). The 20-shell radial tower is therefore the iterated
+> decimation of the computation's own clock: shell `l` is the trace domain of a STARK at
+> blowup `2^l`.**
+
+Scope, stated: this is a statement about *the prize's parameters*. Deployed blowups are
+2–8, which places the trace domain at shell `log₂(blowup)` — still on the tower, just not
+always at rung 1. It does **not** say the LDE inverts the fold: the fold pushforward is
+2-to-1 on functions and the LDE is low-degree interpolation. Their exact relation is
+R39.2's punchline.
+
+### R39.2 "Constraints as band conditions" — KILLED, and exactly one of the STARK's two conditions is a band condition
+
+The pre-registered contact conflated two different algebraic conditions imposed on the
+same domain `μ_n`. Separating them is the round's main arithmetic.
+
+**The lemma.** For `H ≤ G` finite abelian and `f : G → F` (with `|H|` invertible),
+
+```text
+     Σ_{h∈H} f(h)·ψ(h)^{-1}  =  |H| · Σ_{χ ∈ Ĝ, χ|_H = ψ}  f̂(χ)      for each ψ ∈ Ĥ
+  ⟹  f|_H ≡ 0   ⟺   the PUSHFORWARD of f̂ along Ĝ ↠ Ĥ vanishes identically.
+```
+
+So "vanishes on the trace subdomain" is `|Ĥ| = T` conditions, **each of which sums
+`B = n/T = blowup` Fourier coefficients**. Compare R33's band condition, which *deletes
+individual modes* — a coordinate subspace of the character basis. These are different
+species of linear condition, and the difference is exactly the blowup:
+
+> **`[THM-shape]` `f|_H ≡ 0` is a band condition in R33's sense (a coordinate subspace of
+> the character basis) **iff `B = 1`**, i.e. `T = n`: rate 1, no blowup, no FRI, no proof
+> system. For every `B > 1` it is a kernel-of-mode-SUMS condition, not a
+> deleted-modes condition.**
+
+Verified by exact linear algebra over `F_ℓ` with `μ_n ≤ F_ℓ^×`
+(`experiments/r39_air_band.py`), 11 cells including non-2-power `n`:
+
+| `n` | `T` | blowup | rank(vanish) | rank(pushforward) | same row space | coordinate subspace |
+|---|---|---|---|---|---|---|
+| 8 | 4 | 2 | 4 | 4 | ✓ | ✗ |
+| 12 | 6 | 2 | 6 | 6 | ✓ | ✗ |
+| 12 | 4 | 3 | 4 | 4 | ✓ | ✗ |
+| 16 | 8 | 2 | 8 | 8 | ✓ | ✗ |
+| 16 | 2 | 8 | 2 | 2 | ✓ | ✗ |
+| **16** | **16** | **1** | 16 | 16 | ✓ | **✓** |
+| 18 | 9 | 2 | 9 | 9 | ✓ | ✗ |
+| 20 | 10 | 2 | 10 | 10 | ✓ | ✗ |
+| 24 | 8 | 3 | 8 | 8 | ✓ | ✗ |
+
+**And now the clean split, which is the round's sharpest sentence.** The STARK imposes
+*two* algebraic conditions on `μ_n`, and exactly one of them is a band condition:
+
+> **`[EXACT]` LOW-DEGREENESS **IS** a band condition — the LDE image is
+> `{f : f̂ supported on {0,…,T−1}}`, band `R = {T,…,n−1}`, a coordinate subspace, and this
+> is the condition FRI tests. AIR CONSTRAINT SATISFACTION **IS NOT** — it is the kernel of
+> the fold pushforward. The pre-registered contact attached the crystal frame to the wrong
+> one of the two.**
+
+**Two consequences worth their own lines.**
+
+**(a) At blowup 2 the constraint sector is exactly the sector R35 proved the machine
+throws away.** With `n = 2T` the pushforward has two-element fibres `{j, j+T}`, so its
+kernel is `{f̂ : f̂(j) = −f̂(j+T)}` — the **anti-symmetric sector**. Verified at
+`T = 2,4,8,16`: `dim ker = T` and the antipodal-antisymmetric basis spans it exactly.
+
+> **`[EXACT]` At the prize's rate, AIR constraint satisfaction lives in the ODD sector —
+> the half that R35's fold discards (`T*T = 2·P_even`, `ker T =` odd). The machine's
+> radial dynamics keeps precisely the sector its constraints do *not* live in.**
+> *Fence, stated because it is easy to overclaim:* R35's `T` is the **domain-side**
+> pushforward along `x ↦ x²`; ours is the **frequency-side** pushforward along `Ĝ ↠ Ĥ`.
+> They are the same operator shape read on dual sides of a self-dual group — Pontryagin-
+> conjugate, not literally equal, and no domain-side identity is claimed.
+
+**(b) The last-row exclusion is what decouples "satisfies the AIR" from "band-limited",
+and the decoupling is quantitative.** Take the smallest honest case, a uniform *linear*
+one-register AIR `f(g·x) = λ·f(x)`:
+
+```text
+   imposed on ALL of ⟨g⟩ (cyclic closure):  λ^T = 1 forced;  solution space dim 1;
+       solutions are EXACTLY the characters of ⟨g⟩ — the constraint IS a spectral selection
+   imposed on ⟨g⟩ minus the last row (the DEPLOYED divisor (X^T−1)/(X−g^{T−1})):
+       solution space dim 1 for EVERY λ ∈ F^× (f(0) free, then propagated);
+       band-limited only when λ^T = 1
+```
+
+Verified at `T = 4, 6, 8, 12` (dim 1 in the closed case exactly on the `T` values with
+`λ^T = 1`, dim 0 otherwise; dim 1 in the open case for all `ℓ−1` values of `λ`).
+
+> **`[EXACT]` The fraction of transition rules whose deployed solution is band-limited is
+> exactly `T/(p−1)`. At the prize that is `2^19/(p−1) ≈ 2^{−237}`.** The "surface
+> termination" that `air_spacetime_crystal.md` §2 identified as the AIR's boundary faces is
+> precisely what takes the constraint system out of the band category — a `2^{−237}`
+> departure, not a rounding error.
+
+**A candidate reading, tagged and not banked.** The information content of a deployed AIR
+sits entirely in its boundary datum (the open-case solution space is 1-dimensional,
+parametrized by `f(0)` = the input), which rhymes with R34's *"disorder is in the boundary
+condition, not the couplings."* `[VOCAB]` until someone produces an exact statement
+relating the two boundaries; the rhyme is a rhyme.
+
+### R39.3 The second `(G,R,H)` instance — exact, and worth zero
+
+The instance exists and the dictionary is clean. `G = ⟨g⟩ ≅ ℤ/T`; protected objects are
+*traces* `f : G → F` rather than set indicators, and R33's admissibility criterion
+transfers **verbatim** because an `H`-periodic `f` has spectrum in `H^⊥` exactly as a union
+of `H`-cosets does:
+
+| R33 object on `μ_n` | AIR object on `⟨g⟩` | tag |
+|---|---|---|
+| domain `G` | the trace domain, `T` = trace length | `[EXACT]` |
+| band `R ⊆ Ĝ` | for a linear AIR with matrix `A`: the COMPLEMENT of `spec(A)` | `[EXACT]`, linear case |
+| admissibility `R ∩ H^⊥ = ∅` | same criterion, same proof | `[EXACT]` |
+| crystal at level `H` = unions of `H`-cosets | traces **periodic in time** with period `[G:H]` — i.e. **loop computations** | `[EXACT]` |
+| crystal scale `d0` | the **minimal loop period** compatible with the constraints | `[EXACT]` |
+| sporadics / the gas | aperiodic executions | `[VOCAB]` |
+
+**And the kill.** In every deployed instance `T` is a 2-power — `T ∣ p−1` with large
+2-adic valuation *is* the design criterion for STARK-friendly primes (Goldilocks, BabyBear,
+KoalaBear, M31). So `G` is cyclic of 2-power order, the chain condition holds, and:
+
+> **`[EXACT]` The AIR instance is in the SAME SPECIES as `μ_n`. It provides **no**
+> independent test of §14 B2's classification conjecture. The missing experiments there are
+> still the non-chain `G` instances and the `ε`-biased census (#62); the AIR link cannot
+> supply them — and the reason it cannot is R33's own invoice: explicitness + FFT forces
+> the chain condition, so engineering already exhausted the species before we arrived.**
+
+That is a real finding and it is negative in the useful direction: it says the universal
+theory's classification gap cannot be closed by looking harder at deployed systems.
+
+### R39.4 FRI soundness and the vicious circularity — the hazard is a THEOREM, and it has a 2×-query escape
+
+R29 named the hazard as a practitioner's caution. It is more than that.
+
+**(i) The dependency is certified.** BCHKS, *On Proximity Gaps for Reed–Solomon Codes*
+(Nov 2025; abstract read at source this round, §-level audit already in
+`notes/audit_TR25-169.md`), Thm 1.9: *improved proximity gaps imply improved bounds for
+their list-decodability* — so *"improved bounds on the list-decoding radius of Reed–Solomon
+codes is a prerequisite for any new proximity gaps results beyond the Johnson radius."*
+
+> **`[THM, theirs + our chain]` The license for a conjectured-mode (capacity-radius) STARK
+> strictly REQUIRES the list quantity `Λ_max` — which is exactly what
+> `harith → Λ < 2^128` delivers. So a conjectured-mode STARK certifying a proof of `harith`
+> is circular at the level of a theorem, not by suspicion about a shared ancestor. The
+> composed argument has the form "assume PG, derive PG": **VACUOUS**, which is a sharper
+> diagnosis than R29's "invalid" — no step is false, and no bit of the `2^{−128}` is
+> available unconditionally.**
+
+**(ii) The escape is unique among parameter choices, and its price is exactly 2.** The
+query-phase soundness error is `(1−δ)^s` for `s` queries
+(`notes/security_bits_ledger.md`, `notes/multiround_union_soundness_audit.md`), so the
+per-query exponent is `−log₂(1−δ)`. And
+
+```text
+      proven regime (Johnson):     δ = 1 − √ρ    ⟹   1 − δ = √ρ   ⟹   ½·log₂(1/ρ) bits/query
+      conjectured regime (cap.):   δ = 1 − ρ     ⟹   1 − δ = ρ    ⟹      log₂(1/ρ) bits/query
+```
+
+| `ρ` | `δ_Johnson` | `δ_capacity` | bits/query proven | bits/query conjectured | ratio |
+|---|---|---|---|---|---|
+| 1/2 | 0.2929 | 0.5000 | 0.5000 | 1.0000 | **2.0000** |
+| 1/4 | 0.5000 | 0.7500 | 1.0000 | 2.0000 | **2.0000** |
+| 1/8 | 0.6464 | 0.8750 | 1.5000 | 3.0000 | **2.0000** |
+| 1/16 | 0.7500 | 0.9375 | 2.0000 | 4.0000 | **2.0000** |
+| 127/256 | 0.2957 | 0.5039 | 0.5057 | 1.0113 | **2.0000** |
+
+> **`[EXACT]` The ratio is exactly 2 at every rate — a `√` on the agreement parameter is a
+> factor 2 in the exponent, identically. Escaping R29's circularity costs exactly a
+> doubling of queries: at 128 target bits and `ρ = 1/2`, 128 queries conjectured vs 256
+> proven. The hazard is not a wall; it is a one-bit-per-query tax, and naming the tax
+> retires the hazard.**
+
+The 2× trade itself was already in the corpus (`stark_playbook.md`, `ethereum_fri_pcs.md`,
+and priced in system units in `ethstark_absolute_bits.md`). **What is new is that it is
+R29's hazard's exact remedy** — nobody had connected the caution to its price. *Fence:* the
+2× prices the query-phase term only; `ethstark_absolute_bits.md` shows the commit-phase
+ceiling can bind first at some parameter sets.
+
+**(iii) Two corrections to §14 B4's phrasing, which R39 owes as the round that owns this
+link.**
+
+1. *"FRI is the radial fold"* — **imprecise, and R33 already has the classification.**
+   FRI's **domain** map is the radial fold `x ↦ x²` (R33 type (a), crystal-preserving);
+   FRI's **message** map `f ↦ f_e + γ·f_o` is R33 type **(c)**, *"a fold of FUNCTIONS, not
+   domains"*, explicitly *"a different type entirely"* — it is where `FoldCoupling` lives
+   and it is not crystal-preserving in type (a)'s sense. Correct form: *FRI's domain map is
+   the radial fold; its message map is a random combination, one category up.*
+2. *"harith is the soundness of the holography"* — **correct only BEYOND Johnson.** Up to
+   `δ < 1 − √ρ` the machine's soundness is unconditional (BCIKS/BCHKS proven regime) and
+   needs nothing from us. Correct form: *harith is an input to the soundness of the
+   holographic machine in its conjectured mode, and by BCHKS Thm 1.9 a necessary one.*
+
+### R39.5 The zkVM / von-Neumann upgrade on R29 — no diagonal, and the honest finding is a GUARANTEE
+
+R29.2 killed self-applicability because *"our self-reference is a number, not a
+predicate."* The von-Neumann upgrade attacks that premise, and **the premise does give
+way**: a stored-program machine encodes instructions and data in the same memory
+(source-checked this round), so quining, self-modifying code, and a machine verifying its
+own verifier are all available. The ingredient R29 said was missing — a negatable
+predicate — **is** present in a zkVM: halting is one.
+
+**And it still cannot reach the prize, for a reason that is better than the one R29 gave.**
+
+> **`[EXACT]` `Λ_max(RS[F_p, μ_{2^20}, 2^19], 520192/2^20) < 2^128` is DECIDABLE by a
+> finite computation on explicitly bounded data. Hence it and its negation are both `Σ₁`
+> ("there is a halting transcript with output YES"), so exactly one of them is a **true
+> `Σ₁` sentence** — and every true `Σ₁` sentence is provable already in Robinson arithmetic
+> `Q` by `Σ₁`-completeness. **Gödel incompleteness and independence from any sound
+> recursively axiomatised theory are unavailable in principle.**
+
+Three consequences.
+
+1. **The prize is guaranteed to have a proof if it is true.** There is no independence
+   hazard to fence, and any future "maybe it's independent" suggestion is answered by this
+   line. R29 retired the complexity floor; R39 retires the independence hazard. *Both fail
+   for the same shape of reason: a single fixed finite instance admits neither.*
+2. **The whole difficulty is PROOF LENGTH.** Via the anchor identity the naive certificate
+   enumerates the configuration space — `≈ 2^{1048519.5}` lines, R31.2's own Kolmogorov
+   number. What the prize asks for is a compression of that by six orders of magnitude *in
+   the exponent*. This is R31.2's statement of the problem, now with a proof-theoretic
+   reason why it is the *only* statement of the problem. *Fence, and it matters:*
+   `Σ₁`-completeness bounds nothing about length, and a **lower** bound on the shortest
+   proof would itself be a proof-complexity statement about a single instance — which
+   R29's single-instance quantifier blocks exactly as before. **No method is on offer
+   here; a hazard is being removed, not a route opened.**
+3. **Gödel II does apply — to a different sentence.** *"This proof system is sound"* is the
+   sentence a system cannot prove about itself, and its practical shadow is precisely
+   R39.4's circularity. So the two walls of this section are one wall seen twice: the
+   logical form (Gödel II, about soundness) and the arithmetic form (conditionality on the
+   proximity-gap statement). The escape in both cases is *relative*: certify in a mode
+   whose license is a strictly weaker, proven statement. That is what the 2× buys.
+
+**Why no diagonal, stated sharply.** A diagonal needs the *statement* to quantify over
+machines so that it can be applied to itself. `Λ_max < 2^128` quantifies over nothing — it
+names one number. The single-instance quantifier, third appearance, and the first time it
+kills a *logical* upgrade rather than a complexity one.
+
+### R39.6 REVIEW of R38.8 (orchestrator addendum) — one correction filed
+
+R38.8's direct answer ("orbit 11 is not a not-explained case") is right, and items 1 and 3
+stand. **Item 2 overreaches by exactly one quantifier**, and R38's own closing scope note
+is the authority against it.
+
+> R38.8 item 2, as written: *"the non-separability arithmetic … means every one of the 4096
+> rows is load-bearing and none is sufficient: there IS no 'case' to isolate … the
+> difficulty is inseparably global."*
+
+The premise (R38.3(iii): `256 > 56.49`, so dropping one band row flips the annealed count
+positive) is correct. The conclusion is not what it establishes.
+
+> **`[CORRECTION]` What `256 > 56.49` establishes is: **no proper subset of the 4096 band
+> rows supports the FIRST-MOMENT bound.** It does not establish that `harith` fails on a
+> subset of rows, nor that a proof of `harith` must use all of them. A positive annealed
+> count means the mean-based method is *silent*, not that the truth is different. R38's own
+> scope note — *"All of this is about the ESTIMATE route"* — forbids the promotion, and
+> item 2 makes it.**
+
+**Why the correction is not pedantic.** As written, item 2 reads as having foreclosed
+per-shell mechanisms. It has not, and §14 A1 item 2 — *exact algebraic evaluation of
+`sepRes` at the dyadic rows, where shells 11 and 12 are singleton orbits* — is exactly a
+per-shell mechanism and is currently the number-two live route. A summary must not retire a
+route the round it summarizes left open.
+
+**One narrowing on item 1.** *"Nothing measured anywhere in the programme is unexplained"*
+is overbroad: SYNTHESIS §13 lists the corrected-`τ` modular-relations harness as *"the one
+unpriced frame."* Accurate form: *no measurement is unexplained **and priced**; one frame
+is unpriced.*
+
+Nothing else in R38 or R38.8 is touched; every figure in R38 stands.
+
+### R39.7 What changed
+
+```text
+   ADDED  [EXACT] at rate 1/2 the STARK trace domain IS shell 1 of the fold tower
+                  (= μ_{n/2} = the squares of μ_n); shell l = blowup 2^l
+   ADDED  [THM-shape] f|_H = 0 ⟺ pushforward of f̂ along Ĝ ↠ Ĥ vanishes; a band
+                  condition iff blowup = 1 (11 cells verified, incl. non-2-power n)
+   ADDED  [EXACT] exactly ONE of the STARK's two algebraic conditions is a band
+                  condition: low-degreeness IS (band {T..n−1}); AIR constraints are NOT
+   ADDED  [EXACT] at blowup 2 the constraint sector = the ODD sector R35's fold discards
+   ADDED  [EXACT] deployed band-limited fraction = T/(p−1) ≈ 2^{−237} at the prize
+   ADDED  [EXACT] the AIR (G,R,H) dictionary: crystal at level H = LOOP computations,
+                  d0 = minimal loop period, band = complement of the transition spectrum
+   ADDED  [THM]   R29's circularity is certified by BCHKS Thm 1.9 and VACUOUS, not invalid
+   ADDED  [EXACT] its escape costs exactly 2× queries at EVERY rate (5 rates checked)
+   ADDED  [EXACT] the prize is DECIDABLE ⟹ Σ₁ both ways ⟹ provable-if-true in Q ⟹
+                  NO independence hazard; the difficulty is proof LENGTH (~2^{1048519.5})
+   KILLED         "AIR constraints are band conditions" (wrong one of the two conditions)
+   KILLED         the AIR instance as a test of §14 B2 (same species: T is a 2-power by
+                  design — R33's invoice, seen from deployment)
+   KILLED         the zkVM/von-Neumann diagonal (no quantifier over machines in the
+                  statement) — and the by-product is a guarantee, not an obstruction
+   CORRECTED      §14 B4: "FRI is the radial fold" (domain map yes, message map is R33
+                  type (c)); "harith is the soundness of the holography" (beyond Johnson only)
+   CORRECTED      R38.8 item 2 (annealed-scoped fact promoted to a claim about the
+                  difficulty); item 1 narrowed
+```
+
+**The finding, in one sentence.** The AIR link *is* literal — the trace crystal sits inside
+the code crystal at index `1/rate`, and at the prize's rate it sits at shell 1 of the fold
+tower — but the crystal frame attaches to **low-degreeness**, not to the constraints, and
+the deployed constraints miss the band category by a factor `T/(p−1) ≈ 2^{−237}`; what the
+link does buy is on the *soundness* side, where the vicious circularity turns out to be a
+theorem with a 2×-query escape, and where the natural fear of independence turns out to be
+impossible because a single decidable instance can only be a proof-length problem.
+
