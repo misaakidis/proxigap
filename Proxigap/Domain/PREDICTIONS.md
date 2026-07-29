@@ -103,6 +103,20 @@ F1. **Donoho–Stark equality shape** (#91): the naive "combs are the
     theorem itself names). Recorded as the registry's proof that
     entries here can lose.
 
+F2. **H1's "and no others" clause** (2026-07-29, DTC design round): the
+    divisor-ladder prediction FIRED on first contact with the primary
+    literature. A ℤ₂-symmetric clean spin-1/2 chain under a period-T
+    (also binary/kicked) drive hosts robust period-3 and fractional-n
+    subharmonics via an EMERGENT ℤ_n — Pizzi–Knolle–Nunnenkamp,
+    Nat. Commun. 12, 2341 (2021), arXiv:1910.07539 — so a 2-power
+    microscopic group does NOT bound the response ladder. Sharpened to
+    H1′ (symmetry-protected SSB + short-range MBL/prethermal only; the
+    long-range crossover α* is the new measurable), with a confirmed
+    second rung (4T on qubits, arXiv:2309.11560), an unobserved third
+    rung (8T, nobody), and a designed self-falsifier. Full adjudication:
+    notes/dtc_experiment_design.md. Second entry in this section, and
+    the first one fired by *reading the sources instead of the corpus*.
+
 ## G. Global falsifiers — what kills the WHOLE theory, layer by layer (2026-07-29)
 
 The theory is layered; each layer has a named killer. Ordered from the
@@ -219,6 +233,33 @@ H1. **Floquet time-crystal subharmonics on chain platforms.** In driven
     structure. Test: existing DTC platforms (trapped ions, NV centers)
     restricted to 2-power drives. Status: OPEN — and CHEAP (re-analysis
     of published DTC data may suffice).
+    **STATUS APPEND (2026-07-29) → FIRED-AND-SHARPENED. Design exists,
+    see notes/dtc_experiment_design.md. Class-boundary adjudication:
+    H1 AS WRITTEN IS FALSIFIED BY PUBLISHED DATA** — Pizzi, Knolle &
+    Nunnenkamp, Nat. Commun. 12, 2341 (2021) = arXiv:1910.07539
+    exhibits robust plateau-stabilized period-3, -5, -6, -7, -9, -10
+    AND fractional n = 8/3, 16/7, 12/5, … in a CLEAN SPIN-1/2 CHAIN
+    that is explicitly ℤ₂-symmetric, under a period-T drive (including
+    a binary/kicked protocol, their Supp. Note 4) — i.e. INSIDE H1's
+    own class, via an EMERGENT ℤ_n which the microscopic 2-power group
+    does not bound. The clause "odd-fraction subharmonics require
+    leaving the chain class" is contradicted. Conforming exemptions
+    (structural, not verbal): ℤ₃ qutrit level-cycles (Choi et al.
+    Fig. 4, arXiv:1610.08057; arXiv:2412.13141), dissipative
+    limit-cycle locking (Rydberg n ≤ 14 plus fractional,
+    arXiv:2402.13657; hierarchical TCs, arXiv:2601.09779),
+    quasiperiodic drives (PRX 15, 011055). REPAIR CARRIED FORWARD as
+    H1′: the divisor ladder holds only for subharmonics protected by
+    SSB of a finite cyclic 2-power group under MBL/prethermal
+    SHORT-RANGE (α ≳ 2) stabilization — not mean-field/LMG mode
+    locking, not dissipation — with the crossover α* itself a
+    measurable. Confirmed second rung: emergent-ℤ₄ 4T-DTC on qubits,
+    arXiv:2309.11560 (IBM ibmq_cairo, N = 8, ED/tMPS to N = 32).
+    Third rung (8T) unobserved on ANY platform; the nested ℤ/2^k
+    ripple-counter protocol P8 and its odd-harmonic amplitude ratio
+    A(3/8)/A(1/8) = 1/3 are the theory's non-trivial, unattempted
+    signature. The designed self-falsifier (P3: the arXiv:1910.07539
+    protocol ported to hardware at α ≳ 2) is specified in the note.
 
 H2. **Exact integer Landauer cost in 2^k registers.** Erasing an n-bit
     chain register at the model's temperature costs EXACTLY q = n/log₂p
