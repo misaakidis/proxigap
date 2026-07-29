@@ -5195,6 +5195,17 @@
       "object": "delta_star",
       "track": "census",
       "edges": []
+    },
+    "MULTIPLICITY15.THM": {
+      "id": "MULTIPLICITY15.THM",
+      "statement": "hmult DISCHARGED — R15.3's GALOIS MULTIPLICITY IS A THEOREM (Multiplicity15.lean, e410eac, wired, build 3369 green, 17 declarations standard axioms by print): pow_dvd_sepRes_of_band — a char-p band collision at m odd-row twists forces p^m ∣ sepRes(2^{v+1}, f), proved ENTIRELY inside ℤ/p^m by the elementary route: the lift γ = g^{p^{m−1}} has γ^n = 1 EXACTLY via mathlib's dvd_sub_pow_of_dvd_sub (the flagged γ-order risk was ONE library lemma — no Hensel, no ℤ_p, no LTE); γ^{2^v} = −1 since it squares to 1 and γ^{2^v}−1 is a unit, which also drops the p-odd hypothesis entirely; the factorization Φ_n = ∏(X − γ^{2i+1}) over the NON-DOMAIN ℤ/p^m carried by the unit-difference lemma (isUnit_of_castHom_ne_zero + prod_X_sub_C_dvd_of_isUnit_sub) exactly as pre-flagged; resultant_prod_left turns Res into the product, m factors lie in (p), p^m = 0. Composed as orbit_rigid_of_norm_lt_split: Rigidity15's two named hypotheses are now ONE — HARITH-GM, the mode-12 wall, untouched. HONEST EXPONENT CORRECTION recorded: what falls out per dyadic row 2^k is M_k ≈ q/2^{k+1}, not uniform q/2; the missing 2^k is the wrap-around multiplicity of i ↦ 2^k(2i+1) mod 2^{v+1} — mechanical bookkeeping, NOT formalized, the single remaining gap in R15.3's formal record, docstring says so; M_0 = q/2 recovers the headline at the row that matters. Numerically verified at v=2, p=17: 17² ∣ Res = 69649 = 17²·241 exactly, one-row control gives 17 not 17². sepRes_def added to HistogramStability (sealed irreducible, structure needed downstream)",
+      "status": "THM",
+      "home": "Proxigap/Domain/Multiplicity15.lean",
+      "home_anchor": "pow_dvd_sepRes_of_band",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "spine": true,
+      "edges": []
     }
   }
 }
