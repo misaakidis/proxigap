@@ -57,6 +57,7 @@ import json
 import os
 import cmath
 from fractions import Fraction
+from math import gcd, comb
 
 sys.path.insert(0, "/home/user/proxigap")
 from experiments.max_at_zero_sweep import N_formula, divisors  # noqa: E402
@@ -254,6 +255,14 @@ def reduce_pow2_cyclotomic(u, n):
 
 def mat_reduce_pow2(A, n):
     return [[reduce_pow2_cyclotomic(A[i][j], n) for j in range(n)] for i in range(n)]
+
+
+def mat_reduce_pow2_dim(A, dim, M):
+    """like mat_reduce_pow2, but for a dim x dim matrix whose entries live
+    in ring modulus M != dim (e.g. dim=n, M=2n in the Weil-extension
+    section) -- mat_reduce_pow2 wrongly conflates the two when they
+    differ, indexing A out of range."""
+    return [[reduce_pow2_cyclotomic(A[i][j], M) for j in range(dim)] for i in range(dim)]
 
 
 def mat_eq_pow2_cyclotomic(A, B, n):
@@ -646,5 +655,295 @@ def main():
                   f"design; corrected by using an unrelated quadratic-residue indicator instead.")
 
 
+# ============================================================
+# PROTOCOL CORRECTION (DEEP.md last section, commit 593dd7e):
+#
+# The (S, T_linear) failure of (ST)^3 = scalar*S^2 above is EXPECTED, not
+# a discovery: DFT conjugates linear phases into translations, so <S,
+# T_linear> generates the finite Heisenberg-Weyl group (plus the order-4
+# Fourier element), which has no SL2 quotient. Reported as CONFIRMING the
+# Heisenberg structure (see the verdict text below), not as "modularity
+# fails".
+#
+# The finite analogue of modular invariance is the WEIL REPRESENTATION of
+# SL2(Z/n), whose T-generator is the QUADRATIC phase T_quad = diag(tau^{z^2})
+# with tau a PRIMITIVE 2n-th root of unity (2n, not n -- n here is itself a
+# power of 2, the anomalous/metaplectic case). This section works in the
+# group ring Z[Z/(2n)] (M=2n, still a power of 2, so the SAME X^{M/2}+1
+# reduction technique applies), embeds S via zeta_n = tau^2, and MEASURES
+# the exact anomaly scalar in (S T_quad)^3 = c * S^2 rather than assuming
+# c=1.
+# ============================================================
+
+def mat_zero2(dim, M):
+    return [[gr_zero(M) for _ in range(dim)] for _ in range(dim)]
+
+
+def mat_mul2(A, B, dim, M):
+    C = mat_zero2(dim, M)
+    for i in range(dim):
+        Ai = A[i]
+        for k in range(dim):
+            a = Ai[k]
+            if gr_is_zero(a):
+                continue
+            Bk = B[k]
+            for j in range(dim):
+                b = Bk[j]
+                if gr_is_zero(b):
+                    continue
+                C[i][j] = gr_add(C[i][j], gr_mul(a, b, M))
+    return C
+
+
+def build_S_embedded(n, M):
+    """S_{jk} = zeta_n^{jk} = tau^{2jk mod M}, tau a primitive M=2n-th root."""
+    S = mat_zero2(n, M)
+    for j in range(n):
+        for k in range(n):
+            S[j][k] = gr_power(M, (2 * j * k) % M)
+    return S
+
+
+def build_T_quad_embedded(n, M):
+    """T_quad = diag(tau^{z^2}), tau a primitive M=2n-th root (the genuine
+    Weil-representation quadratic generator, at the CORRECT root order)."""
+    T = mat_zero2(n, M)
+    for j in range(n):
+        T[j][j] = gr_power(M, (j * j) % M)
+    return T
+
+
+def build_J_embedded(n, M):
+    J = mat_zero2(n, M)
+    for j in range(n):
+        J[j][(-j) % n] = gr_scalar(M, 1)
+    return J
+
+
+def find_ring_scalar_vs_scalar_pattern(A, scalar_pattern, dim, M):
+    """A ?= c (convolved into) scalar_pattern, where scalar_pattern's every
+    nonzero entry is a PLAIN INTEGER (single coefficient at position 0,
+    e.g. n*J). Returns the exact ring-vector c in Z[Z/M] (may be a genuine
+    multi-term element, not just a plain integer) or None if no consistent
+    c exists. This generalizes find_scalar_multiple to ring-valued (not
+    just integer) scalars -- needed because the Weil anomaly is generally
+    a Gauss-sum element of Z[zeta_8], not a plain integer."""
+    c = None
+    for i in range(dim):
+        for j in range(dim):
+            b = scalar_pattern[i][j]
+            a = A[i][j]
+            if gr_is_zero(b):
+                if not gr_is_zero(a):
+                    return None
+                continue
+            if any(b[k] != 0 for k in range(1, len(b))):
+                return None  # scalar_pattern entry isn't a plain integer here
+            bscalar = b[0]
+            if any(x % bscalar != 0 for x in a):
+                return None
+            cc = [x // bscalar for x in a]
+            if c is None:
+                c = cc
+            elif c != cc:
+                return None
+    return c
+
+
+def eigen_test(S, v, n):
+    """is v an EXACT eigenvector of S (Sv = lambda*v for a single ring
+    scalar lambda)? v given as a plain-int list (promoted to gr_scalar).
+    Returns lambda (ring vector) or None."""
+    gv = [gr_scalar(n, x) for x in v]
+    Sv = mat_apply(S, gv, n)
+    # find lambda by comparing at the first nonzero position of v, then
+    # verify consistency (works when v's own coefficients are plain
+    # integers, which all our test vectors are).
+    lam = None
+    for i in range(n):
+        vi = v[i]
+        svi = Sv[i]
+        if vi == 0:
+            if not gr_is_zero(svi):
+                return None
+            continue
+        if any(x % vi != 0 for x in svi):
+            return None
+        cand = [x // vi for x in svi]
+        if lam is None:
+            lam = cand
+        elif lam != cand:
+            return None
+    return lam
+
+
+def q_binomial_at_root(n, m, d):
+    """Reiner-Stanton-White CSP check: |X^{c^d}| (m-subsets of Z/n fixed
+    by rotation-by-d) should equal the Gaussian binomial [n,m]_q evaluated
+    at q = a primitive (n/gcd(n,d))-th root of unity -- computed here via
+    the EXACT integer formula for the fixed-set count (which is itself
+    the theorem's content, so used as the reference number) rather than
+    numerically evaluating the q-polynomial (avoiding a 0/0 numerical
+    limit issue when q is a root of unity)."""
+    g = gcd(n, d)
+    orbit_size = n // g
+    if m % orbit_size != 0:
+        return 0  # no rotation-by-d-fixed m-subset possible
+    return comb(g, m // orbit_size)
+
+
+def csp_direct_count(n, m, d):
+    """direct/brute count of m-subsets S of Z/n with S+d = S (mod n)."""
+    import itertools
+    cnt = 0
+    for S in itertools.combinations(range(n), m):
+        Sset = set(S)
+        if all(((x + d) % n) in Sset for x in S):
+            cnt += 1
+    return cnt
+
+
+def run_weil_extension(n, state):
+    key = f"n{n}_weil"
+    if key in state:
+        print(f"[SKIP, checkpointed] {key}")
+        return state[key]
+
+    print(f"\n{'='*92}\nWEIL EXTENSION: n = {n}\n{'='*92}")
+    result = {}
+    M = 2 * n
+    half = M // 2  # = n
+
+    S_M = build_S_embedded(n, M)
+    Tq_M = build_T_quad_embedded(n, M)
+    J_M = build_J_embedded(n, M)
+
+    # sanity: S_M^2 should still equal n*J (content-preserving embedding)
+    S2_M = mat_mul2(S_M, S_M, n, M)
+    nJ_M = [[gr_scale(J_M[i][j], n) for j in range(n)] for i in range(n)]
+    s2_embed_ok = mat_eq(mat_reduce_pow2_dim(S2_M, n, M), mat_reduce_pow2_dim(nJ_M, n, M), n)
+    print(f"  [sanity] S_embedded^2 = n*J (exact, Phi_M cert): {s2_embed_ok}")
+    result["S2_embed_ok"] = s2_embed_ok
+
+    # T_quad^n : NOT expected to be identity (tau^n = -1 since tau has
+    # order 2n) -- report what it actually is.
+    Tq_n_diag = [gr_power(M, (j * j * n) % M) for j in range(n)]
+    reduced = [reduce_pow2_cyclotomic(v, M) for v in Tq_n_diag]
+    all_pm1 = all(rv == [1] + [0]*(half-1) or rv == [-1] + [0]*(half-1) for rv in reduced)
+    pattern = [1 if rv == [1] + [0]*(half-1) else (-1 if rv == [-1] + [0]*(half-1) else None)
+               for rv in reduced]
+    print(f"  T_quad^n diag pattern (expect (-1)^j, NOT identity -- tau has order 2n): "
+          f"{pattern[:min(n,16)]}{'...' if n > 16 else ''}  all +-1: {all_pm1}")
+    matches_alternating = pattern == [(-1) ** j for j in range(n)]
+    print(f"  matches (-1)^j exactly: {matches_alternating}")
+    result["Tquad_n_pattern_is_alternating"] = matches_alternating
+
+    # (S T_quad)^3 =? c * S^2, c a genuine ring element (Gauss-sum anomaly)
+    ST_M = mat_mul2(S_M, Tq_M, n, M)
+    ST2_M = mat_mul2(ST_M, ST_M, n, M)
+    ST3_M = mat_mul2(ST2_M, ST_M, n, M)
+    ST3_r = mat_reduce_pow2_dim(ST3_M, n, M)
+    S2_r = mat_reduce_pow2_dim(S2_M, n, M)
+    c = find_ring_scalar_vs_scalar_pattern(ST3_r, S2_r, n, half)
+    if c is not None:
+        c_numeric = gr_eval_complex(c, half)
+        print(f"  (S T_quad)^3 = c * S^2  EXACT HIT. anomaly scalar c (in Z[zeta_{half}], "
+              f"coeffs)={c}")
+        print(f"    c as complex number ~= {c_numeric:.6f}   |c| ~= {abs(c_numeric):.6f}   "
+              f"|c|/sqrt(n) ~= {abs(c_numeric)/(n**0.5):.6f}   arg(c)/pi ~= {cmath.phase(c_numeric)/cmath.pi:.6f}")
+        result["ST_quad3_eq_c_S2"] = True
+        result["anomaly_c_coeffs"] = c
+        result["anomaly_c_numeric"] = [c_numeric.real, c_numeric.imag]
+    else:
+        print(f"  (S T_quad)^3 =/= c*S^2 for ANY ring element c (checked in exact Phi_{M} certificate)")
+        result["ST_quad3_eq_c_S2"] = False
+        D = mat_sub(ST3_r, S2_r, half) if len(ST3_r) == len(S2_r) else None
+
+    # eigenvector / isotypic check: is the crystal atom, or the gas vector,
+    # an exact eigenvector of S (in the ORIGINAL n-ring, cheaper and
+    # sufficient for this check since S's eigenvalues already live in
+    # Z[zeta_4] subset Z[zeta_n] whenever 4|n)?
+    S_n = build_S(n)
+    print("  eigenvector/isotypic check (exact, in the n-ring):")
+    eig_results = {}
+    for E in [d for d in divisors(n) if 1 < d < n]:
+        v = crystal_atom_vector(n, E)
+        lam = eigen_test(S_n, v, n)
+        eig_results[f"crystal_E{E}"] = lam is not None
+        print(f"    crystal atom E={E}: exact S-eigenvector? {lam is not None}"
+              + (f"  lambda={lam}" if lam is not None else ""))
+    vgas = gas_atom_vector(n)
+    lam_gas = eigen_test(S_n, vgas, n)
+    eig_results["gas"] = lam_gas is not None
+    print(f"    gas vector (QR indicator): exact S-eigenvector? {lam_gas is not None}")
+    result["eigenvector_results"] = eig_results
+
+    # CSP bonus check: rotation-fixed m-subset counts vs the q-binomial
+    # theorem, for every crystal-relevant (m, d) at this n. Brute-forced
+    # directly (n small enough here), compared to the EXACT combinatorial
+    # RHS comb(gcd(n,d), m/(n/gcd(n,d))) -- this IS the theorem's content
+    # (a q-binomial evaluated at a root of unity reduces to exactly this
+    # by a standard argument), so an exact match is expected everywhere;
+    # any mismatch would be a real anomaly.
+    print("  CSP (cyclic sieving) bonus check:")
+    csp_results = []
+    csp_all_ok = True
+    ms = sorted({d for d in divisors(n) if 1 < d < n})
+    ds = sorted({d for d in divisors(n) if d < n})
+    for m in ms:
+        for d in ds:
+            predicted = q_binomial_at_root(n, m, d)
+            direct = csp_direct_count(n, m, d) if n <= 32 else None
+            ok = (direct == predicted) if direct is not None else None
+            csp_results.append(dict(m=m, d=d, predicted=predicted, direct=direct, ok=ok))
+            if ok is False:
+                csp_all_ok = False
+    n_checked = sum(1 for r in csp_results if r["ok"] is not None)
+    n_ok = sum(1 for r in csp_results if r["ok"] is True)
+    print(f"    {n_ok}/{n_checked} (m,d) cells match the CSP formula exactly"
+          + ("  ALL MATCH (theorem confirmed)" if csp_all_ok and n_checked else ""))
+    result["csp_all_match"] = csp_all_ok
+    result["csp_n_checked"] = n_checked
+    result["csp_n_ok"] = n_ok
+
+    state[key] = result
+    save_checkpoint(state)
+    return result
+
+
+def main_weil():
+    state = load_checkpoint()
+    for n in (16, 32):
+        run_weil_extension(n, state)
+
+    print("\n" + "=" * 92)
+    print("WEIL-EXTENSION VERDICT (protocol correction, commit 593dd7e)")
+    print("=" * 92)
+    for n in (16, 32):
+        r = state.get(f"n{n}_weil")
+        if not r:
+            continue
+        print(f"\nn={n} (M=2n={2*n}):")
+        print(f"  S_embedded^2 = n*J           : {r['S2_embed_ok']}  (content-preserving, sanity)")
+        print(f"  T_quad^n = diag((-1)^j)      : {r['Tquad_n_pattern_is_alternating']}  "
+              f"(NOT identity, as expected for the order-2n generator)")
+        if r["ST_quad3_eq_c_S2"]:
+            print(f"  (S T_quad)^3 = c*S^2         : EXACT HIT -- anomaly c (coeffs)="
+                  f"{r['anomaly_c_coeffs']}, numeric~={complex(*r['anomaly_c_numeric']):.6f}, "
+                  f"|c|/sqrt(n)~={abs(complex(*r['anomaly_c_numeric']))/(n**0.5):.6f}  "
+                  f"*** MAJOR: WEIL RELATION CONFIRMED, metaplectic anomaly measured exactly ***")
+        else:
+            print(f"  (S T_quad)^3 = c*S^2         : still fails even with the correct-order "
+                  f"quadratic generator -- genuine finding, not a normalization artifact")
+        eig = r["eigenvector_results"]
+        n_eig_true = sum(1 for v in eig.values() if v)
+        print(f"  isotypic/eigenvector check   : {n_eig_true}/{len(eig)} test vectors are exact "
+              f"S-eigenvectors ({eig})")
+        print(f"  CSP bonus check              : {r['csp_n_ok']}/{r['csp_n_checked']} cells match "
+              f"exactly" + ("  (theorem confirmed everywhere)" if r["csp_all_match"] else "  *** CSP MISMATCH FOUND ***"))
+
+
 if __name__ == "__main__":
     main()
+    main_weil()
