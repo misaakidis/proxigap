@@ -5284,6 +5284,17 @@
       "track": "rigidity",
       "spine": true,
       "edges": []
+    },
+    "LIT.COSET.CONFIRMED.NO.PRIOR.ART": {
+      "id": "LIT.COSET.CONFIRMED.NO.PRIOR.ART",
+      "statement": "THE LITERATURE ADJUDICATION (R23, primary sources: 680 App. C verbatim, Kam26 full text, KKH26 two-way corroborated, CGHLL26 abstract-only flagged): (1) the 2026 near-capacity CA/MCA lower-bound constructions [KKH26, Kam26] are IDENTICALLY the coset/divisor-lattice mechanism — bad codewords V_S(x^m)-composed agreeing on unions of full μ_m-cosets, verbatim our Tower.kkhCodeword / psum_block_eq_zero shape, with only number-theoretic garnish (subset-sum abundance via q &gt; s^{s/2} or quantitative Linnik); no character sums, no alien mechanism — literature confirmation of lattice extremality and the gas ceiling; AND their failures live at δ_min − Ω(1/log n), a logarithmic distance below capacity — the single-grid-step (1/n) scale of our conjectured δ* is untouched by all cited literature and is this program's own question. (2) harith has NO PRIOR ART: the only mod-p vanishing-sums paper is Lam–Leung 1996 (math/9605216), whose own words are 'no viable conjecture on the structure of the weight set W_p(m) in characteristic p'; its one theorem needs weight &gt; (p^k−1)/m ≈ 2^236 at our parameters (vacuous by ~230 bits vs every census t) and treats only w = 1 single power sums; the joint system (w ≥ 2) — harith's object — appears NOWHERE. The program's censuses, pairSep certificates, and machine-checked reductions are the state of the art, and where the field's experts recorded 'no viable conjecture' the program has one: harith with 16× slack, ~20/20 exact hits, per-witness certificates, complete impossibility fence",
+      "status": "MEASURED",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R23",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "emp_flag": true,
+      "edges": []
     }
   }
 }

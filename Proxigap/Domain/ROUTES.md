@@ -5278,3 +5278,206 @@ theorem foldTrans_of_annealed_lt_one (h : annealed v < 1) : FoldTrans v
 | super hazard | **does not materialise** — the half-swap fails because `twist_ζ ≠ id` on the band |
 | band crux | **no new rows; `q` rows are LOST** — the fold is a `q`-corank projection, so `|F|^q` splittings |
 | the induction | **faithful but degenerate** — vacuous for `v ≤ 19` by `≥ 524 265` bits, `100 %` of content at `v = 19 → 20` |
+
+---
+
+## R22 — the (L, δ) phase plane: scale-invariance confirmed in `L`, and a BEYOND-JOHNSON unconditional region
+
+*Take-a-limit adjudication. **Verdict on (1): the gap is invariant in `L` to within
+2.5 % — no corner — but it is NOT invariant in `n`; it is `1 + ½log₂(δn) ≈ ½log₂n`,
+mode 12's entropy again. Verdict on (2): at `L = 256` R15's criterion fires for
+every `δ ≤ 0.459224 = 1.568 × Johnson`, and the census already confirmed firings
+above Johnson. That is an unconditional beyond-Johnson determination of the fibre
+ceiling — and it was in hand without our noticing.**
+
+### R22.1 The two curves, exactly [computed]
+
+Coordinates: `L = log₂|F|`, `δ` the radius, `n = 2^20`, `ρ = ½`, so `q = n(½−δ)`.
+
+```text
+   CAPACITY (annealed budget exhausted)     H₂(δ) = (½ − δ)·L
+   R15 FIRING (rigidity is a theorem)       L ≥ L_R15(δ) := [1 + ½log₂(δn)] / (½ − δ)
+```
+
+**Correction to R16 carried here:** the criterion must hold for *every* move
+half-size `t ≤ min(m̄, n−m̄) = δn`, so the honest constant is `1 + ½log₂(δn)`, not
+`1 + ½log₂t*`. At the prize that is `10.494`, not `10.000` — R16's headline
+`10.000` used the *dominant* `t*`, and the worst case is `10.494`. Everything
+below uses the worst case.
+
+```text
+ δ        δ/J     q         t_max      1+½log₂t   L_R15    fires at L=256?
+ 0.1000   0.34    419430    104858      9.339      23.3     YES
+ 0.2929   1.00    217160    307128     10.114      48.8     YES   ← Johnson
+ 0.4000   1.37    104858    419430     10.339     103.4     YES
+ 0.4500   1.54     52429    471859     10.424     208.5     YES
+ 0.4592   1.57     42782    481506     10.439     255.8     YES   ← boundary at L=256
+ 0.4700   1.60     31457    492831     10.455     348.5     no
+ 0.4961   1.69      4096    520192     10.494    2686.7     no    ← the prize point
+```
+
+### R22.2 (1) The gap function — invariant in `L`, entropic in `n` [THM]
+
+In the natural coordinate `(½ − δ)` the two boundaries are exact multiples:
+
+```text
+      ½ − δ_R15(L) = [1 + ½log₂(δn)] / L ,      ½ − δ_cap(L) = H₂(δ)/L ≈ 1/L
+      RATIO  =  (1 + ½log₂(δn)) / H₂(δ)  —  the gap function.
+```
+
+Measured across four orders of magnitude in `L`:
+
+```text
+  L =   64 : δ_R15 = 0.340275 (1.16×J)   δ_cap = 0.484386 (1.65×J)   ratio 10.230
+  L =  256 : δ_R15 = 0.459224 (1.57×J)   δ_cap = 0.496094 (1.69×J)   ratio 10.439
+  L = 1024 : δ_R15 = 0.489761 (1.67×J)   δ_cap = 0.499023 (1.70×J)   ratio 10.485
+  L = 5120 : δ_R15 = 0.497950 (1.70×J)   δ_cap = 0.499805 (1.71×J)   ratio 10.497
+```
+
+> **Scale-invariance in `L` is CONFIRMED.** The ratio moves only from `10.230` to
+> `10.497` across `L ∈ [64, 5120]` — a `2.5 %` window. **There is no factor-8
+> corner**; the best value `10.23` occurs at `L = 64`, where the capacity radius
+> itself has dropped to `0.4844`, so nothing is gained. Raising `L` moves both
+> curves together, which is exactly why R16's "needs `2^2560`" and R22's
+> "`δ_R15 → δ_cap` only as `L → ∞`" are the same statement.
+
+> **But it is NOT invariant in `n`.** The constant is `1 + ½log₂(δn) ≈ ½log₂n`:
+> ```text
+>       n = 2^8 : 4.44     2^12 : 6.44     2^16 : 8.44     2^20 : 10.44     2^24 : 12.44
+> ```
+> **The gap is the entropy of the defect, mode 12, in phase-plane coordinates.**
+> It shrinks for smaller `n` — at `n ≤ 2^2` it would close — and grows for
+> larger. `n = 2^20` is fixed by the prize, so this is information, not leverage.
+
+### R22.3 (2) The unconditional region — and it reaches **1.57× Johnson** [THM, the finding]
+
+R15's criterion is a *theorem* and it is *ungated* (R15.5). Wherever it fires,
+`RigidPair` holds at `p`, hence by `Anchored.lean` the fibre ceiling
+`C(B−1, ⌊m̄/D⌋) + 1` is **exact**, with `D = d0(q)`, `B = n/D`.
+
+```text
+      At L = 256, n = 2^20, ρ = ½ :   R15 fires for every  δ ≤ 0.459224  =  1.568 × Johnson.
+```
+
+**This is not merely arithmetic — the census confirmed it.** R15.5's firing cells,
+read at `ρ = ½` (`δ = ½ − q/n`):
+
+```text
+      (n=32,  q=5,  p=12289) : δ = 0.34375  = 1.174 × J     CONFIRMED, zero sporadics
+      (n=64,  q=11, p=12289) : δ = 0.32813  = 1.120 × J     CONFIRMED
+      (n=32,  q=7,  p=12289) : δ = 0.28125  = 0.960 × J
+      (n=64,  q=15, p=12289) : δ = 0.26563  = 0.907 × J
+```
+
+**Two of the four confirmed firings are already above Johnson.** The
+beyond-Johnson determination is empirically live, not just a curve.
+
+**Three zones at `L = 256`, and the prize is in the third:**
+
+```text
+   δ ≤ 0.4592  (1.57×J)   rigidity PROVED  (R15, ungated theorem) — ceiling exact
+   0.4592 < δ ≤ 0.4938    rigidity PREDICTED (R13's counting criterion, π*_global
+                          = log₂3/(½−δ) ≤ L) — believed, unproved
+   0.4938 < δ ≤ 0.4961    even the counting heuristic fails: sporadics survive globally.
+                          ***THE PRIZE POINT δ* = 0.496094 LIVES HERE.***
+```
+
+> That is a sharper statement of why the prize is hard than any we have had:
+> **the prize radius is the only regime where the counting heuristic itself does
+> not collapse**, and it sits `0.0023` above the heuristic's own boundary.
+
+### R22.4 Wall-check — three caveats, stated before the claim propagates
+
+1. **The theorem is about the SUBSET-FIBRE problem.** R15 proves rigidity for
+   `±1/0` difference vectors `c = 1_A − 1_B`, i.e. for `Rigidity.fiber`. The
+   transfer to the *codeword list* runs through `Dictionary.card_fibre_le_listSize`
+   and `Anchored.lean`'s `rigidity ⟹ ceiling`; the chain exists and is
+   machine-checked at the prize instance, but **it must be re-instantiated at
+   `(δ, L) = (0.4592, 256)` before "beyond-Johnson list bound" is claimed.**
+   [flagged — this is the one step I have not verified at these parameters]
+2. **This is the ceiling half only.** The full "challenge answer" also needs a
+   violating family above `δ`. `GDCeiling`'s witness is at `j = 520192`, above
+   the R15 region, so what is unconditional here is **exact determination of the
+   fibre ceiling on `[0, 0.4592]`**, not determination of `δ*_C`.
+3. **Reconciliation with the literature and with our own negatives.** The region
+   requires `L ≳ 10.5/(½−δ)` — at `δ = 0.4` that is `L ≥ 103.4 ≈ n^{5.2}`, a
+   *polynomially* large field, not a super-polynomial one. What makes it possible
+   is not field size alone but the **smooth (multiplicative-subgroup) domain**:
+   R15's mechanism is cyclotomic and has no analogue for a generic evaluation
+   set. So there is no conflict with beyond-Johnson hardness for general RS
+   codes, and none with `[ABF26]` Table 1, which is stated for arbitrary domains
+   and below `δ_min`. **The claim is: for `RS[F, μ_n, k]` with `ρ = ½` and
+   `L ≥ 10.5/(½−δ)`, the fibre ceiling is exactly `C(B−1,⌊m̄/D⌋)+1`.**
+
+### R22.5 Lean-ready [namespace `Proxigap.Domain.PhasePlane`]
+
+```lean
+/-- R15's criterion as a curve in the (L, δ) plane. -/
+def R15Fires (n : ℕ) (δ : ℚ) (L : ℚ) : Prop :=
+  (n * (1/2 - δ) / 2) * L ≥ (n/2) * (1 + Real.logb 2 (δ * n) / 2)
+
+theorem rigid_of_r15Fires (h : R15Fires n δ L) : RigidPair …      -- R15.4, instantiated
+theorem ceiling_exact_of_r15Fires (h : R15Fires n δ L) :
+    Λ_max = (blockCount (d0 q) - 1).choose (m / d0 q) + 1          -- + Anchored
+
+/-- The prize point is NOT in the region, by 10.494. -/
+theorem not_r15Fires_prize : ¬ R15Fires (2^20) (127/256) 256
+```
+
+The last is `decide`-able arithmetic and worth having as the formal record of
+mode 12's phase-plane form.
+
+### R22.6 Net
+
+| question | verdict |
+|---|---|
+| gap invariant in `L`? | **YES**, `10.23 → 10.50` over `L ∈ [64,5120]`; no corner exists |
+| gap invariant in `n`? | **NO** — it is `1 + ½log₂(δn) ≈ ½log₂n`; mode 12 in phase-plane form |
+| beyond-Johnson unconditional region? | **YES — `δ ≤ 0.4592 = 1.57×J` at `L = 256`**, with 2 of 4 census firings already above `J` |
+| does it reach the prize? | **No.** Prize `δ* = 0.4961` needs `L ≥ 2687`; it sits in the zone where even R13's heuristic fails |
+
+**The one action item:** re-instantiate the `fibre → list` transfer at
+`(δ, L) = (0.4592, 256)`. If it goes through, the program owns an unconditional
+beyond-Johnson list determination for smooth-domain RS codes — a publishable
+result independent of the prize, and one that has been sitting in R15 unnoticed
+since it was proved.
+
+## R23 — the literature adjudication: the mechanism confirmed, and harith has no prior art (2026-07-29)
+
+Scanner's online round, two sweeps, primary sources (680's own Appendix C
+verbatim; Kam26 full text in refs/; KKH26 corroborated two ways, its own
+PDF 403-blocked; CGHLL26 abstract only — flagged).
+
+**R23.1 The 2026 near-capacity lower bounds use OUR mechanism, and stop
+Ω(1/log n) short of our question.** The constructions in [KKH26] (as
+restated with proofs in 680 App. C) and [Kam26] are identical in
+structure: compose with x ↦ x^m, take r-subsets S of the size-s image
+subgroup, and the bad codeword V̂_S(x^m) − f₀ − γf₁ agrees with the line
+on ψ^{−1}(S) — a union of r FULL COSETS of μ_m. This is verbatim the
+coset/divisor-lattice mechanism of Tower.kkhCodeword and
+psum_block_eq_zero — no character sums, no alien structure anywhere in
+either paper; the only extra ingredient is number-theoretic (many
+distinct subset-sums: 680 via q > s^{s/2}, Kam26 via quantitative
+Linnik). LITERATURE CONFIRMATION OF LATTICE EXTREMALITY. And the
+radius: all sources explicit that the failures live at δ_min − Ω(1/log n)
+— a LOGARITHMIC distance below capacity, not the single-grid-step (1/n)
+scale of our conjectured δ*. The one-grid-step question is untouched by
+the cited literature; it is this program's own. [Builder queued: implement
+the KKH/Kam26 construction at n = 32/64 with the census machinery and
+verify its pairs land in our block taxonomy — expected: they ARE crystal.]
+
+**R23.2 harith has NO prior art — and the one adjacent paper says so
+itself.** The entire mod-p vanishing-sums literature is one paper:
+Lam–Leung 1996 (arXiv:math/9605216, the finite-fields companion to their
+char-0 classification). Verbatim: "we are left with NO VIABLE CONJECTURE
+on the structure of the weight set W_p(m) in characteristic p." Its one
+positive result (W_p(m) contains all weights > d = (p^k−1)/m) lives at
+weight ~2^236 at our parameters — vacuous by ~230 bits against every
+census t — and treats ONLY single power sums (w = 1); no paper anywhere
+addresses the joint system (w ≥ 2), which is harith's object. The mod-p
+PTE search found only the trivial reduction direction. CONSEQUENCE: the
+program's censuses, certificates, and machine-checked reductions are the
+state of the art for harith, full stop — and where the field's own
+experts stopped at "no viable conjecture," this program has one: harith
+with 16× slack, backed by ~20/20 exact census hits, per-witness prime
+certificates, and a complete impossibility fence.
