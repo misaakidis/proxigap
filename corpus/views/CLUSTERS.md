@@ -63,6 +63,9 @@ mindmap
       v_2 coordinate
         ■ SA.V2.LENSES
         ■ SA.V2.THMN
+    deployment
+      (unclustered)
+        ▧ CIRCULARITY.CERTIFIED.AND.PRICED.AT.TWO.X
     foundation
       G1-G4
         ▨! NEG.G3.RESIDUAL
@@ -98,6 +101,9 @@ mindmap
       deployment
         ■ DEPLOY.INVERSION
     meta
+      (unclustered)
+        ▧ PRIZE.IS.DECIDABLE.NO.INDEPENDENCE.HAZARD
+        ▧ R38.8.CORRECTION.LOADBEARING.IS.ANNEALED.ONLY
       the fence
         ▨ PROGRAMME.SAME.MISSING.INPUT
         ▨ QUANTIFIER.ROUTE.EXHAUSTED
@@ -126,6 +132,10 @@ mindmap
         ■ NEG.AUTOMATA
         ■ NEG.HOMOGENEITY
         ■ NEG.PAULI
+    physics
+      (unclustered)
+        ▧ AIR.CONSTRAINT.NOT.A.BAND.CONDITION
+        ▧ AIR.GRH.SECOND.INSTANCE.SAME.SPECIES
     reframe
       shortcuts
         ▨ CALIB.INTERVAL
@@ -199,6 +209,12 @@ mindmap
 | the frontier | `SA.OPEN.T`, `SA.MEAS.TN`, `SA.ODD.E`, `SA.E5PRIME`, `SA.WINDOWSUM`, `P7937.FOURTH`, `SA.3DIVN.CLOSED`, `SA.T2.2POWER`, `SA.T2.3DIVN` | `notes/GAP_LEDGER.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/Tj_within_class_run.md`, `notes/c1_T_orbit_structure.md` | `experiments/c1_T2_census.py`, `experiments/c1_T_orbit_count.py`, `experiments/c1_Tj_within_class.py`, `experiments/c1_exc_full_window.py` |
 | v_2 coordinate | `SA.V2.THMN`, `SA.V2.LENSES` | `notes/PROOF_PATH_conj_SA.md` | — |
 
+### deployment
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| (unclustered) | `CIRCULARITY.CERTIFIED.AND.PRICED.AT.TWO.X` | `Proxigap/Domain/ROUTES.md` | — |
+
 ### foundation
 
 | cluster | claims | notes | code |
@@ -227,6 +243,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
+| (unclustered) | `PRIZE.IS.DECIDABLE.NO.INDEPENDENCE.HAZARD`, `R38.8.CORRECTION.LOADBEARING.IS.ANNEALED.ONLY` | `Proxigap/Domain/ROUTES.md` | — |
 | the fence | `PROGRAMME.SAME.MISSING.INPUT`, `QUANTIFIER.ROUTE.EXHAUSTED`, `SOURCE.CALIBRATION.680`, `SOURCE.DEFINITIONS.AUDIT` | `Proxigap/Domain/INSIGHTS.md` | — |
 
 ### negative
@@ -237,6 +254,12 @@ mindmap
 | bypasses | `NEG.CERTIFY`, `BYPASS.SCOPE`, `BYPASS.JO` | `notes/PROOF_PATH_conj_SA.md` | — |
 | closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE`, `NEG.V2DELTA`, `NEG.MAXTJ`, `NEG.T2.EXACT`, `V.K3.ARTIFACT`, `V.K3.DICHOTOMY.WRONG`, `NEG.D2.DEGENERATE`, `NEG.EXC.IS.OFFDIAG`, `NEG.SIGMA.OVERCOUNT`, `NEG.V.TERMWISE`, `MILE.NO.COUNTING`, `V.WALL.SQRTP`, `NEG.LARGESIEVE.TJ`, `V.FIRSTSTEP`, `NEG.TRIANGLE.N4`, `SESSION.CORRECTIONS`, `NEG.RESULTS.MD`, `METHOD.NULL.FIRST`, `NEG.PTE.UNIFORM.NULL`, `NEG.THREEN.IDENTITY`, `NEG.N20.TYPEI`, `NEG.TENSOR.SPECTRAL`, `NEG.PARTITION.CANCELLATION` | `COORDINATION.md`, `notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md`, `notes/GENERAL_N_STRATA_AND_TARGET_N8.md`, `notes/PARTITION_FUNCTION_AND_THE_THREE_LENSES.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/SESSION_2026-07-27_WHAT_CHANGED.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/THE_COUNTING_THRESHOLD_AND_WHAT_IS_LEFT.md`, `notes/THE_PTE_NULL_WAS_WRONG.md`, `notes/Tj_within_class_run.md`, `notes/V_DERIVATION_AND_ITS_WALL.md`, `notes/V_step2_k3_twist_run.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md`, `notes/twist_decomposition_of_Exc.md` | `experiments/c1_Tj_within_class.py`, `experiments/c1_window_exponent.py` |
 | true dead ends | `NEG.PAULI`, `NEG.HOMOGENEITY`, `NEG.AUTOMATA` | `notes/PROOF_PATH_conj_SA.md`, `notes/VM_homogeneity_and_coset_cap.md`, `notes/pauli_and_spin_half.md` | — |
+
+### physics
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| (unclustered) | `AIR.CONSTRAINT.NOT.A.BAND.CONDITION`, `AIR.GRH.SECOND.INSTANCE.SAME.SPECIES` | `Proxigap/Domain/ROUTES.md` | — |
 
 ### reframe
 

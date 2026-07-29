@@ -8132,3 +8132,40 @@ but a mechanism: **the cancellation structure that makes harith true (if it is
 true), which is invisible to mass arguments at every shell equally.** The
 column's flat requirement says this structure, whatever it is, is
 shell-independent — one explanation owed, not thirteen.
+
+---
+
+## R39 (task #78) — the AIR link: the nested crystal was already banked, "constraints = band conditions" is FALSE by one blowup factor, and the circularity hazard turns out to be a THEOREM with a 2×-query escape (2026-07-29)
+
+*Stub landed first (interruption discipline); expanded below.*
+
+### R39.0 Verdicts
+
+```text
+  seed / pre-registered contact        tag        verdict
+  -----------------------------------  ---------  -------------------------------------
+  AIR trace = crystal one level down   [EXACT]    ALREADY BANKED 2026-07-22
+                                                  (notes/air_spacetime_crystal.md);
+                                                  no new credit. One new corollary: at
+                                                  rate 1/2 the trace domain IS shell 1
+                                                  of the fold tower
+  constraints as band conditions       KILLED     different SPECIES of linear condition:
+                                                  band = coordinate subspace of modes;
+                                                  AIR = kernel of the fold pushforward
+                                                  (mode SUMS). Coincide iff blowup = 1
+  → at blowup 2 (the prize's rate)     [EXACT]    the constraint sector IS the odd
+                                                  sector R35 proved the fold DISCARDS
+  AIR as a second (G,R,H) instance     [EXACT]    yes, and it is the SAME SPECIES
+                                                  (cyclic 2-power) — so it is worth
+                                                  ZERO as a test of §14 B2
+  FRI soundness + vicious circularity  [THM]      the hazard is theorem-certified
+                                                  (BCHKS Thm 1.9) and ESCAPABLE at
+                                                  exactly 2× queries, at every rate
+  zkVM / von-Neumann upgrade on R29    KILLED     no diagonal — and the honest finding
+                                                  is the opposite of an obstruction:
+                                                  the prize is Δ₀, so it CANNOT be
+                                                  independent. Proof-length problem
+  R38.8 (orchestrator) review          CORRECTION filed at R39.6 — item 2 promotes an
+                                                  annealed-accounting fact into a claim
+                                                  about where the difficulty lives
+```
