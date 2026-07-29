@@ -1918,3 +1918,83 @@ with the 89 multi-eligible witnesses as multi-barrier excitations;
 any HEAVY tail toward small T_act (large primes) would be the
 p-robust-mechanism profile the program has never found. Queued for the
 builder's post-#56 batch.
+
+## Brainstorm: applications of the delivered results (2026-07-29, orchestrator round 2)
+
+*Not the open conjecture — the banked theorems, formulas, certificates,
+and censuses, pointed outward. Tags: [NOW] = implementable from
+committed artifacts; [COND] = conditional on harith/gas-ceiling, honest
+as such; [DIR] = direction needing real work.*
+
+**(1) Assumption engineering for STARK/FRI soundness [COND, the big
+one].** Deployed systems already assume blanket proximity conjectures
+up to capacity. The program's reduction chain replaces the blanket with
+a NAMED, minimal, falsifiable assumption: harith — one arithmetic
+statement, 16× slack, machine-checked reduction (prize_of_pairSep),
+~20/20 census record, per-instance certificates. Under it, the anchored
+formula gives EXACT beyond-Johnson list sizes (C(B−1,⌊t/D⌋)+1), i.e.
+exact conditional soundness constants instead of Johnson-slack ones:
+tighter query counts / smaller fields at the same security target. The
+deliverable shape: a soundness analysis parameterized by 'harith(n,q,p)'
+the way ROM analyses are parameterized by the oracle — with the
+assumption AUDITABLE (see 2) rather than article-of-faith.
+
+**(2) The clean-prime auditor [NOW].** pairSep/certify() inverts into a
+parameter-selection tool: for a deployed (n, q, p), compute the
+resultant gcds of the dangerous low-weight move families and certify
+that p divides none — eliminating entire sporadic-collision families
+PROVABLY for that prime. The pre-program 'exceptional primes' are
+exactly what this screens out ('the resultant is the sole
+discriminator' — and we hold the discriminator). Implementable today
+from experiments/pairsep_certificate.py + the sweep harness; output = a
+certificate file a third party can re-verify by exact arithmetic. The
+same tool red-teams: enumerate the KKH/Kam26 coset attack surface at
+the chosen parameters with exact costs (their constructions ARE our
+crystal machinery — R23).
+
+**(3) Super-resolution and moment sketches: d0 is the arithmetic
+separation limit [DIR, one frame covering statistics + compression +
+ML].** The band is the first q power sums = a moment sketch = a Prony
+/ super-resolution system on the grid μ_n; the fibre is the
+non-identifiability set of method-of-moments for atomic measures; and
+the two-branch law is an EXACT ambiguity classification: below d0
+separation nothing resolves (the crystal = the worst-case Prony
+ambiguity, block-structured), and the count of indistinguishable
+configurations is the stabilizer index. Candès–Fernandez-Granda-style
+minimum-separation conditions get an arithmetic analogue with exact
+constants and exact extremal families. Same object read as deterministic
+compressed sensing: partial-Fourier-on-subgroup measurement matrices
+have their sparse-recovery ambiguity classified exactly (the crystal =
+the coherence failure set; RIP fails exactly on blocks). Honest scope:
+the μ_n grid case, not general positions — but exactness there is new.
+
+**(4) Batched-FRI guidance [COND, deployable as a recommendation].**
+R18/R19.1: the MCA (batching) side budgets NO crystal — harith_line is
+pure gas — and δ*_mca sits one grid step below δ*_list by construction.
+Two consequences: batched openings should price one grid step more
+conservatively than single-word proximity (a concrete parameter rule);
+and conditionally on the pure-gas statement, batching soundness
+constants IMPROVE relative to analyses that charge the crystal to the
+line side (they charge a term that provably is not there).
+
+**(5) Compression: the syndrome as an optimal sketch of crystal
+content [DIR].** The two-fluid reading (previous round) says the band
+losslessly captures the condensate fraction and is information-
+theoretically blind to the normal component beyond counting: a
+rate-distortion statement — the band is the exact sufficient statistic
+for block structure. Sketching algorithms over multiplicative domains
+inherit the classification; the Kolmogorov reading (R31) makes the
+crystal literally the compressible sector.
+
+**(6) The recursion design rule [NOW, restated as application].**
+R29's vicious-circularity hazard, as a toolchain lint: a proof system
+whose soundness assumes the proximity conjecture must not be used to
+certify claims about that conjecture's own parameter regime. One
+sentence, checkable at the pipeline level, and nobody has written it
+down for practitioners.
+
+*Follow-ups queued: (2) is a small builder deliverable (wrap certify()
+into an auditor script with a verifiable output format); (1)+(4) are
+writeup-grade once the narrative paper exists; (3) wants a scanner
+sweep of the super-resolution/Prony literature for whether the exact
+grid-case ambiguity classification is genuinely absent there.*
