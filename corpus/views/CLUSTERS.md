@@ -95,6 +95,8 @@ mindmap
         ■ ANGULAR.MOMENTUM.THM
         ■ FOLDNETWORK.FILTRATION.THM
         ■ UNCERTAINTY.EQUALITY.THM
+      rigidity15
+        ■ SLIVER.RATIONAL.THM
     math
       (unclustered)
         ▨ CHAIN.CONDITION.IS.SINGLE.PLACE.SUPPORT.D0.ANTICHAIN
@@ -250,6 +252,7 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | metaplectic | `UNCERTAINTY.EQUALITY.THM`, `FOLDNETWORK.FILTRATION.THM`, `ANGULAR.MOMENTUM.THM` | `Proxigap/Domain/AngularMomentum.lean`, `Proxigap/Domain/FoldNetwork.lean`, `Proxigap/Domain/Uncertainty.lean` | — |
+| rigidity15 | `SLIVER.RATIONAL.THM` | `Proxigap/Domain/Sliver.lean` | — |
 
 ### math
 

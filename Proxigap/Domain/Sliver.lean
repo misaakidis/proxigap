@@ -137,13 +137,13 @@ theorem two_mul_sliver_128_eq :
   norm_num
 
 /-- The certified lower bound: `28.4147 < 2·S_128`. -/
-theorem two_mul_sliver_128_gt : (28.4147 : ℚ) < 2 * sliver 128 := by
+theorem two_mul_sliver_128_gt : (284147 : ℚ) / 10000 < 2 * sliver 128 := by
   rw [two_mul_sliver_128_eq]
   norm_num
 
 /-- The certified upper bound: `2·S_128 < 28.4148`.  With the lower bound this
 pins `log₂(2·S_128) = 4.82856…`, inside `DEEP.md`'s `(4.8285, 4.8287)`. -/
-theorem two_mul_sliver_128_lt : 2 * sliver 128 < (28.4148 : ℚ) := by
+theorem two_mul_sliver_128_lt : 2 * sliver 128 < (284148 : ℚ) / 10000 := by
   rw [two_mul_sliver_128_eq]
   norm_num
 
@@ -157,8 +157,11 @@ theorem sixteen_sqrt_pi_lt_two_mul_sliver_128 :
     rw [Real.sqrt_lt' (by norm_num)]
     calc Real.pi < 3.141593 := Real.pi_lt_d6
       _ < (1.7725 : ℝ) ^ 2 := by norm_num
-  have hq : (28.4147 : ℝ) < ((2 * sliver 128 : ℚ) : ℝ) := by
+  have hq : (((284147 : ℚ) / 10000 : ℚ) : ℝ) < ((2 * sliver 128 : ℚ) : ℝ) := by
     exact_mod_cast two_mul_sliver_128_gt
+  have hval : (((284147 : ℚ) / 10000 : ℚ) : ℝ) = (284147 : ℝ) / 10000 := by
+    push_cast; ring
+  rw [hval] at hq
   linarith
 
 /-- **…and by less than `0.2 %`.**  `2·S_128 < 16√π · (1 + 1/500)`, so the
@@ -171,8 +174,11 @@ theorem two_mul_sliver_128_lt_sixteen_sqrt_pi :
     rw [Real.lt_sqrt (by norm_num)]
     calc (1.77245 : ℝ) ^ 2 < 3.141592 := by norm_num
       _ < Real.pi := Real.pi_gt_d6
-  have hq : ((2 * sliver 128 : ℚ) : ℝ) < 28.4148 := by
+  have hq : ((2 * sliver 128 : ℚ) : ℝ) < (((284148 : ℚ) / 10000 : ℚ) : ℝ) := by
     exact_mod_cast two_mul_sliver_128_lt
+  have hval : (((284148 : ℚ) / 10000 : ℚ) : ℝ) = (284148 : ℝ) / 10000 := by
+    push_cast; ring
+  rw [hval] at hq
   linarith
 
 end Proxigap.Domain
