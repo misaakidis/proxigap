@@ -7026,3 +7026,318 @@ counterexample. **What produces our phenomenology is a PRESENCE: one explicit,
 exponentially large, deterministically-specified common solution to every band
 row.** Presence of a witness, not absence of structure. The guard should be stated
 that way from now on.
+
+---
+
+## R35 — Schrödinger, kinetic energy, and Shor/HSP: two exact operator identities, one actionable row-stratification, and the HSP frame assumes the open input (2026-07-29, user seeds)
+
+*Four seeds. **Every one of them produces an exact statement about our objects —
+but three of the four exact statements are KILLS, and the fourth is a fifth name
+for an identity already certified four times. The round's one piece of forward
+motion is arithmetic nobody asked for: exactly half the band rows are
+degeneracy-free, and they are exactly R15's rows.***
+
+### R35.0 Verdicts
+
+```text
+  seed                              tag        verdict
+  --------------------------------  ---------  -----------------------------------------
+  Schrödinger / iℏ∂_t               CONTENT    T*T = I + σ = 2·P_even  [EXACT] — the fold
+                                               is a partial isometry, NOT unitary; and
+                                               "self-adjoint" is not even well-typed
+  Schrödinger as a reading          KILLED     β = log p is already pinned REAL; real t
+                                               and real β are the same parameter Wick-
+                                               rotated. Cannot have both.
+  rowEnergy = kinetic energy        KILLED     unweighted ℓ² = the MASS. Kinetic energy
+                                               is the |k|²-WEIGHTED sum. No weight, no
+                                               Laplacian, no gradient.
+  the honest name for BREAK 1b      CONTENT    COLLISION DEGENERACY = gcd(r,n)  [EXACT]
+  → the row stratification          CONTENT    2048 of 4096 rows are degeneracy-free,
+                                               and they are EXACTLY R15's q/2 rows
+  phase-transition table            CONTENT    five names, ONE boundary; + one distinct
+                                               axis (Page); + one POINT (Schwarzschild)
+  d0 = 2^13 inside the Page range   KILLED     worth −0.49 bits. Anti-evidence.
+  blockSum_eq_zero = HSP measure    CONTENT    verbatim [EXACT] — but a FIFTH name
+  our band vs Shor's measurement    CONTENT    exactly COMPLEMENTARY supports [EXACT]
+  HSP says something about harith   KILLED     the HSP PROMISE *is* harith
+  quantum-easy ⟹ classical shadow   KILLED     identification vs counting (verified at
+                                               source); no oracle to query
+  SvN ⟹ FibreTransitive             KILLED     dim mismatch of EXPONENTIAL type:
+                                               2^20 vs 2^1048519.5
+```
+
+---
+
+### R35.1 Schrödinger: one exact operator identity, and the seed dies on it
+
+**The exact statement.** Let `T : ℂ[μ_n] → ℂ[μ_{n/2}]` be the fold transfer
+operator, `(Tf)(y) = Σ_{x² = y} f(x)`. Then
+
+```text
+        (T*T f)(x) = (Tf)(x²) = Σ_{z² = x²} f(z) = f(x) + f(−x)
+    ⟹   T*T = I + σ = 2·P_even ,      σ = the antipodal map
+```
+
+> **`[EXACT]` The fold has singular values `√2` (multiplicity `n/2 = 524,288`) and
+> `0` (multiplicity `524,288`). It is a partial isometry scaled by `√2`, NOT a
+> unitary, and it annihilates every odd function.** The crystal is unaffected:
+> `D | n/2` (`524288/8192 = 64`), so `σ` permutes blocks and block indicators are
+> even.
+
+**This kills the Schrödinger seed at the first joint.** A Schrödinger equation
+requires `iℏ∂_t ψ = Hψ` with `H` self-adjoint, hence **unitary** evolution. Our
+evolution operator has a kernel of dimension `n/2`. The equation with a
+half-dimensional kernel is the **heat** equation (dissipative), not Schrödinger.
+
+**Answering the question as asked — "is the fold semigroup self-adjoint w.r.t. the
+Parseval inner product?" — the question is not well-typed.** `T` maps `ℂ[μ_n]` to
+`ℂ[μ_{n/2}]`; self-adjointness needs an endomorphism. The only endomorphism in
+sight is `T*T`, which *is* self-adjoint and positive, and equals `2·P_even`. That
+is the whole content, and it is a projection, not a dynamics.
+
+**And the deeper kill: the dictionary already spent the parameter.**
+`BOLTZMANN.TEMPERATURE.IS.LOG.P` pins `β = log p` as a **real** inverse
+temperature. Schrödinger needs a **real** `t`. Real `β` and real `t` are the same
+complex parameter Wick-rotated (`t → −iβ`); **an object cannot have both from one
+parameter.** The thermodynamic reading is already exact; the Schrödinger reading
+would have to displace it, and it has nothing to displace it with.
+
+**On the absence of `∂_t` — this is definitional, not an absence-inference**
+(R34 guard). The fold tower is indexed by `v ∈ {0,…,20}`: a set of 21 elements,
+with no continuum limit anywhere in the construction. There is no `∂_t` in the
+same sense that there is no `∂_t` on a 21-element set — a fact about the
+definition, not a failure to find one.
+
+**What survives.** The *shift* `M ↦ g^s·M` **is** unitary (a permutation of `μ_n`)
+and `Stationary.crystal_eq_stationary` is exactly its fixed-point set. But
+stationarity is a **symmetry** statement — invariance under a group action — not a
+**dynamics** statement. There is no generator, no evolution, no time. `[VOCAB]` for
+"stationary state"; `[THM]` for the fixed-point identity, which is already banked
+(`CRYSTAL.EQ.STATIONARY.THM`).
+
+---
+
+### R35.2 Kinetic energy: the name is wrong, and the right name is `gcd(r, n)`
+
+**The kill.** Kinetic energy is `⟨ψ|−Δ|ψ⟩ = Σ_k |k|²·|ψ̂(k)|²` — a `|k|²`-**weighted**
+`ℓ²` sum; the weight IS the Laplacian. `NormBound.rowEnergy n r A B = Σ_j (rowCoeff n r A B j)²`
+is **unweighted**; by Parseval it is `⟨ψ|ψ⟩`, the **mass**.
+
+> **`[KILLED]` `rowEnergy` is the mass, not the kinetic energy. No weight ⟹ no
+> Laplacian ⟹ no gradient ⟹ "kinetic energy of twisted rows" is not the honest
+> name for BREAK 1b.**
+
+**The right name, exactly.** `rowCoeff n r A B j` counts collisions under
+`a ↦ r·a mod n`, which is **`gcd(r,n)`-to-one** on `ℤ/n`. So
+
+```text
+        rowEnergy(r) ≤ gcd(r,n) · 2t ,   attained when A is a union of full fibres
+                                          — i.e. exactly the block case (BREAK 1b)
+```
+
+> **`[EXACT]` The honest name is COLLISION DEGENERACY, and it is `gcd(r,n)`.** A
+> quantity that grows because a map is many-to-one is a degeneracy, not an energy.
+> This is R16.2's "relative norms strictly lose", now with its index named.
+
+**The stratification — the round's one piece of forward motion.**
+
+```text
+   band rows r = 1..q = 4096,  stratified by  v₂(r) = log₂ gcd(r, 2^20)
+
+     v₂ =  0 : 2048 rows   degeneracy 1     ← NO LOSS
+     v₂ =  1 : 1024 rows   degeneracy 2
+     v₂ =  2 :  512        4
+     v₂ =  3 :  256        8
+      …                    …
+     v₂ = 11 :    1        2048
+     v₂ = 12 :    1        4096            ← r = 4096, the single worst row
+                 ————
+                 4096                       Σ v₂(r) = q − s₂(q) = 4095 exactly
+```
+
+Three exact consequences.
+
+1. **`gcd(r,n) = 1 ⟹ rowEnergy n r A B = 2t`, exactly.** `a ↦ ra` is a bijection of
+   `ℤ/n`, so `rA` and `rB` remain disjoint `t`-sets and `rowCoeff` is `±1` on their
+   union, `0` elsewhere. **`NormBound.rowEnergy_one` is the case `r = 1` of a
+   statement that holds verbatim at all 2048 odd rows.** A one-line generalisation,
+   handed to the formalizer as a spec.
+2. **Row `r = 2^k·r'` (`r'` odd) is a `μ_{n/2^k}` row raised to the power `2^k`**, via
+   `sepRes(twistPoly f 2^k) = |sepRes(n/2^k, f)|^{2^k}`. The dyadic tail is a
+   **descent**, and the exponent `2^k` is the entire loss.
+3. **The obstruction is a thin dyadic tail**: half the band is clean, and the
+   maximal degeneracy `2^12` is carried by **one row**, `r = 4096`.
+
+**Where this actually bites, checked against the Lean.** `Rigidity15.orbit_rigid_of_mult_of_norm_lt`
+(:282) needs `hsize` at **every** `r ∈ [1,q]`; `dyadic_rows_of_orbit_rigid` (:318)
+does **not** *assume* the dyadic rows — it *derives* them from `horb`, for free.
+**So BREAK 1b lives at the `hsize` step, not at the dyadic-row extraction.**
+
+> **THE QUESTION FOR THE FORMALIZER — stated as a question, not a claim.** `hmult`
+> (R15's Galois multiplicity) already uses only the `q/2 = 2048` rows coprime to
+> `n` — **the same 2048 rows** on which the archimedean `hsize` is loss-free. Is
+> there a route to `horb` whose `hsize` hypothesis is restricted to the coprime
+> rows? **I do not claim there is.** The descent in (2) says the even rows carry
+> genuine extra content (they are `μ_{n/2^k}` statements), so this may be a real
+> requirement rather than a bookkeeping artefact. But the coincidence of the two
+> row-sets is exact, it was not visible before the row refactor, and it is the
+> cheapest thing on the board to check.
+
+---
+
+### R35.3 The phase-transition table, and how many transitions there actually are
+
+Every transition the program has accumulated, with its order parameter and where
+it lives. **Exact columns only.**
+
+| # | transition | order parameter | value / locus | status | home |
+|---|---|---|---|---|---|
+| 1 | crystal / gas | `λ` (twisted-move index): `λ=0` crystal, `λ≠0` gas | R19.1 adversarial `v` | MEASURED | `HARITH.LINE.NO.CRYSTAL.MEASURED` |
+| 2 | melting (first order) | crystal fraction `⌊j/d0⌋ / (j/d0)` | `63/63.5 = 0.99213` | THM | `CRYSTAL.FRACTION.NEVER.INTEGRAL` |
+| 3 | latent heat | jump in log-count across the wall | `128 − 123.171 = 4.829` bits | THM | `GDCeiling`, `Anchored` |
+| 4 | nucleation barrier | critical droplet size | `d0(q) = 8192 = 2q` | THM | `Defect`, R34.4 |
+| 5 | freezing / capacity | `F = E − TS` sign | global `−613357`, anchored `+56.5` bits | THM | `BOLTZMANN.TEMPERATURE.IS.LOG.P` |
+| 6 | spectral gap (insulator) | sporadic-band DOS; `A < 1` | = the `q`-ary capacity condition | THM | R13 |
+| 7 | Frenkel line | sporadic-fraction crossover in `(q,t)` | knee at `d0 = 2q`; **ratio law falsified** | MEASURED | `FRENKEL.KNEE.JOIN.NOT.RATIO` |
+| 8 | BEC / two-fluid | condensate fraction `j_M/B` | two-branch law `C(B,j)` vs `C(B−1,j)` | THM | `TWOBRANCH.FIBRE.LAW.MEASURED` |
+| 9 | Page / wormhole dominance | replica order `k` | `≈ 2^12.5 – 2^13.9` (3 derivations) | DERIV | R9.6/R11.5/R14.7 |
+| — | Schwarzschild | *(not a transition)* | `E = q·log₂p = 2^20 = n` exactly | EXACT | R35.3 below |
+
+**The verdict, which is the point of assembling it:**
+
+> **Rows 1–8 are ONE transition.** The crystal/gas boundary is the freezing line
+> (5) = the capacity condition (6) = the spectral gap; its **order parameter** is
+> the condensate fraction (2, 8); its **order** is FIRST (bimodal histogram =
+> coexistence); its **latent heat** is the 4.829-bit sliver (3); its **critical
+> nucleus** is `d0` (4); and its **measured face** is the Frenkel line (7), whose
+> ratio law is falsified and whose knee sits at `d0 = 2q`. **Eight names, one
+> boundary** — the same bookkeeping discipline as `χ(coset) = 0`'s five names.
+>
+> **Row 9 is genuinely distinct**: it lives on the *replica order* axis, not in
+> `(δ, L)`. It is the only second transition on the board.
+>
+> **Schwarzschild is not a transition at all — it is a POINT.** `E = q·log₂p =
+> 1,048,576 = n` exactly: the energy of the smallest excitation equals the total
+> bit-content of the system. That is a coincidence of scales *at the operating
+> point*, with no boundary and no order parameter. Filing it as a transition would
+> be a category error.
+
+**And one coincidence killed on contact with arithmetic.** `d0 = 2^13` lies inside
+the Page range `[2^12.5, 2^13.9]`. Tempting; worthless.
+
+> **`[KILLED]` The range is 1.4 bits wide. A number landing inside a 1.4-bit-wide
+> window is worth `−log₂(1.4) = −0.49` bits — it is *anti*-evidence.** Recorded so
+> that nobody banks it later.
+
+---
+
+### R35.4 Shor / HSP: the identity is a fifth name, and the frame assumes the answer
+
+**The exact match, verified term by term.** For `G = ℤ/n`, the block is a coset of
+`H = m·ℤ/n` with `n = mD`, so `|H| = D` and
+
+```text
+     H^⊥ = {r : n | rm} = {r : D | r} ,        |H^⊥| = n/|H| = B = 128
+     Commutant.blockSum_eq_zero's hypothesis:  ¬ (D ∣ r)     i.e.   r ∉ H^⊥
+```
+
+The abelian-HSP measurement (verified at source) produces
+`√(|H|/|G|) Σ_{χ ∈ H^⊥} χ(s)|χ⟩` — supported **exactly** on `H^⊥`.
+
+> **`[EXACT]` `blockSum_eq_zero` IS the abelian-HSP measurement support statement,
+> verbatim.** And therefore a **FIFTH name** for `χ(coset) = 0`, after
+> nobility / Meissner / syndrome inertness (R-quasihelium) and frustration-freeness
+> (R34.2). **The count of mechanisms still does not go up.**
+
+**The sharp statement — and it is the seed's real content.**
+
+```text
+     band  R = {1, …, q} = {1, …, 4096}          our observable
+     H^⊥   = {0, 8192, 16384, …}                 Shor's measurement support
+     min nonzero element of H^⊥ = D = 8192 > 4096 = q   ⟹   R ∩ H^⊥ = ∅
+```
+
+> **`[EXACT]` Our band is contained in the exact complement of the HSP
+> measurement's support. We observe precisely the rows Shor's algorithm can never
+> output.** And `R ∩ H^⊥ = ∅` is *literally* R33's admissibility criterion for a
+> code crystal. **The crystal exists if and only if the HSP measurement learns
+> nothing from our band** — one condition, read from the two sides.
+
+**Does the HSP view say anything exact about `harith`? Yes: it assumes it.**
+The HSP promise is `f(g₁) = f(g₂) ⟺ g₁H = g₂H`.
+
+* **`⟸`** — the syndrome is constant on `H`-cosets — is `psum_block_eq_zero`. Proved.
+* **`⟹`** — distinct cosets get **distinct** values, i.e. the syndrome separates
+  configurations that are not related by block structure — **is `harith`.**
+
+> **`[KILLED]` The hidden-subgroup framing assumes the open input.** (Type caveat,
+> stated because it matters: HSP's `f` is a function on group *elements*, ours a
+> function on *subsets*; the shape of the promise transfers, the types do not. The
+> conclusion is unaffected — the missing half of the promise is the missing
+> theorem either way.)
+
+**Does "abelian HSP is quantum-easy" cast a classical shadow on `Λ_max`? No, twice.**
+
+1. **Identification, not counting.** Verified at source: Shor's algorithm solves an
+   *identification / period-finding* problem — find the order `r`, find `H`.
+   `Λ_max` is a **count** of configurations sharing a syndrome. R29's
+   no-complexity-floor result already covers this quantifier gap; this is a third
+   instance of it.
+2. **There is nothing to query, and nothing to estimate.** The speedup is phase
+   estimation on an explicitly constructed unitary, extracting a **period** from
+   eigenvalues. Our period is `D` and it is **known**. The unknown is a cardinality,
+   which no eigenvalue carries.
+
+**Shor's `U_a` vs our `twistPoly`/`comp(X^u)`: same group action, weak content.**
+`U_a : |k⟩ ↦ |ak mod N⟩` is multiplication by `a` on `ℤ/N`; `σ_u(x_r) = x_{ur}` is
+multiplication by `u` on the row index. Under Fourier duality these are dual forms
+of the **same** `(ℤ/n)^×` action. `[CONTENT, weak]` — a shared group action is not
+a shared theorem, and R15 already extracts everything this action gives (`q/2`
+coprime rows; §R35.2 re-derives the same 2048).
+
+**Can `StoneVonNeumann` supply `FibreTransitive`? No — the type mismatch is
+exponential.**
+
+```text
+   IsWeylPair.finrank_eq_of_irred :  dim V = n = 2^20 = 1,048,576
+   the configuration space       :  C(n, m̄),  log₂ = 1,048,519.5
+                                     i.e. dimension 2^1,048,519.5
+```
+
+> **`[KILLED]` The Weyl representation's DIMENSION is (to within 0.006%) the
+> LOGARITHM of the configuration space's dimension.** Stone–von Neumann gives
+> uniqueness of an `n`-dimensional irrep; `FibreTransitive` needs an orbit statement
+> in a `2^n`-dimensional space. This is a **new and sharper** reason than R21.2's
+> (which was that both group readings degenerate); the two compose, and the
+> quantum framing does not revive the route.
+
+---
+
+### R35.5 What this round changed
+
+```text
+   ADDED  [EXACT]   T*T = I + σ = 2·P_even; fold singular values √2 and 0, each ×n/2
+   ADDED  [EXACT]   the honest name for BREAK 1b is COLLISION DEGENERACY = gcd(r,n)
+   ADDED  [EXACT]   row stratification: 2048 clean rows, Σv₂(r) = q−1 = 4095, one worst row
+   ADDED  [SPEC]    gcd(r,n)=1 ⟹ rowEnergy = 2t  (one-line generalisation of rowEnergy_one)
+   ADDED  [QUESTION] hsize's rows vs hmult's rows coincide on the 2048 coprime rows —
+                     asked of the formalizer, NOT claimed
+   ADDED  [EXACT]   our band ⊆ complement of the HSP measurement support; R ∩ H^⊥ = ∅
+                     IS R33's admissibility criterion
+   ADDED  [EXACT]   blockSum_eq_zero = the HSP measurement statement — a FIFTH name
+   ADDED  [TABLE]   nine transitions assembled; rows 1–8 are ONE boundary
+   KILLED           Schrödinger evolution (T not unitary; β already real; no ∂_t on 21 points)
+   KILLED           "self-adjoint fold" — not well-typed (T changes the space)
+   KILLED           rowEnergy = kinetic energy (unweighted = mass, not |k|²-weighted)
+   KILLED           d0 = 2^13 inside the Page range (worth −0.49 bits: anti-evidence)
+   KILLED           HSP says anything about harith — the HSP PROMISE IS harith
+   KILLED           quantum-easy ⟹ classical shadow (identification vs counting; no oracle)
+   KILLED           SvN ⟹ FibreTransitive (2^20 vs 2^1048519.5 — exponential type mismatch)
+```
+
+**The round's shape, stated plainly.** Four physics/CS seeds, four exact
+statements, and **three of the four exact statements are obituaries.** That is the
+correct outcome for a mature dictionary: the seeds now land hard enough to produce
+theorems, and the theorems say the seeds do not transfer. The single forward step
+came from a place nobody pointed at — `gcd(r,n)` on the band — and it is a
+question for the formalizer, not a result.
