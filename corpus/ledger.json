@@ -5480,6 +5480,17 @@
       "track": "rigidity",
       "spine": true,
       "edges": []
+    },
+    "ROW.REFACTOR.THM": {
+      "id": "ROW.REFACTOR.THM",
+      "statement": "THE ROW INDEX IS FIRST-CLASS AND BREAK 1b IS STRUCTURAL (d2da8ed, build 3374 green, quarantine lint clean, 7 declarations standard axioms): NormBound now defines rowNorm n f r = sepRes n (twistPoly f r), rowCoeff (collision-counted via sum_fiberwise over a ↦ r·a % n), and rowEnergy; the row DFT identity eval_pow_twistPoly_pteDiff holds at EVERY row with collisions counted honestly, so the Parseval/AM-GM estimate consumes rowEnergy — not 2t — at every row; hsize_of_row_energies EXHIBITS R15's hsize as exactly a ∀-row energy hypothesis, so an instantiation knowing only E(f,1) = 2t (rowEnergy_one: the equality that makes row 1 special, no other row inherits it) visibly cannot discharge it — BREAK 1b is now typecheckable rather than narrated. AUDIT FINDING: the ℂ-quarantine docstring promise was ALREADY FALSE before NormBound (Crystal builds complexSmooth; Moment/Weyl state Plancherel over AddChar _ ℂ — NormBound was the fourth ℂ module, not the first); replaced by the mechanical lint corpus/lint_analysis_quarantine.py: allowlist exactly {NormBound, Crystal, Moment, Weyl} with stale-entry detection (the quarantine is a decision, not a drift), plus the strong property for NormBound alone — every INTERFACE-declared theorem has a ℂ-free STATEMENT (proofs may use ℂ), which is what PhasePlane depends on; comments stripped before scanning. TWO HONEST NOT-DONES: the relative-norm identity rowNorm f (2^k u) = |sepRes(n/2^k) f|^{2^k} (the two-liner estimate was wrong — needs the primitive-root fibre count and mathlib lacks Res(P∘X^m, Q∘X^m) = ±Res(P,Q)^m; the cheap cyclotomic half is noted); and listSize_eq_coset_enum_partial_sum (not typing-only — ncard fibre decomposition needs a finiteness hypothesis; the honest statement shape is recorded, not faked)",
+      "status": "THM",
+      "home": "Proxigap/Domain/NormBound.lean",
+      "home_anchor": "rowEnergy",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "spine": true,
+      "edges": []
     }
   }
 }
