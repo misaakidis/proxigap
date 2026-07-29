@@ -2081,3 +2081,81 @@ grid-supported directional data fall out of the two-branch law.
 *Queue updates: (2) folds into the auditor task with the four deployed
 primes named; (1) is a reasoner short-note candidate; (4) wants a
 scanner check of the DAS security literature before claiming novelty.*
+
+## Applications, third pass: decoding, cryptography, optimization, quantum, ML (2026-07-29)
+
+*The rule for this pass: only claims where OUR exact object already
+lives inside the target field's own machinery. Verified anchors:
+Falcon's NTT prime 12289 = 3·2^12+1 is literally one of our census
+spot-check primes; Kyber's 3329 = 13·2^8+1; qudit Pauli operators ARE
+clock-and-shift Weyl pairs.*
+
+**(1) DECODING — implicit list decoding beyond Johnson [DIR, the
+structure theorem as an algorithm class].** Under rigidity the entire
+super-Johnson list is (anchor M) + (choose j of B−1 block flips): a
+2^123-element list with an O(n)-size DESCRIPTION. So the two-branch law
+defines a new decoder output format — return the anchor and the
+combinatorial family implicitly instead of enumerating — making
+beyond-Johnson list decoding computationally meaningful where
+enumeration is absurd. Finding the anchor is unique-decoding-like;
+the family is closed-form. Companion fact with storage applications:
+psum_block_eq_zero says whole-block erasures are FREE for the low band —
+exact burst-erasure optimality for block-interleaved layouts on μ_n.
+
+**(2) CRYPTOGRAPHY — the Ring-LWE/NTT connection [NOW-adjacent, and
+the census already touched it].** Lattice crypto's NTT-friendly primes
+have exactly our 2-adic structure, and Ring-LWE error vectors ARE
+small-coefficient polynomials evaluated at roots of unity — our
+vanishing-sums-mod-p theory (pairSep, R15's forced multiplicity,
+the exceptional-prime discriminator) is a computable obstruction theory
+for when sparse/small ring elements can vanish on partial NTT point
+sets. Known subfield/CRT attacks on Ring-LWE exploit exactly coset
+evaluation structure — the crystal — and our contribution is the exact
+classification plus per-prime certificates: 'this (q, band, weight)
+admits no sporadic vanishing' as a verifiable statement. Falcon's
+12289 is already in our sweep data. Deliverable shape: the clean-prime
+auditor (task #64) extended to the lattice-crypto parameter zoo.
+
+**(3) OPTIMIZATION — certified-optimum benchmarks and atomic-norm
+failure sets [NOW/DIR].** (a) The crystal families are combinatorial
+optimization instances with PROVEN exponential-scale optima
+(max-agreement instances with certified optimum C(127,64)) — rare and
+valuable as solver benchmarks; the flat adversarial landscape (R25
+early data) makes them hard for local search by measurement, not
+conjecture. (b) For TV/atomic-norm super-resolution methods: the
+crystal is the exact failure set of dual certificates on 2-power grids
+— when the Candès–Fernandez-Granda machinery cannot separate, and by
+exactly how much (the stabilizer-index count of confusable
+configurations).
+
+**(4) QUANTUM — StoneVonNeumann.lean is machine-checked qudit-Pauli
+foundations [NOW, possibly first-of-kind].** The finite Heisenberg
+group IS the qudit Pauli group; IsWeylPair is the qudit clock-and-shift
+pair; our uniqueness/dimension/intertwiner theorems are THE foundational
+facts under qudit stabilizer QEC, teleportation, and QKD security
+arguments — now on standard axioms in Lean, with no mathlib
+counterpart (checked: mathlib has no finite Heisenberg material). As
+formal verification of quantum protocols grows, this module is
+importable infrastructure; the metaplectic/Gauss-sum layer (Weil.lean's
+ring-agnostic closed form) extends it to the Clifford-group level.
+Separately, task #63's Shor/HSP item stands: the crystal is the hidden
+subgroup, comb duality is the QFT-measurement identity.
+
+**(5) MACHINE LEARNING — positional aliasing of rotary embeddings
+[DIR, concrete and testable].** RoPE-style positional encodings ARE
+evaluations at roots of unity, and attention that effectively sees a
+band of frequencies inherits our fibre theory: position-set pairs in
+one fibre are PROVABLY indistinguishable to band-limited positional
+attention, and the crystal says the confusable families are
+block-periodic position patterns, counted by the two-branch law. That
+is a provable blind-spot theorem for a deployed encoding class, with
+d0 as the positional resolution limit — testable on synthetic tasks
+(can a transformer distinguish crystal-confusable position sets? the
+theory says no at band q, with the exact q → d0 tradeoff). Adjacent:
+sample-complexity lower bounds for learning on cyclic feature groups
+(log Λ_max unrecoverable bits), and moment-sketch adversaries (the
+crystal defeats AMS-style sketches with structured inputs).
+
+*Queue: (2) folds into #64's parameter zoo; (4) is a standalone
+mathlib-PR / paper-section candidate; (5) wants one small experiment
+(builder, low priority) before being claimed externally.*
