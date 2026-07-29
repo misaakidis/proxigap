@@ -10808,3 +10808,312 @@ half-occupied** (third sighting, first cause), the minimal neutral cluster has `
 d > q}` constituents so **baryon-sized singlets require a place at 3** and are impossible under
 the chain condition, and the Higgs and photon rows close as *mechanism without boson* and *no
 photon at all*.
+
+
+---
+
+## R51 (task #94) — the dark sector as accounting artifacts: dark matter's premise died at R50, dark energy has the WRONG SIGN, the cosmic coincidence is `1/c` (exact iff `p` is a Fermat prime), and the constant taxonomy DERIVES R54's form restriction (2026-07-29)
+
+*Adjudication of DEEP's "Dark matter, dark energy, and the universe prime" under the user's
+recorded steer (artifacts first, exotic entries only as fallback; dark energy DEMOTED, the `Λ`
+rows non-load-bearing) and pre-registered correction (a) (the place set is `{2, p, ∞}`; the
+constant taxonomy is the adelic place split). Arithmetic in `experiments/r51_dark_sector.py`.*
+
+### R51.0 Verdicts
+
+```text
+  draft item                        tag         verdict
+  --------------------------------  ----------  ------------------------------------------
+  dark matter = the dyadic sector   PREMISE     the draft derives it from "the modes that
+                                    GONE        do NOT couple to the photon" — and R50.6
+                                                killed the photon. With no photon there is
+                                                no coupling for anything to lack
+  → the artifact reading             PRICED AT   the honest statement survives and is worth
+    (user steer, adopted)            ZERO        nothing quantitatively: the model's
+                                                structureless fraction is 1 to a MILLION
+                                                bits (1 − 2^{−1048396}) against the
+                                                measured 0.84. Ratio dark:visible is
+                                                2^1048396 : 1 vs 5.5 : 1
+  → and "dark" is misattributed      CORRECTED   the corpus's one exact invisibility theorem
+                                                (R35's HSP measurement-support
+                                                complementarity) is about the WHOLE band,
+                                                not its dyadic part
+  → pick / merge / kill              KILLED      the two candidates (dyadic MODES, sporadic
+                                    BOTH        CONFIGURATIONS) live at different levels
+                                                and neither is dark matter
+  dark energy = the n/2 capacity     KILLED,     not merely demoted: THE SIGN IS WRONG. The
+   term                              structurally model's only dynamical radial flow
+                                                CONTRACTS (n → n/2 per tick, arrow fixed by
+                                                dissipation), and Λ drives accelerated
+                                                EXPANSION. No free parameter can flip it
+  → what n/2 actually is             [EXACT]     an additive state-independent normalisation
+                                                in a conservation law — a constant of
+                                                integration, not an energy density
+  "Λ small = square-root             KILLED      it invokes exactly the mechanism the
+   cancellation"                                 program GATED: at the prize |μ_n| = 2^20 vs
+                                                √p = 2^128, so the Weil scale is 108 bits
+                                                WORSE than trivial and never binds. And
+                                                ε* = p^{−1/2} is the BIRTHDAY scale (banked
+                                                as √|F|), not a cancellation scale
+  Λ·S ≈ 1 "FORCED by both being      CORRECTED   Λ·S = n/p = 1/c EXACTLY, where p = 1 + c·n.
+   powers of the same p"                         Not forced — EQUIVALENT to the cofactor
+                                                being O(1). And Λ·S = 1 exactly iff c = 1
+                                                iff p is a FERMAT prime: v ∈ {1,2,4,8,16}
+                                                only. At v = 405, Λ·S = 1/24
+  the universe prime is a CLASS      SHARPENED   sharper than the draft: every p-dependent
+                                                constant in the corpus is a function of
+                                                log p ALONE, so the PRIME IS UNOBSERVABLE
+                                                in the model — the datum is one real number
+  the constant taxonomy             [EXACT]     THE ROUND'S POSITIVE RESULT. Correction (a)
+                                                applied: every constant factors as
+                                                (dyadic) × (rational in log p) × (Γ/π), i.e.
+                                                as a product of LOCAL FACTORS at {2, p, ∞} —
+                                                which IS R54's form restriction, so the
+                                                restriction is DERIVED, not observed
+  self-verification / fine-tuning    ALREADY     the same world-quantifying argument R47.2
+   as observer selection             ADJUDICATED already ruled not-mathematics-as-stated
+```
+
+### R51.1 The dark-matter row loses its premise, and the artifact reading prices at zero
+
+**The premise.** The draft: *"In the particle dictionary the photon is the free angular sector
+(coprime rows). The modes that do NOT couple to it are the high-`v₂` (dyadic) modes … angularly
+DARK."* R50.6 killed both photon candidates — the central `U(1)` is already spent as `ħ`, and
+the coprime rows are a Galois multiplet with `rowEnergy = 2t > 0` and no connection anywhere in
+the model.
+
+> **`[PREMISE GONE]` "Dark" means *does not couple to the electromagnetic field*. This model has
+> no electromagnetic field, so nothing in it can be dark in that sense. The row cannot be
+> repaired by choosing the other photon candidate, because both are gone.**
+
+**The artifact reading, adopted per the steer, and priced.** What survives without the photon is
+the measured statement: the sporadic (non-block) fraction dominates the state count while the
+extremal structure is crystalline. Quantified at the prize radius:
+
+```text
+   configurations at the prize radius   log₂ C(2^20, 520192)  =  1 048 519.5195
+   the anchored crystalline family      log₂ C(127, 64)       =        123.1711
+   model structured fraction                                  =  2^{−1 048 396.3}
+   model dark:visible ratio                                   =  2^{1 048 396} : 1
+   OBSERVED dark:visible (Ω_c : Ω_b)                          =           5.5 : 1
+```
+
+> **`[PRICED AT ZERO]` The model's structureless fraction is `1` to a million bits; the measured
+> dark fraction of matter is `0.84`. **There is no quantitative identification and there cannot
+> be one** — the model's answer is not 0.84-shaped, it is 1-shaped. And the qualitative residue
+> ("entropy is dominated by structureless configurations while the extremal ones are ordered")
+> is a property of *every* statistical model with a small ordered sector; it discriminates
+> nothing. The user's steer is confirmed by arithmetic: the dark-matter entry is bookkeeping,
+> and the bookkeeping is uninformative.**
+
+**And one correction inside the artifact reading.** The draft calls the dyadic sector
+"angularly dark — visible only through the radial/bulk channel".
+
+> **`[CORRECTED]` The corpus has exactly one *theorem* about invisibility, and it is R35's: the
+> band `R` is the exact complement of the abelian-HSP measurement support (`R ∩ H^⊥ = ∅`), so
+> **the rows a Fourier-sampling observer can never output are the whole band, not its dyadic
+> part.** The dyadic sub-sector's peculiarity is different and already named: singleton Galois
+> orbits at `l = 11, 12` (R38.5), i.e. no *angular averaging*, which is a statement about
+> available estimates, not about visibility. Two distinct facts; the draft merges them and
+> assigns the theorem to the wrong sector.**
+
+**Pick, merge, or kill — the draft's own instruction.** The two candidates are *dyadic modes*
+(objects in `Ĝ`, indexed by `r`) and *sporadic configurations* (objects in `2^{μ_n}`, indexed by
+`M`). `[KILL both]`: they are not the same kind of object, no map between them is proposed, and
+neither is dark matter. What each *is* remains banked (R35.2's stratification; the census's
+`sporadic_frac → 1`).
+
+### R51.2 Dark energy: the sign is wrong, which is stronger than demoted
+
+The user's steer demotes dark energy. The arithmetic goes further, and it is worth stating
+because a demotion invites later revival.
+
+```text
+   the model's radial dynamics :  fold, n → n/2, ONE tick per shell, 20 ticks total
+   its arrow of time           :  fixed by dissipation (T*T = 2·P_even, half-dim kernel);
+                                  R52's "time is v₂" makes the tick count the clock
+   ⟹ the model's spatial extent HALVES per tick — a monotone CONTRACTION
+   a cosmological constant     :  drives accelerated EXPANSION
+```
+
+> **`[KILLED, structurally]` The model's one dynamical radial flow runs the wrong way, and there
+> is no free parameter to flip it: the fold is `x ↦ x²` and its direction is the direction in
+> which the map is defined. Reading the tower upward (R43's `lim→ = ℤ(2^∞)`) is a *duality*, not
+> a dynamics — R43 was explicit that the boundary colimit is the dual object, not a time
+> evolution. **So the model does not have a demoted dark-energy candidate; it has none.**
+> Recorded so the row cannot be revived by a later section that forgets the arrow.**
+>
+> **`[EXACT — what the `n/2` term is]` In `capacity = agr + BulkHamiltonian` with
+> `capacity = n/2 + |Both|`, the `n/2` is a state-independent additive constant in an exact
+> accounting identity — **a constant of integration**. Calling it a vacuum energy density
+> requires a volume, a density and a stress tensor, none of which exist here. The identity
+> itself is machine-checked and untouched.**
+
+**And the smallness argument dies on the program's own gate.** The draft: *"The model's small
+parameter is `ε* = 2^{−128} = p^{−1/2}`: the square-root cancellation scale (Weil/GM) of the
+universe prime … 'the cosmological constant is small' and 'character sums exhibit square-root
+cancellation' are the same sentence."*
+
+> **`[KILL]` Two errors, and the second is self-inflicted. (i) `ε* = p^{−1/2}` is banked as the
+> **BIRTHDAY** scale — SYNTHESIS §1: *"The budget is the square root of the field … the prize
+> asks whether a ball can hold the birthday number of `F`"* — not as a cancellation scale.
+> (ii) The Weil/square-root scale is the one scale this program has *proved* never binds:
+> SYNTHESIS §3's **108-bit gate**, `|μ_n| = 2^20` against `√p = 2^128`, *"trivial beats Weil;
+> all analytic seeds gated"*. **So the explanation invokes a mechanism the corpus proved
+> vacuous, to explain a smallness that is a definition** (`Λ = p^{−1}` is small because `p` is
+> large, and `p`'s size is an input via `log₂p = n/q`). Zero content, and the specific decoration
+> chosen is the inapplicable one.**
+
+### R51.3 The cosmic coincidence, computed: `Λ·S = 1/c`, and it is exact only at Fermat primes
+
+The draft asserts *"the cosmic coincidence `Λ·S ≈ 1` (in-model FORCED: both are powers of the
+same `p`)"*. With the map's own assignments `Λ = p^{−1}`, `S = n`, and admissibility
+`p = 1 + c·n`:
+
+```text
+   Λ · S  =  n/p  =  n/(1 + c·n)  =  1/c   exactly (to the precision n ≫ 1)
+
+     v      least admissible c        Λ·S       log₂(Λ·S)
+     8              1                 1/1        0.0000     ← Fermat prime 257
+    16              1                 1/1        0.0000     ← Fermat prime 65537
+    20              7                 1/7       −2.8074
+    32             18                 1/18      −4.1699
+    64             12                 1/12      −3.5850
+   128             21                 1/21      −4.3923
+   202            135                 1/135     −7.0768
+   405             24                 1/24      −4.5850     ← R53's p = 3·2^408+1 = 1+24·2^405
+```
+
+> **`[CORRECTION, exact]` The coincidence is **not forced**. `Λ·S = 1/c` is an identity, and
+> `c > 1` for almost every admissible instance, so `Λ·S ≈ 1` is **equivalent to the cofactor
+> being `O(1)`** — i.e. to `p` being a least-admissible, Proth-shaped prime. Sharper:
+> **`Λ·S = 1` EXACTLY iff `c = 1` iff `p = 2^v + 1` is a FERMAT prime**, which happens at
+> `v ∈ {1,2,4,8,16}` and (conjecturally) nowhere else. So in this model the cosmic coincidence
+> can be exact only on domains of at most `2^16` points, and at cosmological scale it is off by
+> the cofactor — `1/24` at `v = 405`, which is R53's own prime read as a coincidence defect.
+> **The draft's `FORCED` is withdrawn and replaced by an identity plus an arithmetic condition
+> on the prime.****
+
+This also pre-empts R53's flagged curiosity: the "least-prime excess" and the coincidence defect
+are the *same* number `c`, so they are one item, not two, and R53 should price them jointly.
+
+### R51.4 The round's positive result: the constant taxonomy IS the three-place split, and it DERIVES R54's form restriction
+
+Correction (a) says the place set is `{2, p, ∞}` and the taxonomy is the adelic place split
+(R44.3 placed two of the three: `√n` finite, `√π = Γ(1/2)` archimedean). Carrying it out on the
+whole pool:
+
+| constant | value | place 2 | place `p` | place `∞` |
+|---|---|---|---|---|
+| `n`, `q`, `D`, `B`, `d0`, `v`, `e₂(l)` | `2^20`… | powers of 2 | — | — |
+| `63.5 = (B−1)/2` | 63.5 | dyadic rational | — | — |
+| `log₂p` | 256 | — | `log₂p` | — |
+| `T = 1/log p` | 0.0056355 | — | `1/log p` | — |
+| `ε* = p^{−1/2}` | `2^{−128}` | — | `p^{−1/2}` | — |
+| budget `q·log₂p` | `2^20` | `2^12` | `log₂p` | — |
+| `16√π` | 28.3593 | `2^4` | — | `Γ(1/2)` |
+| sliver `1 + ½log₂(πB/2)` | 4.82575 | `B = 2^7` | — | `π` (Gamma) |
+
+Checked numerically: `16√π = 2^4·Γ(1/2)` and `= 2√(πB/2)` at `B = 128`, both to `10^{−12}`.
+
+> **`[EXACT]` **Every constant in the corpus's pool is a product of local factors at the three
+> places**: a dyadic rational at 2, a rational function of `log p` at `p`, and a `Γ`/`π`-type
+> factor at `∞`. Two constants are genuinely *mixed* and both mix exactly two places — the
+> budget (`2 × p`) and `16√π` (`2 × ∞`) — and no constant needs a factor outside the three.
+>
+> **The consequence is the round's real output.** R54's draft states as its *"genuine
+> falsifiable content"* a **FORM RESTRICTION**: *"dyadic rationals …, ratios involving `log₂p`
+> …, and small closed-form algebraic-transcendental constants (`16√π = √(256π)`)"*. That is not
+> three empirical categories — **it is the list of local factors at `{2, p, ∞}`, and the
+> restriction is therefore DERIVED from the place structure R42/R44 established, not observed on
+> a pool.** Upgrade for R54: the form restriction is a *theorem-shaped* statement about the
+> problem's places, so its falsifier sharpens to *"a fundamental dimensionless constant that does
+> not factor over the three places"*, and the model's own constants are a check of it rather than
+> its evidence.**
+
+**And this explains the measured `26/26` universality one level deeper than R44 did.** R44 said
+an archimedean local factor cannot see `p`. The three-place version says more: the geometric
+constants are **place-2** factors, and the reason they are `p`-independent is that they are local
+at a *different place*. Universality is not a measurement about primes; it is the definition of
+locality, and the census verified it 26 times.
+
+### R51.5 The prime is unobservable: only `log₂p` enters
+
+The draft's *"our universe prime is any `p ≡ 1 mod 2^20` of exactly 256 bits — the class, not an
+individual"* is right and understated. Evaluating every `p`-dependent constant of the corpus at
+four admissible primes `p ≡ 1 mod 2^20` (7340033, 13631489, 23068673, 26214401):
+
+```text
+   T = 1/log p , ε* = p^{−1/2} , budget = q·log₂p , the sliver's 2^128 target
+   — every one is a function of  log p  ALONE
+   and no structural constant (n, q, D, B, d0, dyadicMult, 13 shells, crystal fraction,
+   63.5, 16√π) appears in the list at all
+```
+
+> **`[EXACT]` **The prime is unobservable in the model**: nothing in the corpus distinguishes two
+> admissible primes of the same size. The "universe prime" is not a class of primes carrying
+> structural information — it is **one real number, `log₂p = 256`**, and the class is the fibre
+> of the map `p ↦ log₂p` over it. This is the strongest form of the draft's point and it makes
+> the R53 computation's status precise: exhibiting the least admissible prime pins a
+> *representative*, and by this statement the representative carries no model content beyond its
+> size (which R53's own scope note already says — now with a reason).**
+
+**On the self-verification/fine-tuning argument.** The draft closes with *"a universe that
+verifies itself sits at the point where verification has exactly zero slack; the 'fine-tuning
+problem' is observer-selection by self-verification"*, tagged `[ARGUMENT]`.
+
+> **`[ALREADY ADJUDICATED]` This is R33's invoice quantified over worlds, and R47.2 ruled on it:
+> *"That sentence quantifies over worlds, and R29's single-instance discipline applies to it as
+> much as to `Λ_max`."* No new verdict; the tag `[ARGUMENT]` is correct and the argument is not
+> mathematics as stated. What *is* a theorem is the tuning identity `q·log₂p = n` itself, now
+> resolved into thirteen per-shell parts (R42.2).**
+
+### R51.6 What changed
+
+```text
+   ADDED  [EXACT] the constant taxonomy IS the three-place split {2, p, ∞}: every constant
+                  factors as (dyadic) × (rational in log p) × (Γ/π), with exactly two mixed
+                  constants (the budget: 2×p; 16√π = 2^4·Γ(1/2): 2×∞) and none needing a
+                  fourth kind — so R54's FORM RESTRICTION is DERIVED, not observed
+   ADDED  [EXACT] 26/26 p-universality = the geometric constants are local at the place 2, so
+                  their p-independence is the definition of locality (one level deeper than
+                  R44.3's archimedean version)
+   ADDED  [EXACT] Λ·S = n/p = 1/c exactly, where p = 1 + c·n: the cosmic coincidence is a
+                  SMALLNESS CONDITION ON THE COFACTOR, not forced
+   ADDED  [EXACT] Λ·S = 1 exactly ⟺ c = 1 ⟺ p is a FERMAT prime ⟺ v ∈ {1,2,4,8,16} — the
+                  coincidence can be exact only on domains of ≤ 2^16 points; 1/24 at v = 405
+   ADDED  [EXACT] every p-dependent constant is a function of log p ALONE, so the PRIME IS
+                  UNOBSERVABLE: the universe-prime datum is one real number, log₂p = 256
+   ADDED  MEASURED the model's structureless fraction at the prize radius is 1 − 2^{−1048396}
+                  against the observed dark:visible 5.5 : 1 — the dark-matter identification
+                  is not merely unproven, it is the wrong SHAPE
+   KILLED         dark matter as an entry: its premise ("does not couple to the photon") died
+                  with R50.6's photon; both candidates killed, at different levels
+   KILLED         dark energy as an entry: THE SIGN IS WRONG (the model's radial dynamics
+                  contracts, one halving per tick, arrow fixed by dissipation) — stronger than
+                  the user's demotion, and recorded so the row cannot be revived
+   KILLED         "Λ is small by square-root cancellation": ε* is the BIRTHDAY scale (banked),
+                  and the Weil scale is the program's own 108-bit gate — 108 bits worse than
+                  trivial, never binds
+   CORRECTED      "angularly dark": the corpus's one invisibility theorem (R35's HSP support
+                  complementarity) is about the WHOLE band, not the dyadic sub-sector; the
+                  dyadic peculiarity is singleton Galois orbits, an estimate fact
+   CORRECTED      the n/2 capacity term is a constant of integration in an accounting
+                  identity, not an energy density (no volume, no density, no stress tensor)
+   NOTED          R51.3 pre-empts R53: the "least-prime excess" and the coincidence defect are
+                  the SAME cofactor c and must be priced once, not twice
+```
+
+**The finding, in one sentence.** The dark sector adjudicates as the user steered — artifacts, not
+substance — and the artifacts price at zero in both directions: dark matter loses its premise the
+moment R50 killed the photon, and its surviving accounting reading gives a structureless fraction
+of `1` to a million bits against a measured `0.84`, while dark energy is not demoted but
+**eliminated by sign**, since the model's only radial dynamics contracts one halving per tick and
+a cosmological constant must expand; the `Λ·S ≈ 1` coincidence turns out to be the exact identity
+`Λ·S = 1/c` — equal to `1` precisely at Fermat primes, hence only for `v ≤ 16` — and the smallness
+story invokes the one scale this program proved vacuous (`√p`, 108 bits worse than trivial);
+what the round *gains* is on the other side of the ledger: applying correction (a) to the whole
+constant pool shows every constant is a product of local factors at `{2, p, ∞}`, with exactly two
+mixed constants and none outside the three places, so **R54's form restriction is not a pattern
+noticed in a pool — it is the adelic place structure of the problem**, and the prime itself is
+unobservable, the entire arithmetic input being the single real number `log₂p`.
