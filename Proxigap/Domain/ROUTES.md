@@ -11942,3 +11942,250 @@ constant is a small integer that passes; and the hunt for one new forced quantit
 has, and the ring they generate is disjoint from the measured constants at relative `10^{−4}`**, a
 test with `+17` bits of pre-registered power whose asymmetric outcome is that a hit would have cost
 the model five bits and the miss confirms it by a twentieth of one.
+
+
+---
+
+## R55 (task #98) — gravity: the framing anomaly's exponent is the SIGNATURE mod 8 of a finite quadratic form (`σ = 1`, two independent routes, eight `n`), the mode-blind/state-dependent tension dissolves because the loss is RELATIONAL, and background independence is NOT the (G,R,H) theory's to give (2026-07-29)
+
+*Adjudication of DEEP's "Gravity and general relativity in the model". The brief named the
+topological-gravity item strongest, asked for the mode-blind vs state-dependent tension to be
+resolved, and assigned background independence to the universal theory. Links fetched first:
+Wikipedia "Chern–Simons theory" — which turns out to contain **no** framing-anomaly formula, and
+that absence is load-bearing below. Arithmetic in `experiments/r55_gravity.py`. Inputs: R45's
+tested `c = n^{3/2}ζ₈`, R52's arrow and cone results, R51.2's no-stress-tensor point.*
+
+### R55.0 Verdicts
+
+```text
+  draft item                        tag          verdict
+  --------------------------------  -----------  -----------------------------------------
+  topological gravity + ζ₈ framing  UPGRADED     THE ROUND'S RESULT. The anomaly's exponent
+   anomaly (the brief's "strongest") to a NAMED   is computed two independent ways and both
+                                    INVARIANT    give 1: (i) the normalised modular anomaly
+                                                 ((S/√n)T)³ = ζ₈^1·I at n = 4,8,16,32,64
+                                                 (residual ≤ 3.1e−14); (ii) MILGRAM's
+                                                 formula on the finite quadratic form
+                                                 q(j) = j²/(2n) gives σ ≡ 1 mod 8 at
+                                                 n = 4…1024. So the ζ₈ is not a fitted
+                                                 phase — it is the SIGNATURE mod 8
+  → "= c mod 8", the CS reading      [VOCAB],     the fetched Chern–Simons page contains NO
+                                    UNSOURCED    framing-anomaly formula, so there is no
+                                                 sourced definition to price against. Per
+                                                 mode-12 discipline the central-charge
+                                                 conversion is NOT claimed
+  no gravitational waves / no        STANDS       correct given R21's empty bulk; and the
+   gravitons                                      2+1-D comparison is [VOCAB] (the fetched
+                                                 page does confirm CS is a TQFT "without
+                                                 metric requirements")
+  mode-blind map vs state-dependent  RESOLVED     the tension is a level confusion and it
+   loss (the brief's request)                     dissolves on Bulk.lean's own signature:
+                                                 BulkHamiltonian takes TWO arguments
+                                                 (f, c), so the loss is RELATIONAL, not a
+                                                 function of a state. Connection universal,
+                                                 comparison state-dependent — which is what
+                                                 curvature is about. Law re-verified 8/8
+  "the Einstein equation analogue"   DOWNGRADED   a SCALAR accounting identity with no
+                                                 indices, no metric and no stress tensor
+                                                 (R51.2). Keep "the bulk conservation law"
+                                                 [THM]; drop "Einstein equation"
+  mode 12 = the equivalence-         KILLED       quantifier error: mode 12 is about OUR
+   principle mode                                 ESTIMATES, the equivalence principle is
+                                                 about NATURE. Conflating an estimate's
+                                                 blindness with an object's property is the
+                                                 exact error R39.6 corrected in R38.8
+  Schwarzschild = zero-slack         DOWNGRADED   R54.1: the global identity is a fit or a
+   saturation                                     tautology depending on how q is read; what
+                                                 has content is R42.2's per-shell resolution
+  black-hole entropy, 4G ≡ 1         STANDS       deflationary and correct; and R52 sharpens
+                                                 it: S_max = n BITS because configurations
+                                                 are subsets, so S = A with coefficient 1
+  geodesics on a tree                [EXACT],     verified: cone-merge depth = v − v₂(x−y),
+                                    trivial      0 violations; the metric IS the 2-adic
+                                                 ultrametric and geodesics are unique
+  singularities resolved             STANDS,      the terminus μ_1 is in the FUTURE (R52), so
+                                    RE-ORIENTED  the resolved singularity is a regular Big
+                                                 CRUNCH, not a Big Bang
+  background independence at the     KILLED       NOT the (G,R,H) theory's to give: what the
+   (G,R,H) level                                  general theory buys is isomorphism-
+                                                 invariance, which every mathematical theory
+                                                 has. GR's content is that the METRIC IS
+                                                 DYNAMICAL, and there is no metric degree of
+                                                 freedom here (R52: no spacetime, a filtered
+                                                 group). The honest negative STANDS undischarged
+```
+
+### R55.1 The strongest item, upgraded: the anomaly's exponent is a signature
+
+R45 simplified the banked metaplectic anomaly to `c = n^{3/2}·ζ₈` and R46 tested it as a formula at
+five `n`. The gravity draft reads the `ζ₈` as a framing anomaly. R55's job was to make that exact,
+and the exactness available is better than the reading asked for.
+
+**Route (i): the normalised modular anomaly.** Recomputed from scratch with `S = DFT/√n` (unitary)
+and `T = diag(τ^{j²})`, `τ` a primitive `2n`-th root:
+
+```text
+      n :   4        8        16       32       64
+   |((S/√n)T)³|  = 1.00000000 at every n
+   arg / (2π/8)  = 1.000000   at every n        residual vs c·I ≤ 3.12e−14
+```
+
+**Route (ii): Milgram's formula, which supplies the NAME.** For a finite quadratic form `q` on a
+finite abelian group `A`, `Σ_{x∈A} e(q(x)) = √|A|·e(σ/8)` with `σ` the **signature mod 8**. Our form
+is `q(j) = j²/(2n)` on `ℤ/n` — exactly the form `T_quad` implements:
+
+```text
+      n :  4    8    16   32   64   128  256  1024
+   |G|/√n = 1.000000000 at every n
+   σ mod 8 =  1    1    1    1    1    1    1    1
+```
+
+> **`[EXACT — upgraded from a fitted phase to a named invariant]` **The metaplectic anomaly's
+> `ζ₈`-exponent is the SIGNATURE mod 8 of the finite quadratic form `q(j) = j²/(2n)`, and it equals
+> `1`** — obtained two independent ways (the modular relation at five `n`; Milgram's Gauss sum at
+> eight `n`, up to `n = 1024`) which agree exactly. So the corpus's `ζ₈` is not a numerological
+> phase and not merely "an 8th root of unity": **it is `σ = 1`**, a classified invariant of a
+> quadratic module, and the reason the anomaly lives in `ℤ[ζ₈]` is Milgram's `mod 8`. This is the
+> third rung of the program's own ladder (prose < formula < theorem) for this constant: R12.7 fitted
+> it at two `n`, R45 gave the formula, R46 tested it at five, **R55 identifies what it is.****
+
+**And the reading the draft wanted is NOT claimed, on purpose.** The draft says the anomaly is *"a
+framing anomaly (`c mod 8`), the Chern–Simons/TQFT fingerprint"*.
+
+> **`[VOCAB, unsourced — and the absence is the finding]` The Wikipedia Chern–Simons page was
+> fetched this round and **contains no framing-anomaly formula, no central charge, and no
+> `exp(2πic/24)`**. Under mode-12 discipline (price from a formula or theorem, never from prose) the
+> conversion `ζ₈ ↦ c mod 24` therefore has **no sourced definition available to this round** and is
+> not claimed. What the page does supply is the topological character (a TQFT "without metric
+> requirements"), which supports the *qualitative* item — no local degrees of freedom — and nothing
+> quantitative. **The honest statement: the anomaly is `σ = 1` (established); calling `σ` a central
+> charge requires a source this round did not obtain.** Flagged as a cheap, well-posed follow-up:
+> one fetch of a CS/TQFT framing-anomaly source would either land the identification or kill it.**
+
+### R55.2 The tension the brief asked about: the loss is relational, and that is what dissolves it
+
+The draft asserts both *"universality of gravitation = mode-blindness of the fold"* and *"CURVATURE
+= the failure of lossless transport across a fold step = BulkHamiltonian"*. Read naively these
+conflict: how can a mode-blind map have a state-dependent loss?
+
+**The resolution is in `Bulk.lean`'s signature, and it is decisive.**
+`BulkHamiltonian D hv f c = #{y : f and c disagree at BOTH points of the fibre over y}` — **two
+arguments**. Re-verified here (`n = 16`, ternary alphabet, 8 random pairs): the law
+`BulkHamiltonian + agr = n/2 + |Both|` holds `8/8`, with `agr` ranging `0..6` and the loss `2..8`
+over pairs.
+
+> **`[RESOLVED]` **There is no tension, because the two statements are about different objects.**
+> The **map** is one fixed operator that reads no labels — that is the mode-blindness. The **loss is
+> not a function of a state at all**: it is a functional of a *pair*, distance-like. In relativistic
+> language the state-independent object is the **connection** and the state-dependent one is the
+> **failure of two things to be transported together** — which is exactly what curvature and
+> holonomy are *about*. **So the draft's phrase "curvature = the failure of lossless transport"
+> survives verbatim and is the correct reading; what fails is the implicit one-state version of it**,
+> and any future statement must keep both arguments. (This also explains why `BulkHamiltonian = 0`
+> iff every antipodal fibre contains an agreement — a *relative* flatness condition, not an
+> intrinsic one.)**
+
+**And the Einstein-equation name must go.** The law is a scalar identity: no indices, no metric, no
+stress tensor (R51.2 established the last point when killing the `Λ`-term reading).
+
+> **`[DOWNGRADED]` Keep `[THM]` for *"capacity = agreement + loss"*, drop *"the Einstein equation
+> analogue"*. A conservation law is not a field equation, and claiming tensorial content the object
+> does not have is precisely the kind of row R54 spent a round deleting.**
+
+**And "mode 12 IS the equivalence-principle mode" is a quantifier error.** Mode 12 says
+`GM/QM ≈ 1` so *our estimates* cannot separate crystal from gas. The equivalence principle says
+*nature* does not distinguish composition.
+
+> **`[KILL]` One is a limitation of the instrument, the other a property of the object. R39.6
+> corrected exactly this promotion in R38.8 (*"A positive annealed count means the mean-based method
+> is silent, not that the truth is different"*), and the same correction applies here. The
+> equivalence-principle *reading of the fold* — one operator, no labels — is fine and is R55.2's
+> first sentence; **the reading of mode 12 is not.****
+
+### R55.3 Background independence: not the universal theory's to give
+
+The draft: *"If a background-independent formulation exists it would live at the (G,R,H)
+classification level (the theory over ALL domains), not within one instance — R55 to assess."*
+Assessed:
+
+> **`[KILL]` **What the (G,R,H) level supplies is isomorphism-invariance: theorems about the triple
+> that do not depend on a presentation. Every mathematical theory has that.** GR's background
+> independence is a different and much stronger statement: **the metric is a dynamical variable**,
+> and solutions are equivalence classes of *metrics* under diffeomorphism. In this model there is no
+> metric degree of freedom to be dynamical — R52.5: the object is a **filtered group**, not a
+> spacetime, and the filtration is canonical (the chain `μ_{2^k}` is unique in a cyclic 2-group). So
+> quantifying over domains changes *which fixed background* one works over; it does not make any
+> background dynamical. **The honest negative stands, undischarged, and it should be recorded as
+> undischargeable at this level rather than deferred to a future theory.****
+
+A sharper way to say the same thing, and it is the round's second-best line: **the filtration is
+canonical, so there is nothing to be diffeomorphism-invariant *under*.** Where GR has a gauge group
+acting on geometries, this object has a *unique* geometry and its symmetry group (Galois ×
+block-groupoid, R55/R40) acts *within* it. That is the structural reason the analogue is absent, and
+it is a theorem about cyclic 2-groups rather than a gap in our development.
+
+### R55.4 The rows that stand, briefly, and one that R54 already moved
+
+* **No gravitational waves, no gravitons.** Correct: R21/FoldTrans's empty interior means no
+  propagating bulk degrees of freedom. The 2+1-D comparison is `[VOCAB]` and the fetched page
+  supports only the qualitative "topological, no metric requirements".
+* **Black-hole entropy, `4G ≡ 1`.** Deflationary and right, and R52 sharpens it: `S_max = n`
+  **bits** precisely because every configuration is a subset (R48.5), so `S = A` with coefficient
+  exactly 1 and there is no `1/4` to explain away — the model *has no independent `G`*, which is a
+  statement about units, correctly tagged.
+* **Geodesics.** Verified: the cone-merge depth is `v − v₂(x−y)` with 0 violations over all pairs at
+  `n = 32`, so the bulk metric *is* the 2-adic ultrametric and the geodesic through the meet is
+  unique. `[EXACT]`, and trivial — "free fall is the fold path" has nothing to vary.
+* **Singularities resolved by finiteness.** Stands, **re-oriented**: `μ_1` is the *terminus of time*
+  (R52.2), so the model's resolved singularity is a regular **Big Crunch**, not a Big Bang. Anything
+  written about "the singularity" must say which end.
+* **Schwarzschild = zero-slack saturation.** Already downgraded at R54.1: the global identity is a
+  fit or a tautology depending on how `q` is read, and R42.2's thirteen per-shell identities are
+  where the content is. R55 does not re-litigate it.
+
+### R55.5 What changed
+
+```text
+   ADDED  [EXACT] the metaplectic anomaly's ζ₈-exponent IS the SIGNATURE mod 8 of the finite
+                  quadratic form q(j) = j²/(2n), and it equals 1 — two independent routes:
+                  ((S/√n)T)³ = ζ₈^1·I at n = 4..64 (residual ≤ 3.1e−14) and Milgram's Gauss
+                  sum at n = 4..1024. Third rung of the ladder for this constant: fitted (R12.7)
+                  → formula (R45) → tested (R46) → IDENTIFIED (R55)
+   ADDED  [RESOLVED] the mode-blind/state-dependent tension is a level confusion:
+                  BulkHamiltonian(f, c) takes TWO arguments, so the loss is RELATIONAL. Map =
+                  connection (universal); loss = failure to co-transport (state-dependent) —
+                  which is what curvature is about. Law re-verified 8/8 at n = 16
+   ADDED  [EXACT] the bulk metric IS the 2-adic ultrametric: cone-merge depth = v − v₂(x−y),
+                  0 violations over all pairs at n = 32; geodesics unique by the tree property
+   ADDED  [EXACT] background independence is UNDISCHARGEABLE at the (G,R,H) level, and the
+                  reason is a theorem about cyclic 2-groups: THE FILTRATION IS CANONICAL, so
+                  there is nothing to be diffeomorphism-invariant under. What the general theory
+                  buys is isomorphism-invariance, which every mathematical theory has
+   ADDED  [RE-ORIENTED] the resolved singularity is a regular Big CRUNCH: μ_1 is the terminus of
+                  time (R52.2), not the origin
+   KILLED         "mode 12 IS the equivalence-principle mode" — quantifier error (an estimate's
+                  blindness vs an object's property); same correction as R39.6 on R38.8
+   KILLED         background independence as a deliverable of the universal theory
+   DOWNGRADED     "the Einstein equation analogue" → "the bulk conservation law" [THM]: a scalar
+                  identity with no indices, no metric, no stress tensor (R51.2)
+   NOT CLAIMED    the Chern–Simons central-charge conversion (ζ₈ ↦ c mod 24): the fetched CS page
+                  has NO framing-anomaly formula, so under mode-12 discipline there is nothing to
+                  price against. Cheap well-posed follow-up: one sourced fetch decides it
+   STANDS         no gravitational waves/gravitons (empty bulk); 4G ≡ 1 as units, sharpened by
+                  R52's n-bit register (S = A with coefficient 1)
+```
+
+**The finding, in one sentence.** The brief's designated strongest item pays off, and it pays off as
+arithmetic rather than as a physics name: the `ζ₈` in the metaplectic anomaly **is the signature mod
+8 of the finite quadratic form `q(j) = j²/(2n)`, and that signature is `1`** — established twice
+independently (the normalised modular relation `((S/√n)T)³ = ζ₈` at five `n`, and Milgram's Gauss
+sum at eight `n` up to `1024`), which turns a constant the corpus had *fitted*, then *formulated*,
+then *tested*, into one it can now **name**; the framing-anomaly reading itself is left unclaimed
+because the fetched Chern–Simons source contains no framing-anomaly formula and the program does not
+price from prose; the mode-blind/state-dependent tension the brief asked about dissolves the moment
+one reads `Bulk.lean`'s signature — **the loss takes two arguments, so it is relational, exactly as
+curvature is** — while the "Einstein equation" name goes (a scalar identity has no tensor content)
+and "mode 12 is the equivalence-principle mode" dies on the same quantifier error the program has
+already corrected once; and background independence turns out **not** to be the universal theory's
+to give: the `μ_{2^k}` chain is *canonical*, so there is nothing for a diffeomorphism group to act
+on, and the honest negative is not deferred but permanent.
