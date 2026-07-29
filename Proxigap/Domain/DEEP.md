@@ -2485,3 +2485,19 @@ spectrum — flat requirement (equipartition), estimate-deficit growing
 toward the horizon, all curvature concentrated in the two singleton inner
 shells, and a suspected scale-invariance that would make the whole bulk a
 rescaling of its own innermost layers.
+
+---
+
+## Seed queue addition (2026-07-29): brane + mirror symmetry (user links, R41 / task #82)
+
+Links to fetch first (standing rule): Wikipedia "Brane", "Mirror symmetry
+(string theory)". Queued behind R39 (AIR link) and R40 (force gap).
+Pre-registered candidate contacts, for the reasoner to verify or kill:
+branes = boundary conditions ↔ R34's "disorder is in the boundary
+condition" + comb-as-stabilizer-state (candidate: comb = finite Cardy
+state); SYZ mirror symmetry = fiberwise T-duality ↔ the comb duality
+H ↔ H^⊥ under D·B = n as finite T-duality (momentum ↔ winding =
+subgroup ↔ characters), fold tower as the fibration; grand list ↔ grand
+MCA (R18, shift log₂|F| = 256) as a mirror pair; A-model/B-model =
+counting frame (P) vs valuation frame (R15). All tags pending honest
+development — none of the above is banked.
