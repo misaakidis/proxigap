@@ -4842,3 +4842,205 @@ zero ⟹ harith_line acquires a crystal term and the budget changes. Also
 noted: R15's equivariance transports to the line side only for
 Galois-stable v — the structured-v case and the equivariance-surviving
 case are the SAME case, a useful economy.
+
+---
+
+## R20 — elementary divisors and the commutant: one closes negatively, one closes as an equivalence
+
+*Two prongs against `harith`. **Prong A: NO — the multiplicity `q/2` is a
+single-row phenomenon, and every refinement trades it away faster than it saves
+size; measured, 94 % of killer valuation profiles are flat.** **Prong B: the
+naive Schur form is FALSE (orbit ≠ irrep), the true form is a TRANSITIVITY
+statement, and it is equivalent to `harith` — but it localises the tower
+induction to one nameable step.**
+
+---
+
+## PRONG A — elementary divisors
+
+### R20.1 The mod-`p` map has no corank to exploit [THM]
+
+Mod `P`, `ℤ[ζ]/P = F_p` and the band map is `c ↦ (c(g^r))_{r≤q}` — **the RS/BCH
+parity-check matrix `H = (g^{ri})`, of full rank `q` by Vandermonde.** Its kernel
+has dimension `n−q`; band-killing is not a rank defect at all. So the Smith
+normal form of the *mod-`p`* map is trivial (`d_1 = … = d_q = 1`), and the whole
+content is that `c` is a `±1` vector inside a huge kernel. **The elementary-divisor
+structure, if any, must live over `ℤ[ζ]`, not over `F_p`.**
+
+### R20.2 The right invariant is the CONTENT IDEAL, and `pairSep` already is it [THM]
+
+Over `ℤ[ζ]` the natural Fitting-style object is
+`I := (x_1, …, x_q) ⊴ ℤ[ζ]`, and
+
+```text
+        band-killing at p  ⟺  I ⊆ P  ⟹  p ∣ N(I) ,   and  N(I) ∣ gcd_r N(x_r) .
+```
+
+`gcd_r N(x_r)` is exactly the sweep's `gcd` column. **So `pairSep`'s gcd is the
+Fitting-ideal invariant already** — the "upgrade" the prong proposes is a
+refinement the repo has been computing all along, one level below the norm.
+
+### R20.3 The trade-off theorem: multiplicity `q/2` is SINGLE-ROW [THM — the prong's answer]
+
+R15's multiplicity came from `σ_u(x_r) = x_{ur}`: many band rows `r` map to one
+fixed row, giving `q/2` distinct primes on the single element `x_1`. Now take any
+object indexed by a row **set** `R` — a `k×k` minor, an elementary divisor, a
+Fitting ideal of level `k`. Galois sends it to the object with rows `u·R`, so a
+prime `σ_u(P)` divides *that* object, and to accumulate multiplicity on one
+object we need `u·R = R` for many `u`.
+
+> For `R = {1,…,q}` the band in `(ℤ/2^20)^×`: `u·band` is the `u`-scaling of
+> `{1,…,4096}`, which equals `{1,…,4096}` **only for `u = 1`.** The setwise
+> stabiliser is trivial. **Multiplicity collapses from `q/2 = 2048` to `1`.**
+
+And the archimedean size moves the other way. A `q×q` generalised Vandermonde
+minor in roots of unity obeys only Hadamard, `|det| ≤ q^{q/2}`:
+
+```text
+        log₂|minor| ≤ (q/2)·log₂q = 24 576 bits    vs    log₂|x_r| ≤ log₂(2t) = 19 bits
+                                                   size penalty factor  1293×
+```
+
+**Both ends move the wrong way**: forced divisibility `÷2048`, archimedean cost
+`×1293`. The ideal refinement (R20.2) is the mirror image — a *smaller* object
+(good) with multiplicity `1` (bad) — and nets out worse for the same reason.
+
+> **Answer to the prong's question (2): NO, and the two requirements are
+> incompatible by construction.** Exponent `q/2` is available *only* for
+> single-row objects, and among single-row objects R16.4 measured the archimedean
+> geometric mean pinned at `2^{9.58}` — equal to the random-polynomial Mahler
+> constant `e^{−γ/2}·2√t`, with only `γ/(2 ln 2) = 0.4164` bits of slack.
+> **Multiplicity and size are two consequences of the same single-row indexing;
+> you cannot vary one without the other.** Mode 12 was not an accident of the
+> norm — it is the whole filtration.
+
+### R20.4 Falsifier: the filtration is measurably FLAT [MEASURED]
+
+Valuation profiles `v_ℓ(N(x_r))` across the band, on the sweep's accidental
+killers (`ℓ ≡ 1 mod n`, i.e. the genuinely forced content):
+
+```text
+    profiles seen : (1,)×99   (1,2)×3   (1,0)×2   (2,)×1
+    ALL-ONES (no filtration) : 99 of 105  =  94 %
+```
+
+**The forced `p`-content is exactly one at each band row and nothing deeper** —
+no second elementary divisor, no higher Fitting level. (The designated prime `p`
+shows richer profiles — `(2,2,2)`, `(3,2,3,4,3)` — but those pairs were
+*constructed* to kill at `p`; the extra valuation is selection, not force. Only
+29 % of those are flat, and the contrast is itself the check that the 94 % is
+measuring forced content.)
+
+**Prong A verdict: closed negatively, with a mechanism and a measurement.**
+
+---
+
+## PRONG B — the commutant
+
+### R20.5 The naive Schur form is FALSE, and the reason is orbit ≠ irrep [CORRECTION]
+
+The degeneracy theorem gives **irrep dimensions**. Our `C(B,j)` is an **orbit
+size** — the `S_B`-orbit of a `j`-subset of blocks. They are different objects
+and they do not agree:
+
+```text
+        orbit   C(128,63)                        = 2^124.149
+        irrep   dim S^{(65,63)} = C(128,63)−C(128,62) = 2^119.690    (ratio 0.0455)
+        actual fibre ceiling  C(127,63)          = 2^123.171
+```
+
+Comparable in log, but the fibre count is the orbit, not the irrep. **The
+analogy must be stated at the orbit level or it is a pun.**
+
+### R20.6 The true statement is TRANSITIVITY, and it is an equivalence [THM-shape]
+
+Let `G := {T : bijections of the configuration space with E ∘ T = E}` — the
+*fibre-preserving* commutant (note `Rigidity.twist` is **not** in `G`: it maps
+fibre `z` to fibre `ζ⋆z`, permuting fibres rather than preserving them).
+
+> **A symmetry group gives a LOWER bound on fibres, never an upper one.** Every
+> fibre is a union of `G`-orbits, so `|fibre| ≥ max orbit`. An upper bound needs
+> the converse — that each fibre is a **single** orbit.
+
+Hence the correct recasting, and it is an equivalence rather than a reduction:
+
+```text
+        harith   ⟺   every fibre is a single orbit of the known symmetry group
+                 ⟺   G acts TRANSITIVELY on each fibre
+                 ⟺   the char-p commutant is no larger than the char-0 one.
+```
+
+**This converts the banked null results into the empirical form of the
+hypothesis, exactly as the prong proposes.** The hidden-operator tests returned
+DUST — 31 orbits of size exactly 2 under the full `AGL(1,ℤ/32)`, `0/62`
+homometric — which reads: *transitivity held everywhere except at the one
+anomaly, where it failed and the failure was certified accidental by
+`pairSep`.* That is precisely "no hidden symmetry, up to certified accidents".
+
+### R20.7 Which face inducts on the tower — and where it breaks [assessment]
+
+`harith` is a statement about one fibre; transitivity is a statement about a
+group action, and group actions compose along the tower. R10's fold recursion is
+exact:
+
+```text
+        N_{v+1}(m,z) = Σ_{a+b=m} Σ_{z₂} N_v(a, z − twist ζ z₂) · N_v(b, z₂)
+```
+
+so a level-`(v+1)` fibre element is a pair `(A,B)` with
+`E(A) + twist_ζ E(B) = z`. If every level-`v` fibre is a single orbit, the pairs
+with a **fixed** splitting `(E(A), E(B))` form a product of orbits — transitivity
+propagates. **The induction fails on exactly one thing: two different splittings
+`(z₁,z₂) ≠ (z₁',z₂')` with `z₁ + twist z₂ = z₁' + twist z₂' = z`.** Those are
+the cross-terms, and they are precisely the sporadics.
+
+> **So the tower induction reduces `harith` to a single per-level statement:**
+> ```text
+>   (FOLD-TRANS_v)  the fold convolution introduces no fibre element outside the
+>                   product of the level-v orbits — i.e. no two distinct
+>                   splittings of the same z are both realised by non-block pairs.
+> ```
+> This is *not* weaker than `harith` (they are equivalent by induction), but it
+> is **local to one level and one operation**, which `harith` is not. It is the
+> right shape for the formalizer's Stone–von Neumann rigidity: SvN gives
+> uniqueness of the level representation; `FOLD-TRANS` is the statement that the
+> gluing is unique too.
+
+### R20.8 Lean-ready fragments [namespace `Proxigap.Domain.Commutant`, flagged for the formalizer]
+
+```lean
+/-- The fibre-preserving commutant of a syndrome map. -/
+def Commutant {α β : Type*} (E : α → β) : Submonoid (Function.End α) :=
+  { carrier := {T | ∀ a, E (T a) = E a}, .. }
+
+/-- Fibres are unions of orbits: the LOWER bound, unconditional. -/
+theorem card_orbit_le_card_fibre (E : α → β) (T ∈ Commutant E) (a : α) :
+    (orbit T a).ncard ≤ {x | E x = E a}.ncard
+
+/-- Transitivity is the upper bound, and it is `harith`. -/
+def FibreTransitive (E : α → β) (G : Submonoid (Function.End α)) : Prop :=
+  ∀ a b, E a = E b → ∃ T ∈ G, T a = b
+
+theorem harith_iff_fibreTransitive : Harith ↔ FibreTransitive Ew blockPermGroup
+
+/-- The per-level induction step (open). -/
+def FoldTrans (v : ℕ) : Prop :=
+  ∀ z, ∀ (A B A' B' : _), Ew A + twist ζ (Ew B) = z → Ew A' + twist ζ (Ew B') = z →
+    (Ew A, Ew B) ≠ (Ew A', Ew B') → IsBlockPair (A,B) ∧ IsBlockPair (A',B')
+```
+
+`Commutant`/`FibreTransitive` do not collide with `Multiplicity15` or the
+Stone–von Neumann namespace; `harith_iff_fibreTransitive` is the join point.
+
+### R20.9 Net
+
+| prong | verdict | price |
+|---|---|---|
+| A elementary divisors | **closed negatively** | multiplicity is single-row: `÷2048` forced, `×1293` size; profiles measurably flat (94 %) |
+| B commutant | **equivalent, not weaker** | naive Schur false (orbit ≠ irrep); true form is transitivity; DUST tests are its empirical form |
+
+**The one thing gained:** Prong B localises `harith` to `FOLD-TRANS_v`, a
+per-level statement about one convolution, which is the first form of the
+hypothesis that is *local in the tower*. Whether that is tractable is open — but
+it is the face to hand the Stone–von Neumann work, and it is strictly better
+posed than "no non-block kill at `n = 2^20`".
