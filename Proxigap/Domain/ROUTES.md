@@ -8540,3 +8540,219 @@ impossible because a single decidable instance can only be a proof-length proble
                                                  coefficient exactly 1, forced), and the
                                                  search prices any match at −4.33 bits
 ```
+
+### R40.1 Confinement, made exact — and the name it deserves
+
+**Sources first** (standing rule): Wikipedia *Color confinement* and *Weak interaction*
+fetched this round. The two facts the round needs, verbatim in substance: colour-charged
+particles *"cannot be isolated"* and must combine into hadrons, with *"not yet an analytic
+proof of color confinement in any non-abelian gauge theory"*; and the weak interaction
+*"acts only on left-handed particles (and right-handed antiparticles)"*, with couplings
+`≈ 1 : 10^{−2} : 10^{−7…−6}` for strong : electromagnetic : weak.
+
+**The translation, and it is forced by `psum_block_eq_zero`.** Call `S ⊆ μ_n`
+**colour-neutral** if `Σ_{a∈S} g^{ra} = 0` for every band row `r = 1,…,q`. This is the
+right definition and not a choice: row `0` must be excluded, because a block (a coset of
+`μ_D`) has row-`0` sum `= D ≠ 0` and rows `1..q` sum `= 0` — blocks are neutral for exactly
+these rows. So:
+
+```text
+   colour-neutral singlet   =   band-neutral configuration
+   hadron / minimal singlet =   a block, coset of μ_D, D = d0(q) = smallest 2-power > q
+   CONFINEMENT              =   no nonempty S with |S| < D is neutral
+```
+
+> **`[EXACT]` The neutral vectors form a Reed–Solomon code of dimension `n−q`, whose minimum
+> distance is exactly `q+1` (Singleton/MDS). So **confinement is the MDS bound improved by a
+> factor 2 for NON-NEGATIVE coefficients**: `weight ≥ 2q` instead of `q+1`, at 2-power `q`.
+> Name it `harith_conf`. It is implied by `harith` (a block-constant indicator of size `< D`
+> is empty) and it is **strictly weaker** — `harith` allows `c = 1_A − 1_B`.**
+
+This is the smallest nontrivial rigidity statement anywhere in the family, and R40 is the
+first round to notice it exists. It arrived through the physics word.
+
+**Char 0: a theorem, and its proof is R38's own descent.** Over `μ_{2^v}` every vanishing
+sum of roots of unity with **non-negative** coefficients is an `ℕ`-combination of antipodal
+pairs `ζ^a(1 + ζ^{n/2}) = 0` (Lam–Leung at a 2-power; R33.1 cites the classification, R38.4
+uses the same antipodal fact one level down). Then:
+
+```text
+   row 1 vanishes  ⟹  S is a union of antipodal pairs  =  a union of μ_2-cosets
+   every ODD row then vanishes automatically:  ζ^{ra} + ζ^{r(a+n/2)} = ζ^{ra}(1+(−1)^r) = 0
+   the EVEN rows descend: r = 2r' on μ_n  becomes  row r' on μ_{n/2}
+   ⟹  rows 1..q on μ_n   reduces to   rows 1..⌊q/2⌋ on μ_{n/2}
+```
+
+> **`[THM, char 0]` Iterate `log₂D` times, and the recursion terminates at `⌊q/2^l⌋ = 0`:
+> `S` is a union of `μ_D`-cosets, so `|S| ≥ D`. **The band width in the recursion is exactly
+> `⌊q/2^l⌋` — R38.1's theorem, reappearing as the engine of the confinement proof.** So the
+> shell descent DOES bottom out — for the unsigned char-0 problem. What R38 killed was the
+> descent as a route to the *signed char-p* problem, and R40 can now name the step that
+> breaks mod `p`: **Lam–Leung's classification itself.** Mod `p` the statement "`Σ_{a∈S}g^a
+> ≡ 0` forces `S` antipodally paired" is wildly false (one linear condition mod `p` has
+> `≈ 2^n/p` solutions), and that failure at the first rung is the whole of the difficulty.**
+
+**Char `p`, measured.** Exhaustive enumeration (fixing `0 ∈ S` by translation-covariance of
+the syndrome; `|S| ≤ D−1`), 12 cells, char 0 and three primes `p ≡ 1 mod n` each:
+
+| `n` | `q` | `D` | subsets tried | char 0 | `p₁` | `p₂` | `p₃` |
+|---|---|---|---|---|---|---|---|
+| 16 | 2 | 4 | 121 | 0 | 0 | 0 | 0 |
+| 16 | 3 | 4 | 121 | 0 | 0 | 0 | 0 |
+| 32 | 2 | 4 | 497 | 0 | 0 | 0 | 0 |
+| 32 | 4 | 8 | 942 649 | 0 | 0 | 0 | 0 |
+| 64 | 2 | 4 | 2 017 | 0 | 0 | 0 | 0 |
+| 64 | 3 | 4 | 2 017 | 0 | 0 | 0 | 0 |
+| 128 | 2 | 4 | 8 129 | 0 | 0 | 0 | 0 |
+| 128 | 3 | 4 | 8 129 | 0 | 0 | 0 | 0 |
+
+All enumerations **complete**; zero counterexamples. Per standing rule, nothing is inferred
+from absence beyond "no counterexample at these cells" — and the cells reach only `D ≤ 8`
+against the prize's `D = 8192`.
+
+### R40.2 And confinement is CHEAP — the number that ends the angle
+
+```text
+   constraint budget            q·log₂p                     = 1 048 576.0 bits
+   confinement configurations   log₂ Σ_{s<2q} C(n,s)        ≤    69 114.5 bits
+   prize configurations         log₂ C(n, m̄), m̄ = 520192    = 1 048 519.5 bits
+
+   annealed margin, CONFINEMENT                             =  −979 461.5 bits
+   annealed margin, THE PRIZE                               =      −56.49 bits
+```
+
+*(The `−56.49` is reproduced by the same script from the same formula — an incidental
+self-consistency check on a banked figure.)*
+
+> **`[EXACT]` The model IS confining, and the first moment says so with a margin four orders
+> of magnitude larger than the prize's. The reason is one line: **confinement asks about
+> configurations of size `< 2q = n/128`; the prize asks about size `≈ n/2`.** Entropy at
+> `n/128` is 69 kilobits; entropy at `n/2` is 1048.5 kilobits, against the same 1048.576
+> kilobit budget. The whole difficulty of the program sits in that last `0.005 %`. **Bit-gain
+> toward the prize: 0.0000.**
+
+So the honest close: *yes, the crystal confines; it is a theorem in char 0, unrefuted in
+char `p` at small scale, and it is the wrong question* — the physics word lands on the
+easiest corner of the object.
+
+### R40.3 "Free Galois" is a category error
+
+The pre-registered framing pairs "gapped band" with "free Galois" as two forces. It cannot
+be that pair.
+
+> **`[KILL]` The band is an **interaction**: it costs energy (`H(M) = Σ_{r≤q}|1̂_M(r)|²`), it
+> confines (§R40.1), and it is frustration-free (R34: blocks minimise every row separately).
+> Galois is a **symmetry**: `rowEnergy_coprime` says it preserves the energy *exactly*, and
+> R36 says it moves rows only along shells. **A symmetry has no coupling and cannot be one
+> side of a hierarchy.** The model has one interaction and one symmetry, not two forces.**
+
+What *is* true and worth keeping is the R36 statement in force-flavoured language: the band
+window `{1,…,q}` is **not** Galois-stable (orbit 11 is a singleton precisely because
+`3·2048` exits the band), and R15's multiplicity is the exact measure of that instability.
+That is a real asymmetry between the two structures — it is just not a hierarchy of
+couplings.
+
+### R40.4 Parity — the one place the physics word earns new arithmetic
+
+**Already banked, restated so the round does not double-count it.** Maximal parity violation
+is a **theorem** here, not an analogy: `T*T = I + σ = 2·P_even` (R35) annihilates one parity
+sector *outright*, with a half-dimensional kernel — structurally the rank-half chirality
+projector `P_L` of the weak charged current, which is exactly why the source's *"acts only
+on left-handed particles"* reads as a match. And parity is **internal**: `S² = n·J` exactly
+(R12.7), so `PARITY = S²/n`, and DEEP's "`i` is the square root of parity" makes the
+`ℤ[ζ₈]` metaplectic anomaly the obstruction to extracting that square root inside the group.
+Neither item is new arithmetic; both are names for banked theorems, and the dictionary row
+`P_even ↔ P_L` is `[VOCAB]`.
+
+**NEW, and it answers the question the analogy provokes.** "Why left and not right?" is, in
+our object, "why does the fold keep even and kill odd?" — and the answer is not a
+convention:
+
+> **`[EXACT]` Of the two parity sectors of `F[μ_n]`: the **EVEN** sector is exactly the
+> pullbacks along `x ↦ x²`, and it is a **pointwise subalgebra isomorphic to `F[μ_{n/2}]`**
+> — it *is* the next shell's function ring. The **ODD** sector is not closed under pointwise
+> product (`odd·odd = even`) and **does not contain the pointwise unit `1`**, so it is not
+> the function ring of *any* domain. A fold that is to land on the next shell must therefore
+> keep even and kill odd. **There is no mirror machine.**** Verified at
+> `(n,p) = (8,17), (16,17), (16,97), (32,97)`.
+
+> **`[CORRECTION, mine, before banking]`** My first formulation was *"odd is the convolution
+> ideal a quotient must kill, even is not"*. **That is false, and the script caught it:**
+> both sectors are convolution ideals — they are the two eigenspaces of the *central* element
+> "translation by `n/2`". The convolution picture does not distinguish them at all. The
+> forced-chirality argument rests on the **pointwise** structure alone. Recorded because the
+> discipline (script before claim) is what produced the correction rather than a later
+> retraction.
+
+### R40.5 The coupling hierarchy — not well-posed, and the numerology dies loudly
+
+**(i) The structural verdict, which is the real one.** The model has **no free couplings.**
+`H(M) = Σ_{r≤q}|1̂_M(r)|²` gives every band row coefficient exactly `1`, and the flat-shell
+requirement is the statement that this flatness is *forced*: R36/R38's per-root requirement
+is `GM < 2.0000` **identically at all 13 shells** — radial equipartition, the Schwarzschild
+tuning seen from inside. The only other Hamiltonian in the object is the bulk one, and its
+exact conservation law `capacity = agr + BulkHamiltonian` (univ/Bulk.lean) again carries
+coefficient `1` on each side.
+
+> **`[EXACT]` The only coupling ratio the model contains is `1 : 1`. A hierarchy needs at
+> least two independent coefficients; the crystal has exactly one and it equals `1`. **The
+> force-hierarchy question is not answered wrongly — it is not well-posed in the model**,
+> which has no gauge group with several factors, no continuum limit, and one thermodynamic
+> parameter `β = log p`. The observed `1 : 10^{−2} : 10^{−6.5}` has nothing here to be a
+> ratio of.**
+
+**(ii) The evidence test, run anyway because the brief pre-registered it.** Enumerating
+3224 simple expressions from the model's own constant pool (`n, q, D, B, log₂p, ln p, 63.5,
+16√π, 10.5, 4.83, 2^128, φ(n), 20, 13, 127/256, 56.49, 9.4943`; integer powers ≤ 3,
+reciprocals, log-ratios) and asking how many land in the weak-coupling window `[10^{−7},
+10^{−6}]`:
+
+```text
+   expressions searched                                  N = 3224
+   window                                        1.00 decade   (log-uniform prior: 160)
+   hits found                                             61      (expected under null 20.2)
+   value of ONE PRE-REGISTERED expression hitting     +7.3219 bits
+   value of a hit AFTER searching N                   −4.3327 bits
+```
+
+> **`[KILLED, loudly]` Every hit is worth **negative** bits. Same verdict shape as R35's
+> `d0`-inside-the-Page-range kill (`−0.49` bits), and worse by an order of magnitude,
+> because the constant pool spans far more decades than the target window. **No match on
+> this pool can ever be evidence, whatever it is.** Sample hits, all worthless:
+> `2/q² `, `8/D²`, `2/B³`, `2/(log₂p)³`. Pre-registration passed by dying.**
+
+Third appearance of the Page-range test, and the first time it was pre-registered by the
+brief rather than improvised — which is the right way round.
+
+### R40.6 What changed
+
+```text
+   ADDED  [EXACT] harith_conf: a NEW named object — 0/1 band-killed vectors have weight
+                  ≥ 2q; the MDS bound q+1 improved by a factor 2 for non-negative c;
+                  implied by harith and strictly weaker
+   ADDED  [THM]   harith_conf in char 0, proof = R38's shell descent + Lam–Leung, and it
+                  BOTTOMS OUT — so R38's kill was specifically about the signed char-p case
+   ADDED  [EXACT] the mod-p breaking step NAMED: Lam–Leung's antipodal classification at
+                  row 1 (≈ 2^n/p solutions mod p)
+   ADDED  MEASURED 0 counterexamples, 12 cells complete, char 0 + 3 primes each
+   ADDED  [EXACT] confinement's annealed margin −979 461.5 bits vs the prize's −56.49:
+                  confinement lives at size n/128, the prize at n/2
+   ADDED  [EXACT] the fold's chirality is FORCED: even is the pointwise subalgebra ≅ the
+                  next shell's function ring; odd omits the unit
+   ADDED  [EXACT] no free couplings: every band coefficient is 1 and the flatness is forced;
+                  the only ratio in the model is 1:1
+   ADDED  [EXACT] numerology price −4.3327 bits after search (61 hits, 20.2 expected)
+   KILLED         "gapped band vs free Galois" as a pair of forces (symmetry ≠ interaction)
+   KILLED         coupling-ratio numerology, structurally and on the evidence test
+   CORRECTED      my own convolution-ideal formulation of the chirality argument (both
+                  sectors are convolution ideals) — caught by the script, pre-banking
+```
+
+**The finding, in one sentence.** The two serious angles both land, and they land in opposite
+places: **confinement is exactly a factor-2 improvement on MDS for non-negative coefficients,
+true in char 0 by R38's own descent and annealed-dead by 979 kilobits at the prize — real,
+cheap, and the wrong question; while parity is where the physics word buys new arithmetic,
+because "why this chirality" has the exact answer "only one of the two sectors can be a
+domain" — and the hierarchy itself is not a question this model can be asked, since every
+coefficient it has is `1` and the flatness is forced.**
+
