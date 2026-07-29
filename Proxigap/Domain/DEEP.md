@@ -1998,3 +1998,86 @@ into an auditor script with a verifiable output format); (1)+(4) are
 writeup-grade once the narrative paper exists; (3) wants a scanner
 sweep of the super-resolution/Prony literature for whether the exact
 grid-case ambiguity classification is genuinely absent there.*
+
+## Applications, second pass: named systems, exact improvements (2026-07-29)
+
+*The previous round was too generic. The domain μ_n at 2-power n is not
+an abstraction — it is the deployed object inside FRI towers, DEEP
+queries, Ethereum data-availability sampling, and (via R33's chain
+condition) Circle STARKs. Verified 2-adic facts: Goldilocks p−1 = 2^32·m,
+BabyBear 2^27·15, KoalaBear 2^24·127, and the M31 circle group has order
+p+1 = 2^31 EXACTLY — a pure 2-power.*
+
+**(1) The crystal theory of Circle STARKs [NOW, novel].** The circle
+group over Mersenne31 is cyclic of order 2^31 — a pure 2-power — so
+R33's (G, R, H) theory applies VERBATIM in its cleanest (chain-condition)
+case: d0, the two-branch law, the anchored formula, and the
+KKH/Kam26-style coset attack surface all transfer to circle-STARK
+domains with no modification. Nobody has stated the crystal/coset attack
+structure for Circle STARKs; our machinery generates it exactly
+(sub-coset agreement families on the circle = the extremal near-capacity
+attacks). A short note deriving the circle-domain crystal ledger would
+be the first beyond-Johnson structural statement for that setting.
+
+**(2) The deployed-prime hygiene audit [NOW — and the repo already
+formalizes KoalaBear].** Our census regime (p ~ 97..12289 against
+n ~ 32..128) is PROPORTIONALLY the deployed small-field regime
+(BabyBear/KoalaBear at 31 bits against domains 2^20+): sporadic
+phenomenology at small relative field size is not a toy — it is
+production. Run the clean-prime auditor against the actual deployed
+primes (Goldilocks, BabyBear, KoalaBear — Instances/KoalaBear.lean
+already exists — and M31): are any deployed primes exceptional for
+low-weight move families at production domain sizes? Either answer is
+publishable: 'deployed fields are arithmetically clean up to weight w'
+(a certificate) or a concrete exceptional family (a disclosure).
+KoalaBear's p−1 = 2^24·127 even shares the 127.
+
+**(3) Exact DEEP accounting [COND, explains a deployed technique].**
+The DEEP method samples out-of-domain to collapse list ambiguity — in
+our language, it ADDS A ROW outside the band. The two-branch law says
+the pre-DEEP ambiguity is one crystal orbit (+ gas): a random
+out-of-domain evaluation is not block-structured, so ONE DEEP sample
+kills the entire orbit, leaving the gas (annealed-small). That is an
+exact account of WHY DEEP works and HOW MUCH one sample buys
+(orbit-size C(B−1,j) → ~1), replacing generic list-bound bookkeeping in
+DEEP-FRI soundness with the exact structure being destroyed. The
+rowEnergy machinery prices additional samples.
+
+**(4) Data-availability sampling / danksharding [DIR, high-value].**
+Ethereum DAS uses RS over 2-power roots of unity — literally our
+domain. Adversarial-encoding questions in DAS are proximity questions;
+the crystal is the structured worst case for sampling-based
+availability, and the exact coset families give the optimal known
+adversarial encodings with exact detection probabilities. The two-branch
+law → exact sampling requirements against structured adversaries
+(current analyses assume worst-case or random; ours classifies the
+structured extremes exactly).
+
+**(5) Grinding and batching budgets [COND, constants].** Bad-challenge
+densities are exactly the γ-counts of R18/R19.1: harith_line pure-gas
+means the batched bad-set has NO structured component — batching
+analyses (BaseFold/WHIR-style random linear combination, correlated
+agreement with constraints) charge a crystal term that provably is not
+there, and grinding budgets can be computed from exact bad-density
+rather than conservative bounds. Plus the standing one-grid-step rule
+(δ*_mca < δ*_list by construction).
+
+**(6) The transfer machine as an algorithm [NOW].** The fold-FFT
+recursion that ran the 601M-profile census computes exact
+syndrome-refined weight/fibre distributions for 2-power RS in
+quasi-linear time in p·n instead of C(n,t) enumeration — a tool any
+code-analysis or parameter-selection pipeline can consume, independent
+of the prize. It is committed, checkpointed, and its outputs carry
+per-witness certificates.
+
+**(7) Circular statistics: exact least-favorable alternatives [DIR,
+small and clean].** Directional-statistics tests (Rayleigh, Watson)
+decide via low Fourier moments on the circle — our band. The fibre
+classifies alternatives indistinguishable from a null by all first-q
+harmonic tests; the crystal is the maximally-indistinguishable family;
+d0 is the harmonic resolution limit. Exact minimax statements for
+grid-supported directional data fall out of the two-branch law.
+
+*Queue updates: (2) folds into the auditor task with the four deployed
+primes named; (1) is a reasoner short-note candidate; (4) wants a
+scanner check of the DAS security literature before claiming novelty.*
