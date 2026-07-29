@@ -216,7 +216,9 @@ theorem card_fullBlocks_eq {blk : α → ι} {L M M' : Finset α} (hM : M ⊆ L)
   have hFm'I : Fm' ⊆ I := fullBlocks_subset blk L M'
   -- the common remainder set is symmetric in `M` and `M'`
   have hRsymm : R = (I \ Fm') \ Fm := by
-    rw [hR, Finset.sdiff_sdiff_comm]
+    refine Finset.ext fun i => ?_
+    simp only [hR, Finset.mem_sdiff]
+    tauto
   -- a decomposition of the cardinality of a member
   have decomp : ∀ (N N' : Finset α) (FN FN' : Finset ι), N ⊆ L → N' ⊆ L →
       RigidPair blk L N N' → FN = fullBlocks blk L N → FN' = fullBlocks blk L N' →
@@ -248,7 +250,7 @@ theorem card_fullBlocks_eq {blk : α → ι} {L M M' : Finset α} (hM : M ⊆ L)
     have hiFm : i ∉ Fm := (Finset.mem_sdiff.mp (Finset.mem_sdiff.mp hi).1).2
     have hiFm' : i ∉ Fm' := (Finset.mem_sdiff.mp hi).2
     rw [filter_eq_of_not_full hM hM' hrig (hFm ▸ hiFm) (hFm' ▸ hiFm')]
-  rw [hMd, hRe, ← hM'd] at hcard
+  rw [hMd, hRe, hM'd] at hcard
   exact Nat.eq_of_mul_eq_mul_right hD0 (by omega)
 
 /-! ## 2. The ceiling -/
