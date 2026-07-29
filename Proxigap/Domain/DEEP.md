@@ -1465,3 +1465,56 @@ often gets wrong.** Recorded here in the clearest form found so far.
 | 2 polymantane fusion | `[VOCAB]`, killed | our blocks have no adjacency (groupoid is `S_B`); standing guard against all lattice-geometric analogies |
 | 3 degree of crystallinity | `[VOCAB]` analogy, `[THM]` consequence | perfect crystallinity unreachable at **every** radius at `ρ = ½` |
 | 4 stability inversion | `[VOCAB]` | cleanest statement of the members-vs-moves quantifier, fourth appearance |
+
+## Gödel numbering and Church encoding (2026-07-29, fetched first)
+
+*Two encoding seeds. The first identifies our code structurally; the
+second names the program's own methodology and yields one new
+computational probe.*
+
+**(1) Gödel's β / CRT: the syndrome is a partial Chinese Remainder
+encoding, exactly.** The page's mechanism — sequences become single
+numbers because pairwise-coprime moduli make simultaneous congruences
+uniquely solvable ("an ingenious use of the Chinese remainder theorem")
+— is our code verbatim: RS at μ_n IS a polynomial CRT code (evaluation
+at ζ^r = residue mod (X − ζ^r); the moduli are automatically coprime),
+the full syndrome is the full CRT (injective — syndrome_injOn is
+Fourier inversion), and the band r ≤ q is a PARTIAL CRT: knowledge of
+1_M mod the degree-q divisor ∏_{r≤q}(X − ζ^r) of X^n − 1. The fibre is
+the lost-residue coset; harith says the only ambiguity the partial
+encoding admits is the crystal. [Chase-listed:] the INTEGER analogue —
+Chinese Remainder codes / redundant residue systems — has its own
+list-decoding literature (Goldreich–Ron–Sudan; Guruswami–Sahai–Sudan),
+never swept; prior expectation Johnson-type with nothing at our regime,
+but the structural identity makes it a due-diligence item. [V:] the
+β-function is what gives arithmetic its self-coding power
+(incompleteness); the prize point sits at the exact boundary of the
+partial code's self-description capacity — evocative, no content
+extracted.
+
+**(2) Church encoding: the methodology named, and a rewriting probe.**
+(a) The page's core lesson — the same data admits many encodings with
+different computational affordances ("a simpler definition to devise
+but leads to a more complex lambda expression"; the preferred
+predecessor wins because it "is able to stop right away") — is this
+program's lived methodology, now with a name: the ENCODING determines
+which arguments can be stated (fullBlocks made the two-branch law
+visible; Λ_max hid it; five faces of harith each admit different
+tools). Adopted as a named principle. (b) Church numerals = n-fold
+composition; the fold tower is literally the Church numeral v applied
+to squaring — and R21's degeneracy is an anti-Church result: for OUR
+semantics the iterated structure does not decompose the problem
+(all content at the last application). (c) [Synthesis — Church–Rosser
+is absent from the page, tagged accordingly:] the block-move groupoid
+is a REWRITING SYSTEM; RigidPair.trans' is its transitivity;
+FibreTransitive = the system is COMPLETE for syndrome equality; and
+sporadics = the critical pairs the block rules miss. NEW PROBE
+(builder-implementable, queued): run Knuth–Bendix-style completion on
+the block-move system modulo syndrome equality at n = 16/32 against the
+known sporadic sets — the rules completion must ADD are the sporadic
+generators, and the question 'is the sporadic ideal finitely generated
+as a rewriting system?' is a structurally different probe than
+censusing (it measures the SHAPE of what is missing, not the count).
+Expected from the dust results: no finite generation — but that
+expectation has never been tested in this form, and a small generating
+set would be a mechanism.
