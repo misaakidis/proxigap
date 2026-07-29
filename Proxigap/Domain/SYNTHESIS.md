@@ -1,0 +1,151 @@
+# SYNTHESIS — the object, its identities, analogies, behavior, and approach
+
+*2026-07-29. The session-closing synthesis, written to be self-sufficient:
+a future session should be able to start HERE, with `ROUTES.md` (R1–R12),
+`DEEP.md`, `OBJECT.md` (partially superseded — see below), and the corpus
+as backup depth. Everything tagged THM is machine-checked on main.*
+
+## 1. The object, final form
+
+`V = {(1, x, …, x^{k−1}) : x ∈ μ_n} ⊂ P^{k−1}(F)`, `n = 2^20`, `k = n/2`,
+`n | |F|−1`, `|F| < 2^256`. The grand list challenge asks: can a Hamming
+ball of relative radius `520192/2^20` around any received word contain
+`ε*|F| = 2^128` codewords? Equivalent final forms, each proved this session:
+
+* **The budget is the square root of the field** (`2^128 = √(2^256)` at the
+  cap): the prize asks whether a ball can hold the birthday number of F.
+* **δ* is the occupancy-1 threshold of the counting cone** [THM,
+  `occupancy_one_window`]: `2^{256·4095} < C(2^20, 520192) < 2^{256·4096}`,
+  one grid step wide, upper end an exact fit (`256·4096 = n`).
+* **The prize is mod-p PTE rigidity with 28.4× slack** [R12, conditional
+  formula validated 11/11]: under rigidity, the anchored classification
+  evaluates `Λ_max = C(B−1, ⌊m/D⌋)` exactly (`D = d0(q)`, `B = n/D`); at
+  the prize point this is `C(127,64) = 2^123.17` vs budget `2^128` — the
+  4.83-bit sliver, kernel-pinned in [4,5] bits, whose value is the gap
+  between the best inductive constant 4 and the Gaussian π.
+* **Geometrically**: the anchored split (whole blocks × confined defect) is
+  a combinatorial Weinstein splitting; the regular factor is exactly
+  counted; everything open is transverse: *the prize = the transverse
+  structure has no extra leaves.*
+
+**Supersessions to respect**: OBJECT.md's one-sentence conjecture is
+REFUTED (510/540 non-lattice syzygy witnesses at n′=16); R10.2's
+"no crystal at the prize radius" is true only in the block-UNION sense —
+the crystal is FRACTIONAL there (63 blocks + defect = the `C(127,64)`
+family, machine-checked in GDCeiling); R11's `Λ_max ≈ 2^14` prediction is
+RETRACTED (off by 109 bits — the second documented naive-occupancy
+failure).
+
+## 2. Exact identities (the load-bearing ones)
+
+* `p_r(M) = 1̂_M(r)` — power sums are Fourier coefficients; the syndrome is
+  the low-frequency band; the Hamiltonian `H = Σ_{r≤q}|1̂_M(r)|²` has the
+  crystal as ground states [Crystal.lean = ground-state classification].
+* Anchor identity: `Λ_max = 1 + max_M #{PTE_q pairs (A,B): A⊆M, B⊆M^c}` —
+  fibres are equivalence classes; the max is a fixed-anchor count.
+* Two-replica identity: `Σ_z N(z)² = C(n,m̄) + Σ_t |Π_t|·C(n−2t, m̄−t)` —
+  the second moment IS the PTE census.
+* Transfer recursion [THM, `card_fiber_fold_recursion`]: exact bilinear
+  convolution along the coset split via `Rigidity.twist`; crystal
+  invariant; Birkhoff-contractive in the cone interior — but the prize sits
+  on the empty-interior side (support, not cancellation).
+* Cyclotomic telescoping [THM, Crystal/R12]: `1_A − 1_B` killed at
+  `ζ^0..ζ^q` on a 2-power domain is block-constant at scale `d0(q)`; over
+  char 0 this is total (`Φ`'s telescope); mod p it is THE open question.
+* Isodualities [THM]: standard pairing → dual = `x·RS[n−k]` (coordinate
+  twist, k-independent); convolution pairing → `x^k·RS[n−k]`, fold
+  character at `k = n/2`. `DFT⁴ = n²`. Comb family DFT-stable under
+  `m ↔ n/m` [THM] = the crystal is the Donoho–Stark saturation family;
+  the inequality half is non-algebraic (no norm over bare F).
+* `d0(q) ≤ 2q` = join threshold: the minimal move is the join of two
+  sub-threshold half-defects (Blakers–Massey shape; rigidity floors sum).
+
+## 3. The analogy table (frame → exact counterpart → status)
+
+| Science frame | Exact counterpart here | Status |
+|---|---|---|
+| Stat-thermo phases | liquid = annealed; crystal = coset stratum; glass = none (no-RSB proved in-class) | THM/measured |
+| Quenched vs annealed | prize = quenched max at the wall; every mean-computer fails (modes 1–8) | THM-shape |
+| Condensation | small list = condensed phase; RS+crystal ansatz outputs δ* exactly (crystal term 123.17) | validated |
+| Harmonic oscillator | DFT order 4, eigenvalues μ₄; Hermite/Gaussian = Fourier-self-dual = BBM saturation; discrete twin = comb duality [THM] | THM |
+| Superintegrability | histogram p-independence = spectrum fixed by symmetry algebra; degeneracies exact (6 = C(4,2)) | measured; histogram-stability THM in flight |
+| Moment map / integrable | E_q = moment map; gas = Liouville fibres; crystal = singular fibres; twist = coadjoint action; periods = singular orbits | VOCAB+ |
+| Weinstein splitting | block × defect anchored split; prize = no transverse leaves | names R12 |
+| Nyquist / ISI | rate ½ = critical sampling; list ambiguity = ISI at Nyquist; finite Landau–Widom theory = the missing genre | frame |
+| Birthday / hashing | budget = √|F|; γ-fold family is Δ-universal [THM]; universality = floor not ceiling | THM |
+| Galois/étale | Frobenius trivial on μ_n: no Galois orbits, no deformations, no ramification — ONE fact, three vocabularies; O1 transfer failure = mechanism collapse | THM-shape |
+| Nevanlinna | SMT degenerates to Singleton (everything étale/squarefree) — closed, correctly | closed |
+| Character sums | 108-bit gate: |μ_n| = 2^20 vs √p = 2^128 — trivial beats Weil; all analytic seeds gated | gate |
+
+## 4. How it behaves (measured phenomenology, all exact-arithmetic)
+
+Every accessible functional sits exactly at its random-model value —
+moments Gaussian (kurtosis ±0.07), antipodal excess at hypergeometric
+chance (1–3%), coupling at universality — EXCEPT on the divisor lattice,
+where deviations are total and exactly computable. Histograms are bimodal
+(flat gas + isolated crystal atom) and p-independent. The maximum lives on
+a measure-zero sliver (`t ∈ d0·ℤ`) invisible to every mean. The lattice's
+best object lands exactly on the critical surface at every scale (five
+zero-slack instances; the b-symplectic wall). Below the budget radius the
+object is LESS generic than sampling suggests (540 non-lattice syzygy
+witnesses found only by complete enumeration — enumeration beats
+sampling). Rung 2 and MDS(128) are FALSE at the prize scale [THM]; the
+count-ladder is dead at both ends; only the budget question stands.
+
+## 5. The failure taxonomy (what NOT to do, with prices)
+
+Modes 1–7, cancellation: √-purity; factor-32 second moment; 397k-bit
+Betti; 2890-step √-bridge; 64.7M-bit fixed-w bridge; 2^21-replica
+quantifier (Guerra); circle-method sparsity floor (|S| ≥ the enhancement —
+the union bound with a Fourier accent). Mode 8, support: the cone's empty
+interior at the wall — positive methods compute means, means are wrong in
+the sparse regime. Mode 9, degree: Johnson-scheme concentration is
+exponential in degree ~ n/2. Mode 10, tightness: 4.83 bits admits no
+approximate method. Plus the 108-bit gate (all √p-calibrated technology)
+and the double-vacuity window (256 vs 1.1×10^7 bits for char-0 transfer:
+too big to descend to, too small to ascend from). Meta: the naive-occupancy
+mistake (annealed-max ≪ truth) has TWO documented instances — always check
+candidate predictions against GDCeiling's machine-checked families first.
+
+## 6. How to approach (the live surface, ranked)
+
+1. **THE statement**: mod-p PTE-order-q rigidity at `(n, q) = (2^20, 4096)`
+   with 28.4× slack — carried by: Crystal [THM char 0], Defect [THM min
+   distance at char p], the clean censuses, the −910k-bit annealed pricing,
+   and now the exact conditional formula (11/11 hits). The endorsed
+   fragment: `psum_block_eq_zero` × Stickelberger (the crystal question is
+   a VALUATION statement). The quantifier upgrade that matters: classify
+   MOVES, not members (removes the 𝔊_E class restriction — the open half
+   of the old rung question).
+2. **The census** (in flight, checkpointed): ratio to the exact formula
+   (needs ≤ 2^4.83), N_sp at the argmax, block-richness of the argmax,
+   sporadic p-dependence (must vanish), Σ N³, join-decomposability of any
+   sporadic witness (Blakers–Massey check). Any excess = the mechanism
+   endangering δ*; none = first direct evidence FOR the gas ceiling.
+3. **Histogram stability** (formalizer, in flight): fixed-n char-0
+   determination of the whole histogram — the superintegrability theorem;
+   gives every census proven scope.
+4. If rigidity resists: P1 (height/norm — the unique mechanism the frozen
+   arithmetic permits; 138k-bit union gap is the honest wall) and the
+   structured-subfamily reduction of the Betti route (equivariant
+   complexity was 24 bits of 397k — a wall, recorded).
+5. Engineering: root build is THE build; no numeral tactic sees a huge
+   `Nat.choose` (13.8 GB traps caused the restarts); two-prime screens are
+   not independent (split primes all reflect char 0 — use exact ℤ[ζ] as
+   the load-bearing check); formalize-everything (22 catches this session,
+   including two against the orchestrator and one 109-bit self-retraction
+   caught by the repo's own theorem).
+
+## 7. The one-paragraph state
+
+The prize is a single arithmetic statement — two-term PTE rigidity mod p on
+a 2-power domain, exactly at the parameters where the field is too small
+for geometry and too large for combinatorics, with a 4.83-bit (= 4-vs-π)
+margin, at the occupancy-1 wall where every mean-based method computes the
+wrong functional, about an object that is provably as random as
+measurement allows everywhere except on its own divisor lattice, whose
+best family lands with zero slack on the critical surface at every scale.
+Twenty machine-checked modules fence every wrong door; the exact
+conditional answer sits waiting on the one right one.
+
+*corpus: `SYNTHESIS.HANDOFF` — this note.*

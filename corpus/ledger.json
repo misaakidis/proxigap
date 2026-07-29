@@ -4831,6 +4831,16 @@
       "object": "delta_star",
       "payoff": "The convergence point of the entire session: the grand list challenge at the prize radius is EQUIVALENT (given the validated exact evaluation) to mod-p PTE-order-q rigidity with 28.4x slack - the O1 question the session has bracketed from both sides since Crystal/Defect, now carrying the whole prize with an exact conditional formula on top. Every frame, every census, every no-go feeds this one statement. The census requests (ratio to the formula, N_sp at argmax, block profiles, sporadic p-dependence) are queued as its direct empirical test",
       "edges": []
+    },
+    "SYNTHESIS.HANDOFF": {
+      "id": "SYNTHESIS.HANDOFF",
+      "statement": "THE SESSION-CLOSING SYNTHESIS: Proxigap/Domain/SYNTHESIS.md is the self-sufficient entry point for any future session - the object's four equivalent final forms (budget = sqrt|F| birthday number; delta* = the occupancy-1 threshold [THM]; the prize = mod-p PTE rigidity with 28.4x slack under the validated exact formula Lambda_max = C(B-1, floor(m/D)); geometrically = the transverse Weinstein factor has no extra leaves), the load-bearing exact identities (Fourier/Hamiltonian, anchor, two-replica = PTE census, transfer recursion [THM], cyclotomic telescoping, both isodualities, comb/Donoho-Stark duality, the join threshold d0 <= 2q), the twelve-row analogy table with statuses (stat-thermo through character sums), the measured phenomenology (chance everywhere except the lattice; bimodal p-independent histograms; the measure-zero sliver; enumeration beats sampling; rung 2 and MDS(128) FALSE at prize scale), the ten-mode failure taxonomy with prices plus the 108-bit gate and double-vacuity window and the twice-documented naive-occupancy mistake, and the ranked live surface (THE statement; the census tests; histogram stability; P1 as unique fallback; the engineering rules). SUPERSESSIONS RECORDED: OBJECT.md's conjecture refuted; R10.2's no-crystal true only block-union-sense (the crystal is fractional at the prize point); R11's prediction retracted at 109 bits",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/SYNTHESIS.md",
+      "home_anchor": "The one-paragraph state",
+      "object": "delta_star",
+      "payoff": "Context-loss insurance: the whole session's intellectual state - 20 machine-checked modules, 12 experiments, 10 failure modes, one reduction - compressed into one note a fresh session can start from, with the supersession list preventing re-derivation of retracted claims",
+      "edges": []
     }
   }
 }
