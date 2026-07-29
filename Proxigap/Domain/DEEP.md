@@ -476,6 +476,35 @@ finite-field shadow would be exactly the gas/atom histogram. Tagged
 [VOCAB, one content candidate]; no dispatch while the critical path
 (N_sp, census, keepers) is loaded.
 
+**Refinement (2026-07-29, user's Weinstein/log-symplectic/Lie–Poisson
+follow-up).** Three upgrades of the dictionary, one contentful:
+
+* **R12's mechanism IS a combinatorial Weinstein splitting.** Weinstein:
+  every Poisson structure splits locally as (symplectic of rank 2k) ×
+  (transverse structure vanishing at the point). R12's anchored
+  classification splits every admissible configuration as (whole-block
+  part — full-rank, flat, Vandermonde-counted: the symplectic factor) ×
+  (defect confined to one block — the transverse factor where the
+  structure degenerates). The conditional exact formula
+  `Λ_max = C(B−1, ⌊m/D⌋)` counts leaves of the regular factor; `N_sp`
+  lives entirely in the transverse factor; and the prize's final form —
+  mod-p rigidity with 28.4× slack — reads geometrically as: **the
+  transverse structure has no extra leaves.** The cyclotomic telescoping
+  is the proof that the splitting exists for admissible moves.
+* **The occupancy-1 wall is b-symplectic.** The counting structure is
+  nondegenerate off a codimension-1 wall in the grid (the sparse/dense
+  transition, one step wide, kernel-pinned in `FoldRecursion.lean`), with
+  log-linear behavior across it (256 bits per grid step) — the
+  log/b-geometry shape, with the crystal stratification as the residual
+  structure ON the wall.
+* **The twist action is the coadjoint action.** `Rigidity.twist` is the
+  graded scaling on the syndrome space = the dual of the graded torus
+  algebra (weight r in degree r); N is constant on twist orbits (proved);
+  the crystal syndromes — Gaussian periods — are the SINGULAR coadjoint
+  orbits, and "argmax is crystal-orbit" is mass-on-singular-orbits, the
+  Lie–Poisson signature. All [VOCAB] except the first, which names the
+  reduction.
+
 **The new theorem this exposes — HISTOGRAM STABILITY, provable at fixed n
 today**: for fixed `(n, m̄, q)`, there are finitely many pairs of subsets
 (`≤ C(n,m̄)²`), each with a nonzero char-0 norm obstruction (Crystal.lean's
