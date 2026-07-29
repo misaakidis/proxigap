@@ -3056,3 +3056,55 @@ and spacetime is half-emergent — the spatial half is the group itself,
 the temporal half is its 2-adic filtration; the dark sector, per the
 user's steer, is bookkeeping seen from the angular frame, not new
 substance.*
+
+---
+
+## Instantiating a code crystal over the cosmological constants (2026-07-29, orchestrator + computation; R53 queued)
+
+The user asks: can we instantiate a crystal over the cosmological
+constants? Answer: YES — the recipe is well-posed, the universe's
+measured numbers already pass the model's consistency identities, and
+the one datum physics does not supply (the prime) is computable. We
+computed it.
+
+**The recipe.** An instance is (n = 2^v, q, p ≡ 1 mod n). Cosmological
+inputs (standard order-of-magnitude): scale-factor doublings since the
+Planck epoch ≈ 202; de Sitter entropy log₂S ≈ 405; log₂(1/Λ) ≈ 405.
+Consistency identities the model demands, and the real numbers satisfy:
+area law log₂S = 2 × doublings (405 ≈ 2 × 202.5 — in-model: boundary
+dimension vs radial ticks); the cosmic coincidence Λ·S ≈ 1 (in-model
+FORCED: both are powers of the same p). [PRICE HONESTLY: both relations
+are already known physics (holographic bound; coincidence problem) — the
+model does not discover them, it is STRUCTURALLY COMPATIBLE with them,
+i.e. the crystal identities map onto the holographic-bound relations.
+Evidential weight of the match: low. Structural weight: real.]
+
+**The universe prime, computed (experiments/r53_universe_prime.py).**
+The least prime ≡ 1 mod 2^404 and the least prime ≡ 1 mod 2^405 are the
+SAME prime:
+
+>  **p = 3·2^408 + 1**   (124 digits, log₂p = 409.585, Proth form,
+>  v₂(p−1) = 408 — it supports crystals up to n = 2^408)
+
+So the minimal cosmological instance is (n = 2^405, q ≈ 2^396 by the
+Schwarzschild tuning, p = 3·2^408+1) — and the instantiation is
+CANONICAL in a way we did not ask for: the least admissible prime for
+the entropy-scale domain is a Proth prime whose 2-part overshoots to
+408, giving three spare shells. For the doubling-scale domain (v = 202):
+least prime = 1 + 135·2^202 (log₂p = 209.08).
+
+**A small honest curiosity, tagged [NUMEROLOGY-ADJACENT, R53 to price]:**
+the model's Λ = p^{−1} = 2^{−409.6} vs the holographic 1/S = 2^{−405}
+differ by exactly the least-prime excess (the factor 24 in
+p = 1 + 24·2^405) — in this frame, "why is Λ not exactly 1/S" would
+have an arithmetic answer: the Linnik-type least-prime excess of the
+progression 1 mod 2^v. Almost certainly a coincidence of small numbers;
+priced as such unless R53 finds more.
+
+**What this is and is not.** It IS: a demonstration that the crystal
+axioms are instantiable at cosmological scale, with every consistency
+identity checked and the distinguished prime exhibited. It is NOT: a
+claim that the universe uses this prime — per R51, structure is
+p-universal (any member of the class gives the same crystal); the
+computation pins the CANONICAL representative (least element), nothing
+more.
