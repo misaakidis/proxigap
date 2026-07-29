@@ -244,3 +244,33 @@ own gate status the open question** (its objects are integer point
 counts, not character sums; whether an ungated proof of the counting
 criterion exists is R17). The archimedean frame is 0-for-5 at seeing
 band-killing; retire it for this purpose.
+
+## 10. What remains to prove (2026-07-29, standing review)
+
+The prize = two separately-posed challenges (verbatim, R18.6), conjectured
+answers δ*_list = 520192/2^20 and δ*_mca = 520191/2^20, one grid step
+apart by construction, budgeting different mechanisms (crystal vs none).
+
+Obligations, in decreasing hardness:
+1. **harith** — mod-p cyclotomic-PTE rigidity at (2^20, 4096), p &lt; 2^256,
+   16× slack. THE statement; `prize_of_pairSep : harith → Λ &lt; 2^128` is
+   machine-checked. All standard tools priced out (modes 1–12, gate, LP
+   closed with certified duals, non-additive per the tomography naming).
+   Surviving candidate directions: a stronger multiplicity mechanism
+   than R15's (q/2 is tight for THAT mechanism only); a non-LP
+   certificate for the counting frame; the finite-Zhu/isotypic route via
+   the proven metaplectic action and ladder-kernel theta vectors.
+2. **harith_line** — the MCA max-vs-mean (no pair anchors &gt; 2^128 bad γ
+   at 520191); possibly easier: pure-gas if the structured-v test holds,
+   with λ = 0 handled by the list machinery.
+3. **MCA negative half at 520192** — formalize the Bonferroni lower
+   bound (elementary; random pairs attain 2^−56.5 ≫ 2^−128).
+4. **Formal bookkeeping**: R18.5 chain (~120 lines, spec'd); the
+   wrap-around exponent count in Multiplicity15; S/T operator convention
+   pin; the Thue–Morse odd-rows micro-lemma.
+
+Bottom line: one genuinely open arithmetic statement plus a
+probably-easier sibling, each with a machine-checked reduction to the
+prize, a complete impossibility fence, and unanimous empirical support.
+The program's asset is knowing exactly what must be invented and exactly
+what it must not look like.
