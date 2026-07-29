@@ -11403,3 +11403,243 @@ because the expanding reading is the inverse of a function); and the round close
 Landauer bridge exactly — **the total cost of running the machine is `q`, the energy of one
 sporadic excitation** — with the identity firing precisely because the boundary register is `n`
 bits, which is the audit R48 produced for the Born rule.
+
+
+---
+
+## R53 (task #96) — the cosmological instance: reproduced and now CERTIFIED (Proth, witness `a = 11`), the three "canonical" facts are ONE arithmetic event, and the Λ-excess numerology dies on instability — the "excess" is `log₂3 + (408 − v)`, a linear function of a freely chosen input (2026-07-29)
+
+*Verification of DEEP's "Instantiating a code crystal over the cosmological constants" and of
+`experiments/r53_universe_prime.py`. New arithmetic in `experiments/r53_verify_and_price.py`
+(five cells). R51.3 pre-registered the joint pricing: the least-prime excess and the `Λ·S`
+coincidence defect are the SAME cofactor `c` and must be priced once.*
+
+### R53.0 Verdicts
+
+```text
+  item                              tag          verdict
+  --------------------------------  -----------  -----------------------------------------
+  the computation reproduces        VERIFIED     least c: 135 (v = 202), 48 (v = 404),
+                                                 24 (v = 405); p = 1 + 24·2^405 =
+                                                 3·2^408 + 1, 124 digits, log₂p =
+                                                 409.584963, v₂(p−1) = 408 — every figure
+                                                 in the draft confirmed
+  primality                         UPGRADED     the original script reports PRP. Proth's
+                                    to CERTIFIED theorem APPLIES (k = 3 odd, k < 2^408) and
+                                                 the witness a = 11 satisfies
+                                                 a^{(p−1)/2} ≡ −1 (mod p): **p IS PRIME**,
+                                                 with a certificate, not a probable-prime
+                                                 test
+  "canonical in a way we did not    KILLED       the draft reports ONE arithmetic event —
+   ask for": same prime at 404 and                c = 24 = 3·2^3 — as THREE independent-
+   405, 2-part overshoots to 408,                 sounding facts. c even ⟺ p ≡ 1 mod 2^{v+1}
+   three spare shells                             ⟺ the same prime serves v and v+1 ⟺ the
+                                                 2-part overshoots. One fact, priced once
+  → and the search was 5 long        MEASURED     of c = 1..24, nineteen are killed by a
+                                                 prime < 100; the REAL candidates are
+                                                 {3, 11, 15, 21, 24}, so c = 24 was the
+                                                 FIFTH candidate tested. A 5-trial search
+                                                 finding a prime is unremarkable
+  the Λ-excess numerology           KILLED,      the claimed "Linnik-type least-prime
+   (R53's pre-registered kill)      DECISIVELY   excess" equals log₂c = log₂3 + (408 − v)
+                                                 identically for v = 403..408 (one prime
+                                                 serves the whole window), so the 4.585-bit
+                                                 "explanation" is a LINEAR function of the
+                                                 freely chosen v: it is 1.585 bits at
+                                                 v = 408 and 6.585 at v = 403
+  → and the input is not pinned      MEASURED     mean |jump| in the "excess" per unit change
+                                                 of v is 1.308 bits, max 5.235; the physical
+                                                 input (10^122, one significant digit) is
+                                                 uncertain by several units. The input
+                                                 uncertainty exceeds the effect explained
+  the area law log₂S = 2×doublings  PRICED AT    three separate deductions: (i) the model
+                                    ZERO OR      forces log₂S = TOTAL ticks (factor 1), and
+                                    BELOW        the factor 2 requires positing elapsed =
+                                                 v/2, a free choice set to ½; (ii) the
+                                                 measured ratio is 2.003, i.e. S ∝ R² =
+                                                 textbook area law; (iii) THE SIGN: doublings
+                                                 are expansion, ticks are contraction (R52)
+  Λ·S ≈ 1 forced                    ALREADY      R51.3: Λ·S = n/p = 1/c exactly, = 1 iff p is
+                                    CORRECTED    a Fermat prime; 1/24 here. Not forced
+  the instance's honest value       CONFIRMED    exactly what the draft's own scope note says
+                                    + SHARPENED  — existence at cosmological scale, now with
+                                                 a certificate — and R51.5 explains why it
+                                                 can be no more (the prime is unobservable;
+                                                 only log₂p enters). Sharpening: by the
+                                                 model's own logic the canonical instance is
+                                                 v = 408, not 405
+```
+
+### R53.1 Reproduced, and the prime is now certified rather than probable
+
+Every number in the draft checks:
+
+```text
+   v = 202 : least c = 135 , p = 1 + 135·2^202 , log₂p = 209.076816 , 63 digits
+   v = 404 : least c =  48 , p = 1 +  48·2^404 , log₂p = 409.584963 , 124 digits
+   v = 405 : least c =  24 , p = 1 +  24·2^405 , log₂p = 409.584963 , 124 digits
+   → the SAME prime at 404 and 405, and it is 3·2^408 + 1 exactly (checked)
+   → v₂(p−1) = 408 , odd part 3 , supports crystals up to n = 2^408 , 3 spare shells
+```
+
+**And the primality upgrade, which is the round's one clean deliverable.** The original script
+uses Miller–Rabin with 40 random rounds and honestly labels the output PRP. That is unnecessary:
+
+> **`[CERTIFIED]` `p = 3·2^408 + 1` has Proth form `k·2^m + 1` with `k = 3` odd and
+> `k = 3 < 2^408 = 2^m`, so **Proth's theorem applies**: `p` is prime iff some `a` satisfies
+> `a^{(p−1)/2} ≡ −1 (mod p)`. **Witness: `a = 11`**, verified exactly
+> (`11^{(p−1)/2} mod p = p − 1`). This is a *proof* of primality — the sufficient direction of
+> Proth needs no hypothesis beyond `k < 2^m`, and the converse holds because any quadratic
+> non-residue works. Cross-check: `2^{p−1} ≡ 1 (mod p)`. **The cosmological instance is now an
+> exhibited object with a certificate, not a probabilistic claim** — which is the right standard
+> for anything this corpus banks, and it is cheap (one modular exponentiation).**
+
+The Proth form is itself forced rather than lucky: any least prime `≡ 1 mod 2^v` is `1 + c·2^v`,
+and if `c` is small it is Proth by construction. The draft's remark that the prime "is a Proth
+prime" is therefore a consequence of *searching for the least one*, not a property discovered.
+
+### R53.2 The three "canonical" facts are one event, and the search was five candidates long
+
+The draft: *"the instantiation is CANONICAL in a way we did not ask for: the least admissible
+prime for the entropy-scale domain is a Proth prime whose 2-part overshoots to 408, giving three
+spare shells."*
+
+> **`[KILL]` **Three reported facts are one arithmetic event: `c = 24 = 3·2^3`.** The chain is
+> immediate: `c` even `⟺ p ≡ 1 mod 2^{v+1}` `⟺` the same prime serves `v` and `v+1` `⟺` the
+> 2-part "overshoots" `⟺` there are spare shells, and the number of spare shells is exactly
+> `v₂(c) = 3`. Reporting them separately triples the apparent surprise of a single number.**
+
+And the number is not surprising. Sieving `c = 1..24` at `v = 405` by primes below 100:
+
+```text
+   killed by a small prime : 19 of 24   (c = 1,2,4,5,6,7,8,9,10,12,13,14,16,17,18,19,20,22,23)
+   REAL candidates         : {3, 11, 15, 21, 24}        — five
+   ⟹ c = 24 was the FIFTH candidate actually tested
+```
+
+> **`[MEASURED]` The effective search length was **five**. A five-trial search over numbers of
+> `~410` bits (where the prime density among sieve survivors is of order `1/ln p ≈ 1/284`, so a
+> hit at trial 5 is early but entirely ordinary) finding a prime is not evidence of anything, and
+> `v₂(24) = 3` is one of a handful of possible outcomes. **Priced at ≤ 0 bits**, by the same
+> Page-range discipline that killed `d0`-in-the-Page-range (`−0.49`, R35) and the coupling-ratio
+> pool (`−4.33`, R40). Third application of the test, and the first to a *structural* rather than
+> a numerical coincidence.**
+
+### R53.3 The Λ-excess numerology, killed on instability — and the kill is decisive
+
+The draft's flagged item: *"the model's `Λ = p^{−1} = 2^{−409.6}` vs the holographic
+`1/S = 2^{−405}` differ by exactly the least-prime excess … in this frame, 'why is `Λ` not
+exactly `1/S`' would have an arithmetic answer: the Linnik-type least-prime excess of the
+progression `1 mod 2^v`."*
+
+Computing the least `c` for `v = 396..412`:
+
+```text
+     v  :  396  397  398  399  400  401  402  403  404  405  406  407  408  409  410  411  412
+   c    :   42   21   57  194   97  333  192   96   48   24   12    6    3  113   63   66   33
+  log₂c : 5.39 4.39 5.83 7.60 6.60 8.38 7.59 6.59 5.59 4.59 3.59 2.59 1.59 6.82 5.98 6.04 5.04
+```
+
+> **`[KILLED, decisively]` Look at `v = 403..408`: the "excess" falls by **exactly one bit per
+> unit of `v`**, because **one prime serves the whole window** — `c = 3·2^{408−v}`, so
+> `log₂c = log₂3 + (408 − v)`. **The claimed explanation of the 4.585-bit gap is therefore the
+> identity `408 − 405 + log₂3`, i.e. a restatement of which `v` was chosen.** Pick `v = 408` and
+> the "excess" is `1.585` bits; pick `v = 403` and it is `6.585`. An explanation that can be
+> dialled to any value by an input the data does not pin is not an explanation.
+>
+> **And the data does not pin it.** The mean `|jump|` in the excess for a one-unit change in `v`
+> is `1.308` bits (max `5.235`, at `v = 409` where the window ends), while the physical input
+> `S ≈ 10^{122}` is quoted to **one significant digit**, so `v` is uncertain by several units.
+> **The input uncertainty of the explanans exceeds the effect to be explained.** The draft
+> pre-registered this item as "expected dead"; it is dead, and the mechanism of death is worth
+> keeping because it is reusable: *before pricing a numerical coincidence, vary the least-pinned
+> input by one unit.***
+
+**And the joint pricing R51.3 demanded is now discharged.** `Λ·S = 1/c` (R51.3) and "the
+least-prime excess" are the same `log₂c`; the coincidence defect and the excess are one number.
+There is exactly one arithmetic fact in this neighbourhood — `c = 24` — and it has now been
+priced once, at zero.
+
+### R53.4 The area-law row: a free choice, a textbook identity, and the wrong sign
+
+Three independent deductions, and each one alone empties the row:
+
+```text
+   (i)  the model forces log₂S = v = TOTAL ticks (S_max = boundary dimension = n; v ticks).
+        The draft's 405 = 2 × 202.5 needs elapsed doublings = v/2 — the universe exactly
+        HALFWAY down its tower. That is a free parameter set to ½, and the constants map
+        states it as such ("age … | radial depth v/2 via the area law").
+   (ii) the measured ratio is log₂(10^122)/log₂(8.1·10^60) = 405.28/202.33 = 2.0030 —
+        i.e. S ∝ R², which is the area law itself, i.e. the statement "S is an area".
+        The model does not predict it; the model is TOLD it, by the row's own construction.
+   (iii) THE SIGN. Doublings are EXPANSION; ticks are CONTRACTION (R52.2: futures merge,
+        pasts are disjoint, extent halves per tick). Mapping 202 doublings onto 202 ticks
+        reads the arrow backwards.
+```
+
+> **`[PRICED AT ZERO OR BELOW]` The draft's own honest note — *"the model does not discover them,
+> it is STRUCTURALLY COMPATIBLE with them … Evidential weight of the match: low"* — is correct,
+> and R53 lowers it further: the structural compatibility is purchased with one free choice
+> (halfway), the content is a textbook identity, and the direction is wrong. **The row should be
+> stated as: the model can be *fitted* to the area law by choosing the elapsed fraction, and the
+> fit runs against the model's own arrow.** That is a negative, and R55 should carry it.**
+
+### R53.5 What the instance is actually worth — and the canonical instance is `v = 408`
+
+> **`[CONFIRMED, with a sharpening]` The instance's value is exactly what the draft's scope note
+> claims and no more: **an existence demonstration at cosmological scale, now with a primality
+> certificate.** R51.5 explains the ceiling: every `p`-dependent constant of the corpus is a
+> function of `log p` alone, so *the prime is unobservable* — exhibiting the least one pins a
+> representative that carries no model content beyond its size.
+>
+> **The sharpening:** by the model's *own* selection principle (least admissible prime, maximal
+> domain) the distinguished instance is **`v = 408`**, not `405` — there `c = 3` is odd and
+> minimal, the domain uses all of the prime's 2-part with zero spare shells, and `Λ·S = 1/3`.
+> The choice of `v = 405` comes from the physical input `log₂S ≈ 405`, i.e. from outside the
+> model, which is precisely why the leftover `3` shells looked like a discovery. **One prime,
+> `3·2^408+1`; its natural domain is `2^408`; the cosmological reading is a fit of that object
+> to an external number.****
+
+### R53.6 What changed
+
+```text
+   ADDED  CERTIFIED p = 3·2^408 + 1 is PRIME by Proth's theorem (k = 3 odd, k < 2^408),
+                  witness a = 11 with a^{(p−1)/2} ≡ −1 mod p; cross-checked 2^{p−1} ≡ 1.
+                  Upgrades the draft's PRP to a certificate at the cost of one modexp
+   ADDED  VERIFIED every figure of the draft: least c = 135/48/24 at v = 202/404/405,
+                  p = 3·2^408+1, 124 digits, log₂p = 409.584963, v₂(p−1) = 408
+   ADDED  [EXACT] the "excess" is log₂c = log₂3 + (408 − v) identically for v = 403..408
+                  (one prime serves the window), so it is a LINEAR function of a freely
+                  chosen input: 1.585 bits at v = 408, 6.585 at v = 403
+   ADDED  MEASURED mean |jump| in the excess per unit v = 1.308 bits (max 5.235) against a
+                  physical input quoted to ONE significant digit — the input uncertainty of
+                  the explanans exceeds the effect explained
+   ADDED  MEASURED the search was 5 candidates long (19 of c = 1..24 die to primes < 100;
+                  real candidates {3,11,15,21,24}) — the "canonical" flavour prices at ≤ 0
+   ADDED  [EXACT] the three "canonical" facts are ONE event, c = 24 = 3·2^3: c even ⟺ the
+                  same prime serves v and v+1 ⟺ the 2-part overshoots ⟺ v₂(c) spare shells
+   ADDED  [SHARPENED] by the model's own selection principle the canonical instance is
+                  v = 408 (c = 3 odd, zero spare shells, Λ·S = 1/3); v = 405 is an external
+                  input, which is why the spare shells looked like a discovery
+   ADDED  [METHOD] a reusable pricing rule the round produced: before pricing a numerical
+                  coincidence, vary the least-pinned input by ONE unit and measure the swing
+   KILLED         the Λ-excess numerology (pre-registered as expected dead; dead on
+                  instability, which is stronger than dead on search-space size)
+   KILLED         "canonical in a way we did not ask for" (one event reported as three)
+   PRICED AT ZERO the area-law row: one free choice (halfway down the tower), a textbook
+                  identity (S ∝ R², ratio measured 2.0030), and the WRONG SIGN (R52)
+   NOT NEW        Λ·S ≈ 1 was already corrected at R51.3 to the identity Λ·S = 1/c
+```
+
+**The finding, in one sentence.** The cosmological instance verifies in every digit and gains the
+one thing it was missing — `p = 3·2^408 + 1` is now **certified prime by Proth's theorem with the
+explicit witness `a = 11`**, not merely probable — and everything else in the section prices at
+zero or below: the three "canonical" facts are one arithmetic event (`c = 24 = 3·2^3`) found after
+an effective search of **five** candidates, the area-law match costs a free parameter (that the
+universe is exactly halfway down its tower), restates the textbook `S ∝ R²`, and runs against the
+model's own contracting arrow, and the flagged `Λ`-excess numerology dies decisively rather than
+merely as expected: the "excess" is `log₂3 + (408 − v)` throughout `v = 403..408`, so it is a
+linear function of an input the data pins only to one significant digit — **the explanation can be
+dialled to any value, and the uncertainty in its input is larger than the discrepancy it claims to
+explain**; what survives is an existence statement with a certificate, whose natural domain is
+`2^408` rather than the externally-imposed `2^405`.
