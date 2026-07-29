@@ -1,0 +1,104 @@
+# PREDICTIONS.md — the standing registry of falsifiable predictions
+
+Created 2026-07-29 (orchestrator). Every entry names: the prediction, its
+source in the corpus, its test, and its status (OPEN / CONFIRMED /
+REFUTED / FIRED-AND-SHARPENED). Rule: entries are never silently edited —
+status changes append, with date and evidence. This file is the theory's
+exposure; keeping it current is a standing duty of every round.
+
+## A. Census-exact predictions (the theory's home turf — every new cell is a trial)
+
+A1. **Anchored classification exactness.** Λ_max = C(B−1, ⌊t/D⌋) + 1
+    with the two-branch fibre law, at every chain instance (n, q, p).
+    Source: Anchored.lean + census. Test: every future census cell —
+    including the v7_q2/q3 tail running on the user's laptop right now.
+    Status: OPEN (26/26 so far; each new cell is a fresh trial).
+
+A2. **Anchored-argmax quantifier.** Every exhaustive q ≥ 3 cell has
+    block-confined argmax fibre (known exception class: the v5_q4_t8
+    p=97 near-tie). Source: CENSUS.LAPTOP.PARTIAL.V567. Status: OPEN.
+
+A3. **The l = 12 half-occupancy defect recurs.** The deepest band shell
+    is half-occupied (g pattern rounds up) in EVERY chain instance —
+    three appearances at the prize; predicted at all sizes. Source:
+    R50.3. Test: small-instance censuses. Status: OPEN.
+
+A4. **ε-biased crystal suppression.** Interpolating (ε-biased,
+    non-subgroup) domains lose the crystal dichotomy: no anchored
+    classification, no pure-branch emptiness. Source: R33's falsifiable
+    prediction; banked task #62. Test: the ε-biased census (script
+    pending). Status: OPEN — the theory's designed self-falsifier.
+
+A5. **Frenkel line = A < 1 everywhere.** sporadic_frac = 0 ⟺ annealed
+    count < 1, at every instance and prime. Source: R35's resolution
+    (20/20). Status: OPEN (each census extends the trial).
+
+## B. Negative-form predictions (what will never be found)
+
+B1. **The form restriction.** No provably fundamental, non-running
+    dimensionless constant of nature will be found outside the form
+    {dyadic rational} × {ratio of log p} × {small closed-form algebraic
+    constant}. Source: R54 draft + audit. Status: OPEN (α conforms by
+    being non-fundamental; unfalsified).
+
+B2. **No equilibrium time-crystal ground state** in any chain-condition
+    system. Source: the vacuum theorem (finite W–O analogue). Status:
+    OPEN (consistent with all lab results to date).
+
+B3. **No quasicrystal over any finite field** (pure-point diffraction ⟺
+    periodicity). Source: R33 theorem. Status: PROVEN-INTERNAL; external
+    trials = any claimed finite-field aperiodic order would refute.
+
+## C. Deployment predictions (renewed at every engineering decision)
+
+C1. **Chain-domain convergence.** Every future deployed proximity-
+    verification system sits on a chain domain (2-power multiplicative
+    or circle-group of 2-power order) or pays measurable overhead.
+    Source: the invoice identity; deployed-prime audit; circle-STARK
+    out-of-sample hit. Status: OPEN, running record positive.
+
+C2. **Clean-prime audit table.** Specific deployed primes pass/fail the
+    census properties as computed (Goldilocks 2^32·m, BabyBear, KoalaBear,
+    M31, Falcon's 12289). Source: applications passes; banked task #64.
+    Status: OPEN (auditor script pending).
+
+C3. **Exact DEEP/DAS accounting.** One out-of-domain sample kills a
+    crystal orbit; danksharding-style sampling security thresholds are
+    exactly the computed ones, not the heuristic ones. Source:
+    applications pass 2. Status: OPEN.
+
+## D. Cross-domain predictions (the surprising ones)
+
+D1. **RoPE positional aliasing.** Transformers using rotary embeddings
+    have a specific blind-spot/aliasing structure at 2-power-related
+    context lengths (the theory's comb aliasing theorem transferred).
+    Source: applications pass 3. Test: an ML experiment (banked).
+    Status: OPEN — the only prediction in machine learning.
+
+D2. **Subharmonic = darkness.** In any Floquet (period-doubling)
+    hierarchy on a 2^k system, subharmonic order and invisibility-to-
+    angular-probes coincide (both = v₂). Source: the time-crystal
+    section. Status: OPEN (vocabulary-risk flagged; needs an exact
+    lab-system mapping before it is a real trial).
+
+## E. What the theory EXPLAINS (pointers, not repetition)
+
+Structural dissolutions and exact models: see DEEP "Open problems and
+paradoxes" (measurement, Loschmidt/arrow, UV exactness, duality,
+holography-inversion; information-paradox structure, glass non-transfer,
+quasicrystal absence, prime convergence, collision-class classification).
+Mechanism ownership: the mod-8 critical-dimension arithmetic (R65),
+confinement-without-gluons (R40), chirality selection (R62 pending),
+mass-ramification inversion m_l·e₂(l) = φ(n) (R50), the flatness row
+(Ω = 1 measured vs tuning = 1 forced). The paradox table and the
+constants map are the canonical lists; this registry is only the
+forward-looking half.
+
+## F. FIRED
+
+F1. **Donoho–Stark equality shape** (#91): the naive "combs are the
+    equality cases" prediction FIRED against the true classification
+    (all-subgroup coset indicators, modulated) — and sharpened the
+    model (the crystal is the equality CLASS up to the symmetry the
+    theorem itself names). Recorded as the registry's proof that
+    entries here can lose.
