@@ -438,3 +438,22 @@ occupies. The entire code-CFT frame, plain or refined, is thereby
 placed: framing exact, selection impossible. Lean queued: two-liners
 hammingWeight_twistCode + weightEnum_dual_eq_self on Isodual, and the
 refined typing listSize_eq_coset_enum_partial_sum.
+
+**§12 correction (post-NormBound instantiation — BREAK 1b):** the
+beyond-Johnson unconditional theorem is NOT two mechanical lemmas away.
+The Parseval/AM-GM bound is now a theorem and it FIRES AT ROW 1 with
+margin 3,584 bits of 10.9M (0.033% — the zone is real and exactly that
+thin) — but the criterion needs all dyadic rows 2^0..2^15, and ROW 2
+already fails by 516,608 bits: the (4t) energy is an equality at row 1
+and false for twisted rows (2^k-to-one collisions; per-row constant
+1 + ½log₂t + k/2; the twisted sepRes is a RELATIVE norm — R16.2's
+'+½log₂k' located exactly, and its extremal case is the block case
+itself: a wall, not slack). CONSEQUENTLY R22's 'proved to 1.568×J' is
+corrected to row-1-only; the unconditional zone claim retracts pending
+either a structured-energy repair (unlikely: the extremum is the
+conclusion's own object) or a multiplicity route needing fewer rows.
+Breaks 1b and 2 both open. The formalizer's fresh-eyes prescription
+adopted as the next round: make the row index FIRST-CLASS (rowNorm f r,
+energy E(f,r), the relative-norm identity) so 'fires at row r'
+typechecks instead of being narrated — the ∀-row quantifier has been
+doing silent work in every criterion statement.

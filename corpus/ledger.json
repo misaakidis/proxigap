@@ -5469,6 +5469,17 @@
       "track": "rigidity",
       "why_closed": "convergence established and verified sharply; R20.4's reasoning corrected; four scope boundaries drawn",
       "edges": []
+    },
+    "NORMBOUND.COMPLETE.BREAK1B": {
+      "id": "NORMBOUND.COMPLETE.BREAK1B",
+      "statement": "NORMBOUND COMPLETE — AND THE INSTANTIATION REFUTES THE ALL-ROWS ESTIMATE (fresh formalizer, commits bf12080/f3667b0/ce06c08/ee661fd, build 3374 green, 16 declarations standard axioms by print): finite Parseval (sum_normSq_dft, from the two pinned ingredients), equal-weight AM-GM (prod_le_div_card_pow via geom_mean_le_arith_mean_weighted + rpow bridge), the product identity as an EQUALITY (natAbs_sepRes_eq_prod_norm), and the assembled bound (sepRes(expPoly diff))² ≤ (4t)^φ(n) — all squared, no roots. PHASEPLANE VERDICT — NOT RIGIDITY-FREE, filed as BREAK 1b: at the beyond-Johnson point (0.4592, 256), ROW 1 fires with margin 3,584 bits of 10,948,608 (0.033% — R22's region is real and exactly that thin: archBound_row_one_BJ), but ROW 2 FAILS by 516,608 bits (archBound_row_two_fails_BJ) — the (4t) energy Σc² ≤ 2t is an equality at row 1 and FALSE for twisted rows: a ↦ 2^k·a mod n is 2^k-to-one, worst-case energy 2^k·2t, per-row constant 1 + ½log₂t + k/2; equivalently sepRes(twistPoly f 2^k) = |sepRes(n/2^k, f)|^{2^k} is a RELATIVE norm — R16.2's 'relative norms strictly lose' located exactly, and the extremal case (A a union of full fibres) is precisely the block case the conclusion is about: a real break, not slack. Since dyadic_rows_of_orbit_rigid needs rows 2^0..2^15 at D = 2^16, R22's 'proved to 1.568×J' zone rested on the informal all-rows estimate and is CORRECTED to row-1-only; the unconditional beyond-Johnson theorem now has breaks 1b AND 2 open. ALSO LANDED: crystal_fraction_never_integral (universal, derives no_crystal_prize_radius's core as the v=19 instance) and R28's weightEnum_dual_eq_self (MacWilliams fixed point with NO self-duality used). ENGINEERING TRAP recorded: Nat.totient(2^20) in exponent position OOMs via Nat.reducePow (write 128·4096 factored) — same family as the Nat.choose rule",
+      "status": "THM",
+      "home": "Proxigap/Domain/NormBound.lean",
+      "home_anchor": "sum_normSq_dft",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "spine": true,
+      "edges": []
     }
   }
 }
