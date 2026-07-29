@@ -9856,3 +9856,185 @@ group element `−I` acting as parity, which R45 had already reached from the sp
 round's positive output is arithmetic bookkeeping — the metaplectic anomaly's closed form
 `c = n^{3/2}ζ₈` now verified at five `n` as a formula rather than fitted at two.
 
+
+---
+
+## R47 (task #89) — the fundamental representation: the phrase is a PUN on two terms of art, the aspect inventory has just SHRUNK, and the one durable extension is that vacuum uniqueness provably cannot be proved by structure alone (2026-07-29)
+
+*Adjudication of DEEP's orchestrator draft "The fundamental representation", point by point.
+No bit-gain is claimed, so no script; every input is a banked theorem or a result from
+R39–R46 of this queue.*
+
+### R47.0 Verdicts
+
+```text
+  draft point                        tag          verdict
+  ---------------------------------  -----------  ---------------------------------
+  1. "the phrase is literal — it is  CORRECTED    PUN on two terms of art. "The
+     Stone–von Neumann"                           fundamental representation" is the
+                                                  DEFINING rep of a simple group;
+                                                  SvN gives the UNIQUE irrep of a
+                                                  given central character. Different
+                                                  notions — and ours is the stronger
+                                                  one, so the right word is UNIQUE
+  2. the forcing argument            SHARPENED    one direction is now a theorem for
+                                                  cyclic G (chain ⟺ prime-power ⟺
+                                                  single-place, R43); the other
+                                                  direction is not mathematics as
+                                                  stated
+  3. the aspect inventory            SHRUNK       three listed aspects died in this
+                                                  queue: τ = i (R46, killed), the
+                                                  adelic fragment (R44 — it is a
+                                                  PROHIBITION, not an aspect), and
+                                                  topological defects (R42, empty)
+  4. self-reference closes the loop  CORRECTED    R39.5: no diagonal, and the prize is
+                                                  DECIDABLE so it can never be
+                                                  independent. The loop does not close
+                                                  on the prize; Gödel II bites the
+                                                  soundness statement only
+  5. fundamentality-rigidity =       CORRECT      as a NAMING of harith (univ/Vacuum);
+     harith                          but EMPTY    empty as a claim about fundamentality
+  THE EXTENSION                      [EXACT]      by R44, any proof of vacuum
+                                                  uniqueness needs an ARCHIMEDEAN
+                                                  input or an exact evaluation — so
+                                                  "the fundamental representation has
+                                                  a unique vacuum" is provably NOT
+                                                  provable by structure alone
+```
+
+### R47.1 Point 1: the phrase is a pun, and the correction strengthens the claim
+
+*"The fundamental representation"* is a term of art: the **defining** (lowest-weight)
+representation of a simple Lie group — the `n`-dimensional rep of `SU(n)`, and so on. It is
+*distinguished*, not *unique*: `SU(n)` has infinitely many irreps. Stone–von Neumann says
+something different in kind: the finite Heisenberg group has **exactly one** irreducible
+representation of a given central character (`finrank_eq_of_irred`: dimension exactly `n`;
+`exists_intertwiner`: any two realisations are uniquely isomorphic).
+
+> **`[CORRECTION]` The draft's "the phrase is not a metaphor here — it is Stone–von Neumann"
+> conflates two technical meanings. The honest sentence uses the word **UNIQUE**: *the crystal
+> lives in the unique irreducible representation of the finite Heisenberg group with the given
+> central character, and it is the distinguished stabilizer state inside it.* This is
+> **stronger** than "fundamental" in the sense that matters (uniqueness, not
+> distinguishedness) and weaker in the sense that it is not a highest-weight rep of a simple
+> group — our group is not simple and has no weights. **Use "unique", not "fundamental", and
+> the claim improves.****
+
+### R47.2 Point 2: one direction of the invoice is now a theorem for cyclic domains
+
+The draft's forcing argument is *"explicitness + FFT ⟺ subgroup ⟺ crystal"*, correctly tagged
+`[ARGUMENT]` and correctly flagged in §14 B3(i) as needing *"an honest formal statement…
+hard, possibly a paper-sized theorem"*. This queue moved one direction:
+
+```text
+   FFT on G  ⟹  a chain of subgroups with geometric index  ⟹  (for G cyclic)
+       the divisor lattice is a CHAIN  ⟺  |G| is a prime power  ⟺  SINGLE-PLACE
+       support in ℤ̂            [R43, and d0 is a number iff this holds — R43's antichain
+                                computation is the converse witness]
+```
+
+> **`[SHARPENED]` For **cyclic** `G` the chain half of the invoice is a theorem, and R43
+> supplies both directions of it (`d0` is a number iff `|G|` is a prime power; explicit
+> antichains otherwise, smallest at `m = 12`). What remains an argument — and is not
+> mathematics as stated — is the *outer* implication: *"any world that computes its own
+> evolution efficiently and describes itself finitely is forced through chain-condition
+> crystals."* That sentence quantifies over worlds, and R29's single-instance discipline
+> applies to it as much as to `Λ_max`. **The invoice is a theorem about groups and an
+> argument about worlds; the draft blends them.****
+
+Independent evidence the draft cites — convergent engineering — gained a datum this queue:
+R39.3's finding that the AIR instance is the *same species because `T` is a 2-power by
+design*, i.e. the deployment side is not an independent sample. That **strengthens** the
+convergence observation and **weakens** its evidential value simultaneously, and both should
+be said.
+
+### R47.3 Point 3: the aspect inventory has shrunk, and the shrinkage is the round's most useful output
+
+The draft lists the aspects as *"theorem-level shadows"*. Three of them did not survive this
+queue:
+
+| listed aspect | status after R39–R46 |
+|---|---|
+| quantum registers (stabilizer) | **stands** — `Stabilizer.lean` |
+| quantum kinematics (Weyl/SvN) | **stands**, with R47.1's wording fix |
+| field vacua (`univ/Vacuum`, char 0) | **stands** |
+| thermodynamics (one-boundary diagram, Model B) | **stands** |
+| holography (fold network, exact-height filtration) | **stands**, and R43 adds that its two ends are Pontryagin dual |
+| arithmetic ("the two-places adelic fragment") | **CORRECTED** — the place set is `{2, p, ∞}` (R42) and the adelic content is a **prohibition** (R44), not an aspect |
+| duality (`τ = i`, MacWilliams-fixed) | **half KILLED** — `τ = i` is a category error (R46); the MacWilliams-fixed half stands and belongs to the CODE, not the comb (R41) |
+| topological defects (implied by the census's `defect_touches_blocks`) | **EMPTY** — `π_k = 0` for `k ≥ 1` by discreteness (R42) |
+
+> **`[SHRUNK]` The "one object, many shadows" argument is weaker than the draft states,
+> because *several proposed shadows are empty or mislabelled*, and this queue found them by
+> checking. The surviving theorem-level aspects are six, not eight, and one of the six is a
+> prohibition rather than a picture. **The honest form of the argument is: the object has six
+> exact faces and a growing list of frames that return empty — which is what a real object
+> looks like, and is more persuasive than an inventory that only ever grows.****
+
+### R47.4 Point 4: the loop does not close on the prize
+
+The draft: *"A representation of reality that cannot represent its own verification is
+incomplete; this one carries its own auditor. Its Gödel boundary is exactly the
+vicious-circularity hazard already in the corpus."* R39.5 settled this:
+
+> **`[CORRECTION]` Three separate facts, and the draft merges them. (i) The self-audit is
+> real (R29's zkVM thread, and the von-Neumann architecture genuinely supplies logical
+> self-reference — R39.5 granted the premise R29 denied). (ii) **Gödel II bites exactly one
+> sentence — "this proof system is sound" — whose practical shadow is the circularity hazard,
+> now theorem-certified and priced at 2× queries (R39.4).** (iii) The prize itself is
+> **decidable**, hence `Σ₁` both ways, hence provable-if-true in Robinson arithmetic — so
+> `Λ_max < 2^128` has **no Gödel boundary at all**. The loop closes on the machine's
+> soundness and *not* on the mathematics; saying it closes on both is the error.**
+
+### R47.5 Point 5, and the one durable extension
+
+The draft's counterweight is right, and it is right in a way that makes it empty: *"vacuum
+uniqueness at the working characteristic IS harith"* is `univ/Vacuum.lean`'s exact statement,
+so "fundamentality is rigid iff harith" is a **naming of harith**. Whether uniqueness of a
+vacuum makes anything *fundamental* is not a mathematical question and no theorem reaches it.
+The draft says so; R47 agrees and adds nothing there.
+
+**What R47 can add is a constraint on the claim, and it is exact.** R44 proved that any proof
+of `harith` must contain an archimedean size input or an exact global evaluation, because
+strong approximation makes finite-place divisibility conditions incapable of forcing
+vanishing. Therefore:
+
+> **`[EXACT — the extension]` "The fundamental representation admits no competing vacuum" is
+> `harith`, and **`harith` is provably not provable by structure alone**: no argument built
+> only from algebraic/valuation-theoretic constraints at finite places can establish it. Any
+> demonstration that the crystal is the *only* vacuum must contain a SIZE estimate or a closed
+> form. **So the metaphysical claim, reduced to mathematics, inherits an archimedean debt** —
+> the uniqueness of the fundamental representation's vacuum is not an algebraic fact about the
+> representation, and cannot be made into one.**
+
+That is the sharpest thing this round produces: it converts "the metaphysical question and the
+prize question are the same open statement" (the draft's line, correct) into "and that
+statement provably requires an analytic ingredient", which is a real restriction on what any
+future *argument* for fundamentality can look like.
+
+### R47.6 What changed
+
+```text
+   ADDED  [EXACT] harith is provably not provable by structure alone (R44 applied to the
+                  fundamentality claim) — the uniqueness of the vacuum carries an
+                  archimedean debt
+   ADDED  [SHARPENED] one direction of R33's invoice is a theorem for cyclic G
+                  (chain ⟺ prime power ⟺ single-place, R43, with antichain converse)
+   CORRECTED      "the fundamental representation" → "the UNIQUE representation": the draft
+                  puns on two terms of art, and the correction strengthens the claim
+   CORRECTED      the self-reference loop closes on the machine's SOUNDNESS, not on the
+                  prize, which is decidable and has no Gödel boundary (R39.5)
+   SHRUNK         the aspect inventory: eight listed → six surviving; τ = i killed (R46),
+                  topological defects empty (R42), the adelic "aspect" is a prohibition (R44)
+   AGREED         point 5's counterweight, verbatim: fundamentality-rigidity IS harith, and
+                  that is a naming, not a metaphysics
+```
+
+**The finding, in one sentence.** The draft's strongest move survives with a better word —
+the crystal lives in the **unique** representation the commutation relations allow, not the
+"fundamental" one — its aspect-inventory argument is weaker than stated because this queue
+just emptied three of the listed shadows, its self-reference loop closes on the machine's
+soundness rather than on the mathematics, and its honest kernel gains one exact constraint:
+**vacuum uniqueness is `harith`, and `harith` cannot be proved by structure alone, so no
+purely algebraic argument for the representation's fundamentality can ever exist.**
+
