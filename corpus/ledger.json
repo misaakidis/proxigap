@@ -6019,6 +6019,21 @@
       "track": "physics",
       "note": "R41 / task #82. The self-duality correction is the round's most consequential output: it constrains R46 before R46 starts.",
       "edges": []
+    },
+    "SYZ.VACUOUS.TOWER.IS.A.FLAG.NOT.A.PRODUCT": {
+      "id": "SYZ.VACUOUS.TOWER.IS.A.FLAG.NOT.A.PRODUCT",
+      "statement": "The mirror half of the R41 seed dies, twice, on one-line computations -- and the second death corrects a dimensional reading used elsewhere in DEEP. SYZ mirror symmetry IS simultaneous T-duality applied FIBREWISE to special-Lagrangian torus fibres. (a) The fold mu_n -&gt;&gt; mu_{n/2} has fibre mu_2, and Hom(Z/2, C^*) = Z/2, so mu_2 is Pontryagin SELF-DUAL: fibrewise T-duality on the fold tower is the IDENTITY MAP. SYZ's mechanism is not merely inapplicable, it is trivial; all content of comb duality lives in the total group. (b) There is no torus fibration to dualise, because the tower is not a product: Z/2^v has exactly 2 elements of order &lt;= 2 while Z/2^(v-1) x Z/2 has 4 (checked at v = 2,3,4,20), so the fold is a NON-SPLIT extension by mu_2 at every shell. CONSEQUENCE, and it is a correction: the domain is ONE circle with 2^20 points and twenty SCALES, not a product of twenty circles -- the fold tower is a FLAG in a cyclic group, and any '20 shells = 20 dimensions' reading is wrong. This is R33's chain condition read geometrically. Separately: 'grand list and grand MCA as a mirror pair' is also killed, on a formal point -- a mirror pair requires an INVOLUTION (mirror of mirror = original), while R18's relation is a one-directional translation by one grid step (520192 -&gt; 520191 -&gt; 520190, never returning) with the 2^128 target unchanged; the right name is a translation in the counting lattice. Checked by experiments/r41_branes_mirror.py.",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "SYZ dies twice",
+      "form": "fibre mu_2 self-dual =&gt; fibrewise duality = id ; Z/2^v has 2 elements of order &lt;= 2 vs 4 for the split form =&gt; non-split at every shell",
+      "form_kind": "equivalence",
+      "null": "the mirror mechanism is the identity map on our object, and the tower has one direction and twenty scales",
+      "fence": "This kills SYZ as a MECHANISM for our duality; it does not claim our duality is unrelated to T-duality (R41's other claim says single-circle T-duality IS comb duality). The non-splitness is elementary group theory and is offered as the reason a product/dimension reading fails, not as a new theorem. Nothing here bears on whether some OTHER (G,R,H) instance with G = (Z/2)^k would support a genuine fibrewise story -- it would, and it would also violate the chain condition and lose the fold tower.",
+      "object": "crystal",
+      "track": "physics",
+      "note": "R41 / task #82. 'The tower is a flag, not a product' is the durable line; several DEEP sections use dimensional language about the twenty shells and should be read against it.",
+      "edges": []
     }
   }
 }
