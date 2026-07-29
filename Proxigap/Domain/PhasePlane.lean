@@ -192,11 +192,13 @@ beyond-Johnson point: the archimedean bound clears the multiplicity budget, by
 theorem archBound_row_one_BJ :
     (4 * mBJ) ^ Nat.totient (2 ^ 20) < 2 ^ (256 * qBJ) := by
   have h4 : 4 * mBJ = 1926024 := by norm_num [mBJ]
+  have hone : (1 : ℕ) ≤ 2 := by norm_num
+  have hexp : 2673 * 4096 ≤ 256 * qBJ := by norm_num [qBJ]
   rw [h4, totient_two_pow_twenty, pow_mul]
-  calc ((1926024 : ℕ) ^ 128) ^ 4096
-      < ((2 : ℕ) ^ 2673) ^ 4096 := Nat.pow_lt_pow_left archBound_row_one_scaled (by norm_num)
-    _ = (2 : ℕ) ^ 10948608 := by rw [← pow_mul]
-    _ ≤ (2 : ℕ) ^ (256 * qBJ) := Nat.pow_le_pow_right (by norm_num) (by norm_num [qBJ])
+  exact lt_of_lt_of_le
+    (lt_of_lt_of_eq (Nat.pow_lt_pow_left archBound_row_one_scaled (by norm_num))
+      (pow_mul 2 2673 4096).symm)
+    (Nat.pow_le_pow_right hone hexp)
 
 /-- **BREAK 1b, MACHINE-CHECKED.**  At the twisted row `2^1` the worst-case
 energy doubles, and `(8t)^{φ(n)} > 2^{256·q}`: the criterion *fails*, by 516,608
@@ -205,12 +207,12 @@ factor of 144 already at the first twist, and there are fifteen of them. -/
 theorem archBound_row_two_fails_BJ :
     2 ^ (256 * qBJ) < (8 * mBJ) ^ Nat.totient (2 ^ 20) := by
   have h8 : 8 * mBJ = 3852048 := by norm_num [mBJ]
+  have hone : (1 : ℕ) ≤ 2 := by norm_num
+  have hexp : 256 * qBJ ≤ 2800 * 4096 := by norm_num [qBJ]
   rw [h8, totient_two_pow_twenty, pow_mul]
-  calc (2 : ℕ) ^ (256 * qBJ)
-      ≤ (2 : ℕ) ^ 11468800 := Nat.pow_le_pow_right (by norm_num) (by norm_num [qBJ])
-    _ = ((2 : ℕ) ^ 2800) ^ 4096 := by rw [← pow_mul]
-    _ < ((3852048 : ℕ) ^ 128) ^ 4096 :=
-        Nat.pow_lt_pow_left archBound_row_two_scaled (by norm_num)
+  exact lt_of_le_of_lt
+    (le_of_le_of_eq (Nat.pow_le_pow_right hone hexp) (pow_mul 2 2800 4096))
+    (Nat.pow_lt_pow_left archBound_row_two_scaled (by norm_num))
 
 /-- **BREAK 1, DISCHARGED AT ROW 1.**  For *every* disjoint pair of `t`-sets in
 `range (2^20)` with `t ≤ m = 481506`, the first-row separation resultant obeys
