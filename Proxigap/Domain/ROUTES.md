@@ -4627,3 +4627,159 @@ Background notes: the R15 (n=64, q=11) confirmation cell OOM-killed at
 old theta_prefactor crash; a streaming redesign could revisit); the
 theorem stands on its two confirmed cells. v7 tail still computing.
 scipy was missing from the environment and is now installed.
+
+---
+
+## R18 — MCA in normal form: it is the grand list challenge for LINES, and it binds one grid step earlier
+
+*The other half of the prize. Headline: **MCA reduces to exactly the same
+`2^128` target as the grand list challenge, one dimension up — and at the
+conjectured radius `j = 520192` its first moment is already over budget by
+`71.5` bits, so `δ*_C` for the FULL prize is `520191/2^20`, one grid step below
+the list-side conjecture.* [DERIV — the reduction is proved below; the radius
+revision needs adjudication against `[ABF26]`'s exact MCA definition, and I flag
+it as the one claim in this section that changes a headline number.]*
+
+### R18.1 The normal form — one lemma, and it is already in the repo [THM]
+
+Fix a line `f₁ + γf₂` and a codeword `c`. For each `x` with `f₂(x) ≠ 0` put
+`γ_x := (c − f₁)(x)/f₂(x)`. Then `(f₁+γf₂)(x) = c(x) ⟺ γ = γ_x`, so
+
+```text
+        agr(f₁ + γf₂ , c)  =  #{x : γ_x = γ}    (plus the f₂(x)=0 coordinates).
+```
+
+Since a witness needs `agr ≥ (1−δ)n > n/2`, **at most one `γ` can work for each
+`c`** — two would need two values each attained more than half the time.
+
+> **Lemma (one challenge per codeword).** The map `c ↦ γ_c` is well defined on
+> `Λ_line := {c ∈ C : max_γ agr(f₁+γf₂, c) ≥ (1−δ)n}`.
+> Hence `#{bad γ} ≤ |Λ_line|`.
+
+**This is `FoldCoupling.gamma_unique_of_foldGamma_eq`, already proved.** The
+keystone that was recorded as *"coupling = crystallinity, measured dead"* on the
+list side is exactly the injectivity that MCA needs — **item 3's revival is
+real, and it is not an analogy: same map `γ_x = (c−f₁)(x)/f₂(x)`, same lemma.**
+
+Combining with `MCA.lean`'s affine argument (`mcaBadFrac = lineCloseFrac` when
+the pair does not correlate-agree, `0` when it does):
+
+> **MCA NORMAL FORM.**
+> ```text
+>       ε_mca(C, δ)  =  max over non-correlating pairs of  #{bad γ}/|F|
+>                    ≤  max over lines of  |Λ_line| / |F| .
+>       MCA admissible  ⟸  |Λ_line| ≤ ε*|F| = 2^128 .
+> ```
+> **The same numeral, the same object, one dimension up:** the grand list
+> challenge bounds `|Λ(w,δ)|` for a *word*; MCA bounds `|Λ_line|` for a *line*.
+> This is MCA's analogue of `prize_of_pairSep`, and the missing input is the
+> line-list bound — call it `harith_line`.
+
+### R18.2 The annealed verdict, and it moves the radius [DERIV — the headline]
+
+`E|Λ_line| = |F| · E|Λ(w,δ)|`, so the MCA ledger is the list ledger **shifted by
+`log₂|F| = 256`**:
+
+```text
+    j        q    annealed = log₂C(n,j) − q·256   line-list = annealed+256   list ceiling
+  520193   4095            +199.53                      +455.53              450.20   both FAIL
+  520192   4096             −56.49                      +199.51              123.17   list OK, MCA FAILS by 71.51
+  520191   4097            −312.51                       −56.51              123.17   BOTH OK
+  520190   4098            −568.54                      −312.54              123.17   both OK
+```
+
+* **List challenge:** holds at `520192` (`C(127,63) = 2^123.171 ≤ 2^128`, 4.83
+  bits spare), fails at `520193`. Unchanged.
+* **MCA:** its first moment at `520192` is `2^{199.51}` against a budget of
+  `2^{128}` — **over by 71.51 bits.** And this is not a missing upper bound: a
+  *random* non-correlating pair already achieves it. Bonferroni gives
+  `P(Λ ≠ ∅) ≥ E|Λ| − E\binom{|Λ|}{2} = 2^{−56.49}(1 − 2^{−57})`, so
+  `E_line[#bad γ] ≈ 2^{199.5}` and therefore **some line attains it**:
+  `ε_mca(δ*) ≥ 2^{−56.5} ≫ ε* = 2^{−128}`.
+* At `520191` MCA holds with **184.5 bits of margin** and the list ceiling is
+  unchanged (`d0(4097) = 8192` still, `⌊520191/8192⌋ = 63`, `s = 4095 ≠ 0`, so
+  `C(127,63)` again).
+
+> **Therefore, if the prize requires both challenges at one radius,
+> `δ*_C = 520191/2^20`, one grid step below the list-side conjecture `127/256`.**
+> **[DERIV, flagged]** This revises a headline number and should be checked
+> against `[ABF26]`'s MCA definition before it propagates. What is *not* in
+> doubt is the mechanism: MCA's budget applies to a quantity `|F|` times larger
+> than the list challenge's.
+
+**Why exactly one grid step, and it is structural at `ρ = 1/2`.** The annealed
+derivative is `d/dj[log₂C(n,j) − (n−k−j)L] = log₂((n−j)/j) + L = 256.02` at the
+prize, while the normalisation gap between the two challenges is exactly
+`L = 256`. **At rate `1/2` the annealed grid step *is* `log₂|F|`, so the two
+challenges are separated by exactly one grid point** — not a coincidence of the
+instance but a consequence of `ρ = 1/2`.
+
+### R18.3 Item 2 — R13's criterion transfers, with one substitution [THM-shape]
+
+The bad-`γ` event is a **syndrome-line-meets-ball** count: with `σ` the RS
+syndrome map, `γ` bad ⟹ `σ(f₁) + γσ(f₂) ∈ Σ_{δn}` (the weight-`≤δn` syndrome
+ball). So the annealed count is R13's `A`-formula with one extra factor `|F|`
+for the line, and R13's collapse criterion becomes
+
+```text
+        LIST :  q·log₂|F|  >  log₂ C(n,j)
+        MCA  :  q·log₂|F|  >  log₂ C(n,j) + log₂|F|        — one extra 256.
+```
+
+Same criterion, same gate status (R17: ungated), shifted by one field-size. The
+census carries no MCA cells, but **it needs none: the shift is exact and the
+list cells price both.**
+
+### R18.4 Item 4 — honest scope: NOT one hypothesis, and the extra is named
+
+At `520191` MCA needs `max_line |Λ_line| ≤ 2^{128}` against an annealed
+`2^{−56.5}`: **the same 184.5-bit max-versus-mean statement as the list side**,
+but for the line object. Does `harith` supply it? **Not as it stands.**
+
+* `harith`/rigidity classifies same-syndrome *moves* within one fibre. `Λ_line`
+  ranges over `|F|` different fibres — one per `γ` — and rigidity says nothing
+  about how many of them are nonempty.
+* The naive chain is circular: `|Λ_line| = Σ_{bad γ}|Λ_γ| ≤ #bad·2^{123.17}` and
+  `#bad ≤ |Λ_line|`.
+
+> **`harith_line` (named, open):** *for every non-correlating pair `(f₁,f₂)`, the
+> number of `γ ∈ F` for which `f₁+γf₂` has a codeword at distance `≤ δn` is at
+> most `2^{128}`.* It is the line analogue of the fibre-emptiness statement, it
+> is **not** implied by `harith`, and it is the extra ingredient MCA needs. The
+> prize is therefore **two arithmetic statements, not one** — and that is the
+> honest answer to item 4.
+
+### R18.5 What composes, and what the formalizer can take now [Lean-ready]
+
+```lean
+/-- One challenge per codeword: the MCA normal form's injectivity. -/
+theorem gamma_unique_of_agr (f₁ f₂ : ι → F) (c : ι → F) (δ : ℚ) (hδ : δ < 1/2)
+    {γ γ' : F} (hγ : (1-δ)*n ≤ agr (f₁ + γ • f₂) c) (hγ' : (1-δ)*n ≤ agr (f₁ + γ' • f₂) c) :
+    γ = γ'                                   -- FoldCoupling.gamma_unique_of_foldGamma_eq
+
+/-- MCA normal form: the bad set injects into the line list. -/
+theorem mcaBadFrac_le_lineList (C) (δ) (f₁ f₂) :
+    mcaBadFrac C δ f₁ f₂ ≤ (lineList C δ f₁ f₂).ncard / Fintype.card F
+
+/-- Hence MCA from a line-list bound. -/
+theorem mcaBoundHoldsFor_of_lineList (h : (lineList C δ f₁ f₂).ncard ≤ ε * |F|) :
+    MCAErrorLE C δ ε
+```
+
+The first is done; the second is `MCA.lean`'s affine argument plus the lemma; the
+third is arithmetic. **~120 lines, and it gives MCA its `prize_of_pairSep`.**
+
+### R18.6 Net
+
+1. **Normal form [THM]:** `ε_mca ≤ max_line |Λ_line|/|F|`, via "one challenge per
+   codeword" — which is `FoldCoupling`'s already-proved keystone. **MCA is the
+   grand list challenge for lines, at the identical `2^128` target.**
+2. **`FoldCoupling` is revived** — dead on the list side, exactly right here.
+3. **The annealed ledger is the list ledger shifted by `log₂|F|`**, and since at
+   `ρ = 1/2` the annealed grid step equals `log₂|F|`, **the two challenges are
+   exactly one grid point apart.**
+4. **[DERIV, headline] MCA fails at `520192` by 71.5 bits — by a first moment,
+   with a random line as witness — and holds at `520191` with 184.5 bits of
+   margin. The full prize's `δ*_C` is `520191/2^20`.**
+5. **Item 4, honestly: two statements, not one.** `harith_line` is named, is not
+   implied by `harith`, and is now the MCA side's single open input.
