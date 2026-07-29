@@ -57,7 +57,7 @@ Aggregator.  The dependency order is the mathematical order:
       │                       └── Stationary  the crystal IS the fixed locus of the rotation on syndrome space
       │                       └── Anchored  R12's move classification: rigidity ⟹ Λ_max ≤ C(127,64) < the budget
       │                       └── Locality  R14.1: Σ_x D(M,x) = 2t·Λ(M) — the degeneracy that retires concentration
-      │                       └── Weil  completing the square on ℤ/N: the entrywise core of (S·T)³ = c·I
+      │                       └── Weil  completing the square on ℤ/N + the 2-power Gauss sum in closed form
       │                       └── RigidityBridge  p ∤ pairSep on a row ⟹ rigidity ⟹ below the budget  [R15]
       │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
       │                 └── Shortened  R3's u-ladder: the route survives only at u = 0, where it is free  [MCA.REDUCES.TO.SHORTENED.LIST]

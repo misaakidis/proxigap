@@ -22,14 +22,52 @@ Two facts make this work and both are recorded separately:
 * **the shift `z ↦ z + a` is a bijection of `ℤ/N`** (`Equiv.addRight`), which is
   what turns `Σ τ^{(z+a)²}` back into `Σ τ^{z²}`.
 
-**Scope.**  This is the entrywise lemma, not the matrix identity.  Assembling
-`(S·T)³ = c·I` needs, on top of this, the evaluation of the Gauss sum
-`Σ_{z ∈ ℤ/N} τ^{z²}` itself (`= (1+i)·√N` for `4 ∣ N`), which is where mathlib's
-`gaussSum` and quadratic reciprocity machinery would have to be connected — the
-sum here is a *quadratic* Gauss sum in the classical sense, not the
-`MulChar × AddChar` pairing that `Mathlib.NumberTheory.GaussSum` provides, so the
-connection is not immediate.  What is proved here is the part that is uniform in
-`N` and ring-agnostic; the constant `c` is not.
+## The Gauss sum itself is now evaluated
+
+The second half of the module evaluates `S(N) := Σ_{z<N} τ^{z²}` in closed form at
+every 2-power modulus, so the constant in the metaplectic relation is **measured**
+rather than named.  The engine is a single recursion (`gauss_rec`)
+
+```text
+        S(4m)(τ)  =  2 · S(m)(τ⁴)                (m even, τ of order 8m)
+```
+
+whose two base cases `S(2) = 1 + τ` and `S(4) = 2τ` produce the two branches
+`gauss_two_mul_four_pow` and `gauss_four_pow`, unified in
+`gauss_two_pow_closed`: with `k = j+2 ≥ 2`, `τ^{2^k} = −1`, and
+`ζ := τ^{2^{k-2}}` (which then has order `8`),
+
+```text
+        ζ^{k-1} · S(2^k)  =  (1 + ζ²)^k ,
+```
+
+the inverse-free form of `S(2^k) = (1 + ζ²)·(ζ + ζ⁻¹)^{k-1}`.  Feeding this into
+`complete_square` gives `complete_square_measured`, in which no unevaluated sum
+survives.
+
+Two remarks on the shape of the recursion, both discovered in the course of
+formalizing it:
+
+* the split is by **parity of `z`**, and for `k ≥ 3` the **odd part vanishes
+  identically** (`gauss_odd_vanishes`) — the involution `w ↦ w + 2^{k-2}` negates
+  each odd term.  So the recursion steps by *two* levels at a time, not one; it is
+  only at `k = 2` that the *even* part is the one that collapses.  There is no
+  surviving triangular sum;
+* the exponent in the closed form is `k − 1`, not `k`.
+
+**Odd modulus.**  Nothing here needs to cover odd `N`: for odd modulus the
+quadratic phase `z ↦ z²` is a multiplicative character times an additive one
+after the usual `χ`-trick, so the sum is mathlib's `gaussSum` and is already
+evaluated there.  The genuinely missing case was the 2-power one — which is
+exactly our domain, `n = 2^v`.
+
+**Scope.**  This is the entrywise arithmetic, not the matrix identity.  The
+operators `S` (DFT) and `T_quad` (quadratic-phase multiplier) are not defined
+here; assembling `(S·T_quad)³ = c·I` as a statement about operators additionally
+needs the DFT vocabulary of `Proxigap.Domain.Isodual` (`dft`, `dft_iterate_four`)
+and a matrix-level bookkeeping layer.  What this module supplies is the only
+non-formal ingredient of that assembly: every entry of the triple product is
+`complete_square_measured`, whose value is `(1 + ζ²)^k / ζ^{k-1}`.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
@@ -257,6 +295,114 @@ theorem gauss_two_mul_four_pow {R : Type*} [CommRing R] : ∀ (j : ℕ) (τ : R)
         (by rw [← pow_mul, show 4 * (2 * 4 ^ j) = 2 * 4 ^ (j + 1) by ring]; exact hτ)
       rw [hIH, ← pow_mul, show 4 * 4 ^ j = 4 ^ (j + 1) by ring]
       ring
+
+/-! ### The unified closed form in the `ζ_8` vocabulary -/
+
+/-- `(1 + ζ²)² = 2ζ²` when `ζ⁴ = −1`.  Over `ℂ` with `ζ = ζ_8` this is
+`(1+i)² = 2i`; it is the whole reason the Gauss sum's modulus is `√N` and its
+phase an eighth root of unity. -/
+theorem sq_one_add_sq {R : Type*} [CommRing R] {ζ : R} (hζ : ζ ^ 4 = -1) :
+    (1 + ζ ^ 2) ^ 2 = 2 * ζ ^ 2 := by
+  have h : (1 + ζ ^ 2) ^ 2 = 1 + 2 * ζ ^ 2 + ζ ^ 4 := by ring
+  rw [h, hζ]; ring
+
+/-- `(1 + ζ²)^{2i} = 2^i · ζ^{2i}` — iterating `sq_one_add_sq`. -/
+theorem one_add_sq_pow_two_mul {R : Type*} [CommRing R] {ζ : R} (hζ : ζ ^ 4 = -1) (i : ℕ) :
+    (1 + ζ ^ 2) ^ (2 * i) = 2 ^ i * ζ ^ (2 * i) := by
+  rw [pow_mul, sq_one_add_sq hζ, mul_pow, ← pow_mul]
+
+/-- **THE QUADRATIC GAUSS SUM AT A 2-POWER MODULUS, CLOSED FORM.**
+For `τ` with `τ^{2^k} = −1` (so `τ` has order `2^{k+1}`) and `ζ := τ^{2^{k-2}}`
+(order `8`, the eighth root of unity the classical constant is written in),
+
+```text
+        ζ^{k-1} · Σ_{z=0}^{2^k-1} τ^{z²}  =  (1 + ζ²)^k ,
+```
+
+which over `ℂ` is the classical `S(2^k) = (1 + i)·(1 + i)^{k-1}/ζ^{k-1}`, i.e.
+`S(2^k) = (1 + ζ²)·(ζ + ζ⁻¹)^{k-1}` — the inverse-free form is stated here so it
+holds over **any** commutative ring carrying such a `τ`, with no invertibility or
+characteristic assumption.  Written with `k = j + 2` so that `k ≥ 2` and the
+exponent `k - 2` are both structural.
+
+The proof splits on the parity of `j` and feeds the two half-recursions
+`gauss_four_pow` (even levels, the `ζ` branch) and `gauss_two_mul_four_pow`
+(odd levels, the `1 + ζ²` branch), which are themselves the two base cases of the
+single two-step recursion `S(4m)(τ) = 2·S(m)(τ⁴)` of `gauss_rec`. -/
+theorem gauss_two_pow_closed {R : Type*} [CommRing R] (j : ℕ) (τ : R)
+    (hτ : τ ^ (2 ^ (j + 2)) = -1) :
+    (τ ^ 2 ^ j) ^ (j + 1) * ∑ z ∈ Finset.range (2 ^ (j + 2)), τ ^ (z * z)
+      = (1 + (τ ^ 2 ^ j) ^ 2) ^ (j + 2) := by
+  have hζ4 : (τ ^ 2 ^ j) ^ 4 = -1 := by
+    rw [← pow_mul, show 2 ^ j * 4 = 2 ^ (j + 2) by ring]
+    exact hτ
+  rcases Nat.even_or_odd j with ⟨i, hi⟩ | ⟨i, hi⟩
+  · -- `j = i + i`, so the modulus is `4^{i+1}`: the `ζ` branch.
+    subst hi
+    have hmod : (2 : ℕ) ^ (i + i + 2) = 4 ^ (i + 1) := by
+      rw [show (4 : ℕ) = 2 ^ 2 from rfl, ← pow_mul]
+      congr 1; ring
+    have hpt : (4 : ℕ) ^ i = 2 ^ (i + i) := by
+      rw [show (4 : ℕ) = 2 ^ 2 from rfl, ← pow_mul]
+      congr 1; ring
+    have hS := gauss_four_pow i τ (by rw [← hmod]; exact hτ)
+    rw [hmod, hS, hpt, show i + i + 2 = 2 * (i + 1) by ring,
+      one_add_sq_pow_two_mul hζ4]
+    ring
+  · -- `j = 2i + 1`, so the modulus is `2·4^{i+1}`: the `1 + ζ²` branch.
+    subst hi
+    have hmod : (2 : ℕ) ^ (2 * i + 1 + 2) = 2 * 4 ^ (i + 1) := by
+      rw [show 2 * i + 1 + 2 = 2 * (i + 1) + 1 by ring, pow_succ',
+        show (4 : ℕ) = 2 ^ 2 from rfl, ← pow_mul]
+    have hpt : (4 : ℕ) ^ (i + 1) = 2 ^ (2 * i + 1) * 2 := by
+      rw [← pow_succ, show (4 : ℕ) = 2 ^ 2 from rfl, ← pow_mul,
+        show 2 * (i + 1) = 2 * i + 1 + 1 by ring]
+    have hS := gauss_two_mul_four_pow (i + 1) τ (by rw [← hmod]; exact hτ)
+    have hRHS : (1 + (τ ^ 2 ^ (2 * i + 1)) ^ 2) ^ (2 * i + 1 + 2)
+        = 2 ^ (i + 1) * (τ ^ 2 ^ (2 * i + 1)) ^ (2 * (i + 1))
+            * (1 + (τ ^ 2 ^ (2 * i + 1)) ^ 2) := by
+      rw [show 2 * i + 1 + 2 = 2 * (i + 1) + 1 by ring, pow_succ,
+        one_add_sq_pow_two_mul hζ4]
+    rw [hmod, hS, hpt, pow_mul, hRHS]
+    ring
+
+/-! ### Bridging `ZMod N` sums to `range N` sums -/
+
+/-- A sum of a `ℕ`-indexed summand over `ZMod N` (via `val`) is the sum over
+`range N`. -/
+theorem sum_zmod_eq_sum_range {M : Type*} [AddCommMonoid M] (N : ℕ) [NeZero N] (f : ℕ → M) :
+    ∑ z : ZMod N, f z.val = ∑ z ∈ Finset.range N, f z :=
+  Finset.sum_nbij' (fun z : ZMod N => z.val) (fun z : ℕ => (z : ZMod N))
+    (fun a _ => Finset.mem_range.mpr (ZMod.val_lt a))
+    (fun _ _ => Finset.mem_univ _)
+    (fun a _ => ZMod.natCast_rightInverse a)
+    (fun _ ha => ZMod.val_cast_of_lt (Finset.mem_range.mp ha))
+    (fun _ _ => rfl)
+
+/-- **THE MEASURED GAUSS SUM.**  `complete_square` composed with
+`gauss_two_pow_closed`: for every `a`, the completed square evaluates to an
+explicit element of the `ζ_8` vocabulary, with no unevaluated sum left.
+
+```text
+        ζ^{k-1} · τ^{a²} · Σ_{z ∈ ℤ/2^k} τ^{z² + 2az}  =  (1 + ζ²)^k ,
+                                                 ζ = τ^{2^{k-2}} , k = j+2 .
+```
+
+This is the entry-level content of the metaplectic relation: every entry of
+`(S·T_quad)^m` is one of these, so the relation's constant is *measured* — it is
+`(1 + ζ²)^k / ζ^{k-1}` and nothing else. -/
+theorem complete_square_measured {R : Type*} [CommRing R] (j : ℕ) (τ : R)
+    (hτ : τ ^ (2 ^ (j + 2)) = -1) (a : ℕ) :
+    (τ ^ 2 ^ j) ^ (j + 1) *
+        (τ ^ (a * a) * ∑ z : ZMod (2 ^ (j + 2)), τ ^ (z.val * z.val + 2 * (a * z.val)))
+      = (1 + (τ ^ 2 ^ j) ^ 2) ^ (j + 2) := by
+  have hone : τ ^ (2 * 2 ^ (j + 2)) = 1 := by
+    rw [mul_comm, pow_mul, hτ]
+    norm_num
+  have hN2 : (2 : ℕ) ∣ 2 ^ (j + 2) := ⟨2 ^ (j + 1), by ring⟩
+  rw [complete_square hone hN2 a,
+    sum_zmod_eq_sum_range (2 ^ (j + 2)) (fun z => τ ^ (z * z))]
+  exact gauss_two_pow_closed j τ hτ
 
 end QuadPhase
 
