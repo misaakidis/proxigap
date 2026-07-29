@@ -966,3 +966,73 @@ right; (iv) the graded (even/odd) index of the discrete Dirac operator —
 dim ker even − dim ker odd — is the Atiyah–Singer probe queued by the
 Dirac round, now with its operator specified. [Constructive; queued to
 the builder.]
+
+## Sources audit: the five seed sections vs the actual pages (2026-07-29)
+
+*The five sections above were written from memory against the user's
+links without fetching the pages. A full fetch-and-compare (scanner, all
+15 pages) found the physics developments sound but several attributions
+wrong or unsourced. Corrections and genuinely new content, recorded:*
+
+**Corrections to the sections above (own-synthesis mislabeled as
+sourced):** (1) the Lebesgue/Wold "no-glass = no singular-continuous
+spectrum" framing is NOT on the Spectral density page (it is ergodic-
+theory content — Wold's theorem); the finite Wiener–Khinchin identity we
+use is exact and limit-free but the page's theorem is the T → ∞
+stochastic version — cite the discrete DFT identity, not the article.
+(2) The Lifshitz-tail and rare-region language (latent-heat section) has
+no support on the DOS page — it belongs to Anderson-localization
+literature; the nucleation/critical-droplet reading of d0 likewise has
+zero support on the Latent heat page (which is thin) — both stand as OUR
+synthesis, now explicitly so. (3) Runge–Lenz: the Degenerate levels page
+says the generated symmetry is SU(2) (not our stated SO(4); covering-
+related, but match the source or say why not). (4) Kac–Peterson, Cardy,
+Verlinde, and the boson–fermion correspondence are ABSENT from the
+affine/VOA/2D-CFT pages — all four now on the chase list as primary-
+source citations (Kac–Peterson Adv. Math. 1984; Cardy 1986; Verlinde
+1988; Frenkel–Kac). (5) Zhu's theorem, correctly quoted at last: "the
+characters of modules of a REGULAR VOA form a VECTOR-VALUED
+representation of SL(2,ℤ)" — regular, not rational; vector-valued, not
+scalar-invariant. (6) The clock-and-shift pair generates a Clifford-type
+algebra but is NOT Cl_{1,3}(ℝ) — structural analogy, not identification.
+(7) The harmonic-oscillator ladder content lives on the Quantum harmonic
+oscillator page, not the Schrödinger equation page as linked.
+
+**Genuinely new content from the pages, absorbed:** (a) DEGENERACY
+THEOREM, citable and testable: "the possible degeneracies of the
+Hamiltonian with a particular symmetry group are given by the
+dimensionalities of the irreducible representations of the group" — a
+strictly sharper claim than our orbit framing; QUEUED CHECK: are the
+census's block-pair degeneracy-class sizes irrep dimensions of the known
+commutant (not merely orbit sizes)? (b) THE FRENKEL LINE'S ACTUAL
+CRITERION is a two-timescale comparison — jump time τ₀ = a²/6D vs
+transverse oscillation period τ*, line at τ₀ ≈ τ* (VACF behavior is a
+secondary diagnostic) — so the census knee should be recast as a
+timescale ratio: the analogue pair is (time to leave a syndrome cell
+by sporadic moves) vs (block-oscillation period), which is a sharper
+target than the bare sporadic-fraction knee; the join-threshold law that
+WON the deciding cell should be derived as a τ₀ ≈ τ* statement or the
+analogy demoted. (c) DOS = dZ_microcanonical/dE makes "band edge" and
+"budget exhaustion" the same derivative statement — occupancy_one_window
+IS a dZ/dE statement, now citable as such. (d) 2D-CFT CAUTION, important
+for the S/T program: "modular invariance of the torus partition function
+is neither necessary nor sufficient for a CFT to exist" — verified S/T
+relations are a WEAK consistency check; higher-genus/correlator
+consistency is the real bar; scoped accordingly. (e) CG is
+MULTIPLICITY-FREE for SU(2) (each J once) — QUEUED CHECK: is the finite
+Heisenberg/Weil tensor decomposition of the census multiplicity-free, or
+do isotypic components repeat? The answer changes what "fibre counts are
+CG multiplicities" can mean. (f) The ladder ground state is characterized
+by BOTH a|0⟩ = 0 AND [a, a†] = 1 — the ladder-kernel job checked only
+the kernel condition; QUEUED CHECK: does the discrete a satisfy a
+[a, a†]-type relation, and is the dim-2 kernel a consequence of its
+failure? (g) Chirality: the massless Dirac equation "reduces to a pair
+of Weyl equations" — the precise citable form of the fold-chirality
+claim; γ⁵ projector sign conventions (I∓γ⁵)/2 for L/R must be fixed
+explicitly in any graded-index write-up.
+
+**Chase list (primary sources, not Wikipedia):** Kac–Peterson 1984;
+Cardy 1986; Verlinde 1988; Frenkel–Kac boson–fermion; Macdonald 1972
+(general identities beyond the rank-1 Jacobi triple product, which is
+the only case the Weyl page states); Wold decomposition; classical
+nucleation theory; Lifshitz tails/Anderson localization.
