@@ -5481,3 +5481,172 @@ state of the art for harith, full stop — and where the field's own
 experts stopped at "no viable conjecture," this program has one: harith
 with 16× slack, backed by ~20/20 exact census hits, per-witness prime
 certificates, and a complete impossibility fence.
+
+---
+
+## R24 — the layer sum: 100.8 bits of slack, and Break 2 is the reverse dictionary localised
+
+*Break 2. **The arithmetic is decisively favourable — the layer sum totals `2^27.16`
+against a `2^128` budget, `100.8` bits of slack, and the KKH constructions attain
+the ceiling exactly inside the region. But the per-layer bound is NOT the
+Dictionary's bijection: for a general received word the layer is a fibre of an
+`f`-TWISTED syndrome map. Break 2 is the reverse dictionary, localised to one
+layer — and it now needs only a `poly(n)` factor.***
+
+### R24.1 Monotonicity — CONFIRMED, so every layer is covered at once [THM]
+
+```text
+        L_R15(δ) = [1 + ½log₂(δn)] / (½ − δ)
+```
+
+is **strictly increasing in `δ`** (numerator increases, denominator decreases).
+Hence **R15 firing at `δ` implies firing at every `δ' ≤ δ`**: smaller radius ⟹
+larger `q'` ⟹ easier criterion, exactly as the round supposed. **One firing at
+the top radius makes every layer of the sum unconditional** (modulo Break 1).
+
+### R24.2 The layer decomposition, and the `d0`-run closed form [THM-shape]
+
+By `Dictionary.mem_fibre_iff_agreement`, a layer is indexed by the *exact*
+agreement size `m' = n − u` (`u` = error weight), with syndrome depth
+`w' = m' − k` and, at `ρ = ½`, `q' = n(½ − δ') = n/2 − u`. The map `c ↦ S`
+(agreement set) is injective for `m' ≥ k`, so
+
+```text
+        |Λ(f, δ)|  =  Σ_{u ≤ δn}  #{admissible agreement sets of size n−u} .
+```
+
+`D' = d0(n/2 − u)` jumps only at `u = n/2 − 2^s`, so the sum decomposes into
+**runs of constant `D`**, and inside a run `j' = ⌊(n−u)/D⌋` takes each value for
+exactly `D` consecutive `u` — giving the closed form
+
+```text
+        Σ_run = Σ_{j'} (multiplicity) · (C(B−1, j') + 1),   full row ⟹ D·(2^{B−1} + B).
+```
+
+At `δ = 0.459224`, `n = 2^20`, `k = 2^19` (`j_max = 481 531`):
+
+```text
+     D          B     u-range                #layers      run total
+     65536     16  [458752, 481531]           22 780      2^27.13
+    131072      8  [393216, 458751]           65 536      2^21.17
+    262144      4  [262144, 393215]          131 072      2^19.00
+    524288      2  [     1, 262143]          262 143      2^19.00
+
+     TOTAL = 150 018 504 = 2^27.16      vs  ε*|F| = 2^128      SLACK 100.8 bits
+```
+
+> **Dominated by the top run** (`2^27.13` of `2^27.16` — 99 %), with geometric
+> decay downward, exactly as the round predicted. The bound is `100.8` bits
+> inside budget: this is not a close call.
+
+### R24.3 THE HONEST BREAK: the per-layer bound is not the Dictionary's [CORRECTION]
+
+`Dictionary`'s bijection is stated for the **locator** received word
+`f = −σ_{M₀}|_{μ_n}`. For a *general* `f`, a set `S` is admissible iff the
+interpolant of `f|_S` has degree `< k` — that is `w'` conditions **coupling `f`
+and `S`**, i.e. a fibre of an **`f`-twisted** syndrome map, not of the plain
+power-sum map `Ew`. **That is precisely why the module measures `4` (fibre) vs
+`7` (one explicit received word).**
+
+So `Break 2` is not one missing lemma: **it is the reverse dictionary
+(`max_f |Λ| ≤ G(Λ_max)`), localised to a single layer.** Two consolations, and
+they are substantial:
+
+1. **The `4`-vs-`7` datum does not refute the layer sum — it refutes the
+   single-fibre bound.** At `n = 16, k = 2, δ = 12/16` the sum runs over 13
+   layers, each contributing `≥ 1`, so `Σ ≥ 13 > 7`. **The discrepancy is exactly
+   the missing layers.**
+2. **The requirement is now only `poly(n)`.** With `≤ n = 2^20` layers and
+   `100.8` bits of slack, a per-layer bound of the shape
+   ```text
+        (twisted layer at m')  ≤  poly(n) · fibre_max(m', m'−k)
+   ```
+   yields `2^{27.16+20} = 2^{47.2}`, still **81 bits inside budget**. The reverse
+   dictionary does not need to be tight, or even close.
+
+And there is direct evidence for it: **R18 measured twisted fibres and they are
+*smaller*, not larger** — at `n=16, q=3, p=193` the untwisted (`λ=0`) fibre is
+the block count `12`, while twisted (`λ≠0`) fibres have mean `1.23` and max `6`.
+**The twist shrinks fibres.** That is the empirical form of the missing lemma.
+
+### R24.4 Wall-check: KKH attains the ceiling INSIDE the region — no collision [MEASURED]
+
+`Smooth.antiFamily` gives `|Λ| ≥ C(n/(2m) − 1, t)` at radius `j = n − m(2t+1)`,
+subject to the degree condition `(2t−1)m < k`. Enforcing that condition:
+
+```text
+       m      t   radius j     j/n      ×J     KKH list    ceiling+1   verdict
+   65536      4     458752   0.4375    1.49     2^5.13      2^5.17       ok
+  131072      2     393216   0.3750    1.28     2^1.58      2^2.00       ok
+  262144      1     262144   0.2500    0.85     2^0.00      2^1.00       ok
+```
+
+> **The constructions DO bite inside the region — at `1.49 × Johnson` — and they
+> attain the ceiling exactly: `35` against `C(7,4)+1 = 36`.** No collision; a
+> tightness confirmation. *(First pass produced a spurious `2^123` at `m = 4096`
+> by ignoring `(2t−1)m < k`; with the condition enforced, `m = 4096`'s maximal
+> radius is exactly `520192` — `GDCeiling`'s own instance — which lies **above**
+> the region. Recorded because the near-miss is instructive.)*
+
+**SubJohnson** is a different object (`mcaBadFrac`, not list size) in a different
+regime (`δ' < J(ρ')`, explicitly "worthless at the prize radius"). No overlap,
+no collision.
+
+### R24.5 The exact field-size hypothesis the final theorem carries
+
+Not "`2^256`-class" as a constant — it is `δ`-dependent:
+
+```text
+   THEOREM (composed, pending Breaks 1 and 2).  Let n = 2^v, ρ = ½, k = n/2, and
+   let F = F_p with  p ≡ 1 (mod n),  p ∤ 2n,  and
+
+              log₂ p  ≥  [ 1 + ½ log₂(δn) ] / (½ − δ) .
+
+   Then for RS[F, μ_n, k] the list size at radius δ is at most
+              Σ_{u ≤ δn} ( C(n/d0(n/2−u) − 1, ⌊(n−u)/d0(n/2−u)⌋) + 1 ).
+
+   At n = 2^20, δ = 0.459224 = 1.568 × Johnson: hypothesis log₂p ≥ 255.8,
+   conclusion |Λ| ≤ 2^27.16.
+```
+
+The hypothesis at `δ = 0.4` is `log₂p ≥ 103.4`, i.e. `|F| ≳ n^{5.2}` —
+**polynomial in `n`**, which is the honest strength of the statement.
+
+### R24.6 Lean-ready [statement only, for after `NormBound`]
+
+```lean
+/-- Layers: exact-agreement stratification of the list. -/
+theorem listSize_le_sum_layers (f : ↥D.pts → F) (δ : ℚ) :
+    (Λ f δ).ncard ≤ ∑ u ∈ Finset.range (⌊δ*n⌋+1), layerCard f (n-u)
+
+/-- Per-layer bound — BREAK 2, the localized reverse dictionary. -/
+theorem layerCard_le_fibre (f) (m' : ℕ) (hm : k ≤ m') :
+    layerCard f m' ≤ D.lambdaMax m' (m' - k)          -- OPEN for general f
+
+/-- The d0-run closed form. -/
+theorem sum_run_eq (s : ℕ) :
+    ∑ u ∈ run s, (C (n/2^s - 1) ((n-u)/2^s) + 1)
+      = ∑ j ∈ jrange s, mult s j * (C (n/2^s - 1) j + 1)
+
+/-- Composed. -/
+theorem listSize_le_of_r15Fires (h : R15Fires n δ L) (hrev : ∀ m', layerCard f m' ≤ …) :
+    (Λ f δ).ncard ≤ layerSum n k δ
+```
+
+### R24.7 Net
+
+| item | verdict |
+|---|---|
+| monotonicity of R15 across layers | **CONFIRMED** — `L_R15` strictly increasing in `δ` |
+| layer sum total at `(0.4592, 256)` | **`2^27.16`, slack `100.8` bits**, top-run dominated (99 %) |
+| `d0`-run structure | 4 runs, closed form `Σ_j mult·(C(B−1,j)+1)` |
+| Break 2 | **not one lemma — the reverse dictionary localised**; needs only `poly(n)`, leaving 81 bits |
+| KKH collision | **none** — they attain the ceiling at `1.49×J` (`35` vs `36`) |
+| SubJohnson | different object, different regime; no overlap |
+| field hypothesis | `log₂p ≥ [1+½log₂(δn)]/(½−δ)`; `≈ n^{5.2}` at `δ = 0.4` |
+
+**The composed statement, if both breaks land:** *unconditional list-size bound
+for `RS[F, μ_n, n/2]` at every radius up to `1.568 × Johnson`, for any prime
+field with `p ≡ 1 mod n` and `log₂p ≥ 255.8` — with the bound `2^27` against a
+`2^128` budget.* The remaining risk is entirely in Break 2, and its requirement
+has fallen from "exact" to "`poly(n)`".
