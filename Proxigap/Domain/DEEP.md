@@ -2543,3 +2543,50 @@ adelic restatement of harith as a product formula whose open content sits
 at exactly the places 2 and p — if exact, the sharpest "where the problem
 lives" statement available. Self-dual Haar measure as candidate origin of
 the ±√n S-eigenvalues and the 16√π sliver constant.
+
+---
+
+## Where i = √−1 enters (2026-07-29, orchestrator answer to the user's question; verification queued to R45)
+
+The question "how does i come into play" has a four-level answer in this
+domain, three levels theorem-adjacent, one a proven absence.
+
+**(a) As a domain point — nothing imaginary about it.** i = ζ^{n/4} is an
+element of μ_n: the order-4 point, sitting at level 2 of the fold tower
+(μ_4 = {±1, ±i} is the second rung). And in the prize field, since
+p ≡ 1 mod n and 4 | n, i is an honest element of F_p: g^{(p−1)/4}. At the
+split place, √−1 is not an extension — it is a residue.
+
+**(b) As the grading of the Fourier operator.** F² = n·(parity) and
+F⁴ = n²·I: the Fourier transform is an order-4 operator, and its
+eigenvalues are √n·i^k — i is the SQUARE ROOT OF PARITY, the operator
+that refines the ±-grading into a 4-grading. Our machine dynamics uses
+the ±-level (the fold keeps the even sector: T*T = 2·P_even); the
+i-level is the finer splitting one rung below. Concrete check owed
+(→ R45): the classical multiplicities of the i^k·√n eigenvalues (Gauss)
+against our measured ±√n ladder-kernel spectrum.
+
+**(c) As the arithmetic of the place 2 — i distinguishes our two places.**
+In ℤ[i] the prime 2 RAMIFIES: (2) = −i(1+i)², and generally (1−ζ_{2^k})
+uniformizes 2 at each tower level — the fold tower is the ramification
+filtration of the place 2, while p splits completely (i becomes rational
+mod p). So i is the smallest witness of the asymmetry between R44's two
+places: ramified at 2, split at p. The metaplectic anomaly ∈ ℤ[ζ_8]
+(= the √i level) and the (1+i) in 2-power Gauss sums are this same fact
+one rung up. In Langlands language (→ R45), the canonical home of these
+phases is the ROOT NUMBER / epsilon factor at the place 2.
+
+**(d) As the missing Wick rotation — a proven absence.** R35's kill of the
+Schrödinger reading says it exactly: β = log p is REAL and already spent;
+the machine runs in Euclidean signature. i is precisely what would rotate
+the dissipative fold semigroup (partial isometry, heat) into unitary
+Schrödinger evolution — and its absence is machine-checked
+(T*T = 2·P_even has a half-dimensional kernel; unitaries don't). The
+holographic machine is a heat engine, not a quantum computer, BECAUSE
+its dynamics has no i. The i it does have (levels a–c) is spectral and
+arithmetic, not dynamical.
+
+One-line summary: **i is present as a point, as a grading, and as the
+ramification of the place 2 — and absent exactly where its presence would
+make the dynamics unitary; the domain keeps its i in the spectrum and the
+arithmetic, never in the clock.**
