@@ -11117,3 +11117,289 @@ constant pool shows every constant is a product of local factors at `{2, p, ∞}
 mixed constants and none outside the three places, so **R54's form restriction is not a pattern
 noticed in a pool — it is the adelic place structure of the problem**, and the prime itself is
 unobservable, the entire arithmetic input being the single real number `log₂p`.
+
+
+---
+
+## R52 (task #95) — time and causality: the "causal diamond" is a PAST CONE (and it is FREE from the landed filtration module), the cones are ultrametric so the model has NO COMMON PAST, determinism and expansion are mutually exclusive, and the Landauer cost of the whole machine is exactly `q` (2026-07-29)
+
+*Adjudication of DEEP's "Time, entropy, causality — and whether spacetime is emergent". The
+handoff flagged the causal-diamond claim as the round's sharpest item and asked for a
+formalization verdict against `FoldNetwork.lean` (`FOLDNETWORK.FILTRATION.THM`, whose author
+fenced causal diamonds as not-free). Arithmetic in `experiments/r52_time_causality.py`.*
+
+### R52.0 Verdicts
+
+```text
+  draft item                        tag          verdict
+  --------------------------------  -----------  -----------------------------------------
+  "the causal diamond of x after k  CORRECTED    it is a PAST CONE, not a diamond. Forward
+   ticks is exactly x·μ_{2^k}"      to EXACT     the fold is DETERMINISTIC (the k-tick
+                                                 future of a point is ONE point), backward
+                                                 it is 2^k-to-one. J⁺ is a point, so every
+                                                 diamond degenerates to its past cone.
+                                                 The coset statement itself is EXACT
+  → and the formalization verdict    FREE         the fence was right about diamonds and
+                                                 unnecessary for the corrected statement:
+                                                 the k-tick past cone IS the fibre of
+                                                 `powPt k`, which is what `DepthSector k`
+                                                 is DEFINED by. A ~3-lemma addendum, no
+                                                 new mathematics
+  → NEW: the cones are ULTRAMETRIC   [EXACT]     any two cones are nested or disjoint, never
+                                                 partially overlapping (0 violations, all
+                                                 127 cones at n = 2^6) ⟹ distinct
+                                                 SIMULTANEOUS events have DISJOINT pasts at
+                                                 every depth. THE MODEL HAS NO COMMON PAST:
+                                                 no common-cause structure, and no horizon
+                                                 problem to solve
+  "two time-like flows"             CORRECTED    there is ONE clock. R35.1 already ruled the
+                                                 twist/shift a SYMMETRY — "no generator, no
+                                                 evolution, no time" — and it is a
+                                                 permutation with no monotone invariant.
+                                                 Removing the alternative strengthens the
+                                                 draft's own conclusion
+  the arrow, and R51's sign kill    [EXACT]      ONE structural fact with three symptoms:
+                                    — THE        futures always MERGE (root μ_1 at tick v),
+                                    FINDING      pasts are disjoint, and the extent
+                                                 CONTRACTS. The model's causal structure is
+                                                 the TIME-REVERSE of cosmology's, and the
+                                                 dichotomy is forced: the expanding reading
+                                                 is the INVERSE of a function (1-to-2,
+                                                 branching), so the model can have
+                                                 DETERMINISM or EXPANSION, never both
+  entropy: half the dimensions per  [EXACT]      arithmetic confirmed (surviving n/2^k,
+   tick                                          discarded n(1−2^{−k}), monotone, quantized)
+  "Landauer cost per tick is the    DELIVERED    THE TOTAL LANDAUER COST OF THE MACHINE IS
+   candidate exact bridge"          [EXACT]      EXACTLY q — n bits at T·ln2 = 1/log₂p is
+                                                 n/log₂p = q by the Schwarzschild identity,
+                                                 and q is E, the energy of ONE sporadic
+                                                 excitation. Eighth appearance of the
+                                                 identity, first in energetic units
+  → and it fires for exactly one     [EXACT]     n bits (subsets — R48.5's audit) gives q;
+    register convention                          n·log₂p bits (F_p-symbols) gives n and the
+                                                 identity plays no role. The identity
+                                                 selects the corpus's own state space
+  "time is v₂; place 2 is time,     SHARPENED    with correction (a) there are THREE places
+   place p is temperature"                       and the third has a role: ∞ carries SIZE
+                                                 (energy). The Euclidean character is not
+                                                 "no i" but "two distinct places of one
+                                                 global field, with no isomorphism"
+  "r influences shell k iff 2^k | r" [THM]       already machine-checked
+                                                 (`monomial_mem_depthSector_iff`); the draft
+                                                 lists it as formalizable, it is formalized.
+                                                 "Exists for exactly v₂(r) ticks" checked
+                                                 and CORRECT (no off-by-one)
+  "space is fundamental, time        CORRECTED    there is NO SPACETIME to be half-emergent.
+   emergent — spacetime is half-                 R41.2: the tower is a FLAG, not a product;
+   emergent"                                     a filtration is not a factor. The object is
+                                                 a FILTERED GROUP — no product, no signature,
+                                                 no metric on a product
+  Galois spacelike / fold timelike  [VOCAB]      coherent, and the "no superluminal motion"
+                                                 line is definitional (nothing crosses
+                                                 shells except the map that crosses shells)
+```
+
+### R52.1 The sharpest item: it is a past cone, the coset claim is exact, and the formalization is free
+
+**The computation, at `n = 2^6`, exhaustive.** Writing `μ_n` additively as `ℤ/n`, the `k`-fold
+map is `x ↦ 2^k x` and:
+
+```text
+   k-tick PAST of a point   =  { y : y^{2^k} = x^{2^k} }  =  x·μ_{2^k}   size 2^k    ✓ all x, k
+   k-tick FUTURE of a point =  { x^{2^k} }                               size 1      ✓ all x, k
+   127 distinct cones; partial overlaps (nested-or-disjoint failures):   0
+   distinct simultaneous events with intersecting pasts:                 0
+```
+
+> **`[EXACT]` The coset statement is right: **the `k`-tick past cone of a point is exactly the
+> coset `x·μ_{2^k}`**, i.e. the fibre of the `2^k`-power map. **But "diamond" is the wrong
+> word.** A causal diamond `J⁺(p) ∩ J⁻(q)` needs both cones nontrivial; here the fold is a
+> *function*, so the future of a point is a single point and every diamond degenerates to its
+> past cone. Use **past cone** (or: fibre), and the claim is exact and free of hedging.**
+
+**And the new content is what the cones *cannot* do.** They are ultrametric balls: the cosets
+of `μ_{2^k}` nest as `k` grows and partition `μ_n` at each `k`.
+
+> **`[EXACT]` **Any two cones are nested or disjoint — never partially overlapping** (0
+> violations over all 127 cones at `n = 2^6`, and the reason is that `{μ_{2^k}}` is a chain of
+> subgroups, i.e. R33's chain condition). Consequence: **two distinct events on the same time
+> slice have DISJOINT pasts, at every depth.** In Lorentzian causality any two spacelike events
+> share a common past if you go back far enough; here they never do. **So the model has no
+> common-cause structure, and correspondingly no horizon problem** — it has nothing to explain,
+> because it has no correlations between causally separated regions to explain. The causal
+> structure is the tree/ultrametric one (consistent with `notes/bruhat_tits_holography_scan.md`),
+> not a Lorentzian one: no signature, no partial overlap, light "cones" are balls.**
+
+**The formalization verdict the handoff asked for.**
+
+> **`[FREE — the fence was right and is no longer needed]` `FoldNetwork.lean` already contains
+> the object: `powPt k` is the `2^k`-power map on the domain and `DepthSector k` is *defined* as
+> the functions constant on its fibres. So **the corrected statement — "the `k`-tick past cone
+> of `x` is the fibre of `powPt k` through `x`, and it is a coset of `μ_{2^k}`" — is a naming
+> lemma over existing definitions**, not a scope extension. What the author correctly fenced was
+> *causal diamonds*, and R52 has now shown diamonds degenerate, so the fenced object does not
+> exist and nothing is owed on it. **Concrete recommendation, ≤ 3 lemmas:** (i) the fibre of
+> `powPt k` through `x` is `x·μ_{2^k}` and has cardinality `2^k`; (ii) two such fibres are equal
+> or disjoint (the point-side twin of `depthSector_antitone`); (iii) the fibres at depth `k`
+> refine those at depth `k+1`. Naming: `pastCone` is a physics word — prefer `powFibre`, with
+> the causal reading recorded in the module docstring only.**
+
+### R52.2 One clock, and the finding: determinism XOR expansion
+
+**The draft's first clock does not exist.** R35.1: *"The shift `M ↦ g^s·M` **is** unitary (a
+permutation of `μ_n`) … But stationarity is a **symmetry** statement … There is no generator, no
+evolution, no time."* Measured again here for completeness: shifts by `1, 3, 7` on `ℤ/32` are
+bijections with zero kernel at every step, so they carry no monotone; the fold accumulates
+kernel `16, 24, 28, 30, 31` over five ticks.
+
+> **`[CORRECTION]` **The model has ONE clock, the fold.** The draft's "two time-like flows" is
+> one flow and one symmetry, and the symmetry was already ruled out as a dynamics. This
+> *strengthens* the draft's conclusion — physical time is the fold — by removing the alternative
+> instead of choosing between two.**
+
+**And now the finding, which subsumes R51's sign kill.** The fold direction has three properties
+at once, and all three point the same way:
+
+```text
+   futures MERGE      : every pair of events has a common future; all events reach μ_1 at tick v
+   pasts are DISJOINT : distinct simultaneous events never shared anything
+   extent CONTRACTS   : n → n/2 per tick (R51.2)
+```
+
+> **`[EXACT — one fact, three symptoms]` **The model's causal structure is the time-reverse of
+> cosmology's.** Cosmology has a common past (one origin), diverging futures, and expansion; this
+> model has disjoint pasts, a common future (one terminus), and contraction. R51 killed the
+> dark-energy row on the third symptom alone; R52 shows the other two are the same fact.
+>
+> **And the trade-off is forced, which is the part that matters.** Reading the tower the
+> cosmological way — fanning *out* from `μ_1` — is available as a *set* statement, but the map in
+> that direction is the **inverse of a function**: 2-to-1 backward means 1-to-2 forward, i.e.
+> branching, non-deterministic, no unique successor. **So the model can have a deterministic
+> evolution or an expanding extent, never both**, and the corpus's choice (the dissipative fold,
+> which is where the quantized second law lives) is the deterministic one. *The quantized second
+> law and cosmological expansion select opposite arrows in this model.* That is a structural
+> limitation, stated once, and it should be quoted wherever the model is compared to cosmology.**
+
+### R52.3 The Landauer bridge, delivered: the machine's total cost is exactly `q`
+
+DEEP flagged *"Landauer cost per tick at `T = 1/log p` is the candidate exact bridge"*. It closes,
+and the closure is the Schwarzschild identity in energetic units.
+
+Inputs, both banked: `BOLTZMANN.TEMPERATURE.IS.LOG.P` (`β = log p` real, `T = 1/log p`, energy
+`E` counts *accidental* band agreements, `E = q` for a sporadic pair, the crystal is the `E = 0`
+ground state) and R48.5's audit (every configuration is a **subset**, so the boundary register
+is `n` **bits**).
+
+```text
+   Landauer energy per bit erased   =  k_B T ln 2  =  ln2 / ln p  =  1 / log₂p  =  1/256
+   bits the tower erases            =  n − 1  (dimension n down to 1)
+   total cost                       =  (n−1)/log₂p  =  4095.996094  =  q − 1/256
+   total cost for n bits            =  n/log₂p      =  4096         =  q   EXACTLY
+```
+
+> **`[EXACT]` **The total Landauer cost of running the machine to completion is exactly `q`** —
+> the band width — and `q` is precisely `E`, the energy of a **single sporadic excitation**. So
+> the Schwarzschild identity `q·log₂p = n` is the statement *"erasing the boundary register costs
+> one sporadic quantum"*, and the residue `1/256` is the one dimension the tower never erases (the
+> constant function, the `μ_1` root). **Eighth appearance of the identity, and the first in
+> energetic units.**
+>
+> **And it fires for exactly one register convention, which is a consistency check rather than a
+> choice:** if the register were `n` `F_p`-symbols (`n·log₂p` bits) the cost would be `n` and the
+> identity would play no role. It is `n` bits because configurations are subsets — **R48.5's
+> audit, which was produced for an unrelated purpose (the Born rule), is the input that makes the
+> thermodynamic bridge exact.** Two independent sections of the programme meeting on one number.**
+
+The rest of the entropy paragraph checks out as arithmetic and is not new: surviving dimension
+`n/2^k`, discarded `n(1 − 2^{−k})`, monotone and quantized, second law = kernels accumulate,
+crystal = the sector that survives all ticks (`crystal_eq_stationary`, banked).
+
+### R52.4 Two places, three places: what `∞` is doing in the clock
+
+The draft's *"place 2 is time, place p is temperature"* is a good dictionary and correction (a)
+completes it.
+
+> **`[SHARPENED]` The place set is `{2, p, ∞}` (R42.3/R44), so the dictionary has three entries:
+> **2 = time** (the filtration index, `v₂`), **`p` = temperature** (`T = 1/log p`, real, already
+> spent), **`∞` = size/energy** (the archimedean norm — the place where `NormBound`'s audit lives
+> and fails). That is exactly the triple a thermodynamics needs, one datum per place.
+>
+> **And it re-explains the Euclidean character better than "no `i`" does.** A Wick rotation is an
+> analytic continuation identifying a time variable with an inverse temperature. Here time and
+> temperature are **local data at two different places of one global field**, and there is no
+> isomorphism between `ℚ_2` and `ℚ_p` to continue along. **So the model is Euclidean not because
+> it happens to lack a dynamical `i` (R35/R45's spectral account) but because its clock and its
+> thermometer live at different places** — which is the same fact in the adelic coordinate, and
+> the sharper form of the draft's line.**
+
+### R52.5 There is no spacetime, so it cannot be half-emergent
+
+The draft: *"space is the group; everything temporal and causal is the group's 2-adic shadow …
+spacetime is half-emergent."*
+
+> **`[CORRECTION]` R41.2 settled the geometry: *"The domain is ONE circle with `2^20` points, not
+> a product of 20 circles … The tower is a FLAG in a cyclic group, not a decomposition"*, and it
+> warned explicitly that *"several sections of DEEP use dimensional language about the tower"*.
+> This is one of them. **A filtration is not a factor**: the object is a **filtered group**, and
+> there is no product `space × time`, hence no signature, no metric on a product, and nothing for
+> "emergent spacetime" to be a statement about. The defensible sentence: *the domain is a group
+> with a distinguished chain of subgroups; "time" is the chain index and "causality" is the chain's
+> refinement order.* Everything else in the paragraph — metric = the tower ultrametric, bulk = the
+> `ℤ₂` completion (R43), geometry-from-tensor-networks as an isometric TTN — is already banked and
+> is unaffected.**
+
+For the same reason "the speed of light is one halving per tick" is a *units convention* (the
+constants map says so: `c ≡ 1` in tower units), not a derived constant; and "the Galois action is
+spacelike" is `[VOCAB]` over R36's theorem that `v₂` is Galois-invariant.
+
+### R52.6 What changed
+
+```text
+   ADDED  [EXACT] the k-tick PAST CONE of a point is exactly the coset x·μ_{2^k} = the fibre
+                  of the 2^k-power map (exhaustive at n = 2^6); the FUTURE is a single point,
+                  so the object is a cone and every "diamond" degenerates
+   ADDED  [EXACT] the cones are ULTRAMETRIC BALLS: nested or disjoint, never partial (0
+                  violations) ⟹ distinct simultaneous events have DISJOINT pasts at every
+                  depth ⟹ NO COMMON PAST, no common-cause structure, no horizon problem
+   ADDED  [EXACT — the finding] futures merge, pasts are disjoint, extent contracts: ONE fact,
+                  three symptoms — the model's causal structure is the TIME-REVERSE of
+                  cosmology's, and the trade-off is forced (the expanding reading is the
+                  inverse of a function): DETERMINISM XOR EXPANSION
+   ADDED  [EXACT] the total Landauer cost of running the machine is exactly q = E, the energy
+                  of one sporadic excitation — the Schwarzschild identity in energetic units
+                  (eighth appearance, first energetic), closing DEEP's flagged bridge
+   ADDED  [EXACT] and it fires for exactly one register convention (n bits, i.e. subsets —
+                  R48.5's audit), so an audit produced for the Born rule is the input that
+                  makes the thermodynamic bridge exact
+   ADDED  [SHARPENED] the three-place clock: 2 = time, p = temperature, ∞ = size/energy; the
+                  Euclidean character is "clock and thermometer live at different places",
+                  which is stronger than "no dynamical i"
+   ADDED  FREE    the formalization verdict: the past-cone statement is a ≤3-lemma naming
+                  addendum over FoldNetwork's existing powPt/DepthSector (fibre = coset;
+                  fibres equal-or-disjoint; depth-k fibres refine depth-(k+1)); the author's
+                  "causal diamonds not free" fence was correct and is now moot, since diamonds
+                  degenerate. Naming advice: powFibre, not pastCone
+   CORRECTED      "two time-like flows" → ONE clock (R35.1 already ruled the shift a symmetry;
+                  measured here: permutations carry no monotone)
+   CORRECTED      "spacetime is half-emergent" → there is NO spacetime: a filtration is not a
+                  factor (R41.2), the object is a FILTERED GROUP, no product and no signature
+   CORRECTED      "causal diamond" → PAST CONE (the coset claim itself is exact)
+   VERIFIED       "a mode exists for exactly v₂(r) ticks" — correct, no off-by-one; and
+                  "r influences shell k iff 2^k | r" is already machine-checked
+                  (monomial_mem_depthSector_iff), not merely formalizable
+   [VOCAB]        Galois spacelike / fold timelike; c = 1 as a units convention
+```
+
+**The finding, in one sentence.** The round's flagged item survives with its word replaced and its
+content sharpened: the `k`-tick **past cone** of a point is exactly the coset `x·μ_{2^k}` — the
+fibre of the `2^k`-power map, hence **free** from the already-landed filtration module, and the
+formalizer's "causal diamonds not free" fence turns out to have fenced an object that does not
+exist, since the fold is a function and its future cones are points; what is genuinely new is what
+the cones *cannot* do — they are ultrametric balls, so **distinct simultaneous events have
+disjoint pasts at every depth and the model has no common past at all**, which together with
+merging futures and contracting extent shows that the model's causal structure is the
+**time-reverse of cosmology's** and that the choice is forced (**determinism XOR expansion**,
+because the expanding reading is the inverse of a function); and the round closes DEEP's flagged
+Landauer bridge exactly — **the total cost of running the machine is `q`, the energy of one
+sporadic excitation** — with the identity firing precisely because the boundary register is `n`
+bits, which is the audit R48 produced for the Born rule.
