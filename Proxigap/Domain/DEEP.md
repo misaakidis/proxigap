@@ -2691,3 +2691,72 @@ being verifiable — it lives in the unique representation the
 commutation relations allow (theorem), at the unique self-dual point the
 dualities allow (theorem-adjacent), and whether it is alone there is
 precisely harith.*
+
+---
+
+## Quantum effects and the observer, from the crystal alone (2026-07-29, orchestrator; before any string/gravity superstructure; R48 queued)
+
+The user asks for quantum phenomenology and the observer derived from the
+code crystal fundamentally — no strings, no holography, just the object.
+The corpus supports a five-step derivation, tagged.
+
+**Step 1 — Noncommutativity is forced, not postulated. [THEOREM-ADJACENT]**
+A finite self-describing system has a domain and (by finiteness) a dual.
+The two elementary motions — shift in the domain, shift in the dual
+(modulation) — CANNOT commute: U·V = ω·V·U with ω a primitive root, and
+the phase ω is forced by duality itself. The Heisenberg/Weyl relation is
+not an axiom of quantum mechanics here; it is the bookkeeping of having
+both a domain and its Fourier dual. Then Stone–von Neumann (machine-
+checked) forces THE representation: dimension exactly n, unique up to
+unique isomorphism. Quantum kinematics is not chosen — it is the only
+kinematics a finite dual pair admits.
+
+**Step 2 — Superposition is the dual description; the crystal is its
+extremal case. [THEOREM + one formalizable gap]** A state localized in
+the subgroup coordinate is spread in the dual: the comb's transform is a
+comb (H ↔ H^⊥). "Being in many places" = having a dual description. The
+finite uncertainty principle (Donoho–Stark) says
+|supp f|·|supp f̂| ≥ n, and its EQUALITY cases are exactly the
+(translated, modulated) subgroup-coset indicators — OUR COMBS. So the
+crystal is precisely the set of minimum-uncertainty states of the finite
+world: the coherent states. (Equality case not yet in Lean — banked as a
+formalizer task; it would be the sharpest single anchor of this section.)
+
+**Step 3 — Measurement IS the dynamics; the measurement problem does not
+arise. [THEOREM]** The object's only dynamical primitive is the fold — a
+partial isometry with T*T = 2·P_even: it keeps the symmetric sector and
+irreversibly discards the anti-symmetric one. There is no unitary clock
+(proven: no dynamical i; Euclidean signature). So the standard measurement
+problem — why does collapse look different from evolution? — dissolves:
+in this object collapse is not an exception to the dynamics, IT IS the
+dynamics. Kinematics is fully quantum (Weyl phases, interference in ω);
+dynamics is fully dissipative (heat cascade). One observation = one fold
+step = one shell of coarse-graining; a completed observation = the full
+20-step cascade to μ_1. Classicality is the root of the tower — the
+classical world is what survives total observation, and crystal_eq_
+stationary says that survivor set IS the crystal.
+
+**Step 4 — The observer is internal, and has a blind spot with a name.
+[THEOREM + ARGUMENT]** The observer is a subsystem that folds: its records
+are stabilizer syndromes (Stabilizer.lean), its verification of its own
+history is the zkVM/self-audit thread (R29). And its natural measurement —
+the Fourier/HSP measurement — has support exactly on the COMPLEMENT of
+the band (R35: blockSum_eq_zero is verbatim the HSP measurement-support
+statement). The rows where harith lives are precisely the rows no
+Fourier-sampling observer can ever output. **The open problem of this
+program sits exactly in the observer's blind spot** — which is arguably
+why it is open: it is the part of the object that observation cannot
+reach, only proof can.
+
+**Step 5 — Probability. [ARGUMENT, weakest step, flagged]** Probabilities
+enter as counting measure on fibres at temperature T = 1/log p (census
+weights, Gibbs form) — measure from counting, not a Born postulate. The
+honest gap: no derivation of a Born-rule analogue exists in the corpus;
+R48 should either produce a counting-to-amplitude bridge or record the
+absence explicitly.
+
+Summary line: *noncommutativity from duality, superposition as the dual
+description with the crystal as its minimum-uncertainty extremals,
+collapse as the only dynamics there is, the observer as an internal
+folder whose measurement support is exactly the complement of the open
+problem — and probability the one step still owed.*
