@@ -23,20 +23,19 @@ from it.
   `A v = μ • v ⟹ A (B^j v) = (ζ^j μ) • (B^j v)`.  One induction; this is the whole
   mechanism.
 * **`IsWeylPair.exists_eigenvector`** — the clock always has an eigenvector, with
-  eigenvalue a power of `ζ`.  No algebraic closure is needed: `A^n = 1` and
-  `X^n − 1 = ∏_j (X − ζ^j)` (which holds because `ζ` is primitive) make `A`
-  annihilated by a product of distinct linear factors, so one of them is not
-  injective.
+  eigenvalue a power of `ζ`.  No algebraic closure is needed: `A^n = 1` makes
+  `minpoly K A ∣ X^n − 1`, and `X^n − 1 = ∏_j (X − ζ^j)` splits over `K` exactly
+  because `ζ` is primitive, so the minimal polynomial splits and has a root.
 * **`IsWeylPair.exists_fixed_eigenvector`** — the eigenvalue can always be
   *normalized to `1`*, by replacing `v` with `B^k v`.  This is what makes
   uniqueness need no matching hypothesis.
-* **`IsWeylPair.linearIndependent_pow_smul`** — `(B^j v)_{j<n}` are linearly
+* **`IsWeylPair.linearIndependent_orbit`** — `(B^j v)_{j<n}` are linearly
   independent, being eigenvectors of `A` with the `n` distinct eigenvalues
   `ζ^j μ`.  Hence `n ≤ finrank K V` for any nonzero module: **dimension `≥ n`**.
-* **`IsWeylPair.basis_of_irred`** — under irreducibility the span of the orbit is
+* **`IsWeylPair.basisOrbit`** — under irreducibility the span of the orbit is
   the whole module, so `(B^j v)_{j<n}` is a **basis** and `finrank K V = n`
   (`IsWeylPair.finrank_eq_of_irred`): **dimension exactly `n`**.
-* **`IsWeylPair.intertwiner`** — the explicit intertwiner.  Two irreducible pairs
+* **`IsWeylPair.exists_intertwiner`** — the explicit intertwiner.  Two irreducible pairs
   both have a basis `(B^j v)` with `A v = v`, on which `A` and `B` act by the
   *same* matrices; the map matching the bases is a linear equivalence commuting
   with both operators.  **Uniqueness up to isomorphism**, constructively.
@@ -56,8 +55,10 @@ Standard axioms; zero `sorry`; no `native_decide`.
 
 *corpus: `ST.SVN.FINITE`.*
 -/
-import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.LinearAlgebra.Basis.Defs
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Dimension.Finrank
@@ -114,6 +115,7 @@ theorem IsWeylPair.exists_eigenvector [Nontrivial V] {ζ : K} {n : ℕ} {A B : M
     (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B) :
     ∃ j < n, ∃ v : V, v ≠ 0 ∧ A v = (ζ ^ j) • v := by
   classical
+  haveI : NeZero n := ⟨by omega⟩
   have hann : (Polynomial.aeval A) (X ^ n - 1 : Polynomial K) = 0 := by
     simp [h.pow_A]
   have hne : (X ^ n - 1 : Polynomial K) ≠ 0 := by
@@ -122,12 +124,12 @@ theorem IsWeylPair.exists_eigenvector [Nontrivial V] {ζ : K} {n : ℕ} {A B : M
   have hdvd : minpoly K A ∣ (X ^ n - 1 : Polynomial K) := minpoly.dvd _ _ hann
   have hsplit1 : Polynomial.Splits (X ^ n - 1 : Polynomial K) := by
     rw [Polynomial.X_pow_sub_one_eq_prod hn hζ]
-    exact Polynomial.splits_prod _ fun _ _ => Polynomial.splits_X_sub_C _
+    exact Polynomial.Splits.prod fun _ _ => Polynomial.Splits.X_sub_C _
   have hsplit : Polynomial.Splits (minpoly K A) :=
     Polynomial.Splits.of_dvd hsplit1 hne hdvd
   have hdeg : (minpoly K A).degree ≠ 0 := by
     intro hc
-    exact minpoly.degree_pos (Module.End.isIntegral (f := A)) |>.ne' (by rw [hc])
+    exact (minpoly.degree_pos (Algebra.IsIntegral.isIntegral A)).ne' (by rw [hc])
   obtain ⟨μ, hμ⟩ := hsplit.exists_eval_eq_zero hdeg
   have hroot : (minpoly K A).IsRoot μ := by simpa using hμ
   have hev : A.HasEigenvalue μ := Module.End.hasEigenvalue_of_isRoot hroot
@@ -137,7 +139,7 @@ theorem IsWeylPair.exists_eigenvector [Nontrivial V] {ζ : K} {n : ℕ} {A B : M
     simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_pow,
       Polynomial.eval_X, Polynomial.eval_one] at this
     rw [hroot, zero_mul] at this
-    linear_combination -this
+    exact sub_eq_zero.mp this
   obtain ⟨j, hj, hjμ⟩ := hζ.eq_pow_of_pow_eq_one hμn
   obtain ⟨v, hv, hv0⟩ := hev.exists_hasEigenvector
   exact ⟨j, hj, v, hv0, by rw [hjμ]; simpa [Module.End.mem_eigenspace_iff] using hv⟩
@@ -231,15 +233,15 @@ theorem IsWeylPair.span_orbit_eq_top {ζ : K} {n : ℕ} {A B : Module.End K V} [
 the module is the standard clock–shift model. -/
 noncomputable def IsWeylPair.basisOrbit {ζ : K} {n : ℕ} {A B : Module.End K V} [NeZero n]
     (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B)
-    (hirr : IsWeylIrred A B) {v : V} (hv0 : v ≠ 0) (hv : A v = v) : Basis (Fin n) K V :=
-  Basis.mk (h.linearIndependent_orbit hn hζ hv0 hv)
+    (hirr : IsWeylIrred A B) {v : V} (hv0 : v ≠ 0) (hv : A v = v) : Module.Basis (Fin n) K V :=
+  Module.Basis.mk (h.linearIndependent_orbit hn hζ hv0 hv)
     (le_of_eq (h.span_orbit_eq_top hirr hv0 hv).symm)
 
 @[simp] theorem IsWeylPair.basisOrbit_apply {ζ : K} {n : ℕ} {A B : Module.End K V} [NeZero n]
     (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B)
     (hirr : IsWeylIrred A B) {v : V} (hv0 : v ≠ 0) (hv : A v = v) (j : Fin n) :
     h.basisOrbit hn hζ hirr hv0 hv j = (B ^ (j : ℕ)) v := by
-  rw [IsWeylPair.basisOrbit, Basis.mk_apply]
+  simp [IsWeylPair.basisOrbit]
 
 /-- **DIMENSION EXACTLY `n`.** -/
 theorem IsWeylPair.finrank_eq_of_irred [Nontrivial V] {ζ : K} {n : ℕ} {A B : Module.End K V}
@@ -247,6 +249,43 @@ theorem IsWeylPair.finrank_eq_of_irred [Nontrivial V] {ζ : K} {n : ℕ} {A B : 
     (hirr : IsWeylIrred A B) : Module.finrank K V = n := by
   obtain ⟨v, hv0, hv⟩ := h.exists_fixed_eigenvector hn hζ
   simpa using Module.finrank_eq_card_basis (h.basisOrbit hn hζ hirr hv0 hv)
+
+/-- **THE INTERTWINER — uniqueness up to isomorphism.**  Two irreducible
+clock–shift modules with the same central character `ζ` are isomorphic, by the map
+matching the two orbit bases.  The construction is explicit and finite: both
+bases are normalized so that `A v = v`, and on them `A` and `B` act by the *same*
+matrices (diagonal `ζ^j`, cyclic shift). -/
+theorem IsWeylPair.exists_intertwiner {V' : Type*} [AddCommGroup V'] [Module K V']
+    [FiniteDimensional K V'] [Nontrivial V] [Nontrivial V'] {ζ : K} {n : ℕ} [NeZero n]
+    {A B : Module.End K V} {A' B' : Module.End K V'}
+    (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n)
+    (h : IsWeylPair ζ n A B) (h' : IsWeylPair ζ n A' B')
+    (hirr : IsWeylIrred A B) (hirr' : IsWeylIrred A' B') :
+    ∃ e : V ≃ₗ[K] V', (∀ x, e (A x) = A' (e x)) ∧ (∀ x, e (B x) = B' (e x)) := by
+  obtain ⟨v, hv0, hv⟩ := h.exists_fixed_eigenvector hn hζ
+  obtain ⟨v', hv0', hv'⟩ := h'.exists_fixed_eigenvector hn hζ
+  set b := h.basisOrbit hn hζ hirr hv0 hv with hb
+  set b' := h'.basisOrbit hn hζ hirr' hv0' hv' with hb'
+  set e := b.equiv b' (Equiv.refl (Fin n)) with he
+  have hbe : ∀ j : Fin n, e (b j) = b' j := by
+    intro j; rw [he, Module.Basis.equiv_apply]; rfl
+  have hbj : ∀ j : Fin n, b j = (B ^ (j : ℕ)) v := fun j => by
+    rw [hb, IsWeylPair.basisOrbit_apply]
+  have hbj' : ∀ j : Fin n, b' j = (B' ^ (j : ℕ)) v' := fun j => by
+    rw [hb', IsWeylPair.basisOrbit_apply]
+  refine ⟨e, ?_, ?_⟩
+  · have hmap : (e : V →ₗ[K] V').comp (A : V →ₗ[K] V) = (A' : V' →ₗ[K] V').comp (e : V →ₗ[K] V') := by
+      refine b.ext fun j => ?_
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+      rw [hbj j, h.apply_pow (μ := 1) (by simpa using hv) (j : ℕ), map_smul, ← hbj j, hbe j,
+        hbj' j, h'.apply_pow (μ := 1) (by simpa using hv') (j : ℕ)]
+    exact fun x => LinearMap.congr_fun hmap x
+  · have hmap : (e : V →ₗ[K] V').comp (B : V →ₗ[K] V) = (B' : V' →ₗ[K] V').comp (e : V →ₗ[K] V') := by
+      refine b.ext fun j => ?_
+      simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+      rw [hbj j, h.shift_orbit v j, ← hbj (j + 1), hbe (j + 1), ← hbj j, hbe j, hbj' j,
+        hbj' (j + 1), h'.shift_orbit v' j]
+    exact fun x => LinearMap.congr_fun hmap x
 
 end FiniteDim
 
