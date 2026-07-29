@@ -204,7 +204,12 @@ def census_twisted(n, t, q, p, v):
                     continue  # not disjoint
                 lam = (ziA - ziB) * inv_vi0 % p
                 fibre[lam] = fibre.get(lam, 0) + 1
-                if len(witnesses.get(lam, [])) < 20:
+                # cap generously (1000) so small/moderate fibres (the
+                # expected regime here, gas scale ~1-20) are captured
+                # IN FULL, not just a small sample -- needed for an
+                # accurate block-orbit FRACTION, not just "does any
+                # single witness happen to look block-like".
+                if len(witnesses.get(lam, [])) < 1000:
                     witnesses.setdefault(lam, []).append((bmA, bmB))
 
     fibre_0 = fibre.get(0, 0)
@@ -270,23 +275,54 @@ def run_cell(n, t, q, p, D, kind, state):
         mean_nz = sum(nz_counts) / len(nz_counts) if nz_counts else 0.0
         max_nz = max(nz_counts) if nz_counts else 0
         max_lam = max(nz, key=nz.get) if nz else None
-        block_orbit_flag = False
+
+        # Block-orbit check uses D0 = d0(q), the CENSUS's own block size
+        # (matching how fibre_0's "block count" B(B-1) is defined) --
+        # NOT f2's own D, which is a different, unrelated parameter (f2
+        # need not even have size t). Checked across the FULL witness set
+        # at EVERY lambda!=0 (not just the max), reporting the highest
+        # block-orbit FRACTION found and whether it, combined with a
+        # fibre size approaching the block-count scale, constitutes real
+        # structure (a lone coincidental block-aligned pair inside an
+        # otherwise-gas fibre is NOT flagged).
+        D0 = d0(q)
+        block_count = (n // D0) * (n // D0 - 1)
+        best_frac = 0.0
+        best_lam = None
+        best_size = 0
+        for lam, ws in census["witnesses"].items():
+            if lam == 0 or not ws:
+                continue
+            n_block = sum(1 for bmA, bmB in ws if classify_block_orbit(bmA, bmB, n, D0))
+            frac = n_block / len(ws)
+            if frac > best_frac or (frac == best_frac and len(ws) > best_size):
+                best_frac = frac
+                best_lam = lam
+                best_size = nz[lam]
+        # flag only if a MAJORITY of a fibre's pairs are block-type AND
+        # that fibre's size is a substantial fraction of the block count
+        # scale (>= 25%) -- distinguishes real structure from a single
+        # incidental coincidence inside an otherwise-gas fibre.
+        block_orbit_flag = (best_frac >= 0.5) and (best_size >= 0.25 * block_count)
         block_orbit_witnesses = []
-        if max_lam is not None:
-            for bmA, bmB in census["witnesses"].get(max_lam, []):
-                if classify_block_orbit(bmA, bmB, n, D):
-                    block_orbit_flag = True
-                    block_orbit_witnesses.append((bits(bmA, n), bits(bmB, n)))
+        if best_lam is not None:
+            block_orbit_witnesses = [(bits(a, n), bits(b, n)) for a, b in census["witnesses"][best_lam]
+                                      if classify_block_orbit(a, b, n, D0)]
         result = dict(f2=f2, v=list(v), degenerate=False, dt=dt,
                       fibre_0=fibre_0, n_lambda_nonzero=len(nz),
                       mean_nz=mean_nz, max_nz=max_nz, max_lambda=max_lam,
+                      block_count=block_count,
+                      best_block_orbit_fraction=best_frac, best_block_orbit_lambda=best_lam,
+                      best_block_orbit_fibre_size=best_size,
                       block_orbit_at_max=block_orbit_flag,
                       block_orbit_witnesses=block_orbit_witnesses,
                       example_witnesses={str(lam): [(bits(a, n), bits(b, n)) for a, b in ws[:3]]
                                           for lam, ws in list(census["witnesses"].items())[:5]})
         print(f"  {key}: f2={f2} v={v}  fibre(0)={fibre_0}  "
               f"mean(lambda!=0)={mean_nz:.3f}  max(lambda!=0)={max_nz} "
-              f"(at lambda={max_lam})  block_orbit_at_max={block_orbit_flag}  [{dt:.2f}s]")
+              f"(at lambda={max_lam})  best_block_orbit_frac={best_frac:.2f} "
+              f"(fibre size {best_size} vs block_count {block_count})  "
+              f"FLAG={block_orbit_flag}  [{dt:.2f}s]")
 
     state[key] = result
     save_checkpoint(state)
