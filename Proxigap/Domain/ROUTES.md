@@ -6096,3 +6096,129 @@ is precisely the *coset Delsarte LP*, and:
 | the refinement | coset enumerators; **exact restatement** `Λ(f,δ) = Σ_{w≤δn}[Y^w]W_{σ(f)}(1,Y)`; its MacWilliams identity is R9's arc sum, fifth costume |
 | Q3: payoff | **NO** — the refined bootstrap *is* the coset LP; R17.5 + R27.2 already closed it. Polytope vs point |
 | Q4: Lean | `hammingWeight_twistCode`, `weightEnum_dual_eq_self` — two lines on `Isodual.lean` |
+
+---
+
+## R29 — universality and the holographic machine: no complexity floor, and the reason is two quantifiers
+
+*User seed, adjudicated. **Angle 1's hoped-for complexity floor does NOT exist,
+and it fails for two independent quantifier reasons rather than for want of a
+theorem. Angle 2 is decorative, with a precise diagnosis and one practical hazard
+worth naming. Angle 3 yields one exact identity and measures the wrong thing.
+Honest overall verdict: framing for the writeup, plus three clean negatives.***
+
+### R29.1 Angle 1 — realizability hardness cannot floor the taxonomy [the main adjudication]
+
+The hope: if deciding enumerator-realizability were provably hard, the LP/bootstrap
+family's failure would be a *complexity* phenomenon, pricing all relaxation methods
+at once rather than one analytic method at a time.
+
+**What is rigorously known nearby, and it is real:**
+
+```text
+   Berlekamp–McEliece–van Tilborg 1978 : ML decoding of a general linear code is NP-hard
+   Vardy 1997                          : computing the minimum distance is NP-hard
+   Guruswami–Vardy 2005                : ML decoding of REED–SOLOMON codes is NP-hard
+   (weight-enumerator computation is #P-hard)
+```
+
+**But none of it attaches, for two reasons, and both are quantifier failures:**
+
+1. **THE SINGLE-INSTANCE QUANTIFIER.** Complexity classifies *problem families*
+   with input-dependent parameters. Every result above takes the code — or the
+   evaluation set — **as input**. Our target is a *single fixed number*,
+   `Λ_max(RS[F, μ_{2^20}, 2^19], 127/256)`. **A single instance has no
+   complexity.** No hardness theorem can lower-bound the difficulty of computing
+   one fixed number, and no relaxation is obstructed from certifying one.
+2. **THE DECIDE-vs-BOUND QUANTIFIER.** Even for the legitimate parameterised
+   family `{RS[F_p, μ_{2^v}, 2^{v−1}]}_v`, hardness of *deciding* `Λ_max ≤ 2^128`
+   would say we cannot **compute** it efficiently. **The prize asks for a proof of
+   a bound, which is compatible with any complexity.** Hardness of deciding is not
+   an obstruction to proving. (The round's own caveat, and it is exactly right.)
+
+**And the fake-enumerator problem does not even arise for us.** Realizability is a
+question about a *candidate polynomial with no code attached*. **Our code is given,
+explicit, and machine-checked.** So Dymarsky–Shapere's "the only universal way to
+make sure the polynomial is not fake is to construct the code" — which is a
+practitioner's statement about the absence of a known certificate, not a theorem —
+describes a difficulty we do not have. **The LP fails not because realizability is
+hard to decide, but because the LP is a relaxation whose polytope contains points
+our code is not** (R28.5: polytope vs point).
+
+> **`[VERDICT — no floor]` There is no complexity-theoretic floor under modes
+> 1–12, and there cannot be one of this shape. The taxonomy remains a taxonomy of
+> *methods*, not of *problems*.** This is worth recording precisely because it is
+> the most natural-sounding upgrade available and it is unavailable.
+
+### R29.2 Angle 2 — self-applicability is decorative, and the diagnosis is exact
+
+Diagonalisation (Gödel, Turing, Cantor) needs a **predicate that can be negated
+into a paradox** — a truth predicate, a halting predicate, a membership test.
+
+> **Our self-reference is quantitative, not logical.** The object is a soundness
+> error `ε_mca ≤ 2^{−128}` — **a number, and a one-sided bound**. A bound cannot be
+> negated into a paradox: "the machine's soundness error is not `≤ 2^{−128}`" is
+> simply a false or true arithmetic statement, with no fixed-point structure.
+> **There is no diagonal lever here.**
+
+`MIP* = RE` (JNVWY 2020) is where real content would live if it lived anywhere,
+and it does not reach: it is a theorem about the power of a **proof model**
+(entangled multiprover interactive proofs), while our question is the value of a
+**coding-theoretic constant**. The models do not touch, and our zkVM is a classical
+single-prover computationally-sound argument, the opposite corner.
+
+**`[ONE REAL HAZARD, worth the writeup]`** The circularity *is* practically live
+even though it is not paradoxical: **a STARK whose soundness rests on the proximity
+gap conjecture must not be used to certify a proof of that conjecture.** That is
+vicious circularity, not a paradox — the proof would be *invalid*, not
+*self-referential* — and it is exactly the kind of error a "the crystallizer
+crystallizes its own operation" narrative invites. Naming it is the seed's one
+durable contribution.
+
+### R29.3 Angle 3 — the fold machine: one exact identity, measuring the wrong thing
+
+The fold `μ_{2^{v+1}} = μ_{2^v} ⊔ ζμ_{2^v}` is literally a two-party split: Alice
+holds `A`, Bob holds `B`, and the predicate is `E(A) + twist_ζ E(B) = z`. Bob must
+determine whether `E(A) = z − twist_ζ E(B)` — an equality test on `F^q` — so
+
+> **`[THM, exact]` The deterministic communication complexity of the fold-collision
+> predicate is exactly `q·log₂|F|` bits `= 2^20 = n` at the prize** — which is
+> precisely the prize's defining knife-edge relation `q·log₂|F| = n` (R13, R22).
+> Cute, exact, and it is the fifth appearance of that identity.
+
+**But it measures the wrong quantity, and the direction is unfavourable.**
+Communication lower bounds count the bits needed to *decide*; `Λ_max` is the
+*size of a fibre*. In the communication matrix `M[A,B] = 1[E(A)+twist E(B) = z]`,
+`Λ_max` is a statement about **large monochromatic structure** — and large
+monochromatic rectangles make communication problems **easier**, not harder. So a
+strong CC lower bound would be (very weak) evidence *against* large `Λ_max`, in
+the wrong direction to be useful, and a CC upper bound says nothing at all.
+**`[VOCAB]` — the identity is real, the inference is not available.**
+
+### R29.4 Angle 4 — CRT list-decoding: placeholder, with a prior on record
+
+The partial-CRT reading (fibre = lost-residue coset) points at Goldreich–Ron–Sudan
+(1999) and Guruswami–Sahai–Sudan (2000) on list-decoding CRT/redundant-residue
+codes. **Prior, stated before the scanner lands so it can be scored:** those
+results are **Johnson-type**, i.e. sub-capacity, with the same `1 − √ρ`-shaped
+barrier as the RS literature; the CRT setting differs in the *weights* of the
+residues (non-uniform `log p_i`) rather than in the barrier's location. **I expect
+no capacity-side transfer.** If the sweep lands before commit it is folded in;
+otherwise it is **flagged for R30**, and this prediction is the falsifiable part.
+
+### R29.5 Net
+
+| angle | tag | verdict |
+|---|---|---|
+| 1 realizability hardness | `[VERDICT]` | **no floor is possible** — single-instance quantifier + decide-vs-bound quantifier; the fake-enumerator problem does not arise for an explicit code |
+| 2 self-applicability | `[VOCAB]` | decorative: the self-reference is a **number**, not a predicate; no negation, no fixed point. `MIP* = RE` is a proof-model theorem and does not reach. **One real hazard named** |
+| 3 fold as computation | `[THM]` + `[VOCAB]` | CC of the fold-collision predicate `= q·log₂|F| = n` exactly (fifth appearance); but CC measures decidability, and large `Λ_max` makes communication *easier* — wrong direction |
+| 4 CRT | placeholder | prior on record: Johnson-type, no capacity transfer expected; flagged for R30 |
+
+**Overall: the seed is framing for the writeup.** Its expected value was a
+complexity floor under the failure taxonomy; the honest finding is that **no floor
+of that shape can exist**, for reasons that are themselves worth having — the same
+two quantifier distinctions (single-instance, decide-vs-bound) that R12/R17/R22
+kept surfacing in other guises. **Fifth appearance of the quantifier discipline,
+and the first time it retires an entire proposed *upgrade* rather than a proposed
+*method*.**
