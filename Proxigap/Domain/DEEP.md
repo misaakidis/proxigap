@@ -3442,3 +3442,19 @@ under inverse limits is the cohomological name of R43's settlement;
 dyadic solenoid Čech H¹ = ℤ[1/2] as the named tower invariant.
 PLANCHEREL: expected absorbed (NormBound Parseval + R44 self-dual Haar)
 — VOCAB unless the two-ends version adds something.
+
+Addendum to the seventh batch (user links): **geometric quantization,
+moment map** — folded into R59. Pre-registered: (i) our setting IS
+finite geometric quantization — phase space (ℤ/n)² with the Weyl
+symplectic form, polarization = Lagrangian choice (H vs H^⊥),
+quantization = the Weyl representation — and Stone–von Neumann becomes
+"quantization is polarization-independent" (the finite BKS-pairing
+statement; exists_intertwiner as the pairing map); (ii) MOMENT MAP:
+symplectic reduction happens at a moment level set (Marsden–Weinstein
+μ⁻¹(0)/G) — so if the fold is reduction by ℤ/2 (R59 item (a)), its
+moment map must be identified; sharpest candidate: THE BAND CONDITION
+χ(coset) = 0 IS a zero-level-set condition — "the crystal is the
+Marsden–Weinstein quotient of the gas at moment zero," which would
+unify the vacuum theorem, the reduction reading, and the conservation
+law (the moment map is conserved = Model B / Kawasaki) in one frame.
+Verify or kill with the usual severity.
