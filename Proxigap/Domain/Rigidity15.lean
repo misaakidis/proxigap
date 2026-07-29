@@ -50,6 +50,19 @@ Two criteria are assembled on top of it:
 * `orbit_rigid_of_mult_of_norm_lt` — exponent `q/2`, which is R15 proper.  It
   takes the multiplicity `p^{q/2} ∣ N(x_r)` as a **named hypothesis** `hmult`.
 
+**R36.5 tightening (2026-07-29).**  Both hypotheses were quantified over all
+`q` band rows, and the chain never used more than the `⌊log₂q⌋ + 1` **dyadic**
+ones: `exists_band_odd_factor` already returns `r = 2^{v₂(m)}` and proves
+`v₂(m) ≤ ⌊log₂q⌋` before discarding it, and `dvd_twistPoly_of_dvd` transports
+divisibility only along **odd** twists.  `exists_dyadic_odd_factor` keeps that
+bound, `cyclotomic_dvd_twistPoly_of_dyadic_band` and
+`orbit_rigid_of_mult_of_norm_lt'` consume it, and the original
+`orbit_rigid_of_mult_of_norm_lt` is re-derived from the primed version so no
+consumer moves.  At `q = 4096` this is 13 rows instead of 4096 — 8.3 bits of
+quantifier, and **zero bits of estimate**: the wall is unchanged at 9.4943 bits
+(orbit 0) and 15.4943 (orbit 12).  What it buys is that BREAK 1b is now visibly a
+statement about 13 numbers rather than 4096.
+
 > **Sizing correction to R16.5.**  R16.5 prices R15.3 at "`≈ 60` lines given
 > complete splitting".  That is an underestimate, and not by a constant: **the
 > multiplicity count is not a mod-`p` statement at all.**  Reduction mod `p` sees
@@ -163,6 +176,32 @@ theorem exists_band_odd_factor {q m : ℕ} (hq : 0 < q) (hm : m ≠ 0) (hnd : ¬
   calc (2 : ℕ) ^ k ≤ 2 ^ Nat.log 2 q := Nat.pow_le_pow_right (by norm_num) hkL
     _ ≤ q := Nat.pow_log_le_self 2 hq.ne'
 
+/-- **R36.5 — THE SAME ARGUMENT, KEEPING WHAT IT ALREADY KNEW.**
+
+`exists_band_odd_factor` proves `k ≤ ⌊log₂q⌋` and then throws it away, weakening
+the conclusion to `2^k ≤ q`.  Keeping it is free and is the whole content of the
+tightening: the band row produced is not merely *some* `r ≤ q`, it is the
+**dyadic** row `2^{v₂(m)}` with `v₂(m) ≤ ⌊log₂q⌋`.  Thirteen rows at `q = 4096`,
+not four thousand.
+
+`exists_band_odd_factor` is retained: it is `band_orbit_iff`'s forward half. -/
+theorem exists_dyadic_odd_factor {q m : ℕ} (hq : 0 < q) (hm : m ≠ 0) (hnd : ¬ d0 q ∣ m) :
+    ∃ k u : ℕ, k ≤ Nat.log 2 q ∧ Odd u ∧ m = 2 ^ k * u := by
+  obtain ⟨k, w, hw, hm'⟩ := Nat.exists_eq_two_pow_mul_odd hm
+  have hkL : k ≤ Nat.log 2 q := by
+    by_contra hk
+    refine hnd ?_
+    rw [hm', d0]
+    exact Dvd.dvd.mul_right (pow_dvd_pow 2 (by omega)) w
+  exact ⟨k, w, hkL, hw, hm'⟩
+
+/-- The dyadic rows are band rows — the specialization that lets the old
+`∀ r ∈ [1,q]` hypotheses discharge the new `∀ l ≤ ⌊log₂q⌋` ones. -/
+theorem dyadic_row_mem_band {q l : ℕ} (hq : 0 < q) (hl : l ≤ Nat.log 2 q) :
+    1 ≤ 2 ^ l ∧ 2 ^ l ≤ q :=
+  ⟨Nat.one_le_two_pow,
+    le_trans (Nat.pow_le_pow_right (by norm_num) hl) (Nat.pow_log_le_self 2 hq.ne')⟩
+
 /-- **R15.2, the reverse inclusion.**  The orbit never leaves the complement:
 an odd unit preserves the 2-adic valuation, and the band's rows all have
 `v₂ ≤ ⌊log₂q⌋`. -/
@@ -217,6 +256,19 @@ theorem cyclotomic_dvd_twistPoly_of_band {v q : ℕ} (hq : 0 < q) {f : Polynomia
   obtain ⟨r, u, hr1, hrq, hu, rfl⟩ := exists_band_odd_factor hq hm hnd
   rw [← twistPoly_twistPoly]
   exact dvd_twistPoly_of_dvd hu (hband r hr1 hrq)
+
+/-- **CHAR-`0` RIGIDITY FROM THE DYADIC ROWS ALONE (R36.5).**  Strictly stronger
+than `cyclotomic_dvd_twistPoly_of_band`: the hypothesis is needed only at the
+`⌊log₂q⌋ + 1` **dyadic** rows `2^l`, because `exists_dyadic_odd_factor` returns a
+dyadic row and `dvd_twistPoly_of_dvd` transports only along **odd** twists.  The
+`q − ⌊log₂q⌋ − 1` other band rows were hypothesised and never used. -/
+theorem cyclotomic_dvd_twistPoly_of_dyadic_band {v q : ℕ} (hq : 0 < q) {f : Polynomial ℤ}
+    (hband : ∀ l ≤ Nat.log 2 q, cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f (2 ^ l))
+    {m : ℕ} (hm : m ≠ 0) (hnd : ¬ d0 q ∣ m) :
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f m := by
+  obtain ⟨k, u, hkL, hu, rfl⟩ := exists_dyadic_odd_factor hq hm hnd
+  rw [← twistPoly_twistPoly]
+  exact dvd_twistPoly_of_dvd hu (hband k hkL)
 
 /-! ## 4. The integer norm, and the two divisibility inputs
 
@@ -279,16 +331,31 @@ raised by the Galois multiplicity.
 `p`-adic statement and not a `≈60`-line one.  `hsize` is R16.5's `HARITH-GM`, the
 wall: R16 measured it false for generic pairs (`GM ≈ 2^{9.58}` against the
 required `GM < 2` at the prize), so it is named and left alone. -/
+theorem orbit_rigid_of_mult_of_norm_lt' {p v q : ℕ} {f : Polynomial ℤ} (hq : 0 < q)
+    (hmult' : ∀ l ≤ Nat.log 2 q,
+      (p : ℤ) ^ (q / 2) ∣ sepRes (2 ^ (v + 1)) (twistPoly f (2 ^ l)))
+    (hsize' : ∀ l ≤ Nat.log 2 q,
+      |sepRes (2 ^ (v + 1)) (twistPoly f (2 ^ l))| < (p : ℤ) ^ (q / 2))
+    {m : ℕ} (hm : m ≠ 0) (hnd : ¬ d0 q ∣ m) :
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f m := by
+  have hn : 0 < 2 ^ (v + 1) := pow_pos (by norm_num) _
+  refine cyclotomic_dvd_twistPoly_of_dyadic_band hq (fun l hl => ?_) hm hnd
+  exact cyclotomic_dvd_of_dvd_pow_of_abs_lt hn (hmult' l hl) (hsize' l hl)
+
+/-- **THE ORIGINAL STATEMENT, now a corollary.**  The `∀ r ∈ [1,q]` hypotheses
+specialize to the dyadic rows via `dyadic_row_mem_band`, so every existing
+consumer keeps working verbatim while the real content lives in the primed
+theorem.  Nothing downstream changes; the name is deliberately preserved. -/
 theorem orbit_rigid_of_mult_of_norm_lt {p v q : ℕ} {f : Polynomial ℤ} (hq : 0 < q)
     (hmult : ∀ r, 1 ≤ r → r ≤ q →
       (p : ℤ) ^ (q / 2) ∣ sepRes (2 ^ (v + 1)) (twistPoly f r))
     (hsize : ∀ r, 1 ≤ r → r ≤ q →
       |sepRes (2 ^ (v + 1)) (twistPoly f r)| < (p : ℤ) ^ (q / 2))
     {m : ℕ} (hm : m ≠ 0) (hnd : ¬ d0 q ∣ m) :
-    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f m := by
-  have hn : 0 < 2 ^ (v + 1) := pow_pos (by norm_num) _
-  refine cyclotomic_dvd_twistPoly_of_band hq (fun r hr1 hrq => ?_) hm hnd
-  exact cyclotomic_dvd_of_dvd_pow_of_abs_lt hn (hmult r hr1 hrq) (hsize r hr1 hrq)
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f m :=
+  orbit_rigid_of_mult_of_norm_lt' hq
+    (fun l hl => hmult _ (dyadic_row_mem_band hq hl).1 (dyadic_row_mem_band hq hl).2)
+    (fun l hl => hsize _ (dyadic_row_mem_band hq hl).1 (dyadic_row_mem_band hq hl).2) hm hnd
 
 /-! ## 6. From the spectrum to the set: hooking `Crystal` -/
 
