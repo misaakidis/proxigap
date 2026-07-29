@@ -2190,3 +2190,176 @@ self-dual-at-every-level case of (G, R, H), at the one parameter point
 where all critical surfaces intersect with zero slack — which is
 simultaneously why the world deploys it, why its mathematics is exact,
 and why its one open question is irreducible.
+
+## The phase diagram, closed — and the quantum face, closed with it (2026-07-29, R35)
+
+*Four seeds (Schrödinger, kinetic energy, phase transitions, Shor/HSP). The
+technical adjudication is ROUTES.md R35; this is the picture that survives it.*
+
+### The phase diagram has ONE boundary, ONE other axis, and ONE point
+
+The program has accumulated nine named transitions. Assembled with exact columns
+only, **eight of them are the same boundary**:
+
+```text
+   THE BOUNDARY — crystal / gas, and it is FIRST ORDER
+      control parameter   (δ, L)  ⟺  q against d0(q)
+      order parameter     the condensate fraction ⌊j/d0⌋/(j/d0) = 63/63.5 = 0.99213
+      order               FIRST — bimodal histogram = phase coexistence, no glass
+      latent heat         4.829 bits  (128 − 123.171, the sliver)
+      critical nucleus    d0(q) = 8192 = 2q   — sub-d0 fluctuations cannot grow
+      free-energy form    F = E − TS,  T = 1/log p   (global molten, anchored frozen)
+      spectral form       A < 1 — the sporadic band is EMPTY; below it, an insulator
+      measured face       the Frenkel line — knee at d0 = 2q, RATIO LAW FALSIFIED
+      λ-form              λ = 0 crystalline, λ ≠ 0 structureless gas (R19.1)
+
+   THE OTHER AXIS — the Page / wormhole-dominance transition
+      lives in the REPLICA ORDER k, not in (δ, L).  Required k ≈ 2^12.5–2^13.9.
+      The only genuinely second transition on the board.
+
+   THE POINT — the arithmetic Schwarzschild condition
+      E = q·log₂p = 1,048,576 = n  EXACTLY:  the smallest excitation costs the
+      whole system.  A coincidence of scales AT the operating point.  No boundary,
+      no order parameter.  NOT a transition — filing it as one is a category error.
+```
+
+**Eight names, one boundary.** This is the third time the dictionary has collapsed
+this way (`χ(coset) = 0` now carries five names; the Guerra toolkit's three
+"obstructions" were one). The pattern is now reliable enough to state as a working
+rule: **when the dictionary produces a new name, the prior is that it is a name.**
+
+**One coincidence killed on contact.** `d0 = 2^13` sits inside the Page range
+`[2^12.5, 2^13.9]`. The range is 1.4 bits wide, so the "agreement" is worth
+`−log₂(1.4) = −0.49` bits — **anti-evidence.** Recorded here so it is not banked later.
+
+### The quantum face: an exact match that is a fifth name, and a frame that assumes the answer
+
+**Our crystal really is a hidden-subgroup coset state, and the match is verbatim.**
+With `H` the order-`D` subgroup, `H^⊥ = {r : D | r}` has order `n/D = B = 128`, and
+`blockSum_eq_zero`'s hypothesis `¬(D ∣ r)` is exactly `r ∉ H^⊥`. The abelian-HSP
+measurement is supported exactly on `H^⊥`. **Same operation, same theorem** — and
+therefore a **fifth name** for `χ(coset) = 0`.
+
+**The one genuinely new thing the frame shows:**
+
+> **We observe exactly the rows Shor's measurement can never output.** The band is
+> `R = {1,…,4096}`; the smallest nonzero element of `H^⊥` is `D = 8192`; so
+> `R ∩ H^⊥ = ∅` — which is *literally* R33's admissibility criterion for a code
+> crystal. **The crystal exists if and only if the HSP measurement learns nothing
+> from our band.** One condition, read from two sides. The quantum algorithm and
+> our problem are looking at complementary halves of the same Fourier transform.
+
+**And the frame cannot help, because it assumes the answer.** The HSP promise is
+`f(g₁) = f(g₂) ⟺ g₁H = g₂H`. The `⟸` half is `psum_block_eq_zero` — proved. The
+`⟹` half — the syndrome *separates* configurations not related by block structure
+— **is `harith`.** Hidden-subgroup language does not give us the open input; it
+renames it as a promise.
+
+Nor is there a shadow from "abelian HSP is quantum-easy": that is an
+identification/period-finding statement, `Λ_max` is a **count**, our period is
+already known, and there is no oracle to query. Third instance of R29's
+quantifier gap.
+
+### Two operator identities the seeds produced, both of which kill their own seed
+
+```text
+   THE FOLD IS NOT UNITARY.       T*T = I + σ = 2·P_even
+      singular values √2 and 0, each with multiplicity n/2 = 524,288.
+      A half-dimensional kernel is the HEAT equation, not Schrödinger.
+      ("Is the fold self-adjoint?" is not well-typed — T changes the space.)
+      And β = log p is already pinned REAL: real t and real β are the same
+      parameter Wick-rotated.  The dictionary spent this parameter already.
+
+   rowEnergy IS THE MASS, NOT THE KINETIC ENERGY.
+      Kinetic energy is the |k|²-WEIGHTED ℓ² sum; rowEnergy is unweighted.
+      No weight ⟹ no Laplacian ⟹ no gradient.
+      The honest name for BREAK 1b is COLLISION DEGENERACY = gcd(r, n).
+```
+
+### The one forward step, and it came from nowhere anyone pointed
+
+Naming BREAK 1b's index correctly (`gcd(r,n)`) made the band's structure visible:
+
+```text
+     2048 of the 4096 band rows are ODD, hence gcd(r,n) = 1, hence rowEnergy = 2t
+     EXACTLY — NormBound.rowEnergy_one holds verbatim at all of them.
+     Σ_{r ≤ q} v₂(r) = q − 1 = 4095 exactly.  ONE row (r = 4096) carries the
+     maximal degeneracy 2^12.  The obstruction is a thin dyadic tail.
+
+     AND: R15's Galois multiplicity count uses #{r ∈ R : gcd(r,n) = 1} = q/2 = 2048
+     — THE SAME 2048 ROWS.
+```
+
+Whether `hsize` can be re-based on those rows is **a question, not a claim** — the
+dyadic rows are genuine `μ_{n/2^k}` statements raised to the `2^k`, so the
+requirement may be real. But the coincidence is exact, it only became visible after
+the row refactor, and it is the cheapest item on the board to check.
+
+### The shape of the round
+
+Four seeds, four exact statements, **three of them obituaries.** That is what a
+mature dictionary should do: the seeds now land hard enough to produce theorems,
+and the theorems say the seeds do not transfer. The quantum face closes the same
+way the condensed-matter face did — small, exact, and mostly negative.
+
+### R35 addendum: the stabilizer face, the model class, and the Frenkel line located
+
+**The crystal really is a stabilizer state, and the identification is exact.**
+`S = ⟨X^B, Z^D⟩` is abelian **precisely because `B·D = n`** — the chain condition,
+appearing for the third time as the thing 2-power buys. `|S| = n = √(n²)` makes `S`
+Lagrangian, the code is `[[1,0]]_n`, and its combs are our blocks. Worth
+formalizing; that is task #67.
+
+**But it does not reach `harith`, for two independent reasons.** For Lagrangian `S`
+we have `N(S) = S`, so **there are exactly zero logical operators** — "no exotic
+logical operators" is vacuously true and is a fact about the Pauli group, not about
+`Λ_max`. And the sizes forbid it anyway: the whole phase-free Pauli group has
+`2^40` elements against a ceiling of `2^123.171` — **83 bits too small to host the
+answer.** The stabilizer picture is the right foundation and the wrong ladder.
+
+**The dynamics has a model class, and it is B.** Kawasaki exchange is the lattice
+Model B; R34 showed our block moves are Kawasaki; so **the order parameter is
+conserved** — a block move preserves both `|M|` and the block count `j_M`, hence
+the condensate fraction itself. Changing the order parameter requires leaving the
+groupoid, i.e. paying the gap `E = q`. *Model B plus a hard gap* is the complete
+dynamical characterisation.
+
+One conflation declined: the conservation of `j_M` is **definitional** (exchange
+moves one block out and one in), while `χ(coset) = 0` is what makes those exchanges
+**syndrome-neutral**. Those are the conserved charge and the observable's
+invariance — two facts. Noether does not bridge them: our symmetry group is finite,
+and Noether needs a continuous one.
+
+**Cosmological transitions and the gravitational-wave background die on the same
+fact as Schrödinger.** A stochastic GW spectrum is fixed by the wall velocity and
+`β/H` — both RATES. There is no time axis (21 tower points, no continuum limit),
+and the one available parameter is already spent as a real `β = log p`. Not a
+vocabulary judgement; the same arithmetic, twice.
+
+### And the Frenkel line finally has an address
+
+The banked open puzzle — *why does `q = t−1` freeze the gas completely at
+`(n=32, t=8)` and not at all at `(n=64, t=4)`?* — dissolves the moment the fresh
+census's annealed counts are put beside its sporadic fractions:
+
+```text
+     sporadic_frac = 0   ⟺   A < 1        20 / 20 cells, zero disagreements
+     largest A among frozen cells :  0.0957
+     smallest A among gas cells   : 28.89
+     -> the threshold is bracketed by 8.2 bits with NOTHING inside
+```
+
+> **The Frenkel line IS R13's collapse criterion `A < 1`. There was never a
+> `q`-versus-`t` law: `v5_q7_t8` and `v6_q3_t4` both have `q = t−1` and give
+> opposite answers.** R13's third independent confirmation, and its first as an
+> exhaustive predictor of exact zero rather than a fit. The transition table's row 7
+> ("Frenkel line, measured face") therefore collapses into row 6 (the capacity
+> condition) — **the eight names are now eight names for one boundary with one
+> equation.**
+
+Two quantifiers tightened while we were there. "The crystal wins the argmax" holds
+for every exhaustive `q ≥ 3` cell **except `v5_q4_t8` at `p = 97`, a 209-way tie
+won by a 2-pair sporadic fibre** — the phenomenon survives, the sentence did not.
+And the largest `Λ_max` excursion ever measured (`v6_q2_t4`, ratio `2.133`) consumes
+**22.5% of the 4.829-bit sliver** — the record excursion spends under a quarter of
+the prize's own latent heat.

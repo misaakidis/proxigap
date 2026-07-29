@@ -7341,3 +7341,172 @@ correct outcome for a mature dictionary: the seeds now land hard enough to produ
 theorems, and the theorems say the seeds do not transfer. The single forward step
 came from a place nobody pointed at — `gcd(r,n)` on the band — and it is a
 question for the formalizer, not a result.
+
+### R35.6 ADDENDUM A — stabilizer codes: the identification is exact, and it does not reach `harith`
+
+**The exact contact, verified.** Let `X, Z` be the qudit shift/clock on `ℂ^n`
+(`Commutant`'s `IsWeylPair` with `ζ` primitive of order `n`). Then
+
+```text
+     X^B Z^D = ζ^{BD} Z^D X^B ,     and    B·D = 128 · 8192 = 1,048,576 = n
+  ⟹ ζ^{BD} = ζ^n = 1                ⟹   S := ⟨X^B, Z^D⟩ is ABELIAN — exactly
+                                          because of the chain condition B·D = n
+     ord(X^B) = n/B = D ,  ord(Z^D) = n/D = B ,  |S| = B·D = n = √(n²)
+```
+
+> **`[EXACT]` `S` is LAGRANGIAN** (maximal isotropic) in the phase-free Pauli group
+> of order `n² = 2^40`, so the code is `[[1,0]]_n`: dimension `n^0 = 1`, a
+> **stabilizer state**. Its `X^B`-eigenvalue-`1` joint eigenvectors are the `B = 128`
+> **combs** `Σ_{i<D} |s + iB⟩`, `s < B` — which are exactly `Commutant.prog m E s`,
+> our blocks. The identification the formalizer is machine-checking (task #67) is
+> correct and it is a genuine `[CONTENT]` item.
+
+**Does it give `harith` a code-theoretic restatement? No — and the reason is that
+the proposed object is empty.** For Lagrangian `S`, `N(S) = S`, hence `k = 0` and
+
+> **`[KILLED]` the number of logical operators is EXACTLY ZERO.** "harith = no
+> exotic logical operators" is therefore *vacuously true* — a fact about the Pauli
+> group, saying nothing whatsoever about `Λ_max`. It is not a restatement of
+> `harith`; it is a true statement about a different, empty object.
+
+**And the arithmetic kills it a second time, independently of the vacuity.**
+
+```text
+     quantity to bound (anchored ceiling)  =  2^123.171
+     ENTIRE phase-free Pauli group          =  n²  =  2^40
+                                                 ————
+     the group is 83.17 BITS TOO SMALL to host the answer
+```
+
+Even if `N(S)/S` were non-trivial it could not index `Λ_max`: no subquotient of a
+`2^40`-element group can enumerate `2^123` codewords. The same mismatch as R35.4's
+Stone–von Neumann kill, now at a second joint. And the error groups diverge the
+same way: our errors are signed indicator vectors `{−1,0,1}^{μ_n}`, of which there
+are `3^{2^20}` (`log₂ = 1,661,954`), against the Pauli group's `log₂ = 40`.
+
+**Does the syndrome/measurement picture say anything exact about `pairSep`?
+Structurally yes, usefully no.** Both syndromes are homomorphisms out of an abelian
+error group, and ours *is* additive on the right object — not on subsets (the
+Boolean lattice is not a group) but on **signed differences**:
+`Syn(M) − Syn(M′) = Syn(A) − Syn(B)` for `(A,B) = (M∖M′, M′∖M)`. So `pairSep`
+certificates are "the error is detectable" in stabilizer language. But
+undetectable errors are `N(S)∖S`, which is **empty**, so every error is detectable —
+again vacuous, and again about a `2^40` group rather than a `3^{2^20}` one.
+
+> **VERDICT: `[CONTENT]` at the level of the crystal state (the identification is
+> exact and worth formalizing); `[KILLED]` at the reasoning layer.** Two
+> independent reasons — vacuity (`k = 0`) and 83 bits of size deficit. **This does
+> not undercut task #67**: the theorem being machine-checked is true and is the
+> right foundation; it simply does not climb to `harith`.
+
+---
+
+### R35.7 ADDENDUM B — the order-parameter column: everything here is MODEL B
+
+**The exact hook is right.** Hohenberg–Halperin: Model A = non-conserved order
+parameter, relaxational `∂_tφ = −Γ δF/δφ`; Model B = conserved, diffusive
+`∂_tφ = ∇²(δF/δφ)`; **Kawasaki exchange dynamics is the lattice realization of
+Model B.** R34 established block moves are Kawasaki at block granularity
+(`BlockMoveDefined`: one block out AND one block in). Hence:
+
+> **`[EXACT]` Our order parameter is CONSERVED and the dynamics is Model B.** The
+> conserved quantities are `|M| = m̄` **and the block count** `j_M` — a block move
+> `M ↦ (M∖𝔟_i) ∪ 𝔟_j` preserves both by construction. Since the condensate
+> fraction is `j_M/(j/D)`, **the order parameter itself is conserved by the entire
+> crystalline dynamics**, and changing it requires leaving the block-move groupoid,
+> i.e. a sporadic excitation of energy `E = q`. Model B plus a hard gap.
+
+**One correction to the hook, stated because it matters.** "The conservation law is
+exactly `χ(coset) = 0` / the band condition" **conflates two different things**:
+
+* the **conservation** of `j_M` is definitional — Kawasaki exchange moves one block
+  out and one in;
+* `χ(coset) = 0` is what makes those exchanges **syndrome-neutral** — it is the
+  invariance of the observable, not the conserved charge.
+
+And **Noether does not bridge them**: Noether's theorem converts a *continuous*
+symmetry into a conserved current, and our symmetry group is finite (`S_B`). Two
+facts, one of them definitional; identifying them would be the round's easiest
+error and is declined.
+
+**The table, with the two new columns.**
+
+| # | transition | order parameter | conserved? | model | home |
+|---|---|---|---|---|---|
+| 1–8 | **crystal / gas** (one boundary) | condensate fraction `⌊j/d0⌋/(j/d0)` | **yes** (block count) | **B** | `CRYSTAL.FRACTION.NEVER.INTEGRAL`, `BOLTZMANN…`, `FRENKEL…` |
+| 9 | Page / wormhole dominance | replica overlap at order `k` | — (no dynamics defined) | — | R9.6/R11.5/R14.7 |
+| — | Schwarzschild | *(not a transition — a point)* | — | — | `E = q·log₂p = 2^20 = n` |
+
+**Cosmological / vacuum transitions and the gravitational-wave background —
+`[KILLED]`, and not merely tagged.** A cosmological first-order transition's
+observable is a stochastic GW spectrum set by the bubble-wall velocity `v_w` and
+the inverse duration `β/H`. **Both are RATES, and a rate needs a time axis.**
+R35.1 established there is no time axis: the fold tower is 21 points with no
+continuum limit, and the one available parameter is already spent as a real
+`β = log p`. **Same fact kills the GW seed and the Schrödinger seed** — not a
+vocabulary judgement, an arithmetic one.
+
+---
+
+### R35.8 ADDENDUM C — the fresh census RESOLVES the banked Frenkel puzzle, and corrects two quantifiers
+
+**The headline: the Frenkel-line location is R13's `A < 1`, exactly — and
+"`q = t−1`" is FALSIFIED by a cell already in the corpus.**
+
+`FRENKEL.KNEE.JOIN.NOT.RATIO` carried an explicit OPEN PUZZLE: *why does `q = t−1`
+collapse the sporadics completely at `(n=32, t=8)` but not at all at `(n=64, t=4)`?*
+The new laptop capture supplies the annealed counts, and the answer is immediate:
+
+```text
+     cell        p      A = annealed_disj      sporadic_frac
+     v5_q7_t8    97     0.0957                 0.0     ← q = t−1, COLLAPSE
+     v5_q7_t8   193     0.00078                0.0
+     v6_q3_t4   193     4.31e+04               ~0.99   ← q = t−1, NO COLLAPSE
+     v5_q8_t16   —      7.7e-08                0.0     (crystal-only)
+     v5_q15_t16  —      3.1e-26                0.0     (crystal-only)
+     v5_q5_t8   193     28.89                  0.889
+     v5_q3_t4   193     102.4                  0.533
+     …
+```
+
+> **`[MEASURED]` 20/20 agreement across every cell with both numbers reported:
+> `sporadic_frac = 0` ⟺ `A < 1`. Zero disagreements.** And the threshold is
+> cleanly bracketed: the largest `A` among the collapsed cells is `0.0957`, the
+> smallest among the uncollapsed is `28.89` — **a factor of 302 (8.2 bits) with no
+> cell inside the gap.**
+>
+> **`q = t−1` is NOT the location.** `v5_q7_t8` and `v6_q3_t4` both have `q = t−1`
+> and give *opposite* outcomes. `A < 1` separates them; `q = t−1` does not. The
+> OPEN PUZZLE is resolved, and the resolution is that there was never a `q`-vs-`t`
+> criterion — R13's collapse criterion was already the answer, unrecognised because
+> the annealed numbers and the fractions had never been tabulated side by side.
+
+This is R13's **third** independent confirmation and its first as an exhaustive
+*predictor of exact zero* rather than a fit.
+
+**Quantifier correction 1 — "the crystal wins the argmax".** The honest quantifier
+is *not* simply `q ≥ 3`. The sporadic-argmax cells are:
+
+```text
+     v5_q2_t4  p=97    q=2   N_sp=62   ties=64     genuine
+     v6_q2_t4  p=193   q=2   N_sp=800  ties=64     genuine  ← largest ratio, 2.133
+     v6_q2_t4  p=257   q=2   N_sp=310              genuine
+     v5_q4_t8  p=97    q=4   N_sp=2    ties=209    ← a 209-WAY NEAR-TIE, and q = 4
+```
+
+> **The honest statement: block-confined argmax holds in every exhaustive cell with
+> `q ≥ 3`, EXCEPT `v5_q4_t8` at `p = 97`, where the argmax is a 209-way tie won by
+> a 2-pair sporadic fibre.** Stating it as "all `q ≥ 3` cells are block-confined"
+> would be the fourth instance of the program's typical-vs-worst error; the tie is
+> not a counterexample to the *phenomenon* but it is one to the *sentence*.
+
+**Quantifier correction 2 — the record ratio is inside slack, and the slack is the
+prize's own.** `v6_q2_t4 p=193`: `Λ_max = 32` vs predicted `C(15,1) = 15`,
+ratio `2.133 = 2^1.09`, against the `2^4.83 = 28.4×` allowance — **3.74 bits of
+headroom**, and R12's check is now **26/26**. Worth noting explicitly: the slack
+being consumed is the *latent heat* of R35.3's table (the 4.829-bit sliver). The
+largest excursion ever measured uses 22.5% of it.
+
+**What did NOT change.** The `q ≤ 2` regime is exactly R20.4's self-correction
+regime, where R15's multiplicity law degenerates; nothing in this capture touches
+the prize point, and nothing touches `harith`.

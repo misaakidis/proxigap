@@ -97,7 +97,9 @@ mindmap
     negative
       (unclustered)
         ■ DISORDER.IS.BOUNDARY.NOT.COUPLINGS
+        ■ FOLD.PARTIAL.ISOMETRY.ROWENERGY.IS.MASS
         ■ FRUSTRATION.FREE.IS.A.FOURTH.NAME
+        ■ HSP.PROMISE.IS.HARITH
       bypasses
         ▧ BYPASS.JO
         ▧ BYPASS.SCOPE
@@ -172,7 +174,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY`, `ST.WEIL.CENTRAL.MEASURED`, `TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`, `LOCALITY.LEMMA.DOUBLE.COUNT`, `WEIL.COMPLETE.SQUARE.THM`, `GAUSS.TWOPOW.CLOSED.THM`, `DELSARTE.LP.ROUTE.CLOSED`, `MCA.SEPARATE.RADII.VERBATIM`, `HARITH.LINE.NO.CRYSTAL.MEASURED`, `CODECFT.ADJUDICATION.ISODUAL.NICHE`, `UNIVERSALITY.NO.COMPLEXITY.FLOOR`, `CRT.LITERATURE.CLOSES.CLEAN`, `KOLMOGOROV.IS.ANNEALED.AGAIN`, `BOLTZMANN.TEMPERATURE.IS.LOG.P`, `CONDENSED.MATTER.FACE.IS.THREE.ITEMS` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/Locality.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `Proxigap/Domain/Weil.lean`, `experiments/delsarte_r_ladder.py`, `experiments/pte_pair_census.py`, `experiments/st_modular_relations.py`, `experiments/twisted_move_structured_v.py` | `experiments/r13_collapse_criterion.py` |
+| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY`, `ST.WEIL.CENTRAL.MEASURED`, `TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`, `LOCALITY.LEMMA.DOUBLE.COUNT`, `WEIL.COMPLETE.SQUARE.THM`, `GAUSS.TWOPOW.CLOSED.THM`, `DELSARTE.LP.ROUTE.CLOSED`, `MCA.SEPARATE.RADII.VERBATIM`, `HARITH.LINE.NO.CRYSTAL.MEASURED`, `CODECFT.ADJUDICATION.ISODUAL.NICHE`, `UNIVERSALITY.NO.COMPLEXITY.FLOOR`, `CRT.LITERATURE.CLOSES.CLEAN`, `KOLMOGOROV.IS.ANNEALED.AGAIN`, `BOLTZMANN.TEMPERATURE.IS.LOG.P`, `CONDENSED.MATTER.FACE.IS.THREE.ITEMS`, `FRENKEL.LINE.IS.THE.COLLAPSE.CRITERION`, `PHASE.DIAGRAM.IS.ONE.BOUNDARY` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/Locality.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `Proxigap/Domain/Weil.lean`, `experiments/delsarte_r_ladder.py`, `experiments/pte_pair_census.py`, `experiments/st_modular_relations.py`, `experiments/twisted_move_structured_v.py` | `experiments/r13_collapse_criterion.py` |
 
 ### conjecture
 
@@ -218,7 +220,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `FRUSTRATION.FREE.IS.A.FOURTH.NAME`, `DISORDER.IS.BOUNDARY.NOT.COUPLINGS` | `Proxigap/Domain/ROUTES.md` | — |
+| (unclustered) | `FRUSTRATION.FREE.IS.A.FOURTH.NAME`, `DISORDER.IS.BOUNDARY.NOT.COUPLINGS`, `FOLD.PARTIAL.ISOMETRY.ROWENERGY.IS.MASS`, `HSP.PROMISE.IS.HARITH` | `Proxigap/Domain/ROUTES.md` | — |
 | bypasses | `NEG.CERTIFY`, `BYPASS.SCOPE`, `BYPASS.JO` | `notes/PROOF_PATH_conj_SA.md` | — |
 | closed techniques | `NEG.LO`, `NEG.GCD`, `NEG.DEPLETION`, `NEG.CRITICALITY`, `NEG.DELSARTE`, `NEG.V2DELTA`, `NEG.MAXTJ`, `NEG.T2.EXACT`, `V.K3.ARTIFACT`, `V.K3.DICHOTOMY.WRONG`, `NEG.D2.DEGENERATE`, `NEG.EXC.IS.OFFDIAG`, `NEG.SIGMA.OVERCOUNT`, `NEG.V.TERMWISE`, `MILE.NO.COUNTING`, `V.WALL.SQRTP`, `NEG.LARGESIEVE.TJ`, `V.FIRSTSTEP`, `NEG.TRIANGLE.N4`, `SESSION.CORRECTIONS`, `NEG.RESULTS.MD`, `METHOD.NULL.FIRST`, `NEG.PTE.UNIFORM.NULL`, `NEG.THREEN.IDENTITY`, `NEG.N20.TYPEI`, `NEG.TENSOR.SPECTRAL`, `NEG.PARTITION.CANCELLATION` | `COORDINATION.md`, `notes/DECODING_THE_NONBLOCK_PTE_FAMILY.md`, `notes/GENERAL_N_STRATA_AND_TARGET_N8.md`, `notes/PARTITION_FUNCTION_AND_THE_THREE_LENSES.md`, `notes/PROOF_PATH_conj_SA.md`, `notes/SESSION_2026-07-27_WHAT_CHANGED.md`, `notes/THE_CLEAN_THEOREM.md`, `notes/THE_COUNTING_THRESHOLD_AND_WHAT_IS_LEFT.md`, `notes/THE_PTE_NULL_WAS_WRONG.md`, `notes/Tj_within_class_run.md`, `notes/V_DERIVATION_AND_ITS_WALL.md`, `notes/V_step2_k3_twist_run.md`, `notes/depletion_refuted_mahler_is_the_wrong_invariant.md`, `notes/gcd_sweep_and_kronecker_mod_p.md`, `notes/hmax_is_probably_3_and_the_techniques_that_could_work.md`, `notes/littlewood_offord_sweep_closed.md`, `notes/twist_decomposition_of_Exc.md` | `experiments/c1_Tj_within_class.py`, `experiments/c1_window_exponent.py` |
 | true dead ends | `NEG.PAULI`, `NEG.HOMOGENEITY`, `NEG.AUTOMATA` | `notes/PROOF_PATH_conj_SA.md`, `notes/VM_homogeneity_and_coset_cap.md`, `notes/pauli_and_spin_half.md` | — |
