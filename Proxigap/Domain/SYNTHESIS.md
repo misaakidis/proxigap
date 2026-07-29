@@ -315,3 +315,40 @@ numerics pending: corrected-τ harness, then the isotypic decomposition
 of count vectors in the theta eigenbasis). Every reformulation found so
 far is equivalent to harith within a bit — the statement keeps proving
 its own irreducibility.
+
+## 11. The opinions round (2026-07-29): three seats reported, standing rules adopted
+
+Reasoner (57ac0ef): the reframing — harith needs only max ≤ poly(n)·mean
+(9.2 powers of n; we chased 184 bits); Lorentzian/log-concavity
+(Brändén–Huh) as the unexplored positivity idea (~5%, algebraic
+positivity is NOT mode-11 concentration); odds 70/35/8 (true/provable/
+by-this-program); strongest criticism: NOBODY TRIED TO REFUTE harith →
+R25 adversarial max-over-M search queued (task #56). R24 folded in:
+layer sum = 2^27 vs 2^128, KKH attains-inside-region consistent, Break 2
+localized to the per-layer reverse dictionary, requirement now poly(n).
+
+Builder: R19.1 delivered (harith_line no-crystal confirmed under
+adversarial v — the challenges provably budget different mechanisms);
+honest walk-back of its Frenkel framing; identified the pairSep
+necessary-not-sufficient residue (89/350) as unexplored; proposed the
+sporadic-residue → S-eigenbasis projection (connects the two parallel
+strands); flagged the never-run joint regression across ~40 census cells
+(10–20% a systematic drift hides there).
+
+Scanner: THE LOST LEVER — notes/vanishing_sums_literature_verdict.md
+(pre-R-series) tagged Konyagin–Shparlinski–Vyugin (2005.05315,
+Corvaja–Zannier for SYSTEMS, Stepanov-for-systems = the day-one missing
+genre) as usable; never picked up by any round → R26 urgent pricing
+dispatched. Also: 680 §7 frames the problem as DERANDOMIZATION
+(small-bias/subspace designs, [BCDZ26]) — a toolkit never engaged; and
+the honest outside view: the program's strengths (exhaustive
+adjudication, machine-checking) are not the strengths that have moved
+this frontier; the missing ingredient has not been generated internally.
+
+STANDING RULES ADOPTED: (1) every constant states its quantifier
+(typical vs worst — two reasoner errors shared this cause); (2) memory
+estimates, not just time, before any background launch (two OOM kills
+shared this cause); (3) briefs give file:line pointers to committed
+conventions; (4) literature-retrieval discipline: before any external
+sweep, grep notes/ first — the corpus outran its own retrieval once and
+lost a lever for eleven rounds.
