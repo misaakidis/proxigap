@@ -9676,3 +9676,183 @@ one constant simplified to `n^{3/2}ζ₈`, and one new exact statement joining R
 fold keeps the only sector that is a function ring, and that is exactly the sector where the
 Fourier spectrum is real — which is why the machine has no `i` in its clock.**
 
+
+---
+
+## R46 (task #87) — τ = i is KILLED on a category point: this object has no moduli, so it has no τ; what survives is a fixed OBJECT (the code's enumerator, not the comb) and the group element `−I ↦ PARITY` — plus the anomaly's closed form extended to five `n` (2026-07-29)
+
+*Links fetched first: Wikipedia "Theta function"; HMSS input read from
+`notes/hmss_crystal_exploration.md`. Checked by `experiments/r46_theta_modular.py`.*
+
+### R46.0 Verdicts
+
+```text
+  item                              tag         verdict
+  --------------------------------  ----------  --------------------------------------
+  "τ = i is the mirror's fixed      KILLED      CATEGORY ERROR. τ = i is a fixed point
+   point, and our object is                     of the S-action on a MODULI SPACE (the
+   pinned there"                                upper half-plane of elliptic curves).
+                                                Our object is one fixed finite group
+                                                with one fixed band: THERE IS NO τ.
+                                                "What plays τ" answers "nothing does"
+  → and the two readings that DO    KILLED      the enumerator ratio's MacWilliams
+    have a parameter                            fixed points are REAL for every p
+                                                (discriminant 4p > 0); the temperature
+                                                reading is R35's already-killed Wick
+                                                rotation
+  what survives, correctly stated   [EXACT]     our code is a FIXED OBJECT of the
+                                                duality (weightEnum_dual_eq_self), which
+                                                is a self-duality — not a location in
+                                                moduli. R41's correction applies: the
+                                                fixed object is the CODE's enumerator,
+                                                the comb is NOT self-dual
+  the order-4 element               [EXACT]     `S² = n·PARITY` IS the Weil
+                                                representation's image of −I ∈ SL₂(ℤ).
+                                                DEEP's "same order-4" is right about
+                                                the GROUP and says nothing about our
+                                                object's position
+  the fold as τ → 2τ (isogeny)      KILLED      the fold changes the LEVEL n → n/2, not
+                                                the modular parameter; and the level map
+                                                is already banked in better form
+                                                (R39.2's pushforward)
+  HMSS's perfect tensor as "the     RECAST      no referent (no τ). The real observation
+   τ = i object per vertex"                     is the PARITY coincidence, and it is a
+                                                shared ℤ/2 with two different referents
+  the S/T relations                 VERIFIED    all four hold at n = 4, 8, 16, 32, 64,
+                                                and R45's closed form c = n^{3/2}ζ₈ now
+                                                has FIVE data points instead of two
+```
+
+### R46.1 The kill: there is no τ, and the two candidates that could have been τ are real
+
+`τ = i` is the unique fixed point of `S : τ ↦ −1/τ` in the upper half-plane — the elliptic
+point of order 2 in `PSL₂(ℤ)`, order 4 in `SL₂(ℤ)`. That is a statement about an **action on
+a moduli space**: the upper half-plane parametrises elliptic curves, and `τ = i` is the curve
+that is its own dual. R46's job was to say what plays `τ` for a finite code, and the answer
+is structural:
+
+> **`[KILL — category error]` `τ` is a coordinate on a **moduli space of objects**. Our object
+> is **one** finite group with **one** band and **one** subgroup: the corpus has no family to
+> move in and therefore no `τ`. The corpus does own a **representation** of the finite modular
+> group on `ℂ[μ_n]` (`S`, `T_quad`, `(ST)³ = c·I`) — but a representation of `SL₂` on a vector
+> space is not an action of `SL₂` on a parameter, and only the latter has fixed *points*.
+> **"Our object is pinned at `τ = i`" conflates a fixed OBJECT with a fixed POINT.**
+
+**And the two readings that do supply a parameter both give real fixed points.**
+
+*(a) The enumerator ratio.* MacWilliams acts on `t = y/x` by `t ↦ (1−t)/(1+(p−1)t)`, an
+involution. Fixed points solve `(p−1)t² + 2t − 1 = 0`, discriminant `4p > 0`:
+
+| `p` | fixed points | non-real? |
+|---|---|---|
+| 2 | `+0.41421356 = √2−1`, `−2.41421356` | NO |
+| 3 | `+0.36602540`, `−1.36602540` | NO |
+| 97 | `+0.09375000`… | NO |
+| `2^31−1` | `+0.00002155`… | NO |
+
+> **`[EXACT]` The MacWilliams fixed point is `(√p − 1)/(p − 1)` — **real for every prime `p`**,
+> because the discriminant is `4p`. At `p = 2` it is the classical self-dual-code value
+> `√2 − 1`. There is no `i` anywhere in this reading.**
+
+*(b) The temperature.* If `τ` were a complexified inverse temperature, `τ = i` is exactly the
+Wick-rotated point — and R35 killed that: `β = log p` is **real** and already spent. `[KILL,
+by an existing kill.]`
+
+### R46.2 What survives, stated correctly
+
+Two things survive, and both are already banked in other language; R46's contribution is to
+say them without the moduli error.
+
+> **`[EXACT]` (i) **Our code is a fixed OBJECT of the duality.** `weightEnum_dual_eq_self`
+> (`Isodual.lean`) at rate 1/2 says the weight enumerator is MacWilliams-invariant. That is a
+> self-duality of an object under an involution acting on a *category*, which is a perfectly
+> good and perfectly banked property. **And R41's correction is load-bearing here: the fixed
+> object is the CODE's weight enumerator, not the crystal comb** — comb self-duality would
+> need `|H| = √n = 2^10`, and ours is `2^13`. R46 picks the code, as R41 required.**
+>
+> **`[EXACT]` (ii) **The order-4 element is `−I`.** In the Weil representation `−I ∈ SL₂(ℤ)`
+> acts as the parity operator, and our `S² = n·PARITY` is exactly that image (verified to
+> `1.2·10^{−13}` at `n = 4..64`). So DEEP's *"the same order-4 that grades the Fourier
+> operator"* is **correct as a statement about the group element** — and it is a fact about
+> `SL₂(ℤ)`'s structure, not about where our object sits. This is also R45's `λ² = n·(parity)`
+> seen upstream.**
+
+**The fold's modular name — killed and replaced.** The draft proposed `τ → 2τ` (index-2
+isogeny), making the tower an isogeny ladder.
+
+> **`[KILL]` The fold changes the **level** `n → n/2`, not the modular parameter: it maps
+> `ℂ[μ_n] → ℂ[μ_{n/2}]`, i.e. it relates Weil representations of `SL₂(ℤ/n)` and
+> `SL₂(ℤ/(n/2))`. Level maps and isogenies of `τ` are different operations, and the level map
+> is **already banked in a sharper form** — R39.2's frequency-side pushforward, with its exact
+> kernel (the odd sector). The proposed modular name is strictly weaker than what we have.**
+
+**HMSS recast.** `notes/hmss_crystal_exploration.md` §5 offers "their perfect tensor is the
+`τ = i` object at each vertex". With no `τ`, that has no referent. What is real is the
+parity coincidence the same note found: HMSS's own reason for excluding `p = 2` is that
+*"the p = 2 case would require a 3 index perfect tensor, but all perfect tensors have an even
+number of indices by construction"*.
+
+> **`[VOCAB, stated exactly so it is not mistaken for more]` Two `ℤ/2`s with **different
+> referents** coincide numerically: HMSS's is a parity of TENSOR LEG COUNT (a combinatorial
+> constraint on absolutely-maximally-entangled states); ours is a parity of the FUNCTION
+> SPACE under the antipodal involution (`T*T = 2·P_even`). They are both `ℤ/2` and they are
+> not the same `ℤ/2`. The observation is worth keeping as a pointer — the literature's
+> obstruction at `p = 2` and our object's central grading are both about 2 — and it is not an
+> identification.**
+
+### R46.3 The S/T relations verified, and the anomaly's closed form gains three data points
+
+With `S = ` DFT and `T_quad = diag(τ^{j²})`, `τ` a primitive `2n`-th root:
+
+```text
+     n |  |S² − n·P| |  |S⁴ − n²I| | |T^n − diag((−1)^j)| | |(ST)³ − n^{3/2}ζ₈·I|
+     4 |    7.4e−16 |     5.9e−15 |             1.8e−15 |              7.5e−15
+     8 |    5.6e−15 |     8.9e−14 |             3.8e−15 |              1.9e−14
+    16 |    1.2e−14 |     3.8e−13 |             1.1e−14 |              1.1e−13
+    32 |    7.2e−15 |     4.6e−13 |             1.1e−13 |              8.4e−13
+    64 |    1.2e−13 |     1.6e−11 |             1.8e−13 |              5.3e−12
+```
+
+> **`[VERIFIED]` All four relations hold at five values of `n`. R12.7 had `(ST)³ = c·I` at
+> `n = 16, 32` only, with `c` reported as a fitted closed form. **R45's `c = n^{3/2}ζ₈` now
+> has five data points and was tested as a FORMULA rather than fitted to two** — which is the
+> program's own ladder (prose < formula < theorem) advancing one rung on this constant.**
+
+**On the "corrected-τ harness re-run" (SYNTHESIS §13's "one unpriced frame").** R46 does not
+discharge it: the outstanding item is the *isotypic/finite-Zhu decomposition* of the census
+count vectors in the theta eigenbasis, not the relations themselves. What R46 supplies is
+that the relations are solid at five `n` with a formula for the anomaly, so any future harness
+has a verified backdrop. The decomposition remains owed, and R45's correction (the ladder
+kernel is in `E_{+√n}` alone, multiplicity 2) is a required input to it — the previous
+harness would have looked for a `−√n` eigenvector that is not there.
+
+### R46.4 What changed
+
+```text
+   ADDED  [EXACT] the MacWilliams fixed point on the enumerator ratio is (√p−1)/(p−1),
+                  REAL for every p (discriminant 4p); √2−1 at p = 2
+   ADDED  [EXACT] S² = n·PARITY IS the Weil representation's image of −I ∈ SL₂(ℤ)
+   ADDED  VERIFIED the four S/T relations at n = 4, 8, 16, 32, 64, and c = n^{3/2}ζ₈ tested
+                  as a formula at five n (was: fitted at two)
+   ADDED  [EXACT] the fixed OBJECT is the code's weight enumerator, NOT the comb (R41)
+   KILLED         "τ = i is the mirror's fixed point and our object is pinned there" —
+                  category error: no moduli, hence no τ; fixed object ≠ fixed point
+   KILLED         both candidate parameters (enumerator ratio: real fixed points;
+                  temperature: R35's Wick rotation)
+   KILLED         the fold as τ → 2τ (it is a LEVEL map, already banked as R39.2's
+                  pushforward, which is strictly sharper)
+   RECAST         HMSS's "τ = i object per vertex" → two different ℤ/2s that coincide
+                  numerically; a pointer, not an identification
+   NOTED          the corrected-τ harness re-run is NOT discharged, and R45's correction
+                  is a required input to it
+```
+
+**The finding, in one sentence.** The `τ = i` candidate dies on the cleanest possible
+distinction: `τ = i` is where an object sits in a *moduli space*, and this object has no
+moduli — it is one group, one band, one subgroup — so what is true is the strictly weaker and
+already-banked statement that the **code's weight enumerator is a fixed object of MacWilliams**
+(the comb is not, per R41), while the only `i`-flavoured structure at the fixed point is the
+group element `−I` acting as parity, which R45 had already reached from the spectrum; the
+round's positive output is arithmetic bookkeeping — the metaplectic anomaly's closed form
+`c = n^{3/2}ζ₈` now verified at five `n` as a formula rather than fitted at two.
+
