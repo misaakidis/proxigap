@@ -4435,3 +4435,168 @@ killers, is the right one — 20/20 versus 0/5), or `harith` needs an input that
 neither a size nor a count. **Recommendation: stop refining R15; the `prize_of_pairSep`
 input should be sought in the counting frame, where R13's criterion already has
 the correct predictive record and its own gate status is the open question.**
+
+---
+
+## R17 — the counting frame: gate verdicts per technique, and the LP is the live one
+
+*Adjudicates R16's closing question. Verdict: **the counting frame is UNGATED for
+three of five techniques, and the one with the right mechanism is already in the
+repo — Delsarte LP.** Slice rank is ungated but circular; Stepanov/Weil is gated
+by the same 108 bits; the decisive uncomputed number is the LP bound's
+`r`-dependence.*
+
+### R17.1 What exactly is the object, and the minimal statement [three tiers]
+
+Mod `p`, the syndrome condition is **linear in the indicator vector**, and the
+band is `q` *consecutive* powers, so for `c = 1_A − 1_B ∈ {−1,0,1}^{ℤ/n}` and
+`g` the image of `ζ`:
+
+```text
+        c(g^r) = 0 for r = 1..q     ⟺     G(Y) := ∏_{r=1}^{q}(Y − g^r)  ∣  c(Y)  in F_p[Y].
+```
+
+So the counting-frame object is completely concrete:
+
+> **`𝒩 := #{ b ∈ F_p[Y]_{<n−q} : every coefficient of G·b lies in {−1,0,1} }`**
+> — the **ternary codewords of the `[n, n−q, q+1]` GRS code**, i.e. bounded-coefficient
+> multiples of one fixed polynomial over `F_p`. Annealed value `3^n/p^q = 2^{613 378}`,
+> and since `∑_t C(n,t)C(n−t,t) = 3^n` **exactly**, this is precisely R13's global
+> criterion summed over `t`, whose largest single term is R13's `2^{613 357}`. ✓
+> (The identity is the cleanest confirmation that R13's row-simultaneity model and
+> the polynomial-divisibility picture are the same count.)
+
+Three tiers of statement, in increasing weakness:
+
+```text
+   (H) harith :  N_sp(M) = 0 for every M                     — precision: EXACT ZERO
+   (P) prize  :  N_sp(M) ≤ 2^128 − C(127,63) ≈ 2^127.9        — precision: 4 bits over truth
+   (D) rooted :  D_max ≤ 2^127                                — R14.7's object
+```
+
+**(P) ⟺ (D) within one bit**, by R14.1 (`D_max ≥ (2t/n)Λ`, `2t*/n = 0.499969`) —
+so R14.7's rooted target and the fibre bound are *the same statement*, confirming
+the brief's guess. And **(H) is strictly stronger than needed**: `Anchored.lean`
+spends its factor-16 slack proving `(H) ⟹ Λ_max = C(127,63)+1`, whereas `(P)`
+tolerates up to `2^127.9` sporadic partners at the worst anchor. **Recommendation:
+target (P), not (H).** Chasing `harith` is chasing an exact-zero statement when a
+4-bit-slack statement suffices.
+
+### R17.2 The gate, per technique [the round's deliverable]
+
+R11.0's gate: `|μ_n| = 2^20 = p^{0.078}`, versus `√p = p^{0.5}`. Restated as an
+exponent, **every technique whose output is "main term ± p^{θ}" is vacuous unless
+the subgroup exponent exceeds `θ`; ours is `0.078`.**
+
+| technique | mechanism | gated? | reason |
+|---|---|---|---|
+| **Weil / Deligne, character sums** | `√p` cancellation | **GATED** | needs subgroup exponent `≥ 0.5`; have `0.078`; deficit `108` bits |
+| **Stepanov** | auxiliary polynomial vanishing to high order | **GATED** | it is how Weil is *proved*; the degree budget is set by `p`, so the output has the same `p^{1/2}` shape. Subgroup versions (Heath-Brown–Konyagin, Burgess) need exponent `≥ 0.25`; have `0.078`. **Deficit `0.172` in the exponent** |
+| **Combinatorial Nullstellensatz / Chevalley–Warning** | degree count | **UNGATED** | but *structurally inapplicable*: the system is **linear** in the indicators, so `Σdeg = q = 4096 < n`, and CW yields only "`p ∣ #F_p^n`-solutions", trivially true for a linear system, and silent on `{−1,0,1}`-solutions. CN proves non-vanishing, not upper bounds on counts |
+| **CLP / slice rank** | tensor rank | **UNGATED** | `p` enters only through a monomial count; the 108-bit logic does not apply. But circular — see R17.3 |
+| **Delsarte LP / Hoffman ratio** | duality on the association scheme | **UNGATED** | eigenvalue/duality argument; no point count, no `p`. **This is the one with the right mechanism** — see R17.4 |
+
+> **Headline: the counting frame is ungated for three of five techniques.** The
+> gate is specific to `√p`-cancellation technology, and R16's retirement of the
+> archimedean frame plus R17's ungating of the LP frame means **the program's
+> remaining live surface has no gate on it at all.**
+
+### R17.3 Slice rank: ungated, and circular as posed [WALL, with the exact reason]
+
+CLP's engine is: for a set `A` with **no** nontrivial solutions, the tensor
+`1[x+y+z=0]` restricted to `A×A×A` is **diagonal**, so its slice rank is `|A|`;
+low degree of the defining polynomial then caps that rank.
+
+**Our fibre is the exact opposite.** Every pair in a fibre *is* a solution, so
+the restricted tensor is **all-ones**, whose slice rank is `1`. The mechanism
+bounds independent sets; we need to bound a **clique**.
+
+And the diagonal version is circular: the slice rank of the diagonal tensor
+supported on the fibre *is* `|Λ|`, so "slice rank `≤ B`" is the conclusion, not a
+hypothesis. Producing the low-degree polynomial certificate that forces it is
+exactly producing rigidity — `Anchored.lean`'s `fullBlocks` injection is that
+certificate, and it needs `RigidPair`.
+
+> **Verdict: do not spec the toy tensor computation.** Its answer is known in
+> advance — the tensor on a fibre is all-ones (rank 1) and the diagonal tensor
+> has rank `|Λ|`. Neither is informative. **Slice rank is ungated and empty here,
+> and the reason is the clique/independent-set duality, not a size obstruction.**
+
+### R17.4 Delsarte LP is the right family — and the repo already has it half-done [LIVE]
+
+Bounding cliques whose differences lie in a prescribed set is **exactly** the
+Delsarte LP / Hoffman-ratio problem on the Johnson scheme, and `notes/delsarte_lp.md`
+already did the `r = 2` case:
+
+```text
+   PROVED (Delsarte, given the spectrum): a constant-weight code in J(n,m) whose
+   nonzero distance classes lie in d0·ℤ has size ≤ 2n−2  when r = min(m,n−m)/d0 = 2.
+   Tight: construction attains it in 5/5 cells.
+
+   MEASURED robustness:  LP(ε) ≈ (2n−2)·(1 + 0.47ε)   — degrades LINEARLY in the
+   sporadic inner-distribution mass ε, and NEVER goes vacuous (ε up to 65536).
+```
+
+Two things follow that the note could not yet see.
+
+**(a) The LP hypothesis is `(P)`-shaped, not `(H)`-shaped.** It needs a *bound on
+sporadic mass*, not its vanishing — precisely the tier the prize actually needs.
+The note's own conclusion "`ε = poly(n) ⟹ Λ_max ≤ poly(n)`" is far stronger than
+required: at the prize we may spend the whole `2^128` budget.
+
+**(b) The decisive number is the `r`-dependence, and it is uncomputed.** The
+`2n−2` bound is the `r = 2` case. At the prize
+
+```text
+        r = min(m̄, n−m̄)/d0(q) = 520192/8192 = 63.5 ,   B = n/d0 = 128 ,
+        truth (under rigidity) = C(127,63) = 2^123.171 ,   budget 2^128 .
+```
+
+At `r = 2` the LP overshoots the truth by `30/6 = 5×` (`n=16, m=8, d0=4`). **If
+the overshoot at `r = 63` is below `2^{4.83} = 28.4×`, the LP closes the prize
+with no rigidity hypothesis at all.** That is a finite, ungated, decidable linear
+program.
+
+> **SPEC FOR THE BUILDER (highest value available in this frame).** Compute the
+> Delsarte LP bound for `J(n,m)` with nonzero distance classes restricted to
+> `d0·ℤ`, as a function of `r = min(m,n−m)/d0`, for `r = 2,3,4,6,8,…` at the
+> smallest `n` that realises each `r` (e.g. `d0 = 4`, `m = 4r`, `n = 8r`).
+> Report `LP(r) / C(2r−1, r)` — the overshoot over the block truth. **Two outcomes,
+> both decisive:** if the overshoot is bounded (or grows slower than `2^{4.83}`
+> out to `r = 63`), the LP is a candidate proof of the prize; if it grows like
+> `2^{Θ(r)}`, the LP frame joins the retired list and the reason is recorded.
+> Second deliverable: re-measure `LP(ε)`'s linear-degradation constant at `r > 2`
+> — the `0.47` is an `r = 2` measurement and the prize needs `ε ≤ (2^128/LP(63) − 1)/κ_r`.
+
+### R17.5 Falsifiers [checked]
+
+Any unconditional bound must be `≥` the achieved ceiling. The census establishes
+`Λ_max = C(B, j)` at pure-block fibres and `C(B−1, j)+1` on the anchored branch
+(20/20). Checks:
+
+* **LP at `r=2`:** bound `30`, achieved `6` — bound `≥` truth ✓, and the
+  attaining construction has size `30`, so the LP is *tight for the scheme* and
+  cannot be improved by spectrum alone (`delsarte_lp.md` §3.2). Consistent.
+* **The 540 rung-2 deficiencies and the 89 pairSep witnesses** are non-block
+  configurations, i.e. exactly the `ε > 0` regime. They do **not** falsify the LP
+  route — they set its input: `ε` measured `0` for extremal fibres at `A ≪ 1`
+  (the arithmetic regime, which is the prize's regime by R13), and `4.5, 28.4`
+  when `A ≫ 1` (the dense regime, not the prize's). **The measured `ε = 0` in the
+  prize's own regime is the strongest available evidence for the LP route.**
+* **Any claimed `𝒩`-bound must exceed `3^n/p^q = 2^{613 396}` globally** (R13),
+  since that many ternary codewords exist annealed. A bound below that is
+  refuted on arrival.
+
+### R17.6 Net
+
+1. **Gate verdicts:** Weil/Stepanov **GATED** (exponent `0.078` vs `0.25–0.5`);
+   Nullstellensatz/CW **ungated but inapplicable** (system is linear);
+   CLP/slice rank **ungated but circular** (clique vs independent set — do not
+   compute the toy); **Delsarte LP ungated and live**.
+2. **Minimal statement:** target `(P)` — `N_sp(M) ≤ 2^127.9` — not `harith`.
+   `(P) ⟺ (D)` within one bit; `harith` is 4 bits stronger than the prize needs.
+3. **The concrete object** is `𝒩`, the ternary codewords of a `[n, n−q, q+1]` GRS
+   code, i.e. bounded-coefficient multiples of `G(Y) = ∏_{r≤q}(Y−g^r)` over `F_p`.
+4. **The live number** is the Delsarte LP's `r`-dependence, uncomputed, finite,
+   and decidable. **It is the only remaining candidate for an unconditional proof
+   of the ceiling, and it carries no gate.**

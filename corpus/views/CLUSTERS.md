@@ -119,10 +119,10 @@ mindmap
       (unclustered)
         ■ ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM
         ■ ANCHORED.TWOBRANCH.THM
+        ▨ COUNTING.FRAME.UNGATED.LP.LIVE
         ■ GALOIS.BAND.ORBIT.UNGATED
         ▨ R15.CONFIRMED.FIRST.CONTACT
         ■ RIGIDITY.BRIDGE.THM
-        ▨ TIGHT.ESTIMATE.WALL.MODE12
     the bridge
       compressor reading
         ✗ OBJ.SIGMA.HASH
@@ -220,7 +220,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM`, `GALOIS.BAND.ORBIT.UNGATED`, `VACUUM.CRYSTAL.CHAR0.THM`, `R15.CONFIRMED.FIRST.CONTACT`, `TIGHT.ESTIMATE.WALL.MODE12` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/RigidityBridge.lean`, `Proxigap/univ/Vacuum.lean` | `experiments/r15_galois_multiplicity.py`, `experiments/r16_flatness_audit.py` |
+| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM`, `GALOIS.BAND.ORBIT.UNGATED`, `VACUUM.CRYSTAL.CHAR0.THM`, `R15.CONFIRMED.FIRST.CONTACT`, `TIGHT.ESTIMATE.WALL.MODE12`, `COUNTING.FRAME.UNGATED.LP.LIVE` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/RigidityBridge.lean`, `Proxigap/univ/Vacuum.lean` | `experiments/r15_galois_multiplicity.py`, `experiments/r16_flatness_audit.py` |
 
 ### the bridge
 
