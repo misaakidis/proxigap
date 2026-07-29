@@ -2363,3 +2363,72 @@ won by a 2-pair sporadic fibre** — the phenomenon survives, the sentence did n
 And the largest `Λ_max` excursion ever measured (`v6_q2_t4`, ratio `2.133`) consumes
 **22.5% of the 4.829-bit sliver** — the record excursion spends under a quarter of
 the prize's own latent heat.
+
+---
+
+## Inside the holographic machine (2026-07-29, orchestrator synthesis; univ/ items marked pending review)
+
+A parallel session contributed `Proxigap/univ/` — a boundary Hamiltonian
+(`H(M) = Σ_{r≤q} ‖p_r(M)‖²`, vacuum sector = crystal, a theorem in char 0 and
+*the prize itself* in char p) and a bulk/radial Hamiltonian (the fold step's
+loss, with an exact conservation law `capacity = agr + BulkHamiltonian`).
+That directory is under formal review (task #73) — it was written without a
+toolchain and is not yet accepted. But its *frame* lets the results this
+session has already machine-checked be read as a single picture of what
+happens inside the machine. Every numbered item below is proven or measured
+in Domain/, independent of the review outcome.
+
+**1. The radial direction is real, and radial evolution is dissipative, not
+unitary.** The bulk coordinate is the 2-adic fold tower `n → n/2 → … → 1`
+(20 shells). R35 proved the fold is a **partial isometry**: `T*T = 2·P_even`,
+kernel exactly the odd (anti-symmetric) half, singular values `√2` and `0` in
+equal measure. Each radial step keeps the symmetric sector and *discards* the
+anti-symmetric one — the bulk runs a projection cascade, a heat semigroup,
+not a Schrödinger evolution. This is the exact answer to the earlier
+"anti-symmetry" question: anti-symmetry is what the machine spends. What
+survives all 20 shells losslessly is exactly the stationary sector — and
+`crystal_eq_stationary` says that sector IS the crystal.
+
+**2. The bulk interior is empty; the content sits at the innermost shell.**
+R21/FoldTrans (`annealed_twenty_not_lt`): the fold-transitivity ladder is
+degenerate — every rung is free except the last, because `2^20 = q·256`
+*exactly*. All the difficulty of the prize concentrates at the deepest
+radial step. In the holographic vocabulary: the machine has no bulk dynamics
+to speak of — it is horizon-dominated.
+
+**3. The radial ladder is Galois-rigid, and the open problem is one number
+per shell.** R36: `v₂(r)` — precisely the radial coordinate of row `r` — is
+a Galois invariant; the Galois action moves rows only *along* shells (odd
+twists), never *between* them. The 13 dyadic rows `r = 2^l, l = 0..12` are
+one representative per shell, and the machine-checked
+`dyadic_energy_audit_implies_orbit_rigid` (NormBound.lean) says: **harith,
+via this route, is exactly 13 numbers — one energy bound per radial shell.**
+The 2048 coprime rows are the angular modes: all Galois-equivalent to row 1,
+all carrying exactly row 1's energy (`rowEnergy_coprime`), all silent about
+the shells. The boundary shell `l = 0` is *proven* (row 1 fires by 0.033%);
+every deeper shell trades collision degeneracy `2^l` against multiplicity
+budget `M_l ≈ q/2^{l+1}` — the two move in lockstep, and R37 (in flight) is
+pricing whether the trade is exactly neutral or whether the whole wall
+lives in the top shell `l = 12`.
+
+**4. The boundary capacity equals the bulk budget, exactly, at the prize
+point.** The Schwarzschild identity `q·log₂p = 2^20 = n = 2φ(n)` has now
+appeared six times — most recently *inside* R15's budget as the requirement
+threshold `q·log₂p/(2φ(n)) = 1.0000` exactly. The machine is tuned so that
+what the boundary can store and what the bulk must pay are the same number.
+
+**5. The machine's registers are stabilizer states, and its addressing is
+invisible to Fourier sampling.** Stabilizer.lean (#67): the crystal comb is
+a stabilizer state of `⟨A^B, B^D⟩`, abelian *because* `D·B = n` — the chain
+condition is the commutation law of the machine's memory. And R35's HSP
+verdict: the band is the exact complement of the abelian-HSP measurement
+support (`R ∩ H^⊥ = ∅` — R33's admissibility criterion) — the rows where
+the open problem lives are precisely the rows a quantum Fourier measurement
+of the machine's state can never output.
+
+The one-sentence answer: **inside the holographic machine, a 20-shell
+dissipative cascade discards the anti-symmetric half of everything at every
+shell; its interior is dynamically empty, its registers are stabilizer
+states, its boundary and bulk budgets coincide exactly at the prize point —
+and the single open question is a 13-entry column of energies, one per
+shell, of which the outermost is proven and the rest are the wall.**
