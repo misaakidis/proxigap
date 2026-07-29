@@ -3367,3 +3367,19 @@ exact statement of how the geometric side constrains the arithmetic
 side; (iii) the place 2 is the notoriously wild case of the Hilbert
 symbol — and it is OUR ramified place, consistent with the whole
 program's experience that the difficulty concentrates at 2.
+
+## Seed queue addition (2026-07-29, sixth batch): u-invariant, Tsen, Morita, central simple algebras — the Brauer frame (user links, R58 / task #101)
+
+Continues R57's Hilbert symbol (quaternion algebras are its CSAs).
+Pre-registered (unbanked): THE WEYL ALGEBRA IS A CSA of degree n, and
+Stone–von Neumann is the statement that its Brauer class SPLITS
+(= M_n), with exists_intertwiner the explicit splitting — "quantum
+kinematics is realizable iff the Weyl Brauer class is trivial" (check
+the quantum-torus/Azumaya literature). Tsen/Wedderburn: Br(F_p) = 0
+via C₁/Chevalley–Warning — no quantum obstruction over the prize
+field, and Chevalley–Warning is itself a power-sum-vanishing statement
+(our territory; check for a band-condition link beyond vocabulary).
+u-invariant as an anisotropy threshold with the same SHAPE as
+d0(q) = 2q (zero-free up to u, forced zeros beyond; u(F_q) = 2,
+u(ℚ_2) = 4 — the wild place again larger). Morita: the aspect
+inventory as Morita philosophy; likely the batch's vocabulary member.
