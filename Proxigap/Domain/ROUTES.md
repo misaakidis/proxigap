@@ -6222,3 +6222,27 @@ two quantifier distinctions (single-instance, decide-vs-bound) that R12/R17/R22
 kept surfacing in other guises. **Fifth appearance of the quantifier discipline,
 and the first time it retires an entire proposed *upgrade* rather than a proposed
 *method*.**
+
+## R30 — the CRT-code literature closes clean (scanner, 2026-07-29)
+
+Both primary sources read in full (GRS STOC'99/IT-2000; GSS FOCS 2000).
+The map is exact and INVERTS one naive expectation: their moduli p_i
+correspond to our linear factors (X − ζ^a), and their √(log p_n/log p_1)
+penalty is purely the non-uniform-moduli artifact — GSS's optimal
+reweighting removes it, collapsing the threshold to t ≥ √(k(n+ε)) = the
+classical Johnson bound; OUR setting has uniform moduli by construction
+and gets that for free. Their list bounds are genuinely WORST-CASE — but
+only below the Johnson-type radius: the max-vs-mean question never
+arises in this literature because it never leaves the safe zone (the
+same reason our own Johnson-radius modules never needed the
+annealed/quenched distinction). NO beyond-Johnson result, conjecture,
+or attempt exists anywhere in the thread (Mandelbaum → GRS → Boneh →
+GSS) — the reasoner's pre-registered R29.4 prior ("no capacity-side
+transfer") is CONFIRMED, scored as stated. Technique inventory: lattice
+reduction (GRS; outside our taxonomy but ℤ-specific, likely
+non-transferable absent a concrete embedding) and the ideal-theoretic
+unification (GSS Appendix A: RS and CRT decoding as ONE algorithm over
+different base rings — sits exactly at our partial-CRT abstraction
+level; flagged for an optional follow-up read, not extracted). No
+character sums anywhere. The due-diligence item flagged twice
+(Gödel/Church round, UTM sweep) closes with a precise negative.
