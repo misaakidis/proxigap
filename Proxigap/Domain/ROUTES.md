@@ -13667,3 +13667,238 @@ under-axiomatisation, not undecidability), the 't Hooft mirror turns out asymmet
 by exhibition and ours *is* settled), and the Connes–Rovelli bridge is shown **impossible as named** —
 the fold is non-invertible at every level, so no modular flow can realize it — with a possible
 replacement target supplied: a crossed product by an endomorphism, carrying a KMS state at `β = log p`.
+
+
+---
+
+## R61 (task #106) — the provenance question is settled EXACTLY: R12's slack constant and the degenerate-branch equator sum are the SAME RATIONAL, because `C(128,64) = 2·C(127,64)` — plus three corrections to the surrounding claims (the 2-part is exact at only half the levels; the kernel-pinning interval is wrong; the Stirling correction is first-order, not exact) (2026-07-29)
+
+*Audit of DEEP's "The degenerate-branch sum sequence, and 16√π proved from the domain", with
+`Proxigap/Domain/Sliver.lean` (`SLIVER.RATIONAL.THM`) as the pinning input: the constant is the exact
+rational `2^129/C(128,64) = 28.4147…`, certified in `(28.4147, 28.4148)`, strictly above `16√π` by
+`0.196 %`. `Sliver.lean`'s own fence assigns the provenance question to this round: *"That R12's slack
+constant IS this number — rather than an independently fitted 28.4 that happens to agree to four
+digits — is a claim about how that constant was obtained, and belongs to R61's audit, not to Lean."*
+Arithmetic in `experiments/r61_sliver_provenance.py`.*
+
+### R61.0 Verdicts
+
+```text
+  item                              tag          verdict
+  --------------------------------  -----------  -----------------------------------------
+  "R12's slack constant IS          CONFIRMED,   YES, and EXACTLY — they are the SAME
+   2^129/C(128,64)"                 EXACTLY      RATIONAL, not two numbers agreeing to four
+   (the round's assigned question)                digits. R12's constant is
+                                                 2^128/C(127,64), and C(128,64) =
+                                                 2·C(127,64) because C(127,63) = C(127,64)
+                                                 (central entries of an ODD row) plus
+                                                 Pascal. One line
+  "the 2-part is exact at every      FALSE        √(2B) is rational — indeed a 2-power — iff
+   level (16 = √(2B) = 2^4)"                      2B = 2^{k+1} is a perfect square, i.e. iff
+                                                 k is ODD: B = 2, 8, 32, 128, 512. At
+                                                 B = 4, 16, 64 it carries an extra √2. The
+                                                 prize's B = 2^7 is one of the good levels,
+                                                 which is WHY the constant looks clean there
+  "the kernel-pinning of the         WRONG at     log₂(2S_B) ∈ [4,5] ⟺ B ∈ [41, 163]
+   sliver in [4,5] bits is the       the upper    approximately; among 2-powers exactly
+   statement B ∈ [64, 256]"          end          {64, 128}. At B = 256 the sliver is 5.327
+                                                 bits, outside [4,5]
+  "the finite-level correction is    OVERCLAIMED  the residual against 1 + 1/(4B) scales like
+   the first Stirling term exactly"               1/B² with a STABLE coefficient ≈ +0.031 at
+                                                 every level B = 8..1024, so the correction
+                                                 is 1 + 1/(4B) + Θ(1/B²). Six-digit agreement
+                                                 is not exactness
+  "the gap between the best          LITERAL,     sliver_bits(B) = ½ + ½log₂B + ½log₂π, so at
+   inductive constant 4 and the      and now      B = 128 the π-free term is ½ + 7/2 = 4
+   Gaussian π" (SYNTHESIS)           EXACT        EXACTLY and the gap is exactly
+                                                 ½log₂π = 0.825748 bits. The "4" and the "π"
+                                                 are the two summands of one closed form
+  "16√π proved from the domain"      SCOPED       the Wallis-limit reading survives with the
+                                                 corrections above; the honest headline is
+                                                 that the domain's rational equator sum
+                                                 BRACKETS its archimedean shadow from above,
+                                                 at ONE distinguished level, by 0.196 %
+```
+
+### R61.1 The assigned question, answered: it is an identity, not an agreement
+
+R12's slack constant is the ratio of the budget to the anchored maximum:
+`2^128 / C(127,64)` (SYNTHESIS §1: *"at the prize point this is `C(127,64) = 2^123.17` vs budget
+`2^128` — the 4.83-bit sliver"*). DEEP's candidate is the degenerate-branch equator sum
+`2·S_128 = 2^129 / C(128,64)`. Exactly:
+
+```text
+   C(127, 64) = 11975573020964041433067793888190275875
+   C(128, 64) = 23951146041928082866135587776380551750
+   C(128,64) = 2·C(127,64)                                          TRUE
+
+   2^128 / C(127,64) = 28.4147043591…
+   2^129 / C(128,64) = 28.4147043591…
+   EQUAL AS RATIONALS                                               TRUE
+```
+
+> **`[EXACT — the provenance question, settled]` **The two constants are the same rational number**,
+> and the proof is one line: `C(128,64) = C(127,64) + C(127,63)` by Pascal, and `C(127,63) = C(127,64)`
+> because `127 − 63 = 64` — the two central entries of an **odd** row are equal. Hence
+> `2^129/C(128,64) = 2^129/(2·C(127,64)) = 2^128/C(127,64)`.
+>
+> So the answer to *"is R12's `28.4` an independently fitted decimal that happens to agree to four
+> digits?"* is **no, and not even nearly**: there is nothing to agree, because there is one number.
+> The census's slack constant, the "latent heat" of `4.8286` bits, and the degenerate branch's equator
+> sum at `B = 128` are three names for `2^128/C(127,64)`. **`Sliver.lean` proved the mathematical half;
+> this closes the historical half, and the closure is an identity rather than a coincidence — which is
+> the strongest possible form of the answer.****
+
+**Why this matters beyond bookkeeping.** The corpus has a standing hazard of renaming (R57.3 found
+`p ≡ 1 mod n` with five names and one consequence). This is the opposite case and worth distinguishing:
+here the multiple names are **provably the same object**, so the naming is compression, not
+duplication. The distinction to carry: *renaming is a defect when the names have no consequence;
+identifying is a gain when the identification is a theorem.*
+
+### R61.2 Three corrections to the surrounding claims
+
+**(a) The 2-part is exact at HALF the levels, not every level.** DEEP: *"the 2-part is exact at every
+level (`16 = √(2B) = 2^4` from `B = 2^7`)"*.
+
+```text
+   B = 2^k :   2   4       8   16      32   64      128  256      512  1024
+   √(2B)   :   2   2√2     4   4√2      8   8√2      16   16√2     32   32√2
+   rational?  yes  no     yes   no     yes   no     yes    no     yes    no
+              (k odd)             (k even)
+```
+
+> **`[CORRECTION]` `√(2B)` is rational — indeed a **2-power** — exactly when `2B = 2^{k+1}` is a perfect
+> square, i.e. when `k = log₂B` is **odd**: `B = 2, 8, 32, 128, 512`. **The prize's `B = 128 = 2^7` is
+> one of the good levels, and that is precisely why the constant looks clean there** (`16 = √256`). At
+> `B = 4, 16, 64` the 2-part carries an extra `√2` and there is no `2^a√π` form at all.
+>
+> **Scope this imposes on R51.4.** R51.4's factorisation `16√π = 2^4·Γ(1/2)` — the mixed
+> place-2 × place-`∞` entry of the three-place taxonomy — is stated **at `B = 128`** and is correct
+> there; but it **does not generalise up the tower**, and any future use of "the constant factors by
+> place at every level" must be withdrawn. The taxonomy claim survives; its universality does not.**
+
+**(b) The kernel-pinning interval is wrong at the upper end.** DEEP: *"the kernel-pinning of the sliver
+in `[4,5]` bits is the statement `B ∈ [64, 256]`"*.
+
+```text
+   log₂(2S_B) :  B = 32 → 3.8370   64 → 4.3314   128 → 4.8286   256 → 5.3272   512 → 5.8265
+   in [4,5]   :        no              YES           YES            NO             no
+   continuum (2S_B ≈ √(2πB) ∈ [16,32]) :   B ∈ [40.7, 163.0]
+```
+
+> **`[CORRECTION]` At `B = 256` the sliver is `5.327` bits, outside `[4,5]`. The correct statement is
+> **`B ∈ [41, 163]` approximately, i.e. among 2-powers exactly `{64, 128}`.** The upper endpoint `256`
+> in the draft is off by a factor of ~1.6 in `B` — presumably read off the `2S_B` interval `[16,32]`
+> rather than solved for `B`. The *content* of the pinning claim survives and is in fact sharper: the
+> sliver lands in `[4,5]` bits at exactly **two** tower levels, one of which is the prize's.**
+
+**(c) The Stirling correction is first-order, not exact.** DEEP: *"the finite-level correction is the
+first Stirling term exactly — measured ratio `2S_128/(16√π) = 1.001955` vs `1 + 1/(4B) = 1.001953`"*.
+
+```text
+      B    2S_B/√(2πB)      1 + 1/(4B)       residual      residual · B²
+      8    1.0316609528    1.0312500000     4.110e−04        0.026301
+     32    1.0078418172    1.0078125000     2.932e−05        0.030021
+    128    1.0019550137    1.0019531250     1.889e−06        0.030944
+   1024    1.0002441704    1.0002441406     2.977e−08        0.031212
+```
+
+> **`[OVERCLAIMED]` The residual scales as `1/B²` with a **stable coefficient ≈ +0.031** across seven
+> levels, so the correction is `1 + 1/(4B) + Θ(1/B²)` — the first Stirling term **plus a measured
+> second-order term**, not "exactly" the first term. Six-digit agreement at one level is not
+> exactness, and the word must be replaced. (This is the same discipline R53 applied to the `Λ`-excess:
+> before calling an agreement exact, vary the level and look at the residual's scaling.) **The
+> qualitative claim survives intact — the finite value sits ABOVE its archimedean limit, and the sign
+> is fixed by the first Stirling term — which is what `Sliver.lean` actually certifies.****
+
+### R61.3 What the "inductive constant 4" is, exactly — and it is the round's second result
+
+SYNTHESIS §1 describes the sliver as *"the 4.83-bit sliver, kernel-pinned in [4,5] bits, whose value is
+the gap between the best inductive constant 4 and the Gaussian π"*. That sentence has always read as
+metaphor. It is not.
+
+```text
+   sliver_bits(B)  =  1 + ½log₂(πB/2)  =  ½ + ½log₂B + ½log₂π
+                                          └───┬────┘   └──┬──┘
+                                        the π-FREE term   ½log₂π = 0.825748
+
+   B = 64  : π-free 3.5000 , total 4.325748
+   B = 128 : π-free 4.0000 , total 4.825748          ← the π-free term is EXACTLY 4
+   B = 256 : π-free 4.5000 , total 5.325748
+```
+
+> **`[EXACT]` **At `B = 128` the π-free term is `½ + 7/2 = 4` exactly, and the gap to the full value is
+> exactly `½log₂π = 0.825748` bits.** So SYNTHESIS's sentence is literal: the "best inductive constant
+> 4" is the π-free summand `½ + ½log₂B` evaluated at the prize's `B`, and "the Gaussian π" is the other
+> summand. **The `4` is not a bound anyone proved and the `π` is not decoration — they are the two
+> terms of one closed form**, and the sliver is their sum.
+>
+> And the level-dependence closes the round's own loop: the π-free term is an **integer** exactly when
+> `½ + ½log₂B ∈ ℤ`, i.e. when `log₂B` is **odd** — `B = 2, 8, 32, 128, 512` — which is the **same set of
+> good levels as §R61.2(a)**, and for the same reason (`2B` a perfect square). So the two clean features
+> of the prize's level — a rational 2-part and an integral inductive constant — are one arithmetic fact
+> about `log₂B` being odd, not two.**
+
+### R61.4 What survives of "16√π proved from the domain"
+
+> **`[SCOPED]` The reading survives, with its universality removed. What is true and now pinned:
+> **at the distinguished level `B = 128`, the domain's own rational equator sum `2^128/C(127,64)`
+> brackets its archimedean shadow `16√π` from above by `0.196 %`, with the direction fixed by the first
+> Stirling term** (`Sliver.lean`, certified). What is not true: that the factorisation into a 2-power
+> times `√π` holds at every level (it holds at half of them), that the Stirling correction is exact
+> (it is first-order plus `Θ(1/B²)`), or that the `[4,5]`-bit window corresponds to `B ∈ [64,256]`
+> (it is `{64,128}` among 2-powers).
+>
+> **And the headline sentence should be the strong one, which is now a theorem rather than a slogan:**
+> the census's latent heat was never transcendental *and never fitted* — it is `log₂` of
+> `2^128/C(127,64)`, a single rational with three names, whose archimedean limit is `16√π` and whose
+> closed form is `½ + ½log₂B + ½log₂π` with the two summands being exactly the corpus's "inductive 4"
+> and "Gaussian π". The unresolved half is unchanged and is not arithmetic: **rigidity is still the
+> whole question, and everything after it is a Wallis product** (DEEP's own closing line, which this
+> round leaves standing).**
+
+### R61.5 What changed
+
+```text
+   ADDED  [EXACT — the assigned question] R12's slack constant 2^128/C(127,64) and the
+                  degenerate-branch equator sum 2^129/C(128,64) are the SAME RATIONAL, because
+                  C(128,64) = 2·C(127,64) (Pascal + C(127,63) = C(127,64), the central entries
+                  of an odd row). Provenance settled by an identity, not an agreement:
+                  28.4147043591… with the 38-digit binomials exhibited
+   ADDED  [EXACT] sliver_bits(B) = ½ + ½log₂B + ½log₂π, so at B = 128 the π-free term is
+                  EXACTLY 4 and the gap is EXACTLY ½log₂π = 0.825748 — SYNTHESIS's "the gap
+                  between the best inductive constant 4 and the Gaussian π" is literal, and the
+                  two are summands of one closed form
+   ADDED  [EXACT] the prize level's two clean features are ONE fact: the 2-part is a 2-power and
+                  the inductive constant is an integer exactly when log₂B is ODD
+                  (B = 2, 8, 32, 128, 512)
+   CORRECTED      "the 2-part is exact at every level" → at HALF the levels (√(2B) rational iff
+                  2B is a perfect square iff log₂B odd). R51.4's 16√π = 2^4·Γ(1/2) is correct AT
+                  B = 128 and does NOT generalise up the tower — that scope must be carried
+   CORRECTED      "the kernel-pinning in [4,5] bits is B ∈ [64,256]" → B ∈ [41,163], i.e. among
+                  2-powers exactly {64, 128}; at B = 256 the sliver is 5.327 bits
+   CORRECTED      "the finite-level correction is the first Stirling term exactly" → first order
+                  PLUS a measured Θ(1/B²) residual with stable coefficient ≈ +0.031 across
+                  B = 8..1024. Six-digit agreement at one level is not exactness
+   SCOPED         "16√π proved from the domain": the bracket is certified at ONE distinguished
+                  level, by 0.196 %, with the sign fixed — the universality claims are withdrawn
+   NOTED  [METHOD] renaming vs identifying: R57.3's five names for p ≡ 1 mod n was a defect
+                  (names with no consequence); this round's three names for 2^128/C(127,64) is a
+                  gain (the identification is a theorem). The distinction is worth carrying
+```
+
+**The finding, in one sentence.** The question this round was assigned — whether the census's slack
+constant is genuinely the degenerate branch's equator sum or merely a decimal that agrees with it — is
+settled in the strongest available form: **they are the same rational number**, since
+`C(128,64) = 2·C(127,64)` by Pascal together with the equality of the two central entries of an odd
+row, so `2^129/C(128,64)` *is* `2^128/C(127,64) = 28.4147043591…` and there was never anything to
+agree; and the same audit turns SYNTHESIS's long-standing metaphor into arithmetic —
+`sliver_bits(B) = ½ + ½log₂B + ½log₂π`, so at `B = 128` the "best inductive constant 4" is exactly the
+`π`-free summand and "the Gaussian `π`" is exactly `½log₂π = 0.825748` bits — while three surrounding
+claims need repair: the 2-part is a clean 2-power at only **half** the tower levels (exactly when
+`log₂B` is odd, which is also exactly when the inductive constant is an integer — one fact, not two,
+and the prize sits on a good level), the `[4,5]`-bit window is `B ∈ [41,163]` rather than `[64,256]`,
+and the Stirling correction is first-order plus a measured `Θ(1/B²)` residual rather than exact — so
+what survives, now certified rather than asserted, is that **the domain's own rational sum brackets its
+archimedean shadow from above by `0.196 %` at one distinguished level**, and that the latent heat was
+never transcendental and never fitted.
