@@ -3108,3 +3108,56 @@ claim that the universe uses this prime — per R51, structure is
 p-universal (any member of the class gives the same crystal); the
 computation pins the CANONICAL representative (least element), nothing
 more.
+
+---
+
+## The fine-structure constant, and the validation program (2026-07-29, orchestrator draft for R54; the numerology firewall applies in full)
+
+The user asks: what is α in the model, toward using cosmological
+constants to VALIDATE the crystal model. The honest answer has three
+parts, and the first is a refusal that is itself a prediction.
+
+**1. The model does not produce 1/137.036 — and predicts that nothing
+fundamental should. [PREDICTION VIA FORM RESTRICTION]** Every
+dimensionless constant the model forces is of restricted arithmetic
+form: dyadic rationals (shell ratios, B/D/n), ratios involving log₂p
+(temperature/budget), and small closed-form algebraic-transcendental
+constants (16√π = √(256π)). The measured α⁻¹ = 137.035999… has no such
+form — and the model's verdict is that α is NOT fundamental: it is a
+dressed, running, IR quantity (which is also mainstream physics: α runs
+to ~1/127.9 at M_Z; 137 is an infrared accident). The model's bare U(1)
+coupling is forced: the elementary Weyl commutator phase **2π/n** — the
+coupling of one modulation quantum to one translation quantum, set by
+the domain size alone. What the model must NOT do is manufacture 137
+from combinations of its constants (4π³+π²+π ≈ 137.036 exists and is
+exactly the kind of numerology the firewall exists for — REJECTED
+pre-emptively).
+
+**2. What the model DOES validate about couplings: logarithmic running,
+for free. [STRUCTURAL ✓]** In the model the radial coordinate IS the
+logarithm of scale (shell k = k halvings). Any coupling that changes
+linearly per shell therefore runs LOGARITHMICALLY in scale — which is
+exactly QFT's one-loop behavior. The model does not choose this; it has
+no other option. One-loop log running is a structural consequence of
+time-as-v₂. [Priced: post-diction of known physics, but a forced one —
+the model could have failed it and does not.]
+
+**3. The validation table (R54 to assemble and price row by row).**
+Model-forced statements vs measurement:
+  (a) area law, boundary = 2 × radial ticks — ✓ compatible (known);
+  (b) Λ·S ≈ 1 forced by shared p — ✓ compatible (known coincidence);
+  (c) log running of couplings — ✓ compatible (known, forced);
+  (d) FORM RESTRICTION on fundamental constants (dyadic × log p ×
+      small algebraic) — the model's genuine falsifiable content: a
+      provably fundamental, provably non-running dimensionless constant
+      NOT of this form would break the model;
+  (e) the universe-prime instance (3·2^408+1, three spare shells) —
+      canonical existence ✓, no physical claim;
+  (f) KILLED/quarantined: any direct α numerology; the Λ-excess item
+      (R53, expected dead).
+The honest summary of validation status: the model post-dicts three
+structural facts it could have failed, forbids a class of constants,
+and predicts nothing quantitative it has not already priced as known.
+Genuine NEW validation requires a forced quantitative output that
+physics has measured and the model has not yet looked at — R54's job is
+to find one or to state cleanly that none exists at current depth.
