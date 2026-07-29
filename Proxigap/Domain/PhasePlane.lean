@@ -23,33 +23,56 @@ Everything here is small: unlike the prize instance (`C(127,64)`), the ceiling a
 the beyond-Johnson point is an explicit six-thousand-and-change, and every step of
 the block arithmetic is `decide`-able.  `blockParams_beyondJohnson` records it.
 
-## BREAK 1 — the archimedean norm bound is not a theorem
+## BREAK 1 — the archimedean norm bound: **proved at row 1, false at row 2**
 
-`orbit_rigid_of_norm_lt_split` fires on `hsize : |sepRes …| < p^{M k}`.  R22
-discharges this by the estimate
+`orbit_rigid_of_norm_lt_split` fires on `hsize : |sepRes …| < p^{M k}`, one
+condition per dyadic row `2^k ≤ q`.  R22 discharges all of them at once with
 
 ```text
-        |N(x_1)|  ≤  (2√t)^{φ(n)}          (Parseval / AM–GM over ℂ)
+        |N(x_r)|  ≤  (2√t)^{φ(n)}          (Parseval / AM–GM over ℂ)
 ```
 
-**That bound does not exist in the corpus.**  What exists is
-`HistogramStability.explicitBound`, which is a `Finset.sup` of the *actual*
-resultants over a family — a computed maximum, not an a-priori estimate.  There is
-no proved upper bound on `|sepRes n f|` in terms of `t` at all.
+`NormBound` now **proves that estimate — for `r = 1` only** and unconditionally:
+`natAbs_sepRes_expPoly_sq_le` gives `|sepRes n (Σ_A X^a − Σ_B X^b)|² ≤ (4t)^{φ(n)}`
+for any disjoint pair of `t`-sets in `range n` with `n ≤ 2φ(n)`.  Instantiated
+here, `sepRes_sq_lt_BJ` discharges `hsize` at the row that matters most, and
+`archBound_row_one_BJ` is the exact firing arithmetic:
 
-`NormBound.natAbs_sepRes_le_of_prod_le` now supplies the **algebraic half** — the
-exact identity `|sepRes n f| = ∏_u ‖f(u)‖` over `ℂ` — so the residue of BREAK 1 is
-purely analytic (Parseval + AM–GM on that product) with no algebra left in it.
-The break is **not** repaired: nothing here is yet unconditional.
+```text
+        (4t)^{φ(n)} = 1926024^{2^19} < 2^{10952192} = 2^{256·q}      [PROVED]
+```
 
-This is not a formality, because the region is *exactly* as wide as the sharpness
-of that bound.  With the crude bound `(2t)^{φ(n)}` in place of `(2√t)^{φ(n)}` the
-constant becomes `1 + log₂t ≈ 19.88` instead of `1 + ½log₂t ≈ 10.44`, and the
-firing condition `φ(n)·c < L·q/2` reads `10.4×10⁶ < 5.5×10⁶` — **false**.  So the
-crude bound does not merely weaken the region, it **empties it**: nothing fires,
-at any `δ`.  Formalizing `(2√t)^{φ(n)}` means the resultant-as-product-over-
-primitive-roots formula over `ℂ` plus Parseval, which is a real analytic module
-and is the single highest-value missing piece for this claim.
+with `t = m = 481506`, `φ(2^20) = 2^19`, `q = 42782` — a margin of **3584 bits
+out of 10,948,608**, i.e. `0.033%`.  R22's region is real, and it is that thin.
+
+### BREAK 1b — the twisted rows, and why they are a *new* break
+
+The `(4t)` energy is `Σ_j c_j² ≤ 2t` for the coefficient vector reduced mod
+`X^n − 1`.  At the twisted row `x_{2^k} = twistPoly f (2^k)` that reduction is
+`2^k`-to-one (`a ↦ 2^k·a mod n`), so the worst-case energy is `2^k·2t` and the
+constant is `1 + ½log₂t + k/2`, not `1 + ½log₂t`.  Equivalently
+`|sepRes n (twistPoly f 2^k)| = |sepRes (n/2^k) f|^{2^k}` is a *relative* norm and
+the subfield collides exponents — R16.2's "relative norms strictly lose",
+located.  The cost here is decisive and is machine-checked:
+
+```text
+        row 2:  (8t)^{φ(n)} = 3852048^{2^19} > 2^{256·q}            [PROVED]
+```
+
+(`archBound_row_two_fails_BJ`), and it fails by **516,608 bits**, against the
+3,584 bits row 1 had to spare — a factor of 144.  The criterion is exactly
+scale-invariant across rows *if* the energy stays `2t` (both sides of
+`φ(n/2^k)·c < (q/2^{k+1})·L` halve together), so the entire obstruction is the
+collision penalty, and it is `2^{18−k}·k` bits against `3584/2^k` available.
+
+`Rigidity15.dyadic_rows_of_orbit_rigid` needs the rows `2^l` for `l < L`, and at
+this point the block scale `D = 2^16` forces `L = 16` — every row from `2^0` to
+`2^15`.  So **BREAK 1 is repaired at `l = 0` and open for `1 ≤ l ≤ 15`**, and
+`fibre_le_beyondJohnson` does **not** become rigidity-free.  What would close it
+is a per-pair energy hypothesis (`Σ_j c_j² ≤ 2t` after reduction mod `n/2^l`),
+which is a genuine structural condition on the pair — and note its extremal
+case, `A` a union of full fibres, is exactly the block-structured/crystal case
+the conclusion is about.
 
 ## BREAK 2 — `Dictionary` gives fibre ≤ list, and the deliverable needs list ≤ fibre
 
@@ -82,18 +105,26 @@ a re-instantiation of one ceiling.
 
 * `blockParams_beyondJohnson` — the block arithmetic at the new point, including
   that `D ∤ m` so the anchored branch is forced (`Anchored`'s two-branch law);
+* `archBound_row_one_BJ` / `archBound_row_two_fails_BJ` — the firing arithmetic,
+  exact, with every explicit numeral under 2,700 bits (the `2`-power routing:
+  `x^{2^19} = (x^{128})^{4096}`, so no numeral tactic ever sees the full
+  10.9-million-bit quantity);
+* `sepRes_sq_lt_BJ` — BREAK 1's `hsize` discharged at row 1, unconditionally;
 * `fibre_le_beyondJohnson` — the composed ceiling **conditional on rigidity**:
   any fibre of subsets of the right shape has at most `C(15,7) = 6435` members;
 * `beyond_johnson_conditional` — the full chain with the two breaks named as
   hypotheses, so the shape of the missing work is explicit.
 
-**No unconditional beyond-Johnson claim is made.**  Standard axioms; zero `sorry`;
-no `native_decide`.
+**No unconditional beyond-Johnson claim is made**, and the verdict on
+"rigidity-free" is **no**: row 1 fires by 0.033% and row 2 fails by 4.7%.
+
+Standard axioms; zero `sorry`; no `native_decide`.
 
 *corpus: R22.3, R22.4 caveat 1, R15.4, `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`.*
 -/
 import Proxigap.Domain.Anchored
 import Proxigap.Domain.Dictionary
+import Proxigap.Domain.NormBound
 
 namespace Proxigap.Domain
 
@@ -133,6 +164,72 @@ theorem jBJ : mBJ / d0 qBJ = 7 := by
 theorem ceiling_BJ : Nat.choose ((2 ^ 20 / d0 qBJ) - 1) (mBJ / d0 qBJ) + 1 = 6436 := by
   rw [blockCount_BJ, jBJ]
   decide
+
+/-! ## The archimedean firing arithmetic
+
+`NormBound`'s `|sepRes|² ≤ (4t)^{φ(n)}` against `p^{q} ≈ 2^{256·q}`, at
+`(n, q, t) = (2^20, 42782, 481506)`.  The quantities compared are 10.9 million
+bits wide; the `2`-power routing `x^{2^19} = (x^{128})^{4096}` keeps every
+numeral a tactic actually evaluates under 2,700 bits. -/
+
+/-- `φ(2^20) = 2^19`, factored the way the routing consumes it. -/
+theorem totient_two_pow_twenty : Nat.totient (2 ^ 20) = 128 * 4096 := by
+  rw [Nat.totient_prime_pow Nat.prime_two (by norm_num)]
+  norm_num
+
+set_option exponentiation.threshold 4000 in
+/-- The row-1 comparison, scaled down by the exponent `4096`. -/
+theorem archBound_row_one_scaled : (1926024 : ℕ) ^ 128 < 2 ^ 2673 := by norm_num
+
+set_option exponentiation.threshold 4000 in
+/-- The row-2 comparison, scaled down by the exponent `4096` — the *failure*
+direction. -/
+theorem archBound_row_two_scaled : (2 : ℕ) ^ 2800 < 3852048 ^ 128 := by norm_num
+
+/-- **BREAK 1'S FIRING ARITHMETIC, ROW 1.**  `(4t)^{φ(n)} < 2^{256·q}` at the
+beyond-Johnson point: the archimedean bound clears the multiplicity budget, by
+3,584 bits out of 10,948,608. -/
+theorem archBound_row_one_BJ :
+    (4 * mBJ) ^ Nat.totient (2 ^ 20) < 2 ^ (256 * qBJ) := by
+  have h4 : 4 * mBJ = 1926024 := by norm_num [mBJ]
+  rw [h4, totient_two_pow_twenty, pow_mul]
+  calc ((1926024 : ℕ) ^ 128) ^ 4096
+      < ((2 : ℕ) ^ 2673) ^ 4096 := Nat.pow_lt_pow_left archBound_row_one_scaled (by norm_num)
+    _ = (2 : ℕ) ^ 10948608 := by rw [← pow_mul]
+    _ ≤ (2 : ℕ) ^ (256 * qBJ) := Nat.pow_le_pow_right (by norm_num) (by norm_num [qBJ])
+
+/-- **BREAK 1b, MACHINE-CHECKED.**  At the twisted row `2^1` the worst-case
+energy doubles, and `(8t)^{φ(n)} > 2^{256·q}`: the criterion *fails*, by 516,608
+bits.  The margin row 1 had was 3,584 — so the collision penalty overshoots by a
+factor of 144 already at the first twist, and there are fifteen of them. -/
+theorem archBound_row_two_fails_BJ :
+    2 ^ (256 * qBJ) < (8 * mBJ) ^ Nat.totient (2 ^ 20) := by
+  have h8 : 8 * mBJ = 3852048 := by norm_num [mBJ]
+  rw [h8, totient_two_pow_twenty, pow_mul]
+  calc (2 : ℕ) ^ (256 * qBJ)
+      ≤ (2 : ℕ) ^ 11468800 := Nat.pow_le_pow_right (by norm_num) (by norm_num [qBJ])
+    _ = ((2 : ℕ) ^ 2800) ^ 4096 := by rw [← pow_mul]
+    _ < ((3852048 : ℕ) ^ 128) ^ 4096 :=
+        Nat.pow_lt_pow_left archBound_row_two_scaled (by norm_num)
+
+/-- **BREAK 1, DISCHARGED AT ROW 1.**  For *every* disjoint pair of `t`-sets in
+`range (2^20)` with `t ≤ m = 481506`, the first-row separation resultant obeys
+
+```text
+        |sepRes (2^20) (Σ_A X^a − Σ_B X^b)|²  <  2^{256·q}
+```
+
+unconditionally — no rigidity, no primality, no `native_decide`.  This is the
+`hsize` input of `Rigidity15.orbit_rigid_of_mult_of_norm_lt` at `r = 1`, at R22's
+beyond-Johnson parameters. -/
+theorem sepRes_sq_lt_BJ {t : ℕ} {A B : Finset ℕ}
+    (hA : A ⊆ range (2 ^ 20)) (hB : B ⊆ range (2 ^ 20)) (hdisj : Disjoint A B)
+    (hcA : A.card = t) (hcB : B.card = t) (ht : t ≤ mBJ) :
+    (sepRes (2 ^ 20) (expPoly 1 A - expPoly 1 B)).natAbs ^ 2 < 2 ^ (256 * qBJ) := by
+  have hbound := natAbs_sepRes_expPoly_sq_le (n := 2 ^ 20) (t := t) (by norm_num) hA hB hdisj
+    hcA hcB (by rw [totient_two_pow_twenty]; norm_num)
+  exact lt_of_le_of_lt
+    (hbound.trans (Nat.pow_le_pow_left (by omega) _)) archBound_row_one_BJ
 
 /-- **THE ANCHORED CEILING AT THE NEW POINT, conditional on rigidity.**
 
