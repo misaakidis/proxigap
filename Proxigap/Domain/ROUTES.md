@@ -4814,3 +4814,31 @@ tighter relationship than the known implications suggest. Both (i) and
 (ii) are conditional on the same mechanism as the list side (annealed +
 rigidity; harith_line for the max-vs-mean gap) — statuses unchanged, but
 the object they attach to is now correct.
+
+### R19.0 Preliminary: the twisted-move anchor, and MCA looks crystal-free (reasoner, 2026-07-29)
+
+The line-side analogue of R12.1's anchor identity: anchoring at a bad γ₀,
+every other bad γ gives a disjoint pair with syndrome difference a
+prescribed MULTIPLE of the direction v = σ(f₂) — twisted moves, indexed
+by λ = γ − γ₀ (the naive weight-bound version is vacuous at the prize;
+the λ-indexing is what bites). Measured at n = 16, q = 3, t = 4: the
+λ = 0 fibre is EXACTLY the block count B(B−1) = 12 (both primes), while
+λ ≠ 0 fibres are structureless (mean 1.2–1.6, max 6–7 vs 12; the dense
+q = 2 control behaves as expected). Mechanistically right: telescoping
+lives at the ZERO syndrome; λv has no cyclotomic structure. CONSEQUENCE,
+upgrading R18.6 from arithmetic to structure: harith_line appears to be a
+PURE-GAS statement — the list challenge budgets annealed + crystal
+(123.17 of 128), the MCA challenge budgets annealed + log₂|F| with NO
+crystal term. The two challenges pay for different mechanisms; that is a
+better answer to the paper's §5 than the grid-step coincidence alone.
+
+**Decisive caveat, correctly flagged: v is ADVERSARY-CHOSEN.** The
+measurement used random v. A block-structured f₂ makes v crystalline and
+λv might inherit block structure for many λ, reviving a crystal term.
+The decisive experiment (queued to the builder): rerun with v = σ(f₂)
+for f₂ a union of μ_D-cosets and other structured choices, n = 16/32,
+p ≥ 193. Gas-level λ≠0 max ⟹ no-crystal reading holds; block orbits off
+zero ⟹ harith_line acquires a crystal term and the budget changes. Also
+noted: R15's equivariance transports to the line side only for
+Galois-stable v — the structured-v case and the equivariance-surviving
+case are the SAME case, a useful economy.
