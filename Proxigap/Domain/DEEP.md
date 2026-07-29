@@ -2517,3 +2517,16 @@ the caveat that our vacuum manifold is DISCRETE so only π₀ classifies, and
 the Frenkel/A<1 freeze-out as candidate defect confinement; topological
 string A/B twist joining R41's counting-vs-valuation item, GW-counts
 likely VOCAB.
+
+## Seed queue addition (2026-07-29, third batch): profinite ℤ̂, 2-adic solenoid, Pontryagin duality (user links, R43 / task #84)
+
+Links to fetch first: Wikipedia "Profinite integer", "Solenoid
+(mathematics) — p-adic solenoids", "Pontryagin duality". Queued behind
+R42. Pre-registered (unbanked): the comb duality H ↔ H^⊥ IS finite
+Pontryagin/annihilator duality — the open question is what the full frame
+adds: dual(ℤ₂) = Prüfer ℤ(2^∞) as the fold tower's two ends (inverse
+limit down, direct limit up); the 2-adic solenoid as the honest bulk
+completion of the holographic machine — and the dormant "tower
+fingerprint" item may find its consumer here; whether the (G,R,H)
+universal theory (§14 B1) wants to be stated over ℤ̂, making the chain
+condition a statement about its 2-adic factor.
