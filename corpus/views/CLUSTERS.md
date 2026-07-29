@@ -15,6 +15,8 @@ mindmap
         □ DEEP.BIRTHDAY.PREFACTOR
       metaplectic
         ■ STABILIZER.CRYSTAL.THM
+      rigidity15
+        ■ ROWENERGY.COPRIME.THM
     attack
       the fence
         ■ KKH.C6.GENERAL
@@ -167,6 +169,7 @@ mindmap
 |---|---|---|---|
 | (unclustered) | `LIST.RANDOMLIKE.CLOSES.EXACT`, `GCXK25.BRIDGE.DEAD.TWICE`, `MCA.LINEKERNEL.ONLY.ROUTE`, `GEOMETRY.DEFECT.FIRST.ORDER`, `DESCENT.DIVISOR.MONOTONE`, `UMIN.NOGO.COSET.CLASS`, `PTE.TWOPOWER.RIGIDITY`, `NOGLASS.DEFICIT.THIRTYTWO`, `QUANTIZATION.PROTECTS.WINDOW`, `FOLD.PROJECTION.MACHINE.CHECKED`, `MCA.REDUCES.TO.SHORTENED.LIST`, `O1.CENSUS.N32.CRYSTALLINE`, `BACKUP.STATISTICAL.PRIME.TRANSFER`, `BACKUP.TENSOR.EIGENCONFIG`, `FOLDCOUPLING.IS.CRYSTALLINITY`, `MCA.SUBJOHNSON.UNCONDITIONAL`, `ANTIPODAL.EXCESS.AT.CHANCE`, `ETALE.FRAME.EXPLANATORY`, `CHARACTER.PSD.DEAD.EIGENVECTOR`, `P2.TENSOR.CLOSED.EXTREME.RAY`, `R2.MDS128.ONE.RUNG`, `RUNG2.EXCESS.SMALLFIELD`, `OBJECT.SUBGROUP.GENERICITY`, `RUNG2.DECISION.ENGINE`, `RUNGTWO.CERTIFICATE.CHECKER`, `GDCEILING.COUNT.SENSE.126`, `SYZYGY.GAP.INVARIANT`, `RUNG2.MU16.CONDITIONAL.THM`, `RUNG2.FALSE.PRIZE.SCALE`, `DEEP.BIRTHDAY.PREFACTOR`, `THETA.PREFACTOR.REAL`, `GUERRA.DEAD.SIXTH.COSTUME`, `SAMPLING.CIRCLE.METHOD`, `R10.SPARSE.REGIME.EIGHTH`, `R11.OPINIONS.EV.REVIVAL`, `R12.ANCHOR.EXACT.RIGIDITY`, `SYNTHESIS.HANDOFF`, `CENSUS.LAPTOP.PARTIAL.V567` | `Proxigap/Domain/ClusterBound.lean`, `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/Fold.lean`, `Proxigap/Domain/FoldCoupling.lean`, `Proxigap/Domain/GDCeiling.lean`, `Proxigap/Domain/GENERICITY.md`, `Proxigap/Domain/OBJECT.md`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/RungTwo.lean`, `Proxigap/Domain/RungTwoComplete.lean`, `Proxigap/Domain/RungTwoRefute.lean`, `Proxigap/Domain/SYNTHESIS.md`, `Proxigap/Domain/SubJohnson.lean`, `experiments/character_psd.py`, `experiments/o1_fibre_census.py`, `experiments/results_pte_pair_census_laptop_partial_20260729.md`, `experiments/rung2_amplification.py`, `experiments/theta_prefactor.py` | — |
 | metaplectic | `STABILIZER.CRYSTAL.THM` | `Proxigap/Domain/Stabilizer.lean` | — |
+| rigidity15 | `ROWENERGY.COPRIME.THM` | `Proxigap/Domain/NormBound.lean` | — |
 
 ### attack
 

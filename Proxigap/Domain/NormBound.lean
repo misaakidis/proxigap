@@ -642,6 +642,94 @@ theorem rowEnergy_one {n t : ℕ} {A B : Finset ℕ} (hA : A ⊆ range n) (hB : 
   rw [rowEnergy, Finset.sum_congr rfl hpt, Finset.sum_add_distrib, hind A hA, hind B hB, hcA, hcB]
   ring
 
+/-! ### The coprime rows — expository, not quantitative
+
+Every row `r` with `gcd(r,n) = 1` has *exactly* row 1's energy, because
+`i ↦ r·i mod n` is then a bijection of `range n` and the coefficient multiset is
+merely permuted: the `2^k`-to-one collision degeneracy that breaks the twisted
+rows (`PhasePlane`'s BREAK 1b) is **arithmetically impossible** at `gcd = 1`.
+
+**This buys zero bits.**  Row 1 is itself a coprime row, so `rowEnergy_coprime`
+adds no information the row-1 estimate did not already have; it says the coprime
+rows are *all* as good as row 1, not that any of them is better.  The wall is at
+the rows with `gcd(r,n) > 1` — for `n` a `2`-power, the even ones — and this
+section is silent about those by construction.  It is recorded so that the
+`∀`-row hypothesis of `hsize_of_row_energies` can be discharged on the coprime
+part of the band without pretending the band is covered. -/
+
+/-- Multiplication by a unit is injective on residues below the modulus. -/
+theorem mul_mod_inj_of_coprime {n r : ℕ} (hcop : Nat.Coprime r n) {a i : ℕ}
+    (ha : a < n) (hi : i < n) (h : r * a % n = r * i % n) : a = i := by
+  have hmod : a ≡ i [MOD n] := Nat.ModEq.cancel_left_of_coprime hcop.symm h
+  have hmm : a % n = i % n := hmod
+  rwa [Nat.mod_eq_of_lt ha, Nat.mod_eq_of_lt hi] at hmm
+
+/-- **NO COLLISIONS AT `gcd = 1`.**  The row-`r` coefficient at `r·i mod n` is the
+row-1 coefficient at `i`: the exponent map merely permutes the coefficient
+vector. -/
+theorem rowCoeff_coprime {n r : ℕ} (hcop : Nat.Coprime r n) {A B : Finset ℕ}
+    (hA : A ⊆ range n) (hB : B ⊆ range n) {i : ℕ} (hi : i < n) :
+    rowCoeff n r A B (r * i % n) = rowCoeff n 1 A B i := by
+  classical
+  have hfil : ∀ S : Finset ℕ, S ⊆ range n →
+      S.filter (fun a => r * a % n = r * i % n) = S.filter (fun a => 1 * a % n = i) := by
+    intro S hS
+    refine Finset.filter_congr fun a ha => ?_
+    have han : a < n := Finset.mem_range.mp (hS ha)
+    constructor
+    · intro h
+      rw [one_mul, Nat.mod_eq_of_lt han]
+      exact mul_mod_inj_of_coprime hcop han hi h
+    · intro h
+      rw [one_mul, Nat.mod_eq_of_lt han] at h
+      rw [h]
+  rw [rowCoeff, rowCoeff, hfil A hA, hfil B hB]
+
+/-- **THE COPRIME ROWS ALL CARRY ROW 1'S ENERGY.**  Reindexing the energy sum
+along the bijection `i ↦ r·i mod n`.  No cardinality or disjointness hypothesis
+is needed — this is a statement about the coefficient vector alone. -/
+theorem rowEnergy_eq_one_of_coprime {n r : ℕ} (hn : 0 < n) (hcop : Nat.Coprime r n)
+    {A B : Finset ℕ} (hA : A ⊆ range n) (hB : B ⊆ range n) :
+    rowEnergy n r A B = rowEnergy n 1 A B := by
+  classical
+  have hinjF : ∀ x ∈ range n, ∀ y ∈ range n, r * x % n = r * y % n → x = y :=
+    fun x hx y hy h =>
+      mul_mod_inj_of_coprime hcop (Finset.mem_range.mp hx) (Finset.mem_range.mp hy) h
+  have hinjOn : Set.InjOn (fun i => r * i % n) (range n) := by
+    intro x hx y hy h
+    exact hinjF x (by simpa using hx) y (by simpa using hy) h
+  have himg : (range n).image (fun i => r * i % n) = range n := by
+    refine Finset.eq_of_subset_of_card_le (fun x hx => ?_) ?_
+    · obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hx
+      exact Finset.mem_range.mpr (Nat.mod_lt _ hn)
+    · rw [Finset.card_image_of_injOn hinjOn]
+  calc rowEnergy n r A B = ∑ j ∈ range n, (rowCoeff n r A B j) ^ 2 := rfl
+    _ = ∑ j ∈ (range n).image (fun i => r * i % n), (rowCoeff n r A B j) ^ 2 := by rw [himg]
+    _ = ∑ i ∈ range n, (rowCoeff n r A B (r * i % n)) ^ 2 := Finset.sum_image hinjF
+    _ = ∑ i ∈ range n, (rowCoeff n 1 A B i) ^ 2 :=
+        Finset.sum_congr rfl fun i hi => by
+          rw [rowCoeff_coprime hcop hA hB (Finset.mem_range.mp hi)]
+    _ = rowEnergy n 1 A B := rfl
+
+/-- **THE `2t` VALUE AT EVERY COPRIME ROW.**  `rowEnergy_one` generalized off the
+diagonal — and no further, which is the point. -/
+theorem rowEnergy_coprime {n r t : ℕ} (hn : 0 < n) (hcop : Nat.Coprime r n)
+    {A B : Finset ℕ} (hA : A ⊆ range n) (hB : B ⊆ range n) (hdisj : Disjoint A B)
+    (hcA : A.card = t) (hcB : B.card = t) :
+    rowEnergy n r A B = 2 * (t : ℤ) := by
+  rw [rowEnergy_eq_one_of_coprime hn hcop hA hB]
+  exact rowEnergy_one hA hB hdisj hcA hcB
+
+/-- On a `2`-power domain the coprime rows are exactly the **odd** ones — R15's
+`q/2` odd band rows.  Their energy is `2t`; the even rows are BREAK 1b and are
+not covered. -/
+theorem rowEnergy_odd_two_pow {v r t : ℕ} (hodd : Odd r) {A B : Finset ℕ}
+    (hA : A ⊆ range (2 ^ v)) (hB : B ⊆ range (2 ^ v)) (hdisj : Disjoint A B)
+    (hcA : A.card = t) (hcB : B.card = t) :
+    rowEnergy (2 ^ v) r A B = 2 * (t : ℤ) :=
+  rowEnergy_coprime (pow_pos (by norm_num) v)
+    (Nat.Coprime.pow_right v (by simpa using hodd)) hA hB hdisj hcA hcB
+
 end Rows
 
 end Archimedean

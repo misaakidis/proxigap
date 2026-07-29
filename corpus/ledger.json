@@ -5734,6 +5734,21 @@
           "kind": "needs"
         }
       ]
+    },
+    "ROWENERGY.COPRIME.THM": {
+      "id": "ROWENERGY.COPRIME.THM",
+      "statement": "For A, B subsets of range n and any row r with Nat.Coprime r n, the map i -> r*i mod n is a bijection of range n, so rowCoeff n r A B (r*i mod n) = rowCoeff n 1 A B i and hence rowEnergy n r A B = rowEnergy n 1 A B (rowEnergy_eq_one_of_coprime; no cardinality or disjointness hypothesis needed). With A, B disjoint of size t this is 2t (rowEnergy_coprime), and on a 2-power domain the coprime rows are exactly the odd ones (rowEnergy_odd_two_pow). The 2^k-to-one collision degeneracy that breaks the twisted rows (BREAK 1b) is arithmetically impossible at gcd = 1.",
+      "status": "THM",
+      "home": "Proxigap/Domain/NormBound.lean",
+      "home_anchor": "theorem rowEnergy_eq_one_of_coprime",
+      "object": "the row energy E(f, r) of a PTE pair difference on range n, as a function of the row index r",
+      "technique": "reindexing the energy sum along the bijection i -> r*i mod n; injectivity from Nat.ModEq.cancel_left_of_coprime; Finset.sum_image plus card_image_of_injOn to identify the image with range n",
+      "scale": "general n and r with gcd(r,n) = 1; on n = 2^v this is exactly the odd rows, i.e. 2048 of the 4096 band rows at the prize point",
+      "fence": "EXPOSITORY, NOT QUANTITATIVE — buys ZERO bits. Row 1 is itself a coprime row, so the equality adds no information the row-1 estimate did not already have; it says the coprime rows are all as good as row 1, not that any of them is better. The wall is at gcd(r,n) &gt; 1 (for a 2-power domain, the even rows), and this claim is silent about those by construction. Do NOT bank it as progress against BREAK 1b or mode 12.",
+      "payoff": "Lets the forall-row hypothesis of hsize_of_row_energies be discharged on the coprime part of the band without pretending the band is covered, and localizes the whole obstruction to the non-coprime rows.",
+      "cluster": "rigidity15",
+      "note": "Zero sorry, no native_decide, standard axioms on all five declarations, root lake build clean. No complex numbers in any statement; the analysis quarantine lint stays clean.",
+      "edges": []
     }
   }
 }
