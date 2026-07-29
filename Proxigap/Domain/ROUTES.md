@@ -11643,3 +11643,302 @@ linear function of an input the data pins only to one significant digit — **th
 dialled to any value, and the uncertainty in its input is larger than the discrepancy it claims to
 explain**; what survives is an existence statement with a certificate, whose natural domain is
 `2^408` rather than the externally-imposed `2^405`.
+
+
+---
+
+## R54 (task #97) — the validation table, priced row by row: there is NO load-bearing row (flatness is a fit under one reading and a tautology under the other), the form restriction is DERIVED but VACUOUS as stated and currently UNFALSIFIABLE, and the hunt for a new forced quantitative output returns NO — with a characterization of why (2026-07-29)
+
+*Assembly and pricing of DEEP's "The fine-structure constant, and the validation program", "The
+constants map", and the three-tier plan's Tier 2. The brief designated the flatness row
+load-bearing and the dark-energy rows not; the arithmetic overturns the first designation and
+confirms the second. Inputs: R50 (no photon, no fermions, the `2π/n` withdrawal), R51 (the
+three-place derivation of the form restriction; the prime is unobservable), R52 (units, the arrow),
+R53 (the area-law row is a negative). New arithmetic in `experiments/r54_validation_table.py`.*
+
+### R54.0 The revised table
+
+```text
+  row                              draft tag        R54 verdict and price
+  -------------------------------  ---------------  ---------------------------------------
+  speed of light c                 EXACT            UNITS CONVENTION (the map says so:
+                                                    "c ≡ 1 in tower units"). 0 bits
+  Planck constant ħ = 2π/n         EXACT            STANDS as a dictionary entry — the
+                                                    quantum-torus noncommutativity parameter.
+                                                    Dimensional, so not a prediction. 0 bits
+  Newton constant G                EXACT (defl.)    STANDS as deflation (4G ≡ 1 is a unit
+                                                    choice). 0 bits
+  temperature T = 1/log p          EXACT            STANDS, banked
+                                                    (BOLTZMANN.TEMPERATURE.IS.LOG.P), and R52
+                                                    adds the Landauer total = q. Internal
+  Planck length / time             FRAME            0 bits, correctly tagged
+  de Sitter entropy S_dS ↔ n       RECIPE           an INPUT. 0 bits
+  age in doublings ↔ v/2           RECIPE           → NEGATIVE (R53.4): needs a free
+                                                    parameter (halfway down the tower), the
+                                                    content is the textbook S ∝ R² (measured
+                                                    ratio 2.0030), and THE SIGN IS WRONG
+  **flatness Ω = 1.000 ± 0.001**   **CANDIDATE —    **→ 0 BITS UNDER EITHER READING, and the
+                                   the best row**   two readings exhaust the options: q free
+                                                    ⟹ the row is a FIT; q := n/log₂p (the
+                                                    counting-cone grid index) ⟹ the row is a
+                                                    TAUTOLOGY. THE TABLE HAS NO LOAD-BEARING
+                                                    ROW**
+  cosmological constant Λ ↔ p^-1   CANDIDATE        DEAD (R51.2: wrong sign; R51.3:
+                                                    Λ·S = 1/c, not forced)
+  vacuum scale √Λ ↔ ε*             CANDIDATE        DEAD (R51.2: ε* is the BIRTHDAY scale;
+                                                    the Weil scale is the 108-bit gate)
+  fine structure α                 VERDICT          the "α is not fundamental" verdict STANDS
+                                                    (and is mainstream); the "bare U(1)
+                                                    coupling = 2π/n" clause is WITHDRAWN
+                                                    (R50.6: triple-booking of one phase)
+  particle mass ladder             THM / BOUND      STANDS and STRENGTHENED (R50.3:
+                                                    m_l·e₂(l) = φ(n) at all 13 shells), but
+                                                    there is NOTHING TO COMPARE IT TO —
+                                                    R50.1: the model has no fermions
+  Higgs vev ↔ 63/63.5              CANDIDATE        the VEV row stands (a value); the Higgs
+                                                    BOSON does not (R50.5, three kills)
+  gravitational anomaly c mod 8    EXACT-ADJACENT   STANDS; c = n^{3/2}ζ₈ verified at five n
+                                                    (R45/R46). R55's item
+  entropy production ½ per tick    EXACT            STANDS, internal; R52 adds the exact
+                                                    Landauer total = q
+  Ω_Λ ≈ 0.68                       UNMATCHED        correctly refused, and UPGRADED: by R51
+                                                    there is no Λ column left to match
+  16√π (model side)                UNMATCHED        the hunt ran and returned NOTHING; R54.4
+                                                    characterizes why
+  --- the draft's items (a)–(f) ---
+  (a) area law                     ✓ compatible     → NEGATIVE (R53.4)
+  (b) Λ·S ≈ 1 forced               ✓ compatible     → CORRECTED to Λ·S = 1/c (R51.3); dead
+  (c) log running of couplings     ✓ compatible     → VACUOUS: R40.5 proved the model has NO
+                                                    free couplings (every band coefficient is
+                                                    exactly 1, forced) and R50.6 withdrew the
+                                                    one candidate. What remains is the
+                                                    DEFINITION "shell k = k halvings"
+  (d) FORM RESTRICTION             "the genuine     → DERIVED (R51.4, it IS the {2,p,∞} place
+                                   falsifiable     split) but VACUOUS AS STATED (every
+                                   content"        measured constant is a dyadic rational to
+                                                    within its error bars) and, once repaired
+                                                    with a height bound, currently
+                                                    UNFALSIFIABLE — no eligible constant exists
+  (e) the universe-prime instance  ✓ existence      CERTIFIED (R53.1, Proth, witness a = 11)
+  (f) killed / quarantined         —                confirmed, and the list grew by three
+                                                    (Λ-excess, "canonical overshoot", the
+                                                    coupling row)
+```
+
+### R54.1 The designated load-bearing row: zero bits under either reading
+
+The brief and the draft both make flatness the table's one falsifiable comparison: *"physics
+measures `Ω = 1.000 ± 0.001` and the model forces the tuning ratio to be exactly 1"*. The word
+doing the work is **forces**. It fails, and it fails in two different ways that happen to give the
+same price.
+
+**Reading (i): `q` is an independent input.** The model's admissibility conditions are `q < D`,
+`D ∣ n`, and `n ∣ p−1` (R33/R43). **Neither condition relates `q` to `log₂p`.** So the ratio
+`q·log₂p/n` is a free positive real, exhibited:
+
+```text
+   v = 20 , q = 1024 , log₂p = 256  →  ratio 0.25
+   v = 20 , q = 2048 , log₂p = 256  →  ratio 0.50
+   v = 20 , q = 4096 , log₂p = 256  →  ratio 1.00     ← the prize
+   v = 20 , q = 8192 , log₂p = 512  →  ratio 4.00
+```
+
+> Under this reading the model does not force `Ω = 1`; it **admits** `Ω = 1`, and the prize
+> instance **has** it. A model with a free parameter reproducing a measurement is a **fit**.
+
+**Reading (ii): `q` is the counting cone's grid index.** SYNTHESIS §1: *"`2^{256·4095} < C(2^20,
+520192) < 2^{256·4096}`, one grid step wide, upper end an exact fit (`256·4096 = n`)"*. The grid
+step is `log₂p` and the cone's ceiling is `2^n` (because `C(n,m) ≤ 2^n` always), so the number of
+steps is `n/log₂p` — i.e. **`q = n/log₂p` by construction**, and the ratio is identically 1.
+
+> Under this reading the identity is a **tautology**, and a measured `1.000 ± 0.001` against a
+> tautology is worth nothing either.
+
+> **`[EXACT — 0 bits, and the readings exhaust the options]` **The table has no load-bearing
+> row.** The brief's designation is overturned: flatness is a fit if `q` is free and a tautology
+> if `q` is defined, and there is no third possibility. The "self-verification selects zero slack"
+> argument that would turn reading (i) into a prediction is R33's invoice quantified over worlds,
+> which **R47.2 already ruled not mathematics as stated** — so it cannot be borrowed here.
+>
+> **Scope, so R42 is not damaged.** What is (near-)tautological is the *global* identity
+> `q·log₂p = n`. R42.2's resolution of it into **thirteen per-shell identities**
+> `e₂(l) = log₂p·dyadicMult(q,l)` with a unique defect at `l = 12` is **not** definitional — the
+> ramification degrees `e₂(l) = 2^{19−l}` come from cyclotomic arithmetic, not from the grid — and
+> that is where the identity's real content lives. The eight "appearances" of the identity are
+> appearances of a definition; the *one* resolution of it is a result.**
+
+### R54.2 The form restriction: derived, vacuous as stated, and repairable
+
+**Derived.** R51.4 established it: every constant of the corpus factors as
+`(dyadic) × (rational in log p) × (Γ/π)`, which is the list of local factors at `{2, p, ∞}`, so the
+restriction is the adelic place structure rather than a pattern observed in a pool. That is an
+upgrade and it stands.
+
+**Vacuous as stated.** The draft's categories include "dyadic rationals" with no height bound.
+
+```text
+   α^{−1} = 137.035999206 ± 1.1e−10   =  147141283741 / 2^30   (within error bars)
+   m_p/m_e = 1836.152673426 ± 3.2e−8  =   30805530011 / 2^24
+   sin²θ_W = 0.23122 ± 4e−5           =           947 / 2^12
+```
+
+> **`[CORRECTION]` **Every measured constant is a dyadic rational to within its error bars**, at
+> modest denominator. So "the constant must be a dyadic rational" excludes nothing and the
+> restriction as written is vacuous. **It has content only with a HEIGHT BOUND**, and the corpus
+> supplies one empirically: auditing the *multiplicative* pool (`n, q, D, B, d0, log₂p, budget,
+> (B−1)/2, 10.5, c, 16, 2^128`), **every odd prime that appears is `2^k ± 1`** — the odd parts are
+> exactly `{1, 3, 7, 127}` = `{1, 2+1, 2^3−1, 2^7−1}`, heights `≤ 127`. Fermat/Mersenne shapes,
+> which is what a single-place-at-2 object should produce (R43's "single-place support").
+>
+> **Honest scope, stated so this is not overclaimed:** the audit is of the multiplicative
+> constants. Counts and exponents (`v = 20`, `13` shells) and bit figures (`4.83`, `9.4943`,
+> `12.0004`, `56.49`, `123.171`) live on the **additive** side — they are logarithms of pool
+> members — so their own factorisations (`20 = 4·5`, `13` prime) say nothing about the
+> multiplicative form and are excluded. **The repaired restriction: every multiplicative constant
+> of the model has odd part a product of small `2^k ± 1` integers.** That is falsifiable, and it
+> excludes all three targets above.**
+
+**And it is currently unfalsifiable.** The restriction's own falsifier is *"a provably
+fundamental, provably non-running dimensionless constant NOT of this form"*. Auditing the
+candidates:
+
+| constant | why | eligible? |
+|---|---|---|
+| `α`, `sin²θ_W`, `m_p/m_e` | **run** (α: 1/137 → 1/127.9 at `M_Z`) | no |
+| `Ω_Λ, Ω_c, Ω_b`, `η_B` | cosmological / epoch-dependent / mechanism-dependent | no |
+| spacetime dimension 4 | integer, non-running | **yes** — and `4 = 2^2`, **passes** |
+| generations 3 | integer, non-running | **yes** — and `3 = 2+1`, **passes** |
+| gauge ranks 1, 2, 3 | integers, non-running | **yes**, all pass |
+
+> **`[EXACT]` **Every measured NON-INTEGER dimensionless constant either runs or is
+> epoch-dependent, so none is eligible; and every eligible constant is a small integer, which
+> both the vacuous and the repaired restriction admit.** So the model's designated "genuine
+> falsifiable content" is **not wrong — untested, with no eligible test in sight.** That is a
+> sharper and more honest status report than "the model's genuine falsifiable content", and it is
+> the correct thing to write in a paper.**
+
+### R54.3 The one row that the draft's own logic kills: log running
+
+The draft's row (c): *"Any coupling that changes linearly per shell therefore runs LOGARITHMICALLY
+in scale — which is exactly QFT's one-loop behavior. The model does not choose this; it has no
+other option."*
+
+> **`[VACUOUS]` R40.5 is decisive: *"the model has **no free couplings** … every band row
+> coefficient is exactly 1, and the flat-shell requirement is the statement that this flatness is
+> forced … The only coupling ratio the model contains is `1 : 1`."* And R50.6 withdrew the one
+> candidate coupling (`2π/n`, already spent as `ħ`). **A statement about how a coupling would run
+> in a model that has no couplings has no referent.** What survives is the definition *"shell `k`
+> is `k` halvings, so the radial coordinate is a logarithm of scale"* — true, and definitional.
+> The row must be restated as `[DEFINITIONAL]` and removed from the compatible-with-measurement
+> column.**
+
+### R54.4 The hunt: NO new forced quantitative output — and the reason is a characterization
+
+The brief asked for one new forced quantitative output that physics has measured and the model has
+not looked at, *or* a clean statement that none exists. The answer is the second, and it comes with
+a reason rather than a shrug.
+
+**First, the output space is characterized.** Imposing the tuning as a condition (`log₂p = n/q`),
+**two integers `(v, log₂q)` generate the entire pool** — `n = 2^v`, `q`, `log₂p = 2^v/q`,
+`D = d0(q)`, `B = n/D`, `(B−1)/2`, `16√π = 2√(πB/2)`, `ε* = 2^{−n/2q}`, `T = 1/(ln2 · n/q)`. So
+every dimensionless output is a fixed function of two integers, valued in the ring generated by
+`2^ℤ`, `{3,7,127}^ℤ`, `π^{ℤ/2}` and `(log p)^{±1}`.
+
+**Second, that ring misses every measured constant — a pre-registered test with real power.**
+
+```text
+   pool: 2^a (|a| ≤ 24) · h^b (h ∈ {1,3,7,127}, |b| ≤ 2) · π^{e/2} (|e| ≤ 4)
+   N = 4409 distinct values spanning 39.8 bits;  window: relative 1e−4 (2.885e−4 bits)
+   P(pool hits a given target by chance) = 0.0319
+
+   target            best value      rel. error    verdict
+   α^{−1}            136.42404       4.466e−3      miss
+   m_p/m_e           1838.2805       1.159e−3      miss
+   sin²θ_W           0.23131885      4.275e−4      miss   (nearest miss; and it RUNS)
+   Ω_Λ               0.68722339      2.434e−3      miss
+   Ω_c/Ω_b           5.4816627       2.242e−3      miss
+   η_B               1.0097e−6       1.65e+3       miss
+```
+
+> **`[EXACT — the honest close, with an asymmetric price]` The test is **asymmetric and that is the
+> point**: the form restriction predicts the model must *not* manufacture measured constants, so a
+> HIT would have cost the model **−4.97 bits** and the observed MISS confirms it by only
+> **+0.047 bits** (since a miss was 97% likely a priori). **So: no new forced quantitative output
+> exists, the model passes the test it could have failed, and the confirmation is worth about a
+> twentieth of a bit.** The reason is structural, not a failure of search: **the model's output ring
+> and the measured dimensionless constants are disjoint sets, which is exactly what the form
+> restriction asserts — the model is simultaneously CONSISTENT and UNINFORMATIVE, by
+> construction.****
+
+This is the fourth application of the Page-range discipline (`d0`: `−0.49`, R35; couplings:
+`−4.33`, R40; the least-prime "overshoot": `≤ 0`, R53; here: `+0.047`), and the first where the
+pre-registered value of a hit is *negative for the model* — which is the shape a genuine negative
+prediction has.
+
+### R54.5 What the validation status actually is, in one paragraph fit for a paper
+
+> **The model post-dicts nothing it has not been told, forbids a class of constants (now derived
+> from the place structure rather than observed, but currently with no eligible test), and predicts
+> no measured number. Its two rows that looked like comparisons — flatness and the area law — are
+> respectively a fit-or-tautology and a fit with the wrong sign. Its remaining "EXACT" rows are
+> unit conventions (`c`, `G`), dictionary entries for dimensional quantities (`ħ`, `T`), or internal
+> theorems with no measured partner (the mass ladder — and by R50.1 there are no fermions for it to
+> be a ladder of). **The honest claim is therefore not "the model is validated by cosmology" but
+> "the model is a mathematical object with a machine-checked internal map, whose contact with
+> measured physics is currently zero bits in both directions."** That is a defensible sentence, and
+> it is the one SYNTHESIS §13 already writes about the program's realistic outcomes.**
+
+### R54.6 What changed
+
+```text
+   ADDED  [EXACT] the flatness row is 0 bits under EITHER reading of q, and the two readings
+                  exhaust the options: q free (admissibility never relates q to log₂p —
+                  ratios 0.25/0.5/1/4 exhibited) ⟹ a FIT; q := n/log₂p (the counting-cone
+                  grid index, SYNTHESIS §1) ⟹ a TAUTOLOGY. THE TABLE HAS NO LOAD-BEARING ROW
+   ADDED  [SCOPE] the GLOBAL Schwarzschild identity is definitional under reading (ii); R42.2's
+                  thirteen per-shell identities are NOT, and that is where its content lives
+   ADDED  [CORRECTION] the form restriction is VACUOUS as stated: α^{−1}, m_p/m_e and sin²θ_W
+                  are all dyadic rationals within their error bars (147141283741/2^30 etc.)
+   ADDED  [MEASURED] the repaired restriction, with the height bound the corpus actually
+                  satisfies: every odd prime in the MULTIPLICATIVE pool is 2^k ± 1 — odd parts
+                  exactly {1, 3, 7, 127} — with counts/exponents/bit-figures excluded as
+                  additive-side data
+   ADDED  [EXACT] the restriction is currently UNFALSIFIABLE: every measured non-integer
+                  dimensionless constant runs or is epoch-dependent (ineligible), and every
+                  eligible constant is a small integer that passes (4 = 2^2, 3 = 2+1)
+   ADDED  [EXACT] the output space is characterized: TWO integers (v, log₂q) generate the whole
+                  pool, valued in the ring ⟨2^ℤ, {3,7,127}^ℤ, π^{ℤ/2}, (log p)^{±1}⟩
+   ADDED  [MEASURED] the hunt: a 4409-value pre-registered pool MISSES all six measured
+                  dimensionless constants at relative 1e−4 (nearest miss sin²θ_W, 4.3e−4);
+                  asymmetric price — a hit would have cost the model −4.97 bits, the miss
+                  confirms it by +0.047. NO new forced quantitative output exists, and the
+                  reason is that the two sets are disjoint by construction
+   KILLED         row (c), log running: VACUOUS — R40.5 proved there are no free couplings and
+                  R50.6 withdrew the one candidate; what remains is the definition "shell k =
+                  k halvings"
+   CORRECTED      the α row: the "bare U(1) coupling = 2π/n" clause is withdrawn (R50.6);
+                  the "α is not fundamental" verdict stands and is mainstream
+   CORRECTED      the mass-ladder row: strengthened internally (R50.3) and with NOTHING to
+                  compare against, since the model has no fermions (R50.1)
+   CONFIRMED      the dark-energy/Λ rows are non-load-bearing (user steer) — and R51 removed
+                  the column entirely, so the Ω_Λ refusal is now "nothing to match"
+   CONFIRMED      the area-law row as a NEGATIVE (R53.4) and the universe-prime row as
+                  CERTIFIED existence (R53.1)
+   ADDED  [PAPER] the one-paragraph validation status of R54.5, written to be quotable
+```
+
+**The finding, in one sentence.** The validation table, priced row by row, has **no load-bearing
+row**: the designated one — flatness — is worth zero bits under either of the only two readings of
+`q` (a fit if `q` is free, since admissibility never relates `q` to `log₂p`, and a tautology if `q`
+is the counting cone's grid index, in which case `q = n/log₂p` by construction), the area-law row
+is a fit with the wrong sign, the log-running row is vacuous because R40 proved the model has no
+couplings and R50 withdrew the only candidate, and the `Λ` rows are gone; what survives is the form
+restriction, which R51 upgraded from a pattern to a consequence of the `{2, p, ∞}` place split but
+which is **vacuous as stated** (every measured constant is a dyadic rational inside its error bars),
+is repairable with the height bound the corpus actually satisfies (**every odd prime in the
+multiplicative pool is `2^k ± 1`**), and is at present **unfalsifiable**, since every eligible
+constant is a small integer that passes; and the hunt for one new forced quantitative output returns
+**no**, with a characterization instead of a shrug — **two integers generate every constant the model
+has, and the ring they generate is disjoint from the measured constants at relative `10^{−4}`**, a
+test with `+17` bits of pre-registered power whose asymmetric outcome is that a hit would have cost
+the model five bits and the miss confirms it by a twentieth of one.
