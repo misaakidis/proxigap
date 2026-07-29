@@ -102,3 +102,73 @@ F1. **Donoho–Stark equality shape** (#91): the naive "combs are the
     model (the crystal is the equality CLASS up to the symmetry the
     theorem itself names). Recorded as the registry's proof that
     entries here can lose.
+
+## G. Global falsifiers — what kills the WHOLE theory, layer by layer (2026-07-29)
+
+The theory is layered; each layer has a named killer. Ordered from the
+deepest kill outward, with what SURVIVES each one stated honestly.
+
+G1. **A harith counterexample** — a configuration with more than 2^128
+    wormhole mouths (a band-rigidity violation at the prize instance).
+    Kills: the prize claim, vacuum uniqueness, the anti-landscape bet
+    (rung iv), the fundamentality reading. Survives: every Lean theorem,
+    the census classification (which never assumed harith), the
+    applications. THE HUNT IS LIVE: task #56's adversarial search is
+    running right now; R38.6's descended falsifier is specced. The
+    theory's deepest exposure is already under active attack by its own
+    program.
+
+G2. **A classification counterexample** — one census cell violating the
+    anchored law beyond slack, or a q ≥ 3 sporadic argmax outside the
+    named exception class, at any (n, q, p). Kills: the classification
+    conjecture's generality, hence A1/C1's "forced" status. Survives:
+    the per-instance theorems. LIVE TRIALS: the v7 tail on the user's
+    laptop; every future cell.
+
+G3. **A universality break** — a prime where the crystal structure
+    genuinely differs (p-dependence of the law). Kills: the class-not-
+    token claim, the universe-prime-as-class story. Survives: per-prime
+    results.
+
+G4. **An invoice violation** — EITHER an ε-biased (non-chain) domain
+    exhibiting the crystal dichotomy, OR a deployed non-chain proximity
+    system with provably no overhead. Kills: the forcing argument
+    (argument 1's engine), the convergent-engineering evidence.
+    Survives: the chain-instance theory as a special structure among
+    many. TRIAL PENDING: the ε-biased census (#62).
+
+G5. **A form-restriction violation** — a provably fundamental,
+    provably non-running dimensionless constant outside
+    dyadic × log p × small-algebraic form. Kills: the model's claim to
+    constrain physical constants at all; retroactively unmasks the α
+    verdict as unfalsifiable. Survives: the mathematics.
+
+G6. **A computability violation** — physical hypercomputation
+    (Church–Turing–Deutsch false). Kills: P1, hence the no-alternative
+    argument entirely. Survives: the model as the theory of verifiable
+    computation, decoupled from physics.
+
+G7. **A substrate-fermion no-go** — a proof that fermion statistics
+    cannot be emergent from THIS bosonic substrate (note: emergent
+    fermions from bosonic lattices are known possible in general —
+    string-net condensation — so the falsifier must be specific to our
+    odd-sector structure). Kills: the dressing architecture's ability
+    to ever meet the Standard Model. Survives: everything else.
+
+G8. **A fundamental-boost observation** — substrate-level exact Lorentz
+    symmetry with no preferred filtration (if R62's absence theorem
+    lands). Kills: time-as-v₂ and the causal layer. Survives: the
+    spectral/arithmetic layers. (Conversely: observed Planck-scale
+    dispersion anomalies would SUPPORT the filtration layer.)
+
+G9. **An axiom-audit collapse** — R60 finding A1–A5+C1–C2 inconsistent,
+    or a derivation in the necessity table resting on a circular
+    import. Kills: the axiomatization's clean story. Survives: the
+    individual theorems (they never depended on the axiom FRAMING).
+
+**The ranking by cost-to-run:** G1 (#56, running) < G2 (laptop census,
+running) < G4 (ε-biased script, pending) < G3 (small-prime sweeps) <
+G5/G8 (physics-dependent) < G6/G7 (deep theory). The theory's cheapest
+falsifiers are already executing — which is the strongest single
+sentence available about its epistemic posture: **the whole theory's
+deepest killer is a computation its own program started.**
