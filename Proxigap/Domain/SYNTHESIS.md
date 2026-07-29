@@ -418,3 +418,23 @@ self-duality decides transfer vs analogy.
 5. harith itself: 70/35/8 odds (reasoner); the realistic best outcomes
    remain the beyond-Johnson theorem and the complete machine-checked
    map — both worth having; neither is the prize.
+
+**§12 update (post-R28):** the isodual dictionary round returned. The
+monomial-isoduality collapse: on μ_n the x-twist is weight-preserving,
+so the rate-½ RS enumerator is a MacWilliams FIXED POINT verbatim —
+formally self-dual at the enumerator level without code self-duality —
+and the two-polynomial bootstrap collapses to one; the first isodual
+dictionary entry is that monomial isodualities carry NO new bootstrap
+(publishable remark, smaller than the niche looked). MDS vacuity
+confirmed identically at rate ½. The refined (coset-enumerator)
+restatement is exact — the grand list challenge IS max_z of a partial
+sum of W_z — and its MacWilliams identity is R9's arc sum, the FIFTH
+costume. The payoff verdict, a CATEGORY statement and the round's real
+deliverable: **the bootstrap constrains a polytope; harith selects a
+point; and no amount of refinement lets positivity select a point.**
+The census = the realizable set; the annealed model = the ensemble
+average; harith = which point of the LP polytope the true code
+occupies. The entire code-CFT frame, plain or refined, is thereby
+placed: framing exact, selection impossible. Lean queued: two-liners
+hammingWeight_twistCode + weightEnum_dual_eq_self on Isodual, and the
+refined typing listSize_eq_coset_enum_partial_sum.
