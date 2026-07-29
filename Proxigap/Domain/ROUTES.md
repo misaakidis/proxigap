@@ -12189,3 +12189,267 @@ and "mode 12 is the equivalence-principle mode" dies on the same quantifier erro
 already corrected once; and background independence turns out **not** to be the universal theory's
 to give: the `μ_{2^k}` chain is *canonical*, so there is nothing for a diffeomorphism group to act
 on, and the honest negative is not deferred but permanent.
+
+
+---
+
+## R56 (task #99) — p-adic Hodge theory CANNOT reach our wall (it compares p to p; our tension is p to ∞), the theory that DOES is height theory and the corpus has been running it since 2026-07-21, and the fold's true name is the LUBIN–TATE `[2]`, not Serre–Tate (2026-07-29)
+
+*Adjudication of DEEP's Tier 3 ("the period-comparison route") and its p-adic-Teichmüller second
+seed. Links fetched first: Wikipedia "p-adic Hodge theory" and "Formal group law" (Lubin–Tate
+section). Standing rule "grep notes/ before external sweeps" applied and it decided the round.
+Arithmetic in `experiments/r56_padic_hodge_teichmuller.py`. Correction (d) is the round's hinge: the
+failing place is `∞`.*
+
+### R56.0 Verdicts
+
+```text
+  item                              tag          verdict
+  --------------------------------  -----------  -----------------------------------------
+  "does Fontaine machinery          KILLED,      NO, and the reason is one sentence: p-adic
+   recognize the mode-12 wall?"     structurally Hodge theory compares "algebraic de Rham
+                                                 cohomology and p-adic étale cohomology"
+                                                 (verbatim) — BOTH at the place p. Every
+                                                 period ring B_dR, B_crys, B_st is p-adic;
+                                                 the fetched page contains NO archimedean
+                                                 place anywhere. Our tension is p vs ∞
+  → and even if it applied           [EXACT]      it would have nothing to improve: the
+                                                 p-adic side is already a THEOREM
+                                                 (pow_dvd_sepRes_twistPoly_dyadic) and
+                                                 EXTREMAL (R42.3/R44.1: the smallest nonzero
+                                                 multiple of p^M has absolute value exactly
+                                                 p^M). Zero slack to trade
+  → the REDIRECT, and the round's    ALREADY      the mature theory whose job IS comparing
+    finding                          OWNED        finite-place divisibility with archimedean
+                                                 size is HEIGHT THEORY (Mahler measure,
+                                                 resultant heights, Liouville/Roth). And
+                                                 `notes/heights_and_the_window.md`
+                                                 (2026-07-21) already names it: "the fifth
+                                                 source of inequality is height theory —
+                                                 archimedean size against p-adic
+                                                 divisibility", with a §9 re-audit verdict
+                                                 PROMOTE TO THM. Tier 3's question was
+                                                 answered affirmatively eight days earlier,
+                                                 under a different name
+  "the fold IS the canonical         CORRECT,     the claim SURVIVES and gets its right
+   Frobenius lift"                   RENAMED      name: e(T) = (1+T)²−1 = 2T+T² satisfies
+                                                 both source conditions verbatim
+                                                 (e = pT + higher; e ≡ T^p mod p at p = 2),
+                                                 so it is a LUBIN–TATE lift of Frobenius on
+                                                 the formal multiplicative group over ℤ₂,
+                                                 restricting to x ↦ x² on the 2^v-torsion
+  → but NOT of the working field      [EXACT]      x ↦ x^p is the IDENTITY on μ_n whenever
+                                                 n ∣ p−1 (verified at six (n,p) cells;
+                                                 R43.4's ord_{2^k}(p) = 1). The fold is no
+                                                 Frobenius of F_p
+  → and NOT a lift of a group map     [EXACT]      μ_{2^k} is INFINITESIMAL in char 2
+                                                 (x^{2^k}−1 = (x−1)^{2^k}), so there is no
+                                                 char-2 group of 2-power roots of unity to
+                                                 be a lift OF. The lift exists at the level
+                                                 of FORMAL groups only
+  Serre–Tate as the standard          KILLED       Serre–Tate's content is the CHOICE of lift
+                                                 among a MODULI of lifts; G_m has a canonical
+                                                 unique lift, so there is no choice. Third
+                                                 appearance of "this object has no moduli"
+  p-adic Teichmüller (Mochizuki)      KILLED,      it requires a HYPERBOLIC curve. Our domain
+                                    structurally sits in G_m = P¹∖{0,∞}, χ = 2−2g−#punct = 0
+                                                 — the excluded borderline case. No
+                                                 indigenous bundles, no objects, nothing
+  "time evolution = iterated          EXACT with   correct once scoped: it is a statement
+   Frobenius at the place 2"          A SCOPE      about the place-2 structure of the DOMAIN,
+                                                 not about the arithmetic of the coefficient
+                                                 field, where Frobenius is the identity
+```
+
+### R56.1 The kill: p-adic Hodge theory compares the wrong pair of places
+
+Source, verbatim: the theory compares *"algebraic de Rham cohomology and p-adic étale cohomology"*
+for schemes over *p-adic local fields*; `B_dR` is *"a filtered ring … to compare de Rham and étale
+cohomology"*; `B_cris` carries *"`G_K`-action, a 'Frobenius' `φ`, and a filtration"*; `B_st` adds
+*"a 'monodromy operator' `N`"*. And the fetched page's own summary of the place structure: **"There
+are NO archimedean places or absolute values mentioned anywhere in this article. The theory
+exclusively concerns p-adic (non-archimedean) local fields and their Galois representations."**
+
+Now correction (d), which the handoff supplied as an input: R42.3 and R44 established that
+`NormBound`'s audit is a **three-place** product-formula argument, `{2, p, ∞}`, in which the
+`p`-adic side is a theorem, the place 2 supplies the multiplicity *count*, and **`∞` is the place
+that fails**.
+
+> **`[KILL, structurally]` **p-adic Hodge theory compares `p` to `p`. Our tension is `p` to `∞`.**
+> The machinery is not merely unhelpful here — it is a comparison of the wrong pair, and no amount
+> of crystalline/semistable refinement changes which places its period rings live at. The Tier 3
+> dichotomy therefore resolves on the negative branch, and it resolves in one sentence rather than
+> in a survey.
+>
+> **And the second kill makes the first moot.** Even granting the frame, there would be nothing to
+> gain: the `p`-adic side of the audit is *already* a machine-checked theorem and is **extremal** —
+> R42.3 measured that the smallest nonzero multiple of `p^M` has absolute value exactly `p^M`
+> (checked at four `(p,M)`), and R44.1 restated it in Tate's own currency: **no slack anywhere on
+> the `p`-adic side to trade.** A better `p`-adic tool would improve a step that has no room in it.**
+
+Named casualties, for the record: crystalline comparison, Ax–Sen–Tate, almost purity — all
+`[KILLED]` as routes, all for the same one reason.
+
+### R56.2 The redirect, and the round's finding: the corpus already answered Tier 3's question
+
+Tier 3's question is good: *"if the model is right that it is ONE object seen at two places, then
+mature mathematics should RECOGNIZE the mode-12 wall."* The candidate it names is wrong; the
+question's answer is **yes**, and the corpus supplied it eight days before the question was asked.
+
+**The theory whose subject matter is exactly "finite-place divisibility against archimedean size"
+is height theory** — Mahler measure, resultant heights, and the Liouville/Roth family of
+size-versus-divisibility arguments. R42.3 already used the right word (*"the audit is a
+Liouville-type argument with three places"*). And `notes/heights_and_the_window.md` (2026-07-21)
+opens with exactly Tier 3's thesis:
+
+> *"The candidate thesis of this note: **the fifth source of inequality is height theory** —
+> archimedean size against p-adic divisibility — the one mechanism that never consumed Galois
+> rigidity and therefore never lost it to the rank collapse."*
+
+and its §9 independent re-audit records **"OVERALL VERDICT: PROMOTE TO THM (threshold statement
+survives verbatim; four sub-claims corrected, none load-bearing)"**, with the mechanism run through
+three independent slicings (frequency-side, prime-side, Galois-orbit-side) and the open front
+narrowed to *"a single number: the exponent `2/γ` against the deployed `2..4`."*
+
+> **`[FINDING — Tier 3 is already discharged, affirmatively, by existing work]` The validation
+> question "does mature mathematics recognize our wall as a comparison problem?" has the answer
+> **yes: it is a height problem**, and the corpus has been running that mathematics as its *fifth
+> source of inequality* since 2026-07-21, with a THM-promoted threshold statement and a named open
+> exponent. **So Tier 3 does not need a new route; it needs to point at the route the program
+> already owns.** The value of this round is therefore a redirect plus a deletion: delete the
+> p-adic Hodge branch (wrong pair of places), and record that the "deep-mathematical consistency"
+> tier is *satisfied* — by Mahler measure and resultants, not by Fontaine.**
+>
+> Consistency check, and it is exact: R44's prohibition says every proof of `harith` needs an
+> archimedean size input or an exact global evaluation. **Height theory is precisely the
+> archimedean-size-input class.** So the prohibition and the fifth source agree — the only legal
+> instrument and the mechanism family the corpus converged on are the same thing, reached
+> independently from strong approximation (R44) and from the window dichotomy
+> (`heights_and_the_window.md`).**
+
+### R56.3 The fold's true name: Lubin–Tate `[2]`, with two corrections of scope
+
+The draft's second seed: *"canonical Frobenius liftings are its central objects, and **our fold IS
+the canonical lift of the 2-Frobenius on the multiplicative group** … time evolution = iterated
+Frobenius at the place 2."*
+
+**It is correct, and the source supplies the exact standard.** Wikipedia "Formal group law",
+verbatim: a Lubin–Tate `e` may be *"any power series such that `e(x) = px +` higher-degree terms
+and `e(x) = x^p mod p`"*, and *"All the group laws for different choices of `e` satisfying these
+conditions are strictly isomorphic."* Checked at `p = 2` for the multiplicative formal group:
+
+```text
+   e(T) = (1+T)² − 1 = 2T + T²
+   condition 1  e = pT + higher, p = 2 :  linear coefficient 2            ✓
+   condition 2  e ≡ T^p (mod p), p = 2 :  e mod 2 = T²                   ✓
+   restriction to the 2^v-torsion (T = x−1, 1 + e(T) = (1+T)² = x²) :
+       the fold x ↦ x², i.e. j ↦ 2j on ℤ/2^v                             ✓ (v = 3,4,5)
+```
+
+> **`[EXACT, renamed]` **The fold is the Lubin–Tate endomorphism `[2]` of the formal
+> multiplicative group over `ℤ₂`, and `[2]` is a lift of Frobenius in exactly the source's sense.**
+> DEEP's claim stands. Two corrections of record, both load-bearing:
+>
+> **(i) The standard is LUBIN–TATE, not SERRE–TATE.** Serre–Tate theory is about *ordinary abelian
+> varieties* and its content is the **choice** of canonical lift among a moduli of lifts. `G_m` is
+> not an abelian variety and has a canonical *unique* lift — no moduli, no choice, nothing for
+> Serre–Tate coordinates to coordinatize. **Third appearance of "this object has no moduli"**
+> (R46: no `τ`; R47.3: the aspect inventory; here: no Serre–Tate coordinate), and by now the
+> pattern is worth stating as a rule: *any frame whose content is a choice within a moduli space
+> is empty for this object.*
+>
+> **(ii) The lift lives at the place 2, and the crystal's coefficients live at the place `p`.**
+> Verified at six cells: `x ↦ x^p` is the **identity** on `μ_n` whenever `n ∣ p−1`, which is
+> R43.4's theorem (`ord_{2^k}(p) = 1` at every level, "totally split at every shell by
+> construction"). So the fold is **not any Frobenius of the working field.** And it is not the lift
+> of a *group* map either: `μ_{2^k}` is **infinitesimal in char 2** (`x^{2^k} − 1 = (x−1)^{2^k}`,
+> so `μ_{2^k}(F̄_2) = {1}`), so there is no char-2 group of 2-power roots of unity to lift. The
+> lift is a statement about **formal** groups, and only there.
+>
+> **So "time evolution = iterated Frobenius at the place 2" is exact with a scope:** it describes
+> the place-2 structure of the **domain** (the tower, i.e. R43.1's exponent projections whose limit
+> is `ℤ₂`), and says nothing about the arithmetic of the field the code is written over — where
+> Frobenius does nothing at all. The clock does get a proper name, and the name is `[2]`.**
+
+### R56.4 p-adic Teichmüller: killed on the Euler characteristic
+
+Mochizuki's theory concerns *hyperbolic* curves.
+
+```text
+   P¹                     g = 0, 0 punctures :  χ =  2   hyperbolic: no
+   G_m = P¹∖{0,∞}         g = 0, 2 punctures :  χ =  0   hyperbolic: NO — the borderline
+   P¹∖{0,1,∞}             g = 0, 3 punctures :  χ = −1   hyperbolic: yes
+   genus-2 curve          g = 2, 0 punctures :  χ = −2   hyperbolic: yes
+```
+
+> **`[KILL, structurally]` `μ_n` sits inside `G_m = P¹∖{0,∞}`, whose Euler characteristic is **0**
+> — the **excluded borderline case**, exactly one puncture short of hyperbolic. So p-adic
+> Teichmüller theory has no object here: no indigenous bundles, no uniformization, no canonical
+> Frobenius lifting *in its sense*. The draft's one "exact-looking contact" (canonical Frobenius
+> liftings) is real but belongs to the elementary Lubin–Tate case of §R56.3, which predates
+> Mochizuki by three decades and is a page of power series. **The theory is `[VOCAB]` and the
+> reason it is `[VOCAB]` is a single integer.****
+
+Worth noting the near-miss precisely, because it is the kind of thing a later round would otherwise
+re-explore: **one more puncture would do it.** `P¹∖{0,1,∞}` is hyperbolic and is the home of the
+whole anabelian/Teichmüller apparatus. Our object is `P¹` minus *two* points because the domain is a
+**group** (`G_m`), and a group structure is exactly what forbids the third puncture. So the
+obstruction is not an accident of presentation: **the object is non-hyperbolic because it is a
+group, and it is a code crystal because it is a group** (R33.1: an evaluation code lives on an
+abelian group). The two facts have one cause.
+
+### R56.5 What changed
+
+```text
+   ADDED  [KILL] p-adic Hodge theory cannot reach the wall: it compares de Rham to p-adic
+                 étale — BOTH at p — and the fetched page has NO archimedean place anywhere,
+                 while correction (d) puts our failing place at ∞. Crystalline comparison,
+                 Ax–Sen–Tate and almost purity all die on the same one reason
+   ADDED  [EXACT] and it would be moot anyway: the p-adic side is already a theorem and is
+                 EXTREMAL (smallest nonzero multiple of p^M has absolute value exactly p^M),
+                 so there is no slack for a better p-adic tool to take
+   ADDED  [FINDING] the theory that DOES compare finite-place divisibility with archimedean
+                 size is HEIGHT THEORY, and notes/heights_and_the_window.md (2026-07-21)
+                 already names it "the fifth source of inequality" with a §9 re-audit verdict
+                 PROMOTE TO THM. Tier 3's question is answered AFFIRMATIVELY by existing work,
+                 eight days earlier, under a different name — the tier needs a pointer, not a
+                 route
+   ADDED  [EXACT] and this agrees with R44's prohibition: height theory IS the archimedean-
+                 size-input class, so the only legal instrument and the corpus's converged
+                 mechanism family are the same thing, reached independently
+   ADDED  [EXACT, renamed] the fold IS a Frobenius lift, in the verbatim source sense:
+                 e(T) = (1+T)²−1 = 2T+T² satisfies e = pT+higher and e ≡ T^p mod p at p = 2,
+                 so it is the LUBIN–TATE [2] of the formal multiplicative group over ℤ₂,
+                 restricting to x ↦ x² on the 2^v-torsion (checked v = 3,4,5)
+   ADDED  [EXACT] two scope corrections: x ↦ x^p is the IDENTITY on μ_n when n ∣ p−1 (six
+                 cells; R43.4), so the fold is no Frobenius of the working field; and μ_{2^k}
+                 is INFINITESIMAL in char 2, so there is no group map to lift — the lift is
+                 formal-group-level only
+   ADDED  [RULE] third appearance of "this object has no moduli" (R46, R47.3, here) — stated as
+                 a rule: any frame whose content is a CHOICE within a moduli space is empty here
+   ADDED  [EXACT] p-adic Teichmüller is killed on one integer: G_m = P¹∖{0,∞} has χ = 0, the
+                 excluded borderline. And the obstruction has a cause shared with the object's
+                 definition — it is non-hyperbolic BECAUSE it is a group, and it is a code
+                 crystal because it is a group
+   KILLED        Serre–Tate as the relevant standard (its content is a choice among lifts;
+                 G_m's lift is unique)
+   SCOPED        "time evolution = iterated Frobenius at the place 2" — exact, about the
+                 DOMAIN's place-2 structure, silent about the coefficient field
+```
+
+**The finding, in one sentence.** Tier 3 asked whether mature mathematics recognizes the mode-12
+wall and nominated p-adic Hodge theory; the nomination fails on a single structural fact — **Fontaine's
+theory compares de Rham to `p`-adic étale, both at the place `p`, and contains no archimedean place
+at all, whereas correction (d) puts our failing place at `∞`** — and it would be moot even if it
+applied, since the `p`-adic side of the audit is already a theorem with provably zero slack; but the
+*question* has an affirmative answer, and the corpus supplied it eight days earlier under another
+name: the mathematics of *"archimedean size against `p`-adic divisibility"* is **height theory**,
+which `notes/heights_and_the_window.md` already identifies as the program's fifth source of
+inequality and carries at THM level, and which is exactly the archimedean-input class R44's
+prohibition says every proof must contain — two independent routes converging on one mechanism
+family; meanwhile the round's second seed survives with its name fixed: **the fold is the Lubin–Tate
+`[2]` of the formal multiplicative group over `ℤ₂`**, a genuine Frobenius lift by the source's own
+two conditions, but at the place 2 and at the level of formal groups only — Frobenius on the
+coefficient field is the identity and `μ_{2^k}` has no char-2 reduction — while Serre–Tate and
+Mochizuki's theory both fail for reasons this object keeps producing: it has **no moduli**, and it is
+**not hyperbolic**, because it is a group.
