@@ -2405,11 +2405,16 @@ one representative per shell, and the machine-checked
 via this route, is exactly 13 numbers — one energy bound per radial shell.**
 The 2048 coprime rows are the angular modes: all Galois-equivalent to row 1,
 all carrying exactly row 1's energy (`rowEnergy_coprime`), all silent about
-the shells. The boundary shell `l = 0` is *proven* (row 1 fires by 0.033%);
-every deeper shell trades collision degeneracy `2^l` against multiplicity
-budget `M_l ≈ q/2^{l+1}` — the two move in lockstep, and R37 (in flight) is
-pricing whether the trade is exactly neutral or whether the whole wall
-lives in the top shell `l = 12`.
+the shells. *(Amended after R37/#75: the original text here claimed shell
+`l = 0` "proven" — that conflated the beyond-Johnson corner `qBJ = 42782`,
+where `archBound_row_one_BJ` genuinely fires, with the prize band. At the
+prize NO shell's estimate closes: the per-root requirement is `GM < 2.0000`
+flat across all 13 shells — equipartition, the Schwarzschild tuning — while
+the achievable ℓ²-estimate starts 9.4943 bits over at `l = 0` and worsens
+with depth; with the honest multiplicity `dyadicMult` the binding shell is
+`l = 11` at 14.9943 bits, and the single-`K` audit is FALSE at the prize by
+12.0004 bits in `K`-units. The column is the honest wall, one number per
+shell, not a partially-climbed ladder.)*
 
 **4. The boundary capacity equals the bulk budget, exactly, at the prize
 point.** The Schwarzschild identity `q·log₂p = 2^20 = n = 2φ(n)` has now
@@ -2432,3 +2437,51 @@ shell; its interior is dynamically empty, its registers are stabilizer
 states, its boundary and bulk budgets coincide exactly at the prize point —
 and the single open question is a 13-entry column of energies, one per
 shell, of which the outermost is proven and the rest are the wall.**
+
+---
+
+## What the 13-shell energy column is telling us (2026-07-29, orchestrator; feeds R38)
+
+The column (one energy per radial shell `l = 0..12`, machine-checked as the
+hypotheses of `dyadic_energy_audit_implies_orbit_rigid_perRow`) is not a
+to-do list of thirteen similar problems. Read closely it says four things:
+
+**1. The requirement is flat; only the estimate degrades.** The per-root
+requirement is `GM < 2.0000` at every shell identically (R36's
+information-neutrality of the `2^k`-th-power raising) — radial
+equipartition, the Schwarzschild tuning seen from inside. The *deficit*
+profile (9.49 bits at `l = 0` rising to 14.99 at the binding shell
+`l = 11`) belongs entirely to the ℓ²-mass ESTIMATE, not to the requirement.
+Mode 12 in radial form: the wall is made of estimates, and R37 proved the
+estimate route is not merely short but false at the prize. Whatever makes
+harith true is cancellation structure invisible to mass arguments.
+
+**2. The binding shells are singleton orbits.** Orbit 11 is the single row
+`r = 2048` (its next Galois sibling `3·2048` exits the band) and orbit 12
+is the single row `r = 4096`. No angular averaging is available there —
+which is simultaneously why the estimate is worst (no Galois companions to
+share the bound) and why the object is most rigid (the statement is about
+ONE algebraic number each).
+
+**3. The deep shells live on SMALL domains.** The shell-`l` statement is a
+genuine `μ_{n/2^l}` statement raised to the `2^l` (R36) — at `l = 11` and
+`l = 12` the underlying domains have size measured in hundreds, where
+exhaustive computation and exact classification (2-power vanishing sums:
+everything is antipodal pairs, Lam–Leung is trivial at 2-power level)
+replace estimates entirely. The column's hard end is its computable end.
+
+**4. Candidate self-similarity (to be verified, not assumed — R38).** The
+band constraint itself appears to descend: rows of `v₂ ≥ l` fold to the
+band of the `2^{-l}`-scale domain with folded width `~q/2^l`. If exact,
+the shell-`l` statement of the `(n, q)` instance is the shell-`0` statement
+of an `(n/2^l, q/2^l)` instance — harith would be SELF-SIMILAR down the
+tower, with the banked `(512, 2)` minimal-deficit instance (task #57) as
+the basis case and the binding orbit 11 the first rung above it. That would
+convert the column from thirteen estimates into one induction. R38's job is
+to make this exact or kill it.
+
+Holographic reading, one line: the column is the machine's radial energy
+spectrum — flat requirement (equipartition), estimate-deficit growing
+toward the horizon, all curvature concentrated in the two singleton inner
+shells, and a suspected scale-invariance that would make the whole bulk a
+rescaling of its own innermost layers.
