@@ -782,3 +782,69 @@ accidental degeneracy names the sporadics, the Frenkel line locates them,
 and homometry (2) is the FIRST candidate for what a hidden operator would
 actually be — a factor swap. The quotient test and the difference-multiset
 test together decide: symmetry, mechanism, or accident.*
+
+## Weyl denominator, cyclic sieving, and the metaplectic correction (2026-07-29)
+
+*Seeds: Weyl denominator formula (= Vandermonde), affine Lie algebras,
+vertex operator algebras, 2D CFT. Three landings, and — the important one —
+a PREDICTED FAILURE + FIX for the S/T job now running.*
+
+**(1) Exact, small: the DFT matrix IS the Vandermonde matrix of μ_n, so
+the Weyl denominator formula prices our S operator.** `S_{jk} = ζ^{jk}` is
+`V(1, ζ, …, ζ^{n−1})`; the denominator formula/Vandermonde product gives
+`det S = ∏_{i<j}(ζ^j − ζ^i)`, whose square is ± the discriminant of
+`Xⁿ − 1 = ± n^n`. The DFT eigenvalue multiplicities on {±1, ±i} (the
+classical Gauss-sum count, `G(1,n) = (1+i)√n` for `4 | n`) are the finite
+shadow of the Weyl-denominator sign character. Everything about S's
+normalization in the S/T test is fixed by this — exact, no room.
+
+**(2) Content: cyclic sieving counts the crystal at every scale, for
+free.** The Reiner–Stanton–White cyclic sieving phenomenon: the number of
+m-subsets of ℤ/n fixed by rotation by n/d is the q-binomial
+`[n choose m]_q` evaluated at `q = ζ_d`. Rotation-fixed subsets ARE the
+crystal (Stationary.lean's `crystal_eq_stationary`, in flight) — so CSP is
+an exact, known, closed-form census of the crystal atom at every (n, m, d)
+simultaneously, and its standard proof mechanism is character theory (the
+Weyl-character-formula family: counts = characters evaluated at group
+elements = alternant ratios). The same calculus organizes the whole
+census: the grand generating function `∏_{a∈μ_n}(1 + t·x_a)` is a
+fermionic (dual-Cauchy) product whose Schur expansion, specialized at the
+root-of-unity alphabet, is governed by exactly these evaluations — the
+boson–fermion correspondence's finite shadow, with the Jacobi triple
+product as its infinite-n limit. If the S/T relations hold, THIS is the
+calculus the Rademacher expansion would be written in.
+
+**(3) The catch that matters — sent to the builder mid-run: our T is the
+WRONG generator for SL₂, and the failure shape is predictable.** In the
+affine/VOA story, modularity of characters is a THEOREM (Kac–Peterson for
+affine algebras; Zhu for rational VOAs) — that is the machine that makes
+Cardy/Rademacher exact, and the S/T job probes its finite analogue. But
+the finite-group version of that theorem is the WEIL REPRESENTATION of
+SL₂(ℤ/n) on ℂ[ℤ/n], and its generators are S = normalized DFT and
+**T = the QUADRATIC phase** `diag(e(x²·c/n))` — a finite Gaussian/theta
+twist. Our `Rigidity.twist` is the LINEAR phase `diag(ζ^x)`; DFT conjugates
+linear phases to translations, so ⟨S, T_linear⟩ generates the finite
+HEISENBERG–WEYL group (extended by the order-4 Fourier element), not an
+SL₂ quotient. Prediction, falsifiable within the running job: `S² = n·J`
+and `T^n = 1` hold exactly, but `(ST)³ = scalar·S²` FAILS for the linear
+twist — and the fix is to add the quadratic variant. Two sharp extras:
+(i) on a 2-POWER domain the Weil representation is exactly the anomalous
+case (metaplectic: quadratic phases need 2n-th roots, Gauss sums land in
+`ℤ[ζ_8]`) — the anomaly factors are 8th roots of unity and should be
+MEASURED, not rounded away; the prize domain n = 2^20 sits maximally deep
+in the anomalous case, which is itself information: the finite free boson
+here is metaplectic, not linear. (ii) If the Weil relations hold for
+(S, T_quad) — they must, it is a theorem — the real test becomes: do the
+COUNT VECTORS lie in small Weil-isotypic components, with the crystal atom
+in the theta component (Gaussians = DFT eigenvectors = finite theta
+functions, and combs are DFT-stable [THM])? That decomposition, not the
+relations themselves, is the finite Zhu theorem — and the gas/crystal
+split into separate subrepresentations is exactly the polar/smooth split
+Rademacher needs.
+
+*Status: (1) exact; (2) exact theorem imported (CSP) + calculus
+identified; (3) prediction + protocol correction, resolvable by the job
+already running. The affine/VOA seeds thus convert the S/T test from
+"does modularity hold?" into the correctly-posed "which Weil-isotypic
+components carry the counting?" — with the metaplectic anomaly of 2-power
+domains as a first-class measurable.*
