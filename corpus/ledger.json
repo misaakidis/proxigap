@@ -5273,6 +5273,17 @@
       "track": "rigidity",
       "why_closed": "induction step derived exactly; shown vacuous below the top level and equivalent to harith at it",
       "edges": []
+    },
+    "COMMUTANT.GROUPOID.THM": {
+      "id": "COMMUTANT.GROUPOID.THM",
+      "statement": "R21 ABSORBED, AND THE RE-TYPING KILLED A HYPOTHESIS (Commutant.lean round 2, e75a9e8, build 3372 green, 13 new declarations standard axioms by print): (1) FibreTransitive re-typed over the block-move GROUPOID (blockOf/blockMove/BlockMoveDefined/BlockStep/BlockReachable via ReflTransGen — partiality in the definedness predicate, quantifier over a named partial action); rigidPair_of_fibreTransitive now needs NO Schur-type input — reachability IMPLIES rigidity, via rigidPair_of_blockStep (one move = one block out, one block in, both difference-halves block unions) and RigidPair.trans' (RigidPair IS transitive on subsets of L — the real content, by case split on a ∈ N); the Submonoid version kept, marked superseded. (2) R21's two prose facts are theorems: bandSyn_move_of_blockSum_zero — NOTHING about the coset split enters the proof (vanishing band sums of the moved blocks is all), which is exactly WHY the level-(v+1) groupoid is S_{2B}-shaped: the cross-split case is not special, it is the only case; halfSwap_iff — EA + g^r·EB = EB + g^r·EA ↔ EA = EB given g^r ≠ 1: the ℤ/2 grading is NOT in the commutant, the super hazard absent as a theorem, the discriminator exactly the twist. (3) The degeneracy: sum_split (no new rows); FoldTrans Prop family with the top-fold ⟺ harith documented; annealed_nineteen — the CRUDE bound C(2^v,k) ≤ 2^{2^v} already gives ≥ 524,288 bits of margin against the measured 524,321, so the vacuity below the top is NOT delicate; annealed_twenty_not_lt — the same inequality fails at v = 20 where 2^20 = q·256 EXACTLY: the occupancy identity is the arithmetic reason all content concentrates in the last fold",
+      "status": "THM",
+      "home": "Proxigap/Domain/Commutant.lean",
+      "home_anchor": "FibreTransitive",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "spine": true,
+      "edges": []
     }
   }
 }
