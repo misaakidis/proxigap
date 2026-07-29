@@ -5756,3 +5756,151 @@ v5_q7 vs v6_q3 split (the deciding-cell measurement stands; the
 residue: pairSep is necessary-not-sufficient (89/350 witnesses carry
 eligible primes where no collision occurs) — the further arithmetic
 constraint governing ACTUAL collision is unexamined.
+
+---
+
+## R26 — KSV: the lever was already read and already retracted; the real gap is the variable count and the group action
+
+*Urgent round on `arXiv:2005.05315`. **Correction to the premise first: this was not
+a retrieval failure. KSV was fetched, read from the PDF, and its systems lever was
+assessed and RETRACTED — twice over, by a proof-reading and by a measurement — on
+2026-07-27, before the R-series began.** What is new here is the answer to the two
+questions those notes did not ask, and both are negative for structural reasons
+stronger than the `h²` floor.*
+
+### R26.1 The premise, corrected [and the real lesson for the ledger]
+
+* `notes/ksv_read_in_full.md` (2026-07-27) — read **from the PDF**, quotes
+  Conjecture 1.3 and Theorem 1.2 verbatim, and corrects two earlier
+  mischaracterisations.
+* `notes/ksv_systems_lever_is_confined_to_one_dilation_line.md` (same day) —
+  **retracts the `h^{2/3}` lever**, with (a) the proof-reading of eq. (1.10) and
+  (b) a full-window measurement: orbits per occupied `j`-line
+  `= 1.000 / 1.025 / 1.000` at `n = 32/64/128`. *"Theorem 1.2 collapses to its
+  `h = 1` case — which is Corvaja–Zannier."*
+
+**No R-round used it because it had already been killed.** The genuine failure is
+**corpus hygiene**: neither note carries a ledger claim, so the *superseded*
+"`[LIT — the usable lever]`" line in the older verdict note is what a scanner
+re-surfaces. **Lesson, for the ledger: a retraction that lives only in note prose
+is invisible to retrieval. Retractions need claims.** Recorded as
+`KSV.LEVER.RETRACTED.TWICE`.
+
+### R26.2 The theorem, its denotations, and its engine [from the verbatim quote]
+
+> **KSV Theorem 1.2.** `P` irreducible, `deg_X P = m`, `deg_Y P = n`, `P♯` at least
+> two monomials. There is `c₀(m,n)` such that for any multiplicative subgroup
+> `G ⊆ F_p^*` of order `t` with `½p^{3/4}h^{−1/4} ≥ t ≥ max{h², c₀}`, and
+> `G`-independent polynomials,
+> `Σ_{i=1}^{h} #{(u,v) ∈ G² : P_i(u,v) = 0} < 12mn(m+n)·g·h^{2/3}t^{2/3}`.
+
+**Denotations: `t = |G|` (the subgroup order), `h` = the number of equations.**
+The round's reading is right on both.
+
+**Method: Corvaja–Zannier, not Stepanov.** The engine is eq. (2.1): eq. (1.10)
+forces `P_k(X,Y) = P(λ_kX, μ_kY)` — *dilates of one `P`* — and the proof turns
+them into **one curve on `h` disjoint translated grids** `λ_k^{−1}G × μ_k^{−1}G`.
+Disjointness of those grids is what the `h^{2/3}` saving is made of. This matters
+for what generalises, as the round anticipated.
+
+### R26.3 Pricing at our parameters: the `4×` miss is real but is NOT the binding gap
+
+**The round's arithmetic is confirmed:** with `t = |μ_n| = 2^20`, the floor
+`t ≥ h²` gives `h ≤ 2^10 = 1024`, against our band `h = q = 4096` — **a miss by
+exactly `4×`.** But two prior obstructions bind far harder:
+
+1. **VARIABLE COUNT.** KSV counts points of `G²` — **two** subgroup variables. A
+   PTE pair of half-size `t` is a system in **`2t ≈ 2^19` subgroup variables**.
+   Corvaja–Zannier technology is for bounded-variable curves. **The genre mismatch
+   is the variable count, and it misses by `2^18`, not by `4`.**
+2. **THE FAMILY IS A DILATION ORBIT; OURS IS A POWER ORBIT.** Our `r`-th band row
+   is the first row composed with `x ↦ x^r`; KSV's family is `X ↦ λX`. **Different
+   group actions**, and the proof's engine breaks under ours: the analogues of the
+   translated grids are `{x : x^r ∈ G}`, which **nest rather than being disjoint**,
+   so the disjointness that produces `h^{2/3}` is unavailable.
+
+> **Answer to 2(b): the `h²` floor is not the thing to attack.** The Galois
+> structure the round hoped would let `h` drop below `√t` is precisely the *wrong*
+> structure — KSV needs translations, our band has powers, and the method's engine
+> is disjointness of translated grids. Improving their `h`-dependence for
+> *structured* systems would not help, because our system is not in the admissible
+> family at any `h`.
+
+### R26.4 (2a) The coarse-band composition: exact, elegant, and strictly unfavourable
+
+Even setting KSV aside, the coarse/fine composition is worth deriving, and it
+works **exactly**. Coarse rigidity at band `q₁` forces `c` to be
+`μ_{d0(q₁)}`-block-periodic, i.e. `c_i = h_{i mod B₁}` with `B₁ = n/d0(q₁)`; the
+surviving band rows are the multiples of `d0(q₁)`, and each imposes `h(ω^s) = 0`
+with `ω` of order `B₁`. At `q₁ = 1024`:
+
+```text
+   d0(1024) = 2048 ,  B₁ = 512 ,  surviving rows r = 2048, 4096
+   ⟹ h(ω) = h(ω²) = 0 ,  ω of order 512  —  a PTE-order-2 problem at n' = 512
+   ⟹ char-0 rigidity gives d0(2) = 4  ⟹  512/4 = 128 fine blocks
+   and the DIRECT route gives n/d0(4096) = 128 .        ✓ EXACT MATCH
+```
+
+**The composition lands on the right answer.** But the pricing kills it, because
+**R15's deficit is monotone *decreasing* in `q`** (a bigger band forces more
+primes):
+
+```text
+   DIRECT   q = 4096, n = 2^20   deficit 10.49 ×
+   STAGE 1  q = 1024, n = 2^20   deficit 41.98 ×      ← 4× WORSE than direct
+   STAGE 1  q = 2048, n = 2^20   deficit 20.99 ×
+   STAGE 2  q = 2,    n' = 512   deficit  5.00 ×
+```
+
+> **Any coarsening makes stage 1 strictly harder**, so the composition is never
+> favourable. This is R21's degeneracy again — all content at the finest scale —
+> now in the *band* variable rather than the *domain* variable. **Coarse rigidity
+> plus fine annealed pricing does NOT compose the way `annealed + crystal` did**,
+> and the reason is one-line: the crystal composition added two *independent*
+> contributions, whereas this one *chains* two hypotheses and the chain is only as
+> good as its worst link.
+
+**One thing worth banking:** stage 2's deficit is **`5.00`, the smallest anywhere
+on the board** (against `10.49` direct, `9.58` for the exact-Mahler variant of
+R16). The reduced instance `(n' = 512, q'' = 2)` is the closest any instance comes
+to R15's criterion, and it has only `512` variables. Not close enough — but it is
+the best corner, it is tiny, and it is exhaustively computable.
+
+### R26.5 (3) Is there a fourth unconditional zone? **No.**
+
+KSV does not apply (R26.3), and coarser bands are harder (R26.4), so nothing is
+added to R22's zone 1. **I decline to manufacture a fourth zone.** The phase-plane
+map stands as R22 left it: proved to `1.568 × Johnson`, predicted to `1.686 ×`,
+heuristic-dead above.
+
+### R26.6 (4) The `§7` derandomization frame — a real gap, and a useful reframing
+
+`[680 §7]` frames the whole problem as **derandomising random-puncturing
+results** (small-bias sets, subspace designs `[BCDZ26]`). The program has never
+engaged this, and it should. My one-paragraph assessment:
+
+> Random puncturing gives capacity-achieving list-decodability for a *random*
+> evaluation set; derandomisation asks for an explicit one. **`μ_n` is maximally
+> structured — a subgroup — which is the opposite of what small-bias sets and
+> subspace designs produce, and its automorphism group is exactly what creates the
+> crystal.** So the honest reframing is: **the prize asks whether `μ_n` is a good
+> derandomisation of random puncturing *up to the crystal correction*** — the
+> crystal being the price of the symmetry that makes the domain explicit and FFT-
+> friendly in the first place. That is a genuinely clarifying statement of the
+> problem and it connects the program to a literature it has not touched. **The
+> specific question for R27: does subspace-design technology have any analogue for
+> multiplicative subgroups?** My prior is no — designs are engineered to *destroy*
+> the structure `μ_n` is chosen for — but the question has not been asked and it is
+> cheap to ask.
+
+### R26.7 Net
+
+| item | verdict |
+|---|---|
+| retrieval failure? | **No** — read from the PDF and retracted twice on 2026-07-27; the failure is corpus hygiene (retractions without claims) |
+| KSV Thm 1.2 denotations | `t = |G|`, `h` = #equations; engine is Corvaja–Zannier via **disjoint translated grids** |
+| the `4×` miss (`h ≤ 1024` vs `q = 4096`) | **confirmed**, but not binding |
+| the binding gaps | **variable count** (`2` vs `2^19`) and **wrong group action** (dilation vs power) |
+| coarse-band composition | **exact and lands on `B = 128`**, but stage 1 is `4×` worse than direct — never favourable |
+| fourth unconditional zone | **none** |
+| `§7` derandomisation | real gap; reframes the prize as "is `μ_n` a good derandomisation up to the crystal?" — flagged for R27 |
