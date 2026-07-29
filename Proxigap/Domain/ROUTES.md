@@ -6692,3 +6692,23 @@ quasicrystalline; it is **`ε`-biased**. The parameter is *bias*, not a window:
 | char-0 rigidity as *single period* | **2-power only** | telescoping of `∏Φ_{2^s}` |
 | R15 Galois multiplicity | any `G` with `(ℤ/m)^×` acting on `R` | count becomes `#{r ∈ R : gcd(r,m)=1}` |
 | **the three-stratum spine** | any `m` | type = splitting of `p` in `ℚ(ζ_m)`; scale = entropy; residue = ideal membership in `ℤ[ζ_m]` |
+
+### R22-RETRACTION (2026-07-29, filed by the orchestrator at the author's own request)
+
+R22's headline — "unconditional beyond-Johnson determination proved to
+1.568×J" — is RETRACTED. The claim rested on the informal all-rows
+archimedean estimate (Σc² ≤ 2t at every band row); the formalized
+instantiation (NormBound/PhasePlane, BREAK 1b) shows that energy is an
+equality ONLY at row 1: twisted rows a ↦ 2^k·a mod n are 2^k-to-one with
+per-row constant 1 + ½log₂t + k/2, row 2 already fails by 516,608 bits
+at the (0.4592, 256) point, and the extremal case of the row-energy
+growth is precisely the block-structured case the conclusion concerns —
+a wall (R16.2's relative-norm loss, located exactly), not slack. What
+SURVIVES of R22: the phase-plane framing, the freezing-line reading (now
+exact via T = 1/log p), the R15-firing map AT ROW 1 (3,584 bits of
+margin — real and exactly that thin), and the scale-invariance of mode
+12 along the critical curve. What does not: any unconditional zone above
+Johnson. R24's layer sum inherits the same gap (it consumed R22's
+zone). The row refactor (rowNorm/rowEnergy) makes this class of error
+typecheck-impossible going forward. Third instance of the program's
+central hygiene lesson: instantiation catches what reading does not.
