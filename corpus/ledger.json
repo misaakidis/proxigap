@@ -4917,6 +4917,16 @@
           "under": "explicitBound supersedes the existential histBound; per-instance certificate discharges the scope caveat witness-by-witness"
         }
       ]
+    },
+    "CRYSTAL.EQ.STATIONARY.THM": {
+      "id": "CRYSTAL.EQ.STATIONARY.THM",
+      "statement": "THE CRYSTAL IS THE FIXED LOCUS OF THE ROTATION, MACHINE-CHECKED (8afd675, wired at Domain.lean:136, root build 3362 jobs green, standard axioms by print): Stationary.lean proves crystal_eq_stationary — the full syndrome vector (orders 0..n-1) is invariant under the shift M ↦ g^s·M iff M is a union of ⟨s⟩-orbits (equivalently ⟨gcd(n,s)⟩-cosets), via psumExp_shift (equivariance p_r(g^s M) = g^{rs} p_r(M)), syndrome_injOn (the full syndrome is a COMPLETE invariant, by Fourier inversion from Isodual.dft_dft), and shift_eq_iff_orbit. This re-derives the Crystal.lean coset-union classification DYNAMICALLY: no energy minimization, no PTE rigidity — stationarity alone forces coset structure, delivering DEEP.md's 'crystal = stationary states of the twist dynamics' as a theorem. FORMALIZER CORRECTION recorded: 'stationary up to a global phase' is vacuous for the FULL syndrome — the order-0 component is |M| ≠ 0 (psumExp_zero), forcing the phase to 1; a genuinely phased version needs the truncated band r ∈ [1,w] and becomes a coset-of-annihilator support statement whose answer depends on w — flagged as a DIFFERENT theorem, not a corollary. Subgroup direction resolved: invariance ⟺ supp(1̂_M) ⊆ ⟨n/gcd(n,s)⟩ ⟺ union of ⟨gcd(n,s)⟩-orbits, no inversion",
+      "status": "THM",
+      "home": "Proxigap/Domain/Stationary.lean",
+      "home_anchor": "crystal_eq_stationary",
+      "object": "Lambda_max",
+      "track": "census",
+      "edges": []
     }
   }
 }

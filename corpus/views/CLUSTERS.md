@@ -24,6 +24,7 @@ mindmap
     census
       (unclustered)
         ▨ CENSUS.GAS.VERDICT
+        ■ CRYSTAL.EQ.STATIONARY.THM
         ▨ FRENKEL.KNEE.JOIN.NOT.RATIO
         ■ HISTOGRAM.STABILITY.THM
         ■ PAIRSEP.CERTIFICATE.THM
@@ -156,7 +157,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `experiments/pte_pair_census.py` | — |
+| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/Stationary.lean`, `experiments/pte_pair_census.py` | — |
 
 ### conjecture
 
