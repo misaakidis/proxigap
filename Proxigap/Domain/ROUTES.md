@@ -3764,3 +3764,37 @@ nothing**, which is exactly the status the census verdict already assigned to th
 annealed model (R12.5(c)); the advance is that the *sporadic* population now has
 the same one-line law as the rest, its knee is explained, and its prize-point
 value is pinned at `2^{−56.5}` anchored with a 179.7-bit margin under the block term.
+
+### R12.6 Anchored.lean lands, and the "+1" dissolves by Pascal (2026-07-29)
+
+`Anchored.lean` (c4fb31f, verified: build 3363 green, standard axioms)
+machine-checks the move classification — `RigidPair` (both symmetric-
+difference halves are block unions) ⟹ a fibre is determined by its
+`fullBlocks` set ⟹ `card ≤ C(B−1, j)` — and chains it through the sliver:
+**`rigidity_implies_prize : Λ ≤ C(127,64)+1 → Λ < 2^128`, with factor-16
+slack** (the sliver gives 2^4·C(127,64) < 2^128, so the hypothesis need
+not be tight). The composite-move subtlety lands entirely in the
+hypothesis (RigidPair quantifies over all same-syndrome pairs), which is
+exactly why the quantifier upgrade is free. THE one hypothesis left is
+`RigidPair` at char p — Crystal's char-0 conclusion transplanted. The
+module proves that this single hypothesis suffices for the grand list
+challenge: THE statement is now the ONLY statement, machine-checked.
+
+**The census "+1" puzzle, resolved (orchestrator, against the
+formalizer's non-rigid-member hypothesis).** The formalizer noted its
+ceiling is `C(B−1, j)` while the census hits `C(B−1, ⌊t/D⌋) + 1`, and
+proposed a non-rigid member at the top of each fibre. Not needed: the top
+fibre is the PURE-BLOCK fibre (the zero-syndrome bucket = all block
+unions), where `hpart` (some block partial in every member) FAILS and the
+un-decremented count `C(B, j)` applies — all members pairwise rigid, no
+anomaly. Every completed census cell has `j = ⌊t/D⌋ = 1`, where Pascal
+collapses the two readings: `C(B,1) = C(B−1,1) + 1` identically. So the
+census could never distinguish them. The DECIDING CELL is any `j = 2`
+cell, e.g. `(n=32, q=1, t=4)`: pure-block zero fibre must have exactly
+`C(16,2) = 120` members vs the anchored `C(15,2)+1 = 106` — a cheap
+builder check, queued. **At the prize radius the dichotomy closes in our
+favor**: `m̄/D = 63.5` is non-integer, so no pure-block fibre exists there
+— that is precisely `no_crystal_prize_radius` [THM] — and only the
+anchored `C(127,64)` branch applies. The remaining Finset bookkeeping
+(`hj`: j constant on a fibre; the two-branch statement replacing `hpart`)
+is formalizer round 2.

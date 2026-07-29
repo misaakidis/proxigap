@@ -4949,6 +4949,17 @@
           "kind": "implies"
         }
       ]
+    },
+    "ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM": {
+      "id": "ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM",
+      "statement": "RIGIDITY ⟹ PRIZE AS ONE MACHINE-CHECKED IMPLICATION (Anchored.lean, c4fb31f, wired, build 3363 green, standard axioms by print): the moves-not-members classification — RigidPair blk L M M' (both symmetric-difference halves are block unions) implies a fibre member is determined by its fullBlocks set (eq_of_fullBlocks_eq, a two-line argument: rigidity drags any element's whole block into the difference, contradicting fullBlocks equality), hence card_fibre_le_choose_pred: fibre ≤ C(B−1, j); chained through the Isodual sliver as rigidity_implies_prize: Λ ≤ C(127,64)+1 → Λ &lt; 2^128 WITH FACTOR-16 SLACK (2^4·C(127,64) &lt; 2^128). The composite-move subtlety lands in the hypothesis (RigidPair quantifies over all same-syndrome pairs) — the quantifier upgrade over ClassCeiling is free. Abstract blk : α → ι layer, reusable; Smooth instantiation via blocks-as-fibres of x ↦ x^d. REMAINING HYPOTHESIS, stated plainly: RigidPair at char p (Crystal's char-0 conclusion transplanted) — THE statement is now the ONLY statement. ORCHESTRATOR RESOLUTION of the census +1 (against the formalizer's non-rigid-member reading): the top fibre is the pure-block fibre where hpart fails and the un-decremented C(B,j) applies; every census cell has j=1 where Pascal gives C(B,1) = C(B−1,1)+1 identically, so the census cannot distinguish — no non-rigid member exists; deciding cell (n=32,q=1,t=4): pure-block fibre 120 = C(16,2) vs anchored 106, queued to builder; at the prize radius no pure-block fibre exists (no_crystal_prize_radius, 63.5 blocks) so only the anchored branch applies. Honest scope: hj (j constant on fibre) and the two-branch hpart statement are round-2 hypotheses, flagged not hidden",
+      "status": "THM",
+      "home": "Proxigap/Domain/Anchored.lean",
+      "home_anchor": "rigidity_implies_prize",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "spine": true,
+      "edges": []
     }
   }
 }

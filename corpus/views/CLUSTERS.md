@@ -115,6 +115,9 @@ mindmap
         ▧ REFRAME.SUBFIELD
         ▧ REFRAME.TORUS
         ✗ REFRAME.YJ
+    rigidity
+      (unclustered)
+        ■ ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM
     the bridge
       compressor reading
         ✗ OBJ.SIGMA.HASH
@@ -207,6 +210,12 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | shortcuts | `REFRAME.YJ`, `REFRAME.NOMAX`, `REFRAME.TORUS`, `REFRAME.SUBFIELD`, `TARGET.N8`, `CALIB.INTERVAL`, `LADDER.MU3.EXACT` | `notes/STATUS_convolution_residual_inequality.md`, `notes/anchored_ladder_field_design.md`, `notes/hmax_matching_reformulation.md`, `notes/injectivity_inequality.md`, `notes/interval_vs_mu_ladder_run.md` | `experiments/c1_ladder_diagnostics.py` |
+
+### rigidity
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM` | `Proxigap/Domain/Anchored.lean` | — |
 
 ### the bridge
 
