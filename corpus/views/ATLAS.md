@@ -12,6 +12,12 @@ Three row markers, and they mean three different things:
 
 Everything stays on the map. The rule is *visible everywhere, citable nowhere* — deleting a dead formulation is how it gets rediscovered.
 
+## `(unassigned)`
+
+| form | kind | statement | link | status | home | code |
+|---|---|---|---|---|---|---|
+| **—** | — | Laptop census partial (30-instance ladder v=5,6,7, through v7_q1): (1) Frenkel collapse measured exhaustively — v5_q7_t8 (q=t−1) has sporadic_frac=0.0 at both primes, measured=crystal=12 exactly; (2) largest Λ_max ratio yet at v6_q2_t4 p=193: Λ_max=32 vs predicted 15 (ratio 2.133, still 3.7 bits inside the 2^4.83 slack) with SPORADIC argmax fibre (N_sp=800) — sporadic argmax occurs only in the q≤2 degenerate regime, all q≥3 cells block-confined with ratio ≤1.43; (3) R12 bound now 26/26 measured cells; (4) all positive excesses are small-q cells at ≤0.1% relative — no candidate refutation of the gas yardstick. | — | ▨ MEASURED | `experiments/results_pte_pair_census_laptop_partial_20260729.md` | — |
+
 ## `C` — the Reed-Solomon evaluation code on the smooth multiplicative domain
 
 > The object every theorem is actually about. `information crystal` is the class it instantiates and, by Amendment 8, never appears in a theorem hypothesis.

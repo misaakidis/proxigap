@@ -5610,6 +5610,16 @@
           "kind": "needs"
         }
       ]
+    },
+    "CENSUS.LAPTOP.PARTIAL.V567": {
+      "id": "CENSUS.LAPTOP.PARTIAL.V567",
+      "statement": "Laptop census partial (30-instance ladder v=5,6,7, through v7_q1): (1) Frenkel collapse measured exhaustively — v5_q7_t8 (q=t−1) has sporadic_frac=0.0 at both primes, measured=crystal=12 exactly; (2) largest Λ_max ratio yet at v6_q2_t4 p=193: Λ_max=32 vs predicted 15 (ratio 2.133, still 3.7 bits inside the 2^4.83 slack) with SPORADIC argmax fibre (N_sp=800) — sporadic argmax occurs only in the q≤2 degenerate regime, all q≥3 cells block-confined with ratio ≤1.43; (3) R12 bound now 26/26 measured cells; (4) all positive excesses are small-q cells at ≤0.1% relative — no candidate refutation of the gas yardstick.",
+      "status": "MEASURED",
+      "home": "experiments/results_pte_pair_census_laptop_partial_20260729.md",
+      "home_anchor": "FRENKEL COLLAPSE",
+      "emp_flag": true,
+      "note": "User laptop run 2026-07-29, fresh (checkpoint not resumed), captured mid-run at v7_q2_t4. Honest quantifier for the anchored-argmax claim: \"for q≥3, exhaustive cells have block-confined argmax fibre\" (0 counterexamples so far); q≤2 is the known R20.4 degenerate regime. Full JSON to land as experiments/results_pte_pair_census_v7.json when the run completes.",
+      "edges": []
     }
   }
 }
