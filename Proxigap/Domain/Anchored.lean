@@ -60,16 +60,31 @@ At the prize point `n = 2^20`, `q = 4096`, `D = d₀(q) = 8192`, `B = n/D = 128`
 
 (`rigidity_implies_prize`).  That single implication is what turns *the*
 statement into the *only* statement: everything else in the programme is
-downstream of the rigidity hypothesis.
+downstream of the rigidity hypothesis.  The `+1` is kept in the hypothesis only
+as free headroom — the sliver leaves a factor of `16`, so the chain would survive
+`Λ ≤ 16·C(127,64)`.
 
-**A discrepancy worth recording.**  §R12.2's evaluation gives
-`Λ_max = C(B−1, ⌊m/D⌋)` with no `+1` (the `+1` of `Λ_max = 1 + max_M P(M)` is
-already absorbed, since `P(M) = C(j_M+j_c, j_M) − 1`).  The census is reported as
-matching `C(B−1, ⌊t/D⌋) + 1`.  The ceiling proved here is `C(B−1, j)`, so if the
-census's `+1` is real it is *not* accounted for by the anchor argument and one
-member of each such fibre is not rigid — which would be a counterexample to the
-hypothesis at those parameters, not a correction to the count.  The prize
-corollary is stated with a `+1` of slack so that it survives either reading.
+## The two-branch law (§2), and why the census could not see it
+
+The `+1` between `§R12.2`'s `C(B−1, ⌊m/D⌋)` and the census's
+`C(B−1, ⌊t/D⌋) + 1` is **not** a non-rigid member.  It is a second branch:
+
+* **pure branch** — every member is a block union (the zero-syndrome fibre), no
+  block is partial, and the un-decremented `C(B, j)` applies;
+* **anchored branch** — some member has a partial block; that block is then
+  partial in *every* member (`not_mem_fullBlocks_of_partial`), so it is never
+  available to be chosen and the ceiling drops to `C(B−1, j)`.
+
+`card_fibre_le_branch` is the single statement, with no hypothesis beyond
+rigidity.  The census could not distinguish the branches because every completed
+cell has `j = ⌊t/D⌋ = 1`, where Pascal gives `C(B,1) = C(B−1,1) + 1` identically.
+
+**And the prize sits on the anchored branch, unconditionally.**  At `m̄ = 520192`
+with `D = 2^13` the pure branch is *empty*, because a pure block union has
+cardinality divisible by `D` (`dvd_card_of_isPure`) and `2^13 ∤ 520192` — which
+is `FoldRecursion.no_crystal_prize_radius` seen from the fibre side.  So
+`prize_fibre_le_choose_pred` gives the `C(127, 64)` ceiling with no branch
+hypothesis at all.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
@@ -77,6 +92,7 @@ Standard axioms; zero `sorry`; no `native_decide`.
 -/
 import Proxigap.Domain.Isodual
 import Proxigap.Domain.Tower
+import Proxigap.Domain.FoldRecursion
 
 namespace Proxigap.Domain
 
@@ -313,6 +329,84 @@ theorem card_fullBlocks_mul_le {blk : α → ι} {L M : Finset α} (_hM : M ⊆ 
     _ = ((fullBlocks blk L M).biUnion (fun i => L.filter (fun a => blk a = i))).card :=
         (Finset.card_biUnion hdisj).symm
     _ ≤ M.card := Finset.card_le_card hbi
+
+/-- A pure block union has cardinality divisible by the block size. -/
+theorem dvd_card_of_isPure {blk : α → ι} {L M : Finset α} (hM : M ⊆ L)
+    (hpure : IsPureBlockUnion blk L M) {D : ℕ}
+    (hD : ∀ i ∈ L.image blk, (L.filter (fun a => blk a = i)).card = D) :
+    D ∣ M.card := by
+  classical
+  refine ⟨(fullBlocks blk L M).card, ?_⟩
+  have hbi : M = (fullBlocks blk L M).biUnion (fun i => L.filter (fun a => blk a = i)) := by
+    refine Finset.Subset.antisymm (fun a ha => ?_) (fun a ha => ?_)
+    · refine Finset.mem_biUnion.mpr ⟨blk a, ?_, Finset.mem_filter.mpr ⟨hM ha, rfl⟩⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem _ (hM ha),
+        fun b hb hbi => hpure a ha b hb hbi⟩
+    · obtain ⟨i, hi, hai⟩ := Finset.mem_biUnion.mp ha
+      exact (Finset.mem_filter.mp hi).2 a (Finset.mem_filter.mp hai).1
+        (Finset.mem_filter.mp hai).2
+  have hdisj : ∀ i ∈ fullBlocks blk L M, ∀ i' ∈ fullBlocks blk L M, i ≠ i' →
+      Disjoint (L.filter (fun a => blk a = i)) (L.filter (fun a => blk a = i')) := by
+    intro i _ i' _ hne
+    rw [Finset.disjoint_left]
+    intro a ha ha'
+    exact hne ((Finset.mem_filter.mp ha).2 ▸ (Finset.mem_filter.mp ha').2)
+  have hcardM : M.card = (fullBlocks blk L M).card * D := by
+    conv_lhs => rw [hbi]
+    rw [Finset.card_biUnion hdisj,
+      Finset.sum_congr rfl fun i hi => hD i (fullBlocks_subset blk L M hi),
+      Finset.sum_const, smul_eq_mul]
+  rw [hcardM, Nat.mul_comm]
+
+/-- **THE TWO-BRANCH LAW.**  Under rigidity a fibre always obeys the `C(B, j)`
+ceiling, and as soon as **one** member fails to be a pure block union it obeys the
+sharper `C(B − 1, j)` — because a block partial in one member is full in none.
+
+The two branches are real and the census could not separate them: every completed
+cell has `j = 1`, where Pascal makes `C(B,1) = C(B−1,1) + 1` identically.  The
+pure branch is the zero-syndrome fibre (all block unions); the anchored branch is
+everything else. -/
+theorem card_fibre_le_branch {blk : α → ι} {L : Finset α} {Fib : Finset (Finset α)}
+    (hsub : ∀ M ∈ Fib, M ⊆ L)
+    (hrig : ∀ M ∈ Fib, ∀ M' ∈ Fib, RigidPair blk L M M')
+    {j : ℕ} (hj : ∀ M ∈ Fib, (fullBlocks blk L M).card = j) :
+    Fib.card ≤ Nat.choose (L.image blk).card j ∧
+      ((∃ M ∈ Fib, ¬ IsPureBlockUnion blk L M) →
+        Fib.card ≤ Nat.choose ((L.image blk).card - 1) j) := by
+  refine ⟨card_fibre_le_choose hsub hrig hj, ?_⟩
+  rintro ⟨M₀, hM₀, hnp⟩
+  simp only [IsPureBlockUnion, not_forall] at hnp
+  obtain ⟨a, ha, b, hb, hab, hbM⟩ := hnp
+  refine card_fibre_le_choose_pred hsub hrig hj
+    (i₀ := blk a) (Finset.mem_image_of_mem _ (hsub M₀ hM₀ ha)) fun M hM => ?_
+  exact not_mem_fullBlocks_of_partial (hsub M₀ hM₀) (hrig M₀ hM₀ M hM) ha hb hab hbM
+
+/-- **The anchored branch is forced when the block size does not divide the layer.**
+No member can be a pure block union, so only the `C(B − 1, j)` ceiling applies. -/
+theorem card_fibre_le_choose_pred_of_not_dvd {blk : α → ι} {L : Finset α}
+    {Fib : Finset (Finset α)} (hsub : ∀ M ∈ Fib, M ⊆ L)
+    (hrig : ∀ M ∈ Fib, ∀ M' ∈ Fib, RigidPair blk L M M')
+    {j : ℕ} (hj : ∀ M ∈ Fib, (fullBlocks blk L M).card = j)
+    {D m : ℕ} (hD : ∀ i ∈ L.image blk, (L.filter (fun a => blk a = i)).card = D)
+    (hm : ∀ M ∈ Fib, M.card = m) (hnd : ¬ D ∣ m) (hne : Fib.Nonempty) :
+    Fib.card ≤ Nat.choose ((L.image blk).card - 1) j := by
+  obtain ⟨M₀, hM₀⟩ := hne
+  refine (card_fibre_le_branch hsub hrig hj).2 ⟨M₀, hM₀, fun hpure => ?_⟩
+  exact hnd (hm M₀ hM₀ ▸ dvd_card_of_isPure (hsub M₀ hM₀) hpure hD)
+
+/-- **The prize radius forces the anchored branch.**  `2^13 ∤ 520192`
+(`FoldRecursion.Smooth.two_pow_thirteen_not_dvd`), so no member of a prize-radius
+fibre is a pure block union and the `C(B − 1, j)` ceiling applies
+unconditionally.  This is `no_crystal_prize_radius` seen from the fibre side. -/
+theorem prize_fibre_le_choose_pred {blk : α → ι} {L : Finset α}
+    {Fib : Finset (Finset α)} (hsub : ∀ M ∈ Fib, M ⊆ L)
+    (hrig : ∀ M ∈ Fib, ∀ M' ∈ Fib, RigidPair blk L M M')
+    {j : ℕ} (hj : ∀ M ∈ Fib, (fullBlocks blk L M).card = j)
+    (hD : ∀ i ∈ L.image blk, (L.filter (fun a => blk a = i)).card = 2 ^ 13)
+    (hm : ∀ M ∈ Fib, M.card = 520192) (hne : Fib.Nonempty) :
+    Fib.card ≤ Nat.choose ((L.image blk).card - 1) j :=
+  card_fibre_le_choose_pred_of_not_dvd hsub hrig hj hD hm
+    Smooth.two_pow_thirteen_not_dvd hne
 
 end Moves
 
