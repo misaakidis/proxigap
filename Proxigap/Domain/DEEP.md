@@ -1599,3 +1599,118 @@ diffraction is equivalent to periodicity there — so the exhibit stands as an e
 and never as a domain. **The genuine interpolating axis is bias**, and the trade is
 exact: explicitness and the FFT come from being a subgroup, and the crystal is the
 price on that invoice.
+
+---
+
+## Orbitals, free energy, quantum crystals (2026-07-29, user seed round)
+
+*Three seeds. **Item 1 is an EXACT identity and it pins the temperature the
+thermodynamic dictionary never pinned: `T = 1/log p`. It also yields a new exact
+statement — the prize point is GLOBALLY MOLTEN, LOCALLY FROZEN. Item 2 has one
+exact hit and three decorations. Item 3's (c) dies on arithmetic; (b) is the best
+shape-match in the round and yields an exact number.***
+
+### 1. The Boltzmann form of R13 — `[EXACT]`, and it closes the dictionary's oldest loose end
+
+R13's annealed count of sporadic PTE-`q` pairs is `A = Ω·p^{−q}` with
+`Ω = C(n,t)C(n−t,t)`. Read it thermodynamically:
+
+```text
+        p^{−q} = e^{−βE}     with   E = q ,   β = log p ,   T = 1/log p
+        Ω      = e^{S}       with   S = log[ C(n,t)C(n−t,t) ]   (configurational entropy)
+        A      = e^{S − βE}
+        A < 1  ⟺  F := E − T·S > 0 .
+```
+
+> **`[EXACT]` R13's collapse criterion IS `F > 0`: the sporadic phase is
+> thermodynamically unfavourable. The temperature is `T = 1/log p` — pinned, at
+> last.** And `E` has a clean meaning: **`E` counts the band constraints a pair
+> satisfies *by accident* rather than *by symmetry*.**
+
+**The crystal is the `E = 0` ground state**, and this is exact rather than
+suggestive: a block pair satisfies every band constraint *identically*
+(`psum_block_eq_zero`), for all `p`, so it pays no factor of `1/p` at all. Sporadic
+pairs are `E = q` excitations. **Energy = accidental agreement.**
+
+```text
+        p = 97      T = 0.218593        (census small — the anomaly regime)
+        p = 193     T = 0.190017        (census)
+        p = 12289   T = 0.106197        (R15's firing cells)
+        p = 2^256   T = 0.005636        (PRIZE — deep cryogenic, 1/177.45)
+```
+
+**Consequences that land, all exact:**
+
+* **R22's capacity curve is the freezing line.** `H₂(δ) = (½−δ)L` is
+  `n H₂(δ) = qL`, i.e. `S = βE`, i.e. **`F = 0`.** So `δ_cap(L)` is literally a
+  phase boundary in the `(T, δ)` plane, and R22's phase plane *is* a phase diagram.
+* **`[NEW, exact] The prize point is GLOBALLY MOLTEN and LOCALLY FROZEN.** R13's
+  two criteria are the *global* and *anchored* free energies, and at `δ*` they have
+  opposite signs:
+  ```text
+        F_global = q·log₂p − log₂[C(n,t)C(n−t,t)]      = −613 357 bits   < 0   MOLTEN
+        F_anchored = q·log₂p − log₂[C(m̄,t)C(n−m̄,t)]   =    +56.5 bits   > 0   FROZEN
+  ```
+  Sporadic pairs exist in profusion (`2^613 357`) yet no anchor sees one. **That is
+  the exact thermodynamic content of the whole difficulty**, and it explains why
+  every mean-computing method reads "molten" while the truth is local order.
+* **Proof requires deep freezing, not just freezing.** R15 fires only when
+  `L ≥ L_R15`, and `L_R15/L_cap = (1+½log₂(δn))/H₂(δ) = 10.5` at the prize
+  (11.5 at `δ = 0.3`). **The prize is frozen; R15 needs it `10.5×` colder still.**
+  That is mode 12 in thermodynamic coordinates.
+* Small census primes are the **high-temperature** regime — which is exactly why
+  `p = 97` carried every anomaly (R12.5(b), R13's violations, R16.4's outliers).
+
+### 2. Orbitals — one exact hit, three decorations
+
+* **`[EXACT]` Chemical nobility = syndrome inertness.** Both are *complete character
+  sums vanishing*: a closed shell sums over a full set of `m_l` and carries `L = 0`;
+  a full block sums over a full set of `D`-th roots and carries `p_r = 0` for
+  `D ∤ r`. **Same mechanism, not an analogy** — completeness of an orthogonal family.
+  This is `psum_block_eq_zero` with a chemistry name, and the name is earned.
+* **`[VOCAB, shape-match]` Aufbau/Hund = the argmax filling rule.** Our rule —
+  maximise whole blocks, confine the remainder to one block — is a *theorem*
+  (maximise `C(j_M+j_c, j_M)`, R12.2), derived from a binomial, not from an energy.
+  Same *shape* as "fill complete shells first, put the remainder in one place";
+  different justification. Decorative but a good exposition device.
+* **`[VOCAB]` Madelung order = the `v₂`/azimuthal order.** Madelung is an *empirical*
+  rule with no clean derivation; our `v₂` stratification is exact. Different
+  epistemic status — do not pair them in the writeup.
+* **`[VOCAB]` Ionization periodicity = the splitting chart.** Both are "periodicity
+  in a parameter". Nothing transfers.
+
+### 3. Quantum crystals — one number, one kill
+
+* **(a) `[VOCAB]` Zero-point motion = `CRYSTAL.FRACTION.NEVER.INTEGRAL`.** The shape
+  is right (irreducible residual disorder at `T = 0`) but the mechanisms differ —
+  quantum (`ħ ≠ 0`) versus arithmetic (`v₂(m̄) < v₂(D)`). And as in R31.3, **the
+  physics frame is the less informative one**: it says "always", while our theorem
+  says *exactly when* (every radius, at `ρ = ½`) and *by how much*
+  (`D·frac(m̄/D)`). Same verdict as the polymer-crystallinity seed; consistent.
+* **(b) `[VOCAB, best in round; exact number]` The prize fibre is a supersolid.**
+  63 rigid blocks plus one *maximally amorphous* half-block (`B' = 1`, proven in the
+  diamantane round) coexisting in one state — rigid lattice + delocalised component
+  is the definition. No mechanism transfers (Bose statistics and ODLRO versus a
+  divisibility failure), but the fraction is exact:
+  ```text
+        "superfluid fraction"  =  4096 / 520192  =  1/127  =  0.7874 % ,
+  ```
+  and `127` is the ST20 rung / MDS(128) number yet again. **And it composes with
+  §1's new statement**: globally molten, locally frozen, with a `1/127`
+  delocalised fraction — the two seeds land on the same picture from opposite ends.
+* **(c) `[KILLED on arithmetic]` No Pomeranchuk analogue.** The melting curve of
+  solid helium has a *minimum*; ours does not. `L(δ) = H₂(δ)/(½−δ)` has
+  `dL/dδ = [H₂′(δ)(½−δ) + H₂(δ)]/(½−δ)² > 0` for all `δ < ½` — **verified monotone
+  increasing across `(0, ½)`.** The `(δ, log p)` boundary is monotone, so the
+  analogy predicts a feature our phase diagram provably lacks.
+
+### Net
+
+| seed | tag | outcome |
+|---|---|---|
+| 1 Boltzmann | **`[EXACT]`** | `T = 1/log p` pinned; `E` = accidental agreement; crystal = `E = 0` ground state; capacity curve = freezing line; **prize is globally molten, locally frozen**; R15 needs `10.5×` deeper freezing |
+| 2 nobility | **`[EXACT]`** | closed shell and full block are the same vanishing complete character sum |
+| 2 Aufbau / Madelung / ionization | `[VOCAB]` | shape-match, empirical-vs-exact, and pure vocabulary respectively |
+| 3a zero-point motion | `[VOCAB]` | right shape, wrong mechanism; our theorem strictly sharper (cf. R31.3) |
+| 3b supersolid | `[VOCAB]` + exact number | delocalised fraction `= 1/127`; composes with §1 |
+| 3c Pomeranchuk | **`[KILLED]`** | our melting curve is monotone — no minimum exists |
