@@ -625,3 +625,17 @@ gets its last axiom; complete the theory (B2's classification with the
 chain condition sharp) and the proofs get told exactly WHERE a proof must
 live — in what the chain condition forces that no estimate sees. The
 program's two goals are one goal stated twice.
+
+### §13 cumulative-rules addendum (2026-07-29, from task #107)
+
+- **Factorial is cheap, choose is not.** Lean's `Nat.choose` recursion is
+  exponential without memoization (`C(128,64)` blows maxRecDepth at 77 s),
+  but Mathlib's `norm_num` extension for `Nat.factorial` is linear on
+  GMP-backed literals. To certify a huge binomial: route through
+  `Nat.choose_mul_factorial_mul_factorial` and cancel — ~2 s for 38-digit
+  values. Never let a numeral tactic expand a binomial coefficient.
+- **The sliver constant is the RATIONAL 2^129/C(128,64) = 28.41470…,
+  strictly above its limit shadow 16√π = 28.3592… by the first Stirling
+  term (0.196%, 0.00282 bits).** Statements equating the sliver with
+  16√π are limit statements only; the exact constant is rational
+  (Sliver.lean, SLIVER.RATIONAL.THM, certified bracket).
