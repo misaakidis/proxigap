@@ -7510,3 +7510,226 @@ largest excursion ever measured uses 22.5% of it.
 **What did NOT change.** The `q ≤ 2` regime is exactly R20.4's self-correction
 regime, where R15's multiplicity law degenerates; nothing in this capture touches
 the prize point, and nothing touches `harith`.
+
+---
+
+## R36 (task #68) — the dyadic-row requirement is REAL: `v₂` is a Galois invariant, and the re-basing was worth at most 6 bits against a 9.494-bit wall (2026-07-29)
+
+*The question I flagged in R35 as "the cheapest item on the board" is settled, and
+the answer is **no, decisively — twice over.** The re-basing is impossible in
+principle, and it would not have closed anything if it were possible. **What comes
+out instead is a free strict improvement to the Lean statement (4096 rows → 13) and
+one more instance of failure mode 12.***
+
+### R36.0 The verdict in four lines
+
+```text
+  (A) v₂(r) is a GALOIS INVARIANT       ⟹ coprime rows CANNOT reach dyadic rows
+  (B) rowEnergy depends on r ONLY via   ⟹ no representative of an orbit is cheaper
+      gcd(r,n) = 2^{v₂(r)} — the SAME      than any other; the 2048 coprime rows are
+      orbit invariant                       all exactly row 1, and no better
+  (C) mode-12 arithmetic                ⟹ the re-basing was worth ≤ 6.000 bits
+                                            against a 9.494-bit wall at orbit 0
+  (D) what IS free                      ⟹ hsize/hmult restrict from 4096 rows to 13
+```
+
+---
+
+### R36.1 The dependency chain, with file:line
+
+```text
+  Rigidity15.orbit_rigid_of_mult_of_norm_lt        :282   hmult + hsize, ∀ r ∈ [1,q]
+        │  proof body: refine cyclotomic_dvd_twistPoly_of_band hq (fun r hr1 hrq => …)
+        ▼
+  Rigidity15.cyclotomic_dvd_twistPoly_of_band      :213   ← THE ONLY CONSUMER of hsize
+        │  obtain ⟨r, u, hr1, hrq, hu, rfl⟩ := exists_band_odd_factor hq hm hnd
+        │  rw [← twistPoly_twistPoly]; exact dvd_twistPoly_of_dvd hu (hband r hr1 hrq)
+        ▼
+  Rigidity15.exists_band_odd_factor                :154   ← THE DECIDING LINE
+        │  obtain ⟨k, w, hw, hm'⟩ := Nat.exists_eq_two_pow_mul_odd hm
+        │  refine ⟨2 ^ k, w, …⟩                    :162   r := 2^k,  A PURE POWER OF TWO
+        ▼
+  Rigidity15.dyadic_rows_of_orbit_rigid            :318   consumes horb at m = 2^l, l < L
+        ▼
+  Rigidity15.block_of_orbit_rigid / isBlockUnion…  :341/:352  → Crystal → Anchored → prize
+```
+
+**The answer is already visible at `:162`.** `exists_band_odd_factor` does not
+return *some* band row — it returns **`r = 2^k` with `k = v₂(m)`**, the 2-part of
+`m`, and `u = w` the odd part. The transport lemma `dvd_twistPoly_of_dvd` (`:203`)
+only moves divisibility along **odd** twists. So:
+
+> **The rows `hsize` is actually consumed at are EXACTLY the dyadic rows
+> `r = 2^0, …, 2^{⌊log₂q⌋}`.** All 4083 non-dyadic band rows are hypothesised and
+> never used.
+
+---
+
+### R36.2 (A) — the dyadic row is FORCED, and the reason is a one-line invariant
+
+**Row-by-row, at the rows that matter.** `dyadic_rows_of_orbit_rigid` calls
+`horb (2^l)` for `l < L`. To obtain `cyclotomic ∣ twistPoly f (2^l)` from
+`cyclotomic_dvd_twistPoly_of_band` one must write `2^l = r·u` with `u` **odd** and
+`1 ≤ r ≤ q`. The divisors of `2^l` are powers of two, so `u` odd forces `u = 1`,
+hence **`r = 2^l`**. Verified exhaustively for `l = 0..12`: exactly one admissible
+factorisation each.
+
+**And the general statement, which is the real kill.** `σ_u` acts on row indices by
+`r ↦ u·r` with `u` **odd** — `Rigidity15.not_dvd_d0_of_band_odd`'s own docstring
+(`:166`) says it: *"an odd unit preserves the 2-adic valuation."* Therefore:
+
+> **`[THM]` The Galois orbits of the nonzero row indices are EXACTLY the
+> `v₂`-level sets.** (Verified exhaustively at `n = 128`.) `σ_u` transports
+> information **within** a level set and **never between** level sets. The
+> conclusion `horb` is needed on `{m : d0(q) ∤ m} = {m : v₂(m) ≤ ⌊log₂q⌋}` — the
+> union of **13 orbits**, `v₂ = 0,…,12` — so `hsize` needs a representative of
+> **each** of the 13.
+>
+> **The 2048 coprime rows all lie in orbit `0`.** No sequence of Galois twists
+> reaches orbit `12` from them. **The re-basing is not hard; it is impossible.**
+
+This is R15.2 (`band_orbit_iff`, `:181`) read as an obstruction rather than as a
+gift: the same exactness that makes the orbit identity clean is what forbids the
+transfer.
+
+---
+
+### R36.3 (B) — and there is no cheap representative either
+
+The coordinator's sub-question — *does the raising to `2^k` lose or preserve the
+size information?* — has a sharper answer than either alternative.
+
+`rowEnergy n r A B` counts collisions under `a ↦ r·a mod n`, which is
+`gcd(r,n)`-to-one, and `gcd(r,2^{v+1}) = 2^{v₂(r)}`. So
+
+> **`[EXACT]` `rowEnergy`'s worst-case bound `gcd(r,n)·2t` is CONSTANT on each
+> Galois orbit — it depends on `r` only through the orbit invariant `v₂(r)`.**
+
+So even if one could choose freely among the representatives of orbit `k`, they all
+cost the same `2^k`. **`v₂` is simultaneously the Galois orbit invariant and the
+collision-degeneracy exponent — the very quantity that indexes BREAK 1b's loss is
+the quantity Galois cannot change.** That is the round's one-sentence finding.
+
+**On the raising itself: it is information-neutral, exactly.** With
+`sepRes(twistPoly f 2^k) = |sepRes(n/2^k, f)|^{2^k}`, the requirement at row `2^k`
+becomes `|N_{n/2^k}(f)| < p^{q/(2·2^k)}` over `φ(n)/2^k` conjugates. **Both the
+budget exponent and the conjugate count divide by `2^k`, so the required geometric
+mean is `GM < 2` at every dyadic row, identically.** The raising loses nothing.
+What degrades is the *estimate*, not the *requirement* — and it degrades by exactly
+`k/2` bits.
+
+---
+
+### R36.4 (C) — the mode-12 check, which the question fails on its own
+
+Required, all rows (`hsize` is `|sepRes| < p^{q/2}` over `φ(n)` conjugates):
+
+```text
+    log₂GM  <  q·log₂p / (2·φ(n))  =  4096·256 / 1,048,576  =  1.0000  exactly
+```
+
+*(And note what that is: `q·log₂p = 2^20 = n` and `2φ(n) = n`. **The required
+exponent is `1` because of the arithmetic Schwarzschild identity** — R35.3's "point"
+turning up inside R15's budget.)*
+
+Achievable (Parseval + AM-GM, `NormBound.natAbs_rowNorm_sq_le_of_energy`):
+`log₂GM ≤ 1 + ½log₂t + k/2`.
+
+| orbit `k` | `gcd(r,n)` | # band rows | achievable @ worst `t` | **deficit** |
+|---|---|---|---|---|
+| 0 | 1 | **2048** | 10.4943 | **9.4943** |
+| 1 | 2 | 1024 | 10.9943 | 9.9943 |
+| 2 | 4 | 512 | 11.4943 | 10.4943 |
+| … | … | … | … | … |
+| 11 | 2048 | 1 | 15.9943 | 14.9943 |
+| 12 | 4096 | **1** | 16.4943 | **15.4943** |
+
+**Quantifiers, stated.** `t` is the **worst-case** per-side support,
+`t = min(m̄, n−m̄) = 520,192`; the **dominant/typical** `t* = 262,128` gives the
+`10.000` column instead. Both banked numbers are reproduced exactly — `10.494`
+(R22.1, worst) and `10.000` (R16, typical) — which validates the formula against
+the corpus rather than against itself.
+
+> **THE ANSWER TO "does the exact `rowEnergy = 2t` buy real bits?" — NO, it buys
+> ZERO.** Row 1 *is* a coprime row, so orbit 0 is already where the `rowEnergy = 2t`
+> equality holds. The `6.000` bits are what the **dyadic tail costs**, not what the
+> coprime rows **buy**.
+>
+> **And the re-basing could not have closed the gap even if (A) were false.** It
+> would remove `6.000` bits of a `15.494`-bit gap and leave **`9.4943` bits
+> standing** — at orbit 0, where every coprime row already sits. **Failure mode 12,
+> fourth instance: the question was worth at most 6 bits against a wall of 9.494.**
+> Nowhere near 0.42-bit territory; not even the same order.
+
+---
+
+### R36.5 (D) — what IS free: a strictly stronger theorem, for zero mathematics
+
+The chain never uses the 4083 non-dyadic rows, and `exists_band_odd_factor` already
+hands back `r = 2^k`. So the hypotheses can be weakened outright.
+
+**SPEC FOR THE FORMALIZER (task #68 deliverable, dispatch after #67).**
+
+```lean
+-- Rigidity15.lean, replacing the ∀ r ∈ [1,q] quantifiers.  q > 0 throughout;
+-- L := Nat.log 2 q, so the dyadic band rows are 2^l for l ≤ L (13 rows at q = 4096).
+
+theorem orbit_rigid_of_mult_of_norm_lt' {p v q : ℕ} {f : Polynomial ℤ} (hq : 0 < q)
+    (hmult' : ∀ l ≤ Nat.log 2 q,
+      (p : ℤ) ^ (q / 2) ∣ sepRes (2 ^ (v + 1)) (twistPoly f (2 ^ l)))
+    (hsize' : ∀ l ≤ Nat.log 2 q,
+      |sepRes (2 ^ (v + 1)) (twistPoly f (2 ^ l))| < (p : ℤ) ^ (q / 2))
+    {m : ℕ} (hm : m ≠ 0) (hnd : ¬ d0 q ∣ m) :
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f m
+```
+
+*Proof obligation, and it is small.* Refactor `cyclotomic_dvd_twistPoly_of_band`
+(`:213`) to expose the 2-part: `exists_band_odd_factor` (`:154`) already produces
+`⟨2^k, w, …⟩` with `k ≤ Nat.log 2 q` (`hkL`, `:157`), so the only work is to thread
+`hkL` out of that lemma instead of discarding it into `2^k ≤ q`. Suggested shape:
+
+```lean
+theorem exists_dyadic_odd_factor {q m : ℕ} (hq : 0 < q) (hm : m ≠ 0) (hnd : ¬ d0 q ∣ m) :
+    ∃ k u : ℕ, k ≤ Nat.log 2 q ∧ Odd u ∧ m = 2 ^ k * u     -- :156-162 verbatim, hkL kept
+```
+then `cyclotomic_dvd_twistPoly_of_band'` consumes `hband'` at dyadic rows only.
+`exists_band_odd_factor` is retained (it is `band_orbit_iff`'s forward half, `:181`).
+
+**Also free, and independently worth having** (from R35, and now with its scope
+corrected): `rowEnergy_coprime : Nat.Coprime r n → rowEnergy n r A B = 2 * t`,
+a one-line generalisation of `NormBound.rowEnergy_one` — `a ↦ ra` is a bijection of
+`ℤ/n`, so `rA` and `rB` remain disjoint `t`-sets. **Its value is now known to be
+expository, not quantitative**: it makes visible that all 2048 orbit-0 rows are row
+1, which is exactly why they buy nothing.
+
+**What this changes and what it does not.**
+
+```text
+   CHANGES   hsize / hmult quantify over 13 rows, not 4096 (8.3 bits of quantifier);
+             the statement is strictly weaker, hence the theorem strictly stronger;
+             and BREAK 1b becomes visibly a statement about 13 numbers, not 4096.
+   DOES NOT  move a single bit.  The wall is 9.4943 bits at orbit 0 and
+             15.4943 at orbit 12, before and after.
+```
+
+---
+
+### R36.6 The ledger entries this round touches
+
+* **Mode 12 (tight-estimate wall)** gains its fourth instance, and the cleanest one:
+  *a proposed repair whose maximum value (6.000 bits) was below the wall it
+  addressed (9.494 bits) before any of it was attempted.* **The diagnostic to
+  extract: price the repair against the wall BEFORE tracing the dependency.** I
+  traced first and priced second; the price alone would have settled it in one line.
+* **R35's flagged question is CLOSED, negatively**, on two independent grounds
+  (impossible, and worthless if possible).
+* **R15.2's exactness is re-read as an obstruction.** `band_orbit_iff` says the
+  band's Galois orbit is exactly `{m : d0 ∤ m}`; the same statement says the 13
+  orbits are *separate*, and that separation is what BREAK 1b lives in.
+
+**One honest note on scope.** This kills the re-basing *within R15's mechanism*,
+whose only transport is the Galois action. A different mechanism — one that relates
+`|N_{n/2^k}(f)|` to `|N_n(f)|` by something other than equivariance — is not
+excluded by this round; R16.2 already measured that relative norms *strictly lose*,
+so I do not expect one, but the quantifier is "no Galois-transport route", not
+"no route".
