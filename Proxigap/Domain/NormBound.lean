@@ -64,6 +64,7 @@ Standard axioms; zero `sorry`; no `native_decide`.
 import Proxigap.Domain.HistogramStability
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.Analysis.MeanInequalities
 
 namespace Proxigap.Domain
 
@@ -179,6 +180,143 @@ theorem conj_eq_pow_pred {ζ : ℂ} {n : ℕ} (hn : 0 < n) (hζ : IsPrimitiveRoo
     simpa using this.symm
   exact mul_right_cancel₀ hne (by rw [hconj, hmul])
 
+/-- The diagonal test.  `i + (n−1)·j ≡ i − j (mod n)`, so on residues below `n`
+the orthogonality kernel fires exactly on `i = j` — the combinatorial heart of the
+finite Parseval identity, kept entirely inside `ℕ`. -/
+theorem dvd_add_pred_mul_iff {n i j : ℕ} (hn : 0 < n) (hi : i < n) (hj : j < n) :
+    n ∣ i + (n - 1) * j ↔ i = j := by
+  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
+  have hpred : m + 1 - 1 = m := by omega
+  rw [hpred]
+  constructor
+  · rintro ⟨a, ha⟩
+    have hkey : (m + 1) * a + j = i + (m + 1) * j := by
+      have : i + m * j + j = i + (m + 1) * j := by ring
+      omega
+    have h1 : ((m + 1) * a + j) % (m + 1) = j % (m + 1) := Nat.mul_add_mod _ _ _
+    have h2 : (i + (m + 1) * j) % (m + 1) = i % (m + 1) := Nat.add_mul_mod_self_left _ _ _
+    rw [hkey, h2] at h1
+    rw [Nat.mod_eq_of_lt hi, Nat.mod_eq_of_lt hj] at h1
+    exact h1
+  · rintro rfl
+    exact ⟨i, by ring⟩
+
+/-! ## Step 2 — the finite Parseval identity -/
+
+/-- **PARSEVAL, finite form.**  For any integer coefficient vector supported on
+`range n` and any primitive `n`-th root `ζ`, the `n`-point DFT is an isometry up
+to the factor `n`:
+
+```text
+      Σ_{k<n} ‖Σ_{j<n} c_j ζ^{jk}‖²  =  n · Σ_{j<n} c_j²
+```
+
+This is the finite analogue mathlib does not have (its polynomial Parseval is a
+circle *integral*); it is built here from `sum_pow_mul_eq_ite` and
+`conj_eq_pow_pred`, with every exponent in `ℕ`. -/
+theorem sum_normSq_dft {ζ : ℂ} {n : ℕ} (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n)
+    (c : ℕ → ℤ) :
+    ∑ k ∈ range n, ‖∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k)‖ ^ 2
+      = (n : ℝ) * ∑ j ∈ range n, ((c j : ℝ)) ^ 2 := by
+  classical
+  have hconj : (starRingEnd ℂ) ζ = ζ ^ (n - 1) :=
+    conj_eq_pow_pred hn hζ (hζ.norm'_eq_one hn.ne')
+  -- (a) each squared norm is the diagonal-free double sum
+  have hterm : ∀ k : ℕ,
+      ((‖∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k)‖ ^ 2 : ℝ) : ℂ)
+        = ∑ i ∈ range n, ∑ j ∈ range n,
+            ((c i : ℂ) * (c j : ℂ)) * ζ ^ (k * (i + (n - 1) * j)) := by
+    intro k
+    have h1 : ((‖∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k)‖ ^ 2 : ℝ) : ℂ)
+        = (∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k))
+          * (starRingEnd ℂ) (∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k)) := by
+      rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
+    have h2 : ∀ j : ℕ, (starRingEnd ℂ) ((c j : ℂ) * ζ ^ (j * k))
+        = (c j : ℂ) * ζ ^ ((n - 1) * (j * k)) := by
+      intro j
+      rw [map_mul, map_pow, hconj, ← pow_mul, map_intCast]
+    rw [h1, map_sum, Finset.sum_congr rfl fun j _ => h2 j, Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
+    rw [show k * (i + (n - 1) * j) = i * k + (n - 1) * (j * k) by ring, pow_add]
+    ring
+  -- (b) sum over `k`, swap, collapse with the orthogonality kernel
+  have hmain : ∑ k ∈ range n, ((‖∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k)‖ ^ 2 : ℝ) : ℂ)
+      = (n : ℂ) * ∑ j ∈ range n, ((c j : ℂ)) ^ 2 := by
+    rw [Finset.sum_congr rfl fun k _ => hterm k]
+    rw [Finset.sum_comm]
+    have hswap : ∀ i ∈ range n,
+        ∑ k ∈ range n, ∑ j ∈ range n, ((c i : ℂ) * (c j : ℂ)) * ζ ^ (k * (i + (n - 1) * j))
+          = ((c i : ℂ)) ^ 2 * (n : ℂ) := by
+      intro i hi
+      have hi' : i < n := Finset.mem_range.mp hi
+      rw [Finset.sum_comm]
+      have hinner : ∀ j ∈ range n,
+          ∑ k ∈ range n, ((c i : ℂ) * (c j : ℂ)) * ζ ^ (k * (i + (n - 1) * j))
+            = if j = i then ((c i : ℂ) * (c j : ℂ)) * (n : ℂ) else 0 := by
+        intro j hj
+        have hj' : j < n := Finset.mem_range.mp hj
+        rw [← Finset.mul_sum, sum_pow_mul_eq_ite hζ]
+        rcases eq_or_ne j i with rfl | hne
+        · rw [if_pos rfl, if_pos ((dvd_add_pred_mul_iff hn hj' hj').mpr rfl)]
+        · rw [if_neg hne,
+            if_neg (fun hc => hne ((dvd_add_pred_mul_iff hn hi' hj').mp hc).symm), mul_zero]
+      rw [Finset.sum_congr rfl hinner, Finset.sum_ite_eq' (range n) i
+        (fun j => ((c i : ℂ) * (c j : ℂ)) * (n : ℂ)), if_pos hi]
+      ring
+    rw [Finset.sum_congr rfl hswap, ← Finset.sum_mul, mul_comm]
+  -- (c) descend from `ℂ` to `ℝ`
+  apply Complex.ofReal_injective
+  rw [Complex.ofReal_sum, hmain]
+  push_cast
+  ring
+
+/-- **THE PRIMITIVE-ROOT RESTRICTION.**  A nonnegative sum over the primitive
+`n`-th roots is dominated by the sum over *all* `n`-th roots, indexed as the
+powers `ζ^k`, `k < n` — the bridge from `sepRes`'s product (over primitive roots)
+to Parseval's sum (over the full DFT grid). -/
+theorem sum_primitiveRoots_le {ζ : ℂ} {n : ℕ} (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n)
+    (F : ℂ → ℝ) (hF : ∀ u, 0 ≤ F u) :
+    ∑ u ∈ primitiveRoots n ℂ, F u ≤ ∑ k ∈ range n, F (ζ ^ k) := by
+  classical
+  haveI : NeZero n := ⟨hn.ne'⟩
+  have himg : primitiveRoots n ℂ ⊆ (range n).image (fun k => ζ ^ k) := by
+    intro u hu
+    have hu' : IsPrimitiveRoot u n := isPrimitiveRoot_of_mem_primitiveRoots hu
+    obtain ⟨i, hi, hiu⟩ := hζ.eq_pow_of_pow_eq_one hu'.pow_eq_one
+    exact Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr hi, hiu⟩
+  calc ∑ u ∈ primitiveRoots n ℂ, F u
+      ≤ ∑ u ∈ (range n).image (fun k => ζ ^ k), F u :=
+        Finset.sum_le_sum_of_subset_of_nonneg himg (fun u _ _ => hF u)
+    _ = ∑ k ∈ range n, F (ζ ^ k) :=
+        Finset.sum_image fun a ha b hb h =>
+          hζ.pow_inj (Finset.mem_range.mp ha) (Finset.mem_range.mp hb) h
+
+/-! ## Step 3 — AM–GM in the form the norm bound consumes -/
+
+/-- **AM–GM, unweighted, over a `Finset`.**  `∏ b ≤ (Σ b / |s|)^{|s|}` for
+nonnegative `b`.  Derived from mathlib's `rpow`-weighted form with the constant
+weight `1/|s|`; the `rpow → pow` conversion is `Real.rpow_inv_natCast_pow`. -/
+theorem prod_le_div_card_pow {ι : Type*} (s : Finset ι) (b : ι → ℝ)
+    (hb : ∀ i ∈ s, 0 ≤ b i) (hs : s.Nonempty) :
+    ∏ i ∈ s, b i ≤ ((∑ i ∈ s, b i) / s.card) ^ s.card := by
+  classical
+  have hN0 : s.card ≠ 0 := Finset.card_ne_zero.mpr hs
+  have hNR : ((s.card : ℝ)) ≠ 0 := Nat.cast_ne_zero.mpr hN0
+  have hw : ∑ _i ∈ s, ((s.card : ℝ))⁻¹ = 1 := by
+    rw [Finset.sum_const, nsmul_eq_mul, mul_inv_cancel₀ hNR]
+  have hgm := Real.geom_mean_le_arith_mean_weighted s (fun _ => ((s.card : ℝ))⁻¹) b
+    (fun i _ => by positivity) hw hb
+  have hL : (∏ i ∈ s, b i ^ (((s.card : ℝ))⁻¹)) ^ s.card = ∏ i ∈ s, b i := by
+    rw [← Finset.prod_pow]
+    exact Finset.prod_congr rfl fun i hi => Real.rpow_inv_natCast_pow (hb i hi) hN0
+  have hR : ∑ i ∈ s, ((s.card : ℝ))⁻¹ * b i = (∑ i ∈ s, b i) / s.card := by
+    rw [← Finset.mul_sum]; ring
+  have hnn : (0 : ℝ) ≤ ∏ i ∈ s, b i ^ (((s.card : ℝ))⁻¹) :=
+    Finset.prod_nonneg fun i hi => Real.rpow_nonneg (hb i hi) _
+  calc ∏ i ∈ s, b i = (∏ i ∈ s, b i ^ (((s.card : ℝ))⁻¹)) ^ s.card := hL.symm
+    _ ≤ ((∑ i ∈ s, b i) / s.card) ^ s.card := by
+        refine pow_le_pow_left₀ hnn ?_ _
+        rw [← hR]; exact hgm
 
 end Archimedean
 
