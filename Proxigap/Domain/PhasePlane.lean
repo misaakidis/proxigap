@@ -37,6 +37,11 @@ discharges this by the estimate
 resultants over a family — a computed maximum, not an a-priori estimate.  There is
 no proved upper bound on `|sepRes n f|` in terms of `t` at all.
 
+`NormBound.natAbs_sepRes_le_of_prod_le` now supplies the **algebraic half** — the
+exact identity `|sepRes n f| = ∏_u ‖f(u)‖` over `ℂ` — so the residue of BREAK 1 is
+purely analytic (Parseval + AM–GM on that product) with no algebra left in it.
+The break is **not** repaired: nothing here is yet unconditional.
+
 This is not a formality, because the region is *exactly* as wide as the sharpness
 of that bound.  With the crude bound `(2t)^{φ(n)}` in place of `(2√t)^{φ(n)}` the
 constant becomes `1 + log₂t ≈ 19.88` instead of `1 + ½log₂t ≈ 10.44`, and the

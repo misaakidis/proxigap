@@ -64,7 +64,8 @@ Aggregator.  The dependency order is the mathematical order:
       │                       ├── StoneVonNeumann  clock-shift pairs: dim = n and uniqueness, from the relations
       │                       ├── Metaplectic  the S/T convention pinned: c·I and c·J are incompatible
       │                       ├── Commutant  harith's sufficient condition as a Prop + implication skeleton
-      │                       └── PhasePlane  R22's beyond-Johnson point: parameters clean, TWO links missing
+      │                       ├── PhasePlane  R22's beyond-Johnson point: parameters clean, TWO links missing
+      │                       └── NormBound  |sepRes| = prod of |f(u)| over C -- BREAK 1's algebraic half [only C import]
       │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
       │                 └── Shortened  R3's u-ladder: the route survives only at u = 0, where it is free  [MCA.REDUCES.TO.SHORTENED.LIST]
       │                       └── SubJohnson  Johnson supplies L̄ on Z(f₂): an UNCONDITIONAL mcaBadFrac bound  [MCA.REDUCES.TO.SHORTENED.LIST]
@@ -154,6 +155,7 @@ import Proxigap.Domain.StoneVonNeumann
 import Proxigap.Domain.Metaplectic
 import Proxigap.Domain.Commutant
 import Proxigap.Domain.PhasePlane
+import Proxigap.Domain.NormBound
 import Proxigap.Domain.ClusterBound
 import Proxigap.Domain.Shortened
 import Proxigap.Domain.SubJohnson
