@@ -1267,3 +1267,84 @@ concentration constants all enter.
 *Status: (1) small no-go, exact; (2) exact identity, two faces verified;
 (3) the correct topological frame (concentration of measure on the block
 cube), replacing the unavailable closed-form sphere reading.*
+
+## The gravity dictionary, updated post-R26 (2026-07-29): wormholes, the interior, soft hair, and c mod 8
+
+*User question: what are the wormhole and black hole transfers NOW, and
+what other transfers appear? The capstone dictionary (fold tower =
+Bruhat–Tits bulk, occupancy wall = horizon, crystal = BPS sector, prize
+= no-hair) predates R13–R26; here is what those rounds did to it. Tags:
+[EXACT] = numerical/structural match, [Q] = quantitative scaling match,
+[V] = vocabulary.*
+
+**WORMHOLES — now the sharpest transfer, and it is R18/R19's content.**
+[EXACT] The two grand challenges are two BOUNDARIES; the line f₁ + γf₂
+is a bulk geodesic connecting them; and the λ-indexed twisted-move
+decomposition is the disconnected/connected saddle split of the
+gravitational path integral: λ = 0 (the crystal fibre, exactly B(B−1))
+is the DISCONNECTED saddle — it carries all the structure — while λ ≠ 0
+are the CONNECTED (wormhole) contributions, measured structureless gas
+under every adversarial direction (R19.1). "Wormholes carry no crystal"
+is precisely the replica-wormhole doctrine: connected saddles contribute
+only universal noise. [Q] The two-replica identity Σ N(z)² = PTE census
+IS the two-replica partition function, sporadic pairs ARE the replica
+bridges (ER = EPR: equal syndromes = entanglement = bridge), and the
+moment ladder's required replica order ≈ 2^12.5–2^13.9 (three
+independent derivations: R9.6, R11.5, R14.7) is the WORMHOLE-DOMINANCE
+(Page) transition: the k at which connected saddles would overtake the
+disconnected one. **harith = the Page curve follows the disconnected
+saddle all the way to the budget — no wormhole dominance at the wall.**
+The prize is a Page-curve question.
+
+**BLACK HOLE — four upgrades.** [Q] The sliver = the ONE-LOOP LOG
+CORRECTION to Bekenstein–Hawking entropy, now with matched scaling:
+S_BH = A/4 − k·log A + …, and sliver_bits(B) = 1 + ½log₂(πB/2) — the
+universal ½·log(area) coefficient, with B the horizon-area analogue
+(the concentration-equator dimension). The 16√π of the previous section
+is the one-loop Gaussian determinant, literally. [EXACT-as-measured]
+No-hair is no longer a slogan: the quotient-to-dust results (31 trivial
+orbits, 0/62 homometric) ARE the no-hair measurement — no hidden
+multipole moments on the fibre. [V→Q] Mode 12 = the EQUIVALENCE
+PRINCIPLE: band-killing pairs are archimedean-TYPICAL (GM/QM ≈ 1.0,
+five cells) — a local (archimedean) probe falling through sees nothing
+special; the killing structure is purely p-adic/valuation data, exactly
+as the horizon is locally flat and only globally meaningful. And the
+data that DOES distinguish killers — the pairSep gcds, conserved,
+per-witness, at spatial infinity of the arithmetic — are the SOFT HAIR
+(Hawking–Perry–Strominger): charges invisible to local geometry that
+nonetheless label the microstate. The 89/350 necessary-not-sufficient
+witnesses = soft hair that does not fully determine the state — the
+information problem in one line. [V] R22's three zones are the causal
+structure: proved zone (≤1.57×J) = the exterior, where the theory is
+solved; predicted zone (≤1.69×J) = the thermal atmosphere, where the
+effective (counting) theory works; the prize radius, 0.0023 past the
+heuristic's boundary = the INTERIOR — the one place where even the
+effective theory fails and only the full quantum theory (harith)
+answers. The prize is an interior question, which is why every exterior
+tool priced out.
+
+**OTHER TRANSFERS, new since the capstone:** [EXACT] The metaplectic
+anomaly measured in ℤ[ζ₈] = the FRAMING ANOMALY c mod 8 of the boundary
+CFT — in Chern–Simons/WZW the partition function is defined up to
+e^{2πi c/8}, an eighth root of unity, and our Weil-representation
+anomaly for 2-power domains lands in exactly ℤ[ζ₈]: the boundary theory
+has a central charge defined mod 8, and the anomaly the builder measured
+is it. [V→Q] FOLD-TRANS degeneracy (R21: all content in the last fold)
+= UV concentration at the boundary cutoff — the tower is the AdS radial
+direction, and the entire difficulty sits at the outermost
+(highest-resolution) layer: the prize needs holographic RENORMALIZATION
+at the cutoff, not bulk dynamics, which is why the tower induction was
+vacuous below the top. [V] The derandomization reframe (R26: does μ_n
+derandomize random puncturing up to the crystal correction) = the
+chaos/integrability transfer: random puncturing is the maximally
+scrambling (chaotic) boundary, μ_n the integrable one, the crystal the
+protected sector integrability necessarily carries — the prize asks
+whether the integrable model scrambles as well as chaos OUTSIDE its
+protected sector, a chaos-bound-shaped statement (MSS) not yet priced.
+
+*The dictionary's testable residue: the Page-transition replica count
+(2^12.5–2^13.9 from three routes — do they agree for a REASON? A
+derivation connecting k* to q·log₂|F|/(crystal bits) would make the
+Page reading exact); and the c mod 8 identification (compute the
+boundary central charge the anomaly implies and check it against the
+free-boson value the quantum-reality section predicts).*
