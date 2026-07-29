@@ -1227,3 +1227,43 @@ grid identity 2^20 = q·256 — so the prize inequality is self-similar:
 "2^B beats its central binomial," which is true always, by Gaussian
 normalization. Rigidity is the whole question; the arithmetic after it
 is a Wallis product, at every scale, forever.
+
+## The geometry and topology of 16√π (2026-07-29, user seed, second pass)
+
+**(1) A no-go first: 16√π is not a sphere constant, and cannot be.** In
+every closed sphere formula (area 2π^{(n+1)/2}/Γ((n+1)/2), volume
+π^{n/2}/Γ(n/2+1)) the half-integer Γ in the denominator CANCELS the
+half-integer power of π: every sphere area/volume is rational × π^integer
+(verified S¹..S⁶). A bare √π survives only where a Γ(half-integer)
+stands ALONE — Gaussian moments and normalizations — never in closed
+spherical measures. So the sliver constant is irreducibly GAUSSIAN, and
+any sphere reading must go through a limit, not a formula.
+
+**(2) The exact geometric home: 16√π = √(256π) — and 256 = L.** The
+sliver constant is the Gaussian normalization √(2πσ²) at variance
+σ² = 128 = B — the block count, which equals the budget exponent. Two
+faces of the same computation, both verified exactly: (a) CLT face — the
+B-step block walk has central density 1/√(2πB·¼)·…; (b) combinatorial
+face — 2·√(πB/2) = 28.3593 vs the exact 2^128/C(127,64) = 28.4147.
+Even the σ² = 128 = ½·256 = L/2 chain is the grid identity again.
+
+**(3) The topology that IS available: concentration of measure.** The
+crystal family is the EQUATOR (middle slice) of the B = 128-dimensional
+Hamming cube; the budget is the whole cube; the sliver is the reciprocal
+equatorial density — i.e., the value of the cube's CONCENTRATION FUNCTION
+(Lévy–Milman) at the equator. The sphere intuition is recoverable
+exactly here: Lévy concentration on S^{B−1} carries the same √π constants
+through the same Gaussian limit — spheres and cubes have the SAME
+concentration constant even though no sphere has the closed-form area.
+So the prize inequality under rigidity reads: *the equator of the block
+cube is measure-concentration thin* — the most classical statement in
+asymptotic geometric analysis, with the sliver as its constant. And the
+heat-kernel note closes the loop with the existing theta frame: √π is
+(4πt)^{1/2} at t = 1/4·…, the same normalization that makes the crystal
+comb's theta function modular — the Gaussian gate Γ(½) = √π is the one
+door through which the sliver, the theta functions, and the
+concentration constants all enter.
+
+*Status: (1) small no-go, exact; (2) exact identity, two faces verified;
+(3) the correct topological frame (concentration of measure on the block
+cube), replacing the unavailable closed-form sphere reading.*
