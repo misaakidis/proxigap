@@ -32,7 +32,11 @@ statement about `ℕ` and `ℝ` bounds on `sepRes`, so downstream consumers —
 ```
 
 giving `∏ ‖f(u)‖ ≤ (2√t)^{φ(n)}` and hence `|sepRes n f| ≤ (2√t)^{φ(n)}`.  Neither
-is formalized here.  API reconnaissance for whoever takes them, so the next round
+is formalized here — but Parseval's two ingredients now are:
+`sum_pow_mul_eq_ite` (the orthogonality kernel `Σ_{k<n} ζ^{km} = n·[n ∣ m]`, over
+`ℂ`) and `conj_eq_pow_pred` (`conj ζ = ζ^{n−1}` on the unit circle, which is what
+keeps the double sum free of negative exponents and `zpow`).  What is left of
+step 2 is the double-sum expansion and the order swap on top of those two.  API reconnaissance for whoever takes them, so the next round
 does not repeat it:
 
 * mathlib's Parseval for polynomials is **continuous** — `Mathlib.Analysis.Polynomial.Fourier`'s
@@ -124,6 +128,49 @@ theorem natAbs_sepRes_le_of_prod_le {n : ℕ} (hn : 0 < n) (f : Polynomial ℤ) 
     simp
   rw [← hnorm, hkey]
   exact h
+
+/-! ## The orthogonality kernel over `ℂ`
+
+Step 2's engine, restated over `ℂ` as the reconnaissance said it had to be.  This
+is the one piece of finite-DFT Parseval that is genuinely reusable and it is
+proved here; the double-sum assembly on top of it is not (see the docstring). -/
+
+/-- **ORTHOGONALITY.**  For a primitive `n`-th root, `Σ_{k<n} ζ^{km}` is `n` when
+`n ∣ m` and `0` otherwise — the kernel every finite Parseval argument runs on. -/
+theorem sum_pow_mul_eq_ite {ζ : ℂ} {n : ℕ} (hζ : IsPrimitiveRoot ζ n) (m : ℕ) :
+    ∑ k ∈ range n, ζ ^ (k * m) = if n ∣ m then (n : ℂ) else 0 := by
+  by_cases h : n ∣ m
+  · rw [if_pos h]
+    have hone : ∀ k : ℕ, ζ ^ (k * m) = 1 := fun k => by
+      rw [mul_comm, pow_mul, (hζ.pow_eq_one_iff_dvd m).mpr h, one_pow]
+    rw [Finset.sum_congr rfl fun k _ => hone k]
+    simp
+  · rw [if_neg h]
+    have hx1 : ζ ^ m ≠ 1 := fun hc => h ((hζ.pow_eq_one_iff_dvd m).mp hc)
+    have hxn : (ζ ^ m) ^ n = 1 := by
+      rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
+    have hgeom := geom_sum_mul (ζ ^ m) n
+    rw [hxn, sub_self] at hgeom
+    rcases mul_eq_zero.mp hgeom with h0 | h0
+    · rw [Finset.sum_congr rfl fun k _ =>
+        (show ζ ^ (k * m) = (ζ ^ m) ^ k by rw [← pow_mul, mul_comm])]
+      exact h0
+    · exact absurd (by linear_combination h0) hx1
+
+/-- Conjugation on the unit circle is `ζ ↦ ζ^{n-1}` — the form the Parseval double
+sum needs, with no negative exponents and no `zpow`. -/
+theorem conj_eq_pow_pred {ζ : ℂ} {n : ℕ} (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n)
+    (hnorm : ‖ζ‖ = 1) : (starRingEnd ℂ) ζ = ζ ^ (n - 1) := by
+  have hmul : ζ ^ (n - 1) * ζ = 1 := by
+    rw [← pow_succ, show n - 1 + 1 = n by omega, hζ.pow_eq_one]
+  have hne : ζ ≠ 0 := by
+    intro hc; rw [hc, norm_zero] at hnorm; exact zero_ne_one hnorm
+  have hconj : (starRingEnd ℂ) ζ * ζ = 1 := by
+    have := Complex.normSq_eq_conj_mul_self (z := ζ)
+    rw [Complex.normSq_eq_norm_sq, hnorm] at this
+    simpa using this.symm
+  exact mul_right_cancel₀ hne (by rw [hconj, hmul])
+
 
 end Archimedean
 
