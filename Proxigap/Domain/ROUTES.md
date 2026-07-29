@@ -12728,3 +12728,260 @@ signature mod 8; and `π₁^ét`, anabelian geometry and gravitational instanton
 for `ℤ₂`, a kill on non-hyperbolicity, and a kill on the absence of a metric — with one hygiene
 finding worth carrying forward: `p ≡ 1 mod n` has now been renamed five times and has exactly one
 consequence, so future seeds arriving at "reciprocity" should be closed on sight.
+
+
+---
+
+## R58 (task #101) — the Brauer frame: THREE of its items are one theorem, and that theorem's engine is the crystal's own neutrality lemma; the `H²` home is EMPTY over `F_p` and the anomaly's real home is the `ℤ/8` of finite quadratic forms (2026-07-29)
+
+*Adjudication of DEEP's sixth seed batch (u-invariant, Tsen, Morita, central simple algebras) and its
+addendum (norm residue isomorphism, Brauer group, Azumaya). Arithmetic in
+`experiments/r58_brauer_frame.py`. Inputs: R55's `σ = 1` (two routes, eight `n`), R57's correction of
+the anomaly's home, R40.1's `psum_block_eq_zero`.*
+
+### R58.0 Verdicts
+
+```text
+  pre-registered candidate           tag          verdict
+  ---------------------------------  -----------  ----------------------------------------
+  "the Weyl algebra is AZUMAYA,      [EXACT]      SURVIVES, verified: U (shift) and V
+   split by exists_intertwiner"                    (modulation) satisfy UV = ζVU and SPAN
+                                                   all of M_n(F_p) — dim⟨U,V⟩ = n² at
+                                                   n = 2,3,4,8 — so the algebra is a CSA of
+                                                   degree n with trivial Brauer class, and
+                                                   the n-dimensional irrep IS the splitting
+  → and the frame's one real payoff   [EXACT]      the SAME relations over ℝ at n = 2 with
+                                                   U² = V² = −1 give HAMILTON'S QUATERNIONS,
+                                                   a NONSPLIT class. So realizability of
+                                                   quantum kinematics is a property of the
+                                                   FIELD, not of the commutation relations —
+                                                   a forward statement SvN alone does not make
+  Br(F_p) = 0 via C₁ /               [EXACT] —    the "band-condition link beyond vocabulary"
+   Chevalley–Warning, "check for a    THE FINDING  EXISTS: Chevalley–Warning's engine is
+   band-condition link"                            Σ_{x∈H} x^r = 0 unless |H| ∣ r, which is
+                                                   psum_block_eq_zero. CW applies it at
+                                                   H = F_p^×; the crystal at H = μ_D. ONE
+                                                   LEMMA, TWO SUBGROUPS (2724 cells, 0
+                                                   violations)
+  u-invariant threshold shape         [EXACT] +    u(F_p) = 2 IS Chevalley–Warning (a form in
+                                    [VOCAB]        ≥ 3 variables has 2 < 3, so a zero exists —
+                                                   exhaustively verified: NO anisotropic
+                                                   diagonal ternary form at p = 7,11,13,17;
+                                                   and x² − ay² is anisotropic for a a
+                                                   non-square). So u and Br(F_p) = 0 are the
+                                                   SAME theorem. The d0 = 2q shape match is
+                                                   VOCAB with no transfer
+  → "u(ℚ_2) = 4 — the wild place      CORRECTED    FALSE: u(ℚ_p) = 4 for EVERY p. The jump
+    again larger"                                  2 → 4 is the generic residue-field-to-
+                                                   local-field doubling (Springer) and has
+                                                   nothing to do with wildness
+  norm residue degree 2 as the H²     KILLED       EMPTY over the working field:
+   home for the ζ₈ anomaly                         H²(F_p, μ_ℓ^{⊗2}) ≅ K₂^M(F_p)/ℓ ≅
+                                                   Br(F_p)[ℓ] = 0 for every ℓ, and K₂ of a
+                                                   finite field is 0 (Steinberg/Milnor).
+                                                   A vanishing group houses nothing
+  → and the REAL home, named          [EXACT]      the Witt group of nondegenerate FINITE
+                                                   quadratic forms, whose invariant is the
+                                                   signature mod 8 (Milgram) — R55/R57's σ.
+                                                   Verified nonconstant: σ(a) over
+                                                   q_a(j) = aj²/(2n) takes {1,3,5,7} at
+                                                   n = 16, 64 and {1,7} at n = 8, 32, with
+                                                   our form at a = 1, σ = 1
+  Morita                              [VOCAB]      as predicted. A ≅ M_n(F) means A is Morita
+                                                   equivalent to F — i.e. "one irrep", which
+                                                   IS SvN. And the aspect inventory is a list
+                                                   of theorems about one object, not a family
+                                                   of equivalent module categories, so the
+                                                   "Morita philosophy" reading is not even
+                                                   structurally right
+```
+
+### R58.1 The Weyl algebra: Azumaya, split, and the field is what decides
+
+Built explicitly over `F_p` with `ζ` of order `n` (so `n ∣ p−1`, our admissibility): `U` the cyclic
+shift, `V = diag(ζ^i)`.
+
+```text
+    n     p    UV = ζVU    dim span{U^aV^b}    n²
+    2     5      true              4            4
+    3     7      true              9            9
+    4    13      true             16           16
+    8    17      true             64           64
+```
+
+> **`[EXACT]` `U` and `V` **span all of `M_n(F_p)`**, so the finite Weyl algebra is a central simple
+> algebra of degree `n` (dimension `n²`, centre the scalars) whose **Brauer class is trivial**, and
+> the `n`-dimensional irreducible representation *is* the splitting isomorphism `A ≅ M_n(F_p)`. The
+> pre-registered claim — *"the Weyl algebra is Azumaya, split by `exists_intertwiner`"* — **survives
+> verbatim.** (Azumaya is indeed the right generality, as the addendum said: over a base ring the
+> quantum torus at a root of unity is Azumaya over its centre, and here the centre is a field so
+> "CSA" suffices.)**
+
+**And the frame earns its place with one forward statement.** Take the *same* relations over `ℝ` at
+`n = 2` with `U² = V² = −1`, `UV = −VU`: that is `ℍ`, Hamilton's quaternions — centre `ℝ`, dimension
+`4 = n²`, and a **nonsplit** class (a division algebra, `Br(ℝ) = ℤ/2`).
+
+> **`[EXACT — the payoff]` **Quantum kinematics at finite resolution is realizable iff the Weyl
+> Brauer class splits, and whether it splits is a property of the FIELD, not of the commutation
+> relations.** Over `F_p` it splits *unconditionally* because `Br(F_p) = 0`; over `ℝ` the same
+> relations give a division algebra and there is no `n`-dimensional realization of that character.
+> This is something Stone–von Neumann alone does not say — SvN is stated over a field where the
+> splitting already holds — and it sharpens R48.1's repair (*"noncommutativity is forced for us
+> because the twist is structural to the fold"*): the operators **exist** because the class splits,
+> and the working field is the maximally permissive case.**
+
+### R58.2 The finding: `Br(F_p) = 0`, `u(F_p) = 2` and the splitting are ONE theorem, whose engine is our own lemma
+
+The seed asked whether Chevalley–Warning's power-sum content links to our band condition *beyond
+vocabulary*. It does, and the link is an identity of lemmas.
+
+```text
+   the lemma :  Σ_{x ∈ H} x^r = 0   ⟺   |H| ∤ r        (H a subgroup of F_p^×)
+                verified: 2724 cells (p ∈ {17,97,193,257}, every d ∣ p−1, r = 0..2d+2),
+                0 violations
+
+   Chevalley–Warning uses it at   H = F_p^×   (so: (p−1) ∤ r) — this is the whole engine
+   the crystal uses it at         H = μ_D     (so: D ∤ r, hence rows 1..q vanish)
+                                              — this IS psum_block_eq_zero (R40.1)
+```
+
+And the chain closes:
+
+```text
+   psum_block_eq_zero  ⟹  Chevalley–Warning  ⟹  F_p is C₁  ⟹  Br(F_p) = 0  ⟹  the Weyl
+   class splits  ⟹  Stone–von Neumann holds over F_p
+                              and, separately,
+   Chevalley–Warning  ⟹  every quadratic form in ≥ 3 variables over F_p has a nontrivial
+   zero  ⟹  u(F_p) = 2
+```
+
+`u(F_p) = 2` verified exhaustively: **no** anisotropic diagonal ternary form exists at
+`p = 7, 11, 13, 17` (all `(a,b,c) ∈ (F_p^×)³` searched), while `x² − ay²` with `a` a non-square is
+anisotropic at each.
+
+> **`[EXACT — the round's finding]` **Three of the batch's items are one theorem, and its engine is
+> the crystal's own neutrality lemma.** The same subgroup-power-sum vanishing that makes a block
+> colour-neutral (`Σ_{a∈block} a^r = 0` for `r = 1..q`) is the lemma that proves Chevalley–Warning,
+> hence that `F_p` is `C₁`, hence that `Br(F_p) = 0`, hence that the Weyl class splits and quantum
+> kinematics is realizable — *and*, on the same line of proof, that `u(F_p) = 2`. **One lemma at two
+> different subgroups, with three named consequences, and the corpus already owns the lemma.**
+>
+> This is the batch's genuine non-vocabulary content, and it is the *opposite* of what the seed
+> expected: it hoped Chevalley–Warning might illuminate the band condition, and in fact the band
+> condition's lemma is the more primitive object — Chevalley–Warning is `psum_block_eq_zero` at the
+> largest subgroup. **Bit-gain toward the prize: 0.0000** (the lemma is trivial and already banked;
+> what is new is knowing what it implies elsewhere).**
+
+**And the seed's `u`-invariant reading is corrected.** *"u(F_q) = 2, u(ℚ_2) = 4 — the wild place
+again larger"*:
+
+> **`[CORRECTION]` `u(ℚ_p) = 4` for **every** `p`, not specially at 2. The jump `2 → 4` is the generic
+> doubling on passing from a residue field to a local field (Springer's theorem) and has nothing to do
+> with wildness. The program's genuine "difficulty concentrates at 2" observations (R42.1's
+> `e₂ = 2^{19−l}`; R43's single-place support) are unaffected, but this is not one of them.**
+> The shape match with `d0(q) = 2q` — zeros forbidden below a threshold, present at and above — is
+> real as a *shape* and empty as a transfer: `u(F_p) = 2` against `D = 8192`, and quadratic forms and
+> vanishing sums of roots of unity are unrelated objects. `[VOCAB]`, one line.
+
+### R58.3 The `H²` home is empty, and the anomaly's real home is the `ℤ/8` of finite quadratic forms
+
+The addendum's item (iii): *"check whether the degree-2 statement gives the `ζ₈`/metaplectic item a
+cohomological home (`H²`)"*. Checked, and the answer is that the candidate group is zero.
+
+```text
+   norm residue at degree 2 :   K₂^M(F)/ℓ  ≅  H²(F, μ_ℓ^{⊗2}) ,   ℓ-torsion part = Br(F)[ℓ]
+   over the working field    :   Br(F_p) = 0   (Wedderburn / C₁ — §R58.2)
+                                 K₂(F_q) = 0   (Steinberg/Milnor, classical)
+   ⟹                            H²(F_p, μ_ℓ^{⊗2}) = 0  for EVERY ℓ
+```
+
+> **`[KILL]` **The degree-2 norm-residue group vanishes identically over `F_p`, so it can house no
+> anomaly** — and it vanishes *for the same reason* that made the Weyl class split (§R58.2). The
+> Brauer frame is thus simultaneously the reason quantum kinematics works here and the reason it has
+> no cohomological invariants: **`Br(F_p) = 0` is a gift on the realizability side and a desert on the
+> invariant side.** The addendum's own hedge (*"tag the general theorem VOCAB unless a specific
+> low-degree consequence lands"*) is correct; the low-degree consequence lands, and it is `0`.**
+
+> **`[EXACT — the home, named]` The `ζ₈` anomaly lives in the Witt group of **nondegenerate finite
+> quadratic forms** (discriminant forms), whose invariant is the **signature mod 8** — which is
+> exactly R55's `σ`, computed there two independent ways (`((S/√n)T)³ = ζ₈^1` at five `n`; Milgram's
+> Gauss sum at eight `n`). Verified here that `σ` is a genuinely **nonconstant** invariant rather than
+> a constant of our construction: over the family `q_a(j) = a j²/(2n)`,
+>
+> ```text
+>      n \ a    1   3   5   7   9  11  13  15
+>       8       1   7   1   7   1   7   1   7
+>      16       1   3   5   7   1   3   5   7
+>      32       1   7   1   7   1   7   1   7
+>      64       1   3   5   7   1   3   5   7
+> ```
+>
+> **Honest scope:** this one-generator family realizes only the **odd** residues (all four at `n = 16,
+> 64`; `{1,7}` at `n = 8, 32` — `σ` depends on `a` mod 8 for `v` even and mod 4 for `v` odd); realizing
+> all of `ℤ/8` needs forms on larger groups, which is standard and not verified here. What *is*
+> verified: `σ` varies with the form, and **our form is `a = 1`, `σ = 1`.**
+>
+> So the anomaly's home is neither `H²` of the field (zero) nor the Witt group of `F_p` itself (which
+> has exponent 2 for `p ≡ 1 mod 4`, and our anomaly has order 8) — it is the `ℤ/8` of finite quadratic
+> modules. R57's correction (the home is the Weil index, not the Hilbert symbol, off by a factor 4)
+> and R58's (not `H²` either) now agree on one target, and R55 already computed its value.**
+
+### R58.4 Morita, as predicted
+
+> **`[VOCAB]` `A ≅ M_n(F)` says `A` is Morita equivalent to `F`, i.e. it has exactly one simple
+> module — which *is* Stone–von Neumann, restated in category language with nothing added. And the
+> "aspect inventory as Morita philosophy" reading is not structurally right either: the aspects
+> (R47.3's surviving six) are **different theorems about one object**, not **equivalent module
+> categories** over different rings. Morita equivalence relates rings with the same representation
+> theory; our aspects relate formalisms with the same underlying object. Different relation.
+> The batch's predicted vocabulary member, confirmed as such.**
+
+### R58.5 What changed
+
+```text
+   ADDED  [EXACT — the finding] THREE of the batch's items are ONE theorem whose engine is the
+                  crystal's own lemma: Σ_{x∈H}x^r = 0 unless |H| ∣ r (2724 cells, 0 violations)
+                  is psum_block_eq_zero at H = μ_D and Chevalley–Warning's engine at H = F_p^×,
+                  and it gives F_p is C₁ ⟹ Br(F_p) = 0 ⟹ the Weyl class splits ⟹ SvN over F_p,
+                  and separately u(F_p) = 2. One lemma, two subgroups, three consequences
+   ADDED  [EXACT] the Weyl algebra IS a CSA of degree n over F_p, verified: U and V span all of
+                  M_n(F_p) (dim n² at n = 2,3,4,8), so the class is trivial and the
+                  n-dimensional irrep is the splitting — "Azumaya, split by exists_intertwiner"
+                  survives verbatim
+   ADDED  [EXACT] the frame's forward statement: the SAME relations over ℝ at n = 2 with
+                  U² = V² = −1 give Hamilton's quaternions, a NONSPLIT class — so realizability
+                  of quantum kinematics is a property of the FIELD, not of the relations, and
+                  F_p is the maximally permissive case. Sharpens R48.1's repair
+   ADDED  [EXACT] u(F_p) = 2 exhaustively verified (no anisotropic diagonal ternary form at
+                  p = 7,11,13,17; x² − ay² anisotropic for a a non-square) and identified as a
+                  corollary of Chevalley–Warning — same proof as Br(F_p) = 0
+   ADDED  [EXACT] the anomaly's home NAMED and its invariant shown nonconstant: the Witt group
+                  of finite quadratic forms, invariant = signature mod 8; σ(a) over
+                  q_a(j) = aj²/(2n) takes the odd residues ({1,3,5,7} at n = 16,64; {1,7} at
+                  n = 8,32), with our form at a = 1, σ = 1
+   KILLED         the norm-residue/H² home: H²(F_p, μ_ℓ^{⊗2}) ≅ K₂^M(F_p)/ℓ ≅ Br(F_p)[ℓ] = 0 for
+                  every ℓ, and K₂ of a finite field is 0 — a vanishing group houses nothing, and
+                  it vanishes for the SAME reason the Weyl class splits
+   ADDED  [EXACT] the frame's two-sidedness stated once: Br(F_p) = 0 is a GIFT on the
+                  realizability side and a DESERT on the invariant side
+   CORRECTED      "u(ℚ_2) = 4 — the wild place again larger": u(ℚ_p) = 4 for EVERY p; the 2 → 4
+                  jump is Springer's residue-field-to-local-field doubling, not wildness
+   [VOCAB]        the d0 = 2q / u-invariant shape match (real shape, no transfer: 2 vs 8192,
+                  unrelated objects); Morita (A ≅ M_n(F) is Morita-trivial = SvN restated, and
+                  the aspect inventory is not a family of module categories)
+```
+
+**The finding, in one sentence.** The Brauer frame delivers exactly one non-vocabulary result and it
+is a good one: **three of the batch's items are a single theorem, and that theorem's engine is the
+crystal's own neutrality lemma** — `Σ_{x∈H} x^r = 0` unless `|H| ∣ r` is `psum_block_eq_zero` at
+`H = μ_D` and is simultaneously the whole engine of Chevalley–Warning at `H = F_p^×`, from which `F_p`
+is `C₁`, `Br(F_p) = 0`, the Weyl class splits (so Stone–von Neumann's `exists_intertwiner` is
+literally an explicit splitting of a degree-`n` central simple algebra, verified by `U, V` spanning
+`M_n(F_p)`), and, on the same line, `u(F_p) = 2`; the frame's one forward statement is that
+realizability is a property of the **field** — the same relations over `ℝ` give Hamilton's quaternions
+and no `n`-dimensional realization — and its one honest deficit is the mirror of its gift: because
+`Br(F_p) = 0`, the pre-registered `H²` home for the `ζ₈` anomaly is **identically zero**, so the
+anomaly's real home is the `ℤ/8` of finite quadratic forms with invariant the signature mod 8, which
+R55 had already computed (`σ = 1`) and R57 had already redirected to; `u(ℚ_2) = 4` is corrected (it is
+4 at every `p`, by Springer, not by wildness) and Morita closes as the batch's predicted vocabulary
+member.
