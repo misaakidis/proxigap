@@ -3573,3 +3573,20 @@ what it builds — the universe defined by these axioms can do everything
 but certify that it is the only solution of itself. R47's closing line
 remains the boundary: whether the crystal is alone is precisely the
 prize.
+
+Addendum to the axioms section (user link: Gödel's incompleteness
+theorems) — folded into R60 duty (5). Pre-registered honest frame:
+incompleteness applies to THEORIES, not finite decidable statements —
+and harith is decidable (R39), so Gödel does NOT bite the prize: no
+independence hazard, provable-if-true. Where Gödel-adjacent structure
+genuinely lives in the model, three candidates for R60 to adjudicate:
+(i) PROOF LENGTH — R39's "only proof length" residual has a classical
+name, Gödel's speed-up theorem: decidable ≠ feasibly provable, and the
+model's one open statement may be the speedup phenomenon incarnate;
+(ii) the VICIOUS-CIRCULARITY hazard (a STARK assuming the proximity
+conjecture must not certify it) is Löb-flavored — self-certification
+of soundness, not incompleteness proper: name it via Löb's theorem if
+exact, else keep the informal fence; (iii) the "cannot certify it is
+the only solution of itself" line must be restated without Gödel
+vocabulary unless (i)/(ii) support it — the honest phrasing is likely
+"the axioms' vacuum-uniqueness is open and expensive, not undecidable."
