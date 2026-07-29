@@ -2501,3 +2501,19 @@ subgroup ↔ characters), fold tower as the fibration; grand list ↔ grand
 MCA (R18, shift log₂|F| = 256) as a mirror pair; A-model/B-model =
 counting frame (P) vs valuation frame (R15). All tags pending honest
 development — none of the above is banked.
+
+## Seed queue addition (2026-07-29, second batch): topological string, topological defect, DVR (user links, R42 / task #83)
+
+Links to fetch first: Wikipedia "Topological string theory", "Topological
+defect", "Discrete valuation ring". Queued behind R41. Pre-registered
+candidates (unbanked): the domain runs on TWO discrete valuations — v₂ on
+row indices (the radial coordinate, Galois-invariant, R36) and v_p on
+sepRes (the multiplicity, Multiplicity15) — with the Schwarzschild identity
+q·log₂p = n as the candidate coupling between the two DVRs (note p ≡ 1
+mod n: p splits completely, both unramified — the coupling is not
+ramification, so what is it?); sporadics as topological defects between
+crystal vacua (the census literally already says defect_touches_blocks) with
+the caveat that our vacuum manifold is DISCRETE so only π₀ classifies, and
+the Frenkel/A<1 freeze-out as candidate defect confinement; topological
+string A/B twist joining R41's counting-vs-valuation item, GW-counts
+likely VOCAB.
