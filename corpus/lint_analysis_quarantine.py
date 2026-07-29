@@ -39,7 +39,11 @@ HOST = "NormBound.lean"
 #   and Vacuum composes it into the char-0 vacuum classification over ℂ.
 #   (Perimeter widened to univ/ in task #75, explicitly sanctioned; it was
 #   declined during the task-#73 review to avoid silently widening an invariant.)
-ALLOWLIST = {"NormBound.lean", "Crystal.lean", "Moment.lean", "Weyl.lean"}
+#   Uncertainty states the Donoho-Stark bound |supp f|*|supp DFT f| >= N on
+#   ZMod N: statement combinatorial, proof analytic; ℂ is confined to the
+#   proof layer and to the transform itself (task #91).
+ALLOWLIST = {"NormBound.lean", "Crystal.lean", "Moment.lean", "Weyl.lean",
+             "Uncertainty.lean"}
 UNIV_ALLOWLIST = {"Hamiltonian.lean", "Vacuum.lean"}
 MARKS = ("ℂ", "Complex.", "Complex ")
 

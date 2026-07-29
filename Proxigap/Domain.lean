@@ -193,3 +193,4 @@ import Proxigap.Domain.Lower
 import Proxigap.Domain.Ladder
 import Proxigap.Domain.GDCeiling
 import Proxigap.Domain.Instances
+import Proxigap.Domain.Uncertainty

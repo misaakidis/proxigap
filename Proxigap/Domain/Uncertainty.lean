@@ -210,7 +210,7 @@ theorem uncertainty (f : ZMod N → ℂ) (hf : f ≠ 0) :
     refine h2.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
     exact mul_le_mul_of_nonneg_left h1 hcard
   have h4 : (N : ℝ) ≤ (fSupport f).card * (fSupport (𝓕 f)).card := by
-    rw [inv_mul_eq_div, div_le_iff₀ hNpos] at h3
+    rw [inv_mul_eq_div, le_div_iff₀ hNpos] at h3
     nlinarith [h3, hMpos]
   exact_mod_cast h4
 
