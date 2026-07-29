@@ -39,17 +39,50 @@ fibre cardinalities `N(z)` — is determined by the relation `A ~ B ⟺ syndrome
 agree`, so step 2 upgrades from "every collision matches char 0" to "the entire
 histogram matches char 0" (`exists_bound_histogram_stable`).
 
+## The constant, made canonical and computable
+
+The Bezout constant of step 1 is not canonical.  Mathlib's resultant makes it so:
+`exists_mul_add_mul_eq_C_resultant` puts `Res(Φ_n, f)` inside the ideal `(Φ_n, f)`,
+and `resultant_ne_zero` (over `ℚ`, transported by `resultant_map_map`) makes it
+nonzero exactly when `Φ_n ∤ f`.  So
+
+```text
+        sepRes n f  :=  Res(Φ_n, f)        (= ± ∏_{ζ primitive} f(ζ))
+```
+
+is *computable from `f`*, and `eval_ne_zero_of_lt_sepRes` says: any prime above
+`|sepRes n f|` separates.  Per witness pair this is
+
+```text
+        pairSep n r A B  :=  Res(Φ_n, σ_r(A) − σ_r(B))
+```
+
+— **one integer per pair, a decidable check** (`pair_iff_of_lt_pairSep`).  The
+main theorem `histogram_stable_of_gt` takes exactly that as its hypothesis, and
+`explicitBound n q S` (the max over the family, via
+`pairSep_natAbs_le_explicitBound`) packages it uniformly.
+
+**What is still open.**  The *a priori* bound `|Res(Φ_n, f)| ≤ (2t)^{φ(n)}` — the
+archimedean half — is not proved here.  With resultants now in mathlib the route
+is visible: map to `ℂ`, split `Φ_n` (`resultant_prod_left` over its linear
+factors, `resultant_X_sub_C_right` for each), so `Res(Φ_n, f) = ∏_{ζ} f(ζ)`, and
+each `|f(ζ)| ≤ 2t` because `f` is a `±1`-combination of at most `2t` roots of
+unity.  That is the remaining work; it needs the splitting of `cyclotomic n ℂ`
+and a `Complex.abs` product bound, and nothing deeper.  Until then the *uniform*
+`(2t)^{φ(n)}` statement is unavailable — but the *per-instance* constant is not
+only available, it is sharper, which is what a census actually needs.
+
 ## What it adjudicates
 
 The live census reports `p`-dependent sporadic behaviour at small primes
 (`v5_q2_t4`: `p = 97` carries 62 sporadic pairs in the argmax fibre, `p = 193`
-clean).  This theorem is exactly the adjudicator: **every such phenomenon is
-below `histBound`**, and none of it survives.  The bound here is existential —
-it is `|c|` maximised over the finitely many Bezout constants — so it does *not*
-yet certify that `p = 97` at `n = 32` is above threshold; an explicit
-`normBound(n,t,q) = (2t)^{φ(n)}` (the genuine norm bound, `|N(x)| ≤ (2t)^{φ(n)}`
-for a difference of at most `2t` roots of unity) is the natural follow-up and
-would settle that numerically.  **Round 1 delivers the existential form.**
+clean).  This module is the adjudicator: compute `pairSep 32 r A B` for the
+sporadic pair, compare with `97`.  If `97` exceeds it, the sporadic is *not*
+`p`-dependent noise but a genuine char-`0` coincidence; if not, it is below
+threshold and carries no information about char `0`.  Note the a-priori bound
+would not settle this either way at these parameters: `φ(32) = 16` and `t = 4`
+give `(2t)^{φ(n)} = 8^16 = 2^48`, far above both census primes — which is exactly
+why the per-instance constant is the useful one.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
@@ -57,6 +90,7 @@ Standard axioms; zero `sorry`; no `native_decide`.
 -/
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.RingTheory.Localization.Integral
+import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Proxigap.Domain.Isodual
 
 open Polynomial
@@ -64,26 +98,31 @@ open Polynomial
 namespace Proxigap.Domain
 
 
-/-- Bezout over `ℤ` against the cyclotomic polynomial. -/
+/-- Divisibility by `Φ_n` is the same question over `ℤ` and over `ℚ` (`Φ_n` is
+monic, so `%ₘ` commutes with the coefficient map). -/
+theorem not_dvd_map {n : ℕ} {f : Polynomial ℤ} (hf : ¬ cyclotomic n ℤ ∣ f) :
+    ¬ (cyclotomic n ℚ) ∣ f.map (Int.castRingHom ℚ) := by
+  have hmonic : (cyclotomic n ℤ).Monic := cyclotomic.monic n ℤ
+  have hmapΦ : (cyclotomic n ℤ).map (Int.castRingHom ℚ) = cyclotomic n ℚ := map_cyclotomic n _
+  intro hdvd
+  refine hf ?_
+  rw [← Polynomial.modByMonic_eq_zero_iff_dvd hmonic]
+  have h1 : (f %ₘ cyclotomic n ℤ).map (Int.castRingHom ℚ)
+      = f.map (Int.castRingHom ℚ) %ₘ cyclotomic n ℚ := by
+    rw [← hmapΦ, Polynomial.map_modByMonic _ hmonic]
+  have h2 : f.map (Int.castRingHom ℚ) %ₘ cyclotomic n ℚ = 0 :=
+    (Polynomial.modByMonic_eq_zero_iff_dvd (hmapΦ ▸ hmonic.map _)).mpr hdvd
+  rw [h2] at h1
+  exact Polynomial.map_injective _ Int.cast_injective (by simpa using h1)
+
+/-- Bezout over `ℤ` against the cyclotomic polynomial (existential constant). -/
 theorem exists_bezout_cyclotomic {n : ℕ} (hn : 0 < n) {f : Polynomial ℤ}
     (hf : ¬ (cyclotomic n ℤ) ∣ f) :
     ∃ (c : ℤ) (A B : Polynomial ℤ), c ≠ 0 ∧
       A * cyclotomic n ℤ + B * f = Polynomial.C c := by
   classical
-  -- pass to `ℚ[X]`, where `Φ_n` is irreducible
-  have hmonic : (cyclotomic n ℤ).Monic := cyclotomic.monic n ℤ
   have hmapΦ : (cyclotomic n ℤ).map (Int.castRingHom ℚ) = cyclotomic n ℚ := map_cyclotomic n _
-  have hfQ : ¬ (cyclotomic n ℚ) ∣ f.map (Int.castRingHom ℚ) := by
-    intro hdvd
-    refine hf ?_
-    rw [← Polynomial.modByMonic_eq_zero_iff_dvd hmonic]
-    have h1 : (f %ₘ cyclotomic n ℤ).map (Int.castRingHom ℚ)
-        = f.map (Int.castRingHom ℚ) %ₘ cyclotomic n ℚ := by
-      rw [← hmapΦ, Polynomial.map_modByMonic _ hmonic]
-    have h2 : f.map (Int.castRingHom ℚ) %ₘ cyclotomic n ℚ = 0 :=
-      (Polynomial.modByMonic_eq_zero_iff_dvd (hmapΦ ▸ hmonic.map _)).mpr hdvd
-    rw [h2] at h1
-    exact Polynomial.map_injective _ (Int.cast_injective) (by simpa using h1)
+  have hfQ : ¬ (cyclotomic n ℚ) ∣ f.map (Int.castRingHom ℚ) := not_dvd_map hf
   have hirr : Irreducible (cyclotomic n ℚ) := cyclotomic.irreducible_rat hn
   obtain ⟨a, b, hab⟩ := (hirr.coprime_iff_not_dvd).mpr hfQ
   -- clear denominators
@@ -130,6 +169,58 @@ theorem exists_bound_eval_ne_zero {n : ℕ} (hn : 0 < n) {f : Polynomial ℤ}
       IsPrimitiveRoot g n → N < p → Polynomial.eval₂ (Int.castRingHom F) g f ≠ 0 := by
   obtain ⟨c, A, B, hc, hbez⟩ := exists_bezout_cyclotomic hn hf
   exact ⟨c.natAbs, fun F _ p _ _ g hg hlt => eval_ne_zero_of_bezout hg hc hbez hlt⟩
+
+/-! ### The explicit constant: the resultant -/
+
+/-- **The separation constant, made canonical**: the resultant of `Φ_n` against
+`f`.  Up to sign this is `∏_{ζ primitive} f(ζ)`, it is *computable* from `f`, and
+it is the Bezout constant of `exists_bezout_resultant`. -/
+noncomputable def sepRes (n : ℕ) (f : Polynomial ℤ) : ℤ :=
+  (cyclotomic n ℤ).resultant f (Nat.totient n) f.natDegree
+
+/-- The resultant sits in the ideal `(Φ_n, f)` — mathlib's
+`exists_mul_add_mul_eq_C_resultant`. -/
+theorem exists_bezout_resultant {n : ℕ} (hn : 0 < n) (f : Polynomial ℤ) :
+    ∃ A B : Polynomial ℤ, cyclotomic n ℤ * A + f * B = Polynomial.C (sepRes n f) := by
+  have hdeg : (cyclotomic n ℤ).natDegree = Nat.totient n := natDegree_cyclotomic n ℤ
+  obtain ⟨p, q, -, -, h⟩ := exists_mul_add_mul_eq_C_resultant (cyclotomic n ℤ) f
+    (le_of_eq hdeg) (le_refl f.natDegree) (Or.inl (Nat.totient_pos.mpr hn).ne')
+  exact ⟨p, q, h⟩
+
+/-- And it is nonzero exactly when `Φ_n ∤ f`. -/
+theorem sepRes_ne_zero {n : ℕ} (hn : 0 < n) {f : Polynomial ℤ}
+    (hf : ¬ cyclotomic n ℤ ∣ f) : sepRes n f ≠ 0 := by
+  have hmapΦ : (cyclotomic n ℤ).map (Int.castRingHom ℚ) = cyclotomic n ℚ := map_cyclotomic n _
+  have hdegΦ : (cyclotomic n ℚ).natDegree = Nat.totient n := natDegree_cyclotomic n ℚ
+  have hdegf : (f.map (Int.castRingHom ℚ)).natDegree = f.natDegree :=
+    Polynomial.natDegree_map_eq_of_injective Int.cast_injective f
+  have hirr : Irreducible (cyclotomic n ℚ) := cyclotomic.irreducible_rat hn
+  have hcop : IsCoprime (cyclotomic n ℚ) (f.map (Int.castRingHom ℚ)) :=
+    (hirr.coprime_iff_not_dvd).mpr (not_dvd_map hf)
+  have hQ : (cyclotomic n ℚ).resultant (f.map (Int.castRingHom ℚ)) (Nat.totient n) f.natDegree
+      ≠ 0 := by
+    have := resultant_ne_zero (cyclotomic n ℚ) (f.map (Int.castRingHom ℚ)) hcop
+    rwa [hdegΦ, hdegf] at this
+  intro h0
+  refine hQ ?_
+  have hmm := resultant_map_map (f := cyclotomic n ℤ) (g := f) (m := Nat.totient n)
+    (n := f.natDegree) (Int.castRingHom ℚ)
+  rw [hmapΦ] at hmm
+  rw [hmm, sepRes] at *
+  simp [h0]
+
+attribute [irreducible] sepRes
+
+/-- **The explicit separation.**  A prime above `|Res(Φ_n, f)|` cannot kill `f`
+at a primitive `n`-th root.  The constant is canonical and computable — this is
+the per-instance certificate. -/
+theorem eval_ne_zero_of_lt_sepRes {F : Type*} [Field F] {p : ℕ} [CharP F p] {n : ℕ}
+    [NeZero (n : F)] {g : F} (hg : IsPrimitiveRoot g n) (hn : 0 < n)
+    {f : Polynomial ℤ} (hf : ¬ cyclotomic n ℤ ∣ f) (hlt : (sepRes n f).natAbs < p) :
+    Polynomial.eval₂ (Int.castRingHom F) g f ≠ 0 := by
+  obtain ⟨A, B, hbez⟩ := exists_bezout_resultant hn f
+  refine eval_ne_zero_of_bezout hg (sepRes_ne_zero hn hf) (A := A) (B := B) ?_ hlt
+  rw [← hbez]; ring
 
 /-! ### Taking one bound over a finite family -/
 
@@ -280,6 +371,90 @@ theorem exists_bound_histogram_stable (n q : ℕ) (hn : 0 < n) (S : Finset (Fins
         p hp F hchar hne g hg
       exact hi.mpr (h r)
   exact ⟨hrel, histogram_eq_of_rel_eq S _ _ hrel⟩
+
+/-! ### The explicit bound -/
+
+/-- The per-pair, per-order separation constant, computable from the pair. -/
+noncomputable def pairSep (n r : ℕ) (A B : Finset ℕ) : ℤ :=
+  sepRes n (expPoly r A - expPoly r B)
+
+/-- **Per-instance certificate.**  Once `p` exceeds `|pairSep n r A B|` — a number
+computable from `(A, B, r, n)` alone, and typically far below any uniform bound —
+the char-`p` syndromes of `A` and `B` at order `r` agree exactly when the char-`0`
+ones do.  This is what certifies an individual sporadic witness as
+sub-threshold. -/
+theorem pair_iff_of_lt_pairSep {F : Type*} [Field F] {p : ℕ} [CharP F p] {n : ℕ}
+    [NeZero (n : F)] {g : F} (hg : IsPrimitiveRoot g n) (hn : 0 < n) (r : ℕ)
+    (A B : Finset ℕ) (hlt : (pairSep n r A B).natAbs < p) :
+    ((∑ a ∈ A, g ^ (r * a) = ∑ b ∈ B, g ^ (r * b))
+      ↔ cyclotomic n ℤ ∣ (expPoly r A - expPoly r B)) := by
+  by_cases hdvd : cyclotomic n ℤ ∣ (expPoly r A - expPoly r B)
+  · obtain ⟨k, hk⟩ := id hdvd
+    have hcyc : Polynomial.eval₂ (Int.castRingHom F) g (cyclotomic n ℤ) = 0 := by
+      rw [Polynomial.eval₂_eq_eval_map, map_cyclotomic]
+      exact isRoot_cyclotomic_iff.mpr hg
+    have h0 : Polynomial.eval₂ (Int.castRingHom F) g (expPoly r A - expPoly r B) = 0 := by
+      rw [hk, Polynomial.eval₂_mul, hcyc, zero_mul]
+    rw [Polynomial.eval₂_sub, eval_expPoly, eval_expPoly, sub_eq_zero] at h0
+    exact ⟨fun _ => hdvd, fun _ => h0⟩
+  · have hne0 := eval_ne_zero_of_lt_sepRes hg hn hdvd hlt
+    rw [Polynomial.eval₂_sub, eval_expPoly, eval_expPoly, sub_ne_zero] at hne0
+    exact ⟨fun h => absurd h hne0, fun h => absurd h hdvd⟩
+
+/-- **SUPERINTEGRABILITY, WITH AN EXPLICIT PER-PAIR BOUND.**  If the prime
+exceeds every per-pair resultant `|Res(Φ_n, σ_r(A) − σ_r(B))|` — a *decidable
+check*, one integer per witness pair — then the char-`p` collision relation on
+`S` **is** the char-`0` one, and the whole fibre histogram equals the char-`0`
+histogram.  No existential anywhere: the hypothesis is checkable on the nose. -/
+theorem histogram_stable_of_gt (n q : ℕ) (hn : 0 < n) (S : Finset (Finset ℕ))
+    {F : Type*} [Field F] {p : ℕ} [CharP F p] [NeZero (n : F)] {g : F}
+    (hg : IsPrimitiveRoot g n)
+    (hp : ∀ A ∈ S, ∀ B ∈ S, ∀ r : Fin q, (pairSep n ((r : ℕ) + 1) A B).natAbs < p) :
+    (∀ A ∈ S, ∀ B ∈ S, (synP g q A = synP g q B ↔ syn0 n q A = syn0 n q B))
+      ∧ histogram (S : Finset (Finset ℕ)) (synP g q)
+          = histogram (S : Finset (Finset ℕ)) (syn0 n q) := by
+  classical
+  have hrel : ∀ A ∈ S, ∀ B ∈ S, (synP g q A = synP g q B ↔ syn0 n q A = syn0 n q B) := by
+    intro A hA B hB
+    rw [syn0_eq_iff]
+    have hpair : ∀ r : Fin q,
+        ((∑ a ∈ A, g ^ (((r : ℕ) + 1) * a) = ∑ b ∈ B, g ^ (((r : ℕ) + 1) * b))
+          ↔ cyclotomic n ℤ ∣ (expPoly ((r : ℕ) + 1) A - expPoly ((r : ℕ) + 1) B)) :=
+      fun r => pair_iff_of_lt_pairSep hg hn _ A B (hp A hA B hB r)
+    exact ⟨fun h r => (hpair r).mp (congrFun h r), fun h => funext fun r => (hpair r).mpr (h r)⟩
+  exact ⟨hrel, histogram_eq_of_rel_eq S _ _ hrel⟩
+
+/-- On a smooth domain, with the explicit per-pair bound. -/
+theorem smooth_histogram_stable_of_gt {F : Type} [Field F] [DecidableEq F] {p : ℕ}
+    [CharP F p] (D : Smooth F) (q : ℕ) (S : Finset (Finset ℕ))
+    (hp : ∀ A ∈ S, ∀ B ∈ S, ∀ r : Fin q, (pairSep D.n ((r : ℕ) + 1) A B).natAbs < p) :
+    histogram (S : Finset (Finset ℕ)) (synP D.g q)
+      = histogram (S : Finset (Finset ℕ)) (syn0 D.n q) := by
+  haveI : NeZero ((D.n : ℕ) : F) := ⟨D.natCast_n_ne_zero⟩
+  exact (histogram_stable_of_gt D.n q D.n_pos S D.isRoot' hp).2
+
+/-- The **uniform** explicit bound: the largest per-pair resultant over the
+family.  Computable, unlike `histBound`. -/
+noncomputable def explicitBound (n q : ℕ) (S : Finset (Finset ℕ)) : ℕ :=
+  ((S ×ˢ S) ×ˢ (Finset.univ : Finset (Fin q))).sup
+    (fun i : (Finset ℕ × Finset ℕ) × Fin q => (pairSep n ((i.2 : ℕ) + 1) i.1.1 i.1.2).natAbs)
+
+theorem pairSep_natAbs_le_explicitBound {n q : ℕ} {S : Finset (Finset ℕ)}
+    {A B : Finset ℕ} (hA : A ∈ S) (hB : B ∈ S) (r : Fin q) :
+    (pairSep n ((r : ℕ) + 1) A B).natAbs ≤ explicitBound n q S := by
+  unfold explicitBound
+  exact Finset.le_sup (b := ((A, B), r))
+    (f := fun i : (Finset ℕ × Finset ℕ) × Fin q => (pairSep n ((i.2 : ℕ) + 1) i.1.1 i.1.2).natAbs)
+    (Finset.mem_product.mpr ⟨Finset.mem_product.mpr ⟨hA, hB⟩, Finset.mem_univ _⟩)
+
+/-- The uniform form of `histogram_stable_of_gt`. -/
+theorem histogram_stable_of_gt_explicitBound (n q : ℕ) (hn : 0 < n) (S : Finset (Finset ℕ))
+    {F : Type*} [Field F] {p : ℕ} [CharP F p] [NeZero (n : F)] {g : F}
+    (hg : IsPrimitiveRoot g n) (hp : explicitBound n q S < p) :
+    histogram (S : Finset (Finset ℕ)) (synP g q)
+      = histogram (S : Finset (Finset ℕ)) (syn0 n q) :=
+  (histogram_stable_of_gt n q hn S hg
+    (fun _ hA _ hB r => lt_of_le_of_lt (pairSep_natAbs_le_explicitBound hA hB r) hp)).2
 
 /-- The bound itself, as a function of `(n, q, S)`. -/
 noncomputable def histBound (n q : ℕ) (hn : 0 < n) (S : Finset (Finset ℕ)) : ℕ :=
