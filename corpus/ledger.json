@@ -5694,6 +5694,21 @@
       "track": "census",
       "why_closed": "the phase diagram is assembled and collapses to one boundary, one axis and one point; the remaining physics-transition vocabulary is killed on the absence of a time axis",
       "edges": []
+    },
+    "STABILIZER.CRYSTAL.THM": {
+      "id": "STABILIZER.CRYSTAL.THM",
+      "statement": "For a clock-shift pair IsWeylPair z n A B and ANY factorization d*b = n, the operators A^b and B^d commute (the commutator phase is z^{bd} = z^n = 1), so S = <A^b, B^d> is abelian of order dividing n (commute_stabElem, stabElem_reduce) -- the [[1,0]]_n stabilizer code. The coset comb twisted by a character, w_{r,s} = sum_{i<b} (z^{ds})^{b-i} * B^{r+id} v, is a joint eigenvector with A^b w = z^{rb} w and B^d w = z^{ds} w (clock_combVec, shift_combVec); it is nonzero (combVec_ne_zero); the n pairs (r,s) carry pairwise distinct joint characters (combVec_character_inj); and at the trivial character s = 0 it is the PLAIN comb over the arithmetic progression r, r+d, ..., r+(b-1)d -- Crystal's block prog d b. Hence the crystal block IS a stabilizer state, and the abelianness of the stabilizer is literally the chain condition D*B = n.",
+      "status": "THM",
+      "home": "Proxigap/Domain/Stabilizer.lean",
+      "home_anchor": "theorem IsWeylPair.commute_stab",
+      "object": "clock-shift pair on a finite-dimensional module over a field with a primitive n-th root, together with a factorization n = d*b",
+      "technique": "Weyl commutation A^s B^t = z^{st} B^t A^s by two inductions; eigenvalue transport along the shift orbit; Finset.sum_range_succ' wrap-around for the character twist; linear independence of the orbit for nonvanishing",
+      "scale": "stated for general d*b = n; the program's case is n = 2^20, D = 8192, B = 128",
+      "fence": "finrank of a single joint eigenspace is NOT computed. The 1-dimensionality route (A^b w = z^{rb} w forces the support of w into the crystal block {j = r mod d}, then B^d w = nu w pins the b coordinates to one scalar) needs the basis-coordinate API plus irreducibility; it is named in the module docstring rather than faked. Only the distinct-joint-character half is delivered. The fold-as-stabilizer-projector link to FoldRecursion is also not attempted.",
+      "payoff": "Upgrades the qudit-Pauli frame from application note to theorem and gives the crystal a second exact identity: crystal comb = stabilizer state. Provides an exact anchor for the Shor/HSP seed (R35). Also isolates the chain condition D*B = n as the abelianness of the stabilizer, i.e. as a representation-theoretic rather than arithmetic fact.",
+      "cluster": "metaplectic",
+      "note": "No complex numbers: everything is over a general field K with IsPrimitiveRoot z n, so the Domain analysis quarantine is untouched (lint clean). Zero sorry, no native_decide, standard axioms on all 13 public declarations, root lake build clean.",
+      "edges": []
     }
   }
 }

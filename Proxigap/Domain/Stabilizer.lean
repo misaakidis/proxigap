@@ -41,7 +41,7 @@ whole of it, and everything below is bookkeeping on top.
   exactly `Crystal`'s block `prog d b` in operator form.  So:
   **crystal comb = joint eigenvector of the stabilizer = stabilizer state**,
   machine-checked;
-* **`combVec_ne_zero`** and **`card_combVec_eigenvalues`** — the `d·b = n` pairs
+* **`combVec_ne_zero`** and **`combVec_character_inj`** — the `d·b = n` pairs
   `(r,s)` carry pairwise *distinct* eigenvalue pairs, so the `n` combs are `n`
   joint eigenvectors of an `n`-dimensional module with distinct joint characters.
 
@@ -52,7 +52,7 @@ is via coordinates in `IsWeylPair.basisOrbit`: `A^b w = ζ^{rb} w` forces the
 support of `w` into `{j : j ≡ r (mod d)}` — *the crystal block* — and `B^d w = ν w`
 then pins the `b` coordinates to one scalar, giving dimension exactly `1`.  That
 argument needs the basis-coordinate API and irreducibility; the distinct-character
-half (`card_combVec_eigenvalues`) is what is delivered, and it is the half the
+half (`combVec_character_inj`) is what is delivered, and it is the half the
 stabilizer reading actually uses.  Recorded rather than faked.
 
 Everything is over a general field `K` with a primitive `n`-th root, exactly as
@@ -164,7 +164,8 @@ theorem apply_pow_smul {T : Module.End K V} {w : V} {μ : K} (hw : T w = μ • 
   intro m
   induction m with
   | zero => simp
-  | succ m ih => rw [pow_succ', Module.End.mul_apply, ih, map_smul, hw, smul_smul, pow_succ']
+  | succ m ih =>
+      rw [pow_succ', Module.End.mul_apply, ih, map_smul, hw, smul_smul, ← pow_succ]
 
 /-- **THE COSET COMB, TWISTED BY A CHARACTER.**
 
@@ -196,7 +197,7 @@ theorem clock_combVec (h : IsWeylPair ζ n A B) (hζ : IsPrimitiveRoot ζ n)
       simpa using h.apply_pow (μ := 1) (by simpa using hv) (r + i * d)
     rw [apply_pow_smul heig b, ← pow_mul]
     congr 1
-    rw [add_mul, pow_add, show i * d * b = b * d * i by ring, hbd, pow_mul,
+    rw [add_mul, pow_add, show i * d * b = b * d * i by ring, hbd, pow_mul ζ n i,
       hζ.pow_eq_one, one_pow, mul_one]
   rw [combVec, map_sum, Finset.smul_sum]
   exact Finset.sum_congr rfl fun i _ => by rw [map_smul, key i, smul_comm]
@@ -283,9 +284,13 @@ theorem combVec_ne_zero [FiniteDimensional K V] (hn : 0 < n) (hζ : IsPrimitiveR
     exact Fin.ext (Nat.eq_of_mul_eq_mul_right hd (by omega))
   have hli' := (h.linearIndependent_orbit hn hζ hv0 hv).comp f hfinj
   intro hzero
+  have hunfold : ∀ i : Fin b,
+      ((fun j : Fin n => (B ^ (j : ℕ)) v) ∘ f) i = (B ^ (r + (i : ℕ) * d)) v := fun _ => rfl
   have hsum : ∑ i : Fin b, ((ζ ^ (d * s)) ^ (b - (i : ℕ))) •
       ((fun j : Fin n => (B ^ (j : ℕ)) v) ∘ f) i = 0 := by
-    rw [Fin.sum_univ_eq_sum_range (fun i => ((ζ ^ (d * s)) ^ (b - i)) • ((B ^ (r + i * d)) v))]
+    simp only [hunfold]
+    rw [Fin.sum_univ_eq_sum_range
+      (fun i => ((ζ ^ (d * s)) ^ (b - i)) • ((B ^ (r + i * d)) v)) b]
     exact hzero
   have hcoef := linearIndependent_iff'.mp hli' Finset.univ
     (fun i => ((ζ ^ (d * s)) ^ (b - (i : ℕ)))) hsum ⟨0, hb⟩ (Finset.mem_univ _)

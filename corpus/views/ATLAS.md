@@ -255,6 +255,12 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 | **orbit separator** | LENS | v_2(delta) with delta = sum(beta) - sum(alpha) mod n is Aut-INVARIANT but NOT a complete invariant of the Aut-orbit: at n=64, p=7937 there are T=18 orbits collapsing onto only 5 distinct v_2 classes (8,5,2,1,2 orbits per class) | — | ✗ REFUTED ✗ **do not retry** | `COORDINATION.md` | — |
 | **within-class orbit count** | COMPONENT | max_j T_j = O(1) is REFUTED: measured 1, 1, 8, 3, 7 over full windows at n = 16..256. It tracks T/#classes to within a factor 2.33 at every scale, so the v_2(delta) partition splits T near-uniformly and buys at most log_2 n | — | ✗ REFUTED ✗ **do not retry** | `notes/Tj_within_class_run.md` | `experiments/c1_Tj_within_class.py` |
 
+## `clock-shift pair on a finite-dimensional module over a field with a primitive n-th root, together with a factorization n = d*b`
+
+| form | kind | statement | link | status | home | code |
+|---|---|---|---|---|---|---|
+| **—** | — | For a clock-shift pair IsWeylPair z n A B and ANY factorization d*b = n, the operators A^b and B^d commute (the commutator phase is z^{bd} = z^n = 1), so S = <A^b, B^d> is abelian of order dividing n (commute_stabElem, stabElem_reduce) -- the [[1,0]]_n stabilizer code. The coset comb twisted by a character, w_{r,s} = sum_{i<b} (z^{ds})^{b-i} * B^{r+id} v, is a joint eigenvector with A^b w = z^{rb} w and B^d w = z^{ds} w (clock_combVec, shift_combVec); it is nonzero (combVec_ne_zero); the n pairs (r,s) carry pairwise distinct joint characters (combVec_character_inj); and at the trivial character s = 0 it is the PLAIN comb over the arithmetic progression r, r+d, ..., r+(b-1)d -- Crystal's block prog d b. Hence the crystal block IS a stabilizer state, and the abelianness of the stabilizer is literally the chain condition D*B = n. | — | ■ THM | `Proxigap/Domain/Stabilizer.lean` | — |
+
 ## `delta_star`
 
 | form | kind | statement | link | status | home | code |

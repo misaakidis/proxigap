@@ -73,6 +73,7 @@ Adding a fifth `ℂ` module is a deliberate edit to the allowlist in
       │                       ├── Rigidity15  Galois equivariance: the band's orbit IS the block complement  [R15/R16]
       │                       ├── Multiplicity15  p^m | N(x_1) via ℤ/p^m: R15.3's Galois multiplicity, proved
       │                       ├── StoneVonNeumann  clock-shift pairs: dim = n and uniqueness, from the relations
+      │                       │     └── Stabilizer  the crystal comb IS a stabilizer state; abelianness = D·B = n
       │                       ├── Metaplectic  the S/T convention pinned: c·I and c·J are incompatible
       │                       ├── Commutant  harith's sufficient condition as a Prop + implication skeleton
       │                       ├── PhasePlane  R22's beyond-Johnson point: parameters clean, TWO links missing
@@ -163,6 +164,7 @@ import Proxigap.Domain.RigidityBridge
 import Proxigap.Domain.Rigidity15
 import Proxigap.Domain.Multiplicity15
 import Proxigap.Domain.StoneVonNeumann
+import Proxigap.Domain.Stabilizer
 import Proxigap.Domain.Metaplectic
 import Proxigap.Domain.Commutant
 import Proxigap.Domain.PhasePlane
