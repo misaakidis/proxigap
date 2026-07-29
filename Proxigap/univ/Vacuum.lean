@@ -49,7 +49,7 @@ theorem vanishesUpTo_of_biUnion_block {F : Type*} [Field F] [DecidableEq F]
     VanishesUpTo q (J.biUnion (D.block d)) := by
   have hEw : Rigidity.Ew q (J.biUnion (D.block d) ∪ (∅ : Finset F))
       = Rigidity.Ew q (∅ : Finset F) :=
-    Ew_union_blocks hd hqd hJ (by simp)
+    D.Ew_union_blocks hd hqd hJ (by simp)
   rw [Finset.union_empty] at hEw
   rw [Ew_empty] at hEw
   intro r hr1 hrq
@@ -147,6 +147,6 @@ theorem hamiltonian_eq_zero_iff_exists_biUnion_block (D : Smooth ℂ) {q : ℕ}
   constructor
   · exact fun h => exists_biUnion_block_of_vanishesUpTo D hq hEn hM h
   · rintro ⟨S, hS, rfl⟩
-    exact vanishesUpTo_of_biUnion_block D (d0_dvd hEn) (lt_d0 q) hS
+    exact vanishesUpTo_of_biUnion_block D (D.d0_dvd hEn) (lt_d0 q) hS
 
 end Proxigap.univ

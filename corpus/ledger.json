@@ -5073,6 +5073,16 @@
       "null": "the criterion does not fire at the prize (short by 10x) and does not fire at any swept census cell, so it explains none of the 89 witnesses",
       "why_closed": "gate adjudicated: UNGATED (archimedean sizes, not mod-p point counts); failure is quantitative, factor 10 in log2|F|",
       "edges": []
+    },
+    "VACUUM.CRYSTAL.CHAR0.THM": {
+      "id": "VACUUM.CRYSTAL.CHAR0.THM",
+      "statement": "VACUUM = CRYSTAL OVER ℂ, MACHINE-CHECKED (Proxigap/univ/: Hamiltonian, Vacuum, Dynamics + README; pushed 728f333 by an agent with two bare-namespace references, fixed by orchestrator — D.Ew_union_blocks, D.d0_dvd; builds clean as its own target Proxigap.univ, standard axioms by print; NOT wired into the root aggregator, deliberately): hamiltonian_eq_zero_iff_exists_biUnion_block — over ℂ, the boson-number energy H = Σ_{r≤q} ‖p_r(M)‖² vanishes iff M is a union of d0(q)-blocks. The ⟸ half (blocks have zero energy) holds over EVERY field including the prize's F_p (Vanishing.Ew_union_blocks reread); the ⟹ half genuinely needs char 0 (Crystal's rigidity at the degenerate pair (M,∅), with the unused card_eq hypothesis dropped). The honest content, per the module's own README: vacuum uniqueness for the free boson over ℂ is a theorem; over F_p it IS the open problem — the coding question and the physics question are literally the same proposition read two ways. VanishesUpTo is the field-agnostic Prop making the char-0/char-p boundary visible as a single statement proved on one side and open on the other",
+      "status": "THM",
+      "home": "Proxigap/univ/Vacuum.lean",
+      "home_anchor": "hamiltonian_eq_zero_iff_exists_biUnion_block",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "edges": []
     }
   }
 }
