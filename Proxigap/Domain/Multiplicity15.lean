@@ -209,6 +209,170 @@ theorem cyclotomic_map_eq_prod (hp : p.Prime) (hm : 0 < m)
   refine (eq_of_monic_dvd_natDegree_eq hmonicP hmonicQ hdvd ?_).symm
   rw [hdegP, hdegQ]
 
+/-- Divisible by `p` is the same as zero mod `p`. -/
+theorem dvd_of_castHom_eq_zero (hp : p.Prime) (hm : 0 < m) {x : ZMod (p ^ m)}
+    (h : (ZMod.castHom (dvd_pow_self p hm.ne') (ZMod p)) x = 0) :
+    (p : ZMod (p ^ m)) ∣ x := by
+  haveI : NeZero (p ^ m) := ⟨pow_ne_zero _ hp.pos.ne'⟩
+  rw [castHom_eq_natCast_val hm.ne' x, ZMod.natCast_eq_zero_iff] at h
+  rw [← ZMod.natCast_rightInverse x]
+  exact_mod_cast Nat.cast_dvd_cast (α := ZMod (p ^ m)) h
+
+/-- Reduction commutes with evaluating a mapped integer polynomial. -/
+theorem castHom_eval_map (hm : m ≠ 0) (f : Polynomial ℤ) (a : ZMod (p ^ m)) :
+    (ZMod.castHom (dvd_pow_self p hm) (ZMod p))
+        (Polynomial.eval a (f.map (Int.castRingHom (ZMod (p ^ m)))))
+      = Polynomial.eval ((ZMod.castHom (dvd_pow_self p hm) (ZMod p)) a)
+          (f.map (Int.castRingHom (ZMod p))) := by
+  rw [Polynomial.eval_map, Polynomial.eval_map, Polynomial.hom_eval₂]
+  congr 1
+  exact Subsingleton.elim _ _
+
+/-- **THE RESULTANT AS A PRODUCT OF EVALUATIONS, over `ℤ/p^m`.**  The splitting of
+`Φ_n` turns `Res(Φ_n, f)` into `∏_{i<2^v} f(γ^{2i+1})` — the `φ(n)` conjugates,
+indexed by the odd residues.  This is `N(x_1)` written out. -/
+theorem sepRes_cast_eq_prod (hp : p.Prime) (hm : 0 < m)
+    {γ : ZMod (p ^ m)} (hneg : γ ^ 2 ^ v = -1)
+    (hsep : ∀ i < 2 ^ v, ∀ j < 2 ^ v, i ≠ j →
+      (ZMod.castHom (dvd_pow_self p hm.ne') (ZMod p)) (γ ^ (2 * i + 1) - γ ^ (2 * j + 1)) ≠ 0)
+    (f : Polynomial ℤ) :
+    ((sepRes (2 ^ (v + 1)) f : ℤ) : ZMod (p ^ m))
+      = ∏ i ∈ range (2 ^ v),
+          Polynomial.eval (γ ^ (2 * i + 1)) (f.map (Int.castRingHom (ZMod (p ^ m)))) := by
+  haveI : NeZero (p ^ m) := ⟨pow_ne_zero _ hp.pos.ne'⟩
+  haveI : Fact (1 < p ^ m) := ⟨Nat.one_lt_pow hm.ne' hp.one_lt⟩
+  set φ : ℤ →+* ZMod (p ^ m) := Int.castRingHom (ZMod (p ^ m)) with hφ
+  set F : Polynomial (ZMod (p ^ m)) := f.map φ with hF
+  have hn : F.natDegree ≤ f.natDegree := Polynomial.natDegree_map_le
+  have htot : Nat.totient (2 ^ (v + 1)) = 2 ^ v := by
+    rw [Nat.totient_prime_pow Nat.prime_two (by omega)]
+    simp
+  have hmapΦ : (cyclotomic (2 ^ (v + 1)) ℤ).map φ = (X : Polynomial (ZMod (p ^ m))) ^ 2 ^ v + 1 := by
+    rw [cyclotomic_two_pow_succ]
+    simp
+  have hsplitPoly := cyclotomic_map_eq_prod (v := v) hp hm hneg hsep
+  have hdegP : (∏ i ∈ range (2 ^ v), (X - C (γ ^ (2 * i + 1)))).natDegree = 2 ^ v := by
+    rw [natDegree_prod_of_monic _ _ fun i _ => monic_X_sub_C _,
+      Finset.sum_const_nat (m := 1) (fun i _ => natDegree_X_sub_C _), Finset.card_range, mul_one]
+  have hlc1 : (∏ i ∈ range (2 ^ v),
+      ((X : Polynomial (ZMod (p ^ m))) - C (γ ^ (2 * i + 1))).leadingCoeff) = 1 :=
+    Finset.prod_eq_one fun i _ => monic_X_sub_C _
+  have hlc : (∏ i ∈ range (2 ^ v),
+      ((X : Polynomial (ZMod (p ^ m))) - C (γ ^ (2 * i + 1))).leadingCoeff) ≠ 0 := by
+    rw [hlc1]; exact one_ne_zero
+  have hone : ∀ r : ZMod (p ^ m),
+      (X - C r).resultant F 1 f.natDegree = Polynomial.eval r F := by
+    intro r
+    have := resultant_X_sub_C_pow_left r F 1 f.natDegree hn
+    rwa [pow_one, pow_one] at this
+  have hprod := resultant_prod_left (range (2 ^ v))
+    (fun i => (X : Polynomial (ZMod (p ^ m))) - C (γ ^ (2 * i + 1))) F f.natDegree hlc hn
+  rw [hdegP] at hprod
+  have hcast : ∀ z : ℤ, ((z : ℤ) : ZMod (p ^ m)) = φ z := fun _ => rfl
+  have hmm := resultant_map_map (f := cyclotomic (2 ^ (v + 1)) ℤ) (g := f)
+    (m := Nat.totient (2 ^ (v + 1))) (n := f.natDegree) φ
+  rw [sepRes_def, hcast, ← hmm, hmapΦ, htot, hsplitPoly, hprod]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [natDegree_X_sub_C]
+  exact hone _
+
+/-- **R15.3 — THE GALOIS MULTIPLICITY COUNT.**
+
+If `p` splits completely (a natural number `g` of exact order `2^{v+1}` mod `p`)
+and the char-`p` rows vanish on the `m` odd band rows `2i+1`, `i < m`, then
+
+```text
+        p^m  ∣  sepRes (2^{v+1}) f  =  N(x_1) .
+```
+
+The proof is entirely inside `ℤ/p^m`: `γ = g^{p^{m-1}}` has exact `n`-th power
+`1` and `γ^{2^v} = −1`, so `Φ_n` splits into the `2^v` unit-separated linear
+factors `X − γ^{2i+1}`; the resultant becomes `∏_i f(γ^{2i+1})`; the first `m`
+factors lie in `(p)`; and `p^m = 0`.
+
+Mod `p` this argument collapses — that is exactly the point, and why `m` has to
+be carried as the modulus rather than as an exponent count. -/
+theorem pow_dvd_sepRes_of_band (hp : p.Prime) (hm : 0 < m) {g : ℕ}
+    (hg : IsPrimitiveRoot ((g : ℕ) : ZMod p) (2 ^ (v + 1)))
+    {S : Finset ℕ} (hS : S ⊆ range (2 ^ v)) (hcard : m ≤ S.card)
+    {f : Polynomial ℤ}
+    (hband : ∀ i ∈ S, Polynomial.eval (((g : ℕ) : ZMod p) ^ (2 * i + 1))
+      (f.map (Int.castRingHom (ZMod p))) = 0) :
+    (p : ℤ) ^ m ∣ sepRes (2 ^ (v + 1)) f := by
+  haveI : NeZero (p ^ m) := ⟨pow_ne_zero _ hp.pos.ne'⟩
+  haveI := Fact.mk hp
+  set ψ := ZMod.castHom (dvd_pow_self p hm.ne') (ZMod p) with hψ
+  set γ : ZMod (p ^ m) := ((liftRoot g p m : ℤ) : ZMod (p ^ m)) with hγ
+  -- the lift reduces to `g`
+  have hred : ψ γ = ((g : ℕ) : ZMod p) := by
+    rw [hγ, hψ, map_intCast, liftRoot_cast hp]
+  -- and has exact `n`-th power one
+  have hpow : γ ^ 2 ^ (v + 1) = 1 := by
+    have hdp : (p : ℤ) ∣ (g : ℤ) ^ 2 ^ (v + 1) - 1 := by
+      rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
+      push_cast
+      rw [hg.pow_eq_one, sub_self]
+    have := pow_liftRoot_sub_one (p := p) hm hdp
+    have h0 : ((liftRoot g p m ^ 2 ^ (v + 1) - 1 : ℤ) : ZMod (p ^ m)) = 0 := by
+      rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
+      exact_mod_cast this
+    push_cast at h0
+    rw [hγ]
+    linear_combination h0
+  -- `γ^{2^v} = -1`, because it squares to one and `γ^{2^v} - 1` is a unit
+  have hneg : γ ^ 2 ^ v = -1 := by
+    have hsq : (γ ^ 2 ^ v - 1) * (γ ^ 2 ^ v + 1) = 0 := by
+      have : (γ ^ 2 ^ v) ^ 2 = 1 := by rw [← pow_mul, mul_comm, ← pow_succ']; exact hpow
+      linear_combination this
+    have hunit : IsUnit (γ ^ 2 ^ v - 1) := by
+      refine isUnit_of_castHom_ne_zero hp hm ?_
+      rw [← hψ, map_sub, map_pow, hred, map_one]
+      intro hzero
+      have hone : ((g : ℕ) : ZMod p) ^ 2 ^ v = 1 := by linear_combination hzero
+      have hlt : (2 : ℕ) ^ v < 2 ^ (v + 1) := by
+        have := Nat.one_le_two_pow (n := v)
+        rw [pow_succ]; omega
+      have h0 : (2 : ℕ) ^ v ≠ 0 := (pow_pos (by norm_num : (0:ℕ) < 2) v).ne'
+      exact hg.pow_ne_one_of_pos_of_lt h0 hlt hone
+    have h0 := (hunit.mul_right_eq_zero).mp hsq
+    linear_combination h0
+  -- the odd powers are unit-separated
+  have hsep : ∀ i < 2 ^ v, ∀ j < 2 ^ v, i ≠ j →
+      ψ (γ ^ (2 * i + 1) - γ ^ (2 * j + 1)) ≠ 0 := by
+    intro i hi j hj hij hzero
+    rw [map_sub, map_pow, map_pow, hred, sub_eq_zero] at hzero
+    have hib : 2 * i + 1 < 2 ^ (v + 1) := by rw [pow_succ]; omega
+    have hjb : 2 * j + 1 < 2 ^ (v + 1) := by rw [pow_succ]; omega
+    exact hij (by have := hg.pow_inj hib hjb hzero; omega)
+  -- the band puts `m` of the factors in `(p)`, and `p^m = 0`
+  set φ : ℤ →+* ZMod (p ^ m) := Int.castRingHom (ZMod (p ^ m)) with hφ
+  have hzero : ((sepRes (2 ^ (v + 1)) f : ℤ) : ZMod (p ^ m)) = 0 := by
+    rw [sepRes_cast_eq_prod hp hm hneg hsep f]
+    have hsplit : (∏ i ∈ range (2 ^ v) \ S, Polynomial.eval (γ ^ (2 * i + 1)) (f.map φ))
+          * ∏ i ∈ S, Polynomial.eval (γ ^ (2 * i + 1)) (f.map φ)
+        = ∏ i ∈ range (2 ^ v), Polynomial.eval (γ ^ (2 * i + 1)) (f.map φ) :=
+      Finset.prod_sdiff hS
+    have hfac : ∀ i ∈ S,
+        (p : ZMod (p ^ m)) ∣ Polynomial.eval (γ ^ (2 * i + 1)) (f.map φ) := by
+      intro i hi
+      refine dvd_of_castHom_eq_zero hp hm ?_
+      rw [hφ, castHom_eval_map hm.ne' f, ← hψ, map_pow, hred]
+      exact hband i hi
+    have hdvd : (p : ZMod (p ^ m)) ^ S.card
+        ∣ ∏ i ∈ S, Polynomial.eval (γ ^ (2 * i + 1)) (f.map φ) := by
+      calc (p : ZMod (p ^ m)) ^ S.card = ∏ _i ∈ S, (p : ZMod (p ^ m)) := by
+            rw [Finset.prod_const]
+        _ ∣ _ := Finset.prod_dvd_prod_of_dvd _ _ hfac
+    have hp0 : (p : ZMod (p ^ m)) ^ S.card = 0 := by
+      have : (p : ZMod (p ^ m)) ^ S.card
+          = (p : ZMod (p ^ m)) ^ m * (p : ZMod (p ^ m)) ^ (S.card - m) := by
+        rw [← pow_add]; congr 1; omega
+      rw [this, ← Nat.cast_pow, ZMod.natCast_self, zero_mul]
+    rw [hp0, zero_dvd_iff] at hdvd
+    rw [← hsplit, hdvd, mul_zero]
+  rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hzero
+  exact_mod_cast hzero
+
 end Count
 
 end Proxigap.Domain
