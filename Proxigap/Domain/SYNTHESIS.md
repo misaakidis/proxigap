@@ -457,3 +457,76 @@ adopted as the next round: make the row index FIRST-CLASS (rowNorm f r,
 energy E(f,r), the relative-norm identity) so 'fires at row r'
 typechecks instead of being narrated — the ∀-row quantifier has been
 doing silent work in every criterion statement.
+
+## 13. HANDOFF (2026-07-29, late session — context full; fresh session starts HERE, then §§1–12)
+
+**The state in one paragraph.** The prize = two challenges with separate
+radii (verbatim-adjudicated). Grand list: `prize_of_pairSep : harith →
+Λ < 2^128` is one Lean theorem with one open input — harith (mod-p
+band rigidity, 16× slack), fully fenced (modes 1–12, gate, LP closed
+with certified duals, no prior art — Lam–Leung's own "no viable
+conjecture"), empirically unanimous (~20/20 census, per-witness pairSep
+certificates, adversarial search finding only flat landscape so far).
+MCA: δ*_mca conjectured one grid step below list (R18), harith_line
+pure-gas confirmed under adversarial directions (R19.1). The general
+definition landed (R33: code crystal = (G, R, H), 2-power = the chain
+condition, quasicrystals impossible over finite fields — ε-biased is the
+true interpolating family). The condensed-matter face closed at three
+items (χ(coset)=0 = Meissner = nobility, sharper than physics; support
+gap; T = 1/log p with the 10.5× freezing identity = mode 12 restated).
+The beyond-Johnson unconditional claim is RETRACTED (R22-RETRACTION:
+BREAK 1b — row 1 fires by 0.033%, row 2 fails by 516k bits; rowEnergy
+is now first-class so this typechecks). The repo anticipated itself
+twice (three-stratum spine → mode 12; exceptionals' p^{⌈w/2⌉} → R15's
+multiplicity, confirmed 7/7 strata on existing sweep data).
+
+**Live/queued work.** Builder mid-#56 (adversarial max-over-M; n=32
+early: Λ_sp ≤ 4, flat landscape); queue #57 (the (512, 2)
+minimal-deficit instance — SMALLEST deficit on the board, 5.00×),
+#58 (Knuth–Bendix probe), #62 (ε-biased census — R33's falsifiable
+prediction). Reasoner mid-round (spins/frustration/molecules — the
+headline candidate: no-glass as MECHANISM via 'no geometry ⟹ no
+frustration'; RigidPair.trans' = holonomy-freeness). #63 queued
+(Schrödinger/kinetic/phase-transition-table/Shor — note Shor finds
+EXACTLY the hidden subgroup = the crystal; comb duality IS the
+QFT-of-coset-state measurement). Formalizer free; its queue: the
+relative-norm identity (honest not-done, shape recorded), the listSize
+fibre decomposition (finiteness hypothesis needed), the tower
+fingerprint if a consumer appears.
+
+**LAPTOP JOBS (user offered; container-hostile computations).** Ready
+now, both resumable from checkpoints committed in experiments/ (edit
+CHECKPOINT_PATH at the top of each script to a local path first):
+(1) `python3 experiments/pte_pair_census.py` — the v7_q2_t4/q3_t4 tail
+(died twice to container limits; hours of pure-Python; R13's live
+falsifier: predicted log₂A = 30.50/27.86 and 22.49/18.54, fractions
+> 0.999); (2) `python3 experiments/adversarial_max_over_M.py` — extend
+to n = 64/128 with many restarts (the R25 verdict's power comes from
+restarts; exact arithmetic, stdlib only). NEEDS A SCRIPT FIRST (builder
+to prepare laptop-ready versions as its post-#56 deliverable): the R15
+(n=64, q=11) confirmation cell (must be STREAMING — the naive version
+OOM'd at 15 GB in 5 minutes), the (512, 2) instance, the ε-biased
+census. Standing rules for any laptop run: exact arithmetic, checkpoint
+per cell, memory estimate before launch, results committed as
+experiments/results_*.json.
+
+**Engineering rules, cumulative (the ones that cost restarts):** root
+lake build unpiped is THE gate; no numeral tactic sees a concrete huge
+Nat.choose OR Nat.totient-in-exponent (write 128·4096 factored); exact
+ℤ[ζ] beats split-prime screens; retractions live in the ledger, not
+note prose; every constant states its quantifier; memory estimates
+before launches; file:line pointers in briefs; grep notes/ before
+external sweeps; the analysis quarantine is lint-checked
+(corpus/lint_analysis_quarantine.py); commits need the two trailers and
+repo-config identity (set git config user.email noreply@anthropic.com).
+
+**The sharpest open objects, ranked:** 1. harith (all faces equivalent
+within a bit; FoldTrans 19 = the induction-ready face; the commutant
+groupoid = the cyclic normal form). 2. harith_line (pure-gas,
+possibly easier). 3. The no-glass mechanism candidate (in flight).
+4. The (512, 2) instance (closest to R15's criterion anywhere).
+5. The isotypic/finite-Zhu decomposition (corrected-τ harness re-run
+still pending — the one unpriced frame). Realistic best outcomes
+unchanged: the machine-checked map (delivered, growing) and any
+row-1-complete unconditional fragment; the prize needs mathematics not
+yet on anyone's board, and the program now knows exactly which.
