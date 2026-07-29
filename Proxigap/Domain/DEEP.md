@@ -3405,3 +3405,21 @@ u-invariant as an anisotropy threshold with the same SHAPE as
 d0(q) = 2q (zero-free up to u, forced zeros beyond; u(F_q) = 2,
 u(ℚ_2) = 4 — the wild place again larger). Morita: the aspect
 inventory as Morita philosophy; likely the batch's vocabulary member.
+
+Addendum to the sixth batch (user links): **norm residue isomorphism
+(Milnor–Bloch–Kato/Voevodsky), Brauer group, Azumaya algebra** — folded
+into R58. Pre-registered: (i) AZUMAYA is the right generality for the
+Weyl-CSA claim — the quantum torus at a root of unity is Azumaya over
+its center, and the Azumaya locus is exactly where SvN-type uniqueness
+holds; the pre-registered claim should be stated as "the Weyl algebra
+is Azumaya, split by exists_intertwiner"; (ii) the BRAUER GROUP is the
+frame unifying the last three batches: Hilbert symbol (R57) = quaternion
+classes = Br[2]; Tsen/Wedderburn (R58) = Br(F_p) = 0; local CFT =
+inv : Br(ℚ_v) ≅ ℚ/ℤ with the two-places sum formula — one object
+underneath the anomaly, the splitting, and the reciprocity items;
+(iii) the NORM RESIDUE ISOMORPHISM links Milnor K-theory to étale
+cohomology of roots of unity μ_ℓ^⊗n — OUR coefficients; the Hilbert
+symbol is its degree-2 case (Steinberg symbols) — check whether the
+degree-2 statement gives the ζ₈/metaplectic item a cohomological home
+(H²), and tag the general theorem VOCAB unless a specific low-degree
+consequence lands on our objects.
