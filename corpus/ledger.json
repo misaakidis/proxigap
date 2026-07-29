@@ -5011,15 +5011,16 @@
       "id": "LOCALITY.LEMMA.DOUBLE.COUNT",
       "statement": "LOCALITY LEMMA (unconditional, Lean-ready, ~40 lines). Let Pi be ANY family of pairs (A,B) of subsets of a finite ground set of size n with |A| = |B| = t and A disjoint from B. For M a subset put Lam(M) = #{pi in Pi : A_pi subset M, B_pi subset M^c} and D(M,x) = #{pi counted by Lam(M) : x in A_pi union B_pi}. Then sum_{x} D(M,x) = 2t * Lam(M) exactly (each anchored pair contributes |A u B| = 2t), hence by pigeonhole max_x D(M,x) &gt;= (2t/n) * Lam(M). Lean form: theorem exists_local_ge {alpha} [DecidableEq alpha] [Fintype alpha] (t : Nat) (Pi : Finset (Finset alpha x Finset alpha)) (hA : forall p in Pi, p.1.card = t) (hB : forall p in Pi, p.2.card = t) (hd : forall p in Pi, Disjoint p.1 p.2) (M : Finset alpha) : exists x, 2 * t * (Pi.filter fun p =&gt; p.1 subset M and Disjoint p.2 M).card &lt;= Fintype.card alpha * (Pi.filter fun p =&gt; (p.1 subset M and Disjoint p.2 M) and x in p.1 union p.2).card -- provable by Finset.sum_card_fiberwise plus Finset.exists_le_of_sum_le. SIGNIFICANCE: this is the formal object that retires the concentration-inequality family for anchored counting functions. Whenever the summands have support 2t = Theta(n), the Lipschitz constant of Lam and the value of Lam differ by the factor n/2t = O(1), so every bounded-difference, self-bounding, or Talagrand inequality has a hypothesis that already implies its own conclusion up to that factor. It is a statement about the DEGREE of the counting function and is independent of the arithmetic of any particular instance.",
       "status": "THM",
-      "home": "Proxigap/Domain/ROUTES.md",
-      "home_anchor": "Lemma (locality degeneracy)",
+      "home": "Proxigap/Domain/Locality.lean",
+      "home_anchor": "exists_local_ge",
       "object": "Lambda_max",
       "track": "census",
       "technique": "double counting plus pigeonhole",
       "form": "sum_x D(M,x) = 2t*Lam(M) ; max_x D(M,x) &gt;= (2t/n)*Lam(M)",
       "form_kind": "identity+bound",
       "null": "gives no bound on Lam by itself; it is an obstruction lemma",
-      "edges": []
+      "edges": [],
+      "note": "FORMALIZED (9063b91, build 3365 green, standard axioms): Locality.lean exists_local_ge, exactly the ROUTES signature plus one genuine correction — [Nonempty α] is required (on an empty domain there is no x to exhibit; the R14.1 statement as written is false there, free in every instance). ~45 lines as predicted"
     },
     "ANCHORED.TWOBRANCH.THM": {
       "id": "ANCHORED.TWOBRANCH.THM",
@@ -5030,6 +5031,16 @@
       "object": "Lambda_max",
       "track": "rigidity",
       "spine": true,
+      "edges": []
+    },
+    "WEIL.COMPLETE.SQUARE.THM": {
+      "id": "WEIL.COMPLETE.SQUARE.THM",
+      "statement": "THE WEIL RELATION'S ENTRYWISE CORE, MACHINE-CHECKED RING-AGNOSTICALLY (Weil.lean, 9063b91, build 3365 green; quadPhase lemmas on [propext] alone): over ANY commutative ring with a 2N-th root of unity and N EVEN — no field, no characteristic, no ℂ — complete_square: τ^{a²} · Σ_{z∈ℤ/N} τ^{z² + 2az} = Σ_z τ^{z²}, plus quadPhase_add_period/quadPhase_mod (the quadratic phase descends to ℤ/N exactly when 2 | N). THE PARITY IS THE CONTENT: (z+N)² = z² + 2Nz + N², and N² ≡ 0 mod 2N only for even N — for odd N the phase lives on ℤ/2N and the metaplectic bookkeeping shifts; this single use of 2|N is where the eighth root of unity in the Weil constant comes from, isolated by the formalization. HONEST BLOCKER, named precisely: assembling (S·T_quad)³ = c·I additionally needs the VALUE Σ_z τ^{z²} = (1+i)√N for 4|N — the CLASSICAL quadratic Gauss sum, which is NOT an instance of mathlib's gaussSum (that is the MulChar×AddChar pairing; the quadratic phase is not a multiplicative character and over 2-power N is not even supported on units). Mathlib.NumberTheory.GaussSum does not connect; the constant requires building quadratic-sum theory first — a mathlib gap, not a Lean-effort question. The uniform half is a theorem; the constant is not, and the module says so",
+      "status": "THM",
+      "home": "Proxigap/Domain/Weil.lean",
+      "home_anchor": "complete_square",
+      "object": "Lambda_max",
+      "track": "census",
       "edges": []
     }
   }
