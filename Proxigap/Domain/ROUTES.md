@@ -3843,3 +3843,220 @@ bottleneck, not a hang); the R13 predicted-collapse cell at n = 128 is
 infeasible by any sound method found (meet-in-the-middle still ~2^65; no
 provably-complete subfamily identified) — left undone rather than faked
 with sampling.
+
+---
+
+## R14 — the concentration statement: all four angles priced, and locality is degenerate
+
+*SYNTHESIS §8 top item. Target: `Λ_sp(M) := #{sporadic PTE_q pairs (A,B) : A ⊆ M,
+B ⊆ M^c}` satisfies `max_M Λ_sp ≤ 2^123` given `E_M[Λ_sp] = 2^{−56.492}` (R13.4),
+without assuming rigidity. Constants: `log₂|L| = log₂C(2^20,520192) = 1 048 519.51`,
+`ln|L| = 726 778`, `t* = 262 128`, `2t*/n = 0.499969`.*
+
+**Verdict: all four angles fail, three of them for one reason — `Λ_sp` is a sum of
+indicators of support `2t* ≈ n/2`, so local and global control are the SAME
+quantity up to a factor of 2. Concentration cannot manufacture worst-case
+information from local information when the summands are not local.** Priced
+below; the one genuinely new artefact is an elementary lemma that makes this
+precise and is Lean-ready.
+
+### R14.1 The locality lemma — elementary, and it decides angles 1 and 2 [THM, Lean-ready]
+
+> **Lemma (locality degeneracy).** Let `Π` be any family of pairs `(A,B)` of
+> subsets of `μ_n` with `|A| = |B| = t` and `A ∩ B = ∅`. For `M ⊆ μ_n` put
+> `Λ(M) := #{π ∈ Π : A_π ⊆ M, B_π ⊆ M^c}` and, for `x ∈ μ_n`,
+> `D(M,x) := #{π counted by Λ(M) : x ∈ A_π ∪ B_π}`. Then
+> ```text
+>         ∑_{x ∈ μ_n} D(M,x) = 2t · Λ(M) ,     hence     max_x D(M,x) ≥ (2t/n)·Λ(M).
+> ```
+> *Proof.* Double counting: each anchored `π` contributes exactly `|A_π ∪ B_π| =
+> 2t` to the left side. Pigeonhole over the `n` points. ∎
+
+Lean form (fully general, no arithmetic of the instance):
+
+```lean
+theorem exists_local_ge {α : Type*} [DecidableEq α] [Fintype α] (t : ℕ)
+    (Π : Finset (Finset α × Finset α))
+    (hA : ∀ p ∈ Π, p.1.card = t) (hB : ∀ p ∈ Π, p.2.card = t)
+    (hd : ∀ p ∈ Π, Disjoint p.1 p.2) (M : Finset α) :
+    ∃ x : α, 2 * t * (Π.filter fun p => p.1 ⊆ M ∧ Disjoint p.2 M).card
+             ≤ Fintype.card α * (Π.filter fun p =>
+                 (p.1 ⊆ M ∧ Disjoint p.2 M) ∧ x ∈ p.1 ∪ p.2).card
+```
+
+(`Finset.sum_card_fiberwise` / `Finset.exists_le_of_sum_le`; ≈ 40 lines.)
+
+### R14.2 Angle 1 — bounded differences (McDiarmid): **strictly lossy by 17.7 bits**
+
+Bounded differences over the slice with transposition-Lipschitz constant `c`:
+`P(|Λ−E| ≥ λ) ≤ 2exp(−2λ²/(m̄c²))`. Beating the union over the layer needs
+`2λ²/(m̄c²) ≥ ln|L|`, i.e.
+
+```text
+      λ  ≥  c·√(ln|L|·m̄/2)  =  c·4.348e5  =  c·2^18.730
+      λ ≤ 2^123            ⟹   c ≤ 2^104.270           (the coordinator's ~2^103)
+```
+
+Any admissible `c` must dominate `max_{M,x} D(M,x)`. **But by R14.1,
+`c ≤ 2^104.270` already forces `Λ_sp ≤ 2.00012·c = 2^105.270` — 17.73 bits
+STRONGER than the `2^123` the inequality then concludes.**
+
+> **The concentration step is pure loss.** Its hypothesis is a bound on a
+> quantity that differs from its conclusion by a factor of `n/2t = 2.00012`. This
+> is not circularity (the hypothesis is about a different, rooted object); it is
+> **equivalence**: the local and global statements are the same statement up to
+> one bit. McDiarmid contributes nothing and costs 17.7.
+
+The reason is structural and was named in advance as R12.6 mode 1 (degree):
+**`Λ_sp` is a sum of indicators each of support `2t* = 524 256 ≈ n/2`.**
+Concentration inequalities convert *local* control into *global* control; at
+linear degree there is no locality to convert. The small-`t` strata, where
+`2t/n = 2^{−8}` at the BCH floor `t = 2049` and locality would buy 8 bits, are
+annealed-dead by `f(2049) = −1 009 908` (R12.3) — **the degeneracy is worst
+exactly where the mass is.**
+
+### R14.3 Angle 2 — self-bounding / Talagrand: same wall, same number
+
+`Λ_sp` is **not** self-bounding with constant 1 (deleting `x` removes
+`D(M,x) ≫ 1` pairs). It is `(a,b)`-weakly-self-bounding with `a = 2t = 524 256`,
+`b = 0`, `c = D_max`, since `∑_x (Λ − Λ_{−x}) = 2t·Λ` (R14.1's identity — the
+same double count). The Boucheron–Lugosi–Massart tail
+`P(Λ ≥ EΛ + λ) ≤ exp(−λ²/(2(aEΛ+b) + 2cλ/3))` has `aEΛ = 2^{−37.5}` negligible,
+so it degenerates to `exp(−3λ/(2c))` and requires **`c ≤ 2^104.27`: the identical
+hypothesis, hence the identical 17.7-bit loss.** Talagrand's convex distance is
+worse still — its `λ` scales with `√(Λ)·c`, and `√Λ ≈ 2^{61.5}` at the target.
+
+**Angles 1 and 2 are the same angle.** Both reduce, by R14.1, to:
+
+> **`D_max := max_{M, x} #{sporadic PTE_q pairs anchored at M through the point
+> x} ≤ 2^104`** — and this is *equivalent* to the target within one bit.
+
+That is the honest surviving reformulation, and it is worth stating as the
+recommended attack surface: **the rooted count is a smaller combinatorial object
+than the fibre** (one distinguished point, `A ∖ {x}` of size `t−1`), even though
+its bound is not weaker.
+
+### R14.4 Angle 3 — Chen–Stein: dead by **1 048 407 bits**, and for a reason independent of the dependency graph
+
+Chen–Stein bounds `d_TV(Λ_sp, Pois(λ)) ≤ b₁+b₂+b₃` and yields, for every `k`,
+
+```text
+        P(Λ_sp ≥ k)  ≤  P(Pois(λ) ≥ k)  +  d_TV .
+```
+
+The union over the layer demands `P(Λ_sp ≥ k) ≤ 1/|L| = 2^{−1 048 519.5}`. **An
+additive error can never certify a tail event below itself.** The best
+conceivable value here is `d_TV ≳ b₁ ≈ (∑_α p_α)² = λ² = 2^{−112.98}`. Deficit:
+
+```text
+        1 048 519.5 − 112.98  =  1 048 406.5 bits .
+```
+
+This is structural, not a defect of the dependency estimate: **Chen–Stein prices
+distance in total variation, and the union bound needs a tail probability
+1 048 407 bits below any achievable TV.** (The dependency graph is also maximally
+dense — every pair shares points with essentially every other at `2t ≈ n/2`, so
+`|N(α)| ≈ |Π|` and `b₁` cannot be improved by sparsity. R13's measured
+`obs/A ∈ [0.63,3.3]` is *mean*-level independence; it says nothing about a
+`2^{−10^6}` tail.) **First time Chen–Stein has been priced in this program; it is
+not a near miss.**
+
+For completeness, the Poisson *heuristic* — ignoring the TV floor — gives
+`k* ≈ 15 210` (R11.5), and `rem_extreme_value.md` §8.2 measured plain-Poisson
+tails unsound by `2^{64}` at `n ≤ 64`. Both are consistent with R14's verdict:
+the Poisson picture predicts the mean-level behaviour and is unusable in the tail.
+
+### R14.5 Does Theorem P extend? **No — and the obstruction is a dimension count, not a constant**
+
+Theorem P (`notes/formula11_W_bound.md`): `partners(U) ≤ 4(F_U − 1)`. Its
+mechanism has two parts: (i) the partner set is indexed by an invariant taking
+**boundedly many** values (`≤ 4` square classes, since `|im L_U| ≤ 8` and the
+global flip pairs them), and (ii) each class contributes at most one fibre.
+
+The literal transplant is: fix `x ∈ A`; then for each `B ⊆ M^c`, `A∖{x}` lies in
+the fibre of `(t−1)`-subsets of `M∖{x}` over `E_q(B) − (x, x², …, x^q)`, so
+
+```text
+   #{pairs through x}  ≤  C(n−m̄, t) · max_z #{A' ⊆ M∖{x}, |A'| = t−1, E_q(A') = z}.
+```
+
+Same shape — (index-set size) × (reduced fibre count) — but the index set is the
+**whole complement layer**:
+
+```text
+        Theorem P's factor      4              = 2^2
+        the transplant's factor C(528384, 262128) = 2^528 350.9      gap 528 349 bits.
+```
+
+**Why the factor is bounded in the W-track and unbounded here.** Theorem P is a
+Bézout bound in the *overdetermined* regime: the configuration is a 3-multiset,
+`w = 2`, and the invariant is cut out by more equations than unknowns, so its
+solution set is finite. At the prize:
+
+```text
+        configuration dimension  2t*  =  524 256
+        equations                 q   =    4 096
+        overdetermined  ⟺  q ≥ 2t ;   deficit  2t* − q = 520 160
+        2t*/q = 127.992  =  B  =  n / d0(q)          [since d0(4096) = 2q = 8192]
+```
+
+> **The PTE incidence variety at the prize is positive-dimensional of dimension
+> `520 160`; Theorem P's mechanism requires dimension `0`. The extension
+> threshold is `q ≥ 2t`, and the prize is short by exactly the block count
+> `B = 128`.** That `2t*/q = B` is not a coincidence: `q` an exact power of two
+> forces `d0(q) = 2q`, hence `B = n/2q`, and `t* = m̄(n−m̄)/n ≈ n/4`.
+
+This is also the consistency check with R13: the sporadic population is huge
+globally (`2^{613 357}`) *because* the variety is positive-dimensional, and small
+anchored (`2^{−56.5}`) because `A ⊆ M, B ⊆ M^c` is a codimension-`Θ(n)` cut.
+
+**So: no. And the gap is not a missing lemma — it is `q ≪ 2t`.** The only cells
+where Theorem P's mechanism could transplant are `q ≥ 2t`, i.e. the deep-`q`
+census cells; note `v5_q7_t8` (`q = 7 < 16 = 2t`) is still underdetermined, so
+even the one cell with zero sporadics is *not* explained by overdetermination —
+it is explained by R13's counting criterion. Consistent, and it means R13 and
+Theorem P are genuinely different mechanisms.
+
+### R14.6 Angle 4 — the honest wall-check
+
+**Is a concentration bound a mean-computer in disguise?** Here, **yes**, and the
+mechanism is exact rather than rhetorical. Every concentration inequality
+delivers `mean + (deviation rate) × (local constant)`. The deviation rate *is* a
+genuinely new object — but it is multiplied by a local constant, and R14.1 says
+that at summand-degree `Θ(n)` the local constant equals the answer up to `2×`.
+**The new object is therefore never evaluated: whatever it is, it is applied to a
+quantity that already contains the conclusion.** That is a cleaner failure than
+"it computes the mean": it computes the mean *and* a deviation rate, and the
+deviation rate is annihilated by the degeneracy.
+
+**Relative to the 108-bit character-sum gate (R11.0).** The surviving object
+`D_max` is a point count on a *rooted* PTE incidence variety mod `p` — the same
+class of object R13.6 and R11.0 forbid, since `|μ_n| = 2^20 ≪ √|F| = 2^128`
+makes every Weil/Deligne estimate vacuous by 108 bits. **The reformulation does
+not escape the gate; it relocates to a rooted version of it.**
+
+**Mode 11, named:** *local–global degeneracy at linear degree.* A counting
+function whose summands have support `Θ(n)` admits no concentration gain, because
+its Lipschitz constant and its value differ by `O(1)`. This is distinct from
+mode 8 (support/empty interior) and from modes 1–7 (cancellation): it is a
+statement about the **degree** of the counting function, and it retires the entire
+concentration-inequality family in one line.
+
+### R14.7 What survives, and the recommended next target
+
+1. **[Lean-ready, R14.1]** The locality lemma. Elementary, general, ~40 lines;
+   it is the formal object that retires angles 1–3 and it belongs in the repo
+   independently of this route.
+2. **[the equivalent reformulation]** `D_max ≤ 2^104` — the rooted anchored
+   sporadic count. Equivalent to the target within one bit, but combinatorially
+   smaller (one distinguished point, `(t−1)`-subsets). If anything is attacked
+   next it should be this, *not* a concentration inequality.
+3. **[moment ladder over the layer]** `max_M Λ_sp ≤ (∑_M Λ_sp^k)^{1/k}` needs
+   `k ≥ log₂|L|/(123.171+56.492) = 5836` — the same `10^3–10^4` scale as R9.6's
+   `t = 8192` and R11.5's `k* = 15 210`. Three routes, three independent
+   derivations, one answer: **the required replica order is `≈ 2^{12.5}`, and every
+   one of them needs `k`-fold PTE coincidence counts that the gate forbids.**
+4. **Standing.** With `Anchored.lean`, the grand list challenge follows from
+   rigidity with factor-16 slack. R14 establishes that it does **not** follow
+   from any concentration lemma: the concentration family is retired, and
+   rigidity (or the equivalent rooted bound) remains THE statement.
