@@ -4030,3 +4030,33 @@ charge mod 8 under the code-CFT dictionary already adjudicated
 lattices ↔ chiral CFTs with c ≡ 0 mod 8? If yes, "the crystal owns
 the mechanism behind D = 10" upgrades from arithmetic kinship to a
 functorial statement.
+
+---
+
+## Post-R50–R58 annotations to earlier orchestrator sections (2026-07-29; corrections owed by the audits, applied)
+
+1. **WITHDRAWN: "the model's bare U(1) coupling is 2π/n."** R50.6: the
+Weyl commutator phase is already booked as ħ; one phase cannot be ħ,
+the photon, and the coupling (triple-booking). The α section's log-
+running argument survives independently; the coupling sentence does
+not.
+2. **The constants map's flatness row is priced at ZERO** (R54: fit or
+tautology, exhaustively). The map's honest best rows are now the
+structural EXACT rows only.
+3. **The fine-structure/validation sections carry R54's verdict**: the
+form restriction is vacuous as stated, repaired via the height bound
+(odd parts 2^k ± 1); the hunt returned no with a characterization.
+PREDICTIONS.md carries the canonical status.
+4. **Tier 3 of the axioms (constant-derivation) should cite
+notes/heights_and_the_window.md** — the height-theory frame answered
+Tier 3's question before it was asked (R56's finding).
+5. **The dark-sector items price at zero** (R51/R53 audits): dark
+matter lost its premise with the photon (R50); dark energy is
+eliminated BY SIGN; Λ·S = 1/c exactly with c the Proth coefficient
+(= 1 iff p is Fermat); the Λ-excess numerology dies on instability
+(diallable to any value); p = 3·2^408+1 is now Proth-CERTIFIED
+(witness a = 11).
+6. **Two triage rules adopted program-wide** (R50–R58 arc): *this
+object has an action and no topology* (action-based frames land,
+homotopy-based cannot); *any frame whose content is a choice within a
+moduli space is empty here* (third appearance).

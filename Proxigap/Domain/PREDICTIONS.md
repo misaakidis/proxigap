@@ -172,3 +172,29 @@ G5/G8 (physics-dependent) < G6/G7 (deep theory). The theory's cheapest
 falsifiers are already executing — which is the strongest single
 sentence available about its epistemic posture: **the whole theory's
 deepest killer is a computation its own program started.**
+
+## Status appends (2026-07-29, post-R54 audit — the registry's discipline in action)
+
+B1 **STATUS CHANGE → VACUOUS-AS-STATED, REPAIR NAMED** (R54 audit): every
+measured constant is a dyadic rational inside its error bars, so the
+form restriction as written excludes nothing. Repair path named by the
+audit: add the HEIGHT bound the corpus actually satisfies (odd parts
+∈ {1, 3, 7, 127}, all of the form 2^k ± 1) — the repaired prediction
+("fundamental constants have 2-power-adjacent odd parts / bounded
+height") is falsifiable and is the version this registry now carries.
+The unrepaired form stays here as a lesson: a form restriction without
+a height bound is not a prediction.
+
+G5 note: correspondingly, the G5 killer now targets the REPAIRED form
+(a fundamental constant of unbounded height / non-2-adjacent odd part).
+
+Flatness row (constants map): **PRICED AT ZERO** by R54 — 0 bits under
+either reading of q (free q = a fit, ratios 0.25/0.5/1/4 all exhibited;
+q := n/log₂p = a tautology; the readings exhaust the options). The
+"measured 1 vs forced 1" sentence is withdrawn as evidence; the row
+survives only as a consistency statement.
+
+R54.5's status paragraph is the quotable summary of the validation
+position; the hunt for a new forced quantitative output returned NO,
+with a characterization (two integers generate every model constant,
+and their ring misses all six measured constants at 10⁻⁴).
