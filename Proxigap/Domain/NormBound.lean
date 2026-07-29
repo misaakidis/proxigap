@@ -13,41 +13,57 @@ remaining work is purely analytic and has no algebra left in it.
 
 `natAbs_sepRes_le_of_prod_le` is the consumable form: **any** bound on that
 product of norms is a bound on the integer, with the resultant machinery already
-discharged.  What is left for the analytic round is one inequality about
-`∏ ‖f(u)‖` and nothing else.
+discharged.  The analytic half — finite Parseval and AM–GM — is now here too, so
+the estimate itself is a theorem: `natAbs_sepRes_expPoly_sq_le` proves
+`|sepRes n (Σ_A X^a − Σ_B X^b)|² ≤ (4t)^{φ(n)}` unconditionally for a disjoint
+pair of `t`-sets.  What it does **not** prove — and what the scope section below
+pins down — is the same estimate for the *twisted* rows.
 
 ## Analysis quarantine
 
 This is the first `Analysis`/`ℂ` import under `Domain/`, and it is deliberately
-confined here: the module's *output* (`natAbs_sepRes_le_of_prod_le`) is a
-statement about `ℕ` and `ℝ` bounds on `sepRes`, so downstream consumers —
+confined here: the module's *outputs* (`natAbs_sepRes_le_of_prod_le`,
+`natAbs_sepRes_sq_le_of_dft`, `natAbs_sepRes_expPoly_sq_le`) are statements about
+`ℕ`/`ℤ`/`ℝ` bounds on `sepRes`, so downstream consumers —
 `Rigidity15`, `Multiplicity15`, `PhasePlane` — stay algebra-only.  Nothing in
 `Domain/` imports `ℂ` except this file.
 
-## What remains (and it is exactly two inequalities)
+## The chain, complete for the first row
 
 ```text
-   PARSEVAL   Σ_{k<n} ‖f(ζ^k)‖² = n · Σ_i |c_i|² = n · 2t      for ±1 coefficients on 2t support
-   AM–GM      ∏_{u primitive} ‖f(u)‖² ≤ (Σ_u ‖f(u)‖² / φ(n))^{φ(n)} ≤ (4t)^{φ(n)}
+   PRODUCT    |sepRes n f|  =  ∏_{u primitive} ‖f(u)‖                 (exact)
+   PARSEVAL   Σ_{k<n} ‖f(ζ^k)‖² = n · Σ_{j<n} c_j²                    (sum_normSq_dft)
+   RESTRICT   Σ_{u primitive} ‖f(u)‖² ≤ Σ_{k<n} ‖f(ζ^k)‖²             (sum_primitiveRoots_le)
+   AM–GM      ∏_u b_u ≤ (Σ_u b_u / φ(n))^{φ(n)}                       (prod_le_div_card_pow)
+   ────────────────────────────────────────────────────────────────────────────
+   |sepRes n f|²  ≤  K^{φ(n)}     whenever   n · Σ_j c_j² ≤ φ(n) · K
 ```
 
-giving `∏ ‖f(u)‖ ≤ (2√t)^{φ(n)}` and hence `|sepRes n f| ≤ (2√t)^{φ(n)}`.  Neither
-is formalized here — but Parseval's two ingredients now are:
-`sum_pow_mul_eq_ite` (the orthogonality kernel `Σ_{k<n} ζ^{km} = n·[n ∣ m]`, over
-`ℂ`) and `conj_eq_pow_pred` (`conj ζ = ζ^{n−1}` on the unit circle, which is what
-keeps the double sum free of negative exponents and `zpow`).  What is left of
-step 2 is the double-sum expansion and the order swap on top of those two.  API reconnaissance for whoever takes them, so the next round
-does not repeat it:
+`natAbs_sepRes_sq_le_of_dft` is the general form; `natAbs_sepRes_sq_le_four_mul`
+is the `±1`-coefficient specialization `|sepRes|² ≤ (4t)^{φ(n)}` (i.e.
+`|sepRes| ≤ (2√t)^{φ(n)}`) under `n ≤ 2φ(n)`, an equality for every `2`-power;
+and `natAbs_sepRes_expPoly_sq_le` is the instance for a **disjoint** pair of
+`t`-sets in `range n`, unconditional.  Everything is stated squared, so no `√`
+and no `Real.sqrt` ever appears.
 
-* mathlib's Parseval for polynomials is **continuous** — `Mathlib.Analysis.Polynomial.Fourier`'s
-  `sum_sq_norm_coeff_eq_circleAverage` is an integral over the circle, not the
-  finite `n`-point DFT.  The finite version has to be built from the orthogonality
-  `Σ_{k<n} ζ^{k(i−j)} = n·[i = j]` (available algebraically), plus
-  `conj (ζ^m) = ζ^{−m}` on the unit circle.  Roughly one page;
-* AM–GM is `Real.geom_mean_le_arith_mean_weighted` (`Mathlib.Analysis.MeanInequalities`,
-  line 130), stated with **`rpow`** weights `∏ z i ^ w i ≤ ∑ w i * z i`.  With
-  `w ≡ 1/φ(n)` the conversion `rpow → pow` is the fiddly part; `geom_mean_le_arith_mean`
-  (line 153) may be the better entry point.
+## The scope limit, stated exactly (it is not a technicality)
+
+The `(4t)` energy is the hypothesis `Σ_{j<n} c_j² ≤ 2t`, and `c` is the
+coefficient vector **reduced mod `X^n − 1`**.  For the first row `x₁ = pteDiff A B`
+that vector is the `±1` indicator difference and the hypothesis is an equality.
+For a *twisted* row `x_{2^k} = twistPoly f (2^k)` it is **false in general**: the
+exponent map `a ↦ 2^k·a mod n` is `2^k`-to-one, so
+
+```text
+        Σ_i c_i²  ≤  2^k · 2t          and the bound is worst-case tight
+```
+
+(concentrate `A` on `t/2^k` full fibres).  Equivalently, `N(x_{2^k})` is a
+*relative* norm, `|sepRes n (twistPoly f 2^k)| = |sepRes (n/2^k) f|^{2^k}`, and
+reduction to the subfield collides exponents.  The archimedean constant at row
+`2^k` is therefore `1 + ½log₂t + k/2`, not `1 + ½log₂t` — this is R16.2's
+"relative norms strictly lose", located precisely.  See `PhasePlane`'s BREAK 1b
+for what that costs at the beyond-Johnson point.
 
 ## Why the sharpness matters, restated
 
