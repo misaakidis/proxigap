@@ -1518,3 +1518,46 @@ censusing (it measures the SHAPE of what is missing, not the count).
 Expected from the dust results: no finite generation — but that
 expectation has never been tested in this form, and a small generating
 set would be a mechanism.
+
+---
+
+## "Code Crystals and Universal Holographic Machines" — the narrative skeleton (R31)
+
+**Thesis (supported).** *Substrate and obstruction are one object.* The 2-power
+subgroup lattice `μ_2 ⊂ … ⊂ μ_n` is what makes the domain explicit and
+FFT-friendly — the fold, the AIR transition `x ↦ g·x`, the whole machine — and it
+is also what creates the block structure whose cosets are the crystal. **One
+lattice, two consequences**, and the prize sits on the seam.
+
+**Part I — the crystal mathematics `[machine-checked]`.** `Crystal`, `Tower`,
+`Descent`, `ClassCeiling`, `Anchored`, `Isodual`, `GDCeiling`, `FoldRecursion`.
+The exact ceiling `C(B−1, ⌊m̄/D⌋)+1`, its attaining family, the two-branch law,
+and `d0(q)` as the block scale.
+
+**Part II — the hosted machine `[NARRATIVE / DERIV]`.** The `HM` 6-tuple with our
+own instance as type specimen. **Framing, not results**, and typeset as such.
+
+**The seam — the prize.** `harith`: whether the code the machine is built from is
+list-decodable at the radius the machine assumes.
+
+### The three sentences to write carefully
+
+1. **NOT** *"the crystal is why the prize is hard."* The crystal is exact,
+   machine-checked, `2^123.171`, and **fits** the `2^128` budget with `4.83` bits
+   to spare. Write: *"the crystal is the price of the symmetry, and it is
+   affordable; what is not yet paid for is the gas."*
+2. **NOT** *"we prove the machine sound."* Its soundness is conditional on the
+   conjecture under study (R29 hazard: a STARK resting on the proximity gap must
+   not certify a proof of it — vicious circularity, and the proof would be
+   *invalid*).
+3. **NOT** *"the holographic machine is universal."* Universality is **inherited**
+   from the underlying model; the 6-tuple is a **classification**, and its type
+   specimen is our own instance.
+
+### What the paper can claim outright
+
+Beyond-Johnson unconditional determination to `1.568 × Johnson` (R22/R24, pending
+its two breaks); the exact ceiling and its attaining family; the twelve-mode
+failure taxonomy with its costume table; `δ*_MCA = δ*_list − 1/n` as a conditional
+answer to `[680] §5`'s own open problem (R18); and the isodual enumerator collapse
+(R28). **That is a paper. The machine is its setting.**

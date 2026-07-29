@@ -122,10 +122,10 @@ mindmap
       (unclustered)
         ■ ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM
         ■ ANCHORED.TWOBRANCH.THM
+        ▨ ANTISYMMETRY.NO.SPLIT
         ■ BEYOND.JOHNSON.TWO.LEMMAS.SHORT
         ■ COMMUTANT.GROUPOID.THM
         ▨ COUNTING.FRAME.UNGATED.LP.LIVE
-        ■ CRYSTAL.FRACTION.NEVER.INTEGRAL
     the bridge
       compressor reading
         ✗ OBJ.SIGMA.HASH
@@ -169,7 +169,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY`, `ST.WEIL.CENTRAL.MEASURED`, `TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`, `LOCALITY.LEMMA.DOUBLE.COUNT`, `WEIL.COMPLETE.SQUARE.THM`, `GAUSS.TWOPOW.CLOSED.THM`, `DELSARTE.LP.ROUTE.CLOSED`, `MCA.SEPARATE.RADII.VERBATIM`, `HARITH.LINE.NO.CRYSTAL.MEASURED`, `CODECFT.ADJUDICATION.ISODUAL.NICHE`, `UNIVERSALITY.NO.COMPLEXITY.FLOOR`, `CRT.LITERATURE.CLOSES.CLEAN` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/Locality.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `Proxigap/Domain/Weil.lean`, `experiments/delsarte_r_ladder.py`, `experiments/pte_pair_census.py`, `experiments/st_modular_relations.py`, `experiments/twisted_move_structured_v.py` | `experiments/r13_collapse_criterion.py` |
+| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY`, `ST.WEIL.CENTRAL.MEASURED`, `TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`, `LOCALITY.LEMMA.DOUBLE.COUNT`, `WEIL.COMPLETE.SQUARE.THM`, `GAUSS.TWOPOW.CLOSED.THM`, `DELSARTE.LP.ROUTE.CLOSED`, `MCA.SEPARATE.RADII.VERBATIM`, `HARITH.LINE.NO.CRYSTAL.MEASURED`, `CODECFT.ADJUDICATION.ISODUAL.NICHE`, `UNIVERSALITY.NO.COMPLEXITY.FLOOR`, `CRT.LITERATURE.CLOSES.CLEAN`, `KOLMOGOROV.IS.ANNEALED.AGAIN` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/Locality.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `Proxigap/Domain/Weil.lean`, `experiments/delsarte_r_ladder.py`, `experiments/pte_pair_census.py`, `experiments/st_modular_relations.py`, `experiments/twisted_move_structured_v.py` | `experiments/r13_collapse_criterion.py` |
 
 ### conjecture
 
@@ -229,7 +229,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM`, `GALOIS.BAND.ORBIT.UNGATED`, `VACUUM.CRYSTAL.CHAR0.THM`, `R15.CONFIRMED.FIRST.CONTACT`, `TIGHT.ESTIMATE.WALL.MODE12`, `COUNTING.FRAME.UNGATED.LP.LIVE`, `RIGIDITY15.THM`, `MULTIPLICITY15.THM`, `SINGLEROW.MULTIPLICITY.THEOREM`, `HARITH.IS.FIBRE.TRANSITIVITY`, `SVN.FINITE.THM`, `FOLDTRANS.INDUCTION.DEGENERATE`, `COMMUTANT.GROUPOID.THM`, `LIT.COSET.CONFIRMED.NO.PRIOR.ART`, `PHASE.PLANE.BEYOND.JOHNSON`, `BEYOND.JOHNSON.TWO.LEMMAS.SHORT`, `KSV.LEVER.RETRACTED.TWICE`, `CRYSTAL.FRACTION.NEVER.INTEGRAL`, `ISODUAL.ENUMERATOR.COLLAPSES` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/Commutant.lean`, `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/Multiplicity15.lean`, `Proxigap/Domain/PhasePlane.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Rigidity15.lean`, `Proxigap/Domain/RigidityBridge.lean`, `Proxigap/Domain/StoneVonNeumann.lean`, `Proxigap/univ/Vacuum.lean` | `experiments/r15_galois_multiplicity.py`, `experiments/r16_flatness_audit.py`, `experiments/r20_valuation_profile.py`, `experiments/r21_fold_trans_ladder.py`, `experiments/r22_phase_plane.py` |
+| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM`, `GALOIS.BAND.ORBIT.UNGATED`, `VACUUM.CRYSTAL.CHAR0.THM`, `R15.CONFIRMED.FIRST.CONTACT`, `TIGHT.ESTIMATE.WALL.MODE12`, `COUNTING.FRAME.UNGATED.LP.LIVE`, `RIGIDITY15.THM`, `MULTIPLICITY15.THM`, `SINGLEROW.MULTIPLICITY.THEOREM`, `HARITH.IS.FIBRE.TRANSITIVITY`, `SVN.FINITE.THM`, `FOLDTRANS.INDUCTION.DEGENERATE`, `COMMUTANT.GROUPOID.THM`, `LIT.COSET.CONFIRMED.NO.PRIOR.ART`, `PHASE.PLANE.BEYOND.JOHNSON`, `BEYOND.JOHNSON.TWO.LEMMAS.SHORT`, `KSV.LEVER.RETRACTED.TWICE`, `CRYSTAL.FRACTION.NEVER.INTEGRAL`, `ISODUAL.ENUMERATOR.COLLAPSES`, `ANTISYMMETRY.NO.SPLIT` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/Commutant.lean`, `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/Multiplicity15.lean`, `Proxigap/Domain/PhasePlane.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Rigidity15.lean`, `Proxigap/Domain/RigidityBridge.lean`, `Proxigap/Domain/StoneVonNeumann.lean`, `Proxigap/univ/Vacuum.lean` | `experiments/r15_galois_multiplicity.py`, `experiments/r16_flatness_audit.py`, `experiments/r20_valuation_profile.py`, `experiments/r21_fold_trans_ladder.py`, `experiments/r22_phase_plane.py` |
 
 ### the bridge
 

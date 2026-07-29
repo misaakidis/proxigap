@@ -6246,3 +6246,144 @@ different base rings — sits exactly at our partial-CRT abstraction
 level; flagged for an optional follow-up read, not extracted). No
 character sums anywhere. The due-diligence item flagged twice
 (Gödel/Church round, UTM sweep) closes with a precise negative.
+
+---
+
+## R31 — narrative, Kolmogorov, anti-symmetry: one thesis survives, one bookkeeping is exact, one claim dies measured
+
+### R31.1 The narrative thesis is SUPPORTED — and its one dishonest sentence
+
+**Thesis: substrate and obstruction are one object.** Checked, and it holds for a
+concrete reason rather than a rhetorical one: **both come from the single 2-power
+subgroup lattice `μ_2 ⊂ μ_4 ⊂ … ⊂ μ_n`.** The machine uses the *chain* (the fold
+`x ↦ x²`, the FFT, the AIR transition `x ↦ g·x`); the crystal uses the *cosets* of
+`μ_D` for `D = d0(q)`, and `psum_block_eq_zero` is what makes block sums vanish on
+the band. **One lattice, two consequences.** The arc is honest.
+
+> ### `[THE ONE DISHONEST SENTENCE, found in advance]`
+> **"The crystal is why the prize is hard."**
+>
+> It is the natural sentence, it is evocative, and it is **false**. The crystal is
+> *exactly computed and machine-checked* at `C(127,64) = 2^123.171`, and it **fits
+> under the `2^128` budget with 4.83 bits to spare** (R12.0, `GDCeiling`). What is
+> unpaid is the **gas** — the non-crystalline sporadic population, annealed-dead by
+> `56.5` bits and uncontrolled in the worst case (`harith`).
+>
+> **Honest replacement:** *"The crystal is the price of the symmetry, and it is
+> affordable. What is not yet paid for is the gas."*
+
+**Required fences, to be stated in the paper, not implied:**
+
+1. **The three universality asymmetries.** (i) Universality is **inherited** from
+   the underlying computation model — the holographic layer creates none of it.
+   (ii) The machine's soundness is **conditional on the very conjecture under
+   study**. (iii) The `HM = (C,S,δ,E,Σ,V)` 6-tuple's *type specimen is our own
+   instance*, so "universality" is a **classification** statement, not a theorem
+   about our object.
+2. **R29's circularity hazard**, verbatim: a STARK whose soundness rests on the
+   proximity-gap conjecture must not be used to certify a proof of that conjecture.
+   Vicious circularity, not paradox — the proof would be *invalid*.
+3. **The machine thread is `NARRATIVE`/`DERIV` in the ledger.** Part I is
+   machine-checked mathematics; Part II is verified *framing*. The paper must
+   typeset that difference, not blur it.
+
+**Corrected skeleton** — in `DEEP.md`, "Code Crystals and Universal Holographic
+Machines: the narrative skeleton".
+
+### R31.2 Kolmogorov: the description is exact, and the method reproves the annealed bound [THM]
+
+**(a) The description is exact and quantitative.**
+
+```text
+   crystal member (union of j blocks)  :  log₂C(B,j) ≤ B = 128 bits
+   generic m̄-subset                    :  log₂C(n,m̄) = 1 048 519.5 bits
+   harith, in this language            :  every syndrome collision compresses —
+                                          the difference of any two fibre members
+                                          is describable in O(B) ≈ 250 bits.
+```
+
+**(b) And the incompressibility method reproves the annealed bound — exactly, and
+in the useless direction.** A member is determined by its syndrome plus its index
+in the fibre, so for *every* `M`
+
+```text
+        K(M)  ≤  q·log₂|F| + log₂Λ(z) + O(1)  =  n + log₂Λ + O(1) ,
+```
+
+while some `M` has `K(M) ≥ log₂C(n,m̄)`. Hence
+`log₂Λ_max ≥ 1 048 519.5 − 1 048 576 = −56.5` — **the annealed bound, as a lower
+bound, hence vacuous** (`Λ_max ≥ 1` already). And it cannot do better: **counting
+compressible strings *is* the first moment.** Seventh appearance of `−56.5`.
+
+> `[VERDICT]` The Kolmogorov reading is **exact as a description and empty as a
+> method**. It renames the annealed bound; it does not exceed it.
+
+**(c) Krohn–Rhodes: "symmetry cannot store" has an exact form here.** In the fold
+transfer `N_{v+1} = N_v ⋆ (twist_ζ)_* N_v`:
+
+* `twist_ζ` is a **bijection** of `F^q`, so it carries fibres to fibres
+  bijectively and **cannot merge two distinct syndromes**;
+* the merging is entirely in `(z₁,z₂) ↦ z₁ + twist_ζ z₂`, which has **corank `q`**
+  (R21.5).
+
+> **`[THM-shape]` The group part of the fold machine is collision-free; every
+> fibre collision is created by the aperiodic part.** That is the exact form of
+> "symmetry groups cannot store". **But it is a re-description of R21.5 in
+> Krohn–Rhodes language — content-preserving, not content-adding.** Group
+> complexity is `≤ v = 20` (one group level per fold); the exact value is not
+> computed and no use for it is visible.
+
+**(d) Landauer, and the note's GAP (iii).** The erasure bookkeeping is exact:
+**each fold destroys `q·log₂|F| = n = 2^20` bits** (R21.5), `20n` over the tower,
+and R21.6 puts **100 % of the content in the last erasure**. Composed with (c):
+*the erasure is entirely in the aperiodic part, and the prize asks what the final
+`n`-bit erasure destroys.* **`[VOCAB]` as physics** — Landauer converts bits to
+joules and we have no joules — **`[exact]` as bookkeeping.** The flagged GAP (iii)
+synthesis therefore **lands, but as bookkeeping rather than as a lever**, and that
+is the honest discharge.
+
+### R31.3 Anti-symmetry: the central claim DIES, measured — and it dies three ways
+
+**What is exact but is a labelling.** Subsets are basis vectors of the exterior
+algebra `Λ^{m̄}(F^{μ_n})`; the Slater determinant is the Vandermonde is the DFT
+determinant is the Weyl denominator. All four identifications are correct and all
+four are **already in the repo**. They rename the configuration space; they add no
+mechanism.
+
+**The central claim — that the symmetric/antisymmetric split under the block
+action aligns with crystal/gas — is false, and it fails on equivariance.**
+Measured at `n = 16, D = 4, B = 4, q = 3, p = 193`, 400 random block permutations:
+
+```text
+        crystal members : syndrome preserved by a random σ ∈ S_B   400 / 400
+        gas members     : syndrome preserved                        23 / 400
+```
+
+> **The syndrome map is not `S_B`-equivariant off the crystal.** So the fibres
+> carry **no `S_B`-representation at all**, and there is no symmetric/antisymmetric
+> decomposition of them to align with anything. (This is R21.2's groupoid
+> correction, now measured: the block action is *partial*, defined on the crystal
+> and undefined elsewhere.)
+
+**And the dichotomy does not exist in our setting anyway.** Our configuration
+space is `Finset`-valued — subsets, not multisets — so it is **entirely
+antisymmetric**. There is **no symmetric sector to contrast with**, and the
+fermion/boson opposition the seed wants has no second term.
+
+**Third kill, independent:** R21.4 already showed the grade involution (the
+half-swap `A ⊔ ζB ↦ B ⊔ ζA`) is **not in the commutant**, because
+`twist_ζ ≠ id` on the band. The graded/super structure was retired there.
+
+> `[VERDICT — killed on contact, three independent ways]` exterior algebra is a
+> labelling; `S_B` is not a symmetry of the syndrome map; there is no symmetric
+> sector; and the grading was already dead.
+
+### R31.4 Net
+
+| part | tag | verdict |
+|---|---|---|
+| 1 narrative | `[SUPPORTED]` | one lattice, two consequences. **Dishonest sentence found in advance**: "the crystal is why the prize is hard" — it fits budget with 4.83 bits to spare; the gas is what is unpaid. Three fences listed |
+| 2a–b Kolmogorov | `[THM]`, empty | exact description; incompressibility **reproves** `−56.5` and cannot exceed it — counting compressible strings *is* the first moment |
+| 2c Krohn–Rhodes | `[THM-shape]`, re-description | group part collision-free, aperiodic part creates every collision — exact form of "symmetry cannot store", = R21.5 relabelled |
+| 2d Landauer | `[exact]` bookkeeping, `[VOCAB]` physics | `n` bits erased per fold, all content in the last one; GAP (iii) lands as bookkeeping |
+| 3 anti-symmetry | `[KILLED]`, measured | not `S_B`-equivariant (400/400 vs 23/400); no symmetric sector exists; grading already dead in R21.4 |

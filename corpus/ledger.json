@@ -5418,6 +5418,40 @@
       "track": "census",
       "emp_flag": true,
       "edges": []
+    },
+    "KOLMOGOROV.IS.ANNEALED.AGAIN": {
+      "emp_flag": true,
+      "form": "K(M) &lt;= q log2|F| + log2 Lambda + O(1) ; group part collision-free ; n bits erased per fold",
+      "form_kind": "re-description",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R31.2 Kolmogorov",
+      "id": "KOLMOGOROV.IS.ANNEALED.AGAIN",
+      "null": "the Kolmogorov, Krohn-Rhodes and Landauer readings are all exact and all content-preserving; none yields a new bound",
+      "object": "Lambda_max",
+      "scale": "prize n=2^20, q=4096, |F|=2^256, B=128",
+      "statement": "THE KOLMOGOROV / KROHN-RHODES / LANDAUER READINGS ARE ALL EXACT AND ALL CONTENT-PRESERVING: THE INCOMPRESSIBILITY METHOD REPROVES THE ANNEALED BOUND AND CANNOT EXCEED IT. (a) THE DESCRIPTION IS EXACT AND QUANTITATIVE: a crystal member (union of j blocks) is specified by log2 C(B,j) &lt;= B = 128 bits, a generic mbar-subset by log2 C(n,mbar) = 1048519.5 bits, and harith in this language reads 'every syndrome collision compresses' -- the difference of any two fibre members is describable in O(B) about 250 bits. (b) THE INCOMPRESSIBILITY METHOD REPROVES THE ANNEALED BOUND EXACTLY AND IN THE USELESS DIRECTION: a member is determined by its syndrome plus its index in the fibre, so for EVERY M we have K(M) &lt;= q log2|F| + log2 Lambda(z) + O(1) = n + log2 Lambda + O(1), while some M has K(M) &gt;= log2 C(n,mbar); hence log2 Lambda_max &gt;= 1048519.5 - 1048576 = -56.5, which is the annealed bound as a LOWER bound and therefore vacuous since Lambda_max &gt;= 1 already. It cannot do better, and the reason is exact: COUNTING COMPRESSIBLE STRINGS IS THE FIRST MOMENT. Seventh appearance of -56.5. VERDICT: the Kolmogorov reading is EXACT AS A DESCRIPTION AND EMPTY AS A METHOD -- it renames the annealed bound, it does not exceed it. (c) KROHN-RHODES GIVES 'SYMMETRY CANNOT STORE' AN EXACT FORM: in the fold transfer N_{v+1} = N_v conv (twist_zeta)_* N_v, the map twist_zeta is a BIJECTION of F^q so it carries fibres to fibres bijectively and CANNOT MERGE two distinct syndromes, while the merging is entirely in (z1,z2) -&gt; z1 + twist_zeta z2, which has CORANK q (R21.5). THE GROUP PART OF THE FOLD MACHINE IS COLLISION-FREE; EVERY FIBRE COLLISION IS CREATED BY THE APERIODIC PART. That is the exact form of the slogan, but it is a RE-DESCRIPTION of R21.5 in Krohn-Rhodes language, content-preserving rather than content-adding; the group complexity is at most v = 20 (one group level per fold) and the exact value is neither computed nor visibly useful. (d) LANDAUER AND THE FLAGGED GAP (iii): the erasure bookkeeping is exact -- each fold destroys q log2|F| = n = 2^20 bits (R21.5), 20n over the tower, and R21.6 puts 100 percent of the content in the LAST erasure -- and composing with (c) gives 'the erasure is entirely in the aperiodic part, and the prize asks what the final n-bit erasure destroys'. This is VOCAB as physics, since Landauer converts bits to joules and we have no joules, but EXACT as bookkeeping; the flagged synthesis therefore LANDS AS BOOKKEEPING RATHER THAN AS A LEVER, which is the honest discharge. NARRATIVE COROLLARY recorded with this claim: the thesis 'substrate and obstruction are one object' is SUPPORTED for a concrete reason -- both come from the single 2-power subgroup lattice mu_2 subset ... subset mu_n, the machine using the CHAIN (fold, FFT, AIR transition x -&gt; g x) and the crystal using the COSETS of mu_D for D = d0(q) with psum_block_eq_zero making block sums vanish on the band. ONE LATTICE, TWO CONSEQUENCES. THE ONE DISHONEST SENTENCE, FOUND IN ADVANCE, IS 'the crystal is why the prize is hard': it is FALSE, because the crystal is exactly computed and machine-checked at C(127,64) = 2^123.171 and FITS under the 2^128 budget with 4.83 bits to spare, while what is unpaid is the GAS, annealed-dead by 56.5 bits and uncontrolled in the worst case. The honest replacement is 'the crystal is the price of the symmetry, and it is affordable; what is not yet paid for is the gas.'",
+      "status": "THM",
+      "technique": "incompressibility method; Krohn-Rhodes group/aperiodic split of the fold transfer; erasure bookkeeping",
+      "track": "census",
+      "why_closed": "all three readings are exact re-descriptions of banked results; none yields a bound beyond the annealed one",
+      "edges": []
+    },
+    "ANTISYMMETRY.NO.SPLIT": {
+      "emp_flag": true,
+      "form": "S_B-equivariance of the syndrome map: crystal 400/400, gas 23/400",
+      "form_kind": "refutation",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R31.3 Anti-symmetry",
+      "id": "ANTISYMMETRY.NO.SPLIT",
+      "null": "no representation-theoretic decomposition of fibres exists; the exterior-algebra identifications are labellings that add no mechanism",
+      "object": "RigidPair",
+      "scale": "n=16, D=4, B=4, q=3, p=193, 400 random block permutations",
+      "statement": "THE ANTI-SYMMETRY SEED DIES THREE INDEPENDENT WAYS, ONE OF THEM MEASURED. WHAT IS EXACT BUT IS ONLY A LABELLING: subsets are basis vectors of the exterior algebra Lambda^{mbar}(F^{mu_n}); the Slater determinant is the Vandermonde is the DFT determinant is the Weyl denominator. All four identifications are correct and all four are ALREADY IN THE REPO; they rename the configuration space and add no mechanism. THE CENTRAL CLAIM -- that the symmetric/antisymmetric split under the block action aligns with the crystal/gas split -- IS FALSE AND FAILS ON EQUIVARIANCE. Measured at n = 16, D = 4, B = 4, q = 3, p = 193 over 400 random block permutations sigma in S_B: crystal members have their syndrome preserved in 400/400 cases, gas members in only 23/400. THE SYNDROME MAP IS NOT S_B-EQUIVARIANT OFF THE CRYSTAL, so the fibres carry NO S_B-REPRESENTATION AT ALL and there is no symmetric/antisymmetric decomposition of them to align with anything. This is R21.2's groupoid correction now measured: the block action is PARTIAL, defined on the crystal and undefined elsewhere. SECOND KILL, INDEPENDENT: the dichotomy does not exist in our setting anyway, because the configuration space is Finset-valued -- subsets, not multisets -- hence ENTIRELY ANTISYMMETRIC, so there is NO SYMMETRIC SECTOR to contrast with and the fermion/boson opposition the seed wants has no second term. THIRD KILL, INDEPENDENT: R21.4 already showed the grade involution, the half-swap A u zeta B -&gt; B u zeta A, is NOT IN THE COMMUTANT, because twist_zeta is not the identity on the band (zeta^r != 1 for 1 &lt;= r &lt;= q &lt; n); the graded/super structure was retired there and the fold's own twist is what forbids the phantom operators. VERDICT: killed on contact, three ways -- exterior algebra is a labelling, S_B is not a symmetry of the syndrome map, there is no symmetric sector, and the grading was already dead.",
+      "status": "MEASURED",
+      "technique": "direct equivariance test of the syndrome map under random block permutations; exterior-algebra identification audit",
+      "track": "rigidity",
+      "why_closed": "central claim refuted by measurement; two further independent kills",
+      "edges": []
     }
   }
 }
