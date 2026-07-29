@@ -5764,6 +5764,21 @@
       "cluster": "rigidity15",
       "note": "Task #70, from the reasoner's R36.5 spec. Zero sorry, no native_decide, standard axioms on all five declarations, root lake build clean. exists_band_odd_factor is retained since it is band_orbit_iff's forward half.",
       "edges": []
+    },
+    "DYADIC.ENERGY.AUDIT.THM": {
+      "id": "DYADIC.ENERGY.AUDIT.THM",
+      "statement": "NormBound.hsize_of_dyadic_row_energies re-bases the row-energy criterion onto the dyadic index l &lt;= Nat.log 2 q, matching Rigidity15.orbit_rigid_of_mult_of_norm_lt' coordinate for coordinate; composing them gives dyadic_energy_audit_implies_orbit_rigid, whose hypotheses are exactly the log2(q)+1 row-energy bounds at r = 2^l plus the multiplicity, and whose conclusion is char-0 rigidity on the whole complement of the block support (cyclotomic (2^(v+1)) divides twistPoly (pteDiff A B) m for every m off d0(q)Z). At the prize q = 4096 the energy hypothesis is 13 numbers. This is the single Lean statement that BREAK 1b's finite audit would discharge.",
+      "status": "THM",
+      "home": "Proxigap/Domain/NormBound.lean",
+      "home_anchor": "theorem dyadic_energy_audit_implies_orbit_rigid",
+      "object": "the composition of the archimedean row-energy criterion with R15's dyadically-tightened orbit-rigidity criterion, at n = 2^(v+1) and band width q",
+      "technique": "index re-basing only: the same abs_rowNorm_lt_of_energy proof stated at r = 2^l instead of r in [1,q], then fed to orbit_rigid_of_mult_of_norm_lt'",
+      "scale": "general q; at the prize q = 4096 the audit is 13 numbers",
+      "fence": "BOOKKEEPING, NOT BOUNDS. R36's accounting is unchanged: the wall is 9.4943 bits at orbit 0 and 15.4943 bits at orbit 12, before and after. Rows l &gt;= 1 carry collision degeneracy 2^l (the map a -&gt; 2^l a mod n is 2^l-to-one), so the only available energy bound there is gcd*2t = 2^l*2t, and hfire then fails by the margins PhasePlane.archBound_row_two_fails_BJ makes explicit. The audit is FINITE but NOT currently dischargeable. This is the honest restatement of hsize, not a route around it; rowEnergy_coprime covers l = 0 and nothing else, by construction.",
+      "payoff": "Turns \"audit the 13 energies\" into one typecheckable Lean statement instead of two that must be matched by hand, so any future per-row energy result plugs straight into char-0 rigidity with no glue.",
+      "cluster": "rigidity15",
+      "note": "Task #71. hsize_of_row_energies is left intact under its own name so existing consumers are unaffected; the dyadic version is added alongside. Both are on NormBound's INTERFACE line and are complex-free in statement; quarantine lint clean. Zero sorry, no native_decide, standard axioms, root lake build clean.",
+      "edges": []
     }
   }
 }

@@ -36,7 +36,7 @@ replaced by one that is true and mechanically checked by
   use `ℂ` freely; statements may not.  That is precisely what lets `PhasePlane`
   consume the archimedean bound while staying `ℕ`-only.
 
-INTERFACE: natAbs_sepRes_expPoly_sq_le natAbs_rowNorm_sq_le_of_energy abs_rowNorm_lt_of_energy hsize_of_row_energies rowEnergy_one rowNorm_one dvd_add_pred_mul_iff
+INTERFACE: natAbs_sepRes_expPoly_sq_le natAbs_rowNorm_sq_le_of_energy abs_rowNorm_lt_of_energy hsize_of_row_energies hsize_of_dyadic_row_energies dyadic_energy_audit_implies_orbit_rigid rowEnergy_one rowEnergy_coprime rowNorm_one dvd_add_pred_mul_iff
 
 ## The chain, complete for the first row
 
@@ -507,8 +507,11 @@ its own vocabulary:
 ```
 
 `natAbs_rowNorm_sq_le_of_energy` then makes *"the criterion fires at row `r`"* a
-per-row typecheckable statement, and `hsize_of_row_energies` exhibits the `∀`-row
-quantifier as consuming a `∀`-row energy hypothesis — so an instantiation cannot
+per-row typecheckable statement; `hsize_of_row_energies` exhibits the `∀`-row
+quantifier as consuming a `∀`-row energy hypothesis; and after R36.5's dyadic
+tightening `hsize_of_dyadic_row_energies` re-bases that onto `l ≤ ⌊log₂q⌋` so it
+composes with `Rigidity15.orbit_rigid_of_mult_of_norm_lt'` into the single
+statement `dyadic_energy_audit_implies_orbit_rigid` — **the 13-number audit** — so an instantiation cannot
 silently assume at row `2^k` what is only true at row `1`.  `rowEnergy_one` is
 the reason row 1 is special: there, and only there in general, the energy is
 exactly `2t`. -/
@@ -611,6 +614,51 @@ theorem hsize_of_row_energies {v q K : ℕ} {A B : Finset ℕ} {p : ℤ} (hp : 0
       |sepRes (2 ^ (v + 1)) (twistPoly (pteDiff A B) r)| < p ^ (q / 2) := by
   intro r hr1 hrq
   exact abs_rowNorm_lt_of_energy (pow_pos (by norm_num) _) A B r K hp (henergy r hr1 hrq) hfire
+
+/-- **THE SAME, RE-BASED ONTO THE DYADIC INDEX.**  `Rigidity15`'s R36.5 tightening
+(`orbit_rigid_of_mult_of_norm_lt'`) quantifies over `l ≤ ⌊log₂q⌋` at the row
+`2^l`; this states the energy criterion in *those* coordinates, so the two
+compose without hand-matching.  Same proof, different bookkeeping. -/
+theorem hsize_of_dyadic_row_energies {v q K : ℕ} {A B : Finset ℕ} {p : ℤ} (hp : 0 ≤ p)
+    (henergy : ∀ l ≤ Nat.log 2 q,
+      ((2 ^ (v + 1) : ℕ) : ℤ) * rowEnergy (2 ^ (v + 1)) (2 ^ l) A B
+        ≤ (Nat.totient (2 ^ (v + 1)) : ℤ) * (K : ℤ))
+    (hfire : (K : ℤ) ^ Nat.totient (2 ^ (v + 1)) < p ^ (2 * (q / 2))) :
+    ∀ l ≤ Nat.log 2 q,
+      |sepRes (2 ^ (v + 1)) (twistPoly (pteDiff A B) (2 ^ l))| < p ^ (q / 2) := by
+  intro l hl
+  exact abs_rowNorm_lt_of_energy (pow_pos (by norm_num) _) A B (2 ^ l) K hp
+    (henergy l hl) hfire
+
+/-- **THE WHOLE CHAIN, AS ONE STATEMENT: the 13-number audit.**
+
+Hypotheses are exactly *the `⌊log₂q⌋ + 1` row-energy bounds at the dyadic rows*
+plus the multiplicity; conclusion is char-`0` rigidity on the entire complement
+of the block support.  At the prize `q = 4096` the energy hypothesis is **13
+numbers**.  This is the single Lean statement that BREAK 1b's finite audit would
+discharge.
+
+**It is bookkeeping, not a bound, and the ledger says so.**  R36's accounting is
+unchanged by this composition: the wall is **9.4943 bits at orbit 0 and 15.4943
+bits at orbit 12**, before and after.  Rows `l ≥ 1` carry collision degeneracy
+`2^l` — the exponent map `a ↦ 2^l·a mod n` is `2^l`-to-one — so the only energy
+bound available there is `gcd · 2t = 2^l · 2t`, and `hfire` then fails by the
+margins `PhasePlane.archBound_row_two_fails_BJ` makes explicit.  So the audit is
+**finite but not currently dischargeable**: this is the honest restatement of
+`hsize`, not a route around it.  `rowEnergy_coprime` covers `l = 0` and nothing
+else, by construction. -/
+theorem dyadic_energy_audit_implies_orbit_rigid {p v q K : ℕ} {A B : Finset ℕ}
+    (hq : 0 < q)
+    (henergy : ∀ l ≤ Nat.log 2 q,
+      ((2 ^ (v + 1) : ℕ) : ℤ) * rowEnergy (2 ^ (v + 1)) (2 ^ l) A B
+        ≤ (Nat.totient (2 ^ (v + 1)) : ℤ) * (K : ℤ))
+    (hfire : (K : ℤ) ^ Nat.totient (2 ^ (v + 1)) < (p : ℤ) ^ (2 * (q / 2)))
+    (hmult : ∀ l ≤ Nat.log 2 q,
+      (p : ℤ) ^ (q / 2) ∣ sepRes (2 ^ (v + 1)) (twistPoly (pteDiff A B) (2 ^ l)))
+    {m : ℕ} (hm : m ≠ 0) (hnd : ¬ d0 q ∣ m) :
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly (pteDiff A B) m :=
+  orbit_rigid_of_mult_of_norm_lt' hq hmult
+    (hsize_of_dyadic_row_energies (Int.natCast_nonneg p) henergy hfire) hm hnd
 
 /-- **WHY ROW 1 IS SPECIAL.**  For a disjoint pair of `t`-sets inside `range n`
 the row-1 energy is *exactly* `2t` — the identity that the `(2√t)^{φ(n)}`
