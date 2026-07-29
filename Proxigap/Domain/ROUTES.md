@@ -9121,3 +9121,189 @@ which is the only place in the argument that fails; meanwhile the topological-de
 returns an empty classification, because a discrete vacuum manifold has no homotopy above
 `π₀`.
 
+
+---
+
+## R43 (task #84) — profinite ℤ̂ and the honest completion: the solenoid is the WRONG completion (ours is ℤ₂), the completion adds NO Fourier modes so DEEP's continuum bet is SETTLED, the chain condition is single-place support, and `d0` as a SET is computed for the first time (2026-07-29)
+
+*Links fetched first: Wikipedia "Profinite integer", "Solenoid (mathematics)", "Pontryagin
+duality". The scanner's `notes/bruhat_tits_holography_scan.md` (task #80) is absorbed here.
+Checked by `experiments/r43_profinite_solenoid.py`.*
+
+### R43.0 Verdicts
+
+```text
+  pre-registered candidate            tag         verdict
+  ----------------------------------  ----------  -----------------------------------
+  comb duality = annihilator duality  [EXACT]     confirmed at source (dual(G/H)=H^⊥,
+                                                  dual(H)=Ĝ/H^⊥), and admissibility
+                                                  |H| > q is that duality in one line
+  the two ends of the tower are dual  [EXACT]     lim← = ℤ₂ (compact), lim→ = Prüfer
+                                                  ℤ(2^∞) (discrete), and they ARE
+                                                  Pontryagin dual — the machine's
+                                                  bulk/boundary relation is a duality
+                                                  THEOREM, not an analogy
+  the 2-adic solenoid as the bulk     KILLED      wrong by one functor: the solenoid is
+   completion                                     lim←(S¹, z↦z²), needing a CIRCLE at
+                                                  every level, and is CONNECTED; ours
+                                                  is lim←(μ_{2^k}, squaring) = ℤ₂,
+                                                  TOTALLY DISCONNECTED
+  "does anything live only in the     SETTLED     NO, and it is a theorem:
+   completion?" (DEEP R49 draft)                  dual(ℤ₂) = ⋃_k dual(μ_{2^k}) — the
+                                                  completion introduces no new Fourier
+                                                  mode at all. The model's bet is
+                                                  CONFIRMED
+  (G,R,H) over ℤ̂                      [EXACT]     buys exactly one thing, and it is the
+                                                  right name: the chain condition IS
+                                                  "the domain is supported at a SINGLE
+                                                  PLACE of ℤ̂ = ∏_p ℤ_p"
+  → d0 as a SET                       MEASURED    computed for the first time: genuine
+                                                  antichains, smallest witness
+                                                  m = 12, q = 2 → scales {3,4},
+                                                  ceilings {4,3}
+  the tower fingerprint's consumer    CLOSED      named (residue degree = Frobenius
+                                                  order per level) and still no
+                                                  consumer — because n ∣ p−1 forces
+                                                  ord_{2^k}(p) = 1 at EVERY level. Not
+                                                  a search failure, a theorem
+  the Bruhat–Tits scan               RECONCILED   the scan's "rooted truncated half-tree
+                                                  of T_2" has end-space ℤ₂ — the same
+                                                  completion, reached from the tree side
+```
+
+### R43.1 The two ends of the tower are Pontryagin dual
+
+Source, verbatim in substance: *"The Pontryagin dual of the group of p-adic integers `ℤ_p`
+is the Prüfer p-group `ℤ(p^∞)`"*, and *"`G` is compact iff `Ĝ` is discrete."* Now our tower
+read both ways — the fold `x ↦ x²` on `μ_{2^{k+1}}` is the exponent projection
+`ℤ/2^{k+1} ↠ ℤ/2^k` (verified at `k = 1,2,3,4,8`):
+
+```text
+   read DOWN (the folds, the BULK direction):   lim←( μ_{2^k}, squaring ) = ℤ₂    COMPACT
+   read UP   (the inclusions, the BOUNDARY):    lim→( μ_{2^k}, ↪ )       = ℤ(2^∞) DISCRETE
+   and                                          dual(ℤ₂) = ℤ(2^∞)                 EXACTLY
+```
+
+> **`[EXACT]` The two ends of the fold tower are each other's Pontryagin duals: the bulk
+> limit is the compact totally-disconnected `ℤ₂`, the boundary colimit is the discrete
+> Prüfer group `ℤ(2^∞)`, and compact–discrete duality relates them. **The holographic
+> machine's bulk/boundary relation is therefore a duality theorem rather than a
+> construction-plus-analogy** — and comb duality at each finite level is that theorem's
+> shadow. This is the strongest single sentence the profinite frame contributes.**
+
+### R43.2 The solenoid is the wrong completion — and the right one adds nothing
+
+**The kill.** The 2-adic solenoid is `lim←(S¹, z ↦ z²) = (ℝ × ℤ₂)/ℤ`: it requires a
+**circle** at every level, and it is **connected** (indeed an indecomposable continuum,
+not even locally connected). Our levels are **finite cyclic groups** `μ_{2^k} ⊂ 𝔽_p^×`.
+
+> **`[KILL]` The seed's "the 2-adic solenoid as the honest bulk completion of the
+> holographic machine" is wrong by one functor. The honest completion is `ℤ₂` — compact,
+> **totally disconnected**, the 2-adic factor of `ℤ̂ = ∏_p ℤ_p`. The solenoid completes a
+> *different tower* (the circle tower) and has the opposite connectivity. This is R33.3's
+> "`ℤ[ζ_n]` casts two shadows" one level up: the solenoid is the **archimedean sibling** of
+> our completion, exactly as the quasicrystal is the archimedean sibling of `μ_n`.**
+
+**And now DEEP's open item, settled.** DEEP's R49 draft asks: *"does anything physical live
+ONLY in the completion? The model's bet is no."*
+
+> **`[EXACT — SETTLED]` `dual(ℤ₂) = ℤ(2^∞) = ⋃_k dual(μ_{2^k})`. The completion's character
+> group is **exactly the union of the finite ones**, so passing to the completion introduces
+> **no new Fourier mode whatsoever** (verified: every character of `μ_{2^k}` extends to
+> `μ_{2^{k+1}}`, `k = 1..6`). Since every statement in this corpus about the band, the
+> crystal, the syndrome and the fold is a statement about characters, **nothing can live
+> only in the completion. The model's bet is confirmed, and it is a theorem, not a bet.****
+>
+> *And the contrast sharpens the kill:* `dual(2-adic solenoid) = lim→(ℤ, ×2) = ℤ[1/2]`,
+> which **does** contain new modes — dyadic *fractions*, with no finite counterpart. So the
+> wrong completion is exactly the one that would have added phantom structure.
+
+**Reconciliation with the Bruhat–Tits scan (task #80).** The scan's finding was that our
+tower is *"a finite rooted binary subtree of `T_2`… a truncated half-tree / ball rooted at a
+point — not a group quotient `T_p/Γ`"*, and that no radial-shell analogue exists in the
+literature. That is consistent and now has a limit statement: **the end-space of the rooted
+infinite binary tree is `ℤ₂`**, so the scan's half-tree and R43's inverse limit are the same
+completion reached from two sides. The scan's negative (no quotient, no literature analogue)
+is unaffected and is reinforced: what we have is a *ball with its end-space*, and the
+end-space is a group only because the tree is the coset tree of `ℤ₂`.
+
+### R43.3 (G,R,H) over ℤ̂: the chain condition is single-place support
+
+`G = ℤ/n = ℤ̂/nℤ̂`, so every finite cyclic domain is a quotient of `ℤ̂ = ∏_p ℤ_p`.
+
+> **`[EXACT]` The chain condition "`n` is a 2-power" is exactly "`G` is a quotient of the
+> **single factor** `ℤ₂ ⊂ ℤ̂`". Stating `(G,R,H)` over `ℤ̂` buys precisely one thing, and it
+> is the right name for R33.1's essential input: **single-place support.** General
+> `n = ∏ p_i^{a_i}` means the domain is supported at several places, one filtration per
+> place, and R33.1's "`d0` becomes a SET of pairwise incomparable minimal scales" is exactly
+> the statement that several places give several incomparable filtrations. **For §14 B1 this
+> is actionable: the general axiomatisation should be indexed by a finite set of places with
+> one chain per place, and `d0` should be typed as an antichain from the start.****
+
+**And the antichain, computed — R33.1 asserted it and nobody had produced one.** For
+`G = ℤ/m`, `H` of order `d`, we have `H^⊥ = ⟨d⟩`, so admissibility `R ∩ H^⊥ = ∅` for the
+band `R = {1..q}` is exactly `d > q` (verified by enumeration at `m = 16, 12, 36`,
+`q = 1,2,3,5`). The crystal scales are then the divisors of `m` exceeding `q`, and the
+*minimal* ones **under divisibility**:
+
+| `m` | `q` | minimal scales | ceilings `B = m/d` | |
+|---|---|---|---|---|
+| 16 | 2 | {4} | {4} | chain — unique |
+| 32 | 4 | {8} | {4} | chain — unique |
+| **12** | **2** | **{3, 4}** | **{4, 3}** | **smallest antichain** |
+| 12 | 1 | {2, 3} | {6, 4} | |
+| 24 | 2 | {3, 4} | {8, 6} | |
+| 36 | 4 | {6, 9} | {6, 4} | |
+| 60 | 3 | {4, 5, 6} | {15, 12, 10} | three species |
+| 72 | 5 | {6, 8, 9} | {12, 9, 8} | three species |
+| 210 | 6 | {7, 10, 15} | {30, 21, 14} | three species |
+
+> **`[MEASURED]` For 2-power `m` the minimal admissible scale is **always unique** — that is
+> the chain condition and it is *why* `d0` is a number. For `m` with two or more prime
+> factors the minimal scales form a genuine **antichain**, each carrying its own ceiling.
+> Smallest witness: `m = 12, q = 2`, scales `{3,4}`, ceilings `{4,3}` — **two incomparable
+> crystal species in one domain.** R33.1's assertion, now exhibited. And it is a concrete
+> target for §14 B2's missing non-chain experiments: the natural conjecture is
+> `Λ_max = max over the antichain of the per-scale two-branch ceiling`, which is now
+> testable at `m = 12` by hand.**
+
+### R43.4 The tower fingerprint: named, and its non-consumer explained
+
+R32.6 recorded `ord_{2^k}(p)` in closed form as "available, no consumer". The profinite
+frame supplies the name — `ℤ̂ ≅ Gal(F̄_q/F_q)` via Frobenius, so `ord_{2^k}(p)` is the
+**residue degree / Frobenius order** at tower level `k`, i.e. the order of the decomposition
+group — and simultaneously explains why no consumer will appear:
+
+> **`[EXACT]` `n ∣ p−1` forces `2^k ∣ p−1` for every `k ≤ 20`, hence `ord_{2^k}(p) = 1` at
+> **every** level of the prize's tower. The fingerprint is identically 1 along the whole
+> tower, so R32.6's "no consumer at `f = 1`" is not a search failure — it is a theorem: the
+> prize instance is **totally split at every shell by construction.** Any consumer requires
+> a non-split variant, which is a different instance, not a different reading of ours.**
+
+### R43.5 What changed
+
+```text
+   ADDED  [EXACT] the tower's two ends are Pontryagin dual: lim← = ℤ₂ (compact),
+                  lim→ = Prüfer ℤ(2^∞) (discrete); bulk/boundary IS a duality theorem
+   ADDED  [EXACT] the fold is the exponent projection ℤ/2^{k+1} ↠ ℤ/2^k (verified)
+   ADDED  [EXACT — SETTLES a DEEP open item] dual(ℤ₂) = ⋃_k dual(μ_{2^k}): the completion
+                  adds NO Fourier modes, so nothing can live only in the completion
+   ADDED  [EXACT] the chain condition = single-place support in ℤ̂; the general (G,R,H)
+                  should be indexed by places with one chain each, d0 typed as an antichain
+   ADDED  MEASURED d0 as a SET, first explicit computation: antichains at m = 12, 24, 36,
+                  60, 72, 210; smallest witness m = 12, q = 2 → {3,4}, ceilings {4,3}
+   ADDED  [EXACT] the tower fingerprint = residue degree per level, identically 1 at the
+                  prize because n ∣ p−1 — R32.6's "no consumer" upgraded to a theorem
+   KILLED         the 2-adic solenoid as our completion (wrong by one functor; connected
+                  vs totally disconnected; and its dual ℤ[1/2] would add phantom modes)
+   RECONCILED     the Bruhat–Tits scan: the half-tree's end-space IS ℤ₂
+```
+
+**The finding, in one sentence.** The profinite frame is the first outside frame this program
+has met that **settles** something rather than renaming it: the honest completion of the fold
+tower is `ℤ₂` and not the solenoid, its character group is exactly the union of the finite
+ones so the continuum adds nothing that any statement in this corpus could see, the two ends
+of the tower are literally each other's Pontryagin duals, and the chain condition finally has
+its one-word name — *single-place support* — which comes with the first explicit computation
+of `d0` as an antichain.
+
