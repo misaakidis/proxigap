@@ -5059,3 +5059,222 @@ is ζ_n^{j²} = τ^{2j²} — the SQUARE of the Weil quadratic phase, a
 level-2 character to which complete_square_measured does not apply;
 re-run with τ of order 2n queued to the builder as the prerequisite for
 assembling the operator identity in Lean.
+
+---
+
+## R21 — FOLD-TRANS: the induction is faithful, transparent, and DEGENERATE
+
+*The tower attack on `harith`, with the cyclic/Fock/super algebra. **Verdict: the
+frame is correct and it clarifies everything, but it does not distribute the
+difficulty — every level below the top is annealed-vacuous by `≥ 524 265` bits,
+and `100 %` of the content sits in the single fold `v = 19 → 20`.** Two
+corrections along the way: the commutant must be a **groupoid**, and the super
+hazard does not materialise — the twist prevents it.*
+
+### R21.1 The cyclic normal form is right, and it names the stabiliser [THM]
+
+Under block transitivity a fibre is `G/Stab(anchor)`, and the stabiliser is
+explicit: an anchor `M` with `j_M` full blocks inside and `j_c` full blocks in
+the complement has `Stab = S_{j_M} × S_{j_c}` inside `S_{j_M + j_c}`, so
+
+```text
+        Λ_max = [S_{j_M+j_c} : S_{j_M} × S_{j_c}] = C(j_M + j_c, j_M) ,
+```
+
+which is `Anchored.lean`'s count, exactly. **The `R/Ann` language is faithful and
+the three appearances (R20 prong A's ideal, prong B's orbit, SvN's orbit basis)
+are one concept — index of a stabiliser.** Adopted as the organising vocabulary.
+
+### R21.2 CORRECTION: the commutant is a GROUPOID, not a group [my R20 phrasing was loose]
+
+Two degeneracies bracket the naive reading:
+
+* **Domain permutations give nothing.** If `π ∈ S_{μ_n}` satisfies `E(πM) = E(M)`
+  for all `m`-subsets, then comparing `M, M'` differing in one point gives
+  `x^r − y^r = (πx)^r − (πy)^r` for all `x,y` and `r ≤ q`; at `r = 1` this forces
+  `π` to be a translation, hence `π = id` on `μ_n`. **The permutation commutant
+  is trivial.**
+* **Fibre bijections give everything.** The group of all bijections of one fibre
+  is `S_{|fibre|}`, which is transitive by fiat. **"Transitivity of the full
+  commutant" is vacuous.**
+
+The meaningful object is between them: the **block-move groupoid** of *partial*
+bijections `M ↦ (M ∖ 𝔟_i) ∪ 𝔟_j`, defined only when `𝔟_i ⊆ M` and `𝔟_j ∩ M = ∅`.
+So the correct statement is
+
+```text
+        harith  ⟺  every fibre is a single orbit of the BLOCK-MOVE GROUPOID
+```
+
+— and `FibreTransitive` in `Commutant.lean` must quantify over a *specified*
+groupoid, not over "the commutant". **This matters for the Lean statement and I
+was imprecise in R20.8; the fix is one word (`Submonoid` → a specified partial
+action) and it is recorded here.**
+
+### R21.3 The level-`(v+1)` groupoid is NOT the tensor square — it is strictly bigger [THM]
+
+`μ_{2^{v+1}} = μ_{2^v} ⊔ ζμ_{2^v}`, and since `D = d0(q)` depends only on `q`,
+**both halves are unions of `μ_D`-blocks**: `B_{v+1} = 2B_v`. Now the key
+observation:
+
+> For `r ≤ q < D` every block sum vanishes (`psum_block_eq_zero`), so **any**
+> rearrangement of whole blocks preserves the band syndrome — including blocks
+> moved **across** the coset split.
+
+Hence the level-`(v+1)` block groupoid is `S_{2B_v}`-shaped, not
+`S_{B_v} × S_{B_v}`:
+
+```text
+        [S_{2B_v} : S_{B_v} × S_{B_v}] = C(2B_v, B_v) ;   at B_19 = 64 :  C(128,64) = 2^124.17 .
+```
+
+**The super-tensor-square prediction is false as an equality — the truth is
+strictly larger, by exactly the ceiling's own binomial.** (That the growth index
+*is* `C(2B,B)` is not a coincidence: the ceiling `C(B_v, j)` and the groupoid
+index are the same combinatorics, which is why `Λ_max` doubles its block count
+per level.)
+
+### R21.4 The super hazard does NOT materialise — and the reason is the twist [THM]
+
+The candidate grade involution is the half-swap `σ : A ⊔ ζB ↦ B ⊔ ζA`. Then
+
+```text
+        E(σM) = E(B) + twist_ζ E(A)  ,   E(M) = E(A) + twist_ζ E(B) ,
+        equal  ⟺  (1 − twist_ζ)(E(A) − E(B)) = 0  ⟺  E(A) = E(B) ,
+```
+
+because `ζ^r ≠ 1` for every `1 ≤ r ≤ q < n`. **So the `ℤ/2` that would carry the
+grading is not in the commutant at all**, except on the measure-zero locus
+`E(A) = E(B)`. There are no sign-twisted phantom operators to mistake for hidden
+symmetry: **the fold's twist is exactly what forbids them.** The hazard is real
+in the Fock analogy and absent in our instance, and the discriminating fact is
+`twist_ζ ≠ id` on the band — a one-line check.
+
+### R21.5 The band crux, quantified — and it is the OPPOSITE of "new rows" [THM, the crux]
+
+The prong asked which band rows are *new* at each level. **None are.** The
+level-`(v+1)` syndrome is the image of the level-`v` pair under a **surjective**
+linear map with `q`-dimensional kernel:
+
+```text
+        (z₁, z₂) ∈ F^q × F^q  ⟼  z₁ + twist_ζ z₂ ∈ F^q .
+```
+
+The fold **loses** `q` dimensions of level-`v` data rather than adding rows.
+Consequently (R10's recursion, exactly)
+
+```text
+        fibre^{(v+1)}(z)  =  ⨆_{(z₁,z₂) : z₁ + twist z₂ = z}  fibre^{(v)}(z₁) × fibre^{(v)}(z₂),
+```
+
+a disjoint union over `|F|^q` splittings. Under level-`v` transitivity each
+factor is a single block orbit, so two elements of the level-`(v+1)` fibre are
+related by a block move **iff they share a splitting**. Therefore:
+
+> **`FOLD-TRANS_v` ⟺ at most one splitting `(z₁,z₂)` of `z` has both level-`v`
+> fibres nonempty.**
+
+And the annealed number of realised splittings is
+`(#nonempty level-v fibres)²/|F|^q` = the annealed level-`(v+1)` fibre count =
+R13's `A`. **So `FOLD-TRANS_v` is the annealed criterion at the worst `z` — the
+same max-versus-mean statement, one level down.** The induction is *faithful*
+(nothing is lost) but it is *not a reduction*.
+
+### R21.6 The degeneracy — the headline [computed]
+
+With `q = 4096` fixed (it must be: `D = d0(q)` is the block size and the tower
+keeps `D`), `annealed_v = log₂C(2^v, δ2^v) − q·256`:
+
+```text
+    v      n_v      m_v     log₂C(n_v,m_v)     annealed_v     B_v = n_v/D
+   13     8192     4064          8 184.8      −1 040 391.2        1
+   16    65536    32512         65 524.8        −983 051.2        8
+   19   524288   260096        524 255.1        −524 320.9       64
+   20  1048576   520192      1 048 519.5             −56.5      128
+```
+
+> **`FOLD-TRANS_v` is annealed-vacuous at every `v ≤ 19`, by at least `524 265`
+> bits, and becomes nontrivial only at `v = 19 → 20`.** The tower induction does
+> **not** distribute the difficulty across twenty levels — it **concentrates**
+> `100 %` of it in the final fold. The base case is free all the way to `v = 19`;
+> the single remaining step is `harith` itself.
+
+That is the honest verdict on the frame: it is the right normal form, it explains
+the ceiling's `C(B,j)` and the groupoid growth `C(2B,B)` in one stroke, and it
+converts `harith` into a statement about **one** convolution — but that
+convolution is a union bound over `|F|^q = 2^{1 048 576}` splittings, which is
+R9's arc count and R13's criterion in a fourth costume.
+
+### R21.7 Wall-check: why this is not `FoldCoupling`'s dead keystone
+
+`FoldCoupling` couples **codewords across challenges** on a line — a metric
+statement (`relDist_foldGamma_le`, a coupling between `f` and its `γ`-folds), and
+it was measured dead because "coupling = crystallinity". `FOLD-TRANS` couples
+**fibres across levels of the domain tower** — a structural statement about the
+groupoid, with no metric in it and no `γ`. They are genuinely different
+mechanisms (and R18 showed `FoldCoupling`'s keystone is alive on the *MCA* side,
+where it is the one-challenge-per-codeword injectivity).
+
+**But the net is the same, for a different reason.** `FoldCoupling` was *dead*
+(the hypothesis is false); `FOLD-TRANS` is *empty* below the top level and
+*equivalent* at the top. **A route that is vacuous where it applies and circular
+where it bites is not an advance in strength — only in clarity.** Stated so the
+ledger does not over-credit it.
+
+### R21.8 Builder spec — and my recommendation is DO NOT RUN IT
+
+The proposed computation ("the actual fibre-preserving commutant at `n = 8,16,32`,
+its dimension and generators") **collapses to the PTE-pair census**, by R21.2:
+the fibre groupoid is the complete graph on each fibre, so the only content is
+*"does it equal the block-move groupoid"*, i.e. *"are there sporadic pairs"* —
+which is precisely `n_sporadic_pairs` in the existing checkpoint. **It has been
+run; the verdict is R12.5 and R13.** Re-running it in commutant vocabulary would
+produce the same numbers with new names.
+
+The one variant that is *not* already banked, is cheap, and would test R21.3–4
+directly:
+
+> **SPEC (small, optional).** At `n = 32, 64` with `q` in the sparse regime,
+> verify the two structural predictions rather than re-measuring the census:
+> **(a)** every whole-block permutation *across* the coset split preserves the
+> syndrome (predicted: yes, unconditionally, `r ≤ q < D`); **(b)** the half-swap
+> `A ⊔ ζB ↦ B ⊔ ζA` preserves the syndrome **only** when `E(A) = E(B)` (predicted:
+> yes, so no graded phantom). Both are one-line checks over the existing census
+> data and would confirm/refute R21.3 and R21.4 at negligible cost. If either
+> fails, the Fock frame is wrong and that is worth knowing; if both hold, the
+> frame is confirmed and closed.
+
+### R21.9 The induction step, in `Commutant.lean` vocabulary [Lean-ready]
+
+```lean
+/-- Block-move groupoid: partial bijections swapping a full block in for one out. -/
+def BlockMoves (D : ℕ) : Set (Finset F → Option (Finset F)) := …
+
+def FibreTransitive (E : Finset F → σ) (D : ℕ) : Prop :=
+  ∀ M M', E M = E M' → Reachable (BlockMoves D) M M'
+
+/-- The per-level step, and the only nontrivial one (R21.6). -/
+def FoldTrans (v : ℕ) : Prop :=
+  ∀ z, Set.Subsingleton {p : σ × σ | p.1 + twist ζ p.2 = z ∧
+        (fibre v p.1).Nonempty ∧ (fibre v p.2).Nonempty ∧ ¬IsBlockSplitting p}
+
+theorem fibreTransitive_succ_of (h : FibreTransitive (E v) D) (hf : FoldTrans v) :
+    FibreTransitive (E (v+1)) D            -- the induction, faithful
+
+theorem foldTrans_of_annealed_lt_one (h : annealed v < 1) : FoldTrans v
+                                          -- vacuous for v ≤ 19; NOT available at v = 20
+```
+
+**`FoldTrans 19` is the whole prize.** Everything below it is
+`foldTrans_of_annealed_lt_one`, which is arithmetic.
+
+### R21.10 Net
+
+| ingredient | verdict |
+|---|---|
+| cyclic normal form | **correct and adopted** — `Λ_max = [S_{j_M+j_c} : S_{j_M}×S_{j_c}]` |
+| commutant as a group | **corrected to a groupoid** — the permutation commutant is trivial, the fibre-bijection group is everything |
+| Fock / tensor square | **false as an equality** — cross-split block moves give `S_{2B}`, index `C(2B,B)` larger |
+| super hazard | **does not materialise** — the half-swap fails because `twist_ζ ≠ id` on the band |
+| band crux | **no new rows; `q` rows are LOST** — the fold is a `q`-corank projection, so `|F|^q` splittings |
+| the induction | **faithful but degenerate** — vacuous for `v ≤ 19` by `≥ 524 265` bits, `100 %` of content at `v = 19 → 20` |
