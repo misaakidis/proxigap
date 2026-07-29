@@ -19,9 +19,11 @@ Four exact checks, stdlib only, exact arithmetic throughout.
         even = {f : f(-x) = f(x)} = pullbacks along x -> x^2
         odd  = {f : f(-x) = -f(x)} = ker(pushforward along x -> x^2)
       check: even is closed under POINTWISE product (a subalgebra, isomorphic to
-      F[mu_{n/2}]); odd is NOT; odd is closed under CONVOLUTION by anything (an
-      ideal); even is not a convolution ideal.  This is the exact reason the fold's
-      chirality is forced rather than conventional.
+      F[mu_{n/2}]); odd is NOT (odd*odd = even, and odd omits the pointwise unit 1).
+      MEASURED CORRECTION to the author's first guess: BOTH sectors are convolution
+      ideals (they are the two eigenspaces of a central element, translation by n/2),
+      so the convolution picture does NOT single out odd.  The forced-chirality
+      argument rests on the POINTWISE structure alone.
 
   (4) THE NUMEROLOGY PRICE.  Enumerate simple expressions built from the model's
       own constants and count how many land inside the weak-coupling window
@@ -312,9 +314,40 @@ if __name__ == "__main__":
     print()
     print("VERDICT (3): EVEN is the pointwise subalgebra (= pullbacks along x -> x^2,")
     print("  isomorphic to F[mu_{n/2}] -- it IS the next shell's function ring); ODD is")
-    print("  the convolution ideal (= ker of the pushforward).  A fold that lands on the")
-    print("  next shell must keep even and kill odd: only one of the two sectors can be")
-    print("  a domain and only the other can be what a quotient kills.")
+    print("  not even a unital pointwise algebra (odd*odd = even, and 1 is even), so odd")
+    print("  is not the function ring of ANY domain.  A fold that lands on the next shell")
+    print("  must therefore keep even and kill odd: the chirality is forced, not a")
+    print("  convention.  CORRECTION, measured: both sectors ARE convolution ideals")
+    print("  (eigenspaces of the central translation by n/2), so the convolution picture")
+    print("  does not single out odd -- the author's first guess there was wrong.")
+    print()
+
+    print("=" * 78)
+    print("(5) WHERE confinement sits relative to the prize (annealed margins, bits)")
+    print("=" * 78)
+    n = 2 ** 20; q = 4096; D = 2 * q; p_bits = 256; mbar = 520192
+    def log2C(N, K):
+        # exact-ish: sum of logs, integer args
+        s = 0.0
+        for i in range(K):
+            s += math.log2(N - i) - math.log2(i + 1)
+        return s
+    constraint = q * p_bits
+    conf_entropy = log2C(n, D - 1) + math.log2(D)      # all |S| <= 2q-1, generously
+    prize_entropy = log2C(n, mbar)
+    print("constraint budget          q * log2 p            = %12.1f bits" % constraint)
+    print("confinement configurations log2 sum_{s<2q} C(n,s) <= %12.1f bits" % conf_entropy)
+    print("prize configurations       log2 C(n, mbar)        = %12.1f bits" % prize_entropy)
+    print("annealed margin, confinement                      = %12.1f bits"
+          % (conf_entropy - constraint))
+    print("annealed margin, the prize                        = %12.2f bits"
+          % (prize_entropy - constraint))
+    print()
+    print("VERDICT (5): the model IS confining, and the first moment says so with a")
+    print("  margin four orders of magnitude larger than the prize's.  Confinement asks")
+    print("  about configurations of size < 2q = n/128; the prize asks about size ~n/2.")
+    print("  That gap IS the difference between the two margins -- so 'the crystal")
+    print("  confines' is true, cheap, and tells us nothing about harith.")
     print()
 
     print("=" * 78)

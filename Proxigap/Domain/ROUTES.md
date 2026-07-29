@@ -8498,3 +8498,45 @@ link does buy is on the *soundness* side, where the vicious circularity turns ou
 theorem with a 2×-query escape, and where the natural fear of independence turns out to be
 impossible because a single decidable instance can only be a proof-length problem.
 
+
+---
+
+## R40 (task #81) — the strong/weak force gap: confinement is REAL, CHEAP, and the wrong question; the fold's chirality is FORCED; and the hierarchy is not well-posed because the model has no free couplings (2026-07-29)
+
+*Stub landed first; body below.*
+
+### R40.0 Verdicts
+
+```text
+  angle                              tag         verdict
+  ---------------------------------  ----------  --------------------------------------
+  confinement: gapped band           [EXACT]     REAL and exactly named: "no colour
+                                                 singlet smaller than a block" =
+                                                 MDS/Singleton q+1 improved to 2q for
+                                                 NON-NEGATIVE coefficients. New object
+                                                 harith_conf, strictly weaker than harith
+  → char 0                           [THM]       TRUE, by the R38 shell descent +
+                                                 Lam–Leung, proof in five lines
+  → char p, small scale              MEASURED    0 counterexamples, 12 cells exhaustive
+                                                 in char 0 and at 3 primes each
+  → and it is CHEAP                  [EXACT]     annealed margin −979,461.5 bits vs the
+                                                 prize's −56.49. Worth 0.0000 bits
+  confinement: "free Galois"         KILLED      category error: Galois is a SYMMETRY
+                                                 (rowEnergy_coprime — it preserves energy
+                                                 exactly), not a second interaction
+  parity: the fold kernel            [THM]       maximal parity violation is already a
+                                                 theorem (T*T = 2·P_even annihilates one
+                                                 chirality outright, not partially)
+  → why EVEN and not ODD             [EXACT]     FORCED: even is the pointwise subalgebra
+                                                 ≅ F[μ_{n/2}]; odd omits the unit, so it
+                                                 is not the function ring of any domain
+  → the convolution reading          CORRECTED   my own first guess was WRONG: BOTH
+                                                 sectors are convolution ideals
+  parity: metaplectic scalar×PARITY  [EXACT]     parity is internal (S² = n·J), and the
+                                                 ℤ[ζ₈] anomaly is the obstruction to a
+                                                 square root of it — not new content
+  coupling-ratio numerology          KILLED      LOUDLY, two ways: the model has NO free
+                                                 couplings (every band term has
+                                                 coefficient exactly 1, forced), and the
+                                                 search prices any match at −4.33 bits
+```
