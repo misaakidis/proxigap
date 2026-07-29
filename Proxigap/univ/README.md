@@ -184,11 +184,18 @@ originals are now non-`private` in `Crystal.lean`:
 
 ### What remains open
 
-1. **`Bulk.lean`'s zero-locus `iff`** — now stated correctly (above), still not
-   formalized. It needs the fibre partition of `univ : Finset ↥D.pts` along
-   `x ↦ x²` (`Finset.card_eq_sum_card_fiberwise`, with `card_fibre_powImage`
-   giving fibre size `2`) plus a three-case split per fibre. Moderate, not one
-   line; deliberately not sketched a second time without proving it.
+1. ~~**`Bulk.lean`'s zero-locus `iff`**~~ — **CLOSED (task #76)**, exactly as
+   the review restated it: `bulkHamiltonian_eq_card_bothDisagree` and
+   `bulkHamiltonian_eq_zero_iff`, both standard-axioms, root build green at
+   3380 jobs. The predicted proof shape held (fibre partition of
+   `univ : Finset ↥D.pts` along `x ↦ x²` via
+   `Finset.card_eq_sum_card_fiberwise`, plus a per-fibre case split), with one
+   correction to the sketch: **`card_fibre_powImage` is not the lemma the
+   proof wants.** What a `Finset` argument needs is the fibre *as a pair*,
+   which `Fold.eq_or_eq_negPt` (fibre `⊆ {x, −x}`) plus `Fold.negPt_ne`
+   (`−x ≠ x`) give directly, feeding `Finset.card_pair`;
+   `card_fibre_powImage`'s bare cardinality `= 2` enters this file only
+   indirectly, through `Fold.exists_sqrt`/`Fold.rep`.
 2. **`Vacuum.lean` at characteristic `p`** — open, and correctly labelled as
    the repository's standing question rather than a gap in this directory.
 3. **The `ℂ` perimeter.** `Hamiltonian.lean` and `Vacuum.lean` use `ℂ`, so this
