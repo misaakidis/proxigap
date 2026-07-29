@@ -3336,3 +3336,21 @@ flatness row and the form restriction, and — newly — by asking whether
 p-adic Hodge theory recognizes our wall as the period-comparison
 problem it appears to be; and the fold now has a candidate true name:
 the canonical Frobenius lift, making time itself Frobenius at 2.*
+
+## Seed queue addition (2026-07-29, fifth batch): instantons, étale π₁, anabelian geometry, class field theory, gravitational instantons (user links, R57 / task #100)
+
+Links to fetch first (five). Pre-registered candidates (unbanked):
+CLASS FIELD THEORY as the exact one — Kronecker–Weber makes ℚ(ζ_n) THE
+abelian extensions, and the admissibility condition p ≡ 1 mod n IS the
+complete-splitting law: "the universe-prime condition is Artin
+reciprocity for the cyclotomic field" (candidate naming theorem; also
+what CFT's local-global adds to R44's two places). INSTANTONS as the
+Euclidean-model natives: sporadics as tunneling events between crystal
+vacua, the annealed count A as instanton-gas fugacity, R13's A < 1
+freeze-out as the dilute-gas transition — to be adjudicated against
+R42's defect reading. Étale π₁: the fold tower as the 2-part of
+π₁^ét(G_m) (squaring as étale cover; joins R43's profinite frame and
+the early étale dictionary). Anabelian: does Galois × groupoid
+determine the object — the anchored classification as a reconstruction
+statement. Gravitational instantons: expected VOCAB (empty bulk), kill
+fast.
