@@ -3161,3 +3161,72 @@ and predicts nothing quantitative it has not already priced as known.
 Genuine NEW validation requires a forced quantitative output that
 physics has measured and the model has not yet looked at — R54's job is
 to find one or to state cleanly that none exists at current depth.
+
+---
+
+## Gravity and general relativity in the model (2026-07-29, orchestrator draft for R55; tags inline)
+
+**What gravity IS: the universal radial channel. [EXACT MECHANISM]**
+Gravity is the one interaction every mode must participate in: the fold
+acts on every state identically — it is the same squaring map regardless
+of the mode's Galois orbit, energy, or structure. Universality of
+gravitation = mode-blindness of the fold. The equivalence principle is
+this exactness ("all bodies fall the same way" = the fold does not read
+labels), and the corpus already named its shadow: failure mode 12 IS the
+equivalence-principle mode (GM/QM ≈ 1, archimedean-typical — estimates
+cannot distinguish what gravity does not distinguish).
+
+**The Einstein equation analogue: the bulk conservation law.
+[MACHINE-CHECKED LAW + CANDIDATE READING]** Bulk.lean proves
+capacity = agreement + loss. Read geometrically: CURVATURE = the failure
+of lossless transport across a fold step = BulkHamiltonian; the equation
+says geometry (capacity, with its state-independent n/2 piece = the
+Λ term) balances matter (agreement) plus curvature (loss). GR's
+curvature-as-transport-obstruction has an exact finite analogue with an
+exact conservation law; the READING is the candidate, the LAW is a
+theorem.
+
+**Schwarzschild. [EXACT, six appearances]** Collapse when the energy in
+a region saturates its boundary budget: E = q·log₂p = n. The model's
+black-hole condition is an equality the corpus has met six independent
+times — including inside R15's own budget. Black hole = zero-slack
+saturation; the prize instance sits AT its own Schwarzschild radius.
+
+**Black-hole entropy: G is not independent. [EXACT, deflationary]**
+S_max = boundary dimension = n and "area" = n, so Bekenstein–Hawking
+S = A/4G holds with 4G ≡ 1 — the model absorbs Newton's constant into
+the boundary count. There is no separate G to predict; asking for it is
+asking for the unit convention.
+
+**No gravitational waves — and that is a feature with a name.
+[EXACT-ADJACENT]** The bulk interior is empty (R21/FoldTrans: all
+content in the last fold) and the dynamics is dissipative: no
+propagating bulk degrees of freedom, hence no gravitons and no
+gravitational radiation. This is precisely the structure of 2+1-D
+gravity — no local degrees of freedom, everything in boundary +
+topology — and the model carries the matching signature: the
+metaplectic anomaly ∈ ℤ[ζ₈] is a framing anomaly (c mod 8), the
+Chern–Simons/TQFT fingerprint. The model's gravity is topological.
+
+**Geodesics. [TRIVIAL-EXACT]** The bulk is a tree: geodesics exist and
+are unique (tree property). Free fall is the fold path; there is
+nothing to vary.
+
+**Diffeomorphism invariance — the honest negative. [NEGATIVE, flagged]**
+GR's background independence has NO full analogue: the domain μ_n is
+fixed. The model's gauge symmetry is Galois × block-groupoid — large but
+background-dependent. If a background-independent formulation exists it
+would live at the (G,R,H) classification level (the theory over ALL
+domains), not within one instance — R55 to assess.
+
+**Singularities are resolved by finiteness. [EXACT]** Total collapse
+terminates at the tower's root μ_1 — a regular, one-point, zero-entropy
+object. The model's "singularity" is literally the number 1; finite
+arithmetic has nothing to diverge.
+
+One line: *gravity is the mode-blind radial channel with a
+machine-checked conservation law for its Einstein equation, an exact
+Schwarzschild saturation condition, topological (2+1-like) character
+with a ζ₈ framing anomaly instead of gravitons, unique tree geodesics,
+resolved singularities — and one honest gap, background independence,
+which only the universal (G,R,H) theory could supply.*
