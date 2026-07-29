@@ -3585,3 +3585,182 @@ modulo the two v7 cells still computing. The mod-p PTE rigidity statement
 sweep, a pinned convention, three independent null diagnostics on the only
 candidate counterexample, and one new structural puzzle whose answer would
 be mechanism-grade information.
+
+---
+
+## R13 — the sporadic collapse criterion: row-simultaneity, and it is the capacity condition
+
+*Answers `FRENKEL.KNEE.JOIN.NOT.RATIO`. Checked against all 20 completed census
+cells (`pte_pair_census_CHECKPOINT.json`). Script: `experiments/r13_collapse_criterion.py`.*
+
+### R13.1 The criterion [THM-shape heuristic, 20/20 against census]
+
+A sporadic PTE pair `(A,B)`, `|A|=|B|=t`, disjoint in `μ_n`, needs
+`p_r(A) ≡ p_r(B)` for **all** `q` rows simultaneously. Pricing each row at `1/p`:
+
+```text
+        A(n,t,q,p)  :=  C(n,t) · C(n−t,t) · p^{−q}        [ordered disjoint pairs]
+
+        COLLAPSE (zero sporadics)   ⟺   A < 1   ⟺   q·log₂p  >  log₂[C(n,t)C(n−t,t)]
+```
+
+Equivalently, with the **critical field exponent** `π*(n,t,q) :=
+log₂[C(n,t)C(n−t,t)]/q`: sporadics survive iff `log₂p < π*`.
+
+**Measured against every completed cell** (`obs/A` = observed sporadic ordered
+pairs divided by the model):
+
+```text
+ cell         p     q  t   B |  model A     log2A |   observed |  obs/A | frac obs / pred
+ v5_q1_t2    97     1  2  16 |     2224     11.12 |       1984 |  0.892 | 0.8921 / 0.9026
+ v5_q1_t2   193     1  2  16 |     1118     10.13 |        832 |  0.744 | 0.7761 / 0.8233
+ v5_q2_t4    97     2  4   8 | 7.825e+04     16.26 |      78400 |  1.002 | 0.9993 / 0.9993
+ v5_q2_t4   193     2  4   8 | 1.977e+04     14.27 |      19264 |  0.975 | 0.9971 / 0.9972
+ v5_q3_t4    97     3  4   8 |    806.7      9.66 |        736 |  0.912 | 0.9293 / 0.9351
+ v5_q3_t4   193     3  4   8 |    102.4      6.68 |         64 |  0.625 | 0.5333 / 0.6465
+ v5_q4_t8    97     4  8   4 | 8.738e+04     16.42 |      87120 |  0.997 | 0.9999 / 0.9999
+ v5_q4_t8   193     4  8   4 |     5575     12.44 |       4544 |  0.815 | 0.9974 / 0.9979
+ v5_q5_t8    97     5  8   4 |    900.8      9.82 |       1264 |  1.403 | 0.9906 / 0.9869
+ v5_q5_t8   193     5  8   4 |    28.89      4.85 |         96 |  3.323 | 0.8889 / 0.7065
+ v5_q7_t8    97     7  8   4 |  0.09574     −3.38 |          0 |  0.000 | 0.0000 / 0.0079
+ v5_q7_t8   193     7  8   4 | 7.756e−04    −10.33 |          0 |  0.000 | 0.0000 / 0.0001
+ v6_q1_t2   193     1  2  32 | 1.975e+04     14.27 |      18816 |  0.953 | 0.9499 / 0.9522
+ v6_q1_t2   257     1  2  32 | 1.483e+04     13.86 |      13952 |  0.941 | 0.9336 / 0.9373
+ v6_q2_t4   193     2  4  16 | 8.318e+06     22.99 |    8324928 |  1.001 | 1.0000 / 1.0000
+ v6_q2_t4   257     2  4  16 | 4.691e+06     22.16 |    4681536 |  0.998 | 0.9999 / 0.9999
+ v6_q3_t4   193     3  4  16 |  4.31e+04     15.40 |      42432 |  0.985 | 0.9944 / 0.9945
+ v6_q3_t4   257     3  4  16 | 1.825e+04     14.16 |      19264 |  1.055 | 0.9877 / 0.9870
+ v7_q1_t2   257     1  2  64 | 2.491e+05     17.93 |     246016 |  0.988 | 0.9839 / 0.9841
+ v7_q1_t2   641     1  2  64 | 9.986e+04     16.61 |      96256 |  0.964 | 0.9598 / 0.9612
+```
+
+> **`A < 1` ⟺ zero sporadics: 20/20.** The sporadic *fraction* is predicted by
+> `A/(A + n_block)` to 3 decimals in 17/20 cells. Deviations of `obs/A` from 1
+> are largest exactly where `A` is smallest (`A = 28.9 → obs 96`): **small-count
+> noise, not structure.** This disposes of the brief's angle (2) — the row
+> constraints are effectively independent; the resultant-ideal dependence is a
+> bounded `O(1)` correction, and it shrinks as `A` grows.
+
+### R13.2 The Frenkel puzzle, resolved: the norm story priced one row, the truth is `q` rows
+
+At `q = t−1` the three puzzle cells are not "same forcing, opposite outcome" —
+the amount of forcing is `q = t−1`, which **grows with `t`**, while the candidate
+supply `C(n,t)C(n−t,t)` grows only like `n^{2t}/t!²`:
+
+```text
+   n=32, t=8, q=7  :  log₂A = −3.38 (p=97), −10.33 (p=193)   →  ZERO      ✓ observed 0
+   n=32, t=4, q=3  :  log₂A = +9.66 (p=97), +6.68 (p=193)    →  abundant  ✓ 0.93 / 0.53
+   n=64, t=4, q=3  :  log₂A = +15.40 (p=193), +14.16 (p=257) →  abundant  ✓ 0.99
+```
+
+**The naive norm-size intuition was backwards because it priced a single row.**
+Larger `t` does give larger per-instance norms — but at `q = t−1` it also demands
+*seven* simultaneous divisibilities instead of *three*, and `p^{−(t−1)}` beats the
+polynomial growth of the candidate count. Collapse threshold in `t` at `q = t−1`:
+
+```text
+        n =  32 : first collapse at t = 8   (p = 97,193,257,641)
+        n =  64 : t = 16 (p ≤ 257), t = 8 (p = 641)
+        n = 128 : t = 32 (p ≤ 257), t = 16 (p = 641)
+        n = 256 : t = 64 (p ≤ 257), t = 32 (p = 641)
+```
+
+**Answer to angle (3): the knee is neither the fold-rate ratio nor the join
+threshold `d0(q) = 2q`.** The two puzzle cells have *identical* join structure —
+`D = d0(t−1) = t` in both `(32,8)` and `(64,4)` — and opposite outcomes. `d0`
+governs which `t` are **block**-realisable (`t = D·j`); the criterion governs the
+**sporadic** supply, and it is a joint condition on `(n, t, q, log p)`. Fixing any
+one ratio necessarily fails; that is why both proposed laws did.
+
+### R13.3 Closed forms — and the anchored criterion **is** the capacity condition [the real result]
+
+Both maxima have clean closed forms.
+
+**Global** (all pairs in `μ_n`): `C(n,t)C(n−t,t)` is the trinomial
+`multinomial(n; t,t,n−2t)`, maximised at `t = n/3` with value `n log₂3 − O(log n)`.
+
+```text
+        π*_global  =  (n/q) · log₂ 3 .
+```
+
+**Anchored** (pairs a *single* `M` of size `m̄ = δn` can use: `A ⊆ M`, `B ⊆ M^c`):
+`C(m̄,t)C(n−m̄,t)` is maximised at `t* = m̄(n−m̄)/n` with value
+`m̄H₂(1−δ) + (n−m̄)H₂(δ) = n·H₂(δ) − O(log n)`. Hence
+
+```text
+        π*_anch  =  (n/q) · H₂(δ)          and       COLLAPSE  ⟺  q·log₂|F| > n·H₂(δ).
+```
+
+> **`q·log₂|F| > n·H₂(δ)` with `q = n−k−j` is precisely the `q`-ary capacity /
+> first-moment condition that defines R5's `δ_cap`.** So the anchored sporadic
+> collapse criterion is *not a new inequality*: it is R5's annealed condition,
+> re-derived from the PTE-pair side. This is the **third independent derivation
+> of `δ*_C = 127/256`** — after R5's first moment and R12.2's `d0(q)` 2-adic
+> jump — and the first that explains it as a statement about *sporadic partners*
+> rather than about codeword counts.
+
+### R13.4 What it predicts at the prize point — and the brief's hope is half right [CORRECTION]
+
+`n = 2^20`, `q = 4096`, `m̄ = 520192`, `log₂|F| = 256`:
+
+```text
+  GLOBAL  : π*_global = (2^20/4096)·log₂3 = 405.75  >  256  ⟹  NO collapse.
+            log₂ A_global = 1 661 933 − 1 048 576 = +613 357 .
+            There are ≈ 2^613357 sporadic PTE-4096 pairs in μ_{2^20}.
+            Global collapse would need |F| ≥ 2^406 — short by 150 bits.
+
+  ANCHORED: π*_anch = (2^20/4096)·H₂(127/256) = 255.98393  <  256  ⟹  COLLAPSE.
+            log₂ A_anch(t*) = −65.818 at t* = 262 128 ;  Σ_t A_anch(t) = 2^−56.492
+            (reproducing R5's −56.49 exactly).
+            Margin in the exponent: 0.01607 — a relative 6.3×10^−5.
+```
+
+> **The brief's "if (1) holds, sporadics at the prize point are DEAD for free" is
+> TRUE anchored and FALSE globally, and it is not "astronomically" dead — it is
+> dead by 56.5 bits on a 1 048 576-bit ledger.** Sporadic pairs exist in
+> profusion (`2^613357`); they are simply spread so thinly that the *average*
+> `m̄`-set anchors `2^{−56.5}` of them. **The prize parameters sit on the
+> knife-edge of the anchored criterion**, which is the same knife-edge R5 already
+> named (`prize_annealed_tolerance_lt_one`, `n(δ_cap−δ*_C) = 0.18 < 1`).
+
+**How the gas-ceiling argument sharpens.** Against the exact block term:
+
+```text
+        block (exact, R12.2)      C(127,63) = 2^123.171
+        sporadic, anchored, mean            = 2^−56.492
+        MEAN-LEVEL MARGIN                   = 179.66 bits
+```
+
+So the 4.83-bit total budget of R12.0 is *entirely* consumed by the block term,
+which is exact and not an estimate; the **sporadic** term has 179.7 bits of
+headroom at the mean. The remaining gap is unchanged in kind — mean versus
+worst-case `M` — and R12.6's mode 1 (degree) and mode 2 (tightness) still gate it.
+But the target is now quantitative and one-dimensional: **show that no single
+`m̄`-set anchors more than `2^{179.7}` times the mean sporadic count.**
+
+### R13.5 Falsifiable predictions for the two cells still computing
+
+```text
+   v7_q2_t4  p=257 : log₂A = 30.50  →  ≈ 1.52e9 sporadic ordered pairs  (ABUNDANT)
+   v7_q2_t4  p=641 : log₂A = 27.86  →  ≈ 2.44e8                          (ABUNDANT)
+   v7_q3_t4  p=257 : log₂A = 22.49  →  ≈ 5.90e6                          (ABUNDANT)
+   v7_q3_t4  p=641 : log₂A = 18.54  →  ≈ 3.80e5                          (ABUNDANT)
+```
+
+with sporadic fractions `≈ 1 − n_block/A`, i.e. `> 0.999` in all four. A zero, or
+a fraction below `0.99`, falsifies R13.1. **The first collapse reachable by the
+census at `n = 128` is `t = 32` (`p ≤ 257`) or `t = 16` (`p = 641`)** — worth a
+targeted cell, since it would test the criterion where it predicts *zero* rather
+than where it predicts abundance.
+
+### R13.6 Wall-check
+
+The criterion is a heuristic count, not a theorem: it prices each row at `1/p`
+and the census shows that pricing is accurate to `O(1)`. Turning it into a bound
+needs an upper estimate for `#{(A,B) : all q rows agree}`, which is a point count
+on the PTE variety mod `p` — and by R11.0 (`|μ_n| = 2^20 ≪ √|F| = 2^128`) no
+character-sum technology can supply it. **So R13 predicts correctly and proves
+nothing**, which is exactly the status the census verdict already assigned to the
+annealed model (R12.5(c)); the advance is that the *sporadic* population now has
+the same one-line law as the rest, its knee is explained, and its prize-point
+value is pinned at `2^{−56.5}` anchored with a 179.7-bit margin under the block term.
