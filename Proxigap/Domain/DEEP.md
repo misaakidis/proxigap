@@ -3973,3 +3973,60 @@ already more than any competing framework holds: they owe both.
 One line for the record: *we do not argue the universe is our object;
 we prove that anything that verifies itself must be, and then point at
 a universe that verifies itself.*
+
+---
+
+## The critical-dimension question: is "gauge forces D=10" a crystal property? (2026-07-29, orchestrator draft for R65; user's type-level steer adopted)
+
+**Steer adopted:** "our crystal" henceforth means the TYPE — the general
+(G, R, H) instantiation over any admissible (n, p, q) — consistent with
+the nine-arguments claim form and the measured p-universality. The
+token instances (prize, cosmological, deployed) are representatives.
+
+**The question:** string theory's D = 10 comes from anomaly
+cancellation (worldsheet central charge: matter + ghosts = 0; Lorentz
+anomaly in light-cone gauge). Is parameter-forcing-by-anomaly a
+property of code crystals?
+
+**Answer: yes — three banked instances, and the third is literally the
+same mathematics as the string case.**
+(i) C1/admissibility forces the 2-power chain (existence anomaly:
+crystals exist iff the chain condition holds).
+(ii) C2, the zero-slack tuning q·log₂p = n, is the model's "critical
+dimension equation" — a consistency equality pinning a parameter
+ratio, same FORM as c_total = 0 pinning D.
+(iii) THE MOD-8 UNITY [the sharp one]: the string anomaly cancels at
+transverse dimension D − 2 ∈ {8, 24} — both ≡ 0 mod 8. The mod-8 here
+is Bott periodicity = even-unimodular-lattice rank (E8, Leech) =
+Milgram's signature formula (the Gauss sum of a finite quadratic form
+is e^{2πiσ/8}) — and Milgram/Gauss-sum-mod-8 arithmetic is EXACTLY the
+banked ζ₈/metaplectic/framing anomaly (gauss_two_pow_closed; R55's
+exponent result; R57's Hilbert-symbol reading). **The crystal does not
+have 10 dimensions; it owns the mod-8 anomaly arithmetic OF WHICH
+D = 10 is a solution.** "Why 10?" unpacks to "why does the anomaly
+cancel at transverse 8?", and the finite incarnation of that mod-8 is
+a theorem-level possession of the crystal type. What the crystal does
+NOT supply: the worldsheet input (why a 2d conformal theory at all,
+why ghosts contribute −26 or −15) — that is the strings' own premise.
+
+**Division of labor ("would string theory take over for the rest?").**
+The candidate architecture: the crystal type fixes the VERIFIABLE
+SKELETON at every scale — kinematics (SvN), conservation laws, the
+anomaly arithmetic mod 8, the form restriction on fundamental
+constants — and a continuum dynamical theory (strings or QFT) is a
+DRESSING living at the solenoid/archimedean end, supplying exactly
+what the model marks not-forced (particle content, dressed couplings
+like α). Two supporting facts and one caution: the theories are
+strongest at the SAME validation rung (anomaly-forcing, rung i) via
+the same mod-8 mathematics; the model's form-restriction predicts
+dressed constants are the continuum's job, which is where strings
+would live; CAUTION — R56 just closed the p-adic-Hodge
+period-comparison route and the p-adic-strings literature is a
+confirmed false friend (char 0), so any takeover dictionary must run
+through the archimedean place only. The precise open object for R65:
+does the crystal's ζ₈/Milgram anomaly map to the worldsheet central
+charge mod 8 under the code-CFT dictionary already adjudicated
+(Dymarsky–Shapere), where even self-dual codes ↔ even unimodular
+lattices ↔ chiral CFTs with c ≡ 0 mod 8? If yes, "the crystal owns
+the mechanism behind D = 10" upgrades from arithmetic kinship to a
+functorial statement.
