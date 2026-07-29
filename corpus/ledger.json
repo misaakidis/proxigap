@@ -4878,6 +4878,11 @@
           "to": "HISTOGRAM.STABILITY.THM",
           "kind": "needs",
           "under": "proven scope for the large-p trend requires the per-instance norm bound"
+        },
+        {
+          "to": "PAIRSEP.CERTIFICATE.THM",
+          "kind": "needs",
+          "under": "upgrading the large-p trend to proven per-witness isolation requires running certify() over all stored sporadic witnesses"
         }
       ]
     },
@@ -4894,6 +4899,22 @@
         {
           "to": "CENSUS.GAS.VERDICT",
           "kind": "measures"
+        }
+      ]
+    },
+    "PAIRSEP.CERTIFICATE.THM": {
+      "id": "PAIRSEP.CERTIFICATE.THM",
+      "statement": "PER-WITNESS PRIME CERTIFICATION, MACHINE-CHECKED (706a566): HistogramStability.lean now carries the canonical separation constant pairSep n r A B = Res(cyclotomic n, expPoly r A - expPoly r B) with pair_iff_of_lt_pairSep — for p with pairSep.natAbs &lt; p (indeed for any p not dividing it), the char-p syndrome collision at row r is EQUIVALENT to the char-0 one; explicitBound (max over pairs and rows) gives the uniform histogram_stable_of_gt_explicitBound and smooth_histogram_stable_of_gt, superseding the previous existential histBound. Standard axioms verified by print; root build green 3361 jobs. FIRST APPLICATION, orchestrator-computed exactly (experiments/pairsep_certificate.py): the v5_q2_t4/p=97 sporadic argmax pair A={0,1,2,4}, B={3,5,18,20} has pairSep(r=1) = 9442562 = 2*97*48673 and pairSep(r=2) = 37636 = 2^2*97^2, gcd = 194 — so this pair collides at NO odd prime except 97, PROVEN, not trended; the true per-instance constants (2^23, 2^15) sit far below the crude worst case 2^48, confirming the formalizer's prediction that per-instance norms are what clears the census primes. Engineering finding recorded: Finset.le_sup against a def reaching resultant blows isDefEq past 10^6 heartbeats (Sylvester determinant unfolds) — sepRes marked irreducible; same family as the Nat.choose traps. NOT proved (open, route visible): the uniform |Res(Phi_n,f)| ≤ (2t)^phi(n) via splitting cyclotomic over C — noted as not-adjudicating anyway at census parameters",
+      "status": "THM",
+      "home": "Proxigap/Domain/HistogramStability.lean",
+      "home_anchor": "pairSep",
+      "object": "Lambda_max",
+      "track": "census",
+      "edges": [
+        {
+          "to": "HISTOGRAM.STABILITY.THM",
+          "kind": "implies",
+          "under": "explicitBound supersedes the existential histBound; per-instance certificate discharges the scope caveat witness-by-witness"
         }
       ]
     }

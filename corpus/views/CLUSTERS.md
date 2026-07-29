@@ -26,6 +26,7 @@ mindmap
         ▨ CENSUS.GAS.VERDICT
         ▨ FRENKEL.KNEE.JOIN.NOT.RATIO
         ■ HISTOGRAM.STABILITY.THM
+        ■ PAIRSEP.CERTIFICATE.THM
     conjecture
       C1
         □ C1.RESIDUE
@@ -155,7 +156,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `experiments/pte_pair_census.py` | — |
+| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `experiments/pte_pair_census.py` | — |
 
 ### conjecture
 
