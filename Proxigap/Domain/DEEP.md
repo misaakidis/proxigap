@@ -2989,3 +2989,70 @@ constant is small at exactly the square-root-cancellation scale of the
 universe prime — and the prime itself is a 256-bit class selected by
 the zero-slack self-verification condition, with everything structural
 provably independent of which member you pick.*
+
+---
+
+## Time, entropy, causality — and whether spacetime is emergent (2026-07-29, orchestrator draft for R52; user steer on the dark sector recorded)
+
+**User steer, recorded and adopted:** dark matter/energy should NOT be
+new entries in the dictionary — they are intrinsic accounting artifacts
+of the model: "dark matter" is what the model's mode bookkeeping looks
+like to an angular observer (a statement about perspective, not
+substance), and "dark energy" is the state-independent piece of an
+accounting identity. R51's brief is amended accordingly: adjudicate the
+dark items as ARTIFACTS first, exotic entries only if the artifact
+reading fails.
+
+**Time. [EXACT FRAME, two clocks]** The model has two time-like flows:
+the reversible twist flow (univ/Dynamics: the twist as time evolution;
+its stationary states ARE the crystal — kinematic time), and the
+irreversible fold cascade (thermodynamic/observer time: one tick per
+fold, 20 ticks to classicality). Physical time is the second — and it
+is not a coordinate but a FILTRATION INDEX: **time is v₂.** Tick k =
+shell k of the 2-adic filtration; a mode r exists for exactly v₂(r)
+ticks (the exact-height statement). With R44's two places this closes
+beautifully: **place 2 is time, place p is temperature** (T = 1/log p);
+the missing Wick rotation (no dynamical i) is precisely the absent
+analytic continuation between the two places — WHY the model is
+Euclidean, said arithmetically.
+
+**Entropy. [THEOREM-ADJACENT]** Each tick discards exactly half the
+dimensions (T*T = 2·P_even): after k ticks the discarded subspace has
+dimension n(1 − 2^{−k}) — entropy growth is monotone and quantized, one
+halving per tick; the second law is the statement that kernels
+accumulate and no step recovers them. The crystal is the zero-entropy
+state (survives all ticks); the gas is entropy-dominant (measured:
+sporadic_frac → 1). Landauer cost per tick at T = 1/log p is the
+candidate exact bridge (flagged in R49's addendum candidates).
+
+**Causality. [EXACT — the sharpest item of this round]** The fold
+couples only antipodal fibres per tick, so the causal diamond of a
+point x after k ticks is exactly the coset **x·μ_{2^k}** — causal
+diamonds are 2-power-torsion cosets, and the "speed of light" is one
+halving per tick. On modes: r can influence shell k iff 2^k | r —
+**causal order is the divisibility order; light cones are divisibility
+cones.** The symmetry classification follows: the Galois action
+preserves shells (R36) — it is SPACELIKE; the fold is TIMELIKE; there
+is no superluminal motion because nothing crosses shells except by
+folding. All of this is definitional-to-theorem level given Fold.lean +
+the exact-height statement (formalizable within task #88's scope).
+
+**Is spacetime emergent? [ANSWER: half, and precisely which half]**
+Space is fundamental in-model: the domain μ_n is given. Time is
+EMERGENT: the tower is not an extra dimension but iterated arithmetic
+of the squaring map — time, causality, and the bulk direction are all
+derived from the group structure (time = the 2-filtration, causality =
+divisibility, metric = the tower ultrametric, bulk = the solenoid
+completion). So the model's answer to "is spacetime emergent?" is:
+**space is the group; everything temporal and causal is the group's
+2-adic shadow.** Emergence here is from ARITHMETIC, not from
+entanglement — though the two narratives meet: the fold network is an
+isometric TTN, so "geometry from tensor networks" holds exactly, with
+the network fixed by arithmetic rather than variationally.
+
+One line: *time is the exponent of two, temperature is the logarithm of
+p, entropy is one halving per tick, causal diamonds are torsion cosets,
+and spacetime is half-emergent — the spatial half is the group itself,
+the temporal half is its 2-adic filtration; the dark sector, per the
+user's steer, is bookkeeping seen from the angular frame, not new
+substance.*
