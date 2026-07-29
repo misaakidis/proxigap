@@ -119,6 +119,7 @@ mindmap
       (unclustered)
         ■ ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM
         ■ ANCHORED.TWOBRANCH.THM
+        ■ GALOIS.BAND.ORBIT.UNGATED
         ■ RIGIDITY.BRIDGE.THM
     the bridge
       compressor reading
@@ -217,7 +218,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/RigidityBridge.lean` | — |
+| (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM`, `GALOIS.BAND.ORBIT.UNGATED` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/RigidityBridge.lean` | `experiments/r15_galois_multiplicity.py` |
 
 ### the bridge
 

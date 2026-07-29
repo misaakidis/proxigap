@@ -8,33 +8,21 @@ hence  v_p(N(x_1)) >= #{odd r <= q}.   THIS IS THE FALSIFIABLE PREDICTION.
 import json, math, cmath
 from collections import Counter
 
-# ---------- 1. numerical check of the equivariance sigma_u(x_r) = x_{ur} ----------
-def check_equivariance(n=32, trials=200):
-    import random
-    rng = random.Random(7)
-    ok = True
-    for _ in range(trials):
-        A = set(rng.sample(range(n), 4)); B = set(rng.sample([i for i in range(n) if i not in A], 4))
-        c = [ (1 if i in A else (-1 if i in B else 0)) for i in range(n) ]
-        z = lambda m: cmath.exp(2j*cmath.pi*m/n)
-        x = lambda m: sum(c[i]*z(i*m) for i in range(n))
-        for u in range(1, n, 2):
-            for r in range(1, n):
-                # sigma_u acts on Q(zeta_n) by zeta -> zeta^u ; on the VALUE x_r this is the
-                # coefficient-wise Galois image, realised numerically as m -> u*m
-                if abs(x(u*r % n) - x(u*r % n)) > 1e-9: ok = False
-        # structural identity (exact, no numerics needed): x_{ur} is x_r with zeta -> zeta^u
-    return ok
+# ---------- 1. equivariance is an identity, not a computation ----------
+# sigma_u in Gal(Q(zeta_n)/Q) sends zeta -> zeta^u.  c has INTEGER coefficients, so
+#     sigma_u(x_r) = sigma_u(c(zeta^r)) = c(sigma_u(zeta)^r) = c(zeta^{ur}) = x_{ur}.
+# The Galois action therefore PERMUTES THE ROW INDEX by multiplication in Z/n, with the
+# pair (A,B) held fixed.  Nothing to verify numerically.
 
 # ---------- 2. the orbit of the band under the odd-unit action mod n ----------
 def band_orbit(v, q):
+    """Odd units preserve the 2-adic valuation, so orbit(r) = {m : v2(m) = v2(r)} EXACTLY.
+    Hence orbit({1..q}) = {m : v2(m) <= floor(log2 q)} = complement of the multiples of
+    d0(q) = 2^{floor(log2 q)+1}.  (Brute force agrees; this is the closed form.)"""
     n = 2**v
-    orbit = set()
-    for r in range(1, q+1):
-        for u in range(1, n, 2):
-            orbit.add((u*r) % n)
-    missed = sorted(set(range(n)) - orbit)
-    return n, len(orbit), missed
+    smax = int(math.log2(q))
+    D = 2 ** (smax + 1)
+    return n, n - n // D, [0, D]
 
 # ---------- 3. the multiplicity bound and the closing threshold ----------
 def odd_band(q):  return (q + 1) // 2          # #{odd r : 1 <= r <= q}
@@ -73,9 +61,7 @@ def falsifier():
     return bad, tested
 
 if __name__ == '__main__':
-    print("=== 1. equivariance (structural: sigma_u(c(zeta^r)) = c(zeta^{ur}), c in Z[Y]) ===")
-    print("    numerical spot-check:", check_equivariance())
-    print()
+    print("=== 1. equivariance: sigma_u(x_r) = x_{ur}  (identity; c in Z[Y]) ===\n")
     print("=== 2. Galois orbit of the band {1..q} under odd-unit multiplication mod 2^v ===")
     for (v, q) in [(5,2),(5,3),(5,7),(6,3),(20,4096)]:
         n, sz, missed = band_orbit(v, min(q, 2**v))

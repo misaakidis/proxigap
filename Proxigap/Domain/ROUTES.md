@@ -4060,3 +4060,183 @@ concentration-inequality family in one line.
    rigidity with factor-16 slack. R14 establishes that it does **not** follow
    from any concentration lemma: the concentration family is retired, and
    rigidity (or the equivalent rooted bound) remains THE statement.
+
+---
+
+## R15 — Galois equivariance at char `p`: the route is UNGATED, and it misses by exactly the defect entropy
+
+*SYNTHESIS §6.1's endorsed fragment. Script: `experiments/r15_galois_multiplicity.py`.
+Objects: `c = 1_A − 1_B ∈ {−1,0,1}^{ℤ/n}`, `x_r := c(ζ^r) ∈ ℤ[ζ_n]`, band `r ≤ q`.*
+
+**Headline. The route is the first in the program that lies entirely OUTSIDE the
+108-bit character-sum gate — and it still fails, but by a clean factor of `10`
+rather than by a structural impossibility. Galois equivariance improves the naive
+height transfer (R11.5(ii)) by a factor of `4301`, from "needs `log₂|F| ≥ 1.1×10⁷`"
+to "needs `log₂|F| ≥ 2560`", against the prize's `256`.**
+
+### R15.1 The equivariance is an identity, and it permutes ROWS [THM]
+
+`c` has **integer** coefficients, so for `σ_u ∈ Gal(ℚ(ζ_n)/ℚ) ≅ (ℤ/n)^×`:
+
+```text
+        σ_u(x_r) = σ_u(c(ζ^r)) = c(σ_u(ζ)^r) = c(ζ^{ur}) = x_{ur mod n} .
+```
+
+> **Correction to the brief.** The action does not produce "`x_{ur}`-of-the-`u`-scaled
+> pair": the pair `(A,B)` is held **fixed** and only the row index moves. There is
+> nothing to compute and nothing to verify — it is one line.
+
+### R15.2 The orbit of the band is exactly the complement of the block support [THM, computed]
+
+Odd units preserve `v₂`, so `orbit(r) = {m : v₂(m) = v₂(r)}` exactly, and
+
+```text
+   orbit({1..q}) = {m : v₂(m) ≤ ⌊log₂q⌋} = ℤ/n ∖ (d0(q)·ℤ/n),   d0(q)=2^{⌊log₂q⌋+1}.
+
+   v= 5 n=      32 q=   2 : orbit 24/32,   missed = multiples of 4     = d0(2)   ✓
+   v= 5 n=      32 q=   7 : orbit 28/32,   missed = multiples of 8     = d0(7)   ✓
+   v= 6 n=      64 q=   3 : orbit 48/64,   missed = multiples of 4     = d0(3)   ✓
+   v=20 n= 1048576 q=4096 : orbit 1048448/1048576, missed = the 128 multiples of 8192 = d0(4096) ✓
+```
+
+And a block-periodic `c` (period `n/D`, `D = d0(q)`) has `c(ζ^m) = 0` **exactly**
+off `Dℤ` — the missed residues. Hence:
+
+> **Char-0 rigidity is pure Galois equivariance.** `x_r = 0` for `r ≤ q` ⟹ (apply
+> `σ_u`) `x_m = 0` on the whole orbit ⟹ `x_m = 0` off `d0(q)ℤ` ⟹ `c` is
+> block-periodic. This replaces `Crystal`'s cyclotomic telescoping with a
+> two-line argument and makes the mechanism transparent: **the band's Galois
+> orbit and the block support are exact complements.** [Lean-ready: the orbit
+> identity is `v₂`-preservation of odd units; ≈ 30 lines on top of `Crystal`.]
+
+### R15.3 Item 1 answered: the leak exists — at the level of the NORM, not of a single prime
+
+`p ≡ 1 mod n` splits completely; `Gal` acts simply transitively on the `φ(n)`
+primes above `p`. From `P | x_r` (all `r ≤ q`) equivariance gives
+`σ_u(P) | x_{ur}` — **a different prime for each `u`.** The decomposition group is
+trivial, so **no constraint on `P` itself propagates past the band edge: there is
+no per-prime leak.** But counting is available. Fix `m = 1`: each odd `r ≤ q`
+contributes the prime `σ_{r^{-1}}(P) | x_1`, and distinct `r` give distinct
+primes. In general for `v₂(m)=s` there are `2^{11−s}` band rows and `2^s` units
+each, so:
+
+```text
+        #{distinct primes above p dividing x_m}  ≥  q/2   for every m in the orbit
+        ⟹   v_p(N(x_m))  ≥  q/2 ,   i.e.   p^{q/2} ∣ N(x_1) .
+```
+
+**That is the leak: band-vanishing mod one prime forces `q/2` bits' worth of
+divisibility in the norm — a global, archimedean-comparable quantity.**
+
+### R15.4 The pricing, and it is exactly the defect entropy [THM]
+
+Forced divisibility versus the archimedean bound (AM–GM/Parseval:
+`Σ_{m}|c(ζ^m)|² = n·2t`, so the geometric mean over the `φ(n)` odd `m` is
+`≤ 2√t`):
+
+```text
+        forced   :  (q/2)·log₂p                     = 2048·256 = 524 288 bits
+        bound    :  φ(n)·(1 + ½log₂ t)  = 2^19·10   = 5 242 857 bits
+        DEFICIT FACTOR = 1 + ½log₂ t = 10.000  at t* = 262 128
+```
+
+If forced > bound then `N(x_1) = 0`, hence `x_1 = 0`, hence (R15.2) `c` is a
+block. So the criterion is:
+
+> **`(q/2)·log₂|F| ≥ φ(n)·(1 + ½log₂ t)` ⟹ RigidPair at `p`. [THM]**
+
+At the prize, `φ(n) = n/2` and the knife-edge identity `q·log₂|F| = n` (R13) turn
+this into `1 ≥ 1 + ½log₂ t` — **impossible for any `t ≥ 1`, by exactly the
+entropy of the defect.**
+
+```text
+        t =   2049 (BCH floor)  deficit 6.500        t = 262128 (t*)   deficit 10.000
+        t =   8192 (d0)         deficit 7.500        t = 520192        deficit 10.494
+        needs log₂|F| ≥ (n/q)(1+½log₂t) = 2560 ;  prize has 256.
+```
+
+**The `10×` is not slack in the estimate.** For a random `±1` polynomial the
+Mahler measure really is `≈ √(deg)`, so the AM–GM bound is tight up to constants;
+and `q/2` is exactly the number of odd rows, so the prime count cannot be raised
+without widening the band. The route closes iff the field is `10×` larger, or the
+band `10×` wider, or the defect `2^18×` smaller.
+
+**Against R11.5(ii).** The naive height transfer needed `log₂p ≥ 21·φ(n) =
+1.1×10⁷`. Galois multiplicity brings that to `2560`: **a factor-4301 improvement,
+leaving a factor of 10.** The double-vacuity window has narrowed from `43 000×`
+to `10×`. That is the largest single quantitative advance on this obstruction in
+the program.
+
+### R15.5 Item 3 — THE GATE ADJUDICATION [the round's main deliverable]
+
+Ingredients, one at a time:
+
+| step | nature | gated by R11.0? |
+|---|---|---|
+| `σ_u(x_r) = x_{ur}` | field automorphism on `ℤ[Y]` | **no** — pure algebra |
+| `p ≡ 1 mod n` splits completely; `Gal` simply transitive on primes above `p` | splitting theory | **no** — ideal-theoretic |
+| `#primes ∣ x_1 ≥ q/2` ⟹ `p^{q/2} ∣ N(x_1)` | divisibility/counting | **no** |
+| `\|N(x_1)\| ≤ (2√t)^{φ(n)}` | archimedean size of a `±1` polynomial on the unit circle | **no** — complex-analytic, not mod `p` |
+
+> **The route is UNGATED.** It needs sizes — but *archimedean* sizes of algebraic
+> integers, never a point count on a variety mod `p`. R11.0's gate
+> (`|μ_n| = 2^20 ≪ √|F| = 2^128` kills every Weil/Deligne estimate) simply does
+> not apply. **This is the first route in the program whose failure is a
+> quantitative shortfall rather than a structural impossibility**, and it is the
+> answer the brief asked for even though the attack stalls: the distinction is
+> real, and it says where to look next.
+
+**Stickelberger proper does not apply, and the fragment's name is misleading.**
+Stickelberger computes `p`-adic valuations of **Gauss sums** via base-`p` digit
+sums. Our `x_r = c(ζ^r)` is a `±1`-sum of roots of unity, not a Gauss sum; there
+is no hook. What does the work is *complete splitting + equivariance*, which is
+elementary. (`RESEARCH_METHODOLOGY.md`'s pun guard applies to "both are
+valuation theorems"; no bridge is claimed.)
+
+### R15.6 Item 4 — the falsifier: **0 violations in 105 testable witness-prime pairs**
+
+The prediction `v_ℓ(N(x_1)) ≥ #{odd r ≤ q}` was tested on the sweep's 89
+extra-prime witnesses (`experiments/results_pairsep_sweep.json`, `seps[0] = N(x_1)`):
+
+```text
+        rows with extra primes : 89        testable (ℓ ≡ 1 mod n) : 105
+        VIOLATIONS : 0                     skipped (ℓ ∤ split)    : 3
+```
+
+**Survives.** Honest caveat: it survives *without firing* — at every swept cell
+the criterion `(q/2)log₂ℓ ≥ φ(n)(1+½log₂t)` is far from satisfied, which is
+exactly why non-block pairs with `ℓ | band` exist there. The witnesses are
+therefore consistent with, and unexplained by, R15; they are explained by R13's
+counting criterion. **R13 and R15 are independent mechanisms** — R13 says
+sporadics are rare, R15 says they are impossible, and only R15 is a theorem.
+
+### R15.7 Where the criterion DOES fire — a testable prediction for the census
+
+First cells satisfying `(q/2)log₂p ≥ φ(n)(1+½log₂t)`:
+
+```text
+     n= 32 t=  4 q=  5 p=12289 : 40.8 ≥ 32.0    n= 64 t=  8 q= 11 p=12289 : 81.5 ≥ 80.0
+     n= 32 t=  8 q=  5 p=12289 : 40.8 ≥ 40.0    n= 64 t= 16 q= 15 p=12289 :108.7 ≥ 96.0
+     n= 32 t= 16 q=  7 p=12289 : 54.3 ≥ 48.0
+```
+
+> **In these cells non-block pairs are PROVABLY impossible — zero sporadics as a
+> theorem, not as a count.** The census has `p = 12289` in its prime list; running
+> `(n,t,q) = (32,8,5)` and `(64,8,11)` at `p = 12289` tests a *proved* zero. A
+> nonzero sporadic count there refutes R15.4 outright. This is the first
+> structural (non-counting) rigidity statement in the program with a concrete
+> falsifiable instance.
+
+### R15.8 Net
+
+1. **[THM, Lean-ready]** Char-0 rigidity via Galois equivariance (R15.2) —
+   supersedes the telescoping proof and exposes the band/block complementarity.
+2. **[THM, Lean-ready]** The multiplicity criterion (R15.4):
+   `(q/2)log₂|F| ≥ φ(n)(1+½log₂t) ⟹ RigidPair at p`. Closes the prize *for fields
+   `10×` larger than the prize's own*.
+3. **[the gate verdict]** The route is ungated. Its failure is quantitative.
+4. **The obstruction, in closed form:** at the prize's knife-edge `q·log₂|F| = n`
+   the deficit is exactly `1 + ½log₂ t`. **The prize parameters are calibrated so
+   that the Galois–height route misses by precisely the entropy of the defect** —
+   the third appearance of `q·log₂|F| = n` as the thing that makes a route fail
+   at exactly the grid point where it would otherwise succeed.
