@@ -5185,6 +5185,16 @@
       "null": "the radius revision to 520191 is DERIV and needs adjudication against ABF26's exact MCA definition; harith_line is unproved and not implied by harith",
       "why_closed": "MCA normal form established; the open input is isolated and named (harith_line)",
       "edges": []
+    },
+    "MCA.SEPARATE.RADII.VERBATIM": {
+      "id": "MCA.SEPARATE.RADII.VERBATIM",
+      "statement": "THE TWO GRAND CHALLENGES HAVE SEPARATE RADII, VERBATIM (2026-680.pdf page 5, both boxes read directly after poppler install; scanner's convergent secondary evidence — Challenges.lean's independent Props, primer_approach_680.md's explicit disclaimer — confirmed): each box independently asks to 'determine the largest δ*_C' for its own quantity (ε_mca ≤ ε* vs |Λ| ≤ ε*·|F|), the LIST box inheriting only the code SETUP from the MCA box; and the paper poses identification as its own open problem ('one might hope... both our grand challenges collapse to one. While this is currently an open problem...' — their §5, with known implications losing a double-Johnson radius). CONSEQUENCE: R18 reclassified UPWARD, not downgraded — its ledger shift is (i) the program's conjectured answer to the SECOND challenge, δ*_mca = 520191/2^20 (one grid step below the list conjecture, far above Johnson ≈ 0.293 at ρ = 1/2, one step short of capacity — exactly the regime the paper's Table 1 leaves open), and (ii) a CONDITIONAL ANSWER TO THE PAPER'S §5 QUESTION: no collapse, but the gap is exactly ONE GRID STEP at rate 1/2 (annealed step log2((n−j)/j) + 256 = 256.02 = the normalization gap log2|F| by construction) — far tighter than the double-Johnson loss of known implications. Same conditionality as the list side (annealed + rigidity; harith_line named for the line-side max-vs-mean); the FoldCoupling keystone (gamma_unique_of_foldGamma_eq) is the already-proved injectivity MCA needs",
+      "status": "DERIV",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R18.6",
+      "object": "delta_star",
+      "track": "census",
+      "edges": []
     }
   }
 }

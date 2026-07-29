@@ -4783,3 +4783,34 @@ third is arithmetic. **~120 lines, and it gives MCA its `prize_of_pairSep`.**
    margin. The full prize's `δ*_C` is `520191/2^20`.**
 5. **Item 4, honestly: two statements, not one.** `harith_line` is named, is not
    implied by `harith`, and is now the MCA side's single open input.
+
+### R18.6 The verbatim adjudication: separate radii, and R18 answers the paper's §5 question (2026-07-29)
+
+The MCA and LIST boxes on page 5 of 2026/680, now read directly from the
+PDF (poppler installed; scanner's convergent secondary evidence
+confirmed): each challenge independently asks to "determine the largest
+δ*_C" for ITS OWN quantity — ε_mca(C, δ*_C) ≤ ε* for MCA,
+|Λ(C^{≡m}, δ*_C)| ≤ ε*·|F| for LIST — with the LIST box's "as in the
+grand MCA challenge" inheriting only the code setup. And the paper poses
+the identification as ITS OWN open problem: "One might hope that in the
+cases of interest to us, a good list decoding bound implies a good MCA
+bound, so that both our grand challenges collapse to one. While this is
+currently an open problem, some connections between these two notions
+are known and presented in Section 5."
+
+**Consequence — R18 reclassified, upward.** R18's ledger shift is not a
+revision of the list-side δ* (there is no joint radius to revise); it is
+(i) the program's CONJECTURED ANSWER TO THE SECOND CHALLENGE:
+δ*_mca = 520191/2^20, one grid step below the list-side conjecture,
+far above the Johnson radius (≈ 0.293 at ρ = 1/2) and one step short of
+capacity — squarely in the regime the paper's Table 1 leaves open; and
+(ii) a CONDITIONAL ANSWER TO THE PAPER'S §5 QUESTION: the two challenges
+do NOT collapse — at ρ = 1/2 they differ by exactly one grid step,
+because the annealed grid step log₂((n−j)/j) + 256 ≈ 256.02 equals the
+challenges' normalization gap log₂|F| = 256 by construction. The
+"double Johnson loss" the paper's §5 records for known implications is,
+on the annealed ledger, actually a SINGLE GRID STEP at rate ½ — a much
+tighter relationship than the known implications suggest. Both (i) and
+(ii) are conditional on the same mechanism as the list side (annealed +
+rigidity; harith_line for the max-vs-mean gap) — statuses unchanged, but
+the object they attach to is now correct.

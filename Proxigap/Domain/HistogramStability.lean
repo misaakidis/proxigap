@@ -209,6 +209,12 @@ theorem sepRes_ne_zero {n : ℕ} (hn : 0 < n) {f : Polynomial ℤ}
   rw [hmm, sepRes] at *
   simp [h0]
 
+/-- The defining equation, kept as a lemma because `sepRes` is sealed below.
+Consumers that need the *resultant* structure — the product formula over the
+primitive roots, say — go through this. -/
+theorem sepRes_def (n : ℕ) (f : Polynomial ℤ) :
+    sepRes n f = (cyclotomic n ℤ).resultant f (Nat.totient n) f.natDegree := rfl
+
 attribute [irreducible] sepRes
 
 /-- **The explicit separation.**  A prime above `|Res(Φ_n, f)|` cannot kill `f`
