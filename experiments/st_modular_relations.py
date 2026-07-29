@@ -930,7 +930,8 @@ def run_weil_extension(n, state):
     for m in ms:
         for d in ds:
             predicted = q_binomial_at_root(n, m, d)
-            direct = csp_direct_count(n, m, d) if n <= 32 else None
+            # brute force is O(C(n,m)*m) -- C(32,16)=601M would hang; cap it
+            direct = csp_direct_count(n, m, d) if comb(n, m) <= 500_000 else None
             ok = (direct == predicted) if direct is not None else None
             csp_results.append(dict(m=m, d=d, predicted=predicted, direct=direct, ok=ok))
             if ok is False:

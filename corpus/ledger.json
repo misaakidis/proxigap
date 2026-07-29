@@ -4960,6 +4960,28 @@
       "track": "rigidity",
       "spine": true,
       "edges": []
+    },
+    "ST.WEIL.CENTRAL.MEASURED": {
+      "id": "ST.WEIL.CENTRAL.MEASURED",
+      "statement": "THE FINITE MODULAR STRUCTURE IS REAL AND ITS ANOMALY IS IN CLOSED FORM (experiments/st_modular_relations.py, exact arithmetic in Z[X]/(X^{n/2}+1) and Z[zeta_2n], n=16 and 32): with the LINEAR twist, ⟨S,T⟩ is exactly Heisenberg-Weyl (S² = n·J, S⁴ = n²·I exact; (ST)³ proportional to nothing — predicted, confirmed, no SL₂ quotient); with the QUADRATIC twist T_quad = diag(τ^{j²}), τ primitive 2n-th root, the exact relation is (S·T_quad)³ = c·I with anomaly scalar c = n·√(n/2)·(1+i) — verified by exact ring-coefficient equality at both n, orchestrator re-verified the closed form (|c| = 64 at n=16, 128√2 at n=32). This is the metaplectic/Gauss-sum fingerprint of the 2-power domain, measured. HONEST NEGATIVES recorded: (i) raw crystal-atom indicators and the quadratic-residue gas vector are NOT individual S-eigenvectors — support-size separation holds (crystal → support E, gas → dense) but theta-eigenvector status needs Gauss-sum linear combinations, unresolved; (ii) the isotypic decomposition of count vectors (the finite Zhu question) remains open. Bonus: Reiner-Stanton-White cyclic sieving confirmed 22/22 on census counts. Consequence for the Rademacher program: the syndrome space DOES carry an exact finite metaplectic action with computable anomaly — the organization R9 found missing exists at the level of the SPACE; whether the COUNTING function transforms finitely is now a well-posed question about Gauss-sum combinations",
+      "status": "MEASURED",
+      "home": "experiments/st_modular_relations.py",
+      "home_anchor": "T_quad",
+      "object": "Lambda_max",
+      "track": "census",
+      "emp_flag": true,
+      "edges": []
+    },
+    "TWOBRANCH.FIBRE.LAW.MEASURED": {
+      "id": "TWOBRANCH.FIBRE.LAW.MEASURED",
+      "statement": "THE TWO-BRANCH FIBRE LAW CONFIRMED AT THE FIRST DECIDING CELL (n=32, q=1, t=4, p=12289 — the first cell with j = ⌊t/D⌋ = 2, where Pascal no longer collapses the branches): Λ_max = 120 = C(16,2) EXACTLY, achieved at the zero-syndrome fibre with all 120 members verified pure unions of D=2 blocks; max non-pure-block fibre = 21, far under the anchored ceiling C(15,2) = 105. Confirms R12.6's resolution: pure-block fibres obey C(B,j) (hpart fails, no decrement), anchored fibres obey C(B−1,j); the census '+1' was the Pascal coincidence at j=1, and NO non-rigid member exists. The prize sits on the anchored branch: no pure-block fibre exists at its radius (no_crystal_prize_radius, m̄/D = 63.5). Also in the same wrap: pairSep sweep over all 350 stored sporadic witnesses — 261/350 provably isolated to their observed prime, 89/350 bounded-eligible (pairSep necessary-not-sufficient: extreme witness with gcd divisible by 257·641·769·3457 spot-checked to collide only at 641), 0 anomalies",
+      "status": "MEASURED",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R12.7",
+      "object": "Lambda_max",
+      "track": "census",
+      "emp_flag": true,
+      "edges": []
     }
   }
 }

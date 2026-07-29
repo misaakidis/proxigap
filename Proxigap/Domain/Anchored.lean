@@ -131,6 +131,126 @@ theorem eq_of_fullBlocks_eq {blk : α → ι} {L M M' : Finset α} (hM : M ⊆ L
     exact haN' ((Finset.mem_filter.mp hmem).2 a (hN haN) rfl)
   exact Finset.Subset.antisymm (key M M' hM hrig.1 h) (key M' M hM' hrig.2 h.symm)
 
+/-- `M` is a **pure block union**: it contains, with each point, that point's
+whole block. -/
+def IsPureBlockUnion (blk : α → ι) (L M : Finset α) : Prop :=
+  ∀ a ∈ M, ∀ b ∈ L, blk b = blk a → b ∈ M
+
+/-- **A block that is partial in one member is full in no member.**  If `a ∈ M`
+and `b ∉ M` share a block, then `b ∈ M'` would put `b ∈ M' ∖ M`, whose saturation
+drags `a` into `M' ∖ M` too — contradicting `a ∈ M`. -/
+theorem not_mem_fullBlocks_of_partial {blk : α → ι} {L M M' : Finset α} (hM : M ⊆ L)
+    (hrig : RigidPair blk L M M') {a b : α} (ha : a ∈ M) (hb : b ∈ L)
+    (hab : blk b = blk a) (hbM : b ∉ M) :
+    blk a ∉ fullBlocks blk L M' := by
+  intro hfull
+  have hbM' : b ∈ M' := (Finset.mem_filter.mp hfull).2 b hb hab
+  have hbd : b ∈ M' \ M := Finset.mem_sdiff.mpr ⟨hbM', hbM⟩
+  have had : a ∈ M' \ M := hrig.2 b hb a (hM ha) hab hbd
+  exact (Finset.mem_sdiff.mp had).2 ha
+
+/-! ### Blockwise comparison of two rigid members -/
+
+/-- A block full in `M` meets `M` in the whole block. -/
+theorem filter_eq_of_mem_fullBlocks {blk : α → ι} {L M : Finset α} (hM : M ⊆ L) {i : ι}
+    (hi : i ∈ fullBlocks blk L M) :
+    M.filter (fun a => blk a = i) = L.filter (fun a => blk a = i) := by
+  refine Finset.Subset.antisymm (fun a ha => ?_) (fun a ha => ?_)
+  · exact Finset.mem_filter.mpr ⟨hM (Finset.mem_filter.mp ha).1, (Finset.mem_filter.mp ha).2⟩
+  · exact Finset.mem_filter.mpr
+      ⟨(Finset.mem_filter.mp hi).2 a (Finset.mem_filter.mp ha).1 (Finset.mem_filter.mp ha).2,
+        (Finset.mem_filter.mp ha).2⟩
+
+/-- A block full in `M'` but not in `M` misses `M` entirely. -/
+theorem filter_eq_empty_of_full_of_not_full {blk : α → ι} {L M M' : Finset α} (hM : M ⊆ L)
+    (hrig : RigidPair blk L M M') {i : ι} (hi' : i ∈ fullBlocks blk L M')
+    (hi : i ∉ fullBlocks blk L M) :
+    M.filter (fun a => blk a = i) = ∅ := by
+  have hex : ∃ a ∈ L, blk a = i ∧ a ∉ M := by
+    by_contra hcon
+    refine hi (Finset.mem_filter.mpr ⟨(Finset.mem_filter.mp hi').1, fun a haL hai => ?_⟩)
+    by_contra haM
+    exact hcon ⟨a, haL, hai, haM⟩
+  obtain ⟨a, haL, hai, haM⟩ := hex
+  have haM' : a ∈ M' := (Finset.mem_filter.mp hi').2 a haL hai
+  have had : a ∈ M' \ M := Finset.mem_sdiff.mpr ⟨haM', haM⟩
+  refine Finset.eq_empty_of_forall_notMem fun b hb => ?_
+  have hbM : b ∈ M := (Finset.mem_filter.mp hb).1
+  have hbi : blk b = i := (Finset.mem_filter.mp hb).2
+  have hbd : b ∈ M' \ M := hrig.2 a haL b (hM hbM) (hai.trans hbi.symm) had
+  exact (Finset.mem_sdiff.mp hbd).2 hbM
+
+/-- Blocks full in neither member are met identically by both. -/
+theorem filter_eq_of_not_full {blk : α → ι} {L M M' : Finset α} (hM : M ⊆ L) (hM' : M' ⊆ L)
+    (hrig : RigidPair blk L M M') {i : ι} (hi : i ∉ fullBlocks blk L M)
+    (hi' : i ∉ fullBlocks blk L M') :
+    M.filter (fun a => blk a = i) = M'.filter (fun a => blk a = i) := by
+  have key : ∀ (N N' : Finset α), N ⊆ L → IsBlockUnion blk L (N \ N') →
+      i ∉ fullBlocks blk L N →
+      N.filter (fun a => blk a = i) ⊆ N'.filter (fun a => blk a = i) := by
+    intro N N' hN hsat hiN a ha
+    have haN : a ∈ N := (Finset.mem_filter.mp ha).1
+    have hai : blk a = i := (Finset.mem_filter.mp ha).2
+    refine Finset.mem_filter.mpr ⟨?_, hai⟩
+    by_contra haN'
+    refine hiN (Finset.mem_filter.mpr
+      ⟨hai ▸ Finset.mem_image_of_mem _ (hN haN), fun b hb hbi => ?_⟩)
+    have hbd : b ∈ N \ N' :=
+      hsat a (hN haN) b hb (hai.trans hbi.symm) (Finset.mem_sdiff.mpr ⟨haN, haN'⟩)
+    exact (Finset.mem_sdiff.mp hbd).1
+  exact Finset.Subset.antisymm (key M M' hM hrig.1 hi) (key M' M hM' hrig.2 hi')
+
+/-- **The number of full blocks is constant on a fibre.**  Members agree on every
+block full in neither, blocks full in exactly one are full-vs-empty, and
+`|M| = |M'|` forces the two flip counts to match. -/
+theorem card_fullBlocks_eq {blk : α → ι} {L M M' : Finset α} (hM : M ⊆ L) (hM' : M' ⊆ L)
+    (hrig : RigidPair blk L M M') (hcard : M.card = M'.card) {D : ℕ} (hD0 : 0 < D)
+    (hD : ∀ i ∈ L.image blk, (L.filter (fun a => blk a = i)).card = D) :
+    (fullBlocks blk L M).card = (fullBlocks blk L M').card := by
+  classical
+  set I := L.image blk with hI
+  set Fm := fullBlocks blk L M with hFm
+  set Fm' := fullBlocks blk L M' with hFm'
+  set R := (I \ Fm) \ Fm' with hR
+  have hFmI : Fm ⊆ I := fullBlocks_subset blk L M
+  have hFm'I : Fm' ⊆ I := fullBlocks_subset blk L M'
+  -- the common remainder set is symmetric in `M` and `M'`
+  have hRsymm : R = (I \ Fm') \ Fm := by
+    rw [hR, Finset.sdiff_sdiff_comm]
+  -- a decomposition of the cardinality of a member
+  have decomp : ∀ (N N' : Finset α) (FN FN' : Finset ι), N ⊆ L → N' ⊆ L →
+      RigidPair blk L N N' → FN = fullBlocks blk L N → FN' = fullBlocks blk L N' →
+      N.card = FN.card * D + ∑ i ∈ (I \ FN) \ FN', (N.filter (fun a => blk a = i)).card := by
+    intro N N' FN FN' hN hN' hr hFN hFN'
+    have hsum : N.card = ∑ i ∈ I, (N.filter (fun a => blk a = i)).card :=
+      Finset.card_eq_sum_card_fiberwise (fun a ha => Finset.mem_image_of_mem _ (hN ha))
+    have hFNI : FN ⊆ I := hFN ▸ fullBlocks_subset blk L N
+    have e1 : ∑ i ∈ FN, (N.filter (fun a => blk a = i)).card = FN.card * D := by
+      rw [Finset.sum_congr rfl (fun i hi => by
+        rw [filter_eq_of_mem_fullBlocks hN (hFN ▸ hi), hD i (hFNI hi)]),
+        Finset.sum_const, smul_eq_mul]
+    have e2 : ∑ i ∈ I \ FN, (N.filter (fun a => blk a = i)).card
+        = ∑ i ∈ (I \ FN) \ FN', (N.filter (fun a => blk a = i)).card := by
+      refine (Finset.sum_subset Finset.sdiff_subset ?_).symm
+      intro i hi hiR
+      have hi' : i ∈ FN' := by
+        by_contra h
+        exact hiR (Finset.mem_sdiff.mpr ⟨hi, h⟩)
+      rw [filter_eq_empty_of_full_of_not_full hN hr (hFN' ▸ hi')
+        (fun h => (Finset.mem_sdiff.mp hi).2 (hFN ▸ h)), Finset.card_empty]
+    rw [hsum, ← Finset.sum_sdiff hFNI, e2, e1, add_comm]
+  have hMd := decomp M M' Fm Fm' hM hM' hrig hFm hFm'
+  have hM'd := decomp M' M Fm' Fm hM' hM hrig.symm hFm' hFm
+  rw [← hRsymm] at hM'd
+  have hRe : ∑ i ∈ R, (M.filter (fun a => blk a = i)).card
+      = ∑ i ∈ R, (M'.filter (fun a => blk a = i)).card := by
+    refine Finset.sum_congr rfl fun i hi => ?_
+    have hiFm : i ∉ Fm := (Finset.mem_sdiff.mp (Finset.mem_sdiff.mp hi).1).2
+    have hiFm' : i ∉ Fm' := (Finset.mem_sdiff.mp hi).2
+    rw [filter_eq_of_not_full hM hM' hrig (hFm ▸ hiFm) (hFm' ▸ hiFm')]
+  rw [hMd, hRe, ← hM'd] at hcard
+  exact Nat.eq_of_mul_eq_mul_right hD0 (by omega)
+
 /-! ## 2. The ceiling -/
 
 /-- **THE ANCHORED CEILING.**  A fibre on which rigidity holds injects into the

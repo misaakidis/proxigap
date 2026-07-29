@@ -3798,3 +3798,48 @@ favor**: `m̄/D = 63.5` is non-integer, so no pure-block fibre exists there
 anchored `C(127,64)` branch applies. The remaining Finset bookkeeping
 (`hj`: j constant on a fibre; the two-branch statement replacing `hpart`)
 is formalizer round 2.
+
+### R12.7 The builder's consolidated wrap: Weil relation exact, sweep clean, branch law confirmed (2026-07-29)
+
+**(a) S/T verdict — the finite modular structure is REAL, with the
+metaplectic anomaly measured in closed form.** With the linear twist,
+⟨S, T⟩ confirms Heisenberg–Weyl exactly as predicted (S² = n·J and
+S⁴ = n²·I exact in the true minimal ring; (ST)³ proportional to nothing —
+the expected no-SL₂ signature). With the QUADRATIC twist (τ a primitive
+2n-th root): T_quad^n = diag((−1)^j) exact, and the true relation is
+**(S·T_quad)³ = c·I — an exact hit at both n = 16 and n = 32, with the
+anomaly scalar c = n·√(n/2)·(1+i) confirmed by exact ring-coefficient
+equality** (orchestrator re-verified the closed form: |c| = 64 and
+128√2 = 181.019 at n = 16, 32). The centre is order-3-central to the
+IDENTITY, not to S² — the metaplectic/Gauss-sum fingerprint, measured not
+rounded. Honest negative: raw crystal indicators are NOT individual
+S-eigenvectors (support-size separation holds — crystal atoms map to
+support-E vectors, gas to dense — but true theta-eigenvector status needs
+Gauss-sum linear combinations; unresolved, not overclaimed). CSP bonus:
+100% exact (22/22 cells tested) — Reiner–Stanton–White confirmed on our
+census counts. Harness bug fixes recorded in-file (unreduced zero-tests;
+the classical-cousin N(z) is itself crystal-like under S — replaced by a
+quadratic-residue gas vector; CSP brute-force capped).
+
+**(b) pairSep certificate sweep, all 350 stored sporadic witnesses**:
+261/350 (75%) PROVABLY isolated to exactly their observed prime; 89/350
+carry extra odd primes in their gcd — checkable predictions, and pairSep
+is necessary-not-sufficient: the most extreme witness (gcd divisible by
+257·641·769·3457) was spot-checked to collide ONLY at its observed 641.
+0/350 anomalies. The gas verdict's large-p trend is now proven isolation
+for three quarters of the witness population and bounded eligibility for
+the rest.
+
+**(c) The deciding micro-cell (n=32, q=1, t=4, p=12289) — decisive.**
+Λ_max = 120 = C(16,2) EXACTLY, achieved at the zero-syndrome fibre with
+all 120 members verified pure unions of blocks; the max non-pure-block
+fibre is 21, far under the anchored ceiling 105. First j = 2 cell, clean
+separation, the two-branch law of R12.6 confirmed: pure-block fibres obey
+C(B,j), anchored fibres obey C(B−1,j) — and the prize sits on the
+anchored branch (no pure-block fibre at its radius, machine-checked).
+
+**(d) Honest undone**: v7_q2/q3_t4 still computing (genuine O(ΣL²)
+bottleneck, not a hang); the R13 predicted-collapse cell at n = 128 is
+infeasible by any sound method found (meet-in-the-middle still ~2^65; no
+provably-complete subfamily identified) — left undone rather than faked
+with sampling.
