@@ -352,3 +352,69 @@ shared this cause); (3) briefs give file:line pointers to committed
 conventions; (4) literature-retrieval discipline: before any external
 sweep, grep notes/ first — the corpus outran its own retrieval once and
 lost a lever for eleven rounds.
+
+## 12. Insights consolidated (2026-07-29, late session)
+
+**New theorems/identities from the seed discussions:**
+* `crystal_fraction_never_integral` [THM queued, verified 2×]: at rate ½,
+  d0(n/2−j) ∤ j for EVERY j ≥ 1 — perfect crystallinity is arithmetically
+  impossible at every radius; generalizes no_crystal_prize_radius; the
+  pure-block branch is empty everywhere. Found by asking the polymer-
+  crystallinity question and keeping only the arithmetic.
+* The termination identity: the bulk is syndrome-inert, the defect
+  carries the ENTIRE syndrome (psum_block_eq_zero) — hydrogen
+  termination, exactly; the ".5" in 63.5 IS the oddness of 127; the
+  defect is provably maximally amorphous (B′ = 1 internally).
+* The sliver constant = 16√π = √(256π): a Gaussian normalization at
+  variance B = L/2, NOT a sphere constant (Γ-cancellation no-go); the
+  correct topology is concentration of measure — the crystal is the
+  equator of the B-cube and the sliver is its Lévy–Milman concentration
+  value. Whatever proves harith computes √π to within the budget.
+* The syndrome is a partial CRT (RS at μ_n = polynomial CRT code; the
+  fibre = the lost-residue coset); harith = "the only ambiguity of the
+  partial encoding is the crystal."
+
+**The gravity dictionary, matured (DEEP, post-R26):** the prize is a
+PAGE-CURVE question about the INTERIOR — λ = 0/λ ≠ 0 = disconnected/
+connected saddles (measured: wormholes carry no crystal); the replica
+order 2^12.5–2^13.9 (three routes) = the Page transition; the sliver =
+the one-loop log correction (½·log-area scaling matched); mode 12 = the
+equivalence principle (killers archimedean-typical; structure purely
+p-adic); pairSep gcds = soft hair; the 89/350 = the information problem;
+R22's zones = exterior/atmosphere/interior with the prize 0.0023 inside;
+the ℤ[ζ₈] metaplectic anomaly = the framing anomaly c mod 8 [EXACT].
+
+**Standing guards adopted:** lattice-geometry analogies are vocabulary
+BY CONSTRUCTION (our crystal is a partition with S_B symmetry, not a
+geometry); the encoding determines which arguments can be stated (the
+Church principle — fullBlocks vs Λ_max); retractions must live in the
+ledger, not note prose; every constant states its quantifier.
+
+**The open code-CFT thread (Dymarsky–Shapere JHEP 03(2021)160 +
+Saidi–Sammani 2506.22088, scanner deep-read in flight):** their
+enumerator → Siegel theta → partition function dictionary is the
+literature-grade form of our S/T strand; their FAKE ENUMERATORS
+(LP-feasible non-codes, thousands at c ≤ 8) are the candidate structural
+explanation of R17.5's LP divergence; their bootstrap = our Delsarte LP
+PLUS modular-invariance constraints we never imposed — a strictly
+stronger LP with existing n ≤ 32 numerics; their code-averaging
+holography = our annealed model in CFT dress (individual-vs-average =
+quenched/annealed = the prize); honest scope gap flagged: they are
+binary self-dual, we are isodual RS over 2^256 — what breaks without
+self-duality decides transfer vs analogy.
+
+**Live surface after this stretch (supersedes §10's ranking):**
+1. NormBound completion (Parseval + AM-GM, mechanical residue) →
+   beyond-Johnson fibre ceiling rigidity-free at (0.4592, 256); then
+   R24's layer sum → the unconditional beyond-Johnson LIST theorem —
+   the program's publishable standalone result, two lemmas from done.
+2. The bootstrap LP (modular constraints added to Delsarte) — the one
+   LP variant not yet priced, with literature numerics to calibrate.
+3. R25 adversarial refutation search (the never-run measurement harith
+   is actually about) + the banked (512, 2) minimal-deficit instance.
+4. The isotypic/finite-Zhu decomposition (corrected-τ harness re-run,
+   theta-eigenbasis projection of count vectors) — still the one
+   unpriced frame, now with the code-CFT literature as its backbone.
+5. harith itself: 70/35/8 odds (reasoner); the realistic best outcomes
+   remain the beyond-Johnson theorem and the complete machine-checked
+   map — both worth having; neither is the prize.
