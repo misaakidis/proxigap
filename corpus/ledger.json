@@ -5874,6 +5874,15 @@
           "kind": "needs"
         }
       ]
+    },
+    "BULK.ZERO.LOCUS.THM": {
+      "id": "BULK.ZERO.LOCUS.THM",
+      "statement": "The bulk/radial Hamiltonian's zero locus is characterized (machine-checked): bulkHamiltonian_eq_card_bothDisagree identifies BulkHamiltonian D hv f c with the number of antipodal fibres where f and c disagree at BOTH points, and bulkHamiltonian_eq_zero_iff gives BulkHamiltonian = 0 iff every antipodal fibre contains at least one agreement. Completes the open item from the #73 review of Proxigap/univ (the corrected statement — the parallel agent's original sketch was backwards). Root build green at 3380 jobs; axioms [propext, Classical.choice, Quot.sound].",
+      "status": "THM",
+      "home": "Proxigap/univ/Bulk.lean",
+      "home_anchor": "theorem bulkHamiltonian_eq_zero_iff",
+      "note": "Proved by the third formalizer instance (opus) across API-outage interruptions; final gate (root lake build unpiped, 3380 jobs, exit 0) and axiom check run by the orchestrator. Physics reading: the fold step is lossless exactly when the boundary pair never doubly-disagrees on a fibre — the bulk energy counts doubly-disagreeing fibres, nothing else.",
+      "edges": []
     }
   }
 }
