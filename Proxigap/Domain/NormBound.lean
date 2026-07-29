@@ -111,13 +111,13 @@ theorem sepRes_cast_complex_eq_prod {n : ℕ} (hn : 0 < n) (f : Polynomial ℤ) 
   rw [natDegree_X_sub_C]
   exact hone u
 
-/-- **THE CONSUMABLE FORM.**  Any bound on the product of complex absolute values
-is a bound on the integer `|sepRes n f|`.  All the resultant machinery is
-discharged here; what a caller must still supply is one analytic inequality about
-`∏ ‖f(u)‖`, with no algebra in it. -/
-theorem natAbs_sepRes_le_of_prod_le {n : ℕ} (hn : 0 < n) (f : Polynomial ℤ) {C : ℝ}
-    (h : ∏ u ∈ primitiveRoots n ℂ, ‖Polynomial.eval u (f.map (Int.castRingHom ℂ))‖ ≤ C) :
-    ((sepRes n f).natAbs : ℝ) ≤ C := by
+/-- **THE ABSOLUTE-VALUE IDENTITY.**  `|sepRes n f|` *is* the product of the
+complex absolute values over the primitive roots — the equality behind the
+consumable form, isolated because the squared version (`NormBound`'s step 3)
+needs it as an equality, not an inequality. -/
+theorem natAbs_sepRes_eq_prod_norm {n : ℕ} (hn : 0 < n) (f : Polynomial ℤ) :
+    ((sepRes n f).natAbs : ℝ)
+      = ∏ u ∈ primitiveRoots n ℂ, ‖Polynomial.eval u (f.map (Int.castRingHom ℂ))‖ := by
   classical
   have hkey : ‖((sepRes n f : ℤ) : ℂ)‖
       = ∏ u ∈ primitiveRoots n ℂ, ‖Polynomial.eval u (f.map (Int.castRingHom ℂ))‖ := by
@@ -127,7 +127,15 @@ theorem natAbs_sepRes_le_of_prod_le {n : ℕ} (hn : 0 < n) (f : Polynomial ℤ) 
       Complex.norm_real, Real.norm_eq_abs, ← Int.cast_abs, Int.abs_eq_natAbs]
     simp
   rw [← hnorm, hkey]
-  exact h
+
+/-- **THE CONSUMABLE FORM.**  Any bound on the product of complex absolute values
+is a bound on the integer `|sepRes n f|`.  All the resultant machinery is
+discharged here; what a caller must still supply is one analytic inequality about
+`∏ ‖f(u)‖`, with no algebra in it. -/
+theorem natAbs_sepRes_le_of_prod_le {n : ℕ} (hn : 0 < n) (f : Polynomial ℤ) {C : ℝ}
+    (h : ∏ u ∈ primitiveRoots n ℂ, ‖Polynomial.eval u (f.map (Int.castRingHom ℂ))‖ ≤ C) :
+    ((sepRes n f).natAbs : ℝ) ≤ C := by
+  rw [natAbs_sepRes_eq_prod_norm hn f]; exact h
 
 /-! ## The orthogonality kernel over `ℂ`
 
