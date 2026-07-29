@@ -3533,3 +3533,55 @@ cyclotomic invariant, it reproduces `ClassCeiling`'s formula with the class
 restriction *removed*, it explains `δ*_C` as a 2-adic jump in `d0(q)`, and it
 reduces the prize to a single statement: **PTE-order-`q` rigidity mod `p`, with
 `28.4×` of slack.**
+
+### R12.5 The census verdict (2026-07-29) — first direct evidence FOR the gas ceiling
+
+Consolidated verdict of the PTE-pair census (v5 complete, v6 complete, v7
+partial: q1 done, q2/q3 still computing; primes 97/193/257/641, spot-checks
+at 449/577/12289). Corpus: `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`.
+
+**(a) The anchored formula, with the +1, is EXACT in every clean cell.**
+The zero-syndrome bucket always contains precisely the `B = n/D` pure-block
+subsets (12/12 spot-checks, zero sporadics in the zero bucket), so the
+correct conditional ceiling is `Λ_max = C(B−1, ⌊t/D⌋) + 1` — and the
+measured `Λ_max` HITS it exactly in every cell except one. This upgrades
+R12's 11/11 validation to ~20/20 with the convention pinned. (One
+transcription slip in the builder's verdict table — v5_q3_t4 row said 4/4,
+checkpoint and independent arithmetic say 8/8 clean — verdict unaffected,
+checkpoint numbers are authoritative.)
+
+**(b) The single real excess fails all three mechanism tests.** v5_q2_t4
+at p=97: `Λ_max = 10` vs `8`, +2 carried by 62 sporadic pairs at a
+non-block argmax. It (i) dies by p=193 and stays dead through p=12289
+(empirical trend — NOT adjudicated by `histBound`, whose crude explicit
+form 2^48 is far above all tested primes); (ii) quotients to dust under
+the full `AGL(1, ℤ/32)` (order 512): 31 orbits of size exactly 2, the
+trivial swap — no hidden operator among twist/Galois/reflection; (iii) is
+0/62 homometric — no factor-swap mechanism, all pairs band-limited-only
+accidents (orchestrator-verified on a sampled pair: syndromes equal mod
+97, char-0 differences nonzero, difference multisets unequal). Three
+independent diagnostics, one conclusion: **accidental low-p gas.**
+
+**(c) The annealed model is an unbiased noisy heuristic** — z-scores
+scatter −14..+12 with no systematic sign across 20 cells. It prices means;
+it does not see the lattice; both facts as expected.
+
+**(d) The Frenkel knee is NOT ratio-law.** The sporadic-fraction crossover
+at fixed t is real (0.9999 → 0 across q at v5, t=8, endpoint q = t−1
+Newton-forced) but the deciding cell v6_q3_t4 (also q = t−1!) stays at
+0.99 sporadic — same ratio, different D, opposite behavior. Fold-rate law
+(knee at q/t = 1/2) FALSIFIED; join-threshold law (d0(q) = 2q) consistent.
+**Open puzzle for the theory side**: q = t−1 collapses sporadics
+completely at (n=32, t=8) and not at all at (n=64, t=4), though Newton
+forces e₁..e_{t−1} in both — and the naive norm-size story predicts the
+opposite ordering (more roots = bigger norms = more accidents, yet the
+big-t cell is the clean one). Something structural — B, or n/t — controls
+the collapse, and whatever it is, it is a piece of the rigidity mechanism.
+
+**Standing:** by the census-request contract, *no excess = first direct
+evidence for the gas ceiling*. That is the outcome, at every tested scale,
+modulo the two v7 cells still computing. The mod-p PTE rigidity statement
+(§R12.3) remains THE statement; the census now backs it with a clean
+sweep, a pinned convention, three independent null diagnostics on the only
+candidate counterexample, and one new structural puzzle whose answer would
+be mechanism-grade information.

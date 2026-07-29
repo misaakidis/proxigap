@@ -4858,6 +4858,44 @@
           "under": "item 3 of the ranked live surface (histogram stability) is now delivered in existential-bound form"
         }
       ]
+    },
+    "CENSUS.GAS.VERDICT": {
+      "id": "CENSUS.GAS.VERDICT",
+      "statement": "CONSOLIDATED PTE-PAIR-CENSUS VERDICT (v5 complete, v6 complete, v7 partial; primes 97/193/257/641 + spot-checks 449/577/12289): (1) the +1 convention is CONFIRMED exactly — the zero-syndrome bucket always contains precisely the B = n/D pure-block subsets (12/12 spot-checked cells, zero sporadics in the zero bucket), so the anchored ceiling is Lambda_max = C(B-1, floor(t/D)) + 1, and every clean cell HITS it exactly; (2) the ONLY real structural excess in the entire sweep is v5_q2_t4 at p=97 (+2 in Lambda_max, carried by 62 sporadic pairs at a non-block argmax), and it fails all three mechanism tests: dies by p=193 and stays dead through p=12289 (empirical trend, NOT adjudicated by histBound per the scope caveat), quotients to dust under the full affine group AGL(1,Z/32) of order 512 (31 orbits of size exactly 2 = the trivial swap), and is 0/62 homometric (difference multisets all distinct, no reflections) — accidental low-p gas by all three independent diagnostics; (3) annealed z-scores scatter symmetrically (-14..+12) with no systematic sign — the annealed model is an unbiased noisy heuristic. FIRST DIRECT EVIDENCE FOR THE GAS CEILING at these scales. Orchestrator-verified: one sampled witness pair reproduced (syndromes equal mod 97, char-0 differences nonzero, difference multisets unequal); +1 arithmetic reproduced across 7 cells against the CHECKPOINT (one transcription slip in the verdict table's v5_q3_t4 row — checkpoint says 8/8 clean, table said 4/4 — verdict unaffected)",
+      "status": "MEASURED",
+      "home": "experiments/pte_pair_census.py",
+      "home_anchor": "r12",
+      "object": "Lambda_max",
+      "track": "census",
+      "emp_flag": true,
+      "note": "v7_q2/q3_t4 still computing (pure-Python O(sum L^2) bottleneck at n=128, avg fibre 161); to be appended. Scope: empirical for p in tested range; proven scope awaits the per-instance norm bound (formalizer round in flight)",
+      "edges": [
+        {
+          "to": "R12.ANCHOR.EXACT.RIGIDITY",
+          "kind": "measures"
+        },
+        {
+          "to": "HISTOGRAM.STABILITY.THM",
+          "kind": "needs",
+          "under": "proven scope for the large-p trend requires the per-instance norm bound"
+        }
+      ]
+    },
+    "FRENKEL.KNEE.JOIN.NOT.RATIO": {
+      "id": "FRENKEL.KNEE.JOIN.NOT.RATIO",
+      "statement": "FRENKEL-LINE DECIDING CELL: the sporadic-fraction crossover in (q,t) is NOT scale-invariant in the ratio q/t — the fold-rate law (knee at q/t = 1/2) is FALSIFIED. Measured: at v5 t=8 the fraction falls 0.9999 (q=4) to 0.99/0.89 (q=5) to exactly 0 (q=7=t-1, both primes, Newton-forced endpoint); but the deciding cell v6_q3_t4 (q=3=t-1, SAME maximal-order condition, D=4) shows 0.994/0.988 — still near-total sporadic gas, and v5_q3_t4 (same q,t at n=32) shows 0.93/0.53. Same ratio q/t=0.75, wildly different fractions: the knee location depends on the absolute block scale D, matching the join-threshold law d0(q)=2q (d0(3)=4 &lt; 6 = not yet at threshold = still gas) and not the ratio law. OPEN PUZZLE flagged: why does q=t-1 collapse sporadics COMPLETELY at (n=32, t=8, D=8) but not at all at (n=64, t=4, D=4) — Newton forces e_1..e_{t-1} identically in both; the difference must be the per-instance norm scale (larger t = more roots of unity = bigger norms should mean MORE char-p accidents, yet t=8 is the clean one), so the naive norm-size story is backwards and something structural (block count B, or n/t) controls the collapse",
+      "status": "MEASURED",
+      "home": "Proxigap/Domain/DEEP.md",
+      "home_anchor": "Frenkel line",
+      "object": "Lambda_max",
+      "track": "census",
+      "emp_flag": true,
+      "edges": [
+        {
+          "to": "CENSUS.GAS.VERDICT",
+          "kind": "measures"
+        }
+      ]
     }
   }
 }

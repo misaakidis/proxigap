@@ -23,6 +23,8 @@ mindmap
         ■ MCA.SPIKE.CEILING
     census
       (unclustered)
+        ▨ CENSUS.GAS.VERDICT
+        ▨ FRENKEL.KNEE.JOIN.NOT.RATIO
         ■ HISTOGRAM.STABILITY.THM
     conjecture
       C1
@@ -153,7 +155,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HISTOGRAM.STABILITY.THM` | `Proxigap/Domain/HistogramStability.lean` | — |
+| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `experiments/pte_pair_census.py` | — |
 
 ### conjecture
 
