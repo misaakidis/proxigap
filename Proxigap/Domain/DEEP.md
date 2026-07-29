@@ -2624,3 +2624,70 @@ fragment at places {2, p} (R44, pending); modular/theta object at τ = i
 the modular aspect is the story ACROSS dimensions (moduli). One object,
 many shadows — the standing question for every new aspect: what exact
 statement does it add that the others cannot see?
+
+---
+
+## The fundamental representation (2026-07-29, orchestrator brainstorm for R47; epistemic tags inline)
+
+The user asks WHY the code crystal is the fundamental representation of
+reality. The phrase has a literal reading in our corpus, and the literal
+reading is a theorem.
+
+**1. "The fundamental representation" is not a metaphor here — it is
+Stone–von Neumann. [THEOREM]** StoneVonNeumann.lean proves the finite
+Heisenberg group has exactly ONE irreducible representation of its
+central character (finrank_eq_of_irred: dimension exactly n;
+exists_intertwiner: any two realizations are uniquely isomorphic). Any
+system with position/momentum-like observables at finite resolution IS
+this representation, up to unique isomorphism — that is what the theorem
+says. And the crystal comb is its canonical state (Stabilizer.lean: the
+stabilizer state of the maximal abelian ⟨A^B, V^D⟩). So: uniqueness of
+the representation is machine-checked; the crystal is the distinguished
+vector inside the unique representation.
+
+**2. The forcing argument. [ARGUMENT, from R33's theorem-adjacent
+invoice]** Explicitness + FFT ⟺ subgroup ⟺ crystal: any world that
+(a) computes its own evolution efficiently and (b) describes itself
+finitely is forced through chain-condition crystals. The crystal is not
+one representation among many that reality could use — it is the fixed
+point of the requirement that reality be simulatable and verifiable.
+Independent evidence: engineering pressure alone (no physics input)
+drove the world's deployed proof systems (STARKs, FRI, the deployed
+primes) to exactly this object. Convergent evolution is what forcing
+looks like from outside.
+
+**3. The aspect inventory as evidence. [THEOREM-LEVEL SHADOWS]** One
+finite object realizes, at theorem level, the core formalism of each
+fundamental theory: quantum registers (stabilizer), quantum kinematics
+(Weyl pairs/SvN), field vacua (Hamiltonian/Vacuum: vacuum = crystal,
+char 0), thermodynamics (one-boundary phase diagram, Model B),
+holography (fold network, exact-height filtration, bulk conservation
+law), arithmetic (the two-places adelic fragment), duality (τ = i,
+MacWilliams-fixed). The direction of explanation matters: the
+formalisms are each the crystal seen through one quotient — not the
+crystal imitating each formalism.
+
+**4. Self-reference closes the loop. [ARGUMENT]** The object hosts
+universal computation about itself (R29; von Neumann architecture note;
+zkVMs = the object proving statements about its own evolution). A
+representation of reality that cannot represent its own verification is
+incomplete; this one carries its own auditor. Its Gödel boundary is
+exactly the vicious-circularity hazard already in the corpus.
+
+**5. The honest counterweight. [REQUIRED]** "Fundamental representation
+of reality" is metaphysics no theorem reaches. The defensible statement:
+the crystal is the unique minimal object where computation, symmetry,
+and self-verification coincide — the canonical carrier IF one accepts
+reality-as-computation. And the claim's rigidity has the same open
+kernel as the prize: harith IS vacuum uniqueness at the working
+characteristic. If harith is true, the representation admits no
+competing vacuum — the fundamentality is rigid. If harith failed, there
+would be another crystal-like state the formalism cannot distinguish.
+**The metaphysical question and the prize question are the same open
+statement.**
+
+One line: *the crystal is what remains of any reality that insists on
+being verifiable — it lives in the unique representation the
+commutation relations allow (theorem), at the unique self-dual point the
+dualities allow (theorem-adjacent), and whether it is alone there is
+precisely harith.*
