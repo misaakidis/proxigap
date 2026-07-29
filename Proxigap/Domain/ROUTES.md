@@ -4240,3 +4240,24 @@ First cells satisfying `(q/2)log₂p ≥ φ(n)(1+½log₂t)`:
    that the Galois–height route misses by precisely the entropy of the defect** —
    the third appearance of `q·log₂|F| = n` as the thing that makes a route fail
    at exactly the grid point where it would otherwise succeed.
+
+### R15.5 The theorem test: CONFIRMED exactly (builder, 2026-07-29)
+
+R15.4's zero-sporadics prediction measured at the two feasible firing
+cells: (n=32, t=8, q=5, p=12289) — measured total 12 = crystal term
+exactly, sporadic 0; (n=32, t=4, q=5, p=12289) — 0 = 0, sporadic 0.
+Honest context: R13's annealed heuristic also predicts deep collapse at
+these cells (log₂A = −25, −38), so the frameworks agree rather than R15
+correcting R13 — the value is elevation from heuristic to theorem, and
+the theorem's first empirical contact is a clean hit. (n=64, t=8, q=11)
+runs in background (~5.6h, checkpointed); the two t=16 cells are
+honest-skipped as infeasible.
+
+Ladder-kernel round (experiments/ladder_kernel_theta.py): dim ker(a) = 2
+at n = 16 and 32; the kernel is EXACTLY S-invariant and diagonalizing S
+on it hits both theorem-forced eigenvalues ±√n exactly with
+integer-coefficient eigenvectors — the true finite-Gaussian/theta
+vectors, repairing the S/T round's isotypic negative (raw crystal atoms
+are NOT in ker(a); confirmed honest negative). Graded index probe:
+dim ker even − odd = 2 − 0 = 2, stable across n = 8, 16, 32, reported as
+a literal probe (a is not chiral in the parity splitting).

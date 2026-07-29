@@ -160,6 +160,22 @@ def cyc_eval_complex(a, n):
     return sum(float(c) * zeta ** k for k, c in enumerate(a))
 
 
+def exact_sqrt_n(n, half):
+    """sqrt(n) exactly in Z[zeta_n], for n = 2^v: v even -> 2^(v/2)
+    (rational); v odd -> 2^((v-1)/2) * sqrt(2), sqrt(2) = zeta_8+zeta_8^-1
+    (classical identity, zeta_8 = zeta_n^(n/8), needs 8|n -- true for
+    n=16,32)."""
+    v = n.bit_length() - 1
+    assert 2 ** v == n
+    if v % 2 == 0:
+        return cyc_from_int(half, 2 ** (v // 2))
+    assert n % 8 == 0
+    z8 = cyc_power_of_zeta(half, n, n // 8)
+    z8inv = cyc_power_of_zeta(half, n, -(n // 8))
+    sqrt2 = cyc_add(z8, z8inv)
+    return cyc_scale(sqrt2, 2 ** ((v - 1) // 2))
+
+
 # ============================================================
 # build the ladder operator a
 # ============================================================
@@ -228,8 +244,8 @@ def gaussian_kernel(M_in, dim, root_n, half):
 # tests
 # ============================================================
 
-def is_S_eigenvector(S, v, n, half):
-    """v: length-n list of cyc (Fraction) elements. Sv = lambda*v exact?"""
+def apply_S(S, v, n, half):
+    """v: length-n list of cyc (Fraction) elements. Returns S.v."""
     Sv = [cyc_zero(half) for _ in range(n)]
     for j in range(n):
         for k in range(n):
@@ -248,6 +264,12 @@ def is_S_eigenvector(S, v, n, half):
                 else:
                     sjk_folded[k2 - half] -= c
             Sv[j] = cyc_add(Sv[j], cyc_mul(sjk_folded, v[k], half))
+    return Sv
+
+
+def is_S_eigenvector(S, v, n, half):
+    """v: length-n list of cyc (Fraction) elements. Sv = lambda*v exact?"""
+    Sv = apply_S(S, v, n, half)
     lam = None
     for j in range(n):
         vj, svj = v[j], Sv[j]
@@ -262,6 +284,79 @@ def is_S_eigenvector(S, v, n, half):
         elif lam != cand:
             return None
     return lam
+
+
+def solve_2x2_action(S, basis, n, half):
+    """is span(basis) (dim 2) S-invariant? If so, return the exact 2x2
+    matrix of S restricted to this basis (Cramer's rule via two
+    coordinates where the basis is non-degenerate, then VERIFIED at every
+    coordinate, not just the two used to solve)."""
+    Sb0 = apply_S(S, basis[0], n, half)
+    Sb1 = apply_S(S, basis[1], n, half)
+    idxs = None
+    for i1 in range(n):
+        for i2 in range(n):
+            if i1 == i2:
+                continue
+            det = cyc_sub(cyc_mul(basis[0][i1], basis[1][i2], half),
+                          cyc_mul(basis[0][i2], basis[1][i1], half))
+            if not cyc_is_zero(det):
+                idxs = (i1, i2)
+                break
+        if idxs:
+            break
+    if idxs is None:
+        return None
+    i1, i2 = idxs
+    det = cyc_sub(cyc_mul(basis[0][i1], basis[1][i2], half),
+                  cyc_mul(basis[0][i2], basis[1][i1], half))
+    det_inv = cyc_inverse(det, n, half)
+
+    def solve_coeffs(Sv):
+        num_a = cyc_sub(cyc_mul(Sv[i1], basis[1][i2], half), cyc_mul(Sv[i2], basis[1][i1], half))
+        num_b = cyc_sub(cyc_mul(basis[0][i1], Sv[i2], half), cyc_mul(basis[0][i2], Sv[i1], half))
+        return cyc_mul(num_a, det_inv, half), cyc_mul(num_b, det_inv, half)
+
+    a, b = solve_coeffs(Sb0)
+    c, d = solve_coeffs(Sb1)
+
+    def combo(x, y):
+        return [cyc_add(cyc_mul(x, basis[0][j], half), cyc_mul(y, basis[1][j], half)) for j in range(n)]
+
+    ok0 = all(cyc_is_zero(cyc_sub(p, q)) for p, q in zip(Sb0, combo(a, b)))
+    ok1 = all(cyc_is_zero(cyc_sub(p, q)) for p, q in zip(Sb1, combo(c, d)))
+    return dict(matrix=(a, b, c, d), invariant=(ok0 and ok1))
+
+
+def restricted_eigenvectors(matrix2x2, n, half):
+    """given S restricted to a 2-dim space as [[a,b],[c,d]], test each of
+    the 4 candidate eigenvalues we KNOW S must have on any invariant
+    subspace (since S^4=n^2*I always): +-sqrt(n), +-i*sqrt(n), all
+    constructed EXACTLY in Z[zeta_n]. For each that is an actual root of
+    det(M - lambda I) = 0, solve for the eigenvector coefficients
+    (u, v) with u*basis0+v*basis1 exactly."""
+    a, b, c, d = matrix2x2
+    sqrt_n = exact_sqrt_n(n, half)
+    i_elt = cyc_power_of_zeta(half, n, n // 4)
+    i_sqrt_n = cyc_mul(i_elt, sqrt_n, half)
+    candidates = {"+sqrt(n)": sqrt_n, "-sqrt(n)": cyc_scale(sqrt_n, -1),
+                  "+i*sqrt(n)": i_sqrt_n, "-i*sqrt(n)": cyc_scale(i_sqrt_n, -1)}
+    hits = {}
+    for name, lam in candidates.items():
+        # det(M - lam*I) = (a-lam)(d-lam) - b*c
+        am = cyc_sub(a, lam)
+        dm = cyc_sub(d, lam)
+        det = cyc_sub(cyc_mul(am, dm, half), cyc_mul(b, c, half))
+        if cyc_is_zero(det):
+            # eigenvector: solve (a-lam)u + b*v = 0 -> pick v=a-lam (or -b), u=-b (or lam-d)
+            if not cyc_is_zero(b):
+                u, v = cyc_scale(b, -1), am
+            elif not cyc_is_zero(am):
+                u, v = dm, cyc_scale(c, -1)
+            else:
+                u, v = cyc_from_int(half, 1), cyc_from_int(half, 0)
+            hits[name] = (u, v)
+    return hits
 
 
 def apply_ladder(A, v, n, half):
@@ -291,7 +386,7 @@ def run_for_n(n):
     print(f"  dim ker(a) = {dim_ker}   (rank(a) = {rank}, n = {n})")
 
     S = build_S(n)
-    print("  (i) is each kernel basis vector an exact S-eigenvector?")
+    print("  (i) is each RAW kernel basis vector an exact S-eigenvector?")
     for idx, v in enumerate(basis):
         lam = is_S_eigenvector(S, v, n, half)
         lam_c = cyc_eval_complex(lam, n) if lam is not None else None
@@ -299,6 +394,32 @@ def run_for_n(n):
               + (f"  lambda ~= {lam_c:.4f}  |lambda| ~= {abs(lam_c):.4f}" if lam is not None else ""))
         nz = [j for j, c in enumerate(v) if not cyc_is_zero(c)]
         print(f"      support (nonzero coords): {nz}")
+
+    eig_found = {}
+    if dim_ker == 2:
+        print("  (i-b) raw basis need not be eigenvectors -- is ker(a) ITSELF "
+              "S-invariant, and if so does the restricted 2x2 action have "
+              "eigenvectors at the theorem-forced eigenvalues +-sqrt(n), "
+              "+-i*sqrt(n) (forced since S^4=n^2*I on ANY invariant subspace)?")
+        inv_result = solve_2x2_action(S, basis, n, half)
+        if inv_result is None:
+            print("    could not solve for the restricted action (degenerate basis) -- skipped")
+        elif not inv_result["invariant"]:
+            print("    ker(a) is NOT S-invariant (S maps ker(a) outside itself) -- "
+                  "genuine negative, S and a do not commute on this subspace")
+        else:
+            print("    ker(a) IS S-invariant (verified exactly at all n coordinates). "
+                  "Testing forced eigenvalues:")
+            eig_found = restricted_eigenvectors(inv_result["matrix"], n, half)
+            for name, (u, v) in eig_found.items():
+                combo = [cyc_add(cyc_mul(u, basis[0][j], half), cyc_mul(v, basis[1][j], half))
+                         for j in range(n)]
+                nz = [j for j, c in enumerate(combo) if not cyc_is_zero(c)]
+                print(f"      EXACT HIT: lambda = {name} IS an eigenvalue of S|_ker(a); "
+                      f"eigenvector = {u} * basis0 + {v} * basis1, support={nz}")
+            if not eig_found:
+                print("      none of the 4 forced eigenvalues solve the restricted "
+                      "characteristic equation -- unexpected, flagged for review")
 
     print("  (ii) do crystal atoms / classical-cousin N lie exactly in ker(a)?")
     from math import gcd

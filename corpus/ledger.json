@@ -5094,6 +5094,17 @@
       "object": "Lambda_max",
       "track": "census",
       "edges": []
+    },
+    "R15.CONFIRMED.FIRST.CONTACT": {
+      "id": "R15.CONFIRMED.FIRST.CONTACT",
+      "statement": "R15's ZERO-SPORADICS PREDICTION CONFIRMED EXACTLY AT FIRST EMPIRICAL CONTACT (builder, exact census at the two feasible firing cells): (n=32,t=8,q=5,p=12289) measured total = 12 = crystal term exactly, sporadic = 0; (n=32,t=4,q=5,p=12289) measured 0 = 0, sporadic = 0. The criterion (q/2)·log₂p ≥ φ(n)(1+½log₂t) fires at these cells and the theorem's prediction holds with no exceptions. HONEST CONTEXT recorded: R13's annealed heuristic also predicts deep collapse there (log₂A = −25.11, −38.47), so the two frameworks AGREE — this is elevation from heuristic to theorem with a clean first hit, not R15 correcting R13. (n=64,t=8,q=11,p=12289) in background (~5.6h); t=16 cells honest-skipped (C(32,16)=601M, C(64,16)=4.9e14). ALSO in the same round, the ladder-kernel construction (experiments/ladder_kernel_theta.py): dim ker(a) = 2 at n=16 and 32 for a = (X−X⁻¹)+i(Z−Z⁻¹); ker(a) is EXACTLY S-invariant; diagonalizing S on it yields both theorem-forced eigenvalues ±√n exactly with integer-coefficient eigenvectors — the TRUE finite theta vectors, repairing ST.WEIL.CENTRAL.MEASURED's isotypic negative; raw crystal atoms are NOT in ker(a) (re-confirmed honest negative); graded parity index = 2 stable across n=8,16,32 (literal probe; a is not chiral in the parity splitting)",
+      "status": "MEASURED",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R15.5",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "emp_flag": true,
+      "edges": []
     }
   }
 }
