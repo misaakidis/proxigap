@@ -3423,3 +3423,22 @@ symbol is its degree-2 case (Steinberg symbols) — check whether the
 degree-2 statement gives the ζ₈/metaplectic item a cohomological home
 (H²), and tag the general theorem VOCAB unless a specific low-degree
 consequence lands on our objects.
+
+## Seed queue addition (2026-07-29, seventh batch): Oseledets, Čech cohomology, Plancherel, symplectic vector spaces, polarization identity (user links + pasted Čech comparison material, R59 / task #102)
+
+Pre-registered (unbanked): SYMPLECTIC as the likely exact one — the Weyl
+commutator pairing IS the standard symplectic form on (ℤ/n)²; stabilizer
+groups = Lagrangians (R35's own word); combs = Lagrangian states; and
+the sharp candidate: THE FOLD = ITERATED SYMPLECTIC REDUCTION by the
+ℤ/2 action. POLARIZATION lands twice: the symplectic polarization
+(choice of Lagrangian = position-vs-momentum = the H vs H^⊥ choice) and
+the polarization IDENTITY's failure in char 2 — the classical name for
+wildness-at-2, to be checked as the common source of the program's
+"difficulty concentrates at 2" items (Hilbert wildness, ramification,
+u(ℚ₂) = 4). OSELEDETS: fold singular values (√2, 0) give Lyapunov
+exponent ½ bit/tick — candidate: the wall's l/2 slope IS the fold's
+Lyapunov exponent (connect R10's transfer operator). ČECH: continuity
+under inverse limits is the cohomological name of R43's settlement;
+dyadic solenoid Čech H¹ = ℤ[1/2] as the named tower invariant.
+PLANCHEREL: expected absorbed (NormBound Parseval + R44 self-dual Haar)
+— VOCAB unless the two-ends version adds something.
