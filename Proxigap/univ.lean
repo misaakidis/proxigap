@@ -17,6 +17,11 @@ docstring, exactly where the precision runs out.
     Dynamics       the twist IS the free boson's time evolution — a
                    renaming of the already-proved, already-field-general
                    Proxigap.Domain.Stationary, not a new theorem
+    Bulk           the RADIAL Hamiltonian: the exact gap in Domain.Fold's
+                   card_agr_le_add_card_both, i.e. the energy attached to
+                   the fold MAP μ_n → μ_{n/2} rather than to a state —
+                   PROVED as a conservation law; its zero-locus (an
+                   antipodal-symmetry criterion) is sketched but OPEN
 ```
 
 ## What is proved here, and what is only named
@@ -36,6 +41,11 @@ docstring, exactly where the precision runs out.
   same section; the one checkable piece of that reading (the S/T
   modular-relations test on fibre-count vectors) is tracked in
   `Proxigap/Domain/` under the census work, not here |
+| a radial ("bulk") Hamiltonian for the fold operation `μ_n → μ_{n/2}`,
+  conserving capacity between boundary agreement and bulk loss | `PROVED`,
+  every field, unconditional |
+| a zero-locus characterization of that bulk Hamiltonian (antipodal-symmetric
+  disagreement ⟺ no loss) | **sketched, not formalized** — see `Bulk.lean` |
 
 See `Proxigap/univ/README.md` for the full account, including why this
 directory is named in lowercase (matching the request that created it)
@@ -50,3 +60,4 @@ Standard axioms; zero `sorry`; no `native_decide` in `Vacuum.lean` or
 import Proxigap.univ.Hamiltonian
 import Proxigap.univ.Vacuum
 import Proxigap.univ.Dynamics
+import Proxigap.univ.Bulk

@@ -24,6 +24,16 @@ that is proved on one side and open on the other.
   which already proves "the crystal is the set of stationary states" over
   *every* field. No new proof; this file exists so the dynamical half of the
   physics reading has a name in the same directory as the energy half.
+- `Bulk.lean` — the **radial** Hamiltonian, as opposed to `Hamiltonian.lean`'s
+  Hamiltonian of a *state*. Reads `Domain.Fold.card_agr_le_add_card_both`
+  (the exact loss of one fold step `μ_n → μ_{n/2}`) as an energy,
+  `BulkHamiltonian`, and upgrades the inequality to an exact conservation law
+  `BulkHamiltonian + agr = capacity`. The natural zero-locus theorem (loss is
+  zero iff disagreement is antipodally symmetric) is sketched in the file's
+  docstring but not formalized — it needs `Fold.lean`'s fibre-counting API
+  composed with `fold_agree_iff`, a short but real proof, left open for the
+  same reason `Vacuum.lean`'s prize-characteristic direction is left open:
+  no local Lean toolchain to check it against.
 
 ## The one-paragraph answer to "does our domain create a quantum universe?"
 
