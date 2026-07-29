@@ -3271,3 +3271,68 @@ self-verification condition). The two UNMATCHED rows are kept unmatched
 on purpose: refusing to force-fit Ω_Λ is what separates this table from
 numerology, and 16√π waiting for a physical partner is the map's one
 prediction-shaped opening.
+
+---
+
+## How to validate the model — the three-tier plan (2026-07-29, orchestrator; dark energy demoted per user steer; R56 queued on the new seeds)
+
+**User steer, recorded:** dark energy is demoted — possibly not
+fundamental, not needed, or explained by another mechanism entirely. The
+Λ rows of the constants map drop to non-load-bearing; the model is
+agnostic about dark energy and the validation program must not lean on
+it. (R51/R54 briefs amended.)
+
+**Tier 1 — survive our own falsifiers. [AVAILABLE NOW, CHEAP]** The
+model already carries six live falsifiable statements; validation =
+running them and surviving:
+  1. ε-biased census (#62): crystal suppression off the chain condition
+     — the (G,R,H) classification's designed falsifier.
+  2. p-universality at scale: the anchored law identical across primes
+     (26/26 so far; extendable on the laptop — any prime where it
+     breaks kills the universality claim).
+  3. The descended-category falsifier (R38.6 spec): can kill the whole
+     radial frame at n' = 32.
+  4. S/T modular relations (corrected-τ re-run, pending): the
+     quantum-gravity section's one designated falsifiable output.
+  5. Boson generating-function factorization (#79): the bosonization
+     claim's quantitative test.
+  6. Donoho–Stark equality (#91): "crystal = minimum-uncertainty
+     states" must formalize, not just cite.
+A model that keeps surviving falsifiers it designed against itself is
+being validated in the only currency mathematics accepts.
+
+**Tier 2 — structural correspondence. [R54]** The constants map with
+the flatness row (measured 1.000 ± 0.001 vs forced 1.0000) as the
+load-bearing item, the form restriction as the negative prediction, and
+the hunt for one new forced quantitative output. Dark-energy rows
+explicitly non-load-bearing per the steer.
+
+**Tier 3 — deep-mathematical consistency: the period-comparison route.
+[NEW, from the user's links; R56]** If the model is right that it is ONE
+object seen at two places (2 = time/geometry, p = temperature/
+arithmetic), then mature mathematics should RECOGNIZE the mode-12 wall.
+And there is exactly one mature theory whose job is comparing p-adic
+and geometric/de Rham data: **p-adic Hodge theory** (Fontaine's period
+rings — including, with no irony, B_crys: CRYSTALLINE periods). The
+sharpest reading: sepRes is a cyclotomic period-like object; harith
+lives in the tension between its p-adic valuation (Multiplicity15) and
+its archimedean size (NormBound) — that tension IS a period-comparison
+problem, and mode 12 says naive estimates die there with zero slack.
+R56's question: does comparison machinery (crystalline comparison,
+Ax–Sen–Tate, almost purity) apply to cyclotomic resultant valuations —
+either it gives NEW TOOLS for harith (huge) or it provably does not
+reach (an informative kill either way — that dichotomy is the
+validation).
+  Second seed, p-adic Teichmüller (Mochizuki): mostly expected VOCAB,
+with ONE exact-looking contact — canonical Frobenius liftings are its
+central objects, and **our fold IS the canonical lift of the
+2-Frobenius on the multiplicative group** (squaring on μ_n is literally
+x ↦ x² lifted to char-0 roots of unity). With R52's time-as-v₂:
+**time evolution = iterated Frobenius at the place 2.** If exact, the
+model's clock gets its proper mathematical name.
+
+One line: *validate by surviving our own six falsifiers, by the
+flatness row and the form restriction, and — newly — by asking whether
+p-adic Hodge theory recognizes our wall as the period-comparison
+problem it appears to be; and the fold now has a candidate true name:
+the canonical Frobenius lift, making time itself Frobenius at 2.*
