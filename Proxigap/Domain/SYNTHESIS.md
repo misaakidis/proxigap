@@ -293,3 +293,25 @@ first such form, and the face the finite Stone–von Neumann work engages
 (SvN = per-level representation uniqueness; FOLD-TRANS = uniqueness of
 the gluing). The dust results are the empirical form of transitivity.
 Obligation 1's sharpest face is now FOLD-TRANS_v.
+
+**§10 update (post-R21):** the fold-induction face is DEGENERATE — an
+advance in clarity, not strength, and the ledger says so. R21's findings:
+the commutant must be a GROUPOID of partial bijections (both group
+readings degenerate); the super hazard does not materialize (the twist
+forbids the grading from the commutant — one-line check); the tensor
+square is false as an equality (cross-split whole-block permutations
+preserve the syndrome, so the groupoid grows by exactly C(2B,B) per
+level — Λ_max's own binomial); and the band crux is inverted (no new
+rows — each fold LOSES q rows, so FOLD-TRANS_v is the annealed criterion
+at the worst z, one level down). Consequence: FOLD-TRANS_v is
+annealed-vacuous for every v ≤ 19 (by ≥ 524,321 bits) and EQUIVALENT to
+harith at v = 19→20: the tower puts the whole prize in one fold.
+`FoldTrans 19` is the prize; everything below is arithmetic. The
+surviving-candidates ledger after R20/R21: elementary divisors CLOSED
+(mode 12 is the whole filtration); hidden symmetry EQUIVALENT (cyclic
+normal form, groupoid-corrected); fold induction DEGENERATE. The one
+candidate still unpriced: the finite-Zhu/isotypic route (builder's
+numerics pending: corrected-τ harness, then the isotypic decomposition
+of count vectors in the theta eigenbasis). Every reformulation found so
+far is equivalent to harith within a bit — the statement keeps proving
+its own irreducibility.
