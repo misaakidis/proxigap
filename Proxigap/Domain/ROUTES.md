@@ -6547,3 +6547,148 @@ is ever studied.**
 | (d) T3 vs R7.5 | **one parameter** `f = ord_n(p)`; prize sits at `f = 1` where both are degenerate; no contradiction, no overlap |
 | (e) exceptionals | **EXACT CONVERGENCE** — `⌈w/2⌉ = ⌈q/2⌉`, confirmed sharply 7/7, and R15 explains the pre-program's measurement. **R20.4 self-corrected** |
 | (f) tower fingerprint | available, **no consumer** at `f = 1` |
+
+---
+
+## R33 — what a code crystal IS: the generalization, four axes, one kill
+
+*Foundations round; the payoff is definitions. **Headline: the general definition is
+one line of character theory, `d0` becomes a SET rather than a number once the
+divisor lattice stops being a chain, R21's degeneracy is NOT 2-power-specific, and
+the quasicrystal axis dies on a theorem — but its death names the right
+interpolating family, which is the `ε`-biased one.***
+
+### R33.0 THE DEFINITION [the deliverable]
+
+> **Code crystal, general form.** Let `G` be a finite abelian group (the domain),
+> `Ĝ` its character group, and `R ⊆ Ĝ` a **band**. Call `M ⊆ G` *protected* if
+> `χ(M) := Σ_{x∈M} χ(x) = 0` for every `χ ∈ R`.
+>
+> For `H ≤ G`, a union of `H`-cosets is protected **iff `R ∩ H^⊥ = ∅`**
+> (since `χ(coset) = 0` unless `χ|_H = 1`). Define
+> ```text
+>    CRYSTAL AT LEVEL H  :=  { unions of H-cosets } ,   admissible iff R ∩ H^⊥ = ∅ ;
+>    CRYSTAL SCALE(S)    :=  the minimal such H  (equivalently maximal H^⊥ ∩ R = ∅) ;
+>    CEILING             :=  C(B, j)  if |H| ∣ |M| ,  else  C(B−1, ⌊|M|/|H|⌋) ,   B = [G:H] .
+> ```
+
+Every named object is a special case: `μ_n` is `G = ℤ/n`; the band is
+`R = {χ_1,…,χ_q}`; `d0(q)` is the crystal scale; `psum_block_eq_zero` is
+`χ(coset) = 0`; `ClassCeiling`/`Anchored`'s two-branch law is the ceiling; and
+`Λ_max = ` a **stabilizer index** `[S_B : S_j × S_{B−j}]` (R21.1).
+
+### R33.1 The group axis — 2-power enters at exactly one place: the lattice is a CHAIN
+
+**Char-0 rigidity, general `m`.** `c ∈ {−1,0,1}^{ℤ/m}` with `c(ζ^r) = 0` for
+`r ∈ R` forces `Φ_{m/gcd(m,r)} ∣ c` for each `r`, hence
+
+```text
+        ∏_{d ∈ D(R)} Φ_d  ∣  c ,        D(R) := { m/gcd(m,r) : r ∈ R } .
+```
+
+**For `m = 2^v` the divisors form a CHAIN, so `D(R)` is an interval and the product
+telescopes** to `(Y^m−1)/(Y^{m/2^{S+1}}−1)` — which is exactly why the conclusion
+is *"`c` is periodic with a single period `d0(q)`"* and why `d0` is **a number**.
+
+> **For general `m` the divisor lattice is not a chain, the product does not
+> telescope, and the conclusion is only "`c` lies in the cyclotomic ideal
+> `(∏_{d∈D}Φ_d)`". Consequently `d0` becomes a SET of pairwise incomparable
+> minimal scales, and the crystal has SEVERAL INCOMPARABLE SPECIES rather than one
+> tower.** That is the essential 2-power input, and it is the only one.
+
+`[LIT]` **Lam–Leung** classifies vanishing sums of `m`-th roots of unity with
+*non-negative* coefficients — weights in `ℕp₁ + … + ℕp_r`. That is the **`q = 1`,
+unsigned** analogue of `d0`; our band problem is `q` equations with *signed*
+coefficients, whose general form is the cyclotomic-ideal statement above. **Related,
+not identical — do not cite it as the generalization of `d0`.**
+
+**Non-abelian, one paragraph.** The crystal notion survives: for `N ⊴ G`, unions of
+`N`-cosets are annihilated by every irrep not factoring through `G/N`, so
+"protected sector = coset unions of a normal subgroup" is exactly right in the
+group-algebra setting, and group codes (ideals of `F[G]`) are a real category.
+**But an *evaluation* code lives on a subset of `F^×`, which is abelian by
+construction.** So non-abelian generality requires leaving the field-evaluation
+setting for `F[G]` — a genuine generalization that is **no longer Reed–Solomon**.
+Content exists; it is outside our category.
+
+### R33.2 The fold axis — and R21's degeneracy is NOT 2-power-specific [THM-shape]
+
+A **fold** is a surjection `π : L ↠ L'` inducing a transfer on fibre counts.
+Classified:
+
+```text
+   (a) power folds  x ↦ x^d        = quotient by μ_d        Descent.powDescend  ✓ crystal-preserving
+   (b) coset splits L = L' ⊔ ζL'   = the R10 transfer                            ✓ crystal-preserving
+   (c) FRI folds    f ↦ f_e + γf_o                        — a fold of FUNCTIONS, not domains
+   (d) non-group surjections                              — no convolution structure
+```
+
+> **`[general statement]` A fold preserves the crystal iff its fibres are unions of
+> blocks (equivalently: `π` is a morphism of filtered domains, `π^{-1}(H') ⊇ H`).**
+> (a) and (b) satisfy this by construction; (c) is a different type entirely
+> (it acts on the message space, and is where `FoldCoupling` lives); (d) has no
+> transfer.
+
+**R21's degeneracy generalizes.** Its argument was `annealed_v = log₂C(2^v, δ2^v) −
+q·L`, with the content sitting where this crosses zero. **The only inputs are
+(i) the domain grows geometrically along the tower and (ii) the band `q` is
+fixed.** Neither is 2-power-specific:
+
+> **Every fold tower with geometric growth and a fixed band concentrates 100 % of
+> its content in the last fold.** The `2^20 = q·256` coincidence set *where* the
+> crossing happens, not *that* it happens.
+
+### R33.3 The quasicrystal axis — killed on a theorem, and the kill names the right family
+
+**`[THM-shape] Over a finite abelian group, pure-point diffraction ⟺ periodicity.
+There is no quasicrystalline middle, and therefore no cut-and-project domain over
+a finite field.** Three independent reasons, any one sufficient:
+
+1. **Every homomorphic image of a subgroup is a subgroup.** Any "projection" over
+   `F_p` is a group homomorphism with finite kernel, so projecting a subgroup can
+   only produce a subgroup — periodic by construction.
+2. **Cut-and-project needs an irrational slope**, i.e. a *continuous* internal
+   space and a window with measure-zero boundary. A finite field has neither: no
+   metric, no measure, no irrationality.
+3. **The dual is finite.** Diffraction is `|Σ_{x∈L}ψ(ξx)|²` on `Ĝ`, which is
+   finite; "pure point" means supported on few `ξ`, which for a finite abelian
+   group means supported on the annihilator of a subgroup — i.e. `L` is a union of
+   cosets. There is no room for a singular-continuous or aperiodic-pure-point
+   intermediate.
+
+**And the corpus note already had the structural reason, in better language:**
+`ℤ[ζ_n]` casts **two shadows** — an *arithmetic* one (reduce mod `p` → `μ_n`, our
+host) and a *geometric* one (cut-and-project → the quasicrystal). **They are
+SIBLINGS of one parent, not a construction of one inside the other.** R33.3
+upgrades that from a table entry to a theorem: the geometric shadow **cannot** be
+taken inside `F_p`.
+
+**`[THE REDIRECT — and it is the round's second deliverable]`** The interpolating
+family the derandomization frame (R26.6, `[680] §7`) actually wants is not
+quasicrystalline; it is **`ε`-biased**. The parameter is *bias*, not a window:
+
+```text
+        subgroup  : diffraction concentrated  ⟹  crystal exists, FFT exists
+        ε-biased  : diffraction bounded by ε  ⟹  crystal atom suppressed to ≤ ε·(crystal count)
+        random    : diffraction flat          ⟹  no crystal, no FFT, no explicitness
+```
+
+> **Prediction, falsifiable:** on an `ε`-biased evaluation set the crystal ceiling
+> `C(B−1,j)` is replaced by an `ε`-suppressed bound, so *"how much aperiodicity
+> removes the crystal"* has the exact answer **"bias `ε` removes all but an
+> `ε`-fraction of it"** — and the trade is exact: **explicitness + FFT ⟺ subgroup
+> ⟺ crystal; low bias ⟺ no crystal ⟺ no fold tower.** The prize instance chose the
+> first column, and the crystal is the invoice.
+
+### R33.4 What ports, with hypotheses
+
+| theorem | ports to | hypothesis needed |
+|---|---|---|
+| `psum_block_eq_zero` | any finite abelian `G` | `R ∩ H^⊥ = ∅` |
+| `ClassCeiling`, `Anchored` two-branch law | any finite abelian `G` | coset structure only |
+| `Λ_max` = stabilizer index (R21.1) | any `G` | crystal transitivity |
+| R21 tower degeneracy | any fold tower | geometric growth + fixed band |
+| `d0(q)` as **a number** | **`G` cyclic of prime-power order only** | divisor lattice is a **chain** |
+| char-0 rigidity as *single period* | **2-power only** | telescoping of `∏Φ_{2^s}` |
+| R15 Galois multiplicity | any `G` with `(ℤ/m)^×` acting on `R` | count becomes `#{r ∈ R : gcd(r,m)=1}` |
+| **the three-stratum spine** | any `m` | type = splitting of `p` in `ℚ(ζ_m)`; scale = entropy; residue = ideal membership in `ℤ[ζ_m]` |

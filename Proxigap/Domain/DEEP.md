@@ -1579,3 +1579,23 @@ mathematics:
   the spirit of* GSS's deferred programme, not an execution of it — same tool,
   different theorem. Writing "we complete their programme" would be the cheapest
   available error.
+
+### The species, made mathematical (R33)
+
+A **code crystal** is a triple `(G, R, H)`: a finite abelian domain `G`, a band
+`R ⊆ Ĝ`, and a subgroup `H` with `R ∩ H^⊥ = ∅`. The protected sector is the
+`H`-coset unions; the ceiling is a stabilizer index. Everything the program has
+proved about `μ_n` is this statement with `G = ℤ/2^v`.
+
+**The one thing 2-power buys** is that the divisor lattice is a *chain*, so the
+crystal scale is a single number `d0(q)` and there is one tower. For general `m`
+the scales form an antichain and the crystal has **several incomparable species** —
+which is what the species table was reaching for, now with a criterion.
+
+**Quasicrystals are the sibling shadow, not a species.** `ℤ[ζ_n]` reduces two ways:
+mod `p` to `μ_n` (arithmetic) and by cut-and-project to an aperiodic tiling
+(geometric). Over a finite field the geometric reduction is *unavailable* — pure-point
+diffraction is equivalent to periodicity there — so the exhibit stands as an exhibit
+and never as a domain. **The genuine interpolating axis is bias**, and the trade is
+exact: explicitness and the FFT come from being a subgroup, and the crystal is the
+price on that invoice.
