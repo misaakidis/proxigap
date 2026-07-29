@@ -351,3 +351,54 @@ DEMOTED as a mechanism: normalized, the fold's Lyapunov spectrum is
 `{0, −∞}`, so there is no chaos anywhere in the model and no dynamical
 instability for the wall to be made of. Recorded here because it is the
 kind of appealing reading a later round would otherwise re-propose.
+
+## Status appends (2026-07-29, post-R60 — the axiom audit)
+
+**G9 STATUS CHANGE → HALF CLOSED.** The "inconsistency" branch of G9 is
+**CLOSED**: A1, A2, A5, C1 are simultaneously satisfiable at every cell
+tested and Dirichlet supplies an admissible prime at every `v`, so the
+axiom set is consistent with exhibited models (R53's certificate at
+`v = 405` among them). That branch cannot fire. The **circular-import**
+branch is **AUDITED CLEAN**, with three conditionality labels added
+rather than a collapse: `R42.2`'s per-shell identities, `R52.3`'s
+Landauer identity and the flatness row all import `C2`; nothing imports
+`harith`. Status: G9 now targets only the circular-import branch, and
+that branch has been run once and passed.
+
+**A self-correction, recorded here because the registry is where
+conditionality must be visible.** `R52.3`'s Landauer result splits: the
+cost of erasing the `n`-bit boundary register at `T = 1/log p` is
+**unconditionally** `n / log₂p` energy units, and equals `q` **only at
+zero-slack instances** (at `q = 2048` with the same `n, p` the cost is
+still 4096). Any future use must carry the condition. `R42.2`'s `l = 12`
+defect is unaffected — it is a band-window rounding fact.
+
+**NEW B4 (negative-form). The axiom set will never prove its own vacuum
+unique.** Every axiom as listed is finite/algebraic, and `R44` proved
+`harith` requires an archimedean size input or an exact global
+evaluation; so `A1–A5 + C1` are **provably** insufficient. Prediction:
+no proof of `harith` will be found that uses only the listed axioms —
+equivalently, every future serious attempt will import a norm, a height
+or a size. Test: inspect any claimed proof for an archimedean ingredient;
+its absence would refute `R44`, not this entry. Status: OPEN, and it is
+the sharpest statement the program has about the *shape* of its own
+missing step. *(This is not a prediction about physics; it is a
+prediction about proofs.)*
+
+**Axiom-set bookkeeping (for whoever writes the axioms up).** The minimal
+generating set is **four data** — `A1` domain, `A2` prime, `A5` band,
+`C1` admissibility — with `A3` derivable from `A1` and `A4` canonical up
+to Galois (endomorphisms of `ℤ/2^v` with a two-element kernel are exactly
+`2u`, `u` odd), whose axiomatic residue is "reduce by an isotropic `ℤ/2`"
+(R59). `C2` is demoted from *selection principle* to *instance
+selection*. `A5`'s necessity witness is corrected: removing the band
+gives **total degeneracy** (all `2^n` subsets are ground states), not
+"pure vacuum".
+
+**Connes–Rovelli named open object: RESTATED.** "A vNa whose
+automorphisms realize the Frobenius tower with a state KMS at
+`β = log p`" is **impossible** — the fold is non-invertible at every
+level and in both limits, so no modular flow can realize it. The usable
+target is a **crossed product by an endomorphism** carrying a KMS state
+at `β = log p`, plus the `ℤ₂`-action for the symmetry. Recorded so the
+open object is not pursued in the wrong category.
