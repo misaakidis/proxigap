@@ -12453,3 +12453,278 @@ two conditions, but at the place 2 and at the level of formal groups only — Fr
 coefficient field is the identity and `μ_{2^k}` has no char-2 reduction — while Serre–Tate and
 Mochizuki's theory both fail for reasons this object keeps producing: it has **no moduli**, and it is
 **not hyperbolic**, because it is a group.
+
+
+---
+
+## R57 (task #100) — instantons SURVIVE where defects died (action, not homotopy: `A = Ω·p^{−q}` IS `exp(S − βE)`), admissibility TRIVIALIZES the whole reciprocity family (every Hilbert symbol of `(a, p)` is `+1`), and the `ζ₈` anomaly's home is the WEIL INDEX, not the Hilbert symbol (2026-07-29)
+
+*Adjudication of DEEP's fifth seed batch (instantons, étale `π₁`, anabelian geometry, class field
+theory, gravitational instantons) and its Hilbert-symbol addendum. Arithmetic in
+`experiments/r57_instantons_cft_hilbert.py`. Inputs: R42.4's empty defect classification, R43.4's
+residue degrees, R55's `σ = 1`, R56.4's `χ(G_m) = 0`.*
+
+### R57.0 Verdicts
+
+```text
+  pre-registered candidate           tag          verdict
+  ---------------------------------  -----------  ----------------------------------------
+  instantons: sporadics as tunneling  [EXACT] —    SURVIVES, and the pre-registered
+   events, A as fugacity, A < 1 as    THE FINDING  adjudication against R42's defect reading
+   the dilute-gas transition                       resolves with a reason: a DEFECT is
+                                                   classified by HOMOTOPY (empty here,
+                                                   π_k = 0 by discreteness) and an INSTANTON
+                                                   is weighted by an ACTION (which exists:
+                                                   E = q). A = Ω·p^{−q} IS exp(S − βE)
+                                                   identically, so R13's A < 1 IS the
+                                                   dilute-gas condition F = E − TS > 0
+  class field theory / Artin          [VOCAB],     correctly named and ELEMENTARY: the
+   reciprocity as "the universe-      5th NAME     admissibility condition is the cyclotomic
+   prime condition"                                splitting law, which follows from Φ_n mod
+                                                   p and needs no Artin machinery. FIFTH name
+                                                   for one fact. Hygiene recommendation filed
+  Hilbert symbol = the exact home     CORRECTED    off by a factor 4 in the order of the
+   of the ζ₊ anomaly                               group: the Hilbert symbol is μ₂-valued,
+                                                   our anomaly is μ₈-valued. The exact home
+                                                   is the WEIL INDEX, which R55 identified as
+                                                   Milgram's signature mod 8
+  the two-place product formula        KILLED       computed on the only natural pair: (2,p)_2
+   (a,b)_2·(a,b)_p = 1 as "the wild                = (2,p)_p = (2,p)_∞ = +1 at every
+   place determines the arithmetic"                admissible p. Admissibility forces
+                                                   p ≡ 1 mod 8, so −1 and 2 are BOTH squares
+                                                   mod p and every symbol (a,p)_v with
+                                                   a ∈ ⟨−1,2⟩ is trivial. TRUE and CONTENTLESS
+  → and the class-level consequence    [EXACT]      ADMISSIBILITY TRIVIALIZES EVERY QUADRATIC
+                                                   RECIPROCITY INVARIANT OF (2, p): Legendre,
+                                                   Artin, residue degree, Hilbert symbols at
+                                                   all places. The reciprocity family is
+                                                   retired as a CLASS
+  étale π₁: the tower as the 2-part    [EXACT],     true, and it is R43.1's ℤ₂ reached from
+   of π₁^ét(G_m)                      5th NAME     the geometric side. Zero new objects
+  anabelian: does Galois × groupoid    KILLED       π₁^ét(G_m) = ℤ̂ is the SAME for every such
+   determine the object?                            curve, so it reconstructs NOTHING;
+                                                   anabelian needs hyperbolicity and
+                                                   χ(G_m) = 0 (R56.4). The anchored
+                                                   classification recovers configurations
+                                                   from syndromes — data from invariants, a
+                                                   coding statement, not a variety from π₁
+  gravitational instantons             KILLED       one line: they are complete Riemannian
+                                                   4-manifolds; no metric degree of freedom
+                                                   (R55.3), empty bulk (R21)
+```
+
+### R57.1 The finding: instantons land, and the reason is that this model has an action and no topology
+
+R42.4 killed the topological-defect reading of sporadics, and killed the `A < 1` freeze-out as
+"defect confinement", on the grounds that `A` is an annealed count and *"a first-moment crossover is
+not a topological phenomenon: nothing is protected, nothing is quantized"*. The seed asked for the
+instanton reading to be adjudicated against that. It adjudicates the other way, and the contrast is
+exactly diagnostic.
+
+**The dictionary is an identity, not an analogy.** `BOLTZMANN.TEMPERATURE.IS.LOG.P` banked
+`A = Ω·p^{−q}` with `Ω = C(n,t)C(n−t,t)`, `β = log p`, `E = q` (= the band constraints a pair
+satisfies *by accident*), and `A < 1 ⟺ F = E − TS > 0`. Written the instanton way:
+
+```text
+   A  =  Ω · p^{−q}  =  e^{S} · e^{−βE}  =  exp(S − βE)
+         ↑ entropy factor    ↑ ONE-INSTANTON FUGACITY e^{−(action)}
+
+   n        t       q      log₂Ω        βE/ln2       log₂A       A<1   F>0
+   32       2       8      17.7191      52.7993      −35.0802    yes   yes
+   32       3      12      24.1114      79.1990      −55.0876    yes   yes
+   64       2      10      21.8622      75.9246      −54.0624    yes   yes
+   32       8       2      42.8147      13.1998      +29.6149    no    no
+   2^20  520192   4096   1109482.13   1048576.00     +60906.13   no    no
+```
+
+(Scope note kept in the script: `Ω` counts **pairs**, so this `A` is R13's pair-census annealed
+count, *not* R40.2's single-configuration prize margin of `−56.49` bits. Different objects; only the
+identity is being verified.)
+
+> **`[EXACT]` **The instanton reading survives, and the reason the defect reading died is the reason
+> this one lives:**
+>
+> ```text
+>    a DEFECT   is classified by HOMOTOPY  — and π_k = 0 for every k ≥ 1 here, because the
+>                                            vacuum manifold is finite and discrete (R42.4)
+>    an INSTANTON is weighted by an ACTION  — and an action exists here: E = q, the count of
+>                                            band constraints satisfied BY ACCIDENT
+> ```
+>
+> **This model has an action and no topology.** So `A = Ω·p^{−q} = exp(S − βE)` is *literally* a
+> one-instanton dilute-gas weight — fugacity `e^{−βE}` times entropy `e^{S}` — and **R13's collapse
+> criterion `A < 1` IS the dilute-gas condition.** R42's kill and R57's survival are one fact seen
+> twice, and the fact is a clean triage rule for future physics seeds: **action-based frames can
+> land here; homotopy-based frames cannot.****
+
+**And the one thing this does not yet establish, pre-registered so a later round can settle it.**
+A dilute *gas* is the statement that the multi-instanton sum **exponentiates** (`Z ≈ e^{A}`). Only
+the one-instanton weight is verified here.
+
+> **`[PRE-REGISTERED TEST]` Does the full annealed generating function behave like `exp(A)`? The
+> corpus has the machinery to ask: the two-replica identity `Σ_z N(z)² = C(n,m̄) + Σ_t |Π_t|·C(n−2t,
+> m̄−t)` is a sum over collision multiplicities `t`, which is the natural multi-instanton index. **If
+> that sum exponentiates, the model has a genuine dilute-gas expansion and the instanton frame
+> becomes a computational tool rather than a naming; if it does not, only the one-instanton weight
+> is exact.** Cheap at census scale, and it is the honest next step for this angle.**
+
+### R57.2 Admissibility trivializes the whole reciprocity family — the class-level kill
+
+The addendum's contact (ii) hopes the product formula `Π_v (a,b)_v = 1` collapses to
+`(a,b)_2·(a,b)_p = 1`, so that *"the symbol at the wild place 2 DETERMINES the symbol at `p`"*. First
+a scoping correction: the product formula is a statement about a **chosen pair** `(a,b) ∈ ℚ^×`, not a
+property of the problem — "our two nontrivial places" only makes sense once `a, b` are named. On the
+only natural pair, `(a,b) = (2, p)`:
+
+```text
+   p (admissible)   p mod 8   (2/p)   (−1/p)   (2,p)_2   (2,p)_p   (2,p)_∞   product
+        17             1        +1      +1        +1        +1        +1        +1
+        97             1        +1      +1        +1        +1        +1        +1
+       193             1        +1      +1        +1        +1        +1        +1
+       257             1        +1      +1        +1        +1        +1        +1
+
+   and for a ∈ {−1, 2, −2, 4, 8, −8, 2^20} :  ((a,p)_2, (a,p)_p, (a,p)_∞) = (+1, +1, +1)
+```
+
+> **`[KILL]` **Every symbol is `+1`.** The structural reason is one line: admissibility
+> `p ≡ 1 mod 2^v` with `v ≥ 3` forces `p ≡ 1 mod 8`, so **both `−1` and `2` are squares mod `p`**,
+> hence every symbol `(a, p)_v` with `a` in the group generated by `−1` and `2` is trivial at every
+> place. So the hoped-for statement is *true and contentless*: the wild place determines the symbol
+> at `p` because both are `+1`.**
+>
+> **`[EXACT — the class-level consequence, and it is the round's second finding]` This is not a
+> failure of one guess; it retires a family. **Admissibility trivializes every quadratic-reciprocity
+> invariant of the pair `(2, p)`:** the Legendre symbol `(2/p) = +1`; the Artin symbol / Frobenius at
+> `p` is the identity; the residue degree is `1` at every tower level (R43.4); and the Hilbert
+> symbols `(2,p)_v` are `+1` at every place, including the wild one. **No reciprocity-flavoured
+> invariant can carry information about this instance, by construction** — which is the same shape as
+> R44's strong-approximation prohibition (a whole class of routes excluded in principle rather than
+> measured to lose) and the same shape as R43.4's "no consumer" theorem. Fourth instance of the
+> program's *"the arithmetic is trivial by construction"* pattern.**
+
+**And the `ζ₈` home is corrected.** Contact (i) claims *"the Hilbert symbol IS the 2-cocycle of the
+metaplectic cover — the exact algebraic home of our `ζ₈` anomaly"*.
+
+> **`[CORRECTION]` **Off by a factor of 4 in the order of the group.** The Hilbert symbol is
+> `μ₂`-valued (`±1`; it is the cocycle of the *double* cover), while R55 established that our anomaly
+> is `ζ₈` of order **8** — exponent exactly `1`, at five `n`. A `μ₂`-valued invariant cannot be the
+> home of a `μ₈`-valued one. **The exact home is the WEIL INDEX `γ(q) ∈ μ₈`, and R55 already named
+> which one: Milgram's signature mod 8, `σ = 1`.** The two invariants are *related* — the Weil index's
+> transformation law is where Hilbert symbols appear — but the identification as stated is wrong, and
+> the corrected version is strictly more informative because `σ` is a classified invariant of the
+> quadratic module rather than a symbol of a pair. R58 should carry the corrected form into the
+> Brauer frame: a signature mod 8 is a quadratic-form invariant, hence `Br[2]`/Witt-group territory,
+> not a `(a,b)_v` computation.**
+
+### R57.3 Class field theory: correctly named, elementary, and the fifth name for one fact
+
+The seed calls CFT *"the exact one"*: Kronecker–Weber makes `ℚ(ζ_n)` the abelian extensions, and
+`p ≡ 1 mod n` is the complete-splitting law, so *"the universe-prime condition is Artin reciprocity
+for the cyclotomic field"*.
+
+> **`[VOCAB — correct and elementary]` The naming is right: Frobenius at `p` in
+> `Gal(ℚ(ζ_n)/ℚ) ≅ (ℤ/n)^×` is the class of `p mod n`, so admissibility says the Artin symbol is
+> trivial. But the *content* is the cyclotomic splitting law, which follows from the factorisation of
+> `Φ_n` mod `p` and needs none of Artin reciprocity's machinery — it is the case of CFT one proves
+> first and by hand. **Same verdict shape as R45's "Langlands here is GL(1), i.e. class field theory,
+> i.e. what R44 already used": a correct name, zero new objects.****
+
+**And the hygiene finding, which is worth more than the naming.** This single fact now has **five**
+names in the corpus:
+
+```text
+   (1) R43.4  residue degree / Frobenius order ord_{2^k}(p) = 1 at every tower level
+   (2) R44    p splits completely, so the primes above p have degree 1 and Norm(𝔭) = p
+   (3) R45    the Langlands content is GL(1) = class field theory = already spent
+   (4) R56    x ↦ x^p is the IDENTITY on μ_n, so the fold is no Frobenius of F_p
+   (5) R57    the admissibility condition IS the Artin/cyclotomic splitting law
+```
+
+> **`[HYGIENE]` Five names, one fact, and exactly one consequence anywhere in the corpus (R43.4: the
+> tower fingerprint is identically 1, so it has no consumer — a theorem, not a search failure).
+> **Recommendation: the corpus should stop renaming `p ≡ 1 mod n`.** Any future seed that arrives at
+> "splitting", "Frobenius", "residue degree", "Artin symbol" or "reciprocity" should be checked
+> against this list first and closed as a rename unless it produces a consequence R43.4 does not.
+> This is the arithmetic twin of R41.2's warning about dimensional language for the tower.**
+
+### R57.4 Étale `π₁`, anabelian, and gravitational instantons
+
+**Étale `π₁`: exact, and the fifth name for `ℤ₂`.** The connected degree-`d` covers of `G_m` are
+`x ↦ x^d`, so the 2-power covers are exactly the fold tower, with kernel `μ_{2^k}` on `μ_n` and image
+`μ_{n/2^k}` (tabulated in the script at `v = 6`). Their inverse limit is the 2-part of `π₁^ét(G_m)`,
+which is `ℤ₂`.
+
+> **`[EXACT, not new]` This is R43.1's `lim←(μ_{2^k}, squaring) = ℤ₂` reached from the geometric side
+> instead of the group-theoretic one. Same object, and R43 already extracted the content (the two ends
+> of the tower are Pontryagin dual; the completion adds no Fourier mode). **Zero new objects, and the
+> `μ_{2^k}` kernels are exactly R52.1's past cones** — three frames, one fibration.**
+
+**Anabelian: killed, and R56.4 had already decided it.**
+
+> **`[KILL]` Anabelian reconstruction requires a **hyperbolic** curve, and `χ(G_m) = 2−2g−#punct = 0`
+> (R56.4) — the excluded borderline. Worse for the hope: `π₁^ét(G_m) = ℤ̂` is **the same for every**
+> `G_m` over every algebraically closed field of characteristic 0, so it reconstructs *nothing*; there
+> is no anabelian information to extract even in principle. **And the anchored classification is a
+> different kind of reconstruction entirely:** it recovers *configurations from syndromes* — data from
+> invariants, a coding statement — not a variety from its fundamental group. The two senses of
+> "reconstruction" share a word and nothing else.**
+
+**Gravitational instantons: killed in one line, as pre-registered.**
+
+> **`[KILL]` They are complete Riemannian 4-manifolds with curvature conditions. This model has no
+> metric degree of freedom (R55.3: the filtration is canonical, there is nothing for a diffeomorphism
+> group to act on) and an empty bulk (R21). No object, no analogy worth a table row. The seed's own
+> "expected VOCAB, kill fast" was right.**
+
+### R57.5 What changed
+
+```text
+   ADDED  [EXACT — the finding] the INSTANTON reading survives where the DEFECT reading died,
+                  and the discriminant is stated: defects need HOMOTOPY (π_k = 0 here, R42.4),
+                  instantons need an ACTION (E = q exists). A = Ω·p^{−q} = exp(S − βE)
+                  identically, so R13's A < 1 IS the dilute-gas condition F = E − TS > 0
+                  (verified at six cells including three with A < 1)
+   ADDED  [RULE]  a triage rule for future physics seeds: this model has an action and no
+                  topology, so action-based frames can land and homotopy-based frames cannot
+   ADDED  [PRE-REGISTERED TEST] does the multi-instanton sum EXPONENTIATE? The two-replica
+                  identity's sum over collision multiplicity t is the natural index; if it
+                  exponentiates the instanton frame becomes a tool, not a name
+   ADDED  [EXACT] ADMISSIBILITY TRIVIALIZES THE WHOLE RECIPROCITY FAMILY: p ≡ 1 mod 8 makes −1
+                  and 2 both squares mod p, so every Hilbert symbol (a,p)_v with a ∈ ⟨−1,2⟩ is
+                  +1 at EVERY place (computed at four admissible p and seven a), alongside the
+                  trivial Legendre symbol, trivial Artin symbol and residue degree 1. A class
+                  of invariants retired in principle — same shape as R44's prohibition
+   ADDED  [CORRECTION] the ζ₈ anomaly's home is the WEIL INDEX (μ₈-valued) = Milgram's
+                  signature mod 8 (R55), NOT the Hilbert symbol (μ₂-valued, the double cover's
+                  cocycle). Off by a factor 4 in the order of the group; handed to R58 as a
+                  quadratic-form/Witt-group item rather than a symbol computation
+   ADDED  [HYGIENE] "p ≡ 1 mod n" now has FIVE names (R43.4, R44, R45, R56, R57) and exactly
+                  one consequence (R43.4's identically-1 fingerprint). Recommendation: close any
+                  future splitting/Frobenius/reciprocity seed as a rename unless it produces a
+                  consequence R43.4 does not
+   ADDED  [EXACT, not new] the 2-power connected covers of G_m ARE the fold tower, so the 2-part
+                  of π₁^ét is ℤ₂ — R43.1 from the geometric side, and the μ_{2^k} kernels are
+                  R52.1's past cones. Three frames, one fibration
+   KILLED         the two-place Hilbert product formula as a source of content (true, contentless)
+   KILLED         anabelian reconstruction: non-hyperbolic (χ = 0) AND π₁^ét(G_m) = ℤ̂ is the same
+                  for all such curves, so it reconstructs nothing; the anchored classification is
+                  reconstruction in a different sense (data from invariants)
+   KILLED         gravitational instantons (no metric degree of freedom, empty bulk)
+   [VOCAB]        class field theory / Artin reciprocity — correct name, elementary content
+```
+
+**The finding, in one sentence.** The batch splits cleanly along a line the round can now state as a
+rule: **this object has an action and no topology**, so the instanton reading *lands exactly* where
+R42's defect reading was empty — `A = Ω·p^{−q}` is literally `exp(S − βE)`, a one-instanton fugacity
+times an entropy factor, and R13's collapse criterion `A < 1` **is** the dilute-gas condition
+`F = E − TS > 0` — while every arithmetic item in the batch dies of the same cause, and the cause is
+worth more than the items: **admissibility trivializes the entire reciprocity family**, since
+`p ≡ 1 mod 2^{20}` forces `p ≡ 1 mod 8` and therefore makes `−1` and `2` both squares mod `p`, so the
+Legendre symbol, the Artin symbol, every residue degree and **every Hilbert symbol of `(a, p)` at
+every place, including the wild one, is trivial by construction** — a class-level exclusion in the
+shape of R44's prohibition; the addendum's identification of the `ζ₈` anomaly with a Hilbert symbol is
+off by a factor of four in the order of the group and is corrected to the **Weil index**, i.e. R55's
+signature mod 8; and `π₁^ét`, anabelian geometry and gravitational instantons contribute a fifth name
+for `ℤ₂`, a kill on non-hyperbolicity, and a kill on the absence of a metric — with one hygiene
+finding worth carrying forward: `p ≡ 1 mod n` has now been renamed five times and has exactly one
+consequence, so future seeds arriving at "reciprocity" should be closed on sight.

@@ -24,6 +24,7 @@ mindmap
         ■ ROWENERGY.COPRIME.THM
     arith
       (unclustered)
+        ▧ INSTANTONS.LAND.RECIPROCITY.IS.TRIVIAL.BY.CONSTRUCTION
         ▧ PADIC.HODGE.COMPARES.THE.WRONG.PLACES.FOLD.IS.LUBIN.TATE
     attack
       the fence
@@ -215,7 +216,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `PADIC.HODGE.COMPARES.THE.WRONG.PLACES.FOLD.IS.LUBIN.TATE` | `Proxigap/Domain/ROUTES.md` | — |
+| (unclustered) | `PADIC.HODGE.COMPARES.THE.WRONG.PLACES.FOLD.IS.LUBIN.TATE`, `INSTANTONS.LAND.RECIPROCITY.IS.TRIVIAL.BY.CONSTRUCTION` | `Proxigap/Domain/ROUTES.md` | — |
 
 ### attack
 
