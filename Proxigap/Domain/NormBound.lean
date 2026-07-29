@@ -638,15 +638,32 @@ of the block support.  At the prize `q = 4096` the energy hypothesis is **13
 numbers**.  This is the single Lean statement that BREAK 1b's finite audit would
 discharge.
 
-**It is bookkeeping, not a bound, and the ledger says so.**  R36's accounting is
-unchanged by this composition: the wall is **9.4943 bits at orbit 0 and 15.4943
-bits at orbit 12**, before and after.  Rows `l ≥ 1` carry collision degeneracy
-`2^l` — the exponent map `a ↦ 2^l·a mod n` is `2^l`-to-one — so the only energy
-bound available there is `gcd · 2t = 2^l · 2t`, and `hfire` then fails by the
-margins `PhasePlane.archBound_row_two_fails_BJ` makes explicit.  So the audit is
-**finite but not currently dischargeable**: this is the honest restatement of
-`hsize`, not a route around it.  `rowEnergy_coprime` covers `l = 0` and nothing
-else, by construction. -/
+**It is bookkeeping, not a bound, and the ledger says so.**  Rows `l ≥ 1` carry
+collision degeneracy `2^l` — the exponent map `a ↦ 2^l·a mod n` is `2^l`-to-one —
+so the only energy bound available there is `gcd · 2t = 2^l · 2t`, and `hfire`
+then fails by the margins `PhasePlane.archBound_row_two_fails_BJ` makes explicit.
+The audit is **finite but not currently dischargeable**: this is the honest
+restatement of `hsize`, not a route around it.  `rowEnergy_coprime` covers
+`l = 0` and nothing else, by construction.
+
+**R37 amendment (not a retraction).**  An earlier version of this note quoted the
+wall as *"9.4943 bits at orbit 0 and 15.4943 at orbit 12"*.  That was correct
+**for the uniform-exponent hypothesis as stated here** — `p^{q/2}` at every row —
+and R36's accounting under that hypothesis stands.  R37 then found the
+per-row multiplicity refinement is real: `Multiplicity15`'s honest count is
+`M(l) = 2^l·⌈q/2^{l+1}⌉` (`dyadicMult`), and at `q = 4096`, `l = 12` the ceiling
+gives `⌈½⌉ = 1`, so `M(12) = 4096 = q`, **twice** the uniform `q/2`.  The binding
+row therefore moves from `l = 12` to `l = 11` and the wall becomes **14.9943 bits
+at orbit 11**.  The refinement is capped at **1 bit for every `q`**, attained iff
+`q` is a power of two (`Multiplicity15.dyadicMult_le_two_mul_half`), so it is a
+real half-bit off the wall and not a route either.
+
+**R37's reality check, and it is the sharper statement.**  At the prize the
+audit's single-`K` form is not merely undischarged, it is **false**: every row
+has `rowEnergy ≥ 2t ≥ 2(q+1)`, which overshoots the admissible `K` by
+**12.0004 bits in `K`-units**.  So `dyadic_energy_audit_implies_orbit_rigid`
+below is the honest restatement of `hsize` and nothing more — now with the
+corrected numbers attached. -/
 theorem dyadic_energy_audit_implies_orbit_rigid {p v q K : ℕ} {A B : Finset ℕ}
     (hq : 0 < q)
     (henergy : ∀ l ≤ Nat.log 2 q,

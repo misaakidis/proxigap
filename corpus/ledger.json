@@ -5763,7 +5763,7 @@
       "fence": "ZERO BITS OF ESTIMATE. The statement is strictly weaker, hence the theorem strictly stronger, but the wall is unchanged: 9.4943 bits at orbit 0 and 15.4943 at orbit 12, before and after. What it buys is that BREAK 1b becomes visibly a statement about 13 numbers rather than 4096, not any movement against it. R36 priced this explicitly as a mode-12 instance.",
       "payoff": "The forall-row hypothesis of NormBound.hsize_of_row_energies now has a 13-element target set, which is what makes a per-row energy audit finite and checkable; and the original theorem name is preserved as a corollary so nothing downstream breaks.",
       "cluster": "rigidity15",
-      "note": "Task #70, from the reasoner's R36.5 spec. Zero sorry, no native_decide, standard axioms on all five declarations, root lake build clean. exists_band_odd_factor is retained since it is band_orbit_iff's forward half.",
+      "note": "Task #70, from the reasoner's R36.5 spec. AMENDED in task #74 for R37 (the fence field is immutable, so this note is authoritative over it). The fence's \"wall unchanged at 9.4943 / 15.4943\" was correct for the UNIFORM-exponent hypothesis p^(q/2) at every dyadic row, which is what this theorem quantifies; R36's accounting under that hypothesis stands. R37 then showed the per-row multiplicity is real: Multiplicity15's honest count is dyadicMult q l = 2^l * ceil(q / 2^(l+1)), and at q = 4096, l = 12 the ceiling gives 1, so M(12) = q = twice the uniform q/2. The binding row moves to l = 11 and the wall is 14.9943 bits; the refinement is capped at 1 bit for all q, attained iff q is a 2-power. So the dyadic tightening is still zero bits by itself, but the dyadic INDEX it exposes is what makes the per-row refinement expressible at all. Zero sorry, no native_decide, standard axioms on all five declarations, root lake build clean. exists_band_odd_factor is retained since it is band_orbit_iff's forward half.",
       "edges": []
     },
     "DYADIC.ENERGY.AUDIT.THM": {
@@ -5778,7 +5778,7 @@
       "fence": "BOOKKEEPING, NOT BOUNDS. R36's accounting is unchanged: the wall is 9.4943 bits at orbit 0 and 15.4943 bits at orbit 12, before and after. Rows l &gt;= 1 carry collision degeneracy 2^l (the map a -&gt; 2^l a mod n is 2^l-to-one), so the only available energy bound there is gcd*2t = 2^l*2t, and hfire then fails by the margins PhasePlane.archBound_row_two_fails_BJ makes explicit. The audit is FINITE but NOT currently dischargeable. This is the honest restatement of hsize, not a route around it; rowEnergy_coprime covers l = 0 and nothing else, by construction.",
       "payoff": "Turns \"audit the 13 energies\" into one typecheckable Lean statement instead of two that must be matched by hand, so any future per-row energy result plugs straight into char-0 rigidity with no glue.",
       "cluster": "rigidity15",
-      "note": "Task #71. hsize_of_row_energies is left intact under its own name so existing consumers are unaffected; the dyadic version is added alongside. Both are on NormBound's INTERFACE line and are complex-free in statement; quarantine lint clean. Zero sorry, no native_decide, standard axioms, root lake build clean.",
+      "note": "Task #71; AMENDED in task #74 for R37 (the fence field is immutable, so the amendment lives here and is authoritative over it). The fence's \"9.4943 bits at orbit 0 and 15.4943 at orbit 12\" was correct FOR THE UNIFORM-EXPONENT hypothesis p^(q/2) at every row, and R36's accounting under that hypothesis stands -- amended, not retracted. With the per-row multiplicity dyadicMult q l = 2^l * ceil(q / 2^(l+1)) the binding row moves from l = 12 to l = 11 and the wall is 14.9943 bits at orbit 11; the refinement is capped at 1 bit for every q, attained iff q is a 2-power. Sharper still, from R37: at the prize the single-K audit is not merely undischarged but FALSE -- every row has rowEnergy >= 2t >= 2(q+1), overshooting the admissible K by 12.0004 bits in K-units. The audit form is the honest restatement of hsize, not a discharge path. hsize_of_row_energies is left intact under its own name; both dyadic and uniform forms are on NormBound's INTERFACE line and are complex-free in statement.",
       "edges": []
     },
     "PERROW.MULTIPLICITY.BUYS.HALF.A.BIT": {
@@ -5817,6 +5817,21 @@
       "payoff": "Turns the directory's [proved] docstring claims into build-verified ones, removes the duplicated-private drift surface, and corrects two prose sketches that would have propagated as false lemma statements. The lowercase univ naming is left as-is deliberately.",
       "cluster": "metaplectic",
       "note": "Failure mode worth recording: hand-assembly without a toolchain produced theorems that were all correct and two sketches that were both wrong. Prose about unproved statements is where the errors landed, not the proofs.",
+      "edges": []
+    },
+    "MULTIPLICITY15.DYADICMULT.THM": {
+      "id": "MULTIPLICITY15.DYADICMULT.THM",
+      "statement": "R37's per-row multiplicity is defined and its arithmetic proved: dyadicMult q l = 2^l * ceil(q / 2^(l+1)). dyadicMult_le : dyadicMult q l &lt;= q whenever 2^l &lt;= q, so the refinement never exceeds twice the uniform q/2 -- capped at ONE BIT for every q. dyadicMult_top : q &lt;= 2^(l+1) forces the ceiling to 1, so dyadicMult q l = 2^l; dyadicMult_two_pow : dyadicMult (2^L) L = 2^L, i.e. the bit is attained exactly at a 2-power band. At q = 4096, l = 12 this gives dyadicMult = 4096 = q, twice the uniform 2048. The wrap-around factor behind it is PROVED, not asserted: dyadic_row_mod_eq_iff shows 2^s(2i+1) mod 2^(v+1) depends on i only through i mod 2^(v-s), and card_dyadic_fibre shows every fibre of that map on range(2^v) has exactly 2^s elements -- the count Multiplicity15's own docstring had left as unformalized arithmetic bookkeeping.",
+      "status": "THM",
+      "home": "Proxigap/Domain/Multiplicity15.lean",
+      "home_anchor": "theorem card_dyadic_fibre",
+      "object": "the per-row exponent M in Multiplicity15.orbit_rigid_of_norm_lt_split, at band width q and dyadic row 2^l",
+      "technique": "the exponent map factors through i mod 2^(v-s) after cancelling 2^s and then 2 (Nat.mul_mod_mul_left twice); the fibre is then the image of range(2^s) under t -&gt; r + t*2^(v-s), counted by card_image_of_injective. The cap dyadicMult q l &lt;= q splits on 2*2^l &lt;= q+1: below it the division bound suffices, above it the ceiling is forced to 1 and 2^l &lt;= q closes it.",
+      "scale": "general q and l; the headline instance is q = 4096, l = 12, where dyadicMult = 4096 = q",
+      "fence": "NOTHING CONSUMES dyadicMult YET. Two steps remain and are stated verbatim in the module: (i) card_band_dyadic_values -- that exactly dyadicMult q s of the i in range(2^v) have their row 2^s(2i+1) mod 2^(v+1) inside the band [1,q], which is card_dyadic_fibre summed over the ceil(q/2^(s+1)) admissible odd values; (ii) pow_dvd_sepRes_twistPoly_dyadic -- feeding (i)'s Finset to pow_dvd_sepRes_of_band in place of range m. Only after those can orbit_rigid_of_norm_lt_split be instantiated at M := dyadicMult q. Also: the refinement is worth +0.5000 bits at the WALL, not +1, because the binding row moves from l = 12 to l = 11 (which is unchanged) -- the wall goes 15.4943 -&gt; 14.9943 bits at orbit 11.",
+      "payoff": "Turns R36's \"the wall is unchanged\" into an amended, correct statement, and proves the wrap-around fibre count that both R15.3's uniform claim and R37's per-row refinement rest on. The +1 bit at the top row is now an arithmetic theorem rather than a hand count.",
+      "cluster": "rigidity15",
+      "note": "Task #74, from R37's spec. R36 is AMENDED, not retracted: 15.4943 at orbit 12 was correct for the uniform-exponent hypothesis as stated. Zero sorry, no native_decide, standard axioms on all six declarations (dyadicMult itself needs only propext), root lake build clean at 3380 jobs.",
       "edges": []
     }
   }

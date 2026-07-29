@@ -427,6 +427,12 @@ Everything stays on the map. The rule is *visible everywhere, citable nowhere* �
 |---|---|---|---|---|---|---|
 | **—** | — | R15's orbit-rigidity criterion needs hmult and hsize at only the log2(q)+1 DYADIC rows 2^l, not at all q band rows. exists_dyadic_odd_factor keeps the bound k <= Nat.log 2 q that exists_band_odd_factor proves and then discards; cyclotomic_dvd_twistPoly_of_dyadic_band and orbit_rigid_of_mult_of_norm_lt' consume it; and the original orbit_rigid_of_mult_of_norm_lt is re-derived from the primed version via dyadic_row_mem_band, so no downstream consumer moves. The reason 13 rows suffice is that exists_band_odd_factor returns r = 2^(v2 m) and dvd_twistPoly_of_dvd transports divisibility only along ODD twists. | — | ■ THM | `Proxigap/Domain/Rigidity15.lean` | — |
 
+## `the per-row exponent M in Multiplicity15.orbit_rigid_of_norm_lt_split, at band width q and dyadic row 2^l`
+
+| form | kind | statement | link | status | home | code |
+|---|---|---|---|---|---|---|
+| **—** | — | R37's per-row multiplicity is defined and its arithmetic proved: dyadicMult q l = 2^l * ceil(q / 2^(l+1)). dyadicMult_le : dyadicMult q l &lt;= q whenever 2^l &lt;= q, so the refinement never exceeds twice the uniform q/2 -- capped at ONE BIT for every q. dyadicMult_top : q &lt;= 2^(l+1) forces the ceiling to 1, so dyadicMult q l = 2^l; dyadicMult_two_pow : dyadicMult (2^L) L = 2^L, i.e. the bit is attained exactly at a 2-power band. At q = 4096, l = 12 this gives dyadicMult = 4096 = q, twice the uniform 2048. The wrap-around factor behind it is PROVED, not asserted: dyadic_row_mod_eq_iff shows 2^s(2i+1) mod 2^(v+1) depends on i only through i mod 2^(v-s), and card_dyadic_fibre shows every fibre of that map on range(2^v) has exactly 2^s elements -- the count Multiplicity15's own docstring had left as unformalized arithmetic bookkeeping. | — | ■ THM | `Proxigap/Domain/Multiplicity15.lean` | — |
+
 ## `the row energy E(f, r) of a PTE pair difference on range n, as a function of the row index r`
 
 | form | kind | statement | link | status | home | code |

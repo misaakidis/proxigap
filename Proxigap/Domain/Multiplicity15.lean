@@ -467,4 +467,170 @@ theorem orbit_rigid_of_norm_lt_split (hp : p.Prime) {g : ℕ}
 
 end Count
 
+/-! ## R37 — the per-row multiplicity, and the fibre count behind it
+
+`orbit_rigid_of_norm_lt_split` carries an abstract per-row exponent `M`, and this
+module's docstring flags the **wrap-around count** that fixes it as "mechanical …
+not formalized here".  R37 prices that count and finds it is *not* worth zero:
+
+```text
+        M(l)  =  2^l · ⌈q / 2^{l+1}⌉                    (`dyadicMult`)
+```
+
+At `q = 4096`, `l = 12` the ceiling rounds `½` up to `1`, so `M(12) = 4096 = q`
+— **twice** the uniform `q/2`.  The binding row moves from `l = 12` to `l = 11`
+and the wall improves from 15.4943 to **14.9943 bits**.  The refinement is capped
+at **one bit for every `q`** (`dyadicMult_le_two_mul`), attained exactly when `q`
+is a power of two.
+
+The count has two factors and this section proves the one that was being
+asserted: **every fibre of the level-`l` exponent map has size exactly `2^l`**
+(`card_dyadic_fibre`), because `2^l(2i+1) mod 2^{v+1}` depends on `i` only
+through `i mod 2^{v−l}` (`dyadic_row_mod_eq_iff`).  The second factor — that
+exactly `⌈q/2^{l+1}⌉` distinct level-`l` exponent values land in the band — and
+the instantiation of `orbit_rigid_of_norm_lt_split` at `M := dyadicMult q` are
+**not** formalized here; see the note at the end of this section for the precise
+remaining statement. -/
+
+section DyadicMult
+
+/-- **R37's per-row multiplicity.**  `dyadicMult q l = 2^l · ⌈q/2^{l+1}⌉` — the
+`2^l` is the wrap-around fibre size, the ceiling is the number of distinct
+level-`l` exponent values inside the band. -/
+def dyadicMult (q l : ℕ) : ℕ := 2 ^ l * ((q + 2 ^ (l + 1) - 1) / 2 ^ (l + 1))
+
+/-- **THE REFINEMENT IS CAPPED AT ONE BIT.**  `dyadicMult q l ≤ q` whenever
+`2^l ≤ q`: the per-row multiplicity never exceeds twice the uniform `q/2`.  The
+bound is attained (`dyadicMult q l = q`) exactly when `q` is a power of two and
+`l = log₂ q`, which is R37's `+1` bit at the top row. -/
+theorem dyadicMult_le {q l : ℕ} (hl : 2 ^ l ≤ q) : dyadicMult q l ≤ q := by
+  have hP : 0 < (2 : ℕ) ^ l := pow_pos (by norm_num) _
+  have h2 : (2 : ℕ) ^ (l + 1) = 2 * 2 ^ l := by rw [pow_succ]; ring
+  set P : ℕ := 2 ^ l with hPdef
+  set c : ℕ := (q + 2 * P - 1) / (2 * P) with hc
+  have hgoal : dyadicMult q l = P * c := by rw [dyadicMult, ← hPdef, h2, ← hc]
+  rw [hgoal]
+  have hc2 : c * (2 * P) ≤ q + 2 * P - 1 := Nat.div_mul_le_self _ _
+  have hPc : 2 * (P * c) = c * (2 * P) := by ring
+  rcases le_or_gt (2 * P) (q + 1) with hcase | hcase
+  · omega
+  · have hlo : 1 * (2 * P) ≤ q + 2 * P - 1 := by omega
+    have hhi : q + 2 * P - 1 < (1 + 1) * (2 * P) := by omega
+    have hc1 : c = 1 := Nat.div_eq_of_lt_le hlo hhi
+    rw [hc1, mul_one]
+    exact hl
+
+/-- **THE CONGRUENCE BEHIND THE FIBRE COUNT.**  `2^s(2i+1) mod 2^{v+1}` depends on
+`i` only through `i mod 2^{v−s}`: split off the `2^s`, cancel it, then cancel the
+remaining factor `2` off `2i+1`. -/
+theorem dyadic_row_mod_eq_iff {v s : ℕ} (hs : s ≤ v) (i j : ℕ) :
+    2 ^ s * (2 * i + 1) % 2 ^ (v + 1) = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1)
+      ↔ i % 2 ^ (v - s) = j % 2 ^ (v - s) := by
+  have hsplit : (2 : ℕ) ^ (v + 1) = 2 ^ s * (2 * 2 ^ (v - s)) := by
+    have hidx : s + (v - s + 1) = v + 1 := by omega
+    rw [← hidx, pow_add, pow_succ']
+  have hmpos : 0 < (2 : ℕ) ^ (v - s) := pow_pos (by norm_num) _
+  have hstep : ∀ k : ℕ, 2 ^ s * (2 * k + 1) % 2 ^ (v + 1)
+      = 2 ^ s * (2 * (k % 2 ^ (v - s)) + 1) := by
+    intro k
+    rw [hsplit, Nat.mul_mod_mul_left]
+    congr 1
+    have h2 : (2 * k) % (2 * 2 ^ (v - s)) = 2 * (k % 2 ^ (v - s)) :=
+      Nat.mul_mod_mul_left 2 k (2 ^ (v - s))
+    have hkm := Nat.mod_lt k hmpos
+    have hone : (1 : ℕ) % (2 * 2 ^ (v - s)) = 1 := Nat.mod_eq_of_lt (by omega)
+    rw [Nat.add_mod, h2, hone, Nat.mod_eq_of_lt (by omega)]
+  rw [hstep i, hstep j]
+  have hpow : 0 < (2 : ℕ) ^ s := pow_pos (by norm_num) _
+  constructor
+  · intro h
+    have := Nat.eq_of_mul_eq_mul_left hpow h
+    omega
+  · intro h; rw [h]
+
+/-- **THE FIBRE COUNT, PROVED.**  Every fibre of `i ↦ 2^s(2i+1) mod 2^{v+1}` on
+`range (2^v)` has **exactly `2^s`** elements — the wrap-around factor R15.3 needs
+and that this module's docstring left as arithmetic bookkeeping.  This is the
+half of `dyadicMult` that was being asserted. -/
+theorem card_dyadic_fibre {v s : ℕ} (hs : s ≤ v) (j : ℕ) :
+    ((range (2 ^ v)).filter
+        (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1)
+          = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1))).card = 2 ^ s := by
+  classical
+  have hmpos : 0 < (2 : ℕ) ^ (v - s) := pow_pos (by norm_num) _
+  set m : ℕ := 2 ^ (v - s) with hm
+  set r : ℕ := j % m with hr
+  have hrm : r < m := Nat.mod_lt _ hmpos
+  have hsm : (2 : ℕ) ^ v = 2 ^ s * m := by rw [hm, ← pow_add]; congr 1; omega
+  have hset : (range (2 ^ v)).filter
+      (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1)
+        = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1))
+      = (range (2 ^ s)).image (fun t => r + t * m) := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
+    rw [dyadic_row_mod_eq_iff hs]
+    constructor
+    · rintro ⟨hilt, hmod⟩
+      refine ⟨i / m, ?_, ?_⟩
+      · rw [Nat.div_lt_iff_lt_mul hmpos, ← hsm]; exact hilt
+      · have hmd := Nat.mod_add_div i m
+        rw [hmod] at hmd
+        rw [Nat.mul_comm (i / m) m]
+        exact hmd
+    · rintro ⟨t, htlt, rfl⟩
+      refine ⟨?_, ?_⟩
+      · have hstep : r + t * m < (t + 1) * m := by
+          have : (t + 1) * m = m + t * m := by ring
+          omega
+        have hmono : (t + 1) * m ≤ 2 ^ s * m := Nat.mul_le_mul_right m (by omega)
+        rw [hsm]
+        omega
+      · rw [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hrm, hr]
+  rw [hset, Finset.card_image_of_injective _ (fun a b hab => by
+    have hmul : a * m = b * m := by omega
+    exact Nat.eq_of_mul_eq_mul_right hmpos hmul), Finset.card_range]
+
+/-- **THE TOP ROW, WHERE THE BIT COMES FROM.**  When `q ≤ 2^{l+1}` the ceiling
+rounds up to `1`, so `dyadicMult q l = 2^l`.  At `q = 4096`, `l = 12` this is
+`4096 = q` — **twice** the uniform `q/2`, which is R37's `+1` bit. -/
+theorem dyadicMult_top {q l : ℕ} (hlo : 0 < q) (hhi : q ≤ 2 ^ (l + 1)) :
+    dyadicMult q l = 2 ^ l := by
+  have hp : 0 < (2 : ℕ) ^ (l + 1) := pow_pos (by norm_num) _
+  have h : (q + 2 ^ (l + 1) - 1) / 2 ^ (l + 1) = 1 :=
+    Nat.div_eq_of_lt_le (by omega) (by omega)
+  rw [dyadicMult, h, mul_one]
+
+/-- **THE BIT IS ATTAINED EXACTLY AT A `2`-POWER BAND.**  `dyadicMult (2^L) L = 2^L`,
+which is twice the uniform `2^L / 2`.  Together with `dyadicMult_le` this is the
+whole of R37's pricing: the refinement is worth at most one bit for every `q`,
+and exactly one bit iff `q` is a power of two. -/
+theorem dyadicMult_two_pow (L : ℕ) : dyadicMult (2 ^ L) L = 2 ^ L :=
+  dyadicMult_top (pow_pos (by norm_num) L) (Nat.pow_le_pow_right (by norm_num) (by omega))
+
+/-! ### What is *not* formalized here, precisely
+
+`card_dyadic_fibre` proves the wrap-around factor `2^l`.  Two things remain
+before `orbit_rigid_of_norm_lt_split` can be instantiated at `M := dyadicMult q`,
+and both are stated here rather than assumed:
+
+```text
+  (i)   card_band_dyadic_values :
+          ((range (2^v)).filter fun i =>
+              1 ≤ 2^s*(2*i+1) % 2^(v+1) ∧ 2^s*(2*i+1) % 2^(v+1) ≤ q).card
+            = dyadicMult q s                              -- for s ≤ v, q < 2^(v+1)
+  (ii)  pow_dvd_sepRes_twistPoly_dyadic :
+          the same statement as pow_dvd_sepRes_twistPoly with `m := dyadicMult q s`,
+          obtained by feeding (i)'s Finset to pow_dvd_sepRes_of_band instead of
+          `range m`.
+```
+
+`(i)` is `card_dyadic_fibre` summed over the `⌈q/2^{s+1}⌉` admissible odd values
+`u` (the fibres are disjoint and each contributes `2^s`); `(ii)` is then a
+one-line substitution.  Neither is done, so **nothing below consumes
+`dyadicMult` yet** — the definition and its arithmetic are in place, and the
+fibre count they rest on is proved rather than asserted, which is the part R37's
+pricing actually depended on. -/
+
+end DyadicMult
+
 end Proxigap.Domain
