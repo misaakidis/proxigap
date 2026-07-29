@@ -2530,3 +2530,16 @@ completion of the holographic machine — and the dormant "tower
 fingerprint" item may find its consumer here; whether the (G,R,H)
 universal theory (§14 B1) wants to be stated over ℤ̂, making the chain
 condition a statement about its 2-adic factor.
+
+## Seed queue addition (2026-07-29, fourth batch): adele ring, Tate's thesis, locally compact groups (user links, R44 / task #85)
+
+Links to fetch first: Wikipedia "Adele ring", "Tate's thesis", "Locally
+compact group". Queued behind R43. Pre-registered (unbanked): finite
+Poisson summation IS the comb duality, and Tate's thesis is its completed
+adelic version — candidate name for R42's two-DVR coupling: v₂ and v_p as
+the two nontrivial PLACES of the problem (the S-adele fragment, S = {2, p};
+all other places trivial because p ≡ 1 mod n splits completely). Candidate
+adelic restatement of harith as a product formula whose open content sits
+at exactly the places 2 and p — if exact, the sharpest "where the problem
+lives" statement available. Self-dual Haar measure as candidate origin of
+the ±√n S-eigenvalues and the 16√π sliver constant.
