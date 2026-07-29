@@ -1714,3 +1714,132 @@ pairs are `E = q` excitations. **Energy = accidental agreement.**
 | 3a zero-point motion | `[VOCAB]` | right shape, wrong mechanism; our theorem strictly sharper (cf. R31.3) |
 | 3b supersolid | `[VOCAB]` + exact number | delocalised fraction `= 1/127`; composes with §1 |
 | 3c Pomeranchuk | **`[KILLED]`** | our melting curve is monotone — no minimum exists |
+
+---
+
+## Quasihelium and superconductivity (2026-07-29, continuation seed)
+
+*Six candidates. **Two land: the gap is exact (with a variable correction the seed
+got wrong), and Meissner is the SAME mechanism as nobility — one identity earning
+three names, which is the round's main finding. Four die, one of them on a
+self-discipline point worth more than the analogy.***
+
+### 1. The gap — `[EXACT]`, in the support variable, not the energy variable
+
+`Defect.card_sdiff_add_card_sdiff_ge` gives `|M △ M'| ≥ 2q + 2` at `char > q`, and
+under rigidity the sharper `|M △ M'| = 2t ≥ 2·d0(q)` (since `d0(q) ≥ q+1`):
+
+```text
+        q = 1024 :  2·d0 = 4096   vs  2q+2 = 2050        q = 4096 :  2·d0 = 16384  vs 8194
+```
+
+> **`[EXACT]` The move spectrum has a hard gap: there are ZERO moves below
+> `2·d0(q)`, and above it the free energy `F(t) = q log p − log[C(m̄,t)C(n−m̄,t)]`
+> suppresses them** (R12.3: `f(2049) = −1 009 908`, rising to the peak only at
+> `t* = 262 128`). Hard gap plus thermally suppressed excitations above it **is**
+> the BCS spectral picture, and the elementary excitations are *collective* —
+> whole-block swaps of size `D` each, never single points. That half of the seed
+> is right and it is exact.
+
+**Two corrections the seed needs.**
+
+* **The gap is in the SUPPORT variable `t`, not in the Boltzmann energy `E`.** In
+  the coordinates just pinned, `E = q` for *every* sporadic move regardless of
+  size, so `E` cannot see the floor. The gapped variable is `t`; the thermal
+  variable is `E`. **Two different axes, and conflating them would be the round's
+  easiest error.**
+* **R15's firing condition is NOT a gap equation.** A BCS gap equation is
+  *self-consistent* (Δ determined by an integral over Δ). `d0(q)` is determined by
+  `q` alone, with no self-consistency anywhere, and R15's criterion is a height
+  inequality. **That identification is withdrawn.**
+
+### 2. Meissner — `[SAME MECHANISM]`, and the round's main finding
+
+`psum_block_eq_zero` says the band field cannot couple to a full block. Asked
+whether this is a new face or the one already certified: **it is the same one.**
+Closed-shell nobility, Meissner expulsion, and syndrome inertness are all
+`χ(coset) = 0` — *a complete character sum over an orthogonal family vanishes*.
+
+> **ONE identity, THREE names. Record it as one mechanism with three names, not as
+> three discoveries.** This is the correct bookkeeping and it is what the round
+> asked for.
+
+**And our object is *sharper* than the physics.** The Meissner effect has a
+**penetration depth** `λ_L` — the field decays exponentially into the condensate.
+Block inertness is **exact**: the field is expelled *identically*, with **no length
+scale at all**. **A rare case where the mathematics is strictly cleaner than the
+analogy** — and it has a consequence for item 5.
+
+### 3. Cooper pairing — `[KILLED]`, and the two `2`s are different
+
+Moves are pairs `(A,B)`, so "move = Cooper pair" is superficially available. It
+fails on mechanism: a Cooper pair binds *two fermions at ±k with opposite spin via
+an attractive interaction*, producing an order parameter with a phase. Our `(A,B)`
+are two *sets* of size `t`, with no `±k`, no interaction, no phase.
+
+> **The decisive point: the `2` in `|M △ M'| = 2t` is `|A| = |B|`, i.e. conservation
+> of `|M|` — a NUMBER constraint. The `2` in flux quantum `h/2e` is CHARGE doubling.
+> Different `2`s.** The flux-quantization reading is withdrawn.
+
+### 4. Josephson — `[KILLED]`
+
+The coset split does couple two half-domains through `twist_ζ`, and `ζ^r` is
+genuinely a phase. But the coupling is a **convolution** —
+`Ĝ_{v+1}(ξ) = Ĝ_v(ξ)·Ĝ_v(twist_ζ ξ)`, a *product* — not a sinusoidal
+current–phase relation, and there is **no current, no chemical potential, no
+dynamics** to carry one. R19's `λ`-structure (`λ = 0` crystalline, `λ ≠ 0`
+structureless) is a *statistical* dichotomy, not a mode structure. Nothing transfers.
+
+### 5. Type I / vortex — `[the arithmetic is exact; the physics input is not]`
+
+The structural prediction is right and is already a theorem: **exactly one partial
+block, never zero and never many** (`CRYSTAL.FRACTION.NEVER.INTEGRAL` + R12.2's
+confinement argument). Type II would predict a lattice of many quantized defects,
+and the two-branch law excludes it. Consistent.
+
+The `κ` arithmetic is exact and mildly pretty:
+
+```text
+        κ := q/d0(q) = mantissa(q)/2 ,   "type I"  ⟺  κ < 1/√2  ⟺  mantissa(q) < √2
+        q = 4096 : mantissa 1.0000, κ = 0.5000  TYPE I (deepest)
+        q = 4095 : mantissa 1.9995, κ = 0.9998  type II       ← one grid step away
+        q = 2896 : mantissa 1.4141, κ = 0.7070  TYPE I  |  q = 2897 : 1.4146 → type II
+```
+
+> **But I decline to claim this as evidence.** `λ_L = q` is post hoc, and item 2
+> shows our expulsion has **no penetration depth at all** — so `κ = λ_L/ξ` is
+> computed from an identification the mathematics contradicts. **The agreement of a
+> post-hoc `κ` with an independently-proved fact is not confirmation of anything.**
+> Recorded as arithmetic (`d0(q)/q = 2/mantissa(q)`, exact), not as a transfer.
+
+### 6. He-4 vs He-3, and whether "quasihelium" earns its keep — `[it does not]`
+
+The one real mapping: **subsets are antisymmetric** (Pauli, exterior algebra —
+R31.3) while **syndromes are symmetric** (a sum over the points), and condensation
+is at the syndrome level. So "He-4 (bosons condense directly) vs He-3 (fermions
+must pair first)" maps to "syndrome level vs subset level". **Exact, and trivial —
+it restates that fibres are the objects of interest.**
+
+**"Quasihelium" fails.** It adds nothing "fibre" does not already say, and it
+imports a boson/fermion distinction R31.3 showed does not apply here: our
+configuration space has **no symmetric sector at all**. A name that imports a
+dichotomy the object lacks is a liability. **Do not adopt it.**
+
+### Consolidated: the condensed-matter face, complete
+
+After this round the condensed-matter dictionary is **three items, not thirty**:
+
+```text
+   1. ONE MECHANISM, THREE NAMES :  χ(coset) = 0 — a complete character sum vanishes.
+        = closed-shell nobility = Meissner expulsion = syndrome inertness
+        (and OURS IS SHARPER: exact expulsion, no penetration depth)
+   2. ONE SPECTRAL GAP           :  no moves below 2·d0(q); thermal suppression above.
+        Gapped variable = support t.  Thermal variable = E.  Do not conflate.
+   3. ONE TEMPERATURE            :  T = 1/log p ; E = accidental agreement ;
+        crystal = the E = 0 ground state ; capacity curve = the freezing line ;
+        the prize is GLOBALLY MOLTEN, LOCALLY FROZEN ; proof needs 10.5× deeper freezing.
+```
+
+Everything else offered by the seeds — Cooper pairing, Josephson, vortex lattices,
+Pomeranchuk, Aufbau, Madelung, zero-point motion, quasihelium — is vocabulary or
+killed. **The face is complete, and it is small. That smallness is the result.**
