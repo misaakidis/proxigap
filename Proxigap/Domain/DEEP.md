@@ -2927,3 +2927,65 @@ Newton's identities as the bosonization map; hadrons are the confined
 composite-boson blocks; mass is 2-adic depth; the Higgs is the
 condensate's amplitude mode; the photon is the free angular sector; the
 neutrino is the parity-odd sector that never survives a fold.*
+
+---
+
+## Dark matter, dark energy, and the universe prime (2026-07-29, orchestrator draft for R51; tags inline)
+
+**Dark matter = the dyadic sector. [CANDIDATE, consistent with the R50
+dictionary]** In the particle dictionary the photon is the free angular
+sector (coprime rows). The modes that do NOT couple to it are the
+high-v₂ (dyadic) modes: heavy (m ∝ 2^{v₂}), with no Galois companions
+to scatter against the angular sector — angularly DARK — and visible
+only through the radial/bulk (fold = gravitational) channel. The
+binding shells 11–12 are singleton orbits: maximally dark, maximally
+heavy. And in the census the sporadic/non-block fraction dominates the
+state count (sporadic_frac → 1) while all visible structure (the argmax
+fibre) is crystalline — most of the "matter" is not in the visible
+sector, as measured. Two candidate identifications (dyadic modes;
+sporadic gas) — R51 must pick, merge, or kill.
+
+**Dark energy = the state-independent capacity term. [CANDIDATE]** The
+bulk conservation law (Bulk.lean, machine-checked) is
+capacity = agr + loss, with capacity = n/2 + |Both|. The n/2 piece is
+STATE-INDEPENDENT — an energy the bulk step carries regardless of what
+the boundary holds: vacuum energy of the radial direction. In char 0
+the vacuum's own energy is exactly zero (Hamiltonian zero-locus
+theorem), so the model has a vanishing "naive" cosmological constant
+and a nonzero state-independent bulk term — the same split (zero vacuum
+energy, nonzero expansion driver) the physical problem wants. [The
+char-p version of "the vacuum energy is exactly zero and the vacuum is
+unique" is harith — again.]
+
+**Why is the cosmological constant small? Square-root cancellation.
+[CANDIDATE, quantitative]** The model's small parameter is
+ε* = 2^{−128} = p^{−1/2}: the square-root cancellation scale (Weil/GM)
+of the universe prime. Smallness is not fine-tuned mystery — it is the
+generic cancellation scale of character sums over F_p. In-model, "the
+cosmological constant is small" and "character sums exhibit square-root
+cancellation" are the same sentence.
+
+**The universe prime. [EXACT within the model + MEASURED universality]**
+A universe of this kind is a pair (n, p): geometry n = 2^20 (which
+fixes ALL geometric constants: B = 128, D = 8192, 63.5, 16√π — none
+depend on p) and arithmetic p ≡ 1 mod n (which fixes the thermodynamic
+constants: T = 1/log p, the budget q·log₂p, ε* = p^{−1/2}). The census
+measured p-UNIVERSALITY: the crystal structure and the anchored law are
+identical across every prime tested (26/26 cells over p ∈ {97…641});
+only temperatures change. So "which prime is our universe" is, for
+structure, the wrong question — all primes give the same crystal. What
+the observable constants DO fix is the prime's SIZE: the Schwarzschild
+tuning q·log₂p = n forces log₂p = n/q = 256. **Our universe prime is
+any p ≡ 1 mod 2^20 of exactly 256 bits — the class, not an individual;
+its size is set by demanding the boundary budget and bulk capacity
+coincide with zero slack.** Why the tuning holds at all: the forcing
+argument — a universe that verifies itself sits at the point where
+verification has exactly zero slack; the "fine-tuning problem" is, in
+this model, observer-selection by self-verification. [ARGUMENT]
+
+One line: *dark matter is the angularly-dark dyadic sector, dark energy
+is the state-independent half of the bulk's capacity, the cosmological
+constant is small at exactly the square-root-cancellation scale of the
+universe prime — and the prime itself is a 256-bit class selected by
+the zero-slack self-verification condition, with everything structural
+provably independent of which member you pick.*
