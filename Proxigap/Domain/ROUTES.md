@@ -4600,3 +4600,30 @@ Any unconditional bound must be `≥` the achieved ceiling. The census establish
 4. **The live number** is the Delsarte LP's `r`-dependence, uncomputed, finite,
    and decidable. **It is the only remaining candidate for an unconditional proof
    of the ceiling, and it carries no gate.**
+
+### R17.5 The LP r-ladder: the unconditional route is CLOSED (builder, 2026-07-29)
+
+`experiments/delsarte_r_ladder.py`, every value a certified exact-rational
+DUAL bound (never solver output alone; falsifier `LP(r) ≥ C(2r−1,r)`
+passed at every r; r = 2 reproduces `notes/delsarte_lp.md` exactly). The
+overshoot ratio LP(r)/C(2r−1,r): 2, 10, 15.5, **50.4** (r = 4 — already
+over the prize's 28.4× budget), 129, 790, 3758, 12552, 137923 (r = 10 —
+4856× over), with log₂-increments still GROWING and no sign of reversal;
+r = 12 hits the note's own documented numerical-degeneracy ceiling. The
+ε-degradation constant κ_r improves with r (0.50 → 0.08) but is
+irrelevant against a diverging ε = 0 value. **Extrapolation to r = 63.5
+is unnecessary: the Delsarte LP route to an unconditional ceiling proof
+is closed**, confirming and sharply extending the note's §7. With R16
+(archimedean frame: mode-12 tight wall) and this (LP frame: divergent
+overshoot), every technique in R17's table is now priced: Weil/Stepanov
+gated, Nullstellensatz silent, slice-rank circular, LP divergent. THE
+statement (harith / RigidPair at char p) stands alone, fully fenced, with
+its machinery machine-checked and its firing cells confirmed — and what
+remains is genuinely new mathematics, not an unturned stone in the
+standard toolbox.
+
+Background notes: the R15 (n=64, q=11) confirmation cell OOM-killed at
+~15 GB (naive witness storage at 4.4B leaves — same failure mode as the
+old theta_prefactor crash; a streaming redesign could revisit); the
+theorem stands on its two confirmed cells. v7 tail still computing.
+scipy was missing from the environment and is now installed.

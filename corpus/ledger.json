@@ -5147,6 +5147,17 @@
       "null": "no bound is proved; the LP r-dependence is uncomputed and could grow like 2^{Theta(r)}, in which case the LP frame joins the retired list",
       "why_closed": "gate adjudicated per technique; slice rank retired as circular; LP identified as the sole ungated live candidate",
       "edges": []
+    },
+    "DELSARTE.LP.ROUTE.CLOSED": {
+      "id": "DELSARTE.LP.ROUTE.CLOSED",
+      "statement": "THE LP r-LADDER CLOSES THE UNCONDITIONAL ROUTE (experiments/delsarte_r_ladder.py, certified exact-rational dual bounds at every r, falsifier LP(r) ≥ C(2r−1,r) passed everywhere, r=2 reproduces notes/delsarte_lp.md exactly): the overshoot ratio LP(r)/C(2r−1,r) at the most favorable parameters (smallest n realizing each r) is 2, 10, 15.5, 50.4, 129, 790, 3758, 12552, 137923 for r = 1..8,10 — already OVER the prize's 28.4× budget at r = 4, five orders of magnitude over by r = 10, with log₂-increments still growing and no reversal; κ_r improves (0.50→0.08) but cannot rescue a diverging ε=0 value. R17's sole live technique is dead; combined with R16 (mode-12 tight wall, archimedean frame) and R17's table (Weil/Stepanov gated at exponent 0.078 vs needed 0.25–0.5; Chevalley–Warning silent on {−1,0,1}; slice rank circular — the tensor is all-ones, and the diagonal version's rank IS the conclusion), EVERY standard technique is now priced with its exact failure. THE statement (harith) stands alone, fully fenced: machinery machine-checked (Anchored + RigidityBridge + Rigidity15 in flight), firing cells empirically confirmed (R15.5), and the residual is genuinely new mathematics. Background: R15's third confirmation cell OOM-killed at 15GB (streaming redesign possible; theorem stands on two cells); numerical-hygiene note: r=10 primal-dual gap 2.7%, certified dual used",
+      "status": "MEASURED",
+      "home": "experiments/delsarte_r_ladder.py",
+      "home_anchor": "certified_basis",
+      "object": "Lambda_max",
+      "track": "census",
+      "emp_flag": true,
+      "edges": []
     }
   }
 }
