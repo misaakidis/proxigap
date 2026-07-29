@@ -318,6 +318,151 @@ theorem prod_le_div_card_pow {ι : Type*} (s : Finset ι) (b : ι → ℝ)
         refine pow_le_pow_left₀ hnn ?_ _
         rw [← hR]; exact hgm
 
+/-! ## The assembly — `|sepRes|² ≤ (mean energy)^{φ(n)}` -/
+
+/-- **THE ARCHIMEDEAN NORM BOUND.**  Parseval (`sum_normSq_dft`) restricted to the
+primitive roots (`sum_primitiveRoots_le`) and fed to AM–GM (`prod_le_div_card_pow`)
+through the exact product identity (`natAbs_sepRes_eq_prod_norm`):
+
+```text
+      |sepRes n f|²  ≤  K^{φ(n)}        whenever   n · Σ_{j<n} c_j²  ≤  φ(n) · K
+```
+
+where `c` is *any* coefficient vector reproducing `f` on the DFT grid.  `K` is the
+mean energy `n·Σc²/φ(n)`, rounded up to a natural number — everything a caller
+sees is `ℕ`/`ℤ`, with the analysis discharged. -/
+theorem natAbs_sepRes_sq_le_of_dft {ζ : ℂ} {n : ℕ} (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n)
+    (f : Polynomial ℤ) (c : ℕ → ℤ) (K : ℕ)
+    (hval : ∀ k < n, Polynomial.eval (ζ ^ k) (f.map (Int.castRingHom ℂ))
+        = ∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k))
+    (hK : (n : ℤ) * (∑ j ∈ range n, (c j) ^ 2) ≤ (Nat.totient n : ℤ) * (K : ℤ)) :
+    (sepRes n f).natAbs ^ 2 ≤ K ^ Nat.totient n := by
+  classical
+  set N := Nat.totient n with hNdef
+  set F := f.map (Int.castRingHom ℂ) with hFdef
+  have hcard : (primitiveRoots n ℂ).card = N := hζ.card_primitiveRoots
+  have hNpos : 0 < N := Nat.totient_pos.mpr hn
+  have hne : (primitiveRoots n ℂ).Nonempty := by
+    rw [← Finset.card_pos, hcard]; exact hNpos
+  have hNR : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hNpos
+  -- the squared product identity
+  have hprod : ((sepRes n f).natAbs : ℝ) ^ 2
+      = ∏ u ∈ primitiveRoots n ℂ, ‖Polynomial.eval u F‖ ^ 2 := by
+    rw [natAbs_sepRes_eq_prod_norm hn f, ← Finset.prod_pow]
+  -- the energy bound: primitive roots ⊆ DFT grid, then Parseval
+  have hsum : ∑ u ∈ primitiveRoots n ℂ, ‖Polynomial.eval u F‖ ^ 2
+      ≤ (n : ℝ) * ∑ j ∈ range n, ((c j : ℝ)) ^ 2 := by
+    refine le_trans (sum_primitiveRoots_le hn hζ (fun u => ‖Polynomial.eval u F‖ ^ 2)
+      (fun u => by positivity)) ?_
+    rw [Finset.sum_congr rfl (fun k hk => by
+      rw [hval k (Finset.mem_range.mp hk)] :
+      ∀ k ∈ range n, ‖Polynomial.eval (ζ ^ k) F‖ ^ 2
+        = ‖∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k)‖ ^ 2)]
+    exact le_of_eq (sum_normSq_dft hn hζ c)
+  have hKR : (n : ℝ) * ∑ j ∈ range n, ((c j : ℝ)) ^ 2 ≤ (N : ℝ) * (K : ℝ) := by
+    have h := (Int.cast_le (R := ℝ)).mpr hK
+    push_cast at h
+    exact h
+  have havg : (∑ u ∈ primitiveRoots n ℂ, ‖Polynomial.eval u F‖ ^ 2) / (N : ℝ) ≤ (K : ℝ) := by
+    rw [div_le_iff₀ hNR, mul_comm]
+    exact hsum.trans hKR
+  have hnn : (0 : ℝ) ≤ (∑ u ∈ primitiveRoots n ℂ, ‖Polynomial.eval u F‖ ^ 2) / (N : ℝ) :=
+    div_nonneg (Finset.sum_nonneg fun u _ => by positivity) hNR.le
+  have hfinal : ((sepRes n f).natAbs : ℝ) ^ 2 ≤ (K : ℝ) ^ N := by
+    rw [hprod]
+    refine (prod_le_div_card_pow (primitiveRoots n ℂ)
+      (fun u => ‖Polynomial.eval u F‖ ^ 2) (fun u _ => by positivity) hne).trans ?_
+    rw [hcard]
+    exact pow_le_pow_left₀ hnn havg N
+  have hcast : (((sepRes n f).natAbs ^ 2 : ℕ) : ℝ) ≤ ((K ^ N : ℕ) : ℝ) := by
+    push_cast
+    exact hfinal
+  exact_mod_cast hcast
+
+/-- **THE `(2√t)^{φ(n)}` BOUND, squared.**  With a `±1` coefficient vector on a
+support of size `2t` — energy `Σ c² ≤ 2t` — and `n ≤ 2·φ(n)` (an equality for
+every `2`-power, which is the only `n` the program uses), the mean energy is at
+most `4t`:
+
+```text
+      |sepRes n f|²  ≤  (4t)^{φ(n)}          i.e.   |sepRes n f| ≤ (2√t)^{φ(n)}
+```
+
+This is exactly the estimate `PhasePlane`'s BREAK 1 names, in the squared form
+that avoids `√` entirely. -/
+theorem natAbs_sepRes_sq_le_four_mul {ζ : ℂ} {n t : ℕ} (hn : 0 < n)
+    (hζ : IsPrimitiveRoot ζ n) (f : Polynomial ℤ) (c : ℕ → ℤ)
+    (hval : ∀ k < n, Polynomial.eval (ζ ^ k) (f.map (Int.castRingHom ℂ))
+        = ∑ j ∈ range n, (c j : ℂ) * ζ ^ (j * k))
+    (henergy : (∑ j ∈ range n, (c j) ^ 2) ≤ 2 * (t : ℤ))
+    (htot : n ≤ 2 * Nat.totient n) :
+    (sepRes n f).natAbs ^ 2 ≤ (4 * t) ^ Nat.totient n := by
+  refine natAbs_sepRes_sq_le_of_dft hn hζ f c (4 * t) hval ?_
+  have hnn : (0 : ℤ) ≤ (n : ℤ) := Int.natCast_nonneg n
+  have h1 : (n : ℤ) * (∑ j ∈ range n, (c j) ^ 2) ≤ (n : ℤ) * (2 * (t : ℤ)) :=
+    mul_le_mul_of_nonneg_left henergy hnn
+  have h2 : (n : ℤ) * (2 * (t : ℤ)) ≤ (Nat.totient n : ℤ) * ((4 * t : ℕ) : ℤ) := by
+    have ht : (0 : ℤ) ≤ (t : ℤ) := Int.natCast_nonneg t
+    have hn2 : (n : ℤ) ≤ 2 * (Nat.totient n : ℤ) := by exact_mod_cast htot
+    push_cast
+    nlinarith [ht, hn2]
+  exact h1.trans h2
+
+/-- **THE PAIR INSTANCE.**  A *disjoint* pair `(A,B)` of `t`-subsets of `range n`
+supplies the `±1` coefficient vector outright, so the estimate lands on the object
+`Rigidity15`/`Multiplicity15` actually carry — the first row `x₁ = pteDiff A B` of
+the PTE difference:
+
+```text
+      |sepRes n (Σ_{a∈A} X^a − Σ_{b∈B} X^b)|²  ≤  (4t)^{φ(n)}
+```
+
+**Unconditional**: no rigidity, no primality, no `native_decide`. -/
+theorem natAbs_sepRes_expPoly_sq_le {n t : ℕ} (hn : 0 < n) {A B : Finset ℕ}
+    (hA : A ⊆ range n) (hB : B ⊆ range n) (hdisj : Disjoint A B)
+    (hcA : A.card = t) (hcB : B.card = t) (htot : n ≤ 2 * Nat.totient n) :
+    (sepRes n (expPoly 1 A - expPoly 1 B)).natAbs ^ 2 ≤ (4 * t) ^ Nat.totient n := by
+  classical
+  set ζ : ℂ := Complex.exp (2 * Real.pi * Complex.I / n) with hζdef
+  have hζ : IsPrimitiveRoot ζ n := Complex.isPrimitiveRoot_exp n hn.ne'
+  set c : ℕ → ℤ := fun j => (if j ∈ A then 1 else 0) - (if j ∈ B then 1 else 0) with hc
+  refine natAbs_sepRes_sq_le_four_mul hn hζ _ c ?_ ?_ htot
+  · -- the DFT identity: the indicator vector reproduces the polynomial on the grid
+    intro k _
+    have hgen : ∀ S : Finset ℕ, S ⊆ range n →
+        ∑ a ∈ S, (ζ ^ k) ^ (1 * a)
+          = ∑ j ∈ range n, (if j ∈ S then (1 : ℂ) else 0) * ζ ^ (j * k) := by
+      intro S hS
+      rw [Finset.sum_congr rfl (fun j _ => by rw [ite_mul, one_mul, zero_mul] :
+          ∀ j ∈ range n, (if j ∈ S then (1 : ℂ) else 0) * ζ ^ (j * k)
+            = if j ∈ S then ζ ^ (j * k) else 0),
+        Finset.sum_ite_mem, Finset.inter_eq_right.mpr hS]
+      exact Finset.sum_congr rfl fun a _ => by rw [one_mul, ← pow_mul, mul_comm]
+    rw [Polynomial.eval_map, Polynomial.eval₂_sub, eval_expPoly, eval_expPoly,
+      hgen A hA, hgen B hB, ← Finset.sum_sub_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [← sub_mul]
+    congr 1
+    simp only [hc]
+    split_ifs <;> push_cast <;> ring
+  · -- the energy: disjointness makes `c² ` the sum of the two indicators
+    have hpt : ∀ j ∈ range n,
+        (c j) ^ 2 = (if j ∈ A then (1 : ℤ) else 0) + (if j ∈ B then 1 else 0) := by
+      intro j _
+      simp only [hc]
+      by_cases hjA : j ∈ A
+      · have hjB : j ∉ B := Finset.disjoint_left.mp hdisj hjA
+        simp [hjA, hjB]
+      · by_cases hjB : j ∈ B <;> simp [hjA, hjB]
+    have hind : ∀ S : Finset ℕ, S ⊆ range n →
+        ∑ j ∈ range n, (if j ∈ S then (1 : ℤ) else 0) = (S.card : ℤ) := by
+      intro S hS
+      rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hS, Finset.sum_const, nsmul_eq_mul,
+        mul_one]
+    rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, hind A hA, hind B hB, hcA, hcB]
+    ring_nf
+    exact le_refl _
+
 end Archimedean
 
 end Proxigap.Domain
