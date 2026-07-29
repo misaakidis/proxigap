@@ -3623,3 +3623,64 @@ Wallis product, so the Lean statement is feasible: convergence + exact
 rational bounds at B = 128 pinning log₂ to 4.8286 with certified error.
 The latent heat 4.829 bits was never transcendental — it is the log of
 a rational number whose limit shadow is 16√π.
+
+---
+
+## How theories of everything validate themselves — and where we stand in their mirror (2026-07-29, orchestrator; feeds R54)
+
+The user asks how automata universes, string theory, and other TOEs
+prove they represent our universe. The honest answer: none has reached
+the gold standard, and each stops at a characteristic rung of the same
+ladder. The ladder, then the mirror.
+
+**The TOE validation ladder.** (i) Internal consistency — anomalies
+cancel, the framework does not contradict itself. (ii) Post-diction —
+known physics recovered as a limit. (iii) A confirmed NOVEL quantitative
+prediction — the gold standard (GR's light bending; QED's g−2). (iv)
+Uniqueness/no-alternatives — the structure is forced, not fitted.
+(v) Mathematical fertility — side-validation by what the theory proves
+elsewhere.
+
+**String theory** stands on (i) spectacularly (anomaly cancellation
+forcing D = 10 and the gauge groups — consistency DID force structure),
+on (ii) partially (graviton in the spectrum; SM-like sectors exist but
+are chosen, not forced), on (v) enormously (AdS/CFT, mirror symmetry,
+Strominger–Vafa's exact black-hole entropy count — their flagship
+quantitative check, but of an internal object, not an observation). It
+fails (iii) — no confirmed novel prediction (SUSY, extra dimensions:
+absent so far) — and catastrophically fails (iv): the LANDSCAPE, ~10^500
+vacua, uniqueness abandoned for anthropics.
+
+**Automata universes** ('t Hooft, Wolfram, Zuse/Fredkin) stand mostly on
+(i) and aspiration: their central open problem is EXISTENCE (#105 — can
+the framework reproduce known physics at all); rule-space freedom
+recreates the landscape problem; and naive spacetime discreteness faces
+a real observational falsifier (Lorentz-violation bounds from photon
+dispersion) that generic lattice models fail unless protected.
+
+**The mirror — where our model stands on the same ladder, honestly.**
+(i) STRONGER than any of them in one specific sense: the consistency
+core is MACHINE-CHECKED (no TOE has a formalized core; our 3648-job
+build is one). (ii) Partial and structural: the aspect shadows +
+flatness row; no dynamical map from the model to actual physics — the
+liability shared with everyone. (iii) NOT YET — R54's hunt; we say so
+in the table rather than around it. (iv) THIS IS OUR DISTINGUISHING
+BET: harith IS vacuum uniqueness — the model stakes itself on the
+anti-landscape. String theory abandoned rung (iv); we made rung (iv)
+the prize. If harith is true, the model validates by RIGIDITY — the
+one currency no landscape theory can mint. (v) Growing: the corpus's
+theorems (uncertainty equality, filtration, conservation) are real
+mathematics independent of the physics reading.
+
+**Two honest asymmetries in their favor.** They aim at THE universe;
+our instantiation at cosmological scale is a consistency exercise, not
+a dynamical account. And they have Lorentz sectors to fail or protect;
+we have none at all (no boosts — the background-independence gap,
+R55). A model that cannot yet formulate the Lorentz question is behind
+any theory that faces it and survives.
+
+**One asymmetry in ours.** Every TOE on the list validates by claiming
+more territory; ours validates by DESIGNED SELF-FALSIFIERS (six live,
+one already fired and sharpened the model — #91). A theory that ships
+its own refutation experiments and survives them is doing something
+the landscape cannot: putting uniqueness, not coverage, on the line.
