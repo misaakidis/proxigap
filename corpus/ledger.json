@@ -5041,7 +5041,8 @@
       "home_anchor": "complete_square",
       "object": "Lambda_max",
       "track": "census",
-      "edges": []
+      "edges": [],
+      "note": "GAP REASSESSED after direct review of Mathlib/NumberTheory/GaussSum.lean (user-pointed): confirmed no direct instance for classical quadratic sums over Z/2^k (the file is MulChar theory over finite fields — gaussSum_sq, Frobenius action, card_pow_card). BUT the gap is FILLABLE, two ways: (1) for ODD modulus the chi-trick #{x : x²=a} = 1 + chi(a) converts Sigma tau^{z²} into mathlib's gaussSum directly — not our case but worth recording; (2) for N = 2^k the value S(2^k) = (1+i)·2^{k/2} has a self-contained parity-splitting induction (z = 2w vs 2w+1; even part = S(2^{k-1}) after tau -> tau^4; odd part = tau · triangular-number sum via w(w+1) even), with every constant living in Z[zeta_8]: i = zeta_8², sqrt(2) = zeta_8 + zeta_8^{-1}, so the target is the EXACT ring identity S(2^k) = (1 + zeta_8²)·(zeta_8 + zeta_8^{-1})^k with zeta_8 = tau^{2^{k-2}} — no analysis, no new mathlib theory. Queued as the formalizer round after RigidityBridge; closing it upgrades (S·T_quad)³ = c·I from MEASURED to THM"
     }
   }
 }
