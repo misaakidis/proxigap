@@ -3354,3 +3354,16 @@ the early étale dictionary). Anabelian: does Galois × groupoid
 determine the object — the anchored classification as a reconstruction
 statement. Gravitational instantons: expected VOCAB (empty bulk), kill
 fast.
+
+Addendum to the fifth batch (user link): **Hilbert symbol** — folded into
+R57. Pre-registered contacts: (i) the Hilbert symbol IS the 2-cocycle of
+the metaplectic cover (the Weil-index cocycle) — the exact algebraic
+home of our ζ₈ anomaly (Metaplectic.lean) and the candidate closure of
+R55's framing-anomaly item; (ii) the product formula Π_v (a,b)_v = 1 is
+reciprocity over places — with our two nontrivial places {2, p} it
+should reduce to a two-term identity: (a,b)_2 · (a,b)_p = 1, i.e. the
+symbol at the wild place 2 DETERMINES the symbol at p — a candidate
+exact statement of how the geometric side constrains the arithmetic
+side; (iii) the place 2 is the notoriously wild case of the Hilbert
+symbol — and it is OUR ramified place, consistent with the whole
+program's experience that the difficulty concentrates at 2.
