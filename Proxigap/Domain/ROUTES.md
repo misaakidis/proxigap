@@ -12985,3 +12985,308 @@ anomaly's real home is the `ℤ/8` of finite quadratic forms with invariant the 
 R55 had already computed (`σ = 1`) and R57 had already redirected to; `u(ℚ_2) = 4` is corrected (it is
 4 at every `p`, by Springer, not by wildness) and Morita closes as the batch's predicted vocabulary
 member.
+
+
+---
+
+## R59 (task #102) — the seventh batch's sharp candidate LANDS: the fold IS linear symplectic reduction by `ℤ/2`, its moment map is frequency parity, and the odd sector is discarded because reduction discards everything off `μ⁻¹(0)` — while the band's moment-map reading is a level confusion and the char-2 polarization item has nothing left to unify (2026-07-29)
+
+*Adjudication of DEEP's seventh seed batch (Oseledets, Čech cohomology, Plancherel, symplectic vector
+spaces, polarization identity) and its addendum (geometric quantization, moment map), plus the
+conservation-catalog items that fold into this arc. Arithmetic in
+`experiments/r59_symplectic_reduction.py`. Inputs: R35's `T*T = 2·P_even`, R40's forced chirality,
+R41.1's Dirichlet↔Neumann, R42.1's deficit column, R43's `ℤ₂`, R45's real-eigenvalue sector, R58's
+splitting chain.*
+
+### R59.0 Verdicts
+
+```text
+  pre-registered candidate           tag          verdict
+  ---------------------------------  -----------  ----------------------------------------
+  SYMPLECTIC: the Weyl pairing IS    [EXACT]      confirmed: ω((a,b),(a',b')) = ab′−a′b on
+   the symplectic form on (ℤ/n)²                  (ℤ/n)², and the crystal's stabilizer group
+                                                  L = ⟨(B,0),(0,D)⟩ is ISOTROPIC (ω = BD ≡ 0)
+                                                  of order n = √|phase space| — a LAGRANGIAN.
+                                                  D·B = n IS the Lagrangian condition, so
+                                                  R35's "abelian because D·B = n" is isotropy
+  "THE FOLD = ITERATED SYMPLECTIC    [EXACT] —    LANDS. K = ⟨(n/2,0)⟩ is isotropic of order
+   REDUCTION by the ℤ/2 action"      THE FINDING  2; K^⊥ = {b even} of order n·(n/2); and
+                                                  K^⊥/K ≅ (ℤ/(n/2))² — the NEXT SHELL's phase
+                                                  space, verified at v = 3,4,5,6. The 20-shell
+                                                  tower is 20 iterated reductions
+  → and the moment map, identified    [EXACT]      μ(a,b) = (n/2)b mod n, valued in ℤ/2, with
+                                                  μ^{-1}(0) = {b even} = EXACTLY the sector
+                                                  the fold keeps. So the fold discards the odd
+                                                  sector BECAUSE reduction discards everything
+                                                  off the zero level set — one cause for R40,
+                                                  R45 and R39's three descriptions
+  "the crystal is the Marsden–        KILLED       LEVEL CONFUSION: a moment map lives on a
+   Weinstein quotient of the gas at                symplectic space and takes values in a Lie
+   moment zero"                                    coalgebra; the band condition is q conditions
+                                                  on a SUBSET M ⊆ μ_n, a point of the power set,
+                                                  which carries no symplectic form. The real
+                                                  moment condition is ONE condition from ℤ/2 on
+                                                  the PHASE SPACE
+  finite geometric quantization;      [EXACT],     correct and a good name: exists_intertwiner
+   SvN = "quantization is             a NAME       IS the finite BKS pairing. And R58 supplies
+   polarization-independent"                       why it exists — the chain
+                                                  psum_block_eq_zero ⟹ CW ⟹ Br(F_p) = 0 ⟹
+                                                  the Weyl class splits
+  polarization = the H vs H^⊥         [EXACT],     it IS R41.1 in symplectic language: the comb
+   choice                             not new      family interpolates the position and momentum
+                                                  polarizations, which R41.1 banked as
+                                                  Dirichlet↔Neumann
+  the polarization IDENTITY's char-2  KILLED       our coefficient field is F_p with
+   failure as "the common source of                p ≡ 1 mod 2^20, so 2 is INVERTIBLE and the
+   difficulty at 2"                                identity holds. And two of the three listed
+                                                  items are already retired (Hilbert wildness
+                                                  trivial, R57.2; u(ℚ_p) = 4 at every p, R58).
+                                                  ONE phenomenon remains — ramification — so
+                                                  there is no common source to find
+  OSELEDETS: the wall's l/2 slope IS  CONFIRMED    the numbers match exactly and the cause is
+   the fold's Lyapunov exponent       as numbers,  shared (a square root of the fibre's 2), but
+                                     DEMOTED as   normalized the Lyapunov spectrum is
+                                     a mechanism  {0, −∞}: there is NO chaos, and Oseledets'
+                                                  a.e.-existence content is vacuous for one
+                                                  deterministic map
+  ČECH continuity                     [EXACT],     it is the cohomological name of R43.2's
+                                     not new      settlement, and it independently confirms the
+                                                  solenoid kill (ℤ[1/2] adds modes, ℤ(2^∞) does
+                                                  not)
+  PLANCHEREL                          [VOCAB]      absorbed, as predicted (NormBound's Parseval;
+                                                  R44.3's self-dual Haar). One line
+```
+
+### R59.1 The Lagrangian, and then the finding: the fold is reduction
+
+**The stabilizer group is a Lagrangian.** With `ω((a,b),(a',b')) = ab' − a'b mod n` on `(ℤ/n)²`:
+
+```text
+   L = ⟨(B,0), (0,D)⟩ ,  ω((B,0),(0,D)) = B·D = n ≡ 0 mod n     ⟹ ISOTROPIC
+   |L| = (n/B)·(n/D) = D·B = n = √|(ℤ/n)²|                       ⟹ MAXIMAL isotropic
+   verified at v = 4, 6, 8, 20 and every (D,B) tested, including the prize's (8192, 128)
+```
+
+> **`[EXACT]` **The crystal's stabilizer group is a LAGRANGIAN and the chain condition `D·B = n`
+> IS the Lagrangian condition.** R35's *"the crystal comb is a stabilizer state of `⟨A^B, B^D⟩`,
+> abelian **because** `D·B = n`"* is, in symplectic language, exactly isotropy — commutativity of a
+> subgroup of the Heisenberg group *is* vanishing of the symplectic form on the corresponding
+> subgroup of `(ℤ/n)²`. So the machine's memory-commutation law and the Lagrangian condition are one
+> statement, and the comb is `L`'s Lagrangian state.**
+
+**And now the batch's sharp pre-registered candidate, which lands.** Take `K = ⟨(n/2, 0)⟩`, the
+isotropic `ℤ/2` generated by the half-period translation:
+
+```text
+   v     n     |K|   |K^⊥|    |K^⊥/K|   (n/2)²    ≅ (ℤ/(n/2))² ?
+   3     8       2      32        16       16        yes
+   4    16       2     128        64       64        yes
+   5    32       2     512       256      256        yes
+   6    64       2    2048      1024     1024        yes
+```
+
+`K^⊥ = {(a,b) : (n/2)b ≡ 0 mod n} = {b even}`, of order `n·(n/2)`; and
+`K^⊥/K = (ℤ/n × 2ℤ/n)/⟨(n/2,0)⟩ ≅ ℤ/(n/2) × ℤ/(n/2)`, because `ℤ/n` modulo `⟨n/2⟩` is `ℤ/(n/2)` and
+`2ℤ/n ≅ ℤ/(n/2)`.
+
+> **`[EXACT — the finding]` **The fold IS linear symplectic reduction by `ℤ/2`: reducing `(ℤ/n)²` by
+> the isotropic `K = ⟨(n/2,0)⟩` returns `K^⊥/K ≅ (ℤ/(n/2))²`, the next shell's phase space, exactly.
+> The 20-shell tower is twenty iterated symplectic reductions.** This is the seventh batch's
+> designated sharp candidate and it survives verification without amendment.**
+
+### R59.2 The moment map, identified — and it explains three earlier findings at once
+
+`K` acts on the phase space by the translation `(a,b) ↦ (a + n/2, b)`; the moment map of a
+translation action by an isotropic subgroup is the pairing against its generator:
+
+```text
+   μ(a, b) = ω((n/2, 0), (a, b)) = (n/2)·b mod n ,   valued in {0, n/2} ≅ ℤ/2
+   μ^{-1}(0) = { b even } = K^⊥
+
+   on functions: f is invariant under a ↦ a + n/2  ⟺  (n/2)·r ≡ 0 mod n  ⟺  r EVEN
+      n = 16 : μ^{-1}(0) labels = {0,2,4,…,14}   — 8 of 16, exactly the even sector
+      n = 32 : μ^{-1}(0) labels = {0,2,4,…,30}   — 16 of 32, exactly the even sector
+```
+
+> **`[EXACT]` **The fold's moment map is the parity of the frequency, and `μ^{-1}(0)` is exactly the
+> sector the fold keeps.** So the answer to "why does the fold discard the odd half?" acquires its
+> third and most structural form: **reduction discards everything off the zero level set.** This
+> unifies three descriptions the corpus reached independently:
+>
+> ```text
+>    R40.4 : even is the only sector that is a function ring (it has the unit)
+>    R45.4 : even is exactly the span of the Fourier operator's REAL eigenvectors
+>    R39.7 : odd is exactly the AIR constraint sector at blowup 2
+>    R59.2 : odd is exactly what fails μ = 0  ⟸  the reduction's own definition
+> ```
+>
+> One cause, four faces. And it upgrades R40's "there is no mirror machine" from an algebraic
+> observation to a symplectic necessity: a reduction *cannot* keep the non-zero level set.**
+
+**But the addendum's sharper hope is a level confusion, and it must be killed cleanly.** The
+addendum proposes: *"THE BAND CONDITION `χ(coset) = 0` IS a zero-level-set condition — 'the crystal
+is the Marsden–Weinstein quotient of the gas at moment zero'."*
+
+> **`[KILL]` A moment map is defined on a symplectic space and takes values in the dual of a Lie
+> algebra. The band condition is **`q` conditions on a subset `M ⊆ μ_n`** — a point of the power set
+> `2^{μ_n}`, which carries no symplectic form (there is no symplectic structure on a power set, and
+> none has been proposed). The genuine moment condition in this object is **one** condition, from
+> `ℤ/2`, on the **phase space** — §R59.2 — and it is a different map on a different space. The two
+> "zero-level-set" statements share the phrase "a character vanishes" and nothing else. Conflating
+> them is the same class of error R55.2 corrected for the Einstein-equation row (a scalar identity
+> dressed as a field equation), and the corpus's existing tag is already right: SYNTHESIS §3 carries
+> "`E_q` = moment map" as `[VOCAB+]`, which is the correct level. **The fold's moment map is exact;
+> the band's is vocabulary.****
+
+**The conservation catalog, checked against this.** The catalog's *"charge = the band condition;
+R59's moment-map candidate would name it: charge conservation = the moment map is conserved"* must be
+re-tagged `[VOCAB]` by the above. Its **angular-momentum** item is unaffected and is independently
+correct (`Tχ_r = 2χ_{r/2}` for `r` even, `0` for `r` odd, so the rotation number `r/n ∈ ℚ/ℤ` is
+conserved) — and R59 adds one line to it: **the angular-momentum selection rule and the moment
+condition are the same statement**, since "the fold annihilates odd `r`" is "odd `r` fails `μ = 0`".
+The formalizer item the catalog banked (`ANGULAR.MOMENTUM.THM`, landed) therefore already contains
+the reduction's kernel statement in mode coordinates.
+
+### R59.3 Polarization: one item is R41 renamed, the other has nothing left to unify
+
+**(i) The polarization choice is R41.1.** A polarization is a choice of Lagrangian; `H` vs `H^⊥` is
+that choice, and R41.1 already banked the content: the comb family **interpolates** the position
+polarization (`|H| = 1`, a delta = Dirichlet) and the momentum polarization (`|H| = n`, a constant =
+Neumann), with comb duality exchanging them. `[EXACT, not new]`.
+
+**And "quantization is polarization-independent" is a genuinely good name for SvN.** The finite
+Blattner–Kostant–Sternberg pairing between the quantizations in two polarizations is exactly
+`exists_intertwiner`. Worth recording because R58 supplies the *reason* it exists:
+
+```text
+   psum_block_eq_zero  ⟹  Chevalley–Warning  ⟹  F_p is C₁  ⟹  Br(F_p) = 0
+                       ⟹  the Weyl class splits  ⟹  the BKS pairing exists
+                       ⟹  quantization is polarization-independent  (= SvN)
+```
+
+> **`[EXACT — a chain worth stating once]` **Polarization-independence of quantization over `F_p` is a
+> consequence of the crystal's own neutrality lemma.** Four frames (symplectic, Brauer, coding,
+> character-sum) collapse onto one lemma, and the chain is the cleanest statement this queue has
+> produced of why the object's quantum kinematics works at all.**
+
+**(ii) The char-2 polarization identity: killed, and the kill is a count.** The seed proposes the
+failure of `B(x,y) = (Q(x+y) − Q(x) − Q(y))/2` in characteristic 2 as *"the classical name for
+wildness-at-2, to be checked as the common source of the program's 'difficulty concentrates at 2'
+items (Hilbert wildness, ramification, `u(ℚ₂) = 4`)"*.
+
+> **`[KILL]` Three separate reasons, and the third is decisive.
+> **(a)** Our coefficient field is `F_p` with `p ≡ 1 mod 2^20`; `2` is a **unit**, so the polarization
+> identity holds and there is no char-2 pathology anywhere in the algebra. The place 2 enters as a
+> place of the **domain's** arithmetic (ramification in `ℚ(ζ_n)`), never as the characteristic.
+> **(b)** Of the three items the seed wants unified, **two have already been retired by this queue**:
+> Hilbert wildness at 2 is **trivial** for every pair `(a, p)` with `a ∈ ⟨−1,2⟩` (R57.2 — all symbols
+> `+1`, because `p ≡ 1 mod 8`), and `u(ℚ_2) = 4` is **not special to 2** (R58 — `u(ℚ_p) = 4` for every
+> `p`, by Springer's residue-field doubling).
+> **(c)** So exactly **one** phenomenon remains on the list — **ramification, `e₂(l) = 2^{19−l}`
+> (R42.1)** — and a single phenomenon needs no unifying source. **There is nothing to unify.** The
+> program's "difficulty concentrates at 2" slogan should from now on cite exactly one item.**
+>
+> *(Not a difficulty, but a genuine place-2 item worth keeping distinct: the `ζ₈` anomaly's `mod 8`,
+> which R55 identified as Milgram's signature and R58 located in the `ℤ/8` of finite quadratic forms.
+> That is arithmetic *at* 2 without being a difficulty at 2.)*
+
+### R59.4 Oseledets: the numbers coincide, the mechanism does not exist
+
+**The exponents.** With `(Tf)(y) = f(x) + f(−x)` for `x² = y`, computed exactly: `T T* = 2·I_{n/2}` at
+`n = 8, 16, 32`, so the singular values are `√2` (multiplicity `n/2`) and `0` (multiplicity `n/2`) —
+R35's spectrum, re-derived. Hence the Lyapunov spectrum of the fold cocycle is `{+½ bit/tick, −∞}`.
+
+**The wall's slope, tested against R42's reported column rather than assumed:**
+
+```text
+     l :   0        1        10       11       12
+   R42  : 9.4943   9.9943   14.4943  14.9943  15.4943
+   9.4943 + l/2 reproduces every reported value (|Δ| < 5·10^{-5})      ⟹ slope = ½ bit/shell
+```
+
+> **`[CONFIRMED as an identity, DEMOTED as a mechanism]` The two `½`s **are** the same `½`, and the
+> shared cause is a square root applied to the factor 2 of the antipodal fibre: in the **deficit**,
+> the `ℓ²`/AM–GM bound takes a square root of the collision degeneracy `gcd(r,n) = 2^l`, contributing
+> `½·log₂(2^l) = l/2` bits; in the **fold**, `T = √2 ×` (isometry), contributing `½·log₂2` per tick.
+> So the seed's candidate is a real coincidence of numbers with a real common origin.
+>
+> **But it is not a mechanism, and the demotion matters.** Normalize — `T/√2` is an isometry onto the
+> even sector — and the Lyapunov spectrum becomes `{0, −∞}`: **there is no positive exponent in any
+> invariant sense, hence no chaos, hence nothing for "the wall is caused by instability" to mean.**
+> And Oseledets' theorem is about a.e.-existence of exponents for a *random* cocycle; for one
+> deterministic map its content is vacuous. **The honest statement: the wall's slope and the fold's
+> normalization are both "half the log of the fibre size", which is a shared arithmetic origin, not a
+> dynamical explanation.** `[VOCAB]` for Oseledets; `[EXACT]` for the `l/2` identity and its cause.**
+
+### R59.5 Čech and Plancherel
+
+> **`[EXACT, not new]` **Čech continuity is R43.2's settlement in cohomological language.**
+> `H^1(lim← X_i) = lim→ H^1(X_i)`: for the circle tower this gives `lim→(ℤ, ×2) = ℤ[1/2]`, the dyadic
+> rationals — which is precisely R43's computed `dual(2-adic solenoid)`, the *same group* — and for our
+> finite tower the "H¹" is the character group and continuity gives
+> `dual(ℤ₂) = lim→ dual(μ_{2^k}) = ℤ(2^∞)`, i.e. R43.2's *"the completion adds NO Fourier mode"*. So
+> the SETTLED item has a standard name, and the name **independently confirms the kill**: continuity
+> applied to the *wrong* tower manufactures new invariants (`ℤ[1/2]` contains dyadic fractions with no
+> finite counterpart) and applied to the right one manufactures none.**
+
+> **`[VOCAB]` Plancherel is absorbed, as the seed predicted: Parseval is already the engine of
+> `NormBound`'s `rowEnergy`, and the self-dual Haar normalization is R44.3's placement of `√n`. The
+> "two-ends version" adds nothing beyond R43's compact–discrete duality. One line, no row.**
+
+### R59.6 What changed
+
+```text
+   ADDED  [EXACT — the finding] THE FOLD IS LINEAR SYMPLECTIC REDUCTION BY ℤ/2: with
+                  K = ⟨(n/2,0)⟩ isotropic of order 2, K^⊥ = {b even} and K^⊥/K ≅ (ℤ/(n/2))²,
+                  the next shell's phase space (verified v = 3,4,5,6). Twenty shells = twenty
+                  reductions
+   ADDED  [EXACT] its MOMENT MAP is μ(a,b) = (n/2)b ∈ ℤ/2 with μ^{-1}(0) = {b even} = exactly
+                  the sector the fold keeps — so the fold discards the odd half BECAUSE
+                  reduction discards everything off the zero level set. One cause for R40.4,
+                  R45.4, R39.7 and the angular-momentum selection rule
+   ADDED  [EXACT] the crystal's stabilizer group is a LAGRANGIAN in (ℤ/n)² and D·B = n IS the
+                  Lagrangian condition (isotropic: ω = BD ≡ 0; maximal: |L| = n = √|phase|),
+                  verified through the prize's (D,B) = (8192,128)
+   ADDED  [EXACT] the chain psum_block_eq_zero ⟹ CW ⟹ Br(F_p) = 0 ⟹ the Weyl class splits ⟹
+                  the finite BKS pairing exists ⟹ QUANTIZATION IS POLARIZATION-INDEPENDENT
+                  (= SvN): four frames collapsing onto one lemma
+   ADDED  [EXACT] the deficit profile is exactly 9.4943 + l/2 (tested against R42's reported
+                  values, not assumed), and the wall's ½ and the fold's ½ have ONE cause — a
+                  square root applied to the fibre's factor 2
+   ADDED  [EXACT] the "difficulty at 2" list has exactly ONE surviving member: ramification
+                  e₂(l) = 2^{19−l}. Hilbert wildness is trivial here (R57.2) and u(ℚ_p) = 4 at
+                  every p (R58), so the slogan must cite one item
+   KILLED         "the crystal is the Marsden–Weinstein quotient of the gas at moment zero" —
+                  level confusion; the power set carries no symplectic form. SYNTHESIS §3's
+                  [VOCAB+] tag for "E_q = moment map" is the correct level and stands
+   KILLED         the char-2 polarization identity as the source of difficulty-at-2 (2 is a
+                  unit in F_p; and two of the three listed items are already retired)
+   DEMOTED        Oseledets: the l/2 identity is real and its cause is shared, but normalized
+                  the Lyapunov spectrum is {0, −∞} — no chaos, and the theorem's a.e. content
+                  is vacuous for a deterministic map
+   RE-TAGGED      the conservation catalog's "charge conservation = the moment map is conserved"
+                  → [VOCAB]; its angular-momentum item is unaffected and gains one line (the
+                  selection rule IS the moment condition)
+   [EXACT, not new] Čech continuity = R43.2's settlement, and it independently confirms the
+                  solenoid kill; the polarization choice = R41.1's Dirichlet↔Neumann
+   [VOCAB]        Plancherel (absorbed: Parseval in NormBound, self-dual Haar at R44.3)
+```
+
+**The finding, in one sentence.** The seventh batch's designated sharp candidate survives
+verification intact and is the best structural statement of the fold this queue has found: **the fold
+is linear symplectic reduction by `ℤ/2`** — `K = ⟨(n/2,0)⟩` is isotropic, `K^⊥/K` is exactly the next
+shell's phase space `(ℤ/(n/2))²` — with **moment map the parity of the frequency**, so the long-standing
+question "why does the fold keep the even half?" gets its most structural answer, *because a reduction
+cannot keep anything off `μ⁻¹(0)`*, unifying R40's function-ring argument, R45's real-eigenvalue
+argument, R39's constraint-sector identification and the angular-momentum selection rule under one
+cause; the crystal's stabilizer group is meanwhile revealed as a **Lagrangian**, with the chain
+condition `D·B = n` *being* the Lagrangian condition, and Stone–von Neumann as
+**polarization-independence** whose existence traces through R58's chain back to the crystal's own
+neutrality lemma; against that, the addendum's more ambitious hope dies on levels — the band condition
+lives on a power set with no symplectic form, so "the crystal is the Marsden–Weinstein quotient of the
+gas" is vocabulary, exactly as SYNTHESIS already tagged it — the char-2 polarization item dies on a
+count (two of its three unifiable phenomena were retired earlier in this queue, leaving one, which
+needs no unification), and Oseledets is confirmed numerically and demoted mechanically: the wall's
+`l/2` slope and the fold's `½` bit per tick are the same `½`, both being half the log of the antipodal
+fibre, but the normalized Lyapunov spectrum is `{0, −∞}` and there is no chaos for the wall to be made
+of.

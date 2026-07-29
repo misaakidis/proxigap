@@ -305,3 +305,49 @@ NOT claimed (post-audit): flatness (R54: zero bits), dark matter/energy
 as substances (R51: artifacts), any coupling-constant value (R40/R54),
 fermion content (R50: the substrate has none; fermions are the
 dressing's problem).
+
+## Status appends (2026-07-29, post-R59 — symplectic reduction round)
+
+**NEW A6. The deficit slope is exactly ½ bit per shell.** `deficit(l) =
+deficit(0) + l/2` at every chain instance, because the `l/2` is the
+`ℓ²`/AM–GM square root of the collision degeneracy `gcd(r,n) = 2^l`
+(R59.4, tested against R42.1's reported column at `l = 0, 1, 10, 11, 12`).
+Test: recompute the deficit column at small `(n,q)` — any instance whose
+profile is not affine with slope ½ refutes the provenance claim. Status:
+OPEN. *(Note the scope: this is a prediction about the ESTIMATE's
+profile, not about `harith`. A break would relocate the wall's shape, not
+the wall.)*
+
+**NEW A7. The moment condition survives off the chain.** In any `(G,R,H)`
+instance, the fold-analogue's surviving sector is `μ⁻¹(0)` for the moment
+map of the reducing isotropic subgroup (R59.2: at `G = ℤ/2^v` with
+`K = ⟨(n/2,0)⟩`, `μ(a,b) = (n/2)b` and `μ⁻¹(0)` = the even sector,
+exactly). Test: the non-chain instances already specced for A4/G4 —
+`m = 12, q = 2` with its antichain `{3,4}` — where reduction by the
+isotropic `ℤ/3` should return `(ℤ/4)²`. Status: OPEN, and it rides free on
+the ε-biased/non-chain experiment already pending. *A break here would be
+the first evidence that the reduction reading is 2-power-specific rather
+than structural.*
+
+**E append (mechanism ownership).** Add: **the fold's chirality** — the
+odd sector is discarded because symplectic reduction discards everything
+off `μ⁻¹(0)` (R59.2), which subsumes R40.4's function-ring argument,
+R45.4's real-eigenvalue argument, R39.7's constraint-sector
+identification and the angular-momentum selection rule under one cause.
+And **the Lagrangian condition**: `D·B = n` is isotropy, so the machine's
+memory-commutation law and maximal isotropy are one statement (R59.1).
+
+**Retirement of a slogan, not a prediction.** "Difficulty concentrates at
+2" now has exactly **one** surviving member — ramification
+`e₂(l) = 2^{19−l}` (R42.1). Hilbert wildness at 2 is trivial for our
+pairs (R57.2) and `u(ℚ_p) = 4` at every `p` (R58). Any future text using
+the slogan must cite that one item; the plural form is withdrawn.
+*(The `ζ₈`/mod-8 items are arithmetic AT 2 without being difficulties at
+2, and belong to R55/R58's `ℤ/8` of finite quadratic forms.)*
+
+**Oseledets, for the record.** The "wall's slope = a Lyapunov exponent"
+reading is CONFIRMED as a numerical identity with a shared cause and
+DEMOTED as a mechanism: normalized, the fold's Lyapunov spectrum is
+`{0, −∞}`, so there is no chaos anywhere in the model and no dynamical
+instability for the wall to be made of. Recorded here because it is the
+kind of appealing reading a later round would otherwise re-propose.
