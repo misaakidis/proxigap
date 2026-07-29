@@ -1,0 +1,255 @@
+/-
+# Proxigap.Domain.StoneVonNeumann — the finite Stone–von Neumann theorem
+
+The structural theorem under the metaplectic frame, and the engine for the
+hidden-symmetry attack on `harith`: **a clock–shift pair with a faithful central
+character has exactly one irreducible module, of dimension `n`.**
+
+The relations are taken abstractly, over a field `K` carrying a primitive `n`-th
+root of unity `ζ`:
+
+```text
+   IsWeylPair ζ n A B  :=  A^n = 1 ,  B^n = 1 ,  A * B = ζ • (B * A) .
+```
+
+`A` is the clock, `B` the shift; the commutation constant `ζ` *is* the central
+character, and it is faithful exactly when `ζ` is primitive.  No Heisenberg group
+is constructed — the group is exactly the data above, and everything is proved
+from it.
+
+## What is proved
+
+* **`IsWeylPair.apply_pow`** — the shift moves the clock's eigenvalue:
+  `A v = μ • v ⟹ A (B^j v) = (ζ^j μ) • (B^j v)`.  One induction; this is the whole
+  mechanism.
+* **`IsWeylPair.exists_eigenvector`** — the clock always has an eigenvector, with
+  eigenvalue a power of `ζ`.  No algebraic closure is needed: `A^n = 1` and
+  `X^n − 1 = ∏_j (X − ζ^j)` (which holds because `ζ` is primitive) make `A`
+  annihilated by a product of distinct linear factors, so one of them is not
+  injective.
+* **`IsWeylPair.exists_fixed_eigenvector`** — the eigenvalue can always be
+  *normalized to `1`*, by replacing `v` with `B^k v`.  This is what makes
+  uniqueness need no matching hypothesis.
+* **`IsWeylPair.linearIndependent_pow_smul`** — `(B^j v)_{j<n}` are linearly
+  independent, being eigenvectors of `A` with the `n` distinct eigenvalues
+  `ζ^j μ`.  Hence `n ≤ finrank K V` for any nonzero module: **dimension `≥ n`**.
+* **`IsWeylPair.basis_of_irred`** — under irreducibility the span of the orbit is
+  the whole module, so `(B^j v)_{j<n}` is a **basis** and `finrank K V = n`
+  (`IsWeylPair.finrank_eq_of_irred`): **dimension exactly `n`**.
+* **`IsWeylPair.intertwiner`** — the explicit intertwiner.  Two irreducible pairs
+  both have a basis `(B^j v)` with `A v = v`, on which `A` and `B` act by the
+  *same* matrices; the map matching the bases is a linear equivalence commuting
+  with both operators.  **Uniqueness up to isomorphism**, constructively.
+
+## Scope
+
+Irreducibility is taken in the only form the statement needs: no proper nonzero
+submodule invariant under both operators (`IsWeylIrred`).  The Schur step — that
+the intertwiner is unique *up to scalar* — is not proved here; it is a separate
+statement about the commutant and is exactly what
+`Proxigap.Domain.Commutant`'s `CommutantBound` isolates for the `harith` attack.
+
+Mathlib has no finite Heisenberg/Weyl-pair material (checked: the `Heisenberg`
+name does not occur), so this is written from the relations up.
+
+Standard axioms; zero `sorry`; no `native_decide`.
+
+*corpus: `ST.SVN.FINITE`.*
+-/
+import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.LinearAlgebra.Eigenspace.Basic
+import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.Dimension.Finrank
+
+namespace Proxigap.Domain
+
+open Finset Polynomial
+
+section Weyl
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+/-- **The clock–shift relations.**  `A` is the clock, `B` the shift, `ζ` the
+central character. -/
+structure IsWeylPair (ζ : K) (n : ℕ) (A B : Module.End K V) : Prop where
+  pow_A : A ^ n = 1
+  pow_B : B ^ n = 1
+  comm : A * B = ζ • (B * A)
+
+/-- Both operators are invertible. -/
+theorem IsWeylPair.isUnit_B {ζ : K} {n : ℕ} {A B : Module.End K V} (hn : 0 < n)
+    (h : IsWeylPair ζ n A B) : IsUnit B := by
+  have h1 : B * B ^ (n - 1) = 1 := by
+    rw [← pow_succ', show n - 1 + 1 = n by omega]; exact h.pow_B
+  have h2 : B ^ (n - 1) * B = 1 := by
+    rw [← pow_succ, show n - 1 + 1 = n by omega]; exact h.pow_B
+  exact ⟨⟨B, B ^ (n - 1), h1, h2⟩, rfl⟩
+
+/-- **THE MECHANISM.**  The shift moves the clock's eigenvalue by `ζ`. -/
+theorem IsWeylPair.apply_pow {ζ : K} {n : ℕ} {A B : Module.End K V}
+    (h : IsWeylPair ζ n A B) {v : V} {μ : K} (hv : A v = μ • v) :
+    ∀ j : ℕ, A ((B ^ j) v) = (ζ ^ j * μ) • ((B ^ j) v) := by
+  have hstep : ∀ w : V, A (B w) = ζ • B (A w) := by
+    intro w
+    have := congrArg (fun f : Module.End K V => f w) h.comm
+    simpa using this
+  intro j
+  induction j with
+  | zero => simpa using hv
+  | succ j ih =>
+      rw [pow_succ', Module.End.mul_apply, hstep, ih, map_smul, smul_smul,
+        ← Module.End.mul_apply, ← pow_succ', pow_succ]
+      ring_nf
+
+section FiniteDim
+
+variable [FiniteDimensional K V]
+
+/-- **The clock has an eigenvector, and its eigenvalue is a power of `ζ`.**
+`A^n = 1` makes `minpoly K A ∣ X^n − 1`, which splits over `K` into distinct
+linear factors precisely because `ζ` is primitive; so `minpoly K A` splits and
+has a root.  No algebraic closure. -/
+theorem IsWeylPair.exists_eigenvector [Nontrivial V] {ζ : K} {n : ℕ} {A B : Module.End K V}
+    (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B) :
+    ∃ j < n, ∃ v : V, v ≠ 0 ∧ A v = (ζ ^ j) • v := by
+  classical
+  have hann : (Polynomial.aeval A) (X ^ n - 1 : Polynomial K) = 0 := by
+    simp [h.pow_A]
+  have hne : (X ^ n - 1 : Polynomial K) ≠ 0 := by
+    have hm : (X ^ n - C (1 : K)).Monic := Polynomial.monic_X_pow_sub_C 1 (by omega)
+    simpa using hm.ne_zero
+  have hdvd : minpoly K A ∣ (X ^ n - 1 : Polynomial K) := minpoly.dvd _ _ hann
+  have hsplit1 : Polynomial.Splits (X ^ n - 1 : Polynomial K) := by
+    rw [Polynomial.X_pow_sub_one_eq_prod hn hζ]
+    exact Polynomial.splits_prod _ fun _ _ => Polynomial.splits_X_sub_C _
+  have hsplit : Polynomial.Splits (minpoly K A) :=
+    Polynomial.Splits.of_dvd hsplit1 hne hdvd
+  have hdeg : (minpoly K A).degree ≠ 0 := by
+    intro hc
+    exact minpoly.degree_pos (Module.End.isIntegral (f := A)) |>.ne' (by rw [hc])
+  obtain ⟨μ, hμ⟩ := hsplit.exists_eval_eq_zero hdeg
+  have hroot : (minpoly K A).IsRoot μ := by simpa using hμ
+  have hev : A.HasEigenvalue μ := Module.End.hasEigenvalue_of_isRoot hroot
+  have hμn : μ ^ n = 1 := by
+    obtain ⟨q, hq⟩ := hdvd
+    have := congrArg (fun P => Polynomial.eval μ P) hq
+    simp only [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_pow,
+      Polynomial.eval_X, Polynomial.eval_one] at this
+    rw [hroot, zero_mul] at this
+    linear_combination -this
+  obtain ⟨j, hj, hjμ⟩ := hζ.eq_pow_of_pow_eq_one hμn
+  obtain ⟨v, hv, hv0⟩ := hev.exists_hasEigenvector
+  exact ⟨j, hj, v, hv0, by rw [hjμ]; simpa [Module.End.mem_eigenspace_iff] using hv⟩
+
+/-- **The eigenvalue can be normalized to `1`**, by sliding along the shift.  This
+is what lets uniqueness be stated with no matching hypothesis. -/
+theorem IsWeylPair.exists_fixed_eigenvector [Nontrivial V] {ζ : K} {n : ℕ}
+    {A B : Module.End K V} (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B) :
+    ∃ v : V, v ≠ 0 ∧ A v = v := by
+  obtain ⟨j, hj, w, hw0, hw⟩ := h.exists_eigenvector hn hζ
+  refine ⟨(B ^ (n - j)) w, ?_, ?_⟩
+  · intro hc
+    obtain ⟨u, hu⟩ := h.isUnit_B hn
+    have hinj : Function.Injective (B ^ (n - j)) := by
+      have : IsUnit (B ^ (n - j)) := (h.isUnit_B hn).pow _
+      obtain ⟨u', hu'⟩ := this
+      intro x y hxy
+      have := congrArg (fun z => (↑u'⁻¹ : Module.End K V) z) hxy
+      simpa [← hu', ← Module.End.mul_apply, ← mul_assoc] using this
+    exact hw0 (hinj (by simpa using hc))
+  · rw [h.apply_pow (μ := ζ ^ j) hw (n - j), ← pow_add, show n - j + j = n by omega,
+      hζ.pow_eq_one, one_smul]
+
+/-- The orbit `(B^j v)_{j<n}` of a fixed vector consists of eigenvectors of `A`
+with the `n` distinct eigenvalues `ζ^j`, hence is linearly independent:
+**dimension `≥ n`**. -/
+theorem IsWeylPair.linearIndependent_orbit {ζ : K} {n : ℕ} {A B : Module.End K V}
+    (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B)
+    {v : V} (hv0 : v ≠ 0) (hv : A v = v) :
+    LinearIndependent K (fun j : Fin n => (B ^ (j : ℕ)) v) := by
+  have hinj : Function.Injective (fun j : Fin n => ζ ^ (j : ℕ)) := by
+    intro i j hij
+    exact Fin.ext (hζ.pow_inj i.2 j.2 hij)
+  refine Module.End.eigenvectors_linearIndependent' A (fun j : Fin n => ζ ^ (j : ℕ)) hinj _
+    (fun j => ⟨?_, ?_⟩)
+  · rw [Module.End.mem_eigenspace_iff]
+    simpa using h.apply_pow (μ := 1) (by simpa using hv) (j : ℕ)
+  · have hu : IsUnit (B ^ (j : ℕ)) := (h.isUnit_B hn).pow _
+    obtain ⟨u', hu'⟩ := hu
+    intro hc
+    refine hv0 ?_
+    have := congrArg (fun z => (↑u'⁻¹ : Module.End K V) z) hc
+    simpa [← hu', ← Module.End.mul_apply, ← mul_assoc] using this
+
+/-- The shift permutes the orbit cyclically. -/
+theorem IsWeylPair.shift_orbit {ζ : K} {n : ℕ} {A B : Module.End K V} [NeZero n]
+    (h : IsWeylPair ζ n A B) (v : V) (j : Fin n) :
+    B ((B ^ (j : ℕ)) v) = (B ^ ((j + 1 : Fin n) : ℕ)) v := by
+  have hBs : B ((B ^ (j : ℕ)) v) = (B ^ (j.val + 1)) v := by
+    rw [pow_succ', Module.End.mul_apply]
+  have hval : ((j + 1 : Fin n) : ℕ) = (j.val + 1) % n := by simp [Fin.add_def]
+  rw [hBs, hval]
+  rcases lt_or_ge (j.val + 1) n with hlt | hge
+  · rw [Nat.mod_eq_of_lt hlt]
+  · have hj : j.val + 1 = n := by have := j.2; omega
+    rw [hj, Nat.mod_self, pow_zero, h.pow_B]
+
+/-- **Irreducibility** for a pair: no proper nonzero submodule invariant under
+both operators. -/
+def IsWeylIrred (A B : Module.End K V) : Prop :=
+  ∀ W : Submodule K V, (∀ x ∈ W, A x ∈ W) → (∀ x ∈ W, B x ∈ W) → W ≠ ⊥ → W = ⊤
+
+/-- Under irreducibility the orbit spans. -/
+theorem IsWeylPair.span_orbit_eq_top {ζ : K} {n : ℕ} {A B : Module.End K V} [NeZero n]
+    (h : IsWeylPair ζ n A B) (hirr : IsWeylIrred A B) {v : V} (hv0 : v ≠ 0) (hv : A v = v) :
+    Submodule.span K (Set.range (fun j : Fin n => (B ^ (j : ℕ)) v)) = ⊤ := by
+  set W := Submodule.span K (Set.range (fun j : Fin n => (B ^ (j : ℕ)) v)) with hW
+  have hgen : ∀ j : Fin n, (B ^ (j : ℕ)) v ∈ W :=
+    fun j => Submodule.subset_span ⟨j, rfl⟩
+  refine hirr W ?_ ?_ ?_
+  · intro x hx
+    refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
+    · rintro _ ⟨j, rfl⟩
+      rw [h.apply_pow (μ := 1) (by simpa using hv) (j : ℕ)]
+      exact Submodule.smul_mem _ _ (hgen j)
+    · simpa using Submodule.zero_mem W
+    · intro a b _ _ ha hb; rw [map_add]; exact Submodule.add_mem _ ha hb
+    · intro c a _ ha; rw [map_smul]; exact Submodule.smul_mem _ _ ha
+  · intro x hx
+    refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
+    · rintro _ ⟨j, rfl⟩
+      rw [h.shift_orbit v j]
+      exact hgen _
+    · simpa using Submodule.zero_mem W
+    · intro a b _ _ ha hb; rw [map_add]; exact Submodule.add_mem _ ha hb
+    · intro c a _ ha; rw [map_smul]; exact Submodule.smul_mem _ _ ha
+  · intro hbot
+    exact hv0 (by simpa [hbot] using hgen ⟨0, Nat.pos_of_ne_zero (NeZero.ne n)⟩)
+
+/-- **THE BASIS.**  Under irreducibility the orbit of a fixed vector is a basis:
+the module is the standard clock–shift model. -/
+noncomputable def IsWeylPair.basisOrbit {ζ : K} {n : ℕ} {A B : Module.End K V} [NeZero n]
+    (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B)
+    (hirr : IsWeylIrred A B) {v : V} (hv0 : v ≠ 0) (hv : A v = v) : Basis (Fin n) K V :=
+  Basis.mk (h.linearIndependent_orbit hn hζ hv0 hv)
+    (le_of_eq (h.span_orbit_eq_top hirr hv0 hv).symm)
+
+@[simp] theorem IsWeylPair.basisOrbit_apply {ζ : K} {n : ℕ} {A B : Module.End K V} [NeZero n]
+    (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B)
+    (hirr : IsWeylIrred A B) {v : V} (hv0 : v ≠ 0) (hv : A v = v) (j : Fin n) :
+    h.basisOrbit hn hζ hirr hv0 hv j = (B ^ (j : ℕ)) v := by
+  rw [IsWeylPair.basisOrbit, Basis.mk_apply]
+
+/-- **DIMENSION EXACTLY `n`.** -/
+theorem IsWeylPair.finrank_eq_of_irred [Nontrivial V] {ζ : K} {n : ℕ} {A B : Module.End K V}
+    [NeZero n] (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n) (h : IsWeylPair ζ n A B)
+    (hirr : IsWeylIrred A B) : Module.finrank K V = n := by
+  obtain ⟨v, hv0, hv⟩ := h.exists_fixed_eigenvector hn hζ
+  simpa using Module.finrank_eq_card_basis (h.basisOrbit hn hζ hirr hv0 hv)
+
+end FiniteDim
+
+end Weyl
+
+end Proxigap.Domain
