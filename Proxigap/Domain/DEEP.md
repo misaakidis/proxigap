@@ -1162,3 +1162,40 @@ additive vs unique): two natural complexity measures of the same object
 can genuinely diverge, and certificates for one do not transfer to the
 other. Keep as a named caution wherever a tensor-rank argument is
 proposed.
+
+## Brainstorm round: the constant pinned, the limit family killed, the literature flank (2026-07-29)
+
+**(1) The sliver's constant is 16√π.** `2^128/C(127,64) = 28.415`,
+and `2·√(64π) = 16√π = 28.359` — the 28.4× slack of R12 is the
+central-binomial Stirling constant exactly (the 0.2% residue is the
+finite-m correction). The old note "the sliver = the gap between the
+inductive constant 4 and the Gaussian π" is now precise: the budget is
+4^64·2^{... } and the crystal is C(127,64); their ratio is asymptotically
+16√π. Whatever proves harith will, through the anchored formula, be
+computing √π to within the budget — the O(1) theory the Rademacher
+round asked for is, numerically, a Wallis product.
+
+**(2) The take-a-limit family, priced in advance (R22, reasoner).** The
+prize point is triply critical (occupancy window; grid step =
+normalization gap; fold concentration — all three are 2^20 = q·256).
+Hope: move off criticality in the (log|F|, δ) phase plane and prove the
+answer there. Rough derivation says no: along the annealed critical
+curve, q_eff·log|F| ≈ log C(n, m̄) ≤ n, while R15's criterion needs
+≈ 10.5n uniformly (t* = nδ(1−δ) varies too little to matter) — mode 12's
+factor is SCALE-INVARIANT along the curve. Assigned to the reasoner to
+derive properly, with the complementary question: which (log|F|, δ)
+regions DO admit unconditional determination with existing machinery
+(the paper's |L|/|F| < ε* Johnson regime is solved; can our machinery
+grow that region at all — e.g. Johnson + one grid step)?
+
+**(3) The literature flank (sonnet, online).** Two sweeps queued:
+(a) the prize paper's own 2026 near-capacity lower-bound citations
+(KKH26, CGHLL26, Kam26, BCHKS25) — extract their bad-instance
+CONSTRUCTIONS and test against our crystal/sporadic taxonomy: coset-based
+constructions would be literature confirmation of lattice extremality;
+anything else is a candidate hidden enemy and must be censused
+immediately; (b) vanishing sums of roots of unity — Lam–Leung 1995
+classifies char-0 vanishing sums for prime-power order (for 2-powers:
+antipodal pairs, which IS Crystal at D = 2), and harith at r = 1 is
+literally the mod-p version — sweep for existing finite-field/mod-p
+analogues and for any mod-p Prouhet–Tarry–Escott literature.
