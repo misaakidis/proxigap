@@ -2858,3 +2858,72 @@ pre-registration). No Born rule yet (above). No claim on gravity beyond
 the dictionary's exact items. harith itself remains open — and per the
 R47/R48 threads, the observer's blind spot and vacuum-uniqueness
 readings say the model explains WHY it is hard, not how to prove it.
+
+---
+
+## The particle dictionary (2026-07-29, orchestrator draft for R50; tags inline)
+
+What are quantum excitations and the named particles, in the model?
+
+**Excitations in general. [EXACT FRAME]** The vacuum is the crystal
+(univ/Vacuum: theorem in char 0; the prize in char p). A quantum
+excitation is a departure from the vacuum sector: nonzero energy
+H(M) = Σ_{r≤q} ‖p_r(M)‖². The MODES are the power-sum rows r; the
+energy of mode r is rowEnergy — which R35 proved is the MASS, not
+kinetic energy. Two complete descriptions of the same state:
+occupation (which domain points are filled) and modes (which power sums
+are excited) — and the map between them is NEWTON'S IDENTITIES, i.e.
+the classical shadow of the free-fermion/free-boson correspondence.
+Bosonization is not an import here; it is a combinatorial identity we
+already compute with. (Quantitative test = the generating-function
+check, task #79.)
+
+**Fermions. [EXACT]** The elementary objects are domain points with
+exclusion built in: our census objects are SETS (multiplicity ≤ 1).
+Pauli exclusion is not imposed — it is the definition of the
+configuration space.
+
+**Hadrons = blocks. [THEOREM-ADJACENT]** Blocks are exact composite
+bosons ((−1)^D = +1, banked). They are CONFINED: the groupoid admits
+only whole-block moves (BlockReachable; Kawasaki dynamics preserves
+block structure; moving a single constituent out of a block costs the
+gap). "No free quarks" is the statement that the crystal sector's move
+set contains no single-point moves — confinement as a property of the
+allowed dynamics, not a force added on top.
+
+**Mass spectrum = the gcd spectrum. [THEOREM for coprime rows; bound in
+general]** rowEnergy r = 2t exactly for gcd(r,n) = 1, and the bound is
+gcd(r,n)·2t in general: m_r ∝ 2^{v₂(r)}. The mass hierarchy IS the
+shell structure — 13 mass levels, spaced by powers of 2 in radial
+depth. (To adjudicate against R40: the hierarchy of masses is
+geometric — 2-adic — before any dynamics.)
+
+**Higgs = the amplitude mode of the order parameter. [CANDIDATE]** The
+crystal is a condensate (BEC reading, two-fluid fraction exact at
+63/63.5), and the order parameter (condensate fraction) is exact and
+conserved (Model B). Condensed-matter physics calls the amplitude
+oscillation of an order parameter the Higgs mode — literally. The
+Higgs boson of the model is the fluctuation of the condensate
+fraction; mass generation = the gap that opens because the condensate
+exists (anchoring). The vev is the crystal itself.
+
+**Photon = the free angular sector. [CANDIDATE — R50 must pick or
+kill]** Two candidates: (i) the 2048 coprime rows — the Galois-free
+angular modes, flat energy exactly 2t, the gapless sector; (ii) the
+central U(1) of the Heisenberg group (the projective phase — gauge
+structure is the central extension). These may be the same statement
+in two coordinates or two different claims; R50 decides.
+
+**Neutrino = the odd sector. [CANDIDATE, tension flagged]** The
+anti-symmetric modes: parity-tied (the weak/parity link of R40),
+radially STERILE — killed by every fold step, invisible to the bulk.
+Tension to resolve: physical neutrinos do interact (weakly); "killed
+by the fold" may be too sterile. Possible resolution: the odd sector
+interacts only at the boundary (never propagates radially) — boundary-
+only interaction = weak interaction. R50 adjudicates.
+
+One line: *excitations are power-sum modes over the crystal vacuum with
+Newton's identities as the bosonization map; hadrons are the confined
+composite-boson blocks; mass is 2-adic depth; the Higgs is the
+condensate's amplitude mode; the photon is the free angular sector; the
+neutrino is the parity-odd sector that never survives a fold.*
