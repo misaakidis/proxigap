@@ -54,18 +54,36 @@ every fibre **strictly below `2^128`**.  Chaining §2 into it gives
 which is the implication R15's valuation attack will try to discharge the
 hypothesis of.
 
+## The transfer, discharged (§4)
+
+§4 removes the second of the two links that §2–§3 left as hypotheses.  The
+coordinate change is not a real gap: take the band to be the *moves* of the
+fibre.  For `M, M'` in a common syndrome fibre, `sum_sdiff_eq_of_sum_eq` cancels
+`M ∩ M'` out of the collision, so the pair of exponent sets `(M ∖ M', M' ∖ M)`
+collides on every row `r ≤ q`; and the abstract block predicate instantiated at
+that pair *is* `Anchored.RigidPair blk L M M'`, definitionally.  Hence
+
+```text
+   rigidPair_of_pairSep :  fibre + (p misses a row resultant of every non-rigid move)
+                             ⟹  every pair of the fibre is rigid
+   prize_of_pairSep     :  … ⟹ the fibre has fewer than 2^128 members
+```
+
+with **no** transfer hypothesis and **no** Crystal hypothesis.
+
 ## Scope, stated honestly
 
-Two links are hypotheses here, not theorems:
+What remains a hypothesis is the arithmetic certificate itself (`harith`) — which
+is the point of the module — plus the fibre's defining property.  In particular:
 
-* **Crystal glue.**  (a) above is Crystal's contrapositive, but transporting it
-  costs a vocabulary change (`psum`/`Ew` vs `expPoly`); it is left as an input.
-* **Band-to-fibre transfer.**  §2 concludes "the *exponent pair* is
-  block-structured"; `Anchored.RigidPair` is about the *domain sets*
-  `M ∖ M'`, `M' ∖ M`.  The two are the same statement in different coordinates,
-  but the translation is not written here — `fibre_lt_budget_of_rigid` therefore
-  takes `RigidPair` as its hypothesis, and the composed statement
-  `prize_of_rigid_band` names the transfer explicitly.
+* **Band-to-fibre transfer**: discharged in §4, see above.
+* **Crystal glue.**  Clause (a) of `rigidity_of_pairSep` — `Φ_n ∤ σ_r(A) − σ_r(B)`
+  — is *not used by its proof* (the binder is discarded), and it is redundant:
+  `Φ_n ∣ f` makes `Φ_n` a common factor of the resultant's arguments, so
+  `pairSep n r A B = 0` and `p ∣ 0` holds, contradicting (b).  It is retained in
+  §2's signature only because that statement is already recorded; §4's
+  `rigidPair_of_pairSep` drops it.  So the Crystal vocabulary change is *not*
+  needed on the path to the prize — it was an artefact of stating (a) separately.
 
 Everything else is proved.
 
@@ -191,5 +209,70 @@ theorem prize_of_rigid_band {F : Type*} [Field F] {p : ℕ} [CharP F p] {n : ℕ
     Fib.card < 2 ^ 128 :=
   fibre_lt_budget_of_rigid hsub
     (htransfer (rigidity_of_pairSep hg hn q band Blk harith)) hj hD hm hne hB
+
+/-! ## 4. The band-to-fibre transfer, discharged -/
+
+/-- **Equal totals give equal symmetric-difference totals.**  `∑_{M∩M'} + ∑_{M∖M'}
+= ∑_M` and symmetrically, so cancelling the common part turns a syndrome
+collision on the *members* into one on the *move*. -/
+theorem sum_sdiff_eq_of_sum_eq {G : Type*} [AddCommGroup G] {M M' : Finset ℕ} (f : ℕ → G)
+    (h : ∑ a ∈ M, f a = ∑ a ∈ M', f a) :
+    ∑ a ∈ M \ M', f a = ∑ a ∈ M' \ M, f a := by
+  have h1 := Finset.sum_inter_add_sum_sdiff M M' f
+  have h2 := Finset.sum_inter_add_sum_sdiff M' M f
+  rw [Finset.inter_comm M' M] at h2
+  refine add_left_cancel (a := ∑ a ∈ M ∩ M', f a) ?_
+  rw [h1, h2, h]
+
+/-- **THE BAND-TO-FIBRE TRANSFER, as a theorem.**  The coordinate change that was
+a named hypothesis in `prize_of_rigid_band` is not a hypothesis at all once the
+band is taken to be the *moves* of the fibre: for `M, M'` in a common syndrome
+fibre, the pair of exponent sets `(M ∖ M', M' ∖ M)` has colliding row sums by
+`sum_sdiff_eq_of_sum_eq`, so the certificate applies to it directly, and the
+abstract block predicate is instantiated at `RigidPair blk L M M'` — which *is*
+"both halves of the symmetric difference are unions of blocks", definitionally.
+
+Only the arithmetic input survives: a row on which `p` misses the move's
+resultant.  Note that the char-`0` clause of `rigidity_of_pairSep` is absent
+here, because it is redundant (see the scope note). -/
+theorem rigidPair_of_pairSep {F : Type*} [Field F] {p : ℕ} [CharP F p] {n : ℕ}
+    [NeZero (n : F)] {g : F} (hg : IsPrimitiveRoot g n) (hn : 0 < n) (q : ℕ)
+    {ι : Type*} [DecidableEq ι] {blk : ℕ → ι} {L : Finset ℕ} {Fib : Finset (Finset ℕ)}
+    (hsyn : ∀ M ∈ Fib, ∀ M' ∈ Fib, ∀ r ∈ Finset.Icc 1 q,
+        ∑ a ∈ M, g ^ (r * a) = ∑ a ∈ M', g ^ (r * a))
+    (harith : ∀ M ∈ Fib, ∀ M' ∈ Fib, ¬ RigidPair blk L M M' →
+        ∃ r ∈ Finset.Icc 1 q, ¬ (p : ℤ) ∣ pairSep n r (M \ M') (M' \ M)) :
+    ∀ M ∈ Fib, ∀ M' ∈ Fib, RigidPair blk L M M' := by
+  intro M hM M' hM'
+  by_contra hrig
+  obtain ⟨r, hr, hnd⟩ := harith M hM M' hM' hrig
+  exact psum_ne_of_not_dvd_pairSep hg hn r (M \ M') (M' \ M) hnd
+    (sum_sdiff_eq_of_sum_eq (fun a => g ^ (r * a)) (hsyn M hM M' hM' r hr))
+
+/-- **THE COMPOSED IMPLICATION, with the transfer discharged.**  Same endpoint as
+`prize_of_rigid_band`, but the only remaining input beyond the fibre's defining
+property (`hsyn`) and the prize parameters is the *arithmetic* one:
+
+```text
+   IF  every non-rigid pair of the fibre has a row r ≤ q with p ∤ pairSep n r (M∖M') (M'∖M)
+   THEN the fibre has fewer than 2^128 members.
+```
+
+This is the statement R15's valuation attack has to attack, with nothing left
+between it and the prize but the certificate. -/
+theorem prize_of_pairSep {F : Type*} [Field F] {p : ℕ} [CharP F p] {n : ℕ}
+    [NeZero (n : F)] {g : F} (hg : IsPrimitiveRoot g n) (hn : 0 < n) (q : ℕ)
+    {ι : Type*} [DecidableEq ι] {blk : ℕ → ι} {L : Finset ℕ} {Fib : Finset (Finset ℕ)}
+    (hsyn : ∀ M ∈ Fib, ∀ M' ∈ Fib, ∀ r ∈ Finset.Icc 1 q,
+        ∑ a ∈ M, g ^ (r * a) = ∑ a ∈ M', g ^ (r * a))
+    (harith : ∀ M ∈ Fib, ∀ M' ∈ Fib, ¬ RigidPair blk L M M' →
+        ∃ r ∈ Finset.Icc 1 q, ¬ (p : ℤ) ∣ pairSep n r (M \ M') (M' \ M))
+    (hsub : ∀ M ∈ Fib, M ⊆ L)
+    (hj : ∀ M ∈ Fib, (fullBlocks blk L M).card = 64)
+    (hD : ∀ i ∈ L.image blk, (L.filter (fun a => blk a = i)).card = 2 ^ 13)
+    (hm : ∀ M ∈ Fib, M.card = 520192) (hne : Fib.Nonempty)
+    (hB : (L.image blk).card = 128) :
+    Fib.card < 2 ^ 128 :=
+  fibre_lt_budget_of_rigid hsub (rigidPair_of_pairSep hg hn q hsyn harith) hj hD hm hne hB
 
 end Proxigap.Domain
