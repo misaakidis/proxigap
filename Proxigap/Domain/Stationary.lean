@@ -65,9 +65,12 @@ def psumExp (M : Finset ℕ) (r : ℕ) : F := ∑ a ∈ M, D.g ^ (a * r)
 omit [DecidableEq F] in
 /-- `g^x` only sees `x` mod `n`, also through a product. -/
 theorem pow_mul_mod (a r : ℕ) : D.g ^ (a % D.n * r) = D.g ^ (a * r) := by
-  conv_rhs => rw [← Nat.div_add_mod a D.n]
-  rw [add_mul, pow_add, mul_assoc, pow_mul, D.pow_n, one_pow, one_mul]
+  have h : a * r = D.n * (a / D.n * r) + a % D.n * r := by
+    conv_lhs => rw [← Nat.div_add_mod a D.n]
+    ring
+  rw [h, pow_add, pow_mul D.g D.n (a / D.n * r), D.pow_n, one_pow, one_mul]
 
+omit [DecidableEq F] in
 /-- The syndrome vector is the DFT of the indicator: `p_r(M) = 1̂_M(r)`. -/
 theorem dft_ind {M : Finset ℕ} (hM : M ⊆ Finset.range D.n) (r : ℕ) :
     D.dft (expInd M) r = D.psumExp M r := by
@@ -87,6 +90,7 @@ theorem dft_ind {M : Finset ℕ} (hM : M ⊆ Finset.range D.n) (r : ℕ) :
 `g^s · {g^a : a ∈ M}`. -/
 def shift (s : ℕ) (M : Finset ℕ) : Finset ℕ := M.image (fun a => (a + s) % D.n)
 
+omit [DecidableEq F] in
 theorem shift_subset (s : ℕ) (M : Finset ℕ) : D.shift s M ⊆ Finset.range D.n := by
   intro x hx
   obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hx
@@ -107,10 +111,12 @@ theorem shift_injOn (s : ℕ) {M : Finset ℕ} (hM : M ⊆ Finset.range D.n) :
   have hgs : D.g ^ s ≠ 0 := pow_ne_zero _ D.g_ne_zero
   exact D.isRoot'.pow_inj hA hB (mul_right_cancel₀ hgs this)
 
+omit [DecidableEq F] in
 @[simp] theorem card_shift (s : ℕ) {M : Finset ℕ} (hM : M ⊆ Finset.range D.n) :
     (D.shift s M).card = M.card :=
   Finset.card_image_of_injOn (D.shift_injOn s hM)
 
+omit [DecidableEq F] in
 /-- **THE EQUIVARIANCE.**  `p_r(g^s·M) = g^{rs}·p_r(M)` — the exponent-coordinate
 form of `Rigidity.Ew_image_smul`.  The rotation acts on syndrome space by the
 diagonal character `r ↦ g^{rs}`. -/
@@ -170,6 +176,7 @@ theorem stationary_iff_shift_eq {M : Finset ℕ} (hM : M ⊆ Finset.range D.n) (
   · intro h r _
     rw [h]
 
+omit [DecidableEq F] in
 /-- **Stationary sets are unions of `⟨g^s⟩`-orbits.**  Invariance under one step
 of the rotation propagates to the whole cyclic orbit. -/
 theorem shift_eq_iff_orbit {M : Finset ℕ} (hM : M ⊆ Finset.range D.n) (s : ℕ) :
@@ -177,7 +184,9 @@ theorem shift_eq_iff_orbit {M : Finset ℕ} (hM : M ⊆ Finset.range D.n) (s : �
   constructor
   · intro h a ha k
     induction k with
-    | zero => simpa using ha
+    | zero =>
+        have hlt : a < D.n := Finset.mem_range.mp (hM ha)
+        simpa [Nat.mod_eq_of_lt hlt] using ha
     | succ k IH =>
         have hstep : ((a + k * s) % D.n + s) % D.n ∈ D.shift s M :=
           Finset.mem_image.mpr ⟨(a + k * s) % D.n, IH, rfl⟩
@@ -204,6 +213,7 @@ theorem crystal_eq_stationary {M : Finset ℕ} (hM : M ⊆ Finset.range D.n) (s 
       ↔ ∀ a ∈ M, ∀ k : ℕ, (a + k * s) % D.n ∈ M :=
   (D.stationary_iff_shift_eq hM s).trans (D.shift_eq_iff_orbit hM s)
 
+omit [DecidableEq F] in
 /-- The global phase is trivial for nonempty `M`: the order-`0` syndrome is `|M|`,
 and the rotation fixes it. -/
 theorem psumExp_zero (M : Finset ℕ) : D.psumExp M 0 = (M.card : F) := by
