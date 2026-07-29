@@ -338,6 +338,38 @@ exactly characterized (Crystal.lean) but not the COUNTING near it — that
 gap is the prize, and the harmonic-entropy literature is the closest
 existing genre to what filling it would look like.
 
+## The Blakers–Massey reading (2026-07-29, eighth follow-up)
+
+The seed: homotopy excision — gluing two pieces is exact up to the SUM of
+their connectivities, and the first obstruction is the JOIN of the two
+failure classes. Two transfers, one testable:
+
+**(i) The join-threshold identity.** Defect rigidity gives each side of a
+PTE move a "connectivity" floor: half-size `≥ q+1` per side (`Defect.lean`,
+machine-checked). The Blakers–Massey shape predicts the first actual
+obstruction at the SUM of the floors — `t ≈ 2q` — and indeed the minimal
+real moves are the block swaps at exactly `t = d0(q) = 2q` (for 2-power
+`q`; `d0_le_two_mul` is the repo's own theorem). **The block move is the
+join of two sub-threshold half-defects**: each half alone violates
+rigidity; joined at the summed threshold they become the admissible move.
+`d0 ≤ 2q` was proved as arithmetic; excision explains it. Testable
+corollary for the census's sporadic classification: IF the analogy runs
+deeper, sporadic pairs (should any exist) decompose as joins/overlaps of
+block pairs — checkable on any reported witness.
+
+**(ii) The Goodwillie dictionary.** The transfer recursion is literally a
+QUADRATIC functor tower (`N_{v+1} = B(N_v, N_v)`, bilinear), and the
+generalized Blakers–Massey (ABFJ/modalities) is the engine of Goodwillie
+calculus: deviation from excisive (= annealed/linear) behavior is
+controlled by cross-effects, and R12's identity says the second
+cross-effect IS the PTE census (`Σ_z N² = the pair count`). In this
+dictionary: annealed = the linear approximation, annealed + crystal = the
+tower through the quadratic layer, and the prize asks whether the tower
+CONVERGES there — the sporadic gas is the question of higher layers, and
+excision says each layer's obstruction is a join of the established ones.
+Status: [VOCAB, one testable reading (i)]; the join-decomposability check
+is queued as post-census analysis, not a new run.
+
 ## The rethink, and how to actually count (2026-07-28, fifth follow-up)
 
 **Rethinking every user-provided seed at once** — tensors, étale/Galois,
