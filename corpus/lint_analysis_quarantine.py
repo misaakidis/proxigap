@@ -9,8 +9,8 @@ one that is true and mechanically checkable.
 
 THE INVARIANT (see Proxigap/Domain/NormBound.lean's header):
 
-  1. The set of `Proxigap/Domain/` modules whose CODE mentions `ℂ` / `Complex`
-     is exactly the ALLOWLIST below.  Adding a fifth analytic module is a lint
+  1. The set of modules whose CODE mentions `ℂ` / `Complex` is exactly the
+     ALLOWLIST below, per perimeter — `Proxigap/Domain/` and `Proxigap/univ/`.  Adding a fifth analytic module is a lint
      failure until the allowlist is edited deliberately — that is the whole
      point: the quarantine is a decision, not an accident.
   2. `NormBound.lean` additionally declares an `INTERFACE:` line in its module
@@ -29,9 +29,18 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DOMAIN = ROOT / "Proxigap" / "Domain"
+UNIV = ROOT / "Proxigap" / "univ"
 HOST = "NormBound.lean"
-# Domain modules permitted to mention ℂ at all.  Edit deliberately.
+# Modules permitted to mention ℂ at all, per perimeter.  Edit deliberately.
+#   Domain/: Crystal builds complexSmooth for char-0 arguments; Moment and Weyl
+#   state Plancherel / large deviations over AddChar _ ℂ; NormBound is the
+#   archimedean norm bound and additionally satisfies the strong INTERFACE form.
+#   univ/:   Hamiltonian defines H(M) = Σ ‖p_r(M)‖², which needs a genuine norm,
+#   and Vacuum composes it into the char-0 vacuum classification over ℂ.
+#   (Perimeter widened to univ/ in task #75, explicitly sanctioned; it was
+#   declined during the task-#73 review to avoid silently widening an invariant.)
 ALLOWLIST = {"NormBound.lean", "Crystal.lean", "Moment.lean", "Weyl.lean"}
+UNIV_ALLOWLIST = {"Hamiltonian.lean", "Vacuum.lean"}
 MARKS = ("ℂ", "Complex.", "Complex ")
 
 
@@ -74,21 +83,27 @@ def statement_of(code: str, name: str):
 def main() -> int:
     bad = []
 
-    seen = set()
-    for path in sorted(DOMAIN.glob("*.lean")):
-        code = strip_comments(path.read_text(encoding="utf-8"))
-        hits = [(n, line) for n, line in enumerate(code.splitlines(), 1)
-                if any(mark in line for mark in MARKS)]
-        if not hits:
-            continue
-        seen.add(path.name)
-        if path.name not in ALLOWLIST:
-            n, line = hits[0]
-            bad.append(f"{path.name}:{n}: mentions ℂ but is not on the allowlist: {line.strip()}")
-    stale = ALLOWLIST - seen
-    if stale:
-        bad.append("allowlist is stale — these no longer mention ℂ and should be removed: "
-                   + ", ".join(sorted(stale)))
+    def scan(directory, allowed, label):
+        seen = set()
+        for path in sorted(directory.glob("*.lean")):
+            code = strip_comments(path.read_text(encoding="utf-8"))
+            hits = [(n, line) for n, line in enumerate(code.splitlines(), 1)
+                    if any(mark in line for mark in MARKS)]
+            if not hits:
+                continue
+            seen.add(path.name)
+            if path.name not in allowed:
+                n, line = hits[0]
+                bad.append(f"{label}/{path.name}:{n}: mentions ℂ but is not on the "
+                           f"{label} allowlist: {line.strip()}")
+        stale = allowed - seen
+        if stale:
+            bad.append(f"{label} allowlist is stale — these no longer mention ℂ and "
+                       "should be removed: " + ", ".join(sorted(stale)))
+
+    scan(DOMAIN, ALLOWLIST, "Domain")
+    if UNIV.is_dir():
+        scan(UNIV, UNIV_ALLOWLIST, "univ")
 
     host = DOMAIN / HOST
     raw = host.read_text(encoding="utf-8")
@@ -110,8 +125,10 @@ def main() -> int:
         for b in bad:
             print("  " + b)
         return 1
-    print("analysis quarantine clean: ℂ confined to " + ", ".join(sorted(ALLOWLIST))
-          + "; every NormBound interface statement is ℂ-free")
+    print("analysis quarantine clean: ℂ confined to Domain/{"
+          + ", ".join(sorted(ALLOWLIST)) + "} and univ/{"
+          + ", ".join(sorted(UNIV_ALLOWLIST))
+          + "}; every NormBound interface statement is ℂ-free")
     return 0
 
 

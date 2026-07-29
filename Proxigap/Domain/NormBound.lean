@@ -89,6 +89,7 @@ Standard axioms; zero `sorry`; no `native_decide`.
 -/
 import Proxigap.Domain.HistogramStability
 import Proxigap.Domain.Rigidity15
+import Proxigap.Domain.Multiplicity15
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Analysis.MeanInequalities
@@ -676,6 +677,42 @@ theorem dyadic_energy_audit_implies_orbit_rigid {p v q K : ℕ} {A B : Finset �
     cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly (pteDiff A B) m :=
   orbit_rigid_of_mult_of_norm_lt' hq hmult
     (hsize_of_dyadic_row_energies (Int.natCast_nonneg p) henergy hfire) hm hnd
+
+/-- **THE AUDIT WITH THE CORRECTED WALL IN ITS ARITHMETIC.**
+
+`dyadic_energy_audit_implies_orbit_rigid` states `hfire` against the *uniform*
+exponent `2·(q/2)`.  R37's per-row multiplicity `Multiplicity15.dyadicMult` is
+strictly larger at a `2`-power band's top row (`dyadicMult q ⌊log₂q⌋ = q`, twice
+`q/2`), so the honest firing condition is per-row — and this is the version that
+carries the corrected wall (**14.9943 bits at orbit 11**, not 15.4943 at orbit
+12) in its hypotheses rather than only in prose.
+
+The multiplicity is **discharged**, not assumed: `hband` (the char-`p` band
+collision) replaces the old `hmult`, via
+`Multiplicity15.pow_dvd_sepRes_twistPoly_dyadic`, whose count rests on
+`card_band_dyadic_values` and `card_mod_fibre` rather than on a hand argument.
+
+Still not dischargeable, and for the same reason as before: at the prize every
+row has `rowEnergy ≥ 2t ≥ 2(q+1)`, overshooting the admissible `K` by 12.0004
+bits in `K`-units, against a refinement worth at most one. -/
+theorem dyadic_energy_audit_implies_orbit_rigid_perRow {p v q K : ℕ} {A B : Finset ℕ}
+    (hp : p.Prime) {g : ℕ}
+    (hg : IsPrimitiveRoot ((g : ℕ) : ZMod p) (2 ^ (v + 1)))
+    (hq : 0 < q) (hqlt : q < 2 ^ (v + 1))
+    (hdom : ∀ k, 2 ^ k ≤ q → k ≤ v ∧ dyadicMult q k ≤ 2 ^ v)
+    (henergy : ∀ k, 2 ^ k ≤ q →
+      ((2 ^ (v + 1) : ℕ) : ℤ) * rowEnergy (2 ^ (v + 1)) (2 ^ k) A B
+        ≤ (Nat.totient (2 ^ (v + 1)) : ℤ) * (K : ℤ))
+    (hfire : ∀ k, 2 ^ k ≤ q →
+      (K : ℤ) ^ Nat.totient (2 ^ (v + 1)) < (p : ℤ) ^ (2 * dyadicMult q k))
+    (hband : ∀ r, 1 ≤ r → r ≤ q →
+      Polynomial.eval (((g : ℕ) : ZMod p) ^ r)
+        ((pteDiff A B).map (Int.castRingHom (ZMod p))) = 0)
+    {m : ℕ} (hm : m ≠ 0) (hnd : ¬ d0 q ∣ m) :
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly (pteDiff A B) m := by
+  refine orbit_rigid_of_norm_lt_dyadic hp hg hq hqlt hdom hband (fun k hk => ?_) hm hnd
+  exact abs_rowNorm_lt_of_energy (pow_pos (by norm_num) _) A B (2 ^ k) K
+    (Int.natCast_nonneg p) (henergy k hk) (hfire k hk)
 
 /-- **WHY ROW 1 IS SPECIAL.**  For a disjoint pair of `t`-sets inside `range n`
 the row-1 energy is *exactly* `2t` — the identity that the `(2√t)^{φ(n)}`

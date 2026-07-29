@@ -494,53 +494,112 @@ remaining statement. -/
 
 section DyadicMult
 
-/-- **R37's per-row multiplicity.**  `dyadicMult q l = 2^l · ⌈q/2^{l+1}⌉` — the
-`2^l` is the wrap-around fibre size, the ceiling is the number of distinct
-level-`l` exponent values inside the band. -/
-def dyadicMult (q l : ℕ) : ℕ := 2 ^ l * ((q + 2 ^ (l + 1) - 1) / 2 ^ (l + 1))
+/-- **R37's per-row multiplicity, CORRECTED.**
+
+`dyadicMult q l = 2^l · ⌈⌊q/2^l⌋ / 2⌉` — the `2^l` is the wrap-around fibre size
+(`card_dyadic_fibre`), and `⌈⌊q/2^l⌋/2⌉` is the number of **odd** `u` with
+`2^l·u ≤ q`, which is what "distinct level-`l` exponent values inside the band"
+actually counts.
+
+**Audit finding (task #75).**  R37 gives the second factor as `⌈q/2^{l+1}⌉`, and
+that is **wrong in general**: at `q = 5`, `l = 1` it predicts `2` admissible odd
+values when there is only one (`2·1 = 2 ≤ 5` but `2·3 = 6 > 5`), so the old
+formula returns `4` where the true count is `2`.  A sweep finds 419 disagreements
+for `q < 200`.  The two agree **exactly when `2^l ∣ q`**
+(`dyadicMult_eq_ceil_of_dvd`), which holds at every row of the prize band
+`q = 4096`, so **R37's numbers stand where R37 used them** — the `+1` bit at
+`l = 12` and the `14.9943`-bit wall are unaffected.  The formula must not be
+quoted for general `q`. -/
+def dyadicMult (q l : ℕ) : ℕ := 2 ^ l * ((q / 2 ^ l + 1) / 2)
+
+/-- The ceiling identity the corrected count runs on: `⌈(N·k)/(2N)⌉ = ⌈k/2⌉`. -/
+theorem ceil_half_eq {N k : ℕ} (hN : 0 < N) :
+    (N * k + 2 * N - 1) / (2 * N) = (k + 1) / 2 := by
+  have h2N : 0 < 2 * N := by omega
+  rcases Nat.even_or_odd k with he | ho
+  · obtain ⟨c, rfl⟩ := he
+    have hrw : N * (c + c) + 2 * N - 1 = (2 * N - 1) + 2 * N * c := by
+      have hx : N * (c + c) = 2 * N * c := by ring
+      omega
+    rw [hrw, Nat.add_mul_div_left _ _ h2N, Nat.div_eq_of_lt (by omega)]
+    omega
+  · obtain ⟨c, rfl⟩ := ho
+    have hrw : N * (2 * c + 1) + 2 * N - 1 = (N - 1) + 2 * N * (c + 1) := by
+      have hx : N * (2 * c + 1) = 2 * N * c + N := by ring
+      have hy : 2 * N * (c + 1) = 2 * N * c + 2 * N := by ring
+      omega
+    rw [hrw, Nat.add_mul_div_left _ _ h2N, Nat.div_eq_of_lt (by omega)]
+    omega
+
+/-- **WHERE R37'S FORMULA IS CORRECT.**  When `2^l ∣ q` — every row of a
+`2`-power band, in particular the whole prize band `q = 4096` — the corrected
+count agrees with R37's `2^l·⌈q/2^{l+1}⌉`.  Outside that hypothesis it does not;
+see `dyadicMult`'s docstring for the counterexample. -/
+theorem dyadicMult_eq_ceil_of_dvd {q l : ℕ} (hdvd : 2 ^ l ∣ q) :
+    dyadicMult q l = 2 ^ l * ((q + 2 ^ (l + 1) - 1) / 2 ^ (l + 1)) := by
+  obtain ⟨k, rfl⟩ := hdvd
+  have hp : 0 < (2 : ℕ) ^ l := pow_pos (by norm_num) _
+  have hdiv : (2 : ℕ) ^ l * k / 2 ^ l = k := Nat.mul_div_cancel_left _ hp
+  have h2 : (2 : ℕ) ^ (l + 1) = 2 * 2 ^ l := by rw [pow_succ']
+  rw [dyadicMult, hdiv, h2, ceil_half_eq hp]
 
 /-- **THE REFINEMENT IS CAPPED AT ONE BIT.**  `dyadicMult q l ≤ q` whenever
-`2^l ≤ q`: the per-row multiplicity never exceeds twice the uniform `q/2`.  The
-bound is attained (`dyadicMult q l = q`) exactly when `q` is a power of two and
-`l = log₂ q`, which is R37's `+1` bit at the top row. -/
+`2^l ≤ q`: the per-row multiplicity never exceeds twice the uniform `q/2`. -/
 theorem dyadicMult_le {q l : ℕ} (hl : 2 ^ l ≤ q) : dyadicMult q l ≤ q := by
-  have hP : 0 < (2 : ℕ) ^ l := pow_pos (by norm_num) _
-  have h2 : (2 : ℕ) ^ (l + 1) = 2 * 2 ^ l := by rw [pow_succ]; ring
+  have hp : 0 < (2 : ℕ) ^ l := pow_pos (by norm_num) _
   set P : ℕ := 2 ^ l with hPdef
-  set c : ℕ := (q + 2 * P - 1) / (2 * P) with hc
-  have hgoal : dyadicMult q l = P * c := by rw [dyadicMult, ← hPdef, h2, ← hc]
-  rw [hgoal]
-  have hc2 : c * (2 * P) ≤ q + 2 * P - 1 := Nat.div_mul_le_self _ _
-  have hPc : 2 * (P * c) = c * (2 * P) := by ring
-  rcases le_or_gt (2 * P) (q + 1) with hcase | hcase
-  · omega
-  · have hlo : 1 * (2 * P) ≤ q + 2 * P - 1 := by omega
-    have hhi : q + 2 * P - 1 < (1 + 1) * (2 * P) := by omega
-    have hc1 : c = 1 := Nat.div_eq_of_lt_le hlo hhi
-    rw [hc1, mul_one]
-    exact hl
+  set A : ℕ := q / P with hA
+  have hAP : P * A ≤ q := by
+    have h := Nat.div_mul_le_self q P
+    rw [← hA] at h
+    rw [Nat.mul_comm]
+    exact h
+  show P * ((A + 1) / 2) ≤ q
+  rcases Nat.even_or_odd A with he | ho
+  · obtain ⟨c, hc⟩ := he
+    have hcd : (A + 1) / 2 = c := by omega
+    rw [hcd]
+    exact le_trans (Nat.mul_le_mul_left P (by omega)) hAP
+  · obtain ⟨c, hc⟩ := ho
+    have hcd : (A + 1) / 2 = c + 1 := by omega
+    rw [hcd]
+    exact le_trans (Nat.mul_le_mul_left P (by omega)) hAP
 
-/-- **THE CONGRUENCE BEHIND THE FIBRE COUNT.**  `2^s(2i+1) mod 2^{v+1}` depends on
-`i` only through `i mod 2^{v−s}`: split off the `2^s`, cancel it, then cancel the
-remaining factor `2` off `2i+1`. -/
-theorem dyadic_row_mod_eq_iff {v s : ℕ} (hs : s ≤ v) (i j : ℕ) :
-    2 ^ s * (2 * i + 1) % 2 ^ (v + 1) = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1)
-      ↔ i % 2 ^ (v - s) = j % 2 ^ (v - s) := by
+/-- **THE TOP ROW, WHERE THE BIT COMES FROM.**  When `⌊q/2^l⌋ = 1` there is
+exactly one admissible odd value and `dyadicMult q l = 2^l`.  At `q = 4096`,
+`l = 12` this is `4096 = q` — **twice** the uniform `q/2`, R37's `+1` bit. -/
+theorem dyadicMult_top {q l : ℕ} (h1 : q / 2 ^ l = 1) : dyadicMult q l = 2 ^ l := by
+  rw [dyadicMult, h1]
+  norm_num
+
+/-- **THE BIT IS ATTAINED AT A `2`-POWER BAND.**  `dyadicMult (2^L) L = 2^L`,
+twice the uniform `2^L / 2`.  With `dyadicMult_le` this is R37's pricing: at most
+one bit for every `q`, exactly one bit at a `2`-power band. -/
+theorem dyadicMult_two_pow (L : ℕ) : dyadicMult (2 ^ L) L = 2 ^ L :=
+  dyadicMult_top (Nat.div_self (pow_pos (by norm_num) L))
+
+/-- **THE ROW, REDUCED.**  `2^s(2i+1) mod 2^{v+1} = 2^s(2·(i mod 2^{v−s})+1)` —
+the level-`s` row depends on `i` only through `i mod 2^{v−s}`, and this is the
+explicit form. -/
+theorem dyadic_row_mod {v s : ℕ} (hs : s ≤ v) (k : ℕ) :
+    2 ^ s * (2 * k + 1) % 2 ^ (v + 1) = 2 ^ s * (2 * (k % 2 ^ (v - s)) + 1) := by
   have hsplit : (2 : ℕ) ^ (v + 1) = 2 ^ s * (2 * 2 ^ (v - s)) := by
     have hidx : s + (v - s + 1) = v + 1 := by omega
     rw [← hidx, pow_add, pow_succ']
   have hmpos : 0 < (2 : ℕ) ^ (v - s) := pow_pos (by norm_num) _
-  have hstep : ∀ k : ℕ, 2 ^ s * (2 * k + 1) % 2 ^ (v + 1)
-      = 2 ^ s * (2 * (k % 2 ^ (v - s)) + 1) := by
-    intro k
-    rw [hsplit, Nat.mul_mod_mul_left]
-    congr 1
-    have h2 : (2 * k) % (2 * 2 ^ (v - s)) = 2 * (k % 2 ^ (v - s)) :=
-      Nat.mul_mod_mul_left 2 k (2 ^ (v - s))
-    have hkm := Nat.mod_lt k hmpos
-    have hone : (1 : ℕ) % (2 * 2 ^ (v - s)) = 1 := Nat.mod_eq_of_lt (by omega)
-    rw [Nat.add_mod, h2, hone, Nat.mod_eq_of_lt (by omega)]
-  rw [hstep i, hstep j]
+  rw [hsplit, Nat.mul_mod_mul_left]
+  congr 1
+  have h2 : (2 * k) % (2 * 2 ^ (v - s)) = 2 * (k % 2 ^ (v - s)) :=
+    Nat.mul_mod_mul_left 2 k (2 ^ (v - s))
+  have hkm := Nat.mod_lt k hmpos
+  have hone : (1 : ℕ) % (2 * 2 ^ (v - s)) = 1 := Nat.mod_eq_of_lt (by omega)
+  rw [Nat.add_mod, h2, hone, Nat.mod_eq_of_lt (by omega)]
+
+/-- **THE CONGRUENCE BEHIND THE FIBRE COUNT.** -/
+theorem dyadic_row_mod_eq_iff {v s : ℕ} (hs : s ≤ v) (i j : ℕ) :
+    2 ^ s * (2 * i + 1) % 2 ^ (v + 1) = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1)
+      ↔ i % 2 ^ (v - s) = j % 2 ^ (v - s) := by
+  rw [dyadic_row_mod hs i, dyadic_row_mod hs j]
   have hpow : 0 < (2 : ℕ) ^ s := pow_pos (by norm_num) _
   constructor
   · intro h
@@ -548,27 +607,19 @@ theorem dyadic_row_mod_eq_iff {v s : ℕ} (hs : s ≤ v) (i j : ℕ) :
     omega
   · intro h; rw [h]
 
-/-- **THE FIBRE COUNT, PROVED.**  Every fibre of `i ↦ 2^s(2i+1) mod 2^{v+1}` on
-`range (2^v)` has **exactly `2^s`** elements — the wrap-around factor R15.3 needs
-and that this module's docstring left as arithmetic bookkeeping.  This is the
-half of `dyadicMult` that was being asserted. -/
-theorem card_dyadic_fibre {v s : ℕ} (hs : s ≤ v) (j : ℕ) :
-    ((range (2 ^ v)).filter
-        (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1)
-          = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1))).card = 2 ^ s := by
+/-- **THE FIBRE COUNT, PROVED.**  Every residue class mod `2^{v−s}` meets
+`range (2^v)` in exactly `2^s` points — the wrap-around factor R15.3 needs and
+that this module's docstring left as arithmetic bookkeeping. -/
+theorem card_mod_fibre {v s : ℕ} (hs : s ≤ v) {j : ℕ} (hj : j < 2 ^ (v - s)) :
+    ((range (2 ^ v)).filter (fun i => i % 2 ^ (v - s) = j)).card = 2 ^ s := by
   classical
   have hmpos : 0 < (2 : ℕ) ^ (v - s) := pow_pos (by norm_num) _
   set m : ℕ := 2 ^ (v - s) with hm
-  set r : ℕ := j % m with hr
-  have hrm : r < m := Nat.mod_lt _ hmpos
   have hsm : (2 : ℕ) ^ v = 2 ^ s * m := by rw [hm, ← pow_add]; congr 1; omega
-  have hset : (range (2 ^ v)).filter
-      (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1)
-        = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1))
-      = (range (2 ^ s)).image (fun t => r + t * m) := by
+  have hset : (range (2 ^ v)).filter (fun i => i % m = j)
+      = (range (2 ^ s)).image (fun t => j + t * m) := by
     ext i
     simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_image]
-    rw [dyadic_row_mod_eq_iff hs]
     constructor
     · rintro ⟨hilt, hmod⟩
       refine ⟨i / m, ?_, ?_⟩
@@ -579,33 +630,157 @@ theorem card_dyadic_fibre {v s : ℕ} (hs : s ≤ v) (j : ℕ) :
         exact hmd
     · rintro ⟨t, htlt, rfl⟩
       refine ⟨?_, ?_⟩
-      · have hstep : r + t * m < (t + 1) * m := by
+      · have hstep : j + t * m < (t + 1) * m := by
           have : (t + 1) * m = m + t * m := by ring
           omega
         have hmono : (t + 1) * m ≤ 2 ^ s * m := Nat.mul_le_mul_right m (by omega)
         rw [hsm]
         omega
-      · rw [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hrm, hr]
+      · rw [Nat.add_mul_mod_self_right, Nat.mod_eq_of_lt hj]
   rw [hset, Finset.card_image_of_injective _ (fun a b hab => by
     have hmul : a * m = b * m := by omega
     exact Nat.eq_of_mul_eq_mul_right hmpos hmul), Finset.card_range]
 
-/-- **THE TOP ROW, WHERE THE BIT COMES FROM.**  When `q ≤ 2^{l+1}` the ceiling
-rounds up to `1`, so `dyadicMult q l = 2^l`.  At `q = 4096`, `l = 12` this is
-`4096 = q` — **twice** the uniform `q/2`, which is R37's `+1` bit. -/
-theorem dyadicMult_top {q l : ℕ} (hlo : 0 < q) (hhi : q ≤ 2 ^ (l + 1)) :
-    dyadicMult q l = 2 ^ l := by
-  have hp : 0 < (2 : ℕ) ^ (l + 1) := pow_pos (by norm_num) _
-  have h : (q + 2 ^ (l + 1) - 1) / 2 ^ (l + 1) = 1 :=
-    Nat.div_eq_of_lt_le (by omega) (by omega)
-  rw [dyadicMult, h, mul_one]
+/-- The fibres of the level-`s` row map itself all have size `2^s`. -/
+theorem card_dyadic_fibre {v s : ℕ} (hs : s ≤ v) (j : ℕ) :
+    ((range (2 ^ v)).filter
+        (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1)
+          = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1))).card = 2 ^ s := by
+  classical
+  have hmpos : 0 < (2 : ℕ) ^ (v - s) := pow_pos (by norm_num) _
+  have hrw : ((range (2 ^ v)).filter
+      (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1)
+        = 2 ^ s * (2 * j + 1) % 2 ^ (v + 1)))
+      = (range (2 ^ v)).filter (fun i => i % 2 ^ (v - s) = j % 2 ^ (v - s)) := by
+    refine Finset.filter_congr fun i _ => ?_
+    exact dyadic_row_mod_eq_iff hs i j
+  rw [hrw]
+  exact card_mod_fibre hs (Nat.mod_lt _ hmpos)
 
-/-- **THE BIT IS ATTAINED EXACTLY AT A `2`-POWER BAND.**  `dyadicMult (2^L) L = 2^L`,
-which is twice the uniform `2^L / 2`.  Together with `dyadicMult_le` this is the
-whole of R37's pricing: the refinement is worth at most one bit for every `q`,
-and exactly one bit iff `q` is a power of two. -/
-theorem dyadicMult_two_pow (L : ℕ) : dyadicMult (2 ^ L) L = 2 ^ L :=
-  dyadicMult_top (pow_pos (by norm_num) L) (Nat.pow_le_pow_right (by norm_num) (by omega))
+/-! ### The band count — R37's second factor, proved -/
+
+/-- **THE BAND COUNT.**  Exactly `dyadicMult q s` of the `i < 2^v` have their
+level-`s` row inside the band `[1, q]`.  This is `card_mod_fibre` summed over the
+admissible odd values, and it is the step that turns R37's hand argument into a
+theorem — **and the step that caught R37's formula error**: the admissible values
+are the odd `u` with `2^s·u ≤ q`, of which there are `⌈⌊q/2^s⌋/2⌉`, *not*
+`⌈q/2^{s+1}⌉`. -/
+theorem card_band_dyadic_values {v s q : ℕ} (hs : s ≤ v) (hq : q < 2 ^ (v + 1)) :
+    ((range (2 ^ v)).filter
+        (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1) ≤ q)).card = dyadicMult q s := by
+  classical
+  have hps : 0 < (2 : ℕ) ^ s := pow_pos (by norm_num) _
+  have hmpos : 0 < (2 : ℕ) ^ (v - s) := pow_pos (by norm_num) _
+  set m : ℕ := 2 ^ (v - s) with hm
+  set A : ℕ := q / 2 ^ s with hA
+  have hAlt : A < 2 * m := by
+    have h1 : (2 : ℕ) ^ (v + 1) = 2 ^ s * (2 * m) := by
+      have hidx : s + (v - s + 1) = v + 1 := by omega
+      rw [hm, ← hidx, pow_add, pow_succ']
+    rw [hA, Nat.div_lt_iff_lt_mul hps]
+    calc q < 2 ^ (v + 1) := hq
+      _ = 2 * m * 2 ^ s := by rw [h1]; ring
+  -- the row condition is a condition on `i % m`
+  have hcond : ∀ i : ℕ, (2 ^ s * (2 * i + 1) % 2 ^ (v + 1) ≤ q)
+      ↔ (i % m < (A + 1) / 2) := by
+    intro i
+    rw [dyadic_row_mod hs i, ← hm]
+    rw [show 2 ^ s * (2 * (i % m) + 1) = (2 * (i % m) + 1) * 2 ^ s by ring,
+      ← Nat.le_div_iff_mul_le hps, ← hA]
+    omega
+  have hset : (range (2 ^ v)).filter (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1) ≤ q)
+      = (range ((A + 1) / 2)).biUnion
+          (fun j => (range (2 ^ v)).filter (fun i => i % m = j)) := by
+    ext i
+    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_biUnion]
+    constructor
+    · rintro ⟨hilt, hb⟩
+      exact ⟨i % m, (hcond i).mp hb, hilt, rfl⟩
+    · rintro ⟨j, hj, hilt, hmod⟩
+      exact ⟨hilt, (hcond i).mpr (by rw [hmod]; exact hj)⟩
+  rw [hset, Finset.card_biUnion]
+  · have hcards : ∀ j ∈ range ((A + 1) / 2),
+        ((range (2 ^ v)).filter (fun i => i % m = j)).card = 2 ^ s := by
+      intro j hj
+      have hjm : j < m := by
+        have := Finset.mem_range.mp hj
+        omega
+      exact card_mod_fibre hs hjm
+    rw [Finset.sum_congr rfl hcards, Finset.sum_const, Finset.card_range, smul_eq_mul,
+      dyadicMult, ← hA]
+    ring
+  · intro x hx y hy hxy
+    simp only [Finset.disjoint_left, Finset.mem_filter]
+    rintro i ⟨-, hix⟩ ⟨-, hiy⟩
+    exact hxy (hix ▸ hiy ▸ rfl)
+
+/-! ### The multiplicity at a dyadic row, with the honest count -/
+
+section Threading
+
+variable {p v : ℕ}
+
+/-- A root of unity only sees its exponent mod the order. -/
+theorem pow_eq_pow_mod_order {x : ZMod p} {n : ℕ} (hx : x ^ n = 1) (r : ℕ) :
+    x ^ r = x ^ (r % n) := by
+  conv_lhs => rw [← Nat.div_add_mod r n]
+  rw [pow_add, pow_mul, hx, one_pow, one_mul]
+
+/-- **THE MULTIPLICITY AT A DYADIC ROW, with the wrap-around counted.**
+
+`pow_dvd_sepRes_twistPoly` uses `range m` and needs `2^s(2m−1) ≤ q`, which throws
+away every `i` whose row *wraps*.  Feeding `card_band_dyadic_values`'s `Finset`
+to `pow_dvd_sepRes_of_band` instead keeps them, and the exponent becomes the full
+`dyadicMult q s` — R37's refinement, now with both of its factors proved. -/
+theorem pow_dvd_sepRes_twistPoly_dyadic (hp : p.Prime) {g : ℕ}
+    (hg : IsPrimitiveRoot ((g : ℕ) : ZMod p) (2 ^ (v + 1)))
+    {f : Polynomial ℤ} {s q : ℕ} (hs : s ≤ v) (hq : q < 2 ^ (v + 1))
+    (hsq : 2 ^ s ≤ q) (hmN : dyadicMult q s ≤ 2 ^ v)
+    (hband : ∀ r, 1 ≤ r → r ≤ q →
+      Polynomial.eval (((g : ℕ) : ZMod p) ^ r) (f.map (Int.castRingHom (ZMod p))) = 0) :
+    (p : ℤ) ^ (dyadicMult q s) ∣ sepRes (2 ^ (v + 1)) (twistPoly f (2 ^ s)) := by
+  classical
+  have hps : 0 < (2 : ℕ) ^ s := pow_pos (by norm_num) _
+  have hApos : 0 < dyadicMult q s := by
+    have hA1 : 1 ≤ q / 2 ^ s := (Nat.one_le_div_iff hps).mpr hsq
+    rw [dyadicMult]
+    have : 0 < (q / 2 ^ s + 1) / 2 := by omega
+    positivity
+  refine pow_dvd_sepRes_of_band hp hApos hg
+    (S := (range (2 ^ v)).filter (fun i => 2 ^ s * (2 * i + 1) % 2 ^ (v + 1) ≤ q))
+    (Finset.filter_subset _ _)
+    (le_of_eq (card_band_dyadic_values hs hq).symm) (fun i hi => ?_)
+  obtain ⟨-, hib⟩ := Finset.mem_filter.mp hi
+  rw [eval_map_twistPoly, ← pow_mul, mul_comm (2 * i + 1) (2 ^ s),
+    pow_eq_pow_mod_order hg.pow_eq_one (2 ^ s * (2 * i + 1))]
+  refine hband _ ?_ hib
+  rw [dyadic_row_mod hs i]
+  exact Nat.one_le_iff_ne_zero.mpr (by positivity)
+
+/-- **R15 AT THE DYADIC ROWS, WITH THE HONEST MULTIPLICITY.**
+
+`orbit_rigid_of_norm_lt_split`'s `hM` carries the condition `2^k(2·M k − 1) ≤ q`,
+which is exactly the *old* count — it forces `M` to ignore every row that wraps.
+This variant drops it and takes `M := dyadicMult q`, discharging the multiplicity
+through `pow_dvd_sepRes_twistPoly_dyadic`.  At a `2`-power band it is a strictly
+weaker `hsize` at the top row (exponent `q` instead of `q/2`), hence a strictly
+stronger theorem there; elsewhere the two agree. -/
+theorem orbit_rigid_of_norm_lt_dyadic (hp : p.Prime) {g : ℕ}
+    (hg : IsPrimitiveRoot ((g : ℕ) : ZMod p) (2 ^ (v + 1)))
+    {f : Polynomial ℤ} {q : ℕ} (hq : 0 < q) (hqlt : q < 2 ^ (v + 1))
+    (hdom : ∀ k, 2 ^ k ≤ q → k ≤ v ∧ dyadicMult q k ≤ 2 ^ v)
+    (hband : ∀ r, 1 ≤ r → r ≤ q →
+      Polynomial.eval (((g : ℕ) : ZMod p) ^ r) (f.map (Int.castRingHom (ZMod p))) = 0)
+    (hsize : ∀ k, 2 ^ k ≤ q →
+      |sepRes (2 ^ (v + 1)) (twistPoly f (2 ^ k))| < (p : ℤ) ^ (dyadicMult q k))
+    {m' : ℕ} (hm' : m' ≠ 0) (hnd : ¬ d0 q ∣ m') :
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f m' := by
+  refine cyclotomic_dvd_twistPoly_of_dyadic hq (fun k hkq => ?_) hm' hnd
+  obtain ⟨hkv, hMN⟩ := hdom k hkq
+  refine cyclotomic_dvd_of_dvd_pow_of_abs_lt (pow_pos (by norm_num) _) ?_ (hsize k hkq)
+  exact pow_dvd_sepRes_twistPoly_dyadic hp hg hkv hqlt hkq hMN hband
+
+end Threading
 
 /-! ### What is *not* formalized here, precisely
 
