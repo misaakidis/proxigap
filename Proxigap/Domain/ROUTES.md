@@ -8756,3 +8756,173 @@ because "why this chirality" has the exact answer "only one of the two sectors c
 domain" — and the hierarchy itself is not a question this model can be asked, since every
 coefficient it has is `1` and the flatness is forced.**
 
+
+---
+
+## R41 (task #82) — branes and mirror symmetry: one exact identification (combs interpolate Dirichlet↔Neumann and comb duality IS single-circle T-duality), SYZ vacuous twice, and the A/B-model frame names an existing desideratum without supplying it (2026-07-29)
+
+*Links fetched first: Wikipedia "Brane", "Mirror symmetry (string theory)". Four
+pre-registered contacts, two survivals, three kills, one reframing. Checked by
+`experiments/r41_branes_mirror.py`.*
+
+### R41.0 Verdicts
+
+```text
+  pre-registered contact               tag        verdict
+  -----------------------------------  ---------  ------------------------------------
+  branes = boundary conditions         [EXACT]    SURVIVES in one exact form: the comb
+                                                  family interpolates DIRICHLET (H=0,
+                                                  a delta) and NEUMANN (H=G, a
+                                                  constant), and comb duality H↔H^⊥
+                                                  exchanges them exactly as T-duality
+                                                  exchanges D↔N
+  → D·B = n as brane dimension         [EXACT]    log₂D + log₂B = 13 + 7 = 20 = log₂n —
+                                                  the complementarity is literal
+  → the crystal comb is self-dual?     NO         self-duality needs |H| = √n = 2^10;
+                                                  ours is 2^13. The CODE is isodual,
+                                                  the COMB is not. Two self-dualities,
+                                                  one holds — a correction to the
+                                                  τ = i draft's slide between them
+  comb = finite Cardy state            TRUE&EMPTY comb overlaps are |aH ∩ bH'| ∈ ℕ
+                                                  always, so Cardy integrality is
+                                                  automatic and classifies nothing
+  SYZ = fibrewise T-duality            KILLED     twice, on computations: (a) the fold's
+                                                  fibre μ_2 is Pontryagin SELF-DUAL, so
+                                                  fibrewise duality is the IDENTITY;
+                                                  (b) the fold is a NON-SPLIT extension
+                                                  at every shell, so the domain is ONE
+                                                  circle, not a torus fibration
+  grand list ↔ grand MCA as a mirror   KILLED     a mirror pair needs an INVOLUTION;
+  pair                                            R18's relation is a one-directional
+                                                  TRANSLATION by one grid step
+  A-model/B-model = (P) vs R15         [VOCAB]    names the missing bridge precisely and
+                                                  supplies none — but it CONFIRMS §14
+                                                  A1.2's ranking, and identifies the
+                                                  Gauss sum as the one complete
+                                                  "period computation" in the corpus
+```
+
+### R41.1 The one exact identification: combs are the D↔N interpolation
+
+Sources, verbatim in substance: a D-brane is where open-string endpoints are pinned by a
+*Dirichlet* condition, and *"T-duality exchanges Dirichlet and Neumann boundary conditions,
+thereby altering D-brane dimensionality."* Now the finite picture, verified at
+`n = 16, 64, 1024` (DFT of `1_H` supported exactly on `H^⊥` at every divisor, no
+exceptions):
+
+```text
+   |H| = 1   → 1_H is a DELTA          = position fixed        = DIRICHLET
+   |H| = n   → 1_H is a CONSTANT       = momentum fixed        = NEUMANN
+   1 < |H| < n → a COMB, localized on H, dual localized on H^⊥
+   comb duality H ↔ H^⊥ exchanges the two extremes
+```
+
+> **`[EXACT]` The comb family is the finite interpolation between Dirichlet and Neumann
+> boundary states, and comb duality is single-circle T-duality on the nose. `D·B = n` is
+> the statement that a comb has a well-defined complementary "brane dimension":
+> `log₂D + log₂B = 13 + 7 = 20 = log₂n`.**
+
+**And a correction the round owes.** DEEP's `τ = i` draft says *"our case — the rate-1/2,
+MacWilliams-fixed, isodual object"* lives at the self-dual point. Two different
+self-dualities are in play and only one holds:
+
+> **`[CORRECTION]` The **CODE** is self-dual (rate 1/2, `weightEnum_dual_eq_self`,
+> `Isodual.lean`). The **COMB** is **not**: self-duality of a comb needs `|H| = √n = 2^10`,
+> and the crystal's is `|H| = D = 2^13` against `|H^⊥| = B = 2^7`. So "our object sits at
+> the duality's fixed point" is true of the code and false of the crystal comb. R46 must
+> pick one before banking `τ = i`; the aspect that is fixed by the duality is the
+> **weight enumerator**, not the crystal scale.**
+
+**Cardy: true and empty.** Overlaps of comb boundary states are `|aH ∩ bH'| ∈ {0, |H∩H'|}`
+— non-negative integers, always (verified exhaustively at `n = 8, 16`: overlap values
+`{0,1,2,4,8,16}`, zero violations). So every comb satisfies Cardy's integrality condition.
+
+> **`[TRUE AND EMPTY]` "The comb is a finite Cardy state" is a theorem and carries no
+> information: the condition that classifies boundary states in BCFT is automatic here, so
+> it selects nothing. Recorded as a kill of the *hope*, not of the statement.**
+
+### R41.2 SYZ dies twice, and both deaths are one-line computations
+
+SYZ says mirror symmetry *is* simultaneous T-duality on the special-Lagrangian **torus
+fibres**. Two independent reasons this cannot be our fold tower.
+
+**(a) The fibre is self-dual, so fibrewise duality is the identity.** The fold
+`μ_n ↠ μ_{n/2}` has fibre `μ_2`, and `Hom(ℤ/2, ℂ^×) ≅ ℤ/2` — verified. Dualising a
+`ℤ/2` fibre returns it unchanged.
+
+> **`[EXACT]` Fibrewise T-duality on the fold tower is the IDENTITY. Every bit of comb
+> duality lives in the **total** group (full Pontryagin duality), not fibrewise. SYZ's
+> mechanism is not merely inapplicable here — it is *trivial*.**
+
+**(b) There is no torus fibration, because the tower is not a product.** `ℤ/2^v` has
+exactly **2** elements of order ≤ 2, while `ℤ/2^{v−1} × ℤ/2` has **4** — checked at
+`v = 2, 3, 4, 20`.
+
+> **`[EXACT]` The fold is a **non-split** extension by `μ_2` at every shell. The domain is
+> ONE circle with `2^20` points, not a product of 20 circles, so there is no
+> positive-dimensional torus fibration to dualise fibrewise. This is R33's chain condition
+> read geometrically, and it is the exact reason the "20 shells = 20 dimensions" reading is
+> wrong. The tower is a FLAG in a cyclic group, not a decomposition.**
+
+That last line is worth keeping on its own: several sections of DEEP use dimensional
+language about the tower. The tower has one direction and twenty scales.
+
+### R41.3 The list/MCA "mirror pair" is a translation
+
+R18: `δ*_C = 520191/2^20`, one grid step below the list-side `520192/2^20`, with the same
+`2^128` target. A mirror pair requires an **involution** — mirror of mirror is the original.
+
+> **`[KILL]` Applying R18's shift twice gives `520190`, not `520192`. The relation is a
+> one-directional TRANSLATION in the counting lattice, and "mirror pair" is the wrong name
+> for it. (The verbatim adjudication — separate radii, R18.6 — is unaffected.)**
+
+### R41.4 The A/B-model frame: it names the desideratum, and does not supply it
+
+A-model = symplectic, its invariants are **enumerative** (infinitely many Gromov–Witten
+counts, hard); B-model = complex structure, its computations *"reduce to classical
+integrals"* (periods, easy). Mirror symmetry's whole value is the equality: a hard count
+equals an easy period. Our two frames map cleanly:
+
+```text
+   A-side  =  the counting frame point (P)   — §14 A1.4, "the deepest formulation;
+                                               no mechanism attached"
+   B-side  =  the valuation frame (R15)      — v_p multiplicities, algebraic evaluation
+```
+
+> **`[VOCAB, with a named desideratum]` A mirror statement here *would be* "the counting
+> frame's answer equals a closed-form algebraic evaluation" — which is **exactly** §14
+> A1.2: *"gauss_two_pow_closed shows 2-power Gauss sums evaluate in closed form — the
+> analogous closed form for band-constrained sepRes is not known."* So the mirror frame
+> supplies no new object; it CONFIRMS A1.2's ranking and identifies the **Gauss sum as the
+> one complete count-equals-period identity the corpus already owns**. The open question is
+> its band-constrained analogue, which is already ranked #2 among the live routes.**
+
+Honest scope: there is no Calabi–Yau, no complex structure, no Ext-groups and no Fukaya
+category in this object; the homological mirror symmetry statement has no counterpart, and
+the "`Λ_max` = an intersection number" reading adds nothing to R21.1's already-banked
+`Λ_max = [S_B : S_j × S_{B−j}]`, which is an index by construction.
+
+### R41.5 What changed
+
+```text
+   ADDED  [EXACT] combs interpolate Dirichlet↔Neumann; comb duality = single-circle
+                  T-duality; D·B = n is brane-dimension complementarity (13+7=20)
+   ADDED  [EXACT] fibrewise T-duality on the fold tower is the IDENTITY (μ_2 self-dual)
+   ADDED  [EXACT] the fold is a NON-SPLIT extension at every shell ⟹ ONE circle, twenty
+                  scales; the tower is a flag, not a product — "20 dimensions" is wrong
+   ADDED  [CORRECTION] the CODE is self-dual, the COMB is not (2^13 vs 2^10); DEEP's
+                  τ = i draft conflates them and R46 must pick one
+   ADDED  TRUE&EMPTY the finite Cardy condition is automatic (overlaps are |aH∩bH'| ∈ ℕ)
+   KILLED         SYZ as our mirror mechanism (twice, on computations)
+   KILLED         list ↔ MCA as a mirror PAIR (a translation, not an involution)
+   REFRAMED       A/B-model = (P) vs R15: no new object, but it confirms §14 A1.2's
+                  ranking and names the Gauss sum as the corpus's one count=period identity
+```
+
+**The finding, in one sentence.** The brane half of the seed lands exactly — our combs *are*
+the finite Dirichlet–Neumann family and comb duality *is* T-duality on one circle, with
+`D·B = n` as the dimension bookkeeping — while the mirror half dies on the geometry: the
+fold tower is a flag in a single cyclic group, its fibres are self-dual, and so the one
+mechanism mirror symmetry offers (fibrewise duality) is literally the identity map here;
+what survives of "mirror" is a name for a bridge the program already knew it was missing.
+
