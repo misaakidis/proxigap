@@ -2159,3 +2159,34 @@ crystal defeats AMS-style sketches with structured inputs).
 *Queue: (2) folds into #64's parameter zoo; (4) is a standalone
 mathlib-PR / paper-section candidate; (5) wants one small experiment
 (builder, low priority) before being claimed externally.*
+
+## What makes our code crystals special (2026-07-29, the characterization)
+
+Domain (four extremal properties): the CHAIN condition — 2-power is the
+unique case where the divisor lattice is a chain, the telescope is
+total, the crystal is one tower, d0 a number (R33); FROZEN arithmetic —
+p ≡ 1 mod n kills all Galois action, everything lives in the residue
+stratum; FOURIER SELF-LOCATION — the domain is its own frequency set,
+comb DFT-stable, the enumerator a MacWilliams fixed point without
+self-duality (R28); the INVOICE identity — explicitness ⟺ subgroup ⟺
+crystal: the crystal is the exact price of the FFT (R26/R33).
+
+Parameters: the arithmetic Schwarzschild point — 2^20 = q·256 five ways
+(excitation = system size; occupancy fit; grid step = normalization
+gap; fold concentration; CC = n), with every margin minimal in the
+strong sense (radical deficit exactly 1; 63.5 forced by 127's oddness;
+sliver = 16√π; row-1 margin 0.033%).
+
+Object: maximal symmetry with zero geometry (exact composite bosons on
+exact fermions, full S_B) yet NO glass — because the disorder is in the
+boundary condition, not the couplings (R34); two-fluid exact; and
+topological-order phenomenology throughout (no local order parameter,
+stabilizer-index degeneracy on global data, prime-robustness THM, no
+local certificate). harith = no anyonic sector beyond the divisor
+lattice.
+
+One sentence: the unique maximally-symmetric, arithmetically-frozen,
+self-dual-at-every-level case of (G, R, H), at the one parameter point
+where all critical surfaces intersect with zero slack — which is
+simultaneously why the world deploys it, why its mathematics is exact,
+and why its one open question is irreducible.
