@@ -519,6 +519,64 @@ census runs a proven scope ("this histogram is THE histogram, for every
 large prime"), and is the precise sense in which the system is exactly
 solvable. Queued for Lean after the keepers.
 
+## The quantum reality (2026-07-29, closing round)
+
+Taking the quantum reading literally, five layers deep. The first is exact.
+
+**(1) The object is a fermion ring, and the syndrome is its bosonization.**
+A subset `M ⊂ μ_n` with `|M| = m̄` is a fermionic occupation state on a
+ring lattice of n sites at fixed particle number. The power sums
+`p_r(M) = 1̂_M(r)` are the LOW-MOMENTUM DENSITY MODES — exactly the objects
+the boson–fermion correspondence trades in. The Hamiltonian
+`H = Σ_{r≤q}|1̂_M(r)|²` is literally the **boson number operator in the
+first q modes**; hence: the crystal = the boson VACUUM sector (all low
+modes exactly zero — `Crystal.lean` is a classification of boson vacua);
+the gas = boson-excited states; `N_sp` = **spurious vacua** — states
+mimicking the vacuum's low modes without being vacua; and THE PRIZE = the
+uniqueness (up to the exactly-counted topological degeneracy) of the boson
+vacuum sector **over F_p**. In the continuum/formal setting
+vacuum-per-sector uniqueness is a theorem (the correspondence is exact —
+Jacobi triple product combinatorics); the genuinely new object is the
+FINITE-FIELD FREE BOSON — modes valued in F_p instead of formal variables —
+and mod-p rigidity is its vacuum-uniqueness question. This unifies in one
+stroke: the theta functions (boson partition functions), the Gaussian
+(boson ground state), the harmonic-oscillator recurrences, and the
+Hamiltonian dictionary — all were shadows of one bosonization.
+
+**(2) The p-independent degeneracy is topological order.** The atom sizes
+are determined by the divisor lattice, insensitive to p (measured three
+primes deep) — the signature of topological ground-state degeneracy:
+fixed by topology (the lattice), not geometry (the prime). "Accidental"
+extra degeneracy at special p = the O1 escapes, norm-bounded — topological
+protection IS the norm argument, in physics dress.
+
+**(3) The budget is the mutual-unbiasedness scale.** Value basis and
+frequency basis are complementary; MUB overlap is `1/√dim`; the budget
+`= √|F|` sits exactly at the MUB-saturation edge, and the annealed count
+is the semiclassical phase-space (Weyl) count — the prize asks whether the
+Weyl law is exact at the critical cell, the O(1)-remainder spectral
+question in its quantum form.
+
+**(4) The transfer recursion is a tree tensor network.** The counting
+vector along the 2-adic tower is a binary tensor-network state with
+`Rigidity.twist` as the disentangler; crystal members are PRODUCT STATES
+of the network (block unions factor exactly — zero entanglement across
+every fold cut), the gas is generically entangled at the measured
+chance level. **Census-testable classifier**: the syndrome mutual
+information between the two halves of a fibre member — zero on the
+crystal, nonzero on any sporadic state. Entanglement detects the gas.
+
+**(5) The composite picture.** A fermion ring at half filling (= the
+Nyquist point), whose bosonized low modes take values in a finite field,
+whose vacuum sector is topologically degenerate with the exactly-known
+count, sitting at the mutual-unbiasedness edge of its own Hilbert space,
+represented by a tree tensor network whose product states are the vacua.
+The prize: prove the finite-field boson has no spurious vacua — with
+4.83 bits of room. Statuses: (1) exact-identity shape, the strongest new
+frame of the closing rounds; (2),(3) structural namings consistent with
+everything measured; (4) testable now on census witnesses; (5) the
+sentence a physicist would recognize the problem by.
+
 ## Honest ranking
 
 Candidate 1 is **true as stated** (the identities are checked) and its
