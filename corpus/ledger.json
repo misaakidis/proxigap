@@ -5364,6 +5364,17 @@
       "technique": "2-adic valuation argument on d0(n/2 - j) | j; psum_block_eq_zero termination identity",
       "track": "rigidity",
       "edges": []
+    },
+    "CODECFT.ADJUDICATION.ISODUAL.NICHE": {
+      "id": "CODECFT.ADJUDICATION.ISODUAL.NICHE",
+      "statement": "THE CODE-CFT ADJUDICATION (R27, scanner deep read of Dymarsky-Shapere JHEP03(2021)160 + Saidi-Sammani 2506.22088, verbatim extraction with equation numbers): (1) the dictionary is Z = W_C(theta-combinations)/(2^n |eta|^{2n}) (their 4.23) and modular invariance is EXACTLY the MacWilliams fixed-point + evenness on the enumerator — nothing more; (2) the bootstrap-LP candidate is DEAD ON ARRIVAL: their baby-bootstrap LP already IS the full content of modularity+duality+positivity, tight only to n ≤ 18, loose at n = 19, with fake enumerators growing exponentially and their own verdict 'the only universal way to make sure the polynomial is not fake is to construct the code' — LITERATURE-GRADE CONFIRMATION that R17.5's LP-feasible ⊋ realizable gap is intrinsic to LP methods, removing the stronger-LP item from the live surface before a round was spent on it; (3) their §5 code-averaging is our annealed model made equation-exact (5.4) with the individual-vs-average selection problem left exactly as open as ours — framing, no technique; (4) THE UNWORKED NICHE: the isodual-code → CFT/theta dictionary has never been written in this literature though Poisson resummation visibly supports it (their own GF(4) construction runs through an isodual Euclidean intermediate) — for isodual-not-self-dual the bootstrap is a TWO-polynomial system (W_C, W_dual) linked by MacWilliams kernel + rotation, and OUR code is exactly isodual with machine-checked dual x·RS (Isodual.lean): the program owns the entry machinery for a construction the literature lacks; caveat — RS is MDS so the plain enumerator is classical, the content must live in the syndrome-REFINED enumerator, where the census already lives; (5) Saidi-Sammani is a false friend (Lie-algebraic, no enumerators; its fermionization is continuum condensed-matter, mechanism-unrelated to our finite shadow)",
+      "status": "MEASURED",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R27",
+      "object": "Lambda_max",
+      "track": "census",
+      "emp_flag": true,
+      "edges": []
     }
   }
 }

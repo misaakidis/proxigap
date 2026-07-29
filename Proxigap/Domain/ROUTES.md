@@ -5904,3 +5904,53 @@ engaged this, and it should. My one-paragraph assessment:
 | coarse-band composition | **exact and lands on `B = 128`**, but stage 1 is `4×` worse than direct — never favourable |
 | fourth unconditional zone | **none** |
 | `§7` derandomisation | real gap; reframes the prize as "is `μ_n` a good derandomisation up to the crystal?" — flagged for R27 |
+
+## R27 — the code-CFT adjudication (scanner deep read: Dymarsky–Shapere JHEP03(2021)160 + Saidi–Sammani 2506.22088)
+
+**R27.1 The dictionary, extracted exactly.** Z(τ,τ̄) = W_C(bb̄+cc̄,
+bb̄−cc̄, aā)/(2ⁿ|η|^{2n}) (their 4.23; a,b,c = Jacobi thetas); the |η|^{2n}
+division is what converts theta-covariance into modular invariance; and
+"modular invariance is literally nothing more than the code-duality
+(MacWilliams) fixed-point condition, plus evenness, stated on the
+enumerator polynomial." Their MacWilliams (2.20/2.57) and our
+dft_combExp_eq are the same KIND of object (Poisson-forced involutions
+on generating functions) on DIFFERENT groups/weights (Hamming on F₂ⁿ/
+GF(4)ⁿ vs evaluation on μ_n); the RS-MacWilliams connection has never
+been stated in Domain/ — flagged.
+
+**R27.2 The bootstrap-LP candidate is DEAD ON ARRIVAL — and that is the
+finding.** Their "baby modular bootstrap" LP (5.3) already IS the full
+content of modularity + duality + positivity on the enumerator — there
+is no stronger LP to run: modularity-for-code-lattices IS
+duality-invariance, which Delsarte-type LPs already encode. And their
+own numerics show the maximal LP is tight only to n ≤ 18, loose at
+n = 19, with FAKE ENUMERATORS growing exponentially ("thousands by
+c ≤ 8"; six explicit at n = 3, eqs. 6.22–6.27), and their verdict
+verbatim: "the only universal way to make sure the polynomial is not
+'fake' is to construct the code, which is exponentially difficult."
+LITERATURE-GRADE CONFIRMATION of R17.5: the LP-feasible ⊋ realizable gap
+is intrinsic to LP methods, not an under-constraint. Item 2 of
+SYNTHESIS §12's live surface is removed. Their §5 averaging = our
+annealed model made equation-exact (5.4), with the individual-vs-average
+gap left EXACTLY as open as ours — same hedge, no selection principle,
+no technique to import.
+
+**R27.3 THE UNWORKED NICHE: the isodual dictionary.** They define
+isodual, exhibit the [2,1,1] example, and their own GF(4) construction
+secretly runs THROUGH an isodual Euclidean lattice (§3.2, ~3.44) — but
+"nobody in this literature has written the isodual-code → CFT/theta
+dictionary explicitly, even though the underlying Poisson-resummation
+mechanism visibly supports it." For isodual-not-self-dual, the bootstrap
+becomes a TWO-polynomial linear system (W_C, W_{C⊥}) linked by the
+MacWilliams kernel and the known rotation — and OUR code is exactly
+this: isodual with machine-checked dual x·RS[n−k] (Isodual.lean). The
+program owns the entry machinery for a construction the literature has
+not written. Caveat for the round that attempts it: RS is MDS, so the
+PLAIN weight enumerator is classically determined — the content must
+live in the REFINED (syndrome-indexed) enumerator, which is where the
+census already lives.
+
+**R27.4 Saidi–Sammani: false friend, flagged.** Lie-algebraic
+reformulation, no enumerators, no MacWilliams; its "fermionization" is
+continuum condensed-matter construction, unrelated in mechanism to our
+finite boson–fermion shadow. Motivation only; no transferable technique.
