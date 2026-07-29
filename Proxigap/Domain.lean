@@ -1,7 +1,18 @@
 /-
 # Proxigap.Domain — the smooth-domain list-decoding formalization
 
-Aggregator.  The dependency order is the mathematical order:
+Aggregator.  The dependency order is the mathematical order.
+
+**Analysis quarantine (invariant, lint-checked).**  Exactly four modules under
+`Domain/` mention `ℂ`: `Crystal` (`complexSmooth`, for char-`0` arguments),
+`Moment` and `Weyl` (Plancherel / large deviations over `AddChar _ ℂ`), and
+`NormBound` (the archimedean norm bound).  `NormBound` satisfies the strong
+form the other three do not — every theorem on its `INTERFACE:` line has a
+`ℂ`-free *statement*, so `PhasePlane` consumes the bound while staying `ℕ`-only.
+Adding a fifth `ℂ` module is a deliberate edit to the allowlist in
+`corpus/lint_analysis_quarantine.py`; run it with
+`python3 corpus/lint_analysis_quarantine.py`.
+
 
 ```text
     Basic        the domain definition — μ_n, E_w, Λ_max, blocks, PTE pairs

@@ -19,14 +19,24 @@ the estimate itself is a theorem: `natAbs_sepRes_expPoly_sq_le` proves
 pair of `t`-sets.  What it does **not** prove — and what the scope section below
 pins down — is the same estimate for the *twisted* rows.
 
-## Analysis quarantine
+## Analysis quarantine — the invariant, and the correction
 
-This is the first `Analysis`/`ℂ` import under `Domain/`, and it is deliberately
-confined here: the module's *outputs* (`natAbs_sepRes_le_of_prod_le`,
-`natAbs_sepRes_sq_le_of_dft`, `natAbs_sepRes_expPoly_sq_le`) are statements about
-`ℕ`/`ℤ`/`ℝ` bounds on `sepRes`, with no `ℂ` in any of them.  `PhasePlane` now
-imports this module and its statements stay `ℕ`-only; no other file under
-`Domain/` mentions `ℂ` at all, and none needs to.
+An earlier version of this header claimed "nothing in `Domain/` imports `ℂ`
+except this file".  **That was false when written**: `Crystal` builds
+`complexSmooth : Smooth ℂ` for its char-`0` arguments, and `Moment`/`Weyl` state
+the Plancherel and large-deviation material over `AddChar _ ℂ`.  The promise is
+replaced by one that is true and mechanically checked by
+`corpus/lint_analysis_quarantine.py`:
+
+* the Domain modules mentioning `ℂ` at all are exactly the allowlist
+  `{NormBound, Crystal, Moment, Weyl}` — a fifth is a lint failure until the
+  allowlist is edited, so the quarantine is a decision rather than a drift;
+* **this** module additionally satisfies the strong form the other three do not:
+  every theorem on its `INTERFACE:` line has a `ℂ`-free *statement*.  Proofs may
+  use `ℂ` freely; statements may not.  That is precisely what lets `PhasePlane`
+  consume the archimedean bound while staying `ℕ`-only.
+
+INTERFACE: natAbs_sepRes_expPoly_sq_le natAbs_rowNorm_sq_le_of_energy abs_rowNorm_lt_of_energy hsize_of_row_energies rowEnergy_one rowNorm_one dvd_add_pred_mul_iff
 
 ## The chain, complete for the first row
 
@@ -78,6 +88,7 @@ Standard axioms; zero `sorry`; no `native_decide`.
 *corpus: `BEYOND.JOHNSON.TWO.LEMMAS.SHORT`, R22.4 caveat, R15.4.*
 -/
 import Proxigap.Domain.HistogramStability
+import Proxigap.Domain.Rigidity15
 import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Analysis.MeanInequalities
@@ -478,6 +489,160 @@ theorem natAbs_sepRes_expPoly_sq_le {n t : ℕ} (hn : 0 < n) {A B : Finset ℕ}
     rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, hind A hA, hind B hB, hcA, hcB]
     ring_nf
     exact le_refl _
+
+/-! ## The row vocabulary — the row index made first-class
+
+`Rigidity15`/`Multiplicity15` state every criterion with `hsize` universally
+quantified over band rows, while the R15/R16 narrative — the `q/2` multiplicity,
+the GM measurements, mode 12's tight wall — is about `N(x₁)` and only `N(x₁)`.
+The `∀`-row quantifier was doing silent work: at a row `r = 2^k·u` the exponent
+set collapses mod `n/2^k` and the archimedean estimate degrades by `k/2` bits
+(`PhasePlane`'s BREAK 1b).  This section removes the silence by giving the row
+its own vocabulary:
+
+```text
+   rowNorm n f r   = sepRes n (twistPoly f r)          = N(x_r)
+   rowCoeff n r A B = the coefficient vector of x_r reduced mod X^n − 1
+   rowEnergy n r A B = Σ_j (rowCoeff …)²               = THE quantity the bound eats
+```
+
+`natAbs_rowNorm_sq_le_of_energy` then makes *"the criterion fires at row `r`"* a
+per-row typecheckable statement, and `hsize_of_row_energies` exhibits the `∀`-row
+quantifier as consuming a `∀`-row energy hypothesis — so an instantiation cannot
+silently assume at row `2^k` what is only true at row `1`.  `rowEnergy_one` is
+the reason row 1 is special: there, and only there in general, the energy is
+exactly `2t`. -/
+
+section Rows
+
+/-- `N(x_r)` — the separation resultant of the `r`-th row.  A name for the object
+every R15-shaped criterion quantifies over. -/
+noncomputable def rowNorm (n : ℕ) (f : Polynomial ℤ) (r : ℕ) : ℤ := sepRes n (twistPoly f r)
+
+@[simp] theorem rowNorm_one (n : ℕ) (f : Polynomial ℤ) : rowNorm n f 1 = sepRes n f := by
+  rw [rowNorm, twistPoly_one]
+
+/-- The coefficient of `X^j` in the row-`r` difference **after reduction mod
+`X^n − 1`** — the collision count `#{a ∈ A : r·a ≡ j} − #{b ∈ B : r·b ≡ j}`.  At
+`r = 1` with `A, B ⊆ range n` it is the `±1` indicator difference; at `r = 2^k`
+the map `a ↦ r·a mod n` is `2^k`-to-one and the entries grow. -/
+def rowCoeff (n r : ℕ) (A B : Finset ℕ) (j : ℕ) : ℤ :=
+  ((A.filter (fun a => r * a % n = j)).card : ℤ)
+    - ((B.filter (fun b => r * b % n = j)).card : ℤ)
+
+/-- **THE ROW ENERGY** `E(f, r) = Σ_j c_j²`.  This — not `2t` — is what the
+Parseval/AM–GM estimate actually consumes. -/
+def rowEnergy (n r : ℕ) (A B : Finset ℕ) : ℤ := ∑ j ∈ range n, (rowCoeff n r A B j) ^ 2
+
+/-- Reduction of the exponent mod `n` is invisible to a root of unity. -/
+theorem pow_eq_pow_mod {ζ : ℂ} {n : ℕ} (hζ : IsPrimitiveRoot ζ n) (m : ℕ) :
+    ζ ^ m = ζ ^ (m % n) := by
+  conv_lhs => rw [← Nat.div_add_mod m n]
+  rw [pow_add, pow_mul, hζ.pow_eq_one, one_pow, one_mul]
+
+/-- **THE ROW DFT IDENTITY.**  `rowCoeff` reproduces the row-`r` difference on the
+whole DFT grid — for *every* `r`, with the collisions counted honestly.  This is
+what makes `rowEnergy` the right object rather than `2t`. -/
+theorem eval_pow_twistPoly_pteDiff {ζ : ℂ} {n : ℕ} (hn : 0 < n) (hζ : IsPrimitiveRoot ζ n)
+    (A B : Finset ℕ) (r k : ℕ) :
+    Polynomial.eval (ζ ^ k) ((twistPoly (pteDiff A B) r).map (Int.castRingHom ℂ))
+      = ∑ j ∈ range n, (rowCoeff n r A B j : ℂ) * ζ ^ (j * k) := by
+  classical
+  have hgen : ∀ S : Finset ℕ, ∑ a ∈ S, (ζ ^ k) ^ (r * a)
+      = ∑ j ∈ range n, ((S.filter (fun a => r * a % n = j)).card : ℂ) * ζ ^ (j * k) := by
+    intro S
+    have hmaps : ∀ a ∈ S, r * a % n ∈ range n :=
+      fun a _ => Finset.mem_range.mpr (Nat.mod_lt _ hn)
+    have hfib := Finset.sum_fiberwise_of_maps_to (t := range n) hmaps
+      (fun a => (ζ ^ k) ^ (r * a))
+    rw [← hfib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    have hconst : ∀ a ∈ S.filter (fun a => r * a % n = j), (ζ ^ k) ^ (r * a) = ζ ^ (j * k) := by
+      intro a ha
+      have haj : r * a % n = j := (Finset.mem_filter.mp ha).2
+      calc (ζ ^ k) ^ (r * a) = (ζ ^ (r * a)) ^ k := by
+            rw [← pow_mul, ← pow_mul, Nat.mul_comm]
+        _ = (ζ ^ (r * a % n)) ^ k := by rw [← pow_eq_pow_mod hζ]
+        _ = ζ ^ (j * k) := by rw [haj, ← pow_mul]
+    rw [Finset.sum_congr rfl hconst, Finset.sum_const, nsmul_eq_mul]
+  rw [twistPoly_pteDiff, Polynomial.eval_map, Polynomial.eval₂_sub, eval_expPoly, eval_expPoly,
+    hgen A, hgen B, ← Finset.sum_sub_distrib]
+  exact Finset.sum_congr rfl fun j _ => by rw [← sub_mul]; congr 1; push_cast [rowCoeff]; ring
+
+/-- **THE PER-ROW BOUND.**  `|N(x_r)|² ≤ K^{φ(n)}` whenever `K` bounds the row's
+own mean energy `n·E(f,r)/φ(n)`.  Nothing here is special to `r = 1`, and nothing
+here pretends `E(f,r) = 2t`. -/
+theorem natAbs_rowNorm_sq_le_of_energy {n : ℕ} (hn : 0 < n) (A B : Finset ℕ) (r K : ℕ)
+    (hK : (n : ℤ) * rowEnergy n r A B ≤ (Nat.totient n : ℤ) * (K : ℤ)) :
+    (rowNorm n (pteDiff A B) r).natAbs ^ 2 ≤ K ^ Nat.totient n := by
+  have hζ : IsPrimitiveRoot (Complex.exp (2 * Real.pi * Complex.I / n)) n :=
+    Complex.isPrimitiveRoot_exp n hn.ne'
+  exact natAbs_sepRes_sq_le_of_dft hn hζ _ (rowCoeff n r A B) K
+    (fun k _ => eval_pow_twistPoly_pteDiff hn hζ A B r k) hK
+
+/-- **THE PER-ROW FIRING CONDITION**, in the form `hsize` consumes: an energy
+bound plus one comparison of integers. -/
+theorem abs_rowNorm_lt_of_energy {n : ℕ} (hn : 0 < n) (A B : Finset ℕ) (r K : ℕ)
+    {p : ℤ} {M : ℕ} (hp : 0 ≤ p)
+    (hK : (n : ℤ) * rowEnergy n r A B ≤ (Nat.totient n : ℤ) * (K : ℤ))
+    (hfire : (K : ℤ) ^ Nat.totient n < p ^ (2 * M)) :
+    |rowNorm n (pteDiff A B) r| < p ^ M := by
+  have hbound : ((rowNorm n (pteDiff A B) r).natAbs ^ 2 : ℤ) ≤ (K : ℤ) ^ Nat.totient n := by
+    exact_mod_cast natAbs_rowNorm_sq_le_of_energy hn A B r K hK
+  have hsq : |rowNorm n (pteDiff A B) r| ^ 2 < (p ^ M) ^ 2 := by
+    have habs : |rowNorm n (pteDiff A B) r| = ((rowNorm n (pteDiff A B) r).natAbs : ℤ) :=
+      Int.abs_eq_natAbs _
+    rw [habs]
+    calc (((rowNorm n (pteDiff A B) r).natAbs : ℤ)) ^ 2 ≤ (K : ℤ) ^ Nat.totient n := hbound
+      _ < p ^ (2 * M) := hfire
+      _ = (p ^ M) ^ 2 := by rw [mul_comm 2 M, pow_mul]
+  exact lt_of_pow_lt_pow_left₀ 2 (pow_nonneg hp M) hsq
+
+/-- **THE `∀`-ROW QUANTIFIER, EXHIBITED.**  `Rigidity15.orbit_rigid_of_mult_of_norm_lt`
+wants `hsize` at every band row; this says exactly what that costs — a `∀`-row
+*energy* hypothesis.  An instantiation that only knows `E(f,1) = 2t` cannot
+discharge it, which is BREAK 1b made structural. -/
+theorem hsize_of_row_energies {v q K : ℕ} {A B : Finset ℕ} {p : ℤ} (hp : 0 ≤ p)
+    (henergy : ∀ r, 1 ≤ r → r ≤ q →
+      ((2 ^ (v + 1) : ℕ) : ℤ) * rowEnergy (2 ^ (v + 1)) r A B
+        ≤ (Nat.totient (2 ^ (v + 1)) : ℤ) * (K : ℤ))
+    (hfire : (K : ℤ) ^ Nat.totient (2 ^ (v + 1)) < p ^ (2 * (q / 2))) :
+    ∀ r, 1 ≤ r → r ≤ q →
+      |sepRes (2 ^ (v + 1)) (twistPoly (pteDiff A B) r)| < p ^ (q / 2) := by
+  intro r hr1 hrq
+  exact abs_rowNorm_lt_of_energy (pow_pos (by norm_num) _) A B r K hp (henergy r hr1 hrq) hfire
+
+/-- **WHY ROW 1 IS SPECIAL.**  For a disjoint pair of `t`-sets inside `range n`
+the row-1 energy is *exactly* `2t` — the identity that the `(2√t)^{φ(n)}`
+estimate rests on, and that no other row inherits. -/
+theorem rowEnergy_one {n t : ℕ} {A B : Finset ℕ} (hA : A ⊆ range n) (hB : B ⊆ range n)
+    (hdisj : Disjoint A B) (hcA : A.card = t) (hcB : B.card = t) :
+    rowEnergy n 1 A B = 2 * (t : ℤ) := by
+  classical
+  have hfil : ∀ S : Finset ℕ, S ⊆ range n → ∀ j : ℕ,
+      (S.filter (fun a => 1 * a % n = j)).card = if j ∈ S then 1 else 0 := by
+    intro S hS j
+    have hrw : S.filter (fun a => 1 * a % n = j) = S.filter (fun a => a = j) := by
+      refine Finset.filter_congr fun a ha => ?_
+      rw [one_mul, Nat.mod_eq_of_lt (Finset.mem_range.mp (hS ha))]
+    rw [hrw, Finset.filter_eq' S j]
+    split_ifs <;> simp
+  have hpt : ∀ j ∈ range n,
+      (rowCoeff n 1 A B j) ^ 2 = (if j ∈ A then (1 : ℤ) else 0) + (if j ∈ B then 1 else 0) := by
+    intro j _
+    rw [rowCoeff, hfil A hA j, hfil B hB j]
+    by_cases hjA : j ∈ A
+    · have hjB : j ∉ B := Finset.disjoint_left.mp hdisj hjA
+      simp [hjA, hjB]
+    · by_cases hjB : j ∈ B <;> simp [hjA, hjB]
+  have hind : ∀ S : Finset ℕ, S ⊆ range n →
+      ∑ j ∈ range n, (if j ∈ S then (1 : ℤ) else 0) = (S.card : ℤ) := by
+    intro S hS
+    rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hS, Finset.sum_const, nsmul_eq_mul, mul_one]
+  rw [rowEnergy, Finset.sum_congr rfl hpt, Finset.sum_add_distrib, hind A hA, hind B hB, hcA, hcB]
+  ring
+
+end Rows
 
 end Archimedean
 
