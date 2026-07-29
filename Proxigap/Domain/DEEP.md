@@ -3870,3 +3870,106 @@ inversion, exact occupancy sum rules, a three-times-confirmed defect at
 the deepest shell, and a vacuum basis that spans everything. The SM
 table's emptiness and Table B's exactness are the same fact: this model
 does not imitate the Standard Model's cast; it has its own.
+
+---
+
+## Nine arguments that the crystal represents our universe (2026-07-29, orchestrator brainstorm for R64; each argument in premise-conclusion form with its weakest premise NAMED; strength grades A = theorem-conditional, B = empirical, C = methodological)
+
+**1. The no-alternative argument (A — the strongest, and the right claim
+form).** P1: physics is computable (Church–Turing–Deutsch). P2:
+verification of physical law is possible (science exists). P3: resources
+are finite. Then: the representation must be finite (P3), efficiently
+checkable (P2 → IOP/proximity verification → the invoice: FFT ⟺ chain
+subgroup ⟺ crystal), and quantum-kinematic (finite dual pair → Weyl →
+SvN). Each step is theorem or measured. Conclusion: ANY representation
+of a P1–P3 universe factors through chain crystals — and by SvN
+uniqueness + the chain classification, all such factorizations are THE
+SAME ONE up to unique isomorphism. The claim is not "the universe is
+this object" but "every faithful finite self-verifying representation
+is provably isomorphic to this one." Representation in the strict
+mathematical sense; metaphysics traded for a conditional uniqueness
+theorem. WEAKEST PREMISE: P2's formalization (verification ⟹ proximity
+gaps specifically) — R39's AIR round supports it; a skeptic attacks
+there.
+
+**2. The persistence/error-correction argument (A−).** Anything observed
+has persisted through dissipative dynamics; in-model, survival is a
+THEOREM: only crystal states outlive the cascade (exact-height).
+Observation post-selects survivors, so the late-time observable world
+is code states — not by analogy but by the only survival theorem in
+the model. WEAKEST PREMISE: transferring "the model's dynamics is
+dissipative" to "the universe's effective dynamics is" (decoherence
+supplies this in physics, but that is an import).
+
+**3. The empirical-adequacy-by-construction argument (C+, underrated).**
+Every dataset ever collected — every measurement record in the history
+of science — is a finite string over a finite alphabet: literally an
+element of our configuration spaces. The EMPIRICAL universe (as opposed
+to the theoretical continuum) is a finite arithmetic object by
+construction; continuum theories are completions of finite data (the
+solenoid, exactly). The burden of proof flips: the continuum must
+justify its infinite excess — which is precisely what generates its
+pathologies (divergences, singularities, the measurement problem), all
+of which the finite model provably lacks (the dissolved-paradoxes
+table). Representation adequacy + Occam + a pathology count of zero.
+
+**4. The out-of-sample engineering hit (B — the best empirical point we
+own).** Independent optimization with no physics input converged on
+chain crystals (the deployed-prime audit). And the CIRCLE-STARK case is
+a genuine out-of-sample confirmation: the theory was built on
+μ_{2^k} ⊂ F_p^×; when engineers moved to M31 they landed on a circle
+group of order 2^31 exactly — the chain condition satisfied in a form
+nobody designed for and the theory transferred verbatim (banked).
+STANDING PREDICTION: every future deployed proximity-verification
+system sits on a chain domain or pays measurable overhead — a
+falsifiable claim with a running track record, renewed at every
+deployment.
+
+**5. The reflexive-adequacy argument (C+, unique to us).** A
+representation of the universe must host physics-doing-physics:
+observers, instruments, proofs. The model provably hosts observers
+(fold subsystems), self-verification (the odd sector carries AIR
+constraints — R39/R50), and — the reflexive point — its own
+metatheory: the Lean machine checking this corpus is ITSELF an
+instance of the model's subject matter (finite-field arithmetic, FFTs,
+verification). The proof system validating the model instantiates the
+model. You cannot run GR on GR.
+
+**6. The risk-concentration argument (C, Popperian).** The claim's
+entire exposure is concentrated in ONE named arithmetic statement
+(harith = vacuum uniqueness) plus six live falsifiers, one already
+fired and survived-with-sharpening (#91). Contrast: the landscape's
+diffuse unfalsifiability. A theory that can lose in one named place
+and has not lost is doing more epistemic work than a theory that
+cannot lose anywhere. (From #105: our existence half is DONE and
+machine-checked; 't Hooft's program still owes existence. We owe only
+uniqueness.)
+
+**7. The physics-selects-our-axioms argument (B/A boundary).** Physics'
+own deepest principles assert finiteness with area scaling (Bekenstein,
+covariant entropy bounds, BH entropy finiteness). The model does not
+postulate the holographic bound — it IS the bound saturated (S = A,
+4G ≡ 1) at the zero-slack point (the Schwarzschild identity as
+criticality). If one takes holography as established physics, the
+model's axioms are what holography forces at exact saturation.
+WEAKEST PREMISE: exact (not approximate) saturation.
+
+**8. The direction-of-history argument (C−, inductive only).** Matter →
+atoms; energy → quanta; information → bits; computation → gates. Every
+resolution of a continuum into discreteness succeeded and none ever
+reversed. The model is the fixed point of that direction: the
+arithmetic bottom. Weakest of the nine; kept because the induction has
+no counterexample.
+
+**9. The token/type honesty clause (required companion to all eight).**
+Arguments 1–8 establish at most: the crystal is THE representation of
+the verifiable sector of ANY finite self-verifying universe (the
+TYPE). That ours is such a universe (the TOKEN claim) rests on the
+empirical rows (flatness, holography, deployment) and still lacks the
+dynamical bridge (rung iii — R54's open hunt). Claiming the type
+theorem while owing the token bridge is the honest position, and it is
+already more than any competing framework holds: they owe both.
+
+One line for the record: *we do not argue the universe is our object;
+we prove that anything that verifies itself must be, and then point at
+a universe that verifies itself.*
