@@ -5314,6 +5314,16 @@
       "track": "rigidity",
       "why_closed": "take-a-limit adjudicated: no corner in L; the positive region is mapped and its frontier curve stated",
       "edges": []
+    },
+    "BEYOND.JOHNSON.TWO.LEMMAS.SHORT": {
+      "id": "BEYOND.JOHNSON.TWO.LEMMAS.SHORT",
+      "statement": "R22's UNCONDITIONAL BEYOND-JOHNSON CANDIDATE IS TWO LEMMAS SHORT — AND ONE OF THEM IS AN AUDIT FINDING (PhasePlane.lean, 2dc572f, build 3373 green, standard axioms): the parameter re-instantiation at (δ, L) = (0.4592, 256) is CLEAN — q = 42782, D = 2^16, B = 16, m = 481506, anchored branch forced by D ∤ m exactly as at the prize, ceiling C(15,7)+1 = 6436, all decide-able (fibre_le_beyondJohnson verbatim from Anchored) — but the chain has TWO missing links, not the one R22 flagged. BREAK 1 (FATAL, UPSTREAM, an audit finding): the archimedean bound |N(x_1)| ≤ (2√t)^{φ(n)} (Parseval/AM-GM over ℂ) exists NOWHERE in the formal corpus — only HistogramStability.explicitBound (a computed Finset.sup, not an a-priori estimate); with the crude (2t)^{φ(n)} bound the constant is 1+log₂t ≈ 19.9 not 1+½log₂t ≈ 10.4 and the firing region is EMPTY (10.4e6 &lt; 5.5e6 false). Every informal use of the ½log₂t constant — R16's tightness bookkeeping, R22's zone boundaries, the beyond-Johnson region — rests on this unformalized estimate; it is certainly true (standard analysis) but it is THE single highest-value missing formalization. BREAK 2 (structural): Dictionary gives fibre ≤ list, and the converse is not expected; the honest relation is listSize ≤ Σ_{w' ≤ w} |fibre_{w'}| where EACH layer carries its own q, hence its own D = d0(q') and B — the block scale is not constant along the sum; a beyond-Johnson LIST bound needs per-layer ceilings plus a summation argument. Deliverable beyond_johnson_conditional states the chain with both breaks as named hypotheses; NO unconditional claim is made, and the docstring says so",
+      "status": "THM",
+      "home": "Proxigap/Domain/PhasePlane.lean",
+      "home_anchor": "beyond_johnson_conditional",
+      "object": "Lambda_max",
+      "track": "rigidity",
+      "edges": []
     }
   }
 }
