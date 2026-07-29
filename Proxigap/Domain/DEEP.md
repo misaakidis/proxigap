@@ -1036,3 +1036,63 @@ Cardy 1986; Verlinde 1988; Frenkel–Kac boson–fermion; Macdonald 1972
 (general identities beyond the rank-1 Jacobi triple product, which is
 the only case the Weyl page states); Wold decomposition; classical
 nucleation theory; Lifshitz tails/Anderson localization.
+
+## Sums of powers and discrete tomography (2026-07-29, fetched first)
+
+*Two seeds, pages fetched before development (per the sources audit).
+The first names our central object in the classical literature and
+locates its canonical solution in our taxonomy; the second reveals that
+an entire field already owns our vocabulary — including a name for the
+LP route's failure.*
+
+**(1) Sums of powers (a disambiguation page, but it points at us): the
+program's object IS a Prouhet–Tarry–Escott variant, and the classical
+solution is exactly orthogonal to our crystal.** The page's one relevant
+line: PTE "considers sums of two sets of kth powers that are equal for
+multiple values of k" — the INTEGER moment problem Σa^r = Σb^r. Our
+PTE pairs are the CYCLOTOMIC variant (Σζ^{ra} = Σζ^{rb} — evaluation at
+roots, not integer powers); the distinction has been implicit in the
+program since Crystal.lean and deserves this explicit flag. [Synthesis
+beyond the page, standard identity:] the classical problem's canonical
+solution — Prouhet's Thue–Morse split of {0..2^k−1} — has signed
+generating function Σ(−1)^{s(a)}x^a = ∏_{j<k}(1 − x^{2^j}), THE
+fold-tower telescope. Evaluated at ζ^r on the full domain n = 2^20, the
+product vanishes iff v₂(r) ≥ 1: **the Thue–Morse pair kills ALL even
+rows and NO odd row** — the exact anti-band object. It is NOT a PTE_q
+pair in our sense (the band's odd rows survive), and NOT crystal (not a
+coset union): it is the extremal member of the v₂ = 0-complement
+stratification, the deepest point of the azimuthal-shell picture, with
+its nonzero row values being precisely the telescope products our norm
+machinery computes. Micro-target queued (5-line Lean lemma): the TM
+signed vector's syndrome support is exactly the odd rows. The classical
+and cyclotomic PTE problems thus share a domain and a telescope but have
+disjoint extremal objects — worth knowing before any literature transfer.
+
+**(2) Discrete tomography: our fibre problem, in a field that already
+has our vocabulary.** From the page, verbatim-adjacent: the field is
+"reconstruction of binary images (or finite subsets of the integer
+lattice) from a small number of their projections"; Ryser (1957) defined
+"the SWITCHING OPERATION by which discrete sets having the same
+projections can be transformed into each other"; reconstruction from
+m = 2 directions is in P, from m ≥ 3 is NP-hard. The mapping is exact:
+syndrome rows = projections (each row a "direction"), a fibre = the
+tomography solution set, and Ryser's switching operations ARE our moves —
+Anchored.lean's move classification is a switching-component theorem in
+the field's own 1957 vocabulary. The complexity split (2 directions easy,
+3 hard) is the tomography shadow of our rung structure [VOCAB — the
+correspondence of "directions" to rows is not parameter-faithful; do not
+transfer complexity results]. [Synthesis beyond the page, chase-listed:]
+the tomography literature's ADDITIVITY concept (Fishburn–Lagarias–Shepp
+1991: a set is additive if a linear functional certifies its uniqueness;
+additive ⟹ unique; unique-but-NON-additive sets exist for ≥ 3
+directions) is precisely LP-certifiability — and R17.5's certified LP
+divergence says our prize fibre bound, if true, is a
+unique-but-non-additive instance: THE TOMOGRAPHY LITERATURE PREDICTED
+THE SHAPE OF THE LP ROUTE'S FAILURE. Uniqueness beyond additivity is
+exactly the regime where that field, too, found only hardness results —
+consistent with, and a second independent naming of, the program's
+conclusion that the residual is genuinely new mathematics. Chase:
+Fishburn–Lagarias–Shepp 1991; Gardner–Gritzmann (convex lattice sets
+determined by suitable direction sets — NOT on the fetched page,
+literature-only) as the standard-bearer for structured-class rigidity
+theorems of exactly the harith shape.
