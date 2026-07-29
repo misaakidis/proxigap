@@ -577,6 +577,58 @@ frame of the closing rounds; (2),(3) structural namings consistent with
 everything measured; (4) testable now on census witnesses; (5) the
 sentence a physicist would recognize the problem by.
 
+## Quantum gravity in our domain (2026-07-29, the capstone provocation)
+
+Derived through the established dictionary, tagged honestly. The chain has
+four links, and the last one is checkable.
+
+**(i) The bulk exists, and it is literal: p-adic AdS/CFT.** The 2-adic
+fold tower is the Bruhat–Tits tree of ℚ₂; μ_{2^v} is its boundary; our
+transfer tensor network ON that tree is precisely the setup of p-adic
+holography (Gubser et al.; Heydeman–Marcolli–Saberi–Stoica's p-adic
+holographic CODES — quantum error-correcting codes as bulk/boundary maps).
+An RS code on the boundary of the fold tree with the transfer recursion as
+bulk is structurally a holographic code. [Existing literature; scan
+target.]
+
+**(ii) The horizon is the occupancy-1 wall.** Inside/outside = dense/sparse
+regime of the counting cone; the eighth failure mode (means compute the
+wrong functional at the wall) is the semiclassical breakdown at the
+horizon; entanglement across fold cuts (the RT quantity) is our syndrome
+mutual information — zero on the crystal (disconnected bulk), chance-level
+on the gas (thermal states). [VOCAB, consistent.]
+
+**(iii) The prize is a Strominger–Vafa problem, and the sliver is the log
+correction.** The crystal is the protected (BPS-like) sector — exactly
+countable, `C(127,64)`, lattice-protected the way BPS states are
+SUSY-protected; the annealed count is Bekenstein–Hawking; the 4.83-bit
+`√π` sliver is precisely the shape of the LOG CORRECTIONS to black-hole
+entropy — which in string theory are computed EXACTLY and match. The
+prize = microstate census completeness = **a no-hair theorem**: the
+finite-field black hole at the occupancy horizon has exactly its counted
+microstates and no hair (`N_sp = 0` within 28.4×). "No spurious vacua"
+(the boson reading) and "no hair" (the gravity reading) are the same
+statement. [VOCAB with a sharp moral: in the one field where the missing
+O(1)-counting theory WAS built, it was built.]
+
+**(iv) The checkable nugget: WHY Strominger–Vafa works is Rademacher, and
+Rademacher needs exactly what we half-possess.** Exact black-hole
+microstate counts come from the Cardy/Rademacher expansion — the circle
+method SUCCEEDING because modular invariance organizes the minor arcs
+(the organization R9 proved missing here). The required generators: an
+S-transform and a T-transform. **We have proven candidates for both**:
+S = the comb/annihilator duality `m ↔ n/m` (machine-checked,
+`dft_combExp_eq` — the τ → −1/τ shadow) and T = the twist/phase action
+(`Rigidity.twist`, `DFT⁴ = n²`). The content question, stated finitely:
+*do S and T satisfy the modular relations on the counting data — is there
+a genuine finite SL₂-type action on the fibre-count vectors?* If yes,
+a Rademacher-type exact expansion of the counting function exists and IS
+the missing O(1) theory — the tenth-mode-proof counting machine. If the
+relations fail, the failure pinpoints exactly which modular axiom the
+finite-field boson lacks. Checkable at small n on existing census data;
+queued as the next builder job after the PTE census. [The one derivation
+of this round with a falsifiable output.]
+
 ## Honest ranking
 
 Candidate 1 is **true as stated** (the identities are checked) and its
