@@ -1843,3 +1843,78 @@ After this round the condensed-matter dictionary is **three items, not thirty**:
 Everything else offered by the seeds — Cooper pairing, Josephson, vortex lattices,
 Pomeranchuk, Aufbau, Madelung, zero-point motion, quasihelium — is vocabulary or
 killed. **The face is complete, and it is small. That smallness is the result.**
+
+## Brainstorm: corpus cross-connections and their physicalities (2026-07-29, orchestrator round)
+
+*Four unifications of already-banked items, none previously linked. Tags
+per the standing discipline; the R34 guard applied (each is a PRESENCE,
+not an absence-inference).*
+
+**(A) The arithmetic Schwarzschild condition [EXACT collision of five
+banked identities].** The number 2^20 = q·256 appears five times for
+five reasons: the occupancy window's exact fit; the grid step =
+list/MCA normalization gap; the fold-tower concentration
+(annealed_twenty_not_lt); CC(fold-collision) = n bits; and the Boltzmann
+energy E = q·log₂p = 2^20 of EVERY sporadic move. The last two collide
+physically: at the prize point, **the energy of one excitation equals
+the total bit-content of the system** (E_sporadic = n exactly). In
+gravity that is the Schwarzschild condition — an object whose quantum
+(Compton) scale equals its own size is a black hole. The prize sits AT
+the arithmetic black-hole-formation threshold, not merely inside a
+horizon: the interior reading (R22 zones), the Page-curve reading, and
+the Boltzmann/CC identities are one statement — *the smallest excitation
+costs the whole system*. That is the physical meaning of the triple
+criticality, and it is why no sub-system (local, layer, coarse-band)
+method ever fires: every probe cheaper than the whole system is below
+the excitation gap.
+
+**(B) Blocks are EXACT composite bosons; the crystal is their BEC; the
+prize fibre is a two-fluid state [statistics argument exact].**
+Exchanging two blocks of D sites is D disjoint transpositions: sign
+(−1)^D = +1 (D = 8192 even) — blocks obey Bose statistics EXACTLY, on
+top of the exact site-level fermions (subsets = Pauli). R21.3's
+free-interchangeability (full S_B, cross-split) is the
+indistinguishability; the crystal = the condensate of composite block
+bosons; the defect = the normal component. The two-branch fibre law IS
+the two-fluid decomposition (pure-condensate branch C(B,j) vs
+condensate+normal branch C(B−1,j)), the census's j_M/B is the measured
+superfluid fraction, and the prize fibre is a two-fluid state at
+condensate fraction 63/63.5 = 0.992. The earlier Cooper-pair kill (R34)
+stands — the pairing is not two-fermion but D-fermion, and the binding
+is not an interaction but the band's boundary condition. [Candidate
+follow-up: does Landau two-fluid phenomenology predict anything about
+the CROSSING between branches that the two-branch law doesn't already
+say? Likely no — flag before anyone re-derives the law in new words.]
+
+**(C) Topological order is the right name for the whole phenomenology
+[naming; one prediction already confirmed].** The banked facts — no
+local order parameter (every measured functional at chance), degeneracy
+= a stabilizer index depending only on global data (B, j) (the anchored
+formula's parameter-dependence), robustness against the microscopic
+realization (histogram p-independence/stability THM), no linear/local
+certificate (unique-but-non-additive, tomography), and all-local-probes-
+blind (108-bit gate + mode 12 + boundary-condition disorder = one
+obstruction in three costumes) — are the DEFINING properties of
+topologically ordered phases. harith in this language: *the topological
+degeneracy is exactly the divisor-lattice degeneracy* — no further
+anyonic sector. The Saidi–Sammani false-friend verdict stands at the
+construction level but inverts at the phenomenology level: our object
+is code-based topological matter in their title's sense, by properties
+rather than by their route. Sub-item, the resonance reading: C(127,64)
+= the number of RESONANCE STRUCTURES of the half-block radical
+delocalized over B−1 = 127 block positions — the crystal ceiling is a
+delocalization count, aromatic-stabilization style, and harith says the
+radical delocalizes over block positions ONLY.
+
+**(D) The Arrhenius spectrum — a cheap new measurement on existing
+data [spec].** T = 1/log p makes each sporadic witness's pairSep-gcd
+prime factors a set of ACTIVATION TEMPERATURES (T_act = 1/log ℓ per
+prime ℓ | gcd): the gas is an Arrhenius ensemble, the crystal has
+T_act = ∞ (char-0). Nobody has plotted the activation-temperature
+distribution of the 350-witness population — pure post-processing of
+results_pairsep_sweep.json. Prediction from the ledger: the distribution
+should be dominated by the observed primes (261/350 single-activation)
+with the 89 multi-eligible witnesses as multi-barrier excitations;
+any HEAVY tail toward small T_act (large primes) would be the
+p-robust-mechanism profile the program has never found. Queued for the
+builder's post-#56 batch.
