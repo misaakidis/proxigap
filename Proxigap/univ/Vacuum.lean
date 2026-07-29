@@ -63,29 +63,6 @@ section CharZeroVacuum
 
 variable {F : Type*} [Field F] [DecidableEq F] [CharZero F]
 
-/-- Reproduced from `Proxigap.Domain.Crystal`'s `private log_succ_le_v`
-(identical statement and proof): that lemma is not visible outside its own
-file, so it is re-derived here rather than imported. -/
-private theorem log_succ_le_v (D : Smooth F) {q : ℕ} (hEn : d0 q ≤ D.n) :
-    Nat.log 2 q + 1 ≤ D.v := by
-  by_contra hcon
-  rw [Nat.not_le] at hcon
-  have h1 : (2 : ℕ) ^ D.v < 2 ^ (Nat.log 2 q + 1) :=
-    Nat.pow_lt_pow_right (by norm_num) (by omega)
-  have h2 : D.n < d0 q := by simpa [Smooth.n, d0] using h1
-  omega
-
-/-- Reproduced from `Proxigap.Domain.Crystal`'s `private image_biUnion'`
-(identical statement and proof), for the same reason. -/
-private theorem image_biUnion_eq {α β : Type*} [DecidableEq α] [DecidableEq β]
-    (T : Finset ℕ) (t : ℕ → Finset α) (f : α → β) :
-    (T.biUnion t).image f = T.biUnion fun s => (t s).image f := by
-  ext x
-  simp only [Finset.mem_image, Finset.mem_biUnion]
-  constructor
-  · rintro ⟨a, ⟨s, hs, ha⟩, rfl⟩; exact ⟨s, hs, a, ha, rfl⟩
-  · rintro ⟨s, hs, a, ha, rfl⟩; exact ⟨a, ⟨s, hs, ha⟩, rfl⟩
-
 /-- **The vacuum classification, in characteristic zero.** Vanishing of the
 first `q` power sums of `M` forces `M` to be a union of `μ_{d₀(q)}`-cosets —
 the converse of `vanishesUpTo_of_biUnion_block` above, and (up to dropping
@@ -101,7 +78,7 @@ theorem exists_biUnion_block_of_vanishesUpTo (D : Smooth F) {q : ℕ} (hq : 0 < 
       M = S.biUnion (D.block (d0 q)) := by
   classical
   set L : ℕ := Nat.log 2 q + 1 with hLdef
-  have hLv : L ≤ D.v := log_succ_le_v D hEn
+  have hLv : L ≤ D.v := D.log_succ_le_v hEn
   have hE : d0 q = 2 ^ L := rfl
   have hmb : D.blockCount (d0 q) = 2 ^ (D.v - L) := by
     rw [Smooth.blockCount, Smooth.n, hE, Nat.pow_div hLv (by norm_num)]
@@ -127,7 +104,7 @@ theorem exists_biUnion_block_of_vanishesUpTo (D : Smooth F) {q : ℕ} (hq : 0 < 
         = D.block (d0 q) := by
       funext s
       rw [D.block_eq_image_prog (d0 q) s, hmb, hE]
-    rw [h1, hbi, image_biUnion_eq, hfun]
+    rw [h1, hbi, image_biUnion', hfun]
 
 end CharZeroVacuum
 

@@ -36,3 +36,4 @@ import Proxigap.Locator
 import Proxigap.TwoTierMCA
 
 import Proxigap.Domain
+import Proxigap.univ

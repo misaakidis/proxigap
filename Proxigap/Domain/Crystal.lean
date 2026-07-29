@@ -335,7 +335,7 @@ rather than smuggle it in through `Smooth`. -/
 
 /-- Pushing an image through a `biUnion` (stated locally: the mathlib lemma of
 this name pushes an image out of the *index* set, not out of the family). -/
-private theorem image_biUnion' {α β : Type*} [DecidableEq α] [DecidableEq β]
+theorem image_biUnion' {α β : Type*} [DecidableEq α] [DecidableEq β]
     (T : Finset ℕ) (t : ℕ → Finset α) (f : α → β) :
     (T.biUnion t).image f = T.biUnion fun s => (t s).image f := by
   ext x
@@ -586,7 +586,7 @@ private theorem pow_two_pow_of_isPTE {q : ℕ} (hq : 0 < q) {A B : Finset F}
   exact hpte.psum_eq (2 ^ l) (Nat.one_le_pow _ _ (by norm_num)) hle
 
 omit [DecidableEq F] [CharZero F] in
-private theorem log_succ_le_v {q : ℕ} (hEn : d0 q ≤ D.n) : Nat.log 2 q + 1 ≤ D.v := by
+theorem log_succ_le_v {q : ℕ} (hEn : d0 q ≤ D.n) : Nat.log 2 q + 1 ≤ D.v := by
   by_contra hcon
   rw [Nat.not_le] at hcon
   have h1 : (2 : ℕ) ^ D.v < 2 ^ (Nat.log 2 q + 1) :=
