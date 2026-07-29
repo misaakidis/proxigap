@@ -116,8 +116,24 @@ def gr_is_zero(u):
 
 
 def gr_eval_complex(u, n):
-    """Float cross-check ONLY -- never the primary equality test."""
+    """Float cross-check ONLY -- never the primary equality test. n is
+    BOTH len(u) and the root order here (raw, unreduced group-ring
+    vectors only -- see gr_eval_complex_root for reduced vectors, where
+    the root order and the vector length differ)."""
     zeta = cmath.exp(2j * cmath.pi / n)
+    total = 0j
+    for k, c in enumerate(u):
+        if c:
+            total += c * zeta ** k
+    return total
+
+
+def gr_eval_complex_root(u, root_order):
+    """Same as gr_eval_complex, but for a vector that has been reduced
+    modulo Phi_M (length M/2) while the powers it represents are still
+    powers of the ORIGINAL order-M root -- len(u) != root_order in that
+    case, so the root order must be passed explicitly."""
+    zeta = cmath.exp(2j * cmath.pi / root_order)
     total = 0j
     for k, c in enumerate(u):
         if c:
@@ -839,7 +855,10 @@ def run_weil_extension(n, state):
     print(f"  matches (-1)^j exactly: {matches_alternating}")
     result["Tquad_n_pattern_is_alternating"] = matches_alternating
 
-    # (S T_quad)^3 =? c * S^2, c a genuine ring element (Gauss-sum anomaly)
+    # (S T_quad)^3 =? c * S^2, c a genuine ring element (Gauss-sum anomaly).
+    # ALSO test =? c * I -- a float pre-check found (ST_quad)^3 is NOT
+    # proportional to S^2 but IS EXACTLY proportional to the identity, with
+    # a clean closed form c = n*sqrt(n/2)*(1+i); verified here exactly.
     ST_M = mat_mul2(S_M, Tq_M, n, M)
     ST2_M = mat_mul2(ST_M, ST_M, n, M)
     ST3_M = mat_mul2(ST2_M, ST_M, n, M)
@@ -847,9 +866,9 @@ def run_weil_extension(n, state):
     S2_r = mat_reduce_pow2_dim(S2_M, n, M)
     c = find_ring_scalar_vs_scalar_pattern(ST3_r, S2_r, n, half)
     if c is not None:
-        c_numeric = gr_eval_complex(c, half)
-        print(f"  (S T_quad)^3 = c * S^2  EXACT HIT. anomaly scalar c (in Z[zeta_{half}], "
-              f"coeffs)={c}")
+        c_numeric = gr_eval_complex_root(c, M)
+        print(f"  (S T_quad)^3 = c * S^2  EXACT HIT. anomaly scalar c (in Z[zeta_{M}], "
+              f"coeffs, basis powers of the order-{M} root)={c}")
         print(f"    c as complex number ~= {c_numeric:.6f}   |c| ~= {abs(c_numeric):.6f}   "
               f"|c|/sqrt(n) ~= {abs(c_numeric)/(n**0.5):.6f}   arg(c)/pi ~= {cmath.phase(c_numeric)/cmath.pi:.6f}")
         result["ST_quad3_eq_c_S2"] = True
@@ -858,7 +877,24 @@ def run_weil_extension(n, state):
     else:
         print(f"  (S T_quad)^3 =/= c*S^2 for ANY ring element c (checked in exact Phi_{M} certificate)")
         result["ST_quad3_eq_c_S2"] = False
-        D = mat_sub(ST3_r, S2_r, half) if len(ST3_r) == len(S2_r) else None
+
+    I_pattern_r = mat_reduce_pow2_dim(
+        [[gr_scalar(M, 1) if i == j else gr_zero(M) for j in range(n)] for i in range(n)], n, M)
+    cI = find_ring_scalar_vs_scalar_pattern(ST3_r, I_pattern_r, n, half)
+    if cI is not None:
+        cI_numeric = gr_eval_complex_root(cI, M)
+        print(f"  (S T_quad)^3 = c * I    EXACT HIT. anomaly scalar c (in Z[zeta_{M}], "
+              f"coeffs, basis powers of the order-{M} root)={cI}")
+        print(f"    c as complex number ~= {cI_numeric:.6f}   |c| ~= {abs(cI_numeric):.6f}   "
+              f"predicted closed form n*sqrt(n/2)*(1+i) ~= "
+              f"{n*(n/2)**0.5*(1+1j):.6f}   match: "
+              f"{abs(cI_numeric - n*(n/2)**0.5*(1+1j)) < 1e-6}")
+        result["ST_quad3_eq_c_I"] = True
+        result["anomaly_cI_coeffs"] = cI
+        result["anomaly_cI_numeric"] = [cI_numeric.real, cI_numeric.imag]
+    else:
+        print(f"  (S T_quad)^3 = c * I    fails too (checked exactly)")
+        result["ST_quad3_eq_c_I"] = False
 
     # eigenvector / isotypic check: is the crystal atom, or the gas vector,
     # an exact eigenvector of S (in the ORIGINAL n-ring, cheaper and
@@ -934,8 +970,18 @@ def main_weil():
                   f"|c|/sqrt(n)~={abs(complex(*r['anomaly_c_numeric']))/(n**0.5):.6f}  "
                   f"*** MAJOR: WEIL RELATION CONFIRMED, metaplectic anomaly measured exactly ***")
         else:
-            print(f"  (S T_quad)^3 = c*S^2         : still fails even with the correct-order "
-                  f"quadratic generator -- genuine finding, not a normalization artifact")
+            print(f"  (S T_quad)^3 = c*S^2         : fails exactly (checked in Phi_{2*n} certificate) "
+                  f"-- not a normalization artifact")
+        if r.get("ST_quad3_eq_c_I"):
+            c_num = complex(*r["anomaly_cI_numeric"])
+            print(f"  (S T_quad)^3 = c*I           : EXACT HIT instead -- anomaly c (coeffs)="
+                  f"{r['anomaly_cI_coeffs']}, numeric~={c_num:.6f}, |c|~={abs(c_num):.6f}, "
+                  f"predicted n*sqrt(n/2)*(1+i)~={n*(n/2)**0.5*(1+1j):.6f}  "
+                  f"*** MAJOR: the actual finite-Weil-type relation here is proportionality to "
+                  f"IDENTITY (order-3 central element), not to S^2 as first predicted -- exact "
+                  f"Gauss-sum-scale anomaly measured ***")
+        else:
+            print(f"  (S T_quad)^3 = c*I           : also fails exactly")
         eig = r["eigenvector_results"]
         n_eig_true = sum(1 for v in eig.values() if v)
         print(f"  isotypic/eigenvector check   : {n_eig_true}/{len(eig)} test vectors are exact "
