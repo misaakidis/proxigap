@@ -208,3 +208,39 @@ remains THE statement, now with no concentration shortcut.
 `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ST.WEIL.CENTRAL.MEASURED`,
 `TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`,
 `LOCALITY.LEMMA.DOUBLE.COUNT`.*
+
+## 9. Second addendum (2026-07-29, post-R15/R16): the ungated route and its tight wall
+
+R15 found the program's first UNGATED route: Galois equivariance permutes
+rows (σ_u(x_r) = x_{ur}, coefficients integral), the band's orbit under
+odd units is the exact complement of the block support, char-0 rigidity
+falls out in two lines, and any band-killing prime is forced into
+N(x_1) with multiplicity ≥ q/2 — giving the theorem-grade criterion
+(q/2)·log₂|F| ≥ φ(n)(1+½log₂t) ⟹ RigidPair. The double-vacuity window
+narrowed from 43,000× to 10×, and the criterion's zero-sporadics
+prediction was CONFIRMED EXACTLY at its first two firing cells
+(R15.5, p = 12289). Meanwhile the formalizer collapsed the spine to one
+input: `prize_of_pairSep : harith → Fib.card < 2^128` — THE statement is
+one named hypothesis in one Lean theorem.
+
+R16 then proved the remaining factor 10 is a WALL of a new kind —
+**mode 12, the tight-estimate wall**: total recoverable slack from every
+archimedean step is γ/(2 ln 2) = 0.4164 bits out of 10.0000. The q/2
+multiplicity is tight (1 per prime, injectivity of u ↦ σ_u(P)); relative
+norms strictly lose (+½log₂k); the flatness dichotomy is a TAUTOLOGY
+(divisibility itself forces GM ≥ 2 — the argument proves "x₁ = 0 or
+GM ≥ 2", which is what divisibility says); and the data closes the door:
+killers are archimedean-TYPICAL (GM/QM ratio 0.994–1.036 vs random,
+5 cells; random baseline = e^{−γ/2} = 0.74931 to four decimals). p-adic
+killing pushes a pair INTO the archimedean-unreachable region. Unlike
+modes 1–11, the failure is not a lossy step: the estimate is tight and
+the quantity is genuinely large.
+
+**Standing after R16**: rigidity remains THE statement; R15's mechanism
+is the right SHAPE (ungated, theorem-grade, empirically confirmed where
+it fires) but cannot reach the prize point; the recommendation is to
+seek harith in the COUNTING frame, where R13 is 20/20 — making **R13's
+own gate status the open question** (its objects are integer point
+counts, not character sums; whether an ungated proof of the counting
+criterion exists is R17). The archimedean frame is 0-for-5 at seeing
+band-killing; retire it for this purpose.
