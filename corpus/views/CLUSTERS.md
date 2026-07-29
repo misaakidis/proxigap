@@ -24,11 +24,11 @@ mindmap
     census
       (unclustered)
         ▨ CENSUS.GAS.VERDICT
+        ▨ CONCENTRATION.LOCALITY.DEGENERATE
         ■ CRYSTAL.EQ.STATIONARY.THM
         ▨ FRENKEL.KNEE.JOIN.NOT.RATIO
         ■ HISTOGRAM.STABILITY.THM
-        ■ PAIRSEP.CERTIFICATE.THM
-        ▨ SPORADIC.COLLAPSE.IS.CAPACITY
+        ■ LOCALITY.LEMMA.DOUBLE.COUNT
     conjecture
       C1
         □ C1.RESIDUE
@@ -161,7 +161,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY`, `ST.WEIL.CENTRAL.MEASURED`, `TWOBRANCH.FIBRE.LAW.MEASURED` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `experiments/pte_pair_census.py`, `experiments/st_modular_relations.py` | `experiments/r13_collapse_criterion.py` |
+| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY`, `ST.WEIL.CENTRAL.MEASURED`, `TWOBRANCH.FIBRE.LAW.MEASURED`, `CONCENTRATION.LOCALITY.DEGENERATE`, `LOCALITY.LEMMA.DOUBLE.COUNT` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `experiments/pte_pair_census.py`, `experiments/st_modular_relations.py` | `experiments/r13_collapse_criterion.py` |
 
 ### conjecture
 

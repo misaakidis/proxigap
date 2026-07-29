@@ -4982,6 +4982,44 @@
       "track": "census",
       "emp_flag": true,
       "edges": []
+    },
+    "CONCENTRATION.LOCALITY.DEGENERATE": {
+      "id": "CONCENTRATION.LOCALITY.DEGENERATE",
+      "statement": "THE CONCENTRATION FAMILY IS RETIRED FOR THE ANCHORED SPORADIC COUNT, BY AN ELEMENTARY DOUBLE COUNT. LOCALITY LEMMA [THM, Lean-ready ~40 lines]: for any family Pi of disjoint pairs (A,B) with |A|=|B|=t in mu_n, setting Lam(M) = #{pi : A subset M, B subset M^c} and D(M,x) = #{pi counted by Lam(M) : x in A_pi u B_pi}, double counting gives sum_x D(M,x) = 2t*Lam(M), hence max_x D(M,x) &gt;= (2t/n)Lam(M). At the prize (t* = 262128, n = 2^20) the factor is 2t*/n = 0.499969, so LOCAL AND GLOBAL CONTROL ARE THE SAME QUANTITY WITHIN A FACTOR 2.00012. CONSEQUENCE (angle 1, McDiarmid): beating the union over the layer (log2|L| = 1048519.51, ln|L| = 726778) needs lam &gt;= c*sqrt(ln|L|*mbar/2) = c*2^18.730, so lam &lt;= 2^123 forces Lipschitz c &lt;= 2^104.270; but the locality lemma turns that hypothesis into Lam_sp &lt;= 2^105.270 directly -- 17.73 bits STRONGER than the 2^123 the inequality concludes. THE CONCENTRATION STEP IS PURE LOSS: not circular (the hypothesis is a rooted object) but EQUIVALENT within one bit. Angle 2 (self-bounding/Talagrand) is the same angle: Lam_sp is not 1-self-bounding, it is (a,b)-weakly-self-bounding with a = 2t = 524256 via the SAME double count, the Boucheron-Lugosi-Massart tail degenerates to exp(-3lam/2c) and demands the identical c &lt;= 2^104.27; Talagrand's convex distance is worse (sqrt(Lam) = 2^61.5). Angle 3 (CHEN-STEIN, first pricing in this program): DEAD BY 1048407 BITS, structurally and independently of the dependency graph -- P(Lam &gt;= k) &lt;= P(Pois &gt;= k) + d_TV is ADDITIVE, the union bound demands tail &lt;= 2^-1048519.5, and the best conceivable d_TV is b1 ~ lambda^2 = 2^-112.98; an additive error can never certify a tail event below itself. The dependency graph is also maximally dense (2t ~ n/2 so |N(alpha)| ~ |Pi|), and R13's measured obs/A in [0.63,3.3] is MEAN-level independence saying nothing about a 2^-10^6 tail. THEOREM P DOES NOT EXTEND: the literal transplant has the right shape (index-set size times reduced fibre count) but the index set is the whole complement layer, C(528384,262128) = 2^528350.9 versus Theorem P's factor 4 = 2^2, a gap of 528349 bits; the reason is a DIMENSION COUNT, not a missing lemma -- Theorem P is a Bezout bound in the OVERDETERMINED regime (finite fibres), while the prize PTE incidence variety has configuration dimension 2t* = 524256 cut by only q = 4096 equations, positive-dimensional of dimension 520160. The extension threshold is q &gt;= 2t and the prize is short by exactly the block count B = 128, since q an exact power of two forces d0(q) = 2q hence B = n/2q and t* ~ n/4 give 2t*/q = 127.992 = B. Even v5_q7_t8 (q=7 &lt; 16 = 2t), the one census cell with zero sporadics, is underdetermined -- it is explained by R13's counting criterion, so R13 and Theorem P are genuinely different mechanisms. MODE 11 NAMED: local-global degeneracy at linear degree -- a counting function whose summands have support Theta(n) admits no concentration gain because its Lipschitz constant and its value differ by O(1); distinct from mode 8 (support/empty interior) and modes 1-7 (cancellation), it is a statement about the DEGREE of the counting function and retires the whole concentration-inequality family in one line. The degeneracy is worst exactly where the mass is: at the BCH floor t = 2049 locality would buy 8 bits (2t/n = 2^-8) but that stratum is annealed-dead at f = -1009908. WHAT SURVIVES: the equivalent rooted reformulation D_max := max_{M,x} #{sporadic PTE_q pairs anchored at M through x} &lt;= 2^104 -- equivalent to the target within one bit but combinatorially smaller (one distinguished point, (t-1)-subsets) -- and the layer moment ladder needing k &gt;= log2|L|/(123.171+56.492) = 5836, the same 10^3-10^4 replica scale as R9.6's 8192 and R11.5's 15210. WALL-CHECK: a concentration bound IS a mean-computer in disguise here, exactly rather than rhetorically -- it delivers mean plus (deviation rate) times (local constant), the deviation rate is a genuinely new object, and it is annihilated because the local constant already contains the conclusion. The surviving rooted object D_max is a point count on a rooted PTE incidence variety mod p, the same class R11.0's 108-bit gate forbids, so the reformulation relocates the gate rather than escaping it. With Anchored.lean (rigidity =&gt; prize, factor-16 slack), the conclusion is that the grand list challenge does NOT follow from any concentration lemma; rigidity, or the equivalent rooted bound, remains THE statement.",
+      "status": "MEASURED",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R14 — the concentration statement",
+      "object": "Lambda_max",
+      "track": "census",
+      "technique": "double counting / pigeonhole locality lemma; McDiarmid and weak-self-bounding on the slice; Chen-Stein total-variation floor; dimension count against Theorem P",
+      "scale": "prize point n=2^20, q=4096, mbar=520192, |F|=2^256",
+      "null": "no bound is proved; the target is shown EQUIVALENT to its own rooted local version, so the concentration family contributes nothing",
+      "why_closed": "concentration angles priced and retired; rooted reformulation D_max identified as the equivalent surviving surface",
+      "edges": [
+        {
+          "to": "SPORADIC.COLLAPSE.IS.CAPACITY",
+          "kind": "needs"
+        },
+        {
+          "to": "LOCALITY.LEMMA.DOUBLE.COUNT",
+          "kind": "needs"
+        }
+      ],
+      "note": "Status MEASURED, not THM: the underlying locality lemma is unconditional (see LOCALITY.LEMMA.DOUBLE.COUNT), and the two structural verdicts are too -- the 17.73-bit McDiarmid loss is the pure ratio n/2t = 2.00012, and the Chen-Stein deficit is union-bound arithmetic against an additive TV floor. But the headline BIT COUNTS quote E[Lam_sp] = 2^-56.492 from SPORADIC.COLLAPSE.IS.CAPACITY, which is annealed/MEASURED rather than proved, so the claim inherits emp status."
+    },
+    "LOCALITY.LEMMA.DOUBLE.COUNT": {
+      "id": "LOCALITY.LEMMA.DOUBLE.COUNT",
+      "statement": "LOCALITY LEMMA (unconditional, Lean-ready, ~40 lines). Let Pi be ANY family of pairs (A,B) of subsets of a finite ground set of size n with |A| = |B| = t and A disjoint from B. For M a subset put Lam(M) = #{pi in Pi : A_pi subset M, B_pi subset M^c} and D(M,x) = #{pi counted by Lam(M) : x in A_pi union B_pi}. Then sum_{x} D(M,x) = 2t * Lam(M) exactly (each anchored pair contributes |A u B| = 2t), hence by pigeonhole max_x D(M,x) &gt;= (2t/n) * Lam(M). Lean form: theorem exists_local_ge {alpha} [DecidableEq alpha] [Fintype alpha] (t : Nat) (Pi : Finset (Finset alpha x Finset alpha)) (hA : forall p in Pi, p.1.card = t) (hB : forall p in Pi, p.2.card = t) (hd : forall p in Pi, Disjoint p.1 p.2) (M : Finset alpha) : exists x, 2 * t * (Pi.filter fun p =&gt; p.1 subset M and Disjoint p.2 M).card &lt;= Fintype.card alpha * (Pi.filter fun p =&gt; (p.1 subset M and Disjoint p.2 M) and x in p.1 union p.2).card -- provable by Finset.sum_card_fiberwise plus Finset.exists_le_of_sum_le. SIGNIFICANCE: this is the formal object that retires the concentration-inequality family for anchored counting functions. Whenever the summands have support 2t = Theta(n), the Lipschitz constant of Lam and the value of Lam differ by the factor n/2t = O(1), so every bounded-difference, self-bounding, or Talagrand inequality has a hypothesis that already implies its own conclusion up to that factor. It is a statement about the DEGREE of the counting function and is independent of the arithmetic of any particular instance.",
+      "status": "THM",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "Lemma (locality degeneracy)",
+      "object": "Lambda_max",
+      "track": "census",
+      "technique": "double counting plus pigeonhole",
+      "form": "sum_x D(M,x) = 2t*Lam(M) ; max_x D(M,x) &gt;= (2t/n)*Lam(M)",
+      "form_kind": "identity+bound",
+      "null": "gives no bound on Lam by itself; it is an obstruction lemma",
+      "edges": []
     }
   }
 }
