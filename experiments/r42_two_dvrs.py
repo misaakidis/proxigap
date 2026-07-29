@@ -92,6 +92,29 @@ if __name__ == "__main__":
     print()
 
     print("=" * 78)
+    print("(1b) THE SCHWARZSCHILD IDENTITY, RESOLVED SHELL BY SHELL")
+    print("=" * 78)
+    tot = sum(dyadic_mult(Q, l) for l in range(13))
+    print("  sum_l dyadicMult(q,l) = %d  vs  q = %d   equal: %s"
+          % (tot, Q, tot == Q))
+    print("  sum_l dyadicMult * log2 p = %d  vs  n = %d   equal: %s"
+          % (tot * P_BITS, N, tot * P_BITS == N))
+    print("  per-shell: e_2(l) vs log2 p * dyadicMult(q,l)")
+    for l in range(13):
+        e2 = 2 ** (19 - l); M = dyadic_mult(Q, l)
+        print("     l=%2d  e_2 = %7d   256*M = %7d   ratio = %.1f%s"
+              % (l, e2, 256 * M, e2 / (256 * M), "   <== the ONLY failure" if e2 != 256 * M else ""))
+    print()
+    print("VERDICT (1b): q * log2 p = n is not one coincidence at the top -- it is a SUM")
+    print("  of per-shell identities.  The shells partition the band exactly")
+    print("  (sum_l dyadicMult = q), and for every l = 0..11 the number of CONJUGATES of")
+    print("  the shell's dyadic row equals log2 p times its band-orbit count:")
+    print("  e_2(l) = 256 * dyadicMult(q,l).  It fails at exactly ONE shell, l = 12,")
+    print("  where e_2 = 128 is HALF its constraint share 256 -- and that single failure")
+    print("  is exactly where R37 collected its +1 bit.")
+    print()
+
+    print("=" * 78)
     print("(2) the coupling is a PRODUCT FORMULA, and there are three places")
     print("=" * 78)
     print("   shell l |  M = dyadicMult | p-adic demand 2*M*log2 p (bits) | deficit (bits)")

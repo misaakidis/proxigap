@@ -90,6 +90,10 @@ mindmap
       the strata
         ■ CAP.FALSE
         ▧ STRATA.THREE
+    math
+      (unclustered)
+        ▧ SHELL.IS.RAMIFICATION.DEPTH.AND.SCHWARZSCHILD.PER.SHELL
+        ▧ THREE.PLACES.THE.WALL.IS.ARCHIMEDEAN
     mca
       (unclustered)
         ▧ MCA.IS.LINE.LIST.CHALLENGE
@@ -230,6 +234,12 @@ mindmap
 | the object | `OBJ.CODE` | `notes/NARRATIVE_part_I_information_crystals.md` | — |
 | the strata | `STRATA.THREE`, `CAP.FALSE` | `notes/NARRATIVE_part_I_information_crystals.md`, `notes/WHERE_THE_GAPS_ARE.md` | — |
 
+### math
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| (unclustered) | `SHELL.IS.RAMIFICATION.DEPTH.AND.SCHWARZSCHILD.PER.SHELL`, `THREE.PLACES.THE.WALL.IS.ARCHIMEDEAN` | `Proxigap/Domain/ROUTES.md` | — |
+
 ### mca
 
 | cluster | claims | notes | code |
@@ -263,7 +273,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `AIR.CONSTRAINT.NOT.A.BAND.CONDITION`, `AIR.GRH.SECOND.INSTANCE.SAME.SPECIES`, `CONFINEMENT.IS.UNSIGNED.HARITH.AND.CHEAP`, `PARITY.CHIRALITY.OF.THE.FOLD.IS.FORCED`, `FORCE.HIERARCHY.NOT.WELLPOSED.NO.FREE.COUPLINGS`, `COMBS.ARE.THE.DIRICHLET.NEUMANN.FAMILY`, `SYZ.VACUOUS.TOWER.IS.A.FLAG.NOT.A.PRODUCT` | `Proxigap/Domain/ROUTES.md` | — |
+| (unclustered) | `AIR.CONSTRAINT.NOT.A.BAND.CONDITION`, `AIR.GRH.SECOND.INSTANCE.SAME.SPECIES`, `CONFINEMENT.IS.UNSIGNED.HARITH.AND.CHEAP`, `PARITY.CHIRALITY.OF.THE.FOLD.IS.FORCED`, `FORCE.HIERARCHY.NOT.WELLPOSED.NO.FREE.COUPLINGS`, `COMBS.ARE.THE.DIRICHLET.NEUMANN.FAMILY`, `SYZ.VACUOUS.TOWER.IS.A.FLAG.NOT.A.PRODUCT`, `TOPOLOGICAL.DEFECT.CLASSIFICATION.IS.EMPTY` | `Proxigap/Domain/ROUTES.md` | — |
 
 ### reframe
 
