@@ -8103,3 +8103,32 @@ norms). DEEP's reading stands and is reinforced: *whatever makes `harith` true i
 cancellation structure invisible to mass arguments.* R38 shows the radial
 decomposition does not make that structure visible either — it commutes with the
 mass argument exactly.
+
+### R38.8 Addendum (orchestrator): is orbit 11 a "not-explained case"?
+
+Direct answer to the user's question, assembled from R38's own findings. **No —
+and the reason is sharper than "no".** Three readings of "unexplained case",
+three verdicts:
+
+1. **Unexplained observation?** No. Nothing measured anywhere in the programme
+   is unexplained; orbit 11 is not a data point at all — no experiment has ever
+   observed it misbehave. It is the arg-max of an *estimate deficit*.
+2. **An isolable hard case?** No — and this is R38's deepest finding. The
+   non-separability arithmetic (one band row carries 256 bits of constraint
+   against a 56.49-bit annealed margin) means every one of the 4096 rows is
+   load-bearing and none is sufficient: there IS no "case" to isolate. Orbit 11
+   is not where the difficulty lives; it is where the *estimate's* shortfall
+   peaks (14.9943 bits), while the difficulty is inseparably global. Asking
+   "what explains orbit 11" is asking "which brick holds up the arch".
+3. **True-but-unexplainable at small scale?** No — the hoped-for version
+   ("computationally verifiable true, analytically unexplained") died on the
+   category point: the descended shell-11 object has ‖c'‖_∞ ≤ 2^11 over 512
+   points, a 2^6144 box, small in n' and in nothing that matters. What IS
+   decidable at small scale is only the falsifier direction (R38.6), which can
+   kill the radial frame but cannot verify harith.
+
+What remains genuinely unexplained is exactly one thing, and it is not a case
+but a mechanism: **the cancellation structure that makes harith true (if it is
+true), which is invisible to mass arguments at every shell equally.** The
+column's flat requirement says this structure, whatever it is, is
+shell-independent — one explanation owed, not thirteen.
