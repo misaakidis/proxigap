@@ -2760,3 +2760,101 @@ description with the crystal as its minimum-uncertainty extremals,
 collapse as the only dynamics there is, the observer as an internal
 folder whose measurement support is exactly the complement of the open
 problem — and probability the one step still owed.*
+
+---
+
+## Open problems and paradoxes the model addresses (2026-07-29, orchestrator survey for R49; epistemic tags inline, kills restated)
+
+Three honest categories: DISSOLVED (the paradox cannot be stated in the
+model), MODELED EXACTLY (the model gives a finite setting where the
+phenomenon is a theorem or measurement), and REFRAMED (same open kernel,
+better coordinates). Plus the kill-list of things we do NOT explain.
+
+### Dissolved
+
+**The measurement problem.** [THEOREM-BACKED] Collapse is not an
+exception to the dynamics; the fold IS the only dynamics (T*T = 2·P_even,
+no unitary clock). A paradox needs two conflicting evolutions; the model
+has one. (R48 will stress-test circularity.)
+
+**Loschmidt's paradox / the arrow of time.** [THEOREM-BACKED] How does
+irreversibility arise from reversible laws? Here kinematics is reversible
+(Weyl), dynamics is irreversible by construction (half-dimensional kernel
+per fold step), and the arrow is the tower direction. There is no
+reversible dynamics to conflict with. Zermelo recurrence also cannot
+arise: the dissipative cascade has fixed points (crystal_eq_stationary),
+not recurrences.
+
+**UV divergences / why renormalization "works".** [EXACT ANALOGUE] The
+tower has 20 finite shells and the RG is EXACT on it (hierarchical-model
+exactness; our exact-height filtration: a boundary mode dies at height
+v₂(r), precisely). Divergences are an artifact of taking the tower
+infinite; renormalization "works" in the continuum because it is exact
+in the hierarchical shadow.
+
+**Wave-particle duality.** [THEOREM] One object, two supports: the comb
+and its transform (H ↔ H^⊥). Duality is not a puzzle but Pontryagin
+duality; the crystal is the minimum-uncertainty extremal case.
+
+**Why holography (boundary encodes bulk).** [DEFINITIONAL IN-MODEL] The
+bulk is CONSTRUCTED from the boundary (fold tower), so "the boundary
+encodes the bulk" is not mysterious — the mystery inverts: the real
+question becomes which bulk data is intrinsic (answer: the v₂/shell
+filtration, and nothing else — cf. the Bruhat–Tits scan's negatives).
+
+### Modeled exactly
+
+**Black-hole information.** [STRUCTURAL, with one numerology KILLED]
+Information is never destroyed — each fold step's discard is the odd
+sector, recoverable in principle from the boundary; the Page-curve
+structure appears as the exact λ=0/λ≠0 saddle dichotomy (disconnected/
+connected), and pairSep gcds are soft hair. KILLED and staying killed:
+the d0-in-Page-range numerical match (R35: anti-evidence, −0.49 bits).
+
+**Spin glass without geometry / why replica tools fail to transfer.**
+[MEASURED + DIAGNOSED, R34] SK shows geometry-free frustration is
+possible; our band is frustration-free with disorder in the BOUNDARY
+CONDITION, not the couplings — a diagnosed reason replica machinery
+does not transfer, not a mystery.
+
+**Why aperiodic order (quasicrystals) needs the continuum.** [THEOREM,
+R33] Over finite fields pure-point diffraction ⟺ periodicity:
+quasicrystals are impossible. The model explains their absence, exactly.
+
+**Why deployed cryptography converged on the same primes.** [EXACT]
+Goldilocks/BabyBear/KoalaBear/M31: the chain condition is the invoice —
+explicitness + FFT forces 2-power crystals; convergent engineering is
+forcing seen from outside.
+
+**Why sparse-recovery collision classes were never classified.**
+[NOVELTY, #65 scan] The literature routes around collisions
+probabilistically; the anchored two-branch law classifies them. Not a
+paradox — an open gap the model fills.
+
+### Reframed (same open kernel, better coordinates)
+
+**The Born rule.** [OUR GAP, named] Counting measure at T = 1/log p is
+not a derivation; the bridge from fibre counting to amplitude-squared is
+an open item of THIS program (R48).
+
+**The hierarchy of forces.** [PENDING R40] Confinement (gapped band vs
+free Galois) and parity (fold kernel) are the serious candidates;
+coupling-ratio numerology is pre-registered to die.
+
+**"Unreasonable effectiveness of mathematics."** [SPECULATION, tagged]
+The forcing argument's answer: physics and mathematics both factor
+through the unique representable object. Not more than an argument.
+
+**Continuum vs discrete spacetime.** [REFRAMED, R43 pending] The object
+is finite; the continuum (solenoid) is its inverse-limit completion.
+The reframed question: does anything physical live ONLY in the
+completion? The model's bet is no.
+
+### What we explicitly do NOT explain (kills that stand)
+
+No complexity floor (R29: single-instance + decide-vs-bound quantifiers
+— we did NOT touch P vs NP). No coupling-constant numerology (R40's
+pre-registration). No Born rule yet (above). No claim on gravity beyond
+the dictionary's exact items. harith itself remains open — and per the
+R47/R48 threads, the observer's blind spot and vacuum-uniqueness
+readings say the model explains WHY it is hard, not how to prove it.
