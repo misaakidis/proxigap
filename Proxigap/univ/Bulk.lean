@@ -49,19 +49,36 @@ what this theorem checks).
 
 What is **not** proved is the natural next question: a clean zero-locus
 characterization of `BulkHamiltonian`, analogous to `hamiltonian_eq_zero_iff`
-on the boundary side. The proof sketch is short — reading `Fold.lean`'s
-`fold_agree_iff`, the fold step loses nothing exactly when `f` and `c` never
-disagree at *both* points of an antipodal fibre `{x, −x}` simultaneously
-(disagreeing at exactly one point of a fibre still registers as one folded
-disagreement, so it costs nothing extra; disagreeing at both costs nothing
-extra either, since it is *also* exactly one folded disagreement — the loss
-comes from fibres where the *fold* agrees, i.e. `foldPair` says "match", while
-the direct count still had to pay `n/2` for the fibres it didn't reach at
-all). Turning that sketch into a Lean `iff` needs the fibre-counting API of
-`Domain.Fold.card_fibre_powImage` composed with `fold_agree_iff`, which is a
-real (if short) proof, not a restatement — and it is left open here rather
-than risked without a local Lean toolchain to check it against, exactly as
-`Vacuum.lean`'s harder direction is left open at the prize characteristic.
+on the boundary side.
+
+**Review correction (2026-07-29).**  The sketch this docstring originally
+carried was self-contradictory and pointed the wrong way; here is the actual
+statement, computed from `fold_agree_iff`.  The squaring map is exactly `2`-to-1
+with antipodal fibres `{x, −x}` (`card_fibre_powImage` at `d = 2`), and
+`fold_agree_iff` says `foldPair f y = foldPair c y` holds **iff `f` and `c`
+agree at *both* points of the fibre over `y`**.  Writing `a_y ∈ {0,1,2}` for the
+number of agreements in the fibre over `y`:
+
+```text
+   agr = Σ_y a_y ,      |Both| = #{y : a_y = 2} ,      n/2 = #{y} ,
+   BulkHamiltonian = Σ_y (1 + [a_y = 2] − a_y) ,   and the summand is
+        a_y = 0 ↦ 1 ,      a_y = 1 ↦ 0 ,      a_y = 2 ↦ 0 .
+```
+
+So the honest theorem is
+
+```text
+   BulkHamiltonian D hv f c  =  #{y : f and c disagree at BOTH points of the
+                                    antipodal fibre over y}
+```
+
+and in particular `BulkHamiltonian = 0` **iff every antipodal fibre contains at
+least one point of agreement** — i.e. iff the disagreement set contains no full
+fibre.  That is the opposite of the original sketch's "the loss comes from
+fibres where the fold agrees".  Formalizing it needs the fibre partition of
+`univ : Finset ↥D.pts` along `x ↦ x²` (`Finset.card_eq_sum_card_fiberwise`)
+plus a three-case split per fibre — moderate, not one line, and left open
+deliberately rather than sketched wrongly again.
 
 corpus pointers: `MCA.LINEKERNEL.ONLY.ROUTE`, `FOLDING.NOT.INTERLEAVING` (both
 already tracked in `Domain.Fold`'s own docstring; this file adds no new corpus

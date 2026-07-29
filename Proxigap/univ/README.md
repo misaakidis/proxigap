@@ -105,3 +105,104 @@ run `lake build` and fix whatever it reports**, not trust the docstrings'
 claims of `[proved]` status at face value. Wire it into the root import
 (`Proxigap.lean`) only after that build is green, or expect the root build
 to fail on this directory's account.
+
+## Review (2026-07-29)
+
+Reviewed by the formalizer session (task #73) with a real toolchain, under
+instruction to fix, refactor, or reject per module. **Verdict: all four modules
+ACCEPTED and wired into the root build.**
+
+### What was actually broken
+
+Nothing that stopped a build. Every module compiled as committed, against the
+current `Proxigap/Domain/`. The "written without a Lean toolchain" caveat above
+was honest and correct to record, and it turned out the code was right anyway.
+
+What *was* wrong is the **root build's green said nothing about this
+directory**: `Proxigap/univ.lean` existed but was not imported by
+`Proxigap.lean`, and `lake build`'s default target follows imports from
+`Proxigap.lean`, so `Proxigap/univ/**` was never in it (adding the import took
+the root build from 3375 to 3380 jobs — the five previously-unbuilt modules).
+That is now fixed: `Proxigap.lean` imports `Proxigap.univ`, so this directory is
+inside the gate from here on.
+
+Two docstrings made claims the proofs do not support. Both are corrected in
+place, with the correction marked:
+
+* **`Bulk.lean`'s zero-locus sketch was wrong**, and self-contradictory as
+  written ("disagreeing at both costs nothing extra… the loss comes from fibres
+  where the *fold* agrees"). Computed from `Fold.fold_agree_iff` — which says
+  `foldPair f y = foldPair c y` iff `f` and `c` agree at **both** points of the
+  antipodal fibre over `y` — and writing `a_y ∈ {0,1,2}` for the agreements in
+  that fibre, the summand `1 + [a_y = 2] − a_y` is `1, 0, 0` for
+  `a_y = 0, 1, 2`. So
+
+  ```text
+     BulkHamiltonian D hv f c = #{y : f and c disagree at BOTH points of the fibre over y}
+  ```
+
+  and `BulkHamiltonian = 0` iff **every antipodal fibre contains at least one
+  agreement** — the opposite of the original sketch. The corrected statement is
+  now in `Bulk.lean`'s docstring as the precise open item.
+* **`Vacuum.lean` overstated its own subtlety.** It claimed the proof needs
+  `Crystal.lean`'s "`r = 0` is not used" remark in order to drop `IsPTE`'s
+  `card_eq` field at the degenerate pair `(M, ∅)`. It does not. The proof calls
+  the **public** `Proxigap.Domain.pte_index_biUnion` directly, whose hypotheses
+  are `hL, hA, hB, hdisj, hζ, hpow`; `IsPTE` never appears on this path, so
+  there is no `card_eq` to discharge or argue away. Verified at the proof level,
+  not the docstring level, as instructed.
+
+### What was fixed (refactor)
+
+The two lemmas copied out of `Crystal.lean`'s `private` block
+(`log_succ_le_v`, `image_biUnion'`) were **byte-identical** in body to the
+originals. Per the engineering call, the duplicates are deleted and the
+originals are now non-`private` in `Crystal.lean`:
+`Proxigap.Domain.image_biUnion'` and `Proxigap.Domain.Smooth.log_succ_le_v`.
+`Vacuum.lean` imports them. Root build stays green; no drift surface remains.
+
+### What was verified
+
+* `lake build Proxigap.univ.Hamiltonian Proxigap.univ.Vacuum
+  Proxigap.univ.Dynamics Proxigap.univ.Bulk` — clean, and then the whole root
+  `lake build` — clean at 3380 jobs.
+* Zero `sorry` and zero `native_decide` in the directory (the only occurrences
+  of either string are the docstrings claiming their absence).
+* `#print axioms` on all twelve public declarations plus the two
+  newly-public `Crystal` lemmas: `[propext, Classical.choice, Quot.sound]`
+  throughout, and `VanishesUpTo` / `vanishesUpTo_empty` need only
+  `[propext, Quot.sound]`.
+* **`Bulk.bulkHamiltonian_add_agr_eq`'s ℕ-subtraction claim checks out.**
+  `BulkHamiltonian := (n/2 + |Both|) − agr` and
+  `Fold.card_agr_le_add_card_both` is exactly `agr ≤ n/2 + |Both|`, so the
+  subtraction cannot truncate and `omega` closes the conservation law from that
+  single hypothesis. The docstring's "that is exactly what this theorem checks"
+  is accurate.
+
+### What remains open
+
+1. **`Bulk.lean`'s zero-locus `iff`** — now stated correctly (above), still not
+   formalized. It needs the fibre partition of `univ : Finset ↥D.pts` along
+   `x ↦ x²` (`Finset.card_eq_sum_card_fiberwise`, with `card_fibre_powImage`
+   giving fibre size `2`) plus a three-case split per fibre. Moderate, not one
+   line; deliberately not sketched a second time without proving it.
+2. **`Vacuum.lean` at characteristic `p`** — open, and correctly labelled as
+   the repository's standing question rather than a gap in this directory.
+3. **The `ℂ` perimeter.** `Hamiltonian.lean` and `Vacuum.lean` use `ℂ`, so this
+   directory is now the fifth and sixth `ℂ`-using module set in the repo. The
+   quarantine invariant checked by `corpus/lint_analysis_quarantine.py` is
+   scoped to `Proxigap/Domain/` and is unaffected (still clean), but `univ/` is
+   **outside the checked perimeter**. Extending the lint to cover `univ/` with
+   its own allowlist is a small, worthwhile follow-up and was not done here to
+   avoid silently widening a stated invariant during a review.
+4. **Naming.** Left lowercase `Proxigap/univ/` as instructed. Mechanical rename
+   to `Proxigap/Univ/` remains available and remains not worth churn.
+
+### One editorial note
+
+The directory's own honesty about its build status is the reason this review was
+cheap: the caveat pointed straight at the two things that needed checking. The
+docstrings' `[proved]` claims turned out to be true of the *theorems* and false
+of two *sketches* — which is the failure mode to expect from hand-assembly, and
+an argument for keeping prose claims about unproved statements as short as the
+proved ones are precise.

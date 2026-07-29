@@ -65,13 +65,13 @@ variable {F : Type*} [Field F] [DecidableEq F] [CharZero F]
 
 /-- **The vacuum classification, in characteristic zero.** Vanishing of the
 first `q` power sums of `M` forces `M` to be a union of `μ_{d₀(q)}`-cosets —
-the converse of `vanishesUpTo_of_biUnion_block` above, and (up to dropping
-the unused `card_eq` field) the same theorem as
-`Proxigap.Domain.Crystal.Smooth.pte_eq_biUnion_block`, run at the degenerate
-"PTE pair" `(M, ∅)`. Reproved directly (rather than instantiated at `∅`)
-because `IsPTE`'s `card_eq : A.card = B.card` field cannot be discharged at
-`B = ∅` for nonempty `M` — exactly the corpus's own observation that this
-field is dead weight for this theorem. -/
+the converse of `vanishesUpTo_of_biUnion_block` above, and the same theorem as
+`Proxigap.Domain.Crystal.Smooth.pte_eq_biUnion_block` run at the degenerate
+"PTE pair" `(M, ∅)` — but routed through that theorem's `IsPTE`-free core
+`Proxigap.Domain.pte_index_biUnion`, which takes the dyadic power-sum
+equalities directly and never mentions `IsPTE` or its `card_eq` field.  (An
+earlier draft of this docstring claimed the detour was needed to *drop*
+`card_eq`; reviewed 2026-07-29 — there is no `card_eq` on this path to drop.) -/
 theorem exists_biUnion_block_of_vanishesUpTo (D : Smooth F) {q : ℕ} (hq : 0 < q)
     (hEn : d0 q ≤ D.n) {M : Finset F} (hM : M ⊆ D.pts) (hvanish : VanishesUpTo q M) :
     ∃ S : Finset ℕ, (∀ s ∈ S, s < D.blockCount (d0 q)) ∧
