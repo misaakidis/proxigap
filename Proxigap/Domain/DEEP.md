@@ -848,3 +848,70 @@ already running. The affine/VOA seeds thus convert the S/T test from
 "does modularity hold?" into the correctly-posed "which Weil-isotypic
 components carry the counting?" — with the metaplectic anomaly of 2-power
 domains as a first-class measurable.*
+
+## Latent heat, band structure, and the Dirac sea (2026-07-29, post-R13)
+
+*Seeds: latent heat, density of states (second pass, now with R13 in
+hand), Dirac equation. The middle one converts the new top-of-surface
+question into a named problem with a candidate route and a priced
+obstruction — handed to the reasoner as the next round.*
+
+**(1) The transition at the wall is FIRST-ORDER, the sliver is its latent
+heat, and d0 is the critical nucleus.** The histogram is bimodal with a
+gap — gas continuum plus isolated crystal atom, nothing between (no
+glass) — which is the signature of phase COEXISTENCE, i.e. a first-order
+transition. The occupancy window [THM: one grid step wide] says the
+order parameter jumps within a single radius step: a discontinuity at the
+model's resolution. The jump in log-count across the wall between the
+exact crystal ceiling (2^123.17) and the budget (2^128) is the entropy
+released at coexistence: **the 4.83-bit sliver = the latent heat.** And
+first-order transitions proceed by nucleation: droplets below the
+critical size shrink. Our rigidity floor — no moves below d0(q), the join
+threshold d0 ≤ 2q — IS the nucleation barrier, with d0 the critical
+droplet. That is why the transition is abrupt rather than continuous:
+sub-d0 fluctuations cannot grow. [Naming, but exact at every joint.]
+
+**(2) DOS second pass: the fibre has a BAND STRUCTURE, δ* is the band
+edge, and the 179.7-bit question is a Lifshitz-tail bound.** R13 makes
+the move-spectrum explicit: block moves form the discrete band (counts
+C(B−1,j), lattice spectrum), sporadic moves form a band whose DOS has
+exponential rate n·H₂(δ) − q·log₂p — and the collapse criterion A < 1 is
+precisely "the sporadic band is EMPTY": a spectral gap. Below capacity
+the object is an insulator (rigidity = empty conduction band); above, a
+conductor (gas); δ* is the band edge / metal–insulator transition —
+derived a third time by R13 as exactly this condition. The remaining
+one-dimensional question — no single m̄-set anchors more than 2^179.7×
+the mean sporadic count — is then a RARE-REGION question at the band
+edge: in disordered-systems language, a **Lifshitz-tail bound** (atypical
+environments creating states below the edge). Candidate route, priced
+honestly: the anchored sporadic count Λ_sp(M) is a function of the m̄-set
+M with mean 2^−56.5; concentration via bounded differences (McDiarmid)
+would need Lipschitz constant c < ~2^103 per element swap to survive the
+2^20-bit union over all M — but the WORST-CASE swap can touch up to the
+number of sporadic pairs through a point, which the global count
+(2^613357 pairs) does not bound usefully: plain McDiarmid dies exactly
+where every mean-computer died (mode 8's shadow). The rescue candidate is
+the repo's own Theorem P (`formula11_W_bound`: partners(U) ≤ 4(F_U − 1)) —
+a LOCAL, almost-sure bound of exactly the needed shape, proven once
+already in the W-track. Whether Theorem P's mechanism extends from
+W-pairs to anchored PTE_q pairs is the sharpest open technical question
+the program now has; self-bounding/Talagrand inequalities (which need
+only local control on the positive part) are the right tools if it does.
+[Handed to the reasoner as the next derivation round.]
+
+**(3) Dirac: the half-filled code is the Dirac sea, duality is charge
+conjugation, and the fold recursion is a spinor decomposition.** Exact
+correspondences: k = n/2 half-filling means codeword supports are
+excitations of a filled Fermi sea; the complement symmetry
+Λ_max(m,w) = Λ_max(n−m,w) [THM, MILE.DUALITY] is particle–hole/charge
+conjugation, exactly. The fold x ↦ x² is a Klein–Gordon-type squaring,
+and `card_fiber_fold_recursion`'s bilinear split over (M ∩ D₁,
+ζ⁻¹·(M ∖ D₁)) is literally a two-component chirality decomposition — the
+fold tower is an iterated square root, which is the Dirac construction.
+The checkable nugget this suggests: define the finite Dirac operator as
+the odd/even grading on the fold recursion and compute its INDEX
+(dim ker even − dim ker odd) on syndrome space at small n — if the
+crystal atoms are its zero modes (harmonic spinors), the index is the
+finite Atiyah–Singer invariant that DEEP's candidate 3 predicted ("the
+index would be the theta-constant of the bundle stratification"), and it
+is a builder-sized computation. [Queued behind the S/T job; not started.]
