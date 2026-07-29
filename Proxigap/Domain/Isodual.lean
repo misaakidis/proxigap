@@ -199,6 +199,41 @@ def convPairing (inv : ↥L → ↥L) (u v : ↥L → F) : F := ∑ x : ↥L, u 
 def convDualCode (inv : ↥L → ↥L) (C : Set (↥L → F)) : Set (↥L → F) :=
   {v | ∀ u ∈ C, convPairing inv u v = 0}
 
+/-! ## 0b. R28 — a nowhere-zero twist is a Hamming isometry
+
+`twistCode χ` is a *monomial* map when `χ` never vanishes, so it moves no
+coordinate off zero and none onto it.  This is the only metric input R28 needs,
+and it is two lines. -/
+
+section MonomialIsometry
+
+variable [DecidableEq F]
+
+/-- **A NOWHERE-ZERO TWIST PRESERVES HAMMING WEIGHT.**  Multiplying coordinate
+`x` by the unit `χ x` neither creates nor destroys a zero. -/
+theorem hammingNorm_twistCode {χ : ↥L → F} (hχ : ∀ x, χ x ≠ 0) (c : ↥L → F) :
+    hammingNorm (fun x => χ x * c x) = hammingNorm c := by
+  simp only [hammingNorm]
+  congr 1
+  refine Finset.filter_congr fun x _ => ?_
+  simp [mul_ne_zero_iff, hχ x]
+
+/-- **THE WEIGHT STRATA TRANSPORT.**  The weight-`w` words of `χ · C` are exactly
+the twists of the weight-`w` words of `C`.  Since the twist is a bijection, `C`
+and `χ · C` have the *same weight enumerator*, coefficient by coefficient. -/
+theorem twistCode_weight_stratum {χ : ↥L → F} (hχ : ∀ x, χ x ≠ 0)
+    (C : Set (↥L → F)) (w : ℕ) :
+    {c ∈ twistCode χ C | hammingNorm c = w}
+      = (fun c => fun x => χ x * c x) '' {c ∈ C | hammingNorm c = w} := by
+  ext f
+  constructor
+  · rintro ⟨⟨c, hc, rfl⟩, hw⟩
+    exact ⟨c, ⟨hc, by rwa [hammingNorm_twistCode hχ] at hw⟩, rfl⟩
+  · rintro ⟨c, ⟨hc, hw⟩, rfl⟩
+    exact ⟨⟨c, hc, rfl⟩, by rw [hammingNorm_twistCode hχ]; exact hw⟩
+
+end MonomialIsometry
+
 end Proxigap
 
 namespace Proxigap.Domain
@@ -622,6 +657,27 @@ theorem conv_isodual_half (hv : 1 ≤ D.v) :
       _ ≤ 2 ^ D.v := Nat.pow_le_pow_right (by norm_num) hv
   have h := D.conv_dual_RSCode (k := D.n / 2) (by omega) (by omega)
   rwa [show D.n - D.n / 2 = D.n / 2 by omega] at h
+
+/-- **R28 — THE RATE-½ WEIGHT ENUMERATOR EQUALS ITS DUAL'S, VERBATIM.**
+
+`isodual_half` says `RS[n/2]^⊥ = x · RS[n/2]`, and `twistCode_weight_stratum`
+says a nowhere-zero twist is a Hamming isometry.  Together: for every weight `w`
+the dual's weight-`w` stratum is the bijective image of the code's, so the two
+weight enumerators are **equal term by term**.
+
+The point R28 makes is what is *not* used: the code is **not** self-dual —
+`isodual_half` is an equality only *after* the coordinate twist, and this module
+computes elsewhere (`§4`) that the untwisted equality fails.  The MacWilliams
+fixed-point property holds here for the **monomial** reason — the twist is a
+weight-preserving bijection — not the metric one.  That is R28's collapse:
+monomial isoduality is as good as self-duality for every weight-enumerator
+statement, while being strictly weaker as a code equality. -/
+theorem weightEnum_dual_eq_self (hv : 1 ≤ D.v) (w : ℕ) :
+    {c ∈ Proxigap.dualCode (Proxigap.RSCode F D.pts (D.n / 2)) | hammingNorm c = w}
+      = (fun c => fun x => Proxigap.coordChar x * c x) ''
+          {c ∈ Proxigap.RSCode F D.pts (D.n / 2) | hammingNorm c = w} := by
+  rw [D.isodual_half hv]
+  exact Proxigap.twistCode_weight_stratum (fun x => D.ne_zero_of_mem x.2) _ w
 
 end Smooth
 

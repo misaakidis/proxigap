@@ -464,4 +464,60 @@ end Smooth
 
 end NoCrystal
 
+/-! ## The crystal fraction is never integral
+
+`no_crystal_prize_radius` is an instance of a *universal* arithmetic fact about
+the rate-½ band, and it is worth having in that form: the pure-block branch of
+`Anchored`'s two-branch law is empty at **every** radius, not only the prize's. -/
+
+section CrystalFraction
+
+/-- **PERFECT CRYSTALLINITY IS ARITHMETICALLY IMPOSSIBLE AT EVERY RATE-½ RADIUS.**
+
+At rate `½` on the `2`-power domain `n = 2^{v+1}`, the band width at radius `j`
+is `q = n/2 − j = 2^v − j`.  For **every** `j ≥ 1` the block scale `d0 q` fails
+to divide `j`:
+
+```text
+        1 ≤ j < 2^v   ⟹   d0 (2^v − j) ∤ j
+```
+
+so `no_crystal_of_dvd` fires at every radius.  The proof is the trapped
+inequality `q < d0 q ≤ 2^v`: `d0 q = 2^{⌊log₂q⌋+1}` is a power of two, and
+`q < 2^v` pins its exponent at `≤ v`, so it divides `2^v`; were it also to divide
+`j` it would divide the difference `2^v − j = q`, and a *positive* `q` strictly
+below `d0 q` is not divisible by it.
+
+`no_crystal_prize_radius` is the case `v = 19`, `j = 520192` (`q = 4096`,
+`d0 q = 2^13`); `two_pow_thirteen_not_dvd_of_crystal_fraction` re-derives its
+arithmetic core from here. -/
+theorem crystal_fraction_never_integral {v j : ℕ} (hj : 0 < j) (hjv : j < 2 ^ v) :
+    ¬ d0 (2 ^ v - j) ∣ j := by
+  intro hdvd
+  have hqpos : 0 < 2 ^ v - j := by omega
+  have hqlt : 2 ^ v - j < 2 ^ v := by omega
+  have hlow : 2 ^ Nat.log 2 (2 ^ v - j) ≤ 2 ^ v - j := Nat.pow_log_le_self 2 hqpos.ne'
+  have hsv : Nat.log 2 (2 ^ v - j) + 1 ≤ v := by
+    by_contra hcon
+    have hle : (2 : ℕ) ^ v ≤ 2 ^ Nat.log 2 (2 ^ v - j) :=
+      Nat.pow_le_pow_right (by norm_num) (by omega)
+    omega
+  have hdn : d0 (2 ^ v - j) ∣ 2 ^ v := by rw [d0]; exact pow_dvd_pow 2 hsv
+  have hdq : d0 (2 ^ v - j) ∣ 2 ^ v - j := Nat.dvd_sub hdn hdvd
+  have h1 := Nat.le_of_dvd hqpos hdq
+  have h2 := lt_d0 (2 ^ v - j)
+  omega
+
+/-- The prize radius as the instance `v = 19`, `j = 520192`: `d0 4096 = 2^13`,
+so `Smooth.two_pow_thirteen_not_dvd` is not a numerical accident but the
+universal law evaluated. -/
+theorem two_pow_thirteen_not_dvd_of_crystal_fraction : ¬ (2 : ℕ) ^ 13 ∣ 520192 := by
+  have hlog : Nat.log 2 4096 = 12 :=
+    Nat.log_eq_of_pow_le_of_lt_pow (by norm_num) (by norm_num)
+  have hd : d0 (2 ^ 19 - 520192) = 2 ^ 13 := by norm_num [d0, hlog]
+  have h := crystal_fraction_never_integral (v := 19) (j := 520192) (by norm_num) (by norm_num)
+  rwa [hd] at h
+
+end CrystalFraction
+
 end Proxigap.Domain
