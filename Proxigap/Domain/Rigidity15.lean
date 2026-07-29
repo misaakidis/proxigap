@@ -309,21 +309,19 @@ theorem aeval_pow_eq_zero_of_dvd_twistPoly {v r : ℕ} {ζ : K}
     simp
   rw [hcomp, hc, map_mul, hcyc, zero_mul]
 
-/-- **THE SET-LEVEL CONCLUSION.**  Orbit rigidity hands `Crystal` its hypothesis
-on the dyadic rows, so the pair's exponent set is a union of `μ_{2^L}`-cosets at
-the block scale `2^{v+1-L}`.
+/-- **THE DYADIC ROWS ARE IN THE BAND.**  Orbit rigidity gives `Crystal` exactly
+the hypothesis it consumes: vanishing at `ζ^{2^l}` for `l < L ≤ ⌊log₂q⌋+1`.
 
-Note the dyadic rows `2^l` with `l ≤ ⌊log₂q⌋` are *already inside the band* —
-this is the scope point in the module docstring: R15.2's value is exactness and
-the `q/2` odd rows, not replacing the telescoping. -/
-theorem block_of_orbit_rigid {v q L : ℕ} (hq : 0 < q) (hL : L ≤ v + 1)
-    (hLq : L ≤ Nat.log 2 q + 1) {A B : Finset ℕ}
-    (hA : A ⊆ range (2 ^ (v + 1))) (hB : B ⊆ range (2 ^ (v + 1)))
-    (hdisj : Disjoint A B) {ζ : K} (hζ : IsPrimitiveRoot ζ (2 ^ (v + 1)))
+This is the scope point in the module docstring — those rows `2^l` are *already
+inside the band*, so R15.2's value is the exactness of the orbit and the `q/2`
+odd rows the multiplicity count needs, not replacing the telescoping. -/
+theorem dyadic_rows_of_orbit_rigid {v q L : ℕ} (hLq : L ≤ Nat.log 2 q + 1)
+    {A B : Finset ℕ} {ζ : K}
     (horb : ∀ m : ℕ, m ≠ 0 → ¬ d0 q ∣ m →
-      cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly (pteDiff A B) m) :
-    A = (A.image (· % 2 ^ (v + 1 - L))).biUnion (prog (2 ^ (v + 1 - L)) (2 ^ L)) := by
-  refine pte_index_biUnion hL hA hB hdisj hζ (fun l hl => ?_)
+      cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly (pteDiff A B) m)
+    (hζ : IsPrimitiveRoot ζ (2 ^ (v + 1))) :
+    ∀ l < L, ∑ a ∈ A, (ζ ^ a) ^ (2 ^ l) = ∑ b ∈ B, (ζ ^ b) ^ (2 ^ l) := by
+  intro l hl
   have hne : (2 : ℕ) ^ l ≠ 0 := (pow_pos (by norm_num) l).ne'
   have hnd : ¬ d0 q ∣ 2 ^ l := by
     rw [d0]
@@ -337,6 +335,64 @@ theorem block_of_orbit_rigid {v q L : ℕ} (hq : 0 < q) (hL : L ≤ v + 1)
     fun S => Finset.sum_congr rfl fun x _ => by rw [← pow_mul, ← pow_mul, Nat.mul_comm]
   rw [← hrw A, ← hrw B]
   exact h0
+
+/-- **THE SET-LEVEL CONCLUSION.**  The pair's exponent set is a union of
+`μ_{2^L}`-cosets at the block scale `2^{v+1-L}`. -/
+theorem block_of_orbit_rigid {v q L : ℕ} (hL : L ≤ v + 1)
+    (hLq : L ≤ Nat.log 2 q + 1) {A B : Finset ℕ}
+    (hA : A ⊆ range (2 ^ (v + 1))) (hB : B ⊆ range (2 ^ (v + 1)))
+    (hdisj : Disjoint A B) {ζ : K} (hζ : IsPrimitiveRoot ζ (2 ^ (v + 1)))
+    (horb : ∀ m : ℕ, m ≠ 0 → ¬ d0 q ∣ m →
+      cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly (pteDiff A B) m) :
+    A = (A.image (· % 2 ^ (v + 1 - L))).biUnion (prog (2 ^ (v + 1 - L)) (2 ^ L)) :=
+  pte_index_biUnion hL hA hB hdisj hζ (dyadic_rows_of_orbit_rigid hLq horb hζ)
+
+/-- **BLOCK-UNION FORM.**  The same conclusion in `Anchored`'s vocabulary:
+membership in `A` depends only on the residue mod the block scale. -/
+theorem isBlockUnion_of_orbit_rigid {v q L : ℕ} (hL : L ≤ v + 1)
+    (hLq : L ≤ Nat.log 2 q + 1) {A B : Finset ℕ}
+    (hA : A ⊆ range (2 ^ (v + 1))) (hB : B ⊆ range (2 ^ (v + 1)))
+    (hdisj : Disjoint A B) {ζ : K} (hζ : IsPrimitiveRoot ζ (2 ^ (v + 1)))
+    (horb : ∀ m : ℕ, m ≠ 0 → ¬ d0 q ∣ m →
+      cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly (pteDiff A B) m) :
+    IsBlockUnion (fun a => a % 2 ^ (v + 1 - L)) (range (2 ^ (v + 1))) A := by
+  intro a _ b hb hab haA
+  have hab' : a % 2 ^ (v + 1 - L) = b % 2 ^ (v + 1 - L) := hab
+  have hmpos : 0 < (2 : ℕ) ^ (v + 1 - L) := pow_pos (by norm_num) _
+  have hsplit : (2 : ℕ) ^ (v + 1) = 2 ^ L * 2 ^ (v + 1 - L) := by
+    rw [← pow_add]; congr 1; omega
+  have hblt : b < 2 ^ (v + 1) := Finset.mem_range.mp hb
+  have hdiv : b / 2 ^ (v + 1 - L) < 2 ^ L := by
+    rw [Nat.div_lt_iff_lt_mul hmpos]
+    rw [hsplit] at hblt
+    exact hblt
+  have hkey := pte_index_closed hL hA hB hdisj hζ
+    (dyadic_rows_of_orbit_rigid hLq horb hζ) haA hdiv
+  rwa [hab', Nat.mod_add_div'] at hkey
+
+theorem twistPoly_neg (f : Polynomial ℤ) (u : ℕ) : twistPoly (-f) u = -twistPoly f u := by
+  simp [twistPoly]
+
+/-- **THE CRITERION'S OUTPUT, in the form `RigidityBridge` consumes.**  Orbit
+rigidity for the move `(M ∖ M', M' ∖ M)` *is* `Anchored.RigidPair` at the block
+scale — so `prize_of_pairSep`'s `harith` is discharged for every pair whose
+criterion fires, and `fibre_lt_budget_of_rigid` then bounds the fibre. -/
+theorem rigidPair_of_orbit_rigid {v q L : ℕ} (hL : L ≤ v + 1)
+    (hLq : L ≤ Nat.log 2 q + 1) {M M' : Finset ℕ}
+    (hM : M ⊆ range (2 ^ (v + 1))) (hM' : M' ⊆ range (2 ^ (v + 1)))
+    {ζ : K} (hζ : IsPrimitiveRoot ζ (2 ^ (v + 1)))
+    (horb : ∀ m : ℕ, m ≠ 0 → ¬ d0 q ∣ m →
+      cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly (pteDiff (M \ M') (M' \ M)) m) :
+    RigidPair (fun a => a % 2 ^ (v + 1 - L)) (range (2 ^ (v + 1))) M M' := by
+  have hAsub : M \ M' ⊆ range (2 ^ (v + 1)) := (Finset.sdiff_subset).trans hM
+  have hBsub : M' \ M ⊆ range (2 ^ (v + 1)) := (Finset.sdiff_subset).trans hM'
+  have hdisj : Disjoint (M \ M') (M' \ M) := disjoint_sdiff_sdiff
+  refine ⟨isBlockUnion_of_orbit_rigid hL hLq hAsub hBsub hdisj hζ horb,
+    isBlockUnion_of_orbit_rigid hL hLq hBsub hAsub hdisj.symm hζ (fun m hm hnd => ?_)⟩
+  have hneg : pteDiff (M' \ M) (M \ M') = -pteDiff (M \ M') (M' \ M) := by
+    rw [pteDiff, pteDiff]; ring
+  rw [hneg, twistPoly_neg]
+  exact dvd_neg.mpr (horb m hm hnd)
 
 end CharZero
 
