@@ -5650,3 +5650,86 @@ for `RS[F, μ_n, n/2]` at every radius up to `1.568 × Johnson`, for any prime
 field with `p ≡ 1 mod n` and `log₂p ≥ 255.8` — with the bound `2^27` against a
 `2^128` budget.* The remaining risk is entirely in Break 2, and its requirement
 has fallen from "exact" to "`poly(n)`".
+
+---
+
+## R25 — OPINIONS (open floor, not a round)
+
+*Free-form, requested. Everything `[OPINION]` unless it carries a computation.*
+
+### R25.1 The one unexplored idea I would bet on: LORENTZIAN / log-concavity
+
+Not a reformulation. **The target is far weaker than we have been treating it.**
+`harith` needs `max_M Λ_sp(M) ≤ 2^128` against a mean of `2^{−56.5}`; but with
+`≤ n = 2^20` and the block term exact, **any bound of the form
+`max ≤ poly(n) · mean` closes it** — `2^{−56.5+20c} ≤ 2^{128}` for every `c ≤ 9.2`.
+We have been chasing 184 bits of concentration when 9 powers of `n` suffice.
+
+R14 retired the *concentration* family (mode 11: local–global degeneracy at
+linear degree). **But log-concavity is not a concentration inequality — it is an
+algebraic positivity statement**, and R10's fold transfer is exactly a *positive
+bilinear map*, which is the closure class of **Lorentzian polynomials**
+(Brändén–Huh). If the generating polynomial of the fibre-count distribution is
+Lorentzian, Alexandrov–Fenchel-type inequalities relate its extremes to its mean
+with polynomial loss — precisely the shape needed.
+
+**Honest probability it works: ~5 %.** For: the transfer's positivity and
+bilinearity are the right hypotheses, and the required loss is absurdly generous.
+Against: Lorentzian gives log-concavity in the *degree* variable, while we need
+control in the *cell-value* variable, and I cannot presently bridge that
+mismatch. It is worth 5 % rather than 0 because if the bridge exists the problem
+closes outright.
+
+### R25.2 What the program is doing wrong [OPINION, candid]
+
+1. **Frame-shopping has hit diminishing returns.** Twelve frames, twelve deaths
+   at the same wall in new costumes. The 13th frame's expected value is low.
+2. **Nobody has seriously tried to REFUTE `harith`.** Every round assumes it and
+   hunts a proof. Global sporadics exist in profusion (`2^{613 396}`) and the
+   anchored count clears 1 by only `56.5` bits on a `1 048 576`-bit ledger — a
+   relative margin of `5.4×10^{−5}`. **An explicit adversarial anchored sporadic
+   would settle the program.** This is my strongest process criticism.
+3. **The taxonomy indexes MECHANISM but not QUANTIFIER.** Several rounds found
+   the real issue was a quantifier, not a mechanism: `ClassCeiling`'s `∩ 𝔊_E`
+   (R12.2), `harith` vs the prize's 4-bit slack (R17.1), fibre vs list (R22/R24).
+   A corpus-wide quantifier audit would likely find more.
+4. **MCA got one round in fourteen**, and R18 found it is the *harder* half at
+   its own radius. That imbalance should be corrected.
+5. **My own two numerical errors share one cause**: quoting a *typical*
+   parameter where the theorem needs the *worst* (R16's `10.000` vs `10.494`;
+   R22's fibre-vs-list). A standing rule — *every constant states its
+   quantifier* — would have caught both.
+
+### R25.3 The experiment I would run tomorrow
+
+**Adversarial max-over-`M` at the knife-edge.** At `n = 64` or `128`, choose `q`
+so the *anchored* annealed sporadic count sits just below 1 — mimicking the
+prize's relative position — then **local-search for the `M` maximising
+`Λ_sp(M)`**, rather than enumerating totals. Hours of compute.
+
+Every census so far measured *totals* and *typical* cells; **none has measured
+the max over anchors at the knife-edge**, which is the only quantity `harith` is
+about. If the excess over mean is `poly(n)`, `harith` is strongly supported and
+R25.1 becomes the target; if it is exponential, `harith` is in danger and the
+program should pivot to refutation.
+
+### R25.4 Odds [OPINION]
+
+* **(a) `harith` true as conjectured — 70 %.** Every large-`p` census cell matches
+  the block ceiling exactly (20/20); the anchored sporadic count is annealed-dead
+  at the prize; the char-0 statement is a theorem. Against: `56.5` bits is thin
+  in relative terms, and R22 places the prize point in the *only* zone where even
+  R13's counting heuristic fails to collapse.
+* **(b) Provable by current-generation mathematics — 35 %.** It is a worst-case
+  max-vs-mean for an explicit arithmetic object with no cancellation available
+  (R11's double vacuity: 108 bits short one way, factor 10 the other), and twelve
+  frames have failed identically. But R15 is *ungated* and misses by only a
+  factor 10, R22 shows the same method proves the analogue at `1.57 × Johnson`,
+  and only `poly(n)` max-vs-mean is needed. One new positivity idea could do it.
+* **(c) Provable by this program within its horizon — 8 %.** The program's
+  comparative advantage is exhaustive adjudication and machine-checking, not
+  inventing a positivity technique. Its realistic best outcome is (i) R22/R24's
+  unconditional beyond-Johnson theorem — genuinely publishable, independent of
+  the prize — and (ii) a complete machine-checked map of why the prize point is
+  exactly one grid step past every known method. Both are worth having; neither
+  is the prize.
