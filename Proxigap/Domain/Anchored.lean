@@ -103,6 +103,7 @@ characteristic `p`. -/
 def RigidPair (blk : α → ι) (L M M' : Finset α) : Prop :=
   IsBlockUnion blk L (M \ M') ∧ IsBlockUnion blk L (M' \ M)
 
+omit [DecidableEq ι] in
 theorem RigidPair.symm {blk : α → ι} {L M M' : Finset α} (h : RigidPair blk L M M') :
     RigidPair blk L M' M := ⟨h.2, h.1⟩
 
@@ -168,7 +169,7 @@ theorem card_fibre_le_choose_pred {blk : α → ι} {L : Finset α} {Fib : Finse
 
 /-- Each full block contributes its whole fibre to `M`, so `j·D ≤ |M|`: the
 number of full blocks is at most `⌊m/D⌋`. -/
-theorem card_fullBlocks_mul_le {blk : α → ι} {L M : Finset α} (hM : M ⊆ L) {D : ℕ}
+theorem card_fullBlocks_mul_le {blk : α → ι} {L M : Finset α} (_hM : M ⊆ L) {D : ℕ}
     (hD : ∀ i ∈ L.image blk, (L.filter (fun a => blk a = i)).card = D) :
     (fullBlocks blk L M).card * D ≤ M.card := by
   classical
@@ -215,15 +216,16 @@ theorem card_block_fibre {d : ℕ} (hd : d ∣ D.n) (hd0 : 0 < d) :
   obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp hx
   refine Finset.mem_image.mpr ⟨j % D.blockCount d, Finset.mem_range.mpr ?_, ?_⟩
   · exact Nat.mod_lt _ (D.blockCount_pos hd hd0)
-  · rw [← pow_mul, ← pow_mul]
-    have hmul : D.blockCount d * d = D.n := D.blockCount_mul hd
-    have : D.g ^ (j % D.blockCount d * d) = D.g ^ (j * d) := by
-      have hstep : j * d = D.n * (j / D.blockCount d) + j % D.blockCount d * d := by
-        conv_lhs => rw [← Nat.div_add_mod j (D.blockCount d)]
-        rw [add_mul, ← hmul]; ring
-      rw [hstep, pow_add, pow_mul, D.pow_n, one_pow, one_mul]
-    rw [this]
+  · have hmul : D.blockCount d * d = D.n := D.blockCount_mul hd
+    have hstep : j * d = D.n * (j / D.blockCount d) + j % D.blockCount d * d := by
+      conv_lhs => rw [← Nat.div_add_mod j (D.blockCount d)]
+      rw [add_mul, ← hmul]; ring
+    calc D.g ^ (j % D.blockCount d * d)
+        = D.g ^ (j * d) := by
+          rw [hstep, pow_add, pow_mul D.g D.n (j / D.blockCount d), D.pow_n, one_pow, one_mul]
+      _ = (D.g ^ j) ^ d := pow_mul _ _ _
 
+omit [Fintype F] in
 /-- **The anchored ceiling on a smooth domain.**  Under rigidity at block scale
 `d`, every fibre has at most `C(n/d − 1, j)` members. -/
 theorem card_fibre_le_choose_blockCount {d : ℕ} (hd : d ∣ D.n) (hd0 : 0 < d)
@@ -240,12 +242,15 @@ theorem card_fibre_le_choose_blockCount {d : ℕ} (hd : d ∣ D.n) (hd0 : 0 < d)
         obtain ⟨j', hj', rfl⟩ := Finset.mem_image.mp hx
         refine Finset.mem_image.mpr ⟨j' % D.blockCount d, Finset.mem_range.mpr
           (Nat.mod_lt _ (D.blockCount_pos hd hd0)), ?_⟩
-        rw [← pow_mul, ← pow_mul]
         have hmul : D.blockCount d * d = D.n := D.blockCount_mul hd
         have hstep : j' * d = D.n * (j' / D.blockCount d) + j' % D.blockCount d * d := by
           conv_lhs => rw [← Nat.div_add_mod j' (D.blockCount d)]
           rw [add_mul, ← hmul]; ring
-        rw [hstep, pow_add, pow_mul, D.pow_n, one_pow, one_mul]
+        calc D.g ^ (j' % D.blockCount d * d)
+            = D.g ^ (j' * d) := by
+              rw [hstep, pow_add, pow_mul D.g D.n (j' / D.blockCount d), D.pow_n, one_pow,
+                one_mul]
+          _ = (D.g ^ j') ^ d := pow_mul _ _ _
       · obtain ⟨j', hj', rfl⟩ := Finset.mem_image.mp hy
         exact Finset.mem_image.mpr ⟨D.g ^ j', D.pow_mem_pts _, by rw [← pow_mul]⟩
     rw [this, D.card_powImage hd hd0]
@@ -262,8 +267,7 @@ So the entire programme is downstream of the rigidity hypothesis: if every
 same-syndrome move at the prize point is a block move at scale `d₀(4096) = 8192`,
 the list size cannot reach the budget. -/
 theorem rigidity_implies_prize {Λ : ℕ} (h : Λ ≤ Nat.choose 127 64 + 1) : Λ < 2 ^ 128 := by
-  have hpos : 1 ≤ Nat.choose 127 64 := Nat.one_le_iff_ne_zero.mpr (by
-    exact Nat.choose_ne_zero_of_le (by norm_num))
+  have hpos : 1 ≤ Nat.choose 127 64 := Nat.choose_pos (by norm_num)
   have hsliver : 2 ^ 4 * Nat.choose 127 64 < 2 ^ 128 :=
     sliver_between_four_and_five_bits.1
   have hstep : Nat.choose 127 64 + 1 ≤ 2 ^ 4 * Nat.choose 127 64 := by

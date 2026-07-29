@@ -55,6 +55,7 @@ Aggregator.  The dependency order is the mathematical order:
       │                 └── FoldRecursion  the transfer machine; the occupancy-1 window; no crystal at the prize radius  [R10.SPARSE.REGIME.EIGHTH]
       │                       └── HistogramStability  superintegrability: the fibre histogram is char-0-determined for all large p  [PAIRSEP.CERTIFICATE.THM]
       │                       └── Stationary  the crystal IS the fixed locus of the rotation on syndrome space
+      │                       └── Anchored  R12's move classification: rigidity ⟹ Λ_max ≤ C(127,64) < the budget
       │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
       │                 └── Shortened  R3's u-ladder: the route survives only at u = 0, where it is free  [MCA.REDUCES.TO.SHORTENED.LIST]
       │                       └── SubJohnson  Johnson supplies L̄ on Z(f₂): an UNCONDITIONAL mcaBadFrac bound  [MCA.REDUCES.TO.SHORTENED.LIST]
@@ -134,6 +135,7 @@ import Proxigap.Domain.Isodual
 import Proxigap.Domain.FoldRecursion
 import Proxigap.Domain.HistogramStability
 import Proxigap.Domain.Stationary
+import Proxigap.Domain.Anchored
 import Proxigap.Domain.ClusterBound
 import Proxigap.Domain.Shortened
 import Proxigap.Domain.SubJohnson
