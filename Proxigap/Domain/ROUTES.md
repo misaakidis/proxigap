@@ -9490,3 +9490,189 @@ must contain either an archimedean size input or an exact global evaluation**, w
 valuation-identity routes as a class and tells the program that the two survivors on its own
 list are the only two kinds there are.
 
+
+---
+
+## R45 (task #86) — Langlands: the content is GL(1) and already spent; the i-answer VERIFIED at three levels, CORRECTED at one (the ladder kernel carries `+√n` only, not `±√n`), and EXTENDED (the fold discards exactly where `i` lives) (2026-07-29)
+
+*Links fetched first: Wikipedia "Langlands program", plus the adele/Tate pages read for R44.
+Checked by `experiments/r45_i_and_langlands.py`.*
+
+### R45.0 Verdicts
+
+```text
+  item                                tag          verdict
+  ----------------------------------  -----------  ----------------------------------
+  Langlands for our object            [VOCAB]      it is the GL(1) case, i.e. class
+                                                   field theory, i.e. exactly what R44
+                                                   already used. Our Galois group is
+                                                   (ℤ/n)^× — abelian by construction —
+                                                   so there is no GL(n≥2) side
+  automorphic forms                   KILLED       we own the LOCAL Weil representation
+                                                   (the S/T structure) and no global
+                                                   automorphic object: being automorphic
+                                                   needs a quotient by an arithmetic
+                                                   subgroup, and a finite group's is a
+                                                   point
+  DEEP i-level (a) "i as a point"     VERIFIED     i = ζ^{n/4} ∈ μ_n and i = g^{(p−1)/4}
+                                                   in 𝔽_p; correct, and the two agree
+  DEEP i-level (b) "i = √parity"      VERIFIED     and UPGRADED to an exact eigenspace
+                                                   statement: the DFT's REAL eigenvalues
+                                                   ±√n span exactly the EVEN sector, the
+                                                   IMAGINARY ones ±i√n exactly the ODD
+  the falsifiable item                RESOLVED     no conflict — and the resolution is a
+                                                   theorem, F² = n·PARITY
+  → and one CORRECTION                CORRECTED    the ladder kernel carries `+√n` with
+                                                   MULTIPLICITY 2, not `±√n`. The banked
+                                                   R15.4 sentence is wrong
+  → and dim ker a = 2 is FORCED       [THM-shape]  by the covariance plus the classical
+                                                   multiplicities: m₀ − m₃ = 2 at every
+                                                   n ≡ 0 mod 4
+  DEEP i-level (c) "epsilon factor    VERIFIED     and SIMPLIFIED: the anomaly scalar is
+   at the place 2"                                 c = n^{3/2}·ζ₈ exactly
+  DEEP i-level (d) "no dynamical i"   EXTENDED     now with a spectral mechanism: the
+                                                   fold keeps EVEN = keeps exactly the
+                                                   REAL part of the Fourier spectrum
+```
+
+### R45.1 Langlands: GL(1), and already spent
+
+Source: *"The Langlands correspondence for GL(1, K) follows from (and is essentially
+equivalent to) class field theory"*; the general programme relates Galois representations to
+automorphic representations of reductive groups **over adeles**.
+
+> **`[VOCAB]` Our Galois group is `Gal(ℚ(ζ_n)/ℚ) ≅ (ℤ/n)^×` — **abelian by construction**,
+> because the domain is an evaluation set inside `𝔽_p^×` (R33.1's own point: an evaluation
+> code lives on an abelian group). So the Langlands content available to this object is
+> exactly the **abelian case = class field theory = Tate's thesis**, which R44 already used
+> as its engine. There is no `GL(n ≥ 2)` side to reach, and no functoriality statement to
+> make. **Zero new objects.**
+
+**And the automorphic side is empty, for a structural reason.** The corpus does own a
+Weil/metaplectic representation (R12.7's `⟨S, T⟩`, the `ℤ[ζ₈]` anomaly, the theta vectors).
+In the Langlands frame that is the **local** Weil representation.
+
+> **`[KILL]` To be *automorphic* a function must live on `G(𝔸)/G(ℚ)` or a comparable
+> arithmetic quotient. Our group is **finite**; its arithmetic quotient is a point. So the
+> theta vectors are **local** objects — lowest-weight vectors of a finite Weil representation
+> — and there is no global automorphic form anywhere in this corpus, nor can there be
+> without leaving the finite category. The metaplectic/theta language is correct and it is
+> *local*; the "automorphic" half of the seed does not apply.**
+
+### R45.2 The falsifiable item, resolved — and the resolution is a theorem
+
+DEEP owed one concrete check: the classical multiplicities of the `i^k√n` DFT eigenvalues
+against *"our measured `±√n` ladder-kernel spectrum"*. R44 measured the classical side
+(`±i√n` present with positive multiplicity at every `n ≥ 3`). The two are **consistent**, and
+the reason is one line of the corpus's own algebra:
+
+```text
+   F² = n·PARITY   ⟹   on any F-eigenvector,  λ² = n · (parity eigenvalue)
+   ⟹   λ = ±√n   ⟺   the vector is EVEN
+        λ = ±i√n  ⟺   the vector is ODD
+```
+
+> **`[EXACT]` The DFT's **real** eigenvalues span exactly the **even** sector and its
+> **imaginary** eigenvalues exactly the **odd** sector, with
+> `m(+√n) + m(−√n) = dim(even) = ⌊n/2⌋+1` and `m(+i√n) + m(−i√n) = dim(odd)` — verified at
+> every `n = 3..24`. So DEEP's level (b) slogan "`i` is the square root of parity" is not a
+> slogan: **the `i`-grading of the Fourier spectrum IS the parity grading**, and there was
+> never a conflict to resolve. The measured kernel is even, so it cannot carry a non-real
+> eigenvalue.**
+
+### R45.3 The correction, and a measurement upgraded to a theorem
+
+Two by-products, and the first is a genuine correction to a banked sentence.
+
+**(i) The banked eigenvalue claim is wrong.** R15.4's ladder-kernel round records:
+*"diagonalizing S on it hits both theorem-forced eigenvalues `±√n` exactly"*. Direct
+computation says otherwise:
+
+```text
+   n =  8 : dim ker a = 2 , max|Fv − √n·v|/|v| = 1.4e−15 , max|Fv + √n·v|/|v| = 5.7e+00
+   n = 16 : dim ker a = 2 , 3.1e−15 , 8.0e+00
+   n = 32 : dim ker a = 2 , 2.8e−15 , 1.1e+01
+   n = 64 : dim ker a = 2 , 2.0e−14 , 1.6e+01
+```
+
+> **`[CORRECTION]` Every vector of `ker a` satisfies `Fv = +√n·v` to `10^{−14}`. The ladder
+> kernel lies **entirely in the `+√n` eigenspace**, i.e. `S` acts on it as `+√n·I` with
+> multiplicity 2 — **not** as `diag(+√n, −√n)`. R15.4's sentence is corrected; every other
+> statement in that round (dim 2, S-invariance, integer-coefficient eigenvectors, the graded
+> index `2 − 0`) stands.**
+
+**(ii) And `dim ker a = 2` is forced, not measured.** The covariance is exact:
+`S a S^{−1} = −i·a` (residual `< 2.3·10^{−15}` at `n = 8,16,32`). Hence `a` maps the
+eigenspace `E_k` (eigenvalue `√n·i^k`) **into `E_{k−1}`** — a lowering operator on the
+four-fold `i`-grading. With the classical multiplicities for `n ≡ 0 mod 4`,
+`(m₀,m₁,m₂,m₃) = (n/4+1, n/4, n/4, n/4−1)`:
+
+> **`[THM-shape]` The only surjectivity defect in the cycle
+> `E_0 → E_3 → E_2 → E_1 → E_0` is at `E_0 → E_3`, of size `m₀ − m₃ = 2` — **at every
+> `n ≡ 0 mod 4`**, checked at `n = 4,8,12,16,20,24,32,64`. Therefore `dim ker a ≥ 2` is a
+> theorem and the kernel sits in `E_0`, which is *why* the eigenvalue is `+√n` and why the
+> kernel is even. The corpus's "dim ker(a) = 2, stable across n = 8, 16, 32" is upgraded
+> from a stable measurement to a **consequence of the DFT multiplicity pattern**; equality
+> (no defect elsewhere) remains measured.** For `n ≡ 2 mod 4` the defect is 1, and for odd
+> `n` it is 1 — so the `2` is specific to the 2-power case, i.e. to us.
+
+### R45.4 Levels (a), (c), (d): verified, simplified, extended
+
+**(a) `i` as a domain point — verified.** `i = ζ^{n/4}` with `ζ = g^{(p−1)/n}` gives
+`i = g^{(p−1)/4}`, and `4 ∣ n ∣ p−1`, so the two descriptions in DEEP agree and both are
+correct. Nothing to change.
+
+**(c) The epsilon-factor placement — verified and SIMPLIFIED.** The banked anomaly scalar is
+`c = n·√(n/2)·(1+i)`. Since `(1+i)/√2 = ζ₈`:
+
+> **`[EXACT, a simplification]` `c = n^{3/2}·ζ₈`, exactly.** Checked against the banked
+> magnitudes: `|c| = 64 = 16^{3/2}` at `n = 16`, and `|c| = 181.019 = 128√2 = 32^{3/2}` at
+> `n = 32`. The `ζ₈` form makes DEEP's level (c) exact: **a single 8th root of unity times
+> the self-dual scale cubed is precisely the shape of a local epsilon factor / root number**
+> — a normalised Gauss sum of prescribed absolute value times a root of unity in `ℚ(ζ₈)`,
+> which is where quadratic-character epsilon factors at the place 2 live. Level (c)'s
+> prediction is confirmed, and the constant is now in its natural form.
+
+**(d) No dynamical `i` — extended with a mechanism.** R35 proved the absence; R45 supplies
+the spectral reason:
+
+> **`[EXACT]` The fold keeps the EVEN sector (`T*T = 2·P_even`), and by §R45.2 the even
+> sector is exactly the span of the Fourier operator's **real** eigenvectors. So: **the
+> machine has no dynamical `i` because the sector its dynamics preserves is precisely the one
+> on which the Fourier operator's spectrum is real.** The absence is not an accident of the
+> heat/Schrödinger choice — it is the same fact as R40's forced chirality, seen in the
+> spectrum instead of the algebra: the fold keeps the only sector that is a function ring
+> (R40) and that sector is the only one with real Fourier eigenvalues (R45).**
+
+### R45.5 What changed
+
+```text
+   ADDED  [EXACT] the DFT's real eigenvalues span exactly the EVEN sector and its
+                  imaginary ones exactly the ODD sector (verified n = 3..24) — "i is the
+                  square root of parity" made an eigenspace identity
+   ADDED  [THM-shape] S a S^{-1} = −i·a exactly ⟹ a: E_k → E_{k−1}; with the classical
+                  multiplicities the defect m₀ − m₃ = 2 at every n ≡ 0 mod 4, so
+                  dim ker a ≥ 2 is FORCED and ker a ⊆ E_{+√n}
+   ADDED  [EXACT] c = n^{3/2}·ζ₈ — a simplification of the banked metaplectic anomaly, and
+                  exactly the shape of a local epsilon factor
+   ADDED  [EXACT] the mechanism for "no dynamical i": the fold's surviving sector is the
+                  real-eigenvalue sector of F — the spectral twin of R40's forced chirality
+   CORRECTED      R15.4: the ladder kernel carries +√n with multiplicity 2, NOT ±√n
+                  (residual 1e-14 against +√n, 1.6e+01 against −√n at n = 64)
+   VERIFIED       DEEP i-levels (a), (b), (c), (d) — all four stand, one simplified,
+                  one extended, none retracted
+   KILLED         a global automorphic side (a finite group's arithmetic quotient is a
+                  point; our Weil representation is LOCAL)
+   [VOCAB]        Langlands for this object = GL(1) = class field theory = R44's engine
+```
+
+**The finding, in one sentence.** Langlands adds no object — our Galois group is abelian by
+construction, so its content is the GL(1) case the previous round already used, and the
+metaplectic structure we own is local because a finite group has no arithmetic quotient to be
+automorphic on — but the round's real work was the `i`-audit, which comes back with all four
+levels standing, one banked sentence corrected (the ladder kernel carries `+√n` alone), one
+measurement promoted to a theorem (`dim ker a = 2` is the DFT multiplicity defect `m₀ − m₃`),
+one constant simplified to `n^{3/2}ζ₈`, and one new exact statement joining R40 to R45: **the
+fold keeps the only sector that is a function ring, and that is exactly the sector where the
+Fourier spectrum is real — which is why the machine has no `i` in its clock.**
+

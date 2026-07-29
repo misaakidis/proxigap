@@ -2719,8 +2719,27 @@ finite uncertainty principle (Donoho–Stark) says
 |supp f|·|supp f̂| ≥ n, and its EQUALITY cases are exactly the
 (translated, modulated) subgroup-coset indicators — OUR COMBS. So the
 crystal is precisely the set of minimum-uncertainty states of the finite
-world: the coherent states. (Equality case not yet in Lean — banked as a
-formalizer task; it would be the sharpest single anchor of this section.)
+world: the coherent states.
+
+> **CORRECTION (task #91, `UNCERTAINTY.EQUALITY.THM`).** The sentence above
+> is **false as stated**, and the formalization is what caught it. The
+> inequality is now a Lean theorem (`Domain.Uncertainty.uncertainty`, root
+> build green, standard axioms). But the literature equality case
+> (K. T. Smith 1990, checked before formalizing) characterizes the extremals
+> as modulated indicators of a **single coset** of a subgroup, while this
+> repository's crystal is a **union** of blocks (`Crystal.lean` /
+> `univ.Vacuum`: zero energy iff `M = S.biUnion (D.block d₀)` for an
+> *arbitrary* `S`). A union of two or more blocks is not a coset and does not
+> attain the bound: in `ZMod 8`, `A = {0,1,4,5}` (two cosets of `H = {0,4}`)
+> has `4 · 3 = 12 > 8`, while the single block `{0,4}` has `2 · 4 = 8`
+> exactly (exhaustive exact check: `experiments/uncertainty_equality_census.py`).
+> The true statement is **the single blocks are exactly the
+> minimum-uncertainty states, and the crystal is the set of their unions** —
+> minimum uncertainty characterizes the crystal's *generators*, not the
+> crystal. The anchor survives, one quantifier weaker than claimed. The
+> equality characterization itself is still not in Lean (it needs Pontryagin
+> duality for `ZMod N` plus the additive rigidity `|A − A| = |A| ⇒` coset);
+> that scope is fenced in the ledger claim.
 
 **Step 3 — Measurement IS the dynamics; the measurement problem does not
 arise. [THEOREM]** The object's only dynamical primitive is the fold — a
@@ -3296,8 +3315,11 @@ running them and surviving:
      quantum-gravity section's one designated falsifiable output.
   5. Boson generating-function factorization (#79): the bosonization
      claim's quantitative test.
-  6. Donoho–Stark equality (#91): "crystal = minimum-uncertainty
-     states" must formalize, not just cite.
+  6. Donoho–Stark equality (#91): DONE, and it **fired** — the
+     inequality is formalized (`Domain.Uncertainty`) and the equality
+     case shows "crystal = minimum-uncertainty states" is false as
+     stated (single blocks, not their unions). See the correction at
+     step 2 above and `UNCERTAINTY.EQUALITY.THM`.
 A model that keeps surviving falsifiers it designed against itself is
 being validated in the only currency mathematics accepts.
 

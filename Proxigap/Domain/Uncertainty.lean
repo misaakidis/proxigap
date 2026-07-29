@@ -128,7 +128,7 @@ theorem dft_orthogonality (a : ZMod N) :
     rw [h1] at h2
     have h3 : 𝓕 (fun _ : ZMod N => (1 : ℂ)) (-a) = 0 := by
       rw [h2]
-      simp [neg_eq_zero, ha]
+      simp [ha]
     rw [dft_apply] at h3
     calc ∑ k : ZMod N, stdAddChar (a * k)
         = ∑ k : ZMod N, stdAddChar (-(k * -a)) • (1 : ℂ) := by

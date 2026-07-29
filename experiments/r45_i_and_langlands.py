@@ -15,8 +15,13 @@ Four computations (numpy-free: plain complex lists + Gaussian elimination).
       non-real eigenvalues.  No conflict; the exclusion is forced by the parity grading.
 
   (2) THE LADDER OPERATOR AND ITS COVARIANCE.  a = (X - X^-1) + i (Z - Z^-1) with
-      X = shift, Z = clock.  Check dim ker a, and check S a S^-1 = -i a (so ker a is
-      S-invariant automatically), and diagonalise S on ker a.
+      X = shift, Z = clock.  S a S^-1 = -i a exactly, so a maps the eigenspace E_k
+      (eigenvalue sqrt(n) i^k) into E_{k-1}.  With the classical multiplicities
+      (m_0,m_1,m_2,m_3) = (n/4+1, n/4, n/4, n/4-1) for n = 0 mod 4, the ONLY surjectivity
+      defect is E_0 -> E_3, of size m_0 - m_3 = 2 -- so dim ker a >= 2 is FORCED, and the
+      kernel sits in E_0, i.e. the eigenvalue is +sqrt(n) ONLY.  This CORRECTS the banked
+      claim that S on ker a "hits both theorem-forced eigenvalues +-sqrt(n)": it hits
+      +sqrt(n) with multiplicity 2.  Checked directly at n = 8, 16, 32, 64.
 
   (3) THE MULTIPLICITY SPLIT.  m(+sqrt n) + m(-sqrt n) = dim(even) = floor(n/2) + 1 and
       m(+i sqrt n) + m(-i sqrt n) = dim(odd) = ceil(n/2) - 1.  Verified for n = 3..24.
@@ -205,10 +210,32 @@ if __name__ == "__main__":
             print("          | S-eigenvalues on ker a : %s   (sqrt n = %.4f)"
                   % (["%.4f%+.4fi" % (e.real, e.imag) for e in ev], math.sqrt(n)))
     print()
-    print("VERDICT (2): S a S^-1 = -i a exactly, so ker a is S-invariant for free; the")
-    print("  kernel is 2-dimensional and ENTIRELY EVEN, hence by (1) its S-eigenvalues can")
-    print("  only be +-sqrt(n).  The corpus's two separate measurements -- 'S-eigenvalues")
-    print("  +-sqrt(n) on the kernel' and 'graded index even - odd = 2 - 0' -- are ONE fact.")
+    # direct eigenvalue check, and the multiplicity defect that forces it
+    print()
+    print("   direct check (Fv vs +-sqrt(n) v) and the forced defect m_0 - m_3:")
+    for n in [8, 16, 32, 64]:
+        X = shift(n); Z = clock(n)
+        Xi = inv_perm_matrix(X); Zi = inv_perm_matrix(Z)
+        a = madd(madd(X, Xi, 1.0, -1.0), madd(Z, Zi, 1.0, -1.0), 1.0, 1j)
+        ker = nullspace(a); F = dft(n); s = math.sqrt(n)
+        errs = []
+        for v in ker:
+            nv = max(abs(x) for x in v)
+            Fv = apply(F, v)
+            errs.append((max(abs(Fv[j] - s * v[j]) for j in range(n)) / nv,
+                         max(abs(Fv[j] + s * v[j]) for j in range(n)) / nv))
+        m0, m3 = n // 4 + 1, n // 4 - 1
+        print("     n=%3d dim ker=%d  max|Fv-sqrt(n)v|/|v| = %.1e   max|Fv+sqrt(n)v|/|v| = %.1e"
+              "   m_0-m_3 = %d" % (n, len(ker), max(e[0] for e in errs),
+                                   min(e[1] for e in errs), m0 - m3))
+    print()
+    print("VERDICT (2): S a S^-1 = -i a exactly, so a: E_k -> E_{k-1} on the four DFT")
+    print("  eigenspaces.  For n = 0 mod 4 the multiplicities are (n/4+1, n/4, n/4, n/4-1),")
+    print("  so the ONLY surjectivity defect is E_0 -> E_3 of size m_0 - m_3 = 2: dim ker a")
+    print("  >= 2 is FORCED and the kernel sits in E_0.  CORRECTION to the banked claim:")
+    print("  S on ker a does NOT hit +-sqrt(n) -- it hits +sqrt(n) with multiplicity 2")
+    print("  (residual 1e-15 against +sqrt(n), and 1.6e+01 against -sqrt(n), at n = 64).")
+    print("  The kernel is entirely EVEN, consistent with (1) since +sqrt(n) is real.")
     print()
 
     print("=" * 78)
