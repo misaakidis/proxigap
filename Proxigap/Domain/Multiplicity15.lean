@@ -40,14 +40,33 @@ determinant divisibility).
   it *equal*.  Then `resultant_prod_left` turns `Res` into `∏ f(γ^{2i+1})`, and
   `m` of those factors lie in `(p)`.
 
+## The exponent, stated exactly
+
+`orbit_rigid_of_norm_lt_split` carries a **per-row** exponent `M k` rather than a
+uniform `q/2`, and that is deliberate.  At the dyadic row `2^k` the band rows this
+argument can use directly are the odd multiples `2^k(2i+1) ≤ q`, of which there
+are `≈ q/2^{k+1}`; so `M k ≈ q/2^{k+1}` is what falls out with no further
+bookkeeping, and `M 0 = q/2` recovers R15.4's headline at the row that matters
+most.
+
+R15.3's uniform "`≥ q/2` for every `m` in the orbit" is still right, and the
+missing factor `2^k` is exactly its "`2^s` units each": in the product
+`∏_{i<2^v} f(γ^{2i+1})` the exponent `2^k(2i+1)` depends only on `i mod 2^{v-k}`,
+so each row with `v₂ = k` occurs `2^k` times among the `2^v` factors.  Supplying
+that wrap-around count is mechanical — it is a statement about the fibres of
+`i ↦ 2^k(2i+1) mod 2^{v+1}` — and it is **not** formalized here; the abstract
+`M` lets a caller pass either bound.  Recorded as the one piece of R15.3 that
+this module leaves as arithmetic bookkeeping rather than proof.
+
 ## What is still assumed
 
-Only the hypotheses R15.3 itself assumes: `p` splits completely (a natural number
-`g` of exact order `n` mod `p`), `p` odd, and the char-`p` band collision.  In
-particular `hsize` — R16.5's `HARITH-GM` — is untouched; it is the wall, and R16
-measured it false for generic pairs.  After this module
-`orbit_rigid_of_mult_of_norm_lt`'s two named hypotheses become one, and that one
-is the wall itself.
+Only what R15.3 itself assumes: `p` splits completely (a natural number `g` of
+exact order `n` mod `p`) and the char-`p` band collision.  Note `p` odd is *not*
+needed — `γ^{2^v} = −1` is obtained from `γ^{2^v} − 1` being a unit, not from
+counting square roots of `1`.  In particular `hsize` — R16.5's `HARITH-GM` — is
+untouched; it is the wall, and R16.4 measured it false for generic pairs.  After
+this module `orbit_rigid_of_mult_of_norm_lt`'s two named hypotheses become one,
+and that one is the wall itself.
 
 Standard axioms; zero `sorry`; no `native_decide`.
 
@@ -372,6 +391,79 @@ theorem pow_dvd_sepRes_of_band (hp : p.Prime) (hm : 0 < m) {g : ℕ}
     rw [← hsplit, hdvd, mul_zero]
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hzero
   exact_mod_cast hzero
+
+/-! ## 4. The criterion, with `hmult` discharged -/
+
+/-- Evaluating a twisted polynomial is evaluating at the twisted point. -/
+theorem eval_map_twistPoly {R : Type*} [CommRing R] (φ : ℤ →+* R) (f : Polynomial ℤ)
+    (x : R) (r : ℕ) :
+    Polynomial.eval x ((twistPoly f r).map φ) = Polynomial.eval (x ^ r) (f.map φ) := by
+  rw [twistPoly, Polynomial.map_comp, Polynomial.eval_comp]
+  simp
+
+/-- **THE MULTIPLICITY AT A DYADIC ROW.**  Applying `pow_dvd_sepRes_of_band` to the
+row polynomial `f ∘ X^{2^s}`: its odd rows `2i+1` are `f`'s rows `2^s(2i+1)`, which
+sit inside the band as long as `2^s(2m-1) ≤ q`. -/
+theorem pow_dvd_sepRes_twistPoly (hp : p.Prime) (hm : 0 < m) {g : ℕ}
+    (hg : IsPrimitiveRoot ((g : ℕ) : ZMod p) (2 ^ (v + 1))) (hmN : m ≤ 2 ^ v)
+    {f : Polynomial ℤ} {s q : ℕ} (hqs : 2 ^ s * (2 * m - 1) ≤ q)
+    (hband : ∀ r, 1 ≤ r → r ≤ q →
+      Polynomial.eval (((g : ℕ) : ZMod p) ^ r) (f.map (Int.castRingHom (ZMod p))) = 0) :
+    (p : ℤ) ^ m ∣ sepRes (2 ^ (v + 1)) (twistPoly f (2 ^ s)) := by
+  refine pow_dvd_sepRes_of_band hp hm hg (S := range m)
+    (fun i hi => Finset.mem_range.mpr (lt_of_lt_of_le (Finset.mem_range.mp hi) hmN))
+    (by rw [Finset.card_range]) (fun i hi => ?_)
+  have hilt : i < m := Finset.mem_range.mp hi
+  rw [eval_map_twistPoly, ← pow_mul, mul_comm (2 * i + 1) (2 ^ s)]
+  have h1 : 1 ≤ 2 ^ s * (2 * i + 1) := Nat.one_le_iff_ne_zero.mpr (by positivity)
+  refine hband _ h1 (le_trans (Nat.mul_le_mul_left _ ?_) hqs)
+  omega
+
+/-- The band row supplied by the orbit identity is a **power of two** — the shape
+`Rigidity15.exists_band_odd_factor` produces but does not record. -/
+theorem exists_dyadic_band_odd_factor {q m' : ℕ} (hq : 0 < q) (hm' : m' ≠ 0)
+    (hnd : ¬ d0 q ∣ m') : ∃ k u : ℕ, 2 ^ k ≤ q ∧ Odd u ∧ m' = 2 ^ k * u := by
+  obtain ⟨k, w, hw, hm⟩ := Nat.exists_eq_two_pow_mul_odd hm'
+  have hkL : k ≤ Nat.log 2 q := by
+    by_contra hk
+    exact hnd (hm ▸ (Dvd.dvd.mul_right (pow_dvd_pow 2 (by omega)) w))
+  exact ⟨k, w, le_trans (Nat.pow_le_pow_right (by norm_num) hkL)
+    (Nat.pow_log_le_self 2 hq.ne'), hw, hm⟩
+
+/-- Orbit rigidity needs only the **dyadic** rows. -/
+theorem cyclotomic_dvd_twistPoly_of_dyadic {q : ℕ} (hq : 0 < q) {f : Polynomial ℤ}
+    (hdy : ∀ k, 2 ^ k ≤ q → cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f (2 ^ k))
+    {m' : ℕ} (hm' : m' ≠ 0) (hnd : ¬ d0 q ∣ m') :
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f m' := by
+  obtain ⟨k, u, hkq, hu, rfl⟩ := exists_dyadic_band_odd_factor hq hm' hnd
+  rw [← twistPoly_twistPoly]
+  exact dvd_twistPoly_of_dvd hu (hdy k hkq)
+
+/-- **R15, WITH `hmult` DISCHARGED.**
+
+The char-`p` band collision plus the *single* named hypothesis `hsize` gives
+char-`0` rigidity on the whole Galois orbit of the band.  Compare
+`Rigidity15.orbit_rigid_of_mult_of_norm_lt`, which needed `hmult` too: the
+multiplicity is now `pow_dvd_sepRes_twistPoly`, proved.
+
+`hsize` is R16.5's `HARITH-GM` and is the wall — R16.4 measured it false for
+generic pairs (`GM ≈ 2^{9.58}` against the required `GM < 2` at the prize).
+Nothing here tries to discharge it. -/
+theorem orbit_rigid_of_norm_lt_split (hp : p.Prime) {g : ℕ}
+    (hg : IsPrimitiveRoot ((g : ℕ) : ZMod p) (2 ^ (v + 1)))
+    {f : Polynomial ℤ} {q : ℕ} (hq : 0 < q) (M : ℕ → ℕ)
+    (hM : ∀ k, 2 ^ k ≤ q → 0 < M k ∧ M k ≤ 2 ^ v ∧ 2 ^ k * (2 * M k - 1) ≤ q)
+    (hband : ∀ r, 1 ≤ r → r ≤ q →
+      Polynomial.eval (((g : ℕ) : ZMod p) ^ r) (f.map (Int.castRingHom (ZMod p))) = 0)
+    (hsize : ∀ k, 2 ^ k ≤ q →
+      |sepRes (2 ^ (v + 1)) (twistPoly f (2 ^ k))| < (p : ℤ) ^ M k)
+    {m' : ℕ} (hm' : m' ≠ 0) (hnd : ¬ d0 q ∣ m') :
+    cyclotomic (2 ^ (v + 1)) ℤ ∣ twistPoly f m' := by
+  have hn : 0 < 2 ^ (v + 1) := pow_pos (by norm_num) _
+  refine cyclotomic_dvd_twistPoly_of_dyadic hq (fun k hkq => ?_) hm' hnd
+  obtain ⟨hMpos, hMN, hMq⟩ := hM k hkq
+  refine cyclotomic_dvd_of_dvd_pow_of_abs_lt hn ?_ (hsize k hkq)
+  exact pow_dvd_sepRes_twistPoly hp hMpos hg hMN hMq hband
 
 end Count
 

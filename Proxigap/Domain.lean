@@ -59,7 +59,8 @@ Aggregator.  The dependency order is the mathematical order:
       │                       └── Locality  R14.1: Σ_x D(M,x) = 2t·Λ(M) — the degeneracy that retires concentration
       │                       └── Weil  completing the square on ℤ/N + the 2-power Gauss sum in closed form
       │                       ├── RigidityBridge  p ∤ pairSep on a row ⟹ rigidity ⟹ below the budget  [R15]
-      │                       └── Rigidity15  Galois equivariance: the band's orbit IS the block complement  [R15/R16]
+      │                       ├── Rigidity15  Galois equivariance: the band's orbit IS the block complement  [R15/R16]
+      │                       └── Multiplicity15  p^m | N(x_1) via ℤ/p^m: R15.3's Galois multiplicity, proved
       │           └── ClusterBound  R3's cluster half: 0 or ≥|F|/n, never poly(n)  [MCA.LINEKERNEL.ONLY.ROUTE]
       │                 └── Shortened  R3's u-ladder: the route survives only at u = 0, where it is free  [MCA.REDUCES.TO.SHORTENED.LIST]
       │                       └── SubJohnson  Johnson supplies L̄ on Z(f₂): an UNCONDITIONAL mcaBadFrac bound  [MCA.REDUCES.TO.SHORTENED.LIST]
@@ -144,6 +145,7 @@ import Proxigap.Domain.Locality
 import Proxigap.Domain.Weil
 import Proxigap.Domain.RigidityBridge
 import Proxigap.Domain.Rigidity15
+import Proxigap.Domain.Multiplicity15
 import Proxigap.Domain.ClusterBound
 import Proxigap.Domain.Shortened
 import Proxigap.Domain.SubJohnson
