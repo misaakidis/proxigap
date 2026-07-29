@@ -1561,3 +1561,21 @@ its two breaks); the exact ceiling and its attaining family; the twelve-mode
 failure taxonomy with its costume table; `δ*_MCA = δ*_list − 1/n` as a conditional
 answer to `[680] §5`'s own open problem (R18); and the isodual enumerator collapse
 (R28). **That is a paper. The machine is its setting.**
+
+### Narrative integration (R32)
+
+Two additions to the skeleton, both about the *frame's* reality rather than the
+mathematics:
+
+* **The repo anticipated itself, twice, and that is evidence.** The pre-program
+  three-stratum spine located the past-Johnson problem in the "residue" stratum
+  before mode 12 measured that neither archimedean size nor `p`-adic valuation
+  discriminates; and the pre-program's monoprime saturation `p^{⌈w/2⌉}` is R15's
+  Galois multiplicity `⌈q/2⌉`, measured before it was proved. **Independent
+  rediscovery from opposite ends is the best available evidence that the frame is
+  tracking something real** — and it belongs in the paper as such, stated as
+  history rather than as a result.
+* **A fence the narrative must carry:** the norm-based quantitative theory is *in
+  the spirit of* GSS's deferred programme, not an execution of it — same tool,
+  different theorem. Writing "we complete their programme" would be the cheapest
+  available error.

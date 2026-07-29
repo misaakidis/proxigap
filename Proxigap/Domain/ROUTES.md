@@ -6387,3 +6387,163 @@ half-swap `A ⊔ ζB ↦ B ⊔ ζA`) is **not in the commutant**, because
 | 2c Krohn–Rhodes | `[THM-shape]`, re-description | group part collision-free, aperiodic part creates every collision — exact form of "symmetry cannot store", = R21.5 relabelled |
 | 2d Landauer | `[exact]` bookkeeping, `[VOCAB]` physics | `n` bits erased per fold, all content in the last one; GAP (iii) lands as bookkeeping |
 | 3 anti-symmetry | `[KILLED]`, measured | not `S_B`-equivariant (400/400 vs 23/400); no symmetric sector exists; grading already dead in R21.4 |
+
+---
+
+## R32 — the integration round: one exact convergence, one self-correction, four scope boundaries
+
+*Six items. **The headline is (e): the pre-program's monoprime saturation exponent
+`⌈w/2⌉` IS R15's Galois multiplicity `⌈q/2⌉` — the same theorem discovered twice
+from opposite ends, and the pre-existing sweep data confirms it SHARPLY (min = the
+prediction, exactly, in 7/7 strata, 0 violations). That also self-corrects R20.***
+
+### R32.1 (a) The GSS integral-domain obstruction — confirmed, and the options are honest
+
+GSS Appendix A Definition 1 requires an **integral domain** by name. Our syndrome
+ring is `F[X]/(X^n − 1) ≅ ∏_{μ_n} F` — a CRT **product**, which is exactly what a
+domain cannot be, and the product structure is not incidental: it *is* the
+evaluation map that defines the code. **The obstruction is confirmed exactly as
+hypothesised, and it is structural, not technical.**
+
+Honest options, both **new work rather than transcription**:
+
+1. **Work one level up, in `F[X]` itself** (a domain), carrying the ideal
+   `(X^n − 1)` as data rather than quotienting. Costs: the unification's statements
+   become statements about ideals, and the Johnson-type conclusion — which GSS
+   never derived anyway — has to be re-derived from scratch.
+2. **Extend the unification past domains** to CRT-decomposable rings. This is the
+   honest target and it is a research programme, not an import.
+
+**And the Johnson bound is not in their unification at all** — deferred to "a more
+quantitative version … using norms on the underlying rings", left unexecuted.
+
+### R32.2 (b) The norms pointer — a qualified YES, with the qualification stated
+
+`sepRes`/`pairSep` is `Res(Φ_n, ·) = N_{ℚ(ζ_n)/ℚ}(·)` — **a norm on `ℤ[ζ_n]`**, and
+R15/`Multiplicity15` is a *quantitative* theory driven by it: forced `p`-divisibility
+of a norm versus the archimedean size of that same norm.
+
+> **`[POSITIONING, qualified]`** We execute a norm-based quantitative theory on the
+> underlying ring, of the kind GSS defer — **but aimed at a different target.**
+> Their deferred programme was to obtain a *Johnson-type radius* within their
+> unification; ours obtains *rigidity mod p*. **Same tool, different theorem.** The
+> citable sentence is therefore *"a quantitative theory on the underlying ring via
+> norms, in the spirit of the programme GSS leave unexecuted"* — **not** "we
+> execute their programme". Overclaiming here would be the cheapest available
+> error and it is worth pre-empting.
+
+### R32.3 (c) The three-stratum spine anticipated mode 12 — and the convergence is sharper than either
+
+The spine: *dependence on the host prime factors into **type** (congruence data),
+**scale** (entropy data), **residue** (visible only to the arithmetic of `ℤ[ζ_n]`);
+the past-Johnson soundness problem lives entirely in the residue.*
+
+Against the R-series' two independent measurements:
+
+```text
+   R16.4 : killers are ARCHIMEDEAN-TYPICAL (killer/random GM/QM ∈ [0.994,1.036]),
+           and the archimedean estimate is tight to 4.2 % (γ/2ln2 of a 10.0 deficit)
+   R20.4 : the p-adic VALUATION profile is FLAT — 94 % all-ones on forced content
+```
+
+> **Both coarse invariants are non-discriminating.** Archimedean size does not see
+> band-killing; `p`-adic *valuation* does not see it either. **What is left is
+> exactly ideal membership — which prime above `p` contains the band ideal — and
+> that is precisely the spine's "residue" stratum.** The pre-program taxonomy
+> anticipated mode 12 by a structural route; the R-series confirmed it by two
+> measurements. **Recorded as a convergence, and it is stronger than either half:
+> the spine said *where* the problem lives, the measurements say *nothing coarser
+> works*.**
+
+### R32.4 (d) T3 vs R7.5 — one parameter, two readings, degenerate at the prize
+
+T3: the melting boundary scales `∝ 1/(fγ)` with `f = ord_n(p)`.
+R7.5: there is no nontrivial Galois action on the domain to be equivariant for.
+
+**These are the same parameter.** `f = ord_n(p)` is the order of Frobenius on
+`μ_n`, and
+
+```text
+        p ≡ 1 (mod n)   ⟺   f = ord_n(p) = 1   ⟺   Frobenius trivial on μ_n
+                        ⟺   p splits completely in ℚ(ζ_n)
+```
+
+**The prize sits at `f = 1`.** So T3 is silent there by its own caveat ("says
+nothing new about `f = 1`"), and R7.5 says the action is trivial. **No
+contradiction, and no overlap: T3 lives on the `f > 1` axis, which the prize
+instance does not occupy.** The exact scope boundary: T3 constrains soundness
+quantities *as a function of the splitting type*; the prize fixes the splitting
+type at its degenerate value, where the function is constant.
+
+### R32.5 (e) THE EXCEPTIONALS ARE R15's MULTIPLICITY — confirmed sharply, and R20 needs correcting
+
+The pre-program family `{1217, 1249, 2113, 2273, 2657}` at `n = 32, w = 4` has
+monoprime-saturated window resultants
+
+```text
+        Res(Φ_n, f_D) = ± 2^a · p^{⌈w/2⌉} .
+```
+
+R15.3 proves: for each **odd** `r ≤ q` the unit `u = r^{-1}` gives a *distinct*
+prime `σ_u(P) ∣ x_1`, so
+
+```text
+        v_p( N(x_1) )  ≥  #{odd r ≤ q}  =  ⌈q/2⌉ .
+```
+
+**`⌈w/2⌉` and `⌈q/2⌉` are the same exponent.** The pre-program *measured* it as
+"saturation"; R15 *derived* it from Galois multiplicity. And the existing
+`results_pairsep_sweep.json` confirms it — **sharply, with equality**:
+
+```text
+   q | predicted ⌈q/2⌉ | observed v_p(N(x_1)), nonzero x_1        | min | x_1 = 0 | verdict
+   1 |       1         | {1:103, 2:13, 3:4}                       |  1  |    0    | EXACT
+   2 |       1         | {1:68, 2:12}                             |  1  |    0    | EXACT
+   3 |       2         | {2:68}          ← constant               |  2  |    2    | EXACT
+   4 |       2         | {2:34, 3:6}                              |  2  |    0    | EXACT
+   5 |       3         | {3:36}          ← constant               |  3  |    4    | EXACT
+   (accidental ℓ ≡ 1 mod n)  q=1 {1:99,2:1}, q=2 {1:5}            |     |         | EXACT
+```
+
+**7/7 strata, minimum equals the prediction exactly, zero violations.** At `q = 3`
+and `q = 5` the valuation is *constant* at `⌈q/2⌉` across all 68 and all 36
+instances — the multiplicity is not merely a lower bound in practice, it is
+attained. (The `x_1 = 0` rows are exact char-0 vanishings, i.e. block pairs, where
+`v = ∞`.)
+
+> **`[CONVERGENCE, exact]` "The resultant is the sole known discriminator, and it
+> saturates at `p^{⌈w/2⌉}`" is R15's Galois-multiplicity theorem, observed before
+> it was proved.** Two independent discoveries of one object, from opposite ends —
+> and R15 *explains* the pre-program's empirical exponent. The pre-program dataset
+> should be imported into the census record as confirming data.
+
+**`[SELF-CORRECTION to R20.4]`** R20 read the designated-prime profiles
+(`(2,2,2)` at `q=3`, `(3,2,3,4,3)` at `q=5`) as *"selection, not force"*. **That is
+wrong for the leading entry: `v_p(N(x_1)) = ⌈q/2⌉` is FORCED by R15**, and the
+observed leading entries `2` and `3` are exactly `⌈3/2⌉` and `⌈5/2⌉`. R20's
+"94 % all-ones" observation stands — but only because every accidental-killer cell
+in the sweep has `q ∈ {1,2}`, where `⌈q/2⌉ = 1`. **The flatness R20 reported is the
+`q ≤ 2` special case of R15's law, not evidence against filtration.** R20's
+*conclusion* (no exploitable higher structure) is unaffected — R16.1's tightness
+argument is what carries it — but its *reasoning* is corrected here.
+
+### R32.6 (f) The tower fingerprint — available, no current consumer
+
+`ord_{2^k}(p)` in closed form, Mathlib-backed via `padicValNat.pow_two_sub_one`,
+verified `p < 10^5`. **It slots nowhere on the current frontier, and the reason is
+R32.4: the prize has `f = ord_n(p) = 1`,** so every `f`-parameterised statement is
+evaluated at its degenerate point. Not `HistogramStability` (its `p`-parameterisation
+is by size, not by order); not the phase plane (whose `L`-axis is `log₂|F|`, not an
+order). **Recorded as available; consumer to be identified if a non-split variant
+is ever studied.**
+
+### R32.7 Net
+
+| item | verdict |
+|---|---|
+| (a) GSS domain obstruction | **confirmed, structural**; two honest options, both new work |
+| (b) norms pointer | **qualified yes** — same tool, different theorem; the careful sentence is given |
+| (c) three-stratum spine | **convergence** — spine said *where*, R16/R20 say *nothing coarser works*; residue = ideal membership |
+| (d) T3 vs R7.5 | **one parameter** `f = ord_n(p)`; prize sits at `f = 1` where both are degenerate; no contradiction, no overlap |
+| (e) exceptionals | **EXACT CONVERGENCE** — `⌈w/2⌉ = ⌈q/2⌉`, confirmed sharply 7/7, and R15 explains the pre-program's measurement. **R20.4 self-corrected** |
+| (f) tower fingerprint | available, **no consumer** at `f = 1` |
