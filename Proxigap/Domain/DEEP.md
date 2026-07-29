@@ -2590,3 +2590,37 @@ One-line summary: **i is present as a point, as a grading, and as the
 ramification of the place 2 — and absent exactly where its presence would
 make the dynamics unitary; the domain keeps its i in the spectrum and the
 arithmetic, never in the clock.**
+
+---
+
+## τ = i: the mirror's fixed point — and the object's aspects (2026-07-29, orchestrator answer; verification queued to R46)
+
+**The user's question: is i related to our mirror symmetry? Candidate
+answer: i IS the mirror's fixed point, and our object is pinned there.**
+In the modular frame the mirror/duality map (S: τ → −1/τ, = T-duality
+R ↔ 1/R in the string reading, = MacWilliams in the code reading, = comb
+duality H ↔ H^⊥ in ours) has exactly one fixed point in the upper
+half-plane: **τ = i**, the elliptic point (order 2 in PSL₂(ℤ), order 4 in
+SL₂ — the same order-4 that grades the Fourier operator in "Where i
+enters" level (b)). Self-dual objects live AT the fixed point: the
+self-dual radius in string theory, unimodular lattices, and — our case —
+the rate-1/2, MacWilliams-fixed, isodual object (weightEnum_dual_eq_self,
+Isodual.lean). So the two i-facts join: i grades the duality operator
+(S⁴ = 1) AND marks the point of moduli space where the duality holds our
+object fixed. What plays τ for a finite code (enumerator evaluation
+point? Gauss-phase?) is the precise question R46 must settle before this
+is banked. The fold's candidate modular name: τ → 2τ (index-2 isogeny),
+making the fold tower an isogeny ladder and the S/T modular-relations
+test (still pending its corrected-τ re-run) the natural falsifier.
+
+**Program reframing (user):** the holographic machine is ONE aspect of
+the object, which acts across dimensions and transitions. Current aspect
+inventory, each with its exact anchor: crystal/code (Anchored, census);
+stabilizer state (Stabilizer.lean); boson vacuum (univ/Vacuum, char-0
+theorem); holographic machine (fold tower, Bulk.lean, the 13-shell
+column); thermodynamic phase (one-boundary diagram, Model B); adelic
+fragment at places {2, p} (R44, pending); modular/theta object at τ = i
+(R46, pending). The machine aspect is the RADIAL story (transitions);
+the modular aspect is the story ACROSS dimensions (moduli). One object,
+many shadows — the standing question for every new aspect: what exact
+statement does it add that the others cannot see?
