@@ -4261,3 +4261,177 @@ vectors, repairing the S/T round's isotypic negative (raw crystal atoms
 are NOT in ker(a); confirmed honest negative). Graded index probe:
 dim ker even − odd = 2 − 0 = 2, stable across n = 8, 16, 32, reported as
 a literal probe (a is not chiral in the parity splitting).
+
+---
+
+## R16 — the factor 10 is a WALL, and it is a new kind: the estimate is TIGHT
+
+*Verdict on R15's residual. Script: `experiments/r16_flatness_audit.py`.
+**Mode 12: tight-estimate wall.** The route does not fail because a bound is
+lossy; it fails because the object is genuinely that large. Total slack available
+from improving every archimedean estimate in the argument: `γ/(2 ln 2) = 0.4164`
+bits out of a deficit of `10.0000`.*
+
+### R16.1 Angle 1 — `q/2` is tight, mechanism-internally [VERIFIED]
+
+The orchestrator's sketch is correct. `v_{σ_u(P)}(x_1) ≥ 2` would need two band
+pairs `(r,u) ≠ (r',u')` with `ur ≡ u'r' ≡ 1` and `σ_u(P) = σ_{u'}(P)`; complete
+splitting makes `u ↦ σ_u(P)` injective, so `u = u'` and then `r = r'`. **Forced
+content is exactly "≥ 1 at each of `q/2` distinct primes", total `v_p(N(x_1)) ≥
+q/2`, and no recount improves it.**
+
+**The Newton/`e_j` loophole is real but points the wrong way.** Since
+`char > q`, `p_r(A) ≡ p_r(B) (mod P)` for `r ≤ q` does give
+`y_j := e_j(A) − e_j(B) ≡ 0 (mod P)` for `j ≤ q` — genuinely new elements of `P`.
+But (i) `|y_j| ≤ C(t,j)`, up to `2^t = 2^{262128}` — archimedeanly catastrophic
+versus `|x_r| ≤ 2t`; and (ii) the equivariance breaks type:
+`σ_u(e_j(A)) = e_j(A^u)` moves the **pair**, not the row, so the row-permutation
+multiplicity argument has no analogue and there is no `q/2` to collect. Products
+`Π_r x_r` scale both sides identically (`N(Πx_r) = ΠN(x_r)`), hence are
+scale-invariant. **No recount closes the gap.**
+
+### R16.2 Angle 2 — relative norms strictly LOSE `½log₂k`; no shell loophole [computed]
+
+For `U' ≤ (ℤ/n)^×` of index `k`, the forced valuation is
+`#{r odd ≤ q : r ∈ U'}` and the size bound is
+`Π_{u∈U'}|x_u| ≤ ((n·2t)/|U'|)^{|U'|/2}` — the restricted `ℓ²` mass cannot be
+assumed to be a proportional share, so only the *global* Parseval total is
+available. With `|U'| = φ(n)/k` and a proportional row share:
+
+```text
+        ratio  =  1 + ½log₂ t + ½log₂ k          (k = 1 recovers R15's 10.000)
+```
+
+**Strictly worse for every `k > 1`.** The shell loophole was checked explicitly:
+`U' = squares = {u ≡ 1 mod 8}` (index 2) contains only `q/8` of the band's odd
+rows, not `q/4` — *worse* than proportional; `U' = {±1 mod 8}` is exactly
+proportional and pays `½log₂2`, giving `10.5`. The `2^{11−s}·2^s = 2^{11}`
+per-shell count is index-invariant, so no shell weighting moves the ratio.
+
+### R16.3 Angle 3 — the flatness reformulation is exact, and it is SELF-DEFEATING [WALL]
+
+The criterion is exactly a statement about the geometric mean
+`GM := (Π_{m odd}|x_m|)^{1/φ(n)} = |N(x_1)|^{1/φ(n)}`:
+
+```text
+        R15 closes  ⟺  GM^{φ(n)} < p^{q/2}  ⟺  GM < p^{(q/2)/φ(n)} = 2^{2^19/2^19} = 2 .
+```
+
+The threshold is **exactly 2**, and it is exactly `2` because of the prize's own
+knife-edge `q·log₂|F| = n` — the orchestrator's reading of this is right.
+
+**But the hypothesis forces the opposite side of the same threshold.** If
+`P | x_r` on the band and `x_1 ≠ 0`, then `|N(x_1)| ≥ p^{q/2}`, i.e. `GM ≥ 2`.
+So the argument proves
+
+```text
+        either  x_1 = 0  (rigid)   or   GM ≥ 2 ,
+```
+
+which is precisely what divisibility says and nothing more. **The dichotomy is a
+tautology; every gram of content sits in the a-priori archimedean upper bound
+`GM ≤ 2√t`.** The product formula adds nothing — `Π_v |x_1|_v = 1` with the
+finite part `≤ p^{−q/2}` *is* the norm inequality, restated.
+
+> **Consequence, and it is the honest downgrade of R15:** R15 protects only pairs
+> whose spectrum is *extremely peaky* (`GM < 2` against a typical `GM ≈ 2^{9.6}`).
+> It cannot reach the generic pair, and `p`-adic band-killing pushes a pair
+> **into** the unreachable region, never out of it.
+
+**BBMST is a red herring here.** The flat-Littlewood theorem says flat `±1`
+polynomials exist; R15 would need killers to be **anti**-flat. Existence of flat
+polynomials neither helps nor hurts — the question is the *typical* profile of
+killers, which is angle 4.
+
+### R16.4 Angle 4 — the data: killers are archimedean-TYPICAL [MEASURED, decisive]
+
+`GM` and `QM = √(2t)·√2` computed over all odd `m` for every extra-prime witness,
+against 200 random disjoint pairs of the same `(n,t)`:
+
+```text
+ cell        n   q  t | killers GM/QM | random GM/QM | killer/random | #killers
+ v5_q1_t2   32   1  2 |    0.8233     |    0.7949    |    1.036      |   4
+ v5_q2_t4   32   2  4 |    0.7884     |    0.7834    |    1.006      |   2
+ v6_q1_t2   64   1  2 |    0.8022     |    0.7900    |    1.016      |  40
+ v6_q2_t4   64   2  4 |    0.7690     |    0.7736    |    0.994      |   3
+ v7_q1_t2  128   1  2 |    0.7746     |    0.7763    |    0.998      |  40
+```
+
+> **Killers are spectrally indistinguishable from random pairs**: the
+> killer/random ratio lies in `[0.994, 1.036]` across every cell, i.e. inside
+> sampling noise. **The archimedean lens does not see band-killing.** If killers
+> had been systematically peaky, R15's mechanism would have been pointing at
+> something real; they are not.
+
+And the random baseline converges to the classical random-polynomial Mahler
+constant:
+
+```text
+   n =  32   64   128   256   512      →   e^{−γ/2} = 0.74931
+ GM/QM 0.789 0.765 0.752 0.746 0.753
+```
+
+**The deficit bookkeeping is therefore exact:**
+
+```text
+      AM–GM/Parseval bound   1 + ½log₂ t                = 10.0000
+      true GM (e^{−γ/2} correction)                      =  9.5836
+      SLACK IN THE ESTIMATE = γ/(2 ln 2)                 =  0.4164   (4.2 %)
+      required                                           =  1
+```
+
+> **Mode 12, named: the tight-estimate wall.** Improving *every* archimedean step
+> in R15 — replacing AM–GM by the exact Mahler asymptotic — recovers `0.4164` of
+> a `10.0000` deficit. The route does not fail through a lossy inequality; it
+> fails because `|N(x_1)|` really is that big. **This is the first obstruction in
+> the program where the estimate is provably within 4 % of the truth**, and it is
+> categorically different from modes 1–7 (cancellation), 8 (support), and 11
+> (degree), all of which were slack in principle.
+
+### R16.5 The surviving statement, and it is the sharpest known form
+
+R15 + R16 reduce `harith` to exactly one sentence, with every reduction step
+ungated (R15.5):
+
+> **[HARITH-GM, open]** *Let `(A,B)` be a non-block disjoint pair in `μ_n`,
+> `|A|=|B|=t`, and let `P` be a prime of `ℤ[ζ_n]` above `p ≡ 1 mod n` dividing
+> `x_r = c(ζ^r)` for all `r ≤ q`. Then* `Π_{m odd} |c(ζ^m)| < p^{q/2}` *— i.e.
+> the pair's spectral geometric mean is below `p^{(q/2)/φ(n)}`.*
+>
+> At the prize this reads `GM < 2`, against a measured/asymptotic generic value
+> `GM ≈ 2^{9.58}`. **It is not merely unproven: R16.4 shows it is FALSE for
+> generic pairs, so any proof must first establish that killers are archimedean
+> outliers — which R16.4 measures they are not, at every scale reachable.**
+
+Lean-ready fragment (what *is* provable, and is worth having):
+
+```lean
+/-- R15's criterion, in the form the bridge consumes. -/
+theorem rigid_of_norm_lt {n q t : ℕ} (c : ZMod n → ℤ) (hc : ∀ i, c i ∈ ({-1,0,1} : Set ℤ))
+    (P : Ideal (𝓞 (CyclotomicField n ℚ))) (hsplit : …) 
+    (hband : ∀ r, 1 ≤ r → r ≤ q → (bandElt c r) ∈ P)
+    (hsize : |Algebra.norm ℤ (bandElt c 1)| < (p : ℤ) ^ (q / 2)) :
+    IsBlockPeriodic c (d0 q)
+```
+— the two inputs are R15.3's prime-multiplicity count (`q/2` distinct primes,
+`≈ 60` lines given complete splitting) and R15.2's orbit identity (`≈ 30` lines).
+**`hsize` is `HARITH-GM` and is the wall.**
+
+### R16.6 Verdict
+
+| angle | verdict | price |
+|---|---|---|
+| 1 recount `q/2` | **tight** | multiplicity is exactly 1/prime; `e_j` route costs `2^t` archimedeanly |
+| 2 relative norms | **strictly worse** | ratio `1 + ½log₂t + ½log₂k`; no shell loophole |
+| 3 flatness | **self-defeating** | hypothesis forces `GM ≥ 2`; the dichotomy is a tautology |
+| 4 data | **killers are typical** | killer/random `GM/QM ∈ [0.994,1.036]` |
+
+**R15's factor 10 is not closable by any refinement of R15.** The route is
+ungated (R15.5) and tight (R16.4) — a rare combination, and it means the failure
+is informative: **`harith` is a statement that killers are archimedean outliers,
+and every measurement says they are not.** Either the archimedean frame is the
+wrong lens for `harith` (and R13's counting frame, which *does* predict the
+killers, is the right one — 20/20 versus 0/5), or `harith` needs an input that is
+neither a size nor a count. **Recommendation: stop refining R15; the `prize_of_pairSep`
+input should be sought in the counting frame, where R13's criterion already has
+the correct predictive record and its own gate status is the open question.**

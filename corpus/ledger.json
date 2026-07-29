@@ -5105,6 +5105,31 @@
       "track": "rigidity",
       "emp_flag": true,
       "edges": []
+    },
+    "TIGHT.ESTIMATE.WALL.MODE12": {
+      "id": "TIGHT.ESTIMATE.WALL.MODE12",
+      "statement": "R15's FACTOR 10 IS A WALL OF A NEW KIND: THE ESTIMATE IS TIGHT TO 4.2%. Mode 12 named -- the tight-estimate wall. Total slack available from improving EVERY archimedean step in R15 is gamma/(2 ln 2) = 0.4164 bits out of a deficit of 10.0000. ANGLE 1 (recount q/2): TIGHT. v_{sigma_u(P)}(x_1) &gt;= 2 would need band pairs (r,u) != (r',u') with ur = u'r' = 1 and sigma_u(P) = sigma_u'(P); complete splitting makes u -&gt; sigma_u(P) injective, forcing u=u' then r=r'. Forced content is exactly 1 per prime at q/2 distinct primes and no recount improves it. The Newton/e_j loophole is REAL but points the wrong way: char &gt; q makes p_r(A) = p_r(B) mod P imply y_j := e_j(A)-e_j(B) = 0 mod P for j &lt;= q, genuinely new elements of P, but |y_j| &lt;= C(t,j) up to 2^t = 2^262128 is archimedeanly catastrophic versus |x_r| &lt;= 2t, AND the equivariance breaks type since sigma_u(e_j(A)) = e_j(A^u) moves the PAIR not the row, so the row-permutation multiplicity has no analogue. Products prod_r x_r are scale-invariant. ANGLE 2 (relative norms): STRICTLY WORSE. For U' of index k the forced valuation is #{r odd &lt;= q : r in U'} while the size bound must use the GLOBAL Parseval total (the restricted l2 mass cannot be assumed proportional), giving ratio = 1 + 0.5 log2 t + 0.5 log2 k -- strictly worse for every k &gt; 1 (10.5 at k=2, 14.0 at k=256). No shell loophole: U' = squares = {u = 1 mod 8} contains only q/8 of the band's odd rows (worse than proportional), U' = {+-1 mod 8} is exactly proportional and pays 0.5 log2 2, and the per-shell count 2^{11-s}*2^s = 2^11 is index-invariant. ANGLE 3 (flatness): EXACT BUT SELF-DEFEATING. The criterion is exactly GM &lt; p^{(q/2)/phi(n)} = 2 at the prize, where GM = (prod_{m odd}|x_m|)^{1/phi(n)} = |N(x_1)|^{1/phi(n)}, and the threshold is exactly 2 because of the knife-edge q log2|F| = n. But the HYPOTHESIS forces the opposite side of the same threshold: P | band and x_1 != 0 give |N(x_1)| &gt;= p^{q/2}, i.e. GM &gt;= 2. So the argument proves 'either x_1 = 0 or GM &gt;= 2', which is precisely what divisibility says and nothing more -- the dichotomy is a TAUTOLOGY and all content sits in the a-priori archimedean upper bound GM &lt;= 2 sqrt(t). The product formula adds nothing: prod_v |x_1|_v = 1 with finite part &lt;= p^{-q/2} IS the norm inequality restated. Consequence and honest downgrade of R15: it protects ONLY pairs with extremely peaky spectrum (GM &lt; 2 against a typical GM ~ 2^9.58), cannot reach the generic pair, and p-adic band-killing pushes a pair INTO the unreachable region, never out. BBMST flat-Littlewood is a red herring -- R15 would need killers to be ANTI-flat. ANGLE 4 (data): KILLERS ARE ARCHIMEDEAN-TYPICAL. GM/QM computed over all odd m for every extra-prime sweep witness against 200 random disjoint pairs of the same (n,t): killer/random ratio is 1.036, 1.006, 1.016, 0.994, 0.998 at cells v5_q1_t2, v5_q2_t4, v6_q1_t2, v6_q2_t4, v7_q1_t2 -- inside sampling noise at every cell. THE ARCHIMEDEAN LENS DOES NOT SEE BAND-KILLING. The random baseline converges to the classical random-polynomial Mahler constant: GM/QM = 0.789, 0.765, 0.752, 0.746, 0.753 at n = 32, 64, 128, 256, 512 versus e^{-gamma/2} = 0.74931. Hence the exact deficit bookkeeping at t* = 262128: AM-GM/Parseval bound 1 + 0.5 log2 t = 10.0000, true GM with the e^{-gamma/2} correction = 9.5836, slack = gamma/(2 ln 2) = 0.4164 (4.2%), required = 1. THE ROUTE DOES NOT FAIL THROUGH A LOSSY INEQUALITY; |N(x_1)| REALLY IS THAT BIG. This is the first obstruction in the program where the estimate is provably within 4% of the truth, categorically different from modes 1-7 (cancellation), 8 (support) and 11 (degree), all of which were slack in principle. SURVIVING STATEMENT [HARITH-GM, open]: for a non-block disjoint pair (A,B) in mu_n with |A|=|B|=t and P above p = 1 mod n dividing x_r = c(zeta^r) for all r &lt;= q, prod_{m odd}|c(zeta^m)| &lt; p^{q/2}. At the prize this reads GM &lt; 2 against a measured/asymptotic generic GM ~ 2^9.58, so it is not merely unproven -- angle 4 shows it is FALSE for generic pairs, and any proof must first establish that killers are archimedean outliers, which every measurement says they are not. RECOMMENDATION: stop refining R15; seek the prize_of_pairSep input in the COUNTING frame, where R13's criterion has the correct predictive record (20/20 versus the archimedean frame's 0/5) and its own gate status is the open question.",
+      "status": "MEASURED",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R16 — the factor 10 is a WALL",
+      "object": "RigidPair",
+      "track": "rigidity",
+      "emp_flag": true,
+      "code": [
+        "experiments/r16_flatness_audit.py"
+      ],
+      "technique": "multiplicity tightness by injectivity of u -&gt; sigma_u(P); relative-norm scaling; spectral GM/QM audit of killers vs random; random-polynomial Mahler constant e^{-gamma/2}",
+      "form": "deficit = 1 + 0.5 log2 t ; achievable slack = gamma/(2 ln 2) = 0.4164 ; required = 1",
+      "form_kind": "wall",
+      "scale": "sweep witnesses at n=32,64,128; random baseline to n=512; prize t*=262128",
+      "null": "killer/random GM/QM in [0.994,1.036] -- no archimedean signal distinguishes band-killers from random pairs",
+      "why_closed": "R15 cannot be refined: recount tight, relative norms worse, flatness self-defeating, killers archimedean-typical",
+      "edges": [
+        {
+          "to": "GALOIS.BAND.ORBIT.UNGATED",
+          "kind": "bounds"
+        }
+      ]
     }
   }
 }
