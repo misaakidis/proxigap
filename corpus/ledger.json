@@ -4927,6 +4927,28 @@
       "object": "Lambda_max",
       "track": "census",
       "edges": []
+    },
+    "SPORADIC.COLLAPSE.IS.CAPACITY": {
+      "id": "SPORADIC.COLLAPSE.IS.CAPACITY",
+      "statement": "SPORADIC PTE PAIRS OBEY A ONE-LINE ROW-SIMULTANEITY LAW, AND ITS ANCHORED FORM IS THE CAPACITY CONDITION. A sporadic (non-block) PTE pair (A,B), |A|=|B|=t disjoint in mu_n, must satisfy p_r(A)=p_r(B) for ALL q rows simultaneously; pricing each row at 1/p gives A(n,t,q,p) = C(n,t)C(n-t,t)p^{-q}, and COLLAPSE (zero sporadics) iff A &lt; 1, i.e. q*log2(p) &gt; log2[C(n,t)C(n-t,t)]. VERIFIED 20/20 against every completed census cell (checkpoint pte_pair_census_CHECKPOINT.json): the zero/nonzero dichotomy is predicted exactly in all 20, and the sporadic FRACTION by A/(A+n_block) to 3 decimals in 17/20; deviations of obs/A from 1 (range 0.63-3.32) are largest exactly where A is smallest, i.e. small-count noise, so the row constraints are effectively independent and the resultant-ideal dependence is a bounded O(1) correction. RESOLVES FRENKEL.KNEE.JOIN.NOT.RATIO: at q=t-1 the forcing count GROWS with t while candidate supply grows only like n^{2t}, so log2A = -3.38/-10.33 at (n=32,t=8,p=97/193) -&gt; ZERO, versus +9.66/+6.68 at (n=32,t=4) and +15.40/+14.16 at (n=64,t=4) -&gt; abundant. The naive norm-size story was backwards because it priced ONE row, not q-row simultaneity. The knee is NEITHER the fold-rate ratio NOR the join threshold d0(q)=2q -- the two puzzle cells have identical join structure D=d0(t-1)=t and opposite outcomes; d0 governs which t are BLOCK-realisable, the criterion governs the SPORADIC supply. CLOSED FORMS: global pi*_global = (n/q)log2(3) (trinomial peak at t=n/3); anchored (pairs a single m-set can use, A subset M, B subset M^c) pi*_anch = (n/q)H2(delta) with peak at t* = m(n-m)/n -- so anchored collapse reads q*log2|F| &gt; n*H2(delta), which IS the q-ary capacity / first-moment condition defining R5's delta_cap. THIRD INDEPENDENT DERIVATION OF delta*_C = 127/256, after R5's first moment and R12.2's d0 2-adic jump, and the first from the sporadic-partner side. PRIZE POINT: pi*_global = 405.75 &gt; 256, so global collapse FAILS and about 2^613357 sporadic PTE-4096 pairs exist in mu_{2^20} (global collapse would need |F| &gt;= 2^406, short by 150 bits); but pi*_anch = 255.98393 &lt; 256, so ANCHORED collapse HOLDS, with sum_t A_anch = 2^-56.492 (reproducing R5's -56.49 exactly) and margin 0.01607 in the exponent, a relative 6.3e-5. So 'sporadics dead for free at the prize' is TRUE anchored, FALSE globally, and dead by only 56.5 bits on a 1048576-bit ledger. CONSEQUENCE FOR THE GAS CEILING: against the exact block term C(127,63)=2^123.171 the anchored sporadic mean 2^-56.492 leaves a MEAN-LEVEL MARGIN of 179.66 bits, so R12.0's 4.83-bit total budget is consumed entirely by the block term (exact, not an estimate) while the sporadic term has 179.7 bits of headroom; the residual gap is unchanged in kind (mean versus worst-case M) but is now one-dimensional and quantitative: show no single m-set anchors more than 2^179.7 times the mean sporadic count. FALSIFIABLE: predicts v7_q2_t4 and v7_q3_t4 ABUNDANT (log2A = 30.50/27.86 and 22.49/18.54 at p=257/641, fractions &gt; 0.999); a zero or a fraction below 0.99 refutes it. First census-reachable collapse at n=128 is t=32 (p&lt;=257) or t=16 (p=641). WALL-CHECK: this is a heuristic count, not a theorem -- turning it into a bound needs a point count on the PTE variety mod p, which R11.0 (|mu_n| = 2^20 &lt;&lt; sqrt|F| = 2^128) says no character-sum technology can supply. It predicts correctly and proves nothing.",
+      "status": "MEASURED",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "R13 — the sporadic collapse criterion",
+      "object": "Lambda_max",
+      "track": "census",
+      "emp_flag": true,
+      "code": [
+        "experiments/r13_collapse_criterion.py"
+      ],
+      "technique": "row-simultaneity annealed count for sporadic PTE pairs; trinomial and binomial-product peaks; anchored vs global criterion",
+      "scale": "n=32,64,128 census cells (20 cells, p in {97,193,257,641}); prize point n=2^20, q=4096, |F|=2^256",
+      "null": "annealed model prices means only; no bound follows (R11.0 blocks the point count)",
+      "edges": [
+        {
+          "to": "FRENKEL.KNEE.JOIN.NOT.RATIO",
+          "kind": "implies"
+        }
+      ]
     }
   }
 }

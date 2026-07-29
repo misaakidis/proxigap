@@ -28,6 +28,7 @@ mindmap
         ▨ FRENKEL.KNEE.JOIN.NOT.RATIO
         ■ HISTOGRAM.STABILITY.THM
         ■ PAIRSEP.CERTIFICATE.THM
+        ▨ SPORADIC.COLLAPSE.IS.CAPACITY
     conjecture
       C1
         □ C1.RESIDUE
@@ -157,7 +158,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/Stationary.lean`, `experiments/pte_pair_census.py` | — |
+| (unclustered) | `HISTOGRAM.STABILITY.THM`, `CENSUS.GAS.VERDICT`, `FRENKEL.KNEE.JOIN.NOT.RATIO`, `PAIRSEP.CERTIFICATE.THM`, `CRYSTAL.EQ.STATIONARY.THM`, `SPORADIC.COLLAPSE.IS.CAPACITY` | `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/HistogramStability.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Stationary.lean`, `experiments/pte_pair_census.py` | `experiments/r13_collapse_criterion.py` |
 
 ### conjecture
 
