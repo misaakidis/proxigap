@@ -6712,3 +6712,317 @@ Johnson. R24's layer sum inherits the same gap (it consumed R22's
 zone). The row refactor (rowNorm/rowEnergy) makes this class of error
 typecheck-impossible going forward. Third instance of the program's
 central hygiene lesson: instantiation catches what reading does not.
+
+---
+
+## R34 — spins, frustration and molecules: one exact identification, four kills, and the reason the Guerra toolkit never transferred (2026-07-29, user seed)
+
+*Three items. **The headline candidate does NOT land as proposed — its reasoning
+is exactly backwards, and I give the falsifier. What lands instead is better: the
+frustration reading names, in one sentence, WHY the entire spin-glass toolkit
+failed to transfer, and the molecular reading produces one genuinely tight exact
+hit at the prize.***
+
+### R34.0 Summary table
+
+```text
+  item                                proposed              verdict
+  ----------------------------------  --------------------  --------------------------------
+  1a  no geometry ⟹ no frustration    mechanism             KILLED — BACKWARDS (SK is THE
+                                                            geometry-free model, maximally
+                                                            frustrated; K_128 has 341,376 △)
+  1b  RigidPair.trans' = holonomy-0   mechanism             KILLED — transitivity forgets the
+                                                            sign; SK's flip groupoid is
+                                                            transitive AND maximally frustrated
+  1c  the band system is              —                     [THM] — and it is a FOURTH NAME
+      frustration-free                                      for χ(coset) = 0
+  1d  "unfrustrated ⟹ tractable"      (not proposed —       FORECLOSED in advance: ferromagnetic
+                                       a hope to kill)      Ising Z is #P-hard; our question
+                                                            is a COUNT, not a ground state
+  2   spin as an internal DOF         adjudicate            ABSENT — but occupation IS the Ising
+                                                            spin, and block moves are KAWASAKI
+  2*  why the toolkit never           —                     [THM-shape] THE REAL MECHANISM:
+      transferred                                           no quenched coupling measure
+  3a  d0 ≤ 2q, Blakers–Massey shape   dictionary            SHAPE KILLED (binary rounding, not
+                                                            excision) — but EQUALITY at the prize
+  3b  half-defects = radicals         dictionary            [EXACT] and TIGHT BY ONE
+  3c  canonical join / bond           prediction            KILLED — 2^8184.2 resonance structures
+  3d  bond-energy additivity          prediction            KILLED — E is size-independent
+```
+
+---
+
+### R34.1 The headline candidate is backwards, and the falsifier is one line
+
+The proposal: *our crystal has no geometry (R21.3/R33: blocks freely
+interchangeable, the groupoid is `S_B`, complete-graph-shaped), frustration is
+geometric (odd/negative cycles), therefore no frustration, therefore no glass.*
+
+**The first arrow fails, and it fails in the worst possible direction.**
+
+> **`[KILLED]` The Sherrington–Kirkpatrick model IS the geometry-free model.**
+> SK is defined on the complete graph with infinite-range couplings — precisely
+> "no geometry, all pairs equivalent" — and it is the archetypal spin glass, with
+> full Parisi RSB. Finite-dimensional geometry is what makes glassiness *harder*
+> to establish (Edwards–Anderson in `d = 3` is still open in places), not what
+> causes it. **Absence of geometry is the SK hypothesis, not an obstruction to
+> glassiness.**
+
+Concretely, at our parameters `B = n/d0 = 128`, and `K_128` contains
+**341,376 triangles** — the complete graph is the most cycle-rich object on `B`
+vertices, not the least. "Complete-graph-shaped" is maximal odd-cycle content.
+
+**And `RigidPair.trans'` is not holonomy-freeness.** Naming the mechanism on each
+side:
+
+* **Frustration** is a ℤ/2-valued *cocycle* on the constraint graph: a cycle `C`
+  is frustrated iff `∏_{(i,j)∈C} sign(J_ij) = −1`. Frustration-free (Harary
+  balance) means the cocycle is a *coboundary* — gaugeable away by `s_i ↦ ε_i s_i`.
+  Frustration lives **entirely in the signs**.
+* **`RigidPair.trans'`** (`Commutant.lean` :232) says: if `M ∖ N`, `N ∖ M`,
+  `N ∖ P`, `P ∖ N` are block unions then so are `M ∖ P`, `P ∖ M`. It is
+  transitivity of a *relation*. **No value is transported along any path; there is
+  no cocycle to be trivial.**
+
+> **THE FALSIFIER, one line: the single-spin-flip groupoid of the SK model is
+> transitive** (any configuration reaches any other by flips) **and SK is
+> maximally frustrated.** Transitivity is therefore *compatible with maximal
+> frustration*, so it cannot imply its absence. Transitivity forgets the sign;
+> frustration is nothing but the sign. **`[KILLED]`**
+
+This is the round's discipline point and it is the same one as R31/R32: *name the
+operation on each side.* "Path-independence" was doing double duty for two
+different things — reachability (a relation) and holonomy (a cocycle).
+
+---
+
+### R34.2 What IS true — and it is a fourth name, not a fifth discovery
+
+Frustration-freeness has a precise definition: for `H = Σ_α H_α` with each `H_α`
+bounded below, the system is **frustration-free** iff
+`argmin H = ⋂_α argmin H_α ≠ ∅` — the ground state minimises *every local term
+simultaneously*.
+
+Take `H(M) = Σ_{r=1}^{q} |E_r(M)|²` with `E_r(M) = Σ_{a∈M} g^{ra}`. Then:
+
+> **`[THM]` The band constraint system is frustration-free, and the witness is
+> `Crystal.psum_block_eq_zero` / `Commutant.blockSum_eq_zero`: a full block has
+> vanishing band sum at EVERY row `r ≤ q < D` SEPARATELY.** The block family lies
+> in `⋂_r argmin H_r`, which is therefore nonempty and exponentially large.
+
+**The Lean proof exhibits it structurally, not just propositionally.**
+`Commutant.bandSyn_move_of_blockSum_zero` takes hypotheses
+`hPz : ∀ r : Fin q, ∑ a ∈ P, g^((r+1)·a) = 0` and `hQz` likewise, and its proof
+is `funext r; …` — **row-local, never coupling two rows.** Frustration-freeness is
+visible in the proof's shape: no row is ever traded against another.
+
+**But this is not a new face.** `Σ_{a ∈ block} χ(a) = 0` is the identity the last
+round certified under three names (closed-shell nobility = Meissner expulsion =
+syndrome inertness). Frustration-freeness is a **fourth name for the same
+identity**, and it must be booked that way.
+
+> **`[VOCAB→THM, but not new]` ONE identity, now FOUR names.** The bookkeeping
+> discipline from the condensed-matter round holds: the count of *mechanisms* did
+> not go up.
+
+**Does it upgrade no-glass from MEASURED to MECHANISM? No — and the reason is that
+the banked argument was already stronger.** `NOGLASS.DEFICIT.THIRTYTWO` establishes
+no-glass through the *overlap structure*: the crystal's overlap distribution is
+Johnson-scheme / replica-symmetric, and crystal overlaps are **not** ultrametric
+(explicit 3-subset counterexample), with ultrametricity identified as the glass
+signature. Frustration-freeness is a statement about the *constraint system*;
+"frustration-free ⟹ no RSB" is a **physics heuristic, not a theorem** — it would
+be the weaker route and the conditional one. **The proposed upgrade is declined:
+the existing route is better.** `[PLAUS]` at best for the implication;
+`[THM]` only for the frustration-free half.
+
+**A false hope, foreclosed before anyone has it.** Frustration-freeness is exactly
+what makes some hard problems easy: the random-field Ising ground state is
+computable in polynomial time by min-cut *because* the model is unfrustrated,
+while SK / 3D Edwards–Anderson ground states are NP-hard (Barahona) *because* they
+are frustrated. One might therefore hope our unfrustrated system is "easy".
+
+> **It does not transfer, and the reason is the quantifier, not the difficulty.**
+> Those results are about a **ground-state energy** (an optimisation). Our
+> quantity `Λ_max` is a **count** of configurations at fixed energy. Counting is
+> `#P`-hard even for completely unfrustrated models — the *ferromagnetic* Ising
+> partition function is `#P`-hard exactly (Jaeger–Vertigan–Welsh), notwithstanding
+> the Jerrum–Sinclair FPRAS. **Unfrustrated does not mean easy when the question
+> is counting.** Consistent with R29's "no complexity floor", and this is the
+> third time the members/moves-style quantifier shift has been the whole content.
+
+---
+
+### R34.3 Spin: absent as an internal degree of freedom, present as the occupation
+
+**The occupation IS an Ising spin.** `s_a := 2·1_M(a) − 1 ∈ {±1}` for `a ∈ μ_n`,
+with the constraint `Σ_a s_a = 2m̄ − n` fixed. So the model is not spinless; it is
+Ising with **conserved magnetisation**.
+
+> **`[EXACT]` Block moves are KAWASAKI dynamics, not Glauber.**
+> `Commutant.BlockMoveDefined` requires *one full block out AND one full block in*
+> — an exchange, conserving `|M|` exactly. The correct dynamical name is the
+> conserved-order-parameter (Kawasaki) one, at **block granularity**. This is a
+> naming fix worth having: the free energy `f(t)` is a *constrained* free energy
+> at fixed magnetisation, which is why it is a function of the move size `t` and
+> not of a field.
+
+**Is there any internal degree of freedom?** The candidate offered is the fold's
+coset label (the two halves of the split as a spin-½).
+
+> **`[KILLED]` by `Commutant.halfSwap_iff` (:335).** The half-swap
+> `A ⊔ ζB ↦ B ⊔ ζA` preserves the band syndrome **iff `E(A) = E(B)`**, because the
+> two differ by `(1 − g^r)(E_A − E_B)` and `g^r ≠ 1` on the band. **The syndrome
+> SEES the coset label.** A spin degree of freedom is one the Hamiltonian is
+> *symmetric under*; this one is measured by the observable. It is a coordinate,
+> not a spin. (Same theorem that killed the R21.4 super hazard — the fold's twist
+> is doing both jobs.)
+
+No other candidate survives either: the block index is a position label, and the
+`p`-adic valuation of R15/R20 is a grading with no symmetry attached (R31.3: no
+symmetric sector at all).
+
+> **Verdict: there is exactly one variable, the occupation, and no internal index
+> above it.**
+
+**But do NOT conclude "no spin + no geometry ⟹ clean phase diagram".** That is
+R34.1's error re-run: SK has neither an internal index nor geometry, and it is the
+glassiest model in the subject. The clean phase diagram has a different cause, and
+naming it is this item's real output:
+
+> **`[THM-shape]` THE MECHANISM: our disorder is in the BOUNDARY CONDITION, not in
+> the COUPLINGS.** The domain `μ_n`, the band `r = 1..q` and the coupling constants
+> `g^{ra}` are **fixed and identical for every instance**; the received word `y`
+> only selects *which level set* of a fixed observable we condition on. In SK the
+> Hamiltonian *itself* is drawn at random — the disorder IS the interaction.
+> Frustration requires **competing couplings**; a system with deterministic
+> couplings and one explicit global solution has none, whatever its topology.
+
+**And this is exactly why the Guerra toolkit never transferred.** The banked
+verdict (`C1_convergence_and_bounds_map.md`, `notes/mbl_eth_no_glass_transfer.md`)
+is *"NO TRANSFER: O1 no product measure, O2 McDiarmid vacuous, O3 max_z is an
+order parameter not a free energy"*, recorded as three separate obstructions.
+
+> **They are one obstruction.** Guerra–Toninelli interpolation, Ghirlanda–Guerra
+> identities, Aizenman–Lebowitz–Ruelle and the Parisi machinery all **interpolate
+> in the coupling distribution** — they deform `J` along a path and differentiate.
+> **We have no coupling distribution to deform.** "O1 no product measure" is not a
+> technical inconvenience; it is the statement that the object those methods act
+> on does not exist here. **Guerra was not the sixth costume; it was the first tool
+> with no handle.**
+
+---
+
+### R34.4 Molecules: one tight exact hit, three kills
+
+**The Blakers–Massey shape is vocabulary.** `d0 ≤ 2q` holds for every `q ≥ 1`
+(verified `q ≤ 10^5`), with equality **iff `q` is a power of two**. Mechanism check:
+
+* Blakers–Massey / excision: the connectivity of a join is `a + b + 1`, proved by
+  a homotopy-excision statement about a pushout square.
+* `d0(q) ≤ 2q`: `d0(q) = 2^{⌈log₂(q+1)⌉}` is the smallest power of two exceeding
+  `q`, and **binary rounding overshoots by at most a factor 2.**
+
+> **Different operations — one is excision, one is rounding. `[KILLED]` as a
+> shape.** But the *arithmetic* is worth keeping, because of where we sit:
+
+> **`[EXACT]` At the prize, `d0 = 2q` is an EQUALITY**: `q = 4096 = 2^12` is a
+> power of two, so `D = 8192 = 2q` exactly. **The prize sits at the extreme point
+> of the inequality** — the same 2-adic exactness that R12/R22 identified as the
+> jump in `d0`, seen from a third side.
+
+**The radical reading lands, and it is tight by exactly one.**
+
+```text
+    D/2 = 4096  =  q                 half-block size
+    q + 1 = 4097                     unconditional floor on a move side
+                                     (Defect.card_sdiff_add_card_sdiff_ge:
+                                      |M △ M'| ≥ 2q+2, so each side ≥ q+1)
+    deficit = 1                      ← the entire margin
+```
+
+> **`[EXACT]` A half-block is a MAXIMAL RADICAL.** At the prize a block is exactly
+> two halves of size `q`, and `q` is exactly **one below** the unconditional
+> minimum support of a move side — sporadic or block, at char `p` or char 0. So a
+> half-block **provably cannot exist as a free move**, and it is the **largest**
+> set of which that is provable. The block is therefore the smallest stable unit
+> precisely because it is two maximal-but-unstable halves bound together. The
+> radical/covalent picture is exact here, and the margin is `1`.
+
+**But the bond is maximally delocalised, so there is no canonical join.** For a
+block `P` and *any* bipartition `P = P₁ ⊔ P₂`, we have `Σ_{P₁} g^{ra} = −Σ_{P₂} g^{ra}`
+for every `r ≤ q`, trivially. Hence:
+
+> **`[KILLED]` Every one of the `C(8192,4096)/2 = 2^8184.2` balanced bipartitions
+> is an equally valid "radical pair".** There is no canonical decomposition, no
+> preferred bond — resonance is **total**, delocalisation is complete. The
+> prediction "minimal moves split into two radical halves in a canonical way" is
+> false, and the failure is maximal rather than marginal.
+
+**Bond-energy additivity fails on both terms.** With `f(t) = S(t) − E`,
+`E = q·log₂p = 1,048,576` bits and `S(t) = log₂[C(m̄,t)·C(n−m̄,t)]`
+(formula validated against the banked `f(2049) = −1,009,908`: computed
+`−1,009,908.1`):
+
+```text
+    k blocks    t         E (bits)     S (bits)      f = S−E        f/k
+    ---------------------------------------------------------------------
+       1        8192      1048576      121739.1     −926836.9   −926836.9
+       2       16384      1048576      210349.7     −838226.3   −419113.2
+       4       32768      1048576      353653.6     −694922.4   −173730.6
+       8       65536      1048576      569943.6     −478632.4    −59829.1
+      16      131072      1048576      850652.1     −197923.9    −12370.2
+      32      262144      1048576     1048510.2        −65.8        −2.1
+```
+
+> **`[KILLED]` There is no per-bond energy and no dissociation energy.** The
+> energy term is `q·log₂p` for **every** `k` — size-independent, exactly last
+> round's `E = q` — so it cannot be apportioned per bond; and the entropy is
+> strictly subadditive per bond (`S(D) = 121739.1`, `S(2D)/2 = 105174.8`,
+> `S(4D)/4 = 88413.4`). Neither term is additive, so "bond energy" is not a
+> definable quantity here. **The molecular energetics do not exist; only the
+> molecular combinatorics do.**
+
+**One number worth banking from the table.** `max_t f(t) = −65.82 bits at
+t = 262,145` — **the crystal's narrowest margin over any excitation, in the
+block-move bookkeeping.** (Same order as, and *not* to be identified with, the
+anchored annealed `−56.49` bits, which uses `C(n,t)C(n−t,t)`; two bookkeepings,
+two numbers, do not merge them.)
+
+**Isomers.** Fibre members of equal size, same "formula" (`|M| = m̄`) and different
+structure — that is a *restatement of what a fibre is*, and the two-branch law is
+a dichotomy on `D | m̄`, not a classification of families. **`[VOCAB]`**, adds
+nothing.
+
+---
+
+### R34.5 What this round changed
+
+```text
+   ADDED   [THM]      the band system is frustration-free (row-local proof shape)
+                      — but it is a FOURTH NAME for χ(coset) = 0, not a new mechanism
+   ADDED   [THM-shape] the disorder is in the BOUNDARY CONDITION, not the couplings
+                      — the single reason the entire Guerra/GG/ALR toolkit has no handle
+   ADDED   [EXACT]    d0 = 2q is an EQUALITY at the prize (q a power of two)
+   ADDED   [EXACT]    half-blocks are MAXIMAL RADICALS, tight by exactly 1
+   ADDED   [EXACT]    block moves are KAWASAKI (conserved), not Glauber
+   ADDED   [MEASURED] max_t f(t) = −65.82 bits at t = 262,145
+   KILLED             "no geometry ⟹ no frustration"  (SK is the geometry-free model)
+   KILLED             "RigidPair.trans' = zero holonomy"  (SK's flip groupoid is transitive)
+   KILLED             "unfrustrated ⟹ tractable"  (counting is #P even for ferromagnets)
+   KILLED             spin as an internal DOF  (halfSwap_iff: the syndrome sees the label)
+   KILLED             Blakers–Massey shape for d0 ≤ 2q  (rounding, not excision)
+   KILLED             canonical radical join  (2^8184.2 resonance structures)
+   KILLED             bond-energy additivity  (E is size-independent)
+   DECLINED           the proposed no-glass upgrade — the banked ultrametricity route
+                      is strictly stronger than the frustration route
+```
+
+**The round's transferable lesson.** Twice now — R34.1 and R34.3 — the same error
+was available: *inferring a property from the ABSENCE of structure.* Absence of
+geometry does not give absence of frustration; absence of spin does not give a
+clean phase diagram. In both cases the model that has neither (SK) is the
+counterexample. **What produces our phenomenology is a PRESENCE: one explicit,
+exponentially large, deterministically-specified common solution to every band
+row.** Presence of a witness, not absence of structure. The guard should be stated
+that way from now on.
