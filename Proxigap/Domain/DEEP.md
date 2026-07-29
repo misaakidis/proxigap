@@ -3757,3 +3757,73 @@ vacuum theorem itself, the ground state is provably not a time crystal
 — and the model's genuine time-crystalline structure is the dyadic
 subharmonic tower, where a mode's darkness and its subharmonic order
 are the same number v₂(r).*
+
+---
+
+## Wormholes, ER=EPR, and how the crystal is both one and all (2026-07-29, orchestrator draft for R63; tags inline)
+
+**Wormholes exist in the model, and the census has been counting them
+all along. [EXACT-SHAPED]** In the Page-curve literature a replica
+wormhole is a connected saddle between replicas — and the corpus's
+λ = 0 / λ ≠ 0 dichotomy IS the disconnected/connected saddle split. In
+configuration terms: a PTE pair (two configurations with ALL band
+power sums equal) is the model's wormhole — two mouths, one shared
+arithmetic throat. The pairSep certificate (its gcd/prime content =
+soft hair) is the throat's geometry. Under this reading the program's
+central objects rename exactly: **the fibre over M = the bundle of
+wormhole mouths attached to M; Λ_max = the maximal wormhole
+connectivity of any configuration; harith = "no configuration has more
+than 2^128 mouths."** The prize is a wormhole-connectivity bound.
+
+**ER = EPR, in-model. [CANDIDATE-EXACT]** Entanglement in the model's
+sense (identical band moments — indistinguishable to every low
+observable) and geometric connection (membership in the connected
+saddle) are THE SAME RELATION by construction. ER=EPR is not imported;
+it is the definition of the census. The two-branch dichotomy refines
+it: anchored pairs are connected AND reachable (a block-move/Kawasaki
+path exists — a TRAVERSABLE wormhole), sporadic pairs are connected but
+NOT groupoid-reachable — non-traversable wormholes, connection without
+operational transport. The crystal/gas split = traversable/
+non-traversable.
+
+**Causality is protected, and by the same theorem as always.
+[THEOREM-BACKED]** A wormhole connects configurations agreeing on all
+shells up to depth log₂q — the connection lives in the deep/dark
+sector and is SHELL-PRESERVING, i.e. spacelike in R52's
+classification. Neither mouth folds differently: no signal outruns
+the cascade, no closed timelike curve exists because the wormhole
+relation cannot cross the filtration (the same canonicity that forbids
+boosts, R62). What GR must work to forbid, the arithmetic forbids for
+free.
+
+**Relativity of spacetime, the model's version.** Connectivity is
+dynamical in GR (topology change); in-model, connectivity is
+ARITHMETIC (moment equality) and observer-independent, while apparent
+geometry (Hamming distances, angular positions) is frame-relative
+under the Galois action. The model's "relativity": geometry is
+gauge, connectivity is truth.
+
+**One fermion or the whole substrate — how the crystal is both.
+[THEOREM]** The tension dissolves in two exact steps. (1) STABILIZER
+BASIS: each comb is a single state — but Stabilizer.lean's n
+coset-character combs are n orthogonal joint eigenvectors in dimension
+n: THE CRYSTAL IS A BASIS. A basis is simultaneously a collection of
+individual vectors (one comb = "one particle" = one configuration in
+the occupation description) and the generating set of the entire space
+(every state whatsoever is a superposition of crystal states). "One
+fermion" and "the whole universe" are the two ends of the single
+statement "these vectors form a basis." (2) CYCLICITY: the domain μ_n
+is monogenic — ONE generator's orbit is the whole space. The crystal-
+as-one-object and crystal-as-everything are generator and orbit. The
+universe is cyclic in the group-theoretic sense, which is exactly the
+sense in which one thing can be everything. [R50's fermion-referent
+kill applies to the PARTICLE reading of "fermion"; the occupation-
+description reading (a set, exclusion built in) is what survives and
+is what this item uses.]
+
+One line: *the census counts wormholes and the prize bounds their
+mouths; entanglement and connection are one relation by definition;
+causality survives because the throat is spacelike; and the crystal is
+both one and all because a basis is both its vectors and their span —
+in a cyclic universe, the generator and the world are the same object
+seen once and seen always.*
