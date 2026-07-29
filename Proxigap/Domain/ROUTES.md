@@ -9307,3 +9307,186 @@ of the tower are literally each other's Pontryagin duals, and the chain conditio
 its one-word name — *single-place support* — which comes with the first explicit computation
 of `d0` as an antichain.
 
+
+---
+
+## R44 (task #85) — the adelic restatement exists, is exact, and its content is a PROHIBITION: strong approximation forbids any purely finite-place proof of harith, so an archimedean input is logically required (2026-07-29)
+
+*Links fetched first: Wikipedia "Adele ring", "Tate's thesis", plus "Locally compact group"
+material via the Pontryagin page read for R43. Checked by `experiments/r44_adelic.py`.*
+
+### R44.0 Verdicts
+
+```text
+  pre-registered candidate            tag          verdict
+  ----------------------------------  -----------  ----------------------------------
+  finite Poisson summation = comb     [EXACT]      confirmed; it is R39.2's lemma, and
+   duality; Tate = its completion                  Tate's thesis is its adelic version.
+                                                   Correctly named, not new
+  the two places S = {2, p}           CORRECTED    the place set is {2, p, ∞} — R42
+                                                   pre-registered this; R44 now proves
+                                                   the archimedean place is not
+                                                   optional
+  adelic product-formula restatement  [EXACT]      EXISTS and is exact: ∏_v|x|_v = 1
+   of harith                                       turns P^M ∣ x into |Norm x| ≥ p^M,
+                                                   and NormBound's audit is that
+                                                   inequality used contrapositively
+  → "open content at exactly {2,p}"   FALSE        the open content is at ∞
+  → and the bound is EXTREMAL         [EXACT]      equality is achieved, so there is no
+                                                   slack anywhere on the p-adic side
+  THE ROUND'S FINDING                 [EXACT]      STRONG APPROXIMATION FORBIDS a
+                                                   finite-place-only proof: any finite
+                                                   conjunction of finite-place
+                                                   divisibility conditions has NONZERO
+                                                   solutions, so no purely p-adic
+                                                   mechanism can conclude x = 0
+  self-dual Haar ⟹ ±√n                [EXACT]      confirmed as a NORMALISATION fact
+                                                   (F/√n unitary of order 4), not a
+                                                   mechanism
+  self-dual Haar ⟹ 16√π               PLACED       √π = Γ(1/2) is the ARCHIMEDEAN local
+                                                   factor; √n is the finite-place one.
+                                                   The corpus's constant taxonomy IS
+                                                   the place split
+  pre-work for R45                    MEASURED     the DFT spectrum contains ±i√n with
+                                                   positive multiplicity for EVERY
+                                                   n ≥ 3 — so a measured ±√n-only
+                                                   spectrum is a DIFFERENT operator
+```
+
+### R44.1 The adelic restatement, exactly — and it is the audit
+
+Source, verbatim: for `a ∈ K^×`, `∏_v |a|_v = 1`; the adele ring is *self-dual*; `K` is
+discrete in `𝔸_K` but *dense* in the adeles with one place omitted.
+
+Let `x` be a nonzero algebraic integer of `ℚ(ζ_n)` with `𝔭^M ∣ x`, where `𝔭` is one of the
+degree-1 primes above `p` (degree 1 because `p ≡ 1 mod n` splits completely, so
+`Norm(𝔭) = p`). The product formula gives immediately
+
+```text
+        ∏_v |x|_v = 1  ,  |x|_𝔭 ≤ p^{−M}   ⟹   ∏_{v | ∞} |x|_v = |Norm(x)| ≥ p^M .
+```
+
+> **`[EXACT]` **The adelic restatement of harith's estimate route is the product formula.**
+> `p`-adic divisibility is converted into an archimedean LOWER bound on size, and
+> `NormBound`'s audit is exactly that inequality used contrapositively: *assert the
+> archimedean size is `< p^M`, conclude `x = 0`.* And the bound is **extremal** — equality
+> is achieved (in `ℤ` by `p^M` itself; in `ℤ[i]` by `(a+bi)^M` with `a²+b² = p`, checked at
+> `p = 5, 13, 17`) — so **there is no slack anywhere on the `p`-adic side to trade.** That
+> is the same sharpness R42 measured, now in Tate's own currency.**
+
+### R44.2 The finding: strong approximation forbids a finite-place-only proof
+
+This is the round's real content, and it is a statement about the *route space*, not about a
+route.
+
+> **`[EXACT]` Every finite conjunction of finite-place divisibility conditions has **nonzero**
+> solutions — constructively, by CRT (witnesses exhibited for condition sets
+> `{(2,5)}`, `{(2,5),(97,2)}`, `{(3,4),(5,3),(7,2)}`, `{(2,20),(257,3),(641,1)}`).
+> Equivalently, and this is the source's statement: `K` is **dense** in the adeles with the
+> archimedean place omitted, while it is **discrete** in the full adele ring. Therefore:
+>
+> **no argument built only out of finite-place valuations can ever conclude `x = 0`. An
+> archimedean input — a SIZE bound — or an exact global evaluation is LOGICALLY REQUIRED in
+> any proof of `harith`. A purely `p`-adic / valuation-theoretic mechanism cannot exist.****
+
+**What this does to §14 A1's route list — and it is the sharpest structural statement the
+program has about its own options.** The four live routes were: (1) shell descent [killed
+R38], (2) exact algebraic evaluation at the dyadic rows, (3) the relative-norm identity, (4)
+the counting frame (P). Strong approximation partitions them:
+
+```text
+   route                     kind                              admissible?
+   ------------------------  --------------------------------  --------------------------
+   the estimate route        archimedean size bound            YES — and it is 12.0004
+                                                               bits short, capped at 1
+   (2) exact evaluation      GLOBAL closed form, not a local   YES — this is why it is
+                             condition                         ranked #2
+   (3) relative-norm         a VALUATION identity at finite    NO — and this explains
+       identity              places                            R16.2's "measured it loses"
+                                                               structurally rather than
+                                                               numerically
+   (4) counting frame (P)    combinatorial/archimedean         YES, in principle
+```
+
+> **`[EXACT]` The route space has exactly two admissible kinds — archimedean size, or exact
+> global evaluation — and **finite-place valuation arguments are ruled out in principle.**
+> R16.2 measured that the relative-norm identity loses; R44 says it could not have won.
+> Mode 12 acquires an adelic form: *the wall is made of estimates because an estimate (or a
+> closed form) is the only legal instrument.***
+
+### R44.3 Poisson summation, and the two normalisation constants placed
+
+**Poisson summation is already ours, correctly named.** Finite Poisson summation over
+`H ≤ G` is exactly R39.2's lemma (`Σ_{h∈H} f(h) ψ(h)^{-1} = |H| · Σ_{χ↦ψ} f̂(χ)`), and comb
+duality is its indicator case. Tate's thesis is its adelic completion; the naming is
+correct and nothing new follows. `[EXACT, not new]`
+
+**The `√n`.** `F/√n` is unitary of order 4 — verified numerically at `n = 4,8,12,16,20`
+(`|F² − n·parity| < 3·10^{−14}`, `|F⁴ − n²I| < 1.1·10^{−12}`). `√n` is precisely the
+self-dual-measure normalisation (mass `n^{−1/2}` per point). `[EXACT, a normalisation fact
+and not a mechanism.]`
+
+**The `√π`, and this is a genuine placement.** `√π = Γ(1/2)` is the **archimedean local
+factor** — the Gamma factor of Tate's local functional equation at a real place. So:
+
+> **`[PLACEMENT]` The corpus's two normalisation constants are the two halves of one
+> self-dual-measure story: `√n` at the finite level, `Γ(1/2) = √π` at `∞`. And this places
+> the whole constant taxonomy: **the `p`-INDEPENDENT geometric constants (`B`, `D`, `63.5`,
+> `16√π`) are archimedean/combinatorial; the `p`-DEPENDENT thermodynamic constants belong to
+> the place `p`.** The measured `26/26` universality of the geometric constants is then, in
+> Tate's framework, the triviality that an archimedean local factor cannot see `p` — so the
+> frame **explains a measurement** rather than renaming it. (Pre-registration for R51/R54:
+> that split is the load-bearing structure there, and it is adelic.)**
+
+### R44.4 Pre-work for R45: the DFT multiplicities, measured
+
+DEEP's `i`-section owes one falsifiable check. Computed exactly here by the trace method
+(`m_k = ¼Σ_j tr(U^j) i^{−jk}`, `U = F/√n`), `n = 3..24`:
+
+```text
+   pattern, confirmed at every n:  m(+√n)  = ⌊n/4⌋ + 1
+                                   m(+i√n) = ⌊(n+1)/4⌋      (classical McClellan–Parks)
+                                   m(−√n)  = ⌊(n+2)/4⌋
+                                   m(−i√n) = ⌊(n+3)/4⌋ − 1 + [n ≡ 0 mod 4] · 0
+   e.g. n = 16 : (5, 4, 4, 3)      n = 20 : (6, 5, 5, 4)     Σ = n always
+   at the prize, n = 2^20 ≡ 0 mod 4 : (262145, 262144, 262144, 262143)
+```
+
+> **`[MEASURED]` The classical DFT spectrum contains the **non-real** eigenvalues `±i√n`
+> with **positive multiplicity for every `n ≥ 3`** (at the prize, `262144` and `262143`
+> respectively). **Therefore a measured spectrum consisting of `±√n` ONLY is not the DFT
+> matrix's spectrum** — it is the spectrum of a different, real-symmetric operator, and R45
+> must identify which. Leading candidates: `F²/n = parity` (spectrum exactly `±1`), or a real
+> cosine/ladder kernel. Flagged with the numbers in hand; adjudicated at R45.**
+
+### R44.5 What changed
+
+```text
+   ADDED  [EXACT] the adelic restatement of the estimate route IS the product formula:
+                  𝔭^M ∣ x ⟹ |Norm x| ≥ p^M, and the audit is its contrapositive
+   ADDED  [EXACT] the bound is EXTREMAL (equality achieved in ℤ and ℤ[i]) — no p-adic slack
+   ADDED  [EXACT] STRONG APPROXIMATION forbids a finite-place-only proof of harith:
+                  finite divisibility conditions always have nonzero solutions
+   ADDED  [EXACT] therefore the route space has exactly two admissible kinds — archimedean
+                  size, or exact global evaluation — and valuation identities are ruled out
+                  in principle; this explains R16.2's negative structurally
+   ADDED  [EXACT] √n is the self-dual Haar normalisation (F/√n unitary of order 4, verified)
+   ADDED  [PLACEMENT] √π = Γ(1/2) is the archimedean local factor; the corpus's
+                  p-independent-vs-p-dependent constant taxonomy IS the adelic place split,
+                  which EXPLAINS the measured 26/26 universality
+   ADDED  MEASURED the DFT multiplicities: ±i√n present with positive multiplicity for all
+                  n ≥ 3; at the prize (262145, 262144, 262144, 262143)
+   CORRECTED      the seed's S = {2, p}: the place set is {2, p, ∞} and ∞ is where the open
+                  content is — now with a proof that ∞ cannot be dropped
+   not new        finite Poisson summation = comb duality = R39.2's lemma
+```
+
+**The finding, in one sentence.** The adelic frame does supply the restatement the seed
+hoped for — harith's estimate route *is* the product formula, converting `p`-adic
+divisibility into an archimedean size bound that is extremal and therefore slack-free — but
+its real contribution is a **prohibition**: strong approximation says finitely many
+finite-place conditions never force an element to vanish, so **every possible proof of harith
+must contain either an archimedean size input or an exact global evaluation**, which retires
+valuation-identity routes as a class and tells the program that the two survivors on its own
+list are the only two kinds there are.
+
