@@ -3458,3 +3458,53 @@ Marsden–Weinstein quotient of the gas at moment zero," which would
 unify the vacuum theorem, the reduction reading, and the conservation
 law (the moment map is conserved = Model B / Kawasaki) in one frame.
 Verify or kill with the usual severity.
+
+---
+
+## Fundamental laws in the model — the conservation catalog (2026-07-29, orchestrator draft; conservation items fold into R59's moment-map arc; tags inline)
+
+Can the model build conservation laws? Yes — but the mechanism is the
+quantum one (a quantity is conserved iff it commutes with the dynamics),
+NOT the classical Noether one: R35's decline stands (finite groups have
+no infinitesimal generators; Noether's bridge needs a flow). The model
+derives its laws from what the fold and the allowed moves respect.
+
+**Energy. [THEOREM]** capacity = agreement + loss (Bulk.lean) — exact,
+per fold step, nothing unaccounted.
+
+**Particle number / order parameter. [THEOREM-ADJACENT]** Kawasaki
+dynamics conserves |M| and the block content (Model B; R35) — the
+condensate fraction cannot change without paying the gap.
+
+**Charge = the band condition. [EXACT + R59 CANDIDATE]** χ(coset) = 0
+is preserved by every allowed move (the groupoid); R59's moment-map
+candidate would name it: charge conservation = the moment map is
+conserved, crystal = the zero-charge (Marsden–Weinstein) sector.
+
+**ANGULAR MOMENTUM — the user's example, and it lands exactly.
+[EXACT, formalizable]** Rotations in-model are the multiplicative
+translations (the twist); on a circle, angular momentum IS the Fourier
+label r. Under the fold, the modes transform as
+    T χ_r = 2·χ_{r/2}  (r even),   T χ_r = 0  (r odd),
+so r itself is halved with the domain — what is EXACTLY conserved is
+the ROTATION NUMBER r/n ∈ ℚ/ℤ:  r/n = (r/2)/(n/2). Angular momentum in
+the model is Prüfer-valued — it lives in ℤ(2^∞), which R43 identified
+as the tower's direct-limit end — and is conserved by the twist
+(trivially) and by the fold (by the halving identity). The odd modes
+carry angular momentum the next level cannot represent, and they are
+exactly what the fold annihilates: ANGULAR-MOMENTUM SELECTION RULE =
+the fold's kernel. One clean formalizable lemma carries all of it
+(banked as a formalizer task): the fold's action on monomials +
+rotation-number invariance, a few lines above FoldNetwork.lean.
+
+**Parity — a law of NON-conservation. [THEOREM]** The fold destroys
+the odd sector entirely (T*T = 2·P_even): maximal parity violation is
+a law of the model, not an accident (R35/R40's chirality-forced item).
+
+**The selection principle behind all of them. [FRAME]** A quantity is a
+law of the model iff it is a function of labels the dynamics respects:
+the shell index (which IS the clock), the rotation number (angular
+momentum), block content (matter), the band character (charge). What
+the dynamics does not respect — parity, position-momentum choice — the
+model outputs as explicit non-conservation statements rather than
+silence. Laws and their violations arrive from the same computation.
