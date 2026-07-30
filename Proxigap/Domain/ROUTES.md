@@ -19062,3 +19062,175 @@ are now entangled (the polynomial `3.16·log₂(1/γ)` and the annealed `2/γ` a
 the reachable `1/γ ∈ [5,16]` and disagree only at the prize), and R82's "closest we have stood to the
 bit" must be **walked back** — the near-flip counting is the first moment the program already owned,
 and the bit still sits behind the second-moment wall.
+
+---
+
+## R81 (task #135) — the uniformization trichotomy: **caught pun with a real common cause**, and the trichotomy is **truncated to a dichotomy** — `χ(coset) = 0` (a character sum, universal orthogonality) is NOT the Euler characteristic `χ = 0` (the parabolic classification), so identifying them is a pun on the value `0`; but R56's `χ_Euler(G_m) = 0` and today's CAT(0)-flat `χ_Euler(T^k) = 0` ARE the same topological `χ`, genuinely aligned, and both `χ = 0` facts share one cause — the domain is a group; meanwhile CAT(0)-everywhere kills the spherical leg, so there are only two curvature regimes, not three (2026-07-30)
+
+*Kill-test round. The whole task is: does `χ(coset) = 0` literally coincide with a parabolic/flat
+classification or is it a pun on two different `χ`'s. Priced by "pun or real coincidence", both
+directions tested. R56's kill (p-adic Teichmüller, period route) respected and reaffirmed. R76's
+selection-effect audit inherited. Grounding table in the round's script;
+**bit-gain 0.0000** — an adjudication.*
+
+### R81.0 Verdicts
+
+```text
+  claim                              tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  chi(coset)=0 [character sum] IS     PUN           the two are DIFFERENT invariants: the
+   the parabolic Euler chi = 0                      character sum is UNIVERSAL orthogonality
+                                                    (sum_{x in H} zeta^{rx} = 0 for every
+                                                    nontrivial char on every finite abelian
+                                                    coset -- no curvature input), while
+                                                    Euler chi = 0 is a topological
+                                                    CLASSIFICATION.  Sharing the letter and
+                                                    the value 0 is a pun
+  BUT a real common cause              [EXACT]       BOTH chi=0 facts follow from "the domain
+                                                    is a GROUP": G_m is parabolic (chi_Euler
+                                                    = 0) because a 1-dim group has chi_Euler
+                                                    = 0, and character orthogonality holds
+                                                    because cosets are group translates.
+                                                    R56's "non-hyperbolic because it is a
+                                                    group", both shadows
+  AND a real coincidence, on the       [EXACT]       R56's chi_Euler(G_m) = 0 (parabolic) and
+   OTHER chi                                        today's CAT(0)-flat chi_Euler(T^k) = 0
+                                                    are the SAME topological chi, genuinely
+                                                    aligned -- the prize's domain is
+                                                    parabolic AND sits in a CAT(0) flat, and
+                                                    a flat torus has chi_Euler = 0.  This
+                                                    coincidence is real
+  the trichotomy = three capacity      TRUNCATED     the geometry is CAT(0) EVERYWHERE
+   regimes                            TO A          (nonpositive curvature, today's finding),
+                                      DICHOTOMY     so there is NO spherical (chi > 0) leg.
+                                                    At most flat/hyperbolic, prize at the
+                                                    flat/parabolic locus.  "Three curvature
+                                                    signs = three capacity regimes" is a
+                                                    category mismatch: curvature is a FIXED
+                                                    property, capacity is a PHASE variable
+  the continuous-limit link            [PLACED]      on a flat torus a nontrivial flat line
+                                                    bundle L_chi has H*(T^k, L_chi) = 0
+                                                    entirely -- the geometric incarnation of
+                                                    the character sum, and SPECIAL to flat.
+                                                    But our object is finite, where the
+                                                    character sum is free (orthogonality), so
+                                                    the geometric link does no work at the
+                                                    prize
+  R56 (p-adic Teichmuller)             RESPECTED     the parabolic identification is exactly
+                                                    R56's; R81 reaffirms it and does NOT
+                                                    revive the period/Teichmuller route
+```
+
+### R81.1 The pun, established — the two `χ`'s are different invariants
+
+```text
+   (a) CHARACTER-SUM chi(coset) = sum_{x in H-coset} zeta^{rx}
+       = 0 for EVERY nontrivial character on EVERY finite abelian coset (orthogonality).
+       Verified n = 16, 32, all |H| in {2,4,8}: no nonzero nontrivial-char coset sum.
+       NO curvature input -- it holds for any finite abelian group.
+   (b) EULER CHARACTERISTIC chi = 2 - 2g - #punctures (topological, a CLASSIFICATION):
+       P^1 : +2 (spherical) ,  G_m = P^1\{0,inf} : 0 (parabolic) ,  P^1\{0,1,inf} : -1 (hyperbolic)
+```
+
+> **`[PUN]` `χ(coset) = 0` is **universal orthogonality** — it holds for every finite abelian coset
+> with no reference to any geometry — while `χ_Euler = 0` is the **parabolic leg of a
+> classification**. They are different functions of different arguments that happen to share the
+> Greek letter and the value `0`. **Identifying them is a pun**, and the tell is universality: a
+> classification cannot be universal, so a universal `χ = 0` is not a classification. Caught and
+> recorded.
+
+### R81.2 But not an accident: one common cause, and a genuine coincidence on the *other* `χ`
+
+> **`[EXACT]` **Both `χ = 0` facts have a single cause: the domain is a group.** `G_m` is parabolic
+> (`χ_Euler = 0`) because a one-dimensional algebraic group has Euler characteristic `0`; character
+> orthogonality holds because cosets are group translates. This is R56's *"it is non-hyperbolic
+> because it is a group, and it is a code crystal because it is a group"* — the two `χ = 0`
+> statements are two shadows of the group structure, which is why they feel aligned even though they
+> are different invariants.
+
+> **`[EXACT — the real coincidence, and it is on the Euler `χ`, not the character `χ`]` R56's
+> `χ_Euler(G_m) = 0` (the domain is parabolic) and today's CAT(0) finding (the prize sits in a
+> **flat**) are the **same** topological invariant: a flat torus `T^k = ℝ^k/ℤ^k` has
+> `χ_Euler = (1−1)^k = 0`, and "flat" is exactly "parabolic". **So the genuine coincidence the
+> coordinator suspected is real — but it is between R56-parabolic and CAT(0)-flat, both Euler
+> characteristics of flat objects, not between either and the character sum.** The character-`χ` leg
+> is the pun; the Euler-`χ` legs (R56 and CAT(0)) are one honest fact seen from two sides.
+
+### R81.3 The trichotomy is truncated — there is no spherical leg
+
+> **`[TRUNCATED]` The candidate matches three curvature signs (spherical / parabolic / hyperbolic) to
+> three capacity regimes. Two problems, either fatal. **(i) No spherical leg:** today's CAT(0)
+> finding says the crystal's symmetry group has **nonpositive** curvature *everywhere* (a Bieberbach
+> space group acting on a CAT(0) space), so `χ > 0` never occurs — the available geometry is
+> flat-or-hyperbolic, a **dichotomy**, and the prize is at the flat/parabolic locus. **(ii) Category
+> mismatch:** curvature is a **fixed** property of the domain (`G_m` is parabolic at every `(n,q,p)`),
+> while capacity (crystal / gas / boundary) is a **phase variable** that moves with the parameters —
+> so "three curvature signs = three capacity regimes" pairs a constant with a variable. The parabolic
+> identification is real and fixed; the capacity trichotomy is not its image.
+
+### R81.4 The continuous-limit link, placed — and why it does no work at the prize
+
+> **`[PLACED]` There *is* a real geometric statement where the character-`χ` and the flat structure
+> genuinely meet: on a flat torus a **nontrivial flat line bundle `L_χ` has all cohomology zero**
+> (`H*(T^k, L_χ) = 0`), which is the geometric incarnation of "the character integrates to zero" and
+> is **special to the flat/parabolic case** (on spherical `P¹`, `H⁰(O(d)) ≠ 0`). So in the continuous
+> world "nontrivial characters have vanishing cohomology" *does* characterize flatness. **But our
+> object is finite**, where the character sum is *free* (orthogonality holds for every finite abelian
+> group regardless of any curvature), so this geometric characterization **does no work at the
+> prize** — the vanishing we use is arithmetic, not curvature-detecting. Recorded so a later round
+> does not mistake the continuous link for leverage.
+
+### R81.5 Selection-effect audit (inherited from R76) and R56 respected
+
+> **`[AUDIT]` R76: the prize is doubly tuned (forced `d₀ = 2q` + chosen rate `ρ = 1/2`). "The prize
+> is parabolic" mixes a **forced** fact (`G_m` is parabolic at *every* rate and every instance —
+> `χ_Euler(G_m) = 0` has nothing to do with the tuning) with the CAT(0)-flat locus, which is where
+> the *tuning* places it. So the parabolic identification is rate-independent (it is a property of
+> the ambient curve `G_m`), and only the "sits in the flat" part is selection-sensitive. **No claim
+> here rides on the chosen rate.**
+>
+> **R56 respected:** the parabolic classification is exactly R56's (`G_m`, `χ_Euler = 0`, one
+> puncture short of hyperbolic), and R81 **reaffirms** it without reviving the p-adic Teichmüller /
+> period route, which stays killed — a parabolic object has no Teichmüller theory, and R81 adds no
+> curvature that would change that.
+
+### R81.6 What changed
+
+```text
+   ADDED  PUN     chi(coset)=0 [character sum] is UNIVERSAL orthogonality (verified n=16,32,
+                  all |H|), NOT the parabolic Euler chi=0 [a classification].  Identifying
+                  them is a pun on the letter and the value 0 -- the tell is universality
+   ADDED  [EXACT] common cause: BOTH chi=0 facts follow from "the domain is a group" (R56) --
+                  G_m parabolic because a 1-dim group has chi_Euler=0, orthogonality because
+                  cosets are translates
+   ADDED  [EXACT] the REAL coincidence is on the OTHER chi: R56's chi_Euler(G_m)=0 (parabolic)
+                  and today's CAT(0)-flat chi_Euler(T^k)=0 are the SAME topological chi,
+                  genuinely aligned -- flat = parabolic
+   ADDED  TRUNCATED the trichotomy has NO spherical leg (CAT(0) everywhere, chi>0 never
+                  occurs) and pairs a fixed property (curvature) with a phase variable
+                  (capacity) -- at most a flat/hyperbolic dichotomy, prize at the flat locus
+   ADDED  [PLACED] the continuous link (nontrivial flat line bundle has H*=0 on a flat torus,
+                  special to flat) is real but does NO WORK at the prize, since our finite
+                  character sum is free orthogonality
+   ADDED  AUDIT   "prize is parabolic" is RATE-INDEPENDENT (property of G_m, forced at every
+                  instance); only "sits in the CAT(0) flat" is selection-sensitive (R76)
+   NOTED          R56's p-adic Teichmuller kill REAFFIRMED; the period route stays closed
+   BIT-GAIN       0.0000
+```
+
+**The finding, in one sentence.** The uniformization trichotomy is a **caught pun with a real common
+cause and a truncated shape**: `χ(coset) = 0` is a **character sum** — universal orthogonality that
+holds for every finite abelian coset with no geometric input — while the parabolic `χ = 0` is an
+**Euler characteristic**, a topological classification, so identifying the two is a pun on the letter
+and the value (the tell being that a universal statement cannot be a classification); yet it is not
+an accident, because **both `χ = 0` facts descend from the single fact that the domain is a group**
+(R56's *non-hyperbolic-because-a-group*), and the genuine coincidence the coordinator suspected is
+real but sits on the *other* `χ` — **R56's `χ_Euler(G_m) = 0` and today's CAT(0)-flat
+`χ_Euler(T^k) = 0` are the same topological invariant** (flat is parabolic), one honest fact seen
+from two sides; the trichotomy itself is **truncated to a dichotomy** because the geometry is CAT(0)
+everywhere so the spherical (`χ > 0`) leg never occurs, and it further mispairs a fixed property
+(curvature) with a phase variable (capacity); the one continuous-world link where the character-`χ`
+would genuinely detect flatness (nontrivial flat line bundles have vanishing cohomology on a torus)
+**does no work at the finite prize**, where the vanishing is free orthogonality; and throughout, the
+parabolic identification is **rate-independent** (a property of `G_m`, not of R76's chosen tuning)
+and **consistent with R56**, whose p-adic Teichmüller kill R81 reaffirms rather than revisits.

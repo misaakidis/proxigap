@@ -1316,3 +1316,31 @@ forced) vs `2/γ` (annealed, prize unforced) cannot be distinguished on
 `1/γ ∈ [5,16]`. **This is the decisive open measurement**, and R74's
 k-NAE tightness would favour the annealed (pessimistic) reading. Status:
 OPEN — the honest status of the bit is: still behind mode 12.
+
+## Status appends (post-R81 — the uniformization trichotomy)
+
+**Caught pun, recorded — with a real common cause.** `χ(coset) = 0` is a
+**character sum** (universal orthogonality, holds for every finite
+abelian coset, no curvature input) and the parabolic `χ = 0` is an
+**Euler characteristic** (a topological classification). Different
+invariants sharing the letter and the value; identifying them is a pun,
+the tell being that a universal statement cannot be a classification.
+**But both descend from one fact — the domain is a group** (R56).
+**Prediction: no result will ever ride on `χ(coset) = 0` *as* a
+curvature/Euler statement**; any that appears to is using arithmetic
+orthogonality. Status: CLOSED as a route, recorded so the pun is not
+re-minted.
+
+**The real coincidence is on the *other* `χ`, and it is worth keeping.**
+R56's `χ_Euler(G_m) = 0` (the domain is parabolic) and today's
+CAT(0)-flat `χ_Euler(T^k) = 0` are the **same topological invariant** —
+flat = parabolic — genuinely aligned. **The prize's domain is parabolic
+(rate-independent, a property of `G_m`) and sits in a CAT(0) flat.** This
+is the honest geometric restatement the round delivers.
+
+**The trichotomy is truncated to a dichotomy.** CAT(0) everywhere ⟹ no
+spherical (`χ > 0`) leg; and curvature (fixed) cannot equal capacity
+(a phase variable). **Prediction: no spherical/positive-curvature regime
+will ever be found in the model** (the symmetry group is CAT(0)). Status:
+OPEN (negative form). R56's p-adic Teichmüller kill reaffirmed — the
+period route stays closed.
