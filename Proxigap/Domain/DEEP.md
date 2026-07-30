@@ -4704,3 +4704,41 @@ claim that STATES organize ultrametrically was my overreach — the
 fibres are cubes, not trees, and whether their weights ever go
 Parisi is a measurable open question the data currently answers
 "no need."*
+
+---
+
+## The equation of state and the TOV analogue (2026-07-30, orchestrator; user seeds: TOV/Landau limit, QCD matter, cosmological EOS, ideal gas vs Van der Waals; appended to R71's docket)
+
+**1. What resists collapse in-model: hard-core exclusion — the Pauli
+role without fermions. [EXACT PLACEMENT]** Landau's mass-limit argument
+runs on Pauli exclusion providing degeneracy pressure. The model has
+no fermions (R50), but it has exactly the load-bearing ingredient:
+HARD-CORE exclusion (configurations are sets, occupation ≤ 1). What
+resists fibre growth is exclusion + block rigidity — and the anchored
+law Λ_max = C(B−1, ⌊t/D⌋) + 1 is then the model's TOV/Chandrasekhar
+formula: the maximal degeneracy the exclusion-plus-block structure can
+support before "collapse" (saturation). Structural parallel, priced
+lightly: Landau's limit FALLS with constituent mass (M = 1/m²); ours
+falls with block size D (bigger constituents, smaller capacity) —
+same inverse shape, one line, no numerology claimed.
+
+**2. The census columns ARE the two classical equations of state.
+[EXACT MAPPING]** The ideal gas law = independent-pair counting =
+annealed_loose. The Van der Waals correction = excluded volume = the
+DISJOINTNESS constraint = annealed_disj. The corpus has carried both
+columns from the beginning; they are the ideal and excluded-volume
+EOS of the pair gas, and the census's loose-vs-disj gap is the
+Van der Waals b-term measured exactly.
+
+**3. The model's full EOS is the free-energy balance behind the
+Frenkel line. [EXACT]** log A = S(t) − q·log p is entropy minus
+energy-over-temperature; A = 1 is F = 0; the crystal/gas boundary is
+the zero-free-energy isobar. The phase diagram's one boundary (R35)
+is the model's EOS written as a single curve — with temperature
+1/log p, density t/n, and the band fraction as the law-side variable.
+
+**4. Light touches, tagged: [VOCAB-RISK]** the state-independent
+capacity term behaves as w = −1 (content-independent — the
+cosmological-constant EOS); QCD deconfinement rhymes with the
+freeze-out transitions (the q = t−1 collapse) but no exact statement
+is claimed. R71 to keep or kill both.
