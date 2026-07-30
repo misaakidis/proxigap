@@ -157,8 +157,43 @@
   "BL:BL": 16,
   "ST:AL,ST": 240
  },
- "check3_block_moves": {
-  "images_checked": 7936,
-  "images_that_are_a_different_2set": 960
+ "generators": {
+  "order_n_generator": 185,
+  "smallest": 8
+ },
+ "raw_table_per_generator": {
+  "order_n_generator": {
+   "A0/ST": 118,
+   "A0/A0": 28,
+   "ST/ST": 112,
+   "A0/A1": 12,
+   "A1/ST": 118,
+   "A1/A1": 28
+  },
+  "smallest": {
+   "A0/ST": 106,
+   "ST/ST": 80,
+   "A0/A0": 17,
+   "A0/A1": 90,
+   "A1/ST": 106,
+   "A1/A1": 17
+  }
+ },
+ "raw_table_generator_independent": false,
+ "checks_under_g8": {
+  "generator": 8,
+  "sporadic_unordered": 416,
+  "raw_SS": 80,
+  "canonical_images": {
+   "AL/AL": 38,
+   "AL/ST": 42
+  },
+  "counterexamples": 0,
+  "witnessed": 80,
+  "failures": 0,
+  "catalogue": {
+   "AL/ST": 192,
+   "AL/AL": 224
+  }
  }
 }

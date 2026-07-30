@@ -2100,3 +2100,49 @@ with a candidate `Q` satisfying `Q² = 0`.** DHR **parked unsourced**, not guess
 banked theorem. **The corpus is now dense enough that a new frame is tested by
 consultation rather than by measurement** — and that is worth watching as a
 programme-level indicator.
+
+## R102 (task #165, 2026-07-30) — the catalogue becomes a theorem, and the count becomes a ceiling
+
+**THE TYPE-CEILING IS A THEOREM.** At `n = 2^v`, `q = 1` (so `D = 2`), `t = 2`, for
+**every** valid prime `p`, the full-wreath type count of syndrome-matching
+not-both-full-block pairs is **`≤ 2`**, with only `ALIGNED/ALIGNED` and
+`ALIGNED/STRADDLING` possible. **This is the finitization branch's first EXACT
+confirmation**: `#137` asked whether the sporadic-type count is polynomial or
+exponential in `n`, and at `D = 2` the answer is neither — it is **bounded by an
+absolute constant, provably, with no dependence on `n` or `p` at all**.
+**Prediction: the ceiling is a `D = 2` alphabet-size fact and will NOT survive to
+`D = 4`** — the banked negative control (`11, 1, 138, 82`) already says so, and any
+`D ≥ 4` ceiling claim should be treated as refuted on arrival unless it exhibits its
+own normal-form lemma. Status: PROVED (27/27 cells consistent).
+
+**THE EXCLUDED THIRD KEY IS `harith`'s EXTREMAL CLASS.** `ALIGNED/ANTI-ALIGNED`
+occurs exactly for `B = A + n/2` — R89.3's `σ`-anti-invariant sector, R93's `ker(g)`,
+R68's equality case — and it is excluded because `syn(σA) = −syn(A)` while the
+`q = 1` band is the single **odd** row `r = 1`, the very rows carrying all of that
+sector's mass. **Prediction: at `q ≥ 2` the exclusion weakens rather than
+disappears** — `syn` matching on a `σ`-pair kills only the ODD rows, so the anti
+sector re-enters the catalogue through the EVEN rows, and a `q = 2` census should
+show a third type appearing. **This is a cheap, decisive, pre-registered test of the
+whole explanation.** Status: BANKED, with the `q ≥ 2` test registered and UNRUN.
+
+**`#161`'s "constant 2" IS A CEILING PLUS SATURATION — corrected.** 27-cell sweep:
+ceiling holds `27/27`, `AL/A1` never appears, but the **value** is `2` at only `12`
+(all `n = 32/64`); it is `1` at `(8,17)`, `(16,97)`, `(16,113)`, `(16,257)`,
+`(16,337)` and `0` where the sporadic set is empty. **Prediction: every future
+"constant `k` across cells" report should be re-read as a ceiling-plus-saturation
+until the small-`n` end is swept** — the saturated regime is where measurements are
+cheap and is exactly where constancy is uninformative. Status: CORRECTED.
+
+**SHAPE OF A REPRESENTATIVE IS NOT AN INVARIANT — and here it is not even generator-
+independent.** The raw six-class table at `n = 32, p = 193` is `ST/ST = 80` under
+`g = 8` and `ST/ST = 112` under the builder's `g = 185`, over the **same** 416
+unordered sporadic pairs and with the **same** canonical catalogue (`224` / `192`);
+the two labellings differ by `8 = 185^17`, i.e. by the unit `1 + n/2` that flips the
+offset of every odd point. **Prediction: any statistic computed from `x mod n/2` /
+`x div n/2` before canonicalization is generator-noise.** Status: EXACT.
+
+**Method note.** The pre-registered kill-test fired clean but the round's actual
+product came from *proving* what the test verified — and one of this round's three
+computational models (the block move for the scope fence) was **wrong on first
+write** and reported 960 spurious moves before being corrected against R83's text.
+**Run the check, then read the definition that the check assumed.**

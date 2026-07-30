@@ -56,6 +56,40 @@
    "AL/AL|ST/ST <-> AL/A1": 30
   }
  },
+ "T5_AL_A1_is_sigma": {
+  "8": {
+   "n": 8,
+   "n_sigma_pairs": 24,
+   "n_other_pairs_tested": 288,
+   "exhaustive": true,
+   "violations": 0,
+   "examples": []
+  },
+  "16": {
+   "n": 16,
+   "n_sigma_pairs": 112,
+   "n_other_pairs_tested": 9408,
+   "exhaustive": true,
+   "violations": 0,
+   "examples": []
+  },
+  "32": {
+   "n": 32,
+   "n_sigma_pairs": 480,
+   "n_other_pairs_tested": 4000,
+   "exhaustive": false,
+   "violations": 0,
+   "examples": []
+  },
+  "64": {
+   "n": 64,
+   "n_sigma_pairs": 1984,
+   "n_other_pairs_tested": 1500,
+   "exhaustive": false,
+   "violations": 0,
+   "examples": []
+  }
+ },
  "T4_block_move_classes": {
   "16": {
    "n_2sets": 120,

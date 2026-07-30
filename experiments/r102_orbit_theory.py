@@ -250,6 +250,44 @@ def block_move_classes(n, D=2, t=2):
                 largest_class=sizes[0], n_singleton_classes=n_singleton)
 
 
+def check_A1_is_sigma(n, sample=None, seed=1):
+    """T5: the third canonical key AL/A1 occurs EXACTLY on the sigma-
+    antipodal pairs B = A + n/2.  (Proved in ROUTES sec R102 -- this is the
+    machine check of the proof.)"""
+    import random
+    m = n // 2
+    group = agl_group(n)
+    shape_of_key = {((0,), (0,)): "AL", ((0,), (1,)): "ST",
+                    ((1,), (1,)): "A1", ((0, 1),): "BL"}
+    sets = [(x, y) for x, y in combinations(range(n), 2)
+            if (x - y) % m != 0]
+    pairs = []
+    for A in sets:
+        Bsig = tuple(sorted(((A[0] + m) % n, (A[1] + m) % n)))
+        pairs.append((A, Bsig, True))
+    others = [(A, B, False) for A in sets for B in sets
+              if not (set(A) & set(B)) and B != tuple(sorted(
+                  ((A[0] + m) % n, (A[1] + m) % n)))]
+    if sample is not None and len(others) > sample:
+        others = random.Random(seed).sample(others, sample)
+    pairs += others
+    bad = []
+    n_sigma_A1 = 0
+    for A, B, is_sigma in pairs:
+        bmA = (1 << A[0]) | (1 << A[1])
+        bmB = (1 << B[0]) | (1 << B[1])
+        cf = canonical_full(bmA, bmB, n, group, 2)
+        lab = "/".join(shape_of_key.get(s, str(s)) for s in cf)
+        if (lab == "AL/A1") != is_sigma:
+            bad.append((list(A), list(B), lab, is_sigma))
+        if is_sigma:
+            n_sigma_A1 += 1
+    return dict(n=n, n_sigma_pairs=n_sigma_A1,
+                n_other_pairs_tested=len(others),
+                exhaustive=(sample is None), violations=len(bad),
+                examples=bad[:5])
+
+
 def main():
     print(__doc__.split("Run:")[0].rstrip())
     print()
@@ -282,6 +320,17 @@ def main():
         for k in sorted(ag, key=str):
             print(f"    attainable={k[0]:<24} canonical_full={k[1]:<8} {ag[k]:>8}")
     out["T3_profile_vs_canonical"] = t3
+
+    print("\nT5 -- the excluded third key AL/A1 is EXACTLY B = A + n/2")
+    t5 = {}
+    for n, samp in ((8, None), (16, None), (32, 4000), (64, 1500)):
+        r = check_A1_is_sigma(n, sample=samp)
+        t5[n] = r
+        print(f"  n={n:>3}: sigma-pairs={r['n_sigma_pairs']} "
+              f"others tested={r['n_other_pairs_tested']} "
+              f"(exhaustive={r['exhaustive']})  VIOLATIONS={r['violations']}"
+              + ("" if not r["examples"] else f"  {r['examples']}"))
+    out["T5_AL_A1_is_sigma"] = t5
 
     print("\nT4 -- SCOPE FENCE: R83 weight-preserving block-move classes at t=2")
     t4 = {}

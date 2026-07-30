@@ -23344,3 +23344,300 @@ a fixed **closed point** of `Spec(ℤ)`, so theirs is a limit-interchange failur
 **specialization** failure — and it is banked as a *diagnostic* difficulty class with both
 no-instrumental-transfer fences, while BRST stays **naming-only** for want of an exhibited
 differential and DHR is parked unsourced.
+
+---
+
+## R102 (task #165) — the exact 2-type catalogue is a **THEOREM**, not a measurement: at `D = 2` the full-wreath type count is **`≤ 2` for every `n = 2^v` and every valid `p`**, the **excluded third key is exactly R89's `σ`-anti-fixed sector** (`B = A + n/2`, `harith`'s extremal class, killed by the band's only row being **odd**), and `#161`'s "constant 2" is therefore a **CEILING PLUS SATURATION** — it drops to `1` and to `0` at `n = 8, 16` (2026-07-30)
+
+*Scripts `experiments/r102_ss_orbit_check.py` (the pre-registered kill-test), `r102_orbit_theory.py`
+(the orbit theory: chord lemma, attainable-shape profiles, the `AL/A1 ⟺ σ` check, the scope fence),
+`r102_type_ceiling_sweep.py` (27 cells). Exact integer arithmetic throughout; no floats anywhere.
+Handoff `notes/r102_handoff.md` — its reconciliation is confirmed, its `ℤ`-basis argument stays
+retracted, and one of its inherited numbers is **corrected below**.*
+
+### R102.0 Verdicts
+
+```text
+   ITEM 1  THE PRE-REGISTERED KILL-TEST FIRES CLEAN -- AND EXPOSES THAT THE RAW TABLE
+   [EXACT]  IS NOT EVEN WELL-DEFINED.  All raw-SS pairs at n=32, p=193, D=2, t=2 were
+            pushed through the builder's canonical_full: EVERY ONE lands on AL/AL or
+            AL/ST, ZERO counterexamples, so the target statement stands.
+            BUT THE COUNT OF THEM DEPENDS ON THE GENERATOR, and that is the round's
+            first finding.  The census labels the domain by g^i for a chosen
+            generator g of order n.  order_n_generator(193,32) = 185; the naive
+            smallest choice is g = 8; and 8 = 185^17, i.e. the two labellings differ
+            by the exponent map i -> 17i = (1 + n/2)i -- PRECISELY THE UNIT THAT
+            FLIPS THE OFFSET OF EVERY ODD POINT AND FIXES EVERY EVEN ONE.  So:
+                 g = 8   (the handoff's labelling):  A0/A0 17  A0/A1 90  A0/ST 106
+                                                     A1/A1 17  A1/ST 106  ST/ST  80
+                 g = 185 (the builder's labelling):  A0/A0 28  A0/A1 12  A0/ST 118
+                                                     A1/A1 28  A1/ST 118  ST/ST 112
+            Both total 416 unordered (= 832/2, the handoff's factor confirmed); both
+            sit over the SAME 120 unordered block pairs; and both give the SAME
+            canonical catalogue AL/AL 224, AL/ST 192.  THE RAW SIX-CLASS TABLE IS A
+            FUNCTION OF THE GENERATOR AND THE CANONICAL CATALOGUE IS NOT.  This is
+            the sharpest available form of the handoff's standing lesson, and it
+            RESOLVES the "80 vs 112" discrepancy without either number being wrong.
+            CHECK RUN BOTH WAYS: 80/80 (g=8) and 112/112 (g=185) raw-SS pairs
+            canonicalize to AL/AL or AL/ST, zero counterexamples in either labelling.
+   ITEM 2  THE ORBIT STATEMENT: PROVED, IN A STRONGER AND SIMPLER FORM THAN THE ONE
+   [THM]    HANDED OFF -- AND THE WHOLE CATALOGUE FALLS OUT OF IT.  The handoff asked
+            for "every SS pair admits an AGL element carrying it to AL shape".  That
+            is TRUE (exhibited constructively for all 80 and all 112 raw-SS pairs,
+            and verified with ZERO exceptions over ALL 78 / 1190 / 12630 / 115382
+            translation-normalized pairs of non-block 2-sets at n = 8/16/32/64, with
+            no syndrome condition used).  But the load-bearing fact is cheaper:
+                 LEMMA (LEX-MIN IS ALIGNED).  Bitmask order on 2-sets compares the
+                 LARGER element first, so minimising a 2-set's bitmask over its AGL
+                 orbit means minimising its largest element.  The attainable
+                 differences of {x,y} are exactly the c with v2(c) = a := v2(y-x)
+                 (units = odd residues), and no pair with max < 2^a can have
+                 difference of valuation a, so the lex-min is {0, 2^a}.  Non-block
+                 means a <= v-2, hence 2^a <= n/4 < n/2 and BOTH POINTS LIE IN THE
+                 LOWER HALF: the lex-min of ANY non-block 2-set is ALIGNED.
+            SO NO CANONICAL KEY CAN HAVE STRADDLING IN ITS FIRST COORDINATE, AND
+            #161's "type 3 never occurs" IS THIS LEMMA -- not a counting accident,
+            not an absence needing explanation, a one-line normal-form fact.
+   ITEM 2b  THE CEILING THEOREM, the round's product.  With the lemma the key is
+   [THM]    AL/X with X in {AL, ST, A1}, A1 = ((1,),(1,)) meaning the lex-min second
+            side lies wholly in the upper half.  AND AL/A1 OCCURS EXACTLY FOR
+            B = sigma(A) := A + n/2 -- proved, not measured:
+                 write the lex-min as A = {0, 2^a}, B = {n/2+c1, n/2+c2},
+                 0 <= c1 < c2 < n/2.  rho : x -> -x + 2^a fixes A and sends
+                 n/2+c to n/2 + (2^a - c), which is upper iff c <= 2^a.
+                 If both ci > 2^a, rho(B) is wholly LOWER so bm(rho B) < 2^{n/2}
+                 <= bm(B) -- contradicts minimality.  If c1 <= 2^a < c2, rho(B)'s
+                 largest element is n/2 + 2^a - c1 and minimality forces
+                 c1 + c2 <= 2^a, contradicting c2 > 2^a.  So c2 <= 2^a.  But B's
+                 difference has v2 = b >= a (the lex-min puts the SMALLER-valuation
+                 side first), so c2 - c1 >= 2^b >= 2^a, forcing c2 - c1 = 2^a and
+                 c1 = 0: B = {n/2, n/2 + 2^a} = sigma(A).  QED
+            AND sigma-PAIRS ARE EXCLUDED BY THE SYNDROME: syn(sigma A) = -syn(A)
+            (g has exact order n so g^{n/2} = -1), so syn(A) = syn(sigma A) forces
+            2 syn(A) = 0, i.e. syn(A) = 0, i.e. A IS A BLOCK -- and a 2-set has
+            syndrome 0 iff it is a block, so both sides would be blocks and the pair
+            is not sporadic at all.
+                 THEOREM.  For n = 2^v (v >= 3), q = 1 (hence D = d0(1) = 2), t = 2,
+                 and ANY prime p = 1 mod n with g of exact order n: the number of
+                 distinct full-wreath canonical keys among syndrome-matching
+                 not-both-full-block pairs is AT MOST 2, and the only keys that can
+                 occur are ALIGNED/ALIGNED and ALIGNED/STRADDLING.
+            n-INDEPENDENT AND p-INDEPENDENT BY PROOF, not by four data points.
+            MACHINE CHECK of the AL/A1 <=> sigma step: ZERO violations, exhaustive
+            at n = 8 and 16 (312 and 9520 pairs), and at n = 32/64 over all 480/1984
+            sigma-pairs plus 4000/1500 sampled others.
+   ITEM 5  AND #161's HEADLINE IS CORRECTED, ON ITS OWN AXIS.  #161 reported the
+   [CORR]   constant-2 as "a genuinely n-independent, p-independent exact invariant".
+            27-cell sweep at q=1 (n = 8,16,32 x 8 primes each, n = 64 x 3):
+                 CEILING <= 2 HOLDS AT ALL 27 CELLS; AL/A1 NEVER APPEARS -- 27/27
+                 confirmation of the theorem, at 23 cells #161 never tested.
+                 BUT THE VALUE IS 2 AT ONLY 12 OF THEM.  n=8: 1 type at p=17, and
+                 0 at p = 41,73,89,97,113,137,193 (no sporadic pairs at all).
+                 n=16: 2,1,1,0,0,1,1,0 at p = 17,97,113,193,241,257,337,353.
+                 n=32: 2 at all eight primes.  n=64: 2 at p = 193,257,641.
+            SO THE CONSTANCY IS A CEILING PLUS SATURATION, NOT AN INVARIANT: what is
+            n- and p-independent is the BOUND (now a theorem); the value 2 is that
+            bound being saturated, which needs the sporadic set to be rich enough and
+            FAILS at n <= 16.  #161's four cells are all at n = 32/64, deep in the
+            saturated regime, so none of its numbers change -- only what they mean.
+   ITEM 4  THE COMPOSITION WITH R89/R93, and it is EXACT AT THE PAIR LEVEL AND
+   [EXACT]  HONESTLY NEGATIVE AT THE REPRESENTATIVE LEVEL.
+   [+VOCAB] (a) [VOCAB, definitional] the offset coordinate IS sigma-parity: with
+            anti(1_S) = 1_S - 1_{sigma S}, the coefficient sum on lower-half
+            representatives is +-2 for ALIGNED and 0 for STRADDLING.  True, and it
+            is the t=2 shadow of R89/R93's decomposition -- but it is a RENAMING of
+            the definition and buys nothing on its own.
+            (b) [KILLED] AND IT DOES NOT LIFT TO A TYPE INVARIANT.  Measured at
+            n=32, p=193: AL/AL carries |anti|-profiles (0,2) x 144, (2,2) x 30,
+            (0,0) x 50; AL/ST carries (0,2) x 92, (0,0) x 62, (2,2) x 38.  BOTH
+            TYPES CARRY ALL THREE PROFILES.  The type is the shape of the LEX-MIN
+            and the raw statistic is not it -- the handoff's own lesson, third
+            appearance in this round.
+            (c) [EXACT, the load-bearing one] THE EXCLUDED KEY *IS* THE ANTI-FIXED
+            SECTOR.  Item 2b's exceptional class is B = A + n/2, and R89.3 measured
+            exactly that class: "the sigma-ANTI-invariant (-1) locus: this is
+            exactly the antipodal flips B = A + n/2; c_fold = 0 identically, every
+            EVEN row vanishes, and mean_{m odd}|c^{(m)}|^2/4t = 1.000000 -- R68's
+            equality case", = R93's ker(g) = harith's EXTREMAL class.  AND THE
+            EXCLUSION MECHANISM IS R89's MEASUREMENT READ AS AN OBSTRUCTION: on the
+            anti sector the ODD rows carry ALL the mass, and band-vanishing at q = 1
+            asks the row r = 1 -- AN ODD ROW -- to vanish, which there can happen
+            only degenerately.  SO THE CATALOGUE'S MISSING TYPE IS harith's EXTREMAL
+            CLASS, AND IT IS MISSING BECAUSE THE BAND'S ONLY ROW IS ODD.  That is a
+            structural composition with an exhibited map, not a naming.
+   ITEM 2c  WHY D=2 IS CONSTANT AND D=4 IS NOT -- the alphabet, now precise.
+   [EXACT]  canonical_full quotients BLOCK IDENTITY (the S_B factor) and keeps only
+            the multiset of per-block OFFSET-sets, so the per-side key alphabet is
+            the multisets of size t/(#touched blocks) drawn from D letters.  At D=2,
+            t=2 a non-block 2-set touches two blocks with one offset each: THREE
+            per-side keys ((0,),(0,)) / ((0,),(1,)) / ((1,),(1,)), and item 2's lemma
+            KILLS THE FIRST COORDINATE'S FREEDOM OUTRIGHT while item 2b kills the
+            third key.  At D=4, t=4 the offsets are drawn from a 4-letter alphabet
+            with several block-occupancy patterns and no such collapse exists -- the
+            banked negative control's 11, 1, 138, 82 is what "no ceiling" looks like.
+            THE CONSTANCY IS AN ALPHABET-SIZE FACT AT D=2, NOT A HIDDEN INVARIANT.
+   ITEM 3  THE SCOPE FENCE: DISCHARGED AT THIS CELL, NOT ASSUMED -- and the first
+   [EXACT]  model of it was WRONG, which is why it was run.  R83's block move is
+   [FENCED] WEIGHT-PRESERVING ("configurations M of fixed weight connected by
+            whole-block moves"): remove a full block contained in M, add a full block
+            disjoint from M.  The naive "symmetric-difference with one block" is NOT
+            an R83 move and reported 960 spurious 2-set-to-2-set moves before being
+            corrected.  With the correct move enumerated exactly:
+                 n=16: 120 2-sets -> 113 classes, largest 8,   112 singletons
+                 n=32: 496 2-sets -> 481 classes, largest 16,  480 singletons
+                 n=64: 2016 2-sets-> 1985 classes, largest 32, 1984 singletons
+            i.e. ONE class containing all n/2 blocks, and EVERY non-block 2-set a
+            SINGLETON.  So at t=2, D=2, "not both full blocks" (the catalogue's
+            domain) COINCIDES EXACTLY with R83's "same fibre and not block-
+            reachable".  FENCE, stated in the entry and in the claim: this is a
+            t=2/D=2 coincidence.  R83's whole point is that the two notions differ
+            in general, and at t >= 2D a 2-block union has real block moves
+            available -- the catalogue must NOT be quoted as a classification of
+            R83's sporadic set at any other cell.
+   ITEM 2d  THE MECHANISM, named: THE CHORD LEMMA.  For a non-block 2-set S with
+   [THM]    circular distance w = min(d, n-d) in [1, n/2), S is STRADDLING for
+   [PARTIAL] EXACTLY 2w of the n rotations, and the bad set is, modulo n/2, a SINGLE
+            CYCLIC INTERVAL of length w.  (S straddles iff its short arc contains
+            exactly one of the two half-boundary cuts; w < n/2 admits at most one;
+            each cut is inside for exactly w positions.)  Verified 0 violations at
+            n = 8,16,32,64.  Multiplication by a unit sends w to |u*d|_circ, whose
+            attainable values are exactly the elements of [1, n/2) with v2 = v2(d) --
+            THIS IS THE PRECISE SENSE IN WHICH "UNITS MIX THE OFFSET COORDINATE".
+            COROLLARY [THM]: if v2(dA) = a < b = v2(dB), choose u with u*dA = 2^a;
+            then w'A = 2^a and w'B <= n/2 - 2^b, so w'A + w'B < n/2, the two bad
+            intervals cannot cover Z/(n/2), and a translation aligns BOTH sides.
+            FENCE [PARTIAL]: the equal-valuation case can pin w'A + w'B = n/2 for
+            EVERY unit (dA = 1, dB = n/2 - 1 at n = 32 gives |u|_c + |u(n/2-1)|_c
+            = 16 for all 16 units), so it needs a position argument this round did
+            NOT complete.  It is settled EXHAUSTIVELY instead (0 exceptions at
+            n = 8,16,32,64) and is NOT needed for the ceiling theorem, which rests
+            on item 2's lemma alone.
+   LEAN     IS THE CEILING THEOREM LEAN-SHAPED?  YES, and it is small.  Every step is
+   [TARGET] finite-combinatorial over ZMod (2^v): (i) syndrome-0 iff block (one
+            computation with g^{n/2} = -1); (ii) the lex-min normal form {0, 2^a}
+            (an argmin over a Finset with a two-line minimality argument); (iii) the
+            rho-argument of item 2b (three inequalities); (iv) sigma-exclusion (one
+            line).  No analysis, no archimedean input, no p-adic input -- it is a
+            statement about ZMod n and a single field element of order n.  Offered to
+            the FORMALIZER as a self-contained target; nothing downstream waits on
+            it, so it is OPTIONAL rather than queued.
+   BIT-GAIN 0.0000.  This round is STRUCTURE, not bits: it converts a four-cell
+            measurement into an n- and p-independent theorem and corrects the
+            measurement's headline.  It does not move harith, whose wall (R85/R86/
+            R99: I(0) > 0 on the lateral axis) is untouched -- the catalogue prices
+            NO sporadic pair, and R83's per-critical-pair archimedean check is
+            exactly what it does not supply.
+```
+
+### R102.1 The finding, and its fences
+
+> **`[THM]` The catalogue is a theorem.** At `n = 2^v`, `q = 1` (so `D = 2`), `t = 2`, for **every**
+> valid prime `p`: the full-wreath type count of syndrome-matching not-both-full-block pairs is
+> **`≤ 2`**, and the only possible keys are `ALIGNED/ALIGNED` and `ALIGNED/STRADDLING`. The proof is
+> four finite steps — *(i)* a 2-set has syndrome `0` iff it is a block, so **neither side of a
+> sporadic pair is a block**; *(ii)* **the lex-min of any non-block 2-set is `{0, 2^a}` with
+> `2^a ≤ n/4`, hence ALIGNED**, which alone kills every `STRADDLING/*` key and *is* `#161`'s
+> "type 3 never occurs"; *(iii)* the remaining third key `ALIGNED/ANTI-ALIGNED` occurs **exactly**
+> for `B = σA = A + n/2`; *(iv)* `syn(σA) = −syn(A)`, so a `σ`-pair matches syndromes only if
+> `syn(A) = 0`, i.e. only if `A` is a block.
+
+> **`[EXACT]` And the excluded key is `harith`'s extremal class.** `B = A + n/2` is exactly R89.3's
+> `σ`-**anti**-invariant sector — `c_fold ≡ 0`, every **even** row vanishing,
+> `mean_{m odd}|ĉ^{(m)}|²/4t = 1`, R68's equality case, R93's `ker(g)`. The band at `q = 1` has one
+> row, `r = 1`, and it is **odd** — the very rows that carry *all* the mass on that sector. **The
+> catalogue's missing type is the extremal class, and it is missing because the band's only row is
+> odd.**
+
+> **`[CORRECTED]` `#161`'s "constant 2" is a ceiling plus saturation.** Across 27 cells the ceiling
+> holds `27/27` and `AL/A1` never appears — but the value is `2` at only `12`. At `n = 8` it is `1`
+> (`p = 17`) or `0`; at `n = 16` it runs `2,1,1,0,0,1,1,0` over eight primes. `#161`'s four cells all
+> sit at `n = 32/64`, deep in the saturated regime, so its numbers stand — **what changes is what
+> they mean**: the `n`- and `p`-independent object is the **bound**, not the count.
+
+> **`[FENCE]` Three of them, stated here and carried into the claims.** *(1) Scope.* The catalogue
+> classifies **not-both-full-blocks syndrome-matching pairs**. At `t = 2, D = 2` that coincides
+> **exactly** with R83's non-block-reachable set (verified: one class of `n/2` blocks, every
+> non-block 2-set a singleton, at `n = 16/32/64`) — **and that coincidence is a `t = 2` accident**,
+> since R83's content is precisely that the two notions differ in general. Do not quote the
+> catalogue at any other cell. *(2) Saturation.* `≤ 2` is proved; `= 2` is **measured**, at 12 cells,
+> and is false at `n ≤ 16`. *(3) The chord-lemma corollary* is proved only when
+> `v₂(d_A) ≠ v₂(d_B)`; the equal-valuation case is **exhaustively verified, not proved**, and the
+> ceiling theorem does not depend on it.
+
+> **`[VOCAB→KILLED]` The per-representative `σ`-statistic does not lift.** `|anti(1_S)|` is `2` for
+> ALIGNED and `0` for STRADDLING — definitionally — but at `n = 32, p = 193` **both** types carry
+> **all three** `|anti|`-profiles. Together with the generator-dependence of the raw six-class table
+> (item 1: `g = 8` and `g = 185` differ by the unit `1 + n/2`, giving `80` vs `112` raw-SS pairs from
+> the *same* 416 pairs), this is **the handoff's standing lesson landing three times in one round**:
+> *shape of a representative is not an invariant*, and here it is not even generator-independent.
+
+### R102.2 What changed
+
+```text
+   PROVED [THM]   THE TYPE-CEILING THEOREM: at n = 2^v, q = 1 (D = 2), t = 2, for EVERY
+                  valid p, the full-wreath type count of syndrome-matching
+                  not-both-block pairs is <= 2, with the only keys AL/AL and AL/ST.
+                  Four finite steps; no analysis, no archimedean or p-adic input.
+                  #161's four-cell measurement is now an n- and p-independent theorem
+   PROVED         THE ST/ST ABSENCE IS A ONE-LINE NORMAL-FORM FACT: bitmask order
+                  compares the LARGER element first, so the lex-min of any non-block
+                  2-set is {0, 2^a} with 2^a <= n/4 -- ALIGNED.  No key can straddle
+                  in its first coordinate.  The handoff's "strong orbit statement" is
+                  true and was verified constructively (80/80, 112/112, and 0
+                  exceptions over all 78/1190/12630/115382 pairs at n=8/16/32/64), but
+                  it is not what the catalogue needed
+   PROVED         THE EXCLUDED THIRD KEY AL/A1 IS EXACTLY B = sigma(A) = A + n/2
+                  (rho : x -> -x + 2^a plus a valuation inequality), and sigma-pairs
+                  cannot match syndromes because syn(sigma A) = -syn(A).  Machine-
+                  checked: 0 violations, exhaustive at n = 8,16
+   ADDED  [EXACT] THE COMPOSITION WITH R89/R93 IS THE EXCLUSION ITSELF: B = A + n/2 IS
+                  R89.3's sigma-anti-invariant sector = R93's ker(g) = R68's equality
+                  case = harith's EXTREMAL class, and it is excluded because on that
+                  sector the ODD rows carry all the mass while the q=1 band IS the
+                  single odd row r = 1
+   CORRECTED      #161's HEADLINE: "constant 2, a genuinely n- and p-independent exact
+                  invariant" is TOO STRONG.  27-cell sweep: ceiling <= 2 at 27/27,
+                  AL/A1 never seen, but the value is 2 at only 12 -- 1 at (8,17),
+                  (16,97), (16,113), (16,257), (16,337) and 0 at ten cells with no
+                  sporadic pairs.  CEILING (theorem) + SATURATION (measured, n >= 32).
+                  #161's numbers all stand; their interpretation changes
+   CORRECTED      THE RAW SIX-CLASS TABLE IS GENERATOR-DEPENDENT.  order_n_generator
+                  (193,32) = 185 and the naive g = 8 differ by 8 = 185^17, i.e. by the
+                  unit 1 + n/2 that flips odd points' offsets -- giving ST/ST = 112 vs
+                  80 over the SAME 416 unordered sporadic pairs and the SAME canonical
+                  catalogue (AL/AL 224, AL/ST 192).  Resolves the handoff's 80-vs-112
+                  discrepancy with neither number wrong
+   ADDED  [EXACT] THE SCOPE FENCE DISCHARGED AT t=2/D=2 (not assumed): with R83's
+                  WEIGHT-PRESERVING block move enumerated exactly, the classes on
+                  2-subsets are ONE class of all n/2 blocks plus every non-block 2-set
+                  as a SINGLETON (113/481/1985 classes at n = 16/32/64).  So "not both
+                  full blocks" = "same fibre, not block-reachable" EXACTLY here -- and
+                  the fence is that this is a t=2 accident
+   ADDED  [THM]   THE CHORD LEMMA: a non-block 2-set of circular distance w straddles
+                  for exactly 2w of the n rotations, and the bad set is a single
+                  cyclic interval of length w mod n/2.  This is the exact sense in
+                  which "units mix the offset coordinate": u sends w to |u d|_circ,
+                  whose range is the elements of [1,n/2) of the same 2-adic valuation
+   PARTIAL        the chord-lemma corollary (both sides alignable by one unit + one
+                  translation) is PROVED when v2(dA) != v2(dB) and only EXHAUSTIVELY
+                  VERIFIED when they are equal -- where the union bound is pinned at
+                  exactly n/2 for every unit.  Not needed for the ceiling theorem
+   KILLED [VOCAB] the per-representative sigma-statistic |anti(1_S)| does NOT lift to
+                  a type invariant: both types carry all three profiles at n=32,p=193
+   OFFERED        the ceiling theorem as an OPTIONAL formalizer target -- entirely
+                  finite-combinatorial over ZMod (2^v), no downstream consumer waiting
+   BIT-GAIN       0.0000.  Structure, not bits.  harith's wall is untouched: the
+                  catalogue prices NO sporadic pair, and R83's per-critical-pair
+                  archimedean check is exactly what a shape classification cannot give
+```
+
+**The finding, in two sentences.** `#161`'s exact 2-type catalogue is now a **theorem rather than a
+measurement** — at `D = 2`, `t = 2` the full-wreath type count is `≤ 2` for **every** `n = 2^v` and
+**every** valid `p`, because the lex-min of any non-block 2-set is `{0, 2^a}` with `2^a ≤ n/4` and is
+therefore **ALIGNED** (which alone is `#161`'s missing `STRADDLING/STRADDLING`), while the one
+remaining key `ALIGNED/ANTI-ALIGNED` occurs **exactly** on `B = A + n/2` and is killed by
+`syn(σA) = −syn(A)`. That excluded class is not incidental: it is **R89's `σ`-anti-fixed sector**,
+`harith`'s extremal class, and it is excluded precisely because the `q = 1` band consists of the
+single **odd** row that carries all of that sector's mass — and the price of the upgrade is a
+correction, since the sweep shows `#161`'s "constant 2" is a **ceiling that happens to be saturated
+at `n ≥ 32`** and is `1` or `0` at `n ≤ 16`.

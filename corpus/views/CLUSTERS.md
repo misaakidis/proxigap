@@ -207,6 +207,10 @@ mindmap
         ■ BEYOND.JOHNSON.TWO.LEMMAS.SHORT
         ■ CODE.CRYSTAL.GENERAL.DEFINITION
         ■ COMMUTANT.GROUPOID.THM
+    structure
+      (unclustered)
+        ▨ CONSTANT.TWO.IS.A.CEILING.PLUS.SATURATION.AND.RAW.BLOCK.SHAPE.IS.GENERATOR.DEPENDENT
+        ■ D2.CRITICAL.PAIR.TYPE.CEILING.IS.TWO.AND.THE.EXCLUDED.KEY.IS.THE.SIGMA.ANTI.SECTOR
     the bridge
       compressor reading
         ✗ OBJ.SIGMA.HASH
@@ -360,6 +364,12 @@ mindmap
 | cluster | claims | notes | code |
 |---|---|---|---|
 | (unclustered) | `ANCHORED.RIGIDITY.IMPLIES.PRIZE.THM`, `ANCHORED.TWOBRANCH.THM`, `RIGIDITY.BRIDGE.THM`, `GALOIS.BAND.ORBIT.UNGATED`, `VACUUM.CRYSTAL.CHAR0.THM`, `R15.CONFIRMED.FIRST.CONTACT`, `TIGHT.ESTIMATE.WALL.MODE12`, `COUNTING.FRAME.UNGATED.LP.LIVE`, `RIGIDITY15.THM`, `MULTIPLICITY15.THM`, `SINGLEROW.MULTIPLICITY.THEOREM`, `HARITH.IS.FIBRE.TRANSITIVITY`, `SVN.FINITE.THM`, `FOLDTRANS.INDUCTION.DEGENERATE`, `COMMUTANT.GROUPOID.THM`, `LIT.COSET.CONFIRMED.NO.PRIOR.ART`, `PHASE.PLANE.BEYOND.JOHNSON`, `BEYOND.JOHNSON.TWO.LEMMAS.SHORT`, `KSV.LEVER.RETRACTED.TWICE`, `CRYSTAL.FRACTION.NEVER.INTEGRAL`, `ISODUAL.ENUMERATOR.COLLAPSES`, `ANTISYMMETRY.NO.SPLIT`, `EXCEPTIONALS.ARE.R15.MULTIPLICITY`, `NORMBOUND.COMPLETE.BREAK1B`, `ROW.REFACTOR.THM`, `CODE.CRYSTAL.GENERAL.DEFINITION`, `HALFBLOCK.MAXIMAL.RADICAL.TIGHT.BY.ONE` | `Proxigap/Domain/Anchored.lean`, `Proxigap/Domain/Commutant.lean`, `Proxigap/Domain/DEEP.md`, `Proxigap/Domain/Multiplicity15.lean`, `Proxigap/Domain/NormBound.lean`, `Proxigap/Domain/PhasePlane.lean`, `Proxigap/Domain/ROUTES.md`, `Proxigap/Domain/Rigidity15.lean`, `Proxigap/Domain/RigidityBridge.lean`, `Proxigap/Domain/StoneVonNeumann.lean`, `Proxigap/univ/Vacuum.lean` | `experiments/r15_galois_multiplicity.py`, `experiments/r16_flatness_audit.py`, `experiments/r20_valuation_profile.py`, `experiments/r21_fold_trans_ladder.py`, `experiments/r22_phase_plane.py` |
+
+### structure
+
+| cluster | claims | notes | code |
+|---|---|---|---|
+| (unclustered) | `D2.CRITICAL.PAIR.TYPE.CEILING.IS.TWO.AND.THE.EXCLUDED.KEY.IS.THE.SIGMA.ANTI.SECTOR`, `CONSTANT.TWO.IS.A.CEILING.PLUS.SATURATION.AND.RAW.BLOCK.SHAPE.IS.GENERATOR.DEPENDENT` | `Proxigap/Domain/ROUTES.md` | `experiments/r102_orbit_theory.py`, `experiments/r102_ss_orbit_check.py`, `experiments/r102_type_ceiling_sweep.py` |
 
 ### the bridge
 
