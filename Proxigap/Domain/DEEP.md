@@ -4795,3 +4795,59 @@ fermion literature (toric code has one, double semion does not — where
 does OUR full-rank form sit?). If it lands, G7 resolves POSITIVE with
 an exact address, and the dressing interface gets its first concrete
 object.
+
+---
+
+## Why it is still a conjecture — and what happens at the surface of the sliver (2026-07-30, orchestrator synthesis in the ultrametric/horizon language of the recent arc)
+
+**What the sliver IS, geometrically.** The budget 2^128 is the horizon
+capacity; the crystal count C(128,64) is the occupied part; the sliver
+2^128/C(128,64) = 14.21 is the HEAD-ROOM — the crystal fills the
+horizon to within 3.83 bits, and the vacancy is exactly one Gaussian
+normalization √(2πB): **the sliver is the equatorial Gaussian collar
+of the horizon — its thermal width, 3.83 bits of fuzz.** (Machine-
+checked as the repaired margin; the collar's width is the same
+Stirling object at every level, π only in its limit shadow.)
+
+**What harith says in this language.** The conjecture is that the
+collar is EMPTY of impostors: no configuration's fibre lands in the
+annulus between the crystal count and the budget. The census measures
+the collar empty in every reachable cell; the adversarial search is
+the attempt to build something that lives there; the prize is the
+proof of vacancy.
+
+**Why it is STILL a conjecture — the two-places diagnosis, now
+proof-grade.** The collar is a JOINT object of the two places, and
+every instrument we own lives at one:
+- Its POSITION (the count, C(128,64)) is place-2 pure — exact,
+  tree-native, fully understood (valuations, shells, Galois; R69's
+  v₂ formula evaluates it).
+- Its WIDTH (the Gaussian factor, Γ(1/2)) is archimedean — and R68
+  proved our archimedean possessions are the Γ-of-the-COUNT, not the
+  Γ-of-the-HEIGHT: we own the collar's width as a number, not as a
+  bound on what can sit inside it.
+- The finite-place tools are proven inert or capped (R36-R38, R67,
+  R68: the extremizer attains every bound — finite data is CONSISTENT
+  with an inhabited collar); the height family is direction-wrong;
+  the symplectic frame has no loops. Absence-of-impostors is an
+  archimedean-sized absence over 2^(10^6) configurations, and the
+  tree certifies presence (valuations), never absence at the other
+  place.
+So the conjecture persists because **the sliver's surface is exactly
+where the two places meet, and no instrument lives at both.** The one
+surviving route (exact evaluation, R69) is precisely the attempt to
+build a two-place instrument: the v₂ formula at 2 composed with the
+odd part at ∞ — its named successor question (the lower bound on
+ord_{X+1}(c_fold mod 2)) is the current form of "measure the collar
+from both sides at once."
+
+**The entropy phrasing, for the record.** The horizon is filled to
+124.17 of 128 bits — 97% in log terms — and the vacancy is one
+Gaussian width. A physicist would call the collar the horizon's
+quantum broadening and expect it to hold ~e^{S_fluct} near-states;
+the census says it holds NONE; harith is the claim that the
+arithmetic horizon is sharper than thermal — **a horizon with no
+fuzz, in a model whose every other surface is exact.** That is
+either the deepest fact in the program or the place a counterexample
+lives; the two experiments that decide (adversarial search, exact
+evaluation) are both running.
