@@ -638,3 +638,42 @@ to the world needs the token claim, audited to zero at R64; its threshold
 is `q ≤ log₂Ω(n,t)/log₂p`, so the line depends on `t` and `p` too. The
 code-rate/`¼` contact is dead on a units audit (`½ ≠ ¼`, and the model's
 entropy-area coefficient is exactly `1`).
+
+## Status appends (post-R67 — the symplectic attack on harith)
+
+**A route-space exclusion, in R44's genre — the anomaly arc is off the
+critical path.** `σ mod 8` is a datum at the place 2, and R44 proved no
+finite conjunction of finite-place conditions forces vanishing. So the
+`ζ₈`/Milgram arc (R45, R46, R55, R57, R58, R62, R65) **provably cannot
+contribute to a proof of `harith`.** More generally: **the whole
+symplectic frame is finite** — phase space `(ℤ/n)²`, Lagrangian
+Grassmannian (`2n − 1` points, so `π₁ = 0` and there is no Maslov index
+at all), reduction, moment map — so it supplies only finite-place data.
+**R60.5's demand sharpens: neither the axioms nor the symplectic frame
+built on them contains an archimedean datum**, and the missing input must
+come from the height/Mahler family (R56.2,
+`notes/heights_and_the_window.md`). Recorded here because it retires a
+class of attempts, which is the registry's job.
+
+**Where `harith`'s wall is, restated for future rounds.** Not at the
+dimension: our statement's char-0 version is **true** at 2-power
+dimension (R40.1, Lam–Leung). At the **characteristic** — and R40.1
+already named the breaking step (mod `p`, the antipodal classification is
+wildly false, one linear condition having ≈ `2^n/p` solutions). Any future
+angle indexed by "what goes wrong at 2" is in the wrong variable.
+
+**Two thresholds now measured, for pricing future mechanisms.**
+Localization is exact at `r = 2` and reaches `2` of `4096` band rows
+(`2^{−11}`); the wall is at `r = 3` exactly. And the fold's collapse factor
+on configurations is `2^{|M|}`, so at the prize `2^{520192}` — any descent
+argument through the fold overshoots the `2^{128}` target by `520064` bits
+(R38's verdict, now with the factor).
+
+**One geometric restatement worth keeping.** `harith`'s hypothesis is the
+vanishing of the characteristic function on a **segment of one Lagrangian
+line** (`{0} × {1..q}`, i.e. `q` of `n²` phase-space points, `2^{−28}` at
+the prize), and **admissibility `R ∩ H^⊥ = ∅` is the disjointness of that
+segment from where the crystal's Lagrangian meets the momentum
+Lagrangian.** Zero bits, but it is the sharpest available picture of what
+the conjecture assumes — and it quantifies why Hudson-type theorems cannot
+be borrowed: their hypothesis is `2^{28}` thicker.
