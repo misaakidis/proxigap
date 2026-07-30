@@ -6425,3 +6425,68 @@ locates the distortion cliff; and the only proof-shape in history that
 has ever beaten this kind of archimedean wall is a Bochner-type exact
 sum-of-squares identity — which is what "exact evaluation from outside"
 should be looked for as.
+
+---
+
+## Brainstorm: inside the object — the log-unit lattice guess (2026-07-30)
+
+*Orchestrator round, user-seeded: "what is going on inside the object —
+a fundamental property of information condensate orbits; how is
+information mapped to our manifolds, and which manifold/tensor
+field/matrix/vector/bit gives the properties?" Adjudication = R96.
+Speculation level flagged: the chain below is assembled from THMs but
+the identification itself is a GUESS.*
+
+**THE GUESS: the object's interior is the Galois module of cyclotomic
+units seen through the Minkowski log embedding — the crystal's
+archimedean twin lattice.**
+
+1. **The number is a resultant, its floor a unit condition.** R94:
+   |N(c(ζ))| = 2^φ(n)·|Res(Φ_n, D)| ≥ 2^φ(n), equality iff 1_A(ζ_n) is
+   a UNIT. So the band-interior question = when does a 0/1
+   configuration evaluate to a cyclotomic unit, and how close can it
+   come — a unit-group/class-group question.
+2. **The information map is the log embedding.** Configuration (bits) →
+   indicator polynomial → multiplicative evaluation on the Galois
+   orbit; the canonical linearization is λ(c) = (log|c(ζ^m)|)_{m prim}
+   in the trace hyperplane. λ(c) IS the lateral-log data the shells
+   provably do not see (R92's factor-49 pairs) and the log layer above
+   Parseval (R94's Jensen gap). R94's theorem = configurations live in
+   the half-space Σλ ≥ φ(n)·log 2, flips on the boundary hyperplane
+   when Res is a unit.
+3. **The dictionary.** bit = the mod-8 anomaly (semion/ζ₈, the
+   metaplectic double-cover sign). vector = λ(c). matrix = the
+   REGULATOR matrix (log|σ_j(u_i)|) — Galois × archimedean-log, the
+   two axes coupled in one array; det = covolume. manifold = the FLAT
+   TORUS ℝ^r/Λ_units — and flat torus ⟹ χ = 0 ⟹ CAT(0)-flat ⟹ L = 1:
+   every banked flatness (R76 parabolic, R87 Birkhoff neutrality, the
+   Bieberbach space group) is THIS torus's flatness. tensor field =
+   the atomic condensate measure at the origin cell; "information
+   condensate orbits" = Galois translates on the torus; mod symmetry =
+   #137's conjugacy classes.
+4. **harith as a shortest-vector statement.** Place-2 crystal = a
+   lattice in frequency space; place-∞ crystal = the unit lattice in
+   log space; vacuum uniqueness = no configuration's log-vector lands
+   in the forbidden ball around the origin except the crystal's own —
+   a minimum-distance/SVP-type statement for the second crystal.
+5. **Two consistency checks.** (a) The knife-edge q·log₂p = n is an
+   information-capacity EQUALITY (surface channel capacity = bulk
+   entropy) — the condensation threshold; "information condensate" is
+   the right name (Schwarzschild at zero slack, banked). (b) THE
+   INEFFECTIVITY RHYME GETS A CANDIDATE CAUSE: regulator/class-number
+   lower bounds are the classically ineffective statements
+   (Brauer–Siegel, Siegel zeros). If the wall's number is
+   regulator-type, the thrice-observed rhyme (Voronin R88, Σ₁ witness
+   R89, least admissible prime R95) is inheritance, not coincidence.
+6. **The testable edge.** Power-of-two cyclotomic log-unit lattices
+   are the central object of the Cramer–Ducas–Peikert–Regev line
+   (lattice cryptography: cyclotomic units give a short basis;
+   explicit dual-norm bounds). If the flip-class geometry is literally
+   the CDPR lattice geometry, there exist QUANTITATIVE theorems about
+   exactly our object at exactly our conductor. Fetch-first mandatory;
+   kill-tests: (i) our λ-vectors are logs of algebraic integers, not
+   units — is the lattice the right comparison or only the ambient
+   frame? (ii) SPECTRAL/CONIC triage of any imported bound;
+   (iii) R74/R80 check — a short-basis certificate is a certificate;
+   (iv) the Weil-rep/metaplectic fence from R90 applies to any
+   identity built here.
