@@ -1,5 +1,15 @@
 # Task #137: critical-pair count modulo symmetry — CONSISTENT WITH POLYNOMIAL (constant, on the matched cell)
 
+**Motivation note (2026-07-30, post-hoc correction from the coordinator,
+no change to spec or computation):** R99 killed the equivariant
+Sayre–Nullstellensatz invention this task was briefly framed against
+outright — its certificate space is G-orbits-on-subsets, not conjugacy
+types, and it exceeds brute force by 2^17.5 at the prize (dead, not
+relocated). #137's *original* motivation stands unchanged and is why
+this was worth finishing regardless: poly type-count ⟹ a finite
+certificate list for the band interior (R83/R77's finitization branch);
+exp type-count ⟹ only uniform bounds are available, not an enumeration.
+
 `experiments/critical_pairs_mod_symmetry.py`. Spec relayed in full by
 the coordinator (no TaskGet access); the group is grounded in DEEP.md's
 "The word/conjugacy/isomorphism hierarchy" section: `AGL_ONLY` =
