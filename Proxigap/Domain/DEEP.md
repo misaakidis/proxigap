@@ -4742,3 +4742,56 @@ capacity term behaves as w = −1 (content-independent — the
 cosmological-constant EOS); QCD deconfinement rhymes with the
 freeze-out transitions (the q = t−1 collapse) but no exact statement
 is claimed. R71 to keep or kill both.
+
+---
+
+## Three answers: the halved sliver, why ultrametric, and the fermion pre-registration (2026-07-30, orchestrator; fermion half dispatched as R72)
+
+**1. Why the prize margin is the halved sliver — the bookkeeping in one
+paragraph.** The budget is 2^128. The OLD law counted the top fibre as
+C(B−1, ⌊t/D⌋)+1 ≈ C(127,63); the margin (budget over count, in bits)
+came out ≈ log₂(16√π) = 4.83 — because C(128,64) ≈ 2^129/(16√π)
+(Sliver.lean's rational, exactly). R71's repair says the true count is
+C(B, ⌊t/D⌋) — one more block of freedom, and by R61's Pascal identity
+(C(128,64) = 2·C(127,64)) that is EXACTLY a factor 2 = one bit. Same
+budget, count doubled, margin down one bit: log₂(16√π) − 1 =
+log₂(8√π) = 3.8286. Nothing about the sliver constant changed; the
+prize still holds under the repaired law; the margin just paid one bit
+to the corrected branch count. "Halved sliver" = the old margin
+constant divided by the Pascal factor the repair costs.
+
+**2. Why we work in ultrametric space — and what it gives and takes.**
+We did not choose it: the PRIZE's own domain is μ_n at n = 2^20 (the
+deployed smooth domain; the invoice explains why engineering put it
+there), and a 2-power cyclic group has a chain subgroup lattice, which
+IS ultrametricity. What it GIVES the research: exactness everywhere —
+the fold tower with exact-height, the 13-shell decomposition that
+organized every attack, Galois orbits = shells, exact renormalization,
+exact spectral/Poincaré constants (R70: exact where Euclid is "very
+hard"), the crystal/gas dichotomy with no third phase. What it TAKES:
+the same ball/coset structure that gives exactness IS the degeneracy
+the prize asks to bound — full cosets are exactly the configurations
+that kill every band row (R71's repair is a coset statement). And the
+deepest cost (R44/R67/R68): the ultrametric side is now essentially
+UNDERSTOOD — the one thing it provably cannot supply is the
+archimedean datum a proof needs. We work in ultrametric space because
+the problem lives there; the problem is hard because the answer
+partly doesn't.
+
+**3. The fermion pre-registration (→ R72).** R50 killed fermionic
+STATES (no antisymmetric amplitudes in the occupation description).
+But statistics of EXCITATIONS is a different layer: the model's anyon
+data is the quadratic form θ_j = e^{2πi·j²/(2n)} (R55's σ-form), and
+θ_j = −1 ⟺ j² ≡ n (mod 2n) ⟺ **v₂(j) = v/2 exactly**. Candidate
+theorem: THE CRYSTAL HOSTS FERMIONIC-STATISTICS EXCITATIONS AT
+PRECISELY THE MID-TOWER SHELL v₂ = 10 = v/2 — the geometric-mean
+scale √n. Fermions would emerge not from strings but from the
+quadratic form, located at the tower's midpoint; the semion (our
+rank-1 class, θ = i) is the half-way statistics whose square sits at
+−1. R72 must verify the anyon assignment honestly, reconcile with
+R50's kill (states vs braiding — different layers, no contradiction
+if both hold), and check against the Levin–Wen/toric-code emergent-
+fermion literature (toric code has one, double semion does not — where
+does OUR full-rank form sit?). If it lands, G7 resolves POSITIVE with
+an exact address, and the dressing interface gets its first concrete
+object.
