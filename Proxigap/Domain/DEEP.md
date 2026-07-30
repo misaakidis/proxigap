@@ -5112,3 +5112,43 @@ levels, each grounded:
    R73's measured 2^18 group deficiency. Complexity in the crystal
    = the cost of translating between its two places, and the model
    prices that cost exactly: one equation per 2^18 of gap.
+
+---
+
+## The threshold-gap attack: the v₂(p−1) hypothesis (2026-07-30, orchestrator pre-registration for R77)
+
+R75's lever: place-2 forcing saturates at p = 12289 = 2^13.6 where the
+window note's theorem needs p > 2^80. The theorem prices the threshold
+in log p (Landau+Jensen counting). Pre-registered alternative: **the
+true threshold is governed by v₂(p−1) — the tower depth the prime
+hosts — not by log p.** Evidence shape: saturation ratio grows 97 →
+193 → 12289 as v₂(p−1) goes 5 → 6 → 12. If true, the consequence is
+decisive: the prize prime has v₂(p−1) ≥ 20 = MAXIMAL by its own
+admissibility (p ≡ 1 mod 2^20) — the prize sits in the deepest forcing
+class automatically, and the bit is collected at the prize whatever
+happens at generic primes. DISCRIMINATING MEASUREMENT (cheap,
+pre-specified): at n = 32, primes of similar magnitude with different
+v₂(p−1) — 97(5), 193(6), 257(8), 353(5), 449(6), 577(6), 641(7),
+769(8) — measure the forcing/saturation statistic vs v₂(p−1) at fixed
+size. Monotone in v₂ at fixed log p ⟹ hypothesis; monotone in log p
+at fixed v₂ ⟹ the theorem's pricing stands and the gap is real work.
+
+## Seed batch (2026-07-30): SMBH spin — chaotic accretion, spin-flip, mass limits, GeV excess (user material; R78 queued)
+
+User seeds: chaotic-accretion statistical spin-down (retrograde lever
+arms), the SMBH mass limit ~5×10^10 M☉ crossed at modest spin,
+spin-flip in mergers, the Galactic Center GeV excess, arXiv:1306.3873.
+Pre-registered contacts for R78 (verify or kill): the model's BH = a
+saturated fibre; its SPIN = the fibre's angular (Galois-orbit) content
+— AngularMomentum.lean's rotation number is the exact object; chaotic
+accretion = random Kawasaki moves ⟹ statistical isotropization of the
+angular content (entropy-driven spin-down — does the model PROVE the
+retrograde-favored asymmetry: adding a random block reduces net
+rotation number in expectation?); the spin-dependent mass limit = does
+Λ_max (capacity) depend on the fibre's angular profile (anchored
+structure is angular-blind — check: the classification counts by
+block-occupancy only ⟹ capacity is SPIN-INDEPENDENT in-model, a
+sharp disagreement-or-refinement against the astrophysics); spin-flip
+in mergers = fibre-merge events reorienting the dominant Galois
+component. GeV excess: likely VOCAB, kill fast unless an exact
+channel exists.
