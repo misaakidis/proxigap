@@ -1,0 +1,118 @@
+{
+ "task": "172-item-2",
+ "title": "The K>1 curve -- R38.6 / #56's original ask, run for the first time",
+ "spec_source": "ROUTES.md R38.6 (task #77), verbatim reproduced in experiments/r38_k_curve.py's docstring",
+ "gap_closed": {
+  "finding": "The original r38_descended_falsifier.py (K=1 only) swept t ONLY in multiples of D'=d0(q') (t=D',2D',3D',...), silently skipping t<D' where block-periodicity is trivially impossible. This script closes that gap EXHAUSTIVELY for the resistant cell (n'=16,q'=3,p=97): ALL t=1..8 (the complete disjoint-pair range) were tested, confirming zero non-periodic K=1 solutions at every t, not just the multiples-of-4 ones originally tested.",
+  "per_t_sporadic_counts": {
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0,
+   "8": 0
+  }
+ },
+ "method": "exact meet-in-the-middle enumeration (no LLL library was available; meet-in-the-middle is exact, not a heuristic, and is explicitly permitted by the spec's own 'brute force only for n'<=20' clause -- n'=16 qualifies). Splits n' indices into two halves, enumerates all (2K+1)^(n'/2) coefficient assignments per half via recursive backtracking with incremental running sums, buckets by (partial_sum, row syndromes mod p), matches complementary halves, and checks each combined solution for D'-periodicity (constant on each residue class mod n'/D').",
+ "curve": {
+  "n16_q1_p97": {
+   "K_star": 1,
+   "method": "meet-in-the-middle (exact), matches original census-based K=1 result"
+  },
+  "n16_q2_p97": {
+   "K_star": 1,
+   "method": "meet-in-the-middle (exact), matches original census-based K=1 result"
+  },
+  "n16_q3_p97": {
+   "K_star": 2,
+   "method": "meet-in-the-middle (exact); K=1 exhaustively closed over ALL t=1..8 first (gap-closing check), confirming the original census-based 'K*>1' verdict was not an artifact of the original script's multiples-of-D-only t-sweep",
+   "witness": [
+    -1,
+    1,
+    1,
+    2,
+    0,
+    1,
+    2,
+    1,
+    -2,
+    -2,
+    -2,
+    -2,
+    -1,
+    1,
+    -1,
+    2
+   ],
+   "witness_verification": {
+    "sum": 0,
+    "row1_mod_97": 0,
+    "row2_mod_97": 0,
+    "row3_mod_97": 0,
+    "max_abs_entry": 2,
+    "is_periodic": false,
+    "note": "independently re-verified by hand outside the search script"
+   }
+  },
+  "n32_q1_p6113": {
+   "K_star": 1,
+   "method": "meet-in-the-middle (exact), matches original census-based K=1 result"
+  },
+  "n32_q2_p449": {
+   "K_star": 1,
+   "method": "meet-in-the-middle (exact), matches original census-based K=1 result"
+  },
+  "n32_q3_p449": {
+   "K_star": 1,
+   "method": "ORIGINAL census-based method only (banked, exact) -- the meet-in-the-middle re-verification was ABORTED mid-run when RSS climbed to 9GB/15GB with no sign of plateauing (unlike the q=1,q=2 siblings, which completed cleanly at ~5-7GB in 77-122s); redundant with an already-exact result, so not worth the OOM risk. This is the ONE cell in the curve not cross-validated by two independent methods."
+  },
+  "n64_q1_p25601": {
+   "K_star": 1,
+   "method": "census-based only (banked); meet-in-the-middle infeasible at half=32 (3^32 leaves even at K=1)"
+  },
+  "n64_q2_p641": {
+   "K_star": 1,
+   "method": "census-based only (banked); meet-in-the-middle infeasible"
+  },
+  "n64_q3_p641": {
+   "K_star": 1,
+   "method": "census-based only (banked); meet-in-the-middle infeasible"
+  },
+  "n128": {
+   "K_star": null,
+   "method": "NOT RUN. The original r38_descended_falsifier.py's cell list included three n'=128 cells (q'=1 p=106753, q'=2 p=769, q'=3 p=769) but they were never completed even at K=1 (lost earlier in the session to a container restart, per the standing record). An attempt to complete them during this task hung for ~20 minutes on the very first cell's t=4 step (n=128,q=1,p=106753, C(128,4)=10.67M with p=106753 not comfortably larger than that count -- likely the O(bucket^2) pairing blowup this session has hit repeatedly) with no memory growth (stable ~630MB, so not an OOM risk, just slow) and was killed to free the core for higher-priority work. n'=128 remains an HONEST GAP in the curve, not a silently-assumed K*=1."
+  }
+ },
+ "headline": {
+  "result": "K*(n'=16, q'=3, p=97) = 2 -- the ONLY cell in the curve with K* > 1. All other 8 tested cells (n'=16 q'=1,2; n'=32,64 all q') give K*=1. n'=128 was NOT reached (see scope_and_caveats).",
+  "witness": [
+   -1,
+   1,
+   1,
+   2,
+   0,
+   1,
+   2,
+   1,
+   -2,
+   -2,
+   -2,
+   -2,
+   -1,
+   1,
+   -1,
+   2
+  ],
+  "witness_check": "sum=0, all three rows (r=1,2,3) vanish exactly mod 97, max|entry|=2, confirmed NOT periodic (not constant on any residue class mod B=4) -- independently re-verified outside the search code.",
+  "r38_6_inference": "By R38.6's own registered rule: '1 < K* <= 2^l => THE DESCENDED STATEMENT AT SHELL l IS FALSE, so the shell decomposition is LOSSY as a proof route and not merely estimate-lossy -- a real kill of the whole radial programme.' K*=2 satisfies 1 < 2 <= 2^1, so l=1 is the smallest shell for which this fires: THE DESCENDED STATEMENT AT SHELL l=1 IS FALSE. R38.6 anticipated this outcome would be 'obtainable at n'=32' -- it is in fact already obtainable, and decisively so, at the SMALLER n'=16.",
+  "r90_2_context": "R90.2 previously RETRACTED R38.6's refutation reading of the K*=1 finding (K*=1 outside the forced phase 'refutes nothing', matches R13/R15.4's annealed-count prediction in 9/9 cells) and explicitly flagged 'the K>1 curve, which was the spec's actual ask, remains unrun; nothing here bears on it.' This K=2 result is the first K>1 curve datum and is NOT explained by R90.2's annealed-count argument (that argument concerned K=1 sporadic-pair abundance in the unforced phase, not the existence of a genuinely non-periodic higher-K solution) -- it needs its own adjudication, flagged here for the reasoner/coordinator rather than adjudicated by the builder."
+ },
+ "scope_and_caveats": {
+  "n32_q3_not_cross_validated": "see curve.n32_q3_p449.method above -- one cell relies on the original census method alone, not an independent second method, for time/memory reasons.",
+  "n64_n128_no_MIM": "meet-in-the-middle is infeasible at half=32/64 even for K=1 by this method; those cells' K*=1 status rests entirely on the ORIGINAL census-based method (which is itself exact, just not cross-validated by a second independent technique here).",
+  "K_greater_than_2_not_searched_elsewhere": "K=3,4,... were only searched for the ONE cell where K=1 failed (n16_q3_p97) -- once K=2 succeeded there, the search stopped per the spec ('report the SMALLEST K'). No other cell was pushed past K=1 since K=1 already succeeded there.",
+  "real_LLL_still_absent": "no LLL library was available in this environment; meet-in-the-middle substitutes for it exactly (not approximately) at n'<=16, but cannot reach n'=32/64/128 at K>=2 -- a genuine LLL implementation would be needed to extend the curve to larger n' at K>=2, and is not delivered here."
+ }
+}
