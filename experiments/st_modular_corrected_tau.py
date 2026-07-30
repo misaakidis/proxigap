@@ -216,6 +216,73 @@ def anomaly_target(n):
     return scal(pref, mul(n, root2, one_plus_i))
 
 
+def gauss_target(n):
+    """sqrt(n)*zeta_8, exactly, as an element of Z[zeta_{2n}].
+
+    sqrt(n) = 2^{v/2} for v even; = 2^{(v-1)/2}*sqrt 2 for v odd, and
+    sqrt 2 = zeta_8 + zeta_8^{-1}.  zeta_8 = zeta_{2n}^{n/4}."""
+    v = n.bit_length() - 1
+    z8 = zeta_pow(n, n // 4)
+    if v % 2 == 0:
+        return scal(2 ** (v // 2), z8)
+    root2 = add(zeta_pow(n, n // 4), zeta_pow(n, -(n // 4)))
+    return scal(2 ** ((v - 1) // 2), mul(n, root2, z8))
+
+
+def antidiag_support(n, A):
+    """(off-antidiagonal nonzero entries, antidiagonal nonzero entries)."""
+    off = on = 0
+    for j in range(n):
+        for l in range(n):
+            if not is_zero(A[j][l]):
+                if (j + l) % n == 0:
+                    on += 1
+                else:
+                    off += 1
+    return off, on
+
+
+def variant_sweep(n):
+    """Which (S, T) convention, if any, satisfies (ST)^3 = c*S^2?
+
+    T variants:  A = zeta_{2n}^{j^2}      the corrected Weil twist
+                 B = zeta_{2n}^{j^2 + j}  the shifted/even-n Weil twist
+                 C = zeta_n^{j^2}         the old tau^2 harness
+    S variants:  + = zeta_n^{jk}          - = zeta_n^{-jk}
+    """
+    out = {}
+    Ss = {"+": build_S(n),
+          "-": [[zeta_pow(n, -2 * j * k) for k in range(n)] for j in range(n)]}
+    Ts = {"A": build_T_weil(n),
+          "B": [[zeta_pow(n, (j * j + j) % (2 * n)) if j == k else zero(n)
+                 for k in range(n)] for j in range(n)],
+          "C": build_T_quad_old(n)}
+    for sname, S in Ss.items():
+        S2 = mat_mul(n, S, S)
+        for tname, T in Ts.items():
+            ST = mat_mul(n, S, T)
+            ST3 = mat_mul(n, mat_mul(n, ST, ST), ST)
+            off, on = antidiag_support(n, ST3)
+            c = find_scalar(n, ST3, S2)
+            key = f"S{sname}T{tname}"
+            rec = {"offdiag_nonzero": off, "antidiag_nonzero": on,
+                   "scalar": c is not None}
+            if c is not None:
+                cn = numeric(n, c)
+                rec["c_numeric"] = [cn.real, cn.imag]
+                rec["c_eq_target"] = eq(c, anomaly_target(n))
+                rec["c_eq_gauss"] = eq(c, gauss_target(n))
+            out[key] = rec
+            flag = ("SCALAR c, |c|=%.4f" % abs(numeric(n, c))) if c is not None \
+                else f"no scalar ({off} off-antidiagonal of {n * n})"
+            tgt = ""
+            if c is not None:
+                tgt = ("  = n^(3/2)zeta_8: " + str(rec["c_eq_target"])
+                       + " | = sqrt(n)zeta_8: " + str(rec["c_eq_gauss"]))
+            print(f"      S{sname} T{tname}: {flag}{tgt}")
+    return out
+
+
 def run(n):
     print(f"\n=== n = {n}   (ring Z[zeta_{2 * n}] = Z[X]/(X^{n}+1), exact) ===")
     res = {"n": n}
@@ -252,6 +319,9 @@ def run(n):
             res["c_over_target_numeric"] = [ratio.real, ratio.imag]
             print(f"      ratio c / (n^(3/2) zeta_8)            = "
                   f"{ratio.real:.6f} {ratio.imag:+.6f}i   |ratio| = {abs(ratio):.6f}")
+
+    print("      variant sweep (which convention, if any, closes the relation):")
+    res["variants"] = variant_sweep(n)
 
     ordT = order_of_diag(n, T)
     res["order_T_weil"] = ordT
