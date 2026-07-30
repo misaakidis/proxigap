@@ -44,6 +44,16 @@ just **above**, by `0.196 %`.
   `2·S_128 = 2^129 / C(128,64)` are the *same rational*, one Pascal step apart
   (`C(127,63) = C(127,64)` by symmetry).  R61 established the provenance; this
   pins the identity.
+* `margin_A1_eq_two_mul_margin_repaired`, `margin_repaired_eq_sliver`,
+  `sliver_128_gt`/`_lt`, `eight_sqrt_pi_lt_sliver_128`/`sliver_128_lt_eight_sqrt_pi`
+  — the prize margin under **R71's repaired census law**.  A1's ceiling
+  `C(127,64)` becomes `C(128,64)`, which Pascal makes exactly twice as large, so
+  the margin against `2^128` drops by **exactly one bit**: from `2·S_128 =
+  28.4147…` (`4.82857` bits) to `S_128 = 14.2074…` (`3.82857` bits).  The
+  repaired margin *is* the sliver.  Its shadow is `8√π = 14.1796…`
+  (`log₂ = 3.82575`), so `3.8286 ≠ log₂(8√π)` — the gap is the same `0.00282`
+  bits of first Stirling term as in the doubled case, and the exact statement is
+  the `log₂` of a rational.
 * `sliver_sq_div_eq_stirling` and `tendsto_sliver_sq_div_atTop` — the **Wallis
   limit** `(2·S_B)²/(2B) → π` along `B = 2n`, via the exact collapse described
   in the fences below.
@@ -341,5 +351,79 @@ theorem tendsto_sliver_sq_div_atTop :
   refine hdiv.congr' ?_
   filter_upwards [Filter.eventually_gt_atTop 0] with n hn
   exact (sliver_sq_div_eq_stirling n hn).symm
+
+/-! ## 6. The prize margin under R71's repaired census law -/
+
+/-- **The halved form, in R12's coordinates.**  `S_128 = 2^127 / C(127,64)`. -/
+theorem sliver_128_eq_pow_div_choose_127 :
+    sliver 128 = (2 : ℚ) ^ 127 / (Nat.choose 127 64 : ℚ) := by
+  have hpos : (0 : ℚ) < (Nat.choose 127 64 : ℚ) := by
+    have h : 0 < Nat.choose 127 64 := Nat.choose_pos (by norm_num)
+    exact_mod_cast h
+  unfold sliver
+  rw [show (128 : ℕ) / 2 = 64 from by norm_num, choose_128_64_eq_two_mul]
+  push_cast
+  field_simp
+
+/-- **THE REPAIRED MARGIN IS EXACTLY ONE BIT SMALLER.**  R71 falsified the census
+law `Λ_max = C(B−1,⌊t/D⌋) + 1` at `⌊t/D⌋ ≥ 2` and repaired it to
+`C(B,⌊t/D⌋)`.  At the prize parameters the two ceilings are `C(127,64)` and
+`C(128,64)`, and Pascal (`choose_128_64_eq_two_mul`) makes the second exactly
+twice the first, so the two margins against the budget `2^128` differ by exactly
+a factor `2` — one bit:
+
+```text
+        A1 margin       2^128 / C(127,64)  =  2 · S_128  =  28.4147…   (4.82857 bits)
+        repaired margin 2^128 / C(128,64)  =      S_128  =  14.2074…   (3.82857 bits)
+```
+
+So the repaired margin **is** the sliver itself, and the A1 margin was the
+doubled sliver.  R61's identity is what makes the loss exactly one bit rather
+than approximately one. -/
+theorem margin_A1_eq_two_mul_margin_repaired :
+    (2 : ℚ) ^ 128 / (Nat.choose 127 64 : ℚ)
+      = 2 * ((2 : ℚ) ^ 128 / (Nat.choose 128 64 : ℚ)) := by
+  have hpos : (0 : ℚ) < (Nat.choose 127 64 : ℚ) := by
+    have h : 0 < Nat.choose 127 64 := Nat.choose_pos (by norm_num)
+    exact_mod_cast h
+  rw [choose_128_64_eq_two_mul]
+  push_cast
+  field_simp
+
+/-- The repaired margin equals `sliver 128 = 2^128 / C(128,64)` on the nose. -/
+theorem margin_repaired_eq_sliver :
+    (2 : ℚ) ^ 128 / (Nat.choose 128 64 : ℚ) = sliver 128 := by
+  unfold sliver
+  rw [show (128 : ℕ) / 2 = 64 from by norm_num]
+
+/-- The certified bounds on the repaired margin: `14.2073 < S_128 < 14.2074`,
+i.e. `log₂` between `3.82856` and `3.82858`. -/
+theorem sliver_128_gt : (142073 : ℚ) / 10000 < sliver 128 := by
+  have h := two_mul_sliver_128_gt
+  linarith
+
+theorem sliver_128_lt : sliver 128 < (142074 : ℚ) / 10000 := by
+  have h := two_mul_sliver_128_lt
+  linarith
+
+/-- **The repaired margin's archimedean shadow is `8√π`, and it is NOT equal to
+it.**  `8√π < S_128 < 8√π·(1 + 1/500)`: the same `0.196 %` first-Stirling gap as
+in the doubled case.  In bits, `log₂(S_128) = 3.82857…` while
+`log₂(8√π) = 3.82575…` — they differ by `0.00282` bits, so "`3.8286` bits
+`= log₂(8√π)`" is an approximation to four decimals, not an identity.  The exact
+statement is `log₂` of a rational; `8√π` is only its limit shadow. -/
+theorem eight_sqrt_pi_lt_sliver_128 :
+    8 * Real.sqrt Real.pi < ((sliver 128 : ℚ) : ℝ) := by
+  have h := sixteen_sqrt_pi_lt_two_mul_sliver_128
+  have hc : ((2 * sliver 128 : ℚ) : ℝ) = 2 * ((sliver 128 : ℚ) : ℝ) := by push_cast; ring
+  rw [hc] at h
+  linarith
+
+theorem sliver_128_lt_eight_sqrt_pi :
+    ((sliver 128 : ℚ) : ℝ) < 8 * Real.sqrt Real.pi * (1 + 1 / 500) := by
+  have h := two_mul_sliver_128_lt_sixteen_sqrt_pi
+  have hc : ((2 * sliver 128 : ℚ) : ℝ) = 2 * ((sliver 128 : ℚ) : ℝ) := by push_cast; ring
+  rw [hc] at h
+  linarith
 
 end Proxigap.Domain

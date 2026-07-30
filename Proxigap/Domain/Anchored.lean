@@ -86,6 +86,21 @@ is `FoldRecursion.no_crystal_prize_radius` seen from the fibre side.  So
 `prize_fibre_le_choose_pred` gives the `C(127, 64)` ceiling with no branch
 hypothesis at all.
 
+**R71 amendment (2026-07-30), audited.**  R71 falsified the *census* law
+`Λ_max = C(B−1,⌊t/D⌋) + 1` as an unconditional statement — at `⌊t/D⌋ ≥ 2`
+full-coset unions reach `C(B,⌊t/D⌋)` — and repaired it to `C(B,⌊t/D⌋)`.  **No
+theorem in this file or downstream depended on the falsified form.**  The two
+branches above *are* R71's repair, stated a day earlier and properly
+conditionally: `card_fibre_le_choose` is the unconditional `C(B,j)` (the branch
+R71's counterexamples live on), `card_fibre_le_choose_pred` carries its partiality
+hypothesis explicitly, and `rigidity_implies_prize` takes `Λ ≤ C(127,64) + 1` as a
+*hypothesis*, discharged in `RigidityBridge.fibre_lt_budget_of_rigid` from
+`prize_fibre_le_choose_pred` (which needs only `2^13 ∤ 520192`).  R71's
+counterexamples cannot occur at the prize radius for exactly that reason: a
+full-coset union has cardinality divisible by `D`, and `520192 = 63.5 · 2^13`.
+The repaired law's own prize margin is `2^128/C(128,64) = 14.2074…`, one bit
+below A1's — see `Sliver.margin_A1_eq_two_mul_margin_repaired`.
+
 Standard axioms; zero `sorry`; no `native_decide`.
 
 *corpus: R12, `CRYSTAL.EQ.STATIONARY.THM` (sibling), `PAIRSEP.CERTIFICATE.THM`.*

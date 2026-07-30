@@ -150,7 +150,13 @@ theorem blockCount_BJ : (2 ^ 20) / d0 qBJ = 16 := by
   rw [d0_qBJ]; norm_num
 
 /-- **The anchored branch is forced**: `D ∤ m`, so `Anchored`'s two-branch law
-lands on `C(B−1, j)` and no purity hypothesis is needed. -/
+lands on `C(B−1, j)` and no purity hypothesis is needed.
+
+**R71 note (2026-07-30).**  The `C(B−1,j)+1` form quoted in this file's header is
+the *census* law A1, which R71 falsified at `j ≥ 2` and repaired to `C(B,j)`.
+Nothing here depends on it: the Lean statements are the two-branch forms of
+`Anchored`, and this one carries the `¬ D ∣ m` hypothesis that makes the pure
+branch — the one R71's counterexamples inhabit — empty. -/
 theorem not_dvd_BJ : ¬ d0 qBJ ∣ mBJ := by
   rw [d0_qBJ, mBJ]
   decide
