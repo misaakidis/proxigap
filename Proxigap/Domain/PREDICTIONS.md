@@ -2757,3 +2757,59 @@ Three of the four kills reused results from the **two immediately preceding roun
 finite rank, R104's no-phase-torus-action, R107's `χ`-pun fence). **Prediction: the corpus's
 density is now such that the most useful tools for a round are the last two rounds' results —
 consult backwards before consulting broadly.** Status: CONFIRMED.
+
+## R111 (task #173, the compression budget, 2026-07-30) — the frame dies at its own load-bearing joint
+
+**THE FRAME FAILS ITS OWN GATE (tests 1, 3, 4 required; 1 is a restatement, 3 and 4 killed).**
+The closing claim — "the error term's entrywise control is the program's single named missing
+object" — is **not banked**. Naming an error term whose main term provably cannot exist in
+usable form is not a missing object; it is a missing object's missing prerequisite.
+Status: DEAD.
+
+**TEST 4 IS REFUTED BY THE CLAIM THE FRAME CITES — and that is the round's reusable method
+note.** The escape was that our `f(n)=1` Galois position puts us on Stark's **effective**
+side "where splits are what descent provides". R98, the same claim establishing that
+placement, says: *"Stark's effectivity is effectivity FOR THE PRODUCT `h_K R_K` … the
+literature never performs the split, **even where it is fully effective**."* **Effectivity
+and splitting are different axes.** **Prediction: CONSULTING THE CLAIM A FRAME CITES FOR ITS
+ESCAPE IS ITSELF A KILL-TEST — run it before anything else, because a frame's own citation is
+where it is least guarded.** Status: KILLED.
+
+**TEST 3 — THE SIEVE HAS NO USABLE MAIN TERM.** Exact first term = the census itself (zero
+compression); cheap first term = the annealed count, an expectation under the uniform-syndrome
+null that `NEG.PTE.UNIFORM.NULL` **refutes in both directions** and which "is not a bound of
+either sign". **The main term cannot be both exact and cheap.** R84 compounds it: near-flips
+are *typical* (`0.88, 0.82, 0.46`), so the proposed special class **is** the main term — and it
+already overshoots the prize by **256 bits** (`512` vs `256`). **Prediction: any sieve-shaped
+proposal here dies at the main term, not the error term; price the main term first.**
+Status: KILLED.
+
+**WHAT SURVIVES: A QUANTITATIVE ROUTE-CLOSURE.** Corrected, the ledger says every symmetry
+compressor totals **tens of bits** — AGL orbits `39` (= R99's `|G| = n·φ(n) = 2^39`), fold
+filtration polynomial, FFT **zero** on the binding cost, type ceiling **inapplicable at the
+prize** — against a deficit of **~10^6 orders**. **Quotient-by-symmetry is not one group short;
+it is the wrong TYPE of compressor by six orders of magnitude of magnitude.** **Prediction:
+"find another symmetry" is closed as a route and should be declined on sight; only Type-E
+(evaluative-identity) compressors have the right order, and R99 does *not* cap those.**
+Status: BANKED (negative).
+
+**TWO LEDGER CORRECTIONS.** *(1)* The **type-ceiling row is a scope error** — R102 is `q=1,
+t=2, D=2` with its own do-not-quote-elsewhere fence, and `#167` broke the exclusion at `q=2`;
+the prize is `q=4096, t=520192, D=8192`, so it saves **nothing** there. *(2)* The **`#139`
+forecast is backwards**: an `I(0)>0` result would **tighten** the annealed cap, not loosen it,
+because `I(0)>0` **is** condensation and R85 banked that a *concentration* proof would
+**disprove** `harith`. Exactly: it changes that row's status from capped-[inferred] to
+capped-[measured] and changes nothing else. **Prediction: results that "would help if they
+land" should be checked for sign — this one helps the wall, not the route.** Status: CORRECTED.
+
+**§3's UNIFICATION: half banked, half overclaim.** R108's escape-is-a-longer-computation and
+R109's wall-is-the-observer's-cost **are** one statement (R109 banked it); the split diagnostic
+is about what *identities do* and the Hodge sibling about the *difficulty class* — neither is
+about compression. **Joining all four repeats the R108-centre error of over-identifying where
+the ledger has fenced relations.** **Prediction: capstone unifications will keep reaching for
+a fourth member; the test is whether each is a statement about the same *kind* of thing.**
+Status: SPLIT.
+
+**METHOD — R101's PREDICTION CONFIRMED, FIFTH INSTANCE (5/5).** R110's consult-backwards law
+paid again: R99, R98, R84 and `NEG.PTE.UNIFORM.NULL` decided four of five tests between them.
+Status: CONFIRMED.

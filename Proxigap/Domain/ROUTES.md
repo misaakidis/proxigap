@@ -26437,3 +26437,253 @@ constructed sporadic pairs and so bounded `harith` — is unavailable for two st
 both already banked: **there is no convex structure to be ample in** (R99 measured that convexifying
 "removes no 0/1 point") and **there are only `v = log₂n` scales to oscillate at** (the fold filtration
 closes at finite height), so the construction has no room to run.
+
+---
+
+## R111 (task #173) — the compression-budget frame **dies at tests 3 and 4**, and test 4 is refuted **by the banked claim the frame cites**: R98 sourced that the literature never performs the split **even where it is fully effective**, so our `f(n)=1` position buys effectivity **of the product**, not decomposition of it. What survives is a **corrected compressor ledger** with two rows wrong (2026-07-30)
+
+*Brainstorm at `Proxigap/Domain/DEEP.md` (`bfccaf6`). **Consultation round, no script** — every test
+discharged against the ledger, confirming R101's prediction a **fifth** time (5/5), and consulting
+backwards first per R110's method note: R99, R98, R84 and `NEG.PTE.UNIFORM.NULL` decide four of the
+five tests between them. The gate was explicit — bank the closing claim only if tests **1, 3 and 4**
+all pass. **Test 1 is a restatement, tests 3 and 4 are killed.** The closing claim is therefore **not
+banked**; the corrected ledger is.*
+
+### R111.0 Verdicts
+
+```text
+   TEST 1  THE CATEGORY CHECK: RESTATEMENT -- the premise is R39.5 verbatim in content, and
+   [REST]   so is the Type Q cap.  THE CONFLATION IS REAL BUT HARMLESS: a proof can be
+            shorter than the computation it certifies, and R39.5 ALREADY says so and
+            already frames the ask as compression -- "the entire difficulty is PROOF
+            LENGTH: the trivial certificate enumerates the configuration space,
+            ~2^1048519.5 lines, so what is being asked for is a COMPRESSION BY ~10^6 ORDERS
+            OF MAGNITUDE, which is exactly R31.2's statement of the problem."  So section 0's
+            "proving harith and compressing the Q-proof are the same task" is banked, at
+            R39.5 item (ii), and the frame's premise adds nothing.
+            AND THE TYPE Q CAP IS R99's MEASUREMENT, NOT A NEW LEDGER OBSERVATION.  R99:
+            "Noether averaging buys only the polynomial factor |G| = n phi(n)" -- and at the
+            prize n phi(n) = 2^20 * 2^19 = 2^39, i.e. THE LEDGER'S "AGL orbits ~39 bits" ROW
+            IS R99's NUMBER.  Same arithmetic, same conclusion.
+            DOES R99's KILL CAP TYPE E?  NO -- and this is the one place the frame is
+            right to distinguish.  R99 kills the EQUIVARIANT SAYRE/POSITIVSTELLENSATZ
+            CERTIFICATE CLASS, whose size is governed by the ambient polynomial ring
+            (2^{1048537} at the prize, larger than brute force by 2^{17.5}).  An evaluative
+            identity is not a certificate in that class.  SO TYPE E SURVIVES R99 -- but the
+            frame's NOVELTY does not survive R39.5.  R92's decidable-but-TOWER is the
+            classical neighbourhood and R92 itself tagged it [LOCATED, not claimed], so it
+            supplies placement, not a theorem.
+   TEST 2  THE LEDGER AUDIT: MOSTLY HONEST, ONE ROW WRONG, ONE FORECAST BACKWARDS.
+   [CORR]   FFT ROW: honest, and correctly placed -- evaluation is cheap and THE COST IS THE
+            SEARCH (C(n,t) subsets, not the per-subset evaluation), so the row's own content
+            is that FFT compresses NOTHING on the binding cost.  Correct to include only as
+            a zero.
+            AGL ROW: arithmetic correct (2^39), and it is R99's |G| (test 1).
+            FOLD FILTRATION ROW: correct -- v = log2 n = 20 levels, polynomial factors,
+            consistent with R109's rank-completeness.
+            TYPE CEILING ROW: WRONG, AND IT IS A SCOPE ERROR.  R102's ceiling is n = 2^v,
+            q = 1 (hence D = 2), t = 2, and R102's OWN FENCE says do not quote the catalogue
+            at other cells; #167 then MEASURED the exclusion breaking at q = 2 (types
+            4/331/155 against q = 1's exact 2).  The prize is q = 4096, t = 520192,
+            D = 8192 -- nowhere near the cell.  THE TYPE CEILING SAVES NOTHING AT THE PRIZE
+            and the row must read "inapplicable at the prize instance", not "a
+            constant-factor cut of the pair census".
+            CLOSED-SHELL ROW: correct, and it is the precedent the frame says it is
+            (psum_block_eq_zero gives the easy direction with zero search).
+            ANNEALED ROW: the CAP is correct; THE #139 FORECAST IS BACKWARDS, and the brief
+            asked for exactly this.  The section suggests that an I(0) > 0 result would let
+            the annealed compressor "partially transfer to the instance".  IT WOULD DO THE
+            OPPOSITE.  I(0) > 0 is the large-deviations statement that count/E[count] -> 0,
+            i.e. CONDENSATION -- and R85 banked that harith IS condensation
+            (E[N^2] >> E[N]^2) and that a CONCENTRATION proof would DISPROVE it.  So an
+            I(0) > 0 result would CONFIRM the ensemble average is dominated by rare events
+            and would make the ensemble-instance gap a measured fact rather than a caution:
+            THE ROW'S CAP WOULD TIGHTEN, NOT LOOSEN.  Stated exactly, as requested: #139
+            landing I(0) > 0 changes the annealed row's status from "capped by the
+            ensemble-instance gap [inferred]" to "capped [measured]", and changes nothing
+            else in the table.  (Task #172's feasibility slice is a dependency for that row's
+            STATUS only, not for any other row; not waited on.)
+   TEST 3  THE SIEVE-PRECEDENT MOEBIUS CHECK: KILLED, AND THE KILL IS ONE BANKED THEOREM.
+   [KILLED] The question: is the first term of an inclusion-exclusion over the closed-shell
+            family LITERALLY the annealed count?  NO -- and the two candidates for a first
+            term are each disqualified, by the same fact from opposite sides.
+            THE EXACT FIRST TERM is the true total number of same-syndrome disjoint pairs,
+            which is computed by summing over syndrome fibres -- i.e. BY DOING THE CENSUS.
+            It is exact and costs exactly what the search costs: ZERO COMPRESSION.
+            THE ANNEALED COUNT C(n,t)C(n-t,t)p^{-q} is NOT that total; it is its expectation
+            under the UNIFORM-SYNDROME MODEL -- and NEG.PTE.UNIFORM.NULL [THM] REFUTES that
+            model, in both directions at once: "the uniform-syndrome model is not merely
+            inaccurate, it is wrong in BOTH directions at once and is not a bound of either
+            sign", with rigidity making the null TOO HIGH (2.01 of the null's 4.96 against 0
+            observed at n=12, w=2, a=4) and multipliers making it TOO LOW (a single disjoint
+            5-pair at n=32, w=4 contributing C(22,5) = 26334 collisions by itself).
+            SO THE SIEVE'S MAIN TERM CANNOT BE BOTH EXACT AND CHEAP: exact costs the full
+            search, cheap rests on a refuted null that is not even a one-sided bound.  The
+            hoped-for unification -- the sieve subsuming R110's third family as its main
+            term -- FAILS, because the annealed count is not a main term of an exact sieve
+            but an approximation with unmeasured error under a refuted model.
+            (The intersection worry is not the problem: block-unions of distinct block-sets
+            are distinct and the v_2 shells partition the frequencies, so the support does
+            not over-count.  The problem is the main term's cost/exactness, which no Moebius
+            bookkeeping can fix.)
+   TEST 4  THE SPLIT-DIAGNOSTIC CONSISTENCY JOINT -- THE LOAD-BEARING ONE: KILLED, AND
+   [KILLED] REFUTED BY THE VERY CLAIM THE FRAME CITES.  The frame's proposed escape is that
+            our finite/cyclotomic setting sits on Stark's EFFECTIVE side (f(n) = 1, Galois),
+            where "splits are precisely what descent provides".  R98 ANSWERS THIS DIRECTLY
+            AND NEGATIVELY, in the same claim that establishes the effective-side placement:
+                 "Stark's effectivity is effectivity FOR THE PRODUCT h_K R_K ... In every
+                 sourced statement in the paper h and R appear ONLY together, never as
+                 separate factors.  So the sourced fact is that THE LITERATURE NEVER
+                 PERFORMS THE SPLIT, EVEN WHERE IT IS FULLY EFFECTIVE."
+            EFFECTIVITY AND SPLITTING ARE DIFFERENT AXES.  Being on the good side of Stark's
+            dichotomy buys EFFECTIVITY OF THE PRODUCT; it buys no decomposition of it, and
+            R98 sourced that the split is not performed even there.  R98's three-rung ladder
+            makes it exact: rung (ii), the class number formula, pins the INSTANCE PRODUCT
+            hR exactly -- GRANULARITY an exact TOTAL -- and rung (iii) is "NOTHING about the
+            split".  SO THE BEST AVAILABLE TYPE-E IDENTITY IS PRECISELY ONE THAT EVALUATES A
+            TOTAL AND PROVIDES NO DECOMPOSITION, which is the frame's requirement inverted.
+            The frame cited R98 for its escape and R98 is its refutation.
+   TEST 5  THE NAMING CHECK: RESTATEMENT, PLUS A TABLE CORRECTION THAT COMPOUNDS TEST 3.
+   [REST]   "Is the sieving identity R84 plus ambition?"  NO, and in a way that hurts the
+   [+CORR]  frame: R84 IS NOT A REMAINDER BOUND ON A CLASS.  R84 MEASURED that near-flips
+            are TYPICAL -- "the near-flip count equals the FULL first-moment count
+            C(n,t)C(n-t,t)p^{-q} to within a small factor: measured/expected = 0.88, 0.82,
+            0.46 at q = 1, 2, 3" -- so the proposed special class IS the main term, not a
+            remainder.  R84 therefore belongs in the table as a MAIN-TERM row.
+            AND THE MAIN TERM OVERSHOOTS BEFORE ANY REMAINDER IS CONSIDERED: the full first
+            moment at the prize is 2/gamma = 512 BITS against the prize's 256 (SYNTHESIS
+            sec 15, banked), so THE FIRST MOMENT DOES NOT FORCE -- by 256 bits.  A sieve
+            whose main term is the annealed count is dead before its error term is even
+            specified, which is test 3's kill arriving by a second route.
+   GATE    THE FRAME DIES.  The gate was "bank the closing claim only if tests 1, 3 and 4
+   [DEAD]   ALL pass".  Test 1 is a RESTATEMENT (the premise and the Type Q cap are both
+            banked, at R39.5 and R99), test 3 is KILLED (the main term cannot be both exact
+            and cheap) and test 4 is KILLED (effectivity is not splitting, by R98).  THE
+            CLOSING CLAIM -- "the error term's entrywise control becomes the program's
+            single named missing object" -- IS NOT BANKED.  Naming an error term whose main
+            term provably cannot exist in usable form is not a missing object; it is a
+            missing object's missing prerequisite.
+   SEC 3   THE UNIFICATION, ADJUDICATED SEPARATELY AS INSTRUCTED: HALF ALREADY BANKED, HALF
+   [SPLIT]  OVERCLAIM, AND IT SURVIVES ONLY AS THE HALF THAT IS BANKED.  R108's "escape = a
+            longer computation" and R109's "wall = the observer's resource cost" ARE one
+            statement -- R109 banked exactly that, placing the wall at the cost of the
+            always-faithful full probe -- so unifying them is recording a banked identity,
+            not a new one.  The other two do NOT join: R97/R98's split diagnostic is a
+            statement about what IDENTITIES DO (they conserve totals), and the Hodge sibling
+            is a statement about the DIFFICULTY CLASS (R103: fixed object, weak condition,
+            strong conclusion, no limit) -- neither is a statement about compression, and
+            asserting all four are "one statement" is the R108 centre's error in a new
+            costume (over-identification where the ledger has fenced relations).  SURVIVES
+            as bookkeeping for the R108/R109 pair only, which R109 already banked.
+   SURVIVES THE CORRECTED LEDGER, and it is worth having as a route-closure.  With the two
+   [BANK]   corrections applied, the table's arithmetic is the product: EVERY SYMMETRY
+            COMPRESSOR TOTALS TENS OF BITS -- AGL orbits 39 (= R99's |G| = n phi(n)), fold
+            filtration polynomial, FFT zero on the binding cost, type ceiling INAPPLICABLE
+            at the prize -- AGAINST A DEFICIT OF ~10^6 ORDERS OF MAGNITUDE.  So
+            quotient-by-symmetry is not one group short; it is THE WRONG TYPE OF COMPRESSOR
+            by six orders of magnitude of magnitude.  That closes "find another symmetry" as
+            a route, quantitatively, and it is the round's bankable product.
+   METHOD  R101's PREDICTION CONFIRMED, FIFTH INSTANCE (5/5), and R110's consult-backwards
+   [CONF]   law paid again: R99, R98, R84 and NEG.PTE.UNIFORM.NULL decided four of the five
+            tests between them, and R98 -- cited BY the frame as its escape -- was its
+            refutation.  CONSULTING THE CITED CLAIM IS ITSELF A KILL-TEST.
+   BIT-GAIN 0.0000.
+```
+
+### R111.1 The finding, and its fences
+
+> **`[KILLED]` The frame dies at the joint it named as load-bearing, and it is refuted by the claim it
+> cites.** The escape was that our cyclotomic setting sits on Stark's **effective** side, "where splits
+> are precisely what descent provides". R98 — the same banked claim that establishes the effective-side
+> placement — says the opposite in its own words: *"Stark's effectivity is effectivity FOR THE PRODUCT
+> `h_K R_K` … the literature never performs the split, **even where it is fully effective**."*
+> **Effectivity and splitting are different axes.** Rung (ii) of R98's ladder pins the instance product
+> *exactly* — granularity an **exact total** — and rung (iii) is *"nothing about the split"*. The best
+> Type-E identity available is precisely one that evaluates a total and provides no decomposition:
+> **the frame's requirement, inverted.**
+
+> **`[KILLED]` And the sieve has no usable main term.** The exact first term is the true total, computed
+> by **doing the census** — zero compression. The annealed count is not that total but its expectation
+> under the uniform-syndrome model, which `NEG.PTE.UNIFORM.NULL` **refutes in both directions at once**
+> and which "is not a bound of either sign". **The main term cannot be both exact and cheap.** R84
+> compounds it: near-flips are *typical* (`measured/expected = 0.88, 0.82, 0.46`), so the proposed
+> special class **is** the main term — and that main term already **overshoots the prize by 256 bits**
+> (`512` against `256`). The sieve is dead before its error term is specified.
+
+> **`[BANK]` What survives is a route-closure with a number.** Corrected, the ledger says every symmetry
+> compressor totals **tens of bits** — AGL orbits `39` (which is R99's `|G| = n·φ(n) = 2^39`), fold
+> filtration polynomial, FFT **zero** on the binding cost, type ceiling **inapplicable at the prize** —
+> against a deficit of **~10^6 orders of magnitude**. **Quotient-by-symmetry is not one group short; it
+> is the wrong *type* of compressor by six orders of magnitude of magnitude.**
+
+> **`[FENCE]` Four.** *(1)* The closing claim is **not banked**: naming an error term whose main term
+> provably cannot exist in usable form is not a missing object. *(2)* Two ledger rows are **corrected**
+> — the type ceiling is a `q=1, t=2` result (R102's own fence; `#167` broke it at `q=2`) and is
+> **inapplicable at the prize**; the `#139` forecast is **backwards** (an `I(0)>0` result *tightens* the
+> annealed cap, since `I(0)>0` **is** condensation and R85 banked that a concentration proof would
+> *disprove* `harith`). *(3)* R99's kill does **not** cap Type E — it caps the equivariant
+> Sayre/Positivstellensatz certificate class only — so the Type Q/Type E distinction is the one thing
+> the frame gets right, and it is a taxonomy of banked results, not a new mechanism. *(4)* §3's
+> unification survives **only** for the R108/R109 pair, which R109 already banked; joining the split
+> diagnostic and the Hodge sibling to it repeats the R108-centre error of over-identifying where the
+> ledger has fenced relations.
+
+### R111.2 What changed
+
+```text
+   DEAD          THE COMPRESSION-BUDGET FRAME FAILS ITS OWN GATE: tests 3 and 4 KILLED,
+                 test 1 a RESTATEMENT.  The closing claim ("the error term's entrywise
+                 control is the program's single named missing object") is NOT BANKED
+   KILLED        TEST 4, the load-bearing joint, REFUTED BY THE CLAIM THE FRAME CITES: R98
+                 sourced that "the literature never performs the split, EVEN WHERE IT IS
+                 FULLY EFFECTIVE", and Stark's effectivity is effectivity FOR THE PRODUCT.
+                 Effectivity and splitting are different axes; our f(n)=1 position buys the
+                 product, not its decomposition
+   KILLED        TEST 3: the sieve's main term cannot be both EXACT and CHEAP -- the exact
+                 first term is the census itself (zero compression), and the annealed count
+                 is its expectation under the uniform-syndrome null that
+                 NEG.PTE.UNIFORM.NULL REFUTES in both directions and which "is not a bound
+                 of either sign".  Intersection is not the issue; cost/exactness is
+   REST           TEST 1: the premise is R39.5(ii) verbatim in content ("the entire
+                 difficulty is PROOF LENGTH ... a compression by ~10^6 orders"), and the
+                 Type Q cap is R99's Noether measurement (|G| = n phi(n) = 2^39 = the
+                 ledger's 39 bits).  R99 does NOT cap Type E -- it caps the Sayre
+                 certificate class only -- so the Q/E taxonomy is right and not new
+   REST  [+CORR] TEST 5: R84 is NOT a remainder bound -- it MEASURED that near-flips are
+                 TYPICAL (measured/expected 0.88, 0.82, 0.46), so the proposed special class
+                 IS the main term, and that main term already overshoots the prize by 256
+                 bits (512 vs 256).  R84 belongs in the table as a MAIN-TERM row
+   CORRECTED     TEST 2, two ledger errors: the TYPE CEILING row is a SCOPE ERROR (R102 is
+                 q=1, t=2 with its own do-not-quote-elsewhere fence, and #167 broke it at
+                 q=2) and must read INAPPLICABLE AT THE PRIZE; and the #139 forecast is
+                 BACKWARDS -- an I(0) > 0 result would TIGHTEN the annealed cap, not loosen
+                 it, because I(0) > 0 IS condensation and R85 banked that a concentration
+                 proof would DISPROVE harith.  Exactly: #139 changes that row's status from
+                 capped-[inferred] to capped-[measured], and changes nothing else
+   BANKED [NEG]  WHAT SURVIVES: the CORRECTED COMPRESSOR LEDGER as a route-closure with a
+                 number -- every symmetry compressor totals TENS OF BITS (AGL 39, fold
+                 polynomial, FFT zero on the binding cost, type ceiling inapplicable)
+                 against a deficit of ~10^6 ORDERS.  Quotient-by-symmetry is THE WRONG TYPE
+                 of compressor by six orders of magnitude of magnitude, not one group short
+   SPLIT         SECTION 3's unification: HALF banked (R108's escape-is-a-longer-computation
+                 and R109's wall-is-the-observer's-cost ARE one statement, which R109 already
+                 banked), HALF OVERCLAIM (the split diagnostic is about what identities do;
+                 the Hodge sibling is about the difficulty class; neither is about
+                 compression).  Joining all four repeats the R108-centre over-identification
+   CONFIRMED     R101's prediction, FIFTH instance (5/5); and R110's consult-backwards law
+                 paid again -- R99, R98, R84 and NEG.PTE.UNIFORM.NULL decided four of five
+                 tests, with the frame's own cited escape being its refutation.  NEW
+                 METHOD NOTE: CONSULTING THE CITED CLAIM IS ITSELF A KILL-TEST
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The compression-budget frame fails its own gate: its premise is
+R39.5 restated (*"the entire difficulty is proof length … a compression by ~10^6 orders"*), its sieve
+has **no usable main term** (the exact one is the census itself and the cheap one rests on a null that
+`NEG.PTE.UNIFORM.NULL` refutes in both directions, with R84 adding that the main term already
+overshoots the prize by **256 bits**), and its load-bearing joint is **refuted by the claim it cites** —
+R98 sourced that the literature never performs the split *even where it is fully effective*, because
+Stark's effectivity is effectivity **for the product**. What survives is worth keeping: a corrected
+ledger showing that **every symmetry compressor totals tens of bits against a deficit of ~10^6 orders**,
+which closes "find another symmetry" quantitatively — quotient-by-symmetry is not one group short, it
+is **the wrong type of compressor by six orders of magnitude of magnitude**.
