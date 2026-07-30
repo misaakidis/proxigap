@@ -6864,6 +6864,38 @@
         }
       ],
       "fence": "FOLDING.NOT.INTERLEAVING supplies the per-round distance structure (the factor-2 gamma=-1 degeneracy, card_agr_le_add_card_both) that the FRI correspondence banks as the machine-checked half"
+    },
+    "HARITH.AS.CONFLUENCE.FIBRE.COARSER.THAN.BLOCK.NEWMAN.RELOCATES.TO.CRITICAL.PAIRS": {
+      "id": "HARITH.AS.CONFLUENCE.FIBRE.COARSER.THAN.BLOCK.NEWMAN.RELOCATES.TO.CRITICAL.PAIRS",
+      "status": "DERIV",
+      "object": "harith",
+      "form_kind": "framing",
+      "track": "meta",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "Newman does NOT reduce the difficulty; it",
+      "statement": "R83 (task #58): harith-as-CONFLUENCE resolves cleanly and CONSISTENTLY with R80's natural-proofs barrier; the fork forks into a coarseness diagnosis and a localization. THE REWRITING SETUP: objects = configurations M subset L of fixed weight; the block-move groupoid (Commutant.BlockReachable) is the rewrite; the fold tower terminates (Banach contraction, banked) and crystal block-unions are the normal forms. Two equivalences: ~_fibre (bandSyn g q M = bandSyn g q M', same low-frequency band = same PTE_q data) and ~_block (BlockReachable). (1) FIRST FORK, MACHINE-ANCHORED: ~_fibre is STRICTLY COARSER than ~_block, and the gap is LITERALLY harith. The inclusion ~_block subset ~_fibre is a THEOREM (rigidPair_of_blockReachable: block moves are syndrome-inert by psum_block_eq_zero, so block-reachable pairs share a fibre = RigidPair.trans' partial confluence). The CONVERSE ~_fibre subset ~_block is exactly Commutant.FibreTransitive ('every syndrome fibre is a single orbit of the block-move groupoid'), whose docstring says it 'gives harith'. So ~_fibre = ~_block iff harith. Globally the gap is nonempty: the sporadic PTE pairs (R13: ~2^613357 same-fibre non-block-reachable pairs at the prize) ARE ~_fibre minus ~_block. harith (anchored, within budget) = the gap carries no anchored member beyond C(127,64). (2) NO BARRIER CONTRADICTION (resolving the coordinator's outcome-a worry): Newman's lemma on the block-move ARS proves confluence OF ~_block -- every block-reachability class reduces to its unique crystal normal form, a finite cheap block-combinatorial fact (C(B, floor(t/D)) interconvertible block-unions). But that is NOT harith: harith compares two DISTINCT ~_block classes sharing one fibre, i.e. objects in different rewrite components, which Newman never joins. So the cheap confluence produces NO cheap harith; R74/R80's barrier is intact and the apparent leak is Newman aimed at the wrong (finer) relation. (3) THE KILL-TEST, OUTCOME (b): to make Newman bear on harith, the ARS's reachability must BE ~_fibre, which forces adding a rewrite rule per same-fibre-not-block-reachable pair = Knuth-Bendix completion, whose CRITICAL PAIRS are exactly the sporadics. Joining a critical pair (A,B) -- deciding whether c = 1_A - 1_B, band-vanishing and non-block-constant, is forced to 0 -- IS the archimedean bound |N(c(zeta))| < p^{q/2} (R44/R80). Band-vanishing gives the p-adic side, which R44 proved EXTREMAL, so finite-place valuation data never closes the join. Hence local confluence of the fibre-ARS is NOT finite-place-checkable; it SMUGGLES the archimedean datum, one check per critical pair. (4) THE PAYOFF -- LOCALIZATION: Newman does NOT reduce the difficulty; it RELOCATES harith to the critical-pair (sporadic) set, one archimedean joinability check each. This is the FIRST FINITE ADDRESS for the wall's one required ingredient (R80's compression device): a per-critical-pair size bound, not a global one. It localizes R73's 2^18 missing group to the critical pairs -- R73 proved the band is 'a rule for the trivial group and for nothing else', so no group action joins the sporadics and each must be joined by hand via the archimedean check; the critical-pair set IS the address where a group would have acted. (5) COMPOSITION with M1/R77: 'design the polynomial forcing argument' (M1) = 'complete the fibre-ARS with poly(n)-many archimedean joinability checks'; R77's measured polynomial forcing threshold is the per-critical-pair budget; per-level forcing = per-critical-pair joining. A poly(n)-size complete rewrite system with one |N(c(zeta))| < p^{q/2} certificate per critical pair would be harith. (6) R70 SPHERICAL COMPLETENESS is the ultrametric Newman frame [VOCAB+]: the Priess-Crampe-Ribenboim fixed-point theorem needs spherical completeness; the finite place supplies the contraction (banked) but not the sphere that forces a divergence to rejoin -- the archimedean size is the missing sphere, so a purely ultrametric (finite-place) Newman argument fails at exactly R80's step. VERDICT: fork = coarseness-leak (diagnosis) THEN outcome (b) (the repair's cost); no reduction is claimed; the honest product is the archimedean input's first local address. BIT-GAIN 0.0000; priced by localization, not bits.",
+      "note": "R83 / task #58. Proof-strategy round adjacent to R80. FibreTransitive = harith is machine-anchored (Commutant.lean); the fork resolves without breaching the R74/R80 barrier and localizes the archimedean input to the sporadic critical-pair set. No new Lean.",
+      "edges": [
+        {
+          "to": "HARITH.IS.FIBRE.TRANSITIVITY",
+          "kind": "identity"
+        },
+        {
+          "to": "HARITH.NOT.INDEPENDENT.THE.WALL.IS.A.NATURAL.PROOFS.BARRIER.THE.ARCHIMEDEAN.AXIOM.COMPRESSES",
+          "kind": "needs",
+          "under": "R80's barrier is what makes outcome (b) the honest verdict: local confluence cannot be finite-place-checkable, so Newman relocates rather than reduces; the round tests and confirms the barrier is intact"
+        },
+        {
+          "to": "STRONG.APPROX.FORBIDS.FINITE.PLACE.ONLY.PROOF",
+          "kind": "needs",
+          "under": "each critical-pair joinability check is the archimedean bound |N(c(zeta))| < p^{q/2}; R44's extremality of the p-adic side is why finite-place data never closes the join"
+        },
+        {
+          "to": "THE.PAIRING.IS.THE.AUTOCORRELATION.AND.THE.BAND.IS.A.RULE.FOR.NO.GROUP",
+          "kind": "bounds"
+        }
+      ],
+      "fence": "R73's \"band is a rule for the trivial group and for nothing else\" (2^18 missing group) is localized here: no group action joins the sporadics, so the critical-pair set is the finite address where a group would have acted and an archimedean certificate is instead required"
     }
   }
 }

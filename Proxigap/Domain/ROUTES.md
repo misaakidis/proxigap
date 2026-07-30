@@ -18293,3 +18293,200 @@ currencies), which reconciles R60's "insufficient axioms" with R39.5's "provable
 **short** proof and present only in the **brute-force** one, so it is a proof-**compression** device
 rather than a truth-maker — which prices the prize correctly as *"requires a non-natural,
 archimedean-input proof,"* not *"requires cleverness,"* and not *"is independent."*
+
+
+---
+
+## R83 (task #58) — `harith` as CONFLUENCE: the fork resolves and it does NOT contradict R80. FIRST FORK — "same fibre" is **strictly COARSER** than "block-reachable"; the gap is **literally `FibreTransitive` = `harith`** (machine-anchored: `rigidPair_of_blockReachable` proves `~_block ⊆ ~_fibre` unconditionally, and `~_fibre ⊆ ~_block` IS `harith`), so Newman on the block-move ARS proves confluence of the **wrong (finer) relation** and yields no cheap `harith` — the barrier is intact. KILL-TEST — repairing the ARS to make its reachability `~_fibre` (Knuth–Bendix completion; the sporadics are the critical pairs) needs **one archimedean joinability check `|N(c(ζ))| < p^{q/2}` per critical pair**: outcome **(b)**, Newman RELOCATES `harith` to the critical-pair set and gives the archimedean input its **first local address**, localizing R73's `2^18` missing group (2026-07-30)
+
+*Proof-STRATEGY round adjacent to R80. Inputs: `Commutant.lean` (`FibreTransitive`,
+`BlockReachable`, `rigidPair_of_blockReachable`, `RigidPair.trans'`), R13 (sporadic census),
+R73 (the missing group), R80/R74 (the natural-proofs barrier), R70 (spherical completeness),
+R77/M1 (polynomial forcing). **Bit-gain toward `harith`: 0.0000 — the product is a LOCAL ADDRESS
+for the archimedean input, priced by "does it localize", not by bits.***
+
+### R83.0 Verdicts
+
+```text
+  question                             tag           verdict
+  -----------------------------------  ------------  ----------------------------------------
+  FIRST FORK: is "same fibre" (band-    STRICTLY      MACHINE-ANCHORED. ~_block subset ~_fibre
+  moment / bandSyn equality) EQUAL to   COARSER       is a THEOREM (rigidPair_of_blockReachable:
+  "same block-reachability class",      (globally);   block moves preserve the syndrome). The
+  or COARSER                            the gap IS    CONVERSE ~_fibre subset ~_block is exactly
+                                        harith        Commutant.FibreTransitive, and its comment
+                                                     says it "gives harith". So the two relations
+                                                     are EQUAL iff harith, and globally the gap
+                                                     is nonempty -- the sporadic PTE pairs (R13:
+                                                     ~2^613357 at the prize) ARE ~_fibre minus
+                                                     ~_block. harith = the gap is empty (anchored,
+                                                     within budget)
+  does the coarseness leak CONTRADICT   NO --         Newman on the block-move ARS proves
+  R80's barrier (outcome a's "something  RESOLVED     confluence of ~_block: every block-
+  is wrong")                                          reachability class has the unique crystal
+                                                     normal form. That is finite-place and cheap
+                                                     -- but it is NOT harith. harith is the
+                                                     DIFFERENT statement ~_fibre = ~_block, which
+                                                     compares two classes Newman never sees (they
+                                                     are distinct rewrite components). No cheap
+                                                     harith is produced; the barrier is intact.
+                                                     The apparent leak is Newman aimed at the
+                                                     wrong relation
+  KILL-TEST: is local confluence of      NO --         to make Newman bear on harith the ARS must
+  the FIBRE-ARS finite-place-checkable   OUTCOME (b)   have reachability = ~_fibre, which requires
+                                                     ADDING a rule per same-fibre-not-block-
+                                                     reachable pair = Knuth-Bendix completion.
+                                                     The critical pairs ARE the sporadics, and
+                                                     joining one (deciding whether c = 1_A - 1_B,
+                                                     band-vanishing and non-block-constant, is
+                                                     forced to 0) IS the archimedean bound
+                                                     |N(c(zeta))| < p^{q/2} (R80/R44). Finite-
+                                                     place valuation data is EXTREMAL (R44) and
+                                                     never suffices. So local confluence SMUGGLES
+                                                     the archimedean datum
+  the payoff                            [LOCALIZES]   Newman does NOT reduce the difficulty; it
+                                                     RELOCATES harith to the critical-pair
+                                                     (sporadic) set, one archimedean joinability
+                                                     check each. This is the FIRST FINITE ADDRESS
+                                                     for the wall's one required ingredient, and
+                                                     it localizes R73's 2^18 missing group to the
+                                                     critical pairs
+  connection to M1 / R77                [EXACT]       "design the polynomial forcing argument"
+                                                     (M1) = "complete the fibre-ARS with poly(n)-
+                                                     many archimedean joinability checks"; R77's
+                                                     polynomial threshold is the per-critical-pair
+                                                     budget. Per-level forcing = per-critical-pair
+                                                     joining
+  connection to R70 spherical           [VOCAB+]      the ultrametric fixed-point theorem (Priess-
+  completeness                                        Crampe-Ribenboim) needs SPHERICAL COMPLETE-
+                                                     NESS; the finite place supplies the
+                                                     contraction (Banach, banked) but not the
+                                                     sphere that forces the join -- the archimedean
+                                                     size is the missing sphere. The ultrametric
+                                                     Newman analogue fails at exactly R80's step
+```
+
+### R83.1 The FIRST FORK, machine-anchored — and why it does not breach the barrier
+
+Two equivalence relations on configurations `M ⊆ L` of fixed weight:
+
+```text
+   ~_fibre :  bandSyn g q M = bandSyn g q M'        (same low-frequency band = same PTE_q data)
+   ~_block :  BlockReachable blk L M M'             (connected by whole-block moves)
+```
+
+The corpus already carries both directions of the comparison, and they are asymmetric:
+
+> **`[THEOREM]` `~_block ⊆ ~_fibre` is proved unconditionally.** `rigidPair_of_blockReachable`
+> (`Commutant.lean`) shows every block-reachable pair is a `RigidPair`, and a block move is
+> syndrome-inert (`psum_block_eq_zero`: a full block contributes `0` to the band). So
+> block-reachable configurations share a fibre — the "partial confluence already in hand"
+> (`RigidPair.trans'`).
+
+> **`[= harith]` The converse `~_fibre ⊆ ~_block` is exactly `Commutant.FibreTransitive`**
+> — *"every syndrome fibre is a single orbit of the block-move groupoid"* — whose own docstring
+> reads *"THE IMPLICATION: `FibreTransitive` over the block-move groupoid gives `harith`."*
+> Therefore **`~_fibre = ~_block` ⟺ `harith`**, and the FIRST FORK's answer is decisive:
+> **`~_fibre` is COARSER than `~_block`, strictly so globally** — the witnesses are the
+> **sporadic PTE pairs** (R13: `≈2^613357` same-fibre, non-block-reachable pairs exist at the
+> prize), which are precisely `~_fibre ∖ ~_block`. `harith` (anchored, within budget) is the
+> statement that this gap carries no anchored member beyond `C(127,64)`.
+
+**This is the coordinator's outcome-(a) coarseness leak — and it resolves the apparent barrier
+contradiction rather than creating one.** The worry was: if local confluence were finite-place
+and Newman cheap, `harith` would fall cheaply, contradicting R80/R74. The resolution:
+
+> **`[RESOLVED]` Newman's lemma applied to the block-move ARS proves confluence **of `~_block`**:
+> every block-reachability class reduces to its unique crystal normal form (a finite, cheap,
+> block-combinatorial fact — `C(B, ⌊t/D⌋)` interconvertible block-unions). But that is **not**
+> `harith`. `harith` compares **two distinct** `~_block` classes that happen to share a fibre —
+> objects in **different rewrite components**, which Newman never joins. So the cheap
+> confluence exists and produces **no** cheap `harith`. **The barrier is intact; the "leak" was
+> Newman pointed at the finer relation.***
+
+### R83.2 The repair and the KILL-TEST — outcome (b), the first local address
+
+To make Newman bear on `harith`, the ARS's reachability must **be** `~_fibre`. That forces new
+rewrite rules connecting same-fibre configurations that are not block-reachable — i.e. a rule
+per sporadic pair. This is **Knuth–Bendix completion**, and its critical pairs are exactly the
+sporadics (DEEP's seed, now sharpened):
+
+> **`[OUTCOME (b)]` Joining a critical pair is the archimedean check.** A sporadic critical pair
+> `(A, B)` is same-fibre with `c = 1_A − 1_B` **band-vanishing and not block-constant**. Deciding
+> whether it is spurious (joins to the crystal / cannot occur) is deciding whether `c` is forced
+> to `0`, which by R44/R80 is exactly **`|N(c(ζ))| < p^{q/2}`** — an archimedean size bound.
+> Band-vanishing gives the `𝔭`-adic side, and R44 proved that side **extremal**, so finite-place
+> valuation data **never** closes the join. **Local confluence of the fibre-ARS is therefore NOT
+> finite-place-checkable: it smuggles the archimedean datum, one check per critical pair.**
+
+So Newman **relocates** rather than reduces:
+
+> **`[LOCALIZES — the round's product]` `harith` = confluence of the fibre-ARS = joinability of
+> every sporadic critical pair, and each joinability instance is one archimedean bound
+> `|N(c(ζ))| < p^{q/2}`.** This is the **first finite address** for the wall's one required
+> ingredient (R80's compression device): not a global size inequality but a **per-critical-pair**
+> one. It is consistent with R74/R80 (no finite-place shortcut) and is progress precisely of the
+> kind the barrier permits — a *location*, not a *method*.
+
+### R83.3 Localizing the missing group, and the ultrametric frame
+
+**R73's `2^18` missing group gets a finite address.** R73 proved the band is *"a rule for the
+trivial group and for nothing else"* — the only group action making block-structure a rewrite
+rule is the block-move groupoid, which generates `~_block`; closing the gap to `~_fibre` would
+need the whole of `(ℤ/n)^×` (deficit `2^18`), which does not fit the band. In confluence terms:
+**no group action joins the sporadics, so each must be joined by hand via the archimedean check.
+The critical-pair set IS the address of R73's missing group** — the places where a group would
+have acted and instead an archimedean joinability certificate is required.
+
+**Composition with M1 / R77.** *"Design the polynomial forcing argument"* (M1) is now
+*"complete the fibre-ARS with `poly(n)`-many archimedean joinability checks"*; R77's measured
+**polynomial** forcing threshold is the per-critical-pair budget, and **per-level forcing =
+per-critical-pair joining**. A `poly(n)`-size complete rewrite system whose critical pairs each
+carry one `|N(c(ζ))| < p^{q/2}` certificate would be the polynomial forcing argument — and would
+be `harith`.
+
+**The ultrametric Newman frame (R70), tagged.** The Priess-Crampe–Ribenboim fixed-point theorem
+— the ultrametric analogue of a Newman/Banach argument — requires the value space to be
+**spherically complete**. Here the finite place supplies the **contraction** (the fold's Banach
+contraction, banked) but not the **sphere** that would force a divergence to rejoin; the
+archimedean size is the missing sphere. So the failure of a purely ultrametric (finite-place)
+Newman argument sits at **exactly** R80's step, and spherical completeness is the correct frame
+name for *why* the join needs an archimedean datum. `[VOCAB+ — a frame, not a mechanism.]`
+
+### R83.4 What changed
+
+```text
+   ADDED  [MACHINE-ANCHORED] FIRST FORK resolved: ~_block subset ~_fibre is a THEOREM
+                  (rigidPair_of_blockReachable), ~_fibre subset ~_block IS harith
+                  (Commutant.FibreTransitive), so ~_fibre is strictly COARSER (globally) and the
+                  gap = the sporadic pairs = harith
+   ADDED  [RESOLVED] no barrier contradiction: Newman on the block-move ARS proves confluence of
+                  ~_block (cheap, finite-place) but NOT harith (which compares two ~_block classes
+                  in one fibre -- distinct rewrite components). The apparent cheap reduction is
+                  Newman aimed at the wrong (finer) relation
+   ADDED  [OUTCOME (b)] KILL-TEST: to make Newman bear on harith, complete the ARS to reachability
+                  = ~_fibre (Knuth-Bendix); the critical pairs are the sporadics, and each
+                  joinability check is the archimedean bound |N(c(zeta))| < p^{q/2}. Local
+                  confluence is NOT finite-place-checkable
+   ADDED  [LOCALIZES] Newman RELOCATES harith to the critical-pair set -- the first finite address
+                  for the archimedean input, one check per sporadic; localizes R73's 2^18 missing
+                  group to the critical pairs
+   ADDED  [EXACT] composition with M1/R77: "polynomial forcing argument" = "poly(n)-size complete
+                  fibre-ARS with one archimedean check per critical pair"; per-level forcing =
+                  per-critical-pair joining
+   ADDED  [VOCAB+] R70 spherical completeness is the ultrametric Newman frame: the finite place
+                  gives the contraction (banked) but not the sphere; the archimedean size is the
+                  missing sphere, failing at exactly R80's step
+   BIT-GAIN       0.0000; the product is a LOCAL ADDRESS, priced by localization not bits
+```
+
+**The finding, in one sentence.** `harith`-as-confluence resolves cleanly and consistently with
+R80: *"same fibre" is strictly coarser than "block-reachable" and the gap is literally
+`FibreTransitive = harith`*, so Newman on the block-move ARS proves confluence of the wrong
+(finer) relation and cannot cheaply give `harith` — the barrier stands — while the only repair
+that makes Newman relevant, completing the ARS so its reachability is the fibre relation, turns
+each sporadic into a critical pair whose joinability **is** the archimedean bound
+`|N(c(ζ))| < p^{q/2}`, so Newman **relocates** `harith` to the critical-pair set and thereby hands
+the archimedean input its first finite address — one joinability certificate per sporadic,
+localizing R73's missing group and typing M1's polynomial-forcing target as a `poly(n)`-size
+Knuth–Bendix completion.

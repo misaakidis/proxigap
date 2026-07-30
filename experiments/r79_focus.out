@@ -1,0 +1,5 @@
+MATCHED-gamma lines (cells that HAVE collisions), t = 4:
+  gamma=1/16 : (n,q) = (16,1),(32,2),(64,4)
+  gamma=1/32 : (n,q) = (32,1),(64,2)
+   n=16 q=1 gamma=1/16  : thr p=2753 log2 p=11.427
+   n=32 q=2 gamma=1/16  : thr p=3169 log2 p=11.630

@@ -5669,3 +5669,26 @@ Two exclusive outcomes:
 R83 decides which, exactly. If (b), the payoff is a LOCAL target for
 the archimedean input — the first time the wall's one required
 ingredient gets a finite address.
+
+> **DECIDED (R83).** The fork resolves to the coarseness diagnosis THEN
+> outcome (b), and it does **not** breach R80's barrier. FIRST FORK,
+> machine-anchored: `~_block ⊆ ~_fibre` is a theorem
+> (`rigidPair_of_blockReachable`), and the converse `~_fibre ⊆ ~_block`
+> is exactly `Commutant.FibreTransitive` = `harith`. So "same fibre" is
+> **strictly coarser** than "block-reachable" (globally — the sporadics,
+> `≈2^613357`, are the gap), and the gap **is** `harith`. Newman on the
+> block-move ARS therefore proves confluence of `~_block` (cheap,
+> finite-place: each class reduces to its unique crystal) but **not**
+> `harith`, which compares two `~_block` classes in one fibre — distinct
+> rewrite components Newman never joins. **No cheap `harith`; barrier
+> intact; the "leak" was Newman aimed at the finer relation.** KILL-TEST:
+> repairing the ARS so its reachability is `~_fibre` needs Knuth–Bendix
+> completion whose critical pairs **are** the sporadics, and each
+> joinability check is the archimedean bound `|N(c(ζ))| < p^{q/2}` (R44
+> extremal ⟹ not finite-place-checkable) — **outcome (b)**. Newman
+> **relocates** `harith` to the critical-pair set: the archimedean input's
+> **first finite address** (one certificate per sporadic), localizing
+> R73's `2^18` missing group and typing M1's polynomial-forcing target as
+> a `poly(n)`-size completion. R70 spherical completeness is the
+> ultrametric Newman frame [VOCAB+]: finite place gives the contraction,
+> the archimedean size is the missing sphere. No new Lean.
