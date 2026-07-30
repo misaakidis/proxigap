@@ -73,6 +73,7 @@ mindmap
     deployment
       (unclustered)
         ▧ CIRCULARITY.CERTIFIED.AND.PRICED.AT.TWO.X
+        ▧ FRI.FOLDING.IS.FOLDGAMMA.STRUCTURE.CHECKED.SOUNDNESS.IS.PROXIMITY.GAP
     domain
       (unclustered)
         ▨ A1.CEILING.FALSIFIED.CENSUS.DEGENERATE.AT.T.OVER.D.EQUALS.ONE
@@ -261,7 +262,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `CIRCULARITY.CERTIFIED.AND.PRICED.AT.TWO.X` | `Proxigap/Domain/ROUTES.md` | — |
+| (unclustered) | `CIRCULARITY.CERTIFIED.AND.PRICED.AT.TWO.X`, `FRI.FOLDING.IS.FOLDGAMMA.STRUCTURE.CHECKED.SOUNDNESS.IS.PROXIMITY.GAP` | `Proxigap/Domain/ROUTES.md`, `notes/fri_is_the_fold_adjoint.md` | — |
 
 ### domain
 

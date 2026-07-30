@@ -5286,6 +5286,25 @@ native decoding ALGORITHM and compared it to Berlekamp-Massey / FRI
 folding. First move: is FRI folding literally our fold adjoint? (likely
 yes — would make FRI a theorem, not a heuristic).
 
+> **ADDRESSED (#134, `notes/fri_is_the_fold_adjoint.md`).** Yes, literally:
+> FRI's round map `f^{(i+1)}(y) = P_S(x^{(i)})` (BBHR18 §3.2, COMMIT) at
+> folding-by-2 is exactly `foldGamma = foldE + γ·foldO` with `γ` the
+> verifier challenge, and BBHR18 Remark 1.4 already covers our smooth
+> multiplicative `μ_n`. One correction to the framing above: FRI folding
+> is the fold **forward** (`T`, the co-isometry, verifier/coarsening/black
+> hole), not the adjoint — the adjoint `T*` is the **unfold** = the STARK
+> prover's LDE (the isometry, `Descent.relDist_powDescend`; white hole).
+> Honest split: the folding **structure** is a theorem (completeness
+> `foldGamma_mem_RSCode`, per-round distance `relDist_foldPair_le` /
+> `card_agr_le_add_card_both`, easy-soundness `card_both_le_card_agr_foldGamma`,
+> exact-height `FoldNetwork.*`), but FRI **soundness** at the list-decoding
+> radius is the *converse* = mutual correlated agreement =
+> `MCA.LINEKERNEL.ONLY.ROUTE` = the proximity-gap conjecture = `harith`-adjacent.
+> Adjoints but not inverses (`T*T = 2·P_even ≠ TT* = 2I`, R35) = the
+> white-hole asymmetry above. **Banks the structure as a Tier-2 result,
+> not the security.** No new Lean (the correspondence is already carried by
+> the named theorems).
+
 M8. **Biology / genetic code.** The genetic code is a map from 64
 codons (4^3, a 2-power-adjacent chain: 4 = 2^2) to 20 amino acids —
 a degeneracy/fibre structure over a chain domain. Wildly speculative,
