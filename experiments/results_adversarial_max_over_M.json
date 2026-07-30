@@ -1,0 +1,89 @@
+{
+ "task": "#56 adversarial max-over-M search at the knife-edge",
+ "spec": "ROUTES R25.3: local search for the anchor M maximizing Lambda_sp(M) = P(M) - crystal(M) at q tuned so the anchored annealed total sits just below 1",
+ "status": "PARTIAL -- n=32 complete, n=64 lost mid-computation to a container restart, n=128 honest-skipped (out of reach)",
+ "n32": {
+  "p": 193,
+  "q": 4,
+  "D": 8,
+  "B": 4,
+  "mbar": 16,
+  "annealed_total_bits_below_1": 1.207,
+  "restarts": 5,
+  "max_lambda_sp_found": 4,
+  "best_M": [
+   0,
+   2,
+   3,
+   4,
+   5,
+   6,
+   10,
+   12,
+   15,
+   20,
+   21,
+   23,
+   24,
+   25,
+   27,
+   30
+  ],
+  "note": "genuine multi-restart local search, complete. Trajectories per restart: [[0], [1, 2, 3], [1, 4], [1, 3, 4], [0, 1, 2, 3]]",
+  "per_restart": {
+   "n32_p193_q4_restart0": {
+    "best_lambda_sp": 0,
+    "trajectory_lambda_sp": [
+     0
+    ]
+   },
+   "n32_p193_q4_restart1": {
+    "best_lambda_sp": 3,
+    "trajectory_lambda_sp": [
+     1,
+     2,
+     3
+    ]
+   },
+   "n32_p193_q4_restart2": {
+    "best_lambda_sp": 4,
+    "trajectory_lambda_sp": [
+     1,
+     4
+    ]
+   },
+   "n32_p193_q4_restart3": {
+    "best_lambda_sp": 4,
+    "trajectory_lambda_sp": [
+     1,
+     3,
+     4
+    ]
+   },
+   "n32_p193_q4_restart4": {
+    "best_lambda_sp": 3,
+    "trajectory_lambda_sp": [
+     0,
+     1,
+     2,
+     3
+    ]
+   }
+  }
+ },
+ "n64": {
+  "p": 193,
+  "q": 8,
+  "D": 16,
+  "B": 4,
+  "mbar": 32,
+  "tstar": 16,
+  "status": "LOST -- process was mid-way through building the M^c-side syndrome array (A-side, 601,080,390 keys, completed in 1889.6s; B-side never finished) when the container restarted. No partial result was checkpointed (the single-shot n64_spotcheck.py script only wrote output at the very end -- a design gap, noted for future long single-shot jobs: they need incremental checkpointing too, not just census-style per-cell jobs).",
+  "recoverable": false
+ },
+ "n128": {
+  "status": "HONEST SKIP -- dominant t*=32, C(64,32)=1.8e18, no sound reduction identified within any realistic compute budget"
+ },
+ "verdict": "NO POLYNOMIAL-VS-EXPONENTIAL VERDICT POSSIBLE. Only one data point (n=32, max Lambda_sp=4 over 5 restarts) survived; the n=64 comparison point that would have been the FIRST test of the growth trend was lost before completion. A single point cannot distinguish polynomial from exponential excess. The search process is NOT alive (container restarted; no adversarial_max_over_M or n64_spotcheck process running). This is exactly the checkpoint-discipline gap the coordinator flagged: the census-style per-cell jobs (adversarial_max_over_M.py itself) checkpointed correctly and lost nothing; the single-shot spot-check script (n64_spotcheck.py) did not, and lost ~31.5 minutes of compute with no partial credit.",
+ "honest_scope_reminder": "Even the n=32 result is a LOWER BOUND on max_M Lambda_sp via local search, not an exhaustive maximum -- a value of 4 does not certify that no larger M exists."
+}
