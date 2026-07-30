@@ -765,3 +765,46 @@ concentration/second-moment statement, and the decisive experiment is
 named) but did NOT reduce it to something new — it re-derived that the
 central obstruction is mode 12, from the counting side. No over-claim
 survives.
+
+### §13 STANDING CORRECTION (2026-07-30, user directive): the theory is TYPE-level; 128/2^20/256 are one TOKEN
+
+Directive: "don't focus on 128, this is a general theory regardless the
+settings of the STARK domain." Adopted as a binding framing rule. The
+deliverable is the code-crystal TYPE — the (G, R, H) chain-crystal
+family over ANY admissible setting (chain domain n, prime p ≡ 1 mod n,
+band width q, rate ρ) — not the prize instance. Restate results
+type-level; the prize is the point where a bounty was attached, not the
+theory.
+
+**STRUCTURE (general — holds at every admissible (n, p, q, ρ)):**
+- chain condition ⟺ ultrametricity ⟺ crystal exists (R33); the fold =
+  uniformizer contraction, Banach fixed point; crystal_eq_stationary;
+  the vacuum theorem (char 0); the uncertainty equality; the space group
+  μ_D ⋊ (ℤ/n)^×; CAT(0)-flat regime.
+- the anchored classification Λ_max = C(B, ⌊t/D⌋) with B, D FUNCTIONS of
+  (n, q) — general law, not a number.
+- harith = vacuum uniqueness = confluence = the fibre-vs-block gap (R83);
+  the two-places = two-axes decomposition; the natural-proofs barrier
+  (R74/R80); FRI = fold adjoint (any smooth domain, BBHR Rmk 1.4).
+- THE WALL is general: the near-flip second-moment / concentration
+  statement (mode 12) is a SCALING LAW in (n, q, p) — the prize's
+  1/γ = 256 is ONE point on the curve #139 measures. R84's α ≈ q,
+  R79's threshold ∝ log(1/γ): all parametric, not prize-bound.
+
+**TOKEN (the prize instance's incidental constants — do NOT generalize
+from them):**
+- B = 128, D = 8192, ⌊log₂q⌋+1 = 13 shells, v/2 = 10 fermion shell,
+  log₂p = 256, budget 2^128, ε* = 2^{−128}, 63.5, the sliver VALUE
+  16√π = √(2πB) at B = 128.
+- CORRECTION to recent framings: "the 128-cube" → the B-cube; "the
+  sliver is 16√π" → the margin is the central-binomial ratio
+  2^B/C(B, B/2), archimedean limit √(2πB), B-parametric (Wallis, general);
+  the "Schwarzschild identity q·log₂p = 2^20" is the ZERO-SLACK CHOICE
+  C2 at one instance, NOT a forced law of the type.
+
+**Why this STRENGTHENS the position:** every theorem is type-level;
+#125 already showed the theory applies at ALL deployed STARK parameters
+(BLS/BabyBear/KoalaBear/M31), not just the prize; the general theory
+(§14 B1, the (G,R,H) Lean axiomatization) is the real deliverable and the
+prize is a corollary at one point. When answering, lead with the
+parametric statement; cite the token only as an instance.
