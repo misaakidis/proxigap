@@ -100,7 +100,7 @@ section Bragg
 variable {G : Type*} [AddCommGroup G] [Fintype G]
 variable {R : Type*} [CommRing R] [IsDomain R]
 
-omit [Fintype G] in
+omit [Fintype G] [IsDomain R] in
 /-- The coset transform factors as `χ(g)` times the **structure factor**
 `Σ_{h∈H} χ(h)`.  This is the half of `cosetTransform_eq` that survives before
 any case split. -/
@@ -122,7 +122,7 @@ the sum of the atoms' transforms. -/
 def crystalTransform (H : AddSubgroup G) [Fintype H] (S : Finset G) (χ : AddChar G R) : R :=
   ∑ s ∈ S, cosetTransform H s χ
 
-omit [Fintype G] in
+omit [Fintype G] [IsDomain R] in
 /-- **THEOREM A, the Bragg factorization.**
 
 ```text
@@ -174,11 +174,12 @@ theorem diffraction_eq_ite (H : AddSubgroup G) [Fintype H] (S : Finset G)
         else 0 := by
   classical
   unfold diffraction
-  rw [crystalTransform_eq_ite, crystalTransform_eq_ite (χ := conjChar χ)]
-  by_cases h : χ ∈ annihilator H
-  · rw [if_pos h, if_pos ((conjChar_mem_annihilator_iff H χ).mpr h), if_pos h]
-    ring
-  · rw [if_neg h, if_neg h, zero_mul]
+  rw [crystalTransform_eq_ite H S χ, crystalTransform_eq_ite H S (conjChar χ)]
+  split_ifs with h hc hc
+  · ring
+  · exact absurd ((conjChar_mem_annihilator_iff H χ).mpr h) hc
+  · exact absurd ((conjChar_mem_annihilator_iff H χ).mp hc) h
+  · rw [zero_mul]
 
 omit [Fintype G] in
 /-- **THE DARK BAND.**  For an admissible code crystal the intensity vanishes
@@ -189,7 +190,7 @@ theorem diffraction_eq_zero_of_mem_band (C : CodeCrystal G R) [Fintype C.H]
     (S : Finset G) {χ : AddChar G R} (hχ : χ ∈ C.band) :
     diffraction C.H S χ = 0 := by
   classical
-  rw [diffraction_eq_ite, if_neg (C.admissible χ hχ)]
+  rw [diffraction_eq_ite C.H S χ, if_neg (C.admissible χ hχ)]
 
 end Bragg
 
@@ -199,6 +200,7 @@ section Powder
 
 variable {R : Type*} [CommRing R] [IsDomain R]
 
+omit [IsDomain R] in
 /-- **Orbit-sum invariance.**  If a set of band indices is stable under the
 substitution `r ↦ u·r` (`u` a unit — the Galois substitution `ζ ↦ ζ^u` in index
 coordinates), then any sum over it is unchanged by that substitution. -/
@@ -214,6 +216,7 @@ theorem sum_invariant_of_stable {n : ℕ} [NeZero n] (T : Finset (ZMod n))
       = ∑ s ∈ T.image (fun r => (u : ZMod n) * r), f s := (Finset.sum_image hinj).symm
     _ = ∑ r ∈ T, f r := by rw [hT]
 
+omit [IsDomain R] in
 /-- **THEOREM B — powder invariance.**  The powder sum of the diffraction
 intensity over a Galois-stable set of band indices is invariant under the Galois
 substitution `r ↦ u·r`.  This is the invariance behind "the powder pattern is
@@ -232,6 +235,7 @@ theorem powder_sum_invariant {n : ℕ} [NeZero n] {ζ : R} (hζ : IsPrimitiveRoo
   sum_invariant_of_stable T u hT
     (fun r => diffraction H S (zmodBandChar n hζ r.val))
 
+omit [IsDomain R] in
 /-- The full band is Galois-stable, so the total intensity is invariant — the
 degenerate shell of `powder_sum_invariant`, and the one no hypothesis is needed
 for. -/
