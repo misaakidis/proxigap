@@ -53,6 +53,36 @@ in-session; not re-extracted.)
 - (e) Syntax-semantics/Lindenbaum framing: ABSENT (page purely
   categorical).
 
+## 3. Follow-up: Stone representation / spectral spaces / profinite
+
+- STONE MECHANICS CLOSED (all verbatim): "The points in S(B) are the
+  ultrafilters on B, or equivalently the homomorphisms from B to the
+  two-element Boolean algebra"; topology from the clopen basis
+  {x ∈ S(B) | b ∈ x}; "The isomorphism sends an element b ∈ B to the
+  set of all ultrafilters that contain b"; contravariant equivalence
+  BA ↔ Stone spaces.
+- SPECTRAL SPACES: definition IS Hochster's characterization
+  ("homeomorphic to the spectrum of a commutative ring"; equivalent
+  four-condition form: compact; compact opens a basis; closed under
+  finite intersection; sober with unique generic points). Attribution
+  only partial on the page (1967 thesis mentioned in passing) — cite
+  the definitional equivalence, not a named "Theorem (Hochster)".
+  Bounded-distributive-lattice spectrum + Priestley equivalents
+  sourced.
+- THE PLACE-2 BRIDGE, EXPLICIT (key close): "A profinite group is a
+  Hausdorff, compact and totally disconnected topological group: that
+  is, a topological group that is also a Stone space." And ℤ_p: "The
+  group of p-adic integers ℤ_p under addition is profinite (in fact
+  procyclic) … inverse limit of the finite groups ℤ/p^nℤ", with "the
+  topology … the same as the topology arising from the p-adic
+  valuation." So ℤ₂'s ball tree is a Stone space in the exact,
+  primary-sourced sense — the place-2-Stone-duality thesis has its
+  citation chain complete: ℤ₂ profinite [sourced] = Stone space
+  [sourced] = clopen-algebra dual [Stone mechanics, sourced].
+- Still unsourced after four fetches (standard facts, derivable):
+  Cantor set = Stone space of the free/countable-atomless BA; an
+  explicit Spec ℤ worked example.
+
 ## Scanner's flags (unadjudicated)
 
 - Page 1 alone likely supplies everything the harith-as-spatiality
