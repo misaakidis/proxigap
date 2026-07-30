@@ -6875,3 +6875,30 @@ enough that a new frame is tested **by consultation rather than by
 measurement**. R108 required **no script**: every one of the six
 corrections discharged against the ledger and ROUTES. Second instance;
 recorded as a datum.
+
+**R109 ADDENDUM — THE CORRECTED CENTRE SENTENCE (2026-07-30).** The R108
+audit weakened the CENTRE's "same statement at every layer" to 2-of-6.
+R109 (task #170) replaces it with the precise positive form, which also
+answers the standing caution *"I don't want to jump too quickly that our
+domain is incomplete."* **The domain is complete three ways:**
+**RANK-complete** (the fold filtration closes at finite height `v = log₂n`,
+`FOLDNETWORK.FILTRATION.THM` [MC] — where set theory's cumulative
+hierarchy closes only via a *stronger axiom*, an inaccessible),
+**LOGICALLY complete** (`harith` decidable in Robinson `Q`, independence
+vacuous — R108 /
+`HARITH.IS.AN.INCOMPLETENESS.PHENOMENON.WITH.NO.INCOMPLETENESS.THEOREM`),
+and **YONEDA-complete** (full evaluation is fully faithful — always
+reconstructs the object; `place 2 evaluates exactly`, R44). **`harith` is
+therefore NOT a completeness question about the domain.** It is the
+**faithfulness of one small probe — the band, `q` of `n` characters — at
+one instance**: a candidate *separating* family (`Hom(G,−)` faithful, the
+weaker categorical condition), where the full character set is the
+always-faithful Yoneda embedding. **The wall is the resource cost of the
+guaranteed-faithful full probe** (`~2^1048519.5` lines, R39.5) against the
+cheap band — **a fact about observers and their budget, never about the
+domain's completeness.** Cross-references
+`HARITH.IS.AN.INCOMPLETENESS.PHENOMENON...`: "incompleteness phenomenon"
+means *a true-and-provable fact not reachable by methods of a bounded
+class*, **not** an incomplete domain — the two are consistent and R109
+states the domain-side positively. Banked:
+`THE.DOMAIN.IS.COMPLETE.THREE.WAYS.HARITH.IS.PROBE.FAITHFULNESS.AT.ONE.INSTANCE`.

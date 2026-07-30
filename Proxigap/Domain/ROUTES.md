@@ -25994,3 +25994,192 @@ leg (a) more strongly than proposed (`Robinson Q`, and independence is *vacuous*
 unavailable), leg (c)'s ubiquity echo **repaired by this round's own audit** into the faithful form
 (Gödel's ubiquity is one analogous sentence per theory, not one shared sentence), and the escape
 clause quantified: **a longer computation, not a stronger axiom.**
+
+---
+
+## R109 (task #170, the completeness triad) — the domain is complete **three ways** (rank / logical / Yoneda), and `harith` is **not a completeness question about the domain at all**: it is the **faithfulness of one small probe (the band) at one instance**, with the full probe always faithful (which is *why* exact evaluation always works) and the wall the **resource cost of the cheap probe** — a fact about observers, never the domain. This **replaces** the incompleteness framing (2026-07-30)
+
+*Scan note `notes/completeness_triad_scan.md`. **Consultation round, no script** — every leg discharges
+against the ledger and ROUTES, confirming R101's method-note prediction a **third** time. The user's
+caution ("I don't want to jump too quickly that our domain is incomplete") is answered directly:
+**the domain is not incomplete in any of the three senses**, and the corrected-centre sentence is
+appended to the R108 corrections block per append-only discipline.*
+
+### R109.0 Verdicts
+
+```text
+   TRIAGE  NOT THE SPECTRAL/CONIC TRIAGE THIS TIME -- a DIFFERENT sorting, because the
+   [META]   batch imports no operator.  Rank-completeness, logical decidability and Yoneda
+            faithfulness are META-STATEMENTS ABOUT THE DOMAIN, not candidate instruments
+            aimed at the conic quantity, so the SPECTRAL/CONIC rule has nothing to grade.
+            THE HONEST PRE-SORT IS: can any of the three PRICE A SPORADIC PAIR?  No -- all
+            three are classification/language about completeness, and none touches
+            |N(c(zeta))|.  So the round is bounded in advance to LANGUAGE, and its value
+            is a corrected framing, not a bound.  Recorded so the triage-first rule is
+            applied even where the SPECTRAL axis is the wrong axis.
+   ITEM 1a THE RANK-COMPLETENESS CONTRAST: IT LANDS, AS A CONTRAST (an ANTI-analogy), AND
+   [EXACT]  "rank" IS the honest shared word while "tower" is NOT -- so the pun is caught
+   [+FENCE] and fenced rather than committed.  SOURCED (exact): V_kappa is a model of ZFC
+            iff kappa is strongly inaccessible, and ZFC cannot prove an inaccessible
+            exists (the full Godel-2 argument on the page).  So SET THEORY'S HIERARCHY
+            CLOSES ONLY VIA A STRONGER AXIOM -- a large cardinal.  OURS DOES NOT: the fold
+            filtration closes at FINITE rank v = log2 n, with DepthSector k the boundary
+            functions constant on the fibres of x -> x^{2^k}, a DESCENDING filtration of
+            height exactly v, MACHINE-CHECKED (FOLDNETWORK.FILTRATION.THM), and R108
+            established the completeness needs no axiom beyond Q.
+            THE WITNESS-STANDARD ADJUDICATION, which the round was asked to make: "RANK"
+            IS SHARED HONESTLY.  Von Neumann rank is "the smallest alpha such that
+            S subset V_alpha" -- a height function grading objects by the level that
+            first contains them; our depth is "the smallest k at which chi_r dies",
+            v_2(r) -- a height function grading modes by the level that first kills them.
+            Both are FILTRATIONS BY A HEIGHT, and the contrast (theirs transfinite and
+            axiom-hungry, ours finite and axiom-free) is a statement about the same
+            structural feature.  BUT "TOWER" IS DOING PUN DUTY IF PUSHED FURTHER: the
+            cumulative hierarchy is built by POWERSET (V_{b+1} = P(V_b)), ours by the
+            2-to-1 FOLD (x -> x^2) -- DIFFERENT CONSTRUCTIONS, and I decline to identify
+            them.  VERDICT: bank the CONTRAST at the level of "height-graded structure,
+            and whether reaching completeness costs a stronger axiom" (yes for V, NO for
+            us); do NOT claim the two towers are the same object.  This is the round's
+            cleanest positive statement and it is an anti-analogy, which is exactly the
+            right shape for answering "are we incomplete?" with "no, and here is the
+            precise sense in which the incomplete thing differs from us."
+   ITEM 1b THE LOGICAL-COMPLETENESS LEG IS R108, CITED NOT RE-MINTED.  harith is
+   [PRIOR]  DECIDABLE and provable in Robinson arithmetic Q by Sigma_1-completeness;
+            independence is VACUOUS (no first-order T containing Q fails to prove it);
+            Godel-2 applies only to the SOUNDNESS sentence, not to harith
+            (HARITH.IS.AN.INCOMPLETENESS.PHENOMENON.WITH.NO.INCOMPLETENESS.THEOREM,
+            R108, resting on R39.5/R80).  So the logical leg is CLOSED and banked; R109
+            adds only that it is the LOGICAL member of a triad, and the triad is the
+            product.
+   ITEM 1c THE YONEDA LEG: FULL-FAITHFULNESS IS TRIVIAL BY FINITENESS, SO THE DRESS IS A
+   [LENS]   LENS -- and it names an already-banked fact.  Sourced (exact): the Yoneda
+            embedding h_. is FULLY FAITHFUL.  The finite-domain instance: full evaluation
+            c -> (c(x))_x (equivalently c -> chat, all n characters) reconstructs c
+            completely by Fourier inversion, so it is faithful TRIVIALLY -- there is
+            nothing to prove, finiteness gives it.  WHAT THE CATEGORICAL DRESS WOULD HAVE
+            TO ADD, to be more than a lens, is NATURALITY/PRESHEAF content -- and that
+            content is ALREADY BANKED, elsewhere and better: L9's Bragg-is-natural-in-
+            ring/G/H (DIFFRACTION.BRAGG.AND.POWDER.THM, #158) IS the presheaf statement,
+            proved as CommRing algebra, not as a Yoneda gloss.  So the Yoneda leg is a
+            LENS on (i) the trivial full-faithfulness and (ii) the banked naturality; it
+            contributes the WORD "Yoneda-complete" for "full evaluation always
+            reconstructs", which is R44/section-14's "place 2 evaluates EXACTLY" said in
+            category language.  THE ONE GENUINELY USEFUL THING IT ADDS: it explains WHY
+            exact global evaluation always works -- because the full probe is fully
+            faithful -- and thereby frames the wall correctly (item 3).
+   ITEM 2  SEPARATOR = FIBRE TRANSITIVITY RESTATED, COUNTED HONESTLY: IT IS A NEW LENS,
+   [LENS]   AND IT IS THE THIRD EQUIVALENT FORMULATION OF harith PROPER, NOT A SEVENTH
+            NAME OF psum_block_eq_zero.  The distinction matters and the round was asked
+            to get it right.  Sourced (exact): a separating family G means Hom(G,-) is
+            FAITHFUL (distinguishes morphisms), which is STRICTLY WEAKER than the full
+            Yoneda's FULLY FAITHFUL.  A separator is a PARTIAL, possibly much smaller,
+            Yoneda embedding.  MAPPED TO US: the BAND (the q low characters r <= q) is a
+            CANDIDATE SEPARATING FAMILY, and "harith = the band separates configurations
+            at the instance" = "band-syndrome equality implies block-reachability" =
+            FIBRE TRANSITIVITY = harith.  So it is a RESTATEMENT of harith.
+            THE HONEST COUNT.  There are TWO families and this belongs to the SECOND:
+              (A) the psum_block_eq_zero family -- names for the EASY direction, "a full
+                  block has vanishing band sum": closed-shell nobility = Meissner
+                  expulsion = syndrome inertness (three) = frustration-freeness (four) =
+                  cluster property (five) = least action / gradient-rigidity (six).
+              (B) the harith-EQUIVALENCE family -- names for the OPEN statement itself:
+                  fibre transitivity (R83/R20) = vacuum uniqueness (VACUUM.CRYSTAL.CHAR0,
+                  machine-checked) = NOW "the band is a faithful-enough separating
+                  family at the instance".
+            SEPARATOR-FAITHFULNESS IS THE THIRD MEMBER OF FAMILY (B), not the seventh of
+            (A) -- the coordinator's "likely the seventh" conflated the two families, and
+            the correction is that harith's own equivalence-list is shorter (two banked,
+            this the third) and this lens joins THAT one.  ITS VALUE IS THE LANGUAGE: it
+            makes harith a QUANTITATIVE Yoneda question -- "is the small probe faithful
+            enough?" -- in a domain where the full probe is always faithful.  NO NEW
+            MECHANISM; a lens, banked as such.
+   ITEM 3  THE CORRECTED CENTRE SENTENCE, and it directly answers the user's caution and
+   [EXACT]  REPLACES the incompleteness reading.  Assembling the triad:
+                 RANK-COMPLETE     the fold tower closes at finite height v [MC]
+                 LOGICALLY COMPLETE  harith decidable in Q, independence vacuous [R108]
+                 YONEDA-COMPLETE   full evaluation is fully faithful -- always
+                                   reconstructs (place 2 evaluates exactly, R44) [banked]
+            ALL THREE SAY THE DOMAIN IS COMPLETE.  harith IS NOT A COMPLETENESS QUESTION
+            ABOUT THE DOMAIN: it is the FAITHFULNESS OF ONE SMALL PROBE (the band, q of n
+            characters) AT ONE INSTANCE.  The full probe always works (Yoneda-complete);
+            the only question is whether the CHEAP, TRUNCATED probe suffices there.  And
+            the WALL is now placed exactly: it is the RESOURCE COST of the guaranteed-
+            faithful full evaluation -- ~2^1048519.5 lines (R39.5's Kolmogorov number) --
+            against the cheap band that may or may not separate.  THE WALL IS A FACT
+            ABOUT OBSERVERS AND THEIR RESOURCES, NEVER ABOUT THE DOMAIN'S COMPLETENESS.
+            Appended to the R108 corrections block (append-only); cross-references the
+            incompleteness claim.
+   METHOD  R101's PREDICTION CONFIRMED, THIRD INSTANCE: no script; every leg by
+   [CONF]   consultation.  3/3.
+   BIT-GAIN 0.0000.
+```
+
+### R109.1 The finding, and its fences
+
+> **`[EXACT]` The domain is complete three ways, and `harith` is a question about a *probe*, not the
+> domain.** *Rank-complete*: the fold filtration closes at **finite height `v = log₂n`**, machine-
+> checked (`FOLDNETWORK.FILTRATION.THM`) — where set theory's cumulative hierarchy closes only via a
+> **stronger axiom** (an inaccessible, by the sourced Gödel-2 argument). *Logically complete*:
+> `harith` is decidable in **Robinson `Q`**, independence vacuous (R108). *Yoneda-complete*: full
+> evaluation is **fully faithful** — it always reconstructs the object, which is R44's "place 2
+> evaluates exactly" in category language, and is **why exact global evaluation always works.** All
+> three are statements that **the domain is complete.**
+
+> **`[EXACT]` So `harith` is not "is the domain incomplete?" — it is "does one small probe separate at
+> one instance?"** The band is `q` of `n` characters, a **candidate separating family** (`Hom(G,−)`
+> faithful, the *weaker* categorical condition); the full character set is the fully-faithful Yoneda
+> embedding that always works. **`harith` = is the truncated probe faithful enough here** — a
+> quantitative Yoneda question in a Yoneda-complete domain. **And the wall is the resource cost of the
+> guaranteed-faithful full probe** (`~2^1048519.5` lines) versus the cheap band: **a fact about
+> observers and their budget, never about the domain.**
+
+> **`[FENCE]` Three.** *(1)* The rank contrast is an **anti-analogy**: "rank/height-graded" is the
+> honest shared frame, but **"tower" is not** — set theory builds by **powerset**, we build by the
+> **fold** (`x ↦ x²`), different constructions, and they are not identified. *(2)* The Yoneda and
+> separator legs are **lenses**, not new mechanism: full-faithfulness is **trivial by finiteness**,
+> and the presheaf content is the already-banked `Bragg`-naturality (`#158`), not a Yoneda gloss.
+> *(3)* Counted honestly, separator-faithfulness is the **third** equivalent formulation of `harith`
+> proper (after fibre transitivity and vacuum uniqueness), **not** the seventh name of the
+> `psum_block_eq_zero` family — those are two different families, and the two must not be summed.
+
+### R109.2 What changed
+
+```text
+   BANKED [EXACT] THE COMPLETENESS TRIAD, replacing the incompleteness framing: the domain
+                  is RANK-complete (fold tower closes at finite height v, [MC]), LOGICALLY
+                  complete (harith decidable in Q, independence vacuous, R108) and
+                  YONEDA-complete (full evaluation fully faithful, = place 2 evaluates
+                  exactly, R44).  harith is NOT a completeness question about the domain --
+                  it is the FAITHFULNESS OF ONE SMALL PROBE (the band) AT ONE INSTANCE, and
+                  the wall is the RESOURCE COST of the always-faithful full probe.  A fact
+                  about observers, never the domain
+   ADDED  [EXACT] THE RANK CONTRAST as an ANTI-ANALOGY with the pun caught: set theory's
+                  hierarchy closes only via a STRONGER AXIOM (inaccessible, Godel-2,
+                  sourced); ours closes at FINITE rank with no axiom beyond Q.  "rank/
+                  height-graded" is the honest shared word; "tower" is NOT (powerset vs
+                  fold), and the two constructions are not identified
+   LENS           ITEM 1c/2: the Yoneda leg (full-faithfulness trivial by finiteness; the
+                  presheaf content is the banked Bragg-naturality) and the separator leg
+                  (harith = "the band is a faithful-enough separating family at the
+                  instance") are LENSES.  Separator-faithfulness is the THIRD equivalent
+                  formulation of harith proper (after fibre transitivity and vacuum
+                  uniqueness), NOT the seventh psum_block_eq_zero name -- two families,
+                  counted separately.  Value = LANGUAGE (harith as a quantitative Yoneda
+                  question), not mechanism
+   PRIOR          the logical leg is R108, cited: harith decidable in Q, Godel-2 hits only
+                  the soundness sentence.  R109 adds only that it is the logical member of
+                  the triad
+   CONFIRMED      R101's consultation-over-measurement prediction, THIRD instance (3/3):
+                  no script, every leg discharged against the ledger
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The round **replaces** the loose "is our domain incomplete?"
+worry with a precise positive triad: the domain is **rank-complete** (the fold filtration closes at
+finite height `v`, machine-checked, where set theory needs a large cardinal), **logically complete**
+(`harith` decidable in `Q`, independence vacuous), and **Yoneda-complete** (full evaluation is fully
+faithful and always reconstructs) — so on all three axes the domain *is* complete, and `harith` is
+**not** a completeness question about it. What `harith` actually asks is whether **one small probe —
+the band, `q` of `n` characters — is faithful enough at one instance**, the full probe being always
+faithful (which is why exact global evaluation always works), and the wall is the **resource cost** of
+that full probe against the cheap band: **an observer's-budget fact, never a property of the domain.**

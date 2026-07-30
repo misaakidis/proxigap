@@ -2656,3 +2656,39 @@ measurement**. R108 required **no script**: all six corrections and all four leg
 against the ledger and ROUTES. **Prediction: audit rounds should budget zero compute and
 full ledger access; if an audit needs a script, the claim being audited was never properly
 banked.** Status: CONFIRMED (2/2).
+
+## R109 (task #170, the completeness triad, 2026-07-30) — the domain is complete; harith is a probe
+
+**THE DOMAIN IS COMPLETE THREE WAYS, AND harith IS NOT A COMPLETENESS QUESTION ABOUT IT.**
+*Rank-complete*: the fold filtration closes at **finite height `v = log₂n`** [MC] — where
+set theory's hierarchy closes only via a **stronger axiom** (an inaccessible, Gödel-2).
+*Logically complete*: `harith` decidable in **Robinson `Q`**, independence vacuous (R108).
+*Yoneda-complete*: full evaluation is **fully faithful** — always reconstructs (place 2
+evaluates exactly, R44). **harith is the faithfulness of ONE small probe (the band, `q` of
+`n`) at ONE instance**, the full probe being always faithful; **the wall is the resource
+cost of the full probe** (`~2^1048519.5` lines) — a fact about observers, never the domain.
+**Prediction: this replaces every "is our domain incomplete?" worry — the answer is no on
+all three axes, and any future incompleteness framing should be redirected to "which probe,
+at which instance, within which budget."** Status: BANKED, replacing the loose framing.
+
+**THE RANK CONTRAST IS AN ANTI-ANALOGY WITH THE PUN CAUGHT.** "rank / height-graded" is the
+honest shared word (von Neumann rank vs `v₂(r)`, both heights); **"tower" is not** — set
+theory builds by **powerset**, we build by the **fold**. **Prediction: "tower" will keep
+inviting the pun; the shared structure is *graded-by-a-height*, and the contrast that
+matters is *completeness costs a stronger axiom for V, nothing beyond Q for us*.**
+Status: EXACT.
+
+**THE YONEDA AND SEPARATOR LEGS ARE LENSES.** Full-faithfulness is **trivial by finiteness**
+(Fourier inversion); the presheaf content is the banked Bragg-naturality (#158), not a
+Yoneda gloss. Separator-faithfulness (`Hom(G,−)` faithful, the *weaker* condition) is
+`harith` restated — **the third equivalent formulation of `harith` proper** (with fibre
+transitivity and vacuum uniqueness), **not the seventh name of `psum_block_eq_zero`**. Two
+families; do not sum them. **Prediction: the value of the categorical dress is the word
+"faithful-enough" — harith as a *quantitative* Yoneda question — and any claim that it adds
+mechanism should be checked against "is the full-faithfulness anything but finiteness?"**
+Status: LENS.
+
+**METHOD DATUM — R101's PREDICTION CONFIRMED, THIRD INSTANCE (3/3).** No script; every leg
+by consultation. **Prediction: framing/audit rounds are now reliably script-free; the
+prediction is strong enough to plan around — budget zero compute for a consultation round
+and treat a needed script as a signal that something is not yet banked.** Status: CONFIRMED.
