@@ -2015,3 +2015,42 @@ exact-evaluation branch staying open), and R39.5 is exactly consistent (existenc
 decidable; the claim was only about **size**). **No barrier was violated and none
 was needed — arithmetic alone closed it.** Test 4 (fold-tower `V_k`) recorded as
 **unrun with the reason**, not silently skipped.
+
+---
+
+## R100 (task #162, 2026-07-30) — A3 stays open; a critical point on the ε axis
+
+**A3 → STAYS OPEN-AS-PREDICTED (R71-scoped). The Maslov identification is FENCED.**
+The map is genuinely exhibitable (Weil cocycle carries Maslov mod 8; our banked
+scalar is `√n·ζ₈`, R45.4 — attribution flagged unverified) and the signature
+genuinely matches (EBK `μ/4 = 1/2`, a half-integer filling offset). **But R36/R90
+already give A3's exact mechanism: `M(l) = 2^l·⌈q/2^{l+1}⌉`, and the "rounds up" IS
+that ceiling.** A ceiling in a divisor count is not a Maslov index. **Prediction: a
+second explanation never displaces an exact banked one — check for an existing
+mechanism before proposing a physical identification.** Status: A3 unchanged
+(OPEN); identification recorded as fenced so it is not re-proposed.
+
+**NEW: THERE IS A CRITICAL POINT ON THE ε AXIS.** The #62 curve
+(`17.78, 10.79, 4.69, 0.00` at `ε = 0, .05, .10, .20`) **terminates**, it does not
+decay: the exponential fit predicts `1.308` at `ε = 0.20` where the measurement is
+**exactly `0.00`** and stays zero through `ε = 1.0`, and **a smooth decay cannot
+reach exact zero**. So the ε-response is an **order parameter vanishing at a
+critical point**, bracket `0.10 < ε_c ≤ 0.20`. **Prediction: a fine sweep of
+`ε ∈ [0.10, 0.20]` will locate `ε_c` and show the order parameter hitting zero at
+finite ε, not asymptotically.** **FENCE: `β = 1.27` is NOT determined (three points,
+three parameters = interpolation) and must not be quoted; `ε_c = 0.154` is a
+bracket.** Only the **shape class** is determined — by the fourth point alone.
+Status: OPEN, and it is the cheapest new measurement the programme has.
+
+**Three kills and a not-a-result.** Lindemann is a **constant** (quarter-spacing)
+criterion, hence scale-free, while R79's threshold grows as `3.16·log₂(1/γ)`
+(`6.32 → 25.28` over `γ = 1/4 … 1/256`) — **unbounded; not a Lindemann law**.
+Hofstadter dies on combinatorics: our tower is a **chain** (R91: the DVR axiom),
+continued-fraction self-similarity is the **Stern–Brocot tree** — and the scan's
+in-source Wikipedia error ("distinct primes" for coprime) is noted and **not built
+on**. Supersolid is a fair gloss that **predicts nothing** (the sporadic sector is
+defined by non-block-reachability, not transport). And the **crystal Runge–Lenz is
+not-a-result**: Pauli's template explains an *accidental* degeneracy, but ours is
+**forced** — R90 showed the shell/angle split *is* the place-2 polar decomposition,
+so there is no coincidence to explain. **Einstein–de Haas deferred with a
+pre-registered kill: R78 proved the states do not rotate.**

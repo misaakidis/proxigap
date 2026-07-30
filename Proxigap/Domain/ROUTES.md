@@ -22984,3 +22984,190 @@ factor `|G| = n·φ(n)` (Burnside, measured), leaving `2^{1048537}` at the prize
 enumeration `2^{1048519.5}`, so the route restates the problem at a cost **`2^{17.5}` higher than
 brute force** and is **dead** rather than relocated — while the one thing it wanted to contribute,
 the entrywise quadric, is just the integrality R94 already used in its strongest possible form.
+
+---
+
+## R100 (task #162) — **A3 does NOT flip** (its mechanism is already banked and it is a **ceiling function**, not a Maslov index), and the round's real finding is item 4a: **the #62 ε-curve is an ORDER PARAMETER terminating at finite `ε_c ≈ 0.154`, not a smooth paramagnetic decay** — a critical point on a **new axis** (2026-07-30)
+
+*Scan note `notes/quantum_orbits_scan.md` (`bcb88b8`); the magnetism batch had not landed when this
+closed, so item 4 uses the banked #62 numbers directly and item 4b is deferred with a reason.
+Arithmetic inline (exact fits on the banked JSON values).*
+
+### R100.0 Verdicts
+
+```text
+   ITEM 1  MASLOV = THE METAPLECTIC ANOMALY: THE MAP IS EXHIBITABLE, THE SIGNATURE
+   [KILLED]  MATCHES -- AND A3 STILL DOES NOT FLIP, because A3's mechanism is
+            ALREADY BANKED AND IT IS SOMETHING ELSE.
+            (a) THE MAP, exhibited from own knowledge, ATTRIBUTION FLAGGED
+            UNVERIFIED (Lion-Vergne; the Mp connection is a sourced ABSENCE from the
+            EBK page): the Weil/metaplectic cocycle carries the Maslov index MOD 8,
+            and our banked anomaly scalar is c = sqrt(n)*zeta_8 (R45.4) with
+            zeta_8 = e^{2 pi i/8} -- an eighth root of unity is exactly Maslov-mod-8
+            data.  So the map is REAL and is not a pun; this is a genuine exhibited
+            correspondence of the kind R90's standard demands.
+            (b) THE SIGNATURE ALSO MATCHES: EBK in full three-term form
+            I = hbar(n + mu/4 + b/2) gives, for the sourced oscillator worked
+            example, mu = 2 hence mu/4 = 1/2 -- a HALF-INTEGER FILLING OFFSET, which
+            is exactly the shape of A3's "g pattern rounds up".
+            (c) AND IT IS STILL KILLED, decisively, by the corpus itself.  R71
+            SCOPED A3: the l = 12 half-occupancy defect is a statement about q ALONE
+            -- M(l) = #{r <= q : v2(r) = l} -- constant along the capacity direction
+            and present at EVERY occupancy including the empty configuration.  R90
+            item 3 (via R36) gives its exact mechanism: M(l) = 2^l * CEIL(q/2^{l+1}),
+            and the "rounds up" IS THAT CEILING, evaluated at the top dyadic level
+            where ceil(1/2) = 1.  A CEILING IN A DIVISOR COUNT IS NOT A MASLOV INDEX:
+            one is an arithmetic rounding of #{r <= q}, the other a topological
+            winding/phase offset.  The Maslov reading is a SECOND explanation
+            competing with an EXACT banked one, and the banked one wins.
+            VERDICT: A3 STAYS OPEN-AS-PREDICTED (R71-scoped); the metaplectic
+            identification is FENCED as matched-signature-with-a-real-map-but-a-
+            DIFFERENT-MECHANISM.  Recorded so the coincidence is not re-proposed.
+   ITEM 4a THE ROUND'S FINDING -- THE #62 CURVE IS AN ORDER PARAMETER WITH A FINITE
+   [EXACT]  TERMINATION, NOT A SMOOTH DECAY, AND THAT LOCATES A CRITICAL POINT ON A
+            NEW AXIS.  Banked #62 gap_ratio: 17.78, 10.79, 4.69, 0.00 at
+            eps = 0, 0.05, 0.10, 0.20, then 0 through eps = 1.0, floor at the gas
+            baseline by 0.35.
+            ORDER-PARAMETER FIT y = A(eps_c - eps)^beta on the three nonzero points:
+                eps_c = 0.1540 , beta = 1.2716 , A = 191.88 , log-residual 4.3e-8.
+            EXPONENTIAL (paramagnetic) FIT y = 18.80 exp(-13.33 eps):
+                log-residual 1.86e-2, and AT eps = 0.20 IT PREDICTS 1.308.
+            THE DISCRIMINATOR IS THE FOURTH POINT, AND IT IS DECISIVE: the
+            measurement at eps = 0.20 is EXACTLY 0.00, and stays exactly 0 through
+            eps = 1.0.  A SMOOTH DECAY CANNOT REACH EXACT ZERO.  So the curve
+            TERMINATES at finite eps rather than decaying asymptotically, which is
+            the signature of an ORDER PARAMETER VANISHING AT A CRITICAL POINT, not
+            of paramagnetic response.
+            HONEST FENCE, stated plainly: three points with three free parameters is
+            an INTERPOLATION, not a test -- beta = 1.27 is NOT determined by this
+            data and must not be quoted as an exponent.  What IS determined is the
+            SHAPE CLASS (termination vs decay), and it is determined by the fourth
+            point alone.  eps_c = 0.154 is likewise a bracket, not a measurement:
+            the data give 0.10 < eps_c <= 0.20.
+            CONSEQUENCE: there is a CRITICAL POINT IN THE eps DIRECTION, and nobody
+            has looked for criticality on that axis.  The registered next
+            measurement is obvious and cheap: sample eps in [0.10, 0.20] finely and
+            bracket eps_c, then fit beta with points to spare.
+   ITEM 3  WIGNER MELTING vs R79's THRESHOLD: KILLED, on functional form.  Lindemann
+   [KILLED] is a CONSTANT criterion -- displacement reaching a FIXED FRACTION (a
+            quarter, sourced) of the lattice spacing -- so a Lindemann-type law is
+            scale-free in the control parameter.  R79's measured threshold grows as
+            ~3.16*log2(1/gamma): 6.32, 12.64, 18.96, 25.28 at gamma = 1/4, 1/16,
+            1/64, 1/256 -- UNBOUNDED.  A constant criterion cannot produce an
+            unbounded threshold.  Different functional form; not a Lindemann law.
+            (The scan's distinction between quantum r_s = 106/31 and classical
+            Gamma = 170/125 is respected and unused -- neither is a log law either.)
+   ITEM 2  A CRYSTAL RUNGE-LENZ: NOT DELIVERED, and the honest report is that the
+   [OPEN]   template's HYPOTHESIS fails before the construction starts.  Pauli's
+            template is: accidental degeneracy <=> a hidden conserved operator, with
+            the SO(4) Casimir being l,m-independent.  Our v2 triple invariant is not
+            an accidental degeneracy in that sense -- it is a FORCED one: R90 item 1
+            established the shell/angle split is the place-2 POLAR DECOMPOSITION,
+            i.e. the invariant is the radial coordinate itself, not a coincidence
+            between independently-labelled levels.  A Runge-Lenz vector exists to
+            EXPLAIN a coincidence; there is no coincidence here to explain.  Naming
+            the enlarged algebra would therefore be naming the group we already
+            have (the 2^{n-1} tree automorphisms, ATLAS), whose invariant IS the
+            valuation.  Recorded as NOT-A-RESULT rather than dressed as one.
+   ITEM 4b EINSTEIN-de HAAS / BARNETT vs #103's rotation-number conservation:
+   [DEFERRED] DEFERRED with a reason -- the magnetism scan note had not committed when
+            this round closed, and R78 already established that THE MODEL'S STATES
+            DO NOT ROTATE (every configuration's angular distribution is r -> -r
+            symmetric, net rotation identically zero).  A micro-macro
+            angular-momentum CONVERSION naming needs a nonzero angular momentum to
+            convert; R78 says there is none.  Pre-registered outcome: kill on
+            contact when the note lands, unless the note supplies an angular
+            quantity R78 did not consider.
+   ITEM 5  HOFSTADTER: KILLED on contact.  The scan's in-source Wikipedia error
+   [KILLED] ("distinct primes" where COPRIME is standard, verified at raw HTML) is
+            noted and NOT built on.  p-adic content is absent from the page.  Our
+            band structure is a DIVISOR lattice on Z/n with a 2-adic valuation;
+            Hofstadter's butterfly is a spectrum in a CONTINUOUS magnetic flux
+            parameter whose self-similarity is the CONTINUED-FRACTION structure of
+            an irrational.  Our tower is a chain of subgroups {mu_{2^k}} -- R91 item
+            4 proved that is the DVR axiom, i.e. TOTALLY ORDERED -- whereas
+            continued-fraction self-similarity is the Stern-Brocot/SL(2,Z) tree,
+            which is NOT a chain.  Different combinatorics; nothing transfers.
+   ITEM 6  SUPERSOLID: NAMING CHECK, and it is HONEST BUT EMPTY.  The banked
+   [VOCAB]  decomposition is crystal + sporadic, and "supersolid = crystalline order
+            coexisting with a superfluid fraction" is a fair English gloss of that.
+            But the corpus's sporadic sector is defined by NON-block-reachability
+            (R83), not by any transport or coherence property, and no observable in
+            the model plays the role of superflow.  The gloss renames; it predicts
+            nothing.  VOCAB.
+   BIT-GAIN 0.0000.
+```
+
+### R100.1 The finding, and its fence
+
+> **`[EXACT]` The #62 ε-curve terminates; it does not decay.** Order-parameter fit
+> `y = A(ε_c − ε)^β` gives `ε_c = 0.1540`, `β = 1.2716`, log-residual `4.3·10^{−8}`; the exponential
+> fit `18.80·e^{−13.33ε}` has log-residual `1.86·10^{−2}` and **predicts `1.308` at `ε = 0.20`**. The
+> measurement there is **exactly `0.00`**, and stays exactly zero through `ε = 1.0`. **A smooth decay
+> cannot reach exact zero.** So the crystal's response to the `ε`-bias is an **order parameter
+> vanishing at a critical point**, not paramagnetic relaxation — and **there is a critical point on
+> the `ε` axis, which no round has looked for.**
+
+> **`[FENCE]`** Three points against three free parameters is an **interpolation, not a test**:
+> `β = 1.27` is **not determined** by this data and must not be quoted as an exponent, and
+> `ε_c = 0.154` is a **bracket** (`0.10 < ε_c ≤ 0.20`), not a measurement. What *is* determined —
+> by the fourth point alone, and robustly — is the **shape class**. The cheap next measurement is
+> registered below.
+
+### R100.2 What changed
+
+```text
+   KILLED [EXACT] ITEM 1: A3 DOES NOT FLIP.  The map IS exhibitable (Weil/metaplectic
+                  cocycle carries Maslov mod 8; our banked scalar is sqrt(n) zeta_8,
+                  R45.4 -- attribution FLAGGED UNVERIFIED, Lion-Vergne) and the
+                  signature DOES match (EBK's mu/4 = 1/2 for the sourced oscillator
+                  = a half-integer filling offset).  But R71 SCOPED A3 to a statement
+                  about q alone, and R90/R36 give its EXACT mechanism:
+                  M(l) = 2^l * CEIL(q/2^{l+1}), the "rounds up" being that ceiling at
+                  the top dyadic level.  A CEILING IN A DIVISOR COUNT IS NOT A MASLOV
+                  INDEX.  Second explanation, exact banked first one wins.  A3 stays
+                  OPEN-as-predicted; the identification is fenced and recorded so the
+                  coincidence is not re-proposed
+   ADDED  [EXACT] ITEM 4a, THE ROUND'S FINDING: the #62 curve is an ORDER PARAMETER
+                  TERMINATING AT FINITE eps, not a smooth decay.  Discriminator is the
+                  fourth point -- exponential predicts 1.308 at eps = 0.20, measurement
+                  is EXACTLY 0.00 and stays 0 through eps = 1.0.  A CRITICAL POINT
+                  EXISTS ON THE eps AXIS.  Bracket 0.10 < eps_c <= 0.20
+   FENCED         beta = 1.27 is NOT determined (3 points, 3 parameters = interpolation);
+                  eps_c = 0.154 is a bracket.  Only the SHAPE CLASS is determined
+   KILLED         ITEM 3: Lindemann is a CONSTANT (quarter-spacing) criterion, hence
+                  scale-free; R79's threshold grows as 3.16 log2(1/gamma) = 6.32,
+                  12.64, 18.96, 25.28 at gamma = 1/4..1/256 -- UNBOUNDED.  A constant
+                  criterion cannot produce an unbounded threshold.  Not a Lindemann law
+   NOT-A-RESULT   ITEM 2: the Runge-Lenz template needs an ACCIDENTAL degeneracy to
+                  explain; ours is FORCED (R90 item 1: the shell/angle split IS the
+                  place-2 polar decomposition, so the invariant is the radial
+                  coordinate itself).  No coincidence, no hidden operator.  Reported
+                  as not-a-result rather than dressed as one
+   DEFERRED       ITEM 4b with a reason (note not yet committed), and pre-registered:
+                  R78 proved the model's states DO NOT ROTATE, so a micro-macro
+                  angular-momentum conversion naming has nothing to convert
+   KILLED         ITEM 5 Hofstadter: our tower is a CHAIN (R91 item 4: the DVR axiom,
+                  totally ordered); continued-fraction self-similarity is the
+                  Stern-Brocot/SL(2,Z) TREE, not a chain.  The scan's in-source
+                  Wikipedia error ("distinct primes" for coprime) noted, NOT built on
+   VOCAB          ITEM 6 supersolid: a fair English gloss of crystal + sporadic, but
+                  the sporadic sector is defined by non-block-reachability (R83), not
+                  by transport or coherence, and nothing plays the role of superflow.
+                  Renames; predicts nothing
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The headline hypothesis **fails, and fails to an already-banked
+competitor**: the Maslov/metaplectic map is genuinely exhibitable (the Weil cocycle carries Maslov
+mod 8 and our banked anomaly scalar is `√n·ζ₈`) and the signature genuinely matches (EBK's
+`μ/4 = 1/2` is a half-integer filling offset), but R71 scoped A3 to a statement about `q` alone and
+R36/R90 already give its **exact** mechanism — `M(l) = 2^l·⌈q/2^{l+1}⌉`, where the "rounds up" *is*
+that ceiling — and **a ceiling in a divisor count is not a Maslov index**, so A3 stays open as
+predicted. The round's actual result is item 4a: fitting the banked #62 numbers shows the ε-response
+**terminates at finite `ε`** rather than decaying — the exponential fit predicts `1.308` at
+`ε = 0.20` where the measurement is **exactly `0.00`** and stays zero through `ε = 1.0`, and a smooth
+decay cannot reach exact zero — so the crystal's ε-response is an **order parameter vanishing at a
+critical point** in the bracket `0.10 < ε_c ≤ 0.20`, locating criticality on an axis nobody has
+searched, with the exponent explicitly **not** determined by three points and the fine bracket
+registered as the cheap next measurement.
