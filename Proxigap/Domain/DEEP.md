@@ -4124,3 +4124,51 @@ One line: *physics' theories are engines; the crystal type is their
 thermodynamics — the layer that does not tell you what runs, only what
 cannot, with one open axiom (harith) and its falsifiers already in the
 field.*
+
+---
+
+## Can the DTC firing be explained by entanglement/wormholes/emergent crystals? (2026-07-30, orchestrator answer; one testable consequence; verification appended to #114)
+
+The user asks whether H1's firing (emergent ℤ_n inside a ℤ₂ chain,
+Pizzi et al.) is explicable in the model's own concepts. I think yes,
+in three steps, and the explanation makes a prediction.
+
+**1. The diagnosis in our language: orbit lattice vs subgroup lattice.**
+H1 projected the DOMAIN's subgroup lattice (divisors of 2^k) onto the
+DYNAMICS' orbit lattice — but a Floquet unitary is not a group
+translation: its cycle lengths on the state space are unconstrained by
+the group order (a period-3 orbit exists in any state space of size
+≥ 3). Our crystal theorems constrain group-structured maps (twist,
+fold); a generic drive escapes them. That is WHERE the prediction
+leaked; the next two steps are WHY the leak is physical.
+
+**2. The entanglement/wormhole mechanism: emergent domains need
+system-spanning throats.** An emergent ℤ_n is carried by a COLLECTIVE
+sector — a macroscopic superposition behaving as one effective spin
+whose phase space hosts ℤ_n rotations the microscopic group cannot.
+Building that collective sector requires system-spanning entanglement
+— in R63's language, a wormhole-connected cluster with all sites
+through one throat. Short-range MBL dynamics (the 2017/Google DTCs) is
+AREA-LAW entangled: no system-spanning throat, no emergent domain, so
+the order is stuck with the microscopic subgroup lattice — the dyadic
+ladder. Long-range drives (Pizzi's α ≲ 2) build volume-spanning
+collective states: emergent domain, any ℤ_n. **The dyadic ladder is
+what survives when wormholes are forbidden; emergent crystals are
+crystals over emergent domains, and emergent domains are made of
+entanglement.**
+
+**3. The testable consequence: H1′'s class boundary should BE the
+entanglement boundary.** The repair's crossover α* should coincide
+with the known long-range MBL stability threshold (α ≈ 2 in 1d) — and
+the #113 read already noted Pizzi's exemption boundary sits at α ≳ 2.
+If the two thresholds are literally the same number, the class
+boundary of the 2-power ladder is not an ad-hoc mechanism list but ONE
+condition: area-law (no-wormhole) dynamics. Appended to #114 as a
+verification duty (check α* against the long-range MBL literature).
+
+Caveats, honestly: "wormhole" here is R63's renaming (audit pending);
+step 2 is mechanism-level, not theorem-level — its status is a
+CANDIDATE EXPLANATION whose one number (α* = MBL threshold) is
+checkable now. If the numbers match, the model explains its own
+prediction's failure mode better than the prediction itself — which
+is what a good theory does with its FIRED entries.
