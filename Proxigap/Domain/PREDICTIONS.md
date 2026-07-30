@@ -1600,3 +1600,52 @@ complete-at-0 ⟺ complete-at-every-level ⟺ `FibreTransitive` ⟺ `harith` (R8
 in ADH language, NO PUNCTURE. **Prediction: an NbE proof of `harith` is not an
 independent route** — DEEP's own consistency check, now confirmed with the
 mechanism. Status: RESOLVED (negative).
+
+---
+
+## R94 (task #152, 2026-07-30) — the Bochner identity is Parseval, and integrality kills the estimate route on the extremal class
+
+**THE BOCHNER IDENTITY EXISTS AND IS R68's.**
+`Σ_{m odd}|ĉ(m)|² + (n/2)‖c_fold‖² = 2nt` — exactly Witten's shape
+(`|∇ψ|² + curvature = boundary mass`), verified exactly `n = 8..64`, with
+**equality iff `‖c_fold‖ = 0` iff the antipodal flips iff `ker(T*T)`** (R93). But
+it is **inverted in content** (the flat equality case is the *adversary*, not the
+rigid good case) and it **telescopes to Parseval** down the tower
+(`E_l = (n/2^l)‖c^{(l)}‖² − (n/2^{l+1})‖c^{(l+1)}‖²`, `Σ_l E_l = n‖c‖² − |ĉ(0)|²`,
+exact). **Prediction: no re-bracketing of the quadratic layer will gain a bit** —
+R38's "exact and worth exactly zero", now closed as a telescoping. Status: EXACT.
+
+**THE ESTIMATE ROUTE IS DEAD ON THE FLIP CLASS — EXACTLY, BY INTEGRALITY.**
+On `ker(T*T)`, `c ≡ 2D (mod Φ_n)` with `D = 1_A` a `0/1` polynomial of degree
+`< n/2`, so `|N(c(ζ))| = 2^{φ(n)}|Res(Φ_n,D)| ≥ 2^{φ(n)}`, i.e. **`GM ≥ 2`**,
+unconditionally, equality iff `1_A(ζ_n)` is a unit. The route needs `GM < 2`.
+**Prediction (strong, and it supersedes R68's cap on this class): the archimedean
+repair budget on the antipodal-flip class is `0.0000` bits, not `0.2180` — the
+obstruction is integrality of a resultant, not tightness of an inequality, so no
+sharper estimate of any kind can close the prize there.** Test: any proposed
+archimedean improvement must be checked against `GM ≥ 2` on flips first.
+Status: THM (verified `n = 8, 16, 32`).
+
+**R13's KNIFE-EDGE HAS A MEANING.** The route is possible on the flip class **iff
+`q·log₂p > n`**, and the prize sits at `q·log₂p = 1048576 = n` exactly.
+**Prediction: `q·log₂p = n` is the death-line of the archimedean estimate route on
+`harith`'s extremal class — a THIRD tuning on top of R76's double-tuning, and the
+reason the knife-edge keeps reappearing.** Status: EXACT.
+
+**SOS EQUALITY PINS THE CONFIGURATION, NEVER THE OPERATOR.** Equality forces
+`c(y) + c(y+n/2) = 0` for every `y` — a real pointwise condition — but on the
+**vector**, while R87's `Δ < ∞` is about the **operator's** entries; and the
+algebraic equality case (`|Res| = 1` ⟺ a unit) is a determinant condition, i.e.
+spectral. **Prediction: R93's SPECTRAL/CONIC separation is not crossable by
+equality-case analysis** — pre-registered outcome (b), sharpened form confirmed.
+Status: EXACT.
+
+**THE TYPE OBSTRUCTION (the round's most transferable statement).** SOS lives on
+**quadratic** forms; `harith`'s functional is `Σ_{m prim} log|c(ζ^m)|`, a
+**logarithm**. The step between is **Jensen**, whose gap is transcendental in the
+coefficients and carries no SOS certificate (R68 priced it at `≤ 0.2180` bits).
+**Prediction: the Bochner/SOS escape reaches the quadratic layer exactly — it IS
+Parseval — and stops one function-type below the wall. Any future "exact identity"
+proposal must be checked for whether it lives above or below the logarithm.**
+Status: OPEN (negative form), and it is the sharpest statement yet of why DEEP's
+item-5 escape does not open.

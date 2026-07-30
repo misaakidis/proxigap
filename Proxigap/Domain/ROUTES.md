@@ -20840,7 +20840,7 @@ next move is R94's Bochner identity — which is where R89's Weil finding was al
 
 ---
 
-## R94 (task #152) — the Bochner / exact-SOS attempt [STUB, in progress] (2026-07-30)
+## R94 (task #152) — the Bochner / exact-SOS attempt: the identity **exists and is R68's** (`Σ_odd|ĉ|² + (n/2)‖c_fold‖² = 2nt`, Witten's shape, equality exactly on R93's kernel) but is **inverted in content** and **telescopes to Parseval**. Centring on `ker(T*T)` produces the round's theorem: on the flip sector `c ≡ 2D (mod Φ_n)`, so `|N(c(ζ))| = 2^{φ(n)}|Res(Φ_n,D)| ≥ 2^{φ(n)}` by **integrality** — `GM ≥ 2` while the estimate route needs `GM < 2`, so **its hypothesis is FALSE on `harith`'s extremal class, with `0.0000` bits of repair rather than R68's `0.2180`** — and the threshold is **`q·log₂p > n`, i.e. R13's knife-edge is the exact death-line of the estimate route**. Triage: SOS equality pins entries of the **configuration**, never of the **operator**, so R87's conic statement stays out of reach; the deeper reason is a **type obstruction** (SOS is quadratic, `harith`'s functional is a logarithm, the step between is Jensen) (2026-07-30)
 
 *Attempt the exact sum-of-squares identity for the coupling form at small `n`, per DEEP's
 positivity-skeleton brainstorm (`e1097c2`) item 5: does the crystal's coupling form admit a
@@ -20852,3 +20852,251 @@ R93's triage. Centre the attempt, per R93, on `ker(T*T)` = the σ-anti-invariant
 and settle whether SOS equality cases can ever pin an ENTRYWISE fact. Deliverable is the explicit
 small-`n` attempt, even if it fails.*
 
+
+### R94.0 Verdicts
+
+```text
+   THE IDENTITY EXISTS -- IT IS ALREADY BANKED, AS R68's -- AND CENTRING IT ON
+   R93's KERNEL PRODUCES AN EXACT IMPOSSIBILITY THEOREM THAT SHARPENS R68 FROM
+   "<= 0.2180 BITS OF SLACK" TO "ZERO SLACK, BY INTEGRALITY".
+   [EXACT]  THE BOCHNER IDENTITY IS R68's, IN BOCHNER FORM:
+                sum_{m odd}|chat(m)|^2  +  (n/2)||c_fold||^2  =  2 n t
+                [odd energy]            +  [symmetriser energy] = [mass]
+            -- literally the Witten/Lichnerowicz shape (|grad|^2 + curvature =
+            boundary mass).  Verified exactly at n = 8,16,32,64 for generic and
+            flip configurations.  EQUALITY <=> ||c_fold|| = 0 <=> the antipodal
+            flips <=> ker(T*T) (R93).  So the target of the round was found 26
+            rounds ago under another name, and R93's kernel is its equality locus.
+   [EXACT]  BUT IT RUNS THE WRONG WAY.  In Witten's theorem "equality iff flat" is
+            the GOOD rigid case; here the flat case is the WORST case -- it
+            SATURATES the archimedean bound at 2 sqrt(t), which is exactly R68's
+            attaining family.  A Bochner identity whose equality case is the
+            adversary is a statement of the wall, not a tool against it.
+   [EXACT]  IT RECURSES AND TELESCOPES TO NOTHING.  E_l := sum_{v2(m)=l}|chat(m)|^2
+            = (n/2^l)||c^(l)||^2 - (n/2^{l+1})||c^(l+1)||^2, verified against the
+            direct DFT at every level, and sum_l E_l = n||c||^2 - |chat(0)|^2 by
+            telescoping (exact, n = 8..64).  The tower of Bochner identities IS
+            Parseval, re-bracketed -- R38's "the self-similarity is EXACT and worth
+            EXACTLY ZERO", now explicit as a telescoping.
+   [EXACT, THE NEW RESULT]  ON THE KERNEL, INTEGRALITY REFUTES THE ESTIMATE ROUTE
+            OUTRIGHT.  A flip is c = (1 - X^{n/2})D with D = 1_A a 0/1 polynomial
+            of degree < n/2; modulo Phi_n = X^{n/2}+1 we have X^{n/2} = -1, so
+            c == 2D and
+                 |N(c(zeta_n))|  =  2^{phi(n)} * |Res(Phi_n, D)| ,
+            with Res(Phi_n,D) a RATIONAL INTEGER that is NONZERO (deg D < deg Phi_n
+            forces D = 0 otherwise).  Hence UNCONDITIONALLY, for every nonzero
+            antipodal flip,
+                 |N(c(zeta_n))|  >=  2^{phi(n)} ,   i.e.   GM >= 2 ,
+            verified exactly at n = 8,16,32 over t = 1, 2, h/2, h-1.  The estimate
+            route needs GM < 2.  SO ON THE FLIP CLASS THE ROUTE'S HYPOTHESIS IS
+            FALSE, NOT MERELY UNPROVEN -- and no improvement to the archimedean
+            estimate can help, because the obstruction is INTEGRALITY OF A
+            RESULTANT, not tightness of an inequality.  Equality iff 1_A(zeta_n) is
+            a UNIT (attained: t = 1 gives |Res| = 1 at every n tested).
+   [EXACT]  AND ITS THRESHOLD IS R13'S KNIFE-EDGE, EXACTLY.  The route needs
+            |N| < p^{q/2}, flips force |N| >= 2^{n/2}, so the route is possible on
+            the flip class IFF  n/2 < (q/2) log2 p  IFF  q log2 p > n.  The prize
+            has q log2 p = 1048576 = n EXACTLY.  So the knife-edge is not a
+            numerical coincidence: IT IS THE EXACT THRESHOLD AT WHICH THE
+            ARCHIMEDEAN ESTIMATE ROUTE DIES ON harith'S OWN EXTREMAL CLASS.  A
+            THIRD tuning on top of R76's double-tuning, and it SHARPENS R68 item
+            (6), which saw the same coincidence in valuation form ("numerically the
+            ENTIRE prize budget, for the independent reason that q log2 p = n").
+   TRIAGE   R68/Bochner quadratic identity        SPECTRAL (an energy split)
+            the integrality bound |N| >= 2^phi(n) SPECTRAL (a DETERMINANT/unit
+                                                  statement)
+            R70's exact Poincare constant 1/n     SPECTRAL
+            R87's Delta < inf (no zero T_ij)      CONIC   <- the odd one out
+   ANSWERED CAN SOS EQUALITY PIN AN ENTRYWISE FACT?  YES -- BUT ON THE WRONG
+   [EXACT]  OBJECT, and the distinction is exact.  Equality in the Bochner identity
+            forces c(y) + c(y+n/2) = 0 for EVERY y: a genuine POINTWISE condition,
+            so the complementary-slackness mechanism the coordinator flagged DOES
+            operate here.  But it constrains the VECTOR c (the configuration),
+            while R87's Delta < inf constrains the OPERATOR T's entries.  No
+            identity in the coupling form says anything about T_ij.  And the
+            algebraic equality case (|Res| = 1 <=> D(zeta) a unit) is a DETERMINANT
+            condition -- spectral again, exactly as Cauchy-Schwarz equality is a
+            rank condition.  PRE-REGISTERED OUTCOME (b), in the coordinator's own
+            sharpened form.
+   [EXACT]  THE TYPE OBSTRUCTION, which is why no SOS certificate reaches the
+            target: SOS lives on QUADRATIC forms, and the functional harith's
+            estimate route must bound is Phi(c) = sum_{m prim} log|c(zeta^m)| -- a
+            LOGARITHM / geometric mean.  The passage quadratic -> logarithmic is
+            JENSEN, whose gap is transcendental in the coefficients and admits no
+            SOS certificate; R68 priced that exact step at <= 0.2180 bits.  The
+            Bochner escape reaches the quadratic layer EXACTLY (it IS Parseval) and
+            stops at the logarithm -- which is where the whole 14.9943-bit wall is.
+   BIT-GAIN 0.0000 toward harith; the deliverable is an exact IMPOSSIBILITY on the
+            extremal class plus the knife-edge's meaning.
+```
+
+### R94.1 The identity exists — and it is R68's
+
+Written in Bochner form and verified exactly (integers, `n = 8, 16, 32, 64`, generic and flip):
+
+```text
+        sum_{m odd} |chat(m)|^2   +   (n/2)·||c_fold||^2   =   2·n·t
+        [odd energy]              +   [symmetriser energy] =   [mass]
+```
+
+| `n` | `t` | kind | odd energy | `(n/2)‖c_fold‖²` | `2nt` | exact |
+|---|---|---|---|---|---|---|
+| 16 | 4 | generic | `32` | `96` | `128` | ✓ |
+| 16 | 4 | **FLIP** | `128` | **`0`** | `128` | ✓ |
+| 64 | 16 | generic | `1152` | `896` | `2048` | ✓ |
+| 64 | 16 | **FLIP** | `2048` | **`0`** | `2048` | ✓ |
+
+> **`[EXACT]` The Bochner identity the round was sent to look for was banked at R68 and its
+> equality locus is R93's kernel.** `‖c_fold‖ = 0 ⟺` the antipodal flips `⟺ ker(T*T)`. The
+> Witten/Lichnerowicz analogy is faithful in *form* — `|∇ψ|² + curvature = boundary mass`, equality
+> iff flat — and **inverted in content**: in Witten's theorem the flat equality case is the good
+> rigid one, whereas here the flat case *saturates* the archimedean bound at `2√t` and is exactly
+> R68's attaining family. **A Bochner identity whose equality case is the adversary states the wall;
+> it does not attack it.**
+
+### R94.2 It recurses, and the tower telescopes to nothing
+
+Levels: `E_l := Σ_{v₂(m)=l}|ĉ(m)|² = (n/2^l)‖c^{(l)}‖² − (n/2^{l+1})‖c^{(l+1)}‖²` with
+`c^{(l+1)} = fold(c^{(l)})` — each level checked against the direct DFT sum, and
+
+```text
+        sum_{l=0}^{v-1} E_l  =  n·||c||^2  −  |chat(0)|^2      (telescoping)
+```
+
+verified exactly at `n = 8, 16, 32, 64` (`31/31`, `167/167`, `543/543`, `2812/2812`).
+
+> **`[EXACT]` The tower of Bochner identities IS Parseval, re-bracketed.** Every level's identity
+> is real and exact; summing them recovers exactly the statement you started from. This is R38's
+> *"the self-similarity is EXACT and worth EXACTLY ZERO"* made explicit as a telescoping, and it
+> closes the obvious repair (*"iterate the identity down the tower"*) before it is attempted.
+
+### R94.3 The new result — on `ker(T*T)`, integrality refutes the route outright
+
+Centring the attempt on R93's kernel, as instructed, is what pays. On the flip sector
+`c = (1 − X^{n/2})·D` with `D = 1_A` a **0/1** polynomial of degree `< n/2`. Modulo
+`Φ_n = X^{n/2}+1` we have `X^{n/2} ≡ −1`, hence `c ≡ 2D`, hence
+
+```text
+        |N(c(ζ_n))|  =  2^{φ(n)} · |Res(Φ_n, D)|
+```
+
+and `Res(Φ_n, D) ∈ ℤ` is **nonzero** — `deg D < deg Φ_n` forces `D = 0` otherwise. Therefore:
+
+> **`[EXACT — THEOREM]` For every nonzero antipodal flip, `|N(c(ζ_n))| ≥ 2^{φ(n)}`, i.e. `GM ≥ 2`,
+> with equality iff `1_A(ζ_n)` is a UNIT.** Verified exactly at `n = 8, 16, 32` across
+> `t ∈ {1, 2, h/2, h−1}` (`|Res|` measured `1, 2, 4, 9, 34, 113, 59138, 66049, …`; equality attained
+> at `t = 1` for every `n`).
+
+The estimate route needs `GM < 2` (R16.3's own restatement: *"R15 closes ⟺ GM < 2"*). So:
+
+> **`[EXACT]` ON THE FLIP CLASS THE ESTIMATE ROUTE'S HYPOTHESIS IS FALSE, NOT MERELY UNPROVEN — AND
+> NO IMPROVEMENT TO THE ARCHIMEDEAN ESTIMATE CAN HELP.** R68 capped the available improvement at
+> `≤ 0.2180` bits; on the class R68 itself identified as *"exactly the class any proof of `harith`
+> must handle"*, the correct cap is **`0.0000`**, because the obstruction is **integrality of a
+> resultant**, not tightness of an inequality. This is the sharpest negative the estimate route has
+> received, and it is exact rather than numerical.
+
+And its threshold is the knife-edge:
+
+> **`[EXACT]` R13's knife-edge `q·log₂p = n` IS the threshold at which the estimate route dies on
+> `harith`'s extremal class.** The route needs `|N| < p^{q/2} = 2^{(q/2)log₂p}`; flips force
+> `|N| ≥ 2^{n/2}`; so the route is possible on the flip class **iff `q·log₂p > n`**. The prize has
+> `q·log₂p = 1048576 = n` **exactly** — on the boundary, on the dead side. This is a **third tuning**
+> on top of R76's double-tuning, and it **sharpens R68 item (6)**, which observed the same
+> coincidence in valuation currency (*"numerically the ENTIRE prize budget, for the independent
+> reason that `q log₂p = n`"*) without drawing the archimedean impossibility from it.
+
+*Scope fence, stated plainly.* This refutes **the estimate route on the flip sector**; it does not
+touch `harith` itself, which remains open and must be settled on that sector by R44's other
+admissible instrument — exact global evaluation. Nor does it exhibit a counterexample: a flip that
+is band-vanishing mod `p` and non-block would be one, and nothing here produces or excludes such a
+thing. What it does is remove the last hope that a better archimedean estimate closes the prize.
+
+### R94.4 The triage applied, and the entrywise question settled
+
+| candidate identity | side of R93's triage |
+|---|---|
+| R68 / Bochner: `Σ_odd\|ĉ\|² + (n/2)‖c_fold‖² = 2nt` | **SPECTRAL** (a quadratic-form energy split) |
+| R94's integrality: `\|N\| = 2^{φ(n)}\|Res(Φ_n,D)\| ≥ 2^{φ(n)}` | **SPECTRAL** (a determinant / unit statement) |
+| R70's exact Poincaré constant `1/n` | **SPECTRAL** |
+| R87's `Δ < ∞` (no zero entry of `T`) | **CONIC** — the odd one out |
+
+> **`[EXACT]` CAN SOS EQUALITY PIN AN ENTRYWISE FACT? Yes — but on the WRONG OBJECT.** The
+> coordinator's flagged mechanism *does* operate: equality in the Bochner identity forces
+> `c(y) + c(y+n/2) = 0` for **every** `y`, a genuine pointwise condition (the complementary-slackness
+> phenomenon on a finite cone). **But it constrains the VECTOR `c` — the configuration — while
+> R87's `Δ < ∞` constrains the OPERATOR `T`'s entries.** Different objects; no identity in the
+> coupling form says anything about `T_{ij}`. And the *algebraic* equality case (`|Res| = 1 ⟺`
+> `D(ζ)` a unit) is a **determinant** condition — spectral again, exactly as Cauchy–Schwarz equality
+> is a rank condition. **Pre-registered outcome (b), in the sharpened form the coordinator
+> predicted: SOS machinery proves SPECTRAL shadows and leaves the entrywise statement untouched.**
+
+> **`[EXACT]` THE TYPE OBSTRUCTION — why no SOS certificate can reach the target.** SOS lives on
+> **quadratic** forms. The functional the estimate route must bound is
+> `Φ(c) = Σ_{m prim} log|c(ζ^m)|` — a **logarithm / geometric mean**. The passage from the quadratic
+> layer to the logarithmic one is **Jensen**, whose gap is transcendental in the coefficients and
+> therefore carries no SOS certificate; R68 already priced that exact step at `≤ 0.2180` bits.
+> **The Bochner escape reaches the quadratic layer exactly — it *is* Parseval — and stops at the
+> logarithm, which is where the whole `14.9943`-bit wall lives.** DEEP's item 5 asked whether an
+> exact identity could beat the wall the way Witten's beat positive mass; the answer is that our
+> exact identity exists, is Parseval, and the wall is one function-type above it.
+
+### R94.5 What changed
+
+```text
+   ADDED  [EXACT] the Bochner identity EXISTS and is R68's, in Bochner form:
+                  sum_odd|chat|^2 + (n/2)||c_fold||^2 = 2nt, verified exactly
+                  n = 8..64.  Equality <=> ||c_fold|| = 0 <=> the flips <=> ker(T*T)
+                  (R93).  Witten's shape, INVERTED in content: the flat equality
+                  case is the ADVERSARY, not the rigid good case
+   ADDED  [EXACT] it recurses and TELESCOPES to Parseval: E_l = (n/2^l)||c^(l)||^2
+                  - (n/2^{l+1})||c^(l+1)||^2, each level checked against the direct
+                  DFT, sum_l E_l = n||c||^2 - |chat(0)|^2 exactly (n = 8..64).  R38's
+                  "exact and worth exactly zero", now explicit.  Closes the obvious
+                  repair before it is attempted
+   ADDED  [EXACT, THEOREM] on ker(T*T): c = (1-X^{n/2})D with D = 1_A 0/1 of degree
+                  < n/2, so c == 2D mod Phi_n and |N(c(zeta))| = 2^{phi(n)}
+                  |Res(Phi_n,D)| >= 2^{phi(n)}, i.e. GM >= 2, UNCONDITIONALLY for
+                  every nonzero flip (verified n = 8,16,32; equality iff 1_A(zeta) a
+                  unit, attained at t = 1).  The route needs GM < 2, so ITS
+                  HYPOTHESIS IS FALSE THERE -- and no estimate improvement helps,
+                  because the obstruction is INTEGRALITY, not tightness.  R68's
+                  <= 0.2180-bit cap becomes 0.0000 on the class R68 named as the one
+                  a proof must handle
+   ADDED  [EXACT] R13's knife-edge q log2 p = n IS the exact threshold: the route is
+                  possible on the flip class iff q log2 p > n, and the prize sits at
+                  equality (1048576 = 1048576).  A THIRD tuning on R76's double
+                  tuning, and a sharpening of R68 item (6)
+   ANSWERED       SOS equality CAN pin an entrywise fact -- on the VECTOR c
+   [EXACT]        (c(y) + c(y+n/2) = 0 for every y) but NEVER on the OPERATOR T,
+                  which is what R87's Delta < inf needs.  The algebraic equality case
+                  (|Res| = 1 <=> a unit) is a determinant condition = spectral.
+                  Pre-registered outcome (b), sharpened form confirmed
+   ADDED  [EXACT] THE TYPE OBSTRUCTION: SOS lives on quadratic forms; harith's
+                  functional is sum log|c(zeta^m)|, a geometric mean.  Quadratic ->
+                  logarithmic is JENSEN, transcendental gap, no SOS certificate,
+                  priced by R68 at <= 0.2180 bits.  The Bochner escape reaches the
+                  quadratic layer EXACTLY (it is Parseval) and stops one
+                  function-type below the wall
+   FENCE          this refutes the ESTIMATE ROUTE on the flip sector; it does NOT
+                  settle harith, does NOT exhibit a counterexample, and leaves R44's
+                  other admissible instrument (exact global evaluation) untouched
+   BIT-GAIN       0.0000 toward harith
+```
+
+**The finding, in three sentences.** The Bochner identity DEEP asked for **already exists and is
+R68's** — `Σ_{m odd}|ĉ(m)|² + (n/2)‖c_fold‖² = 2nt`, exactly Witten's shape, with equality precisely
+on R93's kernel — but it is **inverted in content** (the flat equality case is the adversary, not
+the rigid good case) and it **telescopes to Parseval** down the tower, so the tower repair is closed
+before it is opened. Centring the attempt on R93's kernel, as instructed, is what produces the
+round's theorem: on the flip sector `c ≡ 2D (mod Φ_n)` with `D = 1_A` a `0/1` polynomial, so
+`|N(c(ζ))| = 2^{φ(n)}|Res(Φ_n,D)| ≥ 2^{φ(n)}` by **integrality of a resultant** — `GM ≥ 2` while the
+estimate route needs `GM < 2` — hence **the route's hypothesis is FALSE, not merely unproven, on
+exactly the class R68 named as the one any proof must handle, with `0.0000` bits of available
+repair rather than `0.2180`**, and the threshold for this is `q·log₂p > n`, i.e. **R13's knife-edge,
+which is therefore not a coincidence but the exact death-line of the archimedean estimate route on
+`harith`'s extremal class**. The triage question resolves cleanly: SOS equality *can* force
+entrywise structure, but only on the **configuration vector**, never on the **operator**, so R87's
+conic statement stays out of reach — and the deeper reason no SOS certificate ever gets there is a
+**type obstruction**: SOS lives on quadratic forms, `harith`'s functional is a logarithm, and the
+step between them is Jensen.
