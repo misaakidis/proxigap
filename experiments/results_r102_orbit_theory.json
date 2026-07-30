@@ -1,0 +1,82 @@
+{
+ "T1_chord_lemma_violations": {
+  "8": 0,
+  "16": 0,
+  "32": 0,
+  "64": 0
+ },
+ "T2_T3_profiles": {
+  "8": {
+   "profiles": {
+    "AL/AL|AL/ST|ST/ST": 72,
+    "AL/AL|ST/ST": 6
+   },
+   "ss_without_ALAL": 0,
+   "ss_examples": []
+  },
+  "16": {
+   "profiles": {
+    "AL/AL|AL/ST|ST/ST": 1176,
+    "AL/AL|ST/ST": 14
+   },
+   "ss_without_ALAL": 0,
+   "ss_examples": []
+  },
+  "32": {
+   "profiles": {
+    "AL/AL|AL/ST|ST/ST": 12600,
+    "AL/AL|ST/ST": 30
+   },
+   "ss_without_ALAL": 0,
+   "ss_examples": []
+  },
+  "64": {
+   "profiles": {
+    "AL/AL|AL/ST|ST/ST": 115320,
+    "AL/AL|ST/ST": 62
+   },
+   "ss_without_ALAL": 0,
+   "ss_examples": []
+  }
+ },
+ "T3_profile_vs_canonical": {
+  "8": {
+   "AL/AL|AL/ST|ST/ST <-> AL/AL": 16,
+   "AL/AL|AL/ST|ST/ST <-> AL/ST": 56,
+   "AL/AL|ST/ST <-> AL/A1": 6
+  },
+  "16": {
+   "AL/AL|AL/ST|ST/ST <-> AL/AL": 512,
+   "AL/AL|AL/ST|ST/ST <-> AL/ST": 664,
+   "AL/AL|ST/ST <-> AL/A1": 14
+  },
+  "32": {
+   "AL/AL|AL/ST|ST/ST <-> AL/AL": 6688,
+   "AL/AL|AL/ST|ST/ST <-> AL/ST": 5912,
+   "AL/AL|ST/ST <-> AL/A1": 30
+  }
+ },
+ "T4_block_move_classes": {
+  "16": {
+   "n_2sets": 120,
+   "n_moves": 56,
+   "n_classes": 113,
+   "largest_class": 8,
+   "n_singleton_classes": 112
+  },
+  "32": {
+   "n_2sets": 496,
+   "n_moves": 240,
+   "n_classes": 481,
+   "largest_class": 16,
+   "n_singleton_classes": 480
+  },
+  "64": {
+   "n_2sets": 2016,
+   "n_moves": 992,
+   "n_classes": 1985,
+   "largest_class": 32,
+   "n_singleton_classes": 1984
+  }
+ }
+}

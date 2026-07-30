@@ -1,0 +1,164 @@
+{
+ "task": "R102 / #165",
+ "cell": {
+  "n": 32,
+  "t": 2,
+  "q": 1,
+  "p": 193,
+  "D": 2,
+  "B": 16
+ },
+ "counts": {
+  "sporadic_ordered": 832,
+  "sporadic_unordered": 416,
+  "block_pairs_ordered": 240
+ },
+ "raw_classes": {
+  "AL/ST": 236,
+  "AL/AL": 68,
+  "ST/ST": 112
+ },
+ "raw_SS_count": 112,
+ "check1_canonical_images": {
+  "AL/ST": 62,
+  "AL/AL": 50
+ },
+ "check1_counterexamples": [],
+ "canonical_catalogue_all": {
+  "AL/ST": 192,
+  "AL/AL": 224
+ },
+ "check2_witnessed": 112,
+ "check2_failures": [],
+ "check2_examples": [
+  {
+   "A": [
+    1,
+    16
+   ],
+   "B": [
+    11,
+    23
+   ],
+   "u": 3,
+   "k": 15
+  },
+  {
+   "A": [
+    3,
+    16
+   ],
+   "B": [
+    4,
+    27
+   ],
+   "u": 3,
+   "k": 7
+  },
+  {
+   "A": [
+    3,
+    16
+   ],
+   "B": [
+    9,
+    30
+   ],
+   "u": 3,
+   "k": 7
+  },
+  {
+   "A": [
+    3,
+    16
+   ],
+   "B": [
+    5,
+    31
+   ],
+   "u": 5,
+   "k": 1
+  },
+  {
+   "A": [
+    4,
+    16
+   ],
+   "B": [
+    9,
+    26
+   ],
+   "u": 3,
+   "k": 4
+  },
+  {
+   "A": [
+    5,
+    16
+   ],
+   "B": [
+    10,
+    23
+   ],
+   "u": 3,
+   "k": 2
+  },
+  {
+   "A": [
+    7,
+    16
+   ],
+   "B": [
+    11,
+    17
+   ],
+   "u": 1,
+   "k": 9
+  },
+  {
+   "A": [
+    7,
+    16
+   ],
+   "B": [
+    10,
+    21
+   ],
+   "u": 1,
+   "k": 9
+  },
+  {
+   "A": [
+    7,
+    16
+   ],
+   "B": [
+    15,
+    28
+   ],
+   "u": 3,
+   "k": 3
+  },
+  {
+   "A": [
+    10,
+    16
+   ],
+   "B": [
+    9,
+    20
+   ],
+   "u": 1,
+   "k": 7
+  }
+ ],
+ "mechanism_shape_orbits": {
+  "AL:AL,ST": 240,
+  "BL:BL": 16,
+  "ST:AL,ST": 240
+ },
+ "check3_block_moves": {
+  "images_checked": 7936,
+  "images_that_are_a_different_2set": 960
+ }
+}
