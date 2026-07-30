@@ -58,6 +58,23 @@ VOCAB/CONTENT flags are the scanner's, unadjudicated.
   R91 wants it sourced.
 - (e) Hasse / local-global principle: ABSENT by name.
 
+## 4. Follow-up: Parallelogram law page (closes the J–vN gap)
+
+- Law (exact): "2‖x‖² + 2‖y‖² = ‖x+y‖² + ‖x−y‖² for all x,y."
+- CHARACTERIZATION (exact, §"Normed vector spaces satisfying the
+  parallelogram law"): "A remarkable fact is that if the parallelogram
+  law holds, then the norm must arise in the usual way from some inner
+  product." — the Jordan–von Neumann theorem IN SUBSTANCE; the page
+  carries NO attribution (no "Jordan–von Neumann 1935," no named
+  authors). Residual gap is purely nominal/historical: cite this page
+  for the theorem, cite elsewhere if the name/date matters.
+- Polarization recovery (exact): real ⟨x,y⟩ = ¼(‖x+y‖²−‖x−y‖²) (+ two
+  equivalent forms); complex ⟨x,y⟩ = ¼(‖x+y‖²−‖x−y‖²) +
+  ¼i(‖ix+y‖²−‖ix−y‖²).
+- Failure case (exact): for the p-norm, the law holds "if and only if
+  p = 2, the so-called Euclidean norm or standard norm." Sole worked
+  counterexample family on the page.
+
 ## Scanner's flags (unadjudicated)
 
 - Strongest CONTENT: ideal lattice = complete modular lattice (exact) +
