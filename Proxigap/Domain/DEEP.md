@@ -5609,3 +5609,63 @@ unfold; they are adjoints but not inverses (T*T ≠ TT*, machine-checked),
 which is exactly why the collapse is stable and the emission is a
 single pulse — and in the model's own proof system the verifier is the
 black hole and the prover is the white hole.*
+
+---
+
+## harith as CONFLUENCE — Newman's lemma, and the honest kill-test (2026-07-30, user seed: Church–Rosser / Newman / word problem; R83 dispatched, revives #58)
+
+This is a proof-STRATEGY reframing of harith, not a physics analogy —
+and it interacts with the M1 polynomial-forcing construction.
+
+**The rewriting system.** Objects = configurations; rewrite = block
+move (the BlockReachable groupoid) and/or the fold. Two facts we own:
+- TERMINATION (strong normalization): the fold tower terminates at μ_1
+  in 20 steps — GUARANTEED by the Banach contraction (banked). Block
+  moves preserve |M| and reduce a well-founded defect. So the ARS is
+  terminating.
+- The crystal blocks are the NORMAL FORMS (irreducible configurations
+  — no block move applies to a full-block union).
+
+**The reframing.** harith says no gas configuration impersonates the
+crystal in the same fibre — i.e. every configuration in a fibre reduces
+to the SAME normal form (the crystal), no second normal form exists.
+**That is exactly CONFLUENCE / the Church–Rosser property: unique normal
+forms.** harith ⟺ the block-move ARS is confluent on each fibre. And
+the census's RigidPair.trans' (reachability ⟹ rigidity) is a partial
+confluence result already in hand.
+
+**Newman's lemma — the potential reduction.** Newman: for a TERMINATING
+ARS, (global) confluence ⟺ LOCAL confluence (every single-step
+divergence a←c→b can be rejoined a→*d*←b). We HAVE termination. So
+harith would reduce to LOCAL confluence — a critical-pair check, vastly
+more local than the global statement. Knuth–Bendix completion (#58,
+revived) is exactly the procedure that finds the critical pairs and adds
+rules to force confluence: **the sporadics are the candidate critical
+pairs; completing them = the classification.** The word problem
+(decide fibre-equivalence) is decidable iff the system is
+confluent+terminating — which is why harith is decidable (R39.5) and
+why its proof is a confluence proof.
+
+**THE HONEST KILL-TEST — this is the whole round. [R83 duty]** Newman
+reduces global→local ONLY when local confluence is genuinely checkable.
+R74/R80 proved any real harith proof must be NON-NATURAL / archimedean.
+Two exclusive outcomes:
+(a) Local confluence is a FINITE-PLACE, critical-pair-local condition
+    ⟹ Newman gives harith cheaply ⟹ CONTRADICTS the natural-proofs
+    barrier ⟹ something is wrong (most likely: the ARS is NOT
+    terminating in the right sense, or "same fibre" ≠ "same
+    normal-form class" — the band-moment equivalence is coarser than
+    block-reachability, and the gap between them IS harith). Find the
+    leak.
+(b) Local confluence itself SMUGGLES the archimedean datum — the
+    critical-pair joinability at each overlap requires the
+    |N(c(ζ))| < p^(q/2) bound (R80's compression device) ⟹ Newman
+    does NOT reduce the difficulty, it RELOCATES it to the critical
+    pairs, but tells us EXACTLY WHERE the archimedean input enters:
+    one local joinability check per critical pair. This would be
+    real progress — it localizes the 2^18 missing group (R73) to the
+    critical-pair set, and composes with M1 (per-level forcing =
+    per-critical-pair joining).
+R83 decides which, exactly. If (b), the payoff is a LOCAL target for
+the archimedean input — the first time the wall's one required
+ingredient gets a finite address.
