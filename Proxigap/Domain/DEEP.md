@@ -5692,3 +5692,78 @@ ingredient gets a finite address.
 > a `poly(n)`-size completion. R70 spherical completeness is the
 > ultrametric Newman frame [VOCAB+]: finite place gives the contraction,
 > the archimedean size is the missing sphere. No new Lean.
+
+---
+
+## Unexplored cross-connections in this session's findings (2026-07-30, orchestrator synthesis; the two-axes = two-places convergence)
+
+Each result below landed in a different round/agent; the connections
+across them were never drawn. They cohere into one picture.
+
+**THE CENTRAL UNSTATED CONNECTION: the two places ARE the two axes.**
+- H8 (this session): the crystal geometry is RADIAL-ultrametric ×
+  LATERAL-Hamming/cube — two orthogonal axes.
+- The valuation v₂ (place 2) IS the radial coordinate literally (shell
+  = tower depth); R69's exact evaluation, R70's Vladimirov spectrum,
+  the fold contraction all live here. Place 2 = the radial/ultrametric
+  axis.
+- Magnitude (place ∞) IS the lateral extent literally (Hamming weight
+  = cube position); the margin, the collar, the size bounds live here.
+- **So the two-places split (R44's diagnosis of the whole wall) is the
+  same decomposition as H8's two axes. place-2 = radial = ultrametric;
+  place-∞ = lateral = Hamming cube.** This was never stated; it makes
+  R44's "archimedean input needed" concrete: the input is needed on the
+  LATERAL axis, because the radial axis is finite-place and solved.
+
+**This unifies four separate session results into one location:**
+1. R83: the sporadic critical pairs are SAME-fibre (same radial region)
+   DIFFERENT-block-class — a purely LATERAL phenomenon (same shell,
+   different cube position). The archimedean certificate R83 needs is
+   needed on the lateral axis. ✓ consistent.
+2. The sliver (this session, machine-checked = the prize margin) is the
+   concentration constant of the 128-CUBE equator (banked, "not a
+   sphere constant"). The margin is a LATERAL/cube quantity, archimedean.
+   ✓ same axis.
+3. R73's missing group of size 2^18 acts LATERALLY (the {±1} flip and
+   its 19 doublings permute cube positions, not shells). The band being
+   "a rule for no nontrivial group" is a statement about the lateral
+   symmetry. ✓ same axis.
+4. R80's natural-proofs barrier: "large-and-constructive archimedean"
+   predicates fail — i.e. LATERAL-size predicates fail. The barrier is
+   a lateral-axis obstruction. ✓ same axis.
+**Every hard thing this session found lives on the lateral/cube/
+place-∞ axis, at the sporadic critical pairs. The radial/place-2/
+ultrametric axis is done.**
+
+**THE ANTIPODAL FLIP appears in FIVE guises, never unified:**
+the bound-attaining extremizer (R68), the place-2 saturator (R69,
+c_fold class), the autocorrelation involution x·x̄ (R73, σ_{-1}), the
+fold's discarded-parity axis (M7/white-hole, the odd sector), and the
+fermion's parity dichotomy (R72, v even/odd). One involution ({±1}, the
+FIRST of R73's 19 missing doublings) is the axis of everything hard.
+Candidate unifying statement: the entire difficulty is the
+{±1}-action's failure to extend to the band's needed symmetry — and the
+flip is where the lateral axis begins.
+
+**THE ONE ACTIONABLE COMPUTATION this convergence names (→ builder):**
+R83 (one archimedean certificate per sporadic) + R73 (missing group
+2^18) + R77 (polynomial forcing budget) make a SHARP checkable claim:
+**is the number of sporadic critical pairs, MODULO the available lateral
+symmetry ({±1} × block-relabeling × Galois), POLYNOMIAL in n?** If yes,
+M1's construction has a finite target list — poly(n) archimedean
+certificates suffice, matching R77's polynomial threshold. If
+exponential-mod-symmetry, the localization (R83) doesn't finitize and
+M1 needs a uniform bound not an enumeration. NOBODY has counted the
+critical pairs modulo symmetry. This is cheap at small n and it tests
+the entire R73+R77+R83+M1 cluster in one number.
+
+**Fixed-point synthesis (R70+R83+Banach), unstated:** harith is a
+uniqueness-via-completeness statement and the session gave it THREE
+completeness frames — Newman (termination⟹unique NF, R83), Banach
+(contraction⟹unique fixed point), Priess-Crampe-Ribenboim (spherical
+completeness⟹fixed point, R70). All three furnish the RADIAL uniqueness
+for free; all three LACK the lateral/archimedean sphere. Precise
+conjecture: **harith = "the archimedean completion of the block-move
+ARS is spherically complete on the sporadic critical-pair set."** One
+statement combining R70+R83, on the lateral axis, testable by the
+critical-pair count above.
