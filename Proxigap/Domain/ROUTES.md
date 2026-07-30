@@ -15426,3 +15426,74 @@ its collapse factor now measured at `2^{|M|} = 2^{520192}`, and disposes of angl
 hypothesis is `2^{28}` thicker than anything `harith` may assume, and the dimension-dependence runs the
 opposite way, since our statement's char-0 version is **true** at 2-power dimension: **`harith`'s wall is
 at the characteristic, not the dimension, and R40.1 named it years-of-rounds ago.**
+
+---
+
+## R68 (task #118) — harith attacked with heights/Mahler, the one surviving archimedean route: the height family is DIRECTION-WRONG **as a class** (every theorem in it is a lower bound, and a lower bound on the archimedean size is exactly what the p-adic hypothesis already gives), the archimedean estimate is **ATTAINED** on the antipodal-flip class (so mode 12's slack is `≤ 0.2180` bits, not `0.4164`), the window note is **11.49 bits worse than NormBound** at the prize, and R44's route space collapses to one option — plus the `16√π` duty answered by **one Γ at three points** (2026-07-30)
+
+*References fetched first: Wikipedia "Lehmer's conjecture" and "Mahler measure"; Smyth's constant via
+search; Erdélyi, arXiv:1406.2233 (`pdftotext`), which supplies Beller–Newman and Borwein–Lockhart
+verbatim. Arithmetic in `experiments/r68_heights_and_mahler.py`. **Bit-gain toward `harith`: 0.0000
+on every angle**; the round's value is a tightened wall, a dominated mechanism, and a route-space
+collapse in R44's genre.*
+
+### R68.0 Verdicts
+
+```text
+  angle (coordinator's ranking)       tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  (a) sepRes as a norm; product       [EXACT]       the equivalence FAILS, and structurally:
+   formula; is harith a Lehmer-type   KILLED AS     the product formula converts p^M | x into
+   statement?                         A CLASS       |N(x)| >= p^M, a LOWER bound; every theorem
+                                                    in the Lehmer family (Lehmer, Dobrowolski,
+                                                    Voutier, Smyth, Schinzel-Zassenhaus,
+                                                    Bogomolov/Amoroso-David) is ALSO a lower
+                                                    bound.  Two lower bounds never conflict, so
+                                                    the family is LOGICALLY INERT here.  harith
+                                                    needs an UPPER bound on a height
+  (b) reciprocal vs non-reciprocal    PRICED        the one non-inert use exists (Landau upper
+                                                    x Lehmer lower x multiplicativity bounds the
+                                                    NUMBER of non-cyclotomic factors: <= 24.6
+                                                    by Smyth, <= 4065 by Voutier-Dobrowolski),
+                                                    and it cannot reach harith, whose conclusion
+                                                    is a DEGREE statement (deg = n - B =
+                                                    1048448).  Dobrowolski's decay in d is
+                                                    exactly what forbids count -> degree
+  (c) the window mechanism vs the     DOMINATED     first evaluation of the note AT THE PRIZE:
+   13-shell wall                                    its THM needs log2 p > 11258.2 where
+                                                    NormBound needs 2686.7 and the prize has
+                                                    256.  In wall units the window mechanism
+                                                    has deficit 20.9887 vs NormBound's 9.4943
+                                                    -- 11.4944 bits WORSE, 5.9944 worse than
+                                                    the binding wall.  Same mechanism, two
+                                                    named losses
+  -> and a correction to the note      CORRECTED     its "exponent race 2/gamma vs deployed 2..4"
+                                                    is at CONSTANT gamma; at the prize
+                                                    gamma = 1/256, so the race is n^512 vs
+                                                    n^12.8
+  THE ROUND'S SHARPEST OUTPUT          [EXACT]      mean_{m odd}|c^(m)|^2 = 4t - ||c_fold||^2
+   (d) pricing the archimedean class                EXACTLY, so the ledger's 4t is the EQUALITY
+                                                    CASE, attained on the antipodal-flip pairs
+                                                    B = A + n/2 -- an admissible, arithmetically
+                                                    distinguished class.  The Parseval step is
+                                                    not lossy; only Jensen is
+  -> and Jensen is nearly attained too MEASURED     flip x Rudin-Shapiro is admissible and sits
+                                                    0.2180 bits below the bound (stable over
+                                                    h = 2^4..2^13; exhaustive n=16 max 0.0209).
+                                                    TOTAL PROVABLE ARCHIMEDEAN SLACK <= 0.2180,
+                                                    correcting R16's 0.4164 DOWNWARD.  Mode 12
+                                                    tightens from 4.2% to 2.1%
+  place-2 bookkeeping                  [EXACT]      sum_{s<v} phi(2^s) = phi(n), so
+                                                    v_2(sepRes) <= phi(n) = EXACTLY 1.0000 bit
+                                                    per conjugate = the WHOLE prize budget --
+                                                    but the unconditional part is 1/phi(n) =
+                                                    1.9e-6 bits and the rest is a fragment of
+                                                    harith's own conclusion
+  16 sqrt(pi) duty, digs (1)(2)(3)     ANSWERED     one Gamma at three points: q=2 -> 1
+                                                    (Parseval, exact), q=1 -> Gamma(3/2) =
+                                                    sqrt(pi)/2 and the Stirling point of the
+                                                    COUNT, q->0 -> e^{-gamma/2} and the HEIGHT.
+                                                    harith's ledger is the q->0 member, so the
+                                                    wall is pi-free BY PLACEMENT, not by luck
+```
+
