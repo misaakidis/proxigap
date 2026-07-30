@@ -4444,3 +4444,55 @@ One line: *harmonics are the dual group made audible; the octave is
 the fold; a perfectly harmonic tone is a crystal and an inharmonic one
 is its gas; and what nature locks onto — like what our program keeps
 meeting — is the low-height rationals.*
+
+---
+
+## When does a sound crystal become glass? (2026-07-30, orchestrator; the answer routes through harith and names the experiment)
+
+The question fuses the harmonics section with the glass material, and
+the model's answer has four parts, two of them theorems.
+
+**1. In the strict finite model, never gradually — there is no third
+spectral phase. [THEOREM]** R33: over finite fields, pure-point
+diffraction ⟺ periodicity — quasicrystals are impossible. A finite
+spectrum is a comb (crystal) or it is not pure-point in the crystal
+sense (gas); there is no intermediate aperiodic-but-discrete phase for
+a sound crystal to slide into. Bells and gongs — whose partials are
+discrete but incommensurate — are the CONTINUUM'S quasicrystals, a
+luxury the finite domain provably lacks.
+
+**2. Glass enters through the boundary condition, not the medium.
+[R34, measured]** The model's disorder lives in the CONSTRAINTS (the
+boundary data), never the couplings; the band sector is frustration-
+free with a hard gap. A sound crystal goes glassy when its
+constraint data — the drive, the boundary, what the band demands —
+becomes disordered, not when its bulk does.
+
+**3. The glass ceiling IS the prize. [EXACT REFRAMING]** Glassiness'
+essence is vacuum near-degeneracy: many metastable states the
+dynamics confuses with the ground state. In-model, those are the
+near-crystal impostor fibres — and the bound on their proliferation
+is EXACTLY harith. "When does the crystal become glass?" = "when do
+impostor vacua proliferate?" — and how much they can proliferate is
+the open question with the prize on it. If harith holds, the model
+is never glass at the working scale: Λ_max < 2^128 is a NO-GLASS
+THEOREM. The question's answer is: at the threshold the program has
+spent itself bounding.
+
+**4. Physically: when the domain leaves the group — and that
+experiment is already registered. [PREDICTION A4]** Real strings go
+inharmonic through stiffness: partials stretch off the integer comb —
+in-model, the DOMAIN deforms off the subgroup (an ε-biased point
+set). Registry prediction A4 says exactly what happens then: the
+crystal dichotomy dissolves — no anchored classification, no clean
+crystal/gas split — i.e. the ε-biased census (banked task #62) IS the
+sound-crystal-to-glass experiment, sitting specced-but-unrun in the
+registry. The glass transition of sound, in this model, is a
+measurable: turn on ε-bias and watch the two-phase structure melt
+into neither-phase.
+
+One line: *a finite sound crystal cannot slide into glass (no
+quasicrystal phase, theorem); it can only be pushed — by disordered
+constraints, by domain deformation (the registered ε-biased
+experiment), or by impostor-vacuum proliferation, whose ceiling is
+precisely harith: the prize is a no-glass theorem.*
