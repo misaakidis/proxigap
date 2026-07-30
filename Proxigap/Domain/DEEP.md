@@ -4574,3 +4574,35 @@ two cleanly because it holds the tree exactly: **π is the price of
 leaving the tree — the archimedean shadow of rational equator sums —
 and a proof of harith, living at q → 0, will never contain π, while
 every asymptotic STATEMENT ABOUT the count always will.**
+
+---
+
+## Seed (2026-07-30): p-adic Poincaré inequalities / Vladimirov operators / hierarchical Dirichlet forms (user material; R70 queued with placement pre-registered)
+
+User-supplied frame: on ultrametric spaces the gradient is replaced by
+hierarchical jump kernels (Taibleson/Vladimirov operators), Poincaré
+inequalities bound oscillation by hierarchical Dirichlet energy, and
+the SPECTRAL GAP dictates the optimal Poincaré constant.
+
+Pre-registered placement, both directions:
+
+**(a) STRUCTURE — likely exact, formalizable.** The finite Vladimirov
+operator on our tower is the hierarchical Laplacian whose eigenspaces
+should be EXACTLY the v₂ filtration (the exact-height theorem gives the
+eigenspace decomposition for free; the Bulk.lean energy and HMSS's
+Dirichlet form Σ|dφ(e)|² meet here). The candidate theorem package:
+the fold-tower Dirichlet form's complete exact spectrum; the finite
+Poincaré inequality on μ_n with OPTIMAL constant = the model's exact
+gap (Kawasaki/band gap — we own the gap exactly, so we should own the
+optimal Poincaré constant exactly, where the continuum literature has
+estimates). R14's concentration statement gets its proper home
+(concentration on ultrametric spaces). This would make the model a
+clean finite exemplar of the p-adic functional-inequality literature —
+with exact constants where that literature has bounds.
+
+**(b) HARITH — pre-registered INERT by R68's cap.** Poincaré-type
+inequalities are estimate-class tools; R68 proved the entire estimate
+branch has ≤ 0.2180 bits of room with the extremizer exhibited. Unless
+the hierarchical form yields an exact IDENTITY (not an inequality) at
+the dyadic rows, this seed cannot touch the wall. R70's kill-test is
+exactly that: identity or inert.
