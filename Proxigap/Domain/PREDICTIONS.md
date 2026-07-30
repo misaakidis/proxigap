@@ -1882,3 +1882,49 @@ future "flatness" unification must exhibit a witness of the
 knowledge with attribution **flagged unverified**: `log(hR) ~ log√|d|`, ineffective
 via possible Siegel zeros — which if sourced would be a **fourth** R39.5
 ineffectivity rhyme. Status: UNSOURCED HYPOTHESIS.
+
+---
+
+## R97 (task #157, 2026-07-30) — the first classical object ALIGNED with the axis
+
+**WHAT CLASSICAL ANALYTIC NUMBER THEORY PINS ON `harith`'s AXIS.** The axis is
+`Σλ = log|N(x)|`. Classical theory pins its **ends** and nothing else:
+`Σλ ≥ 0` (integrality), `Σλ = 0` iff `x` is a unit (Dirichlet), and
+`min_{x≠0∈O_K} Σλ ≤ log M_K` (Minkowski, from `√|Δ|`). **The interior is free —
+and `harith` is an interior statement about a prescribed finite family.**
+**Prediction: this is the complete classical content of the axis; any future import
+either restates one of these three or is orthogonal to the axis entirely (R96).**
+Status: EXACT — the cleanest description of the axis yet.
+
+**THE DISCRIMINANT IS ALIGNED WHERE THE REGULATOR IS NOT.** `R` is a covolume
+*inside* the sum-zero subspace (orthogonal, R96); `√|Δ|` is a covolume under the
+**full** Minkowski embedding and bounds `|N|` itself. **First aligned classical
+object.** But it is **vacuous here, with a number**: `log₂M_K = 4 315 717.3`
+against R94's flip-cloud floor `524 288` — **looser by `3 791 429.3` bits
+(8.23×)** — because Minkowski is an existence statement about the whole lattice
+while `harith` is pointwise about a subfamily. **Prediction: alignment without
+pointwise resolution is the recurring shape; check both before importing.**
+Status: EXACT.
+
+**THE CONSERVATION-VS-DECOMPOSITION PATTERN — third instance.** R94 (Bochner
+telescopes to Parseval, 0 bits), R92 (shell energies pin the radial sum; `harith`
+needs the lateral distribution), R97 (the residue formula pins `hR`; every question
+needs a factor). **An exact identity conserves a TOTAL; every open question is
+about the SPLIT; the identity is silent on it.** **Prediction: this explains why
+exact identities keep pricing at 0.0000 — and the operational rule is: before
+importing an exact identity, ask whether the target is the total or a part.**
+Status: CONTENT, now a standing diagnostic.
+
+**THE `h⁺` ASSUMPTION IS DOING AGGREGATE→POINTWISE WORK.** The formula bounds
+`hR` = the **covolume** unconditionally; CDPR needs **basis quality**
+(`‖b_j^∨‖`). `h⁺` small is exactly that bridge. **Prediction: the aggregate/
+pointwise gap is not a feature of our import but of the source machinery itself.**
+Status: EXACT (fourth consecutive round; SPECTRAL triage holds throughout).
+
+**Method note, owned.** My Stage-2 rows 2/8 assignment to `f` was an **R81
+letter-pun** — matching the symbol, not the object — the exact error class four
+rounds were spent adjudicating against. Re-ruled: row 2 → `RigidPair`
+(compositional: row 4 consumes it and lands there; `v_2` rejected as the same pun
+one level down), row 8 → `crystal` (blocks are the minimum-uncertainty states).
+And "`fold` is already in the registry" was **false** — I read values-in-use, not
+the registry. **Standing rule: registry ≠ values in use; check the registry.**

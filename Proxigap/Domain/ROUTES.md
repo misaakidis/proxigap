@@ -22454,3 +22454,212 @@ need bounded** — genuinely new territory (the `L(1,χ)` input really is uncond
 so it is outside R68's fence), and orthogonal to the target rather than merely too weak; the flatness
 unification is R81's pun a second time and R90's witness standard refuses to bank it, and
 Brauer–Siegel stays parked as unsourced.
+
+---
+
+## R97 (task #157) — the residue package: the class number formula is the **first classical object ALIGNED with `harith`'s axis**, and it pins the axis's **floor and extremal minimum** while leaving the interior — where `harith` lives — entirely free. Minkowski from `√|Δ|` is **`3 791 429` bits looser** than R94's integrality floor at the prize. Items 1/2 resolve into one pattern: **exact identities conserve a TOTAL, every question needs a PART** (2026-07-30)
+
+*Scan note `notes/dedekind_zeta_scan.md`. `h⁺` conditionality visible throughout; SPECTRAL/CONIC
+triage applied; aggregate/pointwise kill pre-registered and fired. Arithmetic below is exact except
+the Stirling term (`lgamma`, flagged).*
+
+### R97.0 Verdicts
+
+```text
+   ITEM 1  THE RESIDUE PACKAGE: THE FORMULA BOUNDS THE PRODUCT UNCONDITIONALLY AND
+   [EXACT]  CANNOT SUPPLY THE FACTOR -- so it does NOT replace CDPR's assumption,
+            and the reason is the classical separation problem, stated exactly.
+            Derivation (the page quotes the general abelian form; the cyclotomic
+            case is derived here): zeta_K = zeta * prod_{chi != 1} L(s,chi), and
+            zeta has residue 1 at s = 1, so
+                prod_{chi != 1} L(1,chi) = 2^{r1}(2 pi)^{r2} h R / (w sqrt|Delta|),
+            which for K = Q(zeta_{2^v}) (totally complex, r1 = 0, r2 = phi(n)/2,
+            w = n) reads prod L(1,chi) = (2 pi)^{phi(n)/2} h R / (n sqrt|Delta|).
+            SO prod L(1,chi) IS the hR/sqrt(Delta) package, exactly as the seed says.
+            CONSEQUENCE: multiplying CDPR's UNCONDITIONAL per-chi two-sided bounds
+            1/l(q) <= L(1,chi) <= l(q) over the phi(n)-1 nontrivial characters gives
+            an UNCONDITIONAL TWO-SIDED BOUND ON hR -- hence on the COVOLUME of the
+            log-unit lattice.  BUT h and R enter ONLY as a product: the formula is
+            one equation in two unknowns and separates nothing.  CDPR's assumption
+            is about the FACTOR h+ (= the index [Log(O_K^*):Log(C)]); the formula
+            constrains a PRODUCT.  IT CANNOT REPLACE THE ASSUMPTION, partially or
+            otherwise, without an independent bound on R+.
+   [EXACT]  AND THE PRE-REGISTERED KILL FIRES INSIDE CDPR'S OWN MACHINERY: what the
+            formula DOES give unconditionally is the COVOLUME (an aggregate), while
+            what the algorithm needs is BASIS QUALITY (||b_j^dual||, a per-vector
+            statement).  h+ small is exactly the bridge from covolume to basis
+            quality.  So CDPR's assumption is doing AGGREGATE-TO-POINTWISE work --
+            the same gap R93 and R96 found, now located inside the cited paper.
+   ITEM 2  THE UNSEPARABLE-PRODUCT PATTERN: CONTENT, and it names a THIRD instance
+   [CONTENT] of one shape the corpus already owns twice.  R94: the Bochner identity
+            is exact, telescopes to Parseval, and is worth 0.0000 bits because it
+            RE-BRACKETS A CONSERVED TOTAL without splitting it.  R92: the shell
+            energies pin the radial SUM exactly while harith needs the lateral
+            DISTRIBUTION.  R97: the class number formula pins hR exactly while every
+            question needs h or R.  ONE PATTERN, THREE INSTANCES:
+               AN EXACT IDENTITY CONSERVES A TOTAL; EVERY OPEN QUESTION IS ABOUT
+               HOW THAT TOTAL DECOMPOSES; THE IDENTITY IS SILENT ON THE SPLIT.
+            This EXPLAINS why the residue formula never priced anything prize-shaped
+            -- same wall shape, not a coincidence -- and it is a transferable
+            diagnostic: before importing an exact identity, ask whether the target
+            is the total or a part.  Brauer-Siegel is NOT needed for any of this and
+            stays CLOSED AS UNSOURCED per the settled cluster-wide negative.
+   ITEM 3  THE ALIGNMENT QUESTION -- THE ROUND'S FINDING.  YES: the discriminant /
+   [EXACT]  Minkowski half of the residue package is THE FIRST CLASSICAL OBJECT
+            ALIGNED WITH harith'S AXIS.  R96 established that Log(O_K^*) spans the
+            SUM-ZERO subspace while harith's quantity IS Sum lambda = log|N|; the
+            regulator R is a covolume INSIDE that subspace and is therefore still
+            orthogonal -- but sqrt|Delta| is the covolume of O_K under the FULL
+            Minkowski embedding, and Minkowski's theorem bounds |N| itself.  That is
+            a statement ON our axis.  WHAT IT PINS, EXACTLY:
+               PINNED  Sum lambda(x) >= 0 for x != 0                  [integrality]
+               PINNED  Sum lambda(x) = 0  iff  x is a unit            [Dirichlet]
+               PINNED  min over nonzero x in O_K of Sum lambda(x) <= log M_K,
+                       M_K = (4/pi)^{r2}(m!/m^m) sqrt|Delta|          [Minkowski]
+               FREE    where any SPECIFIC finite family sits between the floor and
+                       that extremal minimum                          <-- harith
+            So classical analytic number theory pins the axis's FLOOR (0, at the
+            units) and its EXTREMAL MINIMUM OVER THE WHOLE LATTICE, and says nothing
+            about the interior.  harith is an INTERIOR statement about a specific
+            combinatorially-defined finite cloud.
+   [EXACT]  AND THE AGGREGATE/POINTWISE GAP FIRES AS PRE-REGISTERED, WITH A NUMBER.
+            At the prize, K = Q(zeta_{2^20}), m = 524288, r2 = 262144,
+            |Delta| = 2^{2^{v-1}(v-1)} = 2^{9961472}, so log2 sqrt|Delta| = 4980736,
+            log2 (4/pi)^{r2} = +91358.2, log2 (m!/m^m) = -756376.9, giving
+                log2 M_K  =  4315717.3 .
+            R94's flip-cloud floor is Sum lambda / log2 >= phi(n) = 524288.  SO THE
+            MINKOWSKI BOUND IS 3791429.3 BITS LOOSER THAN WHAT WE ALREADY KNOW
+            (ratio 8.23x).  The alignment is REAL and the bound is VACUOUS here: it
+            is an EXISTENCE statement about the whole lattice (some element has small
+            norm) and our cloud is a tiny prescribed subfamily.  ALIGNED AXIS,
+            AGGREGATE STATEMENT -- exactly the pre-registered outcome, now with a
+            number instead of a worry.
+   TRIAGE   covolumes, discriminants, regulators and ||b^dual|| are all
+            metric/determinant quantities: SPECTRAL, every one.  Nothing in this
+            round touches R87's conic statement; R93's separation holds for the
+            fourth consecutive round.
+   ITEM 4  THE PDF (Binder, UChicago REU, Tate's thesis): EXPOSITION OF BANKED
+            MATERIAL, closed in one paragraph.  The worked local-zeta-integral
+            details -- self-dual measure, local functional equations -- are exactly
+            R44.3's two placements (sqrt(n) = self-dual finite normalisation,
+            sqrt(pi) = Gamma(1/2) = the archimedean local factor in Tate's sense),
+            and R88 already established that this object is computable by symmetry
+            alone AND inert (<= 0.2180 bits).  NOTHING OPERATIONAL BEYOND R44.3.
+            Scanner hygiene recorded: the first WebFetch pass CONFABULATED cyclotomic-
+            unit content and the note carries the correction -- a real catch, and the
+            reason this round used the note's corrected text rather than the raw fetch.
+   ADDENDUM  Stage-2 rows 2 and 8, RE-RULED after the curator's hold.  I was WRONG,
+   [OWNED]   and wrong in this session's own diagnosed error class.
+   BIT-GAIN 0.0000.
+```
+
+### R97.1 Item 3 — what classical analytic number theory pins on our axis
+
+The cleanest statement the round produces, and the one worth carrying forward:
+
+```text
+   THE AXIS IS  Sum_m lambda_m(x) = log|N(x)|.   Classical theory pins its ENDS:
+
+     floor      Sum lambda >= 0            for every nonzero algebraic integer   [integrality]
+     floor case Sum lambda  = 0            iff x is a unit                       [Dirichlet]
+     ceiling    min_{x != 0 in O_K} Sum lambda  <=  log M_K                      [Minkowski]
+
+   and leaves FREE the position of any specific finite family strictly between them.
+   harith is exactly such an interior statement -- and R94's flip-cloud floor
+   (Sum lambda >= phi(n) log 2, by integrality of Res(Phi_n, D)) is a CLOUD-SPECIFIC
+   floor sitting 3 791 429 bits BELOW the only classical ceiling available.
+```
+
+> **`[EXACT]` The class number formula is aligned, not orthogonal — and that is genuinely new.**
+> R96 found every unit-lattice object living in the sum-zero subspace, orthogonal to `Σλ`. The
+> **discriminant** half of the residue package is different: `√|Δ|` is a covolume under the *full*
+> Minkowski embedding and Minkowski's theorem bounds `|N|` itself. **This is the first classical
+> object the programme has imported that speaks on `harith`'s own coordinate.** What it says,
+> however, is an **existence statement about the entire lattice** (*some* element has small norm),
+> while `harith` is a **pointwise statement about a prescribed combinatorial subfamily** — so the
+> pre-registered aggregate/pointwise kill fires, now carrying a number: **`log₂M_K = 4 315 717.3`
+> against R94's floor `524 288`, looser by `3 791 429.3` bits (ratio `8.23×`).**
+
+### R97.2 Addendum — Stage-2 rows 2 and 8, re-ruled
+
+> **`[OWNED]` The curator's hold is correct and my assignment was an R81 letter-pun — matching on
+> the SYMBOL `f` rather than on the object.** The registered `f` is the **residue degree `ord_n(p)`**;
+> the `f` in `E(f,r)` is a generic function symbol and the `f` in "a function on `ZMod N`" is a
+> variable name. Neither is the residue degree, and routing them there would have polluted that
+> page. This is precisely the error class I spent R81, R88(d), R90 item 6 and R91 item 5a
+> adjudicating **against** — flagged plainly rather than quietly repaired.
+>
+> **Row 2, `ROWENERGY.COPRIME.THM` → `RigidPair`** (accepting the curator's first reading over
+> `v_2`). The decisive argument is compositional: **row 4 is literally "the composition of the
+> archimedean row-energy criterion with R15's dyadically-tightened criterion" and lands on
+> `RigidPair`** — a claim and the composition that consumes it belong on the same object, and rows
+> 3/6/7 are already there. `v_2` is rejected for the same reason `f` was: the shell index
+> `l = v₂(r)` *appears* in the statement, but the **object is an archimedean energy, not a 2-adic
+> valuation** — accepting it would repeat the pun one level down.
+>
+> **Row 8, `UNCERTAINTY.EQUALITY.THM` → `crystal`** (accepting the curator's reading in full). The
+> theorem's content *in this corpus* is that **single blocks are the minimum-uncertainty states and
+> the crystal is their unions** — that is a characterisation of the crystal's building blocks as the
+> equality case of `N ≤ |supp f|·|supp f̂|`, so `crystal` is the object and the support statement is
+> `form`. No new registration needed.
+>
+> **Also owned:** I wrote that "`fold` is already in the registry." It was **not** — I read it out of
+> the *values in use* in `ledger.json`, which is not the registry. The conclusion (rows 9/10 → `fold`)
+> survives and the curator's registration with R87's place-2-contracts / archimedean-neutral gloss is
+> the right resolution, but the premise I gave was wrong and the distinction (registry ≠ values in
+> use) is recorded so the next mapping round checks the registry itself.
+
+### R97.3 What changed
+
+```text
+   ADDED  [EXACT] prod_{chi != 1} L(1,chi) = (2 pi)^{phi(n)/2} h R / (n sqrt|Delta|) for
+                  K = Q(zeta_{2^v}) (derived; the page quotes only the general abelian
+                  form).  CDPR's unconditional per-chi bounds therefore give an
+                  UNCONDITIONAL two-sided bound on hR = the log-unit COVOLUME
+   ADDED  [EXACT] but h and R enter ONLY as a product -- one equation, two unknowns --
+                  so the formula CANNOT replace CDPR's h+ assumption.  And the
+                  assumption's real job is COVOLUME -> BASIS QUALITY, i.e.
+                  aggregate -> pointwise: the pre-registered gap, located inside the
+                  cited paper's own machinery
+   ADDED  [CONTENT] THE CONSERVATION-VS-DECOMPOSITION PATTERN, third instance: R94
+                  (Bochner telescopes to Parseval, 0 bits), R92 (shell energies pin the
+                  radial sum, harith needs the lateral distribution), R97 (the residue
+                  formula pins hR, every question needs a factor).  An exact identity
+                  conserves a TOTAL; every open question is about the SPLIT.  Explains
+                  why the residue formula never priced anything prize-shaped
+   ADDED  [EXACT] ITEM 3, THE FINDING: sqrt|Delta| / Minkowski is THE FIRST CLASSICAL
+                  OBJECT ALIGNED WITH harith's AXIS (the regulator is not -- it is a
+                  covolume inside the sum-zero subspace).  Classical theory pins the
+                  axis's FLOOR (0, at units) and its EXTREMAL MINIMUM over the whole
+                  lattice, and leaves the INTERIOR free
+   ADDED  [EXACT] and it is VACUOUS here, with a number: log2 M_K = 4315717.3 against
+                  R94's flip-cloud floor 524288 -- LOOSER BY 3791429.3 BITS (8.23x).
+                  Aligned axis, aggregate statement: pre-registered outcome, quantified
+   CLOSED         ITEM 4: the Tate-thesis exposition adds nothing operational beyond
+                  R44.3's two placements (R88: computable by symmetry, inert at
+                  <= 0.2180 bits).  Scanner's WebFetch-confabulation catch recorded
+   CLOSED         Brauer-Siegel stays UNSOURCED and unused; item 2 needed none of it
+   TRIAGE         covolume, discriminant, regulator, ||b^dual||: all SPECTRAL.  R93's
+                  separation holds for the fourth consecutive round
+   RE-RULED       Stage-2 row 2 -> RigidPair (compositional argument: row 4 consumes it
+                  and lands there; v_2 rejected as the same pun one level down);
+                  row 8 -> crystal (curator's reading accepted in full).  My `f`
+                  assignment was an R81 LETTER-PUN and is owned as such, together with
+                  the false premise that `fold` was already registered (registry !=
+                  values in use)
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** R96 left the programme with every imported classical object living
+in the sum-zero subspace, orthogonal to `harith`'s coordinate; R97 finds the **first exception** — the
+**discriminant/Minkowski** half of the residue package speaks directly on `Σλ = log|N|`, and the
+cleanest description of the axis's classical content is therefore that **classical analytic number
+theory pins its floor (`Σλ ≥ 0`, with equality exactly at the units) and its extremal minimum over
+the whole ring of integers (`log M_K`, from `√|Δ|`), and leaves the entire interior free — which is
+where `harith` lives.** The alignment is real and the bound is vacuous: `log₂M_K = 4 315 717.3`
+against R94's flip-cloud floor of `524 288`, **looser by `3 791 429.3` bits**, because Minkowski is an
+existence statement about the whole lattice while `harith` is pointwise about a prescribed
+subfamily — and items 1 and 2 close the same way, since the class number formula pins `hR`
+unconditionally but separates nothing, making it the **third instance** of the pattern *an exact
+identity conserves a total; every open question is about the split* (after R94's Parseval telescoping
+and R92's radial sums).
