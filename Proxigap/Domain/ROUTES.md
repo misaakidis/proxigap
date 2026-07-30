@@ -17552,3 +17552,166 @@ is now a number rather than an impression, and whoever closes it collects the fu
 with two corrections the round could not avoid: the band **is** invariant under the full translation
 group (R73's coordinate 2 was stated for multipliers only), and one unit of `ord` is `1.9 × 10^{−6}`
 bits rather than one, so only bounds of the form `ord ≥ β·φ(n)` are worth anything at all.
+
+---
+
+## R76 (task #130) — the four halves: **three of the four reduce to ONE identity** (`d₀ = 2q ⟺ q` a 2-power, in its ratio, size and additive faces — the last confirmed off-prize), the fourth (`63.5`) **does not** and needs the rate, the **fifth half is a MENU CHOICE** the challenge document offers four of — so the prize is **doubly tuned**, and `63.5` is exactly where the two tunings meet (2026-07-30)
+
+*Verification of DEEP's "The four halves: the one-cause candidate", step by step. Provenance settled
+against the primary source: ePrint 2026/680 (`pdftotext`) states the rate menu verbatim. Arithmetic
+in `experiments/r76_four_halves.py`, exact `Fraction`s. **Three claims confirmed, one broken, one
+resolved against the derivation's own guess — and the resulting statement is sharper than the
+conjecture it replaces.***
+
+### R76.0 Verdicts
+
+```text
+  claim                              tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  1. q/D = 1/2 IS the l = log2 q      CONFIRMED     literal, no reduction needed: the shell
+     shell occupancy                                occupancy g_l = q/2^{l+1} at
+                                                    l = floor(log2 q) IS q/D, and q/D = 1/2
+                                                    <=> q is a 2-power (checked at
+                                                    q = 4095, 4096, 4097, 3000, 1024)
+  3. R34's half-block = q             CONFIRMED     D/2 = q is the SIZE face of d0 = 2q
+  4. the radical deficit = 1          CONFIRMED     deficit = q + 1 - D/2, which is 1 EXACTLY
+     as the additive face             AS GUESSED    when D = 2q -- and OFF the prize it is not
+                                                    (953 at q = 3000, 2048 at q = 4095).  So
+                                                    the '1' IS the 2-power condition seen
+                                                    additively.  The orchestrator's "verify"
+                                                    resolves YES
+  2. t = n/2 - q, so t/D = 63.5       CONFIRMED as  the arithmetic is exact (520192 =
+                                      ARITHMETIC,   524288 - 4096; t = 2^12 * 127, t/q ODD),
+                                      BROKEN as     but t/D = n/(2D) - q/D = 64 - 1/2 needs a
+                                      one-cause     SECOND input: the n/2.  Half 2 does not
+                                                    reduce to d0 = 2q
+  5. the fifth half (rate 1/2,        INDEPENDENT   ePrint 2026/680, verbatim: "the rate
+     self-duality)                    -- AND A      rho(C) := k/L is one of 1/2, 1/4, 1/8,
+                                      MENU CHOICE   1/16".  It is a SELECTION from four
+                                                    options, not a tuning of the object
+  -> does Schwarzschild force it?      NO            q * log2 p = n involves q, p, n and NOT
+                                                    k.  It DOES force q to be a 2-power
+                                                    (since n and log2 p are both 2-powers),
+                                                    hence d0 = 2q, hence halves 1, 3, 4 --
+                                                    but the rate is free
+  THE ADJUDICATION                    [EXACT]       THE PRIZE IS DOUBLY TUNED, and 63.5 is
+                                                    where the two tunings MEET: the integer
+                                                    part is the rate, the .5 is Schwarzschild
+```
+
+### R76.1 Three halves, one identity
+
+The Schwarzschild/knife-edge identity `q·log₂p = n` holds exactly at the prize
+(`4096·256 = 1048576`), and — this is the step the derivation did not make — **it forces `q` to be a
+2-power**, because `n = 2^{20}` and `log₂p = 2^8` are both 2-powers, so `q = n/log₂p = 2^{12}`. And
+`d₀(q) = 2q ⟺ q` is a 2-power. Hence one identity, three faces:
+
+```text
+   RATIO face     q/D = 1/2            = the shell occupancy g_l at l = floor(log2 q)
+   SIZE face      D/2 = q              = R34's half-block
+   ADDITIVE face  q + 1 - D/2 = 1      = R34's radical deficit
+```
+
+> **`[CONFIRMED, including the guess]` All three are the single equality `D = 2q`. The additive face
+> was flagged *"to verify"* and it verifies: `deficit = q + 1 − D/2`, which equals `1` **exactly**
+> when `D = 2q` — and off the prize it does not (`953` at `q = 3000`, `2048` at `q = 4095`). **So the
+> radical deficit's "exactly 1" is the 2-power condition seen additively**, which is a strictly
+> better statement than "tight by one": it says *why* one.
+
+### R76.2 The fourth half does not reduce — and the hinge is visible in the number
+
+`t = 520192 = n/2 − q` exactly, and `t = 2^{12}·127` with `t/q = 127` **odd**. Then
+
+```text
+      t/D  =  n/(2D) - q/D  =  64 - 1/2  =  (B-1)/2  =  127/2  =  63.5
+               \______/        \_____/
+              needs n/2 :      = 1/2 :
+              THE RATE         SCHWARZSCHILD
+```
+
+> **`[CONFIRMED as arithmetic, BROKEN as a one-cause item]` The `.5` **is** `q/D`, exactly as the
+> derivation says — but the `64` is `n/(2D) = n/(4q) = B/2`, and that requires the `n/2`, which
+> `d₀ = 2q` does not supply. **The four halves are `3 + 1`, not `4`**, and the missing input is the
+> rate. Equivalently: the corpus's two existing explanations of `63.5` — *"the `.5` is `q/D`"* and
+> *"the `.5` is the oddness of `127`"* (DEEP §1381) — are the same fact read from the two sides of
+> `t = n/2 − q`, and both are correct.
+
+### R76.3 The fifth half is a menu choice, and the prize is doubly tuned
+
+Primary source, verbatim (ePrint 2026/680): *"the rate `ρ(C) := k/L` is one of `1/2`, `1/4`, `1/8`,
+`1/16`."*
+
+> **`[RESOLVED — and it is the round's reach]` The self-dual half is **not a criticality marker**: it
+> is a **selection from a menu of four**, and the corpus's instance picked `ρ = 1/2`, which makes the
+> capacity radius `n(1−ρ) = n/2` and hence `t = n/2 − q`. **The Schwarzschild identity does not force
+> it** — `q·log₂p = n` involves `q, p, n` and not `k`. Therefore:
+>
+> ```text
+>    (a) q * log2 p = n     forces q a 2-power  ->  D = 2q  ->  halves 1, 3, 4     [FORCED]
+>    (b) rho = k/n = 1/2    a menu choice       ->  the n/2 in half 2              [CHOSEN]
+> ```
+>
+> **THE PRIZE IS DOUBLY TUNED, and `63.5` is exactly where the two tunings meet** — integer part from
+> (b), half from (a). That answers the assigned reach question in the negative and replaces "one
+> cause" with something more useful: a *factorisation* of the halves into a forced part and a chosen
+> part.
+
+> **`[FALSIFIABLE CONSEQUENCE]` At the other three menu rates the `.5` **survives** and the integer
+> part **tracks the rate** (radius form `t = n(1−ρ) − q`):
+>
+> ```text
+>    rho = 1/2  : t = 520192 , t/D = 127/2     rho = 1/8  : t = 913408 , t/D = 223/2
+>    rho = 1/4  : t = 782336 , t/D = 191/2     rho = 1/16 : t = 978944 , t/D = 239/2
+>    D | t : FALSE at every one of the four
+> ```
+>
+> **So R71's empty pure branch (`D ∤ t`) and the spine audit's protection are RATE-INDEPENDENT: they
+> come from (a), not from the rate choice.** `63.5` itself is `ρ`-specific. This is a real prediction:
+> re-instantiating the challenge at `ρ = 1/4` should preserve every half except the `64`, and should
+> preserve the empty pure branch exactly.
+
+### R76.4 What changed
+
+```text
+   ADDED  CONFIRMED halves 1, 3, 4 reduce to ONE identity, d0 = 2q <=> q a 2-power, in its
+                  RATIO face (q/D = 1/2 = the l = floor(log2 q) shell occupancy, literal),
+                  its SIZE face (D/2 = q = R34's half-block) and its ADDITIVE face
+                  (q + 1 - D/2 = 1 = R34's radical deficit)
+   ADDED  [EXACT] and the additive face's "exactly 1" IS the 2-power condition: off the prize
+                  the deficit is 953 (q = 3000) and 2048 (q = 4095).  The orchestrator's
+                  "to verify" resolves YES, and "tight by one" is upgraded to "tight by one
+                  BECAUSE d0 = 2q"
+   ADDED  [EXACT] the Schwarzschild identity FORCES q to be a 2-power, since n = 2^20 and
+                  log2 p = 2^8 are both 2-powers and q = n/log2 p -- the step the derivation
+                  did not make, and the one that makes (a) the cause of three halves
+   ADDED  BROKEN  half 2 does NOT reduce to d0 = 2q: t/D = n/(2D) - q/D = 64 - 1/2, and the
+                  64 needs the n/2, i.e. the RATE.  THE FOUR HALVES ARE 3 + 1
+   ADDED  [EXACT] and the corpus's two rival explanations of 63.5 ("the .5 is q/D" and "the .5
+                  is 127's oddness") are the same fact read from the two sides of t = n/2 - q
+   ADDED  RESOLVED the fifth half is a MENU CHOICE, not a criticality marker: ePrint 2026/680
+                  offers rho in {1/2, 1/4, 1/8, 1/16} and the corpus's instance picked 1/2.
+                  Schwarzschild does not force it (it involves q, p, n and not k)
+   ADDED  [EXACT] THE PRIZE IS DOUBLY TUNED: (a) q log2 p = n, forced, gives halves 1/3/4;
+                  (b) rho = 1/2, chosen, gives the n/2 in half 2.  63.5 is where they meet --
+                  integer part from (b), half from (a)
+   ADDED  PREDICTION at rho = 1/4, 1/8, 1/16 the .5 survives and the integer part tracks the
+                  rate (t/D = 191/2, 223/2, 239/2), and D never divides t -- so R71's empty
+                  pure branch and the spine audit's protection are RATE-INDEPENDENT
+   BIT-GAIN       0.0000 (a structural round; no archimedean or place-2 movement)
+```
+
+**The finding, in one sentence.** The four-halves derivation is right about three of its four items
+and wrong about the shape of the answer: **`q/D = 1/2` (the deepest shell's occupancy), `D/2 = q`
+(R34's half-block) and `q + 1 − D/2 = 1` (R34's radical deficit) are one identity — `d₀ = 2q`, i.e.
+`q` is a 2-power — in its ratio, size and additive faces, and the additive face's "exactly 1" is that
+condition itself, since off the prize the deficit is `953` or `2048`; moreover the Schwarzschild
+identity **forces** that condition, because `q = n/log₂p` with both `n` and `log₂p` 2-powers, a step
+the derivation did not take**; but `63.5` does **not** reduce to it — `t/D = n/(2D) − q/D = 64 − 1/2`
+needs the `n/2` as a second input, so the halves are `3 + 1` — and the fifth half supplies exactly
+that input while being, per the challenge document itself, **a menu choice rather than a criticality
+marker** (`ρ ∈ {1/2, 1/4, 1/8, 1/16}`), which the Schwarzschild identity cannot force since it never
+mentions `k`. **So the prize is doubly tuned — one forced identity and one chosen rate — and `63.5`
+is precisely where the two tunings meet, its integer part belonging to the choice and its half to the
+identity**; the useful residue is a prediction: at every other menu rate the `.5` survives, the
+integer part tracks the rate, and `D ∤ t` holds throughout — so R71's empty pure branch and the spine
+audit's protection are **rate-independent**, and only the `64` was ever about self-duality.

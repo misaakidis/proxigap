@@ -1121,3 +1121,39 @@ form `ord ≥ β·φ(n)` have value (`β` bits). Near-flips are worth
 `2^{v₂(offset)}/φ(n)` — **up to `0.5` bits for a 2-adically deep offset**,
 `2 × 10^{−6}` for an odd one — so the family is *not* uniformly worthless
 and future work must state the offset's valuation.
+
+## Status appends (post-R76 — the four halves)
+
+**The half-family FACTORISES, and the factorisation is the registry
+item.** Three halves — `q/D = 1/2` (the deepest shell's occupancy),
+`D/2 = q` (R34's half-block), `q+1−D/2 = 1` (R34's radical deficit) —
+are one identity, `d₀ = 2q ⟺ q` a 2-power, in its ratio, size and
+additive faces; and that identity is **forced** by the Schwarzschild
+knife-edge, since `q = n/log₂p` with `n = 2^{20}` and `log₂p = 2^8` both
+2-powers. The fourth half (`t/D = 63.5`) is **not** in that family: it
+needs the `n/2`, i.e. the rate. **So the prize is doubly tuned — one
+forced identity and one chosen rate — and `63.5` is where they meet
+(integer part chosen, half forced).**
+
+**R34's "tight by exactly one" is upgraded to an explanation.**
+`deficit = q + 1 − D/2`, which is `1` **exactly** when `D = 2q`; off the
+prize it is `953` (`q = 3000`) and `2048` (`q = 4095`). Any future use
+must say *tight by one because `d₀ = 2q`*, not merely *tight by one*.
+
+**The fifth half is a SELECTION EFFECT, not a criticality marker.**
+ePrint 2026/680, verbatim: *"the rate `ρ(C) := k/L` is one of `1/2`,
+`1/4`, `1/8`, `1/16`."* The corpus's instance picked `ρ = 1/2`.
+**Prediction: no consequence drawn from "the prize is at the self-dual
+rate" will survive re-instantiation at `ρ = 1/4`** — and anything that
+does survive was really a consequence of `d₀ = 2q`. Test: re-run any
+rate-dependent claim at `ρ = 1/4`. Status: OPEN, and it is a cheap audit
+of a large class of banked physics-face statements.
+
+**A new rate-independence prediction, A8.** With the observed radius form
+`t = n(1−ρ) − q`, the half-integrality of `t/D` holds at **all four** menu
+rates (`127/2, 191/2, 223/2, 239/2`) and `D ∤ t` at every one. **So R71's
+empty pure branch and the spine audit's protection are RATE-INDEPENDENT**
+— they follow from `d₀ = 2q` alone. Prediction: at `ρ = 1/4, 1/8, 1/16`
+the pure (blocked) branch is empty exactly as at `ρ = 1/2`, while `63.5`
+becomes `95.5, 111.5, 119.5`. Test: instantiate the census at another menu
+rate. Status: OPEN.
