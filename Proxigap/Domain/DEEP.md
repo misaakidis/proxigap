@@ -5767,3 +5767,54 @@ conjecture: **harith = "the archimedean completion of the block-move
 ARS is spherically complete on the sporadic critical-pair set."** One
 statement combining R70+R83, on the lateral axis, testable by the
 critical-pair count above.
+
+---
+
+## The word/conjugacy/isomorphism hierarchy = the program's three equivalences (2026-07-30, user seed; sharpens #137)
+
+The classical decision-problem hierarchy of combinatorial group theory
+(word ≤ conjugacy ≤ isomorphism, increasing difficulty) maps EXACTLY
+onto the program's three equivalence relations — and it upgrades #137's
+tooling.
+
+**Word problem = fibre-equivalence.** R83: decide if two configs are
+fibre-equivalent (same band moments). harith is the gap between this
+and block-reachability. Decidable (R39.5, confluence+termination).
+
+**Conjugacy problem = fibre-equivalence MODULO the lateral symmetry.**
+Deciding if two configs are related by a symmetry (flip × block-
+relabeling × Galois) is precisely conjugacy in the automorphism group.
+**#137 (the critical-pairs-mod-symmetry count) IS the conjugacy problem
+for the sporadic set** — how many conjugacy CLASSES of sporadic pairs
+exist. The user's seed names #137's true type.
+
+**Isomorphism problem = (G,R,H) instance-equivalence.** Deciding if two
+code-crystal instances are the same object = the universality /
+class-not-token statement (measured p-independence, 26/26). The
+group-isomorphism problem is the formal name for "all admissible primes
+give the same crystal."
+
+**THE TOOL UPGRADE for #137. [route to builder]** #137 was queued as
+"enumerate and fit." But the automorphism group is the ITERATED WREATH
+PRODUCT (the rooted-binary-tree automorphisms = the ATLAS group,
+confirmed by the ultrametric scan from two directions), and conjugacy
+classes in iterated wreath products have a CLASSICAL closed
+combinatorial description (the "type"/cycle-structure invariant —
+Ore/Specht theory of wreath conjugacy). So #137's orbit count is not a
+brute enumeration but a COMPUTABLE INVARIANT: count sporadic pairs by
+their wreath-conjugacy type. If the number of types is poly(n), the
+localization finitizes (M1 has a finite target); the wreath structure
+makes this a formula, not a search.
+
+**THE COMPLEXITY-HIERARCHY WARNING, honest.** In group theory conjugacy
+is USUALLY strictly harder than the word problem (groups with decidable
+word problem but undecidable conjugacy exist). So the a-priori
+expectation is that #137 (conjugacy) is HARDER than R83 (word), NOT a
+simplification — UNLESS the wreath-product structure is special enough
+to make conjugacy tractable (it often is — wreath conjugacy is
+type-decidable). The honest fork for #137: either the wreath type-count
+is polynomial (⟹ conjugacy is easy here ⟹ M1 finitizes) or it is not
+(⟹ conjugacy is the genuinely-harder problem and the archimedean input
+does not localize to a finite list, only to a uniform bound). This is
+the SAME fork as R83's (b), now with the conjugacy-theory name and the
+wreath tool attached — which is why #137 decides the cluster.
