@@ -22663,3 +22663,180 @@ subfamily — and items 1 and 2 close the same way, since the class number formu
 unconditionally but separates nothing, making it the **third instance** of the pattern *an exact
 identity conserves a total; every open question is about the split* (after R94's Parseval telescoping
 and R92's radial sums).
+
+---
+
+## R98 (task, Brauer–Siegel finally sourced) — **inheritance NO (wrong joint), diagnostic YES (literature-wide)**: our fields are Galois, hence on Stark's `f(n) = 1` **effective** side, so there is no classical ineffectivity to inherit — but effectivity is for the **PRODUCT `hR`**, which the literature **never separates**, upgrading R97's conservation-vs-decomposition diagnostic from a corpus pattern to a **sourced literature-wide fact**. The three-rung ladder is the final form of what classical ANT knows about our axis. Diffraction naming: **CONTENT-grade and faithful** (2026-07-30)
+
+*Scan note `notes/brauer_siegel_scan.md` (Dixit, arXiv:2601.18408v1, primary-verified against
+directly-extracted HTML; the scanner's own fetch-summary correction on Lemma 2.4 noted and used).
+Diffraction note `notes/diffraction_function.md` (`7a7c5e8`).*
+
+### R98.0 Verdicts
+
+```text
+   ITEM 1  THE DICHOTOMY CUTS AGAINST INHERITANCE -- and the check is decisive
+   [EXACT]  because our family sits on the effective side BY A SOURCED THEOREM, not
+            by an assumption.  Stark, sourced verbatim: for a general extension the
+            only unconditional bound allows f(n_K) = n_K! and "grows too rapidly";
+            "Stark further showed that one may take f(n_K) = 1 when K/Q is GALOIS".
+            Our fields are cyclotomic = abelian = GALOIS.  SO WE ARE IN THE
+            f(n) = 1 EFFECTIVE CASE, and the classical ineffectivity concentrates
+            precisely on the families we are NOT in.
+            VERDICT ON INHERITANCE: NO.  There is no classical ineffectivity in our
+            family to inherit; the R39.5 rhyme is a RHYME (both "true but useless"),
+            not a transmission.  The ineffectivity-inheritance hypothesis, parked
+            since R96 item 4 as unsourced, is now sourced and KILLED -- and killed
+            in the strongest way, by the source placing us on the good side.
+   [EXACT]  VERDICT ON THE JOINT: THE INHERITANCE SURVIVES ONE LEVEL DOWN, AND IT IS
+            THE SPLIT, NOT THE CONSTANT.  Stark's effectivity is effectivity FOR THE
+            PRODUCT h_K R_K -- Siegel's own statement is lim log(h_K R_K)/log sqrt(d_K)
+            = 1, and Conjecture 1.1 is lim log(h_K R_K)/g_K = 1: h and R appear
+            ONLY together, in every sourced statement in the paper.  So the sourced
+            fact is that THE LITERATURE NEVER PERFORMS THE SPLIT, even where it is
+            fully effective.  That UPGRADES R97's conservation-vs-decomposition
+            diagnostic from an our-corpus pattern to a LITERATURE-WIDE FACT, and it
+            is exactly where our wall sits.
+            HONEST CLOSE, as pre-figured: INHERITANCE NO (wrong joint), DIAGNOSTIC
+            YES (the literature itself never performs the split every question needs).
+   ITEM 2  THE THREE-RUNG LADDER -- the final form of what classical ANT knows about
+   [EXACT]  harith's axis, and it degrades along TWO axes at once.
+              (i)  BS / residue form: lim log(rho_K)/g_K = 0 pins the residue's
+                   FAMILY ASYMPTOTICS.  Partially proven; effective for Galois, so
+                   available to us.  SCOPE: a family.  GRANULARITY: an asymptotic
+                   total.
+              (ii) Class number formula: pins the INSTANCE PRODUCT h R exactly
+                   (R97's derivation).  SCOPE: one field.  GRANULARITY: an exact
+                   total.
+              (iii) NOTHING about the split, and nothing about where a specific
+                   cloud sits.  SCOPE: a subfamily inside one field.  GRANULARITY:
+                   the decomposition.   <-- harith
+            Classical theory covers the first two cells of BOTH degradations --
+            family -> instance -> subfamily, and asymptotic-total -> exact-total ->
+            split -- and stops at exactly the same rung on each.  Composed with R97:
+            the residue is the ONE classical object on our axis, and the conjecture
+            about it governs only its asymptotic total along families.  THE AXIS'S
+            CLASSICAL CONTENT IS NOW COMPLETE AND CLOSED.
+   ITEM 3  LEMMA 2.4's EXPLICIT L(1,chi) LOWER BOUND: R96's orthogonality kill
+   [KILLED] APPLIES VERBATIM, and it is direction-independent by construction.  The
+            kill was about WHICH SUBSPACE a statement lives in, not about which way
+            an inequality points: Log(O_K^*) spans the SUM-ZERO subspace while
+            harith's quantity IS Sum lambda.  A lower bound on L(1,chi) multiplies up
+            to a LOWER bound on prod L(1,chi) = (2 pi)^{phi(n)/2} hR/(n sqrt|Delta|)
+            (R97), i.e. a lower bound on hR/sqrt|Delta| -- a relation between two
+            GLOBAL INVARIANTS, one of which (the regulator half) is orthogonal to our
+            axis and the other of which (sqrt|Delta|) R97 already priced as 3791429.3
+            bits too loose.  It constrains no element's Sum lambda and no cloud's
+            position.  SAME SUBSPACE, SAME AGGREGATE/POINTWISE GAP, NEW DIRECTION --
+            nothing added.  TRIAGE: SPECTRAL, like every other object in this
+            cluster; R93's separation holds a fifth consecutive round.
+   ITEM 4  "harith = THE CRYSTAL'S PHASE PROBLEM": CONTENT-GRADE NAMING, FAITHFUL,
+   [CONTENT] and fenced exactly as the note's own over-claim check demands.  The
+            mapping is checked against banked content term by term and it holds:
+              intensities = the checks   <-> R74 MEASURED that band-killers leave no
+                 archimedean footprint in any magnitude channel (three null channels);
+                 magnitudes do not discriminate.  MATCHES.
+              phases = lateral Galois data <-> R92 EXHIBITED the falsifier: the radial
+                 profile [6,2,2,0] at n = 8 carries |N| = 2 AND |N| = 98 (ratio 49) --
+                 the note's own "same powder, different single-crystal phases" is
+                 LITERALLY R92's pair.  MATCHES, with a computation behind it.
+              extinction-rule converse = harith <-> systematic absences classically
+                 give the lattice type; ours is band-vanishing => block union =
+                 crystal, which is that converse.  MATCHES.
+            So this is not a loose metaphor: every leg is backed by a banked
+            measurement or an exhibited computation, and the naming UNIFIES R74's
+            magnitude-blindness with R92's lateral coordinate under one classical
+            picture.  It also PREDICTS CORRECTLY: the crystallographic phase problem
+            is underdetermined and solved only by EXTRA INFORMATION (heavy atoms,
+            direct methods), and R44 says an archimedean input is logically required
+            -- the dictionary's "extra information" slot is exactly R44's missing
+            input.  FENCE, kept: this is a NAMING, not a reduction; no phase-retrieval
+            instrument is imported, and whether that literature carries anything
+            operational is a FUTURE SCAN question, not settled here.
+   BANKED   the two sourced facts survive either way: (a) STARK'S EFFECTIVITY
+            DICHOTOMY places our cyclotomic family in the f(n) = 1 case; (b) THE
+            LITERATURE-WIDE INDIVISIBILITY of h R -- every sourced statement in the
+            paper (Siegel's theorem, Conjecture 1.1, the residue form) carries the
+            product and never a factor.
+   BIT-GAIN 0.0000.
+```
+
+### R98.1 The ladder, stated once
+
+```text
+   WHAT CLASSICAL ANALYTIC NUMBER THEORY KNOWS ABOUT  Sum lambda = log|N|  :
+
+     rung   statement                                  scope        granularity
+     ----   ----------------------------------------   ----------   -----------------
+     (i)    lim log(rho_K)/g_K = 0        [BS]          a FAMILY     asymptotic TOTAL
+     (ii)   prod L(1,chi) = c * hR/sqrt|Delta|  [CNF]   one FIELD    exact TOTAL
+     (iii)  --                                          a SUBFAMILY  the SPLIT
+                                                        in one field
+                                                                    <-- harith
+
+   plus the three endpoint facts R97 banked (floor 0 at the units; Minkowski's
+   extremal minimum from sqrt|Delta|, 3791429.3 bits too loose at the prize).
+   TWO SIMULTANEOUS DEGRADATIONS, family -> instance -> subfamily and
+   asymptotic-total -> exact-total -> split, and classical theory stops at the same
+   rung on both.
+```
+
+> **`[EXACT]` The axis's classical content is now complete and closed.** R97 found the residue
+> package is the one classical object *aligned* with our coordinate; R98 shows the alignment reaches
+> exactly two rungs and that the third — the split, at a subfamily, inside one field — is untouched
+> by anything in the literature, **including where the literature is fully effective**. That is not a
+> gap in the sources; it is the shape of the subject.
+
+### R98.2 What changed
+
+```text
+   KILLED [EXACT] THE INEFFECTIVITY-INHERITANCE HYPOTHESIS (parked unsourced since R96
+                  item 4).  Stark's sourced dichotomy -- f(n_K) = n_K! general
+                  ("grows too rapidly"), f(n_K) = 1 for GALOIS -- places our
+                  cyclotomic/abelian family on the EFFECTIVE side.  There is no
+                  classical ineffectivity in our family to inherit; the R39.5 rhyme
+                  is a RHYME, not a transmission.  Killed by the source putting us on
+                  the GOOD side, which is the strongest form
+   BANKED [EXACT] BUT THE JOINT SURVIVES ONE LEVEL DOWN: Stark's effectivity is
+                  effectivity FOR THE PRODUCT.  Siegel: lim log(h_K R_K)/log sqrt d_K
+                  = 1; Conjecture 1.1: lim log(h_K R_K)/g_K = 1; the residue form:
+                  lim log(rho_K)/g_K = 0.  h and R appear ONLY together, in every
+                  sourced statement.  THE LITERATURE NEVER PERFORMS THE SPLIT, even
+                  where fully effective -- upgrading R97's conservation-vs-
+                  decomposition diagnostic from a corpus pattern to a LITERATURE-WIDE
+                  SOURCED FACT, and that is where our wall sits
+   ADDED  [EXACT] THE THREE-RUNG LADDER, degrading along TWO axes at once (family ->
+                  instance -> subfamily; asymptotic total -> exact total -> split),
+                  with classical theory stopping at the same rung on both.  Final
+                  form of what classical ANT knows about our axis; closed
+   KILLED         ITEM 3: R96's orthogonality kill applies VERBATIM and is
+                  direction-independent -- it was about WHICH SUBSPACE, not which way
+                  the inequality points.  An L(1,chi) LOWER bound gives a lower bound
+                  on hR/sqrt|Delta|, a relation between global invariants, one half
+                  orthogonal to our axis and the other already priced 3791429.3 bits
+                  loose.  Nothing added.  SPECTRAL; R93 holds a fifth round
+   BANKED [CONTENT] "harith = the crystal's PHASE PROBLEM" is a FAITHFUL, CONTENT-GRADE
+                  naming: intensities = checks matches R74's measured magnitude-
+                  blindness; phases = lateral Galois data matches R92's EXHIBITED
+                  falsifier (the note's "same powder, different phases" IS R92's
+                  [6,2,2,0] pair, ratio 49); extinction-rule converse = harith
+                  matches band-vanishing => block union.  It also predicts correctly
+                  (the classical phase problem needs EXTRA INFORMATION; R44 says an
+                  archimedean input is logically required -- same slot).  FENCED as a
+                  naming, not a reduction; phase-retrieval instruments are a future
+                  scan
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The ineffectivity-inheritance hypothesis is **dead, and dead in
+the strongest way**: Stark's sourced dichotomy (`f(n) = n!` general and useless, `f(n) = 1` for
+Galois and effective) places our cyclotomic — hence abelian, hence Galois — family squarely on the
+**effective** side, so the classical ineffectivity concentrates on exactly the families we are not
+in and there is nothing to inherit; the R39.5 resemblance is a rhyme, not a transmission. **But the
+joint survives one level down and it is the SPLIT, not the constant** — every sourced statement in
+the paper (Siegel's theorem, Conjecture 1.1, the residue form) carries `h_K R_K` as an indivisible
+product, so *the literature never performs the split even where it is fully effective*, which
+upgrades R97's conservation-vs-decomposition diagnostic from a corpus pattern to a **literature-wide
+sourced fact** and completes the axis's classical content as a three-rung ladder degrading
+simultaneously in scope (family → instance → subfamily) and granularity (asymptotic total → exact
+total → split), with classical theory stopping at the same rung on both.

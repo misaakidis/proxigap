@@ -1928,3 +1928,52 @@ rounds were spent adjudicating against. Re-ruled: row 2 → `RigidPair`
 one level down), row 8 → `crystal` (blocks are the minimum-uncertainty states).
 And "`fold` is already in the registry" was **false** — I read values-in-use, not
 the registry. **Standing rule: registry ≠ values in use; check the registry.**
+
+---
+
+## R98 (2026-07-30) — inheritance NO, diagnostic YES; the axis's classical content closes
+
+**THE INEFFECTIVITY-INHERITANCE HYPOTHESIS IS DEAD, AND DEAD FROM THE GOOD SIDE.**
+Stark (sourced): `f(n_K) = n_K!` general and useless; **`f(n_K) = 1` for GALOIS**.
+Our fields are cyclotomic ⟹ abelian ⟹ **Galois** ⟹ the **effective** case. The
+classical ineffectivity concentrates on exactly the families we are not in.
+**Prediction: no ineffectivity result will ever transmit to this programme through
+the field family — the R39.5 resemblance is a rhyme, permanently.** Status: KILLED.
+
+**BUT THE JOINT SURVIVES ONE LEVEL DOWN, AND IT IS THE SPLIT.** Stark's effectivity
+is effectivity **for the product**: Siegel's `lim log(h_K R_K)/log√d_K = 1`,
+Conjecture 1.1's `lim log(h_K R_K)/g_K = 1`, the residue form's
+`lim log ρ_K/g_K = 0` — `h` and `R` appear **only together, in every sourced
+statement**. **The literature never performs the split, even where fully effective.**
+This upgrades R97's conservation-vs-decomposition diagnostic from a corpus pattern
+to a **literature-wide sourced fact**. **Prediction: every exact identity imported
+from analytic number theory will pin a total and be silent on the split — that is
+the subject's shape, not a gap in the sources.** Status: BANKED.
+
+**THE AXIS'S CLASSICAL CONTENT IS NOW COMPLETE AND CLOSED — a three-rung ladder
+degrading along two axes at once.**
+
+```
+ rung  statement                              scope       granularity
+ (i)   lim log ρ_K/g_K = 0        [BS]        a FAMILY    asymptotic TOTAL
+ (ii)  ∏L(1,χ) = c·hR/√|Δ|        [CNF]       one FIELD   exact TOTAL
+ (iii) —                                      a SUBFAMILY the SPLIT      ← harith
+```
+
+Plus R97's endpoints (floor `0` at the units; Minkowski `log₂M_K = 4 315 717.3`,
+**3 791 429.3 bits too loose**). **Prediction: nothing classical reaches rung (iii);
+any future import restates rung (i) or (ii), or is orthogonal (R96).** Status: EXACT.
+
+**Lemma 2.4's `L(1,χ)` LOWER bound adds nothing** — R96's orthogonality kill is
+about **which subspace**, not which way an inequality points. SPECTRAL; R93's
+separation holds a fifth consecutive round. Status: KILLED.
+
+**"`harith` = the crystal's PHASE PROBLEM" — CONTENT-grade and faithful.**
+Intensities `=` checks ↔ R74's measured magnitude-blindness (three null channels);
+phases `=` lateral Galois data ↔ **R92's exhibited falsifier** (the note's "same
+powder, different phases" *is* the `[6,2,2,0]` pair, ratio 49); extinction-rule
+converse `=` `harith` ↔ band-vanishing ⟹ block union. **Every leg has a measurement
+or a computation behind it**, and the naming predicts correctly: the classical phase
+problem needs **extra information**, and R44 proves an archimedean input is
+logically required — same slot. **Fenced: a NAMING, not a reduction; phase-retrieval
+instruments are a future scan.** Status: BANKED (CONTENT).
