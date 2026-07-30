@@ -21100,3 +21100,17 @@ entrywise structure, but only on the **configuration vector**, never on the **op
 conic statement stays out of reach — and the deeper reason no SOS certificate ever gets there is a
 **type obstruction**: SOS lives on quadratic forms, `harith`'s functional is a logarithm, and the
 step between them is Jensen.
+
+---
+
+## R90 (task #146) — the polar/ultrametric adjudication, the census items, and three metadata rulings [STUB, in progress] (2026-07-30)
+
+*Original 7 items (polar frame; pole/equator embedding honesty; Hessian degeneracy at the pole —
+with #150's partial that the SHELL-axis transition is a ZERO-WIDTH JUMP, so any Airy/oscillation
+window must live on the LATERAL axis; Salié evaluability; the prime-free-geometry law; binary-form
+covariant strata; degenerate-Hessian ⟺ condensation), plus three metadata rulings: the
+overlap-ultrametricity residual, the R38.6 pre-registration tension (post-hoc argument does not win
+by default), and the scheme-language item. Appendix: the R94 supplement — Deligne–Illusie as an
+arithmetic-identity precedent on the exact-evaluation side R94's fence left open, the w₂/semion spin
+obstruction with the Weil representation as metaplectic substitute, and the partitions-of-unity glue.*
+

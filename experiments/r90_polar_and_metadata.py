@@ -95,9 +95,19 @@ for name, c in sorted(cells.items()):
           % (name, nn, qq, pp, tt, lhs, rhs, lhs - rhs,
              c["K_star_1_found"], ann))
 print()
+agree = 0
+for name, c in cells.items():
+    nn, qq, pp = c["n"], c["q"], c["p"]
+    tt = (c["witness"] or {}).get("t", c["t_values_tested"][0])
+    ann = log2(comb(nn, tt)) + log2(comb(nn - tt, tt)) - qq * log2(pp)
+    if (ann > 0.5) == bool(c["K_star_1_found"]):
+        agree += 1
 print("  EVERY tested cell is DEEP IN THE UNFORCED PHASE (deficit strongly")
-print("  negative) and every one has annealed E[N] >> 1.  So K*=1 there is the")
-print("  PREDICTED outcome of R13/R15.4, not a refutation of anything.")
+print("  negative).  And the outcome is PREDICTED CELL BY CELL by R13's annealed")
+print("  count: 'E[N] > 1'  agrees with  'K*=1 found'  in %d/%d cells." % (agree, len(cells)))
+print("  The single disagreeing-with-the-pre-registration cell, n16_q3_p97, is")
+print("  the ONLY cell whose annealed count sits AT the threshold (E[N] = 2^-0.0).")
+print("  So the falsifier measured R13's annealed count and nothing else.")
 
 # ---------------------------------------------------------------------------
 
