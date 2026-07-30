@@ -1977,3 +1977,41 @@ or a computation behind it**, and the naming predicts correctly: the classical p
 problem needs **extra information**, and R44 proves an archimedean input is
 logically required — same slot. **Fenced: a NAMING, not a reduction; phase-retrieval
 instruments are a future scan.** Status: BANKED (CONTENT).
+
+---
+
+## R99 (2026-07-30) — the Sayre descent is finiteness in disguise, and the disguise costs more than brute force
+
+**SAYRE REMOVES NO 0/1 POINT.** Every `0/1` point satisfies `c_y² = c_y`, so the
+quadrics delete nothing from the integer locus — their whole effect is cutting the
+magnitude relaxation's **phase torus** back to the integer points. **It cannot
+separate R92's factor-49 pair: both members survive every quadric.**
+**Prediction: no constraint satisfied identically by the target set can ever
+separate members of it — check this before inventing a route.** Status: EXACT.
+
+**THE COST IS DIMENSION, NOT DEGREE — AND EQUIVARIANCE BUYS ONLY `|G|`.** Boolean
+regime ⟹ low Nullstellensatz degree, but `2^n` coefficients. Burnside, exact:
+compression `10.67 / 94.57 / 141.97 / 177.57` at `n = 8/16/20/24` against
+`|G| = n·φ(n) = 32/128/160/192` — **the compression IS `|G|`, polynomial.** At the
+prize the invariant certificate space is `2^{1048537}` against R31.2's brute
+enumeration `2^{1048519.5}`: **larger by `2^{17.5}`.** **Prediction: any
+"equivariant certificate" route pays Burnside — compression is bounded by `|G|`,
+so a polynomial group never beats an exponential space.** Status: THM. **Verdict:
+DEAD, not relocated** — a relocation restates at equal cost; this restates higher.
+
+**NO NEW INSTRUMENT.** `c_y² = c_y` **is** integrality — used since R13 and already
+exploited in its strongest form by R94 (`|Res(Φ_n,D)| ≥ 1`, which killed the
+estimate route on the flip class with zero slack). **Prediction: the coordinatewise
+form of a fact costs `2^n` where the global form costs one line — prefer the global
+form.** Status: EXACT.
+
+**Two hypotheses verified rather than assumed**, and one identification corrected:
+`|G| = 2^{39}`, `p > 2^{255}`, coprime ⟹ **Noether averaging is valid** (the
+hypothesis holds; the conclusion is worthless). And the relevant invariant dimension
+is **the number of `G`-orbits on subsets**, *not* #137's conjugacy-type count — a
+different and much larger quantity. **Barrier check recorded:** a certificate is an
+**identity**, not a predicate, so R74/R80 do not forbid it (consistent with the
+exact-evaluation branch staying open), and R39.5 is exactly consistent (existence
+decidable; the claim was only about **size**). **No barrier was violated and none
+was needed — arithmetic alone closed it.** Test 4 (fold-tower `V_k`) recorded as
+**unrun with the reason**, not silently skipped.
