@@ -669,3 +669,48 @@ proof-relevant number is bound-vs-supremum, and the supremum had an explicit
 extremiser nobody had looked for. Any future "the estimate is only X% off" claim
 must say which of the three lines it means (generic, extremal-class-generic,
 extremal-class-extremal).
+
+### §14 UPDATE (2026-07-30): the prize target is now a COUNTING theorem (R79 + R82/M1)
+
+The route space (A1.2 exact evaluation was "the last route") is
+superseded by a SHARPER, standard-shaped target. Two results converged:
+
+**R79 (matched-γ sweep): the forcing threshold is polynomial in 1/γ =
+n/q, NOT in n.** log₂p_thr ≈ 3.16·log₂(1/γ), against a provable bound
+linear-in-1/γ-bits. Extrapolated to the prize (1/γ = 256): p_thr ≈ 2^24
+vs the prize's 2^256 vs provable 2^5629 — so **the prize is ~232 bits
+inside the forced phase, forced by the measured law, unforced by any
+theorem.** The M1 gate is POSITIVE.
+
+**R82/M1 (constructive attack): the polynomial threshold IS the
+near-flip elimination threshold — a COUNTING statement.** The wreath-FFT
+descent failed (near-flips don't descend — no tower to climb, R73's
+2^18 group is NOT supplied by induction) but REDIRECTED the attack,
+6/6 confirmed: elim-p = R79's saturation threshold exactly. The
+near-flip count decays as poly(n)·p^{−α}, α ≈ 2.
+
+**THE PRIZE TARGET, now precisely posed:**
+>  Prove  #{ low-weight near-flip band-killers }  ≤  poly(n) · p^{−c}
+a FIRST/SECOND-MOMENT counting bound on a structured PTE sub-family
+(the near-flips = low-weight, band-vanishing, non-block-constant
+differences with one broken antipodal pair at an odd offset). This is:
+- place-2 / coordinate-1-escaping (R74's map: the ONLY viable type);
+- a COUNTING certificate, not an estimate/height/symplectic/Gauss
+  object (all four dead);
+- the SAME object as: R83's sporadic critical pairs (the near-flips
+  ARE the critical pairs), #137's conjugacy-type count (counting them
+  mod symmetry), R73's 2^18 missing group (the near-flips are what no
+  group joins), and the session's lateral/cube/place-∞ axis. The whole
+  frontier has collapsed to counting ONE structured family.
+
+**TWO HONEST GAPS (neither closed):**
+1. The extrapolation 1/γ = 16 → 256 (the measured law tested to 1/γ=16,
+   the prize is 1/γ=256 — a single clean extrapolation, not proven).
+2. α ≈ 2 is MEASURED, not proven — this is the counting theorem itself.
+
+Technique seed: R13's per-row pricing partially supplies the
+second-moment machinery. The remaining work is a counting theorem on a
+structured PTE sub-family — a standard-shaped analytic-number-theory /
+additive-combinatorics problem, which harith never resembled before.
+The prize went from "an amorphous rigidity conjecture" to "bound the
+count of one explicit family." That is the session's headline.
