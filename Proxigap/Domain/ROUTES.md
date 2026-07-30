@@ -20560,3 +20560,18 @@ Eudoxus construction turns out to be **literal rather than metaphorical** and pr
 suprema, not growth rates), and the Dedekind order-only reading yields a genuinely new theorem —
 `ℚ_p` is **not orderable** at the prize's prime because `p ≡ 1 mod 4` makes `−1` a square — so the
 missing archimedean input has a second, independent name: **the order**.
+
+---
+
+## R93 (task #149) — the holographic reading of `Δ < ∞` [STUB, in progress] (2026-07-30)
+
+*Priority `harith`-attack round. Scan note `notes/holographic_qec_scan.md`: ADH (arXiv:1411.7041)
+Appendix B is the mechanism-form target — `g = ρ_E = CC†` non-negative hermitian ⟹ invertible on a
+subspace ⟹ `C` has a right inverse: POSITIVITY ⟹ INVERTIBILITY ⟹ RECONSTRUCTION, with a
+rank-deficient `g` = the puncture. Plus ADH 3.14/3.23 (exact vs approximate decoupling) and HaPPY
+Thm 6's conditional stabilizer-ness. THE PRE-REGISTERED KILL: does the mechanism give POINTWISE
+entries (what R87's `Δ < ∞` needs — no zero entry) or only AGGREGATE (rank/support)? Plus the
+metadata item: the static-functor question, i.e. is "deficit completeness at level 0" a weakening
+or the whole statement? Live handoff from R89: Weil reaching `|α| = √q` from algebraic positivity
+ratifies the positivity-skeleton reading, and R94 is where the Bochner form gets attempted.*
+
