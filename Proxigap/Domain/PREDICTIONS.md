@@ -542,3 +542,47 @@ pair it with any assertion that the model contains gravity's wormholes.
 Causality is protected by one-slice-ness plus fold-covariance
 (`p_r(fold M) = p_{2r}(M)`), **not** by shell-preservation: the band `{1..q}`
 has rows at every depth `0..log₂q`.
+
+## Status appends (post-R66 — the A0 audit)
+
+**NEW B6 (negative-form, and it is A0's ONLY live test). No conservation
+law of arbitrarily high order.** A0 demands a hard bandwidth cutoff — a
+clean gap between the low conservation set and the free sector — where
+rivals allow towers (integrable systems have them). The model's own
+catalog has exactly four low-order laws (energy, particle number,
+charge/band, angular momentum — R59). Prediction: **no fundamental theory
+of the world will exhibit a tower of arbitrarily high-order conservation
+laws.** Test: any established high-order conservation law of a
+fundamental (not effective/integrable-sector) theory refutes it. Status:
+OPEN — and after R66 this is the **only** discriminating observable A0
+has, the other two being weak (quantized enforcement separates classical
+continuum rivals only) and circular (the projection signature restates
+the model's chosen single dynamics, and the world is unitary between
+measurements).
+
+**A0's claimed elementary evidence is WITHDRAWN.** "The second law is the
+observation that law is band-limited" does not discriminate: A0's premise
+is a false dichotomy omitting the real rival (Hamiltonian/unitary
+dynamics constrains the *trajectory*, leaves the instantaneous state
+unconstrained, and has entropy by coarse-graining). "Entropy exists" is
+compatible with every bandwidth. Status: this is a **removal**, and the
+registry records removals.
+
+**What replaced it, and it is exact.** The band **is** a macro-variable
+set: syndrome map = coarse-graining, fibre = macrostate,
+`log₂|fibre|` = its Boltzmann/Jaynes entropy, `Λ_max` = the largest
+macrostate multiplicity (verified at `n = 16, q = 2`). So the model is a
+**Jaynes instance with a distinguished macro set**, and `harith` acquires
+a second faithful translation: **a bound on the entropy of the most
+degenerate macrostate** (alongside R63's wormhole-mouth rendering). Both
+are translations, not evidence.
+
+**A0's post-audit form, for citation.** `A0a` the identification
+`[EXACT]`; `A0b` *the universe's macro-variables are the low power sums,
+`q ≪ n`* `[ASSUMPTION — the real hinge, zero elementary evidence]`; `A0c`
+*"law verifies, it does not evolve"* `[WITHDRAWN — it denies A4]`. The
+Frenkel face is an **internal** theorem (registry `A5`) whose inference
+to the world needs the token claim, audited to zero at R64; its threshold
+is `q ≤ log₂Ω(n,t)/log₂p`, so the line depends on `t` and `p` too. The
+code-rate/`¼` contact is dead on a units audit (`½ ≠ ¼`, and the model's
+entropy-area coefficient is exactly `1`).

@@ -14859,3 +14859,318 @@ functor's **domain** (Construction A wants a doubly-even self-dual *binary* code
 alphabet of size `2^256`); and what survives is the division-of-labour proposal with its debt finally
 located at one registered falsifier — **the dressing must supply the fermions this substrate provably
 lacks, which is exactly `G7`.**
+
+
+---
+
+## R66 (task #115) — the A0 hinge audited: the entropy argument does NOT discriminate A0 (the Jaynes rival defeats its premise, which is a false dichotomy), but the audit GAINS an exact identification that makes the argument unnecessary — the band IS the coarse-graining, so the model is a Jaynes instance with a forced macro-variable set; A0's real hinge is that forcing, and it has zero elementary evidence (2026-07-30)
+
+*Audit of DEEP's "A0 — the one assumption that holds it all together", with the coordinator's hardest
+test as the round's centre: does the existence of thermodynamics discriminate A0, or is the argument a
+reframing? Arithmetic in `experiments/r66_a0_audit.py`. Inputs: R13/R35.8's Frenkel criterion, R48.3's
+scope fence, R55.4's units, R59's conservation catalog, R60's axiom count, R64's token audit.*
+
+### R66.0 Verdicts
+
+```text
+  item                              tag          verdict
+  --------------------------------  -----------  ----------------------------------------
+  the entropy-existence argument    DOES NOT     the premise is a FALSE DICHOTOMY. It
+   ("if law enforced constraints    DISCRIMINATE contrasts "law enforces constraints at ALL
+   at ALL orders … NO ENTROPY")                  orders" with "law is band-limited" and
+                                                 omits the actual rival: Hamiltonian/
+                                                 unitary dynamics enforces NO constraints
+                                                 on the instantaneous state and determines
+                                                 the trajectory completely, and
+                                                 thermodynamics exists under it. So
+                                                 "entropy exists" is compatible with zero,
+                                                 finite and full bandwidth
+  → and the audit's GAIN             [EXACT]      the band IS a choice of macro-variables:
+                                                 the syndrome map is the coarse-graining,
+                                                 a fibre IS a macrostate, log₂|fibre| IS
+                                                 its Boltzmann entropy, Λ_max IS the
+                                                 largest multiplicity (verified: 1820
+                                                 configurations → 1817 macrostates, max 4,
+                                                 mean 0.0044 bits at n = 16, q = 2). So the
+                                                 model is a JAYNES INSTANCE with a
+                                                 distinguished macro set — and the entropy
+                                                 argument becomes unnecessary rather than
+                                                 wrong-headed
+  A0's second sentence ("law does   CONTRADICTS   R60's minimal axiom set contains BOTH a
+   not evolve states; it verifies   THE AXIOMS    band (A5, verification) AND a dynamics
+   them")                                        (A4's residue: reduce by an isotropic ℤ/2).
+                                                 A0 describes A5 and denies A4. It is not
+                                                 "the one assumption" — it is the hinge of
+                                                 the verification half only
+  the Frenkel/A<1 face              DIRECTION     small q ⟹ A ≥ 1 ⟹ the gas exists: the
+                                    RIGHT,        draft's direction is correct. Sharpened:
+                                    SHARPENED,    the threshold is q ≤ log₂Ω(n,t)/log₂p, so
+                                    CONDITIONAL   the line depends on t and p too. And the
+                                                 inference to "the world's law-bandwidth"
+                                                 needs the token claim R64 audited to zero
+  discriminator (1) BANDWIDTH        GENUINE      the best of the three, and a real negative
+   (no arbitrarily high-order                     prediction: a clean gap between the low
+   conservation laws)                             conservation set and the free sector.
+                                                 Belongs in PREDICTIONS
+  discriminator (2) QUANTIZED        WEAK         everything quantum is already quantized;
+   ENFORCEMENT                                    it separates A0 from classical continuum
+                                                 rivals only
+  discriminator (3) PROJECTION       CIRCULAR     it restates the model's definition (R48.3:
+   SIGNATURE                                      "the fold is the only dynamics" is CHOSEN,
+                                                 and "the measurement problem is solved" was
+                                                 ruled not defensible), and the empirical
+                                                 situation runs against it — the world's
+                                                 evolution is unitary between measurements
+  the code-rate / ¼ contact          DEAD ON      the model's rate is ½ and its entropy-area
+                                    ARRIVAL      coefficient is exactly 1 (4G ≡ 1 absorbs
+                                                 the ¼, R55.4), so there is no ¼ in the
+                                                 model to match and ½ ≠ ¼. Dies without
+                                                 needing the firewall
+  A0's honest evidential status      ZERO         no elementary evidence; one genuine
+                                    ELEMENTARY   negative discriminator; one exact internal
+                                    EVIDENCE     identification that removes the need for
+                                                 the entropy argument
+```
+
+### R66.1 The hardest test, faced: the entropy argument does not discriminate
+
+The argument: *"If law enforced constraints at ALL orders, every degree of freedom would be pinned: no
+free sector, no microstate multiplicity, NO ENTROPY. The existence of thermodynamics … is therefore
+direct evidence that law has FINITE bandwidth."*
+
+**The rival, stated at full strength.** On the Gibbs/Jaynes account, entropy is a property of the
+*description*: it counts the microstates compatible with the macro-variables one has chosen to track.
+The microscopic law can determine everything — classical Hamiltonian mechanics does exactly this
+(Liouville flow, complete determination from initial data; quantum unitary evolution likewise) — and
+thermodynamics exists anyway, because we specify macrostates rather than microstates.
+
+> **`[DOES NOT DISCRIMINATE]` **The argument's premise is a false dichotomy.** It contrasts two options
+> — law enforces constraints at *all* orders, or law is *band-limited* — and omits the actual rival,
+> which is that **law enforces no constraints on the instantaneous state at all**: Hamiltonian mechanics
+> constrains the *trajectory*, not the state, and its phase space is unconstrained. Two senses of
+> "constrained" are being merged:
+>
+> ```text
+>    (a) constrained by LAW        : the state must satisfy an equation (a constraint surface)
+>    (b) determined by INITIAL DATA: the state is fixed once you know enough
+> ```
+>
+> A0's inference needs sense (a) — "all orders enforced ⟹ no multiplicity" — but the theory it is
+> arguing against has **no** sense-(a) constraints and total sense-(b) determination, and it has entropy.
+> **So "entropy exists" is compatible with zero bandwidth, finite bandwidth and full bandwidth alike, and
+> is not evidence for any of them.** The argument is a **reframing**: it re-describes coarse-graining in
+> the model's vocabulary, where bandwidth happens to be the coarse-graining parameter.
+>
+> This is the answer the coordinator asked for, and it is negative: **thermodynamics' existence does not
+> discriminate A0.** The claim *"the second law is the observation that law is band-limited"* must be
+> withdrawn as evidence. (It survives as a *slogan for the identification* of §R66.2, which is a
+> different and defensible role.)**
+
+### R66.2 What the audit gains instead: the band IS the coarse-graining
+
+Computing the syndrome map's fibres at `n = 16`, `q = 2`:
+
+```text
+   |M| = 2 : 120 configurations → 120 macrostates, max multiplicity 1, mean log₂|fibre| = 0.0000
+   |M| = 3 : 560 → 560,          max 1,                                mean 0.0000
+   |M| = 4 : 1820 → 1817,        max 4  (= Λ_max),                     mean 0.0044 bits
+```
+
+> **`[EXACT — and it replaces the argument]` The dictionary is an identity, term by term:
+>
+> ```text
+>    the BAND {1..q}      =  the choice of MACRO-VARIABLES (which moments are tracked)
+>    the SYNDROME map     =  the COARSE-GRAINING map
+>    a FIBRE              =  a MACROSTATE, and log₂|fibre| is its Boltzmann/Jaynes entropy
+>    Λ_max                =  the largest macrostate MULTIPLICITY
+>    mean log₂|fibre|     =  the coarse-graining entropy of the ensemble
+> ```
+>
+> **So the model does not rival the Jaynes account — it instantiates it**, with a specific macro-variable
+> set. That is why the entropy argument could not discriminate: *in this model, A0's band IS the Jaynes
+> coarse-graining.* And the identification is worth more than the argument it replaces, because it makes
+> the corpus's central object thermodynamically legible for free: **`Λ_max` is a maximal macrostate
+> multiplicity, and `harith` is a bound on the entropy of the most degenerate macrostate.** Together with
+> R63's wormhole rendering the prize now has two faithful translations — a combinatorial one and a
+> thermodynamic one — and both are translations, not evidence.**
+
+### R66.3 A0 is not "the one assumption": its second sentence denies an axiom
+
+> **`[CONTRADICTS THE AXIOMS]` A0's second sentence — *"Law does not evolve states; it verifies them"* —
+> is inconsistent with the model's own axiom list. R60 established the minimal generating set as **four
+> data**: `A1` domain, `A2` prime, `A5` band, `C1` admissibility, with `A3` derivable and `A4`'s
+> axiomatic residue being *"the dynamics reduces by an isotropic `ℤ/2`"* (R59's reduction statement).
+> **The model has a verification structure AND a dynamics**; the fold is not decoration — it carries
+> time (R52), entropy (one halving per tick), the chirality selection (R59.2), and the Landauer
+> accounting (R52.3/R60.4).
+>
+> So A0 as stated is **the hinge of the verification half only.** The honest correction is small and
+> important: *A0 says what EXISTENCE means (passing a bounded check); it does not say what HAPPENS
+> (reduction). The model needs both, and R60 counted them.* Calling A0 "the one assumption that holds it
+> all together" overstates by exactly one axiom.**
+
+### R66.4 The Frenkel face: right direction, sharper variables, conditional inference
+
+```text
+   A = Ω·p^{−q} with Ω = C(n,t)C(n−t,t);   the gas exists ⟺ A ≥ 1 ⟺ q ≤ log₂Ω(n,t)/log₂p
+
+     n     t     p     log₂Ω     log₂p    q threshold
+    32     2    97    17.7191   6.5999       2.685
+    32     4    97    29.4557   6.5999       4.463
+    64     4   193    38.1727   7.5925       5.028
+   256     8   257    96.7112   8.0056      12.080
+```
+
+> **`[DIRECTION RIGHT, SHARPENED]` The draft's direction is **correct**: small bandwidth `q` gives
+> `A ≥ 1` and the entropy-carrying gas sector exists; large `q` freezes it out. What needs spelling out
+> is the variable — **the freeze-out line is `log₂Ω(n,t)/log₂p`**, so it depends on the configuration
+> size `t` and on the prime as well as on `n`, and "the bandwidth is below the freeze-out line" is a
+> threshold in `q` **whose position is not a function of `n` alone.**
+>
+> **`[CONDITIONAL]` And the inference to the world does not go through.** *"The mere existence of
+> thermodynamics places the universe's `(n, q)` strictly in the gas-supporting phase — an inequality on
+> the world's law-bandwidth derived from the most elementary observation available"* reads: **IF** the
+> universe is an instance of this model, **THEN** … . R64 audited the token claim's empirical support to
+> **zero in every row it cites** (flatness, holography, deployment), so the conditional has no premise.
+> It remains a sound **internal** theorem — measured `20/20`, and registry entry `A5` — and it is not an
+> inequality on the world.**
+
+### R66.5 The three discriminators: one genuine, one weak, one circular
+
+* **(1) BANDWIDTH — genuine, and the round's one keeper.** *"No conservation laws of arbitrarily high
+  order; a clean gap between the low Noether set and the free sector."* This is a real negative
+  prediction with a definite form, and the model's own conservation catalog (R59, re-tagged) contains
+  exactly four low-order laws — energy, particle number, charge/band, angular momentum. **A fundamental
+  theory exhibiting a tower of arbitrarily high-order conservation laws would count against A0.**
+  Registered below as `B6`.
+* **(2) QUANTIZED ENFORCEMENT — weak.** *"Constraint violations relax in gap-quanta (the `d0`
+  structure), not continuously."* True in-model (`d0 = 2q` is the minimal move), but **everything
+  quantum is already quantized**, so the observable separates A0 from *classical continuum* rivals only
+  — and those are not the live rivals. Keep as a consistency remark, not a discriminator.
+* **(3) PROJECTION SIGNATURE — circular, and empirically adverse.** *"Enforcement is
+  dissipative-projective (collapse-like), not unitary — which the model already claims is just …
+  measurement."*
+
+> **`[KILL]` R48.3 already fenced exactly this: *"Is 'the fold is the only dynamics' DERIVED or CHOSEN?
+> CHOSEN — it is the object's definition"*, and *"Not defensible: 'the measurement problem is
+> solved.'"* So (3) restates the model's own definition and cannot discriminate. **And the empirical
+> situation runs against it**: the world's evolution is unitary between measurements, which A0 must
+> either accommodate as an approximation — giving up the discriminator — or contradict. R49 moved the
+> measurement row to **NOT STATABLE IN THE MODEL** for this reason, and a row that is not statable
+> cannot be a discriminating observable.**
+
+### R66.6 The code-rate contact dies without the firewall
+
+```text
+   the model's code rate                : ½   (rate ½, isodual, MacWilliams-fixed — a theorem)
+   the model's entropy-area coefficient : 1   (S = A exactly; 4G ≡ 1 absorbs the ¼ — R55.4)
+   the target                           : the ¼ in S = A/4
+```
+
+> **`[DEAD ON ARRIVAL]` Two failures. The numbers differ by a factor 2 (`½` vs `¼`), and — decisively —
+> **the model contains no `¼` at all**: its entropy-area relation has coefficient exactly `1`, the `¼`
+> having been absorbed into the unit convention `4G ≡ 1` (R55.4, and R65 confirmed it). There is nothing
+> on the model side for the `¼` to be. The draft tagged it `[CANDIDATE ONLY]` and expected death by the
+> numerology firewall; it dies before reaching the firewall, on a units audit.**
+
+### R66.7 A0, post-audit — the deliverable
+
+> **`[THE POST-AUDIT FORM]` A0 splits into three pieces with three different statuses.
+>
+> **A0a — the identification `[EXACT]`.** *The band is a choice of macro-variables; the syndrome map is
+> the coarse-graining; a fibre is a macrostate; `log₂|fibre|` is its entropy; `Λ_max` is the largest
+> macrostate multiplicity.* This is a theorem-level dictionary, it makes the model a **Jaynes instance**,
+> and it is a genuine gain of the audit.
+>
+> **A0b — the assumption, and it is the real hinge `[ASSUMPTION, no elementary evidence]`.** *The
+> macro-variables are not a choice: the universe's are the low power sums `{1,…,q}`, with `q ≪ n`.* This
+> is what A0 asserts **beyond** Jaynes — Jaynes' framework is agnostic about *which* macro-variables —
+> and it is precisely what the entropy argument fails to reach, because entropy exists for *any* choice.
+> **A0b is the hinge, and it is untested.**
+>
+> **A0c — the slogan `[WITHDRAWN]`.** *"Law does not evolve states; it verifies them."* Contradicts the
+> model's own `A4`; the model has both a verification structure and a dynamics (§R66.3).
+>
+> **Honest evidential status of A0b, itemised:**
+>
+> ```text
+>    the entropy-existence argument   does not reach it (false dichotomy; Jaynes covers any macro set)
+>    the Frenkel criterion            an internal theorem; its inference to the world needs the
+>                                     token claim, audited to zero (R64)
+>    the code-rate / ¼ contact        dead on a units audit
+>    discriminator (1) bandwidth      GENUINE — the one live negative prediction (registered as B6)
+>    discriminator (2) quantization   weak (separates classical rivals only)
+>    discriminator (3) projection     circular (restates the definition) and empirically adverse
+>    ⟹  ZERO elementary evidence, ONE genuine negative discriminator, ONE exact identification
+> ```
+>
+> **And the one-line replacement for the draft's closing sentence:** *the edifice hangs on one sentence
+> — that the universe's macro-variables are the low power sums — which the existence of entropy does not
+> witness, whose only live test is the absence of high-order conservation laws, and whose statement of
+> what entropy IS is now an exact theorem rather than an argument.*
+>
+> **Why this is a strengthening, not a demolition.** The program loses a claimed piece of elementary
+> evidence it never had, and gains (i) an exact thermodynamic reading of `Λ_max` and `harith`, (ii) a
+> correctly-counted hinge (`A0b`, one sentence, clearly untested), and (iii) one registered falsifiable
+> negative. That is the same trade R49 and R54 made: the aspirational rows retire and the exact rows
+> sharpen.**
+
+### R66.8 What changed
+
+```text
+   ADDED  [DOES NOT DISCRIMINATE] the entropy-existence argument fails: its premise is a FALSE
+                  DICHOTOMY that omits the actual rival (Hamiltonian/unitary dynamics constrains
+                  the TRAJECTORY, not the state, and has entropy), and it merges "constrained by
+                  law" with "determined by initial data". "Entropy exists" is compatible with any
+                  bandwidth. "The second law is the observation that law is band-limited" is
+                  WITHDRAWN as evidence
+   ADDED  [EXACT — the gain] the band IS a macro-variable set: syndrome map = coarse-graining,
+                  fibre = macrostate, log₂|fibre| = Boltzmann entropy, Λ_max = largest
+                  multiplicity (n = 16, q = 2: 1820 → 1817 macrostates, max 4, mean 0.0044 bits).
+                  The model is a JAYNES INSTANCE with a distinguished macro set — which is WHY the
+                  entropy argument could not discriminate, and which makes harith a bound on the
+                  entropy of the most degenerate macrostate
+   ADDED  [CONTRADICTS THE AXIOMS] A0's "law does not evolve states; it verifies them" denies A4:
+                  R60's minimal set has a band AND a dynamics, and the fold carries time, entropy,
+                  chirality and the Landauer accounting. A0 is the hinge of the VERIFICATION HALF
+                  only — it overstates by exactly one axiom
+   ADDED  [SHARPENED] the Frenkel threshold is q ≤ log₂Ω(n,t)/log₂p — direction right (small q ⟹
+                  gas exists), line dependent on t and p as well as n
+   ADDED  [CONDITIONAL] the inference from "thermodynamics exists" to "the world's law-bandwidth"
+                  needs the token claim, which R64 audited to zero in every cited row. It is an
+                  internal theorem (20/20, registry A5), not an inequality on the world
+   ADDED  [KILL] discriminator (3): circular (R48.3 — the single dynamics is CHOSEN, and "the
+                  measurement problem is solved" was ruled not defensible) and empirically adverse
+                  (the world is unitary between measurements; R49 moved the row to NOT STATABLE)
+   ADDED  [DEAD]  the code-rate/¼ contact: ½ ≠ ¼, and the model has S = A with coefficient exactly
+                  1 (4G ≡ 1 absorbs the ¼) — there is no ¼ in the model. Dies on a units audit,
+                  before the firewall
+   ADDED  [THE DELIVERABLE] A0 post-audit, in three pieces: A0a the identification [EXACT], A0b
+                  "the universe's macro-variables are the low power sums" [ASSUMPTION, the real
+                  hinge, ZERO elementary evidence], A0c the slogan [WITHDRAWN]. Status: zero
+                  elementary evidence, one genuine negative discriminator, one exact identification
+   KEPT   [GENUINE] discriminator (1): no arbitrarily high-order conservation laws — a real
+                  negative prediction, registered as B6
+   WEAK           discriminator (2): quantized enforcement separates classical continuum rivals
+                  only, since everything quantum is already quantized
+```
+
+**The finding, in one sentence.** The hardest test lands against the argument and for the framework:
+**the existence of thermodynamics does not discriminate A0**, because A0's premise is a false dichotomy
+that omits the real rival — Hamiltonian and unitary dynamics constrain the *trajectory* rather than the
+state, leave the instantaneous state entirely unconstrained, and have entropy anyway, since on the
+Gibbs/Jaynes account entropy counts microstates compatible with the macro-variables one *chooses* to
+track — so "entropy exists" is compatible with every bandwidth and witnesses none; but the audit
+replaces the argument with something better than it, an **exact term-by-term identification** in which
+the band *is* the macro-variable set, the syndrome map *is* the coarse-graining, a fibre *is* a
+macrostate, `log₂|fibre|` *is* its Boltzmann entropy and `Λ_max` *is* the largest macrostate
+multiplicity — so the model is a **Jaynes instance with a distinguished macro set**, which is precisely
+why the entropy argument could never have discriminated, and which hands the prize a second faithful
+translation (`harith` bounds the entropy of the most degenerate macrostate); what remains of A0 after
+the audit is **one sentence** — that the universe's macro-variables are the low power sums, `q ≪ n` —
+since its other sentence ("law verifies, it does not evolve") denies the model's own dynamics axiom, its
+Frenkel face is an internal theorem whose inference to the world needs a token claim already audited to
+zero, its `¼` contact dies on a units audit, and of its three discriminators one is circular and
+empirically adverse, one separates only classical rivals, and **one is genuine**: no arbitrarily
+high-order conservation laws. That is A0's honest status — **zero elementary evidence, one live negative
+prediction, and one exact theorem where an argument used to be.**
