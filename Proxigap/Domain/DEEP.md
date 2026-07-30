@@ -4304,3 +4304,51 @@ are NOT independent: measure any two and the third is fixed. That —
 the consistency relation among three independently measurable rates —
 is the code-rate story's genuine falsifiable content, and it needs no
 new physics to state.
+
+---
+
+## Post-R59–R66 corrections to orchestrator sections (2026-07-30, applied; each verdict authoritative over the earlier draft above it)
+
+1. **A0 (the hinge): the entropy argument is WITHDRAWN** (R66). Its
+premise was a false dichotomy — Hamiltonian dynamics constrains
+trajectories, not instantaneous states, and has entropy by
+coarse-graining at any bandwidth. What replaces it is an exact
+theorem: the band IS a macro-variable set (syndrome map =
+coarse-graining, fibre = macrostate, log₂|fibre| = Boltzmann entropy,
+Λ_max = largest multiplicity) — the model is a JAYNES INSTANCE WITH A
+FORCED MACRO SET, which is precisely why the argument could not
+discriminate. A0's real hinge is the FORCING of the macro set; it has
+zero elementary evidence and one live test (no arbitrarily-high-order
+global conservation laws — registered as B6).
+2. **The axioms are FOUR data, not five** (R60): A3 derivable from A1;
+A4 canonical up to Galois; C2 demoted to instance selection. The set
+is consistent (closing G9's loud branch) and PROVABLY insufficient:
+every axiom is finite/algebraic while harith needs an archimedean
+input (R44) — the missing datum's TYPE is named.
+3. **The critical-dimension section is halved** (R65): σ = k mod 8 for
+rank k, our domain has rank 1 — the crystal OWNS Milgram's arithmetic
+and SITS AT THE WRONG RESIDUE for the string anomaly class. Kinship,
+not possession; the "owns the mechanism" phrasing is retired.
+4. **Wormhole section quantifier fixed** (R63): the band has rows at
+every depth; causality is protected by one-slice-ness plus
+p_r(fold M) = p_{2r}(M), not by shell-preservation.
+5. **Nine arguments post-audit** (R64): argument 1's uniqueness is
+PER-INSTANCE; argument 7 is WITHDRAWN; the token claim's cited
+empirical rows audit to zero. The lead argument survives in its
+per-instance form.
+6. **Sliver corrections** (R61): C(128,64) = 2·C(127,64) makes R12's
+slack and the equator sum ONE rational (28.4147043591…); and
+sliver_bits(B) = ½ + ½log₂B + ½log₂π — the "inductive constant 4"
+and "Gaussian π" are the two summands of one closed form.
+7. **Landauer correction** (reasoner's self-correction of R52.3): the
+cost is unconditionally n/log₂p, equal to q only at zero-slack
+instances. H2's statement inherits the general form.
+8. **New hygiene rules adopted**: ζ₈ has ORDER 8 — check the order
+before pairing it with two-valued objects (two prior incidents);
+close reciprocity seeds as renames of p ≡ 1 mod n on sight; vary the
+least-pinned input by one unit before pricing any coincidence.
+9. **The one structural gain of the arc** (R59): the fold IS linear
+symplectic reduction by ℤ/2 — moment map = frequency parity, μ⁻¹(0) =
+the kept sector, "a reduction cannot keep anything off the zero level
+set" subsuming four separate earlier results; the crystal's stabilizer
+group is a LAGRANGIAN, with D·B = n being the Lagrangian condition.
