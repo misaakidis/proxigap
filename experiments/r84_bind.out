@@ -1,1 +1,27 @@
 === binding sub-family: alpha by c_fold-weight class, and min genuine rows ===
+ q=2 t=6:
+   wt= 0 : alpha=0.58  min_genuine=0  counts 97:161488 193:75808 257:72368 353:67392 449:65264
+   wt= 2 : alpha=2.47  min_genuine=2  counts 97:192640 193:61888 257:157248 353:8768 449:3776
+   wt= 4 : alpha=1.77  min_genuine=1  counts 97:5843168 193:1322976 257:1177216 353:523456 449:379584
+   wt= 6 : alpha=2.18  min_genuine=2  counts 97:16396128 193:4093440 257:1799680 353:1375392 449:498400
+   wt= 8 : alpha=1.93  min_genuine=1  counts 97:15665376 193:4040000 257:2103552 353:1229312 449:841760
+   wt=10 : alpha=2.01  min_genuine=2  counts 97:4852896 193:1212192 257:764768 353:352768 449:224864
+   wt=12 : alpha=1.97  min_genuine=1  counts 97:365568 193:94144 257:56960 353:30848 449:16768
+
+ q=3 t=6:
+   wt= 0 : alpha=0.64  min_genuine=0  counts 97:22512 193:8112 257:12352 353:7968 449:7872
+   wt= 2 : alpha=2.15  min_genuine=3  counts 97:224 193:32 257:32
+   wt= 4 : alpha=3.92  min_genuine=2  counts 97:44928 193:9792 257:6080 353:896 449:64
+   wt= 6 : alpha=3.15  min_genuine=3  counts 97:170656 193:10656 257:2592 353:1952 449:1664
+   wt= 8 : alpha=2.97  min_genuine=2  counts 97:123200 193:12352 257:6560 353:2880 449:1152
+   wt=10 : alpha=3.91  min_genuine=3  counts 97:59776 193:11104 257:1600 353:416 449:192
+   wt=12 : alpha=2.38  min_genuine=2  counts 97:3872 193:96 257:352 353:128 449:64
+
+ q=4 t=6:
+   wt= 0 : alpha=n/a  min_genuine=1  counts 97:768
+   wt= 2 : alpha=n/a  min_genuine=4  counts 97:32
+   wt= 4 : alpha=n/a  min_genuine=3  counts 97:64
+   wt= 6 : alpha=4.84  min_genuine=3  counts 97:896 193:32
+   wt= 8 : alpha=2.18  min_genuine=2  counts 97:1120 193:704 353:64
+   wt=10 : alpha=n/a  min_genuine=4  counts 97:384
+
