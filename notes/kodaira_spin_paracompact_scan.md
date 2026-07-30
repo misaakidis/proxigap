@@ -25,6 +25,28 @@ flags are the scanner's, unadjudicated.
   hypotheses as recalled by the orchestrator (W₂-lifting + dim < p) are
   from memory, correctly flagged as unverified-this-round.
 - (d) Frobenius splitting: absent from the page.
+- (c′) UPDATE (2026-07-30, user-supplied quote from the same page's
+  "algebraic case" section — partially closes the KEY GAP): the D-I
+  MECHANISM is now sourced: "Their proof is based on showing that the
+  Hodge–de Rham spectral sequence for algebraic de Rham cohomology
+  degenerates in degree 1. This is shown by lifting a corresponding
+  more specific result from characteristic p > 0 — the
+  positive-characteristic result does not hold without limitations but
+  can be lifted to provide the full result." Also sourced: the
+  algebraic Kodaira–Akizuki–Nakano statement (H^q(X, L⊗Ω^p) = 0 for
+  p+q > d, char 0, L ample), and the counterexample landscape beyond
+  Raynaud (Sommese 1986 non-log-canonical; Lauritzen–Rao 1997
+  non-reduced stabilizers). The precise numerical hypotheses
+  (W₂-lifting, dim < p) remain unquoted — still cite D-I 1987 for
+  those. DIRECTION-OF-TRAVEL observation for the reasoner: D-I is a
+  successful FINITE-PLACE → CHARACTERISTIC-ZERO transfer (prove a
+  limited char-p statement, lift to the full char-0 theorem) — the
+  reverse direction of every failed route in our corpus (place-2 →
+  place-∞, forbidden by R44). Consistency with the R90 kill: what D-I
+  transfers is E1-DEGENERATION — a rank/dimension statement, SPECTRAL
+  in the R93 triage — so the successful transfer lives entirely on the
+  side R93 proved cannot reach our conic statement. The one known
+  finite→global success is spectral; the conic wall stands.
 
 ## 2. Spin structure
 
