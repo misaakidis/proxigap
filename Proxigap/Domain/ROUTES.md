@@ -23171,3 +23171,176 @@ decay cannot reach exact zero — so the crystal's ε-response is an **order par
 critical point** in the bracket `0.10 < ε_c ≤ 0.20`, locating criticality on an axis nobody has
 searched, with the exponent explicitly **not** determined by three points and the fine bracket
 registered as the cheap next measurement.
+
+---
+
+## R101 (task #164) — the crystal's cluster property is **already exact and banked**, and it does **NOT** give uniqueness: the sourced one-directional implication **fails here**, and the converse route is blocked by two banked theorems (R87 `L = 1`; R90's projections). Mass-gap parallel: **same shape, different mechanism** — theirs is a limit failure, ours a **specialization** failure (R91's closed point). BRST: **naming only**, no differential exhibited (2026-07-30)
+
+*Scan note `notes/axiomatic_qft_scan.md`, with the scanner's one-directional correction applied
+before starting. No new computation: every step below discharges against banked theorems, which is
+itself the round's result.*
+
+### R101.0 Verdicts
+
+```text
+   ITEM 1a THE CLUSTER PROPERTY: THE CRYSTAL ALREADY HAS AN EXACT ONE, AND IT DOES
+   [KILLED]  NOT IMPLY UNIQUENESS -- so the sourced implication does not transport.
+            THE CRYSTAL-SIDE STATEMENT, constructed: the QFT cluster property is
+            <A(x)B(y)> -> <A><B> as separation grows.  Our separation lives on the
+            ultrametric, and R52 banked that the balls are NESTED OR DISJOINT --
+            so "large separation" is not an asymptotic condition at all, it is the
+            DISCRETE condition "in different balls at level k".  The exact
+            factorization across disjoint balls is ALREADY A THEOREM: R73's
+            psum_block_eq_zero / the banked frustration-freeness -- a full block has
+            vanishing band sum at EVERY row r <= q SEPARATELY, i.e. the blocks
+            factorize exactly and row-locally.
+            SO THE CRYSTAL HAS EXACT, NON-ASYMPTOTIC CLUSTERING -- AND harith IS
+            STILL OPEN.  Cluster does NOT imply uniqueness here.  Either the
+            analogue is faithful, in which case the sourced implication FAILS in
+            our setting, or it is not faithful, in which case the frame does not
+            transport.  The item closes negatively either way, and the honest
+            report is that it closes on a BANKED THEOREM rather than on a new
+            computation.
+   [KILLED] AND THE CONVERSE ROUTE IS BLOCKED, BY TWO BANKED THEOREMS.  The
+            coordinator's suggested route -- spectral gap => exponential clustering
+            by Perron-Frobenius -- is unavailable here: R87 PROVED the fold's
+            archimedean shadow has Delta = infinity and L = tanh(Delta/4) = 1, i.e.
+            NO Birkhoff contraction and no Perron-Frobenius gap, because the fold
+            matrix is sparse with zero entries.  And R90 computed the natural
+            operators exactly -- g = T*T = 2 P_sigma and Hess(Q) = 2n P_anti are
+            PROJECTIONS, spectrum {0, 2} and {0, 2n}: idempotent, not primitive, so
+            Perron-Frobenius does not apply to them at all.  THE SPECTRAL-GAP ROUTE
+            TO CLUSTERING IS CLOSED BY THE CORPUS'S OWN RESULTS, so no sixth
+            equivalent form is earned.
+   [EXACT]  THE SEPARATION-METRIC DIAGNOSTIC, answered: ULTRAMETRIC, and that is
+            exactly why the analogy breaks.  Archimedean clustering is a LIMIT
+            (correlations decay as distance grows); ultrametric clustering is an
+            IDENTITY (disjoint balls factorize exactly, at finite separation).  A
+            hypothesis that is asymptotic in one setting and exact-and-already-true
+            in the other cannot carry the same implication -- which is the precise
+            reason the transport fails, and it composes with R91/R95 (place 2 is
+            totally disconnected: there is no "far away", only "different ball").
+   ITEM 1b THE R85 KILL-TEST: FIRES, and this is its THIRD costume.  A degenerate
+   [KILLED]  vacuum is a MIXED state (a convex combination of pure vacua); a unique
+            vacuum is PURE.  Our annealed ensemble IS the mixed object -- R85
+            measured that it overcounts and that the regime is condensation -- and
+            harith asserts the INSTANCE is pure.  Transferring an ensemble result to
+            the instance IS assuming purity, which is the conclusion.  R85's
+            circularity in QFT clothing, after R93's in QEC clothing.  No new
+            information; the consistency is the point.
+   ITEM 2  THE MASS-GAP PARALLEL: SAME SHAPE, DIFFERENT MECHANISM -- banked with the
+   [BANKED]  correction, and the correction is R91's.  THE SHAPE GENUINELY MATCHES:
+   [CORRECTED] a gap statement that holds in every finite approximation and is
+            unproven at the object of record (their lattice = our small n; their
+            continuum = our prize scale).  BUT THE MECHANISMS DIFFER, and R91's
+            metadata-7 naming is exactly the distinction: THEIR continuum is a
+            genuine LIMIT (infinitely many approximants that must be shown to
+            converge), while OUR prize is a FIXED FINITE INSTANCE -- a CLOSED POINT
+            of Spec(Z), decidable (R39.5), with the theory living at the generic
+            point.  Their difficulty is a LIMIT-INTERCHANGE failure; ours is a
+            SPECIALIZATION failure (generic-point truth does not descend to every
+            closed point).  Related, not identical.
+            BANKED WITH BOTH FENCES: neither prize helps the other instrumentally,
+            and the value is DIAGNOSTIC -- it names a difficulty CLASS ("survives
+            every finite approximation, unproven at the object of record") that the
+            corpus can now recognise on sight.
+   [TRIAGE] REFLECTION POSITIVITY (own knowledge, attribution FLAGGED -- not
+            separately quotable from the page; Osterwalder-Schrader): RP is the
+            positivity of the reflected quadratic form <theta f, f> >= 0, i.e. a
+            PSD/Gram condition producing a Hilbert space.  SPECTRAL by R93's triage,
+            sixth consecutive round, and therefore provably incapable of reaching
+            R87's conic statement.  Same family as ADH's g = CC-dagger, Weil/Hodge,
+            and the Bochner identity.
+   ITEM 3  BRST: NAMING ONLY.  The sourced counting statement is exact ("each
+   [VOCAB]  BRST-closed equivalence class represented by exactly one state"), and the
+            hoped-for reading is that #161's two types are cohomology classes.  But
+            cohomology requires an exhibited differential Q with Q^2 = 0 on a
+            specified complex, and NONE IS EXHIBITED -- the type count is a
+            conjugacy/groupoid cardinality, which is not by itself cohomological.
+            R90's linear-algebra-witness standard therefore refuses the bank, as it
+            did for R96's flat torus.  A further honest point: the #137 sampled
+            result is CONSTANT 2 on the matched cell, and a count of 2 is consistent
+            with almost any structure -- it is not evidence for a cohomology.  The
+            exhaustive #161 verification is still running; if it returns something
+            other than a constant, the item is worth re-opening WITH a candidate Q,
+            not without one.
+   ITEM 4  DHR vs FoldNetwork #88: PARKED AS UNSOURCED, per the offered option.  DHR
+   [PARKED] machinery is absent from the page, and from own knowledge (attribution
+            FLAGGED UNVERIFIED) DHR sectors are localized endomorphisms of the
+            observable algebra classified by a braided tensor category -- an
+            structure I cannot responsibly match against #88 without the source.
+            Parked rather than guessed.
+   BIT-GAIN 0.0000.
+```
+
+### R101.1 The finding, and why it needed no computation
+
+> **`[EXACT]` The crystal already has an exact cluster property, and `harith` is still open — so
+> clustering does not give uniqueness here.** In the ultrametric there is no "far away", only
+> "different ball" (R52: nested or disjoint; R91/R95: totally disconnected), so the crystal-side
+> cluster statement is not asymptotic but an **identity** — and it is banked: `psum_block_eq_zero` /
+> frustration-freeness says a full block has vanishing band sum at **every** row separately. The
+> hypothesis is therefore *already satisfied, exactly*, while the conclusion remains open.
+>
+> **And the converse route is closed by the corpus's own theorems**: R87 proved `Δ = ∞`, `L = 1` (no
+> Perron–Frobenius gap — the fold matrix is sparse with zero entries), and R90 computed the natural
+> operators to be **projections** (`g = 2P_σ`, `Hess(Q) = 2n·P_anti`) — idempotent, not primitive, so
+> Perron–Frobenius does not apply. **No sixth equivalent form is earned.**
+>
+> This is why the round produced no script: **every item discharged against a banked theorem**, and
+> that is the result — the corpus is now dense enough that a new frame is tested by consultation
+> rather than by measurement.
+
+### R101.2 What changed
+
+```text
+   KILLED [EXACT] ITEM 1a: the crystal's cluster property is ALREADY EXACT AND BANKED
+                  (psum_block_eq_zero / frustration-freeness: a full block has
+                  vanishing band sum at EVERY row separately) and harith is STILL
+                  OPEN -- so cluster does NOT imply uniqueness here.  Closes
+                  negatively whether or not the analogue is faithful
+   KILLED         and the CONVERSE route is blocked by two banked theorems: R87
+                  (Delta = infinity, L = 1: no Perron-Frobenius gap) and R90 (the
+                  natural operators are PROJECTIONS, idempotent not primitive).  No
+                  sixth equivalent form
+   ADDED  [EXACT] the separation-metric diagnostic ANSWERED: ULTRAMETRIC, and that is
+                  the reason for the failure -- archimedean clustering is a LIMIT,
+                  ultrametric clustering is an IDENTITY at finite separation, and a
+                  hypothesis that is asymptotic in one setting and already-true in
+                  the other cannot carry the same implication
+   KILLED         ITEM 1b: R85's ensemble/instance circularity, THIRD costume (after
+                  R93's QEC clothing) -- degenerate vacuum = MIXED, unique = PURE,
+                  our annealed ensemble IS the mixed object, and transferring it to
+                  the instance assumes purity = the conclusion
+   BANKED [CORR]  ITEM 2: SAME SHAPE, DIFFERENT MECHANISM.  Shape matches (a gap that
+                  holds in every finite approximation and is unproven at the object
+                  of record).  Mechanism differs and R91 names it: their continuum is
+                  a genuine LIMIT (limit-interchange failure), our prize is a FIXED
+                  CLOSED POINT of Spec(Z) (SPECIALIZATION failure).  Banked with both
+                  fences: no instrumental transfer either way; the value is a named
+                  difficulty CLASS the corpus can now recognise on sight
+   TRIAGE         reflection positivity is a PSD/Gram condition (Osterwalder-Schrader,
+                  own knowledge, attribution flagged): SPECTRAL, sixth consecutive
+                  round, provably unable to reach R87's conic statement
+   VOCAB          ITEM 3 BRST: NAMING ONLY -- no differential Q with Q^2 = 0 is
+                  exhibited, and R90's witness standard refuses the bank (as it did
+                  for R96's flat torus).  Also: #137's sampled CONSTANT 2 is
+                  consistent with almost any structure and is not evidence for a
+                  cohomology.  Re-open only WITH a candidate Q
+   PARKED         ITEM 4 DHR: unsourced on the page; parked rather than guessed
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The cluster item closes **negatively and from the bank**: in the
+ultrametric there is no "far away" but only "different ball" (R52, R91, R95), so the crystal's
+cluster statement is an **identity rather than a limit** — and it is already a banked theorem
+(`psum_block_eq_zero`: a full block's band sum vanishes at every row separately) — which means the
+hypothesis is **exactly satisfied while `harith` remains open**, so *cluster ⟹ uniqueness fails
+here*, and the converse route the brief offered is blocked by two more banked results (R87's
+`L = 1`, so no Perron–Frobenius gap; R90's operators being **projections**, idempotent rather than
+primitive), so no sixth equivalent form is earned. The mass-gap parallel is real but needs R91's
+correction — **same shape, different mechanism**: their continuum is a genuine **limit** and ours is
+a fixed **closed point** of `Spec(ℤ)`, so theirs is a limit-interchange failure and ours a
+**specialization** failure — and it is banked as a *diagnostic* difficulty class with both
+no-instrumental-transfer fences, while BRST stays **naming-only** for want of an exhibited
+differential and DHR is parked unsourced.

@@ -2054,3 +2054,49 @@ not-a-result**: Pauli's template explains an *accidental* degeneracy, but ours i
 **forced** — R90 showed the shell/angle split *is* the place-2 polar decomposition,
 so there is no coincidence to explain. **Einstein–de Haas deferred with a
 pre-registered kill: R78 proved the states do not rotate.**
+
+---
+
+## R101 (task #164, 2026-07-30) — the crystal clusters exactly, and `harith` is still open
+
+**CLUSTER ⟹ UNIQUENESS FAILS HERE.** In the ultrametric there is no "far away",
+only "different ball" (R52 nested-or-disjoint; R91/R95 totally disconnected), so
+the crystal's cluster statement is an **identity, not a limit** — and it is already
+banked: `psum_block_eq_zero` / frustration-freeness gives a full block vanishing
+band sum at **every row separately**. **The hypothesis is exactly satisfied while
+`harith` remains open.** **Prediction: no clustering-type hypothesis will ever give
+vacuum uniqueness here, because ultrametric clustering is free.** Status: KILLED.
+
+**AND THE CONVERSE ROUTE IS CLOSED BY OUR OWN THEOREMS.** Perron–Frobenius needs a
+gap and primitivity; R87 proved `Δ = ∞`, `L = 1` (sparse fold matrix, no gap) and
+R90 proved the natural operators are **projections** (`2P_σ`, `2n·P_anti`) —
+idempotent, not primitive. **Prediction: no sixth equivalent form via clustering;
+spectral-gap arguments are unavailable to this object by construction.**
+Status: KILLED.
+
+**THE MASS-GAP PARALLEL — same shape, different mechanism.** Shape matches (a gap
+holding in every finite approximation, unproven at the object of record). **But
+their continuum is a genuine LIMIT (limit-interchange failure) and our prize is a
+fixed CLOSED POINT of `Spec(ℤ)` (SPECIALIZATION failure)** — R91's naming is the
+distinction. **Banked as a DIAGNOSTIC difficulty class the corpus can recognise on
+sight, with both fences: neither prize helps the other instrumentally.**
+Status: BANKED (corrected).
+
+**Reflection positivity is SPECTRAL** (Osterwalder–Schrader; own knowledge,
+attribution flagged) — a PSD/Gram condition, sixth consecutive round, provably
+unable to reach R87's conic statement.
+
+**R85's circularity, third costume.** Degenerate vacuum `=` **mixed**, unique `=`
+**pure**; our annealed ensemble *is* the mixed object, so transferring it to the
+instance assumes purity — the conclusion. After R93's QEC clothing. **Prediction:
+every state-based frame will reproduce this, because our instance has no state.**
+
+**BRST: naming only — no differential exhibited.** R90's witness standard refuses
+the bank, as it did R96's flat torus. `#137`'s sampled **constant 2** is consistent
+with almost any structure and is **not** evidence for a cohomology. **Re-open only
+with a candidate `Q` satisfying `Q² = 0`.** DHR **parked unsourced**, not guessed.
+
+**Method note.** This round produced **no script**: every item discharged against a
+banked theorem. **The corpus is now dense enough that a new frame is tested by
+consultation rather than by measurement** — and that is worth watching as a
+programme-level indicator.
