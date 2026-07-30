@@ -76,6 +76,7 @@ mindmap
     domain
       (unclustered)
         ▧ HEIGHT.FAMILY.IS.DIRECTION.WRONG.AND.THE.ESTIMATE.IS.ATTAINED
+        ▧ PLACE.2.EVALUATES.EXACTLY.THE.BAND.IS.A.CONDITION.NOT.A.RULE
     foundation
       G1-G4
         ▨! NEG.G3.RESIDUAL
@@ -259,7 +260,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| (unclustered) | `HEIGHT.FAMILY.IS.DIRECTION.WRONG.AND.THE.ESTIMATE.IS.ATTAINED` | `Proxigap/Domain/ROUTES.md` | — |
+| (unclustered) | `HEIGHT.FAMILY.IS.DIRECTION.WRONG.AND.THE.ESTIMATE.IS.ATTAINED`, `PLACE.2.EVALUATES.EXACTLY.THE.BAND.IS.A.CONDITION.NOT.A.RULE` | `Proxigap/Domain/ROUTES.md` | — |
 
 ### foundation
 

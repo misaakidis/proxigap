@@ -15862,3 +15862,264 @@ Gaussian-versus-worst-case refinement is available, because Γ is an average and
 supremum whose extremiser is now exhibited.** After R67 retired the symplectic frame and R68 caps
 the archimedean-estimate branch, **R44's two admissible instruments have become one: exact global
 evaluation.**
+
+---
+
+## R69 (task #120) — exact global evaluation, R44's last admissible instrument: the place 2 DOES evaluate exactly (`v₂(sepRes) = a·φ(n) + ord_{(X+1)}(c_fold mod 2)`, an exact strengthening of `NormBound`'s criterion), it buys **2.0000 bits on R68's own extremizer** where every estimate is capped at `0.2180` — but the near-flip family defeats it in the worst case (`0.0000`), the archimedean branch does **not** evaluate even for Rudin–Shapiro, and the structural reason is named: **every closed form evaluates a RULE, and the band is a CONDITION** (2026-07-30)
+
+*References fetched first: Wikipedia "Stickelberger's theorem" and "Jacobi sum"; Stickelberger's
+congruence via search (`ord_p G_k(q) = σ_p(k)/(p−1)`, verbatim). Arithmetic in
+`experiments/r69_exact_evaluation.py` — all identities exact (Bareiss determinants over `ℤ`, no
+floats in any identity). **Bit-gain toward `harith`: 0.0000 worst-case, 2.0000 on the extremizer
+class** — the first instrument in the program to beat R68's archimedean cap at all.*
+
+### R69.0 Verdicts
+
+```text
+  item                                tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  the place-2 exact evaluation        [THM]         NEW: v_2(sepRes n f) = a*phi(n) +
+                                                    ord_{(X+1)}(g mod 2), where
+                                                    f mod Phi_n = 2^a g.  49/49 exact
+                                                    agreement at n = 8..64.  Since p is
+                                                    ODD this is an exact STRENGTHENING of
+                                                    NormBound: the criterion is on the ODD
+                                                    PART of sepRes
+  full-support +-1 polynomials        [THM]         every D in {-1,1}^h is (X+1)^{h-1}
+                                                    mod 2, so v_2(sepRes) = phi(n) - 1
+                                                    EXACTLY -- an identity, not a property
+                                                    of any particular family
+  R68's extremizer, exact-evaluated   [EXACT]       c = (1 - X^{n/2})D gives
+                                                    c mod Phi_n = 2D exactly, so
+                                                    v_2 = 2 phi(n) - 1 and the odd part is
+                                                    2.1957 bits under the bound at h = 128
+                                                    (1.0000 flip + 1.0000 full-support +
+                                                    0.1957 archimedean).  R68's cap on
+                                                    every ESTIMATE is 0.2180 -- exact
+                                                    evaluation beats it by 10x
+  the anti-correlation                [EXACT]       ONE object c_fold controls both places:
+                                                    archimedean bound attained iff
+                                                    c_fold = 0; place-2 gain >= 1 bit iff
+                                                    c_fold = 0 mod 2.  The estimate's worst
+                                                    case sits inside the valuation's best
+  -> and its defeat                    KILLED        NEAR-flips separate them: ||c_fold||^2
+                                                    = 2 keeps the archimedean cost at the
+                                                    bound while c_fold mod 2 = X^a + X^b has
+                                                    ord = 2^{v_2(b-a)} = 1 for ODD offset.
+                                                    WORST-CASE GAIN 0.0000
+  the archimedean branch              MEASURED,     NO closed form even for Rudin-Shapiro --
+                                      NEGATIVE      the 2-automatic, Golay-identity-obeying
+                                                    best case.  Odd parts of N(P_k):
+                                                    1, 1, 17, 13217, 2113*8476663297, then
+                                                    36- and 89-digit primes.  No pattern
+  the Golay identity                  [EXACT]       P P~ + Q Q~ = 2h verified as a
+                                                    polynomial identity in Z[X]/(X^h+1),
+                                                    k = 1..6 -- but it relates N(P) to
+                                                    N(2h - Q Q~): an equation in two
+                                                    unknowns, not an evaluation
+  THE STRUCTURAL GAP                  [EXACT]       every closed form in the family
+                                                    (Gauss, Jacobi, coset, Stickelberger)
+                                                    evaluates an object given by a RULE;
+                                                    harith's object is given by a
+                                                    CONDITION (q vanishings mod p), and a
+                                                    condition has no evaluation until it is
+                                                    solved -- which IS harith
+```
+
+### R69.1 The place 2 evaluates exactly, and it strengthens the machine-checked criterion
+
+Three standard facts, composed: `2` is **totally ramified** in `ℚ(ζ_n)` for `n = 2^v`
+(`(2) = (1−ζ)^{φ(n)}`, one prime, Galois-stable); hence `v₂(N(x)) = v_{(1−ζ)}(x)` for every `x`;
+and `Φ_n = X^{n/2}+1 ≡ (X+1)^{φ(n)}` over `𝔽₂`. Writing `f mod Φ_n = 2^a·g` with `g ≢ 0 (mod 2)`:
+
+```text
+      v_2(sepRes n f)  =  a * phi(n)  +  ord_{(X+1)}(g mod 2)
+```
+
+> **`[THM]` Verified against exact Bareiss resultants: **49/49 agreement** at `n = 8, 16, 32, 64`,
+> on ordinary disjoint pairs and on antipodal flips. And because **`p` is odd**, the entire 2-part
+> is invisible to `p^{q/2} ∣ sepRes`, so `NormBound`'s criterion sharpens **exactly**:
+>
+> ```text
+>    OLD  |sepRes n f|                      <  p^{q/2}   =>   band-vanishing impossible
+>    NEW  |sepRes n f| / 2^{v_2(sepRes)}    <  p^{q/2}   =>   band-vanishing impossible
+> ```
+>
+> with `v₂` given in closed form by the formula above — a **combinatorial** quantity of the folded
+> support, no estimate involved. This is an exact global evaluation in R44's admissible second
+> class, it is Lean-ready (a few dozen lines: ramification + reduction mod 2), and it is the first
+> refinement of that criterion since R37.
+>
+> **And it is available for one identifiable reason: mod 2 the SIGNS DIE.** `f_D = 1_M − 1_{M'}`
+> reduces to the indicator of its **support** — a purely combinatorial object. Archimedeanly the
+> signs are everything (they are what makes the cancellation), which is exactly why §R69.4 finds no
+> closed form there.
+
+### R69.2 Full-support `±1` polynomials, and the extremizer priced against its own cap
+
+> **`[THM]` Every `D ∈ {−1,1}^h` satisfies `D ≡ 1 + X + ⋯ + X^{h−1} = (X^h+1)/(X+1) = (X+1)^{h−1}`
+> mod 2, so `v₂(sepRes) = h − 1 = φ(2h) − 1` **exactly, for every one of them** — an identity about
+> the class, not a property of a family.** Confirmed by exact resultant on Rudin–Shapiro,
+> `k = 1..7`: `v₂ = 1, 3, 7, 15, 31, 63, 127`.
+
+Now R68's extremizer `c = (1 − X^{n/2})·D`. Since `ζ^{n/2} = −1` on the primitive rows,
+`c mod Φ_n = 2D` **exactly** (asserted in the script), so `sepRes n c = 2^{φ(n)}·N(D(ζ))` and
+`v₂ = φ(n) + (h−1) = 2φ(n) − 1`:
+
+```text
+   k   h     log2|sepRes|/phi   v_2/phi   log2(ODD part)/phi   ledger bound   GAIN
+   4   16         2.79313       1.93750         0.85563           3.00000     2.1444
+   5   32         3.34456       1.96875         1.37581           3.50000     2.1242
+   6   64         3.80604       1.98438         1.82167           4.00000     2.1783
+   7  128         4.29646       1.99219         2.30427           4.50000     2.1957
+```
+
+> **`[EXACT — the round's proof of concept]` Exact evaluation separates R68's extremizer from the
+> ledger bound by `2.1957` bits, where **R68 proved that every archimedean ESTIMATE is capped at
+> `0.2180` bits**. A factor `10` past the estimate barrier, on the very object built to saturate
+> it.** The decomposition is clean and two of its three terms are exact and unconditional on the
+> class:
+>
+> ```text
+>    1.0000  the flip's factor 2      (c mod Phi_n = 2D)              EXACT
+>    1.0000  the full-support 2-part  (v_2 = phi(n) - 1, R69.2)       EXACT
+>    0.1957  the archimedean slack RS actually has                    measured
+> ```
+>
+> **This is what the route looked like when it worked**: not a better inequality, an identity.
+
+### R69.3 One object controls both places — and the near-flip family separates them
+
+```text
+   ARCHIMEDEAN (R68) :  mean_{m odd}|c^(m)|^2 = 4t - ||c_fold||_2^2
+                        -> the bound is ATTAINED iff  c_fold = 0        (antipodal flip)
+   PLACE 2  (R69.1)  :  v_2(sepRes) = a*phi(n) + ord_{(X+1)}(c_fold mod 2)
+                        -> a >= 1, i.e. a FULL bit, iff  c_fold = 0 mod 2
+```
+
+> **`[EXACT]` `c_fold` is `f mod Φ_n` up to sign, so the same object governs both places, and it
+> governs them in **opposite** directions: the configurations that saturate the archimedean bound
+> are exactly the ones that hand back a full bit at the place 2. **The estimate's worst case lies
+> inside the valuation's best case.** That is a genuinely new structural fact about the audit, and
+> the first time the program's two places have been seen to trade.
+
+**And it is why the round does not close.** The anti-correlation is not uniform:
+
+```text
+   near-flip: break ONE antipodal pair.  ||c_fold||^2 = 2, so the archimedean cost stays at
+   1 + 1/2 log2 t - O(1/t) -- while c_fold mod 2 = X^a + X^b and
+        ord_{(X+1)}(X^a + X^b) = 2^{v_2(b-a)}       (verified: 1, 2, 1, 4, 8, 16)
+   An adversary chooses the offset ODD  ->  ord = 1  ->  place-2 gain 1/phi(n) = 0.0000 bits.
+```
+
+> **`[KILLED]` **Worst-case gain of the exact place-2 evaluation: `0.0000` bits.** The wall stands
+> at `14.9943`. What changed is structural rather than numerical: **it is no longer the same
+> configurations that bind at both places**, and the separating family is explicit and thin (one
+> broken pair at an odd offset). Anyone who closes that gap — a lower bound on
+> `ord_{(X+1)}(c_fold mod 2)` for band-constrained `c` — converts this into up to `2.0000` bits.
+> **Recorded as the sharpest available successor question**, and note its type: it is a question
+> about the place 2, so by R44 it cannot suffice alone — consistent with the `0.0000`, which the
+> arithmetic produced independently of the prohibition.
+
+### R69.4 The archimedean branch does not evaluate, tested on the best object there is
+
+If any family had a closed-form resultant it would be Rudin–Shapiro: 2-automatic, built by a
+transfer-matrix recursion with `det = −2ζ^{2^j}`, and obeying the Golay identity. The odd parts of
+`N(P_k(ζ_{2h}))`, exactly:
+
+```text
+   k=1,2 : 1 , 1        k=3 : 17        k=4 : 13217        k=5 : 2113 * 8476663297
+   k=6   : 124756778198061773175594079177782401                        (36 digits, prime)
+   k=7   : 6133141392854637024586862544063393219933931362795446457607925097519978993636777878400844 9
+```
+
+And the Golay identity **is** exact — verified as a polynomial identity in `ℤ[X]/(X^h+1)` for
+`k = 1..6`: `P·P̃ + Q·Q̃ = 2h + 0` where `~` is `X ↦ X^{−1}`.
+
+> **`[MEASURED, NEGATIVE]` **The place-2 part evaluates in closed form and the odd part does not**:
+> a sequence of large primes and semiprimes with no pattern, growing like `2^{2.3h}`. The Golay
+> identity does not rescue it — it relates `N(P)` to `N(2h − Q·Q̃)`, an **equation in two unknowns**,
+> not an evaluation. (Consistent with the literature: Erdélyi's 2014 paper exists precisely because
+> *"not even nontrivial lower bounds for the Mahler measure of the Rudin–Shapiro polynomials have
+> been known before"* — verbatim.) **If the most structured admissible object in the program has no
+> archimedean closed form, the archimedean branch of exact evaluation has no witness.**
+
+### R69.5 Which families evaluate — and the structural gap, stated once
+
+```text
+   family                                object        status          witness
+   monomial / quadratic phase x -> x^2   Gauss sum     CLOSED FORM     gauss_two_pow_closed:
+                                                                       zeta^{k-1}S(2^k) = (1+zeta^2)^k
+   product of two characters             Jacobi sum    CLOSED FORM     J = g(chi)g(psi)/g(chi psi),
+                                                                       |J| = sqrt p  (verbatim)
+   coset indicator 1_{mu_d}              geometric     CLOSED FORM     0 off d | r, else d
+   VALUATION of a Gauss sum              Stickelberger CLOSED FORM     ord_p G_k(q) =
+                                                                       sigma_p(k)/(p-1) (verbatim)
+   full-support +-1 (2-automatic)        RS / Golay    PLACE 2 ONLY    v_2 = phi(n) - 1 (R69.2)
+   band-constrained f_D                  harith        NOT A RULE      q vanishings mod p
+```
+
+> **`[EXACT]` **Every closed form in the family evaluates an object given by an explicit RULE — a
+> character, a coset, an automaton. `harith`'s object is given by an implicit CONDITION, and a
+> condition has no evaluation until it is solved.** So "the analogous closed form for
+> band-constrained `sepRes`" (SYNTHESIS §14 A1.2) is not a technique waiting to be applied: it
+> **presupposes the classification of the band's solution set**, which is `harith`. That is the
+> honest shape of route #2, and it explains why R41.4 could name the desideratum without supplying
+> it: a mirror statement needs both sides, and our A-side is the unknown.
+>
+> **What survives is the asset of the round:** the place-2 evaluation needs **no rule**, because mod
+> 2 the object degenerates to its support. Stickelberger's genre — a *valuation*-side exact theorem
+> — is therefore the one member of the exact-evaluation family that is actually available here, and
+> `Multiplicity15` is where it belongs.
+
+### R69.6 What changed
+
+```text
+   ADDED  [THM]   v_2(sepRes n f) = a*phi(n) + ord_{(X+1)}(g mod 2), f mod Phi_n = 2^a g
+                  (49/49 exact agreement, n = 8..64) -- and since p is ODD this SHARPENS
+                  NormBound's criterion exactly: the test is on the ODD PART of sepRes.
+                  Lean-ready; the first refinement of that criterion since R37
+   ADDED  [THM]   every full-support +-1 polynomial is (X+1)^{h-1} mod 2, so
+                  v_2(sepRes) = phi(n) - 1 EXACTLY for the whole class (RS: 1,3,7,...,127)
+   ADDED  [EXACT] R68's extremizer exact-evaluated: c mod Phi_n = 2D exactly, v_2 = 2phi(n)-1,
+                  and the ODD part is 2.1957 bits under the ledger bound at h = 128 --
+                  10x past R68's PROVED 0.2180-bit cap on every archimedean estimate.
+                  Decomposition 1.0000 (flip) + 1.0000 (full support) + 0.1957 (archimedean)
+   ADDED  [EXACT] THE TWO PLACES TRADE THROUGH ONE OBJECT: c_fold controls the archimedean
+                  equality case (||c_fold|| = 0) and the place-2 gain (c_fold = 0 mod 2), in
+                  OPPOSITE directions -- the estimate's worst case is the valuation's best
+   ADDED  KILLED  and the near-flip family separates them: ||c_fold||^2 = 2 with an ODD
+                  offset keeps the archimedean cost at the bound while ord_{(X+1)} = 1.
+                  WORST-CASE GAIN 0.0000; the wall stands at 14.9943
+   ADDED  [SUCCESSOR] the sharpest successor question, typed: a lower bound on
+                  ord_{(X+1)}(c_fold mod 2) for BAND-CONSTRAINED c converts this into up to
+                  2.0000 bits -- and being a place-2 question it cannot suffice alone (R44),
+                  which the measured 0.0000 confirms independently
+   ADDED  MEASURED, NEGATIVE: the archimedean branch does not evaluate even for Rudin-Shapiro
+                  (odd parts 1, 1, 17, 13217, 2113*8476663297, then 36- and 89-digit primes;
+                  no pattern), and the Golay identity P P~ + Q Q~ = 2h -- verified exactly as
+                  a polynomial identity, k = 1..6 -- is an equation in two unknowns
+   ADDED  [EXACT] THE STRUCTURAL GAP: every closed form (Gauss, Jacobi, coset, Stickelberger)
+                  evaluates a RULE; the band is a CONDITION. So route #2 presupposes the
+                  classification of the band's solution set, i.e. harith. This explains
+                  R41.4's "names the desideratum, does not supply it" -- the A-side is unknown
+   BIT-GAIN       0.0000 worst-case; 2.0000 on the extremizer class (the first instrument in
+                  the program to beat the archimedean cap at all)
+```
+
+**The finding, in one sentence.** R44's last admissible instrument turns out to be **half
+available**: at the place 2 there *is* an exact global evaluation — `v₂(sepRes) = a·φ(n) +
+ord_{(X+1)}(c_fold mod 2)`, exact, combinatorial, needing no rule because mod 2 the signs die and
+`f_D` collapses to its support indicator — and it **sharpens the machine-checked criterion to the
+odd part of `sepRes`**, which buys `2.1957` bits on R68's own extremizer, ten times past the
+`0.2180`-bit cap R68 proved binds every archimedean estimate; the two places turn out to **trade
+through one object** (`c_fold` saturates the archimedean bound exactly when it hands back a full bit
+at 2), which is the first time the program has seen its places anti-correlate; but the trade is
+defeated by an explicit thin family (break one antipodal pair at an odd offset: archimedean cost
+unchanged, place-2 gain zero), so the **worst-case gain is `0.0000` and the wall stands at
+`14.9943`** — and on the archimedean side the branch has no witness at all, since even
+Rudin–Shapiro, the most structured admissible object in the program, has resultant odd parts that
+are just large primes, its exact Golay identity being an equation in two unknowns rather than an
+evaluation. **The structural reason is now named once and for all: every closed form in this family
+evaluates an object given by a RULE, and the band is a CONDITION — so route #2 does not await a
+technique, it awaits the classification of the band's solution set, which is `harith` itself.**

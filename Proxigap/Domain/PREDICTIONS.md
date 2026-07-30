@@ -742,3 +742,56 @@ supremum whose extremiser is exhibited (flip × Rudin–Shapiro). And
 `R22.1`'s `0.4944 = ½log₂(520192/262128)` is **not** the `γ`-constant it
 sits next to: it is place-2 arithmetic. Status: CLOSED as a route,
 recorded so the constant stops being re-investigated.
+
+## Status appends (post-R69 — exact global evaluation)
+
+**`NormBound`'s criterion is sharpened, exactly, and this is a registry
+item because every future pricing must use the new form.** Since `p` is
+odd, the 2-part of `sepRes` is invisible to `p^{q/2} ∣ sepRes`, so the
+test is on the **odd part**:
+
+```text
+   |sepRes n f| / 2^{v_2(sepRes n f)}  <  p^{q/2}   =>   band-vanishing impossible
+   v_2(sepRes n f) = a*phi(n) + ord_{(X+1)}(g mod 2) ,   f mod Phi_n = 2^a g
+```
+
+exact (49/49 against Bareiss resultants, `n = 8..64`), combinatorial, and
+Lean-ready. **Prediction: every future audit of a specific configuration
+will differ from the old ledger by exactly `v₂/φ(n)` bits.** Test:
+recompute any banked `sepRes` figure both ways.
+
+**A trade between the two places, and the family that defeats it.**
+`c_fold(y) = c(y) + c(y+n/2)` governs the archimedean equality case
+(`‖c_fold‖ = 0` ⟹ the bound is attained, R68) *and* the place-2 gain
+(`c_fold ≡ 0 mod 2` ⟹ a full bit, R69) — in **opposite** directions. On
+R68's own extremizer the exact evaluation gains **`2.1957` bits**, ten
+times R68's proved `0.2180`-bit cap on every estimate. **But near-flips
+separate them** (one broken antipodal pair at an *odd* offset:
+archimedean cost unchanged, `ord_{(X+1)} = 1`), so the **worst-case gain
+is `0.0000`** and the wall stands at `14.9943`. **Successor question,
+typed and ranked: a lower bound on `ord_{(X+1)}(c_fold mod 2)` for
+band-constrained `c`** — worth up to `2.0000` bits, and by R44 it cannot
+suffice alone, which the measured `0.0000` independently confirms.
+Status: OPEN, and it is the sharpest live sub-question the program has.
+
+**The archimedean branch of exact evaluation has no witness.** Even
+Rudin–Shapiro — 2-automatic, transfer-matrix, obeying the exact Golay
+identity `P·P̃ + Q·Q̃ = 2h` (verified as a polynomial identity, `k = 1..6`)
+— has resultant odd parts `1, 1, 17, 13217, 2113·8476663297`, then 36-
+and 89-digit primes: **no pattern**. Prediction: **no closed form for the
+Mahler measure / resultant of any full-support `±1` family will appear**;
+the Golay identity is an equation in two unknowns, not an evaluation.
+Test: exhibit one. (The literature agrees — Erdélyi 2014 exists because
+not even nontrivial lower bounds were known.)
+
+**And route #2's real shape, for the completion map.** Every closed form
+in this family (Gauss, Jacobi, coset, Stickelberger) evaluates an object
+given by an explicit **rule**; `harith`'s object is given by an implicit
+**condition** (`q` vanishings mod `p`). **A condition has no evaluation
+until it is solved.** So SYNTHESIS §14 A1.2 is not a technique awaiting
+application — it presupposes the classification of the band's solution
+set, i.e. `harith`. **Prediction: no exact-evaluation route will be found
+that does not first classify the band's solutions**; the one exception is
+the place 2, which needs no rule because mod 2 the signs die and `f_D`
+degenerates to its support indicator. Status: OPEN as stated, and it
+retypes A1.2 from "missing lemma" to "presupposes the conclusion".
