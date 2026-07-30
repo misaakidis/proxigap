@@ -16612,3 +16612,255 @@ invisible to the census because all twenty-six validating cells sit at `t/D = 1`
 where the wrong law and the right law agree** — a degeneracy worth more than the formula it hides,
 since it also fixes the prize's own margin at `3.8286 = log₂(8√π)` bits rather than `4.8257`, the
 same factor 2 the DOS correction found from the other side.
+
+---
+
+## R72 (task #124) — the fermion-emergence question (G7): the pre-registered assignment **verifies exactly** (`θ_j = −1 ⟺ v₂(j) = v/2`, 512 labels at the prize, generating a **Lagrangian subgroup** of order `√n`), R50.1's kill and this result hold on **different layers** so GAPS.md's contradiction risk does **not** fire, and the toric-code/double-semion dichotomy turns out to be **`v mod 2`** — but the particle layer is **negative**: `π₁ = 0`, so the `−1` is an eigenvalue and not an exchange phase (2026-07-30)
+
+*Duties as assigned; DEEP "Three answers" item 3's derivation verified line by line. Reference
+fetched first (toric-code anyon content, verbatim below). Arithmetic in
+`experiments/r72_fermion_emergence.py` — phases handled as exact `Fraction`s `j²/(2n) mod 1`, no
+floating point in any identity. **G7 resolves SPLIT with an exact address: POSITIVE at the algebra
+layer, NEGATIVE at the particle layer.***
+
+### R72.0 Verdicts
+
+```text
+  duty                               tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  (1) verify theta_j = -1 at          [EXACT]       CONFIRMED, and sharpened to a full
+      v_2(j) = v/2                                  SHELL-INDEXED SPECTRUM: bosons for
+                                                    a >= (v+1)/2, the fermion exactly at
+                                                    a = v/2, genuine anyons (order
+                                                    2^{v+1-2a}) for a < v/2.  The anyon TYPE
+                                                    is a function of v_2(j) alone -- R36's
+                                                    Galois invariant, R70's hierarchical level
+  -> and a DICHOTOMY nobody asked for  [EXACT]       v EVEN: fermion at v/2, NO semions.
+                                                    v ODD: NO fermion, semions at (v-1)/2.
+                                                    Asserted exhaustively v = 1..14
+  -> one clause of the pre-registration CORRECTED    "the semion whose square sits at -1" is
+                                                    FALSE: q(2j) = 4q(j) so theta_{2j} =
+                                                    theta_j^4 = 1, a BOSON (as in double
+                                                    semion, s x s = 1).  Semion and fermion
+                                                    are ALTERNATIVES indexed by v mod 2
+  (2) the sigma-form / modular data    [EXACT]       (Z/n, q) is a NONDEGENERATE metric group
+                                                    (b-radical = {0}), hence a modular
+                                                    abelian anyon theory of rank n, and
+                                                    sigma = 1 is reproduced independently
+                                                    (|G| = sqrt n, arg = 2pi/8, v = 2,4,6,8)
+  -> NEW: the fermionic shell is        [EXACT]       H = <2^{v/2}> has order sqrt n, b|_H = 0
+      LAGRANGIAN                                     identically (the 512 fermions are
+                                                    MUTUALLY TRANSPARENT) while q|_H is the
+                                                    Z/2-valued u -> u^2/2.  Maximal isotropic
+                                                    for the braiding, NOT for q: a FERMIONIC
+                                                    gapped boundary, at exactly R67's sqrt n
+  (3) CRITICAL: reconcile with R50.1   NO            different layers, stated exactly: R50.1
+                                       CONTRADICTION is about the STATE VECTOR (1_M >= 0, no
+                                                    antisymmetric lift); R72 is about the
+                                                    EIGENVALUE of the metaplectic T on the
+                                                    LABEL group.  Neither implies the other,
+                                                    in either direction.  GAPS.md's flagged
+                                                    risk DOES NOT FIRE
+  (4) where does rank-n sit            [EXACT]       NEITHER reference theory: it is the
+                                                    cyclic quadratic-form theory, and the
+                                                    toric-code/double-semion dichotomy IS
+                                                    v mod 2.  At v = 1 we ARE the semion
+                                                    theory; the prize (v = 20) has the fermion
+  -> deconfined particle?               NO            braiding needs pi_1 != 0 and R67 proved
+                                                    the whole frame is FINITE (Grassmannian =
+                                                    2n-1 points), so there are NO LOOPS TO
+                                                    BRAID ALONG -- the same one-line reason
+                                                    that killed the Maslov index.  A CONFINED
+                                                    CURIOSITY, exactly addressed
+```
+
+### R72.1 Duty (1): the assignment verifies, and the spectrum is shell-indexed
+
+`q(j) = j²/(2n) mod 1` on `ℤ/n`, `n = 2^v`, is well defined (`q(j+n) − q(j) = j + n/2 ≡ 0` for `n`
+even, checked `v = 2..5`) with bilinear form `b(j,k) = jk/n mod 1` (checked exhaustively). Writing
+`j = 2^a u`, `u` odd: `j² = 2^{2a}u²`, so `q(j) = 2^{2a}u²/2^{v+1}`, and
+
+> **`[EXACT]` `θ_j = −1 ⟺ 2a = v` exactly** — because then `q(j) = u²/2 ≡ 1/2` (`u` odd). The full
+> spectrum, computed exactly:
+>
+> ```text
+>    a > v/2   : q = 0            theta = +1        BOSON
+>    a = v/2   : q = 1/2          theta = -1        FERMION          (v even only)
+>    a < v/2   : q of order       theta a primitive ANYON            e.g. v=6: 1/8 at a=2,
+>                2^{v+1-2a}       root of unity                     1/32-family at a=1
+> ```
+>
+> **The anyon type is a function of `v₂(j)` alone** — which is R36's Galois-orbit invariant and
+> R70's hierarchical level. So *the anyon label is a shell label*: the same grading that organises
+> the 13-shell attack, the Galois orbits, and the Vladimirov eigenspaces also grades the statistics.
+
+> **`[EXACT]` And a dichotomy nobody pre-registered.** Asserted exhaustively for `v = 1..14`:
+>
+> ```text
+>    v EVEN :  theta = -1 exactly on the shell v_2 = v/2 ,   and NO label has theta = +-i
+>    v ODD  :  NO label has theta = -1 at all ,              and theta = +-i exactly at (v-1)/2
+> ```
+>
+> The fermionic labels number `#{j : v₂(j) = v/2} = 2^{v/2−1}` — **512 at the prize** (`v = 20`,
+> shell `10`, the geometric-mean scale `√n`).
+
+> **`[CORRECTED]` One clause of the pre-registration is wrong.** *"The semion … is the half-way
+> statistics whose square sits at `−1`"*: no — `q(2j) = 4q(j)`, so `θ_{2j} = θ_j⁴ = i⁴ = 1`, a
+> **boson** (exhibited at `v = 3, 5`). That is exactly double semion's `s × s = 1`. **The semion and
+> the fermion are alternatives indexed by `v mod 2`, not a tower with one above the other.**
+
+### R72.2 Duty (2): modular data, `σ = 1` reproduced, and the fermionic shell is Lagrangian
+
+```text
+   v=2 n=  4 : b-radical {0} ; |G| = 2.000000  = sqrt n ; arg(G) = 2pi/8  -> sigma = 1
+   v=4 n= 16 : b-radical {0} ; |G| = 4.000000  = sqrt n ;                    sigma = 1
+   v=6 n= 64 : b-radical {0} ; |G| = 8.000000  = sqrt n ;                    sigma = 1
+   v=8 n=256 : b-radical {0} ; |G| = 16.000000 = sqrt n ;                    sigma = 1
+```
+
+> **`[EXACT]` `(ℤ/n, q)` is a **nondegenerate** metric group, hence a **modular** abelian anyon
+> theory of rank `n`, and `σ = 1` (R55's two routes, R58's `ℤ/8` home for Milgram's framing anomaly)
+> is reproduced here independently from the quadratic form alone.
+
+> **`[EXACT — new]` The fermionic shell generates a LAGRANGIAN subgroup.** For `v` even let
+> `H = ⟨2^{v/2}⟩`, of order `2^{v/2} = √n`. Then `b|_H ≡ 0` identically (verified `v = 2..10`), so
+> **the 512 fermionic labels are mutually transparent**, while `q|_H` does *not* vanish — it is the
+> `ℤ/2`-valued form `u ↦ u²/2`, values `{0, 1/2}`. So `H` is **maximal isotropic for the braiding
+> but not isotropic for `q`: it contains fermions.** In anyon language that is a **fermionic gapped
+> boundary** rather than a boson condensation — and it sits at exactly the `√n = 2^{v/2}` scale where
+> R67 located the crystal's Lagrangian. The two Lagrangians of this program (R67's `L = ⟨(B,0),(0,D)⟩`
+> and R72's `H`) are the same scale seen through the two structures.
+
+### R72.3 Duty (3), the critical one: no contradiction, and the layer boundary written out
+
+R50.1, verbatim from its verdict table: *"'Pauli exclusion is the definition of the configuration
+space' conflates HARD-CORE exclusion (multiplicity ≤ 1, a counting constraint) with FERMI statistics
+(an exchange SIGN). Every state here is `1_M` normalised — non-negative (R48.5) — and the banked
+odd-sector vanishing says no antisymmetric lift exists. The model is hard-core BOSONIC throughout."*
+
+```text
+   R50.1's object : the AMPLITUDE VECTOR 1_M/||1_M|| in C^{mu_n}, pointwise NON-NEGATIVE.
+                    Claim: no antisymmetric vector exists in the state space.
+                    A statement about the HILBERT SPACE  ->  no fermionic STATES.
+   R72's object   : the EIGENVALUE of the metaplectic T on the LABEL group,
+                    T|j> = e^{2 pi i q(j)}|j>.  Claim: one shell of labels has eigenvalue -1.
+                    A statement about a DIAGONAL OPERATOR'S SPECTRUM on the Fourier index.
+```
+
+> **`[NO CONTRADICTION]` **Neither implies the other, and the implication fails in both
+> directions.** A `−1` eigenvalue of a diagonal unitary says nothing about the sign pattern of any
+> state vector — `T` acts by phases on the Fourier index, it does not permute occupation slots; and
+> non-negativity of every state vector places no constraint on `T`'s spectrum.
+>
+> **The precedent is the standard one, and it is the reference case.** Fetched, verbatim: *"The three
+> bosons `I`, `e`, and `m` all have trivial topological twist, while the emergent fermion `ψ` has
+> `θ_ψ = −1`"*, and *"a bound state `ψ = e × m` is a fermion"* — in a model whose Hilbert space is a
+> **qubit** (bosonic, tensor-product) space with no antisymmetric sector at all. **Bosonic
+> microscopics plus a fermionic excitation label is the generic situation in topological order, not a
+> contradiction.**
+>
+> **So GAPS.md's flagged contradiction risk does NOT fire.** What must be carried verbatim from now
+> on: **R50.1's scope is "no fermionic STATES"; R72's is "a `−1` topological spin on the mid-shell
+> LABELS"** — and neither may be quoted as the other. That scoping is the round's deliverable on this
+> duty, and it was the item that outranked everything else.
+
+### R72.4 Duty (4): the dichotomy is `v mod 2`, and the particle layer is negative
+
+```text
+   toric code (Z_2 x Z_2)  : 1, e, m bosons and eps = e x m FERMION (theta = -1)   HAS one
+   double semion           : 1, s, s-bar with theta = +-i , s x s = 1              HAS NONE
+   ours (Z_n, j^2/(2n))    : rank n, modular, fermion iff v is EVEN
+      v = 1 (n = 2)  : no fermion, semions -> WE ARE the semion theory
+      v = 2, 4, 6, 8 : fermion at shell v/2, 2^{v/2-1} labels
+      v = 20 (prize) : FERMION, 512 labels, shell 10
+```
+
+> **`[EXACT]` **Rank-`n` is neither reference theory: it is the cyclic quadratic-form theory, and the
+> toric-code/double-semion dichotomy is exactly our `v mod 2`.** That is the answer to "where does
+> rank-`n` sit": it *interpolates* the two reference cases along the tower's parity, with the prize
+> on the toric-code side.
+
+> **`[NO — and the reason is already a theorem]` It is not a deconfined particle.** A topological
+> spin becomes a particle *statistic* only through **braiding**, and braiding needs a configuration
+> space with `π₁ ≠ 0`. R67 proved every object in this frame is **finite** — the phase space
+> `(ℤ/n)²`, the Lagrangian Grassmannian (`2n − 1` points), the reduction, the moment map — so
+> `π₁ = 0` and **there are no loops to braid along**: the same one-line reason that killed the Maslov
+> index, now in its fourth application. There is no `2+1`d lattice model here, no string operators,
+> no worldlines.
+>
+> **Verdict on G7 — SPLIT, with an exact address:**
+>
+> ```text
+>    ALGEBRA layer  : POSITIVE.  Modular data (S,T) exists exactly; nondegenerate metric group
+>                     of rank n with sigma = 1; fermionic labels PRECISELY on the shell
+>                     v_2 = v/2 (512 at the prize), generating a Lagrangian subgroup of order
+>                     sqrt n on which the braiding is trivial and q is not.
+>    PARTICLE layer : NEGATIVE.  No braiding process exists (pi_1 = 0, R67), so the -1 is an
+>                     EIGENVALUE, not an exchange phase.  A CONFINED CURIOSITY in the
+>                     coordinator's terms -- exactly addressed, and not a deconfined particle.
+> ```
+>
+> **Consequence for the dressing interface: it gets a LABEL, not an object.** The address is exact
+> (`v₂ = v/2`, `512` labels, `√n`), which is worth having; but nothing in the model can be exchanged
+> with anything, so no dressing computation can consume it as a particle.
+
+### R72.5 What changed
+
+```text
+   ADDED  [EXACT] theta_j = -1 <=> v_2(j) = v/2 (v even), verified from the exact quadratic
+                  form, and sharpened to a SHELL-INDEXED SPECTRUM: bosons above v/2, the
+                  fermion at v/2, anyons of order 2^{v+1-2a} below.  The anyon TYPE is a
+                  function of v_2(j) alone -- R36's Galois invariant = R70's hierarchical level
+   ADDED  [EXACT] THE PARITY DICHOTOMY (asserted v = 1..14): v even -> a fermion at v/2 and NO
+                  semions; v odd -> NO fermion and semions at (v-1)/2.  Fermionic label count
+                  2^{v/2-1} = 512 at the prize
+   ADDED  CORRECTED the pre-registration's "the semion whose square sits at -1": q(2j) = 4q(j)
+                  so theta_{2j} = theta_j^4 = 1, a BOSON (double semion's s x s = 1).  Semion
+                  and fermion are ALTERNATIVES indexed by v mod 2
+   ADDED  [EXACT] (Z/n, q) is a NONDEGENERATE metric group (b-radical {0}), hence a MODULAR
+                  abelian anyon theory of rank n; sigma = 1 reproduced independently from the
+                  form alone (|G| = sqrt n, arg 2pi/8, v = 2,4,6,8)
+   ADDED  [EXACT — new] the fermionic shell generates a LAGRANGIAN subgroup H = <2^{v/2}> of
+                  order sqrt n: b|_H = 0 identically (the 512 fermions are mutually
+                  TRANSPARENT) while q|_H is the Z/2-valued u -> u^2/2.  Maximal isotropic for
+                  the braiding, NOT for q -- a FERMIONIC gapped boundary, at exactly R67's
+                  sqrt n scale.  The program's two Lagrangians are one scale, two structures
+   ADDED  NO CONTRADICTION with R50.1, with the layer boundary written out: R50.1 is about the
+                  STATE VECTOR (1_M >= 0, no antisymmetric lift; a Hilbert-space claim); R72 is
+                  about the EIGENVALUE of the metaplectic T on the LABEL group (a spectral
+                  claim on a diagonal operator).  Neither implies the other in either
+                  direction, and the toric code is the standard precedent (bosonic qubit space,
+                  emergent fermion eps = e x m with theta = -1, fetched verbatim).
+                  GAPS.md's FLAGGED CONTRADICTION RISK DOES NOT FIRE
+   ADDED  [SCOPE] mandatory quoting scopes: R50.1 = "no fermionic STATES"; R72 = "a -1
+                  topological spin on the mid-shell LABELS".  Neither may be quoted as the other
+   ADDED  [EXACT] rank-n is NEITHER reference theory: it is the cyclic quadratic-form theory and
+                  the toric-code/double-semion dichotomy IS v mod 2.  At v = 1 we ARE the semion
+                  theory; the prize sits on the toric-code side
+   ADDED  NO      it is not a DECONFINED PARTICLE: braiding needs pi_1 != 0 and R67 proved the
+                  frame is finite (Grassmannian 2n-1 points), so there are no loops to braid
+                  along -- fourth application of R42.4's discreteness argument.  The -1 is an
+                  eigenvalue, not an exchange phase
+   G7             RESOLVES SPLIT: POSITIVE at the algebra layer with an exact address
+                  (v_2 = v/2, 512 labels, Lagrangian of order sqrt n), NEGATIVE at the particle
+                  layer.  The dressing interface gets a LABEL, not an object
+```
+
+**The finding, in one sentence.** The pre-registration is right where it can be checked and wrong in
+one clause: `θ_j = e^{2πi j²/(2n)}` equals `−1` **exactly** on the shell `v₂(j) = v/2` — so the model's
+statistics are graded by the *same* valuation that grades its Galois orbits and its hierarchical
+eigenspaces, with bosons above the midpoint, `2^{v/2−1} = 512` fermionic labels *at* it, and genuine
+anyons of order `2^{v+1−2a}` below — and the family carries a parity dichotomy nobody asked for
+(`v` even ⟹ a fermion and no semions; `v` odd ⟹ semions and no fermion, so **the
+toric-code/double-semion contrast is literally `v mod 2`**, and at `n = 2` we *are* the semion
+theory), while the semion's fusion square is a boson rather than the fermion the draft guessed;
+the `σ`-form is confirmed nondegenerate with `σ = 1` from the quadratic form alone, and the fermionic
+shell turns out to generate a **Lagrangian subgroup of order `√n`** on which the braiding is trivial
+and `q` is not — a *fermionic* gapped boundary at exactly R67's scale; **the critical duty resolves
+cleanly: R50.1 kills fermionic STATES (a claim about non-negative amplitude vectors) and R72 exhibits
+a `−1` eigenvalue of the metaplectic `T` on LABELS, which are different layers with no implication
+either way — the toric code being the standard precedent of bosonic microscopics hosting an emergent
+fermion — so GAPS.md's contradiction risk does not fire**; and the particle question closes negative
+for a reason the program already owns: `π₁ = 0`, there is nothing to braid, so `G7` resolves **split**
+— exact at the algebra layer, empty at the particle layer, and the dressing interface inherits a label
+rather than an object.

@@ -919,3 +919,49 @@ attractive (`a/V²`-analogue) term will ever be found in the census's
 estimators**, because the model has no attraction; any future "van der
 Waals" reading must exhibit the `a`-term or drop the name. Status: OPEN
 (negative form).
+
+## Status appends (post-R72 — G7, fermion emergence)
+
+**G7 RESOLVES SPLIT (2026-07-30, R72), and the split is the entry.**
+POSITIVE at the algebra layer: `(ℤ/n, q)` with `q(j) = j²/(2n)` is a
+nondegenerate metric group (a modular abelian anyon theory of rank `n`)
+with `σ = 1`, and `θ_j = −1` **exactly** on the shell `v₂(j) = v/2` —
+`2^{v/2−1} = 512` labels at the prize, generating a **Lagrangian**
+subgroup of order `√n` on which the braiding is trivial and `q` is not.
+NEGATIVE at the particle layer: braiding needs `π₁ ≠ 0` and R67 proved
+the frame is finite, so the `−1` is an **eigenvalue, not an exchange
+phase**. **The dressing interface inherits a label, not an object.**
+
+**GAPS.md's flagged contradiction risk DOES NOT FIRE — and the scopes
+are now mandatory when quoting.** R50.1 = *"no fermionic **STATES**"*
+(a claim about the amplitude vector `1_M ≥ 0`: no antisymmetric lift
+exists in the Hilbert space). R72 = *"a `−1` topological spin on the
+mid-shell **LABELS**"* (a claim about the spectrum of the diagonal
+metaplectic `T` on the Fourier index). Neither implies the other in
+either direction, and the toric code is the standard precedent (bosonic
+qubit space, emergent fermion `ε = e×m` with `θ = −1`). **Neither may be
+quoted as the other**; any future round that does has introduced the
+contradiction, not found it.
+
+**A new negative-form prediction, B-series.** No exchange statistic will
+ever be exhibited in this model — for any label, not only the mid-shell
+one — because `π₁ = 0` for every configuration space in the frame
+(R67's finiteness, fourth application). **Test: exhibit a
+non-contractible loop in any configuration space of the model.** Its
+existence would refute R67's finiteness, not this entry. Status: OPEN.
+
+**A new census/structure prediction, A7: the parity law.** The family's
+statistics are governed by `v mod 2`: `v` **even** ⟹ a fermion at the
+shell `v₂ = v/2` and **no** semions; `v` **odd** ⟹ **no** fermion and
+semions at `v₂ = (v−1)/2`. Asserted exhaustively for `v = 1..14`; at
+`v = 1` the model **is** the semion theory, and the prize (`v = 20`) sits
+on the toric-code side. **So the toric-code / double-semion contrast is
+literally the parity of the tower height** — the sharpest available
+statement of where rank-`n` sits. Test: any `v` with both a fermion and a
+semion, or with neither. Status: OPEN.
+
+**And one correction to carry.** The pre-registration's *"the semion …
+whose square sits at `−1`"* is **false**: `q(2j) = 4q(j)`, so
+`θ_{2j} = θ_j⁴ = 1` — the fusion square of a semion is a **boson**,
+exactly as in double semion (`s × s = 1`). The semion and the fermion are
+**alternatives** indexed by `v mod 2`, never a tower.
