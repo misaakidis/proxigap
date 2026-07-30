@@ -197,3 +197,4 @@ import Proxigap.Domain.Uncertainty
 import Proxigap.Domain.FoldNetwork
 import Proxigap.Domain.AngularMomentum
 import Proxigap.Domain.Sliver
+import Proxigap.Domain.CodeCrystal

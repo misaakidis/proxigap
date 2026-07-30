@@ -132,6 +132,7 @@ The sum of a character over a subgroup is `|H|` if the character is trivial on
 `H` (`χ ∈ Hᗮ`) and `0` otherwise — `AddChar.sum_eq_ite` on the restricted
 character.  This is subgroup orthogonality, the source of every vanishing in the
 program. -/
+omit [Fintype G] in
 theorem subgroup_char_sum (H : AddSubgroup G) (χ : AddChar G R) [Fintype H]
     [Decidable (χ ∈ annihilator H)] :
     ∑ h : H, χ (h : G) = if χ ∈ annihilator H then (Fintype.card H : R) else 0 := by
