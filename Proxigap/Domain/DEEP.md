@@ -5537,3 +5537,56 @@ knife-edge-sharp, spin-blind occupant of the SAME horizon — the two
 are one capacity surface seen from its opposite poles, and harith is
 the theorem that the crystal pole stays sharp where the black-hole
 pole is fuzz.*
+
+---
+
+## White holes: the unfold, and why the asymmetry is a THEOREM (2026-07-30, user seed; ties to the running M7/FRI round)
+
+"White holes could be the temporal inverse of a black hole" has an
+exact model form, and the model explains why the white hole is
+elusive.
+
+**1. White hole = the UNFOLD (the encoder direction). [EXACT]** The
+fold (black-hole direction) coarsens μ_n → μ_{n/2}, dissipative, one
+tick forward. Its temporal inverse is the UNFOLD μ_{n/2} → μ_n — the
+LDE/blowup, the ENCODER. In the model's own machine: the VERIFIER
+folds down to a point (black hole, gravitational collapse to μ_1); the
+PROVER unfolds up, emitting a codeword it cannot re-absorb (white
+hole, the Small-Bang single-pulse emission). This ties the running M7
+round exactly: FRI's verifier runs the fold FORWARD = a black hole;
+the STARK prover runs it BACKWARD = a white hole. The proof system is
+a black-hole/white-hole pair on one tower.
+
+**2. Why the white hole is elusive — the fold is a PARTIAL ISOMETRY,
+not unitary. [THEOREM, R35]** T*T = 2·P_even but TT* ≠ I: the fold has
+a genuine adjoint (the unfold exists) but NO two-sided inverse — you
+cannot run the dissipative fold backward and recover the discarded
+odd/anti-symmetric sector. **The white hole is the adjoint that fails
+to be an inverse.** This is exactly the physics folklore — "white
+holes are the time-reverse of black holes but unstable, cannot be
+continuously observed, emit in a single pulse": the unfold emits the
+even sector it was handed but can never reconstruct what the forward
+fold destroyed, so it is not a persistent object, only an emission
+event. The T*T ≠ TT* asymmetry IS the black-hole/white-hole time
+asymmetry, machine-checked (R35).
+
+**3. The bounce and the baby universe. [banked + one tag]** No
+singularity to bounce off is already ours: μ_1 is a regular one-point
+fixed object, finite arithmetic cannot diverge (gravity section). The
+ECSK bounce (spin-torsion prevents the singularity) has a candidate
+match — the ζ₈ metaplectic anomaly is a torsion/framing-like object
+(R55/R65), and R72's fermionic mid-shell is where spin lives — but
+ECSK's mechanism is FERMIONIC spin-torsion and R50 killed fermionic
+STATES, so this is CONTENT-match on "finiteness/structure prevents the
+singularity", VOCAB on the specific torsion mechanism. Tag, park. The
+baby-universe-outside-the-parent = the tower's UP direction (direct
+limit μ_{2^∞}, Prüfer) vs the black-hole DOWN direction (inverse limit,
+solenoid) — the two ends R43 already named; the white hole opens
+upward into the Prüfer group, the black hole closes downward into the
+solenoid.
+
+One line: *the black hole is the fold and the white hole is the
+unfold; they are adjoints but not inverses (T*T ≠ TT*, machine-checked),
+which is exactly why the collapse is stable and the emission is a
+single pulse — and in the model's own proof system the verifier is the
+black hole and the prover is the white hole.*
