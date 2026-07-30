@@ -24384,3 +24384,336 @@ deferred. R100's own fence is quoted verbatim below, including the part of it th
 > classical transition looks like (this round's own scan: pipe flow is laminar below `Re 2300` and
 > turbulent above `2900`, a `600`-wide band), so the `ε` transition is the **ordinary** one and the
 > **zero-width shell transition is the remarkable one**.
+
+---
+
+## R104 — the generators/gauge/least-action synthesis: the spin-structure map **exists and is already machine-checked** (the note names the cover one level off — the right one **is the fold**), but the **confinement claim inverts the truth**: `harith`'s objects are sections of **neither** pure spin structure (`99.997%` mixed, measured). Gauge: **three different quotients**, and the phase torus **does not act on the configuration space at all**. Least action: the **sixth** name for one banked identity. The four laws touch at **two** points, not four (2026-07-30)
+
+*Synthesis `Proxigap/Domain/DEEP.md` (`e8f37e7`), spin sourcing `notes/kodaira_spin_paracompact_scan.md`
+§2. Script `experiments/r104_spin_sectors.py`, exact integer arithmetic — the `σ`-sector test is
+pointwise over `ℤ` (`c(x) = ±c(x+n/2)`), no Fourier and no floats. `#167` landed during the round and
+**confirms R102's mechanism**; it is cited where it bears. Item 2 is ruled **prior art** and attached
+as a lens rather than re-minted, per instruction.*
+
+### R104.0 Verdicts
+
+```text
+   ITEM 1a THE COVER IS NAMED ONE LEVEL OFF -- AND THE CORRECT ONE IS SOMETHING THE
+   [CORR]   CORPUS ALREADY OWNS.  The note proposes Z/2n -> Z/n.  That cover cannot
+            carry the identification: characters of Z/2n split by the parity of the
+            Z/2n-frequency k (psi_k(y+n) = (-1)^k psi_k(y)), and EVERY pullback of a
+            Z/n-character has EVEN k (pi*(zeta_n^{m.}) = psi_{2m}), so the pullback
+            collapses sigma-parity entirely.
+            THE CORRECT COVER IS ONE LEVEL DOWN, and sigma is its deck transformation:
+                 pi : Z/n --> Z/(n/2),   x |-> x mod n/2,   deck = sigma = T^{n/2}
+            whose FIBRES ARE {x, x + n/2} = THE mu_2-BLOCKS.  I.e. PI IS THE FOLD.
+            Then chat_sigma(m) = (-1)^m chat(m) gives: sigma-INVARIANT = pullbacks from
+            the base (even m), sigma-ANTI-invariant = the anti-periodic sections (odd
+            m) -- exactly R89's measured split ("sigma-invariant: every ODD row
+            vanishes; sigma-anti-invariant: every EVEN row vanishes").
+   ITEM 1b WITH THE RIGHT COVER THE MAP IS GENUINELY EXHIBITABLE -- AND IS ALREADY
+   [EXACT]  MACHINE-CHECKED IN A DIFFERENT VOCABULARY.  On the circle a spin structure
+            IS a double cover, with nothing else to check: SO(1) is trivial and
+            Spin(1) = Z/2, so a spin structure on S^1 is precisely a principal
+            Z/2-bundle over it, and the sourced torsor statement ("the set of the
+            isomorphism classes of spin structures on M is acted upon freely and
+            transitively by H^1(M, Z_2)") is then the classification of double covers.
+            Z/n has exactly two double covers as extensions by Z/2 (Ext(Z/n, Z/2) =
+            Z/2 for n even), matching Hom(Z/n, Z/2) = Z/2 -- the same torsor shape.
+            AND THE PUSHFORWARD ALONG pi SPLITS INTO THE TWO ISOTYPIC PIECES = the
+            sections of the two Z/2-line bundles on the base, i.e. THE TWO
+            sigma-SECTORS ARE THE SECTIONS OF THE TWO SPIN STRUCTURES.  The witness is
+            already in Lean under other names: FoldNetwork's
+            mem_depthSector_one_iff_foldO_eq_zero says the depth-1 sector is EXACTLY
+            the kernel of the fold's ODD half, so foldE / foldO ARE the two isotypic
+            projections.  THE IDENTIFICATION PASSES THE WITNESS STANDARD.
+            (Physics dictionary -- periodic = Ramond, anti-periodic = Neveu-Schwarz --
+            is OWN KNOWLEDGE, ATTRIBUTION FLAGGED UNVERIFIED: the scan sources the
+            torsor form and w_2, not the boundary-condition dictionary.  Nothing below
+            rests on it, and the note's gloss "as fermions live in the anti-periodic
+            sector" is LOOSE in any case -- fermions occupy both sectors.)
+   ITEM 1c AND THE CONFINEMENT CLAIM IS FALSE -- REFUTED TWICE, ONCE BY PROOF AND ONCE
+   [KILLED] BY MEASUREMENT.  It is the round's core finding and it INVERTS the note.
+            (i) THE PURE-EVEN SECTOR IS ALWAYS EMPTY, one line, ANY n, t, q: if
+                sigma c = c with c = 1_A - 1_B and A, B disjoint, then c(x) = c(x+n/2)
+                forces every block wholly into A, wholly into B, or wholly outside --
+                so A and B are BLOCK UNIONS and the pair is a BLOCK pair, not sporadic.
+                Measured 0 at all six cells.  (Consistent with R89: sepRes = 0
+                identically there, so harith is silent -- but the sharper reason is
+                that the sector contains no sporadic pair at all.)
+            (ii) THE PURE-ODD SECTOR IS NOT WHERE harith LIVES.  sigma c = -c forces
+                B = sigma(A) with A disjoint from sigma(A), and band-vanishing at an
+                ODD row r reads chat(r) = 2*syn_r(A) = 0.  At t = 2, q = 1 that forces
+                A to be a block (R102 step (i)), contradicting A disjoint from
+                sigma(A) -- EMPTY, and that emptiness IS R102's excluded type.  BUT AT
+                t = 4 THE SECTOR IS POPULATED, and thinly:
+                     n   t  q    p    sporadic   pure-EVEN  pure-ODD    mixed
+                    16   2  1   97          48       0          0         48
+                    16   4  1   97       4,456       0          8      4,448
+                    16   4  3   97           0       0          0          0
+                    32   2  1  193         416       0          0        416
+                    32   4  1  193   1,901,312       0         64  1,901,248
+                    32   4  3  193          32       0          0         32
+                    32   4  1   97   3,787,376       0        144  3,787,232
+                pure fractions 0.180%, 0.0034%, 0.0038%.  Pure-ODD witnesses:
+                A = {0,1,11,13}, B = {3,5,8,9} at n = 16; A = {0,1,6,20},
+                B = {4,16,17,22} at n = 32.
+            THE CORRECTED STATEMENT, and it is stronger than the one proposed:
+            harith's objects are the sections of NEITHER pure spin structure -- over
+            99.99% of sporadic pairs are MIXED, and both pure sectors are excluded or
+            near-empty.  THE TWO SECTORS BOUND THE PROBLEM; THEY DO NOT CONTAIN IT.
+            WHERE THE SYNTHESIS WENT WRONG, named exactly: R89/R93 established the odd
+            sector as the EXTREMAL CLASS OF R68's ARCHIMEDEAN ESTIMATE (the equality
+            case, mean_{m odd}|chat|^2/4t = 1.000000, = ker(g)).  THE EQUALITY CASE OF
+            A BOUND IS NOT THE LOCUS OF THE PROBLEM.  Same error family as R100's
+            "determined by the fourth point alone" -- an extremal witness read as a
+            structural confinement.
+   ITEM 1d #167 CONFIRMS THE SAME DELICACY FROM THE OTHER SIDE, AND A PRE-REGISTERED
+   [CONF]   TEST FIRED.  R102's PREDICTIONS entry registered: "at q >= 2 the
+            sigma-exclusion weakens rather than disappears -- syndrome matching on a
+            sigma-pair kills only the ODD rows, so the anti sector re-enters the
+            catalogue through the EVEN rows, and a q = 2 census should show a third
+            type appearing.  This is a cheap, decisive, pre-registered test."  #167 ran
+            it: at q = 2 the exclusion BREAKS, type counts 4 / 331 / 155 against
+            q = 1's exact 2, with the t = 2 design degenerate at q = 2.  THE TEST FIRED
+            AS PREDICTED and R102's mechanism is confirmed.  It also confirms item 1c's
+            reading: the sigma-sector's emptiness is a CELL-SPECIFIC arithmetic fact
+            (q = 1, t = 2), not a structural confinement of the problem.
+   ITEM 1e THE w_2 COMPOSITION DOES NOT ASSEMBLE -- the hoped-for "one coherent spin
+   [REFUSED] story" requires identifying a cover of the GROUP with a cover of the SPACE,
+            and no such map is offered.  The two double covers are of different
+            objects: the METAPLECTIC Mp -> Sp (of the symmetry group, carrying the
+            zeta_8 / Maslov cocycle, R90/R45.4) and pi : Z/n -> Z/(n/2) (of the
+            domain).  R90's fired w_2 obstruction is about the former; item 1b's
+            identification is about the latter.  R100 ALREADY FENCED the zeta_8/Maslov
+            reading as matched-signature-but-DIFFERENT-MECHANISM, and that fence
+            applies verbatim.  Two genuine double covers, no exhibited relation, no
+            merged story.  REFUSED, not merely unproven.
+   ITEM 2  LEAST ACTION = A0 READ BACKWARDS: PRIOR ART, AND IT IS THE SIXTH NAME.  DO
+   [PRIOR]  NOT RE-MINT -- attached as a LENS to the existing claim, per instruction.
+   [+LENS]  THE BANKED CLAIM IS FRUSTRATION.FREE.IS.A.FOURTH.NAME [THM, object
+            Lambda_max]: "frustration-freeness means argmin H = intersection over r of
+            argmin H_r is nonempty -- the ground state minimises EVERY local term
+            simultaneously -- and the witness is psum_block_eq_zero: a full block has
+            vanishing band sum at every row r <= q < D SEPARATELY."  That claim ALREADY
+            says it is a FOURTH name for chi(coset) = 0 (after closed-shell nobility =
+            Meissner expulsion = syndrome inertness, CONDENSED.MATTER.FACE.IS.THREE.
+            ITEMS), and R101 made it a FIFTH (the cluster property, an IDENTITY not a
+            limit).  "The crystal's extremal principle is an identity" is therefore the
+            SIXTH costume of one machine-checked identity, and the mechanism count does
+            not go up.
+            WHAT IS ACTUALLY NEW AND IS WORTH THE LENS: the DIRECTION of reading.  By
+            A0, existence MEANS passing a bounded check, so the extremal principle is
+            not an outcome that some dynamics produces -- it is the DEFINITION of
+            existence, and there is no dynamics to derive it from.  That is a genuine
+            reframing of a banked theorem and costs nothing to record.
+            AND THE SECOND HALF COMPOSES WITH A BANKED KILL RATHER THAN ADDING ONE:
+            physics' least action is STATIONARY PHASE, an asymptotic/archimedean
+            statement, and R90 already DOWNGRADED the stationary-phase picture on the
+            radial axis for exactly this reason -- Hess(Q) = 2n*P_anti is a PROJECTION,
+            spectrum {0, 2n}, so "there is no transition width on the shell/sigma-parity
+            axis at all" and NO ASYMPTOTIC WINDOW CAN LIVE THERE.  So "identity, not
+            limit" is R101's theme, R90's theorem, and R103.4's measured zero width, all
+            one fact seen three times.  Consistent; nothing new to bank.
+   ITEM 3  THE GAUGE READING: THREE DIFFERENT QUOTIENTS, NOT ONE LOCAL SYMMETRY -- and
+   [KILLED] the strongest kill is that the first "gauge group" does not act on our
+            configuration space AT ALL.
+            (a) THE PHASE TORUS HAS NO ORBITS HERE.  A gauge symmetry must act on the
+                configuration space.  Our objects are INTEGRAL: c = 1_A - 1_B lies in
+                {-1,0,1}^n.  A generic phase rotation of chat destroys integrality
+                immediately, so the torus has NO ORBIT inside the configuration space
+                and the homometric fibre is the fibre of a NON-INJECTIVE MAP, not a
+                group orbit.  R103's measurement is the confirmation with numbers:
+                nontrivial homometry classes are TINY -- 1, 2, 10, 31, 3, 4 at
+                n = 8..32 -- where an orbit of a positive-dimensional torus would be a
+                continuum.  And R103 showed the invariants are the WRONG data anyway:
+                homometry and fibre-equivalence are INCOMPARABLE, neither refining the
+                other, exhibited both directions at six cells.
+            (b) THE WREATH/BLOCK FACTOR IS PROVABLY NOT A SYMMETRY OFF THE CRYSTAL, and
+                this is banked and MEASURED: ANTISYMMETRY.NO.SPLIT -- at n = 16, D = 4,
+                B = 4, q = 3, p = 193 over 400 random block permutations, crystal
+                members have their syndrome preserved in 400/400 cases and GAS MEMBERS
+                IN ONLY 23/400.  "THE SYNDROME MAP IS NOT S_B-EQUIVARIANT OFF THE
+                CRYSTAL, so the fibres carry NO S_B-REPRESENTATION AT ALL."  A PARTIAL
+                action defined only on the crystal (R21.2's groupoid correction) is not
+                a local gauge symmetry of anything.
+            (c) LIFTING-DEPENDENCE IS NOT A GROUP ACTION, AND CALLING IT A GAUGE ORBIT
+                ASSUMES THE CONCLUSION.  No group acts on the syndrome fibre;
+                ASSERTING that the fibre IS an orbit is precisely FibreTransitive,
+                which is harith (HARITH.IS.FIBRE.TRANSITIVITY).  R85's circularity in a
+                FOURTH costume, after R93's QEC clothing and R101's QFT clothing.
+            VERDICT: "harith is a gauge-fixing statement" is VOCABULARY, not a sixth
+            frame.  It fails the corpus's own first duty for a proposed frame
+            (SYNTHESIS sec 15: "when a proof strategy is proposed, the FIRST duty is
+            the circularity/fixed-point check: does it demand its own conclusion?").
+   ITEM 4  THE FOUR LAWS TOUCH AT *TWO* POINTS, NOT FOUR.  Compositions audited one by
+   [2 of 4] one against the banked THMs they are assembled from.
+            (1) ENERGY CONSERVATION = WHY IT IS HARD: FAITHFUL.  Parseval pins the
+                TOTAL (sum_m |chat(m)|^2 = 2tn) and harith needs the SPLIT; this is
+                R92's sum-vs-product/Jensen statement with an EXHIBITED falsifier (the
+                radial profile [6,2,2,0] at n = 8 carrying |N| = 2 and |N| = 98), and
+                R103 item 1a matched it to NS supercriticality.  KEEP.
+            (2) ENTROPY ARROW = THE PHASE PROBLEM: NOT FAITHFUL, refuted by R103.  The
+                reading points at mean-tower stage 1->2 ("does the lost phase data hide
+                an impostor"), and R103 PROVED harith does not factor through that
+                stage: homometry is INCOMPARABLE with fibre-equivalence (both
+                non-containments exhibited at six cells, the structural reason being
+                that homometry is INVARIANT under translation/reflection while the
+                syndrome is only EQUIVARIANT) and the crystal has ZERO stage-1 leaks
+                across seven cells.  The phase question is real and is about a fibre
+                that is NOT harith's.  DROP.
+            (3) TIME = FOLD DEPTH, THE PROBLEM AT THE TERMINAL POINT: FAITHFUL.
+                SYNTHESIS sec 15 insight 2 is exactly this -- the fold is contraction by
+                the uniformizer, ultrametric measure concentrates high-v_2 objects at
+                the single deepest nested ball = the ultrametric SINK, and "the
+                gathering of exceptionals IS the wall (mode 12 at shell 12)".  The
+                T/T* asymmetry is M7/FRI, banked.  KEEP.
+            (4) CAUSALITY = ULTRAMETRIC SEPARATION, EXACT EXCEPT INSIDE THE LAST BALL:
+                OVERSTATED, and the overstatement is a CONFLATION OF THREE DISTINCT
+                ULTRAMETRIC-FLAVOURED STRUCTURES.  (i) the domain's mu_{2^k} coset
+                chain -- R91 item 4 proved this is the DVR axiom, TOTALLY ORDERED;
+                (ii) the shell / v_2 valuation on norms -- R90 item 1's place-2 POLAR
+                decomposition; (iii) the OVERLAP ultrametric on configuration PAIRS,
+                for which R90 computed a closed-form EXCESS
+                (1 - B(B-1)(B-2)(B-3)/(2C(C(B,2),3)), the rarity of 3-edge paths in
+                K_B) -- i.e. IT IS NOT EXACTLY ULTRAMETRIC.  (i) and (ii) are the same
+                tower and that identification is banked; (iii) lives on a different
+                space and is only approximately ultrametric, AND IT IS (iii) THAT
+                "harith is a question about the inside of ONE causal cell" REQUIRES.
+                Further, R101's exact clustering is a statement about FULL BLOCKS
+                having vanishing band sums -- about the DOMAIN, not about a metric on
+                configurations.  The defensible core is the SINK, which is item (3)
+                again.  CAUSALITY COLLAPSES INTO TIME; it is not a fourth touching
+                point.
+            NET: two faithful compositions, one refuted by a banked measurement, one
+            collapsing into another.  Banked as ONE claim, as instructed.
+   BIT-GAIN 0.0000.
+```
+
+### R104.1 The finding, and its fences
+
+> **`[KILLED, and the inversion is the finding]` `harith`'s objects are sections of *neither* spin
+> structure.** The identification itself is **good** — with the cover corrected to `π : ℤ/n → ℤ/(n/2)`,
+> whose fibres are the `μ₂`-blocks and whose deck transformation is `σ`, so **`π` is the fold** — and
+> it is already machine-checked under other names (`mem_depthSector_one_iff_foldO_eq_zero`: `foldE`
+> and `foldO` *are* the two isotypic projections). What fails is the confinement. The **pure-even**
+> sector is **always empty** (one line: `σc = c` with `A`, `B` disjoint forces both to be block
+> unions, so the pair is a block pair), and the **pure-odd** sector is empty at `t = 2` — that
+> emptiness *is* R102's excluded type — but **populated and vanishingly thin** at `t = 4`: `8/4456`,
+> `64/1901312`, `144/3787376`, i.e. `0.180%`, `0.0034%`, `0.0038%`. **Over 99.99% of sporadic pairs
+> are mixed.** The two sectors **bound** the problem; they do not contain it.
+
+> **`[EXACT]` And the error has a name.** R89/R93 established the odd sector as the **equality case of
+> R68's archimedean estimate** (`mean_{m odd}|ĉ|²/4t = 1.000000`, `= ker(g)`). **The equality case of
+> a bound is not the locus of the problem** — the same error family as R100's "determined by the
+> fourth point alone": an extremal witness read as a structural confinement. `#167` confirms it from
+> the other side: R102's pre-registered `q ≥ 2` test **fired as predicted** (the `σ`-exclusion breaks,
+> `4/331/155` types against `q = 1`'s exact `2`), so the sector's emptiness is a **cell-specific
+> arithmetic fact**, not a confinement.
+
+> **`[FENCE]` Four.** *(1)* The spin identification is a **naming with an exhibited map**, admitted as
+> diagnostic and refused as instrument — nothing transfers, and the physics dictionary
+> (periodic `=` Ramond, anti-periodic `=` Neveu–Schwarz) is **own knowledge, attribution flagged**;
+> the scan sources only the torsor form and `w₂`. *(2)* The `w₂`/metaplectic layer and the domain
+> double cover are covers of **different objects** (the symmetry group versus the space); merging them
+> is **refused**, not deferred. *(3)* The pure-odd census is at `t ∈ {2,4}`, `q ∈ {1,3}`, `n ∈ {16,32}`
+> — the `t = 6` cell was attempted and **abandoned** (at `q = 1`, `C(32,6) = 906,192` subsets in only
+> `193` syndrome buckets gives `~2.1·10⁹` within-bucket pairs), so no claim is made about the pure
+> fraction's trend in `t` beyond "populated and tiny at `t = 4`". *(4)* Item 2 is **prior art** and is
+> recorded as a lens on `FRUSTRATION.FREE.IS.A.FOURTH.NAME`; no new mechanism is claimed.
+
+> **`[KILLED]` The gauge reading is vocabulary, and the sharpest reason is the simplest.** A gauge
+> symmetry must act on the configuration space, and **the phase torus does not** — our `c` are
+> integral, a generic phase rotation destroys integrality, so the torus has **no orbit inside the
+> configuration space** and the homometric fibre is the fibre of a non-injective map. R103's numbers
+> confirm it: nontrivial homometry classes number `1, 2, 10, 31, 3, 4`, where a positive-dimensional
+> orbit would be a continuum. The block factor is **measured not to be a symmetry off the crystal**
+> (`400/400` versus `23/400`, `ANTISYMMETRY.NO.SPLIT`), and the lifting reading **assumes its own
+> conclusion** (fibre `=` orbit *is* `FibreTransitive` *is* `harith`) — R85's circularity, **fourth**
+> costume.
+
+### R104.2 What changed
+
+```text
+   CORRECTED      THE COVER: the synthesis names Z/2n -> Z/n, which collapses sigma-parity
+                  entirely (every pullback of a Z/n-character has EVEN Z/2n-frequency).
+                  The right cover is pi : Z/n -> Z/(n/2) with deck sigma = T^{n/2},
+                  whose fibres are the mu_2-BLOCKS -- i.e. PI IS THE FOLD
+   ADDED  [EXACT] and with that correction THE MAP PASSES THE WITNESS STANDARD and is
+                  ALREADY MACHINE-CHECKED under other names: on the circle a spin
+                  structure IS a double cover (SO(1) trivial, Spin(1) = Z/2), the two
+                  sigma-sectors are the sections of the two Z/2-line bundles on the base,
+                  and FoldNetwork's mem_depthSector_one_iff_foldO_eq_zero already says
+                  the depth-1 sector is exactly ker(foldO) -- foldE/foldO ARE the two
+                  isotypic projections
+   KILLED         THE CONFINEMENT CLAIM, REFUTED TWICE AND INVERTED.  Pure-EVEN is ALWAYS
+                  empty (one line, any n/t/q: sigma c = c forces A, B to be block unions,
+                  so the pair is a BLOCK pair); pure-ODD is empty at t = 2 (that IS
+                  R102's excluded type) but POPULATED AND THIN at t = 4 -- 8/4456,
+                  64/1901312, 144/3787376 = 0.180%, 0.0034%, 0.0038%.  OVER 99.99% OF
+                  SPORADIC PAIRS ARE MIXED: harith's objects are sections of NEITHER pure
+                  spin structure, and the two sectors BOUND the problem rather than
+                  containing it
+   ADDED  [EXACT] and the error is NAMED: R89/R93's odd sector is the EQUALITY CASE of
+                  R68's archimedean estimate, and THE EQUALITY CASE OF A BOUND IS NOT THE
+                  LOCUS OF THE PROBLEM -- the same error family as R100's "determined by
+                  the fourth point alone"
+   CONFIRMED      #167 FIRED R102's PRE-REGISTERED q >= 2 TEST AS PREDICTED: the
+                  sigma-exclusion breaks at q = 2 (types 4 / 331 / 155 against q = 1's
+                  exact 2; the t = 2 design degenerate at q = 2), confirming R102's
+                  mechanism AND item 1c's reading that the sector's emptiness is a
+                  cell-specific arithmetic fact
+   REFUSED        THE w_2 COMPOSITION: the metaplectic Mp -> Sp covers the SYMMETRY GROUP
+                  and pi covers the DOMAIN.  Two genuine double covers of different
+                  objects, no exhibited relation, and R100's matched-signature-different-
+                  mechanism fence applies verbatim.  No merged spin story
+   PRIOR ART      ITEM 2 IS THE SIXTH NAME, NOT A NEW MECHANISM: FRUSTRATION.FREE.IS.A.
+   [+LENS]        FOURTH.NAME [THM] already banks "the ground state minimises EVERY local
+                  term simultaneously" via psum_block_eq_zero, already calls itself a
+                  FOURTH name (after closed-shell nobility = Meissner expulsion =
+                  syndrome inertness), and R101 made it a FIFTH (cluster property).  The
+                  NEW content is the DIRECTION of reading -- by A0 the extremal principle
+                  is the DEFINITION of existence, not an outcome of a dynamics -- added
+                  as a LENS to that claim, not re-minted.  The stationary-phase half
+                  composes with R90's banked downgrade (a projection has no asymptotic
+                  window), so "identity not limit" is R101's theme, R90's theorem and
+                  R103.4's measured zero width, one fact seen three times
+   KILLED         ITEM 3 GAUGE: THREE DIFFERENT QUOTIENTS, NOT ONE LOCAL SYMMETRY.  (a)
+                  THE PHASE TORUS DOES NOT ACT ON THE CONFIGURATION SPACE -- our c are
+                  integral and a generic phase rotation destroys integrality, so there is
+                  NO ORBIT inside the space; R103's tiny homometry classes (1, 2, 10, 31,
+                  3, 4) confirm it where a positive-dimensional orbit would be a
+                  continuum, and the invariants are the wrong data anyway (incomparable
+                  with fibre-equivalence).  (b) the block factor is MEASURED not to be a
+                  symmetry off the crystal (ANTISYMMETRY.NO.SPLIT: 400/400 vs 23/400; the
+                  fibres carry NO S_B-representation).  (c) the lifting reading ASSUMES
+                  ITS CONCLUSION (fibre = orbit IS FibreTransitive IS harith) -- R85's
+                  circularity, FOURTH costume.  "harith is a gauge-fixing statement" is
+                  VOCABULARY, and it fails the corpus's own first duty for a proposed
+                  frame
+   BANKED         ITEM 4: THE FOUR LAWS TOUCH AT TWO POINTS.  KEEP conservation (= R92's
+   [2 of 4]       sum-vs-product with the factor-49 falsifier, = R103's NS match) and
+                  time/terminal point (= SYNTHESIS sec 15's ultrametric SINK, mode 12 at
+                  shell 12).  DROP entropy/phase -- R103 proved harith does not factor
+                  through mean-tower stage 1 (incomparable, zero crystal leaks), so the
+                  phase question is about a fibre that is not harith's.  COLLAPSE
+                  causality into time -- "exact except inside the last ball" conflates
+                  THREE distinct ultrametric structures (the mu_{2^k} coset chain = R91's
+                  DVR axiom; the shell/v_2 valuation = R90's polar decomposition; and the
+                  OVERLAP ultrametric on configuration PAIRS, which R90 gave a closed-form
+                  EXCESS for and which is therefore NOT exactly ultrametric) -- and it is
+                  the third that the claim requires
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The spin-structure identification is **real and already
+machine-checked** once the cover is corrected from `ℤ/2n → ℤ/n` (which collapses `σ`-parity) to
+`π : ℤ/n → ℤ/(n/2)` — whose fibres are the `μ₂`-blocks and whose deck transformation is `σ`, so **`π`
+is the fold**, and `foldE`/`foldO` are the two isotypic projections onto the sections of the circle's
+two spin structures. But the conclusion drawn from it **inverts**: the pure-even sector is *always*
+empty by a one-line argument, the pure-odd sector is empty at `t = 2` (that emptiness being exactly
+R102's excluded type, whose cell-specificity `#167` has now confirmed by breaking it at `q = 2`) and
+merely `0.003%` of the sporadic set at `t = 4` — so **`harith`'s objects are sections of neither pure
+spin structure**, the odd sector being the **equality case of an archimedean bound** rather than the
+home of the problem, and the round's transferable lesson is that *the equality case of a bound is not
+the locus of the problem*.
