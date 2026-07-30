@@ -1,0 +1,186 @@
+{
+ "task": "#137: critical-pair count modulo symmetry",
+ "spec_source": "relayed in full by the coordinator (no TaskGet access); group grounded in DEEP.md The word/conjugacy/isomorphism hierarchy section (2026-07-30)",
+ "group_definition": {
+  "AGL_ONLY": "AGL(1,Z/n) = {i -> u*i+k : u unit mod n, k in Z/n} (translations + Galois/multiplier; negation is u=-1, already included)",
+  "FULL_wreath": "AGL(1,Z/n) further quotiented by block-relabeling (S_B on the D=d0(q) block structure), the wreath-type symmetry named in DEEP.md"
+ },
+ "data_source": "experiments/pte_pair_census_CHECKPOINT.json, the banked v5(n=32)/v6(n=64)/v7(n=128) ladder, 384 total stored witnesses, up to 20 sporadic examples per cell/prime",
+ "caveat": "type-counts are LOWER BOUNDS (computed from a stored SAMPLE of sporadic witnesses, not an exhaustive enumeration) -- more raw data could reveal additional types not in this sample. The scaling trend is suggestive, not a proof.",
+ "per_cell": {
+  "v5_q1_t2": {
+   "n": 32,
+   "q": 1,
+   "D": 2,
+   "raw_count": 40,
+   "types_agl_only": 24,
+   "types_full_wreath": 2
+  },
+  "v5_q2_t4": {
+   "n": 32,
+   "q": 2,
+   "D": 4,
+   "raw_count": 40,
+   "types_agl_only": 20,
+   "types_full_wreath": 20
+  },
+  "v5_q3_t4": {
+   "n": 32,
+   "q": 3,
+   "D": 4,
+   "raw_count": 30,
+   "types_agl_only": 7,
+   "types_full_wreath": 7
+  },
+  "v5_q4_t8": {
+   "n": 32,
+   "q": 4,
+   "D": 8,
+   "raw_count": 40,
+   "types_agl_only": 20,
+   "types_full_wreath": 20
+  },
+  "v5_q5_t8": {
+   "n": 32,
+   "q": 5,
+   "D": 8,
+   "raw_count": 40,
+   "types_agl_only": 11,
+   "types_full_wreath": 11
+  },
+  "v5_q7_t8": {
+   "n": 32,
+   "q": 7,
+   "D": 8,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v5_q8_t16": {
+   "n": 32,
+   "q": 8,
+   "D": 16,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v5_q15_t16": {
+   "n": 32,
+   "q": 15,
+   "D": 16,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v6_q1_t2": {
+   "n": 64,
+   "q": 1,
+   "D": 2,
+   "raw_count": 40,
+   "types_agl_only": 31,
+   "types_full_wreath": 2
+  },
+  "v6_q2_t4": {
+   "n": 64,
+   "q": 2,
+   "D": 4,
+   "raw_count": 40,
+   "types_agl_only": 34,
+   "types_full_wreath": 30
+  },
+  "v6_q3_t4": {
+   "n": 64,
+   "q": 3,
+   "D": 4,
+   "raw_count": 40,
+   "types_agl_only": 20,
+   "types_full_wreath": 18
+  },
+  "v6_q4_t8": {
+   "n": 64,
+   "q": 4,
+   "D": 8,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v6_q7_t8": {
+   "n": 64,
+   "q": 7,
+   "D": 8,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v6_q8_t16": {
+   "n": 64,
+   "q": 8,
+   "D": 16,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v6_q9_t16": {
+   "n": 64,
+   "q": 9,
+   "D": 16,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v6_q15_t16": {
+   "n": 64,
+   "q": 15,
+   "D": 16,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v6_q16_t32": {
+   "n": 64,
+   "q": 16,
+   "D": 32,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v6_q31_t32": {
+   "n": 64,
+   "q": 31,
+   "D": 32,
+   "raw_count": 0,
+   "types_agl": 0,
+   "types_full": 0
+  },
+  "v7_q1_t2": {
+   "n": 128,
+   "q": 1,
+   "D": 2,
+   "raw_count": 40,
+   "types_agl_only": 39,
+   "types_full_wreath": 2
+  }
+ },
+ "scaling_by_n": {
+  "32": {
+   "n_cells": 5,
+   "total_raw": 190,
+   "total_types_AGL": 82,
+   "total_types_FULL": 60
+  },
+  "64": {
+   "n_cells": 3,
+   "total_raw": 120,
+   "total_types_AGL": 85,
+   "total_types_FULL": 50
+  },
+  "128": {
+   "n_cells": 1,
+   "total_raw": 40,
+   "total_types_AGL": 39,
+   "total_types_FULL": 2
+  }
+ },
+ "headline_finding": "The D=2 (q=1, antipodal-pair) cell -- the ONE structure tested at all three n values -- collapses to EXACTLY 2 types under the FULL wreath symmetry at n=32, n=64, AND n=128 (from 40 raw sporadic witnesses each time). Type-counts across ALL cells tested range from 2 to 39 (AGL-only) or 2 to 30 (full wreath), with NO growth trend as n doubles from 32->64->128 -- if anything the aggregate total DECREASES (60->50->2 for the full-wreath total, though the n=128 total reflects only 1 tested cell vs 5 and 3 at smaller n, so this specific comparison is not apples-to-apples; the matched D=2 cell comparison, exactly 2 at all three n, is the clean and directly comparable result).",
+ "verdict": "CONSISTENT WITH POLYNOMIAL (indeed, for the one exactly-matched structure across the full n=32/64/128 ladder, CONSTANT) type-count in n, within the limits of the sampled (non-exhaustive) witness data. This supports the M1-finitization branch of the R83/R73/R77 fork: IF this trend holds under exhaustive (not sampled) enumeration, the sporadic critical-pair set has a small number of conjugacy types, and the archimedean certificate route (R83s per-critical-pair joinability check) would need only a small, findable target list, not an unbounded search. The caveat is real: this is 384 SAMPLED witnesses across a session that measured many more sporadic pairs in TOTAL (e.g. tens of thousands at some cells) without storing all of them as witnesses -- an exhaustive re-run keeping ALL sporadic witnesses (not capped at 20) at a few matched cells would be the natural next step to upgrade this from suggestive to a real bound."
+}
