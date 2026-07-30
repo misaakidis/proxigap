@@ -4606,3 +4606,55 @@ branch has ≤ 0.2180 bits of room with the extremizer exhibited. Unless
 the hierarchical form yields an exact IDENTITY (not an inequality) at
 the dyadic rows, this seed cannot touch the wall. R70's kill-test is
 exactly that: identity or inert.
+
+---
+
+## Pre-horizon behavior: what happens when you fit too much information in (2026-07-30, orchestrator draft for R71; assembled from banked exact items)
+
+The user asks: is the whole crystal space ultrametric with SPECIAL
+BEHAVIOR just before saturation — and what is the black-hole theory of
+that? Answer: yes, the space is globally ultrametric [EXACT], the
+horizon is not a place in the tree but a CAPACITY surface in
+fibre-size, and the pre-horizon regime has four banked signatures that
+assemble into a coherent BH theory.
+
+**1. Approaching capacity FORCES order — the model's membrane
+paradigm. [THEOREM-ADJACENT]** The two-branch law says near-maximal
+fibres are ANCHORED: you cannot approach saturation as gas — the
+census's argmax fibres are block-confined in every exhaustive q ≥ 3
+cell. Fitting too much information forces crystallization BEFORE
+collapse. The model's stretched horizon is not hot chaos but forced
+order: **the horizon is a crystal** (the no-glass result, seen from
+below).
+
+**2. The pre-horizon density of states is the Pascal equator — and its
+constant is the sliver. [EXACT]** Fibre growth runs up the binomial
+ladder C(B−1, j); the near-maximal regime is the binomial EQUATOR,
+whose density is Gaussian with normalization √(2πB) = 16√π at B = 128.
+**The program's one archimedean constant lives exactly at the
+pre-horizon** — the sliver is the model's brick-wall/near-horizon
+spectral density. (And by the Wallis collapse, that constant is
+tree-rational at every finite level: even the pre-horizon DOS is
+ultrametric-native, with π only as its limit shadow.)
+
+**3. The last shell before the horizon carries a defect. [MEASURED ×3]**
+The l = 12 half-occupancy anomaly — the deepest band shell is
+half-occupied, the count rounds up — is the model's innermost-shell
+irregularity, confirmed three independent ways. The tree is regular
+everywhere except the final step before capacity: a stretched-horizon
+anomaly with an arithmetic cause (the pattern demands g₁₂ = ½).
+
+**4. Criticality shows in the census exactly where it should.
+[MEASURED]** The anomalous cells — ties (209-way), sporadic argmaxes,
+positive excesses — cluster at the PHASE BOUNDARIES (small q, near
+the Frenkel line): pre-critical fluctuations, in the data, where the
+theory of critical slowing would put them.
+
+**The assembled BH theory:** capacity bound (Schwarzschild identity)
+→ forced crystallization on approach (anchoring theorem) → Gaussian
+equatorial DOS with the sliver as its constant → the half-occupied
+last shell as the horizon-adjacent defect → and CENSORSHIP: harith is
+the theorem that the capacity cannot be exceeded (no overfill, no
+glass, no impostor horizon). Ultrametric everywhere; special at the
+equator; censored at the top — with the archimedean constant sitting
+precisely on the boundary between the tree and its shadow.
