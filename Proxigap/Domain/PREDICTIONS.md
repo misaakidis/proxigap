@@ -2288,3 +2288,98 @@ matched instance (`n = 64, q = 3, t = 16, D = 4, B = 16`) is specified and **unr
 **Prediction: if the band sits at the same `k/n` there, the transition is universal in
 the deformation fraction; at a different `k/n` it is not — and only the matched cell can
 say.** Status: OPEN.
+
+## R104 (2026-07-30) — the spin map is real, the confinement inverts, and gauge is vocabulary
+
+**THE SPIN-STRUCTURE MAP LANDS — ONE LEVEL DOWN, AND IT IS THE FOLD.** The synthesis
+names `ℤ/2n → ℤ/n`, which collapses `σ`-parity (every pullback of a `ℤ/n`-character has
+even `ℤ/2n`-frequency). The right cover is `π : ℤ/n → ℤ/(n/2)`, deck `σ = T^{n/2}`,
+fibres `{x, x+n/2}` = the `μ₂`-**blocks** — **`π` is the fold** — and `foldE`/`foldO` are
+already machine-checked as its two isotypic projections. **Prediction: any future
+"double cover" proposal here should be tested by asking what the total space is; our
+configurations live on `ℤ/n`, so `ℤ/n` is the cover and anything above it covers nothing
+we have.** Status: EXACT.
+
+**BUT `harith` LIVES IN NEITHER PURE SECTOR — the confinement claim inverts.**
+Pure-even is **always empty** (one line: `σc = c` forces `A`, `B` to be block unions).
+Pure-odd is empty at `t = 2` — that emptiness *is* R102's excluded type — but
+**populated and vanishingly thin** at `t = 4`: `8/4456`, `64/1901312`, `144/3787376` =
+`0.180%`, `0.0034%`, `0.0038%`. **Over 99.99% of sporadic pairs are mixed.**
+**Prediction: no sector-confinement statement about `harith` will survive a census; the
+sectors bound the problem and do not contain it.** Status: KILLED.
+
+**AND THE ERROR HAS A NAME — the transferable one.** R89/R93's odd sector is the
+**equality case of R68's archimedean estimate**. **THE EQUALITY CASE OF A BOUND IS NOT
+THE LOCUS OF THE PROBLEM.** Same family as R100's "determined by the fourth point
+alone": an extremal witness read as a structural fact. **Prediction: this substitution
+will recur, and the check is one question — is this where the objects are, or where the
+bound is tight?** Status: EXACT.
+
+**#167 FIRED R102's PRE-REGISTERED TEST, AS PREDICTED.** R102 registered that at `q ≥ 2`
+the `σ`-exclusion weakens because syndrome matching on a `σ`-pair kills only the **odd**
+rows. `#167`: the exclusion **breaks** at `q = 2` (types `4 / 331 / 155` against `q = 1`'s
+exact `2`; the `t = 2` design degenerate at `q = 2`). **Mechanism confirmed — and it
+confirms that the sector's emptiness is a cell-specific arithmetic fact, not a
+confinement.** Status: CONFIRMED.
+
+**THE FREQUENCY FORM IS TRUE AND SAYS SOMETHING SHARPER THAN PROPOSED.** Relative to the
+base `ℤ/(n/2)`, odd `m = 2j+1` has base frequency `m/2 = j + ½`: **the odd spin
+structure's characters are exactly the half-integer (anti-periodic/NS) modes.** But
+`harith` does *not* live there. What does: **the band's odd rows ARE the half-integer
+modes, and R15.3's forced `p`-divisibility comes precisely from them** (`p^{q/2} | N(x₁)`).
+**THE CONSTRAINT SITS AT THE HALF-INTEGER MODES WHILE THE OBJECTS DO NOT.** **Prediction:
+this constraint-versus-object separation is the general shape — every "the problem lives
+at X" claim here should be re-tested as "the constraint is imposed at X".** Status:
+EXACT.
+
+**THE `½` INVENTORY IS COMPLETE AND THE TWO SURVIVORS DO NOT UNIFY.** Four halves, two
+covers: exponent `q/2` (a **count**, R89 — but of exactly the modes the domain cover
+indexes, so "count" and "cover" are **compatible**, not exclusive); rate `ρ = ½` (a
+**menu choice**, R76 — dead, attached to nothing); `ζ₈`/Maslov (a **phase**, on the
+metaplectic cover of the **symmetry group** — survives, fenced by R100); the
+anti-periodic shift (an **index offset**, on the **domain** cover — survives, new).
+**A phase is not an index offset**, exactly as R100 ruled a ceiling is not a Maslov
+index; **the same conflation exists in physics** (zero-point `½` vs the fermionic
+Matsubara shift) and we decline it. **Prediction: no further unification of these two;
+any proposal must first exhibit a map between a cover of the group and a cover of the
+space.** Status: EXACT.
+
+**GAUGE IS VOCABULARY, AND THE SIMPLEST REASON IS DECISIVE: THE PHASE TORUS DOES NOT
+ACT.** A gauge symmetry must act on the configuration space; our `c` are integral, and a
+generic phase rotation destroys integrality, so the torus has **no orbit inside the
+space** — R103's tiny homometry classes (`1, 2, 10, 31, 3, 4`) confirm it where a
+positive-dimensional orbit would be a continuum. The block factor is **measured** not to
+be a symmetry off the crystal (`400/400` vs `23/400`), and the lifting reading **assumes
+its conclusion** (fibre `=` orbit *is* `FibreTransitive` *is* `harith`) — **R85's
+circularity, fourth costume.** **Prediction: every frame proposed for `harith` will
+either fail the configuration-space test or reduce to R85; the circularity check stays
+the first duty.** Status: KILLED.
+
+**THE FOUR DERIVED LAWS TOUCH AT TWO POINTS, NOT FOUR.** KEEP conservation (= R92's
+sum-vs-product with the factor-49 falsifier) and time/terminal point (= the ultrametric
+sink, mode 12 at shell 12). DROP entropy/phase — R103 proved `harith` does not factor
+through mean-tower stage 1. COLLAPSE causality into time — "exact except inside the last
+ball" conflates **three** distinct ultrametric structures (the `μ_{2^k}` coset chain; the
+shell/`v₂` valuation; and the **overlap** ultrametric on configuration *pairs*, which R90
+gave a nonzero closed-form **excess** for and which is therefore *not* exactly
+ultrametric), and it is the third the claim requires. **Prediction: "ultrametric" will
+keep merging three different structures in this corpus; name which one before composing.**
+Status: BANKED (2 of 4).
+
+**Least action is the SIXTH name, not a mechanism** — `psum_block_eq_zero` under closed-
+shell nobility = Meissner expulsion = syndrome inertness = frustration-freeness = cluster
+property = least action. Recorded as a **lens** on `FRUSTRATION.FREE.IS.A.FOURTH.NAME`,
+not re-minted. The new content is the *direction*: **by A0 the extremal principle is the
+definition of existence, not an outcome of a dynamics.**
+
+**Provenance rulings (curator sweep 3).** `MILE.GAS.INDEX`: **EMP clears** — not because
+the concern was answered but because the identity edge to `SPORADIC.COLLAPSE.IS.CAPACITY`
+demotes it to a **lens**, and a lens does no independent load-bearing work; the threshold
+half stays unquotable (it rests on the refuted uniform-syndrome null). `NEG.G3.RESIDUAL`:
+**EMP clears** by the same test — a `0/800` closure confined to the degenerate `w = 2`
+corner cannot be load-bearing (R71's lesson); **parked**, re-open only off the corner.
+Three open rows **linked** (`KKH.C7.CEILING.TARGET` → its discharged odd family;
+`BACKUP.STATISTICAL.PRIME.TRANSFER` → the char-0 rigidity that makes it well-posed;
+`BACKUP.TENSOR.EIGENCONFIG` → the fold filtration its hook (i) names), one **linked as a
+second reading of one wall** (`DEEP.BIRTHDAY.PREFACTOR` → the largeness/usefulness
+separation: birthday gives the scale, natural proofs the mechanism).

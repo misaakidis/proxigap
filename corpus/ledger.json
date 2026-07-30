@@ -916,7 +916,7 @@
     "NEG.G3.RESIDUAL": {
       "id": "NEG.G3.RESIDUAL",
       "statement": "G3's fibre-intrinsic residual is closed 0/800 at n=32 - but ALL of it sits at w=2, the degenerate corner",
-      "status": "EMP",
+      "status": "MEASURED",
       "object": "C",
       "form": "residual symmetry census",
       "form_kind": "LENS",
@@ -925,7 +925,8 @@
       "cluster": "G1-G4",
       "scale": "0/800 at n=32, w=2 only, three candidate relations",
       "null": "three candidate relations enumerated, not an exhaustive class",
-      "edges": []
+      "edges": [],
+      "note": "*** R104 PROVENANCE RULING: PARKED WITH REASON, AND THE EMP FLAG CLEARS BY THE SAME TEST AS MILE.GAS.INDEX. The claim's own statement contains its scope and its defeat in one sentence: 'G3's fibre-intrinsic residual is closed 0/800 at n = 32 -- but ALL of it sits at w = 2, the DEGENERATE CORNER.' A measurement whose entire validating cell-set occupies a degenerate slice cannot be load-bearing anywhere, so there is nothing for an EMP flag to mark; status moves EMP -> MEASURED. THIS IS R71's STANDING LESSON APPLIED (SYNTHESIS sec 15: 'state the parameter slice a validating cell-set occupies' -- R71's own case was the census sitting entirely at t/D = 1), and it is the second row in this sweep to clear for a structural reason rather than a resolved concern. PARKED, NOT LINKED, AND THE REASON IS CONTENT: a 0/800 closure confined to w = 2 supports no edge that would not itself have to carry the degeneracy fence, so linking it would propagate the corner rather than illuminate it. RE-OPEN CONDITION, registered: the row becomes interesting again only if the residual is recomputed OFF the degenerate corner (w >= 3 at n = 32, or any w at larger n) -- until then it is a scope note, not a result. ***"
     },
     "REFRAME.YJ": {
       "id": "REFRAME.YJ",
@@ -2458,7 +2459,7 @@
     "MILE.GAS.INDEX": {
       "id": "MILE.GAS.INDEX",
       "statement": "The gas index G = C(n,a) C(n-a,a) / (2 p^w) predicts the PTE census in aggregate at 8 of 8 (n,B,w) settings. Summing over a gives the threshold: Sum_a C(n,a)C(n-a,a) = 3^n and p^w &gt;= n^{2 gamma n}, so the expected total is below 1 as soon as 2 gamma log_2 n &gt; log_2 3, i.e. gamma &gt; 0.7925 / log_2 n. TWO CORRECTIONS, both now resolved rather than outstanding. (i) The index IS the uniform-syndrome null that NEG.PTE.UNIFORM.NULL refutes, so the threshold derivation rested on a model since shown wrong - most solutions have some conditions holding identically and so live below codimension w. THRESH.STRATIFIED.TIGHT redoes the derivation stratum by stratum and the threshold comes out UNCHANGED, now with a proof (N_S &lt;= 3^{n(1-frac_S)}, the factor (1-frac_S) cancelling exactly) and with the extra content that it is TIGHT, saturated precisely by the coset/block family. (ii) The row-level score, previously '21 of 26, with five misses at G in (1,16), four at odd a - an unexplained parity suppression', is superseded by GAS.INDEX.RESOLUTION: over 50 fresh rows the index is EXACT where it has resolution (G &gt;= n: 22 rows, zero misses, ratio 1.000, G spanning 32 to 2.9e6) and the misses are exactly the G &lt; n rows, where solutions come in dilation orbits of size n so E[orbits] = G/n &lt; 1 and the modal outcome is zero. Zeros split 8 even and 11 odd - parity does nothing. So the row score is 22/22 where the index applies, with the applicability criterion G &gt;= n derived rather than fitted",
-      "status": "EMP",
+      "status": "MEASURED",
       "object": "Lambda_max",
       "form": "counting model for the gas",
       "form_kind": "LENS",
@@ -2482,7 +2483,8 @@
           "kind": "identity",
           "under": "Adjudicated at task #155 and NOT previously recorded on either claim (curator sweep 3 found the cross-link missing). MILE.GAS.INDEX's G = C(n,a)C(n-a,a)/(2 p^w) IS R13's annealed first moment E[N] = C(n,t)C(n-t,t) p^{-q} under (a,w) -> (t,q), the ONLY difference being the 1/2 unordered-pair correction (a disjoint pair {A,B} is counted twice by the ordered product). A LENS, not an independent result - do not count them as two."
         }
-      ]
+      ],
+      "note": "*** R104 PROVENANCE RULING (the curator left the EMP call to the reasoner; #155's linkage now recorded). THE EMP FLAG CLEARS -- AND IT CLEARS FOR A STRUCTURAL REASON, NOT BECAUSE THE CONCERN WAS ANSWERED ON ITS OWN TERMS. EMP marks a MEASUREMENT that is being used somewhere AS IF PROVED. Curator sweep 3 established the identity edge to SPORADIC.COLLAPSE.IS.CAPACITY: this claim's gas index G = C(n,a)C(n-a,a)/(2 p^w) IS R13's annealed first moment E[N] = C(n,t)C(n-t,t) p^{-q} under (a,w) -> (t,q), differing only by the 1/2 unordered-pair correction. ONCE THE CLAIM IS AN IDENTITY-LENS ON THE ANNEALED FIRST MOMENT, IT DOES NO INDEPENDENT LOAD-BEARING WORK AT ALL: everything it could support is supported by the annealed claim it duplicates, and that claim carries its own fences (R85: the annealed count OVERCOUNTS, the regime is CONDENSATION with E[N^2] >> E[N]^2; R84: near-flips are TYPICAL, so the full first moment does NOT force). A lens cannot be 'used as if proved' independently of what it is a lens on, so the flag has nothing left to flag. IT DOES NOT CONVERT TO A REFUTATION. The aggregate prediction -- the index matching the PTE census at 8 of 8 (n,B,w) settings -- was MEASURED and is not disputed; what is refuted is the UNIFORM-SYNDROME MODEL used to derive the threshold gamma > 0.7925/log2 n, and NEG.PTE.UNIFORM.NULL is the refutation. That correction is already recorded in this claim's own statement, which is why the claim is scoped rather than retired. CONSEQUENT USAGE RULE, binding: the THRESHOLD half of this claim must NOT be quoted -- it rests on a model shown wrong, since most solutions have some conditions holding identically and so live below codimension w. Anything wanting a threshold cites SPORADIC.COLLAPSE.IS.CAPACITY (R13's annealed criterion) together with R85's condensation fence, not this row. Status therefore moves EMP -> MEASURED: a measurement, correctly scoped, doing no unearned work. ***"
     },
     "MILE.NO.COUNTING": {
       "id": "MILE.NO.COUNTING",
@@ -3408,7 +3410,13 @@
       "lean": [
         "Not yet formalized in general. Present as native_decide instances: Proxigap/Cartography.lean. Template: Proxigap/KKH.lean (Lemma C.1). Target module: Proxigap/Domain/PerCode.lean or a new Proxigap/Domain/Tower.lean."
       ],
-      "edges": []
+      "edges": [
+        {
+          "to": "KKH.C7.ODD.GAP",
+          "kind": "needs",
+          "under": "R104 provenance ruling: the ODD antipodal family of [ABF26] Cor C.7 is DISCHARGED and formalized (Tower.lean sec 9), so the open obligation is now exactly the GENERAL (non-odd) case. Linked so the residual shows in FRONTIER as a partially-discharged obligation rather than an isolated open row"
+        }
+      ]
     },
     "KKH.C6.GENERAL": {
       "id": "KKH.C6.GENERAL",
@@ -4606,7 +4614,13 @@
       "home_anchor": "P1 — Statistical transfer of rigidity",
       "object": "delta_star",
       "payoff": "Backup route recorded with its exact entry point (the norm argument, powered by the already-formalized Crystal.lean) and its exact obstacle (the 138k-bit union-bound gap), so a future session starts at the second-moment-over-fields formulation rather than rediscovering the dead naive version. User preference on record: prove, don't randomize - this activates only if O1 resists everything else",
-      "edges": [],
+      "edges": [
+        {
+          "to": "GALOIS.BAND.ORBIT.UNGATED",
+          "kind": "needs",
+          "under": "R104 provenance ruling: the backup's WELL-POSEDNESS is exactly the char-0 rigidity -- a fixed non-crystalline pair has NONZERO integer norm N(A,B), so it defeats at most log2|N| primes -- which is what this target proves by Galois equivariance. The route is PARKED (user-flagged, deliberately not pursued; ~138k-bit union-bound deficit at parking time), but it is parked ON a proved foundation, and the link records which one"
+        }
+      ],
       "note": "RE-VALUED UPWARD 2026-07-28 (R7.5-bis, ROUTES.md): the Galois collapse (R7.5) and the no-deformations fact (formal-smoothness addendum) are ONE structural fact - mu_n is split finite etale over Z_p with trivial Frobenius, simultaneously 'no Galois orbits' and 'no deformations' - so the height/norm of N(A,B) is THE UNIQUE MECHANISM either frame permits for O1. P1 is not a backup among several; it is the only door, and its 137992-bit gap is the price of that uniqueness. Still gated behind the R2 priorities (rung 2 at n' = 128/256 over the prize field; the MDS/Gaudin sweep; the k = 3 twist run) per the R2.8 priority ordering. User directive stands: prove, in-house"
     },
     "BACKUP.TENSOR.EIGENCONFIG": {
@@ -4617,7 +4631,14 @@
       "home_anchor": "P2 — Tensor structure and eigenconfigurations",
       "object": "delta_star",
       "payoff": "Parks the tensor seed where it connects to already-formalized objects (foldPair = contraction; the factor-32 PSD target as Lasserre level 1) so the eventual scan starts from the repo's own tensor structure rather than from the literature cold. Most concrete first step when activated: scan tensor-code robustness results against R1's coupling lemma",
-      "edges": []
+      "edges": [
+        {
+          "to": "FOLDNETWORK.FILTRATION.THM",
+          "kind": "needs",
+          "under": "R104 provenance ruling: the backup's hook (i) is 'folding = tensor contraction, so the 2-adic induction is a statement about list-decoding under contraction of one factor'. That contraction structure IS this target, machine-checked -- DepthSector k is exactly the image of the k-fold pullback, and R104 item 1b adds that foldE/foldO are the two isotypic projections of the double cover pi : Z/n -> Z/(n/2). The tensor-literature SCAN remains unrun; the structure it would be scanned against is banked"
+        }
+      ],
+      "note": "*** R104 PROVENANCE RULING: LINKED, and the link is content rather than bookkeeping. Hook (i) of this backup -- 'folding = tensor contraction, so the 2-adic induction (R1) is a statement about list-decoding under contraction of one factor' -- names a structure that is now MACHINE-CHECKED under other words: FOLDNETWORK.FILTRATION.THM proves DepthSector k is exactly the image of the k-fold pullback, and R104 item 1b adds that the fold IS the double cover pi : Z/n -> Z/(n/2) with foldE/foldO its two isotypic projections. SO THE STRUCTURE THE SCAN WOULD BE RUN AGAINST IS BANKED; what remains unrun is the SCAN itself (tensor-product robustness, BaseFold-style protocols), together with hooks (ii) and (iii). The claim stays OPEN and stays a parked backup; the edge exists so the obligation renders in FRONTIER attached to the theorem it would consume rather than floating. ***"
     },
     "FOLDCOUPLING.IS.CRYSTALLINITY": {
       "id": "FOLDCOUPLING.IS.CRYSTALLINITY",
@@ -4801,7 +4822,13 @@
       "home_anchor": "birthday point",
       "object": "delta_star",
       "payoff": "Reframes the program's residue: the death certificate becomes a theorem-shape (exponent-blindness at the birthday point), the missing theory gets its sharpest name (jumping loci for orbit supports), and the zero-slack mystery gets its only explanatory candidate (the conserved index). Next actions each have a handle: the theta falsifier (cheap, dispatched), the Grauert-Mulich literature edge (one scan), the index conjecture (state chi for the crystal and compute it at n = 16 where all 540 jumps are known)",
-      "edges": [],
+      "edges": [
+        {
+          "to": "THE.WALL.IS.THE.LARGENESS.USEFULNESS.SEPARATION.A.NATURAL.PROOFS.TYPE",
+          "kind": "bounds",
+          "under": "R104 provenance ruling: 'the prize sits at its own birthday point, so every exponent-level tool is structurally blind' is a STRUCTURAL-BLINDNESS statement about the tool class, and the target is the corpus's proved form of the same blindness (the largeness/usefulness separation). The birthday observation gives the SCALE at which the blindness bites (eps*|F| = 2^128 = sqrt(2^256), equality exactly at the cap) while the target gives the MECHANISM. Neither implies the other; the edge records that they are two readings of one wall, so the open row is no longer isolated"
+        }
+      ],
       "note": "LAW 3 FORMALIZED WITH CATCH SEVENTEEN (Isodual.lean, 467 lines, standard axioms): under the STANDARD pairing the dual is x * RS[n-k] - twist by the COORDINATE character, k-independent (Smooth.dual_RSCode; the x^k formula Lean-refuted by not_dual_twist_pow, witness <x, x^{n-1}> = n != 0). Isoduality at rate 1/2 survives (isodual_half); the FOLD-character identification holds under the CONVOLUTION pairing <u,v>' = sum u(x)v(x^-1) (Pontryagin-natural, orthogonality n | i-j) - so 'the fold is the duality' is pairing-dependent: true for the group-canonical pairing, false for the standard one. Which pairing the deep structure prefers is now a real question. THE SQUEEZE MACHINE-CHECKED (squeeze_rs): metric wall (triangle, card_disagree_le) + algebraic wall (root counting) force 4m = |L|; two precision notes - only TWO codewords needed (the third makes the violation but does not pin m), and the algebraic wall is a hypothesis inherited from the syzygy construction (the theorem is metric AND algebraic => m = n/4, honest). Reusable: psum_pts_of_dvd (full Sum x^r = n [n|r]), sum_pow_mul_eval_eq, natCast_n_ne_zero, exists_poly. DEEP.md Layer (a) corrected in place",
       "scale": "Isodual.lean now 1035 lines: both isodualities machine-checked side by side (standard pairing -> coordinate twist x; convolution pairing -> fold twist x^{n/2}: conv_isodual_half - Law 3's 'the fold is the duality' is a THEOREM with its pairing named); DFT^4 = n^2 (dft_iterate_four, ~75 lines, same geometric-sum identity as the duality - 'why 4' now has a machine-checked face); THE SLIVER PINNED TO [4,5] BITS IN THE KERNEL (sliver_between_four_and_five_bits: 2^4 C(127,64) < 2^128 < 2^5 C(127,64), no 39-digit numeral evaluated; mathlib's central-binomial bounds insufficient - two Wallis-type inductions proved, and THE FINDING: the best inductive constant in the (an+b) C_n^2 >= 16^n family is a = 4 by the induction itself, vs the true Gaussian pi - the gap between 4 and pi IS the 4.83 bits: the cleanest evidence the sliver is a sqrt(pi), not an exponent); the participation-ratio pin (overlap_le_participation, exact rho = (k-1)/|L|, symmetric form rho + (1-rho)Y = Y + (1-Y)rho)"
     },
@@ -5612,7 +5639,8 @@
           "to": "NOGLASS.DEFICIT.THIRTYTWO",
           "kind": "needs"
         }
-      ]
+      ],
+      "note": "*** R104 ITEM 2 — LENS ADDED, NOT A NEW MECHANISM (the count of names goes up, the count of mechanisms does not). DEEP e8f37e7 proposes 'the crystal's extremal principle is an identity — the band is EXACTLY zeroed by the all-or-nothing character sum — so least action here is definitional, not dynamical'. THAT IS THIS CLAIM, in a sixth costume. The tally, stated once so it is not re-derived: closed-shell nobility = Meissner expulsion = syndrome inertness (CONDENSED.MATTER.FACE.IS.THREE.ITEMS, three names) = frustration-freeness (this claim, the fourth) = R101's cluster property (the fifth, and R101's own framing 'an IDENTITY not a limit' is already the point) = LEAST ACTION (the sixth). One machine-checked identity, psum_block_eq_zero, six vocabularies. WHAT IS GENUINELY NEW AND IS WHY THE LENS IS RECORDED RATHER THAN REFUSED: the DIRECTION of reading. By A0, existence MEANS passing a bounded check — so the extremal principle is not an outcome that some dynamics produces, it is the DEFINITION of existence, and there is no dynamics to derive it from. 'Least action is A0 read backwards' is a genuine reframing of a banked theorem and costs nothing to record. AND THE SECOND HALF COMPOSES WITH A BANKED KILL RATHER THAN ADDING ONE: physics' least action is STATIONARY PHASE, an asymptotic/archimedean statement, and R90 already DOWNGRADED the stationary-phase picture on the radial axis for exactly this reason — Hess(Q) = 2n*P_anti is a PROJECTION with spectrum {0, 2n}, so there is no transition width on the shell/sigma-parity axis at all and NO ASYMPTOTIC WINDOW CAN LIVE THERE. So 'identity, not limit' is R101's theme, R90's theorem, and R103.4's measured zero width — one fact seen three times, now four. NOTHING NEW TO BANK; the lens is filed here so the sixth name is findable from the first five. ***"
     },
     "DISORDER.IS.BOUNDARY.NOT.COUPLINGS": {
       "form": "SK: H itself is random (disorder = couplings). Ours: mu_n, band r=1..q, couplings g^(ra) all FIXED; y selects a level set.",
@@ -7787,7 +7815,8 @@
       "technique": "exact pointwise sigma-sector test c(x) = +-c(x+n/2) over Z (equivalent to Fourier-support parity, but integer and float-free), applied to the exhaustive syndrome-matching census",
       "terminal": false,
       "volatility": 2,
-      "edges": []
+      "edges": [],
+      "note": "*** R104 SUB-ITEM (user-prompted): THE FREQUENCY FORM, THE UNIFICATION SENTENCE SPLIT THREE WAYS, AND THE COMPLETE 1/2 INVENTORY. (A) THE FREQUENCY FORM LANDS, with the same one-level correction. Relative to the BASE circle Z/N with N = n/2, the cover is Z/2N = Z/n -- the shape the synthesis wanted, one level down. Base characters are zeta_N^{jx} (INTEGER frequencies); a sigma-anti-invariant function on Z/n has Fourier support on ODD m, and writing m = 2j+1 gives zeta_n^{mx} = zeta_{2N}^{(2j+1)x} = zeta_N^{jx} * zeta_{2N}^{x}, so IN THE BASE'S UNITS THE FREQUENCY IS m/2 = j + 1/2. THE ODD SPIN STRUCTURE'S CHARACTERS ARE EXACTLY THE HALF-INTEGER (anti-periodic / Neveu-Schwarz) MODES, and R89's measured 'sigma-anti-invariant: every EVEN row vanishes' reads verbatim as 'supported on half-integer base frequencies'. This also explains why the synthesis reached for Z/2n: our configurations live on Z/n, so Z/n must be the TOTAL SPACE and Z/2n covers nothing we have. (B) THE UNIFICATION SENTENCE ('the anomaly forces the double cover, the cover's odd sector carries the half-integer frequencies, and harith lives at exactly those modes') SPLITS THREE WAYS. Clause 2 is TRUE and is (A). Clause 1 is REFUSED: the metaplectic anomaly forces the metaplectic cover OF Sp, not pi : Z/n -> Z/(n/2), which exists UNCONDITIONALLY because it IS the fold -- an anomaly cannot force a cover that is already there for free. Clause 3 is REFUTED by this claim's own census: over 99.99% of sporadic pairs are MIXED, with support at both integer and half-integer base frequencies. BUT THE CORRECTED VERSION IS WORTH MORE THAN THE ORIGINAL: THE BAND'S ODD ROWS ARE EXACTLY THE HALF-INTEGER MODES, AND R15.3's FORCED p-DIVISIBILITY COMES PRECISELY FROM THEM (for each odd r <= q the unit u = r^{-1} contributes a DISTINCT prime above p, giving p^{q/2} dividing N(x_1)) -- SO THE CONSTRAINT SITS AT THE HALF-INTEGER MODES WHILE THE OBJECTS DO NOT. That constraint-versus-object separation is the same shape as this claim's bound's-equality-case-versus-problem's-locus finding. (C) THE COMPLETE 1/2 INVENTORY: four halves, two covers. (i) THE EXPONENT q/2 in p^{q/2}: R89 killed the criticality reading, it is #{odd r <= q} = ceil(q/2), A COUNT -- and the set it counts is now named, the odd rows ARE the half-integer modes of the domain cover, so this 1/2 is a count AND attached to a cover. (ii) THE RATE rho = 1/2: a MENU CHOICE from {1/2, 1/4, 1/8, 1/16} (R76), with no parameter for our objects to vary along (R103 item 3) and with R76's own test showing the structural '.5' survives at all four menu rates -- DEAD AND ATTACHED TO NOTHING. (iii) THE zeta_8 / MASLOV 1/2 (mu/4 = 1/2 from two turning points): attached to the METAPLECTIC cover OF THE SYMMETRY GROUP; R100 found the map exhibitable but fenced it as matched-signature-different-mechanism -- SURVIVES, FENCED. (iv) THE ANTI-PERIODIC FREQUENCY SHIFT: attached to the DOMAIN cover -- SURVIVES, newly exhibited. AND (iii) DOES NOT UNIFY WITH (iv), for two independent reasons: they are covers of DIFFERENT OBJECTS (symmetry group versus space), and they are DIFFERENT TYPES -- (iii) is a PHASE, a value of an 8th-root-of-unity cocycle, while (iv) is an INDEX OFFSET, a shift of the frequency label; a phase is not an index, exactly as R100 ruled that a ceiling in a divisor count is not a Maslov index. THE SAME CONFLATION EXISTS ON THE PHYSICS SIDE (the oscillator's zero-point 1/2 attributed to mu/4 versus the fermionic half-integer Matsubara shift from anti-periodic boundary conditions are two different 1/2's there too, coinciding numerically and routinely conflated), and we decline the same move. FINALLY, THE PROPOSED CUT 'every 1/2 that was a count or a choice died; the 1/2's attached to the double cover survive' IS NOT QUITE RIGHT: it has a CROSS-LINK, since the count ceil(q/2) counts exactly the modes the cover indexes, so for that one the two verdicts are COMPATIBLE, NOT EXCLUSIVE. ***"
     },
     "GAUGE.IS.THREE.QUOTIENTS.NOT.ONE.SYMMETRY.AND.THE.FOUR.LAWS.TOUCH.AT.TWO.POINTS": {
       "id": "GAUGE.IS.THREE.QUOTIENTS.NOT.ONE.SYMMETRY.AND.THE.FOUR.LAWS.TOUCH.AT.TWO.POINTS",

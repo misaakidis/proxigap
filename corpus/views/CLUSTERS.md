@@ -86,7 +86,7 @@ mindmap
       (unclustered)
         ■ THE.FINITE.PLACE.HAS.NEITHER.ORDER.NOR.ANGLE.AND.THE.QUANTIFIER.IS.THE.CLOSED.POINT
       G1-G4
-        ▨! NEG.G3.RESIDUAL
+        ▨ NEG.G3.RESIDUAL
       the bridge
         ■ SA.FREE.BOUND
       the fence

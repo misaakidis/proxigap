@@ -24489,6 +24489,74 @@ as a lens rather than re-minted, per instruction.*
             reading as matched-signature-but-DIFFERENT-MECHANISM, and that fence
             applies verbatim.  Two genuine double covers, no exhibited relation, no
             merged story.  REFUSED, not merely unproven.
+   ITEM 1f THE FREQUENCY FORM: IT LANDS, WITH THE SAME ONE-LEVEL CORRECTION -- AND IT
+   [EXACT]  RETROACTIVELY EXPLAINS WHY THE NOTE REACHED FOR Z/2n.  Relative to the BASE
+            circle Z/N with N = n/2, the cover is Z/2N = Z/n -- which is the shape the
+            note wanted, one level down.  Characters of the base are zeta_N^{jx}
+            (INTEGER frequencies).  A sigma-anti-invariant function on Z/n has Fourier
+            support on ODD m; writing m = 2j+1,
+                 zeta_n^{mx} = zeta_{2N}^{(2j+1)x} = zeta_N^{jx} * zeta_{2N}^{x}
+            so IN THE BASE'S UNITS THE FREQUENCY IS m/2 = j + 1/2.  THE ODD SPIN
+            STRUCTURE'S CHARACTERS ARE EXACTLY THE HALF-INTEGER MODES, the discrete
+            anti-periodic/NS frequencies, and R89's measured "sigma-anti-invariant:
+            every EVEN row vanishes" reads verbatim as "supported on half-integer base
+            frequencies".  EXHIBITED, and it is the reason the note's instinct was
+            right while its indexing was off by one: our configurations live on Z/n, so
+            Z/n must be the TOTAL SPACE and Z/2n covers nothing we have.
+   ITEM 1g THE UNIFICATION SENTENCE: ONE CLAUSE TRUE, ONE REFUSED, ONE REFUTED BY THIS
+   [SPLIT]  ROUND'S OWN CENSUS.  Proposed: "the anomaly forces the double cover, the
+            cover's odd sector carries the half-integer frequencies, and harith lives
+            at exactly those modes."
+            CLAUSE 2 IS TRUE AND IS ITEM 1f.  BANKED.
+            CLAUSE 1 IS REFUSED.  The metaplectic anomaly forces the metaplectic double
+            cover OF Sp; it does not force pi : Z/n -> Z/(n/2), which exists
+            UNCONDITIONALLY -- it is the fold, present with or without any anomaly.  An
+            anomaly cannot force a cover that is already there for free.  (Item 1e's
+            refusal, now with a second and sharper reason.)
+            CLAUSE 3 IS REFUTED BY ITEM 1c: 99.99%+ of sporadic pairs are MIXED, with
+            support at BOTH integer and half-integer base frequencies, so harith does
+            NOT live at the half-integer modes.
+            BUT THE CORRECTED VERSION IS REAL AND IS WORTH MORE THAN THE ORIGINAL: THE
+            BAND'S ODD ROWS ARE EXACTLY THE HALF-INTEGER MODES, AND R15.3's FORCED
+            p-DIVISIBILITY COMES PRECISELY FROM THEM (for each odd r <= q the unit
+            u = r^{-1} contributes a DISTINCT prime above p, giving p^{q/2} | N(x_1)).
+            SO THE CONSTRAINT SITS AT THE HALF-INTEGER MODES WHILE THE OBJECTS DO NOT.
+            That distinction is the whole content, and it is the same
+            constraint-versus-object separation that item 1c found between a bound's
+            equality case and the problem's locus.
+   ITEM 1h THE COMPLETE 1/2 INVENTORY, and it does NOT split the way the framing
+   [EXACT]  proposes -- there is a cross-link the "count or choice died, cover survived"
+            dichotomy does not allow.  FOUR halves, TWO covers:
+              (i)  THE EXPONENT q/2 in p^{q/2}.  R89 KILLED the criticality reading:
+                   it is #{odd r <= q} = ceil(q/2), A COUNT.  THAT KILL STANDS -- AND
+                   THE SET IT COUNTS IS NOW NAMED: the odd rows ARE the half-integer
+                   modes of the domain cover.  So this 1/2 is a count AND attached to a
+                   cover; "count" and "cover" are NOT exclusive verdicts, and the
+                   inventory's cleanest sentence is that the count is the CARDINALITY OF
+                   THE SET THE FREQUENCY-1/2 INDEXES.
+              (ii) THE RATE rho = 1/2.  R76: a MENU CHOICE from {1/2, 1/4, 1/8, 1/16};
+                   R103 item 3: no parameter for our objects to vary along, and R76's
+                   own falsifiable test showed the structural ".5" SURVIVES at all four
+                   menu rates.  DEAD, AND ATTACHED TO NOTHING.
+              (iii) THE zeta_8 / MASLOV 1/2 (mu/4 = 1/2 from two turning points).
+                   Attached to the METAPLECTIC cover OF THE SYMMETRY GROUP.  R100: the
+                   map IS exhibitable (the Weil cocycle carries Maslov mod 8; our
+                   banked scalar is sqrt(n)*zeta_8) but A3's mechanism is a CEILING, so
+                   it is FENCED as matched-signature-different-mechanism.  SURVIVES,
+                   FENCED.
+              (iv) THE ANTI-PERIODIC FREQUENCY SHIFT.  Attached to the DOMAIN cover
+                   pi : Z/n -> Z/(n/2).  NEW, exhibited at item 1f.  SURVIVES.
+            AND (iii) DOES NOT UNIFY WITH (iv), for two independent reasons.  FIRST,
+            item 1e: they are covers of DIFFERENT OBJECTS (the symmetry group versus
+            the space).  SECOND, THEY ARE DIFFERENT TYPES: (iii) is a PHASE -- a value
+            of an 8th-root-of-unity cocycle -- while (iv) is an INDEX OFFSET, a shift of
+            the frequency label.  A phase is not an index, exactly as R100 ruled that a
+            ceiling in a divisor count is not a Maslov index.  AND THE SAME CONFLATION
+            EXISTS ON THE PHYSICS SIDE: the oscillator's zero-point 1/2 (attributed to
+            mu/4, two turning points) and the fermionic half-integer Matsubara shift
+            (anti-periodic boundary conditions) are TWO DIFFERENT 1/2's there too, which
+            coincide numerically and are routinely conflated in loose writing.  We
+            decline the same move.
    ITEM 2  LEAST ACTION = A0 READ BACKWARDS: PRIOR ART, AND IT IS THE SIXTH NAME.  DO
    [PRIOR]  NOT RE-MINT -- attached as a LENS to the existing claim, per instruction.
    [+LENS]  THE BANKED CLAIM IS FRUSTRATION.FREE.IS.A.FOURTH.NAME [THM, object
@@ -24632,6 +24700,31 @@ as a lens rather than re-minted, per instruction.*
 > conclusion** (fibre `=` orbit *is* `FibreTransitive` *is* `harith`) — R85's circularity, **fourth**
 > costume.
 
+### R104.3 The `½` inventory, in one place
+
+| `½` | what it is | attached to | verdict |
+|---|---|---|---|
+| exponent `q/2` in `p^{q/2}` | `#{odd r ≤ q} = ⌈q/2⌉` — a **count** (R89, R15.3) | **the domain cover** — the odd rows *are* the half-integer modes | criticality reading **killed**; the count survives as the **cardinality of the set the frequency-`½` indexes** |
+| rate `ρ = k/n = ½` | a **menu choice** from `{½, ¼, ⅛, 1/16}` (R76) | nothing | **dead**; R76's own test shows the structural `.5` survives at all four rates |
+| `ζ₈` / Maslov `μ/4 = ½` | a **phase** (8th-root-of-unity cocycle value) | the **metaplectic** cover of the **symmetry group** | **survives, fenced** (R100: matched signature, different mechanism) |
+| anti-periodic frequency shift `m/2 = j + ½` | an **index offset** | the **domain** cover `π : ℤ/n → ℤ/(n/2)` | **survives**, newly exhibited (item 1f) |
+
+> **`[EXACT]` The two survivors do not unify, and the framing's dichotomy has a cross-link.** They sit
+> on **covers of different objects** (symmetry group versus space) and are **different types** — a
+> *phase* is not an *index offset*, exactly as R100 ruled that a ceiling in a divisor count is not a
+> Maslov index. The same conflation exists in physics (the oscillator's zero-point `½` from two
+> turning points versus the fermionic half-integer Matsubara shift are two different `½`s that
+> coincide numerically), and we decline it. And "every `½` that was a count or a choice died" is not
+> quite the right cut: the **count** `⌈q/2⌉` counts precisely the modes the **cover** indexes, so for
+> that one the two verdicts are **compatible, not exclusive**.
+
+> **`[EXACT]` What the frequency form buys, stated exactly.** The band's **odd rows are the
+> half-integer modes**, and R15.3's forced `p`-divisibility comes precisely from them — for each odd
+> `r ≤ q` the unit `u = r^{-1}` contributes a **distinct** prime above `p`, giving `p^{q/2} | N(x₁)`.
+> **So the constraint sits at the half-integer modes while the objects do not** (item 1c: `99.99%+`
+> of sporadic pairs are mixed). That constraint-versus-object separation is the same shape as item
+> 1c's bound's-equality-case-versus-problem's-locus, and it is the round's transferable distinction.
+
 ### R104.2 What changed
 
 ```text
@@ -24663,6 +24756,29 @@ as a lens rather than re-minted, per instruction.*
                   exact 2; the t = 2 design degenerate at q = 2), confirming R102's
                   mechanism AND item 1c's reading that the sector's emptiness is a
                   cell-specific arithmetic fact
+   ADDED  [EXACT] THE FREQUENCY FORM LANDS, with the same one-level correction: relative
+                  to the BASE circle Z/(n/2), odd m = 2j+1 gives base frequency
+                  m/2 = j + 1/2, so THE ODD SPIN STRUCTURE'S CHARACTERS ARE EXACTLY THE
+                  HALF-INTEGER (anti-periodic / NS) MODES, and R89's "every EVEN row
+                  vanishes" reads verbatim as "supported on half-integer base
+                  frequencies"
+   SPLIT          THE UNIFICATION SENTENCE, three clauses, three verdicts: clause 2 (the
+                  odd sector carries the half-integer frequencies) TRUE and banked;
+                  clause 1 (the anomaly forces the cover) REFUSED -- pi is the fold and
+                  exists unconditionally, so an anomaly cannot force a cover that is
+                  already free; clause 3 (harith lives at those modes) REFUTED by this
+                  round's census.  THE CORRECTED VERSION IS WORTH MORE: the BAND's odd
+                  rows ARE the half-integer modes and R15.3's forced p-divisibility comes
+                  precisely from them, so THE CONSTRAINT SITS AT THE HALF-INTEGER MODES
+                  WHILE THE OBJECTS DO NOT
+   ADDED  [EXACT] THE COMPLETE 1/2 INVENTORY (R104.3 table): four halves, two covers.
+                  The two survivors do NOT unify -- different objects (group vs space)
+                  and different TYPES (a phase is not an index offset, R100's ruling
+                  applied again) -- and the same conflation exists in physics between the
+                  oscillator's zero-point 1/2 and the fermionic Matsubara shift.  The
+                  "count or choice died, cover survived" cut has a CROSS-LINK: the count
+                  ceil(q/2) counts exactly the modes the cover indexes, so those two
+                  verdicts are compatible rather than exclusive
    REFUSED        THE w_2 COMPOSITION: the metaplectic Mp -> Sp covers the SYMMETRY GROUP
                   and pi covers the DOMAIN.  Two genuine double covers of different
                   objects, no exhibited relation, and R100's matched-signature-different-
