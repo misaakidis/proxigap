@@ -1064,3 +1064,14 @@ branch is polynomial — output-linear fibre listing, `O(n)` membership,
 FFT syndrome — and the gas branch is structureless. **Prediction: no
 complexity floor will be found for the gas branch either**, since R29's
 two quantifier reasons are untouched. Status: OPEN.
+
+H8. **Two-axis ultrametricity (added 2026-07-30).** On a chain-driven
+    platform (P8's ripple counter ideal: legs = radial axis), radial
+    three-scale overlaps satisfy the strong triangle inequality
+    EXACTLY (with integer mode-death heights), while lateral state-
+    overlap distributions show NO ultrametric organization (cube
+    statistics, no Parisi tree) — the exact INVERSE of the mean-field
+    spin-glass signature (lateral ultrametricity). Source: the chain
+    axiom + the fibres-are-cubes correction + measured concentration.
+    Status: OPEN — the model's only prediction that DISCRIMINATES it
+    from SK-type theories on one dataset.

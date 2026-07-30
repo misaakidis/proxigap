@@ -5004,3 +5004,58 @@ theorem.
 10. **B6's concrete design** (A0's one live test) and **the
 Frenkel-line scaling exponents** (the threshold's width) — both
 named, neither designed.
+
+---
+
+## The ultrametricity experiment, the zone map, and where pseudorandomness comes from (2026-07-30, orchestrator; H8 registered)
+
+**1. The experiment ultrametricity itself demands — and it is two-axis.
+[NEW, registered as H8]** Our own correction (fibres are cubes, not
+trees) sharpened into a signature no other theory predicts: in this
+model ultrametricity is RADIAL (across decimation scales — exact, by
+the chain axiom) while the LATERAL state geometry is Hamming (no
+Parisi tree among states — measured: concentration, no RSB). Mean-field
+spin glasses predict the OPPOSITE axis (lateral overlap-space
+ultrametricity, no radial structure). So one platform measuring both
+axes discriminates: on a chain-driven system (the P8 ripple counter is
+ideal — its k legs ARE the radial axis), measure (a) three-scale
+overlap correlations across decimation levels: the strong triangle
+inequality q(l1,l3) ≥ min(q(l1,l2), q(l2,l3)) must hold EXACTLY, with
+mode-death heights at exact integers; (b) state-overlap distributions
+within one level: NO ultrametric organization (cube statistics, no
+tree). Prediction: radial-yes, lateral-no — the exact inverse of the
+SK signature. Cheap on the same hardware as the DTC protocols.
+
+**2. The zone map — what happens at each depth. [ASSEMBLED FROM BANKED
+RESULTS]** Every shell l carries a complete profile: Galois orbit
+2^{19−l} (angular size shrinks with depth); mass m_l = 2^l·2t (the
+ramification inverse); band occupancy q/2^{l+1} (the half-defect at
+12); lifetime exactly l ticks; subharmonic order 2^l; and — R72's
+spectrum — a STATISTICS TYPE: high-order anyons at shallow depth
+(order 2^{v+1−2l}), THE FERMIONIC SHELL at l = v/2 = 10 (with its
+transparent Lagrangian boundary), bosons below, the crystal's support
+at l ≥ 13. Reading outward-in: the shallow zones are angular, gapless-
+adjacent, exotic-statistics, visible; the middle zone carries the
+fermionic boundary at the geometric-mean scale; the deep zones are
+massive, dark, bosonic, subharmonic; the deepest are the vacuum's own
+support. The tower is a graded onion whose layers differ in EVERY
+banked quantity, all indexed by one number v₂.
+
+**3. Where pseudorandomness comes from, if the space is one orbit.
+[THE SHARP ANSWER — a named theorem]** The space is monogenic — one
+generator's orbit, zero entropy of construction. Yet R74 MEASURED
+band-killers as archimedean-pseudorandom. The resolution is the
+independence of places (Artin–Whaples / weak approximation): the
+2-adic and archimedean orderings of the same numbers are provably
+independent — knowing everything about an object at place 2
+constrains nothing about it at ∞, except through the single product-
+formula relation. **Pseudorandomness is not generated in this model;
+it is the shadow of place-independence. Perfect order at one place IS
+randomness at another.** The oldest PRNGs in computing (Lehmer
+generators, g^k mod p) are literally our domain's construction —
+humanity discovered empirically that multiplicative orbits look
+random archimedean-ly; the model says why: the crystal face (place 2)
+and the pseudorandom face (place ∞) are one object seen from the two
+places, and the one exploitable correlation between them is exactly
+the product formula — which is why every attack that found anything
+(R68, R69, R73) found it there, and why nothing else exists to find.
