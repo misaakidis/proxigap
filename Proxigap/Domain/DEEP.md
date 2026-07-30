@@ -4496,3 +4496,46 @@ quasicrystal phase, theorem); it can only be pushed — by disordered
 constraints, by domain deformation (the registered ε-biased
 experiment), or by impostor-vacuum proliferation, whose ceiling is
 precisely harith: the prize is a no-glass theorem.*
+
+---
+
+## How does a black hole become glass? (2026-07-30, orchestrator; the Parisi-ultrametry observation is the keeper)
+
+**1. What a black hole is in-model. [EXACT RENAMING]** A black hole is
+a saturated fibre: a configuration whose indistinguishable-partner
+count exhausts the boundary budget (the Schwarzschild condition
+E = q·log₂p = n). Its microstates ARE the fibre members;
+S_BH = log|fibre|; and the bound on black-hole microstate degeneracy
+is — once again — harith. The adversarial search (#56) is, in this
+language, an attempt to overfill a black hole.
+
+**2. When it becomes glass: replica-symmetry breaking. [STRUCTURAL]**
+A black hole glasses when its microstate landscape develops
+hierarchical metastability — when the replica/wormhole saddles stop
+being dominated by one structure and organize into a Parisi hierarchy
+of competing near-vacua. In census language: when the QUENCHED count
+detaches from the ANNEALED count — which is precisely what the
+census's excess column measures. Current data: agreement (no RSB) in
+every large cell, with the small-q positive excesses as the only
+whisper of incipient glassiness. **The census is an RSB detector, and
+it reads "crystal."**
+
+**3. The keeper: Parisi's ultrametricity is our native geometry.
+[PRE-REGISTERED CANDIDATE]** The famously mysterious feature of the
+glass phase — Parisi's solution organizes pure states ULTRAMETRICALLY
+— is, in this model, not emergent but PRE-INSTALLED: the state space
+is natively 2-adic, and the tower IS an ultrametric tree. The model
+is pre-wired for exactly the hierarchy RSB would need; whether the
+black hole actually glasses is whether fibre weights SPREAD through
+that tree (RSB) or CONCENTRATE (replica-symmetric). harith is the
+statement that they concentrate: **Λ_max < 2^128 is the no-glass
+theorem for black holes — the horizon stays a crystal.** [The physics
+bridge (SYK: black holes ↔ disordered models) is flagged VOCAB-risk:
+SYK is fermionic and R50 killed our fermions; only the saddle/replica
+structure is claimed, not the SYK Hamiltonian.]
+
+One line: *a black hole is a full fibre; it becomes glass when its
+microstates break replica symmetry through the ultrametric tree the
+model already provides — the census reads no such breaking, and
+harith, in its fourth costume this week, is the theorem that the
+horizon cannot glass.*
