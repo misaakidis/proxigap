@@ -4239,3 +4239,68 @@ One line: *the whole edifice hangs on one sentence — existence is
 passing a bounded check — whose first witness is that entropy exists
 at all, whose quantitative face is the universe's code rate, and
 whose rivals differ from it in three elementary observables.*
+
+---
+
+## The universe's code rate, expanded (2026-07-30, orchestrator; feeds R66 duty 3)
+
+A0 mints "fraction of degrees of freedom constrained by law" as a
+physical quantity. The model actually carries THREE distinct rate-like
+quantities, each exact in-model, with exact identities linking two of
+them — and one new structural candidate at the end.
+
+**1. The code rate R = k/n = 1/2 — the self-dual pin. [THEOREM]**
+Half message, half check: as much law as freedom. This is not a
+parameter but a fixed point: the isodual/MacWilliams theorem pins the
+model at rate exactly ½, and the same ½ appears as the fold's
+survival fraction (P_even has dimension n/2) and the parity split.
+One number, three theorem-level appearances: the model's macro-law/
+freedom balance is exactly even.
+
+**2. The band fraction q/n — and it IS the temperature. [EXACT
+IDENTITY]** The fraction of modes the band actively enforces is q/n;
+by the Schwarzschild tuning q·log₂p = n this equals 1/log₂p = T.
+
+>  **The universe's law-bandwidth ratio is its temperature:
+>  q/n = T = 1/log₂ p.**
+
+Law-dense worlds are cold; law-sparse worlds are hot. (At the prize
+instance: q/n = 2⁻⁸ = 1/256.) The physical CALIBRATION — which
+physical temperature this is, in what units — is honestly open (the
+token bridge again); the identity itself is exact.
+
+**3. The condensate fraction (63/63.5 ≈ 0.992) — how crystalline the
+state is. [MEASURED]** Distinct from both: rates 1 and 2 are about
+the LAW; this is about the STATE.
+
+**The new structural candidate: the ¼ as the correctable radius.
+[CANDIDATE — firewall applies, but note it is parameter-free]** A
+rate-½ MDS code has distance d = n/2 + 1 and unique-decoding radius
+d/2 ≈ n/4: **the correctable-error fraction of a self-dual MDS world
+is exactly ¼ = (1−R)/2 at R = ½.** The most famous unexplained ¼ in
+physics is Bekenstein–Hawking's S = A/4. If entropy counts
+correctable configurations — states the code can still pull back —
+the ¼ is not a convention but the decoding radius of the self-dual
+point. Unlike the killed numerology items this has NO free parameter
+(¼ follows from R = ½, which is a theorem), but it must still face
+the firewall: R66 duty 3 is amended to price exactly this — does the
+BH derivation's ¼ admit a decoding-radius reading, or is this two
+quarters passing in the night?
+
+**What measuring the code rate would even mean, operationally.** Three
+inequivalent operationalizations, to keep separate: (i) LAW-COUNTING:
+enforced constraint families vs total mode families (the Noether set
+vs the free sector — finite vs enormous: the universe is manifestly
+law-sparse in this count, consistent with q/n ≪ 1, and the count IS
+the temperature by identity 2); (ii) RECOVERY: what fraction of a
+system's degrees of freedom can be corrupted with the rest recovering
+it — the holographic error-correction experiments' quantity (AdS
+reconstruction wedges), which is the DECODING-radius operationalization
+(the ¼ candidate's home); (iii) COMPRESSION: true information content
+vs apparent DOF (the holographic bound itself is this rate, area/
+volume). The model says (i) and (ii) are tied by the MDS relation and
+(i) is the temperature — so A0 predicts the three operationalizations
+are NOT independent: measure any two and the third is fixed. That —
+the consistency relation among three independently measurable rates —
+is the code-rate story's genuine falsifiable content, and it needs no
+new physics to state.
