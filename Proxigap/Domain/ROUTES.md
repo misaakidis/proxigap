@@ -14137,3 +14137,228 @@ them instructively: `ζ₈` is *not* the double-cover phase (the cover's kernel 
 second occurrence of the same factor-4 confusion R57 corrected, with the correct home being the Weil
 index and Milgram's `σ = 1`), and "Dirac spinor = the Weil rep" dies on both the algebra (Clifford
 versus Weyl) and on R50.1's absent fermions.
+
+
+---
+
+## R63 (task #109) — wormholes: the renaming chain is EXACT (harith = "no configuration has more than `2^128 − 1` mouths", the best one-sentence statement of the prize for physicists), the flagged causality claim is CORRECTED (the band cuts across all shells; what protects causality is one-slice-ness plus fold-covariance), ER=EPR is a tautology in-model, and "one and all" is a pun (2026-07-30)
+
+*Adjudication of DEEP's "Wormholes, ER=EPR, and how the crystal is both one and all", with the
+coordinator's flag on duty (4) as an input. Arithmetic in `experiments/r63_wormholes.py`.*
+
+### R63.0 Verdicts
+
+```text
+  duty / claim                      tag          verdict
+  --------------------------------  -----------  -----------------------------------------
+  (1) the RENAMING CHAIN            [EXACT], and THE STRONGEST ITEM, and it survives: the
+   fibre = mouth bundle;            PRICED       census fibre IS the PTE-equivalence class
+   Λ_max = max connectivity;                     of M = {M} ∪ its wormhole partners, so
+   harith = a mouth bound                        Λ_max = max class size and MOUTHS =
+                                                 Λ_max − 1. Verified on small censuses
+                                                 (n = 16, q = 2: Λ_max = 4, mouths = 3).
+                                                 Exact as a TRANSLATION, zero mathematical
+                                                 gain, vocabulary STIPULATED not earned
+  (4) "a wormhole connects          CORRECTED    the flag is right: the band {1..q} contains
+   configurations agreeing on all                rows at EVERY depth 0..log₂q
+   shells up to depth log₂q"                     (2^{11−l} rows at depth l for l ≤ 11 at the
+                                                 prize, 1 at l = 12), so band-agreement is
+                                                 not agreement "up to a depth" and the
+                                                 "deep/dark sector" and "shell-preserving"
+                                                 framing must go
+  → and the REPLACEMENT              [EXACT]      p_r(fold M) = p_{2r}(M), so PTE-agreement on
+                                                 rows 1..q DESCENDS to rows 1..⌊q/2⌋ one
+                                                 level down (verified: 69 PTE pairs across
+                                                 five cells, all descend). Causality is
+                                                 protected because the relation is between
+                                                 two configurations on ONE slice and the fold
+                                                 carries it COVARIANTLY — not because it
+                                                 preserves shells
+  ER = EPR in-model                 TRUE AND     both sides are DEFINED as PTE-equivalence,
+                                    EMPTY        so their identity is a tautology carrying no
+                                                 information. Physics's ER=EPR has content
+                                                 because the two sides are independently
+                                                 defined. Same verdict shape as R41.1's
+                                                 finite Cardy condition
+  → the traversable / non-           [EXACT]      this half is NOT a tautology: groupoid
+    traversable refinement                        reachability is independent of moment
+                                                 equality, so "anchored = connected AND
+                                                 reachable, sporadic = connected and NOT
+                                                 reachable" is real content — and it is the
+                                                 crystal/gas split
+  "replica wormhole = the           [VOCAB]      same connected/disconnected BOOKKEEPING,
+   connected saddle = λ ≠ 0"                      different objects (a saddle of a
+                                                 gravitational path integral vs a nonzero
+                                                 term in a moment expansion)
+  "one fermion or the whole         SEMANTIC     the "tension" is an ambiguity of reference,
+   substrate" via BASIS             + PUN        not a paradox: "the crystal" denotes both one
+                                                 comb and the family of n stabilizer
+                                                 eigenvectors. Noting that a basis is both
+                                                 its vectors and their span dissolves the
+                                                 ambiguity and proves nothing
+  → and via CYCLICITY                PUN          "one generator's orbit is the whole space"
+                                                 is the definition of cyclic (= axiom A1); a
+                                                 generator is not the group. Pun on "one"
+  "geometry is gauge, connectivity  [EXACT],     correct and already banked: R36's Galois
+   is truth"                        not new      invariance makes angular position
+                                                 frame-relative while moment equality is
+                                                 Galois-stable. A good slogan for banked facts
+```
+
+### R63.1 Duty (1): the renaming chain is exact, and here is its price
+
+```text
+   the census fibre containing M  =  { M' : p_r(M') = p_r(M) for all r = 1..q }
+                                  =  { M }  ∪  { wormhole partners of M }
+   Λ_max = max fibre cardinality           ⟹   max MOUTHS = Λ_max − 1
+   n = 16, q = 2, |M| = 4 : classes 1817, Λ_max = 4, max mouths = 3   (the 4 cosets of μ_4)
+   n = 16, q = 2, |M| = 8 : classes 12457, Λ_max = 6, max mouths = 5
+```
+
+> **`[EXACT]` The chain holds with one off-by-one that must be carried: **`harith ⟹` no
+> configuration has more than `2^128 − 1` wormhole mouths**, because `Λ_max` counts the class
+> *including* `M`. So the one-sentence form the coordinator flagged as the round's strongest item is:
+>
+> > *"No configuration of the crystal has more than `2^128` wormhole mouths."*
+>
+> — accurate to within the off-by-one, which at `2^128` is immaterial in prose and load-bearing in a
+> theorem statement.**
+>
+> **And the price, stated plainly because the item's value depends on it.** The identification
+> *"wormhole = PTE pair"* is a **stipulation**: it defines the word by the census's existing relation,
+> so the chain is a faithful **translation** of the prize into physicists' vocabulary and **not** a
+> derived correspondence with any gravitational object. Mathematical gain: **0.0000 bits.**
+> Communication gain: real, and this is the honest way to bank it — *the sentence is the best available
+> statement of the prize for a physics audience precisely because it renames rather than claims.*
+> Anyone quoting it must not also claim the model contains gravity's wormholes; R55 already established
+> what the model's gravity does and does not have.**
+
+### R63.2 Duty (4): the flag is correct, and the replacement is fold-covariance
+
+**The flagged error, measured.** The draft says a wormhole connects configurations *"agreeing on all
+shells up to depth `log₂q`"* — the connection living *"in the deep/dark sector"* and being
+*"SHELL-PRESERVING, i.e. spacelike"*. The band's actual shell content:
+
+```text
+   n = 2^20, q = 4096 : rows at depth l = 0..12, counts 2048, 1024, 512, …, 2, 1, 1
+   n = 2^10, q = 32   : rows at depth l = 0..5,  counts 16, 8, 4, 2, 1, 1
+   EVERY depth 0..log₂q contains band rows, at every cell
+```
+
+> **`[CORRECTED]` The band `{1,…,q}` contains rows at **every** depth from `0` to `log₂q` — indeed
+> *most* of its rows are at depth `0` (2048 of 4096 at the prize). So band-agreement is **not**
+> agreement "up to a depth", the connection does **not** live in the deep sector, and
+> "shell-preserving" is not a property the band has. All three phrases must go. (This is the same
+> hazard R41.2 flagged for dimensional language and R57.3 for reciprocity language: a plausible
+> geometric phrase attaching to an object that does not have the property.)**
+
+**The replacement, which is exact and is the round's second result.** The fold is `x ↦ x²`, so for the
+multiset pushforward `p_r(fold M) = Σ_{x∈M}(x²)^r = p_{2r}(M)`. Hence:
+
+```text
+   M, M' agree on rows 1..q   ⟹   fold M, fold M' agree on rows r with 2r ≤ q
+                              ⟹   agreement on rows 1..⌊q/2⌋ at level n/2
+
+   verified: 69 PTE pairs over five cells — (16,2), (16,3), (16,4), (32,2), (32,3) —
+             every one descends, 0 counterexamples
+```
+
+> **`[EXACT]` **A wormhole is a relation between two configurations on the SAME domain — one time
+> slice — and the fold carries it covariantly to the next slice with the band width HALVED.** That is
+> R38.1/R40.1's band-descent, seen in the wormhole coordinate. **So causality is protected, and the
+> correct reason is one-slice-ness plus covariance, not shell-preservation:** the relation never
+> relates configurations at different depths because both of its arguments live at the same depth by
+> construction, and folding maps wormholes to wormholes rather than across the filtration. No closed
+> timelike curve, and the proof is the covariance identity rather than a property of the band.
+>
+> **What survives of the draft's "same theorem as always" claim:** the *conclusion* survives (no CTCs,
+> for free), and its stated *mechanism* is replaced. R62's boost-absence theorem is still the right
+> companion — nothing crosses the filtration — but it applies to symmetries, not to the wormhole
+> relation, which does not need it.**
+
+### R63.3 ER = EPR is a tautology; its refinement is not
+
+> **`[TRUE AND EMPTY]` The draft says entanglement (identical band moments) and geometric connection
+> (membership in the connected saddle) *"are THE SAME RELATION by construction"* and that ER=EPR *"is
+> not imported; it is the definition of the census."* Both sentences are correct, and together they
+> empty the claim: **if both sides are one definition, their equality carries no information.**
+> Physics's ER=EPR is a *conjecture* precisely because entanglement (a property of a state) and
+> geometric connection (a property of a bulk) are defined independently and might have disagreed. Here
+> they cannot disagree. Same verdict shape as R41.1's finite Cardy condition — *"a theorem that
+> classifies nothing"* — and it should be tagged that way rather than as a success.**
+
+> **`[EXACT — the half that is not a tautology]` The **traversable / non-traversable refinement** has
+> real content, because groupoid reachability is an **independent** predicate (`BlockReachable`, not
+> definable from moment equality): anchored pairs are connected **and** reachable by block moves,
+> sporadic pairs are connected and **not** reachable. **So the crystal/gas split is exactly the
+> traversable/non-traversable split**, and that is a genuine dichotomy the ER=EPR frame did not supply
+> but does organise. This is the item worth keeping from the section.**
+
+### R63.4 "One and all" is an ambiguity and a pun
+
+> **`[SEMANTIC]` (1) The basis argument. `Stabilizer.lean`'s `n` coset-character combs are `n`
+> orthogonal joint eigenvectors in dimension `n` — banked, and unaffected. But "a basis is
+> simultaneously a collection of individual vectors and the generating set of the entire space" is not
+> a resolution of a tension; it is the observation that **the word "the crystal" is used for two
+> different things** (one comb; the family). Dissolving an ambiguity of reference proves nothing, and
+> the honest fix is two words. Recommendation: reserve *"a comb"* for the vector and *"the crystal
+> basis"* for the family.**
+>
+> **`[PUN]` (2) The cyclicity argument. *"The domain `μ_n` is monogenic — ONE generator's orbit is the
+> whole space"* is the definition of a cyclic group, i.e. axiom `A1` restated (R60), and **a generator
+> is not the group it generates.** "One thing can be everything" trades on two senses of "one".
+> Third pun caught in this queue after R47.1 ("the fundamental representation") and R59's char-2
+> polarization item; the pattern is worth a standing note — *a sentence that becomes true only by
+> letting a word change referent mid-clause is not a finding.***
+
+The section's remaining item is sound and already banked: **"geometry is gauge, connectivity is
+truth"** is R36 in a slogan — the Galois action moves angular positions (so Hamming distances and
+positions are frame-relative) while moment equality is Galois-stable — and `[EXACT, not new]` is the
+right tag.
+
+### R63.5 What changed
+
+```text
+   ADDED  [EXACT, priced] the renaming chain: fibre = PTE class = {M} ∪ its wormhole partners,
+                  Λ_max = max class size, MOUTHS = Λ_max − 1 (verified: n = 16, q = 2 gives
+                  Λ_max = 4 and 3 mouths, the four cosets of μ_4). So harith ⟹ no configuration
+                  has more than 2^128 − 1 mouths. Exact as a TRANSLATION; the vocabulary is
+                  STIPULATED, mathematical gain 0.0000, communication gain real
+   ADDED  [CORRECTED — the flagged item] the band {1..q} contains rows at EVERY depth 0..log₂q
+                  (2048 of 4096 at depth 0 at the prize), so "agreeing on all shells up to depth
+                  log₂q", "the deep/dark sector" and "shell-preserving" are all wrong and must go
+   ADDED  [EXACT — the replacement] p_r(fold M) = p_{2r}(M), so PTE-agreement on 1..q descends to
+                  1..⌊q/2⌋ (69 pairs over five cells, 0 counterexamples): a wormhole relates two
+                  configurations on ONE slice and the fold carries it COVARIANTLY with the band
+                  width halved. Causality is protected by one-slice-ness plus covariance, and the
+                  conclusion (no CTCs) survives with its mechanism replaced
+   ADDED  [TRUE AND EMPTY] ER=EPR in-model is a tautology — both sides are one definition — so it
+                  must be tagged as R41.1's Cardy condition was, not as a success
+   ADDED  [EXACT] but the traversable/non-traversable refinement is real content, because groupoid
+                  reachability is independent of moment equality: the crystal/gas split IS the
+                  traversable/non-traversable split
+   ADDED  [NOTE]  third pun caught in this queue (R47.1, R59.3, R63.4): a sentence that becomes
+                  true only by letting a word change referent mid-clause is not a finding
+   SEMANTIC       "one and all" via BASIS: an ambiguity of reference, not a paradox — reserve
+                  "a comb" for the vector and "the crystal basis" for the family
+   PUN            "one and all" via CYCLICITY: the definition of a cyclic group (axiom A1), and a
+                  generator is not the group
+   [VOCAB]        "replica wormhole = the connected saddle": same bookkeeping, different objects
+   [EXACT, not new] "geometry is gauge, connectivity is truth" = R36 in a slogan
+```
+
+**The finding, in one sentence.** The section's strongest item survives exactly and its weakest fails
+exactly where the flag said it would: the **renaming chain is faithful** — the census fibre *is* the
+bundle of a configuration's wormhole partners, `Λ_max` *is* maximal wormhole connectivity, and
+`harith` *is* the statement that no configuration has more than `2^128 − 1` mouths, which is the best
+one-sentence rendering of the prize for a physics audience **precisely because it renames rather than
+claims** (stipulated vocabulary, zero mathematical gain); while the causality paragraph's premise is
+false — **the band `{1..q}` has rows at every depth `0..log₂q`, most of them at depth `0`**, so
+"agreeing up to depth `log₂q`", "the deep/dark sector" and "shell-preserving" all go — and its
+conclusion survives on a different and exact mechanism: `p_r(fold M) = p_{2r}(M)`, so a wormhole is a
+relation on **one** time slice that the fold carries **covariantly** to the next with the band width
+halved (69 pairs checked, none failing), which forbids closed timelike curves without needing any
+shell-preservation at all; ER=EPR meanwhile is a **tautology** in-model since both of its sides are the
+same definition — its traversable/non-traversable refinement is the part with content, being exactly
+the crystal/gas split — and the "one and all" resolution is an ambiguity of reference plus a pun on
+"one", the third pun this queue has had to catch.

@@ -267,11 +267,24 @@ def analyse(sigs, n_periods, hann=False, k=2):
     mu = float(np.median(bg))
     sd = 1.4826 * float(np.median(np.abs(bg - mu)))
 
+    # SECONDARY, post-hoc (declared as such in notes/reanalysis_2309_11560.md): local
+    # prominence.  The preregistered global background cannot distinguish a LOCKED peak from
+    # a broadband shoulder, because the median over the empty part of the spectrum makes
+    # sigma_bg tiny.  Prominence = S(nu0) / median(S over an annulus 0.01 <= |nu-nu0| <= 0.03)
+    # is large only for a peak that is locally sharp, which is what "locked" means.
+    def prominence(nu0):
+        d = np.abs(nu_f - nu0)
+        ann = (d >= 0.01) & (d <= 0.03) & (nu_f <= 0.5)
+        if ann.sum() < 5:
+            return float("nan")
+        return float(S_fine[np.argmin(d)] / max(np.median(S_fine[ann]), 1e-300))
+
     rows = {}
     for name, p in zip(TESTED_NAMES, P_test):
         z = (p - mu) / sd if sd > 0 else float("inf")
         call = "PRESENT" if p > mu + 5 * sd else ("absent" if p < mu + 3 * sd else "INCONCLUSIVE")
-        rows[name] = {"power": float(p), "z": float(z), "call": call, "allowed": name in ALLOWED}
+        rows[name] = {"power": float(p), "z": float(z), "call": call, "allowed": name in ALLOWED,
+                      "prom": prominence(TESTED[name])}
 
     # blind peak search
     m = (nu_f > 3 * base) & (nu_f <= 0.5)
@@ -292,6 +305,8 @@ def analyse(sigs, n_periods, hann=False, k=2):
     return {"mu_bg": mu, "sigma_bg": sd, "rows": rows, "blind_peaks": kept,
             "nondyadic_peaks": nd, "R": R,
             "max_forbidden_z": max(r["z"] for n, r in rows.items() if not r["allowed"]),
+            "max_forbidden_prom": max(r["prom"] for n, r in rows.items() if not r["allowed"]),
+            "prom_quarter": rows["1/4"]["prom"],
             "argmax_forbidden": max(((r["z"], n) for n, r in rows.items() if not r["allowed"]))[1],
             "z_quarter": rows["1/4"]["z"],
             "nondyadic_frac": (nd[0][1] / kept[0][1]) if (nd and kept) else 0.0,
@@ -308,7 +323,8 @@ def dyadic_ok(nu, k=2, tol=0.0):
 
 def fmt(a, k=2, base=1 / 400.0):
     out = [f"  background: mu = {a['mu_bg']:.3e}  sigma = {a['sigma_bg']:.3e}   (R = {a['R']})"]
-    out.append("  {:>5}  {:>11}  {:>9}  {:>13}  {}".format("nu", "power", "z", "call", "status"))
+    out.append("  {:>5}  {:>11}  {:>9}  {:>8}  {:>13}  {}".format(
+        "nu", "power", "z", "promin", "call", "status"))
     for name, r in a["rows"].items():
         tag = "ALLOWED" if r["allowed"] else "forbidden"
         flag = ""
@@ -316,8 +332,8 @@ def fmt(a, k=2, base=1 / 400.0):
             flag = "   (allowed-but-empty)"
         if (not r["allowed"]) and r["call"] == "PRESENT":
             flag = "   <-- FORBIDDEN PEAK"
-        out.append("  {:>5}  {:11.4e}  {:9.1f}  {:>13}  {}{}".format(
-            name, r["power"], r["z"], r["call"], tag, flag))
+        out.append("  {:>5}  {:11.4e}  {:9.1f}  {:8.2f}  {:>13}  {}{}".format(
+            name, r["power"], r["z"], r["prom"], r["call"], tag, flag))
     out.append("  blind peaks > 5 sigma (strongest 8):")
     for nu0, p0 in a["blind_peaks"][:8]:
         ok, nm = dyadic_ok(nu0, k, 2 * base)
@@ -375,7 +391,6 @@ def main():
     print("    leg a <Sz>(t=1..8) = " + " ".join("{:+.3f}".format(x) for x in r0["sz_a"][0]))
     print("    leg b <Sz>(t=1..8) = " + " ".join("{:+.3f}".format(x) for x in r0["sz_b"][0]))
     print("    -> period 4 confirmed on both legs, in quadrature: emergent Z4 from Z2 hardware.")
-    a0 = analyse(r0["sz_a"], 8)
     rep["solvable"] = {"sz_a": r0["sz_a"][0].tolist(), "sz_b": r0["sz_b"][0].tolist()}
 
     # [1] integrator convergence, judged on the SPECTRUM ---------------------------
@@ -403,13 +418,14 @@ def main():
         print("\n  --- N = {} qubits ---".format(2 * N0))
         print(fmt(a, base=base))
         trend.append((2 * N0, a["z_quarter"], a["max_forbidden_z"], a["argmax_forbidden"],
-                      a["nondyadic_frac"]))
+                      a["nondyadic_frac"], a["prom_quarter"], a["max_forbidden_prom"]))
         rep["primary"][2 * N0] = a
     print("\n  SIZE TREND (the preregistered falsification discriminator):")
-    print("    {:>4}  {:>12}  {:>16}  {:>10}  {:>18}".format(
-        "N", "z(1/4)", "max z(forbidden)", "at", "nondyadic/peak"))
-    for N, zq, zf, nm, nd in trend:
-        print("    {:>4}  {:12.1f}  {:16.1f}  {:>10}  {:18.4f}".format(N, zq, zf, nm, nd))
+    print("    {:>4}  {:>11}  {:>15}  {:>8}  {:>14}  {:>10}  {:>13}".format(
+        "N", "z(1/4)", "max z(forbid)", "at", "nondyad/peak", "prom(1/4)", "max prom(fb)"))
+    for N, zq, zf, nm, nd, pq, pf in trend:
+        print("    {:>4}  {:11.1f}  {:15.1f}  {:>8}  {:14.4f}  {:10.2f}  {:13.2f}".format(
+            N, zq, zf, nm, nd, pq, pf))
     rep["primary_trend"] = trend
 
     # [3] clean replication of their Fig. 4(b) -------------------------------------
@@ -434,15 +450,17 @@ def main():
                   nA, r["N"] - nA, ent[0], ent[9], ent[99], ent[-1], ent.max(), smax,
                   ent[-1] / smax))
         trend2.append((2 * N0, a["z_quarter"], a["max_forbidden_z"], a["argmax_forbidden"],
-                       a["nondyadic_frac"], ent[-1] / smax))
+                       a["nondyadic_frac"], ent[-1] / smax, a["prom_quarter"],
+                       a["max_forbidden_prom"]))
         rep["fig4b_clean"][2 * N0] = {"analysis": a, "ratio_34_14": ratio,
                                       "entropy": ent.tolist(), "S_max": smax,
                                       "sz_a": sig.tolist()}
     print("\n  SIZE TREND (clean):")
-    print("    {:>4}  {:>12}  {:>16}  {:>10}  {:>15}  {:>10}".format(
-        "N", "z(1/4)", "max z(forbidden)", "at", "nondyadic/peak", "S(400)/Smax"))
-    for N, zq, zf, nm, nd, se in trend2:
-        print("    {:>4}  {:12.1f}  {:16.1f}  {:>10}  {:15.4f}  {:10.3f}".format(N, zq, zf, nm, nd, se))
+    print("    {:>4}  {:>11}  {:>15}  {:>8}  {:>13}  {:>11}  {:>10}  {:>12}".format(
+        "N", "z(1/4)", "max z(forbid)", "at", "nondyad/pk", "S(400)/Smax", "prom(1/4)", "maxprom(fb)"))
+    for N, zq, zf, nm, nd, se, pq, pf in trend2:
+        print("    {:>4}  {:11.1f}  {:15.1f}  {:>8}  {:13.4f}  {:11.3f}  {:10.2f}  {:12.2f}".format(
+            N, zq, zf, nm, nd, se, pq, pf))
     rep["fig4b_trend"] = trend2
 
     # [4] high-statistics confirmation at their Fig. 3 realisation count -----------
