@@ -6830,9 +6830,17 @@
         {
           "to": "THE.WALL.IS.THE.LARGENESS.USEFULNESS.SEPARATION.A.NATURAL.PROOFS.TYPE",
           "kind": "equivalence"
+        },
+        {
+          "to": "AXIOM.SET.CONSISTENT.NOT.MINIMAL.AND.PROVABLY.UNDER.AXIOMATISED",
+          "kind": "needs"
+        },
+        {
+          "to": "V2.OF.P.MINUS.1.REFUTED.THE.FORCING.THRESHOLD.IS.POLYNOMIAL.THE.PROOF.IS.EXPONENTIAL",
+          "kind": "analogy"
         }
       ],
-      "fence": "R44 (adelic/strong-approximation) and R74 (natural-proofs largeness/usefulness) are the SAME barrier stated in two currencies -- 'a feasible proof may not read only finite-place / spectral-magnitude data' -- both a barrier against a NAMED proof class, neither a formal T-not-proving-harith."
+      "fence": "R77's polynomial-truth-vs-exponential-provable forcing gap is the MEASURED shadow of the feasible-unprovability (proof-complexity) statement, which is rigorous only over the family harith(n) and remains unproven; the analogy transfers the SHAPE (short proof should exist, known systems are weak), not a theorem."
     }
   }
 }

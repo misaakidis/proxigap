@@ -5310,6 +5310,27 @@ the program has already NAMED the axiom's type. First move: a round on
 the proof-theoretic status, treating the two-places structure as a
 theory-extension question.
 
+> **ADDRESSED (R80).** The Gödel-shaped framing was already dead: R39.5
+> (`PRIZE.IS.DECIDABLE.NO.INDEPENDENCE.HAZARD`, which M10 did not cite)
+> proves `harith` decidable ⟹ true `Σ₁` ⟹ provable in `Q`, so classical
+> independence is impossible in principle, and any first-order `T ⊇ Q`
+> (including R60's four-data finite-place theory) PROVES `harith` — by the
+> brute `~2^{10⁶}`-line certificate. R60's "insufficient axioms" and
+> R39.5's "`Q`-provable" reconcile on the **feasibility axis**: the
+> finite-place data is missing from a *short* proof, present in the
+> in-principle one. What survives is **not** independence but a
+> **natural-proofs / proof-complexity barrier** — R44 (strong
+> approximation) and R74 (largeness/usefulness) are ONE wall in two
+> currencies, Razborov–Rudich TYPE not conservativity; R77's
+> polynomial-vs-exponential forcing gap is its measured shadow. The
+> reframe to "identify the minimal archimedean axiom" survives only as a
+> **heuristic** (no conservativity theorem forces it), and the axiom is
+> `harith`'s archimedean core — a proof-**compression** device (band-aware
+> **upper** bound `|N(c(ζ))| < p^{q/2}`, carried by the product formula,
+> constant `Γ(1/2) = √π`), not a truth-maker. Correct status of the prize:
+> *requires a non-natural, archimedean-input proof* — not *independent*,
+> not *cleverness*.
+
 ---
 
 ## Contraction, Banach fixed point, domain theory — the computation reading closed (2026-07-30, orchestrator; user's ultrametric-applications material)
@@ -5459,3 +5480,60 @@ regime↔curvature-sign map exactly (is the above/at/below split really
 if it holds, state harith as "the prize surface is flat, and flatness
 is an archimedean predicate" — which would be the geometric form of
 the two-places diagnosis.
+
+---
+
+## Crystal vs black hole: the inversions (2026-07-30, orchestrator; assembled from banked results)
+
+The crystal and the black hole are the SAME saturated-capacity object
+read at opposite occupancy — and at four points the crystal behaves as
+the black hole's exact inverse.
+
+**0. Same surface, opposite end. [FRAME]** A black hole is a SATURATED
+FIBRE — a configuration whose microstate count fills the horizon
+budget (Schwarzschild, E = q·log₂p = n); its entropy is log|fibre|,
+MAXIMAL. The crystal is the ZERO-ENTROPY vacuum — the same capacity
+surface, occupied by exactly one structured state. BH = max entropy at
+capacity; crystal = min entropy at capacity. They are the two poles of
+one horizon.
+
+**1. THE SHARP INVERSION — order vs chaos at the horizon. [banked:
+no-glass + replica-symmetric]** A black hole is the MAXIMAL SCRAMBLER
+— the fastest chaotic mixer known, saturating the chaos bound; its
+horizon is maximal disorder. The model's horizon is the exact
+opposite: harith = the no-glass theorem, the census reads
+replica-symmetric (weights CONCENTRATE, no Parisi tree), the collar is
+empty. **Where physics puts maximal chaos at the horizon, the model
+puts maximal order.** The crystal is the anti-scrambler: a horizon
+that does not mix. This is the deepest single difference — a black
+hole hides information by scrambling it beyond recovery; the crystal
+horizon holds it in a rigid, readable code.
+
+**2. The horizon has no fuzz. [harith]** A black hole horizon is
+thermally broadened — it carries ~e^{S_fluct} near-states (the quantum
+atmosphere). The sliver collar is EMPTY (harith): the arithmetic
+horizon is SHARPER than thermal — zero near-states in the 3.83-bit
+annulus. The BH horizon is fuzzy; the crystal horizon is a knife-edge.
+
+**3. Mass runs inverse to ramification. [R50.3, m_l·e₂(l) = φ(n)]** In
+gravity, heavier = deeper in the potential = more strongly bound. In
+the model the mass ladder is the exact multiplicative INVERSE of the
+ramification ladder: heavy = TAMELY ramified (shallow in the arithmetic
+sense). The deepest shells are the heaviest AND the least arithmetically
+wild — the inverse of the gravitational "deep = extreme" intuition.
+
+**4. Capacity is spin-blind. [R78]** A Kerr black hole's capacity
+(area, and the ~5×10^10 M☉ mass limit through the ISCO) DEPENDS on
+spin. The model's capacity Λ_max is provably spin-INVARIANT — it
+counts how many blocks, never which, and the states do not rotate at
+all (R78). A rotating black hole has more room; a rotating crystal has
+identical room. The Kerr spin-capacity coupling inverts to
+independence.
+
+**The one-line difference:** *a black hole is the maximum-entropy,
+maximally-scrambling, thermally-fuzzy, spin-dependent occupant of its
+horizon; the crystal is the minimum-entropy, non-scrambling,
+knife-edge-sharp, spin-blind occupant of the SAME horizon — the two
+are one capacity surface seen from its opposite poles, and harith is
+the theorem that the crystal pole stays sharp where the black-hole
+pole is fuzz.*
