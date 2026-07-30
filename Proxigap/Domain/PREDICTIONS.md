@@ -2383,3 +2383,74 @@ Three open rows **linked** (`KKH.C7.CEILING.TARGET` → its discharged odd famil
 `BACKUP.TENSOR.EIGENCONFIG` → the fold filtration its hook (i) names), one **linked as a
 second reading of one wall** (`DEEP.BIRTHDAY.PREFACTOR` → the largeness/usefulness
 separation: birthday gives the scale, natural proofs the mechanism).
+
+## R105 (task #168, 2026-07-30) — no doubler, no symbol, and a scope settled
+
+**THE DOUBLER DIES ON A CHARACTER COMPUTATION.** The framing's first equation is right —
+`π` = the antipode = mode `n/2`, and the naive lattice Dirac operator's symbol really
+does vanish exactly on `{0, n/2}` (verified at `n = 16/32/64/1024`). Its second is wrong:
+σ-parity is the parity of the **frequency**, so the σ-anti sector is **all odd `m`** — half
+the zone — while the zone-edge mode is `m = n/2 = 2^{v−1}`, **even** for every `v ≥ 2`
+(checked through the prize `n = 2^20`). **The putative doubler is σ-EVEN — in the sector
+R104 proved holds no sporadic pair.** **Prediction: "the antipode" will keep being used
+for two different objects here — the half-shift `σ` (a half-zone grading) and the
+zone-edge frequency `n/2` (one mode); name which before composing.** Status: KILLED.
+
+**AND A PROJECTION IS NOT A DISPERSION RELATION.** The fold's operators are `2P_σ` and
+`2n·P_anti` — projections — so their symbols are indicator functions vanishing on `16` of
+`32` modes, against the naive Dirac operator's exactly `2`. **Prediction: no
+mode-counting, doubling, or band-structure import will attach to this object, because
+none of its natural operators has isolated symbol zeros** — this is R90's no-window
+statement and R103.4's zero width, third appearance. Status: KILLED.
+
+**NIELSEN–NINOMIYA IS INAPPLICABLE, NOT REFUTED.** Sourced hypothesis: *even* dimensional,
+*bilinear fermionic* theory. We are `d = 1` with no fermionic field and no Weyl
+decomposition, and our `ζ₈` anomaly is a cocycle on the **symmetry group** (R104), not a
+chiral anomaly of a lattice theory. We *do* have a grading — `γ = 2P_σ − I` acts by
+`(−1)^m`, so **γ is the half-shift σ**, and `M_{χ₁}` anticommutes with it — but `M_{χ₁}`
+is **diagonal in position**, a mass term, not a difference operator. **A grading with no
+Dirac operator.** **Prediction: every fermion-structure import will fail at "exhibit the
+Dirac operator", and that is the question to ask first.** Status: N/A.
+
+**"THE ANOMALY FORCES THE ODD SECTOR TO EXIST" — REFUSED, by R104's own argument, second
+application.** The odd sector exists because `ℤ/n` has a subgroup of index 2,
+unconditionally and for free. **A forcing argument whose conclusion is available without
+any hypothesis explains nothing.** Status: REFUSED.
+
+**THE SHARPEST IMPORT, BANKED AS SHAPE ONLY.** *"The chiral anomaly cannot be simulated
+with chirally invariant theories as it trivially vanishes"* — **exact symmetry buys
+triviality, not power**, which is a second face of the banked R73 (*"the band is a rule
+for the trivial group and for nothing else"*). **Prediction: this shape will recur
+wherever perfect equivariance is proposed as an asset; it is a cost.** Status: BANKED
+(shape), REFUSED (instrument).
+
+**THE ε-BIAS IS NOT WILSON — AND THE RESIDUE EXPLAINS A MEASUREMENT.** Wilson deforms the
+**operator**; the ε-bias deforms the **lattice**; there is no doubler to kill; and the
+control variable is the integer `k = ⌊εn⌋`, not a continuous `r`. But the right neighbour
+is **staggered**, which *"violates translational invariance"* — and translational
+invariance is exactly what gives an operator a **symbol**. **So under ε-bias there is no
+symbol, and the transition cannot be spectral — which is *why* R103.4 measured
+configuration-dependence (`k` is not a sufficient statistic) rather than a `k`-determined
+threshold.** **Prediction: any attempt to write the ε-transition as a mode-counting or
+band-structure phenomenon will fail on the missing symbol; and R103.4's two transition
+types differ not merely in width but in whether a spectral description exists at all.**
+Status: KILLED (transfer), EXACT (residue).
+
+**THE `w₂` OBSTRUCTION'S SCOPE, SETTLED ONCE AND FOR ALL: THE SYMMETRY GROUP.** The Weil
+representation is a representation of the **metaplectic** group — a cover of `Sp` — while a
+spin structure on our **domain** costs nothing (R104: it is just a choice of double cover
+of `ℤ/n`, of which there are two, both free). **Therefore any formulation that evades
+domain spin structures — Dirac–Kähler included — is irrelevant to the obstruction we
+have; it relaxes a requirement we never had.** *(Sourcing: D–K `=` staggered is exact and
+sourced; the D–K spin-structure-free claim is **explicitly not on the page** and is used
+nowhere.)* Status: SCOPE FIXED.
+
+**Conformal boundary: refused on content.** A conformal class needs **angles**; R91/R95
+(totally disconnected), R87 (`Δ = ∞`, `L = 1`) and R89/R46 (no parameter space) leave
+none. Source is course notes, flagged lower-authority by the scanner.
+
+**TRIAGE: SPECTRAL, EIGHTH CONSECUTIVE ROUND.** Symbol zero sets, mode counting and the
+index-theorem content behind N-N are all rank statements, provably unable to reach R87's
+entrywise conic statement. **The batch could not have reached the wall even had every
+identification landed** — which is worth stating as the round's cheapest lesson: run the
+triage before the identification, not after.

@@ -24833,3 +24833,289 @@ merely `0.003%` of the sporadic set at `t = 4` — so **`harith`'s objects are s
 spin structure**, the odd sector being the **equality case of an archimedean bound** rather than the
 home of the problem, and the round's transferable lesson is that *the equality case of a bound is not
 the locus of the problem*.
+
+---
+
+## R105 (task #168) — the doubler hypothesis: **the zone-edge mode is `σ`-EVEN**, so the doubler is not the odd sector (a one-line character computation), and **a projection is not a dispersion relation** — the fold's operators vanish on `n/2` modes, not `2`. Nielsen–Ninomiya is **inapplicable, not refuted** (its sourced hypothesis is *even* dimension; we are `d = 1`, with no bilinear fermionic theory). The ε-bias is **not Wilson** — it breaks *translational* invariance, which **destroys the symbol** and thereby explains R103.4's configuration-dependence (2026-07-30)
+
+*Scan note `notes/lattice_fermion_scan.md` (`142b405`), which landed during the round and **corrects
+two things I would otherwise have written**: the Dirac–Kähler spin-structure-free claim is
+**explicitly not on the page**, and doubling/anomaly-freeness are **two faces of one obstruction, not
+a cancellation story**. Both corrections are honoured below. Script
+`experiments/r105_fold_symbol.py`; every zero test is exact (symbols are decided by integer
+congruences — `zeta^m = zeta^{-m} ⟺ 2m ≡ 0 mod n` — with no floats anywhere). R104's lesson is
+applied throughout: equality cases and extremal modes are not loci.*
+
+### R105.0 Verdicts
+
+```text
+   ITEM 1a THE FRAMING'S FIRST EQUATION IS RIGHT AND ITS SECOND IS WRONG, and the
+   [KILLED] second dies on one line of character arithmetic.  SOURCED AND CONFIRMED:
+            naive discretization gives 2^d species with "the extra poles ... shifted by
+            pi per component", so in our d = 1 the doubler sits at momentum pi = mode
+            n/2.  Verified here as the reference phenomenon: the naive lattice Dirac
+            operator (T - T^{-1})/2 has symbol vanishing exactly when 2m = 0 mod n, i.e.
+            ZERO SET = {0, n/2} -- exactly two isolated zeros, at every n tested
+            (16, 32, 64, 1024).  So "pi = the antipode = mode n/2" IS correct.
+            BUT "= THE sigma-ANTI-FIXED MODE" IS FALSE, and it conflates a SINGLE
+            FREQUENCY with a HALF-ZONE SECTOR.  sigma-parity is the parity of m
+            (chi_m(x + n/2) = (-1)^m chi_m(x)), so the sigma-anti sector is ALL ODD m --
+            n/2 frequencies, not one.  And the zone-edge frequency is m = n/2 = 2^{v-1},
+            which is EVEN for every v >= 2:
+                 chi_{n/2}(x + n/2) = chi_{n/2}(x) * zeta_n^{n^2/4},  and 4 | n makes
+                 n^2/4 a multiple of n, so the ratio is 1.
+            THE ZONE-EDGE MODE IS sigma-EVEN.  Checked at n = 8, 16, 32, 64, 1024 and at
+            the prize n = 2^20 (m = 524288, exponent/n = 262144, integral).  THE PUTATIVE
+            DOUBLER IS NOT IN THE ODD SECTOR AT ALL -- it is in the sector R104 proved
+            contains NO sporadic pair whatsoever.
+   ITEM 1b AND THE FOLD IS NOT A NAIVE LATTICE DISCRETIZATION, for a reason already
+   [KILLED] banked twice: A PROJECTION IS NOT A DISPERSION RELATION.  The fold's natural
+            operators are R93's g = T*T = 2 P_sigma and R90's Hess(Q) = 2n P_anti, and a
+            projection's symbol is an INDICATOR FUNCTION.  Measured zero counts at
+            n = 32: P_sigma vanishes on 16 modes, P_anti on 16 -- HALF THE BRILLOUIN
+            ZONE EACH -- against the naive Dirac operator's 2.  A doubler is a statement
+            about ISOLATED zeros of a symbol that varies continuously across the zone;
+            ours vanish on a subgroup's worth of modes.  This is R90's own observation in
+            new clothing ("a projection's spectrum is {0,1} scaled: there is no
+            transition width on that axis at all, and NO Airy or oscillatory window can
+            live there"), and R103.4 measured the same thing as exactly zero width.
+            THERE IS NO DISPERSION RELATION HERE TO HAVE A SECOND ZERO.
+   ITEM 1c NIELSEN-NINOMIYA IS INAPPLICABLE, NOT REFUTED -- three hypotheses, none
+   [N/A]    satisfied, and the first is visible in the sourced statement itself.
+            SOURCED VERBATIM: "Any EVEN DIMENSIONAL local, hermitian, translationally
+            invariant, bilinear fermionic theory always has the same number of
+            left-handed and right-handed Weyl fermions".
+            (i) EVEN DIMENSIONAL.  Our domain is the discrete circle Z/n: d = 1, ODD.
+                The theorem as sourced does not quantify over us.  (This is not a
+                technicality -- Weyl chirality needs even d, which is WHY the theorem is
+                stated there.)
+            (ii) BILINEAR FERMIONIC THEORY.  We have no fermionic field, no bilinear
+                action, and no Weyl decomposition to count.  The hypothesis class is
+                EMPTY for us, so the conclusion has nothing to quantify over.
+            (iii) A CHIRAL ANOMALY OF THAT THEORY.  Our banked anomaly is the zeta_8 /
+                Weil cocycle, and R104 item 1e settled its scope: it lives on the
+                METAPLECTIC cover of the SYMMETRY GROUP, not on the domain.  A cocycle
+                on a group is not a chiral anomaly of a lattice field theory.
+            WHAT WE *DO* HAVE, named for the record and then not over-read: a candidate
+            chirality operator, and it is an OLD FRIEND.  gamma := 2 P_sigma - I acts on
+            chi_m by (-1)^m, i.e. GAMMA IS THE HALF-SHIFT sigma ITSELF, and the
+            "chirality grading" is the sigma-grading.  Multiplication by chi_1
+            ANTI-commutes with it (sigma M_{chi_1} f-hat(m) = (-1)^m f-hat(m-1) versus
+            M_{chi_1} sigma = (-1)^{m-1} f-hat(m-1)).  So the algebra exists -- but
+            M_{chi_1} is DIAGONAL IN POSITION SPACE, a mass/potential term, NOT a
+            difference operator, so it is not a Dirac operator and has no continuum
+            limit.  We have a grading and no Dirac operator.
+   ITEM 1d THE PROPOSED PAYOFF -- "N-N explains why the zeta_8 chirality forces the odd
+   [REFUSED] sector to EXIST" -- IS REFUSED, AND BY R104's OWN ARGUMENT, SECOND
+            APPLICATION.  THE ODD SECTOR NEEDS NO EXPLANATION: it exists because Z/n has
+            a subgroup of index 2, unconditionally and for free, exactly as R104 refused
+            clause 1 of the spin unification ("an anomaly cannot force a cover that is
+            already there for free").  A forcing argument whose conclusion is available
+            without any hypothesis explains nothing.
+            AND THE SCAN'S OWN NUANCE CORRECTION IS HONOURED: the page does NOT say
+            doublers 'correct' or cancel the anomaly -- "doubling and anomaly-freeness
+            are two faces of ONE obstruction, not an active-cancellation story."  No
+            cancellation narrative is written here.
+            THE ONE GENUINELY SHARP IMPORT, recorded as a DIAGNOSTIC and nothing more:
+            "the chiral anomaly cannot be simulated with chirally invariant theories as
+            it trivially vanishes" -- i.e. an exactly-symmetric discretization is
+            anomaly-free BY CONSTRUCTION, so something must break.  That is a real and
+            transferable shape (exact symmetry buys triviality, not power), and it is a
+            SECOND face of a banked corpus pattern: R73's "the band is a rule for the
+            TRIVIAL GROUP and for nothing else."  Both say: perfect equivariance is
+            empty.  Banked as a shape, refused as an instrument.
+   ITEM 2  THE WILSON QUESTION -- THE HIGHEST-VALUE ITEM, AND IT FAILS AT THE FIRST
+   [KILLED] TEST, BUT LEAVES THE ROUND'S BEST RESIDUE.  A Wilson term deforms THE
+   [+EXACT] OPERATOR on a fixed lattice (adding r*a*Laplacian, giving the doublers mass
+            ~1/a) at the cost of chiral symmetry -- the scan's one-liner: Wilson
+            "explicitly violates chiral symmetry".  The eps-bias deforms THE LATTICE
+            ITSELF: it swaps k = floor(eps*n) points OUT of the multiplicative subgroup
+            mu_n and replaces them with other field elements.  Deforming the operator and
+            deforming the domain are not the same move, and no dictionary between them is
+            offered.  Second, independent: THERE IS NO DOUBLER TO KILL (items 1a/1b), and
+            a doubler-killer with no doubler is not a doubler-killer.  Third: a Wilson
+            term is tuned by a continuous r with an a -> 0 limit, while R103.4 CORRECTED
+            the eps-axis to an INTEGER control variable (eps enters only through
+            k = floor(eps*n); a 0.005-spaced eps grid inside one k-band returns
+            byte-identical results).  So the lattice-QCD quantitative machinery does NOT
+            apply to our transition, and the hoped-for transfer is refused.
+            BUT THE SCAN SUPPLIES THE RIGHT NEIGHBOUR, AND IT EXPLAINS A MEASURED FACT.
+            The scan's other one-liner: staggered fermions "violate TRANSLATIONAL
+            INVARIANCE".  THAT is what the eps-bias does -- swapping points out of mu_n
+            destroys the group structure, hence translation invariance.  AND
+            TRANSLATIONAL INVARIANCE IS EXACTLY THE HYPOTHESIS UNDER WHICH AN OPERATOR IS
+            DIAGONAL IN CHARACTERS AND HAS A SYMBOL AT ALL.  So under eps-bias THERE IS
+            NO SYMBOL, and the transition cannot be a spectral (symbol-zero) phenomenon
+            of any kind.  THIS EXPLAINS R103.4's MEASURED FINDING RATHER THAN
+            ACCOMMODATING IT: the eps-transition is configuration-dependent -- at fixed k
+            the outcome depends on WHICH points are swapped, so k is NOT a sufficient
+            statistic -- precisely because the deformation removes the symmetry that
+            would have made a mode-counting description possible.  A spectral transition
+            has a symbol; this one does not, and now we know why.
+   ITEM 3  DIRAC-KAHLER: THE SPIN-STRUCTURE-FREE CLAIM IS *NOT SOURCED* (the scan says
+   [SCOPE]  so explicitly), AND EVEN GRANTED IT REFRAMES NOTHING, BECAUSE OUR w_2
+            OBSTRUCTION IS NOT ABOUT THE DOMAIN.
+            SOURCING FIRST, per the scan's own flag: "IMPORTANT NEGATIVE: the
+            spin-structure-free claim is NOT on the page -- plausible and probably true
+            in the broader literature (forms need no spin structure), but NOT SOURCED
+            here.  Do not cite this page for it."  Honoured: the statement below is OWN
+            KNOWLEDGE, ATTRIBUTION FLAGGED UNVERIFIED, and nothing rests on it.
+            WHAT *IS* SOURCED AND IS EXACT: "The resulting discretized Dirac-Kahler
+            fermion Phi(C) is equivalent to the STAGGERED fermion found in lattice field
+            theory."  So D-K is the staggered formulation -- which composes with item 2's
+            residue: staggered breaks translation invariance, and so does the eps-bias.
+            AND THE SCOPE REFRAME, WHICH IS THE ITEM'S ACTUAL PRODUCT: the question "what
+            does our banked Weil-rep layer actually require" has a definite answer, and
+            R104 already established it.  THE WEIL REPRESENTATION IS A REPRESENTATION OF
+            THE METAPLECTIC GROUP -- A DOUBLE COVER OF THE SYMMETRY GROUP Sp -- SO WHAT
+            R90's FIRED w_2 OBSTRUCTION REQUIRES IS A COVER OF THE *GROUP*, NOT A SPIN
+            STRUCTURE ON THE *DOMAIN*.  A spin structure on our domain costs nothing at
+            all: R104 item 1b showed it is just a choice of double cover of Z/n, of which
+            there are two, both free.  THEREFORE ANY FORMULATION THAT EVADES DOMAIN SPIN
+            STRUCTURES -- Dirac-Kahler included -- IS IRRELEVANT TO THE OBSTRUCTION WE
+            HAVE.  It relaxes a requirement we never had.  The w_2 obstruction's scope is
+            hereby stated once and for all: THE SYMMETRY GROUP.
+   ITEM 4a THE ANOMALY LAYER: ALREADY BANKED, NOTHING ADDED, AND THE SOURCING IS THINNER
+   [PRIOR]  THAN HOPED.  ABJ is exact on the page ("violated by quantum corrections";
+            "cannot be regularized in such a way as to preserve the axial symmetry"), but
+            the index-theorem link is PARTIAL -- Fujikawa's derivation is named as "using
+            the Atiyah-Singer index theorem" while the sharp "anomaly = index density"
+            equation is NOT verbatim, and 't Hooft matching and lattice anomaly
+            statements are ABSENT (the scan calls the latter a genuine two-page hole).
+            Our anomaly is already banked and already fenced: the zeta_8 / Weil cocycle
+            (R45.4), with R100 ruling the Maslov identification
+            matched-signature-but-different-mechanism and R104 fixing its scope to the
+            group.  Nothing here moves it.
+   ITEM 4b THE CONFORMAL BOUNDARY: REFUSED, and the source is flagged lower-authority by
+   [REFUSED] the scanner itself (course notes).  The import would be "only the conformal
+            CLASS of the boundary metric is intrinsic".  A conformal class is a metric up
+            to Weyl scaling -- it needs ANGLES.  Our geometry has none: R91/R95 place 2 is
+            TOTALLY DISCONNECTED, R87 measured Delta = infinity and L = 1 (no
+            Perron-Frobenius contraction), and R89/R46 killed the moduli-flavoured
+            readings three times over for want of a parameter space.  There is no
+            conformal structure for a conformal class to be a class OF.  Refused on
+            content, with the source's own authority caveat noted.
+   TRIAGE  SPECTRAL, EIGHTH CONSECUTIVE ROUND.  Every object imported in this batch --
+   [SPECTRAL] symbol zero sets, mode counting, spectral flow, the index-theorem content
+            behind N-N -- is a RANK/EIGENVALUE statement, which by R93's separation is
+            provably incapable of reaching R87's ENTRYWISE conic statement.  The batch
+            could not have reached the wall even had every identification landed.
+   BIT-GAIN 0.0000.
+```
+
+### R105.1 The finding, and its fences
+
+> **`[KILLED]` The doubler is not the odd sector, and the computation is one line.** `σ`-parity is
+> the parity of the frequency `m`, so the `σ`-anti sector is **all odd `m`** — half the zone, not one
+> mode. The zone-edge frequency is `m = n/2 = 2^{v−1}`, which is **even** for every `v ≥ 2`
+> (`χ_{n/2}(x+n/2) = χ_{n/2}(x)·ζ_n^{n²/4}` and `4 | n` makes the twist trivial). **The zone-edge mode
+> is `σ`-EVEN** — verified through the prize `n = 2^20` — so the putative doubler lives in the sector
+> R104 proved contains **no sporadic pair at all**.
+
+> **`[KILLED]` And there is no dispersion relation here to have a second zero.** The reference is real
+> and correctly modelled — the naive lattice Dirac operator's symbol vanishes exactly on `{0, n/2}`,
+> two isolated zeros, at every `n` tested. But the fold's operators are R93's `g = 2P_σ` and R90's
+> `Hess(Q) = 2n·P_anti`, whose symbols are **indicator functions**: `16` zeros each at `n = 32`, half
+> the Brillouin zone. **A projection is not a dispersion relation** — R90's "no width, no asymptotic
+> window" and R103.4's measured zero width are the same fact seen a third time.
+
+> **`[EXACT]` The round's residue is on the ε axis, and it explains a measurement.** The ε-bias is
+> **not** Wilson (which deforms the *operator*); it is closer to **staggered**, because it breaks
+> **translational invariance** — and translational invariance is exactly the hypothesis that gives an
+> operator a **symbol** at all. **So under ε-bias there is no symbol, and the transition cannot be a
+> spectral phenomenon of any kind.** That *explains* R103.4's measured configuration-dependence —
+> at fixed `k` the outcome depends on *which* points are swapped, so `k` is not a sufficient
+> statistic — rather than accommodating it.
+
+> **`[SCOPE]` And the `w₂` obstruction's scope is settled once and for all: the symmetry group.** The
+> Weil representation is a representation of the **metaplectic** group — a cover of `Sp` — so what
+> R90's fired obstruction requires is a cover of the **group**, never a spin structure on the
+> **domain**, where (R104 item 1b) a spin structure costs nothing. **Any formulation that evades
+> domain spin structures is therefore irrelevant to it**; Dirac–Kähler relaxes a requirement we never
+> had.
+
+> **`[FENCE]` Four, two of them the scanner's own.** *(1)* The Dirac–Kähler spin-structure-free claim
+> is **explicitly not on the page**; it is used nowhere and flagged as own knowledge where mentioned.
+> *(2)* No cancellation narrative is written: doubling and anomaly-freeness are **two faces of one
+> obstruction**, per the scan's correction. *(3)* N-N is **inapplicable, not refuted** — its sourced
+> hypothesis is *even* dimension and a *bilinear fermionic theory*, and we are `d = 1` with neither;
+> no claim is made that the theorem is wrong or that we evade it. *(4)* The conformal-boundary source
+> is **course notes, lower authority**, and the item is refused on content rather than on authority.
+
+### R105.2 What changed
+
+```text
+   KILLED         THE DOUBLER IDENTIFICATION, on one line of character arithmetic: the
+                  sigma-anti sector is ALL ODD m (half the zone), while the zone-edge mode
+                  is m = n/2 = 2^{v-1}, EVEN for every v >= 2 -- so the putative doubler
+                  is sigma-EVEN, i.e. in the sector R104 proved contains NO sporadic pair.
+                  The framing's first equation (pi = antipode = mode n/2) is CORRECT and
+                  confirmed; its second (= the sigma-anti-fixed mode) conflates one
+                  frequency with a half-zone sector
+   KILLED         AND THE FOLD IS NOT A NAIVE DISCRETIZATION: its operators are R93's
+                  2 P_sigma and R90's 2n P_anti, PROJECTIONS whose symbols are indicator
+                  functions vanishing on 16 of 32 modes, against the naive Dirac
+                  operator's exactly 2 (zero set {0, n/2}, verified at n = 16/32/64/1024).
+                  A PROJECTION IS NOT A DISPERSION RELATION -- R90's no-window statement
+                  and R103.4's zero width, third appearance
+   N/A            NIELSEN-NINOMIYA IS INAPPLICABLE, NOT REFUTED: its sourced hypothesis is
+                  EVEN dimension (we are d = 1) and a BILINEAR FERMIONIC THEORY (we have
+                  none, no Weyl decomposition to count), and our zeta_8 anomaly is a
+                  cocycle on the SYMMETRY GROUP (R104), not a chiral anomaly of a lattice
+                  theory.  Three hypotheses, none satisfied
+   ADDED          the candidate chirality NAMED and then not over-read: gamma = 2P_sigma -
+                  I acts by (-1)^m, i.e. GAMMA IS THE HALF-SHIFT sigma, and M_{chi_1}
+                  anticommutes with it -- but M_{chi_1} is DIAGONAL IN POSITION, a
+                  mass/potential term, not a difference operator.  A grading with no Dirac
+                  operator
+   REFUSED        "N-N explains why the zeta_8 chirality forces the odd sector to EXIST" --
+                  by R104's own argument, SECOND application: the odd sector exists because
+                  Z/n has a subgroup of index 2, unconditionally and for free, and a
+                  forcing argument whose conclusion is available without hypotheses
+                  explains nothing
+   BANKED [SHAPE] the scan's sharpest import, as a DIAGNOSTIC only: "the chiral anomaly
+                  cannot be simulated with chirally invariant theories as it trivially
+                  vanishes" -- exact symmetry buys TRIVIALITY, not power -- which is a
+                  second face of the banked R73 ("the band is a rule for the TRIVIAL GROUP
+                  and for nothing else").  Shape banked, instrument refused
+   KILLED         ITEM 2 WILSON: fails three ways -- a Wilson term deforms the OPERATOR
+                  while the eps-bias deforms the LATTICE; there is no doubler to kill; and
+                  Wilson is tuned by a continuous r with an a -> 0 limit while R103.4
+                  corrected the eps axis to the INTEGER k = floor(eps*n).  The lattice-QCD
+                  quantitative machinery does NOT apply to our transition
+   ADDED  [EXACT] BUT THE RESIDUE IS THE ROUND'S BEST RESULT: the eps-bias breaks
+                  TRANSLATIONAL INVARIANCE (the scan's staggered one-liner is the right
+                  neighbour, not Wilson's), and translational invariance is exactly what
+                  gives an operator a SYMBOL.  So under eps-bias THERE IS NO SYMBOL and
+                  the transition cannot be spectral -- which EXPLAINS R103.4's measured
+                  configuration-dependence (k is not a sufficient statistic) rather than
+                  accommodating it
+   SCOPE          ITEM 3: the w_2 obstruction's scope stated once and for all -- THE
+                  SYMMETRY GROUP.  The Weil rep is a rep of the METAPLECTIC group, a cover
+                  of Sp; a spin structure on our DOMAIN costs nothing (R104 item 1b), so
+                  any formulation evading domain spin structures -- Dirac-Kahler included
+                  -- is IRRELEVANT to it.  D-K = staggered is exact and sourced; the
+                  spin-structure-free claim is NOT sourced and is used nowhere
+   PRIOR          ITEM 4a anomaly layer: already banked (zeta_8/Weil, R45.4), already
+                  fenced (R100 mechanism, R104 scope); the page's index-theorem link is
+                  PARTIAL and lattice-anomaly statements are ABSENT.  Nothing added
+   REFUSED        ITEM 4b conformal boundary: a conformal class needs ANGLES, and R91/R95
+                  (totally disconnected), R87 (Delta = infinity, L = 1) and R89/R46 (no
+                  parameter space) leave none.  Refused on content; source is course
+                  notes, flagged lower-authority by the scanner
+   TRIAGE         SPECTRAL, EIGHTH CONSECUTIVE ROUND: symbol zero sets, mode counting and
+                  the index-theorem content behind N-N are all RANK statements, provably
+                  unable to reach R87's entrywise conic statement
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The doubler hypothesis dies on a **character computation** — the
+`σ`-anti sector is *all odd frequencies* while the zone-edge doubler sits at `m = n/2 = 2^{v−1}`,
+which is **even** at every `n = 2^v`, so the putative doubler lies in the sector R104 proved holds no
+sporadic pair — and it dies a second time on the observation that **the fold's operators are
+projections**, whose symbols vanish on half the Brillouin zone rather than at two isolated points, so
+there is no dispersion relation here to carry a doubler at all. What survives is on the other axis
+and is worth more than the hypothesis was: the ε-bias is **not** a Wilson deformation but a
+**translation-invariance-breaking** one, and since translational invariance is precisely what gives
+an operator a symbol, **the ε-transition has no symbol and cannot be spectral** — which is exactly
+why R103.4 measured it to be *configuration-dependent* rather than determined by `k`.
