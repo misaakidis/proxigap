@@ -23647,10 +23647,15 @@ at `n ≥ 32`** and is `1` or `0` at `n ≤ 16`.
 ## R103 (task #166) — the Millennium batch: **Hodge is the only true shape-sibling** (its difficulty is a *fixed-object* weak⟹strong gap, so R101's limit-vs-closed-point fence does **not** apply to it), our analogue of **Griffiths transversality is the trivial decomposition group at a completely split prime** (already banked), NS's supercriticality diagnostic **is R92 restated**, the RH `½` is a **pun killed three ways**, and homometry is adjudicated **on our own data ahead of the note**: incomparable with fibre-equivalence, and **zero leaks at the crystal** (2026-07-30)
 
 *Scan note `notes/millennium_scan.md` (`105b646`); the mean-ification tower `Proxigap/Domain/DEEP.md`
-(`67143fe`). Script `experiments/r103_homometry_vs_fibre.py`, exact integer arithmetic. The
-homometry literature note had **not** committed when this closed, so item 4 is settled with **our
-own measurements** and a pre-registered test for the note; **two corrections to the tower** are
-recorded. Item 3's pun-risk flag was honoured: it is killed.*
+(`67143fe`). **Two primary sources arrived mid-round and are folded into item 2**: Ogus 1978,
+*"Griffiths Transversality in Crystalline Cohomology"* (Annals 108, user-uploaded PDF,
+`notes/ogus1978_scan.md`) and the now-**sourced** Deligne–Illusie mechanism
+(`notes/kodaira_spin_paracompact_scan.md` §(c′)) — so the round holds the obstruction's primary
+source on **both** sides, complex-analytic and crystalline, and items 2d–2i adjudicate them. Script
+`experiments/r103_homometry_vs_fibre.py`, exact integer arithmetic. The homometry literature note had
+**not** committed when this closed, so item 4 is settled with **our own measurements** and a
+pre-registered test for the note; **two corrections to the tower** are recorded. Item 3's pun-risk
+flag was honoured: it is killed, and the mandatory Grothendieck-crystal fence is held at item 2i.*
 
 ### R103.0 Verdicts
 
@@ -23768,6 +23773,159 @@ recorded. Item 3's pun-risk flag was honoured: it is killed.*
             relaxation removes NO 0/1 point ("its whole content is restrict the
             relaxation back to the integer points"), so relaxing coefficients here buys
             exactly nothing.  No torsion phenomenon, no rational/integral gap.
+   ITEM 2d THE OGUS SUPPLEMENT (Ogus 1978, Annals 108, user-uploaded primary source,
+   [KILLED]  notes/ogus1978_scan.md): THE CANDIDATE IDENTIFICATION GRIFFITHS
+            TRANSVERSALITY <-> FOLDNETWORK.FILTRATION.THM FAILS THE WITNESS STANDARD,
+            AND ITS FAILURE MAKES THE HODGE PARALLEL *SHALLOWER*, NOT DEEPER.
+            THE CANDIDATE: "grad(d/dt) moves F by at most one, and the induced graded
+            map F^k/F^{k+1} -> F^{k-1}/F^k is cup product with the Kodaira-Spencer
+            class" against the banked FOLDNETWORK.FILTRATION.THM ("chi_r dies at
+            height v2(r); DepthSector k is exactly the image of the k-fold pullback")
+            with R94's telescoping as the graded action.  THREE INDEPENDENT KILLS.
+            (1) NO BASE, NO CONNECTION.  Griffiths transversality is a statement about
+                a connection on a FAMILY -- there must be a deformation parameter to
+                differentiate along, and Kodaira-Spencer IS the derivative of the
+                family.  Our fold is an ENDOMORPHISM OF A FIXED OBJECT; there is no
+                moduli direction.  This is R46/R89's category error -- "a fixed point
+                of a continuous symmetry needs a parameter space to live in; we have
+                operators acting on OBJECTS" -- in its FIFTH appearance (tau = i twice,
+                the sqrt(n) normalisation, R100's Maslov, now this).
+            (2) A THEOREM CANNOT CORRESPOND TO A DEFINITION.  "Moves F by at most one"
+                is a THEOREM with content: a priori the connection could move it
+                further, and it does not.  Our shift is DEFINITIONAL --
+                mem_depthSector_iff_exists_pullback DEFINES DepthSector k as the image
+                of the k-fold pullback, so the pullback shifts by exactly one by
+                construction.  Nothing is constrained and nothing is proved.
+            (3) THE GRADED OBJECTS ARE DIFFERENT TYPES.  Theirs is a LINEAR MAP between
+                distinct graded pieces, given by cup product with a cohomology class.
+                Ours (R94) is an ENERGY IDENTITY among norms,
+                E_l = (n/2^l)||c^(l)||^2 - (n/2^{l+1})||c^(l+1)||^2 -- a quadratic
+                decomposition, not a map gr^k -> gr^{k-1}.
+            AND THE ADJUDICATION THE ROUND WAS ASKED FOR: EVEN IF THE MAP WERE GRANTED,
+            THE PARALLEL WOULD GET WORSE, BECAUSE THE TWO STRUCTURES SIT ON OPPOSITE
+            SIDES OF THE LEDGER.  On the Hodge side Griffiths transversality is what
+            BLOCKS the codim-1 technique from generalising.  On our side item 2 already
+            identified the blocker, and it is the TRIVIAL DECOMPOSITION GROUP AT A
+            COMPLETELY SPLIT PRIME -- nothing to do with filtration shifts -- while the
+            fold's filtration shift is a TOOL the tower uses (R94's telescoping is what
+            makes shell energies computable at all).  WHERE THEY HAVE AN OBSTRUCTION WE
+            HAVE AN INSTRUMENT.  Same-shaped structure, opposite role: R93's triage
+            discipline, and it CONFIRMS item 2's verdict by removing a rival blocker
+            rather than weakening it.
+            SOURCING FENCE, MANDATORY AND EASY TO MISS: the Griffiths transversality
+            that BLOCKS the Hodge conjecture (the Wikipedia scan's sentence) is the
+            CHAR-0 COMPLEX-ANALYTIC one; OGUS's is the CRYSTALLINE analogue, a
+            different theorem in a different setting, and it is NOT the thing blocking
+            Hodge.  Both are called "Griffiths transversality" and both say "moves F by
+            at most one".  THE ROUND HAS TWO PRIMARY SOURCES FOR TWO DIFFERENT
+            THEOREMS, and item 2's named-blocker correspondence rests on the FORMER.
+   ITEM 2e OGUS's LIFTING-DEPENDENCE: THE CORRESPONDENCE IS REAL -- AND IT LANDS
+   [KILLED]  EXACTLY ON THE SIDE R44 ALREADY FORBADE, which is the cleanest kill in the
+            batch because it uses a banked no-go rather than a disanalogy.
+            THE REAL CORRESPONDENCE, stated properly: Ogus studies two liftings X, X'
+            of the SAME special fiber X_0 and bounds how far their Hodge filtrations
+            can differ, F^k_{X'} SUBSET sum_i (p^i/i!) F^{k-i}_X, SHARP.  OUR SYNDROME
+            FIBRE *IS* A SET OF LIFTS: same char-p datum (the band syndrome in F_p),
+            many integral objects c = 1_A - 1_B over Z realising it -- and harith is
+            precisely UNIQUENESS-OF-LIFT UP TO THE BLOCK-MOVE GROUPOID
+            (HARITH.IS.FIBRE.TRANSITIVITY).  So the TYPE of statement matches on the
+            nose: a quantitative bound on how much two lifts of one char-p object can
+            differ is exactly the type of statement harith needs.
+            AND THAT IS WHY IT CANNOT HELP.  Ogus's bound is p-ADIC -- it controls the
+            difference at the finite place, with p-power and divided-power denominators
+            -- and R44 PROVED THE FINITE-PLACE SIDE EXTREMAL: "finite-place valuation
+            data NEVER closes the join" (R83 outcome (b)), and R44's strong-
+            approximation prohibition forbids finite-place-only proofs outright.  Two
+            configurations in one fibre agree mod p by construction and differ
+            arbitrarily as integer vectors; a theorem bounding their p-adic separation
+            is silent on exactly the quantity (the archimedean size) the wall is made
+            of.  OGUS'S THEOREM IS THE BEST-SHAPED FINITE-PLACE THEOREM THE BATCH FOUND,
+            AND R44 RULES OUT ITS ENTIRE CLASS.  Recorded at this strength so the
+            correspondence is not re-proposed as a route.
+   ITEM 2f DELIGNE-ILLUSIE, DIRECTION OF TRAVEL: THE ONE KNOWN SUCCESSFUL FINITE-PLACE
+   [EXACT]  -> CHAR-0 TRANSFER IN THIS TERRITORY IS CONSISTENT WITH OUR WALL, NOT AN
+   [SOURCED] EXCEPTION TO IT -- and the mechanism is now SOURCED, upgrading R90.X.
+            SOURCING UPGRADE, recorded because R90.X flagged it: R90.X used the D-I
+            mechanism from own knowledge with attribution FLAGGED UNVERIFIED.  It is
+            now sourced verbatim (notes/kodaira_spin_paracompact_scan.md sec (c')):
+            "Their proof is based on showing that the Hodge-de Rham spectral sequence
+            for algebraic de Rham cohomology degenerates in degree 1.  This is shown by
+            lifting a corresponding more specific result from characteristic p > 0."
+            R90.X's conclusions are UNCHANGED; only the flag comes off.  (The numerical
+            hypotheses W_2-liftability and dim < p remain unquoted -- still cite D-I
+            1987 for those, as R90.X does.)
+            THE DIRECTION OBSERVATION, and it is worth its paragraph: every FAILED
+            route in this corpus runs place-2 -> place-infinity, which R44 forbids by
+            strong approximation.  D-I runs the OTHER way (a limited char-p result
+            lifted to a full char-0 theorem) and SUCCEEDS.  Why is their direction
+            open?  BECAUSE OF WHAT THEY CARRY ACROSS: E1-DEGENERATION, i.e.
+            dim H^n = sum dim H^{p,q} -- a RANK/DIMENSION statement, SPECTRAL by R93's
+            triage, and R93 PROVED the spectral family cannot reach R87's conic
+            statement.  SO THE LITERATURE'S ONE FINITE->GLOBAL SUCCESS TRANSFERS
+            EXACTLY THE KIND OF STATEMENT OUR WALL DOES NOT CONSIST OF.  The success
+            story is a CONSISTENCY CHECK on the wall, not a hole in it -- and it is the
+            seventh consecutive round in which a live positivity/transfer reading
+            triages SPECTRAL.
+   ITEM 2g THE THREE-LAYER CHAR-p PICTURE MAPS ONTO A BANKED STRUCTURE -- BUT NOT THE
+   [EXACT]  ONE PROPOSED.  Composing the two notes gives: RANK transfers cleanly (D-I's
+            E1-degeneration); POSITION is lifting-dependent with sharp divided-power
+            spread (Ogus); DIVISIBILITY fails beyond the expected bound with an
+            explicit witness (Mazur's quintic X0^5+...+X4^5+3X0X1X2X3X4 in P^4/Z_3, on
+            which Frobenius on F^3 H^3_DR is NOT divisible by 3^3).
+            IT DOES *NOT* MAP ONTO THE MEAN-IFICATION TOWER (DEEP 67143fe).  The
+            tower's stages are AVERAGINGS -- what is LOST going down -- while the
+            three-layer picture is about what SURVIVES going UP a lift.  Different
+            axis, opposite direction.
+            IT DOES MAP, LAYER FOR LAYER, ONTO THE CORPUS'S OWN THREE-STRATUM SPINE
+            (banked inside EXCEPTIONALS.ARE.R15.MULTIPLICITY (c)): dependence on the
+            host prime factors into TYPE (congruence) / SCALE (entropy) / RESIDUE
+            (visible only to Z[zeta_n] arithmetic).
+                 rank transfers cleanly      <->  TYPE     (coarse, non-discriminating)
+                 position is gauge-dependent <->  SCALE    (entropy)
+                 divisibility fails sharply  <->  RESIDUE  (which prime above p
+                                                            contains the band ideal)
+            AND BOTH SIDES AGREE ON WHERE THE CONTENT IS: the corpus measured that the
+            two coarse strata are non-discriminating (R16.4: killers are archimedean-
+            TYPICAL, killer/random GM/QM in [0.994, 1.036]; R20.4: the p-adic valuation
+            profile is FLAT, all-ones in 94%), leaving IDEAL MEMBERSHIP -- the residue
+            -- and the char-p picture independently puts its one genuine failure at the
+            divisibility layer.  A THIRD INDEPENDENT CONFIRMATION OF THE WALL'S
+            LOCATION, and no instrument: R44 already forbids the residue layer's data
+            from closing harith.
+   ITEM 2h THE DIVIDED POWERS ARE INVISIBLE HERE, IDENTICALLY, AND ONE COMPUTATION
+   [EXACT]  ANSWERS BOTH THE ITEM-3-ADJACENT QUESTION AND THE PD PART OF THE PUN FENCE.
+            THE QUESTION: does any banked valuation law secretly sit in a range where a
+            divided-power 1/i! correction would be invisible (p not dividing i)?
+            THE ANSWER IS YES-INVISIBLE-AND-PROVABLY-SO, UNIVERSALLY, and it is one
+            line: q < D = d0(q) <= n, and p = 1 mod n forces p >= n+1 > n > q, SO
+            q < p AT EVERY INSTANCE THE CORPUS HAS EVER USED.  Every index i occurring
+            in a band-indexed law satisfies i <= q < p, hence v_p(i!) = 0 and every
+            divided-power denominator 1/i! IS A p-ADIC UNIT.  At the prize this is not
+            marginal: q = 4096 against p >= 2^255.  CONSEQUENCES, both ways.
+            (a) NO BANKED LAW IS HIDING A CORRECTION: v_p(N(x_1)) = ceil(q/2) (R15.3,
+                measured to EQUALITY at 7/7 strata) and dyadicMult q l = 2^l *
+                ceil(floor(q/2^l)/2) are stated over ranges where a 1/i! is a unit, so
+                there is nothing for a divided-power term to change.  The place-2 laws
+                are safe for a second, structural reason: they are COUNTS of band rows,
+                not comparisons between two liftings, so there is no second object for
+                a spread bound to be about.
+            (b) AND THE SAME COMPUTATION TRIVIALISES THE PD STRUCTURE ITSELF: a divided-
+                power structure is interesting exactly when i! is NOT invertible.  In
+                our range it always is.  So the crystalline apparatus's characteristic
+                device is present but FREE here -- which is the quantitative form of
+                the pun fence below.
+   ITEM 2i PUN FENCE, MANDATORY AND HELD: GROTHENDIECK'S "CRYSTAL" vs OUR "CODE
+   [VOCAB]  CRYSTAL".  Shared name, both rigidity-flavoured, and NO exhibited map.
+            Grothendieck's rigidity is that a crystal's value on a PD-thickening is
+            determined by its value on the closed subscheme (parallel transport over
+            nilpotent thickenings); ours is RigidPair -- a LINEAR condition (band-
+            vanishing) forcing a SYMMETRY (block-periodicity) on a subset of Z/n.
+            Extension-along-thickenings versus condition-forces-symmetry: different
+            categories, different statements, no map.  AND THE BANKED PRIOR CONTACT
+            DECIDES IT ANYWAY -- R56: p-adic Hodge theory (the crystalline apparatus's
+            home) COMPARES p TO p, WHILE OUR TENSION IS p TO INFINITY.  Item 2h adds
+            the quantitative form: the PD structure is free in our range.  VOCAB,
+            fenced, with R56 as the reason and item 2h as the measurement.
    ITEM 3  RATE-1/2 vs THE KILLED EXPONENT-1/2: PUN, KILLED THREE INDEPENDENT WAYS.
    [KILLED] The pun-risk flag was correct.
    [VOCAB]  (1) NO PARAMETER FOR THE OBJECTS TO VARY ALONG -- the decisive one.  RH's
@@ -23896,6 +24054,59 @@ recorded. Item 3's pun-risk flag was honoured: it is killed.*
 > confirmed independently by the measurement: homometry and fibre-equivalence are **incomparable**,
 > and the crystal has **zero** stage-1 leaks at every cell tested.
 
+### R103.3 Supplement — the obstruction on both sides, and what it costs the parallel
+
+> **`[KILLED]` The fold does *not* carry a Griffiths transversality, and it is better that it
+> doesn't.** The candidate map (`∇` moves `F` by at most one, graded map `=` Kodaira–Spencer cup
+> ↔ `FOLDNETWORK.FILTRATION.THM`, graded action `=` R94's telescoping) fails three ways: there is
+> **no base** for a connection to differentiate along (R46/R89's category error, *fifth* appearance);
+> **a theorem cannot correspond to a definition** — `mem_depthSector_iff_exists_pullback` *defines*
+> `DepthSector k` as the image of the `k`-fold pullback, so our shift is true by construction while
+> theirs is a genuine constraint; and the graded objects are of different **types** (a cup-product
+> map between graded pieces versus an energy identity among norms). And the adjudication asked for:
+> granting the map would make the parallel **worse**, because on their side transversality is the
+> **obstruction that blocks generalisation** while on ours the filtration shift is the **instrument**
+> that makes shell energies computable. **Where they have a wall we have a tool** — same shape,
+> opposite side of the ledger — which *confirms* item 2 by removing a rival blocker: our named
+> blocker stays the **trivial decomposition group at a completely split prime**.
+
+> **`[KILLED]` Ogus's lifting bound is the best-shaped finite-place theorem the batch found, and
+> R44 rules out its entire class.** The correspondence is *real*: our syndrome fibre **is** a set of
+> lifts of one char-`p` datum, and `harith` **is** uniqueness-of-lift up to the block-move groupoid.
+> Ogus bounds exactly that — `F^k_{X′} ⊆ Σ_i (p^i/i!)·F^{k−i}_X`, sharp. But the bound is **`p`-adic**,
+> and R44 proved the finite-place side **extremal**: finite-place valuation data never closes the
+> join. Two configurations in one fibre agree mod `p` by construction; the wall is their
+> **archimedean** separation, on which a `p`-adic spread bound is silent.
+
+> **`[EXACT]` The divided powers are invisible here — identically, and one line proves it.**
+> `q < d₀(q) ≤ n` and `p ≡ 1 mod n` give `p ≥ n+1 > n > q`, so **`q < p` at every instance the corpus
+> has ever used**; every band index `i ≤ q < p` has `v_p(i!) = 0`, so **every divided-power
+> denominator `1/i!` is a `p`-adic unit** (at the prize, `q = 4096` against `p ≥ 2^255`). Hence no
+> banked valuation law — `v_p(N(x₁)) = ⌈q/2⌉`, `dyadicMult` — can be hiding a `1/i!` correction, and
+> the PD structure that the crystalline apparatus is built on is **free** in our range. That single
+> computation answers the item-3-adjacent question *and* supplies the quantitative form of the
+> Grothendieck-crystal pun fence (which R56 already decides: *p*-adic Hodge compares `p` to `p`, our
+> tension is `p` to `∞`).
+
+> **`[EXACT]` And the literature's one successful finite→global transfer is a consistency check on
+> our wall, not a hole in it.** Deligne–Illusie run the direction R44 forbids us — a limited char-`p`
+> result lifted to a full char-0 theorem — and succeed. **What they carry across is
+> `E₁`-degeneration**, i.e. `dim H^n = Σ dim H^{p,q}`: a **rank** statement, **SPECTRAL** by R93's
+> triage, and R93 proved the spectral family cannot reach R87's conic statement. *The one thing that
+> transfers is exactly the kind of statement our wall is not made of.* (R90.X's attribution flag on
+> the D-I mechanism now **comes off** — it is sourced verbatim — with its conclusions unchanged.)
+
+> **`[EXACT]` The three-layer char-`p` picture parallels the corpus's *spine*, not its *tower*.**
+> Rank transfers cleanly (D-I) / position is lifting-dependent with sharp divided-power spread (Ogus)
+> / divisibility fails beyond the expected bound with an explicit witness (Mazur's quintic, Frobenius
+> on `F³H³_dR` not divisible by `3³`). That is **not** the mean-ification tower — whose stages are
+> *averagings*, describing what is lost going **down**, the opposite axis and direction — but it is,
+> layer for layer, the banked **type / scale / residue** spine: coarse-and-non-discriminating,
+> gauge, and *which prime above `p` contains the band ideal*. **Both sides independently put the
+> content at the residue layer**, which R16.4 and R20.4 already measured (killers are archimedean-
+> typical; the `p`-adic valuation profile is flat) and which R44 already forbids from closing
+> `harith`. A third independent confirmation of the wall's location, and no instrument.
+
 ### R103.2 What changed
 
 ```text
@@ -23925,6 +24136,56 @@ recorded. Item 3's pun-risk flag was honoured: it is killed.*
                   exhibited falsifier (profile [6,2,2,0], |N| = 2 vs 98).  Our form
                   names the function-type of the gap; "supercritical" names only its
                   direction.  A name, not an instrument
+   KILLED         ITEM 2d OGUS: the candidate Griffiths-transversality <-> the fold's
+                  filtration shift FAILS the witness standard three ways -- no base for
+                  a connection (R46/R89's category error, FIFTH appearance), a THEOREM
+                  cannot correspond to a DEFINITION (our shift is definitional:
+                  DepthSector k IS the image of the k-fold pullback), and the graded
+                  objects are different types (a cup-product map vs an energy
+                  identity).  AND GRANTING IT WOULD MAKE THE PARALLEL WORSE: theirs is
+                  the OBSTRUCTION that blocks generalisation, ours is an INSTRUMENT the
+                  tower uses -- same shape, opposite side of the ledger.  Item 2's
+                  verdict is CONFIRMED by the removal of a rival blocker
+   FENCED         and the SOURCING fence that is easy to miss: the transversality that
+                  BLOCKS Hodge is the char-0 complex-analytic one; OGUS's is the
+                  CRYSTALLINE analogue, a different theorem.  Item 2's named-blocker
+                  correspondence rests on the former
+   KILLED         ITEM 2e: Ogus's lifting-dependence IS a real correspondence -- our
+                  syndrome fibre IS a set of lifts of one char-p datum and harith IS
+                  uniqueness-of-lift up to the block-move groupoid -- and it lands
+                  EXACTLY on the side R44 forbids, because Ogus's bound is p-ADIC and
+                  R44 proved finite-place data never closes the join.  The best-shaped
+                  finite-place theorem the batch found, and its whole class is ruled out
+   SOURCED        ITEM 2f: R90.X's Deligne-Illusie attribution flag COMES OFF -- the
+                  mechanism is now sourced verbatim (E1-degeneration by lifting a
+                  limited char-p result).  R90.X's conclusions unchanged; W_2 and
+                  dim < p still cite D-I 1987
+   ADDED  [EXACT] and the DIRECTION-OF-TRAVEL observation: D-I is the one known
+                  successful finite-place -> char-0 transfer here, and what it carries
+                  across is E1-DEGENERATION, a rank statement, SPECTRAL by R93's triage
+                  -- the side R93 proved cannot reach R87's conic wall.  THE
+                  LITERATURE'S ONE FINITE->GLOBAL SUCCESS TRANSFERS EXACTLY THE KIND OF
+                  STATEMENT OUR WALL IS NOT MADE OF: a consistency check, not a hole
+   ADDED  [EXACT] ITEM 2g: the three-layer char-p picture (rank transfers / position is
+                  gauge with divided-power spread / divisibility fails sharp) does NOT
+                  map onto the mean-ification tower (whose stages are averagings -- what
+                  is LOST going DOWN, the opposite axis and direction) but maps LAYER
+                  FOR LAYER onto the banked THREE-STRATUM SPINE type/scale/residue, and
+                  both sides independently put the content at the RESIDUE layer, which
+                  R44 already forbids from closing harith.  Third confirmation of the
+                  wall's location, no instrument
+   ADDED  [EXACT] ITEM 2h: THE DIVIDED POWERS ARE INVISIBLE HERE IDENTICALLY, and one
+                  line proves it universally -- q < d0(q) <= n and p = 1 mod n gives
+                  p >= n+1 > q, so every band index i <= q < p has v_p(i!) = 0 and every
+                  1/i! is a p-adic UNIT (at the prize q = 4096 against p >= 2^255).  So
+                  no banked valuation law hides a divided-power correction, and the PD
+                  structure -- the crystalline apparatus's characteristic device -- is
+                  FREE in our range
+   VOCAB          ITEM 2i: the Grothendieck-crystal pun fence HELD.  His rigidity is
+                  extension along PD-thickenings; ours is a linear condition forcing a
+                  symmetry.  No map, different categories -- and R56 decides it anyway
+                  (p-adic Hodge compares p to p; our tension is p to infinity), with
+                  item 2h as the quantitative form
    KILLED [VOCAB] ITEM 3: the rate-1/2 vs exponent-1/2 reading, THREE independent ways.
                   (1) RH's fixed locus is where the OBJECTS vary and the conjecture
                   places them; our rate is a property of the AMBIENT INSTANCE and no
@@ -23974,3 +24235,17 @@ char-0 rigidity proof work by Galois equivariance is the step that sends each di
 close negatively and cleanly (NS's supercriticality *is* R92 restated, the RH `½` is a pun killed
 three ways, and homometry is measured to be **incomparable** with fibre-equivalence with **zero**
 leaks at the crystal, which kills it as CONTENT before its literature note even lands).
+
+**And the two mid-round primary sources sharpen that verdict rather than moving it.** Ogus's
+crystalline transversality is a *different theorem* from the one blocking Hodge, and the tempting
+identification of it with our fold's filtration shift fails the witness standard three ways — most
+decisively because **a theorem cannot correspond to a definition**, and because granting it would put
+their obstruction opposite our instrument. What Ogus *does* supply is the batch's best-shaped
+finite-place theorem — a sharp bound on how two lifts of one char-`p` object differ, which is
+literally `harith`'s type — and **R44 rules out its whole class**, while one line
+(`q < d₀(q) ≤ n < p`, so `v_p(i!) = 0` throughout) shows the divided-power corrections are
+**identically invisible** in our range and the PD apparatus **free**. Deligne–Illusie close the loop
+from the other side: theirs is the one successful finite→char-0 transfer in this territory, and it
+carries **`E₁`-degeneration**, a *rank* statement — **spectral**, the side R93 proved cannot reach
+the conic wall. **Every route the primary sources open runs to a place the corpus has already
+fenced**, which is the strongest form of confirmation a batch like this can produce.

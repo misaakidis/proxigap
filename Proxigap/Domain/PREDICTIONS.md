@@ -2146,3 +2146,88 @@ product came from *proving* what the test verified — and one of this round's t
 computational models (the block move for the scope fence) was **wrong on first
 write** and reported 960 spurious moves before being corrected against R83's text.
 **Run the check, then read the definition that the check assumed.**
+
+## R103 (task #166, 2026-07-30) — the Millennium batch: one instrument, one sibling, three cousins
+
+**HODGE IS THE ONLY TRUE SHAPE-SIBLING.** Of the five Millennium problems the corpus
+touches (P vs NP, Yang–Mills, Navier–Stokes, Hodge, Riemann — BSD has **zero**
+occurrences anywhere in `Domain/`, Poincaré is solved), exactly **one supplies an
+instrument** — P vs NP, because its content is a **barrier** (R74/R80) and barriers
+constrain. Of the three that supply shape, only **Hodge** has our *type* of
+difficulty: Yang–Mills and Navier–Stokes are **limit** problems and fall under R101's
+limit-vs-closed-point fence, while Hodge is a **fixed object, weak condition, strong
+conclusion, no limit anywhere**. **Prediction: every future analogy to a limit-type
+open problem will reproduce R101's fence, and only fixed-object realization problems
+will survive it — so the fence is now a cheap membership test, applied before any
+analogy is developed.** Status: BANKED (diagnostic, fenced against instrumental use).
+
+**OUR GRIFFITHS TRANSVERSALITY IS THE TRIVIAL DECOMPOSITION GROUP AT A COMPLETELY
+SPLIT PRIME.** The Hodge structure matches in all three parts: easy direction
+(`psum_block_eq_zero` ↔ cycle class is Hodge); simplest stratum **proven on both sides
+by a duality argument** (Lefschetz `(1,1)`'s exponential-sequence connecting map ↔ our
+annihilator duality plus `orbit({1..q}) = ℤ/n ∖ d₀(q)ℤ`); generalization **blocked by a
+named theorem on both sides**. **Prediction: any future attempt to push the char-0
+rigidity proof into char `p` will fail at the same step — Galois sends `P | x_r` to
+`σ_u(P) | x_{ur}`, a different prime for each unit — and should be recognised on sight
+rather than re-derived.** Status: BANKED.
+
+**AND `harith` IS A WEAK ⟹ REGULAR IMPLICATION WITH A FINITE TEST CLASS.** `ĉ(r) = 0`
+for `r ≤ q` is satisfaction "in mean value" against `q` test characters; block-periodic
+is the regular class. Leray's asymmetry, finitized. Status: EXACT.
+
+**THE FOLD DOES NOT CARRY A GRIFFITHS TRANSVERSALITY — and it is better that it
+doesn't.** The candidate map fails three ways, most decisively because **a theorem
+cannot correspond to a definition** (`DepthSector k` *is* the image of the `k`-fold
+pullback, so our shift is true by construction). **And granting it would make the
+parallel worse: where they have an obstruction we have an instrument.** **Prediction:
+this same-shape-opposite-role failure mode will recur, and the diagnostic question to
+ask first is "which side of the ledger does the structure sit on there, and here?"**
+Status: KILLED (R46/R89's category error, **fifth** appearance).
+
+**OGUS IS THE BEST-SHAPED FINITE-PLACE THEOREM THE PROGRAMME HAS FOUND, AND R44 RULES
+OUT ITS WHOLE CLASS.** Our syndrome fibre **is** a set of lifts of one char-`p` datum
+and `harith` **is** uniqueness-of-lift; Ogus bounds exactly that, sharply — but
+`p`-adically, and R44 proved the finite place extremal. **Prediction: the object worth
+looking for is an ARCHIMEDEAN analogue of Ogus's lifting bound — a sharp control on how
+two integral lifts of one char-`p` datum differ at the infinite place. That is not what
+Ogus proves, and it is the specific missing theorem.** Status: KILLED as a route,
+REGISTERED as a target shape.
+
+**THE DIVIDED POWERS ARE INVISIBLE HERE, IDENTICALLY.** `q < d₀(q) ≤ n` and
+`p ≡ 1 mod n` give `q < p` at **every** instance the corpus has ever used, so every band
+index has `v_p(i!) = 0` and every `1/i!` is a `p`-adic unit (prize: `q = 4096` against
+`p ≥ 2^255`). **Prediction: no banked valuation law is hiding a divided-power
+correction, and any crystalline construction imported here will find its characteristic
+device (the PD structure) FREE — which is the quantitative form of why the
+Grothendieck-crystal name is a pun.** Status: EXACT.
+
+**THE ONE SUCCESSFUL FINITE→GLOBAL TRANSFER CARRIES A RANK STATEMENT.** Deligne–Illusie
+run the direction R44 forbids us and succeed — by transferring `E₁`-degeneration, which
+is **spectral** by R93's triage, the side R93 proved cannot reach the conic wall.
+**Prediction: every finite→global success in this literature will be spectral, and the
+appearance of a non-spectral one would be the first genuine crack in the wall's
+description.** Status: EXACT (R90.X's attribution flag now removed; conclusions
+unchanged).
+
+**HOMOMETRY IS INCOMPARABLE WITH FIBRE-EQUIVALENCE, MEASURED BEFORE THE LITERATURE
+ARRIVED.** Homometry is **invariant** under translation/reflection while the syndrome is
+only **equivariant** — different quotients — exhibited both directions at six cells; and
+the crystal has **zero** stage-1 leaks across seven cells though nontrivial homometry
+classes genuinely exist. R92's factor-49 pair is **not** homometric (a stage-2→3
+impostor, filed one stage up). **Pre-registered and binding: when the homometry note
+lands, KILL ON CONTACT unless it supplies a uniqueness theorem whose hypothesis is
+checkable on a SYNDROME (few frequencies, phase kept) rather than an AUTOCORRELATION
+(all frequencies, phase destroyed) — which the incomparability shows cannot exist.**
+Status: MEASURED, note pending.
+
+**TWO CORRECTIONS TO THE MEAN-IFICATION TOWER (hours old).** Leray is **not** stage
+`3→4` (he averages within one instance; stage `3→4` averages over instances), and **the
+band is not a stage at all** — restriction to `q` phase-*preserving* coordinates is not
+a quotient by a group action. **Restriction is not averaging.** **Prediction: "`harith`
+= injectivity of the composite" will keep misleading unless the transversality is stated
+in front of it.** Status: CORRECTED.
+
+**Method note.** The batch's value was almost entirely in **refusing** transfers whose
+shape was genuinely right — Ogus's theorem is `harith`'s *type* and is still ruled out
+by R44. **A correspondence being of the correct type is not evidence that it helps; the
+place-selection law decides that separately, and it decided against every item here.**
