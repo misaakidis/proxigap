@@ -413,19 +413,26 @@ def main():
     trend = []
     for N0 in sizes:
         hs, Js, Ms = make_params(rng, N0, PARAMS["fig3d_dtc"], R=R_dis, dh=0.08, dM=0.04)
-        r = evolve(N0, hs, Js, Ms, NP, dt=0.05, order=2)
+        r = evolve(N0, hs, Js, Ms, NP, dt=0.05, order=2, want_entropy=True)
         a = analyse(r["sz_a"], NP)
+        ent, nA = r["entropy"], r["cut_qubits"]
+        smax = min(nA, r["N"] - nA) * math.log(2)
         print("\n  --- N = {} qubits ---".format(2 * N0))
         print(fmt(a, base=base))
+        print("  half-chain entropy (cut {}|{}): S(1)={:.4f} S(10)={:.4f} S(100)={:.4f} "
+              "S(400)={:.4f} Smax={:.4f}  S(400)/Smax={:.3f}".format(
+                  nA, r["N"] - nA, ent[0], ent[9], ent[99], ent[-1], smax, ent[-1] / smax))
         trend.append((2 * N0, a["z_quarter"], a["max_forbidden_z"], a["argmax_forbidden"],
-                      a["nondyadic_frac"], a["prom_quarter"], a["max_forbidden_prom"]))
-        rep["primary"][2 * N0] = a
+                      a["nondyadic_frac"], a["prom_quarter"], a["max_forbidden_prom"],
+                      ent[-1] / smax, ent[-1]))
+        rep["primary"][2 * N0] = {"analysis": a, "entropy": ent.tolist(), "S_max": smax}
     print("\n  SIZE TREND (the preregistered falsification discriminator):")
-    print("    {:>4}  {:>11}  {:>15}  {:>8}  {:>14}  {:>10}  {:>13}".format(
-        "N", "z(1/4)", "max z(forbid)", "at", "nondyad/peak", "prom(1/4)", "max prom(fb)"))
-    for N, zq, zf, nm, nd, pq, pf in trend:
-        print("    {:>4}  {:11.1f}  {:15.1f}  {:>8}  {:14.4f}  {:10.2f}  {:13.2f}".format(
-            N, zq, zf, nm, nd, pq, pf))
+    print("    {:>4}  {:>11}  {:>15}  {:>8}  {:>13}  {:>10}  {:>12}  {:>12}  {:>9}".format(
+        "N", "z(1/4)", "max z(forbid)", "at", "nondyad/pk", "prom(1/4)", "maxprom(fb)",
+        "S(400)/Smax", "S(400)"))
+    for N, zq, zf, nm, nd, pq, pf, sr, sv in trend:
+        print("    {:>4}  {:11.1f}  {:15.1f}  {:>8}  {:13.4f}  {:10.2f}  {:12.2f}  {:12.3f}  {:9.3f}".format(
+            N, zq, zf, nm, nd, pq, pf, sr, sv))
     rep["primary_trend"] = trend
 
     # [3] clean replication of their Fig. 4(b) -------------------------------------
