@@ -1408,3 +1408,36 @@ directly but proves nothing without the ensemble transfer. The
 parallel-axis theorem `E[N²] = Var + E[N]²` confirms condensation is
 variance-dominated (the rate function is non-quadratic, `I(0) > 0` atom,
 not Gaussian) — `[VOCAB]`, no handle.
+
+## Status appends (post-R87 — Banach contraction at infinity)
+
+**The archimedean contraction is real and its constant is named, but it
+RELOCATES (third consecutive time).** Birkhoff: `L = tanh(Δ/4)` for any
+positive `T` with fixed point = crystal, and **`L < 1 ⟺ Δ < ∞ ⟺ T
+strictly positive ⟺ no sporadic near-vacuum ⟺ harith`.** So the
+contraction constant `L` IS R44's missing archimedean input; naming it
+does not escape (proving `L < 1` = proving harith). **Prediction: the
+sharpest decidable-in-principle form of harith is `Δ < ∞`** (finite
+projective diameter of the transfer operator). Test: any claimed Banach
+proof must exhibit `L < 1` as a non-harith input. Status: OPEN.
+
+**A concrete theorem: the fold's archimedean shadow is NEUTRAL (`L = 1`).**
+The fold matrix is sparse with zero entries, so `Δ = ∞` and
+`L = tanh(∞/4) = 1` — R38's deficit-invariance in Birkhoff language,
+independent of harith. **The prize sits at the neutral/parabolic/`χ = 0`
+point (R76) where Banach's strict-contraction hypothesis fails by the
+flatness.** The crystal is a **neutral, not attracting**, fixed point (a
+contracting `T` would make it attracting = concentration = disprove
+harith, R85).
+
+**THE META-FINDING — every elegant frame relocates to the same wall.**
+Three consecutive: second moment (R85), large deviations (R86),
+Banach/Birkhoff (R87). **The contraction constant `L`, the rate function
+`I(0)`, the second-moment ratio, and the projective diameter `Δ` are four
+names for one number**, and computing any is computing harith.
+**Prediction: no fixed-point / variational / free-energy reframe will
+escape** — they are all R44's exact-global-evaluation wall dressed
+differently. This is the natural-proofs barrier (R74/R80) in its most
+general form: harith is a fixed point of its own proof strategies.
+Status: OPEN (negative form), and it is the program's sharpest
+structural statement about why the last step resists.

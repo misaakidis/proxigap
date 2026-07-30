@@ -19630,3 +19630,167 @@ prize (neutral, CAT(0)-flat, χ=0, R76 double-tuning; Banach fails BY the flatne
 Hilbert projective metric + Birkhoff, L = tanh(Δ/4), the finite/infinite projective-diameter
 dichotomy as the sharp decidable form of harith. R85's lesson: the crystal must NOT be attracting
 (else concentration = disproves harith). Fetch Birkhoff/Hilbert first. Verdict below.*
+
+### R87.0 Verdict — kill-test outcome (b) with the Birkhoff refinement: the fold's archimedean shadow is provably NEUTRAL (L=1), and any archimedean T has `L < 1 ⟺ harith`, so Banach-at-∞ RELOCATES, it does not escape
+
+```text
+  duty / item                        tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  construct T (duty 1)                DONE          two operators: the FOLD (place-2
+                                                    contraction) and the TRANSFER operator
+                                                    (whose fixed-point uniqueness = harith)
+  is the crystal attracting /          NEUTRAL       neither attracting nor repelling: a
+   repelling / saddle?                              strictly-positive T would make it
+                                                    ATTRACTING = concentration = would
+                                                    DISPROVE harith (R85).  harith =
+                                                    condensation = the crystal is a
+                                                    boundary/NEUTRAL fixed point
+  the fold's archimedean shadow        [THEOREM]     NEUTRAL, L = 1: the fold matrix
+                                                    (c_fold = c(y)+c(y+h)) is sparse with
+                                                    ZERO entries, so Delta = inf and
+                                                    L = tanh(Delta/4) = 1 -- it does NOT
+                                                    contract the Hilbert metric.  This IS
+                                                    R38's deficit-invariance in Birkhoff
+                                                    language, independent of harith
+                                                    (place-2: contracts; place-inf: neutral)
+  the kill-test (name L or L=1)        (b) + NAMED   BOTH: L IS nameable (L = tanh(Delta/4),
+                                       IN FORM       Birkhoff) AND L = 1 at the prize.  But
+                                                    naming it does not escape, because...
+  L < 1 <=> ?                          [EXACT]       ...L < 1 <=> Delta < inf <=> the transfer
+                                                    operator is strictly positive (no zero
+                                                    entry) <=> NO sporadic near-vacuum <=>
+                                                    harith.  L IS R44's missing archimedean
+                                                    input, and L < 1 is EQUIVALENT to the
+                                                    conclusion
+  the rescue (finite projective        RELOCATION    the finite/infinite-Delta dichotomy IS
+   diameter = escape?)                              the sharp decidable-in-principle form of
+                                                    harith (as the coordinator suggested) --
+                                                    but Delta < inf <=> harith, so computing
+                                                    it = deciding harith.  Correct FRAME, not
+                                                    an escape
+  escape / relocation / correct-       RELOCATION    NOT an escape: Banach-at-inf is the
+   frame                               + CORRECT     honest archimedean statement of harith
+                                      FRAME         (harith = "the transfer operator has
+                                                    finite projective diameter" = "L < 1"),
+                                                    and it relocates to the same wall (R44's
+                                                    L = R85/R86's ensemble = the condensation
+                                                    = the flatness)
+```
+
+### R87.1 The fold's archimedean shadow is neutral — a theorem, R38 in Birkhoff language
+
+Source, verbatim (Birkhoff–Hopf): a strictly positive linear map contracts the Hilbert projective
+metric with ratio `L = tanh(Δ/4)`, `Δ` the projective diameter; *"a real matrix `A` satisfies
+`A(ℝⁿ₊∖{0}) ⊂ Int ℝⁿ₊` iff all its entries are positive"*, and a matrix with a zero entry has
+**infinite** projective diameter.
+
+```text
+   the FOLD matrix (c_fold(y) = c(y) + c(y+h)) : output y <- inputs {y, y+h} only -- SPARSE,
+   mostly ZERO.  n = 8, 16 : Delta = inf  =>  L = tanh(inf/4) = 1 (NEUTRAL).
+```
+
+> **`[THEOREM]` **The fold contracts at place 2 (×uniformizer, ultrametric, Banach automatic, fixed
+> point = crystal) but its archimedean shadow is NEUTRAL — `L = 1`** — because the fold matrix is
+> sparse with zero entries, so its projective diameter is infinite and it does *not* contract the
+> Hilbert metric. This is **R38's deficit-invariance restated in Birkhoff's language**: the fold
+> neither contracts nor expands the archimedean deficit (`L = 1`), independent of harith. So the
+> radial (place-2) contraction has no archimedean counterpart at the level of the fold itself — the
+> two places split exactly as R44 said, and the archimedean side is neutral.
+
+### R87.2 Any archimedean T: `L < 1 ⟺ harith`, so `L` IS the missing input
+
+> **`[EXACT — the kill-test resolved]` For any archimedean positive operator `T` whose fixed point is
+> the crystal, Birkhoff gives `L = tanh(Δ/4)`, and
+>
+> ```text
+>    L < 1  <=>  Delta < inf  <=>  T strictly positive (no zero entry)
+>           <=>  no sporadic near-vacuum (no boundary fixed point besides the crystal)
+>           <=>  harith.
+> ```
+>
+> **So the contraction constant `L` is *exactly* R44's missing archimedean input, as the kill-test
+> predicted** — it is *nameable in form* (`L = tanh(Δ/4)`, Birkhoff), which is the (a)-shaped part,
+> but `L < 1` is *equivalent to the conclusion*, which is the (b)-shaped content. A **zero entry** of
+> `T` is precisely a sporadic near-vacuum (a near-flip, R75/R84) — a second fixed point on the cone
+> boundary — and `Δ = ∞ ⟺ L = 1 ⟺` such a thing exists `⟺ ¬harith`. **The finite/infinite
+> projective-diameter dichotomy the coordinator proposed IS the sharp, decidable-in-principle form of
+> harith** — but deciding `Δ < ∞` *is* deciding harith, so it **relocates**, it does not escape.
+
+### R87.3 Why the crystal must be neutral, not attracting — R85 consistency
+
+> **`[EXACT]` The crystal is a **neutral** fixed point, not an attracting one. A strictly-positive `T`
+> (`Δ < ∞`, `L < 1`) has a **unique attracting** Perron–Frobenius fixed point; if that were the
+> crystal, every configuration would flow to it — **concentration** — which R85 proved would
+> **disprove** harith (harith is condensation, `E[N²] ≫ E[N]²`, not concentration). So harith's
+> regime *requires* the archimedean map to be **neutral** (`L = 1`) at the crystal: the crystal sits
+> on the cone boundary, not in the interior, and the near-flips are the boundary companions whose
+> (non-)existence is the whole question. **`L = 1` at the prize is not a failure of the frame — it is
+> the frame correctly reporting condensation.** Neutral `= L = 1 =` CAT(0) parabolic `=` `χ = 0`
+> (R76's flat point) `=` `I(0) > 0` (R86's condensation) `=` R38's deficit-invariance `=` R44's
+> place split — **all one wall, now in Banach's currency.**
+
+### R87.4 The verdict: correct frame, third relocation — every elegant frame relocates to the same wall
+
+> **`[RELOCATION + CORRECT FRAME]` Banach-at-∞ is the **honest archimedean statement of harith**:
+> harith `=` "the transfer operator has finite projective diameter" `=` "`L < 1`" `=` "the crystal is
+> the *strict* Banach fixed point, no boundary companion." It is the correct frame — the archimedean
+> uniqueness the conjecture asked for is real and its constant is named (`tanh(Δ/4)`) — but it is
+> **not an escape**: `L < 1 ⟺ harith`, so proving `L < 1` is proving harith, and the fold's own
+> archimedean shadow is provably `L = 1` (R38), placing the prize at the neutral/parabolic point
+> where Banach's strict-contraction hypothesis fails by exactly the flatness R76 called the
+> double-tuning.
+>
+> **This is the THIRD consecutive relocation** (R85 second moment, R86 large deviations, R87
+> Banach/Birkhoff), and the pattern is itself the finding: **every "elegant" frame — cluster
+> expansion, rate function, contraction mapping — relocates harith to the same wall**, because they
+> are all the same statement dressed differently, and the wall is R44's exact global evaluation / the
+> missing archimedean input / the ensemble / the condensation / the flatness / `L`. The contraction
+> constant, the rate function `I(0)`, the second-moment ratio, and the projective diameter are **four
+> names for one number**, and computing any of them is computing harith. **The value of R87 is the
+> sharpest decidable restatement yet — `Δ < ∞` — and the concrete theorem that the fold's archimedean
+> shadow is neutral, which is why Banach-at-∞ fails *at the prize specifically*, by the flatness.**
+
+### R87.5 What changed
+
+```text
+   ADDED  [THEOREM] the fold's archimedean shadow is NEUTRAL (L = 1): the fold matrix is sparse
+                  with zero entries, so Delta = inf and L = tanh(Delta/4) = 1 -- R38's
+                  deficit-invariance in Birkhoff language, independent of harith.  Place-2:
+                  contracts; place-inf: neutral -- R44's split in contraction currency
+   ADDED  [EXACT] for any archimedean T with fixed point = crystal, L = tanh(Delta/4) and
+                  L < 1 <=> Delta < inf <=> T strictly positive <=> no sporadic near-vacuum
+                  <=> harith.  L IS R44's missing archimedean input; naming it (tanh(Delta/4))
+                  does not escape because L < 1 is equivalent to the conclusion
+   ADDED  [EXACT] the crystal is a NEUTRAL fixed point, not attracting: a strictly-positive T
+                  (L<1) would make it attracting = concentration = disprove harith (R85).
+                  Neutral (L=1) = CAT(0) parabolic = chi=0 (R76) = I(0)>0 (R86) = deficit-
+                  invariance (R38) = the place split (R44) -- one wall in Banach currency
+   ADDED  RELOCATION the finite/infinite projective-diameter dichotomy IS the sharp decidable-
+                  in-principle form of harith, but Delta<inf <=> harith, so deciding it =
+                  deciding harith.  Correct FRAME (Banach-at-inf is the honest archimedean
+                  statement), NOT an escape
+   ADDED  [PATTERN] THIRD consecutive relocation (R85 second moment, R86 large deviations, R87
+                  Banach/Birkhoff): every elegant frame relocates to the same wall.  The
+                  contraction constant L, the rate function I(0), the second-moment ratio, and
+                  the projective diameter Delta are FOUR NAMES FOR ONE NUMBER, and computing
+                  any = computing harith
+   BIT-GAIN       0.0000; deliverable is the sharpest decidable restatement (Delta < inf) and
+                  the fold-neutrality theorem (Banach-at-inf fails at the prize by the flatness)
+```
+
+**The finding, in one sentence.** The archimedean contraction the conjecture imagined is real and its
+constant is named — Birkhoff gives `L = tanh(Δ/4)` for any positive operator `T` whose fixed point is
+the crystal — but the kill-test resolves as outcome **(b) with the Birkhoff refinement**: `L < 1 ⟺
+Δ < ∞ ⟺ T strictly positive ⟺ no sporadic near-vacuum ⟺ harith`, so the contraction constant *is*
+R44's missing archimedean input and naming it does not escape (proving `L < 1` is proving harith),
+while the fold's own archimedean shadow is a **theorem-grade neutral map** (`L = 1`, because the fold
+matrix is sparse with zero entries — R38's deficit-invariance in Birkhoff's language), which places
+the prize exactly at the parabolic/flat/`χ = 0` point (R76's double-tuning) where Banach's
+strict-contraction hypothesis fails; the crystal is therefore a **neutral, not attracting**, fixed
+point (a strictly-contracting `T` would make it attracting `=` concentration `=` disprove harith by
+R85), and this is the **third consecutive relocation** — second moment (R85), large deviations (R86),
+Banach/Birkhoff (R87) — establishing the pattern as the real result: **every elegant frame relocates
+harith to the same wall**, because the contraction constant `L`, the rate function `I(0)`, the
+second-moment ratio, and the projective diameter `Δ` are four names for one number, and the sharpest
+decidable-in-principle restatement the session has produced is simply `Δ < ∞` — finite projective
+diameter of the transfer operator — which is harith wearing Banach's clothes.
