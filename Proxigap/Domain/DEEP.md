@@ -4955,11 +4955,17 @@ point (the classical) remains.*
 Hinted, never followed — the honest list:
 
 **Cheap and dropped (dispatching now):**
-1. **The corrected-τ S/T modular re-run.** The quantum-gravity
-section's self-declared "one falsifiable output"; the harness used the
-SQUARE of the Weil phase (τ² error, found in the Metaplectic audit);
-the corrected re-run was queued and then buried under forty rounds.
-Never run. Cheap.
+1. ~~**The corrected-τ S/T modular re-run.**~~ **DONE (task #128,
+`ST.MODULAR.CORRECTED.TAU`).** Run exactly in `ℤ[ζ_{2n}] = ℤ[X]/(X^n+1)`
+at `n = 4, 8, 16, 32`. Results: `S² = n·J` exactly (= R45's
+`F² = n·PARITY`); `(S·T_Weil)³ = c·S²` with **`c = √n·ζ₈`, exactly** —
+so the `ζ₈` survives but **R45.4(c)'s banked `c = n^{3/2}·ζ₈` was a τ²
+artefact**, off by a factor `n`. This reconciles exactly with R55's
+normalised `((S/√n)T)³ = ζ₈·I` (dividing `c` by `√n`), upgrading that
+identification from floating point to a ring identity. Two things new:
+the relation is **chiral** (it closes for `S_{jk} = ζ_n^{-jk}` and fails
+*structurally* for `+jk` — no scalar exists), and the metaplectic
+doubling is measured, `ord(T_Weil) = 2n = 2·ord(T_quad)`.
 2. **The multi-instanton exponentiation test.** Pre-registered by the
 R50-58 arc as "cheap at census scale" (does the multi-instanton sum
 exponentiate via the two-replica identity's sum over t). Never run.
