@@ -808,3 +808,147 @@ from them):**
 (§14 B1, the (G,R,H) Lean axiomatization) is the real deliverable and the
 prize is a corollary at one point. When answering, lead with the
 parametric statement; cite the token only as an instance.
+
+---
+
+## §15 — THE SECOND HANDOFF (2026-07-30, end of the long harith-attack + physics-synthesis session)
+
+Fresh sessions: read §13 (first handoff), §14 + its UPDATE/CORRECTION
+(the completion map, walked back to honesty), §13 STANDING CORRECTION
+(the theory is TYPE-level), then this. The program state below supersedes
+where it conflicts.
+
+### THE FRONTIER, stated precisely (post R85/R86)
+
+harith (= vacuum uniqueness over 𝔽_p = confluence, R83 = the fibre-vs-
+block gap) has ONE remaining implication, and it is now characterized
+from FOUR independent directions that all name the same wall:
+- the NATURAL-PROOFS barrier (R74/R80): the wall IS the largeness/
+  usefulness separation; a proof must be non-natural + archimedean.
+- MODE 12 IS THE FIXED POINT of second-moment (R85) AND large-deviations
+  (R86) attacks: every moment/ensemble method collapses to a demand
+  equal to its own conclusion.
+- the ENSEMBLE-vs-INSTANCE gap: a fixed instance has only the
+  pseudorandom ensemble (circular — its validity IS harith), the
+  annealed (wrong), or the deterministic R79 family (= exact evaluation).
+- the SHARPEST NAME: **harith ⟺ I(0) > 0** (the large-deviations rate
+  function's atom at N=0; R86), equivalently the deterministic growth
+  gap J = lim(1/λ)(log E[N] − log N) > 0, **measured directly by #139**
+  (count/E[count] → 0).
+The ONLY escape from all four: **exact global evaluation from OUTSIDE
+the ensemble** (R44/§14 A1.2/R69's place-2 v₂-formula) — which prices
+each term exactly but CANNOT sum (summing = computing the count = harith).
+
+### WHAT R79→R86 ESTABLISHED (the arc, honestly)
+
+- R79: the forcing threshold is polynomial in 1/γ = n/q (NOT n),
+  ~3.16·log₂(1/γ); at the prize this is ~232 bits INSIDE the forced
+  phase, forced by the measured law, unforced by any theorem. GATE for
+  the reduction attempts.
+- R82: attempted the polynomial forcing construction; wreath-FFT descent
+  FAILED (near-flips don't descend); redirected to a counting target.
+  OVER-OPTIMISTIC (α≈2 was a fitting artifact).
+- R84: WALKED R82 BACK. α ≈ q not 2 (triangulated: arithmetic + CAT(0)).
+  Near-flips are TYPICAL (= the full first moment = R13 annealed = 2/γ =
+  512 bits > prize's 256 ⟹ first moment does NOT force). Real target =
+  the SECOND-MOMENT concentration = mode 12.
+- R85: the second-moment/replica route is CIRCULAR + INVERTED — harith
+  is CONDENSATION (E[N²]≫E[N]²), not concentration; a concentration
+  proof would DISprove it. Mode 12 = fixed point of 2nd-moment methods.
+- R86: large deviations is the CORRECT frame (built for condensation),
+  harith = I(0)>0, but RELOCATES not escapes (rate function needs an
+  ensemble; same wall). #139 = the empirical I(0)>0 measurement.
+
+### KEY STRUCTURAL INSIGHTS (this session's durable "why"s)
+
+1. **THE TWO PLACES ARE THE TWO AXES.** place-2 = radial/ultrametric
+   (v₂ = shell, SOLVED: valuations exact, R69) ; place-∞ = lateral/
+   Hamming-cube (sizes, the margin, the sliver, WHERE ALL HARDNESS
+   LIVES). R44's two-places diagnosis = H8's two-axis geometry. The
+   archimedean input is needed on the lateral axis.
+2. **v₂(r) IS A TRIPLE INVARIANT** (shell = collision-degeneracy =
+   Galois-orbit, one number). The fold = contraction by the uniformizer;
+   ultrametric measure concentrates high-v₂ (2-adically heavy) objects at
+   the single deepest nested ball = the highest band = the ultrametric
+   SINK. The gathering of exceptionals IS the wall (mode 12 at shell 12).
+3. **harith = CONFLUENCE** (R83): the block-move ARS is terminating
+   (Banach); crystal = normal forms; fibre-equiv is COARSER than block-
+   reachable and the gap IS harith; Newman RELOCATES it to the sporadic
+   critical pairs = ONE archimedean certificate per sporadic (localizes
+   R73's 2^18 missing group).
+4. **The word/conjugacy/isomorphism hierarchy** = fibre-equiv / fibre-
+   mod-symmetry (#137, the conjugacy problem, wreath-conjugacy tool) /
+   (G,R,H)-instance-equiv (universality). CAT(0)-NOT-hyperbolic:
+   polynomial forcing = growth along CAT(0) FLATS (the space group
+   μ_D ⋊ (ℤ/n)^×); the prize's parabolic/flat point (R76, χ=0) = a
+   CAT(0) flat.
+5. **The prize is DOUBLY TUNED** (R76): three "halves" forced by d0=2q
+   (itself forced by Schwarzschild); the fourth carries the CHOSEN rate;
+   63.5 = where forced meets chosen. Selection-effect audit: nothing
+   attributed to rate-1/2 survives without the ρ=1/4 re-check.
+6. **FRI folding IS the crystal's fold** (M7, definitionally, BBHR18):
+   verifier = fold (co-isometry, black hole), prover = unfold (isometry,
+   white hole), T*T≠TT* = the white-hole asymmetry; structure proven,
+   soundness = the proximity-gap conjecture = harith-adjacent.
+
+### FORMALIZED THIS SESSION (all green, standard axioms)
+Stabilizer.lean, Sliver.lean (SLACK=SLIVER = 2^129/C(128,64), Wallis
+limit by collapse; the margin IS the sliver, log₂∈(3.8285,3.8287)),
+FoldNetwork, Uncertainty, AngularMomentum, dyadicMult/13-row audit,
+the A1-repair spine audit (repaired law Λ_max=C(B,⌊t/D⌋), the old +1
+was C(127,63)+1, census sat at t/D=1 where they coincide), and
+**CodeCrystal.lean (#140): the (G,R,H) axiomatization** — the TYPE is
+the literal object, GeneralHarith the unproved char-p converse, μ_n
+recovered via blockVanishing_zmod. Build green ~3693 jobs, ledger ~379.
+
+### AGENT ROSTER — REUSE, DO NOT SPAWN FRESH (user standing rule)
+- FORMALIZER = a189b58b506d0ef07 (9 green Lean tasks; Sliver/Stabilizer/
+  CodeCrystal/audits). Lean builds go here.
+- REASONER = a2f1e19f129bdb697 (R68–R86; the height/counting/moment arc).
+  The deep harith-attack reasoner.
+- REASONER-2 = a78461a7b87b74cdd (R80 independence, M7 FRI, R83
+  confluence). Proof-theory/structure.
+- BUILDER = a917a47ab99980b32 (falsifier queue: #56, #62 ε-biased, #137,
+  #139, R38.6 descended falsifier).
+- SCANNER = abe048751b63f48a0 (literature; read-only, delivers text
+  reports for orchestrator to transcribe+commit).
+
+### LIVE / PENDING (ranked)
+1. **#139 — THE DECISIVE MEASUREMENT (laptop job).** count/E[count] as
+   p→threshold at larger n (n=128..1024, sampling). →0 = I(0)>0 =
+   condensation = wall is real & bit reachable-in-principle; →1 = prize
+   unforced by this route. The single empirical test of harith's frame.
+   Needs n beyond exhaustive census. USER LAPTOP.
+2. **#137 — the conjugacy-type count** (builder): #sporadic critical
+   pairs mod symmetry via wreath-conjugacy types. Poly ⟹ finite
+   certificate list; exp ⟹ uniform bound only.
+3. #62 ε-biased census (A4, the designed self-falsifier + glass
+   transition); #56 adversarial search (G1); R38.6 descended falsifier.
+4. #112 formalizer bank (powFibre, mass-ramification, symplectic-
+   reduction statement); #57/#64/#79 banked builder.
+
+### STANDING RULES ADDED THIS SESSION
+- The theory is TYPE-level (G,R,H); 128/2^20/256/16√π are ONE TOKEN's
+  constants. Lead with the parametric statement (§13 CORRECTION).
+- REUSE agents by expertise; do not spawn fresh (user rule, enforced).
+- The PHYSICS VEIN is narrative-saturated as an ATTACK vector; its value
+  is one-line naming/correction (e.g. fold = null dust not perfect
+  fluid), not new leverage. Frontier stays on the counting/ensemble wall.
+- Price a bound against its EQUALITY case, not its typical value (R68).
+- Price from the FORMULA/theorem, not the prose; evaluate ceilings at
+  the endpoint (R37/R79-amendment).
+- State the parameter slice a validating cell-set occupies (R71: the
+  census sat entirely at t/D=1).
+- When a proof strategy is proposed, the FIRST duty is the circularity/
+  fixed-point check (R85/R86 pattern): does it demand its own conclusion?
+
+### THE ONE-LINE STATE
+harith is reduced to nothing simpler than itself, but is now named
+exactly: **I(0) > 0**, on the lateral/archimedean axis, at the
+ultrametric sink (shell 12), provable only by exact global evaluation
+that prices each sporadic critical pair but cannot sum them — the wall
+is the natural-proofs barrier, the moment-method fixed point, and the
+ensemble-instance gap, all the same wall. Everything else (the reduction,
+the classification, the (G,R,H) type theory, the physics/applications,
+FRI=fold) is done and banked. #139 is the one experiment that would tell
+us the wall is where the theory says.
