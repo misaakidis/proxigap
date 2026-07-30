@@ -952,3 +952,45 @@ ensemble-instance gap, all the same wall. Everything else (the reduction,
 the classification, the (G,R,H) type theory, the physics/applications,
 FRI=fold) is done and banked. #139 is the one experiment that would tell
 us the wall is where the theory says.
+
+---
+
+## §16 — THE ASSEMBLED MODEL, and how to read it (pointer, 2026-07-30)
+
+A full-stack assembly of the model (L0 substrate through L9 functoriality, plus a
+CENTRE) was written at `Proxigap/Domain/DEEP.md` (`bbe649b`) and **audited at ROUTES
+§R108**. Fresh sessions should read the two together, in that order, and should know
+three things before using it.
+
+**1. It is a sound DICTIONARY and an unsound IDENTIFICATION CHAIN.** L0, L1, L2, L5 and
+L9 pass audit untouched; the spine is machine-checked. But the CENTRE's claim — *"the
+same statement at every layer: vacuum uniqueness = purity = no hair = no puncture = the
+gap = fibre transitivity = harith"* — verifies at **two links of six**. Banked: `harith =
+fibre transitivity` and `harith = vacuum uniqueness` (the latter machine-checked). Weakened
+to *related*: purity, no-hair. **Removed**: no-puncture — it reproduces the error R104
+proved (the puncture is `ker(g)` = the **extremal class**, and `>99.99%` of sporadic pairs
+are not there). **Ambiguous**: "the gap" — the *fibre-vs-block* gap **is** `harith` (R83),
+but the *mass* gap was explicitly refused by R101.
+
+**2. It omits the attack surface.** No layer carries R79's forcing threshold, R85's
+condensation, R86's `I(0) > 0`, the ensemble-vs-instance gap, or `#139` — which §15 calls
+**the frontier**. Nor do the barriers (R74/R80, R99) have a home, because L0–L9 are
+*object* layers and barriers are about *methods*. **A reader taking the assembly as
+complete would miss what the programme is actually stuck on.** (The Hodge sibling and the
+Millennium diagnostic are correctly *not* layers — they are meta-results about the
+difficulty class.)
+
+**3. The centre's formal status is banked** as
+`HARITH.IS.AN.INCOMPLETENESS.PHENOMENON.WITH.NO.INCOMPLETENESS.THEOREM`: `harith` is
+**decidable** and provable in **Robinson arithmetic `Q`**, so there is no Gödel sentence
+and independence is *vacuous*, not merely unavailable (R39.5, R80). Gödel-2 applies — but
+to the **soundness sentence**, not to `harith`. The escape clause differs and is
+quantified: **a longer computation, not a stronger axiom** (`~2^1048519.5` lines, a
+compression demand of `~10^6` orders of magnitude).
+
+**Two procedural rules came out of the audit and are general.** *A citation is not an
+audit* — the causality cell cited R104 while reproducing exactly what R104 removed. *A tag
+inherited from prose is not banked* — `no-hair = harith` had **no** ledger row at all and
+came from a brainstorm section. Both failure modes are invisible to a reader who trusts
+the tags, which is why the corrections are appended rather than merged: **the original
+stands with its errors visible.**

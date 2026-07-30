@@ -2601,3 +2601,58 @@ The formal kernel statement is **unsourced**; nothing is cited for it.
 **Wave-function items all banked**, and the phase item is **stronger here**: in QM the
 global phase is a genuine gauge freedom, while here **even the global phase is
 unavailable** because integrality forbids it (R104).
+
+## R108 (audit of THE ASSEMBLED MODEL, 2026-07-30) — a sound dictionary with a 2-of-6 centre
+
+**THE CENTRE'S IDENTIFICATION CHAIN VERIFIES AT TWO LINKS OF SIX.** Banked: `harith = fibre
+transitivity` and `harith = vacuum uniqueness` (machine-checked). Weakened to *related*:
+purity, no-hair. **Removed**: no-puncture. **Ambiguous**: "the gap". **Prediction: capstone
+assemblies will keep over-identifying, because the dictionary form invites equality signs
+where the ledger has fenced relations — audit the `=` signs first, they are where the
+errors are.** Status: SPLIT VERDICT.
+
+**THE HEADLINE ERROR IS THE ONE THE CORPUS LEARNED TO NAME LAST ROUND.** `harith = no
+puncture` identifies `harith` with `ker(g)` — R93's **extremal class** — which R104 proved
+is not where `harith` lives (`>99.99%` of sporadic pairs are mixed). **The equality case of
+a bound is not the locus of the problem**, violated by a capstone written *after* the round
+that proved it. **Prediction: a lesson proved in round N will be violated in round N+1
+unless it is written into the artifact being assembled, not just into the round entry.**
+Status: REF.
+
+**TWO PROCEDURAL RULES, and both failure modes are invisible to a reader who trusts tags.**
+*(1) A CITATION IS NOT AN AUDIT* — the causality cell reads "[R104-corrected scope]" while
+reproducing exactly the phrase R104 removed (it conflates three ultrametrics and needs the
+one R90 gave a **nonzero excess** for). *(2) A TAG INHERITED FROM PROSE IS NOT BANKED* —
+`no-hair = harith` has **no ledger row at all**; the phrase came from a DEEP brainstorm and
+R13–R26 prose, and neither cited round establishes it. **Prediction: these two are the
+dominant failure modes for any assembled artifact, and both are cheap to test — grep the
+ledger for the row, and re-read the cited round for what it actually concluded.**
+Status: EXACT.
+
+**THE MODEL OMITS THE ATTACK SURFACE.** No layer carries R79's threshold, R85's
+condensation, R86's `I(0) > 0`, the ensemble-instance gap, or `#139` — the frontier — and
+the barriers have no home because L0–L9 are *object* layers. **Prediction: any "complete
+model" assembled from the physics dictionary will omit the counting wall, because the wall
+is not a property of the object but of the methods available to it.** Status: GAP.
+
+**THE CENTRE'S FORMAL STATUS, BANKED: an incompleteness PHENOMENON with no incompleteness
+THEOREM.** All four legs verify. *(a)* Stronger than proposed — `harith` is decidable, both
+it and its negation are `Σ₁`, so the true one is provable in **Robinson arithmetic `Q`**;
+and R80 adds that **no first-order `T ⊇ Q` fails to prove it**, so independence is *vacuous*.
+*(b)* Already banked (R39.5 item iii: Gödel-2 applies to the **soundness** sentence, not the
+prize); R108 adds the sharpening *provability by methods of a class*, with R74 supplying the
+class and the measured windows (`8.5780` / `14.0780` bits). *(c)* The ubiquity echo was
+**weakened by this round's own audit and then repaired**: Gödel's ubiquity is one *analogous*
+sentence per theory, not one shared sentence — so "each layer names its own open statement,
+two provably identical" is the **faithful** analogue. The escape clause is quantified: **a
+longer computation, not a stronger axiom.** *(d)* Bounded arithmetic / proof complexity as a
+**pointer only**, attribution flagged, no system named. **Prediction: the open version of
+`harith` lives in proof complexity, and any future "independence" framing should be
+redirected there on sight.** Status: DERIV (lens, not theorem).
+
+**METHOD DATUM — R101's PREDICTION CONFIRMED, SECOND INSTANCE.** R101 predicted the corpus
+is now dense enough that a new frame is tested **by consultation rather than by
+measurement**. R108 required **no script**: all six corrections and all four legs discharged
+against the ledger and ROUTES. **Prediction: audit rounds should budget zero compute and
+full ledger access; if an audit needs a script, the claim being audited was never properly
+banked.** Status: CONFIRMED (2/2).

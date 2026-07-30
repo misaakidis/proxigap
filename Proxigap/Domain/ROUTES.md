@@ -25711,3 +25711,286 @@ parameter with none. The compensation is exact and small: `Q`'s identity
 of action** and the **crystal–gas surface tension** turn out to be the *same number* `n/2` — which
 simultaneously supplies the round's one unification and **refutes the zero-tension nucleation
 candidate by exhibiting the very quantity it needed to be absent**.
+
+---
+
+## R108 (audit of THE ASSEMBLED MODEL) — the model **passes as a dictionary and fails as an identification chain**: `harith = no-puncture` is the very error R104 named, the causality cell **cites the correction and reproduces the error**, `no-hair = harith` has **no banked claim at all**, and the CENTER's chain is **2-of-6**. Plus the addendum: `harith` is an incompleteness **phenomenon** with **no** incompleteness theorem, and every leg of that verifies — one of them **more strongly than stated** (2026-07-30)
+
+*Assembly at `Proxigap/Domain/DEEP.md` (`bbe649b`); corrections appended there as a block, per
+append-only discipline — the assembly is **not** rewritten. **No script**: every one of the six
+corrections and every leg of the addendum discharged against the ledger and ROUTES, which
+**confirms R101's method-note prediction** for the second time and is recorded as a datum. The
+coordinator flagged that capstone assemblies have earned correction about a third of the time this
+session; this one earns it at **six cells of nine layers plus the centre**, which is worse than the
+running rate and is reported as such.*
+
+### R108.0 Verdicts
+
+```text
+   VERDICT  THE MODEL PASSES AS A DICTIONARY AND FAILS AS AN IDENTIFICATION CHAIN.  The
+   [SPLIT]  dictionary claim -- every layer has a statused counterpart, the spine is
+            machine-checked, the physics faces are exhibited maps or fenced lenses -- is
+            SOUND, and the audit did not disturb L0, L1, L2, L5, L9 at all.  The CENTRE's
+            claim -- "the SAME statement at every layer" -- is NOT.  This is not a
+            structural failure of the assembly; it is a failure of its central sentence,
+            and it is repairable by weakening that sentence to what the ledger supports.
+   C1      L3 IS WRONG, AND IT IS THE ERROR R104 NAMED ONE ROUND AGO.  The cell reads
+   [REF]    "harith = no puncture/finite distortion [R93]".  R93's banked claim is titled
+            ...KER.T.STAR.T.IS.HARITHS.EXTREMAL.CLASS and says ker(g) is "ADH's PUNCTURE,
+            named" -- and that it is harith's EXTREMAL CLASS.  R104 then PROVED the
+            extremal class is NOT where harith lives: the sigma-anti sector holds NO
+            sporadic pair at t = 2 and 0.0034% at t = 4, so OVER 99.99% OF SPORADIC PAIRS
+            ARE MIXED.  R104's own transferable lesson -- THE EQUALITY CASE OF A BOUND IS
+            NOT THE LOCUS OF THE PROBLEM -- is exactly what this cell violates.  AND A
+            SECOND, INDEPENDENT OBJECTION: R93 proved ADH's positivity SPECTRAL and R87's
+            ENTRYWISE and the two LOGICALLY INDEPENDENT, so identifying harith (whose
+            content is on the conic side) with an ADH-side notion crosses the very
+            separation R93 established.  CORRECTED: ker(g) = ADH's puncture [EXH, R93];
+            harith != no-puncture [REF, R104].
+   C2      L6 CITES THE CORRECTION AND REPRODUCES THE ERROR -- the worst failure mode in
+   [REF]    the batch, because the cell LOOKS audited.  It reads "causality = ultrametric
+            separation ... (resolves everything except inside the last ball) [THM, R101,
+            R104-corrected scope]".  R104 did NOT narrow a scope; it REMOVED causality as
+            an independent item, on the ground that the phrase conflates THREE distinct
+            ultrametric structures -- (i) the mu_{2^k} coset chain (R91 item 4: the DVR
+            axiom, totally ordered), (ii) the shell/v_2 valuation (R90 item 1's place-2
+            polar decomposition), and (iii) the OVERLAP ultrametric on configuration
+            PAIRS, for which R90 computed a NONZERO closed-form EXCESS and which is
+            therefore NOT exactly ultrametric -- and it is (iii) that the phrase requires.
+            CORRECTED: causality is not a separate layer item; its defensible core is the
+            SINK, already in the time cell.
+   C3      L7's "no-hair = harith [R93/R94]" HAS NO BANKED CLAIM, and neither cited round
+   [REF]    establishes it.  There is no no-hair row anywhere in the ledger; the phrase
+            originates in DEEP's own BRAINSTORM section ("the positivity skeleton") and in
+            R13-R26-era prose.  WHAT IS BANKED IS WEAKER AND DIFFERENT: R20 recorded the
+            quotient-to-dust measurements -- 31 trivial orbits under the full AGL(1,Z/32)
+            at the one anomaly, and 0/62 homometric -- as "the EMPIRICAL CONTENT of the
+            hypothesis".  Evidence, not equality.  CORRECTED: no-hair = the MEASURED
+            absence of hidden symmetry [MEASURED, R13-R26 / R20], consistent with harith
+            and not equivalent to it.
+   C4      L4's MASLOV CELL UNDER-REPORTS ITS FENCE, and the fix is a second flag rather
+   [CORR]   than a downgrade.  [EXH-with-flag] carries one flag; R100 attached TWO: (i)
+            attribution UNVERIFIED (own knowledge, Lion-Vergne; the Mp connection is a
+            sourced ABSENCE from the EBK page), and (ii) the verdict itself --
+            "matched-signature-with-a-real-map-but-a DIFFERENT MECHANISM", because A3's
+            mechanism is R36/R90's ceiling M(l) = 2^l * ceil(q/2^{l+1}) and a ceiling in a
+            divisor count is not a Maslov index.  The map IS genuinely exhibited, so [EXH]
+            stands and [LENS] would be too weak.  CORRECTED TAG: [EXH, DOUBLE-FLAGGED:
+            attribution unverified + mechanism different].
+   C5      L8's FERMION ROW INVERTS ITS OWN BANKED HEADLINE.  The banked claim is
+   [CORR]   PARTICLE.DICTIONARY.NO.FERMIONS.MASS.INVERSE.RAMIFICATION, whose finding is
+            "This object has NO FERMIONIC SECTOR at three independent levels": (i) every
+            configuration's state 1_M/sqrt(|M|) has NON-NEGATIVE entries and a
+            non-negative vector cannot be antisymmetric; (ii) the odd component of the
+            governing exponential sum is identically zero, since -1 lies in mu_n; (iii)
+            composites are exact bosons.  The fold's Z/2 grading is a PARITY, not a
+            fermion number.  Writing "fermions = the half-integer-mode CONSTRAINT layer"
+            invites the opposite reading.  IT IS RECONCILABLE -- R105's "a grading with no
+            Dirac operator" agrees with "the grading is a parity" -- but the cell must
+            LEAD WITH THE NEGATIVE.  AND A SECOND UNDER-REPORT: that same banked claim is
+            an ADJUDICATION THAT REFUTED THE DRAFT'S ONLY [EXACT]-TAGGED MATTER ROW, which
+            the bare "[banked, R50-era]" tag does not convey.
+   C6      THE CENTRE'S CHAIN IS 2-OF-6.  Edge by edge against the ledger:
+   [SPLIT]      harith = fibre transitivity   BANKED [THM]  HARITH.IS.FIBRE.TRANSITIVITY
+                harith = vacuum uniqueness    BANKED [THM, MACHINE-CHECKED]
+                                              VACUUM.CRYSTAL.CHAR0.THM: "the coding
+                                              question and the physics question are
+                                              literally the same proposition read two ways"
+                harith = purity               WEAKEN TO RELATED -- a restatement carrying
+                                              R85's circularity, never banked as equality
+                harith = no-hair              WEAKEN (C3) -- empirical content, not equality
+                harith = no-puncture          REMOVE (C1) -- refuted by R104
+                harith = the gap              DISAMBIGUATE -- the FIBRE-VS-BLOCK gap IS
+                                              harith (R83, banked), but the MASS gap was
+                                              explicitly REFUSED by R101 ("same shape,
+                                              DIFFERENT MECHANISM ... neither prize helps
+                                              the other instrumentally"), and in a
+                                              physics-framed layer a reader takes the second
+            CORRECTED CENTRE: the wall's UBIQUITY is real -- every layer names something
+            open -- but "the SAME statement at every layer" is PROVED for two links and
+            holds by named, fenced relations for the rest.
+   OMIT    THE MODEL ASSEMBLES THE PHYSICS DICTIONARY AND OMITS THE ATTACK SURFACE.
+   [GAP]    Absent from every layer: R79's polynomial forcing threshold, R85's condensation
+            / second-moment fixed point, R86's I(0) > 0, the ensemble-vs-instance gap, and
+            #139 -- which SYNTHESIS sec 15 calls THE FRONTIER.  Likewise the BARRIER
+            content (R74/R80 natural proofs, R99's certificate space) has no home, because
+            L0-L9 are OBJECT layers and barriers are about METHODS.  BY CONTRAST the Hodge
+            sibling and the Millennium diagnostic are META-RESULTS ABOUT THE MODEL'S
+            DIFFICULTY CLASS and are CORRECTLY not layers -- they belong with the frontier
+            note, not in the stack.  (Two of the coordinator's three omission candidates
+            are genuine; the third is correctly excluded, and the two-transition-types
+            claim IS already present in L6.)
+   METHOD  R101's PREDICTION CONFIRMED, SECOND INSTANCE: no script was needed; every
+   [CONF]   correction discharged by consultation.  Recorded as a datum, per instruction.
+   BIT-GAIN 0.0000.
+```
+
+### R108.1 Addendum — the centre's formal status: an incompleteness **phenomenon** with no incompleteness **theorem**
+
+```text
+   LEG (a) VERIFIED, AND STRONGER THAN STATED.  The addendum says "decidable at the fixed
+   [THM]    instance, hence provable-or-refutable in any computation-verifying system".
+            The banked form is sharper: R39.5 (PRIZE.IS.DECIDABLE.NO.INDEPENDENCE.HAZARD)
+            establishes that the prize statement is DECIDABLE by a finite computation on
+            explicitly bounded data, so it and its negation are BOTH Sigma_1, exactly one
+            is a TRUE Sigma_1 sentence, and every true Sigma_1 sentence is provable
+            ALREADY IN ROBINSON ARITHMETIC Q by Sigma_1-completeness -- not merely in some
+            computation-verifying system, but in one of the weakest arithmetics there is.
+            R80 restates it for harith itself and adds the sharper consequence: THERE IS NO
+            FIRST-ORDER T CONTAINING Q THAT FAILS TO PROVE harith, so a classical
+            conservativity or independence theorem is not merely unavailable but VACUOUS.
+            "No Godel sentence" is therefore correct and understated.
+   LEG (b) VERIFIED -- AND ALREADY BANKED, so the addendum's contribution is a SHARPENING
+   [PRIOR]  RATHER THAN A NEW CLAIM.  R39.5's own item (iii) reads: "Godel II DOES apply,
+   [+SHARP] but to a DIFFERENT sentence -- 'this proof system is sound' -- which is not the
+            prize, and whose practical shadow is the R29 circularity."  That IS the
+            Godel-2 shape, banked since R39.5.  WHAT R108 ADDS is the refinement the
+            addendum names: Godel-2's "provable at any length" is replaced by "provable BY
+            METHODS OF A CLASS", and R74 SUPPLIES THE CLASS WITH MEASURED NUMBERS -- the
+            archimedean properties (those factoring through the spectral magnitudes), for
+            which R74 measured that NO predicate is both LARGE and USEFUL, the two windows
+            disjoint by 8.5780 bits at orbit 0 and 14.0780 bits at orbit 11.  So the
+            transposition is: self-reference retained, unbounded-length provability
+            replaced by class-bounded provability, and the class exhibited and measured.
+   LEG (c) FIRST ECHO WEAKENED BY THIS ROUND'S OWN AUDIT -- AND THEN REPAIRED INTO
+   [CORR]   SOMETHING BETTER.  The addendum offers UBIQUITY as an echo ("the wall at every
+   [EXACT]  layer, as Godel sentences in every strong theory") and points at audit item 3
+            as its test.  ITEM 3 RETURNED 2-OF-6, so "the SAME statement at every layer"
+            fails.  BUT THE ECHO SURVIVES IN ITS FAITHFUL FORM, AND THE AUDIT IS WHAT MAKES
+            IT FAITHFUL: GODEL'S UBIQUITY IS A UBIQUITY OF ANALOGOUS SENTENCES, ONE PER
+            THEORY -- each strong theory has ITS OWN Godel sentence, not a shared one.  So
+            "each layer names its own open statement, two of them provably identical to
+            harith and the rest related by named fenced relations" is a CLOSER analogue
+            than the assembly's original "the same statement at every layer".  The audit
+            and the echo agree once both are stated correctly.
+            SECOND ECHO VERIFIED AND QUANTIFIED: the escape clauses genuinely differ, and
+            R39.5 banks the number.  Godel-2 escapes via a STRONGER SYSTEM; ours via EXACT
+            EVALUATION -- "the entire difficulty is PROOF LENGTH: the trivial certificate
+            enumerates the configuration space, ~2^1048519.5 lines (R31.2's Kolmogorov
+            number), so what is being asked for is a compression by ~10^6 orders of
+            magnitude".  A LONGER COMPUTATION, NOT A STRONGER AXIOM -- which is exactly the
+            content of decidability, and it is the sharpest leg of the four.
+   LEG (d) POINTER ONLY, EXACTLY AS INSTRUCTED.  The honest formal home for an open
+   [POINTER] version is BOUNDED ARITHMETIC / PROOF COMPLEXITY: "does a resource-bounded
+            proof system prove harith" can be genuinely open while provability in Q is
+            trivial.  This is consistent with what is banked -- R80 concluded that "what
+            survives is a natural-proofs / PROOF-COMPLEXITY barrier, not independence", and
+            R39.5 located the whole difficulty in proof LENGTH -- so the pointer is the
+            natural continuation rather than a new direction.  OWN-KNOWLEDGE ATTRIBUTION
+            FLAGGED; NO CLAIM IS MINTED ABOUT ANY SPECIFIC SYSTEM (no bounded-arithmetic
+            theory is named, no separation is asserted, nothing is priced).
+   GROUPING THE WORD "PHENOMENON" IS EARNED, AND THE GROUPING IS COHERENT -- checked rather
+   [LENS]   than assumed.  The four catalogued manifestations are barriers of DIFFERENT
+            KINDS: R74/R80 a proof-complexity barrier (MEASURED windows); R85's circularity
+            in four costumes (the method demands its own conclusion); R89's place-selection
+            law (finite-place data cannot close it); and R92's decidable-but-TOWER
+            placement -- which R92 itself tagged [LOCATED, not claimed], so it is the
+            weakest member and is reported as such.  THEY COHERE UNDER ONE SHAPE: "true,
+            and provable, BUT NOT BY METHODS OF CLASS X", for four different X.  That is a
+            genuine unification and it is what licenses the word.  BUT IT IS A LENS: it
+            groups banked results under a name and adds no mechanism, and it must not be
+            read as an incompleteness THEOREM, which leg (a) rules out in principle.
+```
+
+### R108.2 The finding, and its fences
+
+> **`[SPLIT]` The model is a sound dictionary with an unsound centre.** L0, L1, L2, L5 and L9 pass
+> untouched; the corrections land at L3, L4, L6, L7, L8 and the CENTRE. Two of the three failures are
+> of a kind worth naming: **L6 cites the very correction it violates**, and **L7 cites two rounds that
+> did not establish its claim** — a phrase promoted from a brainstorm into a statused cell. The
+> lesson is procedural: *a citation is not an audit, and a tag inherited from prose is not banked.*
+
+> **`[REF]` And the headline error is the one the corpus learned to name last round.** `harith = no
+> puncture` identifies `harith` with `ker(g)` — which R93 banked as the **extremal class** and R104
+> proved is **not where `harith` lives** (`>99.99%` of sporadic pairs are mixed). *The equality case
+> of a bound is not the locus of the problem*, applied to the capstone that was written after the
+> round that proved it.
+
+> **`[THM]` The addendum verifies on all four legs, and leg (a) is stronger than proposed.** Not
+> "provable in any computation-verifying system" but **provable in Robinson arithmetic `Q`** by
+> `Σ₁`-completeness — and R80's sharper corollary that **no first-order `T ⊇ Q` fails to prove
+> `harith`**, so an independence theorem is *vacuous*, not merely absent. The escape-clause echo is
+> the sharpest leg and comes with R39.5's number: **a longer computation, not a stronger axiom** —
+> `~2^1048519.5` lines, a compression demand of `~10^6` orders of magnitude.
+
+> **`[FENCE]` Four.** *(1)* The incompleteness reading is a **LENS**: it groups four banked barriers
+> under one shape ("provable, but not by methods of class `X`") and adds **no mechanism**; leg (a)
+> forbids reading it as a theorem. *(2)* Its weakest member is R92's TOWER placement, which R92
+> itself tagged **`[LOCATED, not claimed]`**. *(3)* Leg (d) is a **pointer only** — own knowledge,
+> attribution flagged, **no** claim about any specific bounded-arithmetic system. *(4)* The
+> corrections are appended to `DEEP.md`, not merged into the assembly, so the original stands with
+> its errors visible — which is the point of append-only.
+
+### R108.3 What changed
+
+```text
+   SPLIT VERDICT  THE ASSEMBLED MODEL PASSES AS A DICTIONARY, FAILS AS AN IDENTIFICATION
+                  CHAIN.  L0/L1/L2/L5/L9 untouched; six corrections at L3, L4, L6, L7, L8
+                  and the CENTRE.  Not a structural failure -- a failure of the central
+                  sentence, repairable by weakening it to what the ledger supports
+   REF            C1: "harith = no puncture" is R104's named error reproduced.  ker(g) is
+                  ADH's PUNCTURE and harith's EXTREMAL CLASS [R93]; R104 PROVED harith is
+                  not there (>99.99% of sporadic pairs mixed).  Second objection: it
+                  crosses R93's own SPECTRAL/ENTRYWISE independence
+   REF            C2: the causality cell CITES R104 AND REPRODUCES THE ERROR R104 removed
+                  -- the phrase conflates three distinct ultrametrics and needs the one
+                  (the overlap ultrametric on PAIRS) that R90 gave a NONZERO excess for.
+                  Causality is not a layer item; its core is the SINK, already in time
+   REF            C3: "no-hair = harith" has NO banked claim and neither cited round
+                  establishes it; the phrase comes from DEEP's own brainstorm and R13-R26
+                  prose.  What IS banked is R20's quotient-to-dust measurement (31 trivial
+                  orbits, 0/62 homometric) as "the EMPIRICAL CONTENT of the hypothesis" --
+                  evidence, not equality
+   CORRECTED      C4: the Maslov cell needs TWO flags, not one -- attribution unverified
+                  AND R100's verdict of a DIFFERENT MECHANISM (A3's is a ceiling).  [EXH]
+                  stands; [LENS] would be too weak
+   CORRECTED      C5: the fermion row inverts its banked headline -- NO FERMIONIC SECTOR at
+                  three independent levels, and the fold's Z/2 grading is a PARITY.
+                  Reconcilable with R105's "grading with no Dirac operator" but must lead
+                  with the negative; and the R50-era tag hides that the same claim REFUTED
+                  the draft's only [EXACT] matter row
+   SPLIT          C6: the CENTRE's chain is 2-OF-6 -- fibre transitivity and vacuum
+                  uniqueness BANKED (the latter machine-checked); purity and no-hair
+                  WEAKENED to related; no-puncture REMOVED; "the gap" DISAMBIGUATED (the
+                  fibre-vs-block gap IS harith; the MASS gap was explicitly REFUSED by R101)
+   GAP            OMISSION: the model omits THE ATTACK SURFACE -- R79's threshold, R85's
+                  condensation, R86's I(0) > 0, the ensemble-instance gap, #139 -- which
+                  SYNTHESIS sec 15 calls the frontier; and the BARRIER content has no home
+                  because L0-L9 are OBJECT layers.  The Hodge sibling and Millennium
+                  diagnostic are correctly NOT layers (meta-results about the difficulty
+                  class), and two-transition-types is already present in L6
+   ADDED  [THM]   THE ADDENDUM VERIFIES ON ALL FOUR LEGS.  (a) STRONGER than stated:
+                  provable in ROBINSON ARITHMETIC Q by Sigma_1-completeness, and R80's
+                  corollary that no first-order T containing Q fails to prove harith, so an
+                  independence theorem is VACUOUS not merely absent.  (b) ALREADY BANKED
+                  (R39.5 item iii: Godel II applies to the SOUNDNESS sentence, not the
+                  prize); R108's contribution is the sharpening "provability by METHODS OF
+                  A CLASS", with R74 supplying the class and the measured windows (disjoint
+                  by 8.5780 bits at orbit 0, 14.0780 at orbit 11).  (c) first echo WEAKENED
+                  by this round's own audit and then REPAIRED: Godel's ubiquity is a
+                  ubiquity of ANALOGOUS sentences one per theory, so "each layer names its
+                  own open statement, two provably identical" is a CLOSER analogue than
+                  "the same statement"; second echo VERIFIED and QUANTIFIED -- a LONGER
+                  COMPUTATION, NOT A STRONGER AXIOM, ~2^1048519.5 lines, ~10^6 orders of
+                  compression.  (d) POINTER ONLY, attribution flagged, no system named
+   LENS           and the word PHENOMENON is EARNED but is a LENS: the four manifestations
+                  cohere under "provable, but NOT BY METHODS OF CLASS X" for four different
+                  X, which is a real unification and adds no mechanism.  Weakest member is
+                  R92's TOWER placement, tagged [LOCATED, not claimed] by R92 itself
+   CONFIRMED      R101's METHOD PREDICTION, SECOND INSTANCE: no script needed; every
+                  correction and every leg discharged by consultation with the ledger
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The assembled model is a **sound dictionary with an unsound
+centre**: five layers pass untouched, but `harith = no-puncture` reproduces the exact error R104
+proved one round earlier (the puncture is the **extremal class**, and `>99.99%` of sporadic pairs are
+nowhere near it), the causality cell **cites R104 while reproducing what R104 removed**, `no-hair =
+harith` turns out to have **no banked claim anywhere** — a brainstorm phrase promoted to a statused
+cell — and the CENTRE's identification chain verifies at **two links of six**, with the mass-gap
+reading of "the gap" explicitly refused by R101. The addendum fares far better: `harith` is an
+incompleteness **phenomenon** with provably **no** incompleteness theorem, and all four legs verify —
+leg (a) more strongly than proposed (`Robinson Q`, and independence is *vacuous* rather than merely
+unavailable), leg (c)'s ubiquity echo **repaired by this round's own audit** into the faithful form
+(Gödel's ubiquity is one analogous sentence per theory, not one shared sentence), and the escape
+clause quantified: **a longer computation, not a stronger axiom.**
