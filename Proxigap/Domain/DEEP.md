@@ -4899,3 +4899,51 @@ two-place identities and where the equality case already lives. If
 the attained equality at the flip IS a disguised G·Ḡ identity, the
 collar gets its two-place instrument exactly where the three
 precedents predict. → R73.
+
+---
+
+## What the fold does over the band, ultrametrically (2026-07-30, orchestrator synthesis; identities banked, one naming flagged)
+
+**1. Metrically: the fold is multiplication by the uniformizer.
+[EXACT]** On frequencies the fold acts as r ↦ 2r (p_r ∘ fold = p_{2r},
+banked), i.e. multiplication by the generator of the maximal ideal at
+place 2: a strict 1/2-CONTRACTION of the 2-adic metric, mapping the
+frequency space into its own maximal ideal. The tower is its
+iteration; μ_1 (classicality) is its Banach fixed point; a mode dies
+when the contraction pushes it past its own depth (the exact-height
+theorem, re-derived in one line).
+
+**2. Over the band: the fold eats the onion one shell per tick.
+[EXACT]** The band is rows 1..q. Folding transports p_r(fold M) =
+p_{2r}(M), so a band-q configuration folds to a band-(q/2)
+configuration: THE BAND WIDTH HALVES PER TICK, and what is consumed
+is exactly the outermost ultrametric shell — the odd/coprime rows,
+the unit sphere |r|₂ = 1. Each tick discards the unit-sphere layer
+of constraints and promotes the interior outward. (T*T = 2·P_even is
+this statement in operator clothes; R38's descent is its iteration.)
+
+**3. The two-sided picture: the fold is hyperbolic dynamics.
+[EXACT identities; the Anosov naming is CANDIDATE-VOCABULARY]** On
+the domain side the fold is a 2-to-1 COVERING (fibres merge,
+degeneracy doubles); on the frequency side it is a ×2 CONTRACTION
+(band deepens). Expansion in one foliation, contraction in the
+transverse one — on the phase space (ℤ/n)², position coarsens while
+frequency deepens: the structure of a hyperbolic (cat-map-like)
+system, with the model's two distinguished Lagrangians as the
+stable/unstable pair. And the physical reading is sharp: **the
+stable foliation is the LAW (constraints persist and deepen), the
+unstable foliation is the ENTROPY (microstates double)** — the
+fold's hyperbolicity IS the law/freedom split seen dynamically.
+
+**4. Why the descent was worth zero, seen from here.** Hyperbolic
+maps preserve the product structure of their foliations; R38's
+deficit-invariant descent is motion ALONG the stable foliation —
+it changes coordinates without moving transverse measure. The
+0.0000-bit verdicts of the radial rounds are the foliation-
+invariance of a hyperbolic system, said in ledger units.
+
+One line: *ultrametrically, the fold is the uniformizer acting as a
+contraction on law and a covering on matter — a hyperbolic map whose
+stable direction is the band and whose unstable direction is the
+fibre, eating one constraint shell per tick until only the fixed
+point (the classical) remains.*
