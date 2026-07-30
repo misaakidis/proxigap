@@ -15174,3 +15174,255 @@ zero, its `¼` contact dies on a units audit, and of its three discriminators on
 empirically adverse, one separates only classical rivals, and **one is genuine**: no arbitrarily
 high-order conservation laws. That is A0's honest status — **zero elementary evidence, one live negative
 prediction, and one exact theorem where an argument used to be.**
+
+
+---
+
+## R67 (task #117) — harith attacked with R59's symplectic frame: two exact geometric restatements, and one decisive negative — the ENTIRE symplectic frame is finite, so by R44's prohibition it is provably off harith's critical path, which retires the whole anomaly arc (R45–R65) from the attack (2026-07-30)
+
+*User directive: attack `harith` with the R59 symplectic-reduction/Lagrangian insight, four ranked
+angles. Links fetched first: arXiv `quant-ph/0602001` (Gross, the finite-dimensional Hudson theorem)
+and Wikipedia "Maslov index" — both verbatim below, and both decide their angle. Arithmetic in
+`experiments/r67_harith_symplectic_attack.py`. **Bit-gain toward `harith`: 0.0000 on every angle**, and
+the round's value is route-space, in R44's genre.*
+
+### R67.0 Verdicts
+
+```text
+  angle (coordinator's ranking)      tag          verdict
+  --------------------------------  -----------  ----------------------------------------
+  0. WHERE the hypothesis lives      [EXACT]      NEW: the band condition is
+   (prerequisite to all four)                     χ(0,r) = 0 for r = 1..q, i.e. the
+                                                  vanishing of the characteristic
+                                                  function on a SEGMENT OF ONE
+                                                  LAGRANGIAN LINE — q of the n² phase-
+                                                  space points, 2^{−28} at the prize
+  0'. admissibility, geometrically   [EXACT]      NEW: L ∩ ({0}×ℤ/n) = {0}×H^⊥ exactly
+                                                  (4 cells), so R ∩ H^⊥ = ∅ IS the
+                                                  disjointness of the band segment from
+                                                  where the crystal's Lagrangian meets
+                                                  the momentum Lagrangian
+  1. discrete Hudson (Gross)         KILLED,      Gross is for ODD dimension (verbatim),
+                                     PRICED       and its hypothesis is positivity at ALL
+                                                  n² points — 2^{28} THICKER than ours.
+                                                  And the DIAGNOSTIC: our statement's
+                                                  char-0 version is TRUE at 2-power
+                                                  dimension (R40.1, Lam–Leung), so the
+                                                  two have OPPOSITE dimension-dependence
+                                                  — harith's openness is at the
+                                                  CHARACTERISTIC, not the dimension
+  2. Maslov index as R60's missing   KILLED —     THE ROUND'S SHARPEST OUTPUT. There is
+   archimedean datum                 and it       NO Maslov index here: the Lagrangian
+                                     GENERALISES  Grassmannian of (ℤ/n)² is FINITE
+                                                  (3, 7, 15 at n = 2, 4, 8 — i.e. 2n−1),
+                                                  so π₁ = 0 and there are no loops to
+                                                  index. We have the RESIDUE without the
+                                                  LIFT — and σ mod 8 is a PLACE-2 datum,
+                                                  which R44 rules out as a class
+  → the generalisation                [EXACT]      the WHOLE symplectic frame is finite
+                                                  (phase space, Grassmannian, reduction,
+                                                  moment map), so by R44 it is provably
+                                                  off harith's critical path — and with
+                                                  it the entire anomaly arc R45, R46,
+                                                  R55, R57, R58, R62, R65
+  3. moment-map localization          PRICED       exact at r = 2 only (Gauss closed form
+                                                  verified at six primes); reaches rows
+                                                  {1, 2} = 2 of 4096 = 2^{−11} of the band
+  4. reduction functoriality of the   = R38        the census IS functorial (R63.2's
+   census                             RESTATED     descent), but the fold's collapse factor
+                                                  is 2^{|M|} (16 at |M| = 4, 64 at 6), so
+                                                  at the prize it is 2^{520192} and the
+                                                  induced fibre map overshoots the 2^{128}
+                                                  target by 520064 bits. R38 already
+                                                  measured this route at EXACTLY ZERO
+```
+
+### R67.1 Where harith's hypothesis lives, and what admissibility is
+
+**The characteristic function's `a = 0` line is the Fourier transform.** With
+`χ(a,b) = ⟨1_M|U^aV^b|1_M⟩`, we have `χ(0,r) = Σ_x 1_M(x)ζ^{rx} = 1̂_M(r)` (verified on sampled
+configurations, 0 violations). So:
+
+> **`[EXACT]` **`harith`'s hypothesis is the vanishing of the characteristic function on a SEGMENT OF
+> ONE LAGRANGIAN LINE**: the band condition is `χ = 0` on `{0} × {1,…,q}` ⊂ `(ℤ/n)²`. That is `q` of
+> the `n²` phase-space points:
+>
+> ```text
+>    n = 2^4  : q/n² = 2^{−7}      n = 2^10 : 2^{−15}      n = 2^20 : 2^{−28}
+> ```
+>
+> This is the first time the hypothesis has been located in phase space, and it is the fact that
+> disposes of angle 1.**
+
+**And admissibility is a Lagrangian-intersection condition.** R59.1 identified the crystal's stabilizer
+group as the Lagrangian `L = ⟨(B,0),(0,D)⟩`. Computing its meeting with the momentum Lagrangian:
+
+```text
+   L ∩ ({0} × ℤ/n) = {0} × ⟨D⟩ = {0} × H^⊥        exact at (n,q) = (16,2), (32,4), (64,2), (1024,32)
+   and R ∩ H^⊥ = ∅ at every cell
+```
+
+> **`[EXACT]` **The band lives on the momentum Lagrangian; the crystal lives on `L`; the two Lagrangians
+> meet in `{0} × H^⊥`; and admissibility `R ∩ H^⊥ = ∅` IS the disjointness of the band segment from that
+> meeting.** The model's oldest side condition turns out to be the geometry of its two Lagrangians, which
+> is the cleanest thing R59's insight buys. **Price: it restates a definition — 0.0000 bits toward
+> `harith`** — and §R67.4 says why it cannot cash out.**
+
+### R67.2 Angle 1: Hudson is for odd dimension, its hypothesis is `2^{28}` thicker, and the dimension-dependence runs the other way
+
+Source, verbatim (Gross, `quant-ph/0602001`): *"On a Hilbert space of **odd** dimension, the only pure
+states to possess a non-negative Wigner function are stabilizer states."* The fetched abstract *"does
+not explicitly address even dimensions or qubits, nor does it provide statement about why even
+dimensions fail"* — so, per mode-12 discipline, **what breaks at 2 is not claimed here.** Two things
+can be said without it, and both are decisive.
+
+> **`[KILLED, PRICED]` **(a) The hypotheses are not comparable, and ours is exponentially weaker.**
+> Gross assumes **positivity at all `n²` phase-space points**; `harith` may assume only **vanishing at
+> `q` of them** (§R67.1). At the prize that is a factor **`2^{28}`** less hypothesis. So a Hudson-type
+> theorem cannot be borrowed: it would first have to be weakened from a whole-phase-space condition to a
+> `q`-point condition on one Lagrangian line, which is not a technical gap but a different theorem.
+>
+> **(b) The dimension-dependence runs the OTHER WAY, which kills the framing outright.** The
+> coordinator's framing was *"at `2^k` it fails — `harith` as the quantitative failure question"*. But
+> **our statement's characteristic-zero version is TRUE at 2-power dimension**: R40.1 proved it, via
+> Lam–Leung's classification of vanishing sums of roots of unity at a 2-power (*"row 1 vanishes ⟹ `S` is
+> a union of antipodal pairs"*, iterated). So at 2-power dimension our vacuum-uniqueness-shaped statement
+> **holds**, while the Hudson-type one is (reportedly) unavailable. **The two statements have opposite
+> dimension-dependence, so `harith` is not the quantitative failure of discrete Hudson at 2.**
+>
+> **And the diagnostic is worth more than the kill.** `harith`'s openness is not at the *dimension*; it
+> is at the **characteristic**. R40.1 already named the exact breaking step — *"Lam–Leung's antipodal
+> classification itself: mod `p` the statement '`Σ_{a∈S}g^a ≡ 0` forces `S` antipodally paired' is
+> wildly false (one linear condition mod `p` has ≈ `2^n/p` solutions)"* — and that has nothing to do
+> with the invertibility of 2 in the dimension. **Angle 1 was looking for the wall in the wrong
+> variable.****
+
+### R67.3 Angle 2: there is no Maslov index — and the consequence retires the whole anomaly arc
+
+Source, verbatim (Wikipedia, *Maslov index*): it is *"an integer-valued invariant in symplectic
+geometry"*; it assigns *"an integer to a loop in the Lagrangian Grassmannian"*; and *"the topology of
+`Λ(V)` is nontrivial: its fundamental group is isomorphic to `ℤ`."*
+
+```text
+   Lagrangians of (ℤ/n)²  (order-n maximal isotropics), enumerated exhaustively:
+      n = 2 : 3        n = 4 : 7        n = 8 : 15          — i.e. 2n − 1, a FINITE SET
+```
+
+> **`[KILLED]` **The Maslov index does not exist for this object.** Its definition requires loops in the
+> Lagrangian Grassmannian and `π₁(Λ) ≅ ℤ`; ours is a **finite set** (`2n − 1` points), so `π₁ = 0` and
+> there are no nontrivial loops to assign integers to. This is the third application of R42.4's
+> discreteness argument — after the topological-defect classification and R63's homotopy items — and it
+> is the same one-line reason each time.
+>
+> **What we have is the RESIDUE without the LIFT.** Milgram's `σ mod 8` (R55: `σ = 1`, two routes, eight
+> `n`; R58.3: living in the `ℤ/8` of finite quadratic forms) is exactly the shadow a Maslov index would
+> reduce to — and the lift is absent, not merely uncomputed.**
+
+> **`[EXACT — the round's sharpest output, and it generalises past the angle]` A `mod 8` congruence is a
+> datum **at the place 2**: a finite-place condition. R44 proved — from strong approximation, with
+> exhibited CRT witnesses — that **no finite conjunction of finite-place conditions can force an element
+> to vanish**, and that every proof of `harith` needs an **archimedean size input or an exact global
+> evaluation**. Therefore:
+>
+> > **the `ζ₈`/Milgram invariant is provably OFF `harith`'s critical path**, and with it **the entire
+> > anomaly arc: R45 (`c = n^{3/2}ζ₈`), R46 (five-`n` verification), R55 (`σ = 1`), R57 (the Weil-index
+> > correction), R58 (the `ℤ/8` home), R62 (the double-cover correction), R65 (the residue exclusion).
+>
+> **And the generalisation is the real answer to the directive.** Every object in R59's symplectic frame
+> is finite: the phase space `(ℤ/n)²`, the Lagrangian Grassmannian (`2n − 1` points), the reduction
+> `K^⊥/K`, the moment map `μ : (ℤ/n)² → ℤ/2`. **A finite frame supplies only finite-place data, so by
+> R44 the symplectic frame as a whole cannot prove `harith`** — not because we failed to find the
+> argument, but because the admissible instruments (archimedean size; exact global evaluation) are not
+> among the things a finite symplectic geometry produces. Over `ℝ` a Lagrangian has a covolume and a
+> Maslov index; over `ℤ/n` it has neither.
+>
+> **This is the honest verdict on the directive: R59's insight is structurally the best statement of the
+> fold the program has, and it is provably not a route to `harith`.** Recorded in R44's genre — a
+> prohibition, which is the most useful kind of negative because it retires a class rather than an
+> attempt. And it sharpens R60.5's demand from *"the axioms contain no archimedean datum"* to
+> **"nor does the symplectic frame built on them"**: the missing input must come from the height/Mahler
+> family R56.2 identified, and from nowhere in this geometry.**
+
+### R67.4 Angles 3 and 4, priced
+
+**Angle 3 — localization is exact at `r = 2` and reaches two rows.** Finite stationary phase is exact
+for quadratic phases; verified at six primes that `|Σ_x e(x²/p)| = √p` to `10^{−9}`.
+
+> **`[PRICED]` Localization reaches `r = 1` (a geometric series) and `r = 2` (the Gauss closed form) —
+> **2 of `q = 4096` rows, i.e. `2^{−11}` of the band.** For `r ≥ 3` the corpus's own ranking is the
+> authority: R41.4 identified the Gauss sum as *"the ONE complete count-equals-period identity the
+> corpus owns"*, and SYNTHESIS §14 A1.2 records that *"the analogous closed form for band-constrained
+> sepRes is not known"*. R38.3(iii) measured that band rows cost 256 bits each against a 56.49-bit
+> margin, so a two-row mechanism cannot support the first-moment bound — with R39.6's correction
+> attached (that does **not** foreclose a per-row mechanism; none is attached). **The coordinator's prior
+> that `r ≥ 3` is the wall is confirmed, and the wall is at `r = 3`, not further out.** Bit-gain
+> 0.0000.**
+
+**Angle 4 — the census is functorial, and the collapse factor eats the bound.**
+
+```text
+   n = 32, |M| = 4 : 3620 distinct pushforwards, max preimage 16 = 2^4
+   n = 32, |M| = 6 : 41328 distinct pushforwards, max preimage 64 = 2^6
+   ⟹ collapse factor = 2^{|M|}, so at the prize 2^{520192}
+```
+
+> **`[= R38 RESTATED]` R63.2 established the descent (`p_r(fold M) = p_{2r}(M)`, so PTE-agreement on
+> `1..q` descends to `1..⌊q/2⌋`), which *is* functoriality of the census under reduction. But the
+> induced map on fibres is `2^{|M|}`-to-one, so *"fibre(M) maps into fibre(fold M)"* gives no bound on
+> `Λ_max(n,q)`: at the prize the collapse factor `2^{520192}` overshoots the `2^{128}` target by
+> **520064 bits**. And this is R38's shell descent in symplectic clothing — R38 measured that route and
+> concluded *"the self-similarity is EXACT and worth EXACTLY ZERO"*. **Angle 4 is a renaming of a killed
+> route, now with its collapse factor quantified.** Bit-gain 0.0000.**
+
+### R67.5 What changed
+
+```text
+   ADDED  [EXACT] harith's hypothesis LOCATED in phase space: the band condition is
+                  χ(0,r) = 0 for r = 1..q — the vanishing of the characteristic function on a
+                  SEGMENT OF ONE LAGRANGIAN LINE, q of n² points, 2^{−28} at the prize
+   ADDED  [EXACT] ADMISSIBILITY IS A LAGRANGIAN-INTERSECTION CONDITION: L ∩ ({0}×ℤ/n) =
+                  {0}×H^⊥ exactly (4 cells), so R ∩ H^⊥ = ∅ is the disjointness of the band
+                  segment from where the crystal's Lagrangian meets the momentum Lagrangian
+   ADDED  [EXACT — the round's sharpest] THE WHOLE SYMPLECTIC FRAME IS FINITE (phase space;
+                  Grassmannian = 2n−1 points; reduction; moment map), so by R44's prohibition it
+                  supplies only finite-place data and is PROVABLY OFF harith's CRITICAL PATH —
+                  and with it the ENTIRE ANOMALY ARC (R45, R46, R55, R57, R58, R62, R65), since
+                  σ mod 8 is a place-2 datum. Sharpens R60.5 from "the axioms contain no
+                  archimedean datum" to "nor does the symplectic frame built on them"
+   ADDED  [KILLED] the Maslov index does not exist here: the Lagrangian Grassmannian is FINITE
+                  (3, 7, 15 at n = 2, 4, 8), so π₁ = 0 and there are no loops to index. We have
+                  the RESIDUE without the LIFT. Third application of R42.4's discreteness argument
+   ADDED  [KILLED, PRICED] angle 1: Gross's theorem is for ODD dimension (verbatim) and its
+                  hypothesis is positivity at all n² points — 2^{28} THICKER than ours; and the
+                  dimension-dependence runs the OTHER WAY, since our char-0 statement is TRUE at
+                  2-power dimension (R40.1). harith's openness is at the CHARACTERISTIC, not the
+                  dimension, and R40.1 already named the breaking step (Lam–Leung mod p).
+                  "harith as the quantitative failure of discrete Hudson at 2" is FALSE
+   ADDED  [PRICED] angle 3: localization is exact at r = 2 only (Gauss verified at six primes),
+                  reaching rows {1,2} = 2^{−11} of the band. The coordinator's r ≥ 3 prior is
+                  CONFIRMED and the wall is at r = 3 exactly
+   ADDED  [= R38]  angle 4: the census IS functorial (R63.2), but the fold's collapse factor is
+                  2^{|M|} = 2^{520192} at the prize, overshooting the 2^{128} target by 520064
+                  bits. R38's killed route, with the factor now quantified
+   NOT CLAIMED     what breaks in the Wigner construction at 2-power dimension: the fetched
+                  abstract does not address even dimensions, so no claim is made
+   BIT-GAIN        0.0000 on all four angles, priced individually
+```
+
+**The finding, in one sentence.** Turning R59's symplectic insight on `harith` produces two exact
+geometric restatements and one decisive negative that is worth more than either: the hypothesis is
+**located** — the band condition is the vanishing of the characteristic function on a *segment of one
+Lagrangian line*, `q` of `n²` phase-space points — and **admissibility is revealed as a
+Lagrangian-intersection condition** (`L` meets the momentum Lagrangian exactly in `{0}×H^⊥`, and
+`R ∩ H^⊥ = ∅` is the band's disjointness from that meeting); but every angle closes at `0.0000` bits,
+and the reason is uniform and provable: **the entire symplectic frame is finite** — the phase space, the
+Lagrangian Grassmannian (`2n − 1` points, so `π₁ = 0` and *there is no Maslov index at all*, only its
+`mod 8` residue), the reduction, the moment map — so by **R44's prohibition** it supplies only
+finite-place data and cannot contain the archimedean size input or exact global evaluation that any proof
+of `harith` provably needs; **which retires the whole `ζ₈`/Milgram anomaly arc from the attack**
+(R45–R65 are structurally beautiful and off the critical path), confirms the coordinator's `r ≥ 3` prior
+for localization (exact at `r = 2`, `2^{−11}` of the band), shows angle 4 to be R38's killed descent with
+its collapse factor now measured at `2^{|M|} = 2^{520192}`, and disposes of angle 1 twice over — Gross's
+hypothesis is `2^{28}` thicker than anything `harith` may assume, and the dimension-dependence runs the
+opposite way, since our statement's char-0 version is **true** at 2-power dimension: **`harith`'s wall is
+at the characteristic, not the dimension, and R40.1 named it years-of-rounds ago.**
