@@ -4,3 +4,4 @@ MATCHED-gamma lines (cells that HAVE collisions), t = 4:
    n=16 q=1 gamma=1/16  : thr p=2753 log2 p=11.427
    n=32 q=2 gamma=1/16  : thr p=3169 log2 p=11.630
    n=64 q=4 gamma=1/16  : thr p=none>40k log2 p=nan
+   n=32 q=1 gamma=1/32  : thr p=none>40k log2 p=nan
