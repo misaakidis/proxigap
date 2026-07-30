@@ -1497,3 +1497,68 @@ an archimedean GLOBAL SUP (`|N(c(ζ))| < p^{q/2}`, `=` R87's `L`, `=` R86's
 it as LOCAL FACTOR or GLOBAL SUP before pricing it. Local ⟹ inert by R68.
 Global ⟹ it is `harith`, by R44/R87.** Status: OPEN (negative form); the
 local/global triage is the round's transferable instrument.
+
+---
+
+## R89 (task #145, 2026-07-30) — the place-selection law, and two inversions
+
+**THE PLACE-SELECTION LAW (banked, swept).** Classify each banked *quantity*
+by its defining functional: **Type F** = a finite algebraic computation at
+finitely many places on a fixed instance (valuation, resultant, group order,
+binomial, exact identity); **Type S** = a `sup`/`max`/`lim` over an
+instance-unbounded family (Mahler measure, `Λ_max`, `Exc`, Birkhoff's `Δ`,
+`I(0)`). **Law: every Type-F quantity is SOLVED; every OPEN quantity is Type S.**
+Swept over all 388 claims: `14` OPEN, **all 14 Type S**, **zero** open Type-F,
+**zero** open place-2. R39.5 is the law's *boundary condition*, not a violation
+— `harith`'s truth value is a decidable bit, but the quantity the route needs is
+`sup_c GM(c)`, and the brute `Σ₁` witness is precisely "Type S over a finite
+family reduces to Type F, at cost `2^{~10^6}`". **The law is a FEASIBILITY law
+on R80's axis.** Honest fence: one direction is near-tautological; the content is
+the census. **Prediction: the next `OPEN → SOLVED` transition arrives with an
+EXHIBITED EXTREMAL FAMILY** (sup → max at a named point ⟹ Type F). R68's `0.2180`
+cap already has that shape; `Δ` and `I(0)` do not. **Test: any claimed solution
+of a Type-S quantity without a named extremal family is to be audited for a
+hidden ensemble assumption (R85).** Status: OPEN (standing audit rule).
+
+**`harith` is NOT a square-root-cancellation claim — it is `√t` stronger.**
+Parseval/AM–GM (an *identity*, already ours) gives `GM ≤ 2√t = 10.4943` bits;
+the estimate route needs `GM < p^{M/φ(n)} = 2` = `1.0000` bit, **`t`-independent**.
+Gap `9.4943` (orbit 0) / `14.9943` (orbit 11). **Prediction: no positivity or
+character-sum theorem will close this, because `O(1)` is FALSE for generic `±1`
+data (Mahler `≈ √deg`) and R68 exhibited the attaining family.** The Weil
+precedent inverts: `|α| = √q` is the hard-won *conclusion* there and the free
+*starting line* here. Status: OPEN (negative form).
+
+**The `½` in `p^{q/2}` is a PRIME COUNT, and the `τ = i` category error is now
+threefold.** `M = #{odd r ≤ q} = ⌈q/2⌉` (R15.3's Galois multiplicity), tight by
+R16.1 *because* it is a count. A valuation is an integer; `Re(s)` is a continuous
+parameter. **Prediction: no critical-line/critical-point transport will succeed,
+because every one needs a parameter space (moduli, character variety) and our
+involutions act on OBJECTS.** Status: OPEN (negative form), three data points
+(R46 `τ=i`, R88 strip, R89 line).
+
+**The involution's ANTI-fixed locus is the hard class.** Our one order-2 map is
+the half-shift `σ : y ↦ y + n/2` (`S` has order 4, `S² = PARITY`). Measured
+`n = 16..128`: the **fixed** (`+1`) sector has every odd row zero ⟹ `sepRes ≡ 0`
+(degenerate); the **anti-fixed** (`−1`) sector *is* the antipodal flips, with
+`c_fold ≡ 0` exactly and `mean/4t = 1.000000` = R68's equality case.
+**Prediction: any structure theorem for `harith` must be stated on the `−1`
+eigenspace of `σ`.** Status: MEASURED, and the sharpest available localisation of
+the extremal family.
+
+**`ℚ_p` IS NOT ORDERABLE at the prize's prime — a second, independent name for
+the missing archimedean input.** `p ≡ 1 mod 2^20 ⟹ p ≡ 1 mod 4 ⟹ −1` is a QR
+⟹ (Hensel) `−1` is a square in `ℚ_p` ⟹ no order. Verified to `p^9` on
+`7340033 / 13631489 / 23068673`. R44 forbids finite-place-only proofs by strong
+approximation; R89 forbids order-only completions by non-orderability.
+**Prediction: THE ORDER is the archimedean input's proper name** — every
+successful archimedean step in the corpus uses an order comparison, and no
+place-2 argument can supply one. Status: OPEN (structural).
+
+**Eudoxus is LITERAL and produces exactly `ℚ`.** Every *linear* banked tower
+sequence is an honest almost-homomorphism (classes `1/2`, `1`, `1/256` — all
+rational); every *superlinear* one (`φ(2^v)`, `C(v,2)`, `(v/2)log₂v`) has
+unbounded defect and no class; and our irrational constants (`e^{−γ_E/2}`, `√π`,
+`0.2180`, `tanh(Δ/4)`) are **suprema over** the tower, not growth rates **of**
+it. **Prediction: "reals as tower boundary data" is a construction, not a source
+— no new real will be produced from the tower's linear data.** Status: MEASURED.

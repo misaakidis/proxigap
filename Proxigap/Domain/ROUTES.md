@@ -20177,7 +20177,7 @@ structural fact (no involution; a finite product; inverted rigidity direction).
 
 ---
 
-## R89 (task #145) — the critical LINE's avatar, and reals from the discrete field [STUB, in progress] (2026-07-30)
+## R89 (task #145) — the critical LINE's avatar, and reals from the discrete field: the `½` in `p^{q/2}` is **R15.3's count of odd band rows**, not a self-dual axis (R46's `τ = i` category error a THIRD time); our one genuine involution (the half-shift) has a **degenerate fixed locus** with `harith`'s extremal class on the **ANTI**-fixed eigenspace; the **Weil precedent INVERTS** — square-root cancellation is our free Parseval identity and the estimate route needs **constant** cancellation, `√t = 2^{9.4943}` stronger. On the reals: **`ℚ_p` is NOT orderable** at the prize's prime (`p ≡ 1 mod 4 ⟹ −1` a square), a second independent name for the missing archimedean input; and **Eudoxus is literal and produces exactly `ℚ`**. THE PLACE-SELECTION LAW banked and swept: `14/14` open claims Type S, **zero** open Type-F, **zero** open place-2 (2026-07-30)
 
 *PART 1: R88 killed the strip (a region); the LINE is the fixed locus of the involution `s ↔ 1−s`,
 and we DO have an involution (`S`/`T` mirror). Stress the claim that the fixed locus appears TWICE,
@@ -20193,3 +20193,370 @@ the program produces? Plus THE AUDIT: state and test the place-selection law (so
 rational; open ⟹ an archimedean limit/sup), resolving the R39.5 decidability apparent violation
 precisely or downgrading the law honestly.*
 
+
+### R89.0 Verdicts
+
+```text
+PART 1 -- THE CRITICAL LINE'S AVATAR
+   (i) THE 1/2 IN p^{q/2}    KILLED as a self-dual axis: it is COUNTING NUMEROLOGY,
+            and the corpus already proved it tight for that reason.  Going back to the
+            derivation (R15.3): p = 1 mod n splits completely, Gal acts simply
+            transitively on the phi(n) primes above p, and each ODD r <= q contributes
+            a DISTINCT prime dividing x_1, so M = #{odd r <= q} = ceil(q/2) = 2048.
+            The "1/2" is the DENSITY OF ODD INTEGERS in {1..q} -- a fact about Z/2.
+            R16.1 proved it unimprovable by the same counting (injectivity of
+            u -> sigma_u(P)).  CATEGORY CHECK: q/2 is a VALUATION v_P(x), an integer
+            measuring divisibility; Re(s) = 1/2 is a continuous parameter of a
+            character |.|^s.  There is no continuous family here to have a fixed
+            point on -- the SAME category error R46 already killed for tau = i.
+   [EXACT]  the real "line" in the problem is R15.4's BALANCE LOCUS
+            (q/2)log2 p = phi(n)(1 + 1/2 log2 t) -- where finite-place forcing exactly
+            equals the archimedean bound, and crossing it PROVES harith for that cell
+            [THM].  But it is a THRESHOLD in PARAMETER space, not the fixed locus of
+            an involution; R88's kill (target is an endpoint/threshold, not a
+            symmetry-fixed centre) applies verbatim.
+   (ii) THE WEIL PRECEDENT   THE ANALOGY INVERTS -- and this is the round's sharpest
+            output.  Square-root cancellation is not what harith needs; it is what we
+            ALREADY HAVE, as an IDENTITY.  Parseval/AM-GM gives GM <= 2 sqrt(t)
+            (= 10.4943 bits), and the estimate route needs GM < p^{M/phi(n)} = 2^1 = 2
+            (= 1.0000 bit, t-INDEPENDENT).  So harith's estimate route is a CONSTANT-
+            cancellation claim, sqrt(t) = 2^9.4943 STRONGER than square-root
+            cancellation (2^14.9943 at the binding orbit 11).  Weil's theorem is the
+            CONCLUSION of a hard proof; ours is the cheap STARTING POINT.  Naming
+            "what our sum lacks that Weil's proof has" is therefore the wrong
+            question: no positivity theorem in any setting delivers O(1) where
+            sqrt(deg) is the truth for random +-1 data (R15.4's own remark), and R68
+            EXHIBITED the attaining family.  Third consecutive inversion (R88(d)
+            hypertranscendence, R88(b) strip direction, R89 Weil).
+   [CONTENT, small] the coordinator's irony IS content, and it cuts the other way:
+            Weil's function-field proof does end in an archimedean statement |alpha| =
+            sqrt(q), got from ALGEBRAIC POSITIVITY (Castelnuovo-Severi / Hodge index on
+            C x C).  That is exactly R44's "exact global evaluation" branch, not the
+            "archimedean size estimate" branch -- so the precedent RATIFIES R44's
+            route ranking (positivity identity, not estimate) rather than opening a
+            new one.  It is the same moral DEEP's positivity-skeleton brainstorm
+            reached independently (commit e1097c2); R94 is where it gets tested.
+   (iii) THE MIRROR FIXED POINT i   DECORATION, already KILLED at R46 on a category
+            point (tau = i is a fixed point in a MODULI SPACE; this object has no
+            moduli).  R89 adds that it is the SAME error as (i): all three avatars
+            want a fixed point of a continuous symmetry acting on a PARAMETER SPACE we
+            do not have.  We have involutions acting on OBJECTS, not on moduli.
+   [EXACT, the corrected statement -- and it INVERTS the claim] Our genuine order-2
+            involution is the HALF-SHIFT sigma: y -> y + n/2 (S itself has ORDER 4;
+            S^2 = PARITY, R46.2).  Measured at n = 16,32,64,128: the sigma-INVARIANT
+            (+1, FIXED) sector has EVERY ODD ROW ZERO, so sepRes = 0 identically --
+            the degenerate case; the sigma-ANTI-invariant (-1) sector is EXACTLY the
+            antipodal flips, where c_fold == 0 identically, every EVEN row vanishes,
+            and mean_{m odd}|c^(m)|^2 / 4t == 1.000000 -- R68's EQUALITY CASE.
+            So harith's extremal class sits on the ANTI-FIXED locus and the fixed
+            locus is trivial.  The "fixed locus twice" claim is wrong on both counts;
+            the corrected statement is that the involution's -1 eigenspace is the
+            hard class.
+
+PART 2 -- REALS FROM THE DISCRETE FIELD
+   (a) CAUCHY / |.|_p        VOCAB+ (correct naming, no new content).  The identical
+            machinery with |.|_p gives Q_p; that is R44's two places, already banked.
+   (b)+(c) DEDEKIND ORDER-ONLY + THE SHAPE CORRECTION   CONTENT, and it yields a NEW
+            EXACT THEOREM that strengthens R44 by an INDEPENDENT mechanism.
+   [EXACT]  admissibility forces p = 1 mod n = 1 mod 2^20, hence p = 1 mod 4, hence -1
+            is a QR mod p, hence (Hensel; p odd, f' = 2x a unit at a root) -1 IS A
+            SQUARE IN Q_p.  An ordered field has no square root of -1.  THEREFORE Q_p
+            IS NOT ORDERABLE AT THE PRIZE'S PRIME, and NO Dedekind-style (order-only)
+            completeness argument can run at the finite place.  Verified by Hensel
+            lifting to p^9 on three admissible primes 7340033 / 13631489 / 23068673.
+            R44 forbids finite-place-only proofs by STRONG APPROXIMATION; R89 forbids
+            order-only completions by NON-ORDERABILITY.  Two mechanisms, one
+            conclusion: THE ORDER IS THE MISSING ARCHIMEDEAN INPUT.
+            The scanner's shape correction is load-bearing: Dedekind-COMPLETENESS =>
+            Archimedean is ONE-WAY and needs the ORDER hypothesis -- which is why Z_p
+            is complete and non-archimedean with no contradiction.
+   (d) EUDOXUS              CONTENT AS A TEST, and the test comes back NEGATIVE in the
+            informative direction.  Almost-homomorphism <=> f(k) = alpha k + O(1), so
+            the construction extracts exactly LINEAR GROWTH RATES.  Measured: every
+            LINEAR banked tower sequence IS literally an almost homomorphism (defect
+            bounded: wall slope 1/2 fixed-orbit, 1 matched-gamma, band fraction 1/256)
+            -- so this is a construction, not a metaphor.  BUT every such class is
+            RATIONAL, and every SUPERLINEAR tower quantity (phi(2^v) = 2^{v-1}, C(v,2),
+            the wall's (v/2)log2 v term) has an UNBOUNDED defect and hence NO Eudoxus
+            class at all.  Meanwhile the program's genuinely irrational constants
+            (e^{-gamma_E/2}, sqrt(pi), R68's 0.2180 cap, tanh(Delta/4)) are SUPREMA
+            over the tower, not growth rates OF it.
+   [EXACT]  "REALS AS BOUNDARY DATA OF THE INTEGER TOWER" IS LITERALLY TRUE AND
+            PRODUCES EXACTLY Q.  The construction is not selective (f(k) = floor(k
+            alpha) realizes every real, shown), so the content is the CONVERSE, and the
+            converse fails: nothing in the tower's linear data is irrational.
+
+THE AUDIT -- THE PLACE-SELECTION LAW
+   [BANKED, audited]  stated by the DEFINING FUNCTIONAL, not the truth value:
+            Type F = value of a finite algebraic computation at finitely many places
+            on a fixed instance (a valuation, a resultant, a group order, a binomial,
+            an exact identity);  Type S = value of a sup/max/lim over an
+            instance-unbounded family (Mahler measure, Lambda_max, Exc, a covering
+            radius, Birkhoff's Delta, a rate function).
+            LAW: every Type-F quantity in the corpus is SOLVED; every OPEN quantity is
+            Type S.  SWEPT over all 388 banked claims: 14 OPEN, and ALL 14 are Type S
+            (a sup/max over a family, a uniformity/transport statement, or a parked
+            hook).  ZERO open Type-F quantities.  ZERO open place-2 quantities.
+   [RESOLVED] R39.5 IS NOT A VIOLATION -- it is the law's boundary condition.  harith's
+            TRUTH VALUE is a decidable bit; harith is not a Type-F QUANTITY.  The
+            quantity the route needs is sup_c GM(c) over ~C(n,t)^2 configurations,
+            Type S by definition, and R39.5's brute Sigma_1 witness is exactly the
+            statement that a Type-S quantity over a FINITE family reduces to Type F --
+            at cost 2^{~1048519.5} (R31.2).  So the law is a FEASIBILITY law, R80's
+            axis: no Type-S quantity here has a feasible Type-F certificate, and every
+            quantity that has one is solved.  Stated that way it survives the audit.
+   [HONEST FENCE] one direction is near-tautological ("suprema are hard").  The
+            NON-tautological content is the census: 388 claims, a large place-2
+            programme, and NOT ONE open finite-place quantity.  That is R44's
+            prohibition appearing as a measurement.
+   PREDICTION  the next open->solved transition will come with an EXHIBITED EXTREMAL
+            FAMILY (sup -> max at a named point => Type F).  R68's 0.2180 cap already
+            has that shape; R87's Delta and R86's I(0) do not, and are open.
+   BIT-GAIN 0.0000.
+```
+
+### R89.1 PART 1 — where the `½` comes from, checked at the derivation
+
+The kill-test is settled by going back to R15.3, which is where `p^{q/2}` was born:
+
+> *"Fix `m = 1`: each odd `r ≤ q` contributes the prime `σ_{r^{-1}}(P) | x_1`, and distinct `r`
+> give distinct primes … `#{distinct primes above p dividing x_m} ≥ q/2` … `⟹ p^{q/2} ∣ N(x_1)`."*
+
+and R15.4's own closing remark: *"`q/2` is exactly the number of odd rows, so the prime count
+cannot be raised without widening the band."* R16.1 then proved it unimprovable, by the same
+counting (complete splitting makes `u ↦ σ_u(P)` injective).
+
+> **`[KILLED]` The `½` in `p^{q/2}` is `#{odd r ≤ q}/q` — the density of odd integers — and it is
+> tight *because* it is a count. It is not a unitary axis, not a self-dual normalisation, and not
+> a `Re(s)` in any currency.** The category check finishes it: `q/2` is a **valuation** `v_𝔭(x) ∈ ℤ`
+> (how many times a prime divides); `Re(s) = ½` is a **continuous parameter** of the character
+> `|·|^s`. In R44.1's own statement the exponent is a free `M` (`𝔭^M ∣ x ⟹ |N(x)| ≥ p^M`); nothing
+> distinguishes `M = q/2` analytically. There is no continuous family, hence no fixed point.
+
+**Is there a genuine "line"? Yes — and it is a threshold, not a fixed locus.** R15.4's criterion
+
+```text
+        (q/2)·log₂|F|  =  φ(n)·(1 + ½log₂ t)          [the BALANCE LOCUS]
+```
+
+is exactly where finite-place forcing equals the archimedean bound; on one side `N(x_1) = 0` and
+`harith` follows for that cell `[THM]`. So the program does own a codimension-1 locus separating
+proved from open. But it is crossed **transversally** and the prize sits `1 + ½log₂t = 10.000×`
+on the wrong side — the same shape R88 killed: **a threshold in parameter space, reached by an
+endpoint limit, not the fixed set of an involution.**
+
+### R89.2 PART 1 — the Weil precedent inverts
+
+Write both sides in the same currency (script §1, exact):
+
+| | statement | log₂, per primitive conjugate |
+|---|---|---|
+| square-root cancellation, **ours already** | `GM ≤ 2√t` (Parseval/AM–GM, an **identity**: `mean_{m odd}|c^{(m)}|² = 4t − ‖c_fold‖²`) | `10.4943` |
+| what the estimate route **needs** | `GM < p^{M/φ(n)} = 2^{1} = 2`, **`t`-independent** | `1.0000` |
+| gap | | **`9.4943`** (orbit 0), **`14.9943`** (orbit 11) |
+
+> **`[EXACT]` `harith` is NOT a square-root-cancellation claim. Square-root cancellation is the
+> *starting point*, and it is an identity we own. The estimate route needs **constant**
+> cancellation — `GM < 2`, independent of `t` — which is `√t = 2^{9.4943}` stronger.** Weil's
+> `|α| = √q` is the hard-won *conclusion* of the function-field RH; the analogue of *that* theorem
+> is our free Parseval line. The transport therefore inverts, and "what does our sum lack that
+> Weil's proof has" is the wrong question: for random `±1` data the Mahler measure really is
+> `≈ √(deg)` (R15.4), so `O(1)` is *false generically*, and R68 exhibited the family that attains
+> the bound (antipodal-flip × Rudin–Shapiro, ratio `1.000000` measured). No positivity theorem in
+> any setting delivers `O(1)` where `√deg` is the truth.
+
+The coordinator's noted irony is real and it is **content — but it ratifies R44 rather than opening
+a route.** Weil's *function*-field proof does terminate in an archimedean absolute-value statement
+about Frobenius eigenvalues, and it gets there from **algebraic positivity** (Castelnuovo–Severi /
+the Hodge index theorem on `C × C`), not from an estimate. In R44's partition that is the **exact
+global evaluation** branch, which R44 already ranked admissible and #2. So the precedent says:
+*the only historical proofs of an archimedean bound of this type came from an exact positivity
+identity, never from an estimate* — which is precisely the moral DEEP's positivity-skeleton
+brainstorm reached independently (commit `e1097c2`), and it is R94's charge, not R89's.
+
+### R89.3 PART 1 — the involution we actually have, and the claim inverts
+
+`S` (the finite Fourier transform) has **order 4**, not 2: `S² = PARITY` (R46.2's surviving group
+element `−I ↦ PARITY`). The order-2 map on the domain is the **half-shift** `σ : y ↦ y + n/2`.
+Decomposing `c = c_+ + c_−` and measuring at `n = 16, 32, 64, 128` (script §2):
+
+> **`[EXACT/MEASURED]` The FIXED locus is the degenerate case and the ANTI-fixed locus is the hard
+> class.**
+> - `σ`-**invariant** (`+1`, the fixed locus): every **odd** Fourier row vanishes (max `< 5·10^{−13}`),
+>   so `sepRes = 0` **identically** — `harith` has nothing to say there.
+> - `σ`-**anti-invariant** (`−1`): this is exactly the **antipodal flips** `B = A + n/2`; `c_fold ≡ 0`
+>   *identically* (max `0.0e+00`, exact), every **even** row vanishes, and
+>   `mean_{m odd}|c^{(m)}|²/4t = 1.000000` — **R68's equality case of the archimedean estimate**.
+>
+> So the claim "the fixed locus appears twice" is wrong on both counts: `√n` is a normalisation and
+> not a locus at all (R88's local-factor verdict), and the hard class lives on the **`−1`
+> eigenspace**. **The corrected statement — and it is the round's transferable one — is that
+> `harith`'s extremal family is the anti-invariant sector of our only involution.**
+
+And R46's kill of `τ = i` is the **same category error a third time**: a fixed point of a continuous
+symmetry needs a parameter space (moduli, or a character variety) to live in. We have involutions
+acting on **objects**. `[DECORATION]`, inherited.
+
+### R89.4 PART 2 — the reals, and one new theorem
+
+**(a) Cauchy with `|·|_p`.** Correctly sourced, and it names R44's split accurately — the same
+completion machinery at two absolute values. **VOCAB+**: correct naming, nothing new; the corpus
+has used both completions since R15/R44.
+
+**(b)+(c) Dedekind needs order only, and completeness ⟹ Archimedean is one-way.** Taken together
+these give a **new exact theorem**, and it strengthens R44 by an *independent* mechanism:
+
+> **`[EXACT]` `ℚ_p` IS NOT ORDERABLE AT THE PRIZE'S PRIME, SO NO ORDER-ONLY COMPLETION ARGUMENT
+> CAN RUN AT THE FINITE PLACE.** Admissibility forces `p ≡ 1 mod n = 1 mod 2^20`, hence
+> `p ≡ 1 mod 4`, hence `−1` is a quadratic residue mod `p`; `p` is odd and `f'(x) = 2x` is a unit at
+> a root of `x²+1`, so Hensel lifts it: **`−1` is a square in `ℚ_p`.** An ordered field contains no
+> square root of `−1`. Verified by explicit Tonelli–Shanks + Hensel lifting to `p^9` on the three
+> smallest admissible primes `7340033`, `13631489`, `23068673`. **R44 forbids finite-place-only
+> proofs by strong approximation; R89 forbids order-only completions by non-orderability — two
+> different mechanisms, one conclusion: the ORDER is the missing archimedean input.** The scanner's
+> shape correction is load-bearing here: Dedekind-*completeness* ⟹ Archimedean is one-directional
+> **and carries an order hypothesis**, which is exactly why `ℤ_p` can be complete and
+> non-archimedean without contradiction.
+
+**(d) Eudoxus — the construction is literal, and the test comes back negative informatively.**
+An almost-homomorphism is exactly a map with `f(k) = αk + O(1)`, so the Eudoxus construction
+**extracts linear growth rates**. Measured (script §4, defect over `a,b < 64`):
+
+| tower sequence | defect | Eudoxus class |
+|---|---|---|
+| `⌊v/2⌋` (fixed-orbit wall slope) | `1` (bounded) | `1/2` |
+| `⌊v⌋` (matched-`γ` wall slope) | `0` | `1` |
+| `⌊v/256⌋` (band fraction `q/n`) | `0` | `1/256` |
+| `φ(2^v) = 2^{v−1}` (fibre/domain size) | `4.25·10^{37}`, **growing** | **none** |
+| `C(v,2)` | `961 → 3969`, **growing** | **none** |
+| `⌊(v/2)log₂v⌋` (the wall's log term) | `32 → 63`, **growing** | **none** |
+
+> **`[EXACT]` "Reals as boundary data of the integer tower" is LITERALLY TRUE — and it produces
+> exactly `ℚ`.** Every *linear* banked tower sequence is an honest almost-homomorphism, so this is
+> a construction and not a metaphor; but every class it yields is **rational**, and every
+> *superlinear* tower quantity has an unbounded defect and therefore **no Eudoxus class at all**.
+> The construction is not selective (`f(k) = ⌊kα⌋` realises every real — included in the table as
+> the control), so the content is the **converse**, and the converse fails. Meanwhile the program's
+> genuinely irrational constants — `e^{−γ_E/2}`, `√π = Γ(1/2)`, R68's `0.2180` cap,
+> `tanh(Δ/4)` — are **suprema over the tower, not growth rates of it**: a different functional.
+> **The tower's boundary is `ℚ`; `ℝ` enters only through the archimedean sup.** Which is the audit's
+> law, arrived at from the other side.
+
+*(Sourcing: Ostrowski is not on the scanned page — the scanner's clean negative, second
+consecutive. Nothing above uses Ostrowski; the orderability argument uses only Hensel + the
+definition of an ordered field, and the classification of absolute values is not invoked.)*
+
+### R89.5 THE AUDIT — the place-selection law, stated and swept
+
+> **`[BANKED]` THE PLACE-SELECTION LAW.** Classify each banked **quantity** by the functional that
+> *defines* it, not by its truth value:
+> - **Type F** — the value of a **finite algebraic computation at finitely many places on a fixed
+>   instance**: a valuation `v_p`, a resultant, a group order, a binomial count, an exact identity.
+> - **Type S** — the value of a **`sup` / `max` / `lim` over an instance-unbounded family**: a
+>   Mahler measure, `Λ_max`, `Exc`, a covering radius, Birkhoff's `Δ`, a rate function `I(0)`.
+>
+> **LAW: every Type-F quantity in the corpus is SOLVED, and every OPEN quantity is Type S.**
+
+**The sweep, over all 388 banked claims — 14 `OPEN`, classified:**
+
+| open claim | why Type S |
+|---|---|
+| `TARGET.N8` | literally `max_z N_8(z) ≤ poly(n)` — a max over `z` |
+| `JOHNSON.MILESTONE`, `CAP.WINDOW` | `Λ_max ≤ poly(n)` / a radius interval — list-size suprema |
+| `SA.TARGET`, `SA.TARGET.REDUCED`, `SA.OPEN.T` | `Exc(p) ≤ C·n³` uniformly in `n, p` — a sup over an infinite family with an unquantified `C` |
+| `C1.RESIDUE` | quenched-tracks-annealed over a Dirichlet class — an asymptotic over primes |
+| `GAP.MUNIFORM`, `GAP.IDENT`, `SA.ODD.E` | uniformity / transport / classification **over the family**, not at a fixed instance |
+| `KKH.C7.CEILING.TARGET` | a per-code list-size ceiling, general `n` |
+| `BACKUP.*` (2), `DEEP.BIRTHDAY.PREFACTOR` | parked hooks / a framing item, not quantities (the *identity* inside the last one is verified) |
+
+> **`[MEASURED]` `14/14` open claims are Type S. **Zero** open Type-F quantities. **Zero** open
+> place-2 quantities** — despite the corpus containing a large finite-place programme (R15, R16,
+> R20, R36, R38, R69, R75, R84), every one of whose quantities is closed exactly.
+
+**The R39.5 tension, resolved precisely.**
+
+> **`[RESOLVED]` R39.5 is not a violation; it is the law's boundary condition.** `harith`'s **truth
+> value** at the prize is a decidable bit — but `harith` is not a Type-F *quantity*. The quantity
+> the estimate route needs is `sup_c GM(c)` over `≈ C(n,t)²` configurations, **Type S by
+> definition**, and R39.5's brute `Σ₁` witness is exactly the statement that a Type-S quantity over
+> a **finite** family reduces to Type F — at cost `2^{~1048519.5}` lines (R31.2). **So the law is a
+> FEASIBILITY law on R80's axis:** *no Type-S quantity in this corpus has a feasible Type-F
+> certificate, and every quantity that has one is solved.* Stated that way it survives both the
+> audit and R39.5.
+
+> **`[HONEST FENCE]`** One direction is near-tautological — "quantities defined by suprema are
+> hard" is not news. The **non-tautological** content is the census result: `388` claims, a large
+> place-2 programme, and **not one open finite-place quantity**. That is R44's prohibition showing
+> up as a *measurement* rather than as a theorem, and it is the first time the corpus has been
+> swept for it.
+
+> **`[PREDICTION]`** The next `OPEN → SOLVED` transition will arrive with an **exhibited extremal
+> family**, converting a `sup` into a `max` at a named point and hence Type S into Type F. R68's
+> `≤ 0.2180` cap already has exactly that shape (sup over the Littlewood class, attained at
+> Rudin–Shapiro, value computable). R87's `Δ` and R86's `I(0)` do **not**, and are open. Test: any
+> claimed solution of a Type-S quantity without a named extremal family should be audited for a
+> hidden ensemble assumption (R85's circularity).
+
+### R89.6 What changed
+
+```text
+   ADDED  [KILLED] the 1/2 in p^{q/2} is COUNTING NUMEROLOGY -- M = #{odd r <= q} =
+                   ceil(q/2), R15.3's Galois prime count, tight by R16.1's injectivity.
+                   Category check: a VALUATION (integer) vs Re(s) (continuous
+                   parameter); no continuous family, no fixed point.  Same error R46
+                   killed for tau = i, now a third time
+   ADDED  [EXACT]  the program's real "line" is R15.4's BALANCE LOCUS
+                   (q/2)log2|F| = phi(n)(1 + 1/2 log2 t) -- a THRESHOLD in parameter
+                   space with the prize 10.000x on the wrong side, not a fixed locus
+   ADDED  [EXACT]  THE WEIL INVERSION: square-root cancellation is our STARTING POINT
+                   (Parseval identity, GM <= 2 sqrt t = 10.4943 b); the estimate route
+                   needs CONSTANT cancellation (GM < 2 = 1.0000 b, t-independent),
+                   sqrt(t) = 2^9.4943 stronger (2^14.9943 at orbit 11).  harith is not
+                   a square-root-cancellation claim
+   ADDED  [CONTENT] Weil's proof reaching |alpha| = sqrt(q) from ALGEBRAIC POSITIVITY
+                   (Castelnuovo-Severi/Hodge index) RATIFIES R44's exact-evaluation
+                   branch, not the estimate branch -- the same moral as DEEP's
+                   positivity skeleton (e1097c2); R94's charge
+   ADDED  [EXACT]  our only order-2 involution is the HALF-SHIFT sigma: y -> y+n/2
+                   (S has order 4, S^2 = PARITY).  MEASURED n=16..128: the FIXED (+1)
+                   sector has every ODD row zero => sepRes = 0 (degenerate); the
+                   ANTI-fixed (-1) sector IS the antipodal flips with c_fold == 0 and
+                   mean/4t == 1.000000 = R68's EQUALITY CASE.  The claim INVERTS
+   ADDED  [EXACT]  Q_p IS NOT ORDERABLE at the prize's prime: p = 1 mod 2^20 => p = 1
+                   mod 4 => -1 is a QR => (Hensel) -1 is a square in Q_p.  Verified to
+                   p^9 on 7340033/13631489/23068673.  So no Dedekind/order-only
+                   completion argument runs at the finite place -- R44's conclusion by
+                   an INDEPENDENT mechanism.  The order IS the missing archimedean input
+   ADDED  [EXACT]  EUDOXUS IS LITERAL AND PRODUCES EXACTLY Q: every LINEAR banked tower
+                   sequence is an honest almost homomorphism (classes 1/2, 1, 1/256 --
+                   all RATIONAL); every SUPERLINEAR one (phi(2^v), C(v,2), (v/2)log2 v)
+                   has UNBOUNDED defect and no class at all; and the program's
+                   irrational constants are SUPREMA over the tower, not growth rates
+                   OF it.  "Reals as tower boundary data" upgraded from metaphor to
+                   construction -- and the construction yields no new reals
+   BANKED [MEASURED] THE PLACE-SELECTION LAW, swept over all 388 claims: 14 OPEN, all
+                   14 Type S, ZERO open Type-F quantities, ZERO open place-2
+                   quantities.  R39.5 resolved as the law's BOUNDARY CONDITION (truth
+                   value vs defining functional; Type S over a FINITE family reduces to
+                   Type F at cost 2^{~10^6}), so the law is a FEASIBILITY law on R80's
+                   axis.  Honest fence: one direction is near-tautological; the content
+                   is the census
+   BIT-GAIN       0.0000
+```
+
+**The finding, in three sentences.** The critical *line* fails where the critical *strip* failed
+and for a sharper reason: the `½` in `p^{q/2}` is R15.3's count of odd band rows — a fact about
+`ℤ/2`, proved tight *because* it is a count — while `Re(s) = ½` is a continuous character
+parameter, so this is R46's `τ = i` category error a third time; and our one genuine involution,
+the half-shift `σ : y ↦ y + n/2`, has a **degenerate** fixed locus (`sepRes ≡ 0`) with `harith`'s
+extremal class sitting on the **anti**-fixed eigenspace, exactly inverting the conjecture. The
+Weil precedent inverts too, and productively: square-root cancellation is our free Parseval
+identity (`10.4943` bits), while the estimate route needs **constant** cancellation (`1.0000` bit,
+`t`-independent) — `√t` stronger than the theorem Weil had to prove — and the one piece of the
+precedent that *is* content is that Weil got his archimedean bound from **algebraic positivity**,
+which ratifies R44's exact-evaluation branch and hands the baton to R94. On the reals side the
+Eudoxus construction turns out to be **literal rather than metaphorical** and produces exactly `ℚ`
+(linear tower sequences have rational classes; superlinear ones have none; our irrationals are
+suprema, not growth rates), and the Dedekind order-only reading yields a genuinely new theorem —
+`ℚ_p` is **not orderable** at the prize's prime because `p ≡ 1 mod 4` makes `−1` a square — so the
+missing archimedean input has a second, independent name: **the order**.
