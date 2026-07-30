@@ -1157,3 +1157,37 @@ empty pure branch and the spine audit's protection are RATE-INDEPENDENT**
 the pure (blocked) branch is empty exactly as at `ρ = 1/2`, while `63.5`
 becomes `95.5, 111.5, 119.5`. Test: instantiate the census at another menu
 rate. Status: OPEN.
+
+## Status appends (post-R77 — the threshold gap attacked)
+
+**The pre-registered `v₂(p−1)` hypothesis is REFUTED by its own
+discriminator.** `corr(sat, v₂(p−1)) = −0.0855 / +0.1886` against
+`corr(sat, log₂p) = +0.7517 / +0.7174`, and the magnitude effect
+**survives at fixed `v₂`** (`+0.8615` within the `v₂ = 4` class alone).
+Where a `v₂` signal is visible at all it runs **backwards**: at
+`n=16, q=2` the non-saturating primes are `v₂ = 8, 5, 6` while every
+`v₂ = 4` prime saturates. **Consequence: the prize's admissibility
+(`v₂(p−1) ≥ 20`) does not hand it the bit**, and the wavelet-span
+mechanism hunt is not launched.
+
+**THE GAP IS NOW A SCALING LAW, and this is the registry's most
+actionable item.** At fixed `(q,t) = (3,4)`: measured threshold
+`p = 97, 257, 1409` at `n = 16, 32, 64`, fitting **`p ≈ n²/3`**
+(`log₂p = 2log₂n − 1.65`, ±0.25 bits); provable threshold `20, 40, 80`
+bits, i.e. **`log₂p ∝ n`**. **The truth is polynomial in `n` and every
+theorem we own is exponential in it** — ratio `3.03 → 5.00 → 7.65`,
+diverging like `n/log n`. **Prediction: no argument that prices one
+archimedean budget against a fixed window will ever have a polynomial
+threshold** — the window mechanism's is linear in `n` in bits by
+construction. Test: exhibit a forcing argument with threshold
+`p ≳ poly(n)`. Status: OPEN, and it names the missing theorem's shape.
+
+**The single most valuable experiment on the board (named, cheap, NOT
+run).** The matched-`γ` sweep: `γ = 3/16` at `n = 16, 32, 64`
+(`q = 3, 6, 12`). The measured cells have `γ = 3/16, 3/32, 3/64` against
+the prize's `1/256`, so the extrapolation across three orders of `γ` is
+**not licensed**. **Prediction: at matched `γ` the measured threshold
+stays polynomial in `n`.** If it does, the prize's `p = n^{12.8}` sits
+~`218` bits inside the forced phase and the whole `1.0000` bit is
+available with only the proof missing. If it does not, the polynomial
+reading dies and the gap is `γ`-driven. Status: OPEN — run this next.
