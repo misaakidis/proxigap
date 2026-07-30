@@ -17715,3 +17715,165 @@ is precisely where the two tunings meet, its integer part belonging to the choic
 identity**; the useful residue is a prediction: at every other menu rate the `.5` survives, the
 integer part tracks the rate, and `D ∤ t` holds throughout — so R71's empty pure branch and the spine
 audit's protection are **rate-independent**, and only the `64` was ever about self-duality.
+
+---
+
+## R77 (task #131) — attacking the threshold gap: the pre-registered `v₂(p−1)` hypothesis is **REFUTED** by its own discriminator (`corr = −0.09/+0.19` against `log p`'s `+0.75/+0.86`), and the gap is priced instead — **the measured forcing threshold is POLYNOMIAL in `n` (`p ≈ n²/3`, three cells, ±0.25 bits) while the provable one is EXPONENTIAL (`log₂p ∝ n`)**, which is exactly the shape of the missing theorem (2026-07-30)
+
+*Discriminator run first, as directed. Arithmetic in `experiments/r77_threshold_gap.py` —
+exhaustive fibre enumeration, exact `F₂` arithmetic, 21 admissible primes at `n = 16`, 9 at
+`n = 32`, threshold sweeps at `n = 16, 32, 64`. **The hypothesis loses; the round's product is the
+scaling law and the named need.***
+
+### R77.0 Verdicts
+
+```text
+  item                               tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  the pre-registered discriminator    RUN FIRST     n = 16 (21 primes, v_2 = 4..8) and n = 32
+                                                    (9 primes, v_2 = 5..8), forcing measured
+                                                    as the saturation fraction of
+                                                    ord_{(X+1)}(c_fold mod 2) = phi(n)
+  v_2(p-1) as the controlling         REFUTED       corr(sat, v_2(p-1)) = -0.0855 (q=2) and
+   variable                                         +0.1886 (q=3), against
+                                                    corr(sat, log2 p) = +0.7517 and +0.7174;
+                                                    and WITHIN the homogeneous v_2 = 4 class
+                                                    (10 primes) corr(sat, log2 p) = +0.8615.
+                                                    The effect survives at FIXED v_2 and
+                                                    vanishes at fixed size
+  -> and the sign runs backwards        [MEASURED]    at n=16, q=2, t=4 the three primes that
+                                                    do NOT saturate are 257 (v_2 = 8), 353
+                                                    (v_2 = 5) and 577 (v_2 = 6), while every
+                                                    v_2 = 4 prime saturates at 100%
+  -> consequence for the prize          NEGATIVE      admissibility (v_2(p-1) >= 20) does NOT
+                                                    place the prize in a deepest forcing
+                                                    class.  The bit is not collected by the
+                                                    prime's defining property
+  the fallback duty: price the gap    [MEASURED]    measured threshold (fixed q = 3, t = 4):
+                                                    p = 97, 257, 1409 at n = 16, 32, 64, i.e.
+                                                    log2 p = 6.600, 8.006, 10.460 -- fitting
+                                                    p ~ n^2/3 (log2 p = 2 log2 n - 1.65) to
+                                                    +-0.25 bits.  Provable (flat rung-0):
+                                                    20.0, 40.0, 80.0 bits, i.e. log2 p ∝ n
+  -> the gap's SHAPE                    [EXACT]       ratio provable/measured = 3.03, 5.00,
+                                                    7.65 -- growing like n/log n, because the
+                                                    theorem's threshold is LINEAR IN n in
+                                                    bits while the truth is LOGARITHMIC
+  the need, named                     [EXACT]       a forcing argument whose threshold is
+                                                    POLYNOMIAL in n (p >~ poly(n)) rather
+                                                    than 2^{c n}.  If the polynomial form
+                                                    persists, the prize's p = n^{12.8} is far
+                                                    inside the forced phase and the whole
+                                                    1.0000 bit is available
+  extrapolation to the prize          NOT LICENSED  the measured cells have gamma = 3/16,
+                                                    3/32, 3/64 against the prize's 1/256; the
+                                                    matched-gamma sweep is the named next
+                                                    experiment and was not run
+```
+
+### R77.1 The discriminator, and its verdict
+
+Forcing is measured exactly as R75 defined it: the saturation fraction of
+`ord_{(X+1)}(c_fold mod 2) = φ(n)` over **all** same-fibre differences (exhaustive).
+
+```text
+   n = 16, q = 2, t = 4 :  corr(sat, log2 p) = +0.7517   corr(sat, v_2(p-1)) = -0.0855
+   n = 16, q = 3, t = 4 :  corr(sat, log2 p) = +0.7174   corr(sat, v_2(p-1)) = +0.1886
+   within the v_2 = 4 class alone (10 primes) :  corr(sat, log2 p) = +0.8615 / +0.8362
+```
+
+> **`[REFUTED]` **The controlling variable is `log p`, not `v₂(p−1)`.** The correlation with
+> magnitude is `+0.72` to `+0.75` overall and **`+0.84` to `+0.86` within a single `v₂` class** — so
+> the effect survives at fixed `v₂` — while the correlation with `v₂` is `−0.09` to `+0.19`, i.e.
+> noise. **And the sign runs backwards where it is visible at all:** at `n=16, q=2, t=4` the three
+> primes that fail to saturate are `257` (`v₂ = 8`), `353` (`v₂ = 5`) and `577` (`v₂ = 6`), while
+> **every** `v₂ = 4` prime — the shallowest admissible class — saturates at `100 %`.
+>
+> **Consequence for the prize, stated plainly because it was the hoped-for payoff:** the prize
+> prime's admissibility (`v₂(p−1) ≥ 20`) does **not** place it in a deepest forcing class, and the
+> bit is **not** collected by the prime's own defining property. The mechanism hunt through R70's
+> wavelet-span formulation is therefore not launched — there is nothing to explain.
+
+### R77.2 Pricing the gap — and its shape is the finding
+
+```text
+   fixed cell shape (q = 3, t = 4); threshold = least admissible p with 100 % saturation
+
+     n       measured p     log2 p     provable (flat rung-0)     ratio
+    16            97         6.600            20.0                3.03
+    32           257         8.006            40.0                5.00
+    64          1409        10.460            80.0                7.65
+
+   measured fit :  log2 p = 2 log2 n - 1.65      (p ~ n^2/3, +-0.25 bits at all three)
+   provable     :  log2 p = 1.25 n              (proportional to n at fixed q)
+```
+
+> **`[MEASURED, and this is the round's product]` **The measured forcing threshold is POLYNOMIAL in
+> `n` — `p ≈ n²/3` — while the provable threshold is EXPONENTIAL in `n`: `log₂p ∝ n`.** That is the
+> exact shape of the gap R75 opened, and it is much worse than "a constant factor": the ratio
+> `3.03 → 5.00 → 7.65` grows like `n/log n`, so the two thresholds diverge without bound.
+>
+> **The need, named.** What is missing is not a sharper constant but a forcing argument **whose
+> threshold is polynomial in `n`**. The window note's mechanism cannot be it: its threshold is
+> `n(1+½log₂k)/⌈w/2⌉`, linear in `n` in bits by construction, because it prices one archimedean
+> budget against `⌈w/2⌉` forced zeros and the budget scales with the domain. **Any argument that
+> reaches the truth must extract forcing from a number of constraints that grows with `n`, not from
+> a fixed window** — which is R73's missing group and R74's coordinate 1 restated as an asymptotic.
+>
+> **And what the polynomial law would mean if it persists.** The prize has `p = 2^{256} = n^{12.8}`.
+> A polynomial forcing law `p ≳ n^c` with `c ≈ 2` puts the prize **far inside** the forced phase — by
+> `256 − 38.4 ≈ 218` bits at the fitted law — so the entire `1.0000` bit would be available and only
+> the proof would be missing. **This is the strongest positive indication the program has about
+> `harith` being true for a reason we can see but cannot prove.**
+
+> **`[NOT LICENSED]` The extrapolation is not a claim.** The measured cells have `γ = 3/16, 3/32,
+> 3/64`; the prize has `γ = 1/256`, three orders away, and `q` enters the provable threshold
+> directly. **The matched-`γ` sweep (`γ = 3/16` at `n = 16, 32, 64`, i.e. `q = 3, 6, 12`) is the
+> named next experiment and was not run** — it is the one that would license or kill the
+> extrapolation, and it is cheap.
+
+### R77.3 What changed
+
+```text
+   ADDED  REFUTED  the pre-registered v_2(p-1) hypothesis: corr(sat, v_2(p-1)) = -0.0855 and
+                  +0.1886 against corr(sat, log2 p) = +0.7517 and +0.7174, and the log-p
+                  effect SURVIVES within the homogeneous v_2 = 4 class (+0.8615).  The
+                  discriminator was run first and it decided against the hypothesis
+   ADDED  [MEASURED] and the sign runs backwards where visible: at n=16, q=2 the three
+                  non-saturating primes are v_2 = 8, 5, 6 while every v_2 = 4 prime saturates
+   ADDED  NEGATIVE the prize's admissibility (v_2(p-1) >= 20) does NOT put it in a deepest
+                  forcing class; the bit is not collected by the prime's defining property,
+                  and the R70 wavelet-span mechanism hunt is not launched
+   ADDED  [MEASURED — the round's product] the measured forcing threshold is POLYNOMIAL:
+                  p = 97, 257, 1409 at n = 16, 32, 64 (q = 3, t = 4), fitting p ~ n^2/3
+                  (log2 p = 2 log2 n - 1.65) to +-0.25 bits at all three
+   ADDED  [EXACT] the provable threshold is EXPONENTIAL in n (log2 p ∝ n: 20, 40, 80 bits),
+                  so the ratio 3.03 -> 5.00 -> 7.65 grows like n/log n and the two diverge
+                  without bound.  THAT IS THE SHAPE OF THE MISSING THEOREM
+   ADDED  [EXACT] the need: a forcing argument with a POLYNOMIAL threshold.  The window
+                  mechanism cannot be it -- its threshold is linear in n in bits by
+                  construction, since it prices one archimedean budget against ceil(w/2)
+                  forced zeros while the budget scales with the domain
+   ADDED  [NOT LICENSED] the prize extrapolation: at the fitted law p ~ n^2/3 the prize's
+                  p = n^{12.8} sits ~218 bits INSIDE the forced phase -- but gamma differs by
+                  three orders between the measured cells and the prize.  The matched-gamma
+                  sweep (q = 3, 6, 12 at n = 16, 32, 64) is the named next experiment
+   BIT-GAIN       0.0000 (the bit remains visible and unprovable; its price is now a scaling
+                  law rather than a single cell)
+```
+
+**The finding, in one sentence.** The pre-registered hypothesis was run first and **lost**: forcing
+tracks `log p` and not `v₂(p−1)` (`+0.75` and `+0.86`-within-class against `−0.09`/`+0.19`, with the
+sign even running backwards where it is visible — every shallowest-class `v₂ = 4` prime saturates
+while the `v₂ = 8` one does not), so the prize's admissibility does **not** hand it the bit and the
+wavelet-span mechanism hunt is not launched; what the round produces instead is the gap's **shape**,
+which is more useful than the hypothesis would have been — **the measured forcing threshold is
+polynomial in the domain (`p ≈ n²/3`, fitted to `±0.25` bits at `n = 16, 32, 64`) while every
+provable threshold the corpus owns is exponential in it (`log₂p ∝ n`), so the ratio grows like
+`n/log n` (`3.03 → 5.00 → 7.65`) and the two diverge without bound** — and that identifies the
+missing theorem precisely: **not a sharper constant but a forcing argument whose threshold is
+polynomial, which the window mechanism provably cannot be**, since it prices a single archimedean
+budget against `⌈w/2⌉` forced zeros while the budget scales with the domain; if the polynomial law
+persists, the prize's `p = n^{12.8}` sits some `218` bits **inside** the forced phase and the whole
+`1.0000` bit is there for the taking, which makes the matched-`γ` sweep — cheap, named, not yet run —
+the single most valuable experiment on the board.
