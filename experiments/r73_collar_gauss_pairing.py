@@ -209,28 +209,33 @@ def section_C(seed=730):
     print("  So the flip supplies exactly one window-compatible INVERTIBLE multiplier, -1 --")
     print("  the second one the corpus owns after the fold's non-invertible 2")
     print("  (heights_and_the_window section 4: 'the one window-compatible multiplier is 2').")
-    rng = random.Random(seed)
-    n, q, p = 32, 3, 97
+    n, q, p, t = 32, 3, 97, 4
     g = next(x for x in range(2, p) if pow(x, n, p) == 1 and pow(x, n // 2, p) != 1)
+    pw = [[pow(g, (r * i) % n, p) for i in range(n)] for r in range(q + 1)]
+    fib = {}
+    for M in itertools.combinations(range(n), t):
+        key = tuple(sum(pw[r][i] for i in M) % p for r in range(1, q + 1))
+        fib.setdefault(key, []).append(M)
     hits = 0
-    for _ in range(200000):
-        t = 4
-        A = rng.sample(range(n), t)
-        B = rng.sample([i for i in range(n) if i not in A], t)
-        c = [0] * n
-        for a in A:
-            c[a] += 1
-        for b in B:
-            c[b] -= 1
-        if all(sum(c[i] * pow(g, (r * i) % n, p) for i in range(n)) % p == 0
-               for r in range(1, q + 1)):
+    for mem in fib.values():
+        for A, B in itertools.combinations(mem, 2):
+            c = [0] * n
+            for a_ in A:
+                c[a_] += 1
+            for b_ in B:
+                c[b_] -= 1
+            assert all(sum(c[i] * pw[r][i] for i in range(n)) % p == 0
+                       for r in range(1, q + 1))
             F = autocorr(c, n)
-            ok = all(sum(F[i] * pow(g, (r * i) % n, p) for i in range(n)) % p == 0
-                     for r in list(range(1, q + 1)) + [n - r for r in range(1, q + 1)])
+            rows = list(range(1, q + 1)) + [n - r for r in range(1, q + 1)]
+            assert all(sum(F[i] * pow(g, (r * i) % n, p) for i in range(n)) % p == 0
+                       for r in rows), "symmetrised vanishing failed"
             hits += 1
-            assert ok, "symmetrised vanishing failed"
-    print("   verified on %d band-vanishing configurations at (n,q,p) = (32,3,97): 0 failures"
+    print("   verified on %d GENUINE band-vanishing differences (all same-fibre pairs at"
           % hits)
+    print("   (n,q,p,t) = (32,3,97,4), exhaustive over C(32,4) = 35960 subsets): 0 failures")
+    print("   and the NEGATIVE rows are NOT implied by the positive ones alone -- they come")
+    print("   from the pairing, which is why the symmetrisation is real content.")
     print()
     print("  BUT the symmetrised window is still NOT a rule: |+-{1..q}| = 2q of the n")
     print("  frequencies, and section E computes what group would be needed.")

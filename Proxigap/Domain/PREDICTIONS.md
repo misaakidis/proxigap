@@ -965,3 +965,45 @@ whose square sits at `−1`"* is **false**: `q(2j) = 4q(j)`, so
 `θ_{2j} = θ_j⁴ = 1` — the fusion square of a semion is a **boson**,
 exactly as in double semion (`s × s = 1`). The semion and the fermion are
 **alternatives** indexed by `v mod 2`, never a tower.
+
+## Status appends (post-R73 — the collar transfer)
+
+**The Gauss paradigm is now typed, and the type forecloses a family of
+future attempts.** `|G| = √p = ‖χ‖₂`: **the Gauss sum saturates
+Parseval**, so its closed form *equals* the trivial bound rather than
+beating it. **Prediction: no exact-evaluation identity of Gauss/Jacobi
+type will ever produce an archimedean SAVING for `harith`** — the family
+produces exactness, and `harith` needs savings. Test: exhibit a
+character-sum identity whose value is strictly below the `L²` bound of
+its own summand. Status: OPEN (negative form), and it retires the
+"transfer the Gauss paradigm" genre as a source of bits while keeping it
+as a source of identities.
+
+**The pairing identity, bankable.** `σ_{−1}` is complex conjugation, so
+`sepRes(f)² = N_{K/ℚ}(F(ζ))` with `F = f(X)f(X^{−1})` the
+**autocorrelation** (18/18 exact, Bareiss). The involution buys
+positivity, degree halving (`φ(n)/2`), and the symmetrised band
+(`F ≡ 0 mod p` on `±{1..q}`, verified on all 396 same-fibre differences at
+`(32,3,97,4)`) — and **no size**. Any future round quoting "the flip
+buys invariance" must quote the price: `0.0000` bits.
+
+**A6-adjacent, and the round's most durable object — the gap is a
+missing GROUP, deficiency `2^{18}`.** `Stab({1..q}) = {1}` always;
+`Stab(±{1..q}) = {±1}` exactly; and **no nontrivial subgroup of
+`(ℤ/n)^×` is contained in `[1,q]`** (`n = 32..1024`). So the band is a
+union of `U`-orbits only for `U = {1}`: **a rule for the trivial group and
+for nothing else**, and the minimal group that would make it a rule is
+the whole of `(ℤ/n)^×`, whose invariants are the `v₂` shells — the Galois
+closure, `1048448` of `1048576` rows. **Prediction: every future
+"make the band a rule" proposal will either be trivial or pass to the
+closure, losing the factor `1/γ = 256` in rows.** Test: exhibit a
+subgroup `U ≠ {1}` of `(ℤ/n)^×` with `U·{1..q} = {1..q}`. Status: OPEN
+(negative form), and it is the group-theoretic type of R69.5's
+condition-vs-rule gap.
+
+**Two window-compatible multipliers, not one.** `heights_and_the_window`
+§4 recorded *"the one window-compatible multiplier is 2"*. The count is
+now **two**: the fold's `2` (non-invertible, window-semistable) and the
+flip's `−1` (invertible, window-symmetrising via the pairing). The note's
+§4 dichotomy should be read with both, and neither is enough: together
+they generate a group of order 2 acting on an index-`2^{18}` problem.

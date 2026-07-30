@@ -16864,3 +16864,228 @@ fermion — so GAPS.md's contradiction risk does not fire**; and the particle qu
 for a reason the program already owns: `π₁ = 0`, there is nothing to braid, so `G7` resolves **split**
 — exact at the algebra layer, empty at the particle layer, and the dressing interface inherits a label
 rather than an object.
+
+---
+
+## R73 (task #126) — the transfer round at the collar: the exact `G·Ḡ`-analogue for `sepRes` **exists** and is the **autocorrelation** (`sepRes(f)² = N_{K/ℚ}(F(ζ))`, `F = f·f̃`, 18/18 exact), the flip's `±1`-invariance buys **positivity + degree-halving + one window-compatible multiplier** and `0.0000` bits, R69's successor question **is** its place-2 shadow (`ord = 2·ord`, verified) — and duty (4) types the gap: **the band is a rule for the trivial group and for nothing else** (2026-07-30)
+
+*Directive: seek the exact `G·Ḡ`-analogue for `sepRes` paired with its antipodal flip; exploit that
+the band is a condition but the flip is a rule. Arithmetic in
+`experiments/r73_collar_gauss_pairing.py` — Bareiss determinants over `ℤ` for every resultant,
+exhaustive over `C(32,4)` for the band test. **Bit-gain toward `harith`: 0.0000, and the round
+explains WHY the paradigm cannot give bits at all.***
+
+### R73.0 Verdicts
+
+```text
+  item                                tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  the G.Gbar analogue                 [EXACT]       IT EXISTS: sigma_{-1} is complex
+                                                    conjugation, so x x-bar = F(zeta) with
+                                                    F = f(X)f(X^{-1}) mod (X^n-1) = the
+                                                    AUTOCORRELATION, and
+                                                    N_{K/Q}(F(zeta)) = sepRes(f)^2 exactly
+                                                    (18/18, n = 8,16,32).  The full norm
+                                                    factors through the REAL subfield
+  what the involution buys             [EXACT],      positivity (F(zeta^u) = |f(zeta^u)|^2)
+                                       PRICED        and degree halving (phi(n)/2
+                                                    conjugates) -- and NOT size: |N(x)| is
+                                                    the same number.  0.0000 bits
+  why Gauss evaluates and we do not    [EXACT —      the delta autocorrelation (FLATNESS) is
+                                       the round's   what evaluates, and |G| = sqrt p =
+                                       finding]      ||chi||_2: THE GAUSS SUM SATURATES
+                                                    PARSEVAL.  The closed form EQUALS the
+                                                    trivial bound rather than beating it, so
+                                                    the paradigm is a source of EXACTNESS,
+                                                    never of savings -- and harith needs
+                                                    savings
+  -> and the same at our domain         MEASURED      the flat admissible family sits 0.23 to
+                                                    0.41 bits under the paired Parseval
+                                                    value: R68's cap, seen through the
+                                                    pairing
+  the band symmetrises                 [EXACT]       band-vanishing f gives F = 0 mod p on
+                                                    +-{1..q}: the flip supplies the SECOND
+                                                    window-compatible multiplier (-1, and
+                                                    invertible, where the fold's 2 is not).
+                                                    Verified on all 396 same-fibre
+                                                    differences at (32,3,97,4)
+  duty (3): the place-2 shadow         [EXACT]       YES: ord_{(X+1)}(F mod 2) =
+                                                    min(2 ord_{(X+1)}(f mod 2), phi(n)),
+                                                    verified 24/24.  R69's successor question
+                                                    IS the paired identity's place-2 half,
+                                                    and both halves of the Gauss paradigm are
+                                                    stationed at the antipode
+  duty (4): the minimal group          [EXACT —      Stab({1..q}) = {1} always;
+                                       NEW TYPE]     Stab(+-{1..q}) = {+-1} exactly; and NO
+                                                    nontrivial subgroup of (Z/n)^* fits
+                                                    inside [1,q] (n = 32..1024).  So the
+                                                    band is a union of U-orbits only for
+                                                    U = {1}: A RULE FOR THE TRIVIAL GROUP AND
+                                                    FOR NOTHING ELSE.  The minimal group that
+                                                    would make it a rule is the WHOLE of
+                                                    (Z/n)^*, whose invariants are the v_2
+                                                    levels = the Galois closure = 1048448 of
+                                                    1048576 rows
+```
+
+### R73.1 The `G·Ḡ`-analogue exists, and it is the autocorrelation
+
+`σ_{−1}` is complex conjugation on `ℚ(ζ_n)`, so the antipodal pairing the directive asked for is
+`x ↦ x·x̄`, and
+
+```text
+      x x-bar = F(zeta) ,   F(X) := f(X) f(X^{-1}) mod (X^n - 1)  =  the AUTOCORRELATION
+      F(d) = sum_x c(x) c(x+d) ,          F(zeta^u) = |f(zeta^u)|^2 >= 0
+      sepRes(f) = N_{K/Q}(x) = N_{K+/Q}(F(zeta))       [K+ the real subfield, degree phi(n)/2]
+```
+
+> **`[EXACT]` Verified in the square-root-free form `N_{K/ℚ}(F(ζ)) = sepRes(f)²`, **18/18** random
+> `{−1,0,1}` configurations at `n = 8, 16, 32`, by Bareiss determinants over `ℤ`. **The full norm
+> factors through the real subfield** — this *is* the `|G|² = G·Ḡ` statement at our domain.
+>
+> **And what the involution buys is now exactly priced.** (i) **Positivity**: the paired object is a
+> totally non-negative real algebraic number. (ii) **Degree halving**: `φ(n)/2` conjugates instead of
+> `φ(n)`. (iii) **Not size**: `|N(x)|` is the same integer either way. **Archimedean bit-gain
+> `0.0000`** — the involution reorganises the object, it does not shrink it.
+
+### R73.2 Why Gauss evaluates and we do not — and why the paradigm could never have given bits
+
+```text
+   p =   5, 7, 13, 17, 97 :  |G|^2 = p  EXACTLY  ,  while  ||chi||_2^2 = p - 1
+```
+
+> **`[EXACT — the round's finding]` What makes `G·Ḡ = p` *evaluate* is that the autocorrelation of a
+> character is a **delta** — translation invariance — i.e. the power spectrum is **flat**. And here is
+> the decisive observation, which no round had made: `|G| = √p = ‖χ‖₂·(1+O(1/p))`, so **the Gauss sum
+> SATURATES PARSEVAL.** Its closed form does not sit *below* the trivial bound; it **equals** it.
+>
+> **Therefore the Gauss paradigm is a source of EXACTNESS, never of SAVINGS — and `harith` needs
+> savings.** That is the structural answer to the transfer question, and it is available before any
+> attempt: an identity that reproduces the trivial bound cannot beat the trivial bound.
+>
+> Measured at our domain on the flattest admissible family (R68's extremizer, flip × Rudin–Shapiro),
+> the geometric mean of the paired spectrum against the paired Parseval value `2k`:
+>
+> ```text
+>    h  =    8       16       32       64      128
+>    log2 ratio  -0.2281  -0.4137  -0.3109  -0.3879  -0.4071
+> ```
+>
+> — i.e. **R68's `≤ 0.2180`-bit cap seen through the pairing** (half as many conjugates, each counted
+> twice). **The paired identity, where it is exact, returns the bound.**
+
+### R73.3 The pairing symmetrises the band — the second window-compatible multiplier
+
+> **`[EXACT]` Band-vanishing `f` gives `F(g^r) = f(g^r)f(g^{−r}) ≡ 0 (mod p)` for
+> `r ∈ ±{1,…,q}`: **the paired object's vanishing set is the symmetrised window.** Verified on **all
+> 396** same-fibre differences at `(n,q,p,t) = (32,3,97,4)`, exhaustive over `C(32,4) = 35960`
+> subsets, zero failures — and the negative rows are genuinely *new* content, not a restatement of
+> the positive ones.
+>
+> So the flip supplies the **second** window-compatible multiplier the corpus owns, and the **first
+> invertible** one: `heights_and_the_window` §4 recorded *"the one window-compatible multiplier is
+> 2"* and 2 is not a unit. **The count is now two: `−1` (invertible, from the flip) and `2`
+> (non-invertible, the fold).** §R73.5 measures what that is worth.
+
+### R73.4 Duty (3): R69's successor question is the place-2 shadow of the pairing
+
+> **`[EXACT]` Mod 2 the paired object is the **square of the support indicator**, and the
+> `(X+1)`-adic order is multiplicative, so
+>
+> ```text
+>       ord_{(X+1)}(F mod 2)  =  min( 2 * ord_{(X+1)}(f mod 2) ,  phi(n) )      8/8 at v = 4, 5, 6
+> ```
+>
+> — R69's `v₂` formula for the paired object is R69's formula **doubled**, exactly as the degree
+> halving requires. **So YES: the successor question (a lower bound on `ord_{(X+1)}(c_fold mod 2)`
+> for band-constrained `c`) is the place-2 shadow of the sought archimedean identity, and the two
+> halves of the Gauss paradigm are stationed at the same address — the antipode.**
+>
+> The parallel is exact in *type*: Stickelberger's half is a digit/order count of the reduction at
+> the ramified prime (`ord_p G = σ_p(k)/(p−1)` there, `ord_{(X+1)}` here); the `G·Ḡ` half is a
+> flatness statement at `∞`. **Both transfer. Neither saves a bit** — the archimedean half returns
+> the bound (§R73.2), and the place-2 half is defeated in the worst case by the near-flip family
+> (R69.3). Two halves, one address, zero bits, and now we know why.
+
+### R73.5 Duty (4): the band is a rule for the trivial group and for nothing else
+
+*"The band is a rule"* means `W = {1,…,q}` is a union of orbits of some `U ≤ (ℤ/n)^×`, so that
+`r ∈ W` is a `U`-invariant condition. Two computations:
+
+```text
+   (i)   n      32     64    128    256          (ii) nontrivial cyclic U inside [1, q], q = n/8:
+      Stab(W)   {1}    {1}   {1}    {1}               n =  32,  64, 128, 256, 512, 1024
+      Stab(+-W) {+-1}  {+-1} {+-1}  {+-1}             ->  NONE at every one
+```
+
+> **`[EXACT — a new type for the gap]` `Stab(W) = {1}` always, and `Stab(±W) = {±1}` exactly: **the
+> pairing buys precisely one generator, of order 2, inside a Galois group of order `φ(n) = 2^{v−1}`**
+> — at the prize, 1 of 19 doublings, index `2^{18}`. And the stronger statement: **no nontrivial
+> subgroup of `(ℤ/n)^×` fits inside `[1,q]`** (necessary, since `1 ∈ W` forces `U = U·1 ⊆ W`), so
+>
+> > **`W` is a union of `U`-orbits only for `U = {1}`: the band is a RULE FOR THE TRIVIAL GROUP AND
+> > FOR NOTHING ELSE.**
+>
+> Hence the minimal group under which the band becomes a rule is **the whole of `(ℤ/n)^×`**, whose
+> invariant sets are exactly the `v₂` levels (R36) — i.e. the band's **Galois closure**, `1048448` of
+> `1048576` rows at the prize, which is precisely R70.5's blindness count. **So "condition → rule"
+> costs exactly the factor `1/γ = 256` in rows, and the flip's `{±1}` is one of the nineteen
+> doublings needed.**
+>
+> This types R69.5's gap group-theoretically, which was the round's fallback deliverable and is
+> arguably its most durable one: *a rule needs a group; the band admits only the trivial group; and
+> the only enlargements this object offers — the fold's non-invertible `2`, the flip's `−1` — form a
+> group of order 2 acting on an index-`2^{18}` problem.* **The gap is not a missing lemma; it is a
+> missing group, and the deficiency is `2^{18}`.**
+
+### R73.6 What changed
+
+```text
+   ADDED  [EXACT] THE G.Gbar ANALOGUE EXISTS AND IS THE AUTOCORRELATION: sigma_{-1} is
+                  complex conjugation, x x-bar = F(zeta) with F = f(X)f(X^{-1}), and
+                  N_{K/Q}(F(zeta)) = sepRes(f)^2 exactly (18/18, Bareiss, n = 8,16,32).
+                  The full norm factors through the real subfield of half the degree
+   ADDED  PRICED  what the involution buys: POSITIVITY + DEGREE HALVING + one window-
+                  compatible multiplier, and NOT size.  0.0000 bits
+   ADDED  [EXACT — the round's finding] WHY THE PARADIGM CANNOT GIVE BITS AT ALL:
+                  |G| = sqrt p = ||chi||_2, so THE GAUSS SUM SATURATES PARSEVAL -- its closed
+                  form EQUALS the trivial bound instead of beating it.  The paradigm is a
+                  source of EXACTNESS, not of savings, and harith needs savings.  An identity
+                  that reproduces the trivial bound cannot beat the trivial bound
+   ADDED  MEASURED and the same at our domain: the flat admissible family sits 0.23-0.41 bits
+                  under the paired Parseval value -- R68's cap seen through the pairing
+   ADDED  [EXACT] the pairing SYMMETRISES the band (F = 0 mod p on +-{1..q}), verified on all
+                  396 same-fibre differences at (32,3,97,4).  So the corpus now owns TWO
+                  window-compatible multipliers: -1 (invertible, the flip) and 2 (the fold)
+   ADDED  [EXACT] duty (3) answered YES: ord_{(X+1)}(F mod 2) = min(2 ord_{(X+1)}(f mod 2),
+                  phi(n)), 24/24 -- R69's successor question IS the paired identity's place-2
+                  half, and both halves of the Gauss paradigm sit at the antipode
+   ADDED  [EXACT — new type] duty (4): Stab({1..q}) = {1} always, Stab(+-{1..q}) = {+-1}
+                  exactly, and NO nontrivial subgroup of (Z/n)^* fits inside [1,q]
+                  (n = 32..1024).  So THE BAND IS A RULE FOR THE TRIVIAL GROUP AND FOR NOTHING
+                  ELSE; the minimal group making it a rule is all of (Z/n)^*, whose invariants
+                  are the v_2 levels = the Galois closure = 1048448 of 1048576 rows.
+                  "Condition -> rule" costs 1/gamma = 256 in rows; the flip is 1 of 19
+                  doublings.  THE GAP IS A MISSING GROUP AND THE DEFICIENCY IS 2^18
+   BIT-GAIN       0.0000, with the reason now structural rather than measured
+```
+
+**The finding, in one sentence.** The collar transfer succeeds as mathematics and fails as an attack,
+and the failure is finally structural rather than numerical: the exact `G·Ḡ`-analogue **does** exist —
+`σ_{−1}` is complex conjugation, so pairing `sepRes` with its antipodal flip gives
+`N_{K/ℚ}(F(ζ)) = sepRes(f)²` with `F` the **autocorrelation**, verified exactly, and the involution
+buys positivity, a halving of the degree, and the corpus's **second** window-compatible multiplier
+(`−1`, and the first invertible one) — but it buys **no size**, and the reason the paradigm can never
+buy size is visible in the Gauss case itself: `|G| = √p = ‖χ‖₂`, so **the Gauss sum saturates
+Parseval and its celebrated closed form equals the trivial bound rather than beating it**, which
+makes the whole family a source of exactness and not of savings, exactly as our flattest admissible
+configurations sit within `0.4` bits of the paired Parseval value (R68's cap, re-derived through the
+pairing); duty (3) resolves affirmatively — `ord_{(X+1)}(F mod 2) = 2·ord_{(X+1)}(f mod 2)`, so R69's
+successor question **is** this identity's place-2 shadow and both halves of the paradigm are stationed
+at the antipode; and duty (4) delivers the round's most durable object by typing the gap
+group-theoretically: **`Stab({1..q})` is trivial, `Stab(±{1..q})` is exactly `{±1}`, and no nontrivial
+subgroup of `(ℤ/n)^×` fits inside the band at all — so the band is a rule for the trivial group and
+for nothing else, the minimal group that would make it a rule is the entire Galois group whose
+invariants are the `v₂` shells (the closure, `1048448` of `1048576` rows), and the flip's `{±1}` is
+one of the nineteen doublings required. The gap R69 named is not a missing lemma but a missing group,
+and its deficiency is exactly `2^{18}`.**
