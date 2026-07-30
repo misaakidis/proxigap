@@ -19234,3 +19234,223 @@ would genuinely detect flatness (nontrivial flat line bundles have vanishing coh
 **does no work at the finite prize**, where the vanishing is free orthogonality; and throughout, the
 parabolic identification is **rate-independent** (a property of `G_m`, not of R76's chosen tuning)
 and **consistent with R56**, whose p-adic Teichmüller kill R81 reaffirms rather than revisits.
+
+---
+
+## R85 (task #141) — the elegant proof route: second moment organized by replica overlap [STUB, in progress] (2026-07-30)
+
+*The synthesis: whether R14 (replica overlap / λ=0 disconnected saddle), R69 (place-2 valuation +
+product formula), R73 (autocorrelation), R75/R79 (place-2 forcing, polynomial threshold), R83, R84
+(near-flips typical = R13 annealed; target = second-moment concentration = mode 12) compose into a
+non-circular proof of harith. Strategy: harith ⟺ E[N²] dominated by the overlap-0 saddle ⟺
+off-diagonal terms summable ⟺ near-flip count polynomial (CAT0), archimedean input per-term via the
+product formula (R69). DUTY 5, the one that matters: is this non-circular, or does "the expansion
+converges" secretly require the concentration being proven? Priced by "non-circular path to
+concentration." Reference (small-subgraph conditioning, Robinson–Wormald/Janson) fetched first.
+Verdict below.*
+
+### R85.0 Verdict — the route is CIRCULAR (and partly inverted); mode 12 is the FIXED POINT of second-moment attacks
+
+```text
+  duty / link                        tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  duty 5 (the one that matters):      CIRCULAR      the route requires as INPUT the
+   is the route non-circular?                       concentration it aims to prove, in four
+                                                    independent ways -- three of them
+                                                    consequences of R74/R79/R84
+  the central identification          INVERTED      "harith <=> E[N^2] ~ E[N]^2
+   (harith <=> E[N^2] ~ E[N]^2)                     (concentration)" is BACKWARDS: at the
+                                                    elimination threshold N = 0 while
+                                                    E[N] = annealed = 327, 73, 43 (three
+                                                    cells) >> 1, so harith lives in the
+                                                    CONDENSATION regime E[N^2] >> E[N]^2.
+                                                    Concentration would prove sporadics
+                                                    EXIST, i.e. harith FALSE
+  candidate A (2nd moment / replica)  the WRONG     Paley-Zygmund / small-subgraph
+                                      DIRECTION     conditioning prove N > 0 (existence);
+                                                    harith needs N = 0 (non-existence).
+                                                    The top tool is aimed opposite to the
+                                                    target
+  small-subgraph conditioning         PRECONDITION  the method (Robinson-Wormald, verbatim)
+   (the "rigorous completion")        FAILS         needs the variance induced by a SMALL
+                                                    controlled family with a KNOWN
+                                                    independent-Poisson law; R84 showed the
+                                                    overlap-1 corrections (near-flips) are
+                                                    the BULK (typical, ~ full first moment),
+                                                    not a small family -- no small structure
+                                                    to condition on
+  "convergence <=> polynomial count"  PREMISE       R84: the near-flip count IS the R13
+                                      FALSE         annealed count, EXPONENTIAL at the prize
+                                                    (2/gamma bits), not polynomial.  The
+                                                    convergence criterion evaluates to
+                                                    "diverges" at the prize
+  the ensemble-to-instance step       CIRCULAR      the prize is a FIXED instance with no
+                                                    randomness; the only ensemble is the
+                                                    annealed/pseudorandom one, and
+                                                    transferring its result to the instance
+                                                    IS the pseudorandomness (R74, MEASURED
+                                                    not proven) = the concentration
+  candidate B (product formula)        NON-CIRCULAR  the one honest, ensemble-free ingredient
+                                      but NON-      (R69 place-2 + product formula computes
+                                      REDUCING      each pair's |N| exactly) -- but summing
+                                                    the exact per-pair weights = computing
+                                                    N^2 = SOLVING harith.  The identity map
+                                                    on the problem
+  candidates C (Knuth-Bendix), D       CIRCULAR /    C's reduction order "|N| decreases per
+   (Guerra interpolation)             SAME          critical pair" IS harith restated (R83);
+                                                    D needs the overlap distribution (the
+                                                    near-flip correlation) and an ensemble
+                                                    -- same two blocks
+  THE FINDING                         [EXACT]       mode 12 is a FIXED POINT: every second-
+                                                    moment/replica/cluster-expansion attack
+                                                    collapses to assuming the concentration
+                                                    (or its condensation dual +
+                                                    pseudorandomness) it aims to prove
+```
+
+### R85.1 The central identification is inverted — harith lives in condensation, not concentration
+
+The DEEP brief's chain: `harith ⟺ E[N²] ≈ E[N]² ⟺ the overlap-0 saddle dominates ⟺ concentration
+(Chebyshev)`. Grounded against R84's numbers at the elimination threshold:
+
+```text
+   cell          elim p    actual N    E[N] = annealed = C(n,t)C(n-t,t) p^{-q}
+   n=16 q=1 t=4   2753        0                 327.2
+   n=32 q=2 t=4   3169        0                  73.3
+   n=32 q=3 t=4    257        0                  43.4
+```
+
+> **`[INVERTED]` At elimination the actual count is `N = 0` while the annealed `E[N] ≈ 40–330 ≫ 1`
+> — the annealed **overcounts** by these factors. So the ensemble is in the **condensation** regime
+> (`E[N²] ≫ E[N]²`: a few rare instances carry all the count), **not** concentration. The
+> brief's identification is backwards:
+>
+> ```text
+>    E[N^2] ~ E[N]^2 (concentration)  =>  N ~ E[N] > 1  =>  sporadics EXIST  =>  harith FALSE
+>    harith (N = 0, E[N] > 1)         REQUIRES  E[N^2] >> E[N]^2 (condensation) -- the opposite
+> ```
+>
+> At the prize `E[N] = 2/γ = 512` bits `≫ 1` and harith asserts `N = 0`, so **the prize must be in
+> condensation** — and a second-moment argument proving `E[N²] ≈ E[N]²` would prove sporadics
+> *exist*, i.e. **disprove** harith. The "elegant route", taken literally, is aimed at the wrong
+> target.
+
+### R85.2 Even in the right regime, the method is circular — three independent blocks
+
+> **`[the WRONG DIRECTION]` Candidate A's engine — Paley–Zygmund and small-subgraph conditioning —
+> proves `N > 0` (existence, a **lower** bound on the solution threshold). harith is `N = 0`
+> (non-existence, an **upper** bound). The top-picked tool points opposite to the goal; it is the
+> instrument for the SAT side of a CSP, and harith is the UNSAT side.
+
+> **`[PRECONDITION FAILS]` Small-subgraph conditioning (Robinson–Wormald, verbatim: *"the variance
+> can be explained … by the interaction between the numbers of some small subgraphs and the random
+> variable Y"*, with the small-structure counts *"asymptotically independent Poisson"*, proven
+> independently) requires a **small, controlled** correction family with a **known independent law**.
+> **R84 showed the overlap-1 corrections here are the near-flips, which are TYPICAL — the bulk, with
+> count ~ the full first moment `C(n,t)C(n−t,t)`, a `q`-parameter unbounded family.** There is no
+> small structure to condition on; conditioning on the bulk to prove the bulk concentrates is
+> circular, and the "known independent Poisson law" is precisely the near-flip concentration that is
+> open (R75's non-monotone `v₂`-offset histogram is a variance signal, not a Poisson proof).
+
+> **`[PREMISE FALSE]` The route's convergence criterion — *"the expansion converges ⟺ the near-flip
+> count is polynomial (CAT0-flat)"* — has a false premise at the prize: **R84 established the
+> near-flip count IS the R13 annealed count, EXPONENTIAL (`2/γ` bits) at the prize, not
+> polynomial.** The polynomial *threshold* R79 measured was a sub-annealed steepening, not a
+> polynomial *count*. So the criterion evaluates to "diverges", and demanding it converge is
+> demanding the concentration.
+
+> **`[ENSEMBLE-TO-INSTANCE CIRCULARITY, the deepest]` The prize is a **fixed** instance (fixed
+> `n, q, p`) with no randomness; `E[N²]` needs a probability space, and the only one available is the
+> annealed/pseudorandom ensemble (syndromes uniform mod `p`). Whatever the ensemble computation
+> shows, transferring it to the fixed instance requires the instance to behave like the ensemble —
+> which **is** R74's *"band-killers are archimedean-pseudorandom"*, MEASURED in three null channels
+> but **not proven**, and equivalent to the concentration itself. Every ensemble second-moment
+> argument is one inference short, and the missing step is the conclusion.
+
+### R85.3 The one non-circular ingredient does not reduce the problem
+
+> **`[NON-CIRCULAR but NON-REDUCING]` Candidate B — the product formula (`log|N(c)| = −Σ_p ord_p·log p`)
+> with `ord_2` exact (R69) — is the genuinely ensemble-free ingredient: it computes each pair's
+> archimedean weight `|N(c − c')|` by exact arithmetic, no probability space, escaping R68's Lehmer
+> inertness. **But summing the exact per-pair weights over all pairs is computing `N²` itself —
+> i.e. solving harith.** B is the identity map on the problem: it prices each term correctly and
+> provides no summation principle, because the only summation principle available is the ensemble
+> (circular) or the exact count (the problem). Candidates C (Knuth–Bendix: the reduction order
+> *"|N| decreases per critical pair"* **is** harith restated, R83) and D (Guerra interpolation: needs
+> the overlap distribution and an ensemble) hit the same two blocks.
+
+### R85.4 The finding: mode 12 is the FIXED POINT of second-moment attacks
+
+> **`[EXACT — the round's product]` The synthesis does not compose into a proof; it composes into a
+> proof of **why no second-moment attack reaches harith**. Every such attack — replica overlap,
+> small-subgraph conditioning, cluster expansion, Guerra interpolation — collapses to one of two
+> demands, both equal to the conclusion: (i) that the fixed instance behaves like the annealed
+> ensemble (pseudorandomness, R74, measured not proven), or (ii) that the correction family is small
+> with a known law (false, R84: the near-flips are the bulk). **Mode 12 is the fixed point: it is
+> exactly the place where the machinery for proving concentration requires concentration as input.**
+> This sharpens R80 (the missing archimedean input is a proof-compression device) and R74 (the
+> natural-proofs barrier): the barrier and the circularity are the same wall — the ensemble the
+> second moment needs is the pseudorandom ensemble, and asserting the instance matches it is the
+> non-natural, unprovable-from-within step. R84's target "prove the concentration" is therefore not
+> reachable by the second moment; it needs an input from OUTSIDE the ensemble — the exact global
+> evaluation R44 named, which the product formula (B) can price per-term but cannot sum.
+>
+> **The honest status: the route is broken, and the break is the most precise statement yet of why
+> mode 12 is the wall.** #139's `count/E[count]` measurement remains worth running — not as this
+> route's empirical test (the route is circular regardless of its outcome) but as a direct
+> measurement of the condensation regime R85.1 predicts: it should show `count/E[count] → 0` (the
+> annealed overcounts, condensation), confirming harith is possible and the annealed loose, without
+> proving either.
+
+### R85.5 What changed
+
+```text
+   ADDED  INVERTED the DEEP brief's "harith <=> E[N^2] ~ E[N]^2 (concentration)" is backwards:
+                  at elimination N = 0 while E[N] = annealed = 327, 73, 43 >> 1, so harith
+                  lives in the CONDENSATION regime E[N^2] >> E[N]^2.  Concentration would prove
+                  sporadics EXIST = harith FALSE
+   ADDED  WRONG DIRECTION candidate A (Paley-Zygmund / small-subgraph conditioning) proves
+                  N > 0 (existence); harith is N = 0 (non-existence) -- the tool points opposite
+   ADDED  PRECONDITION FAILS small-subgraph conditioning needs a SMALL controlled family with a
+                  known independent-Poisson law; R84's near-flips are the BULK (typical), so
+                  there is no small structure to condition on -- circular
+   ADDED  PREMISE FALSE "convergence <=> polynomial near-flip count": R84 showed the count is
+                  the annealed count, EXPONENTIAL at the prize, not polynomial
+   ADDED  CIRCULAR the ensemble-to-instance step: the fixed prize has no randomness, the only
+                  ensemble is the pseudorandom one, and the transfer IS R74's pseudorandomness
+                  (measured not proven) = the concentration
+   ADDED  NON-REDUCING candidate B (product formula + R69 place-2) is the one non-circular
+                  ingredient but its sum is N^2 = the problem; C (Knuth-Bendix order = harith
+                  restated) and D (Guerra: needs overlap distribution + ensemble) hit the same
+                  two blocks
+   ADDED  [EXACT — the finding] MODE 12 IS THE FIXED POINT of second-moment attacks: every one
+                  collapses to assuming the concentration (or its condensation dual +
+                  pseudorandomness) it aims to prove.  The barrier (R74/R80) and the circularity
+                  are the same wall; the missing input must come from OUTSIDE the ensemble
+                  (exact global evaluation, R44), which B prices per-term but cannot sum
+   ADDED  NOTED  #139's count/E[count] stays worth running as a direct measurement of the
+                  predicted condensation (count/E -> 0), but NOT as this route's test -- the
+                  route is circular regardless of its outcome
+   BIT-GAIN       0.0000, and a make-or-break synthesis that BREAKS -- honestly, and
+                  informatively (the fixed-point characterization of mode 12)
+```
+
+**The finding, in one sentence.** The elegant route is a **make-or-break synthesis that breaks**, and
+the break is worth more than a vague success: the DEEP brief's central identification is **inverted**
+— harith with `N = 0` and `E[N] = 2/γ ≫ 1` lives in the **condensation** regime `E[N²] ≫ E[N]²`
+(grounded by R84's numbers: at elimination `N = 0` while the annealed predicts `40–330`), so a
+second-moment argument proving `E[N²] ≈ E[N]²` would prove sporadics *exist* and thereby **disprove**
+harith, while the tool picked to do it (Paley–Zygmund, small-subgraph conditioning) proves `N > 0`,
+the wrong direction; and even granting the right regime the route is **circular in three independent
+ways, all traceable to results this session established** — small-subgraph conditioning needs a small
+controlled correction family but R84 showed the near-flips are the *bulk*, the "convergence ⟺
+polynomial count" criterion has a false premise because R84 showed the count is the *exponential*
+annealed count, and the ensemble-to-instance transfer that any `E[N²]` computation requires *is*
+R74's measured-not-proven pseudorandomness — so the only genuinely non-circular ingredient, the
+product formula with R69's exact place-2 valuation, does not reduce the problem because summing its
+exact per-pair weights is computing `N²` itself; **the composition of R14 + R69 + R73 + R75 + R79 +
+R83 + R84 is therefore not a proof of harith but a proof that mode 12 is the fixed point of every
+second-moment attack** — the precise place where the machinery for proving concentration requires
+concentration as input, which is R74's natural-proofs barrier and R80's proof-compression demand seen
+from the counting side, and which says the missing input must come from **outside** the ensemble (the
+exact global evaluation R44 named), a thing the product formula can price per-term but cannot sum.

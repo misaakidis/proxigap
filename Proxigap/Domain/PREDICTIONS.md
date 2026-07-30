@@ -1344,3 +1344,35 @@ spherical (`χ > 0`) leg; and curvature (fixed) cannot equal capacity
 will ever be found in the model** (the symmetry group is CAT(0)). Status:
 OPEN (negative form). R56's p-adic Teichmüller kill reaffirmed — the
 period route stays closed.
+
+## Status appends (post-R85 — the elegant second-moment route BREAKS)
+
+**The synthesis was make-or-break and it BROKE, honestly.** The elegant
+route (second moment organized by replica overlap, R14+R69+R73+R75+R79+
+R83+R84) is CIRCULAR, and partly INVERTED. The DEEP brief's
+`harith ⟺ E[N²] ≈ E[N]²` is backwards: at elimination `N = 0` while
+`E[N] = annealed = 40–330 ≫ 1`, so harith lives in the **condensation**
+regime `E[N²] ≫ E[N]²` — a second moment proving concentration would
+prove sporadics *exist*, i.e. disprove harith.
+
+**MODE 12 IS THE FIXED POINT of second-moment attacks** — the round's
+finding, and a registry item because it forecloses a class. Every such
+attack collapses to a demand equal to the conclusion: (i) the fixed
+instance behaves like the annealed ensemble (pseudorandomness, R74,
+measured not proven), or (ii) the correction family is small with a known
+law (false — R84: the near-flips are the bulk). **Prediction: no
+second-moment / replica / cluster-expansion / interpolation argument will
+prove harith without an input from OUTSIDE the ensemble** (the exact
+global evaluation R44 named). The barrier (R74/R80) and the circularity
+are the same wall. Test: any claimed second-moment proof must exhibit its
+ensemble-to-instance transfer as a non-pseudorandomness step. Status:
+OPEN (negative form), and it is the sharpest statement of why mode 12
+resists.
+
+**#139 reinterpreted.** The `count/E[count]` measurement stays worth
+running — but as a direct measurement of the predicted **condensation**
+(`count/E → 0`, the annealed loose), **not** as the elegant route's
+empirical test: the route is circular regardless of #139's outcome.
+Prediction: `count/E[count] → 0` near elimination at larger `n`
+(condensation confirmed), consistent with harith being possible and the
+annealed loose, proving neither. Status: OPEN (gated to builder/laptop).

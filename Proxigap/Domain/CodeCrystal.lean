@@ -82,6 +82,8 @@ end Annihilator
 
 /-! ## 1. The structure (Stage 1) -/
 
+section Structure
+
 variable (G : Type*) [AddCommGroup G] [Fintype G] (R : Type*) [CommRing R]
 
 /-- **The general code crystal `(G, R, H)`.**  A subgroup `H` (whose cosets are
@@ -96,7 +98,7 @@ structure CodeCrystal where
   /-- **Admissibility**: `band ∩ Hᗮ = ∅` — no band character is trivial on `H`. -/
   admissible : ∀ χ ∈ band, χ ∉ annihilator H
 
-end -- close the `variable (G) (R)` scope for the structure
+end Structure
 
 /-! ## 2. The key lemma: transforms are supported on `Hᗮ` (Stage 2) -/
 
@@ -113,12 +115,14 @@ def restrictChar (H : AddSubgroup G) (χ : AddChar G R) : AddChar H R where
     show χ ((a + b : H) : G) = χ (a : G) * χ (b : G)
     rw [AddSubgroup.coe_add, χ.map_add_eq_mul]
 
+omit [Fintype G] [IsDomain R] in
 @[simp] theorem restrictChar_apply (H : AddSubgroup G) (χ : AddChar G R) (h : H) :
     restrictChar H χ h = χ (h : G) := rfl
 
+omit [Fintype G] [IsDomain R] in
 theorem restrictChar_eq_zero_iff (H : AddSubgroup G) (χ : AddChar G R) :
     restrictChar H χ = 0 ↔ χ ∈ annihilator H := by
-  rw [AddChar.eq_one_iff]
+  rw [show (0 : AddChar H R) = 1 from AddChar.one_eq_zero.symm, AddChar.eq_one_iff]
   constructor
   · intro h x hx; exact h ⟨x, hx⟩
   · intro h x; exact h (x : G) x.2
@@ -131,11 +135,15 @@ program. -/
 theorem subgroup_char_sum (H : AddSubgroup G) (χ : AddChar G R) [Fintype H]
     [Decidable (χ ∈ annihilator H)] :
     ∑ h : H, χ (h : G) = if χ ∈ annihilator H then (Fintype.card H : R) else 0 := by
-  classical
-  have h := AddChar.sum_eq_ite (restrictChar H χ)
-  simp only [restrictChar_apply] at h
-  rw [h, restrictChar_eq_zero_iff]
-  congr 1
+  by_cases hann : χ ∈ annihilator H
+  · rw [if_pos hann]
+    have h1 : ∀ h : H, χ (h : G) = 1 := fun h => hann (h : G) h.2
+    simp only [h1, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_one]
+  · rw [if_neg hann]
+    have hne : restrictChar H χ ≠ 0 := fun h => hann ((restrictChar_eq_zero_iff H χ).mp h)
+    have h := AddChar.sum_eq_ite (restrictChar H χ)
+    simp only [restrictChar_apply] at h
+    rw [h, if_neg hne]
 
 /-- **The coset-indicator transform**, `Σ_{x ∈ g+H} χ(x)`: the crystal atom `g+H`
 read by the character `χ`. -/
