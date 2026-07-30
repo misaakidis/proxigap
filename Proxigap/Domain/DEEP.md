@@ -6103,3 +6103,57 @@ formulation precisely, and decide whether it escapes the ensemble wall
 (new) or relocates to exact-evaluation (correct-frame-only). Either
 outcome sharpens the target — the rate function is the honest name for
 what a proof computes.
+
+## Why the exceptionals gather in the highest band — the ultrametric answer (2026-07-30, user question)
+
+**The one fact that does all the work: v₂(r) is a TRIPLE invariant.**
+For a band row r, the 2-adic valuation v₂(r) is SIMULTANEOUSLY:
+- the RADIAL/shell coordinate (which band-shell r sits in),
+- the COLLISION-DEGENERACY exponent (gcd(r,n) = 2^{v₂(r)}: the map
+  i ↦ r·i mod n is 2^{v₂(r)}-to-one),
+- the GALOIS-ORBIT invariant (R36: the Galois action preserves v₂;
+  orbits ARE the v₂-level sets).
+These are not three facts that happen to align — they are one number.
+So "the highest band" (max v₂ in the band, l = 12, r = q = 2^{12}) is,
+in one breath: the deepest shell, the maximal-collision row, and a
+singleton Galois orbit (its siblings 3r, 5r,… exit the band).
+
+**Why they GATHER there — ultrametric measure concentration under the
+fold.** The fold acts on frequencies as r ↦ 2r (banked: p_r ∘ fold =
+p_{2r}) — multiplication by the uniformizer, i.e. a CONTRACTION toward
+higher v₂. In an ultrametric space a contraction does not spread
+measure, it CONCENTRATES it at the deep end: high-v₂ elements are
+2-adically SMALL (|r|₂ = 2^{−v₂(r)}), so they cluster near the
+ultrametric center (the ball around 0 is dense with them), and the fold
+sinks everything toward them. The highest band is the smallest 2-adic
+ball still meeting the band — the accumulation point the fold-flow
+reaches just before the band-width halves to nothing. **The
+exceptionals are 2-adically heavy (high v₂), and in the 2-adic metric
+heavy things sink to one place: the deepest shell.** It is the
+ultrametric analogue of sedimentation — but sharper, because the strong
+triangle inequality makes the balls NEST, so there is a single deepest
+ball and everything divisible enough lands in exactly it, not spread
+across a gradient.
+
+**Why the gathering IS the wall (the payoff).** The same three-in-one
+invariant that piles the exceptionals at the top is what makes the top
+HARD: singleton orbit ⟹ no Galois averaging (the estimate is worst
+there, R38/R84); maximal collision degeneracy ⟹ the near-flips
+concentrate there (R84); maximal multiplicity (R37: M(12) = q, the
+doubling). So the ultrametric contraction that GATHERS the exceptionals
+is identical to the concentration of DIFFICULTY — **mode 12 lives at
+shell 12 because that is where the 2-adic flow deposits every
+exceptional object, and there is nowhere deeper for them to go inside
+the band.** The wall is not at the top by accident of parameters; it is
+at the top because the top is the ultrametric sink.
+
+**The honest caveat (vs R84).** This explains the LOCATION (why the top
+shell) and the CLUSTERING (why they gather), not the COUNT — R84
+measured the near-flip count decays as p^{−q} (exponential, annealed),
+and the ultrametric-measure picture would naively suggest a geometric
+2^{−l} shell weight, which is NOT the count law. So: ultrametric
+contraction explains WHERE and WHY-clustered; the exponential COUNT is
+a separate (arithmetic, place-p) fact. The two places again — place 2
+says where they gather (the sink), place ∞/p says how many there are
+(the count). Consistent with the two-axes decomposition: the gathering
+is radial (place 2), the count is lateral (place ∞).
