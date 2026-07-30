@@ -28,6 +28,12 @@ A4. **ε-biased crystal suppression.** Interpolating (ε-biased,
     classification, no pure-branch emptiness. Source: R33's falsifiable
     prediction; banked task #62. Test: the ε-biased census (script
     pending). Status: OPEN — the theory's designed self-falsifier.
+    STATUS UPDATE (2026-07-30): **CONFIRMED** — the #62 census fired in
+    the confirming direction, monotonely and permanently: block-spike
+    sharpness 17.8 → 10.8 → 4.7 → 0.0 as ε = 0 → 0.05 → 0.10 → 0.20,
+    exactly 0 through ε = 1.0; Λ_max floors at the gas baseline by
+    ε = 0.35. Ledger: A4.CONFIRMED.EPSILON.BIAS.DISSOLVES.THE.CRYSTAL.
+    SPIKE.MONOTONELY.AND.PERMANENTLY (measurement, commit 387740f).
 
 A5. **Frenkel line = A < 1 everywhere.** sporadic_frac = 0 ⟺ annealed
     count < 1, at every instance and prime. Source: R35's resolution
