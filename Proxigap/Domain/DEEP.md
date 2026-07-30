@@ -6902,3 +6902,140 @@ means *a true-and-provable fact not reachable by methods of a bounded
 class*, **not** an incomplete domain — the two are consistent and R109
 states the domain-side positively. Banked:
 `THE.DOMAIN.IS.COMPLETE.THREE.WAYS.HARITH.IS.PROBE.FAITHFULNESS.AT.ONE.INSTANCE`.
+
+---
+
+## THE COMPRESSION BUDGET (orchestrator brainstorm, 2026-07-30, feeds R111)
+
+Written by the orchestrator per the consult-backwards law (R110's method
+note: the most useful tools for a round are the last two rounds'
+outputs). This section builds almost entirely on R108/R109/R110 and asks
+one question: **what shape can the winning proof have, given everything
+banked?** Not adjudicated — R111's job.
+
+### 0. The premise: the proof exists and the question is its length
+
+R108 banked that `harith` is provable in Robinson `Q` (Σ₁-completeness):
+the full check is `~2^1048519.5` lines (R39.5) and the escape from the
+incompleteness phenomenon is **a longer computation, not a stronger
+axiom**. R109 placed the wall at **the observer's resource cost**: the
+band is a candidate separating family, the full character set is the
+always-faithful (fully faithful) probe, and the entire difficulty is that
+the guaranteed probe is unaffordable. Put together:
+
+> **The winning proof IS a compression object**: a derivation that
+> certifies the cheap probe's faithfulness at the instance while spending
+> exponentially less than the full evaluation. Proving `harith` and
+> compressing the `Q`-proof are the same task. The question "can we prove
+> it?" is exactly the question "by how many orders can the
+> `2^1048519.5`-line check be compressed, and by what mechanisms?"
+
+This reframes the program's negative results as entries in a LEDGER: each
+banked structure is a compressor with a measurable bit-value, and the
+banked barriers say which compressor classes are capped.
+
+### 1. The ledger of banked compressors (bit-values to be audited by R111)
+
+| compressor | mechanism | bits saved (order) | status |
+|---|---|---|---|
+| Fourier/FFT | evaluation in `n log n` vs pointwise | evaluation is already cheap — the COST IS THE SEARCH, not any single evaluation | banked, spent |
+| AGL(1,ℤ/n) orbits (R106 Mackey) | quotient the search by the symmetry group | `log₂(n·φ(n)) ≈ 39` bits | banked, spent |
+| Fold filtration (R109 rank-completeness) | `v = log₂ n` levels, per-level structure | polynomial factors only | banked, spent |
+| Type ceiling (R102, D=2) | critical pairs restricted to ≤ 2 types | a constant-factor cut of the pair census | banked, spent |
+| Closed-shell duality (family A) | the easy direction by identity, zero search | infinite compression ON ITS STRATUM — the precedent | banked, the model |
+| Annealed first moment (R13/R79/R76 — R110's third family) | replaces the search by an expectation | compresses the ENSEMBLE statement fully; pays nothing at the INSTANCE | banked, capped by the ensemble-instance gap |
+
+The arithmetic that jumps out: **the symmetry entries total tens of bits
+against a deficit of ~10^6 orders.** If the audit confirms the ledger,
+quotient-by-symmetry is dead as a route — not one more group to find, but
+the wrong TYPE of compressor by six orders of magnitude of magnitude.
+
+### 2. The two compressor types and which one is left
+
+The ledger splits into two types. **Type Q (quotients):** search the same
+space modulo a group — additive savings, capped near ~40 bits. **Type E
+(evaluative identities):** don't search at all — evaluate a closed form
+(the closed-shell stratum via duality; the class number formula
+evaluating `h·R`). Type E is the only type with the right order of
+savings, and we hold a working precedent on our own problem (family A).
+
+But R97/R98's split diagnostic bites exactly here: **exact identities
+conserve totals**, and every banked identity (Parseval, the Bochner
+telescope, the R68 identity) evaluates a TOTAL over all configurations,
+while `harith` needs the count restricted to the sporadic SECTOR. So the
+missing object has a name:
+
+> **A sieving identity**: an evaluative identity for the total, plus a
+> subtraction of the closed-shell (structured) contribution, leaving an
+> exact — or entrywise-controlled — expression for the sporadic sector
+> alone. Main term = the structured family (known exactly, family A);
+> the theorem = the remainder vanishes below the threshold.
+
+This is inclusion–exclusion with the closed-shell family as the sieve
+support. It is ALSO exactly where every classical sieve loses: the error
+term. The banked constraints then act as DESIGN CONSTRAINTS on the error
+term rather than as free-floating negatives:
+
+- **R93/R106:** the error term must be ENTRYWISE-sensitive — eleven
+  rounds of spectral imports landed harmlessly and the factor-49 pair is
+  spectrally blind; a spectral bound on the remainder cannot close.
+- **R94:** the error term cannot be an archimedean ESTIMATE on the flip
+  class — the integrality floor (`GM ≥ 2` vs needed `< 2`) kills every
+  estimate there; on that class the sieve must be EXACT, not bounded.
+  (Consistent: family A already handles flips exactly. The sieve's exact
+  part must COVER the integrality-floored classes; estimates are only
+  allowed where R94's floor doesn't stand.)
+- **R110:** no convex structure and finitely many scales — the remainder
+  control cannot be a convexity/oscillation argument.
+- **R104:** the remainder lives on MIXED pairs (>99.99%) — a bound tuned
+  to the odd sector's equality case bounds the wrong set.
+
+### 3. The unification this buys
+
+If §2 is right, three of the program's central results become one
+statement: R108's "escape = a longer computation" (the proof is a
+computation-compression), R109's "wall = observer resource cost" (the
+compression target is the probe-cost gap), and R97/R98's "every open
+question needs the split" (the compression mechanism must be a sieve,
+because Type-E identities without a split only re-evaluate totals). The
+Hodge-sibling observation also slots in: both simplest strata fell to
+duality (Type E on the structured stratum); both open parts are the
+statement that the structured stratum is EVERYTHING below the threshold.
+
+### 4. Kill-tests for R111 (run these against the corpus first)
+
+1. **The category check.** Is "proof length = computation length" a
+   conflation? The `2^1048519.5` figure is the length of the *brute
+   check*; a proof can be shorter than any computation it certifies
+   (that's what proofs are). Does the compression frame survive being
+   restated as "find a short certificate for a Π₁-over-finite fact", and
+   is THAT restatement already banked (R92's decidable-but-TOWER, R99's
+   certificate-space Burnside kill)? If R99's kill already bounds
+   certificate spaces below brute force by only `2^17.5`, does it cap
+   Type E too, or only the Sayre certificate class?
+2. **The ledger audit.** Are the bit-values honest? In particular does
+   the FFT row misstate where the cost lives, and is the annealed row's
+   "capped by the ensemble-instance gap" consistent with #139 being
+   still open (if #139 lands `I(0) > 0` concentration, the annealed
+   compressor partially transfers to the instance — say exactly what
+   that would change in the table)?
+3. **The sieve-precedent check.** Inclusion–exclusion over the
+   closed-shell family: is its FIRST term literally the annealed count
+   (in which case the sieve frame subsumes R110's third family as its
+   main term — a real unification), or does the support over-count
+   (shells intersect)? One page of Möbius bookkeeping settles it.
+4. **The split-diagnostic consistency check.** R97/R98 says identities
+   never split `h·R`-type packages ANYWHERE in the surveyed literature —
+   is that evidence that sieving identities of the required kind don't
+   exist, or is our finite/cyclotomic setting on the effective side
+   (Stark's dichotomy, banked: we ARE on the `f(n)=1` Galois side) where
+   splits are precisely what descent provides? This is the frame's
+   load-bearing joint: adjudicate it explicitly.
+5. **The naming check.** Is "sieving identity" just R84's near-flip
+   counting theorem (`#{low-weight near-flips} ≤ poly(n)·p^{−c}`) plus
+   ambition? If R84 is the sieve's remainder bound on one class, say so
+   and place it in the table rather than minting a new object.
+
+If the frame survives 1–5, the frontier reorders: the sieve's main-term
+bookkeeping (test 3) is a consultation-round item, and the error term's
+entrywise control becomes the program's single named missing object.
