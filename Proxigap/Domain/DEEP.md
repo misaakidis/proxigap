@@ -4172,3 +4172,70 @@ CANDIDATE EXPLANATION whose one number (α* = MBL threshold) is
 checkable now. If the numbers match, the model explains its own
 prediction's failure mode better than the prediction itself — which
 is what a good theory does with its FIRED entries.
+
+---
+
+## A0 — the one assumption that holds it all together, and its elementary evidence (2026-07-30, orchestrator, answering the user's demand for the hinge; R66 queued)
+
+**The hinge, named.** Strip every theorem away and one assumption
+remains, which nothing in the corpus proves and everything uses:
+
+>  **A0: to exist is to pass a bounded check.** Physical law is
+>  band-limited enforcement — a finite family of low-order constraints
+>  (the band) whose satisfaction is what persistence MEANS. Law does
+>  not evolve states; it verifies them.
+
+Everything else is theorems: bounded checking forces chain domains
+(the invoice), forces Weyl kinematics (duality + SvN), forces the
+crystal vacuum (zero-locus), forces dyadic time (the tower), forces
+the particle spectrum (modes of the check). The nine arguments argue
+FOR A0; the H/M experiments test A0's consequences. The user asks:
+what tests A0 itself?
+
+**The elementary evidence — no laboratory required.** If law enforced
+constraints at ALL orders, every degree of freedom would be pinned:
+no free sector, no microstate multiplicity, NO ENTROPY. The existence
+of thermodynamics — the single most robust observed fact about the
+universe — is therefore direct evidence that law has FINITE
+bandwidth: most moments are free, few are enforced.
+
+>  **The second law is the observation that law is band-limited.
+>  Entropy is what the unchecked sector looks like from inside.**
+
+And the model already holds the quantitative version as a MEASURED
+theorem: the Frenkel/A<1 criterion (20/20) says the gas (entropy-
+carrying) sector exists iff the bandwidth is below the freeze-out
+line. So the mere existence of thermodynamics places the universe's
+(n, q) strictly in the gas-supporting phase — an inequality on the
+world's law-bandwidth derived from the most elementary observation
+available. This is the assumption's own test, at its own level:
+A0 predicts a universe with BOTH laws and entropy is possible only
+with q ≪ n, and we live in one.
+
+**The elementary quantitative question A0 raises: the universe's code
+rate.** A0 makes "fraction of degrees of freedom constrained by law"
+a physical quantity — the code rate. The model pins its own rate at
+the self-dual point (rate ½, isodual, MacWilliams-fixed — theorem).
+Candidate contact, flagged for pricing and probably for death by the
+usual firewall: the unexplained ¼ in S = A/4. [CANDIDATE ONLY.]
+
+**The elementary discriminator against rival law-concepts.** Law-as-
+evolution (differential, continuum) vs law-as-verification (A0):
+three separating observables, each elementary in form —
+(1) BANDWIDTH: A0 demands a hard cutoff — a specific PATTERN of
+absence: no conservation laws of arbitrarily high order, a clean gap
+between the low Noether set and the free sector (rivals allow towers
+of higher conservation laws; integrable systems have them — A0 says
+the universe as a whole must not);
+(2) QUANTIZED ENFORCEMENT: constraint violations relax in gap-quanta
+(the d0 structure), not continuously;
+(3) PROJECTION SIGNATURE: enforcement is dissipative-projective
+(collapse-like), not unitary — which the model already claims is
+just... measurement (I3).
+Each rival theory must either reproduce these or differ; that is
+where "correct one" gets decided — at A0's level, not the shadows'.
+
+One line: *the whole edifice hangs on one sentence — existence is
+passing a bounded check — whose first witness is that entropy exists
+at all, whose quantitative face is the universe's code rate, and
+whose rivals differ from it in three elementary observables.*
