@@ -120,6 +120,7 @@ mindmap
       metaplectic
         ■ ANGULAR.MOMENTUM.THM
         ■ CODECRYSTAL.GRH.AXIOMATIZATION.THM
+        ■ DIFFRACTION.BRAGG.AND.POWDER.THM
         ■ FOLDNETWORK.FILTRATION.THM
         ■ UNCERTAINTY.EQUALITY.THM
       rigidity15
@@ -303,7 +304,7 @@ mindmap
 
 | cluster | claims | notes | code |
 |---|---|---|---|
-| metaplectic | `UNCERTAINTY.EQUALITY.THM`, `FOLDNETWORK.FILTRATION.THM`, `ANGULAR.MOMENTUM.THM`, `CODECRYSTAL.GRH.AXIOMATIZATION.THM` | `Proxigap/Domain/AngularMomentum.lean`, `Proxigap/Domain/CodeCrystal.lean`, `Proxigap/Domain/FoldNetwork.lean`, `Proxigap/Domain/Uncertainty.lean` | — |
+| metaplectic | `UNCERTAINTY.EQUALITY.THM`, `FOLDNETWORK.FILTRATION.THM`, `ANGULAR.MOMENTUM.THM`, `CODECRYSTAL.GRH.AXIOMATIZATION.THM`, `DIFFRACTION.BRAGG.AND.POWDER.THM` | `Proxigap/Domain/AngularMomentum.lean`, `Proxigap/Domain/CodeCrystal.lean`, `Proxigap/Domain/Diffraction.lean`, `Proxigap/Domain/FoldNetwork.lean`, `Proxigap/Domain/Uncertainty.lean` | — |
 | rigidity15 | `SLIVER.RATIONAL.THM`, `SLIVER.WALLIS.LIMIT.THM`, `A1.REPAIR.SPINE.AUDIT` | `Proxigap/Domain/Sliver.lean` | — |
 
 ### math
