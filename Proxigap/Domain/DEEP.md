@@ -6670,3 +6670,106 @@ needs the exhibited map (spin structures on the discrete circle ↔ the
 cover ℤ/2n → ℤ/n: the two lifts of a configuration = the two boundary
 conditions; check whether the banked half-shift machinery IS that
 double cover), not a shared word.
+
+---
+
+## THE ASSEMBLED MODEL (2026-07-30)
+
+*Orchestrator capstone assembly, user-prompted ("so we have a complete
+model"). Status legend: [MC] machine-checked Lean; [THM] proved in a
+round; [EXH] exhibited map (witness standard passed); [SRC] sourced;
+[LENS] faithful naming, no new mechanism; [REF] refuted and fenced.
+Audit = R108.*
+
+**L0 SUBSTRATE.** A0 (existence = passing the band-limited check); the
+(G,R,H) code crystal type [MC, CodeCrystal.lean]; the prize = one
+closed point of Spec ℤ at a completely split prime p ≡ 1 mod n [EXH,
+R91/R103]; geometry prime-free, prime = occupancy [banked law].
+
+**L1 QUANTIZATION = ORBITS.** Mackey orbits ARE the shells; irreps =
+Galois orbits + isotropy; dim formula verified at the prize; the
+triple invariant = orbit-stabilizer bookkeeping read three times
+[THM, R106]. "Orbit method = precise mathematical manifestation of a
+vague physical principle of quantization" [SRC]. The orbit-indexed
+triple (energy/capacity/occupancy) [banked; band-vs-branch
+disambiguation mandatory].
+
+**L2 HILBERT SPACE & OPERATORS.** Stone–von Neumann clock/shift [MC,
+#53]; metaplectic/Weil layer with the ζ₈/semion anomaly (c ≡ 1 mod 8,
+Gauss–Milgram) [SRC/banked]; fold = co-isometry, FRI = the fold
+adjoint, T*T ≠ TT* [MC-adjacent, M7]; the two spin structures = the
+fold's double cover [EXH, R104]; crystal comb = stabilizer state [MC,
+#67] = Donoho–Stark equality case [MC, #91].
+
+**L3 HOLOGRAPHY.** Bounded surface (capacity), compact-but-deep bulk
+(ℤ₂ = Stone space [SRC]); harith = no puncture/finite distortion
+[R93]; computation on the surface (AIRs, R39); the archimedean
+boundary = where the reals live [THM-grade, R89] — conformal-CLASS
+structure refused (no angles at place 2 [THM, R91]) [REF as conformal,
+kept as boundary].
+
+**L4 THE PENDULUM / THE HALVES.** Oscillator ½ = μ/4 = two turning
+points [SRC]; surviving halves live on the double cover: the
+Maslov-mod-8/ζ₈ map [EXH-with-flag, R100/R104] and the half-integer NS
+modes = the band's odd rows, where R15.3's forced divisibility sits
+[THM, R104 — the constraint is fermionic, the objects are not]; the
+action quantum = n/2 exactly, origin INTEGRALITY not postulate [THM,
+R107]; dead halves recorded: exponent q/2 = a count, rate ½ = a menu
+choice [REF ×2].
+
+**L5 QUANTUM PROPERTIES.** Configurations = indicator wave functions;
+Born rule = diffraction intensity [MC via #158]; position/momentum =
+the Fourier pair; integrality forbids even the global phase — stronger
+than QM [THM-grade, R107]; ensemble = mixed vacuum, instance = pure —
+harith = a purity claim [EXH, R101/R104]; purity/entanglement spectra
+BLIND on the factor-49 pair (the first exhibited spectral/conic
+witness) [THM, R106]; powder ≠ decoherence [REF].
+
+**L6 TIME, LAWS, DYNAMICS.** Time = fold depth, arrow = the
+co-isometry asymmetry [M7]; energy conservation = Parseval/deficit —
+and it is WHY the problem is hard (totals pinned, splits free;
+literature-wide) [THM, R94/R97/R98]; causality = ultrametric
+separation, clustering an IDENTITY (resolves everything except inside
+the last ball) [THM, R101, R104-corrected scope]; least action = A0
+read backwards (identity, not limit) [LENS, sixth name of the
+psum_block_eq_zero family]; dynamics: TWO transition types matching
+the two places — shell axis zero-width [THM] vs ε-axis broad band, no
+symbol, path-independent, ε_c convention-defined [THM chain,
+R103.4/R105/R107].
+
+**L7 BLACK HOLES / GR.** Horizon = capacity saturation [R71]; no-hair
+= harith [R93/R94]; Schwarzschild = the zero-slack CHOICE; verifier =
+fold = black hole, prover = unfold = white hole [M7]; positive-mass/
+Bochner identity exists with the equality case INVERTED (the equality
+case is the adversary) [THM, R94]; the flatness (χ=0 = CAT(0) = L=1 =
+parabolic = flat-interface neutral equilibrium) = one wall, many
+names [THM chain]; crystal-gas surface tension = n/2 per broken
+antipodal bond — NOT zero at the tuning [THM, R107; zero-tension
+nucleation REF].
+
+**L8 PARTICLES.** The excitation dictionary (photon/Higgs/neutrino/
+hadrons) [banked, R50-era]; fermions = the half-integer-mode
+CONSTRAINT layer (a grading with no Dirac operator [THM, R105]; no
+doubler — the zone edge is σ-even [THM, R105]; >99.99% of sporadics
+are mixed-sector [THM, R104]); the anyon class = the semion [SRC];
+dark sector + universe prime + the constants map [banked, R51-R54,
+with the form-restriction prediction B1 standing].
+
+**L9 FIELDS / DIMENSIONS / FUNCTORS.** The (G,R,H) type IS the
+functor: natural in the coefficient ring (Bragg = pure CommRing
+algebra [MC, #158]), in G (any finite abelian; (ℤ/n)^d = genuine
+d-dimensional crystallography with the same theorems), in H; the
+mean-ification tower = quotient functors under the acting groups
+[R103/R104-corrected]; the two places = the ONLY two completions
+(Ostrowski-exhaustive) [banked].
+
+**THE CENTER, honestly.** The model is complete AS A DICTIONARY: every
+layer has a statused counterpart, the spine (L0-L2, L9 naturality) is
+machine-checked, and the physics faces are exhibited maps or fenced
+lenses. What is NOT complete is the one load-bearing statement, and it
+is the SAME statement at every layer: vacuum uniqueness = purity = no
+hair = no puncture = the gap = fibre transitivity = harith — the
+self-soundness of the verification layer, unprovable from within
+[capstone #5], escape = exact evaluation from outside. The model's
+completeness is exactly the wall's ubiquity: every layer names it,
+none crosses it.
