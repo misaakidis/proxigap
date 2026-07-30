@@ -4352,3 +4352,43 @@ symplectic reduction by ℤ/2 — moment map = frequency parity, μ⁻¹(0) =
 the kept sector, "a reduction cannot keep anything off the zero level
 set" subsuming four separate earlier results; the crystal's stabilizer
 group is a LAGRANGIAN, with D·B = n being the Lagrangian condition.
+
+---
+
+## Correction: the entanglement/wormhole explanation of the DTC boundary is REFUTED (2026-07-30, #114's appended-duty verdict; orchestrator owns the miss)
+
+My "emergent domains are made of entanglement / the dyadic ladder is
+the no-wormhole phase" mechanism (previous section) is dead, both
+directions, in silico: the J = 0 control is a strict PRODUCT state
+(half-chain entropy identically zero — the strictest area law) and is
+the LEAST dyadic run in the campaign; the confining runs are
+extensively entangled (S/S_max ≈ 0.4–0.5). Zero entanglement on the
+wrong side; confinement tracking J, size, and disorder averaging — not
+entanglement. Sufficiency and necessity both fail. (Scope: prethermal
+model, MBL case untested — but no MBL result repairs a product-state
+counterexample.) α* is literature-unsettled ([1.16, 2]; Burin's 2d
+bound and 2026 avalanche scaling both say exactly 2 in 1d — recorded
+as a coincidence for protocol P3 to measure, not an upgrade). H1′
+keeps its three mechanism conditions.
+
+**What the mechanism actually is — and it is MORE on-model than my
+story:** the paper's own protection is spectral pairing stabilized by
+an emergent ℤ₄ whose stabilizers form a CLASSICAL REPETITION CODE
+acting on 4-component cat states — their words: the interactions
+"serve as a set of stabilizer operators that allow the detection and
+removal of errors." The dyadic protection is CODE STRUCTURE, not
+entanglement geometry: enforcement-by-stabilizer-checking — A0's
+verification picture in the lab's own language. I reached for the
+wormhole and the answer was the crystal's day job.
+
+Also inherited from #114: H1′ CONFIRMED at k = 2 (N = 12: z(1/4) =
+4705, every preregistered forbidden frequency absent, significance
+decaying monotonically with N); the #113 ratio prediction was WRONG
+(A(3/4)/A(1/4) = 1 is an identity — |F(1−ν)| = |F(ν)|; corrected rung
+law A(m/2^l)/A(1/2^l) = sin(π/2^l)/sin(mπ/2^l), first testable ratio
+at k = 3: √2 − 1 = 0.414214); the 2309.11560 cycle is a GRAY code
+carrying zero weight at ν = 1/2, so every existing platform realizes
+only the top rung — LADDER COMPLETENESS IS UNTESTABLE ON ANY EXISTING
+PLATFORM and P8 must be a binary RIPPLE counter; prominence, not
+global z, for future preregistrations (small-N global-z misfire
+documented). H1′'s remaining exposure is entirely at k = 3.
