@@ -4947,3 +4947,54 @@ contraction on law and a covering on matter — a hyperbolic map whose
 stable direction is the band and whose unstable direction is the
 fibre, eating one constraint shell per tick until only the fixed
 point (the classical) remains.*
+
+---
+
+## Dropped-thread inventory (2026-07-30, orchestrator sweep on the user's question; ranked by promise-per-cost)
+
+Hinted, never followed — the honest list:
+
+**Cheap and dropped (dispatching now):**
+1. **The corrected-τ S/T modular re-run.** The quantum-gravity
+section's self-declared "one falsifiable output"; the harness used the
+SQUARE of the Weil phase (τ² error, found in the Metaplectic audit);
+the corrected re-run was queued and then buried under forty rounds.
+Never run. Cheap.
+2. **The multi-instanton exponentiation test.** Pre-registered by the
+R50-58 arc as "cheap at census scale" (does the multi-instanton sum
+exponentiate via the two-replica identity's sum over t). Never run.
+3. **Stabilizer.lean's dimension-1 half** (the honest not-done from
+#67) and **the listSize fibre decomposition** (formalizer queue,
+shape recorded). Never finished.
+
+**The live mathematical direction nobody followed:**
+4. **The near-flip family.** R69's place-2 gain was DEFEATED by
+near-flips (one broken pair at an odd offset) — but the defeaters
+themselves were never studied as objects. They are the exact
+mechanism holding the wall; the typed successor question
+(the ord_{X+1}(c_fold mod 2) lower bound) is stationed on them; and
+every recent identity (autocorrelation, symmetrized band) gives new
+coordinates on them. Studying the defeat mechanism is the closest
+thing to a live attack the corpus has not run.
+
+**Deep and untouched:**
+5. **The KMS-at-1/log p bridge** — named at the #105 scan, would
+unify thermal time with the two-places split; nobody has tried to
+BUILD the von Neumann algebra.
+6. **The fermionic gapped boundary** (R72's transparent-fermion
+Lagrangian at √n) — brand new; condensation consequences unexplored.
+7. **The Layer-1 dressing interface** — "the real research frontier"
+by its own naming; no round has attempted a construction (R72's
+label algebra is the first raw material).
+8. **The (G,R,H) Lean axiomatization** (§14 B1) — "mostly
+refactoring"; pure consolidation value; never started.
+
+**Curios never unified:**
+9. **The "half" family.** Four independent halves — the l = 12
+half-occupancy (thrice confirmed), the 63.5 condensate denominator,
+R34's half-blocks (radicals tight by 1), the radical deficit exactly
+1 — were never asked whether they share a cause. Four halves, no
+theorem.
+10. **B6's concrete design** (A0's one live test) and **the
+Frenkel-line scaling exponents** (the threshold's width) — both
+named, neither designed.
