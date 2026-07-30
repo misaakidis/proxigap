@@ -5309,3 +5309,50 @@ from "find the proof" to "identify the minimal archimedean axiom" — and
 the program has already NAMED the axiom's type. First move: a round on
 the proof-theoretic status, treating the two-places structure as a
 theory-extension question.
+
+---
+
+## Contraction, Banach fixed point, domain theory — the computation reading closed (2026-07-30, orchestrator; user's ultrametric-applications material)
+
+The two Wikipedia application clusters land on threads already open —
+and one closes a loop.
+
+**1. The fold IS a Banach contraction; the crystal is its fixed point —
+now with the STANDARD theorem attached. [EXACT]** We banked (fold-over-
+band) that the fold is a strict ½-contraction of the 2-adic metric on
+frequencies with μ_1 as its Banach fixed point. The Wikipedia framing
+adds the computational reading verbatim: "a contraction mapping is a
+way of APPROXIMATING the final result of a computation, guaranteed to
+exist by Banach." So: the holographic machine is a Banach iteration,
+the crystal/classical limit is the guaranteed fixed point, and the
+convergence is geometric at rate ½ — 20 steps to machine precision on
+μ_{2^20}, EXACTLY the tower height. The "computation" the machine runs
+is the fixed-point approximation; the exact-height theorem is its
+convergence-rate bound. Time-as-v₂ (R52) and complexity-as-tree-respect
+(R74) are the same statement read as "how many contraction steps."
+
+**2. Domain theory / spherical completeness = the RIGOR FRAME for
+harith's logical status. [ROUTES to R80]** Wikipedia ties ultrametric
+contraction to DOMAIN THEORY (Scott/Edalat — computation as
+fixed-point approximation in a cpo). The ultrametric scan's borrow
+candidate (Priess-Crampe–Ribenboim spherical completeness: nested
+balls have nonempty intersection ⟹ fixed points exist) is the SAME
+frame. This is directly relevant to the running independence round
+(R80): "harith holds" is a statement about whether a certain nested
+family of balls (the collar sublevel sets of |sepRes|) has empty
+intersection — a spherical-completeness / fixed-point-existence
+question in exactly the domain-theoretic genre. Routed to R80 as a
+candidate formalization of the finite-place theory: the place-2 theory
+IS a domain-theoretic (contraction/completeness) theory, and the
+archimedean input R44 demands is precisely what a purely order-
+theoretic completeness argument CANNOT see (order/valuation vs
+magnitude). If exact, that names WHY the finite-place theory is
+incomplete for harith in the domain-theory vocabulary.
+
+**3. SK/Parisi appears here too — and H8 is the sharpened response.**
+Wikipedia's second cluster is the SK/Parisi RSB ultrametricity we
+already addressed: our radial-vs-lateral split (H8) predicts the
+INVERSE axis from SK (radial-ultrametric/lateral-Hamming vs SK's
+lateral-overlap-ultrametric), and the census reads replica-symmetric
+(no lateral tree). The user's material confirms the reference frame;
+H8 is the discriminating experiment against it. No change, cross-linked.
