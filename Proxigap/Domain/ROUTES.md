@@ -13902,3 +13902,238 @@ and the Stirling correction is first-order plus a measured `Θ(1/B²)` residual 
 what survives, now certified rather than asserted, is that **the domain's own rational sum brackets its
 archimedean shadow from above by `0.196 %` at one distinguished level**, and that the latent heat was
 never transcendental and never fitted.
+
+
+---
+
+## R62 (task #108) — Lorentz and spinors: the absence half is a THEOREM and stronger than advertised (the ultrametric's isometry group has order `2^{n−1}` and *every* element preserves the filtration), the presence half is real as algebra and empty as geometry (`SL₂` is the spin group of a ternary form, acting on phase space), and "Dirac spinor = the Weil rep" is killed twice (2026-07-29)
+
+*Adjudication of DEEP's eighth seed batch (Lorentz transformations, Lorentz group, Dirac spinors).
+Link fetched first: Wikipedia "Metaplectic group" — whose verbatim content decides one of the two
+corrections. Arithmetic in `experiments/r62_lorentz_spinors.py`. Inputs: R36's Galois invariance of
+`v₂`, R40/R59's chirality, R46's `S² = n·PARITY`, R50.1's absent fermions, R55's 2+1 finding, R57's
+factor-4 correction, R58's split CSA.*
+
+### R62.0 Verdicts
+
+```text
+  pre-registered half               tag          verdict
+  --------------------------------  -----------  -----------------------------------------
+  THE ABSENCE HALF: "boosts have    THEOREM,     LANDS, and the theorem is already banked:
+   no analogue AS A THEOREM"        IDENTIFIED   Aut(ℤ/2^v) = (ℤ/2^v)^× acts by ODD
+                                                 multiplication and v₂(ux) = v₂(x), so the
+                                                 filtration is an invariant of the FULL
+                                                 automorphism group — and since
+                                                 Gal ≅ Aut(μ_n) there is no larger structure
+                                                 group to check. R36 IS the boost-absence
+                                                 theorem
+  → and it is STRONGER than          [EXACT]      the absence is NOT a shortage of symmetry:
+    advertised                                    the full isometry group of the ultrametric
+                                                 is Aut(rooted binary tree) of order
+                                                 2^{2^v − 1} = 2^{n−1} (brute-forced at
+                                                 v = 2, 3), astronomically larger than
+                                                 |Aut(μ_n)| = 2^{v−1}, and EVERY element
+                                                 preserves v₂ of differences by definition of
+                                                 isometry. Boosts need an INDEFINITE form; an
+                                                 ultrametric has no signature at all
+  THE PRESENCE HALF: "the Lorentz-   [EXACT],     SL₂(ℤ/n) = Sp₂(ℤ/n) acts by conjugation on
+   like sector is SL(2)/Sp(2) via    then SCOPED  the 3-space of trace-zero matrices
+   the Weil representation"                       preserving det — a ternary quadratic form —
+                                                 exactly as SL₂(ℝ) ≅ Spin(2,1) (1000 checks,
+                                                 0 violations). So the group IS a spin group
+                                                 and IS "2+1-dimensional", independently
+                                                 matching R55. SCOPE: it acts on PHASE space
+                                                 and the form is AUXILIARY — real as algebra,
+                                                 empty as geometry, hence consistent with the
+                                                 absence half rather than in tension with it
+  "ζ₈ = the double-cover phase"      CORRECTED    the fetched source is decisive: the
+                                                 metaplectic group is "the double cover", with
+                                                 "kernel ℤ/2ℤ, the cyclic group of order 2".
+                                                 8 ≠ 2. SECOND occurrence of the same
+                                                 factor-4 error R57 corrected for the Hilbert
+                                                 symbol; the home is the WEIL INDEX in μ₈ =
+                                                 Milgram's σ = 1 (R55), in R58's ℤ/8
+  "the even/odd Weil halves = the    [EXACT],     stands: S² = n·PARITY (R46) gives the split,
+   two chiralities, fold as the      banked ×3    the fold keeps even (R40.4), and R59.2
+   chirality selector"                            supplies the reason (μ^{-1}(0)). Nothing new
+                                                 to add beyond the third derivation
+  "Dirac spinor = the full Weil      KILLED       twice: (i) Dirac spinors are CLIFFORD-algebra
+   rep"                                          modules (anticommuting, orthogonal group),
+                                                 the Weil rep is a WEYL-algebra module
+                                                 (commuting, symplectic group) — the same
+                                                 construction for different groups, not each
+                                                 other; (ii) R50.1: no fermionic sector, so no
+                                                 Dirac spinors to identify with
+  "the Weil rep is Kostant's         UNSOURCED    the fetched page does NOT use the term
+   SYMPLECTIC SPINOR representation                "symplectic spinor". Recorded as terminology
+   (verify the term)"                             pending a source, not as content — per
+                                                 mode-12 discipline
+```
+
+### R62.1 The absence half: formulated, answered no, and the answer was already on the shelf
+
+```text
+   v :   3    4    5    6          |Aut(ℤ/2^v)| = φ(2^v) = 2^{v−1}
+   every u ∈ Aut is ODD                                            true
+   v₂(u·x) = v₂(x) for all u ∈ Aut and all x                       true
+```
+
+> **`[THEOREM, identified rather than proved]` `Aut(ℤ/2^v) = (ℤ/2^v)^×` acts by multiplication by odd
+> units, and `v₂(ux) = v₂(u) + v₂(x) = v₂(x)`. So **the filtration index — the model's time coordinate
+> (R52) — is an invariant of the full automorphism group of the domain.** A boost is by definition a
+> symmetry that mixes the time direction with a spatial one; no symmetry of this object moves `v₂` at
+> all, so **there are no boosts, and the statement is a theorem.**
+>
+> **And the theorem is R36.** `Gal(ℚ(ζ_n)/ℚ) ≅ (ℤ/n)^× ≅ Aut(μ_n)` — the Galois group and the domain's
+> automorphism group are *the same group* — so R36's *"`v₂` is a Galois invariant"* already says
+> everything, and there is no larger structure group left to check. R62's contribution is not a new
+> theorem but the identification: **the corpus's answer to "can the Lorentz question even be
+> formulated here?" upgrades from "no" to "formulated, and answered negatively by a banked theorem."**
+> The brief asked for exactly that upgrade and it is delivered.**
+
+### R62.2 And the absence is not poverty: a symmetry group of order `2^{n−1}` with no boosts
+
+The obvious objection to any "no boosts" claim is that the object might simply be too rigid to have
+interesting symmetries. It is not. Take the *full* isometry group of the tower's ultrametric
+`d(x,y) = 2^{−v₂(x−y)}` — i.e. all bijections preserving the metric, not merely the group
+automorphisms. That is the automorphism group of the rooted binary tree:
+
+```text
+   v = 2, n = 4  : brute force gives 8   = 2^{2²−1} = 2^3     ✓
+   v = 3, n = 8  : brute force gives 128 = 2^{2³−1} = 2^7     ✓
+   v = 20        : predicted 2^{2^20 − 1} = 2^{1048575}
+   compare       : |Aut(μ_n)| = 2^{v−1} = 2^19 at v = 20
+```
+
+> **`[EXACT]` **The model's geometric symmetry group has order `2^{n−1}` — one bit per boundary site
+> less one — which is larger than the group automorphisms by `2^{1048556}`, and EVERY element of it
+> preserves `v₂` of differences.** It must: the metric *is* `2^{−v₂(x−y)}`, so an isometry cannot
+> change `v₂` without changing the metric. **So the absence of boosts is not a shortage of symmetry —
+> it is a property of the KIND of metric.** Boosts are the isometries that mix a timelike with a
+> spacelike direction of a form of signature `(1,k)`; an ultrametric has **no signature at all**
+> (R52.5: the object is a filtered group, not a spacetime), so the boost is not merely absent but
+> unformulable *in the geometry*, while being perfectly formulable and false *as a question about
+> `Aut`*. That is the sharpest available statement of the Lorentz gap.**
+
+**The falsifier this poses, which the registry already carries as `G8`.** If the physical world's
+Lorentz symmetry is exact at the substrate level with no preferred filtration, the time-as-`v₂` layer
+dies. Conversely, an observed Planck-scale dispersion anomaly — a preferred filtration showing up as
+energy-dependent propagation — would support it. R62 changes nothing about `G8` except to make the
+model's side of it a theorem rather than an absence of development: **the model does not fail to
+predict Lorentz invariance; it predicts its violation at the substrate, with the violation's structure
+fixed (a filtration no symmetry can rotate).**
+
+### R62.3 The presence half: `SL₂` is a spin group, and it acts in the wrong place
+
+```text
+   1000 checks (200 random SL₂(ℤ/16) elements × 5 trace-zero X each):
+     conjugation preserves trace-zero  AND  preserves det(X)          0 violations
+   q(X) = −det(X) = a² + bc  on X = [[a,b],[c,−a]]  — a nondegenerate TERNARY form
+```
+
+> **`[EXACT]` `Sp₂(ℤ/n) = SL₂(ℤ/n)` acts on the 3-dimensional space of trace-zero `2×2` matrices by
+> conjugation, preserving a ternary quadratic form — **which is exactly the classical map
+> `SL₂(ℝ) ≅ Spin(2,1)`.** So the model's symplectic group *is* the spin group of a rank-3 form and is
+> "2+1-dimensional" in that algebraic sense. **This independently matches R55**, which reached
+> "2+1-like" from an entirely different direction (empty bulk, no local degrees of freedom, a framing
+> anomaly instead of gravitons). Two routes, one dimension count — worth recording as a genuine
+> cross-check rather than a coincidence, since neither used the other.**
+>
+> **`[SCOPED — and the scope is what reconciles the two halves]` The group acts on **phase space**
+> `(ℤ/n)²`, and the ternary form lives in an **auxiliary** representation (trace-zero matrices), not on
+> the domain and not on the filtration. Over `ℤ/n` there is no signature — signature needs `ℝ` — so
+> there is no light cone in that 3-space either. **Real as algebra, empty as geometry.** So the
+> presence half does not contradict the absence half: there *is* a Lorentz-shaped group, and it acts
+> nowhere near the model's space or time. The honest sentence: *the model has the group and not the
+> geometry.***
+
+### R62.4 The two corrections, one of them a repeat offender
+
+**(a) `ζ₈` is not the double-cover phase — second occurrence of one error.** The fetched source is
+decisive and verbatim: *"The metaplectic group is the double cover of the symplectic group `Sp2n`"*,
+and the symplectic group *"admits a unique perfect central extension with the kernel `ℤ/2ℤ`, the cyclic
+group of order 2, which is called the metaplectic group."*
+
+> **`[CORRECTION]` A double cover's cocycle is `μ₂`-valued. Our anomaly is `ζ₈`, of order **8** (R55:
+> exponent exactly 1, at five `n`). `8 ≠ 2`, so `ζ₈` cannot be the double-cover phase. **This is the
+> second occurrence of the same factor-4 error**: R57.2 corrected it for the Hilbert symbol (also
+> `μ₂`), and it recurs here for the cover. The home is settled twice over: the **Weil index** in `μ₈`,
+> equal to Milgram's signature mod 8 (`σ = 1`, R55), living in the `ℤ/8` of finite quadratic forms
+> (R58.3). **Recommendation: any future text pairing `ζ₈` with a two-valued object should be checked
+> against the order first** — the pattern is that `μ₈` keeps being mistaken for `μ₂` because both are
+> "the sign-ish thing in the metaplectic story".**
+
+**(b) "Dirac spinor = the full Weil rep" — killed twice.**
+
+> **`[KILL]` **(i) Wrong algebra and wrong group.** Dirac spinors are modules over a **Clifford**
+> algebra — anticommuting generators, orthogonal group — while the Weil representation is a module over
+> the **Weyl** algebra — commuting generators, symplectic group. They are the *same construction
+> performed for different groups*, which is exactly why they are not each other. R58 verified our side:
+> the Weyl algebra is a central simple algebra of degree `n`, split over `F_p`.
+> **(ii) There is nothing to identify with.** R50.1 proved this model has **no fermionic sector** at
+> three levels, so it has no Dirac spinors at all.
+> The surviving statement is the correct and weaker one: **the object carries the metaplectic/Weil
+> representation, which is the symplectic analogue of a spinor representation.** And the term
+> *"symplectic spinor"* — which the brief asked to verify — **does not appear on the fetched page**, so
+> its attribution is recorded as unsourced terminology this round rather than asserted. One further
+> fetch would settle it; nothing in the round depends on it.**
+
+**(c) The one half that needs no work.** *"The even/odd Weil halves = the two chiralities with the fold
+as chirality selector"* is exact and already banked three times: `S² = n·PARITY` gives the split
+(R46.2, verified to `1.2·10^{−13}` at `n = 4..64`), the fold keeps the even half (R40.4's forced
+chirality), and R59.2 supplies the reason (the even sector is `μ^{-1}(0)` of the reduction's moment
+map). R62 adds nothing except to note that this is now the *third* independent derivation of one fact.
+
+### R62.5 What changed
+
+```text
+   ADDED  [THEOREM, identified] NO BOOSTS: Aut(ℤ/2^v) = (ℤ/2^v)^× acts by odd multiplication and
+                  v₂(ux) = v₂(x), so the filtration is invariant under the FULL automorphism
+                  group; and since Gal ≅ Aut(μ_n) there is no larger structure group, so R36 IS
+                  the boost-absence theorem. The Lorentz question is now FORMULATED and ANSWERED
+   ADDED  [EXACT] and the absence is not poverty of symmetry: the ultrametric's full isometry
+                  group is Aut(rooted binary tree) of order 2^{2^v−1} = 2^{n−1} (brute-forced at
+                  v = 2, 3; 2^1048575 at the prize) versus 2^{v−1} for Aut(μ_n), and EVERY element
+                  preserves v₂ by definition of isometry. Boosts need an INDEFINITE form; an
+                  ultrametric has no signature
+   ADDED  [EXACT] SL₂(ℤ/n) = Sp₂(ℤ/n) is the SPIN GROUP of a ternary quadratic form (conjugation
+                  on trace-zero matrices preserving det; 1000 checks, 0 violations), exactly as
+                  SL₂(ℝ) ≅ Spin(2,1) — so "2+1-dimensional" independently, matching R55 by a
+                  disjoint route
+   ADDED  [SCOPE] and it acts on PHASE space with the form AUXILIARY, with no signature over ℤ/n:
+                  the model has the Lorentz-shaped GROUP and not the GEOMETRY, which is what
+                  reconciles the presence half with the absence half
+   ADDED  [G8 sharpening] the model does not fail to predict Lorentz invariance — it predicts
+                  substrate-level violation with the violation's structure fixed (a filtration no
+                  symmetry can rotate)
+   CORRECTED      "ζ₈ = the double-cover phase": the fetched source says the cover has kernel ℤ/2ℤ,
+                  and 8 ≠ 2. SECOND occurrence of R57's factor-4 error; the home is the Weil index
+                  in μ₈ = Milgram's σ = 1 (R55) in R58's ℤ/8. Check the ORDER first, always
+   KILLED         "Dirac spinor = the full Weil rep": Clifford vs Weyl algebra, orthogonal vs
+                  symplectic group — the same construction for different groups; and R50.1 leaves
+                  no fermionic sector to identify with
+   UNSOURCED      "the Weil rep is Kostant's SYMPLECTIC SPINOR representation": the term does not
+                  appear on the fetched page; recorded as terminology pending a source, per
+                  mode-12 discipline. Nothing in the round depends on it
+   NOT NEW        the even/odd chirality item — third independent derivation of one banked fact
+                  (R46's S² = n·PARITY, R40's forced chirality, R59's μ^{-1}(0))
+```
+
+**The finding, in one sentence.** Both halves of the eighth batch resolve, and they resolve into a
+single clean statement: **the model has the Lorentz-shaped group and not the Lorentz-shaped geometry.**
+The absence half is a theorem and the theorem was already on the shelf — every automorphism of `ℤ/2^v`
+is multiplication by an odd unit, so `v₂` is invariant under the full automorphism group, which *is*
+the Galois group, so R36 already answered the boost question negatively — and R62 strengthens it in the
+direction that matters against the obvious objection: the absence is **not** rigidity, because the
+ultrametric's full isometry group has order `2^{n−1}` (brute-forced at small `v`), vastly larger than
+the group automorphisms, and *every* element of it preserves the filtration by the definition of
+isometry, so what forbids boosts is that an ultrametric has **no indefinite form** rather than that the
+object has too few symmetries; meanwhile the presence half is real — `SL₂(ℤ/n) = Sp₂(ℤ/n)` genuinely is
+the spin group of a ternary quadratic form, `2+1`-dimensional in exactly the sense that
+`SL₂(ℝ) ≅ Spin(2,1)`, which independently reproduces R55's `2+1` finding by a disjoint route — but it
+acts on **phase space** with the form auxiliary and no signature available over `ℤ/n`, so it never
+touches space or time and the two halves do not collide; and the batch's two spinor claims fail, one of
+them instructively: `ζ₈` is *not* the double-cover phase (the cover's kernel is `ℤ/2ℤ`, verbatim — the
+second occurrence of the same factor-4 confusion R57 corrected, with the correct home being the Weil
+index and Milgram's `σ = 1`), and "Dirac spinor = the Weil rep" dies on both the algebra (Clifford
+versus Weyl) and on R50.1's absent fermions.

@@ -443,3 +443,44 @@ level and in both limits, so no modular flow can realize it. The usable
 target is a **crossed product by an endomorphism** carrying a KMS state
 at `β = log p`, plus the `ℤ₂`-action for the symmetry. Recorded so the
 open object is not pursued in the wrong category.
+
+## Status appends (post-R61/R62)
+
+**G8 STATUS CHANGE → LIVE TWO-SIDED TEST (was: pending R62's absence
+theorem).** The model's side is now a theorem: every automorphism of
+`ℤ/2^v` is multiplication by an odd unit, so `v₂` is invariant under the
+full automorphism group — which *is* the Galois group — and the
+ultrametric's full isometry group (order `2^{n−1}`, brute-forced at
+`v = 2,3`) preserves `v₂` by definition of isometry. So **the model does
+not fail to predict Lorentz invariance; it predicts substrate-level
+violation, with the violation's structure fixed: a filtration that no
+symmetry can rotate.** G8 fires on exact substrate-level Lorentz
+symmetry with no preferred filtration; Planck-scale dispersion anomalies
+would support the filtration layer. Status: OPEN, and now symmetric —
+either observation is informative.
+
+**A6 amendment (the deficit slope).** R61 supplies the discipline that
+should have accompanied A6: before calling an agreement exact, vary the
+level and inspect the residual's scaling. Applied to the sliver's
+Stirling correction it downgraded "exactly the first term" to "first
+order plus a measured `Θ(1/B²)` residual, coefficient ≈ 0.031". A6's
+`½`-slope claim is exact arithmetic on R42's reported column and is
+unaffected, but any future "exact" in this family must pass the
+level-variation test.
+
+**Sliver bookkeeping (R61).** The census slack constant, the `4.8286`-bit
+latent heat and the degenerate branch's equator sum at `B = 128` are the
+**same rational** `2^128/C(127,64) = 28.4147043591…`, because
+`C(128,64) = 2·C(127,64)`. And `sliver_bits(B) = ½ + ½log₂B + ½log₂π`, so
+the corpus's "inductive constant 4" and "Gaussian π" are the two summands
+of one closed form, with the gap exactly `½log₂π = 0.825748`. Three
+surrounding claims corrected: the 2-part is a clean 2-power at only
+**half** the tower levels (`log₂B` odd), the `[4,5]`-bit window is
+`B ∈ [41,163]` not `[64,256]`, and R51.4's `16√π = 2^4·Γ(1/2)` holds **at
+`B = 128`** and does not generalise up the tower.
+
+**Standing rule appended (R57.2 + R62.4, two occurrences).** `ζ₈` has
+order **8** and keeps being paired with two-valued objects (the Hilbert
+symbol; the metaplectic double cover, whose kernel is `ℤ/2ℤ` verbatim).
+**Check the order first.** The anomaly's home is the Weil index in `μ₈` =
+Milgram's `σ = 1` (R55), inside the `ℤ/8` of finite quadratic forms (R58).
