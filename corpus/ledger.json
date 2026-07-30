@@ -7325,6 +7325,10 @@
           "to": "THE.HALF.IN.P.TO.THE.Q.OVER.TWO.IS.A.PRIME.COUNT.THE.WEIL.ANALOGY.INVERTS.AND.THE.PLACE.SELECTION.LAW",
           "kind": "needs",
           "under": "R91 item 1 states itself as COMPLETING R89: the headline \"the finite place has neither order nor angle\" is the conjunction of R91's own no-inner-product result (Jordan-von Neumann against the ultrametric inequality) with R89's Q_p-not-orderable result at the prize's prime (p = 1 mod 2^20 ==> p = 1 mod 4 ==> -1 is a square). Half the theorem is R89's."
+        },
+        {
+          "to": "STRONG.APPROX.FORBIDS.FINITE.PLACE.ONLY.PROOF",
+          "kind": "identity"
         }
       ]
     }

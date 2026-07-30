@@ -21779,3 +21779,15 @@ Gram/FFT program is doubly killed and its surviving keeper (PTE `=` apolarity, c
 rank) is SPECTRAL by R93's triage, R33's chain condition **is** the DVR axiom so the lattice
 generality deflates, chirality is an **anomaly** rather than a branch **convention** (different in
 kind), and `e₂ = φ(n) = deg` because 2 is totally ramified — one branch point, full monodromy.
+
+---
+
+## R92 (task #148) — the normalization frame [STUB, in progress] (2026-07-30)
+
+*Priority item 3: Tait logical relations vs the natural-proofs barrier — shell-indexed reducibility
+candidates, induction on the 13-shell tower, and the honest kill at the shell where the invariant
+needs LATERAL information. Attribution caution from the scan note observed throughout (the described
+logical relations are **Plotkin 1973**; Tait's method is cited-not-described — not conflated). Item 1:
+place R39.5's decidable-but-TOWER status, locate only. Item 2: NbE, one-paragraph reconciliation
+against R93/R90's static-functor answer. Item 4: category bookkeeping, likely naming-only.*
+
