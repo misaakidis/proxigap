@@ -4851,3 +4851,51 @@ fuzz, in a model whose every other surface is exact.** That is
 either the deepest fact in the program or the place a counterexample
 lives; the two experiments that decide (adversarial search, exact
 evaluation) are both running.
+
+---
+
+## The prior two-place meetings — and the transfer (2026-07-30, orchestrator; sharpens into R73)
+
+The user asks: where did two places meet before, and does it transfer
+to the collar? THREE precedents, and they share an address.
+
+**(a) 2 ↔ p: the Schwarzschild coupling, upgraded by R69 to an
+exchange law.** The oldest meeting is q·log₂p = n (six appearances).
+But R69 found its dynamical form: at the extremizer, c_fold saturates
+the ARCHIMEDEAN bound exactly when it hands a full bit back at
+PLACE 2 — "the program's first place anti-correlation." The places
+do not merely meet; they TRADE, and the trade has an exact rate.
+
+**(b) 2 ↔ ∞: one element at two places.** R70's gem: 1 − ζ_n is
+simultaneously the Wirtinger gap element (its archimedean magnitude
+IS the spectral gap) and the uniformizer at 2 — tied by Φ_n(1) = 2,
+i.e. ∏(1 − ζ^j) = 2: the product of ALL the archimedean gap
+magnitudes equals the place-2 content. A baby product formula,
+already exact, already in hand.
+
+**(c) The classical paradigm we own: the Gauss sum.** The historic
+two-place-pinned object: its archimedean modulus is EXACT
+(G·Ḡ = n, from shift invariance), its valuation is EXACT
+(Stickelberger — our Multiplicity15/R69 v₂-formula is precisely the
+place-2 analogue), and together they pin the number up to the ζ₈
+phase. gauss_two_pow_closed is this paradigm machine-checked at our
+domain.
+
+**Does it transfer? Partially — and the failure point is the SAME
+named gap.** The Gauss mechanism's archimedean half (G·Ḡ = n) comes
+from invariance: the sum is a RULE, so pairing it with its conjugate
+telescopes. The band is a CONDITION (R69's structural gap), so the
+telescope does not close for free. That is the honest negative half.
+The positive half is sharper than expected: **all three precedents
+sit at the same address — the antipode.** The exchange law lives on
+c_fold (antipodal pairs); the baby product formula is evaluation at
+−1 (the X+1 point); the extremizer that attains every bound IS the
+antipodal flip; and R69's typed successor question
+(ord_{X+1}(c_fold mod 2)) is already stationed there. So the
+transfer directive is concrete: **build the G·Ḡ-analogue at the
+antipode** — seek an exact evaluation of sepRes paired with its
+antipodal-flip partner, where the corpus already owns exact
+two-place identities and where the equality case already lives. If
+the attained equality at the flip IS a disguised G·Ḡ identity, the
+collar gets its two-place instrument exactly where the three
+precedents predict. → R73.
