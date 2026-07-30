@@ -4539,3 +4539,38 @@ microstates break replica symmetry through the ultrametric tree the
 model already provides — the census reads no such breaking, and
 harith, in its fourth costume this week, is the theorem that the
 horizon cannot glass.*
+
+---
+
+## Spread or concentrate — and does the ultrametric state give π? (2026-07-30, orchestrator; both halves answered from banked results)
+
+**Half 1: the weights CONCENTRATE — replica-symmetric, measured.** The
+census (the RSB detector) reads: measured ≈ annealed in every large
+cell — quenched never detaches — and the argmax fibre is crystal in
+every exhaustive q ≥ 3 cell. The weights sit concentrated on the
+anchored structure, not spread through the tree. The only whisper of
+spreading is the small-q positive-excess corner; the direct attempt to
+FORCE spreading (the adversarial search #56) is still running and has
+produced polynomial excess only. If harith holds, concentration is a
+theorem; the data already votes that way.
+
+**Half 2: NO — the ultrametric state does not give π, and cannot; π is
+what the tree looks like from infinity. [PLACEMENT THEOREM-ADJACENT]**
+Every quantity native to the ultrametric state is place-2 pure — a
+rational, a 2-power, a valuation. R68 sharpened this to placement:
+harith's ledger is the q → 0 Γ-member (e^{−γ/2}), π-FREE; the wall is
+π-free; the tree has no π to give. Where π DOES appear is exactly and
+only at the archimedean completion of tree quantities — and the
+mechanism is now a machine-checked theorem: the Wallis collapse
+(SLIVER.WALLIS.LIMIT.THM) shows the equator sums are ratios of
+Stirling terms at every finite level (rational, tree-native) whose
+LIMIT is π. The sliver = 2^4 · Γ(1/2): 2-part in the tree, √π at ∞.
+
+The pleasing resolution of the apparent paradox: physicists meet
+Parisi's ultrametricity THROUGH Gaussian (√π-laden) replica integrals
+— because they compute at the archimedean place. The structure itself
+is π-free; the π belongs to the instrument. Our model separates the
+two cleanly because it holds the tree exactly: **π is the price of
+leaving the tree — the archimedean shadow of rational equator sums —
+and a proof of harith, living at q → 0, will never contain π, while
+every asymptotic STATEMENT ABOUT the count always will.**
