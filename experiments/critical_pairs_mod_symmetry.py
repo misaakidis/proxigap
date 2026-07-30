@@ -76,7 +76,18 @@ def units_mod_n(n):
 
 
 def bits(bm, n):
-    return [i for i in range(n) if bm & (1 << i)]
+    # O(popcount) extraction (was O(n) full scan) -- identical ascending
+    # output, but critical for #161's exhaustive canonicalization where
+    # apply_affine calls this ~group_size times per sporadic pair and n
+    # is large while popcount (=t) is tiny. Behavior-preserving speedup,
+    # verified against the old scan below in a one-off self-test.
+    out = []
+    x = bm
+    while x:
+        low = x & (-x)
+        out.append(low.bit_length() - 1)
+        x ^= low
+    return out
 
 
 def apply_affine(bm, n, u, k):
