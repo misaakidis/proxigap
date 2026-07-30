@@ -2415,3 +2415,50 @@ mathlib base, and consumes list-size bounds of exactly the shape
 `Proxigap.Challenges` states. Nothing here imports it, and no compatibility of
 the two `ReedSolomon` definitions has been checked. Until that is done, "this
 plugs into ArkLib" is an aspiration.
+
+---
+
+# Program-level gaps and tensions (orchestrator, 2026-07-30 — complementing the formal seam register above; on the user's consolidation question)
+
+Status after ~70 rounds: NO KNOWN INTERNAL CONTRADICTION — the audit
+arcs (R50–R68) existed to keep it that way, at the price of ~25 applied
+corrections. What remains is IOUs, typed:
+
+**Mathematical.** harith (route space = one: exact evaluation; estimate
+branch capped at 0.2180 bits, extremizer exhibited). The missing
+archimedean datum (type proven, suppliers eliminated three times — it
+exists nowhere we have looked, and the looking was proof-grade). The
+central TENSION-not-contradiction, stated plainly: the census says
+harith-like behavior IS true; R68 proved our instruments cannot see
+why. Something true is invisible to every tool in hand — the live edge.
+Mod 24 (open above the semion's mod 8). The KMS-at-1/log p bridge.
+Formalizer bank: the symplectic-reduction statement (#112).
+
+**Physics-reading.** The token bridge (all claims type-level; R64
+audited token support to zero) — the biggest single IOU. A0's evidence
+(zero, after R66's withdrawal; one unexecuted test, B6). The Born rule
+(named since R48). Fermions/SM: the substrate has none; the Layer-1
+dressing interface is unbuilt, and the G7 no-go question is unexplored
+— the one place a future CONTRADICTION could enter (if this substrate
+provably cannot host emergent fermions, the layer architecture fails).
+Time-unit calibration. The Lorentz question (formulated; discriminator
+conditional on R62's final form).
+
+**Experimental.** The k = 3 rung (H1′'s whole remaining exposure;
+untestable on existing platforms — needs P8 or M1). Unrun registered
+tests: overlap-ultrametricity (cheap), B6, the ε-biased census (#62),
+clean-prime auditor (#64), generating function (#79). Operational: the
+adversarial search (#56) has run for days without verdict — needs a
+health check; the laptop census v7 tail unreported.
+
+**Tensions held in resolution (watch-list).** "No fermions" vs the
+fermionic world (held by layer assignment; falls to G7 only).
+Wall-tight vs harith-true (falls only to exact evaluation or a
+counterexample). Deployment-convergence citation strength (cite
+per R64's post-audit ranking only). π-placement (RESOLVED — kept as
+the template for how the others should eventually read).
+
+**Closed-and-stay-closed** (so nobody reopens): the estimate routes;
+the height family; the symplectic frame as a harith route; the ζ₈ arc
+as a harith route; p-adic-Hodge transfer; all killed numerology; the
+quasicrystal phase; RSB (measured: concentration).
