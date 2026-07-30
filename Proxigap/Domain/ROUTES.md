@@ -19616,3 +19616,17 @@ restated as a variance-dominated moment of inertia, confirming only that the rat
 non-quadratic (`I(0) > 0` atom, not Gaussian concentration) and adding no handle; the net gain is the
 correct frame and the clean statement that harith is `I(0) > 0`, measured by #139, provable only by an
 input from outside the ensemble.
+
+---
+
+## R87 (task #143) — Banach contraction at ∞: the archimedean contraction whose fixed point is the crystal [STUB, in progress] (2026-07-30)
+
+*Capstone unification #3 ("imagine the archimedean contraction whose fixed point is the crystal, and
+harith follows by Banach at ∞"). The place-2 contraction is solved (the fold = ×uniformizer,
+ultrametric, Banach automatic, fixed point = crystal). Question: is there an archimedean T with
+unique Banach fixed point = crystal, so harith = that uniqueness? Kill-test up front (R44): the
+contraction constant L IS the missing archimedean input -- either name L (escape) or show L=1 at the
+prize (neutral, CAT(0)-flat, χ=0, R76 double-tuning; Banach fails BY the flatness). Rescue lead:
+Hilbert projective metric + Birkhoff, L = tanh(Δ/4), the finite/infinite projective-diameter
+dichotomy as the sharp decidable form of harith. R85's lesson: the crystal must NOT be attracting
+(else concentration = disproves harith). Fetch Birkhoff/Hilbert first. Verdict below.*
