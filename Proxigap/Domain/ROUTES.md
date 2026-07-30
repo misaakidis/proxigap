@@ -18036,3 +18036,260 @@ is spin-dependent through the ISCO, the model has no ISCO because it has no radi
 (R42.4's discreteness, in its fourth application), so there is nothing for spin to modulate and the
 in-model bound is the `a = 0` case with no family around it; the GeV excess is `[VOCAB]` and dies
 fast, as instructed.
+
+
+---
+
+## R80 (task M10) — is `harith` INDEPENDENT of the finite-place theory? The Gödel frame was **already dead** (R39.5: decidable ⟹ true `Σ₁` ⟹ `Q`-provable), so classical independence is unavailable in principle; what survives is a **natural-proofs / proof-complexity barrier** (R44 ∪ R74 are ONE wall in two currencies, Razborov–Rudich type not conservativity), and R60's "provably insufficient axioms" reconciles with R39.5's "`Q` proves it" on the **feasibility axis**: the missing archimedean axiom is a proof-**compression** device, not a truth-maker (2026-07-30)
+
+*Framing round. No new computation; the inputs are R39.5 (`PRIZE.IS.DECIDABLE.NO.INDEPENDENCE.HAZARD`),
+R44 (`STRONG.APPROX.FORBIDS.FINITE.PLACE.ONLY.PROOF`), R60
+(`AXIOM.SET.CONSISTENT.NOT.MINIMAL.AND.PROVABLY.UNDER.AXIOMATISED`), R74
+(`THE.WALL.IS.THE.LARGENESS.USEFULNESS.SEPARATION.A.NATURAL.PROOFS.TYPE`), R77
+(`V2.OF.P.MINUS.1.REFUTED.THE.FORCING.THRESHOLD.IS.POLYNOMIAL.THE.PROOF.IS.EXPONENTIAL`).
+Bounded-arithmetic / proof-complexity frame fetched (Wikipedia "Bounded arithmetic": Cook's
+theorem, `S¹₂` ↔ Extended Frege, feasible provability = short propositional proofs).
+**Bit-gain toward `harith`: 0.0000 — the product is the correct LOGICAL STATUS of the prize.***
+
+### R80.0 Verdicts
+
+```text
+  M10 sub-question                     tag           verdict
+  -----------------------------------  ------------  ----------------------------------------
+  is harith independent of PA/ZFC      NO, IN        already settled by R39.5: harith is
+  (classical Godel)                    PRINCIPLE     DECIDABLE on bounded data, so it (or its
+                                                     negation) is a TRUE Sigma_1 sentence,
+                                                     hence provable in Robinson Q by
+                                                     Sigma_1-completeness.  M10's own premise
+                                                     ("Godel-shaped") was answered before it
+                                                     was asked -- and DEEP's M10 did not cite
+                                                     PRIZE.IS.DECIDABLE.NO.INDEPENDENCE.HAZARD
+  can "the finite-place theory" be a    YES, BUT      R60's four data (A1 domain, A2 prime,
+  formal object T with T not-proves     VACUOUS       A5 band, C1 admissibility) specify it --
+  harith                                              but ANY such T containing Q PROVES harith
+                                                     (Sigma_1-completeness) via the brute
+                                                     ~2^1048519.5-line certificate.  There is
+                                                     NO first-order T supseteq Q with
+                                                     T not-proves harith.  A conservativity
+                                                     theorem of the classical kind cannot exist
+  is R44's archimedean-necessity a      NO -- it is   R44 is a genuine THEOREM (strong
+  genuine independence/conservativity   a PROOF-      approximation) but it restricts a
+  result                                CLASS         SEMANTIC class of arguments: those
+                                        BARRIER       concluding x = 0 from a finite conjunction
+                                                     of finite-place valuations, which FORGET
+                                                     harith's coefficient/support constraint
+                                                     (the strong-approx witnesses are
+                                                     unconstrained algebraic integers, NOT
+                                                     c = 1_A - 1_B).  Same epistemic object as
+                                                     R74's natural-proofs barrier
+  R44 and R74: two results or one       ONE WALL,     R44 (adelic) and R74 (complexity) are the
+                                        TWO           SAME barrier: "a proof may not read only
+                                        CURRENCIES    finite-place / spectral-magnitude data."
+                                                     R44 = strong approximation; R74 = Razborov
+                                                     -Rudich largeness/usefulness.  Neither is
+                                                     T not-proves harith; both are barriers
+                                                     against a NAMED proof class
+  the right frame                       PROOF         NOT Godel (decidable), NOT descriptive
+                                        COMPLEXITY /  complexity (decidable ==> expressible).
+                                        NATURAL       R74 formalized the natural-proofs reading;
+                                        PROOFS        R77 is its proof-LENGTH shadow (poly truth
+                                                     vs exp provable = the feasible-proof gap)
+  is harith inexpressible without an    NO            decidable ==> trivially expressible.  The
+  archimedean quantifier (descriptive                wall (R74) is that no LARGE-AND-USEFUL
+  complexity)                                        archimedean spectral-magnitude predicate
+                                                     exists -- killers and typical configs share
+                                                     one lambda -- not that the property cannot
+                                                     be named
+  could bounded arithmetic give a       ONLY OVER     a feasible-unprovability (short-proof)
+  genuine "independence-shaped"          THE FAMILY,  statement is the only rigorous home for an
+  statement                              UNPROVEN     "independence" flavour; it needs the
+                                                     FAMILY harith(n), is unproven, and is not
+                                                     easier than the prize.  R77's poly-vs-exp
+                                                     gap IS its measured shadow.  At the single
+                                                     fixed instance R29's quantifier blocks any
+                                                     rigorous lower bound
+  the reframe: "find the proof" -->      HEURISTIC,   sound as a research heuristic (every
+  "identify the minimal archimedean      NOT LOGIC-   barrier points one way) but NOT logically
+  axiom"                                 ALLY FORCED  forced: no conservativity theorem licenses
+                                                     it, and the "axiom" is NOT weaker than
+                                                     harith -- it IS harith's archimedean core
+  the missing axiom's TYPE + candidate  NAMED         a BAND-AWARE UPPER bound on |N(c(zeta))|
+                                                     (R68: not a Lehmer LOWER bound); the single
+                                                     cross-place relation = the PRODUCT FORMULA
+                                                     (R44); the archimedean constant =
+                                                     Gamma(1/2) = sqrt(pi) (R44.3).  It is a
+                                                     proof-COMPRESSION device, not a truth-maker
+```
+
+### R80.1 The Gödel frame was already dead — and M10 did not cite the claim that kills it
+
+M10 (DEEP, "what did we miss?") reads: *"We never asked whether `harith` is INDEPENDENT —
+unprovable from the natural axioms … The next question is Gödel-shaped."* It is the right
+instinct pointed at the wrong logic, and the corpus already contains the refutation.
+
+> **`[SETTLED, NOT NEW]` `harith` is a single arithmetic assertion about a fixed finite object,
+> so it is **decidable by a bounded finite computation**. Hence `harith` and `¬harith` are both
+> `Σ₁`; exactly one is a **true `Σ₁` sentence**; and every true `Σ₁` sentence is provable already
+> in **Robinson arithmetic `Q`** by `Σ₁`-completeness. Therefore Gödel incompleteness and
+> independence from any sound recursively-axiomatised theory containing `Q` are **unavailable in
+> principle** (`PRIZE.IS.DECIDABLE.NO.INDEPENDENCE.HAZARD`, R39.5). M10's "Gödel-shaped" question
+> was answered before it was asked — and DEEP's M10 does not cite R39.5, which is the correction
+> this round files.**
+
+This is not a technicality about `PA` versus `ZFC`. It is the fourth appearance of the
+**single-instance quantifier** (after R29's complexity floor, R39.5 itself, R49): a single fixed
+finite instance carries **neither complexity nor independence**, because both are asymptotic
+properties of families. Any future "maybe `harith` is independent" is answered by this line.
+
+### R80.2 Specifying the finite-place theory — and the R60 ⇄ R39.5 reconciliation
+
+The task's first duty is to specify "the finite-place theory" honestly as a formal object. R60
+already did the specification: the minimal data are **four** — `A1` (domain `μ_n`, `n = 2^v`),
+`A2` (prime `p ≡ 1 mod n`), `A5` (band of width `q`), `C1` (admissibility) — every one a statement
+about **finite algebraic data** (a finite cyclic group, a congruence, a set of characters, a
+divisibility). Take `T` to be the first-order theory this data generates together with enough
+arithmetic to state the finite objects (so `T ⊇ Q`).
+
+Two corpus claims now appear to collide, and resolving the collision IS the round's content:
+
+```text
+   R60  : A1-A5 + C1 are PROVABLY INSUFFICIENT for harith (no archimedean datum)
+   R39.5: harith is decidable ==> Q proves it ==> T supseteq Q proves it
+```
+
+> **`[RECONCILED — the feasibility axis]` Both are correct and they do not contradict, because
+> they speak about **two different notions of "prove"**:
+>
+> ```text
+>    provability IN PRINCIPLE   (R39.5)  : T proves harith -- by the brute Sigma_1 witness,
+>                                          a ~2^1048519.5-line enumeration of configuration space
+>    FEASIBLE / NATURAL proof   (R60/R44): no proof reading only the finite-place data is short
+>                                          or human-surveyable; strong approximation forbids the
+>                                          valuation-only strategy outright
+> ```
+>
+> R60's "provably insufficient" is therefore **`insufficient-as-a-finite-algebraic-primitive-set`**
+> — the axioms contain no archimedean object to feed a SHORT proof — and NOT `T ⊬ harith`, which is
+> false. The precise statement R60 is entitled to is: *`harith` is under-axiomatised in a named
+> direction* (its own words: "not undecidable; under-axiomatised"). The archimedean datum is missing
+> from the **feasible** proof, present (as brute force) in the **in-principle** one.**
+
+So there is no formal independence and no conservativity theorem. The honest object is a **barrier
+against a class of feasible proofs**, and R44/R74 name the class.
+
+### R80.3 R44 and R74 are ONE wall in two currencies — Razborov–Rudich type, not Gödel
+
+Is R44's archimedean-necessity a genuine independence result, or an informal obstruction? Sharply:
+it is a **genuine theorem** (strong approximation: `ℚ(ζ_n)` is dense in the finite adeles) applied
+to obtain an **obstruction against a semantic proof class**. The class is *"arguments that conclude
+`x = 0` from a finite conjunction of finite-place valuation conditions."* Strong approximation kills
+it because those conditions have nonzero solutions — but the witnesses are **unconstrained algebraic
+integers**, not differences `c = 1_A − 1_B` of bounded support. So what R44 actually forbids is a
+proof that **discards `harith`'s coefficient/size constraint and reads only the valuations**.
+
+> **`[EXACT — one barrier, twice costumed]` R44 (adelic) and R74 (complexity-theoretic) are the
+> **same barrier**: *a proof of `harith` may not factor through finite-place / spectral-magnitude
+> data alone.* R74 states it in Razborov–Rudich's own vocabulary — the *useful* archimedean
+> spectral predicates are tiny (they hold only on the coset configurations) and the *large* ones are
+> useless (band-killers satisfy them too), the two windows disjoint by `8.58`–`14.08` bits — and R74
+> **already scoped it correctly**: *"a barrier against a NAMED class … the product is a TYPE, not an
+> impossibility result … no PRF family, no complexity class `C`."* R44 is that same TYPE in Tate's
+> currency. Neither is `T ⊬ harith`; both restrict which DATA a feasible proof may read.**
+
+This also answers the descriptive-complexity reading directly: `harith` is decidable, hence trivially
+**expressible** — there is no missing quantifier. The wall is not inexpressibility; it is that **no
+archimedean spectral-magnitude predicate is simultaneously large and useful** (R74's sharpest form:
+killers and typical configurations occupy the *same* `λ`, so no threshold separates them).
+
+**And the bounded-arithmetic frame, where an "independence-shaped" statement COULD rigorously live,
+places the whole thing.** Cook's theorem makes `S¹₂`-provability of a `Π^b₁` statement equivalent to
+polynomial-size Extended-Frege proofs — i.e. **feasible provability = short propositional proofs**.
+An honest "`harith` is unprovable in the finite-place proof system" would be exactly a
+proof-complexity lower bound of this kind. But it requires the **family** `harith(n)`, it is
+**unproven**, and it is not easier than the prize — and its measured shadow is already banked:
+
+> **`[the proof-length shadow, MEASURED]` R77: the true forcing threshold is **polynomial** in `n`
+> (`p ≈ n²/3`) while every provable one is **exponential** (`log₂p ∝ n`), the ratio growing like
+> `n/log n`. In proof-complexity currency: a **short** forcing proof should exist (the truth sits
+> `≈ 218` bits inside the forced phase at the prize) but the **known proof systems are
+> exponentially weak**. That is the feasible-unprovability statement, in its only rigorous
+> (family-level, still-unproven) home, seen empirically.**
+
+### R80.4 The reframe, priced honestly — the archimedean axiom is proof-compression, not truth
+
+If `harith` were formally independent of finite-place `T`, the prize would *reframe*: from "find the
+proof" to "identify the minimal archimedean axiom that suffices," with R44/R60/R68 having named the
+axiom's type. The task's duty (3) is to state that prize precisely; duty (4) is to kill it if
+independence is too strong. Both duties resolve together, and the verdict is **kill-then-keep**:
+
+> **`[HEURISTIC, NOT LOGICALLY FORCED]` The reframe is **not** licensed by a conservativity theorem
+> (there is none — R80.1/R80.2). It survives as a **research heuristic**, and a sharp one, because
+> every barrier points the same way. But its object must be stated correctly: **the "minimal
+> archimedean axiom" is not weaker than `harith` — it IS `harith`'s archimedean core**, and adding
+> it does not change *provability* (`T` already proves `harith`) but *proof length/naturalness* — it
+> converts the `~2^{10⁶}`-line brute certificate into a short, surveyable proof. **The archimedean
+> axiom is a proof-COMPRESSION device, not a truth-maker.***
+
+What the minimal axiom looks like, with each piece already named by the program:
+
+```text
+   TYPE       a BAND-AWARE UPPER bound on archimedean size:  |N(c(zeta))| < p^{q/2}
+              for band-vanishing bounded-coefficient c  (R68: an UPPER bound, the direction
+              the p-adic hypothesis does NOT already give -- every named height family is a
+              LOWER bound and hence logically inert here)
+   RELATION   the single cross-place relation is the PRODUCT FORMULA  prod_v |x|_v = 1  (R44):
+              it is what converts p-adic divisibility into the archimedean size bound
+   CONSTANT   the archimedean local factor is  Gamma(1/2) = sqrt(pi)  (R44.3); the corpus's
+              16 sqrt(pi) = sqrt(256 pi) sliver is that factor, and "whatever proves harith
+              computes sqrt(pi) to within the budget" (SYNTHESIS 12) is the same statement
+```
+
+The reframed prize, stated precisely: **exhibit a band-aware archimedean upper bound
+`|N(c(ζ))| < p^{q/2}` for every admissible band-vanishing `c = 1_A − 1_B` that is not
+coset-constant.** This is not a weakening of `harith` — R44.1 shows it is `harith`'s estimate route
+verbatim, and R68 shows the bound's own **equality case** (the antipodal-flip × Rudin–Shapiro class)
+is exactly what it must exclude, capping the slack at `≤ 0.2180` bits. So the axiom-hunt and the
+proof-hunt are the same hunt; naming the datum's type is progress in **knowing what must be
+invented**, not a reduction of the prize to something cheaper.
+
+### R80.5 What changed
+
+```text
+   ADDED  [SETTLED] classical Godel independence of harith is UNAVAILABLE IN PRINCIPLE (R39.5,
+                  decidable ==> true Sigma_1 ==> Q-provable); M10's Godel framing was answered
+                  before it was posed and did not cite PRIZE.IS.DECIDABLE.NO.INDEPENDENCE.HAZARD
+   ADDED  [RECONCILED] R60 "axioms provably insufficient" and R39.5 "Q proves it" do NOT
+                  conflict: they are provability-in-principle (brute Sigma_1 witness) vs feasible/
+                  natural provability.  R60's "insufficient" = under-axiomatised in a named
+                  direction, NOT T not-proves harith (which is false for T supseteq Q)
+   ADDED  [EXACT] R44 (strong approximation) and R74 (natural proofs) are ONE barrier in two
+                  currencies -- "a feasible proof may not read only finite-place / spectral-
+                  magnitude data" -- and it is Razborov-Rudich TYPE, not a conservativity theorem;
+                  R44 forbids the valuation-only strategy that discards the coefficient constraint
+   ADDED  [EXACT] the descriptive-complexity reading is null: harith is decidable hence
+                  expressible; the wall is no-large-and-useful archimedean predicate (R74), not a
+                  missing quantifier
+   ADDED  [PLACED] bounded arithmetic (Cook: S^1_2 <-> Extended Frege; feasible = short proofs)
+                  is the ONLY rigorous home for an "independence-shaped" statement; it needs the
+                  FAMILY harith(n), is unproven, not easier than the prize, and R77's poly-vs-exp
+                  forcing gap is its measured shadow
+   ADDED  [HEURISTIC] the "identify the minimal archimedean axiom" reframe is a research
+                  heuristic, NOT logically forced (no conservativity theorem), and the axiom is
+                  NOT weaker than harith -- it is harith's archimedean core; it is a proof-
+                  COMPRESSION device (brute 2^{~10^6} lines --> short proof), not a truth-maker
+   ADDED  [NAMED] the axiom's type = band-aware UPPER bound |N(c(zeta))| < p^{q/2} (R68); the
+                  cross-place relation = product formula (R44); the archimedean constant =
+                  Gamma(1/2) = sqrt(pi) (R44.3)
+   BIT-GAIN       0.0000; the product is the correct LOGICAL STATUS of the prize, not a bound
+```
+
+**The finding, in one sentence.** M10's "is `harith` independent?" has a clean and already-banked
+negative answer at the level it was asked — a single decidable instance is provable in `Q` if true,
+so Gödel independence is impossible in principle — and the honest object underneath it is **not**
+independence but a **natural-proofs / proof-complexity barrier** (R44 and R74 are one wall in two
+currencies), which reconciles R60's "insufficient axioms" with R39.5's "provable in `Q`" on the
+**feasibility axis**: the archimedean datum the program has named (a band-aware **upper** bound on
+`|N(c(ζ))|`, carried by the product formula, with `Γ(1/2) = √π` as its constant) is missing from any
+**short** proof and present only in the **brute-force** one, so it is a proof-**compression** device
+rather than a truth-maker — which prices the prize correctly as *"requires a non-natural,
+archimedean-input proof,"* not *"requires cleverness,"* and not *"is independent."*
