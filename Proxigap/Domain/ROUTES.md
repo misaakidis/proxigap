@@ -20174,3 +20174,22 @@ bits: a completion supplies the archimedean **local factor**, `harith` is the ar
 sup**, and the classical Γ-factor's independence from RH is the analogy correctly telling us so;
 the strip, the Euler product and Voronin are vocabulary, each killed on contact by a different
 structural fact (no involution; a finite product; inverted rigidity direction).
+
+---
+
+## R89 (task #145) — the critical LINE's avatar, and reals from the discrete field [STUB, in progress] (2026-07-30)
+
+*PART 1: R88 killed the strip (a region); the LINE is the fixed locus of the involution `s ↔ 1−s`,
+and we DO have an involution (`S`/`T` mirror). Stress the claim that the fixed locus appears TWICE,
+split along R88's own local/global triage — measure side (`√n` self-dual Haar, local/inert) and sum
+side (the exponent `½` in R44's global sup `|N(c(ζ))| < p^{q/2}` = square-root cancellation).
+KILL-TESTS: (i) is `q/2` genuinely the unitary/self-dual axis in Tate's sense, or counting
+numerology? — go back to how R44 DERIVED the sup; (ii) the Weil precedent (function-field RH =
+`|α| = √q`): is place-2 solvability literally the proven side, and what does our sum lack that
+Weil's proof has? (iii) is R46's mirror fixed point `i` content or decoration? PART 2: adjudicate
+`notes/construction_reals_scan.md` and STRESS the Eudoxus construction (almost-homomorphisms
+`f : ℤ → ℤ`) — is any banked object literally an almost-homomorphism whose Eudoxus class IS a real
+the program produces? Plus THE AUDIT: state and test the place-selection law (solved ⟹ a single
+rational; open ⟹ an archimedean limit/sup), resolving the R39.5 decidability apparent violation
+precisely or downgrading the law honestly.*
+
