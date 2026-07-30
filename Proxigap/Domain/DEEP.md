@@ -4392,3 +4392,55 @@ only the top rung — LADDER COMPLETENESS IS UNTESTABLE ON ANY EXISTING
 PLATFORM and P8 must be a binary RIPPLE counter; prominence, not
 global z, for future preregistrations (small-N global-z misfire
 documented). H1′'s remaining exposure is entirely at k = 3.
+
+---
+
+## Harmonics in nature, from the crystal (2026-07-30, orchestrator; mostly exact/definitional, tags inline)
+
+**1. Harmonics ARE characters. [EXACT]** The overtone series — integer
+multiples r·f₀ of a fundamental — is the dual group in action: any
+system with a periodic symmetry has excitations labeled by the
+characters of that symmetry, and characters of a circle/cycle are
+indexed by integers. Nature is full of harmonics because nature is
+full of periodic symmetry, and Pontryagin duality does the rest. Our
+rows r are literally the harmonic numbers.
+
+**2. The octave is the fold; pitch classes are the shells. [EXACT, and
+the roundest item]** Music's most basic structure — every note is a
+(pitch class, octave) pair — is exactly the model's radial
+decomposition r = 2^{v₂(r)} · (odd part): the odd part is the pitch
+class, v₂ is the octave number. Octave equivalence (r ~ 2r) IS the
+fold identification; the dyadic tower IS the octave ladder; the Galois
+action (odd multipliers) permutes pitch classes and never changes
+octave — spacelike, as R52 classified it. Humanity's oldest
+mathematical perception — that doubling a frequency gives "the same
+note" — is a direct perception of the model's radial geometry.
+
+**3. Perfect harmonicity = crystallinity. [EXACT]** A periodic impulse
+train's spectrum is a comb: the harmonic spectrum IS the dual comb,
+i.e. OUR CRYSTAL, and the vacuum/uncertainty/stationarity theorems say
+combs are precisely the zero-energy, minimum-uncertainty, dynamics-
+surviving states. "Why does nature produce clean integer overtone
+series?" = "why combs?" — answered by the crystal's extremality. Real-
+world INHARMONICITY (stiff piano strings' stretched overtones) is
+departure from the crystal — the defect/gas sector, with the census's
+crystal/gas split as the model's version of harmonic vs inharmonic
+sound.
+
+**4. Consonance and resonance: the divisor lattice and low heights.
+[STRUCTURAL + classical Mathieu material]** Two tones interact through
+shared overtones — the gcd lattice; in-model, mode coupling runs on
+gcd structure (collision degeneracy, Galois orbits). Locking of
+coupled oscillators (orbital resonances, mode locking) happens at
+small-denominator rationals with strength graded by order — the Arnold
+tongue hierarchy of the Mathieu material (H7), with the parametric /2
+privileged. Note the pleasing convergence with the R68 theme: nature's
+resonances select LOW-HEIGHT rationals — the archimedean height
+measures which frequency ratios are dynamically accessible.
+[Psychoacoustic consonance involves biology; only the interaction
+structure is claimed, not perception.]
+
+One line: *harmonics are the dual group made audible; the octave is
+the fold; a perfectly harmonic tone is a crystal and an inharmonic one
+is its gas; and what nature locks onto — like what our program keeps
+meeting — is the low-height rationals.*
