@@ -5356,3 +5356,54 @@ INVERSE axis from SK (radial-ultrametric/lateral-Hamming vs SK's
 lateral-overlap-ultrametric), and the census reads replica-symmetric
 (no lateral tree). The user's material confirms the reference frame;
 H8 is the discriminating experiment against it. No change, cross-linked.
+
+---
+
+## Aperiodic solids: superspace, the Hull, and why R33's impossibility is the SAME statement (2026-07-30, user's aperiodic-order material)
+
+The user's aperiodic-solids cluster (superspace crystallography, the
+Hull, cut-and-project) does not challenge R33's "no quasicrystal over
+finite fields" — it EXPLAINS it, and gives two exact objects.
+
+**1. Superspace = the tower lift, and it explains R33. [EXACT]**
+Superspace crystallography's core move: an aperiodic structure is a
+CUT (projection) of a PERIODIC structure in higher dimension —
+periodicity is recovered by adding dimensions (cut-and-project). R33
+proved quasicrystals are impossible over finite fields. These are the
+same statement: **a finite domain has NO higher dimension to project
+from.** Over ℝ the extra "internal space" is available (the
+irrational-slope window of cut-and-project); over 𝔽_p everything is a
+single finite cyclic orbit — no internal space, no aperiodic slice.
+So the model's version of "why can't 𝔽_p host a quasicrystal" is "𝔽_p
+has no superspace" — and the place the superspace WOULD live is exactly
+the archimedean/solenoid completion the program keeps meeting. The gas
+sector is not an aperiodic solid; it is what the crystal looks like
+with the superspace amputated.
+
+**2. The Hull = the solenoid. [CANDIDATE-EXACT, formalizable]** The
+Hull of an aperiodic order is the topological closure of all
+translates of the configuration — the orbit-closure compact space
+whose dynamics dictates diffraction and DOS. For our tower: the
+translation orbit of the crystal comb, closed across ALL tower levels,
+IS the 2-adic solenoid (R43's inverse limit). So the aperiodic-order
+Hull formalism gives a NAME and a toolkit to the object R43 flagged as
+the tower's honest bulk completion: the crystal's Hull is the
+solenoid, its diffraction is the comb (pure-point — because it IS
+periodic at every finite level), and the DOS is the shell spectrum
+(R70's Vladimirov eigenvalues). The aperiodic-order machinery
+(harmonic analysis on the Hull, the dynamical spectrum) is a borrow
+candidate for computing the model's spectral quantities — and it is
+the RIGHT frame because our object sits at the degenerate (periodic)
+boundary of exactly that theory.
+
+**3. Incommensurate phases = the continuum's luxury, killed at 𝔽_p
+identically.** Irrational period ratios from competing sublattices need
+ℝ (irrationality is archimedean). At 𝔽_p all ratios are finite/rational
+— the R33 theorem again, from the incommensurate side. Bells and gongs
+(inharmonic partials) are the acoustic incommensurate phase; the
+harmonics section already banked them as "the continuum's
+quasicrystals." One consistent picture across three of the user's
+recent threads (harmonics, glass, aperiodic order): **the finite domain
+is exactly the locus where aperiodicity, incommensurability, and
+quasicrystallinity all become impossible together — because they are
+one archimedean phenomenon, and 𝔽_p is the place without it.**
