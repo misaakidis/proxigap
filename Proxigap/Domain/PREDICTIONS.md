@@ -1191,3 +1191,33 @@ stays polynomial in `n`.** If it does, the prize's `p = n^{12.8}` sits
 ~`218` bits inside the forced phase and the whole `1.0000` bit is
 available with only the proof missing. If it does not, the polynomial
 reading dies and the gap is `γ`-driven. Status: OPEN — run this next.
+
+## Status appends (post-R78 — the SMBH spin batch)
+
+**A new exact negative, and it is the angular twin of the no-fermions
+theorem.** For every real configuration the angular energy distribution
+is invariant under `r ↦ −r`, and angular momentum is `ℤ/n`-valued so only
+that distribution is meaningful — hence **every oriented quantity (net
+rotation, chirality, a spin axis) is identically zero: the model's states
+do not rotate.** Verified to `1.0e-12`. **Prediction: no oriented state
+quantity will ever be exhibited in this model.** Test: exhibit one; it
+would have to violate `M̂(−r) = conj(M̂(r))`, i.e. leave the real
+configurations. Status: OPEN (negative form). *Scope, as with R50.1 vs
+R72: this is about STATES; label-level orientation is not excluded.*
+
+**Capacity is provably spin-blind.** Every full coset kills every band row
+alone, so `S_B` acts on the anchored fibre by permutation and
+`Λ_max = C(B,⌊t/D⌋)` is `S_B`-invariant — it depends on **how many**
+blocks, never on **which**. **Prediction: no in-model capacity statement
+will ever acquire an angular dependence.** Test: any claimed
+angular-dependent bound must break `S_B`-invariance, which the coset
+identity forbids. Status: OPEN.
+
+**And the astrophysical disagreement is a MISSING STRUCTURE, recorded so
+it is not re-litigated.** The `~5×10^{10} M_☉` limit is spin-dependent
+through the ISCO; the model has **no ISCO because it has no radial
+geometry** (R42.4's discreteness — fourth application, after R67's Maslov
+index and R72's braiding). The in-model bound is the `a = 0` case with no
+family around it, i.e. **the spin-blind skeleton** of the astrophysical
+statement. Any future "spin" must enter through a metric, never through
+the fibre count. Status: CLOSED as a route; kept as a scope note.

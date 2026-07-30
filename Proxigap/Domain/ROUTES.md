@@ -17877,3 +17877,162 @@ budget against `⌈w/2⌉` forced zeros while the budget scales with the domain;
 persists, the prize's `p = n^{12.8}` sits some `218` bits **inside** the forced phase and the whole
 `1.0000` bit is there for the taking, which makes the matched-`γ` sweep — cheap, named, not yet run —
 the single most valuable experiment on the board.
+
+---
+
+## R78 (task #132) — the SMBH spin batch: **the model's states do not rotate** — every configuration's angular distribution is `r ↦ −r` symmetric, so net rotation is identically zero and three of the four seeds die on one line; capacity is **provably** angular-blind (the fibre is `S_B`-symmetric), and the disagreement with the spin-dependent mass limit resolves as a **missing structure**, not a contradiction (2026-07-30)
+
+*Adjudication of the pre-registered contacts. `AngularMomentum.lean`'s rotation number is the exact
+object, as directed. Arithmetic in `experiments/r78_smbh_spin.py`. **Bit-gain toward `harith`:
+0.0000 — a physics-face round: one exact theorem, one exact structural statement, three kills with
+reasons, and one refinement.***
+
+### R78.0 Verdicts
+
+```text
+  seed / contact                     tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  SPIN = the fibre's angular content  [EXACT,       THE STATES DO NOT ROTATE: for any REAL
+   (the rotation number as the        KILLING]      configuration M-hat(-r) = conj(M-hat(r)),
+   exact object)                                    so the energy spectrum is EVEN in r
+                                                    (verified to 1.0e-12, 18 configurations,
+                                                    n = 16, 32, 64).  Angular momentum is
+                                                    Z/n-valued, so only the DISTRIBUTION of r
+                                                    is invariant -- and it is reflection-
+                                                    symmetric for every configuration, so
+                                                    every ORIENTED quantity vanishes
+                                                    identically.  The angular twin of R50.1
+  chaotic accretion / retrograde      KILLED,       there is no net rotation before or after,
+   spin-down                          REFINED       so nothing to reduce and no prograde/
+                                                    retrograde distinction.  And the
+                                                    well-defined even quantity <L^2> goes the
+                                                    WRONG WAY: a block's angular spread is
+                                                    LARGER than a random support's (128 vs
+                                                    87.6 at n=32; 402.3 vs 341.4 at n=64)
+  the spin-dependent mass limit       [EXACT] --    CAPACITY IS ANGULAR-BLIND, with a proof
+                                      PROVED, not   rather than a check: every full coset kills
+                                      just checked  every band row alone, so the block-
+                                                    relabelling group S_B acts on the fibre by
+                                                    permutation and Lambda_max = C(B, t/D) is
+                                                    S_B-INVARIANT -- it cannot depend on WHICH
+                                                    blocks, only on HOW MANY
+  -> the astrophysical disagreement    REFINED,      the ~5e10 M_sun limit is spin-dependent
+                                      NOT A         through the ISCO; the model has NO ISCO
+                                      CONTRADICTION because it has no radial geometry
+                                                    (R42.4's discreteness -- the same reason
+                                                    that killed the Maslov index at R67 and
+                                                    braiding at R72).  Nothing for spin to
+                                                    modulate: the in-model bound is the a = 0
+                                                    case with no family around it
+  spin-flip in mergers                 KILLED        no orientation exists to flip; same one
+                                                    line as the first two
+  the Galactic Centre GeV excess       KILLED        no photons (R50), no GeV, no cross-
+                                      [VOCAB]       section; the corpus's only "excess" is a
+                                                    configuration COUNT sharing nothing but
+                                                    the English word.  Killed fast, as
+                                                    instructed
+```
+
+### R78.1 The exact theorem: reflection symmetry kills the whole angular programme
+
+`AngularMomentum.lean` makes the mode label `r` the rotation number (`r/n`), and rotations act on
+functions by translation, so the generator's eigenvalue on `χ_r` is `r`. For any **real**
+configuration — `1_M`, or any difference `1_A − 1_B` — `M̂(−r) = conj(M̂(r))`, hence
+
+```text
+      E(r) := |M-hat(r)|^2  is EVEN in r        max |E(r) - E(-r)| = 1.016e-12  (18 configs)
+```
+
+> **`[EXACT]` Angular momentum here is `ℤ/n`-**valued**, so an "expectation" needs a choice of
+> fundamental domain and is not invariant; the only invariant object is the **distribution** of `r`,
+> and that distribution is `r ↦ −r` symmetric for **every** configuration. **Therefore every
+> oriented quantity — net rotation, chirality, a spin axis — is identically zero: the model's states
+> do not rotate.**
+>
+> This is the **angular twin of R50.1's no-fermions result**: a statement about the state space, not
+> about labels — and, exactly as there, it does not forbid label-level structure (R72's mid-shell
+> fermion lives on labels). But no seed in this batch is about labels: all four ask for an oriented
+> state quantity, so **one line disposes of three of them.**
+
+### R78.2 Chaotic accretion: killed as posed, and the even quantity runs the wrong way
+
+The seed asks whether adding a random block reduces the net rotation number in expectation. **By
+§R78.1 it is `0` before and after.** What *is* well defined is the reflection-even spread
+`⟨L²⟩ = Σ r²E(r)/ΣE(r)` on the symmetric range:
+
+```text
+   n = 32 : random support 87.6   block (coset) support 128.0    (n^2/12 = 85.3)
+   n = 64 : random support 341.4  block (coset) support 402.3    (n^2/12 = 341.3)
+```
+
+> **`[KILLED, REFINED]` A block's angular spread is **larger** than a random support's, so even the
+> even proxy moves the wrong way: accreting a block does not "spin down" anything. **The
+> astrophysical lever arm has no in-model analogue because there is no radius, hence no lever** —
+> the retrograde-favoured asymmetry is a statement about orbital geometry, and the model has none.
+
+### R78.3 The mass limit: capacity is provably angular-blind, and the disagreement is a missing structure
+
+> **`[EXACT — proved, not merely checked]` Every full `μ_D`-coset annihilates every band row on its
+> own (`Σ_{x∈coset} g^{rx} = 0` for `r < D`), so the block-relabelling group `S_B` maps block-unions
+> to block-unions and fixes the zero syndrome. Hence it acts on the anchored fibre by permutation and
+> **`Λ_max = C(B, ⌊t/D⌋)` is `S_B`-invariant: it cannot depend on WHICH blocks, only on HOW MANY.**
+> Capacity is **spin-independent in-model**, exactly as pre-registered — and now with a proof.
+
+> **`[REFINED, NOT A CONTRADICTION — the interesting item, as flagged]` The `~5×10^{10} M_☉` limit
+> is spin-dependent through the **ISCO** (hence radiative efficiency and the disc/self-gravity
+> balance). **The model has no ISCO, because it has no radial geometry at all** — R42.4's
+> discreteness argument, the same one that removed the Maslov index (R67) and braiding (R72). So
+> there is **nothing for spin to modulate**, and the in-model capacity bound is the `a = 0` case with
+> no family around it. **The model's statement is the spin-blind skeleton of the astrophysical one**,
+> and any future "spin" must enter through structure the model does not have (a metric), never
+> through the fibre count. That is a refinement of the disagreement rather than a kill of either
+> side, and it is the honest outcome the brief asked for.
+
+### R78.4 Spin-flip and the GeV excess
+
+> **`[KILLED]` Spin-flip in mergers** would have to reorient a dominant Galois component; by §R78.1
+> there is no orientation to flip. Same one line.
+>
+> **`[KILLED — VOCAB, fast]` The GeV excess.** No photons (R50 killed the photon row twice), no GeV,
+> no cross-section. The corpus's only "excess" is the census's excess-over-annealed — a **count of
+> configurations** — sharing nothing with the astrophysical object but the English word.
+
+### R78.5 What changed
+
+```text
+   ADDED  [EXACT] THE MODEL'S STATES DO NOT ROTATE: for every real configuration the energy
+                  spectrum is EVEN in r (verified to 1.0e-12), angular momentum is Z/n-valued
+                  so only the distribution is invariant, and that distribution is r -> -r
+                  symmetric -- every oriented quantity vanishes identically.  The angular
+                  twin of R50.1's no-fermions result, and it disposes of three seeds at once
+   ADDED  KILLED  chaotic-accretion spin-down as posed (nothing to reduce), and the even
+                  proxy <L^2> runs the WRONG WAY: a block's spread exceeds a random support's
+                  (128 vs 87.6 at n=32; 402.3 vs 341.4 at n=64).  No radius, so no lever arm
+   ADDED  [EXACT] CAPACITY IS ANGULAR-BLIND, PROVED: each full coset kills every band row
+                  alone, so S_B acts on the anchored fibre by permutation and
+                  Lambda_max = C(B, t/D) is S_B-invariant -- WHICH blocks cannot matter, only
+                  HOW MANY
+   ADDED  REFINED the astrophysical disagreement is a MISSING STRUCTURE, not a contradiction:
+                  the ~5e10 M_sun limit is spin-dependent through the ISCO, and the model has
+                  no ISCO because it has no radial geometry (R42.4, the fourth application
+                  after R67 and R72).  The in-model bound is the a = 0 case with no family
+   ADDED  KILLED  spin-flip in mergers (no orientation to flip) and the GeV excess (VOCAB:
+                  no photons, no GeV, no cross-section; the corpus's "excess" is a count)
+   BIT-GAIN       0.0000
+```
+
+**The finding, in one sentence.** The spin batch closes on a single exact fact about the state
+space: **for every real configuration the angular energy distribution is invariant under `r ↦ −r`,
+and angular momentum is `ℤ/n`-valued so only that distribution is meaningful — hence every oriented
+quantity is identically zero and the model's states do not rotate**, which is the angular twin of
+R50.1's no-fermions theorem and which kills the chaotic-accretion spin-down (nothing to reduce; and
+the reflection-even proxy `⟨L²⟩` even runs backwards, a block's spread exceeding a random support's)
+and the merger spin-flip (no orientation to flip) on the same line; the one contact that was flagged
+as interesting resolves in the model's favour and with a proof — **`Λ_max = C(B,⌊t/D⌋)` is
+`S_B`-invariant because every full coset kills every band row alone, so capacity depends on how many
+blocks and never on which, i.e. it is provably spin-blind** — and its disagreement with the
+spin-dependent `5×10^{10} M_☉` limit is not a contradiction but a **missing structure**: that limit
+is spin-dependent through the ISCO, the model has no ISCO because it has no radial geometry
+(R42.4's discreteness, in its fourth application), so there is nothing for spin to modulate and the
+in-model bound is the `a = 0` case with no family around it; the GeV excess is `[VOCAB]` and dies
+fast, as instructed.
