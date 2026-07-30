@@ -1075,3 +1075,49 @@ H8. **Two-axis ultrametricity (added 2026-07-30).** On a chain-driven
     axiom + the fibres-are-cubes correction + measured concentration.
     Status: OPEN — the model's only prediction that DISCRIMINATES it
     from SK-type theories on one dataset.
+
+## Status appends (post-R75 — the near-flip round)
+
+**R74's map made a prediction and it held.** The map said the
+archimedean channels stay null and the place-2 channel is the one that
+might not be. **It is not: band-killers carry systematically higher
+`(X+1)`-order than weight-matched random configurations, ratio `1.21 →
+8.03`, monotone in `p`, saturating at `ord = φ(n)` exactly.** The three
+archimedean channels sit at `0.99–1.04`. **This is the first non-null
+channel in the program**, and the map's second successful prediction.
+Status: the map is now twice-confirmed and stays adopted as triage.
+
+**The successor question (R69) is ANSWERED and CLOSED.** A bound
+`ord ≥ β·φ(n)` exists with `β = 1` — but it **is** the window note's
+large-`p` rigidity at the place 2 (`ord = φ(n) ⟺ the support is
+antipodally paired`, the sign-blind shadow of §7(c2)'s forced antipodal
+symmetry), so it inherits that threshold: `log₂p > 5629.1` at the prize
+against the challenge's `256`. **Bit-gain at the prize `0.0000`;
+`1.0000` in the large-`p` phase, where it is the note's theorem
+restated.** Status: CLOSED as a route; the address remains exact.
+
+**A new registry item, and it is the sharpest thing the round produced.**
+The place-2 saturation occurs **far below** the provable threshold:
+measured complete at `p = 12289 = 2^{13.6}` where the note's theorem
+needs `p > 2^{80}` (at `n=32, q=2`). **The distance between the true
+forcing threshold and the provable one is now a number.** Prediction:
+**every cell will show saturation at a `p` exponentially below its
+provable threshold**, and closing that gap is worth the full `1.0000`
+bit. Test: measure `ord` saturation at `n = 64, 128` and compare with the
+note's per-cell threshold. Status: OPEN — and it is the most concrete
+open lever the program currently has.
+
+**A correction to R73 that the map depends on.** *"The band is a rule for
+the trivial group and for nothing else"* is exact **for multipliers**
+(subgroups of `(ℤ/n)^×` acting on the frequency index) and **false for
+translations**: the band condition is invariant under the **full additive
+`ℤ/n`**, order `2^{20}`. Coordinate 2 of the triage map must be scored
+with both groups; `ord_{(X+1)}` is invariant under the large one, which is
+why it scores best of anything in the corpus.
+
+**And a unit correction that changes what is worth asking.** One unit of
+`ord` is `1/φ(n) = 1.9 × 10^{−6}` bits, not one bit. Only bounds of the
+form `ord ≥ β·φ(n)` have value (`β` bits). Near-flips are worth
+`2^{v₂(offset)}/φ(n)` — **up to `0.5` bits for a 2-adically deep offset**,
+`2 × 10^{−6}` for an odd one — so the family is *not* uniformly worthless
+and future work must state the offset's valuation.

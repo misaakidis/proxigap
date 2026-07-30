@@ -17329,3 +17329,226 @@ whose discriminator is that our first-moment bound is *tight*, placing the model
 k-NAE/k-coloring class exactly where the banked no-glass theorem independently puts it; and the
 remaining two angles are a complexity **split** along the two-branch law (not R29's refuted floor)
 and an exact rename of the tower height as FFT depth.
+
+---
+
+## R75 (task #129) — the near-flip round: **the fourth channel is NOT null** — band-killers are pushed toward maximal `(X+1)`-order and **saturate at `ord = φ(n)`** (the flip class, `1.0000` bit) as `p` grows, which identifies my own successor question as the **sign-blind shadow of the window note's forced antipodal structure**; plus a load-bearing correction to R73's coordinate 2 (the band **is** translation-invariant) and to the brief's units (2026-07-30)
+
+*Dispatched by R74's triage map. Instruments: R69's valuation formula, R73's autocorrelation /
+symmetrised-band invariants. Arithmetic in `experiments/r75_near_flip_place2.py` — exhaustive fibre
+enumeration, exact `F₂` arithmetic. **Scored on the map first, as required.** Relay noted: the
+formalizer's corrected-τ run (`ST.MODULAR.CORRECTED.TAU`) supersedes `c = n^{3/2}ζ₈` by
+`c = √n·ζ₈`; **no R68–R74 entry or claim of mine quotes the old constant** (checked), so nothing of
+mine needs amending.*
+
+### R75.0 Verdicts
+
+```text
+  item                                tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  score on the map (required first)   [PASS]        coordinate 1: ESCAPES (place-2, not a
+                                                    function of the spectral magnitudes).
+                                                    coordinate 2: invariant under the
+                                                    TRANSLATION group Z/n, order 2^20 -- the
+                                                    best score any object in the corpus has
+  -> and a CORRECTION to R73           CORRECTED     R73's "the band is a rule for the trivial
+                                                    group and for nothing else" is exact FOR
+                                                    MULTIPLIERS and FALSE for translations:
+                                                    the band condition IS invariant under the
+                                                    full additive Z/n.  Coordinate 2 must be
+                                                    read with both groups
+  the brief's units                    CORRECTED     one unit of ord is 1/phi(n) = 1.9e-6
+                                                    BITS, not one bit.  A useful lower bound
+                                                    must have the form ord >= beta*phi(n),
+                                                    worth beta bits.  Near-flips are worth
+                                                    2^{v_2(offset)}/phi(n): up to 0.5 bits for
+                                                    a deep offset, 2e-6 for an odd one
+  THE FOURTH CHANNEL                   NOT NULL      the first non-null channel in the
+                                       [MEASURED]    program: killer/random mean-ord ratio
+                                                    1.21 -> 8.03, MONOTONE IN p, and at large
+                                                    p the killers SATURATE at ord = phi(n)
+                                                    exactly (8 of 8 at n=16, 16 of 16 at
+                                                    n=32) -- i.e. c_fold = 0 mod 2, the FLIP
+                                                    class, worth 1.0000 bit
+  what the saturation IS               [EXACT]       ord = phi(n) <=> the support is
+                                                    antipodally paired = the SIGN-BLIND shadow
+                                                    of the window note's forced antipodal
+                                                    symmetry (7(c2)).  R69's slogan "mod 2 the
+                                                    signs die" is exactly why the shadow is
+                                                    weaker than the note's structure
+  the successor question               ANSWERED,     YES, a lower bound exists and saturates
+                                       AND CLOSED    at beta = 1 -- but it IS the note's
+                                                    large-p rigidity at a different place, so
+                                                    it inherits that threshold.  At the prize
+                                                    the note needs log2 p > 5629 (flat) and
+                                                    the challenge has 256: 0.0000 bits
+  the nuance worth keeping             [MEASURED]    the saturation happens FAR below the
+                                                    note's provable threshold (p = 12289 =
+                                                    2^13.6 against a predicted 2^80 at
+                                                    n=32,q=2), so the true forcing threshold
+                                                    is much lower than any theorem covers --
+                                                    the note's 8.2 observation, now measured
+                                                    in the place-2 channel
+  duty D: v_2(offset) among killers    [MEASURED]    non-null but NOT monotone: killers are
+                                                    depleted at v_2 = 1 and enriched at
+                                                    v_2 = 0 and 2 (n=16,q=1,p=97:
+                                                    73/7/20 % against the null 57/28/14 %).
+                                                    Reported, not interpreted
+```
+
+### R75.1 Scoring on the map — and R73's coordinate 2 needs a correction
+
+> **`[PASS, and a correction]` **Coordinate 1**: `ord_{(X+1)}(c_fold mod 2)` is a place-2 invariant,
+> not a function of the spectral magnitudes — it **escapes**, which is why the map dispatched this
+> round. **Coordinate 2**: `ord` is invariant under multiplication by units of `F₂[X]/(X^h+1)`, in
+> particular by `X^s` — i.e. under **translation** of the configuration — and the band condition is
+> translation-invariant too, since `c ↦ c(·+s)` sends `ĉ(r) ↦ ζ^{−rs}ĉ(r)` and vanishing is
+> preserved.
+>
+> **So R73's coordinate 2 was stated too broadly and must be corrected.** *"The band is a rule for
+> the trivial group and for nothing else"* is exact **for multipliers** (subgroups of `(ℤ/n)^×`
+> acting on the frequency index) and **false for the additive group**:
+>
+> ```text
+>    multiplier group of the band  :  trivial            (R73, exact, unchanged)
+>    translation group of the band :  Z/n, order 2^20    (this round)
+> ```
+>
+> The two are compatible — translations act on the configuration, multipliers on the frequency — but
+> the map's coordinate 2 must be read with both, and `ord_{(X+1)}` is invariant under the **large**
+> one. **This invariant therefore scores ESCAPE on coordinate 1 and `2^{20}` on coordinate 2, the
+> best score any object in the corpus has had** — which is exactly why the question deserved a round,
+> and it is the map working as designed.
+
+### R75.2 The units — the brief's premise, corrected
+
+`v₂(sepRes)/φ(n) = a + ord/φ(n)`, so **one unit of `ord` is `1/φ(n) = 1.9 × 10^{−6}` bits, not one
+bit.**
+
+```text
+   ord = phi(n)   (only when c_fold = 0 mod 2: the FLIP class, a >= 1)  ->  1.000000 bits
+   ord = phi(n)/2                                                      ->  0.500000 bits
+   ord = 512                                                           ->  0.000977 bits
+   ord = 1                                                             ->  0.000002 bits
+   a near-flip with c_fold mod 2 = X^a + X^b has ord = 2^{v_2(b-a)}, hence
+      v_2(offset) = 0, 5, 10, 17, 18, 19  ->  0.000002, 0.00006, 0.00195, 0.25, 0.5, 1.0 bits
+```
+
+> **`[CORRECTED]` The near-flip family is **not uniformly worthless**: a 2-adically deep offset is
+> worth up to `0.5` bits and only the odd-offset ones are worth `2 × 10^{−6}`. So the successor
+> question must be asked in the right units — not *"is there a lower bound on `ord`?"* (any constant
+> bound is worth ~0) but **"is there a lower bound of the form `ord ≥ β·φ(n)`?"**, whose answer is
+> worth exactly `β` bits.
+
+### R75.3 The fourth channel is NOT null — and it saturates
+
+Killers = genuine band-vanishing differences (all same-fibre pairs, exhaustive); null = admissible
+disjoint pairs at the same `(n,t)`.
+
+```text
+   cell            p        #killers   mean ord   | random mean | ratio
+   n=16 q=1 t=4       97      17522     2.4271    |   2.0032    | 1.212
+   n=16 q=1 t=4      193       8138     3.3561    |   1.9935    | 1.684
+   n=16 q=1 t=4    12289       2058     8.0000 (= phi(n))       | 3.900
+   n=16 q=3 t=4       97          6     8.0000 (= phi(n))       | 3.923
+   n=32 q=1 t=2       97       1112     3.3381    |   2.1330    | 1.565
+   n=32 q=1 t=2    12289        120    16.0000 (= phi(n))       | 7.457
+   n=32 q=2 t=4       97      64188     2.5146    |   2.0090    | 1.252
+   n=32 q=2 t=4      193      15900     3.2725    |   1.9735    | 1.658
+   n=32 q=2 t=4    12289         28    16.0000 (= phi(n))       | 7.939
+   n=32 q=3 t=4    12289         28    16.0000 (= phi(n))       | 8.027
+```
+
+> **`[MEASURED — the first non-null channel in the program]` The ratio is monotone in `p` and the
+> killers **saturate at `ord = φ(n)` exactly** — every surviving killer at `p = 12289` has
+> `c_fold ≡ 0 (mod 2)`. In bits the excess runs `0.032 → 0.081 → 0.874` at
+> `n=32, q=2, t=4` for `p = 97, 193, 12289`. **Where the three archimedean channels sat at
+> `0.99–1.04` (R16, `NEG.DEPLETION`, R68.4), this one runs to `8.03`.** R74's map predicted exactly
+> this asymmetry — archimedean channels null, the place-2 channel possibly not — and the prediction
+> holds.
+
+> **`[EXACT]` And what the saturation *is*: `ord = φ(n) ⟺ c_fold ≡ 0 (mod 2) ⟺ the support is
+> antipodally paired`, which is the **sign-blind shadow** of the window note's forced antipodal
+> symmetry (§7(c2): `f_D(e+n/2) = +f_D(e)`). R69's slogan — *mod 2 the signs die* — is exactly why
+> the shadow is weaker than the note's structure: the place-2 channel sees "the support is
+> antipodally paired" and cannot see which sign pattern realises it. **So the place-2 channel is
+> measuring the note's large-`p` rigidity theorem, from a different place and with the signs
+> discarded.**
+
+### R75.4 The successor question: answered YES, and thereby closed
+
+> **`[ANSWERED, AND CLOSED]` A lower bound of the form `ord ≥ β·φ(n)` **does** exist, with `β = 1`
+> — and it **is the window note's large-`p` rigidity at the place 2**, so it inherits that theorem's
+> threshold. At the prize the note's flat rung-0 condition needs `log₂p > 5629.1` (R68.5) and the
+> challenge supplies `256`. **Bit-gain at the prize: `0.0000`.** The successor question R69 opened is
+> therefore closed the same way its parent was: the bits exist, they saturate at exactly the
+> `1.0000` bit R69 predicted for the flip class, and no theorem reaches them at the challenge's `p`.
+>
+> **The nuance that survives, and it is the round's most useful residue.** The saturation happens
+> **far below** the note's provable threshold: at `n = 32, q = 2` the note needs `p > 2^{80}` and the
+> killers are already fully saturated at `p = 12289 = 2^{13.6}`. **The true forcing threshold is much
+> lower than any theorem covers** — the note's own §8.2 observation (*"truth is far stronger than the
+> theorem"*), now measured in a second, independent channel and in the sharpest possible form
+> (saturation, not a trend). **Whoever closes the gap between the measured forcing threshold and the
+> provable one collects the whole `1.0000` bit, and that gap is now a number, not an impression.**
+
+**Duty D, reported without over-interpretation.** Among killers whose `c_fold mod 2` has weight 2
+(the near-flips proper), the `v₂(offset)` histogram is non-null but **not monotone**: at
+`n=16, q=1, p=97` the killers run `73 / 7 / 20 %` at `v₂ = 0,1,2` against the null's `57 / 28 / 14 %`
+— depleted at `v₂ = 1`, enriched at both `0` and `2`. Small samples at several cells; recorded as
+measured, with no mechanism attached.
+
+### R75.5 What changed
+
+```text
+   ADDED  [MEASURED — the first non-null channel] ord_{(X+1)}(c_fold mod 2) on band-killers
+                  vs weight-matched random: ratio 1.21 -> 8.03, MONOTONE in p, saturating at
+                  ord = phi(n) exactly at p = 12289 (every surviving killer).  The three
+                  archimedean channels sit at 0.99-1.04; this one runs to 8.03, exactly the
+                  asymmetry R74's map predicted
+   ADDED  [EXACT] and the saturation IS the sign-blind shadow of the window note's forced
+                  antipodal symmetry: ord = phi(n) <=> the support is antipodally paired,
+                  which is 7(c2)'s structure with the signs discarded (R69: mod 2 the signs
+                  die).  The place-2 channel measures the note's large-p theorem from the
+                  other place
+   ADDED  ANSWERED+CLOSED the successor question: a lower bound ord >= beta phi(n) exists with
+                  beta = 1, but it IS the note's large-p rigidity and inherits its threshold
+                  (log2 p > 5629.1 flat, at the prize's 256).  0.0000 bits at the prize
+   ADDED  [MEASURED] the residue worth keeping: saturation occurs FAR below the provable
+                  threshold (p = 2^13.6 measured against a predicted 2^80 at n=32,q=2), so the
+                  true forcing threshold is much lower than any theorem covers.  The gap
+                  between measured and provable forcing is now a NUMBER
+   ADDED  CORRECTED R73's coordinate 2: "the band is a rule for the trivial group and for
+                  nothing else" is exact FOR MULTIPLIERS and FALSE for translations -- the band
+                  condition is invariant under the full additive Z/n (order 2^20), and
+                  ord_{(X+1)} is invariant under that large group.  The map's coordinate 2
+                  must be read with both groups
+   ADDED  CORRECTED the brief's units: one unit of ord is 1/phi(n) = 1.9e-6 bits, not one bit;
+                  a useful bound must read ord >= beta phi(n) and is worth beta bits.
+                  Near-flips are worth 2^{v_2(offset)}/phi(n) -- up to 0.5 bits for a deep
+                  offset, 2e-6 for an odd one, so the family is NOT uniformly worthless
+   ADDED  [MEASURED] duty D: the v_2(offset) histogram among weight-2 killers is non-null but
+                  NOT monotone (73/7/20 % vs the null 57/28/14 % at n=16,q=1,p=97).  Recorded
+                  without a mechanism
+   NOTED          relay: c = sqrt(n) zeta_8 supersedes c = n^{3/2} zeta_8
+                  (ST.MODULAR.CORRECTED.TAU); no R68-R74 entry or claim of mine quotes the old
+                  constant, checked
+   BIT-GAIN       0.0000 at the prize; 1.0000 in the large-p phase, where it is the note's
+                  theorem restated
+```
+
+**The finding, in one sentence.** R74's map sent this round to the one place its two coordinates say
+a gain could live, and the map was right: **the place-2 channel is the first non-null channel the
+program has ever measured** — band-killers carry systematically higher `(X+1)`-order than
+weight-matched random configurations, by a ratio that is monotone in `p` and **saturates at the
+maximum `ord = φ(n)`**, i.e. at `c_fold ≡ 0 (mod 2)`, i.e. at the flip class worth exactly the
+`1.0000` bit R69 predicted — but the saturation turns out to be the **sign-blind shadow of the window
+note's forced antipodal symmetry**, so my own successor question is answered *yes* and thereby
+**closed**: the lower bound exists, it is the note's large-`p` rigidity seen at the place 2, and it
+inherits that theorem's threshold, which the challenge's `p = 2^{256}` does not meet; what survives
+is a sharper residue than the question itself — **the saturation is measured at `p = 2^{13.6}` where
+the theorem needs `2^{80}`, so the distance between the true forcing threshold and the provable one
+is now a number rather than an impression, and whoever closes it collects the full bit** — together
+with two corrections the round could not avoid: the band **is** invariant under the full translation
+group (R73's coordinate 2 was stated for multipliers only), and one unit of `ord` is `1.9 × 10^{−6}`
+bits rather than one, so only bounds of the form `ord ≥ β·φ(n)` are worth anything at all.
