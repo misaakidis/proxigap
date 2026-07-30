@@ -5407,3 +5407,55 @@ recent threads (harmonics, glass, aperiodic order): **the finite domain
 is exactly the locus where aperiodicity, incommensurability, and
 quasicrystallinity all become impossible together — because they are
 one archimedean phenomenon, and 𝔽_p is the place without it.**
+
+---
+
+## Uniformization, p-adic Teichmüller, Frobenius (2026-07-30, user seeds; two closed, one new-and-sharp; R81 queued)
+
+**Frobenius: already the fold. [BANKED, A4]** x ↦ x² IS the Frobenius
+of 𝔽_2 lifted (R56 named it the Lubin–Tate [2]); the tower is the
+Frobenius orbit; the crystal is the Frobenius-invariant sector (the
+fixed point of the semigroup). Nothing new — but the seed confirms the
+naming and the "Frobenius-invariant section = the crystal" reading.
+
+**p-adic Teichmüller: R56's kill STANDS, with one honest refinement.**
+R56 closed the period-comparison transfer (p-adic Hodge/Teichmüller
+compares p to p; our tension is p to ∞). Mochizuki's theory does not
+reach the wall. Refinement, not reopening: its OBJECT — a
+Frobenius-invariant indigenous bundle, "canonical p-adic
+uniformization via Frobenius" — is our fold-invariant crystal in a
+different category; the transfer that fails is the PERIODS (archimedean
+content), the vocabulary that matches is the FROBENIUS DYNAMICS. Tag:
+CONTENT-match on dynamics, KILL on periods (= R56). Do not re-attack
+harith through it.
+
+**Uniformization theorem: the NEW and sharp item. [CANDIDATE, R81]**
+The uniformization trichotomy classifies every Riemann surface by
+curvature sign into three types — spherical (+, χ>0), euclidean/
+parabolic (0, χ=0), hyperbolic (−, χ<0) — each a quotient of one model
+geometry. Candidate exact reading of the three capacity regimes:
+- ABOVE capacity (Λ > budget): the SPHERICAL/closed case — over-full,
+  no room, the challenge has no answer (the |F| < 2^128 regime, the
+  above-Singleton refutations). Positive curvature = compact = finite
+  list forced.
+- AT capacity (the Schwarzschild knife-edge, q·log₂p = n): the
+  PARABOLIC/FLAT case, χ = 0 — and the corpus ALREADY has χ = 0 as the
+  band condition (χ(coset) = 0, frustration-free, the whole prize
+  point). **The prize sits at the parabolic point of the uniformization
+  trichotomy: zero curvature, zero slack, the flat critical surface.**
+  This is not vocabulary if it holds: the flat/parabolic type is
+  exactly the marginal case between compact and open, which is what
+  "zero-slack self-verification" (C2) has always been.
+- BELOW capacity (the open window 1−√ρ to 1−ρ): the HYPERBOLIC case,
+  χ < 0 — negative curvature, the generic rich case, the actual prize
+  window where δ*_C lives strictly inside.
+If the trichotomy = the three capacity regimes with χ(coset) = 0 as
+the shared parabolic marker, then harith is a statement about the
+FLAT point of a uniformization — and the archimedean input R44 demands
+is the CURVATURE (a sign, an archimedean quantity, invisible to the
+valuation/order structure). R81 duty: verify or kill the
+regime↔curvature-sign map exactly (is the above/at/below split really
+χ>0/=0/<0, and does χ(coset)=0 coincide with the parabolic type), and
+if it holds, state harith as "the prize surface is flat, and flatness
+is an archimedean predicate" — which would be the geometric form of
+the two-places diagnosis.
