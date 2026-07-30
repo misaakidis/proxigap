@@ -20563,7 +20563,7 @@ missing archimedean input has a second, independent name: **the order**.
 
 ---
 
-## R93 (task #149) — the holographic reading of `Δ < ∞` [STUB, in progress] (2026-07-30)
+## R93 (task #149) — the holographic reading of `Δ < ∞`: the pre-registered kill **FIRES** — ADH's positivity is **spectral** (a Gram matrix; `rank g` is all the content) while R87's is **entrywise**, and the two are **logically independent** (`I` is PSD + invertible with `Δ = ∞`; `[[1,2],[2,1]]` has `L = 1/3` and is not PSD). The payoff is an exact address: `g = T*T = 2P_σ` is PSD and **rank-deficient by construction**, and **`ker(g)` = the σ-anti-invariant sector = R68's equality case = `harith`'s extremal class** — ADH's *puncture*, named — while the theorem reconstructs only on the **support**, where `sepRes ≡ 0` and `harith` is silent. Static functor answered (R38's level-invariance ⟹ *complete at level 0* `=` `FibreTransitive` `=` `harith`). TRIAGE: four of five live positivity readings are spectral; **R87's `Δ` is the odd one out** and the wall degenerates on a **kernel** — hand off to R94 (2026-07-30)
 
 *Priority `harith`-attack round. Scan note `notes/holographic_qec_scan.md`: ADH (arXiv:1411.7041)
 Appendix B is the mechanism-form target — `g = ρ_E = CC†` non-negative hermitian ⟹ invertible on a
@@ -20575,3 +20575,265 @@ metadata item: the static-functor question, i.e. is "deficit completeness at lev
 or the whole statement? Live handoff from R89: Weil reaching `|α| = √q` from algebraic positivity
 ratifies the positivity-skeleton reading, and R94 is where the Bochner form gets attempted.*
 
+
+### R93.0 Verdicts
+
+```text
+   THE PRE-REGISTERED KILL FIRES -- AGGREGATE, NOT POINTWISE -- AND THE ROUND'S
+   PAYOFF IS THE TRIAGE IT FORCES: THERE ARE **TWO POSITIVITIES** IN THIS PROGRAM
+   AND THEY ARE LOGICALLY INDEPENDENT.
+   [EXACT]  SPECTRAL positivity (PSD / Gram / g = CC-dagger; ADH App. B, Weil's
+            Hodge index, DEEP's Gram nondegeneracy, R94's Bochner SOS) is an
+            EIGENVALUE statement -- AGGREGATE.
+            ENTRYWISE positivity (Perron-Frobenius cone interior; R87's Birkhoff
+            Delta < inf, i.e. NO ZERO ENTRY) is a PER-ENTRY statement -- POINTWISE.
+            NEITHER IMPLIES THE OTHER, by two witnesses:
+              (A) I is positive DEFINITE and INVERTIBLE, yet Delta = inf, L = 1;
+              (B) [[1,2],[2,1]] has Delta = log 4 = 1.3863, L = tanh(log4/4) =
+                  0.3333 < 1, and eigenvalues 3, -1 -- NOT PSD.
+            (They can coexist -- [[2,1],[1,2]] is both -- so this is independence,
+            not incompatibility.)
+   KILLED   ADH's mechanism theorem CANNOT supply R87's missing input.  Its content
+            is rank/support of a Gram matrix (and every CC-dagger is PSD
+            automatically, so the positivity there is free); Delta < inf needs
+            every entry nonzero.  The seed does not touch the Birkhoff thread.
+   [EXACT, THE PAYOFF -- an address, not an escape]  Our positivity-derived
+            operator is computed and its kernel is located EXACTLY.  For the fold
+            T: C^n -> C^{n/2}, (Tc)(y) = c(y) + c(y+n/2), the adjoint is
+            (T*d)(y) = d(y mod n/2), so
+                    g := T*T = 2 P_sigma ,   g^2 = 2g ,   spec(g) = {0, 2},
+            each eigenvalue with multiplicity n/2 (verified exactly n = 8..64).
+            g is PSD and RANK-DEFICIENT BY CONSTRUCTION -- ADH's "puncture" is
+            structural here, not accidental -- and
+                    ker(g) = the sigma-ANTI-invariant sector, EXACTLY,
+            which R89 measured to be harith's EXTREMAL class (the antipodal flips,
+            R68's equality case, c_fold == 0).  SO, IN THE ADH DICTIONARY:
+                    ker(g) = the puncture = harith's extremal class.
+            First time the holographic reading says something the corpus did not
+            already own in another costume.
+   [EXACT]  AND THE THEOREM IS VACUOUS EXACTLY WHERE IT MATTERS.  ADH gives
+            reconstruction ON THE SUPPORT of g -- the sigma-INVARIANT (even)
+            sector -- which is precisely the sector where every ODD row vanishes
+            and sepRes = 0 identically (R89), i.e. where harith has nothing to
+            say.  RELOCATION with an exact address; NOT an escape.
+   RELOCATED ADH 3.14 (exact: correctable <=> rho_RE = rho_R (x) rho_E) needs a
+            STATE.  Our object is a fixed deterministic instance with no density
+            matrix; writing rho_RE requires an ensemble, and the only one available
+            is the annealed/pseudorandom one -- R85's circularity in QEC clothes.
+            The CLASSICAL shadow of 3.14 is the honest transport: erasure of E is
+            correctable iff the complement projection is injective on the code --
+            a RANK condition, which is the Lambda_max / list-size thread the corpus
+            already runs.  3.23's approximate form maps to "Lambda bounded" rather
+            than "Lambda = 1", i.e. to the prize statement Lambda < 2^128 itself.
+   RELOCATED HaPPY Thm 6 is conditional on "the greedy algorithm reaches the entire
+            network" -- a NO-OBSTRUCTION hypothesis.  Our greedy is the block-move
+            groupoid (R83) and "reaches everything" IS FibreTransitive IS harith.
+            So the theorem's hypothesis is our conclusion.  Its third named failure
+            mode (a POSITIVE-CURVATURE OBSTRUCTION at the centre blocking the
+            greedy geodesic) rhymes with R76/R87's chi = 0 flat point -- recorded,
+            soft, not banked as mechanism.
+   ANSWERED  THE STATIC-FUNCTOR ITEM: "deficit completeness at level 0" is NOT a
+   [EXACT]  weakening.  R38 banked that the deficit is INVARIANT under the fold, so
+            its separating power is identical at every tower level; hence complete
+            at level 0 <=> complete at every level <=> every syndrome fibre is a
+            single block-orbit <=> FibreTransitive <=> harith (R83).  In the ADH
+            dictionary it reads "g has no kernel on the relevant sector" = NO
+            PUNCTURE.  Three names, one statement -- and it confirms DEEP's own
+            consistency check that an NbE proof is not an independent route.
+   HANDOFF   R89 -> R93 -> R94 is now a single line and it points at R94: the
+            positivity that this program's wall actually degenerates on is the
+            SPECTRAL one (kernel of a Gram form), NOT the cone one.  Weil got his
+            archimedean bound from spectral positivity (Hodge index); ADH's
+            mechanism is spectral; DEEP's Gram-nondegeneracy reading is spectral;
+            R94's Bochner SOS is spectral.  R87's Birkhoff Delta is the ODD ONE
+            OUT, and R93's independence witnesses are why.
+   BIT-GAIN  0.0000.  The products are the two-positivity separation, the exact
+            identification ker(T*T) = harith's extremal class, and the
+            static-functor answer.
+```
+
+### R93.1 The kill, made exact — two positivities, two witnesses
+
+ADH Appendix B, verbatim from the scan: `g ≡ ρ_E = CC†` is *"a non-negative hermitian matrix with
+positive trace, [so] it will be invertible on a subspace of `E` … `C` has a right inverse `Cg⁻¹`."*
+R87 needs `T` **strictly positive — no zero entry** — for `Δ = sup log(T_{ik}T_{jl}/T_{jk}T_{il})`
+to be finite and `L = tanh(Δ/4) < 1`. The kill-test asks whether the first can give the second.
+
+| matrix | PSD? | invertible? | `Δ` | `L` |
+|---|---|---|---|---|
+| `I` | **yes** (definite) | **yes** | **`∞`** | **`1.0000`** |
+| `[[1,2],[2,1]]` | **no** (eigs `3, −1`) | yes | `1.3863` | `0.3333` |
+| `J` (all ones) | yes | no | `0.0000` | `0.0000` |
+| `[[2,1],[1,2]]` | yes | yes | `1.3863` | `0.3333` |
+
+> **`[EXACT]` The two positivities are LOGICALLY INDEPENDENT.** `I` is positive *definite* and
+> invertible with `Δ = ∞` and `L = 1` — spectral positivity plus invertibility gives **nothing**
+> pointwise. `[[1,2],[2,1]]` is entrywise positive with `L = 1/3 < 1` and is **not PSD** — cone
+> positivity gives nothing spectrally. They can coexist (`[[2,1],[1,2]]`), so this is independence,
+> not incompatibility.
+
+> **`[KILLED — the pre-registered outcome]` The ADH mechanism gives AGGREGATE, not POINTWISE.** Its
+> content is *rank / support* of a Gram matrix, and note that the positivity there is **free**:
+> every `CC†` is PSD by construction, so App. B's hypothesis is automatic and all the work sits in
+> `rank g`. `Δ < ∞` is a statement about *every individual entry*. **The holographic seed does not
+> touch R87's Birkhoff thread at all** — which is worth knowing precisely, because R87 named `L`
+> as R44's missing archimedean input and this was the most plausible source for it.
+
+### R93.2 The payoff — our `g`, and its kernel is `harith`'s extremal class
+
+The mechanism form still transports, and applying it *literally* to our object gives an exact
+statement the corpus did not have. For the fold `T : ℂ^n → ℂ^{n/2}`, `(Tc)(y) = c(y) + c(y+n/2)`,
+the adjoint is `(T*d)(y) = d(y mod n/2)`, so
+
+```text
+        g := T*T = 2·P_sigma ,        g^2 = 2g ,        spec(g) = {0, 2}
+```
+
+each eigenvalue with multiplicity `n/2` — verified exactly at `n = 8, 16, 32, 64` (`g` reproduced
+entrywise, idempotence of `g/2` checked, and 20 random vectors in each sector per `n`).
+
+> **`[EXACT]` `g` is PSD and RANK-DEFICIENT BY CONSTRUCTION** (the fold is `2:1`), so ADH's
+> "puncture" — the rank-deficient `g` the recovery map cannot cross — is **structural** in our
+> object rather than accidental. And its kernel is located exactly:
+>
+> ```text
+>        ker(g)  =  the σ-ANTI-invariant sector  =  the antipodal flips
+>                =  R68's EQUALITY CASE  (c_fold ≡ 0, the attaining family)
+>                =  R89's location of harith's extremal class
+> ```
+>
+> **In the ADH dictionary: `ker(g)` = the puncture = `harith`'s hardest class, exactly.** This is
+> the first thing the holographic reading has produced that the corpus did not already own in
+> another costume, and it composes with R89 on the nose: R89 found the extremal class is the `−1`
+> eigenspace of the half-shift; R93 finds that eigenspace *is* the kernel of the positivity-derived
+> operator.
+
+And immediately the sting, which is why this is a relocation:
+
+> **`[EXACT]` ADH's theorem is VACUOUS exactly where the problem lives.** It delivers
+> reconstruction **on the support of `g`** — the `σ`-invariant (even) sector — and R89 measured
+> that on that sector *every odd Fourier row vanishes, so `sepRes ≡ 0` identically*: `harith` has
+> nothing to say there. The theorem reconstructs precisely the trivial half and is silent on the
+> kernel, which is the whole question. **Address gained, escape not.**
+
+### R93.3 ADH 3.14 / 3.23 and HaPPY Thm 6 — both relocate
+
+> **`[RELOCATED]` The exact condition needs a STATE we do not have.** ADH 3.14 —
+> *"the code can correct for the erasure of `E` if and only if `ρ_RE[φ] = ρ_R[φ] ⊗ ρ_E[φ]`"* — is a
+> decoupling (zero mutual information) condition on a **density matrix**. Our object is a fixed,
+> deterministic instance; writing `ρ_RE` requires an ensemble, and the only ensemble available is
+> the annealed/pseudorandom one — **R85's circularity, in QEC clothes** (transferring an ensemble
+> result to the instance *is* the pseudorandomness assumption, which is the conclusion).
+
+> **`[RELOCATED]` The honest transport is the CLASSICAL shadow, and the corpus already runs it.**
+> For a classical code, erasure of `E` is correctable iff the projection onto the complement is
+> **injective** on the code — a **rank** condition — and the approximate form (3.23's trace-norm
+> `ε`) becomes *"the fibre is small"* rather than *"the fibre is a point"*. That is `Λ_max`, and
+> the prize statement `Λ < 2^128` is literally ADH's approximate-correctability with a computed
+> distortion budget. So the holographic frame **names the main thread correctly** and adds no
+> instrument to it.
+
+> **`[RELOCATED]` HaPPY Theorem 6's hypothesis is our conclusion.** Stabilizer-ness holds *"suppose
+> that the greedy algorithm starting at the boundary reaches the entire network."* Our greedy is
+> the block-move groupoid (R83); *"reaches the entire network"* is exactly `FibreTransitive`, which
+> is `harith`. Recorded soft: HaPPY's third named failure mode — a **positive-curvature obstruction
+> at the centre** blocking the greedy geodesic — rhymes with R76/R87's `χ = 0` flat point, but the
+> mechanisms are not checked to agree and it is **not banked as mechanism**.
+
+### R93.4 The static-functor item, answered
+
+> **`[EXACT]` "Deficit completeness at level 0" is NOT a weakening — it is the whole statement, and
+> it equals `harith`.** R38 banked that the deficit is **invariant under the fold** (neither
+> contracted nor expanded — R87 restated it as Birkhoff neutrality `L = 1`). Invariance means the
+> invariant's *separating power* is identical at every tower level. Hence
+>
+> ```text
+>    complete at level 0  ⟺  complete at every level  ⟺  every syndrome fibre is a
+>    single block-orbit   ⟺  FibreTransitive         ⟺  harith            (R83)
+> ```
+>
+> and in the ADH dictionary the same sentence reads **"`g` has no kernel on the relevant sector" =
+> NO PUNCTURE**. Three names for one statement. This **confirms** DEEP's own consistency check: a
+> normalization-by-evaluation proof of `harith` is not an independent route — it is the completeness
+> question in different clothes, and the tower buys nothing because R38 says the levels agree.
+
+### R93.5 The handoff this round forces
+
+> **`[TRIAGE, the round's transferable product]` Sort every positivity in the program by KIND.**
+>
+> ```text
+>    SPECTRAL / GRAM (kernel triviality, nondegeneracy)   ENTRYWISE / CONE (no zero entry)
+>    ---------------------------------------------       -------------------------------
+>    ADH App. B      g = CC-dagger invertible             R87   Birkhoff Delta < inf
+>    Weil (R89)      Hodge index / Castelnuovo-Severi     Perron-Frobenius irreducibility
+>    DEEP #4         Gram-form nondegeneracy              (DEEP #1's reachability skeleton)
+>    R94             Bochner / Lichnerowicz SOS identity
+>    R93 (here)      ker(T*T) = the flip sector
+> ```
+>
+> **Four of the five live positivity readings are SPECTRAL; R87's Birkhoff `Δ` is the odd one out,
+> and R93's two witnesses are the proof that it cannot be reached from the other four.** The
+> program's wall degenerates on a **kernel**, not on a cone boundary — so the actionable line is
+> DEEP's item 4 and item 5 (Gram nondegeneracy, Bochner identity), i.e. **R94**, and R89's Weil
+> finding (every proven RH-type archimedean bound in history came from *algebraic* positivity)
+> points the same way. R87's frame remains the correct *statement* of the wall and is now known not
+> to be the correct *tool*.
+
+### R93.6 What changed
+
+```text
+   ADDED  [EXACT] TWO POSITIVITIES, LOGICALLY INDEPENDENT: I is PSD + invertible with
+                  Delta = inf, L = 1; [[1,2],[2,1]] has Delta = log 4, L = 0.3333 and
+                  is NOT PSD.  Spectral (aggregate) and entrywise (pointwise) neither
+                  implies the other; they can coexist ([[2,1],[1,2]])
+   KILLED         the ADH mechanism CANNOT supply R87's missing input -- it is a
+                  rank/support statement about a Gram matrix whose PSD-ness is free
+                  (every CC-dagger is PSD), while Delta < inf is per-entry.
+                  PRE-REGISTERED KILL, confirmed
+   ADDED  [EXACT] OUR g: for the fold, g = T*T = 2 P_sigma, g^2 = 2g, spec {0,2} each
+                  with multiplicity n/2 (verified n = 8..64).  PSD and rank-deficient
+                  BY CONSTRUCTION -- ADH's puncture is structural here
+   ADDED  [EXACT] ker(g) = the sigma-ANTI-invariant sector = the antipodal flips =
+                  R68's equality case = R89's location of harith's extremal class.
+                  ker(g) = the puncture = harith's hardest class, exactly.  First
+                  thing the holographic reading produced that the corpus did not
+                  already own in another costume
+   ADDED  [EXACT] AND IT IS VACUOUS THERE: ADH reconstructs on the SUPPORT of g (the
+                  even sector), which is exactly where sepRes = 0 identically (R89)
+                  and harith has nothing to say.  Relocation with an address
+   RELOC          ADH 3.14 needs a STATE (density matrix); our instance has none, and
+                  supplying one is R85's circularity in QEC clothes.  The honest
+                  transport is the CLASSICAL shadow: correctable <=> complement
+                  projection injective = a RANK condition = the Lambda_max thread,
+                  with 3.23's approximate form = the prize statement Lambda < 2^128
+   RELOC          HaPPY Thm 6's hypothesis (greedy reaches the whole network) IS
+                  FibreTransitive IS harith.  Its positive-curvature obstruction
+                  rhymes with chi = 0 (R76/R87) -- recorded soft, NOT banked
+   ANSWERED       STATIC FUNCTOR: "complete at level 0" is NOT a weakening -- by R38's
+   [EXACT]        deficit-invariance the separating power is level-independent, so
+                  complete-at-0 <=> complete-at-every-level <=> FibreTransitive <=>
+                  harith, and in ADH language = NO PUNCTURE.  NbE is not an
+                  independent route (DEEP's consistency check confirmed)
+   ADDED  [TRIAGE] four of five live positivity readings (ADH, Weil/Hodge, DEEP's Gram
+                  nondegeneracy, R94's Bochner) are SPECTRAL; R87's Birkhoff Delta is
+                  the ODD ONE OUT and provably unreachable from the others.  The wall
+                  degenerates on a KERNEL, not a cone boundary -- so the actionable
+                  line is R94
+   BIT-GAIN       0.0000
+```
+
+**The finding, in three sentences.** The holographic seed's mechanism theorem is real and its shape
+is exactly right — positivity ⟹ invertibility ⟹ reconstruction is the same skeleton as
+positivity ⟹ `Δ < ∞` ⟹ contraction — but the **pre-registered kill fires**: ADH's positivity is
+**spectral** (a Gram matrix, whose PSD-ness is free, with all the content in `rank g`) while R87's
+is **entrywise**, and the two are *logically independent*, witnessed by the identity matrix (PSD,
+invertible, `Δ = ∞`, `L = 1`) and by `[[1,2],[2,1]]` (`L = 1/3`, not PSD). What the round *gains* is
+an exact address: applying the mechanism literally to the fold gives `g = T*T = 2P_σ`, PSD and
+rank-deficient by construction, whose **kernel is precisely the σ-anti-invariant sector — R68's
+equality case, R89's location of `harith`'s extremal class** — so ADH's "puncture" has a name here,
+and the theorem reconstructs only on the *support*, which is exactly the sector where `sepRes ≡ 0`
+and `harith` is silent. The static-functor item resolves the same way (`R38`'s deficit-invariance
+makes "complete at level 0" level-independent, hence equal to `FibreTransitive`, hence `harith`),
+and the round's transferable product is the **triage**: four of the five live positivity readings
+are spectral and only R87's is conic, so the wall degenerates on a **kernel** and the actionable
+next move is R94's Bochner identity — which is where R89's Weil finding was already pointing.

@@ -1562,3 +1562,41 @@ unbounded defect and no class; and our irrational constants (`e^{−γ_E/2}`, `�
 `0.2180`, `tanh(Δ/4)`) are **suprema over** the tower, not growth rates **of**
 it. **Prediction: "reals as tower boundary data" is a construction, not a source
 — no new real will be produced from the tower's linear data.** Status: MEASURED.
+
+---
+
+## R93 (task #149, 2026-07-30) — two positivities, and the puncture has a name
+
+**THE TWO-POSITIVITY SEPARATION (the round's transferable rule).** SPECTRAL
+positivity (PSD / Gram / `CC†` — an eigenvalue statement, AGGREGATE) and
+ENTRYWISE positivity (Perron–Frobenius cone interior — `Δ < ∞`, POINTWISE) are
+**logically independent**: `I` is positive definite and invertible with `Δ = ∞`,
+`L = 1`; `[[1,2],[2,1]]` has `L = tanh(log4/4) = 0.3333` and eigenvalues `3, −1`.
+**Prediction: no spectral-positivity theorem will ever supply R87's `L < 1`**, and
+conversely no cone argument will supply a Gram nondegeneracy. **Operational rule,
+now mandatory: before importing any "positivity ⟹ …" theorem, classify it
+SPECTRAL or ENTRYWISE.** Status: EXACT (two witnesses), standing triage rule.
+
+**ADH's PUNCTURE HAS AN EXACT NAME HERE.** For the fold, `g := T*T = 2P_σ`,
+`g² = 2g`, `spec(g) = {0, 2}` each with multiplicity `n/2` (verified `n = 8..64`)
+— PSD and **rank-deficient by construction**. And
+**`ker(g)` = the σ-anti-invariant sector = the antipodal flips = R68's equality
+case = R89's location of `harith`'s extremal class.** **Prediction: any
+reconstruction/recovery framing of `harith` will reconstruct on the *support* of
+`g` (the even sector, where `sepRes ≡ 0` and `harith` is silent) and be vacuous on
+the kernel.** Test: R93's own ADH import already does exactly this. Status: EXACT.
+
+**Four of five live positivity readings are SPECTRAL; R87's is the odd one out.**
+ADH App. B, Weil/Hodge (R89), DEEP's Gram nondegeneracy, R94's Bochner SOS, and
+R93's `ker(T*T)` are all spectral; only R87's Birkhoff `Δ` (and Perron–Frobenius
+irreducibility) is conic. **Prediction: the wall degenerates on a KERNEL, not on a
+cone boundary — so the actionable line is R94's exact SOS identity, and R87's
+frame is the right STATEMENT of the wall but the wrong TOOL.** Status: OPEN, and
+this is the handoff R89→R93→R94.
+
+**The static functor: "complete at level 0" is not a weakening.** R38's
+deficit-invariance makes the invariant's separating power level-independent, so
+complete-at-0 ⟺ complete-at-every-level ⟺ `FibreTransitive` ⟺ `harith` (R83);
+in ADH language, NO PUNCTURE. **Prediction: an NbE proof of `harith` is not an
+independent route** — DEEP's own consistency check, now confirmed with the
+mechanism. Status: RESOLVED (negative).
