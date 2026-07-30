@@ -57,7 +57,7 @@ corpus pointers: `CODECRYSTAL.GRH.AXIOMATIZATION.THM`.
 Standard axioms; zero `sorry`; no `native_decide`; no `ℂ`.
 -/
 import Mathlib.Algebra.Group.AddChar
-import Mathlib.Data.ZMod.Basic
+import Mathlib.NumberTheory.LegendreSymbol.AddCharacter
 import Mathlib.RingTheory.RootsOfUnity.Basic
 
 namespace Proxigap.Domain
@@ -188,6 +188,7 @@ band character. -/
 def BandSilent (C : CodeCrystal G R) (g : G) [Fintype C.H] : Prop :=
   ∀ χ ∈ C.band, cosetTransform C.H g χ = 0
 
+omit [Fintype G] in
 /-- **THE GENERAL VACUUM (easy direction), Stage 3.**  Admissibility forces
 band-silence: every band character is off `Hᗮ`, so by `cosetTransform_eq` the
 crystal atom `g+H` is invisible to the whole band.  Proved over any integral
@@ -199,5 +200,86 @@ theorem bandSilent_of_admissible (C : CodeCrystal G R) (g : G) [Fintype C.H] :
   exact cosetTransform_eq_zero_of_not_mem C.H g χ (C.admissible χ hχ)
 
 end Vacuum
+
+/-! ## 4. Faithfulness: `μ_n`'s block vanishing is one instance (Stage 4) -/
+
+section ZMod
+
+variable {R : Type*} [CommRing R] [IsDomain R]
+
+/-- The `r`-th additive character of `ZMod n` attached to a primitive root `ζ`:
+`k ↦ ζ^{r·k}`.  These are exactly `μ_n`'s power-sum probes `p_r` in additive
+coordinates (`(g^k)^r = (g^r)^k`). -/
+noncomputable def zmodBandChar (n : ℕ) [NeZero n] {ζ : R} (hζ : IsPrimitiveRoot ζ n)
+    (r : ℕ) : AddChar (ZMod n) R :=
+  AddChar.zmodChar n (ζ := ζ ^ r) (by rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow])
+
+theorem zmodBandChar_apply (n : ℕ) [NeZero n] {ζ : R} (hζ : IsPrimitiveRoot ζ n)
+    (r : ℕ) (k : ZMod n) :
+    zmodBandChar n hζ r k = (ζ ^ r) ^ k.val := rfl
+
+/-- **STAGE 4 — the faithfulness check.**  The general vacuum, instantiated at
+`G = ZMod n`, `H = ⟨n/d⟩` (order `d`), and the band character `k ↦ ζ^{r·k}`,
+**recovers** the coset-sum vanishing that is the additive-character face of
+`Vanishing.psum_block_eq_zero`: when `d ∤ r`, the character `k ↦ ζ^{r·k}` is off
+`Hᗮ`, so its sum over any coset of `⟨n/d⟩` is `0`.
+
+The hypothesis `d ∤ r` is *exactly* `psum_block_eq_zero`'s, and the proof is a
+call to `cosetTransform_eq_zero_of_not_mem` — the general object specializes back
+to the concrete one, which is what "the theory is type-level" has to mean.  (The
+remaining `μ_n ⊂ F` ⇆ `ZMod n` dictionary is the same coordinate bridge fenced
+in tasks #91/#88; the additive-character statement here is `psum_block_eq_zero`
+in `ZMod n` coordinates, not a re-encoding of the field-side proof.) -/
+theorem blockVanishing_zmod (n : ℕ) [NeZero n] {ζ : R} (hζ : IsPrimitiveRoot ζ n)
+    {d : ℕ} (hd : d ∣ n) (hd1 : 1 < d) {r : ℕ} (hdr : ¬ d ∣ r) (j : ZMod n)
+    [Fintype (AddSubgroup.zmultiples ((n / d : ℕ) : ZMod n))] :
+    cosetTransform (AddSubgroup.zmultiples ((n / d : ℕ) : ZMod n)) j
+        (zmodBandChar n hζ r) = 0 := by
+  have hn0 : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+  refine cosetTransform_eq_zero_of_not_mem _ j _ ?_
+  intro hann
+  -- the generator `a = n/d` is in `H`, so `χ_r a = 1`
+  have hmem : ((n / d : ℕ) : ZMod n) ∈ AddSubgroup.zmultiples ((n / d : ℕ) : ZMod n) :=
+    AddSubgroup.mem_zmultiples _
+  have hval : (((n / d : ℕ) : ZMod n)).val = n / d :=
+    ZMod.val_natCast_of_lt (Nat.div_lt_self hn0 hd1)
+  have hone : (ζ ^ r) ^ (n / d) = 1 := by
+    have := hann _ hmem
+    rwa [zmodBandChar_apply, hval] at this
+  -- so `n ∣ r·(n/d)`, and cancelling `n/d` gives `d ∣ r`, contradiction
+  have hdvd : n ∣ r * (n / d) := by
+    rw [← pow_mul] at hone
+    exact (hζ.pow_eq_one_iff_dvd _).mp hone
+  have hpos : 0 < n / d := Nat.div_pos (Nat.le_of_dvd hn0 hd) (by omega)
+  have hne : n = n / d * d := (Nat.div_mul_cancel hd).symm
+  apply hdr
+  have hdvd' : n / d * d ∣ n / d * r := by rw [← hne]; rwa [mul_comm r (n / d)] at hdvd
+  exact (Nat.mul_dvd_mul_iff_left hpos).mp hdvd'
+
+end ZMod
+
+/-! ## 5. The general `harith`, named (Stage 5) -/
+
+section Harith
+
+variable {G : Type*} [AddCommGroup G] [Fintype G]
+variable {R : Type*} [CommRing R] [IsDomain R]
+
+/-- **The general `harith` (Stage 5), stated as an unproved `Prop`.**  The *hard*
+direction of the vacuum: band-silence *forces* the coset structure.  Precisely —
+if a `0/1`-valued function `f : G → R` (a subset indicator) is silent on the
+whole band of an admissible `CodeCrystal`, must its support be a union of cosets
+of `H`?  Over `ℂ` (characteristic zero) this is classical; the char-`p` converse
+is R83's fibre-vs-block gap and the program's standing open problem, here lifted
+to the general object.
+
+This is a `def … : Prop`, not a theorem and not a `sorry`: naming the open
+statement is the deliverable, proving it is not. -/
+def GeneralHarith (C : CodeCrystal G R) : Prop :=
+  ∀ f : G → R, (∀ x, f x = 0 ∨ f x = 1) →
+    (∀ χ ∈ C.band, ∑ x : G, f x * χ x = 0) →
+      ∀ x : G, f x = 1 → ∀ h ∈ C.H, f (x + h) = 1
+
+end Harith
 
 end Proxigap.Domain
