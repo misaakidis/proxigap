@@ -6231,3 +6231,103 @@ certify its own soundness, so the only proof is an exact evaluation from
 outside — which is why harith is simultaneously the prize, the
 foundation's last axiom, and the statement that makes verification valid
 without being verifiable by it.
+
+---
+
+## Brainstorm: the Euclidean geometry of the band and sliver — polar + ultrametric (2026-07-30)
+
+*Orchestrator round, user-seeded: "ultrametricity, orbits, stationary
+points, Ramanujan — imagine the Euclidean geometry of the band/sliver;
+the whole crystal has the same ultrametric space and the band is a
+capacity/condensate property of prime numbers; think polar +
+ultrametric." Connecting banked material; kill-tests flagged inline;
+adjudication queued as R90.*
+
+**1. TWO POLAR DECOMPOSITIONS — one for each place.** Every archimedean
+number has a polar form z = r·e^{iθ} (modulus × phase); every 2-adic
+number has one too: x = 2^{v}·u (uniformizer power × unit). These are
+THE SAME decomposition read at the two places — radius = valuation,
+angle = unit. On the crystal's domain this is exact and banked: a
+frequency r ∈ ℤ/n factors as 2^{v₂(r)} × (odd part); the 2-part is the
+SHELL (radial, place-2, the triple invariant), the odd part is the
+GALOIS ANGLE (the unit, lateral). "Polar + ultrametric" is not a
+metaphor pair — the ultrametric already IS polar, with a discrete
+radius (13 shells) and a group-valued angle (the orbit coordinate).
+
+**2. THE EUCLIDEAN EMBEDDING: shells = latitudes, band = pole, sliver
+= equator.** Embed the domain as roots of unity on the circle (the
+place-∞ shadow). The v₂ = 0 shell (coprime rows, the 2048 primitive
+rows of R36) is the biggest orbit — the EQUATOR. Ascending shells are
+ascending latitudes with shrinking orbits, and the deepest shell is the
+singleton orbit {n/2} ↦ ζ^{n/2} = −1: the band's top is the ANTIPODE
+(R73's antipode, now identified as the pole of the polar picture). So
+in one Euclidean image: the fold axis is the 1 ↔ −1 polar axis; the
+band gathers at the pole; the sliver 2^B/C(B,B/2) is literally the
+EQUATORIAL slab constant of the B-cube (banked: the equator sum,
+√(2πB), "not a sphere constant"). The two prize-objects sit at the two
+Morse-critical loci of one sphere: **band at the pole, sliver at the
+equator** — and the two axes (radial/lateral, place-2/place-∞) are the
+axis and equator of the same polar frame.
+
+**3. STATIONARY POINTS: the gathering = stationary-phase
+localization.** At place ∞ the standard way to evaluate an oscillatory
+sum is stationary phase: contributions cancel EXCEPT at critical points
+of the phase, which dominate. The Morse height function along the fold
+axis has its critical points at the poles — and the pole is exactly
+where the exceptionals gather (mode 12 at shell 12, the ultrametric
+sink). So the sink has an archimedean explanation matching its
+2-adic one: 2-adically it is the deepest nested ball (measure
+concentrates); archimedean-ly it is the stationary point of the phase
+(oscillation stops cancelling). One locus, two mechanisms, both forced.
+The equator/sliver is the generic locus: full oscillation, square-root
+cancellation, Gaussian bulk. [KILL-RISK: stationary phase is an
+asymptotic heuristic; at finite n this is a picture, not an estimate —
+R90 to decide whether it upgrades.]
+
+**4. RAMANUJAN SUMS ARE THE ORBIT SUMS — the shell structure is the
+classical cancellation hierarchy.** The sum of e^{2πimr/q} over an
+orbit (r coprime to q) is the Ramanujan sum c_q(m) = μ(q/g)·φ(q)/φ(q/g),
+g = gcd(m,q) — it depends ONLY on the gcd, i.e. only on the shell.
+Classically: at the equator (g = 1) it collapses to μ(q) ∈ {−1,0,1} —
+maximal cancellation; at the pole (g = q) it is φ(q) — NO cancellation.
+Ramanujan sums are the textbook example of a character sum whose
+cancellation FAILS exactly at high-gcd points. So the band = the locus
+where cancellation classically fails is not a discovery of ours — it is
+Ramanujan's formula. What IS ours: the twisted (PTE/sepRes) version,
+where the open question is whether the near-pole non-cancellation stays
+within ε*. [Honest scope: c_q is the UNTWISTED case; do not claim our
+twisted sums are literally Ramanujan sums.] Two more Ramanujan echoes,
+both feeding R89's kill-test (ii): Hardy–Ramanujan's circle method
+(major arcs = small-denominator = high-gcd = the band; minor arcs = the
+equatorial bulk; harith = "the major-arc main term is exact to within
+ε* at one instance") — banked as R9's organization, now with a polar
+face; and Ramanujan–Petersson (the √-cancellation bound for Fourier
+coefficients, PROVEN by Deligne via Weil positivity — the same
+"archimedean bound reached by algebraic positivity" that R89 is
+pricing; Ramanujan graphs' 2√(q−1) is the same bound in spectral
+clothing).
+
+**5. THE USER'S CONJECTURE, SHARPENED: the geometry is PRIME-FREE; the
+prime is a field configuration on it; the band is its condensation
+capacity.** Exactly right, and it is worth stating as a law: the
+ultrametric space — shells, orbits, the band's location, the polar
+frame — depends only on the arithmetic of n (the domain). No p appears
+anywhere in §§1–4. The prime enters ONLY as an occupancy pattern: which
+fibres vanish, whether sporadic mass condenses. So: **geometry
+universal, occupancy prime-dependent.** The band is the one place a
+prime CAN condense (the sink is the sole atom-carrier the ultrametric
+measure allows — capstone #4), and R71's pre-horizon capacity law
+prices how much fits before saturation. In this frame: clean primes =
+vacuum configurations on the fixed crystal; exceptional primes =
+condensates in the band; the R77/R79 threshold = the condensation
+temperature in p; and harith = "no prime below 2^256 condenses more
+than ε* at the prize geometry." The crystal is the lattice; the prime
+is the matter; the band is where matter can freeze.
+
+**One-line summary:** the crystal is one polar frame read at two
+places — valuation-radius/unit-angle at place 2, modulus/phase at
+place ∞; the band is the pole (stationary point, Ramanujan
+non-cancellation, ultrametric sink, condensation capacity) and the
+sliver is the equator (generic cancellation, Gaussian bulk); the
+geometry is prime-free and the prime is an occupancy pattern on it —
+harith asks whether any prime under 2^256 can over-fill the pole.
