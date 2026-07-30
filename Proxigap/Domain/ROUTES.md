@@ -19794,3 +19794,18 @@ harith to the same wall**, because the contraction constant `L`, the rate functi
 second-moment ratio, and the projective diameter `Δ` are four names for one number, and the sharpest
 decidable-in-principle restatement the session has produced is simply `Δ < ∞` — finite projective
 diameter of the transfer operator — which is harith wearing Banach's clothes.
+
+---
+
+## R88 (task #144) — the deployment cut and the zeta seeds [STUB, in progress] (2026-07-30)
+
+*Two parts. PART 1: adjudicate the user's deployment observation "for STARKs there is no problem
+if we simply use capacity up to the band (the last orbit)" against R79, #125's proven ceilings,
+and the covered-strip radius `δ* = 1−ρ−γ*`. Name the deployed parameter that IS "the band
+boundary"; decide whether the proven regime coincides with strictly-below-band capacity or
+whether there is daylight, and price the daylight in bits. PART 2: adjudicate the zeta seeds
+(`notes/zeta_band_scan.md`) VOCAB vs CONTENT with kill-tests, remembering R81's uniformization
+pun — (a) XI COMPLETION / gamma factor: is our archimedean object determined by symmetry ALONE,
+i.e. computable without deciding `harith`? (b) critical-strip boundary-proven/interior-open
+shape; (c) Euler-product divergence in the strip; (d) Voronin universality.*
+
