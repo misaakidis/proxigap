@@ -22219,3 +22219,70 @@ not a shortage of points but the absence of a uniform certificate over them, i.e
 wearing a topology. The round's honest positive is a **third name for R91's theorem**: a Stone space
 is totally disconnected, `ℝ`'s order and angle are both consequences of connectedness, and `ℚ_p` has
 neither — so *no order*, *no angle*, and *totally disconnected* are one fact in three vocabularies.
+
+---
+
+## §155 (provenance mini-round, curator sweep 2) — the knife-edge attribution resolves into **two different objects**, `MILE.GAS.INDEX` **is** the annealed count, the `ε_mca` triple is internally consistent, and one banked figure **fails to reproduce** (2026-07-30)
+
+*Attribution round, no new mathematics. Every number below recomputed from the definitions
+(`lgamma` in `log₂`, cross-checked against exact `bit_length` at `n = 16, 32, 64`, agreement to
+`< 0.25` bits as expected for the `+1` rounding).*
+
+### Item 1 — is `log₂[C(n,t)C(n−t,t)] = n` exactly at the prize? **NO**, and the confusion is a conflation of two objects
+
+```text
+   at the prize (n = 2^20, t = 520192, q = 4096, log2 p = 256):
+
+     log2 C(n,t)                   =  1048519.5076
+     log2 C(n-t,t)                 =    60962.6231
+     log2 [C(n,t) C(n-t,t)]        =  1109482.1306          vs   n = 1048576
+     q * log2 p                    =  1048576              ==   n     [VERIFIED exact]
+```
+
+> **`[EXACT]` The answer is NO — by `60906.13` bits. The knife-edge `q·log₂p = n` is an identity in
+> the PARAMETERS (verified exactly), and it was never an identity involving the binomials.** What is
+> true, and what the corpus has genuinely banked, are **two different counts**:
+> - **ONE binomial** — `C(n,t)·p^{−q}`, the **occupancy** of *configurations* `M`:
+>   `1048519.5076 − 1048576 = −56.4924` bits, i.e. **`2^{−56.5}`**, which is exactly R10's banked
+>   occupancy at `j = 520192` and exactly the `ε_mca` triple's `2^{−56.5}`;
+> - **TWO binomials** — `C(n,t)C(n−t,t)·p^{−q}`, the **annealed count of disjoint PAIRS** `(A,B)`:
+>   `+60906.13` bits.
+>
+> They differ by `log₂C(n−t,t) = 60962.62` bits and count **different objects**. **Attribution:
+> R10's occupancy-1 threshold is the ONE-binomial statement; R13/R16/R76's annealed pair count is the
+> TWO-binomial one; and neither is "`log₂[C·C] = n`".** Recorded so the two are never again merged.
+
+### Item 2 — `MILE.GAS.INDEX` ≟ the annealed count: **YES, identically, up to one factor of 2**
+
+> **`[EXACT]` `MILE.GAS.INDEX` states verbatim `G = C(n,a)C(n−a,a)/(2·p^w)`.** That is R13's annealed
+> first moment `E[N] = C(n,t)C(n−t,t)p^{−q}` with `(a,w) ↦ (t,q)`, and **the only difference is the
+> `1/2`, which is the unordered-pair correction** (a disjoint pair `{A,B}` is counted twice by the
+> ordered product). They are the same object; the two names should be cross-linked, not maintained
+> separately. Note `MILE.GAS.INDEX` already carries its own correction (the uniform-syndrome null it
+> rests on is refuted by `NEG.PTE.UNIFORM.NULL`), and that correction therefore **also applies to
+> every use of the annealed count as a predictive model** — which is precisely R85's finding
+> (annealed overcounts; the regime is condensation).
+
+### Item 3 — the `ε_mca` triple: **internally consistent, and its provenance is the ONE-binomial count**
+
+> **`[EXACT]` `ε_mca(δ*) ≥ 2^{−56.5} ≫ ε* = 2^{−128}`** uses exactly the number recomputed above as
+> the one-binomial occupancy (`−56.4924`). The triple is consistent, and its provenance is R10's
+> occupancy, **not** the annealed pair count. Cross-link recorded.
+
+### Item 4 — one banked figure **fails to reproduce** `[PROVENANCE FLAG]`
+
+> **`[FLAG]` R85's prose states "At the prize `E[N] = 2/γ = 512` bits".** Recomputed, the annealed
+> count at the prize is **`60906.13`** bits (worst-case `t = 520192`) or **`524235.85`** bits (typical
+> `t* = 262128`), and the occupancy is `−56.49`. **`512` reproduces none of them.** `2/γ = 2n/q = 512`
+> is a correct *parameter* identity, so the likely error is a parameter quantity being reported in a
+> count's slot. **This does not affect R85's conclusion** — every candidate value of `log₂E[N]` at the
+> prize is `≫ 1`, which is all R85's argument used (annealed `≫ 1` while `N = 0` ⟹ condensation).
+> Flagged for the originating round to correct in place; **not silently edited here**, per registry
+> discipline.
+
+### Item 5 — Stage-2 object mapping: **NOT DONE, and why**
+
+> **`[NOT DONE]`** The row-by-row Stage-2 mapping needs the Stage-2 table itself, which is in the
+> task text rather than the corpus, and `TaskGet` is unavailable to this agent. Recorded as
+> outstanding rather than guessed. Everything else in sweep 2 is closed above.
+
