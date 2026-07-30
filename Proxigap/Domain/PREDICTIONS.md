@@ -1752,3 +1752,43 @@ a choice exists): different in kind. And `e₂ = φ(n) = deg` because `Φ_{2^v}(
 makes 2 **totally ramified** — one branch point, full monodromy — so the two
 readings of `φ(n)` in R69's formula coincide by a theorem rather than by accident.
 Status: EXACT.
+
+---
+
+## R92 (task #148, 2026-07-30) — logical relations die at shell 0
+
+**THE PLOTKIN SKELETON IS AVAILABLE — AND THE PROOF DIES AT THE FIRST STEP.**
+R94's telescoping makes every shell energy a function of the **radial** profile
+(`E_l = (n/2^l)‖c^{(l)}‖² − (n/2^{l+1})‖c^{(l+1)}‖²`), so shell-indexed
+reducibility candidates are well defined and fold-closed at every level of the
+13-shell tower. **But the radial data does not determine the target functional:**
+at `n = 8` the single profile `[6,2,2,0]` carries `|N| = 2` *and* `|N| = 98`
+(**ratio 49**, three distinct values); at `n = 16`, `8` vs `136`. **Prediction: no
+shell-indexed predicate built from radial data can prove `harith`, and the
+death-shell is SHELL 0, not a late one.** Status: THM (exhibited falsifier).
+
+**THE REASON IS JENSEN AGAIN — R94's TYPE OBSTRUCTION IN PROOF-THEORETIC
+CLOTHING.** A shell energy is a **sum** over the shell; `harith`'s functional is a
+**product**. Sum → product is AM–GM, whose gap lives in the *distribution within*
+the shell — the **Galois angle**, i.e. R90's **lateral** coordinate — while the
+radial profile records only total mass. **Prediction: every radial/inductive proof
+strategy fails at the same step, and the diagnostic is always "does the predicate
+see the lateral coordinate?"** Status: EXACT, and it is now the standing test for
+tower-induction proposals.
+
+**AND R74 APPLIES VERBATIM ANYWAY.** A reducibility candidate is a
+largeness-preserving, semantically-defined predicate — **the natural-proofs
+barrier's own target class** (windows disjoint by `8.5780` / `14.0780` bits).
+**Prediction: even a lateral-aware candidate would then be caught by R74**, so
+normalization-theoretic routes are doubly blocked. Status: KILLED.
+
+**Three placements.** R39.5 sits in the Statman/Grzegorczyk-`E₄`/TOWER
+neighbourhood **by shape only** — no completeness claimed or available, since a
+single finite assertion has no complexity class (R29, R80). NbE succeeds **iff**
+the invariant is complete **iff** `harith` (R93/R90), and item 3's failure is the
+same fact from the other side: reification needs the lateral data. Category
+bookkeeping is **naming-only** — `ℤ` initial, `Spec(ℤ)` terminal, universal
+properties as comma-category initial/terminal objects, CCC `=` STLC — correct
+names, no computation, composing with R91's metadata 7 (*the prize is a closed
+point of `Spec(ℤ)`*). **Sourcing decision recorded: the irreducible-closed ↔ prime
+correspondence is a four-fetch miss — derive it, stop chasing pages.**

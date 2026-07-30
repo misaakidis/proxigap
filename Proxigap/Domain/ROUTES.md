@@ -21782,7 +21782,7 @@ kind), and `e₂ = φ(n) = deg` because 2 is totally ramified — one branch poi
 
 ---
 
-## R92 (task #148) — the normalization frame [STUB, in progress] (2026-07-30)
+## R92 (task #148) — the normalization frame: the Plotkin skeleton **is available** (R94's telescoping makes every shell energy radial, so shell-indexed reducibility candidates are fold-closed at every level) **and the proof dies at SHELL 0** — exhibited falsifier: at `n = 8` the single radial profile `[6,2,2,0]` carries `|N| = 2` **and** `|N| = 98` (ratio 49), so configurations indistinguishable by every shell energy differ in `|sepRes|`. Structural reason: energies are **sums** over a shell, `harith`'s functional is a **product** — sum→product is **Jensen**, whose gap lives in the **lateral** (Galois-angle) coordinate. Second independent kill: a reducibility candidate is a largeness-preserving predicate, i.e. **R74's own target class**. Items 1/2/4 located, reconciled, and named-only (2026-07-30)
 
 *Priority item 3: Tait logical relations vs the natural-proofs barrier — shell-indexed reducibility
 candidates, induction on the 13-shell tower, and the honest kill at the shell where the invariant
@@ -21791,3 +21791,211 @@ logical relations are **Plotkin 1973**; Tait's method is cited-not-described —
 place R39.5's decidable-but-TOWER status, locate only. Item 2: NbE, one-paragraph reconciliation
 against R93/R90's static-functor answer. Item 4: category bookkeeping, likely naming-only.*
 
+
+### R92.0 Verdicts
+
+```text
+   ITEM 3 (PRIORITY)  THE SKELETON IS AVAILABLE AND THE PROOF DIES AT SHELL 0 --
+   [EXACT]  the FIRST step, not a late one -- and the death has an exhibited
+            falsifier plus a structural reason plus a second independent kill.
+            (a) THE RADIAL INDUCTION GOES THROUGH, for the ENERGIES.  By R94's
+            telescoping E_l = (n/2^l)||c^(l)||^2 - (n/2^{l+1})||c^(l+1)||^2, so
+            every shell energy is a function of the RADIAL profile alone, and a
+            shell-indexed reducibility candidate R_l := {c : E_l <= B_l} is well
+            defined and closed under the fold at every level.  The Plotkin-style
+            skeleton EXISTS; nothing about the 13-shell tower blocks it.
+            (b) BUT THE TARGET FUNCTIONAL IS NOT RADIAL, and the falsifier is
+            EXHIBITED.  Searching sign-vectors with sum 0 for pairs sharing the
+            FULL radial profile: at n = 8, profile [6,2,2,0] carries THREE distinct
+            |N| values, e.g. |N| = 2 versus |N| = 98 (RATIO 49); at n = 16, profile
+            [4,4,4,0,0] carries |N| = 8 versus |N| = 136 (RATIO 17).  So
+            configurations INDISTINGUISHABLE BY EVERY SHELL ENERGY have different
+            |sepRes| -- already at the bottom of the tower.
+            (c) THE STRUCTURAL REASON, and it is R94's obstruction in proof-theoretic
+            clothing: a shell energy is a SUM over the shell, harith's functional is
+            a PRODUCT over the shell, and sum -> product is AM-GM/JENSEN, whose gap
+            depends on the DISTRIBUTION of |chat(m)| WITHIN the shell -- the GALOIS
+            ANGLE, i.e. the LATERAL coordinate of R90's polar frame.  The radial
+            profile records only the shell's total mass.  ANSWER TO THE ROUND'S
+            QUESTION: the shell at which the invariant needs lateral information is
+            SHELL 0, and every shell thereafter.
+            (d) SECOND, INDEPENDENT KILL: R74's natural-proofs barrier applies
+            VERBATIM.  A reducibility candidate is a LARGE, semantically-defined
+            predicate closed under the syntax; to prove harith it must ALSO be
+            USEFUL (exclude band-killers), and R74 MEASURED that no archimedean
+            predicate is both, the two windows being disjoint by 8.5780 bits at
+            orbit 0 and 14.0780 at orbit 11.  A logical relation is precisely a
+            largeness-preserving construction, so it is the barrier's own target
+            class -- not an evasion of it.
+            ATTRIBUTION, per the scan's caution: the machinery described is PLOTKIN
+            1973 logical relations; Tait's method is CITED, not described, on the
+            scanned page, and the two are NOT conflated here.
+   ITEM 1  R39.5's PLACEMENT: LOCATED, NOT CLAIMED.  The scan's Statman /
+            Grzegorczyk-E4 / TOWER passage is the correct classical neighbourhood
+            for "decidable but not elementary", and R39.5's shape -- decidable at a
+            fixed finite instance, with a brute Sigma_1 witness of ~2^1048519.5
+            lines (R31.2) -- sits in that neighbourhood by ANALOGY OF SHAPE ONLY.
+            NO COMPLETENESS IS CLAIMED: our instance is a SINGLE finite assertion,
+            not a decision PROBLEM with an input length, so it has no complexity
+            class at all (R29's single-instance quantifier, R80 item 6).  What the
+            placement buys is one honest sentence -- "decidable-but-infeasible is a
+            populated regime with named inhabitants" -- and nothing more.  Deliberately
+            filed as a LOCATION.
+   ITEM 2  NbE: RECONCILED IN ONE PARAGRAPH, and the settlement is R93/R90's.  R93
+            answered the static-functor item: by R38's deficit-invariance the
+            invariant's separating power is level-independent, so "complete at level
+            0" is the WHOLE statement and equals FibreTransitive equals harith.  An
+            NbE proof is evaluate-then-reify with the orbit quotient as the semantic
+            domain, i.e. evaluation = computing the deficit and reification =
+            rebuilding the crystal from it; it succeeds IFF the invariant is
+            complete, which IS harith.  So NbE is NOT an independent route, and
+            R92 adds only the consistency note that item 3's failure mode is the
+            SAME one seen from the other side: reification needs the lateral data
+            the invariant does not record.
+   ITEM 4  CATEGORY BOOKKEEPING: NAMING-ONLY, said cleanly.  Z initial in Ring and
+            Spec(Z) terminal in Schemes are both sourced exactly, universal
+            properties are initial/terminal objects in comma categories (sourced
+            with a worked example), and CCC + internal language = STLC +
+            Curry-Howard-Lambek are sourced.  Every one of these is a correct name
+            for structure the corpus already uses; NONE carries a computation.  The
+            one place it composes is R91's metadata 7 -- Spec(Z) terminal is the
+            same base-bookkeeping fact as "the prize is a closed point of Spec(Z)"
+            -- and that composition is recorded, not banked as new.
+   SOURCING  the irreducible-closed <-> prime correspondence is now a FOUR-fetch miss
+            (present in spirit, never in one quotable sentence): per the scan's own
+            recommendation this round treats it as WELL-SUPPORTED-BUT-DERIVE-IT and
+            STOPS CHASING PAGES.  Recorded so no later round re-opens the hunt.
+   BIT-GAIN  0.0000.  The product is an exhibited falsifier and a located death-shell.
+```
+
+### R92.1 Item 3 — the skeleton exists, and it dies at shell 0
+
+**(a) The radial induction is available.** By R94's telescoping, every shell energy is a function of
+the radial profile alone:
+
+```text
+        E_l := sum_{v2(m)=l} |chat(m)|^2  =  (n/2^l)||c^(l)||^2 - (n/2^{l+1})||c^(l+1)||^2
+```
+
+so `R_l := {c : E_l ≤ B_l}` is well defined and closed under the fold at every level. **Nothing
+about the 13-shell tower obstructs a Plotkin-style logical relation** — the skeleton is genuinely
+there, which is why the item was worth a priority slot rather than a one-line dismissal.
+
+**(b) The falsifier, exhibited.** Search sign-vectors with `Σc = 0` for pairs sharing the **full**
+radial profile:
+
+| `n` | radial profile | `c₁` `|N|` | `c₂` `|N|` | distinct `|N|` on the profile | ratio |
+|---|---|---|---|---|---|
+| 8 | `[6, 2, 2, 0]` | `2` | `98` | **3** | **49** |
+| 16 | `[4, 4, 4, 0, 0]` | `8` | `136` | 2 | **17** |
+
+> **`[EXACT]` The radial data does not determine the geometric mean — already at the bottom of the
+> tower.** Configurations **indistinguishable by every shell energy** have `|sepRes|` differing by a
+> factor `49`. So no shell-indexed predicate built from radial data can separate them, and the
+> logical relation is blind at **shell 0**.
+
+**(c) The structural reason — R94's obstruction in proof-theoretic clothing.**
+
+> **`[EXACT]` A shell energy is a SUM over the shell; `harith`'s functional is a PRODUCT over the
+> shell.** The passage sum → product is **AM–GM / Jensen**, whose gap depends on the *distribution*
+> of `|ĉ(m)|` **within** the shell — i.e. on the **Galois angle**, the **lateral** coordinate of
+> R90's polar frame — while the radial profile records only the shell's total mass. **Answer to the
+> round's question: the shell at which the invariant needs lateral information is shell 0, and every
+> shell after it.** This is precisely R94's type obstruction (SOS/quadratic reaches Parseval; the
+> wall is one function-type above, at the logarithm), now wearing normalization-theory clothes: *the
+> reducibility candidate cannot be defined from the shell data.*
+
+**(d) The second, independent kill.**
+
+> **`[KILLED]` R74's natural-proofs barrier applies VERBATIM.** A reducibility candidate is a
+> **large**, semantically-defined predicate closed under the syntax; to prove `harith` it must also
+> be **useful** (exclude band-killers). R74 *measured* that no archimedean predicate is both, with
+> the two windows disjoint by `8.5780` bits at orbit 0 and `14.0780` at orbit 11. **A logical
+> relation is exactly a largeness-preserving construction — it is the barrier's own target class,
+> not an evasion of it.** So even if (b)/(c) were repaired by some lateral-aware candidate, R74
+> would then apply to *that* candidate.
+
+*Attribution, per the scan's caution:* the machinery described above is **Plotkin 1973** logical
+relations. **Tait's method is cited-not-described** on the scanned page, and the two are **not**
+conflated here.
+
+### R92.2 Items 1, 2, 4, and one sourcing decision
+
+> **`[LOCATED, not claimed]` Item 1 — R39.5's placement.** The scan's Statman /
+> Grzegorczyk-`E₄` / TOWER passage is the right classical neighbourhood for *decidable but not
+> elementary*, and R39.5's shape — decidable at a fixed finite instance with a brute `Σ₁` witness of
+> `~2^{1048519.5}` lines (R31.2) — sits there **by analogy of shape only**. **No completeness is
+> claimed and none is available:** our instance is a *single finite assertion*, not a decision
+> *problem* with an input length, so it has **no complexity class at all** (R29's single-instance
+> quantifier; R80 item 6). What the placement buys is one honest sentence — *decidable-but-infeasible
+> is a populated regime with named inhabitants* — and nothing more.
+
+> **`[SETTLED elsewhere, reconciled here]` Item 2 — NbE.** R93 answered the static-functor question:
+> by R38's deficit-invariance the invariant's separating power is level-independent, so *"complete at
+> level 0"* is the whole statement and equals `FibreTransitive` equals `harith`. An NbE proof is
+> evaluate-then-reify with the orbit quotient as semantic domain — evaluation `=` computing the
+> deficit, reification `=` rebuilding the crystal from it — and it succeeds **iff** the invariant is
+> complete, which **is** `harith`. So NbE is not an independent route, and R92 adds only the
+> consistency note that **item 3's failure mode is the same one seen from the other side**:
+> reification needs exactly the lateral data the invariant does not record.
+
+> **`[NAMING-ONLY, said cleanly]` Item 4 — category bookkeeping.** `ℤ` initial in **Ring** and
+> `Spec(ℤ)` terminal in **Schemes** are both sourced exactly; universal properties are
+> initial/terminal objects in comma categories (sourced, with a worked coproduct example); CCC +
+> internal language `=` STLC + Curry–Howard–Lambek are sourced. Every one is a **correct name** for
+> structure the corpus already uses and **none carries a computation**. The one composition worth
+> recording: `Spec(ℤ)` terminal is the same base-bookkeeping fact as R91's metadata 7 — *the prize is
+> a closed point of `Spec(ℤ)`* — and that is recorded, not banked as new.
+
+> **`[SOURCING DECISION]`** The irreducible-closed ↔ prime correspondence is now a **four-fetch
+> miss** — present in spirit everywhere, never in one canonical quotable sentence. Per the scan's own
+> recommendation this round treats it as **well-supported-but-derive-it** and **stops chasing pages**.
+> Recorded here so that no later round re-opens the hunt.
+
+### R92.3 What changed
+
+```text
+   ADDED  [EXACT] ITEM 3(a): the radial induction IS available -- E_l is a function of
+                  the radial profile alone (R94's telescoping), so shell-indexed
+                  reducibility candidates are well defined and fold-closed at every
+                  level.  The Plotkin skeleton exists; the tower does not block it
+   ADDED  [EXACT] ITEM 3(b) THE FALSIFIER, EXHIBITED: at n = 8 the radial profile
+                  [6,2,2,0] carries THREE distinct |N| (2 vs 98, RATIO 49); at n = 16
+                  the profile [4,4,4,0,0] carries |N| = 8 vs 136 (ratio 17).  Radial
+                  data does NOT determine the geometric mean
+   ADDED  [EXACT] ITEM 3(c) THE DEATH-SHELL IS SHELL 0: energies are SUMS over a
+                  shell, harith's functional is a PRODUCT over it, and sum -> product
+                  is JENSEN, whose gap depends on the distribution WITHIN the shell =
+                  the GALOIS ANGLE = the LATERAL coordinate.  R94's type obstruction
+                  in proof-theoretic clothing
+   KILLED         ITEM 3(d) second, independent: R74's natural-proofs barrier applies
+                  VERBATIM -- a reducibility candidate is a largeness-preserving
+                  construction, i.e. the barrier's own target class (windows disjoint
+                  by 8.5780 / 14.0780 bits)
+   LOCATED        ITEM 1: R39.5 sits in the Statman/Grzegorczyk-E4/TOWER neighbourhood
+                  BY SHAPE ONLY; no completeness claimed and none available, since a
+                  single finite assertion has no complexity class (R29, R80 item 6)
+   RECONCILED     ITEM 2: NbE succeeds iff the invariant is complete iff harith
+                  (R93/R90's static-functor answer); item 3's failure is the same
+                  thing from the other side -- reification needs the lateral data
+   SAID CLEANLY   ITEM 4: naming-only.  Z initial, Spec(Z) terminal, universal
+                  properties as comma-category initial/terminal, CCC = STLC: all
+                  correct names, no computation.  Composes with R91's metadata 7
+   DECIDED        SOURCING: the irreducible-closed <-> prime correspondence is a
+                  four-fetch miss; treat as well-supported-but-derive-it and STOP
+                  CHASING PAGES.  Recorded so no later round re-opens it
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The normalization frame deserved its priority slot because the
+skeleton really is available — R94's telescoping makes every shell energy a function of the radial
+profile, so shell-indexed reducibility candidates are well defined and closed under the fold at every
+level of the 13-shell tower — but the proof **dies at shell 0**, the very first step, and the death
+has an **exhibited falsifier**: at `n = 8` the single radial profile `[6,2,2,0]` carries three
+different values of `|sepRes|` (`2` against `98`, ratio `49`), so configurations indistinguishable by
+every shell energy differ in the target functional. The structural reason is that a shell energy is a
+**sum** over the shell while `harith`'s functional is a **product** over it, and sum → product is
+**Jensen**, whose gap lives in the distribution *within* the shell — the Galois angle, the **lateral**
+coordinate — which is R94's type obstruction restated in proof-theoretic clothing; and a second,
+independent kill lands anyway, since a reducibility candidate is precisely a largeness-preserving
+predicate and therefore the natural-proofs barrier's own target class.
