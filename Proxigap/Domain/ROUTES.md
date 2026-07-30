@@ -22840,3 +22840,147 @@ upgrades R97's conservation-vs-decomposition diagnostic from a corpus pattern to
 sourced fact** and completes the axis's classical content as a three-rung ladder degrading
 simultaneously in scope (family → instance → subfamily) and granularity (asymptotic total → exact
 total → split), with classical theory stopping at the same rung on both.
+
+---
+
+## R99 (adversarial stress of the invention round, DEEP `79d1f25`) — **DEAD**, on the cheapest test, and the kill is quantitative: Sayre removes **no 0/1 point**, so its whole content is "restrict the relaxation back to the integer points"; the emptiness certificate then lives in a `2^n`-dimensional space, and **Noether averaging buys only the polynomial factor `|G| = n·φ(n)`** — leaving `2^{1048537}` at the prize, **larger than R31.2's brute enumeration `2^{1048519.5}` by `2^{17.5}`** (2026-07-30)
+
+*Adversarial round: the job was to kill it. Arithmetic: `experiments/r99_sayre_stress.py`
+(exhaustive `{0,1}^n` enumeration at `n = 8, 16`; exact Burnside orbit counts).*
+
+### R99.0 Verdicts
+
+```text
+   TEST 1 (THE CHEAP ONE) -- IT ENDS THE ROUND.  The coordinator's own framing is
+   [EXACT]  correct and the computation confirms it in the strongest form: EVERY
+            0/1 POINT SATISFIES c_y^2 = c_y IDENTICALLY, so adding the Sayre
+            quadrics REMOVES NO 0/1 POINT WHATSOEVER.  What I_mag cuts out is a
+            POSITIVE-DIMENSIONAL set (the magnitude/radial data fixes |chat| and
+            leaves the arguments free -- the phase torus); I_full = I_mag + Sayre
+            cuts that to the FINITE 0/1 set.  THAT IS SAYRE'S ENTIRE CONTENT.
+            In particular it CANNOT separate R92's factor-49 pair: both members
+            are 0/1 points, both satisfy every Sayre quadric, both survive.  The
+            hoped-for separation was never available in principle.
+            Measured for completeness (exhaustive): n=8 q=1, n=8 q=2, n=16 q=1,
+            n=16 q=2 -- every band-dark 0/1 configuration is a block union, ZERO
+            non-block, at all four cells.
+   TEST 1' SO THE ROUTE'S REAL COST IS THE CERTIFICATE-SPACE DIMENSION, and here it
+   [EXACT]  dies.  With c_y^2 = c_y adjoined the quotient ring is the ring of
+            functions on {0,1}^n: the ideal is RADICAL and ZERO-DIMENSIONAL, so a
+            Nullstellensatz certificate of emptiness exists at LOW DEGREE (the
+            Boolean regime).  But degree is not the cost -- DIMENSION is: the
+            certificate's coefficients span ALL 2^n squarefree monomials.
+   TEST 3  THE EQUIVARIANCE PAYOFF, PRICED BY BURNSIDE -- AND IT IS POLYNOMIAL.
+   [EXACT]  Noether averaging over the affine group G = {y -> uy + b} cuts the
+            certificate space to the G-invariant subspace, of dimension = the
+            number of G-ORBITS ON SUBSETS.  Computed exactly:
+                n  |G|   2^n        #orbits   2^n/#orbits   |G|
+                8   32   256            24       10.67       32
+               16  128   65536         693       94.57      128
+               20  160   1048576      7386      141.97      160
+               24  192   16777216    94484      177.57      192
+            THE COMPRESSION FACTOR TRACKS |G| = n phi(n) -- it is POLYNOMIAL, and
+            it is bounded by |G| exactly as Burnside forces.  At the prize
+            |G| = n phi(n) = 2^39, so the INVARIANT certificate space still has
+            dimension ~ 2^{1048576}/2^{39} = 2^{1048537}.
+   [EXACT]  THE DECISIVE COMPARISON: R31.2's brute Sigma_1 enumeration costs
+            2^{1048519.5} lines.  THE EQUIVARIANT CERTIFICATE SPACE IS LARGER THAN
+            THE SEARCH IT WAS INVENTED TO REPLACE, BY 2^{17.5}.  The route does not
+            merely fail to help; it is strictly worse than brute force.
+   VERDICT  DEAD.  Not relocation-with-address: a relocation must at least restate
+            the problem at equal cost, and this restates it at HIGHER cost.  The
+            honest description is the one kill-test (a) predicted -- FINITENESS IN
+            DISGUISE, with an exponential certificate space as the disguise's price.
+   TEST 2  THE BARRIER CHECK, recorded because it is the right question even though
+            the route is already dead: a certificate IS an identity, not a
+            predicate, so R74/R80 do NOT directly forbid it -- consistent with
+            R89's finding that the exact-evaluation branch stays open.  But the
+            SEARCH for a certificate over a 2^{1048537}-dimensional space is not a
+            proof technique, and R39.5 consistency is exact: certificate existence
+            is DECIDABLE, and the claim was only ever about SIZE.  R39.5 already
+            told us a finite certificate exists (the brute witness); R99 measures
+            that the equivariant one is bigger.  No barrier is violated and no
+            barrier is needed -- arithmetic alone closes it.
+   TEST 3' EQUIVARIANCE HYPOTHESES, verified rather than assumed: |G| = n phi(n) =
+   [EXACT]  2^{20} * 2^{19} = 2^{39} at the prize, and p > 2^{255} with
+            p = 1 mod 2^{20}, so p does not divide |G| and NOETHER AVERAGING IS
+            VALID.  The hypothesis holds; it is the CONCLUSION that is worthless.
+            CORRECTION to the identification: the invariant-ring dimension in play
+            is NOT #137's conjugacy-type count -- it is the number of G-ORBITS ON
+            SUBSETS OF Z/n (the dimension of the invariant subspace of the
+            squarefree-monomial module), which is a different and much larger
+            quantity.  Stated precisely so the identification is not carried
+            forward wrong.
+   TEST 4  THE FOLD-TOWER COMPATIBILITY: NOT REACHED, and saying so is the honest
+            report.  Tests 1/1'/3 close the route on arithmetic alone; running one
+            worked level of the V_k descent would price a mechanism inside a route
+            already known to cost more than brute force.  Recorded as unrun with
+            the reason, not silently skipped.
+   INSTRUMENT  DOES IT ADD AN INSTRUMENT NO PRIOR ROUND HAD?  NO.  The entrywise
+            quadric c_y^2 = c_y is the INTEGRALITY of the configuration, which the
+            corpus has used since R13 and which R94 already exploited in its
+            strongest form (|Res(Phi_n,D)| >= 1 -- integrality of a resultant,
+            which KILLED the estimate route on the flip class with zero slack).
+            R99's quadrics are the same fact written coordinatewise, and written
+            that way it costs 2^n to use instead of 1 line to state.
+   BIT-GAIN 0.0000.
+```
+
+### R99.1 The one paragraph that matters
+
+> **`[EXACT]` The route is finiteness in disguise, and the disguise is expensive.** Sayre's quadrics
+> are satisfied by *every* `0/1` point, so they delete nothing from the integer locus — their entire
+> effect is to cut the magnitude-only relaxation's **phase torus** down to the integer points that
+> were the problem to begin with. Once that is done the ideal is radical and zero-dimensional, so the
+> Nullstellensatz **degree** is small; but the certificate's **dimension** is `2^n`, and Noether
+> averaging over the affine group compresses it by exactly `|G| = n·φ(n)` (Burnside, measured:
+> `10.67 / 94.57 / 141.97 / 177.57` against `|G| = 32 / 128 / 160 / 192` at `n = 8/16/20/24`) — a
+> **polynomial** factor against an **exponential** space. At the prize that leaves `2^{1048537}`,
+> **larger by `2^{17.5}` than R31.2's brute enumeration `2^{1048519.5}`.** A route that restates the
+> problem at higher cost than brute force is **dead**, not relocated.
+
+### R99.2 What changed
+
+```text
+   KILLED [EXACT] the equivariant Sayre-Nullstellensatz descent, on the cheapest test.
+                  Every 0/1 point satisfies c_y^2 = c_y, so Sayre removes NO 0/1
+                  point; its whole content is cutting the magnitude relaxation's
+                  phase torus back to the integer locus.  It cannot separate R92's
+                  factor-49 pair -- both members survive every quadric
+   ADDED  [EXACT] the cost is the CERTIFICATE-SPACE DIMENSION, not the degree:
+                  Boolean regime gives low degree, but 2^n coefficients.  Burnside
+                  orbit counts (exact, n = 8..24) show equivariance compresses by
+                  exactly |G| = n phi(n) -- POLYNOMIAL.  At the prize the invariant
+                  space is 2^{1048537} against brute enumeration 2^{1048519.5}:
+                  LARGER BY 2^{17.5}.  Dead, not relocated
+   ADDED  [EXACT] equivariance hypotheses VERIFIED not assumed: |G| = 2^{39}, p >
+                  2^{255}, coprime, Noether averaging valid -- the hypothesis holds
+                  and the conclusion is worthless.  CORRECTION: the relevant
+                  invariant dimension is the number of G-ORBITS ON SUBSETS, NOT
+                  #137's conjugacy-type count -- a different, much larger quantity
+   RECORDED       barrier check: a certificate is an IDENTITY not a predicate, so
+                  R74/R80 do not forbid it (consistent with the exact-evaluation
+                  branch staying open), and R39.5 is exactly consistent (existence
+                  decidable; the claim was only about SIZE).  No barrier is violated
+                  and none is needed -- arithmetic alone closes it
+   UNRUN          test 4 (fold-tower V_k compatibility) NOT REACHED, with the reason
+                  recorded: tests 1/1'/3 close the route on arithmetic alone
+   ADDED          NO NEW INSTRUMENT: c_y^2 = c_y is the configuration's INTEGRALITY,
+                  used since R13 and exploited in its strongest form by R94
+                  (|Res(Phi_n,D)| >= 1, which killed the estimate route on the flip
+                  class with zero slack).  R99's quadrics are that fact written
+                  coordinatewise -- costing 2^n to use instead of one line to state
+   MEASURED       exhaustive at n = 8 (q = 1, 2) and n = 16 (q = 1, 2): EVERY
+                  band-dark 0/1 configuration is a block union, ZERO non-block
+   BIT-GAIN       0.0000
+```
+
+**The finding, in one sentence.** The invention dies on the first and cheapest test and dies
+quantitatively: because *every* `0/1` point satisfies the Sayre quadrics, adding them removes no
+configuration at all — their sole effect is to cut the magnitude-only relaxation's phase torus back
+to the integer locus, which is finiteness restated — and the emptiness certificate that remains
+lives in a `2^n`-dimensional space that Noether averaging compresses by exactly the **polynomial**
+factor `|G| = n·φ(n)` (Burnside, measured), leaving `2^{1048537}` at the prize against R31.2's brute
+enumeration `2^{1048519.5}`, so the route restates the problem at a cost **`2^{17.5}` higher than
+brute force** and is **dead** rather than relocated — while the one thing it wanted to contribute,
+the entrywise quadric, is just the integrality R94 already used in its strongest possible form.
