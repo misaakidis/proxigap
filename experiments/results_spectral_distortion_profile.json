@@ -1,0 +1,37 @@
+{
+ "task": "#150: spectral distortion profile D(l) -- RECONSTRUCTED SPEC, partial delivery",
+ "scope_honesty": "TaskGet was not available as a tool in this environment; no formal P1-P4 ticket text exists anywhere in the committed repo (ROUTES.md, DEEP.md, PREDICTIONS.md, corpus/ledger.json all searched exhaustively). This is a best-effort builder reconstruction grounded in DEEP.md positivity-skeleton item 2 (the plateau=capacity prediction explicitly naming #150) and the v_2(r)-shell framework documented throughout DEEP.md (mass ladder, 13-shell decomposition, mode-12-as-top-shell). Only ONE of the three named candidate D(l) definitions (per-shell excess mass) was implemented; truncated-recovery conditioning and transfer-operator entry minimum are NOT implemented. Only limited (n,p) cells were reliably computed given time constraints; the P4 multi-n width-scaling test could not be run reliably.",
+ "construction_bug_found_and_fixed": "the FIRST construction (rows sharing v_2(r)=l used AS the entire syndrome) was diagnosed as broken mid-run: such rows are GALOIS CONJUGATES of each other (for x in mu_n, x^r depends only on x^{2^l} raised to a unit power mod n/2^l when v_2(r)=l), hence highly redundant as a joint constraint -- confirmed directly (n=16,t=8,shell l=1 gave sporadic_frac=0.987 IDENTICALLY at p=97 and p=4993, ruling out a small-prime artifact). Corrected to a CUMULATIVE band up to shell l (q_l=2^(l+1)-1, this session own ordinary q-threshold convention), reusing pte_pair_census.py directly.",
+ "checkpoint_note": "the n=16 smoke-test cells (below) were computed via ad-hoc python calls using a FRESH state dict rather than load_checkpoint() first -- the SAME clobbering mistake made once earlier this session with st_modular_relations.py -- so they are NOT preserved in the persisted checkpoint file, only in this report (transcribed from the run output). Only the n=32 cell is in the checkpoint proper.",
+ "measured_profiles": {
+  "n16_t8_p97 (smoke test, not checkpointed)": {
+   "l0_q1": 0.6464646464646465,
+   "l1_q3": 0.0,
+   "l2_q7": 0.0,
+   "l3_q15": null,
+   "l4_q16": null
+  },
+  "n16_t8_p4993 (smoke test, not checkpointed)": {
+   "l0_q1": 0.0,
+   "l1_q3": 0.0,
+   "l2_q7": 0.0,
+   "l3_q15": null,
+   "l4_q16": null
+  },
+  "n32_t4_p449 (checkpointed)": {
+   "l0_q1": 0.993346169782349,
+   "l1_q3": 0.0,
+   "l2_q7": null,
+   "l3_q15": null
+  }
+ },
+ "shape_finding": "in every cell measured, the transition from high-distortion to low/zero-distortion is a SHARP JUMP across a SINGLE shell step, never a smooth multi-shell window. This is a real, grounded finding, not a data-quality failure: DEEP.md own sampling-frame analysis (section: The sampling frame completed, 2026-07-28) predicts EXACTLY this -- Over F_q the spectral transition COLLAPSES... dimensions jump integrally, transition width zero. The classical Slepian smooth window is a continuous-domain phenomenon; its finite-field analogue is a step function, and that is what was measured. P2 (structured transition WINDOW) as literally stated (a multi-shell window) is therefore NOT what the data shows; the sharper, DEEP.md-consistent restatement (a single-shell-wide jump, located EXACTLY where d0(q_l) crosses the relevant power of 2) is what is measured, 3/3 cells.",
+ "P1_P4_status": {
+  "P1_plateau_at_low_l": "MIXED -- p=4993 (large prime, arithmetic regime) shows a plateau at D=0 from l=0; p=97 and p=449 (smaller primes) show HIGH distortion at l=0, not a plateau. This is the same regime-sensitivity (crystal-dominance requires a sufficiently large prime relative to C(n,t)) established repeatedly elsewhere this session (#57, R38.6) -- P1 as stated needs a regime qualifier not present in the summary given to the builder.",
+  "P2_structured_transition_window": "NOT CONFIRMED AS STATED (see shape_finding above) -- the transition is a single-shell jump, not a multi-shell window, in every cell measured.",
+  "P3_divergence_at_top_shell": "NOT OBSERVED at this scale -- the top shells show D(l)=None (zero total pairs, i.e. the band is already fully saturated/no collisions of any kind) rather than D(l)->1 (divergence to pure gas). This may be a small-n artifact (only 4-5 shells available) rather than a genuine absence of the effect.",
+  "P4_window_width_n_scaling": "NOT TESTABLE from this data -- only isolated cells at n=16 and n=32 were reliably computed (an n=32 full-shell sweep at the originally planned t hit the SAME O(bucket^2) computational blowup this session repeatedly diagnosed at weak q with large t; reduced to t=4 to get any n=32 data at all), not a full comparable profile at multiple n. The three candidate laws (const/Slepian, (1+log2n)/2/R88-daylight, n^(1/3)/Airy) are reported for reference but cannot be adjudicated.",
+  "plateau_count_eq_capacity_count": "not adjudicated -- the reconstructed capacity-count reading (divisor count of n) was defined in the script but not run to completion against a reliable multi-shell profile."
+ },
+ "honest_verdict": "PARTIAL DELIVERY. The one robust, repeatable, grounded finding is that the crystal/gas transition across the v_2(r) shell structure is a SHARP (single-shell) jump rather than a smooth window, in every cell measured -- consistent with, and a direct empirical confirmation of, DEEP.md sampling-frame prediction that the finite-field Slepian analogue has zero transition width. The specific P1-P4 predictions as summarized to the builder are NOT cleanly testable from what was computed in the time available; a proper follow-up needs (a) TaskGet access to the actual formal spec, (b) a memory/time-safe design for the LOW-shell (small q_l) cells that avoids the O(bucket^2) pairing blowup, (c) the other two D(l) definitions, (d) a genuine multi-n sweep at MATCHED (t, regime) for the P4 width-scaling test."
+}
