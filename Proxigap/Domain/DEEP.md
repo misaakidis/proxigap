@@ -6610,3 +6610,63 @@ or may concern generic sets where our structured case differs; fetch
 first. (b) "injectivity of the composite" must not be over-read: the
 stages' fibres COMPOSE, and harith concerns the total fibre at one
 point, not stage-wise injectivity anywhere.
+
+---
+
+## Generators, gauge, least action, and the derived laws (2026-07-30)
+
+*Orchestrator synthesis, user-asked (spin structure; group generators;
+local/global symmetry; what causes least action; how the derived laws
+touch the open problem). From banked material; the one NEW candidate
+(two spin structures of the circle) sent to R104 for the witness
+standard.*
+
+**1. GENERATORS, three layers.** Domain: T (shift), −1, 5 (the units'
+generators at n = 2^v) — AGL, Galois, σ = T^{n/2} are words in these.
+Operator: the Stone–von Neumann clock/shift S, T (S² = parity) + the
+fold F. Double cover: the metaplectic/Weil layer with the ζ₈ cocycle —
+the w₂-obstruction FIRES (R90), so every half-integer banked object
+(A3's half-occupancy, ζ₈, C(B,B/2)) is a section of the cover, not
+the base.
+
+**2. LOCAL vs GLOBAL, and the wall is the gap.** Global: AGL + Galois.
+Local/gauge, one thing in three costumes: the phase torus (a U(1) per
+frequency; intensities gauge-invariant, phases gauge — mean-tower
+stage 1), the wreath block factor (R101's BRST reading), the
+lifting-dependence (Ogus/R103). harith = does gauge-invariant data
+determine the object. Global-invariant ⟹ solved; the open problem is
+the gauge orbit's interior.
+
+**3. LEAST ACTION IS NOT CAUSED — IT IS A0 READ BACKWARDS.** Physics:
+stationary phase, asymptotic extremals. Crystal: the band is EXACTLY
+zeroed by the all-or-nothing character sum (machine-checked), and by
+A0 existence MEANS passing the check — the extremal principle is the
+definition of existence, not an outcome. Identity vs limit (R101's
+theme): physical least action = the archimedean shadow of band-limited
+verification.
+
+**4. THE DERIVED LAWS TOUCH THE PROBLEM AT NAMED POINTS.**
+- Energy conservation (Parseval/deficit) = WHY it is hard: totals
+  pinned, split free (R94/R97; the NS parallel R103).
+- Entropy = the mean-tower's stagewise information loss; the arrow of
+  entropy IS the phase problem (does the lost data hide an impostor).
+- Time = fold depth, arrow = T/T* asymmetry (M7); the problem sits at
+  the tower's terminal point (deepest shell, the pole).
+- Causality = ultrametric separation, EXACT (R101 clustering
+  identity); it resolves everything except the interior of the last
+  ball — harith is a question about the inside of ONE causal cell.
+
+**5. THE NEW CANDIDATE (R104): harith lives in ONE of the circle's two
+spin structures.** ℤ/n as the discrete circle has two spin structures
+(torsor over H¹(S¹;ℤ/2) = ℤ/2 — sourced in the existing spin scan
+note): σ-fixed (periodic/even) and σ-anti-fixed (anti-periodic/odd).
+Banked: harith is SILENT on the even sector (sepRes ≡ 0, R89) and
+lives ENTIRELY in the odd sector (the flips = R93's kernel = R102's
+excluded type = the fermionic sector). Candidate statement: the open
+problem is confined to the odd spin structure — as fermions live in
+the anti-periodic sector. Witness standard applies: the identification
+needs the exhibited map (spin structures on the discrete circle ↔ the
+σ-sector decomposition — likely genuinely exhibitable via the double
+cover ℤ/2n → ℤ/n: the two lifts of a configuration = the two boundary
+conditions; check whether the banked half-shift machinery IS that
+double cover), not a shared word.
