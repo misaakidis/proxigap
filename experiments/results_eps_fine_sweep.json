@@ -1,0 +1,490 @@
+{
+ "task": "163",
+ "title": "Fine epsilon sweep -- locating eps_c and its approach shape (upgrade of #62)",
+ "mid_task_correction": "A literal fine eps-grid (step 0.005) was tried first and abandoned: eps enters the domain construction only through k=floor(eps*n), an INTEGER swap count, so at n=32 most of a 0.005-spaced eps grid inside a fixed k-band produces byte-identical results (verified directly). The correct independent variable is k, and the correct way to resolve the transition is many random seeds PER k (spread of WHICH points get swapped), not finer eps spacing at fixed n. The script was rewritten mid-task to sweep k directly with 6 seeds/k in the dense band (n=32) and 4 seeds/k (n=16).",
+ "method": "identical harness/readout (gap_ratio) to experiments/epsilon_biased_census.py (#62), driven by k (swap count) with many seeds per k instead of eps.",
+ "primary_instance": {
+  "n": 32,
+  "q": 3,
+  "t": 8,
+  "p": 449,
+  "D": 4,
+  "B": 8,
+  "block_pred": 28,
+  "table": [
+   {
+    "n": 32,
+    "k": 0,
+    "eps": 0.0,
+    "n_seeds": 6,
+    "mean_gap_ratio": 17.781153513400454,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     17.781153513400454,
+     17.781153513400454,
+     17.781153513400454,
+     17.781153513400454,
+     17.781153513400454,
+     17.781153513400454
+    ],
+    "mean_lambda_max": 28.0,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 1,
+    "eps": 0.03125,
+    "n_seeds": 6,
+    "mean_gap_ratio": 11.253253757736516,
+    "std_gap_ratio": 0.5458451153684561,
+    "gap_ratio_values": [
+     10.317756956922697,
+     11.255856935056045,
+     11.249409885627905,
+     11.259236188357434,
+     11.229081885856079,
+     12.208180694598937
+    ],
+    "mean_lambda_max": 21.0,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 2,
+    "eps": 0.0625,
+    "n_seeds": 6,
+    "mean_gap_ratio": 6.89170063920342,
+    "std_gap_ratio": 0.446955568947823,
+    "gap_ratio_values": [
+     7.524704182234771,
+     6.582146259376516,
+     6.5658127263911465,
+     6.591759504862954,
+     7.522585208636376,
+     6.563195953718756
+    ],
+    "mean_lambda_max": 15.0,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 3,
+    "eps": 0.09375,
+    "n_seeds": 6,
+    "mean_gap_ratio": 3.9128014032685887,
+    "std_gap_ratio": 1.9084063773798443,
+    "gap_ratio_values": [
+     6.566602017436278,
+     2.8114517555118224,
+     6.574159512468745,
+     2.8217617866004963,
+     1.8784358689141782,
+     2.8243974786800146
+    ],
+    "mean_lambda_max": 11.666666666666666,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 4,
+    "eps": 0.125,
+    "n_seeds": 6,
+    "mean_gap_ratio": 0.9421203679935605,
+    "std_gap_ratio": 1.4390552415870943,
+    "gap_ratio_values": [
+     3.7682184383407966,
+     0.0,
+     1.884503769620566,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 7.5,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 5,
+    "eps": 0.15625,
+    "n_seeds": 6,
+    "mean_gap_ratio": 0.625104817318388,
+    "std_gap_ratio": 1.3977768645865034,
+    "gap_ratio_values": [
+     3.7506289039103278,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 6.833333333333333,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 6,
+    "eps": 0.1875,
+    "n_seeds": 6,
+    "mean_gap_ratio": 0.15629159021261357,
+    "std_gap_ratio": 0.3494786200269448,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.9377495412756814,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 5.833333333333333,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 7,
+    "eps": 0.21875,
+    "n_seeds": 6,
+    "mean_gap_ratio": 0.31388945932327467,
+    "std_gap_ratio": 0.4439068265632811,
+    "gap_ratio_values": [
+     0.9411624502058318,
+     0.0,
+     0.0,
+     0.9421743057338163,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 5.666666666666667,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 8,
+    "eps": 0.25,
+    "n_seeds": 6,
+    "mean_gap_ratio": 0.15686972546260644,
+    "std_gap_ratio": 0.3507713697461176,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.9412183527756386,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 5.333333333333333,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 9,
+    "eps": 0.28125,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.47037643915841915,
+    "std_gap_ratio": 0.47037643915841915,
+    "gap_ratio_values": [
+     0.9407528783168383,
+     0.0
+    ],
+    "mean_lambda_max": 5.5,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 10,
+    "eps": 0.3125,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 5.0,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 12,
+    "eps": 0.375,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 5.0,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 16,
+    "eps": 0.5,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 5.0,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 24,
+    "eps": 0.75,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 5.0,
+    "block_prediction": 28
+   },
+   {
+    "n": 32,
+    "k": 32,
+    "eps": 1.0,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 5.0,
+    "block_prediction": 28
+   }
+  ]
+ },
+ "second_instance": {
+  "n": 16,
+  "q": 3,
+  "t": 8,
+  "p": 97,
+  "D": 4,
+  "B": 4,
+  "block_pred": 6,
+  "table": [
+   {
+    "n": 16,
+    "k": 0,
+    "eps": 0.0,
+    "n_seeds": 4,
+    "mean_gap_ratio": 3.8716394716394715,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     3.8716394716394715,
+     3.8716394716394715,
+     3.8716394716394715,
+     3.8716394716394715
+    ],
+    "mean_lambda_max": 6.0,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 1,
+    "eps": 0.0625,
+    "n_seeds": 4,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 3.0,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 2,
+    "eps": 0.125,
+    "n_seeds": 4,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 2.25,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 3,
+    "eps": 0.1875,
+    "n_seeds": 4,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 1.75,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 4,
+    "eps": 0.25,
+    "n_seeds": 4,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 2.25,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 5,
+    "eps": 0.3125,
+    "n_seeds": 4,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 2.0,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 6,
+    "eps": 0.375,
+    "n_seeds": 4,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 1.75,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 7,
+    "eps": 0.4375,
+    "n_seeds": 4,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 2.0,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 8,
+    "eps": 0.5,
+    "n_seeds": 4,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 1.75,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 10,
+    "eps": 0.625,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 2.0,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 12,
+    "eps": 0.75,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 2.0,
+    "block_prediction": 6
+   },
+   {
+    "n": 16,
+    "k": 16,
+    "eps": 1.0,
+    "n_seeds": 2,
+    "mean_gap_ratio": 0.0,
+    "std_gap_ratio": 0.0,
+    "gap_ratio_values": [
+     0.0,
+     0.0
+    ],
+    "mean_lambda_max": 2.0,
+    "block_prediction": 6
+   }
+  ],
+  "caveat": "t/n=0.5 here vs t/n=0.25 at n=32 (t was NOT rescaled with n, matching #62's own single fixed cell) -- confounds a clean universality read; see verdict."
+ },
+ "exponential_fit_n32": {
+  "regime": "k=0..3 (pre-knee, unimodal at each k)",
+  "fit": "ln(mean_gap_ratio) = intercept + slope*k",
+  "slope": -0.5031995976370816,
+  "intercept": 2.903141367795959,
+  "decay_ratio_per_step": 0.604593106994511,
+  "g0_fit": 18.231326811372703,
+  "g0_observed": 17.781153513400454,
+  "g4_extrapolated_from_fit": 2.43596498859796,
+  "g4_observed": 0.9421203679935605,
+  "excess_collapse_factor": 2.5856197056707835,
+  "note": "the k=0..3 decay is well fit by a single exponential (~0.605x per unit k, i.e. an effective correlation length xi_k~2.0, xi_eps~0.0625) -- NOT literally a power law with an eps_c singularity. At k=4 the observed mean is ~2.6x BELOW the exponential extrapolation: a real excess/accelerated collapse beyond smooth decay, coincident with the onset of seed-to-seed bimodality (see below)."
+ },
+ "bifurcation_onset": {
+  "finding": "k=3 (eps=0.09375) is the first k where the 6 seeds split into two visibly distinct clusters: 2 seeds retain gap_ratio~6.57 (near the k=2 level), 4 seeds already collapse to ~1.9-2.8. By k=4 the same bimodality persists (1 seed at 3.77, 1 at 1.88, 4 at 0.0) but skewed further toward collapse. This is NOT a function of eps alone -- WHICH k points get swapped matters as much as how many, right at the transition.",
+  "eps_c_by_bifurcation_onset": 0.09375
+ },
+ "floor": {
+  "reached_by_k": 6,
+  "eps": 0.1875,
+  "mean_gap_ratio_floor_range": "0.0 - 0.94 (mean ~0.15-0.3), consistent with birthday-paradox extreme-value noise in an unstructured syndrome histogram (not exactly zero, no evidence of residual crystal structure)"
+ },
+ "verdict": {
+  "eps_c": "n=32: eps_c is best located at eps ~ 0.10-0.13 (k*=3-4), using either the half-decay crossing of the mean curve (~k=3.5) or the bifurcation onset (k=3). This SHARPENS #62's coarse bracket (which only had eps=0.10 and eps=0.20 as neighbors) but is somewhat LOWER than the coordinator's suspected eps_c~0.15 -- the transition band is roughly eps in [0.09, 0.19], and 0.15 sits inside it but past the midpoint, not at it.",
+  "approach_shape": "NEITHER a clean single-exponent power law A(eps_c-eps)^beta NOR a sharp single-eps (zero-width) jump. It is a finite-width SMOOTH crossover: approximately exponential decay for k=0..3 (well-fit, decay ratio ~0.605/step), then an anomalous ACCELERATED single-step collapse at k=3->4 (~2.6x below the exponential extrapolation), then a noisy floor from k=6 on. Total transition width is ~6-8 k-steps (eps ~0.09-0.25 wide, i.e. roughly a QUARTER of the full [0,1] eps range) -- this DIRECTLY CONTRADICTS the '#150-style zero-width termination is the crystal's universal transition shape' hypothesis: the two transitions (spectral-shell D(l) vs eps-bias dissolution) have qualitatively DIFFERENT widths (zero vs finite/broad). Terminating transitions are NOT a single universal shape across observables.",
+  "configuration_dependence": "Right at the transition (k=3,4,5) the SAME k (same |swap|) gives wildly different gap_ratio depending on WHICH points are swapped (bimodal, not unimodal-with-small-noise) -- the transition is disordered/sample-dependent at this system size, not a deterministic function of eps alone. This bimodality is itself new information #62's 2-seed check could not resolve.",
+  "universality_n16_vs_n32": "NOT cleanly resolved: n=16 collapses to floor already by k=1 (eps=0.0625), MUCH earlier (in eps) than n=32's eps~0.10-0.13 band. But this comparison is CONFOUNDED -- n=16's cell keeps t=8 fixed (matching #62's design), so t/n=0.5 at n=16 vs t/n=0.25 at n=32: a single swapped point at n=16,t=8 already touches C(15,7)/C(16,8)=8/16=50% of all t-subsets, vs only t/n=25% at n=32. The apparent 'eps_c shrinks with n' signal is at least partly (possibly entirely) this t/n mismatch, not a genuine universality statement. A real universality test needs a SECOND n with t/D, B, j all matched proportionally to the n=32 cell (e.g. n=64, q=3, t=16, D=4, B=16, j=4) -- not run here for time; flagged as the honest next step.",
+  "R100_reading": "This UPGRADES the eps-criticality claim (a real, robust, configuration-averaged transition exists, now resolved to a ~k=3-6 band rather than a single coarse bracket) but DOES NOT hand R100 a clean critical exponent or a lifted fence -- the transition is a broad, partially-disordered crossover, not a sharp critical point with a textbook power law. Any R100 argument that needs a SHARP eps_c with a well-defined beta is not supported by this data; an argument that only needs 'the crystal dissolves smoothly and completely under eps-bias, over a band around eps~0.1-0.2' is fully supported."
+ }
+}
