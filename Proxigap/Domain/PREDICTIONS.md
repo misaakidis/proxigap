@@ -847,3 +847,75 @@ placement, the law now reads: **archimedean constants are limits;
 ultrametric constants are values.** And `1 − ζ_n` is the uniformizer at
 2, so the Wirtinger gap and R69's exact valuation are **one element at
 two places**, tied by `Φ_n(1) = 2`.
+
+## Status appends (post-R71 — the pre-horizon adjudication)
+
+**A1 → REFUTED AS STATED, REPAIRED (2026-07-30, R71).** Per this file's
+rule, the entry above is not edited; its status changes here.
+`Λ_max = C(B−1,⌊t/D⌋)+1` is **false** at every instance with `D ∣ t` and
+`t/D ≥ 2`, by a characteristic-zero count needing no prime: a full
+`μ_D`-coset has `Σ g^{rx} = 0` for all `r < D`, hence for every band row
+`r ≤ q < D`, so **every** union of `j = t/D` blocks lies in the
+zero-syndrome fibre and
+
+```text
+      C(B,j) − (C(B−1,j)+1) = C(B−1,j−1) − 1 ≥ B − 2 > 0     (j ≥ 2, B ≥ 3).
+```
+
+**Repair: `Λ_max` (blocked branch) `= C(B,⌊t/D⌋)`, and the blocked branch
+is EMPTY when `D ∤ t`** — 16/16 exact, `n = 16, 32, 64`, primes to
+`65537` (`n=16,q=1,t=4`: `28 = C(8,2)` vs A1's `22`; `n=16,q=3,t=8`:
+`6 = C(4,2)` vs `4`). Evidence: `experiments/r71_pre_horizon.py` §5.
+**The repair reproduces every one of the 26 validating cells**, so the
+census record is not contradicted — it was uninformative.
+
+**And the methodological entry, which is the more valuable one.** The
+26/26 validation was **degenerate in a hidden parameter**: every
+censused cell has `t/D = 1` exactly, and there `C(B−1,1)+1 = B = C(B,1)`.
+**A prediction validated only where two candidate laws agree has not been
+validated.** New standing duty: every census-exact prediction in section
+A must state the parameter slice its cells occupy, and any new cell
+request must move a parameter that separates the candidate laws. Status:
+adopted as a rule.
+
+**A3 → SCOPED (2026-07-30, R71).** The `l = 12` half-occupancy defect is
+a statement about **`q`** — `M(l) = #{r ≤ q : v₂(r) = l}` is a function
+of `q` alone — and therefore **cannot** be a pre-horizon or saturation
+signature: it is constant along the capacity direction and present at
+every occupancy, including the empty configuration. A3 stands as
+predicted; its physics gloss ("innermost-shell irregularity before the
+horizon") is withdrawn.
+
+**A new census-exact prediction, A6.** `Λ ≥ 14 ⟹ the fibre is entirely
+blocked`, for every `q ≥ 3` chain instance (measured: 11 exhaustive
+cells, `B ≤ 16`, max gas fibre `13`). **Known exception class: `q ≤ 2`,
+where the gas branch is on top** (`n=16,q=1,t=4`: gas `44`, blocked `0`).
+The `B`-dependence is untested — the deciding cell is `(n=128, q=3, t=4)`
+with `B = 32`, cheap and not yet run. Test: any `q ≥ 3` cell with a gas
+fibre of size `≥ 14`. Status: OPEN.
+
+**The prize's own margin is corrected downward by exactly 1 bit.** At the
+prize `t/D = 63.5` is not an integer, so the blocked branch is empty and
+the governing count is `C(t+u,t) ≤ C(128,64)`, whose margin under
+`2^{128}` is **`3.8286` bits `= log₂(8√π)`**, not `4.8257 = log₂(16√π)`.
+R71 reached the same factor 2 twice independently (the A1 branch count
+and the equatorial-DOS normalisation `√(πB/2)`). **Prediction: every
+future quotation of the prize margin is `3.8286` bits; `16√π` is the
+margin's *double* and belongs to `2^{129}/C(128,64)`.** Test: recompute.
+
+**The criticality-clustering signature is NOT supported by present data.**
+4 anomalous of 20 records (non-block argmax) at `q = 2,2,2,4`;
+permutation null `p = 0.4044` in `q`, `0.1052` in `q/t`. The coordinates
+are now tabulated (R71.4). **Prediction: with the v7 tail added, the
+`q/t` statistic reaches `p < 0.05`** — a genuine pre-registration, since
+the present data cannot distinguish the claim from the null. Status:
+OPEN, awaiting the laptop census.
+
+**EOS entry: the two estimator columns are the two classical gases,
+exactly — and the name is Tonks, not Van der Waals.**
+`annealed_disjoint/annealed_loose = C(n−t,t)/C(n,t)` exactly (4/4 cells),
+which is the excluded-volume `b`-term and nothing else. **Prediction: no
+attractive (`a/V²`-analogue) term will ever be found in the census's
+estimators**, because the model has no attraction; any future "van der
+Waals" reading must exhibit the `a`-term or drop the name. Status: OPEN
+(negative form).
