@@ -18863,3 +18863,14 @@ poly(n)·p^{−c}` — a place-2, coordinate-1-escaping, counting certificate of
 map predicted — whose proof (the measured `α ≈ 2` made a theorem) is the remaining work and, if
 obtained, forces the prize by the same structural pricing that puts its elimination threshold near
 `20` bits against the challenge's `256`.
+
+---
+
+## R84 (task #138) — the near-flip counting theorem [STUB, in progress]: proving `#{near-flip band-killers} ≤ poly(n)·p^{−c}` — the crux is WHY the effective exponent collapses from the naive `q` to the measured `α ≈ 2` (2026-07-30)
+
+*R82's target, attacked directly. Two honest gaps kept separate: **(gap 2)** `α` unproven — this
+counting bound, which forces the prize modulo **(gap 1)** the `1/γ = 16→256` extrapolation of R79's
+`3.16·log₂(1/γ)` law. Duty 1 (the crux): the naive first moment `(#near-flips)·p^{−q}` gives `α ~ q`;
+the measured `α ≈ 2` means the near-flips' band-vanishing is CORRELATED — that correlation structure
+IS the theorem. Coordinating with builder #137 (wreath-conjugacy TYPE count = the `poly(n)`
+prefactor). Construction and pricing below.*
