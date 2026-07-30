@@ -5923,3 +5923,77 @@ assessment, the physics face is near-saturation as an ATTACK vector;
 its value now is this kind of one-line correction/naming, not new
 leverage. The frontier agents stay on R84 (the near-flip counting
 theorem — the actual bit).)*
+
+## The crystal and Greek cosmotheory (2026-07-30, user question; each alignment anchored to a banked result, divergences honest)
+
+The crystal aligns with the ARITHMETIC/RATIONALIST Greek tradition and
+diverges from the CYCLIC/CONTINUUM one. Each mapping cites the theorem
+it rests on; puns are flagged.
+
+**STRONGEST — Pythagoras: "all is number," harmony from integer ratios.
+[banked exact]** The harmonics section is literally Pythagorean: overtones
+= characters, the octave = the fold (pitch class = odd part, octave = v₂),
+consonance = low-height rationals, the shell spectrum = a harmonic scale
+(the "music of the spheres" as the v₂-graded tower). The crystal is the
+Pythagorean cosmos made precise — number is not a description of the
+object, it IS the object.
+
+**DEEPEST — Parmenides ⊕ Heraclitus, reconciled by a theorem.** The
+ancient antinomy: Parmenides — Being is One, unchanging, indivisible,
+change is illusion; Heraclitus — everything flows, the way up and the way
+down are one. The model holds BOTH and resolves them: the crystal is the
+unchanging One (the unique vacuum = harith, the stationary state), the
+fold is the flux (dissipative Becoming), and **crystal_eq_stationary is
+exactly "Being is the invariant of Becoming"** — the One is the fixed
+point of the flux. Heraclitus's "the way up and the way down are one" IS
+the fold/unfold = black-hole/white-hole pair (T vs T*); "you cannot step
+in the same river twice" IS the fold's non-invertibility (T*T ≠ TT*). The
+model reconciles Parmenides and Heraclitus with machine-checked theorems,
+not rhetoric — the sharpest alignment because it settles a real antinomy.
+
+**Plato: Forms > shadows, the Form is mathematical, the physical is
+projection. [banked]** "God geometrizes." The crystal is the Form; the
+gas is the shadow. The Form being MORE real than matter = code-is-
+fundamental (R47, the fundamental-representation round). The cave/
+projection = the superspace cut-and-project reading (aperiodic order =
+a shadow of a higher-dimensional periodic object; over 𝔽_p there is no
+superspace, so no shadows — R33). The Demiurge imposing form on chaos =
+the fold selecting the crystal from the gas. Partial: Plato's FIVE regular
+solids are only our ONE (the 128-cube; the sliver is its equator
+constant) — 2-power, not the full five.
+
+**Atomism (Democritus/Leucippus): indivisibles + void + arrangement.
+[structural, exact]** The model is literally atomist: finite indivisible
+points (μ_n), configurations = arrangements, hard-core exclusion (sets,
+occupation ≤ 1) = atoms are impenetrable, the gas/vacuum = the void.
+Democritus's "in reality, atoms and void; the rest is convention" = the
+crystal/gas distinction is arrangement-only, over one fixed point set.
+This aligns the model with the atomists AGAINST Aristotle's plenum/
+continuum.
+
+**Anaximander: the apeiron (boundless) from which the finite separates.
+[candidate]** The apeiron = the profinite/solenoid completion (R43) from
+which the finite crystal separates; opposites separating out = the
+even/odd parity split. Loose but honest.
+
+**Aristotle's unmoved mover. [nice bonus]** The unmoved mover moves
+nothing yet everything moves toward it — exactly the crystal as the
+BANACH ATTRACTOR (the fixed point μ_1 the fold contracts to; it acts on
+nothing, everything flows to it). The one Aristotelian doctrine that fits;
+his continuum and horror vacui do NOT (the model is discrete with a void).
+
+**DIVERGENCES, honest:**
+- STOIC / cyclic cosmos (ekpyrosis, eternal recurrence): the model is
+  NOT cyclic — the fold is dissipative with a fixed point, Zermelo
+  recurrence is provably absent (banked). The cosmos runs DOWN to the
+  crystal, it does not return. Clean divergence from cyclic cosmology.
+- Aristotelian PLENUM/CONTINUUM: the model is discrete-with-void
+  (atomist), against Aristotle.
+- Empedocles's Love/Strife: too loose to bank (attraction/repulsion ≈
+  crystallization/gas is a vibe, not a theorem) — flagged, not claimed.
+
+**One line:** the crystal is a Pythagorean object (number is its being),
+Platonic in structure (form over shadow), atomist in substrate (points +
+void + arrangement), and it settles the Parmenides–Heraclitus antinomy
+with a theorem (Being = the fixed point of Becoming) — while diverging
+sharply from the cyclic Stoic cosmos and the Aristotelian continuum.
