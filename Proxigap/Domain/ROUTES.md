@@ -21514,3 +21514,14 @@ and the Deligne–Illusie supplement lands on the **right side of R94's fence bu
 Frobenius splitting is a finite-place device and cannot bound `|Res(Φ_n,D)|` at the archimedean
 place — while the **spin obstruction fires**, so any future Bochner-type identity must be
 **metaplectic**, with the Weil representation already banked as its spinor bundle.
+
+---
+
+## R91 (task #147) — the Gram thread [STUB, in progress] (2026-07-30)
+
+*Four committed scan notes (`branch_dvr`, `ideals_norms_commalg` with the J–vN parallelogram close,
+`zariski_residue`, `hessian_binary_invariants`), six items plus metadata item 7 (scheme language,
+deferred here from R90). Two R90 outputs feed directly: item 1's angles-are-archimedean law now has
+its J–vN citation chain, and R90's PTE-is-apolarity keeper (catalecticant `=` rank `=` SPECTRAL)
+belongs with item 3's Noether/FFT program and is carried here.*
+
