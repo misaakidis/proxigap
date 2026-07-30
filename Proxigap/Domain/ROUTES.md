@@ -21999,3 +21999,16 @@ every shell energy differ in the target functional. The structural reason is tha
 coordinate — which is R94's type obstruction restated in proof-theoretic clothing; and a second,
 independent kill lands anyway, since a reducibility candidate is precisely a largeness-preserving
 predicate and therefore the natural-proofs barrier's own target class.
+
+---
+
+## R95 (task #154) — the locale frame [STUB, in progress] (2026-07-30)
+
+*Core item: `harith` as QUANTITATIVE SPATIALITY — are the prime-points below `2^256` enough? Compose
+with R91's closed-point/generic-point naming. Two honest risks stated up front: costume-duplication
+of the scheme frame, and whether locale theory's enough-points literature carries any QUANTITATIVE
+theorem usable at a finite cutoff. Scan note `notes/locale_stone_scan.md` complete (sobriety/
+spatiality, the pointless locale of surjections `ℕ → ℝ`, choice-free localic Tychonoff, the
+generalization ladder, and the place-2 bridge `ℤ_p` profinite `=` Stone space with ultrafilter
+mechanics all sourced).*
+

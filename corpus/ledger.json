@@ -33,6 +33,30 @@
     "f": {
       "gloss": "residue degree ord_n(p) - the type stratum's spine",
       "note": "The one invariant that provably crosses from congruence data into the melting boundary, via T3."
+    },
+    "delta_star": {
+      "gloss": "the admissible proximity radius delta - the axis every soundness claim is stated on, specialising to delta*_C = 520192/2^20 at the prize instance",
+      "note": "The corpus's largest object by claim count. R10 fixes its meaning: delta*_C = 520192/2^20 is the OCCUPANCY-1 THRESHOLD of the counting cone, the last grid point on the empty-interior side (occupancy 2^-56.5 at j = 520192 against 2^+198.5 at j = 520193), which is why every mixing/mean-field method breaks at exactly that grid point. DISTINCT FROM `prize`: this is the radius, `prize` is the instance. Do not merge them - the relation between them belongs in a typed edge, which is linted, not in the object key, which is not."
+    },
+    "harith": {
+      "gloss": "the archimedean global sup - |N(c(zeta))| < p^{q/2} for every admissible band-vanishing c = 1_A - 1_B",
+      "note": "FIVE LENSES, ONE NUMBER - not five results. The contraction constant L = tanh(Delta/4) (R87), the projective diameter Delta (R87), the large-deviations rate function I(0) (R86), the second-moment ratio E[N^2]/E[N]^2 (R85) and the degenerate-Hessian / condensation locus (R90) are five names for one quantity, and computing any of them is computing harith - R90 supplies an exact linear-algebra witness (Hess(Q)/2n + g/2 = I) rather than an analogy. Count the family as ONE result. Do not confuse with the archimedean LOCAL FACTOR (a symmetry-determined normalisation, priced at R68 at <= 0.2180 bits): R88 separates the two once and for all. DISTINCT FROM `RigidPair`: harith is the statement, RigidPair is the relation harith is a transitivity property of."
+    },
+    "crystal": {
+      "gloss": "the family of unions of H-cosets protected by the band - admissible exactly when the band meets H-perp trivially",
+      "note": "Register key for the code-crystal family (R33's general definition; ceiling C(B, j) when |H| divides |M|, C(B-1, floor(|M|/|H|)) otherwise). `information crystal` is the CLASS this instantiates and, by Amendment 8, never appears in a theorem hypothesis - see the note on `C`. Two declared terminology collisions bear on claims filed here: `condensate` and `fold depth`; check the collisions table before reusing either word."
+    },
+    "prize": {
+      "gloss": "the deployed instance n = 2^20, log2 p = 256, q = 4096, t = 520192 - ONE TOKEN of the general theory",
+      "note": "STANDING CORRECTION (SYNTHESIS 13): the theory is TYPE-level, a (G, R, H) code crystal over any (n, p, q, rho); 2^20 / 256 / 4096 / 520192 are one token's constants and the general theory is the deliverable. Separate structure (general laws) from token (prize numbers) when filing here - the recurring failure is a law stated with a prize constant baked in. DISTINCT FROM `delta_star`, which is the radius rather than the instance."
+    },
+    "RigidPair": {
+      "gloss": "the rigidity relation on band-vanishing PTE pairs c = 1_A - 1_B - band-vanishing forces block-periodic",
+      "note": "harith is the FIBRE TRANSITIVITY of this relation, not a property of a single pair: HARITH.IS.FIBRE.TRANSITIVITY gives harith <=> FibreTransitive Ew blockPermGroup, and the naive Schur form (orbit is irrep) is FALSE. File the relation, its per-level step lemmas and its char-0 half here; file the global statement under `harith`."
+    },
+    "programme": {
+      "gloss": "the research programme itself - method, discipline and process claims, not a mathematical object",
+      "note": "NOT a mathematical object and never a node in a proof tree. Claims here are about how the corpus works (null-first, price-the-repair-before-tracing, the same-missing-input observation across the formalization). An edge from a mathematical claim into this object is a modelling error, not a dependency."
     }
   },
   "collisions": {
