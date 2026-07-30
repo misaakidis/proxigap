@@ -5152,3 +5152,70 @@ sharp disagreement-or-refinement against the astrophysics); spin-flip
 in mergers = fibre-merge events reorienting the dominant Galois
 component. GeV excess: likely VOCAB, kill fast unless an exact
 channel exists.
+
+---
+
+## Cybersecurity applications, and the Korn seed (2026-07-30, orchestrator; the applications are deployment-grounded, Korn tagged)
+
+**Korn's inequality [SEED, pre-registered for the Poincaré thread, not
+cybersecurity]:** Korn bounds a vector field's full gradient by its
+symmetric part — the rigidity companion of Poincaré (R70). Candidate:
+the finite/ultrametric Korn analogue = bounding the fold's full action
+by its symmetric (even-sector) part, with the constant again exact via
+the chain condition (T*T = 2·P_even is literally "symmetric part
+controls the whole" at constant 2). Queued as an R70-adjacent
+formalizer candidate, NOT a security item. Tagged, parked.
+
+## Cybersecurity — where the crystal is load-bearing, honestly tiered
+
+The crystal is already IN production cryptography (STARKs, FRI); the
+program's contributions are about SOUNDNESS ACCOUNTING and NAMED
+ASSUMPTIONS, not new primitives. Tiered by what is actually delivered:
+
+**Tier 1 — DELIVERED, exact (from #125 and the per-code theorems):**
+- Proven soundness CEILINGS at deployed parameters: every FRI-based
+  system (Ethereum DAS, ethSTARK, Stwo, Plonky3) ships a conjectured
+  soundness; #125 computed the proven ceiling and the exact
+  conjecture-overdraft per system (17.0 bits Plonky3-KoalaBear, etc.).
+  Security reading: the auditable gap between what is PROVEN and what
+  is ASSUMED, per deployment — a supply-chain-of-trust quantity nobody
+  had computed exactly.
+- The clean-prime audit: which deployed fields clear the |F| ≥ 2^128
+  MCA existence threshold (KoalaBear⁴ misses by 4.05, KoalaBear⁵
+  clears by 26.9) — a concrete field-selection safety check.
+- DAS sampling thresholds exact, not heuristic (C3): the number of
+  samples for a given security level is a binomial, not an estimate.
+
+**Tier 2 — STRUCTURAL, real:**
+- harith as a NAMED, AUDITABLE assumption: every STARK deployment
+  today rests on an unstated proximity-gap conjecture; the program
+  gives it a name, a formal statement, a machine-checked reduction to
+  the prize, and a bracket. "What exactly are you assuming" gets an
+  exact answer — the highest-value thing a security audit can have.
+- The vicious-circularity guard (banked): a STARK proving the
+  proximity conjecture must not be used to certify it — a real
+  soundness-hygiene rule for recursive proof systems.
+- Pseudorandomness = place-independence (today's result): Lehmer/
+  multiplicative-orbit PRNGs are our domain; the model says their
+  security is exactly the product-formula-only correlation between
+  places — a framework for WHY g^k mod p looks random and where its
+  one structural leak is.
+
+**Tier 3 — CANDIDATE, flagged:**
+- Post-quantum posture: the crystal's hardness (if harith) is
+  archimedean/counting, NOT a hidden-subgroup problem (R35 proved the
+  band is the COMPLEMENT of the Shor/HSP measurement support) — so
+  the proximity-gap assumption is structurally quantum-resistant in a
+  way factoring/DLP are not; STARKs' hash-based security already is,
+  but this NAMES the reason at the code level. Verify before banking.
+- Side-channel geometry: the fold is dissipative (erases half per
+  tick) — the Landauer cost H2 is a physical observable, so a
+  hardware FRI implementation has an exact minimum energy per fold
+  that a power-analysis attacker sees; the model predicts the leak
+  structure (v₂-graded). Speculative; needs a hardware model.
+
+Honest bottom line: the crystal does not give NEW cryptographic
+primitives; it gives EXACT SOUNDNESS ACCOUNTING and a NAMED ASSUMPTION
+for the primitives the world already deploys — which is precisely what
+the audit/assurance layer of cybersecurity lacks and cannot get from
+the heuristics currently in use.
