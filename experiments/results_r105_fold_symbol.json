@@ -1,0 +1,139 @@
+{
+ "symbol_zero_counts": [
+  {
+   "n": 16,
+   "q": 1,
+   "counts": {
+    "naive_dirac": 2,
+    "T_minus_I": 1,
+    "laplacian": 1,
+    "P_sigma": 8,
+    "P_anti": 8,
+    "sigma": 0,
+    "band_proj": 15
+   },
+   "naive_dirac_zero_set": [
+    0,
+    8
+   ]
+  },
+  {
+   "n": 32,
+   "q": 1,
+   "counts": {
+    "naive_dirac": 2,
+    "T_minus_I": 1,
+    "laplacian": 1,
+    "P_sigma": 16,
+    "P_anti": 16,
+    "sigma": 0,
+    "band_proj": 31
+   },
+   "naive_dirac_zero_set": [
+    0,
+    16
+   ]
+  },
+  {
+   "n": 32,
+   "q": 3,
+   "counts": {
+    "naive_dirac": 2,
+    "T_minus_I": 1,
+    "laplacian": 1,
+    "P_sigma": 16,
+    "P_anti": 16,
+    "sigma": 0,
+    "band_proj": 29
+   },
+   "naive_dirac_zero_set": [
+    0,
+    16
+   ]
+  },
+  {
+   "n": 64,
+   "q": 1,
+   "counts": {
+    "naive_dirac": 2,
+    "T_minus_I": 1,
+    "laplacian": 1,
+    "P_sigma": 32,
+    "P_anti": 32,
+    "sigma": 0,
+    "band_proj": 63
+   },
+   "naive_dirac_zero_set": [
+    0,
+    32
+   ]
+  },
+  {
+   "n": 1024,
+   "q": 4,
+   "counts": {
+    "naive_dirac": 2,
+    "T_minus_I": 1,
+    "laplacian": 1,
+    "P_sigma": 512,
+    "P_anti": 512,
+    "sigma": 0,
+    "band_proj": 1020
+   },
+   "naive_dirac_zero_set": [
+    0,
+    512
+   ]
+  }
+ ],
+ "zone_edge": [
+  {
+   "n": 8,
+   "zone_edge_mode": 4,
+   "exponent_over_n": "2",
+   "is_integer_multiple_of_n": true,
+   "sigma_parity": "EVEN",
+   "m_parity_check": 0
+  },
+  {
+   "n": 16,
+   "zone_edge_mode": 8,
+   "exponent_over_n": "4",
+   "is_integer_multiple_of_n": true,
+   "sigma_parity": "EVEN",
+   "m_parity_check": 0
+  },
+  {
+   "n": 32,
+   "zone_edge_mode": 16,
+   "exponent_over_n": "8",
+   "is_integer_multiple_of_n": true,
+   "sigma_parity": "EVEN",
+   "m_parity_check": 0
+  },
+  {
+   "n": 64,
+   "zone_edge_mode": 32,
+   "exponent_over_n": "16",
+   "is_integer_multiple_of_n": true,
+   "sigma_parity": "EVEN",
+   "m_parity_check": 0
+  },
+  {
+   "n": 1024,
+   "zone_edge_mode": 512,
+   "exponent_over_n": "256",
+   "is_integer_multiple_of_n": true,
+   "sigma_parity": "EVEN",
+   "m_parity_check": 0
+  },
+  {
+   "n": 1048576,
+   "zone_edge_mode": 524288,
+   "exponent_over_n": "262144",
+   "is_integer_multiple_of_n": true,
+   "sigma_parity": "EVEN",
+   "m_parity_check": 0
+  }
+ ]
+}
