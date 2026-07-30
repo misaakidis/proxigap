@@ -23641,3 +23641,336 @@ remaining key `ALIGNED/ANTI-ALIGNED` occurs **exactly** on `B = A + n/2` and is 
 single **odd** row that carries all of that sector's mass — and the price of the upgrade is a
 correction, since the sweep shows `#161`'s "constant 2" is a **ceiling that happens to be saturated
 at `n ≥ 32`** and is `1` or `0` at `n ≤ 16`.
+
+---
+
+## R103 (task #166) — the Millennium batch: **Hodge is the only true shape-sibling** (its difficulty is a *fixed-object* weak⟹strong gap, so R101's limit-vs-closed-point fence does **not** apply to it), our analogue of **Griffiths transversality is the trivial decomposition group at a completely split prime** (already banked), NS's supercriticality diagnostic **is R92 restated**, the RH `½` is a **pun killed three ways**, and homometry is adjudicated **on our own data ahead of the note**: incomparable with fibre-equivalence, and **zero leaks at the crystal** (2026-07-30)
+
+*Scan note `notes/millennium_scan.md` (`105b646`); the mean-ification tower `Proxigap/Domain/DEEP.md`
+(`67143fe`). Script `experiments/r103_homometry_vs_fibre.py`, exact integer arithmetic. The
+homometry literature note had **not** committed when this closed, so item 4 is settled with **our
+own measurements** and a pre-registered test for the note; **two corrections to the tower** are
+recorded. Item 3's pun-risk flag was honoured: it is killed.*
+
+### R103.0 Verdicts
+
+```text
+   ITEM 1a NS SUPERCRITICALITY: THE DIAGNOSTIC TRANSPORTS AND IS ALREADY BANKED --
+   [EXACT]  AS R92, IN A SHARPER FORM.  Sourcing first: the scan records
+            supercriticality as a NAME-DROP only ("Tao 2016 ... formalizes the idea
+            of a 'supercriticality barrier'"), with the mechanism NOT on the page, so
+            the mechanism below is OWN KNOWLEDGE, ATTRIBUTION FLAGGED UNVERIFIED: the
+            controlled quantity (energy) scales so that it pins LARGE scales and
+            loses grip at SMALL ones -- conservation pins TOTALS, the question needs
+            SPLITS.
+            OUR VERSION IS ALREADY A THEOREM WITH AN EXHIBITED FALSIFIER.  R92:
+            "a shell energy is a SUM over the shell, harith's functional is a PRODUCT
+            over the shell, and sum -> product is AM-GM/Jensen, whose gap depends on
+            the DISTRIBUTION of |chat(m)| WITHIN the shell."  Parseval
+            (sum_m |chat(m)|^2 = 2tn) is our conservation law and it pins exactly the
+            totals; harith needs the split.  AND THE FALSIFIER IS EXHIBITED: at n = 8
+            the single radial profile [6,2,2,0] carries |N| = 2 and |N| = 98 -- two
+            configurations with IDENTICAL conserved totals at every shell and
+            |sepRes| differing by 49.
+            VERDICT: the NS side supplies a NAME for a mechanism we MEASURED, and no
+            instrument.  Our form is strictly sharper because it names the
+            function-type of the gap (sum vs product, R94's wall one type above at
+            the logarithm) where "supercritical" names only its direction.
+   ITEM 1b LERAY'S "IN MEAN VALUE, NOT POINTWISE": THE ANALOGUE IS THE BAND ITSELF,
+   [EXACT]  AND harith IS LITERALLY THE WEAK ==> REGULAR IMPLICATION.  The band
+   [CORR]   condition chat(r) = 0 for r = 1..q says c annihilates q TEST CHARACTERS --
+            it is satisfaction "in mean value" against a FINITE test class.  The
+            regular class is the block-periodic c.  So
+                 band-vanishing  ==>  block-periodic
+            has exactly the logical shape "every weak solution is regular", with the
+            band as the test-function class.  R83's theorem ~block SUBSET ~fibre is
+            the easy direction (regular ==> weak) and R83's FibreTransitive is the
+            hard one -- the same asymmetry NS has.
+            CORRECTION TO THE MEAN-IFICATION TOWER (DEEP 67143fe), stated plainly
+            because the tower is hours old and load-bearing: the tower places Leray
+            at "stage 3->4 in fluid clothing", i.e. at the ENSEMBLE averaging whose
+            fibre is R85's instance/ensemble gap.  THAT IS THE WRONG GROUP.  Leray
+            averages against test functions WITHIN ONE INSTANCE (a domain average);
+            stage 3->4 averages OVER INSTANCES.  The words match, the group averaged
+            over does not.  AND THE CORRECT PLACE IS NOT A STAGE AT ALL: the band is
+            a RESTRICTION to q phase-PRESERVING coordinates, not a quotient by a
+            group action, and it is not even unit-orbit-closed (GALOIS.BAND.ORBIT.
+            UNGATED's whole content is that the band's orbit is far bigger than the
+            band).  RESTRICTION IS NOT AVERAGING.  So the band is TRANSVERSE to the
+            mean-ification tower, and "harith = injectivity of the composite" must be
+            read with that transversality in front of it -- which sharpens the
+            tower's own kill-risk (b) from a caution into a definite structural fact.
+   ITEM 1c AND R101's FENCE APPLIES TO NS VERBATIM: SAME SHAPE, DIFFERENT MECHANISM.
+   [FENCED] Their weak-vs-strong gap is driven by a genuine LIMIT (small scales -> 0,
+            blow-up as t -> T*); ours is a FIXED FINITE INSTANCE with a q-dimensional
+            test class -- R101's limit-interchange versus specialization distinction,
+            second application.  NS therefore JOINS the R101 diagnostic class as its
+            second member rather than adding a new one.  No instrumental transfer in
+            either direction; the value is that the class now has two members and a
+            test for membership.
+   ITEM 2  HODGE: THE SHAPE MATCH IS EXACT IN ALL THREE PARTS, WITH AN EXHIBITED MAP
+   [BANKED]  ON EACH -- AND IT IS THE ROUND'S RESULT.
+            (1) EASY DIRECTION, both sides theorems: a subvariety's cycle class is a
+                Hodge class  <->  psum_block_eq_zero (a full block contributes 0 to
+                the band), i.e. block ==> band-vanishing.
+            (2) SIMPLEST STRATUM PROVEN, and BOTH proofs are duality/exactness
+                arguments:  Lefschetz (1,1) via the exponential sequence
+                0 -> Z -> O_X -> O_X^* -> 0, whose connecting map c_1 has image
+                exactly ker(H^2(X,Z) -> H^2(X,O_X)) = the Hodge classes in H^2
+                <->  OUR char-0 rigidity via the ANNIHILATOR DUALITY: Fourier support
+                inside H-perp <=> H-periodic (machine-checked, subgroup_char_sum /
+                blockVanishing_zmod), combined with GALOIS.BAND.ORBIT.UNGATED's
+                identity orbit({1..q}) = {m : v2(m) <= floor(log2 q)} = Z/n minus
+                d0(q)Z -- the band's unit-orbit is EXACTLY the complement of the
+                block support, so band-vanishing forces block-periodicity in
+                characteristic zero.  [THM, banked]
+            (3) THE GENERALIZATION BLOCKED BY A NAMED THEOREM, on both sides.  Theirs:
+                "the Griffiths transversality theorem shows that this approach cannot
+                prove the Hodge conjecture for higher codimensional subvarieties"
+                (scan, verbatim).  OURS, and it is already banked verbatim:
+                p = 1 mod n SPLITS COMPLETELY, so Gal acts simply transitively on the
+                phi(n) primes above p and THE DECOMPOSITION GROUP IS TRIVIAL --
+                P | x_r gives sigma_u(P) | x_{ur}, A DIFFERENT PRIME FOR EACH u, so
+                no per-prime constraint propagates past the band edge
+                (GALOIS.BAND.ORBIT.UNGATED item 3).  THE EXACT ARGUMENT THAT PROVES
+                THE CHAR-0 CASE IS THE ONE THAT CANNOT BE PUSHED TO CHAR p, AND THE
+                REASON IS A NAMED SPLITTING THEOREM.
+            SO OUR "GRIFFITHS TRANSVERSALITY" IS THE TRIVIAL DECOMPOSITION GROUP AT A
+            COMPLETELY SPLIT PRIME.  This is the R92 pattern ("the induction dies at a
+            named shell") in its cleanest instance, and unlike R92 the named blocker
+            here is a classical theorem rather than a measured falsifier.
+            A SECOND, INDEPENDENT INSTANCE OF THE SAME STRATIFICATION, on the t axis:
+            at t = D (one block) the rigidity is PROVED at D = 2 (R102 step (i)) and
+            MEASURED clean at D = 4 (R38.6: n32_q3 t=4 has ZERO sporadic pairs); at
+            t = 2D it FAILS (R38.6: n32_q3 t=8 has 85152 sporadic pairs, explicit
+            witness banked).  Bottom stratum proven, next stratum false.
+   ITEM 2b THE COORDINATOR'S CONCRETE QUESTION, ANSWERED PRECISELY: IS R102's FOUR-STEP
+   [EXACT]  PROOF A CONNECTING-MAP ARGUMENT IN DISGUISE?  THE STATEMENT IS; THE PROOF
+            IS NOT; AND THE GENUINE CONNECTING-MAP VERSION IS ALREADY BANKED.
+            R102 step (i) reads: syn({x,y}) = 0 <=> {x,y} is a block.  That is exactly
+            "the class is geometric iff its image in the obstruction group vanishes",
+            i.e. ker(obstruction) = im(geometric construction) at the bottom stratum --
+            the Lefschetz (1,1) STATEMENT.  But R102 PROVES it by direct computation
+            (g^{y-x} = -1 <=> y-x = n/2), available only because the obstruction group
+            is one-dimensional and the configuration has two points.  It is not an
+            exact-sequence argument; it is what an exact-sequence argument degenerates
+            to in rank one.  THE REAL EXACT-SEQUENCE VERSION IS ITEM 2(2)'s annihilator
+            duality, which IS machine-checked and DOES cover all strata -- in char 0.
+            AND THE SURJECTIVITY OF THE CYCLE MAP AT HIGHER STRATA IS harith ITSELF
+            (HARITH.IS.FIBRE.TRANSITIVITY: every fibre a single block-orbit).  So the
+            Hodge frame RENAMES a banked equivalence; it does not add one.  Banked as
+            diagnostic, refused as instrument, per R90's witness standard.
+   ITEM 2c THE INTEGRAL-VS-RATIONAL LESSON HAS NO ANALOGUE HERE -- recorded so it is
+   [KILLED] not re-proposed.  Hodge's integral version is FALSE (Atiyah-Hirzebruch
+            torsion; Kollar past torsion) and rational coefficients are load-bearing.
+            Our objects are integral BY CONSTRUCTION (c = 1_A - 1_B in {-1,0,1}^n) and
+            there is no rational relaxation to compare -- R99 MEASURED that the natural
+            relaxation removes NO 0/1 point ("its whole content is restrict the
+            relaxation back to the integer points"), so relaxing coefficients here buys
+            exactly nothing.  No torsion phenomenon, no rational/integral gap.
+   ITEM 3  RATE-1/2 vs THE KILLED EXPONENT-1/2: PUN, KILLED THREE INDEPENDENT WAYS.
+   [KILLED] The pun-risk flag was correct.
+   [VOCAB]  (1) NO PARAMETER FOR THE OBJECTS TO VARY ALONG -- the decisive one.  RH's
+                fixed locus of s -> 1-s is the critical LINE, and the content is that
+                the ZEROS LIE ON IT: the hard objects vary along a continuum and the
+                conjecture places them.  Our rate rho = k/n is a property of the
+                AMBIENT INSTANCE; every configuration in a given instance has the same
+                rate, so THERE IS NO VARIABLE FOR OUR OBJECTS TO SIT AT.  The two
+                fixed-point structures are formally similar and semantically
+                incomparable.  R89's category error, FOURTH appearance (after tau = i
+                twice and the sqrt(n) normalisation).
+            (2) R76's FALSIFIABLE CONSEQUENCE ALREADY DECIDED IT, and it decided
+                against.  If the 1/2 were criticality, changing it would destroy the
+                structure.  R76 computed the other three menu rates: the ".5" in
+                t/D SURVIVES at rho = 1/4, 1/8, 1/16 (t/D = 191/2, 223/2, 239/2) while
+                only the integer part tracks the rate.  THE STRUCTURAL HALF IS RATE-
+                INDEPENDENT: it comes from the FORCED tuning d0 = 2q, not from duality.
+            (3) THE TWO HALVES ARE DIFFERENT KINDS OF OBJECT.  R89: the 1/2 in
+                p^{q/2} is R15.3's COUNT OF ODD BAND ROWS (#{odd r <= q} = ceil(q/2)) --
+                an arithmetic fraction.  R76: the rate 1/2 is a MENU CHOICE the
+                challenge document offers four of.  A counting fraction and a menu
+                selection are not the same 1/2 and neither is a critical line.
+            THE ISODUAL/MacWilliams FIXED POINT REMAINS A THEOREM and is untouched;
+            what is killed is reading it as a criticality marker or as an RH sibling.
+   ITEM 4  HOMOMETRY: ADJUDICATED ON OUR OWN DATA, AHEAD OF THE NOTE -- AND IT IS
+   [VOCAB]  VOCAB, BY MEASUREMENT RATHER THAN BY DISMISSAL.  Three results.
+   [MEASURED] (a) HOMOMETRY AND FIBRE-EQUIVALENCE ARE INCOMPARABLE -- neither refines
+                the other -- exhibited in BOTH directions at all six cells tested
+                (n,t,q,p) = (8,3,1,17), (12,4,1,13), (16,4,1,97), (16,5,1,97),
+                (16,4,2,97), (24,5,1,73).  Homometric with DIFFERENT syndrome:
+                A = {0,1,2,3}, B = {0,1,2,15} at n = 16 (a REFLECTION -- so even the
+                most trivial homometry there is already breaks fibre-equivalence).
+                Same syndrome, NOT homometric: A = {0,1,2,3}, B = {0,1,5,7} at n = 16,
+                q = 1.  THE STRUCTURAL REASON, one line: homometry is INVARIANT under
+                translation and reflection, while the syndrome is only EQUIVARIANT
+                under them -- the two relations live on different quotients, so the
+                homometry uniqueness literature cannot price the band's fibre no
+                matter what its theorems say.  This does NOT need the note.
+            (b) THE CRYSTAL DOES NOT LEAK AT STAGE 1.  Is any full block-union
+                homometric to a NON-block-union?  ZERO at every cell tested:
+                (n,t,q) = (8,4,1), (16,4,1), (16,6,1), (16,8,3), (24,4,1), (32,4,1),
+                (32,4,3) -- 6, 28, 56, 6, 66, 120, 8 block-unions respectively, and
+                ZERO leaks in all seven.  So the stage-1->2 fibre, though genuinely
+                NONEMPTY in general (nontrivial homometry classes measured: 1 at
+                n=8 t=4; 2, 10, 31 at n=16 t=4,5,6; 3 at n=24 t=4; 4 at n=32 t=4),
+                MISSES THE CRYSTAL ENTIRELY.  The tower's stage-1 impostors exist and
+                are not near the object harith is about.
+            (c) R92's FACTOR-49 PAIR IS *NOT* HOMOMETRIC -- it is a strictly HIGHER-
+                stage impostor, exactly as the tower's own kill-risk note demanded be
+                checked.  One-line proof: equal autocorrelation gives equal |chat(m)|
+                at every m, hence equal prod_{m odd}|chat(m)| = equal |N|; the pair
+                has |N| = 2 and 98.  Exhibited: c1 = [-1,-1,-1,0,0,1,1,1] with
+                autocorrelation [6,3,0,-4,-4,-4,0,3], c2 = [-1,-1,0,-1,1,0,1,1] with
+                autocorrelation [6,0,0,-1,-4,-1,0,0].  SAME SHELL PROFILE, DIFFERENT
+                AUTOCORRELATION: stage 2->3 impostor, not stage 1->2.  The stages are
+                correctly ordered and the pair is filed at the right one.
+            PRE-REGISTERED TEST FOR THE NOTE WHEN IT LANDS: the note can only upgrade
+            this to CONTENT if it supplies a uniqueness theorem whose hypothesis is
+            checkable on a SYNDROME (few frequencies, phase kept) rather than on an
+            autocorrelation (all frequencies, phase destroyed).  By (a) no such
+            translation exists, so the pre-registered outcome is KILL ON CONTACT, and
+            the note's value is expected to be the classification vocabulary only.
+   ITEM 5  THE 5-OF-7 MILLENNIUM DIAGNOSTIC, banked.  Corpus contact, audited:
+   [BANKED]      P vs NP        R74/R80 natural proofs      INSTRUMENT (the only one)
+                 Yang-Mills     R101                        SHAPE, fenced (limit)
+                 Navier-Stokes  R103 item 1                 SHAPE, fenced (limit)
+                 Hodge          R103 item 2                 SHAPE, NOT fenced
+                 Riemann        R89 / R103 item 3           PUN, killed
+                 Birch-S-D      zero occurrences in Domain/ NO CONTACT
+                 Poincare       solved                      NO CONTACT
+            THE PATTERN IS NEGATIVE AND UNIFORM: exactly ONE of the five supplies an
+            instrument, and it is the one whose content is a BARRIER (Razborov-Rudich
+            constrains our proof search).  The other four supply shape only.
+            AND THE ONE REFINEMENT WORTH THE ENTRY: of the three shape-siblings, HODGE
+            IS THE ONLY ONE WHOSE DIFFICULTY IS THE SAME TYPE AS OURS.  Yang-Mills and
+            Navier-Stokes are LIMIT problems (continuum limit; small scales -> 0) and
+            R101's fence applies to both.  HODGE HAS NO LIMIT ANYWHERE: it is a fixed
+            smooth projective variety, a linear-algebra condition on a lattice, and a
+            geometric realization question -- fixed object, weak condition, strong
+            conclusion.  THAT IS OUR SHAPE EXACTLY, and R101's limit-vs-closed-point
+            fence DOES NOT APPLY TO IT.  Hodge is the sibling; the other two are
+            cousins.
+   BIT-GAIN 0.0000.  No item prices a sporadic pair.  The round's product is a
+            correctly-placed analogy plus two corrections to a fresh synthesis.
+```
+
+### R103.1 The finding, and its fences
+
+> **`[BANKED]` Hodge is the only true shape-sibling, and our Griffiths transversality is already
+> banked.** All three parts of the Hodge structure have an exhibited counterpart: *(1)* the easy
+> direction is `psum_block_eq_zero` (block ⟹ band-vanishing) against "a cycle class is a Hodge
+> class"; *(2)* the simplest stratum is **proven on both sides by a duality argument** — Lefschetz
+> `(1,1)` by the exponential sequence's connecting map, ours by the **annihilator duality** (Fourier
+> support in `H^⊥` ⟺ `H`-periodic, machine-checked) plus `GALOIS.BAND.ORBIT.UNGATED`'s identity
+> `orbit({1..q}) = ℤ/n ∖ d₀(q)ℤ` = exactly the complement of the block support; *(3)* the
+> generalization is **blocked by a named theorem on both sides** — theirs Griffiths transversality,
+> **ours the trivial decomposition group at a completely split prime** (`p ≡ 1 mod n` splits
+> completely, Galois is simply transitive on the `φ(n)` primes above `p`, so `P | x_r` gives
+> `σ_u(P) | x_{ur}` — *a different prime for each `u`*, and nothing propagates past the band edge).
+> **The argument that proves the char-0 case is precisely the one that cannot reach char `p`.**
+
+> **`[EXACT]` And `harith` is literally a weak⟹regular implication, with the band as a *finite* test
+> class.** `ĉ(r) = 0` for `r ≤ q` is satisfaction "in mean value" against `q` test characters;
+> block-periodic is the regular class; `~block ⊆ ~fibre` is the easy direction and `FibreTransitive`
+> is the hard one — the same asymmetry Leray's theory has, with an infinite-dimensional test class
+> replaced by a `q`-dimensional one.
+
+> **`[FENCE]` Four, and they are what keeps the batch honest.** *(1)* NS and Yang–Mills are **limit**
+> problems and R101's limit-vs-closed-point fence applies to both; **Hodge is exempt** because
+> nothing in it is a limit — that exemption is the round's one genuine discrimination and it must not
+> be extended to the other two. *(2)* Every Hodge correspondence is **diagnostic, never
+> instrumental**: the higher-stratum statement *is* `harith` (`HARITH.IS.FIBRE.TRANSITIVITY`), so the
+> frame renames a banked equivalence, and nothing in the Hodge literature prices a decomposition
+> group. *(3)* NS supercriticality is **own knowledge, attribution flagged** — the scan records only
+> a name-drop, and the mechanism is not on the page. *(4)* Item 4 is settled **without** the
+> homometry note; when the note lands the pre-registered outcome is **kill on contact** unless it
+> supplies a uniqueness theorem whose hypothesis is checkable on a *syndrome* rather than on an
+> *autocorrelation* — which item 4(a) proves cannot exist.
+
+> **`[CORRECTED]` Two corrections to the mean-ification tower (`DEEP` `67143fe`, hours old).**
+> *(i)* Leray's "in mean value, not pointwise" is **not** stage `3→4`: Leray averages against test
+> functions **within one instance**, stage `3→4` averages **over instances**. Same word, different
+> group. *(ii)* The band is **not a stage of the tower at all** — it is a **restriction** to `q`
+> phase-*preserving* coordinates, not a quotient by a group action, and it is not even unit-orbit
+> closed. **Restriction is not averaging**, so `harith` does not factor through stage `1→2`, which is
+> confirmed independently by the measurement: homometry and fibre-equivalence are **incomparable**,
+> and the crystal has **zero** stage-1 leaks at every cell tested.
+
+### R103.2 What changed
+
+```text
+   BANKED [EXACT] HODGE IS THE SHAPE-SIBLING, WITH ALL THREE PARTS EXHIBITED: easy
+                  direction (psum_block_eq_zero <-> cycle class is Hodge); simplest
+                  stratum PROVEN on both sides by a DUALITY argument (Lefschetz (1,1)'s
+                  exponential-sequence connecting map <-> our annihilator duality plus
+                  orbit({1..q}) = Z/n minus d0(q)Z); and the generalization BLOCKED BY A
+                  NAMED THEOREM on both sides -- Griffiths transversality <-> THE TRIVIAL
+                  DECOMPOSITION GROUP AT A COMPLETELY SPLIT PRIME.  Diagnostic, fenced
+                  against instrumental use
+   ADDED  [EXACT] AND HODGE IS THE ONLY MILLENNIUM PROBLEM EXEMPT FROM R101's FENCE:
+                  Yang-Mills and Navier-Stokes are LIMIT problems; Hodge has no limit
+                  anywhere (fixed variety, lattice condition, geometric realization) --
+                  fixed object, weak condition, strong conclusion, which is our shape
+                  exactly.  Hodge is the sibling, the other two are cousins
+   ADDED  [EXACT] harith IS A WEAK ==> REGULAR IMPLICATION with the band as a FINITE
+                  (q-dimensional) test class; ~block SUBSET ~fibre is the easy direction
+                  and FibreTransitive the hard one -- Leray's asymmetry, finitized
+   ANSWERED       R102 step (i) is the STATEMENT of a connecting-map argument but not
+                  the PROOF of one (it degenerates to a rank-one computation); the real
+                  exact-sequence version is the banked machine-checked annihilator
+                  duality, and the cycle map's surjectivity at higher strata IS harith
+   KILLED         ITEM 1a: NS supercriticality transports but is ALREADY BANKED as R92
+                  (conservation pins TOTALS, the question needs SPLITS = shell energy is
+                  a SUM, harith's functional is a PRODUCT, gap = Jensen) WITH an
+                  exhibited falsifier (profile [6,2,2,0], |N| = 2 vs 98).  Our form
+                  names the function-type of the gap; "supercritical" names only its
+                  direction.  A name, not an instrument
+   KILLED [VOCAB] ITEM 3: the rate-1/2 vs exponent-1/2 reading, THREE independent ways.
+                  (1) RH's fixed locus is where the OBJECTS vary and the conjecture
+                  places them; our rate is a property of the AMBIENT INSTANCE and no
+                  object varies along it -- R89's category error, fourth appearance.
+                  (2) R76 already measured the discriminator: the ".5" SURVIVES at all
+                  four menu rates (t/D = 191/2, 223/2, 239/2), so the structural half is
+                  RATE-INDEPENDENT and comes from the forced d0 = 2q.  (3) The two
+                  halves are different kinds of object: a COUNT of odd band rows
+                  (R15.3) versus a MENU CHOICE (R76).  Isoduality stays a theorem; only
+                  the criticality reading dies
+   KILLED         ITEM 2c: Hodge's integral-vs-rational lesson has NO analogue -- our
+                  objects are integral by construction and R99 MEASURED that the natural
+                  relaxation removes no 0/1 point.  No torsion, no relaxation gap
+   MEASURED       ITEM 4 HOMOMETRY, settled on OWN DATA ahead of the note: (a) homometry
+                  and fibre-equivalence are INCOMPARABLE at all 6 cells, both directions
+                  exhibited -- homometry is INVARIANT under translation/reflection while
+                  the syndrome is only EQUIVARIANT, so they live on different quotients;
+                  (b) ZERO crystal leaks at stage 1 across 7 cells, though nontrivial
+                  homometry classes genuinely exist (1, 2, 10, 31, 3, 4 at n=8 t=4,
+                  n=16 t=4/5/6, n=24 t=4, n=32 t=4); (c) R92's factor-49 pair is NOT
+                  homometric (autocorrelations [6,3,0,-4,-4,-4,0,3] vs
+                  [6,0,0,-1,-4,-1,0,0]) -- a stage 2->3 impostor, filed one stage above
+                  homometry, exactly as the tower's kill-risk note required
+   CORRECTED      THE MEAN-IFICATION TOWER, twice: Leray is NOT stage 3->4 (he averages
+                  within one instance, stage 3->4 averages over instances), and the BAND
+                  IS NOT A STAGE AT ALL (restriction, phase-preserving, not unit-orbit
+                  closed -- transverse to the tower).  'harith = injectivity of the
+                  composite' must be read with that transversality in front of it
+   BANKED         THE 5-OF-7 MILLENNIUM DIAGNOSTIC: five of seven have corpus contact
+                  (P vs NP, Yang-Mills, Navier-Stokes, Hodge, Riemann; BSD has zero
+                  occurrences anywhere in Domain/, Poincare is solved), and EXACTLY ONE
+                  supplies an instrument -- P vs NP, because its content is a BARRIER.
+                  The other four supply shape only, and only one of those shapes is our
+                  type
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The Millennium batch resolves into a **single discrimination**:
+of the five problems the corpus touches, only **P vs NP** supplies an instrument (a *barrier*, which
+is why it bites), and of the three that supply shape, only **Hodge** has our *type* of difficulty —
+Yang–Mills and Navier–Stokes are **limit** problems and fall under R101's fence, while Hodge, like
+`harith`, is a fixed object with a weak condition and a strong conclusion and no limit anywhere.
+That match is exact enough to name our own **Griffiths transversality**: the corpus already banks it
+as the **trivial decomposition group at a completely split prime** — the very step that makes the
+char-0 rigidity proof work by Galois equivariance is the step that sends each divisibility to a
+*different* prime above `p`, and so cannot cross into char `p` — while the batch's other three items
+close negatively and cleanly (NS's supercriticality *is* R92 restated, the RH `½` is a pun killed
+three ways, and homometry is measured to be **incomparable** with fibre-equivalence with **zero**
+leaks at the crystal, which kills it as CONTENT before its literature note even lands).

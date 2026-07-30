@@ -1,0 +1,573 @@
+{
+ "T1": {
+  "n": 8,
+  "radial_profile": [
+   6,
+   2,
+   2,
+   0
+  ],
+  "c1": [
+   -1,
+   -1,
+   -1,
+   0,
+   0,
+   1,
+   1,
+   1
+  ],
+  "N1": 2,
+  "c2": [
+   -1,
+   -1,
+   0,
+   -1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "N2": 98,
+  "autocorr_c1": [
+   6,
+   3,
+   0,
+   -4,
+   -4,
+   -4,
+   0,
+   3
+  ],
+  "autocorr_c2": [
+   6,
+   0,
+   0,
+   -1,
+   -4,
+   -1,
+   0,
+   0
+  ],
+  "homometric": false,
+  "distinct_N_on_profile": 3
+ },
+ "T2": [
+  {
+   "n": 8,
+   "t": 3,
+   "q": 1,
+   "p": 17,
+   "D": 2,
+   "total_subsets": 56,
+   "homometric_pairs": 324,
+   "nontrivial_homometric_pairs": 0,
+   "fibre_pairs": 72,
+   "homometric_but_not_fibre": {
+    "A": [
+     0,
+     1,
+     2
+    ],
+    "B": [
+     0,
+     1,
+     7
+    ],
+    "trivial": true,
+    "synA": [
+     6
+    ],
+    "synB": [
+     12
+    ]
+   },
+   "fibre_but_not_homometric": {
+    "A": [
+     0,
+     1,
+     2
+    ],
+    "B": [
+     1,
+     3,
+     4
+    ]
+   },
+   "incomparable": true
+  },
+  {
+   "n": 12,
+   "t": 4,
+   "q": 1,
+   "p": 13,
+   "D": 2,
+   "total_subsets": 495,
+   "homometric_pairs": 5265,
+   "nontrivial_homometric_pairs": 576,
+   "fibre_pairs": 9177,
+   "homometric_but_not_fibre": {
+    "A": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "B": [
+     0,
+     1,
+     2,
+     11
+    ],
+    "trivial": true,
+    "synA": [
+     2
+    ],
+    "synB": [
+     1
+    ]
+   },
+   "fibre_but_not_homometric": {
+    "A": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "B": [
+     0,
+     1,
+     4,
+     8
+    ]
+   },
+   "incomparable": true
+  },
+  {
+   "n": 16,
+   "t": 4,
+   "q": 1,
+   "p": 97,
+   "D": 2,
+   "total_subsets": 1820,
+   "homometric_pairs": 26074,
+   "nontrivial_homometric_pairs": 1280,
+   "fibre_pairs": 17522,
+   "homometric_but_not_fibre": {
+    "A": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "B": [
+     0,
+     1,
+     2,
+     15
+    ],
+    "trivial": true,
+    "synA": [
+     3
+    ],
+    "synB": [
+     61
+    ]
+   },
+   "fibre_but_not_homometric": {
+    "A": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "B": [
+     0,
+     1,
+     5,
+     7
+    ]
+   },
+   "incomparable": true
+  },
+  {
+   "n": 16,
+   "t": 5,
+   "q": 1,
+   "p": 97,
+   "D": 2,
+   "total_subsets": 4368,
+   "homometric_pairs": 75256,
+   "nontrivial_homometric_pairs": 10240,
+   "fibre_pairs": 99736,
+   "homometric_but_not_fibre": {
+    "A": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B": [
+     0,
+     1,
+     2,
+     3,
+     15
+    ],
+    "trivial": true,
+    "synA": [
+     25
+    ],
+    "synB": [
+     88
+    ]
+   },
+   "fibre_but_not_homometric": {
+    "A": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B": [
+     0,
+     1,
+     2,
+     6,
+     8
+    ]
+   },
+   "incomparable": true
+  },
+  {
+   "n": 16,
+   "t": 4,
+   "q": 2,
+   "p": 97,
+   "D": 4,
+   "total_subsets": 1820,
+   "homometric_pairs": 26074,
+   "nontrivial_homometric_pairs": 1280,
+   "fibre_pairs": 222,
+   "homometric_but_not_fibre": {
+    "A": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "B": [
+     0,
+     1,
+     2,
+     15
+    ],
+    "trivial": true,
+    "synA": [
+     3,
+     40
+    ],
+    "synB": [
+     61,
+     37
+    ]
+   },
+   "fibre_but_not_homometric": {
+    "A": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "B": [
+     2,
+     3,
+     7,
+     9
+    ]
+   },
+   "incomparable": true
+  },
+  {
+   "n": 24,
+   "t": 5,
+   "q": 1,
+   "p": 73,
+   "D": 2,
+   "total_subsets": 42504,
+   "homometric_pairs": 1056156,
+   "nontrivial_homometric_pairs": 73152,
+   "fibre_pairs": 12353316,
+   "homometric_but_not_fibre": {
+    "A": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B": [
+     0,
+     1,
+     2,
+     3,
+     23
+    ],
+    "trivial": true,
+    "synA": [
+     2
+    ],
+    "synB": [
+     59
+    ]
+   },
+   "fibre_but_not_homometric": {
+    "A": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "B": [
+     0,
+     1,
+     2,
+     6,
+     20
+    ]
+   },
+   "incomparable": true
+  }
+ ],
+ "T3": [
+  {
+   "n": 8,
+   "t": 3,
+   "subsets": 56,
+   "homometry_classes": 5,
+   "nontrivial_classes": 0,
+   "example": null
+  },
+  {
+   "n": 8,
+   "t": 4,
+   "subsets": 70,
+   "homometry_classes": 7,
+   "nontrivial_classes": 1,
+   "example": [
+    [
+     0,
+     1,
+     2,
+     5
+    ],
+    [
+     0,
+     1,
+     3,
+     4
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "t": 4,
+   "subsets": 495,
+   "homometry_classes": 28,
+   "nontrivial_classes": 1,
+   "example": [
+    [
+     0,
+     1,
+     3,
+     7
+    ],
+    [
+     0,
+     1,
+     4,
+     6
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "t": 4,
+   "subsets": 1820,
+   "homometry_classes": 70,
+   "nontrivial_classes": 2,
+   "example": [
+    [
+     0,
+     1,
+     4,
+     9
+    ],
+    [
+     0,
+     1,
+     5,
+     8
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "t": 5,
+   "subsets": 4368,
+   "homometry_classes": 137,
+   "nontrivial_classes": 10,
+   "example": [
+    [
+     0,
+     1,
+     2,
+     5,
+     8
+    ],
+    [
+     0,
+     1,
+     3,
+     4,
+     9
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "t": 6,
+   "subsets": 8008,
+   "homometry_classes": 246,
+   "nontrivial_classes": 31,
+   "example": [
+    [
+     0,
+     1,
+     2,
+     3,
+     5,
+     11
+    ],
+    [
+     0,
+     1,
+     2,
+     3,
+     6,
+     8
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "t": 4,
+   "subsets": 10626,
+   "homometry_classes": 253,
+   "nontrivial_classes": 3,
+   "example": [
+    [
+     0,
+     1,
+     6,
+     13
+    ],
+    [
+     0,
+     1,
+     7,
+     12
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "t": 4,
+   "subsets": 35960,
+   "homometry_classes": 620,
+   "nontrivial_classes": 4,
+   "example": [
+    [
+     0,
+     1,
+     8,
+     17
+    ],
+    [
+     0,
+     1,
+     9,
+     16
+    ]
+   ]
+  }
+ ],
+ "T4": [
+  {
+   "n": 8,
+   "t": 4,
+   "q": 1,
+   "D": 2,
+   "block_unions": 6,
+   "crystal_stage1_leaks": 0,
+   "examples": []
+  },
+  {
+   "n": 16,
+   "t": 4,
+   "q": 1,
+   "D": 2,
+   "block_unions": 28,
+   "crystal_stage1_leaks": 0,
+   "examples": []
+  },
+  {
+   "n": 16,
+   "t": 6,
+   "q": 1,
+   "D": 2,
+   "block_unions": 56,
+   "crystal_stage1_leaks": 0,
+   "examples": []
+  },
+  {
+   "n": 16,
+   "t": 8,
+   "q": 3,
+   "D": 4,
+   "block_unions": 6,
+   "crystal_stage1_leaks": 0,
+   "examples": []
+  },
+  {
+   "n": 24,
+   "t": 4,
+   "q": 1,
+   "D": 2,
+   "block_unions": 66,
+   "crystal_stage1_leaks": 0,
+   "examples": []
+  },
+  {
+   "n": 32,
+   "t": 4,
+   "q": 1,
+   "D": 2,
+   "block_unions": 120,
+   "crystal_stage1_leaks": 0,
+   "examples": []
+  },
+  {
+   "n": 32,
+   "t": 4,
+   "q": 3,
+   "D": 4,
+   "block_unions": 8,
+   "crystal_stage1_leaks": 0,
+   "examples": []
+  }
+ ]
+}
