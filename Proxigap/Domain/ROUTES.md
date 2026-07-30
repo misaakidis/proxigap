@@ -24249,3 +24249,138 @@ from the other side: theirs is the one successful finite→char-0 transfer in th
 carries **`E₁`-degeneration**, a *rank* statement — **spectral**, the side R93 proved cannot reach
 the conic wall. **Every route the primary sources open runs to a place the corpus has already
 fenced**, which is the strongest form of confirmation a batch like this can produce.
+
+### R103.4 Addendum — the `#163` fine sweep **corrects** R100's ε-criticality claim, and the correction *sharpens* the composition
+
+*Builder's `#163` (`experiments/results_eps_fine_sweep.{json,md}`, commit `597fc09`) landed after
+R103's items closed. It is a correction to a banked R100 result, so it is recorded here rather than
+deferred. R100's own fence is quoted verbatim below, including the part of it that did **not** hold.*
+
+```text
+   DUTY 1  THE SHAPE CLASS CHANGES, AND R100's DISCRIMINATOR WAS A SINGLE-SEED
+   [CORR]   ARTIFACT -- which is the honest headline, not "the fit was refined".
+            WHAT R100 BANKED: "the measurement at eps = 0.20 is EXACTLY 0.00, and stays
+            exactly 0 through eps = 1.0.  A SMOOTH DECAY CANNOT REACH EXACT ZERO.  So
+            the curve TERMINATES at finite eps ... the signature of an ORDER PARAMETER
+            VANISHING AT A CRITICAL POINT."  And its fence: "three points with three
+            free parameters is an INTERPOLATION, not a test -- beta = 1.27 is NOT
+            determined by this data ... WHAT IS DETERMINED IS THE SHAPE CLASS
+            (termination vs decay), AND IT IS DETERMINED BY THE FOURTH POINT ALONE."
+            WHAT #163 MEASURES, with 6 seeds per k instead of 1: the values at and past
+            the transition are NOT identically zero.  At n = 32, q = 3, t = 8, p = 449
+            the per-seed gap_ratios run
+                 k=6 (eps 0.188): 0, 0, 0, 0.9377, 0, 0        mean 0.1563
+                 k=7 (eps 0.219): 0.9412, 0, 0, 0.9422, 0, 0   mean 0.3139
+                 k=8 (eps 0.250): 0, 0, 0.9412, 0, 0, 0        mean 0.1569
+                 k=9 (eps 0.281): 0.9408, 0                    mean 0.4704
+            and only from k = 10 (eps 0.312) is every seed exactly 0.  SO #62's "EXACT
+            0.00 AT eps = 0.20" WAS ONE SEED LANDING ON A ZERO INSIDE A DISPERSED BAND,
+            NOT A TERMINATION.  The entire discriminator rested on that one number.
+            THE CORRECTED SHAPE CLASS: a FINITE-WIDTH SMOOTH CROSSOVER, roughly 6-8
+            k-steps wide (eps ~ 0.09-0.25, about a quarter of the whole range),
+            composed of a clean single exponential over k = 0..3 (fitted slope -0.5032,
+            decay ratio 0.605 per swapped point, fitted g(0) = 18.23 against observed
+            17.78) PLUS one anomalous accelerated step at k = 3 -> 4, where the
+            exponential predicts 2.44 and the observed mean is 0.942 -- a ~2.6x excess
+            collapse, coincident with the onset of seed-to-seed dispersion.  NEITHER a
+            clean power law NOR a sharp jump.
+            eps_c IS LOWERED AND NARROWED: half-decay crossing k* ~ 3.5 (eps ~ 0.11),
+            bifurcation onset k = 3 (eps = 3/32 = 0.094), so eps_c ~ 0.09-0.13 -- BELOW
+            R100's interpolated 0.154, which sits past the band's midpoint.
+            AND THE METHODOLOGICAL CORRECTION, which is load-bearing for any restatement:
+            eps ENTERS ONLY THROUGH k = floor(eps*n), AN INTEGER SWAP COUNT.  At n = 32 a
+            0.005-spaced eps grid inside one k-band returns BYTE-IDENTICAL results (the
+            builder verified this directly, then rewrote the script).  THE CLAIM MUST BE
+            STATED IN k, NOT eps; an "eps_c" at fixed n is a k-threshold wearing a
+            continuous costume.
+            HOW MUCH OF R100's FENCE HELD: the fence correctly protected beta (never
+            quotable) and eps_c (a bracket, not a measurement), and it registered EXACTLY
+            the right next measurement ("sample eps in [0.10, 0.20] finely").  But the
+            one thing it declared DETERMINED -- the shape class, "by the fourth point
+            alone" -- is the one thing that fell, BECAUSE resting on a single point at a
+            single seed is maximal fragility, not robustness.  THE LESSON, stated
+            against the corpus's own standard: a discriminator that rests on ONE
+            measurement is not more robust than a three-parameter fit, it is less;
+            R100 read "determined by one point" as strength when it was the weakness.
+   DUTY 2  THE COMPOSITION SURVIVES AND SHARPENS -- AND IT REVERSES WHICH TRANSITION IS
+   [EXACT]  THE REMARKABLE ONE.  The crystal now exhibits TWO qualitatively different
+   [FENCED] transition types, and the type MATCHES THE PLACE, on R44's two-axis split:
+                 RADIAL / SHELL axis  = place 2, ultrametric.  ZERO WIDTH, and it is a
+                    THEOREM: R90 computed Hess(Q) = 2n*P_anti, A PROJECTION with
+                    spectrum {0, 2n}, so "there is no transition width on the
+                    shell/sigma-parity axis AT ALL" and #150's measured zero-width jump
+                    is explained rather than accommodated.
+                 DEFORMATION / eps axis = the lateral side, where R44 says the hardness
+                    lives.  A BROAD BAND, ~6-8 k-steps, ~25% of the range, and
+                    configuration-dependent.
+            THIS IS R101's DISTINCTION MADE MEASURABLE.  R101 established that
+            ULTRAMETRIC clustering is an IDENTITY (disjoint balls factorize exactly, at
+            finite separation) while ARCHIMEDEAN clustering is a LIMIT.  An identity has
+            no width; a limit does.  So the two transition widths are not two facts, they
+            are R101's one fact read on the two axes -- and the width is now an
+            OBSERVABLE that distinguishes them.
+            AND THE REVERSAL, which is the addendum's real content: R100 treated the
+            eps-transition's apparent sharpness as the finding.  It is the ORDINARY one.
+            The scan note for this very round records that classical transitions are
+            BANDS -- pipe flow laminar below Re 2300, turbulent above 2900, a 600-wide
+            transition band, not a sharp value -- so a band on a deformation axis is what
+            a fluid-like transition is SUPPOSED to look like, and needs no special
+            explanation.  THE EXTRAORDINARY TRANSITION IS THE SHELL ONE: exactly zero
+            width, and a theorem.  R100 had it the wrong way round.
+            FENCE, and it is the one place this could be over-read: the identification of
+            the eps axis with the LATERAL/archimedean side is a STRUCTURAL READING (the
+            eps-bias perturbs WHICH POINTS are in the evaluation domain, i.e. it varies
+            the SET, which is R44's place-infinity/Hamming coordinate), NOT a banked
+            theorem.  The shell side IS banked (R90 item 1: the shell/angle split is the
+            place-2 polar decomposition).  And the Reynolds comparison is a CALIBRATION
+            -- it says a band is normal, it supplies no mechanism.
+   DUTY 3  THE BIMODALITY: THE CONFIGURATION-DEPENDENCE IS REAL, THE WORD "BIMODAL" IS
+   [OPEN]   NOT YET EARNED -- and the reason is checkable in the data itself.
+   [FENCED] WHAT IS REAL AND IS THE FINDING: at fixed k the outcome depends on WHICH
+            points are swapped, not only on how many.  k = 3 gives
+            [6.5666, 2.8115, 6.5742, 2.8218, 1.8784, 2.8244] and k = 4 gives
+            [3.7682, 0, 1.8845, 0, 0, 0].  SO k (equivalently eps) IS NOT A SUFFICIENT
+            STATISTIC FOR THE TRANSITION, and any law written as a function of eps alone
+            is incomplete in the band.  That much is established.
+            WHAT IS NOT YET EARNED: near the floor the observable is EFFECTIVELY
+            INTEGER-VALUED.  The realised levels are 0, 0.9377-0.9422, 1.8845, 2.8115-
+            2.8244, 3.7506-3.7682, 6.5632-6.5918 -- i.e. approximately 0.94*m for
+            m = 0, 1, 2, 3, 4, 7, with the quantum drifting by under 0.5% between seeds
+            (consistent with a seed-dependent normaliser over an integer numerator).
+            WITH SIX SEEDS AND ROUGHLY FIVE ACHIEVABLE LEVELS, APPARENT CLUSTERING IS
+            EXACTLY WHAT AN UNSTRUCTURED DISCRETE OBSERVABLE PRODUCES.  Calling it
+            bimodality asserts a depleted middle that six samples cannot resolve.
+            THE DECISIVE TEST, REGISTERED AND CHEAP: run ~200 seeds at k = 3, 4, 5 and
+            histogram the INTEGER numerator m, not the ratio.  GENUINE TWO-BRANCH
+            STRUCTURE shows a depleted middle at a level that IS achievable (e.g. mass at
+            m = 0 and m = 4 with a hole at m = 2).  MERE DISCRETENESS shows a unimodal
+            quantised histogram.  Until that runs, the registered observable is
+            "configuration-dependence at fixed k", NOT "two coexisting branches", and the
+            intermittency reading is PARKED rather than banked.
+   DUTY 3b UNIVERSALITY REMAINS UNANSWERED, and the builder says so: n = 16 collapses at
+   [OPEN]   k = 1 already, but that cell holds t = 8 fixed, so t/n = 0.5 against n = 32's
+            0.25 -- one swapped point touches C(15,7)/C(16,8) = 50% of all t-subsets at
+            n = 16 versus 25% at n = 32.  The comparison is CONFOUNDED, not a
+            universality result.  The properly matched instance (n = 64, q = 3, t = 16,
+            D = 4, B = 16) is specified and UNRUN.  No universality claim is made or
+            implied here.
+   BIT-GAIN 0.0000.
+```
+
+> **`[CORRECTED]` The one-line correction.** `#62`'s "exactly `0.00` at `ε = 0.20`" — the single
+> number carrying R100's entire termination argument — was **one seed landing on a zero inside a
+> dispersed band**; with six seeds per `k` the values stay nonzero through `k = 9`, and the shape
+> class is a **finite-width crossover with one anomalous accelerated step**, not an order parameter
+> vanishing at a critical point. R100's fence protected `β` and `ε_c` correctly and registered exactly
+> the right follow-up; **the one thing it declared determined is the one thing that fell**, and the
+> transferable lesson is that *"determined by a single point"* is fragility, not robustness.
+
+> **`[EXACT]` What survives is better than what it replaces.** The crystal has **two transition
+> types, and the type matches the place**: the **ultrametric/shell** axis transitions with **exactly
+> zero width** — a *theorem*, via R90's projection `Hess(Q) = 2n·P_anti` — while the **lateral/ε**
+> axis transitions as a **broad band**, configuration-dependent, ~25% of the range wide. That is
+> R101's *identity-versus-limit* distinction turned into a **measurable width**: an identity has no
+> width, a limit does. And it **reverses the emphasis** — a band on a deformation axis is what a
+> classical transition looks like (this round's own scan: pipe flow is laminar below `Re 2300` and
+> turbulent above `2900`, a `600`-wide band), so the `ε` transition is the **ordinary** one and the
+> **zero-width shell transition is the remarkable one**.

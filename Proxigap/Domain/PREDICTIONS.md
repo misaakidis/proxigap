@@ -2231,3 +2231,60 @@ in front of it.** Status: CORRECTED.
 shape was genuinely right — Ogus's theorem is `harith`'s *type* and is still ruled out
 by R44. **A correspondence being of the correct type is not evidence that it helps; the
 place-selection law decides that separately, and it decided against every item here.**
+
+## R103.4 addendum (task #163, 2026-07-30) — the ε-criticality claim, corrected
+
+**R100's TERMINATION READING IS WITHDRAWN, AND ITS DISCRIMINATOR WAS A SINGLE SEED.**
+`#62`'s "gap_ratio **exactly** `0.00` at `ε = 0.20`" — the one number carrying the whole
+"a smooth decay cannot reach exact zero" argument — was **one seed landing on a zero
+inside a dispersed band**. With six seeds per `k` the values stay nonzero through
+`k = 9`: `k=6 [0,0,0,0.9377,0,0]`, `k=7 [0.9412,0,0,0.9422,0,0]`, `k=8
+[0,0,0.9412,0,0,0]`, `k=9 [0.9408,0]`, and only from `k = 10` (`ε = 0.312`) is every seed
+exactly zero. Corrected shape class: a **finite-width crossover** (exponential over
+`k = 0..3`, decay ratio `0.605`/step, plus **one anomalous ~2.6× accelerated step** at
+`k = 3→4`), `ε_c ≈ 0.09–0.13`. **Prediction (method, and it generalises): a
+discriminator resting on ONE measurement is *less* robust than a three-parameter fit,
+not more — "determined by a single point" is fragility read as strength, and every
+future shape-class call must be re-run with seed replication before it is banked.**
+Status: CORRECTED.
+
+**AND ε IS NOT THE CONTROL VARIABLE — `k = ⌊εn⌋` IS.** At `n = 32` a `0.005`-spaced `ε`
+grid inside one `k`-band returns **byte-identical** results. **Prediction: every law in
+this family stated in `ε` at fixed `n` is a `k`-threshold wearing a continuous costume,
+and restating in `k` will be necessary before any `n`-scaling comparison means
+anything.** Status: EXACT.
+
+**THE CRYSTAL HAS TWO TRANSITION TYPES, AND THE TYPE MATCHES THE PLACE.** The
+**ultrametric/shell** axis transitions with **exactly zero width** — a *theorem*, via
+R90's `Hess(Q) = 2n·P_anti` being a **projection** — while the **lateral/ε** axis
+transitions as a **broad band** (~6–8 `k`-steps, ~25% of the range,
+configuration-dependent). **This is R101's identity-versus-limit distinction turned into
+a measurable width: an identity has no width, a limit does.** And it **reverses R100's
+emphasis** — a band on a deformation axis is what classical transitions look like (pipe
+flow: laminar `< Re 2300`, turbulent `> 2900`, a `600`-wide band), so **the ε transition
+is the ordinary one and the zero-width shell transition is the remarkable one.**
+**Prediction: any further crystal observable deformed along a place-2/radial coordinate
+will show zero transition width, and any deformed along a set-varying/lateral coordinate
+will show a finite band — width is now a *place* diagnostic.** Status: BANKED (with the
+axis identification fenced as a structural reading on the ε side).
+
+**BIMODALITY IS NOT YET EARNED — the observable is quantised.** What *is* established:
+at fixed `k` the outcome depends on **which** points are swapped, so **`k` is not a
+sufficient statistic** and no law in `ε` alone is complete inside the band. What is not:
+near the floor the realised levels are `0`, `0.9377–0.9422`, `1.8845`, `2.8115–2.8244`,
+`3.7506–3.7682`, `6.5632–6.5918` — i.e. `≈ 0.94·m` for `m = 0,1,2,3,4,7` — so with six
+seeds and ~five achievable levels, apparent clustering is what an unstructured **discrete**
+observable produces. **Registered decisive follow-up: ~200 seeds at `k = 3,4,5`,
+histogramming the INTEGER numerator `m` rather than the ratio. A depleted middle at an
+achievable level (mass at `m=0` and `m=4`, hole at `m=2`) = genuine two-branch structure
+and the crystal's analogue of transition-regime intermittency; a unimodal quantised
+histogram = mere discreteness and the reading closes.** Status: OPEN, parked, test
+registered.
+
+**UNIVERSALITY REMAINS UNANSWERED AND IS NOT IMPLIED.** `n = 16` collapses at `k = 1`,
+but that cell holds `t = 8` fixed so `t/n = 0.5` against `n = 32`'s `0.25` — one swapped
+point touches `50%` of all `t`-subsets versus `25%`. **Confounded, not a result.** The
+matched instance (`n = 64, q = 3, t = 16, D = 4, B = 16`) is specified and **unrun**.
+**Prediction: if the band sits at the same `k/n` there, the transition is universal in
+the deformation fraction; at a different `k/n` it is not — and only the matched cell can
+say.** Status: OPEN.
