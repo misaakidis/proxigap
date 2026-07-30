@@ -20837,3 +20837,18 @@ makes "complete at level 0" level-independent, hence equal to `FibreTransitive`,
 and the round's transferable product is the **triage**: four of the five live positivity readings
 are spectral and only R87's is conic, so the wall degenerates on a **kernel** and the actionable
 next move is R94's Bochner identity — which is where R89's Weil finding was already pointing.
+
+---
+
+## R94 (task #152) — the Bochner / exact-SOS attempt [STUB, in progress] (2026-07-30)
+
+*Attempt the exact sum-of-squares identity for the coupling form at small `n`, per DEEP's
+positivity-skeleton brainstorm (`e1097c2`) item 5: does the crystal's coupling form admit a
+Bochner/Lichnerowicz-type decomposition `coupling = |derivative|² + curvature/capacity + boundary`
+whose equality cases are the crystal? Motivated twice over — R89(ii) (every proven RH-type
+archimedean bound in history came from an exact positivity IDENTITY, never from estimates) and
+R93's triage. Centre the attempt, per R93, on `ker(T*T)` = the σ-anti-invariant sector where
+`sepRes` lives. State which side of R93's SPECTRAL/CONIC triage each candidate identity lands on,
+and settle whether SOS equality cases can ever pin an ENTRYWISE fact. Deliverable is the explicit
+small-`n` attempt, even if it fails.*
+
