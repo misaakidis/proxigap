@@ -498,3 +498,47 @@ H7. **Macroscopic dyadic tower (added 2026-07-30).** In quadratic-
     unmeasured; M3's engineering record is informal prior art to be
     compiled. The classical shadow of H1′, deliberately free of the
     entanglement class boundary.
+
+## Status appends (post-R63/R64/R65)
+
+**NEW B5 (negative-form). The crystal type will never satisfy an
+anomaly-cancellation condition of the `σ ≡ 0 mod 8` family.** `σ = k mod 8`
+for the rank-`k` finite quadratic form, so `σ ≡ 0` requires rank `≡ 0 mod 8`
+(the `E8`/Leech condition, and the string anomaly's transverse
+`D − 2 ∈ {8,24}`), while the crystal's domain has **rank 1** (R41.2: one
+circle, not a product) and its one-generator family has `σ` **odd at all
+128 cells tested**. Prediction: no construction internal to the crystal type
+will produce `σ ≡ 0`. Test: any claimed crystal-side anomaly cancellation
+must exhibit an even-rank domain, which the chain condition does not
+provide. Status: OPEN (R65). *This is the sharpest negative the physics arc
+produced: the model owns Milgram's theorem and provably sits at the wrong
+point of it.*
+
+**G7 promoted to THE architecture's single falsifier.** R65 located the
+division-of-labour proposal's entire debt: the dressing must supply
+**fermions**, which R50.1 proved this substrate lacks at three levels. So
+`G7` is not one falsifier among many for the dressing story — it is its
+only one. Status: OPEN, and now load-bearing.
+
+**Claim-form corrections that the registry must reflect (R64).**
+Argument 1's uniqueness is **per-instance** (a two-parameter family, unique
+once `(v, log₂q)` are fixed), and the word must be fenced against the slide
+into `harith`'s *different* uniqueness. Argument 2 needs "**losslessly**"
+(all `2^n − 1` nonempty states survive every fold; one survives all folds
+losslessly). **Argument 7 is withdrawn** — its weakest premise is `C2`,
+priced at zero. Arguments 3 and 4 drop a grade each.
+
+**The token claim's empirical support is audited to ZERO in every cited
+row** — flatness (R54.1), holography-as-saturation (R55.4), deployment
+convergence (R39.3). The TYPE claim is stronger than advertised in form; the
+TOKEN claim has no priced-positive row. This belongs in the registry because
+it is the program's actual exposure to measurement.
+
+**Wormhole language (R63), for anyone quoting it.** `harith` ⟺ "no
+configuration has more than `2^128 − 1` wormhole mouths" is an **exact
+translation with stipulated vocabulary** — the best one-sentence rendering
+of the prize for physicists *because* it renames rather than claims. Do not
+pair it with any assertion that the model contains gravity's wormholes.
+Causality is protected by one-slice-ness plus fold-covariance
+(`p_r(fold M) = p_{2r}(M)`), **not** by shell-preservation: the band `{1..q}`
+has rows at every depth `0..log₂q`.

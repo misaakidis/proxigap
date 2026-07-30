@@ -14631,3 +14631,231 @@ and the net effect lands on clause 9, which must now say something sharper than 
 claim is stronger than advertised in form and the TOKEN claim has no empirical row left that survives
 pricing**, flatness, holography and deployment having each been audited to zero earlier in this same
 queue.
+
+
+---
+
+## R65 (task #111) — the critical-dimension question answered by a residue: the crystal owns Milgram's theorem and is STRUCTURALLY EXCLUDED from its anomaly-cancelling class, because `σ = k mod 8` and our domain has rank 1 while `σ ≡ 0` needs rank `≡ 0 mod 8` — so "the crystal owns the mechanism behind `D = 10`" is kinship, not possession (2026-07-30)
+
+*Adjudication of DEEP's "The critical-dimension question", with the user's type-level steer adopted
+("our crystal" = the `(G,R,H)` type). Inputs: R55's `σ = 1` (two routes, eight `n`), R58.3's `ℤ/8` of
+finite quadratic forms and its odd-residue table, R41.2's "one circle, twenty scales", R43.3's
+antichain, R54.1/R60.3 on `C2`, R64's withdrawal of argument 7. Arithmetic in
+`experiments/r65_critical_dimension.py`.*
+
+### R65.0 Verdicts
+
+```text
+  draft claim                        tag          verdict
+  ---------------------------------  -----------  ----------------------------------------
+  (iii) THE MOD-8 UNITY: "the        KINSHIP,     THE ROUND'S FINDING. Both mod-8 facts ARE
+   crystal owns the mod-8 anomaly    NOT          instances of Milgram's formula — same
+   arithmetic OF WHICH D = 10 is a   POSSESSION   theorem — but applied to DIFFERENT forms,
+   solution"                                      and the evaluations DISAGREE: ours is
+                                                  σ = 1, the anomaly needs σ ≡ 0 mod 8. So
+                                                  the crystal owns the theorem and sits at
+                                                  the wrong residue
+  → and the exclusion is STRUCTURAL   [EXACT]      σ = k mod 8 for the rank-k form (verified
+                                                  k = 1..9, 16 at three n), so σ ≡ 0 iff
+                                                  rank ≡ 0 mod 8 — the E8/Leech condition.
+                                                  OUR DOMAIN HAS RANK 1 (R41.2: one circle,
+                                                  not a product), and σ is ODD at every
+                                                  (n, a) tested (8 levels × 16 values). No
+                                                  member of the crystal's own family can
+                                                  reach σ ≡ 0
+  (i) "C1/admissibility forces the   CORRECTED    "crystals exist iff the chain condition
+   2-power chain (existence          twice        holds" is FALSE — R43.3's antichains
+   anomaly)"                                      exhibit crystals at m = 12, 24, 36, 60,
+                                                  72, 210 with 2–3 incomparable species. The
+                                                  chain buys UNIQUENESS of d0, not
+                                                  existence. And "anomaly" is the wrong word
+                                                  for an existence condition
+  (ii) "C2 is the model's critical   KILLED       C2 is not a consistency condition: it is a
+   dimension equation, same FORM as               definition or a free choice (R54.1's
+   c_total = 0"                                   dichotomy) and was demoted from axiom to
+                                                  instance selection (R60.3); R64 withdrew
+                                                  argument 7 for the same reason. c_total = 0
+                                                  is DERIVED from a central-charge
+                                                  computation; C2 is derived from nothing.
+                                                  Same algebraic shape, no shared status
+  the code-CFT functorial upgrade    NOT          the dictionary's domain does not contain
+   (Dymarsky–Shapere)                AVAILABLE    our object: Construction A wants a
+                                                  DOUBLY-EVEN self-dual BINARY code, and
+                                                  "even" is a condition on weights mod 4.
+                                                  Our code is over F_p with p ~ 2^256, and
+                                                  its self-duality is MacWilliams-invariance
+                                                  of the enumerator (R46.2), not
+                                                  lattice-theoretic unimodularity
+  "strongest at the SAME validation  FAILS        by the σ finding: the two theories use the
+   rung via the same mod-8                        SAME theorem at DISJOINT points of it
+   mathematics"                                   (σ = 1 vs σ ≡ 0). Not the same rung
+  the division-of-labour / dressing  LOAD         the architecture survives as a proposal and
+   architecture                      LOCATED      its load is now precisely located: the
+                                                  dressing must supply FERMIONS (R50.1), and
+                                                  registry G7 is exactly its falsifier
+```
+
+### R65.1 The finding: same theorem, disjoint residue
+
+**Our form's signature is odd at every level.** Extending R58.3's table over `n = 2^3..2^10` and
+`a = 1, 3, …, 31`:
+
+```text
+   n = 2^v, v odd  : σ ∈ {1, 7}          (σ depends on a mod 4)
+   n = 2^v, v even : σ ∈ {1, 3, 5, 7}    (σ depends on a mod 8)
+   any EVEN σ anywhere in the one-generator family:  NO — 128 cells, all odd
+   ours (a = 1)   : σ = 1                (R55, two independent routes, eight n)
+```
+
+**And what `σ ≡ 0 mod 8` actually requires is RANK.** For the direct sum of `k` copies the Gauss sum is
+`(√n·ζ₈)^k`, so:
+
+```text
+   k  :  1  2  3  4  5  6  7  8  9  16
+   σ  :  1  2  3  4  5  6  7  0  1   0        at n = 8, 16, 32 identically
+   ⟹  σ ≡ 0 mod 8  ⟺  rank k ≡ 0 mod 8   — the E8 (8) / Leech (24) condition,
+      and exactly the string anomaly's transverse D − 2 ∈ {8, 24}
+```
+
+> **`[EXACT — the finding]` Both mod-8 facts are the **same theorem** (Milgram's signature formula),
+> applied to **different quadratic forms**, and **the two evaluations disagree**: the crystal's form
+> `q(j) = j²/(2n)` has `σ = 1`, while anomaly cancellation — even unimodular lattices, doubly-even
+> self-dual binary codes of length `≡ 0 mod 8`, `c ≡ 0 mod 8` — requires `σ ≡ 0`. So:
+>
+> **the crystal owns the theorem and is structurally excluded from its anomaly-cancelling residue
+> class.**
+>
+> **And the exclusion is not an accident of the prize instance — it is rank.** `σ = k mod 8`, so
+> `σ ≡ 0` needs rank `≡ 0 mod 8`, and **our domain has rank 1**: R41.2 proved the tower is a **flag in
+> a single cyclic group** — *"ONE circle with `2^20` points, not a product of 20 circles"* — because the
+> fold is a non-split extension at every shell. **So the same fact that killed SYZ (one circle, not a
+> torus fibration) excludes the crystal from the string anomaly class.** One circle where the
+> anomaly-cancelling class needs eight.
+>
+> Consequently the draft's headline — *"the crystal does not have 10 dimensions; it owns the mod-8
+> anomaly arithmetic OF WHICH `D = 10` is a solution"* — must be halved. **True: the crystal owns the
+> arithmetic. False: that `D = 10` is a solution of *its* instance of it.** The honest form is
+> **kinship, not possession**: the same classified invariant, evaluated at two provably disjoint
+> points.**
+
+### R65.2 The other two "banked instances" do not survive
+
+**(i) The "existence anomaly" is neither.** *"C1/admissibility forces the 2-power chain (existence
+anomaly: crystals exist iff the chain condition holds)."*
+
+```text
+    m     q    minimal admissible scales        verdict
+   16     2    {4}                              chain — unique
+   12     2    {3, 4}                           ANTICHAIN — 2 species
+   36     4    {6, 9}                           ANTICHAIN — 2 species
+   60     3    {4, 5, 6}                        ANTICHAIN — 3 species
+  210     6    {7, 10, 15}                      ANTICHAIN — 3 species
+```
+
+> **`[CORRECTED twice]` Crystals **exist off the chain** — R43.3 exhibited them, and R50.4 *used* the
+> `m = 12` case (its scale `3` is why baryon-sized singlets need a place at 3). What the chain condition
+> buys is that `d0` is a **number** rather than an antichain, i.e. **uniqueness** of the minimal scale.
+> And "anomaly" is the wrong word for an existence-or-uniqueness condition on a combinatorial object:
+> an anomaly is an obstruction to the consistency of a quantum theory. Both words in "existence
+> anomaly" are wrong.**
+
+**(ii) `C2` is not a critical-dimension equation.**
+
+> **`[KILL]` `c_total = 0` is **derived** from a central-charge computation — that is what makes it a
+> consistency condition and what makes `D` forced. `C2` is derived from nothing: R54.1 showed it is a
+> **fit** if `q` is free (admissibility never relates `q` to `log₂p`) or a **tautology** if
+> `q := n/log₂p`, with the two readings exhausting the options; R60.3 demoted it from axiom to
+> **instance selection**, noting the draft used it simultaneously as a constraint and as the definition
+> that counts free data; and R64 **withdrew argument 7** for precisely this reason. Same algebraic shape
+> (an equation pinning a ratio), no shared status — and a shape match is what R58 already priced at
+> `[VOCAB]` for the `d0`/`u`-invariant pair.**
+
+### R65.3 The functorial upgrade is not available, and the division of labour's load is located
+
+**The precise open object the draft posed** was whether the crystal's `ζ₈`/Milgram anomaly maps to the
+worldsheet central charge mod 8 under the code-CFT dictionary (even self-dual codes ↔ even unimodular
+lattices ↔ chiral CFTs with `c ≡ 0 mod 8`).
+
+> **`[NOT AVAILABLE]` The dictionary's domain does not contain our object. Construction A takes a
+> **doubly-even self-dual BINARY** code and returns an even unimodular lattice, and "even" is a
+> condition on weights **mod 4** — available only over a small alphabet. Our code is over `F_p` with
+> `p ≡ 1 mod 2^20`, `p ~ 2^256`: an alphabet of size `2^256`, weights with no mod-4 condition to
+> satisfy, and a self-duality that is **MacWilliams-invariance of the weight enumerator** (R46.2's
+> `weightEnum_dual_eq_self`), not lattice-theoretic unimodularity. So there is no functor to apply, and
+> the upgrade from "arithmetic kinship" to "a functorial statement" is **blocked at the domain of the
+> functor**, before any question about its value. R65.1's residue finding is independent of this and is
+> the stronger negative anyway: even if a functor existed, it would carry `σ = 1` to `c ≡ 1`, not to
+> `c ≡ 0`.**
+
+**And the "same validation rung" claim fails on the same finding.** The draft: *"the theories are
+strongest at the SAME validation rung (anomaly-forcing, rung i) via the same mod-8 mathematics."*
+
+> **`[FAILS]` They use the same **theorem** at **disjoint points** of it. String theory's strength at
+> that rung is that its anomaly *cancels* — `σ ≡ 0` is achieved; the crystal's form provably cannot
+> achieve it. Sharing a theorem while sitting at incompatible values of its invariant is not sharing a
+> rung. (The draft's own caution about the p-adic-strings false friend was right and R56 confirmed it;
+> this is a second, independent reason the takeover dictionary does not close.)**
+
+**What survives, with its load located.** The division-of-labour architecture — the crystal type fixes
+the verifiable skeleton (kinematics, conservation laws, the form restriction), a continuum theory
+dresses it at the archimedean end — survives **as a proposal**, and this queue has made its debt
+precise:
+
+> **`[LOAD LOCATED]` The dressing must supply **fermions**. R50.1 proved this model has no fermionic
+> sector at three levels (non-negative amplitudes; the governing sum's odd part identically zero;
+> composites are exact bosons), so every fermion in physics is the dressing's job — and registry entry
+> **`G7`** is exactly that debt's falsifier (*a proof that fermion statistics cannot be emergent from
+> THIS bosonic substrate*, with the honest note that emergent fermions from bosonic lattices are known
+> possible in general). **So the architecture's viability now reduces to one named, already-registered
+> falsifier**, which is the most useful thing R65 can say about it.**
+
+### R65.4 What changed
+
+```text
+   ADDED  [EXACT — the finding] the crystal owns Milgram's theorem and is STRUCTURALLY EXCLUDED
+                  from its anomaly-cancelling class: σ = 1 for our form (R55) versus σ ≡ 0 mod 8
+                  for even unimodular lattices / doubly-even self-dual binary codes / c ≡ 0. Same
+                  theorem, disjoint evaluations — KINSHIP, NOT POSSESSION
+   ADDED  [EXACT] σ = k mod 8 for the rank-k form (verified k = 1..9, 16 at n = 8, 16, 32), so
+                  σ ≡ 0 ⟺ rank ≡ 0 mod 8 = the E8/Leech condition = the string anomaly's
+                  transverse D − 2 ∈ {8, 24}; and OUR DOMAIN HAS RANK 1 (R41.2: one circle, not a
+                  product, because the fold is non-split at every shell). The same fact that
+                  killed SYZ excludes the crystal from the string anomaly class
+   ADDED  MEASURED σ is ODD at every (n, a) over 8 levels × 16 values — no member of the
+                  one-generator family can reach σ ≡ 0
+   CORRECTED      "crystals exist iff the chain condition holds" → FALSE (R43.3's antichains at
+                  m = 12, 24, 36, 60, 72, 210, with 2–3 species; R50.4 used the m = 12 case). The
+                  chain buys UNIQUENESS of d0, not existence — and "anomaly" is the wrong word for
+                  an existence condition
+   KILLED         "C2 is the model's critical-dimension equation": c_total = 0 is DERIVED from a
+                  central-charge computation, C2 from nothing (R54.1's fit-or-tautology, R60.3's
+                  demotion, R64's withdrawal of argument 7). Same shape, no shared status
+   NOT AVAILABLE  the code-CFT functorial upgrade: Construction A needs a DOUBLY-EVEN self-dual
+                  BINARY code (weights mod 4); our code is over F_p with p ~ 2^256 and its
+                  self-duality is MacWilliams-invariance, not unimodularity. Blocked at the
+                  functor's domain, and moot given the residue finding
+   FAILS          "strongest at the same validation rung via the same mod-8 mathematics" — same
+                  theorem, disjoint points of it
+   LOAD LOCATED   the dressing architecture survives as a proposal and its debt is exactly one
+                  registered falsifier: the dressing must supply FERMIONS (R50.1), and G7 is its
+                  killer
+```
+
+**The finding, in one sentence.** The critical-dimension question resolves on a residue: **both mod-8
+facts are Milgram's one theorem, and the crystal's evaluation of it disagrees with the string's** —
+our form `q(j) = j²/(2n)` has `σ = 1` (established twice, at eight levels) while anomaly cancellation
+requires `σ ≡ 0 mod 8`, and the disagreement is **structural rather than incidental**, because
+`σ = k mod 8` for the rank-`k` form (verified `k = 1..9, 16`), so `σ ≡ 0` is exactly the `E8`/Leech
+condition rank `≡ 0 mod 8` while **our domain has rank 1** — R41.2's "one circle with `2^20` points,
+not a product of 20 circles", the very fact that killed SYZ, now excluding the crystal from the
+anomaly-cancelling class; so *"the crystal owns the mod-8 arithmetic of which `D = 10` is a solution"*
+must be halved into a true half (it owns the arithmetic) and a false half (`D = 10` is not a solution of
+*its* instance), leaving **kinship, not possession**; the draft's other two "banked instances" do not
+survive at all — crystals demonstrably **exist off the chain** (R43.3's antichains, one of which R50.4
+already used), so the chain condition buys *uniqueness* of `d0` rather than existence and "anomaly" is
+the wrong word for either, and `C2` is not a consistency condition since `c_total = 0` is derived from a
+central-charge computation while `C2` is derived from nothing; the functorial upgrade is blocked at the
+functor's **domain** (Construction A wants a doubly-even self-dual *binary* code and ours is over an
+alphabet of size `2^256`); and what survives is the division-of-labour proposal with its debt finally
+located at one registered falsifier — **the dressing must supply the fermions this substrate provably
+lacks, which is exactly `G7`.**
