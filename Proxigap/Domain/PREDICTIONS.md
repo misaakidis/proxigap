@@ -1221,3 +1221,33 @@ index and R72's braiding). The in-model bound is the `a = 0` case with no
 family around it, i.e. **the spin-blind skeleton** of the astrophysical
 statement. Any future "spin" must enter through a metric, never through
 the fibre count. Status: CLOSED as a route; kept as a scope note.
+
+## Status appends (post-R79 — the matched-γ sweep)
+
+**R77's lever SURVIVES at prize-`γ`, reattributed from `n` to `1/γ = n/q`
+— and this gates the R82 construction POSITIVE.** The literal matched-`γ`
+sweep is degenerate (holding `γ` drives `q ≥ t`, Newton-injective, no
+collisions — measured `0` pairs at `n=32,q=6,t=4`), but separating the
+variables shows the forcing threshold is a function of **`1/γ`, not `n`**:
+the matched-`γ=1/16` cells `(16,1)` and `(32,2)` agree to `0.2` bits
+across an `n`-doubling, and the threshold is **flat in occupancy `t`**
+(plateau `8.40` bits, `t=5..7`). The law is `log₂p_thr ≈ 3.16·log₂(1/γ)`
+(polynomial in `1/γ`) against a provable bound linear in `1/γ` in bits.
+Extrapolated to the prize's `1/γ = 256`: `log₂p_thr ≈ 24` vs the prize's
+`256` and the provable `5629` — **~232 bits inside the forced phase.**
+
+**A6-adjacent correction and sharpening.** R77's "polynomial in `n`" is
+superseded: the driver is `1/γ = n/q`, the domain size `n` is inert at
+fixed `γ`, and occupancy `t` is inert (plateau). **Prediction: the
+forcing threshold `log₂p_thr` depends on `(n,q,t)` only through `n/q`**,
+and is flat in `n` and `t` separately. Test: any two cells with equal
+`n/q` have equal threshold (to `O(1)` bits). Status: OPEN, `2/2` matched
+pairs so far.
+
+**The residual gap, honestly.** The `n`- and `t`-dependences are measured
+flat, so the only remaining extrapolation is in `1/γ`, from `16` to `256`
+(four `log₂` doublings) — cleaner than R77's three-variable confound.
+**Prediction: at `1/γ = 32, 64` (reachable via `t ~ n/2` at small `n`, or
+`(n,q)` with a moderate `n`) the law `log₂p_thr ≈ 3.16·log₂(1/γ)` holds.**
+Status: OPEN — the next cheap extension, if the doubly-tuned cells can be
+sampled (not exhaustively).

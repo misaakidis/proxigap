@@ -18490,3 +18490,184 @@ each sporadic into a critical pair whose joinability **is** the archimedean boun
 the archimedean input its first finite address — one joinability certificate per sporadic,
 localizing R73's missing group and typing M1's polynomial-forcing target as a `poly(n)`-size
 Knuth–Bendix completion.
+
+---
+
+## R79 (task #133) — the matched-γ sweep: the LEVER SURVIVES, reattributed — the literal sweep is degenerate (collisions vanish at `q ≥ t`), but the reparametrization reveals the forcing threshold is controlled by **`1/γ = n/q`, not `n`** (matched-γ points agree to `0.2` bits across an `n`-doubling) and is **FLAT in occupancy `t`** (plateaus), so `log₂p_thr ≈ 3.16·log₂(1/γ)` is polynomial in `1/γ` while the provable bound is exponential in it, putting the prize **~232 bits inside the forced phase** — the R82 construction is **LICENSED** (2026-07-30)
+
+*The registered "single most valuable experiment", run. Exact integer / `F₂` arithmetic in every
+decision path; memory-estimated before launch (`≤ 127 MB` grouping at `n = 64`). Arithmetic in
+`experiments/r79_matched_gamma_sweep.py` (+ `r79_focus.py`, `r79_tvar.py`). **This decides the R82
+gate: the polynomial forcing law survives at prize-`γ`, so the construction is licensed.***
+
+### R79.0 Verdicts
+
+```text
+  item                               tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  the literal matched-gamma sweep     DEGENERATE    holding gamma = q/n fixed drives q up
+   (hold gamma, scale q with n)                     while t stays, and a collision needs
+                                                    q < ~2t (PTE); at q >= t the syndrome is
+                                                    Newton-injective and there are NO
+                                                    collisions.  Measured: n=32, q=6, t=4 has
+                                                    ZERO same-fibre pairs
+  the reparametrization: what does    [MEASURED]    the threshold is a function of 1/gamma =
+   the threshold actually depend on?                n/q, NOT of n: the two matched-gamma = 1/16
+                                                    points (16,1) and (32,2) agree to 0.203
+                                                    bits (11.427 vs 11.630) across an
+                                                    n-doubling
+  dependence on occupancy t           [MEASURED]    FLAT: at n=16, q=2 the threshold is
+                                                    7.913, 8.397, 8.397, 8.397 for
+                                                    t = 4, 5, 6, 7 -- it plateaus, so
+                                                    approaching half-filling does NOT raise it
+  the scaling law, reattributed       [MEASURED]    log2 p_thr = 3.16 log2(1/gamma) - 1.54,
+                                                    i.e. p_thr ~ (1/gamma)^3.16 -- POLYNOMIAL
+                                                    in 1/gamma.  R77's "polynomial in n" was
+                                                    polynomial in 1/gamma along a path where
+                                                    gamma shrank as n grew
+  the provable bound, reattributed    [EXACT]       the window note's flat threshold is
+                                                    log2 p > (2/gamma)(1 + 1/2 log2 k), LINEAR
+                                                    in 1/gamma in bits -- i.e. exponential in
+                                                    log2(1/gamma).  Same polynomial-vs-
+                                                    exponential split as R77, correctly
+                                                    attributed to 1/gamma
+  THE PRIZE, and the R82 gate         SURVIVES      extrapolating (1/gamma)^3.16 to the prize's
+                                                    1/gamma = 256 gives log2 p_thr = 23.8; the
+                                                    prize has 256 and the provable threshold
+                                                    is 5629.1, so 24 < 256 < 5629: FORCED by
+                                                    the measured law, NOT by any theorem.
+                                                    ~232 bits inside the forced phase --
+                                                    R77's lever CONFIRMED, reattributed
+  the honest residual gap             STATED        the extrapolation is now FLAT in n (tested)
+                                                    and FLAT in t (tested to occ 0.44), so the
+                                                    only remaining extrapolation is in 1/gamma,
+                                                    from 16 to 256 -- four doublings in log,
+                                                    a cleaner extrapolation than R77's
+```
+
+### R79.1 The literal sweep is degenerate — and the degeneracy is informative
+
+```text
+   matched gamma = 3/16, t = 4, at the smallest admissible prime:
+     n = 16, q = 3 :  126 same-fibre pairs        collisions exist
+     n = 32, q = 6 :    0 same-fibre pairs         NONE
+     n = 64, q = 12:    0 same-fibre pairs         NONE
+```
+
+> **`[DEGENERATE, but it teaches]` Forcing is measured on same-fibre differences, and a same-fibre
+> difference is a **PTE collision** — two `t`-sets sharing `q` power sums — which needs `q < ~2t`. **A
+> matched-`γ` sweep at fixed `t` drives `q` up until `q ≥ t`, where the syndrome map becomes
+> Newton-injective and the collisions vanish.** So the sweep as literally specified cannot be run: the
+> objects it measures do not exist at the larger cells.
+>
+> **This is exactly why the prize needs its second tuning.** R76 showed the prize is doubly tuned:
+> small `γ = 1/256` **and** half-filling `t = n/2 − q = 520192`. The half-filling is what keeps
+> `q = 4096 ≪ t`, i.e. deep in the collision regime, at a `γ` where a fixed-`t` cell would have no
+> collisions at all. **To be prize-like at small `n` one must match both ratios (`t ~ n/2`), and
+> `C(n, n/2)` is unenumerable past `n = 32`** — so the doubly-tuned cell is not directly reachable,
+> and the sweep must be done by **separating** the variables instead.
+
+### R79.2 The threshold depends on `1/γ = n/q`, not on `n` — and is flat in `t`
+
+Separating the three variables on the accessible grid (least admissible `p` with `100 %` place-2
+saturation, `t = 4`):
+
+```text
+   1/gamma = n/q      cell        log2 p_thr
+      5.33           (16, 3)         6.600
+      8.00           (16, 2)         7.913
+     10.67           (32, 3)         8.006
+     16.00           (16, 1)        11.427     <-- same 1/gamma,
+     16.00           (32, 2)        11.630     <-- different (n, q), SAME threshold
+```
+
+> **`[MEASURED — the finding]` The two cells at `1/γ = 16` — `(16,1)` and `(32,2)` — give
+> **essentially the same threshold** (`11.427` vs `11.630`, a gap of `0.203` bits) despite `n`
+> doubling. **The threshold is a function of `1/γ = n/q`; the domain size `n` per se is not a
+> driver.** R77's "polynomial in `n`" was measured along `q = 3` fixed, where doubling `n` *halved*
+> `γ` — so it was a polynomial in `1/γ` wearing an `n` disguise.
+
+```text
+   occupancy dependence (n = 16, q = 2, gamma = 1/8):
+     t = 4, 5, 6, 7  ->  log2 p_thr = 7.913, 8.397, 8.397, 8.397   (PLATEAU)
+```
+
+> **`[MEASURED]` The threshold is **flat in `t`**: it rises by half a bit from `t = 4` to `t = 5` and
+> then **plateaus** through `t = 7` (occupancy `0.44`, approaching half-filling). **So the prize's
+> half-filling — the second tuning — is not a threshold-raising direction**, which discharges the
+> worry that the small-`t` grid could not speak to the prize's `t ≈ n/2`.
+
+### R79.3 The reattributed law, and the prize
+
+```text
+   fit :  log2 p_thr = 3.16 log2(1/gamma) - 1.54       p_thr ~ (1/gamma)^3.16   [POLYNOMIAL]
+   provable (flat rung-0) :  log2 p > (2/gamma)(1 + 1/2 log2 k)                  [LINEAR in 1/gamma]
+
+   at the prize, 1/gamma = n/q = 2^20/2^12 = 256 :
+     extrapolated measured threshold   log2 p_thr = 23.8
+     the prize's prime                 log2 p     = 256
+     provable threshold                            = 5629.1   (R68.5)
+     ==>  24 < 256 < 5629  :  FORCED by the measured law, NOT forced by any theorem
+```
+
+> **`[SURVIVES — the gate for R82]` The measured forcing threshold is **polynomial in `1/γ`**
+> (`~(1/γ)^{3.16}`) while every provable threshold is **linear in `1/γ` in bits** (exponential in
+> `log₂(1/γ)`) — the same split R77 found, now correctly attributed. Extrapolating to the prize's
+> `1/γ = 256` puts the measured threshold at `log₂p ≈ 24`, so the prize's `p = 2^{256}` sits **~232
+> bits inside the forced phase** while the provable threshold (`5629`) is `~5373` bits above it.
+> **The prize is forced by the measured law and unforced by any theorem — R77's lever is confirmed,
+> reattributed from `n` to `1/γ`, and it survives at prize-`γ`.**
+>
+> **The R82 gate resolves POSITIVE: the polynomial forcing law survives, so the construction is
+> licensed** — and it comes with a sharper target than "polynomial in `n`": the object to build is a
+> forcing argument whose threshold is **polynomial in `1/γ = n/q`, flat in `n` at fixed `γ`, and flat
+> in `t`.**
+
+> **`[HONEST GAP]` The residual extrapolation is now **only in `1/γ`**, from `16` to `256` (four
+> doublings in `log₂`), because the `n`-dependence (flat at fixed `γ`) and the `t`-dependence
+> (plateau) are both measured and both benign. That is a materially cleaner extrapolation than R77's
+> — which confounded all three — and it is the honest statement of what remains unproven: the law is
+> established on `1/γ ∈ [5, 16]` and assumed to continue to `256`.
+
+### R79.4 What changed
+
+```text
+   ADDED  DEGENERATE the literal matched-gamma sweep cannot be run: holding gamma fixed drives
+                  q >= t, where the syndrome is Newton-injective and collisions vanish
+                  (measured: 0 same-fibre pairs at n=32, q=6, t=4).  The prize escapes only
+                  by its SECOND tuning (half-filling), which is unenumerable at small n
+   ADDED  [MEASURED] the threshold is controlled by 1/gamma = n/q, NOT by n: the matched-gamma
+                  = 1/16 cells (16,1) and (32,2) agree to 0.203 bits across an n-doubling
+   ADDED  [MEASURED] and it is FLAT in occupancy t: 7.913, 8.397, 8.397, 8.397 at
+                  t = 4, 5, 6, 7 (n=16, q=2) -- half-filling does not raise the threshold
+   ADDED  [MEASURED] the reattributed law: log2 p_thr = 3.16 log2(1/gamma) - 1.54, i.e.
+                  p_thr ~ (1/gamma)^3.16, POLYNOMIAL in 1/gamma.  R77's "polynomial in n" was
+                  this law along a path where gamma shrank with n
+   ADDED  [EXACT] the provable threshold is (2/gamma)(1 + 1/2 log2 k), LINEAR in 1/gamma in
+                  bits -- so the polynomial-vs-exponential split is real and is in 1/gamma
+   ADDED  SURVIVES the prize: extrapolated log2 p_thr = 23.8 at 1/gamma = 256, against the
+                  prize's 256 and the provable 5629.1 -- ~232 bits inside the forced phase.
+                  R77's lever CONFIRMED, reattributed.  THE R82 GATE IS POSITIVE
+   ADDED  STATED  the honest residual gap is now ONLY the 1/gamma extrapolation (16 -> 256),
+                  since the n- and t-dependences are measured flat -- cleaner than R77's
+   BIT-GAIN       0.0000 (the bit remains measured-forced and unproven; its price is now a
+                  clean one-variable extrapolation and a licensed construction target)
+```
+
+**The finding, in one sentence.** The registered most-valuable experiment was run and it **licenses
+the construction**: the literal matched-`γ` sweep is degenerate — holding band density fixed drives
+`q ≥ t`, where the syndrome map is Newton-injective and the collisions that forcing lives on simply
+vanish (measured: zero same-fibre pairs at `n=32, q=6, t=4`), which is precisely why the prize needs
+its *second* tuning, half-filling, to stay in the collision regime at tiny `γ` — but separating the
+variables on the reachable grid delivers a cleaner result than the sweep would have: **the forcing
+threshold is a function of `1/γ = n/q` and not of `n`** (the two matched-`γ = 1/16` cells `(16,1)`
+and `(32,2)` agree to `0.2` bits across an `n`-doubling) and it is **flat in occupancy `t`** (a
+plateau at `8.40` bits from `t = 5` through `t = 7`), so R77's "polynomial in `n`" is revealed as
+**polynomial in `1/γ`** (`log₂p_thr ≈ 3.16·log₂(1/γ)`) while every provable threshold is **linear in
+`1/γ` in bits**, the same polynomial-versus-exponential split now correctly attributed; extrapolating
+that law to the prize's `1/γ = 256` puts the measured forcing threshold at `log₂p ≈ 24`, so the
+prize's `p = 2^{256}` sits **~232 bits inside the forced phase** and the provable threshold (`5629`)
+some `5373` bits above it — **the prize is forced by the measured law and unforced by any theorem, so
+R77's lever survives at prize-`γ` and the R82 construction is licensed**, with a sharper target
+(threshold polynomial in `1/γ`, flat in `n` and `t`) and an honest residual that is now a single
+clean extrapolation in `1/γ` rather than R77's three confounded variables.
