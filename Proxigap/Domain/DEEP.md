@@ -5878,3 +5878,48 @@ white-hole/Prüfer direction. The flats of item 2 live in the solenoid's
 π₁, not the finite object's — consistent, and it locates R79's
 polynomial growth in the solenoid completion, exactly where the
 archimedean input lives.
+
+## Fluid seeds: mostly banked, one new — the fold is NULL DUST, not a perfect fluid (2026-07-30, user seeds; narrative, no dispatch)
+
+Honest triage of the six seeds (isotropy, black-body, isotropic
+coords, static perfect fluid, fluid eigenvalues, Lorentzian manifold):
+
+**Re-tread (banked, cross-linked not re-developed):**
+- ISOTROPY = R78: states do not rotate, angular spectrum is r↦−r even,
+  capacity spin-blind. The model is angularly isotropic by theorem.
+- STATIC PERFECT FLUID / TOV = R78's EOS section: anchored law =
+  Chandrasekhar formula, annealed_loose/disj = ideal/Tonks gas.
+- LORENTZIAN MANIFOLD = its ABSENCE, R52/R62: no dynamical i, no Wick
+  rotation, no boosts — the model is EUCLIDEAN/Riemannian, not
+  Lorentzian. Banked.
+- ISOTROPIC COORDINATES (conformally-flat metric): VOCAB — the
+  ultrametric has no angles; conformal structure lives only in the
+  CAT(0) tree (today's GGT note), no new content.
+
+**The one new item — the fold's stress type is NULL DUST (radiation),
+and it names the model's black-body emission. [CANDIDATE, narrative]**
+The fluid-eigenvalue (Segre) classification distinguishes a PERFECT
+fluid (eigenvalues ρ; p,p,p — one timelike, three EQUAL spacelike)
+from NULL DUST / radiation (a degenerate null eigenvector, T = ρ k⊗k).
+The fold is a partial isometry with T*T = 2·P_even: HALF the modes kept
+(even sector), HALF annihilated (odd sector) — a two-eigenvalue {2, 0}
+degenerate structure, NOT the perfect-fluid one-plus-three. So anyone
+reading BulkHamiltonian's conservation law (capacity = agr + loss) as a
+perfect fluid is WRONG: it is NULL DUST — the discarded odd half per
+tick is RADIATION carried off. This names two things at once:
+- BLACK-BODY (seed 2): the model's thermal radiation is the odd sector
+  emitted per fold tick, at T = 1/log p — the dissipative horizon's
+  Hawking-like emission. No photons (R50) contradicts a radiation
+  FIELD, but the entropy-carrying emission is the discarded null half.
+- and it DERIVES the banked "one halving per tick" second law from the
+  Segre type: the null half is exactly the radiation, so entropy leaves
+  at rate ½ per tick because the null eigenspace is half-dimensional.
+The perfect-fluid/null-dust distinction is the honest correction: the
+crystal (kept sector) is the fluid; the gas emitted each tick is the
+radiation; the fold is the two together, Segre type null dust.
+
+*(Physics-vein note: five of six seeds re-tread. Per the standing
+assessment, the physics face is near-saturation as an ATTACK vector;
+its value now is this kind of one-line correction/naming, not new
+leverage. The frontier agents stay on R84 (the near-flip counting
+theorem — the actual bit).)*
