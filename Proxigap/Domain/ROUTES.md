@@ -16123,3 +16123,232 @@ are just large primes, its exact Golay identity being an equation in two unknown
 evaluation. **The structural reason is now named once and for all: every closed form in this family
 evaluates an object given by a RULE, and the band is a CONDITION — so route #2 does not await a
 technique, it awaits the classification of the band's solution set, which is `harith` itself.**
+
+---
+
+## R70 (task #121) — p-adic Poincaré / Vladimirov / hierarchical Dirichlet forms: the STRUCTURE half lands in full (hierarchical eigenspaces **are** the `v₂` filtration **are** R36's Galois orbits; Kozyrev's `p = 2` wavelets **are** the coset-exchange differences, i.e. the char-0 solution set; the optimal Poincaré constant is the exact dyadic rational `1/n`, where the continuum literature calls the problem *"a very hard task"*) — and the `harith` half is **INERT exactly as pre-registered**, priced by a row count (2026-07-30)
+
+*References fetched first: Wikipedia "Poincaré inequality" (Rayleigh/optimality, Payne–Weinberger,
+Wirtinger, the hardness sentence — all verbatim below) and Kozyrev's wavelet theorem via search
+(`D^α θ_{γja} = p^{α(1−γ)}θ_{γja}`, and the `p = 2` ⟹ Haar equivalence, verbatim). Arithmetic in
+`experiments/r70_padic_poincare.py` — exact integers/Fractions throughout. **Bit-gain toward
+`harith`: 0.0000, as the DEEP seed pre-registered; the round's value is a complete exact dictionary
+and one citable contribution.*
+
+### R70.0 Verdicts
+
+```text
+  pre-registered item                 tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  eigenspaces = the v_2 filtration    [EXACT]       CONFIRMED and upgraded: a kernel
+                                                    depending only on |x-y|_2 has symbol
+                                                    constant on each v_2 level, and R36
+                                                    proved the v_2 level sets ARE the
+                                                    Galois orbits.  So spectral = Galois =
+                                                    radial: ONE decomposition, three names,
+                                                    and every hierarchical operator is
+                                                    automatically Galois-equivariant
+  Kozyrev wavelets = our basis         [EXACT]       CONFIRMED and sharpened past the
+                                                    pre-registration: at p = 2 Kozyrev's
+                                                    basis IS the Haar basis (source,
+                                                    verbatim), and on our tower a Haar
+                                                    wavelet is 1_C - 1_C' for the two
+                                                    halves of a coset -- i.e. a COSET
+                                                    EXCHANGE.  THE WAVELET BASIS IS THE
+                                                    CHAR-0 SOLUTION SET.  Level-purity
+                                                    verified for every (v, j)
+  optimal Poincare constant            [EXACT]       C_opt = 1/lambda_1 (Rayleigh transfers
+                                                    verbatim) and lambda_1 = 2^v = n
+                                                    EXACTLY (asserted v = 3..12), so
+                                                    C_opt = 1/n, a dyadic rational at every
+                                                    level.  The minimiser is the ANTIPODAL
+                                                    mode chi_{n/2}
+  what replaces convexity              [EXACT]       nothing needs to: the CHAIN CONDITION
+                                                    (R33) is the ultrametric substitute --
+                                                    the subgroup chain simultaneously
+                                                    diagonalises every hierarchical form,
+                                                    so the Rayleigh minimisation is a
+                                                    finite comparison instead of a shape
+                                                    problem.  THE ULTRAMETRIC OPTIMAL-
+                                                    CONSTANT PROBLEM IS EXACTLY SOLVABLE
+                                                    FOR A NAMED REASON
+  the placement law                    [EXACT]       VERIFIED: the ultrametric constant is
+                                                    pi-free at every level AND in the limit
+                                                    (Kozyrev's spectrum is powers of p);
+                                                    the cyclic gap is |1 - zeta_n|^2,
+                                                    ALGEBRAIC at every n, with pi appearing
+                                                    only in the limit
+  -> and the cross-round bonus          [EXACT]       1 - zeta_n is the UNIFORMIZER at 2.  So
+                                                    the Wirtinger gap and R69's exact
+                                                    valuation are ONE ELEMENT AT TWO
+                                                    PLACES, tied by Phi_n(1) = 2
+  harith                               INERT         as pre-registered, and now priced: a
+                                       (PRICED)      hierarchical form is diagonal in the
+                                                    v_2 grading, so it sees only the GALOIS
+                                                    CLOSURE of the band -- 1048448 of
+                                                    1048576 rows where the band constrains
+                                                    4096, a factor 256 = 1/gamma
+```
+
+### R70.1 The structure half: one decomposition with three names
+
+For any kernel `J(x,y) = j(|x−y|₂)` the symbol is
+`λ(r) = Σ_{y≠0}J(0,y)(1 − ζ^{ry})`, and the level-`s` shell character sum is
+`Σ_{v₂(y)=s}ζ^{ry} = [2^{v−s} if 2^{v−s}∣r] − [2^{v−s−1} if 2^{v−s−1}∣r]`, a function of `v₂(r)`
+alone. Verified for `v = 4,5,6` (`λ` constant on every level; e.g. `v = 6`:
+`λ = 3040, 1504, 736, 352, 160, 64` at levels `0..5`).
+
+> **`[EXACT]` **The hierarchical/Vladimirov eigenspaces are exactly the `v₂` level sets, which R36
+> proved are exactly the Galois orbits of the row indices.** Hence: (i) *every* Vladimirov-type
+> operator on our tower is automatically **Galois-equivariant**, and every Galois-equivariant
+> diagonal operator is hierarchical — the two commutants coincide; (ii) the shells, the orbits and
+> the hierarchical eigenspaces are **one decomposition with three names** (radial / Galois /
+> spectral). The seed's *"the exact-height theorem gives the eigenspace decomposition for free"* is
+> confirmed, and the free thing is stronger than advertised: it is an identification of commutants.
+
+### R70.2 Kozyrev's wavelets are the char-0 solution set
+
+Source, verbatim: `D^α θ_{γja}(x) = p^{α(1−γ)}θ_{γja}(x)`, and *"for `p=2`, this provides an
+equivalence between the basis of eigenfunctions of the Vladimirov operator and the wavelet basis in
+`L²(ℝ₊)` generated by the **Haar** wavelet."*
+
+On our finite tower the Haar wavelet at level `j` is `w = 1_{a+H_{j+1}} − 1_{a+2^j+H_{j+1}}` — the
+difference of the **two halves of one coset**. Fourier support verified level-pure for every
+`(v,j)` tested (`v = 4,5`: predicted level `v−j−1`, obtained exactly).
+
+> **`[EXACT — the round's sharpest dictionary entry]` A coset difference **is** a coset exchange, and
+> the coset exchanges **are** the char-0 solution set of the band condition (the condensate; note
+> §9.2's coset-exchange class, R38's degenerate branch). **So the Kozyrev/Haar wavelet basis IS the
+> model's vacuum**, and `harith` is exactly the statement that *the mod-`p` kernel of the band map
+> does not grow past the wavelet span.* That is a genuinely better sentence for the conjecture — it
+> replaces "no non-block collisions" with "the `𝔭`-adic kernel is spanned by wavelets" — and it costs
+> **0.0000 bits**, because it renames the hypothesis.
+
+### R70.3 The optimal constant, exact — and why the ultrametric problem is the easy one
+
+Source, verbatim: *"the Rayleigh quotient for the Laplace operator"* is minimised by the principal
+eigenfunction, giving `‖u‖²_{L²} ≤ λ₁^{−1}‖∇u‖²`, and *"the constant `λ1` is optimal"*.
+
+```text
+   v      3     4     5     6     7     8     9    10        lambda_1 = 2^v = n  (asserted v=3..12)
+   l_1    8    16    32    64   128   256   512  1024        C_opt = 1/lambda_1 = 1/n = 2^{-v}
+```
+
+> **`[EXACT]` **`C_opt = 1/n` exactly, a dyadic rational at every level of the tower**, with the
+> minimiser the **antipodal mode** `χ_{n/2}(x) = (−1)^x` — the same mode whose vanishing is
+> Lam–Leung's antipodal classification (R40.1) and whose flip class R68 identified as the
+> archimedean estimate's equality case. Three rounds, one mode.
+>
+> **And the citable contribution is the contrast.** Verbatim from the source: Payne–Weinberger gives
+> *"`d/2` for `p = 1`, `d/π` for `p = 2`"*, these being *"the best possible estimate on the Poincaré
+> constant in terms of the diameter alone"*, while *"determining the Poincaré constant is, in
+> general, a very hard task that depends upon the value of `p` and the geometry of the domain."*
+> **Here it is not hard, and the reason is nameable: convexity has no ultrametric meaning (balls are
+> clopen), and it does not need one — the CHAIN CONDITION replaces it.** Payne–Weinberger is hard
+> because the domain's shape does not diagonalise the Laplacian; on our tower the subgroup chain
+> diagonalises *every* hierarchical form simultaneously (§R70.1), so Rayleigh minimisation collapses
+> from a shape problem to a comparison of `v` numbers. **R33's chain condition — introduced as the
+> classification hypothesis for code crystals — is exactly the hypothesis that makes the
+> optimal-constant problem exactly solvable.** That is the round's one genuinely new theorem-shaped
+> statement, and it is formalizable as it stands.
+
+### R70.4 The placement law, verified — and one element at two places
+
+```text
+   ultrametric  : lambda_1 = 2^v , C_opt = 1/n            dyadic rational at EVERY level,
+                  Kozyrev spectrum {p^{alpha(1-gamma)}}   and pi-free IN THE LIMIT too
+   cyclic (arch.): lambda_1 = 2 - 2cos(2pi/n) = |1-zeta_n|^2   ALGEBRAIC at every n
+                  ratio to (2pi/n)^2 : 0.9496, 0.9872, 0.9968, 0.9992, ... -> 1
+```
+
+> **`[EXACT]` The prediction holds: **`π` is not in the finite model — it is the limit of the finite
+> model's algebraic gaps.** The finite cyclic Wirtinger constant `1/(4sin²(π/n))` is algebraic for
+> every `n`; `n²/(4π²)` is its limit. That is a second instance of the program's Wallis pattern
+> ("the domain proves its archimedean constant"), now with the mechanism visible: the archimedean
+> constant is a *limit* of algebraic gaps, while the ultrametric constant is algebraic *and* its
+> limit is algebraic.
+>
+> **And the bonus is worth more than the verification.** `1 − ζ_n` is the **uniformizer of the unique
+> prime above 2** (`(2) = (1−ζ)^{φ(n)}`) — the very element R69's exact evaluation runs on. So
+>
+> ```text
+>    at infinity :  |1 - zeta_n|^2  =  the cyclic spectral gap   (Wirtinger, -> pi)
+>    at 2        :  v(1 - zeta_n) = 1  =  the ramification       (R69's v_2(sepRes))
+>    tied by     :  prod_{u odd}(1 - zeta^u) = Phi_n(1) = 2      (verified: prod |1-zeta^u|^2 = 4)
+> ```
+>
+> **The Poincaré/Wirtinger constant and R69's exact valuation are two local avatars of one element**,
+> which is the program's "one object seen at two places" thesis instantiated on a *constant* rather
+> than on a conjecture.
+
+### R70.5 The `harith` half: inert, and priced by a row count
+
+> **`[INERT, PRICED — the pre-registered kill-test, answered]` A hierarchical Dirichlet form is
+> diagonal in the `v₂` grading (§R70.1), so **it can only see unions of `v₂` levels — the Galois
+> CLOSURE of the band.** At the prize that closure is `{r : v₂(r) ≤ 12}`, of size
+> `n − n/2^{13} = 1048448` of `1048576` (exactly R15's computation, missing the 128 multiples of
+> `d₀ = 8192`), while the band constrains `q = 4096` rows. **The form prices `256 = 1/γ` times too
+> many rows: it is structurally blind to the band's thinness, which is the whole content of
+> `harith`.**
+>
+> And the type is wrong twice over. A Poincaré inequality is an **inequality** — estimate class —
+> and R68 proved that branch has `≤ 0.2180` bits of room with the extremizer exhibited, so no
+> Poincaré constant can move `14.9943`. The seed's kill-test was *"identity or inert"*: the one exact
+> identity available at the dyadic rows is R69's `v₂(sepRes) = a·φ(n) + ord_{(X+1)}(c_fold mod 2)`,
+> which is a **ramification** statement, not a Dirichlet-form statement — and §R70.4 explains why the
+> analysis side cannot reach it: `|1−ζ|_∞` is a *number* and `v(1−ζ)` is an *integer*, and only the
+> integer is exact at finite level. **INERT, as pre-registered. 0.0000 bits.**
+
+### R70.6 What changed
+
+```text
+   ADDED  [EXACT] hierarchical/Vladimirov eigenspaces = the v_2 level sets = R36's GALOIS
+                  ORBITS: one decomposition, three names (radial/Galois/spectral), and the
+                  two commutants COINCIDE, so every hierarchical operator is automatically
+                  Galois-equivariant.  Shell character sums verified constant per level
+   ADDED  [EXACT] Kozyrev's p = 2 wavelets are HAAR wavelets (verbatim) and on our tower a
+                  Haar wavelet is a COSET EXCHANGE -- so THE WAVELET BASIS IS THE CHAR-0
+                  SOLUTION SET, and harith restates as "the mod-p kernel of the band map
+                  does not grow past the wavelet span".  Level-purity verified per (v,j)
+   ADDED  [EXACT] C_opt = 1/lambda_1 = 1/n exactly (lambda_1 = 2^v asserted v = 3..12), a
+                  dyadic rational at every level, minimised by the ANTIPODAL mode chi_{n/2}
+                  -- the same mode as R40.1's classification and R68's equality case
+   ADDED  [EXACT — the citable contribution] convexity has no ultrametric meaning and needs
+                  none: the CHAIN CONDITION (R33) replaces it, because the subgroup chain
+                  simultaneously diagonalises every hierarchical form, so Rayleigh
+                  minimisation is a comparison of v numbers instead of a shape problem.
+                  The ultrametric optimal-constant problem is EXACTLY SOLVABLE where the
+                  Euclidean one is, verbatim, "a very hard task" -- and R33's classification
+                  hypothesis is exactly the hypothesis that makes it so
+   ADDED  [EXACT] the placement law verified: ultrametric constants are dyadic rationals at
+                  every level and in the limit; the cyclic gap is |1 - zeta_n|^2, ALGEBRAIC
+                  at every n, with pi only in the limit.  Limit-theorem candidate stated:
+                  1/(4 sin^2(pi/n)) algebraic for every n, limit n^2/(4 pi^2) -- the second
+                  Wallis-pattern instance, now with the mechanism visible
+   ADDED  [EXACT] ONE ELEMENT, TWO PLACES: 1 - zeta_n is the uniformizer at 2, so the
+                  Wirtinger gap (|1-zeta|^2 at infinity) and R69's exact valuation
+                  (v(1-zeta) = 1 at 2) are two local avatars of one element, tied by
+                  Phi_n(1) = 2 (verified prod_{u odd}|1-zeta^u|^2 = 4)
+   ADDED  INERT   harith: PRICED.  A hierarchical form sees only the band's GALOIS CLOSURE,
+                  1048448 of 1048576 rows against the band's 4096 -- a factor 256 = 1/gamma
+                  too many.  Plus the type is wrong twice (an inequality, capped by R68 at
+                  0.2180; and the available identity is ramification, not a Dirichlet form)
+   BIT-GAIN       0.0000, exactly as the DEEP seed pre-registered
+```
+
+**The finding, in one sentence.** The p-adic functional-analysis seed lands its structure half
+completely and its `harith` half not at all, both as pre-registered: **the hierarchical eigenspaces
+are the `v₂` filtration are R36's Galois orbits** (so spectral, Galois and radial are one
+decomposition and every Vladimirov operator is Galois-equivariant for free), **Kozyrev's `p = 2`
+wavelets are Haar wavelets are coset exchanges are the char-0 solution set** (so the model's vacuum
+*is* the wavelet basis, and `harith` reads "the mod-`p` kernel does not grow past the wavelet span"),
+and **the optimal Poincaré constant is the exact dyadic rational `1/n`, minimised by the antipodal
+mode** — where the continuum literature calls determining that constant *"a very hard task"* and
+offers `d/π` as the best diameter-only estimate; the reason for the asymmetry is the round's citable
+contribution, namely that **convexity's role is played by the chain condition**, which diagonalises
+every hierarchical form at once and turns Rayleigh minimisation into a comparison of `v` numbers; the
+placement law is confirmed with `π` appearing only as the *limit* of the cyclic gap's algebraic
+values, and the by-product is that **`1 − ζ_n` — the Wirtinger gap at `∞`, the ramification at 2 — is
+one element seen at two places, tied by `Φ_n(1) = 2`**; while for the prize the form is provably
+blind, because a hierarchical operator sees only the band's Galois closure, `1048448` rows where the
+band constrains `4096`.

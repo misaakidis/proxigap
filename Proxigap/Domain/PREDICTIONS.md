@@ -795,3 +795,55 @@ that does not first classify the band's solutions**; the one exception is
 the place 2, which needs no rule because mod 2 the signs die and `f_D`
 degenerates to its support indicator. Status: OPEN as stated, and it
 retypes A1.2 from "missing lemma" to "presupposes the conclusion".
+
+## Status appends (post-R70 — the p-adic Poincaré seed, adjudicated)
+
+**The seed's own pre-registration is confirmed on both branches, which
+is the registry's cleanest possible outcome.** (a) STRUCTURE landed in
+full: hierarchical eigenspaces = the `v₂` filtration = R36's Galois
+orbits (one decomposition, three names; every Vladimirov operator is
+Galois-equivariant for free); Kozyrev's `p = 2` wavelets = Haar wavelets
+= coset exchanges = **the char-0 solution set**; and
+`C_opt = 1/λ₁ = 1/n` exactly, minimised by the antipodal mode.
+(b) HARITH inert at `0.0000` bits.
+
+**A new registry-grade prediction, and it is falsifiable by a single
+example.** A hierarchical Dirichlet form is diagonal in the `v₂` grading,
+so it can only see the band's **Galois closure** (`1048448` of `1048576`
+rows against the band's `4096` — a factor `256 = 1/γ`). **Prediction: no
+ultrametric functional inequality — Poincaré, Sobolev, Nash,
+log-Sobolev, spectral-gap, concentration — will ever price the band
+rather than its closure**, because all of them are built from the
+hierarchical form and the form is `v₂`-diagonal. Test: exhibit an
+ultrametric functional inequality whose constant distinguishes two
+configurations with the same `v₂`-level profile. Status: OPEN.
+
+**`harith`, restated in the wavelet language (use this sentence).** The
+Kozyrev/Haar basis spans exactly the char-0 solutions, so
+**`harith` ⟺ the mod-`p` kernel of the band map does not grow past the
+wavelet span.** Zero bits, but it is the shortest true statement of the
+conjecture the program has, and it is the one that makes the physics face
+("the vacuum is the wavelet basis") literal.
+
+**The citable contribution, recorded so it is not lost in a route file.**
+Determining the Poincaré constant is, verbatim, *"in general, a very hard
+task"*, with Payne–Weinberger's `d/π` *"the best possible estimate in
+terms of the diameter alone"*. On our tower it is exact (`1/n`), and the
+reason is that **the chain condition plays convexity's role**: the
+subgroup chain simultaneously diagonalises every hierarchical form, so
+Rayleigh minimisation is a comparison of `v` numbers rather than a shape
+problem. **Prediction: the ultrametric optimal-constant problem is
+exactly solvable precisely under the chain condition** — i.e. the same
+hypothesis R33 conjectures is sharp for the classification. Test: a
+non-chain finite abelian `G` with a hierarchical form whose optimal
+constant is not a rational function of the level data. Status: OPEN, and
+it links the functional-analysis face to B2 of the completion map.
+
+**Placement, third instance.** `π` is not in the finite model: the cyclic
+gap is `|1 − ζ_n|² = 4sin²(π/n)`, **algebraic** at every `n`, and
+`n²/(4π²)` is only its limit — while the ultrametric gap is a dyadic
+rational at every level *and* in the limit. Together with R68's `Γ(1/2)`
+placement, the law now reads: **archimedean constants are limits;
+ultrametric constants are values.** And `1 − ζ_n` is the uniformizer at
+2, so the Wirtinger gap and R69's exact valuation are **one element at
+two places**, tied by `Φ_n(1) = 2`.
