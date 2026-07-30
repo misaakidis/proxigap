@@ -1,1 +1,10 @@
-python3: can't open file '/tmp/claude-0/-home-user-proxigap/6b9c8676-a956-5101-91e6-26a11141cfaa/scratchpad/r79b.py': [Errno 2] No such file or directory
+=== DEGENERACY CHECK: matched gamma = 3/16 with fixed t = 4 ===
+  n=16 q=3 t=4 (gamma=3/16), p=17 : #same-fibre pairs = 126  -> collisions exist
+  n=32 q=6 t=4 (gamma=3/16), p=97 : #same-fibre pairs = 0  -> NO COLLISIONS (Newton-injective)
+  n=64 q=12 t=4 (gamma=3/16), p=193 : #same-fibre pairs = 0  -> NO COLLISIONS (Newton-injective)
+
+=== THRESHOLD GRID, t = 4 fixed (least p with 100%% place-2 saturation) ===
+ n    q  gamma      thr p     log2 p
+ 16   1  1/16         2753    11.427
+ 16   2  1/8           241     7.913
+ 16   3  3/16           97     6.600
