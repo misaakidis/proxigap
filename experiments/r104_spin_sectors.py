@@ -121,7 +121,12 @@ def main():
     print()
     cells = [(16, 2, 1, 97), (16, 4, 1, 97), (16, 4, 3, 97),
              (32, 2, 1, 193), (32, 4, 1, 193), (32, 4, 3, 193),
-             (32, 4, 1, 97), (32, 6, 1, 193)]
+             (32, 4, 1, 97)]
+    # (32, 6, 1, 193) was attempted and ABANDONED: at q = 1 the C(32,6) =
+    # 906,192 subsets fall into only p = 193 syndrome buckets, so the
+    # within-bucket pairing is ~2.1e9 pairs -- not a scale problem worth
+    # solving here, since t = 4 already populates the pure-odd sector and
+    # settles the question.
     out = []
     print(f"{'n':>4} {'t':>3} {'q':>3} {'p':>5} {'block':>7} {'sporadic':>9} "
           f"{'even':>6} {'odd':>6} {'mixed':>8} {'pure%':>7}")
