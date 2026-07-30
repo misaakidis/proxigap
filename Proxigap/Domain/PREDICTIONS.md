@@ -1711,3 +1711,44 @@ any future SOS identity is the banked Weil representation (#53, R62), not a naiv
 Dirac bundle — and R94's type obstruction (quadratic vs logarithm) applies to the
 metaplectic version identically.** Status: OPEN (form identified, identity not
 produced). Attribution flagged UNVERIFIED AT SOURCE pending the scanner note.
+
+---
+
+## R91 (task #147, 2026-07-30) — the finite place has neither ORDER nor ANGLE
+
+**ANGLES ARE ARCHIMEDEAN — NOW A THEOREM, AND IT COMPLETES R89.**
+Jordan–von Neumann plus the ultrametric inequality: `‖x+y‖² + ‖x−y‖² ≤ 2max² ≤
+2(‖x‖²+‖y‖²)` **always**, strict already at `x = y = 1` (`1/4` vs `4`, factor 16).
+So **`ℚ_p` has no inner product, hence no angles**; and R89 proved it has **no
+order**. **Prediction: every archimedean step in this corpus is either an ORDER
+comparison (a size bound) or an ANGLE computation (Parseval / Cauchy–Schwarz /
+Gram), because those are exactly the two operations the finite place cannot
+perform — and R44's missing input must be one of them.** Test: classify any
+proposed archimedean input as order-type or angle-type; there is no third kind.
+Status: THM.
+
+**THE SINGLE-INSTANCE QUANTIFIER IS THE CLOSED-POINT/GENERIC-POINT SPLIT.**
+Theory lives at the generic point (residue field `=` the function field `k(t)`);
+the prize is a **closed** point (small residue field). Generic properties hold on
+a dense **open** set of closed points, **not at every one**. **Prediction: every
+future "it holds for generic `p`" result will fail to transport to the prize for
+this reason, and R77/R79's exceptional primes are the closed complement.** This is
+a NAME, not an escape — consistent with R80 (the closed point is still decidable,
+just not reachable from the generic one). Status: EXACT.
+
+**THE GRAM/FFT PROGRAM IS DOUBLY DEAD.** No `O(n)` acts (second reason beside
+R35's Noether decline), and by the theorem above there are **no inner products at
+place 2**, so any Gram coordinatization is archimedean-only — where R68 already
+capped the class at `≤ 0.2180` bits. **Keeper placed: PTE `=` apolarity,
+catalecticant `=` rank `=` SPECTRAL**, i.e. the side R93 proved cannot reach R87's
+conic statement. **Prediction: no invariant-theoretic route reaches the wall.**
+Status: KILLED.
+
+**Three placements.** R33's chain condition **is** the DVR axiom (`ℤ/2^k` has
+`k+1` totally ordered ideals — the maximally degenerate modular lattice), so the
+lattice generality buys nothing. Chirality is an **ANOMALY** (no global choice
+exists — the `ℤ[ζ₈]` square-root obstruction), not a branch **CONVENTION** (where
+a choice exists): different in kind. And `e₂ = φ(n) = deg` because `Φ_{2^v}(1) = 2`
+makes 2 **totally ramified** — one branch point, full monodromy — so the two
+readings of `φ(n)` in R69's formula coincide by a theorem rather than by accident.
+Status: EXACT.
