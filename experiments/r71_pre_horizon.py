@@ -201,11 +201,13 @@ def section_4(path='experiments/pte_pair_census_CHECKPOINT.json', seed=71):
                              exc=pp.get('excess_over_annealed_disjoint_plus_crystal')))
     print("  %d (cell, prime) records with r12 data." % len(recs))
     print()
-    print("  ANOMALY = (lambda_max > predicted) OR (sporadic argmax: n_sp_at_argmax > 0).")
+    print("  ANOMALY (corrected: the checkpoint's predicted_lambda_max omits the +1, so")
+    print("  'lam > pred' is universal and vacuous).  ANOMALY = the argmax fibre is NOT")
+    print("  block-confined, i.e. n_sp_at_argmax > 0 / confined_to_one_block = False:")
     print("  cell         q   t     p      lam  pred  ties   sp   blk  conf   spor.frac  excess")
     anom = []
     for r in sorted(recs, key=lambda r: (r['v'], r['q'], r['t'], r['p'])):
-        a = (r['lam'] or 0) > (r['pred'] or 0) or (r['sp'] or 0) > 0
+        a = (r['sp'] or 0) > 0 or r['conf'] is False
         if a:
             anom.append(r)
             print("  %-12s %2d %3d %6d   %4s %5s %5s %4s %5s %-6s %8.4f %9.2f"
@@ -242,8 +244,113 @@ def section_4(path='experiments/pte_pair_census_CHECKPOINT.json', seed=71):
           % (obsr, sum(rat) / len(rat), cnt / NS))
 
 
+
+
+# ------------------- (5) THE A1 CORRECTION and (6) the EOS docket
+
+def section_5():
+    print()
+    print("=" * 78)
+    print("5.  A1's CEILING FORMULA IS WRONG, and the census's 26/26 is DEGENERATE")
+    print("=" * 78)
+    print("  The zero-syndrome (blocked) fibre is the set of unions of t/D full blocks, so")
+    print("  its size is C(B, t/D) when D | t, and the blocked branch is EMPTY when D does")
+    print("  not divide t.  A1 states C(B-1, floor(t/D)) + 1.  These AGREE exactly when")
+    print("  floor(t/D) = 1 (since C(B-1,1)+1 = B = C(B,1)) and differ by B-2 at t/D = 2.")
+    print()
+    print("   cell         D   B  t/D | measured blocked | C(B,t/D)  A1: C(B-1,.)+1")
+    cells = [(16,1,2,97),(16,1,4,97),(16,2,4,97),(16,3,4,97),(16,3,6,97),(16,3,8,97),
+             (16,4,8,97),(16,7,8,97),(32,1,2,97),(32,2,4,97),(32,3,4,97),(32,5,4,97),
+             (32,3,6,97),(64,3,4,193),(64,5,4,193),(64,7,4,193)]
+    ok = 0
+    for n, q, t, p in cells:
+        while (p - 1) % n != 0 or not prim_root_of_order(n, p):
+            p += 1
+        D, B = d0(q), n // d0(q)
+        a1 = math.comb(B - 1, t // D) + 1
+        # count the BLOCKED members of the zero-syndrome fibre (prime-independent)
+        g = prim_root_of_order(n, p)
+        mb = 0
+        for M in itertools.combinations(range(n), t):
+            if is_blocked(M, n, B) and all(
+                    sum(pow(g, (r * a) % n, p) for a in M) % p == 0 for r in range(1, q + 1)):
+                mb += 1
+        pred = math.comb(B, t // D) if t % D == 0 else 0
+        ok += (pred == mb)
+        print("   n=%2d q=%d t=%2d %2d %3d %4s | %14d   | %7d   %7d  %s"
+              % (n, q, t, D, B, ("%d" % (t // D)) if t % D == 0 else "-", mb, pred, a1,
+                 "OK" if pred == mb else "MISMATCH"))
+    print("   %d/%d exact for C(B, t/D) (empty when D does not divide t)." % (ok, len(cells)))
+    print()
+    print("  AND EVERY CENSUS CELL HAS t/D = 1:")
+    d = json.load(open('experiments/pte_pair_census_CHECKPOINT.json'))
+    for cell, v in sorted(d.items()):
+        D = v['D']; t = v['t']
+        print("    %-12s D=%2d t=%2d  t/D = %s" % (cell, D, t, Fraction(t, D)))
+    print("  ==> the census's 26/26 validation of A1 cannot distinguish C(B-1,j)+1 from")
+    print("  C(B,j), because every censused cell sits at j = 1 where they coincide.  At")
+    print("  j = 2 they differ and the data selects C(B,j): n=16, q=1, t=4 has a blocked")
+    print("  fibre of exactly 28 = C(8,2) at EVERY prime 97..65537, against A1's 22.")
+    print("  A1 AS STATED IS FALSIFIED, and by a ONE-LINE CHAR-0 COUNT that needs no prime:")
+    print("    a full mu_D-coset has sum_{x in coset} g^{rx} = 0 for every r < D, hence for")
+    print("    every band row r <= q < D; so EVERY union of j = t/D blocks lies in the")
+    print("    zero-syndrome fibre, giving it at least C(B, j) members, and")
+    print("    C(B,j) - (C(B-1,j)+1) = C(B-1,j-1) - 1 >= B - 2 > 0 for j >= 2.")
+    print("  AT THE PRIZE the formula does not apply at all: t/D = 520192/8192 = 63.5 is not")
+    print("  an integer, so the blocked branch is EMPTY and the governing count is the")
+    print("  coset-exchange formula C(t+u,t) <= C(128,64) (note 9.2 / R68.7) -- margin")
+    print("  3.8286 bits = log2(8 sqrt pi), NOT the 4.8257 = log2(16 sqrt pi) that A1's")
+    print("  branch count implies.  Section 2 reached the SAME factor 2 independently.")
+
+
+def section_6():
+    print()
+    print("=" * 78)
+    print("6.  the EOS/TOV docket: one exact mapping (with a correction), one kill")
+    print("=" * 78)
+    print("  (1) TOV/Chandrasekhar monotonicity: is C(n/D - 1, floor(t/D)) decreasing in D?")
+    for n, t in ((1 << 20, 520192), (64, 8), (256, 32)):
+        row = []
+        for e in range(1, 8):
+            D = 1 << e
+            B = n // D
+            j = t // D
+            if B - 1 >= j >= 0:
+                row.append((D, math.comb(B - 1, j).bit_length() - 1))
+        print("     n=%d t=%d : (D, log2 C(B-1, t/D)) = %s" % (n, t, row))
+    print("     -> monotone DECREASING in D in every regime printed: the 'limit falls with")
+    print("        constituent size' shape is real.  [VERIFIED, light]")
+    print()
+    print("  (2) THE EXACT MAPPING.  annealed_loose vs annealed_disjoint, from the census:")
+    d = json.load(open('experiments/pte_pair_census_CHECKPOINT.json'))
+    for cell in ('v5_q1_t2', 'v5_q2_t4', 'v6_q1_t2', 'v6_q2_t4'):
+        v = d[cell]
+        pp = list(v['per_prime'].values())[0]
+        L = Fraction(pp['annealed_loose']); J = Fraction(pp['annealed_disjoint'])
+        n, t = v['n'], v['t']
+        pred = Fraction(math.comb(n - t, t), math.comb(n, t))
+        print("    %-10s n=%3d t=%2d : disj/loose = %-12s  C(n-t,t)/C(n,t) = %-12s  %s"
+              % (cell, n, t, str(J / L), str(pred), "EXACT" if J / L == pred else "differs"))
+    print("     -> the ratio IS the excluded-volume factor, exactly.  So 'annealed_loose =")
+    print("        ideal gas, annealed_disjoint = hard-core gas' is an EXACT mapping.")
+    print("     -> CORRECTION: it is NOT Van der Waals.  VdW = excluded volume (b) PLUS")
+    print("        attraction (a/V^2); the model has no attraction, so a = 0 and the right")
+    print("        classical name is the TONKS GAS (1-d hard rods) / VdW with a = 0.")
+    print("        Keeping 'Van der Waals' would import an attractive term the model denies.")
+    print()
+    print("  (3) the Frenkel line as the F = 0 isobar: log A = S - q log p, so with")
+    print("      F := q log p - S the line sporadic_frac = 0 <=> A < 1 <=> F > 0.  This is")
+    print("      A5/R35 restated in free-energy form -- [VOCAB, exact rename], keep as the")
+    print("      model's EOS statement, claim nothing new.")
+    print()
+    print("  (4) 'w = -1 for the capacity term' and 'QCD deconfinement vs freeze-out':")
+    print("      KILLED as decorative -- neither has a quantifier, a measurement, or a")
+    print("      consequence in the census, and R63/R66 already ruled on this genre.")
+
 if __name__ == '__main__':
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()
+    section_6()

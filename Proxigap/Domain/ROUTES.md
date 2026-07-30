@@ -16352,3 +16352,263 @@ values, and the by-product is that **`1 − ζ_n` — the Wirtinger gap at `∞`
 one element seen at two places, tied by `Φ_n(1) = 2`**; while for the prize the form is provably
 blind, because a hierarchical operator sees only the band's Galois closure, `1048448` rows where the
 band constrains `4096`.
+
+---
+
+## R71 (task #122) — the pre-horizon theory adjudicated: the membrane is a FIBRE-SIZE threshold with quantifier `(q ≥ 3) ∧ (Λ ≥ 14)` and a named `B`-gap, the equatorial DOS constant is `8√π` **not** `16√π`, the `l = 12` defect is `q`-indexed and therefore **cannot** be a pre-horizon signature — and the round's real result is a **falsification of A1**, the program's flagship census prediction, by a one-line char-0 count the census could never have seen (2026-07-30)
+
+*Duties as assigned, plus the EOS/TOV docket append. Arithmetic in
+`experiments/r71_pre_horizon.py` — exhaustive enumeration over 16 cells, exact integers, prime
+sweeps to `p = 65537`. Two of the four claimed signatures survive with corrections, one is killed,
+one is downgraded to noise by its own null test; and A1's ceiling formula is refuted.*
+
+### R71.0 Verdicts
+
+```text
+  claimed signature                   tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  1. approach to capacity FORCES      CORRECTED,    the threshold is on FIBRE SIZE, not on
+     order (the membrane)             QUANTIFIED    capacity: at q >= 3, max gas fibre = 13
+                                                    and max blocked = 16 over 11 exhaustive
+                                                    cells, so Lambda >= 14 ==> all-blocked.
+                                                    At q <= 2 there is NO membrane (gas 44
+                                                    beats blocked 0 at n=16,q=1,t=4).
+                                                    B-dependence is the named GAP
+  2. the equatorial DOS, sliver as    CORRECTED     the mechanism is real (binomial ladder ->
+     its constant                     BY A FACTOR   Gaussian) but the normalisation is
+                                      OF 2          sqrt(pi B/2) = 8 sqrt(pi) = 14.1796,
+                                                    HALF the sliver.  A density
+                                                    normalisation is not a margin
+  3. the l = 12 half-occupancy as     KILLED        M(l) is a function of q ALONE; the
+     the last-shell defect            (DECORATIVE)  horizon is a capacity surface in
+                                                    fibre size.  A signature constant along
+                                                    the capacity direction cannot be a
+                                                    PRE-horizon signature
+  4. criticality clusters at the      NOT           4 anomalous of 20 records (non-block
+     phase boundaries                 SUPPORTED     argmax), at q = 2,2,2,4; permutation
+                                                    null p = 0.4044 in q and 0.1052 in q/t.
+                                                    No clustering at the 0.05 level
+  THE ROUND'S REAL RESULT              [REFUTED]     A1 (Lambda_max = C(B-1, floor(t/D)) + 1)
+   A1's ceiling formula                              is FALSE at every instance with D | t
+                                                    and t/D >= 2, by a char-0 count needing
+                                                    no prime; the repair is C(B, floor(t/D)),
+                                                    16/16 exact, and the census's 26/26
+                                                    could never see it because EVERY
+                                                    censused cell has t/D = 1 exactly
+  EOS (1) TOV monotonicity             VERIFIED      C(B-1, t/D) decreasing in D in all three
+                                       (light)       regimes printed
+  EOS (2) the two estimator columns    [EXACT],      annealed_disj/annealed_loose =
+                                       RENAMED       C(n-t,t)/C(n,t) EXACTLY (4/4 cells) --
+                                                    so ideal gas / hard-core gas is an exact
+                                                    mapping, but it is the TONKS gas, not
+                                                    Van der Waals: a = 0, there is no
+                                                    attraction to import
+  EOS (3) Frenkel line = F = 0         [VOCAB]       exact rename of A5/R35 in free-energy
+                                                    form; keep, claim nothing
+  EOS (4) w = -1 ; QCD deconfinement   KILLED        no quantifier, no measurement, no
+                                                    consequence
+```
+
+### R71.1 Duty (1): the membrane, located — and it is not where the draft put it
+
+Definitions, so nothing rests on vibes: `D = d₀(q)` = least 2-power `> q`, `B = n/D`; a
+configuration is **blocked** iff it is a union of `μ_D`-cosets (`M + B = M` in exponent
+coordinates); a fibre is **gas** iff it contains a non-blocked member. The membrane is then
+`max{Λ over gas fibres} + 1`, computed exhaustively:
+
+```text
+   q <= 2 cells :  n=16 q=1 t=4 has a GAS fibre of 44 and NO blocked fibre -> no membrane at
+                   all; and n=32 q=2 t=4 reproduces the corpus's only known excess exactly
+                   (gas 10 vs blocked 8, dying to 5 at p = 193 — the prime sweep confirms
+                   R12(b)'s "accidental low-p gas" diagnosis)
+   q >= 3 cells :  max gas 13 (n=32,q=3,t=6, p=97 — also low-p: 7 at every p >= 193),
+                   max blocked 16 (n=64,q=3,t=4)
+```
+
+> **`[CORRECTED, QUANTIFIED]` The draft's *"approaching capacity forces order"* is **false as a
+> statement about capacity** — at fixed `t` both branches occur, and the threshold is a
+> **fibre-size** threshold, not an occupancy one. With the quantifier it is true and measured:
+> **for every `q ≥ 3` cell tested, `Λ ≥ 14 ⟹ the fibre is entirely blocked`.** The `q ≤ 2`
+> exclusion is not a technicality: there the gas branch is *on top*, so there is no membrane to
+> speak of, which is A2's known quantifier arriving from a second direction.
+>
+> **And the honest gap, named.** The gas maximum *grows with `B`* at small `q` (44 at `B = 8`), so
+> *"the membrane is a constant"* is **not** established — every available `q ≥ 3` exhaustive cell
+> has `B ≤ 16`. The experiment that would settle it is `q ≥ 3` at larger `B` (`n = 128, q = 3,
+> t = 4`, `B = 32`), which is the same direction as R12's open Frenkel puzzle. Cheap, named, not
+> yet run.
+
+### R71.2 Duty (2): the DOS is Gaussian-equatorial and its constant is `8√π`
+
+The anchored ladder is `C(B−1,j)`; its DOS in `j` is binomial hence Gaussian, and the
+normalisation is total/max:
+
+```text
+   B          8        16        32        64       128       256
+   2^{B-1}/C(B-1,mid)  3.6571  5.0922  7.1454  10.0658  14.2074  20.0726
+   sqrt(pi B/2)        3.5449  5.0133  7.0898  10.0265  14.1796  20.0530
+   sqrt(2 pi B)        7.0898 10.0265 14.1796  20.0530  28.3593  40.1061
+   the sliver (exact rational at B = 128)                 28.4147
+```
+
+> **`[CORRECTED by exactly 2]` The pre-horizon DOS normalisation is `√(πB/2) = 8√π = 14.1796` at
+> `B = 128`; the draft's `√(2πB) = 16√π` is the **sliver**, which is `2^{B+1}/C(B,B/2)` — a
+> **margin**, not a density normalisation (R68.7 placed it as the margin of `C(128,64)` under
+> `2^{128}`). Exactly: `2^{127}/C(127,63) = 14.2074 = sliver/2` and `2^{129}/C(128,64) = 28.4147 =
+> sliver`. **What survives is the shape and the family:** the DOS *is* the binomial equator, its
+> constant *is* in the sliver family, and — inheriting the ultrametricity self-correction — this is
+> a **cube** equator, not a sphere one, which is exactly the provenance the corpus already banked
+> for `16√π` ("the concentration constant of the 128-CUBE equator, NOT a sphere constant"). So the
+> geometry is consistent and the factor is now fixed.
+
+### R71.3 Duty (3): the `l = 12` defect is `q`-indexed, hence not pre-horizon
+
+`M(l) = #{r ≤ q : v₂(r) = l}` depends on `q` **alone** — verified at `q = 4096, 4095, 2048, 100`.
+
+> **`[KILLED as decorative]` The horizon is a **capacity** surface in fibre size (`t`, `m`, `Λ`);
+> `M(l)` does not move with `t`, `m` or `Λ`. **A signature that is constant along the capacity
+> direction cannot be a *pre*-horizon signature** — it is present at every occupancy, including the
+> empty configuration. What the `l = 12` half-occupancy *is*, unchanged: an exact band-window
+> rounding fact with an arithmetic cause, exactly as R42.2 recorded it. **A3's prediction stands
+> and is a prediction about `q`, not about saturation** — that scope must now be carried.
+
+### R71.4 Duty (4): the anomaly list, with coordinates and a null — and it does not clear it
+
+The checkpoint's `predicted_lambda_max` omits the `+1`, so *"`Λ_max` > predicted"* is universal and
+vacuous (20/20). Using the substantive criterion — the argmax fibre is **not** block-confined:
+
+```text
+   cell        q   t     p     lam  ties   sp   conf    spor.frac   excess
+   v5_q2_t4    2   4    97      10    64   62   False     0.9993     +147.16
+   v5_q4_t8    4   8    97       4   209    2   False     0.9999     -262.44
+   v6_q2_t4    2   4   193      32    64  800   False     1.0000    +7078.51
+   v6_q2_t4    2   4   257      20    64  310   False     0.9999    -9399.15
+   4 anomalous of 20 records, at q = 2, 4, 2, 2
+```
+
+> **`[NOT SUPPORTED]` Permutation null over all records (20 000 draws): mean `q` among anomalous
+> `2.5000` vs `2.9000` overall, one-sided `p = 0.4044`; on the Frenkel coordinate `q/t`, `0.5000`
+> vs `0.6000`, `p = 0.1052`. **Neither clears 0.05.** The draft's *"criticality shows in the census
+> exactly where it should"* is **not established by the data it cites** — the anomalies do sit at
+> small `q` by eye, but with 20 records that is what the null produces two times in five. The
+> 209-way tie and the 800-sporadic argmax are real objects with coordinates (now tabulated); their
+> *clustering* is not a measurement yet. Recorded as a designed test: it needs the v7 tail to have
+> any power.
+
+### R71.5 The round's real result: A1 is falsified, and the census could not have seen it
+
+> **`[REFUTED — A1 as stated]` A full `μ_D`-coset has `Σ_{x∈coset}g^{rx} = 0` for every `r < D`,
+> hence for every band row `r ≤ q < D`. **So every union of `j = t/D` blocks lies in the
+> zero-syndrome fibre**, giving it at least `C(B,j)` members, while A1 predicts
+> `C(B−1,j)+1`, and
+>
+> ```text
+>       C(B,j) − (C(B−1,j)+1) = C(B−1,j−1) − 1 ≥ B − 2 > 0        for every j ≥ 2, B ≥ 3.
+> ```
+>
+> **This is a char-0 count: it needs no prime, no census and no estimate.** Measured confirmation,
+> 16/16 exact across `n = 16, 32, 64`: the blocked count is `C(B,⌊t/D⌋)` when `D ∣ t` and **the
+> blocked branch is empty when `D ∤ t`** (e.g. `n=16,q=1,t=4`: `28 = C(8,2)` against A1's `22`, at
+> every prime `97..65537`; `n=16,q=3,t=8`: `6 = C(4,2)` against A1's `4`).
+>
+> **And here is why twenty-six cells did not catch it: every censused cell has `t/D = 1` exactly**
+> (all 19 checkpoint cells listed in the script), and `C(B−1,1)+1 = B = C(B,1)` — the two formulas
+> coincide precisely on the sampled slice. **The census's 26/26 is degenerate in a hidden
+> parameter.** That is the methodological finding, and it is worth more than the formula: *a
+> prediction validated only where two candidate laws agree has not been validated.*
+>
+> **Scope at the prize, stated carefully.** `t/D = 520192/8192 = 63.5` is **not** an integer, so the
+> blocked branch is empty at the prize and A1's formula does not apply there at all; the governing
+> count is the coset-exchange formula `C(t+u,t) ≤ C(128,64)` (note §9.2, R68.7), whose margin under
+> `2^{128}` is **`3.8286` bits `= log₂(8√π)`** — **not** the `4.8257 = log₂(16√π)` that A1's branch
+> count implies. **§R71.2 reached the same factor 2 independently, from the DOS side.** Two routes,
+> one correction: *the prize's margin is `8√π`, and `16√π` has been counting one branch too many.*
+
+### R71.6 The EOS/TOV docket
+
+**(1) Monotonicity — verified, light.** `log₂C(B−1,⌊t/D⌋)` at the prize: `524254, 262122, 131056,
+65523, 32757, 16374, 8183` for `D = 2..128` — monotone decreasing, so *"the limit falls with
+constituent size"* has the claimed inverse shape. `[VERIFIED]`
+
+**(2) The exact mapping — bankable, with one name corrected.**
+
+```text
+   annealed_disjoint / annealed_loose  =  C(n−t,t)/C(n,t)     EXACT, 4/4 census cells
+      v5_q1_t2  435/496      v5_q2_t4  4095/7192
+      v6_q1_t2  1891/2016    v6_q2_t4  162545/211792
+```
+
+> **`[EXACT]` The census's two estimator columns **are** the two classical equations of state:
+> `annealed_loose` is the ideal gas (no exclusion) and `annealed_disjoint` is the hard-core gas,
+> with the excluded-volume factor exactly `C(n−t,t)/C(n,t)` — the second particle sees a reduced
+> volume `n−t`, which is precisely the `b`-term's structure. **Correction: it is not Van der Waals.**
+> VdW is `b` **plus** an attractive `a/V²`, and this model has no attraction, so `a = 0`; the
+> classical object with `a = 0` is the **Tonks gas** (1-d hard rods). Calling it VdW imports a term
+> the model denies. `[keep as Tonks / hard-core; VdW rejected]`
+
+**(3) The Frenkel line as the `F = 0` isobar.** With `F := q·log p − S`, `A < 1 ⟺ F > 0`, so
+A5/R35's `sporadic_frac = 0 ⟺ A < 1` is exactly a free-energy sign condition. `[VOCAB, exact
+rename — keep as the model's EOS statement, claim nothing new]`
+
+**(4) `w = −1` for the capacity term; QCD deconfinement vs freeze-out.** `[KILLED]` — no
+quantifier, no measurement, no consequence in the census; the same genre R63/R66 already ruled on.
+
+### R71.7 What changed
+
+```text
+   ADDED  [REFUTED] A1 (Lambda_max = C(B-1, floor(t/D)) + 1) is FALSE at every instance
+                  with D | t and t/D >= 2, by a char-0 count: every union of j = t/D blocks
+                  has zero syndrome, so the zero fibre has >= C(B,j) members and
+                  C(B,j) - (C(B-1,j)+1) = C(B-1,j-1) - 1 >= B - 2.  Repair: C(B, floor(t/D)),
+                  with the blocked branch EMPTY when D does not divide t -- 16/16 exact,
+                  n = 16..64, primes to 65537
+   ADDED  [METHOD] and the census's 26/26 COULD NOT HAVE SEEN IT: every censused cell has
+                  t/D = 1 exactly, where C(B-1,1)+1 = B = C(B,1).  A prediction validated
+                  only where two candidate laws agree has not been validated -- carry this
+   ADDED  [EXACT] scope at the prize: t/D = 63.5 is not an integer, so A1's formula does not
+                  apply there; the governing count is C(t+u,t) <= C(128,64), margin 3.8286
+                  bits = log2(8 sqrt pi), NOT 4.8257 = log2(16 sqrt pi)
+   ADDED  CORRECTED the equatorial DOS normalisation is sqrt(pi B/2) = 8 sqrt(pi) = 14.1796,
+                  HALF the sliver -- a density normalisation is not a margin.  SAME factor 2
+                  as the A1 correction, reached independently.  The equator is a CUBE
+                  equator (inheriting the ultrametricity self-correction), which is the
+                  provenance already banked for 16 sqrt(pi)
+   ADDED  QUANTIFIED the MEMBRANE: at q >= 3, max gas fibre 13 and max blocked 16 over 11
+                  exhaustive cells, so Lambda >= 14 ==> all-blocked; at q <= 2 there is NO
+                  membrane (gas 44 > blocked 0 at n=16,q=1,t=4).  "Capacity forces order" is
+                  FALSE about capacity and TRUE about fibre size.  B-dependence is the named
+                  gap; the deciding experiment is (n=128, q=3, t=4)
+   ADDED  MEASURED the prime sweep confirms R12(b): the (32,3,6) gas maximum falls 13 -> 7
+                  at p >= 193 and the (32,2,4) excess 10 -> 5, so both are accidental low-p
+                  gas, not structure
+   ADDED  KILLED  the l = 12 half-occupancy as a pre-horizon signature: M(l) is a function
+                  of q ALONE and the horizon is a capacity surface, so it is constant along
+                  the capacity direction.  A3 stands as a statement about q, not saturation
+   ADDED  NOT SUPPORTED the criticality-clustering signature: 4 anomalous of 20 records at
+                  q = 2,2,2,4, permutation p = 0.4044 in q and 0.1052 in q/t -- neither
+                  clears 0.05.  Coordinates now tabulated; the claim needs the v7 tail
+   ADDED  [EXACT] EOS: annealed_disj/annealed_loose = C(n-t,t)/C(n,t) exactly (4/4), so the
+                  two estimator columns ARE ideal gas / hard-core gas -- but the name is the
+                  TONKS gas, not Van der Waals (a = 0: the model has no attraction)
+   ADDED  [VOCAB] the Frenkel line is the F = 0 isobar with F = q log p - S; exact rename
+   ADDED  KILLED  w = -1 for the capacity term; QCD deconfinement vs freeze-out
+   ADDED  VERIFIED (light) C(B-1, t/D) is monotone decreasing in D at the prize and at two
+                  smaller regimes -- the TOV/Chandrasekhar inverse shape is real
+```
+
+**The finding, in one sentence.** Adjudicating the pre-horizon assembly leaves two signatures
+standing with corrections and two on the floor — the membrane is real but is a **fibre-size**
+threshold with quantifier `(q ≥ 3) ∧ (Λ ≥ 14)` and an honestly named `B`-gap (at `q ≤ 2` the gas
+branch is on top and there is no membrane at all); the equatorial DOS is real but its constant is
+`8√π`, half the sliver, because a density normalisation is not a margin; the `l = 12` half-occupancy
+**cannot** be a pre-horizon signature because `M(l)` is a function of `q` alone and so is constant
+along the very direction the horizon lives in; and the criticality-clustering claim fails its own
+permutation null (`p = 0.40` in `q`, `0.11` in `q/t`) — **but the round's real result is elsewhere**:
+the program's flagship census prediction `A1` is **false as stated**, refuted not by a measurement
+but by a one-line characteristic-zero count (every union of `t/D` blocks has zero syndrome, so the
+blocked fibre has `C(B,⌊t/D⌋)` members, exceeding `C(B−1,⌊t/D⌋)+1` by `C(B−1,⌊t/D⌋−1) − 1 ≥ B−2`
+whenever `t/D ≥ 2`), verified `16/16` across three domain sizes and every prime to `65537`, **and
+invisible to the census because all twenty-six validating cells sit at `t/D = 1`, the one slice
+where the wrong law and the right law agree** — a degeneracy worth more than the formula it hides,
+since it also fixes the prize's own margin at `3.8286 = log₂(8√π)` bits rather than `4.8257`, the
+same factor 2 the DOS correction found from the other side.
