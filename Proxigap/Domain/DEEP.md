@@ -4658,3 +4658,49 @@ the theorem that the capacity cannot be exceeded (no overfill, no
 glass, no impostor horizon). Ultrametric everywhere; special at the
 equator; censored at the top — with the archimedean constant sitting
 precisely on the boundary between the tree and its shadow.
+
+---
+
+## How do we know the crystal is ultrametric? Three layers, three statuses — and a self-correction (2026-07-30, orchestrator; corrects the "Parisi pre-installed" claim two sections up)
+
+**Layer 1 — the DOMAIN: ultrametric by axiom, and in fact ultrametricity
+⟺ the chain condition. [THEOREM, definitional]** A subgroup chain
+induces an ultrametric (balls = cosets, nested or disjoint), and the
+subgroup lattice of ℤ/n is a CHAIN exactly when n is a prime power. So
+the domain's ultrametricity is not discovered — it is equivalent to
+axiom A1: **the chain condition IS ultrametricity.** We "know" it the
+way one knows an axiom; the census's role is confirming the
+consequences, not the metric.
+
+**Layer 2 — derived structures inherit it. [THEOREMS]** The radial/
+temporal structure (cones, no common past — R52), the tower metric,
+and the Hausdorff metric on configuration space (Hausdorff over an
+ultrametric space is ultrametric) are all inherited.
+
+**Layer 3 — the RSB-relevant claim, CORRECTED: within-fibre geometry
+is NOT ultrametric — it is the 128-cube.** My "Parisi ultrametricity
+is pre-installed" conflated radial with lateral geometry. Anchored
+fibre members are block unions from one partition; their overlap
+metric is symmetric-difference on B-bit strings — a HAMMING metric,
+the hypercube, NOT ultrametric. (The corpus already knew: 16√π is
+banked as the concentration constant of the 128-CUBE equator, "NOT a
+sphere constant".) So the honest geometry is: **ultrametric RADIALLY
+(across scales), Hamming LATERALLY (within a fibre).** Whether the
+WEIGHTS on the cube organize ultrametrically — the actual content of
+Parisi RSB — is exactly as open here as in physics (where it took
+Panchenko's theorem to settle SK), and it is TESTABLE ON EXISTING
+CENSUS DATA: take an exhaustive cell's fibre members, compute pairwise
+overlaps, test the strong triangle inequality on the induced
+distances against the null. Registered as the overlap-ultrametricity
+test (cheap; small-n cells suffice). What survives of the black-hole
+section's claim: the tree the weights WOULD organize into radially is
+there by axiom; whether they do is the open, measurable question —
+and the census's replica-symmetric reading (concentration) suggests
+they DON'T need to: no RSB, no lateral tree required.
+
+One line: *we know the substrate is ultrametric because that is what
+the chain axiom says; we know time inherits it by theorem; and the
+claim that STATES organize ultrametrically was my overreach — the
+fibres are cubes, not trees, and whether their weights ever go
+Parisi is a measurable open question the data currently answers
+"no need."*
