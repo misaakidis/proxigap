@@ -1376,3 +1376,35 @@ empirical test: the route is circular regardless of #139's outcome.
 Prediction: `count/E[count] → 0` near elimination at larger `n`
 (condensation confirmed), consistent with harith being possible and the
 annealed loose, proving neither. Status: OPEN (gated to builder/laptop).
+
+## Status appends (post-R86 — the large-deviations rate function)
+
+**The rate function is the CORRECT FRAME for harith, and it RELOCATES
+(does not escape).** Unlike R85's second moment (a concentration tool),
+the rate function is built for condensation: **harith = `I(0) > 0`** (the
+atom at `N = 0` with `E[N] ≫ 1`). This is the honest name for what a
+proof computes. But duty 2 closes negative: the R79 matched-`γ` family is
+a **deterministic** sequence, not a probability ensemble, and the rate
+function requires a measure — so over it the object is a deterministic
+growth-rate gap `J = lim(1/λ)(log E[N] − log N)`, whose positivity is
+harith and whose sign **#139 measures** (`count/E → 0`). Computing `J` is
+computing the true count's growth rate = R44's exact global evaluation —
+**relocation, not escape**.
+
+**R85's fixed point CONFIRMED from the large-deviations side.** The rate
+function inherits R85's ensemble problem verbatim (`I` = Legendre of
+`log E[e^{θN}]`, needs the measure); the three ensembles are the circular
+pseudorandom one, the annealed random-`p` one, and the deterministic R79
+one. **The correct condensation tool still hits the ensemble wall** —
+mode 12 is the fixed point of large-deviations attacks too. **Prediction:
+no rate-function / large-deviations argument will prove harith without an
+input from outside the ensemble** (exact global evaluation, R44). Status:
+OPEN (negative form), reinforcing R85.
+
+**#139, now doubly interpreted.** `count/E[count] → 0` is (a) the
+condensation signal (R85) and (b) deterministic-rate-gap positivity
+`J > 0` = the analogue of `I(0) > 0` (R86). It measures the target
+directly but proves nothing without the ensemble transfer. The
+parallel-axis theorem `E[N²] = Var + E[N]²` confirms condensation is
+variance-dominated (the rate function is non-quadratic, `I(0) > 0` atom,
+not Gaussian) — `[VOCAB]`, no handle.

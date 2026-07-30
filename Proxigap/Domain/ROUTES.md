@@ -19454,3 +19454,165 @@ second-moment attack** — the precise place where the machinery for proving con
 concentration as input, which is R74's natural-proofs barrier and R80's proof-compression demand seen
 from the counting side, and which says the missing input must come from **outside** the ensemble (the
 exact global evaluation R44 named), a thing the product formula can price per-term but cannot sum.
+
+---
+
+## R86 (task #142) — the large-deviations rate function [STUB, in progress]: the tool R85 did NOT kill, and the decisive fork — is the R79 matched-γ family the honest third ensemble? (2026-07-30)
+
+*Continuation of R85 (which killed second-moment CONCENTRATION because harith is CONDENSATION: an
+atom at N=0 with E[N] >> 1). The rate function I(x) = Legendre transform of the log-generating
+function is built FOR condensation and R85 did not touch it. DUTY 2 (the fork, mine because I found
+the ensemble problem): the quenched I(0) needs an N -> infinity ensemble; is the R79 matched-gamma
+scaling family (n -> infinity at fixed gamma) the honest third ensemble, non-annealed and
+non-circular? If yes: large deviations is the correct frame and #139 (count/E over that family) IS
+the rate-function measurement (count/E -> 0 = rate-function positivity). If no: relocation to
+exact-evaluation (correct frame, same wall). Decide escape / relocation / correct-frame-only, priced
+by the frame not bits. Duty 4: the parallel-axis theorem E[N^2] = Var + E[N]^2 as a generating-
+function reframe. Verdict below.*
+
+### R86.0 Verdict — CORRECT FRAME + RELOCATION (not an escape): the rate function is the honest name for the target, and it relocates R85's wall to exact evaluation
+
+```text
+  duty / item                        tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  is the rate function the right      YES           unlike R85's second moment (a
+   tool? (it survived R85)                          CONCENTRATION tool, wrong regime), the
+                                                    rate function is built FOR condensation:
+                                                    I(0) > 0 is exactly the atom at N=0 with
+                                                    E[N] >> 1.  R85 did not kill it, and it
+                                                    is the correct frame
+  duty 2 (the fork): is the R79        NO -- NOT A   the R79 family {(n, q=gamma n, p) :
+   matched-gamma family the honest    PROBABILITY   n -> inf} is ONE DETERMINISTIC instance
+   third ensemble?                    ENSEMBLE      per n, no randomness.  The rate function
+                                                    REQUIRES a probability measure (verbatim,
+                                                    Cramer/Gartner-Ellis) -- "no discussion
+                                                    of deterministic sequences".  So there
+                                                    is NO classical rate function over it
+  what IS well-defined over it         [EXACT]       a DETERMINISTIC growth-rate gap
+                                                    J = lim (1/lambda_n)(log E[N] - log N),
+                                                    the annealed rate minus the true rate.
+                                                    harith <=> J > 0 <=> count/E -> 0
+                                                    (condensation) <=> #139's measurement
+  escape / relocation / correct-       RELOCATION    NOT an escape: computing J = computing
+   frame-only?                        + CORRECT     the true count's growth rate = the problem
+                                      FRAME         = R44's exact global evaluation.  It IS
+                                                    the correct frame (the honest name for
+                                                    what a proof computes) and it relocates
+                                                    the wall to exact evaluation, the same
+                                                    wall R44/R85 named
+  the other two ensembles              CIRCULAR /    pseudorandom configs: circular (R85);
+                                       ANNEALED      random p: the blocked averaging direction
+                                                    (avg_over_p), annealed/no clean n->inf LDP
+  does it escape R85's ensemble         NO            the rate function inherits R85's ensemble
+   problem?                                          problem EXACTLY: I(x) = Legendre of
+                                                    log E[e^{theta N}], which needs the
+                                                    measure.  The correct condensation tool
+                                                    STILL hits the ensemble wall -- R85's
+                                                    FIXED POINT confirmed from the LD side
+  duty 4 (parallel-axis theorem)       [VOCAB]       E[N^2] = Var + E[N]^2 (moment of inertia
+                                                    = centroid + parallel-axis shift):
+                                                    condensation <=> Var >> E[N]^2 <=> the
+                                                    count's "moment of inertia" is variance-
+                                                    dominated.  Restates condensation; confirms
+                                                    the rate function is NON-QUADRATIC
+                                                    (quadratic I = Gaussian = concentration;
+                                                    condensation = I(0) > 0 atom).  No handle
+```
+
+### R86.1 The rate function is the correct tool — and the R79 family is not a probability ensemble
+
+Source, verbatim (rate function / Cramér): the theory is defined for *"a family of probability
+measures `(μ_δ)`"* with *"`limsup δ log μ_δ(F) ≤ −inf_F I`"*, `I` the Legendre–Fenchel transform of
+the cumulant generating function of *"a sequence of i.i.d. random variables"*; *"there is no
+discussion of deterministic sequences."*
+
+> **`[YES, then NO]` The rate function is the **right** tool for R85's regime — `I(0) > 0` is exactly
+> the large-deviation cost of the atom at `N = 0` when `E[N] ≫ 1`, i.e. the condensation R85
+> identified — so R85 correctly left it standing. **But the fork closes negative: the R79 matched-`γ`
+> family is a deterministic sequence of instances (one `(n, q, p)` per `n`, no randomness), not a
+> family of probability measures, so it supports no classical rate function.** The tool built for the
+> right regime has no ensemble to run on.
+
+### R86.2 The deterministic analogue, and why it is a relocation
+
+> **`[EXACT — RELOCATION]` What the R79 family *does* support is a **deterministic growth-rate gap**:
+>
+> ```text
+>    J  :=  lim_{n->inf} (1/lambda_n) ( log E[N](n)  -  log N(n) )
+> ```
+>
+> the annealed exponential rate minus the true one. `harith ⟺ J > 0 ⟺ count/E → 0` (the annealed
+> overcounts), and **#139 measures exactly `sign(J)`** — `count/E → 0` is deterministic-rate-gap
+> positivity, the honest analogue of `I(0) > 0`. Grounding (n=32, q=2, t=4): the gap is `~0`
+> away from the threshold (first moment tight, R84) and `+∞` at the threshold (`N = 0` while
+> `E[N] = 73`), i.e. condensation, non-annealed. **But `J` is a *deterministic* quantity: computing it
+> is computing `lim (1/λ_n) log N(n)`, the true count's growth rate — which is the problem itself,
+> i.e. R44's exact global evaluation.** So large deviations is **not an escape**: it is the **correct
+> frame** (the rate function is the honest name for what a proof computes — the condensation rate) and
+> it **relocates** the wall to exact evaluation, the same wall R44 named and R85 hit.
+
+### R86.3 It does not escape R85's ensemble problem — the fixed point, confirmed from the LD side
+
+> **`[NO ESCAPE]` The rate function inherits R85's ensemble problem verbatim: `I(x)` is the Legendre
+> transform of `log E[e^{θN}]`, which needs the probability measure. The three ensembles are exactly
+> R85's: pseudorandom configs (**circular**), random `p` (the blocked `avg_over_p` averaging,
+> **annealed** and with no clean `n → ∞` LDP scaling), and the R79 family (**deterministic**, no
+> measure). **The correct condensation tool still hits the ensemble wall** — which *confirms* R85's
+> finding that **mode 12 is the fixed point**, now from the large-deviations side: even the tool built
+> for condensation cannot be run without the pseudorandom ensemble whose validity is the conclusion.
+> The improvement over R85 is one of *frame*, not of *reach*: R85 killed the wrong tool
+> (concentration); R86 identifies the right tool (the rate function), shows it is the honest name for
+> the target, connects it to #139 — and shows it relocates rather than escapes.
+
+### R86.4 Duty 4 — the parallel-axis theorem is condensation restated
+
+> **`[VOCAB]` `E[N²] = Var(N) + E[N]²` is the moment-of-inertia / parallel-axis decomposition
+> (`I_origin = I_centroid + M·d²`). Condensation (`E[N²] ≫ E[N]²`) `⟺ Var ≫ E[N]²` `⟺` the count
+> distribution's "moment of inertia" is **variance-dominated**. This **restates** condensation and
+> adds no computational handle, but it does confirm one structural fact: **the rate function is
+> non-quadratic** — a quadratic `I` near the mean is Gaussian fluctuations, i.e. *concentration*
+> (R85's killed regime); condensation is the non-quadratic `I(0) > 0` atom. The moment-of-inertia
+> reframe is the variance-vs-mean-shift bookkeeping of that same fact.
+
+### R86.5 What changed
+
+```text
+   ADDED  [YES] the rate function is the CORRECT tool for harith's regime (condensation):
+                I(0) > 0 is the atom at N=0 with E[N] >> 1.  R85 killed the second moment
+                (concentration, wrong regime) but not this -- R86 confirms it is the right frame
+   ADDED  NO   duty 2: the R79 matched-gamma family is NOT a probability ensemble (one
+                deterministic instance per n, no randomness), and the rate function REQUIRES a
+                probability measure (verbatim).  So there is no classical rate function over it
+   ADDED  [EXACT] the honest analogue is the DETERMINISTIC growth-rate gap J = lim (1/lambda)(
+                log E[N] - log N); harith <=> J > 0 <=> count/E -> 0 <=> #139.  Grounded: gap ~0
+                off threshold (first moment tight), +inf at N=0 (condensation)
+   ADDED  RELOCATION not an escape: computing J = computing the true count's growth rate = the
+                problem = R44's exact global evaluation.  Correct FRAME, same wall
+   ADDED  NO ESCAPE the rate function inherits R85's ensemble problem exactly (I = Legendre of
+                log E[e^{theta N}], needs the measure); the three ensembles are pseudorandom
+                (circular), random-p (annealed/blocked), R79 (deterministic).  R85's FIXED POINT
+                confirmed from the LD side: the correct condensation tool still hits the wall
+   ADDED  [VOCAB] duty 4: parallel-axis E[N^2] = Var + E[N]^2 = condensation restated (variance-
+                dominated moment of inertia); confirms the rate function is NON-QUADRATIC
+                (quadratic = concentration; condensation = I(0) > 0 atom).  No handle
+   BIT-GAIN     0.0000; the value is the correct FRAME (the rate function is the honest name for
+                what a proof computes) and the honest verdict that it relocates, not escapes
+```
+
+**The finding, in one sentence.** The large-deviations rate function is the tool R85 left standing
+because it is built for exactly the condensation regime R85 proved harith lives in (`I(0) > 0` is the
+atom at `N = 0` with `E[N] ≫ 1`), and it is the **correct frame** — the honest name for what a proof
+computes — but the decisive fork closes negative: the R79 matched-`γ` family is a **deterministic**
+sequence of instances, not a family of probability measures, and the rate function *requires* a
+probability measure, so over the one non-circular family available it degenerates to a **deterministic
+growth-rate gap** `J = lim(1/λ)(log E[N] − log N)` whose positivity is `harith` and whose sign #139
+measures directly (`count/E → 0`), but computing which **is** computing the true count's growth rate,
+i.e. R44's exact global evaluation — so large deviations is a **relocation, not an escape**: it
+inherits R85's ensemble problem verbatim (the other two ensembles are the circular pseudorandom one
+and the annealed random-`p` one), which **confirms R85's fixed point from the large-deviations side**
+— even the tool purpose-built for condensation cannot be run without the pseudorandom ensemble whose
+validity is the conclusion — while the parallel-axis theorem `E[N²] = Var + E[N]²` is condensation
+restated as a variance-dominated moment of inertia, confirming only that the rate function is
+non-quadratic (`I(0) > 0` atom, not Gaussian concentration) and adding no handle; the net gain is the
+correct frame and the clean statement that harith is `I(0) > 0`, measured by #139, provable only by an
+input from outside the ensemble.
