@@ -260,6 +260,58 @@ H1. **Floquet time-crystal subharmonics on chain platforms.** In driven
     A(3/8)/A(1/8) = 1/3 are the theory's non-trivial, unattempted
     signature. The designed self-falsifier (P3: the arXiv:1910.07539
     protocol ported to hardware at α ≳ 2) is specified in the note.
+    **STATUS APPEND (2026-07-30) → H1′ CONFIRMED AT k = 2, BY MEASUREMENT.**
+    The #113 re-analysis target was run: exact statevector simulation of
+    arXiv:2309.11560's Eq. (1) model, N = 4…12 qubits, 400 Floquet
+    periods, R = 36 (and 220) disorder realisations, spectra averaged.
+    See notes/reanalysis_2309_11560.md; code experiments/dtc_z4_reanalysis.py
+    (seeded). Result: the spectral support COLLAPSES onto the dyadic
+    ladder with system size — strongest non-dyadic peak falls from 100%
+    of the main peak at N = 4,6 to **0.56% at N = 12**, where ν = 1/4
+    sits at exactly 0.25000 (z = 4705) and EVERY preregistered forbidden
+    frequency (1/3, 1/6, 1/5, 2/5, 1/7, 2/7, 3/7, 1/9, 1/12, 5/12, 1/10,
+    1/14, and the over-rungs 1/8, 3/8, 1/16, 3/16) is ABSENT (max
+    z = 2.2 < 3σ). The preregistered falsifier — a forbidden peak that
+    clears 5σ AND grows with N — does not occur (21.9 → 9.3 → 11.3 → 3.6
+    → 2.2). The 1/4 peak is pinned within one bin across a 6% drive
+    detuning and melts by 14% WITHOUT opening any odd-denominator
+    channel (max forbidden z ≤ 3.3 anywhere in the sweep). Controls
+    behave: the thermal point has NO 1/4 peak and a forest of
+    incommensurate peaks; the J = 0 point (stabilizer off) locks at
+    ν = 0.225, non-dyadic.
+    **THREE CORRECTIONS THIS ROUND, all against our own claims:**
+    (i) the odd-harmonic ratio A(3/4)/A(1/4) = 1/3 asserted in the design
+    note is WRONG — it is identically 1 for any real signal
+    (|F(1−ν)| = |F(ν)|), measured 1.000000000000. Corrected law:
+    A(m/2^l)/A(1/2^l) = sin(π/2^l)/sin(mπ/2^l), so the first testable
+    rung ratio is k = 3's A(3/8)/A(1/8) = √2 − 1 = 0.414214, and there is
+    NO ratio test at k = 2.
+    (ii) arXiv:2309.11560's cycle is the 2-bit GRAY code, not a binary
+    counter, so it carries ZERO weight at ν = 1/2 (measured
+    allowed-but-empty everywhere): a Gray drive realises only the TOP
+    rung. The ladder-completeness claim C1 is therefore untestable on any
+    existing platform, and P8 must be a binary RIPPLE counter.
+    (iii) the preregistered global-z statistic misfires on spectra with
+    one dominant peak (σ_bg collapses); local PROMINENCE is the correct
+    primary statistic and is what cleanly separates locked peaks
+    (prominence 3 → 426) from broadband shoulders (16.9 → 1.47 ≈ 1).
+    **ENTANGLEMENT UNIFICATION (DEEP's proposal that H1′'s mechanism list
+    collapses to area-law dynamics): REFUTED.** The J = 0 control has
+    half-chain entropy identically 0.0000 for 400 periods — a product
+    state, the strictest area law — and is the LEAST dyadic run in the
+    campaign; meanwhile the runs that DO confine are extensively
+    entangled (S/S_max ≈ 0.40–0.50, S growing with the cut). Area law is
+    neither sufficient nor necessary; confinement tracks J ≠ 0, system
+    size, and disorder averaging instead. H1′'s three mechanism
+    conditions stay independent. α* bracket from the fetched long-range
+    MBL literature: **UNSETTLED, α* ∈ [1.16, 2]** — Burin's dimensional
+    constraint α ≤ 2d and the Jan-2026 avalanche FSS (arXiv:2601.13485)
+    both give exactly 2 in 1d, matching H1′'s clause, but ED numerics
+    give 1.16 ± 0.17 and Pizzi's own exemption closes near 1.2–1.5. The
+    coincidence is recorded as a PREDICTION for protocol P3 to test, not
+    as an upgrade. Remaining exposure of H1′ is entirely at k = 3: the
+    8T rung, the simultaneous tower, and the 0.414214 ratio — untouched
+    by any published experiment or simulation.
 
 H2. **Exact integer Landauer cost in 2^k registers.** Erasing an n-bit
     chain register at the model's temperature costs EXACTLY q = n/log₂p

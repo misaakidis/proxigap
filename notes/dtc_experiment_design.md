@@ -387,6 +387,17 @@ run**.
 
 ### 5.3 The quantitative signature (this is the preregistered prediction)
 
+> **CORRECTION APPENDED 2026-07-30 (task #114) — the amplitude ratios in this subsection are
+> WRONG and are superseded by notes/reanalysis_2309_11560.md §5.6.** The continuous-time
+> square-wave harmonics 1, 1/3, 1/5 do not survive stroboscopic sampling: the 3rd harmonic of a
+> period-2^l wave aliases onto the conjugate of the fundamental, so A(3/4)/A(1/4) is
+> **identically 1** for any real signal (measured 1.000000000000). The correct law is
+> **A(m/2^l)/A(1/2^l) = sin(π/2^l)/sin(mπ/2^l)** — giving **√2 − 1 = 0.414214** for the k = 3
+> rung, and **no ratio test at all at k = 2**. The table below is retained unedited as the record
+> of the error; read the corrected numbers in the re-analysis note. Also corrected there: this
+> subsection's protocol must be a binary RIPPLE counter, not a Gray counter — a Gray cycle
+> carries zero weight at ν = 1/2 and realises only the top rung.
+
 Leg j's ideal stroboscopic signal is a ±1 square wave of period P_j = 2^j. Its spectrum is supported
 on the **odd** multiples of 1/2^j with amplitudes 4/(π m) `[DERIV]`:
 
@@ -405,7 +416,9 @@ any of them:
 
 - **C1 (ladder completeness).** All of {1/2, 1/4, 1/8} appear at 5σ in a single P8 run, on legs
   1, 2, 3 respectively, with cross-leg leakage below 3σ (leg 3 must **not** carry a strong 1/2).
-- **C2 (odd-harmonic amplitudes).** The measured ratio A(3/8)/A(1/8) = 1/3 ± 0.07 and
+- **C2 (odd-harmonic amplitudes).** [CORRECTED 2026-07-30: A(3/8)/A(1/8) = 0.414214 ± 0.07;
+  A(3/4)/A(1/4) is identically 1 and is not a test. See notes/reanalysis_2309_11560.md §5.6.]
+  The measured ratio A(3/8)/A(1/8) = 1/3 ± 0.07 and
   A(3/4)/A(1/4) = 1/3 ± 0.07. Deviation from 1/3 is a *calibrated* rigidity measure: it grows as
   the counter's cycle becomes imperfect, and it is a far more sensitive probe of ladder integrity
   than peak height (which decoherence also suppresses).
@@ -432,6 +445,8 @@ the discriminating design rather than a variation on it.
    naming arXiv:1910.07539 as the falsifier and H1′ as the repair. Done in this round.
 2. **First action is free:** re-analyse S7's Fig. 4b full-range spectra (or re-run its 12-qubit ED)
    for the absence of odd-denominator peaks. That is a laptop afternoon and it decides H1′ at k = 2.
+   **DONE 2026-07-30 (task #114): H1′ CONFIRMED at k = 2. See notes/reanalysis_2309_11560.md
+   and experiments/dtc_z4_reanalysis.py.**
 3. **The distinctive measurement is P8** (§5.2), and its distinctive number is the odd-harmonic ratio
    1/3 (§5.3, C2), not the existence of a subharmonic.
 4. **The self-falsifier P3 must be run in the same campaign**, or the campaign is confirmation-seeking.
