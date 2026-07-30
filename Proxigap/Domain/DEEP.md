@@ -6331,3 +6331,97 @@ non-cancellation, ultrametric sink, condensation capacity) and the
 sliver is the equator (generic cancellation, Gaussian bulk); the
 geometry is prime-free and the prime is an occupancy pattern on it —
 harith asks whether any prime under 2^256 can over-fill the pole.
+
+---
+
+## Brainstorm: the positivity skeleton — irreducibility, Shannon number, no-hair, and the Bochner escape (2026-07-30)
+
+*Orchestrator round, continuing after R87/holographic-QEC/static-functor.
+Connecting the newest layers; kill-tests flagged; adjudication = R94.*
+
+**1. ALL FIVE COSTUMES ARE ONE SHAPE: positivity degenerating at a cone
+boundary — and the skeleton underneath is REACHABILITY.** Second moment
+(variance structure), I(0) (rate function at the simplex boundary),
+L = tanh(Δ/4) (Hilbert metric on the cone), Δ < ∞ (strict positivity),
+ADH's g-invertibility (support of a PSD operator): every costume is a
+positive object losing strictness at a boundary. The classical theory
+of "positivity forced strictly inside" is PERRON–FROBENIUS, and its
+failure mode is REDUCIBILITY — an invariant face, detected by the
+directed graph of nonzero entries failing strong connectivity. So
+harith = irreducibility/primitivity of the transfer operator — a
+REACHABILITY statement on the coupling graph. This closes a loop we
+already own: R83 called harith the fibre-vs-block-REACHABLE gap
+(confluence). Confluence (R83) = irreducibility (Perron–Frobenius) =
+strict positivity (R87 Birkhoff) — one combinatorial skeleton, three
+dressings. [Caveat: the graph's edge set is itself the arithmetic
+unknown (whether a coupling vanishes), so this does not make harith
+combinatorial — it makes the SKELETON combinatorial.]
+
+**2. THE BAND EDGE IS A SHANNON NUMBER.** Slepian theory: the
+band-limiting operator has ~2WT eigenvalues near 1 (the plateau), then
+the cliff. The crystal's surface capacity (R71 Λ_max) plays exactly the
+role of 2WT: the number of degrees of freedom the surface carries. The
+holographic bound IS the Shannon number of the band-limiting operator
+whose equality cases are the combs (#91 Donoho–Stark). TESTABLE in
+#150: the number of plateau (~1) eigenvalues of the truncated recovery
+map should equal the capacity count — if it does, "surface capacity" and
+"Shannon number" are one banked quantity, and the distortion cliff is
+located BY the capacity.
+
+**3. NbE AND THE STATIC FUNCTOR AGREE.** A normalization-by-evaluation
+proof for harith would evaluate configurations in a semantic domain and
+reify the normal form. The right semantic domain is the orbit quotient
+— i.e. evaluation = computing the static functor (the deficit), reify =
+reconstructing the crystal from the invariant. NbE succeeds iff the
+invariant is COMPLETE at level 0 — which is exactly the static-functor
+statement of harith (R93 item). Consistency check passed: the
+type-theory escape route and the category-theory invariant are the same
+move. (So a harith-NbE is not an independent route — it is the
+completeness question in different clothes.)
+
+**4. HARITH = NONDEGENERACY OF A GRAM FORM (the FFT bridge made
+load-bearing).** R91's First-Fundamental-Theorem thread says
+configurations mod symmetry are coordinatized by pairwise invariants —
+the Gram matrix. A matrix is a Gram matrix iff PSD; realizability = the
+configurations embed in Euclidean (archimedean!) space. If the coupling
+form is PSD for structural reasons (check #21's character-PSD falsifier
+outcome in the ledger), then strict positivity fails only on the
+KERNEL, and harith = kernel triviality = the configurations are
+affinely independent in the archimedean embedding. Vacuum uniqueness as
+NONDEGENERACY of a Gram form; the sliver as its near-degeneracy
+(catastrophic cancellation, R91 item 2). One clean question: what IS
+the kernel of the structurally-PSD part, exactly, at the prize?
+
+**5. NO-HAIR, POSITIVE MASS, AND THE BOCHNER ESCAPE — the most
+actionable thought of the round.** The holographic reading (R93) makes
+harith literally a NO-HAIR theorem: all bulk information
+surface-encoded, no puncture, the stationary solution unique given
+boundary charges. GR's no-hair/uniqueness theorems ride on the POSITIVE
+MASS THEOREM, and Witten's proof of positive mass is a BOCHNER/
+LICHNEROWICZ IDENTITY: an exact sum-of-squares identity
+(∫|∇ψ|² + curvature = boundary mass) forcing positivity, with equality
+iff flat. That is: the archimedean positivity is PROVEN BY AN EXACT
+GLOBAL IDENTITY — which is precisely the shape of our one allowed
+escape ("exact evaluation from outside," capstone #5). An identity is
+not a predicate; the natural-proofs barrier does not obviously apply to
+it. And sum-of-squares is machinery we have touched (Lasserre P2, #23)
+and Weil's proven RH also routes through algebraic positivity
+(Castelnuovo/Hodge index) — every proven RH-type statement in history
+got its archimedean bound from a positivity IDENTITY, never from
+estimates. THE QUESTION FOR R94: does the crystal's coupling form admit
+a Bochner-type identity — an exact decomposition
+coupling = |derivative term|² + curvature/capacity term + boundary term
+— whose equality cases are the crystal? Candidate ingredients, all
+banked: the exact Poincaré constant 1/n (R70 Vladimirov), the
+symplectic structure (#53), the deficit conservation (R38), R69's exact
+valuation. If the identity exists, harith follows Witten-style; if the
+curvature term has the wrong sign exactly at the prize (the χ=0
+flatness again), the failure will at least say WHICH term is flat.
+
+**One-line summary:** the wall is positivity degenerating at a cone
+boundary whose skeleton is reachability (confluence = irreducibility =
+strict positivity); the surface capacity is the Shannon number that
+locates the distortion cliff; and the only proof-shape in history that
+has ever beaten this kind of archimedean wall is a Bochner-type exact
+sum-of-squares identity — which is what "exact evaluation from outside"
+should be looked for as.
