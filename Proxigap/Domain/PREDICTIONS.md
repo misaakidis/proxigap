@@ -2692,3 +2692,68 @@ Status: LENS.
 by consultation. **Prediction: framing/audit rounds are now reliably script-free; the
 prediction is strong enough to plan around — budget zero compute for a consultation round
 and treat a needed script as a signal that something is not yet banked.** Status: CONFIRMED.
+
+## R110 (task #171, the h-principle round, 2026-07-30) — a real relaxation, a frame that still fails
+
+**THE FRAME FAILS AT BOTH ENDS, AND THE HYPOTHESIS-END FAILURE IS A DIFFERENCE OF LOGICAL
+TYPE.** The relaxation object is real and banked — R99's **phase torus**, magnitudes fixed
+and "the arguments free" — so the *shape* of a formal solution is genuinely present. But the
+constraint restored is **integrality**, a **pointwise** condition, where **holonomy is a
+global integrability condition** — and an h-principle asks precisely whether a *global*
+obstruction vanishes. **We have no global obstruction to ask about.** **Prediction: any
+future "our relaxation = their formal solutions" import should be tested by asking what
+TYPE the restored constraint is — pointwise constraints cannot host an h-principle.**
+Status: KILLED.
+
+**AND THE CONCLUSION IS VACUOUS INDEPENDENTLY.** An h-principle reduces geometry to
+**homotopy**; `HOMOTOPY.FORGETS.CARDINALITY` banks that every homotopy invariant here is
+trivial. **"The h-principle fails here" would be uninformative — it fails for want of a
+target, not for rigidity.** **Prediction: every topological-reduction frame will die on this
+same fact; check the target before checking the map.** Status: KILLED.
+
+**THE PREDICTED INVARIANT IS THE MISSING CONTENT.** The frame predicts something separating
+formal from genuine. The triple invariant labels shells; R15.3's divisibility is what every
+band-killer *has*; R94's `|Res| ≥ 1` is **trivially true and detects nothing**; the detecting
+quantity is `|N| < p^{q/2}`, **which is `harith`**. **Prediction: frames that "predict an
+invariant" should be scored by whether they supply one — this one renames the problem.**
+Status: RESTATEMENT, not tool.
+
+**NO TRANSPORTED CONVEX-INTEGRATION BUILDER — and this is the bankable negative.** A working
+one would have *constructed* sporadic pairs and bounded `harith`. Ampleness fails twice:
+**no convex structure** (R99 measured that convexifying "removes no 0/1 point", so the hull
+leaves the space and returns nothing) and **finitely many scales** (the fold filtration
+closes at height `v = log₂n`, so the oscillation has nowhere finer to run). **Prediction: no
+construction-by-refinement method will ever transport here — the scale ladder is finite by
+theorem, and that is a permanent structural veto, not a technical gap.** Status: BANKED
+(negative).
+
+**`q`-AS-REGULARITY IS R13'S ANNEALED CRITERION IN A NEW COSTUME.** "More band rows leave
+less room" *is* `E[N] = C(n,t)C(n−t,t)p^{−q}`; the transition *is* that criterion crossing 1
+(R79's threshold locating it); the knife-edge *is* R76's forced tuning. **And the proposed
+"oscillation" does not exist**: R104 proved the phase torus does not act on the configuration
+space, so **there is no oscillation room at any `q`** — the transition is counting, not
+squeezing. **Counted honestly: a third family (the annealed criterion), NOT a family-A lens
+and NOT a family-B formulation — family B remains exactly three.** **Prediction: "flexibility
+squeezed out by constraints" will keep resurfacing; it is always the first moment.**
+Status: LENS, with R85's overcounting fence attached.
+
+**TOPONOGOV IS VACUOUS; THE FLATS ARE THE GROUP'S.** Comparison theorems are about **geodesic
+triangles**, and place 2 is **totally disconnected** — no non-constant paths, no geodesics,
+empty hypothesis class. Flats *do* correspond to a banked object (R76's CAT(0) flats of the
+space group), but that is the **group's** geometry, and identifying it with the configuration
+ultrametric would be the `χ = 0` pun a **fourth** time (after R81, R96, R107). **Prediction:
+every comparison-geometry import dies on the absence of geodesics; state it once and reuse.**
+Status: KILLED + FENCED.
+
+**THE NASH POST-MORTEM FOR R96 IS POETRY.** R96 died of **orthogonality** — the embedding
+exists and points the wrong way — while `C¹`-vs-`C²` is about how much structure an embedding
+**preserves**. *Regularity versus direction: different failure modes, no map.* And finite
+ultrametrics embed in Hilbert space anyway, so there was never an embedding obstruction to be
+flexible or rigid about. **Prediction: post-mortem readings should be scored against the
+banked cause of death, which is usually already named.** Status: KILLED.
+
+**METHOD — R101's PREDICTION CONFIRMED, FOURTH INSTANCE (4/4), with a new observation.**
+Three of the four kills reused results from the **two immediately preceding rounds** (R109's
+finite rank, R104's no-phase-torus-action, R107's `χ`-pun fence). **Prediction: the corpus's
+density is now such that the most useful tools for a round are the last two rounds' results —
+consult backwards before consulting broadly.** Status: CONFIRMED.

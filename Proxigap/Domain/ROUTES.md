@@ -26183,3 +26183,257 @@ faithful and always reconstructs) — so on all three axes the domain *is* compl
 the band, `q` of `n` characters — is faithful enough at one instance**, the full probe being always
 faithful (which is why exact global evaluation always works), and the wall is the **resource cost** of
 that full probe against the cheap band: **an observer's-budget fact, never a property of the domain.**
+
+---
+
+## R110 (task #171, the h-principle round) — the frame **does not transport**, and the reason is exact: our relaxation frees the **phases** and restores **integrality**, which is a *pointwise* condition, where holonomy is a *global integrability* one — an h-principle asks whether a global obstruction vanishes, and we have no global obstruction to ask about. Convex integration is killed by **finite rank** (`v = log₂n` scales, nothing to oscillate at), and `q`-as-regularity is R13's annealed criterion in a new costume (2026-07-30)
+
+*Scan note `notes/hprinciple_scan.md`. **Consultation round, no script** — every item discharged against
+the ledger, confirming R101's prediction a **fourth** time (4/4). Attribution cautions carried
+throughout: Gromov's flexibility/rigidity dichotomy is **not named** on the page, the open/ample
+machinery is **absent from the source entirely** (Eliashberg–Mishachev used from own knowledge, FLAGGED),
+and the convex-integration attribution is **parenthesised "(Nash & Kuiper)"** on the page where the
+general technique is usually credited to Gromov — **flagged, not resolved.***
+
+### R110.0 Verdicts
+
+```text
+   TRIAGE  RUN FIRST.  SPECTRAL, ELEVENTH CONSECUTIVE ROUND, and it grades item 2 in
+   [SPECTRAL] advance.  Item 2's proposed mechanism is "more band constraints leave less
+            oscillation room" -- a DIMENSION/RANK count.  The Nash C^2 mechanism the scan
+            sources ("a small oscillating sphere would provide a large lower bound for the
+            PRINCIPAL CURVATURES") is a second-derivative/quadratic-form bound -- also
+            spectral.  Item 3's Toponogov comparison is a metric-comparison statement.  So
+            items 2 and 3 cannot reach R87's ENTRYWISE conic statement, by R93, before any
+            identification is attempted.  ITEM 1 IS THE ONE NON-SPECTRAL ITEM (the
+            formal-vs-holonomic distinction is a logical-type question, not an eigenvalue
+            one), so the triage ALLOCATES the round to item 1 -- the same allocation
+            pattern R107 recorded.
+   ITEM 1a THE FORMAL-SOLUTION IDENTIFICATION: THE RELAXATION OBJECT IS REAL AND BANKED,
+   [KILLED] AND THE MOVE IS STILL NOT THE JET-WITHOUT-HOLONOMY MOVE.  Answering the "be
+            precise about WHICH relaxation" question directly, by elimination.
+            THE ANNEALED ENSEMBLE is not a relaxation of a constraint at all -- it averages
+            over instances, and has no value/derivative split to free.  REJECTED.
+            THE eps-BIAS FAMILY deforms the DOMAIN (which points exist), not the solution
+            constraint; R105/R107 established it breaks translation invariance and has no
+            symbol and no state.  REJECTED.
+            R99's PHASE TORUS IS THE GENUINE CANDIDATE, and the banked text says so
+            exactly: "what the magnitude-only ideal I_mag cuts out is a POSITIVE-
+            DIMENSIONAL set -- the radial/magnitude data fixes |chat| and leaves the
+            ARGUMENTS FREE, i.e. the phase torus -- and I_full = I_mag + Sayre cuts that
+            down to the FINITE 0/1 set."  So there IS a two-group coordinate split
+            (magnitude, phase) with one group freed, which is the SHAPE of a formal
+            solution.  THE SHAPE MATCHES.
+            AND THE MOVE DOES NOT, FOR A REASON OF LOGICAL TYPE.  What the Sayre quadrics
+            restore is INTEGRALITY (c_y^2 = c_y), and INTEGRALITY IS A POINTWISE CONDITION
+            -- each coordinate independently in {0,1} -- whereas HOLONOMY IS A GLOBAL
+            INTEGRABILITY CONDITION: the derivative coordinates must actually BE the
+            derivative of the value coordinates, which is where the local-to-global
+            obstruction and the homotopy content live.  AN h-PRINCIPLE ASKS WHETHER A
+            GLOBAL INTEGRABILITY OBSTRUCTION VANISHES.  WE HAVE NO GLOBAL OBSTRUCTION TO
+            ASK ABOUT.  The distinction the whole frame rests on does not survive
+            transport, and "relaxation" is doing the pun-work.
+            AND THE CONCLUSION SIDE IS VACUOUS TOO, independently and from the bank: an
+            h-principle CONCLUDES that a geometric problem REDUCES TO A HOMOTOPY PROBLEM
+            ("non-trivial geometry which cannot be reduced to topology", sourced).
+            HOMOTOPY.FORGETS.CARDINALITY: "our spaces are finite and discrete ... every
+            classical homotopy invariant is trivial: pi_0 is the set itself and all higher
+            groups vanish."  SO THE TARGET OF THE REDUCTION IS TRIVIAL.  Even a
+            successfully transported h-principle would say nothing, and "the h-principle
+            FAILS here" would be uninformative -- it would fail for want of a target, not
+            for rigidity.  TWO INDEPENDENT KILLS, one on the hypothesis and one on the
+            conclusion.
+   ITEM 1b THE PREDICTED INVARIANT IS EXACTLY THE MISSING CONTENT -- so even granting the
+   [KILLED] frame, IT IS A RESTATEMENT AND NOT A TOOL.  The frame predicts an invariant
+            separating formal from genuine, as pseudo-holomorphic curves do for Lagrangian
+            embeddings (sourced).  Checking the three banked candidates: THE TRIPLE
+            INVARIANT is an orbit label (R106: shell = orbit label, Galois orbit = the
+            orbit, collision degeneracy = isotropy order) and separates SHELLS, not formal
+            from genuine.  R15.3's DIVISIBILITY p^{q/2} | N(x_1) is a property every
+            band-killer HAS -- it is the forced content, not a discriminator.  R94's
+            INTEGRALITY OBSTRUCTION is the closest: |Res(Phi_n, D)| >= 1, i.e. "a nonzero
+            rational integer has absolute value at least one" -- which IS the formal/
+            genuine separator in principle, AND IS TRIVIALLY TRUE, detecting nothing.  The
+            quantity that would actually detect is the bound |N(c(zeta))| < p^{q/2} -- AND
+            THAT IS harith ITSELF.  So the frame's prediction is satisfied only by the open
+            statement: it renames the problem as "find the invariant" and supplies no
+            invariant.  RESTATEMENT, NOT TOOL -- stated cleanly as the brief required.
+   ITEM 1c CONVEX INTEGRATION AS A BUILDER: THE HEADLINE IS NOT AVAILABLE, AND AMPLENESS
+   [KILLED] FAILS FOR TWO EXACT, BANKED REASONS.  (Ampleness/openness are ABSENT from the
+   [+BANK]  source; used from own knowledge, ATTRIBUTION FLAGGED, standard cite
+            Eliashberg-Mishachev.)  A relation is AMPLE when the convex hull of its slice
+            along each principal direction is the whole line, and convex integration then
+            builds a genuine solution by superposing OSCILLATIONS AT EVER-FINER SCALES.
+            REASON ONE -- NO CONVEX STRUCTURE, AND R99 MEASURED THE EXACT AMOUNT.  Our
+            configuration space is the FINITE 0/1 set; convexifying is precisely the move
+            R99 priced, and its measured content is that "SAYRE REMOVES NO 0/1 POINT ...
+            every 0/1 point satisfies c_y^2 = c_y identically, so adjoining the Sayre
+            quadrics deletes NOTHING from the integer locus".  The convex hull leaves the
+            space and returns nothing to it.  AMPLENESS CANNOT EVEN BE STATED: there is no
+            convex slice inside the configuration space to take the hull of.
+            REASON TWO -- FINITELY MANY SCALES, and this one is R109's result used as a
+            tool.  Convex integration needs unboundedly many scales to oscillate at; the
+            fold filtration CLOSES AT FINITE HEIGHT v = log2 n (FOLDNETWORK.FILTRATION.THM
+            [MC], R109's rank-completeness).  AFTER v STEPS THERE IS NOWHERE FINER TO GO.
+            THE CONSTRUCTION HAS NO ROOM TO RUN.
+            BANKED AS A NEGATIVE, which is the outcome the brief allowed for: no
+            transported convex-integration builder exists, and it fails not for a technical
+            reason but because both of its structural inputs -- a convex fibre and an
+            infinite scale ladder -- are provably absent.
+   ITEM 2  q AS THE REGULARITY AXIS: THE MECHANISM IS REAL, ALREADY BANKED, AND SPECTRAL --
+   [LENS]   a costume, and I count it in the right family.  "More band characters leave less
+   [SPECTRAL] room" is exactly R13's ANNEALED FIRST MOMENT: each band row is one linear
+            condition over F_p, so the expected count is E[N] = C(n,t)C(n-t,t) p^{-q},
+            decreasing in q -- the flexible-to-rigid transition IS the annealed criterion
+            crossing 1, and R79's measured threshold (~3.16 log2(1/gamma)) is its location.
+            The "knife-edge q log2 p = n" is R76's FORCED tuning, banked.  So the frame
+            names banked quantities correctly and adds no mechanism.
+            THE FAMILY COUNT, per R109's discipline: this is NOT a family-A lens (the six
+            names of psum_block_eq_zero, the easy direction) and NOT a family-B formulation
+            (harith proper -- fibre transitivity, vacuum uniqueness, band-separates, and
+            EXACTLY THREE; no fourth is minted here).  It is a further costume of R13's
+            ANNEALED COUNTING CRITERION, a third and distinct family, and R85's fence
+            travels with it: the annealed count OVERCOUNTS and the regime is CONDENSATION.
+            AND THE PROPOSED "OSCILLATION" DOES NOT EXIST HERE.  The brief's candidate is
+            the phase freedom on R99's tori -- but R104 PROVED the phase torus does not act
+            on the configuration space at all (our c are integral; a generic phase rotation
+            destroys integrality, so there is NO ORBIT inside the space).  THERE IS NO
+            OSCILLATION ROOM AT ANY q, so the flexible/rigid transition cannot be about
+            oscillation being squeezed out.  It is about counting.  Same kill as 1c, from
+            the same fact.
+   ITEM 3  SECTIONAL CURVATURE: FLATS ARE BANKED, TOPONOGOV IS VACUOUS, AND CONFLATING THE
+   [KILLED] TWO WOULD BE THE FOURTH chi-PUN.  FLATS: yes, they correspond to a banked
+   [+FENCE] object -- R76's "polynomial forcing = growth along CAT(0) FLATS (the space group
+            mu_D x| (Z/n)^x)", with the prize's parabolic point at chi = 0.  That is the
+            geometry OF THE GROUP.  TOPONOGOV: VACUOUS, one line.  Comparison theorems are
+            statements about GEODESIC TRIANGLES; place 2 is TOTALLY DISCONNECTED (R91/R95),
+            so there are no non-constant paths, hence NO GEODESICS, hence no geodesic
+            triangles to compare.  The hypothesis class is empty.  (Consistent with R87's
+            Delta = infinity, L = 1 -- no contraction -- and with R107's measured lateral
+            Poincare constant DEGENERATING as Theta(n^2).)
+            AND THE FENCE: the CAT(0) flats live in the GROUP's geometry while Toponogov
+            would apply to the ULTRAMETRIC on configurations/valuations.  These are
+            different objects, and identifying them via "flat" would be the chi = 0 pun a
+            FOURTH time, after R81, R96 and R107's refusal.  Declined.
+   ITEM 4  THE NASH POST-MORTEM FOR R96 IS POETRY, and the failure modes are nameably
+   [KILLED] different.  The proposal: was R96's embedding route trying to be "C^2 rigid"
+            where only "C^1 flexible" embeddings exist?  R96's banked cause of death is
+            ORTHOGONALITY -- "the log-unit lattice is ORTHOGONAL to harith" -- i.e. the
+            embedding exists and is fine, and simply does not see harith's coordinate.  THE
+            C^1/C^2 DICHOTOMY IS ABOUT HOW MUCH STRUCTURE AN EMBEDDING PRESERVES; R96 DIED
+            OF POINTING THE WRONG WAY.  Regularity versus direction: different failure
+            modes, no map between them.  AND THE EMBEDDING SIDE IS FREE ANYWAY: finite
+            ultrametrics embed in Hilbert space (own knowledge, ATTRIBUTION FLAGGED), so
+            there is no embedding obstruction here at all to be flexible or rigid about --
+            which independently confirms that R96's death was not about embeddability.
+            KILLED as poetry, per the brief's instruction to say so if it is.
+   METHOD  R101's PREDICTION CONFIRMED, FOURTH INSTANCE (4/4): no script, every item
+   [CONF]   discharged by consultation.  Notably three of the four kills reused results
+            from the two immediately preceding rounds (R109's finite rank, R104's
+            no-phase-torus-action, R107's chi-pun fence), which is the density effect R101
+            predicted, now visible within a three-round window.
+   BIT-GAIN 0.0000.
+```
+
+### R110.1 The finding, and its fences
+
+> **`[KILLED]` The h-principle frame fails on both ends, and the hypothesis-end failure is a
+> difference of logical type.** The relaxation object is real and banked — R99's **phase torus**, where
+> the magnitude data is fixed and "the arguments [are] free" — so the *shape* of a formal solution is
+> present. But what the Sayre quadrics restore is **integrality**, a **pointwise** condition (each
+> coordinate independently in `{0,1}`), whereas **holonomy is a global integrability condition** —
+> and an h-principle asks precisely whether a *global* obstruction vanishes. **We have no global
+> obstruction to ask about.** Independently, the conclusion is vacuous: an h-principle reduces geometry
+> to **homotopy**, and `HOMOTOPY.FORGETS.CARDINALITY` banks that every homotopy invariant here is
+> trivial — so even a successful transport would say nothing.
+
+> **`[KILLED]` And granting the frame, it is a restatement.** The predicted formal-vs-genuine invariant
+> is satisfied among banked objects only by R94's `|Res(Φ_n, D)| ≥ 1` — *true trivially, detecting
+> nothing* — while the quantity that would actually detect is `|N(c(ζ))| < p^{q/2}`, **which is
+> `harith`**. The frame renames the problem "find the invariant" and supplies no invariant.
+
+> **`[BANK]` The headline is not available, and ampleness fails for two exact reasons.** *No convex
+> structure*: R99 measured that "Sayre removes **no** 0/1 point", so the convex hull leaves the
+> configuration space and returns nothing — there is no convex slice to take a hull of. *Finitely many
+> scales*: convex integration oscillates at ever-finer scales, and the fold filtration **closes at
+> finite height `v = log₂n`** (machine-checked; R109's rank-completeness). **After `v` steps there is
+> nowhere finer to go.** A transported builder would have refuted or bounded `harith`; both of its
+> structural inputs are provably absent.
+
+> **`[FENCE]` Four.** *(1)* Ampleness/openness are **absent from the source**; used from own knowledge,
+> **flagged**, standard cite Eliashberg–Mishachev. *(2)* Gromov's flexibility/rigidity dichotomy is
+> **not named** on the page, and the convex-integration attribution is parenthesised "(Nash & Kuiper)"
+> where the general technique is usually credited to Gromov — **flagged, not resolved**. *(3)* CAT(0)
+> flats are the **group's** geometry (R76) while Toponogov would apply to the **ultrametric on
+> configurations** — identifying them would be the `χ = 0` pun a **fourth** time (after R81, R96,
+> R107); declined. *(4)* Item 2 is a costume of **R13's annealed criterion**, a third family distinct
+> from family A (the six `psum_block_eq_zero` names) and family B (`harith` proper, **exactly three**:
+> fibre transitivity, vacuum uniqueness, band-separates) — **no fourth family-B member is minted.**
+
+### R110.2 What changed
+
+```text
+   TRIAGE FIRST  SPECTRAL, ELEVENTH CONSECUTIVE ROUND, and it ALLOCATED again: items 2 and
+                 3 are rank/comparison statements and cannot reach the conic statement, so
+                 the round was spent on item 1, the only non-spectral item
+   KILLED        ITEM 1a: the h-principle's central distinction does not transport.  The
+                 relaxation IS real and banked (R99's phase torus -- magnitudes fixed,
+                 "arguments free"), so the SHAPE matches; but the restored constraint is
+                 INTEGRALITY, a POINTWISE condition, where HOLONOMY is a GLOBAL
+                 integrability condition -- and an h-principle asks whether a GLOBAL
+                 obstruction vanishes.  A difference of logical type, not of detail
+   KILLED        and the CONCLUSION is vacuous independently: an h-principle reduces
+                 geometry to HOMOTOPY, and HOMOTOPY.FORGETS.CARDINALITY banks that every
+                 homotopy invariant here is trivial.  "The h-principle fails here" would be
+                 uninformative -- no target, not rigidity
+   KILLED        ITEM 1b: the predicted invariant IS the missing content.  The triple
+                 invariant labels shells; R15.3's divisibility is what every band-killer
+                 HAS; R94's |Res| >= 1 is trivially true and detects nothing; the detecting
+                 quantity is |N| < p^{q/2}, which IS harith.  RESTATEMENT, NOT TOOL
+   BANKED [NEG]  ITEM 1c: NO TRANSPORTED CONVEX-INTEGRATION BUILDER, and ampleness fails
+                 twice over -- (i) no convex structure, R99 having MEASURED that "Sayre
+                 removes no 0/1 point", so there is no convex slice to hull; (ii) FINITELY
+                 MANY SCALES, the fold filtration closing at height v = log2 n [MC], so the
+                 oscillation has nowhere finer to run.  The round's would-be headline is
+                 unavailable for structural reasons, and that is the bankable negative
+   LENS           ITEM 2: q-as-regularity names banked quantities correctly and adds no
+   [SPECTRAL]     mechanism -- "more band rows leave less room" IS R13's annealed first
+                 moment E[N] = C(n,t)C(n-t,t)p^{-q}, its transition IS R79's threshold, and
+                 the knife-edge is R76's forced tuning.  Counted as a costume of the
+                 ANNEALED CRITERION (a third family), NOT a family-A lens and NOT a
+                 family-B formulation; R85's overcounting/condensation fence travels with
+                 it.  AND THE PROPOSED "OSCILLATION" DOES NOT EXIST: R104 proved the phase
+                 torus does not act on the configuration space, so there is no oscillation
+                 room at ANY q -- the transition is counting, not squeezing
+   KILLED        ITEM 3: Toponogov is VACUOUS -- comparison theorems are about GEODESIC
+                 triangles and place 2 is TOTALLY DISCONNECTED (R91/R95), so there are no
+                 non-constant paths and no geodesics.  Flats DO correspond to a banked
+                 object (R76's CAT(0) flats of the space group) but that is the GROUP's
+                 geometry; identifying it with the configuration ultrametric would be the
+                 chi = 0 pun a FOURTH time.  Declined
+   KILLED        ITEM 4: the Nash post-mortem for R96 is POETRY.  R96 died of ORTHOGONALITY
+                 (the log-unit lattice is orthogonal to harith -- the embedding is fine and
+                 points the wrong way), while C^1-vs-C^2 is about how much structure an
+                 embedding PRESERVES.  Regularity versus direction: different failure
+                 modes, no map.  And finite ultrametrics embed in Hilbert space anyway
+                 (own knowledge, flagged), so there is no embedding obstruction to be
+                 flexible or rigid about
+   CONFIRMED      R101's consultation-over-measurement prediction, FOURTH instance (4/4) --
+                 and three of the four kills reused results from the two immediately
+                 preceding rounds (R109's finite rank, R104's no-phase-torus-action,
+                 R107's chi-pun fence), the density effect now visible within a three-round
+                 window
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The h-principle frame has a real relaxation object to point at —
+R99's **phase torus**, magnitudes fixed and arguments free — and it still fails at both ends: the
+constraint that separates relaxed from genuine here is **integrality, a pointwise condition**, where
+**holonomy is a global integrability condition**, so the question an h-principle asks (does a *global*
+obstruction vanish?) has no referent; and the conclusion an h-principle reaches (geometry reduces to
+**homotopy**) has a **trivial target**, since every homotopy invariant of a finite discrete space
+vanishes. The round's would-be headline — a transported convex-integration *builder*, which would have
+constructed sporadic pairs and so bounded `harith` — is unavailable for two structural reasons that are
+both already banked: **there is no convex structure to be ample in** (R99 measured that convexifying
+"removes no 0/1 point") and **there are only `v = log₂n` scales to oscillate at** (the fold filtration
+closes at finite height), so the construction has no room to run.
