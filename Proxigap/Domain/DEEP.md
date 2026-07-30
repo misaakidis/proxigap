@@ -6773,3 +6773,105 @@ self-soundness of the verification layer, unprovable from within
 [capstone #5], escape = exact evaluation from outside. The model's
 completeness is exactly the wall's ubiquity: every layer names it,
 none crosses it.
+
+---
+
+## THE ASSEMBLED MODEL — R108 CORRECTIONS BLOCK (2026-07-30)
+
+*Append-only, per discipline: the assembly above is NOT rewritten. R108
+audited every status tag against the banked record. The model PASSES AS
+A DICTIONARY and FAILS AS AN IDENTIFICATION CHAIN. Six corrections, one
+omission, and one confirmed prediction. Full reasoning: ROUTES §R108.*
+
+**C1 — L3 IS WRONG, and it is the error R104 named.** "harith = no
+puncture [R93]" over-claims. R93's banked claim is titled
+`...KER.T.STAR.T.IS.HARITHS.EXTREMAL.CLASS`: `ker(g)` is **ADH's
+puncture, named** — and it is harith's **extremal class**, not harith.
+R104 then PROVED the extremal class is *not where harith lives*: the
+σ-anti sector holds **no** sporadic pair at `t = 2` and `0.003%` at
+`t = 4`, so **>99.99% of sporadic pairs are mixed**. R104's own
+transferable lesson — *the equality case of a bound is not the locus of
+the problem* — is exactly what this cell violates. **CORRECTED READING:
+`ker(g)` = ADH's puncture [EXH, R93]; `harith ≠ no-puncture` [REF,
+R104].** Second, independently: R93 proved ADH's positivity SPECTRAL and
+R87's ENTRYWISE and the two **logically independent**, so identifying
+harith (conic side) with an ADH-side notion crosses that separation.
+
+**C2 — L6 CITES THE CORRECTION AND REPRODUCES THE ERROR.** The cell reads
+"causality ... resolves everything except inside the last ball [THM,
+R101, R104-corrected scope]" — but R104 did not narrow the scope, it
+**removed causality as an independent item**: the phrase conflates
+THREE distinct ultrametric structures (the `μ_{2^k}` coset chain = R91's
+DVR axiom; the shell/`v₂` valuation = R90's polar decomposition; and the
+**overlap** ultrametric on configuration *pairs*, for which R90 computed
+a nonzero closed-form **excess**, so it is *not* exactly ultrametric) —
+and it is the third the claim requires. **CORRECTED: causality is not a
+separate layer item; its defensible core is the SINK, already in the
+time cell. `[LENS→ merged with time]`.**
+
+**C3 — L7's "no-hair = harith [R93/R94]" HAS NO BANKED CLAIM.** There is
+no `no-hair` row in the ledger, and neither cited round establishes it;
+the phrase originates in this file's own **brainstorm** section (§"the
+positivity skeleton") and in R13–R26-era prose. What IS banked is
+weaker and different: R20 recorded the quotient-to-dust measurements
+(31 trivial orbits, 0/62 homometric) as **"the empirical content of the
+hypothesis"** — evidence, not equality. **CORRECTED: no-hair = the
+MEASURED absence of hidden symmetry [MEASURED, R13–R26 / R20], which is
+consistent with harith and is not equivalent to it.**
+
+**C4 — L4's Maslov cell under-reports its fence.** `[EXH-with-flag]`
+carries one flag; R100 attached **two**: (i) attribution UNVERIFIED (own
+knowledge, Lion–Vergne; the Mp connection is a sourced *absence*), and
+(ii) the verdict itself — **"matched-signature-with-a-real-map-but-a
+DIFFERENT MECHANISM"**, because A3's mechanism is R36/R90's ceiling
+`M(l) = 2^l·⌈q/2^{l+1}⌉`. The map is genuinely exhibited, so `[EXH]`
+stands; **the tag must read `[EXH, DOUBLE-FLAGGED: attribution
+unverified + mechanism different]`**. Not a downgrade to `[LENS]`.
+
+**C5 — L8's fermion row inverts its own banked headline.** The banked
+claim is `PARTICLE.DICTIONARY.NO.FERMIONS...`: **"This object has NO
+FERMIONIC SECTOR at three independent levels"** — non-negative state
+vectors cannot be antisymmetric; the odd component of the governing
+exponential sum is identically zero; composites are exact bosons; and
+the fold's `ℤ/2` grading is a **parity**, not a fermion number. Writing
+"fermions = the half-integer-mode CONSTRAINT layer" invites the opposite
+reading. It is *reconcilable* — R105's "a grading with no Dirac
+operator" agrees with "the grading is a parity" — but the cell must lead
+with the negative. **CORRECTED: NO FERMIONIC SECTOR [banked, three
+levels]; what exists is a σ-grading carrying the CONSTRAINT, with no
+Dirac operator [THM, R105].** Also: that same banked claim is an
+**adjudication that REFUTED the draft's only `[EXACT]`-tagged matter
+row**, which the "[banked, R50-era]" tag does not report.
+
+**C6 — THE CENTER's chain is 2-of-6, not 6-of-6.** Edge by edge:
+`harith = fibre transitivity` **BANKED** (THM); `harith = vacuum
+uniqueness` **BANKED and MACHINE-CHECKED** (`VACUUM.CRYSTAL.CHAR0.THM`:
+"the coding question and the physics question are literally the same
+proposition read two ways"); `harith = purity` **WEAKEN to related** — a
+restatement that carries R85's circularity, never banked as an equality;
+`harith = no-hair` **WEAKEN** (C3); `harith = no-puncture` **REMOVE**
+(C1); `harith = the gap` **AMBIGUOUS and must be disambiguated** — the
+*fibre-vs-block* gap IS harith (R83, banked), but the *mass* gap was
+explicitly REFUSED by R101 ("same shape, DIFFERENT MECHANISM ... neither
+prize helps the other instrumentally"), and in a physics-framed layer a
+reader takes the second. **CORRECTED CENTER: the wall's ubiquity is
+real — every layer names something open — but "the SAME statement at
+every layer" is PROVED for two links and holds by named, fenced
+relations for the rest.**
+
+**OMISSION — the model assembles the physics dictionary and omits the
+attack surface.** Absent from every layer: R79's polynomial forcing
+threshold, R85's condensation / second-moment fixed point, R86's
+`I(0) > 0`, the ensemble-vs-instance gap, and `#139`. SYNTHESIS §15 calls
+these **the frontier**; the assembly has no cell for them. Likewise the
+BARRIER content (R74/R80 natural proofs, R99's certificate space) has no
+home, because L0–L9 are *object* layers and barriers are about *methods*.
+By contrast the Hodge sibling and the Millennium diagnostic are
+**meta-results about the model's difficulty class**, correctly not
+layers — they belong with the frontier note, not in the stack.
+
+**CONFIRMED PREDICTION.** R101's method note said the corpus is now dense
+enough that a new frame is tested **by consultation rather than by
+measurement**. R108 required **no script**: every one of the six
+corrections discharged against the ledger and ROUTES. Second instance;
+recorded as a datum.
