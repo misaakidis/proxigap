@@ -127,12 +127,12 @@ theorem restrictChar_eq_zero_iff (H : AddSubgroup G) (χ : AddChar G R) :
   · intro h x hx; exact h ⟨x, hx⟩
   · intro h x; exact h (x : G) x.2
 
+omit [Fintype G] in
 /-- **THE KEY LEMMA** (Stage 2), generalizing `Vanishing.psum_block_eq_zero`.
 The sum of a character over a subgroup is `|H|` if the character is trivial on
 `H` (`χ ∈ Hᗮ`) and `0` otherwise — `AddChar.sum_eq_ite` on the restricted
 character.  This is subgroup orthogonality, the source of every vanishing in the
 program. -/
-omit [Fintype G] in
 theorem subgroup_char_sum (H : AddSubgroup G) (χ : AddChar G R) [Fintype H]
     [Decidable (χ ∈ annihilator H)] :
     ∑ h : H, χ (h : G) = if χ ∈ annihilator H then (Fintype.card H : R) else 0 := by
@@ -151,6 +151,7 @@ read by the character `χ`. -/
 def cosetTransform (H : AddSubgroup G) (g : G) (χ : AddChar G R) [Fintype H] : R :=
   ∑ h : H, χ (g + (h : G))
 
+omit [Fintype G] in
 /-- **The transform is `|H|·χ(g)` on `Hᗮ`, `0` off it** — supported on the
 annihilator.  `⇐` of the general vacuum lives here. -/
 theorem cosetTransform_eq (H : AddSubgroup G) (g : G) (χ : AddChar G R) [Fintype H]
@@ -164,6 +165,7 @@ theorem cosetTransform_eq (H : AddSubgroup G) (g : G) (χ : AddChar G R) [Fintyp
   · ring
   · ring
 
+omit [Fintype G] in
 /-- **Off the annihilator, the crystal atom is silent.**  The clean form Stage 3
 consumes. -/
 theorem cosetTransform_eq_zero_of_not_mem (H : AddSubgroup G) (g : G) (χ : AddChar G R)
