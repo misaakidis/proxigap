@@ -189,3 +189,39 @@ an annealed count `A = C(n,t)C(n-t,t) p^{-q}`. These look like **the same functi
 notation** (`a`↔`t`, `w`↔`q`, plus a factor 2). If they are, that is a LENS pair that should be
 linked or superseded, and `MILE.GAS.INDEX`'s `EMP` flag may be resolvable. If they are not, the
 factor 2 is worth a sentence somewhere. Curator judgment stops here.
+
+---
+
+## Postscript — executed, and two lessons worth carrying
+
+*Appended 2026-07-30 after Stages 1 and 2 were executed. Stage 1: six objects registered
+(`delta_star`, `harith`, `crystal`, `prize`, `RigidPair`, `programme`), then `fold` and `eps_mca`.
+Stage 2: all 15 rows retargeted, two of them only after a re-ruling. Coverage went 51% glossed
+→ 100%, registry 8 → 16, off-registry values 19 → 0.*
+
+**Lesson 1 — the registry is not the values in use.** The Stage-2 ruling asserted that `fold` was
+"already in the registry". It was not: it was an off-registry singleton, and the assertion came from
+reading `ledger.json`'s *object values* rather than its `objects` map. Those two sets were 19 values
+apart at the time. **Any sweep that reasons about "which objects exist" must read `data["objects"]`,
+never `Counter(c["object"] for c in claims)`** — the whole defect this document was written about is
+precisely that the two had diverged. Recorded by the reasoner in ROUTES.md R97.2 and adopted here as
+a standing check.
+
+**Lesson 2 — object assignment is where letter-puns hide.** Two of the 15 rows were first assigned to
+`f` because the *symbol* `f` appeared in them — in one case a generic function in `E(f,r)`, in the
+other a variable name in "a function on `ZMod N`" — while the registered `f` is the residue degree
+`ord_n(p)`. The corpus has an explicit discipline against this failure mode (R81, R88(d), R90 item 6,
+R91 item 5a) and it still fired inside a careful row-by-row ruling. Both were caught by checking what
+the *existing rows on that object* were about (`TYPE.F` and `T3.DELINEATION`, both residue-degree
+claims) rather than by reading the mapping.
+
+The general form: **before retargeting a claim onto an object, read that object's current rows.** If
+the new row would not sit comfortably beside them, the match is on a name, not on a thing. The
+cheaper error is always to hold — a sentence-keyed claim sits alone and harms nothing, a mis-keyed
+claim pollutes a page other work depends on. Holding was the right call both times, and the reasoner
+re-ruled both rows to `RigidPair` and `crystal` respectively.
+
+**Lesson 3 — reader-facing changes must reach `statement`.** `ATLAS.md` renders `statement`, `form`
+and `form_kind`; it does not render `note`. A fence lift, a status change or a retraction recorded
+only in `note` is invisible in the view people actually read. This was caught once already, on the
+overlap-ultrametricity claim, which was still displaying "PENDING ADJUDICATION" after R90 had ruled.
