@@ -44,6 +44,25 @@ little-group/Mackey specialization). Not banked — for R106.
   partial hit, don't over-claim.
 - (d) Purity (exact): tr(ρ²) = 1 pure; 0 < tr(ρ²) < 1 mixed.
 
+## 4. Follow-up: Mackey theory (the gap closed)
+
+- THE TARGET, sourced (Mackey theory page, "systems of imprimitivity"
+  vocabulary — same mathematics as H-orbits on N̂): "There is a
+  bijection between unitary equivalence classes of representations of
+  G and unitary equivalence classes of systems of imprimitivity based
+  on (H, X)" with X = N̂ and H acting by [h·χ](n) = χ(h⁻¹nh); a
+  transitive system of imprimitivity IS an H-orbit on N̂.
+- Irreducibility ⟺ irreducible imprimitivity system; stabilizer
+  G_x sourced, its irreps "correspond to the irreducible
+  representations of G associated with that orbit"; the induced
+  construction present as prose.
+- STILL UNSOURCED after two pages: the dimension formula
+  (dim = orbit size × stabilizer-irrep dim) — derive it or cite a
+  textbook, do not cite these pages for it.
+- Wigner's classification page: the Poincaré INSTANCE only (orbits in
+  momentum space + little-group irreps), explicitly not the general
+  principle.
+
 ## Scanner's flags
 
 - Strongest CONTENT: the orbit-method philosophy charter (1d); the
