@@ -1441,3 +1441,53 @@ differently. This is the natural-proofs barrier (R74/R80) in its most
 general form: harith is a fixed point of its own proof strategies.
 Status: OPEN (negative form), and it is the program's sharpest
 structural statement about why the last step resists.
+
+---
+
+## R88 (task #144, 2026-07-30) — the deployment cut, and the local/global split of the archimedean object
+
+**The band edge is NOT the proven boundary, and the miss is an exact
+formula.** Writing every FRI radius as `δ = 1 − ρ − g`, the band (the last
+orbit) is `g = q/n = 1/log₂p`, and the best proved backoff is
+`γ* = (1+log₂n)/(2 log₂p)`, so **`γ*/γ_band = (1+log₂n)/2` exactly and
+`p`-independently** (`= 10.5` at `n = 2^20`). **Prediction: no reparametrisation
+closes that factor** — it is `(1 + log₂n)/2` because the norm-per-rung ledger
+pays `1 + ½log₂n` per rung where the band pays `1`. Test: any claimed proof at
+a backoff below `γ*` must exhibit the missing half-`log₂n`. Status: OPEN.
+
+**`harith` is worth `26–41` bits per large-field deployed card, and `0` at
+31-bit bases.** Daylight (band edge minus best-proved) vs residual overdraft
+(capacity minus band edge): `27.23/3.76` ethSTARK, `36.50/4.44`
+Plonky3-Goldilocks, `36.87/7.73` Stone-Cairo, `26.25/3.21` Stwo-circle — ratio
+`4.5×–9.1×`. **Prediction: `harith`'s deployment value is `82–90%` of the
+conjecture gap above the proved strip, never "just the overdraft".** And at
+KoalaBear the band edge (`106.98` b) is **`7.97` b above** #125's proven ceiling
+(`99.01` b), so **the band cut is a large-field statement**; small-field systems
+are not rescued by `harith` and must be repriced, not re-proved. Status: MEASURED
+(`experiments/r88_band_vs_capacity_cut.py`), reproduces every banked number.
+
+**A shipped-parameter audit finding.** Plonky3's `CapacityBound` backoff
+`η = ρ/20` is rate-dependent; the band width `1/log₂p` is not. Crossover
+`ρ = 20/log₂p`. **At Goldilocks only `ρ = 1/2` clears it — at `ρ ≤ 1/4` the
+deployment sits strictly inside the band edge, a radius `harith` would not
+license even if proved.** Test: any future `CapacityBound` calibration should be
+rate-independent. Status: MEASURED.
+
+**THE ARCHIMEDEAN OBJECT SPLITS IN TWO, AND ONLY ONE HALF IS COMPUTABLE.**
+R88's part-2 answer to "is our gamma factor determined by symmetry alone?" is
+**yes** — `√n` (self-dual finite normalisation), `Γ(1/2) = √π` (Tate's
+archimedean local factor), `Γ(1+q/2)^{1/q}` (the `L_q` normalisation; `harith`'s
+ledger is the `q→0` member `e^{−γ_E/2}`) — all fixed by self-duality, all
+`harith`-independent, **all banked already at R44.3 and R68**, and all worth
+`≤ 0.2180` bits against `14.9943`.
+**Prediction (the sharpened form, and it supersedes the hope that a computable
+gamma factor is an escape): every archimedean LOCAL FACTOR in this program is
+symmetry-determined, computable, and worth `≤ 0.2180` bits; the missing input is
+an archimedean GLOBAL SUP (`|N(c(ζ))| < p^{q/2}`, `=` R87's `L`, `=` R86's
+`I(0)`), which is `harith` itself.** This is RH's own shape — knowing `ζ`'s
+Γ-factor exactly is worth zero toward RH — so the analogy, taken faithfully,
+*predicts* the inertness the corpus measured independently.
+**Operational test, now mandatory for every future archimedean proposal: classify
+it as LOCAL FACTOR or GLOBAL SUP before pricing it. Local ⟹ inert by R68.
+Global ⟹ it is `harith`, by R44/R87.** Status: OPEN (negative form); the
+local/global triage is the round's transferable instrument.

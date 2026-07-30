@@ -19797,7 +19797,7 @@ diameter of the transfer operator — which is harith wearing Banach's clothes.
 
 ---
 
-## R88 (task #144) — the deployment cut and the zeta seeds [STUB, in progress] (2026-07-30)
+## R88 (task #144) — the deployment cut and the zeta seeds: **there IS daylight**, and it is the larger half. "Capacity up to the band" is the right *shape* (Plonky3's `CapacityBound` already ships it) but **not** the proven regime — the best proved backoff `γ*` misses the band width `q/n` by the exact, `p`-independent factor `(1+log₂n)/2 = 10.5`, worth **26–41 bits** per large-field deployed card against a residual overdraft of only **3.2–9.0**; at 31-bit bases the band edge sits **7.97 bits above** #125's proven ceiling, so the cut is a **large-field statement**. On the zeta side only the **xi completion** survives, and it survives by *retrodicting a negative*: our gamma factor **is** symmetry-determined and computable without deciding `harith` (banked at R44.3, priced at R68 at `≤ 0.2180` bits) — a completion supplies the archimedean **local factor**, `harith` is the archimedean **global sup**, exactly as the classical Γ-factor is independent of RH. Strip / Euler product / Voronin: **VOCAB**, killed on contact by three different structural facts (2026-07-30)
 
 *Two parts. PART 1: adjudicate the user's deployment observation "for STARKs there is no problem
 if we simply use capacity up to the band (the last orbit)" against R79, #125's proven ceilings,
@@ -19809,3 +19809,368 @@ pun — (a) XI COMPLETION / gamma factor: is our archimedean object determined b
 i.e. computable without deciding `harith`? (b) critical-strip boundary-proven/interior-open
 shape; (c) Euler-product divergence in the strip; (d) Voronin universality.*
 
+*Two-part adjudication round. PART 1 prices the user's deployment observation against the
+corpus's own FRI ledger (`notes/fri_deployment_benchmark.md`, `notes/stark_improvements_measured.md`,
+`notes/ethereum_stark_improvements.md` = task #125, `experiments/fri_pricing_table.py`) and R79.
+PART 2 adjudicates the scanner's sourced zeta report (`notes/zeta_band_scan.md`) with kill-tests,
+inheriting R81's uniformization-pun lesson and R68's already-banked archimedean kills. New
+arithmetic: `experiments/r88_band_vs_capacity_cut.py` (exact `Fraction` decisions; every deployed
+number reproduces a banked one to the printed digit).*
+
+### R88.0 Verdicts
+
+```text
+PART 1 -- THE DEPLOYMENT CUT
+   ANSWER   THERE IS DAYLIGHT, AND IT IS THE LARGER HALF.  The observation is
+            RIGHT IN SHAPE and WRONG IN "no problem": a sub-capacity radius does
+            suffice, and the industry already ships that shape (Plonky3
+            SecurityAssumption::CapacityBound, delta = 1-rho-eta), but the BAND
+            EDGE IS NOT THE PROVEN BOUNDARY -- it is exactly where harith lives.
+   THE CUT  the deployed parameter that IS "the band boundary" is the FRI
+            PROXIMITY PARAMETER delta, in backoff form delta = 1 - rho - g.
+            "capacity up to the band (the last orbit)" = g := gamma_band = q/n
+            = 1/log2 p (harith's knife-edge q log2 p = n).  At the prize this is
+            EXACT: t = n/2 - q, so t/n = 1 - rho - q/n at rho = 1/2 [verified].
+   [EXACT]  gamma_* / gamma_band = (1 + log2 n)/2, EXACTLY and p-INDEPENDENTLY.
+            = 10.5 at n = 2^20.  The best proved backoff is 10.5x wider than the
+            band, at every field size.  Johnson is wider still (gamma_J = 53x
+            gamma_band at rho = 1/2, log2 p = 256).
+   PRICED   daylight (band edge minus best-proved) vs overdraft (capacity minus
+            band edge), at deployed (rho, s, zeta):  ethSTARK 27.23 / 3.76;
+            Plonky3-Goldilocks 36.50 / 4.44; Stone-Cairo 36.87 / 7.73;
+            Stwo-circle 26.25 / 3.21; KoalaBear 40.98 / 9.02.  RATIO 4.5x-9.1x.
+            harith's practical content is 82-90% of the gap, NOT the overdraft.
+   [EXACT]  the shipped backoff eta = rho/20 SHRINKS with rho while the band
+            width 1/log2 p is RATE-INDEPENDENT; crossover rho = 20/log2 p.  At
+            Goldilocks only rho = 1/2 clears it -- at rho <= 1/4 the deployment
+            sits STRICTLY INSIDE the band edge, which harith would not license.
+   [EXACT]  at KoalaBear the band edge (106.98 b) is 7.97 b ABOVE #125's proven
+            per-code CEILING (99.01 b, reproduced here to the digit) and the
+            covered strip is EMPTY.  The band cut is a LARGE-FIELD statement;
+            harith does not rescue 31-bit bases.
+
+PART 2 -- THE ZETA SEEDS
+   (a) XI / GAMMA FACTOR   CONTENT, and the answer to "the one question" is YES
+            BUT NOT NEW AND NOT FREE.  Our gamma-factor analogue IS determined by
+            symmetry alone and IS computable without deciding harith -- and it was
+            already computed at R44.3 (sqrt(n) = self-dual finite normalisation,
+            F/sqrt(n) unitary of order 4; sqrt(pi) = Gamma(1/2) = the archimedean
+            local factor, Tate) and already PRICED at R68 (<= 0.2180 bits against
+            a 14.9943-bit wall).  So this is NOT the first such frame: it is the
+            EARLIEST one, R44.3, and it has been inert for 44 rounds.  Taken
+            FAITHFULLY the analogy PREDICTS the inertness -- knowing ζ's Gamma
+            factor exactly is worth 0 toward RH -- so the frame's real content is
+            a NEGATIVE prediction that the corpus independently confirmed.
+   [EXACT]  THE DISTINCTION THE CONJECTURE CONFLATED: archimedean LOCAL FACTOR
+            (a normalisation, symmetry-determined, computable, banked, <= 0.2180
+            bits) vs archimedean GLOBAL SUP (R44's missing input = R87's L =
+            harith).  A completion supplies the first and says nothing about the
+            second.  This is exactly RH's own shape.
+   [KILLED] there is no completed L-FUNCTION to build: R68 dig (2) killed the
+            Euler product (p-INDEPENDENT finite constants, 26/26 MEASURED), so
+            the xi-completion analogue is the PRODUCT FORMULA prod_v |x|_v = 1
+            (R44's own instrument), not a completed zeta.
+   (b) CRITICAL STRIP      VOCAB.  Kill-test on contact: the classical strip
+            carries an INVOLUTION s <-> 1-s whose FIXED LINE is the target; our
+            backoff axis has NO involution and our target is an ENDPOINT (g -> 0).
+            "Proven at the edge, open inside" is the generic shape of hard
+            problems (R74/R80); the specific structure does not transfer.
+   (c) EULER PRODUCT       VOCAB, already KILLED (R68 dig 2), and the new kill is
+            cleaner: our product formula is a FINITE product, exact at every
+            point -- there is no half-plane of convergence and hence no region of
+            divergence to rhyme with.  The shared slogan ("local data fails where
+            the interest lives") names two different mechanisms: ours is a THEOREM
+            (R44 strong approximation), theirs a convergence failure.
+   (d) VORONIN             VOCAB, three independent disanalogies.  (i) harith is
+            DECIDABLE (R39.5) and a SINGLE FINITE INSTANCE; RH is neither.  (ii)
+            universality is MAXIMAL NON-RIGIDITY; harith is RIGIDITY -- the
+            analogue of universality would DISPROVE harith, not support it.
+            (iii) the hypertranscendence angle INVERTS: ζ satisfies no
+            differential-difference equation, while our object DOES satisfy an
+            exact recursion (R10's fold convolution, R38's exact self-similarity)
+            and R38 priced it at EXACTLY ZERO.  KEEPER (diagnostic only): the
+            ineffectivity rhyme with R39.5 -- Voronin ineffective / Garunkstis
+            exp(exp(10/eps^13)) vs our decidable-but-2^{~10^6}-line witness -- same
+            phenomenon class (existence without construction), different mechanism.
+   [SLOGAN KILLED] "harith is to our band what RH is to the strip" is an R81-type
+            PUN: the words band/strip do the work.  Decidability, single-instance,
+            involution and rigidity-direction all break the transport.
+   BIT-GAIN 0.0000 on part 2; part 1 gains no bits either -- it PRICES what harith
+            is worth (26-41 bits per deployed cell) and names where it is worthless
+            (31-bit bases, where the band edge is over the proven ceiling).
+```
+
+### R88.1 PART 1 — the cut, stated precisely
+
+The user's sentence has a precise deployment translation, and making it precise is most of the
+round. Every FRI soundness card can be written on **one axis**: the proximity parameter `δ` in
+**backoff form**
+
+```text
+      delta  =  1 - rho - g ,        bits per query  =  -log2(rho + g)
+```
+
+and the entire disagreement between "proven" and "shipped" is a disagreement about `g`. The four
+values of `g` that matter, largest (safest) to smallest (most aggressive):
+
+| `g` | name | status |
+|---|---|---|
+| `γ_J = √ρ − ρ` | **Johnson** | unconditional `[THM]` (BCIKS/BCHKS) |
+| `γ* = (1+log₂n)/(2 log₂p)` | **covered strip** (norm-per-rung) | `[THM]` for scalar / near-codeword / low-degree lines; **OPEN** (Conj:SA) for FRI **fold** lines |
+| `γ_band = q/n = 1/log₂p` | **THE BAND EDGE — "the last orbit"** | **`harith`** (`Λ < 2^128`) |
+| `0` | **capacity** | the deployed conjecture, disproved at its boundary |
+
+> **`[EXACT]` "The band (the last orbit)" is `g = q/n`, and at the prize cell it is the prize.**
+> The knife-edge `q·log₂p = n` gives `γ_band = q/n = 1/log₂p`; `t = n/2 − q` exactly, so
+> `t/n = 127/256 = 1 − ρ − q/n` at `ρ = 1/2` — the prize radius **is** a capacity-minus-band
+> radius, and reaching it is exactly what `prize_of_pairSep` delivers. All three identities
+> verified in `experiments/r88_band_vs_capacity_cut.py` §0.
+
+> **`[EXACT]` The deployed parameter that plays this role already exists and already ships.**
+> Plonky3's `SecurityAssumption::CapacityBound` is `δ = 1 − ρ − η` with `η = ρ/20`, and its
+> conjectured-bits formula is `b = s·(−log₂(ρ+η)) + query_pow` (`security/src/assumption.rs`,
+> `[VERIFIED at source]` in #125's ledger). **The user's proposal is literally `η := q/n`.** So
+> the observation is not a new deployment idea — it is a proposal to replace an ad hoc `ρ/20`
+> with the band width. That makes it *checkable*, which is what §R88.2 does.
+
+### R88.2 PART 1 — the daylight, and it is the larger half
+
+The kill-test is one inequality. Is `γ_band ≥ γ*`, i.e. does the band edge already sit inside the
+proved strip? **No, and the miss is exact and `p`-independent:**
+
+```text
+      gamma_*        (1 + log2 n)/(2 log2 p)        1 + log2 n
+     ---------   =   ------------------------   =   ----------   =  10.5  at n = 2^20
+      gamma_band          1/log2 p                       2
+```
+
+verified for `log₂n ∈ {16,20,24}` × `log₂p ∈ {31,61,62,64,128,256}` in exact rational arithmetic
+(§1 of the script). **The best backoff anyone has proved is `(1+log₂n)/2` times wider than the
+band, at every field size and every rate**, and Johnson is wider still. So the proven regime is
+**not** "strictly below band capacity"; there is daylight, and the daylight is precisely the
+interval `(γ_band, γ*]` — which is exactly the interval `harith` covers.
+
+Priced at the deployed cards (query-phase bits `= s·(−log₂(ρ+g)) + ζ`; the Johnson and capacity
+columns reproduce the banked `66.0 / 116.0 / 75.1 / 61.0 / 102.0` to the printed digit):
+
+| deployment | Johnson | strip (`γ*`) | **band (`harith`)** | capacity | **DAYLIGHT** | overdraft | ratio |
+|---|---|---|---|---|---|---|---|
+| ethSTARK `ρ=1/4, s=41, ζ=20` | 61.00 | 71.01 | **98.24** | 102.00 | **27.23** | 3.76 | 7.25× |
+| Plonky3 Goldilocks `ρ=1/2, s=100, ζ=16` | 66.00 | 75.06 | **111.56** | 116.00 | **36.50** | 4.44 | 8.22× |
+| Stone/Cairo `ρ=1/16, s=24, ζ=24` | 72.00 | 75.41 | **112.27** | 120.00 | **36.87** | 7.73 | 4.77× |
+| Plonky3 KoalaBear `ρ=1/2, s=100, ζ=16` | 66.00 | *empty* | **106.98** | 116.00 | **40.98** | 9.02 | 4.54× |
+| Stwo M31-circle `ρ=1/2, s=70, ζ=26` | 61.00 | 66.54 | **92.79** | 96.00 | **26.25** | 3.21 | 8.19× |
+| prize cell `log₂p=256, ρ=1/2, s=100` | 50.00 | 88.63 | **98.88** | 100.00 | **10.25** | 1.12 | 9.13× |
+
+> **`[EXACT]` THE ANSWER TO PART 1. There is daylight and it dominates. `harith`'s practical
+> content is `26–41` bits per deployed card — `82–90%` of the whole conjecture gap above the
+> proved strip — against a residual overdraft of `3.2–9.0` bits that stays conjectural even after
+> `harith`. The premise "there is no problem if we use capacity up to the band" would be true only
+> if the proven boundary and the band boundary coincided; they miss by the exact factor
+> `(1+log₂n)/2`, and closing that miss IS the prize.**
+
+Two consequences that were not in the corpus before this round.
+
+> **`[EXACT]` (i) The shipped backoff is rate-dependent; the band is not.** `η = ρ/20` shrinks with
+> the rate while `γ_band = 1/log₂p` does not, so `η ≥ γ_band ⟺ ρ ≥ 20/log₂p`. At Goldilocks the
+> crossover is `ρ = 0.3125`: **only `ρ = 1/2` clears it**, and at `ρ ∈ {1/4, 1/8, 1/16}` the
+> deployed `CapacityBound` sits *strictly inside* the band edge — a radius `harith` would **not**
+> license even if proved. This is a second, independent audit finding on the same assumption that
+> #125 refuted at 31-bit bases.
+
+> **`[EXACT]` (ii) The band cut is a LARGE-FIELD statement.** At Plonky3-KoalaBear the band-edge
+> claim is `106.98` bits while #125's proven per-code **ceiling** is `99.01` bits (reproduced here
+> exactly from `δ_ceil = 0.4375`, i.e. `g_ceil = 0.0625 > 1/31 = γ_band`). The band edge is
+> **`7.97` bits above the ceiling**, and the covered strip is empty at 31-bit bases at every rate.
+> **`harith` does not rescue the small-field systems** — for them the honest statement remains
+> #125's: no list-based argument reaches their claimed number at all. Consistent with R79's
+> finding that the forcing threshold is polynomial in `1/γ`: small `log₂p` is the hostile regime
+> on both the deployment axis and the forcing axis, for the same reason (`γ_band = 1/log₂p`).
+
+### R88.3 PART 2(a) — the xi completion: the one question, answered
+
+The coordinator's question: *is our gamma-factor analogue determined by symmetry alone, i.e.
+computable without deciding `harith`?* The scanner's verbatim hit is exact and correctly sourced:
+
+> "In the adelic formulation developed in Tate's thesis, the so-called Gamma factor
+> `π^(−s/2)Γ(s/2)` is interpreted as the local zeta factor at the Archimedean place."
+
+**Answer: YES — and it was already done, at R44.3, forty-four rounds ago.** R44.3 banked exactly
+this structure, in these words: *"`F/√n` is unitary of order 4 … `√n` is precisely the
+self-dual-measure normalisation"* and *"`√π = Γ(1/2)` is the **archimedean local factor** — the
+Gamma factor of Tate's local functional equation at a real place."* Both constants are fixed by
+the self-duality of the finite Fourier transform (the `S`/`T` modular relations, #45; the
+corrected ring identity `c = √n·ζ₈`, R45.4) — **by symmetry alone, with no reference to the zero
+locus, hence computable without deciding `harith`.** R68 added the *analytic* member of the same
+family: the `L_q` normalisation of the Mahler functional is `Γ(1+q/2)^{1/q}`, equal to `1` at
+`q=2` (Parseval), `√π/2` at `q=1`, and `e^{−γ_E/2}` as `q→0` — and `harith`'s ledger is the `q→0`
+member. **One Γ at three points; all three symmetry-determined; none of them needs `harith`.**
+
+So the conjecture's hoped-for property holds. The honest verdict has two corrections to it.
+
+> **`[CORRECTION]` It is not the FIRST frame with a `harith`-independent archimedean object — it
+> is the EARLIEST, and it has been INERT since.** R68 priced the entire archimedean class the
+> Γ-factor governs at **`≤ 0.2180` bits** (provable, with an explicit attaining family:
+> antipodal-flip × Rudin–Shapiro), against the binding **`14.9943`-bit** wall at orbit 11. A
+> computable gamma factor was never the missing thing.
+
+> **`[EXACT]` THE DISTINCTION THE CONJECTURE CONFLATED.** There are two archimedean objects and
+> only one of them is a local factor.
+> - the archimedean **LOCAL FACTOR** — `√n`, `Γ(1/2)`, `Γ(1+q/2)^{1/q}` — a *normalisation*, fixed
+>   by self-duality, `harith`-independent, computed, banked, worth `≤ 0.2180` bits;
+> - the archimedean **GLOBAL SUP** — `|N(c(ζ))| < p^{q/2}` for every admissible band-vanishing
+>   `c = 1_A − 1_B` (R44.1/R80), `= R87`'s Birkhoff `L`, `= R86`'s `I(0)` — which **is** `harith`.
+>
+> A completion supplies the first and is silent about the second. **This is RH's own shape, not a
+> disanalogy:** `ξ(s) = [s(s−1)/2]·π^{−s/2}Γ(s/2)·ζ(s)`, the Γ-factor is known exactly, it
+> contributes the trivial zeros and the `s ↔ 1−s` symmetry, and knowing it is worth **zero** toward
+> RH, whose whole content is `ζ`'s zeros. **Taken faithfully the analogy PREDICTS the inertness the
+> corpus measured independently at R68.** That is the frame's real content, and it is a negative
+> prediction, correctly retrodicted. Tag: **CONTENT** — structurally faithful, and faithful enough
+> to transport the classical bad news.
+
+One structural limit must be stated so the completion is not over-sold.
+
+> **`[KILLED, inherited]` There is no completed *L-function* to build here.** R68 dig (2) killed the
+> Euler product with an arithmetic reason: an Euler product needs a `p`-**indexed** family of finite
+> factors, and R44.3 measured the census's geometric constants to be `p`-**independent** (`26/26`).
+> With no `L`-function there is no `ξ = γ_∞ · L`. What our object *does* have is the **product
+> formula** `∏_v |x|_v = 1` — R44's single cross-place relation, and the correct analogue of the
+> completed functional equation here. So the xi-completion transports as: *product formula with a
+> symmetry-determined factor at `∞`* (true, banked, inert), **not** as *completed zeta with a
+> critical strip* (no such object).
+
+### R88.4 PART 2(b)(c)(d) — the kill-tests
+
+**(b) Critical strip — the boundary-proven / interior-open shape. VOCAB.** The scanner flagged this
+as "more than pure vocabulary"; the adjudication is that it is not. Two independent breaks:
+
+> **`[KILL-TEST, R81 style]` The classical strip carries an INVOLUTION `s ↔ 1−s` whose FIXED LINE is
+> the target.** RH's target `Re(s) = 1/2` is the fixed set of the functional equation's symmetry;
+> the two proven edges `Re ∈ {0,1}` are exchanged by it. Our backoff axis has **no involution**:
+> `g ↦ ?` swapping Johnson and capacity does not exist, and our target `g → 0` is an **endpoint**,
+> not a fixed point of anything. Proven-at-both-edges/open-at-the-symmetric-centre is a different
+> shape from proven-at-one-end/open-toward-the-other.
+
+> **`[KILL-TEST]` The partial results live in different variables.** Conrey's `>40%` is partial *in
+> the target* (a proportion of zeros on the line); our `γ*` is partial *in the parameter* (a proved
+> sub-interval of backoffs). One is a density theorem about the object; the other is a coverage
+> theorem about the family. Not the same kind of encroachment.
+
+What is left is "proven at the edge, open inside", which R74/R80 already identified as the generic
+shape of a hard problem — matching it carries almost no information. **VOCAB.**
+
+**(c) Euler-product divergence in the strip. VOCAB, already killed, and the new kill is cleaner.**
+The scanner correctly flagged that strip-divergence is an *inference* from "both sides converge for
+`Re(s) > 1`", not a quotable sentence — so the seed's own statement is one step weaker than
+advertised. Beyond that:
+
+> **`[KILL]` Our product formula is FINITE and exact everywhere.** `∏_v |x|_v = 1` runs over the
+> finitely many places dividing `N(x)`; it converges at every point of every parameter, so **there
+> is no half-plane of convergence and therefore no region of divergence to rhyme with**. The shared
+> slogan "the local factorisation fails exactly where the interesting behaviour lives" names two
+> different mechanisms: ours is a **theorem** that finite-place data is *extremal and insufficient*
+> (R44, strong approximation: `ℚ(ζ_n)` dense in the finite adeles), theirs is a *convergence
+> failure* of an infinite product. Same slogan, disjoint causes. **VOCAB**; nothing new banked
+> (R68 dig 2 already holds the kill).
+
+**(d) Voronin universality. VOCAB, with one keeper.** Three independent disanalogies, each fatal on
+its own:
+
+> **`[KILL 1]` Decidability and cardinality.** `harith` is a single assertion about one fixed finite
+> object, hence decidable, hence a true `Σ₁` sentence provable in `Q` (R39.5); RH is a statement
+> about infinitely many zeros with no such status. Any transport of "open in the interior" that
+> ignores this reproduces the error R80 already corrected.
+
+> **`[KILL 2]` The rigidity direction is INVERTED.** Universality says `ζ` approximates *every*
+> zero-free holomorphic function on compacta in `1/2 < Re < 1` — **maximal non-rigidity**. `harith`
+> is a **rigidity** statement (every same-fibre pair is block-reachable, R83). An analogue of
+> universality for our band would exhibit band-constrained configurations approximating everything,
+> which is what a **counterexample** to `harith` looks like. The seed points the wrong way, in
+> R85's genre.
+
+> **`[KILL 3]` The hypertranscendence angle INVERTS TOO — and the corpus already priced it.** The
+> scanner's clean negative is useful here: the page carries the underlying fact (`ζ` satisfies no
+> differential-difference equation `Φ{ζ(s+h₁), ζ'(s+h₁), …} = 0` unless `Φ ≡ 0`) without the
+> Ostrowski/hypertranscendence attribution, so the seed must be read as *"`ζ` satisfies no algebraic
+> recursion"*. **Our object satisfies one**: R10's exact fold recursion (`N_{v+1}` = positive
+> quadratic convolution of `N_v` via `Rigidity.twist`), and **R38 measured its self-similarity at
+> EXACTLY ZERO bits**. So the two objects sit on opposite sides: part of `ζ`'s difficulty is having
+> no recursion, and our difficulty survives *despite* having one.
+
+> **`[KEEPER, diagnostic only]` The ineffectivity rhyme with R39.5.** Voronin 1975 is ineffective;
+> the effective versions carry `t ≤ exp(exp(10/ε^13))` (Garunkštis 2003). R39.5 says `harith` is
+> decidable with a brute `Σ₁` witness of `~2^1048519.5` lines (R31.2). **Same phenomenon class —
+> existence certified without construction, the certificate unusable — different mechanism**
+> (Bohr almost-periodicity/rearrangement vs finite search-space size). Recorded as a diagnostic; it
+> does not transport a technique, and R82/R84 already exhausted the constructive-attack direction.
+> The Voronin non-vanishing hypothesis being *forced* by `ζ`'s own conjectural non-vanishing
+> ("if we start with a holomorphic function with an isolated zero, then any 'nearby' holomorphic
+> function will also have a zero") rhymes with our vacuum-uniqueness clause in the same soft way:
+> an approximation theorem must exclude what the target itself excludes. Generic; not banked.
+
+> **`[SLOGAN KILLED]` "`harith` is to our band what RH is to the strip" is an R81-type PUN.** The
+> words *band* and *strip* carry the transport, and each of decidability (KILL 1), rigidity
+> direction (KILL 2), and the missing involution (b) breaks it independently. R81's lesson applies
+> verbatim: a shape match between a *parameter interval* and a *complex strip* is a coincidence of
+> the word "interval" unless a mechanism crosses.
+
+### R88.5 What changed
+
+```text
+   ADDED  [EXACT] PART 1 CUT: the deployed parameter that IS "the band boundary" is the
+                  proximity parameter delta = 1-rho-g with g = gamma_band = q/n = 1/log2 p;
+                  Plonky3's CapacityBound (delta = 1-rho-eta, eta = rho/20) already ships
+                  that exact shape, so the observation reads "set eta := q/n".  At the
+                  prize the band edge IS the prize: t = n/2-q, t/n = 1-rho-q/n at rho=1/2
+   ADDED  [EXACT] THERE IS DAYLIGHT: gamma_*/gamma_band = (1+log2 n)/2 EXACTLY and
+                  p-independently (= 10.5 at n = 2^20).  The proven regime and the band
+                  edge do NOT coincide; the miss is that exact factor
+   ADDED  [EXACT] PRICED: daylight 27.23 / 36.50 / 36.87 / 40.98 / 26.25 bits (ethSTARK /
+                  Goldilocks / Stone / KoalaBear / Stwo) vs residual overdrafts 3.76 /
+                  4.44 / 7.73 / 9.02 / 3.21 -- ratio 4.5x-9.1x.  harith's practical
+                  content is 82-90% of the gap, NOT "only the overdraft bits"
+   ADDED  [EXACT] the shipped eta = rho/20 is RATE-DEPENDENT, the band is not; crossover
+                  rho = 20/log2 p, so at Goldilocks rho <= 1/4 ships INSIDE the band edge
+   ADDED  [EXACT] at KoalaBear the band edge (106.98 b) is 7.97 b ABOVE #125's proven
+                  ceiling (99.01 b, reproduced exactly) and the strip is empty: the band
+                  cut is a LARGE-FIELD statement and harith does not rescue 31-bit bases
+   ADDED  [EXACT] PART 2(a): the gamma-factor analogue IS symmetry-determined and IS
+                  computable without deciding harith -- but it was banked at R44.3
+                  (sqrt(n), Gamma(1/2)) and priced at R68 (<= 0.2180 bits).  NOT the first
+                  such frame, the earliest one, inert for 44 rounds
+   ADDED  [EXACT] the conflation named: archimedean LOCAL FACTOR (normalisation,
+                  symmetry-fixed, computable, <= 0.2180 b) vs archimedean GLOBAL SUP
+                  (= R44's missing input = R87's L = harith).  A completion supplies the
+                  first and is silent about the second -- which is RH's own shape, so the
+                  faithful analogy PREDICTS the inertness R68 measured
+   KILLED         (b) critical-strip shape: no involution on our axis, target is an
+                  ENDPOINT not a symmetry-fixed line; partial results live in different
+                  variables.  VOCAB
+   KILLED         (c) Euler product: our product formula is FINITE and exact everywhere --
+                  no convergence half-plane, hence no divergence region.  Inherits R68
+                  dig (2)'s p-independence kill.  VOCAB
+   KILLED         (d) Voronin: decidable/single-instance (R39.5); universality is maximal
+                  NON-rigidity while harith is rigidity (direction inverted); the
+                  hypertranscendence angle inverts too (R10's exact fold recursion exists
+                  and R38 priced it at ZERO).  "harith : band :: RH : strip" is an
+                  R81-type PUN.  VOCAB, one diagnostic keeper (R39.5 ineffectivity rhyme)
+   BIT-GAIN       0.0000.  Part 1 prices what harith is WORTH (26-41 bits per deployed
+                  card) and names where it is worthless (31-bit bases); part 2 confirms
+                  the one computable archimedean object was already banked and is inert
+```
+
+**The finding, in two sentences.** *Part 1:* "use capacity up to the band" is the right **shape** —
+a sub-capacity radius does suffice and the industry already ships that shape as Plonky3's
+`CapacityBound` — but it is **not** the proven regime, because the best proved backoff `γ*` misses
+the band width `q/n` by the exact, field-size-independent factor `(1+log₂n)/2 = 10.5`, and that
+daylight is worth `26–41` bits at every large-field deployed card against a residual overdraft of
+only `3.2–9.0`, so `harith`'s practical content is `82–90%` of the gap and not the overdraft — while
+at 31-bit bases the band edge sits `7.97` bits *above* #125's proven ceiling, so the whole band cut
+is a large-field statement. *Part 2:* the xi-completion seed is the one that survives, and it
+survives by **retrodicting a negative** — our gamma factor really is determined by symmetry alone
+and really is computable without deciding `harith`, which is precisely why it is worth `≤ 0.2180`
+bits: a completion supplies the archimedean **local factor**, `harith` is the archimedean **global
+sup**, and the classical Γ-factor's independence from RH is the analogy correctly telling us so;
+the strip, the Euler product and Voronin are vocabulary, each killed on contact by a different
+structural fact (no involution; a finite product; inverted rigidity direction).
