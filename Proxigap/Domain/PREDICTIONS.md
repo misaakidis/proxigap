@@ -484,3 +484,17 @@ order **8** and keeps being paired with two-valued objects (the Hilbert
 symbol; the metaplectic double cover, whose kernel is `ℤ/2ℤ` verbatim).
 **Check the order first.** The anomaly's home is the Weil index in `μ₈` =
 Milgram's `σ = 1` (R55), inside the `ℤ/8` of finite quadratic forms (R58).
+
+H7. **Macroscopic dyadic tower (added 2026-07-30).** In quadratic-
+    parametric (Mathieu-class) platforms — cascaded degenerate OPOs,
+    nested Faraday waves, varactor divider chains — the SPONTANEOUS
+    subharmonic lattice is exactly the dyadic tower {f/2^l}, with
+    geometrically narrowing tongue widths, and odd division (f/3)
+    never arises without a nameable class exit (cubic nonlinearity,
+    injection locking, dissipative Arnold tongue). Source: the Mathieu
+    tongue structure + the chain condition; design in
+    notes/dtc_experiment_design.md (M1-M3). Status: OPEN — M1's graded
+    tower (widths + phase lattice + /3 exclusion in one device) is
+    unmeasured; M3's engineering record is informal prior art to be
+    compiled. The classical shadow of H1′, deliberately free of the
+    entanglement class boundary.

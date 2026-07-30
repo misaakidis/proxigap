@@ -81,32 +81,42 @@ def cell_B():
                 return False
         return True
     ok_all = True
-    for v, q in ((5, 4), (5, 6), (6, 4), (6, 8)):
+    CAP = 300          # bounded sample of pairs per (n, q, size) cell
+    # PTE pairs need |M| >= D = d0(q); cosets of mu_D are the canonical examples
+    for v, q, sizes in ((4, 2, (4,)), (4, 3, (4,)), (4, 4, (8,)),
+                        (5, 2, (4,)), (5, 3, (4,))):
         n = 1 << v
-        found = 0
-        checked = 0
-        for size in (3, 4):
+        half = n // 2
+        def sig(mult, N, Q):
+            H = N // 2
+            out = []
+            for r in range(1, Q + 1):
+                d = Counter()
+                for j, m in mult.items(): d[(r * j) % N] += m
+                out.append(tuple(d.get(j, 0) - d.get(j + H, 0) for j in range(H)))
+            return tuple(out)
+        found = checked = 0
+        for size in sizes:
+            cls = defaultdict(list)
             for A in combinations(range(n), size):
-                for B in combinations(range(n), size):
-                    if A >= B: continue
-                    MA = Counter(A); MB = Counter(B)
-                    if not pte_equal(MA, MB, n, q): continue
+                cls[sig(Counter(A), n, q)].append(A)
+            for grp in cls.values():
+                if len(grp) < 2: continue
+                for A, B in combinations(grp[:25], 2):     # bounded per class
+                    if checked >= CAP: break
                     found += 1
-                    # fold: j -> 2j on Z/n lands in 2Z/n = Z/(n/2) via j' = j
                     fA = Counter(); fB = Counter()
-                    for j, m in MA.items(): fA[j % (n // 2)] += m
-                    for j, m in MB.items(): fB[j % (n // 2)] += m
+                    for j in A: fA[j % half] += 1
+                    for j in B: fB[j % half] += 1
                     qq = q // 2
                     if qq >= 1:
                         checked += 1
-                        if not pte_equal(fA, fB, n // 2, qq):
+                        if sig(fA, half, qq) != sig(fB, half, qq):
                             ok_all = False
                             print(f"    COUNTEREXAMPLE n={n} q={q}: {A} {B}")
-                    if found > 400: break
-                if found > 400: break
-            if found > 400: break
-        print(f"  n = {n:3d}, q = {q}: PTE pairs found {found:5d}, descent checked"
-              f" {checked:5d}, all descend to (n/2, {q//2}): {ok_all}")
+                if checked >= CAP: break
+        print(f"  n = {n:3d}, q = {q}: PTE pairs sampled {found:5d}, descent checked"
+              f" {checked:5d}, ALL descend to (n/2, {q//2}): {ok_all}")
     print()
     print("  IDENTITY: the fold is x -> x^2, so for the multiset pushforward")
     print("    p_r(fold M) = sum_{x in M} (x^2)^r = p_{2r}(M).")
@@ -122,7 +132,7 @@ def cell_B():
     print("    plus covariance, NOT shell-preservation of the band (cell A).")
 
 # ------------------------------------------------------------------ cell C
-def cell_C(v=5, q=4):
+def cell_C(v=4, q=2):
     print()
     print("=" * 74)
     print("C. THE RENAMING CHAIN: fibre = mouth bundle, so mouths = Lambda_max - 1")
@@ -136,7 +146,7 @@ def cell_C(v=5, q=4):
             for j in A: d[(r * j) % n] += 1
             out.append(tuple(d.get(j, 0) - d.get(j + half, 0) for j in range(half)))
         return tuple(out)
-    for size in (3, 4):
+    for size in (4, 8):
         cls = defaultdict(list)
         for A in combinations(range(n), size):
             cls[sig(A)].append(A)

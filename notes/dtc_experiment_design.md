@@ -457,3 +457,75 @@ anything about a Floquet Hamiltonian. The bridge from (i)+(ii) to a laboratory �
 shells are legs, so that (i) becomes an observable. That is the honest status — the theory supplies
 the target structure and the graded-amplitude prediction; it does not derive that any natural system
 is of this form. The token bridge (PREDICTIONS.md §H scope note) is untouched by anything here.
+
+---
+
+# Macroscopic companions (2026-07-30, orchestrator concept note; user links: Floquet theory, Mathieu functions; hardening banked for the designer)
+
+The user asks for a macroscopic realization, e.g. with light. The
+Mathieu connection makes three available, ordered by cost.
+
+## The Mathieu frame (why /2 is classically privileged)
+
+Parametric resonance IS the Mathieu equation; its instability tongues
+sit at ω₀ ≈ n·(f/2), and the FIRST tongue — response at f/2, the
+subharmonic — is the widest, with tongue widths shrinking like ε^n in
+the drive strength. Division by 2 is the classically robust parametric
+process; genuine /3 frequency division is not a Mathieu tongue at all
+(it needs cubic/dissipative locking — a different process class).
+Classical driven systems also select the dyadic cascade dynamically:
+the universal Feigenbaum route to chaos is 2 → 4 → 8 → …, with odd
+periods appearing only as narrow windows inside chaos. The classical
+world already prefers the dyadic ladder; the proposals below make the
+preference a measured, graded object.
+
+## M1 — LIGHT: the cascaded degenerate-OPO tower (the flagship)
+
+A chain of degenerate optical parametric oscillators (χ⁽²⁾ cavities),
+each dividing frequency by exactly 2: pump ω → ω/2 → ω/4 → ω/8. Each
+stage is one v₂ shell IN LIGHT; the output comb {ω/2^l} is the dyadic
+tower as an optical spectrum, on a table.
+Measurables: (i) the tower itself (three rungs beats every DTC
+platform — 8T has never been seen in matter; ω/8 is routine-adjacent
+in optics); (ii) tongue width vs rung (predicted geometric narrowing —
+the optical analogue of the rigidity grading); (iii) phase-coherence
+across rungs (each divide-by-2 has a ℤ₂ phase choice — the cascade's
+phase lattice is the divisor lattice, and phase-slip statistics probe
+it); (iv) THE CLASS-BOUNDARY PROBE: attempt /3 division in the same
+hardware — predicted to require leaving the quadratic-parametric class
+(cubic nonlinearity or injection locking), never to arise
+spontaneously. Existing art: optical frequency division and cascaded
+downconversion exist separately; the graded-tower measurement (widths
++ phase lattice + the /3 exclusion, in one device) does not.
+
+## M2 — WATER: nested Faraday waves (the demonstrator)
+
+Faraday's 1831 experiment is the original macroscopic period-doubler:
+a vertically shaken tank shows surface waves at f/2 (a Mathieu tongue,
+visibly). The nested protocol (P8's fluid form): modulate the drive
+AMPLITUDE at f/2 to open a second parametric process at f/4 — two
+rungs of the tower in a water tank, visible by eye with strobing.
+Cheap enough for a classroom; the point is not precision but that the
+dyadic tower is substrate-independent, as a constraint layer should
+be.
+
+## M3 — ELECTRONICS: the parametric divider chain (the engineering echo)
+
+Microwave engineering has known for decades that regenerative/varactor
+parametric dividers do /2 natively and odd division needs added mixer
+topology. A chain of off-the-shelf /2 dividers is the tower in RF;
+the measured robustness asymmetry (/2 spontaneous, /3 engineered) is
+the class boundary as an engineering fact. Zero new physics — its
+value is as the cheapest quantitative dataset for the tongue-width
+grading.
+
+## Honesty notes
+
+These test the TYPE's classical shadow (Mathieu/parametric structure),
+not quantum eigenstate order: no MBL, no entanglement class boundary —
+the α*/wormhole question does not arise here, which is exactly why the
+classical version is clean. The Feigenbaum framing is kept structural
+(the cascade is dyadic) with no claim on δ = 4.669. Registry entry H7
+records the prediction: in quadratic-parametric platforms the
+spontaneous subharmonic lattice is exactly the dyadic tower; odd
+division demands a nameable class exit.
