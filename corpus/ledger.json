@@ -5131,7 +5131,8 @@
           "to": "GALOIS.BAND.ORBIT.UNGATED",
           "kind": "bounds"
         }
-      ]
+      ],
+      "note": "CORRECTED BY R68 (2026-07-30, HEIGHT.FAMILY.IS.DIRECTION.WRONG.AND.THE.ESTIMATE.IS.ATTAINED): the \"total slack available from improving EVERY archimedean step = gamma/(2 ln 2) = 0.4164\" figure is the FLIP x GENERIC line -- it applies e^{-gamma/2} to the bound 2 sqrt(t). Three distinct lines, all now measured: generic pair 0.9164 (the generic QM is sqrt(2t), a factor sqrt2 under the bound, because mean_{m odd}|c^(m)|^2 = 4t - ||c_fold||^2 exactly and ||c_fold||^2 ~ 2t generically); flip x generic 0.4164; flip x Rudin-Shapiro <= 0.2180, which is the only one that bounds what a PROOF can gain, since the Parseval/AM-GM step is an EQUALITY on the admissible antipodal-flip class B = A + n/2 and flip x flat is admissible at the prize's own density. Mode 12 is therefore STRONGER than recorded: tight to 2.1%, with an explicit attaining family, and the residual wall after spending every archimedean bit is 14.7763 at orbit 11. Also: angle 4's GM/QM measurement divides out QM, which is exactly where the 0.5 bits live; R68 measured the QM channel on the same 89 witnesses and it is null too."
     },
     "COUNTING.FRAME.UNGATED.LP.LIVE": {
       "id": "COUNTING.FRAME.UNGATED.LP.LIVE",
@@ -6626,7 +6627,18 @@
       "track": "domain",
       "technique": "height theory / Mahler measure / product formula",
       "payoff": "0.0000 bits toward harith; the archimedean-estimate class capped at &lt;= 0.2180 bits (was recorded 0.4164)",
-      "edges": []
+      "edges": [
+        {
+          "to": "TIGHT.ESTIMATE.WALL.MODE12",
+          "kind": "bounds"
+        },
+        {
+          "to": "SYMPLECTIC.FRAME.IS.FINITE.HENCE.OFF.HARITH.CRITICAL.PATH",
+          "kind": "implies",
+          "under": "R67 sent the missing input to the height/Mahler family; R68 prices that family and finds it direction-wrong, so R44's two instruments reduce to one (exact global evaluation)."
+        }
+      ],
+      "fence": "R68 corrects mode 12's slack figure: 0.4164 is the flip x generic line; the generic-pair gap is 0.9164 and the PROVABLE gap is &lt;= 0.2180 bits, since the Parseval step is an equality on the antipodal-flip class and flip x Rudin-Shapiro is admissible. Mode 12 tightens from 4.2% to 2.1%."
     }
   }
 }

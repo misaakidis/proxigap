@@ -639,3 +639,33 @@ program's two goals are one goal stated twice.
   term (0.196%, 0.00282 bits).** Statements equating the sliver with
   16√π are limit statements only; the exact constant is rational
   (Sliver.lean, SLIVER.RATIONAL.THM, certified bracket).
+
+### §14 addendum (2026-07-30, from task #118 / R68) — A1's route list, repriced
+
+R44 left exactly two admissible instruments for `harith`: an **archimedean size
+input** or an **exact global evaluation**. R67 removed the symplectic frame from
+the first (it is finite everywhere). R68 prices what remains of it:
+
+- **The named height family is direction-wrong as a class.** Lehmer, Dobrowolski,
+  Voutier, Smyth, Schinzel–Zassenhaus, Bogomolov/Zhang/Amoroso–David are all
+  **lower** bounds on archimedean size — and the `𝔭`-adic hypothesis already forces
+  `|N(x)| ≥ p^{q/2}`, extremally. Two lower bounds never conflict, so the family is
+  **logically inert**: 0.0000 bits. `harith` is *not* equivalent to any Lehmer-type
+  statement; it needs an **upper** bound on a height.
+- **The size estimate is attained, so its branch is capped at `≤ 0.2180` bits.**
+  `mean_{m odd}|ĉ(m)|² = 4t − ‖c_fold‖²` exactly, so `NormBound`'s Parseval/AM–GM
+  step is an **equality** on the antipodal-flip class `M' = M + n/2` — admissible,
+  and never coset-constant, hence exactly what `harith` must exclude. Flip ×
+  Rudin–Shapiro is an explicit admissible family within `0.2180` bits of the whole
+  bound. Mode 12 tightens to **2.1%**; residual wall **`14.7763` at orbit 11**.
+- **So A1's live route is (2), exact algebraic evaluation at the dyadic rows.** The
+  archimedean branch survives only in a **band-aware** form (a size bound that uses
+  the mod-`p` hypothesis), and all three measured archimedean channels — R16's
+  `GM/QM`, `NEG.DEPLETION`, and R68's new `QM` channel — are null.
+
+**Cumulative-rules addendum.** *Price a bound against its own equality case, not
+against its typical value.* Mode 12's `0.4164` was a typical-vs-bound gap; the
+proof-relevant number is bound-vs-supremum, and the supremum had an explicit
+extremiser nobody had looked for. Any future "the estimate is only X% off" claim
+must say which of the three lines it means (generic, extremal-class-generic,
+extremal-class-extremal).
