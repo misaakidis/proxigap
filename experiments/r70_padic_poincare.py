@@ -1,0 +1,267 @@
+"""R70 (task #121) -- p-adic Poincare / Vladimirov operators / hierarchical Dirichlet forms.
+
+Pre-registration (DEEP seed, 2026-07-30): (a) STRUCTURE likely exact -- eigenspaces = the v_2
+filtration, optimal Poincare constant = our exact gap, Kozyrev wavelets = our coset-character
+basis; (b) HARITH pre-registered INERT by R68's 0.2180-bit cap unless the form yields an exact
+IDENTITY at the dyadic rows.
+
+Sections
+  A  [EXACT] hierarchical symbol <=> function of v_2(r): eigenspaces = the v_2 level sets
+             = R36's Galois orbits.  Every Vladimirov-type operator is Galois-equivariant
+  B  [EXACT] Kozyrev wavelets at p = 2 are Haar wavelets are COSET-EXCHANGE differences --
+             the wavelet basis IS the char-0 solution set of the band condition
+  C  [EXACT] the optimal Poincare constant, computed as an exact dyadic rational
+  D  [EXACT] the placement law verified: the ultrametric constant is pi-FREE at every level
+             and in the limit, while the cyclic gap is |1 - zeta_n|^2 -- the SAME element
+             whose 2-adic valuation drives R69's exact evaluation
+  E  harith: PRICED INERT -- a hierarchical form sees only the GALOIS CLOSURE of the band
+
+Stdlib only; every constant an exact Fraction.
+"""
+import math
+from fractions import Fraction
+
+
+def v2(x, v):
+    if x == 0:
+        return v
+    k = 0
+    while x % 2 == 0:
+        x //= 2
+        k += 1
+    return k
+
+
+# ------------------------------------------------------------------ A
+
+def shell_char_sum(s, r, v):
+    """sum_{y : v_2(y) = s} zeta^{r y}  (an INTEGER), n = 2^v."""
+    n = 1 << v
+    m = 1 << (v - s)               # order of zeta^{2^s}
+    allsum = m if r % m == 0 else 0
+    evensum = (m // 2) if (m // 2) and r % (m // 2) == 0 else 0
+    return allsum - evensum
+
+
+def symbol(r, v, alpha=1):
+    """lambda(r) for the ultrametric jump kernel J(x,y) = |x-y|_2^{-(1+alpha)}
+    = 2^{v_2(x-y)(1+alpha)}:   lambda(r) = sum_{y != 0} J(0,y)(1 - zeta^{r y}).
+    Exact integer."""
+    tot = 0
+    for s in range(v):
+        size = 1 << (v - s - 1)
+        tot += (1 << (s * (1 + alpha))) * (size - shell_char_sum(s, r, v))
+    return tot
+
+
+def section_A():
+    print("=" * 78)
+    print("A.  [EXACT] hierarchical symbol = a function of v_2(r): the eigenspaces ARE")
+    print("    the v_2 level sets, i.e. R36's Galois orbits")
+    print("=" * 78)
+    print("  Any kernel J(x,y) depending only on |x-y|_2 has symbol lambda(r) constant on")
+    print("  each v_2 level, because the level-s shell character sums are")
+    print("     sum_{v_2(y)=s} zeta^{ry} = [2^{v-s} if 2^{v-s} | r] - [2^{v-s-1} if 2^{v-s-1} | r]")
+    print("  which depends on r only through v_2(r).  Verified (alpha = 1):")
+    for v in (4, 5, 6):
+        n = 1 << v
+        bylvl = {}
+        for r in range(1, n):
+            bylvl.setdefault(v2(r, v), set()).add(symbol(r, v))
+        ok = all(len(s) == 1 for s in bylvl.values())
+        print("   v=%d  n=%3d : levels %s   lambda constant on each level: %s"
+              % (v, n, sorted(bylvl), ok))
+        print("        lambda by level : %s"
+              % {k: sorted(s)[0] for k, s in sorted(bylvl.items())})
+    print()
+    print("  R36 [THM]: 'the Galois orbits of the nonzero row indices are EXACTLY the v_2")
+    print("  level sets'.  Therefore:")
+    print("   * the Vladimirov/hierarchical eigenspaces = the Galois orbits = the SHELLS")
+    print("     (13 of them at the prize, v_2 = 0..12 for the band's closure);")
+    print("   * EVERY hierarchical operator is automatically GALOIS-EQUIVARIANT, and every")
+    print("     Galois-equivariant diagonal operator is hierarchical.  The two commutants")
+    print("     coincide -- one decomposition with three names (spectral / Galois / radial).")
+
+
+# ------------------------------------------------------------------ B
+
+def haar_wavelet(v, j, a):
+    """1_{a + H_{j+1}} - 1_{a + 2^j + H_{j+1}} on Z/2^v, H_j = 2^j Z/2^v."""
+    n = 1 << v
+    w = [0] * n
+    step = 1 << (j + 1)
+    for x in range(a % step, n, step):
+        w[x] += 1
+    for x in range((a + (1 << j)) % step, n, step):
+        w[x] -= 1
+    return w
+
+
+def fourier_support_levels(w, v):
+    n = 1 << v
+    lv = set()
+    for r in range(1, n):
+        s = sum(w[x] * complex(math.cos(2 * math.pi * r * x / n),
+                              math.sin(2 * math.pi * r * x / n)) for x in range(n))
+        if abs(s) > 1e-8:
+            lv.add(v2(r, v))
+    return sorted(lv)
+
+
+def section_B():
+    print()
+    print("=" * 78)
+    print("B.  [EXACT] Kozyrev wavelets (p = 2) = Haar wavelets = COSET-EXCHANGE differences")
+    print("=" * 78)
+    print("  Source, verbatim (Kozyrev, 'Wavelet theory as p-adic spectral analysis'):")
+    print("    D^alpha theta_{gamma j a} = p^{alpha(1-gamma)} theta_{gamma j a}, and")
+    print("    'for p=2, this provides an equivalence between the basis of eigenfunctions of")
+    print("     the Vladimirov operator and the wavelet basis in L^2(R_+) generated by the")
+    print("     HAAR wavelet.'")
+    print()
+    print("  On our finite tower a Haar wavelet is  w = 1_C - 1_C'  with C, C' the two")
+    print("  H_{j+1}-cosets inside one H_j-coset -- i.e. EXACTLY a coset exchange, which is")
+    print("  the char-0 solution set of the band condition (the condensate; note 9.2's")
+    print("  coset-exchange class).  Each is level-pure:")
+    for v in (4, 5):
+        for j in range(0, v - 1):
+            w = haar_wavelet(v, j, 1)
+            print("   v=%d j=%d : support size %2d , Fourier levels %s  (predicted {%d})"
+                  % (v, j, sum(abs(x) for x in w), fourier_support_levels(w, v), v - j - 1))
+    print()
+    print("  ==> THE WAVELET BASIS IS THE DEGENERATE SOLUTION SET.  Kozyrev's basis")
+    print("  diagonalises every hierarchical operator; our band condition's char-0 kernel")
+    print("  is spanned by exactly those vectors.  So 'the model's vacuum = the wavelet")
+    print("  basis' is an identity, and harith is the statement that the mod-p kernel does")
+    print("  not grow past the wavelet span.  A restatement (0.0000 bits) but the sharpest")
+    print("  dictionary entry of the round.")
+
+
+# ------------------------------------------------------------------ C
+
+def section_C():
+    print()
+    print("=" * 78)
+    print("C.  [EXACT] the optimal Poincare constant, as an exact dyadic rational")
+    print("=" * 78)
+    print("  Source, verbatim (Wikipedia, Poincare inequality): 'the Rayleigh quotient for")
+    print("  the Laplace operator' is minimised by the principal eigenfunction, giving")
+    print("  '||u||_{L2}^2 <= lambda_1^{-1} ||grad u||^2' and 'the constant lambda1 is optimal'.")
+    print("  The mechanism transfers verbatim: our form is diagonal, so")
+    print("     C_opt = 1/lambda_1 ,  lambda_1 = min over r != 0 of lambda(r)")
+    print("  and by section A the minimum sits at the COARSEST mode, v_2(r) = v-1, i.e.")
+    print("  r = n/2: the antipodal mode, the FIRST SHELL MODE.  Exactly:")
+    print("     v    lambda_1 = lambda(n/2)        C_opt = 1/lambda_1        C_opt as 2-adic")
+    for v in range(3, 11):
+        n = 1 << v
+        l1 = symbol(n // 2, v, 1)
+        C = Fraction(1, l1)
+        print("    %2d    %-24d  %-22s  %s"
+              % (v, l1, str(C), "2^-%d * %d^-1" % (v2(l1, 64), l1 >> v2(l1, 64))))
+    print()
+    print("  CLOSED FORM, read off and then verified: lambda_1 = 2^v = n exactly, so")
+    print("     C_opt = 1/n  =  2^{-v}   at every level of the tower.")
+    for v in range(3, 13):
+        n = 1 << v
+        assert symbol(n // 2, v, 1) == n, "lambda_1 = n failed at v = %d" % v
+    print("     asserted for v = 3..12: lambda_1 == n, no exceptions.")
+    print("  (The coarsest mode is chi_{n/2}(x) = (-1)^x, the ANTIPODAL mode -- the same")
+    print("   mode whose vanishing is R40.1/Lam-Leung's antipodal classification and whose")
+    print("   flip class R68 identified as the archimedean estimate's equality case.)")
+    print()
+    print("  ==> C_opt is an exact DYADIC RATIONAL at every level of the tower: no")
+    print("  transcendental, no pi, no estimate.  Contrast the literature, verbatim:")
+    print("  Payne-Weinberger gives 'd/2 for p = 1, d/pi for p = 2' and these are 'the best")
+    print("  possible estimate on the Poincare constant in terms of the diameter alone',")
+    print("  while 'determining the Poincare constant is, in general, a very hard task'.")
+    print("  Here it is not hard, and section D says why.")
+
+
+# ------------------------------------------------------------------ D
+
+def section_D():
+    print()
+    print("=" * 78)
+    print("D.  [EXACT] the placement law: pi-free ultrametric, |1 - zeta_n|^2 archimedean")
+    print("=" * 78)
+    print("  The CYCLIC (nearest-neighbour, archimedean) Laplacian on Z/n has")
+    print("     lambda_1^cyc = 2 - 2cos(2 pi/n) = 4 sin^2(pi/n) = |1 - zeta_n|^2 ,")
+    print("  an ALGEBRAIC number at every finite n, whose scaled limit is (2 pi/n)^2 --")
+    print("  Wirtinger.  So pi appears EXACTLY IN THE LIMIT and never at finite level:")
+    for v in (3, 4, 5, 6, 10, 20):
+        n = 1 << v
+        lam = 2 - 2 * math.cos(2 * math.pi / n)
+        print("    n = 2^%-2d : |1-zeta_n|^2 = %.12f , (2pi/n)^2 = %.12f , ratio %.9f"
+              % (v, lam, (2 * math.pi / n) ** 2, lam / (2 * math.pi / n) ** 2))
+    print()
+    print("  THE CROSS-ROUND IDENTIFICATION.  1 - zeta_n is the UNIFORMIZER of the unique")
+    print("  prime above 2 ((2) = (1-zeta)^{phi(n)}), which is exactly the element R69's")
+    print("  exact evaluation runs on.  So:")
+    print("     archimedean:  |1 - zeta_n|^2 = the CYCLIC spectral gap (Wirtinger, -> pi)")
+    print("     place 2    :  v(1 - zeta_n) = 1 = the RAMIFICATION (R69's v_2(sepRes))")
+    print("     product formula ties them: prod_{u odd}(1 - zeta^u) = Phi_n(1) = 2.")
+    print("  ONE ELEMENT, TWO PLACES: the Poincare/Wirtinger constant and R69's valuation")
+    print("  are the two local avatars of 1 - zeta.  Verified: Phi_n(1) = 2 and")
+    print("  prod_{u odd} |1 - zeta^u|^2 = 4:")
+    for v in (3, 4, 5, 6):
+        n = 1 << v
+        pr = 1.0
+        for u in range(1, n, 2):
+            pr *= abs(complex(1, 0) - complex(math.cos(2 * math.pi * u / n),
+                                              math.sin(2 * math.pi * u / n))) ** 2
+        print("    n = 2^%d : prod |1-zeta^u|^2 = %.10f  (= 4)" % (v, pr))
+    print()
+    print("  THE PLACEMENT LAW, now with three instances: R68 placed pi as Gamma(1/2) in")
+    print("  the COUNT's Stirling factor; here pi is the archimedean LIMIT of the cyclic")
+    print("  gap; and the ultrametric gap is a dyadic rational at every level AND in the")
+    print("  limit (Kozyrev's spectrum is {p^{alpha(1-gamma)}} -- powers of p forever).")
+    print("  LIMIT-THEOREM CANDIDATE (clean, formalizable): the finite cyclic Wirtinger")
+    print("  constant 1/(4 sin^2(pi/n)) is algebraic of degree phi(n)/2 for every n, and")
+    print("  n^2/(4 pi^2) is its limit -- so 'the domain proves its archimedean constant'")
+    print("  in the Wallis sense: pi is not in the finite model, it is the LIMIT of the")
+    print("  finite model's algebraic gaps.")
+
+
+# ------------------------------------------------------------------ E
+
+def section_E():
+    print()
+    print("=" * 78)
+    print("E.  harith: PRICED INERT, and the reason is a row count")
+    print("=" * 78)
+    v, q = 20, 4096
+    n = 1 << v
+    closure = sum(1 for r in range(0, 1) for _ in ())          # placeholder
+    # |{r : v_2(r) <= 12}| = n - #{r : 2^13 | r} = n - n/2^13
+    closure = n - n // (1 << 13)
+    print("  A hierarchical Dirichlet form is diagonal in the v_2 grading (section A), so")
+    print("  it can only see UNIONS OF v_2 LEVELS -- i.e. the GALOIS CLOSURE of the band.")
+    print("  At the prize the band is {1..q} with q = %d, and its closure is" % q)
+    print("     {r : v_2(r) <= 12} , of size n - n/2^13 = %d of %d rows" % (closure, n))
+    print("  so the form prices %d rows where the band constrains %d: a factor %d = 1/gamma."
+          % (closure, q, closure // q))
+    print("  (R15/GALOIS.BAND.ORBIT.UNGATED computed exactly this closure: 1048448 of")
+    print("  1048576, missing the 128 multiples of d0 = 8192.)")
+    print()
+    print("  AND THE TYPE IS WRONG TWICE OVER:")
+    print("   * a Poincare inequality is an INEQUALITY, i.e. estimate class -- R68 proved")
+    print("     the whole archimedean estimate branch has <= 0.2180 bits of room with the")
+    print("     extremizer exhibited, so no Poincare constant can move the 14.9943 wall;")
+    print("   * the kill-test the seed pre-registered was 'identity or inert'.  The ONE")
+    print("     exact identity available at the dyadic rows is R69's")
+    print("     v_2(sepRes) = a phi(n) + ord_{(X+1)}(c_fold mod 2), which is a")
+    print("     RAMIFICATION statement, not a Dirichlet-form statement: it uses the")
+    print("     valuation of 1 - zeta, not the spectral gap of a jump kernel.  Section D")
+    print("     shows the two are the SAME ELEMENT at different places, which is why the")
+    print("     analysis side cannot reach it: |1 - zeta|_infty is a number, v(1 - zeta) is")
+    print("     an integer, and only the second is exact at finite level.")
+    print()
+    print("  VERDICT: INERT, as pre-registered.  Bit-gain toward harith 0.0000.")
+
+
+if __name__ == '__main__':
+    section_A()
+    section_B()
+    section_C()
+    section_D()
+    section_E()
