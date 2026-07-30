@@ -1841,3 +1841,44 @@ X".** Status: EXACT.
 vocabularies.** Place-2/Stone citation chain now complete (`ℤ₂` profinite `=`
 Stone space `=` clopen-algebra dual), so R52's ultrametric-balls result retires
 into standard vocabulary. Status: CONTENT (consistency check).
+
+---
+
+## R96 (task #156, 2026-07-30) — the log-unit lattice is ORTHOGONAL to `harith`
+
+**THE CLOUD SITS ON THE BOUNDARY, IT DOES NOT AVOID IT.** `Σλ = log|N(c(ζ))|`, and
+on the flip sector `= φ(n)log2 + log|Res(Φ_n,D)|`. Computed exactly: excess
+`0.0000` at **every odd `t`** (`n = 8`: `t = 1,3`; `n = 16`: `t = 1,3,5,7`),
+because `1_A(ζ)` is a cyclotomic **unit** there. **Prediction: the correct
+geometric statement is *on or above, always, touching at the units* — no
+`harith` statement should ever be phrased as avoidance of the norm hyperplane.**
+Status: EXACT (corrects the brief's item-1 phrasing).
+
+**THE CDPR TRANSFER DIES BY ORTHOGONALITY — the sharpest form of the
+pre-registered kill.** `Log(O_K^×)` is a lattice **in the sum-zero subspace**;
+`harith`'s quantity **is** `Σλ`. So the lattice's entire span is orthogonal to the
+question, and **every CDPR bound is invariant under exactly the translations that
+preserve what we need bounded.** **Prediction: no unit-lattice / Babai / dual-basis
+result will ever bear on `harith`** — not for weakness but for orthogonality. And
+the corollary rule: **before importing a lattice bound, check which subspace it
+lives in.** Status: KILLED.
+
+**GENUINELY OUTSIDE R68's FENCE — AND USELESS FOR THE SAME REASON.** CDPR's
+`L(1,χ)` input is **unconditional and elementary** (scanner's correction adopted),
+so this is a real archimedean-through-a-basis instrument, not a disguised height
+estimate. **Different subspace, not different strength.** Triage: `‖b_j^∨‖` is
+**SPECTRAL**. `h⁺` conditionality fenced (CDPR *assume* `[Log(O_K^×):Log(C)]` small
+`=` `h⁺` small; unproven; **no power-of-2 numerics anywhere in the cluster**).
+Status: EXACT.
+
+**THE FLATNESS UNIFICATION IS R81's PUN A SECOND TIME.** `ℝ^r/Λ` is genuinely a
+flat torus with `χ = 0`, but R76's `χ(coset)` is a **character sum**, and no map
+identifies the two. **R90's linear-algebra-witness standard refuses the bank:
+there is no sixth name and the one number gets no home.** **Prediction: every
+future "flatness" unification must exhibit a witness of the
+`Hess(Q)/(2n) + g/2 = I` kind or be refused.** Status: KILLED.
+
+**Brauer–Siegel: unsourced in the cluster, parked, not banked.** From own
+knowledge with attribution **flagged unverified**: `log(hR) ~ log√|d|`, ineffective
+via possible Siegel zeros — which if sourced would be a **fourth** R39.5
+ineffectivity rhyme. Status: UNSOURCED HYPOTHESIS.

@@ -22286,3 +22286,171 @@ neither — so *no order*, *no angle*, and *totally disconnected* are one fact i
 > task text rather than the corpus, and `TaskGet` is unavailable to this agent. Recorded as
 > outstanding rather than guessed. Everything else in sweep 2 is closed above.
 
+
+---
+
+## R96 (task #156) — the log-unit-lattice guess: the identification is **formally correct with one phrasing correction** (the cloud does **not** avoid the boundary — it **sits on it at every odd `t`**), and the CDPR transfer dies by **ORTHOGONALITY**: `Log(O_K^×)` is a lattice **in the sum-zero subspace**, while `harith`'s quantity **is** `Σλ` — the coordinate orthogonal to the lattice's entire span. Flatness unification: **ANALOGY, not identification** (R81's pun again; no linear-algebra witness, so R90's standard refuses the bank). Brauer–Siegel: **unsourced, recorded, not banked** (2026-07-30)
+
+*Inputs: DEEP `e35454a`, scan note `notes/cdpr_logunit_scan.md` (`9b34806`) with both scanner
+corrections applied. `h⁺`-conditionality carried visibly throughout. Arithmetic:
+`experiments/r96_logunit_cloud.py` (exact `Fraction` cyclotomic-norm determinants).*
+
+### R96.0 Verdicts
+
+```text
+   ITEM 1  THE IDENTIFICATION IS FORMALLY CORRECT -- WITH ONE CORRECTION THAT THE
+   [EXACT]  COMPUTATION FORCES.  lambda(c) = (log|c(zeta^m)|)_{m prim} are logs of
+            ALGEBRAIC INTEGERS, not units, so Sum_m lambda_m = log|N(c(zeta))|, and
+            on the flip sector R94 gives |N| = 2^{phi(n)}|Res(Phi_n,D)| >= 2^{phi(n)}.
+            So: CLOUD = a finite point set in the CLOSED half-space
+            Sum lambda >= phi(n) log 2; LATTICE Lambda = Log(O_K^*) = the translation
+            symmetry of the NORM LEVEL SETS (units have norm +-1).  Both correct.
+            THE CORRECTION: the brief's "the cloud avoids a neighborhood of the
+            boundary hyperplane except at the crystal" IS FALSE.  Computed exactly:
+            at n = 8 the excess log2|Res| is 0.0000 at t = 1 and t = 3; at n = 16 it
+            is 0.0000 at t = 1, 3, 5, 7 -- the cloud SITS ON the boundary at EVERY
+            ODD t, because 1_A(zeta) is a UNIT there.  The true statement is: the
+            cloud lies ON OR ABOVE the hyperplane, ALWAYS, touching it whenever
+            1_A(zeta) is a cyclotomic unit -- and the estimate route wanted it
+            BELOW, which R94 proved impossible.  harith(flip) is not an avoidance
+            statement at all.
+   ITEM 2a  THE CDPR TRANSFER DIES BY ORTHOGONALITY -- the pre-registered
+   [KILLED]  aggregate-vs-pointwise kill, in its sharpest possible form.  Dirichlet:
+            Log(O_K^*) is a lattice IN THE SUM-ZERO SUBSPACE (a unit has norm +-1,
+            so Sum Log|u^(m)| = 0).  CDPR Thm 3.1 bounds ||b_j^dual|| -- a metric
+            quantity INSIDE Lambda's span, used for Babai round-off MODULO Lambda.
+            harith's quantity is Sum lambda, the coordinate ORTHOGONAL TO LAMBDA'S
+            ENTIRE SPAN.  So every CDPR statement is INVARIANT under exactly the
+            translations that preserve the quantity we need bounded.  Not "the
+            bound is too weak" -- THE BOUND LIVES IN THE ORTHOGONAL COMPLEMENT OF
+            THE QUESTION.  No quantitative distance statement about our cloud
+            follows, and none can.
+   ITEM 2b  IS IT AN ARCHIMEDEAN INPUT ENTERING THROUGH A BASIS RATHER THAN A
+   [EXACT]  HEIGHT ESTIMATE, genuinely outside R68's <= 0.2180 fence?  YES to the
+            form, and it does NOT collapse into known territory -- the scan's
+            correction stands, CDPR's L(1,chi) input is UNCONDITIONAL AND ELEMENTARY
+            (two-sided classical bounds, no GRH, no zero-free-region depth), so this
+            is genuinely a different instrument from a height estimate.  BUT it is
+            outside R68's fence for the same reason it is useless: R68's fence is
+            about the Sum-lambda (Mahler/norm) direction and CDPR is about the
+            sum-zero directions.  DIFFERENT SUBSPACE, not different strength.  The
+            honest verdict is "new territory, orthogonal to the target".
+   TRIAGE   ||b_j^dual|| is a norm of a dual basis vector = a metric/eigenvalue
+            quantity on a lattice: SPECTRAL.  R93's separation holds again; nothing
+            here touches R87's conic statement.
+   FENCE    h+ CONDITIONALITY, carried visibly: CDPR ASSUME (do not prove) that
+            [Log(O_K^*):Log(C)] is small, and by the index theorem that index IS
+            h+.  Every CDPR-derived statement in this round inherits that
+            assumption -- and it is unproven, believed small for power-of-2
+            conductors, with NO power-of-2 numerics found in the cluster (the
+            scan's genuine gap: Ng-Toma is prime-q, Holzer-Wunderer-Buchmann is
+            two-odd-prime-power).  Since item 2a kills the transfer outright, the
+            conditionality is not load-bearing HERE -- recorded so that any future
+            use is fenced.
+   ITEM 3   THE FLATNESS UNIFICATION: ANALOGY, NOT IDENTIFICATION -- and R90's
+   [KILLED]  linear-algebra-witness standard is what refuses it.  R^r/Lambda IS a
+            flat torus, IS CAT(0)-flat, and DOES have Euler characteristic 0
+            topologically; all true.  But R76's chi(coset) = 0 is a CHARACTER SUM,
+            and R81 already killed exactly this transport ("our chi is a CHARACTER
+            SUM, an Euler characteristic is a TOPOLOGICAL invariant -- check whether
+            chi(coset)=0 literally coincides with a flat classification or is a
+            PUN").  It is the pun, a second time.  No map is exhibited identifying
+            the character sum with an Euler characteristic, and R90's standard
+            (bank a unification only with a linear-algebra witness, as
+            Hess(Q)/(2n) + g/2 = I was) therefore REFUSES THE BANK.  The one number
+            does NOT get a home; there is no sixth name.
+   ITEM 4   BRAUER-SIEGEL: UNSOURCED IN THE CLUSTER (absent from every scanned
+            source, and the Dirichlet page frames regulator difficulty as
+            COMPUTATIONAL, not as theoretical ineffectivity).  RECORDED AS
+            UNSOURCED HYPOTHESIS, NOT BANKED, per instruction.  From own knowledge
+            with attribution FLAGGED UNVERIFIED: Brauer-Siegel gives
+            log(h R) ~ log sqrt|d| and is INEFFECTIVE because of possible Siegel
+            zeros -- which would be a FOURTH R39.5 ineffectivity rhyme.  Flagged,
+            parked, not used.
+   ITEM 5   PRE-REGISTERED KILLS, all discharged: R74/R80 certificate check is moot
+            (no transfer survived item 2a); the metaplectic fence (R90) is not
+            reached (no identity was produced); h+ conditionality carried above.
+   BIT-GAIN 0.0000.  The products are the corrected geometric statement and an
+            orthogonality kill that retires the whole CDPR direction cleanly.
+```
+
+### R96.1 The cloud, computed
+
+Flip sector, `c = (1 − X^{n/2})D` with `D = 1_A`; `Σλ/log 2 = log₂|N(c(ζ))| = φ(n) + log₂|Res(Φ_n,D)|`
+(the identity `|N(c)| = 2^{φ(n)}|Res|` asserted at every point and verified exactly):
+
+| `n` | `t` | minimal `|Res|` at that `t` | `Σλ/log 2` | **excess above the hyperplane** |
+|---|---|---|---|---|
+| 8 | 1, 3 | `1` | `4.0000` | **`0.0000`** |
+| 8 | 2 | `2` | `5.0000` | `1.0000` |
+| 8 | 4 | `8` | `7.0000` | `3.0000` |
+| 16 | 1, 3, 5, 7 | `1` | `8.0000` | **`0.0000`** |
+| 16 | 2, 6 | `2` | `9.0000` | `1.0000` |
+| 16 | 4 | `4` | `10.0000` | `2.0000` |
+| 16 | 8 | `128` | `15.0000` | `7.0000` |
+
+> **`[EXACT — the correction]` The cloud does NOT avoid a neighbourhood of the boundary hyperplane.
+> It SITS ON IT at every odd `t`**, because `1_A(ζ)` is a cyclotomic **unit** there
+> (`A = {0,…,t−1}`, `|Res| = 1`). The true geometric statement is: **the cloud lies on or above
+> `Σλ = φ(n)·log 2`, always, with equality exactly at the units — and the estimate route wanted it
+> strictly below, which R94 proved impossible.** So `harith`(flip sector) is not an avoidance
+> statement about a boundary; it is the statement that the route's target region is **empty**.
+
+### R96.2 The orthogonality kill
+
+> **`[KILLED]` `Log(O_K^×)` is a lattice in the SUM-ZERO subspace** (a unit has norm `±1`, so
+> `Σ_m Log|u^{(m)}| = 0` — Dirichlet, sourced). **`harith`'s quantity is `Σλ` itself.** So the
+> lattice's entire span is orthogonal to the one coordinate that matters, and **every CDPR statement
+> is invariant under exactly the translations that preserve the quantity we need bounded.** CDPR
+> Thm 3.1 bounds `‖b_j^∨‖`, a metric quantity *inside* the span, used for Babai round-off *modulo*
+> the lattice. **This is the pre-registered aggregate-vs-pointwise kill in its sharpest form: not
+> "the bound is too weak" but "the bound lives in the orthogonal complement of the question".** No
+> quantitative distance statement about our cloud follows, and none can.
+
+### R96.3 What changed
+
+```text
+   ADDED  [EXACT] the identification is FORMALLY CORRECT: cloud = finite point set in
+                  Sum lambda >= phi(n) log 2; Lambda = the translation symmetry of the
+                  norm level sets.  COMPUTED at n = 8, 16
+   CORRECTED      the brief's "avoids a neighborhood of the boundary except at the
+                  crystal" is FALSE: the cloud SITS ON the hyperplane at EVERY ODD t
+                  (excess 0.0000 at t = 1,3 for n = 8 and t = 1,3,5,7 for n = 16),
+                  because 1_A(zeta) is a UNIT there.  True statement: ON OR ABOVE,
+                  always, touching at the units; the route wanted BELOW (R94: empty)
+   KILLED         the CDPR transfer, by ORTHOGONALITY: Log(O_K^*) lives in the
+                  SUM-ZERO subspace and harith's quantity IS Sum lambda.  Every CDPR
+                  statement is invariant under the translations that preserve the
+                  target quantity.  Pre-registered kill, sharpest form
+   ADDED  [EXACT] item 2b: the input IS archimedean-through-a-basis and does NOT
+                  collapse (the scan's correction stands -- CDPR's L(1,chi) input is
+                  UNCONDITIONAL and ELEMENTARY).  It is outside R68's fence and
+                  useless for the same reason: DIFFERENT SUBSPACE, not different
+                  strength.  TRIAGE: ||b^dual|| is SPECTRAL
+   FENCED         h+ conditionality (CDPR ASSUME [Log(O_K^*):Log(C)] small = h+ small;
+                  unproven, no power-of-2 numerics in the cluster) carried visibly;
+                  not load-bearing here because item 2a kills the transfer outright
+   KILLED         item 3, the flatness unification: ANALOGY not identification.
+                  R^r/Lambda is genuinely a flat torus with chi = 0, but R76's
+                  chi(coset) is a CHARACTER SUM -- R81's pun, a second time -- and
+                  R90's linear-algebra-witness standard refuses the bank.  NO sixth
+                  name, no home for the one number
+   PARKED         item 4, Brauer-Siegel: UNSOURCED in the cluster; recorded as an
+                  unsourced hypothesis with attribution FLAGGED, not banked.  (If
+                  sourced later it would be a FOURTH R39.5 ineffectivity rhyme.)
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The log-unit picture is **formally correct and one phrase wrong**:
+the configuration cloud really is a finite point set in the half-space `Σλ ≥ φ(n)·log 2` with the
+log-unit lattice as the translation symmetry of the norm level sets, but it does **not** avoid the
+boundary — computed exactly, it **sits on the boundary at every odd `t`**, because `1_A(ζ)` is a
+cyclotomic unit there, so the honest statement is *on or above, always, touching at the units*, and
+`harith`(flip) is R94's emptiness of the region **below**. The CDPR transfer then dies in one line
+and in the sharpest possible form of the pre-registered kill: **`Log(O_K^×)` is a lattice in the
+sum-zero subspace while `harith`'s quantity *is* `Σλ`, so the lattice's entire span is orthogonal to
+the question and every CDPR bound is invariant under exactly the translations that preserve what we
+need bounded** — genuinely new territory (the `L(1,χ)` input really is unconditional and elementary,
+so it is outside R68's fence), and orthogonal to the target rather than merely too weak; the flatness
+unification is R81's pun a second time and R90's witness standard refuses to bank it, and
+Brauer–Siegel stays parked as unsourced.
