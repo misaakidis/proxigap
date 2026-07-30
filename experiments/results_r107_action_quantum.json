@@ -1,0 +1,59 @@
+{
+ "agreement": {
+  "checked": 750,
+  "mismatches": 0
+ },
+ "quantization": [
+  {
+   "n": 4,
+   "mode": "exhaustive",
+   "quantum": "2",
+   "distinct_values": 6,
+   "all_multiples_of_quantum": true,
+   "min_nonzero": "2",
+   "min_nonzero_equals_quantum": true,
+   "first_values": [
+    "0",
+    "2",
+    "4",
+    "8",
+    "10",
+    "16"
+   ]
+  },
+  {
+   "n": 8,
+   "mode": "exhaustive",
+   "quantum": "4",
+   "distinct_values": 14,
+   "all_multiples_of_quantum": true,
+   "min_nonzero": "4",
+   "min_nonzero_equals_quantum": true,
+   "first_values": [
+    "0",
+    "4",
+    "8",
+    "12",
+    "16",
+    "20"
+   ]
+  },
+  {
+   "n": 16,
+   "mode": "sampled",
+   "quantum": "8",
+   "distinct_values": 29,
+   "all_multiples_of_quantum": true,
+   "min_nonzero": "8",
+   "min_nonzero_equals_quantum": true,
+   "first_values": [
+    "0",
+    "8",
+    "16",
+    "24",
+    "32",
+    "40"
+   ]
+  }
+ ]
+}

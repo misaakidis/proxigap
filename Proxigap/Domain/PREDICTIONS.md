@@ -2526,3 +2526,78 @@ not the fibres** — R20 proved the naive Schur form false (`2^124.149` orbit si
 `2^119.690` irrep dimension) and `ANTISYMMETRY.NO.SPLIT` measured **no** `S_B`-representation
 off the crystal. Correct, exhibited, and **off the critical path** — as the triage said
 before it was computed.
+
+## R107 (the elasticity round, 2026-07-30) — same curve, no mechanism; and one number twice
+
+**THE TRIAGE ALLOCATED, NOT JUST EXCLUDED — a refinement of the rule.** Sorting six items
+before analysis: Korn is **coercivity**, the action functional is a **quadratic form**,
+Born is a **modulus**, the lateral Poincaré constant is a **spectral gap**, nucleation is
+an **energy barrier** — all SPECTRAL, **tenth** consecutive round, all closed by R93 in
+advance. **The yield point was the only non-spectral item**, so the triage said where to
+spend the round. Every other item produced exactly the bookkeeping it predicted.
+**Prediction: the triage's value is now allocation as much as exclusion — read it as a
+budget, not just a filter.** Status: ADOPTED, refined.
+
+**THE YIELD-POINT MATCH IS PHENOMENOLOGY-ONLY, AND THE ABSENCE IS PROVED.** Elastic-vs-
+plastic is **defined** by reversibility (sourced both ways). But **every census observable
+is a function of the final domain alone** — nothing stores a history — so any two loading
+paths ending at the same domain give the same value. **Path-independent ⟹ no hysteresis
+⟹ no plastic branch ⟹ no yield point in the defined sense.** *Plasticity needs a state
+variable with memory; our crystal is a function of the control parameter with none.*
+**Prediction: every thermodynamic/mechanical import that presupposes history (work
+hardening, fatigue, creep, nucleation kinetics) will fail at the same step — ask "what is
+the state variable?" first.** Status: KILLED (shape banked, mechanism refused).
+
+**BUT THE MATCH SCORES 2/2 ON PHENOMENOLOGY AND FIXES A REPORTING ERROR.** The classical
+yield point is *"**arbitrarily defined** … 0.1% or 0.2% plastic strain"* and *"extremely
+sensitive to the materials processing"* — matching R103.4's band and its
+configuration-dependence, and composing with R105's independent finding that **the ε-axis
+has no symbol**. And R103.4 already gave `ε_c` **two ways, two numbers** (half-decay
+`0.11`, bifurcation-onset `0.094`) — exactly the offset-yield structure. **REPORTING RULE
+ADOPTED: `ε_c` is convention-defined; quote the convention with the number, never a bare
+`ε_c`.** **Prediction: the search for an intrinsic `ε_c` is retired — the classical
+archetype of this curve has no intrinsic point either, so R100's order-parameter reading
+was looking for something that does not exist even in the reference phenomenon.**
+Status: CORRECTED.
+
+**THE QUANTUM OF ACTION IS EXACTLY `n/2`, AND ITS ORIGIN IS INTEGRALITY.**
+`Q(c) = (n/2)·Σ_{x<n/2}(c(x) − c(x+n/2))²`, so for integer `c` the sum is a non-negative
+integer: **`Q` is quantized in units of `n/2`, minimum nonzero `= n/2`.** Verified three
+ways (750/750 formula agreement at `n = 4..64`; all values multiples; minimum attained).
+**Unlike `ℏ` this is not a physical constant but a consequence of the configuration space
+being a lattice** — composing with R99. **Prediction: any "quantum" found in this corpus
+will trace to integrality, not to a quantization postulate.** Status: THM.
+
+**AND THE SAME NUMBER IS THE SURFACE TENSION — the round's one unification.** That identity
+makes `Q` an **Ising domain-wall energy** counting broken antipodal bonds, so the tension
+is **`n/2` per bond**. **This refutes the zero-tension nucleation candidate by exhibiting
+the quantity it needed absent**: the tension is nonzero at every `n`, grows linearly, and
+**the tuning does not enter the formula at all**. Curvature refused (`χ = 0` is R76's
+group-geometry flatness, not an interface curvature — third `χ`-pun after R81/R96); the
+`L = 1` fallback naming declined (a Birkhoff coefficient is not mechanical equilibrium).
+**Nucleation is recorded here as an UNPRICED HYPOTHESIS: no barrier calculation, no
+droplet size, no rate — it has neither a pressure nor a curvature, and until both are
+exhibited it prices nothing.** Status: KILLED (candidate), UNPRICED (hypothesis).
+
+**THE GRADIENT DICTIONARY IS ONE LENS, NOT THREE.** "Zero gradient norm ⟺ homogeneous"
+**is** "`Q = 0` ⟺ σ-invariant", so gradient-rigidity and least action are **Legendre-dual
+phrasings** and the surface gradient is the **intrinsic form** of the same thing — the
+**sixth** name for `psum_block_eq_zero`, said differently. **THE FAMILY COUNT DOES NOT GO
+UP.** *(Fenced to `D = 2`: for `D > 2`, `σ`-invariance is strictly weaker than
+block-periodicity.)* **Prediction: further "new" characterizations of the crystal will
+keep landing in this family; the test is whether the characterization has a witness the
+others lack.** Status: LENS (one).
+
+**THE LATERAL POINCARÉ CONSTANT DEGENERATES.** `λ_min = 4sin²(π/2^{v−2})`, so
+`C_lat = Θ(n²)` — `1.741×10⁹ = 2^30.697` at the prize, matching `n²/(64π²)` to six
+figures. **The lateral Poincaré inequality is vacuous at scale**, and SPECTRAL besides.
+Pre-registered expectation confirmed with a number. Status: EXACT.
+
+**Korn**: the shape is genuine ("kernel = symmetry plus a quantitative bound off it" *is*
+`harith`'s shape, and R103's Hodge descent shape) but the **proof is coercivity** —
+SPECTRAL, closed by R93 — and R87's `Δ = ∞`, `L = 1` leaves no gap to be coercive with.
+The formal kernel statement is **unsourced**; nothing is cited for it.
+
+**Wave-function items all banked**, and the phase item is **stronger here**: in QM the
+global phase is a genuine gauge freedom, while here **even the global phase is
+unavailable** because integrality forbids it (R104).
