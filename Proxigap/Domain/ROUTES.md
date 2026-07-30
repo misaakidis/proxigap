@@ -25119,3 +25119,291 @@ and is worth more than the hypothesis was: the ε-bias is **not** a Wilson defor
 **translation-invariance-breaking** one, and since translational invariance is precisely what gives
 an operator a symbol, **the ε-transition has no symbol and cannot be spectral** — which is exactly
 why R103.4 measured it to be *configuration-dependent* rather than determined by `k`.
+
+---
+
+## R106 (task #169) — the orbit method **exhibited for our group and it works**: the `H`-orbits on `N̂` **are the shells**, so the triple invariant is **orbit-stabilizer bookkeeping** (orbit label / orbit / isotropy order) — and the purity observable is **killed before registration** by a two-vector computation: every reduced-density-matrix spectral invariant is **identical** on R92's factor-49 pair while `|N|` differs by `49`, which is the **first exhibited witness** of the SPECTRAL/CONIC triage (2026-07-30)
+
+*Scan note `notes/orbit_method_scan.md` (`bdf41c1`) including the Mackey follow-up. Script
+`experiments/r106_mackey_and_purity.py`, exact rationals throughout (`Fraction`, no floats). **The
+triage was run FIRST**, per the standing guidance adopted after R105 — and this round is the case
+where doing so paid: it predicted item 4's outcome before the computation, and the computation then
+supplied the witness. The dimension formula the scan reports **unsourced after two pages** is
+**derived and verified** here, not cited.*
+
+### R106.0 Verdicts
+
+```text
+   TRIAGE  RUN FIRST, AND IT BOUNDS THE WHOLE ROUND BEFORE ANY IDENTIFICATION IS
+   [SPECTRAL] ATTEMPTED.  Every object in this batch is a RANK/EIGENVALUE statement:
+   [NINTH]  the orbit method classifies irreps and computes DIMENSIONS; Clifford-Mackey
+            counts orbits and stabilizer irreps; Stone-von Neumann is a UNIQUENESS/
+            multiplicity statement; purity tr(rho^2) is a sum of squared eigenvalues;
+            decoherence is the eigenstructure of rho.  ALL SPECTRAL, and R93 proved the
+            spectral family provably cannot reach R87's ENTRYWISE conic statement.
+            NINTH CONSECUTIVE ROUND.  CONSEQUENCE STATED IN ADVANCE: this round can at
+            best produce CLASSIFICATION AND BOOKKEEPING -- it cannot bound the conic
+            quantity, and any item that appears to do so is miscounted.  Item 4 below is
+            where this prediction gets tested, and it holds with a witness.
+   ITEM 1a CLIFFORD-MACKEY FOR OUR GROUP: EXHIBITED, DERIVED, AND VERIFIED -- and the
+   [EXACT]  identification is exact, not an analogy.  Our lateral symmetry group IS a
+            semidirect product with abelian normal subgroup, which is precisely the
+            little-group setting the scan sourced:
+                 G = AGL(1, Z/n) = N x| H,   N = Z/n (translations),
+                                             H = (Z/n)^x (units / Galois)
+            N abelian gives N-hat = {chi_m}, and H acts by [h.chi_m] = chi_{m h^{-1}} --
+            THE ACTION ON N-hat IS MULTIPLICATION BY UNITS.  At n = 2^v the units are the
+            odd residues, so
+                 THE H-ORBITS ON N-hat ARE EXACTLY THE 2-ADIC VALUATION LEVELS
+                 {m : v2(m) = l} -- THE SHELLS.
+            Stab_H(chi_m) = {u odd : u = 1 mod 2^{v - v2(m)}}, of order 2^{v2(m)}; H is
+            ABELIAN so every stabilizer irrep is 1-dimensional and there are |Stab| of
+            them.  THE DIMENSION FORMULA, DERIVED (the scan reports it UNSOURCED after
+            two pages, with instructions to derive rather than cite): the Mackey irrep at
+            (orbit O, stabilizer character sigma) is Ind_{N x| Stab}^{G}(chi (x) sigma),
+            and induction from a subgroup of index [G : N x| Stab] = |O| -- orbit-
+            stabilizer -- multiplies dimension by that index, so dim = |O| * dim(sigma)
+            = |O|.  VERIFIED BY THE ONLY CHECK THAT CAN FAIL, the sum of squares:
+                 v    n         |G| = n phi(n)   #irreps    sum(dim^2)   equals |G|
+                 3    8         32               11         32           YES
+                 4    16        128              23         128          YES
+                 5    32        512              47         512          YES
+                 6    64        2048             95         2048         YES
+                 20   1048576   549755813888     1572863    549755813888 YES
+            with orbit_size * stab_order = phi(n) at every row.  THE CLASSIFICATION IS
+            COMPLETE AND CORRECT, at the prize instance included.
+   ITEM 1b AND IT EXPLAINS THE TRIPLE INVARIANT -- WHICH IS THE ROUND'S STRUCTURAL
+   [EXACT]  PRODUCT.  SYNTHESIS sec 15 insight 2 banks "v2(r) IS A TRIPLE INVARIANT
+            (shell = collision-degeneracy = Galois-orbit, one number)".  Mackey says what
+            the three faces ARE:
+                 SHELL                  = the ORBIT LABEL (which orbit)
+                 GALOIS-ORBIT           = the ORBIT ITSELF (the H-orbit on N-hat)
+                 COLLISION-DEGENERACY   = the ISOTROPY GROUP ORDER
+            and the third is checked: the stabilizer at shell l has order 2^l, matching
+            the banked card_dyadic_fibre ("every fibre has exactly 2^s elements").  SO
+            THE TRIPLE INVARIANT IS THE ORBIT-STABILIZER THEOREM READ THREE TIMES --
+            the orbit's label, the orbit, and the two factors of |O| * |Stab| = |H|.  It
+            is not three coincidences; it is one decomposition.
+   ITEM 1c THE R100 RUNGE-LENZ QUESTION, ANSWERED -- AND R100's VERDICT STANDS, SHARPENED
+   [EXACT]  RATHER THAN OVERTURNED.  R100 refused a crystal Runge-Lenz because "a
+            Runge-Lenz vector exists to EXPLAIN a coincidence; there is no coincidence
+            here to explain".  Mackey now supplies the positive form: THERE *IS* A
+            SYMMETRY EXPLAINING THE DEGENERACY, AND IT IS H = (Z/n)^x, THE SEMIDIRECT
+            FACTOR.  But that is exactly why no Runge-Lenz-type discovery is available:
+            Runge-Lenz is prized because SO(4) is NOT visible in the Kepler Hamiltonian,
+            whereas H IS A MANIFEST FACTOR OF OUR GROUP'S DEFINITION.  THE HIDDEN
+            SYMMETRY IS NOT HIDDEN.  R100's conclusion is unchanged and its reason is
+            improved: nothing is hidden, so nothing can be discovered.
+   ITEM 1d STONE-VON NEUMANN AND THE HEISENBERG LAYER: YES, IT IS THE ORBIT-METHOD
+   [PRIOR]  STATEMENT -- AND THAT NAMES A BANKED THEOREM RATHER THAN ADDING ONE.  For the
+   [FLAG]   Heisenberg group the coadjoint orbits are points (trivial central character)
+            and 2-dimensional affine planes, ONE PER NONZERO CENTRAL CHARACTER, each
+            carrying exactly one irrep -- which IS Stone-von Neumann.  And the scan's
+            applicability note (1b) says nilpotent is where Kirillov is an EXACT THEOREM,
+            so this is the good case.  TWO FENCES.  (i) SOURCING: the sourced statement
+            is about LIE groups ("irreducible unitary representations of a LIE GROUP and
+            its coadjoint orbits"); our Heisenberg group is FINITE, so the identification
+            is the finite analogue -- structural, ATTRIBUTION FLAGGED, not a citation.
+            (ii) NOTHING IS GAINED: S-vN is already banked (#53).  Note also that
+            AGL(1, Z/n) needs no Kirillov at all -- item 1a used MACKEY, which is a
+            finite-group theorem and IS what the scan sourced (via imprimitivity systems).
+   ITEM 1e AND THE LIMIT OF THE WHOLE CLASSIFICATION IS ALREADY BANKED, so it must be
+   [BANKED] stated with it: THE ORBIT METHOD CLASSIFIES THE GROUP, NOT THE FIBRES.  R20
+            (HARITH.IS.FIBRE.TRANSITIVITY) PROVED the naive Schur form FALSE -- "our
+            C(B,j) is an ORBIT SIZE, not an irrep dimension, and they do not agree
+            numerically: orbit C(128,63) = 2^124.149 versus irrep dim
+            S^{(65,63)} = 2^119.690, ratio 0.0455" -- and ANTISYMMETRY.NO.SPLIT MEASURED
+            that the syndrome map is not S_B-equivariant off the crystal (400/400 versus
+            23/400), so "the fibres carry NO S_B-REPRESENTATION AT ALL".  A complete
+            irrep classification of G therefore says nothing about the fibres, which is
+            where harith lives.  The classification is correct, exhibited, and off the
+            critical path -- exactly what the triage predicted.
+   ITEM 2  THE ORBIT-INDEXED TRIPLE AS BAND STRUCTURE: the indexing is REAL, the naming
+   [VOCAB]  is EMPTY, and it needs one disambiguation the corpus now requires.  REAL: the
+            shell energies E_l (R94's telescoping) are functions of the ORBIT LABEL,
+            exactly -- item 1a makes that precise rather than suggestive.  EMPTY: "band
+            structure" in the solid-state sense is an energy branch over a CONTINUOUS
+            momentum with gaps, and R105 established one round ago that our natural
+            operators are PROJECTIONS with no dispersion relation at all, so there is no
+            branch to plot.  DISAMBIGUATION, now mandatory since both words are in play:
+            OUR "BAND" IS A SET OF FREQUENCIES (the low rows r <= q, a truncation); A
+            SOLID-STATE BAND IS AN ENERGY BRANCH.  Same word, different objects, and the
+            corpus should not let them drift together.
+   ITEM 3  POWDER = DECOHERENCE: THE MAP IS EXHIBITABLE AND THE READING STILL FAILS ITS
+   [VOCAB]  KILL-TEST, THREE WAYS.  THE MAP, constructed honestly: put psi_c = c/||c||
+   [KILLED] and rho_c = |psi_c><psi_c|, which is PURE by construction; then the
+            mean-tower's stage 1->2 (chat -> |chat|^2) is EXACTLY "keep the diagonal of
+            rho in the frequency basis", i.e. the decoherence map in that basis, whose
+            fibre is the homometric sets.  That much is a genuine exhibited
+            correspondence.  THE THREE FAILURES.  (a) THE POINTER BASIS IS STIPULATED,
+            NOT DERIVED: nothing in the theory selects the frequency basis, and the
+            einselection mechanism that would derive it from an environment coupling is
+            UNSOURCED (the scan flags this explicitly at 3c) -- so choosing the basis
+            assumes the answer.  (b) R104's CONSTRAINT BITES: since the phase torus does
+            NOT act on the configuration space (our c are integral; a generic phase
+            rotation destroys integrality), the phases decoherence would destroy are not
+            unobservable relative phases -- THEY ARE DETERMINED, OBSERVABLE DATA, indeed
+            they ARE the syndrome.  Destroying determined observable data is not what
+            decoherence does.  (c) IT IS THE WRONG QUOTIENT, and this is banked: R103
+            PROVED homometry and fibre-equivalence INCOMPARABLE (both non-containments
+            exhibited at six cells) with ZERO crystal leaks at seven, so harith does not
+            factor through stage 1->2 at all.  VERDICT: a naming with a real map and no
+            content -- the FOURTH costume of a stage R103 already fenced.
+   ITEM 4  PURITY AS A CENSUS OBSERVABLE: KILLED BEFORE REGISTRATION, BY A TWO-VECTOR
+   [KILLED] COMPUTATION -- and this is the round's best outcome, because the measurement
+   [WITNESS] was going to be a builder task.
+            FIRST, THE TRIVIALITY: with rho_c the pure state c/||c||, tr(rho^2) = 1
+            identically and the observable is EMPTY.  A non-trivial purity needs a
+            genuinely mixed rho, and the corpus owns the right factorization already --
+            BACKUP.TENSOR.EIGENCONFIG's "the fold tower IS the tensor decomposition
+            F^{mu_n} = (F^2)^{(x)v}".  So define rho_k(c) = Tr_{traced qubits}
+            |psi_c><psi_c| and P_k(c) = tr(rho_k^2) in (0,1]: a genuine entanglement
+            observable across the fold tower, and NOT obviously radial.
+            THE DECISIVE PRE-TEST, and it is nearly free: R92's FACTOR-49 PAIR at n = 8
+            has the SAME radial profile [6,2,2,0] and |N| = 2 versus 98, and every
+            shell-indexed predicate is blind to it BY CONSTRUCTION.  Does P_k separate it?
+                 P_k(c1) = P_k(c2) = 13/18 EXACTLY, at k = 1 and k = 2.
+            AND THE KILL IS THE STRONG ONE.  Testing ALL SIX proper bipartitions of the
+            v = 3 fold-tower qubits: the reduced Gram is identical AS A MATRIX in 4 of 6,
+            and ISOSPECTRAL (identical characteristic polynomial, [1, -6, 5] in every
+            case) in 6 OF 6.  Two Grams differ as matrices but every one is isospectral,
+            SO EVERY REDUCED-DENSITY-MATRIX SPECTRAL INVARIANT -- purity, von Neumann and
+            Renyi entropies, the entire entanglement spectrum -- IS IDENTICAL ON THE
+            PAIR, ACROSS EVERY BIPARTITION OF THE TOWER.  MEANWHILE |N| DIFFERS BY A
+            FACTOR OF 49.
+            DO NOT REGISTER THE BUILDER TASK.  And record WHAT P_k does see, derived
+            rather than asserted: P_k = tr(K^2)/||c||^4 where K(b,b') = sum_y
+            c(y+lo b) c(y+lo b') is the COSET-SLICE GRAM; at k = 1, K00 + K11 = ||c||^2
+            and K01 = (||c^(1)||^2 - ||c||^2)/2 are BOTH radial, so the only non-radial
+            datum P_1 carries is |K00 - K11|, THE HALF-WEIGHT IMBALANCE -- which is
+            R102's offset / R104's sigma coordinate, and R104 already proved that
+            coordinate does not locate harith either.  HONEST SCOPE: this is not a proof
+            that P_k is radial-only in general; it is a proof that the whole spectral
+            family is blind on the corpus's canonical blindness witness, which is the bar
+            the observable had to clear.
+   ITEM 4b AND THE TRIAGE NOW HAS AN EXHIBITED WITNESS, which is worth more than the
+   [EXACT]  observable would have been.  R93's separation ("spectral cannot reach the
+            entrywise conic statement") has been used as a triage rule for nine rounds on
+            the strength of an abstract argument.  ITEM 4 IS ITS FIRST CONCRETE
+            INSTANCE: two configurations whose ENTIRE entanglement spectrum agrees, at
+            every bipartition, while the conic quantity |N| = prod_{m odd}|chat(m)|
+            differs by 49.  THE ABSTRACT SEPARATION IS NOW A MEASURED ONE, on the pair
+            the corpus already trusts for exactly this purpose.
+   BIT-GAIN 0.0000.  A complete irrep classification, an explained invariant, and a
+            builder task correctly not registered.
+```
+
+### R106.1 The finding, and its fences
+
+> **`[EXACT]` The orbit method works here, exactly, and the orbits are the shells.** For
+> `G = AGL(1, ℤ/n) = ℤ/n ⋊ (ℤ/n)^×`, the unit group acts on `N̂` by **multiplication**, so at
+> `n = 2^v` the `H`-orbits on `N̂` are precisely the **2-adic valuation levels** — the shells — with
+> `|Stab| = 2^{v₂(m)}` and `dim = |O|`. The dimension formula (which the scan reports **unsourced**)
+> is **derived** from orbit-stabilizer plus induction and **verified** by the sum of squares at
+> `v = 3, 4, 5, 6` and at the prize `v = 20`: `Σ dim² = n·φ(n)` exactly, `1 572 863` irreps at the
+> prize.
+
+> **`[EXACT]` And the triple invariant is orbit-stabilizer bookkeeping.** `shell` = the **orbit
+> label**, `Galois-orbit` = the **orbit**, `collision-degeneracy` = the **isotropy order** (`2^l`,
+> matching the banked `card_dyadic_fibre`). Three faces of `|O|·|Stab| = |H|`, not three
+> coincidences — which also settles R100's Runge–Lenz question in the direction R100 chose: there
+> *is* a symmetry explaining the degeneracy, it is the **semidirect factor `H`**, and it is
+> **manifest**, so nothing is hidden and nothing can be discovered.
+
+> **`[KILLED, and it is the round's best outcome]` The purity observable dies before it costs
+> anything.** `tr(ρ²)` on the pure state is `1` identically; the non-trivial version uses the fold
+> tower's own tensor factorization; and on R92's factor-49 pair it returns **`13/18` for both
+> members**, at every `k`. Testing all six bipartitions: `4/6` identical as matrices, **`6/6`
+> isospectral** (charpoly `[1, −6, 5]` throughout). **Every reduced-density-matrix spectral invariant
+> is identical on the pair while `|N|` differs by `49`.** The builder task is **not registered**.
+
+> **`[EXACT]` And that is the SPECTRAL/CONIC triage's first exhibited witness.** Nine rounds have
+> used R93's separation as a rule on the strength of an abstract argument. Here are two
+> configurations with an **identical entanglement spectrum at every bipartition** and a **conic
+> quantity differing by 49** — the separation, measured, on the corpus's canonical blindness witness.
+
+> **`[FENCE]` Four.** *(1)* The classification is of **the group, not the fibres** — R20 proved the
+> naive Schur form false (orbit size `2^124.149` vs irrep dimension `2^119.690`) and
+> `ANTISYMMETRY.NO.SPLIT` measured that the fibres carry **no** `S_B`-representation off the crystal;
+> so a complete irrep list says nothing about where `harith` lives. *(2)* The Kirillov statement is
+> sourced for **Lie** groups; our Heisenberg layer is **finite**, so item 1d is the finite analogue,
+> **attribution flagged**, and it names the banked `#53` rather than adding to it. *(3)* Item 4's
+> kill is a proof that the spectral family is blind **on this pair**, not a proof that `P_k` is
+> radial-only in general — what `P_1` does see is derived exactly: radial data plus the
+> **half-weight imbalance**, which is R102's offset coordinate. *(4)* Einselection is **unsourced**
+> (the scan says so); it is used nowhere, and item 3's pointer basis is flagged as **stipulated**.
+
+### R106.2 What changed
+
+```text
+   TRIAGE FIRST  SPECTRAL, NINTH CONSECUTIVE ROUND, and run BEFORE any identification per
+                 the guidance adopted after R105 -- which PREDICTED item 4's outcome in
+                 advance.  The orbit method computes DIMENSIONS, Mackey counts ORBITS and
+                 STABILIZER IRREPS, S-vN is a UNIQUENESS statement, purity is a sum of
+                 squared eigenvalues: all rank data, and R93 proved rank data cannot reach
+                 R87's entrywise conic statement
+   ADDED  [EXACT] CLIFFORD-MACKEY EXHIBITED FOR AGL(1, Z/n): H acts on N-hat by
+                 MULTIPLICATION BY UNITS, so THE H-ORBITS ON N-hat ARE THE SHELLS
+                 {m : v2(m) = l}, with |Stab| = 2^{v2(m)} and dim = |O|.  The dimension
+                 formula -- reported UNSOURCED by the scan after two pages -- is DERIVED
+                 (orbit-stabilizer + induction) and VERIFIED by sum of squares = n phi(n)
+                 at v = 3,4,5,6 and at the prize v = 20 (1572863 irreps, 549755813888)
+   ADDED  [EXACT] AND THE TRIPLE INVARIANT IS EXPLAINED AS ORBIT-STABILIZER BOOKKEEPING:
+                 shell = the ORBIT LABEL, Galois-orbit = the ORBIT, collision-degeneracy =
+                 the ISOTROPY ORDER (2^l, matching card_dyadic_fibre).  One decomposition
+                 read three times, not three coincidences
+   ANSWERED      R100's RUNGE-LENZ QUESTION, in R100's own direction: there IS a symmetry
+                 explaining the degeneracy and it is H = (Z/n)^x, the SEMIDIRECT FACTOR --
+                 but it is MANIFEST, where Runge-Lenz is prized precisely because SO(4) is
+                 invisible in the Kepler Hamiltonian.  Nothing hidden, nothing to discover
+   PRIOR  [FLAG] S-vN IS the orbit-method statement for the Heisenberg layer (coadjoint
+                 orbits = one per nonzero central character, one irrep each), in the
+                 nilpotent case where Kirillov is exact -- but the sourced statement is
+                 about LIE groups and ours is FINITE (attribution flagged), and #53 already
+                 banks it.  AGL needed no Kirillov at all: item 1a used MACKEY, which is
+                 the finite theorem the scan actually sourced
+   BANKED        THE CLASSIFICATION'S LIMIT, stated with it: THE ORBIT METHOD CLASSIFIES
+                 THE GROUP, NOT THE FIBRES.  R20 proved the naive Schur form FALSE
+                 (2^124.149 orbit size vs 2^119.690 irrep dim) and ANTISYMMETRY.NO.SPLIT
+                 measured no S_B-representation off the crystal.  Correct, exhibited, and
+                 off the critical path -- as the triage predicted
+   VOCAB         ITEM 2: the orbit-INDEXING of the shell energies is real and now precise;
+                 "band structure" is empty (R105: our operators are projections with no
+                 dispersion relation).  MANDATORY DISAMBIGUATION now that both words are in
+                 play: OUR "band" is a SET OF FREQUENCIES (a truncation), a solid-state
+                 band is an ENERGY BRANCH
+   KILLED        ITEM 3 POWDER = DECOHERENCE: the map IS exhibitable (rho_c pure, and
+                 stage 1->2 is exactly "keep the diagonal in the frequency basis"), and it
+                 fails three ways -- the pointer basis is STIPULATED (einselection
+                 unsourced, per the scan); R104 says the destroyed phases are DETERMINED
+                 OBSERVABLE data, not unobservable relative phases; and R103 proved the
+                 resulting quotient is the WRONG one (incomparable with fibre-equivalence,
+                 zero crystal leaks).  Fourth costume of an already-fenced stage
+   KILLED        ITEM 4 PURITY: KILLED BEFORE REGISTRATION.  tr(rho^2) = 1 identically on
+   [WITNESS]     the pure state; the non-trivial version uses the fold tower's own tensor
+                 factorization; and on R92's factor-49 pair P_k(c1) = P_k(c2) = 13/18
+                 EXACTLY at every k.  All six proper bipartitions: 4/6 identical as
+                 matrices, 6/6 ISOSPECTRAL (charpoly [1,-6,5]).  EVERY reduced-density-
+                 matrix spectral invariant is identical while |N| differs by 49.  THE
+                 BUILDER TASK IS NOT REGISTERED
+   ADDED  [EXACT] AND THE TRIAGE HAS ITS FIRST EXHIBITED WITNESS: after nine rounds of
+                 using R93's separation as an abstract rule, item 4 is a CONCRETE INSTANCE
+                 -- identical entanglement spectrum at every bipartition, conic quantity
+                 differing by 49, on the pair the corpus already trusts for this purpose
+   ADDED         and WHAT P_k DOES SEE, derived: P_k = tr(K^2)/||c||^4 with K the
+                 COSET-SLICE GRAM; at k=1, K00+K11 and K01 are both radial, so its only
+                 non-radial content is the HALF-WEIGHT IMBALANCE -- R102's offset / R104's
+                 sigma coordinate, which R104 already proved does not locate harith
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The orbit method **applies to our group exactly** — `AGL(1, ℤ/n)`
+is a semidirect product with abelian normal subgroup, the units act on `N̂` by multiplication, and so
+**the `H`-orbits on `N̂` are the shells**, giving a complete irrep list (`dim = |O|`, derived not
+cited, verified by `Σ dim² = n·φ(n)` through the prize) in which the corpus's **triple invariant is
+just orbit-stabilizer bookkeeping**: orbit label, orbit, isotropy order. And the round's most useful
+product is a **refusal**: the proposed purity census was killed by a two-vector computation before it
+became a builder task, because on R92's factor-49 pair **every reduced-density-matrix spectral
+invariant is identical across every bipartition** (`13/18`, charpoly `[1, −6, 5]`) while the conic
+quantity `|N|` differs by `49` — which is, after nine rounds of applying it abstractly, the
+**SPECTRAL/CONIC triage's first exhibited witness**.

@@ -2454,3 +2454,75 @@ index-theorem content behind N-N are all rank statements, provably unable to rea
 entrywise conic statement. **The batch could not have reached the wall even had every
 identification landed** — which is worth stating as the round's cheapest lesson: run the
 triage before the identification, not after.
+
+## R106 (task #169, 2026-07-30) — the orbits are the shells, and a builder task correctly not registered
+
+**THE TRIAGE WAS RUN FIRST, AND IT PAID.** Per the guidance adopted after R105, the
+SPECTRAL/CONIC triage ran before any identification: the orbit method computes
+**dimensions**, Mackey counts **orbits and stabilizer irreps**, Stone–von Neumann is a
+**uniqueness** statement, purity is a **sum of squared eigenvalues** — all rank data,
+all provably unable to reach R87's entrywise conic statement (**ninth** consecutive
+round). **It predicted item 4's outcome before the computation.** **Prediction: the
+triage will keep predicting outcomes, and running it first is the cheapest step
+available — a seed round that skips it pays in builder tasks.** Status: ADOPTED, now
+with a track record.
+
+**THE `H`-ORBITS ON `N̂` ARE THE SHELLS.** `AGL(1, ℤ/n) = ℤ/n ⋊ (ℤ/n)^×` is exactly the
+little-group setting; the units act on `N̂` by **multiplication**, so at `n = 2^v` the
+orbits are the **2-adic valuation levels**, `|Stab| = 2^{v₂(m)}`, and `dim = |O|`. The
+dimension formula — **unsourced** after two pages, per the scan — is **derived** from
+orbit-stabilizer plus induction and **verified** by `Σ dim² = n·φ(n)` at `v = 3,4,5,6`
+and at the prize `v = 20` (`1 572 863` irreps, `549 755 813 888`). Status: THM.
+
+**AND THE TRIPLE INVARIANT IS ORBIT-STABILIZER BOOKKEEPING.** `shell` = the **orbit
+label**, `Galois-orbit` = the **orbit**, `collision-degeneracy` = the **isotropy order**
+(`2^l`, matching the banked `card_dyadic_fibre`). One decomposition read three times.
+**Prediction: no further "coincidence" will be found among these three, because they are
+the two factors of `|O|·|Stab| = |H|` plus the label.** Status: EXACT.
+
+**R100's RUNGE–LENZ QUESTION, ANSWERED IN R100's OWN DIRECTION.** There *is* a symmetry
+explaining the degeneracy — `H = (ℤ/n)^×`, the **semidirect factor** — but it is
+**manifest**, where Runge–Lenz is prized precisely because `SO(4)` is invisible in the
+Kepler Hamiltonian. **The hidden symmetry is not hidden, so nothing can be discovered.**
+Status: ANSWERED (R100 unchanged, reason improved).
+
+**THE PURITY OBSERVABLE IS KILLED BEFORE REGISTRATION — by two vectors.** `tr(ρ²) = 1`
+identically on the pure state; the non-trivial version uses the fold tower's own tensor
+factorization; and on R92's factor-49 pair it returns **`13/18` for both members** at
+every `k`. All six proper bipartitions: `4/6` identical as matrices, **`6/6` isospectral**
+(charpoly `[1, −6, 5]`). **Every reduced-density-matrix spectral invariant — purity, von
+Neumann, every Rényi, the whole entanglement spectrum — is identical on the pair while
+`|N|` differs by `49`.** **THE BUILDER TASK IS NOT REGISTERED.** **Prediction: any
+entanglement-type observable proposed here must first be tested on the factor-49 pair,
+and any that is a function of the reduced *spectrum* will fail.** Status: KILLED.
+
+**AND THAT IS THE TRIAGE'S FIRST EXHIBITED WITNESS.** Nine rounds have applied R93's
+separation abstractly. Here it is measured: **identical entanglement spectrum at every
+bipartition, conic quantity differing by 49**, on the pair the corpus already trusts for
+exactly this purpose. **Prediction: this pair is now the standard first test for any
+proposed discriminator — cheaper than a census and decisive.** Status: EXACT.
+
+**What `P_k` *does* see, derived:** `P_k = tr(K²)/‖c‖⁴` with `K` the **coset-slice Gram**;
+at `k = 1` both `K₀₀+K₁₁` and `K₀₁` are radial, so its only non-radial content is the
+**half-weight imbalance** — R102's offset / R104's σ coordinate, which R104 already proved
+does not locate `harith`. *(Honest scope: this is not a proof that `P_k` is radial-only in
+general.)*
+
+**Powder = decoherence: exhibitable map, no content.** `ρ_c` is pure and mean-tower stage
+`1→2` really is "keep the diagonal in the frequency basis". It fails three ways: the
+**pointer basis is stipulated** (einselection **unsourced**, per the scan); R104 says the
+destroyed phases are **determined observable data**, not unobservable relative phases; and
+R103 proved the resulting quotient is the **wrong one**. Fourth costume of an
+already-fenced stage. Status: KILLED.
+
+**Mandatory disambiguation, now that both words are in play:** **our "band" is a set of
+frequencies** (the low rows `r ≤ q`, a truncation); **a solid-state band is an energy
+branch**. R105 already established our operators have no dispersion relation, so there is
+no branch to plot. **Prediction: these two will drift together if not separated in
+writing.**
+
+**The classification's limit, banked with it:** the orbit method classifies **the group,
+not the fibres** — R20 proved the naive Schur form false (`2^124.149` orbit size vs
+`2^119.690` irrep dimension) and `ANTISYMMETRY.NO.SPLIT` measured **no** `S_B`-representation
+off the crystal. Correct, exhibited, and **off the critical path** — as the triage said
+before it was computed.
