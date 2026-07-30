@@ -714,3 +714,54 @@ structured PTE sub-family — a standard-shaped analytic-number-theory /
 additive-combinatorics problem, which harith never resembled before.
 The prize went from "an amorphous rigidity conjecture" to "bound the
 count of one explicit family." That is the session's headline.
+
+### §14 CORRECTION (2026-07-30, R84 walks back the §14 UPDATE): the count target was wrong; the real target is the SECOND MOMENT = mode 12
+
+The §14 UPDATE above ("the prize target is now a first-moment COUNTING
+theorem, closest we have stood to the bit") was based on R82's α ≈ 2 and
+is WALKED BACK by R84. Append-only discipline; the UPDATE stays as the
+record, this is the correction.
+
+**What R84 found, triangulated three ways:**
+1. α ≈ q, NOT 2 (audit: α = 0.97, 1.75, 3.28, 3.02 at q = 1,2,3,4).
+   R82's "α ≈ 2" was the q=2 cell mistaken for a constant — a fitting
+   artifact. The exponent does NOT collapse; there was no collapse to
+   explain.
+2. Near-flips are TYPICAL pairs — their count = the FULL first moment
+   C(n,t)C(n−t,t)·p^{−q} (measured/expected 0.46–0.88), not a
+   distinguished small sub-family. R82's premise was wrong on both
+   counts.
+3. The CAT(0) cross-check (the geometric route) CONFIRMS α ≈ q
+   (transverse codimension = one per band condition = q) — so the
+   geometry caught the arithmetic error independently.
+
+**The demotion.** With α ≈ q, the near-flip threshold IS the R13
+ANNEALED threshold [C(n,t)C(n−t,t)]^{1/q} = 2/γ = 512 bits at the
+prize > the prize's 256. **The first moment does NOT force the prize
+— the mode-12 deficit, again.** R82's "reduced to a standard
+first-moment theorem" is false as stated.
+
+**What SURVIVES and the corrected target.** R79's DIRECTLY MEASURED
+threshold is 3–9 bits BELOW annealed and flat in n at fixed γ — the
+count STEEPENS near elimination, a genuine SECOND-MOMENT / CONCENTRATION
+effect. So the real target for the bit is that concentration statement
+— which IS mode 12, the program's central wall all along — NOT a fresh
+first-moment theorem. The two gaps (extrapolation + exponent) are now
+entangled in one concentration question.
+
+**THE DECISIVE OPEN MEASUREMENT (next).** R79's forced law
+3.16·log₂(1/γ) and the annealed 2/γ are INDISTINGUISHABLE on reachable
+1/γ ∈ [5,16] and disagree only at the prize. Measure count/E[count] as
+p → threshold at LARGER n: → 0 confirms concentration (the bit is
+reachable via a mode-12 concentration theorem), → 1 confirms annealed
+(the prize is UNFORCED by this route). R74's k-NAE tightness leans
+pessimistic. This one measurement resolves whether R79's lever is real
+at the prize or an artifact of small 1/γ — the single most decisive
+computation now specifiable, and it needs n beyond exhaustive census.
+
+**Honest net status of the bit: still behind mode 12.** The session's
+arc R79→R82→R84 gained a sharper *identification* of the wall (it is a
+concentration/second-moment statement, and the decisive experiment is
+named) but did NOT reduce it to something new — it re-derived that the
+central obstruction is mode 12, from the counting side. No over-claim
+survives.
