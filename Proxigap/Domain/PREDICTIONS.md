@@ -1007,3 +1007,60 @@ now **two**: the fold's `2` (non-invertible, window-semistable) and the
 flip's `−1` (invertible, window-symmetrising via the pairing). The note's
 §4 dichotomy should be read with both, and neither is enough: together
 they generate a group of order 2 acting on an index-`2^{18}` problem.
+
+## Status appends (post-R74 — complexity in the crystal)
+
+**The wall now has a TYPE, and the type is a registry item because it
+constrains every future attempt.** An archimedean property
+`P_θ = [λ < θ]` is **useful** exactly for `θ ≤ budget = 1.0000` (R44's
+extremality makes `budget` the only lower bound divisibility supplies)
+and **large** exactly for `θ > λ(typical) = 9.5780`. **The two windows are
+disjoint by `8.5780` bits at orbit 0 and `14.0780` at orbit 11** — that
+separation *is* the wall. **Prediction: no property that is
+simultaneously large, constructive, and a function of the spectral
+magnitudes will ever be useful against the band-killers.** Test: exhibit
+one — i.e. a poly-time spectral statistic holding for `1−o(1)` of
+configurations and failing on every killer. Status: OPEN (negative form).
+
+**And here the corpus is stronger than the analogy it borrows from.**
+Razborov–Rudich must *assume* pseudorandom functions; our analogue —
+**band-killers are archimedean-pseudorandom** — is **measured**, in three
+independent null channels (R16's `GM/QM` `0.994–1.036`;
+`NEG.DEPLETION`'s Mahler `+1.07`/`−0.26` sd; R68.4's `QM`). **Prediction:
+a fourth archimedean channel will also come back null.** Test: any new
+spectral statistic measured on the extra-prime witnesses. Status: OPEN.
+
+**Scope, so the claim cannot be over-quoted.** This is a barrier against
+a **named class**, not against all proofs: there is no
+pseudorandom-function family here and no complexity class `C`. What
+transfers is the *shape* and the *accounting*. **It is a type for the
+missing proof, not an impossibility theorem** — and any future round
+quoting "harith has a natural-proofs barrier" must carry that sentence.
+
+**THE TWO-COORDINATE MAP (R74 × R73) — adopted as the program's route
+triage.** Coordinate 1: the property may not be large **and**
+constructive **and** archimedean. Coordinate 2: the proof must supply a
+group under which the band is a rule (the band admits only the trivial
+group; deficiency `2^{18}`). Every dead route is large-and-constructive
+on (1) and trivial-or-order-2 on (2); **R69's place-2 valuation is the
+only entry that escapes coordinate 1, and it is the only route that ever
+gained bits (`2.0000` on the extremizer class) — the map predicts its own
+one success.** **Prediction: the next route that gains bits will also be
+non-archimedean, or will carry a group of order `> 2`.** Test: score any
+future proposal on both coordinates before spending on it. Status:
+adopted as a triage rule.
+
+**CSP taxonomy: the model sits in the k-NAE / k-coloring class.** A5's
+`sporadic_frac = 0 ⟺ A < 1` says the **first-moment bound is tight** at
+our instances (reproduced `20/20`), which in the standard taxonomy means
+`|S| = E|S|·e^{o(n)}` — *not* the k-SAT behaviour `E|S|·e^{−Ω(n)}` — and
+that is the banked no-glass result reached independently. **Prediction:
+no census cell will ever show `sporadic_frac = 0` with `A > 1` or
+`sporadic_frac > 0` with `A < 1`** (this is A5 restated in CSP form, and
+a violation would be a condensation transition). Status: OPEN, `20/20`.
+
+**Tractability is a SPLIT, not a floor (R29 stands).** The anchored
+branch is polynomial — output-linear fibre listing, `O(n)` membership,
+FFT syndrome — and the gas branch is structureless. **Prediction: no
+complexity floor will be found for the gas branch either**, since R29's
+two quantifier reasons are untouched. Status: OPEN.

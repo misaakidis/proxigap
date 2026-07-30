@@ -1,0 +1,26 @@
+[
+ {
+  "n": 4,
+  "S2_eq_nJ": true,
+  "ST3_eq_scalar_S2": false,
+  "order_T_weil": 8,
+  "order_T_quad_old": 4,
+  "seconds": 0.0
+ },
+ {
+  "n": 8,
+  "S2_eq_nJ": true,
+  "ST3_eq_scalar_S2": false,
+  "order_T_weil": 16,
+  "order_T_quad_old": 8,
+  "seconds": 0.01
+ },
+ {
+  "n": 16,
+  "S2_eq_nJ": true,
+  "ST3_eq_scalar_S2": false,
+  "order_T_weil": 32,
+  "order_T_quad_old": 16,
+  "seconds": 0.06
+ }
+]

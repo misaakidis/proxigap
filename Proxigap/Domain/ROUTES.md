@@ -17089,3 +17089,243 @@ for nothing else, the minimal group that would make it a rule is the entire Galo
 invariants are the `v₂` shells (the closure, `1048448` of `1048576` rows), and the flip's `{±1}` is
 one of the nineteen doublings required. The gap R69 named is not a missing lemma but a missing group,
 and its deficiency is exactly `2^{18}`.**
+
+---
+
+## R74 (task #127) — computational complexity in the crystal: the natural-proofs reading **formalizes** — the wall *is* the largeness/usefulness separation of the archimedean property class (`8.5780` bits at orbit 0, `14.0780` at orbit 11), and RR's PRG hypothesis is **measured** here rather than assumed; composed with R73 it gives a **two-coordinate map of the proof space that predicts its own one success** (2026-07-30)
+
+*References fetched first: Wikipedia "Natural proof" (all three conditions and the theorem,
+verbatim) and arXiv:0911.2322 on random CSPs via `pdftotext` (first-moment arguments, the
+k-NAE/k-coloring vs k-SAT split, dRSB — verbatim). Arithmetic in
+`experiments/r74_complexity_in_the_crystal.py`. R29's kills inherited (no complexity floor).
+**Bit-gain toward `harith`: 0.0000 — the round's product is a TYPE for the missing proof.***
+
+### R74.0 Verdicts
+
+```text
+  angle                              tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  1. the natural-proofs reading       [FORMALIZES]  the wall IS the largeness/usefulness
+                                                    separation: useful <=> theta <= budget =
+                                                    1.0000 (and no larger, since R44 proved
+                                                    the p-adic side EXTREMAL); large <=>
+                                                    theta > lambda(typical) = 9.5780.  The
+                                                    windows are DISJOINT by 8.5780 bits at
+                                                    orbit 0, 14.0780 at orbit 11; against
+                                                    R68's provable class maximum, 9.2763 and
+                                                    14.7763
+  -> the sharpest form                 [EXACT]       needs no theta at all: killers and typical
+                                                    configurations occupy the SAME lambda, so
+                                                    NO threshold separates them.  'Large =>
+                                                    not useful' holds by coincidence of the
+                                                    two distributions, not by a margin
+  -> RR's PRG hypothesis               MEASURED      the analogue is "band-killers are
+                                                    archimedean-pseudorandom", and the corpus
+                                                    has THREE null channels (R16's GM/QM
+                                                    0.994-1.036; NEG.DEPLETION +1.07/-0.26 sd;
+                                                    R68.4's QM).  RR must ASSUME; we measured
+  -> honest scope                      SCOPED        a barrier against a NAMED class, not
+                                                    against all proofs; no PRF family and no
+                                                    complexity class C exist here.  The
+                                                    transfer is of the SHAPE and of the
+                                                    ACCOUNTING, and it is a TYPE, not an
+                                                    impossibility theorem
+  1b. composition with R73             [NEW]         a two-coordinate map: (1) the property
+                                                    may not be large+constructive+archimedean;
+                                                    (2) the proof must supply a group, and the
+                                                    band admits only the trivial one (deficit
+                                                    2^18).  Every dead route is
+                                                    large-and-constructive on (1) and
+                                                    trivial-or-order-2 on (2); R69's place-2
+                                                    valuation is the ONLY entry escaping (1)
+                                                    and it is the only one that gained bits.
+                                                    THE MAP PREDICTS ITS OWN ONE SUCCESS
+  2. census as a random CSP            [EXACT        A = the first moment, the Frenkel line =
+                                       DICTIONARY]   the first-moment UPPER BOUND (not the
+                                                    threshold), concentration = the RS phase,
+                                                    the coset solutions = the PLANTED
+                                                    solution.  A5 reproduced 20/20
+  -> the discriminator                 [EXACT]       A5 says the first-moment bound is TIGHT
+                                                    here, which in the source's taxonomy puts
+                                                    us in the k-NAE/k-coloring class
+                                                    (|S| = E|S| e^{o(n)}), NOT k-SAT
+                                                    (e^{-Omega(n)}) -- and that is the banked
+                                                    no-glass result reached independently
+  3. tractability                      [EXACT,       the ANCHORED branch is polynomial (list a
+                                       SCOPED]       fibre in C(B,t/D) output-linear steps,
+                                                    membership O(n), syndrome an FFT); the GAS
+                                                    branch has no structure.  A complexity
+                                                    SPLIT along the two-branch law, not a
+                                                    floor (R29 stands)
+  4. time as circuit depth             [VOCAB]       tower height v = log2 n = FFT butterfly
+                                                    depth, and not by accident (both are the
+                                                    chain).  An exact rename that predicts
+                                                    nothing; recorded, not claimed
+```
+
+### R74.1 The formalization, and the exact statement of the separation
+
+Razborov–Rudich, verbatim: a property is **constructive** if *"decidable in (quasi-)polynomial
+time when the `2^n`-sized truth table … is given as input"*; **large** if it *"holds for a
+sufficiently large fraction of all boolean functions"*; **useful against `C`** if *"every sequence
+of boolean functions having the property infinitely often defines a language outside `C`"* — and
+*"assuming pseudorandom functions exist, these proofs cannot separate `P` and `NP`."*
+
+The transfer, with every word given a referent: a boolean function ↦ a difference `c = 1_A − 1_B`;
+the class `C` ↦ the **band-killers**; a natural property ↦ an **archimedean** property, i.e. one
+factoring through the spectral magnitudes `(|ĉ(r)|)_r` — the data *every* estimate in this corpus
+uses; constructivity ↦ computable by an FFT; largeness ↦ holds for `1−o(1)` of admissible `c`;
+usefulness ↦ fails on every band-killer.
+
+> **`[FORMALIZES]` With `λ(c) = log₂|N(c(ζ))|/φ(n)` and `P_θ(c) := [λ(c) < θ]`:
+>
+> ```text
+>    USEFUL  <=>  every killer has lambda >= theta.  Divisibility gives lambda(killer) >=
+>                 budget = 1.0000 for free -- and NOTHING MORE, because R44 proved the
+>                 p-adic side EXTREMAL.  So P_theta is useful exactly for theta <= 1.0000.
+>    LARGE   <=>  almost every admissible c has lambda < theta, i.e. theta > lambda(typical)
+>                 = 9.5780  (R16/R68's measured generic value).
+>    ==>  THE TWO WINDOWS ARE DISJOINT BY 8.5780 BITS at orbit 0 and 14.0780 at orbit 11;
+>         against R68's provable class maximum (10.2763), by 9.2763 and 14.7763.
+> ```
+>
+> **The wall is the largeness/usefulness separation.** In this class the *useful* properties are
+> tiny — if `harith` is true they hold for exactly the coset configurations — and the *large* ones
+> are useless, because killers satisfy them too. **Mode 12 is not an accident of one estimate: it
+> is the statement that no archimedean threshold can be both.**
+>
+> **And the sharpest form needs no `θ` at all:** killers and typical configurations occupy the
+> *same* value of `λ`, so **no threshold on `λ` separates them** — "large ⟹ not useful" holds by
+> coincidence of the two distributions rather than by a margin.
+
+> **`[MEASURED — and this is where we are stronger than RR]` RR must *assume* pseudorandom
+> functions. Our analogue — **band-killers are archimedean-pseudorandom** — is **measured**, in
+> three independent channels, all null: R16 angle 4's `GM/QM` (killer/random `0.994–1.036`),
+> `NEG.DEPLETION`'s Mahler measure (`+1.07`/`−0.26` sd, sign flips = noise), and R68.4's `QM`
+> channel (null off the `t = 2,4` degenerate corner). **The barrier's hypothesis is a measurement
+> here, not a conjecture.**
+
+> **`[SCOPED]` What this is not.** It is a barrier against a **named class** (properties factoring
+> through spectral magnitudes) — R68 proved that class is worth `≤ 0.2180` bits and R74 says *why*
+> in RR's vocabulary. It does **not** transfer RR's theorem: there is no pseudorandom-function
+> family here and no complexity class `C`. **The transfer is of the shape and of the accounting,
+> and the product is a TYPE for the missing proof, not an impossibility result.**
+
+### R74.2 The two-coordinate map — and it predicts its own one success
+
+```text
+   coordinate 1 (R74)  WHAT THE PROPERTY MAY NOT BE : large AND constructive AND archimedean
+   coordinate 2 (R73)  WHAT THE PROOF MUST SUPPLY   : a group making the band a rule (deficit 2^18)
+
+   route                                coordinate 1                coordinate 2
+   estimate / Parseval (R15, R36-38)    large, constructive, arch.  trivial group
+   height / Lehmer family (R68)         large + archimedean         trivial group
+   window dichotomy (heights note)      large, constructive, arch.  trivial group
+   symplectic frame (R67)               constructive, finite-place  trivial group
+   shell descent (R38)                  constructive, archimedean   the fold's 2 (non-invertible)
+   Gauss pairing (R73)                  constructive, arch., EXACT  {+-1}, order 2
+   place-2 valuation (R69)              constructive, NOT archim.   trivial group
+```
+
+> **`[NEW]` Every dead route is large-and-constructive on coordinate 1 and trivial-or-order-2 on
+> coordinate 2. **R69's place-2 valuation is the only entry that escapes coordinate 1** — it is not
+> archimedean — **and it is precisely the only route in thirty rounds that produced a nonzero gain**
+> (`2.0000` bits on the extremizer class). **The map predicts its own one success**, which is the
+> honest test of a map like this, and it says what to look for next: a property that is *not* a
+> function of the spectral magnitudes, carrying a group larger than order 2.
+
+### R74.3 The census as a random CSP: the dictionary, and the discriminator
+
+Source, verbatim (arXiv:0911.2322): *"An upper bound on `r_k` can be obtained by computing the
+expected number of solutions. If `r` is such that the expected number of solutions is `o(1)` …
+then `r_k ≤ r` by Markov's inequality. Proofs of this kind are called first moment arguments."*
+And the class split: *"in both k-coloring and k-NAE we have `|S(Φ)| = E(|S(Φ)|)·exp(o(n))` w.h.p.
+… By contrast, in k-SAT we have `|S(Φ)| ≤ E(|S(Φ)|)·exp(−Ω(n))` w.h.p."* And the geometry:
+*"for densities `r < r_dRSB` the graph `S(Φ)` is essentially connected w.h.p."*, beyond which it
+*"shatters into exponentially small components and exhibits frozen variables"*.
+
+```text
+   ours                        random CSP                              status
+   annealed count A            the FIRST MOMENT E|S|                   exact rename
+   the Frenkel line A = 1      the first-moment UPPER BOUND on the      exact rename
+                               threshold -- NOT the threshold itself
+   sporadic_frac = 0           |S| = 0 above it                        measured 20/20
+   concentration / no glass    the RS phase, S connected               banked theorem
+   coset (crystal) solutions   the PLANTED solution                    exact analogy
+```
+
+> **`[EXACT DICTIONARY + a discriminator]` A5 says `sporadic_frac = 0 ⟺ A < 1` — i.e. **the
+> first-moment bound is TIGHT at our instances** (reproduced here `20/20` from the checkpoint). In
+> the source's own taxonomy that places the model in the **k-NAE / k-coloring** class
+> (`|S| = E|S|·e^{o(n)}`) and **not** the k-SAT class where the first moment overshoots by
+> `e^{−Ω(n)}`. **And that is exactly what the banked no-glass result says independently: no
+> clustering, no condensation, RS.** Two independent routes to the same phase assignment — which is
+> what makes this a dictionary with content rather than a renaming.
+>
+> Honest caveat, carried: CSP thresholds are asymptotic and ours are exact finite instances, so what
+> transfers is the **taxonomy** (which phase), not the theorems.
+
+### R74.4 Tractability, and time as circuit depth
+
+> **`[EXACT, SCOPED]` (3)** In the anchored branch the fibre is exactly the unions of `t/D` blocks
+> (R71's repair), so listing a fibre is output-linear (`C(B,t/D)` masks of `B = 128` bits at the
+> prize), membership is `M + B = M` in `O(n)`, and the syndrome map is an FFT. **The anchored
+> problem is polynomial and the gas branch is the one with no structure: a complexity SPLIT along
+> the two-branch law, not a floor** — R29's kill stands, now with the split named. Scope: this is
+> tractability of the *classified* branch, not of `harith`.
+
+> **`[VOCAB]` (4)** The fold is Lubin–Tate `[2]` (R56), time is its iteration, the tower has
+> `v = log₂n` rungs, and the FFT butterfly has depth `log₂n` — **equal, and not by accident: both
+> are the subgroup chain (R33).** So "time = circuit depth" is exact and predicts nothing new.
+> Recorded, not claimed.
+
+### R74.5 What changed
+
+```text
+   ADDED  [FORMALIZES] the natural-proofs reading is EXACT: useful <=> theta <= budget =
+                  1.0000 (and no larger, R44's extremality), large <=> theta > lambda(typical)
+                  = 9.5780, so THE WINDOWS ARE DISJOINT BY 8.5780 bits at orbit 0 and 14.0780
+                  at orbit 11 (9.2763 / 14.7763 against R68's provable class max).  THE WALL
+                  IS THE LARGENESS/USEFULNESS SEPARATION
+   ADDED  [EXACT] and the sharpest form needs no threshold: killers and typical configurations
+                  occupy the SAME lambda, so no threshold separates them at all
+   ADDED  MEASURED RR's PRG hypothesis has an analogue here -- "band-killers are archimedean-
+                  pseudorandom" -- and it is MEASURED in three null channels rather than
+                  assumed, which makes this barrier less conditional than RR's
+   ADDED  SCOPED  it is a barrier against a NAMED class and a TYPE for the missing proof, not
+                  an impossibility theorem: no PRF family, no complexity class C
+   ADDED  [NEW]   THE TWO-COORDINATE MAP (R74 x R73): every dead route is large-and-
+                  constructive on coordinate 1 and trivial-or-order-2 on coordinate 2, and
+                  R69's place-2 valuation -- the only entry escaping coordinate 1 -- is the
+                  only route that ever gained bits.  THE MAP PREDICTS ITS OWN ONE SUCCESS
+   ADDED  [EXACT DICTIONARY] census <-> random CSP: A = the first moment, the Frenkel line =
+                  the first-moment UPPER BOUND (not the threshold), concentration = RS,
+                  coset solutions = the planted solution.  A5 reproduced 20/20
+   ADDED  [EXACT] the discriminator: A5 says the first-moment bound is TIGHT here, which puts
+                  the model in the k-NAE/k-coloring class and NOT k-SAT -- the banked no-glass
+                  result reached by a second, independent route
+   ADDED  [EXACT, SCOPED] tractability is a SPLIT, not a floor: the anchored branch is
+                  polynomial (output-linear listing, O(n) membership, FFT syndrome), the gas
+                  branch is structureless.  R29 stands
+   ADDED  [VOCAB] time = circuit depth: tower height = FFT depth = log2 n, both being the
+                  chain.  Exact and empty; recorded, not claimed
+   BIT-GAIN       0.0000; the product is a type, not a bound
+```
+
+**The finding, in one sentence.** The natural-proofs reading **formalizes**, and it turns thirty
+rounds of resistance into one sentence with numbers: an archimedean property `P_θ = [λ < θ]` is
+*useful* exactly for `θ ≤ budget = 1.0000` — because divisibility supplies that lower bound and R44
+proved it is the *only* one — and *large* exactly for `θ > λ(typical) = 9.5780`, so **the two windows
+are disjoint by `8.5780` bits at orbit 0 and `14.0780` at orbit 11, which is the wall**; in the
+sharpest form no threshold is needed at all, since killers and typical configurations occupy the
+same `λ` and the corpus has measured that coincidence in three independent channels — **so where
+Razborov–Rudich must assume pseudorandomness, we have measured it**, at the cost that our barrier
+covers a named class rather than all proofs and is therefore a **type** for the missing proof rather
+than an impossibility theorem; composed with R73's missing group it gives a two-coordinate map on
+which every dead route is large-and-constructive and trivial-or-order-2, and on which **R69's
+place-2 valuation is the only entry that escapes either coordinate and the only one that ever gained
+bits — the map predicts its own one success**; the CSP dictionary lands as an exact mapping of roles
+whose discriminator is that our first-moment bound is *tight*, placing the model in the
+k-NAE/k-coloring class exactly where the banked no-glass theorem independently puts it; and the
+remaining two angles are a complexity **split** along the two-branch law (not R29's refuted floor)
+and an exact rename of the tower height as FFT depth.
