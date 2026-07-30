@@ -5997,3 +5997,66 @@ Platonic in structure (form over shadow), atomist in substrate (points +
 void + arrangement), and it settles the Parmenides–Heraclitus antinomy
 with a theorem (Being = the fixed point of Becoming) — while diverging
 sharply from the cyclic Stoic cosmos and the Aristotelian continuum.
+
+## An elegant route to the last part: the second-moment/replica proof (2026-07-30, orchestrator brainstorm; R85 dispatched)
+
+The last part is the CONCENTRATION statement (R84): the band-vanishing
+count is quenched-below-annealed near elimination — mode 12. The
+natural-proofs barrier (R80) constrains EVERY route: the elegant idea
+must smuggle the archimedean input via the ONE cross-place relation, the
+product formula. Four candidates, ranked, then the synthesis.
+
+**A. Second moment via the REPLICA OVERLAP EXPANSION. [top pick]** The
+second moment E[N²] = the two-replica partition function = Σ over PAIRS
+of configs of the joint band-vanishing indicator, organized by their
+OVERLAP (how much they share). harith ⟺ E[N²] ≈ E[N]² ⟺ the DIAGONAL
+(overlap-0, disconnected/λ=0 saddle) dominates — then Chebyshev gives
+concentration. This IS R14's Page-curve saddle dichotomy turned into the
+proof. The leading correction is the overlap-1 term = THE NEAR-FLIPS
+(R75/R84), and R84 showed they're typical — so the whole proof reduces
+to: **does the overlap expansion CONVERGE (near-flip corrections
+summable) or accumulate?** That summability = the CAT(0)-flat POLYNOMIAL
+near-flip count (polynomial growth ⟹ the cluster expansion converges).
+The session already built every piece: R14 (the replica saddle), R75/R84
+(the near-flips = leading correction), the CAT(0) route (polynomial
+count = convergence). Small-subgraph-conditioning (Robinson–Wormald,
+Janson) is the rigorous completion — the standard elegant tool for
+exactly "annealed overcounts, condition out the correlations."
+
+**B. The PRODUCT FORMULA as the archimedean engine. [supplies A's input]**
+log|N(c)| = −Σ_p ord_p(N(c))·log p. We KNOW ord_2 exactly (R69); band-
+vanishing forces ord_p ≥ q (the hypothesis). So the product formula
+DETERMINES the archimedean size |N(c)| from the small-prime valuations —
+harith's |N(c)| < p^{q/2} becomes "the non-p primes contribute little,"
+a COMPUTATION not a bound (escaping Lehmer-inertness, R68). This is the
+per-overlap-term archimedean input A needs — the barrier-mandated
+non-natural ingredient, delivered by the one relation R80 named.
+
+**C. Knuth–Bendix with an ARCHIMEDEAN reduction order. [most constructive]**
+R83: harith = the critical pairs join = the completion terminates = a
+well-founded reduction order exists. Exhibit it: the order is |N(c)|,
+and every sporadic critical pair reduces the norm. Elegant because it's
+constructive and finite-shaped; barrier-safe because the order is
+archimedean. The proof obligation: show the norm strictly decreases
+across each critical-pair overlap — one inequality per sporadic, which
+B supplies via the product formula.
+
+**D. Guerra INTERPOLATION. [most classical]** Interpolate the band-
+vanishing measure to a factorized one; the free-energy derivative has a
+convexity sign ⟹ quenched ≤ annealed with the gap = an explicit
+integral. Standard for exactly the quenched-vs-annealed gap; touched at
+task #39. Rigorous but less self-contained than A.
+
+**THE SYNTHESIS (R85):** prove concentration by the SECOND MOMENT (A),
+organized by replica overlap (R14's saddle), where each overlap term's
+archimedean weight is COMPUTED via the product formula from its known
+place-2 valuation (B), and the expansion converges because the near-flip
+count is polynomial (CAT(0)-flat). One strategy uniting R14 + R69 + R73
++ R75 + R79 + R83 + R84 + CAT(0). The elegance: harith becomes "the
+replica overlap expansion converges to its disconnected saddle" — a
+cluster-expansion convergence, which is a SUMMABILITY statement (the
+near-flip corrections are a convergent series), and summability is a
+counting/positivity fact of exactly the non-natural, place-2-escaping,
+archimedean-computed type the barrier permits. The decisive #139
+measurement (count/E[count] → 0?) is precisely the empirical test of
+whether this expansion converges.
