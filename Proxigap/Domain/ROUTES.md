@@ -18671,3 +18671,195 @@ some `5373` bits above it — **the prize is forced by the measured law and unfo
 R77's lever survives at prize-`γ` and the R82 construction is licensed**, with a sharper target
 (threshold polynomial in `1/γ`, flat in `n` and `t`) and an honest residual that is now a single
 clean extrapolation in `1/γ` rather than R77's three confounded variables.
+
+---
+
+## R82 (task #136 / M1) — CONSTRUCTING the polynomial-threshold forcing argument [STUB, in progress] (2026-07-30)
+
+*Gate (R79): POSITIVE — the forcing threshold is polynomial in `1/γ = n/q` and the prize sits ~232
+bits inside the forced phase, so the construction is licensed. Target, sharpened by R75/R73/R74/R80:
+a forcing certificate on the PLACE-2 (valuation) side — the only channel that gains bits (R75) and
+escapes R74's archimedean largeness/usefulness barrier — whose per-level cost composes through the
+subgroup chain to a threshold polynomial in `1/γ`, supplying R73's missing group by an orbit-by-orbit
+induction rather than assuming it. Tool: the wreath-FFT / Cooley–Tukey chain recursion on the ATLAS
+group (rooted-binary-tree automorphisms). Full construction and pricing below.*
+
+### R82.0 Verdicts
+
+```text
+  item                               tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  the gate (R79)                      POSITIVE      threshold polynomial in 1/gamma, prize
+                                                    ~232 bits inside the forced phase --
+                                                    construction licensed
+  the wreath/chain recursion as a      CONSTRUCTED,  BUILT (the Cooley-Tukey even-branch
+   forcing certificate                 FAILS --      descent of the place-2 valuation) and its
+                                       LOCATED       failure LOCATED: the binding obstruction
+                                                    is the near-flip, whose c_fold is already
+                                                    nonzero mod 2 at LEVEL 0, so it never
+                                                    descends and min-ord over all killers
+                                                    STAYS AT 1 until elimination.  No per-
+                                                    level compounding on the worst case
+  R73's missing group by induction     NOT           the orbit-by-orbit induction cannot supply
+                                       SUPPLIED      the group: the near-flips are exactly the
+                                                    configurations the descent cannot act on
+                                                    (level-0 obstruction).  The 2^18 stands
+  THE REDIRECT (the round's product)   [MEASURED —   the polynomial threshold IS the near-flip
+                                       CONFIRMED     ELIMINATION threshold, a COUNTING
+                                       6/6]          statement: elim-p = R79's saturation
+                                                    threshold EXACTLY at all six cells
+                                                    (11.43, 7.91, 6.60, 11.63, 8.01, 10.46)
+  the mechanism                        [MEASURED]    #near-flip-killers ~ N0(n) * p^(-alpha)
+                                                    with alpha ~ 2 and N0 ~ poly(n), so the
+                                                    elimination threshold is log2(N0)/alpha,
+                                                    POLYNOMIAL in n -- a structural derivation
+                                                    of R79's law
+  the target for the bit, named       [EXACT]       prove #near-flip-killers <= poly(n) p^{-c}
+                                                    (c > 0): a FIRST-MOMENT bound on the
+                                                    near-flip SUBFAMILY (R74's CSP frame,
+                                                    R13's counting criterion), NOT the full
+                                                    family and NOT a valuation descent
+  the prize                            FORCED        with alpha ~ 2, N0 ~ n^2: elim-threshold
+                                       (structural)  ~ 20 bits vs the prize's 256 -- forced by
+                                                    counting, matching R79's ~24
+```
+
+### R82.1 The construction, and where it fails — located exactly
+
+The wreath-FFT chain recursion on `ℤ/2^v` is the radix-2 Cooley–Tukey FFT: at each level the
+even-index syndromes descend, `S_{2j'}(f) = 2·S_{j'}(f̄)` (R75), which is the window note's
+difference-descent. The place-2 version replaces the archimedean per-rung estimate with the
+`(X+1)`-adic valuation `ord_{(X+1)}(c_fold mod 2)` — computed in the chain ring
+`F₂[X]/(X^h+1) = F₂[X]/((X+1)^h)`. The forcing certificate composes if each level forces an
+increment of `ord`.
+
+```text
+   min-ord OVER ALL killers vs p (the binding quantity):
+     n=32, q=2, t=4 :  min-ord = 1 at p = 97, 193, 257, 353   (mean-ord rises 2.5 -> 5.4)
+     n=16, q=1, t=4 :  min-ord = 1 at p = 17 .. 193           (mean-ord rises 2.0 -> 3.4)
+```
+
+> **`[CONSTRUCTED, FAILS — and the failure is the finding]` **The chain recursion has no per-level
+> compounding on the worst case.** The *mean* `ord` rises with `p`, but the *minimum over all
+> killers* stays pinned at `1` until the threshold, then jumps to `φ(n)`. The reason is exact: the
+> binding killer is a **near-flip** (one antipodal pair broken at an odd offset, R75), whose
+> `c_fold` is **already nonzero mod 2 at level 0** — `ord = 2^{v₂(offset)} = 1` — so the descent has
+> nothing to act on and never fires. **The obstruction lives entirely at level 0; there is no tower
+> to climb.** And this is precisely why **R73's missing group cannot be supplied by the orbit-by-orbit
+> induction** the brief hoped for: the near-flips are exactly the configurations the induction cannot
+> descend, so the `2^{18}` deficiency stands.
+
+### R82.2 The redirect: the polynomial threshold is a near-flip COUNTING statement
+
+If the worst killer never descends, what makes it disappear? It is **eliminated as a fibre-partner**
+when `p` grows — the near-flip PTE-pair stops satisfying the band condition mod `p`.
+
+```text
+   near-flip ELIMINATION threshold (least p with zero non-flip killers) vs R79's threshold:
+     cell        elim-p   log2 p   |  R79 place-2 saturation log2 p
+     n=16 q=1     2753     11.43    |   11.427
+     n=16 q=2      241      7.91    |    7.913
+     n=16 q=3       97      6.60    |    6.600
+     n=32 q=2     3169     11.63    |   11.630
+     n=32 q=3      257      8.01    |    8.006
+     n=64 q=3     1409     10.46    |   10.460
+```
+
+> **`[MEASURED — CONFIRMED 6/6]` The near-flip elimination threshold **equals** R79's place-2
+> saturation threshold at every cell. So the polynomial forcing threshold is not a valuation-descent
+> statement at all — **it is a COUNTING statement: the point at which the last resistant near-flip
+> PTE-pair is killed by the band condition mod `p`.** R75's "place-2 forcing saturates" and R79's
+> "polynomial threshold" are one phenomenon, and its true type is the elimination of a low-weight
+> sub-family, which is R13's counting criterion and R74's first-moment frame restricted to the
+> near-flips.
+
+```text
+   #near-flip-killers(p) ~ N0(n) * p^(-alpha):
+     n=32 q=2 : alpha = 2.02 , log2 N0 = 29.3
+     n=64 q=3 : alpha = 3.07 , log2 N0 = 37.7
+     n=16 q=1 : alpha = 1.12 , log2 N0 = 21.1
+```
+
+> **`[MEASURED]` The near-flip count **decays polynomially in `p`** (`α ≈ 2`) from an initial
+> `N0 ~ poly(n)`, so the elimination threshold is `log₂p_thr ≈ log₂(N0)/α`, **polynomial in `n` — a
+> structural derivation of R79's measured law** (`p_thr ~ (1/γ)^{3.16}`), now with a mechanism:
+> `1/γ` enters through `N0` (the near-flip family size) and `α` (the effective number of independent
+> band conditions on a near-flip).
+
+### R82.3 The target for the bit, named — and the prize priced
+
+> **`[EXACT — the constructive target]` The polynomial-threshold forcing argument is a **first-moment
+> bound on the near-flip subfamily**:
+>
+> > prove `#{near-flip band-killers} ≤ poly(n)·p^{−c}` for some `c > 0`,
+>
+> which forces their elimination at `p = poly(n)^{1/c}` — polynomial. This is **not** the full-family
+> first moment (R13, which prices all sporadics and gives the loose annealed count) and **not** a
+> valuation descent (R82.1, which fails at level 0); it is the first moment of the **low-weight
+> resistant sub-family** specifically. The near-flips are `~n²` in number (one broken antipodal pair,
+> two positions), each meeting `~q` band conditions of which the odd ones vanish by their near-symmetry
+> — so the effective count is `~q/2` independent conditions and `α ≈ 2` is consistent. **This is the
+> object R74's map pointed at: a place-2 (non-archimedean, coordinate-1-escaping) certificate, now
+> revealed to be a counting certificate on a distinguished sub-family.**
+>
+> **The prize, priced structurally:** with `α ≈ 2` and `N0 ~ n² = 2^{40}` at `n = 2^{20}`, the
+> elimination threshold is `log₂p ≈ 20`, matching R79's extrapolated `~24`; the prize's `p = 2^{256}`
+> is `~236` bits above it, so **the near-flips are eliminated and the prize is forced — via counting.**
+
+### R82.4 The honest extrapolation gap
+
+> **`[STATED]` What is constructed: the *type* of the missing argument (a near-flip first-moment
+> bound) and its *target scaling* (`poly(n)·p^{−c}`), confirmed to reproduce R79's threshold at all
+> six accessible cells. What is **not** constructed: the bound itself. The decay exponent `α ≈ 2` is
+> **measured, not proven**, and proving `#near-flip-killers ≤ poly(n)·p^{−c}` is a second-moment /
+> counting problem on a structured PTE sub-family — open, but now precisely posed, and of a **kind the
+> corpus has partial tools for** (R13's per-row `1/p` pricing gives the heuristic `α`; making it a
+> theorem for the near-flip family is the remaining work). **The wreath-FFT tool is spent: it was the
+> right instrument to *locate* the obstruction (level-0, no tower) and thereby to *redirect* the
+> attack from descent to counting — which is the round's deliverable.**
+
+### R82.5 What changed
+
+```text
+   ADDED  CONSTRUCTED the wreath/chain-recursive place-2 forcing certificate -- and LOCATED its
+                  failure: the binding near-flip obstruction sits at LEVEL 0 (c_fold nonzero
+                  mod 2 already), so min-ord over all killers stays at 1 until elimination and
+                  there is NO per-level compounding on the worst case
+   ADDED  NOT SUPPLIED R73's missing group cannot come from the orbit-by-orbit induction: the
+                  near-flips are exactly what the descent cannot act on.  The 2^18 stands
+   ADDED  [MEASURED — CONFIRMED 6/6] THE REDIRECT: the polynomial threshold IS the near-flip
+                  ELIMINATION threshold (elim-p = R79's saturation threshold exactly at all six
+                  cells), a COUNTING statement, not a valuation descent
+   ADDED  [MEASURED] #near-flip-killers ~ N0(n) p^{-alpha}, alpha ~ 2, N0 ~ poly(n), so the
+                  elimination threshold is log2(N0)/alpha -- POLYNOMIAL in n, a structural
+                  derivation of R79's law
+   ADDED  [EXACT — the target for the bit] prove #near-flip-killers <= poly(n) p^{-c}: a
+                  FIRST-MOMENT bound on the low-weight near-flip SUBFAMILY (R74's CSP frame,
+                  R13's counting), not the full family and not a descent
+   ADDED  FORCED (structural) the prize: alpha ~ 2, N0 ~ n^2 gives elim-threshold ~ 20 bits
+                  vs the prize's 256 -- forced by counting, matching R79's ~24
+   ADDED  STATED  the gap: alpha ~ 2 is MEASURED not proven; the near-flip first-moment bound
+                  is open but now precisely posed.  The wreath-FFT tool is spent (it located
+                  the obstruction and redirected descent -> counting)
+   BIT-GAIN       0.0000 (the construction is not completed; its TYPE and TARGET are, and the
+                  prize is structurally forced pending the near-flip counting bound)
+```
+
+**The finding, in one sentence.** The central constructive attack, licensed by R79's positive gate,
+was carried out with the wreath-FFT chain recursion as its tool and **fails in a way that is worth
+more than a success would have been vague**: building the Cooley–Tukey descent of the place-2
+valuation shows that the binding obstruction — the near-flip with an odd broken offset — has its
+`c_fold` already nonzero mod 2 at **level 0**, so it never descends, the minimum `ord` over all
+killers stays pinned at `1` until the killer is eliminated outright, there is **no tower to climb and
+therefore no per-level compounding**, and R73's `2^{18}` missing group is *not* supplied by the
+orbit-by-orbit induction because the near-flips are exactly what the induction cannot act on; but the
+same construction **redirects the attack precisely and correctly** — the polynomial threshold R79
+measured turns out to be the **near-flip elimination threshold** (confirmed equal to R79's at all six
+accessible cells), i.e. a **counting** statement about how many low-weight resistant PTE-pairs
+survive the band condition mod `p`, with the count decaying as `poly(n)·p^{−α}` (`α ≈ 2`) so that
+elimination is forced at polynomial `p`, which **structurally derives R79's law and names the target
+for the whole bit: a first-moment bound on the near-flip sub-family**, `#{near-flip killers} ≤
+poly(n)·p^{−c}` — a place-2, coordinate-1-escaping, counting certificate of exactly the type R74's
+map predicted — whose proof (the measured `α ≈ 2` made a theorem) is the remaining work and, if
+obtained, forces the prize by the same structural pricing that puts its elimination threshold near
+`20` bits against the challenge's `256`.

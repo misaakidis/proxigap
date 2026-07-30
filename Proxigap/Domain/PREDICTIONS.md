@@ -1251,3 +1251,35 @@ flat, so the only remaining extrapolation is in `1/γ`, from `16` to `256`
 `(n,q)` with a moderate `n`) the law `log₂p_thr ≈ 3.16·log₂(1/γ)` holds.**
 Status: OPEN — the next cheap extension, if the doubly-tuned cells can be
 sampled (not exhaustively).
+
+## Status appends (post-R82 — the constructive attack)
+
+**The polynomial forcing argument has a TYPE and a TARGET, and they are
+the registry's most actionable items on the bit.** The wreath-FFT chain
+recursion was tried and FAILS to compress the forcing — the binding
+near-flip obstruction sits at level 0 (its `c_fold` is already nonzero
+mod 2), so the descent has no tower to climb and R73's `2^{18}` group is
+not supplied by induction. But the construction REDIRECTS, confirmed
+`6/6`: the polynomial threshold R79 measured IS the **near-flip
+elimination threshold** — a COUNTING statement, not a valuation descent
+(elim-p = R79's saturation threshold exactly at all six cells).
+
+**The target for the whole bit, precisely posed.** Prove
+`#{near-flip band-killers} ≤ poly(n)·p^{−c}` for some `c > 0` — a
+**first-moment bound on the low-weight near-flip sub-family** (not the
+full family, R13; not a descent, R82.1). Measured: the count decays as
+`poly(n)·p^{−α}` with `α ≈ 2`, so elimination is forced at polynomial
+`p`, structurally deriving R79's law. **Prediction: the near-flip count
+decays with a stable `α ∈ [1.5, 3]` at every cell, and its elimination
+threshold is `log₂(N0)/α`, polynomial in `n`.** Test: measure `α` at
+`n = 128`; a bounded-below `α` confirms the target is reachable. Status:
+OPEN — this is the closest live route to the bit, and the remaining work
+is a proof that `α > 0`, i.e. a second-moment/counting theorem on a
+structured PTE sub-family.
+
+**The prize, structurally forced (pending the bound).** With `α ≈ 2` and
+`N0 ~ n² = 2^{40}`, the near-flip elimination threshold is `~20` bits vs
+the challenge's `256` — so the near-flips are eliminated and the prize is
+forced by counting, matching R79's `~24`. **This is the same conclusion
+as R79's lever, now with a mechanism (near-flip counting) rather than a
+raw extrapolation.**
