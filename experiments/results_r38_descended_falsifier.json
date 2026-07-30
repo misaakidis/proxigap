@@ -1,0 +1,255 @@
+{
+ "task": "NEW (cheap): R38.6 descended-category falsifier -- K=1 special case only (full LLL K>1 curve out of scope)",
+ "spec": "ROUTES R38.6 verbatim: find smallest K with a non-D-periodic solution c in Z^n, ||c||_inf<=K, sum(c)=0, sum c(x)g^(rx)=0 mod p for r<=q. K=1 reduces exactly to this sessions PTE-pair census (c=1_A-1_B for disjoint A,B).",
+ "cells": {
+  "n16_q1_p97": {
+   "n": 16,
+   "q": 1,
+   "p": 97,
+   "D": 2,
+   "t_values_tested": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14
+   ],
+   "K_star_1_found": true,
+   "witness": {
+    "t": 2,
+    "A": [
+     0,
+     1
+    ],
+    "B": [
+     3,
+     5
+    ]
+   },
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  },
+  "n16_q2_p97": {
+   "n": 16,
+   "q": 2,
+   "p": 97,
+   "D": 4,
+   "t_values_tested": [
+    4,
+    8,
+    12
+   ],
+   "K_star_1_found": true,
+   "witness": {
+    "t": 4,
+    "A": [
+     0,
+     1,
+     5,
+     8
+    ],
+    "B": [
+     6,
+     7,
+     12,
+     14
+    ]
+   },
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  },
+  "n16_q3_p97": {
+   "n": 16,
+   "q": 3,
+   "p": 97,
+   "D": 4,
+   "t_values_tested": [
+    4,
+    8,
+    12
+   ],
+   "K_star_1_found": false,
+   "witness": null,
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  },
+  "n32_q1_p6113": {
+   "n": 32,
+   "q": 1,
+   "p": 6113,
+   "D": 2,
+   "t_values_tested": [
+    2,
+    4
+   ],
+   "K_star_1_found": true,
+   "witness": {
+    "t": 4,
+    "A": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "B": [
+     4,
+     9,
+     19,
+     30
+    ]
+   },
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  },
+  "n32_q2_p449": {
+   "n": 32,
+   "q": 2,
+   "p": 449,
+   "D": 4,
+   "t_values_tested": [
+    4
+   ],
+   "K_star_1_found": true,
+   "witness": {
+    "t": 4,
+    "A": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "B": [
+     6,
+     17,
+     26,
+     31
+    ]
+   },
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  },
+  "n32_q3_p449": {
+   "n": 32,
+   "q": 3,
+   "p": 449,
+   "D": 4,
+   "t_values_tested": [
+    4,
+    8
+   ],
+   "K_star_1_found": true,
+   "witness": {
+    "t": 8,
+    "A": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     8,
+     30
+    ],
+    "B": [
+     6,
+     11,
+     14,
+     17,
+     19,
+     25,
+     26,
+     27
+    ]
+   },
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  },
+  "n64_q1_p25601": {
+   "n": 64,
+   "q": 1,
+   "p": 25601,
+   "D": 2,
+   "t_values_tested": [
+    2,
+    4
+   ],
+   "K_star_1_found": true,
+   "witness": {
+    "t": 4,
+    "A": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "B": [
+     4,
+     28,
+     51,
+     54
+    ]
+   },
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  },
+  "n64_q2_p641": {
+   "n": 64,
+   "q": 2,
+   "p": 641,
+   "D": 4,
+   "t_values_tested": [
+    4
+   ],
+   "K_star_1_found": true,
+   "witness": {
+    "t": 4,
+    "A": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "B": [
+     17,
+     41,
+     52,
+     58
+    ]
+   },
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  },
+  "n64_q3_p641": {
+   "n": 64,
+   "q": 3,
+   "p": 641,
+   "D": 4,
+   "t_values_tested": [
+    4
+   ],
+   "K_star_1_found": true,
+   "witness": {
+    "t": 4,
+    "A": [
+     0,
+     1,
+     5,
+     26
+    ],
+    "B": [
+     11,
+     27,
+     32,
+     35
+    ]
+   },
+   "scope_note": "K=1 only; t values beyond the feasibility cap unsearched"
+  }
+ },
+ "summary": {
+  "n_cells_completed": 9,
+  "n_cells_planned": 12,
+  "lost_to_container_restart": [
+   "n128_q1_p106753 (partial, t=2 done, t=4 in flight when the restart hit)",
+   "n128_q2_p769 (not started)",
+   "n128_q3_p769 (not started)"
+  ],
+  "K_star_1_found": 8
+ },
+ "verdict": "8/9 completed cells have K*=1 (a sporadic/non-periodic pair exists) -- n16_q1, n16_q2, n32_q1, n32_q2, n32_q3, n64_q1, n64_q2, n64_q3. ONLY n16_q3 shows K*>1 within the tested t range [4,8,12] (no sporadic pair found at any of them). n16_q3 and n32_q3 are BOTH the q=D-1 (Newton-forced) boundary case at their respective D (D=4 for both), but they DIFFER: n16_q3 stays K*>1 through t=12, while n32_q3 finds K*=1 at t=8 (after a clean t=4 zero) -- a genuine refinement of the q=D-1 zero-sporadic pattern established earlier this session: the exact-zero property holds cleanly at t=D (single block) but is NOT guaranteed to persist at t=2D (union of two blocks), even in the same q=D-1 regime. This is new information not previously isolated. Per R38.6s own framing, K*=1 (not K*=1-for-all-cells, which would be the strongest refutation) is the EXPECTED outcome given the census already knows sporadics exist broadly at weak/moderate q -- the genuinely informative checkpoint would be the FULL K>1 curve at the cells where K*>1 was found (n16_q3, and untested n128 cells), which requires the LLL machinery this pass did not implement.",
+ "honest_scope": "n=128 cells (3 of 12) lost to a container restart mid-run (this session experienced multiple such restarts); not re-attempted given the queue backlog. The full K>1 LLL-based curve remains entirely unimplemented -- only K=1 was tested anywhere."
+}
