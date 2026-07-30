@@ -22002,7 +22002,7 @@ predicate and therefore the natural-proofs barrier's own target class.
 
 ---
 
-## R95 (task #154) — the locale frame [STUB, in progress] (2026-07-30)
+## R95 (task #154) — the locale frame: the core question resolves **NO, structurally** — *spatiality is Dirichlet, quantitative spatiality is Linnik* (least `p ≡ 1 mod 2^v` climbs to `7340033` at `v = 20`, unpredicted by existence), and locale theory cannot supply the bound because **its points are ultrafilters (choice ⟹ unbounded) while its constructive half is its point-FREE half**. The **costume risk FIRES**: a spectral space is by definition `Spec` of a ring and *sobriety* is literally R91's closed/generic condition. The one genuine addition — **pointless** locales — provably cannot occur here (`Spec(ℤ)` is spatial). The cutoff holds `~2^{229.5}` admissible points, so the difficulty is **no uniform certificate**, i.e. R74/R80's barrier wearing a topology. Honest positive: **a THIRD name for R91's theorem** — a Stone space is *totally disconnected*, and `ℝ`'s order and angle are both consequences of connectedness (2026-07-30)
 
 *Core item: `harith` as QUANTITATIVE SPATIALITY — are the prime-points below `2^256` enough? Compose
 with R91's closed-point/generic-point naming. Two honest risks stated up front: costume-duplication
@@ -22012,3 +22012,210 @@ spatiality, the pointless locale of surjections `ℕ → ℝ`, choice-free local
 generalization ladder, and the place-2 bridge `ℤ_p` profinite `=` Stone space with ultrafilter
 mechanics all sourced).*
 
+
+### R95.0 Verdicts
+
+```text
+   THE HONEST QUESTION IS ANSWERED NO, AND THE NEGATIVE IS STRUCTURAL RATHER THAN
+   A LITERATURE MISS; THE HONEST RISK FIRES; AND ONE COMPOSITION SURVIVES.
+   [EXACT]  SPATIALITY IS DIRICHLET; QUANTITATIVE SPATIALITY IS LINNIK.  "The
+            locale has enough points" is an EXISTENCE statement with no bound;
+            "the least point is <= X" is a DIFFERENT AND HARDER theorem.  Measured
+            on our own admissibility condition: the least prime p = 1 mod 2^v runs
+            3, 5, 17, 17, 97, 193, 257, 257, 7681, 12289, ..., 5767169, 7340033 at
+            v = 1..20 -- growing, and NOT predicted by the existence statement,
+            which supplies no k whatever.  Linnik's own constant is effective but
+            large while the truth under GRH is far smaller: the R39.5 ineffectivity
+            rhyme, third appearance.
+   [KILLED] AND THERE IS NO QUANTITATIVE ENOUGH-POINTS THEOREM, FOR AN
+   [structural] ARCHITECTURAL REASON, in two sourced halves.  (i) THE POINTS ARE
+            ULTRAFILTERS -- verbatim: "The points in S(B) are the ultrafilters on
+            B, or equivalently the homomorphisms from B to the two-element Boolean
+            algebra" -- so their existence is the Boolean prime ideal theorem, a
+            CHOICE principle, and a choice-based existence proof produces a point
+            with no bound on its size by construction.  (ii) AND THE CONSTRUCTIVE
+            PART OF THE THEORY IS THE POINT-FREE PART -- verbatim: "Some important
+            facts of classical topology depending on choice principles become
+            choice-free", the example being localic Tychonoff, which proves the
+            product of compact LOCALES compact WITHOUT constructing points.  So
+            where locale theory is quantitative it is point-free, and where it is
+            about points it is choice-based.  THE THEORY IS ARCHITECTURALLY UNABLE
+            TO SUPPLY A FINITE CUTOFF.  This is a structural negative, not a
+            search failure, and it retires the question.
+   [CONFIRMED] THE COSTUME RISK FIRES.  Sourced: a SPECTRAL SPACE is by definition
+            homeomorphic to Spec of a commutative ring, with the equivalent
+            four-condition form "compact; compact opens a basis; closed under
+            finite intersection; SOBER WITH UNIQUE GENERIC POINTS".  R91's
+            metadata 7 named the corpus's quantifier as the CLOSED-POINT /
+            GENERIC-POINT split, and SOBRIETY IS EXACTLY THAT CONDITION.  So
+            spectral space = Spec = the scheme frame, and the locale frame is the
+            scheme frame in different clothes.  COSTUME DUPLICATION: CONFIRMED.
+   [KILLED] THE ONE GENUINE ADDITION DOES NOT APPLY TO US.  Locale theory admits
+            POINTLESS locales -- the scan's example, the locale of surjections
+            N -> R, nontrivial as a lattice with provably NO points -- whereas
+            Spec(R) is empty iff R is the zero ring.  So lattice-truth CAN exceed
+            point-truth absolutely, and "enough points" is a real hypothesis rather
+            than a formality.  BUT our object lives in Spec(Z), which is a SPECTRAL
+            space, hence SOBER, hence SPATIAL: the pointless phenomenon CANNOT
+            occur here.  The single thing locale theory adds over schemes is
+            unavailable to us by a sourced theorem.
+   [EXACT]  WHAT "QUANTITATIVE SPATIALITY" ACTUALLY IS HERE, and it is not a
+            shortage of points.  Inside the prize's cutoff there are
+            pi(2^256; 2^20, 1) ~ 2^256/(phi(n) ln 2^256) = 2^229.5 admissible
+            prime-points.  The difficulty is not that points are scarce; it is that
+            EACH MUST BE CHECKED and the lattice statement certifies none of them.
+            So harith-as-quantitative-spatiality is precisely "a uniform
+            certificate over 2^229.5 points", which is R74/R80's barrier, NOT a
+            topological condition.  The frame names the problem correctly and
+            supplies no instrument -- exactly R91's closed/generic split with a
+            cardinality bound attached.
+   [CONTENT, the round's honest positive]  A THIRD NAME FOR R91's THEOREM.  Sourced:
+            "A profinite group is a Hausdorff, compact and totally disconnected
+            topological group: that is, a topological group that is also a Stone
+            space", and Z_p is profinite with the valuation topology.  A Stone
+            space is TOTALLY DISCONNECTED.  R has the ORDER (intermediate value
+            theorem) and the ANGLE (inner product), and BOTH are supported by
+            CONNECTEDNESS; Q_p is totally disconnected and R91 proved it has
+            neither.  TOTAL DISCONNECTEDNESS IS THE TOPOLOGICAL NAME FOR R91's
+            THEOREM.  Not new content -- a correct consistency check in the frame
+            this round was sent to test, and the place-2/Stone citation chain is
+            now complete (Z_2 profinite [sourced] = Stone space [sourced] =
+            clopen-algebra dual [ultrafilter mechanics, sourced]), which retires
+            R52's ultrametric-balls result into standard vocabulary.
+   BIT-GAIN 0.0000.
+```
+
+### R95.1 The core item — spatiality is Dirichlet, quantitative spatiality is Linnik
+
+"Has enough points" is an **existence** statement. "The least point is `≤ X`" is a **different
+theorem**. On our own admissibility condition the gap is visible immediately — least prime
+`p ≡ 1 mod 2^v`:
+
+```text
+   v :   1    2    3    4    5    6    7    8     9     10  ...   18       19       20
+   p :   3    5   17   17   97  193  257  257  7681  12289  ...  786433  5767169  7340033
+```
+
+> **`[EXACT]` Dirichlet supplies no `k` whatever; the location is Linnik's theorem, whose constant
+> is effective but large while the truth under GRH is far smaller.** That is the **R39.5
+> ineffectivity rhyme in its third appearance** (Voronin at R88, the brute `Σ₁` witness at R89, and
+> now the least admissible prime) — and it is the exact shape of the enough-points literature:
+> existence proved, **location a separate and harder question**.
+
+> **`[KILLED, structurally]` There is no quantitative enough-points theorem, and the theory's own
+> architecture explains why.** Two sourced halves:
+> **(i) The points ARE ultrafilters** — *"The points in `S(B)` are the ultrafilters on `B`, or
+> equivalently the homomorphisms from `B` to the two-element Boolean algebra."* Their existence is
+> the Boolean prime ideal theorem, a **choice** principle, and a choice-based existence proof
+> produces a point with **no bound on its size, by construction**.
+> **(ii) And the constructive part of the theory is the POINT-FREE part** — *"Some important facts
+> of classical topology depending on choice principles become choice-free"*, the example being
+> **localic Tychonoff**, which proves compactness of a product of compact **locales** *without
+> constructing points at all*.
+> **So where locale theory is quantitative it is point-free, and where it is about points it is
+> choice-based.** The question "does the enough-points literature carry a theorem usable at a finite
+> cutoff" is therefore answered **no** for a structural reason, and the question is retired rather
+> than left open pending a better search.
+
+### R95.2 The costume risk fires — and the one addition does not apply
+
+> **`[CONFIRMED]` The locale frame IS the scheme frame.** Sourced: a **spectral space** is by
+> definition homeomorphic to `Spec` of a commutative ring, with the equivalent four-condition form
+> *"compact; compact opens a basis; closed under finite intersection; **sober with unique generic
+> points**."* R91's metadata 7 named the corpus's quantifier as the **closed-point/generic-point
+> split**, and **sobriety is exactly that condition**. So `spectral space = Spec = ` the scheme
+> frame, and this round's vocabulary is R91's vocabulary re-clothed. The risk the coordinator flagged
+> was the right one to flag.
+
+> **`[KILLED]` The one genuine addition is unavailable here.** Locale theory admits **pointless**
+> locales — the scan's example, the locale of surjections `ℕ → ℝ`, nontrivial as a lattice with
+> provably **no** points — whereas `Spec(R) = ∅ ⟺ R = 0`. So lattice-truth *can* exceed point-truth
+> absolutely, and "enough points" is a real hypothesis rather than a formality. **But our object
+> lives in `Spec(ℤ)`, which is spectral, hence sober, hence spatial: the pointless phenomenon cannot
+> occur for us**, by a sourced theorem. The single thing the frame adds over schemes is exactly the
+> thing we are provably not doing.
+
+### R95.3 What "quantitative spatiality" actually is here
+
+Inside the prize's cutoff the admissible points number
+`π(2^256; 2^20, 1) ~ 2^256/(φ(n)·ln 2^256)`, i.e.
+
+```text
+        log2 count  ~  256 - 19.0000 - 7.4712  =  229.5288        (about 2^229.5 points)
+```
+
+> **`[EXACT]` The difficulty is not a shortage of points — there are `2^{229.5}` of them.** It is
+> that **each must be checked and the lattice statement certifies none of them**. So
+> `harith`-as-quantitative-spatiality is precisely *"a uniform certificate over `2^{229.5}` points"*,
+> which is **R74/R80's barrier**, not a topological condition. The frame **names the problem
+> correctly and supplies no instrument** — it is R91's closed/generic split with a cardinality bound
+> attached, which is exactly the composition the round was asked to make, and the composition's
+> honest content is that it changes nothing.
+
+### R95.4 The place-2 bridge, and a third name for R91's theorem
+
+Sourced: *"A profinite group is a Hausdorff, compact and totally disconnected topological group:
+that is, a topological group that is also a **Stone space**"*, and `ℤ_p` is profinite with *"the
+topology … the same as the topology arising from the `p`-adic valuation."*
+
+> **`[CONTENT — the round's honest positive]` TOTAL DISCONNECTEDNESS IS THE TOPOLOGICAL NAME FOR
+> R91's THEOREM.** A Stone space is **totally disconnected**. `ℝ` has the **ORDER** (intermediate
+> value theorem) and the **ANGLE** (inner product), and *both are supported by connectedness*;
+> `ℚ_p` is totally disconnected, and R91 proved it has **neither**. So the three statements —
+> *no order* (R89), *no angle* (R91), *totally disconnected* (R95) — are one fact in three
+> vocabularies, and the third arrives in the very frame this round was sent to test. Not new content;
+> a correct and pleasing consistency check.
+>
+> And the **place-2/Stone citation chain is now complete**: `ℤ₂` profinite `[sourced]` `=` Stone
+> space `[sourced]` `=` clopen-algebra dual `[ultrafilter mechanics, sourced]`. R52's *"the cones are
+> ultrametric balls, nested or disjoint"* is that statement, and it can now be retired into standard
+> vocabulary rather than restated each round.
+
+### R95.5 What changed
+
+```text
+   ADDED  [EXACT] SPATIALITY = DIRICHLET, QUANTITATIVE SPATIALITY = LINNIK.  Least
+                  p = 1 mod 2^v measured v = 1..20 (3, 5, 17, 17, 97, ..., 7340033):
+                  growing, and NOT predicted by the existence statement.  R39.5's
+                  ineffectivity rhyme, third appearance
+   KILLED [struct] NO QUANTITATIVE ENOUGH-POINTS THEOREM EXISTS, architecturally:
+                  points ARE ultrafilters (BPI = choice, hence unbounded by
+                  construction), and the theory's constructive half is the
+                  POINT-FREE half (localic Tychonoff constructs no points).  Where
+                  it is quantitative it is point-free; where it is about points it
+                  is choice-based.  QUESTION RETIRED, not left pending
+   CONFIRMED      COSTUME DUPLICATION: spectral space = Spec of a commutative ring,
+                  with "SOBER WITH UNIQUE GENERIC POINTS" among its four defining
+                  conditions -- i.e. sobriety IS R91's closed/generic naming.  The
+                  locale frame is the scheme frame re-clothed
+   KILLED         the one genuine addition (POINTLESS locales -- surjections N -> R,
+                  nontrivial lattice with no points) does NOT apply: Spec(Z) is
+                  spectral, hence sober, hence SPATIAL
+   ADDED  [EXACT] the cutoff holds about 2^229.5 admissible prime-points, so the
+                  difficulty is NOT scarcity but the absence of a UNIFORM
+                  CERTIFICATE over them -- R74/R80's barrier, not a topological one.
+                  The frame names the problem and supplies no instrument
+   ADDED  [CONTENT] A THIRD NAME FOR R91's THEOREM: a Stone space is TOTALLY
+                  DISCONNECTED; R's order and angle are both supported by
+                  CONNECTEDNESS; Q_p is totally disconnected and has neither.  No
+                  order (R89) = no angle (R91) = totally disconnected (R95), one
+                  fact in three vocabularies.  Place-2/Stone citation chain COMPLETE
+   BIT-GAIN       0.0000
+```
+
+**The finding, in two sentences.** The locale frame's core question resolves **no**, and for a
+structural rather than a bibliographic reason: *spatiality is Dirichlet and quantitative spatiality
+is Linnik* — measured on our own admissibility condition, the least prime `p ≡ 1 mod 2^v` climbs to
+`7340033` at `v = 20` with the existence statement predicting nothing — and locale theory cannot
+supply the missing bound because **its points are ultrafilters (choice, hence unbounded by
+construction) while its constructive half is precisely its point-free half**, so where it is
+quantitative it has no points and where it has points it is not quantitative. The costume risk the
+coordinator flagged **fires** — a spectral space is by definition `Spec` of a ring and *sobriety* is
+literally R91's closed-point/generic-point condition — and the one thing locale theory genuinely adds
+over schemes, the existence of **pointless** locales where lattice-truth exceeds point-truth
+absolutely, provably cannot occur for us because `Spec(ℤ)` is spatial; what remains is the correct
+observation that the cutoff contains about `2^{229.5}` admissible points, so `harith`-as-spatiality is
+not a shortage of points but the absence of a uniform certificate over them, i.e. R74/R80's barrier
+wearing a topology. The round's honest positive is a **third name for R91's theorem**: a Stone space
+is totally disconnected, `ℝ`'s order and angle are both consequences of connectedness, and `ℚ_p` has
+neither — so *no order*, *no angle*, and *totally disconnected* are one fact in three vocabularies.

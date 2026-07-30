@@ -1792,3 +1792,52 @@ properties as comma-category initial/terminal objects, CCC `=` STLC — correct
 names, no computation, composing with R91's metadata 7 (*the prize is a closed
 point of `Spec(ℤ)`*). **Sourcing decision recorded: the irreducible-closed ↔ prime
 correspondence is a four-fetch miss — derive it, stop chasing pages.**
+
+---
+
+## R95 (task #154, 2026-07-30) — spatiality is Dirichlet, quantitative spatiality is Linnik
+
+**THE ENOUGH-POINTS LITERATURE CANNOT SUPPLY A FINITE CUTOFF — ARCHITECTURALLY.**
+Points **are** ultrafilters (BPI = choice ⟹ no size bound by construction), and
+locale theory's constructive half is precisely its **point-free** half (localic
+Tychonoff constructs no points). **Where it is quantitative it has no points;
+where it has points it is not quantitative. Prediction: no theorem in this
+literature will ever bound a point at a finite cutoff — the question is retired,
+not open.** Status: KILLED (structural).
+
+**THE CLASSICAL ANALOGUE, EXACT.** Spatiality `=` **Dirichlet** (points exist);
+quantitative spatiality `=` **Linnik** (the least point is `≤ X`) — a separate,
+harder theorem. Measured on our own admissibility: least `p ≡ 1 mod 2^v` runs
+`3, 5, 17, 17, 97, …, 5767169, 7340033` for `v = 1..20`. **Prediction: every
+"enough X exist" frame the program imports will have this shape — existence
+proved, location a different theorem — and the location half will carry the R39.5
+ineffectivity signature.** Third appearance (Voronin R88, `Σ₁` witness R89, least
+admissible prime R95). Status: EXACT.
+
+**COSTUME DUPLICATION CONFIRMED: the locale frame IS the scheme frame.** A
+spectral space is by definition `Spec` of a commutative ring, and *"sober with
+unique generic points"* is literally R91's closed-point/generic-point condition.
+**Prediction: no further topological reframing of the quantifier will add
+content** — R91's naming is the canonical one and later frames will re-derive it.
+Status: CONFIRMED.
+
+**AND THE ONE GENUINE ADDITION IS UNAVAILABLE.** Pointless locales exist
+(surjections `ℕ → ℝ`: nontrivial lattice, no points), so lattice-truth can exceed
+point-truth **absolutely** — but `Spec(ℤ)` is spectral ⟹ sober ⟹ **spatial**, so
+this cannot happen here. **Prediction: `harith` is never a "no points at all"
+failure; it is always a "no uniform certificate" failure.** Status: KILLED.
+
+**QUANTITATIVE SPATIALITY IS NOT SCARCITY.** The cutoff holds `~2^{229.5}`
+admissible prime-points (`256 − 19 − 7.47`). **The difficulty is that each must be
+checked and the lattice certifies none — R74/R80's barrier wearing a topology.**
+**Prediction: any frame that reduces `harith` to "are there enough X" is
+misdiagnosing it; the correct form is always "is there a uniform certificate over
+X".** Status: EXACT.
+
+**A THIRD NAME FOR R91's THEOREM.** A Stone space is **totally disconnected**;
+`ℝ`'s **order** (IVT) and **angle** (inner product) are both consequences of
+**connectedness**; `ℚ_p` is totally disconnected and has neither. **No order
+(R89) `=` no angle (R91) `=` totally disconnected (R95) — one fact, three
+vocabularies.** Place-2/Stone citation chain now complete (`ℤ₂` profinite `=`
+Stone space `=` clopen-algebra dual), so R52's ultrametric-balls result retires
+into standard vocabulary. Status: CONTENT (consistency check).
