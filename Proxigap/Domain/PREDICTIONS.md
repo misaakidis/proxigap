@@ -1649,3 +1649,65 @@ Parseval — and stops one function-type below the wall. Any future "exact ident
 proposal must be checked for whether it lives above or below the logarithm.**
 Status: OPEN (negative form), and it is the sharpest statement yet of why DEEP's
 item-5 escape does not open.
+
+---
+
+## R90 (task #146, 2026-07-30) — two metadata rulings, and the Hessian is the complementary projection
+
+**OVERLAP-ULTRAMETRICITY: ARTIFACT, with a closed form.** In `J(B,2)` the
+distance takes only two values, and a strong-triangle violation is exactly a
+**3-edge path in `K_B`**, so
+`isoceles = 1 − B(B−1)(B−2)(B−3)/(2·C(C(B,2),3))` = `0.400000 / 0.743590 /
+0.922233 / 0.978653` — matching the measurements to every printed digit.
+**Prediction: no hierarchical/RSB signal will be found in any two-valued-distance
+family; the correct null is a matched two-valued spectrum, against which the
+excess is identically zero.** The do-not-cite fence is liftable with this ruling
+attached. Status: EXACT (brute-forced at `B = 4, 8`).
+
+**R38.6: THE PRE-REGISTRATION WAS DEFECTIVE, on pre-existing grounds.** All nine
+tested cells sit deep in R15.4's unforced phase (deficits `−6.10` to `−56.68`),
+and `"E[N] > 1"` predicts `"K* = 1 found"` in **9/9 cells**, the single exception
+being the only cell at the annealed threshold (`E[N] = 2^{−0.0}`). **The falsifier
+measured R13's annealed count and nothing else — its refutation reading is
+RETRACTED.** The builder's measurement stands; the `q = D−1` refinement (clean at
+`t = D`, `85152` sporadics at `t = 2D`) is the real product; the `K > 1` curve is
+still unrun. **Standing rule extracted: price a PRE-REGISTRATION against the
+banked criteria before registering it, exactly as R36 requires for a repair.**
+Status: EXACT.
+
+**`Hess(Q) = 2n·P_anti` IS THE COMPLEMENT OF R93's `g`.** `Q(c) = Σ_{m odd}|ĉ(m)|²
+= n‖P_anti c‖²` (exact, `n = 8..64`), so `Hess(Q)/(2n) + g/2 = I`. Consequences:
+**(i)** a projection has spectrum `{0,1}` — **no transition width** — so #150's
+zero-width shell jump is a **theorem** and **no Airy window can live on the shell
+axis**; any oscillation window must be **lateral** (`D` vs `p` near threshold,
+where R77/R79 measured real width). **(ii)** Degeneracy locus `=` condensation
+locus, the **fifth exact name** for the one number (with `L`, `I(0)`, the
+second-moment ratio, `Δ`). **Prediction: DEEP's stationary-phase picture is dead
+radially and open laterally.** Status: EXACT.
+
+**SALIÉ EVALUABILITY IS EXACTLY THE SOLVED CASE.** Coset unions give a geometric
+series (identically `0.0000` on the band); generic sets have no multiplicative
+structure to twist. **Prediction: evaluability and the open problem are
+complementary by definition — no closed-form evaluation will ever cover the open
+configurations.** Status: EXACT.
+
+**THE PRIME-FREE-GEOMETRY LAW, sharpened.** Geometry prime-free, occupancy
+prime-dependent, **and the interface is the knife-edge** (`q·log₂p` vs `n`, R94).
+Status: banked.
+
+**DELIGNE–ILLUSIE: RIGHT SIDE OF R94's FENCE, WRONG PLACE.** D-I is an arithmetic
+*identity* mechanism (so on the exact-evaluation side) with hypotheses satisfied
+trivially here, and its conclusion is cohomological hence **spectral** — but
+R94's obstruction `|Res(Φ_n,D)| ≥ 1` is **archimedean**, and Frobenius splitting
+is a finite-place device that cannot bound an integer's absolute value.
+**Prediction: R44's prohibition applies to every char-`p` structural device,
+D-I included.** Status: KILLED for the asked question.
+
+**THE SPIN OBSTRUCTION FIRES — any Bochner identity must be METAPLECTIC.**
+Milgram `σ = 1`, semion `c ≡ 1 mod 8`, and R12.7's `ℤ[ζ₈]` anomaly (*"the
+obstruction to extracting that square root inside the group"*) are a
+double-cover obstruction of exactly `w₂` type. **Prediction: the spinor bundle for
+any future SOS identity is the banked Weil representation (#53, R62), not a naive
+Dirac bundle — and R94's type obstruction (quadratic vs logarithm) applies to the
+metaplectic version identically.** Status: OPEN (form identified, identity not
+produced). Attribution flagged UNVERIFIED AT SOURCE pending the scanner note.

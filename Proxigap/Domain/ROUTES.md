@@ -21103,7 +21103,7 @@ step between them is Jensen.
 
 ---
 
-## R90 (task #146) — the polar/ultrametric adjudication, the census items, and three metadata rulings [STUB, in progress] (2026-07-30)
+## R90 (task #146) — the polar/ultrametric adjudication, the census items, and three metadata rulings: **both live tensions resolve exactly against the pending interpretations** — the overlap-ultrametricity excess has a **closed form** (`1 − B(B−1)(B−2)(B−3)/(2C(C(B,2),3))`, matching every measured digit; it is the rarity of 3-edge paths in `K_B`), and R38.6's refutation reading is **defective on pre-existing grounds** (all 9 cells deep in R15.4's unforced phase; `E[N] > 1` predicts `K* = 1` in **9/9**, the exception sitting exactly at threshold). Positive product: `Q(c) = n‖P_anti c‖²`, so **`Hess(Q) = 2n·P_anti` is a projection complementary to R93's `g`** — making #150's **zero-width** shell transition a theorem, item 7 the **fifth exact name**, and Salié evaluability a clean structural NO. Appendix: **D-I lands on the right side of R94's fence but the wrong place**; the **spin obstruction FIRES** (metaplectic required; Weil rep already banked) (2026-07-30)
 
 *Original 7 items (polar frame; pole/equator embedding honesty; Hessian degeneracy at the pole —
 with #150's partial that the SHELL-axis transition is a ZERO-WIDTH JUMP, so any Airy/oscillation
@@ -21114,3 +21114,403 @@ by default), and the scheme-language item. Appendix: the R94 supplement — Deli
 arithmetic-identity precedent on the exact-evaluation side R94's fence left open, the w₂/semion spin
 obstruction with the Weil representation as metaplectic substitute, and the partitions-of-unity glue.*
 
+
+### R90.0 Verdicts
+
+```text
+   METADATA 1 -- OVERLAP-ULTRAMETRICITY RESIDUAL:  RULED ARTIFACT, EXACTLY, with a
+   [EXACT]     closed form.  In the j=2 block-pair family the members are 2-subsets
+               of [B] and the symmetric-difference distance takes only TWO values
+               (2 if they meet, 4 if disjoint).  A strong-triangle violation is the
+               multiset {2,2,4}, i.e. EXACTLY ONE disjoint pair, i.e. the three
+               edges form a 3-EDGE PATH in K_B.  Hence
+                  isoceles fraction = 1 - B(B-1)(B-2)(B-3) / (2*C(C(B,2),3))
+               = 0.400000, 0.743590, 0.922233, 0.978653 at B = 4, 8, 16, 32 --
+               matching the builder's measured 0.400, 0.7436, 0.9222, 0.9787 TO
+               EVERY PRINTED DIGIT (and brute-force cross-checked at B = 4, 8).
+               The "growing excess" is the statement that 3-edge paths become rare
+               in K_B.  ZERO information about weights, hierarchy or RSB.
+               Layer 3's PREDICTION was CORRECT; only its NULL was wrong -- the
+               generic-random-cloud null has a spread distance spectrum while this
+               family has a two-valued one concentrating on a single value, and an
+               almost-equilateral space is ultrametric for free.  The do-not-cite
+               fence can be lifted with this ruling attached.
+   METADATA 2 -- THE R38.6 TENSION:  THE PRE-REGISTRATION WAS DEFECTIVE, and it can
+   [EXACT]     be shown defective by material that PREDATES it -- so this is not a
+               post-hoc rescue.  R38.6 pre-registered "K* = 1 for all cells ==>
+               char-p rigidity fails at small scale ... the strongest possible
+               outcome".  But R15.4 [THM, banked at R15, i.e. 23 rounds EARLIER]
+               gives the forcing criterion (q/2)log2|F| >= phi(n)(1 + (1/2)log2 t),
+               and R13's annealed count E[N] = C(n,t)C(n-t,t)p^{-q} says how many
+               sporadics to EXPECT below it.  AUDIT of all nine completed cells:
+               every one is deep in the UNFORCED phase (deficits -6.10 to -56.68
+               bits), and the outcome is predicted CELL BY CELL: "E[N] > 1" agrees
+               with "K*=1 found" in 9/9 CELLS, and the single cell that resisted
+               (n16_q3_p97) is the ONLY one whose annealed count sits AT threshold
+               (E[N] = 2^-0.0).  THE FALSIFIER MEASURED R13'S ANNEALED COUNT AND
+               NOTHING ELSE.  Its refutation reading is RETRACTED; the builder's
+               measurement stands and its q = D-1 refinement is the real product.
+   METADATA 3 -- SCHEME LANGUAGE:  DEFERRED to R91 with a reason, not adjudicated
+               here: the generic-point/residue-field material is R91's committed
+               scan batch and ruling it from a one-line metadata item would
+               duplicate that round badly.  Recorded so it is not lost.
+   ITEM 1 POLAR FRAME               CONTENT, and it is a banked identity, not an
+   [EXACT]     analogy: r in Z/n factors as 2^{v2(r)} x (odd part) = SHELL x GALOIS
+               ANGLE, which is the place-2 polar form x = 2^v u; the place-inf
+               polar form is modulus x phase.  Same decomposition, two places.
+               Nothing new is claimed and nothing is wrong.
+   ITEM 2 POLE/EQUATOR EMBEDDING    HONEST WITH ONE CORRECTION.  The embedding is a
+               PICTURE (the place-inf shadow of a place-2 structure), and the
+               corpus's own banked caveat applies verbatim: 16 sqrt(pi) is the
+               concentration constant of the 128-CUBE equator, "NOT a sphere
+               constant".  So "equator" is Hamming-cube language, not spherical;
+               the shells are genuinely nested (ultrametric) but the lateral
+               geometry is a cube.  Use the picture, never the sphere formulas.
+   ITEM 3 HESSIAN DEGENERACY AT THE POLE   RESOLVED, and #150's zero-width finding
+   [EXACT]     is EXPLAINED rather than accommodated.  The coupling form is
+                    Q(c) := sum_{m odd}|chat(m)|^2 = n ||P_anti c||^2   [EXACT]
+               so Hess(Q) = 2n P_anti -- A PROJECTION, spectrum {0,1} scaled, rank
+               exactly n/2.  A projection has NO transition width, so the shell
+               (sigma-parity) axis cannot host an Airy/oscillatory window AT ALL;
+               #150's measured ZERO-WIDTH JUMP is the theorem, not a numerical
+               artifact.  Item 3's kill-test is therefore adjusted as instructed:
+               any oscillation window must live on the LATERAL axis (D vs p near
+               threshold), which is where R77/R79 already measured a genuine
+               threshold with width.
+   [EXACT]     AND THE COMPLEMENTARITY: with R93's g = T*T = 2 P_sigma,
+                    Hess(Q)/(2n)  +  g/2  =  I .
+               The coupling form's Hessian and ADH's positivity operator are
+               COMPLEMENTARY PROJECTIONS; ker Hess = supp g = the even sector, and
+               ker g = the anti sector = R68's equality case = R94's integrality
+               class.  R93, R94 and R90 item 3 are one linear-algebra fact.
+   ITEM 4 SALIE EVALUABILITY        CLEAN NEGATIVE, and the negative is structural.
+   [EXACT]     Salie sums evaluate in closed form because the summation set is the
+               full multiplicative group and the twist is quadratic (Gauss sums).
+               Our band sums E_r(A) = sum_{y in A} zeta^{ry} are ADDITIVE character
+               sums over an ARBITRARY SET.  Measured at n = 16, 32: when A is a
+               coset union the sum is a GEOMETRIC SERIES and is identically 0 on
+               the band (0.0000 at every r) -- that is the crystal, and it is why
+               the block case is closed; for a generic A the values are O(1) and
+               there is no multiplicative structure to twist.  SO EVALUABILITY AND
+               THE OPEN PROBLEM ARE COMPLEMENTARY BY DEFINITION: our sums are
+               Salie-evaluable exactly on the configurations harith already
+               handles.  Highest-census-value item resolves as a clean NO.
+   ITEM 5 PRIME-FREE-GEOMETRY LAW   CONTENT, and it is worth stating as a law --
+               with one sharpening.  Shells, orbits, the band's location and the
+               polar frame depend only on the arithmetic of n; p enters ONLY as an
+               occupancy pattern.  SHARPENING from R94: the geometry is prime-free
+               but the ROUTE'S VIABILITY is not -- q*log2 p vs n is the one place
+               where p and the geometry meet, and R94 showed that meeting point is
+               exactly the estimate route's death line.  So the law should read:
+               GEOMETRY PRIME-FREE, OCCUPANCY PRIME-DEPENDENT, AND THE INTERFACE IS
+               THE KNIFE-EDGE.
+   ITEM 6 BINARY-FORM COVARIANT STRATA   VOCAB as posed, with ONE real pointer.
+               The covariant strata are SL(2)-orbit strata of BINARY (2-variable)
+               forms; our symmetry group is (Z/n)^x (Galois) plus the block-move
+               groupoid, and no SL(2) acts, so the Hessian-covariant stratification
+               does not transport.  THE ONE REAL LINK, and the scanner's own
+               high-value negative points at it: PTE (equal power sums) IS an
+               APOLARITY / WARING statement, and the classical rank obstruction
+               there is the CATALECTICANT -- which the scanned page carries as a
+               bare definition with NO apolarity, NO Waring, NO Sylvester content
+               (sourcing gap, flagged, not chased).  By R93's triage the
+               catalecticant is a RANK condition, i.e. SPECTRAL -- so even if
+               sourced it lands on the side R93 proved cannot reach R87's statement.
+   ITEM 7 DEGENERATE HESSIAN <=> CONDENSATION   CONTENT, EXACT, and it is the FIFTH
+   [EXACT]     name.  Hess(Q) = 2n P_anti is degenerate (rank n/2) and the maximum
+               of Q over the configuration set is attained exactly where
+               P_anti c = c, i.e. on ker(g) = the antipodal flips = R68's equality
+               case.  Degeneracy locus and condensation locus are the SAME
+               projection decomposition read twice.  Joins L = tanh(Delta/4) (R87),
+               I(0) (R86), the second-moment ratio (R85) and Delta (R87) as names
+               for one number -- now with an exact linear-algebra witness rather
+               than an analogy.
+   APPENDIX (R94 supplement)  D-I: the precedent is REAL and lands on the
+               EXACT-EVALUATION side, but it does not reach Res(Phi_n, D);
+               SPIN: the obstruction FIRES, and the metaplectic substitute is
+               already banked; GLUE: eloquent restatement, not content.  Details
+               in R90.X.  Scanner note not yet committed -- sourcing flagged.
+   BIT-GAIN    0.0000.
+```
+
+### R90.1 Metadata 1 — the overlap-ultrametricity residual, ruled
+
+The builder measured, in the `j = 2` block-pair family, a fibre isoceles fraction rising
+`0.400 → 0.7436 → 0.9222 → 0.9787` at `B = 4, 8, 16, 32` against a random-cloud null falling
+`0.4083 → 0.2995 → 0.2111 → 0.1490`, and banked it MEASUREMENT-ONLY with a do-not-cite fence
+pending this ruling. The ruling is exact.
+
+Members are `2`-subsets of `[B]`; two distinct ones meet in `1` or `0` points, so the
+symmetric-difference distance takes **only the values `2` and `4`**. Triples: `{2,2,2}`, `{2,4,4}`,
+`{4,4,4}` are isoceles; `{2,2,4}` is the violation, and it occurs **iff exactly one of the three
+pairs is disjoint**, i.e. **iff the three edges form a 3-edge path `a–b–c–d` in `K_B`**. Therefore
+
+```text
+        isoceles fraction  =  1  -  B(B-1)(B-2)(B-3) / ( 2 · C( C(B,2), 3 ) )
+```
+
+| `B` | `L = C(B,2)` | triples | **closed form** | measured | null mean |
+|---|---|---|---|---|---|
+| 4 | 6 | 20 | **`0.400000`** | `0.4000` | `0.4083` |
+| 8 | 28 | 3276 | **`0.743590`** | `0.7436` | `0.2995` |
+| 16 | 120 | 280840 | **`0.922233`** | `0.9222` | `0.2111` |
+| 32 | 496 | 20214480 | **`0.978653`** | `0.9787` | `0.1490` |
+
+(brute-force cross-checked at `B = 4`: `8/20`; `B = 8`: `2436/3276`.)
+
+> **`[EXACT]` RULING: ARTIFACT.** The measured "growing excess" is the combinatorial fact that
+> 3-edge **paths** become rare in `K_B`. It carries **no** information about weights, hierarchy or
+> RSB. **Layer 3's prediction (no hierarchical excess) is CORRECT; only its NULL was wrong** — the
+> generic-random-cloud null has a spread-out distance spectrum, while this family's spectrum is
+> two-valued and concentrates on the single value `4`, and an almost-equilateral space is
+> ultrametric for free. **The correct null is a matched two-valued spectrum**, against which the
+> excess is identically zero. The do-not-cite fence may be lifted with this ruling attached; the
+> claim should be cited only as *"an exactly-computable property of `J(B,2)`"*.
+
+### R90.2 Metadata 2 — the R38.6 pre-registration tension, adjudicated
+
+R38.6 pre-registered: *"`K* = 1` for all cells ⟹ char-`p` rigidity fails already for set pairs at
+small scale (would refute `harith`'s small-`n` analogue outright — the strongest possible outcome)."*
+The builder measured `K* = 1` in **8 of 9** completed cells. Post-hoc defence does not win by
+default, so the question is whether the pre-registration can be shown **defective by material that
+predates it**. It can.
+
+`R15.4` (banked at **R15**, twenty-three rounds *before* R38) gives the forcing criterion
+`(q/2)·log₂|F| ≥ φ(n)(1 + ½log₂t) ⟹ RigidPair`, and `R13`'s annealed count
+`E[N] = C(n,t)C(n−t,t)p^{−q}` says how many sporadics to **expect** below that line. Auditing every
+cell the builder ran:
+
+| cell | `n` | `q` | `p` | `t` | forcing LHS | cost RHS | **deficit** | `E[N]` | `K*=1?` |
+|---|---|---|---|---|---|---|---|---|---|
+| n16_q1_p97 | 16 | 1 | 97 | 2 | 3.30 | 12.00 | **−8.70** | `2^+6.8` | yes |
+| n16_q2_p97 | 16 | 2 | 97 | 4 | 6.60 | 16.00 | **−9.40** | `2^+6.6` | yes |
+| **n16_q3_p97** | 16 | 3 | 97 | 4 | 9.90 | 16.00 | **−6.10** | **`2^−0.0`** | **no** |
+| n32_q1_p6113 | 32 | 1 | 6113 | 4 | 6.29 | 32.00 | −25.71 | `2^+16.9` | yes |
+| n32_q2_p449 | 32 | 2 | 449 | 4 | 8.81 | 32.00 | −23.19 | `2^+11.8` | yes |
+| n32_q3_p449 | 32 | 3 | 449 | 8 | 13.22 | 40.00 | −26.78 | `2^+16.4` | yes |
+| n64_q1_p25601 | 64 | 1 | 25601 | 4 | 7.32 | 64.00 | −56.68 | `2^+23.5` | yes |
+| n64_q2_p641 | 64 | 2 | 641 | 4 | 9.32 | 64.00 | −54.68 | `2^+19.5` | yes |
+| n64_q3_p641 | 64 | 3 | 641 | 4 | 13.99 | 64.00 | −50.01 | `2^+10.2` | yes |
+
+> **`[EXACT]` THE PRE-REGISTRATION WAS DEFECTIVE, on pre-existing grounds.** Every tested cell is
+> deep in the **unforced** phase (deficits `−6.10` to `−56.68` bits), where R13/R15.4 *predict*
+> sporadics. And the agreement is **cell by cell**: `"E[N] > 1"` matches `"K* = 1 found"` in
+> **`9/9` cells**, and the single resistant cell — `n16_q3_p97` — is the **only** one whose annealed
+> count sits at threshold (`E[N] = 2^{−0.0}`). **The falsifier measured R13's annealed count and
+> nothing else.**
+>
+> Consequences, stated so blame lands correctly: **(i)** R38.6's refutation reading is **RETRACTED**
+> — `K* = 1` outside the forced phase refutes nothing, and R38 should have priced its own antecedent
+> against R15.4 before pre-registering it (this is R36's own rule — *price the repair against the
+> wall before tracing* — applied to a pre-registration instead of a repair); **(ii)** the builder's
+> measurement **stands**, unaltered; **(iii)** the genuinely new information is the builder's
+> **`q = D−1` refinement** — that the exact-zero-sporadics property at the Newton-forced boundary
+> holds cleanly at `t = D` but does **not** persist to `t = 2D` (`n32_q3`: clean at `t = 4`, `85152`
+> sporadics at `t = 8`) — which is a real, previously unisolated fact and is *not* explained by the
+> annealed count alone. **(iv)** The `K > 1` curve, which was the spec's actual ask, remains
+> **unrun**; nothing here bears on it.
+
+### R90.3 Items 3 and 7 — the coupling form's Hessian, and the fifth name
+
+From the fold split (R94.1), as a quadratic form in `c`:
+
+```text
+        Q(c) := sum_{m odd} |chat(m)|^2  =  n||c||^2 - n||P_sigma c||^2  =  n·||P_anti c||^2
+```
+
+verified exactly at `n = 8, 16, 32, 64` (`20/20`, `32/32`, `288/288`, `864/864`). Hence
+`Hess(Q) = 2n·P_anti` — **a projection**, rank exactly `n/2` — and with R93's `g = T*T = 2P_σ`:
+
+> **`[EXACT]` `Hess(Q)/(2n) + g/2 = I`.** The coupling form's Hessian and ADH's positivity operator
+> are **complementary projections**: `ker Hess = supp g =` the even sector, and `ker g = ` the anti
+> sector `=` R68's equality case `=` R94's integrality class. R93, R94 and this item are **one
+> linear-algebra fact**, which is why they kept producing the same locus.
+
+> **`[EXACT]` ITEM 3, and #150 EXPLAINED rather than accommodated.** A projection's spectrum is
+> `{0, 1}` (scaled): **there is no transition width on the shell/`σ`-parity axis at all**, so
+> #150's measured **zero-width jump** is a theorem, not a numerical artifact, and **no Airy or
+> oscillatory window can live on that axis**. Item 3's kill-test is adjusted as instructed: any such
+> window must live on the **lateral** axis (`D` vs `p` near threshold) — which is exactly where
+> R77/R79 measured a genuine threshold *with* width. The stationary-phase picture (DEEP §3) is
+> therefore **downgraded on the radial axis** (`[KILL-RISK]` fires: no width, no asymptotic window)
+> and **left open on the lateral axis**.
+
+> **`[EXACT]` ITEM 7 — degenerate Hessian ⟺ condensation, and it is the FIFTH name.** `Hess(Q)` is
+> degenerate, and `Q`'s maximum over the configuration set is attained exactly where `P_anti c = c`,
+> i.e. on `ker(g)`. **Degeneracy locus and condensation locus are the same projection decomposition
+> read twice.** So `L = tanh(Δ/4)` (R87), `I(0)` (R86), the second-moment ratio (R85), `Δ` (R87) and
+> now **the Hessian's kernel** are five names for one number — and this one comes with an *exact
+> linear-algebra witness* rather than an analogy.
+
+### R90.4 Items 1, 2, 4, 5, 6
+
+> **`[CONTENT]` Item 1 — the polar frame is an identity, not an analogy.** `r ∈ ℤ/n` factors as
+> `2^{v₂(r)} ×` (odd part) `=` SHELL `×` GALOIS ANGLE, which *is* the place-2 polar form `x = 2^v·u`;
+> the place-`∞` polar form is modulus `×` phase. Same decomposition at two places. Banked already;
+> nothing new claimed, nothing wrong.
+
+> **`[HONEST, one correction]` Item 2 — the embedding is a picture, and the sphere is not there.**
+> The corpus's own banked caveat governs: `16√π` is the concentration constant of the **128-cube**
+> equator, *"NOT a sphere constant"*. The shells are genuinely nested (ultrametric, radial) but the
+> **lateral geometry is a Hamming cube**, so "equator" is cube language. Use the picture; never the
+> sphere formulas. (This is the same distinction Metadata 1 just settled quantitatively.)
+
+> **`[CLEAN NEGATIVE, EXACT]` Item 4 — Salié evaluability is exactly the SOLVED case.** Salié sums
+> evaluate in closed form because the summation set is the full multiplicative group and the twist
+> is quadratic (Gauss sums). Our `E_r(A) = Σ_{y∈A}ζ^{ry}` are **additive** character sums over an
+> **arbitrary set**. Measured at `n = 16, 32`: for `A` a coset union the sum is a **geometric
+> series**, identically `0.0000` at every band row — that is the crystal, and the reason the block
+> case is closed; for generic `A` the values are `O(1)` with no multiplicative structure to twist.
+> **Evaluability and the open problem are complementary by definition.** The highest-census-value
+> item resolves as a clean NO, and the reason is structural rather than technical.
+
+> **`[CONTENT, sharpened]` Item 5 — the prime-free-geometry law.** Shells, orbits, the band's
+> location and the polar frame depend only on the arithmetic of `n`; `p` enters only as an occupancy
+> pattern. **Sharpening forced by R94:** the geometry is prime-free but the *route's viability* is
+> not — `q·log₂p` versus `n` is the single place where `p` and the geometry meet, and R94 showed
+> that meeting point is exactly the estimate route's death line. **Law as it should be banked:
+> GEOMETRY PRIME-FREE, OCCUPANCY PRIME-DEPENDENT, AND THE INTERFACE IS THE KNIFE-EDGE.**
+
+> **`[VOCAB, with one pointer]` Item 6 — binary-form covariant strata.** The strata are `SL(2)`-orbit
+> strata of **binary** (two-variable) forms; our symmetry group is `(ℤ/n)^×` plus the block-move
+> groupoid, and no `SL(2)` acts, so the Hessian-covariant stratification does not transport. The one
+> real link is the scanner's own high-value negative: **PTE (equal power sums) is an
+> apolarity/Waring statement**, whose classical rank obstruction is the **catalecticant** — present
+> on the scanned page as a bare definition with no apolarity, no Waring, no Sylvester content
+> (**sourcing gap, flagged, not chased**). And by R93's triage the catalecticant is a **rank**
+> condition, i.e. **spectral** — so even fully sourced it lands on the side R93 proved cannot reach
+> R87's statement. Filed as a pointer, not a route.
+
+> **`[DEFERRED, with a reason]` Metadata 3 — scheme language.** The generic-point / residue-field
+> material is R91's committed scan batch; ruling it from a one-line metadata item would duplicate
+> that round badly. Recorded here so it is not lost, and handed to R91.
+
+### R90.X Appendix — the R94 supplement (Deligne–Illusie, spin, glue)
+
+*Scanner note `notes/kodaira_spin_paracompact_scan.md` had not landed when this round closed; the
+mathematics below is used from my own knowledge with attribution **flagged as unverified at source**
+(Deligne–Illusie 1987; Raynaud's counterexamples; Witten 1981). Kept tight, per instruction.*
+
+**(a) Deligne–Illusie — the precedent is REAL, lands on the right side, and still does not reach.**
+Kodaira vanishing is *positivity ⟹ vanishing* proven by the Bochner–Kodaira–Nakano identity; it
+**fails in char `p`** (Raynaud); Deligne–Illusie recover it **arithmetically** — liftability to
+`W₂(k)` plus `dim < p` ⟹ degeneration of the Hodge–de Rham spectral sequence, via Frobenius. Two
+observations and one kill.
+
+> **`[CONTENT]` The hypotheses are satisfied absurdly well.** Our crystal is defined over `ℤ` (the
+> PTE structure is char-0), so `W₂`-liftability is trivial, and `dim ≪ p` holds by orders of
+> magnitude at the prize. **The D-I regime is our regime** — and, per R94's fence, D-I is *not an
+> estimate*: it is an arithmetic-identity mechanism, so it sits on the **exact-evaluation** side R94
+> left open. That much is right and worth recording.
+
+> **`[TRIAGE]` But its conclusion is COHOMOLOGICAL — hence SPECTRAL.** Degeneration of a spectral
+> sequence is a **rank/dimension** statement (`dim H^n = Σ dim H^{p,q}`), which by R93's separation
+> is the same side as ADH, Weil/Hodge and the Bochner identity — **not** R87's conic statement.
+
+> **`[KILL, and it is the specific one asked for]` A Frobenius-splitting argument cannot touch the
+> `Res(Φ_n, D)` unit question.** R94's flip-class obstruction is `|Res(Φ_n, D)| ≥ 1` — an
+> **archimedean** size statement whose content is that a nonzero rational integer has absolute value
+> at least one. Frobenius splitting is a **char-`p`** structural device: it produces vanishing of
+> *cohomology* and `p`-th-power splittings of the structure sheaf; it says nothing about the
+> archimedean absolute value of an integer, and it cannot make `|Res|` smaller than `1`. Concretely,
+> the quantity R94 needs bounded is `∏_{m prim}|D(ζ^m)|` at the **infinite** place, while D-I's
+> mechanism lives entirely at `p`. **R44's prohibition applies to D-I verbatim: it is a finite-place
+> instrument.** Verdict: **correct side of R94's fence, wrong place** — the precedent is real and it
+> does not transport.
+
+**(b) The spin obstruction — it FIRES, and the substitute is already banked.**
+
+> **`[CONTENT]` The obstruction fires.** Witten's positive-mass Bochner argument needs a **spin
+> structure**; the obstruction is `w₂`. Our banked anomaly structure is exactly of that type and
+> exactly non-trivial: Milgram `σ = 1`, the semion class `c ≡ 1 mod 8`, the `ζ₈` chirality, and
+> R12.7's `ℤ[ζ₈]` **metaplectic anomaly**, which R44/R45 identified as *"the obstruction to
+> extracting that square root inside the group"*. A `ζ₈`-valued obstruction to a square root is
+> precisely the shape of a **metaplectic (double-cover) obstruction**, and the corpus has been
+> carrying it since R12.
+>
+> **Therefore: the naive Dirac/spinor-bundle route is obstructed, and any SOS identity of Bochner
+> type must be METAPLECTIC — and the metaplectic spinors are the banked Weil representation (#53,
+> R62 symplectic spinors).** That is the coordinator's outcome (i), and the substitute needed is
+> already in the bank rather than being a new import. Recorded as the concrete shape any future
+> identity must take. *Scope fence:* this identifies the **required form** of an identity; it does
+> not produce one, and R94's type obstruction (SOS is quadratic, `harith`'s functional is a
+> logarithm) applies to the metaplectic version exactly as to the naive one — the Weil
+> representation acts on the quadratic layer too.
+
+**(c) The glue — eloquent restatement, not content.**
+
+> **`[VOCAB]`** Paracompactness ⟹ partitions of unity ⟹ archimedean local-to-global glue; the Zariski
+> category has none and cohomology measures the failure. True, and it names the wall's shape — but
+> the corpus's Čech thread (R59) already carries the *specific* obstruction, and "no partitions of
+> unity" is the generic reason every arithmetic local-to-global problem is hard, exactly the class
+> of shape-match R88(b) and R80 already priced as uninformative. **Not banked**; no depth spent, per
+> instruction.
+
+### R90.5 What changed
+
+```text
+   RULED  [EXACT] overlap-ultrametricity: ARTIFACT with a closed form,
+                  iso = 1 - B(B-1)(B-2)(B-3)/(2 C(C(B,2),3)) = 0.400000/0.743590/
+                  0.922233/0.978653, matching the measurements to every digit
+                  (brute-forced at B = 4, 8).  Violation <=> the 3 edges form a
+                  3-EDGE PATH in K_B.  Layer 3's PREDICTION was right, its NULL was
+                  wrong.  Do-not-cite fence liftable with the ruling attached
+   RULED  [EXACT] R38.6: the PRE-REGISTRATION was DEFECTIVE, shown so by R13/R15.4
+                  which PREDATE it (not a post-hoc rescue).  All nine cells are deep
+                  in the unforced phase (deficits -6.10 .. -56.68) and "E[N] > 1"
+                  matches "K*=1 found" in 9/9 CELLS, the single resistant cell being
+                  the only one at threshold (E[N] = 2^-0.0).  The falsifier measured
+                  R13's annealed count.  Refutation reading RETRACTED; the builder's
+                  measurement and its q = D-1 refinement STAND; the K>1 curve (the
+                  spec's actual ask) remains UNRUN
+   ADDED  [EXACT] Q(c) = sum_odd|chat(m)|^2 = n||P_anti c||^2, so Hess(Q) = 2n P_anti
+                  is a PROJECTION of rank n/2, and Hess(Q)/(2n) + g/2 = I with R93's
+                  g = T*T = 2 P_sigma.  R93, R94 and R90 item 3 are ONE fact
+   ADDED  [EXACT] item 3: a projection has NO transition width, so #150's ZERO-WIDTH
+                  jump on the shell axis is a THEOREM and no Airy window can live
+                  there; the kill-test moves to the LATERAL axis (R77/R79's measured
+                  threshold).  DEEP's stationary-phase picture DOWNGRADED radially,
+                  left open laterally
+   ADDED  [EXACT] item 7: degeneracy locus = condensation locus = the same projection
+                  decomposition; the FIFTH name for the one number (with L, I(0), the
+                  second-moment ratio, Delta), now with a linear-algebra witness
+   RULED  [EXACT] item 4 (Salie): evaluability is EXACTLY the solved case -- coset
+                  unions give a geometric series, identically 0.0000 on the band;
+                  generic sets have no multiplicative structure to twist.  Clean NO
+   RULED          item 5: law sharpened -- GEOMETRY PRIME-FREE, OCCUPANCY
+                  PRIME-DEPENDENT, AND THE INTERFACE IS THE KNIFE-EDGE (R94)
+   RULED          item 6: VOCAB (no SL(2) acts); one pointer kept -- PTE is an
+                  apolarity/Waring statement whose rank obstruction is the
+                  catalecticant, SPECTRAL by R93's triage, sourcing gap flagged
+   RULED          items 1, 2: identity (not analogy) and picture-with-a-cube-not-a-
+                  sphere respectively; metadata 3 DEFERRED to R91 with a reason
+   APPENDIX       D-I: right side of R94's fence (arithmetic identity, not estimate),
+                  hypotheses satisfied trivially, conclusion COHOMOLOGICAL hence
+                  SPECTRAL -- but KILLED for the asked question: Frobenius splitting
+                  is a finite-place device and cannot bound |Res(Phi_n,D)| at the
+                  ARCHIMEDEAN place, so R44's prohibition applies verbatim.
+                  SPIN: the obstruction FIRES (Milgram sigma=1, semion c = 1 mod 8,
+                  the Z[zeta_8] metaplectic anomaly = obstruction to a square root),
+                  so any Bochner-type identity must be METAPLECTIC and the spinor
+                  bundle is the banked Weil representation (#53, R62) -- outcome (i),
+                  substitute already in the bank.  GLUE: VOCAB, not banked
+   BIT-GAIN       0.0000
+```
+
+**The finding, in three sentences.** Both live metadata tensions resolve **exactly and against the
+interpretations that were pending**: the overlap-ultrametricity "growing excess" has a closed form
+— `1 − B(B−1)(B−2)(B−3)/(2C(C(B,2),3))`, matching all four measurements to every printed digit —
+and is nothing but the rarity of 3-edge paths in `K_B`, while R38.6's refutation reading is
+**defective on grounds that predate it**, since all nine tested cells sit deep in R15.4's unforced
+phase and `"E[N] > 1"` predicts `"K* = 1"` in **9/9** cells with the single exception sitting exactly
+at the annealed threshold. The round's positive product is one linear-algebra identity that
+retroactively unifies three rounds: `Q(c) = n‖P_anti c‖²`, so `Hess(Q) = 2n·P_anti` is a
+**projection** complementary to R93's `g = T*T = 2P_σ` — which makes #150's zero-width shell
+transition a **theorem** (a projection has no transition width, so no Airy window can live on that
+axis), makes item 7's degenerate-Hessian ⟺ condensation the **fifth exact name** for the one number,
+and explains why R93, R94 and this item kept landing on the same locus. Salié evaluability resolves
+as a clean structural NO (our sums evaluate exactly on the configurations `harith` already handles),
+and the Deligne–Illusie supplement lands on the **right side of R94's fence but the wrong place** —
+Frobenius splitting is a finite-place device and cannot bound `|Res(Φ_n,D)|` at the archimedean
+place — while the **spin obstruction fires**, so any future Bochner-type identity must be
+**metaplectic**, with the Weil representation already banked as its spinor bundle.
