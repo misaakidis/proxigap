@@ -1283,3 +1283,36 @@ the challenge's `256` — so the near-flips are eliminated and the prize is
 forced by counting, matching R79's `~24`. **This is the same conclusion
 as R79's lever, now with a mechanism (near-flip counting) rather than a
 raw extrapolation.**
+
+## Status appends (post-R84 — the near-flip counting target, and a correction of R82)
+
+**R82's `α ≈ 2` is REFUTED; the correct exponent is `α ≈ q`.** Clean
+audit: `α = 0.97, 1.75, 3.28, 3.02` at `q = 1..4`. R82's `2` was a `q=2`
+fitting artifact. The near-flips are **typical disjoint pairs** (their
+count `= C(n,t)C(n−t,t)p^{−q}` to within `0.5–0.9×`, first moment
+~tight), not a distinguished small family. The CAT(0) cross-check
+independently gives `α =` transverse codimension `= q`. **Prediction:
+`α(q)/q → 1` at every cell** (the exponent is the naive first-moment one).
+Status: OPEN, confirmed `q = 1..4`.
+
+**R82's reduction is DEMOTED and its optimism WALKED BACK.** The near-flip
+first moment IS the R13 annealed count, whose prize threshold `2/γ = 512`
+bits **exceeds** the prize's `256` — so a first-moment bound does **not**
+force the prize (mode-12 deficit). R82's "harith reduced to a standard
+first-moment counting theorem / closest we have stood to the bit" is
+corrected: **the counting theorem needed is the SECOND moment
+(concentration), which is mode 12** — the program's central wall — not a
+fresh first-moment result.
+
+**What survives, and the entangled gaps.** R79's *directly measured*
+threshold is flat in `n` at fixed `γ` (where annealed decreases) and
+`3–9` bits below annealed — a genuine second-moment steepening.
+**Prediction: the true sporadic count falls below the first moment near
+the elimination threshold** (this steepening is the whole content of
+harith). Test: measure `count/E[count]` as `p → threshold` at larger `n`;
+a ratio `→ 0` confirms concentration, `→ 1` confirms annealed (prize
+unforced). The two gaps are now entangled: `3.16·log₂(1/γ)` (R79, prize
+forced) vs `2/γ` (annealed, prize unforced) cannot be distinguished on
+`1/γ ∈ [5,16]`. **This is the decisive open measurement**, and R74's
+k-NAE tightness would favour the annealed (pessimistic) reading. Status:
+OPEN — the honest status of the bit is: still behind mode 12.

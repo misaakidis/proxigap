@@ -18874,3 +18874,191 @@ counting bound, which forces the prize modulo **(gap 1)** the `1/γ = 16→256` 
 the measured `α ≈ 2` means the near-flips' band-vanishing is CORRELATED — that correlation structure
 IS the theorem. Coordinating with builder #137 (wreath-conjugacy TYPE count = the `poly(n)`
 prefactor). Construction and pricing below.*
+
+### R84.0 Verdicts — a CORRECTION to R82, triangulated three ways
+
+```text
+  item                               tag           verdict
+  ---------------------------------  ------------  ----------------------------------------
+  R82's "alpha ~ 2"                   REFUTED       a q=2 fitting artifact.  Clean audit:
+                                                    alpha = 0.97, 1.75, 3.28, 3.02 at
+                                                    q = 1, 2, 3, 4 -- alpha ~ q, the NAIVE
+                                                    exponent, NOT a collapse
+  the crux ("why alpha collapses       DISSOLVES     it does not collapse.  The premise
+   from q to 2")                                     (measured alpha ~ 2) was wrong; the
+                                                    effective exponent IS ~ q
+  are near-flips a special small       NO            the near-flip count ~ the FULL
+   sub-family?                                       first-moment count C(n,t)C(n-t,t)p^{-q}:
+                                                    measured/expected = 0.88, 0.82, 0.46 at
+                                                    q = 1, 2, 3 (first moment ~tight, R74's
+                                                    k-NAE class).  Near-flips are TYPICAL
+                                                    pairs, not a distinguished family
+  CAT(0) cross-check (duty 2)          CONFIRMS      flat-growth predicts alpha = transverse
+                                       alpha ~ q     codimension; alpha ~ q = one contracting
+                                                    direction per band condition.  The
+                                                    geometry AGREES with alpha ~ q and
+                                                    CONTRADICTS alpha = 2 -- a second,
+                                                    independent refutation of R82's value
+  so R82's "reduction to a first-      DEMOTED       the near-flip first moment IS the R13
+   moment counting theorem"                         annealed count, whose threshold at the
+                                                    prize is 2/gamma = 512 bits > the prize's
+                                                    256 -- the first moment does NOT force
+                                                    the prize (the mode-12 deficit)
+  what DOES survive (R79)              [MEASURED]    the DIRECTLY measured threshold is flat
+                                                    in n at fixed gamma ((16,1)=(32,2)) where
+                                                    the annealed threshold DECREASES in n --
+                                                    so the true threshold is genuinely
+                                                    BELOW and unlike the first moment: the
+                                                    count steepens near elimination
+  the CORRECTED target (gap 2)         [EXACT]       harith's sub-annealed threshold IS a
+                                                    SECOND-MOMENT / concentration statement
+                                                    (the near-threshold steepening), i.e.
+                                                    MODE 12 -- not a fresh first-moment
+                                                    theorem.  R82's reduction is corrected
+                                                    from first moment to second moment
+```
+
+### R84.1 The correction: `α ≈ q`, and R82's `α ≈ 2` was an artifact
+
+R82 reported `α ≈ 2` and built a "reduction to a standard first-moment counting theorem" on it.
+The clean audit (sporadic near-flip count vs `p`, `α` fit per `q`):
+
+```text
+   q  =    1      2      3      4
+   alpha = 0.97   1.75   3.28   3.02        ->  alpha ~ q
+```
+
+> **`[REFUTED]` **`α ≈ q`, not `≈ 2`.** R82's value was the `q = 2` cell read as a constant — a
+> fitting artifact, since R82's own data (`α = 1.12, 2.02, 3.07` at `q = 1, 2, 3`) already tracked
+> `q`. **The crux the brief posed — "why does the effective exponent collapse from `q` to `2`?" —
+> dissolves: it does not collapse.** The naive first-moment exponent `p^{−q}` is essentially correct.
+
+### R84.2 Near-flips are typical pairs, and the first moment is ~tight
+
+```text
+   near-flip count  vs  E = C(n,t)C(n-t,t) p^{-q}  (n = 32, t = 4, p = 97):
+     q = 1 : 6642128 / 7590526 = 0.88
+     q = 2 :   64160 /   78253 = 0.82
+     q = 3 :     368 /     807 = 0.46
+```
+
+> **`[NO]` The near-flip count is **the full first-moment count** to within a small factor — near-flips
+> are **typical** disjoint pairs, not a distinguished small sub-family. So R82's picture (a poly-sized
+> special family with a collapsed exponent) is wrong on both counts: the family is the whole first
+> moment, and the exponent is `q`. The first moment is **~tight** here (`0.5–0.9×`), consistent with
+> R74's placement of the model in the k-NAE / k-coloring class (`|S| = E|S|·e^{o(n)}`).
+
+### R84.3 The CAT(0) cross-check confirms `α ≈ q` — geometry and arithmetic agree
+
+The coordinator's geometric route: the crystal's symmetry group is CAT(0) with flats (Bieberbach
+space group `μ_D ⋊ (ℤ/n)^×`), and flat-growth predicts `α =` the **transverse contracting
+codimension**.
+
+> **`[CONFIRMS α ≈ q]` `α ≈ q` means the codimension is `q` — **one contracting transverse direction
+> per band condition**, which is exactly what `q` independent linear conditions on the configuration
+> give. So the CAT(0) geometry predicts `α ≈ q`, **agreeing with the arithmetic and contradicting
+> R82's `α = 2`.** Two independent routes now fix `α ≈ q`; the third (builder #137's wreath-conjugacy
+> type count) is the `poly(n)` prefactor `C(n,t)C(n-t,t)`, degree `~2t` — which at half-filling is
+> `~n`, exponential, **not** the flat rank `B` the naive CAT(0) reading suggested. The geometry
+> confirms the exponent and corrects the prefactor upward.
+
+### R84.4 The consequence, and the corrected target — gap 2 is MODE 12, not a first moment
+
+With `α ≈ q` and the near-flip count `= C(n,t)C(n-t,t)p^{−q}`, the near-flip elimination threshold is
+the **R13 annealed threshold** `[C(n,t)C(n-t,t)]^{1/q}`:
+
+```text
+   at the prize (t = n/2, q = 4096):  log2[C(n,t)C(n-t,t)] ~ 2n H(1/2) ~ 2^21,
+   annealed threshold = 2^21 / q = 2/gamma = 512 bits  >  the prize's 256 bits.
+   ==>  the FIRST MOMENT does NOT force the prize -- the mode-12 deficit, restated.
+```
+
+> **`[DEMOTED — the honest correction to R82]` R82's "harith is reduced to a standard first-moment
+> counting theorem" is **wrong as stated**: the near-flip first moment IS the R13 annealed count, and
+> the annealed threshold at the prize (`2/γ = 512` bits) **exceeds** the prize's `256`, so a
+> first-moment bound does **not** force the prize. What R82 actually located is the R13 annealed
+> mechanism, which the program has always had.
+>
+> **What genuinely survives (R79), and its true meaning.** The *directly measured* elimination
+> threshold is **flat in `n` at fixed `γ`** (`(16,1) = (32,2) ≈ 11.5` bits) where the annealed
+> threshold **decreases** in `n` (`8log₂n/q =` `32` then `20`), and it sits `3–9` bits **below**
+> annealed. So the true count **steepens near elimination** — it decays faster than the first moment
+> in the tail — which is a **second-moment / concentration** effect. **Therefore the corrected
+> target for gap 2 is: prove the near-threshold steepening, i.e. that the true count is
+> concentration-suppressed below the first moment by the needed factor — which IS mode 12, the
+> program's central wall, not a fresh counting theorem.** R82's reduction is corrected from *first
+> moment* to *second moment*.
+
+### R84.5 The two gaps, restated honestly
+
+> **`[STATED]` **Gap 2 (the counting bound) is NOT "prove `α = 2`"** — `α ≈ q` and there is no
+> anomaly to prove. It is: **prove the true sporadic count falls below the first moment near the
+> elimination threshold** (the measured `3–9`-bit sub-annealed gap, flat in `n` at fixed `γ`). This
+> is the second moment / concentration, i.e. **mode 12** — the same wall R16/R68 measured
+> archimedeanly, now seen in the counting frame. R74's tension is the crux: R74 placed the model in
+> the *k-NAE class where the first moment is tight*, which would make the true threshold *equal* to
+> annealed (exponential in `1/γ`, prize unforced); but R79's *direct* measurement shows a sub-annealed,
+> flat-in-`n` threshold — so **either R74's k-NAE placement is too coarse at these cells, or R79's
+> polynomial law is a small-cell artifact**, and distinguishing them is the open problem. **Gap 1
+> (the `1/γ` extrapolation) is now entangled with gap 2**: whether `log₂p_thr` is `3.16·log₂(1/γ)`
+> (R79, sub-annealed, prize forced) or `~2/γ` (annealed, prize unforced at `256`) cannot be resolved
+> on `1/γ ∈ [5,16]` — the two fits differ by only a few bits there and diverge only at large `1/γ`.
+>
+> **Net honest status:** R82's optimistic "closest we have stood to the bit / reduced to a standard
+> counting theorem" is **walked back**. The near-flip counting is the R13 first moment (annealed,
+> known, does not force the prize); the real question is the second-moment suppression that R79's
+> direct measurement suggests but cannot confirm at the prize's `1/γ`. **The bit still sits behind
+> mode 12; R84's contribution is to correct the exponent (`α ≈ q`), triangulate it (arithmetic +
+> CAT(0)), and re-identify the target as the second moment rather than a first-moment theorem the
+> annealed count already supplies.**
+
+### R84.6 What changed
+
+```text
+   ADDED  REFUTED  R82's alpha ~ 2: clean audit gives alpha = 0.97, 1.75, 3.28, 3.02 at
+                  q = 1..4, so alpha ~ q (the naive exponent).  R82's value was a q=2 artifact
+   ADDED  DISSOLVES the crux "why does alpha collapse from q to 2": it does not collapse
+   ADDED  [MEASURED] near-flips are TYPICAL pairs: their count = C(n,t)C(n-t,t)p^{-q} to
+                  within 0.5-0.9x (first moment ~tight, R74's k-NAE class) -- not a small
+                  distinguished family, correcting R82's premise
+   ADDED  CONFIRMS the CAT(0) cross-check gives alpha = transverse codimension = q (one
+                  contracting direction per band condition), agreeing with the arithmetic and
+                  refuting alpha = 2 a second, independent way; the prefactor is C(n,t)C(n-t,t)
+                  of degree ~2t, not the flat rank B
+   ADDED  DEMOTED  R82's "reduction to a first-moment counting theorem": the near-flip first
+                  moment IS the R13 annealed count, whose prize threshold 2/gamma = 512 bits
+                  exceeds 256 -- the first moment does NOT force the prize
+   ADDED  [MEASURED] what survives: R79's threshold is flat in n at fixed gamma where annealed
+                  DECREASES, and sits 3-9 bits below annealed -- the count STEEPENS near
+                  elimination, a SECOND-MOMENT effect
+   ADDED  [EXACT] the CORRECTED target (gap 2): prove the near-threshold steepening (true count
+                  below the first moment) = concentration = MODE 12, not a fresh first-moment
+                  theorem.  R82's reduction corrected from first to second moment
+   ADDED  STATED  the two gaps are now entangled: 3.16 log2(1/gamma) (R79, prize forced) vs
+                  2/gamma (annealed, prize unforced) cannot be distinguished on 1/gamma in
+                  [5,16]; R74's k-NAE tightness would favour annealed.  R82's "closest to the
+                  bit" is walked back -- the bit sits behind mode 12
+   BIT-GAIN       0.0000, and a correction of prior optimism: honest net-negative on R82's
+                  claim, net-positive on the corrected exponent and target
+```
+
+**The finding, in one sentence.** Attacking R82's target directly forces an honest correction of R82
+itself: the effective exponent is **`α ≈ q`, not `≈ 2`** (measured `0.97, 1.75, 3.28, 3.02` at
+`q = 1..4`, with R82's `2` exposed as a `q = 2` fitting artifact), so the crux the brief posed —
+*why does the exponent collapse from `q` to `2`?* — **dissolves, because it does not collapse**; the
+near-flips turn out to be **typical disjoint pairs** whose count is the full first moment
+`C(n,t)C(n−t,t)p^{−q}` to within a factor of two (the first moment is ~tight, matching R74's k-NAE
+placement), and the coordinator's CAT(0) cross-check **confirms `α ≈ q`** independently (the
+transverse codimension is one contracting direction per band condition) while correcting the
+prefactor from the flat rank `B` up to the first-moment degree `~2t`; the consequence is that R82's
+celebrated "reduction to a standard first-moment counting theorem" is **the R13 annealed count in
+disguise**, whose threshold at the prize is `2/γ = 512` bits and therefore does **not** force the
+prize's `256` — the mode-12 deficit restated — so what actually remains is what R79's *direct*
+measurement shows and the first moment cannot explain: an elimination threshold that is flat in `n`
+at fixed `γ` and sits several bits **below** annealed, i.e. a **second-moment / concentration**
+suppression of the true count near elimination, which **is mode 12**; the corrected target for the
+bit is therefore that concentration statement rather than a first-moment theorem, the two honest gaps
+are now entangled (the polynomial `3.16·log₂(1/γ)` and the annealed `2/γ` are indistinguishable on
+the reachable `1/γ ∈ [5,16]` and disagree only at the prize), and R82's "closest we have stood to the
+bit" must be **walked back** — the near-flip counting is the first moment the program already owned,
+and the bit still sits behind the second-moment wall.
