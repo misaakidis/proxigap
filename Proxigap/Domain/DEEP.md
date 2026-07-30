@@ -6060,3 +6060,46 @@ counting/positivity fact of exactly the non-natural, place-2-escaping,
 archimedean-computed type the barrier permits. The decisive #139
 measurement (count/E[count] → 0?) is precisely the empirical test of
 whether this expansion converges.
+
+## Moment seeds: variance reconfirms R85, but they name the CORRECT frame (large deviations, not concentration) — R86 (2026-07-30, user seeds: Riemann–Stieltjes, variance, moment of inertia)
+
+**Variance = the R85 object, and it reconfirms the wall. [banked]**
+Var(N) = E[N²] − E[N]². R85: at the prize E[N] = 2/γ ≫ 1 while N = 0
+(condensation, E[N²] ≫ E[N]²). Chebyshev P(N=0) ≤ Var/E[N]² is VACUOUS
+here (Var ≫ E[N]² ⟹ bound > 1) — variance-based concentration is the
+wrong tool, exactly R85's finding. The one use: Var/E[N]² ≫ 1 IS the
+condensation signature #139 measures.
+
+**Moment of inertia / PARALLEL-AXIS THEOREM = the overlap decomposition.
+[clean reframe]** I = I_cm + M·d² is exactly E[N²] = Var(N) + E[N]²:
+the replica-overlap expansion IS a moment-of-inertia decomposition —
+the diagonal (overlap-0) = I_cm (moment about the mean), the E[N]²
+shift = M·d² (parallel-axis shift), the overlap = the radius from the
+axis. R85's expansion in mechanics' language; the "radius of gyration"
+is the effective overlap scale. (Huygens's pivot/center-of-oscillation
+swap as a replica-symmetry candidate: TAG, likely vocab.)
+
+**Riemann–Stieltjes → THE CORRECT FRAME IS LARGE DEVIATIONS, not
+moments. [the useful item → R86]** The count's distribution has an
+ATOM at N = 0 (harith = full mass on that atom at the prize) plus an
+annealed bulk. Moments (∫ N^k dF, annealed) are the wrong tool for an
+atom — that is WHY every second-moment attack was circular (R85). The
+right tool for an atom / rare-event / CONDENSATION regime is the
+LARGE-DEVIATIONS RATE FUNCTION: the Legendre transform of the log-
+generating-function (the Stieltjes integral ∫ e^{sN} dF), evaluated at
+N = 0. R85 killed second-moment CONCENTRATION; it did NOT kill the
+large-deviations frame — which is BUILT for exactly the condensation
+regime harith lives in. So the seeds correctly say: reframe from
+concentration (dead) to the rate function (the correct tool).
+
+**HONEST CAVEAT (for R86 to resolve):** the quenched rate function I(0)
+needs an ensemble to take the N→∞ limit over — and R85's deepest point
+is that a FIXED instance has only the pseudorandom ensemble (circular)
+or the annealed one (wrong). So large deviations likely RELOCATES
+harith to "compute the quenched rate function I(0)" = the exact global
+evaluation R44/A1.2 named — the CORRECT frame, but the SAME ensemble
+wall, not a new escape. R86's job: state the large-deviations
+formulation precisely, and decide whether it escapes the ensemble wall
+(new) or relocates to exact-evaluation (correct-frame-only). Either
+outcome sharpens the target — the rate function is the honest name for
+what a proof computes.
