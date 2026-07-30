@@ -14362,3 +14362,272 @@ shell-preservation at all; ER=EPR meanwhile is a **tautology** in-model since bo
 same definition — its traversable/non-traversable refinement is the part with content, being exactly
 the crystal/gas split — and the "one and all" resolution is an ambiguity of reference plus a pun on
 "one", the third pun this queue has had to catch.
+
+
+---
+
+## R64 (task #110) — the nine arguments stress-tested: argument 1's claim form has a FALSE QUANTIFIER (uniqueness is per-instance; the family has two parameters) and invites a slide between two different uniquenesses; argument 7 should be WITHDRAWN; and after this queue the token claim's empirical support audits to zero bits in every row it cites (2026-07-30)
+
+*Adjudication of DEEP's "Nine arguments that the crystal represents our universe", with argument 1's
+conditional-uniqueness claim form as the priority stress-test. Arithmetic in
+`experiments/r64_nine_arguments.py`; the rest is adjudication against results this queue landed.*
+
+### R64.0 Verdicts
+
+```text
+  argument                     draft grade   R64 verdict
+  ---------------------------  ------------  --------------------------------------------
+  1. no-alternative            A             CLAIM FORM CORRECTED, twice. (i) FALSE
+                                             QUANTIFIER: SvN fixes the representation given
+                                             the group and central character, so uniqueness
+                                             is PER-INSTANCE; crystals at different n are
+                                             not even of the same dimension, and R60's two
+                                             free integers make the family
+                                             two-parametric. "isomorphic to THIS ONE" → "to
+                                             a UNIQUE one once its two integers are fixed".
+                                             (ii) TWO UNIQUENESSES must not be conflated:
+                                             SvN's (representation — a theorem) vs harith's
+                                             (vacuum — open, and provably needing an
+                                             archimedean input). Grade A → A-conditional,
+                                             and the load-bearing step (P2 ⟹ proximity
+                                             gaps) is the one R47.2 ruled not-mathematics
+  2. persistence / EC          A−            PREMISE TOO STRONG: "only crystal states
+                                             outlive the cascade" is vacuous as written —
+                                             ALL 65535 nonempty states at n = 16 survive
+                                             every fold (reduced); exactly 1 survives all
+                                             folds LOSSLESSLY. Insert "losslessly" and the
+                                             premise is banked (R35's stationary sector)
+  3. empirical adequacy        C+            INFERENCE INVALID: the premise is about
+                                             measurement RECORDS, the conclusion about the
+                                             WORLD, and finite records of continuous systems
+                                             are the normal case. What survives is Occam
+                                             plus a pathology count — and the count needs
+                                             R49's labels (NOT STATABLE / NOT APPLICABLE,
+                                             not "solved"). Grade C+ → C
+  4. out-of-sample engineering B             DOWNGRADE: R39.3 established the deployment
+                                             convergence is NOT an independent sample (T is
+                                             a 2-power by design). Circle-STARK is the
+                                             genuine out-of-sample hit, but one
+                                             unpre-registered hit is worth few bits.
+                                             B → B−; the future value is the standing
+                                             prediction (registry C1), not the record
+  5. reflexive adequacy        C+            STANDS with R47.4's correction: the loop closes
+                                             on the machine's SOUNDNESS, not on the
+                                             mathematics (the prize is decidable). "You
+                                             cannot run GR on GR" is a fair line
+  6. risk concentration        C             STANDS and STRENGTHENED: R60 closed G9's
+                                             inconsistency branch and audited its
+                                             circular-import branch; PREDICTIONS.md now
+                                             carries G1–G9 explicitly. But see argument 9
+  7. physics-selects-our-      B/A           WITHDRAW. Its named weakest premise is EXACT
+     axioms                                  SATURATION — i.e. C2 — which R54.1 priced at
+                                             ZERO BITS (fit or tautology) and R60.3 demoted
+                                             from axiom to instance selection; and S = A
+                                             with 4G ≡ 1 is a units convention (R55.4). The
+                                             argument reads a convention and a definition as
+                                             physical input
+  8. direction of history      C−            STANDS as honestly graded. One internal datum
+                                             added: R43 SETTLED the continuum question
+                                             in-model (the completion adds no Fourier mode)
+                                             — real, and internal, so not evidence about the
+                                             world
+  9. token/type honesty        required      REQUIRED, and now much sharper: every empirical
+                                             row the TOKEN claim cites has been audited to
+                                             zero by this queue — flatness 0 bits (R54.1),
+                                             holography a units convention (R55.4/arg 7),
+                                             deployment not independent (R39.3). Clause 9
+                                             must say so
+```
+
+### R64.1 The priority stress-test: argument 1's claim form
+
+The claim: *"ANY representation of a P1–P3 universe factors through chain crystals — and by SvN
+uniqueness + the chain classification, all such factorizations are THE SAME ONE up to unique
+isomorphism … every faithful finite self-verifying representation is provably isomorphic to this
+one."*
+
+**(i) The quantifier is false as written.**
+
+```text
+   SvN gives: for the finite Heisenberg group H_n with a given central character there is
+              exactly ONE irrep, of dimension n, unique up to unique isomorphism
+   across n : the n = 8, 16, 32, 2^20 irreps have dimensions 8, 16, 32, 2^20 — not
+              isomorphic, not even of the same dimension
+   and the band adds a second parameter: (v, log₂q) determines n, q, D, B, log₂p = 2^{v−lq}
+              (20,12) → the prize;  (20,11), (10,4), (405,396) → other admissible instances
+```
+
+> **`[CORRECTION]` **Uniqueness is WITHIN an instance.** SvN fixes the representation *once the group —
+> hence `n` — and the central character are fixed*; it says nothing about which `n`, and R60 established
+> that **two free integers** `(v, log₂q)` generate the family. So the honest claim form is:
+>
+> > *every faithful finite self-verifying representation is isomorphic to a crystal, and to a **unique**
+> > one once its two integers are fixed*
+>
+> — a **two-parameter family**, not a single object. "THIS ONE" is false, and the fix costs the argument
+> nothing it should have had: a conditional uniqueness theorem with two parameters is still a strong
+> claim form, and it is the one the mathematics supports.**
+
+**(ii) The word "uniqueness" invites a slide between two different statements.**
+
+> **`[CORRECTION]` Two uniquenesses live in this corpus and only one is a theorem:
+>
+> ```text
+>    SvN's    : the REPRESENTATION is unique (given the group and central character)   THEOREM
+>    harith's : the VACUUM inside it is unique at the working characteristic           OPEN,
+>               and provably requires an archimedean input or an exact evaluation      (R44/R60.5)
+> ```
+>
+> Argument 1 owns the first and not the second. R47.5 flagged the slide once; because the argument is
+> the program's strongest and will be quoted, **the disclaimer must live inside its statement**, not in
+> a companion round.**
+
+**(iii) The load-bearing step is the one already ruled not-mathematics — and the argument says so.**
+Its self-diagnosis (*"WEAKEST PREMISE: P2's formalization (verification ⟹ proximity gaps
+specifically)"*) is correct, and R47.2 is the authority: the invoice's chain half is a theorem **for
+cyclic `G`**, while *"any world that computes its own evolution efficiently and describes itself
+finitely is forced through chain-condition crystals"* quantifies over worlds and is not mathematics as
+stated.
+
+> **`[GRADE]` So the grade **A — theorem-conditional** is right only if "theorem-conditional" is read
+> strictly: *conditional on a premise that is not itself a theorem.* Recommended relabel:
+> **A-conditional, with the conditional named** — the chain of theorems is real (finite dual pair ⟹
+> Weyl ⟹ SvN; FFT ⟹ chain ⟺ prime power, R43/R47.2) and the bridge from "verification is possible" to
+> "verification via proximity gaps" is an argument. Stated that way the argument is honest and still
+> the strongest of the nine.**
+
+### R64.2 Argument 2: the premise is vacuous without one word
+
+```text
+   n = 16 : nonempty states                                  65535
+            surviving ONE fold (nonzero pushforward)          65535     — all of them
+            surviving ALL 4 folds LOSSLESSLY                      1     — μ_n itself
+```
+
+> **`[CORRECTION]` *"Only crystal states outlive the cascade"* is **vacuous as written**: the
+> pushforward of a nonempty multiset is nonempty, so **every** state survives **every** fold, reduced.
+> What is rare — exactly one state at `n = 16` — is surviving **losslessly**. Insert the word and the
+> premise is banked (R35's stationary sector; `crystal_eq_stationary`), and the argument works. Without
+> it, nothing is excluded and post-selection on survival selects nothing. The named weakest premise
+> (importing dissipativity from decoherence) is correctly identified and unaffected.**
+
+### R64.3 Argument 7 should be withdrawn, not downgraded
+
+*"The model does not postulate the holographic bound — it IS the bound saturated (`S = A`, `4G ≡ 1`) at
+the zero-slack point (the Schwarzschild identity as criticality). If one takes holography as
+established physics, the model's axioms are what holography forces at exact saturation. WEAKEST
+PREMISE: exact (not approximate) saturation."*
+
+> **`[WITHDRAW]` The named weakest premise **is `C2`**, and this queue disposed of it twice: R54.1
+> priced the zero-slack tuning at **zero bits under either reading** (a fit if `q` is free, a tautology
+> if `q := n/log₂p`, and those exhaust the options), and R60.3 demoted `C2` from axiom to *instance
+> selection*, noting the draft used it simultaneously as a constraint and as the definition that counts
+> free data. Meanwhile `S = A` with `4G ≡ 1` is a **units convention** (R55.4), not a saturated bound —
+> the model has no independent `G` to saturate against.
+>
+> So the argument's structure is: take a convention (`S = A`), add a definition-or-fit (the tuning),
+> and read the pair as physics selecting our axioms. **That is not a weak argument; it is an argument
+> whose entire content was audited to zero earlier in this same queue.** Withdrawing it is cheaper than
+> defending it, and withdrawal costs the set nothing — arguments 1, 2, 4 and 6 carry whatever weight
+> the set has.**
+
+### R64.4 The other five, briefly
+
+* **3 (empirical adequacy) — the inference is invalid.** The premise is about *measurement records*
+  ("every dataset ever collected is a finite string"); the conclusion is about *the world*. Finite
+  records of continuous systems are the normal case in physics, so "records are finite ⟹ the represented
+  thing is finite" does not follow. What survives is **Occam plus a pathology count**, which is
+  methodological — grade `C`, not `C+`. And the count must carry R49's labels: the measurement problem
+  is **NOT STATABLE** in the model and the Born rule **NOT APPLICABLE**, which is *not* the same as
+  lacking pathologies as an advantage. R49 moved three rows out of the flattering category for exactly
+  this reason and the argument must not move them back.
+* **4 (out-of-sample) — downgrade to `B−`.** R39.3: the AIR/deployment instance *"is the same species
+  BECAUSE `T` is a 2-power by design, so convergence is not independent evidence"*, and R49 recorded
+  that this strengthens the observation while weakening its evidential value. Circle-STARK (M31's
+  order-`2^31` circle group) is the one genuine out-of-sample hit; a single hit without
+  pre-registration is worth few bits. **The forward value is registry entry `C1`** — every future
+  deployment is a fresh trial — not the existing record.
+* **5 (reflexive adequacy) — stands, with R47.4's correction attached.** The loop closes on the
+  machine's **soundness** (Gödel II's one sentence), not on the mathematics, because the prize is
+  decidable (R39.5). "You cannot run GR on GR" is a fair rhetorical point at grade `C+`.
+* **6 (risk concentration) — stands and is strengthened.** R60 closed `G9`'s inconsistency branch and
+  audited its circular-import branch clean (three conditionality labels, no circularity); the registry
+  now carries `G1–G9` with cost-to-run ordering. The `#105` note that *"our existence half is DONE and
+  machine-checked; we owe only uniqueness"* is confirmed and sharpened by R60.7: the existence/uniqueness
+  mirror is **asymmetric**, existence being settled by exhibition and uniqueness provably requiring an
+  analytic ingredient.
+* **8 (direction of history) — stands as graded `C−`.** One internal datum to add: R43 **settled** the
+  continuum question inside the model (`dual(ℤ₂) = ⋃ dual(μ_{2^k})`, so the completion adds no Fourier
+  mode). That is a real result and it is *internal*, so it supports the model's self-consistency and is
+  not evidence about the world — exactly the distinction the grade already encodes.
+
+### R64.5 Argument 9 is where the queue's net effect lands
+
+> **`[REQUIRED, and now much sharper]` Clause 9 says the TOKEN claim *"rests on the empirical rows
+> (flatness, holography, deployment)"*. **Every one of those rows has been audited to zero by this
+> queue:**
+>
+> ```text
+>    flatness    : 0 bits under either reading of q, and the readings exhaust them   (R54.1)
+>    holography  : S = A with 4G ≡ 1 is a units convention, not a saturated bound    (R55.4)
+>    deployment  : not an independent sample (T is a 2-power by design)              (R39.3)
+> ```
+>
+> **So the honest form of clause 9 is stronger than the draft's:** the TYPE claim survives with a
+> corrected claim form (a two-parameter family, unique per instance, conditional on a premise that is
+> an argument), and **the TOKEN claim currently has no empirical support that survives pricing** — not
+> weak support, *audited-to-zero* support. That is not a retreat from the draft's position, which
+> already says the token claim *"still lacks the dynamical bridge"*; it is the same position with the
+> numbers filled in, and it is the sentence a referee would otherwise supply.
+>
+> **The net of this queue on the nine arguments, in one line:** the type theorem got sharper and the
+> token case got emptier, which is the direction an honest audit runs.**
+
+### R64.6 What changed
+
+```text
+   ADDED  [CORRECTION] argument 1's quantifier: SvN's uniqueness is PER-INSTANCE (irreps at
+                  different n differ in dimension), and R60's two free integers make the family
+                  two-parametric — "isomorphic to THIS ONE" → "to a UNIQUE one once its two
+                  integers are fixed"
+   ADDED  [CORRECTION] argument 1 invites a slide between SvN's uniqueness (representation, a
+                  theorem) and harith's (vacuum, open and provably needing an archimedean input);
+                  the disclaimer must live inside the argument's statement, since it will be quoted
+   ADDED  [GRADE]  argument 1 is A-CONDITIONAL WITH THE CONDITIONAL NAMED: the theorem chain is
+                  real, the bridge "verification is possible ⟹ verification via proximity gaps" is
+                  an argument (R47.2)
+   ADDED  [CORRECTION] argument 2's premise is VACUOUS without "losslessly": all 65535 nonempty
+                  states at n = 16 survive every fold; exactly 1 survives all folds losslessly
+   ADDED  WITHDRAW argument 7 entirely: its named weakest premise IS C2, priced at zero bits
+                  (R54.1) and demoted from axiom to instance selection (R60.3), and S = A with
+                  4G ≡ 1 is a units convention (R55.4). It reads a convention plus a definition as
+                  physical input
+   ADDED  [DOWNGRADE] argument 3 C+ → C (the inference from finite RECORDS to a finite WORLD is
+                  invalid; and the pathology count must carry R49's NOT-STATABLE / NOT-APPLICABLE
+                  labels); argument 4 B → B− (R39.3: deployment convergence is not an independent
+                  sample; the forward value is registry C1)
+   ADDED  [SHARPENED] clause 9: every empirical row the TOKEN claim cites audits to zero —
+                  flatness (R54.1), holography (R55.4), deployment (R39.3). The type theorem got
+                  sharper and the token case got emptier
+   STANDS          arguments 5 (with R47.4's soundness correction), 6 (strengthened by R60's G9
+                  work and R60.7's asymmetry), 8 (with R43's internal continuum settlement noted
+                  as internal)
+```
+
+**The finding, in one sentence.** The set's strongest argument survives its stress-test but not its
+wording: **argument 1's uniqueness is per-instance, not absolute** — Stone–von Neumann fixes the
+representation only once the group and central character are fixed, irreps at different `n` are not even
+of the same dimension, and R60 showed two free integers generate the family, so "every faithful finite
+self-verifying representation is isomorphic to *this one*" must become "…to a *unique* one once its two
+integers are fixed" — and the word "uniqueness" must be fenced against the slide into `harith`'s
+*different* uniqueness (representation: a theorem; vacuum: open and provably needing an archimedean
+input); argument 2's premise is **vacuous without the word "losslessly"** (all 65535 nonempty states at
+`n = 16` survive every fold; exactly one survives all of them losslessly); argument 7 should be
+**withdrawn** rather than graded, because its named weakest premise is precisely `C2`, which this queue
+priced at zero bits and demoted from axiom to instance selection, resting on a units convention
+(`S = A`, `4G ≡ 1`) read as a saturated physical bound; arguments 3 and 4 come down a grade each (a
+finite *record* does not imply a finite *world*; deployment convergence is not an independent sample);
+and the net effect lands on clause 9, which must now say something sharper than it does — **the TYPE
+claim is stronger than advertised in form and the TOKEN claim has no empirical row left that survives
+pricing**, flatness, holography and deployment having each been audited to zero earlier in this same
+queue.
