@@ -532,3 +532,90 @@ small (`n ≤ 32`) — asymptotic content rests on the algebra alone; and `lit_s
 (Sinnott/Weber/Baker–Yu) remains unskimmed for prior art (§7(d)'s residual flag —
 publication-grade novelty claims should clear it first). Neither blocks promotion of the
 mathematical statement.
+
+---
+
+## 10. R68 (2026-07-30): the note evaluated AT THE PRIZE CELL for the first time —
+## the mechanism is DOMINATED, §8.3's exponent race is mis-stated, and the sliver
+## turns out to live in §9.2's CONCLUSION
+
+*Filed by the reasoner from task #118 (ROUTES R68). Arithmetic in
+`experiments/r68_heights_and_mahler.py`. Nothing above is retracted; the THM stands
+exactly as §9.2 states it. What follows is its price at the cell the program cares
+about, which no round had computed.*
+
+**(a) The prize cell.** `n = 2^20`, `q = w = 4096`, `t = 520192`, `k = 2t = 1040384`,
+`log₂p = 256`, `φ(n) = 524288`, `γ = w/n = 1/256`, `d₀ = 8192`, `B = n/d₀ = 128`.
+
+```text
+   this note's recursive THM   log2 p > (4/gamma)(1 + 1/2 log2 k)      = 11258.2
+   this note's flat rung 0     log2 p > n(1 + 1/2 log2 k)/ceil(w/2)    =  5629.1
+   NormBound / sepRes (R15)    log2 p > phi(n)(1 + 1/2 log2 t)/(q/2)   =  2686.7
+   the challenge                                                       =    256
+```
+
+**(b) `[DOMINATED]` In the wall's units the mechanism is `11.4944` bits worse than the
+estimate the corpus already knows is dead.** Normalising per *primitive conjugate*
+(`φ(n) = n/2` of them, which is what the `sepRes` ledger uses): cost `21.9887`, budget
+`1.0000`, deficit `20.9887` — against NormBound's `9.4943` at orbit 0 and the binding
+`14.9943` at orbit 11 (R37/R38). Two structural losses, both nameable:
+
+1. **the frequency count.** §1 counts accidental zeros over all `n` frequencies while
+   only `⌈w/2⌉` are known-vanishing — a divisibility-per-conjugate ratio of `γ/2` where
+   `sepRes` gets `γ`, because R15's Galois multiplicity concentrates `q/2` distinct
+   primes on *one* element. Factor 2.
+2. **the `2^{deg h}`.** `|Res(h, X^n−1)| ≤ 2^{deg h}M(h)^n` costs 1 bit per frequency
+   where Parseval/AM–GM costs `½`.
+
+So this note is `NormBound` with a worse constant, not a new instrument. That is not a
+retraction — §8.1's evasion checklist is unaffected and the THM is still the corpus's
+only unconditional large-`p` rigidity statement — but it settles the ranking.
+
+**(c) `[CORRECTION]` §8.3 and §8.5's "the open front is a single number: the exponent
+`2/γ` against the deployed `2..4`" is evaluated at CONSTANT `γ`.** At the prize
+`γ = q/n = 1/256`, so the phase needs
+
+```text
+   p > 16^{1/gamma} n^{2/gamma} = 2^11264 = n^512      vs      the prize's  p = n^12.8
+```
+
+**The race is `512` vs `12.8`, not `2/γ` vs `2..4`** — the framing hid a factor `1/γ`
+that equals `256` at the cell that matters. Any future return to §8.3's "three named
+routes to shrink the exponent" must budget against `512`, and route (ii) (recovering a
+constant fraction of *all* `n_r` frequencies) is exactly the loss priced in (b)(1).
+
+**(d) `[EXACT]` Where the program's one archimedean constant actually lives: §9.2's
+conclusion, not §1's hypothesis.** The `16√π` sliver is `√(2πB)` at `B = 128`
+(`28.3592616145`; the exact rational is `2^129/C(128,64) = 28.4147043591`, R61). Its
+home is this note's own theorem:
+
+```text
+   §9.2:  fibre = C(t+u,t) <= C(B, floor(B/2)) = C(128,64) = 2^124.1714
+   prize target 2^128  ->  margin 2^128/C(128,64) = 14.2074 = 3.8286 bits = sliver/2
+```
+
+**So the note's large-`p` theorem *computes the prize*, and the sliver is its margin** —
+a fourth name for R61's rational (after R12's slack and the degenerate-branch equator
+sum). And the separation is the useful part: **the archimedean constant the program owns
+is the Γ-factor of the COUNT (Stirling, on the conclusion side); the one `harith` needs
+is the Γ-factor of the HEIGHT (Jensen, on the hypothesis side).** §1's archimedean input
+is Landau + Jensen and is `π`-free by inspection — consistent with §8.1's own "no convex
+body". There is no `√(2πB)` in the window mechanism, and there was never going to be.
+
+**(e) `[EXACT]` And the hypothesis side is now known to be attained**, which is the
+finding that matters most for anyone extending §1. With `c = 1_M − 1_{M'}`:
+
+```text
+   mean_{m odd} |c^(m)|^2  =  4t - ||c_fold||_2^2 ,   c_fold(y) = c(y) + c(y + n/2)
+```
+
+exactly. So the Parseval/AM–GM bound is the **equality case** `‖c_fold‖ = 0`, i.e. the
+**antipodal-flip pairs** `M' = M + n/2` — measured `QM/(2√t) = 1.000000` at
+`n = 16..256`, against `0.63–0.73` for generic pairs. Note the tension with §7(c2): the
+*forced* structure is antipodal **symmetry**, while the *estimate's worst case* is
+antipodal **antisymmetry** — the two extremes of the same identity, at opposite ends
+(`‖c_fold‖² = 4t` gives `sepRes = 0`, the degenerate branch; `= 0` gives the bound).
+Adding a Rudin–Shapiro half (`c = (1 − X^{n/2})·D`, `D` flat and Littlewood, which is the
+prize's own density `t/h = 0.99219`) puts an admissible family within **`0.2180` bits** of
+the bound with no decay over `h = 2^4..2^13`. **Any sharpening of §1's archimedean step is
+capped at `0.2180` bits.**

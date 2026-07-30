@@ -15497,3 +15497,368 @@ collapse in R44's genre.*
                                                     wall is pi-free BY PLACEMENT, not by luck
 ```
 
+### R68.1 The height dictionary, and why the equivalence the seed asked for FAILS
+
+**The dictionary, first, because everything is priced in it.** `f = f_D = 1_M − 1_{M'}` has
+coefficients in `{−1,0,1}` with `k = |M Δ M'| = 2t` nonzero; `x = f(ζ_n) ∈ ℤ[ζ_n]`;
+`|N(x)| = |sepRes n f| = ∏_{u ∈ (ℤ/n)^×}|f(ζ^u)|` (`NormBound.natAbs_sepRes_eq_prod_norm`, exact).
+Write
+
+```text
+   lambda(x) := log2|N(x)| / phi(n)   =  log2 of the GEOMETRIC MEAN of |f| over the
+                                        primitive n-th roots  =  the Mahler-measure
+                                        functional at q -> 0
+```
+
+R15's multiplicity gives `p^{q/2} ∣ N(x)`; the product formula (R44.1) turns that into
+`lambda(x) ≥ (q/2)log₂p/φ(n) = 1.0000` bit at the prize (the knife-edge `q·log₂p = n`), and the
+estimate gives `lambda(x) ≤ 1 + ½log₂t = 10.4943`. **So `harith`'s estimate route is exactly a
+demand for an UPPER bound on a Mahler-type height, below a lower bound the hypothesis already
+supplies.**
+
+> **`[EXACT]` **The asked-for equivalence with a Lehmer-type statement FAILS, and the failure is
+> structural, not technical.** The product formula converts `𝔭`-adic divisibility into a **lower**
+> bound on `lambda`; every theorem in the Lehmer family is **also** a lower bound — Lehmer's
+> conjecture (*"either `M(p) = 1` or `M(p) > μ`"*, verbatim), Dobrowolski (*"`log M(P) ≥
+> C(log log D/log D)³`"*, verbatim), Voutier (`C ≥ 1/4`, `D ≥ 2`), Smyth 1971 (non-reciprocal:
+> `M(α) ≥ 1.324717…`, the smallest Pisot number, root of `x³−x−1`), Schinzel–Zassenhaus, and the
+> Bogomolov/Zhang/Amoroso–David small-points family. **Two lower bounds never conflict.** To
+> contradict `p^M ∣ N(x)` one needs `|N(x)| < p^M`, and no lower-bound theorem can ever produce
+> that. **The entire named family is LOGICALLY INERT on `harith`: 0.0000 bits, provably, and not
+> for want of an argument.**
+>
+> A fortiori for the small-points branch: every root of unity in the problem has height **0**, so
+> Bogomolov/Zhang/Amoroso–David are *vacuous* on our points. The only nonzero height in sight is
+> `h(x)` of the **value**, and bounding that from above **is** the estimate route.
+>
+> This promotes `TIGHT.ESTIMATE.WALL.MODE12`'s angle-3 tautology (*"the product formula adds
+> nothing"*) from one mechanism to **a whole class of mathematics**, and it is the height-theoretic
+> twin of R44: R44 said finite-place data cannot force vanishing; R68 says archimedean *lower*-bound
+> data cannot either. **What is required is an upper bound, and upper bounds on heights come only
+> from the algebra — coefficient norms — which §R68.3 prices to exhaustion.**
+
+### R68.2 Angle (b): the dichotomy resolves, and the one non-inert use cannot reach a degree statement
+
+The seed hoped the band constraint might force **non**-reciprocality, letting Smyth's unconditional
+`M ≥ 1.3247…` fire. It does fire — and it still buys nothing, for a reason worth recording because
+it is the only place in the family where a lower bound is *not* inert.
+
+**The non-inert use.** Landau gives `M(f) ≤ ‖f‖₂ = √k` (`= 9.9943` bits at the prize); Mahler
+measure is multiplicative and cyclotomic factors have `M = 1`; so if every non-cyclotomic
+irreducible factor obeys `log₂M ≥ c`, their **number** is `≤ 9.9943/c`:
+
+```text
+   Smyth 1971 (non-reciprocal, UNCONDITIONAL)  c = log2 1.324718 = 0.40569  ->  <=   24.6 factors
+   Lehmer's number (CONJECTURAL)               c = log2 1.176281 = 0.23423  ->  <=   42.7 factors
+   Voutier-Dobrowolski at d = 2^20             c = 0.0024584               ->  <= 4065   factors
+```
+
+> **`[PRICED]` **The dichotomy does not decide the route, because the route dies on the *type* of
+> conclusion, not on the reciprocality branch.** `harith`'s conclusion is a **degree** statement —
+> `(X^n−1)/(X^B−1) ∣ f_D`, degree `n − B = 1048448` at the prize — while everything the Lehmer
+> family can give is a bound on the **count** of non-cyclotomic factors. **Count cannot be converted
+> to degree, and Dobrowolski's bound is precisely why:** it *decays* in the degree
+> (`~(loglog d/log d)³`), which is exactly the license for a single non-cyclotomic factor of degree
+> `~n` with Mahler measure `1 + o(1)`. So even the strongest imaginable input here — Lehmer proved,
+> plus the band forcing non-reciprocality — leaves `f_D` free to be one huge nearly-cyclotomic
+> factor, which is the case `harith` has to exclude. **Bit-gain 0.0000; the branch is decided and
+> the decision is that the branch does not matter.**
+
+### R68.3 The round's sharpest output: the archimedean estimate is ATTAINED, and by an admissible class
+
+Everything above says the archimedean input must be an *upper* bound. The corpus has exactly one,
+and this section proves it cannot be improved.
+
+**An exact identity, verified to `10^{−13}` on twelve random cells at `n = 16..128`:**
+
+```text
+      mean_{m odd} |c^(m)|^2  =  4t - ||c_fold||_2^2 ,     c_fold(y) := c(y) + c(y + n/2)
+```
+
+(Parseval over `ℤ/n` minus the even-row sum, which is the fold's energy.) Its three corners:
+
+```text
+   ||c_fold||^2 = 0   antipodal FLIP  B = A + n/2   ->  mean = 4t   = THE LEDGER'S BOUND
+   ||c_fold||^2 ~ 2t  generic pair                  ->  mean ~ 2t   (0.5000 bits below)
+   ||c_fold||^2 = 4t  antipodal SYMMETRY            ->  mean = 0    (sepRes = 0, degenerate)
+```
+
+> **`[EXACT]` **The Parseval/AM–GM step of `NormBound` is not a lossy inequality — it is an
+> EQUALITY, on the antipodal-flip pairs `B = A + n/2`.** Measured `QM/(2√t)`: **`1.000000` exactly**
+> at `n = 16, 32, 64, 128, 256` for flips, against `0.629–0.733` for random pairs (asymptote
+> `1/√2 = 0.70711`). And the equality class is not exotic — it is **admissible** (disjointness only
+> requires `A ∩ (A+n/2) = ∅`, which the flip construction satisfies by definition), it is
+> **arithmetically distinguished** (every EVEN row of a flip vanishes in char 0, so flips are the
+> natural band-killer candidates, and they are the class the orchestrator's own descent sketch
+> singled out — note §8), and it is **exactly what `harith` must exclude** (a flip is antipodally
+> *anti*symmetric, hence never `μ_{d₀}`-coset-constant unless zero).
+>
+> **Consequence: the 0.5000 bits by which the ledger's `4t` exceeds the generic `2t` are NOT
+> available to any proof, because a proof must cover the flip class.** The bound is generically
+> loose and worst-case exact — the classic shape of a wall that measurement mistakes for slack.
+
+### R68.4 And Jensen is nearly attained too: the whole archimedean class is worth `≤ 0.2180` bits
+
+After §R68.3 only the Jensen step `GM ≤ QM` remains. For a flip pair the whole spectrum is explicit:
+`c = (1 − X^{n/2})·D` with `D ∈ {−1,0,1}^{n/2}`, and `|c^(m)| = 2|D(ζ^m)|` on the odd rows, so
+`GM/QM = GM_odd(|D|)/‖D‖₂`. Take `D` **Rudin–Shapiro** — a Littlewood polynomial, i.e. full support,
+which is the prize's *own* density (`t/h = 520192/524288 = 0.99219`):
+
+```text
+   h = 2^k :      16      32      64     128     256     512    1024    2048    4096    8192
+   GM/QM   : 0.86642 0.89786 0.87420 0.86841 0.83752 0.85292 0.84811 0.85637 0.85883 0.85973
+   random D: 0.79944 0.76833 0.76448 0.76506 0.74974 0.74431 0.74556 0.74698 0.74582 0.74940
+                                                          (e^{-gamma/2} = 0.74931, as it must)
+   exhaustive at n = 16 : MAX GM/QM = 0.92398 (t = 8, full flip) , 0.98560 (t = 6)
+```
+
+> **`[MEASURED, `n ≤ 2^14`]` **The flip × Rudin–Shapiro family is an admissible pair whose
+> archimedean ledger sits only `0.2180` bits below the bound, with no decay in `h`** (Erdélyi,
+> arXiv:1406.2233 Thm 2.1, proves the ratio is bounded below by an absolute constant — verbatim
+> *"`M₀(P_n) ≥ c₁√N`"* — though his explicit `c₁ = e^{−227}` is unusable, so the *value* `0.855` is
+> measured, not proved). Exhaustive search at `n = 16` finds flips within **`0.0209` bits** of the
+> bound.
+>
+> **Therefore the TOTAL PROVABLE SLACK in the entire archimedean-estimate class is `≤ 0.2180`
+> bits** — and this **corrects the corpus in the direction that makes the wall higher.**
+> `TIGHT.ESTIMATE.WALL.MODE12` records *"total slack available from improving EVERY archimedean step
+> is `γ/(2 ln 2) = 0.4164`"*; that number is the **flip × generic** line (it applies `e^{−γ/2}` to
+> the bound `2√t`). The three lines are distinct and all three are now measured:
+>
+> ```text
+>    ledger bound            1 + 1/2 log2 t                    = 10.4943
+>    generic pair            1/2 log2(2t) - gamma/(2 ln 2)      =  9.5780   gap 0.9164
+>    flip x generic (R16)    bound - gamma/(2 ln 2)             = 10.0780   gap 0.4164
+>    flip x Rudin-Shapiro    bound - 0.2180                     = 10.2763   gap 0.2180  <- PROVABLE
+> ```
+>
+> **Mode 12 tightens from "the estimate is tight to 4.2%" to "tight to 2.1%, with an explicit
+> attaining family."** Residual wall after spending every archimedean bit that exists:
+> **`14.7763` at orbit 11**, `9.2763` at orbit 0.
+
+**And the band leaves no footprint in the one channel R16 did not test.** R16's angle 4 measured
+`GM/QM` (killer/random `0.994–1.036`) and `NEG.DEPLETION` refuted Mahler depletion — but both
+**divide by `QM`**, which is precisely the quantity §R68.3 shows carries the 0.5 bits. Measured here
+on the 89 extra-prime witnesses:
+
+```text
+   cell        killer QM/(2 sqrt t)   random    ratio
+   v5_q1_t2         0.86603           0.71565   1.210     <- t = 2, killer value = sqrt3/2 exactly
+   v5_q2_t4         0.86603           0.70985   1.220     <- t = 4, same degenerate corner
+   v6_q1_t2         0.71108           0.70884   1.003
+   v6_q2_t4         0.63807           0.70910   0.900
+   v7_q1_t2         0.71108           0.70176   1.013
+```
+
+> **`[MEASURED]` No depletion in the `QM` channel either; the only deviations are in the `t = 2,4`
+> degenerate corner and they point **upward** — toward the equality case, i.e. *against* the route.
+> With R16 angle 4 and `NEG.DEPLETION`, all three archimedean channels are now tested and all three
+> are null.**
+
+### R68.5 Angle (c): the window mechanism, evaluated at the prize cell for the first time — and dominated
+
+`notes/heights_and_the_window.md` is the corpus's height asset (§9 verdict PROMOTE TO THM). Nobody
+had ever put the prize's numbers into it.
+
+```text
+   gamma = q/n = 1/256 ,  k = 2t = 1040384 ,  log2 p = 256
+   window THM threshold      log2 p > (4/gamma)(1 + 1/2 log2 k)      = 11258.2
+   window flat rung-0        log2 p > n(1 + 1/2 log2 k)/ceil(w/2)    =  5629.1
+   NormBound/sepRes          log2 p > phi(n)(1 + 1/2 log2 t)/(q/2)   =  2686.7
+   the prize                                                          =   256
+```
+
+Per primitive conjugate (the wall's units): the note's ledger is **cost `21.9887`, budget `1.0000`,
+deficit `20.9887`**, against NormBound's `9.4943` at orbit 0 and the binding `14.9943` at orbit 11.
+
+> **`[DOMINATED]` **The window mechanism is `11.4944` bits worse than the estimate the corpus already
+> knows is dead, and `5.9944` bits worse than the binding wall. It needs a prime `4.19×` longer in
+> bits than NormBound needs.** It is not a new instrument: it is the *same* product-formula/Mahler
+> mechanism with two structural losses — **(i)** it counts accidental zeros over all `n` frequencies
+> while only `⌈w/2⌉` are known-vanishing, a divisibility-per-conjugate ratio of `γ/2` where `sepRes`
+> gets `γ` (factor 2, R15's multiplicity is what buys the difference); **(ii)** the `2^{deg h}` in
+> `|Res(h, X^n−1)| ≤ 2^{deg h}M(h)^n` costs 1 bit per frequency where Parseval costs `½`.
+>
+> **CORRECTION to the note (§8.3, §8.5).** *"The open front is a single number: the exponent `2/γ`
+> against the deployed `2..4`"* is evaluated at **constant `γ`**. At the prize `γ = q/n = 1/256`, so
+> the note's phase needs `p > 16^{1/γ}n^{2/γ} = 2^{11264} = n^{512}` while the prize has
+> `p = n^{12.8}`. **The race is `512` vs `12.8`, not `2/γ` vs `4`** — the note's own framing hid a
+> factor `1/γ` that is `256` at the cell that matters. Its theorem is real and its regime is
+> `2^{11258}`-far from the challenge.
+
+### R68.6 A place-2 identity: the cyclotomic part of `sepRes` is worth EXACTLY the whole budget
+
+Verified at `v = 4, 5, 6`: `|Res(Φ_{2^s}, Φ_{2^v})| = 2^{φ(2^s)}` for every `s < v` (`2, 2, 4, 16,
+256, 65536, …`) — the independent re-derivation of §7(b)'s `𝔭`-unit lemma, now with the exponent.
+And
+
+```text
+      sum_{s=0}^{v-1} phi(2^s)  =  phi(2^v)  =  phi(n)          exactly
+```
+
+> **`[EXACT]` `v₂(sepRes) ≤ φ(n)`, with equality iff `X^{n/2} − 1 ∣ f`. Since the budget is
+> `1.0000` bit per conjugate, **factoring the cyclotomic part out of `sepRes` is worth at most
+> `φ(n)/φ(n) = 1.0000 bit — numerically the ENTIRE prize budget**, and for an independent reason
+> (the knife-edge `q·log₂p = n` on one side, a cyclotomic degree sum on the other). The two places
+> of R42's `{2, p, ∞}` carry *equal weight* in `sepRes`.
+>
+> **What is actually collectible is `1/φ(n) = 1.9 × 10^{−6}` bits:** the only unconditional
+> cyclotomic factor is `Φ₁ = X − 1` (from `f_D(1) = |M| − |M'| = 0`), contributing `Res(X−1,Φ_n) =
+> Φ_n(1) = 2`. Every further factor is a fragment of `harith`'s own conclusion, so the remaining
+> `1.0000` bit is **circular, not slack.** Recorded so that no later round re-derives the identity
+> and mistakes it for a gain.
+
+### R68.7 The `16√π` duty: one Γ at three points
+
+**Dig (1) — is the sliver the window mechanism's archimedean volume? NO.** The window/`sepRes`
+archimedean input is Landau + Jensen (Parseval, AM–GM): `π`-free by inspection, and the note's own
+§8.1 records *"no convex body"*. There is no `√(2πB)` anywhere in its hypothesis side. **But the
+sliver IS in that note — on the CONCLUSION side.** Its §9.2 THM gives the large-`p` fibre size
+`C(t+u,t) ≤ C(B,⌊B/2⌋)`, and at the prize `B = n/d₀ = 2^{20}/2^{13} = 128`:
+
+```text
+   C(128,64) = 2^124.1714 ,  target 2^128 ,  margin = 2^128/C(128,64) = 14.2074 = 3.8286 bits
+   sliver = 2^129/C(128,64) = 28.4147043591 = 2 x that margin = sqrt(2 pi B) at B = 128
+                                                              (16 sqrt pi = 28.3592616145)
+```
+
+> **`[EXACT, = R61 restated with a fourth name]` The window note's own large-`p` theorem *computes
+> the prize*, and the sliver is its margin.** So the answer to the dig is a clean separation rather
+> than a coincidence: **the one archimedean constant the program OWNS is the Γ-factor of the COUNT
+> (Stirling, on the conclusion side); the one it NEEDS is the Γ-factor of the HEIGHT (Jensen, on the
+> hypothesis side). They are on opposite sides of the implication, and `harith`'s wall is on the
+> hypothesis side.** Bit-gain 0.0000.
+
+**Dig (2) — a completed counting object whose `∞`-factor is the sliver? Only Stirling, and Stirling
+is not a functional equation.** The completion exists and is exactly
+`2^B = C(B,B/2)·√(πB/2)·(1+O(1/B))` (`3.402824e38` vs `3.396184e38` at `B = 128`).
+
+> **`[KILLED]` An Euler product requires a `p`-INDEXED family of finite factors. R44.3 measured that
+> the census's geometric constants are `p`-INDEPENDENT (`26/26` universality) — which R44 already
+> explained adelically (an archimedean local factor cannot see `p`). **A `p`-independent finite part
+> cannot be an Euler product**, so the "completed object" has exactly two factors, place 2 and place
+> `∞`, which is Stirling's formula and nothing more. 0.0000 bits.
+
+**Dig (3) — where `π` provably enters, and why the wall is `π`-free.** Verbatim from
+arXiv:1406.2233: Borwein–Lockhart proved that for random Littlewood polynomials
+`lim 2^{−(n+1)} Σ_f (M_q(f))^q/n^{q/2} = Γ(1 + q/2)`. So the generic normalisation of the `L_q` norm
+on our coefficient class is `Γ(1+q/2)^{1/q}`:
+
+```text
+   q = 2   :  Gamma(2)^{1/2}   = 1.000000     <- PARSEVAL: the corpus's own step, exact
+   q = 1   :  Gamma(3/2)       = 0.886227 = sqrt(pi)/2
+   q -> 0  :  exp(Gamma'(1)/2) = 0.749306 = e^{-gamma/2}     <- MAHLER: harith's ledger
+```
+
+> **`[EXACT — the duty's answer]` `π` and `γ` are the SAME Γ at DIFFERENT POINTS of one family, and
+> `harith`'s ledger sits at the point where the value is `e^{−γ/2}`.** `sepRes` is a **geometric**
+> mean over the primitive conjugates, i.e. the `q → 0` member; `√π = Γ(1/2)` is the `q = 1` member
+> and the Stirling point of the count. **The wall is `π`-free BY PLACEMENT, not by luck**, and the
+> corpus's recurring `√π` is not a hint that a Gaussian argument is waiting — it is the Γ-factor of
+> a different functional.
+>
+> **And no Gaussian-vs-worst-case refinement can put `√π` to work here**, for a reason §R68.4 makes
+> precise: `Γ(1+q/2)` is an **average** over the Littlewood class, while the wall is a
+> **supremum** — and §R68.4 exhibits the supremum's attaining family (flip × Rudin–Shapiro, within
+> `0.2180` bits). A typical-case constant cannot bound a worst case whose extremiser is explicit.
+>
+> **Three sub-bit constants, now separated for good:**
+>
+> ```text
+>    0.5000  the Parseval/primitive-row factor 2         place-2 arithmetic  (R68.3)
+>    0.4164  gamma/(2 ln 2), the Jensen gap              Gamma at q -> 0     (mode 12)
+>    0.4944  1/2 log2(520192/262128), worst-vs-typical t place-2 arithmetic  (R22.1)
+> ```
+>
+> They are three different numbers with three different origins, and only the middle one is
+> archimedean. R22.1's `0.4944` in particular is **not** the `γ`-constant it sits next to.
+
+### R68.8 What changed
+
+```text
+   ADDED  [EXACT] THE HEIGHT FAMILY IS DIRECTION-WRONG AS A CLASS: the product formula
+                  turns p^M | x into a LOWER bound on the archimedean size, and Lehmer,
+                  Dobrowolski, Voutier, Smyth, Schinzel-Zassenhaus and Bogomolov/Amoroso-
+                  David are ALL lower bounds. Two lower bounds never conflict, so the whole
+                  family is LOGICALLY INERT: 0.0000 bits, provably. harith is therefore NOT
+                  equivalent to any Lehmer-type statement -- its hypothesis and that family
+                  sit on the SAME side of the inequality. (Promotes mode 12's angle-3
+                  tautology from one mechanism to a class; the height twin of R44)
+   ADDED  [EXACT] and small-points theorems are vacuous a fortiori: our points are ROOTS OF
+                  UNITY, height 0. The only nonzero height is h(x) of the VALUE
+   ADDED  [PRICED] angle (b) decided and it does not matter: the one non-inert use (Landau
+                  x multiplicativity x a Lehmer lower bound) bounds the NUMBER of non-
+                  cyclotomic factors (<= 24.6 Smyth, <= 42.7 Lehmer, <= 4065 Voutier-
+                  Dobrowolski), while harith's conclusion is a DEGREE statement (n - B =
+                  1048448). Dobrowolski's decay in d is exactly what forbids count -> degree
+   ADDED  [EXACT — the round's sharpest] mean_{m odd}|c^(m)|^2 = 4t - ||c_fold||^2 EXACTLY,
+                  so NormBound's Parseval/AM-GM step is an EQUALITY on the antipodal-flip
+                  pairs B = A + n/2 (QM/(2 sqrt t) = 1.000000 at n = 16..256) -- an
+                  admissible, arithmetically distinguished class that harith must exclude.
+                  The generic 0.5000 bits are NOT available to a proof
+   ADDED  [MEASURED] flip x Rudin-Shapiro is admissible at the prize's own density and sits
+                  0.2180 bits below the bound with no decay over h = 2^4..2^13 (exhaustive
+                  n=16 max: 0.0209 bits). TOTAL PROVABLE ARCHIMEDEAN SLACK <= 0.2180 bits
+   CORRECTED      TIGHT.ESTIMATE.WALL.MODE12's "0.4164 bits of total slack" is the FLIP x
+                  GENERIC line; the generic-pair gap is 0.9164 and the PROVABLE gap is
+                  <= 0.2180. Mode 12 tightens from "tight to 4.2%" to "tight to 2.1%, with an
+                  explicit attaining family". Residual wall 14.7763 at orbit 11
+   ADDED  [MEASURED] the QM channel, which R16 angle 4 and NEG.DEPLETION both divide out,
+                  is ALSO null on the 89 extra-prime witnesses; its only deviations are the
+                  t = 2,4 corner (killer value exactly sqrt3/2) and they point UPWARD
+   ADDED  [DOMINATED] the window note AT THE PRIZE for the first time: its THM needs
+                  log2 p > 11258.2 vs NormBound's 2686.7 vs the prize's 256; in wall units
+                  deficit 20.9887 -- 11.4944 bits worse than orbit 0 and 5.9944 worse than
+                  the binding wall. Same mechanism, two named losses (all-n frequencies
+                  instead of the band's gamma; 2^{deg h} instead of Parseval's 1/2 bit)
+   CORRECTED      the note's 8.3/8.5 "exponent race 2/gamma vs deployed 2..4" is at CONSTANT
+                  gamma; at the prize gamma = 1/256 so it is n^512 vs n^12.8
+   ADDED  [EXACT] sum_{s<v} phi(2^s) = phi(n), and |Res(Phi_{2^s},Phi_{2^v})| = 2^{phi(2^s)},
+                  so v_2(sepRes) <= phi(n) = EXACTLY 1.0000 bit = the whole prize budget --
+                  but only 1/phi(n) = 1.9e-6 bits is unconditional (Phi_1, from f_D(1) = 0)
+                  and the rest assumes a fragment of harith's conclusion. Circular, not slack
+   ADDED  [EXACT] 16 sqrt(pi) dig (1): the sliver is NOT the window's archimedean volume
+                  (that input is Landau+Jensen, pi-free); it is the margin of the window
+                  note's own CONCLUSION -- C(128,64) = 2^124.1714 under the 2^128 target by
+                  3.8286 bits = sliver/2, a fourth name for R61's rational. The constant we
+                  OWN is the Gamma-factor of the COUNT; the one we NEED is the Gamma-factor
+                  of the HEIGHT; opposite sides of the implication
+   ADDED  [KILLED] dig (2): the only completion is Stirling (2^B = C(B,B/2) sqrt(pi B/2)),
+                  and an Euler product needs p-INDEXED finite factors while R44.3 measured
+                  the census constants p-INDEPENDENT (26/26). No functional equation
+   ADDED  [EXACT] dig (3): ONE GAMMA, THREE POINTS. Borwein-Lockhart (verbatim) gives the
+                  generic L_q normalisation Gamma(1+q/2)^{1/q}: 1 at q=2 (Parseval), sqrt(pi)/2
+                  at q=1, e^{-gamma/2} as q->0. harith's ledger is the q->0 member, so THE
+                  WALL IS PI-FREE BY PLACEMENT. And no Gaussian refinement can help: Gamma is
+                  an AVERAGE, the wall is a SUPREMUM, and R68.4 exhibits the extremiser
+   ADDED          the three sub-bit constants separated: 0.5000 (place-2), 0.4164 (Gamma at
+                  q->0), 0.4944 (R22.1's worst-vs-typical t, place-2) -- not the same number
+   ROUTE SPACE    R44 left two instruments; R68 caps the SIZE-ESTIMATE branch at <= 0.2180
+                  bits against a 14.9943-bit wall and shows the named theorems inert, so what
+                  survives archimedean is only a BAND-AWARE size input -- and all three
+                  measured channels say the band has no archimedean footprint. The live
+                  option is EXACT GLOBAL EVALUATION (SYNTHESIS 14 A1.2)
+   BIT-GAIN       0.0000 on every angle, priced individually
+```
+
+**The finding, in one sentence.** Height theory is the class R44's prohibition and R56.2's redirect
+both point at, and turning it on `harith` produces one structural kill and one tightened wall: the
+kill is that **every theorem in the height family is a *lower* bound on archimedean size, which is
+exactly what the `𝔭`-adic hypothesis already supplies — so the family is logically inert and
+`harith` is not equivalent to any Lehmer-type statement**, the seed's hoped-for equivalence failing
+because both sides live on the same side of the inequality; and the tightening is that
+`NormBound`'s archimedean estimate is **attained** — `mean_{m odd}|ĉ(m)|² = 4t − ‖c_fold‖²` exactly,
+so the Parseval step is an *equality* on the antipodal-flip class `B = A + n/2` (admissible,
+arithmetically distinguished, and precisely what `harith` must exclude), and adding a Rudin–Shapiro
+half brings an explicit admissible family to within `0.2180` bits of the whole bound, which
+**corrects mode 12's recorded slack from `0.4164` downward and leaves a residual wall of `14.7763`
+bits at orbit 11**; meanwhile the corpus's own height asset, priced at the prize cell for the first
+time, turns out to be `11.4944` bits *worse* than the estimate it was hoped to replace (its phase
+begins at `p > 2^{11258}`, and its "exponent race `2/γ` vs `2..4`" is `n^{512}` vs `n^{12.8}` once
+`γ = 1/256` is substituted); and the `16√π` duty resolves into a single sentence — **`π` and `γ` are
+one Γ at two points of the Borwein–Lockhart family, the sliver is the Γ-factor of the *count* and
+the wall wants the Γ-factor of the *height*, so the wall is `π`-free by placement and no
+Gaussian-versus-worst-case refinement is available, because Γ is an average and the wall is a
+supremum whose extremiser is now exhibited.** After R67 retired the symplectic frame and R68 caps
+the archimedean-estimate branch, **R44's two admissible instruments have become one: exact global
+evaluation.**

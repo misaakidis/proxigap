@@ -677,3 +677,68 @@ segment from where the crystal's Lagrangian meets the momentum
 Lagrangian.** Zero bits, but it is the sharpest available picture of what
 the conjecture assumes — and it quantifies why Hudson-type theorems cannot
 be borrowed: their hypothesis is `2^{28}` thicker.
+
+## Status appends (post-R68 — the height/Mahler attack on harith)
+
+**The archimedean branch of R44's route space is now capped, so B4's
+prediction sharpens.** `B4` (above) says every future serious attempt will
+import a norm, a height or a size. R68 adds the price: **the
+size-estimate branch is worth at most `0.2180` bits against a
+`14.9943`-bit wall**, because `NormBound`'s Parseval/AM–GM step is an
+**equality** on the antipodal-flip class `B = A + n/2`
+(`mean_{m odd}|ĉ(m)|² = 4t − ‖c_fold‖²` exactly, and `‖c_fold‖ = 0` for
+flips), and adding a Rudin–Shapiro half brings an explicit **admissible**
+family to within `0.2180` bits of the whole bound. **Revised prediction:
+no proof of `harith` will improve the archimedean estimate by more than
+`0.2180` bits**, and any claimed archimedean input must therefore be
+**band-aware** — it must extract archimedean content from the mod-`p`
+hypothesis rather than from the coefficient class. Test: exhibit a norm
+bound on `{−1,0,1}` coefficient data beating `1 + ½log₂t − 0.2180` at the
+prize; a flip × flat counterexample refutes the claim, not this entry.
+Status: OPEN.
+
+**Mode 12's slack figure is corrected downward (registry-visible because
+the number is quoted in briefs).** `TIGHT.ESTIMATE.WALL.MODE12` records
+`γ/(2 ln 2) = 0.4164` as *"total slack available from improving EVERY
+archimedean step"*. That is the **flip × generic** line. The three
+distinct lines are: generic pair `0.9164`, flip × generic `0.4164`,
+flip × Rudin–Shapiro `≤ 0.2180` — and only the last bounds what a proof
+can gain. **Mode 12 is stronger than recorded: tight to `2.1%`, with an
+explicit attaining family.** Residual wall after spending every
+archimedean bit: **`14.7763` at orbit 11.**
+
+**A negative prediction about the height literature, in R44's genre.**
+Every theorem in the Lehmer family — Lehmer, Dobrowolski, Voutier, Smyth,
+Schinzel–Zassenhaus, Bogomolov/Zhang/Amoroso–David — is a **lower** bound
+on archimedean size, and the `𝔭`-adic hypothesis already forces
+`|N(x)| ≥ p^{q/2}` extremally. Prediction: **no lower-bound height
+theorem, including a proof of Lehmer's conjecture, will ever appear in a
+proof of `harith`**; the required input is an *upper* bound. Test: any
+claimed use must show where the lower bound contradicts the divisibility —
+it cannot, since divisibility implies it. Status: OPEN (and it is a
+prediction about proofs, not about heights).
+
+**The corpus's own height asset is priced, and it is dominated.**
+`notes/heights_and_the_window.md`'s THM needs `log₂p > 11258.2` at the
+prize cell where `NormBound` needs `2686.7` and the challenge supplies
+`256`; in wall units its deficit is `20.9887`, i.e. `11.4944` bits worse
+than the orbit-0 estimate. Its `§8.3` framing (*"the exponent race `2/γ`
+vs the deployed `2..4`"*) is at **constant `γ`**; at the prize
+`γ = q/n = 1/256`, so the race is `n^{512}` vs `n^{12.8}`. Anyone
+returning to that note must carry both numbers.
+
+**`16√π`, placed for good: one Γ at three points.** Borwein–Lockhart's
+`Γ(1+q/2)` is the generic `L_q` normalisation on the Littlewood class:
+`1` at `q = 2` (Parseval — the corpus's own step, exact), `√π/2` at
+`q = 1`, and `e^{−γ/2}` as `q → 0`. **`harith`'s ledger is the `q → 0`
+member**, so its Γ-constant is `e^{−γ/2}` and **the wall is `π`-free by
+placement, not by luck.** The sliver `√(2πB)` (`B = n/d₀ = 128`) is the
+Γ-factor of the **count** — it is the `3.8286`-bit margin by which
+`C(128,64)` sits under `2^{128}`, i.e. of the *conclusion* — while the
+wall wants the Γ-factor of the **height**, i.e. of the *hypothesis*.
+Prediction: **no Gaussian/`√π` refinement will ever move the wall**,
+because `Γ(1+q/2)` is an average over the class and the wall is a
+supremum whose extremiser is exhibited (flip × Rudin–Shapiro). And
+`R22.1`'s `0.4944 = ½log₂(520192/262128)` is **not** the `γ`-constant it
+sits next to: it is place-2 arithmetic. Status: CLOSED as a route,
+recorded so the constant stops being re-investigated.
