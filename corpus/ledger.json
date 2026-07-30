@@ -7006,7 +7006,26 @@
       "status": "DERIV",
       "technique": "Birkhoff-Hopf contraction / Hilbert projective metric / Banach fixed point",
       "track": "domain",
-      "edges": []
+      "edges": [
+        {
+          "to": "STRONG.APPROX.FORBIDS.FINITE.PLACE.ONLY.PROOF",
+          "kind": "identity"
+        },
+        {
+          "to": "SHELL.DESCENT.EXACT.AND.DEFICIT.INVARIANT",
+          "kind": "identity"
+        },
+        {
+          "to": "RATE.FUNCTION.IS.THE.CORRECT.FRAME.BUT.RELOCATES.NOT.ESCAPES",
+          "kind": "equivalence",
+          "under": "R87.4's \"four names for one number\": L < 1 <=> harith <=> I(0) > 0. Both sides are DERIV, not proved; the edge records the round's asserted identification of the contraction constant with the large-deviations rate function, not a theorem."
+        },
+        {
+          "to": "SECOND.MOMENT.ROUTE.IS.CIRCULAR.MODE12.IS.ITS.FIXED.POINT",
+          "kind": "needs",
+          "under": "R87.3's consistency argument: a strictly-positive T (L<1) has a unique ATTRACTING Perron-Frobenius fixed point, and R85 is what establishes that the crystal being attracting = concentration = would disprove harith. R87's \"the crystal must be NEUTRAL\" rests on R85's condensation finding."
+        }
+      ]
     },
     "BAND.EDGE.IS.NOT.THE.PROVEN.BOUNDARY.DAYLIGHT.IS.FACTOR.ONE.PLUS.LOG2N.OVER.TWO.AND.THE.GAMMA.FACTOR.IS.COMPUTABLE.BUT.INERT": {
       "id": "BAND.EDGE.IS.NOT.THE.PROVEN.BOUNDARY.DAYLIGHT.IS.FACTOR.ONE.PLUS.LOG2N.OVER.TWO.AND.THE.GAMMA.FACTOR.IS.COMPUTABLE.BUT.INERT",
@@ -7017,6 +7036,147 @@
       "object": "harith",
       "form_kind": "bound",
       "track": "framing",
+      "edges": [
+        {
+          "to": "BANACH.AT.INFINITY.RELOCATES.L.LESS.THAN.ONE.IS.HARITH.FOLD.SHADOW.NEUTRAL",
+          "kind": "identity"
+        },
+        {
+          "to": "HEIGHT.FAMILY.IS.DIRECTION.WRONG.AND.THE.ESTIMATE.IS.ATTAINED",
+          "kind": "needs",
+          "under": "R88 PART 2(a)'s inertness verdict on the xi completion / gamma factor rests on R68's pricing of the whole archimedean local-factor class at <= 0.2180 bits (attaining family: antipodal-flip x Rudin-Shapiro) against the binding 14.9943-bit wall at orbit 11."
+        }
+      ]
+    },
+    "A1.REPAIRED.LAW.HOLDS.ON.THE.DISCRIMINATING.SLICE.SEVEN.OF.TEN.EXACT.EXCESS.ONLY.AT.Q.ONE": {
+      "id": "A1.REPAIRED.LAW.HOLDS.ON.THE.DISCRIMINATING.SLICE.SEVEN.OF.TEN.EXACT.EXCESS.ONLY.AT.Q.ONE",
+      "statement": "Task #57 (reframed), the A1-REPAIR CENSUS: the repaired law Lambda_max_block = C(B, floor(t/D)) (R71.5's repair of the falsified A1) is CONFIRMED on the slice that actually discriminates it -- fresh cells at t/D >= 2, which the old 26/26 census never touched (every one of its 19 checkpoint cells had t/D = 1 exactly, where the two candidate laws coincide). D = d0(q), B = n/D, j = floor(t/D). RESULT, 10 cells: 7/10 match C(B, floor(t/D)) EXACTLY with zero sporadic excess -- n32_q1_t4 at p = 6113 and p = 6337 (predicted 120, measured 120, j = 2, B = 16); n32_q3_t8 at p = 193 and p = 449 (predicted 28, measured 28, j = 2, B = 8); n64_q1_t4 at p = 25601 and p = 25793 (predicted 496, measured 496); n128_q1_t4 at p = 106753 (predicted 2016, measured 2016). 3/10 show measured Lambda_max slightly ABOVE the repaired prediction and NEVER below -- the falsifier-discipline assertion measured >= predicted held throughout: n32_q1_t8 at p = 115777 (1884 vs 1820) and p = 115873 (1852 vs 1820), both at j = 4; and n128_q1_t4 at p = 107137 (2144 vs 2016). All three excess cells are at q = 1, the weakest possible band constraint, where residual sporadic collisions still ride on top of the block/crystal term even at large primes once t/D grows -- consistent with, not a refutation of, the crystal+sporadic decomposition. 0/10 cells match the old falsified A1 formula C(B-1, floor(t/D)) + 1, as required, since every cell has t/D >= 2, exactly where R71.5 proved the two formulas must differ. SCOPE/METHOD NOTE recorded by the builder: an earlier cell-selection regime bug (q = 1 at small primes gave measured Lambda_max = 408 against a naive prediction of 120) was caught and fixed before finalizing the cell list -- the prime had to be raised until the block term dominated the background.",
+      "status": "MEASURED",
+      "object": "Lambda_max",
+      "home": "experiments/results_a1_repair_census.md",
+      "home_anchor": "A1-repair census — 7/10 exact, 3/10 small excess (never below)",
+      "code": [
+        "experiments/a1_repair_census.py",
+        "experiments/results_a1_repair_census.json"
+      ],
+      "null": "the repaired law C(B, floor(t/D)) as the prediction, with the old falsified A1 formula C(B-1, floor(t/D))+1 as the discriminating alternative; falsifier-discipline assertion measured >= predicted asserted per cell",
+      "scale": "10 fresh cells at t/D >= 2: n in {32, 64, 128}, q in {1, 3}, t in {4, 8}, two primes per cell configuration (p from 193 to 115873)",
+      "technique": "exhaustive block-count census on the t/D >= 2 slice; two-candidate-law discrimination; measured >= predicted falsifier assertion",
+      "track": "domain",
+      "payoff": "the repaired law holds where it is testable (7/10 exact, 0/10 for the old law); the residual is q=1 sporadic excess, never a shortfall",
+      "note": "Banked by the curator from the builder batch (commit 8c3e2b5). Does NOT supersede A1.CEILING.FALSIFIED.CENSUS.DEGENERATE.AT.T.OVER.D.EQUALS.ONE -- it measures the repair that claim proposed, on the slice that claim identified as untested.",
+      "edges": [
+        {
+          "to": "A1.CEILING.FALSIFIED.CENSUS.DEGENERATE.AT.T.OVER.D.EQUALS.ONE",
+          "kind": "measures"
+        }
+      ]
+    },
+    "A4.CONFIRMED.EPSILON.BIAS.DISSOLVES.THE.CRYSTAL.SPIKE.MONOTONELY.AND.PERMANENTLY": {
+      "id": "A4.CONFIRMED.EPSILON.BIAS.DISSOLVES.THE.CRYSTAL.SPIKE.MONOTONELY.AND.PERMANENTLY",
+      "statement": "Task #62, the EPSILON-BIASED CENSUS: registry prediction A4 (epsilon-biased crystal suppression, source R33's falsifiable prediction -- \"interpolating (eps-biased, non-subgroup) domains lose the crystal dichotomy\") is CONFIRMED cleanly and monotonically. This is the theory's designed self-falsifier firing in the CONFIRMING direction: it could have shown a persistent spike surviving to high eps, which would have been a genuine problem for A4; it did not. CELL: n = 32, q = 3, t = 8, p = 449 (D = 4, B = 8, block prediction C(8,2) = 28), domain D_eps = mu_32 with floor(eps*32) points swapped for random elements outside mu_32, 2 seeds per eps. MEASURED (eps -> mean Lambda_max / mean gap_ratio (block-spike sharpness: gap between top and second-largest fibre relative to the mean) / mean fraction of the block prediction): 0.00 -> 28.00 / 17.781 / 1.000; 0.05 -> 21.00 / 10.787 / 0.750; 0.10 -> 12.50 / 4.689 / 0.446; 0.20 -> 6.00 / 0.000 / 0.214; 0.35 -> 5.00 / 0.000 / 0.179; 0.50 -> 5.00 / 0.000 / 0.179; 0.75 -> 5.00 / 0.000 / 0.179; 1.00 -> 5.00 / 0.000 / 0.179. TWO REFINEMENTS BEYOND THE REGISTERED PREDICTION. (i) The dissolution does NOT need eps -> 1 (fully random): the spike sharpness reaches EXACTLY 0 by eps = 0.20 and STAYS at exactly 0 all the way to eps = 1.0 -- the crystal dichotomy dissolves and never returns, so roughly eps = 0.2-0.35 is already sufficient at this scale. (ii) Lambda_max FLOORS at 5 (the gas baseline) rather than continuing to shrink, so the suppression is of the crystal/block term specifically, not of the fibre count as a whole. SCOPE: one cell, 2 seeds per eps; no scaling in n, q or B was tested.",
+      "status": "MEASURED",
+      "object": "crystal",
+      "home": "experiments/results_epsilon_biased_census.md",
+      "home_anchor": "the ε-biased census — A4 CONFIRMED, cleanly and monotonically",
+      "code": [
+        "experiments/epsilon_biased_census.py",
+        "experiments/results_epsilon_biased_census.json"
+      ],
+      "null": "the eps = 0 (pure subgroup) block prediction C(B, j) = C(8,2) = 28 at the top, and the gas baseline at the bottom; the observable is the block-spike sharpness gap_ratio, which is 0 exactly when no spike exists",
+      "scale": "1 cell (n=32, q=3, t=8, p=449), 8 values of eps in [0, 1], 2 seeds per eps",
+      "technique": "domain deformation off the subgroup by an eps-fraction of swapped points; spike-sharpness (gap_ratio) observable against the block prediction",
+      "track": "domain",
+      "payoff": "A4 CONFIRMED; the designed self-falsifier fires in the confirming direction; dissolution complete by eps = 0.20 and permanent, Lambda_max floors at the gas baseline",
+      "note": "Banked by the curator from the builder batch (commit 387740f). PREDICTIONS.md A4 still reads \"Status: OPEN — the theory's designed self-falsifier\"; that status line now has a confirming measurement and should be updated by whoever owns PREDICTIONS.md.",
+      "edges": [
+        {
+          "to": "CODE.CRYSTAL.GENERAL.DEFINITION",
+          "kind": "measures"
+        }
+      ]
+    },
+    "OVERLAP.ULTRAMETRICITY.EXCESS.MEASURED.GROWS.WITH.B.TWO.THIRDS.ALPHABET.ARTIFACT.PENDING": {
+      "id": "OVERLAP.ULTRAMETRICITY.EXCESS.MEASURED.GROWS.WITH.B.TWO.THIRDS.ALPHABET.ARTIFACT.PENDING",
+      "statement": "MEASUREMENT ONLY, INTERPRETATION PENDING ADJUDICATION (R90). The overlap-ultrametricity test (DEEP.md, \"How do we know the crystal is ultrametric?\", Layer 3) measured the isoceles/strong-triangle fraction of pairwise overlaps among fibre members of the j=2 block-pair family (symmetric difference on B-bit block-indicator strings, i.e. the Johnson scheme J(B,2)) against a generic random-cloud null. Layer 3 predicted NO excess (the block-pair family being an ordinary Hamming cube). THE MEASURED NUMBERS (B, j, L = number of members, n_triples, fibre isoceles fraction, null mean, null range): (4, 2, 6, 20, 0.400, 0.4083, [0.10, 1.00]) within null range; (8, 2, 28, 3276, 0.7436, 0.2995, [0.2671, 0.3367]); (16, 2, 120, 280840, 0.9222, 0.2111, [0.2033, 0.2225]); (32, 2, 496, 20214480, 0.9787, 0.1490, [0.1482, 0.1501]). The fibre fraction rises 0.40 -> 0.74 -> 0.92 -> 0.98 as B = 4 -> 8 -> 16 -> 32 while the unrestricted null falls 0.41 -> 0.30 -> 0.21 -> 0.15, so the excess over the null GROWS monotonically with B. THE CONTROL, run directly rather than merely noted: at B = 8, randomly permuting the SAME 2-valued distance alphabet ({2,4}, forced by fixed weight j = 2) across the same pairs gives 0.671 against the unrestricted null 0.2995 and the actual Johnson-scheme value 0.7436 -- so roughly TWO-THIRDS of the excess over the unrestricted null is a mechanical consequence of the small fixed-weight distance alphabet, and a residual (0.7436 vs 0.6710) survives the alphabet control at B = 8. FEASIBILITY MISS, recorded honestly by the builder: the B = 16, j = 4 cell (C(16,4) = 1820 members, ~1.03 billion triples) was attempted, hung past 180s, and was removed from the cell list before the final run rather than silently dropped. NO INTERPRETATION IS BANKED HERE. Whether the residual reflects genuine hierarchical (RSB-type) structure or is a further artifact of the Johnson scheme's vertex-transitive adjacency is NOT adjudicated by this measurement; the artifact's own recommendation is to test j > 2 at a feasible scale and compare against the Johnson scheme's known eigenvalue structure before drawing any stronger conclusion. Everything above the alphabet control at a single value of B and a single value of j is one data point.",
+      "status": "MEASURED",
+      "object": "crystal",
+      "home": "experiments/results_overlap_ultrametricity_test.md",
+      "home_anchor": "Overlap-ultrametricity test — a real, growing excess (not the expected null)",
+      "code": [
+        "experiments/overlap_ultrametricity_test.py",
+        "experiments/results_overlap_ultrametricity_test.json"
+      ],
+      "null": "two nulls, and the second is the one that matters: (1) a generic random-cloud null over unrestricted cube points (means 0.4083, 0.2995, 0.2111, 0.1490 at B = 4, 8, 16, 32, with ranges); (2) at B = 8 only, a fixed-weight-alphabet control that randomly permutes the same 2-valued distance alphabet {2,4} across the same pairs, giving 0.671 -- this control absorbs about two-thirds of the excess over null (1)",
+      "scale": "4 cells at j = 2 only, B in {4, 8, 16, 32}; alphabet control at B = 8 only; B = 16 j = 4 attempted and excluded as infeasible",
+      "technique": "isoceles/strong-triangle fraction on fibre-member pairwise overlaps against a random-cloud null, plus a same-alphabet permutation control",
+      "track": "domain",
+      "volatility": 0,
+      "payoff": "MEASUREMENT ONLY, PENDING R90 ADJUDICATION. DEEP.md Layer 3 predicted no excess; a growing excess was measured, ~2/3 of it shown to be a fixed-weight-alphabet artifact with a residual surviving the control at B = 8. What the residual means is not banked.",
+      "note": "STATUS: pending-adjudication (R90 will rule). Banked by the curator from the builder batch (commit 3469fc5) as a MEASUREMENT ONLY, per explicit instruction not to bank the interpretation. Do NOT cite this claim as evidence for or against hierarchical/RSB structure in the crystal until R90 rules; cite it only for the numbers and the alphabet control. Deliberately carries no proof-tree edges for the same reason.",
+      "edges": []
+    },
+    "R38.6.FALSIFIER.KSTAR.EQUALS.ONE.EIGHT.OF.NINE.AND.THE.ZERO.SPORADIC.PATTERN.DOES.NOT.EXTEND.PAST.ONE.BLOCK": {
+      "id": "R38.6.FALSIFIER.KSTAR.EQUALS.ONE.EIGHT.OF.NINE.AND.THE.ZERO.SPORADIC.PATTERN.DOES.NOT.EXTEND.PAST.ONE.BLOCK",
+      "statement": "R38.6's descended-category falsifier, run at the K = 1 checkpoint only. SCOPE FIRST, because it bounds everything below: the full K > 1 curve K*(n', q', p) that R38.6 actually specified (via LLL on the (q'+1)-row constraint lattice) is NOT IMPLEMENTED -- no LLL library was available and a from-scratch implementation was out of scope for this pass. Only K = 1 was tested, anywhere. K = 1 reduces EXACTLY to this session's established PTE-pair census, because c = 1_A - 1_B for disjoint A, B is precisely a norm-infinity-1, zero-sum integer vector and the syndrome condition is exactly sigma(A) = sigma(B). 9 of 12 planned cells completed; the three n = 128 cells (n128_q1_p106753 partial with t = 2 done and t = 4 in flight, n128_q2_p769 and n128_q3_p769 not started) were lost to a container restart mid-run and not re-attempted. RESULT: 8/9 completed cells have K* = 1, i.e. a sporadic (non-D'-periodic) pair exists -- n16_q1_p97, n16_q2_p97, n32_q1_p6113, n32_q2_p449, n32_q3_p449, n64_q1_p641-family (n64_q1_p25601), n64_q2_p641, n64_q3_p641. ONLY n16_q3_p97 shows K* > 1 within its tested range t in {4, 8, 12}: no sporadic pair found at any of them. THE REFINEMENT, new information not previously isolated: n16_q3 and n32_q3 are BOTH the q = D-1 (Newton-forced) boundary case at their respective D (D = 4 for both), and they DISAGREE. n16_q3 stays K* > 1 through t = 12. n32_q3 is CLEAN at t = 4 (t = D, a single block: zero sporadic pairs) but finds K* = 1 at t = 8 (t = 2D, a union of two blocks: 85152 sporadic pairs; explicit witness A = {0,1,2,3,4,5,8,30}, B = {6,11,14,17,19,25,26,27}). So THE EXACT-ZERO-SPORADICS PROPERTY AT q = D-1 HOLDS CLEANLY AT t = D BUT DOES NOT AUTOMATICALLY PERSIST AT t = 2D, in the same q = D-1 regime. A design flaw was caught and fixed mid-run: the original script kept sweeping t after K* = 1 was already established for a cell, risking unbounded runtime as sporadic-pair counts explode with t at weak q; fixed to stop at the first hit, with no information lost. WHAT THIS DOES AND DOES NOT DECIDE: R38.6's decision table assigned outcomes to the full K* curve, and this pass supplies only its K = 1 row; the genuinely informative checkpoint R38.6 asked for is the K > 1 curve at the cells where K* > 1 was found (n16_q3, plus the untested n = 128 cells), which remains unrun. Consistent with R38.6's own pricing, the outcome cannot move the 14.9943-bit wall; its value is diagnostic.",
+      "status": "MEASURED",
+      "object": "RigidPair",
+      "home": "experiments/results_r38_descended_falsifier.md",
+      "home_anchor": "R38.6 descended-category falsifier — K=1 only",
+      "code": [
+        "experiments/r38_descended_falsifier.py",
+        "experiments/results_r38_descended_falsifier.json"
+      ],
+      "null": "R38.6's own pre-registered decision table over the K* curve; at K = 1 the comparison population is the session's established PTE-pair census, to which the K = 1 case reduces exactly (c = 1_A - 1_B). Exact integer arithmetic, no floats in the test.",
+      "scale": "9 of 12 planned cells completed: n in {16, 32, 64} x q in {1, 2, 3}, one prime per cell, t swept to a per-cell feasibility cap; K = 1 only; 3 n = 128 cells lost to a container restart",
+      "technique": "descended-category refutation search at the norm-infinity = 1 corner (exhaustive PTE-pair enumeration); the LLL-based K > 1 lattice sweep R38.6 specified was NOT implemented",
+      "track": "domain",
+      "payoff": "the K = 1 row of R38.6's falsifier table; and the refinement that exact-zero-sporadics at q = D-1 holds at t = D but does not automatically extend to t = 2D (n32_q3: 0 pairs at t = 4, 85152 at t = 8)",
+      "note": "Banked by the curator from the builder batch (commit 387740f). FLAG for the reasoner: R38.6's spec text in ROUTES.md says \"K* = 1 for all cells implies char-p rigidity fails already for set pairs at small scale (would refute harith's small-n analogue outright -- the strongest possible outcome, and the census says expect otherwise)\". The measurement gives K* = 1 in 8/9 cells, but the artifact argues this is NOT the refutation the spec anticipated, because K = 1 reduces exactly to the already-censused PTE-pair case where sporadics are known to exist broadly at weak/moderate q. That tension between the spec's decision table and the reduction is an adjudication call, not a curation call, and is left unresolved here.",
+      "edges": [
+        {
+          "to": "SHELL.DESCENT.EXACT.AND.DEFICIT.INVARIANT",
+          "kind": "measures"
+        }
+      ]
+    },
+    "NEG.CRITICAL.STRIP": {
+      "id": "NEG.CRITICAL.STRIP",
+      "statement": "Proposed at R88 as a zeta seed: the proximity-gap backoff axis has the shape of the critical strip -- proven at the edges, open inside -- so the RH partial-progress toolkit (density theorems, percentage-of-zeros-on-the-line results) transports to the backoff parameter g, and \"harith is to our band what RH is to the strip\".",
+      "status": "REFUTED",
+      "object": "harith",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "PART 2(b)(c)(d)",
+      "technique": "critical-strip analogy (boundary-proven / interior-open) / transporting RH partial-progress results to the backoff axis",
+      "track": "domain",
+      "why_closed": "VOCAB, killed on contact at R88.4(b) by two independent breaks. (1) THE MISSING INVOLUTION. The classical strip carries an involution s &lt;-&gt; 1-s whose FIXED LINE Re(s) = 1/2 is the target, and the two proven edges Re in {0,1} are exchanged by it. Our backoff axis has no involution -- there is no map g -&gt; ? swapping Johnson and capacity -- and our target g -&gt; 0 is an ENDPOINT, not a fixed point of anything. Proven-at-both-edges/open-at-the-symmetric-centre is a different shape from proven-at-one-end/open-toward-the-other. (2) DIFFERENT VARIABLES. Conrey's &gt;40% is partial IN THE TARGET (a density of zeros on the line); gamma_* is partial IN THE PARAMETER (a proved sub-interval of backoffs). One is a density theorem about the object, the other a coverage theorem about the family; not the same kind of encroachment. What is left is \"proven at the edge, open inside\", which R74/R80 already identified as the GENERIC shape of a hard problem, so matching it carries almost no information. The slogan \"harith is to our band what RH is to the strip\" is an R81-type PUN: the words band and strip carry the transport. Full adjudication in BAND.EDGE.IS.NOT.THE.PROVEN.BOUNDARY.DAYLIGHT.IS.FACTOR.ONE.PLUS.LOG2N.OVER.TWO.AND.THE.GAMMA.FACTOR.IS.COMPUTABLE.BUT.INERT.",
+      "note": "Negative-ledger entry minted by the curator so R88's kill is keyed by technique and hit by the next literature search. The surviving zeta item is the xi completion / gamma factor, which is CONTENT but inert (archimedean LOCAL FACTOR, priced at R68 at &lt;= 0.2180 bits) -- see the R88 claim.",
+      "edges": []
+    },
+    "NEG.EULER.PRODUCT.DIVERGENCE": {
+      "id": "NEG.EULER.PRODUCT.DIVERGENCE",
+      "statement": "Proposed at R88 as a zeta seed: the Euler product's divergence inside the critical strip is the model for our situation -- \"the local factorisation fails exactly where the interesting behaviour lives\" -- so the mechanism by which local (per-prime) data stops determining the global object transports from zeta to our product formula.",
+      "status": "REFUTED",
+      "object": "harith",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "PART 2(b)(c)(d)",
+      "technique": "Euler product / divergence-in-the-strip as a model for local-data failure",
+      "track": "domain",
+      "why_closed": "VOCAB, already killed at R68 dig (2) on p-INDEPENDENCE of the census's geometric constants (26/26 MEASURED -- an Euler product needs p-INDEXED finite factors), and R88.4(c) supplies a cleaner kill: OUR PRODUCT FORMULA IS FINITE AND EXACT EVERYWHERE. prod_v |x|_v = 1 runs over the finitely many places dividing N(x) and converges at every point of every parameter, so there is NO half-plane of convergence and therefore NO region of divergence to rhyme with. The shared slogan names two disjoint mechanisms: ours is a THEOREM that finite-place data is extremal and insufficient (R44, strong approximation, Q(zeta_n) dense in the finite adeles); theirs is a CONVERGENCE FAILURE of an infinite product. Sourcing flag carried from the scanner: strip-divergence is an INFERENCE from \"both sides converge for Re(s) &gt; 1\", not a quotable sentence, so the seed's own statement is one step weaker than advertised. Nothing new banked. Full adjudication in BAND.EDGE.IS.NOT.THE.PROVEN.BOUNDARY.DAYLIGHT.IS.FACTOR.ONE.PLUS.LOG2N.OVER.TWO.AND.THE.GAMMA.FACTOR.IS.COMPUTABLE.BUT.INERT.",
+      "note": "Negative-ledger entry minted by the curator so R88's kill is keyed by technique. What our object has instead of an Euler product is the PRODUCT FORMULA prod_v |x|_v = 1 (R44's single cross-place relation), which is the correct local analogue here; there is no completed L-function to build.",
+      "edges": []
+    },
+    "NEG.VORONIN": {
+      "id": "NEG.VORONIN",
+      "statement": "Proposed at R88 as a zeta seed: Voronin universality (zeta approximates every zero-free holomorphic function on compacta in 1/2 &lt; Re(s) &lt; 1), together with the hypertranscendence angle (zeta satisfies no differential-difference equation), is the model for the difficulty in the interior of our band, and transports as a technique.",
+      "status": "REFUTED",
+      "object": "harith",
+      "home": "Proxigap/Domain/ROUTES.md",
+      "home_anchor": "PART 2(b)(c)(d)",
+      "technique": "Voronin universality / hypertranscendence of zeta",
+      "track": "domain",
+      "why_closed": "VOCAB, killed at R88.4(d) by three independent disanalogies, each fatal on its own. KILL 1, DECIDABILITY AND CARDINALITY: harith is a single assertion about one fixed finite object, hence decidable, hence a true Sigma_1 sentence provable in Q (R39.5); RH is a statement about infinitely many zeros with no such status, so any transport of \"open in the interior\" that ignores this reproduces the error R80 already corrected. KILL 2, THE RIGIDITY DIRECTION IS INVERTED: universality is MAXIMAL NON-RIGIDITY, while harith is a RIGIDITY statement (every same-fibre pair is block-reachable, R83) -- an analogue of universality for our band would exhibit band-constrained configurations approximating everything, which is what a COUNTEREXAMPLE to harith looks like. The seed points the wrong way, in R85's genre. KILL 3, HYPERTRANSCENDENCE INVERTS TOO: read honestly the seed is \"zeta satisfies no algebraic recursion\", but OUR object satisfies one -- R10's exact fold recursion, N_{v+1} = positive quadratic convolution of N_v via Rigidity.twist -- and R38 measured its self-similarity at EXACTLY ZERO bits. Part of zeta's difficulty is having no recursion; our difficulty survives DESPITE having one. KEEPER, DIAGNOSTIC ONLY, NOT A TECHNIQUE: the ineffectivity rhyme -- Voronin 1975 ineffective, Garunkstis 2003 effective with t &lt;= exp(exp(10/eps^13)), against R39.5's decidable-but-~2^1048519.5-line brute witness (R31.2): same phenomenon class (existence certified without construction, certificate unusable), different mechanism (Bohr almost-periodicity/rearrangement vs finite search-space size). Full adjudication in BAND.EDGE.IS.NOT.THE.PROVEN.BOUNDARY.DAYLIGHT.IS.FACTOR.ONE.PLUS.LOG2N.OVER.TWO.AND.THE.GAMMA.FACTOR.IS.COMPUTABLE.BUT.INERT.",
+      "note": "Negative-ledger entry minted by the curator so R88's kill is keyed by technique. The diagnostic ineffectivity rhyme is recorded in why_closed deliberately: it is the one piece worth not re-deriving, and it is explicitly not a transportable technique.",
       "edges": []
     }
   }
