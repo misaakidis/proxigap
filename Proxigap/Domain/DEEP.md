@@ -5059,3 +5059,56 @@ and the pseudorandom face (place ∞) are one object seen from the two
 places, and the one exploitable correlation between them is exactly
 the product formula — which is why every attack that found anything
 (R68, R69, R73) found it there, and why nothing else exists to find.
+
+---
+
+## The four halves: the one-cause candidate — and ultrametricity × complexity (2026-07-30, orchestrator; R76 queued with the derivation to verify)
+
+**The four-halves candidate cause, derived (R76 to verify each step):
+THE HALF IS d0 = 2q.** The chain condition's capacity identity
+d0(q) = 2q (equality exactly at 2-powers — banked) makes q/D = 1/2
+EXACTLY, and the four halves reduce to this one ratio in four
+normalizations:
+1. The l = 12 half-occupancy: g_l = q/2^{l+1} at l = 12 is q/D = 1/2
+   — LITERALLY the ratio, no reduction needed.
+2. The 63.5: t = n/2 − q exactly (520192 = 524288 − 4096 ✓), so
+   t/D = n/(2D) − q/D = 64 − 1/2. The .5 in 63.5 IS q/D.
+3. R34's half-blocks / radicals tight by 1: banked alongside
+   "d0 = 2q iff q is a 2-power, prize at equality" — the same
+   identity's additive face (to verify: the deficit-1 is the
+   equality case's slack).
+4. The radical deficit exactly 1: candidate = the additive version
+   of the same equality (verify).
+If all four reduce: ONE identity (Singleton/capacity equality at the
+chain condition) explains every "half" in the corpus — and the prize
+sits AT the equality, which is why its census cell has t/D = 63.5,
+why the pure branch is empty there (D ∤ t — the spine audit's
+protection!), and why the deepest shell rounds up. The half-family
+would then be the capacity equality seen four ways — and notably
+SEPARATE from the OTHER half (rate k/n = 1/2, self-duality): R76
+must adjudicate whether the two halves (Singleton-half and
+self-dual-half) are independent criticality markers or secretly one.
+
+**Ultrametricity × complexity — the connection, stated.** Three
+levels, each grounded:
+1. TRACTABILITY IS TREE-RESPECT. The anchored branch is closed-form
+   countable because cosets are ultrametric balls — counting over a
+   tree is polynomial; the gas is what breaks the tree, and it is
+   structureless (R74's split). The complexity boundary inside the
+   model IS the ultrametricity boundary. All of computing's
+   O(n log n) magic — divide-and-conquer, FFT, mergesort — is
+   chain-condition recursion: the invoice's complexity-theory face.
+2. HARDNESS IS THE OTHER PLACE. Ultrametric questions about the
+   objects (valuations, syndromes, anchored counts) are shallow-
+   circuit easy; the archimedean questions about the SAME objects
+   (sizes, maxima, absence in the collar) are enumeration-hard; and
+   harith is an archimedean question about ultrametric objects —
+   its complexity-theoretic home is the INTERFACE between places.
+3. THE BARRIER IS THE INDEPENDENCE. R74's natural-proofs separation
+   and the place-independence answer are one statement: easy
+   properties (computable from the tree side) are provably blind to
+   the archimedean side, BECAUSE the places are independent — with
+   the product formula as the single connecting equation against
+   R73's measured 2^18 group deficiency. Complexity in the crystal
+   = the cost of translating between its two places, and the model
+   prices that cost exactly: one equation per 2^18 of gap.
