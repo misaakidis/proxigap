@@ -6550,3 +6550,63 @@ p ∤ n (our p ≡ 1 mod n), state it.
 idempotent variety is empty" — and the invented instrument is an
 equivariant Nullstellensatz certificate descended down the fold tower,
 whose feasibility is measured by the one number we have never computed.
+
+---
+
+## The mean-ification tower: pointwise → mean for the code crystal (2026-07-30)
+
+*Orchestrator synthesis, user-asked ("what is the pointwise → mean
+transformation, what causes the diffraction, the formula, the manifest,
+the functoriality"). Assembled from banked THMs; the one new object
+(homometric sets) sent to scan; adjudication folded into R103.*
+
+**1. THE TRANSFORMATION IS A TOWER of three averagings, each over a
+group; each banked no-go is the nontriviality of one stage's fibre:**
+
+  stage 0→1: c ↦ ĉ            unitary, loses nothing
+  stage 1→2: ĉ ↦ |ĉ|² = D_c   averages the PHASE TORUS; keeps the
+             difference multiset; fibre = HOMOMETRIC sets
+  stage 2→3: D_c ↦ P_c(l)     averages GALOIS orbits; keeps the shell
+             profile; fibre = R92's factor-49 witnesses [THM]
+  stage 3→4: instance ↦ E[N]  averages the ENSEMBLE; fibre = the
+             R85 instance/ensemble gap
+
+Leray's "in mean value, not pointwise" (the NS source's own words) is
+stage 3→4 in fluid clothing. harith = injectivity-at-the-crystal of
+the COMPOSITE: no configuration below 2^256 shares the crystal's whole
+mean-tower data without being the crystal.
+
+**2. THE CAUSE OF DIFFRACTION: all-or-nothing subgroup interference.**
+Σ_{h∈H} χ(h) = |H| or 0 (machine-checked, subgroup_char_sum) —
+constructive exactly on the annihilator (Bragg), destructive everywhere
+else (the dark band). The contrast IS the group structure.
+
+**3. THE FORMULA: D_c = DFT(c ⋆ c̄)** — intensity = transform of the
+AUTOCORRELATION (Patterson function / Wiener–Khinchin). The mean sees
+only the difference multiset, never the set. Two sets with equal
+autocorrelation = HOMOMETRIC (Patterson, 1940s) — crystallography's
+name for the impostor question one level down; their uniqueness
+literature is the classical study of our stage-1→2 fibre.
+
+**4. THE MANIFEST** is the table in (1), plus the position statement:
+every SOLVED corpus quantity lives downstream of ≥1 averaging
+(consistent with the place-selection law R89); the OPEN quantity is
+the composite's injectivity at one point.
+
+**5. FUNCTORIALITY (partly machine-checked already):** the Bragg
+factorization is pure CommRing algebra (#158's finding — no domain
+hypothesis), so the diffraction formula is natural in the coefficient
+ring (base change free), in G (any finite abelian — G = (ℤ/n)^d gives
+genuine d-dimensional crystallography with the same theorems), and in
+H (the subgroup lattice). The tower is a sequence of quotient functors
+— pushforwards to orbit categories under the phase torus, Galois, and
+wreath actions — so it transports to every (G,R,H) instance: defined
+by the acting groups, not the constants.
+
+**Kill-risks flagged for R103:** (a) homometry literature = VOCAB or
+CONTENT — their uniqueness theorems (when does the Patterson function
+determine the set?) may price our stage-1→2 fibre with real theorems,
+or may concern generic sets where our structured case differs; fetch
+first. (b) "injectivity of the composite" must not be over-read: the
+stages' fibres COMPOSE, and harith concerns the total fibre at one
+point, not stage-wise injectivity anywhere.
