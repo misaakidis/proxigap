@@ -5219,3 +5219,93 @@ primitives; it gives EXACT SOUNDNESS ACCOUNTING and a NAMED ASSUMPTION
 for the primitives the world already deploys — which is precisely what
 the audit/assurance layer of cybersecurity lacks and cannot get from
 the heuristics currently in use.
+
+---
+
+## Brainstorm: what did we miss? (2026-07-30, orchestrator sweep; ranked, each with a first move)
+
+Distinct from the dropped-thread inventory (things hinted-then-buried).
+These are things NEVER RAISED — genuine blind spots.
+
+**MATHEMATICAL (harith-relevant):**
+
+M1. **The polynomial-threshold forcing argument itself — as an OBJECT
+to construct, not await.** R77 named exactly what's missing: a forcing
+argument whose threshold is polynomial in n. We have never tried to
+BUILD one directly (only tested whether existing mechanisms reach it).
+The matched-γ sweep (#133) decides if it exists at the prize; if yes,
+constructing it IS the prize. First move: after #133, a dedicated
+"design the polynomial forcing argument" round — the wreath-FFT
+technique from the ultrametric scan is an unexplored tool for exactly
+this (chain recursion at polynomial cost).
+
+M2. **We never studied sepRes as a FUNCTION on the whole configuration
+space — only at extremal points.** Every attack evaluated sepRes at
+the crystal, the killers, the extremizer. Its LEVEL SETS, critical
+points, Morse structure over configuration space are unmapped. The
+collar-emptiness question is a statement about a level set of |sepRes|;
+Morse theory / the topology of sublevel sets is a standard tool we
+have not aimed at it. First move: compute the |sepRes| sublevel-set
+Betti numbers at small n.
+
+M3. **The two-replica identity was USED (R14, Page curve) but never
+pushed to k replicas as a GENERATING FUNCTION.** R50's multi-instanton
+test is the physics face; the math face — does the k-replica resultant
+have a closed generating function whose radius of convergence IS the
+threshold — was never asked. First move: fold into the #128 multi-
+instanton item.
+
+**STRUCTURAL (never asked):**
+
+M4. **We never asked what happens at p NOT ≡ 1 mod n — the
+inadmissible primes.** The whole program lives at split primes. The
+INERT/ramified primes (where μ_n does not embed) are a different
+geometry entirely, and the contrast might isolate what admissibility
+actually buys. First move: a small census at inert p (the crystal
+lives in an extension field — does the law survive?).
+
+M5. **The dual code / the annihilator side.** We have R∩H^⊥ (the
+admissibility condition) but never developed the crystal of the DUAL
+code as an object with its own census. MacWilliams ties them; the
+dual's gas might be the primal's crystal. First move: run the census
+on the dual and overlay.
+
+M6. **Non-prime-power CHAIN generalizations.** R33 has (G,R,H) general
+but every computation is cyclic 2-power. The chain condition holds for
+any prime power AND for products with coprime-order... no: the chain
+needs a single prime. But μ_{p^k} for ODD p is an untested chain — does
+the odd-prime crystal have the fermion (R72 said v even → fermion; what
+is the odd-p analogue)? First move: an odd-p-power census.
+
+**APPLICATIONS/PHYSICS (never raised):**
+
+M7. **Error-correction DECODING as the fold run backwards.** The fold
+is the encoder direction; its adjoint (the co-isometry) is a decoder.
+We have the exact-height filtration but never wrote the crystal's
+native decoding ALGORITHM and compared it to Berlekamp-Massey / FRI
+folding. First move: is FRI folding literally our fold adjoint? (likely
+yes — would make FRI a theorem, not a heuristic).
+
+M8. **Biology / genetic code.** The genetic code is a map from 64
+codons (4^3, a 2-power-adjacent chain: 4 = 2^2) to 20 amino acids —
+a degeneracy/fibre structure over a chain domain. Wildly speculative,
+never raised, tagged VOCAB-until-contact. First move: is the codon
+degeneracy an anchored-fibre pattern? (probably not — but unchecked).
+
+M9. **The crystal as a NEURAL/associative memory.** Hopfield nets store
+patterns as energy minima; our crystal is exactly the minimum set of an
+energy with the vacuum theorem. Ultrametric memory (Parisi) is a known
+model. Never connected. First move: is the crystal a content-
+addressable memory with capacity = Λ_max?
+
+**META (the sharpest miss):**
+
+M10. **We never asked whether harith is INDEPENDENT — unprovable from
+the natural axioms.** R74 gave a natural-proofs barrier; R60 proved the
+axioms insufficient (need archimedean input). The next question is
+Gödel-shaped: is harith independent of the finite-place theory, provable
+only with an archimedean axiom added? If so, that REFRAMES the prize
+from "find the proof" to "identify the minimal archimedean axiom" — and
+the program has already NAMED the axiom's type. First move: a round on
+the proof-theoretic status, treating the two-places structure as a
+theory-extension question.
