@@ -8161,7 +8161,7 @@
       "technique": "exact dynamic-programming count of zero-sum bounded-coefficient vectors, divided by p^q, to price the search family's annealed expectation at each K before drawing any inference from K*",
       "terminal": false,
       "track": "structure",
-      "volatility": 1,
+      "volatility": 2,
       "edges": [
         {
           "to": "R38.6.FALSIFIER.KSTAR.EQUALS.ONE.EIGHT.OF.NINE.AND.THE.ZERO.SPORADIC.PATTERN.DOES.NOT.EXTEND.PAST.ONE.BLOCK",
@@ -8172,7 +8172,15 @@
           "to": "OVERLAP.EXCESS.IS.A.PATH.COUNT.R38.6.PREREG.DEFECTIVE.AND.THE.HESSIAN.IS.THE.COMPLEMENTARY.PROJECTION",
           "kind": "identity",
           "under": "SAME DEFECT, ONE BRANCH OVER: this target retracted R38.6's FIRST branch because 'the falsifier measured R13's annealed count and nothing else' in the unforced phase; R112 shows the SECOND branch fails by the same arithmetic, the candidate space growing 2^11.00 from K=1 to K=2 and the annealed count from 5.69 to 11,671. The reason was never branch-specific -- R38.6's rule set was UNPRICED THROUGHOUT"
+        },
+        {
+          "to": "K.CURVE.KSTAR.IS.TWO.AT.N16.Q3.P97.WITNESS.VERIFIED.INFERENCE.RETRACTED.BY.R112",
+          "kind": "measures",
+          "under": "The artifact-level record of the datum this round adjudicates: the K-curve measurement with its witness, its two-method cross-validation map, its t-sweep gap closure and its unrun cells. Typed `measures` rather than `needs` deliberately -- this claim is THM and that one is MEASURED, and a `needs` edge would demand an emp_flag that would misdescribe the dependency (the retraction is an exact DP computation, not a consequence of the measurement)."
         }
+      ],
+      "supersedes": [
+        "THE.KSTAR.TWO.KILL.DOES.NOT.STAND.THE.K.CURVE.REMEASURES.R13.AND.R38.6.BRANCH.TWO.IS.RETRACTED"
       ]
     },
     "K.CURVE.KSTAR.IS.TWO.AT.N16.Q3.P97.WITNESS.VERIFIED.INFERENCE.RETRACTED.BY.R112": {
@@ -8221,7 +8229,18 @@
       "terminal": false,
       "track": "structure",
       "volatility": 2,
-      "edges": []
+      "edges": [
+        {
+          "to": "CONDENSATION.CONFIRMED.COUNT.CRASHES.TO.EXACTLY.ZERO.WHILE.ANNEALED.IS.HUNDREDS.N.TREND.CONFOUNDED",
+          "kind": "measures",
+          "under": "Artifact-level record of item 3 of the same batch, homed on the builder's results file: carries the per-cell crash brackets, the mid-run estimator bug and its fix, the sizing extrapolation for a laptop continuation, and the builder's own honest-scope note that the n-scaling is unresolved."
+        },
+        {
+          "to": "BIMODALITY.IS.GRADED.CLEAR.AT.K3.MODERATE.AT.K4.AND.ABSENT.AT.K5",
+          "kind": "measures",
+          "under": "Artifact-level record of item 1 of the same batch: the three full 200-seed histograms, the m operationalisation and its pre-run validation, and the mid-run memory bug with the subprocess fix and its equivalence test."
+        }
+      ]
     },
     "CONDENSATION.CONFIRMED.COUNT.CRASHES.TO.EXACTLY.ZERO.WHILE.ANNEALED.IS.HUNDREDS.N.TREND.CONFOUNDED": {
       "code": [
@@ -8313,13 +8332,15 @@
           "to": "BIMODALITY.IS.GRADED.CLEAR.AT.K3.MODERATE.AT.K4.AND.ABSENT.AT.K5",
           "kind": "measures"
         }
-      ]
+      ],
+      "volatility": 1,
+      "spine": false
     },
     "NEG.R38.6.KSTAR.INFERENCE.RULE": {
       "home": "Proxigap/Domain/ROUTES.md",
       "home_anchor": "## R112 (task #174)",
       "id": "NEG.R38.6.KSTAR.INFERENCE.RULE",
-      "note": "Negative-ledger entry minted by the curator, sweep 3, so the retracted rule is keyed by TECHNIQUE and hit by the next search before the K-curve is re-run as a rigidity probe. Verified first that neither the reasoner nor any prior sweep had made one. Note what is NOT refuted: the K-curve MEASUREMENTS are sound and banked (K.CURVE.KSTAR.IS.TWO.AT.N16.Q3.P97.WITNESS.VERIFIED.INFERENCE.RETRACTED.BY.R112), the witness is real and twice independently verified, and R38.2's radial-programme status (sound-but-estimate-lossy at 14.9943 bits) is untouched. Only the inference rule is dead.",
+      "note": "Negative-ledger entry minted by the curator, sweep 3. THIS ROW AND THE REASONER'S ARE COMPLEMENTARY, NOT DUPLICATES, and the distinction is the point of a technique-keyed table. The reasoner's NEG.R38.6.KSTAR.RULE.SECOND.BRANCH.RETRACTED.THE.K.CURVE.MEASURES.THE.ANNEALED.COUNT is the CANONICAL ADJUDICATION of R112 and is keyed on the LIVE technique that did the killing (exact DP counting of zero-sum bounded-coefficient vectors); this row is keyed on the DEAD technique a future searcher would actually look up (reading a K* threshold as a rigidity probe) and carries status REFUTED rather than THM, because SCHEMA reserves REFUTED for \"asserted, then disproved\" and TERMINAL for \"true but leads nowhere\" -- the rule is the former. Cite the reasoner's row for the adjudication and this one to learn that the technique is dead. HISTORY: I banked a third, genuinely duplicate adjudication claim before the reasoner's landed mid-flight; it is superseded by the reasoner's and survives only as a tombstone. WHAT IS NOT REFUTED: the K-curve MEASUREMENTS are sound and banked (K.CURVE.KSTAR.IS.TWO.AT.N16.Q3.P97.WITNESS.VERIFIED.INFERENCE.RETRACTED.BY.R112), the witness is real and twice independently verified, and R38.2's radial-programme status (sound-but-estimate-lossy at 14.9943 bits) is untouched. Only the inference rule is dead.",
       "object": "RigidPair",
       "statement": "R38.6's pre-registered inference rule for the descended-category falsifier, in both its branches: branch 1, \"K* = 1 for all cells ==&gt; char-p rigidity fails already for set pairs at small scale\"; branch 2, \"1 &lt; K* &lt;= 2^l ==&gt; THE DESCENDED STATEMENT AT SHELL l IS FALSE ... a real kill of the whole radial programme, obtainable at n' = 32\"; branch 3, \"K* &gt; 2^l for all reachable cells ==&gt; the descent is sound\".",
       "status": "REFUTED",
@@ -8365,7 +8386,13 @@
       "status": "OPEN",
       "track": "framing",
       "volatility": 0,
-      "edges": []
+      "edges": [
+        {
+          "to": "PROPOSED.THE.CRYSTALS.TEMPERATURE.IS.ZERO.AND.EVERY.CRYSTAL.IS.A.GROUND.STATE.UNADJUDICATED",
+          "kind": "needs",
+          "under": "Both are unadjudicated proposals and this edge records their dependency, not their truth. The ladder section builds on the same Q = 0 / stabilizer derivation (Q = 0 iff Stab(c) nontrivial, correcting that section's own gloss to make Q = 0 only the bottom rung), and its k-STEPS candidate shape for #150's D(l) is offered explicitly against that section's LANDAUER GEOMETRIC shape D(l) ~ n/2^l -- which is what makes #150 a THREE-WAY discriminator with R93's plateau-oscillation-blow-up as the third."
+        }
+      ]
     },
     "NEG.TIME.CRYSTAL": {
       "home": "notes/time_crystal_direction.md",
@@ -8378,7 +8405,13 @@
       "technique": "time crystal / discrete time crystal (DTC) / Floquet time-crystalline order",
       "track": "physics",
       "why_closed": "REFUTED AND MARKED DO-NOT-RETRY, now on three grounds. KILL 1 (2026-07-22, notes/time_crystal_direction.md): THE PHYSICS TERM NAMES THE EXACT OPPOSITE PROPERTY. A DTC is DEFINED by spontaneously BREAKING discrete time-translation symmetry, while our transition rule is uniform -- that symmetry is UNBROKEN. We are a TEMPORAL LATTICE, not a time crystal, and this is the worst kind of misnomer because it inverts the defining property. KILL 2, the pun audited on four counts: lattice-constant versus response-period; symmetry-PRESERVING versus symmetry-BREAKING; coarsening versus adding a mode; dyadic hierarchy versus bifurcation cascade. The fold's period-doubling matches a DTC's on none of them. KILL 3, NEW and from thermodynamics (2026-07-31), CONTINGENT AS NOTED: the banked source ledger records the Watanabe-Oshikawa no-go ruling out equilibrium/ground-state time crystals, and this session derived that EVERY CRYSTAL IS AN EXACT ZERO-ENERGY GROUND STATE at n = 2^k -- so the no-go applies DIRECTLY rather than by analogy, and it arrives from the temperature calculation rather than from the definition, which is what makes it independent of kills 1 and 2. THAT THIRD KILL RESTS ON AN UNADJUDICATED PROPOSAL (PROPOSED.THE.CRYSTALS.TEMPERATURE.IS.ZERO.AND.EVERY.CRYSTAL.IS.A.GROUND.STATE.UNADJUDICATED, pending R113) and must not be cited as established; kills 1 and 2 are independent of it and settle the matter on their own. WHAT DRIVES IT: nothing -- a ground state needs no drive, and the banked note assigns our uniform substrate the role of the FLOQUET DRIVE (the symmetric substrate on which a DTC could form), never the symmetry-broken response. SALVAGE, unchanged and still available: clock-divider (rigid ratio, phase-locked, no absolute reference) and protected memory (2 phases = 1 MBL bit) -- a STORE role, never compute or certify.",
-      "edges": []
+      "edges": [
+        {
+          "to": "PROPOSED.THE.CRYSTALS.TEMPERATURE.IS.ZERO.AND.EVERY.CRYSTAL.IS.A.GROUND.STATE.UNADJUDICATED",
+          "kind": "needs",
+          "under": "KILL 3 ONLY, and it is contingent. The Watanabe-Oshikawa ground-state no-go applies DIRECTLY rather than by analogy only if every crystal really is an exact zero-energy ground state, which is that claim's derivation and is pending R113. Kills 1 and 2 (unbroken time-translation symmetry; the four-count pun audit) are independent of this edge and carry the refutation on their own -- if R113 rejects the derivation, remove this edge and the REFUTED verdict is unaffected."
+        }
+      ]
     }
   }
 }
