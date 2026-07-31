@@ -7906,3 +7906,111 @@ transition band, condensation, the bimodality window are all phenomena
 kept after their imported frames died) — the rule makes it explicit so
 the verdicts stop reading as losses. Theories are scaffolding;
 phenomena are data; the crystal is the explanation under construction.
+
+---
+
+## THE CRYSTAL XI: FUNCTIONAL EQUATION FROM SELF-DUALITY, CRITICAL LINE FROM G·Ḡ (orchestrator proof program, 2026-07-31, feeds R125)
+
+User request: *"prepare a proof of Riemann's xi function and the
+critical line based on the crystal symmetry."* In the crystal's own
+setting BOTH are theorems, and both proofs are crystal-symmetry proofs.
+What follows is the proof program: two theorem-shaped statements with
+their proofs sketched, the mechanism identified, and the honest fence
+(what this does and does not say about the archimedean ξ). NOT
+adjudicated — R125's job, with formalizer offers if the statements
+survive.
+
+### Theorem A (the functional equation): xi-symmetry = subgroup–dual
+### duality, and the critical line is the tower's half-height
+
+**Statement.** For `H ≤ ℤ/n`, the DFT of the shell indicator is
+`1̂_H = |H| · 1_{H^⊥}` (finite Poisson summation): the transform of a
+subgroup comb is the dual-subgroup comb. Under the identification of
+`ℤ/n` with its dual, the fold tower's shells `H_j = ⟨2^j⟩` pair as
+`H_j ↔ H_{v−j}` (`v = log₂ n`), so any tower observable symmetrized
+under duality satisfies a functional equation `ξ(j) = ξ(v−j)` with
+**symmetry centre `j = v/2`** — at the prize, the self-dual shell
+`|H| = 2^10 = √n`, which is genuinely self-dual (`⟨2^10⟩^⊥ = ⟨2^10⟩`).
+
+**Proof mechanism.** Character orthogonality — one line per case
+(`χ ∈ H^⊥` sums to `|H|`; otherwise a nontrivial character summed over
+a subgroup gives 0). This IS the crystal symmetry doing the work: the
+same computation as Diffraction.lean's Bragg factorization, specialized
+to combs; adjacent to Stabilizer.lean (#67) and the S/T identity (#53).
+
+**Reading.** Riemann's completion `ξ(s) = ξ(1−s)` is proved by Poisson
+summation over ℤ (theta modularity, the S-transform). The crystal's
+functional equation is the FINITE Poisson summation, with `s ↔ 1−s`
+rendered as `H ↔ H^⊥` and the critical line `Re s = ½` rendered as
+**the self-dual locus = half the fold tower's height**. The ½ is not
+imported: it is `v/2`, the tower's own midpoint — consistent with the
+banked position (R89/R103) that our rate-½ is native, not inherited.
+
+### Theorem B (the critical line): all character-sum zeros have
+### magnitude exactly √p
+
+**Statement.** For nontrivial multiplicative `χ` and additive `ψ` on
+`𝔽_p`, the Gauss sum satisfies `G(χ,ψ) · Ḡ(χ,ψ) = p`, hence
+`|G| = p^{1/2}` EXACTLY — every such spectral quantity sits on the
+critical magnitude. (R73 banked the G·Ḡ analogue at the antipode; this
+is its classical home.) More generally this is the Weil/finite-field
+RH shape: eigenvalue magnitudes exactly `q^{1/2}`, proven — the
+square-root cancellation that R89 banked as the honest content of the
+critical line.
+
+**Proof mechanism.** Translation invariance + orthogonality:
+`G·Ḡ = Σ_{x,y} χ(x/y) ψ(x−y)` — substitute `x = ty`, sum over `y`
+first (translation symmetry kills all `t ≠ 1`), leaving `p`. Again the
+crystal's two symmetries (translation and character orthogonality) ARE
+the proof.
+
+### The mechanism note (the honest structural finding)
+
+Both proofs are SYMMETRY + ENTRYWISE POSITIVITY (orthogonality =
+Parseval-grade exact identities). Two consequences worth adjudicating:
+
+1. **Why the critical line is provable at finite places and open at
+   ∞:** the finite place has EXACT orthogonality/Poisson (our Theorem
+   A/B toolkit); the archimedean place's version is theta modularity
+   and the explicit-formula positivity (Weil positivity ⟺ RH), where
+   exactness is lost. The gap between finite Poisson and archimedean
+   Poisson is precisely the program's banked archimedean debt (R48
+   step 2, R87). The crystal doesn't shrink that gap; it EXHIBITS,
+   in the smallest possible setting, what the archimedean case is
+   missing.
+2. **Why the crystal RH is easier than harith:** critical-line
+   statements are TOTAL-type — provable by Parseval-grade identities
+   (magnitude of a full sum). harith is SPLIT-type — it needs the
+   sector decomposition no identity supplies (R97/R98). Same object,
+   two question types, and the provable one is the total. This places
+   "RH-in-the-crystal is a theorem" and "harith is open" on the two
+   sides of the banked totals/split diagnostic — a consistency check
+   the frame passes.
+
+### The fence (state it wherever this is used)
+
+This is a proof of the CRYSTAL's xi-symmetry and the CRYSTAL's critical
+line — the finite avatar, in the lineage where Weil/Deligne proved the
+function-field case. It does NOT prove, and does not approach, the
+archimedean RH: the analogue-to-original step is exactly the step that
+has been open since Weil, our corpus holds no inheritance in either
+direction (R98's Brauer–Siegel lesson generalizes), and the missing
+ingredient is named (exact positivity at ∞). What the crystal adds to
+that old story is placement: the critical line's ½ = the fold tower's
+half-height, self-duality as the mechanism, and the totals/split
+explanation of why THIS is the provable statement while harith is not.
+
+### For R125
+
+(a) Verify both proofs; check what is already machine-checked nearby
+(#53, #67, #158) and offer Theorem A (and B if in scope over ZMod) to
+the formalizer — both look like short Lean. (b) Adjudicate the
+mechanism note's two consequences as claims (1 = the archimedean-debt
+placement; 2 = the totals/split placement of RH-vs-harith). (c)
+Kill-test: is the `j ↔ v−j` symmetry ALREADY banked in other clothes
+(the isodual squeeze #38? M7's fold adjoint? R44's Tate local
+functional equation?) — if so, cite rather than mint; the likely
+honest outcome is that Theorem A is a COMPOSITION of banked pieces
+whose xi-reading is the new content. (d) The Hilbert–Pólya question —
+does the self-dual shell carry a natural operator whose spectrum
+realizes the symmetric zeros — is FRONTIER, flag-only; do not build.
