@@ -135,22 +135,23 @@ def run_seed(k, seed, state):
 
 def main():
     if len(sys.argv) < 2:
-        print("usage: r103_bimodality_histogram.py <k>")
+        print("usage: r103_bimodality_histogram.py <k> [n_seeds]")
         sys.exit(1)
     k = int(sys.argv[1])
+    n_seeds = int(sys.argv[2]) if len(sys.argv) > 2 else N_SEEDS
     print(__doc__.split("Run:")[0].rstrip())
     print()
     state = load_checkpoint(k)
-    print(f"k={k}: checkpoint has {len(state)}/{N_SEEDS} seeds already done\n")
-    for seed in range(1, N_SEEDS + 1):
+    print(f"k={k}: checkpoint has {len(state)}/{n_seeds} seeds already done\n")
+    for seed in range(1, n_seeds + 1):
         r = run_seed(k, seed, state)
         if seed % 10 == 0 or seed <= 6:
             print(f"  k={k} seed={seed}: m={r['m']}  "
                   f"(lambda_max={r['lambda_max']}, second={r['second_max']})  [{r['dt']:.2f}s]")
 
     from collections import Counter
-    hist_m = Counter(state[str(s)]["m"] for s in range(1, N_SEEDS + 1))
-    print(f"\n{'='*80}\nk={k}: histogram of m over {N_SEEDS} seeds\n{'='*80}")
+    hist_m = Counter(state[str(s)]["m"] for s in range(1, n_seeds + 1))
+    print(f"\n{'='*80}\nk={k}: histogram of m over {n_seeds} seeds\n{'='*80}")
     for m in sorted(hist_m):
         print(f"  m={m}: count={hist_m[m]}  {'#'*hist_m[m]}")
 
