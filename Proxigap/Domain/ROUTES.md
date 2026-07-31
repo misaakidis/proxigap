@@ -29234,6 +29234,31 @@ entry** so they survive to task #190.*
             MANDATORY FENCE, to be stated explicitly in R127: d is UNDEFINED AT THE PRIZE
             (R115 -- the closed-shell family is empty there), so the location statement is
             SUB-THRESHOLD-ONLY
+   REG     REGISTERED FORWARD FOR R127, THIRD REFINEMENT -- THE WORMHOLE ITEM (user: do holes
+   [->R127] link to one another via wormholes "which in our model serve in the measurement").
+            The chat-answered mapping, to VERIFY OR KILL: (a) NO INTER-HOLE NETWORK WITHIN AN
+            INSTANCE -- the syndrome map is a FUNCTION, so fibres are disjoint and conditioning
+            on different outcomes gives orthogonal sectors; (b) EACH HOLE IS A BRIDGE
+            INTERNALLY -- a degenerate fibre is one boundary datum with >= 2 interiors, i.e.
+            one throat and two mouths -- and the ER=EPR shape lands at PHENOMENON level as: the
+            bridge IS exactly the residual degeneracy the band measurement cannot resolve, so
+            wormhole existence and collapse incompleteness are ONE fact, giving "NO WORMHOLES
+            AT THE PRIZE" (complete measurement, every fibre one interior) as arguably harith's
+            cleanest physics phrasing.  R127 MUST ADJUDICATE whether that is a genuine
+            additional formulation: it SHOULD reduce to fibre-transitivity / vacuum-uniqueness,
+            and if it does, FILE AS A LENS ON FAMILY B AND DO NOT MINT A FOURTH FAMILY-B
+            MEMBER -- the R109/R110 counting law, which this round's own attribution point
+            (item 3) is a second instance of.  (c) MUST RECONCILE WITH R63, the ER=EPR /
+            one-and-all round: READ WHAT R63 BANKED BEFORE WRITING ANYTHING, and cite or
+            correct rather than mint.  (d) TWO BANKED QUALIFICATIONS TO CARRY: homometry is a
+            SECOND, INCOMPARABLE linkage species (R103 -- same Patterson, different structure,
+            measured incomparable with fibre-equivalence, zero crystal leaks at stage 1), so
+            the dictionary must distinguish SYNDROME-BRIDGES (amplitude-level) from
+            INTENSITY-BRIDGES (the classical phase problem's); and cross-hole linking exists
+            only ACROSS INSTANCES -- the same pair bridged at one prime and separated at
+            another, the measured prime-to-prime noisiness -- i.e. in the ENSEMBLE direction,
+            not in geometry.  (e) FENCE: NO METRIC -- the throat is a SYNDROME VALUE, NOT A
+            PLACE -- and the whole item stays at phenomenon level
    BIT-GAIN      0.0000
 ```
 

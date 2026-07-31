@@ -3235,3 +3235,44 @@ Status: DECLINED + type-level statement banked.
 **METHOD — precondition test, fifth round, third mode: PRE-SORTING a heterogeneous batch.** Three of
 four items decided before adjudication began. **Prediction: on mixed batches the test will keep
 reducing the real work to one item; budget rounds accordingly.** Status: POLICY paying.
+
+---
+
+## R121 (task #184, twistor / amplitudes / GUT, 2026-07-31) — a clean sweep, and two one-liners corrected
+
+**THE PRECONDITION TEST CLEARS THE WHOLE BATCH — 5 of 5 in one pass** (spinor indices, analytic
+cohomology, S-matrix ×2, gauge embedding). **Prediction: on batches drawn from a single physical
+tradition the test will often sweep, because the tradition shares its preconditions — expect the
+work to move entirely into the phenomenon lines, and budget the round that way.** Status: SWEEP.
+
+**CHARGE QUANTIZATION IS NATIVE, SIMPLER, AND *NOT* A FOURTH COSTUME OF R106.** GUT needs the
+embedding to fix **ratios**; we need none — discreteness is **finiteness**, ratios are fixed by
+**cyclicity**. **Prediction: R106's orbits say which characters are EQUIVALENT, not why values are
+DISCRETE — merging them would credit a theorem with a triviality. Expect more near-merges of this
+shape, where a banked nontrivial result is offered as the explanation of something trivial.**
+Status: CORRECTED (attribution).
+
+**THE GOOGLY ONE-LINER: right conclusion, wrong reason.** Not "no chirality to miss" but **chirality
+is not definable here** — it needs an orientation and a Hodge star, hence a metric — and the fold's
+`ℤ/2` is a **parity** (R117's fence, one round old). Positive disanalogy: the googly problem is a
+*one-sided* construction, while R104 banked `harith` in **neither pure σ sector**. **Prediction:
+"we don't have X" one-liners will usually need upgrading to "X is not definable here", and the
+difference matters because the first invites a search and the second closes it.** Status: CORRECTED.
+
+**THE OPTICAL THEOREM: restatement AND blind, exactly as pre-registered.** Our forward element is
+`|ĉ(0)|² = t²` — a square, hence non-negative, and **constant**. A total, so R97/R98 applies.
+**Prediction: positivity-from-unitarity observables will keep landing on constants here (this is the
+second, after Zaslavskii's trace integral) — the split diagnostic should be run on any imported
+observable before it is developed.** Status: VOCAB.
+
+**ONE EARNED LENS, ONE NOT-POSABLE PHENOMENON.** *A point below is an extended object above* is
+literally the fold (`R104`: the cover **is** the fold) — earned, **fenced by size** (`CP¹` infinite
+vs a 2-element fibre, so no moduli/sections/degree). *Spacetime emergent from a basic arena* is **not
+posable** — we have no spacetime to derive. **Prediction: the overfit available here — identifying
+the twistor reversal with R109's substrate/probe distinction — will recur; R109 is about what an
+observer EXTRACTS, not about one geometry GENERATING another.** Status: EARNED + ABSENT + DECLINED.
+
+**TWO CROSS-REFERENCES LEFT OPEN RATHER THAN GUESSED** (Penrose transform vs R59's Čech material;
+amplituhedron positivity → R123's determinantal kill-test). **Prediction: recording an unclosed
+cross-reference costs one line and prevents a fabricated adjudication — worth doing every time the
+precondition test has already closed the item on other grounds.** Status: OPEN ×2.
