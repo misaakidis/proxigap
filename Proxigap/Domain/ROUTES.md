@@ -26688,6 +26688,18 @@ ledger showing that **every symmetry compressor totals tens of bits against a de
 which closes "find another symmetry" quantitatively — quotient-by-symmetry is not one group short, it
 is **the wrong type of compressor by six orders of magnitude of magnitude**.
 
+> **`[CURATOR CORRECTION, appended in R113, 2026-07-31]` The annealed row's status change
+> anticipated above HAS NOW OCCURRED.** R111 wrote *"`#139` changes that row's status from
+> capped-`[inferred]` to capped-`[measured]`, and changes nothing else"* as a conditional on a
+> pending measurement. `#139`'s feasibility slice has since landed and R112 adjudicated it: at
+> `(n,t) = (16,8)`, `(32,8)` and `(64,4)` the true sporadic count crashes to **exactly zero** while
+> the annealed prediction is still `866` to `9250`. **The corrected compressor ledger's annealed row
+> therefore now reads capped-`[MEASURED at n = 16, 32, 64]`**, not capped-`[INFERRED]`. The rest of
+> R111's verdict is unchanged, including the direction correction it recorded — the measurement is
+> `I(0) > 0`, i.e. condensation, which TIGHTENS the cap rather than loosening it. Append-only; the
+> original text above stands as written.
+
+
 ---
 
 ## R112 (task #174) — the `K*=2` kill **does NOT stand**: the witness is real and independently verified, but at `K=2` the annealed count predicts **~11,586 non-periodic solutions** where `K=1` predicted `5.7`, so the K-curve re-measures R13's count at a larger `K` — R90.2's retraction of R38.6 branch 1 extends **verbatim** to branch 2. The `#139` slice **confirms condensation** (and its `n`-trend is **confounded**); bimodality is **graded**, `k=5` negative (2026-07-31)
