@@ -143,7 +143,15 @@ def run_cell_b(n, t, q, D2, D3, state):
         print(f"  [SKIP, checkpointed] {key}")
         return state[key]
 
-    p = n + 1
+    # MID-RUN FIX (twice): the O(bucket^2) pairing cost at q=1 is
+    # sum_buckets(L^2) ~ C(n,t)^2/p (num_buckets~p, avg bucket~C(n,t)/p).
+    # A first fix targeting AVERAGE bucket ~2000 still left sum(L^2) at
+    # 3.76 BILLION for n=36 (confirmed directly, would have taken
+    # hours) -- averages hide the quadratic cost. Fixed properly by
+    # targeting the SUM-OF-SQUARES itself (~10M, this session's
+    # established safe pairing budget): p ~ C(n,t)^2 / 10^7.
+    target_p = max(n + 1, comb(n, t) ** 2 // 10_000_000)
+    p = target_p - (target_p % n) + 1
     while not (is_prime(p) and (p - 1) % n == 0):
         p += n
     gen = order_n_generator(p, n)
