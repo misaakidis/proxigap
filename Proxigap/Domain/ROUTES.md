@@ -26687,3 +26687,267 @@ Stark's effectivity is effectivity **for the product**. What survives is worth k
 ledger showing that **every symmetry compressor totals tens of bits against a deficit of ~10^6 orders**,
 which closes "find another symmetry" quantitatively — quotient-by-symmetry is not one group short, it
 is **the wrong type of compressor by six orders of magnitude of magnitude**.
+
+---
+
+## R112 (task #174) — the `K*=2` kill **does NOT stand**: the witness is real and independently verified, but at `K=2` the annealed count predicts **~11,586 non-periodic solutions** where `K=1` predicted `5.7`, so the K-curve re-measures R13's count at a larger `K` — R90.2's retraction of R38.6 branch 1 extends **verbatim** to branch 2. The `#139` slice **confirms condensation** (and its `n`-trend is **confounded**); bimodality is **graded**, `k=5` negative (2026-07-31)
+
+*Builder's `#172` batch (`fe00d07`, `1c3cb18`, `83ca495`). **Measurement-adjudication round — the
+consultation law does not apply**, and per the R102 lesson the committed code was read directly
+wherever the report was ambiguous. Three independent verifications were run: the `K*=2` witness, the
+annealed count at `K=1` vs `K=2`, and the post-fix estimator's convention consistency. The last found
+a **third bug the builder did not catch** — negligible in magnitude and conservative in direction.*
+
+### R112.0 Verdicts
+
+```text
+   ITEM 1a THE WITNESS IS REAL -- VERIFIED INDEPENDENTLY, OUTSIDE THE BUILDER'S CODE.
+   [EXACT]  c = [-1,1,1,2,0,1,2,1,-2,-2,-2,-2,-1,1,-1,2] at n=16, q=3, p=97, g=8
+            (order 16 mod 97, checked): sum = 0; rows r = 1,2,3 all EXACTLY 0 mod 97;
+            max|entry| = 2; and with D = d0(3) = 4, B = 4 the four blocks
+            {j, j+4, j+8, j+12} carry values [-1,0,-2,-1], [1,1,-2,1], [1,2,-2,-1],
+            [2,1,-2,2] -- NONE constant, so NON-PERIODIC.  THE BUILDER'S MEASUREMENT
+            STANDS, UNALTERED.  What is adjudicated below is the INFERENCE, not the datum.
+   ITEM 1a THE INFERENCE RULE IS APPLIED FAITHFULLY -- AND THE RULE IS DEFECTIVE, IN
+   [RULE]   EXACTLY THE WAY R90.2 ALREADY ESTABLISHED FOR ITS SIBLING BRANCH.  R38.6's
+   [DEFECT] banked rule reads: "1 < K* <= 2^l ==> THE DESCENDED STATEMENT AT SHELL l IS
+            FALSE ... a real kill of the whole radial programme, obtainable at n' = 32."
+            SCOPE CHECK, as asked: the rule carries NO (n, q, p) scope condition at all --
+            and THAT IS THE DEFECT, not a violated side-condition.  Note also that l is a
+            FREE VARIABLE: since 1 < 2 <= 2^l for every l >= 1, the rule as written makes
+            the descended statement false at EVERY shell simultaneously, and its third
+            branch ("K* > 2^l for all reachable cells ==> the descent is sound") can then
+            never fire for any finite K*.  A dichotomy in which one branch is unfalsifiable
+            is not a dichotomy.  The builder's l = 1 ("the smallest shell for which this
+            fires") is the correct reading of a rule that should not have been written this
+            way.
+   ITEM 1b THE KILL DOES NOT STAND, AND THE NUMBER THAT SETTLES IT WAS COMPUTED HERE.
+   [KILLED] R90.2 retracted R38.6's FIRST branch on the ground that every tested cell sits
+            deep in the UNFORCED phase where R13/R15.4 PREDICT sporadics -- "the falsifier
+            measured R13's annealed count and nothing else."  THAT GROUND APPLIES TO THE
+            SECOND BRANCH VERBATIM, AND HARDER.  Exact zero-sum counts over
+            c in [-K,K]^16 (DP, exact integers), divided by p^q = 97^3:
+                 K = 1:  5,196,627 zero-sum vectors = 2^22.31  ->  E[solutions] = 5.69
+                         of which only 19 are periodic
+                 K = 2:  10,651,488,789 zero-sum vectors = 2^33.31 -> E[solutions] = 11,671
+                         of which only 85 are periodic
+            THE CANDIDATE SPACE GROWS BY EXACTLY 2^11.00 GOING FROM K=1 TO K=2, and the
+            annealed count jumps from 5.7 to 11,671 -- SO ~11,586 NON-PERIODIC SOLUTIONS
+            ARE EXPECTED AT K=2.  FINDING ONE IS NOT A KILL; IT IS THE ANNEALED COUNT DOING
+            EXACTLY WHAT IT SAYS.  K* measures where the annealed count overwhelms the
+            suppression; it does not probe rigidity.
+            AND THE INTERNAL CONSISTENCY IS STRIKING: at K=1 the annealed count predicted
+            5.7 non-periodic solutions and the EXHAUSTIVE search found ZERO.  That is
+            count << E[count] -- CONDENSATION -- i.e. ITEM 2's PHENOMENON, in miniature, in
+            the very cell item 1 is about.  The two items are one phenomenon seen twice.
+   ITEM 1b RECONCILED AGAINST R90.2, PRECISELY AS ASKED: NOT DISJOINT, NOT CONTRADICTORY --
+   [SAME]   THE SAME DEFECT, ONE BRANCH OVER.  R90.2's scope was the K=1 reading ("K* = 1
+            outside the forced phase refutes nothing"), and the builder is right that R90.2
+            says nothing about whether a higher-K non-periodic solution exists.  But R90.2's
+            REASON -- price the antecedent against R15.4/R13 before pre-registering -- was
+            never branch-specific.  R38.6 pre-registered branch 2 without pricing it either,
+            and the pricing above shows branch 2 is refuted by the same arithmetic.  R112
+            therefore RETRACTS R38.6's SECOND BRANCH on R90.2's ground.  SECOND OFFENCE OF
+            THE SAME KIND, which is itself the transferable point: R38.6's rule set was
+            unpriced throughout, not defective in one clause.
+   ITEM 1c THE EPITAPH, WRITTEN PRECISELY -- AND IT IS SHORT, BECAUSE NOTHING DIES.  Since
+   [SCOPE]  the kill does not stand: the DESCENDED/RADIAL statement at shell l = 1 is NOT
+            shown false; R38.6's inference rule is retracted (branch 2, joining branch 1);
+            and the radial programme's status is UNCHANGED from R38.2's -- sound-but-
+            estimate-lossy at 14.9943 bits, which R38.6 itself said the outcome could not
+            move ("the outcome cannot move the wall -- R38.2 fixes that at 14.9943
+            regardless").  UNTOUCHED, AND THE BRIDGE IS EXPLICITLY ABSENT: harith proper and
+            the band statement at the prize are not addressed by any of this.  A shell-l=1
+            result at n = 16, q = 3, p = 97 has NO bridge to n = 2^20, q = 4096,
+            log2 p = 256, and none is offered -- the cells differ in every parameter, and
+            R102's fence discipline applies.  RECORDED SO A FUTURE READER CANNOT TAKE A
+            SMALL-CELL SHELL RESULT AS EVIDENCE ABOUT THE PRIZE.
+   ITEM 1d THE TESTED BOUNDARY, RECORDED: n' = 128 was NOT REACHED (the attempt hung ~20
+   [BOUND]  min on the first cell and was killed); n' = 32 q' = 3 and all three n' = 64
+            cells rest on the CENSUS METHOD ALONE (meet-in-the-middle aborted at 9GB/15GB
+            RSS, or infeasible at half = 32).  So two-method cross-validation exists only
+            at n' = 16 (all q') and n' = 32 (q' = 1, 2).  The K=1 gap the builder closed
+            first -- sweeping ALL t = 1..8 rather than multiples of D' -- is a genuine
+            methodological repair and it confirms the original K*>1 verdict was not a
+            t-sweep artifact.
+   ITEM 2  THE #139 SLICE: CONDENSATION CONFIRMED, AND IT IS THE SIDE CONSISTENT WITH
+   [EXACT]  harith.  Placed in the R85/R86 dichotomy exactly, per R111's correction: the
+            true sporadic count crashes to EXACTLY 0 while the annealed prediction is still
+            866-9250, i.e. count << E[count] -- the CONDENSATION side.  A CONCENTRATION
+            result would have DISPROVEN harith (R85: harith IS condensation,
+            E[N^2] >> E[N]^2); this is the other side, and it is the side the hypothesis
+            needs.  UPGRADE, stated exactly: R111's ledger row for the annealed compressor
+            moves from "capped by the ensemble-instance gap [INFERRED]" to "[MEASURED at
+            n = 16, 32, 64]"; R85's cited magnitude match is now a measurement rather than
+            an expectation.
+   ITEM 2b THE SCOPE FENCE -- AND ONE PIECE OF THE HEADLINE IS CONFOUNDED.  What is NOT new:
+   [CORR]   condensation at small n was already expected and partly measured (R84's
+            measured/expected = 0.88, 0.82, 0.46).  WHAT IS GENUINELY NEW: the EXACTLY-ZERO
+            SHARPNESS -- the count does not decay toward 1, it hits 0 while E is still in
+            the hundreds-to-thousands, at all three cells.  WHAT IS NOT NEW AND MUST NOT BE
+            CLAIMED: the "three-point n-trend".  THE THREE CELLS ARE UNMATCHED -- n=16 t=8,
+            n=32 t=8, n=64 t=4 give t/n = 0.5, 0.25, 0.0625 -- so they differ in the
+            occupancy ratio as well as in n, and the crash locations (E = 9.86, 4200, 866)
+            are not comparable across them.  THIS IS EXACTLY R103.4's CONFOUND, SECOND
+            APPEARANCE: R103.4's n=16-vs-n=32 universality comparison failed for the same
+            reason (t held fixed while n varied, so t/n moved), and the builder flagged it
+            there.  A trend needs MATCHED t/n and q.  So the slice delivers a sharp
+            three-cell CONFIRMATION, not an n-trend.
+   ITEM 2c THE PRIME-TO-PRIME NOISE IS A DISTINCT THIRD PHENOMENON, AND THE CONNECTION TO
+   [KILLED] THE TWO TRANSITION TYPES IS A PUN -- killed, as invited.  The eps-axis band is
+            what it is BECAUSE the eps-bias BREAKS TRANSLATION INVARIANCE and thereby
+            destroys the symbol (R105), which is why the outcome depends on WHICH points
+            are swapped.  Varying p does NOT break translation invariance: each prime gives
+            a perfectly translation-invariant instance with its own mu_n and its own symbol.
+            DIFFERENT MECHANISM, DIFFERENT AXIS.  The honest name for prime-to-prime
+            variation of an arithmetic count is ORDINARY INSTANCE-TO-INSTANCE ARITHMETIC
+            FLUCTUATION ACROSS FIELDS -- the ensemble direction -- and it is not a
+            transition of either banked type.  Recorded so the two-transition-types result
+            is not quietly extended to a third axis it does not cover.
+   ITEM 2d THE LAPTOP CONTINUATION, TARGETED.  DECISIVE would be the RATE, not more primes:
+   [REG]    harith = I(0) > 0 (R86) is a statement about how log(count/E) scales, and three
+            unmatched cells give a confirmation, not a rate.  SO: sweep n with t/n AND q
+            HELD FIXED (the matched design R103.4 also asked for and never got), at
+            n = 32, 48, 64 with a common t/n and q, ~20 primes each; the slice's own
+            extrapolation prices C(n,t) ~ 10^8 at 150-300 s/instance, so 1-2 hours per n.
+            MERELY CONSISTENT would be more primes at the cells already run, or larger n at
+            unmatched t/n -- both would reproduce the crash without measuring its rate.
+   ITEM 3  THE GRADED BIMODALITY: R103.4's PARKED QUESTION IS DISCHARGED, AND THE CRITERION
+   [EXACT]  WAS APPLIED AS REGISTERED.  R103.4 registered: "~200 seeds at k = 3, 4, 5 ...
+            histogram the INTEGER numerator m ... genuine two-branch structure shows a
+            depleted middle at a level that IS ACHIEVABLE; mere discreteness shows a
+            unimodal quantised histogram."  k=3 (200 seeds): m={2,3} carries 123, m={4,5,6}
+            carries 16 -- ALL THREE MIDDLE LEVELS POPULATED, hence ACHIEVABLE, and depleted
+            3.5-8x against the flanking groups -- and m={7,8} carries 56.  TWO
+            COMPARABLE-MASS MODES WITH AN ACHIEVABLE DEPLETED MIDDLE: the registered
+            criterion is MET, with no post-hoc loosening detected.
+            AND THE NEGATIVE IS STATED AS PROMINENTLY AS THE POSITIVE, per instruction:
+            k=5 IS NOT BIMODAL -- m=0 carries 112 of 200 (56%) with a fading shoulder
+            (44, 13, 26, 5), which is the unimodal-quantised signature the criterion
+            assigns to MERE DISCRETENESS.  k=4 is intermediate (m=0:66 and m=3:65, two
+            comparable peaks, but with 30 at m=1 filling in) -- MODERATE.
+            THE GRADED STATEMENT: TWO-BRANCH STRUCTURE LIVES IN THE TRANSITION BAND
+            (k = 3 clear, k = 4 moderate) AND NOT GENERICALLY (k = 5 absent).  That is a
+            sharper result than either a flat yes or a flat no, and it composes with
+            R103.4's own finding that k is not a sufficient statistic inside the band.
+            DEFINITIONAL NOTE: the builder operationalised m as lambda_max - second_max and
+            "confirmed against the banked 6-seed data before this run started" -- a
+            reasonable choice, validated against the prior data rather than assumed, and
+            recorded here because the registered text said "the integer numerator" without
+            fixing the operationalisation.
+   SPOT    THE POST-FIX ESTIMATOR: THE FIX IS CORRECT IN FORM, AND THE SPOT-CHECK FOUND A
+   [CORR]   THIRD, RESIDUAL BUG THE BUILDER DID NOT CATCH.  The fix --
+            E[N_sporadic] = (C(n,t)C(n-t,t) - crystal_term)/p^q, applying 1/p^q only to
+            non-block pairs -- is right, and the ORDERED/UNORDERED conventions are
+            CONSISTENT (the measurement loop runs i != j over all ordered pairs;
+            annealed_disjoint and crystal_term are both ordered).  BUT crystal_term SUMS
+            OVER ALL DIVISORS E > q with E | n and E | t, and at n = 2^v every such E is a
+            power of two >= d0(q) = D, so an E-block configuration IS a D-block
+            configuration and gets counted once per admissible E.  MEASURED: crystal_term =
+            78 against the run's own n_block_measured = 70, at ALL 36 ROWS.  MAGNITUDE AND
+            DIRECTION: 8 out of 12,870 ordered pairs at n=16, t=8 -- 0.06%, and it makes
+            E_sporadic too SMALL, hence the ratio too LARGE and the reported gap SMALLER
+            than the truth.  CONSERVATIVE FOR THE HEADLINE; the headline is unaffected.
+            RECOMMENDATION: use n_block_measured, which the run already computes exactly,
+            instead of crystal_term.
+   BIT-GAIN 0.0000.
+```
+
+### R112.1 The finding, and its fences
+
+> **`[KILLED]` The `K*=2` kill does not stand, and one exact computation settles it.** The witness is
+> real — verified independently outside the builder's code (sum `0`, all three rows `0 mod 97`,
+> non-periodic on the four `μ_4`-blocks). But going from `K=1` to `K=2` grows the candidate space by
+> **exactly `2^11.00`**, and the annealed count jumps from **`5.69`** to **`11,671`** solutions, of
+> which only `85` are periodic — so **`~11,586` non-periodic solutions are expected at `K=2`**.
+> Finding one measures R13's count, not rigidity. R90.2 retracted R38.6's *first* branch because "the
+> falsifier measured R13's annealed count and nothing else"; **that ground applies to the second
+> branch verbatim**, and R112 retracts it. Second offence of the same kind — R38.6's rule set was
+> **unpriced throughout**, not defective in one clause.
+
+> **`[EXACT]` And items 1 and 2 are one phenomenon seen twice.** At `K=1` the annealed count predicted
+> `5.7` non-periodic solutions and the *exhaustive* search found **zero** — `count ≪ E[count]`,
+> **condensation**, in the very cell item 1 is about. The `#139` slice measures the same thing at
+> three larger cells: the true count crashes to **exactly 0** while `E` is still `866`–`9250`. This is
+> the side **consistent with `harith`** (a *concentration* result would have disproven it, per R85 and
+> R111's correction).
+
+> **`[FENCE]` Four.** *(1)* **No bridge to the prize.** A shell-`l=1` result at `n=16, q=3, p=97` says
+> nothing about `n=2^20, q=4096, log₂p=256`; none is offered, and the radial programme's status is
+> unchanged from R38.2's `14.9943` bits — which R38.6 itself said the outcome could not move.
+> *(2)* **The `#139` `n`-trend is confounded**: `t/n = 0.5, 0.25, 0.0625` across the three cells — the
+> *same* confound R103.4 flagged. What is new is the **exactly-zero sharpness**, not a trend.
+> *(3)* **The prime-to-prime noise is not a third transition type**: varying `p` does not break
+> translation invariance, so R105's no-symbol mechanism does not apply — it is ordinary
+> instance-to-instance arithmetic fluctuation, and the connection is a **pun**, killed. *(4)* **Tested
+> boundary**: `n'=128` unreached (hung, killed); two-method cross-validation exists only at `n'=16`
+> (all `q'`) and `n'=32` (`q'=1,2`).
+
+> **`[CORR]` The estimator spot-check found a third bug.** The fix is correct in form and the
+> ordered/unordered conventions are consistent, but `crystal_term` **double-counts across divisors**
+> (`78` vs the run's own measured `70`, at all 36 rows). It is `0.06%` and **conservative** — `E` too
+> small, gap under-reported — so the headline is safe. Use `n_block_measured`, already computed.
+
+### R112.2 What changed
+
+```text
+   KILLED        THE K*=2 KILL DOES NOT STAND.  Witness VERIFIED independently (sum 0, rows
+                 1-3 = 0 mod 97, non-periodic) -- the DATUM stands.  But exact zero-sum
+                 counts give E[solutions] = 5.69 at K=1 (19 periodic) and 11,671 at K=2 (85
+                 periodic), the candidate space growing by exactly 2^11.00, so ~11,586
+                 NON-PERIODIC solutions are EXPECTED at K=2.  The K-curve re-measures R13's
+                 annealed count at larger K; it does not probe rigidity
+   RETRACTED     R38.6's SECOND BRANCH ("1 < K* <= 2^l ==> the descended statement at shell
+                 l is FALSE"), on R90.2's ground, joining branch 1.  The rule carries NO
+                 (n,q,p) scope condition -- that IS the defect -- and its l is a FREE
+                 VARIABLE, so as written any finite K* > 1 falsifies every shell and the
+                 third branch can never fire.  A dichotomy with an unfalsifiable branch is
+                 not a dichotomy.  SECOND OFFENCE OF THE SAME KIND: the rule set was
+                 UNPRICED THROUGHOUT
+   ADDED  [EXACT] and ITEMS 1 AND 2 ARE ONE PHENOMENON: at K=1 the annealed count predicted
+                 5.7 and the exhaustive search found ZERO -- condensation, in the very cell
+                 item 1 is about, and the same effect the #139 slice measures at three
+                 larger cells
+   SCOPE         THE EPITAPH: nothing dies.  The descended statement at l=1 is NOT shown
+                 false; the radial programme stays sound-but-estimate-lossy at R38.2's
+                 14.9943 bits; and harith proper and the band statement at the prize are
+                 UNTOUCHED, with NO BRIDGE from n=16/q=3/p=97 to the prize offered or
+                 available
+   MEASURED      THE #139 SLICE CONFIRMS CONDENSATION -- count crashes to EXACTLY 0 while E
+                 is 866-9250 at n = 16, 32, 64 -- the side CONSISTENT with harith (a
+                 concentration result would have disproven it).  R111's annealed-compressor
+                 row moves from capped-[INFERRED] to capped-[MEASURED]
+   CORRECTED     but the "three-point n-trend" is CONFOUNDED: t/n = 0.5, 0.25, 0.0625 across
+                 the three cells -- R103.4's confound, SECOND APPEARANCE.  What is new is
+                 the EXACTLY-ZERO SHARPNESS, not a trend.  A rate needs MATCHED t/n and q
+   KILLED        the prime-to-prime noise is NOT a third transition type: varying p does not
+                 break translation invariance, so R105's no-symbol mechanism does not apply.
+                 Ordinary instance-to-instance arithmetic fluctuation across fields.  PUN
+   REGISTERED    the decisive continuation is the RATE, not more primes: sweep n at MATCHED
+                 t/n and q (n = 32, 48, 64), ~20 primes each, 1-2 h per n by the slice's own
+                 extrapolation.  More primes at the cells already run would be merely
+                 consistent
+   BANKED        THE GRADED BIMODALITY discharges R103.4's parked question, criterion applied
+                 AS REGISTERED with no post-hoc loosening: k=3 CLEAR (123 at m={2,3}, 16 at
+                 the achievable-and-populated middle m={4,5,6}, 56 at m={7,8}), k=4 MODERATE,
+                 and k=5 NOT BIMODAL (m=0 carries 112/200 = 56% with a fading shoulder --
+                 the unimodal-quantised signature).  TWO-BRANCH STRUCTURE LIVES IN THE
+                 TRANSITION BAND, NOT GENERICALLY
+   CORRECTED     ESTIMATOR SPOT-CHECK: the fix is correct in form and ordered/unordered
+                 conventions are consistent, but crystal_term DOUBLE-COUNTS ACROSS DIVISORS
+                 (78 vs the run's own measured 70, at ALL 36 rows) -- 0.06%, and CONSERVATIVE
+                 (E too small, gap under-reported), so the headline is safe.  Use
+                 n_block_measured, which the run already computes
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The builder's `K*=2` witness is **real and independently
+verified**, and the inference drawn from it is **wrong for a reason already banked**: going from
+`K=1` to `K=2` multiplies the candidate space by exactly `2^11`, lifting the annealed count from
+`5.69` to `11,671` — so roughly `11,586` non-periodic solutions are *expected* at `K=2`, and finding
+one measures R13's count rather than rigidity, exactly as R90.2 found for the `K=1` branch. Nothing
+dies: the radial programme keeps R38.2's status, `harith` and the prize are untouched and no bridge
+exists — while the batch's other two items land cleanly, the `#139` slice **confirming condensation**
+(the side `harith` needs) though its `n`-trend is **confounded** by unmatched `t/n`, and the
+bimodality resolving into a **graded** result whose `k=5` negative is as informative as its `k=3`
+positive.
