@@ -8169,3 +8169,98 @@ specific constants of our universe (A0-hinged, R53/R54 fences), and
 anything requiring irreducible chance (B2 predicts there is none —
 which is falsifiable within the model). The explanation program's
 honest boundary.
+
+---
+
+## e AND THE CRYSTAL: EULER'S IDENTITY AS THE FOLD'S KERNEL (orchestrator brainstorm, 2026-07-31, feeds R129)
+
+User prompt: *"find the relationship between e and the structure of the
+code crystal; use Euler's identity."* Four results, each with a banked
+anchor and a kill-test. The headline: **Euler's identity is the
+archimedean name of the fold's kernel**, and e itself is
+rendering-side — it is precisely what the crystal gains at ∞.
+NOT adjudicated — R129's job.
+
+### 1. e^{iπ} = −1 IS the fold's kernel, at every level of the tower
+
+On the spectral side the fold is squaring on roots of unity (the 2:1
+cover `μ_{2^k} → μ_{2^{k−1}}`, the multiplicative form R109 noted —
+"the fold x ↦ x²"). Its kernel, AT EVERY LEVEL, is `{1, −1} = ⟨e^{iπ}⟩`:
+one constant kernel all the way down the tower. So the scalar that
+Euler's identity computes — the point half the circle from 1 — is the
+one group element the fold kills, universally. The crystal's most
+load-bearing sign (σ-parity, the `(−1)^m` of the spinor sector, the
+antipode, the AR-coating π-shift) is `e^{iπ}` rendered finite.
+
+**The halving tower.** Iterating square ROOTS from Euler's identity
+walks back up the fold tower, and the crystal's three banked special
+phases are exactly the first three levels:
+`e^{2πi/2}= −1` (parity, R104) → `e^{2πi/4} = i` (the mirror fixed
+point, R46) → `e^{2πi/8} = ζ₈` (the Maslov/mod-8 anomaly, R65/R100)
+→ … → `e^{2πi/n} = ω` (the character generator, level v). The whole
+character theory is Euler's identity square-rooted `v` times; folding
+any character down the tower, the last nontrivial value passed is
+`−1` — **Euler's identity is the fold tower's terminal nontrivial
+constant**, matching R114's minimal rung `{0, n/2}` on the additive
+side. Kill-test: verify the three banked phases really sit at levels
+1, 2, 3 in the banked sources, and that fold-as-squaring is the
+banked spectral fold (M7/#88 compatibility).
+
+### 2. e enters the crystal's OWN thermodynamics as the Boltzmann base
+### — derived, not imposed
+
+Inverting the banked temperature formula `T(B) = n/ln((m−B)/B)` gives,
+exactly, `B/(m−B) = e^{−n/T}` — a Boltzmann factor with energy `n`
+(the per-pair quantum) and base `e`. Nobody put e in: it arrived the
+moment `T := dS/dE` was defined with `S = ln Ω`, because e is the
+unique base making the entropy calculus clean (`d/dx e^x = e^x`). So:
+**e is the base of the crystal's occupation statistics** — the
+thermodynamic layer's constant, not the substrate's. Kill-test:
+one-line algebra check of the inversion including the off-symmetric
+correction (`t ≠ m`) — state its size at the prize.
+
+### 3. The e in the capacity arithmetic is the Gibbs factor of
+### indistinguishability
+
+The capacity ledger's own asymptotics carry e explicitly
+(`log₂C(N,k) ≈ k·log₂(Ne/k)`). That e is Stirling's `k! ~ (k/e)^k` —
+the price of UNORDERED selection. Our configurations are sets (the
+Slater/antisymmetrized aspect, R123's thread; species = orbit, B6):
+the e in the counting is exactly the `1/t!` Gibbs-paradox correction
+for identical constituents. **e appears in the entropy because the
+crystal's particles are identical** — a second, independent
+thermodynamic entry point, consonant with B6. Kill-test: check this is
+honestly Stirling's e and not a new claim (it is bookkeeping — file
+as a reading, not a theorem).
+
+### 4. The placement: e is what the crystal gains at ∞ — and Euler's
+### identity is the compatibility equation
+
+The substrate has no derivative operator (banked twice: Melzer scan —
+no `∂` over `Q_p`; R105 no-symbol). e's defining property IS the
+derivative fixed point; the exponential map needs a tangent direction
+at the identity, which the finite group lacks and the archimedean
+rendering adds. So e is RENDERING-ONLY — it joins π in B5's second
+type, refining B5: rendering constants are (π, e)-laden; substrate
+constants rational. The five constants of `e^{iπ} + 1 = 0` then split
+exactly along B5's line: `0, 1` = the integrality alphabet
+(substrate); `−1, i` = elements of `μ_n` (substrate scalars — `i ∈ μ_4
+⊂ μ_n` at 2-power `n`); `e, π` = rendering-only. **Euler's identity is
+the one equation containing both types: a rendering-side computation
+(`e`, `π`) whose output lands exactly on a substrate point (`−1`).**
+It is the compatibility condition between the crystal and its
+archimedean rendering — the statement that the continuous cover
+`θ ↦ e^{iθ}` hits the finite points, at rational multiples of π
+(Niven-adjacent sparsity: substrate ∩ rendering = roots of unity =
+`e^{iπℚ}` — flag only, do not develop). Kill-test for R129: hunt the
+corpus for any banked SUBSTRATE constant involving e (the `ln` in
+`T(B)` is thermodynamic-layer — adjudicate its placement explicitly);
+one counterexample breaks the refined B5.
+
+### The one-sentence summary
+
+**2 is the crystal's base; e is the rendering's base; ln 2 (Landauer)
+is the exchange rate; and Euler's identity is the equation stating
+that the two systems name the same point — the fold's kernel — where
+the crystal's parity, the rendering's half-circle, and the
+thermodynamics' sign all coincide at `−1`.**
