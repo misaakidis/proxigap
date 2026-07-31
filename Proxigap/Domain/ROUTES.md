@@ -26963,3 +26963,363 @@ exists — while the batch's other two items land cleanly, the `#139` slice **co
 (the side `harith` needs) though its `n`-trend is **confounded** by unmatched `t/n`, and the
 bimodality resolving into a **graded** result whose `k=5` negative is as informative as its `k=3`
 positive.
+
+---
+
+## R113 (task #175, the crystal-film round) — the capacity ledger is **wrong in every figure and new in none**: `log₂C(n,t) = 1048519.5076` **is** R31.2's brute line count *by definition*, so the flagged "coincidence" is an identity and the 2-bit gap was a truncated `H₂`; the temperature derivation **survives intact** but its candidate **fifth half is universal, hence not a tuning at all**; and three physics frames die on three *different* banked structural negatives — **no symbol**, **no angle**, **no divergence**. One positive: the coexistence prediction **confirms two-sided** and **disambiguates `#163`'s two bands** (2026-07-31)
+
+*Adjudicates `notes/crystalfilm_scan.md` (incl. §4, the PNAS spacetime-crystal paper),
+`notes/brickwall_thinfilm_scan.md` (Liu–Zhao read in full, Mukohyama–Israel, Zaslavskii), and two
+DEEP derivations (`THE STRESS TENSOR AND THE CAPACITY LEDGER`, `THE CRYSTAL'S TEMPERATURE`). The
+orchestrator marked its §2 arithmetic `CHECK IT`; it was checked, exactly —
+`scratchpad/r113_capacity_ledger.py`, `r113_temperature.py`, `r113_closing.py`, Python bigint
+`math.comb` with `bit_length` + `Fraction` mantissa, `lgamma` cross-check agreeing to 4 d.p. **SPECTRAL/CONIC
+triage was run BEFORE every identification**, per standing rule. Consulted backwards first (R111,
+R112) and the consultation paid twice: **§155 had already computed every number in the capacity
+ledger, exactly**, and **R76 had already fixed what a "half" is**, which is what kills the fifth one.
+One exhaustive scan (`n=32`, `C(32,16) = 601M`) was started and **abandoned as infeasible**; the
+ground-state check is `n=16` exhaustive plus the structural argument, and the abandonment is recorded
+in the script docstring.*
+
+### R113.0 Verdicts
+
+```text
+   ITEM 1  THE CAPACITY LEDGER IS ARITHMETICALLY WRONG IN EVERY FIGURE -- and each correct
+   [CORR]   figure was ALREADY BANKED, in sec.155, under a different name.  Exact values
+   [EXACT]  (n = 2^20, q = 4096, t = n/2 - q = 520192, log2 p = 256):
+
+              quantity                     DEEP sec.2      EXACT           error
+              ---------------------------  --------------  --------------  --------
+              log2 C(n,t)                  ~1048522        1048519.5076    +2.49
+              band headroom n - log2C(n,t)  ~54             56.4924        -2.49
+              log2 C(n-t,t)                ~61055          60962.6231      +92.38
+              log2 [C(n,t) C(n-t,t)]       ~1109577       1109482.1306     +94.87
+              log2 E[N]  (= the above - n)  ~61000          60906.1306     +93.87
+
+            EVERY ONE of these is in sec.155's table verbatim.  The "band headroom" IS R10's
+            banked occupancy 2^-56.5 with the sign flipped; the pair surplus IS R13's annealed
+            count.  NET NEW CONTENT OF sec.2: ZERO.  What IS verified exact and worth
+            keeping: q*log2 p = 4096*256 = 1048576 = n, and n - 2t = 2q = 8192
+   ITEM 1b THE FLAGGED "CHECKABLE COINCIDENCE" RESOLVES: IT IS NOT A COINCIDENCE, IT IS AN
+   [KILL]   IDENTITY, AND IT IS NOT NEW.  DEEP asked whether R39.5's 2^1048519.5 landing
+   [EXACT]  "within ~2 bits" of log2 C(n,t) means the brute check is ONE LINE PER
+            CONFIGURATION.  Answer: the two agree to 0.0076 bits, i.e. THEY ARE THE SAME
+            NUMBER -- because R31.2's figure is DEFINED as the size of configuration space
+            ("enumerates the configuration space -- ~2^1048519.5 lines", ROUTES verbatim).
+            So "one line per configuration" is R31.2's own definition read back, not a
+            discovery.  AND THE 2-BIT GAP WAS DEEP'S OWN ERROR, located exactly: it used
+            H2(theta) = 0.999958 where the true value is 0.999955971993, and 2.03e-6 * n
+            = +2.13 bits.  The remaining 0.36 is the Stirling correction rounded 10.3 vs
+            10.3257.  NOTHING TO BANK; the retro-fit of the compression frame does not arise
+   ITEM 1c THE STRESS TENSOR = PATTERSON IS A DICTIONARY ENTRY, and BLINDER than the section
+   [VOCAB]  says.  P(u) = sum_x c(x)c(x+u) is bilinear, its transform is the diffraction
+   [EXACT]  intensity |chat(m)|^2 -- correct, and SPECTRAL, so R93's triage applies before any
+            use: it provably cannot reach R87's entrywise conic statement.  SHARPENING, on the
+            object harith is actually about -- the DIFFERENCE c = 1_A - 1_B of a disjoint
+            pair: P(0) = 2t and sum_u P(u) = (sum c)^2 = 0 IDENTICALLY, verified exhaustively
+            at n = 8, 16, t = 2, 3.  So on the harith object BOTH stress-tensor totals are
+            constants and one of them is identically zero.  Zaslavskii's trace-integral
+            observable is therefore blind by construction, as the scan note's addendum said --
+            confirmed, and stronger than stated
+   ITEM 2a Q = n*B IS CORRECT.  VERIFIED EXHAUSTIVELY over ALL 2^8 and 2^16 configurations at
+   [THM]    n = 8, 16 (every weight, not just the symmetric one): the R107 action
+            Q(c) = (n/2) sum_x (c(x)-c(x+n/2))^2 equals n times the number B of disagreeing
+            antipodal pairs, with no exceptions
+   ITEM 2b THE GROUND-STATE CLAIM IS CORRECT AND ADMITS A SHARPENING THE SECTION DID NOT
+   [THM]    MAKE.  Every nontrivial subgroup of Z/2^k contains n/2, so every closed shell is
+            fold-invariant and Q = 0 -- that direction is right.  The sharpening: the CONVERSE
+            holds too, because H = {0, n/2} is itself a subgroup, so THE GROUND-STATE MANIFOLD
+            IS EXACTLY THE MINIMAL-H CLOSED-SHELL STRATUM, and the coarser strata sit strictly
+            inside it.  Measured at n = 16: t=8 gives Q=0 count 70 = C(8,4) = the |H|=2
+            stratum, with |H|=4 contributing 6 and |H|=8 contributing 2; t=6 gives 56, ALL of
+            it |H|=2 (no coarser shell exists, since 4 does not divide 6).  So the "macroscopic
+            degeneracy" is entirely the coarsest crystal family.  The 2-POWER hypothesis the
+            section attached is REQUIRED and correctly stated
+   ITEM 2c THE TEMPERATURE FORMULA IS CORRECT.  T(B) = n / ln((n/2 - B)/B), verified by exact
+   [THM]    central differences of ln Omega(B) at m = 2^14: at the symmetric point t = m the
+            numeric dS/dB matches ln((m-B)/B) to 4e-5 by B = 4096 (the residual is the O(1/B)
+            Stirling term, decaying as predicted).  The section's claim that the prize's
+            OFF-symmetric t = m - q is "a good approximation, not exact" is CONFIRMED
+            QUANTITATIVELY: at the prize's own q/m = 2^-7 the relative error is 0.0086%-0.096%.
+            T -> 0 at B -> 0, T -> infinity at B = n/4, T < 0 beyond -- all correct.  THE
+            HEADLINE STANDS: the crystal is at T = 0, an extremal object
+   ITEM 2d THE CANDIDATE FIFTH HALF IS KILLED, and not on the "same half" ground the section
+   [KILL]   expected -- on a STRONGER one.  R76 fixed what a half IS: halves 1/3/4 reduce to
+   [EXACT]  D = 2q and FAIL OFF THE PRIZE (radical deficit 953 at q=3000, 2048 at q=4095);
+            that prize-specificity is the family's defining property.  The candidate is
+            log2 C(n/2, t/2) / log2 C(n,t) -> 1/2.  MEASURED: 0.49999555 at the prize,
+            0.49999464 at t/n = 1/4, 0.49999536 at 3/8, 0.49998143 at n = 2^18, 0.49969709 at
+            n = 12000 (not a 2-power).  IT HOLDS EVERYWHERE.  It is the EXTENSIVITY of the
+            binomial entropy at fixed density theta applied to an index-2 subgroup -- true for
+            every (n,t) -- so it is not a fifth half, and it is not a tuning of anything.  The
+            4.66-bit deficit from exactly half is likewise generic: it is the difference of the
+            two Stirling corrections, -9.85 vs -10.3257/2
+   ITEM 2e THE EXTREMALITY PARALLEL IS VOCAB, and the reason is that OUR side of it is a
+   [VOCAB]  tautology.  The section's claim: the exactly-counted stratum is the extremal one,
+            both in Strominger-Vafa and here, so "same split, same side, both times".  But
+            sec.2 of that same section derives T = 0 FROM Q = 0 FROM fold-invariance -- which
+            is the SAME hypothesis that makes the stratum exactly countable by duality.  On
+            our side "extremal" and "exactly counted" are one condition stated twice, so the
+            parallel has no independent content to transport.  On theirs the link (extremality
+            <=> BPS <=> protected under continuation) is a theorem.  A theorem there, a
+            tautology here: DICTIONARY, not a third instance of a coincidence
+   ITEM 2f THE LANDAUER ADDENDUM's ONE PIECE OF REAL CONTENT IS REFUTED BY MEASUREMENT.
+   [REF]    sec.6(e) predicted D(l) GEOMETRIC (~ n/2^l, monotone, no structure) if emission is
+            Landauer-like, against R93's holographic plateau-oscillation-blow-up.  #150 measured
+            a THIRD shape (one sharp drop, flat floor, vacuum), refuting BOTH.  So sec.6 reverts
+            to its own sec.6(d) self-assessment -- a RE-DESCRIPTION of Q -- and sec.6(e)'s
+            upgrade from descriptive to decisive is withdrawn.  (#150 is banked in R114, not
+            here; recorded here because it kills a section this round adjudicates.)
+   ITEM 3  THE ANTI-REFLECTIVE COATING TRANSPORTS EXACTLY -- ONTO SOMETHING ALREADY BANKED.
+   [VOCAB]  The AR mechanism is a TWO-term cancellation with a relative phase of pi, engineered
+            at a design wavelength.  Our exact counterpart is the antipodal pair: for
+            c = delta_x - delta_{x+n/2}, chat(r) = omega^{rx}(1 - (-1)^r), which VANISHES at
+            every even row and DOUBLES at every odd one.  That is a real, exact two-term
+            interference identity in our object -- and it is precisely R104/R105's sigma-parity
+            sector split.  The one thing the analogy adds is the honest scaling remark: an AR
+            coating kills ONE frequency by one tuned thickness, and killing a BAND requires a
+            Bragg stack (the scan's own bridge 3d, "a stack of interfering thin films IS a 1D
+            photonic crystal") -- i.e. q rows need q design constraints, which is the capacity
+            identity q*log2 p = n again.  SPECTRAL throughout, so R93's triage bars the route
+   ITEM 3b THE PHOTONIC-BAND-GAP / DEFECT-MODE READING IS KILLED AT THE MECHANISM, not by weak
+   [KILL]   analogy.  A photonic band gap IS a range of omega admitting no real k -- it is a
+            statement about a DISPERSION RELATION.  R105 banked NO SYMBOL and no dispersion
+            relation.  The precondition of the frame is a structure the corpus has PROVED
+            absent, so there is no band gap here to have a defect mode in.  Independently, the
+            scan already flagged that the direction we would need is the CONVERSE (perfect
+            crystal ==> clean gap), which is the one direction NOT page-sourced -- so the frame
+            fails on both the mechanism and the sourcing.  Two independent kills
+   ITEM 3c THE HEXATIC INTERMEDIATE PHASE IS KILLED THE SAME WAY, on a DIFFERENT banked
+   [KILL]   negative.  A hexatic phase is DEFINED by retained ORIENTATIONAL order with lost
+            translational order.  Orientational order needs an angle; R91 banked NO ANGLE
+            (Q_p is totally disconnected -- no order, no angle, one fact in three vocabularies).
+            There is no orientational order parameter to retain, so the two-step-melting /
+            KTHNY shape has nothing to be the intermediate stage OF.  The near-flip family,
+            offered as the candidate analogue, is disqualified for an additional and separate
+            reason already banked: R84 measured near-flips TYPICAL, and a typical stratum is
+            not an intermediate PHASE
+   ITEM 4  THE BRICK-WALL TRANSPORT IS A CONTRAST -- and the section's statement of WHY needs
+   [CORR]   correcting.  DEEP and the note both say: theirs is FITTED, ours is DERIVED.  That
+            overstates our side.  q*log2 p = n is an identity among the challenge's CHOSEN
+            parameters (R76: it is what forces q to be a 2-power, hence three of the four
+            halves) -- it is exact, but it is not derived from a principle either.  THE HONEST
+            CONTRAST IS SHARPER AND SURVIVES THE CORRECTION: their constant is fitted TO A
+            KNOWN ANSWER (h = T/90 chosen so S = A/4; alpha = l_pl sqrt(N/90pi) from imposing
+            S_wall = S_BH), and OURS CANNOT BE, BECAUSE NO ANSWER IS KNOWN.  The axis is not
+            derived-vs-fitted, it is fitted-to-a-known-target vs fixed-independently-of-any-
+            target.  On that axis the transport IS circular and the product IS a contrast, as
+            pre-registered -- reached by a different and more defensible route.  (Mukohyama-
+            Israel's mitigation is real and should be quoted with it: fitted ONCE, then
+            "universal ... independent of the mechanical and geometrical characteristics")
+   ITEM 4b THE STRUCTURAL DISANALOGY IS DECISIVE, AND IS NOW QUANTIFIED.  The brick-wall
+   [KILL]   method's REQUIRED input is a divergence to regulate: Mukohyama-Israel state the
+   [EXACT]  coefficient is "formally infinite", wall terms ~ alpha^-2 as alpha -> 0.  Our
+            candidate surplus is log2 E[N] = 60906.1306 bits -- a finite number computed
+            exactly above -- and R110 banked FINITELY MANY SCALES (the fold filtration closes
+            at v = log2 n = 20) with R109 banking cost-not-pathology.  A finite but unaffordable
+            count is not a divergence, and a method whose entire content is regularization has
+            no work to do where nothing is infinite.  VOCAB.  Liu-Zhao's item C (restriction,
+            not subtraction) is the ONE item that survives this round's triage and is handed to
+            R115 -- WITH THE FENCE that their restriction is justified BY the divergence, so
+            ours would need an independent justification that this round does not supply
+   ITEM 5  THE COEXISTENCE PREDICTION CONFIRMS, TWO-SIDED -- the round's only positive, and it
+   [MEAS]   is the one item the scan note said could escape the fifth-costume prior.  The note
+            registered: bimodal INSIDE the coexistence window, unimodal on BOTH sides.  The
+            upper side was already measured (#172, 200 seeds: k=3 clear, k=4 moderate, k=5
+            absent).  THE LOWER SIDE WAS CHECKED HERE, against #163's own data, at MATCHED
+            6-seed resolution -- which is the resolution most favourable to seeing a gap:
+
+              k    eps      m-levels realised (6 seeds)   interior holes
+              0    0.00000  {19}                          none  (std EXACTLY 0)
+              1    0.03125  {11,12,13}                    none  (contiguous)
+              2    0.06250  {7,8}                         none  (contiguous)
+              3    0.09375  {2,3,7}                       {4,5,6}   <-- BIMODAL
+              4    0.12500  {0,2,4}                       {1,3}
+              5    0.15625  {0,4}                         {1,2,3}   (0 carries 5/6; at
+                                                          200 seeds the level set is
+                                                          contiguous {0..4}, unimodal)
+
+            k=2 vs k=3 is apples-to-apples (same 6 seeds, same cell) and the contrast is sharp:
+            contiguous, then a three-wide interior hole.  UNIMODAL BELOW, BIMODAL AT 3-4,
+            UNIMODAL ABOVE.  THE PREDICTION HOLDS ON BOTH SIDES
+   ITEM 5b AND IT DISAMBIGUATES #163's TWO BANDS, which is the content beyond confirmation.
+   [MEAS]   R103.4 located TWO different things and the prediction did not say which it meant:
+            a NARROW eps_c bracket 0.09-0.13 (k in {3,4}) and a WIDE crossover eps 0.09-0.25,
+            6-8 k-steps (k in {3..8}, with every seed zero only from k=10).  BIMODALITY MATCHES
+            THE NARROW BRACKET EXACTLY AND FAILS THE WIDE ONE (k=5 is unimodal at 200 seeds,
+            well inside the crossover).  So the bimodality window is a SHARPER locator of the
+            transition than the mean-decay crossover, and it selects the narrow bracket.  THE
+            ATTRIBUTION IS FENCED: two-sided bimodality at a transition is textbook first-order
+            phenomenology, not specific to the PNAS paper -- the paper supplied the SHAPE TO
+            TEST, and that is a VOCAB contribution with a MEASURED consequence.  TRIAGE: the
+            observable is lambda_max - second_max, SPECTRAL, so R93 bars the route to harith
+   ITEM 5c THE BANKED TIME-CRYSTAL NEGATIVE IS UPGRADED IN STATUS, NOT REOPENED.  The scan's
+   [LENS]   item (i) is accepted as stated: spatially-ordered / temporally-unbroken is a real
+            corner of a measured phase diagram, so the refutation is "we sit in a populated
+            sector", not "the frame is degenerate".  No claim about harith, and do-not-retry
+            stands -- reinforced by the temperature section's own third kill (Watanabe-Oshikawa
+            applies DIRECTLY once sec.2 makes every crystal an exact ground state)
+   METHOD  THREE FRAMES, THREE DIFFERENT BANKED NEGATIVES.  This round's imports do not fail by
+   [NOTE]   weak resemblance; each one's MECHANISM requires a structure the corpus has already
+            PROVED absent -- photonic band gap needs a dispersion relation (R105, NO SYMBOL);
+            hexatic phase needs an orientation (R91, NO ANGLE); brick wall needs a divergence
+            (R110 finite tower + R109 cost-not-pathology).  That is a taxonomy, and it is a
+            cheaper triage than analogy-scoring: ask what structure the mechanism REQUIRES, then
+            look it up in the negative ledger.  R110 item 2 was the eleventh consecutive
+            SPECTRAL triage; this round adds three more, and the AR-coating item a fourth
+   CURATOR  R111's compressor-ledger annealed row moved INFERRED -> MEASURED, append-only, in
+   [DONE]   sec.R111 above.  R111 had written the change as a conditional on a pending
+            measurement; #139 landed and R112 adjudicated it, so the condition is discharged
+   BIT-GAIN      0.0000
+```
+
+### R113.1 The finding, and its fences
+
+The round's largest single result is a **negative about our own bookkeeping**, and it is worth stating
+plainly because the ledger was offered as an answer to a user question (*"how much info can we fit"*).
+Every figure in it is wrong by between 2 and 95 bits, and every corrected figure was **already in the
+corpus**, computed exactly, in §155's reconciliation round — the band headroom is R10's occupancy
+`2^{−56.5}` with a sign flip, and the pair surplus is R13's annealed count. The one-line answer the
+section wanted is still available and is now exact: **the configuration space holds `1048519.5076`
+bits, the band holds `1048576`, the pair space holds `1109482.1306`, and `harith` asserts that the
+resulting `2^{60906.13}`-fold apparent surplus produces nothing.** The two-number caution the section
+attached is correct and should travel with it: `60906.13` bits of *counting* deficit is a different
+quantity from `~1048520` bits of exponent of *proof length*, and the `39`-bit symmetry budget is
+measured against the first, not the second.
+
+The flagged coincidence deserves its own sentence because the flag was the right instinct and the
+answer is deflationary in a specific way. `log₂C(n,t)` and R31.2's brute figure agree to **0.0076
+bits** — not "within 2 bits" — because R31.2's figure *is* `C(n,t)`; ROUTES states it as
+*"enumerates the configuration space"*. So "one line per configuration" is not a retro-fit of the
+compression frame, it is R31.2's definition read back out. **The apparent 2-bit gap was manufactured
+by the derivation itself**, from `H₂` carried to six digits where seven were needed: `2.03×10^{−6}`
+of entropy times `2^{20}` sites is `2.13` bits, and the rest is a rounded Stirling correction. This is
+the round's cheapest lesson and it generalizes — *at `n = 2^{20}`, six significant figures in a
+per-site quantity is a two-bit error in the total*, so any future capacity arithmetic must be done in
+exact binomials or with `lgamma`, never with a hand-rounded entropy.
+
+The temperature derivation, by contrast, **survives every check**, and one of its claims comes out
+stronger than written. `Q = nB` is exhaustively verified. The ground-state statement is right *and* an
+iff: because `{0, n/2}` is itself a subgroup, the `Q = 0` manifold is exactly the minimal-`H`
+closed-shell stratum, with the coarser strata strictly inside — at `n = 16, t = 6` the entire
+ground-state manifold is `|H| = 2` shells and no coarser shell exists at all. So the "macroscopic
+degeneracy" is not spread across the crystal family; it *is* the coarsest member of it. The
+temperature `T(B) = n/\ln((n/2 − B)/B)` reproduces exactly, and the section's own honesty about the
+prize sitting off the symmetric point is confirmed quantitatively at `0.0086`–`0.096%`. **The crystal
+is at `T = 0`.** What must travel with that sentence, unchanged from the section's §5: no surface
+gravity, no radiation, no `S ∝ A`, and `T` means `β = dS/dE` and never an emission rate.
+
+The **fifth half dies on a stronger ground than the section anticipated**. It expected "same half, in
+a thermodynamic costume" and prepared to bank a lens. But R76 had already fixed what membership in
+that family means — halves 1, 3 and 4 reduce to `D = 2q` and **fail off the prize**, with the radical
+deficit reading `953` at `q = 3000` instead of `1`. Prize-specificity is the defining property. The
+candidate ratio `log₂C(n/2,t/2)/log₂C(n,t)` measures `0.49999555` at the prize and `0.49969709` at
+`n = 12000` with `n` not even a 2-power: **it holds everywhere**, because it is nothing but the
+extensivity of the binomial entropy at fixed density applied to an index-2 subgroup. A universal
+identity is not a tuning, so it is not a half at all — not the same half, not a fifth one, a different
+category of object. **R76's list stays at `3 + 1`.**
+
+Three physics frames then die, and the round's method note is that they die **for three different
+already-banked reasons**. This is worth separating from the eleven-deep SPECTRAL streak, because it is
+a cheaper test. A photonic band gap is by definition a range of `ω` with no real `k` — it *is* a
+dispersion relation — and R105 banked **no symbol**. A hexatic phase is by definition retained
+orientational order, and R91 banked **no angle**. The brick wall's entire content is the regulation of
+a divergence, and our surplus is the finite `2^{60906.13}` with R110's tower closing at `v = 20` and
+R109's cost-not-pathology. In each case the frame's *precondition* is a proved absence, so no
+analogy-scoring is required: **ask what structure the mechanism requires, then look it up in the
+negative ledger.** The anti-reflective coating is the exception that proves the taxonomy — it
+transports *exactly*, because the two-term `π`-shift cancellation is literally
+`\hat c(r) = ω^{rx}(1 − (−1)^r)`, vanishing on even rows and doubling on odd; and that is R104/R105's
+σ-parity split, already banked, so the transport is real and buys nothing.
+
+On the brick-wall contrast specifically, **the pre-registered kill-test fires but its stated reason
+needed correcting.** Both the note and DEEP say "theirs is fitted, ours is derived". Ours is not
+derived either: `q·log₂p = n` is an identity among the challenge's chosen parameters, exact but
+selected. The contrast survives on a better axis — **their constant is fitted to a known answer
+(`S = A/4`) and ours cannot be, because no answer is known.** Mukohyama–Israel's own mitigation should
+be quoted alongside their own epistemic label: *"ad hoc but plausible"*, but fitted once and then
+*"universal … independent of the mechanical and geometrical characteristics of the system"*. That
+mitigation is exactly what R115's one-fitted-universal-constant test is built on, so it should reach
+R115 intact rather than being flattened into "theirs was fitted".
+
+The one positive is the coexistence test, and it lands because the lower side had never been looked
+at. The prediction was two-sided; only the upper side had been measured. `#163`'s own six-seed data at
+`k = 0, 1, 2` was already in `experiments/` and shows **contiguous level sets with no interior hole**
+— at `k = 0` the six seeds are byte-identical, at `k = 2` they occupy two adjacent quanta — against
+`k = 3`'s `{2,3,7}` with a **three-wide hole**. Since six seeds is the resolution at which a gap is
+*easiest* to see, finding none below and a wide one at `k = 3` is the favourable-conditions form of
+the test. **Unimodal below, bimodal at `k = 3–4`, unimodal above.** The content beyond confirmation is
+that this **disambiguates `#163`'s two bands**: R103.4 located a narrow `ε_c` bracket (`0.09–0.13`,
+`k ∈ {3,4}`) *and* a wide `6–8`-step crossover (`k` out to `≈9`), and bimodality matches the narrow one
+exactly while failing the wide one at `k = 5`. So the bimodality window is a sharper locator of the
+transition than the mean-decay crossover. **Fences, both mandatory.** The attribution is VOCAB: two-sided
+bimodality at a transition is textbook first-order phenomenology and is not specific to the PNAS
+paper, which supplied the shape to test and nothing else — and the paper itself remains, as the scanner
+judged, technically unrelated to the prize object. And the observable is `λ_max − second_max`, i.e.
+**SPECTRAL**, so R93's triage bars the route to `harith` before the result is even stated. The cheap
+completion, registered here: **200 seeds at `k = 1, 2`**, which would raise the lower side to the upper
+side's resolution; and `200` seeds at `k = 6, 7` would test whether the wide crossover is bimodal
+anywhere above `k = 5`, which is the only way the wide-band reading could still be rescued.
+
+### R113.2 What changed
+
+```text
+   CORRECTED     THE CAPACITY LEDGER: five figures wrong by 2 to 95 bits, all five already
+                 banked exactly in sec.155.  The corrected ledger is now stated exactly and
+                 the two-numbers caution (counting deficit vs proof-length exponent) kept
+   KILLED        THE "CHECKABLE COINCIDENCE": an identity, not a coincidence -- R31.2's
+                 figure IS C(n,t) by its own definition -- and the 2-bit gap was a truncated
+                 H2 in the derivation itself (2.13 of the 2.49 bits located exactly)
+   CONFIRMED     Q = n*B, exhaustive at n = 8, 16, all weights
+   SHARPENED     THE GROUND STATES: Q = 0 <=> minimal-H closed shell, an IFF, with coarser
+                 strata strictly inside.  At n=16, t=6 the whole manifold is |H|=2
+   CONFIRMED     T(B) = n / ln((n/2 - B)/B), and the off-symmetric error at the prize's own
+                 q/m = 2^-7 is 0.0086%-0.096% -- "good approximation, not exact" quantified
+   KILLED        THE FIFTH HALF: universal, not prize-specific, hence outside R76's family
+                 by that family's own defining property.  R76 stays at 3 + 1
+   VOCAB         THE EXTREMALITY PARALLEL: on our side "extremal" and "exactly counted" are
+                 one hypothesis stated twice, so the parallel has nothing independent to
+                 transport.  A theorem there, a tautology here
+   REFUTED       sec.6(e)'s Landauer geometric D(l) prediction, by #150's measured third shape
+                 (which also refutes R93's plateau-oscillation-blow-up).  sec.6 reverts to its
+                 own re-description verdict.  #150 itself is banked in R114
+   KILLED x3     PHOTONIC BAND GAP (needs a dispersion relation: R105 NO SYMBOL, plus the
+                 needed direction is the one the scan flagged unsourced); HEXATIC PHASE
+                 (needs an angle: R91 NO ANGLE, plus R84's near-flips are TYPICAL); BRICK
+                 WALL (needs a divergence: ours is the finite 2^60906.13, R110 + R109)
+   VOCAB         THE AR COATING: transports EXACTLY onto chat(r) = omega^{rx}(1 - (-1)^r),
+                 which is R104/R105's sigma-parity split.  Real, exact, and already banked
+   CORRECTED     THE BRICK-WALL CONTRAST's stated reason: not derived-vs-fitted (ours is a
+                 chosen identity, not a derivation) but FITTED-TO-A-KNOWN-ANSWER vs
+                 FIXED-INDEPENDENTLY-OF-ANY-ANSWER.  The kill-test still fires; the
+                 Mukohyama-Israel universality mitigation must reach R115 intact
+   HANDED ON     Liu-Zhao item C (restriction, not subtraction) is the ONLY brick-wall item
+                 to survive triage -> R115, fenced: their justification is the divergence,
+                 which we do not have
+   BANKED [MEAS] THE COEXISTENCE PREDICTION CONFIRMS TWO-SIDED (lower side newly checked
+                 against #163's own k = 0,1,2 at matched 6-seed resolution) AND DISAMBIGUATES
+                 #163's TWO BANDS: bimodality matches the narrow eps_c bracket k in {3,4}
+                 exactly and fails the wide 6-8-step crossover at k = 5
+   REGISTERED    200 seeds at k = 1, 2 (raise the lower side to the upper side's resolution);
+                 200 seeds at k = 6, 7 (the only way the wide-band reading could be rescued)
+   METHOD        THE PRECONDITION TEST: ask what structure a physics mechanism REQUIRES, then
+                 look it up in the negative ledger.  Cheaper than analogy-scoring, and it
+                 decided three of this round's four frames
+   CONFIRMED     R110's consult-backwards law pays again, twice: sec.155 had already computed
+                 the entire capacity ledger exactly, and R76 had already fixed what a "half"
+                 is -- which is what kills the fifth one
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The capacity ledger offered as the answer to *"how much info fits
+in the crystal"* is **wrong in every figure and new in none** — the corrected numbers
+(`1048519.5076` for a configuration, `1048576` for the band, a `60906.1306`-bit pair surplus) were all
+computed exactly in §155 already, and the flagged "coincidence" with R39.5's brute line count is an
+**identity**, since that figure *is* `C(n,t)`, with the apparent two-bit gap manufactured by the
+derivation's own six-digit `H₂`. The temperature derivation survives intact and sharpens (`Q = nB`
+exhaustive, `Q = 0` **iff** minimal-`H` closed shell, `T = 0` at the crystal) but its candidate fifth
+half is a **universal** identity rather than a prize tuning and so is not a half at all; the three
+imported physics frames each die because the corpus has already proved absent the exact structure
+their mechanism requires — **no symbol, no angle, no divergence** — and the round's only positive is
+that the coexistence prediction **confirms on both sides** and thereby picks out which of `#163`'s two
+transition bands is the real one.

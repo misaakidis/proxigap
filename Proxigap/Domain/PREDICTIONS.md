@@ -2813,3 +2813,64 @@ Status: SPLIT.
 **METHOD — R101's PREDICTION CONFIRMED, FIFTH INSTANCE (5/5).** R110's consult-backwards law
 paid again: R99, R98, R84 and `NEG.PTE.UNIFORM.NULL` decided four of five tests between them.
 Status: CONFIRMED.
+
+---
+
+## R113 (task #175, the crystal-film round, 2026-07-31) — an arithmetic audit that deflates a flagged coincidence, and a taxonomy for killing physics imports
+
+**THE CAPACITY LEDGER IS WRONG IN EVERY FIGURE AND NEW IN NONE.** Exact values at the prize
+(`n = 2^20`, `t = n/2 − q = 520192`, `log₂p = 256`): `log₂C(n,t) = 1048519.5076` (DEEP said
+`~1048522`), band headroom `56.4924` (DEEP said `~54`), `log₂C(n−t,t) = 60962.6231` (DEEP said
+`~61055`), `log₂E[N] = 60906.1306` (DEEP said `~61000`). **All five were already computed exactly
+in §155**, where the headroom is R10's occupancy `2^{−56.5}` and the surplus is R13's annealed
+count. **Prediction: capacity arithmetic done from a hand-rounded `H₂` will be wrong by ~2 bits at
+`n = 2^20` every time — six significant figures in a per-site quantity is a two-bit error in the
+total. Use exact binomials or `lgamma`, never a quoted entropy.** Status: CORRECTED.
+
+**THE "CHECKABLE COINCIDENCE" IS AN IDENTITY.** `log₂C(n,t)` and R31.2's brute figure agree to
+**0.0076 bits**, not "within 2", because R31.2's figure *is* `C(n,t)` — ROUTES states it as
+*"enumerates the configuration space"*. **Prediction: a numerical near-agreement flagged as
+suspicious between two corpus quantities should first be checked for being the same definition
+twice; the residual gap will usually be the checker's own rounding, not signal.** Status: KILLED
+(as new content), CONFIRMED (as an identity).
+
+**THE TEMPERATURE DERIVATION SURVIVES AND SHARPENS.** `Q = nB` exhaustive at `n = 8, 16`;
+`Q = 0` **iff** minimal-`H` closed shell (an iff, not one direction — `{0,n/2}` is itself a
+subgroup), with coarser strata strictly inside; `T(B) = n/ln((n/2−B)/B)` verified, off-symmetric
+error `0.0086–0.096%` at the prize's own `q/m = 2^{−7}`. **The crystal is at `T = 0`.**
+Status: CONFIRMED.
+
+**THE FIFTH HALF DIES ON UNIVERSALITY, NOT ON SAMENESS.** `log₂C(n/2,t/2)/log₂C(n,t)` measures
+`0.49999555` at the prize and `0.49969709` at `n = 12000` (not a 2-power) — it holds *everywhere*,
+being the extensivity of binomial entropy at fixed density on an index-2 subgroup. R76's family is
+defined by prize-specificity (radical deficit `953` at `q = 3000`). **Prediction: candidate members
+of a tuned family must be tested OFF the prize before being minted; a quantity that survives
+off-prize is not a tuning of anything and belongs to a different category, not to the list.**
+Status: KILLED.
+
+**THE PRECONDITION TEST — the round's method contribution.** Three imported frames died because
+the corpus has already proved absent the exact structure each mechanism *requires*: photonic band
+gap needs a dispersion relation (R105, **no symbol**); hexatic phase needs an orientation (R91,
+**no angle**); brick wall needs a divergence to regulate (R110's finite tower + R109's
+cost-not-pathology, against our finite `2^{60906.13}`). **Prediction: asking "what structure does
+this mechanism require?" and looking it up in the negative ledger will decide most physics imports
+faster and more decisively than analogy-scoring, and will keep producing kills at the mechanism
+level rather than the resemblance level.** Status: REGISTERED (3/3 this round).
+
+**THE BRICK-WALL CONTRAST'S REASON NEEDED CORRECTING.** Not derived-vs-fitted — `q·log₂p = n` is a
+chosen identity, not a derivation — but **fitted-to-a-known-answer vs fixed-independently-of-any-
+answer**. **Prediction: "ours is derived" claims about the challenge parameters will not survive
+inspection; the defensible asymmetry is always about what the constant was fitted TO.**
+Status: CORRECTED.
+
+**THE COEXISTENCE PREDICTION CONFIRMS TWO-SIDED AND DISAMBIGUATES.** Lower side checked against
+`#163`'s own `k = 0,1,2` at matched 6-seed resolution: contiguous level sets, no interior hole
+(`k=0` byte-identical across seeds, `k=2` two adjacent quanta) against `k=3`'s `{2,3,7}` with a
+three-wide hole. Unimodal below, bimodal at `k = 3–4`, unimodal above. **It matches `#163`'s narrow
+`ε_c` bracket (`k ∈ {3,4}`) exactly and fails the wide `6–8`-step crossover at `k = 5`. Prediction:
+the bimodality window, not the mean-decay crossover, is the correct locator of the transition —
+testable now by 200 seeds at `k = 1, 2` (raise the lower side to the upper side's resolution) and at
+`k = 6, 7` (the only way the wide-band reading could be rescued).** Fenced: the observable is
+`λ_max − second_max`, SPECTRAL, so R93 bars the route to `harith`; and two-sided bimodality at a
+transition is textbook first-order phenomenology, so the PNAS attribution is VOCAB.
+Status: BANKED (measured) + REGISTERED.
