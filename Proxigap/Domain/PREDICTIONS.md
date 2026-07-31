@@ -3458,3 +3458,45 @@ for being dropped in summary — it must travel with every quotation.** Status: 
 (#53, #67, #158), not a new theorem; Theorem B over `ZMod` would be a port. **Prediction: offering it
 as a corollary is fine; presenting either as new mathematics would be the overfit.** Status: OFFERED
 with scope.
+
+---
+
+## R126 (task #189, the protected index, 2026-07-31) — no, twice over, and the third independent no-shortcut wall
+
+**AN INDEX IS A TOTAL — so R97/R98 answers the question in one line, and the diagnostic is now
+5-for-5.** A deformation-invariant weighted count is by construction a sum over the whole space;
+that is *what makes it invariant*. **Prediction: the totals/split diagnostic is now reliable enough
+to be run FIRST on any proposed attack — if the proposed object is a total, it cannot decide
+`harith`, and no amount of cleverness in its construction changes that.** Status: KILLED (arg 1).
+
+**AND PROTECTION IS EXACTLY WHAT MAKES IT BLIND.** If `I` is ε-invariant and sensitive to the
+sporadic sector, invariance forces `I` constant along a path the ε-family *measurably* traverses from
+sporadic-rich to sporadic-free — contradiction. **Prediction: not "none has been found" but NONE CAN
+EXIST. This is the classical "an index cannot see states that can be lifted", instantiated exactly —
+and it should be the first thing checked whenever a deformation-invariant quantity is proposed:
+does the deformation destroy the thing you want to detect?** Status: KILLED (arg 2, independent).
+
+**THREE CANDIDATES, THREE DISTINCT BANKED REASONS** — powder averages are orbit-*totals*; orbit
+bookkeeping is 39 bits against `~n`; σ-parity sums are spectral (R93/R106). **Prediction: when every
+candidate in a class fails for a *different* already-ledgered reason, the class is closed rather than
+under-explored — that pattern is the signature of a real wall rather than a gap.** Status: ×3.
+
+**THE PHENOMENON IS PRESENT IN ITS COUNTING HALF AND ABSENT IN ITS BRIDGING HALF.** Family A counts
+the closed-shell stratum exactly — the *same* stratum SV counts — but SV's theorem joins **two
+independently defined quantities** and **we have only one side**; nothing plays the role of the area.
+**Prediction: the missing structure is "a second, independently defined quantity to agree with", and
+this is the third and cleanest statement of the one-sidedness R113 and R117 recorded as VOCAB. Expect
+every future BPS-flavoured import to fail at exactly this joint.** Status: NATIVE (half) + ABSENT
+(half, structure named).
+
+**THIRD INDEPENDENT NO-SHORTCUT RESULT.** R111 closed quotient-by-symmetry; R124 closed
+sampling/FPRAS at the estimator (with the inversion that a proof would *disprove* `harith`); R126
+closes deformation-invariant counting. **Prediction: three shortcut classes, three independent walls
+— symmetry, second moment, totals/split. A fourth proposed shortcut should be classified against
+these three before it is developed; if it falls in none of them, that itself is the interesting
+datum.** Status: NEG, sharp form banked.
+
+**SCOPE, stated:** argument 1 carries no extra hypothesis; argument 2 is a theorem **given** the
+measured ε-connectivity, which is assumed at the prize. **Prediction: an index invariant under Galois
+and AGL but NOT under the ε-family would escape argument 2 — and would still die on argument 1.**
+Status: SCOPED.

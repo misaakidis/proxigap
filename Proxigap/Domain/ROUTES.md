@@ -30175,3 +30175,109 @@ provable while `harith` is open — one is the magnitude of a *complete sum* and
 alone (Gauss sums provable; R121's optical theorem blind; R116's connected correlators absent; R123's
 boson–fermion thread re-deriving only the identity-type easy direction), all under the mandatory
 archimedean fence that **nothing here proves, approaches, or suggests a route to the archimedean RH.**
+
+---
+
+## R126 (task #189, the protected-index question) — **NO, and for two independent reasons.** An index *is* a total and `harith` *is* a split, so the R97/R98 diagnostic answers it directly (now **5-for-5**); and independently, **protection is exactly what makes it blind** — deformation invariance plus the measured `ε`-connectivity to a sporadic-free endpoint makes invariance and sensitivity **formally incompatible**. Banked in its sharp form: **the crystal has no protected index that sees `harith`; there is no BPS shortcut to the prize** (2026-07-31)
+
+*The phenomenon-level residue of the Strominger–Vafa primary (`notes/strominger_vafa_scan.md`), whose
+engine the coordinator identified exactly: **two independently defined quantities joined by a
+PROTECTED interpolation**, the elliptic genus being moduli-independent so the weak-coupling count
+survives to the strong-coupling hole. Precondition test first. Phenomena-first format. **Coordinated
+with R123's determinantal kill-test rather than duplicating it** — that thread was already discharged
+negative there. Consulted backwards: R125 supplies the diagnostic that answers this round in one line.*
+
+### R126.0 Verdicts
+
+```text
+   PRECOND PRECONDITION TEST, RUN FIRST, AND IT ALREADY NARROWS THE FIELD.  A protected index
+   [NARROW] needs (i) A DEFORMATION FAMILY to be invariant under and (ii) A WEIGHTED COUNT that
+            is still a count.  We have (i): Galois (Gal(Q(zeta_n)/Q) = (Z/n)^x acting on
+            characters), AGL(1, Z/n) acting on the domain, and the eps-family where defined.  We
+            have (ii): powder averages (#158), orbit/triple-invariant bookkeeping (R106),
+            sigma-parity signed sums (R104).  SO THE QUESTION IS WELL POSED -- it does not die
+            on a missing precondition, which is why it deserved a round.  What it dies on is
+            structural
+   ITEM 1  THE FIRST ANSWER IS ONE LINE, AND IT IS R125's DIAGNOSTIC APPLIED: AN INDEX IS A
+   [KILL]   TOTAL.  A deformation-invariant weighted count is, by construction, a SUM OVER THE
+   [THM]    WHOLE SPACE WITH WEIGHTS -- that is what makes it invariant, since the weights
+            cancel the parts that move.  And R97/R98 banked that EXACT IDENTITIES CONSERVE
+            TOTALS AND NEVER SUPPLY THE SPLIT, while harith is a SPLIT-type question (which
+            pairs collide).  SO NO INDEX CAN SEE HARITH, for the same reason no identity can.
+            THIS MAKES THE TOTALS/SPLIT DIAGNOSTIC 5-FOR-5 this session, after R125's four:
+            (i) |G| = sqrt(p) provable, a total; (ii) R121's optical theorem blind, a total;
+            (iii) R116's connected correlators absent while totals stay fixed; (iv) R123's
+            boson-fermion thread re-deriving only the identity-type easy direction; and now
+            (v) the protected index, blind by the same argument
+   ITEM 2  THE SECOND ANSWER IS INDEPENDENT AND SHARPER, AND IT IS THE ROUND'S REAL CONTENT:
+   [KILL]   PROTECTION IS EXACTLY WHAT MAKES IT BLIND.  Suppose I is invariant under the
+   [THM]    eps-family and SENSITIVE to the sporadic sector, meaning I takes different values on
+            a sporadic-rich cell and a sporadic-free one.  R103.4/#163 MEASURED that the
+            eps-family connects them: as k = floor(eps*n) increases the sporadic count decays
+            and reaches EXACTLY ZERO (every seed zero from k = 10 at n = 32), and R112 measured
+            crash-to-exactly-zero at three further cells.  Invariance forces I to be CONSTANT
+            along that path.  Therefore I(sporadic-rich) = I(sporadic-free), contradicting
+            sensitivity.  HENCE NO eps-INVARIANT QUANTITY IS SENSITIVE TO THE SPORADIC SECTOR --
+            not "none has been found", but NONE CAN EXIST.  This is the classical shape "an
+            index cannot see states that can be lifted", instantiated exactly: the eps-family
+            lifts the sporadics, so an index protected against it must be blind to them
+   ITEM 3  THE THREE BANKED CANDIDATES, CHECKED INDIVIDUALLY, ALL FAIL -- and each fails for a
+   [KILL]   reason already in the ledger, which is the consistency check.  POWDER AVERAGES
+   [x3]     (#158, Galois-invariant and machine-checked RATIONAL) are ORBIT-AVERAGES, i.e.
+            totals over Galois orbits -- blind by item 1, and note the powder != decoherence
+            fence (R122) still applies to any use of them.  ORBIT/TRIPLE-INVARIANT BOOKKEEPING
+            (R106): R111 priced the whole symmetry budget at n*phi(n) = 2^39 = 39 BITS against
+            an ~n-bit total, so orbit bookkeeping carries essentially no information -- it
+            cannot resolve a sector it is 10^6 orders too coarse to index.  SIGMA-PARITY SIGNED
+            SUMS (R104): SPECTRAL, so R93/R106's blindness applies before anything else is
+            checked.  THREE CANDIDATES, THREE DISTINCT BANKED REASONS
+   ITEM 4  THE DETERMINANTAL THREAD IS NOT RE-OPENED, per the coordination instruction: R123
+   [CITE]   discharged it NEGATIVE one round ago and the verdict is cited, not redone --
+            determinantal POSITIVITY requires AN ORDER ON THE FIELD and R89 banked NO ORDER, so
+            "positive" is not a predicate here.  R121's forward flag on the positive
+            Grassmannian was retired there as well.  Nothing further is owed
+   PHENOM  PHENOMENON -- EXACT MICROSTATE COUNTING ACROSS REGIMES, which is what a protected
+   [NATIVE] index is FOR.  CRYSTAL-NATIVE, AND THE CRYSTAL COUNTS EXACTLY THE SAME STRATUM SV
+   [BOUND]  DOES.  Family A -- the six lenses of psum_block_eq_zero -- counts the closed-shell
+            stratum EXACTLY, by duality, with no interpolation needed because there is no
+            coupling to interpolate in.  What the crystal LACKS is not the counting but the
+            BRIDGE: SV's theorem is that two INDEPENDENTLY DEFINED quantities agree (horizon area
+            of the d=5 extremal solution; elliptic-genus count via Cardy on the symmetric
+            product), and WE HAVE ONLY ONE SIDE -- nothing here plays the role of the area.  So
+            the phenomenon is present in its counting half and absent in its bridging half, and
+            THE MISSING STRUCTURE IS NAMED: a second, independently defined quantity to agree
+            with.  That is the same one-sidedness R113 and R117 recorded as VOCAB, now at its
+            third and cleanest statement
+   ITEM 5  THE NEGATIVE, IN THE SHARP FORM THE BRIEF ASKED FOR, AND ITS EDGES.  THE CRYSTAL HAS
+   [NEG]    NO PROTECTED INDEX THAT SEES HARITH -- THERE IS NO BPS SHORTCUT TO THE PRIZE.  It
+            edges to R111 (no compression shortcut: every symmetry compressor totals tens of
+            bits against a deficit of ~10^6 orders) and to R94, and it is the THIRD independent
+            no-shortcut result: R111 closed quotient-by-symmetry, R124 closed the
+            sampling/FPRAS route (at the estimator, and with the inversion that a proof would
+            DISPROVE harith), and R126 closes deformation-invariant counting.  THREE SHORTCUT
+            CLASSES, THREE INDEPENDENT WALLS -- symmetry, second moment, and totals/split
+   FENCE   SCOPE, STATED HONESTLY.  Item 2's argument is a THEOREM GIVEN ITS HYPOTHESIS, and the
+   [SCOPE]  hypothesis is MEASURED rather than proved: that the eps-family connects a
+            sporadic-rich cell to a sporadic-free one.  That is measured at n = 32 (#163) and at
+            three cells in R112, and it is ASSUMED at the prize, where the eps-deformation is
+            not defined in the same form.  Item 1's argument carries no such hypothesis and is
+            the more robust of the two.  A candidate index invariant under Galois and AGL but
+            NOT under the eps-family would escape item 2 -- and would still die on item 1
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The protected-index question is **well posed** — we genuinely have
+the deformation families and genuinely have weighted counts — and the answer is **no, twice over**:
+an index is by construction a **total**, and R97/R98 banked that totals never supply the split that
+`harith` is, which makes the diagnostic **5-for-5** this session; and independently, **protection is
+exactly what makes it blind**, since the `ε`-family measurably connects a sporadic-rich cell to a
+sporadic-free one, so any `ε`-invariant quantity is forced constant along that path and cannot
+distinguish them — not "none has been found" but **none can exist**. All three banked candidates fail
+for three *distinct* already-ledgered reasons (powder averages are orbit-totals; orbit bookkeeping is
+39 bits against `~n`; `σ`-parity sums are spectral), the determinantal thread stays closed by R123, and
+the phenomenon a protected index exists to deliver — **exact microstate counting across regimes** — is
+present in its counting half (family A counts the closed-shell stratum exactly) and absent in its
+**bridging** half, because SV's theorem joins *two independently defined quantities* and **we have only
+one side**. Banked sharply: **no protected index sees `harith`, and there is no BPS shortcut to the
+prize** — the third independent no-shortcut result, after R111's symmetry wall and R124's second-moment
+wall.
