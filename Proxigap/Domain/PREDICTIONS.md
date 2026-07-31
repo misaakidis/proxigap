@@ -3500,3 +3500,48 @@ datum.** Status: NEG, sharp form banked.
 measured ε-connectivity, which is assumed at the prize. **Prediction: an index invariant under Galois
 and AGL but NOT under the ε-family would escape argument 2 — and would still die on argument 1.**
 Status: SCOPED.
+
+---
+
+## R127 (task #190, hole-in-the-screen, 2026-07-31) — the spectrum measured, and the counting law fires a third time
+
+**THE HOLE-MASS SPECTRUM IS MEASURED, and the maximal hole IS the closed-shell family at every cell**
+(`Λ_max = 4` at `t=4`, `6` at `t=8`, always the single syndrome-zero fibre). So R63's `Λ_max` **is**
+the family-A count and `mouths = |A| − 1`. **Prediction: `Λ_max` will remain the family-A count at
+every cell, because the forced family is the only construction guaranteed to collide — any cell where
+`Λ_max` exceeds `|A|` contains a sporadic and is sub-threshold.** Status: MEASURED.
+
+**IT IS BIMODAL — but structurally, not thermodynamically.** Two populations: **one maximal forced
+hole** and **a gas of size-2 holes hiding exactly 1 bit each** (408 at `t=8, q=3, p=97`, total hidden
+`410.58 = 408·1 + log₂6` exactly). **Prediction: the registered reading (that the `k=3–4` bimodality
+window would appear here as phase coexistence) is WRONG — the spectrum re-derives the crystal/gas
+split instead. Expect hole-language restatements to keep reproducing banked splits rather than
+revealing new ones.** Status: CORRECTED.
+
+**AND IT COLLAPSES WITH `p` TO A STABLE FLOOR** — `4321` holes at `p=17` against `409` at both `p=97`
+and `p=193`, identical spectra an octave apart. **Prediction: two primes giving identical spectra is
+the signature of the structural floor; anything above it is accidental pairs (R114, R123).**
+Status: CONFIRMED.
+
+**R63 PRE-EMPTS THE DEFINITIONS: the `log₂` hole size is a UNITS CHANGE on a banked object.**
+`mouths = Λ_max − 1`; the minimal hole hiding "1 bit" is `log₂2`. **Prediction: the new content is the
+DISTRIBUTION, which R63 did not measure — reformulations of banked objects should be mined for what
+they make measurable, not for what they redefine.** Status: PRIOR.
+
+**THE COUNTING LAW FIRES, THIRD CONSECUTIVE TIME.** "No wormholes at the prize" reduces to
+fibre-transitivity, so it is banked as a **lens on family B, not a fourth member** — family B stays at
+three. **Prediction: the law is now reliable enough that any new one-sentence phrasing of `harith`
+should be assumed a lens until an inequivalence is proved.** Status: LENS.
+
+**WHERE HOLES LIVE: both halves confirmed.** AGL orbit **no** (39 bits, a rounding error);
+energy/disorder ladder **yes**, with R115's far-edge inversion as measured confirmation. Phenomenon
+line: **holes concentrate where information density is highest and the vacuum's neighbourhood is
+measured hole-free** — the crystal's "collapse needs matter". **MANDATORY FENCE: `d` is undefined at
+the prize, so this is SUB-THRESHOLD-ONLY.** **Prediction: this fence is the most likely to be dropped
+in any retelling, because the phenomenon line is quotable and the fence is not.** Status: CONFIRMED +
+FENCED.
+
+**AND THE VACUUM'S EMPTINESS IS NOW MEASURED TWICE** — radially (R115) and spectrally (the family-A
+fibre is the unique maximal hole and the only one surviving to large `p`). **Prediction: independent
+confirmation from two different observables is the strongest form available in this programme; look
+for it before treating any phenomenon line as established.** Status: DOUBLE-CONFIRMED.

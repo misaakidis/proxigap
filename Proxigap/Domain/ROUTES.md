@@ -30281,3 +30281,111 @@ present in its counting half (family A counts the closed-shell stratum exactly) 
 one side**. Banked sharply: **no protected index sees `harith`, and there is no BPS shortcut to the
 prize** — the third independent no-shortcut result, after R111's symmetry wall and R124's second-moment
 wall.
+
+---
+
+## R127 (task #190, hole-in-the-screen) — the hole-mass spectrum is **measured**, and it **is** bimodal — but the two populations are **one maximal hole (family A) and many minimal 1-bit holes (the sporadics)**, not a phase coexistence. R63 pre-empts the definitions, so the log₂ measure is a **units change on a banked object**; the counting law fires and "no wormholes at the prize" is banked as a **LENS on family B, not a fourth member** (2026-07-31)
+
+*Discharges the three refinements registered forward in R121 and pre-adjudicated in R122. **R63 was
+read first**, as required, and it pre-empts more than expected. Measurement in
+`experiments/r127_hole_spectrum.py`, exhaustive and exact at `n = 16`. Precondition test first;
+phenomena-first format.*
+
+### R127.0 Verdicts
+
+```text
+   ITEM 1  THE HOLE-MASS SPECTRUM EXISTS, IS CHEAP, AND IS MEASURED HERE FOR THE FIRST TIME --
+   [MEAS]   the honest product R122 predicted.  A HOLE is a DEGENERATE FIBRE (class size >= 2);
+   [EXACT]  its size in bits is log2(class size); R63 banked MOUTHS = Lambda_max - 1.  Exhaustive
+            fibre-size distributions at n = 16:
+
+              cell                fibres   holes   Lambda_max   hidden bits   spectrum
+              t=4 q=3 p=97         1817       1        4            2.00      {1:1816, 4:1}
+              t=4 q=3 p=193        1817       1        4            2.00      {1:1816, 4:1}
+              t=4 q=2 p=193        1801      17        4           18.00      {1:1784, 2:16, 4:1}
+              t=8 q=3 p=97        12457     409        6          410.58      {1:12048, 2:408, 6:1}
+              t=8 q=3 p=193       12457     409        6          410.58      {1:12048, 2:408, 6:1}
+              t=8 q=2 p=193       10817    1777        6         1929.41      {1:9040, 2:1544, ...}
+
+            THE MAXIMAL HOLE IS EXACTLY THE CLOSED-SHELL FAMILY, at every cell: Lambda_max = 4 at
+            (t=4) is the four D=4 block configurations, Lambda_max = 6 at (t=8) is the C(4,2)
+            block configurations, and there is EXACTLY ONE such fibre -- the syndrome-zero one.
+            So R63's Lambda_max IS the family-A count, and MOUTHS = |family A| - 1
+   ITEM 1b AND THE SPECTRUM IS GENUINELY BIMODAL -- BUT NOT WITH THE POPULATIONS THE REFINEMENT
+   [CORR]   EXPECTED.  The registered reading was that the banked bimodality window (k = 3-4)
+            would read as two hole populations, i.e. a phase coexistence.  MEASURED, THE TWO
+            POPULATIONS ARE STRUCTURAL, NOT THERMODYNAMIC: (i) ONE MAXIMAL HOLE, the forced
+            closed-shell family, and (ii) MANY MINIMAL HOLES OF SIZE EXACTLY 2, each hiding
+            EXACTLY ONE BIT -- 408 of them at (t=8, q=3, p=97), against 12048 singleton fibres.
+            The user's "the minimal hole hides exactly 1 bit" is CONFIRMED and is the DOMINANT
+            population.  So the spectrum re-derives the corpus's own crystal/gas split rather
+            than revealing a coexistence: ONE BIG FORCED HOLE PLUS A GAS OF 1-BIT HOLES
+   ITEM 1c AND THE SPECTRUM COLLAPSES WITH p, EXACTLY AS THE BANKED ACCIDENTAL-PAIR PHENOMENON
+   [CONF]   PREDICTS.  At (t=8, q=3): p = 17 gives 4321 holes and 6293.78 hidden bits; p = 97
+            and p = 193 both give 409 holes and 410.58 bits -- and 410.58 = 408 * 1 + log2(6)
+            EXACTLY, i.e. 408 one-bit holes plus the family-A hole.  Two primes an octave apart
+            giving IDENTICAL spectra is the stable floor; the small-p excess is accidental
+            pairs, the same signature R114 and R123 recorded
+   ITEM 2  HARITH, IN HOLE LANGUAGE: THE ONLY DEGENERATE FIBRES ARE THE FORCED ONES.  That is
+   [LENS]   what "no wormholes at the prize" means once the definitions are R63's -- the 1-bit
+   [LAW]    population is empty and only the family-A hole survives.  THE COUNTING LAW FIRES, AS
+            REGISTERED: this REDUCES to fibre-transitivity/vacuum-uniqueness, so it is BANKED AS
+            A LENS ON FAMILY B AND NOT AS A FOURTH FAMILY-B MEMBER.  R109/R110's counting law
+            holds at three; this is its third consecutive successful application after R121's
+            quantization attribution and R122's fibre-is-not-a-wavefunction correction
+   ITEM 3  R63 PRE-EMPTS MORE THAN THE REFINEMENT ASSUMED, and the honest consequence is a UNITS
+   [PRIOR]  CHANGE.  R63 banked, EXACT and PRICED: the census fibre IS the PTE-equivalence class
+            of M together with its wormhole partners; Lambda_max = max class size; MOUTHS =
+            Lambda_max - 1; harith = "no configuration has more than 2^128 - 1 mouths", recorded
+            there as the best one-sentence statement of the prize for physicists; ER=EPR is A
+            TAUTOLOGY IN-MODEL; and "one and all" is A PUN.  So the user's hole size
+            log2(orbit-count) is R63's MOUTH COUNT IN LOG UNITS -- a fibre with Lambda_max
+            members has Lambda_max - 1 mouths, and the minimal hole (2 members, 1 mouth) hiding
+            "exactly 1 bit" is log2(2).  A UNITS CHANGE ON A BANKED OBJECT, NOT A NEW OBJECT.
+            What IS new is the SPECTRUM -- the distribution, which R63 did not measure
+   ITEM 4  THE WORMHOLE SUB-ITEMS, ADJUDICATED AS REGISTERED.  (a) NO INTER-HOLE NETWORK WITHIN
+   [CONF]   AN INSTANCE: CONFIRMED, and trivially -- the syndrome map is a FUNCTION, so fibres
+            are disjoint by construction and conditioning on different outcomes gives disjoint
+            sectors.  (b) EACH HOLE IS A BRIDGE INTERNALLY: CONFIRMED as a reading -- a
+            degenerate fibre is one boundary datum with >= 2 interiors -- and this is R63's mouth
+            bundle restated.  (c) HOMOMETRY AS A SECOND, INCOMPARABLE LINKAGE SPECIES: CARRIED,
+            R103 measured fibre-equivalence and homometry INCOMPARABLE with zero crystal leaks
+            at stage 1, so SYNDROME-BRIDGES (amplitude-level) and INTENSITY-BRIDGES (the phase
+            problem's) are different species and the dictionary must keep them apart.
+            (d) CROSS-INSTANCE LINKING lives in the ENSEMBLE direction only -- the measured
+            prime-to-prime variation, which item 1c shows directly (4321 holes at p = 17 against
+            409 at p = 97).  (e) FENCE HELD: NO METRIC, the throat is a SYNDROME VALUE and NOT
+            A PLACE
+   ITEM 5  WHERE HOLES LIVE: BOTH HALVES CONFIRMED, WITH THE FENCE STATED.  (a) IF "ORBIT" MEANS
+   [CONF]   AGL ORBIT, NO -- R111 priced the whole symmetry budget at n*phi(n) = 2^39 = 39 bits
+   [FENCE]  against an ~n-bit total, a rounding error, so orbit size carries essentially no
+            information.  (b) IF "ORBIT" MEANS THE ENERGY/DISORDER LADDER, YES, and it is banked
+            thermodynamics: class entropy grows monotonically with B from the crystal (T = 0,
+            near-zero class entropy, fully reconstructible -- family A proves the vacuum holds NO
+            hidden information) to the typical configurations (T = infinity, maximal entropy).
+            MEASURED CONFIRMATION IS R115's FAR-EDGE INVERSION: 87% of sporadic mass at
+            d in {3,4} with d = 1 EXACTLY EMPTY at t = 8.  PHENOMENON LINE: HOLES CONCENTRATE
+            WHERE INFORMATION DENSITY IS HIGHEST AND THE VACUUM'S NEIGHBOURHOOD IS MEASURED
+            HOLE-FREE -- the crystal's version of "collapse needs matter".  MANDATORY FENCE,
+            STATED EXPLICITLY AS REQUIRED: d IS UNDEFINED AT THE PRIZE (R115 -- the closed-shell
+            family is empty there), SO THE LOCATION STATEMENT IS SUB-THRESHOLD-ONLY
+   ITEM 5b AND ITEM 1 SUPPLIES AN INDEPENDENT CONFIRMATION OF 5(b) THAT R115 COULD NOT: the
+   [MEAS]   family-A fibre is the UNIQUE maximal hole, and it is the ONLY hole that survives to
+            large p -- so the vacuum's own fibre is exactly the forced one and carries no
+            unforced degeneracy.  "The vacuum holds no hidden information" is therefore measured
+            twice, from the radial side (R115) and from the spectral side (here)
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The hole-mass spectrum is real, cheap and now **measured**: at
+`n = 16` the maximal hole is *exactly* the closed-shell family at every cell (`Λ_max = 4` at `t=4`,
+`6` at `t=8`, always a single syndrome-zero fibre, so `Λ_max` **is** the family-A count and
+`mouths = |A| − 1`), and the spectrum **is** bimodal — but its two populations are **structural, not
+thermodynamic**: one maximal forced hole plus a **gas of minimal holes of size exactly 2, each hiding
+exactly one bit** (408 of them at `t=8, q=3, p=97`, with the total hidden information `410.58 = 408·1 +
+log₂6` exactly), collapsing to that stable floor as `p` grows in the banked accidental-pair signature.
+R63 pre-empts the definitions — fibre = PTE-class = mouth bundle, `mouths = Λ_max − 1`, ER=EPR a
+tautology in-model — so the `log₂` measure is a **units change on a banked object** and the new content
+is the **distribution**; `harith` in this language reads *the only degenerate fibres are the forced
+ones*, which reduces to fibre-transitivity, so **the counting law fires and it is banked as a lens on
+family B, not a fourth member** — its third consecutive successful application.
