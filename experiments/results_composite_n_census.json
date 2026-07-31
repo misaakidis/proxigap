@@ -1,0 +1,323 @@
+{
+ "task": "177-item-3",
+ "title": "The composite-n census -- an unprobed axis, checked and then run",
+ "blind_spot_check": {
+  "claim_as_stated": "EVERY instance the census has ever run is a 2-power (n=16,32,64,...)",
+  "finding": "PARTIALLY FALSE at the repo level, TRUE for THIS session's specific machinery. Searching experiments/*.py for actual domain sizes (not loop variables) finds composite n WAS run before -- experiments/g1_mixed_radix_richer_forms.py, middle_m_sweep_part{A,B}.py, tower_detector.py, c1_T2_census.py (and others) use n in {12,20,24,28,30,40,44,48,56,80,88,96,112,...} via a DIFFERENT toolset (Z[zeta_n] cyclotomic reduction, the 'GFA predictor'/no-glass conditional), and found a real result: an odd prime factor q|n gives a Theta(n) syndrome-0 mu_q-coset collision floor, vs O(1) for a pure 2-power. That answers 'does an odd factor create MORE structure' -- a DIFFERENT question from 'do the 2-part and 3-part lose their symmetries at DIFFERENT thresholds, with an intermediate phase carrying only one'. The latter, tested with THIS session's own crystal/gas machinery (is_block_config/crystal_term, #56-#177), had genuinely NOT been run -- that gap is real and this task closes it."
+ },
+ "method": {
+  "part_a": "EXACT, closed-form: crystal_term(n,t,q) already sums over EVERY divisor E|n with E>q (not just 2-powers) -- no modification needed. Decomposed the sum by divisor to see which E's are 'alive' (E>q) as q sweeps, split into pure-2, pure-3, and mixed divisor families.",
+  "part_b": "MEASURED: for n=2^a*3^b, D2=2, D3=3 (smallest nontrivial pure divisors), t=lcm(2,3)=6 (smallest t testing both simultaneously). Ran the exact census (census_with_witnesses, unchanged) and classified every disjoint syndrome-matching pair by (is_block_config(*,n,2), is_block_config(*,n,3)) into BOTH/ONLY_2/ONLY_3/NEITHER.",
+  "prime_selection_bug_fixed": "First attempt used the smallest valid prime per n, which caused an O(bucket^2) blowup at n=36 (confirmed directly: sum of squared bucket sizes = 3.76 BILLION at q=1, would have taken hours) -- this session's most common failure mode, hit again. A first fix targeting average bucket size ~2000 was STILL insufficient (same 3.76B number, since averages hide the quadratic cost). Properly fixed by targeting the SUM-OF-SQUARES directly: p ~ C(n,t)^2 / 10^7, giving p=379,369 for n=36 (vs the smallest valid prime 37) and completing in 3-6s instead of hanging."
+ },
+ "part_a_divisor_structure": {
+  "n12_t6": {
+   "pure2": [
+    2,
+    4
+   ],
+   "pure3": [
+    3
+   ],
+   "thresholds_pure2": {
+    "2": 1,
+    "4": 3
+   },
+   "thresholds_pure3": {
+    "3": 2
+   }
+  },
+  "n24_t12": {
+   "pure2": [
+    2,
+    4,
+    8
+   ],
+   "pure3": [
+    3
+   ],
+   "thresholds_pure2": {
+    "2": 1,
+    "4": 3,
+    "8": 7
+   },
+   "thresholds_pure3": {
+    "3": 2
+   }
+  },
+  "n36_t18": {
+   "pure2": [
+    2
+   ],
+   "pure3": [
+    3,
+    9
+   ],
+   "thresholds_pure2": {
+    "2": 1
+   },
+   "thresholds_pure3": {
+    "3": 2,
+    "9": 8
+   }
+  },
+  "n48_t24": {
+   "note": "t=n/2 used for part A only, larger than part B's t=6"
+  },
+  "n72_t36": {
+   "pure2": [
+    2,
+    4
+   ],
+   "pure3": [
+    3,
+    9
+   ],
+   "thresholds_pure2": {
+    "2": 1,
+    "4": 3
+   },
+   "thresholds_pure3": {
+    "3": 2,
+    "9": 8
+   }
+  },
+  "note": "each divisor E's OWN threshold is mechanically q=E-1 (trivial algebra, E active iff E>q) -- the substantive question is not this per-divisor staircase (which exists for ANY n with multiple divisors, prime-power or not) but whether the MEASURED census (part B) shows a genuine population gap between the two families, which it does."
+ },
+ "part_b_measured": {
+  "12": [
+   {
+    "q": 1,
+    "p": 13,
+    "BOTH": 2,
+    "ONLY_2": 18,
+    "ONLY_3": 4,
+    "NEITHER": 48,
+    "total": 72
+   },
+   {
+    "q": 2,
+    "p": 13,
+    "BOTH": 2,
+    "ONLY_2": 0,
+    "ONLY_3": 4,
+    "NEITHER": 0,
+    "total": 6
+   },
+   {
+    "q": 3,
+    "p": 13,
+    "BOTH": 2,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 2
+   },
+   {
+    "q": 4,
+    "p": 13,
+    "BOTH": 2,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 2
+   },
+   {
+    "q": 5,
+    "p": 13,
+    "BOTH": 2,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 2
+   },
+   {
+    "q": 6,
+    "p": 13,
+    "BOTH": 0,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 0
+   }
+  ],
+  "24": [
+   {
+    "q": 1,
+    "p": 1801,
+    "BOTH": 12,
+    "ONLY_2": 18468,
+    "ONLY_3": 408,
+    "NEITHER": 1375416,
+    "total": 1394304
+   },
+   {
+    "q": 2,
+    "p": 1801,
+    "BOTH": 12,
+    "ONLY_2": 72,
+    "ONLY_3": 408,
+    "NEITHER": 1848,
+    "total": 2340
+   },
+   {
+    "q": 3,
+    "p": 1801,
+    "BOTH": 12,
+    "ONLY_2": 72,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 84
+   },
+   {
+    "q": 4,
+    "p": 1801,
+    "BOTH": 12,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 12
+   },
+   {
+    "q": 5,
+    "p": 1801,
+    "BOTH": 12,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 12
+   },
+   {
+    "q": 6,
+    "p": 1801,
+    "BOTH": 0,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 0
+   }
+  ],
+  "36": [
+   {
+    "q": 1,
+    "p": 379369,
+    "BOTH": 30,
+    "ONLY_2": 371250,
+    "ONLY_3": 2940,
+    "NEITHER": 3943584,
+    "total": 4317804
+   },
+   {
+    "q": 2,
+    "p": 379369,
+    "BOTH": 30,
+    "ONLY_2": 216,
+    "ONLY_3": 2940,
+    "NEITHER": 3456,
+    "total": 6642
+   },
+   {
+    "q": 3,
+    "p": 379369,
+    "BOTH": 30,
+    "ONLY_2": 216,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 246
+   },
+   {
+    "q": 4,
+    "p": 379369,
+    "BOTH": 30,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 30
+   },
+   {
+    "q": 5,
+    "p": 379369,
+    "BOTH": 30,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 30
+   },
+   {
+    "q": 6,
+    "p": 379369,
+    "BOTH": 0,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 0
+   }
+  ],
+  "48": [
+   {
+    "q": 1,
+    "p": 15058993,
+    "BOTH": 56,
+    "ONLY_2": 2691864,
+    "ONLY_3": 10864,
+    "NEITHER": 11027232,
+    "total": 13730016
+   },
+   {
+    "q": 2,
+    "p": 15058993,
+    "BOTH": 56,
+    "ONLY_2": 432,
+    "ONLY_3": 10864,
+    "NEITHER": 10368,
+    "total": 21720
+   },
+   {
+    "q": 3,
+    "p": 15058993,
+    "BOTH": 56,
+    "ONLY_2": 432,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 488
+   },
+   {
+    "q": 4,
+    "p": 15058993,
+    "BOTH": 56,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 56
+   },
+   {
+    "q": 5,
+    "p": 15058993,
+    "BOTH": 56,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 56
+   },
+   {
+    "q": 6,
+    "p": 15058993,
+    "BOTH": 0,
+    "ONLY_2": 0,
+    "ONLY_3": 0,
+    "NEITHER": 0,
+    "total": 0
+   }
+  ]
+ },
+ "headline": {
+  "finding": "CONFIRMED: composite n shows TWO SEPARABLE transitions with a genuine intermediate phase, in ALL FOUR n tested (12, 24, 36, 48). In every case there is a q where ONLY_2 and ONLY_3 are NOT both zero and NOT both nonzero -- a real window where one prime's block symmetry survives in the matching-pair population while the other's has already vanished:",
+  "n12": "q=2: ONLY_3=4 > 0 while ONLY_2=0 -- the 3-symmetry survives alone.",
+  "n24": "q=3: ONLY_2=72 > 0 while ONLY_3=0 -- the 2-symmetry survives alone.",
+  "n36": "q=3: ONLY_2=216 > 0 while ONLY_3=0 -- the 2-symmetry survives alone.",
+  "n48": "q=3: ONLY_2=432 > 0 while ONLY_3=0 -- the 2-symmetry survives alone.",
+  "which_survives_longer": "NOT a fixed universal ordering: at n=12 the 3-symmetry outlives the 2-symmetry; at n=24, 36, 48 the 2-symmetry outlives the 3-symmetry. The 3-symmetry's death is CLEAN everywhere (always exactly at q=3, matching crystal_term's exact q=E-1=2 threshold with no smearing); the 2-symmetry's theoretical threshold is q=2, but ACCIDENTAL (non-forced) ONLY_2 pairs persist an extra step to q=3 at n=24,36,48 (not at n=12) -- more subsets at larger n gives more chances for coincidental matches beyond the forced threshold, not a change in which prime's structure is 'stronger'.",
+  "contrast_with_2power": "Pure 2-power n structurally CANNOT show this at all: D=3 is not even a valid divisor (is_block_config returns False identically when 3 does not divide n), so ONLY_3 and BOTH are trivially zero everywhere, and the census can only ever show ONE transition (ONLY_2 dropping straight to NEITHER=0) -- exactly what #177 item 2 (run the same day, same machinery) measured directly: n=16/32/64 all show a single sharp drop, no intermediate phase. The chain-vs-grid subgroup-lattice prediction is confirmed on both sides: ONE transition when the lattice is a chain (pure 2-power), TWO SEPARABLE transitions when it is a genuine 2D grid (composite n=2^a*3^b)."
+ },
+ "scope": "n=72 was run for part A (exact, cheap) but not part B (measured): C(72,6)=156,238,908 exceeds the 15M safety cap even before considering the O(bucket^2) risk -- honest-skipped, not silently substituted. All other n (12,24,36,48) are exhaustive, exact measurements, not samples."
+}
