@@ -30910,3 +30910,316 @@ an *addition*; no clockless claim acquires a clock); R123's three-fold spin stat
 quoted whole (double cover **yes**, spin structure on a manifold **no**, chirality **not definable**);
 and R124's inversion — **an FPRAS proof would *disprove* `harith`**, so the one genuine candidate attack
 points the opposite way from the one assumed.
+
+## R132 (task #195, the vacuum-formula question) — the mechanism dies on the precondition test in one line, and the phenomenon half yields **a theorem, a disambiguation and a not-posable**: the vacuum data is `(E = 0, Ω = C(n/2, t/2), gap = n/2)` with a **one-line proof** (σ-invariance halves the period) and it is `Ω(0)` of R113's banked density of states; `F = E − TS ≡ 0` is **a constant zero function of `(n,t)`**, which kills the pressure route *uniformly over every choice of volume*; and there are **two vacua, not one** — the `Q`-vacuum banked here is TOTAL-type and strictly **contains** family B's `H`-vacuum whenever `D > 2` (2026-07-31)
+
+*Adjudicates `notes/dust_pressure_scan.md` (Luongo & Muccino, PRD **98**, 103520 (2018); raw-PDF verified
+by the scanner). Precondition test first, as standing policy. **Reasoner #6's handoff note (`4c2678f`,
+appended above) is consulted first and supplies the round's central kill**, relayed to this reasoner by
+the orchestrator mid-round and adopted verbatim: there is no banked `(n,t)` at the cosmological instance
+and there cannot be one from `F` alone. R131's off-tuning result binds throughout. Verification in
+`experiments/r132_vacuum_state_triple.py` — exhaustive over all `2^n` configurations at `n = 4, 8, 16`
+(plus `n = 20` as an informational non-2-power cell), exact integer binomials elsewhere, no floats in any
+counting step. **R53/R54 armed hard; R120's type-level ceiling is the ceiling.***
+
+### R132.0 Verdicts
+
+```text
+   PRECOND PRECONDITION TEST, RUN FIRST, AND IT KILLS THE MECHANISM HALF IN ONE LINE, EXACTLY AS
+   [KILL]   PRE-REGISTERED.  Luongo-Muccino's mechanism presupposes, quoted from the scan with
+            equation numbers: the conformal-Newtonian FRW metric ds^2 = a(tau)^2[(1+2Phi)dtau^2 -
+            (1-2Phi)dx^2], LINEARIZED EINSTEIN EQUATIONS (their 4.2-4.4), UNMODIFIED GR, and a
+            standard FRW background a(t), H.  NONE OF THE FOUR EXISTS HERE: no metric (R91 no
+            angle, R110 killed the comparison-geometry import), no Einstein equations and no
+            gravitating sector (R120, and that absence is what made the CC comparison a category
+            error), no expansion and no background evolution at all (R107 path-independence,
+            R105 no symbol).  DEAD BEFORE ADJUDICATION.  Their symmetry-breaking phase
+            transition is additionally an EVENT and would need R124's added layer even to be
+            stated -- the same obstruction R129/R130 recorded for Platonic interconversion
+   PRECOND AND THE PRECONDITION TEST DOES ITS SECOND JOB, THE ONE R119 FOUND: IT PARTITIONS.  The
+   [SPLIT]  paper's transportable-shaped piece is NOT metric but THERMODYNAMIC -- "a positive
+            Helmholtz free-energy naturally leads to a negative pressure without introducing by
+            hand any dark energy term" -- so the round splits cleanly into a dead metric half and
+            a live thermodynamic half, and all the work below is in the second
+   ITEM 1  THE VACUUM DEGENERACY IS EXACTLY C(n/2, t/2), AND IT IS A ONE-LINE THEOREM RATHER
+   [THM]    THAN A MEASUREMENT.  Q = 0 iff c is sigma-INVARIANT (R107), i.e. c(x) = c(x + n/2)
+   [EXACT]  for all x; such a c is DETERMINED BY ITS RESTRICTION TO A HALF-PERIOD, and weight t
+            forces that restriction to have weight t/2.  Hence the count is C(n/2, t/2) for even
+            t and 0 for odd t.  VERIFIED EXHAUSTIVELY over all 2^n configurations at n = 4, 8, 16
+            (and n = 20, non-2-power, as a check that the halving argument needs only n even):
+            ZERO MISMATCHES at every weight.  At n = 16 the vector is
+            1,0,8,0,28,0,56,0,70,0,56,0,28,0,8,0,1, reproducing R113's three measured cells
+            (t = 4 -> 28, t = 6 -> 56, t = 8 -> 70) as special cases of the closed form
+   ITEM 1b AND IT IS NOT NEW CONTENT: IT IS Omega(0) OF R113's BANKED DENSITY OF STATES, WHICH IS
+   [SIZE]   THE HONEST SIZING AND IS RECORDED AS SUCH UNDER THE ANTI-OVERFIT CLAUSE.  R113 banked
+            Omega(B) = C(m,B) * 2^B * C(m-B, (t-B)/2) with m = n/2; at B = 0 this is
+            C(m,0)*1*C(m, t/2) = C(n/2, t/2) IDENTICALLY.  CHECKED at (n,t) = (16,8), (16,6),
+            (16,4), (32,12), (64,30), and the density of states checked COMPLETE at three cells
+            (sum_B Omega(B) = C(n,t) exactly).  So the "vacuum formula" is a banked object
+            evaluated at its bottom rung.  THAT IS STILL WORTH BANKING -- it had never been
+            written down as a formula and it is what the user's question asks for -- but it is
+            NOT a new theorem and is not counted as one
+   ITEM 2  THE THIRD SLOT IS A GAP, WHICH IS THE ROUND'S SMALL EARNED SHARPENING.  The brief's
+   [CONF]   triple named "surface tension n/2" third.  Correctly stated, n/2 is the MINIMAL
+            NONZERO VALUE OF Q: since Q(c) = (n/2) sum_{x<n/2} d(x)^2 with d integer-valued, the
+            spectrum of Q on integer configurations is exactly (n/2)*Z_{>=0}.  So the vacuum data
+            is the STANDARD BOTTOM-OF-SPECTRUM TRIPLE -- ground energy, ground degeneracy, gap =
+            (0, C(n/2, t/2), n/2) -- and R107 already banked that the gap, the action quantum and
+            the crystal-gas surface tension are ONE NUMBER, so this adds a reading and not a
+            fourth name.  Stating it as a GAP is what makes the triple a vacuum FORMULA in the
+            ordinary sense rather than three assorted constants
+   ITEM 3  THE DISAMBIGUATION THAT PROTECTS FAMILY B, AND IT IS THE ROUND'S MOST IMPORTANT
+   [CORR]   SENTENCE BECAUSE THE COLLISION IS REAL.  THE CORPUS HAS TWO VACUA AND THEY ARE
+   [FENCE]  DIFFERENT OBJECTS.  (i) THE Q-VACUUM, this round's: Q = sum_{m ODD} |chat(m)|^2 = 0,
+            i.e. unions of cosets of the MINIMAL subgroup {0, n/2}, count C(n/2, t/2), R107/R113.
+            (ii) THE H-VACUUM, family B's: H = sum_{r <= q} ||p_r(M)||^2 = 0, i.e. unions of
+            d0(q)-BLOCKS -- VACUUM.CRYSTAL.CHAR0.THM, a theorem over C and OVER F_p IT IS harith
+            ITSELF.  R107's OWN FENCE ALREADY SEPARATES THEM and was found on re-reading rather
+            than invented here: "Q = 0 iff sigma-invariant IS block-periodicity AT D = 2 but is
+            STRICTLY WEAKER for D > 2."  So H-VACUUM IS A SUBSET OF Q-VACUUM, with equality iff
+            D = 2.  MEASURED at n = 16, t = 8: Q-vacuum 70, block-unions 70 / 6 / 2 at D = 2/4/8;
+            at n = 32, t = 16: 12870 and 12870 / 70 / 6 / 2.  AT THE PRIZE D = d0(4096) = 8192,
+            so the two are enormously far apart.  CONSEQUENCE, BINDING: the vacuum formula banked
+            here says NOTHING WHATEVER about family B's vacuum uniqueness, and any future round
+            reading "the vacuum is C(n/2,t/2)-degenerate" as bearing on harith is reading the
+            wrong vacuum
+   ITEM 3b AND THE TRIAGE SORTS THE TWO CORRECTLY, WHICH IS A FURTHER CONSISTENCY INSTANCE RATHER
+   [TRIAGE] THAN A NEW RESULT.  The Q-vacuum count is TOTAL-type: provable in one line, BLIND
+            (it does not distinguish configurations inside the vacuum, and it is a function of
+            (n,t) alone with no dependence on p).  The H-vacuum's uniqueness is SPLIT-type: it
+            IS harith over F_p.  TWO VACUA, TWO TRIAGE CLASSES, and the fact that the provable
+            one is the LARGER one is exactly the right shape -- the total sees the coarse object
+            and is blind to the fine one strictly inside it.  DELIBERATELY NOT COUNTED as a new
+            totals instance: it is a banked object re-read, and R133's seventh slot stays clean
+   ITEM 4  THE F = 0 BOUNDARY: THE PLACEMENT IS A DEGENERACY, NOT CONTENT -- BUT THE FUNCTION-
+   [SPLIT]  LEVEL STATEMENT IS CONTENT, AND IT IS THE STRONGER KILL.  THE ORCHESTRATOR'S
+   [EXACT]  OBSERVATION, ADJUDICATED IN TWO PARTS.  (a) COINCIDENCE, at the level of "our vacuum
+            sits on the boundary their positivity argument leans against": F = E - TS = 0 - 0*S,
+            and BOTH factors vanish, so F carries EXACTLY the information E = 0 AND NOTHING MORE.
+            The entropy -- 524255.09 bits at the prize -- IS INVISIBLE IN F.  A Helmholtz free
+            energy whose entropic term is annihilated is not a free energy doing any work; the
+            boundary placement is an artefact of T = 0, i.e. of the SAME fact as E = 0.  No
+            content.  (b) CONTENT, at the level of the FUNCTION: F(n,t) = 0 for EVERY admissible
+            (n,t) on the vacuum branch, so F IS THE CONSTANT ZERO FUNCTION THERE.  Their
+            mechanism needs F to be POSITIVE and to VARY (P = -dF/dV).  Ours is identically zero,
+            so EVERY partial derivative of it vanishes, WHATEVER volume-like parameter one might
+            supply.  THE PRESSURE ROUTE THEREFORE DIES UNIFORMLY OVER ALL CHOICES OF V rather
+            than for want of a particular one -- a stronger and cleaner kill than "we have no
+            volume", and it does not require us to mint a volume in order to say it
+   ITEM 5  AND THE VOLUME ITSELF IS ALREADY BANKED-ABSENT, SO THE ROUTE DIES A SECOND TIME AND
+   [KILL]   THE SECOND DEATH IS A ONE-LINER FROM THE NEGATIVE LEDGER.  P = -dF/dV needs a volume;
+            the brief's candidate nearest object is R107's surface tension n/2.  R107 ALREADY
+            REFUSED EXACTLY THIS: "THE CURVATURE HALF IS REFUSED OUTRIGHT: a Young-Laplace
+            identity needs a PRESSURE and a CURVATURE and we have neither."  The import
+            re-requests, from the other side, the very object R107 declined to mint.  Attribution
+            hygiene fires here in its intended role -- the negative ledger is a lookup table, and
+            the lookup returns a hit.  CUT IN ONE LINE, no new work
+   ITEM 6  NOT POSABLE AT THE COSMOLOGICAL INSTANCE -- REASONER #6's KILL, ADOPTED AND QUANTIFIED.
+   [KILL]   F(v) determines p* AND NOTHING ELSE.  Admissibility asks only n | p* - 1 = 3*2^408, so
+   [EXACT]  n ranges over 408 distinct 2-powers and t over every even value with 2t <= n: ABOUT
+            2^407 FREE (n,t) PAIRS, exactly 3305279843951242994759576540163855199142023414821406
+            09642324397637202895618155672912594605219857642423795606012511679152535.  THE VACUUM
+            TRIPLE HAS NO ARGUMENTS THERE.  Contrast the prize, where (n,t) = (2^20, 520192) is
+            pinned by TWO independent tunings -- and R131 PROVED one of them arithmetically
+            unavailable over p*, since log2 p* = 410 = 2*205 with 205 odd, so no 2-power-n
+            knife-edge exists.  SO THE FORMULA HALF IS NOT MERELY UNSUPPORTED, IT IS NOT POSABLE,
+            and that verdict is reached BEFORE the R53/R54 fences are invoked.  The phenomenon
+            half survives untouched, being type-level and needing no instance
+   ITEM 6b THE TRIPLE AT THE ONE INSTANCE WHERE IT DOES EVALUATE, FOR THE RECORD.  At the prize
+   [MEAS]   (n,t) = (2^20, 520192): E = 0 exactly; S = log2 C(2^19, 260096) = 524255.0909 bits
+            (exact integer cross-check: C(2^19,260096) has bit length 524256); gap = n/2 =
+            524288; T = 0; F = 0.  The ratio S/log2 C(n,t) = 0.49999555 reproduces R113's
+            measured figure TO ALL EIGHT DIGITS, which is the round's independent consistency
+            check on the whole construction.  AND THE R131 CONSTRAINT TRAVELS WITH IT: the
+            universe instance's vacuum has NO CAPACITY IDENTITY AVAILABLE, so this evaluation is
+            available at the TUNED instance only and by arithmetic cannot be repeated at the
+            MINIMAL one
+   PHENOM  PHENOMENON -- "A VACUUM COMPONENT WITH A NONSTANDARD EQUATION OF STATE".  IT SPLITS,
+   [NATIVE] AND BOTH HALVES GET A DIFFERENT MODE, WHICH IS WHY THE FORMAT EARNS ITS KEEP HERE.
+   [ABSENT] (i) THE VACUUM AS AN OBJECT: CRYSTAL-NATIVE, and the account is the triple --
+            (0, C(n/2,t/2), n/2), a bottom-of-spectrum datum with a one-line proof, massively
+            degenerate, holding no hidden information (measured twice: R115 radially, R127
+            spectrally -- the family-A fibre is the unique maximal hole), and with the ground-
+            state manifold's structure known exactly as the Johnson graph J(n/2, t/2) under
+            R124's added layer.  (ii) THE EQUATION OF STATE: ABSENT, WITH THE REASON NAMED.  An
+            equation of state relates a pressure to a density; we have NO PRESSURE (R107 refused
+            it), NO VOLUME, and NO DYNAMICS to make either vary (R107 path-independence, R105 no
+            symbol).  The scan itself records that the source has "NO w-parameter, no
+            quintessence, no equation-of-state language anywhere" -- grep-confirmed -- so the
+            phrase belongs to the QUESTION, not to the paper, and the honest verdict is
+            absent-with-reason on our side and absent-in-fact on theirs
+   PHENOM  PHENOMENON -- A VANISHING VACUUM ENERGY.  ENGINEERED CANCELLATION AGAINST
+   [CONTRAST] ZERO-BY-THEOREM, COMPOSED WITH R120 AND WITHOUT ANY RANKING, AND SIZED HONESTLY.
+            THEIR STRATEGY IS CANCELLATION, in their own words: before the transition, dark
+            matter's pressure approximately equals the vacuum energy and "dark matter cancels out
+            the quantum field vacuum energy effects".  THEIR OWN FOOTNOTE 7 IS THE FINE-TUNING
+            RESIDUE OF THAT STRATEGY: the framework admits a LambdaCDM-degenerate limit (V_0 = 0)
+            which the authors disfavour BY PREFERENCE, NOT BY MATHEMATICS -- "not favored for the
+            requests we made", their words -- which is exactly what Weinberg's no-go polices.
+            OURS: nothing to cancel.  BUT THE SIZE MUST BE STATED, AND THIS ROUND STATES IT
+            SMALLER THAN THE CONTRAST INVITES: our E = 0 is the minimum of a POSITIVE-
+            SEMIDEFINITE QUADRATIC FORM WITH A NONEMPTY ZERO LOCUS, which is zero by inspection.
+            ALL of the content is in the ABSENCE that makes the minimum attainable -- R119's
+            missing kinetic term, since 1/2 hbar omega is the price of localizing against a
+            kinetic term and there is nothing here to pay it.  R120's CEILING STANDS AND IS NOT
+            RAISED: a type-level existence statement, no ranking inside a problem we cannot pose,
+            no Lambda prediction
+   FENCE   R53/R54, PLUS FOUR CARRIED VERBATIM.  (1) NOT SAYABLE: any relation between the triple
+   [MAND]   and a cosmological observable; any revival of the Lambda excess (dead on instability,
+            do-not-retry); any treatment of "our universe is the F-instance" as established --
+            that is A0, zero elementary evidence (R66), and R131 supplied the first STRUCTURAL
+            argument against it.  (2) R124's TYPING FENCE, carried verbatim because "vacuum",
+            "pressure" and "equation of state" all invite it: the dynamics layer is an ADDITION,
+            and no clockless claim acquires a clock.  (3) R120's CEILING: type-level existence
+            only.  (4) R127's SUB-THRESHOLD-ONLY FENCE on where holes live, since the
+            no-hidden-information half of the phenomenon line rests on it.  (5) THE 2-POWER
+            HYPOTHESIS TRAVELS: items 1-3 are n = 2^k statements over the (G,R,H) type
+   BIT-GAIN      0.0000
+```
+
+### R132.1 The finding, and its fences
+
+**The mechanism half is a one-line kill and the precondition test earns its keep twice over.** The
+scan's inventory is complete and quoted with equation numbers: a conformal-Newtonian FRW metric,
+linearized Einstein equations (their 4.2–4.4), unmodified GR, a background `a(t)` and `H`. We have none
+of the four, and each absence is already banked with a reason. But the test's *second* mode — the
+partitioning R119 discovered — is what makes the round productive: the paper's one transportable-shaped
+piece is **thermodynamic, not metric**, so the dead half separates cleanly from a live half, and all of
+the work is in the second.
+
+**The live half produces a theorem that is smaller than it looks and a disambiguation that is larger.**
+The vacuum degeneracy is exactly `C(n/2, t/2)`, by one line — `Q = 0` iff `c` is σ-invariant, so `c` is
+determined by a half-period whose weight must be `t/2` — verified exhaustively at `n = 4, 8, 16` with
+zero mismatches at every weight. It is worth writing down, because it is precisely what the user's
+question asks for and no one had written it; but it is **`Ω(0)` of R113's banked density of states**,
+identically, and this round records that rather than dressing a bottom rung as a discovery. The
+sharpening that *is* earned is small and real: `n/2` is the **gap**, the minimal nonzero value of `Q`,
+so the vacuum data is the ordinary bottom-of-spectrum triple `(0, C(n/2, t/2), n/2)` rather than three
+assorted constants — and R107 already banked that the gap, the action quantum and the surface tension
+are one number, so nothing is added to the family count.
+
+**The disambiguation is the sentence this round most needs to be remembered by.** The corpus has **two
+vacua**. The `Q`-vacuum — this round's, `Σ_{m odd}|ĉ(m)|² = 0`, unions of cosets of the minimal subgroup
+`{0, n/2}` — and the `H`-vacuum — family B's, `Σ_{r≤q}‖p_r(M)‖² = 0`, unions of `d₀(q)`-blocks, a
+theorem over `ℂ` and **harith itself** over `𝔽_p`. R107's own fence already separates them and was found
+on re-reading rather than invented here: `Q = 0` iff σ-invariant *is* block-periodicity **at `D = 2`
+only**, and is strictly weaker for `D > 2`. So the `H`-vacuum is a **subset** of the `Q`-vacuum, and at
+the prize, where `D = d₀(4096) = 8192`, the two are enormously far apart (measured at `n = 16, t = 8`:
+`70` against `6` against `2` as `D` runs `2, 4, 8`). **The vacuum formula banked here therefore says
+nothing whatever about family B's vacuum uniqueness**, and any later round that reads "the vacuum is
+`C(n/2,t/2)`-degenerate" as bearing on `harith` is reading the wrong vacuum. The triage sorts them
+correctly and the shape is right: the provable, blind, `p`-independent count sees the **coarse** object
+and is blind to the fine one sitting strictly inside it.
+
+**The `F = 0` boundary splits into a coincidence and a content, and the content is the stronger kill.**
+As a *placement* it is a degeneracy: `F = E − TS = 0 − 0·S`, both factors vanish, so `F` carries exactly
+the information `E = 0` and nothing more — the entropy, `524255.09` bits at the prize, is **invisible in
+`F`**. A free energy whose entropic term is annihilated is not doing any work, and sitting "on the
+boundary" of a positivity argument is an artefact of `T = 0`, i.e. of the same fact as `E = 0`. As a
+*function*, though, it is content: `F(n,t) = 0` for **every** admissible `(n,t)` on the vacuum branch, so
+`F` is the constant zero function there. Their mechanism needs `F` positive *and varying*, since the
+conclusion comes from `P = −∂F/∂V`. Ours is identically zero, so **every** partial derivative vanishes,
+whatever volume-like parameter one might supply — the pressure route dies **uniformly over all choices
+of `V`**, which is both stronger and cleaner than "we have no volume", and says so without minting one.
+It then dies a second time from the negative ledger in one line: R107 already **refused** exactly this
+object — *"a Young–Laplace identity needs a pressure and a curvature and we have neither"* — so the
+import re-requests from the other side the very thing R107 declined to mint.
+
+**And the formula half is not posable, which is reasoner #6's kill and is adopted with its arithmetic
+made explicit.** `F(v)` determines `p*` and nothing else; admissibility asks only `n | p*−1 = 3·2^408`,
+leaving `408` admissible 2-powers and every even `t` with `2t ≤ n` — **about `2^407` free `(n,t)` pairs**,
+and no principle in the corpus selecting one. At the prize the arguments are pinned by two independent
+tunings, and R131 proved one of them **arithmetically unavailable** over `p*` (`log₂p* = 410 = 2·205`
+with `205` odd, so no 2-power-`n` knife-edge exists). So the triple **has no arguments** at the
+cosmological instance: the formula half is not merely unsupported, it is **not posable**, a verdict
+reached before the `R53/R54` fences are invoked. The phenomenon half survives untouched, being
+type-level. Evaluated where it *does* evaluate — the prize — the triple reads `E = 0`,
+`S = log₂C(2^19, 260096) = 524255.0909` bits, `gap = 524288`, `T = 0`, `F = 0`, and the ratio
+`S / log₂C(n,t) = 0.49999555` reproduces R113's measured figure to all eight digits, which is the round's
+independent check on the whole construction. **The R131 constraint travels with it: the universe
+instance's vacuum has no capacity identity available, so this evaluation belongs to the tuned instance
+only and by arithmetic cannot be repeated at the minimal one.**
+
+**The phenomenon lines, in the standing format.** *A vacuum component* — **crystal-native**, and the
+account is the triple: massively degenerate, holding no hidden information (measured twice, R115
+radially and R127 spectrally), with the ground-state manifold known exactly as the Johnson graph
+`J(n/2, t/2)` under R124's added layer. *A nonstandard equation of state* — **absent with the reason
+named**: an equation of state relates a pressure to a density, and we have no pressure (R107 refused
+it), no volume, and no dynamics to make either vary; the scan additionally grep-confirms that the source
+has no `w`-parameter and no equation-of-state language anywhere, so the phrase belongs to the question
+rather than to the paper. *A vanishing vacuum energy* — **frontier residue on their side, cheap on
+ours**: their strategy is cancellation in their own words (*"dark matter cancels out the quantum field
+vacuum energy effects"*) and their footnote 7 is its fine-tuning residue (a `ΛCDM`-degenerate limit
+disfavoured *"not favored for the requests we made"*, by preference and not by mathematics), while our
+`E = 0` is the minimum of a positive-semidefinite quadratic form with a nonempty zero locus — **zero by
+inspection**, with all the content in the *absence* that makes the minimum attainable, R119's missing
+kinetic term. **R120's ceiling is not raised**: a type-level existence statement, no ranking inside a
+problem we cannot pose, and no `Λ` prediction of any kind.
+
+### R132.2 What changed
+
+```text
+   KILLED        THE MECHANISM HALF, ON THE PRECONDITION TEST, IN ONE LINE.  FRW metric +
+                 linearized Einstein (their 4.2-4.4) + unmodified GR + background expansion:
+                 all four absent and each banked-absent with a reason.  The symmetry-breaking
+                 transition is additionally an EVENT needing R124's layer to be stateable
+   BANKED        THE IN-MODEL VACUUM FORMULA, TYPE-LEVEL, AS A FUNCTION OF (n,t):
+   [THM]         (E, Omega, gap) = (0, C(n/2, t/2), n/2), with T = 0 and F = E - TS = 0.
+                 One-line proof (sigma-invariance halves the period), exhaustively verified at
+                 n = 4, 8, 16, and IDENTICAL to Omega(0) of R113's banked density of states --
+                 recorded as a banked object evaluated at its bottom rung, not as a new theorem
+   CORRECTED     THE THIRD SLOT IS A GAP, not a loose "surface tension": n/2 is the MINIMAL
+   [SIZE]        NONZERO Q, since Q = (n/2) sum d^2 with d integral.  R107 already banked gap =
+                 action quantum = surface tension as ONE number, so no name is added
+   DISAMBIG      TWO VACUA, NOT ONE, AND THE FENCE IS BINDING.  Q-vacuum (this round, sigma-
+   [FENCE]       invariant, C(n/2,t/2), TOTAL-type) STRICTLY CONTAINS H-vacuum (family B,
+                 d0(q)-block unions, SPLIT-type, = harith over F_p), with equality iff D = 2 --
+                 R107's own fence, found on re-reading.  At the prize D = 8192.  NOTHING here
+                 bears on family B's vacuum uniqueness
+   ADJUDICATED   THE F = 0 BOUNDARY: COINCIDENCE AS A PLACEMENT (F carries exactly the
+   [SPLIT]       information E = 0; the 524255-bit entropy is INVISIBLE in F because T = 0),
+                 CONTENT AS A FUNCTION (F is the CONSTANT ZERO FUNCTION on the vacuum branch, so
+                 every derivative vanishes and P = -dF/dV cannot be negative FOR ANY CHOICE OF
+                 V -- a kill uniform over volumes, stated without minting one)
+   KILLED        THE PRESSURE ROUTE, A SECOND TIME, FROM THE NEGATIVE LEDGER IN ONE LINE: R107
+                 already REFUSED a pressure and a curvature outright (the Young-Laplace refusal).
+                 The import re-requests the object R107 declined to mint
+   NOT POSABLE   THE FORMULA HALF AT THE COSMOLOGICAL INSTANCE -- reasoner #6's handoff kill,
+   [EXACT]       adopted and quantified: F(v) fixes p* only, admissibility leaves 408 2-powers
+                 and every even t with 2t <= n, i.e. ABOUT 2^407 free (n,t) pairs, with R131
+                 having proved the knife-edge unavailable over p* (log2 p* = 410 = 2*205).  The
+                 triple HAS NO ARGUMENTS there.  Verdict reached BEFORE R53/R54 is invoked
+   MEASURED      THE TRIPLE AT THE PRIZE: E = 0, S = 524255.0909 bits, gap = 524288, T = 0,
+   [CONF]        F = 0; S/log2 C(n,t) = 0.49999555 reproduces R113 to all eight digits
+   PHENOM        VACUUM AS AN OBJECT: CRYSTAL-NATIVE (the triple; no hidden information, measured
+   [3 MODES]     twice; manifold = J(n/2,t/2) under R124).  EQUATION OF STATE: ABSENT WITH REASON
+                 (no pressure, no volume, no dynamics -- and no w-parameter in the source
+                 either).  VANISHING VACUUM ENERGY: their cancellation carries a fine-tuning
+                 residue (footnote 7, disfavoured by preference not mathematics); ours is zero by
+                 inspection with all content in R119's missing kinetic term.  R120's ceiling not
+                 raised
+   TRIAGE        A FURTHER CONSISTENCY INSTANCE, DELIBERATELY NOT COUNTED AS A NEW ONE: the
+                 provable/blind count is the COARSE object and harith is the fine one strictly
+                 inside it.  R133's seventh totals slot stays clean for Descartes
+   METHOD        PRECONDITION TEST, and it did BOTH its jobs in one pass: killed the metric half
+                 in one line AND partitioned the batch (metric dead / thermodynamic live), so
+                 the round's whole cost was spent on the half that could pay
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The mechanism dies on the precondition test in one line — FRW metric,
+linearized Einstein equations, unmodified GR and background expansion, all four banked-absent — and the
+thermodynamic half it partitions off yields the in-model vacuum formula at last, `(E, Ω, gap) =
+(0, C(n/2, t/2), n/2)` with `T = 0`, proved in one line by σ-invariance halving the period, verified
+exhaustively at `n = 4, 8, 16`, and honestly sized as `Ω(0)` of R113's banked density of states rather
+than as a new theorem. Three things sharpen it: **there are two vacua** and this one strictly *contains*
+family B's, with equality only at `D = 2` (R107's own fence), so nothing here touches `harith`;
+**`F = E − TS` is the constant zero function** on the whole vacuum branch, which is a coincidence as a
+boundary placement (the entropy is invisible in `F`) but content as a function, since every volume
+derivative then vanishes and the negative-pressure conclusion is unreachable *for any choice of volume*;
+and **the formula half is not posable at the cosmological instance** — `F(v)` fixes `p*` alone, leaving
+about `2^407` free `(n,t)` pairs and, by R131, no knife-edge available to pin them — so the triple
+evaluates at the tuned instance only, `S = 524255.0909` bits at the prize, and by arithmetic can never be
+evaluated at the minimal one.
+
+---
