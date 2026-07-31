@@ -8014,3 +8014,158 @@ honest outcome is that Theorem A is a COMPOSITION of banked pieces
 whose xi-reading is the new content. (d) The Hilbert–Pólya question —
 does the self-dual shell carry a natural operator whose spectrum
 realizes the symmetric zeros — is FRONTIER, flag-only; do not build.
+
+---
+
+## NATURAL PHENOMENA FROM FIRST PRINCIPLES (orchestrator brainstorm, 2026-07-31, feeds R128)
+
+User prompt: *"brainstorm fundamental explanations of natural phenomena
+from the code crystal theory."* Direction is CONSTRUCTIVE (phenomena
+explained from (G,R,H) + integrality + capacity upward), per the
+standing phenomena-over-mechanisms rule. Part A cites what is already
+banked (no re-minting). Part B proposes seven NEW accounts, each with
+mechanism, banked anchor, and kill-test. Part C states three meta-claims
+the proposals share. NOT adjudicated — R128's job.
+
+### A. Already banked (the exemplar list, cite-only)
+
+quantization ← orbits/finiteness (R106, R121's cyclicity sharpening);
+interference & darkness ← character sums (#158 MC); exclusion ←
+integrality; half-spin ← the double cover (FERMIONS DISASSEMBLED);
+collapse ← conditioning (R118); zero-point uncertainty without
+zero-point energy ← Donoho–Stark equality (#91, R119's intersection
+measurement); temperature & entropy ← Ω(B), T(B) (R113-verified);
+time's arrow ← co-isometry (M7/L6); charge quantization ← cyclicity
+(R121); mass ← ramification depth (R50.3); the absence list ← CC
+(R120), trans-Planckian (R117), measurement problem (R118),
+spatial/temporal decoupling (R114).
+
+### B. Seven new proposals
+
+**B1. THE SECOND LAW IS ALGEBRAIC, NOT STATISTICAL.** Phenomenon:
+entropy never decreases. Crystal account: the only intrinsic evolution
+is the fold, a CO-ISOMETRY (`T*T = 1 ≠ TT*`) — it erases the
+anti-invariant sector at every step, and a co-isometry has no inverse
+on its image. No ensemble argument, no molecular chaos, no measure-zero
+exceptions: entropy increase is the algebra of the only arrow.
+Boltzmann needed probability because his dynamics was reversible; ours
+is not, so the law needs nothing. Anchor: M7, the Landauer §6
+accounting. Kill-test: is there ANY intrinsic operation that is not
+entropy-monotone (a candidate would refute; the operations list §"one
+field and a fold" says no — verify against all eight).
+
+**B2. WHY THE WORLD LOOKS QUANTUM: BOUNDED PROBES ON A COMPLETE
+SUBSTRATE.** Phenomenon: nature is quantum, not classical. Crystal
+account: the substrate is COMPLETE and DEFINITE (R109's triad; Bohmian
+ontology, R120) — classicality "exists" but costs the full evaluation
+(`~2^1048519.5` lines). Every affordable observer holds band-type data:
+amplitudes on few characters, intensities, conditioned fibres. The
+quantum formalism is exactly the effective theory of a
+BUDGET-LIMITED PROBE of an exactly-determined object: mixed states =
+fibre ignorance; complementarity = probe choice (R118's three maps);
+the Born rule's form = diffraction. QM is not fundamental randomness —
+it is the shadow cost of the wall. Anchor: R109 (wall = observer
+resource), R118 (activation = choice of probe), R120 (ontology
+transports, dynamics does not). Kill-test: this predicts NO
+intrinsic randomness anywhere in the model — check that no banked
+claim needs irreducible chance (R48's Born-gap closure "not
+applicable" should COMPOSE with, not contradict, this).
+
+**B3. WHY |ψ|² — MEASUREMENT IS AUTOCORRELATION.** Phenomenon: the
+Born rule squares amplitudes. Crystal account: what any diffraction
+probe physically returns is the INTENSITY `|ĉ(χ)|² = P̂(χ)` — the
+Fourier transform of the Patterson autocorrelation. Squares appear
+because observation is a TWO-POINT operation (correlating the object
+with itself), not a one-point read of amplitudes; the phase problem
+(R98's naming) is the statement that nature's native observables are
+quadratic. Anchor: #158 (Bragg MC), the Patterson = stress-tensor
+section. Kill-test: is there any banked probe that reads AMPLITUDE
+directly without squaring (exact evaluation does — but it is the
+unaffordable probe; check the statement survives as "every AFFORDABLE
+probe is quadratic," and whether the band itself — amplitudes on q
+characters! — refutes the strong form: the band reads ĉ, not |ĉ|².
+If so, B3 must be downgraded to homometry-side only, and the honest
+form is "harith's probe is the exception: amplitude-reading at
+finite-place cost." That inversion, if it survives, is itself
+interesting — say which).
+
+**B4. LOCALITY FROM ULTRAMETRIC FACTORIZATION; ENTANGLEMENT FROM
+CONFIGURATION SPACE.** Phenomenon: physics is local, yet entanglement
+correlates across distance without signaling. Crystal account: exact
+locality — disjoint balls factorize identically (R101, the zero
+connected correlator R116 measured) — is a THEOREM of the ultrametric
+substrate; while entanglement-type correlations live in CONFIGURATION
+space, not on the group (R120's dimension point: `ĉ` on the group's
+dual, `n` points; correlations of the fibre on `2^n`-space). The two
+phenomena occupy DIFFERENT spaces, which is why they never conflict:
+no-signaling is ball-factorization, correlation is fibre structure.
+Anchor: R101, R116, R120. Kill-test: verify no banked claim places a
+nonzero connected correlator on the group side (the R90 overlap-
+ultrametric excess is on PAIRS — check its space).
+
+**B5. THE TWO-TYPE CLASSIFICATION OF PHYSICAL CONSTANTS.** Phenomenon:
+some constants of nature look arithmetic (rational ratios, integer
+charges), others carry π and e. Crystal account: SUBSTRATE constants
+are Galois-fixed, hence RATIONAL (powder rationality, MC #158);
+RENDERING constants arise at the archimedean boundary (R89: reals =
+tower boundary data) and carry π (the banked `16√π` sliver, R61 —
+already the program's one archimedean constant). Prediction-shaped
+consequence: every dimensionless constant of the model is either in ℚ
+(if deformation-invariant) or π-laden (if a boundary/rendering
+quantity) — there is NO third kind. Anchor: #158, R61, R89.
+Kill-test: hunt the corpus for a banked dimensionless constant that is
+neither (an algebraic irrational like √2 WITHOUT π would break the
+dichotomy — the knife-edge quantities are integers, the census
+exponents are measured rationals; check ε_c and the R79 exponents).
+
+**B6. IDENTICAL PARTICLES = ORBIT MEMBERSHIP.** Phenomenon: all
+electrons are exactly alike — deeply strange classically. Crystal
+account: "two excitations of the same species" = two objects in the
+SAME AGL/Mackey orbit — identical not by coincidence but because a
+species IS an orbit (R106: shells = orbits; the dictionary's particle
+rows are orbit classes). Indistinguishability is set-membership, not
+similarity. Anchor: R106, R50. Kill-test: the species list must be
+EXHAUSTED by orbit invariants — check whether any banked excitation
+distinction cuts WITHIN an orbit (if so, species ≠ orbit and B6 dies).
+
+**B7. THE TWO ARROWS ARE DUAL, NOT ONE.** Phenomenon: time's arrow
+appears twice — thermodynamic (entropy grows) and epistemic
+(measurements accumulate, collapse doesn't undo). Crystal account:
+these are the model's TWO irreversible operations — the fold (erases
+substrate information, downward the tower) and conditioning (gains
+observer information, narrows the fibre) — and they point in OPPOSITE
+information directions: one destroys `n/2` bits of the object, the
+other acquires bits about it. Candidate statement: the thermodynamic
+and epistemic arrows are ADJOINT faces of the observer/substrate
+split, not one arrow — which would explain why measurement feels
+irreversible even in equilibrium. Anchor: M7 (co-isometry), R118
+(conditioning), the Landauer accounting. Kill-test: is there a banked
+sense in which conditioning and folding commute or intertwine (the
+conditional-fibre-of-a-fold vs fold-of-a-conditional-fibre — if they
+commute exactly, "dual" may collapse to "same"; one small exact
+computation at n=16 decides).
+
+### C. Three meta-claims across the proposals
+
+**C1. Conservation laws are Parseval-grade identities — and that is
+WHY they never settle the hard questions.** Every banked conservation
+(Parseval, `Σ P(u) = t²`, rotation number #103, the optical-theorem
+constant R121) is a TOTAL; R97/R98 says totals never split. Noether's
+crystal avatar comes with a built-in limitation theorem: symmetry
+gives you exactly the quantities that cannot decide sector questions.
+(This is why every physics import whose engine is a conservation law
+has landed harmless.)
+
+**C2. The model's explanations are UNIFORMLY CHEAPER than the
+classical ones.** Each account above replaces a limit theorem, an
+ensemble postulate, or a continuum construction with a finite algebraic
+fact (a cover, a co-isometry, an orthogonality). If R128 confirms even
+half of part B, the phenomena-first rule's promise ("the crystal might
+have a simpler explanation") is systematically true, not occasionally.
+
+**C3. What the model CANNOT yet explain, named.** Fermi statistics
+(needs the welding torch), forces/dynamics (R124's construction),
+specific constants of our universe (A0-hinged, R53/R54 fences), and
+anything requiring irreducible chance (B2 predicts there is none —
+which is falsifiable within the model). The explanation program's
+honest boundary.
