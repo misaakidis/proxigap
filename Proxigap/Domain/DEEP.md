@@ -8357,3 +8357,96 @@ if F is a known sequence, cite it; flag any v where c(v) is large
 (e) FENCES: no numerology on 408 (R53 dead, stays dead); A0 untouched;
 type-level (F is defined for every v — nothing here privileges our
 universe's v beyond the banked certificate).
+
+---
+
+## THE PLATONIC TEST (orchestrator derivation, 2026-07-31, feeds R133)
+
+User prompt: *"plug in the platonic vertex coordinates to our crystal,
+what is the outcome?"* The coordinates use the alphabet
+`{0, ±1, ±φ, ±1/φ}` (φ the golden ratio, root of `x² − x − 1`).
+Plugging them into 𝔽_p is a well-posed splitting question, and the
+answer stratifies the five solids into exactly the classes the
+constants program (B5, R129, R130) has been building. Computations
+below VERIFIED by direct arithmetic this session. NOT adjudicated —
+R133's job.
+
+### 1. The stratification
+
+- **Tetrahedron, cube, octahedron** need only `{0, ±1}`: their vertex
+  sets embed in 𝔽_p³ for EVERY odd p — substrate-universal.
+- **Icosahedron, dodecahedron** need φ, i.e. √5: they embed iff 5 is
+  a QR mod p, i.e. **p ≡ ±1 (mod 5)** — density ½ of primes. The two
+  exceptional solids exist at exactly half the places.
+- **Admissibility already buys more than {0,±1} but NOT φ:** any
+  admissible prime has `p ≡ 1 mod 2^v` with v ≥ 3, hence
+  `ζ₈ ∈ 𝔽_p`, hence **i and √2 exist automatically** (both live in
+  the 2-cyclotomic tower `ℚ(ζ_{2^k})`). But `φ ∈ ℚ(√5)` is NOT in the
+  2-tower — **the golden field lies outside the fold tower's
+  cyclotomy**. So the icosahedron is the FIRST geometric object whose
+  existence in the crystal requires arithmetic data beyond
+  admissibility: the fold delivers i and √2 for free; φ must be
+  bought with `p mod 5`.
+
+### 2. The universe field contains the golden ratio (VERIFIED)
+
+`2` has order 4 mod 5 and `408 ≡ 0 mod 4`, so `2^408 ≡ 1 (mod 5)` and
+`p* = 3·2^408 + 1 ≡ 4 ≡ −1 (mod 5)`. Euler's criterion confirms
+`5^{(p*−1)/2} ≡ 1 mod p*`. Hence **√5 and φ exist in 𝔽_{p*}: all five
+Platonic solids embed in the universe crystal's field.** (Also
+verified: `p* ≡ 1 mod 8`, so √2 and i as expected.) One-line facts,
+Lean-trivial; the pleasant surprise is that F(408)'s output happens to
+land in the φ-split class — nothing forced it.
+
+### 3. The B5 TRICHOTOMY — the derivation's real product
+
+φ resolves the "third kind" threat that R130's scan raised (γ). The
+constants classification refines from a dichotomy to:
+
+1. **Rational** — in every 𝔽_p: substrate-universal (powder-rational
+   observables, the pronic-type exact identities).
+2. **Algebraic irrational** — in 𝔽_p at SPLIT primes only
+   (place-dependent existence, density by Chebotarev): φ, √5, √2 (the
+   latter split-everywhere-admissible because its field sits in the
+   2-tower). These are NOT rendering constants: at a split place they
+   are ordinary field ELEMENTS. The icosahedron is this class's
+   geometric face — visible from the crystal at exactly half the
+   places.
+3. **Transcendental** — no minimal polynomial, hence NO finite-place
+   avatar at any prime: π, e (R129), the true rendering-only class.
+   (γ: not known to be in any class — the honest open row.)
+
+**The two exceptional solids are the geometry of class 2**, and the
+fold tower's own reach is precisely "class 2 ∩ the 2-cyclotomic
+tower." B5's dichotomy survives as classes 1 vs 3; class 2 is the new
+middle with a SPLITTING density attached.
+
+### 4. The ADE placement — where the Platonic groups actually sit
+
+The finite subgroups of SO(3) are: cyclic, dihedral, and the three
+Platonic groups (A₄, S₄, A₅) — the A, D, E families of the McKay/ADE
+classification. **The crystal is the A-series object**: G = ℤ/n
+cyclic, all irreps 1-dimensional — which is exactly why the character
+calculus (diffraction, Bragg, the band) works as scalar Fourier
+analysis. Plugging in the Platonic SOLIDS' symmetry (not just their
+coordinates) would move the theory to the E-series, where irreps have
+dimension > 1 and diffraction becomes MATRIX-valued (Peter–Weyl,
+nonabelian Fourier). That is a well-defined EXTENSION FRONTIER of the
+type theory — like R124's dynamics, an addition, not an import — and
+it is the honest content of "what happens if the crystal is Platonic":
+the abelian machinery is A-type-specific; E-type costs nonabelian
+Fourier and is currently outside (G,R,H) as axiomatized (G abelian).
+Flag only — do not develop without a user request.
+
+### 5. Kill-tests for R133
+
+(a) Verify the one-liners (mod-5 order computation; ζ₈ ⟹ i, √2 at
+v ≥ 3 — check against the banked μ_n ⊂ 𝔽_p* embedding). (b) The
+trichotomy: check no banked constant contradicts class assignments
+(the R130 scan's sample: pronic-1 → class 1; φ now class 2; π²/6, e →
+class 3; γ → open). (c) The ADE placement: confirm the (G,R,H)
+axioms as banked do restrict G to abelian (CodeCrystal.lean #140);
+state the extension frontier precisely and file it beside R124's
+layer. (d) FENCES: no sacred-geometry numerology — the face/vertex
+counts (4, 6, 8, 12, 20) receive NO mapping; the φ-split of p* is a
+verified curiosity, not a cosmological claim (A0 untouched, R53/R54).
