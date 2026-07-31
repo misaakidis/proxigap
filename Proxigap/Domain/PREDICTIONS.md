@@ -2928,3 +2928,56 @@ survivor**. `l ≥ 3` is unreachable at any affordable scale — and since `C(n,
 minimal `n = 32`, no larger `n` helps. **Prediction: the step count will stay untested by exhaustive
 census at every scale this programme can afford; if it is ever to be decided it must be by a
 non-exhaustive argument.** Status: ADJUDICATED (scoping unchanged).
+
+---
+
+## R115 (task #178, the brick-wall direction, 2026-07-31) — a pre-registered measurable fires, and the direction closes
+
+**THE FILM DECOMPOSITION DIES TWICE.** (a) Its radial coordinate `d(c)` = distance to the
+closed-shell family is **undefined at the prize**, because that family is provably empty there
+(R114 + `CRYSTAL.FRACTION.NEVER.INTEGRAL`: `|H| | t` forces `|H| ≤ 2¹²`, band-darkness forces
+`|H| ≥ 2¹³`). A distance to the empty set is not a coordinate — a *definition* failure, visible in
+the census as a plain `None` at `n=16, t=6`. (b) Where the coordinate exists, the mass is at the
+**far edge**: at `(n=16, t=8, q=1, p=17)`, `d ∈ {3,4}` carries 87% of members and the maximum
+`d = 4` carries 36%, while `d = 0` is crystal-only and `d = 1` is empty. **Prediction: the
+architecture inverts — the inner annulus is empty as claimed, but the undecided content lives in the
+far region, exactly the piece a thin-film restriction discards. Any future "restrict the domain"
+move must first show its discarded region is the empty one.** Status: KILLED ×2.
+
+**AND THE R84 TENSION IS NOT RESOLVED BY IT**, contrary to the section's hope that the histogram
+would "subsume both ends": `d(c)` is a one-configuration observable, R84's near-flip statistic is
+pair-internal. **Prediction: proposals that claim a single measurement will resolve two open
+questions are usually type-mismatching one of them; check the observable's arity before crediting
+the subsumption.** Status: FENCED, tension stays open.
+
+**ITEM 2 IS WELL-POSED AND UNDECIDABLE TODAY.** The section asserts existing census data may
+already decide whether the threshold constant transports without refit. It cannot: `#139`'s three
+cells are **confounded** (R112, `t/n = 0.5, 0.25, 0.0625`). First deconfounded cell run here
+(`n=16, t=4`, `t/n = 0.25`): `p_c ∈ (353, 401]` at `q=2` and `(17, 97]` at `q=3`. **Prediction: a
+constant tested for drift on cells that move in two variables will produce a spurious verdict either
+way; the matched-`t/n` pair is the only protocol that can decide it, and the `(32,8)` partner is a
+builder-scale run.** Status: OPEN, one point, no slope.
+
+**A SHAPE, NOT A CONSTANT.** At `n=16, t=4, q=2` the sporadic count sits on an **exact floor of 16**
+across `p = 193, 257, 353` — a 1.8× range — then hits exactly 0. **Prediction: floor-then-cliff, not
+smooth decay, is the crash's shape, and it will reproduce at the matched cell; if it does, the wall
+altitude `h_crystal` is a real observable and if it does not, item 5 dies with item 2.** Status:
+REGISTERED as suggestive, explicitly not banked as a wall.
+
+**THE BOULWARE ESCAPE IS VACUOUS, NOT MERELY CIRCULAR.** `T(B)` is derived *from* `Ω(B)`, so the
+Boltzmann fit is `Ω` against a function of `Ω`; but the sharper point is that the `B`-axis has **zero
+transition width** by R90.3's projection theorem, so there is no shape on it to fit. **Prediction:
+when a proposal offers a "fit this shape" escape from a renaming charge, check first that the shape
+exists — a zero-width axis defeats every fit, circular or not.** Status: VOCAB.
+
+**METHOD — A PRE-REGISTERED MEASURABLE BEATS A PRE-REGISTERED ARGUMENT.** This section named the
+exact criterion that would kill its own item 3; the measurement was cheap and fired within one
+round. **Prediction: sections that name their own falsifier get decided in one round; sections that
+only name kill-*tests* get triaged instead, which is slower and less decisive. Ask brainstorms for
+falsifiers, not just for tests.** Status: METHOD NOTE.
+
+**THE DIRECTION CLOSES.** R113 triaged the brick-wall batch down to Liu–Zhao's item C, handed on
+fenced ("their restriction is justified BY the divergence; ours needs an independent justification").
+Item 3 was that attempt. **Prediction: what continues is item 2 under its own name as a universality
+test on `p_c(n,q,t)` — carrying it under the wall's name would import an epistemic defence ("ad hoc
+but plausible… but universal") our constant has not earned.** Status: CLOSED + one item carried.

@@ -27611,3 +27611,307 @@ The composite-`n` census confirms the mechanism but not with the control it used
 `ONLY_E4 = 0` exactly by *nesting*, making **incomparability** and not compositeness the discriminator
 — and §5 dies twice, on R84's typical near-flips and on R113's precondition test, while renaming the
 block/`d₀` threshold rather than the annealed criterion it was expected to be wearing.
+
+---
+
+## R115 (task #178, the brick-wall direction) — the film decomposition **dies on its own registered measurable, twice**: the radial coordinate `d(c)` is **undefined at the prize** (the closed-shell family is empty there, R114/`CRYSTAL.FRACTION.NEVER.INTEGRAL`), and where it *is* defined the sporadics sit at the **far edge**, not in a film — so the architecture is inverted and the open piece is the piece the method throws away. Item 2's universality test is **well-posed and undecidable today** for the reason R112 already banked. The Boulware move is a **renaming**, and the two-films item is a **lens** (2026-07-31)
+
+*Adjudicates DEEP §"THE BRICK WALL DIRECTION" (`1fd1e9b`), five moves each with a pre-registered
+kill-test. Carries R113's correction of the epistemic axis forward, and R114's emptiness result,
+which turns out to decide item 3 before any measurement. New measurement:
+`experiments/r115_radial.py` — the radial `d(c)` profile the section registered as item 3's decisive
+test, run exhaustively and exactly at `n = 16` across `q ∈ {1,2,3}` and six primes;
+`experiments/r115_threshold.py` — the first **deconfounded** (matched `t/n`) threshold sweep, item 2's
+own protocol. Consulted backwards first (R113, R114); the law paid twice, since R113 fixed the axis
+item 2 rests on and R114 supplied the fact that kills item 3.*
+
+### R115.0 Verdicts
+
+```text
+   ITEM 3a THE FILM DECOMPOSITION DIES BEFORE ANY MEASUREMENT: ITS RADIAL COORDINATE DOES NOT
+   [KILL]   EXIST AT THE PRIZE.  d(c) is defined as the distance to the CLOSED-SHELL FAMILY.
+   [EXACT]  R114 established, by composing sec.1(ii) with the banked theorem
+            CRYSTAL.FRACTION.NEVER.INTEGRAL, that at the prize |H| divides t forces
+            |H| <= 2^12 while band-darkness forces |H| >= d0(4096) = 2^13 -- SO THE FAMILY IS
+            EMPTY AT THE PRIZE, and the theorem proves this at EVERY radius (d0(n/2-j) never
+            divides j).  A distance to the empty set is not a coordinate.  THIS IS NOT AN
+            ANALOGY FAILURE, IT IS A DEFINITION FAILURE, and it is visible in the measurement
+            too: at n=16, t=6 with D=4 the census returns d = None for every one of 49560
+            pairs, because no weight-6 union of 4-cosets exists.  THE REPAIR EXISTS AND IS NOT
+            FREE: use the actual prize fibre (63 full mu_8192 blocks PLUS a 4096-point defect,
+            per the same theorem), but then "inner annulus empty by rigidity" must be re-proved
+            against THAT family, and R15/#14's rigidity is about perturbations of crystals
+   ITEM 3b AND WHERE d(c) IS DEFINED, THE FILM HYPOTHESIS IS REFUTED BY ITS OWN REGISTERED
+   [REF]    CRITERION.  The section registered: "the film hypothesis predicts concentration in
+   [MEAS]   a thin annulus; the alternative (sporadics spread through the bulk) kills item 3
+            outright."  MEASURED, exhaustive and exact at n=16, D=d0(q)=4, d(A) = min over
+            closed shells S of |A \ S| (equal weights, so this is half the symmetric
+            difference), histogramming BOTH members of every disjoint syndrome-matching pair:
+
+              cell                    d=0   d=1   d=2    d=3   d=4    max possible d
+              n=16 t=8 q=1 p=17         2     0    96    384   276          4
+              n=16 t=8 q=1 p=97         2     0    32     96    68          4
+              n=16 t=8 q=1 p=193        2     0    32      0    68          4
+              n=16 t=8 q=2 p=17         6     0     0     32    16          4
+              n=16 t=4 q=2 p=17        12   272  2304    400    --          3
+              n=16 t=4 q=2 p=97        12     0   112      0    --          3
+              n=16 t=4 q=3 p=17        12     0   192     48    --          3
+
+            THE INNER EDGE IS AS THE SECTION PREDICTED -- d=0 is ONLY the crystal pairs and
+            d=1 is EMPTY at t=8 -- but THE MASS IS AT THE FAR EDGE: at (t=8, q=1, p=17),
+            d in {3,4} carries 660 of 758 members (87%), with d=4, THE MAXIMUM POSSIBLE
+            (intersections 2,2,2,2 with the four cosets -- maximally amorphous), carrying 36%.
+            SO THE ARCHITECTURE IS INVERTED.  The section's three regions were: inner annulus
+            empty by rigidity (TRUE), film undecided (the hoped-for home of the problem), bulk
+            empty by counting (the OPEN piece).  What is measured is: inner annulus empty,
+            film sparse, AND THE UNDECIDED CONTENT IN THE FAR REGION -- exactly the piece
+            Liu-Zhao's restriction THROWS AWAY (their L^3 term).  A restriction that discards
+            the region carrying the answer is not a method, it is a loss
+   ITEM 3c THE R84 TENSION IS NOT RESOLVED BY THIS, and the section's hope that the histogram
+   [FENCE]  would "subsume both as the d-histogram's two ends" is DECLINED.  d(c) measures
+            distance from ONE configuration to the crystal family; R84's near-flip statistic is
+            about the relation BETWEEN the two members of a pair.  Different observables on
+            different objects.  What the histogram does establish is that near-crystal
+            configurations are suppressed (d=0 crystal-only, d=1 empty at t=8), which is
+            consistent with the near-flip THEOREM's suppression but does not touch the
+            MEASUREMENT's typicality claim.  The tension stays open and must not be reported
+            as closed
+   ITEM 2  THE ONE-FITTED-UNIVERSAL-CONSTANT TEST IS WELL-POSED, SHARPEST IN THE SECTION, AND
+   [OPEN]   UNDECIDABLE ON EXISTING DATA -- for the reason R112 banked one round before it was
+   [PART]   proposed.  The section says "Existing census data may already decide this."  It
+            does not: the only cross-cell threshold data is #139's three cells, and R112
+            established they are CONFOUNDED (t/n = 0.5, 0.25, 0.0625 -- the cells differ in
+            occupancy as well as in n, so the crash locations are not comparable).  A constant
+            cannot be tested for drift in n on data whose cells differ in two variables.
+            R115 RAN THE FIRST DECONFOUNDED CELL of the matched-t/n pair the test needs
+            (n=16, t=4, t/n = 0.25, exhaustive over primes p = 1 mod 16):
+              q=2: sporadic counts 1488, 56, 64, 16, 16, 16 at p = 17, 97, 113, 193, 257, 353,
+                   then EXACTLY 0 from p = 401 on -- note the FLOOR AT 16 across a 1.8x range
+                   in p before the crash, not a decay;  p_c in (353, 401]
+              q=3: 120 sporadics at p = 17, then exactly 0 from p = 97 on;  p_c in (17, 97]
+            The matching cell (n=32, t=8, same t/n) is a builder-scale run
+            (C(32,8) = 10,518,300 per prime) and is registered, not claimed.  UNTIL IT LANDS
+            THE TEST HAS ONE POINT AND NO SLOPE
+   ITEM 2b AND THE EPISTEMIC AXIS IS THE ONE R113 CORRECTED, WHICH THE SECTION STATES
+   [CORR]   CORRECTLY IN ITS OWN FENCE AND LOOSELY IN ITS BODY.  Body: "the knife-edge is
+            derived".  R113: it is NOT derived, it is an identity among the challenge's CHOSEN
+            parameters (R76 -- it is what forces q to be a 2-power).  The defensible axis is
+            FITTED-TO-A-KNOWN-ANSWER vs FIXED-INDEPENDENTLY-OF-ANY-ANSWER.  THE ITEM SURVIVES
+            THE CORRECTION INTACT, and this is the round's one genuinely favourable finding
+            about the brick-wall transport: sec.6's fence already restricts the fit logic to
+            the UNDERIVED threshold constant "where fitting is honest because the answer is not
+            known", which is exactly the corrected axis stated in the corrected way.  The
+            section fenced itself correctly and then mis-stated the reason in the body
+   ITEM 1  THE BOULWARE MOVE IS A RENAMING, on the section's own kill-test (a), and the one
+   [VOCAB]  candidate for new content is CIRCULAR AS THE SECTION FEARED.  The mapping
+            (annealed = Hartle-Hawking thermal, quenched = Boulware vacuum, condensation = a
+            wrong-state artifact) restates R85/R86's ensemble-instance gap in horizon
+            vocabulary and adds no observable.  The escape offered was a Boltzmann-suppressed
+            crash shape count(B) ~ Omega(B) e^{-E(B)/T} in the banked T(B).  IT DOES NOT
+            EXIST: R113 verified that T(B) = n/ln((n/2-B)/B) is DERIVED from Omega(B) by
+            1/T = (1/n) dS/dB with S = ln Omega, so Omega(B) e^{-E(B)/T(B)} is Omega times a
+            function of Omega -- fitting it tests nothing.  The section's proposed
+            non-circular version (condition on MEASURED census classes rather than derived
+            ones) does not repair this, because the quantity being predicted, the crash shape
+            in p, is not a function of B at all: R90.3's Hess(Q) = 2n P_anti is a PROJECTION
+            with spectrum {0, 2n}, so the B-axis has ZERO transition width and carries no
+            shape to fit.  Banked as a naming, as the section instructed if no non-circular
+            version exists
+   ITEM 4  TWO PLACES = TWO FILMS IS A LENS ON A BANKED FACT, and the section's own stopping
+   [LENS]   rule applies: "If R76's halves bookkeeping already contains this, bank as lens and
+            stop."  It does.  The transportable content is that each place is separately
+            "equilibrium" and the bookkeeping ADDS -- which is R101's banked identity/limit
+            distinction (ultrametric clustering is an IDENTITY, disjoint balls factorize
+            EXACTLY at finite separation; archimedean clustering is a LIMIT), read through
+            R103.4's measured two transition widths (zero-width shell, banded eps).  Exact
+            factorization IS additivity of the logarithm.  Nothing to bank beyond the lens.
+            NOTE THE ONE HONEST DISANALOGY: Schwarzschild-de Sitter's two horizons are at
+            DIFFERENT TEMPERATURES, and our two places are not two temperatures -- R113 banked
+            T = 0 for the crystal, on both axes, so there is no thermal non-equilibrium here
+            and the paper's actual motivation for the two-film move does not transport
+   ITEM 5  h_crystal IS A GOOD DEFINITION WAITING ON THE SAME MEASUREMENT AS ITEM 2, and the
+   [OPEN]   two stand or fall together.  Defining h_crystal(n,q) as the gap between
+            annealed-still-large and true-count-zero is legitimate and uses only the finite
+            side, honouring sec.6's fence.  But #139's crash brackets are the same confounded
+            three cells, so "is h_crystal one constant or does it drift" is the SAME question
+            as item 2 with the same obstruction.  ONE PIECE OF NEW EVIDENCE FROM THIS ROUND,
+            and it favours the wall reading: at n=16, t=4, q=2 the sporadic count sits on an
+            EXACT FLOOR OF 16 across p = 193, 257, 353 -- a 1.8x range in p -- and then hits
+            EXACTLY 0.  A floor-then-cliff is what a wall altitude looks like; a decay is not.
+            This is ONE cell and is registered as suggestive, not banked as a wall
+   ITEM 6  THE FENCES ARE CORRECT AS WRITTEN and all three hold: the divergence disanalogy
+   [CONF]   (R113 killed the brick-wall mechanism on exactly this, our surplus being the finite
+            2^60906.13), the tuning direction (restricted to the underived constant), and
+            Zaslavskii's blind trace-integral (R113 verified it is blind by construction, with
+            both Patterson totals constant and one identically zero on the difference
+            configuration).  No item above uses any of the three
+   HANDOFF  LIU-ZHAO ITEM C, R113's ONLY SURVIVOR, IS NOW RESOLVED AND IT DID NOT SURVIVE
+   [KILL]   R115.  R113 handed on "restriction, not subtraction" as the single brick-wall idea
+            to clear triage, fenced with "their restriction is justified BY the divergence, so
+            ours would need an independent justification".  Item 3 WAS that justification
+            attempt, and it fails twice -- no coordinate at the prize, and inverted mass where
+            the coordinate exists.  THE BRICK-WALL DIRECTION IS CLOSED except for item 2's
+            fit-transport question, which is not a brick-wall idea at all: it is a
+            phenomenological universality test on OUR underived constant, and it should be
+            carried forward under its own name, not the wall's
+   BIT-GAIN      0.0000
+```
+
+### R115.1 The finding, and its fences
+
+**Item 3 was the section's one live idea and it dies before any measurement, on a fact banked one
+round earlier.** The film decomposition needs a radial coordinate `d(c)` = distance to the
+closed-shell family. R114 composed §1(ii)'s band-darkness condition with the banked theorem
+`CRYSTAL.FRACTION.NEVER.INTEGRAL` and got: at the prize, `|H| | t` forces `|H| ≤ 2^{12}` while
+band-darkness forces `|H| ≥ 2^{13}`, so **the closed-shell family is empty at the prize** — and the
+theorem proves the same at every radius, since `d₀(n/2 − j)` never divides `j`. **A distance to the
+empty set is not a coordinate.** This is not an analogy failing; it is a definition failing, and it
+shows up in the census as a plain `None`: at `n = 16, t = 6` with `D = 4` the radial coordinate is
+undefined for all 49,560 pairs, because no weight-6 union of 4-cosets exists. A repair does exist —
+measure to the *actual* prize fibre, 63 full `μ_8192` blocks plus a 4096-point defect — but it is not
+free, because "inner annulus empty by rigidity" would then have to be re-proved against a family whose
+member contains a maximally-amorphous half-block, and R15/#14's rigidity is about perturbations of
+crystals.
+
+**And where the coordinate does exist, the film hypothesis is refuted by the criterion the section
+itself registered.** The section wrote that "sporadics spread through the bulk kills item 3 outright",
+so the histogram was pre-committed. Measured exhaustively at `n = 16`: the **inner edge behaves exactly
+as predicted** — `d = 0` contains only the crystal pairs, and `d = 1` is *empty* at `t = 8` — but the
+**mass sits at the far edge**. At `(t=8, q=1, p=17)`, `d ∈ {3,4}` carries 660 of 758 members (87%), and
+`d = 4`, the maximum possible (intersections `2,2,2,2` with the four cosets, i.e. maximally amorphous),
+carries 36% on its own. So the three-region architecture inverts: inner annulus empty, film sparse, and
+**the undecided content living in the far region — precisely the piece Liu–Zhao's restriction discards**
+as their `L³` term. A restriction that throws away the region carrying the answer is not a method, it
+is a loss. That also disposes of the section's claim that this move "beats R111's dead sieve on exactly
+the point that killed the sieve": the sieve died for having no usable main term, and the film move dies
+for discarding the term that matters. Different failure, same place.
+
+**One fence on that measurement, refusing an inference the section wanted.** It hoped the `d`-histogram
+would "subsume both ends" of R84's theorem-versus-measurement tension. It does not, and the reason is a
+type mismatch: `d(c)` measures the distance from **one** configuration to the crystal family, while
+R84's near-flip statistic is about the relation **between the two members of a pair**. The histogram
+does show that near-crystal configurations are suppressed, which is consistent with the near-flip
+theorem's suppression, but it says nothing about the measurement's typicality claim. **R84's tension
+stays open** and must not be reported as closed by this round.
+
+**Item 2 is the section's sharpest and it is undecidable today — for a reason R112 banked before the
+item was written.** The section says existing census data may already decide whether the threshold
+constant transports without refit. It cannot: the only cross-cell threshold data is `#139`'s three
+cells, and R112 established that they are **confounded**, carrying `t/n = 0.5, 0.25, 0.0625`, so they
+differ in occupancy as well as in `n` and their crash locations are not comparable. You cannot test a
+constant for drift in `n` on cells that move in two variables. What this round could do is run the
+**first deconfounded cell**: at `n = 16, t = 4` (matched `t/n = 0.25`), exhaustively over primes
+`p ≡ 1 mod 16`, the sporadic count runs `1488, 56, 64, 16, 16, 16` at `p = 17, 97, 113, 193, 257, 353`
+and is then **exactly 0** from `p = 401`, giving `p_c ∈ (353, 401]` at `q = 2`, and `p_c ∈ (17, 97]` at
+`q = 3`. The matching `(n,t) = (32,8)` cell is a builder-scale run at `C(32,8) = 10{,}518{,}300` subsets
+per prime and is registered rather than claimed. **One point is not a slope**, and the item stays open.
+A partial run was started here and left in flight; at `q = 3` it returns `4{,}232{,}804` sporadics at
+`p = 97`, `540{,}284` at `p = 193` and `227{,}148` at `p = 257` — still **deep sub-threshold** and
+decaying smoothly, confirming only that this cell's crash lies at much larger `p` than the `n = 16`
+cell's (which had already crashed by `p = 97` at `q = 3`). That is the expected direction and it is
+three points on the wrong side of the threshold, so it decides nothing about drift.
+
+**The one favourable finding for the brick-wall reading is a shape, not a constant.** At
+`n = 16, t = 4, q = 2` the sporadic count sits on an **exact floor of 16** across `p = 193, 257, 353` —
+a 1.8× range in `p` — and then falls to **exactly 0**. A floor-then-cliff is what a wall altitude looks
+like; a smooth decay is not. That is one cell, it is registered as suggestive, and it is *not* banked as
+a wall, because item 5's actual question — whether `h_crystal` is one constant across cells or drifts —
+is the same question as item 2 and inherits the same obstruction.
+
+**The Boulware move is a renaming, and its escape hatch is circular in a way the section anticipated
+but under-diagnosed.** The mapping (annealed = Hartle–Hawking, quenched = Boulware, condensation = a
+wrong-state artifact) restates R85/R86's ensemble-instance gap in horizon vocabulary and yields no new
+observable. Its one candidate for content was a Boltzmann-suppressed crash shape
+`count(B) ∝ Ω(B)·e^{−E(B)/T}` in the banked `T(B)`. R113 verified that `T(B)` is **derived from**
+`Ω(B)` — `1/T = (1/n)·dS/dB` with `S = ln Ω` — so the proposed fit is `Ω` against a function of `Ω`. The
+section's proposed repair (condition on measured rather than derived classes) does not help, and the
+reason is sharper than circularity: **the quantity to be fitted does not exist**, because R90.3's
+`Hess(Q) = 2n·P_anti` is a projection with spectrum `{0, 2n}`, so the `B`-axis has zero transition width
+and there is no shape on it to fit. Banked as a naming, exactly as the section instructed.
+
+**Item 4 stops where the section told it to.** Its transportable content — each place separately
+"equilibrium", the bookkeeping additive — is R101's banked identity/limit distinction (disjoint
+ultrametric balls factorize **exactly** at finite separation; archimedean clustering is a limit) read
+through R103.4's two measured transition widths, and exact factorization *is* additivity of the
+logarithm. Bank as lens, stop. One disanalogy is worth recording because it is the paper's actual
+motivation: Schwarzschild–de Sitter's two horizons sit at **different temperatures**, which is why the
+global system is out of equilibrium and why local films are needed at all. Our two places are not two
+temperatures — R113 banked `T = 0` for the crystal — so the move's motivating problem does not arise
+here.
+
+**Net: the brick-wall direction closes.** R113 triaged the whole batch down to Liu–Zhao's item C
+("restriction, not subtraction") and handed it here fenced with the requirement that our restriction
+would need an independent justification, since theirs comes from the divergence. Item 3 was that
+justification attempt and it fails twice over. What survives is not a brick-wall idea at all: item 2's
+**fit-transport test on our own underived threshold constant** is a phenomenological universality
+question about `p_c(n,q,t)`, it is well-posed, it is falsifiable, and it should travel under its own
+name rather than the wall's — because attaching it to the wall imports an epistemic defence
+(`"ad hoc but plausible … but universal"`) that our constant has not earned and, until the matched-`t/n`
+pair is measured, may not deserve.
+
+### R115.2 What changed
+
+```text
+   KILLED        ITEM 3, THE FILM DECOMPOSITION, TWICE.  (a) Its radial coordinate d(c) is
+   [x2]          UNDEFINED AT THE PRIZE -- the closed-shell family is empty there (R114 +
+                 CRYSTAL.FRACTION.NEVER.INTEGRAL, which proves it at every radius) -- a
+                 definition failure, not an analogy failure, and visible in the census as a
+                 plain None at n=16, t=6.  (b) Where d(c) IS defined, the mass is at the FAR
+                 EDGE: 87% of members at d in {3,4} and 36% at the MAXIMUM d=4, against an
+                 inner annulus that is empty as predicted.  The architecture INVERTS and the
+                 undecided content sits in the region their restriction DISCARDS
+   FENCED        THE R84 TENSION IS NOT RESOLVED by the histogram, contrary to the section's
+                 hope: d(c) is a one-configuration observable, R84's near-flip statistic is a
+                 pair-internal one.  Stays open
+   OPEN [PART]   ITEM 2 IS WELL-POSED AND UNDECIDABLE TODAY: #139's three cells are CONFOUNDED
+                 (R112), so a constant cannot be tested for drift on them.  FIRST DECONFOUNDED
+                 CELL RUN HERE (n=16, t=4, t/n = 0.25): p_c in (353, 401] at q=2 and (17, 97]
+                 at q=3.  The matching (32,8) cell is registered as a builder run.  One point,
+                 no slope
+   CONFIRMED     AND THE ITEM SURVIVES R113's CORRECTION OF THE AXIS INTACT -- sec.6's fence
+   [+CORR]       already restricts the fit logic to the UNDERIVED constant "where fitting is
+                 honest because the answer is not known", which IS the corrected axis
+                 (fitted-to-a-known-answer vs fixed-independently-of-any-answer).  The body's
+                 "the knife-edge is derived" is the loose statement and is corrected
+   REGISTERED    A SHAPE, NOT A CONSTANT: at n=16, t=4, q=2 the sporadic count sits on an exact
+                 FLOOR OF 16 across p = 193, 257, 353 and then hits exactly 0.  Floor-then-
+                 cliff is a wall shape; a decay is not.  One cell, suggestive, NOT banked
+   VOCAB         ITEM 1, THE BOULWARE MOVE: a renaming of R85/R86, and its Boltzmann escape is
+                 not merely circular (T(B) is derived FROM Omega(B), R113) but VACUOUS -- the
+                 B-axis has ZERO transition width by R90.3's projection theorem, so there is no
+                 shape on it to fit.  Banked as a naming, per the section's own instruction
+   LENS          ITEM 4, TWO PLACES = TWO FILMS: R101's identity/limit distinction read through
+                 R103.4's two widths; exact factorization IS additivity.  Bank as lens and
+                 stop, as the section directed.  DISANALOGY RECORDED: SdS's two horizons are at
+                 DIFFERENT TEMPERATURES, which is the paper's whole motivation, and we have
+                 T = 0 on both axes -- the motivating problem does not arise here
+   OPEN          ITEM 5, h_crystal: a legitimate definition using only the finite side, but it
+                 asks item 2's question and inherits item 2's obstruction.  The two stand or
+                 fall together
+   CONFIRMED     ITEM 6's three fences all hold, and R113 had already tested the first one
+                 (their mechanism needs a divergence; our surplus is the finite 2^60906.13)
+   CLOSED        LIU-ZHAO ITEM C, R113's SOLE SURVIVOR, DOES NOT SURVIVE R115.  It was handed
+                 on fenced -- their restriction is justified BY the divergence, ours would need
+                 an independent justification -- and item 3 was that attempt.  THE BRICK-WALL
+                 DIRECTION IS CLOSED.  What continues is item 2 under its own name, as a
+                 universality test on p_c(n,q,t), NOT as a brick-wall transport, so that it
+                 does not inherit an epistemic defence it has not earned
+   METHOD        A PRE-REGISTERED MEASURABLE IS WORTH MORE THAN A PRE-REGISTERED ARGUMENT: the
+                 section registered the exact criterion that would kill item 3, the histogram
+                 was cheap, and it fired.  Sections that name their own falsifier get decided
+                 in one round; sections that do not get triaged instead
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The brick-wall direction's one live idea — the thin-film
+*restriction* that was supposed to beat R111's dead sieve — **fails twice**: its radial coordinate
+`d(c)` is undefined at the prize because the closed-shell family is provably **empty** there, and at the
+cells where the coordinate exists the sporadics sit at the **far edge** (87% at `d ∈ {3,4}`, 36% at the
+maximum `d = 4`) rather than in a film, so the undecided content lives exactly in the region the
+restriction discards. What remains of the batch is one well-posed and currently undecidable item — the
+universality test on the **underived** threshold constant `p_c(n,q,t)`, which survives R113's correction
+of the epistemic axis and now has its first deconfounded cell (`p_c ∈ (353,401]` at `n=16, t=4, q=2`,
+with an exact floor of 16 before the cliff) — while the Boulware move is a renaming whose escape is not
+just circular but **vacuous** (R90.3's projection theorem leaves the `B`-axis with zero width and hence
+no shape to fit), and the two-films item is a lens on R101 that loses the paper's own motivation, since
+Schwarzschild–de Sitter needs two *temperatures* and the crystal has `T = 0` on both axes.
