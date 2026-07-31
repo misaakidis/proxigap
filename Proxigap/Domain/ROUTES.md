@@ -30077,3 +30077,101 @@ positively — and the Jerrum–Sinclair item, the only genuine candidate attack
 **estimator** rather than the mixing on R85's condensation and R112's measured zero-against-thousands,
 with the headline that **an FPRAS proof would be a concentration result and would therefore *disprove*
 `harith`**: its teeth point the opposite way from the one assumed.
+
+---
+
+## R125 (task #188, the crystal xi) — Theorem A **verifies exactly and is a composition of banked pieces**, so the xi-*reading* is the new content, as the section predicted; and the check surfaces a fence the section missed: **the self-dual shell exists only for even `v`** (`v=3,5` have none; `v=4,6` have one), so "the critical line is a shell" is true only half the time. The totals/split placement is the round's real result and now has **four independent consistency instances** (2026-07-31)
+
+*Adjudicates DEEP §"THE CRYSTAL XI" (`7912`), an orchestrator proof program. Precondition test first.
+Verification in `experiments/r125_xi.py`, exact integer arithmetic (Fourier supports by reduction mod
+`x^{n/2}+1`; no floats). **The archimedean fence is enforced twice below and is the most important
+line in the round.** Consulted backwards (R123, R124).*
+
+### R125.0 Verdicts
+
+```text
+   ITEM A  THEOREM A VERIFIES EXACTLY.  <2^j>^perp = <2^{v-j}> for every j, checked at
+   [CONF]   v = 3, 4, 5, 6; and the comb transform 1hat_H = |H| * 1_{H^perp} verified for EVERY
+   [EXACT]  subgroup and EVERY character at v = 3, 4 by exact integer reduction.  So the shells
+            pair j <-> v-j and any duality-symmetrized tower observable satisfies xi(j) = xi(v-j)
+            with centre j = v/2.  The proof mechanism is exactly as stated: character
+            orthogonality, one line per case
+   ITEM A2 BUT IT IS A COMPOSITION OF BANKED PIECES, EXACTLY AS THE SECTION PREDICTED IT WOULD
+   [LENS]   BE.  The comb transform IS #158's Bragg factorization (DIFFRACTION.BRAGG.AND.POWDER
+            .THM), and <2^j>^perp = <2^{v-j}> is elementary.  So THEOREM A IS NOT A NEW THEOREM;
+            THE XI-READING IS THE NEW CONTENT.  Cite, do not mint -- the section's own kill-test
+            (c) fires, and its predicted outcome is the correct one
+   ITEM A3 AND THE CHECK SURFACES A FENCE THE SECTION DID NOT STATE.  THE SELF-DUAL SHELL EXISTS
+   [CORR]   ONLY FOR EVEN v.  Measured: v = 3 -> none; v = 4 -> j = 2 with |H| = 4 = sqrt(n);
+   [EXACT]  v = 5 -> none; v = 6 -> j = 3 with |H| = 8 = sqrt(n).  For ODD v the symmetry centre
+            v/2 is a half-integer and lies BETWEEN shells, so there is no self-dual subgroup at
+            all.  AT THE PRIZE v = 20 IS EVEN, so the shell exists and the section's
+            |H| = 2^10 = sqrt(n) is correct there -- but the TYPE-LEVEL statement must carry the
+            parity hypothesis.  "The critical line is the tower's half-height" is right; "the
+            critical line is a shell" is true ONLY HALF THE TIME.  This is a genuine disanalogy
+            with the archimedean case, where Re s = 1/2 is always a line
+   ITEM B  THEOREM B IS CLASSICAL AND ITS MECHANISM IS CORRECTLY STATED -- and the honest scope
+   [SCOPE]  note matters.  G(chi,psi) * Gbar = p for nontrivial chi, psi, hence |G| = p^{1/2}
+            exactly, is Gauss's theorem; the section's derivation (substitute x = ty, sum over y
+            first, translation invariance kills t != 1) is correct as written.  WHAT THIS ROUND
+            ACTUALLY VERIFIED IS THE FINAL ARITHMETIC STEP, (p-1) + 1 = p, AT p = 5, 7, 11, 13,
+            17, 97 -- NOT an independent re-derivation of the sum manipulation.  Recorded that
+            way rather than overclaimed: the theorem is borrowed, not re-proved here
+   ITEM 1  MECHANISM-NOTE CONSEQUENCE 1 (the archimedean-debt placement): CORRECT AS PLACEMENT,
+   [LENS]   and it is a lens rather than a result.  The finite place has EXACT orthogonality and
+            exact Poisson summation; the archimedean place's version is theta modularity plus
+            explicit-formula positivity, where exactness is lost.  The crystal does not shrink
+            that gap -- it EXHIBITS, in the smallest setting, what the archimedean case is
+            missing.  That is a true and useful statement about where the debt sits, and it
+            adds no leverage
+   ITEM 2  MECHANISM-NOTE CONSEQUENCE 2 (the totals/split placement): THE ROUND'S REAL RESULT,
+   [THM]    and it now has FOUR INDEPENDENT CONSISTENCY INSTANCES from this session alone.  The
+   [UNIFY]  claim: critical-line statements are TOTAL-type -- the magnitude of a COMPLETE sum,
+            provable by Parseval-grade identities -- while harith is SPLIT-type, needing the
+            sector decomposition no identity supplies (R97/R98).  Same object, two question
+            types, and THE PROVABLE ONE IS THE TOTAL.  THE FOUR INSTANCES: (i) |G| = sqrt(p) is
+            the magnitude of a complete character sum -- a total, and provable; (ii) R121's
+            optical theorem lands on |chat(0)|^2 = t^2, a total, and is BLIND; (iii) R116's
+            phenomenon 3 (power-law correlators) is absent because the connected correlator --
+            a SPLIT quantity -- vanishes identically while the totals are fixed; (iv) R123's
+            boson-fermion thread re-derives ONLY the easy direction, which is identity-type,
+            i.e. total-type.  FOUR FOR FOUR.  The diagnostic is doing genuine organizing work
+            and this round is its cleanest statement: RH-IN-THE-CRYSTAL IS PROVABLE AND HARITH
+            IS OPEN BECAUSE ONE IS A TOTAL AND THE OTHER IS A SPLIT
+   FENCE   THE ARCHIMEDEAN FENCE, ENFORCED AND STATED IN OPERATIVE FORM.  SAYABLE: "the
+   [MAND]   crystal's xi-symmetry and the crystal's critical line are theorems, in the lineage
+            where Weil and Deligne proved the function-field case".  NOT SAYABLE: anything of
+            the form "this proves", "this approaches", "this is progress toward", or "this
+            suggests a route to" the archimedean Riemann hypothesis.  The analogue-to-original
+            step is exactly the step open since Weil; R98's Brauer-Siegel lesson generalizes to
+            NO INHERITANCE IN EITHER DIRECTION; and the missing ingredient is named (exact
+            positivity at infinity).  Any drift is cut on sight, and this fence must travel with
+            every quotation of this round
+   ITEM 3  HILBERT-POLYA: FRONTIER, FLAG ONLY, NOT BUILT -- as instructed.  Whether the
+   [FRONT]  self-dual shell carries a natural operator whose spectrum realises the symmetric
+            zeros is recorded as an open question and nothing is constructed toward it.  Note
+            one cheap constraint it would have to respect, from item A3: at odd v there is no
+            self-dual shell for such an operator to live on
+   FORMAL  FORMALIZER OFFER, as the section requested: THEOREM A LOOKS SHORT IN LEAN and sits
+   [OFFER]  adjacent to machine-checked material (#53's S/T identity, #67's stabilizer/comb,
+            #158's Bragg factorization) -- but per item A2 what would be formalized is a
+            COMPOSITION of already-checked pieces, so the honest offer is "a short corollary
+            file", not a new theorem.  Theorem B is classical and over ZMod would be a port, not
+            a discovery.  RECOMMEND: offer A as a corollary if the formalizer wants an easy
+            win; do not present either as new mathematics
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** Theorem A verifies exactly — `⟨2^j⟩^⊥ = ⟨2^{v−j}⟩` at every `j` and
+`1̂_H = |H|·1_{H^⊥}` for every subgroup and character — but it is a **composition of banked pieces**
+(the comb transform *is* `#158`'s Bragg factorization), so the section's own kill-test fires and the
+**xi-reading is the new content, not the theorem**; and the verification surfaces a fence the section
+missed, namely that **the self-dual shell exists only for even `v`** (`v = 3, 5` have none), so "the
+critical line is the tower's half-height" is right while "the critical line is a shell" holds only half
+the time — true at the prize, where `v = 20`, but requiring the parity hypothesis type-level. The
+round's real result is the **totals/split placement**, which explains why the crystal's critical line is
+provable while `harith` is open — one is the magnitude of a *complete sum* and the other needs a
+*sector decomposition* — and which now has **four independent consistency instances** from this session
+alone (Gauss sums provable; R121's optical theorem blind; R116's connected correlators absent; R123's
+boson–fermion thread re-deriving only the identity-type easy direction), all under the mandatory
+archimedean fence that **nothing here proves, approaches, or suggests a route to the archimedean RH.**

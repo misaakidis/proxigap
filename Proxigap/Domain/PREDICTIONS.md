@@ -3418,3 +3418,43 @@ device vindicated.
 **OPEN:** automaton/AIR dynamics not adjudicated; the "does Q decrease under the fold" question is
 **ill-posed** (the fold changes the ambient group, so the two `Q`s live on different spaces).
 Status: OPEN + ILL-POSED.
+
+---
+
+## R125 (task #188, the crystal xi, 2026-07-31) — a composition, a parity fence, and the totals/split diagnostic at 4-for-4
+
+**THEOREM A VERIFIES EXACTLY BUT IS A COMPOSITION OF BANKED PIECES** — the comb transform *is* #158's
+Bragg factorization. **Prediction: the section's own kill-test (c) was right, and this is the general
+shape for "proof programs" built on a rich banked base — the theorem will usually already be there
+and the READING will be the new content. Cite, don't mint.** Status: LENS (xi-reading new).
+
+**AND THE CHECK SURFACED A FENCE THE SECTION MISSED: the self-dual shell exists ONLY FOR EVEN `v`**
+(`v=3,5` none; `v=4,6` one). **Prediction: "the critical line is the tower's half-height" is right,
+but "the critical line is a shell" holds only half the time — a genuine disanalogy with the
+archimedean case, where `Re s = 1/2` is always a line. Any type-level statement must carry the parity
+hypothesis, and any Hilbert–Pólya construction inherits it (at odd `v` there is no shell for the
+operator to live on).** Status: CORRECTED.
+
+**THEOREM B IS BORROWED, NOT RE-PROVED** — I verified only the final arithmetic step. **Prediction:
+recording which steps were actually checked, versus which were quoted, will matter more as rounds
+build on each other; "verified" should always name its scope.** Status: SCOPED.
+
+**THE TOTALS/SPLIT PLACEMENT IS THE ROUND'S RESULT, AND IT IS NOW 4-FOR-4.** Critical-line statements
+are **total**-type (magnitude of a complete sum, Parseval-grade); `harith` is **split**-type.
+Instances: (i) `|G| = √p` provable; (ii) R121's optical theorem blind; (iii) R116's connected
+correlators absent while totals stay fixed; (iv) R123's boson–fermion thread re-deriving only the
+identity-type easy direction. **Prediction: this diagnostic will keep sorting the corpus — expect
+every provable statement about the crystal to be total-type and every open one to be split-type, and
+use it as a triage before investing in any new attack. RH-in-the-crystal is provable and `harith` is
+open FOR THIS REASON.** Status: UNIFY, 4/4.
+
+**THE ARCHIMEDEAN FENCE, mandatory and operative.** Sayable: *the crystal's xi-symmetry and critical
+line are theorems, in the Weil–Deligne function-field lineage.* Not sayable: *proves / approaches /
+is progress toward / suggests a route to* the archimedean RH. R98's Brauer–Siegel lesson generalizes
+to **no inheritance in either direction**. **Prediction: this is the highest-risk fence in the corpus
+for being dropped in summary — it must travel with every quotation.** Status: ENFORCED.
+
+**FORMALIZER OFFER, honest:** Theorem A is a **short corollary file** over already-checked material
+(#53, #67, #158), not a new theorem; Theorem B over `ZMod` would be a port. **Prediction: offering it
+as a corollary is fine; presenting either as new mathematics would be the overfit.** Status: OFFERED
+with scope.
