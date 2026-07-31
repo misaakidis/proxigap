@@ -30389,3 +30389,129 @@ tautology in-model — so the `log₂` measure is a **units change on a banked o
 is the **distribution**; `harith` in this language reads *the only degenerate fibres are the forced
 ones*, which reduces to fibre-transitivity, so **the counting law fires and it is banked as a lens on
 family B, not a fourth member** — its third consecutive successful application.
+
+---
+
+## R128 (task #191, natural phenomena from first principles) — **five of seven survive, one is refuted, one is downgraded by banked material**. B5's two-type constant classification **dies on `√2`** (an algebraic irrational with no `π`, and `ζ₈` sits *inside* the fold tower at `v ≥ 3`) — the repair is a **trichotomy**, registered for R133. B3's strong form is refuted **by R113**: the band reads *amplitudes*, so `harith`'s probe is the exception. B7 survives with an exact **intertwining** identity: `σ_{n/2}(fold c)_r = σ_n(c)_{2r}` (2026-07-31)
+
+*Adjudicates DEEP §"NATURAL PHENOMENA FROM FIRST PRINCIPLES" (`0ac0907`): seven proposed accounts plus
+three meta-claims. Several kill-tests were single exact computations and **were run** rather than
+reasoned about — `experiments/r128_fold_conditioning.py`, verified on 704,072 (configuration, row)
+pairs. Precondition test first; phenomena-first format. Part A is cite-only and was not re-minted.*
+
+### R128.0 Verdicts
+
+```text
+   B1      THE SECOND LAW IS ALGEBRAIC: SURVIVES, PARTIALLY VERIFIED.  The mechanism is right and
+   [CONF]   is banked -- the fold is a CO-ISOMETRY (T*T = 1 != TT*), so it has no inverse on its
+   [PART]   image and erases the anti-invariant sector at every step; entropy increase is the
+            algebra of the only arrow, needing no ensemble, no molecular chaos and no
+            measure-zero exceptions.  The contrast with Boltzmann is exact and worth keeping:
+            he needed probability because his dynamics was reversible.  KILL-TEST NOT FULLY RUN:
+            verifying that NO intrinsic operation is entropy-monotone-violating needs the full
+            eight-operation list audited, which this round did not do.  Recorded as partial --
+            the claim survives on its mechanism, not on an exhaustion
+   B2      BOUNDED PROBES ON A COMPLETE SUBSTRATE: SURVIVES, AND ITS KILL-TEST PASSES.  The
+   [CONF]   account -- substrate complete and definite (R109's triad), classicality affordable
+            only at ~2^1048519.5 lines, so every affordable observer holds band-type data and the
+            quantum formalism is the effective theory of a BUDGET-LIMITED PROBE -- composes with
+            R118's three activation maps and R120's ontology-transports-dynamics-does-not.
+            KILL-TEST: no banked claim requires irreducible chance.  The annealed ensemble is a
+            MODELLING choice (R85/R86), the eps-family's RNG selects seeds and is a SAMPLING
+            choice, and R48's Born-gap closure reads "not applicable" -- which COMPOSES with B2
+            rather than contradicting it, as the section hoped.  QM AS THE SHADOW COST OF THE
+            WALL SURVIVES
+   B3      MEASUREMENT IS AUTOCORRELATION: THE STRONG FORM IS REFUTED, BY BANKED MATERIAL, AND
+   [REF]    THE SECTION'S OWN ANTICIPATED INVERSION IS THE RIGHT ANSWER.  The section asked
+   [INVERT] whether the band refutes the strong form.  IT DOES, and R113 had already banked
+            exactly this: "harith's hypothesis is NOT a Patterson hypothesis -- the band
+            condition is agreement of AMPLITUDES chat(chi) on q characters; homometry is
+            agreement of INTENSITIES |chat|^2 on ALL n."  The band reads chat, not |chat|^2.  SO
+            B3 IS DOWNGRADED TO THE HOMOMETRY SIDE ONLY, and the honest form is the inversion
+            the section itself proposed: HARITH'S PROBE IS THE EXCEPTION -- amplitude-reading at
+            finite-place cost.  THAT INVERSION IS THE INTERESTING PART, and it is why R103
+            measured homometry and fibre-equivalence INCOMPARABLE: they sit on the two sides of
+            exactly this quadratic/linear divide
+   B4      LOCALITY FROM ULTRAMETRIC FACTORIZATION: SURVIVES, AND ITS KILL-TEST PASSES.  Exact
+   [CONF]   locality is a THEOREM (R101's identical factorization of disjoint balls, with R116's
+            measured zero connected correlator), while entanglement-type correlation lives in
+            CONFIGURATION space -- R120's dimension point, chat on the group's dual with n points
+            against fibre structure on 2^n.  THE TWO PHENOMENA OCCUPY DIFFERENT SPACES, WHICH IS
+            WHY THEY NEVER CONFLICT.  KILL-TEST: no banked claim places a nonzero connected
+            correlator on the GROUP side -- R90's overlap-ultrametric excess is on PAIRS, a
+            different space, so it does not refute.  R122's one-absence unification composes:
+            no-signaling and no-interaction are the same missing coupling
+   B5      THE TWO-TYPE CLASSIFICATION OF CONSTANTS: REFUTED, ON THE SECTION'S OWN CRITERION.
+   [REF]    The kill-test reads "an algebraic irrational like sqrt(2) WITHOUT pi would break the
+   [->R133] dichotomy".  IT EXISTS AND IS BANKED: admissibility buys zeta_8 at v >= 3, INSIDE the
+            fold tower, hence sqrt(2) = zeta_8 + zeta_8^{-1} -- an algebraic irrational, carrying
+            no pi, arising from the substrate's own cyclotomy rather than from any archimedean
+            boundary.  R125's |G| = sqrt(p) is a second instance of the same kind.  SO THERE IS
+            A THIRD KIND AND THE DICHOTOMY IS FALSE.  THE REPAIR IS A TRICHOTOMY -- rational
+            everywhere / algebraic at split places / transcendental with no finite-place avatar
+            -- and it is REGISTERED FOR R133 (task #196), whose brief already carries it.  What
+            survives of B5 is its two ENDPOINTS: substrate constants are Galois-fixed hence
+            rational (#158), and rendering constants carry pi (R61's 16 sqrt(pi), R89's tower
+            boundary).  The middle class was the omission
+   B6      IDENTICAL PARTICLES = ORBIT MEMBERSHIP: SURVIVES ON ITS MECHANISM, KILL-TEST NOT RUN.
+   [PART]   "A species IS an orbit" (R106: shells = orbits) makes indistinguishability
+            SET-MEMBERSHIP rather than similarity, which is the right shape and is genuinely
+            cheaper than any classical account.  BUT the kill-test -- does any banked excitation
+            distinction cut WITHIN an orbit -- needs the R50 dictionary audited row by row, and
+            this round did not do it.  Recorded as PARTIAL, with the audit named as the one
+            cheap step that would settle it
+   B7      THE TWO ARROWS ARE DUAL: SURVIVES, AND THE KILL-TEST RETURNS SOMETHING BETTER THAN
+   [CONF]   EITHER OFFERED ANSWER.  The section asked whether conditioning and folding commute,
+   [EXACT]  saying one small exact computation at n = 16 would decide.  RUN, at (n,p) = (8,17),
+            (16,17), (16,97), (32,97), over 704,072 (configuration, row) pairs: THEY DO NOT
+            COMMUTE, AND THEY INTERTWINE EXACTLY --
+                 sigma_{n/2}(fold c)_r = sigma_n(c)_{2r}
+            i.e. THE FOLDED SYNDROME IS EXACTLY THE EVEN SUB-BAND OF THE ORIGINAL, so
+            fold o (condition on rows S) = (condition on rows 2S) o fold.  The fold destroys
+            every ODD row while conditioning on the band uses odd rows too -- which is why the
+            two arrows point in opposite information directions, and it is the Bragg/shell
+            index-doubling appearing yet again.  "DUAL, NOT ONE" SURVIVES, with the intertwining
+            as its exact content rather than a metaphor.  NOTE THE COMPOSITION: R123 banked that
+            harith's binding constraint (R15.3) lives on the ODD rows -- precisely the rows the
+            fold destroys, so the thermodynamic arrow erases exactly what the epistemic arrow
+            needs
+   C1      CONSERVATION LAWS ARE PARSEVAL-GRADE TOTALS, AND THAT IS WHY THEY NEVER SETTLE:
+   [CONF]   CONFIRMED, and it is the SIXTH instance of the totals/split diagnostic this session
+   [6/6]    (after R125's four and R126's fifth).  Every banked conservation named -- Parseval,
+            sum_u P(u) = t^2, rotation number #103, R121's optical-theorem constant -- is a
+            TOTAL.  C1's own formulation is the sharpest yet: NOETHER'S CRYSTAL AVATAR COMES
+            WITH A BUILT-IN LIMITATION THEOREM, symmetry giving exactly the quantities that
+            cannot decide sector questions.  That is also why every physics import whose engine
+            is a conservation law has landed harmless -- a pattern this session confirmed four
+            separate times
+   C2      "UNIFORMLY CHEAPER": SCORED HONESTLY AT 5 OF 7, NOT 7 OF 7.  B1, B2, B4, B6 and B7
+   [PART]   survive (two of them partially), B3 is downgraded to one side, B5 is refuted.  The
+            section asked for "even half" as the threshold for declaring the phenomena-first
+            promise systematically true; that threshold is met.  But the honest scoring matters
+            more than the verdict: the two failures are the two that made the STRONGEST
+            claims (a universal quadratic-observation rule; a complete two-type constant
+            classification), which is the expected shape and should temper C2 rather than
+            confirm it
+   C3      THE HONEST BOUNDARY: CONFIRMED AND EXTENDED BY ONE.  The named limits -- Fermi
+   [CONF]   statistics, forces/dynamics, our universe's specific constants, irreducible chance --
+   [+1]     all stand, and R123/R124/R122/R120 each supplied the corresponding fence this
+            session.  ADD ONE: the ALGEBRAIC middle class of constants, newly exposed by B5's
+            refutation, is a fifth thing the model does not yet classify.  It is not a gap in
+            the physics but in the bookkeeping, and R133 owns it
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** Five of the seven accounts survive — the second law as **algebra
+rather than statistics** (a co-isometry has no inverse, so no ensemble argument is needed), quantum
+appearance as the **shadow cost of the wall** (with its kill-test passing: nothing banked requires
+irreducible chance), locality as a **theorem** with entanglement living in a different space,
+identical particles as **orbit membership**, and the two arrows as **dual** — while B3's strong form is
+**refuted by R113** (the band reads *amplitudes*, so the honest statement inverts to *`harith`'s probe
+is the exception, amplitude-reading at finite-place cost*, which is exactly why R103 measured homometry
+and fibre-equivalence incomparable) and **B5's two-type classification of constants dies on `√2`**,
+since admissibility buys `ζ₈` *inside* the fold tower at `v ≥ 3` and `√2 = ζ₈ + ζ₈^{-1}` is an
+algebraic irrational carrying no `π` — the repair being a **trichotomy**, registered for R133. The one
+kill-test that was a computation returned better than either offered answer: folding and conditioning
+**do not commute and intertwine exactly**, `σ_{n/2}(fold c)_r = σ_n(c)_{2r}`, so the fold destroys
+precisely the **odd rows** on which R123 banked `harith`'s binding constraint to live — the
+thermodynamic arrow erases exactly what the epistemic arrow needs.

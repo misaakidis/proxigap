@@ -3545,3 +3545,47 @@ FENCED.
 fibre is the unique maximal hole and the only one surviving to large `p`). **Prediction: independent
 confirmation from two different observables is the strongest form available in this programme; look
 for it before treating any phenomenon line as established.** Status: DOUBLE-CONFIRMED.
+
+---
+
+## R128 (task #191, natural phenomena from first principles, 2026-07-31) — 5 of 7, one refutation, one exact intertwining
+
+**FIVE OF SEVEN SURVIVE (two partially), ONE REFUTED, ONE DOWNGRADED.** **Prediction: the two failures
+are the two that made the STRONGEST claims — a universal quadratic-observation rule and a complete
+two-type constant classification. Expect over-general accounts to fail first; scope is the binding
+constraint, not mechanism.** Status: SCORED 5/7.
+
+**B5 IS REFUTED ON ITS OWN CRITERION: `√2 = ζ₈ + ζ₈^{-1}` is an algebraic irrational with no `π`, and
+`ζ₈` sits INSIDE the fold tower at `v ≥ 3`.** `|G| = √p` (R125) is a second instance. **Prediction:
+the repair is a TRICHOTOMY — rational everywhere / algebraic at split places / transcendental with no
+finite-place avatar — and it is R133's to bank. The middle class was the omission, and it is a
+bookkeeping gap rather than a physics one.** Status: REFUTED, repair registered.
+
+**B3's STRONG FORM IS REFUTED BY R113 — the band reads AMPLITUDES.** The honest form is the section's
+own anticipated inversion: **`harith`'s probe is the exception, amplitude-reading at finite-place
+cost**. **Prediction: this is exactly why R103 measured homometry and fibre-equivalence INCOMPARABLE —
+they sit on the two sides of the quadratic/linear divide. Any future "observation is quadratic" claim
+must exempt the band.** Status: DOWNGRADED, inversion kept.
+
+**B7's KILL-TEST RETURNED BETTER THAN EITHER OFFERED ANSWER: folding and conditioning DO NOT COMMUTE
+AND INTERTWINE EXACTLY** — `σ_{n/2}(fold c)_r = σ_n(c)_{2r}`, verified on 704,072 pairs. **Prediction:
+the fold destroys every ODD row, and R123 banked that `harith`'s binding constraint lives on the odd
+rows — SO THE THERMODYNAMIC ARROW ERASES EXACTLY WHAT THE EPISTEMIC ARROW NEEDS. That composition is
+the round's best new sentence and should be tested for further consequences.** Status: CONFIRMED with
+exact content.
+
+**B2's KILL-TEST PASSES: nothing banked requires irreducible chance.** The annealed ensemble is a
+modelling choice; the ε-family's RNG is a sampling choice; R48's Born-gap closure *composes*.
+**Prediction: "no intrinsic randomness" is falsifiable within the model and will stay true — any
+future claim needing irreducible chance should be treated as a modelling artifact until proved
+otherwise.** Status: CONFIRMED.
+
+**C1 IS THE SIXTH INSTANCE OF THE TOTALS/SPLIT DIAGNOSTIC**, and its formulation is the sharpest yet:
+**Noether's crystal avatar comes with a built-in limitation theorem** — symmetry gives exactly the
+quantities that cannot decide sector questions. **Prediction: this is why every physics import whose
+engine is a conservation law has landed harmless, four separate times this session. Run the diagnostic
+on any import's ENGINE before adjudicating its content.** Status: CONFIRMED 6/6.
+
+**TWO KILL-TESTS RECORDED AS UNRUN** (B1's eight-operation audit; B6's R50 dictionary row-audit).
+**Prediction: both are cheap and both would settle their accounts outright — worth a builder task
+rather than a reasoning round.** Status: PARTIAL ×2.
