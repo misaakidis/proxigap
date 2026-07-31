@@ -3370,3 +3370,51 @@ flag discharged negative.
 **ONE TEST LEFT OPEN HONESTLY** (tau-function totals) and **one scope note** (`#46`'s own statement
 was not re-read). **Prediction: recording these costs two lines and prevents a fabricated
 adjudication.** Status: OPEN + SCOPED.
+
+---
+
+## R124 (task #187, the dynamics extension, 2026-07-31) — one design law, a Johnson graph, and an attack whose teeth point the wrong way
+
+**THE BANKED ABSENCES CONVERT INTO ONE DESIGN LAW: an added dynamics must have the banked statics as
+its STATIONARY MEASURE.** R105 constrains the generator to be configuration-dependent; R107
+*confirms* the ε-drive as quasi-static; M7 constrains nothing; R89/R91/R95 block a continuous-time
+metric generator; R101 is the sharp one — coupling disjoint balls would **replace** the base object,
+not extend it. **Prediction: every future extension proposal should be tested against its stationary
+measure, not against its generator — that is where all the banked content lives.** Status: LAW (new).
+
+**Q = 0 IS REACHABLE TRIVIALLY (2–4 swaps), so the converted third-law question DISSOLVES.**
+**Prediction: converted "not posable" questions will often turn out trivial once posable — the
+conversion's value is in flushing them out, not in the answers.** Status: DISSOLVED.
+
+**BUT CONNECTIVITY IS A GENUINE POSITIVE: the Q=0 manifold is TOTALLY DISCONNECTED under single
+swaps and the CONNECTED JOHNSON GRAPH `J(n/2, t/2)` under pair swaps** (`|Q=0| = C(n/2,t/2)` measured
+`6, 20, 70, 28`). **Prediction: R117's Majumdar–Papapetrou residue is discharged — the stratum is a
+bare set for the natural move and a connected graph for the natural SYMMETRY-PRESERVING move. Expect
+this two-move distinction to matter wherever the ground-state manifold is treated as an object.**
+Status: DISCHARGED POSITIVELY.
+
+**THE JERRUM–SINCLAIR ROUTE DIES AT THE ESTIMATOR, NOT THE MIXING** — relative variance
+`E[N²]/E[N]² − 1` against R85's condensation and R112's measured zero-against-thousands. **Prediction:
+no improvement in mixing analysis helps, because the failure is in the second moment. Any future
+sampling-based attack should be priced against `E[N²]/E[N]²` before its chain is designed.**
+Status: KILLED.
+
+**AND THE HEADLINE — PROVING IT WORKS WOULD DISPROVE `harith`.** An FPRAS proof *is* a concentration
+result, and R85 banked that concentration disproves `harith`. **Prediction: the only genuine candidate
+attack in this queue is a candidate REFUTATION strategy, not a proof strategy. Any future algorithmic
+route that would certify the count should be checked for this inversion first — if it needs
+concentration, it is pointed at the conjecture's falsity, not its truth.** Status: HEADLINE.
+
+**THE NATURAL-PROOFS FENCE DOES NOT FIRE**, and the non-firing is informative: R74/R80 is about
+circuit lower bounds, an FPRAS is an algorithm — this route hits the **second-moment** wall instead.
+**Prediction: the negative ledger will accumulate distinct walls that get conflated; naming which
+wall fires is as important as recording that one did.** Status: NEG (different wall).
+
+**UNRUH DIES EVEN WITH THE LAYER, on a SECOND precondition (no horizon).** **Prediction: the
+conditional-parking device works and should be reused — a parked item costs one line, becomes posable
+automatically when its precondition arrives, and resolves at zero extra cost.** Status: KILLED,
+device vindicated.
+
+**OPEN:** automaton/AIR dynamics not adjudicated; the "does Q decrease under the fold" question is
+**ill-posed** (the fold changes the ambient group, so the two `Q`s live on different spaces).
+Status: OPEN + ILL-POSED.
