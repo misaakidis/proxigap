@@ -7259,3 +7259,57 @@ Bekenstein–Hawking-style `S ∝ A` (the R113 capacity note already
 narrowed our holography to capacity saturation, not an area law). The
 one honest thermodynamic statement is the pair `(E = nB, T = n/ln((m−B)/B))`
 with the crystal at the `T = 0` end.
+
+### 6. ADDENDUM — is the emission "work extracted from the fold"?
+
+User's follow-up. Tested three ways; the literal reading fails, the
+repair is better than the original, and it yields a DISCRIMINATING
+prediction for the pending `#150`.
+
+**(a) THE LITERAL READING FAILS, on a banked measurement.** Mechanical
+work extracted per cycle is the area enclosed by the stress–strain loop.
+R107 measured census observables to be PATH-INDEPENDENT — no hysteresis,
+no plastic branch — so **the enclosed area is exactly zero and cycling
+the fold extracts zero net work.** There is no engine. (Note the honest
+limit of this argument: zero *dissipated* work per cycle is not the same
+as zero work in a two-reservoir Carnot cycle, which needs two
+temperatures — see (d).)
+
+**(b) THE REPAIR: the currency is not work, it is LANDAUER HEAT.** The
+fold is `π: ℤ/n → ℤ/(n/2)`, a 2:1 cover (R104: the cover IS the fold) —
+**logically irreversible**. What it destroys is exactly the
+fold-ANTI-invariant sector; what it keeps is the invariant one. So one
+fold step erases `≈ n/2` bits, and Landauer prices erasure at `kT·ln2`
+per bit — heat, i.e. emission. That is the honest thermodynamic reading
+of "something is given off when you fold."
+
+**(c) THE CONSISTENCY THAT MAKES IT WORTH KEEPING.** On a crystal the
+fold erases NOTHING (the configuration is fold-invariant — §2), and the
+temperature is ZERO (§3), so the Landauer emission vanishes twice over.
+**These are not two facts but one:** the erased content, the energy
+`Q = nB`, and the temperature driver are all the anti-invariant content,
+and a crystal has none. This reproduces the extremal-black-hole
+statement — `T = 0`, no radiation, macroscopic degeneracy — on the
+emission side, matching §4(a)'s stratum parallel.
+
+**(d) TRIAGE, HONESTLY: as stated it is a RE-DESCRIPTION.** Landauer
+emission `∝` erased bits `∝ B ∝ Q` — the banked energy. A *rate* would
+be new content, but a rate needs a clock and R105 banked NO SYMBOL / no
+dynamics. So the frame renames `Q`; it does not measure anything `Q`
+does not. The one place a genuine engine could hide is TWO TEMPERATURES
+(Liu–Zhao's Schwarzschild–de Sitter case is exactly a two-reservoir
+system, and R103.4 measured TWO BRANCHES in the transition band) — flag
+only, do not build on it.
+
+**(e) THE ONE PIECE OF REAL CONTENT: a discriminating prediction for
+`#150`.** Down the fold tower the erased bits are `n/2, n/4, …, 1`
+(summing to `≈ n`, the whole object, consistent with the tower bottoming
+out at one value). If the distortion profile `D(l)` of `#150` is
+Landauer-emission-like, it must be **GEOMETRIC: `D(l) ∝ n/2^l`,
+monotone decreasing, no structure.** R93's holographic reading predicts
+something else entirely for the same curve — **plateau, then oscillation,
+then blow-up.** These are incompatible shapes, so **`#150` now
+DISCRIMINATES the Landauer-emission frame against the holographic-
+distortion frame** — a pending measurement upgraded from descriptive to
+decisive. (Check the index convention matches `#150`'s `l` before
+running.)
