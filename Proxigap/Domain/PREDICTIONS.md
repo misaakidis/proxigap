@@ -3628,3 +3628,36 @@ Status: CONFIRMED, no counterexample.
 **REGISTERED FORWARD FOR R133: the five Plato items**, with the two failures stated plainly (no space
 for solids to be assembled in; interconversion is an event and needs R124's layer) and the
 own-knowledge attribution flagged. Status: REGISTERED.
+
+---
+
+## R130 (task #193, the Basel round, 2026-07-31) — the finite sum annihilates, and the trichotomy must be rebuilt on provenance
+
+**THE FINITE BASEL SUM VANISHES: `Σ_{x∈𝔽_p*} x^{-2} = 0` for every `p > 3`** (measured at nine
+primes; `p = 2, 3` the only exceptions, and admissibility forces `p ≥ 5`), with the `μ_n` version
+equal to `n` exactly when `n | 2` and zero at every admissible `n = 2^v, v ≥ 2`. **Prediction: at the
+finite place, exact orthogonality does not simplify archimedean answers — it ANNIHILATES them. Expect
+this pattern for every "famous constant" sum: the finite avatar is 0 or a small rational, never a
+scaled copy.** Status: THEOREM, one line each.
+
+**THE ROUND'S REAL PRODUCT IS A CORRECTION BEFORE R133 BANKS THE TRICHOTOMY.** The scan sources
+`ζ(3)` as *"irrational, but not known whether transcendental"* and names `γ`, **not known irrational
+at all** — so **algebraic nature is UNDECIDED for constants the classification must sort**.
+**Prediction: classify by PROVENANCE, not algebraic type — finite-place-and-Galois-fixed / substrate
+cyclotomy at split places / archimedean limit only. Under provenance `γ` and `ζ(3)` are class 3
+immediately and their transcendence never has to be settled. PROVENANCE IS ALWAYS DETERMINABLE;
+ALGEBRAIC TYPE IS NOT.** Status: CORRECTION, registered for R133.
+
+**AND THE SCAN'S TEXTURE FINDING INDEPENDENTLY SUPPORTS IT** — the wild organizes by
+convergence/divergence, with rationality labels ad hoc and no systematic taxonomy. **Prediction: the
+algebraic axis is THIS programme's own framing, which is exactly why it must rest on something the
+programme can always determine.** Status: CONFIRMED.
+
+**ATTRIBUTION FLAGGED ON THREE ITEMS** — `ζ(4) = π⁴/90` and `6/π²` are **confirmed absent** from the
+page, so the `90`-contrast and the coprimality item are own-knowledge. **Prediction: the
+no-numerology fence is easiest to hold when the source is absent — record the absence and the
+temptation dies with it.** Status: FLAGGED.
+
+**`Σ1/k! = e` IS THE NON-REMOVABLE `e`** (Stirling-adjacent), not R129's nats-convention one.
+**Prediction: R129's two-`e` distinction will keep doing work; every new `e` sighting should be
+sorted into removable-by-units vs structural before being placed.** Status: CONSISTENT.
