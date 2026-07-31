@@ -7859,3 +7859,50 @@ truncated boson–fermion correspondence) — while Fermi STATISTICS is
 absent for the same reason the spin-statistics theorem cannot force it:
 no Lorentz, no locality, no dynamics. What physics fuses into one
 particle, the crystal factors into four properties and takes three.
+
+---
+
+## STANDING RULE: PHENOMENA OVER MECHANISMS (user directive, 2026-07-31)
+
+User: *"no worries about theories failing — what we care about is their
+phenomena; our crystal might have a simpler explanation for them. don't
+overfit, we are building a new interpretation model from basic
+principles."*
+
+Adopted as the adjudication posture for all rounds from R116 on, and
+retroactively as the reading rule for the negative ledger:
+
+1. **A killed import is not a closed file.** When an imported MECHANISM
+   dies (and they should keep dying — kill-on-contact stands), extract
+   the PHENOMENON it was invented to explain, and ask separately: does
+   the crystal produce this phenomenon from its own principles? Three
+   outcomes, all recorded:
+   (a) **crystal-native account exists** — often simpler than the
+   import (quantization ← orbits; interference/darkness ← character
+   sums; exclusion ← integrality; half-spin ← the double cover;
+   zero-point uncertainty ← Donoho–Stark equality; collapse ←
+   conditioning). These are the model's real content.
+   (b) **phenomenon absent in the crystal** — fine; record WHY it is
+   absent (which missing structure would be needed). An absence with a
+   reason is a result (the absent-problems list).
+   (c) **phenomenon present but unexplained** — a FRONTIER entry, not
+   a failure. This is the valuable residue a dead import leaves.
+2. **Don't overfit.** The goal is NOT dictionary coverage — forcing
+   crystal objects into imported vocabulary to save an analogy is the
+   overfitting failure mode (the R108 audit caught exactly this in the
+   assembled model's centre). The model is built from basic principles
+   — the (G,R,H) axioms plus measured phenomena — and an imported
+   vocabulary earns a place only when it names something the crystal
+   does anyway.
+3. **Verdict format sharpened:** a NEG/kill verdict on an import
+   should, where applicable, end with the phenomenon line — "the
+   phenomenon this mechanism explained is X; the crystal's account of
+   X is Y / X is absent because Z / X is unexplained (frontier)."
+   The negative ledger stays the mechanism lookup table (R114's
+   attribution point); the phenomenon residue goes to the frontier.
+
+This is largely how the strongest results already happened (the
+transition band, condensation, the bimodality window are all phenomena
+kept after their imported frames died) — the rule makes it explicit so
+the verdicts stop reading as losses. Theories are scaffolding;
+phenomena are data; the crystal is the explanation under construction.
