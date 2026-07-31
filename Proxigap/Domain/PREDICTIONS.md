@@ -3589,3 +3589,42 @@ on any import's ENGINE before adjudicating its content.** Status: CONFIRMED 6/6.
 **TWO KILL-TESTS RECORDED AS UNRUN** (B1's eight-operation audit; B6's R50 dictionary row-audit).
 **Prediction: both are cheap and both would settle their accounts outright — worth a builder task
 rather than a reasoning round.** Status: PARTIAL ×2.
+
+---
+
+## R129 (task #192, e and Euler's identity, 2026-07-31) — the fold's kernel verified, and the thermodynamic `e` dissolves into a units choice
+
+**§1 VERIFIES EXACTLY: the kernel of squaring on `μ_{2^k}` is `{1,−1}` at EVERY level** (computed
+`k = 1..8`), so Euler's identity names the one element the fold kills universally — and `{1,−1}`
+multiplicatively **is** R114's minimal rung `{0, n/2}` additively. **Prediction: Euler's identity is
+the fold tower's terminal nontrivial constant, and the level attributions (parity → `i` → `ζ₈`) are
+confirmed — with R128 supplying level 3 independently from the constants side.** Status: CONFIRMED.
+
+**§2's BOLTZMANN INVERSION IS EXACT** — `B/(m−B) = e^{−n/T}`, one line, holding at the prize to
+`0.0086–0.096%` by R113's measured off-symmetric error. Status: CONFIRMED.
+
+**BUT THE SHARP FINDING IS THAT THIS `e` IS A UNITS CHOICE.** `T_nats/T_bits = 1/ln 2` **exactly** at
+every `B`; in bits the formula has no `e` and the factor is `2^{−n/T}`. **Prediction: the crystal's
+own base is 2 and `ln 2` is the exchange rate — the section's summary is right and its §2 headline
+overstates it. Any future "`e` is derived here" claim should be tested by rewriting in bits.**
+Status: SHARPENED.
+
+**AND §2's `e` IS NOT §3's `e`.** Stirling's `e` is base-independent and survives the rewrite; the
+nats `e` does not. **Prediction: these two must never be merged — one is removable, the other is
+structural bookkeeping for unordered selection.** Status: DISTINGUISHED.
+
+**§4's DICHOTOMY INHERITS R128's REFUTATION** (`√2` is substrate-side, irrational, no `π`, no `e`) —
+what survives is the sound rendering-only argument for `e` (no derivative operator ⟹ no tangent
+direction at the identity) and the characterization of the trichotomy's **third** class as
+`(π,e)`-laden. **Prediction: R133's trichotomy is the repair, and §4's contribution is the third
+class's description, not the classification.** Status: SPLIT.
+
+**AND §4's OWN KILL-TEST IS ANSWERED: no banked substrate constant involves `e`.** The `ln` in `T(B)`
+is thermodynamic-layer (R113/R118/R124) and removable anyway. **Prediction: the ℂ-quarantine holds,
+with the LAYERING doing the work — substrate / thermodynamic layer / rendering is the right
+three-way split, and constants should be placed by layer before being classified by type.**
+Status: CONFIRMED, no counterexample.
+
+**REGISTERED FORWARD FOR R133: the five Plato items**, with the two failures stated plainly (no space
+for solids to be assembled in; interconversion is an event and needs R124's layer) and the
+own-knowledge attribution flagged. Status: REGISTERED.

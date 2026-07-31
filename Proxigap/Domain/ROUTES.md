@@ -30515,3 +30515,125 @@ kill-test that was a computation returned better than either offered answer: fol
 **do not commute and intertwine exactly**, `σ_{n/2}(fold c)_r = σ_n(c)_{2r}`, so the fold destroys
 precisely the **odd rows** on which R123 banked `harith`'s binding constraint to live — the
 thermodynamic arrow erases exactly what the epistemic arrow needs.
+
+---
+
+## R129 (task #192, e and Euler's identity) — §1 and §2 **verify exactly**, §3 is bookkeeping as its own kill-test predicted, and **§4's refined B5 inherits R128's refutation** (`√2` is substrate-side and irrational). The sharp finding is that **the `e` in the crystal's thermodynamics is a units choice**: `T_nats/T_bits = ln 2` exactly, so in bits there is no `e` at all — **the crystal's base is 2, and `ln 2` is the exchange rate**, exactly as the section's own one-sentence summary says (2026-07-31)
+
+*Adjudicates DEEP §"e AND THE CRYSTAL" (`8175`). Precondition test first. Phenomena-first. All four
+kill-tests were one-line computations and **were run**. Consulted backwards: R128 (one round old)
+decides §4. **The R133 refinement on Plato's functional intuitions is registered forward at the end.***
+
+### R129.0 Verdicts
+
+```text
+   S1      "e^{i pi} = -1 IS THE FOLD'S KERNEL AT EVERY LEVEL": VERIFIED EXACTLY, and it is a
+   [CONF]   one-line fact.  The spectral fold is squaring on roots of unity, mu_{2^k} ->
+   [EXACT]  mu_{2^{k-1}}, whose kernel is {z : z^2 = 1} = {1, -1} -- computed at k = 1..8, the
+            kernel exponents being {0, 2^{k-1}} at every level, i.e. ONE CONSTANT KERNEL ALL THE
+            WAY DOWN.  So the scalar Euler's identity computes is exactly the one group element
+            the fold kills, universally, and the crystal's most load-bearing sign (sigma-parity,
+            the (-1)^m of R123's spinor computation, the antipode, R113's AR-coating pi-shift) is
+            e^{i pi} rendered finite.  THE ADDITIVE MATCH IS EXACT TOO: {1, -1} multiplicatively
+            IS R114's minimal rung {0, n/2} additively -- the same subgroup in the two pictures
+   S1b     THE HALVING-TOWER LEVEL ATTRIBUTIONS: CONFIRMED, and R128 strengthened one of them a
+   [CONF]   round early.  Level 1 e^{2 pi i/2} = -1 is parity (R104); level 2 e^{2 pi i/4} = i is
+            the mirror fixed point (R46); level 3 e^{2 pi i/8} = zeta_8 is the Maslov/mod-8
+            anomaly (R65/R100) -- and R128 established independently that zeta_8 sits INSIDE the
+            fold tower at v >= 3, which is exactly the level-3 attribution arriving from the
+            constants side.  The whole character theory is Euler's identity square-rooted v
+            times, and folding any character down the tower the last nontrivial value passed is
+            -1: EULER'S IDENTITY IS THE FOLD TOWER'S TERMINAL NONTRIVIAL CONSTANT
+   S2      THE BOLTZMANN INVERSION: EXACT, ONE LINE, NO APPROXIMATION.  T(B) = n/ln((m-B)/B)
+   [CONF]   gives n/T = ln((m-B)/B), hence e^{n/T} = (m-B)/B, hence B/(m-B) = e^{-n/T} -- a
+   [EXACT]  Boltzmann factor with energy n, the per-pair quantum.  Nobody imposed e; it arrived
+            with S := ln Omega.  OFF-SYMMETRIC SIZE AT THE PRIZE, as the kill-test demanded:
+            R113 measured the relative error at the prize's own q/m = 2^-7 as 0.0086% to 0.096%,
+            so the Boltzmann form holds there to about one part in a thousand
+   S2b     BUT THE SHARP FINDING IS THAT THIS e IS A UNITS CHOICE, NOT A STRUCTURAL CONSTANT --
+   [SHARP]  the round's real result, and it is the section's own summary made exact.  Computed:
+   [EXACT]  T_nats / T_bits = 1.4426950409 = 1/ln 2 at every B tested, EXACTLY.  Define S in bits
+            (S = log2 Omega) instead of nats and the formula reads T = n/log2((m-B)/B) WITH NO e
+            ANYWHERE, and the Boltzmann factor becomes B/(m-B) = 2^{-n/T}.  SO e IS THE NATS
+            CONVENTION.  "e is derived, not imposed" is TRUE but the honest form is "e is what you
+            get if you choose nats"; THE CRYSTAL'S OWN BASE IS 2 AND ln 2 IS THE EXCHANGE RATE
+            (Landauer), which is precisely what the section's one-sentence summary asserts -- so
+            the summary is right and the sec.2 headline overstates it
+   S3      THE GIBBS/STIRLING READING: BOOKKEEPING, EXACTLY AS ITS OWN KILL-TEST PREDICTED.  The
+   [READ]   e in log2 C(N,k) ~ k log2(Ne/k) is Stirling's k! ~ (k/e)^k, i.e. the 1/t! correction
+            for unordered selection, and our configurations are sets.  The consonance with B6
+            (species = orbit, identical constituents) is real and pleasing.  FILED AS A READING,
+            NOT A THEOREM, as the section itself instructed -- and note it is the SAME units
+            point as sec.2b: written in bits the asymptotic still carries e, because Stirling's e
+            is base-independent, so THESE ARE TWO DIFFERENT e's and must not be merged
+   S4      THE PLACEMENT SURVIVES IN ITS TRANSCENDENTAL HALF AND ITS DICHOTOMY IS REFUTED -- by
+   [SPLIT]  R128, one round old.  WHAT SURVIVES: e is rendering-only, and the argument is sound
+   [->R133] -- the substrate has no derivative operator (banked twice: no partial over Q_p, and
+            R105's no symbol), while e's defining property IS the derivative fixed point, so the
+            exponential needs a tangent direction at the identity that a finite group lacks.
+            WHAT FAILS: the refinement "rendering constants are (pi, e)-laden; substrate
+            constants rational" is B5's DICHOTOMY with e added, and R128 refuted the dichotomy on
+            its own criterion -- sqrt(2) = zeta_8 + zeta_8^{-1} is SUBSTRATE-SIDE (zeta_8 is
+            inside the fold tower at v >= 3), IRRATIONAL, and carries no pi and no e.  So sec.4
+            inherits the refutation and the repair is R133's TRICHOTOMY; sec.4's genuine
+            contribution is the characterization of the THIRD class as (pi, e)-laden
+   S4b     AND THE KILL-TEST IT SET ITSELF IS ANSWERED: NO BANKED SUBSTRATE CONSTANT INVOLVES e.
+   [CONF]   The one candidate the section flagged -- the ln inside T(B) -- is THERMODYNAMIC-LAYER,
+            not substrate: R113 banked that "temperature" means beta = dS/dE and never an
+            emission rate, R118 banked that temperature is a property of the STATE and not the
+            substrate (activation map B), and R124 banked the thermodynamic layer as part of the
+            ADDED structure.  Sec.2b closes it completely: the ln is removable by choosing bits.
+            Checked against the other banked constants -- R123's Newton bound is integers,
+            R125's |G| = sqrt(p) is algebraic with no e, R127's hidden-information totals are
+            log2.  NO COUNTEREXAMPLE.  THE C-QUARANTINE HOLDS, with the layering doing the work
+   S4c     THE FIVE CONSTANTS OF e^{i pi} + 1 = 0, SPLIT AS THE SECTION PROPOSES: 0 and 1 are the
+   [LENS]   integrality alphabet (substrate); -1 and i are elements of mu_n (substrate scalars,
+            i in mu_4 at 2-power n); e and pi are rendering-only.  So EULER'S IDENTITY IS THE ONE
+            EQUATION CONTAINING BOTH TYPES -- a rendering-side computation whose output lands
+            exactly on a substrate point.  Banked as a LENS: it is a pleasing and correct
+            placement, it names no new object, and the counting law applies.  The
+            substrate-meets-rendering intersection (roots of unity = e^{i pi Q}) is FLAGGED ONLY,
+            as instructed, and not developed
+   REG     REGISTERED FORWARD FOR R133 (task #196) -- PLATO'S FUNCTIONAL INTUITIONS, five items to
+   [->R133] verify or kill, recorded here so they survive.  (1) MATTER-FROM-DISCRETE-FORM
+            transfers as phenomenon-level ANCESTRY only -- if banked at all, a one-line historical
+            note on B6, not a new claim.  (2) THE TWO-TRIANGLE SUPERSELECTION RULE, the sharp
+            one: Plato's elements split into two non-interconverting families by constituent
+            triangle (fire/air/water share one; earth's differs and cannot transmute), i.e. a
+            Z/2 grading forbidding cross-sector transformation, and the crystal's one such
+            grading is SIGMA-PARITY (R104/R123) -- adjudicate content versus coincidence, with
+            the counting law applying and nothing beyond a lens to be minted.  (3) PLATO'S
+            TRANSMUTATION ARITHMETIC IS TOTALS BOOKKEEPING (20 = 2*8 + 4 exactly, conserving
+            triangle count) -- if it survives it is an instance line for the C1 meta-claim, which
+            R128 just confirmed at 6/6, and nothing more.  (4) ONE-SOLID-FOR-THE-COSMOS: the
+            dodecahedron reserved for the whole maps to the always-imposed TOTAL (the r = 0
+            weight row, R97/R98's total, R116's marked-point residue) -- adjudicate
+            four-for-matter/one-for-the-whole against content-rows/imposed-total, and FLAG ONLY
+            the curiosity that the cosmos-solid is a phi-solid, i.e. class 2 of the new
+            trichotomy.  (5) ONTOLOGY-FROM-CLASSIFICATION (exactly-five as a completeness theorem
+            versus ADE/Mackey exhaustion) MERGES into R133's existing ADE item, no separate
+            entry.  TWO FAILURES TO STATE PLAINLY: solids as building blocks assembled IN SPACE
+            (there is no space; nothing has faces or packs), and interconversion as an EVENT
+            (no dynamics on the base -- posable under R124's layer as orbit-changing moves, and
+            to be registered as an R124-family conversion item ONLY IF IT EARNS IT).  FENCES: no
+            sacred-geometry numerology, and the Timaeus quotes are OWN-KNOWLEDGE with no scan
+            run, so attribution must be flagged or a scan requested if any quote becomes
+            load-bearing
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** Sections 1 and 2 verify exactly — the kernel of squaring on
+`μ_{2^k}` is `{1, −1}` at **every** level (computed `k = 1..8`), so Euler's identity names the one
+element the fold kills universally and is the tower's terminal nontrivial constant, matching R114's
+minimal rung `{0, n/2}` additively; and the Boltzmann inversion `B/(m−B) = e^{−n/T}` is one line with
+no approximation, holding at the prize to `0.0086–0.096%` by R113's measured off-symmetric error. But
+the round's sharp finding is that **this `e` is a units choice**: `T_nats/T_bits = 1/ln 2` exactly at
+every `B`, so writing `S` in bits removes `e` entirely and the Boltzmann factor becomes `2^{−n/T}` —
+**the crystal's base is 2 and `ln 2` is the exchange rate**, which is what the section's own summary
+says and what its §2 headline overstates. Section 3 is bookkeeping as its own kill-test predicted
+(Stirling's `e`, a *different* `e`, base-independent and not to be merged with §2's), and **§4's
+refined B5 inherits R128's refutation** — `√2` is substrate-side, irrational, and carries neither `π`
+nor `e` — so what survives is the sound rendering-only argument for `e` (no derivative operator, no
+tangent direction) and the characterization of the trichotomy's **third** class as `(π, e)`-laden, with
+the repair belonging to R133; the `ℂ`-quarantine holds, with the layering doing the work and **no
+banked substrate constant involving `e`**.
