@@ -28902,3 +28902,218 @@ genuinely is the oscillator-ground-state analogue and is the round's one earned 
 in the batch turns on a single absent structure, the **kinetic term**, which makes zero-point energy
 exactly zero, makes our discreteness integrality rather than confinement, and turns candidate 2 and the
 ladder kill-test into the same R124 question.
+
+---
+
+## R120 (task #183, pilot-wave / SVT / cosmological constant) — the conditional wave function **does not instantiate**, and the obstruction is *the programme's own wall*: DBB conditions on a **tensor factor**, we take the **fibre of a map**, and the change of basis that would identify them **does not preserve the 0/1 points**. The nonlocality-residence match is a dimension error (`n` vs `2^n`). The CC comparison is a **category error** — we lack the gravitating sector, so "our escape is stronger" is not a sentence (2026-07-31)
+
+*Adjudicates `notes/pilotwave_svt_cc_scan.md`. R118 granted the DBB contact at **phenomenon level
+only** and explicitly reserved the mechanism for this round; that reservation is now discharged, and
+the answer is a kill with a banked obstruction. Precondition test first, as policy. The SVT page's
+self-declared staleness warning (Jan 2021, pre-dating the 2016 LIGO detections in its own text) is
+relayed and weighted. R53/R54 fences enforced on the CC item.*
+
+### R120.0 Verdicts
+
+```text
+   PRECOND PRECONDITION TEST, RUN FIRST, AND IT DECIDES THREE OF FOUR ITEMS BEFORE ADJUDICATION.
+   [SPLIT]  (1) The conditional wave function needs a FACTORIZATION of configuration space,
+            psi(t, q^I, q^II) presupposing Q = Q^I x Q^II -- status contested, see item 1.
+            (2) SVT's emergent Lorentz needs a DISPERSION RELATION (its whole content is the
+            crossover E^2 proportional to |p|^2 at small momenta, E proportional to |p|^2 at
+            large) -- ABSENT, R105 no symbol.  DEAD IN ONE LINE.  (3) The cosmological-constant
+            problem needs a GRAVITATING SECTOR -- ABSENT, and nothing in the corpus supplies
+            one.  NOT POSABLE.  (4) The nonlocality-residence claim needs the wave to live on
+            CONFIGURATION space -- see item 3, it does not
+   ITEM 1  THE CONDITIONAL WAVE FUNCTION DOES NOT INSTANTIATE, AND THE OBSTRUCTION IS THE
+   [KILL]   PROGRAMME'S OWN WALL.  The scan's candidate upgrade: "our collapse story is not
+   [SHARP]  merely Bohmian-adjacent; it INSTANTIATES the conditional-wave-function mechanism
+            exactly, minus dynamics."  IT DOES NOT, and the reason is sharper than R118's
+            phenomenon-level fence.  DBB's psi^I(t,q^I) = psi(t, q^I, Q^II(t)) is obtained by
+            SUBSTITUTING an actual value into a function of two arguments -- it presupposes that
+            configuration space FACTORS as system times environment.  Ours is obtained by taking
+            the PREIMAGE OF A MAP: the fibre over a syndrome.  A fibre of a map IS conditioning
+            on a factor exactly when the map is a coordinate projection, and the syndrome map is
+            not one.  NOW THE SHARP PART.  Over the ambient F_p^n the syndrome IS a surjective
+            linear map, and every surjective linear map becomes a coordinate projection after a
+            change of basis -- so the factorization EXISTS at the level of linear algebra.  IT
+            DOES NOT EXIST AT THE LEVEL OF THE CONFIGURATION SPACE, because our configurations
+            are the 0/1 POINTS inside F_p^n and the change of basis that would make the syndrome
+            a projection DOES NOT PRESERVE INTEGRALITY.  That is R99's banked finding in
+            another costume ("Sayre removes NO 0/1 point") and it is the SPECTRAL/CONIC wall
+            itself.  SO THE DBB MECHANISM FAILS FOR EXACTLY THE REASON THE WHOLE PROGRAMME IS
+            HARD, which is a better outcome than a generic mismatch: it is the same obstruction,
+            found from a new direction
+   ITEM 2  R118's PHENOMENON-LEVEL GRANT STANDS UNCHANGED, and is now correctly bounded.  The
+   [CONF]   shared phenomenon is APPARENT COLLAPSE WITHOUT A COLLAPSE PROCESS, with DBB's
+            "collapse of the universal wavefunction never occurs" matching the crystal's
+            configuration space never changing.  What R118 banked -- phenomenon shared,
+            mechanism not -- is confirmed, and R120 supplies the mechanism's exact obstruction
+            rather than merely its difference.  NO REVISION TO R118 IS NEEDED
+   ITEM 3  THE NONLOCALITY-RESIDENCE MATCH IS A DIMENSION ERROR, and it is worth stating
+   [DECL]   numerically because the words line up perfectly.  DBB's structural point, exact:
+   [EXACT]  "the velocity field and wavefunction are on CONFIGURATION SPACE, which is how
+            particles are entangled" -- real space R^3 against configuration space R^{3N}.  The
+            scan proposes that our chat "likewise lives on the character side".  BUT THE
+            CHARACTER SIDE IS THE DUAL OF THE GROUP Z/n, WITH n POINTS; OUR CONFIGURATION SPACE
+            IS {0,1}^n, WITH 2^n POINTS.  chat lives on the dual of the DOMAIN, not on the dual
+            of the configuration space -- it is the analogue of REAL space (where the particles
+            sit), not of DBB's configuration space (where the wave sits).  The identification
+            inverts the very distinction the quoted sentence is drawing.  DECLINED under the
+            anti-overfitting clause; n against 2^n is not a near miss
+   ITEM 4  SVT DIES ON THE PRECONDITION TEST IN ONE LINE, and the staleness flag is relayed
+   [KILL]   rather than leaned on.  Its central mechanism is emergent Lorentz symmetry from a
+            condensate's phonon spectrum -- fluctuations "obey the Lorentz symmetry, even if the
+            superfluid itself is non-relativistic", with the crossover from E^2 proportional to
+            |p|^2 at small momenta to E proportional to |p|^2 at large.  THAT IS A DISPERSION
+            RELATION, WHICH IS PRECISELY R105's BANKED ABSENCE.  Nothing about the page's
+            reliability is needed for the verdict; the mechanism's precondition is missing
+            independently of whether the page is current
+   PHENOM  PHENOMENON -- MASS GENERATION.  CRYSTAL-NATIVE, DIFFERENT MECHANISM, DO NOT IDENTIFY.
+   [NATIVE] SVT's account is interaction with a vacuum condensate, "similarly to the gap
+            generation mechanism in superconductors".  Ours is banked and arithmetic: R50.3's
+            mass-ramification ladder, m_l = gcd(r,n) = 2^l at row r = 2^l -- MASS IS
+            RAMIFICATION DEPTH.  Same phenomenon named, incompatible mechanisms, and ours needs
+            no condensate, no gap and no interaction
+   ITEM 5  THE COSMOLOGICAL-CONSTANT COMPARISON IS A CATEGORY ERROR, and this is the round's
+   [DECL]   main anti-overfitting decline.  The scan's premise location is excellent and exactly
+   [FENCE]  right as scholarship: the problem's entire force rests on "those quantum
+            fluctuations constitute energy that would ADD TO the cosmological constant", i.e. on
+            zero-point energy GRAVITATING.  And R119 established one round ago that our
+            zero-point energy is EXACTLY ZERO, with the missing structure named (no kinetic
+            term, so nothing prices the localization).  BUT THE PROPOSED CONCLUSION -- "ours is
+            stronger than unimodular gravity's 'do not gravitate' and light-front's 'vacuum
+            essentially trivial'" -- IS NOT A SENTENCE WE CAN SAY.  Those are competing
+            RESOLUTIONS OF A PROBLEM; a resolution is stronger or weaker than another only
+            inside the problem.  WE LACK THE GRAVITATING SECTOR ENTIRELY, so the problem is not
+            posable here and we are not in the comparison.  Ranking our position against theirs
+            is like calling a system that has no debt a better borrower
+   ITEM 5b WHAT MAY BE SAID INSTEAD, and it is worth saying because it is exact.  The crystal is
+   [TYPE]   an EXISTENCE PROOF, at the (G,R,H) type level, that a well-defined system can have
+            ground-state energy EXACTLY ZERO BY THEOREM rather than by cancellation, decoupling
+            or frame choice.  That touches Weinberg's no-go ("contributions cannot, under
+            general conditions, cancel without fine tuning") in one narrow and honest way: the
+            no-go is about CANCELLATION AMONG NONZERO CONTRIBUTIONS, and we have no
+            contributions to cancel, because there is no kinetic term to generate them.  R53/R54
+            FENCE, MANDATORY AND ENFORCED: this is a statement about the type, it makes NO
+            prediction about Lambda, and any drift toward "therefore our cosmological constant"
+            is cut on sight.  Note also the scan's own texture finding, which should travel with
+            any use of the number: the discrepancy is a RANGE of 50 to 122 orders with dated
+            refinements at 55 and 60, and the famous 120 is Planck-cutoff-specific
+   METHOD  THE PRECONDITION TEST'S FIFTH ROUND, AND A THIRD MODE.  It has killed (R113/R116/
+   [POLICY] R117), fenced a passing proposal (R118), partitioned a batch (R119), and here it
+            PRE-SORTED FOUR HETEROGENEOUS ITEMS in one pass -- three decided before adjudication
+            began, leaving only item 1 to require real work.  Cost: minutes.  The policy is
+            paying at a rate that justifies keeping it first
+   BIT-GAIN      0.0000
+```
+
+### R120.1 The finding, and its fences
+
+**The round's result is that a promising mechanism fails on the programme's own wall, which is a
+better outcome than a generic mismatch.** R118 granted the Bohmian contact at phenomenon level and
+reserved the mechanism; the scan proposed the upgrade that our collapse story *instantiates* the
+conditional-wave-function mechanism exactly, minus dynamics. It does not. DBB's
+`ψ^I(t,q^I) = ψ(t, q^I, Q^{II}(t))` is a **substitution** into a function of two arguments, and it
+presupposes that configuration space **factors** as system times environment. Ours is the **preimage
+of a map** — the fibre over a syndrome. Those coincide exactly when the map is a coordinate projection.
+And here is the sharp part: over the ambient `𝔽_p^n` the syndrome *is* a surjective linear map, and
+every surjective linear map becomes a coordinate projection after a change of basis, so **the
+factorization exists at the level of linear algebra**. It does not exist at the level of the
+configuration space, because our configurations are the **0/1 points** inside `𝔽_p^n`, and the change
+of basis that would make the syndrome a projection **does not preserve integrality**. That is R99's
+banked finding wearing new clothes — *Sayre removes no 0/1 point* — and it is the SPECTRAL/CONIC wall
+itself. The Bohmian mechanism fails for exactly the reason the whole programme is hard, reached from a
+direction that had nothing to do with counting.
+
+**The nonlocality-residence match is declined, and the numbers make it clean.** DBB's structural
+sentence — *"the velocity field and wavefunction are on configuration space, which is how particles
+are entangled"* — draws a distinction between real space `ℝ³` and configuration space `ℝ^{3N}`. The
+scan proposes that `ĉ` "likewise lives on the character side". But the character side is the dual of
+the *group* `ℤ/n`, with `n` points, while our configuration space is `{0,1}^n`, with `2^n`. So `ĉ` is
+the analogue of **real space**, where the particles sit, not of DBB's configuration space, where the
+wave sits — the proposed identification inverts the very distinction the quoted sentence draws. `n`
+against `2^n` is not a near miss.
+
+**SVT dies in one line and the reliability flag is not needed for it.** Its central mechanism is
+emergent Lorentz symmetry from a condensate's phonon spectrum, whose entire content is the crossover
+between `E² ∝ |p|²` and `E ∝ |p|²` — **that is a dispersion relation**, R105's banked absence. The
+page's self-declared staleness warning is relayed for completeness but does no work: the precondition
+is missing whether or not the page is current. The phenomenon SVT explains, **mass generation**, has a
+crystal-native and arithmetic account — R50.3's `m_l = gcd(r,n) = 2^l`, *mass is ramification depth* —
+requiring no condensate, no gap and no interaction.
+
+**And the cosmological-constant item gets the round's main decline, which is a discipline call rather
+than a technical one.** The scan's premise location is excellent scholarship and exactly right: the
+problem's force rests on *"those quantum fluctuations constitute energy that would add to the
+cosmological constant"*, i.e. on zero-point energy **gravitating** — and R119 established one round
+ago that our zero-point energy is *exactly zero*, with the missing structure named. But the proposed
+conclusion, that our position is **stronger** than unimodular gravity's "do not gravitate" and
+light-front's "vacuum essentially trivial", is not a sentence available to us. Those are competing
+*resolutions of a problem*, and a resolution is stronger or weaker than another only **inside** the
+problem. We lack the gravitating sector entirely, so the problem is not posable here and we are not in
+the comparison at all. What may be said instead is exact and worth saying: the crystal is a type-level
+**existence proof that a well-defined system can have ground-state energy exactly zero by theorem**,
+rather than by cancellation, decoupling or frame choice — which touches Weinberg's no-go in one narrow
+honest way, since that no-go concerns cancellation *among nonzero contributions* and we have no
+contributions to cancel. **R53/R54 enforced: no `Λ` prediction, and any drift toward "therefore our
+cosmological constant" is cut on sight.** The scan's texture finding travels with the number: the
+discrepancy is a range of 50–122 orders with dated refinements at 55 and 60, the famous 120 being
+Planck-cutoff-specific.
+
+### R120.2 What changed
+
+```text
+   KILLED        THE CONDITIONAL-WAVE-FUNCTION MECHANISM DOES NOT INSTANTIATE.  DBB SUBSTITUTES
+   [SHARP]       into a factorization Q = Q^I x Q^II; we take the PREIMAGE OF A MAP.  These
+                 agree only when the map is a coordinate projection.  THE FACTORIZATION EXISTS
+                 OVER THE AMBIENT F_p^n (every surjective linear map is a projection after a
+                 change of basis) AND FAILS ON THE CONFIGURATION SPACE, because the required
+                 change of basis DOES NOT PRESERVE THE 0/1 POINTS -- R99's "Sayre removes no
+                 0/1 point", i.e. the SPECTRAL/CONIC wall.  The mechanism fails for exactly the
+                 reason the programme is hard, found from an unrelated direction
+   CONFIRMED     R118's phenomenon-level grant STANDS UNCHANGED and is now correctly bounded;
+                 R120 supplies the obstruction rather than merely the difference.  No revision
+   DECLINED      THE NONLOCALITY-RESIDENCE MATCH, on a dimension error: DBB's wave lives on
+   [EXACT]       CONFIGURATION space (R^{3N}); chat lives on the dual of the GROUP (n points),
+                 not on the dual of configuration space (2^n).  chat is the analogue of REAL
+                 space, so the identification INVERTS the distinction the quoted sentence draws
+   KILLED        SVT, in one line, on the precondition test: emergent Lorentz from a phonon
+                 spectrum IS a dispersion relation (R105, no symbol).  The page's self-declared
+                 staleness warning is relayed but does no work -- the precondition is missing
+                 independently of the page's currency
+   PHENOM        MASS GENERATION: CRYSTAL-NATIVE, different mechanism -- R50.3's mass-ramification
+   [NATIVE]      ladder, m_l = gcd(r,n) = 2^l, MASS IS RAMIFICATION DEPTH.  No condensate, no
+                 gap, no interaction.  Do not identify
+   DECLINED      "OUR CC ESCAPE IS STRONGER THAN UNIMODULAR'S AND LIGHT-FRONT'S" -- A CATEGORY
+   [FENCE]       ERROR.  Those are resolutions OF a problem and rank only INSIDE it; we lack the
+                 gravitating sector, so the problem is not posable and we are not in the
+                 comparison.  The scan's premise location is nonetheless correct and useful
+   TYPE-LEVEL    WHAT MAY BE SAID: the crystal is an EXISTENCE PROOF, at the (G,R,H) type level,
+   [R53/R54]     that ground-state energy can be EXACTLY ZERO BY THEOREM rather than by
+                 cancellation, decoupling or frame choice -- touching Weinberg's no-go only in
+                 that the no-go concerns cancellation AMONG NONZERO CONTRIBUTIONS and we have
+                 none, there being no kinetic term to generate them.  NO Lambda PREDICTION;
+                 drift toward "therefore our cosmological constant" cut on sight.  Texture to
+                 carry: the discrepancy is 50-122 orders, refinements at 55 and 60, the famous
+                 120 Planck-cutoff-specific
+   METHOD        PRECONDITION TEST, FIFTH ROUND, THIRD MODE: it has killed (R113/R116/R117),
+                 fenced a passing proposal (R118), partitioned a batch (R119), and here
+                 PRE-SORTED four heterogeneous items in one pass, leaving only one requiring
+                 real work
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The Bohmian conditional wave function — the batch's strongest
+candidate and the one pre-flagged as *structurally our fibre conditioning* — **does not instantiate at
+the mechanism level**, because DBB substitutes an actual value into a **factorization** of
+configuration space while we take the **fibre of a map**, and the change of basis that would identify
+the two exists over the ambient `𝔽_p^n` but **does not preserve the 0/1 points**: the obstruction is
+R99's "Sayre removes no 0/1 point", i.e. the SPECTRAL/CONIC wall reached from a direction with nothing
+to do with counting. R118's phenomenon-level grant stands unchanged; the nonlocality-residence match is
+declined on a plain dimension error (`ĉ` lives on the dual of the *group*, `n` points, not on the dual
+of configuration space, `2^n` — it is the analogue of *real* space, inverting the distinction it was
+meant to match); SVT dies in one line because emergent Lorentz *is* a dispersion relation; and the
+cosmological-constant comparison is declined as a **category error**, since a resolution ranks against
+another only inside a problem we cannot pose — leaving the exact and fenced type-level statement that
+ground-state energy here is **zero by theorem**, with no `Λ` prediction of any kind.

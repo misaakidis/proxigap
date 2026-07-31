@@ -3191,3 +3191,47 @@ the ladder has NO canonical `a†` — the rungs are massively degenerate (`Ω(B
 rung count exists. And one constraint on the extension: since `Q` is diagonal, ANY added kinetic term
 is the entire source of non-stationarity, so the extension's whole content is off-diagonal and none
 of it is constrained by `Q`.** Status: REGISTERED ×2 (now five R124 items from adjudication rounds).
+
+---
+
+## R120 (task #183, pilot-wave / SVT / cosmological constant, 2026-07-31) — a mechanism that fails on the programme's own wall
+
+**THE CONDITIONAL WAVE FUNCTION DOES NOT INSTANTIATE.** DBB **substitutes** into a factorization
+`Q = Q^I × Q^II`; we take the **preimage of a map**. These agree only when the map is a coordinate
+projection — and the factorization **exists over the ambient `𝔽_p^n`** yet **fails on the
+configuration space**, because the change of basis does not preserve the 0/1 points (R99: "Sayre
+removes no 0/1 point"). **Prediction: quantum-foundations imports will keep failing at the
+system/environment factorization, and they will keep failing there for the SAME reason the counting
+is hard — integrality, not structure. When an import needs a tensor factorization, test it on the
+0/1 points, not on the ambient space.** Status: KILLED, obstruction identified.
+
+**R118's PHENOMENON GRANT STANDS UNCHANGED** — mechanism bounded, phenomenon unrevised. **Prediction:
+the split-the-verdict discipline (phenomenon banked separately from mechanism) will keep letting a
+later round sharpen the mechanism without disturbing the phenomenon — the two-claim structure is
+doing real work.** Status: CONFIRMED.
+
+**THE NONLOCALITY-RESIDENCE MATCH IS A DIMENSION ERROR** — `ĉ` lives on the dual of the *group*
+(`n` points), not the dual of configuration space (`2^n`); it is the analogue of **real** space, so
+the identification inverts the distinction it was meant to match. **Prediction: "our X likewise lives
+on Y" claims should be checked by counting points before being adopted; verbal parallels between
+spaces are the highest-frequency overfit in this programme.** Status: DECLINED.
+
+**SVT DIES IN ONE LINE** — emergent Lorentz from a phonon spectrum **is** a dispersion relation
+(R105). The staleness flag does no work. **Prediction: page-reliability caveats will rarely be
+load-bearing, because the precondition test decides first and independently.** Status: KILLED.
+
+**MASS GENERATION: crystal-native, arithmetic** — R50.3's `m_l = gcd(r,n) = 2^l`, mass is
+ramification depth. No condensate, no gap, no interaction. Status: NATIVE.
+
+**THE CC COMPARISON IS A CATEGORY ERROR — the round's main decline.** Resolutions rank only *inside*
+a problem; we lack the gravitating sector, so we are not in the comparison. **Prediction: "our escape
+is stronger than theirs" will almost always be a category error in this programme, because our
+absences usually remove the problem rather than solve it — the honest form is an existence statement
+about the type.** What may be said: the crystal is a type-level **existence proof that ground-state
+energy can be exactly zero BY THEOREM**, touching Weinberg's no-go only in that the no-go concerns
+cancellation among *nonzero* contributions and we have none. **R53/R54 enforced: no `Λ` prediction.**
+Status: DECLINED + type-level statement banked.
+
+**METHOD — precondition test, fifth round, third mode: PRE-SORTING a heterogeneous batch.** Three of
+four items decided before adjudication began. **Prediction: on mixed batches the test will keep
+reducing the real work to one item; budget rounds accordingly.** Status: POLICY paying.
