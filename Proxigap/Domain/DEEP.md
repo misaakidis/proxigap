@@ -8264,3 +8264,96 @@ is the exchange rate; and Euler's identity is the equation stating
 that the two systems name the same point — the fold's kernel — where
 the crystal's parity, the rendering's half-circle, and the
 thermodynamics' sign all coincide at `−1`.**
+
+---
+
+## THE UNIVERSE-PRIME FUNCTION (orchestrator derivation, 2026-07-31, feeds R131)
+
+User prompt: *"derive a function that determines the universe code
+crystal prime."* The R53/R54 fences bind hard here (the Λ-excess
+numerology is DEAD, do-not-retry; A0 is the unsupported hinge). What
+follows derives what IS derivable: a one-parameter selection function
+whose value at the banked scale REPRODUCES the certified cosmological
+prime exactly, reducing the instance's free data from two parameters to
+one. The residual parameter is named, not numerologized. NOT
+adjudicated — R131's job.
+
+### 1. The function
+
+> **F(v) = the least prime p with v₂(p−1) = v** — the minimal prime
+> whose multiplicative group admits the fold tower to depth exactly v.
+
+Equivalently: writing p = c·2^v + 1 with c odd (unique normalization),
+F(v) is the least odd c making c·2^v + 1 prime. The three ingredients:
+
+- **Admissibility (forced, banked):** μ_n ⊂ 𝔽_p* requires
+  p ≡ 1 mod 2^v — the Proth form is not a choice, it is the embedding
+  condition for the domain. `v₂(p−1)` is already a banked working
+  quantity (R77's threshold-gap hypothesis).
+- **Depth-exactness:** v₂(p−1) = v exactly (not ≥) — the tower embeds
+  to depth v and no further; the prime fits the crystal with no wasted
+  2-adic room.
+- **MINIMALITY (the selection principle):** among admissible primes,
+  take the least. Grounded three ways: (i) the crystal's own
+  extremal aesthetics — the vacuum is the minimal-energy object, T = 0,
+  ground-state selection throughout the model; (ii) Occam at the level
+  of instances; (iii) THE ENGINEERING FACT (own-knowledge, flag for
+  verification): real STARK/SNARK fields are chosen by exactly this
+  minimization — BabyBear 15·2^27+1, the Proth/FFT-friendly family —
+  the "universe as computation" reading makes F the
+  engineering-optimal choice, i.e. the function real protocol
+  designers already compute.
+
+### 2. The verification: F(408) IS the banked cosmological prime
+
+R53 certified p* = 3·2^408 + 1 (124 digits, Proth witness a = 11).
+Claim: **c(408) = 3 is forced by minimality**, because c = 1 fails
+ALGEBRAICALLY: 408 = 8·51 with 51 odd, so
+2^408 + 1 = (2^8)^51 + 1 ≡ 0 mod (2^8 + 1) — **257 divides 2^408+1**.
+One line. Hence the least odd candidate is c = 3, and 3·2^408+1 is
+prime (banked certificate). So:
+
+> **p* = F(408) exactly.** The multiplier 3 is DERIVED (minimality +
+> a one-line algebraic factorization), not chosen. The instance's free
+> data reduces from (c, v) to v alone.
+
+### 3. What remains free, and one honest structural observation
+
+**v = 408 is the one free input** — the scale of the universe, playing
+the role initial conditions play elsewhere. R53's fence stands: the
+attempt to derive 408 from cosmology died on instability and is not
+retried here. Deriving v would need A0-grade input; until then F is a
+one-parameter family, and that is the honest shape.
+
+**The off-tuning observation (checkable):** the prize instance is
+KNIFE-EDGE-TUNED — bit-length 256 = 2^8 divides n = 2^20, so
+q·256 = n has a solution. The universe prime's bit length is 410 =
+2·5·41, whose odd part is 205 — **not a 2-power, so no 2-power-n
+instance over p* can sit on the capacity knife-edge.** If this
+survives (R131: check the banked cosmological instance's own n), the
+two banked instances embody two DIFFERENT selection principles:
+**the prize is critically tuned; the universe is minimal** — the
+tuned instance is the hard-question carrier, the minimal instance is
+the ground-state pick. That split is consistent with the model's
+extremal aesthetics and is the derivation's one genuinely new
+structural claim.
+
+### 4. Kill-tests for R131
+
+(a) Verify 257 | 2^408+1 and the normalization (p−1 = 2^v·c, c odd,
+unique — "least c at fixed v" ⟺ "least prime at 2-adic depth v").
+(b) Check the banked cosmological instance's n and confirm or kill the
+off-tuning claim in §3 (it needs the instance's own parameters, not
+just p*).
+(c) The engineering support: verify the STARK-field examples
+(BabyBear's exact form; the FFT-friendly minimization convention) —
+scanner or own-knowledge-with-flag; if real field choices are NOT
+minimal-at-depth, the third grounding of minimality drops (the other
+two stand).
+(d) Sequence sanity: compute F(v) for small v (v = 1..20) and check
+OEIS-recognizability (least prime ≡ 1 mod 2^v with exact depth) —
+if F is a known sequence, cite it; flag any v where c(v) is large
+(minimality's cost profile).
+(e) FENCES: no numerology on 408 (R53 dead, stays dead); A0 untouched;
+type-level (F is defined for every v — nothing here privileges our
+universe's v beyond the banked certificate).
