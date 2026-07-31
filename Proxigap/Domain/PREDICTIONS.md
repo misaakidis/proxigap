@@ -3276,3 +3276,57 @@ observer EXTRACTS, not about one geometry GENERATING another.** Status: EARNED +
 amplituhedron positivity → R123's determinantal kill-test). **Prediction: recording an unclosed
 cross-reference costs one line and prevents a fabricated adjudication — worth doing every time the
 precondition test has already closed the item on other grounds.** Status: OPEN ×2.
+
+---
+
+## R122 (task #185, the universality synthesis, 2026-07-31) — one type, matter without interactions, and one absence seen twice
+
+**(a) THE ONE-COSMIC-INSTANCE READING SPLITS: a CERTIFIED object with an UNSUPPORTED hinge.** R53
+certified `p = 3·2^408+1` (124 digits, Proth witness `a=11`) *and* killed the Λ numerology on
+instability; R66 found A0's forcing claim has **zero elementary evidence**. **Prediction: the two
+halves will keep being quoted together by anyone summarising the programme — they must not be. The
+sayable form is "a real arithmetic object with no established connection to our universe".**
+Status: SPLIT, R54 enforced.
+
+**(a2) R66's POSITIVE IS THE SYNTHESIS'S BEST SENTENCE: the band IS the coarse-graining**, exactly —
+a Jaynes instance with a forced macro-variable set. **Prediction: this is why "laws = totals" is half
+a theorem — the totals ARE the macro-variables — and it should replace metaphorical statements of
+the LAW layer wherever they appear.** Status: NATIVE.
+
+**(b) ONE CONFIGURATION, MANY FIBRES — AND THE FIBRES ARE NOT WAVEFUNCTIONS.** Equivalence classes:
+no amplitude, no norm, no dynamics. R120 already killed the Bohmian instantiation on the 0/1 points.
+**Prediction: the temptation to upgrade "fibre" to "state" will recur in every quantum-adjacent
+round; the test is whether the object carries a norm.** Status: CORRECTED (adjacency, not
+instantiation).
+
+**(c) FIVE NATIVE MACROSCOPIC ACCOUNTS, ONE EXACT STOPPING LINE.** Coarse-graining (exact, R66),
+vacuum, excitation dictionary (R50), **mass = ramification depth** (no Higgs, no condensate),
+classicality by powder averaging. **Prediction — and this is the binding one: a force is `dp/dt`,
+and we have neither momentum nor a time derivative, so THE CRYSTAL HAS MATTER AND NO INTERACTIONS —
+no forces, no bound states, no aggregation, NO CHEMISTRY. Any future round that mints chemistry
+contradicts this and should be stopped at the stopping line.** Status: STOP LINE, exact.
+
+**(d) THE FERMION NEGATIVE IS ABOUT STATISTICS ONLY.** Bosons yes; Fermi statistics no at three
+levels. **Prediction: "no fermions" will keep being misremembered as "no spinors" or "no half-spin";
+both are fenced (R117, R121), and R123 will likely establish half-spin as PRESENT.** Status:
+CONFIRMED, R123 not preempted.
+
+**(e) INTERACTING CRYSTALS: EMPTY BY THEOREM.** Composite-`n` gives **separability** — the antonym of
+interaction; prime-to-prime variation is ensemble noise; the SdS two-films item lacks its own two
+temperatures. Underneath: R101's exact factorization. **Prediction: every future "two crystals"
+proposal dies on R101 before it reaches its own details — check factorization first.**
+Status: KILLED.
+
+**THE UNIFICATION IS AN ABSENCE.** R116's missing power-law correlators and R122's missing
+inter-crystal interaction are **one missing structure — any coupling between disjoint balls — seen
+twice**. **Prediction: the absent-problems list will consolidate rather than grow, because a small
+number of missing structures generates most of the absences; expect the next several absences to
+reduce to this one, to the kinetic term (R119), or to the time derivative (R117).**
+Status: UNIFIED.
+
+**REGISTERED: R63 pre-empts R127's wormhole item.** Fibre = PTE-class = mouth bundle,
+`mouths = Λ_max − 1`, `harith` = "no configuration has more than `2^128 − 1` mouths" (banked EXACT and
+PRICED); ER=EPR a **tautology in-model**. **Prediction: the user's `log₂(orbit-count)` hole size is
+R63's mouth count in LOG UNITS — a units change on a banked object, not a new object — so R127's
+honest product is the MASS SPECTRUM (the distribution of `Λ_max` over syndromes), and the
+lens-not-fourth-member counting law should fire.** Status: REGISTERED.

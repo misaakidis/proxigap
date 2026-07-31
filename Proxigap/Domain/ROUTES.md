@@ -29369,3 +29369,237 @@ is a **parity** whose *both* sectors are load-bearing, so there is no one-sided 
 incomplete about. One import earns its vocabulary — *a point below is an extended object above* is
 literally the fold, fenced by size (`CP¹` infinite against a 2-element fibre) — while the core reversal
 itself is **not posable**, since we have no spacetime to derive.
+
+---
+
+## R122 (task #185, the universality synthesis) — **one type, many instances**; the one-cosmic-instance reading has a *certified arithmetic object* and an *unsupported hinge* (R53 + R66); the universal-configuration answer is **one configuration, many fibres — and the fibres are not wavefunctions**; and "interacting crystals" is **empty by theorem** — the same absence that killed power-law correlators in R116. The stopping line for macroscopic matter, stated exactly: **we have matter and no interactions** (2026-07-31)
+
+*Verifies and corrects the coordinator's chat-drafted answer, per the brief. Consulted backwards first
+— R53 (the cosmological instance), R66 (the A0 hinge) and **R63 (wormholes/ER=EPR, read here because
+R121 registered "R63-first" for R127** — it turns out to pre-empt much of that item, recorded below).
+Precondition test first, as policy. Phenomena-over-mechanisms format, with item (c) written to
+emphasise which macroscopic phenomena have crystal-native accounts rather than which theories failed.
+R120's kill is applied to item (b); R123's disassembly is **not** preempted in item (d).*
+
+### R122.0 Verdicts
+
+```text
+   ITEM a  ONE TYPE, MANY INSTANCES -- BANKED.  ONE COSMIC INSTANCE -- A CERTIFIED OBJECT WITH
+   [SPLIT]  AN UNSUPPORTED HINGE, and the two halves must never be quoted together.  WHAT
+            SURVIVES: R53 CERTIFIED that the cosmological instance EXISTS as arithmetic --
+            p = 3*2^408 + 1, 124 digits, Proth-certified with witness a = 11, and the three
+            "canonical" facts shown to be ONE arithmetic event.  WHAT DIED, in the same round:
+            the Lambda-excess numerology, "on instability" -- the excess is log2(3) + (408 - v),
+            A LINEAR FUNCTION OF A FREELY CHOSEN INPUT, so it can be tuned to anything.  AND
+            THE LOAD-BEARING HINGE IS A0, WHICH R66 AUDITED AND FOUND UNSUPPORTED: the
+            entropy-existence argument DOES NOT DISCRIMINATE A0 (its premise is a FALSE
+            DICHOTOMY that omits the Hamiltonian/unitary rival), and A0's real hinge -- that the
+            macro-variable set is FORCED -- has ZERO ELEMENTARY EVIDENCE.  SO THE HONEST
+            SENTENCE IS: the instance is a real arithmetic object; nothing connects it to our
+            universe; and the one thing that would, A0's forcing claim, is exactly the
+            unsupported step.  With R118's R54 fence this is TYPE-LEVEL ONLY
+   ITEM a2 AND R66 DELIVERS A POSITIVE THE SYNTHESIS SHOULD CARRY, because it is the cleanest
+   [NATIVE] statement of what a "law" is here: THE BAND IS THE COARSE-GRAINING, exactly, making
+            the model a JAYNES INSTANCE WITH A FORCED MACRO-VARIABLE SET.  That is the
+            LAW-layer of R118's three-layer anatomy, stated without metaphor -- and it is why
+            R118's "laws = totals" is half a theorem: the totals are the macro-variables
+   ITEM b  ONE CONFIGURATION, MANY FIBRES -- AND THE FIBRES ARE NOT WAVEFUNCTIONS.  The user's
+   [NATIVE] question ("one configuration for the whole universe or many wavefunctions?") has a
+   [CORR]   crystal-native answer that is simpler than the Bohmian one it was drafted from:
+            THERE IS ONE ACTUAL CONFIGURATION (the actual t-subset) AND MANY FIBRES, a fibre
+            being the set of configurations sharing the band data an observer can afford.  The
+            drafted answer proposed this as instantiating Bohm's "There is a configuration q of
+            the universe" plus the conditional wave function.  R120 KILLED THE INSTANTIATION
+            ONE ROUND AGO: DBB SUBSTITUTES into a factorization Q = Q^I x Q^II while we take the
+            PREIMAGE OF A MAP, and the change of basis identifying them exists over F_p^n but
+            DOES NOT PRESERVE THE 0/1 POINTS.  SO THE VERDICT IS ADJACENCY, NOT INSTANTIATION.
+            What is genuinely ours: the fibre is an EQUIVALENCE CLASS, not a state -- it carries
+            no amplitude, no norm and no dynamics -- and R63 already named it, banking that the
+            census fibre IS the PTE-equivalence class and that MOUTHS = Lambda_max - 1
+   ITEM c  MACROSCOPIC MATTER: FIVE NATIVE ACCOUNTS, AND THE STOPPING LINE IS ONE SENTENCE.
+   [NATIVE] WHAT THE CRYSTAL HAS, each banked and each simpler than its physical analogue:
+            COARSE-GRAINING -- and this is exact rather than analogical, since R66 identified
+            THE BAND AS the coarse-graining; a VACUUM -- T = 0 with the Q = 0 manifold being
+            exactly the minimal-H closed-shell stratum (R113/R114); an EXCITATION DICTIONARY --
+            R50, with sector content graded by B; MASS -- R50.3's m_l = gcd(r,n) = 2^l, mass IS
+            ramification depth, no Higgs and no condensate; and CLASSICALITY BY AVERAGING --
+            the powder averages, Galois-invariant and machine-checked RATIONAL (#158).  THE
+            STOPPING LINE, STATED EXACTLY AND NOT SOFTENED: A FORCE IS dp/dt, AND WE HAVE
+            NEITHER MOMENTUM NOR A TIME DERIVATIVE, so "interaction" here can only mean
+            CONSTRAINT or CORRELATION structure -- and R101's factorization says disjoint
+            ultrametric balls factorize EXACTLY, so even the correlation vanishes at finite
+            separation.  THEREFORE: THE CRYSTAL HAS MATTER AND NO INTERACTIONS.  No forces, no
+            bound states, no aggregation, NO CHEMISTRY.  The powder != decoherence fence stands
+            unchanged: powder averaging is Galois orbit-averaging, not environmental
+            decoherence, and the two must not be merged
+   ITEM d  THE FERMION NEGATIVE, RESTATED CLEANLY SO THE SYNTHESIS CARRIES IT RATHER THAN THE
+   [CONF]   FOLK MEMORY -- and it is a negative about STATISTICS ONLY.  BOSONS: YES (R50's
+            excitation dictionary).  FERMI STATISTICS: NO, at three independent levels -- R108
+            C5's inversion; the fold Z/2 is a PARITY, not a chirality or a statistics-grading
+            (now confirmed twice more, by R117's double-cover-vs-spin-structure fence and R121's
+            chirality-is-not-definable finding); and R72's mid-shell candidate, adjudicated and
+            closed.  WHAT MUST NOT BE SAID IS "the crystal has no spinors" or "no half-spin" --
+            R121 and R117 both fenced that, and the FERMIONS DISASSEMBLED material argues
+            half-spin is PRESENT via the double cover.  R123 OWNS THE DISASSEMBLY AND IS NOT
+            PREEMPTED HERE; R122 carries only the banked statistics negative
+   ITEM e  INTERACTING CRYSTALS: EMPTY, AND THE EMPTINESS IS A THEOREM RATHER THAN A GAP.  One
+   [KILL]   consult, three candidates, all negative.  (i) PRODUCTS OF GROUPS -- R114's
+   [THM]    composite-n result is the closest object, and it says the opposite of what was
+            hoped: Z/(p^a q^b) has a GRID subgroup lattice with the 2-part and 3-part losing
+            symmetry SEPARABLY, and SEPARABLE IS THE ANTONYM OF INTERACTING.  It is one group
+            with two independent directions, not two crystals.  (ii) TWO INSTANCES AT DIFFERENT
+            PRIMES -- the measured prime-to-prime variation is ENSEMBLE noise across instances,
+            with no object coupling them; R112 banked the noisiness as a distinct phenomenon,
+            not a channel.  (iii) THE SdS TWO-FILMS ITEM (R113 item F) -- R115 already banked it
+            as a LENS with the decisive disanalogy that Schwarzschild-de Sitter needs TWO
+            TEMPERATURES and we have T = 0 on both axes.  AND THE THEOREM: R101 banked that
+            disjoint ultrametric balls FACTORIZE EXACTLY at finite separation, which is
+            statistical independence -- so the parts of the crystal provably DO NOT INTERACT.
+            "Interaction between crystals" is not merely unbanked; it is excluded
+   PHENOM  AND THAT IS THE SAME ABSENCE AS R116's, WHICH IS THE SYNTHESIS'S ONE UNIFICATION.
+   [UNIFY]  R116 recorded phenomenon 3 -- power-law boundary correlators |x-y|^{-2Delta} -- as
+            ABSENT with the missing structure named: ANY COUPLING BETWEEN DISJOINT BALLS.  Item
+            (e) records interaction between crystals as absent with the missing structure named:
+            ANY COUPLING BETWEEN DISJOINT BALLS.  THESE ARE ONE ABSENCE SEEN TWICE, from the
+            correlator side and from the composition side, and both are R101's factorization
+            identity read outward.  ONE MISSING STRUCTURE, TWO PHENOMENA -- which is the
+            absent-problems list doing exactly what the standing rule intended
+   REG     R63 PRE-EMPTS MUCH OF R127's WORMHOLE ITEM, recorded now since R121 registered
+   [->R127] "read R63 first".  R63 banked, EXACT and PRICED: the census fibre IS the
+            PTE-equivalence class of M together with its wormhole partners, Lambda_max = max
+            class size, MOUTHS = Lambda_max - 1, and harith = "no configuration has more than
+            2^128 - 1 mouths" -- described there as the best one-sentence statement of the prize
+            for physicists.  ER=EPR is banked as A TAUTOLOGY IN-MODEL and "one and all" as a
+            PUN.  CONSEQUENCE FOR R127, stated in advance: the user's "hole = degenerate fibre,
+            size = log2(orbit-count) bits" is R63's mouth count IN LOG UNITS -- a fibre with
+            Lambda_max orbits has Lambda_max - 1 mouths, and the minimal hole (2 orbits, 1
+            mouth) hiding "exactly 1 bit" is log2(2).  SO IT IS A UNITS CHANGE ON A BANKED
+            OBJECT, NOT A NEW OBJECT, and R127's likely honest product is the MASS SPECTRUM
+            (the distribution of Lambda_max over syndromes) rather than the definition.  The
+            lens-not-fourth-member counting law should therefore fire
+   BIT-GAIN      0.0000
+```
+
+### R122.1 The finding, and its fences
+
+**The one-universe question splits cleanly, and both halves are already banked — they just have never
+been quoted together.** R53 *certified* that the cosmological instance exists as an arithmetic object:
+`p = 3·2^408 + 1`, 124 digits, Proth-certified with witness `a = 11`, with the three "canonical" facts
+shown to be a single arithmetic event. In the same round the Λ-excess numerology **died on
+instability** — the excess is `log₂3 + (408 − v)`, a linear function of a freely chosen input, so it
+can be tuned to any target. And the hinge that would connect the object to our universe is A0, which
+R66 audited and found unsupported twice over: the entropy-existence argument **does not discriminate**
+A0 (a false dichotomy omitting the Hamiltonian/unitary rival), and A0's actual content — that the
+macro-variable set is **forced** — has **zero elementary evidence**. So the honest sentence is: *the
+instance is real arithmetic; nothing connects it to our universe; and the step that would is precisely
+the unsupported one.* With R118's R54 fence, the reading is type-level only. **One type, many
+instances** is what survives.
+
+**R66 also supplies the synthesis's cleanest positive, and it should be carried:** *the band **is** the
+coarse-graining*, exactly, making the model a Jaynes instance with a forced macro-variable set. That is
+R118's LAW layer stated without metaphor, and it explains why "laws = totals" is half a theorem — the
+totals *are* the macro-variables.
+
+**The universal-configuration answer is native and simpler than the Bohmian draft.** *One actual
+configuration, many fibres* — and the crucial correction is that **the fibres are not wavefunctions**.
+A fibre is an equivalence class; it carries no amplitude, no norm and no dynamics. The drafted answer
+proposed this as *instantiating* Bohm's ontology plus the conditional wave function, and R120 killed
+that one round ago: DBB **substitutes** into a factorization while we take the **preimage of a map**,
+and the identifying change of basis exists over `𝔽_p^n` but does not preserve the **0/1 points**.
+Adjacency, not instantiation. R63 had already named the object: the census fibre *is* the
+PTE-equivalence class, with `mouths = Λ_max − 1`.
+
+**Macroscopic matter has five native accounts and one stopping line, and the stopping line is the part
+that matters.** The crystal has coarse-graining (exactly, not analogically — R66), a vacuum (`T = 0`,
+the `Q = 0` manifold being the minimal-`H` stratum), an excitation dictionary (R50), mass (`m_l =
+gcd(r,n) = 2^l` — *mass is ramification depth*, with no Higgs and no condensate), and classicality by
+averaging (powder averages, Galois-invariant and machine-checked rational). Where it **stops**, stated
+without softening: **a force is `dp/dt`, and we have neither momentum nor a time derivative**, so
+"interaction" can only mean constraint or correlation structure — and R101 says disjoint ultrametric
+balls factorize *exactly*, so even correlation vanishes at finite separation. **The crystal has matter
+and no interactions.** No forces, no bound states, no aggregation, **no chemistry**. The
+powder ≠ decoherence fence stands: powder averaging is Galois orbit-averaging, not environmental
+decoherence.
+
+**The fermion negative is about statistics only, and the synthesis must carry it in that form.** Bosons
+yes (R50); Fermi statistics no, at three independent levels — R108 C5's inversion, the fold `ℤ/2` being
+a **parity** (now confirmed twice more, by R117's double-cover-versus-spin-structure fence and R121's
+*chirality is not definable*), and R72's mid-shell candidate, adjudicated and closed. What must **not**
+be said is "no spinors" or "no half-spin": R117 and R121 both fenced that, and the disassembly material
+argues half-spin is *present* via the double cover. **R123 owns that and is not preempted here.**
+
+**And "interacting crystals" is empty — by theorem, not for want of looking.** All three candidates
+fail, and one fails informatively: R114's composite-`n` grid is the closest banked object to "two
+crystals", and what it establishes is **separability**, which is the antonym of interaction — one group
+with two independent directions, not two objects exchanging anything. Prime-to-prime variation is
+ensemble noise across instances with no coupling object; the Schwarzschild–de Sitter two-films item was
+already banked as a lens whose motivating structure (two temperatures) we lack. Underneath all three
+sits R101: **disjoint ultrametric balls factorize exactly**, i.e. the parts provably do not interact.
+
+**That gives the synthesis its one unification, and it is an absence rather than a structure.** R116
+recorded *power-law boundary correlators* as absent with the missing structure named — **any coupling
+between disjoint balls**. Item (e) records *interaction between crystals* as absent with the missing
+structure named — **any coupling between disjoint balls**. These are **one absence seen twice**, from
+the correlator side and from the composition side, and both are R101's factorization identity read
+outward. One missing structure, two phenomena: the absent-problems list doing what the standing rule
+intended.
+
+### R122.2 What changed
+
+```text
+   SPLIT         (a) ONE TYPE, MANY INSTANCES banked; ONE COSMIC INSTANCE = a CERTIFIED
+                 ARITHMETIC OBJECT (R53: p = 3*2^408+1, 124 digits, Proth witness a = 11) with
+                 an UNSUPPORTED HINGE (R66: the entropy argument does not discriminate A0; A0's
+                 forcing claim has zero elementary evidence) -- and the Lambda numerology died
+                 on instability in R53 itself.  Never quote the halves together
+   NATIVE        (a2) R66's POSITIVE, carried into the synthesis: THE BAND IS THE
+                 COARSE-GRAINING, exactly -- a Jaynes instance with a forced macro-variable set,
+                 which is R118's LAW layer without metaphor
+   CORRECTED     (b) ONE CONFIGURATION, MANY FIBRES -- AND THE FIBRES ARE NOT WAVEFUNCTIONS
+   [NATIVE]      (no amplitude, no norm, no dynamics; they are equivalence classes, R63's
+                 PTE-classes).  The drafted INSTANTIATION reading is killed by R120: DBB
+                 substitutes into a factorization, we take a preimage; ADJACENCY, not
+                 instantiation
+   NATIVE x5     (c) MACROSCOPIC PHENOMENA WITH CRYSTAL-NATIVE ACCOUNTS: coarse-graining (exact,
+                 R66), vacuum (T=0, minimal-H stratum), excitation dictionary (R50), MASS =
+                 RAMIFICATION DEPTH (R50.3, no Higgs, no condensate), classicality by averaging
+                 (powder, Galois-invariant, rational, #158)
+   STOP LINE     (c) AND WHERE IT STOPS, EXACTLY: a force is dp/dt and we have neither momentum
+   [EXACT]       nor a time derivative, so interaction can only be constraint/correlation
+                 structure -- and R101 makes disjoint balls factorize EXACTLY, so correlation
+                 vanishes too.  THE CRYSTAL HAS MATTER AND NO INTERACTIONS: no forces, no bound
+                 states, no aggregation, NO CHEMISTRY.  powder != decoherence stands
+   CONFIRMED     (d) THE FERMION NEGATIVE IS ABOUT STATISTICS ONLY: bosons YES (R50); Fermi
+                 statistics NO at three levels (R108 C5; the fold Z/2 is a PARITY, reconfirmed
+                 by R117 and R121; R72's mid-shell candidate closed).  MUST NOT be stated as
+                 "no spinors" or "no half-spin".  R123 owns the disassembly, NOT preempted
+   KILLED        (e) INTERACTING CRYSTALS: EMPTY BY THEOREM.  Composite-n gives SEPARABILITY,
+   [THM]         the antonym of interaction (R114); prime-to-prime variation is ensemble noise
+                 with no coupling object; the SdS two-films item is a banked lens lacking its
+                 own motivating two temperatures (R115).  Underneath: R101's EXACT factorization
+                 of disjoint balls -- the parts provably do not interact
+   UNIFIED       THE SYNTHESIS'S ONE UNIFICATION IS AN ABSENCE: R116's missing power-law
+                 correlators and R122's missing inter-crystal interaction are ONE MISSING
+                 STRUCTURE -- any coupling between disjoint balls -- seen from the correlator
+                 side and the composition side.  Both are R101 read outward
+   REGISTERED    R63 PRE-EMPTS R127's WORMHOLE ITEM: fibre = PTE-class = mouth bundle,
+   [->R127]      MOUTHS = Lambda_max - 1, harith = "no configuration has more than 2^128 - 1
+                 mouths" (banked EXACT and PRICED), ER=EPR a TAUTOLOGY IN-MODEL, "one and all"
+                 a PUN.  So the user's log2(orbit-count) hole size is R63's mouth count IN LOG
+                 UNITS -- a UNITS CHANGE ON A BANKED OBJECT, not a new object -- and R127's
+                 likely honest product is the MASS SPECTRUM (the distribution of Lambda_max over
+                 syndromes).  The lens-not-fourth-member counting law should fire
+   BIT-GAIN      0.0000
+```
+
+**The finding, in two sentences.** The universality question resolves as **one type, many instances**:
+the cosmological instance is a *certified arithmetic object* (R53) whose connection to our universe
+rests entirely on A0's forcing claim, which R66 found has *zero elementary evidence* — and whose Λ
+numerology died on instability in R53 itself — so the reading is type-level only, while R66's positive
+(*the band **is** the coarse-graining*) is the cleanest available statement of what a law is here. The
+universal configuration is **one actual configuration and many fibres, with the fibres not
+wavefunctions but equivalence classes** (R120 having killed the Bohmian instantiation on the 0/1
+points); macroscopic matter has five native accounts and one exact stopping line — **the crystal has
+matter and no interactions**, because a force is `dp/dt` and R101 makes disjoint balls factorize
+exactly; and *interacting crystals* is **empty by theorem**, which turns out to be **the same missing
+structure** that removed power-law correlators in R116 — one absence, two phenomena.
