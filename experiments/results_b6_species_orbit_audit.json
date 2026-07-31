@@ -1,0 +1,24 @@
+{
+ "task": "197-item-2",
+ "title": "B6 audit -- species = orbit",
+ "prior_status": "R128 (c33cab7): B6 CONFIRMED/PARTIAL on mechanism ('species IS an orbit' is the right shape), 'kill-test not run -- needs the R50 dictionary audited row by row'.",
+ "r50_rows_checked": {
+  "mass_ladder": "R50.3 (survives): species label m(r)=gcd(r,n) for band-row character r.",
+  "hadron_confinement": "R50.4 (mechanism survives, number corrected): species label = the block-alignment profile of a configuration (which D|n it is a union of mu_D-cosets for).",
+  "photon_candidate_i": "R50 (killed row, checked for completeness only, not counted toward the verdict since the species no longer exists in the model): 'a Galois multiplet (2048 states)' -- already described as an orbit in the original dictionary text.",
+  "fermions_higgs_neutrino": "R50 (killed/vocab rows): not species in the surviving model at all (no fermionic sector, no Higgs boson, neutrino name is vocab only) -- excluded from the audit since there is no distinction left to check for orbit-cutting."
+ },
+ "proof": "is_block_config(A,n,D) is an EXACT AGL(1,Z/n)-invariant for every D|n, proved directly: translation (x->x+k) permutes D-cosets among themselves (only relabels which coset index j a given coset carries, the residue-mod-B partition itself is translation-invariant); unit multiplication (x->ux, gcd(u,n)=1) maps each D-coset bijectively into a single other D-coset (since u is invertible mod D=n/B when gcd(u,n)=1, so u permutes the within-coset offsets while preserving which residue-class mod B the whole coset lands in). Hence the WHOLE block-alignment profile -- and everything built from it, including minimal-singlet-size -- is exactly orbit-constant, independent of n or scale.",
+ "mass_ladder_note": "R106 (item 1a) already PROVES this one by construction: 'the H-orbits on N-hat are EXACTLY the 2-adic valuation levels {m : v2(m)=l}' -- mass shell l IS the orbit label, so mass cannot cut within an orbit; it IS the orbit, tautologically.",
+ "exhaustive_verification": {
+  "mass_ladder": {
+   "n16": "0 violations (65,536-character orbit sweep collapsed to the shell structure exactly, as expected by construction)",
+   "n32": "0 violations"
+  },
+  "confinement": {
+   "n16": "EXHAUSTIVE over all 65,536 subsets: 693 orbits, 0 violations",
+   "n32": "EXHAUSTIVE over all subsets of size t=0..4 (41,449 subsets): 125 orbits, 0 violations"
+  }
+ },
+ "headline": "B6 SURVIVES IN FULL (upgraded from R128's PARTIAL). The kill-test -- does any banked excitation distinction cut within an AGL orbit -- was run exhaustively on both surviving R50 species rows (mass ladder, hadron/confinement) at n=16 (fully exhaustive) and n=32 (exhaustive within a feasible subset family): ZERO violations in every case. Mass is orbit-constant TAUTOLOGICALLY (it IS the H-orbit label, R106). Block-alignment/confinement is orbit-constant PROVABLY (a short structural argument, not just an empirical finding) -- translation permutes cosets, unit multiplication permutes cosets, so the WHOLE profile is an exact AGL-invariant for every divisor D simultaneously, at every n. Species = orbit stands as a theorem for every currently-live excitation in the model's dictionary."
+}
